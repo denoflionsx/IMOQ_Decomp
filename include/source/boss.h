@@ -6,6 +6,8 @@
 #include "system/syslayer.h"
 #include "system/syslayer_ctor.h"
 
+class ccSkillParam;
+
 class ccBossAfterImageManager;
 class ccBossCam;
 class ccClump;
@@ -432,5 +434,7 @@ typedef char check_size_ccIBossEff[sizeof(ccIBossEff) == 0x10 ? 1 : -1];
 
 int ccBossSkillDamage(ccBoss* attacker, ccChar* target, int skillID);
 int ccBossSkillDamage(ccBoss* attacker, float* tPos, int skillID);
+
+ccSkillParam* ccGetBossSkillParam(int skillID);
 
 #endif

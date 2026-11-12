@@ -23,9 +23,9 @@
 #include "system/sysmem.h"
 #include "system/sysview.h"
 #include "system/system.h"
+#include "system/sysframe.h"
 #pragma schedule on
 
-unsigned short ccGetTexTransW(unsigned char psm, unsigned short w);
 extern "C" void sceVu0CameraMatrix(sceVu0FMATRIX m, sceVu0FVECTOR p, sceVu0FVECTOR zd, sceVu0FVECTOR yd);
 
 class ccModelHitChunk : public ccChunkBasis {

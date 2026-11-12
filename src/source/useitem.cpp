@@ -21,6 +21,8 @@
 #include "system/sprite.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "source/book.h"
+#include "source/evmng.h"
 
 extern char* statusUpStr;
 extern char* trapDischargeStr;
@@ -210,17 +212,8 @@ char* epitaphStrM3[2] = {
     "#R\x82\xC8\x82\xA2\x81I\0",
 };
 
-ccSkillParam* ccGetSkillParam(int id);
-ccItemParam* ccGetItemParam(int i);
-ccEffect* effHeal(ccChar* target, int level);
-void ccItemSkillRequestParam(ccChar* cp, ccChar* tp, int id, int param, int anm);
-void ccSeOnNote(int code, char note);
-void ccChangeCmndTarget(ccChar* cmnd);
-void ccDisableThEvent();
 int ccAISysMsgSend(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time);
-void ccClearConditionAllEnemy();
 void ccPuccigusoStart(int num);
-void ccThBook(void* p);
 static void ccEpitaphMsg(char** estr0, int mn);
 
 int ccCheckItemUseful(int ca, int id)

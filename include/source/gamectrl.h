@@ -1,6 +1,8 @@
 #ifndef GAMECTRL_H
 #define GAMECTRL_H
 
+class ccDamUprStr;
+
 class ccChar;
 
 unsigned char ccCheckTarget(ccChar* cmnd);
@@ -8,5 +10,14 @@ void ccEntryCmnd(ccChar* cmnd);
 void ccDeleteCmnd(ccChar* cmnd);
 void ccChangeCmndTarget(ccChar* cmnd);
 int ccCalcTagPosChar(ccChar* cmnd, int (&hv)[4], float* ofs, int fl);
+
+ccChar* ccCheckTargetTypeId(int type, int id);
+ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim);
+int ccCalcTagPos(float (&pos)[4], int (&hv)[4], float* ofs);
+void ccEntryRecoveryReq(ccChar* c, int r);
+void ccCtrlFlyFont(int t);
+ccDamUprStr* ccEntryFlyFontNewMiss(float*, ccChar* ch);
+ccDamUprStr* ccEntryFlyFontNewExp(int col, int exp, float*, ccChar* ch);
+ccDamUprStr* ccEntryFlyFontNewLevelDown(int col, float*, ccChar* ch);
 
 #endif

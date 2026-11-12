@@ -25,6 +25,8 @@
 #include "system/syshelper.h"
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
+#include "source/common.h"
+#include "source/bosseff.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
@@ -154,9 +156,6 @@ typedef char check_size_ccBoss08_c[sizeof(ccBoss08_c) == 0xa4f30 ? 1 : -1];
 
 extern int compulsionGameOver;
 
-void ccEntryCmnd(ccChar* cmnd);
-void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
-
 class ccBossEffManager {
 public:
     int IsEnabledEffect(ccIBossEff* eff);
@@ -178,22 +177,13 @@ inline void OpenMenuStream(ccMenuCtrl* m, int stream, int flag)
     m->firstTime = 1;
 }
 
-ccIBossEff* ccBossEffRootDrainCreate(float* pos);
-void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
 int ccBossEffGenerateEyeCreate(float* pos);
-ccIBossEff* ccBossEffLaserRainCreate2(float* pos, float r, float (*posTbl)[4], int n);
-ccIBossEff* ccBossEffTeraLaserCreate(float* pos, float* dirc, float* scale, float* tpos, int (*cb)(float*));
 
-ccIBossEff* ccGetBossEffAdrs(int id);
-int ccBossEffRefrectionLaserCreate(float* sp, float* ep, ccChar** tpTbl, int tpNum, void (*cb)(ccChar*));
 void _RefrectLaserCB(ccChar* ch);
 extern ccParticleGeneratorParam g_energyChargeGenerator[];
 extern ccParticleForceFieldParam g_energyChargeForceField[];
 
-int ccBossEffAutoSamonRingCreate(float* pos, float* rot, float* scale, int life);
-
 ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
-void ccHitMarkDisp(ccChar* v, ccChar* p);
 void effResistantShield(ccChar* ch, int type, int t);
 int ccSkillCheckType(int id);
 

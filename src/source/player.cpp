@@ -25,6 +25,10 @@
 #include "source/ccSaveData.h"
 #include "system/libcc3d_clump.h"
 #include "source/spc.h"
+#include "source/common.h"
+#include "source/effect.h"
+#include "source/evmng.h"
+#include "source/sndlib.h"
 
 PLWORK plw;
 
@@ -100,31 +104,16 @@ extern float tsp;
 
 void ccThPlayerDelete(void*);
 void ccPlayerCheckNote(ccAnmNote* note);
-void ccRestoreSpcCondition(ccChar* ch);
-void ccEntryCmnd(ccChar* cmnd);
-int ccCheckGtHack();
 static void Influence(ccChar* p);
-char* ccGateHackOutCcsName();
-ccEffect* effLevelUp(ccChar* t);
-int effOpenBox(float* pos);
 int ccAISysMsgSend(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time);
 ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx = 1.0f, float sy = 1.0f);
-void ccHitMarkDisp(ccChar* v, ccChar* p);
-ccEffect* effAfterDrain(ccChar* target, int size);
 ccEffect* effDrainCtrl(ccChar* ap, ccChar* bp, int type, int time, int num);
-void ccSeSetParamSPC(unsigned int param, ccChar* ch);
-int ccEffPawSmoke(ccChar* tp, float speed);
-void ccSkillRequest(ccChar* cp, ccChar* tp, int id);
 int ccSkillRangeCheck(int id, float dist);
-ccItemParam* ccGetItemParam(int i);
 int ccSkillDamageValue(ccChar* cp, ccChar* tp, int sid);
 int ccAISysMsgSendP(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time, int p, void* data);
 
-ccSkillParam* ccGetSkillParam(int id);
 int ccSkillCheckType(int id);
 ccEffect* effSkillStart(ccChar* cp, int id, int item, int sw);
-ccEffect* effTransfer(ccChar* cp);
-ccEffect* effWarpTransfer(ccChar* cp);
 
 static const char playerAnimTbl[26][21] = {
     "ANM_ctu1nut0", "ANM_ctu1nut1", "ANM_ctu1nut2", "ANM_ctu1nut3", "ANM_ctu1nut4", "ANM_ctu1run0", "ANM_ctu1wal0",  "ANM_ctu1dmg0", "ANM_ctu1dmg1",

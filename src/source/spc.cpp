@@ -27,6 +27,10 @@
 #include "source/party.h"
 #include "source/spc.h"
 #include "source/spcchar.h"
+#include "source/common.h"
+#include "source/evmng.h"
+#include "source/particle.h"
+#include "source/skill.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
@@ -82,7 +86,6 @@ inline void StopLattice(ccLattice* l)
 
 // First five floats: WORLD_MAN::SetCharPosition's in/out record
 
-ccSpcChar* ccPlayerStart(int a, int b);
 ccSpcChar* ccFellow01Start(int a, int b);
 ccSpcChar* ccFellow02Start(int a, int b);
 ccSpcChar* ccFellow03Start(int a, int b);
@@ -102,19 +105,13 @@ ccSpcChar* ccFellow16Start(int a, int b);
 ccSpcChar* ccFellow17Start(int a, int b);
 
 void ccMakeName(char* header, char* name, char* file, int cmd);
-ccEquipmentParam* ccGetJobWeaponParam(int job, int i);
-ccSkillParam* ccGetSkillParam(int id);
-int ccSkillCheckTypeAttribute(int type);
 int ccSkillCheckType(int id);
-int ccGetArmsEffectAttribute(int a);
-void startParticleEffect2(float (*s)[4], float (*e)[4], int num, int* sw);
 void ccThAISystem(void* data);
 void ccThSpcDelete(void* data);
 void ccSpcCheckLevelUp();
 void ccSpcShoutOperationName();
 void ccSpcSetOperation();
 void ccSpcConditionEffectON();
-int ccCheckGtHack();
 void ccAddRequestFileListEquip(int spcID);
 extern char* chatActionStr;
 extern char* chatMenuStr;
@@ -1755,9 +1752,6 @@ int ccSpcRegistryNum()
 }
 
 extern ccLevelUpTbl LevelUpParamTbl[];
-void ccAddBattleAbility(ccBattleAbility*, ccBattleAbility*, int, int);
-void ccAddAttribute(ccAttribute*, ccAttribute*, int, int);
-void ccAddTolerance(ccTolerance*, ccTolerance*, int, int);
 
 inline int CheckPartyMemberFlag(ccSaveData* data, int member)
 {

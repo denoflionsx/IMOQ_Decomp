@@ -24,6 +24,9 @@
 #include "source/player.h"
 #include "math.h"
 #include "stdlib.h"
+#include "source/boss.h"
+#include "source/common.h"
+#include "source/bosseff.h"
 
 class ccBufferSampling;
 
@@ -37,13 +40,10 @@ public:
 }; /* size 0x1038 */
 
 extern ccBossEffManager* _g_bossEffManager;
-void ccEntryCmnd(ccChar* ch);
 
 class ccDamUprStr;
 class ccEffectElement;
 ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx = 1.0f, float sy = 1.0f);
-void ccHitMarkDisp(ccChar* v, ccChar* p);
-void ccClearSpcCondition();
 int ccSkillCheckType(int id);
 ccEffectElement* effResistantShield(ccChar* ch, int type, int size);
 extern int compulsionGameOver;
@@ -56,18 +56,7 @@ extern ccParticleForceFieldParam TornadoForceField[3];
 extern ccParticleGeneratorParam BurstGenerator[5];
 extern ccParticleForceFieldParam BurstForceField[6];
 extern ccScFade* scFadeDef;
-ccSkillParam* ccGetBossSkillParam(int skillID);
-int ccBossEffSamonRingCreate(float* pos, float* rot, float* scale, int mode);
-ccIBossEff* ccGetBossEffAdrs(int id);
-void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
-int ccRand();
-int ccBossEffMagicSquareCreate(float* pos, int mode);
 extern "C" void CalcReal__6ccCharFi(ccChar* ch, int n);
-int ccBossEffIceMissileCreate(float (*Bdata)[4], int flg, int (*cbFunc)(float*, int), ccBossCam* Cam);
-int ccBossEffLightningMissileCreate(float (*Bdata)[4], int flg, int (*cbFunc)(float*, int), ccBossCam* Cam);
-int ccBossEffBlazeMissileCreate(float (*Bdata)[4], int flg, int (*cbFunc)(float*, int), ccBossCam* Cam);
-
-void ccSeOn3DNote(int code, float* pos, char note);
 
 static char* boss02AnmTbl[15] = { "ANM_ex21nut0", "ANM_ex21dmg0", "ANM_ex21dmg0", "ANM_ex21nut0", "ANM_ex21nut0", 0, 0, "ANM_ex21dmg0", 0, 0, 0, 0, "ANM_ex2xnut0", 0,
                                   "ANM_ex2xdea0" };

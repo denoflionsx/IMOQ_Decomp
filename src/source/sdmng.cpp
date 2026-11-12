@@ -10,6 +10,9 @@
 #include "source/mcard.h"
 #include "system/thread.h"
 #include "system/sysmem.h"
+#include "source/camera.h"
+#include "source/common.h"
+#include "system/font.h"
 
 ccSaveSys* saveSys;
 ccSaveData* saveData;
@@ -30,17 +33,12 @@ public:
 extern ccTradeList spcDefTradeList[][16];
 extern ccTradeList npcDefTradeList[][16];
 extern ccItemList tpcTradeList[][3][4];
-void ccResetPlayTime();
 extern int ORIGINAL_WALL_1;
 extern int MAX_WAVE_NUM;
 extern char* timeIdolRankDefStr[10];
 extern ccItemList playerDefaultItemList[24];
 extern ccItemList playerDefaultImportantItemList[24];
 extern ccItemList spcDefaultItemList[18][10];
-int ccGetJobWeaponCategory(int);
-void ccSetLevelParam(ccSpcParam*, int);
-void setCameraCtrlType(int);
-int sjis2dec(char*);
 int ccGetItemPrice(int, int);
 extern short feTbl1[];
 extern short feTbl2[];
@@ -53,24 +51,9 @@ extern short feTblA[];
 extern short feTblG[];
 extern short feTblB[];
 
-void ccSetBgmVol(int);
-void ccSetSeVol(int);
-void ccSetOutputMode(int);
-
 ccEquipmentParam* ccGetEquipParam(int, int);
-ccItemParam* ccGetItemParam(int);
 int ccGetItemIcon(int, int);
 ccEquipmentParam* ccGetEquipParam(int);
-ccEquipmentParam* ccGetEquipHeadParam(int);
-ccEquipmentParam* ccGetEquipBodyParam(int);
-ccEquipmentParam* ccGetEquipArmParam(int);
-ccEquipmentParam* ccGetEquipLegParam(int);
-ccEquipmentParam* ccGetEquipWeapon1Param(int);
-ccEquipmentParam* ccGetEquipWeapon2Param(int);
-ccEquipmentParam* ccGetEquipWeapon3Param(int);
-ccEquipmentParam* ccGetEquipWeapon4Param(int);
-ccEquipmentParam* ccGetEquipWeapon5Param(int);
-ccEquipmentParam* ccGetEquipWeapon6Param(int);
 int ccCheckSkillCount(ccEquipment*, int, ccSpcParam*);
 
 void ccAddSkill(short*, int);

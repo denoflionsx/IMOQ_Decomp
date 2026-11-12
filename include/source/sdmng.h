@@ -1,6 +1,9 @@
 #ifndef SDMNG_H
 #define SDMNG_H
 
+class ccEquipment;
+class ccSpcParam;
+
 class ccTscb;
 
 class ccSaveDataInfo {
@@ -68,5 +71,10 @@ public:
 typedef char check_size_ccSaveSys[sizeof(ccSaveSys) == 0x2b8 ? 1 : -1];
 
 extern ccSaveSys* saveSys;
+
+void ccChangeEquipment(ccEquipment* eq, short* sl, int type, int e, ccSpcParam* d);
+char* ccGetItemComment(int category, int id);
+int ccGetItemTradeRate(short* tbl, int category, int id);
+int ccGetItemEditCode(int code);
 
 #endif

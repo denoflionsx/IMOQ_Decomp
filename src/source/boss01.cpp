@@ -29,6 +29,7 @@
 #include "system/sysview.h"
 #include "system/thread.h"
 #include "source/areab0.h"
+#include "source/bosseff.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
@@ -170,16 +171,6 @@ inline void OpenDrainMenu(ccMenuCtrl* m, int n)
 extern ccScFade* scFadeDef;
 extern WORLD_MAN* worldman;
 extern ccBossEffManager* _g_bossEffManager;
-
-void ccBoss03BlurParamCB(float*, float*, unsigned int*);
-void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
-void ccBossEffMagicSquareCreate(float* pos, int type);
-int ccBossEffForceGeneratorCreate(float* pos, float* rot, float a, float b, float c, int n0, int n1, int n2);
-int ccBossEffAutoSamonRingCreate(float* pos, float* rot, float* prm, int n);
-int ccBossEffIceBreakCreate(float* pos, float scale);
-ccIBossEff* ccGetBossEffAdrs(int id);
-void ccEntryCmnd(ccChar* cmnd);
-void ccDeleteCmnd(ccChar* cmnd);
 
 int boss01NormalActTbl[23] = {
     2, 30, 4, 14, 4, 14, 2, 60, 3, 2, 30, 4, 1, 2, 60, 6, 1000, 2, 30, 16, 6, 500, -1,

@@ -11,9 +11,9 @@
 #include "system/syslayer.h"
 #include "system/sysview.h"
 #include "system/system.h"
+#include "source/camera.h"
 
 extern signed short camID;
-void cameraGetPos(float* pos, int id);
 
 STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info)
 {

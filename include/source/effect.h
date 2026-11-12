@@ -1,6 +1,8 @@
 #ifndef EFFECT_H
 #define EFFECT_H
 
+class ccLayer;
+
 class ccChar;
 class ccEffect;
 
@@ -20,5 +22,57 @@ ccEffect* effVirusCrystal(float* pos);
 ccEffect* effSkillExecForceRing(ccChar* tp, int atr, int flag);
 ccEffect* effSkillExecForceRing2(ccChar* tp, int atr, int flag);
 ccEffect* effSkillTornadeRings(ccChar* tp, int atr, int level);
+
+void ccSetQuaternion(float* q, float* v, float w);
+void ccQuaternionToMatrix(float (*m)[4], float* q);
+void ccThEffect(void* data);
+void ccThEffectStr(void* data);
+ccEffect* ccNewEffect(int e);
+ccEffect* effHitMark(float* pos);
+ccEffect* effHitRing(float* pos, float* rot);
+ccEffect* effHitPhoton(float* pos, float* rot);
+ccEffect* effHitMarkStr(float* pos, float* rot, ccLayer* layerPtr);
+ccEffect* effAttributeGuard(ccChar* target, ccChar* attacker);
+ccEffect* effAttributeCritical(ccChar* target);
+ccEffect* effHeal(ccChar* target, int level);
+ccEffect* effFlareRing(float* pos, int col);
+ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr);
+ccEffect* effTransferStr(float* pos, float offZ, ccLayer* layerPtr);
+ccEffect* effIceRock(float* p, float* r, float v, float s, int n);
+ccEffect* effResurrect(ccChar* tp);
+ccEffect* effCure(ccChar* tp);
+ccEffect* effSanity(ccChar* tp);
+int effMagicAttackSign(ccChar* tp, int atr);
+ccEffect* effSummonsRing(float* p, int atr, int lvl, int sw);
+ccEffect* effSummonsElement(float* p, float ofs, float dd, int atr, int sp);
+void effSkillTornadeSmoke(float* tpos, float* offset, int atr, int);
+ccEffect* effRadiateSomething2(float* p, float* r, float v, int atr, int n);
+ccEffect* effSkillChargeObject(ccChar* tp, int atr, int lvl);
+ccEffect* effSmokeIce(float* p, float* r, float v, float s, int n);
+ccEffect* effSmokeSparks(float* p, float* r, float v, float s, int n);
+ccEffect* effSmokeLeaf(float* p, float* r, float v, float s, int n);
+ccEffect* effSmokeElectric(float* p, float* r, float v, float s, int n);
+ccEffect* effSmokeSmoke(float* p, float* r, float v, float s, int n);
+ccEffect* effAbilityUp(ccChar* tp, int ab);
+ccEffect* effAbilityDown(ccChar* tp, int ab);
+void effSkillBreakSE(float* pos, int attr);
+ccEffect* effSBLockon(float* p);
+ccEffect* effTCDrillMissile(float* p, float* c, int size);
+int effCheckAttributeGuardEntry(ccChar* tp);
+int effAddAttributeGuardEntry(ccChar* tp);
+ccEffect* effHealSkill(ccChar* target, int id);
+ccEffect* effAfterDrain(ccChar* target, int size);
+ccEffect* effSmokeRock(float* p, float* r, float v, int, int n, int c);
+ccEffect* effLevelUp(ccChar* t);
+ccEffect* effWarpTransfer(ccChar* t);
+int ccEffPawSmoke(ccChar* tp, float speed);
+ccEffect* effProtect(ccChar* target, int sw, int size);
+int effFountain(float* p, int* sw);
+int effBossRoomEntrance(float* p, int* sw);
+int effDungeonEntrance(float* p, int* sw, int col);
+ccEffect* effEvolvePG(ccChar* tp);
+int effGrowPG(ccChar* tp);
+ccEffect* effPhysicalSkillHitShockWave(float* p, int atr);
+ccEffect* effRadiateSomething(float* p, float* r, float v, int atr, int n);
 
 #endif

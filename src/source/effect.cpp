@@ -25,6 +25,10 @@
 #include "source/skillparam.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "source/entctrl.h"
+#include "source/gamectrl.h"
+#include "system/libhit.h"
+#include "source/player.h"
 
 class ccLayer;
 class ccSkill;
@@ -441,19 +445,7 @@ static inline ccEffect* AllocEffect(int e)
     return ep;
 }
 
-void ccParticleHitMark(float* pos);
-void* ccParticleAdrs(int t);
-void ccParticleHeal(ccChar* cp, int);
-int ccCheckObjectSize(ccChar* cp);
 int checkEffAbilityColor(int ab);
-void ccTransPosW2P(float* p, float* w);
-float ccLandHitCheck(float* p, unsigned int mask);
-float ccLandHitCheck2(float* p, float depth, unsigned int mask);
-void normal2Angle(float* angle, float* normal);
-void ccTransPosP2W(float* w, float* p);
-void ccTransPosFW2LW(float* l, float* w);
-ccParticle* ccParticleSetup(int t, float* pos, int life, int x, ccParticleGenerator* gp);
-unsigned char ccCheckTarget(ccChar* cmnd);
 ccEffect* ccNewEffect(int e);
 ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level);
 void effSkillTornadeObjectPos(float* tpos, float* v, int atr, int level);
@@ -491,7 +483,6 @@ ccEffect* effRadiateSomething(float* p, float* r, float v, int atr, int n);
 ccEffect* effEggshellFragment(float* p, float* d, float v, float r, int n, int c);
 ccEffect* effPotFragment(float* p, float* d, float v, float r, int n, int c);
 ccEffect* effBoneFragment(float* p, float* d, float v, float r, int n, int c);
-ccSkillParam* ccGetSkillParam(int id);
 int ccSkillCheckType(ccSkillParam* sp);
 ccEffect* effHeal(ccChar* target, int level);
 ccEffect* effSkillStart(ccChar* tp, ccSkillParam* skp, int item, int sw);

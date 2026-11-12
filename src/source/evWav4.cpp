@@ -1,11 +1,6 @@
-// Event voice line tables (set 4): this set has no lines.
+#include "source/seWavTbl.h"
 
-class VOICE_DATA {
-public:
-    /* 0x00 */ int ofs;
-    /* 0x04 */ int siz;
-}; /* size 0x8 */
-typedef char check_size_VOICE_DATA[sizeof(VOICE_DATA) == 0x8 ? 1 : -1];
+// Event voice line tables (set 4): this set has no lines.
 
 VOICE_DATA* evVoiceDataVol4M[1] = { 0 };
 

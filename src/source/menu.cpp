@@ -1,4 +1,6 @@
 #include "include_asm.h"
+#include "source/evmng.h"
+#include "source/skill.h"
 
 #include "libvu0.h"
 #include "math.h"
@@ -50,7 +52,6 @@ ccMenuCtrl* ccMenu;
 
 extern ccSprite* menuWin;
 extern ccSprite* fontTex;
-void ccInitMenuWindow(ccLayer* layer);
 
 class ccStrParty {
 public:
@@ -127,7 +128,6 @@ extern signed short npcTradeRateTbl[][14];
 extern char* tradeMenuStr;
 int ccGetItemIcon(ccItemList* il);
 extern char* presentMenuHelp[6];
-int ccGetItemTradeRate(short* tbl, int category, int id);
 void ccSpcMessagePresentOtherFellow(ccChar* target);
 extern ccEvMsgData* breedTeachMsgTbl2[];
 extern ccEvMsgData* spcMsgPartyOut10[];
@@ -150,11 +150,8 @@ extern char* fountainNameStr;
 extern char* fountainMenuStr;
 extern short f_limitTbl[20];
 extern short* feTbl[10];
-void ccStoreSpcCondition();
 void ccSpcConditionEffectOFF();
 void ccSpcConditionEffectON();
-void ccClearConditionAllEnemy();
-void ccRestoreSpcCondition(ccChar* ch);
 extern char* breedingMenuStr;
 extern char* shopStr;
 extern char* serverStr;
@@ -164,10 +161,8 @@ extern char* chatMenuTag;
 extern char* gtMenuInfo;
 extern char* gtNewStr0;
 extern char* gtNewStr1[12];
-int ccAnalyzeEnemyList(int lsv, int ltp, int lrk);
 extern char* gateWordListMsg[];
 extern char* gtListMenuWarn;
-EVENTAREA_INFO* ccGetEventAreaInfo(int n);
 extern char* gtNewInfo[];
 extern char* gtTownMenuHelp[];
 extern char* gtTownMenuWarn;
@@ -242,8 +237,6 @@ extern float breederCamPos[][4];
 extern float breederCamView[][4];
 extern int cmndTargetFix;
 
-void fontOnFlip();
-void ccKanjiStrcat(char* s0, char* s1, int m);
 char* ccGetItemName(int category, int id);
 int ccGetItemPrice(int category, int id);
 int ccGetItemPrice(ccItemList* il);
@@ -252,40 +245,14 @@ ccEquipmentParam* ccGetEquipParam(int code);
 int ccGetItemIcon(int category, int id);
 int ccCheckItemUseful(int ca, int id);
 int ccCheckSkillUseful(int id);
-ccItemParam* ccGetItemParam(int code);
-int ccPgAdultCheck(int townNum, int pgType);
 char* ccGetItemName(ccItemList* il);
 void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn);
-int ccSkillCheck(ccChar* cp);
 static void ccThEquipMenu(ccTscb* tsm);
 static void ccThPartyAdd(ccTscb* tsm);
-char* ccGetItemComment(int category, int id);
-ccChar* ccCheckTargetTypeId(int type, int id);
-int ccCheckVoiceGrp(int id);
-void ccChangeEquipment(ccEquipment* eq, short* sl, int ca, int id, ccSpcParam* b);
-void ccSetBeffToCondition(ccCondition* con, ccBattleEffect* beff);
-void ccAddParamElement(ccCharParamElement* d, ccCharParamElement* s, int max, int min);
-ccEquipmentParam* ccGetEquipHeadParam(int id);
-ccEquipmentParam* ccGetEquipBodyParam(int id);
-ccEquipmentParam* ccGetEquipArmParam(int id);
-ccEquipmentParam* ccGetEquipLegParam(int id);
-ccEquipmentParam* ccGetEquipWeapon1Param(int id);
-ccEquipmentParam* ccGetEquipWeapon2Param(int id);
-ccEquipmentParam* ccGetEquipWeapon3Param(int id);
-ccEquipmentParam* ccGetEquipWeapon4Param(int id);
-ccEquipmentParam* ccGetEquipWeapon5Param(int id);
-ccEquipmentParam* ccGetEquipWeapon6Param(int id);
-void ccSkillRequest(ccChar* cp, ccChar* tp, int id);
 static void ccEquipChangeMenuSub(int n, ccCondition* con, ccCharParamElement* elm, short* skl, int ca, int id);
 static void ccThStrParty(ccTscb* tscb);
 static void ccThGtHackMenu(ccTscb* tsm);
-void ccSndGateHack(int f);
-void ccSetGtHack();
 void ccSpcMessageOpenTreasureBox();
-ccSkillParam* ccGetSkillParam(int id);
-ccEnemyParamData* ccGetEnemyParam(int i);
-void ccCtrlFlyFont(int t);
-int ccCalcTagPos(float (&pos)[4], int (&hv)[4], float* ofs);
 static inline void SetSpeedValue(ccChar* c, float v)
 {
     c->condition.speedValue = v;
@@ -294,17 +261,9 @@ static inline void SetConditionNum(ccChar* c, int n)
 {
     c->conditionNum = n;
 }
-int ccCheckObjectSize(ccChar* cp);
-void ccThDrainEnemy(void* t);
-unsigned int ccGetStreamFrame();
-signed short ccGetStreamNum();
 class ccEffect* effHeal(ccChar* target, int level);
 class ccEffect* effSkillStartEffect(ccChar* tp, int atr, int sw);
 class ccEffect* effAfterDrain(ccChar* target, int size);
-ccDamUprStr* ccEntryFlyFontNewExp(int, int, float*, ccChar*);
-ccDamUprStr* ccEntryFlyFontNewLevelDown(int col, float*, ccChar* ch);
-ccDamUprStr* ccEntryFlyFontNewMiss(float*, ccChar* ch);
-void fontOffFlip();
 static char** ccCheckMenuFaceName(int n);
 static char** ccCheckMenuFaceNameParty(int n);
 int ccGetNowMaxColor(int n, int m);

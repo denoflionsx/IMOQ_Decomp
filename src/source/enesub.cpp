@@ -19,13 +19,13 @@
 #include "system/libhit.h"
 #include "system/syslayer.h"
 #include "system/system.h"
+#include "source/skill.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 class ccDummyPosRotChunk;
 
 unsigned int hsv2rgb(unsigned int hsv);
-int ccSkillCheckTypeAttribute(int type);
 int ccCheckNameExtObject(const char* name);
 void ccPiLimit(float* rot);
 class ccEff;

@@ -83,4 +83,7 @@ void* ccMemalignB(unsigned int align, unsigned int size);
 void ccFree(void* adrs);
 int ccMemReduce(void* adrs, unsigned int newsize);
 
+void* operator new(usize size);
+void operator delete(void* adrs);
+
 #endif

@@ -16,6 +16,8 @@
 #include "system/libccs.h"
 #include "source/player.h"
 #include "math.h"
+#include "source/common.h"
+#include "source/skill.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
@@ -59,11 +61,7 @@ inline ccChar* PersonOf(ccChar* c)
 }
 
 void ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
-void ccHitMarkDisp(ccChar* v, ccChar* p);
-void ccEntryCmnd(ccChar* cmnd);
 void effSkillStart(ccChar* ch, int sid, int a, int b);
-void ccSkillRequestParam(ccChar* ch, ccChar* tg, int sid, int param);
-void ccItemSkillRequest(ccChar* ch, ccChar* tg, int sid, int param);
 
 struct Vec4 {
     float v[4];

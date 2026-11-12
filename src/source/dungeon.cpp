@@ -30,6 +30,7 @@
 #include "string.h"
 #include "cchalt.h"
 #include "math.h"
+#include "source/sdmng.h"
 
 class FOOT {
 public:
@@ -229,8 +230,6 @@ void waterUVModifi(ccObj* obj);
 extern "C" void ChangeClut__5ccEffFP11ccClutChunkP11ccClutChunk(ccEff* eff, ccClutChunk* clutChunk, ccClutChunk* check);
 extern "C" void HitDisable__5ccAnmFv(ccAnm* anm);
 extern "C" void ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(ccModel* model, ccTexChunk* tex, ccTexChunk* check);
-
-int ccGetItemEditCode(int code);
 
 unsigned char ccCheckActiveObject();
 unsigned char ccCheckActiveObject(int floor, int block);

@@ -1,5 +1,8 @@
 #include "system/sysmem.h"
 #include "system/system.h"
+#include "source/mcard.h"
+#include "source/mother.h"
+#include "system/cdvd.h"
 
 extern "C" {
 void mwInit(void);
@@ -13,16 +16,11 @@ struct ccTscb {
     short tid;
 };
 
-void ccCdInit();
-void InitCCSys();
 void ccLoad_SndModules();
 void ccSndInit();
-void ccMcardInit();
 void ccInitThread();
 void ccStartThread(void (*func)(void*), int prio, int stackSize);
 void ccPadThread(ccTscb* tscb);
-void ccThMother(void* arg);
-void ccAddPlayTime();
 
 extern ccTscb* tscbCtrl;
 extern ccSystem* ccSys;

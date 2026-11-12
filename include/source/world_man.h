@@ -227,4 +227,8 @@ int ccCheckEventAreaNum(int w0, int w1, int w2);
 EVENTAREA_INFO* ccGetEventAreaInfo(int num);
 void MoveTexture(MOVETEX* tex, ccStream* ccs);
 
+void ccThFieldDisp(void* data);
+void fieldSel();
+void dungeonSel();
+
 #endif

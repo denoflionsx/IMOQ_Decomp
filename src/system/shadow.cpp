@@ -147,8 +147,6 @@ public:
 extern char D_0[];
 extern char D_2E90[];
 
-int _ccCheckBoundingBoxEx(float vec[][4], ccView* view, float localScreen[][4], int func);
-
 static inline void SetDmaTag(sceDmaTag* t, int id, int qwc)
 {
     *(u_long128*)t = 0;

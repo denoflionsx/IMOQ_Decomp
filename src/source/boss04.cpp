@@ -30,6 +30,7 @@
 #include "system/system.h"
 #include "system/thread.h"
 #include "source/areab0.h"
+#include "source/bosseff.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
@@ -189,20 +190,7 @@ public:
 typedef char check_size_ccBoss04[sizeof(ccBoss04) == 0x29580 ? 1 : -1];
 #endif
 
-void ccSeOnNote(int code, char note);
-void ccEntryCmnd(ccChar* cmnd);
-void ccBoss03BlurParamCB(float*, float*, unsigned int*);
-int ccBossEffForceGeneratorCreate(float* pos, float* rot, float spd, float r, float h, int n, int life, int type);
-int ccBossEffAutoSamonRingCreate(float* pos, float* dirc, float* param, int n);
-int ccBossEffIceBreakCreate(float* pos, float scale);
 ccEffect* effSkillStart(ccChar* ch, int id, int p0, int p1);
-void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
-void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
-void ccBossEffMagicSquareCreate(float* pos, int type);
-int ccBossEffRockTowerCreate(float* pos, int n);
-int ccBossEffThunderStormCreate(float* pos, float r, int n);
-int ccBossEffMeteoSwormCreate(float* pos, float* tpos, int n, float r, float h, float (*view)[4]);
-ccIBossEff* ccGetBossEffAdrs(int id);
 
 inline void OpenDrainMenu(ccMenuCtrl* m, int n)
 {

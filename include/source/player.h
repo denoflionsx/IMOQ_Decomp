@@ -4,6 +4,8 @@
 #include "libvu0.h"
 #include "source/spcchar.h"
 
+class ccSpcChar;
+
 class ccAnm;
 
 class ccPlayer : public ccSpcChar {
@@ -86,5 +88,8 @@ int ccTransPosW2P(float* p, float* w);
 int ccTransPosFW2LW(float* lw, float* fw);
 int ccTransPosP2W(float* w, float* p);
 int ccCheckGtHackAnm();
+
+ccSpcChar* ccPlayerStart(int listNum, int cmd);
+int ccPlayerMenuCheck();
 
 #endif

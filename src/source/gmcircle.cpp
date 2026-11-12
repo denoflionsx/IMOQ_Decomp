@@ -4,6 +4,7 @@
 #include "source/calc.h"
 #include "source/ccSaveData.h"
 #include "source/common.h"
+#include "source/dfcomplete.h"
 #include "source/entctrl.h"
 #include "source/gamectrl.h"
 #include "source/gimmick.h"
@@ -21,8 +22,6 @@
 typedef u128 u_long128;
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
-
-void ccThDfComp(ccTscb* tscb);
 
 class ccMcPart {
 public:

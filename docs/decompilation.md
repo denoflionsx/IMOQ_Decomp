@@ -1110,6 +1110,16 @@ order at every such call. What the node reads:
 Function bodies overwrite the arena start themselves, so this residue reaches only
 default-argument nodes.
 
+A nonzero byte is often the second byte of a pointer into the compiler's permanent heap
+(a node reads byte 1 of the word 4 bytes into it). Every declaration parsed earlier
+moves that heap, so the byte passes through zero once in 256 values, and a header change
+can flip a call that has nothing to do with it: adding 240 prototypes to headers turned
+`254` into `0` under the `5.0f` of `ccBossKyvia02`'s `StopBoss` helper and under one
+`EntryFlash3` default in `audio.cpp`. After header work, compare every function with a
+matching tree, not only the checksums of the units touched; repair a flipped call with
+a neutral spelling (`this->`, how many trailing arguments are written, one helper calling
+another), or leave that unit's includes as they were.
+
 `ccScFade::EntryFlash` shows it. Retail sets `$f12`, `$f14`, `$f13`, `$f15` in that
 order at all 113 calls that pass the rectangle (0, 0, 512, 384), in 24 units; calls
 that have to write a rectangle (448 high) vary. One declaration with default arguments

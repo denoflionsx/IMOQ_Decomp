@@ -16,6 +16,9 @@
 #include "source/mother.h"
 #include "stdlib.h"
 #include "string.h"
+#include "source/menuwin.h"
+#include "source/effect.h"
+#include "source/sndlib.h"
 
 static inline spointer GetParam(ccTscb* t, int i)
 {
@@ -44,25 +47,6 @@ static inline float StrRandF(float sc)
 
 class BossSkillName;
 class ccBufferShade_sc;
-
-class ccRasterNoize {
-public:
-    /* 0x00 */ ccLayer* layer;
-    /* 0x04 */ signed short y;
-    /* 0x06 */ signed short h;
-    /* 0x08 */ unsigned int color;
-    /* 0x0C */ unsigned short tbp0;
-    /* 0x0E */ unsigned short tbw;
-    /* 0x10 */ unsigned short tpsm;
-    /* 0x12 */ signed short ampli[32];
-
-    void Init(ccLayer* l_layer);
-    void SetYH(int l_y, int l_h);
-    void SetY(int l_y);
-    void SetTex(unsigned int fx, unsigned int fy);
-    void SetNoize(int max);
-    void MakePacket();
-}; /* size 0x54 */
 
 class ccRasterNoizeSD : public ccRasterNoize {
 public:
@@ -891,11 +875,7 @@ static inline ccAnmNote* GetEventExNote(unsigned int& param)
     return 0;
 }
 
-void ccSndStreamSE(ccAnmNote* anmNote);
-
 class ccEffect;
-ccEffect* effHitMarkStr(float* pos, float* rot, ccLayer* layerPtr);
-ccEffect* effTransferStr(float* pos, float offZ, ccLayer* layerPtr);
 
 static inline ccStream* GetSceneStream(const char* name)
 {

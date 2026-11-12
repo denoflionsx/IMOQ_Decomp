@@ -31,6 +31,7 @@
 #include "system/system.h"
 #include "system/thread.h"
 #include "source/areab0.h"
+#include "source/bosseff.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
@@ -203,23 +204,12 @@ inline int IsBossEffValid(ccIBossEff* eff)
     return _g_bossEffManager->IsValidAdrs(eff);
 }
 
-ccIBossEff* ccGetBossEffAdrs(int id);
-int ccBossEffDeadCreate(float* pos, float* dirc, int n);
-void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
-void ccAddParamElement(ccCharParamElement* d, ccCharParamElement* s, int max, int min);
-void effProtect(ccChar* ch, int sw, int type);
 ccEffectElement* effResistantShield(ccChar* ch, int type, int t);
 int ccSkillCheckType(int id);
 class ccDamUprStr;
 ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
-void ccHitMarkDisp(ccChar* v, ccChar* p);
 extern int compulsionGameOver;
-void ccEntryCmnd(ccChar* cmnd);
 ccEffect* effSkillStart(ccChar* ch, int id, int p0, int p1);
-void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
-void ccSeOnNote(int code, char note);
-void ccClearSpcCondition();
-int ccBossEffFinalPhotonFlashCreate(float* pos);
 
 // For party member n
 inline void OpenBossMenu(ccMenuCtrl* m, int stream, int n)

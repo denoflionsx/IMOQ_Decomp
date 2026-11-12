@@ -25,6 +25,8 @@
 #include "system/thread.h"
 #include "math.h"
 #include "stdlib.h"
+#include "source/common.h"
+#include "source/bosseff.h"
 
 extern int compulsionGameOver;
 extern ccChar* cmndPcRoot;
@@ -34,11 +36,6 @@ extern ccParticleGeneratorParam MissileSmokeGenerator[];
 extern ccParticleForceFieldParam MissileSmokeForceField[];
 extern ccParticleForceFieldParam KyviaGeneratorForceField[];
 extern ccParticleForceFieldParam KyviaDmgGeneratorForceField[];
-
-void ccClearSpcCondition();
-void ccSeOnNote(int code, char note);
-int ccBossEffMagicalBallCreate(float r, float* pos, ccBossBlur* blur, int (*func)(float*, int));
-int ccBossEffMeteoriteMissileCreate(float (*pos)[4], float r, int n, int type, int (*func)(float*), ccBossCam* cam);
 
 static inline void SetForbid(short f, ccMenuCtrl* m)
 {
@@ -180,9 +177,6 @@ public:
     /* 0x10C */ unsigned char EndFlg;
 }; /* size 0x110 */
 
-int ccBossEffThunderboltCreate(float* vec, int time, int ran, short num, ThunderData* dat);
-ccIBossEff* ccGetBossEffAdrs(int id);
-
 class HeDataSet {
 public:
     /* 0x00 */ ccBossBlur* blur;
@@ -191,8 +185,6 @@ public:
     /* 0x0C */ ccChar* target;
     /* 0x10 */ int KyviaLV;
 }; /* size 0x14 */
-
-int HellSpecialExpressCreate(float* pos, HeDataSet* data);
 
 class ccBossKyvia04 : public ccBoss {
 public:

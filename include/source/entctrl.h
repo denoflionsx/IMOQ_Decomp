@@ -5,6 +5,8 @@
 #include "source/common.h"
 #include "source/filelib.h"
 
+class ccChar;
+
 class ccAnm;
 class ccClump;
 class ccStream;
@@ -143,5 +145,21 @@ public:
     /* 0x00 */ int* list;
     /* 0x04 */ int num;
 }; /* size 0x8 */
+
+int ccCheckActiveEnemy();
+unsigned char ccCheckFountain();
+int ccCheckObjectSize(ccChar* tptr);
+int ccCheckMiddleBoss(int lid);
+void ccGetEnemyRace(int id, int* race, int* raceId);
+unsigned char ccCheckDrainEnemy(int id);
+int ccGetDrainId(int id);
+void ccClearConditionAllEnemy();
+void ccGetNameBossAnm(char* sp, char* dp);
+void ccInitRegisterAll();
+void ccRegisterEnemyOne(int lid);
+void ccRegisterEnemyList(int lsv, int ltp, int lrk);
+int ccAnalyzeEnemyList(int lsv, int ltp, int lrk);
+void ccRegisterGimmick(int lid);
+void ccThDrainEnemy(void* data);
 
 #endif

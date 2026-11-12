@@ -23,6 +23,8 @@
 #include "system/syshelper.h"
 #include "system/thread.h"
 #include "math.h"
+#include "source/common.h"
+#include "source/bosseff.h"
 
 extern int compulsionGameOver;
 extern ccParticleGeneratorParam KyviaDmgGenerator[];
@@ -31,11 +33,6 @@ extern ccParticleGeneratorParam KyviaGenerator[];
 extern ccParticleForceFieldParam KyviaGeneratorForceField[];
 extern ccParticleGeneratorParam MissileSmokeGenerator[];
 extern ccParticleForceFieldParam MissileSmokeForceField[];
-
-void ccClearSpcCondition();
-void ccSeOnNote(int code, char note);
-int ccBossEffMagicalBallCreate(float r, float* pos, ccBossBlur* blur, int (*func)(float*, int));
-int ccBossEffMeteoriteMissileCreate(float (*pos)[4], float r, int n, int type, int (*func)(float*), ccBossCam* cam);
 
 static inline void SetForbid(short f, ccMenuCtrl* m)
 {
@@ -49,7 +46,7 @@ static inline void StopMotion(ccBoss* boss, float rate)
 
 static inline void StopBoss(ccBoss* boss)
 {
-    boss->SpdDown(0.0f, 5.0f);
+    StopMotion(boss, 5.0f);
 }
 
 static inline void SetDistSW(ccParticleGenerator* gp, int f)
@@ -161,9 +158,6 @@ public:
     /* 0x108 */ int Time;
     /* 0x10C */ unsigned char EndFlg;
 }; /* size 0x110 */
-
-int ccBossEffThunderboltCreate(float* vec, int time, int ran, short num, ThunderData* dat);
-ccIBossEff* ccGetBossEffAdrs(int id);
 
 class ccBossKyvia03 : public ccBoss {
 public:

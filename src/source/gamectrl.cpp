@@ -23,6 +23,8 @@
 #include "source/skill.h"
 #include "source/world_man.h"
 #include "system/thread.h"
+#include "source/entctrl.h"
+#include "source/sndlib.h"
 
 class ccRecoveryReq {
 public:
@@ -72,10 +74,6 @@ void ccInitRecoveryReq();
 void ccCtrlRecoveryReq();
 void ccInitFlyFont();
 int ccLoadDispCheck();
-int ccPlayerMenuCheck();
-void ccClearConditionAllEnemy();
-void ccSndGameOver();
-void ccSkillRequest(ccChar* cp, ccChar* tp, int id);
 
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {

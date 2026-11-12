@@ -1,7 +1,5 @@
-void ccSetColor(float* vec, unsigned int col, float rate);
-void a2m(float (*m)[4], float* axis);
-void m2a(float* a, float (*m)[4]);
-void ccSetBlendColor(float* vec, unsigned int col0, unsigned int col1, float rate);
+#include "system/libcc3d.h"
+#include "system/sysaxis.h"
 
 unsigned int ccAnmCtrlColor_GetSize(unsigned int flag)
 {

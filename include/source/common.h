@@ -276,4 +276,32 @@ public:
 ccGimmickParam* ccGetGimmickParam(int i);
 ccNpcParam* ccGetNpcParam(int i);
 
+void ccStoreSpcCondition();
+void ccRestoreSpcCondition(ccChar* ch);
+void ccClearSpcCondition();
+void ccAddParamElement(ccCharParamElement* d, ccCharParamElement* s, int limMax, int limMin);
+void ccAddBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int limMax, int limMin);
+void ccAddAttribute(ccAttribute* d, ccAttribute* s, int limMax, int limMin);
+void ccAddTolerance(ccTolerance* d, ccTolerance* s, int limMax, int limMin);
+void ccSetBeffToCondition(ccCondition* d, ccBattleEffect* s);
+ccEnemyParamData* ccGetEnemyParam(int i);
+ccSkillParam* ccGetSkillParam(int i);
+ccItemParam* ccGetItemParam(int i);
+ccEquipmentParam* ccGetEquipHeadParam(int i);
+ccEquipmentParam* ccGetEquipBodyParam(int i);
+ccEquipmentParam* ccGetEquipArmParam(int i);
+ccEquipmentParam* ccGetEquipLegParam(int i);
+ccEquipmentParam* ccGetEquipWeapon1Param(int i);
+ccEquipmentParam* ccGetEquipWeapon2Param(int i);
+ccEquipmentParam* ccGetEquipWeapon3Param(int i);
+ccEquipmentParam* ccGetEquipWeapon4Param(int i);
+ccEquipmentParam* ccGetEquipWeapon5Param(int i);
+ccEquipmentParam* ccGetEquipWeapon6Param(int i);
+ccEquipmentParam* ccGetJobWeaponParam(int job, int i);
+int ccGetJobWeaponCategory(int job);
+void ccExpDistributor(short lv);
+void ccHitMarkDisp(ccChar* v, ccChar* p);
+int ccCheckConditionSkillSuccess(ccChar* t, int s);
+void ccSetLevelParam(ccSpcParam* p, int lvs);
+
 #endif

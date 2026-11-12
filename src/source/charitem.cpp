@@ -1,12 +1,6 @@
-// Characters' item lists.
+#include "source/ccSaveData.h"
 
-class ccItemList {
-public:
-    /* 0x00 */ short id;
-    /* 0x02 */ char category;
-    /* 0x03 */ char num;
-}; /* size 0x4 */
-typedef char check_size_ccItemList[sizeof(ccItemList) == 0x4 ? 1 : -1];
+// Characters' item lists.
 
 ccItemList playerDefaultItemList[24] = {
     { 0, 10, 5 },

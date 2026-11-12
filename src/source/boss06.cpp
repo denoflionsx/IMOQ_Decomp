@@ -27,6 +27,7 @@
 #include "system/system.h"
 #include "system/thread.h"
 #include "source/areab0.h"
+#include "source/bosseff.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
@@ -124,16 +125,7 @@ typedef char check_size_ccBoss06[sizeof(ccBoss06) == 0x293d0 ? 1 : -1];
 class ccDamUprStr;
 
 ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
-void ccHitMarkDisp(ccChar* v, ccChar* p);
-void ccClearSpcCondition();
-void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
-int ccBossEffLaserShotCreate(float* pos, float* tpos, float speed);
-void ccBoss03BlurParamCB(float*, float*, unsigned int*);
-void ccEntryCmnd(ccChar* cmnd);
-void ccBossEffLightBallShockCreate(float* pos);
 ccEffect* effSkillStart(ccChar* ch, int id, int p0, int p1);
-void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
-ccIBossEff* ccGetBossEffAdrs(int id);
 extern int compulsionGameOver;
 
 inline short MaxHPOf(ccChar* c)

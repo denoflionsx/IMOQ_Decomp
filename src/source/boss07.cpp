@@ -25,6 +25,7 @@
 #include "system/libccs2.h"
 #include "system/thread.h"
 #include "source/areab0.h"
+#include "source/bosseff.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
@@ -133,18 +134,9 @@ extern ccScFade* scFadeDef;
 extern ccFont* font;
 extern WORLD_MAN* worldman;
 
-void ccBoss03BlurParamCB(float*, float*, unsigned int*);
-ccIBossEff* ccGetBossEffAdrs(int id);
-int ccBossEffPhantomCreate(float* pos, float dirc);
-int ccBossEffSpikeRainCreate(ccChar* target, ccChar* owner, void (*callback)(ccChar*, float*, int));
-void ccBossEffEruptionCreate(float* pos, short type, float size, float h);
-void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
-void ccBossEffTransEffectCreate(float* pos);
 ccEffect* effSkillStart(ccChar* ch, int id, int p0, int p1);
 void effResistantShield(ccChar* ch, int type, int t);
 int ccSkillCheckType(int id);
-void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
-void ccEntryCmnd(ccChar* cmnd);
 
 inline void OpenBossMenu(ccMenuCtrl* menu, int stream, int member)
 {

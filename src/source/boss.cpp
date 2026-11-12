@@ -31,6 +31,8 @@
 #include "system/sysview.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "source/boss02.h"
+#include "source/bosseff.h"
 
 extern "C" int _AnimateFrame__5ccAnmFUi(ccAnm* anm, unsigned int frame);
 
@@ -40,11 +42,8 @@ extern "C" void ClearCondition__6ccCharFv(ccChar* ch);
 
 class ccDamUprStr;
 ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
-void ccHitMarkDisp(ccChar* v, ccChar* p);
-void ccClearSpcCondition();
 extern int compulsionGameOver;
 extern ccChar* cmndPcRoot;
-ccChar* ccSearchNearPerson(ccChar* ch, int type, int n, float radius);
 
 class ccBossEffCinemaFade;
 
@@ -66,7 +65,6 @@ extern ccSkillParam BossSkillTbl[61];
 extern "C" int CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(ccChar* ch, ccChar* t, ccSkillParam* s, float mag, int h);
 
 void ccThBoss01(ccTscb* tscb);
-void ccThBoss02(ccTscb* tscb);
 void ccThBoss03(ccTscb* tscb);
 void ccThBoss04(ccTscb* tscb);
 void ccThBoss05(ccTscb* tscb);
@@ -77,9 +75,6 @@ void ccThKyvia01(ccTscb* tscb);
 void ccThKyvia02(ccTscb* tscb);
 void ccThKyvia03(ccTscb* tscb);
 void ccThKyvia04(ccTscb* tscb);
-void ccThBossEffect(void* p);
-int ccBossEffDeadCreate(float* pos, float* dirc, int n);
-ccIBossEff* ccGetBossEffAdrs(int id);
 static void bossAffectFunc(ccChar* ch);
 
 static const float sAreaSize = 3000.0f;

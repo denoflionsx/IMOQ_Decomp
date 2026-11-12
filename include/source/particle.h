@@ -3,6 +3,10 @@
 
 #include "libvu0.h"
 
+class ccParticle;
+
+class ccChar;
+
 class ccLayer;
 
 class ccParticleGeneratorParam {
@@ -142,5 +146,21 @@ public:
     unsigned short anm : 4;
     unsigned short pat : 8;
 }; /* size 0x2 */
+
+void ccThParticle(void* data);
+void ccParticleHitMark(float* pos);
+void ccParticleHeal(ccChar* cp, int);
+void ccParticleAttributeCritical(ccChar* target);
+void startParticleEffect(ccChar* cp, int num);
+void startParticleEffect2(float (*s)[4], float (*e)[4], int num, int* sw);
+ccParticle* ccParticleSetup(int t, float* p, int life, int pat, ccParticleGenerator* gp);
+void* ccParticleAdrs(int t);
+void ccParticleCritical(ccChar* target);
+void ccParticleDying(ccChar* target);
+void ccParticleNoDamage(ccChar* target);
+void ccParticleAttributeGuard(ccChar* target, ccChar* attacker);
+ccConditionEffect* setConditionEffect(ccChar* cp);
+void killConditionEffect(ccConditionEffect* ep);
+void deleteConditionEffect(ccConditionEffect* ep);
 
 #endif

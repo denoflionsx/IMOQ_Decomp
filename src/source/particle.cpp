@@ -18,6 +18,9 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "source/effect.h"
+#include "source/gamectrl.h"
+#include "system/libhit.h"
 
 class ccParticle {
 public:
@@ -180,9 +183,6 @@ void ccParticleCtrlAddGenerator(ccParticleGenerator* gp);
 void ccParticleCtrlParticleCountUp();
 ccParticle* ccParticleCtrlGenerateParticle();
 ccParticle* ccParticleSetup(int t, float* pos, int life, int x, ccParticleGenerator* gp);
-ccEffect* ccNewEffect(int e);
-ccEffect* effAbilityUp(ccChar* tp, int ab);
-ccEffect* effAbilityDown(ccChar* tp, int ab);
 extern ccLayer* effSBL;
 
 static inline float* PosOf(ccChar* c)
@@ -210,9 +210,6 @@ int strEffectStopFlag;
 float DEG2RAD(short d);
 int RAD2DEG(float r);
 int ccCheckCameraDeg(float* pos, short pdeg);
-void normal2Angle(float* angle, float* normal);
-void ccSetQuaternion(float* q, float* v, float w);
-void ccQuaternionToMatrix(float (*m)[4], float* q);
 
 // Stores VU0's zero register
 inline void ClearVector(float* v)
@@ -658,12 +655,6 @@ void ccParticleNoDamage(ccChar* target)
         eff->layer = effSBL;
     }
 }
-
-ccEffect* effAttributeGuard(ccChar* target, ccChar* attacker);
-ccEffect* effAttributeCritical(ccChar* target);
-int effCheckAttributeGuardEntry(ccChar* tp);
-int effAddAttributeGuardEntry(ccChar* tp);
-unsigned char ccCheckTarget(ccChar* cmnd);
 
 // Critical-hit sparks, tinted by target attribute
 void ccParticleAttributeCritical(ccChar* target)

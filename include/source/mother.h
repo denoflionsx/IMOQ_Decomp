@@ -117,4 +117,15 @@ extern int volumeNum __attribute__((section(".data")));
 extern unsigned char ResetOpFlg;
 extern ccGame* game;
 
+void ccResetPlayTime();
+void ccAddPlayTime();
+void ccThMother(void* data);
+int ccLoadOverlay(int num, char* fn);
+void ccSetFileListTown();
+void ccSetFileListTownDel();
+void ccSetFileListField();
+void ccSetFileListFieldDel();
+void ccSetFileListDungeon();
+void ccSetFileListDungeonDel();
+
 #endif

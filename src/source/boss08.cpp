@@ -29,6 +29,7 @@
 #include "system/system.h"
 #include "system/thread.h"
 #include "source/areab0.h"
+#include "source/bosseff.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
@@ -361,32 +362,18 @@ static int boss08ActNormalTbl[15] = { 2, 60, 3, 15, 8, 2, 150, 14, 2, 150, 1, 15
 ccBoss08* ccBoss08::cmn_thisPtr;
 
 int ccCheckParticleGenerator(ccParticleGenerator* gp);
-void ccBossEffPollenCreate(float* pos);
-void ccSkillRequest(ccChar* cmnd, ccChar* target, int id);
-ccSkillParam* ccGetBossSkillParam(int skillID);
-ccIBossEff* ccGetBossEffAdrs(int id);
-int ccBossEffFlushCreate(float* pos, float size, float h);
 ccEffectElement* effExplode3(float* pos, float* vec, float scale, int type);
 class ccDamUprStr;
 ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
 ccDamUprStr* ccEntryFlyFontNum(int col, int num, float* pos, float sx, float sy, int dy);
-void ccHitMarkDisp(ccChar* v, ccChar* p);
 extern int compulsionGameOver;
 extern "C" void ClearCondition__6ccCharFv(ccChar* c);
 extern "C" void CalcReal__6ccCharFi(ccChar* ch, int n);
 ccEffectElement* effResistantShield(ccChar* ch, int type, int t);
 int ccSkillCheckType(int id);
-int ccCalcTagPos(float (&pos)[4], int (&scr)[4], float* offset);
-void ccEntryCmnd(ccChar* cmnd);
 void startParticleGenerator(ccParticleGenerator* gp);
 extern ccParticleGeneratorParam g_seedShotSmokeGen[];
 extern ccParticleForceFieldParam g_seedShotSmokeFF[];
-int ccBossEffEnergyGrowCreate(float* pos, float* gp, float* vp, float* rp, float* fp, int life, int se);
-void ccBossEffFinalPhotonFlashCreate(float* pos);
-int ccBossEffAutoSamonRingCreate(float* pos, float* rot, float* prm, int n);
-int ccBossEffDeadCreate(float* pos, float* dirc, int n);
-void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
-void ccBossEffWaveCreate(float* pos, void (*func)(ccAnm*, float*));
 extern ccParticleGeneratorParam g_energyChargeGenerator[];
 extern ccParticleForceFieldParam g_energyChargeForceField[];
 void ccThBoss08b_Main(ccTscb* tscb);

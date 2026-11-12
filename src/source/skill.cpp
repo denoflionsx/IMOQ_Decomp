@@ -25,6 +25,7 @@
 #include "math.h"
 #include "string.h"
 #include "stdlib.h"
+#include "source/entctrl.h"
 
 class ccSkill;
 
@@ -142,33 +143,11 @@ ccEffectElement* ccFallElementGenerate(ccSkill* skillPtr, int atr, int level);
 ccEffectElement* ccConvergenceElementGenerate(ccSkill* skillPtr, int attr, int level);
 ccEffectElement* ccUpheavalElementGenerate(ccSkill* skillPtr, int level);
 ccEffectElement* ccSummonsElementGenerate(ccSkill* skillPtr, int attr, int level);
-ccEffect* ccNewEffect(int e);
-int effMagicAttackSign(ccChar* tp, int atr);
-ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr);
-ccEffect* effSkillChargeObject(ccChar* tp, int atr, int lvl);
 ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level);
-ccEffect* effRadiateSomething(float* p, float* r, float v, int atr, int n);
-ccEffect* effSmokeElectric(float* p, float* r, float v, float s, int n);
-ccEffect* effSmokeIce(float* p, float* r, float v, float s, int n);
-ccEffect* effSmokeLeaf(float* p, float* r, float v, float s, int n);
-ccEffect* effSmokeSmoke(float* p, float* r, float v, float s, int n);
-ccEffect* effSmokeSparks(float* p, float* r, float v, float s, int n);
-void effSkillBreakSE(float* pos, int attr);
-ccEffect* effSBLockon(float* p);
-ccEffect* effSummonsElement(float* p, float ofs, float dd, int atr, int sp);
-ccEffect* effSummonsRing(float* p, int atr, int lvl, int sw);
-ccEffect* effTCDrillMissile(float* p, float* c, int size);
-void startParticleEffect(ccChar* cp, int num);
-int ccCheckObjectSize(ccChar* tptr);
-void effSkillTornadeSmoke(float*, float*, int, int);
-void ccSeOn3DNote(int, float*, char);
 short FallSystemLevelTbl[4] = { 1, 2, 3, 4 };
 short fsDelay[4] = { 0, 20, 17, 15 };
 extern ccParticleGeneratorParam particleGeneratorTbl[];
 
-void ccParticleAttributeCritical(ccChar*);
-ccEnemyParamData* ccGetEnemyParam(int);
-void ccWordsPlay(int, ccChar*);
 extern "C" int CheckCharAttribute__6ccCharFi(ccChar*, int);
 
 class ccSkill {
@@ -227,7 +206,6 @@ ccSkill* SkillEntryTail;
 ccStream* xnote_ccs;
 extern ccChar* cmndPcRoot;
 extern ccChar* cmndEneRoot;
-int ccTransPosW2P(float*, float*);
 
 void ccThSkill(void*);
 void ccThSkillDelete(void*);
@@ -270,19 +248,11 @@ int ccSkillModifyCondition(ccChar*, ccChar*, int, int, int);
 int ccSkillModifyCondition(ccChar*, float*, int, int, int, int);
 void _ccSkillModifyCondition(ccChar*, ccChar*, int);
 int ccCheckTargetConditionBySkill(ccChar*, int);
-void effPhysicalSkillHitShockWave(float*, int);
-void effHealSkill(ccChar*, int);
-ccEffect* effCure(ccChar*);
-ccEffect* effSanity(ccChar*);
-ccEffect* effResurrect(ccChar*);
 ccEffect* effSkillStart(ccChar*, int, int, int);
-int ccCheckConditionSkillSuccess(ccChar*, int);
 class ccDamUprStr;
 ccDamUprStr* ccEntryFlyFontNew(int, int, float*, ccChar*, float, float);
 extern "C" int CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(ccChar*, ccChar*, ccSkillParam*, float, int);
-void ccSeSetParamSPC(unsigned int, ccChar*);
 
-ccSkillParam* ccGetSkillParam(int);
 int ccSkillCheckType(int);
 
 void ccThSkill(void* data)

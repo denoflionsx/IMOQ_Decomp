@@ -16,6 +16,8 @@
 #include "system/system.h"
 #include "system/thread.h"
 #include "system/ungzip.h"
+#include "source/effect.h"
+#include "source/particle.h"
 
 class ccStreamLoadOnmTbl {
 public:
@@ -173,12 +175,9 @@ extern int strEffectStopFlag;
 ccStreamLoadPlay* strPtr;
 static int streamEndFlag;
 
-void ccThParticle(void*);
-void ccThEffectStr(void*);
 void ccInitStreamDemoThread();
 void ccEndStreamDemoThread();
 void ccSetStreamDemoThread(ccStream* s);
-void ccSndStreamCtrl(int code, STREAMDATA* sd, int mode);
 ccStreamLoadPlay* ccStreamInit(int code);
 
 static signed short ccCheckReadBlock()

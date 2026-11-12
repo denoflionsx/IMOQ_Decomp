@@ -29,6 +29,9 @@
 #include "string.h"
 #include "stdlib.h"
 #include "stdio.h"
+#include "system/libhit.h"
+#include "source/areabk0.h"
+#include "source/bosseff.h"
 
 inline void ccOmniLight::SetColor(unsigned int col, float rate)
 {
@@ -404,19 +407,6 @@ public:
     virtual void Draw();
 }; /* size 0x50 */
 typedef char check_size_ccBossEffEnergyGrow2[sizeof(ccBossEffEnergyGrow2) == 0x50 ? 1 : -1];
-
-class ThunderData {
-public:
-    /* 0x0 */ float DefaultAngle;
-    /* 0x4 */ float RandAngle;
-    /* 0x8 */ int DefaultScale;
-    /* 0xC */ int RandScale;
-    /* 0x10 */ int Mode;
-    /* 0x14 */ unsigned char EFF_SW;
-    /* 0x20 */ sceVu0FVECTOR RndPoint;
-    /* 0x30 */ sceVu0FVECTOR OffSet;
-}; /* size 0x40 */
-typedef char check_size_ThunderData[sizeof(ThunderData) == 0x40 ? 1 : -1];
 
 class ccBossEffThunderbolt : public ccIBossEff {
 public:
@@ -1456,23 +1446,16 @@ extern ccParticleForceFieldParam g_pollenFF[];
 extern ccParticleForceFieldParam MissileSmokeForceField[];
 extern ccParticleGeneratorParam BurstSmokeGenerator[];
 extern ccParticleForceFieldParam BurstSmokeForceField[];
-float ccHitCheckLM(float* sp, float* ep, unsigned int mask);
 int ccBossEffMagicSquareCreate(float* pos, int type);
 int ccBossEffExplodeCreate(float* pos);
 int ccBossEffExplode2Create(float* pos);
 int ccBossEffLightCreate(float* vec, int mode, int time, int delay);
 int ccBossEffAutoSamonRingCreate(float* pos, float* dirc, float* param, int type);
 int ccBossEffThunder3Create(float (*sp)[4], float (*ep)[4], float scale, int life, int sync, int col);
-void ccSeOnNote(int code, char note);
 int checkPartyAnnihilation();
-int ccTransPosW2P(float*, float*);
 void ccEnemyEffDust(float*, int, float);
 class ccEffect;
-ccEffect* effIceRock(float*, float*, float, float, int);
-ccEffect* effSmokeRock(float*, float*, float, int, int, int);
-ccEffect* effFlareRing(float*, int);
 ccEffectElement* effExplode3(float*, float*, float, int);
-ccEffect* effRadiateSomething2(float*, float*, float, int, int);
 int ccBossEffWaveShockCreate(float*, float*, float);
 void ccThBossEffectDelete(void*);
 

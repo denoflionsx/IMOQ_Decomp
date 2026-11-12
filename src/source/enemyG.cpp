@@ -129,7 +129,6 @@ static ccEnemyDustInfo egg1DustInfo[5] = {
     { 7, 6, 30, 0, 50, 100, 3.0f, 10.0f, { -70.0f, -180.0f, 0.0f, 1.0f } },
 };
 
-void ccEntryCmnd(ccChar* cmnd);
 static void ccDestEnemyG(ccEntryObj* obj);
 
 ccChar* ccEntryEnemyG(ccEntry* ent)

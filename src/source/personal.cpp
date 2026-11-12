@@ -1,4 +1,6 @@
 #include "include_asm.h"
+#include "source/evmng.h"
+#include "source/skill.h"
 
 // Auto-inlined wrappers also inline their helpers
 #pragma inline_depth(4)
@@ -128,8 +130,6 @@ extern char* arriveSigmaMessages[];
 extern char* arriveOmegaMessages[];
 extern char* arriveThetaMessages[];
 
-int ccCheckTargetConditionBySkill(ccChar* tp, int sid);
-void ccSkillRequest(ccChar* p, ccChar* tp, int sid);
 int ccSkillCheckType(int id);
 int ccSkillCostCheck(ccChar* p, int sid);
 int ccAISysMsgDeleteDelay(unsigned int n, unsigned short s, unsigned short r);
@@ -140,13 +140,9 @@ void ccThAISystemDelete(void*);
 ccChar* ccAISysMsgCheckEntryChar(int n);
 int ccAISysMsgSend(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime);
 int ccAISysMsgSendP(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, int param, void* ptr);
-ccSkillParam* ccGetSkillParam(int id);
-ccItemParam* ccGetItemParam(int id);
 int ccSkillCheckType(ccSkillParam* param);
-int ccCheckGtHack();
 // Member of ccChar that common.h hides from other units
 extern "C" int CheckCharAttribute__6ccCharFi(ccChar*, int);
-int ccSkillRecoveryCheck(int sid);
 void disbandSpc(int spcID);
 ccEquipmentParam* ccGetEquipParam(int type, int id);
 int ccSkillAttributeCheck(int id);

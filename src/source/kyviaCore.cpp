@@ -18,6 +18,7 @@
 #include "source/world_man.h"
 #include "source/area.h"
 #include "source/player.h"
+#include "source/common.h"
 
 inline void SetSyncPos(ccParticleGenerator* gp, float* p)
 {
@@ -59,9 +60,7 @@ inline void CopyPosOf(float* d, ccChar* c)
 
 class ccDummyPosChunk;
 
-void ccEntryCmnd(ccChar* cmnd);
 void ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
-void ccHitMarkDisp(ccChar* v, ccChar* p);
 int ccSkillCheckType(int id);
 void effResistantShield(ccChar* ch, int type, int t);
 

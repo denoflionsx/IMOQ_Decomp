@@ -156,4 +156,11 @@ public:
 }; /* size 0x1c */
 typedef char check_size_ccPrimRadInfo[sizeof(ccPrimRadInfo) == 0x1c ? 1 : -1];
 
+unsigned int ccFractionalHsv(unsigned int hsv, float rate, float alpha);
+void eneSplineB(float* dp, float* p0, float* p1, float* p2, float* p3, float t);
+void eneSplineH(float* dp, float* p0, float* p1, float* p2, float* p3, float t, float alpha);
+int ccCheckDustColor(ccChar* tp);
+void lwmat2lmat(float (*lmat)[4], int type);
+void ccSetMat2Rot(float (*mat)[4], float* rot);
+
 #endif

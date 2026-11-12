@@ -14,6 +14,7 @@
 #include "system/libccs2.h"
 #include "system/sysmem.h"
 #include "system/system.h"
+#include "source/common.h"
 
 class ccEnemyL : public ccEnemy {
 public:
@@ -299,8 +300,6 @@ static ccEnemyBrInfo elBrInfo[17] = {
     { 0, 204, 0, 0, "OBJ_t0 head", "EFF_plane01", "" },
     { 0, 204, 0, 0, "OBJ_t0 head", "EFF_plane01", "" },
 };
-
-ccSkillParam* ccGetSkillParam(int id);
 
 static void ccDestEnemyL(ccEntryObj* obj);
 

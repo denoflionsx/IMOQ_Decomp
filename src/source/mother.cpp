@@ -1,6 +1,10 @@
 #include "include_asm.h"
 #include "mwUtils_PS2.h"
 #include "source/namemsg.h"
+#include "source/calc.h"
+#include "source/dtmenu.h"
+#include "source/effect.h"
+#include "source/particle.h"
 
 // Not gp-relative in retail
 int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 1;
@@ -36,12 +40,6 @@ public:
 // Overlay load addresses follow the exception table
 extern void* __overlay_info[];
 
-void ccThCamera(void* data);
-void ccThDtMenu(void* data);
-void ccThFieldDisp(void* data);
-void ccThEvent(ccTscb* tsm);
-void ccThParticle(void* data);
-void ccThEffect(void* data);
 void ccThToppage(void* data); // toppage
 void ccThDemo(void* data); // demo
 void ccThDesktop(void* data); // desktop
@@ -60,21 +58,6 @@ void ccStoreSpcCondition(); // gcmn
 void initHitCheck(); // gcmn
 void ccGetStartPositions(int a, int b, int c); // gcmn
 void rebootSpcManager(); // gcmn
-void ccEnableThEvent(int phase);
-void ccDisableThEvent();
-void ccStartThEvent();
-void ccRegisterEventMng(int del);
-void ccAllSoundOff();
-void ccSndBgmCtrl();
-void fontSetup();
-void fontOnFlip();
-void fontOffFlip();
-void fieldSel();
-void dungeonSel();
-void ccRequestLoadStream(int code);
-void ccRequestLoadStreamGateHack(int code, int town, int field);
-void ccInitRand();
-void ccStartEvent(int type, int num);
 
 unsigned char ResetOpFlg __attribute__((aligned(4)));
 void* overlay_loadaddr_1 = __overlay_info[1];

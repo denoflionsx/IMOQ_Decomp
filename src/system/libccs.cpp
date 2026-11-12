@@ -211,8 +211,6 @@ public:
     void SetTransparency(float t);
 }; /* size 0x4 */
 
-ccLight* ccCreateLight(ccLightChunk* chunk);
-
 inline void SetShadowAlpha(ccDrawEnv* e, float a)
 {
     e->shadowAlpha = ((int)(256.0f * a) + 1) >> 1;
@@ -942,11 +940,6 @@ public:
     /* 0x08 */ void* upos;
     /* 0x0C */ void* vpos;
 }; /* size 0x10 */
-
-void* ccAnmCtrlFVec3_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax);
-void* ccAnmCtrlRot_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax);
-void* ccAnmCtrlColor_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax);
-void* ccAnmCtrlFloat_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax);
 
 static void ConvALCNum_FsetMatCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned int frameMax)
 {

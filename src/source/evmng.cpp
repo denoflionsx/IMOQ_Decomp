@@ -2,6 +2,11 @@
 
 #include "cchalt.h"
 #include "include_asm.h"
+#include "source/common.h"
+#include "source/enesub.h"
+#include "source/gmgate.h"
+#include "source/menuwin.h"
+#include "source/pgbreed.h"
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -597,41 +602,18 @@ extern ccEvMsgData* evStrMsgTbl[];
 extern ccEvMsgData* evStrMsgTblp[];
 extern ccSprite* menuWin;
 
-int ccLoadOverlay(int num, char* fn);
-void ccSndEvRequest(int cmd, int param1, int param2, int param3);
-void ccSndBgmCtrl();
-void ccSkillRequest(ccChar* cp, ccChar* tp, int id);
-void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
 void ccThStaffRoll(void*);
-void fieldSel();
-void dungeonSel();
-void ccSetFileListTown();
-void ccSetFileListTownDel();
-void ccSetFileListField();
-void ccSetFileListFieldDel();
-void ccSetFileListDungeon();
-void ccSetFileListDungeonDel();
 static void ccThCameraExecute(ccTscb* tscb);
 static void ccThEvHold(ccTscb* tscb);
 void ccEventStream(int num, int mf);
 
-void ccRegisterInu();
 void ccRegisterMerchant();
 ccChar* ccSetRtownPC(int npcId, int marker);
 void ccClearGtHack();
 void ccEventFlagSet(int grp);
 static void eventSub(int grp);
-void ccStoreSpcCondition();
 void ccSpcConditionEffectOFF();
-void ccDeleteCmnd(ccChar* ch);
-void ccRegisterEnemyList(int lsv, int ltp, int lrk);
-void ccEntryCmnd(ccChar* ch);
-void ccRestoreSpcCondition(ccChar* ch);
 void ccSpcConditionEffectON();
-ccChar* ccCheckTargetTypeId(int type, int id);
-void ccInitRegisterAll();
-void ccRegisterEnemyOne(int id);
-void ccRegisterGimmick(int id);
 void ccSetFileListBoss(int id);
 static void ccRegisterRegularGimmick();
 static void ccRegisterDifficultyEnemy();
@@ -640,14 +622,9 @@ static void ccRegisterRandomNpc(int entNum);
 static void ccEntryRandomNpc();
 ccTscb* ccBossEntryStart(int bn);
 ccEntryObj* ccSetMerchant(int flag);
-void ccSetChaosGate();
 void ccSetDog();
-void ccSetChibiGuso();
 unsigned char ccCheckActiveObject();
-void ccInitMenuWindow(ccLayer* layer);
 int ccGetStreamDemoMsg();
-void eneSplineB(float* p, float* p0, float* p1, float* p2, float* p3, float alpha);
-void eneSplineH(float* p, float* p0, float* p1, float* p2, float* p3, float alpha, float tension);
 
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {

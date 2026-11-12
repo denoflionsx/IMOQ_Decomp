@@ -26,6 +26,8 @@
 #include "system/libccs2.h"
 #include "system/thread.h"
 #include "source/areab0.h"
+#include "source/common.h"
+#include "source/bosseff.h"
 
 class ccBossEffCinemaFade;
 class ccDamUprStr;
@@ -33,9 +35,6 @@ class ccBufferSampling;
 class ccTscb;
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
-
-void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
-void effRadiateSomething(float* pos, float* dirc, float scale, int a, int b);
 
 class ccBossEffManager {
 public:
@@ -48,15 +47,8 @@ public:
 extern ccBossEffManager* _g_bossEffManager;
 extern int compulsionGameOver;
 
-ccIBossEff* ccBossEffTransformCreate(float* pos);
-ccIBossEff* ccBossEffRootDrainCreate(float* pos);
-int ccBossEffStarDustFlashCreate(float* pos, float* tpos);
-ccIBossEff* ccGetBossEffAdrs(int id);
-void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
 ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
 ccDamUprStr* ccEntryFlyFontNum(int col, int num, float* pos, float sx, float sy, int dy);
-void ccHitMarkDisp(ccChar* v, ccChar* p);
-void ccEntryCmnd(ccChar* cmnd);
 
 class ccBoss08Root : public ccBoss {
 public:

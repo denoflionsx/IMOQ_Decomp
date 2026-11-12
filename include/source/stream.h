@@ -23,4 +23,9 @@ public:
 }; /* size 0x18 */
 typedef char check_size_ccStreamLoadTbl[sizeof(ccStreamLoadTbl) == 0x18 ? 1 : -1];
 
+void ccRequestLoadStream(int code);
+void ccRequestLoadStreamGateHack(int code, int nowArea, int afterArea);
+unsigned int ccGetStreamFrame();
+signed short ccGetStreamNum();
+
 #endif

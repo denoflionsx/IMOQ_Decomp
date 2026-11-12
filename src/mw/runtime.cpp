@@ -1,5 +1,6 @@
 #include "eetypes.h"
 #include "include_asm.h"
+#include "system/sysmem.h"
 
 #pragma tailcall off
 #pragma sdata off
@@ -78,8 +79,6 @@ GlobalDestructorChain* __global_destructor_chain;
 extern "C" ExceptionRecord __exception_table_start__[];
 extern "C" ExceptionRecord __exception_table_end__[];
 extern "C" void abort(void);
-void* operator new(usize);
-void operator delete(void*);
 void operator delete[](void*);
 
 namespace std {

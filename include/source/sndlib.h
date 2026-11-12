@@ -3,6 +3,9 @@
 
 #include "types.h"
 
+class ccAnmNote;
+class STREAMDATA;
+
 class ccChar;
 class WaveData;
 
@@ -159,5 +162,26 @@ public:
     /* 0x5 */ char velocity;
     /* 0x6 */ short dummy;
 }; /* size 0x8 */
+
+void ccSetBgmVol(int vol);
+void ccSetSeVol(int vol);
+void ccSetOutputMode(int mode);
+void ccSeOnNote(int code, char note);
+int ccSeOn3DLoop(int code, float* pos);
+void ccSeOffLoop(int code, int id);
+void ccSeSetParamSPC(unsigned int param, ccChar* ch);
+void ccSeSetParamPC(unsigned int param, ccChar* ch, int ccstype);
+void ccSeSetParamEnemy(unsigned int param, ccChar* ch, int category);
+void ccPortVolSet(int port, unsigned short vol);
+void ccAllSoundOff();
+void ccSndBgmCtrl();
+void ccSndStreamSE(ccAnmNote* note);
+void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param);
+void ccSndEvRequest(int cmd, int param1, int param2, int param3);
+void ccVoiceRequest(int id, int mesNum);
+int ccCheckVoiceGrp(int id);
+void ccSndGameOver();
+void ccSndGateHack(int sw);
+int ccWordsPlay(int code, ccChar* cp);
 
 #endif

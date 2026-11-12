@@ -1,13 +1,6 @@
-// Sound-effect note tables: party members' and enemy categories' effect codes, notes, and velocities.
+#include "source/sndlib.h"
 
-class SE_NT {
-public:
-    /* 0x00 */ int code;
-    /* 0x04 */ char note;
-    /* 0x05 */ char velocity;
-    /* 0x06 */ short dummy;
-}; /* size 0x8 */
-typedef char check_size_SE_NT[sizeof(SE_NT) == 0x8 ? 1 : -1];
+// Sound-effect note tables: party members' and enemy categories' effect codes, notes, and velocities.
 
 static SE_NT spc0SeData[13] = {
     { 21, 0, 0, 0 },

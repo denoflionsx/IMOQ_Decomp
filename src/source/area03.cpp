@@ -13,17 +13,12 @@
 #include "system/libccs2.h"
 #include "system/syslayer.h"
 #include "system/system.h"
+#include "source/camera.h"
 
 #include "source/area03.h"
 
 extern signed short camID;
 extern ccEvMsgData kiteSelfTalk[];
-
-void changeCamera(int id);
-void cameraSetView(float* view, int id);
-void cameraSetPos(float* pos, int id);
-void cameraGetRot(float* rot, int id);
-void cameraSetRot(float* rot, int id);
 
 inline int GetGateMark(ccSaveData* sd, int server)
 {

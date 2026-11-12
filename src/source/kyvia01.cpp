@@ -22,15 +22,14 @@
 #include "system/syshelper.h"
 #include "system/thread.h"
 #include "math.h"
+#include "source/common.h"
+#include "source/bosseff.h"
 
 extern int compulsionGameOver;
 extern ccParticleGeneratorParam KyviaDmgGenerator[];
 extern ccParticleForceFieldParam KyviaDmgGeneratorForceField[];
 extern ccParticleGeneratorParam KyviaGenerator[];
 extern ccParticleForceFieldParam KyviaGeneratorForceField[];
-
-void ccClearSpcCondition();
-int ccBossEffMeteoriteMissileCreate(float (*pos)[4], float r, int n, int type, int (*func)(float*), ccBossCam* cam);
 
 static inline void SetForbid(short f, ccMenuCtrl* m)
 {

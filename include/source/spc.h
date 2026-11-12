@@ -30,4 +30,6 @@ public:
     /* 0x20 */ ccTolerance tolerance;
 }; /* size 0x24 */
 
+char* ccGateHackOutCcsName();
+
 #endif

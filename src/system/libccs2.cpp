@@ -497,37 +497,10 @@ extern char D_27D0[];
 
 extern "C" void sceVu0MulVector(float v0[4], float v1[4], float v2[4]);
 
-unsigned int ccAnmCtrlColor_GetSize(unsigned int);
-void ccAnmCtrlColor_Init(char*&, void*, unsigned int);
-unsigned int ccAnmCtrlFloat_GetSize(unsigned int);
-void ccAnmCtrlFloat_Init(char*&, void*, unsigned int);
-unsigned int ccAnmCtrlFVec3_GetSize(unsigned int);
-void ccAnmCtrlFVec3_Init(char*&, void*, unsigned int);
-unsigned int ccAnmCtrlRot_GetSize(unsigned int);
-void ccAnmCtrlRot_Init(char*&, void*, unsigned int);
-
-void ccModelDmaTag_SetTag(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type);
-void ccModelDmaTag_SetVertex(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaVertex* vertexData);
-void ccModelDmaTag_SetNormal(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaNormal* normalData);
-void ccModelDmaTag_SetColor(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaColor* colorData);
-void ccModelDmaTag_SetST(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaST* stData);
-unsigned int ccModelDmaTag_GetUseSize(unsigned int, unsigned short);
-unsigned int ccModelDmaVertex_GetUseSize(unsigned int);
-unsigned int ccModelDmaNormal_GetUseSize(unsigned int);
-unsigned int ccModelDmaColor_GetUseSize(unsigned int);
-unsigned int ccModelDmaST_GetUseSize(unsigned int);
-
-void ccAnmCtrlColor_Set(float*, char*&, unsigned int, unsigned int);
-void ccAnmCtrlFloat_Set(float&, char*&, unsigned int, unsigned int, float);
 void ccAnmCtrlFVec3_Set(float*, char*&, unsigned int, unsigned int);
 void ccAnmCtrlFVec3_Set(float (*)[4], char*&, unsigned int, unsigned int);
-void ccAnmCtrlRot_Set(float (*)[4], char*&, unsigned int, unsigned int);
 
-ccLight* ccCreateLight(ccLightChunk*);
-void ccBbox_SetBox(ccBbox*, ccVertexMinMum*, float);
 void DecodeShadowModel(ccMmatChunk*, ccChunkIndex*, ccStreamReader*, ccVertexMinMum&);
-void ccSetColor(float*, unsigned int, float);
-void makeNormal(float*, float*, float*, float*);
 
 ccStream* pcmTransStream;
 extern ulong alphaBlendTbl[];

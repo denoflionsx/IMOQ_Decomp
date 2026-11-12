@@ -21,6 +21,9 @@
 #include "system/libccs2.h"
 #include "system/libcc3d.h"
 #include "system/system.h"
+#include "source/effect.h"
+#include "source/entctrl.h"
+#include "source/particle.h"
 
 class ccStoreCondition {
 public:
@@ -64,44 +67,21 @@ ccEquipmentParam* ccGetEquipWeapon5Param(int);
 ccEquipmentParam* ccGetEquipWeapon6Param(int);
 
 class ccDamUprStr;
-ccDamUprStr* ccEntryFlyFontNewExp(int, int, float*, ccChar*);
 short expCalcTbl[21] = { 1, 2, 3, 4, 6, 8, 13, 28, 40, 50, 60, 70, 80, 100, 130, 170, 220, 280, 350, 430, 520 };
 void ccMulBattleAbility(ccBattleAbility*, ccBattleAbility*, int);
 void ccMulAttribute(ccAttribute*, ccAttribute*, int);
 
 class ccEffect;
-ccEffect* effHitMark(float*);
-ccEffect* effHitRing(float*, float*);
-ccEffect* effHitPhoton(float*, float*);
 
-ccEffect* effProtect(ccChar*, int, int);
 unsigned char ccSpcConditionEffectSW();
 ccEquipmentParam* ccGetJobWeaponParam(int, int);
 void ccAddParamElement(ccCharParamElement*, ccCharParamElement*, int, int);
 
 class ccParticleGenerator;
-unsigned char ccCheckDrainEnemy(int);
-void ccEntryRecoveryReq(ccChar*, int);
-void ccParticleAttributeGuard(ccChar*, ccChar*);
-void ccParticleCritical(ccChar*);
-void ccParticleDying(ccChar*);
-void ccParticleNoDamage(ccChar*);
 ccEffect* effDrainCtrl(ccChar*, ccChar*, int, int, int);
 
-class ccConditionEffect {
-public:
-    /* 0x00 */ ccParticleGenerator* gene[5];
-    /* 0x14 */ void* eff;
-    /* 0x18 */ unsigned int effSN;
-    /* 0x1C */ int now;
-}; /* size 0x20 */
-
-void killConditionEffect(ccConditionEffect*);
-ccConditionEffect* setConditionEffect(ccChar*);
-void deleteConditionEffect(ccConditionEffect*);
 void ccStoreSpcConditionOne(ccChar*);
 ccSkillParam* ccGetSkillParam(int);
-void ccDeleteCmnd(ccChar*);
 void ccClearParamElement(ccCharParamElement*);
 
 void ccAddBattleAbility(ccBattleAbility*, ccBattleAbility*, int, int);

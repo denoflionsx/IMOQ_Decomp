@@ -19,9 +19,12 @@
 #include "system/sprite.h"
 #include "system/syshelper.h"
 #include "system/syslayer.h"
+#include "source/camera.h"
+#include "source/effect.h"
+#include "source/sndlib.h"
+#include "system/libhit.h"
 
 extern "C" double fmod(double x, double y);
-float collisionLP(float* ls, float* le, float* pv1, float* pv2, float* pv3, float* nv);
 
 class FIELDMAPICON {
 public:
@@ -1338,8 +1341,6 @@ void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float 
     }
 }
 #include "math.h"
-unsigned char ccCheckFountain();
-void ccRotate(float& rot, float rad);
 
 // FAKEMATCH: optimizer off
 #pragma global_optimizer off
@@ -1623,7 +1624,6 @@ void CalcObjectVertexColor(float* amb, ccStream* ccs, ccObj* obj, ccDistantLight
         }
     }
 }
-
 
 void WORLD::SetRainEffect()
 {
@@ -2535,12 +2535,6 @@ void WORLD::DrawMesh()
     }
 }
 
-int checkCameraType();
-void cameraGetRot(float* rot, int id);
-void cameraGetRot2(float* rot, int id);
-void ccSeOn(int code);
-void cameraGetPos(float* pos, int id);
-
 void WORLD::DrawRain()
 {
     int x;
@@ -2682,8 +2676,6 @@ void WORLD::DrawSnow()
 #include "system/system.h"
 
 extern short camID;
-void cameraGetPos(float* pos, int id);
-int effSmoke(float* pos, float* speed, float scale, int life, int id, unsigned short f_in, unsigned short f_out);
 
 // Stores vf0: (0, 0, 0, 1)
 static inline void ClearVector(float* v)
@@ -2818,10 +2810,6 @@ void WORLD::DrawEffect()
 
 #include "system/libcc3d_blt.h"
 
-int checkCameraType();
-int checkCameraID();
-void cameraGetRot(float* rot, int id);
-void cameraGetRot2(float* rot, int id);
 void waterUVModifi(ccObj* obj);
 
 inline void GetWorldPos(ccCoord* c, float* p)
@@ -4018,9 +4006,6 @@ void WORLD::SetHackFlag(int f)
 {
     isHacked = f;
 }
-
-void ccSeOn3D(int code, float* pos);
-int effSmoke(float* pos, float* speed, float scale, int life, int id, unsigned short f_in, unsigned short f_out);
 
 void WORLD::DrawSteam(int flag)
 {

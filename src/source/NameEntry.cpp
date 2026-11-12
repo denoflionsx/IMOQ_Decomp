@@ -22,9 +22,6 @@ public:
     void Draw(float x, float y, int alpha);
 }; /* size 0xC */
 
-void ccDelMenuWindow();
-void ccInitMenuWindow(ccLayer* layer);
-void ccPortVolSet(int port, unsigned short vol);
 extern unsigned int hdSynPortVol[];
 extern ccSprite* menuWin;
 

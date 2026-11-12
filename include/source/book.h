@@ -139,4 +139,6 @@ typedef char check_size_BOOK[sizeof(BOOK) == 0x4D24 ? 1 : -1];
 
 extern BOOK* book;
 
+void ccThBook(void* data);
+
 #endif

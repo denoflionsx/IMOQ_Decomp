@@ -24,7 +24,6 @@
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 int ccDecodeMpeg(char* name, unsigned int flag);
-unsigned int ccGetStreamFrame();
 
 static inline void SetParodyFlag(ccSaveData* data)
 {

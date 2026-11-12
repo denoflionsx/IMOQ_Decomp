@@ -8,6 +8,7 @@
 #include "source/enesub.h"
 #include "source/entctrl.h"
 #include "source/gimmick.h"
+#include "source/player.h"
 #include "source/sndlib.h"
 #include "source/spcchar.h"
 #include "source/world_man.h"
@@ -80,14 +81,6 @@ public:
 }; /* size 0x270 */
 typedef char check_size_ccGimEtc[sizeof(ccGimEtc) == 0x270 ? 1 : -1];
 
-void effFountain(float* pos, int* sw);
-void effBossRoomEntrance(float* pos, int* sw);
-void effDungeonEntrance(float* pos, int* sw, int type);
-unsigned int ccFractionalHsv(unsigned int hsv, float s, float v);
-void lwmat2lmat(float (*m)[4], int f);
-void ccSetMat2Rot(float (*m)[4], float* rot);
-void ccTransPosW2P(float* p, float* w);
-void ccTransPosP2W(float* w, float* p);
 // Local until the shared headers exist
 void ccPiLimit(float* rot);
 

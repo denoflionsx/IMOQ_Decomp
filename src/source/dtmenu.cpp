@@ -40,11 +40,6 @@ extern char* ctrlMenuStrMov;
 extern ccSprite* fontTex;
 
 void ccThControllerMenu(ccTscb* tscb);
-void ccInitMenuWindow(ccLayer* layer);
-
-void ccKanjiStrcat(char* s0, char* s1, int m);
-void fontOnFlip();
-void fontOffFlip();
 
 static inline int GameStatus(ccGame* g)
 {

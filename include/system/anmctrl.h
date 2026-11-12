@@ -1,6 +1,8 @@
 #ifndef ANMCTRL_H
 #define ANMCTRL_H
 
+class ccStreamReader;
+
 class ccAnmIndex;
 
 // CCS frame data; flag 1 = fixed, 2 = keyed linear
@@ -256,5 +258,21 @@ class ccMorpherChunk : public ccChunkBasis {
 public:
     /* 0x08 */ ccChunkIndex* modelIndex;
 }; /* size 0xC */
+
+unsigned int ccAnmCtrlColor_GetSize(unsigned int flag);
+void ccAnmCtrlColor_Init(char*& work, void* ctrl, unsigned int flag);
+void ccAnmCtrlColor_Set(float* val, char*& work, unsigned int time, unsigned int flag);
+void* ccAnmCtrlColor_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax);
+unsigned int ccAnmCtrlFloat_GetSize(unsigned int flag);
+void ccAnmCtrlFloat_Init(char*& work, void* ctrl, unsigned int flag);
+void ccAnmCtrlFloat_Set(float& val, char*& work, unsigned int time, unsigned int flag, float defval);
+void* ccAnmCtrlFloat_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax);
+unsigned int ccAnmCtrlFVec3_GetSize(unsigned int flag);
+void ccAnmCtrlFVec3_Init(char*& work, void* ctrl, unsigned int flag);
+void* ccAnmCtrlFVec3_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax);
+unsigned int ccAnmCtrlRot_GetSize(unsigned int flag);
+void ccAnmCtrlRot_Init(char*& work, void* ctrl, unsigned int flag);
+void* ccAnmCtrlRot_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax);
+void ccAnmCtrlRot_Set(float (*m0)[4], char*& work, unsigned int time, unsigned int flag);
 
 #endif

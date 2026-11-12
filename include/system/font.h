@@ -66,4 +66,10 @@ extern ccFont* font;
 extern ccFont* fontDef;
 extern ccFont* fontSys;
 
+void fontSetup();
+void fontOnFlip();
+void fontOffFlip();
+void ccKanjiStrcat(char* s0, char* s1, int m);
+int sjis2dec(char* sj);
+
 #endif

@@ -11,6 +11,8 @@ class ccMaterialChunk;
 #include "libvu0.h"
 #include "libgraph.h"
 
+class ccVertexMinMum;
+
 class _sceDmaTag;
 class ccBoneData;
 class ccChunkIndex;
@@ -642,5 +644,21 @@ public:
 typedef char check_size_ccObj[sizeof(ccObj) == 0xb0 ? 1 : -1];
 
 extern ccDrawEnv* cc3d;
+
+void ccBbox_SetBox(ccBbox* bbox, ccVertexMinMum* vmm, float scale);
+ccLight* ccCreateLight(ccLightChunk* chunk);
+void ccSetColor(float* vec, unsigned int col, float rate);
+void ccSetBlendColor(float* color, unsigned int col1, unsigned int col2, float rate);
+unsigned int ccModelDmaTag_GetUseSize(unsigned int vertexNum, unsigned short type);
+unsigned int ccModelDmaVertex_GetUseSize(unsigned int vertexNum);
+unsigned int ccModelDmaNormal_GetUseSize(unsigned int vertexNum);
+unsigned int ccModelDmaColor_GetUseSize(unsigned int vertexNum);
+unsigned int ccModelDmaST_GetUseSize(unsigned int vertexNum);
+void ccModelDmaTag_SetTag(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type);
+void ccModelDmaTag_SetVertex(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaVertex* vertexData);
+void ccModelDmaTag_SetNormal(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaNormal* normalData);
+void ccModelDmaTag_SetColor(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaColor* colorData);
+void ccModelDmaTag_SetST(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaST* stData);
+int _ccCheckBoundingBoxEx(float vec[][4], ccView* view, float localScreen[][4], int func);
 
 #endif

@@ -3,6 +3,8 @@
 
 #include "source/boss.h"
 
+class ccTscb;
+
 class ccEffSamonRing;
 class ccSkillParam;
 class BreakMirror;
@@ -194,5 +196,7 @@ public:
     void BurstScale(float* s);
 }; /* size 0x80 */
 typedef char check_size_ccEffSamonRing[sizeof(ccEffSamonRing) == 0x80 ? 1 : -1];
+
+void ccThBoss02(ccTscb* tscb);
 
 #endif

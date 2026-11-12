@@ -20,12 +20,7 @@
 #include "source/calc.h"
 #include "math.h"
 #include "string.h"
-
-class VOICE_DATA {
-public:
-    /* 0x0 */ int ofs;
-    /* 0x4 */ int siz;
-}; /* size 0x8 */
+#include "source/seWavTbl.h"
 
 extern SE_NT* spcSeTbl[];
 extern SE_NT* enemySeTbl[];
@@ -126,7 +121,6 @@ extern VOICE_DATA* evVoiceDataVol4M[];
 extern VOICE_DATA* evVoiceDataVol4S[];
 extern VOICE_DATA* evVoiceDataVol4P[];
 void ccVoiceRequest(int id, int mesNum);
-ccSkillParam* ccGetSkillParam(int id);
 
 void ccSeOn3DNote(int code, float* pos, char note);
 void ccSeOnPCStep(ccChar* pc);
@@ -167,7 +161,6 @@ extern "C" int sceMSIn_PutMsg(sceCslCtx* ctx, unsigned int port, unsigned int ms
 extern "C" int sceMSIn_PutHsMsg(sceCslCtx* ctx, unsigned int port, sceMSInHsMsg* msg);
 
 static int bgmWavCmd;
-float ccGetDist(float* a, float* b);
 extern unsigned short hdSynPortVol[4];
 extern int sqStatus[3];
 

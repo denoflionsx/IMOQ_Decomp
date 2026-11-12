@@ -99,4 +99,8 @@ public:
 }; /* size 0x50 */
 typedef char check_size_SP[sizeof(SP) == 0x50 ? 1 : -1];
 
+float collisionLP(float* ls, float* le, float* pv1, float* pv2, float* pv3, float* pn);
+void makeNormal(float* v1, float* v2, float* v3, float* nv);
+void normal2Angle(float* av, float* nv);
+
 #endif

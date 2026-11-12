@@ -34,6 +34,7 @@
 #include "system/libccs2.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "source/bosseff.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
@@ -57,25 +58,13 @@ class ccSubstSearchTbl;
 
 void ccEntryCmnd(ccChar* cmnd); // gamectrl.cpp
 int ccCheckParticleGenerator(ccParticleGenerator* gp);
-int ccBossEffAutoSamonRingCreate(float* pos, float* rot, float* prm, int n);
 extern ccParticleGeneratorParam g_leafDeadGen;
 extern ccParticleForceFieldParam g_leafDeadFF;
 extern ccParticleGeneratorParam g_leafMarkerGen;
-ccSkillParam* ccGetBossSkillParam(int skillID);
 int ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* sp);
-int ccSeOn3DLoop(int code, float* pos);
-void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
-void ccBossEffNeedleCreate(float* pos, float rot, float spd, float scale, int life, short num, short w, short h);
 class ccDamUprStr;
 ccDamUprStr* ccEntryFlyFontNum(int col, int num, float* pos, float sx, float sy, int dy);
-void ccSeOffLoop(int code, int id);
-void ccSeOnNote(int code, char note);
-void ccHitMarkDisp(ccChar* v, ccChar* p);
-void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
-void ccBossEffThunderCreate(float* pos);
 extern ccChar* cmndPcRoot; // gamectrl.cpp
-int ccCalcTagPos(float (&pos)[4], int (&scr)[4], float* offset);
-void effSmokeRock(float* pos, float* rot, float scale, int num, int type, int life);
 void ccEnemyEffDust(float* lpos, int num, float scale);
 extern ccParticleForceFieldParam g_leafMarkerFF[];
 extern ccParticleGeneratorParam g_energyChargeGenerator[];

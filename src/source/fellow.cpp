@@ -22,6 +22,9 @@
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
 #include "source/spc.h"
+#include "source/evmng.h"
+#include "source/skill.h"
+#include "source/sndlib.h"
 
 class ccItemParam;
 
@@ -113,30 +116,16 @@ inline void CopyVec(float* d, float* s)
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
-void ccSkillRequest(ccChar* cmnd, ccChar* target, int id);
-void effLevelUp(ccChar* ch);
-void ccEntryCmnd(ccChar* cmnd);
-int ccCheckGtHackAnm();
-int ccCheckGtHack();
-void ccRestoreSpcCondition(ccChar* ch);
 void ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx = 1.0f, float sy = 1.0f);
-void ccHitMarkDisp(ccChar* v, ccChar* p);
-int ccSkillCheck(ccChar* ch);
-void effAfterDrain(ccChar* ch, int type);
 void effDrainCtrl(ccChar* tp, ccChar* ch, int a, int b, int c);
 void ccAISysMsgDeleteDelay(unsigned int name, unsigned short receiver, unsigned short priority);
-void ccSeSetParamSPC(unsigned int param, ccChar* ch);
-void ccEffPawSmoke(ccChar* ch, float spd);
-ccItemParam* ccGetItemParam(int i);
 int ccSkillDamageValue(ccChar* ch, ccChar* tg, int sid);
 int ccAISysMsgSendP(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time, int p,
                     void* data);
 int ccSkillCostCheck(ccChar* ch, int sid);
 int ccSkillRangeCheck(int sid, float range);
-ccSkillParam* ccGetSkillParam(int id);
 int ccSkillCheckType(int id);
 void effSkillStart(ccChar* ch, int sid, int a, int b);
-void effWarpTransfer(ccChar* ch);
 void fellowsAffectFunc(ccChar* ch);
 void ccFellowCheckNote(ccAnmNote* note);
 

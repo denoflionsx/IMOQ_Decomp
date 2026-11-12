@@ -98,4 +98,7 @@ public:
     }
 }; /* size 0x60 */
 
+void ccInitMenuWindow(ccLayer* layer);
+void ccDelMenuWindow();
+
 #endif

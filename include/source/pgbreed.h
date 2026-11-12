@@ -106,4 +106,8 @@ typedef char check_size_ccPGuso[sizeof(ccPGuso) == 0x330 ? 1 : -1];
 
 extern FOOD_PARAM foodTbl[16];
 
+void ccRegisterInu();
+void ccSetChibiGuso();
+int ccPgAdultCheck(int townNum, int pgType);
+
 #endif

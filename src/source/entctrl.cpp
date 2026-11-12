@@ -23,6 +23,7 @@
 #include "system/libccs2.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "source/evmng.h"
 
 ccEntryCtrl* g_entCtrl;
 
@@ -1516,7 +1517,6 @@ void ccEntryCtrl::deleteAllNpc()
         lnpc = lnpcNext;
     }
 }
-void ccEntryEventMng();
 void ccThEntryCtrlDelete(void* t);
 
 inline void ccRoutineEnemy(ccEntryCtrl* entc)

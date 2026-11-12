@@ -26,6 +26,9 @@
 #include "system/libcc3d_clump.h"
 #include "system/libccs.h"
 #include "system/system.h"
+#include "source/common.h"
+#include "source/skill.h"
+#include "source/sndlib.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
@@ -34,33 +37,14 @@ extern ccChar* cmndEneRoot;
 
 static ccEnemy* ccEnemyNoteChar;
 
-int ccCheckActiveEnemy();
-int ccCheckObjectSize(ccChar* tptr);
-int ccCheckDustColor(ccChar* tp);
-void ccGetEnemyRace(int id, int* race, int* raceId);
-ccEnemyParamData* ccGetEnemyParam(int i);
 void ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
-void ccHitMarkDisp(ccChar* v, ccChar* p);
 int ccSkillCheckType(int id);
 void effResistantShield(ccChar* ch, int type, int t);
-ccChar* ccSearchNearPerson(ccChar* ch, int type, int mode, float range);
-void ccExpDistributor(short level);
 int ccSkillCostCheck(ccChar* ch, ccSkillParam* spp);
-int ccCheckMiddleBoss(int lid);
-void ccGetNameBossAnm(char* src, char* dst);
 void ccEnemyInfluence(ccChar* ch);
-void ccSeSetParamEnemy(unsigned int param, ccChar* ch, int category);
-ccSkillParam* ccGetSkillParam(int id);
-int ccCheckConditionSkillSuccess(ccChar* ch, int sid);
-int ccCheckTargetConditionBySkill(ccChar* ch, int sid);
-int ccGetDrainId(int id);
-unsigned char ccCheckDrainEnemy(int id);
-ccEffect* effAfterDrain(ccChar* target, int size);
 int ccSkillRangeCheck(ccSkillParam* param, float dist);
 int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* param, int flag);
 ccEffect* effSkillStart(ccChar* tp, ccSkillParam* param, int item, int sw);
-void ccSkillRequest(ccChar* cp, ccChar* tp, int id);
-int ccSkillCostConsume(ccChar* cp, ccSkillParam* param);
 
 static inline void RecoverHitSpeed(ccEnemy* enemy, float target)
 {

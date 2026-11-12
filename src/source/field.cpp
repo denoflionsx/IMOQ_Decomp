@@ -4,8 +4,7 @@
 #include "source/field.h"
 #include "source/world_man.h"
 #include "system/libcc3d.h"
-
-void operator delete(void* p);
+#include "system/sysmem.h"
 
 FIELD::FIELD()
 {

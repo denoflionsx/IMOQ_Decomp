@@ -7,6 +7,7 @@
 #include "system/sysblt.h"
 #include "system/system.h"
 #include "stdlib.h"
+#include "source/menuwin.h"
 
 inline int Ftoi0(float f)
 {
@@ -24,24 +25,6 @@ inline int ScaleY(ccLayer* layer, float y)
 // Depth-sorted display list node; a binary tree on z
 
 // Horizontal wave distortion; one offset per line band
-class ccRasterNoize {
-public:
-    /* 0x00 */ ccLayer* layer;
-    /* 0x04 */ short y;
-    /* 0x06 */ short h;
-    /* 0x08 */ unsigned int color;
-    /* 0x0C */ unsigned short tbp0;
-    /* 0x0E */ unsigned short tbw;
-    /* 0x10 */ unsigned short tpsm;
-    /* 0x12 */ short ampli[32];
-
-    void Init(ccLayer* l_layer);
-    void SetYH(int l_y, int l_h);
-    void SetY(int l_y);
-    void SetTex(unsigned int fx, unsigned int fy);
-    void SetNoize(int max);
-    void MakePacket();
-}; /* size 0x54 */
 
 // Full-screen framebuffer blend
 

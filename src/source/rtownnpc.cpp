@@ -75,8 +75,6 @@ public:
 typedef char check_size_ccRtownPC[sizeof(ccRtownPC) == 0x2f0 ? 1 : -1];
 #endif
 
-ccEffect* effAfterDrain(ccChar* ch, int type);
-void ccEntryCmnd(ccChar* cmnd);
 inline void Chat(char* m, ccChar* c)
 {
     ccChat->OpenChat(c, m);
@@ -88,8 +86,6 @@ inline float VecLength(float* v)
 }
 
 extern "C" void SetModel__5ccObjFP7ccModel(ccObj* o, ccModel* m);
-void ccSeSetParamPC(unsigned int code, ccChar* ch, int type);
-void ccEffPawSmoke(ccChar* ch, float spd);
 
 static char* rtpcCcsName[49] = {
     "ctwit", "ctval", "cth_k", "ctbu2",

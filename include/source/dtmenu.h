@@ -101,4 +101,6 @@ typedef char check_size_ccDtMenu[sizeof(ccDtMenu) == 0x234 ? 1 : -1];
 
 extern ccDtMenu* dtMenu;
 
+void ccThDtMenu(void* data);
+
 #endif

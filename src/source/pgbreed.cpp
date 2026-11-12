@@ -24,11 +24,6 @@
 #include "system/font.h"
 #include "system/syshelper.h"
 
-void ccVoiceRequest(int grp, int num);
-void effEvolvePG(ccChar* p);
-void effGrowPG(ccChar* p);
-int ccCheckVoiceGrp(int id);
-
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 static ccPGuso* pgPtr;
