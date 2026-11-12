@@ -688,6 +688,12 @@ inline void FlashScreen(int time, int color, float h = 384.0f)
     scFadeDef->EntryFlash(time, color, 0.0f, 0.0f, 512.0f, h);
 }
 
+// Inferred message-change forwarder; the name is ours.
+static inline void ChangeMessage(ccMessage* message, ccMsgData* m, char* name, int grp, int msgnum)
+{
+    message->Change(m, name, grp, msgnum);
+}
+
 // Inferred indexed counterpart of the matched ChangeEpitaph inline.
 static inline void ChangeInfoInstant(ccMessage* message, char* m0, char* m1, char* m2, int grp, int msgnum)
 {
@@ -2497,7 +2503,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         if (dtMenu->menu == -1) {
                             dtMenu->openReqNum = 7;
                         }
-                        ccMsg->Change(&m, MessageNameOf(sm), grp, eos->msg);
+                        ChangeMessage(ccMsg, &m, MessageNameOf(sm), grp, eos->msg);
                         ccBreathThread(5);
                         while (!ccMsg->Check(0)) {
                             ccBreathThread(1);
@@ -2511,7 +2517,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         while (ccMenu->CheckMenuType() != -1 && ccMenu->CheckMenuType() != 62) {
                             ccBreathThread(1);
                         }
-                        ccMsg->Change(&m, MessageNameOf(sm), grp, eos->msg);
+                        ChangeMessage(ccMsg, &m, MessageNameOf(sm), grp, eos->msg);
                         ccBreathThread(5);
                         while (!(ret = ccMsg->Check(0))) {
                             ccBreathThread(1);
@@ -2535,7 +2541,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         ccMsg = new ccMessage;
                         ccMsg->layer = msgLayer;
                     }
-                    ccMsg->Change(&m, MessageNameOf(sm), grp, eos->msg);
+                    ChangeMessage(ccMsg, &m, MessageNameOf(sm), grp, eos->msg);
                     for (i = 0; i < 10; i++) {
                         ccBreathThread(1);
                         ccLayer::active = msgLayer;
