@@ -2393,8 +2393,13 @@ the methods used here, not a replacement public MSL implementation.
 Optimization level 4 and `inline_depth(4)` reproduce both destructors and
 `what()` exactly in compiler-only and mwccgap placeholder compilations.
 These three methods now link from C++. Insertion retains its typed draft
-under `NON_MATCHING` and otherwise uses an assembly fallback; constructor
-cleanup scheduling, temporary allocation, and copy-loop selection still differ.
+under `NON_MATCHING` and otherwise uses an assembly fallback. Its reference-counted
+constructor's `try` covers the pointer test, and inline MSL-style `copy_backward`,
+`fill_n` and `copy` helpers give retail's loop shapes. Four lines still differ: the
+zero-capacity default compiles to `bnez` with a duplicated `sltu` where retail uses
+`beqzl` with `li` in the slot, and retail has one more `nop` at the doubling join.
+Linking it would also need compiled literals bound to the assembly-owned
+`@5005`/`@5006`.
 
 The linked methods use the default exception and RTTI settings. Exception
 support is enabled only for the insertion draft, whose reference-counted

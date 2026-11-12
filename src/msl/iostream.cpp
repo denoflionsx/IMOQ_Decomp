@@ -32,14 +32,14 @@ public:
         : ptr_(p)
         , refCount_(0)
     {
-        if (ptr_) {
-            try {
+        try {
+            if (ptr_) {
                 refCount_ = new int(1);
             }
-            catch (...) {
-                delete[] ptr_;
-                throw;
-            }
+        }
+        catch (...) {
+            delete[] ptr_;
+            throw;
         }
     }
 #else
@@ -93,6 +93,32 @@ public:
 }; /* size 0xC */
 
 #ifdef NON_MATCHING
+// Inlined MSL algorithm forms used by insertion.
+template <class InputIterator, class OutputIterator> inline OutputIterator copy(InputIterator first, InputIterator last, OutputIterator result)
+{
+    for (; first < last; ++first, ++result) {
+        *result = *first;
+    }
+    return result;
+}
+
+template <class BidirectionalIterator1, class BidirectionalIterator2>
+inline BidirectionalIterator2 copy_backward(BidirectionalIterator1 first, BidirectionalIterator1 last, BidirectionalIterator2 result)
+{
+    while (last > first) {
+        *--result = *--last;
+    }
+    return result;
+}
+
+template <class OutputIterator, class Size, class T> inline OutputIterator fill_n(OutputIterator first, Size n, const T& value)
+{
+    for (; n > 0; --n, ++first) {
+        *first = value;
+    }
+    return first;
+}
+
 template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* position, unsigned int n, const T& x)
 {
     unsigned int newcap;
@@ -110,25 +136,17 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
     }
     newcap = capacity_;
     newsize = size_ + n;
-    if (newcap >= newsize) {
+    if (newsize <= newcap) {
         xp = &x;
-        T* last = end();
-        t1 = last - position;
+        t1 = end() - position;
         // Preserve a value that the backward shift would overwrite.
-        if (xp >= last - (t1 - n) && xp < last) {
+        if (end() - (t1 - n) <= xp && xp < end()) {
             xp += n;
         }
         if (t1) {
-            T* dest = last + n;
-            while (position < last) {
-                *--dest = *--last;
-            }
+            copy_backward(position, end(), end() + n);
         }
-        t1 = n;
-        while (t1) {
-            *position++ = *xp;
-            --t1;
-        }
+        fill_n(position, n, *xp);
         size_ += n;
     }
     else {
@@ -137,28 +155,20 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
         if (newcap == 0) {
             newcap = 1;
         }
-        while (newcap < newsize) {
+        while (newsize > newcap) {
             newcap = newcap < 0x1FFFFFFF ? 2 * newcap : 0x3FFFFFFF;
         }
         data_ = (T*)::operator new(newcap * sizeof(T));
-        T* dest = data_ + pos;
-        t1 = n;
-        while (t1) {
-            *dest++ = x;
-            --t1;
-        }
+        fill_n(data_ + pos, n, x);
         if (olddata) {
-            T* first = olddata;
-            T* last = olddata + pos;
-            dest = data_;
-            while (first < last) {
-                *dest++ = *first++;
-            }
-            first = last;
-            last = olddata + size_;
-            dest = data_ + pos + n;
-            while (first < last) {
-                *dest++ = *first++;
+            copy(olddata, olddata + pos, data_);
+            {
+                T* first = olddata + pos;
+                T* last = olddata + size_;
+                T* d = data_ + pos + n;
+                while (first < last) {
+                    *d++ = *first++;
+                }
             }
             ::operator delete(olddata);
         }
