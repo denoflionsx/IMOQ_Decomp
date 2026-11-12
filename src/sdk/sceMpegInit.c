@@ -1,3 +1,4 @@
+#include "include_asm.h"
 #include "eekernel.h"
 #include "string.h"
 #include "libmpeg.h"
@@ -156,6 +157,7 @@ int sceMpegInit(void)
     sceIpuInit();
 }
 
+#ifdef NON_MATCHING
 int sceMpegCreate(sceMpeg* mp, unsigned char* work_area, int work_area_size)
 {
     MpegHeap* heap;
@@ -239,6 +241,9 @@ int sceMpegCreate(sceMpeg* mp, unsigned char* work_area, int work_area_size)
     p->unk_84C = 0;
     // The SDK leaves the success return value unspecified.
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceMpegInit", sceMpegCreate);
+#endif
 
 int sceMpegDelete(sceMpeg* mp)
 {
@@ -373,6 +378,7 @@ int sceMpegClearRefBuff(sceMpeg* mp)
     return 1;
 }
 
+#ifdef NON_MATCHING
 sceMpegCallback sceMpegAddCallback(sceMpeg* mp, sceMpegCbType type, sceMpegCallback callback, void* anyData)
 {
     MpegDecoder* p = (MpegDecoder*)mp->sys;
@@ -384,6 +390,9 @@ sceMpegCallback sceMpegAddCallback(sceMpeg* mp, sceMpegCbType type, sceMpegCallb
     entry->func = callback;
     return old;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceMpegInit", sceMpegAddCallback);
+#endif
 
 int _dispatchMpegCallback(sceMpeg* mp, sceMpegCbData* data)
 {
@@ -495,6 +504,7 @@ void _alalcFree(MpegHeap* heap)
     heap->cur = heap->dynamic;
 }
 
+#ifdef NON_MATCHING
 unsigned int _alalcAlloc(MpegDecoder* p, MpegHeap* heap, unsigned int size, unsigned int align)
 {
     unsigned int end;
@@ -509,12 +519,16 @@ unsigned int _alalcAlloc(MpegDecoder* p, MpegHeap* heap, unsigned int size, unsi
     heap->cur = end;
     return addr;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceMpegInit", _alalcAlloc);
+#endif
 
 unsigned int _alalcRest(MpegHeap* heap)
 {
     return (heap->base + heap->size) - heap->cur;
 }
 
+#ifdef NON_MATCHING
 static int _getpic(sceMpeg* mp)
 {
     int code = 1;
@@ -559,7 +573,11 @@ static int _getpic(sceMpeg* mp)
     } while (!p->isOutputPicture && !p->isEnd);
     return 1;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceMpegInit", _getpic);
+#endif
 
+#ifdef NON_MATCHING
 static int _decodeOrSkipFrame(sceMpeg* mp, int count, int limit)
 {
     MpegDecoder* p;
@@ -596,6 +614,9 @@ static int _decodeOrSkipFrame(sceMpeg* mp, int count, int limit)
     }
     return ret;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceMpegInit", _decodeOrSkipFrame);
+#endif
 
 static int _decodeOrSkip(sceMpeg* mp, int count, int limit)
 {
@@ -605,6 +626,7 @@ static int _decodeOrSkip(sceMpeg* mp, int count, int limit)
     return _decodeOrSkipFrame(mp, count, limit);
 }
 
+#ifdef NON_MATCHING
 static int _decodeOrSkipField(sceMpeg* mp, int count, int limit)
 {
     MpegDecoder* p;
@@ -651,6 +673,9 @@ static int _decodeOrSkipField(sceMpeg* mp, int count, int limit)
     p->isEnd = 1;
     return 0;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceMpegInit", _decodeOrSkipField);
+#endif
 
 int _sceMpegFlush(sceMpeg* mp)
 {
