@@ -3083,8 +3083,10 @@ assembly, and the [ICO MPEG reference](https://github.com/nathanialf/ico-pc/blob
 The game passes a decoder pointer where the reference uses globals. Typed
 records recover the `0x10C0` decoder, `0x68` reference image, `0x140`
 macroblock record, and `0x1C` interpolation descriptor. The 16 luma/chroma
-variants keep packed halfword arithmetic in MMI primitives and row/plane
-control in C. They retain zero-row handling for vertical interpolation,
+variants are hand-written `noreorder` MMI assembly (fixed registers, trapping
+`addi` row counters, hand-filled delay slots) inside C functions that supply
+only the return; each is one assembly statement transcribed from retail. They
+retain zero-row handling for vertical interpolation,
 macroblock boundary skips, and the different signed-positive rounding biases.
 The `_rix_111` kernel changes its interpolation bias from two to one after
 the first output row, reusing the register for the averaging bias. The draft
