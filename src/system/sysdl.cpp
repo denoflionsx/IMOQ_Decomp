@@ -31,6 +31,7 @@ inline void ReturnCheck()
 {
     unsigned int size = ccDrawPacket::checkSize + sizeof(ccDrawPacketTag);
     ccDrawPacketTag* tag;
+
     ccDrawPacket::checkTag->size -= size;
     tag = (ccDrawPacketTag*)ccDrawPacket::checkAdrs;
     tag->size = size;

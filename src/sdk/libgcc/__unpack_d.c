@@ -5,6 +5,7 @@ void __unpack_d(double* src, fp_number_type* dst)
     fractype fraction;
     int exp;
     int sign;
+
     union {
         double value;
         struct {

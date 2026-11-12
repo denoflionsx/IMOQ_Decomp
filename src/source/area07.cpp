@@ -125,6 +125,7 @@ EVENTAREA07::~EVENTAREA07()
 inline void RemoveLight(ccLight* l)
 {
     ccLight* p = l;
+
     cc3d->lightGrp.DelGrp(p);
 }
 

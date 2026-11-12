@@ -245,6 +245,7 @@ void ccGimBox::breakObject()
 inline void TrapDamage(ccGimBox* g, ccChar* t)
 {
     int d = g->CalcBattleDamage(t, g->skillID, 1.0f, -1);
+
     t->EntryAffect(g, 1, d, 0, 0);
 }
 

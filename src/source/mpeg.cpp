@@ -932,6 +932,7 @@ static inline void setD4_CHCR(unsigned int val)
 static inline int IsInRegion(int i, int start, int len, int n)
 {
     int t = (i + n - start) % n;
+
     return t >= 0 && t < len;
 }
 
@@ -954,6 +955,7 @@ union VbQword {
 inline int IsPtsInRegion(int tgt, int pos, int len, int size)
 {
     int tgt1 = (tgt + size - pos) % size;
+
     return tgt1 < len;
 }
 

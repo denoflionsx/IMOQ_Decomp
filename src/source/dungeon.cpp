@@ -3324,6 +3324,7 @@ void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
     ccSubstSearchResult result2;
     ccSubstSearchResult result3;
     ccSubstSearchResult result4;
+
     char* symroom[10] = { "ANM_sd1m0n90", "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd1m0n90",
                           "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd4m0n80", "ANM_sd4m0n80" };
     char name[128];
@@ -4283,6 +4284,7 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
     char name[128];
     float blocksize = 750.0f;
     ccSubstSearchResult result3;
+
     char* symroom[10] = { "ANM_sd1m0n90", "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd1m0n90",
                           "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd4m0n80", "ANM_sd4m0n80" };
 
@@ -4665,6 +4667,7 @@ void DUNGEON::SetItemBox()
     int cnt;
     ccEntryParam param;
     sceVu0FVECTOR dmy;
+
     int paramTbl[53] = { 6, 1, 0, 0, 17, 0, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                          6, 6, 6, 6, 6,  6, 6,  6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6 };
     BLOCKOBJECT_INFO info;
@@ -5485,6 +5488,7 @@ void DUNGEON::SetClutList(char* add)
     int i;
     int num;
     char* clutlist;
+
     char* clutlist0[52] = {
         "CLT_sd100c00", "CLT_sd100c01", "CLT_sd100c02", "CLT_sd100c03", "CLT_sd100f00", "CLT_sd100f01", "CLT_sd100f02", "CLT_sd100f03", "CLT_sd100f04",
         "CLT_sd100f05", "CLT_sd100f06", "CLT_sd100f07", "CLT_sd100f08", "CLT_sd100g00", "CLT_sd100g01", "CLT_sd100g02", "CLT_sd100g03", "CLT_sd100g04",
@@ -5936,6 +5940,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
     sceVu0FVECTOR p;
     sceVu0FVECTOR rot;
     sceVu0FVECTOR rpos;
+
     char* symroom[10] = { "ANM_sd1m0n90", "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd1m0n90",
                           "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd4m0n80", "ANM_sd4m0n80" };
     float blocksize = 750.0f;
@@ -6301,6 +6306,7 @@ void DUNGEON::SetWater(int lvl, int idx)
     ccCoord* coord;
     sceVu0FMATRIX mat;
     ccObj* obj;
+
     char* waterAnmName[10] = { "ANM_sd1af0_a", "ANM_sd2af0_a", "ANM_sd3af0_a", "ANM_sd5af0_a", "ANM_sd1af0_a",
                                "ANM_sd2af0_a", "ANM_sd3af0_a", "ANM_sd5af0_a", "ANM_sd4af0_a", "ANM_sd4af0_a" };
     char* waterObjName[10] = { "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_",

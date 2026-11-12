@@ -91,6 +91,7 @@ static inline ccMenuList* GetList(ccDtMenu* m, int n)
 static inline char* NextName(ccDtMenu* m, short*& d)
 {
     ccMenuList* l = &m->menuListDt[*d];
+
     d++;
     return l->element->str;
 }

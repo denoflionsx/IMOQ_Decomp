@@ -198,6 +198,7 @@ void ccSetMainVol(int vol)
 {
     int mainVol = ccSnd->mainVol;
     int volume;
+
     if (mainVol != vol) {
         volume = (vol * 0x3FFF) >> 8;
         ccSnd->mainVol = vol;
@@ -219,6 +220,7 @@ static inline int SeVolOf(ccSound* s)
 void ccSetBgmVol(int vol)
 {
     int volume = vol;
+
     if (vol < 0) {
         volume = 0;
     }
@@ -236,6 +238,7 @@ void ccSetBgmVol(int vol)
 void ccSetSeVol(int vol)
 {
     int volume = vol;
+
     if (vol < 0) {
         volume = 0;
     }
@@ -345,6 +348,7 @@ void ccSqPlay(int sqId)
 {
     int midiport;
     int hdport;
+
     if (sqId < ccSnd->sqNum) {
         if (sqStatus[sqId] == 1 || sqStatus[sqId] == 3) {
             return;
@@ -363,6 +367,7 @@ void ccSqPlayVol(int sqId, unsigned short vol)
 {
     int midiport;
     int hdport;
+
     if (sqId >= ccSnd->sqNum) {
         return;
     }
@@ -390,6 +395,7 @@ void ccSqPlayVol(int sqId, unsigned short vol)
 void ccSqStop(int sqId)
 {
     int midiport;
+
     if (sqId < ccSnd->sqNum) {
         midiport = ccSnd->sqtbl[sqId].midiPort;
         if (sqStatus[sqId] == 1 || sqStatus[sqId] == 3) {
@@ -406,6 +412,7 @@ void ccSqFade(int sqId, unsigned short per, int t, unsigned char sw)
     int endVol;
     int hdport;
     int midiport;
+
     if (sqId < ccSnd->sqNum) {
         hdport = ccSnd->sqtbl[sqId].hdPort;
         midiport = ccSnd->sqtbl[sqId].midiPort;
@@ -422,6 +429,7 @@ void ccSqFade(int sqId, unsigned short per, int t, unsigned char sw)
 void ccSeOn(int code)
 {
     SETBL* se = &seData[code];
+
     if (sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0xC0) & 0xFF) | ((se->progNo & 0x7F) << 8)) == 0) {
         sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0x90) & 0xFF) | ((se->note & 0x7F) << 8) | ((se->velocity & 0x7F) << 16));
     }
@@ -430,6 +438,7 @@ void ccSeOn(int code)
 void ccSeOnNote(int code, char note)
 {
     SETBL* se;
+
     if (note < 0) {
         note = 0;
     }
@@ -608,6 +617,7 @@ static int calcVel(float* pos, SETBL* se)
     int velocity;
     float per;
     float decay;
+
     if ((int)activeCamPtr <= 0) {
         return 127;
     }
@@ -651,6 +661,7 @@ static int calcPan(float* pos)
     float pandeg;
     int panpot;
     int param;
+
     if ((int)activeCamPtr <= 0) {
         return 0x3F0000;
     }
@@ -678,6 +689,7 @@ void ccSeOffLoop(int code, int id)
 {
     SETBL* se;
     sceMSInHsMsg hsMsg;
+
     se = &seData[code];
     hsMsg.d[0] = 0xFD;
     hsMsg.d[1] = 0x10;
@@ -699,6 +711,7 @@ void ccSeOnPCStep(ccChar* pc)
     int type;
     int area;
     sceVu0FVECTOR pos;
+
     hitAttr = pc->hitAttribute;
     sceVu0CopyVector(pos, pc->pos);
     name = pc->base->id;
@@ -794,6 +807,7 @@ void ccSeSetParamSPC(unsigned int param, ccChar* ch)
     sceVu0FVECTOR pos;
     SE_NT* setbl;
     ccCharBaseParam* bp = ch->base;
+
     sceVu0CopyVector(pos, ch->pos);
     setbl = spcSeTbl[bp->id];
     if (setbl) {
@@ -833,6 +847,7 @@ void ccSeSetParamPC(unsigned int param, ccChar* ch, int ccstype)
     int hitAttr;
     int code;
     char note;
+
     if (param == 0) {
         hitAttr = ch->hitAttribute;
         sceVu0CopyVector(pos, ch->pos);
@@ -853,6 +868,7 @@ void ccSeSetParamEnemy(unsigned int param, ccChar* ch, int category)
     sceVu0FVECTOR pos;
     SE_NT* setbl;
     ccCharBaseParam* bp = ch->base;
+
     sceVu0CopyVector(pos, ch->pos);
     setbl = enemySeTbl[category];
     if (setbl) {
@@ -873,6 +889,7 @@ void ccSeSetParamInu(unsigned int param, ccChar* ch)
     ccCharBaseParam* bp = ch->base;
     SE_NT* setbl;
     sceVu0FVECTOR pos;
+
     sceVu0CopyVector(pos, ch->pos);
     setbl = &inuSeData[param];
     if (setbl->code >= 0) {
@@ -894,6 +911,7 @@ void ccPortVolSet(int port, unsigned short vol)
 {
     int volume;
     int portParam;
+
     portParam = port + 0xB0;
     switch (port) {
     case 0:
@@ -1028,6 +1046,7 @@ void waterTest()
     float xpos;
     int areaFlag = 0;
     ROOTTOWN01* rt;
+
     rt = (ROOTTOWN01*)worldman->roottown;
     if (rt && worldman->GetTownType() == 0 && (int)activeCamPtr > 0) {
         pos1[0] = 0.0f;
@@ -1138,6 +1157,7 @@ void tobjSeLoopStart(float*)
     SETBL* se;
     int i;
     int id;
+
     if (!ccSnd->tobjFlag) {
         se = &seData[44];
         for (i = 0; i < 8; i++) {
@@ -1190,6 +1210,7 @@ void tobjSeLoop(float* pos, float alpha)
     SETBL* se;
     int panpot;
     unsigned short cdeg;
+
     if (ccSnd->tobjFlag) {
         if (looptest > -1) {
             ccSnd->tobjFlag = 1;
@@ -1260,6 +1281,7 @@ void bgmChurch()
     float xpos;
     int block;
     int volume;
+
     block = game->block;
     if (ccSnd->free[0] == 0) {
         ccSqPlayVol(0, 0);
@@ -1311,6 +1333,7 @@ void bgmBreed()
     ccDummyPosRotChunk* dmy;
     float dist;
     sceVu0FVECTOR ppos;
+
     if (ccSnd->free[3] == 0) {
         dmy = (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF("DMY_merchant6", 0);
         sceVu0CopyVector(ccSnd->freeVec, dmy->pos);
@@ -1369,6 +1392,7 @@ static inline void SqCrossFade(int out, int in, int t)
 void ccSndStreamBGM(int)
 {
     CCSND_STR_BGM* bgm = ccSnd->strsndtbl.strbgm;
+
     if (bgm->bgm1 < 0) {
         if (bgm->param != 5) {
             ccSnd->strsndtbl.strbgm++;
@@ -1410,6 +1434,7 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
 {
     int i;
     int sflag = sdata->size;
+
     if (!ccSnd->moviePlayerFlag) {
         strPtr->strcode = code;
         if (param == 0) {
@@ -1504,6 +1529,7 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
 static inline void SeOnEv(int code)
 {
     SETBL* se = &seData[code];
+
     if (sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0xC0) & 0xFF) | ((se->progNo & 0x7F) << 8)) == 0) {
         sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0x90) & 0xFF) | ((se->note & 0x7F) << 8) | ((se->velocity & 0x7F) << 16));
     }
@@ -1515,6 +1541,7 @@ static inline void SeOnEv(int code)
 static inline void SeOnNoteEv(int code, char note)
 {
     SETBL* se;
+
     if (note < 0) {
         note = 0;
     }
@@ -1659,6 +1686,7 @@ static int bgmParam[2][2] = {
 int ccWordsPlay(int code, ccChar* cp)
 {
     ccCharBaseParam* bp;
+
     if (eventMng->puppetShow) {
         return -1;
     }
@@ -1698,6 +1726,7 @@ void skillVoicePlay()
     unsigned char skillType;
     short charType;
     short skillID;
+
     if (ccSnd->skillVoiceNum) {
         for (i = 0; i < 4; i++) {
             if (ccSnd->selWordsBuf[i].charType != -1) {
@@ -1914,6 +1943,7 @@ static char* evVoiceFileE[20] = {
 void ccEvVoiceRequest(int evNum, int mesNum)
 {
     int volNum;
+
     if (evNum < -1) {
         ccVoiceRequest(evNum, mesNum);
         return;
@@ -2030,6 +2060,7 @@ void ccEvVoiceRequest(int evNum, int mesNum)
 void ccMesVoicePlay()
 {
     int i;
+
     ccSnd->evVoiceFlag = 1;
     for (i = 0; i < 2; i++) {
         if (ccSnd->voiceCmdBuf[i] == -1) {
@@ -2042,6 +2073,7 @@ void ccMesVoicePlay()
 void evVoicePlay()
 {
     int i;
+
     if (!ccSnd->evVoiceFlag) {
         return;
     }
@@ -2078,6 +2110,7 @@ void evVoicePlay()
 void ccEvVoiceStop()
 {
     int i;
+
     ccSnd->evVoiceFlag = 1;
     for (i = 0; i < 2; i++) {
         if (ccSnd->voiceCmdBuf[i] == -1) {

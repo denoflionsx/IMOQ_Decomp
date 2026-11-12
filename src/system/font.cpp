@@ -597,6 +597,7 @@ void ccKanji::Disp(char* str, int c, float, float)
     char strn[82];
     int ix;
     int ixn;
+
     if (c) {
         ix = 0;
         ixn = 0;

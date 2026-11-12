@@ -644,6 +644,7 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
     int j;
     void* dp;
     sdnVif0* nv0;
+
     float (*nd)[4];
 
     mmat->vertexData = 0;

@@ -395,6 +395,7 @@ sceMpegCallback sceMpegAddCallback(sceMpeg* mp, sceMpegCbType type, sceMpegCallb
 int _dispatchMpegCallback(sceMpeg* mp, sceMpegCbData* data)
 {
     MpegDecoder* p;
+
     int (*callback)(sceMpeg*, sceMpegCbData*, void*);
     int type;
     int result;

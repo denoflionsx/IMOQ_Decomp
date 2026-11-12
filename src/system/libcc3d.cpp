@@ -1617,6 +1617,7 @@ int ccSpotLight::CheckRange(ccLightSetInfo* info, float* pos)
 {
     float fo;
     float hs;
+
     class S {
     public:
         /* 0x00 */ sceVu0FVECTOR v;

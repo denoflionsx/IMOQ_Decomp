@@ -99,6 +99,7 @@ void ccHeapFree::AddTbl(unsigned int l_size)
 {
     ccHeapFreeList2* ltop;
     ccHeapFreeList2* lnow;
+
     if (l_size < 0x1000) {
         size = l_size;
         ltop = &freeTbl[l_size >> 4];

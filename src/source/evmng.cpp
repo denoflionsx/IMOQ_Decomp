@@ -716,6 +716,7 @@ static inline void ClearAreaCodeSet(ccEvent* event)
 static inline void UpdatePartyTime(ccSaveData* data, int id)
 {
     int time = ccSys->GetFrameRate();
+
     data->partyTime[id - 1] += time;
     if (data->partyTime[id - 1] > 215999940) {
         data->partyTime[id - 1] = 215999940;
@@ -1137,6 +1138,7 @@ static inline void SetBbsFlag(int th, int msg, int value)
 static inline void MarkBbsFlag(int th, int msg, int value)
 {
     char* flag = &SaveOf()->bbsList[th][msg];
+
     *flag = value;
 }
 
@@ -2366,6 +2368,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
 static inline void ShowInfo8(ccEvMsgData* sm, ccLayer*& msgLayer, int grp, ccEvMessage* eos, int& i)
 {
     char* m0 = ccKanjiStrSeparate(sm->str, 0);
+
     if (!*m0) {
         m0 = 0;
     }
@@ -2459,6 +2462,7 @@ static inline void ShowInfo8(ccEvMsgData* sm, ccLayer*& msgLayer, int grp, ccEvM
 static inline void ShowInfo9(ccEvMsgData* sm, ccLayer*& msgLayer, int grp, ccEvMessage* eos, int& i)
 {
     char* m0 = ccKanjiStrSeparate(sm->str, 0);
+
     if (!*m0) {
         m0 = 0;
     }
@@ -6303,6 +6307,7 @@ ccEntryObj* ccEvent::GetEnemy(int code)
 int ccEvent::AddTarget(ccEvTarget* e)
 {
     int ret = -1;
+
     for (int i = 0; i < 16; i++) {
         ccEvTarget* t = &target[i];
         if (t->type == e->type && t->code == e->code) {
@@ -7096,6 +7101,7 @@ void ccEvent::CamzInpMain(ccEvCamz* lzp)
     int lnum;
     float f;
     float i;
+
     struct S {
         sceVu0FVECTOR p0;
         sceVu0FVECTOR p1;

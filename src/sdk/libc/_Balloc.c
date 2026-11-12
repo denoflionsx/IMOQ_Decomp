@@ -296,6 +296,7 @@ _Bigint* pow5mult(struct _reent* ptr, _Bigint* b, int k)
 {
     _Bigint *b1, *p5, *p51;
     int i;
+
     static _CONST int p05[3] = { 5, 25, 125 };
 
     if ((i = k & 3) != 0) {
@@ -539,6 +540,7 @@ _Bigint* d2b(struct _reent* ptr, double _d, int* e, int* bits)
     _Bigint* b;
     int de, i, k;
     __ULong *x, y, z;
+
     d.d = _d;
 #define d0 word0(d)
 #define d1 word1(d)
@@ -620,6 +622,7 @@ _CONST double tinytens[] = { 0x1.cd2b297d889bcp-54, 0x1.9f623d5a8a733p-107, 0x1.
 double _mprec_log10(int dig)
 {
     double v = 1.0;
+
     if (dig < 24) {
         return tens[dig];
     }

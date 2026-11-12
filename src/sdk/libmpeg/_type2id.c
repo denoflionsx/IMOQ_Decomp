@@ -323,6 +323,7 @@ int _PES_packet(MpegDecoder* decoder, SysBit* bs, PesPkt* pkt)
     int base;
     int n;
     int len;
+
     unsigned char headerBits[16] = {
         0, 16, 8, 24, 8, 24, 16, 32, 24, 40, 32, 48, 32, 48, 40, 56,
     };

@@ -42,6 +42,7 @@ inline void SetBgColor(ccSystem* sys, unsigned int color)
 inline void RemoveLight(ccLight* l)
 {
     ccLight* p = l;
+
     cc3d->lightGrp.DelGrp(p);
 }
 

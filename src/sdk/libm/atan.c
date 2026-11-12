@@ -21,6 +21,7 @@ double atan(double x)
 {
     double w, s1, s2, z;
     int ix, hx, id;
+
     GET_HIGH_WORD(hx, x);
     ix = hx & 0x7fffffff;
     if (ix >= 0x44100000) {

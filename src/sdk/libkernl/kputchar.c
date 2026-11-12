@@ -415,6 +415,7 @@ void _printf(char* fmt, char* ap)
 void kprintf(char* fmt, ...)
 {
     va_list va;
+
     va_start(va, fmt);
     _printf(fmt, va);
     va_end(va);

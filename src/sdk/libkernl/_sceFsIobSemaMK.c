@@ -267,6 +267,7 @@ static inline int isNowait(unsigned short mode)
 static void _sceFsIobSemaMK(void)
 {
     struct SemaParam args;
+
     if (_fs_iob_semid == -1) {
         args.option = 0;
         args.initCount = 1;
@@ -280,6 +281,7 @@ static FsIob* new_iob(void)
 {
     FsIob* p;
     FsIob* end;
+
     _sceFsIobSemaMK();
     WaitSema(_fs_iob_semid);
     p = _iob;
@@ -301,6 +303,7 @@ static FsIob* new_iob(void)
 static FsIob* get_iob(unsigned int i)
 {
     FsIob* p;
+
     _sceFsIobSemaMK();
     WaitSema(_fs_iob_semid);
     if (i >= 32) {
@@ -395,6 +398,7 @@ static char* _fswildcard = "....";
 static void _sceFsSemInit(void)
 {
     struct SemaParam self;
+
     if (_fs_semid == -1) {
         self.initCount = 1;
         self.maxCount = 1;
@@ -419,6 +423,7 @@ FsPowerCallback scePowerOffHandler(FsPowerCallback handler, void* arg)
 {
     FsPowerData* data = &_sif_FsPoff_Data;
     FsPowerCallback previous;
+
     _sceFsWaitS(0x1B);
     if (_fs_init == 0) {
         sceFsInit();
@@ -436,6 +441,7 @@ FsPowerCallback scePowerOffHandler(FsPowerCallback handler, void* arg)
 static void _sceFs_Poff_Intr(void* packet, void* arg)
 {
     FsPowerData* data = arg;
+
     if (data->func) {
         data->func(data->param);
     }
@@ -497,6 +503,7 @@ static int _fs_version(void)
     FsWordBytes* s1 = &_fsversion;
     int s2 = 0;
     int v0;
+
     v0 = memcmp(s1, s3, 4);
     if (v0 == 0) {
         goto done;

@@ -215,6 +215,7 @@ static void* _sceRpcGetPacket(SifRpcData* rd)
 static void _sceRpcFreePacket(void* pkt)
 {
     SifRpcPkt* p = pkt;
+
     p->rpch.rpcId = 0;
     p->rpch.recId &= 0xFFFFFFFE;
 }
@@ -223,6 +224,7 @@ static void* _sceRpcGetFPacket(SifRpcData* rd)
 {
     int rem = rd->rdata_table_idx % rd->rdata_table_len;
     void* ret = rd->rdata_table + rem * 64;
+
     rd->rdata_table_idx = rem + 1;
     return ret;
 }
@@ -342,6 +344,7 @@ static sceSifServeData* _search_svdata(unsigned int sid, SifRpcData* rd)
 {
     sceSifQueueData* q;
     sceSifServeData* s;
+
     for (q = rd->active_queue; q != 0; q = q->next) {
         for (s = q->link; s != 0; s = s->link) {
             if (s->command == sid) {
@@ -560,6 +563,7 @@ int sceSifCallRpc(
 int sceSifCheckStatRpc(sceSifRpcData* cd)
 {
     SifRpcPkt* p = cd->paddr;
+
     if (p == 0) {
         goto ret0;
     }
@@ -636,6 +640,7 @@ void sceSifRegisterRpc(sceSifServeData* sd, unsigned int sid, sceSifRpcFunc func
 sceSifServeData* sceSifRemoveRpc(sceSifServeData* sd, sceSifQueueData* qd)
 {
     sceSifServeData* q;
+
     DIntr();
     q = qd->link;
     if (q == sd) {
@@ -659,6 +664,7 @@ sceSifServeData* sceSifRemoveRpc(sceSifServeData* sd, sceSifQueueData* qd)
 sceSifQueueData* sceSifRemoveRpcQueue(sceSifQueueData* qd)
 {
     sceSifQueueData* q;
+
     DIntr();
     q = _data_table.active_queue;
     if (q == qd) {
@@ -683,6 +689,7 @@ sceSifServeData* sceSifGetNextRequest(sceSifQueueData* qd)
 {
     sceSifServeData* p;
     sceSifServeData* v;
+
     DIntr();
     p = qd->start;
     if (p == 0) {
@@ -769,6 +776,7 @@ void sceSifExecRequest(sceSifServeData* sd)
 void sceSifRpcLoop(sceSifQueueData* qd)
 {
     sceSifServeData* item;
+
     for (;;) {
         while ((item = sceSifGetNextRequest(qd)) != 0) {
             sceSifExecRequest(item);

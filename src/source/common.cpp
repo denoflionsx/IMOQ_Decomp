@@ -233,6 +233,7 @@ int ccChar::Draw()
     float limit;
     sceVu0FVECTOR amb;
     sceVu0FVECTOR ambs;
+
     result = 0;
     worldman->SetActiveLayer(5);
     if (condition.dead != 0 && condition.dead != 1) {
@@ -514,6 +515,7 @@ void ccChar::ConditionTimeCount()
     int t;
     ccCharParamElement* temp;
     ccCharParamElement* time;
+
     t = base->type;
     if (t & 7) {
         ccSpcParam* b = (ccSpcParam*)personality;
@@ -818,6 +820,7 @@ void ccChar::ConditionBattleEffect()
     int t;
     ccEquipment* eq;
     ccEquipmentParam* eqp;
+
     condition.drainHP = 0;
     condition.drainSP = 0;
     condition.critical = 0;
@@ -908,6 +911,7 @@ void ccStoreSpcCondition()
     ccChar* ch;
     int id;
     int i;
+
     for (i = 0; i < 18; i++) {
         id = ccSpcManager.CheckSpc(i);
         if (id >= 0) {
@@ -924,6 +928,7 @@ void ccStoreSpcConditionOne(ccChar* ch)
     ccStoreCondition* con;
     ccSpcParam* param;
     int i;
+
     con = storeCondition;
     param = (ccSpcParam*)ch->personality;
     i = ch->base->id;
@@ -963,6 +968,7 @@ void ccRestoreSpcCondition(ccChar* ch)
     int i;
     ccStoreCondition* con;
     ccSpcParam* param;
+
     if ((game->area != 1 || FieldOf(game) != 13 || saveData->eventStatus[39] != 1) && game->area != 0 && game->areaPrev != -1) {
         con = storeCondition;
         i = ch->base->id;
@@ -1001,6 +1007,7 @@ void ccClearSpcCondition()
     int df;
     ccSpcChar* ch;
     ccCondition* con;
+
     ccSpcConditionEffectOFF();
     for (i = 0; i < 18; i++) {
         id = ccSpcManager.CheckSpc(i);
@@ -1026,6 +1033,7 @@ int ccChar::CheckLevelUp()
     ccLevelUpTbl* tbl;
     ccSpcParam* p;
     ccCharParamElement* elm;
+
     c = 0;
     tbl = &LevelUpParamTbl[base->id];
     p = (ccSpcParam*)personality;
@@ -1200,6 +1208,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
     int awidmg;
     int athdmg;
     int adadmg;
+
     if (ccCheckTarget(this) == 0) {
         return -1;
     }
@@ -2025,6 +2034,7 @@ void ccChar::DispConditionEffect()
     ccConditionEffect* cep;
     ccCharParamElement* temp;
     ccCharParamElement* time;
+
     selectEffect = -1;
     cep = (ccConditionEffect*)conditionEffect;
     if (condition.dead != 0 && condition.dead != 1) {
@@ -2469,6 +2479,7 @@ int ccChar::CheckCharAttribute(int flag)
     ccAttribute* att;
     int mn;
     int an;
+
     if (TypeOf(this) & 4) {
         att = &ccGetCharParam(base->id)->elm.attribute;
     }
@@ -2883,6 +2894,7 @@ ccItemParam* ccGetItemParam(int i)
     int hi;
     int low;
     ccItemParam* it;
+
     hi = i >> 16;
     low = i & 0xFFFF;
     switch (hi) {
@@ -2962,6 +2974,7 @@ ccEquipmentParam* ccGetEquipWeapon6Param(int i)
 ccEquipmentParam* ccGetEquipParam(int type, int i)
 {
     ccEquipmentParam* eq;
+
     eq = 0;
     switch (type) {
     case 6:
@@ -3003,6 +3016,7 @@ ccEquipmentParam* ccGetEquipParam(int i)
 {
     int hi;
     int low;
+
     hi = i >> 16;
     low = i & 0xFFFF;
     return ccGetEquipParam(hi, low);
@@ -3011,6 +3025,7 @@ ccEquipmentParam* ccGetEquipParam(int i)
 ccEquipmentParam* ccGetJobWeaponParam(int job, int i)
 {
     ccEquipmentParam* ep;
+
     ep = 0;
     switch (job) {
     case 0:
@@ -3039,6 +3054,7 @@ ccEquipmentParam* ccGetJobWeaponParam(int job, int i)
 int ccGetJobWeaponCategory(int job)
 {
     int wt;
+
     wt = 0;
     switch (job) {
     case 0:
@@ -3104,6 +3120,7 @@ void ccExpDistributor(short lv)
     ccSpcParam* sp;
     int i;
     int n;
+
     ReduceErosion(saveData, ccSys->count % 3 + 2);
     for (i = 0; i < 18; i++) {
         n = checkPartyMenberNum(i);
@@ -3155,6 +3172,7 @@ void ccHitMarkDisp(ccChar* v, ccChar* p)
     sceVu0FVECTOR a;
     sceVu0FVECTOR b;
     short flip;
+
     if (!v || !ccCheckTarget(v)) {
         return;
     }
@@ -3217,6 +3235,7 @@ int ccCheckConditionSkillSuccess(ccChar* t, int s)
     ccSkillParam* sk;
     int charType;
     ccTolerance* tot;
+
     if (ccCheckTarget(t) == 0) {
         return 0;
     }
@@ -3267,6 +3286,7 @@ void ccSetLevelParam(ccSpcParam* p, int lvs)
     ccBattleAbility ba;
     ccAttribute atr;
     ccTolerance tol;
+
     base = &p->base;
     elm = &p->elm;
     tbl = &LevelUpParamTbl[base->id];

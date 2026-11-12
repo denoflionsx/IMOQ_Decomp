@@ -848,6 +848,7 @@ static inline int AreaListIndex(int server)
 static inline char* NextListName(short*& d)
 {
     ccMenuList* l = &menuList[*d];
+
     d++;
     return l->element->str;
 }
@@ -2900,6 +2901,7 @@ static inline int IconNo(int i, ccCondition*& con, ccBattleAbility* bta, ccAttri
 {
     int n1 = -1;
     const float one = 1.0f;
+
     switch (i) {
     case 0:
         if (con->poison) {

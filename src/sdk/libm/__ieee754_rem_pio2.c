@@ -34,6 +34,7 @@ int __ieee754_rem_pio2(double x, double* y)
     int i, j, n, ix, hx;
     int e0, nx;
     unsigned int low;
+
     GET_HIGH_WORD(hx, x);
     ix = hx & 0x7fffffff;
     if (ix <= 0x3fe921fb) {

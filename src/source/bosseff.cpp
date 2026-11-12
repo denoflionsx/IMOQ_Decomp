@@ -1576,6 +1576,7 @@ extern unsigned long alphaBlendTbl[];
 static inline void SetObjBlendType(ccObj* obj, int type)
 {
     ccModel* model = obj->model;
+
     if (model) {
         *reinterpret_cast<unsigned long*>(&model->alpha) = alphaBlendTbl[type];
         if (type == 0) {
@@ -1664,6 +1665,7 @@ static inline int RegisterBossEff(ccIBossEff* eff)
 void ccBoss03BlurParamCB(float* s, float* r, unsigned int* abgr)
 {
     static float blurRad = 0.0f;
+
     blurRad += 0.10471976f;
     if (blurRad > 3.1415927f) {
         blurRad -= 6.2831855f;
@@ -1678,6 +1680,7 @@ void ccBossBlur::Main()
 {
     int scaleEnd;
     int rotEnd;
+
     if (!m_exit) {
         if (m_func && m_enabled) {
             m_func(&m_scale, &m_rot, &m_abgr);
@@ -1755,6 +1758,7 @@ ccIBossEff* ccGetBossEffAdrs(int n)
 ccBossEffManager::ccBossEffManager()
 {
     int i;
+
     m_bInitialized = 0;
     for (i = 0; i < 1024; i++) {
         m_effTbl[i] = 0;
@@ -1774,6 +1778,7 @@ ccBossEffManager::~ccBossEffManager()
 void ccBossEffManager::Init()
 {
     int i;
+
     Release();
     m_bInitialized = 1;
     for (i = 0; i < 1024; i++) {
@@ -1786,6 +1791,7 @@ void ccBossEffManager::Draw()
     int i;
     ccIBossEff** tbl;
     ccIBossEff* eff;
+
     tbl = m_effTbl;
     worldman->SetActiveLayer(3);
     for (i = 0; i < 1024; i++) {
@@ -1813,6 +1819,7 @@ ccIBossEff::~ccIBossEff()
 void ccBossEffManager::OnCinemaMode(int skillID)
 {
     int mode;
+
     mode = m_cinema->CineMode;
     if (mode != 2 && mode != 3 && mode != 1 && !checkPartyAnnihilation() && !compulsionGameOver) {
         m_cinema->CinemaOn(skillID);
@@ -1822,6 +1829,7 @@ void ccBossEffManager::OnCinemaMode(int skillID)
 void ccBossEffManager::OffCinemaMode()
 {
     int mode;
+
     mode = m_cinema->CineMode;
     if (mode != 4 && mode != 5 && mode != 0) {
         m_cinema->CinemaOff();
@@ -1841,6 +1849,7 @@ void ccBossEffManager::DeleteAllEffects()
 {
     int i;
     ccIBossEff** tbl;
+
     tbl = m_effTbl;
     for (i = 0; i < 1024; i++) {
         if (tbl[i]) {
@@ -2092,6 +2101,7 @@ ccEffSamonRing::ccEffSamonRing(float* VP, float* VR, float* VS, int Mode)
     int ClutFlg;
     ccClutChunk* tempChunk;
     ccClutChunk* old;
+
     EnyFlg = 0;
     Flg = 0;
     Transparency = 1.0f;
@@ -2239,6 +2249,7 @@ inline void* GetSubst(ccAnm* anm, char* name)
 ccBossEffIceMissile::ccBossEffIceMissile(float (*vec)[4], int ModelFlg, int (*func)(float*, int), ccBossCam* Cam)
 {
     char* CMPSTR;
+
     t = 0.0f;
     EnyFlg = 0;
     NO = ModelFlg;
@@ -2313,6 +2324,7 @@ void ccBossEffIceMissile::Draw()
     float Spoint;
     float Tpoint;
     int no;
+
     Spoint = 1.0f;
     Tpoint = 0.02f;
     ClearVector(PosP);
@@ -2450,6 +2462,7 @@ void ccBossEffIceMissile::Spline()
     float b3;
     float b4;
     float T;
+
     T = 1.0f - t;
     b1 = T * (T * T);
     b2 = t * (3.0f * T * T);
@@ -2480,6 +2493,7 @@ ccBossEffLightningMissile::ccBossEffLightningMissile(float (*vec)[4], int ModelF
 {
     char* ANMSTR;
     char* CMPSTR;
+
     t = 0.0f;
     EnyFlg = 0;
     Enyint = 0;
@@ -2533,6 +2547,7 @@ void ccBossEffLightningMissile::Draw()
     sceVu0FVECTOR Tscale;
     float Spoint;
     float Tpoint;
+
     Tpoint = 0.015f;
     ClearVector(PosP);
     ClearVector(TPosP);
@@ -2625,6 +2640,7 @@ void ccBossEffLightningMissile::Spline()
     float b3;
     float b4;
     float T;
+
     T = 1.0f - t;
     b1 = T * (T * T);
     b2 = t * (3.0f * T * T);
@@ -2647,6 +2663,7 @@ ccBossEffExplode::ccBossEffExplode(float* p)
     sceVu0FVECTOR offset;
     ccParticleGenerator* gp;
     ccParticleGenerator* gp2;
+
     ccsc = ccStream::GetCCSAdrs("xeffect");
     sceVu0CopyVector(pos, p);
     anm = new ccAnm;
@@ -2680,6 +2697,7 @@ void ccBossEffExplode::Draw()
     int aws;
     sceVu0FVECTOR dirc;
     sceVu0FVECTOR s;
+
     aws = anm->AnimateForward();
     s[0] = s[1] = s[2] = 5.0f;
     s[3] = 1.0f;
@@ -2905,6 +2923,7 @@ void ccBossEffBlazeMissile::Spline()
     float b3;
     float b4;
     float T;
+
     T = 1.0f - t;
     b1 = T * (T * T);
     b2 = t * (3.0f * T * T);
@@ -3167,6 +3186,7 @@ void ccBossEffMeteoriteMissile::Spline(float* Pos, float* Vec1, float* Vec2, flo
     float b3;
     float b4;
     float T;
+
     T = 1.0f - t;
     b1 = T * (T * T);
     b2 = t * (3.0f * T * T);

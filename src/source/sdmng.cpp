@@ -179,6 +179,7 @@ ccSaveSys::ccSaveSys()
 void ccSaveSys::InitInfo()
 {
     int i;
+
     for (i = 0; i < 12; i++) {
         info[i].status = 0;
         info[i].level = 0;
@@ -199,6 +200,7 @@ int ccSaveSys::CheckRightInfo(ccSaveDataInfo* inf)
 {
     int ret;
     int i;
+
     ret = 1;
     for (i = 0; i < 12; i++) {
         switch (inf[i].status) {
@@ -316,6 +318,7 @@ void ccSaveSys::BootCheckProccess()
     int pr;
     int chk0;
     int chk1;
+
     pr = 0;
     while (1) {
         ccBreathThread(1);
@@ -370,6 +373,7 @@ void ccSaveSys::MainProccess()
     ccSaveDataInfo* info;
     ccSaveData* sd;
     int vol;
+
     if (proccess == 0) {
         return;
     }
@@ -991,6 +995,7 @@ ccSaveData::ccSaveData()
 {
     char* sdc;
     int i;
+
     sdc = (char*)this;
     for (i = 0; i < sizeof(ccSaveData); i++) {
         sdc[i] = 0;
@@ -1030,6 +1035,7 @@ void ccSaveData::Init(int flag)
     ccItemList* il;
     short* sl;
     GROWTH_PARAM* g;
+
     plRealName[0] = 0;
     il = plItemList;
     for (j = 0; j < 99; il++, j++) {
@@ -1269,6 +1275,7 @@ void ccSaveData::NewGame(int f)
     ccSpcParam* d;
     ccCharBaseParam* base;
     char* nl;
+
     for (i = 0; i < 18; i++) {
         s = &charTbl[i];
         d = &spcParam[i];
@@ -1356,6 +1363,7 @@ void ccSaveData::LoadGame()
     ccSpcParamData* s;
     char* nl;
     int j;
+
     for (i = 0; i < 18; i++) {
         base = &spcParam[i].base;
         if (i == 0) {
@@ -1397,6 +1405,7 @@ void ccSaveData::ConvGame()
     ccSpcParam* d;
     ccItemList* il;
     short* sl;
+
     for (i = 1; i < 18; i++) {
         if (!(partyMemberFlag & (1 << i))) {
             s = &charTbl[i];
@@ -1607,6 +1616,7 @@ void ccSaveData::InitSpcParam()
     ccItemList* il1;
     ccSpcParam* spc;
     ccItemList* il;
+
     if (newGameFlag == 0 || newGameFlag == 2) {
         for (i = 1; i < 18; i++) {
             if (newGameFlag == 0 || !(partyMemberFlag & (1 << i))) {
@@ -1682,6 +1692,7 @@ void ccSaveData::SetSpcBaseMsg()
 {
     int i;
     ccCharBaseParam* base;
+
     for (i = 1; i < 18; i++) {
         base = &spcParam[i].base;
         base->msg = spcMsgTbl[i];
@@ -1691,6 +1702,7 @@ void ccSaveData::SetSpcBaseMsg()
 void ccSaveData::SetSpcItemTown()
 {
     int i;
+
     for (i = 1; i < 18; i++) {
         if ((partyMemberFlag & (1 << i)) && (partyMemberCall & (1 << i))) {
             int j;
@@ -1955,6 +1967,7 @@ int ccCheckSkillCount(ccEquipment* eq, int sn, ccSpcParam* d)
     ccEquipmentParam* eqp;
     int ret;
     int i;
+
     ret = 0;
     if (sn != -1) {
         eqp = ccGetEquipHeadParam(eq->head);
@@ -2025,6 +2038,7 @@ int ccSaveData::GetEquipmentNum(int id, int type)
 {
     ccSpcParam* d;
     ccEquipment* eq;
+
     d = &spcParam[id];
     eq = &d->equipment;
     return ccGetEquipmentNum(eq, type);
@@ -2033,6 +2047,7 @@ int ccSaveData::GetEquipmentNum(int id, int type)
 int ccGetEquipmentNum(ccEquipment* eq, int type)
 {
     int e;
+
     e = -1;
     switch (type) {
     case 6:
@@ -2064,6 +2079,7 @@ void ccSaveData::ChangeEquipment(int id, int type, int e)
 {
     ccSpcParam* d;
     ccEquipment* eq;
+
     d = &spcParam[id];
     eq = &d->equipment;
     ccChangeEquipment(eq, skillList[id], type, e, d);
@@ -2075,6 +2091,7 @@ void ccChangeEquipment(ccEquipment* eq, short* sl, int type, int e, ccSpcParam* 
     int i;
     int j;
     short list[3];
+
     if (e != -1) {
         eqp = ccGetEquipParam(type, ccGetEquipmentNum(eq, type));
         for (i = 0; i < 3; i++) {
@@ -2167,6 +2184,7 @@ void ccAddSkill(short* sl, int n)
 {
     short sls[20];
     int ix;
+
     if (n >= 2 && n < 6) {
         n = 2;
     }
@@ -2214,6 +2232,7 @@ void ccAddSkill(short* sl, int n)
 void ccDelSkill(short* sl, int n)
 {
     int i;
+
     for (i = 0; i < 20; i++) {
         if (n == sl[i]) {
             sl[i] = -1;
@@ -2232,6 +2251,7 @@ void ccSaveData::AddItem(int pid, int ca, int iid, int n)
     ccItemList* il0;
     ccItemList* il1;
     ccItemList ils[40];
+
     if (pid == 0 && ca == 15) {
         n += impItemList[iid];
         if (n > 99) {
@@ -2309,6 +2329,7 @@ int ccSaveData::GetItemNum(int pid, int ca, int iid)
     int ret;
     ccItemList* il;
     int i;
+
     ret = 0;
     if (pid == 0 && ca == 15) {
         ret = impItemList[iid];
@@ -2331,6 +2352,7 @@ int ccSaveData::GetItemSlot(int pid)
     int ret;
     ccItemList* il;
     int i;
+
     ret = -1;
     il = itemList[pid];
     for (i = 0; i < 40; il++, i++) {
@@ -2348,6 +2370,7 @@ int ccSaveData::GetPlItemSlot()
     int ret;
     ccItemList* il;
     int i;
+
     ret = -1;
     il = plItemList;
     for (i = 0; i < 99; il++, i++) {
@@ -2365,6 +2388,7 @@ void ccSaveData::DelItem(int pid, int ca, int iid, int n)
     int n0;
     ccItemList* il;
     int i;
+
     if (pid == 0 && ca == 15) {
         n0 = impItemList[iid] - n;
         if (n0 < 0) {
@@ -2396,6 +2420,7 @@ void ccSaveData::AddPlItem(int ca, int iid, int n)
     ccItemList* il0;
     ccItemList* il1;
     ccItemList ils[99];
+
     il0 = plItemList;
     il1 = 0;
     for (int i = 0; i < 99; il0++, i++) {
@@ -2459,6 +2484,7 @@ void ccSaveData::DelPlItem(int ca, int iid, int n)
 {
     ccItemList* il;
     int i;
+
     il = plItemList;
     for (i = 0; i < 99; il++, i++) {
         if (il->id == iid && il->category == ca) {
@@ -2480,6 +2506,7 @@ int ccSaveData::GetPlItemNum(int ca, int iid)
     int ret;
     ccItemList* il;
     int i;
+
     ret = 0;
     il = plItemList;
     for (i = 0; i < 99; il++, i++) {
@@ -2496,6 +2523,7 @@ void ccSaveData::AddFriendship(int sid, int num)
 {
     int lim[5] = { 1000, 250, 500, 750, 1000 };
     ccSpcParam* d;
+
     d = &spcParam[sid];
     d->friendship += num;
     if (d->friendship < 0) {
@@ -2509,6 +2537,7 @@ void ccSaveData::AddFriendship(int sid, int num)
 void ccSaveData::DelSpcTradeList(int pid, int n)
 {
     ccItemList* il;
+
     il = &spcTradeList[pid][n];
     il->category = -1;
     il->id = -1;
@@ -2518,6 +2547,7 @@ void ccSaveData::DelSpcTradeList(int pid, int n)
 void ccSaveData::DelNpcTradeList(int pid, int n)
 {
     ccItemList* il;
+
     il = &npcTradeList[pid][n];
     il->category = -1;
     il->id = -1;
@@ -2528,6 +2558,7 @@ void ccSaveData::CheckWriteBbs(int& t, int& m)
 {
     int tn;
     int mn;
+
     t = -1;
     m = -1;
     for (tn = 0; tn < 128; tn++) {
@@ -2545,6 +2576,7 @@ int ccSaveData::CheckEventEntry(int num)
 {
     int ret;
     int fn;
+
     ret = 0;
     fn = game->field;
     if (fn && fn < 161 && num / 32 < 6) {
@@ -2560,6 +2592,7 @@ int ccSaveData::CheckEventEntry(int num)
 void ccSaveData::ClearEventEntry(int num)
 {
     int fn;
+
     fn = game->field;
     if (fn && fn < 161 && num / 32 < 6) {
         eventEntry[fn - 1][num / 32] &= ~(1 << (num % 32));
@@ -2569,6 +2602,7 @@ void ccSaveData::ClearEventEntry(int num)
 void ccSaveData::SetGateList(int t, int n)
 {
     int i;
+
     gateList[t][n / 32] |= 1 << (n % 32);
     for (i = 0; i < 64; i++) {
         if (gateOrderList[t][i] == n) {
@@ -2586,6 +2620,7 @@ void ccSaveData::SetGateList(int t, int n)
 void ccSaveData::SetGateRecord(int t, int n)
 {
     int i;
+
     for (i = 0; i < 20; i++) {
         if (gateRecord[t][i] == n) {
             return;
@@ -2603,6 +2638,7 @@ int ccSaveData::CheckFountain(int w)
 {
     int ret;
     int i;
+
     w |= game->server << 29;
     ret = 0;
     for (i = 0; i < 100; i++) {
@@ -2630,6 +2666,7 @@ int ccSaveData::CheckAreaBan(int field, int dungeon, int floor, int block)
 {
     int ret;
     int i;
+
     ret = 0;
     for (i = 0; i < 32; i++) {
         if (areaBan[i][0] == field && areaBan[i][1] == dungeon && areaBan[i][2] == floor && areaBan[i][3] == block) {
@@ -2663,6 +2700,7 @@ void ccSaveData::SetAreaBan(int field, int dungeon, int floor, int block)
 void ccSaveData::ClearAreaBan(int field, int dungeon, int floor, int block)
 {
     int i;
+
     for (i = 0; i < 32; i++) {
         if (areaBan[i][0] == field && areaBan[i][1] == dungeon && areaBan[i][2] == floor && areaBan[i][3] == block) {
             areaBan[i][0] = -1;
@@ -2684,6 +2722,7 @@ void ccSaveData::SetSoundEnv()
 int ccSaveData::CheckTradeCount(int charType, int id)
 {
     int ret;
+
     ret = -1;
     if (charType & 4) {
         ret = pcTradeCount[id - 1];
@@ -2703,6 +2742,7 @@ int ccSaveData::CheckTradeCount(int charType, int id)
 void ccSaveData::AddTradeCount(int charType, int id)
 {
     int idn;
+
     idn = 0;
     if (charType & 4) {
         idn = id - 1;
@@ -2725,6 +2765,7 @@ void ccSaveData::AddTradeCount(int charType, int id)
 void ccSaveData::AddLvErosion(int n, float f)
 {
     int erosionTbl[16] = { 7, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 20 };
+
     if (n < -5) {
         n = -5;
     }
@@ -2742,6 +2783,7 @@ void ccSaveData::SetTimeIdolRank(int r, char* n, char* t)
 {
     int ro;
     int i;
+
     if (r < 0 || r > 4) {
         return;
     }
@@ -2772,6 +2814,7 @@ int ccSaveData::CheckTimeIdolRankIn(int t)
     int m;
     int s;
     int tt;
+
     ret = -1;
     for (i = 0; i < 5; i++) {
         strt = timeIdolRankStr[i][1];
@@ -2791,6 +2834,7 @@ int ccSaveData::CheckTimeIdolRankIn(int t)
 int ccSaveData::CheckMail(int num)
 {
     int ret;
+
     ret = mailList[num];
     if (ret == 1) {
         mailList[num] = 2;
@@ -2836,6 +2880,7 @@ void ccSaveData::ReadNewMail(int num)
 char* ccGetItemName(int category, int id)
 {
     char* str;
+
     str = 0;
     switch (category) {
     case 0:
@@ -2871,6 +2916,7 @@ char* ccGetItemName(ccItemList* il)
 char* ccGetItemComment(int category, int id)
 {
     char* str;
+
     str = 0;
     switch (category) {
     case 0:
@@ -2901,6 +2947,7 @@ char* ccGetItemComment(int category, int id)
 int ccGetItemIcon(int category, int id)
 {
     int ret;
+
     switch (category) {
     case 6:
         ret = 9;
@@ -2963,6 +3010,7 @@ int ccGetItemIcon(ccItemList* il)
 int ccGetItemPrice(int category, int id)
 {
     int r;
+
     r = 0;
     switch (category) {
     case 0:
@@ -2999,6 +3047,7 @@ int ccGetItemTradeRate(short* tbl, int category, int id)
 {
     int ret;
     ccEquipmentParam* ep;
+
     ret = 10;
     switch (category) {
     case 10:
@@ -3065,6 +3114,7 @@ int ccGetItemEditCode(int code)
     ccItemParam* ip;
     ccEquipmentParam* ep;
     int ipn;
+
     hi = code >> 24;
     low = code & 0xFFFFFF;
     ip = 0;

@@ -39,6 +39,7 @@ static int quorem(_Bigint* b, _Bigint* S)
     __ULong *bx, *bxe, *sx, *sxe;
     __Long z;
     __ULong si, zs;
+
     n = S->_wds;
     if (b->_wds < n) {
         return 0;
@@ -121,6 +122,7 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
     _Bigint *b, *b1, *delta, *mlo, *mhi, *S;
     double ds;
     char *s, *s0;
+
     d.d = _d;
     if (ptr->_result) {
         ptr->_result->_k = ptr->_result_k;

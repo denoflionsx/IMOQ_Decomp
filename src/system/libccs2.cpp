@@ -759,6 +759,7 @@ void ccSetHitData(HIT_POLYGON* hit, float (*vt)[4], int, unsigned int attlibute)
     sceVu0FVECTOR t;
     unsigned short d;
     unsigned int nd;
+
     sceVu0CopyVector(hit->vp1, vt[0]);
     sceVu0CopyVector(hit->vp2, vt[1]);
     sceVu0CopyVector(hit->vp3, vt[2]);
@@ -872,6 +873,7 @@ static inline ccChunkIndex* OptionalChunkIndexOf(ccStream* stream, unsigned int 
 void ccStream::DecodeHeaderSection()
 {
     int i;
+
     readBuff->ReadStruct(ccsName, sizeof(ccsName));
     version = readBuff->ReadU16();
     readBuff->ReadPadding(4);
@@ -953,6 +955,7 @@ void ccStream::DecodeSetupSection()
 {
     unsigned short ccstag;
     unsigned int dp;
+
     section = 1;
     while (section == 1) {
         dp = (unsigned int)readBuff->GetReadPointer();
@@ -1098,6 +1101,7 @@ void ccStream::Decode_Bbox()
     ccBboxChunk* chunk;
     ccChunkIndex* index;
     ccChunkIndex* model;
+
     readBuff->ReadStruct(s, sizeof(s));
     index = &chunkIndex[s->myID];
     model = &chunkIndex[s->modelID];
@@ -1137,6 +1141,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
     unsigned int size;
     int i;
     int k;
+
     mmat->dmaTagData = 0;
     mmat->vertexData = 0;
     mmat->normalData = 0;
@@ -1484,6 +1489,7 @@ void ccStream::Decode_Mmat01(ccModelChunk*, ccMmatChunk* mmat, unsigned short ty
 {
     unsigned int size;
     int i;
+
     if (type & 2) {
         ccHalt();
     }
@@ -1599,6 +1605,7 @@ void ccStream::Decode_Model()
     ccChunkIndex* mmatIndex;
     int c;
     ccChunkIndex* index;
+
     index = ChunkIndexOf(this, readBuff->ReadU32());
     vertexScale = readBuff->ReadFloat();
     mtype = readBuff->ReadU16();
@@ -1770,6 +1777,7 @@ void ccStream::Decode_Particle()
     CCSTRM_PARTICLE s[1];
     ccChunkIndex* index;
     ccChunkIndex* parent;
+
     readBuff->ReadStruct(s, sizeof(s));
     index = &chunkIndex[s->myID];
     parent = &chunkIndex[s->parentID];
@@ -1846,6 +1854,7 @@ void ccStream::Decode_Morpher()
     ccChunkIndex* index;
     ccChunkIndex* model;
     unsigned int modelID;
+
     index = &chunkIndex[readBuff->ReadU32()];
     modelID = readBuff->ReadU32();
     model = modelID ? &chunkIndex[modelID] : 0;
@@ -1859,6 +1868,7 @@ void ccStream::Decode_Morpher()
 void ccStream::Decode_Layer()
 {
     unsigned short layerNum;
+
     class StreamLayer {
     public:
         /* 0x00 */ unsigned char layerType;
@@ -2156,6 +2166,7 @@ void ccStream::Decode_Eff()
 void ccStream::Decode_Hit()
 {
     CCSTRM_HIT s[1];
+
     class H {
     public:
         sceVu0FVECTOR v[3];
@@ -2300,6 +2311,7 @@ void ccStream::Decode_Camera()
 {
     ccChunkIndex* index;
     ccCamChunk* chunk;
+
     index = &chunkIndex[readBuff->ReadU32()];
     chunk = (ccCamChunk*)ccMalloc(sizeof(ccCamChunk));
     chunk->next = camChunkRoot;
@@ -2332,6 +2344,7 @@ void ccStream::Decode_DummyPos()
     ccDummyPosChunk* chunk;
     CCSTRM_DUMMY_POS s[1];
     ccChunkIndex* index;
+
     readBuff->ReadStruct(s, sizeof(s));
     index = &chunkIndex[s->myID];
     if (!index->chunk || (int)index->chunk == 4) {
@@ -2353,6 +2366,7 @@ void ccStream::Decode_DummyPosRot()
     ccDummyPosRotChunk* chunk;
     CCSTRM_DUMMY_POSROT s[1];
     ccChunkIndex* index;
+
     readBuff->ReadStruct(s, sizeof(s));
     index = &chunkIndex[s->myID];
     if (!index->chunk || (int)index->chunk == 4) {
@@ -2380,6 +2394,7 @@ void ccStream::Decode_Clut()
     int f;
     unsigned int i;
     ccChunkIndex* bltIndex;
+
     class S {
     public:
         ccBltData* bltData;
@@ -2641,6 +2656,7 @@ void ccStream::DecodeFrameSection()
     unsigned int nowf;
     unsigned int decf;
     int add;
+
     noteRoot->DelAll();
     noteRoot = 0;
     switch (ctrl & 0x20) {
@@ -2830,6 +2846,7 @@ void ccStream::Decode_Frame()
 unsigned int ccStream::DecodeF_Top()
 {
     unsigned int frame;
+
     frame = readBuff->ReadU32();
     return frame;
 }
@@ -3147,6 +3164,7 @@ void ccStream::DecodeF_Ambient()
 void ccStream::DecodeF_DistantLight()
 {
     ccDistantLight* light;
+
     class S {
     public:
         unsigned int myID;
@@ -3352,6 +3370,7 @@ void ccStream::DecodeF_Note(unsigned int time)
     unsigned int index;
     unsigned int event;
     unsigned int param;
+
     index = readBuff->ReadU32();
     event = readBuff->ReadU32();
     param = readBuff->ReadU32();
@@ -3504,6 +3523,7 @@ ccAnm::~ccAnm()
 {
     ccAnmClumpList* next;
     ccAnmClumpList* now;
+
     if (anmChunk) {
         HitDisable();
     }
@@ -3574,6 +3594,7 @@ void ccAnm::DeleteAnmIndex()
 void ccAnm::ApplyClump(ccClump* clump, ccStream*)
 {
     ccAnmClumpList* cl;
+
     cl = (ccAnmClumpList*)ccMalloc(sizeof(ccAnmClumpList));
     cl->clump = clump;
     cl->next = clumpListRoot;
@@ -3583,6 +3604,7 @@ void ccAnm::ApplyClump(ccClump* clump, ccStream*)
 void ccAnm::ResetAnmCtrlWork(ccAnmCtrlWork* wp)
 {
     char* work;
+
     work = (char*)(wp + 1);
     switch (wp->ctrl->ccstag) {
     case 0x102: {
@@ -3646,6 +3668,7 @@ void ccAnm::InitAnmCtrlWork(ccAnmCtrl* c, ccAnmIndex* anmIndex)
 {
     ccAnmCtrlWork* wp;
     unsigned int size;
+
     size = sizeof(ccAnmCtrlWork);
     switch (c->ccstag) {
     case 0x102: {
@@ -3721,6 +3744,7 @@ static inline void SetMaterialUV(ccMaterial* material, int u, int v)
 void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
 {
     char* work;
+
     work = (char*)(wp + 1);
     switch (wp->ctrl->ccstag) {
     case 0x102: {
@@ -3949,6 +3973,7 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
     ccModelChunk* modelChunk;
     ccExtObjChunk* chunk;
     static ccModel* modelTbl[64];
+
     if (anmIndex) {
         DeleteAnmIndex();
     }
@@ -4160,6 +4185,7 @@ void ccAnm::GetSubstAdrs(const char* name, ccSubstSearchResult* result)
 {
     int i;
     ccSearchChunkName tmp;
+
     ccSetSearchChunkName(tmp, name);
     for (i = 0; i < anmChunk->indexNum; i++) {
         if (ccMatchIndex(tmp, anmChunk->indexTbl[i].index)) {
@@ -4190,6 +4216,7 @@ void* ccAnm::GetSubstAdrsF(const char* name, bool f)
 void ccAnm::HitEnable()
 {
     int i;
+
     for (i = 0; i < anmChunk->indexNum; i++) {
         switch (anmIndex[i].ccstag) {
         case 0x800:
@@ -4211,6 +4238,7 @@ void ccAnm::HitEnable()
 void ccAnm::HitEnable(int type)
 {
     int i;
+
     for (i = 0; i < anmChunk->indexNum; i++) {
         switch (anmIndex[i].ccstag) {
         case 0x800:
@@ -4228,6 +4256,7 @@ void ccAnm::HitEnable(int type)
 void ccAnm::HitDisable()
 {
     int i;
+
     for (i = 0; i < anmChunk->indexNum; i++) {
         switch (anmIndex[i].ccstag) {
         case 0x800:
@@ -4276,6 +4305,7 @@ void ccAnm::SetHitMatrix()
 void ccAnm::NoteProcess()
 {
     ccAnmNote* note;
+
     if (funcNoteProcess) {
         note = noteRoot;
         if (note) {
@@ -4294,6 +4324,7 @@ int ccAnm::_AnimateForward(unsigned int addframe)
     unsigned int fmax;
     int flg;
     ccAnmCtrlWork* now;
+
     noteRoot->DelAll();
     noteRoot = 0;
     fnow = frameNow;
@@ -4341,6 +4372,7 @@ int ccAnm::_AnimateFrame(unsigned int frame)
 {
     unsigned int f;
     ccAnmCtrlWork* now;
+
     void (*funcSave)(ccAnmNote*);
     int fn;
     if (!anmIndex) {
@@ -4432,6 +4464,7 @@ void ccAnm::GetAmbient(float* amb)
 void ccAnm::SetShadowSw(int sw)
 {
     int i;
+
     for (i = 0; i < anmChunk->indexNum; i++) {
         switch (anmIndex[i].ccstag) {
         case 0x100:
@@ -4449,6 +4482,7 @@ static inline void SetEffectFog(ccEffObj* object, int sw)
 void ccAnm::SetFogSw(int sw)
 {
     int i;
+
     for (i = 0; i < anmChunk->indexNum; i++) {
         switch (anmIndex[i].ccstag) {
         case 0x100:
@@ -4464,6 +4498,7 @@ void ccAnm::SetFogSw(int sw)
 void ccAnm::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 {
     int i;
+
     for (i = 0; i < anmChunk->indexNum; i++) {
         switch (anmIndex[i].ccstag) {
         case 0x100:
@@ -4510,6 +4545,7 @@ void ccAnm::SetBlendType(unsigned char type)
 void ccAnm::ChangeClut(ccClutChunk* clut1, ccClutChunk* clut2)
 {
     int i;
+
     for (i = 0; i < anmChunk->indexNum; i++) {
         switch (anmIndex[i].ccstag) {
         case 0x100:
@@ -4527,6 +4563,7 @@ void ccAnm::ChangeClut(ccClutChunk* clut1, ccClutChunk* clut2)
 void ccAnm::SetUV(int u, int v, ccMaterialChunk* check, int mask)
 {
     int i;
+
     for (i = 0; i < anmChunk->indexNum; i++) {
         switch (anmIndex[i].ccstag) {
         case 0x100:

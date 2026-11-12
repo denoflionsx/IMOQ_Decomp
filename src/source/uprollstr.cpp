@@ -372,6 +372,7 @@ static inline int IconNo(int i, ccCondition*& con, ccBattleAbility* bta, ccAttri
 {
     int n1 = -1;
     const float one = 1.0f;
+
     switch (i) {
     case 0:
         if (con->poison) {

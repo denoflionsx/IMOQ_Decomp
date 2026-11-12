@@ -111,6 +111,7 @@ void sceCdDelayThread(unsigned short ticks)
     struct SemaParam buf;
     unsigned short id = ticks;
     int r;
+
     buf.maxCount = 1;
     buf.initCount = 0;
     buf.option = 0;
@@ -123,6 +124,7 @@ void sceCdDelayThread(unsigned short ticks)
 CdCallback sceCdCallback(CdCallback func)
 {
     CdCallback ret;
+
     if (sceCdSync(1) != 0) {
         return 0;
     }
@@ -264,6 +266,7 @@ static void cdvd_exit(void)
 CdPowerCallback sceCdPOffCallback(CdPowerCallback func, void* arg)
 {
     CdPowerCallback ret;
+
     if (_icmd_bind < 0) {
         PowerOffCB();
     }
@@ -431,6 +434,7 @@ int sceCdNcmdDiskReady(void)
 {
     int* p;
     int v;
+
     if (_sceCd_ncmd_prechk(2) == 0) {
         return 0;
     }
@@ -542,6 +546,7 @@ int sceCdInit(int mode)
     int type;
     int v1;
     int v2;
+
     static int c_cnt __attribute__((section(".data"))) = 0;
 
     if (sceCdSyncS(1) != 0) {
@@ -692,6 +697,7 @@ int sceCdMmode(int media)
     int* p;
     int* sd;
     int v;
+
     sd = _sceCd_scmdsdata;
     if (_sceCd_scmd_prechk(0x22) == 0) {
         return 0;

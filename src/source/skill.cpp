@@ -290,6 +290,7 @@ void ccThSkill(void* data)
     ccTscb* tsm;
     ccSkill* sp;
     ccSkill* np;
+
     tsm = (ccTscb*)data;
     tsm->name = "SKILL";
     tsm->func = ccThSkillDelete;
@@ -316,6 +317,7 @@ void ccThSkillDelete(void*)
 {
     ccSkill* np;
     ccSkill* sp;
+
     sp = SkillEntryTop;
     while (sp) {
         np = sp->next;
@@ -328,6 +330,7 @@ int ccSkillCheck(ccChar* cp)
 {
     ccSkill* sp;
     ccSkill* np;
+
     sp = SkillEntryTop;
     while (sp) {
         np = sp->next;
@@ -361,6 +364,7 @@ int ccSkillAttributeCheck(int id)
 int ccSkillAttributeCheck(ccSkillParam* param)
 {
     int result;
+
     result = -1;
     if (param->type & 4) {
         result = 2;
@@ -450,6 +454,7 @@ void ccSkillRequest(ccChar* cp, ccChar* tp, int id)
 void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm)
 {
     ccSkill* sp;
+
     if (id == -1) {
         return;
     }
@@ -472,6 +477,7 @@ void ccItemSkillRequest(ccChar* cp, ccChar* tp, int id, int anm)
 void ccItemSkillRequestParam(ccChar* cp, ccChar* tp, int id, int param, int anm)
 {
     ccSkill* sp;
+
     if (id == -1) {
         return;
     }
@@ -485,6 +491,7 @@ void ccItemSkillRequestParam(ccChar* cp, ccChar* tp, int id, int param, int anm)
 void ccSkillRequestParam(ccChar* cp, ccChar* tp, int id, int param)
 {
     ccSkill* sp;
+
     sp = _ccSkillRequest(cp, tp, id, 0);
     if (sp) {
         sp->cParam = param;
@@ -517,6 +524,7 @@ ccSkill* _ccSkillRequest(ccChar* cp, ccChar* tp, int id, int type)
     int adef;
     ccBattleAbility* tbt;
     ccBattleAbility* tbtElm;
+
     if (type == 0 || type == 2) {
         sp = SkillEntryTop;
         while (sp) {
@@ -623,6 +631,7 @@ end:
 int ccSkillEntryCheck(ccSkill* ptr)
 {
     ccSkill* sp;
+
     for (sp = SkillEntryTop; sp; sp = sp->next) {
         if (sp == ptr) {
             return 1;
@@ -635,6 +644,7 @@ int ccSkillEntryCheck(ccSkill* ptr)
 ccSkill::ccSkill(int snum)
 {
     int i;
+
     ID = snum;
     next = 0;
     param = 0;
@@ -684,6 +694,7 @@ ccSkill::ccSkill(int snum)
 ccSkill::~ccSkill()
 {
     ccSkill* sp;
+
     if (nTrack) {
         delete nTrack;
     }
@@ -712,6 +723,7 @@ ccSkill::~ccSkill()
 int ccSkill::Main()
 {
     int flag;
+
     if (endFlag) {
         return (char)endFlag;
     }
@@ -968,6 +980,7 @@ void ccSkill::NoteEventAffect(unsigned int a)
     short p3;
     short p2;
     short p1;
+
     switch (a) {
     case 1:
     case 3:
@@ -1007,6 +1020,7 @@ void ccSkillCheckNote(ccAnmNote* note)
 {
     ccSkill* sp;
     int atr;
+
     sp = nowSkillPtr;
     atr = ccGetSkillParam(sp->ID)->type & 0xFC;
     switch (note->event) {
@@ -1028,6 +1042,7 @@ void ccSkillCheckNote(ccAnmNote* note)
 int ccSkillCheckTypeAttribute(int type)
 {
     int result;
+
     result = 0;
     if (type & 4) {
         return 2;
@@ -1098,6 +1113,7 @@ int _ccSkillCheckType(int type)
 int ccGetArmsEffectAttribute(int a)
 {
     int n;
+
     switch (a) {
     case 2:
         n = 40;
@@ -1142,6 +1158,7 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkill* sp)
 int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, int skillID)
 {
     short acFlag = 0;
+
     return ccSkillDamage(attacker, target, skillParam, acFlag, skillID);
 }
 
@@ -2311,6 +2328,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
 void ccSkill::ConditionModifySystem()
 {
     int n;
+
     if (ccCheckTarget(target) && (!target->condition.dead || ID == 180) && count == 0 && (type == 1 || (ccCheckTarget(creator) && !creator->condition.dead))) {
         if (ccCheckTarget(target)) {
             ccSkillModifyCondition(creator, target, ID, type, successFlag);
@@ -2347,6 +2365,7 @@ void ccSkill::HealingSystem()
 {
     int n;
     int START;
+
     START = 75;
     if (type == 1 || count == START) {
         if (target && ccCheckTarget(target)) {
@@ -2395,6 +2414,7 @@ void ccSkill::RecoverySystem()
     int charType;
     int affect;
     int n;
+
     affect = 0;
     if (ccCheckTarget(target) && (!target->condition.dead || ID == 180)) {
         if (count == 0 && ccCheckConditionSkillSuccess(target, ID)) {
@@ -2586,6 +2606,7 @@ void ccSkill::TornadoSystem()
     int TC8;
     int TC9;
     sceVu0FVECTOR offset;
+
     START = 30;
     BLUR = START + 10;
     LAG = 5;
@@ -2689,6 +2710,7 @@ void ccSkill::FallSystem()
     float r;
     float zz;
     int i;
+
     TC1 = 20;
     TC2 = 21;
     if (count == 0) {
@@ -2801,6 +2823,7 @@ void ccSkill::ConvergenceSystem()
     int maxFragmentTbl[4] = { 6, 8, 10, 12 };
     int maxSmokeObjTbl[4] = { 6, 8, 10, 12 };
     int maxChargeObjTbl[4] = { 8, 16, 24, 32 };
+
     if (count == 0) {
         effPtr[0] = 0;
         if (ccCheckTarget(target)) {
@@ -3118,6 +3141,7 @@ void ccSkill::SummonsSystem()
     int FREE;
     sceVu0FVECTOR vp;
     int s;
+
     DAMAGE = 52;
     END = 62;
     sp = 0;
@@ -3290,6 +3314,7 @@ int ccCheckTargetConditionBySkill(ccChar* tp, int sid)
     ccBattleAbility* ba;
     ccAttribute* at;
     ccCondition* cd;
+
     cd = &tp->condition;
     if (tp->base->type & 0x60) {
         ba = &((ccEnemyParam*)tp->personality)->temp.battleAbility;

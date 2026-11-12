@@ -760,6 +760,7 @@ void ccBoss01::OnThinkEpitaphNeutral()
 void ccBoss01::OnThinkEpitaphWave()
 {
     unsigned int frameNow;
+
     struct zzS {
         int a;
     };
@@ -1200,6 +1201,7 @@ void ccBoss01::OnCrossAtk()
 void ccBoss01::OnWaveAtk()
 {
     int aws;
+
     struct zzS {
         int a;
     };

@@ -1353,6 +1353,7 @@ static void Func_str7100(ccTscb* tscb)
     ccBufferReverce_sc* br = ectrl->br;
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
+
     while (!GetParam(tscb, 1)) {
         while ((eventExNote = GetEventExNote(eventExNoteParam))) {
             switch (eventExNoteParam % 10) {
@@ -1742,6 +1743,7 @@ static void Func_str0250(ccTscb* tscb)
 static void Func_str0570(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+
     if (strEffLayer) {
         strEffLayer->view = ccs->defaultLayer->view;
     }
@@ -2128,6 +2130,7 @@ static void Func_str0580(ccTscb* tscb)
     ccStream* ccse = GetSceneStream("str0580e");
     ccEffChunk* smeff = (ccEffChunk*)ccse->GetChunkAdrsF("EFF_x001", 0);
     ccObjChunk* rockChunk[4];
+
     {
         int i;
         ccChunkSearchResult res;
@@ -2822,6 +2825,7 @@ static void Func_str0610(ccTscb* tscb)
 {
     static char* fogObj0610[2] = { "OBJ_sfp7bac2", "" };
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+
     SetEffLayerView(ccs);
     ccs->drawEnv->SetFog(1000.0f, 7500.0f, 0.0f, 85.0f, 0x144870);
     DisableSceneFog(ccs, fogObj0610);

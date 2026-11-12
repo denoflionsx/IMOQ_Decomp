@@ -160,6 +160,7 @@ extern "C" void __destroy_new_array(void* block, ConstructorDestructor dtor)
 extern "C" void __destroy_arr(void* block, ConstructorDestructor dtor, size_t size, size_t n)
 {
     char* p;
+
     for (p = (char*)block + size * n; n > 0; n--) {
         p -= size;
         DTORCALL_COMPLETE(dtor, p);
@@ -392,6 +393,7 @@ char* __DecodeUnsignedNumber(char* stream, unsigned int* result)
 char* __DecodeSignedNumber(char* stream, int* result)
 {
     int first = stream[0];
+
     if (!(first & 1)) {
         *result = first >> 1;
         return stream + 1;
@@ -418,6 +420,7 @@ char* __DecodeSignedNumber(char* stream, int* result)
 extern "C" void __end__catch(CatchInfo* info)
 {
     void* object = info->object;
+
     if (object) {
         ObjectCallback destructor = info->destructor;
         if (destructor) {
@@ -429,6 +432,7 @@ extern "C" void __end__catch(CatchInfo* info)
 static inline unsigned int ReadUnalignedWord(const char* p)
 {
     const unsigned char* bytes = (const unsigned char*)p;
+
     return bytes[0] | (bytes[1] << 8) | (bytes[2] << 16) | (bytes[3] << 24);
 }
 
@@ -454,6 +458,7 @@ typedef char vbase_ctor_arg_type;
 static inline char* DecodeAddress(char* p, void** result)
 {
     unsigned int address = ReadUnalignedWord(p);
+
     *result = (void*)address;
     return p + 4;
 }
@@ -461,6 +466,7 @@ static inline char* DecodeAddress(char* p, void** result)
 static inline void Branch(ExceptionInfo* info)
 {
     int offset;
+
     __DecodeSignedNumber(info->action + 1, &offset);
     info->action += offset;
 }
@@ -790,6 +796,7 @@ static inline void SkipCatchBlock(ExceptionInfo* info)
     char* type;
     unsigned int target;
     int offset;
+
     p += 1;
     p = DecodeAddress(p, (void**)&type);
     p = __DecodeUnsignedNumber(p, &target);
@@ -802,6 +809,7 @@ static inline void SkipSpecification(ExceptionInfo* info)
     char* p = info->action;
     unsigned int count, target;
     int offset;
+
     p = __DecodeUnsignedNumber(p + 1, &count);
     p = __DecodeUnsignedNumber(p, &target);
     p = __DecodeSignedNumber(p, &offset);
@@ -811,6 +819,7 @@ static inline void SkipSpecification(ExceptionInfo* info)
 void __ThrowHandler(ThrowContext* context)
 {
     ExceptionInfo info;
+
     struct {
         const char* type;
         unsigned int target;
@@ -880,6 +889,7 @@ static inline int IsSpecifiedType(const char* type, char* specs, unsigned int* c
 static char* FindExceptionHandler(ThrowContext* context, ExceptionInfo* info, long* offset)
 {
     ActionIterator iterator;
+
     iterator.info = *info;
     iterator.context = *context;
     unsigned char action = CurrentAction(&iterator);
@@ -951,6 +961,7 @@ found:
 static CatchInfo* FindMostRecentException(ThrowContext* context, ExceptionInfo* info)
 {
     ActionIterator iterator;
+
     iterator.info = *info;
     iterator.context = *context;
     unsigned char action = CurrentAction(&iterator);
@@ -993,6 +1004,7 @@ static CatchInfo* FindMostRecentException(ThrowContext* context, ExceptionInfo* 
 static void UnwindStack(ThrowContext* context, ExceptionInfo* info, char* handler)
 {
     unsigned char action;
+
     for (;;) {
         if (!info->action) {
             FindExceptionRecord(__PopStackFrame(context, info), info);
@@ -1074,6 +1086,7 @@ static unsigned char NextAction(ActionIterator* iterator)
     ExceptionInfo* info = &iterator->info;
     ThrowContext* context = &iterator->context;
     unsigned char action;
+
     for (;;) {
         if (!info->action || (*(unsigned char*)info->action & EXACTION_ENDBIT)) {
             FindExceptionRecord(__PopStackFrame(context, info), info);
@@ -1146,6 +1159,7 @@ static inline ExceptionRecord* BinarySearch(ExceptionRecord* table, unsigned int
     int low = 0;
     int middle;
     int high = count - 1;
+
     while (low <= high) {
         middle = (low + high) >> 1;
         ExceptionRecord* record = &table[middle];
@@ -1284,6 +1298,7 @@ char* __SkipUnwindInfo(char* data)
 {
     unsigned int value;
     int hasFloats = *data & 0x40;
+
     data = __DecodeUnsignedNumber(data + 1, &value);
     data = __DecodeUnsignedNumber(data, &value);
     if (hasFloats) {
@@ -1304,6 +1319,7 @@ void __SetupFrameInfo(ThrowContext* context, ExceptionInfo* info)
 {
     char* data = info->unwind;
     int hasFloats = *data & 0x40;
+
     context->registers.usesFp = *data & 0x20;
     context->registers.flags10 = *data & 0x10;
     context->registers.regCount = *data & 15;

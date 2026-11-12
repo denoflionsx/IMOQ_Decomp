@@ -152,6 +152,7 @@ int sceMcChangeThreadPriority(int arg)
     sceSifClientData* dev;
     McCommand* blk;
     int r;
+
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
@@ -182,6 +183,7 @@ int sceMcGetSlotMax(int arg)
     sceSifClientData* dev;
     McCommand* blk;
     int r;
+
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
@@ -208,6 +210,7 @@ int sceMcOpen(int port, int slot, const char* name, int flags)
 {
     sceSifClientData* dev;
     int r;
+
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
@@ -250,6 +253,7 @@ done:
 int sceMcMkdir(int port, int slot, const char* name)
 {
     int ret = sceMcOpen(port, slot, name, 0x40);
+
     if (ret == 0) {
         mcRunCmdNo = 0xB;
     }
@@ -261,6 +265,7 @@ int sceMcClose(int arg)
 {
     sceSifClientData* dev;
     int r;
+
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
@@ -289,6 +294,7 @@ int sceMcSeek(int fd, int offset, int origin)
 {
     sceSifClientData* dev;
     int r;
+
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
@@ -342,6 +348,7 @@ int sceMcRead(int fd, void* buf, int len)
 {
     sceSifClientData* dev;
     int r;
+
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
@@ -377,6 +384,7 @@ int sceMcWrite(int fd, const void* buf, int len)
     int n;
     unsigned int i;
     int r;
+
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
@@ -433,6 +441,7 @@ static void mcDelayThread(int time)
 int sceMcSync(int mode, int* cmd, int* result)
 {
     int r;
+
     if (mcRunCmdNo == 0) {
         return 0xFFFFFFFF;
     }
@@ -472,6 +481,7 @@ L050:
 static void mceGetInfoApdx(void* arg)
 {
     McInfoReply* info = (McInfoReply*)((unsigned int)arg | 0x20000000);
+
     if (typeAddr) {
         *typeAddr = info->type;
     }
@@ -553,6 +563,7 @@ int sceMcGetDir(int port, int slot, const char* name, unsigned int flags, int nb
 {
     sceSifClientData* dev;
     int r;
+
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
@@ -602,6 +613,7 @@ static void mceStorePwd(void* arg)
 {
     char* pwd = arg;
     int n;
+
     if (pwd != 0) {
         if ((unsigned int)strlen((char*)((int)currentDir | 0x20000000)) < 0x400) {
             n = strlen((char*)((int)currentDir | 0x20000000));
@@ -619,6 +631,7 @@ int sceMcChdir(int port, int slot, const char* name, char* pwd)
 {
     sceSifClientData* dev;
     int r;
+
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
@@ -664,6 +677,7 @@ int sceMcFormat(int port, int slot)
     sceSifClientData* dev;
     McCommand* blk;
     int r;
+
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
@@ -694,6 +708,7 @@ int sceMcDelete(int port, int slot, const char* name)
 {
     sceSifClientData* dev;
     int r;
+
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
@@ -737,6 +752,7 @@ int sceMcFlush(int arg)
 {
     sceSifClientData* dev;
     int r;
+
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
@@ -765,6 +781,7 @@ int sceMcSetFileInfo(int port, int slot, const char* name, void* src, int flags)
 {
     sceSifClientData* dev;
     int r;
+
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
@@ -812,6 +829,7 @@ int sceMcRename(int port, int slot, const char* name, const char* newname)
 {
     sceSifClientData* dev;
     int r;
+
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
@@ -864,6 +882,7 @@ int sceMcUnformat(int port, int slot)
     sceSifClientData* dev;
     McCommand* blk;
     int r;
+
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }
@@ -894,6 +913,7 @@ int sceMcGetEntSpace(int port, int slot, const char* name)
 {
     sceSifClientData* dev;
     int r;
+
     if (PollSema(semaidRegFunc) < 0) {
         return -0xC8;
     }

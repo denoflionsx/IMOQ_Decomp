@@ -2208,6 +2208,7 @@ unsigned int _nextBit(MpegDecoder* dec, int bits)
 void _nextStartCode(MpegDecoder* dec)
 {
     int v;
+
     _waitIpuIdle(dec);
     v = (-(REG32(0x10002020) & 7)) & 7;
     if (v) {
@@ -2264,6 +2265,7 @@ int _nextHeader(MpegDecoder* dec)
 void _pictureHeader(MpegDecoder* dec)
 {
     int temporal_reference = _nextBit(dec, 10);
+
     dec->picture_coding_type = _nextBit(dec, 3);
     _nextBit(dec, 16);
     if (dec->picture_coding_type == 2 || dec->picture_coding_type == 3) {
@@ -2640,6 +2642,7 @@ static int _isOutSizeOK(MpegDecoder* dec, RefImage* p)
     MpegDecoder* c = dec;
     int h = c->buffHeight;
     int flag;
+
     if (h != 0) {
         flag = c->buffWidth >= p->width && h >= p->height;
     }

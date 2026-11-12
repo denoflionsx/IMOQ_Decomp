@@ -229,6 +229,7 @@ int sceDevVu0GetCnd(Vu0Condition* cnd)
 int sceDevVu0PutCnd(const Vu0Condition* cnd)
 {
     unsigned int value;
+
     const float (*vf)[4] = cnd->vf;
 
     if (sceDevVu0CheckBusy()) {

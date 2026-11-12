@@ -4,6 +4,7 @@
 int (*sceGsSyncVCallback(int (*func)(int)))(int)
 {
     sceGsGParam* gp;
+
     int (*previous)(int);
 
     gp = sceGsGetGParam();

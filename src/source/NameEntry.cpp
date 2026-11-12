@@ -957,6 +957,7 @@ void NameEntry_Control::KanjiDraw()
     unsigned char AffName;
     int DmyMain;
     ccKanji* mlist;
+
     static char* MenuBlockE[4] = {
         "Default        One Back        Enter",
         "#GDefault#W        One Back        Enter",
@@ -1939,11 +1940,11 @@ void NameEntry_Control::InitCurXY(CUR_XY& xypos)
 
 void NameEntry_Control::ChangeACT()
 {
-    short temp_a1;
+    short act;
 
-    temp_a1 = ReserveACT;
-    if (temp_a1 != -1) {
-        m_MainAct = temp_a1;
+    act = ReserveACT;
+    if (act != -1) {
+        m_MainAct = act;
         ReserveACT = -1;
         m_ChangeFLg = 1;
         m_dat->ResetFlg = 0;
