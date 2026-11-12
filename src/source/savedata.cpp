@@ -351,8 +351,6 @@ void SaveData_control::DiaWindow()
 {
     char ColStr[10] = "";
 
-    // FAKEMATCH
-    typedef int KnobT;
     strcpy(ColStr, "#G");
     diakanji[0].SetAlpha(alpha);
     diakanji[1].SetAlpha(alpha);
@@ -373,7 +371,7 @@ void SaveData_control::DiaWindow()
         dialog = 1;
     }
 
-    if (dialog == 0) {
+    if (!dialog) {
         strcat(ColStr, STR_NO);
         diakanji[1].SetPos(YNpos.x + 50.0f, YNpos.y + 16.0f);
         diakanji[1].Disp(STR_YES, -1, 1.0f, 1.0f);

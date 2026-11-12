@@ -618,8 +618,6 @@ void Data_Control::WriteDataList()
 
 void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
 {
-    // FAKEMATCH
-    typedef int KnobT;
     char LV[10] = "";
     char H[10] = "";
     char M[10] = "";
@@ -643,7 +641,7 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
     minute = playtime / 3600;
     playtime -= minute * 3600;
     second = playtime / 60;
-    if (!m_PrevFlg) {
+    if (m_PrevFlg == 0) {
         if (infoState->clearFlag >= volumeNum) {
             dec2sjis(infoState->clearFlag, VOLNUM, 1, 0);
             dec2sjis(no + 1, NO, 2, 2);
