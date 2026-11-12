@@ -3119,12 +3119,14 @@ Retail embeds `_maxval` inside `_copyRefImage`'s text, so the draft constant is
 compiled only with the drafts. The extracted reference treats this mixed
 code/data function as data and reports 64 functions for the 65 entry points.
 
-The unit links as a partial C unit with its writable data. Thirty matching
-routines link from C. With the vector kernels left as fallbacks, neither
+The unit links as a partial C unit with its writable data. Thirty-six
+matching routines link from C. A skipped macroblock marks its record before
+the decoder's DC reset flag, and the slice loop advances the macroblock
+address and record index before the remaining increment. With the vector kernels left as fallbacks, neither
 object sets the quadword register-precision mask, so the motion-vector and
 timestamp routines save `s7` as retail does. Compiled literals form one contiguous pool
 after the fallback-owned strings, so only the final run of diagnostics, from
-the extension dispatch table onward, is C-owned. Earlier string-owning
+the macroblock-increment error onward, is C-owned. Earlier string-owning
 routines keep their fallbacks, matching or not. `_getRef0` and
 `_cpr8` match only in the compiler-only object: the placeholder compilation
 swaps two of their stack slots. The DMA tag buffer remains assembly-owned BSS with its

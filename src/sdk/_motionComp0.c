@@ -1717,7 +1717,6 @@ void _dualPrimeVector(MpegDecoder* dec, int* DMV, int* dmvector, int mvx, int mv
     }
 }
 
-#ifdef NON_MATCHING
 int _mbAddressIncrement(MpegDecoder* dec)
 {
     int cont;
@@ -1755,11 +1754,7 @@ int _mbAddressIncrement(MpegDecoder* dec)
     } while (cont);
     return sum;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _mbAddressIncrement);
-#endif
 
-#ifdef NON_MATCHING
 int _pictureData0(MpegDecoder* dec)
 {
     int n = dec->mbWidth * dec->mbHeight;
@@ -1787,11 +1782,7 @@ int _pictureData0(MpegDecoder* dec)
     }
     return r == 0;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _pictureData0);
-#endif
 
-#ifdef NON_MATCHING
 static int _sliceA0(MpegDecoder* dec, int total, int* mba, int* inc, int PMV[2][2][2])
 {
     int id;
@@ -1826,11 +1817,7 @@ static int _sliceA0(MpegDecoder* dec, int total, int* mba, int* inc, int PMV[2][
     PMV[0][1][0] = 0;
     return 0;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _sliceA0);
-#endif
 
-#ifdef NON_MATCHING
 static int _slice0(MpegDecoder* dec, int total)
 {
     int PMV[2][2][2];
@@ -1893,23 +1880,19 @@ static int _slice0(MpegDecoder* dec, int total)
             _doMC(dec, dec->mbcont_index ^ 1);
         }
         mba = mba + 1;
-        n = n - 1;
         dec->mbcont_index = dec->mbcont_index ^ 1;
+        n = n - 1;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _slice0);
-#endif
 
-#ifdef NON_MATCHING
 static int _skipMB0(MpegDecoder* dec, int PMV[2][2][2], int* motion_type, int mv_field_sel[2][2], int* mb_type)
 {
     int ret = 1;
     MCRecord* p;
 
-    dec->sp_dcr = 1;
     p = &dec->mbcont[dec->mbcont_index];
     p->skip = 1;
+    dec->sp_dcr = 1;
     if (dec->picture_coding_type == 2) {
         PMV[0][0][0] = PMV[0][0][1] = PMV[1][0][0] = PMV[1][0][1] = 0;
     }
@@ -1927,11 +1910,7 @@ static int _skipMB0(MpegDecoder* dec, int PMV[2][2][2], int* motion_type, int mv
     mb_type[0] = mb_type[0] & ~1;
     return ret;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _skipMB0);
-#endif
 
-#ifdef NON_MATCHING
 static int _decMB0(MpegDecoder* dec, int* mb_type, int* motion_type, int* dct_type, int PMV[2][2][2], int mv_field_sel[2][2], int* dmvector)
 {
     int mv_count;
@@ -2036,9 +2015,6 @@ static int _decMB0(MpegDecoder* dec, int* mb_type, int* motion_type, int* dct_ty
     }
     return 1;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _decMB0);
-#endif
 
 static void _decode_motion_vector(int* pred, int r_size, int motion_code, int motion_r, int full_pel)
 {
