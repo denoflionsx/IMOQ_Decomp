@@ -1,5 +1,4 @@
 #define CCSCFADE_FLASH_DEFAULTS
-#include "include_asm.h"
 #include "source/calc.h"
 #include "source/entctrl.h"
 #include "source/field.h"
@@ -64,520 +63,685 @@ public:
     /* 0x04 */ int num;
 }; /* size 0x8 */
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", EnterObjTBL_A);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", KeyObjTBL_A);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", SubObjTBL_A);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BaseObjTBL_A);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", TreeObjTBL_A);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BG_TBL_A);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BG_TBL_A2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", SmallCoverMesh_A);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName_A);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName_A2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", EnterObjTBL_B);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", KeyObjTBL_B);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", SubObjTBL_B);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BaseObjTBL_B);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", TreeObjTBL_B);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BG_TBL_B);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BG_TBL_B2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", SmallCoverMesh_B);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName_B);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName_B2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", EnterObjTBL_C);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", KeyObjTBL_C);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", SubObjTBL_C);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", LakeObjTBL_C);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BaseObjTBL_C);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", TreeObjTBL_C);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BG_TBL_C);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BG_TBL_C2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", SmallCoverMesh_C);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName_C);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName_C2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", EnterObjTBL_D);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", KeyObjTBL_D);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", SubObjTBL_D);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", LakeObjTBL_D);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BaseObjTBL_D);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", TreeObjTBL_D);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BG_TBL_D);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BG_TBL_D2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", SmallCoverMesh_D);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName_D);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName_D2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", EnterObjTBL_G);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", KeyObjTBL_G);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", SubObjTBL_G);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BaseObjTBL_G);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", TreeObjTBL_G);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", SmallCoverMesh_G);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName_G);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName_G2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BG_TBL_G);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BG_TBL_G2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", EnterObjTBL_H);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", KeyObjTBL_H);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", SubObjTBL_H);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BaseObjTBL_H);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", TreeObjTBL_H);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", SmallCoverMesh_H);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName_H);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName_H2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BG_TBL_H);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BG_TBL_H2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", EnterObjTBL_I);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", KeyObjTBL_I);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", SubObjTBL_I);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BaseObjTBL_I);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", TreeObjTBL_I);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BG_TBL_I);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BG_TBL_I2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", SmallCoverMesh_I);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName_I);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName_I2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", EnterObjTBL_K);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", KeyObjTBL_K);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", LakeObjTBL_K);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", SubObjTBL_K);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BaseObjTBL_K);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", TreeObjTBL_K);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", SmallCoverMesh_K);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName_K);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName_K2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BG_TBL_K);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BG_TBL_K2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", EnterObjTBL_M);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", KeyObjTBL_M);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", LakeObjTBL_M);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", SubObjTBL_M);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BaseObjTBL_M);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", TreeObjTBL_M);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BG_TBL_M);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BG_TBL_M2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", SmallCoverMesh_M);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName_M);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName_M2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", EnterObjTBL_P);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", KeyObjTBL_P);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", SubObjTBL_P);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", LakeObjTBL_P);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BaseObjTBL_P);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", TreeObjTBL_P);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", SmallCoverMesh_P);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName_P);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName_P2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BG_TBL_P);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BG_TBL_P2);
-extern const unsigned char lit2253_6F5998[];
-extern const unsigned char lit2254_6F59A0[];
-extern const unsigned char lit2255_6F59A8[];
-extern const unsigned char lit2256_6F59B0[];
-extern const unsigned char lit2257_6F59B8[];
-extern const unsigned char lit2258_6F59C0[];
-extern const unsigned char lit2259_6F59C8[];
-extern const unsigned char lit2260_6F59D0[];
-extern const unsigned char lit2261_6F59D8[];
-extern const unsigned char lit2262_6F59E0[];
+FOBJECT_INFO_TABLE EnterObjTBL_A[1] = { { "ANM_sfa1mag1", "CMP_sfa1sto1", 3, 3, 3, 2, 2 } };
+FOBJECT_INFO_TABLE KeyObjTBL_A[2] = { { "ANM_sfa2heb1a", "CMP_sfa2heb1", 0, 2, 2, 1, 2 }, { "ANM_sfa2heb2a", "CMP_sfa2heb2", 0, 2, 2, 1, 2 } };
+FOBJECT_INFO_TABLE SubObjTBL_A[7] = {
+    { "ANM_sfa3tow1a", "CMP_sfa3tow1", 1, 1, 1, 2, 2 },
+    { "ANM_sfa3tow2a", "CMP_sfa3tow2", 1, 1, 1, 2, 2 },
+    { 0, "CMP_sfa3peg1", 1, 1, 1, 2, 2 },
+    { "ANM_sfa3peg2a", "CMP_sfa3peg2", 1, 1, 1, 2, 2 },
+    { 0, "CMP_sfa3peg3", 1, 1, 1, 2, 2 },
+    { 0, "CMP_sfa3smo1", 1, 1, 1, 2, 2 },
+    { 0, "CMP_sfa3smo2", 1, 1, 1, 2, 2 },
+};
+FOBJECT_INFO_TABLE BaseObjTBL_A[3] = {
+    { "ANM_sfa4roc1a", "CMP_sfa4roc1", 2, 1, 1, 0, 2 },
+    { "ANM_sfa4roc2a", "CMP_sfa4roc2", 2, 1, 1, 0, 2 },
+    { "ANM_sfa4roc3a", "CMP_sfa4roc3", 2, 2, 2, 0, 2 },
+};
+FOBJECT_INFO_TABLE TreeObjTBL_A[3] = {
+    { "ANM_sfa4tre1a", "CMP_sfa4tre1", 2, 1, 1, 0, 2 },
+    { "ANM_sfa4tre2a", "CMP_sfa4tre2", 2, 1, 1, 0, 2 },
+    { "ANM_sfa4tre3a", "CMP_sfa4tre3", 2, 1, 1, 0, 2 },
+};
+BG_INFO_TABLE BG_TBL_A[4] = {
+    { 0, "CMP_sfa7bac1", "CMP_sfa7clo1_1", "CMP_sfa7clo1_2", "CMP_sfa7mou1", "LGT_sfa7lig_1", "ANM_sfa7bac1a", 0.0f, 0.0f, 0.0f, 3.5e+03f, 7.5e+03f, 1e+02f },
+    { 0, "CMP_sfa7bac2", "CMP_sfa7clo2_1", "CMP_sfa7clo2_2", "CMP_sfa7mou2", "LGT_sfa7lig_2", "ANM_sfa7bac2a", 1e+01f, 15.0f, 5.0f, 5e+02f, 6.5e+03f, 9e+01f },
+    { 0, "CMP_sfa7bac3", "CMP_sfa7clo3_1", "CMP_sfa7clo3_2", "CMP_sfa7mou3", "LGT_sfa7lig_3", "ANM_sfa7bac3a", 0.0f, 15.0f, 1e+01f, 3e+03f, 6e+03f, 9e+01f },
+    { 0, "CMP_sfa7bac4", "CMP_sfa7clo4_1", "CMP_sfa7clo4_2", "CMP_sfa7mou4", "LGT_sfa7lig_4", "ANM_sfa7bac4a", 0.0f, 1e+01f, 2e+01f, 2e+03f, 6e+03f, 9e+01f },
+};
+BG_INFO_TABLE BG_TBL_A2[4] = {
+    { "CMP_sfa9bac1", "CMP_sfa9dat1_1", "CMP_sfa9dat1_2", "CMP_sfa9dat1_3", "CMP_sfa9mou1", "LGT_sfa9lig_1", "ANM_sfa9bac1a", 0.0f, 1e+01f, 15.0f, 3.5e+03f, 6.5e+03f, 85.0f },
+    { "CMP_sfa9bac2", "CMP_sfa9dat2_1", "CMP_sfa9dat2_2", "CMP_sfa9dat2_3", "CMP_sfa9mou2", "LGT_sfa9lig_2", "ANM_sfa9bac2a", 1e+01f, 18.0f, 18.0f, 5e+02f, 5.5e+03f, 9e+01f },
+    { "CMP_sfa9bac3", "CMP_sfa9dat3_1", "CMP_sfa9dat3_2", "CMP_sfa9dat3_3", "CMP_sfa9mou3", "LGT_sfa9lig_3", "ANM_sfa9bac3a", 0.0f, 17.0f, 17.0f, 3e+03f, 6e+03f, 9e+01f },
+    { "CMP_sfa9bac4", "CMP_sfa9dat4_1", "CMP_sfa9dat4_2", "CMP_sfa9dat4_3", "CMP_sfa9mou4", "LGT_sfa9lig_4", "ANM_sfa9bac4a", 0.0f, 1e+01f, 2e+01f, 2e+03f, 6e+03f, 9e+01f },
+};
+char* BaseMesh_A[1] = { "MDL_sfa5tur1" };
+char* SmallCoverMesh_A[7] = { "MDL_sfa5tur2", "MDL_sfa5tur3", "MDL_sfa5tur4", "MDL_sfa5tur5", "MDL_sfa5tur6", "MDL_sfa5tur7", "MDL_sfa5tur8" };
+char* BgMatName_A[4] = { "MAT_sfa7bac1", "MAT_sfa7bac2", "MAT_sfa7bac3", "MAT_sfa7bac4" };
+char* BgMatName_A2[4] = { "MAT_sfa9dat1_3", "MAT_sfa9dat2_3", "MAT_sfa9dat3_3", "MAT_sfa9dat4_3" };
+FOBJECT_INFO_TABLE EnterObjTBL_B[1] = { { 0, "CMP_sfb1tow1", 3, 2, 2, 2, 2 } };
+FOBJECT_INFO_TABLE KeyObjTBL_B[2] = { { "ANM_sfb2swo1a", "CMP_sfb2swo1", 0, 2, 1, 2, 2 }, { "ANM_sfb2swo2a", "CMP_sfb2swo2", 0, 2, 1, 2, 2 } };
+FOBJECT_INFO_TABLE SubObjTBL_B[7] = {
+    { "ANM_sfb3ham1a", "CMP_sfb3ham1", 1, 1, 1, 2, 2 },
+    { "ANM_sfb3ham2a", "CMP_sfb3ham2", 1, 1, 1, 2, 2 },
+    { "ANM_sfb3wep1a", "CMP_sfb3wep1", 1, 1, 1, 0, 8 },
+    { "ANM_sfb3wep2a", "CMP_sfb3wep2", 1, 1, 1, 0, 8 },
+    { "ANM_sfb3swo1a", "CMP_sfb3swo1", 1, 1, 1, 2, 8 },
+    { "ANM_sfb3swo2a", "CMP_sfb3swo2", 1, 1, 1, 2, 8 },
+    { "ANM_sfb3swo3a", "CMP_sfb3swo3", 1, 1, 1, 2, 8 },
+};
+FOBJECT_INFO_TABLE BaseObjTBL_B[3] = {
+    { "ANM_sfb4roc1a", "CMP_sfb4roc1", 2, 1, 1, 0, 8 },
+    { "ANM_sfb4roc2a", "CMP_sfb4roc2", 2, 1, 1, 0, 8 },
+    { "ANM_sfb4roc3a", "CMP_sfb4roc3", 2, 1, 1, 0, 8 },
+};
+FOBJECT_INFO_TABLE TreeObjTBL_B[5] = {
+    { 0, "CMP_sfb4wal1", 2, 1, 1, 2, 2 },
+    { 0, "CMP_sfb4wal2", 2, 1, 1, 2, 2 },
+    { 0, "CMP_sfb4wac1", 2, 1, 1, 2, 2 },
+    { 0, "CMP_sfb4wac2", 2, 1, 1, 2, 2 },
+    { 0, "CMP_sfb4war1", 2, 1, 1, 2, 2 },
+};
+BG_INFO_TABLE BG_TBL_B[4] = {
+    { 0, "CMP_sfb7bac1", "CMP_sfb7clo1_1", "CMP_sfb7clo1_2", "CMP_sfb7mou1", "LGT_sfb7lig_1", "ANM_sfb7bac1a", 35.0f, 2e+01f, 5.0f, 0.0f, 7.5e+03f, 1e+02f },
+    { 0, "CMP_sfb7bac2", "CMP_sfb7clo2_1", "CMP_sfb7clo2_2", "CMP_sfb7mou2", "LGT_sfb7lig_2", "ANM_sfb7bac2a", 5e+01f, 18.0f, 2e+01f, 4.7e+03f, 8.5e+03f, 1e+02f },
+    { 0, "CMP_sfb7bac3", "CMP_sfb7clo3_1", "CMP_sfb7clo3_2", "CMP_sfb7mou3", "LGT_sfb7lig_3", "ANM_sfb7bac3a", 15.0f, 7.0f, 9.0f, 3e+03f, 6e+03f, 1e+02f },
+    { 0, "CMP_sfb7bac4", "CMP_sfb7clo4_1", "CMP_sfb7clo4_2", "CMP_sfb7mou4", "LGT_sfb7lig_4", "ANM_sfb7bac4a", 45.0f, 1e+01f, 2e+01f, 1e+03f, 6.5e+03f, 9e+01f },
+};
+BG_INFO_TABLE BG_TBL_B2[4] = {
+    { "CMP_sfb9bac1", "CMP_sfb9dat1_1", "CMP_sfb9dat1_2", "CMP_sfb9dat1_3", "CMP_sfb9mou1", "LGT_sfb7lig_1", "ANM_sfb9bac1a", 35.0f, 25.0f, 15.0f, 1e+03f, 6.5e+03f, 1e+02f },
+    { "CMP_sfb9bac2", "CMP_sfb9dat2_1", "CMP_sfb9dat2_2", "CMP_sfb9dat2_3", "CMP_sfb9mou2", "LGT_sfb7lig_2", "ANM_sfb9bac2a", 45.0f, 2e+01f, 25.0f, 5e+02f, 5.5e+03f, 9e+01f },
+    { "CMP_sfb9bac3", "CMP_sfb9dat3_1", "CMP_sfb9dat3_2", "CMP_sfb9dat3_3", "CMP_sfb9mou3", "LGT_sfb7lig_3", "ANM_sfb9bac3a", 3e+01f, 15.0f, 1e+01f, 2.5e+03f, 6e+03f, 1e+02f },
+    { "CMP_sfb9bac4", "CMP_sfb9dat4_1", "CMP_sfb9dat4_2", "CMP_sfb9dat4_3", "CMP_sfb9mou4", "LGT_sfb7lig_4", "ANM_sfb9bac4a", 4e+01f, 1e+01f, 1e+01f, 3e+02f, 5.5e+03f, 1e+02f },
+};
+char* BaseMesh_B[1] = { "MDL_sfb5tur1" };
+char* SmallCoverMesh_B[7] = { "MDL_sfb5tur2", "MDL_sfb5tur3", "MDL_sfb5tur4", "MDL_sfb5tur5", "MDL_sfb5tur6", "MDL_sfb5tur7", "MDL_sfb5tur8" };
+char* BgMatName_B[4] = { "MAT_sfb7bac1", "MAT_sfb7bac2", "MAT_sfb7bac3", "MAT_sfb7bac4" };
+char* BgMatName_B2[4] = { "MAT_sfb9dat1_3", "MAT_sfb9dat2_3", "MAT_sfb9dat3_3", "MAT_sfb9dat4_3" };
+FOBJECT_INFO_TABLE EnterObjTBL_C[1] = { { 0, "CMP_sfc1tow1", 3, 2, 3, 2, 2 } };
+FOBJECT_INFO_TABLE KeyObjTBL_C[2] = { { 0, "CMP_sfc2lev1", 0, 2, 1, 1, 8 }, { 0, "CMP_sfc2lev2", 0, 2, 1, 1, 8 } };
+FOBJECT_INFO_TABLE SubObjTBL_C[7] = {
+    { "ANM_sfc3heb1a", "CMP_sfc3heb1", 1, 2, 2, 0, 8 },
+    { "ANM_sfc3heb2a", "CMP_sfc3heb2", 1, 2, 2, 0, 8 },
+    { 0, "CMP_sfc3pyr1", 1, 2, 2, 0, 8 },
+    { 0, "CMP_sfc3pyr2", 1, 2, 2, 0, 8 },
+    { "ANM_sfc3bon1a", "CMP_sfc3bon1", 1, 2, 2, 2, 2 },
+    { "ANM_sfc3bon2a", "CMP_sfc3bon2", 1, 2, 2, 2, 2 },
+    { "ANM_sfc3bon3a", "CMP_sfc3bon3", 1, 2, 2, 2, 2 },
+};
+FOBJECT_INFO_TABLE LakeObjTBL_C[1] = { { 0, "CMP_sfc4lak1", 1, 1, 1, 2, 4 } };
+FOBJECT_INFO_TABLE BaseObjTBL_C[3] = {
+    { "ANM_sfc4roc1a", "CMP_sfc4roc1", 2, 1, 1, 2, 2 },
+    { "ANM_sfc4roc2a", "CMP_sfc4roc2", 2, 1, 1, 2, 2 },
+    { "ANM_sfc4roc3a", "CMP_sfc4roc3", 2, 2, 1, 2, 2 },
+};
+FOBJECT_INFO_TABLE TreeObjTBL_C[3] = { { 0, "CMP_sfc4cac1", 2, 1, 1, 2, 2 }, { "ANM_sfc4cac2a", "CMP_sfc4cac2", 2, 1, 1, 2, 2 }, { 0, "CMP_sfc4cac3", 2, 2, 1, 2, 2 } };
+BG_INFO_TABLE BG_TBL_C[4] = {
+    { 0, "CMP_sfc7bac1", "CMP_sfc7clo1_1", "CMP_sfc7clo1_2", "CMP_sfc7mou1", "LGT_sfc7lig_1", "ANM_sfc7bac1a", 155.0f, 1.6e+02f, 1.4e+02f, 1.05e+03f, 3e+03f, 8e+01f },
+    { 0, "CMP_sfc7bac2", "CMP_sfc7clo2_1", "CMP_sfc7clo2_2", "CMP_sfc7mou2", "LGT_sfc7lig_2", "ANM_sfc7bac2a", 7e+01f, 2e+01f, 2e+01f, 2.5e+02f, 5e+03f, 8e+01f },
+    { 0, "CMP_sfc7bac3", "CMP_sfc7clo3_1", "CMP_sfc7clo3_2", "CMP_sfc7mou3", "LGT_sfc7lig_3", "ANM_sfc7bac3a", 3e+01f, 22.0f, 8.0f, 6.5e+02f, 6e+03f, 8e+01f },
+    { 0, "CMP_sfc7bac4", "CMP_sfc7clo4_1", "CMP_sfc7clo4_2", "CMP_sfc7mou4", "LGT_sfc7lig_4", "ANM_sfc7bac4a", 0.0f, 1e+01f, 8.0f, 1.2e+03f, 5.5e+03f, 9e+01f },
+};
+BG_INFO_TABLE BG_TBL_C2[4] = {
+    { "CMP_sfc9bac1", "CMP_sfc9dat1_1", "CMP_sfc9dat1_2", "CMP_sfc9dat1_3", "CMP_sfc9mou1", "LGT_sfc9lig_1", "ANM_sfc9bac1a", 5e+01f, 7e+01f, 75.0f, 1e+03f, 5.5e+03f, 85.0f },
+    { "CMP_sfc9bac2", "CMP_sfc9dat2_1", "CMP_sfc9dat2_2", "CMP_sfc9dat2_3", "CMP_sfc9mou2", "LGT_sfc9lig_2", "ANM_sfc9bac2a", 6e+01f, 15.0f, 2e+01f, 1.25e+03f, 6e+03f, 9e+01f },
+    { "CMP_sfc9bac3", "CMP_sfc9dat3_1", "CMP_sfc9dat3_2", "CMP_sfc9dat3_3", "CMP_sfc9mou3", "LGT_sfc9lig_3", "ANM_sfc9bac3a", 5.0f, 0.0f, 25.0f, 1.05e+03f, 6.5e+03f, 9e+01f },
+    { "CMP_sfc9bac4", "CMP_sfc9dat4_1", "CMP_sfc9dat4_2", "CMP_sfc9dat4_3", "CMP_sfc9mou4", "LGT_sfc9lig_4", "ANM_sfc9bac4a", 26.0f, 33.0f, 39.0f, 1.5e+03f, 7e+03f, 8e+01f },
+};
+char* BaseMesh_C[1] = { "MDL_sfc5tur1" };
+char* SmallCoverMesh_C[7] = { "MDL_sfc5tur2", "MDL_sfc5tur3", "MDL_sfc5tur4", "MDL_sfc5tur5", "MDL_sfc5tur6", "MDL_sfc5tur7", "MDL_sfc5tur8" };
+char* BgMatName_C[4] = { "MAT_sfc7bac1", "MAT_sfc7bac2", "MAT_sfc7bac3", "MAT_sfc7bac4" };
+char* BgMatName_C2[4] = { "MAT_sfc9dat1_3", "MAT_sfc9dat2_3", "MAT_sfc9dat3_3", "MAT_sfc9dat4_3" };
+FOBJECT_INFO_TABLE EnterObjTBL_D[1] = { { 0, "CMP_sfd1sto1", 3, 2, 3, 2, 2 } };
+FOBJECT_INFO_TABLE KeyObjTBL_D[2] = { { "ANM_sfd2cas1a", "CMP_sfd2cas1", 0, 2, 2, 1, 2 }, { "ANM_sfd2cas2a", "CMP_sfd2cas2", 0, 2, 2, 1, 2 } };
+FOBJECT_INFO_TABLE SubObjTBL_D[7] = {
+    { 0, "CMP_sfd3cor1", 1, 1, 1, 0, 8 },
+    { 0, "CMP_sfd3cor2", 1, 1, 1, 0, 8 },
+    { 0, "CMP_sfd3she1", 1, 1, 1, 0, 2 },
+    { 0, "CMP_sfd3she2", 1, 1, 1, 0, 2 },
+    { "ANM_sfd3blo1a", "CMP_sfd3blo1", 1, 1, 1, 0, 2 },
+    { "ANM_sfd3blo2a", "CMP_sfd3blo2", 1, 1, 1, 0, 2 },
+    { "ANM_sfd3blo3a", "CMP_sfd3blo3", 1, 1, 1, 0, 2 },
+};
+FOBJECT_INFO_TABLE LakeObjTBL_D[1] = { { "ANM_sfd4lak1a", "CMP_sfd4lak1", 1, 1, 1, 0, 4 } };
+FOBJECT_INFO_TABLE BaseObjTBL_D[3] = {
+    { "ANM_sfd4roc1a", "CMP_sfd4roc1", 2, 1, 1, 0, 2 },
+    { 0, "CMP_sfd4roc2", 2, 1, 1, 0, 2 },
+    { "ANM_sfd4roc3a", "CMP_sfd4roc3", 2, 1, 1, 0, 2 },
+};
+FOBJECT_INFO_TABLE TreeObjTBL_D[3] = {
+    { "ANM_sfd4tre1a", "CMP_sfd4tre1", 2, 1, 1, 0, 8 },
+    { "ANM_sfd4tre2a", "CMP_sfd4tre2", 2, 1, 1, 0, 8 },
+    { "ANM_sfd4tre3a", "CMP_sfd4tre3", 2, 1, 1, 0, 2 },
+};
+BG_INFO_TABLE BG_TBL_D[4] = {
+    { 0, "CMP_sfd7bac1", "CMP_sfd7clo1_1", "CMP_sfd7clo1_2", "CMP_sfd7mou1", "LGT_sfd7lig_1", "ANM_sfd7bac1a", 135.0f, 95.0f, 65.0f, 2.05e+03f, 4e+03f, 5e+01f },
+    { 0, "CMP_sfd7bac2", "CMP_sfd7clo2_1", "CMP_sfd7clo2_2", "CMP_sfd7mou2", "LGT_sfd7lig_2", "ANM_sfd7bac2a", 8e+01f, 63.0f, 139.0f, 2.5e+02f, 5.8e+03f, 6e+01f },
+    { 0, "CMP_sfd7bac3", "CMP_sfd7clo3_1", "CMP_sfd7clo3_2", "CMP_sfd7mou3", "LGT_sfd7lig_3", "ANM_sfd7bac3a", 82.0f, 75.0f, 9e+01f, 3.25e+03f, 7e+03f, 9e+01f },
+    { 0, "CMP_sfd7bac4", "CMP_sfd7clo4_1", "CMP_sfd7clo4_2", "CMP_sfd7mou4", "LGT_sfd7lig_4", "ANM_sfd7bac4a", 136.0f, 158.0f, 166.0f, 2e+02f, 7.5e+03f, 7e+01f },
+};
+BG_INFO_TABLE BG_TBL_D2[4] = {
+    { "CMP_sfd9bac1", "CMP_sfd9dat1_1", "CMP_sfd9dat1_2", "CMP_sfd9dat1_3", "CMP_sfd9mou1", "LGT_sfd9lig_1", "ANM_sfd9bac1a", 0.0f, 5e+01f, 4e+01f, 1.05e+03f, 4e+03f, 5e+01f },
+    { "CMP_sfd9bac2", "CMP_sfd9dat2_1", "CMP_sfd9dat2_2", "CMP_sfd9dat2_3", "CMP_sfd9mou2", "LGT_sfd9lig_2", "ANM_sfd9bac2a", 1e+02f, 6e+01f, 1e+02f, 5e+02f, 4e+03f, 75.0f },
+    { "CMP_sfd9bac3", "CMP_sfd9dat3_1", "CMP_sfd9dat3_2", "CMP_sfd9dat3_3", "CMP_sfd9mou3", "LGT_sfd9lig_3", "ANM_sfd9bac3a", 24.0f, 17.0f, 25.0f, 7.5e+02f, 6.5e+03f, 83.0f },
+    { "CMP_sfd9bac4", "CMP_sfd9dat4_1", "CMP_sfd9dat4_2", "CMP_sfd9dat4_3", "CMP_sfd9mou4", "LGT_sfd9lig_4", "ANM_sfd9bac4a", 45.0f, 55.0f, 55.0f, 2e+02f, 5.5e+03f, 8e+01f },
+};
+char* BaseMesh_D[1] = { "MDL_sfd5tur1" };
+char* SmallCoverMesh_D[7] = { "MDL_sfd5tur2", "MDL_sfd5tur3", "MDL_sfd5tur4", "MDL_sfd5tur5", "MDL_sfd5tur6", "MDL_sfd5tur7", "MDL_sfd5tur8" };
+char* BgMatName_D[4] = { "MAT_sfd7bac1", "MAT_sfd7bac2", "MAT_sfd7bac3", "MAT_sfd7bac4" };
+char* BgMatName_D2[4] = { "MAT_sfd9dat1_3", "MAT_sfd9dat2_3", "MAT_sfd9dat3_3", "MAT_sfd9dat4_3" };
+FOBJECT_INFO_TABLE EnterObjTBL_G[1] = { { 0, "CMP_sfg1tow1", 3, 3, 4, 2, 2 } };
+FOBJECT_INFO_TABLE KeyObjTBL_G[2] = { { 0, "CMP_sfg2heb1", 0, 1, 1, 1, 2 }, { 0, "CMP_sfg2heb2", 0, 1, 1, 1, 2 } };
+FOBJECT_INFO_TABLE SubObjTBL_G[7] = {
+    { 0, "CMP_sfg3roc1", 1, 1, 1, 0, 2 },
+    { 0, "CMP_sfg3roc2", 1, 1, 1, 0, 2 },
+    { 0, "CMP_sfg3hou1", 1, 2, 2, 0, 2 },
+    { 0, "CMP_sfg3hou2", 1, 2, 2, 0, 2 },
+    { 0, "CMP_sfg3dha1", 1, 1, 1, 0, 2 },
+    { 0, "CMP_sfg3dha2", 1, 1, 1, 0, 2 },
+    { 0, "CMP_sfg3dha3", 1, 1, 1, 0, 2 },
+};
+FOBJECT_INFO_TABLE BaseObjTBL_G[3] = {
+    { "ANM_sfg4jiz1a", "CMP_sfg4jiz1", 2, 1, 1, 0, 2 },
+    { "ANM_sfg4jiz2a", "CMP_sfg4jiz2", 2, 1, 1, 0, 2 },
+    { "ANM_sfg4jiz3a", "CMP_sfg4jiz3", 2, 1, 1, 0, 2 },
+};
+FOBJECT_INFO_TABLE TreeObjTBL_G[3] = { { 0, "CMP_sfg4tre1", 2, 1, 1, 0, 2 }, { 0, "CMP_sfg4tre2", 2, 1, 1, 0, 2 }, { 0, "CMP_sfg4tre3", 2, 1, 1, 0, 2 } };
+char* BaseMesh_G[1] = { "MDL_sfg5tur1" };
+char* SmallCoverMesh_G[7] = { "MDL_sfg5tur2", "MDL_sfg5tur3", "MDL_sfg5tur4", "MDL_sfg5tur5", "MDL_sfg5tur6", "MDL_sfg5tur7", "MDL_sfg5tur8" };
+char* BgMatName_G[8] = { "MAT_sfg7bac1", "MAT_sfg7bac2", "MAT_sfg7bac3", "MAT_sfg7bac4", "MAT_sfg7bac5", "MAT_sfg7bac6", "MAT_sfg7bac7", "MAT_sfg7bac8" };
+char* BgMatName_G2[8] = {
+    "MAT_sfg9dat1_3",
+    "MAT_sfg9dat2_3",
+    "MAT_sfg9dat3_3",
+    "MAT_sfg9dat4_3",
+    "MAT_sfg9dat5_3",
+    "MAT_sfg9dat6_3",
+    "MAT_sfg9dat7_3",
+    "MAT_sfg9dat8_3",
+};
+BG_INFO_TABLE BG_TBL_G[6] = {
+    { "sfg7bac1", "CMP_sfg7bac1", "CMP_sfg7clo1_1", "CMP_sfg7clo1_2", "CMP_sfg7mou1", "LGT_sfg7lig_1", "ANM_sfg7bac1a", 255.0f, 255.0f, 245.0f, 2.2e+03f, 7.8e+03f, 7e+01f },
+    { "sfg7bac2", "CMP_sfg7bac2", "CMP_sfg7clo2_1", "CMP_sfg7clo2_2", "CMP_sfg7mou2", "LGT_sfg7lig_2", "ANM_sfg7bac2a", 8e+01f, 4e+01f, 7e+01f, 2e+02f, 3.8e+03f, 7e+01f },
+    { "sfg7bac3", "CMP_sfg7bac3", "CMP_sfg7clo3_1", "CMP_sfg7clo3_2", "CMP_sfg7mou3", "LGT_sfg7lig_3", "ANM_sfg7bac3a", 25.0f, 2e+01f, 35.0f, 2e+02f, 5.8e+03f, 9e+01f },
+    { "sfg7bac4", "CMP_sfg7bac4", "CMP_sfg7clo4_1", "CMP_sfg7clo4_2", "CMP_sfg7mou4", "LGT_sfg7lig_4", "ANM_sfg7bac4a", 85.0f, 9e+01f, 9e+01f, 2e+02f, 5.8e+03f, 7e+01f },
+    { "sfg7bac5", "CMP_sfg7bac5", "CMP_sfg7clo5_1", "CMP_sfg7clo5_2", "CMP_sfg7mou5", "LGT_sfg7lig_5", "ANM_sfg7bac5a", 52.0f, 56.0f, 55.0f, 4e+02f, 7e+03f, 9e+01f },
+    { "sfg7bac6", "CMP_sfg7bac6", "CMP_sfg7clo6_1", "CMP_sfg7clo6_2", "CMP_sfg7mou6", "LGT_sfg7lig_6", "ANM_sfg7bac6a", 25.0f, 39.0f, 37.0f, 1e+03f, 7e+03f, 9e+01f },
+};
+BG_INFO_TABLE BG_TBL_G2[6] = {
+    { "CMP_sfg9bac1", "CMP_sfg9dat1_1", "CMP_sfg9dat1_2", "CMP_sfg9dat1_3", "CMP_sfg9mou1", "LGT_sfg9lig_1", "ANM_sfg9bac1a", 125.0f, 2e+02f, 225.0f, 2.2e+03f, 7.8e+03f, 9e+01f },
+    { "CMP_sfg9bac2", "CMP_sfg9dat2_1", "CMP_sfg9dat2_2", "CMP_sfg9dat2_3", "CMP_sfg9mou2", "LGT_sfg9lig_2", "ANM_sfg9bac2a", 9e+01f, 55.0f, 75.0f, 1e+03f, 8e+03f, 85.0f },
+    { "CMP_sfg9bac3", "CMP_sfg9dat3_1", "CMP_sfg9dat3_2", "CMP_sfg9dat3_3", "CMP_sfg9mou3", "LGT_sfg9lig_3", "ANM_sfg9bac3a", 3e+01f, 25.0f, 4e+01f, 2e+02f, 5.8e+03f, 9e+01f },
+    { "CMP_sfg9bac4", "CMP_sfg9dat4_1", "CMP_sfg9dat4_2", "CMP_sfg9dat4_3", "CMP_sfg9mou4", "LGT_sfg9lig_4", "ANM_sfg9bac4a", 105.0f, 1e+02f, 9e+01f, 2e+02f, 5.8e+03f, 7e+01f },
+    { "CMP_sfg9bac5", "CMP_sfg9dat5_1", "CMP_sfg9dat5_2", "CMP_sfg9dat5_3", "CMP_sfg9mou5", "LGT_sfg9lig_5", "ANM_sfg9bac5a", 5e+01f, 53.0f, 5e+01f, 3e+02f, 6e+03f, 9e+01f },
+    { "CMP_sfg9bac6", "CMP_sfg9dat6_1", "CMP_sfg9dat6_2", "CMP_sfg9dat6_3", "CMP_sfg9mou6", "LGT_sfg9lig_6", "ANM_sfg9bac6a", 2e+01f, 4e+01f, 35.0f, 1e+03f, 7e+03f, 9e+01f },
+};
+FOBJECT_INFO_TABLE EnterObjTBL_H[1] = { { 0, "CMP_sfh1tow1", 3, 3, 3, 2, 2 } };
+FOBJECT_INFO_TABLE KeyObjTBL_H[2] = { { "ANM_sfh2mam1a", "CMP_sfh2mam1", 0, 2, 2, 0, 8 }, { 0, "CMP_sfh2mam2", 0, 2, 2, 0, 8 } };
+FOBJECT_INFO_TABLE SubObjTBL_H[7] = {
+    { 0, "CMP_sfh3wha1", 1, 2, 2, 2, 2 },
+    { "ANM_sfh3wha2a", "CMP_sfh3wha2", 1, 2, 2, 2, 2 },
+    { 0, "CMP_sfh3shi1", 1, 2, 2, 2, 2 },
+    { 0, "CMP_sfh3hou1", 1, 2, 2, 0, 8 },
+    { 0, "CMP_sfh3fis1", 1, 1, 1, 2, 2 },
+    { 0, "CMP_sfh3fis2", 1, 1, 1, 2, 2 },
+    { 0, "CMP_sfh3fis3", 1, 1, 1, 2, 2 },
+};
+FOBJECT_INFO_TABLE BaseObjTBL_H[3] = {
+    { "ANM_sfh4roc1a", "CMP_sfh4roc1", 2, 1, 1, 2, 2 },
+    { "ANM_sfh4roc2a", "CMP_sfh4roc2", 2, 1, 1, 2, 2 },
+    { "ANM_sfh4roc3a", "CMP_sfh4roc3", 2, 1, 1, 2, 2 },
+};
+FOBJECT_INFO_TABLE TreeObjTBL_H[3] = { { 0, "CMP_sfh4pil1", 2, 1, 1, 0, 8 }, { "ANM_sfh4pil2a", "CMP_sfh4pil2", 2, 1, 1, 2, 2 }, { 0, "CMP_sfh4pil3", 2, 1, 1, 0, 8 } };
+char* BaseMesh_H[1] = { "MDL_sfh5tur1" };
+char* SmallCoverMesh_H[7] = { "MDL_sfh5tur2", "MDL_sfh5tur3", "MDL_sfh5tur4", "MDL_sfh5tur5", "MDL_sfh5tur6", "MDL_sfh5tur7", "MDL_sfh5tur8" };
+char* BgMatName_H[6] = { "MAT_sfh7bac1", "MAT_sfh7bac2", "MAT_sfh7bac3", "MAT_sfh7bac4", "MAT_sfh7bac5", "MAT_sfh7bac6" };
+char* BgMatName_H2[6] = { "MAT_sfh9dat1_3", "MAT_sfh9dat2_3", "MAT_sfh9dat3_3", "MAT_sfh9dat4_3", "MAT_sfh9dat5_3", "MAT_sfh9dat6_3" };
+BG_INFO_TABLE BG_TBL_H[6] = {
+    { "sfh7bac1", "CMP_sfh7bac1", "CMP_sfh7clo1_1", "CMP_sfh7clo1_2", "CMP_sfh7mou1", "LGT_sfh7lig_1", "ANM_sfh7bac1a", 1.6e+02f, 205.0f, 218.0f, 2.5e+02f, 7.8e+03f, 9e+01f },
+    { "sfh7bac2", "CMP_sfh7bac2", "CMP_sfh7clo2_1", "CMP_sfh7clo2_2", "CMP_sfh7mou2", "LGT_sfh7lig_2", "ANM_sfh7bac2a", 2.1e+02f, 1.5e+02f, 101.0f, 2.5e+02f, 9.8e+03f, 9e+01f },
+    { "sfh7bac3", "CMP_sfh7bac3", "CMP_sfh7clo3_1", "CMP_sfh7clo3_2", "CMP_sfh7mou3", "LGT_sfh7lig_3", "ANM_sfh7bac3a", 26.0f, 6e+01f, 7e+01f, 2.4e+03f, 6.8e+03f, 7e+01f },
+    { "sfh7bac4", "CMP_sfh7bac4", "CMP_sfh7clo4_1", "CMP_sfh7clo4_2", "CMP_sfh7mou4", "LGT_sfh7lig_4", "ANM_sfh7bac4a", 86.0f, 105.0f, 102.0f, 3e+02f, 2.8e+03f, 7e+01f },
+    { "sfh7bac5", "CMP_sfh7bac5", "CMP_sfh7clo5_1", "CMP_sfh7clo5_2", "CMP_sfh7mou5", "LGT_sfh7lig_5", "ANM_sfh7bac5a", 35.0f, 67.0f, 75.0f, 2.5e+02f, 3e+03f, 75.0f },
+    { "sfh7bac6", "CMP_sfh7bac6", "CMP_sfh7clo6_1", "CMP_sfh7clo6_2", "CMP_sfh7mou6", "LGT_sfh7lig_6", "ANM_sfh7bac6a", 3e+01f, 45.0f, 5e+01f, 2.5e+02f, 2.8e+03f, 9e+01f },
+};
+BG_INFO_TABLE BG_TBL_H2[6] = {
+    { "CMP_sfh9bac1", "CMP_sfh9dat1_1", "CMP_sfh9dat1_2", "CMP_sfh9dat1_3", "CMP_sfh9mou1", "LGT_sfh9lig_1", "ANM_sfh9bac1a", 1.6e+02f, 2e+02f, 215.0f, 2.5e+02f, 7.8e+03f, 9e+01f },
+    { "CMP_sfh9bac2", "CMP_sfh9dat2_1", "CMP_sfh9dat2_2", "CMP_sfh9dat2_3", "CMP_sfh9mou2", "LGT_sfh9lig_2", "ANM_sfh9bac2a", 2.2e+02f, 135.0f, 61.0f, 2.5e+02f, 9.8e+03f, 9e+01f },
+    { "CMP_sfh9bac3", "CMP_sfh9dat3_1", "CMP_sfh9dat3_2", "CMP_sfh9dat3_3", "CMP_sfh9mou3", "LGT_sfh9lig_3", "ANM_sfh9bac3a", 3e+01f, 6e+01f, 65.0f, 3e+02f, 2.8e+03f, 7e+01f },
+    { "CMP_sfh9bac4", "CMP_sfh9dat4_1", "CMP_sfh9dat4_2", "CMP_sfh9dat4_3", "CMP_sfh9mou4", "LGT_sfh9lig_4", "ANM_sfh9bac4a", 1e+02f, 1.2e+02f, 126.0f, 3e+02f, 6.8e+03f, 7e+01f },
+    { "CMP_sfh9bac5", "CMP_sfh9dat5_1", "CMP_sfh9dat5_2", "CMP_sfh9dat5_3", "CMP_sfh9mou5", "LGT_sfh9lig_5", "ANM_sfh9bac5a", 35.0f, 7e+01f, 8e+01f, 1.25e+03f, 3.8e+03f, 9e+01f },
+    { "CMP_sfh9bac6", "CMP_sfh9dat6_1", "CMP_sfh9dat6_2", "CMP_sfh9dat6_3", "CMP_sfh9mou6", "LGT_sfh9lig_6", "ANM_sfh9bac6a", 3e+01f, 47.0f, 5e+01f, 2.5e+02f, 2.8e+03f, 9e+01f },
+};
+FOBJECT_INFO_TABLE EnterObjTBL_I[1] = { { "ANM_sfi1tow1a", "CMP_sfi1tow1", 3, 3, 3, 2, 2 } };
+FOBJECT_INFO_TABLE KeyObjTBL_I[2] = { { "ANM_sfi2tow1a", "CMP_sfi2tow1", 0, 3, 1, 2, 8 }, { "ANM_sfi2tow2a", "CMP_sfi2tow2", 0, 3, 1, 2, 8 } };
+FOBJECT_INFO_TABLE SubObjTBL_I[4] = {
+    { "ANM_sfi3roc1a", "CMP_sfi3roc1", 1, 2, 1, 2, 8 },
+    { "ANM_sfi3roc2a", "CMP_sfi3roc2", 1, 3, 1, 2, 8 },
+    { "ANM_sfi3pas1a", "CMP_sfi3pas1", 1, 3, 1, 2, 8 },
+    { "ANM_sfi3pas2a", "CMP_sfi3pas2", 1, 3, 1, 2, 8 },
+};
+FOBJECT_INFO_TABLE BaseObjTBL_I[6] = {
+    { "ANM_sfi4roc1a", "CMP_sfi4roc1", 2, 1, 1, 0, 2 },
+    { "ANM_sfi4roc2a", "CMP_sfi4roc2", 2, 1, 1, 0, 2 },
+    { "ANM_sfi4roc3a", "CMP_sfi4roc3", 2, 1, 1, 0, 2 },
+    { "ANM_sfi3tom1a", "CMP_sfi3tom1", 1, 1, 1, 2, 2 },
+    { "ANM_sfi3tom2a", "CMP_sfi3tom2", 1, 2, 1, 2, 2 },
+    { 0, "CMP_sfi3tom3", 1, 1, 1, 2, 2 },
+};
+FOBJECT_INFO_TABLE TreeObjTBL_I[3] = { { 0, "CMP_sfi4tre1", 2, 1, 1, 0, 2 }, { 0, "CMP_sfi4tre2", 2, 1, 1, 0, 2 }, { 0, "CMP_sfi4tre3", 2, 1, 1, 0, 2 } };
+BG_INFO_TABLE BG_TBL_I[8] = {
+    { 0, "CMP_sfi7bac1", "CMP_sfi7clo1_1", "CMP_sfi7clo1_2", "CMP_sfi7mou1", "LGT_sfi7lig_1", "ANM_sfi7bac1a", 8e+01f, 75.0f, 85.0f, 1.25e+03f, 7.2e+03f, 8e+01f },
+    { 0, "CMP_sfi7bac2", "CMP_sfi7clo2_1", "CMP_sfi7clo2_2", "CMP_sfi7mou2", "LGT_sfi7lig_2", "ANM_sfi7bac2a", 2e+01f, 15.0f, 4e+01f, 1.25e+03f, 7e+03f, 6e+01f },
+    { 0, "CMP_sfi7bac3", "CMP_sfi7clo3_1", "CMP_sfi7clo3_2", "CMP_sfi7mou3", "LGT_sfi7lig_3", "ANM_sfi7bac3a", 1e+01f, 5.0f, 3e+01f, 5e+02f, 6.5e+03f, 6e+01f },
+    { 0, "CMP_sfi7bac4", "CMP_sfi7clo4_1", "CMP_sfi7clo4_2", "CMP_sfi7mou4", "LGT_sfi7lig_4", "ANM_sfi7bac4a", 0.0f, 1e+01f, 55.0f, 2.5e+02f, 6.5e+03f, 7e+01f },
+    { 0, "CMP_sfi7bac5", "CMP_sfi7clo5_1", "CMP_sfi7clo5_2", "CMP_sfi7mou5", "LGT_sfi7lig_5", "ANM_sfi7bac5a", 2e+01f, 25.0f, 35.0f, 2.5e+02f, 4.5e+03f, 7e+01f },
+    { 0, "CMP_sfi7bac6", "CMP_sfi7clo6_1", "CMP_sfi7clo6_2", "CMP_sfi7mou6", "LGT_sfi7lig_6", "ANM_sfi7bac6a", 5.0f, 5.0f, 45.0f, 2e+02f, 6.5e+03f, 85.0f },
+    { 0, "CMP_sfi7bac7", "CMP_sfi7clo7_1", "CMP_sfi7clo7_2", "CMP_sfi7mou7", "LGT_sfi7lig_7", "ANM_sfi7bac7a", 18.0f, 13.0f, 18.0f, 4e+02f, 7.5e+03f, 9e+01f },
+    { 0, "CMP_sfi7bac8", "CMP_sfi7clo8_1", "CMP_sfi7clo8_2", "CMP_sfi7mou8", "LGT_sfi7lig_8", "ANM_sfi7bac8a", 15.0f, 1e+01f, 2e+01f, 5e+02f, 6.5e+03f, 75.0f },
+};
+BG_INFO_TABLE BG_TBL_I2[8] = {
+    { "CMP_sfi9bac1", "CMP_sfi9dat1_1", "CMP_sfi9dat1_2", "CMP_sfi9dat1_3", "CMP_sfi9mou1", "LGT_sfi9lig_1", "ANM_sfi9bac1a", 17.0f, 11.0f, 13.0f, 1.25e+03f, 5.5e+03f, 85.0f },
+    { "CMP_sfi9bac2", "CMP_sfi9dat2_1", "CMP_sfi9dat2_2", "CMP_sfi9dat2_3", "CMP_sfi9mou2", "LGT_sfi9lig_2", "ANM_sfi9bac2a", 17.0f, 1e+01f, 17.0f, 1.5e+02f, 6.1e+03f, 9e+01f },
+    { "CMP_sfi9bac3", "CMP_sfi9dat3_1", "CMP_sfi9dat3_2", "CMP_sfi9dat3_3", "CMP_sfi9mou3", "LGT_sfi9lig_3", "ANM_sfi9bac3a", 5.0f, 5.0f, 2e+01f, 1.35e+03f, 7.5e+03f, 9e+01f },
+    { "CMP_sfi9bac4", "CMP_sfi9dat4_1", "CMP_sfi9dat4_2", "CMP_sfi9dat4_3", "CMP_sfi9mou4", "LGT_sfi9lig_4", "ANM_sfi9bac4a", 0.0f, 5.0f, 15.0f, 1.3e+03f, 6.9e+03f, 85.0f },
+    { "CMP_sfi9bac5", "CMP_sfi9dat5_1", "CMP_sfi9dat5_2", "CMP_sfi9dat5_3", "CMP_sfi9mou5", "LGT_sfi9lig_5", "ANM_sfi9bac5a", 2e+01f, 0.0f, 15.0f, 1.25e+03f, 7.5e+03f, 7e+01f },
+    { "CMP_sfi9bac6", "CMP_sfi9dat6_1", "CMP_sfi9dat6_2", "CMP_sfi9dat6_3", "CMP_sfi9mou6", "LGT_sfi9lig_6", "ANM_sfi9bac6a", 7.0f, 16.0f, 27.0f, 4e+02f, 6.5e+03f, 85.0f },
+    { "CMP_sfi9bac7", "CMP_sfi9dat7_1", "CMP_sfi9dat7_2", "CMP_sfi9dat7_3", "CMP_sfi9mou7", "LGT_sfi9lig_7", "ANM_sfi9bac7a", 1e+01f, 0.0f, 7.0f, 1.2e+03f, 6.5e+03f, 8e+01f },
+    { "CMP_sfi9bac8", "CMP_sfi9dat8_1", "CMP_sfi9dat8_2", "CMP_sfi9dat8_3", "CMP_sfi9mou8", "LGT_sfi9lig_8", "ANM_sfi9bac8a", 8.0f, 0.0f, 8.0f, 4e+02f, 6.5e+03f, 85.0f },
+};
+char* BaseMesh_I[1] = { "MDL_sfi5tur1" };
+char* SmallCoverMesh_I[7] = { "MDL_sfi5tur2", "MDL_sfi5tur3", "MDL_sfi5tur4", "MDL_sfi5tur5", "MDL_sfi5tur6", "MDL_sfi5tur7", "MDL_sfi5tur8" };
+char* BgMatName_I[8] = { "MAT_sfi7bac1", "MAT_sfi7bac2", "MAT_sfi7bac3", "MAT_sfi7bac4", "MAT_sfi7bac5", "MAT_sfi7bac6", "MAT_sfi7bac7", "MAT_sfi7bac8" };
+char* BgMatName_I2[8] = {
+    "MAT_sfi9dat1_3",
+    "MAT_sfi9dat2_3",
+    "MAT_sfi9dat3_3",
+    "MAT_sfi9dat4_3",
+    "MAT_sfi9dat5_3",
+    "MAT_sfi9dat6_3",
+    "MAT_sfi9dat7_3",
+    "MAT_sfi9dat8_3",
+};
+FOBJECT_INFO_TABLE EnterObjTBL_K[1] = { { "ANM_sfk1sto1a", "CMP_sfk1sto1", 3, 2, 2, 2, 2 } };
+FOBJECT_INFO_TABLE KeyObjTBL_K[2] = { { "ANM_sfk2tre1a", "CMP_sfk2tre1", 0, 1, 1, 2, 2 }, { "ANM_sfk2tre2a", "CMP_sfk2tre2", 0, 1, 1, 2, 2 } };
+FOBJECT_INFO_TABLE LakeObjTBL_K[1] = { { "ANM_sfk4lak1a", "CMP_sfk4lak1", 1, 1, 1, 0, 4 } };
+FOBJECT_INFO_TABLE SubObjTBL_K[9] = {
+    { 0, "CMP_sfk3roc1", 1, 2, 1, 0, 8 },
+    { 0, "CMP_sfk3roc2", 1, 1, 1, 0, 8 },
+    { 0, "CMP_sfk3roc1", 1, 2, 1, 0, 8 },
+    { 0, "CMP_sfk3roc2", 1, 1, 1, 0, 8 },
+    { 0, "CMP_sfk3ske1", 1, 1, 1, 2, 2 },
+    { 0, "CMP_sfk3ske2", 1, 1, 1, 2, 2 },
+    { "ANM_sfk3pil3a", "CMP_sfk3pil1", 1, 1, 1, 2, 2 },
+    { 0, "CMP_sfk3pil2", 1, 1, 1, 2, 2 },
+    { "ANM_sfk3pil3a", "CMP_sfk3pil3", 1, 1, 1, 2, 2 },
+};
+FOBJECT_INFO_TABLE BaseObjTBL_K[3] = {
+    { "ANM_sfk4ins1a", "CMP_sfk4ins1", 2, 1, 1, 2, 2 },
+    { "ANM_sfk4ins2a", "CMP_sfk4ins2", 2, 1, 1, 2, 2 },
+    { 0, "CMP_sfk4ins3", 2, 1, 1, 2, 2 },
+};
+FOBJECT_INFO_TABLE TreeObjTBL_K[2] = { { "ANM_sfk4tre1a", "CMP_sfk4tre1", 2, 1, 1, 2, 2 }, { 0, "CMP_sfk4tre2", 2, 1, 1, 2, 2 } };
+char* BaseMesh_K[1] = { "MDL_sfk5tur1" };
+char* SmallCoverMesh_K[7] = { "MDL_sfk5tur2", "MDL_sfk5tur3", "MDL_sfk5tur4", "MDL_sfk5tur5", "MDL_sfk5tur6", "MDL_sfk5tur7", "MDL_sfk5tur8" };
+char* BgMatName_K[8] = { "MAT_sfk7bac1", "MAT_sfk7bac2", "MAT_sfk7bac3", "MAT_sfk7bac4", "MAT_sfk7bac5", "MAT_sfk7bac6", "MAT_sfk7bac7", "MAT_sfk7bac8" };
+char* BgMatName_K2[8] = {
+    "MAT_sfk9dat1_3",
+    "MAT_sfk9dat2_3",
+    "MAT_sfk9dat3_3",
+    "MAT_sfk9dat4_3",
+    "MAT_sfk9dat5_3",
+    "MAT_sfk9dat6_3",
+    "MAT_sfk9dat7_3",
+    "MAT_sfk9dat8_3",
+};
+BG_INFO_TABLE BG_TBL_K[8] = {
+    { 0, "CMP_sfk7bac1", "CMP_sfk7clo1_1", "CMP_sfk7clo1_2", "CMP_sfk7mou1", "LGT_sfk7lig_1", "ANM_sfk7bac1a", 255.0f, 215.0f, 165.0f, 2.05e+03f, 1.05e+04f, 9e+01f },
+    { 0, "CMP_sfk7bac2", "CMP_sfk7clo2_1", "CMP_sfk7clo2_2", "CMP_sfk7mou2", "LGT_sfk7lig_2", "ANM_sfk7bac2a", 255.0f, 2.4e+02f, 8e+01f, 3e+02f, 8.5e+03f, 7e+01f },
+    { 0, "CMP_sfk7bac3", "CMP_sfk7clo3_1", "CMP_sfk7clo3_2", "CMP_sfk7mou3", "LGT_sfk7lig_3", "ANM_sfk7bac3a", 45.0f, 3e+01f, 15.0f, 2e+02f, 8.5e+03f, 7e+01f },
+    { 0, "CMP_sfk7bac4", "CMP_sfk7clo4_1", "CMP_sfk7clo4_2", "CMP_sfk7mou4", "LGT_sfk7lig_4", "ANM_sfk7bac4a", 95.0f, 7e+01f, 5e+01f, 3e+02f, 7.5e+03f, 7e+01f },
+    { 0, "CMP_sfk7bac5", "CMP_sfk7clo5_1", "CMP_sfk7clo5_2", "CMP_sfk7mou5", "LGT_sfk7lig_5", "ANM_sfk7bac5a", 1e+01f, 1e+01f, 25.0f, 1.1e+03f, 5.5e+03f, 7e+01f },
+    { 0, "CMP_sfk7bac6", "CMP_sfk7clo6_1", "CMP_sfk7clo6_2", "CMP_sfk7mou6", "LGT_sfk7lig_6", "ANM_sfk7bac6a", 32.0f, 35.0f, 4e+01f, 2e+02f, 4.8e+03f, 85.0f },
+    { 0, "CMP_sfk7bac7", "CMP_sfk7clo7_1", "CMP_sfk7clo7_2", "CMP_sfk7mou7", "LGT_sfk7lig_7", "ANM_sfk7bac7a", 18.0f, 17.0f, 16.0f, 1.1e+03f, 4.5e+03f, 7e+01f },
+    { 0, "CMP_sfk7bac8", "CMP_sfk7clo8_1", "CMP_sfk7clo8_2", "CMP_sfk7mou8", "LGT_sfk7lig_8", "ANM_sfk7bac8a", 19.0f, 17.0f, 14.0f, 9e+02f, 5e+03f, 8e+01f },
+};
+BG_INFO_TABLE BG_TBL_K2[8] = {
+    { "CMP_sfk9bac1", "CMP_sfk9dat1_1", "CMP_sfk9dat1_2", "CMP_sfk9dat1_3", "CMP_sfk9mou1", "LGT_sfk9lig_1", "ANM_sfk9bac1a", 34.0f, 28.0f, 26.0f, 3.5e+02f, 5.5e+03f, 85.0f },
+    { "CMP_sfk9bac2", "CMP_sfk9dat2_1", "CMP_sfk9dat2_2", "CMP_sfk9dat2_3", "CMP_sfk9mou2", "LGT_sfk9lig_2", "ANM_sfk9bac2a", 255.0f, 2.4e+02f, 8e+01f, 3e+02f, 8.5e+03f, 7e+01f },
+    { "CMP_sfk9bac3", "CMP_sfk9dat3_1", "CMP_sfk9dat3_2", "CMP_sfk9dat3_3", "CMP_sfk9mou3", "LGT_sfk9lig_3", "ANM_sfk9bac3a", 25.0f, 8.0f, 0.0f, 1.2e+03f, 7.5e+03f, 7e+01f },
+    { "CMP_sfk9bac4", "CMP_sfk9dat4_1", "CMP_sfk9dat4_2", "CMP_sfk9dat4_3", "CMP_sfk9mou4", "LGT_sfk9lig_4", "ANM_sfk9bac4a", 34.0f, 26.0f, 21.0f, 7e+02f, 6.5e+03f, 9e+01f },
+    { "CMP_sfk9bac5", "CMP_sfk9dat5_1", "CMP_sfk9dat5_2", "CMP_sfk9dat5_3", "CMP_sfk9mou5", "LGT_sfk9lig_5", "ANM_sfk9bac5a", 21.0f, 5.0f, 31.0f, 1e+02f, 7.5e+03f, 75.0f },
+    { "CMP_sfk9bac6", "CMP_sfk9dat6_1", "CMP_sfk9dat6_2", "CMP_sfk9dat6_3", "CMP_sfk9mou6", "LGT_sfk9lig_6", "ANM_sfk9bac6a", 53.0f, 4e+01f, 45.0f, 2e+02f, 3e+03f, 6e+01f },
+    { "CMP_sfk9bac7", "CMP_sfk9dat7_1", "CMP_sfk9dat7_2", "CMP_sfk9dat7_3", "CMP_sfk9mou7", "LGT_sfk9lig_7", "ANM_sfk9bac7a", 27.0f, 16.0f, 8.0f, 6e+02f, 6.5e+03f, 7e+01f },
+    { "CMP_sfk9bac8", "CMP_sfk9dat8_1", "CMP_sfk9dat8_2", "CMP_sfk9dat8_3", "CMP_sfk9mou8", "LGT_sfk9lig_8", "ANM_sfk9bac8a", 3e+01f, 13.0f, 1e+01f, 1.5e+03f, 7e+03f, 65.0f },
+};
+FOBJECT_INFO_TABLE EnterObjTBL_M[1] = { { 0, "CMP_sfm1sto1", 3, 2, 2, 2, 2 } };
+FOBJECT_INFO_TABLE KeyObjTBL_M[2] = { { "ANM_sfm2mus1a", "CMP_sfm2mus1", 0, 2, 2, 2, 2 }, { "ANM_sfm2mus2a", "CMP_sfm2mus2", 0, 2, 2, 2, 2 } };
+FOBJECT_INFO_TABLE LakeObjTBL_M[1] = { { 0, "CMP_sfm4lak1", 1, 1, 1, 0, 4 } };
+FOBJECT_INFO_TABLE SubObjTBL_M[7] = {
+    { 0, "CMP_sfm3roc1", 1, 2, 2, 2, 2 },
+    { 0, "CMP_sfm3roc2", 1, 2, 2, 2, 2 },
+    { "ANM_sfm3mus1a", "CMP_sfm3mus1", 1, 1, 1, 2, 2 },
+    { 0, "CMP_sfm3mus2", 1, 1, 1, 2, 2 },
+    { "ANM_sfm3spe1a", "CMP_sfm3spe1", 1, 1, 1, 2, 2 },
+    { "ANM_sfm3spe2a", "CMP_sfm3spe2", 1, 1, 1, 2, 2 },
+    { "ANM_sfm3spe3a", "CMP_sfm3spe3", 1, 1, 1, 2, 2 },
+};
+FOBJECT_INFO_TABLE BaseObjTBL_M[3] = {
+    { "ANM_sfm4roc1a", "CMP_sfm4roc1", 2, 1, 1, 2, 2 },
+    { "ANM_sfm4roc2a", "CMP_sfm4roc2", 2, 1, 1, 2, 2 },
+    { 0, "CMP_sfm4roc3", 2, 1, 1, 2, 2 },
+};
+FOBJECT_INFO_TABLE TreeObjTBL_M[3] = {
+    { "ANM_sfm4tre1a", "CMP_sfm4tre1", 2, 1, 1, 2, 8 },
+    { "ANM_sfm4tre2a", "CMP_sfm4tre2", 2, 1, 1, 2, 8 },
+    { "ANM_sfm4tre3a", "CMP_sfm4tre3", 2, 1, 1, 2, 8 },
+};
+BG_INFO_TABLE BG_TBL_M[8] = {
+    { 0, "CMP_sfm7bac1", "CMP_sfm7clo1_1", "CMP_sfm7clo1_2", "CMP_sfm7mou1", "LGT_sfm7lig_1", "ANM_sfm7bac1a", 1e+01f, 6e+01f, 9e+01f, 3.3e+03f, 8.5e+03f, 85.0f },
+    { 0, "CMP_sfm7bac2", "CMP_sfm7clo2_1", "CMP_sfm7clo2_2", "CMP_sfm7mou2", "LGT_sfm7lig_2", "ANM_sfm7bac2a", 0.0f, 6e+01f, 4e+01f, 5e+02f, 8.5e+03f, 7e+01f },
+    { 0, "CMP_sfm7bac3", "CMP_sfm7clo3_1", "CMP_sfm7clo3_2", "CMP_sfm7mou3", "LGT_sfm7lig_3", "ANM_sfm7bac3a", 0.0f, 19.0f, 3e+01f, 3e+02f, 6.5e+03f, 8e+01f },
+    { 0, "CMP_sfm7bac4", "CMP_sfm7clo4_1", "CMP_sfm7clo4_2", "CMP_sfm7mou4", "LGT_sfm7lig_4", "ANM_sfm7bac4a", 22.0f, 44.0f, 62.0f, 8e+02f, 7.5e+03f, 69.0f },
+    { 0, "CMP_sfm7bac5", "CMP_sfm7clo5_1", "CMP_sfm7clo5_2", "CMP_sfm7mou5", "LGT_sfm7lig_5", "ANM_sfm7bac5a", 0.0f, 2e+01f, 5e+01f, 2e+02f, 4.1e+03f, 7e+01f },
+    { 0, "CMP_sfm7bac6", "CMP_sfm7clo6_1", "CMP_sfm7clo6_2", "CMP_sfm7mou6", "LGT_sfm7lig_6", "ANM_sfm7bac6a", 0.0f, 1e+01f, 2e+01f, 2e+03f, 7.5e+03f, 6e+01f },
+    { 0, "CMP_sfm7bac7", "CMP_sfm7clo7_1", "CMP_sfm7clo7_2", "CMP_sfm7mou7", "LGT_sfm7lig_7", "ANM_sfm7bac7a", 0.0f, 1e+01f, 15.0f, 1e+03f, 8e+03f, 9e+01f },
+    { 0, "CMP_sfm7bac8", "CMP_sfm7clo8_1", "CMP_sfm7clo8_2", "CMP_sfm7mou8", "LGT_sfm7lig_8", "ANM_sfm7bac8a", 0.0f, 13.0f, 18.0f, 1.5e+03f, 7.5e+03f, 8e+01f },
+};
+BG_INFO_TABLE BG_TBL_M2[8] = {
+    { "CMP_sfm9bac1", "CMP_sfm9dat1_1", "CMP_sfm9dat1_2", "CMP_sfm9dat1_3", "CMP_sfm9mou1", "LGT_sfm9lig_1", "ANM_sfm9bac1a", 1e+01f, 45.0f, 7e+01f, 3.3e+03f, 8.5e+03f, 85.0f },
+    { "CMP_sfm9bac2", "CMP_sfm9dat2_1", "CMP_sfm9dat2_2", "CMP_sfm9dat2_3", "CMP_sfm9mou2", "LGT_sfm9lig_2", "ANM_sfm9bac2a", 1e+01f, 2e+01f, 15.0f, 5e+02f, 6.8e+03f, 8e+01f },
+    { "CMP_sfm9bac3", "CMP_sfm9dat3_1", "CMP_sfm9dat3_2", "CMP_sfm9dat3_3", "CMP_sfm9mou3", "LGT_sfm9lig_3", "ANM_sfm9bac3a", 0.0f, 1e+01f, 2e+01f, 1.3e+03f, 6.5e+03f, 8e+01f },
+    { "CMP_sfm9bac4", "CMP_sfm9dat4_1", "CMP_sfm9dat4_2", "CMP_sfm9dat4_3", "CMP_sfm9mou4", "LGT_sfm9lig_4", "ANM_sfm9bac4a", 0.0f, 25.0f, 27.0f, 7e+02f, 6.8e+03f, 81.0f },
+    { "CMP_sfm9bac5", "CMP_sfm9dat5_1", "CMP_sfm9dat5_2", "CMP_sfm9dat5_3", "CMP_sfm9mou5", "LGT_sfm9lig_5", "ANM_sfm9bac5a", 0.0f, 1e+01f, 23.0f, 9e+02f, 6e+03f, 8e+01f },
+    { "CMP_sfm9bac6", "CMP_sfm9dat6_1", "CMP_sfm9dat6_2", "CMP_sfm9dat6_3", "CMP_sfm9mou6", "LGT_sfm9lig_6", "ANM_sfm9bac6a", 0.0f, 1e+01f, 2e+01f, 1e+03f, 7.5e+03f, 8e+01f },
+    { "CMP_sfm9bac7", "CMP_sfm9dat7_1", "CMP_sfm9dat7_2", "CMP_sfm9dat7_3", "CMP_sfm9mou7", "LGT_sfm9lig_7", "ANM_sfm9bac7a", 1.0f, 1.0f, 4.0f, 1.3e+03f, 6e+03f, 7e+01f },
+    { "CMP_sfm9bac8", "CMP_sfm9dat8_1", "CMP_sfm9dat8_2", "CMP_sfm9dat8_3", "CMP_sfm9mou8", "LGT_sfm9lig_8", "ANM_sfm9bac8a", 0.0f, 5.0f, 15.0f, 1e+03f, 7.5e+03f, 6e+01f },
+};
+char* BaseMesh_M[1] = { "MDL_sfm5tur1" };
+char* SmallCoverMesh_M[7] = { "MDL_sfm5tur2", "MDL_sfm5tur3", "MDL_sfm5tur4", "MDL_sfm5tur5", "MDL_sfm5tur6", "MDL_sfm5tur7", "MDL_sfm5tur8" };
+char* BgMatName_M[8] = { "MAT_sfm7bac1", "MAT_sfm7bac2", "MAT_sfm7bac3", "MAT_sfm7bac4", "MAT_sfm7bac5", "MAT_sfm7bac6", "MAT_sfm7bac7", "MAT_sfm7bac8" };
+char* BgMatName_M2[8] = {
+    "MAT_sfm9dat1_3",
+    "MAT_sfm9dat2_3",
+    "MAT_sfm9dat3_3",
+    "MAT_sfm9dat4_3",
+    "MAT_sfm9dat5_3",
+    "MAT_sfm9dat6_3",
+    "MAT_sfm9dat7_3",
+    "MAT_sfm9dat8_3",
+};
+FOBJECT_INFO_TABLE EnterObjTBL_P[1] = { { 0, "CMP_sfp1ste1", 3, 3, 2, 2, 2 } };
+FOBJECT_INFO_TABLE KeyObjTBL_P[2] = { { "ANM_sfp2win1a", "CMP_sfp2win1", 0, 3, 2, 1, 8 }, { "ANM_sfp2win2a", "CMP_sfp2win2", 0, 3, 2, 1, 8 } };
+FOBJECT_INFO_TABLE SubObjTBL_P[7] = {
+    { 0, "CMP_sfp3tom1", 1, 1, 1, 0, 2 },
+    { 0, "CMP_sfp3tom2", 1, 1, 1, 0, 2 },
+    { 0, "CMP_sfp3tom3", 1, 1, 1, 0, 2 },
+    { 0, "CMP_sfp3cal1", 1, 2, 2, 0, 8 },
+    { 0, "CMP_sfp3cal2", 1, 2, 2, 0, 8 },
+    { "ANM_sfp3win1a", "CMP_sfp3win1", 1, 1, 1, 1, 8 },
+    { "ANM_sfp3win2a", "CMP_sfp3win2", 1, 1, 1, 1, 8 },
+};
+FOBJECT_INFO_TABLE LakeObjTBL_P[1] = { { 0, "CMP_sfp4lak1", 1, 1, 1, 0, 4 } };
+FOBJECT_INFO_TABLE BaseObjTBL_P[3] = {
+    { "ANM_sfp4roc1a", "CMP_sfp4roc1", 2, 1, 1, 0, 2 },
+    { "ANM_sfp4roc2a", "CMP_sfp4roc2", 2, 1, 1, 0, 2 },
+    { 0, "CMP_sfp4roc3", 2, 1, 1, 0, 2 },
+};
+FOBJECT_INFO_TABLE TreeObjTBL_P[3] = {
+    { "ANM_sfp4tre1a", "CMP_sfp4tre1", 2, 1, 1, 0, 8 },
+    { "ANM_sfp4tre2a", "CMP_sfp4tre2", 2, 1, 1, 0, 8 },
+    { "ANM_sfp4tre3a", "CMP_sfp4tre3", 2, 1, 1, 0, 8 },
+};
+char* BaseMesh_P[1] = { "MDL_sfp5tur1" };
+char* SmallCoverMesh_P[7] = { "MDL_sfp5tur2", "MDL_sfp5tur3", "MDL_sfp5tur4", "MDL_sfp5tur5", "MDL_sfp5tur6", "MDL_sfp5tur7", "MDL_sfp5tur8" };
+char* BgMatName_P[8] = { "MAT_sfp7bac1", "MAT_sfp7bac2", "MAT_sfp7bac3", "MAT_sfp7bac4", "MAT_sfp7bac5", "MAT_sfp7bac6", "MAT_sfp7bac7", "MAT_sfp7bac8" };
+char* BgMatName_P2[8] = {
+    "MAT_sfp9dat1_3",
+    "MAT_sfp9dat2_3",
+    "MAT_sfp9dat3_3",
+    "MAT_sfp9dat4_3",
+    "MAT_sfp9dat5_3",
+    "MAT_sfp9dat6_3",
+    "MAT_sfp9dat7_3",
+    "MAT_sfp9dat8_3",
+};
+BG_INFO_TABLE BG_TBL_P[8] = {
+    { 0, "CMP_sfp7bac1", "CMP_sfp7clo1_1", "CMP_sfp7clo1_2", "CMP_sfp7mou1", "LGT_sfp7lig_1", "ANM_sfp7bac1a", 126.0f, 125.0f, 1.1e+02f, 1e+03f, 8.8e+03f, 9e+01f },
+    { 0, "CMP_sfp7bac2", "CMP_sfp7clo2_1", "CMP_sfp7clo2_2", "CMP_sfp7mou2", "LGT_sfp7lig_2", "ANM_sfp7bac2a", 54.0f, 62.0f, 37.0f, 2.5e+02f, 7.8e+03f, 85.0f },
+    { 0, "CMP_sfp7bac3", "CMP_sfp7clo3_1", "CMP_sfp7clo3_2", "CMP_sfp7mou3", "LGT_sfp7lig_3", "ANM_sfp7bac3a", 19.0f, 32.0f, 4e+01f, 1.5e+02f, 6.8e+03f, 9e+01f },
+    { 0, "CMP_sfp7bac4", "CMP_sfp7clo4_1", "CMP_sfp7clo4_2", "CMP_sfp7mou4", "LGT_sfp7lig_4", "ANM_sfp7bac4a", 66.0f, 89.0f, 68.0f, 2e+02f, 7.7e+03f, 84.0f },
+    { 0, "CMP_sfp7bac5", "CMP_sfp7clo5_1", "CMP_sfp7clo5_2", "CMP_sfp7mou5", "LGT_sfp7lig_5", "ANM_sfp7bac5a", 25.0f, 33.0f, 34.0f, 2e+02f, 8e+03f, 95.0f },
+    { 0, "CMP_sfp7bac6", "CMP_sfp7clo6_1", "CMP_sfp7clo6_2", "CMP_sfp7mou6", "LGT_sfp7lig_6", "ANM_sfp7bac6a", 29.0f, 44.0f, 42.0f, 1e+02f, 8.8e+03f, 95.0f },
+    { 0, "CMP_sfp7bac7", "CMP_sfp7clo7_1", "CMP_sfp7clo7_2", "CMP_sfp7mou7", "LGT_sfp7lig_7", "ANM_sfp7bac7a", 2e+01f, 3e+01f, 28.0f, 2.5e+02f, 7.8e+03f, 1e+02f },
+    { 0, "CMP_sfp7bac8", "CMP_sfp7clo8_1", "CMP_sfp7clo8_2", "CMP_sfp7mou8", "LGT_sfp7lig_8", "ANM_sfp7bac8a", 19.0f, 26.0f, 6.0f, 1e+02f, 7.8e+03f, 1e+02f },
+};
+BG_INFO_TABLE BG_TBL_P2[8] = {
+    { "CMP_sfp9bac1", "CMP_sfp9dat1_1", "CMP_sfp9dat1_2", "CMP_sfp9dat1_3", "CMP_sfp9mou1", "LGT_sfp9lig_1", "ANM_sfp9bac1a", 116.0f, 115.0f, 9e+01f, 1e+03f, 7e+03f, 92.0f },
+    { "CMP_sfp9bac2", "CMP_sfp9dat2_1", "CMP_sfp9dat2_2", "CMP_sfp9dat2_3", "CMP_sfp9mou2", "LGT_sfp9lig_2", "ANM_sfp9bac2a", 54.0f, 62.0f, 37.0f, 2.5e+02f, 7.8e+03f, 85.0f },
+    { "CMP_sfp9bac3", "CMP_sfp9dat3_1", "CMP_sfp9dat3_2", "CMP_sfp9dat3_3", "CMP_sfp9mou3", "LGT_sfp9lig_3", "ANM_sfp9bac3a", 15.0f, 28.0f, 36.0f, 1.5e+02f, 6.8e+03f, 9e+01f },
+    { "CMP_sfp9bac4", "CMP_sfp9dat4_1", "CMP_sfp9dat4_2", "CMP_sfp9dat4_3", "CMP_sfp9mou4", "LGT_sfp9lig_4", "ANM_sfp9bac4a", 66.0f, 89.0f, 68.0f, 2e+02f, 7.7e+03f, 84.0f },
+    { "CMP_sfp9bac5", "CMP_sfp9dat5_1", "CMP_sfp9dat5_2", "CMP_sfp9dat5_3", "CMP_sfp9mou5", "LGT_sfp9lig_5", "ANM_sfp9bac5a", 25.0f, 33.0f, 34.0f, 2e+02f, 8e+03f, 95.0f },
+    { "CMP_sfp9bac6", "CMP_sfp9dat6_1", "CMP_sfp9dat6_2", "CMP_sfp9dat6_3", "CMP_sfp9mou6", "LGT_sfp9lig_6", "ANM_sfp9bac6a", 29.0f, 44.0f, 42.0f, 1e+02f, 8.8e+03f, 95.0f },
+    { "CMP_sfp9bac7", "CMP_sfp9dat7_1", "CMP_sfp9dat7_2", "CMP_sfp9dat7_3", "CMP_sfp9mou7", "LGT_sfp9lig_7", "ANM_sfp9bac7a", 2e+01f, 3e+01f, 28.0f, 2.5e+02f, 7.8e+03f, 1e+02f },
+    { "CMP_sfp9bac8", "CMP_sfp9dat8_1", "CMP_sfp9dat8_2", "CMP_sfp9dat8_3", "CMP_sfp9mou8", "LGT_sfp9lig_8", "ANM_sfp9bac8a", 19.0f, 26.0f, 6.0f, 1e+02f, 7.8e+03f, 1e+02f },
+};
+static char* mapmsg[2] = { "Overall Map", "Default Map" };
 char* fieldccs[11] = {
-    (char*)lit2253_6F5998,
-    (char*)lit2254_6F59A0,
-    (char*)lit2255_6F59A8,
-    (char*)lit2256_6F59B0,
+    "field_a",
+    "field_b",
+    "field_c",
+    "field_d",
     0,
-    (char*)lit2257_6F59B8,
-    (char*)lit2258_6F59C0,
-    (char*)lit2259_6F59C8,
-    (char*)lit2260_6F59D0,
-    (char*)lit2261_6F59D8,
-    (char*)lit2262_6F59E0,
+    "field_g",
+    "field_h",
+    "field_i",
+    "field_k",
+    "field_m",
+    "field_p",
 };
-extern const unsigned char lit2263_6F59E8[];
-extern const unsigned char lit2264_6F59F8[];
-extern const unsigned char lit2265_6F5A08[];
-extern const unsigned char lit2266_6F5A18[];
-extern const unsigned char lit2267_6F5A28[];
-extern const unsigned char lit2268_6F5A38[];
-extern const unsigned char lit2269_6F5A48[];
-extern const unsigned char lit2270_6F5A58[];
-extern const unsigned char lit2271_6F5A68[];
-extern const unsigned char lit2272_6F5A78[];
 char* fieldccs2[11] = {
-    (char*)lit2263_6F59E8,
-    (char*)lit2264_6F59F8,
-    (char*)lit2265_6F5A08,
-    (char*)lit2266_6F5A18,
+    "field_a1",
+    "field_b1",
+    "field_c1",
+    "field_d1",
     0,
-    (char*)lit2267_6F5A28,
-    (char*)lit2268_6F5A38,
-    (char*)lit2269_6F5A48,
-    (char*)lit2270_6F5A58,
-    (char*)lit2271_6F5A68,
-    (char*)lit2272_6F5A78,
+    "field_g1",
+    "field_h1",
+    "field_i1",
+    "field_k1",
+    "field_m1",
+    "field_p1",
 };
-extern const unsigned char lit2273_6F5A88[];
-extern const unsigned char lit2274_6F5A90[];
-extern const unsigned char lit2275_6F5A98[];
-extern const unsigned char lit2276_6F5AA0[];
-extern const unsigned char lit2277_6F5AA8[];
-extern const unsigned char lit2278_6F5AB0[];
-extern const unsigned char lit2279_6F5AB8[];
-extern const unsigned char lit2280_6F5AC0[];
-extern const unsigned char lit2281_6F5AC8[];
-extern const unsigned char lit2282_6F5AD0[];
 char* backccs[11] = {
-    (char*)lit2273_6F5A88,
-    (char*)lit2274_6F5A90,
-    (char*)lit2275_6F5A98,
-    (char*)lit2276_6F5AA0,
-    (char*)lit2277_6F5AA8,
-    (char*)lit2278_6F5AB0,
-    (char*)lit2279_6F5AB8,
-    (char*)lit2280_6F5AC0,
-    (char*)lit2281_6F5AC8,
-    (char*)lit2282_6F5AD0,
-    (char*)lit2277_6F5AA8,
+    "bg_a?",
+    "bg_b?",
+    "bg_c?",
+    "bg_d?",
+    "bg_p?",
+    "bg_g?",
+    "bg_h?",
+    "bg_i?",
+    "bg_k?",
+    "bg_m?",
+    "bg_p?",
 };
-extern const unsigned char lit2283_6F5AD8[];
-extern const unsigned char lit2284_6F5AE0[];
-extern const unsigned char lit2285_6F5AE8[];
-extern const unsigned char lit2286_6F5AF0[];
-extern const unsigned char lit2287_6F5AF8[];
-extern const unsigned char lit2288_6F5B00[];
-extern const unsigned char lit2289_6F5B08[];
-extern const unsigned char lit2290_6F5B10[];
-extern const unsigned char lit2291_6F5B18[];
-extern const unsigned char lit2292_6F5B20[];
 char* backccs2[11] = {
-    (char*)lit2283_6F5AD8,
-    (char*)lit2284_6F5AE0,
-    (char*)lit2285_6F5AE8,
-    (char*)lit2286_6F5AF0,
+    "bg_a1_?",
+    "bg_b1_?",
+    "bg_c1_?",
+    "bg_d1_?",
     0,
-    (char*)lit2287_6F5AF8,
-    (char*)lit2288_6F5B00,
-    (char*)lit2289_6F5B08,
-    (char*)lit2290_6F5B10,
-    (char*)lit2291_6F5B18,
-    (char*)lit2292_6F5B20,
+    "bg_g1_?",
+    "bg_h1_?",
+    "bg_i1_?",
+    "bg_k1_?",
+    "bg_m1_?",
+    "bg_p1_?",
 };
-extern const unsigned char lit2293_6F5B28[];
-extern const unsigned char lit2294_6F5B38[];
-extern const unsigned char lit2295_6F5B48[];
-extern const unsigned char lit2296_6F5B58[];
-extern const unsigned char lit2297_6F5B68[];
-extern const unsigned char lit2298_6F5B78[];
-extern const unsigned char lit2299_6F5B88[];
-extern const unsigned char lit2300_6F5B98[];
-extern const unsigned char lit2301_6F5BA8[];
-extern const unsigned char lit2302_6F5BB8[];
 char* fieldminimap[11] = {
-    (char*)lit2293_6F5B28,
-    (char*)lit2294_6F5B38,
-    (char*)lit2295_6F5B48,
-    (char*)lit2296_6F5B58,
-    (char*)lit2297_6F5B68,
-    (char*)lit2298_6F5B78,
-    (char*)lit2299_6F5B88,
-    (char*)lit2300_6F5B98,
-    (char*)lit2301_6F5BA8,
-    (char*)lit2302_6F5BB8,
-    (char*)lit2297_6F5B68,
+    "TEX_sfamap",
+    "TEX_sfbmap",
+    "TEX_sfcmap",
+    "TEX_sfdmap",
+    "TEX_sfpmap",
+    "TEX_sfgmap",
+    "TEX_sfhmap",
+    "TEX_sfimap",
+    "TEX_sfkmap",
+    "TEX_sfmmap",
+    "TEX_sfpmap",
 };
-extern const unsigned char BaseMesh_A[];
-extern const unsigned char BaseMesh_B[];
-extern const unsigned char BaseMesh_C[];
-extern const unsigned char BaseMesh_D[];
-extern const unsigned char BaseMesh_P[];
-extern const unsigned char BaseMesh_G[];
-extern const unsigned char BaseMesh_H[];
-extern const unsigned char BaseMesh_I[];
-extern const unsigned char BaseMesh_K[];
-extern const unsigned char BaseMesh_M[];
 NAME_TABLE BaseMeshName[11] = {
-    { (char**)BaseMesh_A, 1 },
-    { (char**)BaseMesh_B, 1 },
-    { (char**)BaseMesh_C, 1 },
-    { (char**)BaseMesh_D, 1 },
-    { (char**)BaseMesh_P, 1 },
-    { (char**)BaseMesh_G, 1 },
-    { (char**)BaseMesh_H, 1 },
-    { (char**)BaseMesh_I, 1 },
-    { (char**)BaseMesh_K, 1 },
-    { (char**)BaseMesh_M, 1 },
-    { (char**)BaseMesh_P, 1 },
+    { BaseMesh_A, 1 },
+    { BaseMesh_B, 1 },
+    { BaseMesh_C, 1 },
+    { BaseMesh_D, 1 },
+    { BaseMesh_P, 1 },
+    { BaseMesh_G, 1 },
+    { BaseMesh_H, 1 },
+    { BaseMesh_I, 1 },
+    { BaseMesh_K, 1 },
+    { BaseMesh_M, 1 },
+    { BaseMesh_P, 1 },
 };
-extern const unsigned char SmallCoverMesh_A[];
-extern const unsigned char SmallCoverMesh_B[];
-extern const unsigned char SmallCoverMesh_C[];
-extern const unsigned char SmallCoverMesh_D[];
-extern const unsigned char SmallCoverMesh_P[];
-extern const unsigned char SmallCoverMesh_G[];
-extern const unsigned char SmallCoverMesh_H[];
-extern const unsigned char SmallCoverMesh_I[];
-extern const unsigned char SmallCoverMesh_K[];
-extern const unsigned char SmallCoverMesh_M[];
 NAME_TABLE SmallMeshName[11] = {
-    { (char**)SmallCoverMesh_A, 7 },
-    { (char**)SmallCoverMesh_B, 7 },
-    { (char**)SmallCoverMesh_C, 7 },
-    { (char**)SmallCoverMesh_D, 7 },
-    { (char**)SmallCoverMesh_P, 7 },
-    { (char**)SmallCoverMesh_G, 7 },
-    { (char**)SmallCoverMesh_H, 7 },
-    { (char**)SmallCoverMesh_I, 7 },
-    { (char**)SmallCoverMesh_K, 7 },
-    { (char**)SmallCoverMesh_M, 7 },
-    { (char**)SmallCoverMesh_P, 7 },
+    { SmallCoverMesh_A, 7 },
+    { SmallCoverMesh_B, 7 },
+    { SmallCoverMesh_C, 7 },
+    { SmallCoverMesh_D, 7 },
+    { SmallCoverMesh_P, 7 },
+    { SmallCoverMesh_G, 7 },
+    { SmallCoverMesh_H, 7 },
+    { SmallCoverMesh_I, 7 },
+    { SmallCoverMesh_K, 7 },
+    { SmallCoverMesh_M, 7 },
+    { SmallCoverMesh_P, 7 },
 };
-extern const unsigned char BgMatName_A[];
-extern const unsigned char BgMatName_B[];
-extern const unsigned char BgMatName_C[];
-extern const unsigned char BgMatName_D[];
-extern const unsigned char BgMatName_G[];
-extern const unsigned char BgMatName_H[];
-extern const unsigned char BgMatName_I[];
-extern const unsigned char BgMatName_K[];
-extern const unsigned char BgMatName_M[];
-extern const unsigned char BgMatName_P[];
-extern const unsigned char BgMatName_A2[];
-extern const unsigned char BgMatName_B2[];
-extern const unsigned char BgMatName_C2[];
-extern const unsigned char BgMatName_D2[];
-extern const unsigned char BgMatName_G2[];
-extern const unsigned char BgMatName_H2[];
-extern const unsigned char BgMatName_I2[];
-extern const unsigned char BgMatName_K2[];
-extern const unsigned char BgMatName_M2[];
-extern const unsigned char BgMatName_P2[];
 NAME_TABLE BgMatName[11] = {
-    { (char**)BgMatName_A, 4 },
-    { (char**)BgMatName_B, 4 },
-    { (char**)BgMatName_C, 4 },
-    { (char**)BgMatName_D, 4 },
-    { (char**)BgMatName_P, 8 },
-    { (char**)BgMatName_G, 8 },
-    { (char**)BgMatName_H, 6 },
-    { (char**)BgMatName_I, 8 },
-    { (char**)BgMatName_K, 8 },
-    { (char**)BgMatName_M, 8 },
-    { (char**)BgMatName_P, 8 },
+    { BgMatName_A, 4 },
+    { BgMatName_B, 4 },
+    { BgMatName_C, 4 },
+    { BgMatName_D, 4 },
+    { BgMatName_P, 8 },
+    { BgMatName_G, 8 },
+    { BgMatName_H, 6 },
+    { BgMatName_I, 8 },
+    { BgMatName_K, 8 },
+    { BgMatName_M, 8 },
+    { BgMatName_P, 8 },
 };
 NAME_TABLE BgMatName2[11] = {
-    { (char**)BgMatName_A2, 4 },
-    { (char**)BgMatName_B2, 4 },
-    { (char**)BgMatName_C2, 4 },
-    { (char**)BgMatName_D2, 4 },
-    { (char**)BgMatName_P2, 8 },
-    { (char**)BgMatName_G2, 8 },
-    { (char**)BgMatName_H2, 6 },
-    { (char**)BgMatName_I2, 8 },
-    { (char**)BgMatName_K2, 8 },
-    { (char**)BgMatName_M2, 8 },
-    { (char**)BgMatName_P2, 8 },
+    { BgMatName_A2, 4 },
+    { BgMatName_B2, 4 },
+    { BgMatName_C2, 4 },
+    { BgMatName_D2, 4 },
+    { BgMatName_P2, 8 },
+    { BgMatName_G2, 8 },
+    { BgMatName_H2, 6 },
+    { BgMatName_I2, 8 },
+    { BgMatName_K2, 8 },
+    { BgMatName_M2, 8 },
+    { BgMatName_P2, 8 },
 };
-extern const unsigned char BG_TBL_A[];
-extern const unsigned char BG_TBL_B[];
-extern const unsigned char BG_TBL_C[];
-extern const unsigned char BG_TBL_D[];
-extern const unsigned char BG_TBL_P[];
-extern const unsigned char BG_TBL_G[];
-extern const unsigned char BG_TBL_H[];
-extern const unsigned char BG_TBL_I[];
-extern const unsigned char BG_TBL_K[];
-extern const unsigned char BG_TBL_M[];
 BG_TABLE BGTBL[11] = {
-    { (BG_INFO_TABLE*)BG_TBL_A, 4 },
-    { (BG_INFO_TABLE*)BG_TBL_B, 8 },
-    { (BG_INFO_TABLE*)BG_TBL_C, 4 },
-    { (BG_INFO_TABLE*)BG_TBL_D, 4 },
-    { (BG_INFO_TABLE*)BG_TBL_P, 8 },
-    { (BG_INFO_TABLE*)BG_TBL_G, 6 },
-    { (BG_INFO_TABLE*)BG_TBL_H, 6 },
-    { (BG_INFO_TABLE*)BG_TBL_I, 8 },
-    { (BG_INFO_TABLE*)BG_TBL_K, 8 },
-    { (BG_INFO_TABLE*)BG_TBL_M, 8 },
-    { (BG_INFO_TABLE*)BG_TBL_P, 8 },
+    { BG_TBL_A, 4 },
+    { BG_TBL_B, 8 },
+    { BG_TBL_C, 4 },
+    { BG_TBL_D, 4 },
+    { BG_TBL_P, 8 },
+    { BG_TBL_G, 6 },
+    { BG_TBL_H, 6 },
+    { BG_TBL_I, 8 },
+    { BG_TBL_K, 8 },
+    { BG_TBL_M, 8 },
+    { BG_TBL_P, 8 },
 };
-extern const unsigned char BG_TBL_A2[];
-extern const unsigned char BG_TBL_B2[];
-extern const unsigned char BG_TBL_C2[];
-extern const unsigned char BG_TBL_D2[];
-extern const unsigned char BG_TBL_G2[];
-extern const unsigned char BG_TBL_H2[];
-extern const unsigned char BG_TBL_I2[];
-extern const unsigned char BG_TBL_K2[];
-extern const unsigned char BG_TBL_M2[];
-extern const unsigned char BG_TBL_P2[];
 BG_TABLE BGTBL2[11] = {
-    { (BG_INFO_TABLE*)BG_TBL_A2, 4 },
-    { (BG_INFO_TABLE*)BG_TBL_B2, 4 },
-    { (BG_INFO_TABLE*)BG_TBL_C2, 4 },
-    { (BG_INFO_TABLE*)BG_TBL_D2, 4 },
+    { BG_TBL_A2, 4 },
+    { BG_TBL_B2, 4 },
+    { BG_TBL_C2, 4 },
+    { BG_TBL_D2, 4 },
     { 0, 0 },
-    { (BG_INFO_TABLE*)BG_TBL_G2, 6 },
-    { (BG_INFO_TABLE*)BG_TBL_H2, 6 },
-    { (BG_INFO_TABLE*)BG_TBL_I2, 8 },
-    { (BG_INFO_TABLE*)BG_TBL_K2, 8 },
-    { (BG_INFO_TABLE*)BG_TBL_M2, 8 },
-    { (BG_INFO_TABLE*)BG_TBL_P2, 8 },
+    { BG_TBL_G2, 6 },
+    { BG_TBL_H2, 6 },
+    { BG_TBL_I2, 8 },
+    { BG_TBL_K2, 8 },
+    { BG_TBL_M2, 8 },
+    { BG_TBL_P2, 8 },
 };
-extern const unsigned char EnterObjTBL_A[];
-extern const unsigned char EnterObjTBL_B[];
-extern const unsigned char EnterObjTBL_C[];
-extern const unsigned char EnterObjTBL_D[];
-extern const unsigned char EnterObjTBL_P[];
-extern const unsigned char EnterObjTBL_G[];
-extern const unsigned char EnterObjTBL_H[];
-extern const unsigned char EnterObjTBL_I[];
-extern const unsigned char EnterObjTBL_K[];
-extern const unsigned char EnterObjTBL_M[];
 FOBJECT_TABLE EnterObjTABLE[11] = {
-    { (FOBJECT_INFO_TABLE*)EnterObjTBL_A, 1 },
-    { (FOBJECT_INFO_TABLE*)EnterObjTBL_B, 1 },
-    { (FOBJECT_INFO_TABLE*)EnterObjTBL_C, 1 },
-    { (FOBJECT_INFO_TABLE*)EnterObjTBL_D, 1 },
-    { (FOBJECT_INFO_TABLE*)EnterObjTBL_P, 1 },
-    { (FOBJECT_INFO_TABLE*)EnterObjTBL_G, 1 },
-    { (FOBJECT_INFO_TABLE*)EnterObjTBL_H, 1 },
-    { (FOBJECT_INFO_TABLE*)EnterObjTBL_I, 1 },
-    { (FOBJECT_INFO_TABLE*)EnterObjTBL_K, 1 },
-    { (FOBJECT_INFO_TABLE*)EnterObjTBL_M, 1 },
-    { (FOBJECT_INFO_TABLE*)EnterObjTBL_P, 1 },
+    { EnterObjTBL_A, 1 },
+    { EnterObjTBL_B, 1 },
+    { EnterObjTBL_C, 1 },
+    { EnterObjTBL_D, 1 },
+    { EnterObjTBL_P, 1 },
+    { EnterObjTBL_G, 1 },
+    { EnterObjTBL_H, 1 },
+    { EnterObjTBL_I, 1 },
+    { EnterObjTBL_K, 1 },
+    { EnterObjTBL_M, 1 },
+    { EnterObjTBL_P, 1 },
 };
-extern const unsigned char KeyObjTBL_A[];
-extern const unsigned char KeyObjTBL_B[];
-extern const unsigned char KeyObjTBL_C[];
-extern const unsigned char KeyObjTBL_D[];
-extern const unsigned char KeyObjTBL_P[];
-extern const unsigned char KeyObjTBL_G[];
-extern const unsigned char KeyObjTBL_H[];
-extern const unsigned char KeyObjTBL_I[];
-extern const unsigned char KeyObjTBL_K[];
-extern const unsigned char KeyObjTBL_M[];
 FOBJECT_TABLE KeyObjTABLE[11] = {
-    { (FOBJECT_INFO_TABLE*)KeyObjTBL_A, 2 },
-    { (FOBJECT_INFO_TABLE*)KeyObjTBL_B, 2 },
-    { (FOBJECT_INFO_TABLE*)KeyObjTBL_C, 2 },
-    { (FOBJECT_INFO_TABLE*)KeyObjTBL_D, 2 },
-    { (FOBJECT_INFO_TABLE*)KeyObjTBL_P, 2 },
-    { (FOBJECT_INFO_TABLE*)KeyObjTBL_G, 2 },
-    { (FOBJECT_INFO_TABLE*)KeyObjTBL_H, 2 },
-    { (FOBJECT_INFO_TABLE*)KeyObjTBL_I, 2 },
-    { (FOBJECT_INFO_TABLE*)KeyObjTBL_K, 2 },
-    { (FOBJECT_INFO_TABLE*)KeyObjTBL_M, 2 },
-    { (FOBJECT_INFO_TABLE*)KeyObjTBL_P, 2 },
+    { KeyObjTBL_A, 2 },
+    { KeyObjTBL_B, 2 },
+    { KeyObjTBL_C, 2 },
+    { KeyObjTBL_D, 2 },
+    { KeyObjTBL_P, 2 },
+    { KeyObjTBL_G, 2 },
+    { KeyObjTBL_H, 2 },
+    { KeyObjTBL_I, 2 },
+    { KeyObjTBL_K, 2 },
+    { KeyObjTBL_M, 2 },
+    { KeyObjTBL_P, 2 },
 };
-extern const unsigned char LakeObjTBL_C[];
-extern const unsigned char LakeObjTBL_D[];
-extern const unsigned char LakeObjTBL_K[];
-extern const unsigned char LakeObjTBL_M[];
-extern const unsigned char LakeObjTBL_P[];
 FOBJECT_TABLE LakeObjTABLE[11] = {
-    { (FOBJECT_INFO_TABLE*)KeyObjTBL_A, 2 },
-    { (FOBJECT_INFO_TABLE*)KeyObjTBL_B, 2 },
+    { KeyObjTBL_A, 2 },
+    { KeyObjTBL_B, 2 },
     { (FOBJECT_INFO_TABLE*)LakeObjTBL_C, 1 },
     { (FOBJECT_INFO_TABLE*)LakeObjTBL_D, 1 },
-    { (FOBJECT_INFO_TABLE*)KeyObjTBL_P, 2 },
-    { (FOBJECT_INFO_TABLE*)KeyObjTBL_G, 2 },
-    { (FOBJECT_INFO_TABLE*)KeyObjTBL_H, 2 },
-    { (FOBJECT_INFO_TABLE*)KeyObjTBL_I, 2 },
+    { KeyObjTBL_P, 2 },
+    { KeyObjTBL_G, 2 },
+    { KeyObjTBL_H, 2 },
+    { KeyObjTBL_I, 2 },
     { (FOBJECT_INFO_TABLE*)LakeObjTBL_K, 1 },
     { (FOBJECT_INFO_TABLE*)LakeObjTBL_M, 1 },
     { (FOBJECT_INFO_TABLE*)LakeObjTBL_P, 1 },
 };
-extern const unsigned char SubObjTBL_A[];
-extern const unsigned char SubObjTBL_B[];
-extern const unsigned char SubObjTBL_C[];
-extern const unsigned char SubObjTBL_D[];
-extern const unsigned char SubObjTBL_P[];
-extern const unsigned char SubObjTBL_G[];
-extern const unsigned char SubObjTBL_H[];
-extern const unsigned char SubObjTBL_I[];
-extern const unsigned char SubObjTBL_K[];
-extern const unsigned char SubObjTBL_M[];
 FOBJECT_TABLE SubObjTABLE[11] = {
-    { (FOBJECT_INFO_TABLE*)SubObjTBL_A, 7 },
-    { (FOBJECT_INFO_TABLE*)SubObjTBL_B, 7 },
-    { (FOBJECT_INFO_TABLE*)SubObjTBL_C, 7 },
-    { (FOBJECT_INFO_TABLE*)SubObjTBL_D, 7 },
-    { (FOBJECT_INFO_TABLE*)SubObjTBL_P, 7 },
-    { (FOBJECT_INFO_TABLE*)SubObjTBL_G, 7 },
-    { (FOBJECT_INFO_TABLE*)SubObjTBL_H, 7 },
-    { (FOBJECT_INFO_TABLE*)SubObjTBL_I, 4 },
-    { (FOBJECT_INFO_TABLE*)SubObjTBL_K, 9 },
-    { (FOBJECT_INFO_TABLE*)SubObjTBL_M, 7 },
-    { (FOBJECT_INFO_TABLE*)SubObjTBL_P, 7 },
+    { SubObjTBL_A, 7 },
+    { SubObjTBL_B, 7 },
+    { SubObjTBL_C, 7 },
+    { SubObjTBL_D, 7 },
+    { SubObjTBL_P, 7 },
+    { SubObjTBL_G, 7 },
+    { SubObjTBL_H, 7 },
+    { SubObjTBL_I, 4 },
+    { SubObjTBL_K, 9 },
+    { SubObjTBL_M, 7 },
+    { SubObjTBL_P, 7 },
 };
-extern const unsigned char BaseObjTBL_A[];
-extern const unsigned char BaseObjTBL_B[];
-extern const unsigned char BaseObjTBL_C[];
-extern const unsigned char BaseObjTBL_D[];
-extern const unsigned char BaseObjTBL_P[];
-extern const unsigned char BaseObjTBL_G[];
-extern const unsigned char BaseObjTBL_H[];
-extern const unsigned char BaseObjTBL_I[];
-extern const unsigned char BaseObjTBL_K[];
-extern const unsigned char BaseObjTBL_M[];
 FOBJECT_TABLE BaseObjTABLE[11] = {
-    { (FOBJECT_INFO_TABLE*)BaseObjTBL_A, 3 },
-    { (FOBJECT_INFO_TABLE*)BaseObjTBL_B, 3 },
-    { (FOBJECT_INFO_TABLE*)BaseObjTBL_C, 3 },
-    { (FOBJECT_INFO_TABLE*)BaseObjTBL_D, 3 },
-    { (FOBJECT_INFO_TABLE*)BaseObjTBL_P, 3 },
-    { (FOBJECT_INFO_TABLE*)BaseObjTBL_G, 3 },
-    { (FOBJECT_INFO_TABLE*)BaseObjTBL_H, 3 },
-    { (FOBJECT_INFO_TABLE*)BaseObjTBL_I, 6 },
-    { (FOBJECT_INFO_TABLE*)BaseObjTBL_K, 3 },
-    { (FOBJECT_INFO_TABLE*)BaseObjTBL_M, 3 },
-    { (FOBJECT_INFO_TABLE*)BaseObjTBL_P, 3 },
+    { BaseObjTBL_A, 3 },
+    { BaseObjTBL_B, 3 },
+    { BaseObjTBL_C, 3 },
+    { BaseObjTBL_D, 3 },
+    { BaseObjTBL_P, 3 },
+    { BaseObjTBL_G, 3 },
+    { BaseObjTBL_H, 3 },
+    { BaseObjTBL_I, 6 },
+    { BaseObjTBL_K, 3 },
+    { BaseObjTBL_M, 3 },
+    { BaseObjTBL_P, 3 },
 };
-extern const unsigned char TreeObjTBL_A[];
-extern const unsigned char TreeObjTBL_B[];
-extern const unsigned char TreeObjTBL_C[];
-extern const unsigned char TreeObjTBL_D[];
-extern const unsigned char TreeObjTBL_P[];
-extern const unsigned char TreeObjTBL_G[];
-extern const unsigned char TreeObjTBL_H[];
-extern const unsigned char TreeObjTBL_I[];
-extern const unsigned char TreeObjTBL_K[];
-extern const unsigned char TreeObjTBL_M[];
 FOBJECT_TABLE TreeObjTABLE[11] = {
-    { (FOBJECT_INFO_TABLE*)TreeObjTBL_A, 3 },
-    { (FOBJECT_INFO_TABLE*)TreeObjTBL_B, 5 },
-    { (FOBJECT_INFO_TABLE*)TreeObjTBL_C, 3 },
-    { (FOBJECT_INFO_TABLE*)TreeObjTBL_D, 3 },
-    { (FOBJECT_INFO_TABLE*)TreeObjTBL_P, 3 },
-    { (FOBJECT_INFO_TABLE*)TreeObjTBL_G, 3 },
-    { (FOBJECT_INFO_TABLE*)TreeObjTBL_H, 3 },
-    { (FOBJECT_INFO_TABLE*)TreeObjTBL_I, 3 },
-    { (FOBJECT_INFO_TABLE*)TreeObjTBL_K, 2 },
-    { (FOBJECT_INFO_TABLE*)TreeObjTBL_M, 3 },
-    { (FOBJECT_INFO_TABLE*)TreeObjTBL_P, 3 },
+    { TreeObjTBL_A, 3 },
+    { TreeObjTBL_B, 5 },
+    { TreeObjTBL_C, 3 },
+    { TreeObjTBL_D, 3 },
+    { TreeObjTBL_P, 3 },
+    { TreeObjTBL_G, 3 },
+    { TreeObjTBL_H, 3 },
+    { TreeObjTBL_I, 3 },
+    { TreeObjTBL_K, 2 },
+    { TreeObjTBL_M, 3 },
+    { TreeObjTBL_P, 3 },
 };
-extern const unsigned char lit2303_6F5BC8[];
-extern const unsigned char lit2304_6F5BD0[];
-extern const unsigned char lit2305_6F5BD8[];
-extern const unsigned char lit2306_6F5BE8[];
-extern const unsigned char lit2307_6F5BF0[];
 char* tobjCCS[5] = {
-    (char*)lit2303_6F5BC8,
-    (char*)lit2304_6F5BD0,
-    (char*)lit2305_6F5BD8,
-    (char*)lit2306_6F5BE8,
-    (char*)lit2307_6F5BF0,
+    "t1",
+    "t2",
+    "se3_5wh1",
+    "t4",
+    "t5",
 };
-extern const unsigned char lit2308_6F5BF8[];
-extern const unsigned char lit2309_6F5C08[];
-extern const unsigned char lit2310_6F5C18[];
-extern const unsigned char lit2311_6F5C28[];
-extern const unsigned char lit2312_6F5C38[];
 char* tobjAnm[5] = {
-    (char*)lit2308_6F5BF8,
-    (char*)lit2309_6F5C08,
-    (char*)lit2310_6F5C18,
-    (char*)lit2311_6F5C28,
-    (char*)lit2312_6F5C38,
+    "ANM_sft1s1a",
+    "ANM_sft2bas1a",
+    "ANM_se3_5wh1a",
+    "ANM_sft4s1a",
+    "ANM_sft5sle0",
 };
 // Minimap icon rects and anchors per field type; type 4 (L) stripped
 FIELDMAPICON FA_KEYOBJECT[2] = {
@@ -821,21 +985,15 @@ FIELDMAPICON* KeyIconTBL[11] = { FA_KEYOBJECT, FB_KEYOBJECT, FC_KEYOBJECT, FD_KE
 FIELDMAPICON* SubIconTBL[11] = { FA_SUBOBJECT, FB_SUBOBJECT, FC_SUBOBJECT, FD_SUBOBJECT, 0, FG_SUBOBJECT, FH_SUBOBJECT, FI_SUBOBJECT, FK_SUBOBJECT, FM_SUBOBJECT, FP_SUBOBJECT };
 FIELDMAPICON* BaseIconTBL[11] = { FA_BASEOBJECT, FB_BASEOBJECT, FC_BASEOBJECT, FD_BASEOBJECT, 0, FG_BASEOBJECT, FH_BASEOBJECT, FI_BASEOBJECT, FK_BASEOBJECT, FM_BASEOBJECT, FP_BASEOBJECT };
 FIELDMAPICON* TreeIconTBL[11] = { FA_TREEOBJECT, FB_TREEOBJECT, FC_TREEOBJECT, FD_TREEOBJECT, 0, FG_TREEOBJECT, FH_TREEOBJECT, FI_TREEOBJECT, FK_TREEOBJECT, FM_TREEOBJECT, FP_TREEOBJECT };
-extern const unsigned char lit2313_6F5C50[];
-extern const unsigned char lit2314_6F5C70[];
-extern const unsigned char lit2315_6F5C90[];
 char* field_i_etcObj[3] = {
-    (char*)lit2313_6F5C50,
-    (char*)lit2314_6F5C70,
-    (char*)lit2315_6F5C90,
+    "CMP_sfi1tow1_a00",
+    "CMP_sfi2tow1_a00",
+    "CMP_sfi2tow2_a00",
 };
-extern const unsigned char lit2316_6F5CB0[];
-extern const unsigned char lit2317_6F5CC0[];
-extern const unsigned char lit2318_6F5CE0[];
 char* field_c_etcObj[3] = {
-    (char*)lit2316_6F5CB0,
-    (char*)lit2317_6F5CC0,
-    (char*)lit2318_6F5CE0,
+    "CMP_sfc4roc1_00",
+    "CMP_sfc4roc2_a00",
+    "CMP_sfc4roc3_00",
 };
 
 // Field cell to minimap pixel, across both map halves
@@ -1181,7 +1339,6 @@ void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float 
     }
 }
 #include "math.h"
-extern char* mapmsg[2];
 unsigned char ccCheckFountain();
 void ccRotate(float& rot, float rad);
 
@@ -1468,1325 +1625,6 @@ void CalcObjectVertexColor(float* amb, ccStream* ccs, ccObj* obj, ccDistantLight
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit969_6F0B48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit970_6F0B58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit971_6F0B68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit972_6F0B78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit973_6F0B88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit974_6F0B98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit975_6F0BA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit976_6F0BB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit977_6F0BC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit978_6F0BD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit979_6F0BE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit980_6F0BF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit981_6F0C08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit982_6F0C18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit983_6F0C28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit984_6F0C38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit985_6F0C48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit986_6F0C58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit987_6F0C68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit988_6F0C78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit989_6F0C88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit990_6F0C98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit991_6F0CA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit992_6F0CB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit993_6F0CC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit994_6F0CD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit995_6F0CE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit996_6F0CF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit997_6F0D08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit998_6F0D18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit999_6F0D28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1000_6F0D38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1001_6F0D48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1002_6F0D58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1003_6F0D68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1004_6F0D78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1005_6F0D88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1006_6F0D98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1007_6F0DA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1008_6F0DB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1009_6F0DC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1010_6F0DD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1011_6F0DE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1012_6F0DF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1013_6F0E08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1014_6F0E18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1015_6F0E28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1016_6F0E38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1017_6F0E48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1018_6F0E58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1019_6F0E68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1020_6F0E78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1021_6F0E88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1022_6F0E98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1023_6F0EA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1024_6F0EB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1025_6F0EC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1026_6F0ED8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1027_6F0EE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1028_6F0EF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1029_6F0F08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1030_6F0F18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1031_6F0F28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1032_6F0F38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1033_6F0F48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1034_6F0F58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1035_6F0F68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1036_6F0F78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1037_6F0F88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1038_6F0F98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1039_6F0FA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1040_6F0FB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1041_6F0FC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1042_6F0FD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1043_6F0FE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1044_6F0FF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1045_6F1008);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1046_6F1018);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1047_6F1028);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1048_6F1038);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1049_6F1048);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1050_6F1058);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1051_6F1068);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1052_6F1078);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1053_6F1088);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1054_6F1098);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1055_6F10A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1056_6F10B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1059_6F10C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1060_6F10D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1061_6F10E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1062_6F10F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1063_6F1108);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1064_6F1118);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1065_6F1128);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1066_6F1138);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1067_6F1148);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1068_6F1158);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1069_6F1168);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1070_6F1178);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1071_6F1188);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1072_6F1198);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1073_6F11A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1074_6F11B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1075_6F11C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1076_6F11D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1077_6F11E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1078_6F11F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1079_6F1208);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1080_6F1218);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1081_6F1228);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1082_6F1238);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1083_6F1248);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1084_6F1258);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1085_6F1268);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1086_6F1278);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1087_6F1288);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1088_6F1298);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1089_6F12A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1090_6F12B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1091_6F12C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1092_6F12D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1093_6F12E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1094_6F12F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1095_6F1308);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1096_6F1318);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1097_6F1328);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1098_6F1338);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1099_6F1348);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1100_6F1358);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1101_6F1368);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1102_6F1378);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1103_6F1388);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1104_6F1398);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1105_6F13A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1106_6F13B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1107_6F13C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1108_6F13D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1109_6F13E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1110_6F13F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1111_6F1408);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1112_6F1418);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1113_6F1428);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1114_6F1438);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1115_6F1448);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1116_6F1458);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1117_6F1468);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1118_6F1478);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1119_6F1488);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1120_6F1498);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1121_6F14A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1122_6F14B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1123_6F14C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1124_6F14D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1125_6F14E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1126_6F14F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1127_6F1508);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1128_6F1518);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1129_6F1528);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1130_6F1538);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1131_6F1548);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1132_6F1558);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1133_6F1568);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1134_6F1578);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1135_6F1588);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1136_6F1598);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1137_6F15A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1138_6F15B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1139_6F15C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1140_6F15D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1141_6F15E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1142_6F15F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1143_6F1608);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1144_6F1618);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1145_6F1628);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1146_6F1638);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1147_6F1648);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1148_6F1658);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1149_6F1668);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1150_6F1678);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1151_6F1688);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1152_6F1698);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1155_6F16A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1156_6F16B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1157_6F16C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1158_6F16D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1159_6F16E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1160_6F16F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1161_6F1708);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1162_6F1718);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1163_6F1728);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1164_6F1738);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1165_6F1748);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1166_6F1758);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1167_6F1768);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1168_6F1778);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1169_6F1788);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1170_6F1798);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1171_6F17A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1172_6F17B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1173_6F17C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1174_6F17D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1175_6F17E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1176_6F17F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1177_6F1808);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1178_6F1818);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1179_6F1828);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1180_6F1838);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1181_6F1848);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1182_6F1858);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1183_6F1868);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1184_6F1878);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1185_6F1888);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1186_6F1898);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1187_6F18A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1188_6F18B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1189_6F18C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1190_6F18D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1191_6F18E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1192_6F18F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1193_6F1908);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1194_6F1918);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1195_6F1928);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1196_6F1938);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1197_6F1948);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1198_6F1958);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1199_6F1968);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1200_6F1978);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1201_6F1988);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1202_6F1998);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1203_6F19A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1204_6F19B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1205_6F19C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1206_6F19D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1207_6F19E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1208_6F19F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1209_6F1A08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1210_6F1A18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1211_6F1A28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1212_6F1A38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1213_6F1A48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1214_6F1A58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1215_6F1A68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1216_6F1A78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1217_6F1A88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1218_6F1A98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1219_6F1AA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1220_6F1AB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1221_6F1AC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1222_6F1AD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1223_6F1AE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1224_6F1AF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1225_6F1B08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1226_6F1B18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1227_6F1B28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1228_6F1B38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1229_6F1B48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1230_6F1B58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1231_6F1B68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1232_6F1B78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1233_6F1B88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1234_6F1B98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1235_6F1BA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1236_6F1BB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1237_6F1BC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1238_6F1BD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1239_6F1BE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1240_6F1BF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1241_6F1C08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1242_6F1C18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1243_6F1C28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1244_6F1C38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1245_6F1C48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1246_6F1C58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1247_6F1C68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1248_6F1C78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1251_6F1C88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1252_6F1C98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1253_6F1CA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1254_6F1CB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1255_6F1CC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1256_6F1CD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1257_6F1CE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1258_6F1CF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1259_6F1D08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1260_6F1D18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1261_6F1D28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1262_6F1D38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1263_6F1D48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1264_6F1D58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1265_6F1D68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1266_6F1D78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1267_6F1D88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1268_6F1D98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1269_6F1DA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1270_6F1DB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1271_6F1DC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1272_6F1DD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1273_6F1DE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1274_6F1DF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1275_6F1E08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1276_6F1E18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1277_6F1E28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1278_6F1E38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1279_6F1E48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1280_6F1E58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1281_6F1E68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1282_6F1E78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1283_6F1E88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1284_6F1E98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1285_6F1EA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1286_6F1EB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1287_6F1EC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1288_6F1ED8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1289_6F1EE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1290_6F1EF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1291_6F1F08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1292_6F1F18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1293_6F1F28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1294_6F1F38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1295_6F1F48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1296_6F1F58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1297_6F1F68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1298_6F1F78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1299_6F1F88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1300_6F1F98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1301_6F1FA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1302_6F1FB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1303_6F1FC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1304_6F1FD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1305_6F1FE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1306_6F1FF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1307_6F2008);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1308_6F2018);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1309_6F2028);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1310_6F2038);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1311_6F2048);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1312_6F2058);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1313_6F2068);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1314_6F2078);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1315_6F2088);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1316_6F2098);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1317_6F20A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1318_6F20B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1319_6F20C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1320_6F20D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1321_6F20E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1322_6F20F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1323_6F2108);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1324_6F2118);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1325_6F2128);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1326_6F2138);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1327_6F2148);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1328_6F2158);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1329_6F2168);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1330_6F2178);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1331_6F2188);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1332_6F2198);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1333_6F21A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1334_6F21B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1335_6F21C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1336_6F21D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1337_6F21E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1338_6F21F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1339_6F2208);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1340_6F2218);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1341_6F2228);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1342_6F2238);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1343_6F2248);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1344_6F2258);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1345_6F2268);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1346_6F2278);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1349_6F2288);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1350_6F2298);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1351_6F22A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1352_6F22B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1353_6F22C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1354_6F22D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1355_6F22E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1356_6F22F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1357_6F2308);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1358_6F2318);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1359_6F2328);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1360_6F2338);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1361_6F2348);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1362_6F2358);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1363_6F2368);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1364_6F2378);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1365_6F2388);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1366_6F2398);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1367_6F23A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1368_6F23B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1369_6F23C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1370_6F23D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1371_6F23E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1372_6F23F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1373_6F2408);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1374_6F2418);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1375_6F2428);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1376_6F2438);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1377_6F2448);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1378_6F2458);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1379_6F2468);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1380_6F2478);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1381_6F2488);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1382_6F2498);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1383_6F24A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1386_6F24B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1387_6F24C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1388_6F24D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1389_6F24E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1390_6F24F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1391_6F2508);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1392_6F2518);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1393_6F2528);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1394_6F2538);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1395_6F2548);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1396_6F2558);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1397_6F2568);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1398_6F2578);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1399_6F2588);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1400_6F2598);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1401_6F25A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1402_6F25B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1403_6F25C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1404_6F25D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1405_6F25E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1406_6F25F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1407_6F2608);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1408_6F2618);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1409_6F2628);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1410_6F2638);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1411_6F2648);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1412_6F2658);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1413_6F2668);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1414_6F2678);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1415_6F2688);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1416_6F2698);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1417_6F26A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1418_6F26B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1419_6F26C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1420_6F26D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1421_6F26E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1422_6F26F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1423_6F2708);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1424_6F2718);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1425_6F2728);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1426_6F2738);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1427_6F2748);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1428_6F2758);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1429_6F2768);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1430_6F2778);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1431_6F2788);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1432_6F2798);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1433_6F27A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1434_6F27B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1435_6F27C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1436_6F27D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1437_6F27E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1438_6F27F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1439_6F2808);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1440_6F2818);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1441_6F2828);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1442_6F2838);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1443_6F2848);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1444_6F2858);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1445_6F2868);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1446_6F2878);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1447_6F2888);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1448_6F2898);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1449_6F28A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1450_6F28B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1451_6F28C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1452_6F28D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1453_6F28E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1454_6F28F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1455_6F2908);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1456_6F2918);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1457_6F2928);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1458_6F2938);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1459_6F2948);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1460_6F2958);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1461_6F2968);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1462_6F2978);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1463_6F2988);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1464_6F2998);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1465_6F29A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1466_6F29B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1467_6F29C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1468_6F29D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1469_6F29E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1470_6F29F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1471_6F2A08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1472_6F2A18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1473_6F2A28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1474_6F2A38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1475_6F2A48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1476_6F2A58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1477_6F2A68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1478_6F2A78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1479_6F2A88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1480_6F2A98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1481_6F2AA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1482_6F2AB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1483_6F2AC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1484_6F2AD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1485_6F2AE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1486_6F2AF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1487_6F2B08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1488_6F2B18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1489_6F2B28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1490_6F2B38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1491_6F2B48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1492_6F2B58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1493_6F2B68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1494_6F2B78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1495_6F2B88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1496_6F2B98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1497_6F2BA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1498_6F2BB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1499_6F2BC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1500_6F2BD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1501_6F2BE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1502_6F2BF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1503_6F2C08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1504_6F2C18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1505_6F2C28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1506_6F2C38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1507_6F2C48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1508_6F2C58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1509_6F2C68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1510_6F2C78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1511_6F2C88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1512_6F2C98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1513_6F2CA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1514_6F2CB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1515_6F2CC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1518_6F2CD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1519_6F2CE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1520_6F2CF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1521_6F2D08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1522_6F2D18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1523_6F2D28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1524_6F2D38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1525_6F2D48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1526_6F2D58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1527_6F2D68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1528_6F2D78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1529_6F2D88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1530_6F2D98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1531_6F2DA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1532_6F2DB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1533_6F2DC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1534_6F2DD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1535_6F2DE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1536_6F2DF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1537_6F2E08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1538_6F2E18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1539_6F2E28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1540_6F2E38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1541_6F2E48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1542_6F2E58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1543_6F2E68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1544_6F2E78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1545_6F2E88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1546_6F2E98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1547_6F2EA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1548_6F2EB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1549_6F2EC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1550_6F2ED8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1551_6F2EE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1552_6F2EF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1553_6F2F08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1554_6F2F18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1555_6F2F28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1556_6F2F38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1557_6F2F48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1558_6F2F58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1559_6F2F68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1560_6F2F78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1561_6F2F88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1562_6F2F98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1563_6F2FA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1564_6F2FB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1565_6F2FC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1566_6F2FD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1567_6F2FE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1568_6F2FF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1569_6F3008);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1570_6F3018);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1571_6F3028);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1572_6F3038);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1573_6F3048);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1574_6F3058);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1575_6F3068);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1576_6F3078);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1577_6F3088);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1578_6F3098);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1579_6F30A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1580_6F30B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1581_6F30C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1582_6F30D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1583_6F30E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1584_6F30F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1585_6F3108);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1586_6F3118);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1587_6F3128);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1588_6F3138);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1589_6F3148);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1590_6F3158);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1591_6F3168);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1592_6F3178);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1593_6F3188);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1594_6F3198);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1595_6F31A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1596_6F31B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1597_6F31C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1598_6F31D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1599_6F31E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1600_6F31F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1601_6F3208);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1602_6F3218);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1603_6F3228);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1604_6F3238);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1605_6F3248);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1606_6F3258);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1607_6F3268);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1608_6F3278);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1609_6F3288);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1610_6F3298);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1611_6F32A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1612_6F32B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1613_6F32C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1614_6F32D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1615_6F32E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1616_6F32F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1617_6F3308);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1618_6F3318);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1619_6F3328);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1620_6F3338);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1621_6F3348);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1622_6F3358);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1623_6F3368);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1624_6F3378);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1625_6F3388);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1626_6F3398);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1627_6F33A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1628_6F33B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1629_6F33C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1630_6F33D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1631_6F33E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1632_6F33F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1633_6F3408);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1634_6F3418);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1635_6F3428);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1636_6F3438);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1637_6F3448);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1638_6F3458);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1639_6F3468);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1640_6F3478);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1641_6F3488);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1642_6F3498);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1643_6F34A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1644_6F34B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1645_6F34C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1646_6F34D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1647_6F34E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1648_6F34F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1649_6F3508);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1650_6F3518);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1651_6F3528);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1652_6F3538);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1653_6F3548);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1654_6F3558);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1655_6F3568);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1656_6F3578);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1657_6F3588);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1658_6F3598);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1659_6F35A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1660_6F35B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1661_6F35C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1662_6F35D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1663_6F35E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1664_6F35F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1665_6F3608);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1666_6F3618);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1667_6F3628);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1668_6F3638);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1669_6F3648);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1670_6F3658);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1671_6F3668);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1672_6F3678);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1673_6F3688);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1674_6F3698);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1675_6F36A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1676_6F36B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1677_6F36C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1678_6F36D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1679_6F36E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1680_6F36F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1681_6F3708);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1682_6F3718);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1683_6F3728);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1684_6F3738);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1685_6F3748);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1686_6F3758);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1687_6F3768);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1688_6F3778);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1689_6F3788);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1690_6F3798);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1691_6F37A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1692_6F37B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1693_6F37C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1694_6F37D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1695_6F37E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1696_6F37F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1697_6F3808);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1698_6F3818);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1699_6F3828);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1700_6F3838);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1701_6F3848);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1702_6F3858);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1703_6F3868);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1704_6F3878);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1705_6F3888);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1706_6F3898);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1707_6F38A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1708_6F38B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1709_6F38C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1710_6F38D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1711_6F38E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1712_6F38F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1713_6F3908);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1714_6F3918);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1715_6F3928);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1716_6F3938);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1717_6F3948);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1718_6F3958);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1719_6F3968);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1720_6F3978);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1721_6F3988);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1722_6F3998);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1723_6F39A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1724_6F39B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1725_6F39C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1726_6F39D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1727_6F39E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1728_6F39F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1729_6F3A08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1730_6F3A18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1731_6F3A28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1732_6F3A38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1733_6F3A48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1734_6F3A58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1735_6F3A68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1736_6F3A78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1737_6F3A88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1738_6F3A98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1739_6F3AA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1740_6F3AB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1741_6F3AC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1742_6F3AD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1743_6F3AE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1744_6F3AF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1745_6F3B08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1746_6F3B18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1747_6F3B28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1748_6F3B38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1749_6F3B48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1750_6F3B58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1751_6F3B68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1752_6F3B78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1753_6F3B88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1756_6F3B98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1757_6F3BA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1758_6F3BB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1759_6F3BC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1760_6F3BD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1761_6F3BE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1762_6F3BF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1763_6F3C08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1764_6F3C18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1765_6F3C28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1766_6F3C38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1767_6F3C48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1768_6F3C58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1769_6F3C68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1770_6F3C78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1771_6F3C88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1772_6F3C98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1773_6F3CA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1774_6F3CB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1775_6F3CC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1776_6F3CD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1777_6F3CE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1778_6F3CF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1779_6F3D08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1780_6F3D18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1781_6F3D28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1782_6F3D38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1783_6F3D48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1784_6F3D58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1785_6F3D68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1786_6F3D78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1787_6F3D88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1788_6F3D98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1789_6F3DA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1790_6F3DB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1791_6F3DC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1792_6F3DD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1793_6F3DE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1794_6F3DF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1795_6F3E08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1796_6F3E18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1797_6F3E28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1798_6F3E38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1799_6F3E48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1800_6F3E58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1801_6F3E68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1802_6F3E78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1803_6F3E88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1806_6F3E98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1807_6F3EA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1808_6F3EB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1809_6F3EC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1810_6F3ED8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1811_6F3EE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1812_6F3EF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1813_6F3F08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1814_6F3F18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1815_6F3F28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1816_6F3F38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1817_6F3F48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1818_6F3F58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1819_6F3F68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1820_6F3F78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1821_6F3F88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1822_6F3F98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1823_6F3FA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1824_6F3FB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1825_6F3FC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1826_6F3FD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1827_6F3FE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1828_6F3FF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1829_6F4008);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1830_6F4018);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1831_6F4028);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1832_6F4038);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1833_6F4048);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1834_6F4058);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1835_6F4068);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1836_6F4078);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1837_6F4088);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1838_6F4098);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1839_6F40A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1840_6F40B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1841_6F40C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1842_6F40D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1843_6F40E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1844_6F40F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1845_6F4108);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1846_6F4118);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1847_6F4128);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1848_6F4138);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1849_6F4148);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1850_6F4158);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1851_6F4168);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1852_6F4178);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1853_6F4188);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1854_6F4198);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1855_6F41A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1856_6F41B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1857_6F41C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1858_6F41D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1859_6F41E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1860_6F41F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1861_6F4208);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1862_6F4218);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1863_6F4228);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1864_6F4238);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1865_6F4248);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1866_6F4258);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1867_6F4268);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1868_6F4278);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1869_6F4288);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1870_6F4298);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1871_6F42A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1872_6F42B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1873_6F42C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1874_6F42D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1875_6F42E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1876_6F42F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1877_6F4308);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1878_6F4318);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1879_6F4328);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1880_6F4338);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1881_6F4348);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1882_6F4358);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1883_6F4368);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1884_6F4378);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1885_6F4388);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1886_6F4398);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1887_6F43A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1888_6F43B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1889_6F43C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1890_6F43D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1891_6F43E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1892_6F43F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1893_6F4408);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1894_6F4418);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1895_6F4428);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1896_6F4438);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1897_6F4448);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1898_6F4458);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1899_6F4468);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1900_6F4478);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1901_6F4488);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1902_6F4498);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1903_6F44A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1904_6F44B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1905_6F44C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1906_6F44D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1907_6F44E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1908_6F44F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1909_6F4508);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1910_6F4518);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1911_6F4528);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1912_6F4538);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1913_6F4548);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1914_6F4558);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1915_6F4568);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1916_6F4578);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1917_6F4588);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1918_6F4598);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1919_6F45A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1920_6F45B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1921_6F45C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1922_6F45D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1923_6F45E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1924_6F45F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1925_6F4608);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1926_6F4618);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1927_6F4628);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1928_6F4638);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1929_6F4648);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1930_6F4658);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1931_6F4668);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1932_6F4678);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1933_6F4688);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1934_6F4698);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1935_6F46A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1936_6F46B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1937_6F46C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1938_6F46D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1939_6F46E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1940_6F46F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1941_6F4708);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1942_6F4718);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1943_6F4728);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1944_6F4738);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1945_6F4748);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1946_6F4758);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1947_6F4768);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1948_6F4778);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1949_6F4788);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1950_6F4798);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1951_6F47A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1952_6F47B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1953_6F47C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1954_6F47D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1955_6F47E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1956_6F47F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1957_6F4808);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1958_6F4818);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1959_6F4828);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1960_6F4838);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1961_6F4848);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1962_6F4858);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1963_6F4868);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1964_6F4878);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1965_6F4888);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1966_6F4898);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1967_6F48A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1968_6F48B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1969_6F48C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1970_6F48D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1971_6F48E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1972_6F48F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1973_6F4908);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1974_6F4918);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1975_6F4928);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1976_6F4938);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1977_6F4948);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1978_6F4958);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1979_6F4968);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1980_6F4978);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1981_6F4988);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1982_6F4998);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1983_6F49A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1984_6F49B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1985_6F49C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1986_6F49D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1987_6F49E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1988_6F49F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1989_6F4A08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1990_6F4A18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1991_6F4A28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1992_6F4A38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1993_6F4A48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1994_6F4A58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1995_6F4A68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1996_6F4A78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1997_6F4A88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1998_6F4A98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit1999_6F4AA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2000_6F4AB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2001_6F4AC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2002_6F4AD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2003_6F4AE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2004_6F4AF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2005_6F4B08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2006_6F4B18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2007_6F4B28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2008_6F4B38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2009_6F4B48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2010_6F4B58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2011_6F4B68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2012_6F4B78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2013_6F4B88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2014_6F4B98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2015_6F4BA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2016_6F4BB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2017_6F4BC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2018_6F4BD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2019_6F4BE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2020_6F4BF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2021_6F4C08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2022_6F4C18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2023_6F4C28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2024_6F4C38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2025_6F4C48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2026_6F4C58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2027_6F4C68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2028_6F4C78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2029_6F4C88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2030_6F4C98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2031_6F4CA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2032_6F4CB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2033_6F4CC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2034_6F4CD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2035_6F4CE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2036_6F4CF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2037_6F4D08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2038_6F4D18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2039_6F4D28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2040_6F4D38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2041_6F4D48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2042_6F4D58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2043_6F4D68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2044_6F4D78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2045_6F4D88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2046_6F4D98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2047_6F4DA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2048_6F4DB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2049_6F4DC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2050_6F4DD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2051_6F4DE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2052_6F4DF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2053_6F4E08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2054_6F4E18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2055_6F4E28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2056_6F4E38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2057_6F4E48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2058_6F4E58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2059_6F4E68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2060_6F4E78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2061_6F4E88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2062_6F4E98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2063_6F4EA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2064_6F4EB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2065_6F4EC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2068_6F4ED8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2069_6F4EE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2070_6F4EF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2071_6F4F08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2072_6F4F18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2073_6F4F28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2074_6F4F38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2075_6F4F48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2076_6F4F58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2077_6F4F68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2078_6F4F78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2079_6F4F88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2080_6F4F98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2081_6F4FA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2082_6F4FB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2083_6F4FC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2084_6F4FD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2085_6F4FE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2086_6F4FF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2087_6F5008);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2088_6F5018);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2089_6F5028);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2090_6F5038);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2091_6F5048);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2092_6F5058);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2093_6F5068);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2094_6F5078);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2095_6F5088);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2096_6F5098);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2097_6F50A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2098_6F50B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2099_6F50C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2100_6F50D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2101_6F50E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2102_6F50F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2103_6F5108);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2104_6F5118);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2105_6F5128);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2106_6F5138);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2107_6F5148);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2108_6F5158);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2109_6F5168);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2110_6F5178);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2111_6F5188);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2112_6F5198);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2113_6F51A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2114_6F51B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2115_6F51C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2116_6F51D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2117_6F51E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2118_6F51F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2119_6F5208);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2120_6F5218);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2121_6F5228);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2122_6F5238);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2123_6F5248);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2124_6F5258);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2125_6F5268);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2126_6F5278);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2127_6F5288);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2128_6F5298);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2129_6F52A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2130_6F52B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2131_6F52C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2132_6F52D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2133_6F52E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2134_6F52F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2135_6F5308);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2136_6F5318);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2137_6F5328);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2138_6F5338);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2139_6F5348);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2140_6F5358);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2141_6F5368);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2142_6F5378);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2143_6F5388);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2144_6F5398);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2145_6F53A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2146_6F53B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2147_6F53C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2148_6F53D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2149_6F53E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2150_6F53F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2151_6F5408);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2152_6F5418);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2153_6F5428);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2154_6F5438);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2155_6F5448);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2156_6F5458);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2157_6F5468);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2158_6F5478);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2159_6F5488);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2160_6F5498);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2161_6F54A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2162_6F54B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2163_6F54C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2164_6F54D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2165_6F54E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2166_6F54F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2167_6F5508);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2168_6F5518);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2169_6F5528);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2170_6F5538);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2171_6F5548);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2172_6F5558);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2173_6F5568);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2174_6F5578);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2175_6F5588);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2176_6F5598);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2177_6F55A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2178_6F55B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2179_6F55C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2180_6F55D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2181_6F55E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2182_6F55F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2183_6F5608);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2184_6F5618);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2185_6F5628);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2186_6F5638);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2187_6F5648);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2188_6F5658);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2189_6F5668);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2190_6F5678);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2191_6F5688);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2192_6F5698);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2193_6F56A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2194_6F56B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2195_6F56C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2196_6F56D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2197_6F56E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2198_6F56F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2199_6F5708);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2200_6F5718);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2201_6F5728);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2202_6F5738);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2203_6F5748);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2204_6F5758);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2205_6F5768);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2206_6F5778);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2207_6F5788);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2208_6F5798);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2209_6F57A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2210_6F57B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2211_6F57C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2212_6F57D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2213_6F57E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2214_6F57F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2215_6F5808);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2216_6F5818);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2217_6F5828);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2218_6F5838);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2219_6F5848);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2220_6F5858);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2221_6F5868);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2222_6F5878);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2223_6F5888);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2224_6F5898);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2225_6F58A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2226_6F58B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2227_6F58C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2228_6F58D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2229_6F58E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2230_6F58F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2231_6F5908);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2232_6F5918);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2233_6F5928);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2234_6F5938);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2235_6F5948);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2236_6F5958);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2237_6F5968);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2241_6F5978);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2242_6F5988);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2253_6F5998);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2254_6F59A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2255_6F59A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2256_6F59B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2257_6F59B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2258_6F59C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2259_6F59C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2260_6F59D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2261_6F59D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2262_6F59E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2263_6F59E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2264_6F59F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2265_6F5A08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2266_6F5A18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2267_6F5A28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2268_6F5A38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2269_6F5A48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2270_6F5A58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2271_6F5A68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2272_6F5A78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2273_6F5A88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2274_6F5A90);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2275_6F5A98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2276_6F5AA0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2277_6F5AA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2278_6F5AB0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2279_6F5AB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2280_6F5AC0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2281_6F5AC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2282_6F5AD0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2283_6F5AD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2284_6F5AE0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2285_6F5AE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2286_6F5AF0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2287_6F5AF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2288_6F5B00);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2289_6F5B08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2290_6F5B10);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2291_6F5B18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2292_6F5B20);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2293_6F5B28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2294_6F5B38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2295_6F5B48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2296_6F5B58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2297_6F5B68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2298_6F5B78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2299_6F5B88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2300_6F5B98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2301_6F5BA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2302_6F5BB8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2303_6F5BC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2304_6F5BD0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2305_6F5BD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2306_6F5BE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2307_6F5BF0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2308_6F5BF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2309_6F5C08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2310_6F5C18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2311_6F5C28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2312_6F5C38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2313_6F5C50);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2314_6F5C70);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2315_6F5C90);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2316_6F5CB0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2317_6F5CC0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2318_6F5CE0);
 
 void WORLD::SetRainEffect()
 {
@@ -3229,7 +2067,6 @@ found:
 }
 #pragma opt_dead_assignments reset
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4126);
 #include "system/sysblt.h"
 
 void WORLD::Generate()
@@ -3982,64 +2819,6 @@ void WORLD::DrawEffect()
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4969);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4970);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4971);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4972);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4973);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4974);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4975);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4977);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4978);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4979);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4980);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4981);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4982);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4983);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4985);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4986);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4987);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4988);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4989);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4990);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4991_6F61A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4993_6F61C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4994);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4995);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4996);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4997);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4998);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4999);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5001);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5002);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5003);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5004);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5006_6F6320);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5007);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5008);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5009);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5011);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5012);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5013);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5014);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5016);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5017);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5018);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5019);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5021);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5022);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5023);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5024);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5025);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5026);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5027);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5029);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5030);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5031);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5032);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5033);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5034);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5035);
 #include "system/libcc3d_blt.h"
 
 int checkCameraType();

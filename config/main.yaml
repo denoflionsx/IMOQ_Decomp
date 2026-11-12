@@ -734,7 +734,8 @@ segments:
   - [0x2782b0, sdata, source/player]
   - {start: 0x2782c0, type: sdata, name: source/spc, linker_entry: false}
   - {start: auto, type: o, name: src/source/spc.cpp, section: .sdata, linker_section_order: .sdata}
-  - [0x2782d0, sdata, source/world]
+  - {start: 0x2782d0, type: sdata, name: source/world, linker_entry: false}
+  - {start: auto, type: o, name: src/source/world.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x278300, type: sdata, name: source/dungeon, linker_entry: false}
   - {start: auto, type: o, name: src/source/dungeon.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x2783b4, type: sdata, name: source/demo, linker_entry: false}

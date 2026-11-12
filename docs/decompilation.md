@@ -1582,9 +1582,6 @@ inside the images (21 constants and VU addresses remain).
 
 Remaining work:
 
-- Twelve pointers in main's assembly-owned small data for `world` (`BaseMesh_*`, `mapmsg`)
-  refer to literals of GCMN's `world` object. They bind once the unit owns that data, as
-  `dungeon` does through `INCLUDE_RODATA`.
 - The VU1 entry points (`D_0` to `D_3208`) are addresses in VU memory from Splat.
   Retail names them (`mc_SetMatrix`, `mc0_CheckBoundingBox`, ...); they move only
   with the microprogram, which is linked as data.
@@ -3770,9 +3767,17 @@ the empty `evWav3` and `evWav4` voice sets. `enesub`'s `unsigned long` tables ar
 `_stack_size`. DWARF places `townChatAct` in `menu.cpp`, so `skill`'s small data starts
 at `0x378260`. `player`'s `tsp` and `DamActuTbl` stay in assembly: retail rounds the
 6-byte, 8-aligned `DamActuTbl` section to 8, so `spc`'s 2-aligned `spcOpnCnt` starts at
-`0x3782C0`, while GNU ld places it 2 bytes early. `world`'s `BaseMesh_*` and `mapmsg`
-point at literals its `INCLUDE_RODATA` fallbacks still supply, so they wait for its
-rodata.
+`0x3782C0`, while GNU ld places it 2 bytes early.
+
+`dungeon` and `world` define their tables and string literals in C++: `dungeon`'s 383
+room-object, room, and gimmick tables and 812 literals, and `world`'s 105 field tables,
+1,378 literals, and the `BaseMesh_*` and `mapmsg` pointers in main's small data. Each
+table sits where its fallback did, with its strings written in place, and MWCC emits
+the pool in retail order from first use. `BaseMesh_X` precedes `SmallCoverMesh_X`, as
+the DWARF lists it: its literal opens that field type's mesh names. A literal keeps
+trailing NULs only where the next object's retail address needs them (MWCC aligns
+literals of 16 bytes or more to 16, shorter ones to 8). `effect2`'s 58 literal
+fallbacks were left from before its functions compiled and are gone.
 
 `source/sdmng.cpp` links all 78 native functions; `NextProccess` keeps its
 zero-selection branch pair with a labeled `FAKEMATCH` dead store. The
@@ -4120,7 +4125,7 @@ index, whereas a by-value float is preloaded into `$f20` for index 17.
 
 ### Effect controller integration
 
-`source/effect.cpp` links as a partial unit. Allocation callers inline
+`source/effect.cpp` links from C++. Allocation callers inline
 `ccEffectCtrl::NewEffect` directly: an auto-inlined `ccNewEffect` does not expand
 the nested member, and retail hoists the controller pointer as the inline's `this`.
 The flare-ring, transfer and level-up spawners instead clear their result before
@@ -4208,7 +4213,7 @@ are ours; the member order does not matter.
 
 ### Effect element integration
 
-`source/effect2.cpp` links as a partial unit under `#pragma inline_depth(4)`, which
+`source/effect2.cpp` links from C++ under `#pragma inline_depth(4)`, which
 lets element constructors expand the `ccDrawElement`, `ccEffectElement` and
 `ccAnimateObject` constructor chain. Arrays on the stack take ascending addresses
 in declaration order; the debug records list a block's locals in reverse and
