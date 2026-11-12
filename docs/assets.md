@@ -344,13 +344,12 @@ names, vertex colours, shape keys, and skinning; packing imports it.
 | skinned | a mesh skinned to an armature built from its clump |
 
 A skinned model's rigid parts follow one bone each and use `m<id>p<part>_<name>`.
-Meshes import at the rest pose; posed bones and object nodes are animation. A skin is at
-rest when its joints share one mesh-to-world matrix equal to the armature's transform; it
-then converts through the file's own bones, which Blender may reorient, and so do meshes
-under its joints. Otherwise the export's rest pose (`<file>.basis.json`) converts it, and
-only a mesh's own node transform moves its vertices. Rebuilt keys keep a mirrored track's
-scale signs where Blender moved them to another axis. Mirrored nodes are exported with
-X flipped. Morph targets whose base is in another file stay
+Meshes import at the rest pose (`<file>.basis.json`); posed bones and object nodes are
+animation, and only a mesh's own node transform moves its vertices. Blender drops a
+bone's rest scale and rebinds the skin around it, so each joint converts through its rest
+times the glTF's inverse bind, and a vertex blended over several joints through the
+inverse of its blended inverses. Rebuilt keys keep a mirrored track's scale signs where
+Blender moved them to another axis. Mirrored nodes are exported with X flipped. Morph targets whose base is in another file stay
 JSON only.
 
 Materials are opaque, alpha-tested at `aref / 128` (the GS TEST register compares
@@ -367,7 +366,10 @@ and alpha is kept from the original.
 Object controllers export as stored: the runtime interpolates positions and scales
 linearly and rotations along the shortest arc, as glTF does. Out-of-order retail keys
 the runtime never reaches are dropped. Importing compares each track at every played
-frame and key, allowing 0.1 mm, 0.06°, and 0.0001 of scale. A changed track takes the
+frame and key, allowing 0.2 mm, 0.06°, and 0.0002 of scale (Blender holds a channel
+that varies by less than 0.0001 as constant). Blender resamples at its own 24 frames per
+second and interpolates quaternions component-wise, so a track keyed off our frames is
+compared at its own keys, against either interpolation. A changed track takes the
 glTF's keys on whole frames, or one key per frame. Material, light, alpha, and frame
 records stay JSON only.
 
