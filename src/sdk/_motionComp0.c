@@ -324,7 +324,6 @@ static inline u_long128 mc_quarter(u_long128 value)
     return result;
 }
 
-#ifdef NON_MATCHING
 static int _motionComp0(MpegDecoder* dec, int mba, int inc, int mb_type, int motion_type, int PMV[2][2][2], int mv_field_sel[2][2], int* dmvector)
 {
     int col = mba % dec->mbWidth;
@@ -367,11 +366,7 @@ static int _motionComp0(MpegDecoder* dec, int mba, int inc, int mb_type, int mot
     }
     return 1;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _motionComp0);
-#endif
 
-#ifdef NON_MATCHING
 void _getAllRefs(MpegDecoder* dec, int x, int y, int mbflags, int motion_type, int PMV[2][2][2], int mv_field_sel[2][2], int* dmvector)
 {
     int DMV[4];
@@ -401,39 +396,41 @@ void _getAllRefs(MpegDecoder* dec, int x, int y, int mbflags, int motion_type, i
             }
         }
         else {
-            int sel;
+            // Field pictures have no use for the field-line flag, which selects the reference set instead:
+            // 0 for the previous frame's fields, 1 for the first field of this frame.
+            int bottom;
 
             fields[0][0] = dec->forwTop;
             fields[0][1] = dec->forwBot;
             fields[1][0] = dec->backTop;
             fields[1][1] = dec->backBot;
 
-            fld = dec->picture_structure == 2;
-            if (dec->picture_coding_type == 2 && dec->isSecondField != 0 && fld != mv_field_sel[0][0]) {
-                sel = 1;
+            bottom = dec->picture_structure == 2;
+            if (dec->picture_coding_type == 2 && dec->isSecondField != 0 && bottom != mv_field_sel[0][0]) {
+                fld = 1;
             }
             else {
-                sel = 0;
+                fld = 0;
             }
             if (motion_type == 1 || (mbflags & 8) == 0) {
-                _getRef0(dec, fields[sel][mv_field_sel[0][0]], 0, 0, 0, 16, x, y, PMV[0][0][0], PMV[0][0][1], 0, 0);
+                _getRef0(dec, fields[fld][mv_field_sel[0][0]], 0, 0, 0, 16, x, y, PMV[0][0][0], PMV[0][0][1], 0, 0);
             }
             else if (motion_type == 2) {
-                _getRef0(dec, fields[sel][mv_field_sel[0][0]], 0, 0, 0, 8, x, y, PMV[0][0][0], PMV[0][0][1], 0, 0);
-                sel = 0;
-                if (dec->picture_coding_type == motion_type && dec->isSecondField != 0 && fld != mv_field_sel[1][0]) {
-                    sel = 1;
+                _getRef0(dec, fields[fld][mv_field_sel[0][0]], 0, 0, 0, 8, x, y, PMV[0][0][0], PMV[0][0][1], 0, 0);
+                fld = 0;
+                if (dec->picture_coding_type == motion_type && dec->isSecondField != 0 && bottom != mv_field_sel[1][0]) {
+                    fld = 1;
                 }
-                _getRef0(dec, fields[sel][mv_field_sel[1][0]], 0, 0, 8, 8, x, y, PMV[1][0][0], PMV[1][0][1], 0, 0);
+                _getRef0(dec, fields[fld][mv_field_sel[1][0]], 0, 0, 8, 8, x, y, PMV[1][0][0], PMV[1][0][1], 0, 0);
             }
             else if (motion_type == 3) {
-                sel = 0;
+                fld = 0;
                 if (dec->isSecondField != 0) {
-                    sel = 1;
+                    fld = 1;
                 }
                 _dualPrimeVector(dec, DMV, dmvector, PMV[0][0][0], PMV[0][0][1]);
-                _getRef0(dec, fields[0][fld], 0, 0, 0, 16, x, y, PMV[0][0][0], PMV[0][0][1], 0, 0);
-                _getRef0(dec, fields[sel][fld ? 0 : 1], 0, 0, 0, 16, x, y, DMV[0], DMV[1], 0, 1);
+                _getRef0(dec, fields[0][bottom], 0, 0, 0, 16, x, y, PMV[0][0][0], PMV[0][0][1], 0, 0);
+                _getRef0(dec, fields[fld][bottom ? 0 : 1], 0, 0, 0, 16, x, y, DMV[0], DMV[1], 0, 1);
             }
             else {
                 _Error1(dec, "(b) invalid motion_type(%d)-1", motion_type);
@@ -443,15 +440,14 @@ void _getAllRefs(MpegDecoder* dec, int x, int y, int mbflags, int motion_type, i
     }
     if (mbflags & 4) {
         if (dec->picture_structure == 3) {
-
-            int bfld = 1;
+            fld = 1;
 
             if (motion_type == 2) {
                 _getRef0(dec, dec->backFrame, 0, 0, 0, 16, x, y, PMV[0][1][0], PMV[0][1][1], 0, avg);
             }
             else {
-                _getRef0(dec, dec->backFrame, mv_field_sel[0][1], 0, 0, 8, x, y, PMV[0][1][0], PMV[0][1][1] >> 1, bfld, avg);
-                _getRef0(dec, dec->backFrame, mv_field_sel[1][1], 1, 0, 8, x, y, PMV[1][1][0], PMV[1][1][1] >> 1, bfld, avg);
+                _getRef0(dec, dec->backFrame, mv_field_sel[0][1], 0, 0, 8, x, y, PMV[0][1][0], PMV[0][1][1] >> 1, fld, avg);
+                _getRef0(dec, dec->backFrame, mv_field_sel[1][1], 1, 0, 8, x, y, PMV[1][1][0], PMV[1][1][1] >> 1, fld, avg);
             }
         }
         else if (motion_type == 1) {
@@ -466,9 +462,6 @@ void _getAllRefs(MpegDecoder* dec, int x, int y, int mbflags, int motion_type, i
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _getAllRefs);
-#endif
 
 void _getRef0(MpegDecoder* dec, RefImage* img, int lineOff, int predIdx, int yoff, int h, int x, int y, int mvx, int mvy, int fld, int avg)
 {
