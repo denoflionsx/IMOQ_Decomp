@@ -153,8 +153,10 @@ next free sector.
 
 `TEXT/<unit>.json` holds a unit's message tables with one line per message, decoded
 from Shift-JIS (code page 932). Control codes stay as text: `#0` is the player's name,
-and `#R`, `#W`, and the like set the colour. Strings that do not survive the round
-trip would be kept as `{"hex": ...}`; none in `strmsg` need it. Packing writes
+and `#R`, `#W`, and the like set the colour. A byte or pair that Shift-JIS cannot
+decode is written in guillemets as its hex value: the font's dot glyph in
+".HACKERS" is `«81AD»`. Neither guillemet is in Shift-JIS, so they cannot clash
+with real text. Older trees' `{"hex": ...}` strings still pack. Packing writes
 `<unit>_text.inc` for `src/source/<unit>.cpp`.
 
 Both units hold `ccEvMsgData` messages: a mode, a speaker, and three lines, because

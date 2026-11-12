@@ -1,7 +1,7 @@
 """Game text: the executable's and overlays' message tables as editable JSON.
 
 Each text unit unpacks to TEXT/<unit>.json under disc/, one line per message, with strings decoded from Shift-JIS
-(code page 932) to UTF-8. A string that does not survive that round trip is kept as {"hex": "..."}. The
+(code page 932) to UTF-8. A byte or pair that does not survive that round trip is written «81AD». The
 game's control codes stay as text: #0 is the player's name, and #R, #W, and the like change the colour. Tables
 and units ending in p are Japanese. Packing writes <unit>_text.inc, the include src/source/<unit>.cpp builds its
 tables from.
@@ -44,6 +44,7 @@ MWCC aligns to 16 bytes from 16 bytes up and to 8 below. Unpacking recovers them
 messages get extra empty lines after the three, and mail bodies a "pad" count.
 """
 import json
+import re
 import struct
 from pathlib import Path
 
@@ -288,6 +289,11 @@ UNITS = {
 }
 
 
+# A byte or pair Shift-JIS cannot decode, such as the game font's own glyph 81 AD, is written «81AD». Neither
+# guillemet is in code page 932, so no editable string can contain one otherwise.
+GLYPH = re.compile(r'«([0-9A-F]{2}(?:[0-9A-F]{2})?)»')
+
+
 def decode(raw):
     try:
         text = raw.decode(ENCODING)
@@ -295,16 +301,34 @@ def decode(raw):
             return text
     except UnicodeDecodeError:
         pass
-    return {'hex': raw.hex()}
+    out, i = [], 0
+    while i < len(raw):
+        width = 2 if (0x81 <= raw[i] <= 0x9F or 0xE0 <= raw[i] <= 0xFC) and i + 1 < len(raw) else 1
+        piece = raw[i:i + width]
+        try:
+            char = piece.decode(ENCODING)
+            if char.encode(ENCODING) != piece:
+                raise UnicodeDecodeError(ENCODING, piece, 0, width, 'no round trip')
+            out.append(char)
+        except UnicodeDecodeError:
+            out.append(f'«{piece.hex().upper()}»')
+        i += width
+    return ''.join(out)
 
 
 def encode(value, where):
-    if isinstance(value, dict):
+    if isinstance(value, dict):  # older trees
         return bytes.fromhex(value['hex'])
-    try:
-        return value.encode(ENCODING)
-    except UnicodeEncodeError as error:
-        raise ValueError(f'{where}: {value!r} has a character Shift-JIS cannot hold') from error
+    out = b''
+    for index, part in enumerate(GLYPH.split(value)):
+        if index % 2:
+            out += bytes.fromhex(part)
+            continue
+        try:
+            out += part.encode(ENCODING)
+        except UnicodeEncodeError as error:
+            raise ValueError(f'{where}: {value!r} has a character Shift-JIS cannot hold') from error
+    return out
 
 
 def c_literal(raw):
