@@ -4016,6 +4016,9 @@ argument order, while the falling elements keep their recorded `creator`, `tPos`
 `tType` and `ID` locals. `ccFallElement::Main` assigns `allEnd` at the top of
 its first case: the compiler hoists the constant next to the case compare and
 keeps the case's branch into the loop test.
+The constructor's drop case gives its recorded but unread `drad` case 2's angle step
+as an initializer (`FAKEMATCH`): the back end deletes the division but keeps the
+reload of `this` ahead of `rad = 0.0f`, as retail schedules it.
 
 The dark, tree and soil managers' entry drafts share a slot-search mismatch in
 `ccEffectElementManager::Entry`: retail keeps the manager, loop index and selected

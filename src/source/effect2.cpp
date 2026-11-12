@@ -485,7 +485,6 @@ int ccAnimateObject::AnimatePos()
     AnimateSpeed();
     return 0;
 }
-#ifdef NON_MATCHING
 // Level 2 spirals the elements down around the target; levels 3 and 4 drop them from random points onto the ground.
 ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
 {
@@ -588,7 +587,8 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
         float epP[4];
         float offset[4];
         float mat[4][4];
-        float drad;
+        // FAKEMATCH: drad is recorded but never read; its dead initializer keeps retail's reload of this.
+        float drad = 6.2831855f / m_elmNum;
         float rad = 0.0f;
         float tan;
         float targetDirc;
@@ -641,12 +641,6 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
     }
     }
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1326_5ED510);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1343_5ED520);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1351_5ED530);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__13ccFallElementFP7ccSkillii);
-#endif
 ccMoveElement::~ccMoveElement()
 {
 }
