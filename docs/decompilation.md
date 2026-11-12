@@ -2192,32 +2192,34 @@ requested vector, before reading sticky clip flags. Batched projection
 and clipping preserve the native first-iteration behavior for their
 positive-count interfaces.
 
-EE GCC 2.9 and the 2.96 assembler reproduce 26 functions exactly in raw
-comparisons. The remaining differences include GPR allocation for
-quadword copies/transposes, handwritten trapping-ADDI loops, scalar
-projection/shadow scheduling, clip-bound construction, and the rotation
-helper's private calling convention. `_sceVu0ecossin` retains its VU
-polynomial interface but passes the sign through a normal C argument;
-retail uses `a3` and preserves its return address in `a2`. The native
-internal branch labels in the axis rotations are not separate C functions.
+The unit compiles and assembles with the `2.9-dtls13010` toolchain, and all 42
+functions are exact. That assembler encodes `vsqrt` without bit 21 and still
+fills the reset routine's return delay slot; the 2.96 assembler sets the bit and
+the 991111a assembler leaves the slot empty. Its compiler pads each FPU divide
+with the two `nop`s retail has in the projection and shadow matrices, which the
+991111a compiler omits.
 
 The sine coefficient vector and the two-quadword VIF0 reset packet retain
 private scope and 16-byte alignment. Their 48 bytes match retail. The
 reset uses volatile VIF0 registers, the COP2 reset primitive, and aligned
 FIFO writes. The C object owns both tables in its `.data`.
 
-The unit links as a partial C unit: 31 exact functions come from C and the
-other 11 keep fallbacks. The vector and matrix copies, the translation and
-the transpose hold their quadwords in the fixed registers retail uses (`$6`
-through `$15`), as SDK inline-assembly blocks do. The clip tests assign their
-packed bound after the first `vsub`, which places GCC's constant sequence
-where retail has it. `sceVu0Normalize` differs only in `vsqrt`'s encoding: the
-2.96 assembler sets bit 21 and the 2.9 assemblers do not, while the unit's
-other functions need 2.96. The handwritten `sceVu0RotMatrixX`, `Y` and `Z`
-each have an alternate entry point (`alabel`) that their own first block
-jumps to; the fallback transplant leaves that symbol in the wrong section, so
-these three link as standalone assembly objects between two function groups
-of the C object. MWLD 2.4 cannot open an object whose staged name is longer
+The unit links as a complete C unit. The vector and matrix copies, the
+translation and the transpose hold their quadwords in the fixed registers
+retail uses (`$6` through `$15`), as SDK inline-assembly blocks do. The clip
+tests assign their packed bound after the first `vsub`, which places GCC's
+constant sequence where retail has it. The matrix product, the rigid inverse,
+the batched projection, `ClipAll`, the sine helper and the three axis rotations
+are single assembly statements: their loops count down with trapping `addi`,
+branch with `bne $0, reg`, and leave the delay slots to the assembler, as
+retail's code shows. Each rotation saves its return address in `$6`, calls
+`_sceVu0ecossin` from inside the statement with the sign flag in `$7`, and
+jumps over its negative-angle arm to a local label, so the helper takes no C
+arguments and the alternate entry points are ordinary labels.
+`sceVu0ViewScreenMatrix` computes the Z offset before the Z scale and stores
+the unit rows in index order; `sceVu0DropShadowMatrix` fills the matrix one
+formula row at a time.
+MWLD 2.4 cannot open an object whose staged name is longer
 than 63 characters, so `configure.py` shortens longer names with a hash prefix.
 
 `sdk/_set_sreg.c` is an unlinked draft of all sixteen SIF command functions
