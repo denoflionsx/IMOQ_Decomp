@@ -244,11 +244,6 @@ static void (*_ri0[8])(MCRefDesc*) = { _ri0_000, _ri0_001, _ri0_010, _ri0_011, _
 int _isDirty[10] = { 1, 1, 0, 0, 0, 1, 1, 1, 1, 1 };
 unsigned int _showCount[16] = { 2, 0, 2, 0, 2, 3, 2, 3, 0, 0, 0, 0, 2, 4, 0, 6 };
 
-#ifdef NON_MATCHING
-// Retail embeds this mask in _copyRefImage's handwritten text.
-static const unsigned short _maxval[8] __attribute__((aligned(16))) = { 255, 255, 255, 255, 255, 255, 255, 255 };
-#endif
-
 static inline u_long128 mc_addh(u_long128 a, u_long128 b)
 {
     u_long128 result;
@@ -1587,47 +1582,67 @@ void _ri0_111(MCRefDesc* desc)
     );
 }
 
-#ifdef NON_MATCHING
+// Adds the residual to the prediction, clamps each halfword to 0..255 and packs the bytes; hand-written MMI assembly.
 void _copyAddRefImage(void* dst, void* ref, void* diff)
 {
-    u_long128* out = dst;
-    const u_long128* prediction = ref;
-    const u_long128* residual = diff;
-    u_long128 maxval = *(const u_long128*)_maxval;
-    u_long128 low, high;
-    int n = 24;
-
-    do {
-        low = mc_clip(mc_addh(prediction[0], residual[0]), maxval);
-        high = mc_clip(mc_addh(prediction[1], residual[1]), maxval);
-        *out++ = mc_packb(high, low);
-        prediction += 2;
-        residual += 2;
-    } while (--n);
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "li $12,24\n\t"
+        "la $10,_maxval\n\t"
+        "lq $11,0($10)\n"
+        "0:\n"
+        "lq $8,0(%1)\n\t"
+        "addi $12,$12,-1\n\t"
+        "lq $13,0(%2)\n\t"
+        "addiu %0,%0,16\n\t"
+        "lq $9,16(%1)\n\t"
+        "paddh $8,$8,$13\n\t"
+        "lq $2,16(%2)\n\t"
+        "pminh $8,$8,$11\n\t"
+        "paddh $9,$9,$2\n\t"
+        "pmaxh $8,$8,$0\n\t"
+        "pminh $9,$9,$11\n\t"
+        "addiu %1,%1,32\n\t"
+        "pmaxh $9,$9,$0\n\t"
+        "addiu %2,%2,32\n\t"
+        "ppacb $10,$9,$8\n\t"
+        "bnez $12,0b\n\t"
+        "sq $10,-16(%0)\n\t"
+        ".set reorder"
+        : : "r"(dst), "r"(ref), "r"(diff) : "$2", "$8", "$9", "$10", "$11", "$12", "$13", "memory"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _copyAddRefImage);
-#endif
 
-#ifdef NON_MATCHING
+// Clamps each halfword to 0..255 and packs the bytes. The clamp mask lives in this routine's text, between its loop and the
+// compiler's return; the two nops stand where the original aligned it to 16 bytes.
 void _copyRefImage(void* dst, void* src)
 {
-    u_long128* out = dst;
-    const u_long128* samples = src;
-    u_long128 maxval = *(const u_long128*)_maxval;
-    u_long128 low, high;
-    int n = 24;
-
-    do {
-        low = mc_clip(samples[0], maxval);
-        high = mc_clip(samples[1], maxval);
-        *out++ = mc_packb(high, low);
-        samples += 2;
-    } while (--n);
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "li $12,24\n\t"
+        "la $10,_maxval\n\t"
+        "lq $11,0($10)\n"
+        "0:\n"
+        "lq $8,0(%1)\n\t"
+        "addi $12,$12,-1\n\t"
+        "pminh $8,$8,$11\n\t"
+        "lq $9,16(%1)\n\t"
+        "pmaxh $8,$8,$0\n\t"
+        "pminh $9,$9,$11\n\t"
+        "addiu %1,%1,32\n\t"
+        "pmaxh $9,$9,$0\n\t"
+        "addiu %0,%0,16\n\t"
+        "ppacb $10,$9,$8\n\t"
+        "bnez $12,0b\n\t"
+        "sq $10,-16(%0)\n\t"
+        "nop\n\t"
+        "nop\n"
+        "_maxval:\n"
+        ".short 255,255,255,255,255,255,255,255\n\t"
+        ".set reorder"
+        : : "r"(dst), "r"(src) : "$8", "$9", "$10", "$11", "$12", "memory"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _copyRefImage);
-#endif
 
 void _ipuSetMPEG1(int on)
 {

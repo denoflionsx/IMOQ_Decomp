@@ -3091,7 +3091,13 @@ macroblock boundary skips, and the different signed-positive rounding biases.
 The `_rix_111` kernel changes its interpolation bias from two to one after
 the first output row, reusing the register for the averaging bias. The draft
 retains that behavior across the macroblock boundary. The two pixel-pack
-routines retain wrapping halfword addition and signed clamping to `0..255`.
+routines retain wrapping halfword addition and signed clamping to `0..255`;
+they are hand-written assembly statements too. Retail keeps the eight-halfword
+clamp mask in `_copyRefImage`'s text, after two alignment `nop`s and ahead of
+the compiler's return, and `_copyAddRefImage` addresses it there, so the mask
+is a label inside that statement rather than a C object. The `nop`s are
+written out: an `.align` would raise the alignment of the function's section
+in the partial link.
 
 EE timestamps use `long`, matching the public MPEG declarations. Substituting
 `long long` changes alias analysis despite the identical 64-bit size: the
