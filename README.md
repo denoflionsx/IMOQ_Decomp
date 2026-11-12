@@ -17,4 +17,4 @@ The build uses Splat, Ninja, MWCC, EE GCC, mwccgap, and MWLD, with objdiff and a
 | TOPPAGE | 16,300 | 16,300 | 100% |
 | **Total** | **2,839,216** | **2,952,692** | **96.1569%** |
 
-Code progress includes libraries and excludes assembly fallbacks; it does not measure data reconstruction.
+Code progress includes libraries and excludes assembly fallbacks; it does not measure data reconstruction. Initializer code is verified separately and excluded from these totals.

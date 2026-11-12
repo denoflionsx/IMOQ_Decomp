@@ -860,8 +860,9 @@ segments:
   - {start: 0x278880, type: sbss, vram: 0x378c24, name: source/pgrider, linker_entry: false}
   - {start: 0x278880, type: o, vram: 0x378c30, name: src/source/ccnavi.cpp, section: .sbss, linker_section_order: .sbss}
   - {start: 0x278880, type: sbss, vram: 0x378c30, name: source/ccnavi, linker_entry: false}
-  - {start: 0x278880, type: sbss, vram: 0x378c48, name: source/gamectrl}
-  - {start: 0x278880, type: sbss, vram: 0x378c64, name: source/menu}
+  - {start: 0x278880, type: o, vram: 0x378c48, name: src/source/gamectrl.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378c48, name: source/gamectrl, linker_entry: false}
+  - {start: 0x278880, type: sbss, vram: 0x378c88, name: source/menu}
   - {start: 0x278880, type: sbss, vram: 0x378c8c, name: source/skill}
   - {start: 0x278880, type: sbss, vram: 0x378ca0, name: source/personal}
   - {start: 0x278880, type: sbss, vram: 0x378cc0, name: source/player}
