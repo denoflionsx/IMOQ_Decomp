@@ -1905,7 +1905,6 @@ static void _decode_motion_vector(int* pred, int r_size, int motion_code, int mo
     *pred = full_pel ? vec * 2 : vec;
 }
 
-#ifdef NON_MATCHING
 void _motionVectors(
     MpegDecoder* dec,
     int PMV[2][2][2],
@@ -1935,9 +1934,6 @@ void _motionVectors(
         _motionVector(dec, PMV[1][s], dmvector, h_r_size, v_r_size, dmv, mvscale, 0);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _motionVectors);
-#endif
 
 #ifdef NON_MATCHING
 void _motionVector(MpegDecoder* dec, int* PMV, int* dmvector, int h_r_size, int v_r_size, int dmv, int mvscale, int full_pel)
@@ -2235,7 +2231,6 @@ void _extensionAndUserData(MpegDecoder* dec)
     }
 }
 
-#ifdef NON_MATCHING
 void _pictureCodingExtension(MpegDecoder* dec)
 {
     int intra_dc_precision, q_scale_type, intra_vlc_format, alternate_scan;
@@ -2272,9 +2267,6 @@ void _pictureCodingExtension(MpegDecoder* dec)
         _nextBit(dec, 8);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _pictureCodingExtension);
-#endif
 
 void _extrainfo(MpegDecoder* dec)
 {
@@ -2339,7 +2331,6 @@ void _quantMatrixExtension(MpegDecoder* dec)
     }
 }
 
-#ifdef NON_MATCHING
 void _pictureDisplayExtension(MpegDecoder* dec)
 {
     int n;
@@ -2368,11 +2359,7 @@ void _pictureDisplayExtension(MpegDecoder* dec)
         _nextBit(dec, 1);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _pictureDisplayExtension);
-#endif
 
-#ifdef NON_MATCHING
 void _copyrightExtension(MpegDecoder* dec)
 {
     _nextBit(dec, 1);
@@ -2387,9 +2374,6 @@ void _copyrightExtension(MpegDecoder* dec)
     _nextBit(dec, 1);
     _nextBit(dec, 22);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _copyrightExtension);
-#endif
 
 int _decPicture(MpegDecoder* dec)
 {
@@ -2647,7 +2631,6 @@ static void _markOutput(MpegDecoder* dec)
     dec->isOutputPicture = 1;
 }
 
-#ifdef NON_MATCHING
 static void _getPtsDtsFlags(MpegDecoder* dec, RefImage* img, long* pts, long* dts, unsigned long* flags)
 {
     MpegDecoder* s = dec;
@@ -2686,9 +2669,6 @@ static void _getPtsDtsFlags(MpegDecoder* dec, RefImage* img, long* pts, long* dt
     *flags = ((long long)img->progressive_sequence << 8) | ((long long)img->progressive_frame << 7) | ((long long)img->top_field_first << 6)
         | ((long long)img->repeat_first_field << 5) | ((long long)img->picture_structure << 3) | img->picture_coding_type;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _getPtsDtsFlags);
-#endif
 
 void _dispRefImage(MpegDecoder* dec, RefImage* img, int frame)
 {
