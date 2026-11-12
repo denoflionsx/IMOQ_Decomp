@@ -427,13 +427,15 @@ disabling strength reduction and GCSE removes some differences without
 recovering the retail object. Neither optimization setting is selected for this
 draft.
 
-`sdk/__ieee754_sqrtf.c` is an unlinked draft. It reconstructs the
-trial-subtraction root, exponent-zero passthrough, negative input operation,
-and final guard-bit rounding. EE GCC 2.96 emits the final constant addition as
-an `la` macro; the `ee-gcc2.9-991111` assembler targeting the R5900 expands it
-with retail's `addu` and keeps the initial FPU transfer delay, while R4000
-targets expand it with `daddu`. Normalization still schedules the mantissa
-mask and exponent halving differently from retail.
+`sdk/__ieee754_sqrtf.c` matches the complete trial-subtraction root,
+exponent-zero passthrough, negative input operation, and guard-bit rounding.
+It retains fdlibm's subnormal-normalization branch under the shared EE
+`FLT_UWORD_*` classification macros, as `__ieee754_fmodf` does. Although the
+EE configuration removes that branch, its presence recovers the native
+mantissa-mask and exponent-halving scheduling. EE GCC 2.96 emits the final
+constant addition as an `la` macro; the `ee-gcc2.9-991111` assembler targeting
+the R5900 expands it with retail's `addu` and keeps the initial FPU transfer
+delay. R4000 targets expand it with `daddu`.
 
 `sdk/floorf.c` matches all 240 bytes with EE GCC 2.96 and the assembler from
 `ee-gcc2.9-991111`. This vendor build preserves the FPU transfer delays while
