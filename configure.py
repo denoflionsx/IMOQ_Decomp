@@ -279,6 +279,7 @@ GCC_AS_VERSIONS = {
     'sdk/__ieee754_rem_pio2f': '2.9-991111',
     'sdk/__ieee754_asinf': '2.9-991111',
     'sdk/floorf': '2.9-991111',
+    'sdk/__ieee754_sqrtf': '2.9-991111',
     'sdk/DIntr': '2.96',
     'sdk/__sprint': '2.9',
     'sdk/_motionComp0': '2.96',
@@ -320,7 +321,6 @@ GCC_AS_CPUS = {
     'sdk/__kernel_tanf': '4000',
     'sdk/__ieee754_atan2f': '4000',
     'sdk/modff': '4000',
-    'sdk/__ieee754_sqrtf': '4000',
     'sdk/__kernel_sinf': '4000',
     'sdk/__kernel_cosf': '4000',
 }
