@@ -1572,14 +1572,14 @@ inline ccBossEffWave::ccBossEffWave(float* pos, void (*func)(ccAnm*, float*))
     m_bEnabled = 1;
 }
 
-extern unsigned long alphaBlendTbl[];
+extern ulong alphaBlendTbl[];
 
 static inline void SetObjBlendType(ccObj* obj, int type)
 {
     ccModel* model = obj->model;
 
     if (model) {
-        *reinterpret_cast<unsigned long*>(&model->alpha) = alphaBlendTbl[type];
+        *reinterpret_cast<ulong*>(&model->alpha) = alphaBlendTbl[type];
         if (type == 0) {
             model->SetRenderState(S_ZWRITEENABLE, 1);
             model->flag &= ~0x20;

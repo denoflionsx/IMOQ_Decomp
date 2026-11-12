@@ -1,12 +1,14 @@
 #ifndef LIBDMA_H
 #define LIBDMA_H
 
+#include "types.h"
+
 typedef struct _sceDmaTag {
     /* 0x00 */ unsigned short qwc;
     /* 0x02 */ unsigned char mark;
     /* 0x03 */ unsigned char id;
     /* 0x04 */ struct _sceDmaTag* next;
-    /* 0x08 */ unsigned int p[2];
+    /* 0x08 */ upointer p[2];
 } __attribute__((aligned(16))) sceDmaTag; /* size 0x10 */
 
 // Declared in eeregs.h in the SDK

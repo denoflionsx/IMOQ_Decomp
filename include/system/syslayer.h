@@ -73,13 +73,13 @@ extern ccLayer sysLayer;
 #ifndef LIBCC3D_TEX_H
 class sceGsClamp {
 public:
-    /* 0x00 bit 0 */ unsigned long WMS : 2;
-    /* 0x00 bit 2 */ unsigned long WMT : 2;
-    /* 0x00 bit 4 */ unsigned long MINU : 10;
-    /* 0x00 bit 14 */ unsigned long MAXU : 10;
-    /* 0x00 bit 24 */ unsigned long MINV : 10;
-    /* 0x00 bit 34 */ unsigned long MAXV : 10;
-    /* 0x00 bit 44 */ unsigned long pad44 : 20;
+    /* 0x00 bit 0 */ ulong WMS : 2;
+    /* 0x00 bit 2 */ ulong WMT : 2;
+    /* 0x00 bit 4 */ ulong MINU : 10;
+    /* 0x00 bit 14 */ ulong MAXU : 10;
+    /* 0x00 bit 24 */ ulong MINV : 10;
+    /* 0x00 bit 34 */ ulong MAXV : 10;
+    /* 0x00 bit 44 */ ulong pad44 : 20;
 }; /* size 0x8 */
 #endif
 

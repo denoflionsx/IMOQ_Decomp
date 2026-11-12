@@ -958,7 +958,7 @@ static void ConvALCNum_ModelVertex(ccStreamReader* readPtr, unsigned char*& data
         }
 
         readPtr->ReadPadding(4);
-        dataPtr = (unsigned char*)(((unsigned int)dataPtr + 3) & ~3);
+        dataPtr = (unsigned char*)(((upointer)dataPtr + 3) & ~3);
     }
 }
 class ccAnmMatCtrlFlag {
@@ -1092,7 +1092,7 @@ static inline unsigned short ConvChunkHeader(ccStreamReader* readPtr, unsigned c
 
     *((unsigned short*&)dataPtr)++ = tag;
     readPtr->ReadPadding(4);
-    dataPtr = (unsigned char*)(((int)dataPtr + 3) & ~3);
+    dataPtr = (unsigned char*)(((spointer)dataPtr + 3) & ~3);
     *((unsigned int*&)dataPtr)++ = readPtr->ReadU32();
     return tag;
 }
@@ -1106,7 +1106,7 @@ static inline void ConvALCNum_Morpher(ccStreamReader* readPtr, unsigned char*& d
 
     *((unsigned short*&)dataPtr)++ = n = readPtr->ReadU16();
     readPtr->ReadPadding(4);
-    dataPtr = (unsigned char*)(((unsigned int)dataPtr + 3) & ~3);
+    dataPtr = (unsigned char*)(((upointer)dataPtr + 3) & ~3);
     for (i = 0; i < n; i++) {
         *((unsigned int*&)dataPtr)++ = GetObjectALCNum(tbl, num, readPtr->ReadU32());
         *((unsigned int*&)dataPtr)++ = readPtr->ReadU32();
@@ -1395,15 +1395,15 @@ void ccStream::MakeAnimeIndex(ccAnmChunk* anmChunk)
     unsigned int i;
     unsigned int j;
     ccChunkIndex* index;
-    unsigned int resize;
+    upointer resize;
     ccCoordChunk* coord;
 
     tbl = ALCNumTbl;
     num = 0;
     readPtr = (unsigned char*)anmChunk->data;
     anmChunk->ConvLCNum2ALCNum(readBuff, readPtr, tbl, num, version);
-    resize = ((unsigned int)readPtr + 15) & ~15;
-    resize -= (unsigned int)anmChunk;
+    resize = ((upointer)readPtr + 15) & ~15;
+    resize -= (upointer)anmChunk;
     if (resize > 0x20) {
         ccMemReduce(anmChunk, resize);
     }
@@ -1455,7 +1455,7 @@ void ccStream::CompleteIndexChunkAdrs()
             chunkFlag = 0;
             for (i = 0; i < ccs->chunkIndexNum; i++) {
                 index = &ccs->chunkIndex[i];
-                if ((int)index->chunk == 4) {
+                if ((spointer)index->chunk == 4) {
                     for (j = 0; j < chunkIndexNum; j++) {
                         if (ccCmpChunkPathName(index->path, index->name, &chunkIndex[j], 2)) {
                             index->ccstag = chunkIndex[j].ccstag;
@@ -1477,7 +1477,7 @@ void ccStream::CompleteIndexChunkAdrs()
     l_chunkIndexNum = chunkIndexNum;
     for (i = 0; i < l_chunkIndexNum; i++) {
         index = &chunkIndex[i];
-        if ((int)index->chunk == 4) {
+        if ((spointer)index->chunk == 4) {
             for (ccs = ccscRoot; ccs; ccs = ccs->next) {
                 if (ccs != this) {
                     for (j = 0; j < ccs->chunkIndexNum; j++) {
@@ -1499,7 +1499,7 @@ void ccStream::CompleteIndexChunkAdrs()
 static inline void ResolveIndex(ccStream* ccs, unsigned int& index)
 {
     if (index & 1) {
-        index = reinterpret_cast<unsigned int>(&ccs->chunkIndex[index >> 2]);
+        index = reinterpret_cast<upointer>(&ccs->chunkIndex[index >> 2]);
     }
 }
 
@@ -1514,7 +1514,7 @@ void ccStream::CompleteChunkAdrs()
     for (i = 0; i < chunkIndexNum; i++) {
         index = &chunkIndex[i];
         chunk = index->chunk;
-        if ((int)chunk == 4) {
+        if ((spointer)chunk == 4) {
             continue;
         }
 
@@ -2176,7 +2176,7 @@ void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
             frameOffsetTbl[i] = 0;
         }
 
-        frameOffsetTbl[0] = (unsigned int)frameDataStart;
+        frameOffsetTbl[0] = (upointer)frameDataStart;
     }
 
     ctrl &= ~0x10;
@@ -2203,8 +2203,8 @@ ccTscb* ccStream::PlayScene(unsigned int pri, void* func, unsigned int flag)
 {
     sceneTscb = ccStartThread((void (*)(void*))ccStream_PlaySceneThread, pri, 0x800);
     sceneTscb->param[0] = 0;
-    sceneTscb->param[1] = (int)this;
-    sceneTscb->param[2] = (int)func;
+    sceneTscb->param[1] = (spointer)this;
+    sceneTscb->param[2] = (spointer)func;
     sceneTscb->param[3] = flag;
     return sceneTscb;
 }

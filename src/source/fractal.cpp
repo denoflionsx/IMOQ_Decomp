@@ -140,7 +140,7 @@ void FIREFLY::Init(ccStream* c, char* name, char* name2, int l)
     scale = 0.6f;
     ccs = c;
     eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF(name, 0), 1);
-    eff->SetPrim(eff->GetPrim() & ~0x20UL);
+    eff->SetPrim(eff->GetPrim() & ~(ulong)0x20);
     for (i = 0; i < 16; i++) {
         blur[i] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF(name2, 0), 1);
         blur[i]->scaleX = scale;
@@ -196,7 +196,7 @@ void FIREFLY::Init(ccStream* c, int l)
     hack = 1;
     ccs = c;
     eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sfzdigi0", 0), 1);
-    eff->SetPrim(eff->GetPrim() & ~0x20UL);
+    eff->SetPrim(eff->GetPrim() & ~(ulong)0x20);
     eff->scaleX = 2.4f;
     eff->scaleY = 2.4f;
     sleep = 6;

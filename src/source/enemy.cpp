@@ -907,7 +907,7 @@ void ccEnemy::dispEnemy()
         anm2->matCalcSW = 1;
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     if (ccs2Flag) {
         ltrans = ccGetCameraTransparency(pos, bParam->width, bParam->height, 7000.0f, 600.0f);
         anm2->localtp = ltrans * setTransparency;
@@ -1570,7 +1570,7 @@ unsigned char ccEnemy::checkSkillRange(ccChar* ch, float range)
         }
     }
 
-    ccSys->spadAdrs = (unsigned int)s0;
+    ccSys->spadAdrs = (upointer)s0;
     return ret;
 }
 
@@ -1897,7 +1897,7 @@ unsigned char ccEnemy::selectTarget(int lttype)
         targetPtr = tt;
     }
 
-    ccSys->spadAdrs = (unsigned int)s0;
+    ccSys->spadAdrs = (upointer)s0;
     if (targetFlag) {
         checkEnemy();
         return 1;

@@ -49,7 +49,7 @@ void ccDrawEnv::Reset()
     SetFog(0.1f, 16777215.0f, 0.0f, 0.0f, 0);
     SetLightNormal(lightVector, lightVector, lightVector);
     SetLightColor(ccDefLightColor, ccDefBlackColor, ccDefBlackColor, ccDefAmbientColor);
-    *(unsigned long*)&tex1 = 0;
+    *(ulong*)&tex1 = 0;
     SetMipmapMode(1, 5);
     SetMipmap(0xFF18, 0);
     ResetFogBlend();
@@ -86,7 +86,7 @@ void ccDrawEnv::SetLightColor(float* c1, float* c2, float* c3, float* ambient)
     sceVu0CopyVector(s->c2, c2);
     sceVu0CopyVector(s->c3, c3);
     sceVu0LightColorMatrix(lightColor, s->c1, s->c2, s->c3, ambient);
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 
 void ccDrawEnv::SetAmbient(float* ambient)
@@ -223,6 +223,6 @@ void ccDrawEnv::SetLightMatrix(float (*lightNormal)[4], float (*lightColor)[4], 
     }
 
     sceVu0NormalLightMatrix(lightNormal, lightNormal[0], lightNormal[1], lightNormal[2]);
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 #pragma global_optimizer reset

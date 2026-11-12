@@ -2086,7 +2086,7 @@ void ccParticle::Main()
     }
 
     cnt++;
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 
 // Main for streamed-demo particles
@@ -2262,7 +2262,7 @@ void ccParticle::MainStr()
     }
 
     cnt++;
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 
 ccParticleCtrl::ccParticleCtrl(int n)

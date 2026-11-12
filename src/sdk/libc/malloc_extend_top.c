@@ -1,4 +1,5 @@
 #include "newlib_malloc.h"
+#include "types.h"
 
 // Doug Lea's public-domain malloc 2.6.4 (newlib)
 
@@ -19,11 +20,11 @@ struct mallinfo {
 };
 
 extern mchunkptr __malloc_av_[258];
-extern unsigned long __malloc_trim_threshold;
-extern unsigned long __malloc_top_pad;
+extern ulong __malloc_trim_threshold;
+extern ulong __malloc_top_pad;
 extern char* __malloc_sbrk_base;
 extern struct mallinfo __malloc_current_mallinfo;
-extern unsigned long __malloc_max_sbrked_mem, __malloc_max_total_mem;
+extern ulong __malloc_max_sbrked_mem, __malloc_max_total_mem;
 
 extern void __malloc_lock(struct _reent* ptr);
 extern void __malloc_unlock(struct _reent* ptr);
@@ -48,18 +49,18 @@ void _free_r(struct _reent* ptr, void* mem);
 #define MORECORE(s) _sbrk_r(ptr, (int)(s))
 #define MORECORE_FAILURE ((void*)-1)
 #define MAX_SMALLBIN_SIZE 512
-#define smallbin_index(sz) (((unsigned long)(sz)) >> 3)
+#define smallbin_index(sz) (((ulong)(sz)) >> 3)
 #define binblocks (bin_at(0)->size)
-#define idx2binblock(ix) ((unsigned long)1 << ((ix) / 4))
+#define idx2binblock(ix) ((ulong)1 << ((ix) / 4))
 #define mark_binblock(ii) (binblocks |= idx2binblock(ii))
 
 #define bin_index(sz)                                                                                                                                                    \
-    (((((unsigned long)(sz)) >> 9) == 0)          ? (((unsigned long)(sz)) >> 3)                                                                                         \
-         : ((((unsigned long)(sz)) >> 9) <= 4)    ? 56 + (((unsigned long)(sz)) >> 6)                                                                                    \
-         : ((((unsigned long)(sz)) >> 9) <= 20)   ? 91 + (((unsigned long)(sz)) >> 9)                                                                                    \
-         : ((((unsigned long)(sz)) >> 9) <= 84)   ? 110 + (((unsigned long)(sz)) >> 12)                                                                                  \
-         : ((((unsigned long)(sz)) >> 9) <= 340)  ? 119 + (((unsigned long)(sz)) >> 15)                                                                                  \
-         : ((((unsigned long)(sz)) >> 9) <= 1364) ? 124 + (((unsigned long)(sz)) >> 18)                                                                                  \
+    (((((ulong)(sz)) >> 9) == 0)          ? (((ulong)(sz)) >> 3)                                                                                         \
+         : ((((ulong)(sz)) >> 9) <= 4)    ? 56 + (((ulong)(sz)) >> 6)                                                                                    \
+         : ((((ulong)(sz)) >> 9) <= 20)   ? 91 + (((ulong)(sz)) >> 9)                                                                                    \
+         : ((((ulong)(sz)) >> 9) <= 84)   ? 110 + (((ulong)(sz)) >> 12)                                                                                  \
+         : ((((ulong)(sz)) >> 9) <= 340)  ? 119 + (((ulong)(sz)) >> 15)                                                                                  \
+         : ((((ulong)(sz)) >> 9) <= 1364) ? 124 + (((ulong)(sz)) >> 18)                                                                                  \
                                                   : 126)
 
 #define frontlink(P, S, IDX, BK, FD)                                                                                                                                     \
@@ -109,15 +110,15 @@ void _free_r(struct _reent* ptr, void* mem);
 #define MALLOC_ALIGNMENT 16
 #define MALLOC_ALIGN_MASK (MALLOC_ALIGNMENT - 1)
 #define malloc_getpagesize 4096
-#define POINTER_UINT unsigned long
+#define POINTER_UINT ulong
 #define Void_t void
 #define chunk2mem(p) ((void*)((char*)(p) + 2 * SIZE_SZ))
 #define initial_top ((mchunkptr)bin_at(0))
 #define set_head_size(p, s) ((p)->size = (((p)->size & PREV_INUSE) | (s)))
 #define request2size(req)                                                                                                                                                \
-    (((long)((req) + (SIZE_SZ + MALLOC_ALIGN_MASK)) < (long)(MINSIZE + MALLOC_ALIGN_MASK)) ? ((MINSIZE + MALLOC_ALIGN_MASK) & ~MALLOC_ALIGN_MASK)                        \
+    (((slong)((req) + (SIZE_SZ + MALLOC_ALIGN_MASK)) < (slong)(MINSIZE + MALLOC_ALIGN_MASK)) ? ((MINSIZE + MALLOC_ALIGN_MASK) & ~MALLOC_ALIGN_MASK)                        \
                                                                                            : (((req) + (SIZE_SZ + MALLOC_ALIGN_MASK)) & ~MALLOC_ALIGN_MASK))
-#define long_sub_size_t(x, y) ((x) < (y) ? -((long)((y) - (x))) : ((x) - (y)))
+#define long_sub_size_t(x, y) ((x) < (y) ? -((slong)((y) - (x))) : ((x) - (y)))
 #define is_small_request(nb) ((nb) < MAX_SMALLBIN_SIZE - 8)
 #define first(b) ((b)->fd)
 #define last(b) ((b)->bk)
@@ -143,11 +144,11 @@ mchunkptr __malloc_av_[258] = {
     IAV(103), IAV(104), IAV(105), IAV(106), IAV(107), IAV(108), IAV(109), IAV(110), IAV(111), IAV(112), IAV(113), IAV(114), IAV(115), IAV(116), IAV(117),
     IAV(118), IAV(119), IAV(120), IAV(121), IAV(122), IAV(123), IAV(124), IAV(125), IAV(126), IAV(127),
 };
-unsigned long __malloc_trim_threshold = 128 * 1024;
-unsigned long __malloc_top_pad __attribute__((section(".data"))) = 0;
+ulong __malloc_trim_threshold = 128 * 1024;
+ulong __malloc_top_pad __attribute__((section(".data"))) = 0;
 char* __malloc_sbrk_base = (char*)-1;
-unsigned long __malloc_max_sbrked_mem __attribute__((section(".data"))) = 0;
-unsigned long __malloc_max_total_mem __attribute__((section(".data"))) = 0;
+ulong __malloc_max_sbrked_mem __attribute__((section(".data"))) = 0;
+ulong __malloc_max_total_mem __attribute__((section(".data"))) = 0;
 struct mallinfo __malloc_current_mallinfo = { 0 };
 
 static void malloc_extend_top(struct _reent* ptr, INTERNAL_SIZE_T nb)
@@ -163,7 +164,7 @@ static void malloc_extend_top(struct _reent* ptr, INTERNAL_SIZE_T nb)
     char* old_end = (char*)(chunk_at_offset(old_top, old_top_size));
 
     INTERNAL_SIZE_T sbrk_size = nb + top_pad + MINSIZE;
-    unsigned long pagesz = malloc_getpagesize;
+    ulong pagesz = malloc_getpagesize;
 
     if (sbrk_base != (char*)(-1)) {
         sbrk_size = (sbrk_size + (pagesz - 1)) & ~(pagesz - 1);
@@ -229,11 +230,11 @@ static void malloc_extend_top(struct _reent* ptr, INTERNAL_SIZE_T nb)
         }
     }
 
-    if ((unsigned long)sbrked_mem > (unsigned long)max_sbrked_mem) {
+    if ((ulong)sbrked_mem > (ulong)max_sbrked_mem) {
         max_sbrked_mem = sbrked_mem;
     }
 
-    if ((unsigned long)(sbrked_mem) > (unsigned long)max_total_mem) {
+    if ((ulong)(sbrked_mem) > (ulong)max_total_mem) {
         max_total_mem = sbrked_mem;
     }
 }
@@ -245,9 +246,9 @@ void* _malloc_r(struct _reent* ptr, unsigned int bytes)
     int idx;
     mbinptr bin;
     mchunkptr remainder;
-    long remainder_size;
+    slong remainder_size;
     int remainder_index;
-    unsigned long block;
+    ulong block;
     int startidx;
     mchunkptr fwd;
     mchunkptr bck;
@@ -281,7 +282,7 @@ void* _malloc_r(struct _reent* ptr, unsigned int bytes)
             victim_size = chunksize(victim);
             remainder_size = long_sub_size_t(victim_size, nb);
 
-            if (remainder_size >= (long)MINSIZE) {
+            if (remainder_size >= (slong)MINSIZE) {
                 --idx;
                 break;
             }
@@ -301,7 +302,7 @@ void* _malloc_r(struct _reent* ptr, unsigned int bytes)
         victim_size = chunksize(victim);
         remainder_size = long_sub_size_t(victim_size, nb);
 
-        if (remainder_size >= (long)MINSIZE) {
+        if (remainder_size >= (slong)MINSIZE) {
             remainder = chunk_at_offset(victim, nb);
             set_head(victim, nb | PREV_INUSE);
             link_last_remainder(remainder);
@@ -341,7 +342,7 @@ void* _malloc_r(struct _reent* ptr, unsigned int bytes)
                     victim_size = chunksize(victim);
                     remainder_size = long_sub_size_t(victim_size, nb);
 
-                    if (remainder_size >= (long)MINSIZE) {
+                    if (remainder_size >= (slong)MINSIZE) {
                         remainder = chunk_at_offset(victim, nb);
                         set_head(victim, nb | PREV_INUSE);
                         unlink(victim, bck, fwd);
@@ -391,10 +392,10 @@ void* _malloc_r(struct _reent* ptr, unsigned int bytes)
     }
 
     remainder_size = long_sub_size_t(chunksize(top), nb);
-    if (chunksize(top) < nb || remainder_size < (long)MINSIZE) {
+    if (chunksize(top) < nb || remainder_size < (slong)MINSIZE) {
         malloc_extend_top(ptr, nb);
         remainder_size = long_sub_size_t(chunksize(top), nb);
-        if (chunksize(top) < nb || remainder_size < (long)MINSIZE) {
+        if (chunksize(top) < nb || remainder_size < (slong)MINSIZE) {
             MALLOC_UNLOCK;
             return 0;
         }

@@ -36,7 +36,7 @@ inline void* GetChunk(ccStream* s, char* name)
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
-    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
 }
 
 static STATIC_MODEL_INFO EA_MODELTABLE06[3] = {

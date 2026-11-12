@@ -8,7 +8,7 @@
 #include "newlib_stdio.h"
 #include "newlib_fvwrite.h"
 
-typedef unsigned int size_t;
+typedef usize size_t;
 
 #define cantwrite(fp) ((((fp)->_flags & __SWR) == 0 || (fp)->_bf._base == 0) && __swsetup(fp))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))

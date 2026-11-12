@@ -218,10 +218,10 @@ void STATICMODEL::Draw()
     s->param.view = s->param.layer->view;
     s->param.env = ccDrawEnv::active;
     s->param.transparency = 1.0f;
-    s->param.tex1 = *(unsigned long*)&s->param.env->tex1;
+    s->param.tex1 = *(ulong*)&s->param.env->tex1;
     s->param.prim = 0x2C;
     model->Draw(&s->param);
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 
 void STATICMODEL::DrawWithOutFog()
@@ -247,10 +247,10 @@ void STATICMODEL::DrawWithOutFog()
         s->param.view = s->param.layer->view;
         s->param.env = ccDrawEnv::active;
         s->param.transparency = 1.0f;
-        s->param.tex1 = *(unsigned long*)&s->param.env->tex1;
+        s->param.tex1 = *(ulong*)&s->param.env->tex1;
         s->param.prim = 0xC;
         model->Draw(&s->param);
-        ccSys->spadAdrs = (unsigned int)s;
+        ccSys->spadAdrs = (upointer)s;
     }
 }
 

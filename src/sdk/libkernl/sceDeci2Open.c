@@ -4,6 +4,7 @@
  * See licenses/AFL-2.0.txt.
  */
 #include "deci2.h"
+#include "types.h"
 
 static char userarea[48];
 
@@ -11,12 +12,12 @@ extern int Deci2Call(int call, void* args);
 
 int sceDeci2Open(unsigned short protocol, void* opt, void (*handler)(int event, int param, void* opt))
 {
-    unsigned int args[4];
+    upointer args[4];
 
     args[0] = protocol & 0xFFFF;
-    args[1] = (unsigned int)opt;
-    args[2] = (unsigned int)handler;
-    args[3] = (unsigned int)userarea | 0x20000000;
+    args[1] = (upointer)opt;
+    args[2] = (upointer)handler;
+    args[3] = (upointer)userarea | 0x20000000;
     return Deci2Call(1, args);
 }
 
@@ -47,20 +48,20 @@ void sceDeci2Poll(int s)
 
 int sceDeci2ExRecv(int s, void* buf, unsigned short len)
 {
-    unsigned int args[4];
+    upointer args[4];
 
     args[0] = s;
-    args[1] = (unsigned int)buf;
+    args[1] = (upointer)buf;
     args[2] = len & 0xFFFF;
     return Deci2Call(-5, args);
 }
 
 int sceDeci2ExSend(int s, void* buf, unsigned short len)
 {
-    unsigned int args[4];
+    upointer args[4];
 
     args[0] = s;
-    args[1] = (unsigned int)buf;
+    args[1] = (upointer)buf;
     args[2] = len & 0xFFFF;
     return Deci2Call(-6, args);
 }
@@ -92,8 +93,8 @@ int sceDeci2ExUnLock(int s)
 
 int kputs(char* s)
 {
-    unsigned int args[4];
+    upointer args[4];
 
-    args[0] = (unsigned int)s;
+    args[0] = (upointer)s;
     return Deci2Call(16, args);
 }

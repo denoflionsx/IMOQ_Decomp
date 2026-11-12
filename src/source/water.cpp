@@ -56,7 +56,7 @@ void waterUVModifi(ccObj* obj)
             s->vertexNum--;
         }
 
-        ccSys->spadAdrs = (unsigned int)s;
+        ccSys->spadAdrs = (upointer)s;
     }
 }
 
@@ -91,7 +91,7 @@ int waterUVModifi2(ccObj* obj, float* camPos, float clp)
     sceVu0SubVector(s->wp, camPos, s->pos);
     s->l = sqrt(s->wp[0] * s->wp[0] + s->wp[1] * s->wp[1]);
     if (s->l > clp) {
-        ccSys->spadAdrs = (unsigned int)s;
+        ccSys->spadAdrs = (upointer)s;
         return 0;
     }
 
@@ -123,6 +123,6 @@ int waterUVModifi2(ccObj* obj, float* camPos, float clp)
         s->vertexNum--;
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return 1;
 }

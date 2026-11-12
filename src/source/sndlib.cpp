@@ -618,7 +618,7 @@ static int calcVel(float* pos, SETBL* se)
     float per;
     float decay;
 
-    if ((int)activeCamPtr <= 0) {
+    if ((spointer)activeCamPtr <= 0) {
         return 127;
     }
 
@@ -662,7 +662,7 @@ static int calcPan(float* pos)
     int panpot;
     int param;
 
-    if ((int)activeCamPtr <= 0) {
+    if ((spointer)activeCamPtr <= 0) {
         return 0x3F0000;
     }
 
@@ -1048,7 +1048,7 @@ void waterTest()
     ROOTTOWN01* rt;
 
     rt = (ROOTTOWN01*)worldman->roottown;
-    if (rt && worldman->GetTownType() == 0 && (int)activeCamPtr > 0) {
+    if (rt && worldman->GetTownType() == 0 && (spointer)activeCamPtr > 0) {
         pos1[0] = 0.0f;
         pos1[1] = 0.0f;
         pos1[2] = 0.0f;
@@ -1833,7 +1833,7 @@ void skillVoicePlay()
                     vBank.ofs = vdata->ofs;
                     vBank.siz = vdata->siz;
                     vBank.vol = 0x6FFF6FFF;
-                    sewordCmd(0x80E0, (int)&vBank);
+                    sewordCmd(0x80E0, (spointer)&vBank);
                     for (i = 0; i < 4; i++) {
                         ccSnd->selWordsBuf[i].charType = -1;
                         ccSnd->selWordsBuf[i].skillID = -1;
@@ -1884,7 +1884,7 @@ void wavPlay()
         vBank.vol = (volL << 16) + volR;
         strcpy(vBank.fName, "cdrom0:\\VOICE\\");
         strcat(vBank.fName, "BGM.BIN");
-        sewordCmd(0x80F0, (int)&vBank);
+        sewordCmd(0x80F0, (spointer)&vBank);
         break;
     case 0x120:
         sewordCmd(0x120, 0);
@@ -2092,7 +2092,7 @@ void evVoicePlay()
                 strcpy(vBank.fName, evVoiceFileE[voiceFile]);
             }
 
-            sewordCmd(0x80E0, (int)&vBank);
+            sewordCmd(0x80E0, (spointer)&vBank);
             ccSnd->evVoiceFlag = 0;
             ccSnd->voiceCmdBuf[i] = -1;
             break;

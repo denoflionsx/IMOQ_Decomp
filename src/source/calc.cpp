@@ -13,11 +13,11 @@
 #define TEMPERING_MASK_B 0x9D2C5680
 #define TEMPERING_MASK_C 0xEFC60000
 
-static unsigned long mt[N];
+static ulong mt[N];
 static int mti = N + 1;
 static unsigned short lastRnd;
 
-inline void sgenrand(unsigned long seed)
+inline void sgenrand(ulong seed)
 {
     int i;
 
@@ -31,10 +31,10 @@ inline void sgenrand(unsigned long seed)
     mti = N;
 }
 
-static unsigned long genrand()
+static ulong genrand()
 {
-    unsigned long y;
-    static unsigned long mag01[2] = { 0x0, MATRIX_A };
+    ulong y;
+    static ulong mag01[2] = { 0x0, MATRIX_A };
     int kk;
 
     if (mti >= N) {
@@ -115,7 +115,7 @@ float ccRandF(float sc, float abs)
 
 signed short ccRandS()
 {
-    lastRnd = (unsigned short)((lastRnd ^ 0x1100) - 0x6553) << 2 | (long)((unsigned short)((lastRnd ^ 0x1100) - 0x6553) >> 14);
+    lastRnd = (unsigned short)((lastRnd ^ 0x1100) - 0x6553) << 2 | (slong)((unsigned short)((lastRnd ^ 0x1100) - 0x6553) >> 14);
     return lastRnd;
 }
 
@@ -136,7 +136,7 @@ float ccGetDirc0(float* pos0, float* pos1)
     s->zz = atan2f(s->yy, s->xx);
     s->deg = RAD2DEG(s->zz);
     dirc = DEG2RAD(s->deg + 0x4000);
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return dirc;
 }
 
@@ -163,7 +163,7 @@ float ccGetDirc(float* pos0, float* pos1)
         dirc += 6.2831855f;
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return dirc;
 }
 
@@ -182,7 +182,7 @@ float ccGetDist(float* pos0, float* pos1)
     s->fv[2] = 0.0f;
     s->fv[3] = 1.0f;
     dist = sqrtf(sceVu0InnerProduct(s->fv, s->fv));
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return dist;
 }
 
@@ -201,17 +201,17 @@ float ccGetDist3D(float* pos0, float* pos1)
     sceVu0SubVector(s->fv, pos1, pos0);
     s->fv[3] = 1.0f;
     dist = sqrtf(sceVu0InnerProduct(s->fv, s->fv));
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return dist;
 }
 
 signed short ccGetDircChg(short nd, short td, int param)
 {
-    long d;
-    long hd;
-    long fd;
-    long ld;
-    long rd;
+    slong d;
+    slong hd;
+    slong fd;
+    slong ld;
+    slong rd;
 
     rd = td - nd;
     d = rd;
@@ -455,7 +455,7 @@ float ccGetDircPL(float* pos)
         dirc += 6.2831855f;
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return dirc;
 }
 
@@ -493,7 +493,7 @@ int ccCheckCameraDeg(float* pos, short pdeg)
         ret = 0;
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return ret;
 }
 

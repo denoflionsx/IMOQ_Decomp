@@ -2,13 +2,14 @@
 #include "sifrpc.h"
 #include "stdio.h"
 #include "ee_stdarg.h"
+#include "types.h"
 
 // EE argument slots are 8 bytes
 #define va_arg(ap, type) (*(type*)(((ap) += ((sizeof(type) + 7) & ~7)) - ((sizeof(type) + 7) & ~7)))
 
 extern sceSifClientData sceSd_gCd;
 extern sceSifDmaData transData __asm__("transData.6");
-extern unsigned int sbuff[16];
+extern upointer sbuff[16];
 extern sceSifEndFunc sceSd_gEnd_func;
 extern unsigned int _sce_sdr_transIntr0Hdr;
 extern unsigned int _sce_sdr_transIntr1Hdr;
@@ -49,7 +50,7 @@ int sceSdTransToIOP(void* buff, unsigned int sendAddr, unsigned int size, unsign
         return -1;
     }
 
-    transData.data = (unsigned int)buff;
+    transData.data = (upointer)buff;
     transData.addr = sendAddr;
     transData.size = size;
     transData.mode = 0;
@@ -88,7 +89,7 @@ int sceSdRemote(int arg, ...)
     int pad[4];
 
     va_start(args, arg);
-    sbuff[0] = (unsigned int)sbuff;
+    sbuff[0] = (upointer)sbuff;
     func = va_arg(args, unsigned int);
     out = &sbuff[1];
     for (i = 0; i < 6; i++) {

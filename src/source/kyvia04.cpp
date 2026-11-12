@@ -397,7 +397,7 @@ void ccThKyvia04(ccTscb* tscb)
     bs = new ccBossKyvia04(4);
     tscb->func = ccThKyvia04Delete;
     tscb->tmng = bs;
-    tscb->param[1] = (int)bs;
+    tscb->param[1] = (spointer)bs;
     do {
         tscb->Breath(1);
         bs->Main();

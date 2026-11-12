@@ -3654,7 +3654,7 @@ void ccEffect::Main()
         }
 
         if (cnt == countTime) {
-            temp[0].i = (int)effSBStackNum(pos);
+            temp[0].i = (spointer)effSBStackNum(pos);
             ccSeOn3D(0x67, pos);
             effStackRangeRing(pos, flags + 1);
         }
@@ -3701,7 +3701,7 @@ end:
         endFlag = 1;
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 void ccEffect::FadeIn(int fadeInTime, int tt)
 {
@@ -6827,7 +6827,7 @@ void effSkillChargeObj(ccChar* tp, float r, int atr, int* sw, int wait)
         eff->targetPtr = tp;
         sceVu0CopyVector(eff->posT, eff->targetPtr->pos);
         sceVu0ScaleVector(eff->scale, oneVector, sc);
-        eff->temp[0].i = (int)sw;
+        eff->temp[0].i = (spointer)sw;
         eff->temp[1].i = wait;
         eff->temp[2].f = rr;
         eff->param = atr;
@@ -7162,7 +7162,7 @@ ccEffect* effDrainCtrl(ccChar* ap, ccChar* bp, int type, int time, int num)
         eff->lifeTime = (float)time;
         eff->flags = num;
         SetTarget(eff, ap);
-        eff->temp[0].i = (int)bp;
+        eff->temp[0].i = (spointer)bp;
         eff->temp[1].f = (float)num / (float)time;
     }
 
@@ -7383,11 +7383,11 @@ ccEffect* effTCDrillMissile(float* p, float* c, int size)
             ap = new ccAnm;
             ap->SetAnm(effTCDrillNut, 0);
             ap->SetShadowSw(1);
-            eff->temp[0].i = (int)ap;
+            eff->temp[0].i = (spointer)ap;
             ap = new ccAnm;
             ap->SetAnm(effTCDrillAct, 0);
             ap->SetShadowSw(1);
-            eff->temp[1].i = (int)ap;
+            eff->temp[1].i = (spointer)ap;
             eff->temp[2].i = i;
         }
     }
@@ -7683,7 +7683,7 @@ void ccEffect::MainStr()
         endFlag = 1;
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 
 int effCheckAttributeGuardEntry(ccChar* tp)

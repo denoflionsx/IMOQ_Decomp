@@ -3,6 +3,7 @@
 #include "sifrpc.h"
 #include "stdio.h"
 #include "string.h"
+#include "types.h"
 
 typedef struct {
     unsigned char data[32];
@@ -54,7 +55,7 @@ typedef struct {
 static sceSifClientData padsif[2];
 static PadSlot PadInfo[2][4];
 static PadCommand dma_iop_data[2][4] __attribute__((aligned(64)));
-static int buffer[32] __attribute__((aligned(64)));
+static spointer buffer[32] __attribute__((aligned(64)));
 
 static int isInit __attribute__((section(".data"))) = 0;
 static int isWarning = 1;
@@ -93,8 +94,8 @@ static int _send_to_iop(int port, int slot)
     cmd->frame++;
     dest = PadInfo[port][slot].iopBuf + (cmd->frame & 1);
     SyncDCache(cmd, cmd + 1);
-    dma[0].addr = (unsigned int)dest;
-    dma[0].data = (unsigned int)cmd;
+    dma[0].addr = (upointer)dest;
+    dma[0].data = (upointer)cmd;
     dma[0].size = sizeof(*cmd);
     dma[0].mode = 0;
     id = sceSifSetDma(dma, 1);
@@ -206,7 +207,7 @@ int scePadPortOpen(int port, int slot, void* addr)
     PadDmaFrame* p;
     PadCommand* cmd;
 
-    if ((unsigned int)addr & 63) {
+    if ((upointer)addr & 63) {
         if (isWarning) {
             printf("libpad: buffer addr is not 64 byte align. %08x\n", addr);
         }
@@ -236,7 +237,7 @@ int scePadPortOpen(int port, int slot, void* addr)
     buffer[0] = 1;
     buffer[1] = port;
     buffer[2] = slot;
-    buffer[4] = (int)addr;
+    buffer[4] = (spointer)addr;
     if (sceSifCallRpc(&padsif[0], 1, 0, buffer, 128, buffer, 128, 0, 0) < 0) {
         return 0;
     }

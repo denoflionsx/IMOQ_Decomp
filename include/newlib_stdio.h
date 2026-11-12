@@ -14,7 +14,7 @@ void _cleanup_r(struct _reent* ptr);
 void _cleanup(void);
 int __sread(void* cookie, char* buf, int n);
 int __swrite(void* cookie, const char* buf, int n);
-long __sseek(void* cookie, long offset, int whence);
+slong __sseek(void* cookie, slong offset, int whence);
 int __sclose(void* cookie);
 void __smakebuf(struct __sFILE* fp);
 int __swsetup(struct __sFILE* fp);

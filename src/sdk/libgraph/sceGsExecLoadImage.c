@@ -18,11 +18,11 @@ int sceGsExecLoadImage(sceGsLoadImage* lp, u_long128* srcaddr)
     }
 
     *D2_QWC = 6;
-    if (((unsigned int)lp & 0x70000000) == 0x70000000) {
-        *D2_MADR = ((unsigned int)lp & 0x0FFFFFFF) | 0x80000000;
+    if (((upointer)lp & 0x70000000) == 0x70000000) {
+        *D2_MADR = ((upointer)lp & 0x0FFFFFFF) | 0x80000000;
     }
     else {
-        *D2_MADR = (unsigned int)lp & 0x0FFFFFFF;
+        *D2_MADR = (upointer)lp & 0x0FFFFFFF;
     }
 
     *D2_CHCR = 0x101;
@@ -34,11 +34,11 @@ int sceGsExecLoadImage(sceGsLoadImage* lp, u_long128* srcaddr)
     }
 
     *D2_QWC = (int)lp->giftag1.NLOOP;
-    if (((unsigned int)srcaddr & 0x70000000) == 0x70000000) {
-        *D2_MADR = ((unsigned int)srcaddr & 0x0FFFFFFF) | 0x80000000;
+    if (((upointer)srcaddr & 0x70000000) == 0x70000000) {
+        *D2_MADR = ((upointer)srcaddr & 0x0FFFFFFF) | 0x80000000;
     }
     else {
-        *D2_MADR = (unsigned int)srcaddr & 0x0FFFFFFF;
+        *D2_MADR = (upointer)srcaddr & 0x0FFFFFFF;
     }
 
     *D2_CHCR = 0x101;

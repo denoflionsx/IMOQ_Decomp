@@ -528,7 +528,7 @@ void ccThBoss03(ccTscb* tscb)
     bs = new ccBoss03;
     tscb->func = ccThBoss03Delete;
     tscb->tmng = bs;
-    tscb->param[1] = (int)bs;
+    tscb->param[1] = (spointer)bs;
     do {
         tscb->Breath(1);
         bs->Main();
@@ -2819,7 +2819,7 @@ void ccBoss03Leaf::OnThinkCountDown()
         font->SetColor(7);
         font->SetPos(fp[0], fp[1]);
         font->ctrl |= 0x10;
-        font->MakeSignedNum(2, (long)((m_expCntr + 29) / 30.0f));
+        font->MakeSignedNum(2, (slong)((m_expCntr + 29) / 30.0f));
     }
 
     ZERO_VECTOR(offset);

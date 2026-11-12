@@ -52,7 +52,7 @@ inline void Unify(ccDrawPacket* p)
     use = tag->grpRootPtr;
     for (ntag = (ccDrawPacketTag*)((unsigned char*)tag + tag->size); ntag != p->workEnd; ntag = (ccDrawPacketTag*)((unsigned char*)ntag + ntag->size)) {
         nuse = ntag->grpRootPtr;
-        f = (int)use | (int)nuse;
+        f = (spointer)use | (spointer)nuse;
         if (f == 0) {
             tag->size += ntag->size;
         }

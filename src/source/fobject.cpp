@@ -65,7 +65,7 @@ inline void SetDrawParam(ccDrawModelParam* p, float (*lw)[4], float t)
     p->view = p->layer->view;
     p->env = ccDrawEnv::active;
     p->transparency = t;
-    p->tex1 = *(unsigned long*)&p->env->tex1;
+    p->tex1 = *(ulong*)&p->env->tex1;
     p->prim = 0x2C;
 }
 
@@ -256,10 +256,10 @@ void FOBJECT2::Draw()
             s->param.view = s->param.layer->view;
             s->param.env = ccDrawEnv::active;
             s->param.transparency = 1.0f;
-            s->param.tex1 = *(unsigned long*)&s->param.env->tex1;
+            s->param.tex1 = *(ulong*)&s->param.env->tex1;
             s->param.prim = 0x2C;
             model->Draw(&s->param);
-            ccSys->spadAdrs = (unsigned int)s;
+            ccSys->spadAdrs = (upointer)s;
         }
     }
 }
@@ -351,7 +351,7 @@ void FCOVER::Draw(float* p)
 
             SetDrawParam(&s->param, s->local_world, s->t);
             model->Draw(&s->param);
-            ccSys->spadAdrs = (unsigned int)s;
+            ccSys->spadAdrs = (upointer)s;
         }
     }
 }

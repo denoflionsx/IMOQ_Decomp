@@ -53,7 +53,7 @@ void ccView::ApplyLayerScreenMatrix(int* ivec, float* fvec)
     ccApplyMatrixFTOI0(ivec, layer_screen, fvec);
 }
 
-inline unsigned long ccScissor(unsigned long x0, unsigned long x1, unsigned long y0, unsigned long y1)
+inline ulong ccScissor(ulong x0, ulong x1, ulong y0, ulong y1)
 {
     return x0 | (x1 << 16) | (y0 << 32) | (y1 << 48);
 }
@@ -72,7 +72,7 @@ void ccView::SetFrame(float x, float y, float w, float h, float cx, float cy, fl
     y *= (float)ccSys->screenH / 384.0f;
     h *= (float)ccSys->screenH / 384.0f;
     cy *= (float)ccSys->screenH / 384.0f;
-    *(unsigned long*)&scissor = ccScissor((unsigned long)(0.5f + x), (unsigned long)(0.5f + x + w) - 1, (unsigned long)(0.5f + y), (unsigned long)(0.5f + y + h) - 1);
+    *(ulong*)&scissor = ccScissor((ulong)(0.5f + x), (ulong)(0.5f + x + w) - 1, (ulong)(0.5f + y), (ulong)(0.5f + y + h) - 1);
     x += 2048.0f - ccSys->screenW / 2;
     y += 2048.0f - ccSys->screenH / 2;
     scx = x + cx;
@@ -101,7 +101,7 @@ inline void SetLayerScreen(ccView* v)
     s[1][3][0] = (float)(((0x1000 - ccSys->screenW + v->scissor.SCAX0 * 2) << 4) + 1) / 2.0f + 16.0f * v->fcx * (unsigned int)ccSys->screenW / 512.0f;
     s[1][3][1] = (float)(((0x1000 - ccSys->screenH + v->scissor.SCAY0 * 2) << 4) + 1) / 2.0f + 16.0f * v->fcy * (unsigned int)ccSys->screenH / 384.0f;
     sceVu0MulMatrix(v->layer_screen, s[1], s[0]);
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 
 void ccView::SetAspect(float _ax, float _ay)
@@ -155,5 +155,5 @@ void ccView::SetView(const ccCam& cam, float (*mat)[4])
     sceVu0CopyMatrix(view_screen, s->m1);
     sceVu0MulMatrix(world_clip, s->m2, s->m0);
     sceVu0MulMatrix(world_screen, s->m1, s->m0);
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }

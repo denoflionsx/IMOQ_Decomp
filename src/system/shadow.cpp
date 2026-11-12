@@ -13,181 +13,181 @@
 // GS setup for drawing into the shadow buffer
 class gss_Packet {
 public:
-    /* 0x00 */ unsigned long nextTag;
+    /* 0x00 */ ulong nextTag;
     /* 0x08 */ unsigned int nextTagP[2];
     /* 0x10 */ unsigned int vif0Tag[4];
-    /* 0x20 */ unsigned long g0Tag[2];
-    /* 0x30 */ unsigned long frame;
-    /* 0x38 */ unsigned long framea;
-    /* 0x40 */ unsigned long zbuf;
-    /* 0x48 */ unsigned long zbufa;
-    /* 0x50 */ unsigned long fba;
-    /* 0x58 */ unsigned long fbaa;
-    /* 0x60 */ unsigned long xyoffset;
-    /* 0x68 */ unsigned long xyoffseta;
-    /* 0x70 */ unsigned long test;
-    /* 0x78 */ unsigned long testa;
-    /* 0x80 */ unsigned long rgbaq;
-    /* 0x88 */ unsigned long rgbaqa;
-    /* 0x90 */ unsigned long scissor;
-    /* 0x98 */ unsigned long scissora;
+    /* 0x20 */ ulong g0Tag[2];
+    /* 0x30 */ ulong frame;
+    /* 0x38 */ ulong framea;
+    /* 0x40 */ ulong zbuf;
+    /* 0x48 */ ulong zbufa;
+    /* 0x50 */ ulong fba;
+    /* 0x58 */ ulong fbaa;
+    /* 0x60 */ ulong xyoffset;
+    /* 0x68 */ ulong xyoffseta;
+    /* 0x70 */ ulong test;
+    /* 0x78 */ ulong testa;
+    /* 0x80 */ ulong rgbaq;
+    /* 0x88 */ ulong rgbaqa;
+    /* 0x90 */ ulong scissor;
+    /* 0x98 */ ulong scissora;
 } __attribute__((aligned(16))); /* size 0xa0 */
 
 // Copies the frame buffer into the shadow buffer
 class tfb_Packet {
 public:
-    /* 0x00 */ unsigned long nextTag;
+    /* 0x00 */ ulong nextTag;
     /* 0x08 */ unsigned int nextTagP[2];
     /* 0x10 */ unsigned int vif0Tag[4];
-    /* 0x20 */ unsigned long g0Tag[2];
-    /* 0x30 */ unsigned long frame;
-    /* 0x38 */ unsigned long framea;
-    /* 0x40 */ unsigned long zbuf;
-    /* 0x48 */ unsigned long zbufa;
-    /* 0x50 */ unsigned long fba;
-    /* 0x58 */ unsigned long fbaa;
-    /* 0x60 */ unsigned long xyoffset;
-    /* 0x68 */ unsigned long xyoffseta;
-    /* 0x70 */ unsigned long tex1;
-    /* 0x78 */ unsigned long tex1a;
-    /* 0x80 */ unsigned long clamp;
-    /* 0x88 */ unsigned long clampa;
-    /* 0x90 */ unsigned long test;
-    /* 0x98 */ unsigned long testa;
-    /* 0xA0 */ unsigned long rgbaq;
-    /* 0xA8 */ unsigned long rgbaqa;
-    /* 0xB0 */ unsigned long texflush;
-    /* 0xB8 */ unsigned long texflusha;
-    /* 0xC0 */ unsigned long tex0;
-    /* 0xC8 */ unsigned long tex0a;
-    /* 0xD0 */ unsigned long scissor;
-    /* 0xD8 */ unsigned long scissora;
-    /* 0xE0 */ unsigned long uv0;
-    /* 0xE8 */ unsigned long uv0a;
-    /* 0xF0 */ unsigned long xyz0;
-    /* 0xF8 */ unsigned long xyz0a;
-    /* 0x100 */ unsigned long uv1;
-    /* 0x108 */ unsigned long uv1a;
-    /* 0x110 */ unsigned long xyz1;
-    /* 0x118 */ unsigned long xyz1a;
+    /* 0x20 */ ulong g0Tag[2];
+    /* 0x30 */ ulong frame;
+    /* 0x38 */ ulong framea;
+    /* 0x40 */ ulong zbuf;
+    /* 0x48 */ ulong zbufa;
+    /* 0x50 */ ulong fba;
+    /* 0x58 */ ulong fbaa;
+    /* 0x60 */ ulong xyoffset;
+    /* 0x68 */ ulong xyoffseta;
+    /* 0x70 */ ulong tex1;
+    /* 0x78 */ ulong tex1a;
+    /* 0x80 */ ulong clamp;
+    /* 0x88 */ ulong clampa;
+    /* 0x90 */ ulong test;
+    /* 0x98 */ ulong testa;
+    /* 0xA0 */ ulong rgbaq;
+    /* 0xA8 */ ulong rgbaqa;
+    /* 0xB0 */ ulong texflush;
+    /* 0xB8 */ ulong texflusha;
+    /* 0xC0 */ ulong tex0;
+    /* 0xC8 */ ulong tex0a;
+    /* 0xD0 */ ulong scissor;
+    /* 0xD8 */ ulong scissora;
+    /* 0xE0 */ ulong uv0;
+    /* 0xE8 */ ulong uv0a;
+    /* 0xF0 */ ulong xyz0;
+    /* 0xF8 */ ulong xyz0a;
+    /* 0x100 */ ulong uv1;
+    /* 0x108 */ ulong uv1a;
+    /* 0x110 */ ulong xyz1;
+    /* 0x118 */ ulong xyz1a;
 } __attribute__((aligned(16))); /* size 0x120 */
 
 // Fills the shadow buffer with a sprite
 class ftb_Packet {
 public:
-    /* 0x00 */ unsigned long nextTag;
+    /* 0x00 */ ulong nextTag;
     /* 0x08 */ unsigned int nextTagP[2];
     /* 0x10 */ unsigned int vif0Tag[4];
     /* 0x20 */ sceGifTag g0Tag;
-    /* 0x30 */ unsigned long frame;
-    /* 0x38 */ unsigned long framea;
-    /* 0x40 */ unsigned long xyoffset;
-    /* 0x48 */ unsigned long xyoffseta;
-    /* 0x50 */ unsigned long fba;
-    /* 0x58 */ unsigned long fbaa;
-    /* 0x60 */ unsigned long test;
-    /* 0x68 */ unsigned long testa;
-    /* 0x70 */ unsigned long zbuf;
-    /* 0x78 */ unsigned long zbufa;
-    /* 0x80 */ unsigned long alpha;
-    /* 0x88 */ unsigned long alphaa;
-    /* 0x90 */ unsigned long rgbaq;
-    /* 0x98 */ unsigned long rgbaqa;
-    /* 0xA0 */ unsigned long scissor;
-    /* 0xA8 */ unsigned long scissora;
-    /* 0xB0 */ unsigned long xyz0;
-    /* 0xB8 */ unsigned long xyz0a;
-    /* 0xC0 */ unsigned long xyz1;
-    /* 0xC8 */ unsigned long xyz1a;
+    /* 0x30 */ ulong frame;
+    /* 0x38 */ ulong framea;
+    /* 0x40 */ ulong xyoffset;
+    /* 0x48 */ ulong xyoffseta;
+    /* 0x50 */ ulong fba;
+    /* 0x58 */ ulong fbaa;
+    /* 0x60 */ ulong test;
+    /* 0x68 */ ulong testa;
+    /* 0x70 */ ulong zbuf;
+    /* 0x78 */ ulong zbufa;
+    /* 0x80 */ ulong alpha;
+    /* 0x88 */ ulong alphaa;
+    /* 0x90 */ ulong rgbaq;
+    /* 0x98 */ ulong rgbaqa;
+    /* 0xA0 */ ulong scissor;
+    /* 0xA8 */ ulong scissora;
+    /* 0xB0 */ ulong xyz0;
+    /* 0xB8 */ ulong xyz0a;
+    /* 0xC0 */ ulong xyz1;
+    /* 0xC8 */ ulong xyz1a;
 } __attribute__((aligned(16))); /* size 0xd0 */
 
 class fsb_Sprite {
 public:
-    /* 0x00 */ unsigned long uv0;
-    /* 0x08 */ unsigned long uv0a;
-    /* 0x10 */ unsigned long xyz0;
-    /* 0x18 */ unsigned long xyz0a;
-    /* 0x20 */ unsigned long uv1;
-    /* 0x28 */ unsigned long uv1a;
-    /* 0x30 */ unsigned long xyz1;
-    /* 0x38 */ unsigned long xyz1a;
+    /* 0x00 */ ulong uv0;
+    /* 0x08 */ ulong uv0a;
+    /* 0x10 */ ulong xyz0;
+    /* 0x18 */ ulong xyz0a;
+    /* 0x20 */ ulong uv1;
+    /* 0x28 */ ulong uv1a;
+    /* 0x30 */ ulong xyz1;
+    /* 0x38 */ ulong xyz1a;
 }; /* size 0x40 */
 
 // Clears the shadow buffer to one alpha level
 class fsb_Packet {
 public:
-    /* 0x00 */ unsigned long nextTag;
+    /* 0x00 */ ulong nextTag;
     /* 0x08 */ unsigned int nextTagP[2];
     /* 0x10 */ unsigned int vif0Tag[4];
-    /* 0x20 */ unsigned long f1Tag[2];
-    /* 0x30 */ unsigned long frame;
-    /* 0x38 */ unsigned long framea;
-    /* 0x40 */ unsigned long zbuf;
-    /* 0x48 */ unsigned long zbufa;
-    /* 0x50 */ unsigned long xyoffset;
-    /* 0x58 */ unsigned long xyoffseta;
-    /* 0x60 */ unsigned long scissor;
-    /* 0x68 */ unsigned long scissora;
-    /* 0x70 */ unsigned long fba;
-    /* 0x78 */ unsigned long fbaa;
-    /* 0x80 */ unsigned long texflush;
-    /* 0x88 */ unsigned long texflusha;
-    /* 0x90 */ unsigned long texa;
-    /* 0x98 */ unsigned long texaa;
-    /* 0xA0 */ unsigned long tex0;
-    /* 0xA8 */ unsigned long tex0a;
-    /* 0xB0 */ unsigned long tex1;
-    /* 0xB8 */ unsigned long tex1a;
-    /* 0xC0 */ unsigned long test;
-    /* 0xC8 */ unsigned long testa;
-    /* 0xD0 */ unsigned long alpha;
-    /* 0xD8 */ unsigned long alphaa;
-    /* 0xE0 */ unsigned long rgbaq;
-    /* 0xE8 */ unsigned long rgbaqa;
+    /* 0x20 */ ulong f1Tag[2];
+    /* 0x30 */ ulong frame;
+    /* 0x38 */ ulong framea;
+    /* 0x40 */ ulong zbuf;
+    /* 0x48 */ ulong zbufa;
+    /* 0x50 */ ulong xyoffset;
+    /* 0x58 */ ulong xyoffseta;
+    /* 0x60 */ ulong scissor;
+    /* 0x68 */ ulong scissora;
+    /* 0x70 */ ulong fba;
+    /* 0x78 */ ulong fbaa;
+    /* 0x80 */ ulong texflush;
+    /* 0x88 */ ulong texflusha;
+    /* 0x90 */ ulong texa;
+    /* 0x98 */ ulong texaa;
+    /* 0xA0 */ ulong tex0;
+    /* 0xA8 */ ulong tex0a;
+    /* 0xB0 */ ulong tex1;
+    /* 0xB8 */ ulong tex1a;
+    /* 0xC0 */ ulong test;
+    /* 0xC8 */ ulong testa;
+    /* 0xD0 */ ulong alpha;
+    /* 0xD8 */ ulong alphaa;
+    /* 0xE0 */ ulong rgbaq;
+    /* 0xE8 */ ulong rgbaqa;
     /* 0xF0 */ fsb_Sprite sp[1];
 } __attribute__((aligned(16))); /* size 0x130 */
 
 class BuffTransShdSprite {
 public:
-    /* 0x00 */ unsigned long clamp;
-    /* 0x08 */ unsigned long clampa;
-    /* 0x10 */ unsigned long uv0;
-    /* 0x18 */ unsigned long uv0a;
-    /* 0x20 */ unsigned long xyz0;
-    /* 0x28 */ unsigned long xyz0a;
-    /* 0x30 */ unsigned long uv1;
-    /* 0x38 */ unsigned long uv1a;
-    /* 0x40 */ unsigned long xyz1;
-    /* 0x48 */ unsigned long xyz1a;
+    /* 0x00 */ ulong clamp;
+    /* 0x08 */ ulong clampa;
+    /* 0x10 */ ulong uv0;
+    /* 0x18 */ ulong uv0a;
+    /* 0x20 */ ulong xyz0;
+    /* 0x28 */ ulong xyz0a;
+    /* 0x30 */ ulong uv1;
+    /* 0x38 */ ulong uv1a;
+    /* 0x40 */ ulong xyz1;
+    /* 0x48 */ ulong xyz1a;
 }; /* size 0x50 */
 
 // Shadow buffer over the frame, once per blur copy
 class BuffTransShdPacket {
 public:
-    /* 0x00 */ unsigned long nextTag;
+    /* 0x00 */ ulong nextTag;
     /* 0x08 */ unsigned int nextTagP[2];
     /* 0x10 */ unsigned int vif0Tag[4];
-    /* 0x20 */ unsigned long f1Tag[2];
-    /* 0x30 */ unsigned long texflush;
-    /* 0x38 */ unsigned long texflusha;
-    /* 0x40 */ unsigned long texa;
-    /* 0x48 */ unsigned long texaa;
-    /* 0x50 */ unsigned long tex0;
-    /* 0x58 */ unsigned long tex0a;
-    /* 0x60 */ unsigned long tex1;
-    /* 0x68 */ unsigned long tex1a;
-    /* 0x70 */ unsigned long test;
-    /* 0x78 */ unsigned long testa;
-    /* 0x80 */ unsigned long alpha;
-    /* 0x88 */ unsigned long alphaa;
-    /* 0x90 */ unsigned long rgbaq;
-    /* 0x98 */ unsigned long rgbaqa;
-    /* 0xA0 */ unsigned long zbuf;
-    /* 0xA8 */ unsigned long zbufa;
+    /* 0x20 */ ulong f1Tag[2];
+    /* 0x30 */ ulong texflush;
+    /* 0x38 */ ulong texflusha;
+    /* 0x40 */ ulong texa;
+    /* 0x48 */ ulong texaa;
+    /* 0x50 */ ulong tex0;
+    /* 0x58 */ ulong tex0a;
+    /* 0x60 */ ulong tex1;
+    /* 0x68 */ ulong tex1a;
+    /* 0x70 */ ulong test;
+    /* 0x78 */ ulong testa;
+    /* 0x80 */ ulong alpha;
+    /* 0x88 */ ulong alphaa;
+    /* 0x90 */ ulong rgbaq;
+    /* 0x98 */ ulong rgbaqa;
+    /* 0xA0 */ ulong zbuf;
+    /* 0xA8 */ ulong zbufa;
     /* 0xB0 */ BuffTransShdSprite sp[1];
 } __attribute__((aligned(16))); /* size 0xb0 + 0x50 per copy */
 
-extern unsigned long alphaBlendTbl[];
+extern ulong alphaBlendTbl[];
 
 static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char tw, unsigned char th, unsigned int color, int alpha, unsigned int mask);
 
@@ -369,12 +369,12 @@ public:
     /* 0x190 */ float n[4];
     /* 0x1A0 */ float clipXY[4];
     /* 0x1B0 */ float clipZ[4];
-    /* 0x1C0 */ unsigned long alpha0;
-    /* 0x1C8 */ unsigned long alpha1;
-    /* 0x1D0 */ unsigned long alpha2;
-    /* 0x1D8 */ unsigned long color0;
-    /* 0x1E0 */ unsigned long color1;
-    /* 0x1E8 */ unsigned long color2;
+    /* 0x1C0 */ ulong alpha0;
+    /* 0x1C8 */ ulong alpha1;
+    /* 0x1D0 */ ulong alpha2;
+    /* 0x1D8 */ ulong color0;
+    /* 0x1E0 */ ulong color1;
+    /* 0x1E8 */ ulong color2;
     /* 0x1F0 */ ccShadowPacket* shd;
     /* 0x200 */ float spos[4] __attribute__((aligned(16)));
     /* 0x210 */ unsigned char nchk[494];
@@ -389,16 +389,16 @@ public:
     /* 0x30 */ float clipMin[4];
     /* 0x40 */ float clipMax[4];
     /* 0x50 */ float local_screen[4][4];
-    /* 0x90 */ unsigned long gtag0[2];
-    /* 0xA0 */ unsigned long gtag1[2];
-    /* 0xB0 */ unsigned long color0;
-    /* 0xB8 */ unsigned long color0a;
-    /* 0xC0 */ unsigned long color1;
-    /* 0xC8 */ unsigned long color1a;
-    /* 0xD0 */ unsigned long alpha0;
-    /* 0xD8 */ unsigned long alpha0a;
-    /* 0xE0 */ unsigned long alpha1;
-    /* 0xE8 */ unsigned long alpha1a;
+    /* 0x90 */ ulong gtag0[2];
+    /* 0xA0 */ ulong gtag1[2];
+    /* 0xB0 */ ulong color0;
+    /* 0xB8 */ ulong color0a;
+    /* 0xC0 */ ulong color1;
+    /* 0xC8 */ ulong color1a;
+    /* 0xD0 */ ulong alpha0;
+    /* 0xD8 */ ulong alpha0a;
+    /* 0xE0 */ ulong alpha1;
+    /* 0xE8 */ ulong alpha1a;
     /* 0xF0 */ float lightNormal[4];
     /* 0x100 */ float shadowVector[4];
 }; /* size 0x110 */
@@ -498,9 +498,9 @@ inline void CopyIVector(int* dst, int* src)
 
 inline void OuterProductIVector(int* dst, int* a, int* b)
 {
-    long x = (long)a[1] * (long)b[2] - (long)a[2] * (long)b[1];
-    long y = (long)a[2] * (long)b[0] - (long)a[0] * (long)b[2];
-    long z = (long)a[0] * (long)b[1] - (long)a[1] * (long)b[0];
+    slong x = (slong)a[1] * (slong)b[2] - (slong)a[2] * (slong)b[1];
+    slong y = (slong)a[2] * (slong)b[0] - (slong)a[0] * (slong)b[2];
+    slong z = (slong)a[0] * (slong)b[1] - (slong)a[1] * (slong)b[0];
 
     dst[0] = x;
     dst[1] = y;
@@ -510,9 +510,9 @@ inline void OuterProductIVector(int* dst, int* a, int* b)
 // 12-bit fixed point, so the product is shifted back
 inline void OuterProductIVector12(int* dst, int* a, int* b)
 {
-    long x = (long)a[1] * (long)b[2] - (long)a[2] * (long)b[1];
-    long y = (long)a[2] * (long)b[0] - (long)a[0] * (long)b[2];
-    long z = (long)a[0] * (long)b[1] - (long)a[1] * (long)b[0];
+    slong x = (slong)a[1] * (slong)b[2] - (slong)a[2] * (slong)b[1];
+    slong y = (slong)a[2] * (slong)b[0] - (slong)a[0] * (slong)b[2];
+    slong z = (slong)a[0] * (slong)b[1] - (slong)a[1] * (slong)b[0];
 
     dst[0] = x >> 12;
     dst[1] = y >> 12;
@@ -597,7 +597,7 @@ static void SetShadowWork2(Spad00* s, int nNum, ccChunkIndex*)
             }
 
             CopyIVector(s->in1, s->inTbl[s->wTbl[i].idn1]);
-            if ((long)s->in1[0] * (long)s->iv3[0] + (long)s->in1[1] * (long)s->iv3[1] + (long)s->in1[2] * (long)s->iv3[2] < 0) {
+            if ((slong)s->in1[0] * (slong)s->iv3[0] + (slong)s->in1[1] * (slong)s->iv3[1] + (slong)s->in1[2] * (slong)s->iv3[2] < 0) {
                 s->nf0++;
                 OuterProductIVector12(s->in1, s->in1, s->in);
                 s->in1[3] = 1;
@@ -809,8 +809,8 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
 
             v1->vif[0] = 0x11000000;
             v1->vif[1] = 0x6C01C000;
-            *(unsigned long*)&v1->vif[2] = unum | 0x5121C00000008000;
-            *(unsigned long*)&v1->vif[4] = 0x555EE;
+            *(ulong*)&v1->vif[2] = unum | 0x5121C00000008000;
+            *(ulong*)&v1->vif[4] = 0x555EE;
             v1->vif[6] = 0;
             v1->vif[7] = ((unum * 3) << 16) | 0x7D008001;
             pd = (ccShadowDmaPoly*)(v1 + 1);
@@ -827,7 +827,7 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
 
             v2 = (sdpVif2*)pd;
             v2->vif[0] = 0x10000000;
-            v2->vif[1] = 0x14000000 | ((int)D_2F78 >> 3);
+            v2->vif[1] = 0x14000000 | ((spointer)D_2F78 >> 3);
             v2->vif[2] = 0;
             v2->vif[3] = 0;
             v1 = (sdpVif1*)(v2 + 1);
@@ -854,8 +854,8 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
 
                 sv1->vif[0] = 0x11000000;
                 sv1->vif[1] = 0x6C01C000;
-                *(unsigned long*)&sv1->vif[2] = unum | 0x6122400000008000;
-                *(unsigned long*)&sv1->vif[4] = 0x5555EE;
+                *(ulong*)&sv1->vif[2] = unum | 0x6122400000008000;
+                *(ulong*)&sv1->vif[4] = 0x5555EE;
                 sv1->vif[6] = 0;
                 sv1->vif[7] = ((unum * 2) << 16) | 0x6D008001;
                 sd = (ccShadowDmaSide*)(sv1 + 1);
@@ -870,7 +870,7 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
 
                 sv2 = (sdsVif2*)sd;
                 sv2->vif[0] = 0x10000000;
-                sv2->vif[1] = 0x14000000 | ((int)D_3208 >> 3);
+                sv2->vif[1] = 0x14000000 | ((spointer)D_3208 >> 3);
                 sv2->vif[2] = 0;
                 sv2->vif[3] = 0;
                 sv1 = (sdsVif1*)(sv2 + 1);
@@ -952,7 +952,7 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
     sceVu0CopyVector(s->bbox[0], bbox->vertex[0]);
     sceVu0CopyVector(s->bbox[1], bbox->vertex[1]);
     sceVu0ScaleVector(s->bbox[2], s->ln, ccDrawEnv::active->shadowLength);
-    bf = _ccCheckBoundingBoxEx(s->bbox, view, s->ls, (int)D_0 >> 3);
+    bf = _ccCheckBoundingBoxEx(s->bbox, view, s->ls, (spointer)D_0 >> 3);
     if (bf) {
         sceVu0UnitMatrix(s->m0);
         s->m0[0][0] = s->m0[1][1] = s->m0[2][2] = vertexScale;
@@ -990,20 +990,20 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
         s->shd = shd;
         switch (shd->type) {
         case 1:
-            s->color0 = 0x80000001UL;
-            s->color1 = 0x80000001UL;
+            s->color0 = (ulong)0x80000001;
+            s->color1 = (ulong)0x80000001;
             s->alpha0 = alphaBlendTbl[1];
             s->alpha1 = alphaBlendTbl[2];
             break;
         case 2:
-            s->color0 = 0x80000040UL;
-            s->color1 = 0x80004000UL;
+            s->color0 = (ulong)0x80000040;
+            s->color1 = (ulong)0x80004000;
             s->alpha0 = alphaBlendTbl[1];
             s->alpha1 = alphaBlendTbl[1];
             break;
         case 3:
-            s->color0 = 0x800000FFUL;
-            s->color1 = 0x80000000UL;
+            s->color0 = (ulong)0x800000FF;
+            s->color1 = (ulong)0x80000000;
             s->alpha0 = alphaBlendTbl[0];
             s->alpha1 = alphaBlendTbl[1];
             break;
@@ -1048,9 +1048,9 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
             pk->d0.up.clipMax[2] = 0.0f;
             pk->d0.up.clipMax[3] = view->bboxClipMax[3];
             sceVu0CopyMatrix(pk->d0.up.local_screen, s->ls);
-            pk->d0.up.gtag0[0] = 0x8002 | (0x1122C000UL << 32);
+            pk->d0.up.gtag0[0] = 0x8002 | ((ulong)0x1122C000 << 32);
             pk->d0.up.gtag0[1] = 0xEEEEEEEEEEEEEEEE;
-            pk->d0.up.gtag1[0] = (int)mmat->dmaTagSize | (0x10000000UL << 32);
+            pk->d0.up.gtag1[0] = (int)mmat->dmaTagSize | ((ulong)0x10000000 << 32);
             pk->d0.up.gtag1[1] = 5;
             pk->d0.up.color0 = s->color0;
             pk->d0.up.color1 = s->color1;
@@ -1060,7 +1060,7 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
             pk->d0.up.alpha0a = pk->d0.up.alpha1a = 0x43;
             sceVu0CopyVector(pk->d0.up.lightNormal, s->ln);
             sceVu0CopyVector(pk->d0.up.shadowVector, s->sv);
-            pk->d0.vifTag1[0] = 0x14000000 | ((int)D_2E90 >> 3);
+            pk->d0.vifTag1[0] = 0x14000000 | ((spointer)D_2E90 >> 3);
             pk->d0.vifTag1[1] = 0;
             pk->d0.vifTag1[2] = 0;
             pk->d0.vifTag1[3] = 0;
@@ -1070,7 +1070,7 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
         }
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, short tpsm, unsigned char tw, unsigned char th)
 {
@@ -1094,24 +1094,24 @@ void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, shor
     h = 1 << th;
     tbw0 = (short)(1 << tw) < 64 ? 1 : (short)(1 << tw) / 64;
     pk->g0Tag[1] = 0xEEEEEEEEEEEEEEEE;
-    pk->g0Tag[0] = 0x8007 | (0x10000000UL << 32);
+    pk->g0Tag[0] = 0x8007 | ((ulong)0x10000000 << 32);
     if (type == 2 || type == 3) {
-        pk->frame = (long)(tbp0 / 32) | ((long)tbw0 << 16) | ((long)tpsm << 24);
+        pk->frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24);
     }
     else {
-        pk->frame = (long)(tbp0 / 32) | ((long)tbw0 << 16) | ((long)tpsm << 24) | (0xFF000000UL << 32);
+        pk->frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24) | ((ulong)0xFF000000 << 32);
     }
 
     pk->framea = 0x4D;
-    pk->zbuf = (long)(zbp0 / 32) | (0x30000000 | ((long)1 << 32));
+    pk->zbuf = (slong)(zbp0 / 32) | (0x30000000 | ((slong)1 << 32));
     pk->zbufa = 0x4F;
     pk->fba = 0;
     pk->fbaa = 0x4B;
-    pk->xyoffset = (long)(0x8000 - (short)(1 << tw) * 8) | ((long)(0x8000 - h * 8) << 32);
+    pk->xyoffset = (slong)(0x8000 - (short)(1 << tw) * 8) | ((slong)(0x8000 - h * 8) << 32);
     pk->xyoffseta = 0x19;
-    pk->scissor = ((long)((short)(1 << tw) - 1) << 16) | ((long)(h - 1) << 48);
+    pk->scissor = ((slong)((short)(1 << tw) - 1) << 16) | ((slong)(h - 1) << 48);
     pk->scissora = 0x41;
-    pk->rgbaq = (0x8000UL << 16) | 0x10 | (0x3F800000UL << 32);
+    pk->rgbaq = ((ulong)0x8000 << 16) | 0x10 | ((ulong)0x3F800000 << 32);
     pk->rgbaqa = 1;
     pk->test = 0x70000;
     pk->testa = 0x48;
@@ -1155,10 +1155,10 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
     h = 1 << th;
     tbw0 = (short)(1 << tw) < 64 ? 1 : (short)(1 << tw) / 64;
     pk->g0Tag[1] = 0xEEEEEEEEEEEEEEEE;
-    pk->g0Tag[0] = 0x800F | (0x118B4000UL << 32);
-    pk->frame = (long)(tbp0 / 32) | ((long)tbw0 << 16) | ((long)tpsm << 24) | ((unsigned long)mask << 32);
+    pk->g0Tag[0] = 0x800F | ((ulong)0x118B4000 << 32);
+    pk->frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24) | ((ulong)mask << 32);
     pk->framea = 0x4D;
-    pk->zbuf = (long)1 << 32;
+    pk->zbuf = (slong)1 << 32;
     pk->zbufa = 0x4F;
     pk->fba = 0;
     pk->fbaa = 0x4B;
@@ -1168,34 +1168,34 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
     pk->tex1a = 0x15;
     pk->clamp = 5;
     pk->clampa = 9;
-    pk->rgbaq = 0x80808080 | (0x3F800000UL << 32);
+    pk->rgbaq = 0x80808080 | ((ulong)0x3F800000 << 32);
     pk->rgbaqa = 1;
     pk->test = 0x30000;
     pk->testa = 0x48;
     pk->texflush = 0;
     pk->texflusha = 0x3F;
-    pk->tex0 = ((long)sbp0 | ((long)sbw0 << 14) | ((long)spsm << 20)) | (0x64000000 | ((long)6 << 32));
+    pk->tex0 = ((slong)sbp0 | ((slong)sbw0 << 14) | ((slong)spsm << 20)) | (0x64000000 | ((slong)6 << 32));
     pk->tex0a = 7;
-    pk->scissor = ((long)((short)(1 << tw) - 1) << 16) | ((long)(h - 1) << 48);
+    pk->scissor = ((slong)((short)(1 << tw) - 1) << 16) | ((slong)(h - 1) << 48);
     pk->scissora = 0x41;
-    pk->uv0 = wpos[0] | ((long)wpos[1] << 16);
+    pk->uv0 = wpos[0] | ((slong)wpos[1] << 16);
     pk->uv0a = 3;
     pk->xyz0 = 0;
     pk->xyz0a = 0xD;
-    pk->uv1 = wpos[2] | ((long)wpos[3] << 16);
+    pk->uv1 = wpos[2] | ((slong)wpos[3] << 16);
     pk->uv1a = 3;
-    pk->xyz1 = ((short)(1 << tw) << 4) | ((long)(h << 4) << 16);
+    pk->xyz1 = ((short)(1 << tw) << 4) | ((slong)(h << 4) << 16);
     pk->xyz1a = 5;
 }
 
 static inline void SetFillTag(sceGifTag* tag, int alpha)
 {
-    ((unsigned long*)tag)[1] = 0xEEEEEEEEEEEEEEEE;
+    ((ulong*)tag)[1] = 0xEEEEEEEEEEEEEEEE;
     if (alpha == -1) {
-        *(unsigned long*)tag = 0x800A | (0x11034000UL << 32);
+        *(ulong*)tag = 0x800A | ((ulong)0x11034000 << 32);
     }
     else {
-        *(unsigned long*)tag = 0x800A | (0x11234000UL << 32);
+        *(ulong*)tag = 0x800A | ((ulong)0x11234000 << 32);
     }
 }
 
@@ -1221,7 +1221,7 @@ static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char 
     h = 1 << th;
     tbw0 = (short)(1 << tw) < 64 ? 1 : (short)(1 << tw) >> 6;
     SetFillTag(&pk->g0Tag, alpha);
-    pk->frame = (long)(tbp0 / 32) | ((long)tbw0 << 16) | ((long)tpsm << 24) | ((unsigned long)mask << 32);
+    pk->frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24) | ((ulong)mask << 32);
     pk->framea = 0x4D;
     pk->xyoffset = 0;
     pk->xyoffseta = 0x19;
@@ -1229,17 +1229,17 @@ static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char 
     pk->fbaa = 0x4B;
     pk->test = 0x30000;
     pk->testa = 0x48;
-    pk->zbuf = (long)1 << 32;
+    pk->zbuf = (slong)1 << 32;
     pk->zbufa = 0x4F;
     pk->alpha = alpha == -1 ? 0 : alphaBlendTbl[alpha];
     pk->alphaa = 0x43;
-    pk->rgbaq = color | (0x3F800000UL << 32);
+    pk->rgbaq = color | ((ulong)0x3F800000 << 32);
     pk->rgbaqa = 1;
-    pk->scissor = ((long)((short)(1 << tw) - 1) << 16) | ((long)(h - 1) << 48);
+    pk->scissor = ((slong)((short)(1 << tw) - 1) << 16) | ((slong)(h - 1) << 48);
     pk->scissora = 0x41;
     pk->xyz0 = 0;
     pk->xyz0a = 0xD;
-    pk->xyz1 = ((short)(1 << tw) << 4) | ((long)(h << 4) << 16);
+    pk->xyz1 = ((short)(1 << tw) << 4) | ((slong)(h << 4) << 16);
     pk->xyz1a = 5;
 }
 
@@ -1284,7 +1284,7 @@ void ccShadowPacket::TransShadowTex(int flag)
     tbw0 = w < 64 ? 1 : w >> 6;
     tbp0 = buffAdrs;
     layer.view->GetScreenClip(spos);
-    pk->f1Tag[0] = ((num * sizeof(BuffTransShdSprite) + 0x80) >> 4) | (0x8000 | (0x10AB4000UL << 32));
+    pk->f1Tag[0] = ((num * sizeof(BuffTransShdSprite) + 0x80) >> 4) | (0x8000 | ((ulong)0x10AB4000 << 32));
     pk->f1Tag[1] = 0xEEEEEEEEEEEEEEEE;
     pk->texflusha = 0x3F;
     pk->texaa = 0x3B;
@@ -1359,7 +1359,7 @@ void ccShadowPacket::FillShadowBuff(unsigned char alpha)
     tbw0 = w < 64 ? 1 : w >> 6;
     tbp0 = buffAdrs;
     pk->f1Tag[1] = 0xEEEEEEEEEEEEEEEE;
-    pk->f1Tag[0] = 0x8010 | (0x118B4000UL << 32);
+    pk->f1Tag[0] = 0x8010 | ((ulong)0x118B4000 << 32);
     pk->framea = 0x4D;
     pk->zbufa = 0x4F;
     pk->xyoffseta = 0x19;
@@ -1445,7 +1445,7 @@ void ccShadowPacket::SetShadowPacket()
     }
 
     plistNum = 0;
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 
 void ccShadowPacket::SetShadowPacketAll()

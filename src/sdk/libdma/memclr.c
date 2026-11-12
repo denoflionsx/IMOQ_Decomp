@@ -172,7 +172,7 @@ int sceDmaPutEnv(sceDmaEnv* env)
 
     pcr = ((unsigned int)env->express << 16) | env->notify;
     sqwc = ((unsigned int)env->tqwc << 16) | env->sqwc;
-    rbor = (unsigned int)env->rbadr;
+    rbor = (upointer)env->rbadr;
     rbsr = env->rbmsk;
     *D_CTRL = ctrl;
     *D_PCR = pcr;
@@ -194,7 +194,7 @@ void* sceDmaPutStallAddr(void* addr)
     void* old = (void*)*D_STADR;
 
     if (addr != (void*)-1) {
-        *D_STADR = (unsigned int)addr;
+        *D_STADR = (upointer)addr;
     }
 
     return old;
@@ -291,14 +291,14 @@ int sceDmaSync(sceDmaChan* d, int mode, int timeout)
 int sceDmaWatch(sceDmaChan* d, void* addr, int mode, int timeout)
 {
     if (mode == 1) {
-        return (unsigned int)BUS(d)->madr < (unsigned int)addr;
+        return (upointer)BUS(d)->madr < (upointer)addr;
     }
 
     if (timeout == 0) {
         timeout = 0x1000000;
     }
 
-    while ((unsigned int)BUS(d)->madr < (unsigned int)addr) {
+    while ((upointer)BUS(d)->madr < (upointer)addr) {
         if (--timeout < 0) {
             printf("libdma: sync timeout\n");
             dmaTimeout(d);

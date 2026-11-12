@@ -664,9 +664,9 @@ unsigned int fieldrand(unsigned int range)
 }
 
 // VU0 float to signed 12-bit fixed point
-inline long Ftoi12(float f)
+inline slong Ftoi12(float f)
 {
-    long fixed_point;
+    slong fixed_point;
 
     __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0"
                      : "=r"(fixed_point) : "r"(f));
@@ -1255,7 +1255,7 @@ void WORLD_MAN::RequestCCS(int f)
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
-    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
 }
 
 void WORLD_MAN::RoomSelect(int floor, int block)
@@ -1595,7 +1595,7 @@ void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
             wordparam->weather = areaInfo->bgnum;
         }
 
-        if (eventAreaNumber == 71 && (saveData->eventFlag[217] & (1L << 62))) {
+        if (eventAreaNumber == 71 && (saveData->eventFlag[217] & ((slong)1 << 62))) {
             wordparam->enemyOfs = 119;
             wordparam->itemOfs = 119;
         }

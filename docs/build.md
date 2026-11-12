@@ -171,9 +171,14 @@ ninja modern
 
 Each linked C and C++ unit compiles to `build/modern/<source>.o` for the R5900; see `MODERN_FLAGS` and
 `MODERN_COMPILERS` in `configure.py`. The matching build is unchanged, and nothing links these objects yet.
-They use retail's ABI, the EABI with 64-bit registers, so arguments travel in retail's registers. GCC cannot
-pair that ABI's 32-bit pointers with the EE's 64-bit `long`: C++ units get a 64-bit `long` from the prefix
-`tools/buildtools/ee_long.h`; C units keep GCC's 32-bit `long`.
+They use retail's ABI, the EABI with 64-bit registers, so arguments travel in retail's registers.
+
+`include/types.h` names the types whose retail meaning a current compiler does not share and selects each by
+compiler: `slong`/`ulong` for the EE's 64-bit `long`, `spointer`/`upointer` for an integer that holds an
+address, `ssize`/`usize` for object sizes, and `u128` (Sony's `u_long128`) for the 128-bit integer. For MWCC
+and EE GCC each is the type the code had before. Write them instead of `long`, of `int` for an address, and
+of an `L` suffix (`(slong)1 << n`). A 64-bit front end, such as
+`clang --target=mips64el-unknown-elf -mabi=n64 -fsyntax-only`, reports the casts that still assume 32-bit pointers.
 
 `MODERN_BLOCKED` lists the units GCC rejects, by blocker. Their edges exist, so
 `ninja build/modern/src/system/thread.cpp.o` shows one unit's errors.

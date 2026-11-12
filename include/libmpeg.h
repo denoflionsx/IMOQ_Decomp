@@ -1,16 +1,18 @@
 #ifndef LIBMPEG_H
 #define LIBMPEG_H
 
+#include "types.h"
+
 typedef struct {
     int width;
     int height;
     int frameCount;
-    long pts;
-    long dts;
-    unsigned long flags;
-    long pts2nd;
-    long dts2nd;
-    unsigned long flags2nd;
+    slong pts;
+    slong dts;
+    ulong flags;
+    slong pts2nd;
+    slong dts2nd;
+    ulong flags2nd;
     void* sys;
 } sceMpeg; /* size 0x48 */
 
@@ -31,8 +33,8 @@ typedef struct {
 
 typedef struct {
     sceMpegCbType type;
-    long pts;
-    long dts;
+    slong pts;
+    slong dts;
 } sceMpegCbDataTimeStamp; /* size 0x18 */
 
 typedef struct {
@@ -40,8 +42,8 @@ typedef struct {
     unsigned char* header;
     unsigned char* data;
     unsigned int len;
-    long pts;
-    long dts;
+    slong pts;
+    slong dts;
 } sceMpegCbDataStr; /* size 0x20 */
 
 typedef union {

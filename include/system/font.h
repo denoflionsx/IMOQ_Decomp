@@ -9,8 +9,8 @@ class ccBltData;
 class ccFont : public ccSprite {
 public:
     void SetType(int t);
-    void MakeNum(int t, int clm, unsigned long num);
-    void MakeSignedNum(int clm, long num);
+    void MakeNum(int t, int clm, ulong num);
+    void MakeSignedNum(int clm, slong num);
 
     void Scale(float sx, float sy)
     {

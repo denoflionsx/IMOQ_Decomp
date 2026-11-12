@@ -54,7 +54,7 @@ inline int GetParam(ccTscb* t, int i)
     return t->param[i];
 }
 
-inline void SetParam(ccTscb* t, int i, int v)
+inline void SetParam(ccTscb* t, int i, spointer v)
 {
     t->param[i] = v;
 }
@@ -78,7 +78,7 @@ inline void SetEnableReset(ccGame* g, int v)
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
-    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
 }
 
 // FAKEMATCH: arena
@@ -624,7 +624,7 @@ void Audio_control::ChangeWeve()
         NO = WaveList[listNO]->NO;
         if (NO != NowNum && loadFlag != 1) {
             bgmLoad = ccStartThread(BgmRead, 0x10, 0x800);
-            SetParam(bgmLoad, 0, reinterpret_cast<int>(&Wave[NO]));
+            SetParam(bgmLoad, 0, reinterpret_cast<spointer>(&Wave[NO]));
             SetParam(bgmLoad, 1, 0);
             SetParam(bgmLoad, 2, NowNum);
             loadFlag = 1;

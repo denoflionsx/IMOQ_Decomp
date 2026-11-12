@@ -71,7 +71,7 @@ public:
     /* 0x60 */ class ccMmatChunk mmat[0];
 };
 
-extern unsigned long alphaBlendTbl[];
+extern ulong alphaBlendTbl[];
 
 class ccObjChunk : public ccCoordChunk {
 public:
@@ -212,16 +212,16 @@ public:
 class ccModel_MaterialPacket {
 public:
     /* 0x00 */ _sceDmaTag nextTag;
-    /* 0x10 */ unsigned long gtag0[2];
-    /* 0x20 */ unsigned long gtagData[8][2];
+    /* 0x10 */ ulong gtag0[2];
+    /* 0x20 */ ulong gtagData[8][2];
     /* 0xA0 */ unsigned int vtag0[12];
 }; /* size 0xd0 */
 
 class ccModel_MatrixD0 {
 public:
     /* 0x000 */ _sceDmaTag nextTag;
-    /* 0x010 */ unsigned long gtag0[2];
-    /* 0x020 */ unsigned long gtagData[1][2];
+    /* 0x010 */ ulong gtag0[2];
+    /* 0x020 */ ulong gtagData[1][2];
     /* 0x030 */ unsigned int vtag0[4];
     /* 0x040 */ float localScreen[4][4];
     /* 0x080 */ float lightColor[4][4];
@@ -284,7 +284,7 @@ class ccDma {
 public:
     union {
         u_long128 ul128;
-        unsigned long ul64[2];
+        ulong ul64[2];
         unsigned int ul32[4];
         _sceDmaTag dmaTag;
         sceGifTag gifTag;
@@ -409,7 +409,7 @@ void ccClutChunk::Init(ccChunkIndex* index, ccClutChunkDesc* desc)
     bltGrpChunk = 0;
     dupBltData = 0;
     dupGrpChunk = 0;
-    *(unsigned long*)&tex0 = SCE_GS_SET_TEX0(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
+    *(ulong*)&tex0 = SCE_GS_SET_TEX0(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
     SetBltData(desc);
 }
 #pragma schedule on
@@ -530,10 +530,10 @@ void ccTexChunk::SetBltData(ccTexChunkDesc* desc)
     tw = desc->tw;
     th = desc->th;
     if (desc->flag & 0x10) {
-        *(unsigned long*)&clamp = 5;
+        *(ulong*)&clamp = 5;
     }
     else {
-        *(unsigned long*)&clamp = 0;
+        *(ulong*)&clamp = 0;
     }
 
     if (dupBltData && bltData) {
@@ -584,9 +584,9 @@ void ccTexChunk::SetBuffAdrs(short* buffAdrs)
     for (i = 0; i <= mipmap; i++) {
         switch (i) {
         case 0:
-            *(unsigned long*)&tex0 = SCE_GS_SET_TEX0(buffAdrs[0], ccGetTexTransW(psm, w), psm, tw, th, 1, 0, 0, 0, 0, 0, 0);
-            *(unsigned long*)&tex1 = SCE_GS_SET_TEX1(0, mipmap, 0, 0, 0, 0, 0);
-            *(unsigned long*)&miptbp1 = 0;
+            *(ulong*)&tex0 = SCE_GS_SET_TEX0(buffAdrs[0], ccGetTexTransW(psm, w), psm, tw, th, 1, 0, 0, 0, 0, 0, 0);
+            *(ulong*)&tex1 = SCE_GS_SET_TEX1(0, mipmap, 0, 0, 0, 0, 0);
+            *(ulong*)&miptbp1 = 0;
             break;
         case 1:
             miptbp1.TBP1 = buffAdrs[1];
@@ -810,7 +810,7 @@ ccBltGrpChunk* ccBltGrpChunk::SearchChunk(ccChunkIndex* index)
 {
     ccBltGrpChunk* chunk;
 
-    if ((int)index->chunk != 4) {
+    if ((spointer)index->chunk != 4) {
         return (ccBltGrpChunk*)index->chunk;
     }
 
@@ -984,7 +984,7 @@ void ccCoord::SetMatrix_PosRotXYZScale(float* pos, float* rot, float* scale)
     sceVu0RotMatrixZ(s->m1, s->m1, rot[2]);
     sceVu0TransMatrix(matrix, s->m1, pos);
     matCalcSW = 1;
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 void ccCoord::SetMatrix_PosRotZYXScale(float* pos, float* rot, float* scale)
 {
@@ -1002,7 +1002,7 @@ void ccCoord::SetMatrix_PosRotZYXScale(float* pos, float* rot, float* scale)
     sceVu0RotMatrix(s->m1, s->m1, rot);
     sceVu0TransMatrix(matrix, s->m1, pos);
     matCalcSW = 1;
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 void ccCoord::SetMatrix_RotZYX(float* rot)
 {
@@ -1016,7 +1016,7 @@ void ccCoord::SetMatrix_RotZYX(float* rot)
     sceVu0UnitMatrix(s->m1);
     sceVu0RotMatrix(matrix, s->m1, rot);
     matCalcSW = 1;
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 void ccCoord::SetMatrix_PosRotXYZ(float* pos, float* rot)
 {
@@ -1033,7 +1033,7 @@ void ccCoord::SetMatrix_PosRotXYZ(float* pos, float* rot)
     sceVu0RotMatrixZ(s->m1, s->m1, rot[2]);
     sceVu0TransMatrix(matrix, s->m1, pos);
     matCalcSW = 1;
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 void ccCoord::SetMatrix_PosRotZYX(float* pos, float* rot)
 {
@@ -1048,7 +1048,7 @@ void ccCoord::SetMatrix_PosRotZYX(float* pos, float* rot)
     sceVu0RotMatrix(s->m1, s->m1, rot);
     sceVu0TransMatrix(matrix, s->m1, pos);
     matCalcSW = 1;
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 // Rebuilds stale matrices root-down; VI1 stacks parents, VI2 marks the topmost stale
 void ccCoord::_SetLWMatrix()
@@ -1177,7 +1177,7 @@ float ccCoord::_GetTransparency()
         cp->flag = flag & ~4;
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return tp;
 }
 void ccCam::Init(ccCamChunk* chunk)
@@ -1214,7 +1214,7 @@ void ccCam::SetMatrix_PosRotXYZDebug(float* pos, float* rot, float (*debugMat)[4
     sceVu0TransMatrix(s->m0, s->m0, s->v0);
     sceVu0InversMatrix(s->m0, s->m0);
     sceVu0CopyMatrix(matrix, s->m0);
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 void ccCam::SetMatrix_PosRotXYZ(float* pos, float* rot)
 {
@@ -1238,7 +1238,7 @@ void ccCam::SetMatrix_PosRotXYZ(float* pos, float* rot)
     sceVu0TransMatrix(s->m0, s->m0, s->v0);
     sceVu0InversMatrix(s->m0, s->m0);
     sceVu0CopyMatrix(matrix, s->m0);
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 void ccCam::SetMatrix_PosTarget(float* pos, float* view)
 {
@@ -1267,7 +1267,7 @@ void ccCam::SetMatrix_PosTarget(float* pos, float* view)
     }
 
     sceVu0CameraMatrix(matrix, pos, s->v0, s->v1);
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 // FAKEMATCH: unscheduled copy
 #pragma push
@@ -1334,7 +1334,7 @@ void ccSetColor(float* vec, unsigned int col, float rate)
             sceVu0ScaleVector(vec, s->fv, rate / 255.0f);
         }
 
-        ccSys->spadAdrs = (unsigned int)s;
+        ccSys->spadAdrs = (upointer)s;
     }
     else {
         float h;
@@ -1404,7 +1404,7 @@ void ccSetBlendColor(float* color, unsigned int col1, unsigned int col2, float r
     color[0] = s->v0[0] + s->v1[0];
     color[1] = s->v0[1] + s->v1[1];
     color[2] = s->v0[2] + s->v1[2];
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 ccLight::ccLight(short typ, signed char pri)
 {
@@ -1596,10 +1596,10 @@ int ccDirectLight::CheckRange(ccLightSetInfo* setInfo, float* checkPos)
 
     sceVu0ApplyMatrix(setInfo->normal, lwMatrix, lightVector);
     sceVu0ScaleVector(setInfo->color, color, in);
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return 1;
 out:
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return 0;
 }
 void ccSpotLight::Init(ccLightChunk* c)
@@ -1679,10 +1679,10 @@ int ccSpotLight::CheckRange(ccLightSetInfo* info, float* pos)
 
     sceVu0ApplyMatrix(info->normal, lwMatrix, lightVector);
     sceVu0ScaleVector(info->color, color, in);
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return 1;
 out:
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return 0;
 }
 void ccOmniLight::Init(ccLightChunk* c)
@@ -1746,10 +1746,10 @@ int ccOmniLight::CheckRange(ccLightSetInfo* info, float* pos)
 
     sceVu0Normalize(info->normal, s->v);
     sceVu0ScaleVector(info->color, color, in);
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return 1;
 out:
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return 0;
 }
 inline void ccTex::Set(ccTexChunk* t)
@@ -1768,7 +1768,7 @@ inline void ccTex::Set(ccTexChunk* t)
 inline void ccTex::Change(ccTexChunk* t)
 {
     texChunk = t;
-    if (texChunk->clutIndex && (int)texChunk->clutIndex->chunk != 4) {
+    if (texChunk->clutIndex && (spointer)texChunk->clutIndex->chunk != 4) {
         clutChunk = (ccClutChunk*)GetChunk(texChunk->clutIndex);
     }
 }
@@ -1780,7 +1780,7 @@ void ccMaterial::Init(ccMaterialChunk* chunk)
         transparency = chunk->transparency;
         u = 0;
         v = 0;
-        if (chunk->texIndex && (int)chunk->texIndex->chunk != 4) {
+        if (chunk->texIndex && (spointer)chunk->texIndex->chunk != 4) {
             tex.Set((ccTexChunk*)chunk->texIndex->chunk);
         }
         else {
@@ -2039,7 +2039,7 @@ void ccModel::Init(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneO
     flag = 0;
     test = 0x50000;
     blendType = chunk->blendType;
-    *(unsigned long*)&alpha = alphaBlendTbl[blendType];
+    *(ulong*)&alpha = alphaBlendTbl[blendType];
     if (!blendType) {
         SetRenderState(S_ZWRITEENABLE, 1);
         flag &= ~0x20;
@@ -2309,7 +2309,7 @@ void ccMorpher::Modify(ccDrawModelParam* param)
 {
     class ttbl {
     public:
-        /* 0x00 */ unsigned long rate;
+        /* 0x00 */ ulong rate;
         /* 0x08 */ ccModelDmaVertex* vertex;
     };
     class S {
@@ -2378,7 +2378,7 @@ void ccMorpher::Modify(ccDrawModelParam* param)
 
             {
                 float frate;
-                unsigned long lrate;
+                ulong lrate;
 
                 frate = tbl[i].rate;
 
@@ -2438,7 +2438,7 @@ void ccMorpher::Modify(ccDrawModelParam* param)
         : "r"(vnum), "r"(num), "r"(s)
         : "t0", "t1", "t2", "t3", "t4", "t5", "t6", "memory"
     );
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 void ccObj::Duplicate(unsigned int dup)
 {
@@ -2595,7 +2595,7 @@ void ccEff::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 {
     switch (state) {
     case S_ZENABLE:
-        test = (test & ~0x10000) | ((long)value << 16);
+        test = (test & ~0x10000) | ((slong)value << 16);
         break;
     case S_ZWRITEENABLE:
         if (!value) {
@@ -2612,7 +2612,7 @@ void ccEff::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 
 void ccEff::SetBlendType(int type)
 {
-    *(unsigned long*)&alpha = alphaBlendTbl[type];
+    *(ulong*)&alpha = alphaBlendTbl[type];
     if (!type) {
         SetRenderState(S_ZWRITEENABLE, 1);
         flag &= ~0x20;
@@ -2653,25 +2653,25 @@ public:
     /* 0x080 */ float fogInfo[4];
     /* 0x090 */ sceGifTag gtag0;
     /* 0x0A0 */ sceGsAlpha alpha;
-    /* 0x0A8 */ unsigned long alphaAdrs;
+    /* 0x0A8 */ ulong alphaAdrs;
     /* 0x0B0 */ sceGsTest test;
-    /* 0x0B8 */ unsigned long testAdrs;
-    /* 0x0C0 */ unsigned long texflush;
-    /* 0x0C8 */ unsigned long texflushAdrs;
+    /* 0x0B8 */ ulong testAdrs;
+    /* 0x0C0 */ ulong texflush;
+    /* 0x0C8 */ ulong texflushAdrs;
     /* 0x0D0 */ sceGsTex0 tex0;
-    /* 0x0D8 */ unsigned long tex0Adrs;
+    /* 0x0D8 */ ulong tex0Adrs;
     /* 0x0E0 */ sceGsTex1 tex1;
-    /* 0x0E8 */ unsigned long tex1Adrs;
+    /* 0x0E8 */ ulong tex1Adrs;
     /* 0x0F0 */ sceGsMiptbp1 miptbp1;
-    /* 0x0F8 */ unsigned long miptbp1Adrs;
+    /* 0x0F8 */ ulong miptbp1Adrs;
     /* 0x100 */ sceGsClamp clamp;
-    /* 0x108 */ unsigned long clampAdrs;
+    /* 0x108 */ ulong clampAdrs;
     /* 0x110 */ sceGsRgbaq rgbaq;
-    /* 0x118 */ unsigned long rgbaqAdrs;
-    /* 0x120 */ unsigned long fogcol;
-    /* 0x128 */ unsigned long fogcolAdrs;
+    /* 0x118 */ ulong rgbaqAdrs;
+    /* 0x120 */ ulong fogcol;
+    /* 0x128 */ ulong fogcolAdrs;
     /* 0x130 */ sceGsZbuf zbuf;
-    /* 0x138 */ unsigned long zbufAdrs;
+    /* 0x138 */ ulong zbufAdrs;
     /* 0x140 */ sceGifTag gtag1;
     /* 0x150 */ unsigned int vif1[8];
     /* 0x170 */ unsigned int uv0;
@@ -2791,66 +2791,66 @@ void ccEff::Draw(unsigned short patNum)
             dl->fogInfo[1] = ccDrawEnv::active->fMax;
             dl->fogInfo[2] = ccDrawEnv::active->fogB;
             dl->fogInfo[3] = ccDrawEnv::active->fogA;
-            unsigned long gif0Tbl[2] = { 0xA000000000000001, 0xEEEEEEEEEEEEEEEE };
-            unsigned long gif1Tbl[2] = { 0, 0x000000052525252A };
-            unsigned long test1;
+            ulong gif0Tbl[2] = { 0xA000000000000001, 0xEEEEEEEEEEEEEEEE };
+            ulong gif1Tbl[2] = { 0, 0x000000052525252A };
+            ulong test1;
             int aref;
 
-            gif1Tbl[0] = 1 | 0x8000 | (1L << 46) | ((unsigned long)prim << 47) | (9L << 60);
+            gif1Tbl[0] = 1 | 0x8000 | ((slong)1 << 46) | ((ulong)prim << 47) | ((slong)9 << 60);
             *(u_long128*)&dl->gtag0 = *(u_long128*)gif0Tbl;
             if (!(flag & 0x20)) {
                 aref = tex.texChunk ? (tex.texChunk->aref * t) >> 7 : 0;
-                test1 = test | ((long)aref << 4);
+                test1 = test | ((slong)aref << 4);
             }
             else {
                 test1 = test;
             }
 
-            *(unsigned long*)&dl->alpha = *(unsigned long*)&alpha;
+            *(ulong*)&dl->alpha = *(ulong*)&alpha;
             dl->alphaAdrs = 0x42;
             if (test1 & 0x10000) {
-                *(unsigned long*)&dl->test = test1;
+                *(ulong*)&dl->test = test1;
                 dl->testAdrs = 0x47;
-                *(unsigned long*)&dl->zbuf = ccSys->zbuf_1;
+                *(ulong*)&dl->zbuf = ccSys->zbuf_1;
                 dl->zbufAdrs = 0x4E;
             }
             else {
-                *(unsigned long*)&dl->test = (test1 & ~0x70000L) | 0x30000;
+                *(ulong*)&dl->test = (test1 & ~(slong)0x70000) | 0x30000;
                 dl->testAdrs = 0x47;
-                *(unsigned long*)&dl->zbuf = ccSys->zbuf_1 | (1L << 32);
+                *(ulong*)&dl->zbuf = ccSys->zbuf_1 | ((slong)1 << 32);
                 dl->zbufAdrs = 0x4E;
             }
 
             if (tex.texChunk) {
                 if (tex.clutChunk) {
-                    *(unsigned long*)&dl->tex0 = *(unsigned long*)&tex.texChunk->tex0 | *(unsigned long*)&tex.clutChunk->tex0;
+                    *(ulong*)&dl->tex0 = *(ulong*)&tex.texChunk->tex0 | *(ulong*)&tex.clutChunk->tex0;
                 }
                 else {
-                    *(unsigned long*)&dl->tex0 = *(unsigned long*)&tex.texChunk->tex0;
+                    *(ulong*)&dl->tex0 = *(ulong*)&tex.texChunk->tex0;
                 }
 
                 dl->tex0Adrs = 6;
-                *(unsigned long*)&dl->tex1 = *(unsigned long*)&tex.texChunk->tex1 | *(unsigned long*)&ccDrawEnv::active->tex1;
+                *(ulong*)&dl->tex1 = *(ulong*)&tex.texChunk->tex1 | *(ulong*)&ccDrawEnv::active->tex1;
                 dl->tex1Adrs = 0x14;
-                *(unsigned long*)&dl->miptbp1 = *(unsigned long*)&tex.texChunk->miptbp1;
+                *(ulong*)&dl->miptbp1 = *(ulong*)&tex.texChunk->miptbp1;
                 dl->miptbp1Adrs = 0x34;
-                *(unsigned long*)&dl->clamp = *(unsigned long*)&tex.texChunk->clamp;
+                *(ulong*)&dl->clamp = *(ulong*)&tex.texChunk->clamp;
                 dl->clampAdrs = 8;
             }
             else {
-                *(unsigned long*)&dl->tex0 = 0;
+                *(ulong*)&dl->tex0 = 0;
                 dl->tex0Adrs = 6;
-                *(unsigned long*)&dl->tex1 = 0;
+                *(ulong*)&dl->tex1 = 0;
                 dl->tex1Adrs = 0x14;
-                *(unsigned long*)&dl->miptbp1 = 0;
+                *(ulong*)&dl->miptbp1 = 0;
                 dl->miptbp1Adrs = 0x34;
-                *(unsigned long*)&dl->clamp = 0;
+                *(ulong*)&dl->clamp = 0;
                 dl->clampAdrs = 8;
             }
 
             dl->texflush = 0;
             dl->texflushAdrs = 0x3F;
-            *(unsigned long*)&dl->rgbaq = (unsigned int)((color & 0xFFFFFF) | (t << 24)) | (0x3F800000L << 32);
+            *(ulong*)&dl->rgbaq = (unsigned int)((color & 0xFFFFFF) | (t << 24)) | ((slong)0x3F800000 << 32);
             dl->rgbaqAdrs = 1;
             dl->fogcol = ccDrawEnv::active->fogColor;
             dl->fogcolAdrs = 0x3D;
@@ -2874,11 +2874,11 @@ void ccEff::Draw(unsigned short patNum)
             dl->y0 = dl->y1 = y0;
             dl->y2 = dl->y3 = y1;
             dl->vif3[0] = 0;
-            dl->vif3[1] = ((int)D_2CA8 >> 3) | 0x14000000;
+            dl->vif3[1] = ((spointer)D_2CA8 >> 3) | 0x14000000;
         }
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 void ccEffObj::Init(ccEffChunk* chunk)
 {
@@ -3487,8 +3487,8 @@ void ccModelDmaTag_SetTag(_sceDmaTag* dp, unsigned int vertexNum, unsigned short
             ((unsigned int*)&dp[1])[2] = 0x05000000;
             ((unsigned int*)&dp[1])[3] = 0x6C01C000;
             *(u_long128*)&dp[2] = 0;
-            ((unsigned long*)&dp[2])[0] = (long)num | 0x8000 | (4L << 60);
-            ((unsigned long*)&dp[2])[1] = 0x512A;
+            ((ulong*)&dp[2])[0] = (slong)num | 0x8000 | ((slong)4 << 60);
+            ((ulong*)&dp[2])[1] = 0x512A;
             dp += 3;
             dp += sk2;
             *(u_long128*)dp = 0;
@@ -3496,10 +3496,10 @@ void ccModelDmaTag_SetTag(_sceDmaTag* dp, unsigned int vertexNum, unsigned short
             dp->qwc = 0;
             dp->p[0] = triOffsTbl[cnt & 1] | 0x04000000;
             if (type & 1) {
-                dp->p[1] = ((int)(cnt == 0 ? D_A08 : D_A40) >> 3) | 0x14000000;
+                dp->p[1] = ((spointer)(cnt == 0 ? D_A08 : D_A40) >> 3) | 0x14000000;
             }
             else {
-                dp->p[1] = ((int)(cnt == 0 ? D_130 : D_170) >> 3) | 0x14000000;
+                dp->p[1] = ((spointer)(cnt == 0 ? D_130 : D_170) >> 3) | 0x14000000;
             }
 
             vertexNum -= 48;
@@ -3855,7 +3855,7 @@ static ccModel_MatrixPacket* ccSetMatrixPacket(ccDrawModelParam* param)
         AddPacketAfter(&pk->d1.nextTag, &pk->d1.nextTag, &pk->d0.nextTag);
         pk->d0.nextTag.p[0] = 0x11000000;
         pk->d0.nextTag.p[1] = 0x50000002;
-        pk->d0.gtag0[0] = 1 | 0x8000 | (1L << 60);
+        pk->d0.gtag0[0] = 1 | 0x8000 | ((slong)1 << 60);
         pk->d0.gtag0[1] = 0xE;
         pk->d0.gtagData[0][1] = 0x3D;
         pk->d0.vtag0[0] = 0;
@@ -3892,11 +3892,11 @@ static ccModel_MatrixPacket* ccSetMatrixPacket(ccDrawModelParam* param)
             param->prim |= 0x20;
         }
 
-        pk->d0.vtag1[0] = ((int)D_0 >> 3) | 0x14000000;
+        pk->d0.vtag1[0] = ((spointer)D_0 >> 3) | 0x14000000;
         pk->d0.vtag1[1] = 0x03000000;
         pk->d0.vtag1[2] = 0x02000200;
         pk->d0.vtag1[3] = 0;
-        ccSys->spadAdrs = (unsigned int)s;
+        ccSys->spadAdrs = (upointer)s;
     }
 
     return pk;
@@ -3912,8 +3912,8 @@ inline unsigned int PrimTag(int p)
 _sceDmaTag* ccSetMaterialPacket(ccDrawModelParam* param)
 {
     ccModel_MaterialPacket* pk;
-    unsigned long prim;
-    unsigned long test1;
+    ulong prim;
+    ulong test1;
     ccTexChunk* texChunk;
 
     pk = (ccModel_MaterialPacket*)param->layer->packetCtrl.GetWork(sizeof(ccModel_MaterialPacket));
@@ -3923,7 +3923,7 @@ _sceDmaTag* ccSetMaterialPacket(ccDrawModelParam* param)
         pk->nextTag.qwc = 0xC;
         pk->nextTag.p[0] = 0x11000000;
         pk->nextTag.p[1] = 0x50000009;
-        pk->gtag0[0] = 8 | 0x8000 | (1L << 60);
+        pk->gtag0[0] = 8 | 0x8000 | ((slong)1 << 60);
         pk->gtag0[1] = 0xE;
         pk->gtagData[0][0] = 0;
         pk->gtagData[0][1] = 0x3F;
@@ -3933,7 +3933,7 @@ _sceDmaTag* ccSetMaterialPacket(ccDrawModelParam* param)
         }
 
         if ((param->flag & 0x20) == 0) {
-            test1 = param->test | ((long)(texChunk ? (int)(texChunk->aref * param->t) : 0) << 4);
+            test1 = param->test | ((slong)(texChunk ? (int)(texChunk->aref * param->t) : 0) << 4);
         }
         else {
             test1 = param->test;
@@ -3942,22 +3942,22 @@ _sceDmaTag* ccSetMaterialPacket(ccDrawModelParam* param)
         if (texChunk) {
             prim = param->prim | 0x50;
             if (param->material->tex.clutChunk) {
-                pk->gtagData[2][0] = *(unsigned long*)&texChunk->tex0 | *(unsigned long*)&param->material->tex.clutChunk->tex0;
+                pk->gtagData[2][0] = *(ulong*)&texChunk->tex0 | *(ulong*)&param->material->tex.clutChunk->tex0;
             }
             else {
-                pk->gtagData[2][0] = *(unsigned long*)&texChunk->tex0;
+                pk->gtagData[2][0] = *(ulong*)&texChunk->tex0;
             }
 
             pk->gtagData[2][1] = 6;
-            pk->gtagData[1][0] = *(unsigned long*)&texChunk->clamp;
+            pk->gtagData[1][0] = *(ulong*)&texChunk->clamp;
             pk->gtagData[1][1] = 8;
-            pk->gtagData[3][0] = *(unsigned long*)&texChunk->miptbp1;
+            pk->gtagData[3][0] = *(ulong*)&texChunk->miptbp1;
             pk->gtagData[3][1] = 0x34;
-            pk->gtagData[4][0] = *(unsigned long*)&texChunk->tex1 | param->tex1;
+            pk->gtagData[4][0] = *(ulong*)&texChunk->tex1 | param->tex1;
             pk->gtagData[4][1] = 0x14;
         }
         else {
-            prim = param->prim | ((param->t == 1.0f ? 0L : 1L) << 6);
+            prim = param->prim | ((param->t == 1.0f ? (slong)0 : (slong)1) << 6);
             pk->gtagData[1][1] = 0x7F;
             pk->gtagData[2][1] = 0x7F;
             pk->gtagData[3][1] = 0x7F;
@@ -3974,9 +3974,9 @@ _sceDmaTag* ccSetMaterialPacket(ccDrawModelParam* param)
         }
         else {
             pk->gtagData[6][1] = 0x47;
-            pk->gtagData[6][0] = (test1 & ~0x70000L) | 0x30000;
+            pk->gtagData[6][0] = (test1 & ~(slong)0x70000) | 0x30000;
             pk->gtagData[7][1] = 0x4E;
-            pk->gtagData[7][0] = ccSys->zbuf_1 | (1L << 32);
+            pk->gtagData[7][0] = ccSys->zbuf_1 | ((slong)1 << 32);
         }
 
         pk->vtag0[0] = 0x05000000;
@@ -3990,7 +3990,7 @@ _sceDmaTag* ccSetMaterialPacket(ccDrawModelParam* param)
         pk->vtag0[8] = PrimTag(prim);
         pk->vtag0[9] = 0;
         pk->vtag0[10] = 0;
-        pk->vtag0[11] = ((int)D_110 >> 3) | 0x14000000;
+        pk->vtag0[11] = ((spointer)D_110 >> 3) | 0x14000000;
     }
 
     return &pk->nextTag;
@@ -4109,7 +4109,7 @@ void ccModel::Draw(ccDrawModelParam* param)
         sceVu0MulMatrix(param->local_screen, param->view->world_screen, *param->local_world);
         bf = 2;
         if (bbox) {
-            bf = _ccCheckBoundingBoxEx((float(*)[4])bbox, param->view, param->local_screen, (int)D_F8 >> 3);
+            bf = _ccCheckBoundingBoxEx((float(*)[4])bbox, param->view, param->local_screen, (spointer)D_F8 >> 3);
             if (!bf) {
                 return;
             }
@@ -4129,13 +4129,13 @@ void ccModel::Draw(ccDrawModelParam* param)
 
         if (type & 7) {
             param->env->SetLightMatrix(param->lightNormal, param->lightColor, (*param->local_world)[3]);
-            param->microCode = (bf == 1) ? (int)D_AA0 >> 3 : (int)D_C08 >> 3;
+            param->microCode = (bf == 1) ? (spointer)D_AA0 >> 3 : (spointer)D_C08 >> 3;
         }
         else {
-            param->microCode = (bf == 1) ? (int)D_318 >> 3 : (int)D_7F0 >> 3;
+            param->microCode = (bf == 1) ? (spointer)D_318 >> 3 : (spointer)D_7F0 >> 3;
         }
 
-        param->alpha = *(unsigned long*)&alpha;
+        param->alpha = *(ulong*)&alpha;
         param->test = test;
         param->flag = flag;
         if (type & 4) {
@@ -4253,8 +4253,8 @@ void ccObj::Draw(float tp)
         param->view = param->layer->view;
         param->env = ccDrawEnv::active;
         param->transparency = tp;
-        param->tex1 = *(unsigned long*)&param->env->tex1;
-        param->prim = ((unsigned long)fogSW << 5) | 0xC | ((unsigned long)aa1SW << 7);
+        param->tex1 = *(ulong*)&param->env->tex1;
+        param->prim = ((ulong)fogSW << 5) | 0xC | ((ulong)aa1SW << 7);
         if (f & 1) {
             model->Draw(param);
         }
@@ -4263,7 +4263,7 @@ void ccObj::Draw(float tp)
             shadow->Draw(param);
         }
 
-        ccSys->spadAdrs = (unsigned int)param;
+        ccSys->spadAdrs = (upointer)param;
     }
 }
 inline int ccModel::CheckBoundingBox(float lw[4][4])
@@ -4272,7 +4272,7 @@ inline int ccModel::CheckBoundingBox(float lw[4][4])
 
     if (bbox) {
         sceVu0MulMatrix(m, ccLayer::active->view->world_screen, lw);
-        if (!_ccCheckBoundingBoxEx((float(*)[4])bbox, ccLayer::active->view, m, (int)D_F8 >> 3)) {
+        if (!_ccCheckBoundingBoxEx((float(*)[4])bbox, ccLayer::active->view, m, (spointer)D_F8 >> 3)) {
             return 0;
         }
 
@@ -4381,7 +4381,7 @@ void ccModel::DrawBoneType(ccDrawModelParam* param)
     ccMaterial* mat;
     float fog;
     unsigned int fogCol;
-    unsigned long test1;
+    ulong test1;
     ccMaterial* matOld;
     ccMaterial* matNow;
 
@@ -4433,7 +4433,7 @@ void ccModel::DrawBoneType(ccDrawModelParam* param)
         dp += 4;
     }
 
-    dp->ul32[0] = ((int)D_2078 >> 3) | 0x14000000;
+    dp->ul32[0] = ((spointer)D_2078 >> 3) | 0x14000000;
     dp->ul32[1] = 0;
     dp->ul32[2] = 0;
     dp->ul32[3] = 0x50000006;
@@ -4453,14 +4453,14 @@ void ccModel::DrawBoneType(ccDrawModelParam* param)
         param->prim |= 0x20;
     }
 
-    dp[1].ul64[0] = 0x8001 | (0x50000000L << 32);
+    dp[1].ul64[0] = 0x8001 | ((slong)0x50000000 << 32);
     dp[1].ul64[1] = 0xEEEEE;
-    dp[2].ul64[0] = (unsigned long)fog << 56;
+    dp[2].ul64[0] = (ulong)fog << 56;
     dp[2].ul64[1] = 0xA;
     dp[3].ul64[0] = fogCol;
     dp[3].ul64[1] = 0x3D;
     if ((param->flag & 0x20) == 0) {
-        test1 = param->test | ((long)(mat->tex.texChunk ? (int)(mat->tex.texChunk->aref * param->t) : 0) << 4);
+        test1 = param->test | ((slong)(mat->tex.texChunk ? (int)(mat->tex.texChunk->aref * param->t) : 0) << 4);
     }
     else {
         test1 = param->test;
@@ -4474,9 +4474,9 @@ void ccModel::DrawBoneType(ccDrawModelParam* param)
         dp += 6;
     }
     else {
-        dp[4].ul64[0] = (test1 & ~0x70000L) | 0x30000;
+        dp[4].ul64[0] = (test1 & ~(slong)0x70000) | 0x30000;
         dp[4].ul64[1] = 0x47;
-        dp[5].ul64[0] = ccSys->zbuf_1 | (1L << 32);
+        dp[5].ul64[0] = ccSys->zbuf_1 | ((slong)1 << 32);
         dp[5].ul64[1] = 0x4E;
         dp += 6;
     }
@@ -4513,28 +4513,28 @@ void ccModel::DrawBoneType(ccDrawModelParam* param)
         if (matNow == matOld || !matNow->tex.texChunk) {
             dp->dmaTag.qwc = 3;
             dp[2].ul32[3] = 0x50000001;
-            dp[3].ul64[0] = (param->prim << 47) | 0x8000 | (0x4000L << 32);
+            dp[3].ul64[0] = (param->prim << 47) | 0x8000 | ((slong)0x4000 << 32);
             dp += 4;
         }
         else {
             dp->dmaTag.qwc = 8;
             dp[2].ul32[3] = 0x50000006;
-            dp[3].ul64[0] = (param->prim << 47) | 0x8001 | (0x50004000L << 32);
+            dp[3].ul64[0] = (param->prim << 47) | 0x8001 | ((slong)0x50004000 << 32);
             dp[4].ul64[0] = 0;
             dp[4].ul64[1] = 0x3F;
             if (matNow->tex.clutChunk) {
-                dp[5].ul64[0] = *(unsigned long*)&matNow->tex.texChunk->tex0 | *(unsigned long*)&matNow->tex.clutChunk->tex0;
+                dp[5].ul64[0] = *(ulong*)&matNow->tex.texChunk->tex0 | *(ulong*)&matNow->tex.clutChunk->tex0;
             }
             else {
-                dp[5].ul64[0] = *(unsigned long*)&matNow->tex.texChunk->tex0;
+                dp[5].ul64[0] = *(ulong*)&matNow->tex.texChunk->tex0;
             }
 
             dp[5].ul64[1] = 6;
-            dp[6].ul64[0] = *(unsigned long*)&matNow->tex.texChunk->tex1 | param->tex1;
+            dp[6].ul64[0] = *(ulong*)&matNow->tex.texChunk->tex1 | param->tex1;
             dp[6].ul64[1] = 0x14;
-            dp[7].ul64[0] = *(unsigned long*)&matNow->tex.texChunk->miptbp1;
+            dp[7].ul64[0] = *(ulong*)&matNow->tex.texChunk->miptbp1;
             dp[7].ul64[1] = 0x34;
-            dp[8].ul64[0] = *(unsigned long*)&matNow->tex.texChunk->clamp;
+            dp[8].ul64[0] = *(ulong*)&matNow->tex.texChunk->clamp;
             dp[8].ul64[1] = 8;
             dp += 9;
         }
@@ -4557,5 +4557,5 @@ void ccModel::DrawBoneType(ccDrawModelParam* param)
         AddPacketFront(param->layer, &dp0->dmaTag, &dp->dmaTag);
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }

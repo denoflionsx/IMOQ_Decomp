@@ -14,8 +14,8 @@ public:
     static ccHeap* heapTop;
     static ccHeap* heapEnd;
     static ccHeap* heapNow;
-    static unsigned int useEnd;
-    static unsigned int useEndB;
+    static upointer useEnd;
+    static upointer useEndB;
     static unsigned int useMax;
     static unsigned int useSize;
 } __attribute__((aligned(16))); /* sizeof = 0x10 */

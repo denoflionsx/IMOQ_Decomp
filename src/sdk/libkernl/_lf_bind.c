@@ -1,12 +1,13 @@
 #include "sifrpc.h"
 #include "string.h"
+#include "types.h"
 
 typedef struct {
     char bytes[252];
 } LfArgBlock;
 
 typedef struct {
-    int word0;
+    spointer word0;
     int word4;
     char path[252];
     LfArgBlock args;
@@ -112,7 +113,7 @@ static int _sceSifLoadModuleBuffer(void* addr, int arglen, const char* args, int
     }
 
     p = (LfRequest*)_senddata;
-    ((LfRequest*)_senddata)->word0 = (int)addr;
+    ((LfRequest*)_senddata)->word0 = (spointer)addr;
     if (args) {
         if (arglen >= 253) {
             p->args = *(const LfArgBlock*)args;
@@ -224,7 +225,7 @@ int sceSifSearchModuleByAddress(void* addr)
         return -0x10004;
     }
 
-    ((LfRequest*)_senddata)->word0 = (int)addr;
+    ((LfRequest*)_senddata)->word0 = (spointer)addr;
     if (sceSifCallRpc(&cd, 10, 0, _senddata, 4, _senddata, 4, 0, 0) < 0) {
         return -0x10001;
     }

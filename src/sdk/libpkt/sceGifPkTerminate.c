@@ -5,7 +5,7 @@ unsigned int* sceGifPkTerminate(sceGifPacket* pPacket)
     unsigned int* pCurrent = pPacket->pCurrent;
     u_long128* pDmaTag = pPacket->pDmaTag;
 
-    while ((unsigned int)pCurrent & 0xC) {
+    while ((upointer)pCurrent & 0xC) {
         *pCurrent++ = 0;
     }
 

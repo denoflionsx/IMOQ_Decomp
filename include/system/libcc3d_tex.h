@@ -13,26 +13,26 @@ class ccBltGrpChunk;
 
 class sceGsMiptbp1 {
 public:
-    /* 0x00 bit 0 */ unsigned long TBP1 : 14;
-    /* 0x00 bit 14 */ unsigned long TBW1 : 6;
-    /* 0x00 bit 20 */ unsigned long TBP2 : 14;
-    /* 0x00 bit 34 */ unsigned long TBW2 : 6;
-    /* 0x00 bit 40 */ unsigned long TBP3 : 14;
-    /* 0x00 bit 54 */ unsigned long TBW3 : 6;
-    /* 0x00 bit 60 */ unsigned long pad60 : 4;
+    /* 0x00 bit 0 */ ulong TBP1 : 14;
+    /* 0x00 bit 14 */ ulong TBW1 : 6;
+    /* 0x00 bit 20 */ ulong TBP2 : 14;
+    /* 0x00 bit 34 */ ulong TBW2 : 6;
+    /* 0x00 bit 40 */ ulong TBP3 : 14;
+    /* 0x00 bit 54 */ ulong TBW3 : 6;
+    /* 0x00 bit 60 */ ulong pad60 : 4;
 }; /* size 0x8 */
 
 // Also declared in syslayer.h
 #ifndef SYSLAYER_H
 class sceGsClamp {
 public:
-    /* 0x00 bit 0 */ unsigned long WMS : 2;
-    /* 0x00 bit 2 */ unsigned long WMT : 2;
-    /* 0x00 bit 4 */ unsigned long MINU : 10;
-    /* 0x00 bit 14 */ unsigned long MAXU : 10;
-    /* 0x00 bit 24 */ unsigned long MINV : 10;
-    /* 0x00 bit 34 */ unsigned long MAXV : 10;
-    /* 0x00 bit 44 */ unsigned long pad44 : 20;
+    /* 0x00 bit 0 */ ulong WMS : 2;
+    /* 0x00 bit 2 */ ulong WMT : 2;
+    /* 0x00 bit 4 */ ulong MINU : 10;
+    /* 0x00 bit 14 */ ulong MAXU : 10;
+    /* 0x00 bit 24 */ ulong MINV : 10;
+    /* 0x00 bit 34 */ ulong MAXV : 10;
+    /* 0x00 bit 44 */ ulong pad44 : 20;
 }; /* size 0x8 */
 #endif
 

@@ -33,7 +33,7 @@ ccRingBufferTh::~ccRingBufferTh()
 void ccRingBufferTh::OpenData(void* adrs)
 {
     CloseBuffer();
-    blockSize = (0xFFFFFFFF - (unsigned int)adrs) & 0xFFFFFFBF;
+    blockSize = (0xFFFFFFFF - (upointer)adrs) & 0xFFFFFFBF;
     blockNum = 1;
     buffSize = blockSize;
     buffMine = 0;
@@ -420,6 +420,6 @@ void ccRingBufferTh::ReadStruct(void* data, unsigned int size)
 void ccRingBufferTh::ReadPadding(int val)
 {
     if (val) {
-        rbptr = (char*)(((unsigned int)rbptr + (val - 1)) & ~(val - 1));
+        rbptr = (char*)(((upointer)rbptr + (val - 1)) & ~(val - 1));
     }
 }

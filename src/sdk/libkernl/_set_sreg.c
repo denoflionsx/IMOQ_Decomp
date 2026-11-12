@@ -5,7 +5,7 @@
 typedef struct {
     /* 0x00 bit 0 */ unsigned int psize : 8;
     /* 0x00 bit 8 */ unsigned int dsize : 24;
-    /* 0x04 */ unsigned int dest;
+    /* 0x04 */ upointer dest;
     /* 0x08 */ int cid;
     /* 0x0C */ unsigned int opt;
 } SifCmdHeader; /* size 0x10 */
@@ -39,7 +39,7 @@ typedef struct {
     /* 0x1C */ unsigned int* sregs;
 } SifCmdData; /* size 0x20 */
 
-#define UNCACHED(ptr) ((void*)((unsigned int)(ptr) | 0x20000000))
+#define UNCACHED(ptr) ((void*)((upointer)(ptr) | 0x20000000))
 #define DMAC_STAT (*(volatile unsigned int*)0x1000E010)
 #define DMAC_SIF0_CHCR (*(volatile unsigned int*)0x1000C000)
 #define CACHE_SYNC() __asm__ volatile("sync" : : : "memory")
@@ -157,8 +157,8 @@ void sceSifInitCmd(void)
     }
 
     _data_table.iopbuf = (void*)sceSifGetReg(2);
-    sceSifSetReg(0x80000000, (unsigned int)_data_table.iopbuf);
-    sceSifSetReg(0x80000001, (unsigned int)&_data_table);
+    sceSifSetReg(0x80000000, (upointer)_data_table.iopbuf);
+    sceSifSetReg(0x80000001, (upointer)&_data_table);
     _csdata.newaddr = _pckt_buffer;
     _csdata.header.opt = 0;
     sceSifSendCmd(0x80000002, &_csdata, sizeof(_csdata), 0, 0, 0);
@@ -225,12 +225,12 @@ static unsigned int _sceSifSendCmd(int cid, int mode, void* packet, int packet_s
 
     count = 0;
     if (size > 0) {
-        dmat[0].data = (unsigned int)src;
-        dmat[0].addr = (unsigned int)dest;
+        dmat[0].data = (upointer)src;
+        dmat[0].addr = (upointer)dest;
         dmat[0].size = size;
         dmat[0].mode = 0;
         header->dsize = size;
-        header->dest = (unsigned int)dest;
+        header->dest = (upointer)dest;
         count = 1;
         if (mode & 4) {
             sceSifWriteBackDCache(src, size);
@@ -241,8 +241,8 @@ static unsigned int _sceSifSendCmd(int cid, int mode, void* packet, int packet_s
         header->dest = 0;
     }
 
-    dmat[count].data = (unsigned int)packet;
-    dmat[count].addr = (unsigned int)_data_table.iopbuf;
+    dmat[count].data = (upointer)packet;
+    dmat[count].addr = (upointer)_data_table.iopbuf;
     dmat[count].size = packet_size;
     header->cid = cid;
     header->psize = packet_size;

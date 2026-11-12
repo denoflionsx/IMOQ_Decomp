@@ -246,7 +246,7 @@ ccSpcChar* ccPlayerStart(int listNum, int cmd)
 
     plw.pw = new ccPlayer(listNum);
     fTscb = ccStartThread(ccThPlayer, 0x31, 0x1000);
-    fTscb->param[0] = (int)plw.pw;
+    fTscb->param[0] = (spointer)plw.pw;
     fTscb->param[1] = cmd;
     return plw.pw;
 }

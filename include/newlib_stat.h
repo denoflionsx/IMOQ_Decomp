@@ -1,6 +1,8 @@
 #ifndef NEWLIB_STAT_H
 #define NEWLIB_STAT_H
 
+#include "types.h"
+
 struct _reent;
 
 // Newlib non-SVR4 layout; EE long and time_t are 64-bit
@@ -12,16 +14,16 @@ struct stat {
     /* 0x0A */ unsigned short st_uid;
     /* 0x0C */ unsigned short st_gid;
     /* 0x0E */ short st_rdev;
-    /* 0x10 */ long st_size;
-    /* 0x18 */ long st_atime;
-    /* 0x20 */ long st_spare1;
-    /* 0x28 */ long st_mtime;
-    /* 0x30 */ long st_spare2;
-    /* 0x38 */ long st_ctime;
-    /* 0x40 */ long st_spare3;
-    /* 0x48 */ long st_blksize;
-    /* 0x50 */ long st_blocks;
-    /* 0x58 */ long st_spare4[2];
+    /* 0x10 */ slong st_size;
+    /* 0x18 */ slong st_atime;
+    /* 0x20 */ slong st_spare1;
+    /* 0x28 */ slong st_mtime;
+    /* 0x30 */ slong st_spare2;
+    /* 0x38 */ slong st_ctime;
+    /* 0x40 */ slong st_spare3;
+    /* 0x48 */ slong st_blksize;
+    /* 0x50 */ slong st_blocks;
+    /* 0x58 */ slong st_spare4[2];
 }; /* size 0x68 */
 
 #define S_IFMT 0170000

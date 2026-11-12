@@ -9,7 +9,7 @@ class ccLayer;
 
 union ccDma {
     /* 0x00 */ u_long128 ul128;
-    /* 0x00 */ unsigned long ul64[2];
+    /* 0x00 */ ulong ul64[2];
     /* 0x00 */ unsigned int ul32[4];
     /* 0x00 */ _sceDmaTag dmaTag;
     /* 0x00 */ sceGifTag gifTag;
@@ -37,15 +37,15 @@ public:
     /* 0x00 */ _sceDmaTag nextTag;
     /* 0x10 */ sceGifTag giftag;
     /* 0x20 */ sceGsTest test;
-    /* 0x28 */ long testaddr;
+    /* 0x28 */ slong testaddr;
     /* 0x30 */ sceGsZbuf zbuf;
-    /* 0x38 */ long zbufaddr;
+    /* 0x38 */ slong zbufaddr;
     /* 0x40 */ sceGsAlpha alpha1;
-    /* 0x48 */ long alpha1addr;
+    /* 0x48 */ slong alpha1addr;
     /* 0x50 */ sceGsPabe pabe;
-    /* 0x58 */ long pabeaddr;
+    /* 0x58 */ slong pabeaddr;
     /* 0x60 */ sceGsFba fba1;
-    /* 0x68 */ long fba1addr;
+    /* 0x68 */ slong fba1addr;
 }; /* size 0x70 */
 typedef char check_size_ccScFadeTexDL[sizeof(ccScFadeTexDL) == 0x70 ? 1 : -1];
 

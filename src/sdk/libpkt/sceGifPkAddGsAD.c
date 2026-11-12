@@ -1,8 +1,8 @@
 #include "libgifpk.h"
 
-void sceGifPkAddGsAD(sceGifPacket* pPacket, unsigned int addr, unsigned long data)
+void sceGifPkAddGsAD(sceGifPacket* pPacket, unsigned int addr, ulong data)
 {
-    unsigned long* pCurrent = (unsigned long*)pPacket->pCurrent;
+    ulong* pCurrent = (ulong*)pPacket->pCurrent;
 
     *pCurrent++ = data;
     *pCurrent++ = addr;

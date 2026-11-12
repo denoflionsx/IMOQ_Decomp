@@ -653,7 +653,7 @@ void ccDtMenu::SystemMenu()
         }
 
         menuKanji->Extract(str);
-        ccSys->spadAdrs = (unsigned int)str;
+        ccSys->spadAdrs = (upointer)str;
         if (GameStatus(game) != 1) {
             if (fade == -1) {
                 fade = menuFade->EntryFade(6, 0, 0x60000000);

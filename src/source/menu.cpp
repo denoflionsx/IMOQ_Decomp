@@ -543,7 +543,7 @@ static inline GROWTH_PARAM* GrowthOf(ccSaveData* s, int town)
 static inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
-    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
 }
 
 static inline int CanInvite(int id)
@@ -875,7 +875,7 @@ static inline void ExtractListNames(ccMenuCtrl* m)
     }
 
     m->menuKanji->Extract(str);
-    ccSys->spadAdrs = (unsigned int)str;
+    ccSys->spadAdrs = (upointer)str;
 }
 
 // Releases one flip hold
@@ -1264,7 +1264,7 @@ void ccMenuCtrl::InitMenuList()
 static const unsigned int panelFlashTbl[5] = { 0x2A2A2A, 0x3F3F3F, 0x545454, 0x696969, 0x7F7F7F };
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit3233);
 // All corners take corner 0's alpha, as retail does
-static inline void SetColor4(unsigned long c0, unsigned long c1, unsigned long c2, unsigned long c3, ccSprite* s)
+static inline void SetColor4(ulong c0, ulong c1, ulong c2, ulong c3, ccSprite* s)
 {
     s->color[0][0] = (c0 & 0xFF) | ((c0 & 0xFF00) << 24);
     s->color[0][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((c0 & 0xFF0000) >> 16);
@@ -1278,14 +1278,14 @@ static inline void SetColor4(unsigned long c0, unsigned long c1, unsigned long c
 
 static inline void SetAlpha4(int a, ccSprite* s)
 {
-    s->color[0][1] = (s->color[0][1] & 0xFF) | ((unsigned long)a << 32);
-    s->color[1][1] = (s->color[1][1] & 0xFF) | ((unsigned long)a << 32);
-    s->color[2][1] = (s->color[2][1] & 0xFF) | ((unsigned long)a << 32);
-    s->color[3][1] = (s->color[3][1] & 0xFF) | ((unsigned long)a << 32);
+    s->color[0][1] = (s->color[0][1] & 0xFF) | ((ulong)a << 32);
+    s->color[1][1] = (s->color[1][1] & 0xFF) | ((ulong)a << 32);
+    s->color[2][1] = (s->color[2][1] & 0xFF) | ((ulong)a << 32);
+    s->color[3][1] = (s->color[3][1] & 0xFF) | ((ulong)a << 32);
 }
 
 // Corner 0's colour as 0xAABBGGRR
-static inline unsigned long GetColor(ccSprite* s)
+static inline ulong GetColor(ccSprite* s)
 {
     return (s->color[0][0] & 0xFF) | ((s->color[0][0] & 0xFF00000000) >> 24) | ((s->color[0][1] & 0xFF) << 16) | ((s->color[0][1] & 0xFF00000000) >> 8);
 }
@@ -1673,8 +1673,8 @@ void ccMenuCtrl::Disp()
             int r;
             int g;
             int b;
-            unsigned long col0;
-            unsigned long col1;
+            ulong col0;
+            ulong col1;
 
             menuDrain->SetTexPos(0, 0, 2);
             menuDrain->SetDrawSize(40.0f, 72.0f);
@@ -1688,11 +1688,11 @@ void ccMenuCtrl::Disp()
             r = virusCol[ero][2][0] + (virusCol[ero][0][0] - virusCol[ero][2][0]) * cnt / 24;
             g = virusCol[ero][2][1] + (virusCol[ero][0][1] - virusCol[ero][2][1]) * cnt / 24;
             b = virusCol[ero][2][2] + (virusCol[ero][0][2] - virusCol[ero][2][2]) * cnt / 24;
-            col1 = (unsigned long)drainAlpha << 24 | ((unsigned long)r | (unsigned long)g << 8 | (unsigned long)b << 16);
+            col1 = (ulong)drainAlpha << 24 | ((ulong)r | (ulong)g << 8 | (ulong)b << 16);
             r = virusCol[ero][3][0] + (virusCol[ero][1][0] - virusCol[ero][3][0]) * cnt / 24;
             g = virusCol[ero][3][1] + (virusCol[ero][1][1] - virusCol[ero][3][1]) * cnt / 24;
             b = virusCol[ero][3][2] + (virusCol[ero][1][2] - virusCol[ero][3][2]) * cnt / 24;
-            col0 = (unsigned long)drainAlpha << 24 | ((unsigned long)r | (unsigned long)g << 8 | (unsigned long)b << 16);
+            col0 = (ulong)drainAlpha << 24 | ((ulong)r | (ulong)g << 8 | (ulong)b << 16);
             SetColor4(col0, col0, col0, col1, menuDrain);
             DrainAlpha4(this);
             menuDrain->SetPos(376.0f, 112.0f);
@@ -2066,7 +2066,7 @@ void ccMenuCtrl::Disp()
             n1 = HPOf(cmndt) * 56 / MaxHPOf(cmndt);
             SetScale(menuWindow, n1, 8.0f);
             menuWindow->SetPos(85.0f, 124.0f);
-            menuWindow->SetColor((unsigned long)0x80508030);
+            menuWindow->SetColor((ulong)0x80508030);
             menuWindow->SetAlpha(targetAlpha);
             menuWindow->MakePacket(0, 1);
             if (n1 != 56) {
@@ -2132,7 +2132,7 @@ void ccMenuCtrl::Disp()
                 n1 = SPOf(cmndt) * 56 / MaxSPOf(cmndt);
                 SetScale(menuWindow, n1, 8.0f);
                 menuWindow->SetPos(85.0f, 146.0f);
-                menuWindow->SetColor((unsigned long)0x80805030);
+                menuWindow->SetColor((ulong)0x80805030);
                 menuWindow->SetAlpha(targetAlpha);
                 menuWindow->MakePacket(0, 1);
                 if (n1 != 56) {
@@ -2418,7 +2418,7 @@ void ccMenuCtrl::Disp()
                         SetUV(eneLife, 8, 8);
                         SetScale(eneLife, n0, 6.0f);
                         eneLife->SetDrawPos(hvE[0] - 20, hvE[1]);
-                        eneLife->SetColor((unsigned long)0x80408020);
+                        eneLife->SetColor((ulong)0x80408020);
                         eneLife->SetAlpha(a * 4 / 5);
                         eneLife->MakePacket(0, 1);
                         if (n0 != 50) {
@@ -3125,7 +3125,7 @@ void ccMenuCtrl::FacePanelDisp(float x, float y, int a, int cnum, int id, int hp
 
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(a);
-    menuWindowPr->SetColor((unsigned long)(unsigned int)(fcol2 + 0x80808080));
+    menuWindowPr->SetColor((ulong)(unsigned int)(fcol2 + 0x80808080));
     menuWindowPr->SetAlpha(a);
     n0 = ccKanjiStrlen(SpcOf(saveData, id)->base.name);
     nameKanjiPr->SetColor(7);
@@ -3167,7 +3167,7 @@ void ccMenuCtrl::FacePanelDisp(float x, float y, int a, int cnum, int id, int hp
     n0 = hp * 56 / mhp;
     SetScale(menuWindowPr, n0, 8.0f);
     menuWindowPr->SetPos(84.0f + (6.0f + hsx) - 56.0f - 2.0f, 4.0f + (24.0f + y));
-    menuWindowPr->SetColor((unsigned long)(unsigned int)(fcol2 + 0x80508030));
+    menuWindowPr->SetColor((ulong)(unsigned int)(fcol2 + 0x80508030));
     menuWindowPr->SetAlpha(a);
     menuWindowPr->MakePacket(0, 1);
     if (n0 < 56) {
@@ -3180,7 +3180,7 @@ void ccMenuCtrl::FacePanelDisp(float x, float y, int a, int cnum, int id, int hp
     n0 = sp * 56 / msp;
     SetScale(menuWindowPr, n0, 8.0f);
     menuWindowPr->SetPos(84.0f + (6.0f + hsx) - 56.0f - 2.0f, 4.0f + (52.0f + y));
-    menuWindowPr->SetColor((unsigned long)(unsigned int)(fcol2 + 0x80805030));
+    menuWindowPr->SetColor((ulong)(unsigned int)(fcol2 + 0x80805030));
     menuWindowPr->SetAlpha(a);
     menuWindowPr->MakePacket(0, 1);
     if (n0 < 56) {
@@ -3206,7 +3206,7 @@ void ccMenuCtrl::FacePanelDisp(float x, float y, int a, int cnum, int id, int hp
     font->MakeNum(0, n0, sp);
     font->MakePacketStr(STR_SLASH, 0);
     font->MakeNum(0, n0, msp);
-    menuFace[cnum]->SetColor((unsigned long)(fcol + fcol2));
+    menuFace[cnum]->SetColor((ulong)(fcol + fcol2));
     menuFace[cnum]->SetAlpha(a);
     menuFace[cnum]->SetPos(x, y);
     SetUV(menuFace[cnum], 96, 96);
@@ -4091,7 +4091,7 @@ void ccMenuCtrl::SetMerchantCamera()
         cameraSetRot(s->dirc, camID);
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 // 240 behind the player, turned 12 degrees aside
 void ccMenuCtrl::SetFountainCamera()
@@ -4134,7 +4134,7 @@ void ccMenuCtrl::SetFountainCamera()
     cameraSetPos(s->pos, camID);
     cameraGetRot(s->d, camID);
     cameraSetRot(s->d, camID);
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 // Protect marker pn on c for 60 frames
 void ccMenuCtrl::SetProtect(int pn, ccChar* c)
@@ -8369,9 +8369,9 @@ void ccMenuCtrl::DataDrainMenu()
 
                 if (cmndTarget->base->type & 0x60) {
                     tsmEne = ccStartThread(ccThDrainEnemy, 0x41, 0x800);
-                    tsmEne->param[0] = (int)cmndTarget;
+                    tsmEne->param[0] = (spointer)cmndTarget;
                     tsmEne->param[1] = 0;
-                    tsmEne->param[2] = (int)ccs;
+                    tsmEne->param[2] = (spointer)ccs;
                 }
             }
 
@@ -9256,7 +9256,7 @@ void ccMenuCtrl::StreamMenu()
         tsmTarget = ccStartThread((void (*)(void*))ccThStrParty, 0x41, 0x800);
         tsmTarget->param[0] = 1;
         tsmTarget->param[1] = streamFlag;
-        tsmTarget->param[2] = (int)ccs;
+        tsmTarget->param[2] = (spointer)ccs;
     }
 
     for (;;) {
@@ -24125,7 +24125,7 @@ static void ccThStrPartyDelete(void* t)
 
     delete wk;
 }
-static inline int ThreadParam(ccTscb* tscb, int index)
+static inline spointer ThreadParam(ccTscb* tscb, int index)
 {
     return tscb->param[index];
 }

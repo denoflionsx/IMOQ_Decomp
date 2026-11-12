@@ -72,15 +72,14 @@ GAS_VERSION = '2.9-dtls13010'
 DATA_SECTIONS = {'.data', '.rodata', '.sdata', '.sbss', '.bss', '.init', '.vtables', '.exception', '.exceptix'}
 AS_FLAGS = '-EL -march=r5900 -mabi=o64 -G0 -no-pad-sections -mno-pdr -mno-branch-relocs -Iinclude'
 # Modern build (`--modern`, `ninja modern`): non-matching R5900 objects from a current GCC, in build/modern.
-# The EABI with 64-bit registers is retail's ABI and passes arguments as retail does. GCC ties a 64-bit `long`
-# to 64-bit pointers, so `long` is 32-bit here. The game halts with null stores and puns types freely.
+# The EABI with 64-bit registers is retail's ABI and passes arguments as retail does. GCC pairs its 32-bit
+# pointers with a 32-bit `long`; include/types.h names the types whose retail width differs.
+# The game halts with null stores and puns types freely.
 MODERN_FLAGS = ('-EL -march=r5900 -mabi=eabi -mgp64 -mlong32 -mhard-float -msingle-float -mno-abicalls -fno-pic -G0 -O2 '
                 '-ffreestanding -fno-strict-aliasing -fno-delete-null-pointer-checks -fwrapv -nostdinc -Iinclude -Isrc')
 MODERN_COMPILERS = {
     '.c': 'mips-linux-gnu-gcc -std=gnu89',
-    # The prefix gives C++ units the EE's 64-bit `long`.
-    '.cpp': ('mips-linux-gnu-g++ -std=gnu++98 -fno-exceptions -fno-rtti -nostdinc++ -Wno-write-strings -Wno-multichar '
-             '-include tools/buildtools/ee_long.h'),
+    '.cpp': 'mips-linux-gnu-g++ -std=gnu++98 -fno-exceptions -fno-rtti -nostdinc++ -Wno-write-strings -Wno-multichar',
 }
 # Units a modern compiler rejects, by blocker; their edges exist, but `ninja modern` leaves them out.
 MODERN_BLOCKED = {
@@ -91,14 +90,6 @@ MODERN_BLOCKED = {
     'array assignment': ['source/NameEntry', 'source/boss02', 'system/shadow'],
     'function pointer stored as void*': ['system/thread'],
     'jump past an initializer': ['source/effect2'],
-    '32-bit `UL` literal with the 64-bit `long` prefix': ['source/menuwin'],
-    '64-bit `long` bit-fields': [
-        'sdk/libgraph/sceGsExecLoadImage', 'sdk/libgraph/sceGsPutDispEnv', 'sdk/libgraph/sceGsPutDrawEnv',
-        'sdk/libgraph/sceGsResetGraph', 'sdk/libgraph/sceGsSetDefClear', 'sdk/libgraph/sceGsSetDefDBuff',
-        'sdk/libgraph/sceGsSetDefDispEnv', 'sdk/libgraph/sceGsSetDefDrawEnv', 'sdk/libgraph/sceGsSetDefLoadImage',
-        'sdk/libgraph/sceGsSetHalfOffset', 'sdk/libgraph/sceGsSwapDBuff', 'sdk/libgraph/sceGsSyncPath',
-        'sdk/libgraph/sceGsSyncV', 'sdk/libgraph/sceGsSyncVCallback', 'sdk/libgraph/sceGszbufaddr',
-    ],
     'GCC 2.9 `h` (HI register) constraint': [
         'sdk/libgcc/__divdi3', 'sdk/libgcc/__moddi3', 'sdk/libgcc/__muldi3', 'sdk/libgcc/__udivdi3', 'sdk/libgcc/__umoddi3',
     ],

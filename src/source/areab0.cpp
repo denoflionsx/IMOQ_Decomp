@@ -84,7 +84,7 @@ inline void* GetChunk(ccStream* s, char* name)
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
-    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
 }
 
 inline int FieldOf(ccGame* g)
@@ -350,9 +350,9 @@ EVENTAREAB0::~EVENTAREAB0()
 }
 
 // Fixed point, 12 fraction bits
-inline long Ftoi12(float f)
+inline slong Ftoi12(float f)
 {
-    long i;
+    slong i;
 
     __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0"
                      : "=r"(i) : "r"(f));

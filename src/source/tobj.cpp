@@ -30,9 +30,9 @@ inline void SetShadowAlpha(ccDrawEnv* e, float a)
 }
 
 // VU0 float to fixed point, 12 fraction bits
-inline long Ftoi12(float f)
+inline slong Ftoi12(float f)
 {
-    long fixed_point;
+    slong fixed_point;
 
     __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0"
                      : "=r"(fixed_point) : "r"(f));

@@ -80,7 +80,7 @@ float ccLandHitCheck(float* pos, unsigned int mask)
         break;
     }
 
-    ccSys->spadAdrs = (unsigned int)sp;
+    ccSys->spadAdrs = (upointer)sp;
     return resultZ;
 }
 
@@ -128,6 +128,6 @@ float ccLandHitCheck2(float* pos, float offsetZ, unsigned int mask)
         result = sp->e[2];
     }
 end:
-    ccSys->spadAdrs = (unsigned int)sp;
+    ccSys->spadAdrs = (upointer)sp;
     return result;
 }

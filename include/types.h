@@ -10,4 +10,24 @@ typedef unsigned int u32;
 typedef signed long long s64;
 typedef unsigned long long u64;
 
+// Types whose retail meaning a current compiler does not share: the EE's 64-bit `long`, integers that
+// hold an address, object sizes, and the 128-bit integer with its 16-byte alignment.
+#if defined(__MWERKS__) || __GNUC__ < 3
+typedef long slong;
+typedef unsigned long ulong;
+typedef int spointer;
+typedef unsigned int upointer;
+typedef int ssize;
+typedef unsigned int usize;
+typedef unsigned int u128 __attribute__((mode(TI)));
+#else
+typedef long long slong;
+typedef unsigned long long ulong;
+typedef __INTPTR_TYPE__ spointer;
+typedef __UINTPTR_TYPE__ upointer;
+typedef __PTRDIFF_TYPE__ ssize;
+typedef __SIZE_TYPE__ usize;
+typedef unsigned int u128 __attribute__((mode(TI), aligned(16)));
+#endif
+
 #endif

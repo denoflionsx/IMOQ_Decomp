@@ -1,4 +1,5 @@
 #include "eekernel.h"
+#include "types.h"
 
 static inline void cache_operation(int operation, int offset, int index)
 {
@@ -18,7 +19,7 @@ static inline unsigned int cache_tag(void)
     return tag;
 }
 
-void _sceSDC(unsigned int start, unsigned int end)
+void _sceSDC(upointer start, upointer end)
 {
     int index = 0;
     unsigned int address;
@@ -60,7 +61,7 @@ void SyncDCache(void* start, void* end)
         DIntr();
     }
 
-    _sceSDC((unsigned int)start & ~63U, (unsigned int)end & ~63U);
+    _sceSDC((upointer)start & ~63U, (upointer)end & ~63U);
     if (enabled) {
         EIntr();
     }
@@ -68,10 +69,10 @@ void SyncDCache(void* start, void* end)
 
 void iSyncDCache(void* start, void* end)
 {
-    _sceSDC((unsigned int)start & ~63U, (unsigned int)end & ~63U);
+    _sceSDC((upointer)start & ~63U, (upointer)end & ~63U);
 }
 
-void _sceIDC(unsigned int start, unsigned int end)
+void _sceIDC(upointer start, upointer end)
 {
     int index = 0;
     unsigned int address;
@@ -113,7 +114,7 @@ void InvalidDCache(void* start, void* end)
         DIntr();
     }
 
-    _sceIDC((unsigned int)start & ~63U, (unsigned int)end & ~63U);
+    _sceIDC((upointer)start & ~63U, (upointer)end & ~63U);
     if (enabled) {
         EIntr();
     }
@@ -121,5 +122,5 @@ void InvalidDCache(void* start, void* end)
 
 void iInvalidDCache(void* start, void* end)
 {
-    _sceIDC((unsigned int)start & ~63U, (unsigned int)end & ~63U);
+    _sceIDC((upointer)start & ~63U, (upointer)end & ~63U);
 }

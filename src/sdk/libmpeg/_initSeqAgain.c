@@ -25,7 +25,7 @@ typedef struct {
     sceMpegCallback errorCallback;
     unsigned char unk_010[0xD4 - 0x10];
     int picStructure;
-    unsigned int imageBuff;
+    upointer imageBuff;
     unsigned char unk_0DC[0xFC - 0xDC];
     int frameBuff[3];
     MpegHeap heap;
@@ -99,7 +99,7 @@ void _waitIpuIdle(MpegDecoder*);
 unsigned int _nextBit(MpegDecoder*, int);
 void _extensionAndUserData(MpegDecoder*);
 void _alalcFree(MpegHeap*);
-unsigned int _alalcAlloc(MpegDecoder*, MpegHeap*, unsigned int, unsigned int);
+upointer _alalcAlloc(MpegDecoder*, MpegHeap*, unsigned int, unsigned int);
 int DIntr(void);
 int EIntr(void);
 void FlushCache(int);
@@ -218,7 +218,7 @@ void _Error(MpegDecoder* decoder, char* msg)
 
 void _sendDataToIPU(MpegDecoder* decoder, unsigned int data, int size)
 {
-    IpuDmaTag* first = (IpuDmaTag*)(((unsigned int)decoder->ipuTags + 15) >> 4 << 4);
+    IpuDmaTag* first = (IpuDmaTag*)(((upointer)decoder->ipuTags + 15) >> 4 << 4);
     IpuDmaTag* tag = first;
     unsigned int p = data;
     int n = size;
@@ -240,7 +240,7 @@ void _sendDataToIPU(MpegDecoder* decoder, unsigned int data, int size)
 
     FlushCache(0);
     DIntr();
-    *D4_TADR = (unsigned int)first & 0x0FFFFFFF;
+    *D4_TADR = (upointer)first & 0x0FFFFFFF;
     *D4_QWC = 0;
     *D4_CHCR = 0x105;
     EIntr();
@@ -401,7 +401,7 @@ static void _setDefaultQM(MpegDecoder* decoder, unsigned int cmd, unsigned char*
     *IPU_CMD = 0;
     _waitIpuIdle(decoder);
     DIntr();
-    *D4_MADR = (unsigned int)qm & 0x0FFFFFFF;
+    *D4_MADR = (upointer)qm & 0x0FFFFFFF;
     *D4_QWC = 4;
     *D4_CHCR = 0x101;
     EIntr();

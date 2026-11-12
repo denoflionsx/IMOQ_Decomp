@@ -69,7 +69,7 @@ static FILEDATA* categoryFDTbl[20] = {
     pcCCSTbl,  npcCCSTbl,  gimmickCCSTbl, enemyCCSTbl,   bossCCSTbl,    townCCSTbl, fieldCCSTbl,  dungeonCCSTbl, eventCCSTbl, directCCSTbl,
 };
 
-static unsigned long cateCDOfsTbl[20] = {
+static ulong cateCDOfsTbl[20] = {
 #include "source/datatbl_offsets.inc"
 };
 
@@ -690,15 +690,15 @@ static void ccFileListLoad(void* data)
 
             gzip = fdata->flag ? 1 : 0;
             if (gzip) {
-                tsm0->SetParam(2, (int)rb1);
-                tsm1->SetParam(2, (int)ungzip);
+                tsm0->SetParam(2, (spointer)rb1);
+                tsm1->SetParam(2, (spointer)ungzip);
             }
             else {
-                tsm0->SetParam(2, (int)rb0);
+                tsm0->SetParam(2, (spointer)rb0);
                 tsm1->SetParam(2, 0);
             }
 
-            tsm0->SetParam(3, (int)ccCd);
+            tsm0->SetParam(3, (spointer)ccCd);
             tsm0->SetParam(1, fdata->size);
             tsm1->SetParam(1, fdata->size);
             ccBreathThread(1);

@@ -48,7 +48,7 @@ public:
     void SetType(int t);
     void DispLine(int cn, int len, char* str);
     void DispSquare(int w, int h, char* str);
-    void DispSquareName(int w, int h);
+    void DispSquareName(spointer w, int h);
     void DispSquareTag(int w, int h, int n, int m, int sn);
     void DispSquareW2(int w0, int w1, int h, char* str);
     void DispSquareSB(int w, int h, int n0, int n1, int, char* str);

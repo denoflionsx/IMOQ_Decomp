@@ -716,7 +716,7 @@ void ccEntryObj::routine()
     }
 
     plDirc = s->rad;
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     if (plDist > 7000.0f) {
         dispSW = 0;
     }
@@ -1752,7 +1752,7 @@ inline int ccLayerDrawable(ccLayer* layer)
     return layer->flipFlag > 0 ? 0 : 1;
 }
 
-static inline int ThreadParam(void* data, int i)
+static inline spointer ThreadParam(void* data, int i)
 {
     return ((ccTscb*)data)->param[i];
 }

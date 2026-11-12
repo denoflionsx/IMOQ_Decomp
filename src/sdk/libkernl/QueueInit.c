@@ -1,5 +1,6 @@
 #include "eekernel.h"
 #include "deci2.h"
+#include "types.h"
 
 typedef struct {
     /* 0x00 */ int size;
@@ -35,7 +36,7 @@ typedef struct {
     /* 0x18 */ Queue* queue;
 } TtyInfo; /* size 0x1C */
 
-#define UNCACHED(ptr) ((void*)((unsigned int)(ptr) | 0x20000000))
+#define UNCACHED(ptr) ((void*)((upointer)(ptr) | 0x20000000))
 
 static TtyInfo tinfo __attribute__((section(".bss")));
 static unsigned char wbuf[320] __attribute__((section(".bss"), aligned(64)));

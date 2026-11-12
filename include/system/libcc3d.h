@@ -152,11 +152,11 @@ public:
     /* 0xE0 */ sceVu0FVECTOR lightColor[4];
     /* 0x120 */ float transparency;
     /* 0x124 */ float t;
-    /* 0x128 */ unsigned long prim;
-    /* 0x130 */ unsigned long prim2;
-    /* 0x138 */ unsigned long alpha;
-    /* 0x140 */ unsigned long test;
-    /* 0x148 */ unsigned long tex1;
+    /* 0x128 */ ulong prim;
+    /* 0x130 */ ulong prim2;
+    /* 0x138 */ ulong alpha;
+    /* 0x140 */ ulong test;
+    /* 0x148 */ ulong tex1;
     /* 0x150 */ int microCode;
     /* 0x154 */ ccDrawEnv* env;
     /* 0x158 */ ccView* view;

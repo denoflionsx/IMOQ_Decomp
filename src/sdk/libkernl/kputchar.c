@@ -1,6 +1,7 @@
 #include "deci2.h"
 #include "ee_stdarg.h"
 #include "eekernel.h"
+#include "types.h"
 
 typedef void (*PutcharFn)(int c);
 
@@ -14,7 +15,7 @@ void kprintf(char* fmt, ...);
 
 static int kputchar(int c)
 {
-    unsigned int base;
+    upointer base;
 
     // Wait for UART transmit FIFO space
     do {

@@ -1,4 +1,5 @@
 #include "sifrpc.h"
+#include "types.h"
 
 typedef struct {
     void* addr;
@@ -6,8 +7,8 @@ typedef struct {
 } LoadRequest;
 
 sceSifClientData cd __attribute__((aligned(64), section(".bss")));
-int rdata[16] __attribute__((aligned(64), section(".bss")));
-int sdata[16] __attribute__((aligned(64), section(".bss")));
+spointer rdata[16] __attribute__((aligned(64), section(".bss")));
+spointer sdata[16] __attribute__((aligned(64), section(".bss")));
 LoadRequest _lih_data __attribute__((aligned(64), section(".bss")));
 int _bind __attribute__((aligned(8))) = -1;
 
@@ -55,7 +56,7 @@ void* sceSifAllocSysMemory(int mode, unsigned int size, void* addr)
 
     sdata[0] = size;
     sdata[1] = mode;
-    sdata[2] = (int)addr;
+    sdata[2] = (spointer)addr;
     if (sceSifCallRpc(&cd, 4, 0, sdata, 12, rdata, 4, 0, 0) < 0) {
         return 0;
     }
@@ -69,7 +70,7 @@ int sceSifFreeSysMemory(void* addr)
         return 0;
     }
 
-    sdata[0] = (int)addr;
+    sdata[0] = (spointer)addr;
     if (sceSifCallRpc(&cd, 2, 0, sdata, 4, rdata, 4, 0, 0) < 0) {
         return -1;
     }

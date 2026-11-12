@@ -1,6 +1,7 @@
 #ifndef CCSAVEDATA_H
 #define CCSAVEDATA_H
 
+#include "types.h"
 #include "libvu0.h"
 #include "source/common.h"
 
@@ -60,7 +61,7 @@ public:
     /* 0x50AC */ int gateRecord[5][20];
     /* 0x523C */ int wordList[15];
     /* 0x5278 */ signed short gateOrderList[5][64];
-    /* 0x54F8 */ long eventFlag[512];
+    /* 0x54F8 */ slong eventFlag[512];
     /* 0x64F8 */ char eventStatus[80];
     /* 0x6548 */ char areaBan[32][4];
     /* 0x65C8 */ int protectArea[5];

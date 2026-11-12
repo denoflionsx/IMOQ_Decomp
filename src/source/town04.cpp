@@ -85,7 +85,7 @@ inline void* GetSubst(ccAnm* anm, char* name)
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
-    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
 }
 
 inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, float cx, float cy, float sx, float sy)
@@ -140,9 +140,9 @@ inline void SetPosI(ccSprite* s, int x, int y)
 }
 
 // VU0 float to fixed point, 12 fraction bits
-inline long Ftoi12(float f)
+inline slong Ftoi12(float f)
 {
-    long fixed_point;
+    slong fixed_point;
 
     __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0"
                      : "=r"(fixed_point) : "r"(f));

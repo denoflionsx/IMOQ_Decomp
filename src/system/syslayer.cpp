@@ -63,33 +63,33 @@ public:
 
 class sceGsUv {
 public:
-    /* 0x00 bit 0 */ unsigned long U : 14;
-    /* 0x00 bit 14 */ unsigned long pad14 : 2;
-    /* 0x00 bit 16 */ unsigned long V : 14;
-    /* 0x00 bit 30 */ unsigned long pad30 : 34;
+    /* 0x00 bit 0 */ ulong U : 14;
+    /* 0x00 bit 14 */ ulong pad14 : 2;
+    /* 0x00 bit 16 */ ulong V : 14;
+    /* 0x00 bit 30 */ ulong pad30 : 34;
 }; /* size 0x8 */
 
 class sceGsTexflush {
 public:
-    /* 0x00 */ unsigned long pad00;
+    /* 0x00 */ ulong pad00;
 }; /* size 0x8 */
 
 class sceGsTexa {
 public:
-    /* 0x00 bit 0 */ unsigned long TA0 : 8;
-    /* 0x00 bit 8 */ unsigned long pad08 : 7;
-    /* 0x00 bit 15 */ unsigned long AEM : 1;
-    /* 0x00 bit 16 */ unsigned long pad16 : 16;
-    /* 0x00 bit 32 */ unsigned long TA1 : 8;
-    /* 0x00 bit 40 */ unsigned long pad40 : 24;
+    /* 0x00 bit 0 */ ulong TA0 : 8;
+    /* 0x00 bit 8 */ ulong pad08 : 7;
+    /* 0x00 bit 15 */ ulong AEM : 1;
+    /* 0x00 bit 16 */ ulong pad16 : 16;
+    /* 0x00 bit 32 */ ulong TA1 : 8;
+    /* 0x00 bit 40 */ ulong pad40 : 24;
 }; /* size 0x8 */
 
 class ccBufferSamplingBox {
 public:
     /* 0x00 */ sceGsUv uv;
-    /* 0x08 */ long uvaddr;
+    /* 0x08 */ slong uvaddr;
     /* 0x10 */ sceGsXyz xyz;
-    /* 0x18 */ long xyzaddr;
+    /* 0x18 */ slong xyzaddr;
 }; /* size 0x20 */
 
 class ccBufferSamplingPacket0 {
@@ -97,27 +97,27 @@ public:
     /* 0x00 */ sceDmaTag nextTag;
     /* 0x10 */ sceGifTag giftag;
     /* 0x20 */ sceGsTexflush texflush;
-    /* 0x28 */ long texflushaddr;
+    /* 0x28 */ slong texflushaddr;
     /* 0x30 */ sceGsTex0 tex0;
-    /* 0x38 */ long tex0addr;
+    /* 0x38 */ slong tex0addr;
     /* 0x40 */ sceGsTex1 tex1;
-    /* 0x48 */ long tex1addr;
+    /* 0x48 */ slong tex1addr;
     /* 0x50 */ sceGsClamp clamp1;
-    /* 0x58 */ long clamp1addr;
+    /* 0x58 */ slong clamp1addr;
     /* 0x60 */ sceGsAlpha alpha1;
-    /* 0x68 */ long alpha1addr;
+    /* 0x68 */ slong alpha1addr;
     /* 0x70 */ sceGsPabe pabe;
-    /* 0x78 */ long pabeaddr;
+    /* 0x78 */ slong pabeaddr;
     /* 0x80 */ sceGsTexa texa;
-    /* 0x88 */ long texaaddr;
+    /* 0x88 */ slong texaaddr;
     /* 0x90 */ sceGsRgbaq rgbaq;
-    /* 0x98 */ long rgbaqaddr;
+    /* 0x98 */ slong rgbaqaddr;
     /* 0xA0 */ sceGsFba fba1;
-    /* 0xA8 */ long fba1addr;
+    /* 0xA8 */ slong fba1addr;
     /* 0xB0 */ sceGsZbuf zbuf;
-    /* 0xB8 */ unsigned long zbufaddr;
+    /* 0xB8 */ ulong zbufaddr;
     /* 0xC0 */ sceGsTest test;
-    /* 0xC8 */ long testaddr;
+    /* 0xC8 */ slong testaddr;
     /* 0xD0 */ ccBufferSamplingBox box[4];
 }; /* size 0x150 */
 
@@ -126,31 +126,31 @@ public:
     /* 0x00 */ sceDmaTag nextTag;
     /* 0x10 */ sceGifTag giftag;
     /* 0x20 */ sceGsPabe pabe;
-    /* 0x28 */ long pabeaddr;
+    /* 0x28 */ slong pabeaddr;
     /* 0x30 */ sceGsFba fba1;
-    /* 0x38 */ long fba1addr;
+    /* 0x38 */ slong fba1addr;
     /* 0x40 */ sceGsTexa texa;
-    /* 0x48 */ long texaaddr;
+    /* 0x48 */ slong texaaddr;
     /* 0x50 */ sceGsTexflush texflush;
-    /* 0x58 */ long texflushaddr;
+    /* 0x58 */ slong texflushaddr;
     /* 0x60 */ sceGsTex0 tex0;
-    /* 0x68 */ long tex0addr;
+    /* 0x68 */ slong tex0addr;
     /* 0x70 */ sceGsTex1 tex1;
-    /* 0x78 */ long tex1addr;
+    /* 0x78 */ slong tex1addr;
     /* 0x80 */ sceGsClamp clamp1;
-    /* 0x88 */ long clamp1addr;
+    /* 0x88 */ slong clamp1addr;
     /* 0x90 */ sceGsTest test;
-    /* 0x98 */ long testaddr;
+    /* 0x98 */ slong testaddr;
     /* 0xA0 */ sceGsRgbaq rgbaq;
-    /* 0xA8 */ long rgbaqaddr;
+    /* 0xA8 */ slong rgbaqaddr;
     /* 0xB0 */ sceGsXyoffset xyoffs;
-    /* 0xB8 */ long xyoffsaddr;
+    /* 0xB8 */ slong xyoffsaddr;
     /* 0xC0 */ sceGsScissor scissor;
-    /* 0xC8 */ long scissoraddr;
+    /* 0xC8 */ slong scissoraddr;
     /* 0xD0 */ sceGsZbuf zbuf;
-    /* 0xD8 */ unsigned long zbufaddr;
+    /* 0xD8 */ ulong zbufaddr;
     /* 0xE0 */ sceGsFrame frame1;
-    /* 0xE8 */ long frame1addr;
+    /* 0xE8 */ slong frame1addr;
     /* 0xF0 */ ccBufferSamplingBox box[4];
 }; /* size 0x170 */
 
@@ -159,25 +159,25 @@ public:
     /* 0x00 */ sceDmaTag nextTag;
     /* 0x10 */ sceGifTag giftag;
     /* 0x20 */ sceGsFba fba1;
-    /* 0x28 */ long fba1addr;
+    /* 0x28 */ slong fba1addr;
     /* 0x30 */ sceGsTexflush texflush;
-    /* 0x38 */ long texflushaddr;
+    /* 0x38 */ slong texflushaddr;
     /* 0x40 */ sceGsTex0 tex0;
-    /* 0x48 */ long tex0addr;
+    /* 0x48 */ slong tex0addr;
     /* 0x50 */ sceGsTex1 tex1;
-    /* 0x58 */ long tex1addr;
+    /* 0x58 */ slong tex1addr;
     /* 0x60 */ sceGsClamp clamp1;
-    /* 0x68 */ long clamp1addr;
+    /* 0x68 */ slong clamp1addr;
     /* 0x70 */ sceGsAlpha alpha1;
-    /* 0x78 */ long alpha1addr;
+    /* 0x78 */ slong alpha1addr;
     /* 0x80 */ sceGsTest test;
-    /* 0x88 */ long testaddr;
+    /* 0x88 */ slong testaddr;
     /* 0x90 */ sceGsRgbaq rgbaq;
-    /* 0x98 */ long rgbaqaddr;
+    /* 0x98 */ slong rgbaqaddr;
     /* 0xA0 */ sceGsZbuf zbuf;
-    /* 0xA8 */ unsigned long zbufaddr;
+    /* 0xA8 */ ulong zbufaddr;
     /* 0xB0 */ sceGsFrame frame1;
-    /* 0xB8 */ long frame1addr;
+    /* 0xB8 */ slong frame1addr;
     /* 0xC0 */ ccBufferSamplingBox box[4];
 }; /* size 0x140 */
 
@@ -199,33 +199,33 @@ typedef char check_size_bsPacket1[sizeof(bsPacket1) == 0x2D0 ? 1 : -1];
 class BuffTransGif0 {
 public:
     /* 0x00 */ sceGsFrame frame;
-    /* 0x08 */ unsigned long framea;
+    /* 0x08 */ ulong framea;
     /* 0x10 */ sceGsScissor scissor;
-    /* 0x18 */ unsigned long scissora;
+    /* 0x18 */ ulong scissora;
     /* 0x20 */ sceGsXyoffset xyoffset;
-    /* 0x28 */ unsigned long xyoffseta;
+    /* 0x28 */ ulong xyoffseta;
     /* 0x30 */ sceGsTest test;
-    /* 0x38 */ unsigned long testa;
+    /* 0x38 */ ulong testa;
     /* 0x40 */ sceGsZbuf zbuf;
-    /* 0x48 */ unsigned long zbufa;
+    /* 0x48 */ ulong zbufa;
     /* 0x50 */ sceGsTex0 tex0;
-    /* 0x58 */ unsigned long tex0a;
+    /* 0x58 */ ulong tex0a;
     /* 0x60 */ sceGsTex1 tex1;
-    /* 0x68 */ unsigned long tex1a;
+    /* 0x68 */ ulong tex1a;
     /* 0x70 */ sceGsClamp clamp;
-    /* 0x78 */ unsigned long clampa;
+    /* 0x78 */ ulong clampa;
     /* 0x80 */ sceGsTexflush texflush;
-    /* 0x88 */ unsigned long texflusha;
+    /* 0x88 */ ulong texflusha;
     /* 0x90 */ sceGsRgbaq rgbaq;
-    /* 0x98 */ unsigned long rgbaqa;
+    /* 0x98 */ ulong rgbaqa;
     /* 0xA0 */ sceGsUv uv0;
-    /* 0xA8 */ unsigned long uv0a;
+    /* 0xA8 */ ulong uv0a;
     /* 0xB0 */ sceGsXyz xyz0;
-    /* 0xB8 */ unsigned long xyz0a;
+    /* 0xB8 */ ulong xyz0a;
     /* 0xC0 */ sceGsUv uv1;
-    /* 0xC8 */ unsigned long uv1a;
+    /* 0xC8 */ ulong uv1a;
     /* 0xD0 */ sceGsXyz xyz1;
-    /* 0xD8 */ unsigned long xyz1a;
+    /* 0xD8 */ ulong xyz1a;
 }; /* size 0xE0 */
 
 class BuffTransVif0 {
@@ -251,7 +251,7 @@ typedef char check_size_BuffTransPacket[sizeof(BuffTransPacket) == 0x130 ? 1 : -
 class ccLayer_g0 {
 public:
     /* 0x00 */ sceGsScissor scissor;
-    /* 0x08 */ unsigned long scissorAdrs;
+    /* 0x08 */ ulong scissorAdrs;
 }; /* size 0x10 */
 
 class ccLayer_d0 {
@@ -404,33 +404,33 @@ void ccRasterNoize::MakePacket()
 {
     struct packet_line0 {
         sceGsUv uv0;
-        unsigned long uv0Adrs;
+        ulong uv0Adrs;
         sceGsXyz xyz0;
-        unsigned long xyz0Adrs;
+        ulong xyz0Adrs;
         sceGsUv uv1;
-        unsigned long uv1Adrs;
+        ulong uv1Adrs;
         sceGsXyz xyz1;
-        unsigned long xyz1Adrs;
+        ulong xyz1Adrs;
     };
     struct packet_g0 {
         sceGsZbuf zbuf;
-        unsigned long zbufAdrs;
+        ulong zbufAdrs;
         sceGsTest test;
-        unsigned long testAdrs;
+        ulong testAdrs;
         sceGsTex0 tex0;
-        unsigned long tex0Adrs;
+        ulong tex0Adrs;
         sceGsTex1 tex1;
-        unsigned long tex1Adrs;
+        ulong tex1Adrs;
         sceGsClamp clamp;
-        unsigned long clampAdrs;
+        ulong clampAdrs;
         sceGsTexflush texflush;
-        unsigned long texflushAdrs;
+        ulong texflushAdrs;
         sceGsRgbaq rgbaq;
-        unsigned long rgbaqAdrs;
+        ulong rgbaqAdrs;
         packet_line0 line[0];
     };
     struct packet_v0 {
-        unsigned long gtag0[2];
+        ulong gtag0[2];
         packet_g0 g0;
     };
     struct packet_p0 {
@@ -461,28 +461,28 @@ void ccRasterNoize::MakePacket()
         pk0->dtag0.p[1] = 0x51000000 | ((sizeof(packet_v0) + sizel0) >> 4);
         pk0->v0.gtag0[0] = 0x108B400000008000UL | ((sizeof(packet_g0) + sizel0) >> 4);
         pk0->v0.gtag0[1] = 14;
-        *(unsigned long*)&pk0->v0.g0.zbuf = ccSys->zbuf_1 | ((unsigned long)1 << 32);
+        *(ulong*)&pk0->v0.g0.zbuf = ccSys->zbuf_1 | ((ulong)1 << 32);
         pk0->v0.g0.zbufAdrs = 0x4E;
-        *(unsigned long*)&pk0->v0.g0.test = 0x30000;
+        *(ulong*)&pk0->v0.g0.test = 0x30000;
         pk0->v0.g0.testAdrs = 0x47;
-        *(unsigned long*)&pk0->v0.g0.tex0 = (unsigned long)tbp0 | 0x20000 | ((unsigned long)tpsm << 20) | 0x164000000UL;
+        *(ulong*)&pk0->v0.g0.tex0 = (ulong)tbp0 | 0x20000 | ((ulong)tpsm << 20) | 0x164000000UL;
         pk0->v0.g0.tex0Adrs = 6;
-        *(unsigned long*)&pk0->v0.g0.tex1 = 0;
+        *(ulong*)&pk0->v0.g0.tex1 = 0;
         pk0->v0.g0.tex1Adrs = 0x14;
-        *(unsigned long*)&pk0->v0.g0.clamp = 0;
+        *(ulong*)&pk0->v0.g0.clamp = 0;
         pk0->v0.g0.clampAdrs = 8;
-        *(unsigned long*)&pk0->v0.g0.texflush = 0;
+        *(ulong*)&pk0->v0.g0.texflush = 0;
         pk0->v0.g0.texflushAdrs = 0x3F;
-        *(unsigned long*)&pk0->v0.g0.rgbaq = 0x80808080UL;
+        *(ulong*)&pk0->v0.g0.rgbaq = (ulong)0x80808080;
         pk0->v0.g0.rgbaqAdrs = 1;
         for (i = 0; i < h; i++) {
-            *(unsigned long*)&pk0->v0.g0.line[i].uv0 = (unsigned long)((y + i) << 4) << 16;
+            *(ulong*)&pk0->v0.g0.line[i].uv0 = (ulong)((y + i) << 4) << 16;
             pk0->v0.g0.line[i].uv0Adrs = 3;
-            *(unsigned long*)&pk0->v0.g0.line[i].xyz0 = (unsigned long)(spos[0] + ampli[i]) | ((unsigned long)(spos[1] + ((y + i) << 4)) << 16) | ((unsigned long)-1 << 32);
+            *(ulong*)&pk0->v0.g0.line[i].xyz0 = (ulong)(spos[0] + ampli[i]) | ((ulong)(spos[1] + ((y + i) << 4)) << 16) | ((ulong)-1 << 32);
             pk0->v0.g0.line[i].xyz0Adrs = 13;
-            *(unsigned long*)&pk0->v0.g0.line[i].uv1 = (unsigned long)w | ((unsigned long)((y + i + 1) << 4) << 16);
+            *(ulong*)&pk0->v0.g0.line[i].uv1 = (ulong)w | ((ulong)((y + i + 1) << 4) << 16);
             pk0->v0.g0.line[i].uv1Adrs = 3;
-            *(unsigned long*)&pk0->v0.g0.line[i].xyz1 = (unsigned long)(spos[2] + ampli[i]) | ((unsigned long)(spos[1] + ((y + i + 1) << 4)) << 16) | ((unsigned long)-1 << 32);
+            *(ulong*)&pk0->v0.g0.line[i].xyz1 = (ulong)(spos[2] + ampli[i]) | ((ulong)(spos[1] + ((y + i + 1) << 4)) << 16) | ((ulong)-1 << 32);
             pk0->v0.g0.line[i].xyz1Adrs = 5;
         }
 
@@ -508,20 +508,20 @@ void ccBufferReverce::MakePacket()
 {
     struct packet_g0 {
         sceGsZbuf zbuf;
-        unsigned long zbufAdrs;
+        ulong zbufAdrs;
         sceGsAlpha test;
-        unsigned long testAdrs;
+        ulong testAdrs;
         sceGsAlpha alpha;
-        unsigned long alphaAdrs;
+        ulong alphaAdrs;
         sceGsRgbaq rgbaq;
-        unsigned long rgbaqAdrs;
+        ulong rgbaqAdrs;
         sceGsXyz xyz0;
-        unsigned long xyz0Adrs;
+        ulong xyz0Adrs;
         sceGsXyz xyz1;
-        unsigned long xyz1Adrs;
+        ulong xyz1Adrs;
     };
     struct packet_v0 {
-        unsigned long gtag0[2];
+        ulong gtag0[2];
         packet_g0 g0;
     };
     struct packet_d0 {
@@ -546,17 +546,17 @@ void ccBufferReverce::MakePacket()
         pk->d0.v0.gtag0[0] = 0x10A3400000008006UL;
         pk->d0.v0.gtag0[1] = 14;
         layer->view->GetScreenClip(pos);
-        *(unsigned long*)&pk->d0.v0.g0.zbuf = ccSys->zbuf_1 | ((unsigned long)1 << 32);
+        *(ulong*)&pk->d0.v0.g0.zbuf = ccSys->zbuf_1 | ((ulong)1 << 32);
         pk->d0.v0.g0.zbufAdrs = 0x4E;
-        *(unsigned long*)&pk->d0.v0.g0.test = 0x1001;
+        *(ulong*)&pk->d0.v0.g0.test = 0x1001;
         pk->d0.v0.g0.testAdrs = 0x47;
-        *(unsigned long*)&pk->d0.v0.g0.alpha = 0x80000000A4UL;
+        *(ulong*)&pk->d0.v0.g0.alpha = 0x80000000A4UL;
         pk->d0.v0.g0.alphaAdrs = 0x42;
-        *(unsigned long*)&pk->d0.v0.g0.rgbaq = 0x3F80000080FFFFFFUL;
+        *(ulong*)&pk->d0.v0.g0.rgbaq = 0x3F80000080FFFFFFUL;
         pk->d0.v0.g0.rgbaqAdrs = 1;
-        *(unsigned long*)&pk->d0.v0.g0.xyz0 = (unsigned long)pos[0] | ((unsigned long)pos[1] << 16) | ((unsigned long)-1 << 32);
+        *(ulong*)&pk->d0.v0.g0.xyz0 = (ulong)pos[0] | ((ulong)pos[1] << 16) | ((ulong)-1 << 32);
         pk->d0.v0.g0.xyz0Adrs = 13;
-        *(unsigned long*)&pk->d0.v0.g0.xyz1 = (unsigned long)pos[2] | ((unsigned long)pos[3] << 16) | ((unsigned long)-1 << 32);
+        *(ulong*)&pk->d0.v0.g0.xyz1 = (ulong)pos[2] | ((ulong)pos[3] << 16) | ((ulong)-1 << 32);
         pk->d0.v0.g0.xyz1Adrs = 5;
         AddPacketFront(&layer->packetCtrl, &pk->dtag0, &pk->dtag0);
     }
@@ -578,7 +578,7 @@ void ccBufferSampling::Init()
     color = 0x80808080;
     page = 0;
     blend = 0;
-    *(unsigned long*)&clamp = 5;
+    *(ulong*)&clamp = 5;
     texuse = 0;
     tw = 7;
     th = 7;
@@ -621,7 +621,7 @@ inline ccView::ccView()
 
 void ccBufferSampling::SetReflex(float scale, float r, unsigned int abgr)
 {
-    *(unsigned long*)&clamp = 5;
+    *(ulong*)&clamp = 5;
     z = 0.0f;
     page = 1;
     sx = sy = scale;
@@ -634,7 +634,7 @@ void ccBufferSampling::SetReflex(float scale, float r, unsigned int abgr)
 
 void ccBufferSampling::SetShade(int blockSize, float zpos, unsigned int abgr)
 {
-    *(unsigned long*)&clamp = 0xF | ((long)(0x400 - blockSize) << 4) | ((long)(blockSize >> 1) << 14) | ((long)(0x400 - blockSize) << 24) | ((long)(blockSize >> 1) << 34);
+    *(ulong*)&clamp = 0xF | ((slong)(0x400 - blockSize) << 4) | ((slong)(blockSize >> 1) << 14) | ((slong)(0x400 - blockSize) << 24) | ((slong)(blockSize >> 1) << 34);
     z = zpos;
     page = 0;
     sx = sy = 1.0f;
@@ -648,7 +648,7 @@ void ccBufferSampling::SetShade(int blockSize, float zpos, unsigned int abgr)
 
 void ccBufferSampling::SetShade(int _psm, int fx, int fy, int _tw, int _th, float zpos, unsigned int abgr)
 {
-    *(unsigned long*)&clamp = 5;
+    *(ulong*)&clamp = 5;
     z = zpos;
     page = 0;
     sx = sy = 1.0f;
@@ -672,19 +672,19 @@ inline short FBuffAdrs(ccSystem* sys, int n)
 
 static void iFuncBuffSampling0(bsPacket0* pk0)
 {
-    *(unsigned long*)&pk0->bs0.tex0 = (long)FBuffAdrs(ccSys, *(int*)&pk0->bs0.texflush + 1) | (0x64020000 | ((long)2 << 32));
+    *(ulong*)&pk0->bs0.tex0 = (slong)FBuffAdrs(ccSys, *(int*)&pk0->bs0.texflush + 1) | (0x64020000 | ((slong)2 << 32));
 }
 
 static void iFuncBuffSampling1(bsPacket1* pk1)
 {
-    unsigned long tbp;
+    ulong tbp;
 
     tbp = FBuffAdrs(ccSys, *(int*)&pk1->bs1.texflush + 1);
-    *(unsigned long*)&pk1->bs1.tex0 = tbp | (0x64020000 | ((long)2 << 32));
-    *(unsigned long*)&pk1->bs2.frame1 = (tbp >> 5) | 0x80000;
+    *(ulong*)&pk1->bs1.tex0 = tbp | (0x64020000 | ((slong)2 << 32));
+    *(ulong*)&pk1->bs2.frame1 = (tbp >> 5) | 0x80000;
 }
 
-extern const unsigned long alphaBlendTbl[9];
+extern const ulong alphaBlendTbl[9];
 
 #pragma inline_depth(3)
 void ccBufferSampling::MakePacket(ccLayer* layer)
@@ -785,7 +785,7 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
             s->v0[2] /= s->v0[3];
             sceVu0FTOI4Vector(s->i0, s->v0);
             bs2->box[0].xyz.Z = bs2->box[1].xyz.Z = bs2->box[2].xyz.Z = bs2->box[3].xyz.Z = s->i0[2];
-            ccSys->spadAdrs = (unsigned int)s;
+            ccSys->spadAdrs = (upointer)s;
             bs2->box[0].xyzaddr = bs2->box[1].xyzaddr = 13;
             bs2->box[2].xyzaddr = bs2->box[3].xyzaddr = 5;
             thw = (1 << tw) >> 6;
@@ -795,57 +795,57 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
 
             bs1->nextTag.p[0] = 0x11000000;
             bs1->nextTag.p[1] = 0x50000000 | bs1->nextTag.qwc;
-            *(unsigned long*)&bs1->giftag = 0x118A400000008000UL | (long)(bs1->nextTag.qwc - 1);
-            ((unsigned long*)&bs1->giftag)[1] = 14;
-            *(unsigned long*)&bs1->pabe = 0;
+            *(ulong*)&bs1->giftag = 0x118A400000008000UL | (slong)(bs1->nextTag.qwc - 1);
+            ((ulong*)&bs1->giftag)[1] = 14;
+            *(ulong*)&bs1->pabe = 0;
             bs1->pabeaddr = 0x49;
-            *(unsigned long*)&bs1->fba1 = 1;
+            *(ulong*)&bs1->fba1 = 1;
             bs1->fba1addr = 0x4B;
-            *(unsigned long*)&bs1->texa = 0x810000807FUL;
+            *(ulong*)&bs1->texa = 0x810000807FUL;
             bs1->texaaddr = 0x3B;
-            *(unsigned long*)&bs1->texflush = page;
+            *(ulong*)&bs1->texflush = page;
             bs1->texflushaddr = 0x3F;
-            *(unsigned long*)&bs1->tex0 = (long)FBuffAdrs(ccSys, page) | 0x264020000UL;
+            *(ulong*)&bs1->tex0 = (slong)FBuffAdrs(ccSys, page) | 0x264020000UL;
             bs1->tex0addr = 7;
-            *(unsigned long*)&bs1->tex1 = 0x60;
+            *(ulong*)&bs1->tex1 = 0x60;
             bs1->tex1addr = 0x15;
-            *(unsigned long*)&bs1->clamp1 = 5;
+            *(ulong*)&bs1->clamp1 = 5;
             bs1->clamp1addr = 9;
-            *(unsigned long*)&bs1->test = 0;
+            *(ulong*)&bs1->test = 0;
             bs1->testaddr = 0x48;
-            *(unsigned long*)&bs1->rgbaq = 0x3F80000080808080UL;
+            *(ulong*)&bs1->rgbaq = 0x3F80000080808080UL;
             bs1->rgbaqaddr = 1;
-            *(unsigned long*)&bs1->xyoffs = 0x1000000010UL;
+            *(ulong*)&bs1->xyoffs = 0x1000000010UL;
             bs1->xyoffsaddr = 0x19;
-            *(unsigned long*)&bs1->scissor = ((long)((1 << tw) - 1) << 16) | ((long)((1 << th) - 1) << 48);
+            *(ulong*)&bs1->scissor = ((slong)((1 << tw) - 1) << 16) | ((slong)((1 << th) - 1) << 48);
             bs1->scissoraddr = 0x41;
-            *(unsigned long*)&bs1->zbuf = 1UL << 32;
+            *(ulong*)&bs1->zbuf = (ulong)1 << 32;
             bs1->zbufaddr = 0x4F;
-            *(unsigned long*)&bs1->frame1 = (long)(tbp / 32) | ((long)thw << 16) | ((long)psm << 24);
+            *(ulong*)&bs1->frame1 = (slong)(tbp / 32) | ((slong)thw << 16) | ((slong)psm << 24);
             bs1->frame1addr = 0x4D;
             bs2->nextTag.p[0] = 0x11000000;
             bs2->nextTag.p[1] = 0x50000000 | bs2->nextTag.qwc;
-            *(unsigned long*)&bs2->giftag = 0x10AA400000008000UL | (long)(bs2->nextTag.qwc - 1);
-            ((unsigned long*)&bs2->giftag)[1] = 14;
-            *(unsigned long*)&bs2->fba1 = 1;
+            *(ulong*)&bs2->giftag = 0x10AA400000008000UL | (slong)(bs2->nextTag.qwc - 1);
+            ((ulong*)&bs2->giftag)[1] = 14;
+            *(ulong*)&bs2->fba1 = 1;
             bs2->fba1addr = 0x4A;
-            *(unsigned long*)&bs2->texflush = 0;
+            *(ulong*)&bs2->texflush = 0;
             bs2->texflushaddr = 0x3F;
-            *(unsigned long*)&bs2->tex0 = (long)tbp | ((long)thw << 14) | ((long)psm << 20) | ((long)tw << 26) | ((long)th << 30);
+            *(ulong*)&bs2->tex0 = (slong)tbp | ((slong)thw << 14) | ((slong)psm << 20) | ((slong)tw << 26) | ((slong)th << 30);
             bs2->tex0addr = 6;
-            *(unsigned long*)&bs2->tex1 = 0x60;
+            *(ulong*)&bs2->tex1 = 0x60;
             bs2->tex1addr = 0x14;
-            *(unsigned long*)&bs2->clamp1 = *(unsigned long*)&clamp;
+            *(ulong*)&bs2->clamp1 = *(ulong*)&clamp;
             bs2->clamp1addr = 8;
-            *(unsigned long*)&bs2->alpha1 = alphaBlendTbl[blend];
+            *(ulong*)&bs2->alpha1 = alphaBlendTbl[blend];
             bs2->alpha1addr = 0x42;
-            *(unsigned long*)&bs2->test = 0x51001;
+            *(ulong*)&bs2->test = 0x51001;
             bs2->testaddr = 0x47;
-            *(unsigned long*)&bs2->rgbaq = color | 0x3F80000000000000UL;
+            *(ulong*)&bs2->rgbaq = color | 0x3F80000000000000UL;
             bs2->rgbaqaddr = 1;
-            *(unsigned long*)&bs2->zbuf = ccSys->zbuf_1 | (1UL << 32);
+            *(ulong*)&bs2->zbuf = ccSys->zbuf_1 | ((ulong)1 << 32);
             bs2->zbufaddr = 0x4E;
-            *(unsigned long*)&bs2->frame1 = (long)(FBuffAdrs(ccSys, page) / 32) | 0x80000;
+            *(ulong*)&bs2->frame1 = (slong)(FBuffAdrs(ccSys, page) / 32) | 0x80000;
             bs2->frame1addr = 0x7F;
             *(u_long128*)&pk1->df.dmaTag = 0;
             pk1->df.dmaTag.id = 0x70;
@@ -854,8 +854,8 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
             pk1->df.dmaTag2.id = 0x20;
             pk1->df.dmaTag2.qwc = 0;
             pk1->df.dmaTag.next = (sceDmaTag*)1;
-            pk1->df.dmaTag2.p[0] = (unsigned int)iFuncBuffSampling1;
-            pk1->df.dmaTag2.p[1] = (unsigned int)pk1;
+            pk1->df.dmaTag2.p[0] = (upointer)iFuncBuffSampling1;
+            pk1->df.dmaTag2.p[1] = (upointer)pk1;
             AddLayerPacketFront(layer, &pk1->df.dmaTag, &pk1->df.dmaTag2);
         }
     }
@@ -918,33 +918,33 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
             s->v0[2] /= s->v0[3];
             sceVu0FTOI4Vector(s->i0, s->v0);
             bs0->box[0].xyz.Z = bs0->box[1].xyz.Z = bs0->box[2].xyz.Z = bs0->box[3].xyz.Z = s->i0[2];
-            ccSys->spadAdrs = (unsigned int)s;
+            ccSys->spadAdrs = (upointer)s;
             bs0->nextTag.p[0] = 0x11000000;
             bs0->nextTag.p[1] = 0x50000000 | bs0->nextTag.qwc;
-            *(unsigned long*)&bs0->giftag = 0x10AA400000008000UL | (long)(bs0->nextTag.qwc - 1);
-            ((unsigned long*)&bs0->giftag)[1] = 14;
+            *(ulong*)&bs0->giftag = 0x10AA400000008000UL | (slong)(bs0->nextTag.qwc - 1);
+            ((ulong*)&bs0->giftag)[1] = 14;
             bs0->texflushaddr = 0x3F;
             bs0->tex0addr = 6;
             bs0->tex1addr = 0x14;
             bs0->clamp1addr = 8;
-            *(unsigned long*)&bs0->texflush = page;
-            *(unsigned long*)&bs0->tex0 = (long)FBuffAdrs(ccSys, page) | 0x264020000UL;
-            *(unsigned long*)&bs0->tex1 = 0x60;
-            *(unsigned long*)&bs0->clamp1 = *(unsigned long*)&clamp;
+            *(ulong*)&bs0->texflush = page;
+            *(ulong*)&bs0->tex0 = (slong)FBuffAdrs(ccSys, page) | 0x264020000UL;
+            *(ulong*)&bs0->tex1 = 0x60;
+            *(ulong*)&bs0->clamp1 = *(ulong*)&clamp;
             bs0->alpha1addr = 0x42;
             bs0->pabeaddr = 0x49;
             bs0->texaaddr = 0x3B;
             bs0->fba1addr = 0x4A;
-            *(unsigned long*)&bs0->alpha1 = alphaBlendTbl[blend];
-            *(unsigned long*)&bs0->pabe = 0;
-            *(unsigned long*)&bs0->texa = 0x810000807FUL;
-            *(unsigned long*)&bs0->fba1 = 1;
+            *(ulong*)&bs0->alpha1 = alphaBlendTbl[blend];
+            *(ulong*)&bs0->pabe = 0;
+            *(ulong*)&bs0->texa = 0x810000807FUL;
+            *(ulong*)&bs0->fba1 = 1;
             bs0->rgbaqaddr = 1;
-            *(unsigned long*)&bs0->rgbaq = color | 0x3F80000000000000UL;
+            *(ulong*)&bs0->rgbaq = color | 0x3F80000000000000UL;
             bs0->testaddr = 0x47;
-            *(unsigned long*)&bs0->test = 0x51001;
+            *(ulong*)&bs0->test = 0x51001;
             bs0->zbufaddr = 0x4E;
-            *(unsigned long*)&bs0->zbuf = ccSys->zbuf_1 | (1UL << 32);
+            *(ulong*)&bs0->zbuf = ccSys->zbuf_1 | ((ulong)1 << 32);
             bs0->box[0].uvaddr = bs0->box[1].uvaddr = bs0->box[2].uvaddr = bs0->box[3].uvaddr = 3;
             bs0->box[0].xyzaddr = bs0->box[1].xyzaddr = 13;
             bs0->box[2].xyzaddr = bs0->box[3].xyzaddr = 5;
@@ -955,8 +955,8 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
             pk0->df.dmaTag2.id = 0x20;
             pk0->df.dmaTag2.qwc = 0;
             pk0->df.dmaTag.next = (sceDmaTag*)1;
-            pk0->df.dmaTag2.p[0] = (unsigned int)iFuncBuffSampling0;
-            pk0->df.dmaTag2.p[1] = (unsigned int)pk0;
+            pk0->df.dmaTag2.p[0] = (upointer)iFuncBuffSampling0;
+            pk0->df.dmaTag2.p[1] = (upointer)pk0;
             AddLayerPacketFront(layer, &pk0->df.dmaTag, &pk0->df.dmaTag2);
         }
     }
@@ -1074,8 +1074,8 @@ void ccLayer::AddAll(_sceDmaTag* tag)
                 pk->d0.nextTag.p[1] = 0x50000002;
 
                 // GIF tag: one packed A+D register, EOP
-                ((unsigned long*)&pk->d0.gifTag)[1] = 14;
-                *(unsigned long*)&pk->d0.gifTag = 0x1000000000008001UL;
+                ((ulong*)&pk->d0.gifTag)[1] = 14;
+                *(ulong*)&pk->d0.gifTag = 0x1000000000008001UL;
                 pk->d0.g0.scissorAdrs = 0x40;
                 pk->d0.g0.scissor = now->view->scissor;
                 AddPacketFront(&now->packetCtrl, &pk->d0.nextTag, &pk->d0.nextTag);
@@ -1169,7 +1169,7 @@ void ccLayer::Del()
 
 static void iFuncDrawBuffTrans(BuffTransPacket* pk)
 {
-    *(unsigned long*)&pk->d0.vif0.gif0.tex0 = (long)FBuffAdrs(ccSys, 1) | 0x20000 | ((long)ccSys->fbuffType << 20) | (0x64000000 | ((long)2 << 32));
+    *(ulong*)&pk->d0.vif0.gif0.tex0 = (slong)FBuffAdrs(ccSys, 1) | 0x20000 | ((slong)ccSys->fbuffType << 20) | (0x64000000 | ((slong)2 << 32));
 }
 
 #pragma inline_depth(3)
@@ -1190,8 +1190,8 @@ void* ccMakePacketDrawBuffTrans(unsigned int tbp0, unsigned int tbw, unsigned in
         pk->df.dmaTag2.id = 0x20;
         pk->df.dmaTag2.qwc = 0;
         pk->df.dmaTag.next = (sceDmaTag*)1;
-        pk->df.dmaTag2.p[0] = (unsigned int)iFuncDrawBuffTrans;
-        pk->df.dmaTag2.p[1] = (unsigned int)pk;
+        pk->df.dmaTag2.p[0] = (upointer)iFuncDrawBuffTrans;
+        pk->df.dmaTag2.p[1] = (upointer)pk;
         AddPacketFront(&layer->packetCtrl, &pk->df.dmaTag, &pk->df.dmaTag2);
         pk->d0.nextTag.p[0] = 0;
         pk->d0.nextTag.p[1] = 0;
@@ -1199,35 +1199,35 @@ void* ccMakePacketDrawBuffTrans(unsigned int tbp0, unsigned int tbw, unsigned in
         pk->d0.vif0Tag[1] = 0;
         pk->d0.vif0Tag[2] = 0x13000000;
         pk->d0.vif0Tag[3] = 0x5100000F;
-        ((unsigned long*)&pk->d0.vif0.gif0Tag)[1] = 0xEEEEEEEEEEEEEEEEUL;
-        *(unsigned long*)&pk->d0.vif0.gif0Tag = 0xE18B400000008001UL;
-        *(unsigned long*)&pk->d0.vif0.gif0.frame = (unsigned long)(tbp0 >> 5) | ((unsigned long)tbw << 16) | ((unsigned long)tpsm << 24);
+        ((ulong*)&pk->d0.vif0.gif0Tag)[1] = 0xEEEEEEEEEEEEEEEEUL;
+        *(ulong*)&pk->d0.vif0.gif0Tag = 0xE18B400000008001UL;
+        *(ulong*)&pk->d0.vif0.gif0.frame = (ulong)(tbp0 >> 5) | ((ulong)tbw << 16) | ((ulong)tpsm << 24);
         pk->d0.vif0.gif0.framea = 0x4D;
-        *(unsigned long*)&pk->d0.vif0.gif0.scissor = ((unsigned long)(texw - 1) << 16) | ((unsigned long)(texh - 1) << 48);
+        *(ulong*)&pk->d0.vif0.gif0.scissor = ((ulong)(texw - 1) << 16) | ((ulong)(texh - 1) << 48);
         pk->d0.vif0.gif0.scissora = 0x41;
-        *(unsigned long*)&pk->d0.vif0.gif0.xyoffset = 0;
+        *(ulong*)&pk->d0.vif0.gif0.xyoffset = 0;
         pk->d0.vif0.gif0.xyoffseta = 0x19;
-        *(unsigned long*)&pk->d0.vif0.gif0.test = 0x30000;
+        *(ulong*)&pk->d0.vif0.gif0.test = 0x30000;
         pk->d0.vif0.gif0.testa = 0x48;
-        *(unsigned long*)&pk->d0.vif0.gif0.zbuf = ccSys->zbuf_1 | (1UL << 32);
+        *(ulong*)&pk->d0.vif0.gif0.zbuf = ccSys->zbuf_1 | ((ulong)1 << 32);
         pk->d0.vif0.gif0.zbufa = 0x4F;
-        *(unsigned long*)&pk->d0.vif0.gif0.tex0 = (long)FBuffAdrs(ccSys, 0) | 0x20000 | ((long)ccSys->fbuffType << 20) | (0x64000000 | ((long)2 << 32));
+        *(ulong*)&pk->d0.vif0.gif0.tex0 = (slong)FBuffAdrs(ccSys, 0) | 0x20000 | ((slong)ccSys->fbuffType << 20) | (0x64000000 | ((slong)2 << 32));
         pk->d0.vif0.gif0.tex0a = 0x7;
-        *(unsigned long*)&pk->d0.vif0.gif0.tex1 = 0;
+        *(ulong*)&pk->d0.vif0.gif0.tex1 = 0;
         pk->d0.vif0.gif0.tex1a = 0x15;
-        *(unsigned long*)&pk->d0.vif0.gif0.clamp = 5;
+        *(ulong*)&pk->d0.vif0.gif0.clamp = 5;
         pk->d0.vif0.gif0.clampa = 0x9;
-        *(unsigned long*)&pk->d0.vif0.gif0.texflush = 0;
+        *(ulong*)&pk->d0.vif0.gif0.texflush = 0;
         pk->d0.vif0.gif0.texflusha = 0x3F;
-        *(unsigned long*)&pk->d0.vif0.gif0.rgbaq = 0x3F80000080808080UL;
+        *(ulong*)&pk->d0.vif0.gif0.rgbaq = 0x3F80000080808080UL;
         pk->d0.vif0.gif0.rgbaqa = 0x1;
-        *(unsigned long*)&pk->d0.vif0.gif0.uv0 = (unsigned long)wpos[0] | ((unsigned long)wpos[1] << 16);
+        *(ulong*)&pk->d0.vif0.gif0.uv0 = (ulong)wpos[0] | ((ulong)wpos[1] << 16);
         pk->d0.vif0.gif0.uv0a = 0x3;
-        *(unsigned long*)&pk->d0.vif0.gif0.xyz0 = 0;
+        *(ulong*)&pk->d0.vif0.gif0.xyz0 = 0;
         pk->d0.vif0.gif0.xyz0a = 0xD;
-        *(unsigned long*)&pk->d0.vif0.gif0.uv1 = (unsigned long)wpos[2] | ((unsigned long)wpos[3] << 16);
+        *(ulong*)&pk->d0.vif0.gif0.uv1 = (ulong)wpos[2] | ((ulong)wpos[3] << 16);
         pk->d0.vif0.gif0.uv1a = 0x3;
-        *(unsigned long*)&pk->d0.vif0.gif0.xyz1 = (unsigned long)(texw << 4) | ((unsigned long)(texh << 4) << 16);
+        *(ulong*)&pk->d0.vif0.gif0.xyz1 = (ulong)(texw << 4) | ((ulong)(texh << 4) << 16);
         pk->d0.vif0.gif0.xyz1a = 0x5;
     }
 
@@ -1245,18 +1245,18 @@ none:
     return 0;
 }
 
-static inline unsigned long Tex0Of(ccClutChunk* cc)
+static inline ulong Tex0Of(ccClutChunk* cc)
 {
-    return *(unsigned long*)&cc->tex0;
+    return *(ulong*)&cc->tex0;
 }
 
-static inline unsigned long Tex0Of(ccTexChunk* tc)
+static inline ulong Tex0Of(ccTexChunk* tc)
 {
     if (ClutOf(tc->clutIndex)) {
-        return Tex0Of(ClutOf(tc->clutIndex)) | *(unsigned long*)&tc->tex0;
+        return Tex0Of(ClutOf(tc->clutIndex)) | *(ulong*)&tc->tex0;
     }
 
-    return *(unsigned long*)&tc->tex0;
+    return *(ulong*)&tc->tex0;
 }
 
 #pragma inline_depth(3)
@@ -1279,8 +1279,8 @@ void ccLayer::MakePacketDrawBuffTrans(ccTexChunk* texChunk)
         pk->df.dmaTag2.id = 0x20;
         pk->df.dmaTag2.qwc = 0;
         pk->df.dmaTag.next = (sceDmaTag*)1;
-        pk->df.dmaTag2.p[0] = (unsigned int)iFuncDrawBuffTrans;
-        pk->df.dmaTag2.p[1] = (unsigned int)pk;
+        pk->df.dmaTag2.p[0] = (upointer)iFuncDrawBuffTrans;
+        pk->df.dmaTag2.p[1] = (upointer)pk;
         AddPacketFront(&packetCtrl, &pk->df.dmaTag, &pk->df.dmaTag2);
         pk->d0.nextTag.p[0] = 0;
         pk->d0.nextTag.p[1] = 0;
@@ -1288,37 +1288,37 @@ void ccLayer::MakePacketDrawBuffTrans(ccTexChunk* texChunk)
         pk->d0.vif0Tag[1] = 0;
         pk->d0.vif0Tag[2] = 0x13000000;
         pk->d0.vif0Tag[3] = 0x5100000F;
-        ((unsigned long*)&pk->d0.vif0.gif0Tag)[1] = 0xEEEEEEEEEEEEEEEEUL;
-        *(unsigned long*)&pk->d0.vif0.gif0Tag = 0xE18B400000008001UL;
-        *(unsigned long*)&tex0 = Tex0Of(texChunk);
-        *(unsigned long*)&pk->d0.vif0.gif0.frame = (long)((int)tex0.TBP0 / 32) | ((unsigned long)tex0.TBW << 16) | ((unsigned long)tex0.PSM << 24);
+        ((ulong*)&pk->d0.vif0.gif0Tag)[1] = 0xEEEEEEEEEEEEEEEEUL;
+        *(ulong*)&pk->d0.vif0.gif0Tag = 0xE18B400000008001UL;
+        *(ulong*)&tex0 = Tex0Of(texChunk);
+        *(ulong*)&pk->d0.vif0.gif0.frame = (slong)((int)tex0.TBP0 / 32) | ((ulong)tex0.TBW << 16) | ((ulong)tex0.PSM << 24);
         pk->d0.vif0.gif0.framea = 0x4D;
-        *(unsigned long*)&pk->d0.vif0.gif0.scissor = ((long)(texChunk->w - 1) << 16) | ((long)(texChunk->h - 1) << 48);
+        *(ulong*)&pk->d0.vif0.gif0.scissor = ((slong)(texChunk->w - 1) << 16) | ((slong)(texChunk->h - 1) << 48);
         pk->d0.vif0.gif0.scissora = 0x41;
-        *(unsigned long*)&pk->d0.vif0.gif0.xyoffset = 0;
+        *(ulong*)&pk->d0.vif0.gif0.xyoffset = 0;
         pk->d0.vif0.gif0.xyoffseta = 0x19;
-        *(unsigned long*)&pk->d0.vif0.gif0.test = 0x30000;
+        *(ulong*)&pk->d0.vif0.gif0.test = 0x30000;
         pk->d0.vif0.gif0.testa = 0x48;
-        *(unsigned long*)&pk->d0.vif0.gif0.zbuf = ccSys->zbuf_1 | (1UL << 32);
+        *(ulong*)&pk->d0.vif0.gif0.zbuf = ccSys->zbuf_1 | ((ulong)1 << 32);
         pk->d0.vif0.gif0.zbufa = 0x4F;
-        *(unsigned long*)&pk->d0.vif0.gif0.tex0 = (long)FBuffAdrs(ccSys, 0) | 0x20000 | ((long)ccSys->fbuffType << 20) | (0x64000000 | ((long)2 << 32));
+        *(ulong*)&pk->d0.vif0.gif0.tex0 = (slong)FBuffAdrs(ccSys, 0) | 0x20000 | ((slong)ccSys->fbuffType << 20) | (0x64000000 | ((slong)2 << 32));
         pk->d0.vif0.gif0.tex0a = 0x7;
-        *(unsigned long*)&pk->d0.vif0.gif0.tex1 = 0;
+        *(ulong*)&pk->d0.vif0.gif0.tex1 = 0;
         pk->d0.vif0.gif0.tex1a = 0x15;
-        *(unsigned long*)&pk->d0.vif0.gif0.clamp = 5;
+        *(ulong*)&pk->d0.vif0.gif0.clamp = 5;
         pk->d0.vif0.gif0.clampa = 0x9;
-        *(unsigned long*)&pk->d0.vif0.gif0.texflush = 0;
+        *(ulong*)&pk->d0.vif0.gif0.texflush = 0;
         pk->d0.vif0.gif0.texflusha = 0x3F;
         view->GetWindowPos(wpos);
-        *(unsigned long*)&pk->d0.vif0.gif0.rgbaq = 0x3F80000080808080UL;
+        *(ulong*)&pk->d0.vif0.gif0.rgbaq = 0x3F80000080808080UL;
         pk->d0.vif0.gif0.rgbaqa = 0x1;
-        *(unsigned long*)&pk->d0.vif0.gif0.uv0 = (long)wpos[0] | ((long)wpos[1] << 16);
+        *(ulong*)&pk->d0.vif0.gif0.uv0 = (slong)wpos[0] | ((slong)wpos[1] << 16);
         pk->d0.vif0.gif0.uv0a = 0x3;
-        *(unsigned long*)&pk->d0.vif0.gif0.xyz0 = 0;
+        *(ulong*)&pk->d0.vif0.gif0.xyz0 = 0;
         pk->d0.vif0.gif0.xyz0a = 0xD;
-        *(unsigned long*)&pk->d0.vif0.gif0.uv1 = (long)wpos[2] | ((long)wpos[3] << 16);
+        *(ulong*)&pk->d0.vif0.gif0.uv1 = (slong)wpos[2] | ((slong)wpos[3] << 16);
         pk->d0.vif0.gif0.uv1a = 0x3;
-        *(unsigned long*)&pk->d0.vif0.gif0.xyz1 = (long)(texChunk->w << 4) | ((long)(texChunk->h << 4) << 16);
+        *(ulong*)&pk->d0.vif0.gif0.xyz1 = (slong)(texChunk->w << 4) | ((slong)(texChunk->h << 4) << 16);
         pk->d0.vif0.gif0.xyz1a = 0x5;
     }
 }

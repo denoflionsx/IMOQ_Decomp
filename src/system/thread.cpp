@@ -56,7 +56,7 @@ void ccTscb::GoThread(void (*func)(void*), int pri)
         sr = 1;
     }
 
-    ccSys->spadAdrs = (unsigned int)t;
+    ccSys->spadAdrs = (upointer)t;
 }
 
 void ccTscb::Breath(int cnt)

@@ -1,6 +1,8 @@
+#include "types.h"
+
 struct _reent;
 typedef int wchar_t;
-typedef unsigned int size_t;
+typedef usize size_t;
 
 int _mbtowc_r(struct _reent* r, wchar_t* pwc, const char* s, size_t n)
 {

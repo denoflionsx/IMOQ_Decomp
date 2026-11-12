@@ -260,7 +260,7 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
                 wingY[i] = wingY[i - 1] + (y - wingY[i - 1]) / ((10.0f - i) * f);
                 c = 128 - i * 8;
                 c = c << 16 | c << 8 | c;
-                SetColor((unsigned long)c);
+                SetColor((ulong)c);
                 al = 48 - i * 8;
                 if (a < al) {
                     al = a;
@@ -385,14 +385,14 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
         SetTexPos(176, 84, 4);
         SetScale(su, sv);
         MakePacket(1, 1);
-        SetScale(su * (int)str, sv);
+        SetScale(su * (spointer)str, sv);
         MakePacket(2, 1);
         SetScale(su, sv);
         MakePacket(3, 1);
         SetPos(x, dy + sv);
         SetScale(su, sv);
         MakePacket(4, 1);
-        SetScale(su * (int)str, sv);
+        SetScale(su * (spointer)str, sv);
         MakePacket(5, 1);
         SetScale(su, sv);
         MakePacket(6, 1);
@@ -592,7 +592,7 @@ void ccMenuWindow::DispSquare(int w, int h, char* str)
     }
 }
 
-void ccMenuWindow::DispSquareName(int w, int h)
+void ccMenuWindow::DispSquareName(spointer w, int h)
 {
     float x = dx;
     float y = dy;
@@ -1506,7 +1506,7 @@ void ccFacePanel::Draw(float x, float y, int a)
     n0 = hp * 56 / mhp;
     SetScale(win, n0, 8.0f);
     win->SetPos(84.0f + (6.0f + hsx) - 56.0f - 2.0f, 4.0f + (24.0f + y));
-    win->SetColor(0x508030ul);
+    win->SetColor((ulong)0x508030);
     win->SetAlpha(a);
     win->MakePacket(0, 1);
     if (n0 < 56) {
@@ -1520,7 +1520,7 @@ void ccFacePanel::Draw(float x, float y, int a)
     n0 = sp * 56 / msp;
     SetScale(win, n0, 8.0f);
     win->SetPos(84.0f + (6.0f + hsx) - 56.0f - 2.0f, 4.0f + (52.0f + y));
-    win->SetColor(0x805030ul);
+    win->SetColor((ulong)0x805030);
     win->SetAlpha(a);
     win->MakePacket(0, 1);
     if (n0 < 56) {

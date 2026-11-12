@@ -1,8 +1,9 @@
 #include "sifrpc.h"
+#include "types.h"
 
 typedef struct {
-    /* 0x00 bit 0 */ unsigned long psize : 8;
-    /* 0x00 bit 8 */ unsigned long dsize : 24;
+    /* 0x00 bit 0 */ ulong psize : 8;
+    /* 0x00 bit 8 */ ulong dsize : 24;
     /* 0x04 */ unsigned int dest;
     /* 0x08 */ unsigned int cid;
     /* 0x0C */ unsigned int opt;
@@ -46,7 +47,7 @@ int sceSifResetIop(const char* arg, int mode)
     rdata_37DD00.header.cid = 0x80000003;
     rdata_37DD00.header.dsize = 0;
     rdata_37DD00.header.psize = 0x68;
-    dma.data = (unsigned int)&rdata_37DD00;
+    dma.data = (upointer)&rdata_37DD00;
     dma.addr = dest;
     dma.size = 0x68;
     dma.mode = 0x44;
@@ -94,7 +95,7 @@ int sceSifRebootIop(const char* img)
     }
 
     // FAKEMATCH: association
-    if ((unsigned int)end + sizeof("rom0:UDNL ") - (unsigned int)img > sizeof(args)) {
+    if ((upointer)end + sizeof("rom0:UDNL ") - (upointer)img > sizeof(args)) {
         scePrintf("too long parameter '%s'\n", img);
         return 0;
     }

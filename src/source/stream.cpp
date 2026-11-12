@@ -242,14 +242,14 @@ void ccStreamLoadPlay::StartThreads()
 {
     tsm0 = ccStartThread((void (*)(void*))ccReadThread, pri + 2, 0x800);
     SetName(tsm0, "Read");
-    tsm0->param[0] = (int)this;
+    tsm0->param[0] = (spointer)this;
     tsm0->param[1] = 0;
     tsm2 = ccStartThread((void (*)(void*))ccGzipThread, pri + 3, 0x10000);
     SetName(tsm2, "Gzip");
-    tsm2->param[0] = (int)this;
+    tsm2->param[0] = (spointer)this;
     tsm1 = ccStartThread((void (*)(void*))ccDecodeThread, pri + 4, 0x1000);
     SetName(tsm1, "Decode");
-    tsm1->param[0] = (int)this;
+    tsm1->param[0] = (spointer)this;
     tsm1->param[1] = 0;
 }
 
@@ -891,7 +891,7 @@ void ccStreamLoadPlay::ccLoadStreamOnMem(STREAMDATA* sd, int* param)
         onm->ungzip = new ccUngzip;
         onm->ungzip->SetBuffer(onm->rb0, onm->rb1);
         tsm1 = ccStartThread((void (*)(void*))ccLoadStreamOnMemGzipTh, 0x11, 0x10000);
-        tsm1->param[0] = (int)onm;
+        tsm1->param[0] = (spointer)onm;
         onm->ungzipTscb = tsm1;
     }
     else {
@@ -901,7 +901,7 @@ void ccStreamLoadPlay::ccLoadStreamOnMem(STREAMDATA* sd, int* param)
     }
 
     tsm2 = ccStartThread((void (*)(void*))ccLoadStreamOnMemReadTh, 0x10, 0x1000);
-    tsm2->param[0] = (int)onm;
+    tsm2->param[0] = (spointer)onm;
     ccBreathThread(1);
     onm->ccs = new ccStream(onm->rb1);
     onm->ccs->DecodeSetup();

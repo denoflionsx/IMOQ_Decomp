@@ -11,13 +11,13 @@ public:
     /* 0x00 */ sceDmaTag dmaTag0;
     /* 0x10 */ sceGifTag gifTag0;
     /* 0x20 */ sceGsBitbltbuf bitbltbuf;
-    /* 0x28 */ long bitbltbufAdrs;
+    /* 0x28 */ slong bitbltbufAdrs;
     /* 0x30 */ sceGsTrxpos trxpos;
-    /* 0x38 */ long trxposAdrs;
+    /* 0x38 */ slong trxposAdrs;
     /* 0x40 */ sceGsTrxreg trxreg;
-    /* 0x48 */ long trxregAdrs;
+    /* 0x48 */ slong trxregAdrs;
     /* 0x50 */ sceGsTrxdir trxdir;
-    /* 0x58 */ long trxdirAdrs;
+    /* 0x58 */ slong trxdirAdrs;
     /* 0x60 */ sceGifTag gifTag1;
     /* 0x70 */ sceDmaTag dmaTag1;
     /* 0x80 */ sceDmaTag dmaTag2;
@@ -69,8 +69,8 @@ void ccBltData::Init(unsigned char type, unsigned char psm, unsigned short w, un
     dataAdrs = (u_long128*)_ccMalloc(0, dataSize << 4, 0, 0);
     flag = 0;
     dupFlag = 1;
-    *(unsigned long*)&bitbltbuf = ((unsigned long)bw << 16) | ((unsigned long)psm << 24) | ((unsigned long)bw << 48) | ((unsigned long)psm << 56);
-    *(unsigned long*)&trxreg = (unsigned long)w | ((unsigned long)h << 32);
+    *(ulong*)&bitbltbuf = ((ulong)bw << 16) | ((ulong)psm << 24) | ((ulong)bw << 48) | ((ulong)psm << 56);
+    *(ulong*)&trxreg = (ulong)w | ((ulong)h << 32);
 }
 
 void ccBltData::MakePacketLoadDataSub(ccLayer* layer, int num, _sceDmaTag* tag)
@@ -99,13 +99,13 @@ void ccBltData::MakePacketLoadDataSub(ccLayer* layer, sceDmaTag* tag)
         dl->gifTag0.EOP = 1;
         dl->gifTag0.NREG = 1;
         dl->gifTag0.REGS0 = 14;
-        *(unsigned long*)&dl->bitbltbuf = *(unsigned long*)&bitbltbuf & 0xFFFFFFFF00000000UL;
+        *(ulong*)&dl->bitbltbuf = *(ulong*)&bitbltbuf & 0xFFFFFFFF00000000UL;
         dl->bitbltbufAdrs = 0x50;
-        *(unsigned long*)&dl->trxpos = 0;
+        *(ulong*)&dl->trxpos = 0;
         dl->trxposAdrs = 0x51;
-        *(unsigned long*)&dl->trxreg = *(unsigned long*)&trxreg;
+        *(ulong*)&dl->trxreg = *(ulong*)&trxreg;
         dl->trxregAdrs = 0x52;
-        *(unsigned long*)&dl->trxdir = 0;
+        *(ulong*)&dl->trxdir = 0;
         dl->trxdirAdrs = 0x53;
         *(u_long128*)&dl->gifTag1 = 0;
         dl->gifTag1.NLOOP = dataSize;
@@ -209,13 +209,13 @@ void ccBltGrp::AddLoadImageDL(ccLayer* layer)
             dl->gifTag0.EOP = 1;
             dl->gifTag0.NREG = 1;
             dl->gifTag0.REGS0 = 14;
-            *(unsigned long*)&dl->bitbltbuf = *(unsigned long*)&blt->bitbltbuf & 0xFFFFFFFF00000000UL;
+            *(ulong*)&dl->bitbltbuf = *(ulong*)&blt->bitbltbuf & 0xFFFFFFFF00000000UL;
             dl->bitbltbufAdrs = 0x50;
-            *(unsigned long*)&dl->trxpos = 0;
+            *(ulong*)&dl->trxpos = 0;
             dl->trxposAdrs = 0x51;
-            *(unsigned long*)&dl->trxreg = *(unsigned long*)&blt->trxreg;
+            *(ulong*)&dl->trxreg = *(ulong*)&blt->trxreg;
             dl->trxregAdrs = 0x52;
-            *(unsigned long*)&dl->trxdir = 0;
+            *(ulong*)&dl->trxdir = 0;
             dl->trxdirAdrs = 0x53;
             *(u_long128*)&dl->gifTag1 = 0;
             dl->gifTag1.NLOOP = blt->dataSize;

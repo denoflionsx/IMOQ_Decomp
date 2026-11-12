@@ -44,7 +44,7 @@
 #include "string.h"
 
 typedef struct __sFILE FILE;
-typedef unsigned long u_long;
+typedef ulong u_long;
 typedef unsigned short u_short;
 typedef unsigned int u_int;
 typedef int wchar_t;
@@ -214,7 +214,7 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
         iovp = iov;                                                                                                                                                      \
     }
 
-#define SARG() (flags & LONGINT ? va_arg(ap, long) : flags & SHORTINT ? (long)(short)va_arg(ap, int) : (long)va_arg(ap, int))
+#define SARG() (flags & LONGINT ? va_arg(ap, slong) : flags & SHORTINT ? (slong)(short)va_arg(ap, int) : (slong)va_arg(ap, int))
 #define UARG() (flags & LONGINT ? va_arg(ap, u_long) : flags & SHORTINT ? (u_long)(u_short)va_arg(ap, int) : (u_long)va_arg(ap, u_int))
 
     if (cantwrite(fp)) {
@@ -351,7 +351,7 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
         case 'd':
         case 'i':
             _uquad = SARG();
-            if ((long)_uquad < 0) {
+            if ((slong)_uquad < 0) {
                 _uquad = -_uquad;
                 sign = '-';
             }
@@ -441,7 +441,7 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
             break;
         case 'n':
             if (flags & LONGINT) {
-                *va_arg(ap, long*) = ret;
+                *va_arg(ap, slong*) = ret;
             }
             else if (flags & SHORTINT) {
                 *va_arg(ap, short*) = ret;

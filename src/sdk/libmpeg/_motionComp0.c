@@ -8,10 +8,10 @@ typedef struct {
 } MpegHeap;
 
 typedef struct {
-    unsigned int addr;
+    upointer addr;
     int width, height, mbWidth, mbHeight;
     int unk_014;
-    long pts, dts;
+    slong pts, dts;
     int valid, picture_coding_type, picture_structure, progressive_sequence;
     int progressive_frame, top_field_first, repeat_first_field;
     int centerOffX[3], centerOffY[3];
@@ -31,7 +31,7 @@ typedef struct {
 
 typedef struct {
     int refBuf;
-    int ipuBuf;
+    spointer ipuBuf;
     void* srcAddr[2][4];
     void (*lumaFn[4])(MCRefDesc*);
     void (*chromaFn[4])(MCRefDesc*);
@@ -60,10 +60,10 @@ typedef struct {
     sceIpuDmaEnv dmaEnv;
     int usePtsGap;
     int unk_074;
-    long ptsGap;
+    slong ptsGap;
     int lastPts;
     int unk_084;
-    long lastShow;
+    slong lastShow;
     int halfCount;
     int ni, np, nb;
     int iCount, pCount, bCount;
@@ -72,11 +72,11 @@ typedef struct {
     int centerOffX[3], centerOffY[3];
     int dispWidth, dispHeight;
     int picStructure;
-    unsigned int imageBuff;
+    upointer imageBuff;
     int buffWidth, buffHeight, buffSize;
     int brokenLink;
     int unk_0EC;
-    long ptm;
+    slong ptm;
     int ptmState;
     unsigned int frameBuff[3];
     MpegHeap heap;
@@ -124,10 +124,10 @@ typedef struct {
     int mbcont_index;
     int mbcont_aux;
     int isTop32dirty;
-    unsigned int refBlockp;
+    upointer refBlockp;
     int isOutputPicture;
     int unk_824;
-    long headerPts, headerDts;
+    slong headerPts, headerDts;
     int top32;
     int top32len;
     int load_intra_quantiser_matrix, load_non_intra_quantiser_matrix;
@@ -205,7 +205,7 @@ int _updateRefImage(MpegDecoder* dec, int second);
 static int _isOutSizeOK(MpegDecoder* dec, RefImage* p);
 void _cpr8(MpegDecoder* dec, RefImage* im);
 static void _markOutput(MpegDecoder* dec);
-static void _getPtsDtsFlags(MpegDecoder* dec, RefImage* img, long* pts, long* dts, unsigned long* flags);
+static void _getPtsDtsFlags(MpegDecoder* dec, RefImage* img, slong* pts, slong* dts, ulong* flags);
 void _dispRefImage(MpegDecoder* dec, RefImage* img, int frame);
 void _dispRefImageField(MpegDecoder* dec, RefImage* top, RefImage* bot, int frame);
 void _rix_000(MCRefDesc*);
@@ -395,7 +395,7 @@ void _getRef0(MpegDecoder* dec, RefImage* img, int lineOff, int predIdx, int yof
     int n;
     MCRefDesc* luma;
     MCRefDesc* chroma;
-    int dst;
+    spointer dst;
     int lumaCmd, chromaCmd;
     int ix, rx, ry, px, py, fy, blk, t, xh, yh;
     int cmvx, cmvy, cpx, cpy, cyoff, ch;
@@ -2737,10 +2737,10 @@ static void _markOutput(MpegDecoder* dec)
     dec->isOutputPicture = 1;
 }
 
-static void _getPtsDtsFlags(MpegDecoder* dec, RefImage* img, long* pts, long* dts, unsigned long* flags)
+static void _getPtsDtsFlags(MpegDecoder* dec, RefImage* img, slong* pts, slong* dts, ulong* flags)
 {
     MpegDecoder* s = dec;
-    long t;
+    slong t;
     int show;
     int last;
     int carry;
@@ -2764,7 +2764,7 @@ static void _getPtsDtsFlags(MpegDecoder* dec, RefImage* img, long* pts, long* dt
     }
 
     if (s->ptmState == 2) {
-        long v = s->ptm;
+        slong v = s->ptm;
 
         if (v >= 0) {
             *pts = v;
@@ -2853,15 +2853,15 @@ void _dispRefImageField(MpegDecoder* dec, RefImage* top, RefImage* bot, int fram
 static void dmaRefImage(MpegDecoder* dec)
 {
     static unsigned long long _sprtagdata[64] __attribute__((aligned(64)));
-    unsigned long long* tag = (unsigned long long*)(((unsigned int)_sprtagdata & 0x0FFFFFFF) | 0x20000000);
+    unsigned long long* tag = (unsigned long long*)(((upointer)_sprtagdata & 0x0FFFFFFF) | 0x20000000);
     int cnt = dec->mbcont[dec->mbcont_index].count;
     int i;
     int id;
-    unsigned int second;
+    upointer second;
 
     for (i = 0; i < cnt; i++) {
-        tag[0] = ((unsigned long long)((unsigned int)dec->mbcont[dec->mbcont_index].srcAddr[0][i] & 0x0FFFFFFF) << 32) | 0x30000030;
-        second = (unsigned int)dec->mbcont[dec->mbcont_index].srcAddr[1][i] & 0x0FFFFFFF;
+        tag[0] = ((unsigned long long)((upointer)dec->mbcont[dec->mbcont_index].srcAddr[0][i] & 0x0FFFFFFF) << 32) | 0x30000030;
+        second = (upointer)dec->mbcont[dec->mbcont_index].srcAddr[1][i] & 0x0FFFFFFF;
         id = i == cnt - 1 ? 0 : 3;
         tag[2] = ((unsigned long long)second << 32) | ((unsigned long long)id << 28) | 0x30;
         tag += 4;
@@ -2870,7 +2870,7 @@ static void dmaRefImage(MpegDecoder* dec)
     DIntr();
     __asm__ volatile("sync" : : : "memory");
     REG32(0x1000D480) = dec->mbcont[dec->mbcont_index].refBuf;
-    REG32(0x1000D430) = (unsigned int)_sprtagdata;
+    REG32(0x1000D430) = (upointer)_sprtagdata;
     REG32(0x1000D420) = 0;
     REG32(0x1000D400) = 0x105;
     EIntr();
@@ -2879,7 +2879,7 @@ static void dmaRefImage(MpegDecoder* dec)
 static void receiveDataFromIPU(void* dst, int size)
 {
     DIntr();
-    REG32(0x1000B010) = ((unsigned int)dst & 0x0FFFFFFF) | 0x80000000;
+    REG32(0x1000B010) = ((upointer)dst & 0x0FFFFFFF) | 0x80000000;
     REG32(0x1000B020) = size >> 4;
     REG32(0x1000B000) = 0x100;
     EIntr();

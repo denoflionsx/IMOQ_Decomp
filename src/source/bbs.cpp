@@ -118,7 +118,7 @@ static inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, fl
     l->view->SetFrame(x, y, w, h, cx, cy, sx, sy);
 }
 
-static inline unsigned long SelCol(int n)
+static inline ulong SelCol(int n)
 {
     return ccSpriteColorTable[n];
 }
@@ -126,7 +126,7 @@ static inline unsigned long SelCol(int n)
 static inline void SetSelColor(ccSprite* s)
 {
     ccSprite* sp = s;
-    unsigned long col = SelCol(4);
+    ulong col = SelCol(4);
 
     sp->color[0][0] = (col & 0xFF) | ((col & 0xFF00) << 24);
     sp->color[0][1] = (sp->color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);

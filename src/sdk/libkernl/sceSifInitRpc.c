@@ -1,5 +1,6 @@
 #include "eekernel.h"
 #include "sifrpc.h"
+#include "types.h"
 
 typedef struct {
     unsigned int psize : 8;
@@ -52,13 +53,13 @@ typedef struct {
 typedef struct {
     SifCmdHeader header;
     int recId;
-    unsigned int pktAddr;
+    upointer pktAddr;
     unsigned int rpcId;
-    unsigned int receiver;
+    upointer receiver;
     union {
         struct {
-            unsigned int src;
-            unsigned int dest;
+            upointer src;
+            upointer dest;
             int size;
         } data;
         unsigned int cid;
@@ -66,16 +67,16 @@ typedef struct {
         struct {
             unsigned int fno;
             int size;
-            unsigned int receive;
+            upointer receive;
             int rsize;
             int rmode;
-            unsigned int server;
+            upointer server;
         } call;
         struct {
             unsigned int cid;
-            unsigned int server;
-            unsigned int buff;
-            unsigned int cbuff;
+            upointer server;
+            upointer buff;
+            upointer cbuff;
         } reply;
     } payload;
 } SifRpcTransferWire;
@@ -145,13 +146,13 @@ void sceSifInitRpc(unsigned int mode)
     EIntr();
     sceSifInitCmd();
     DIntr();
-    _data_table.pkt_table = (void*)((unsigned int)_packet_buffer | 0x20000000);
+    _data_table.pkt_table = (void*)((upointer)_packet_buffer | 0x20000000);
     _data_table.pkt_table_len = 32;
     _data_table.unused1 = 0;
     _data_table.unused2 = 0;
-    _data_table.rdata_table = (unsigned char*)((unsigned int)_free_buffer | 0x20000000);
+    _data_table.rdata_table = (unsigned char*)((upointer)_free_buffer | 0x20000000);
     _data_table.rdata_table_len = 32;
-    _data_table.client_table = (unsigned char*)((unsigned int)_free_buffer2 | 0x20000000);
+    _data_table.client_table = (unsigned char*)((upointer)_free_buffer2 | 0x20000000);
     _data_table.client_table_len = 32;
     _data_table.rdata_table_idx = 0;
     _data_table.pid = 1;
@@ -375,9 +376,9 @@ static void _request_bind(void* packet, void* context)
         reply->payload.reply.cbuff = 0;
     }
     else {
-        reply->payload.reply.server = (unsigned int)server;
-        reply->payload.reply.buff = (unsigned int)server->buff;
-        reply->payload.reply.cbuff = (unsigned int)server->cbuff;
+        reply->payload.reply.server = (upointer)server;
+        reply->payload.reply.buff = (upointer)server->buff;
+        reply->payload.reply.cbuff = (upointer)server->cbuff;
     }
 
     isceSifSendCmd(0x80000008, reply, 64, 0, 0, 0);
@@ -449,8 +450,8 @@ static void _request_call(void* packet, void* data)
     // FAKEMATCH: store barrier
     __asm__ volatile("" : : : "memory");
     {
-        unsigned int address = req->pktAddr;
-        unsigned int receiver = req->receiver;
+        upointer address = req->pktAddr;
+        upointer receiver = req->receiver;
 
         sd->paddr = (void*)address;
         sd->client = (sceSifClientData*)receiver;
@@ -503,11 +504,11 @@ int sceSifCallRpc(
     vcd->func = end_func;
     pkt->payload.call.fno = rpc_number;
     pkt->payload.call.size = ssize;
-    pkt->payload.call.receive = (unsigned int)recvbuf;
+    pkt->payload.call.receive = (upointer)recvbuf;
     pkt->payload.call.rsize = rsize;
-    pkt->pktAddr = (unsigned int)pkt;
-    pkt->receiver = (unsigned int)cd;
-    pkt->payload.call.server = (unsigned int)cd->serve;
+    pkt->pktAddr = (upointer)pkt;
+    pkt->receiver = (upointer)cd;
+    pkt->payload.call.server = (upointer)cd->serve;
     if ((mode & 2) == 0) {
         if (sendbuf == recvbuf) {
             sceSifWriteBackDCache(sendbuf, (ssize < rsize) ? rsize : ssize);
@@ -750,15 +751,15 @@ void sceSifExecRequest(sceSifServeData* sd)
     i = 0;
     pkt->rpch.recId = 0;
     if (size > 0) {
-        dmat[0].data = (unsigned int)rec;
-        dmat[0].addr = (unsigned int)sd->receive;
+        dmat[0].data = (upointer)rec;
+        dmat[0].addr = (upointer)sd->receive;
         dmat[0].size = size;
         dmat[0].mode = 0;
         i = 1;
     }
 
-    dmat[i].data = (unsigned int)pkt;
-    dmat[i].addr = (unsigned int)sd->paddr;
+    dmat[i].data = (upointer)pkt;
+    dmat[i].addr = (upointer)sd->paddr;
     dmat[i].size = 0x40;
     dmat[i].mode = 0;
     i++;

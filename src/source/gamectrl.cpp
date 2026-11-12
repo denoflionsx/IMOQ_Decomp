@@ -80,7 +80,7 @@ void ccSkillRequest(ccChar* cp, ccChar* tp, int id);
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
-    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
 }
 
 inline void ResetInBattle(ccGame* g)
@@ -691,7 +691,7 @@ static void ccSortCmnd(ccChar* cmnd)
             }
         }
 
-        ccSys->spadAdrs = (unsigned int)s;
+        ccSys->spadAdrs = (upointer)s;
     }
 }
 
@@ -1270,7 +1270,7 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
         }
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return ret;
 }
 
@@ -1302,7 +1302,7 @@ static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
                 s->vec[3] = 1.0f;
                 s->dist = sqrtf(sceVu0InnerProduct(s->vec, s->vec));
                 if (lim < 0.0f || s->dist < lim) {
-                    ccSys->spadAdrs = (unsigned int)s;
+                    ccSys->spadAdrs = (upointer)s;
                     return 1;
                 }
             }
@@ -1320,7 +1320,7 @@ static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
                 s->vec[3] = 1.0f;
                 s->dist = sqrtf(sceVu0InnerProduct(s->vec, s->vec));
                 if (lim < 0.0f || s->dist < lim) {
-                    ccSys->spadAdrs = (unsigned int)s;
+                    ccSys->spadAdrs = (upointer)s;
                     return 1;
                 }
             }
@@ -1338,7 +1338,7 @@ static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
                 s->vec[3] = 1.0f;
                 s->dist = sqrtf(sceVu0InnerProduct(s->vec, s->vec));
                 if (lim < 0.0f || s->dist < lim) {
-                    ccSys->spadAdrs = (unsigned int)s;
+                    ccSys->spadAdrs = (upointer)s;
                     return 1;
                 }
             }
@@ -1356,14 +1356,14 @@ static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
                 s->vec[3] = 1.0f;
                 s->dist = sqrtf(sceVu0InnerProduct(s->vec, s->vec));
                 if (lim < 0.0f || s->dist < lim) {
-                    ccSys->spadAdrs = (unsigned int)s;
+                    ccSys->spadAdrs = (upointer)s;
                     return 1;
                 }
             }
         }
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return 0;
 }
 
@@ -1397,7 +1397,7 @@ int ccCalcTagPosChar(ccChar* cmnd, int (&hv)[4], float* ofs, int fl)
         }
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return ret;
 }
 
@@ -1574,7 +1574,7 @@ void ccCtrlFlyFont(int t)
         }
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 
 // Fly-font digit glyphs, k wide; returns the length

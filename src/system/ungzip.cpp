@@ -302,7 +302,7 @@ void ccUngzip::flush_window()
         }
 
         wb->SetWriteBlock(outcnt);
-        bytes_out += (unsigned long)outcnt;
+        bytes_out += (ulong)outcnt;
         outcnt = 0;
         WSIZE = wb->CheckWriteBlock((char**)&window2);
         if (WSIZE == 0) {
@@ -311,7 +311,7 @@ void ccUngzip::flush_window()
     }
     else {
         window += outcnt;
-        bytes_out += (unsigned long)outcnt;
+        bytes_out += (ulong)outcnt;
         outcnt = 0;
     }
 }

@@ -336,7 +336,7 @@ void ccThBoss08c_Main(ccTscb* tscb)
     bs_c = new ccBoss08_c;
     tscb->func = ccThBoss08cDelete;
     tscb->tmng = bs_c;
-    tscb->param[1] = (int)bs_c;
+    tscb->param[1] = (spointer)bs_c;
     do {
         tscb->Breath(1);
         font->SetType(0);

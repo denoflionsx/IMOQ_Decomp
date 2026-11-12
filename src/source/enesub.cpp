@@ -41,11 +41,11 @@ public:
     /* 0x00 */ _sceDmaTag nextTag;
     /* 0x10 */ sceGifTag giftag1;
     /* 0x20 */ sceGsTest test1;
-    /* 0x28 */ long test1addr;
+    /* 0x28 */ slong test1addr;
     /* 0x30 */ sceGsTest zbuf1;
-    /* 0x38 */ long zbuf1addr;
+    /* 0x38 */ slong zbuf1addr;
     /* 0x40 */ sceGsAlpha alpha1;
-    /* 0x48 */ long alpha1addr;
+    /* 0x48 */ slong alpha1addr;
     /* 0x50 */ sceGifTag giftag2;
     /* 0x60 */ cczEffDlVert vert[][2];
 }; /* size 0x60 */
@@ -218,10 +218,10 @@ static unsigned int attrHsvTable[8] = {
     0x0080FFFF, 0x0080FFFF, 0x001CFFFF, 0x0098FFFF, 0x0008FFFF, 0x0055FFFF, 0x002AFFFF, 0x00D5FFFF,
 };
 // Packed GIF tags (RGBAQ, XYZ2 pairs) for alpha-blended Gouraud triangle strips and lines.
-static unsigned long cczGsPrimPoly[2] = { 0x4026400000008000, 0x5151 };
-static unsigned long cczGsPrimLine[2] = { 0x4024C00000008000, 0x5151 };
+static ulong cczGsPrimPoly[2] = { 0x4026400000008000, 0x5151 };
+static ulong cczGsPrimLine[2] = { 0x4024C00000008000, 0x5151 };
 // GIF tag and A+D writes: TEST_1, ZBUF_1, ALPHA_1.
-static unsigned long cczEffGSprim[10] = {
+static ulong cczEffGSprim[10] = {
     0x1000000000000003, 0xE,
     0x73001, 0x47,
     0x100000000, 0x4E,
@@ -591,7 +591,7 @@ void ccPrimPacket::makePacket(cczQW v1, cczQW c1, cczQW v2, cczQW c2, int k)
     dlvt[1].xyz2.i32[2] = s->v2.i32[2];
     dlvt[1].xyz2.ui32[3] = kick;
     packetNum++;
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 
 inline void AddSort(float z, cczQW* pack)
@@ -875,7 +875,7 @@ void ccPrimRadiate::create()
         }
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 
 void ccPrimRadiate::createPlate(float (*mat0)[4])
@@ -1084,7 +1084,7 @@ inline bool ccPrimPacket::open(int pnum)
 inline u_long128 ccRgbaq(unsigned int col)
 {
     cczQW q;
-    unsigned long lcol = col;
+    ulong lcol = col;
 
     q.ul64[0] = (lcol & 0xFF) | ((lcol & 0xFF00) << 24);
     q.ul64[1] = ((lcol & 0xFF0000) >> 16) | ((lcol & 0xFF000000) << 8);
@@ -1136,7 +1136,7 @@ void ccPrimRadiate::disp(ccPrimPart* ptop)
         packet.makePacket(s->v[2], s->c[2], s->v[3], s->c[3], 1);
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     packet.sendPacket(0);
     worldman->SetActiveLayer(0);
 }
@@ -1231,7 +1231,7 @@ void ccEnemyEffDust(float* lpos, int num, float scale, int life, int ptcl)
         effSmoke(s->pos, s->vec, scale, life, ptcl, 0x200, 0x20);
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 
 void ccEnemyEffDustRing(float* lpos, float scale, float radius, int div, int life, int ptcl)
@@ -1274,7 +1274,7 @@ void ccEnemyEffDustRing(float* lpos, float scale, float radius, int div, int lif
         }
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 
 void ccEnemyEffDustRing(ccChar* chr, float* opos, float scale, float radius, int div, int life, int ptcl)
@@ -1299,7 +1299,7 @@ void ccEnemyEffDustRing(ccChar* chr, float* opos, float scale, float radius, int
     sceVu0AddVector(s->pos, s->pos, s->vec);
     s->pos[3] = 1.0f;
     ccEnemyEffDustRing(s->pos, scale, radius, div, life, ptcl);
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 
 ccEnemyDustCtrl::ccEnemyDustCtrl(int dn, ccEnemyDustInfo* di, ccEntryObj* op)
@@ -1402,7 +1402,7 @@ void ccEnemyDustCtrl::ctrl(ccEntryObj* lobj, int note)
                 sceVu0AddVector(s->pos, s->pos, s->vec);
                 s->pos[3] = 1.0f;
                 ccEnemyEffDustRing(s->pos, info->scale, info->radius, info->div, info->life, ene->eneSmoke);
-                ccSys->spadAdrs = (unsigned int)s;
+                ccSys->spadAdrs = (upointer)s;
             next:
                 ldp = ldp->next;
             }
@@ -1487,7 +1487,7 @@ void ccSetMat2Rot(float (*mat)[4], float* rot)
     rot[1] = s->pos[1];
     rot[2] = s->pos[2];
     rot[3] = 0.0f;
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 
 static void mov2rot(float* mov, float* rot, float*)
@@ -1739,7 +1739,7 @@ void ccEnemyBrPart::move()
     sceVu0SubVector(s->vec, s->pos, eff->pos);
     mov2rot(s->vec, mdirc, mdirc);
     sceVu0CopyVector(eff->pos, s->pos);
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     ccTransPosW2P(lpp, eff->pos);
     ccTransPosP2W(eff->pos, lpp);
 }
@@ -1773,7 +1773,7 @@ void ccEnemyBrPart::explode()
     lrad -= 0.7853982f;
     ccPiLimit(&lrad);
     effSmoke(s->pos, s->spd, eff->scaleX * cosf(lrad), 8, binfo->effType, 0x200, 0x20);
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 
 ccEnemyBreath::ccEnemyBreath()
@@ -2305,7 +2305,7 @@ void ccEnemyWeapon::makePacketCell(ccPrimVert* lv0, int k)
         packetL.makePacket(s->v1, s->c1, s->v2, s->c2, k);
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 
 // World matrix from objp and dmyp

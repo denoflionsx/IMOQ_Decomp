@@ -90,7 +90,7 @@ public:
     /* 0x48 */ ccEffUVPat* pat;
     /* 0x4C */ unsigned int wh;
     /* 0x50 */ sceGsAlpha alpha;
-    /* 0x58 */ unsigned long test;
+    /* 0x58 */ ulong test;
     /* 0x60 */ unsigned short flag;
     /* 0x62 */ unsigned short prim;
 

@@ -20,7 +20,7 @@ int sceCdGetError(void)
         return -1;
     }
 
-    result = *(int*)((unsigned int)_sceCd_scmdrdata | 0x20000000);
+    result = *(int*)((upointer)_sceCd_scmdrdata | 0x20000000);
     SignalSema(_sceCd_scmd_semid);
     return result;
 }

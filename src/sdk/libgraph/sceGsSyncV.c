@@ -3,12 +3,12 @@
 #define GS_CSR ((volatile u_long*)0x12001000)
 
 extern void VSync(void);
-extern long VSync2(void);
+extern slong VSync2(void);
 
 int sceGsSyncV(int mode)
 {
     sceGsGParam* gp;
-    long field;
+    slong field;
 
     gp = sceGsGetGParam();
     if (!gp->sceGsVSCfunc) {

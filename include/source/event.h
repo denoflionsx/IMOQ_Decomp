@@ -1,6 +1,7 @@
 #ifndef EVENT_H
 #define EVENT_H
 
+#include "types.h"
 #include "source/common.h"
 
 class ccTscb;
@@ -161,7 +162,7 @@ public:
     /* 0x3C0 */ ccEvPoint evPoint[16];
     /* 0x440 */ ccEvCamCtrl cam;
     /* 0x750 */ ccEvCurrentOpen currentOpen;
-    /* 0x770 */ unsigned long operate;
+    /* 0x770 */ ulong operate;
     /* 0x778 */ signed short operateSet;
     /* 0x77A */ signed short areaCodeSet[3];
     /* 0x780 */ ccChar* operateTarget;

@@ -930,12 +930,12 @@ void ccEnemyL::animScale()
     scale[1] = scale0[1] * scale1[1];
     scale[2] = scale0[2] * scale1[2];
 }
-extern unsigned long alphaBlendTbl[];
+extern ulong alphaBlendTbl[];
 
 inline void SetModelBlendType(ccModel* model, int type)
 {
     if (model) {
-        *(unsigned long*)&model->alpha = alphaBlendTbl[type];
+        *(ulong*)&model->alpha = alphaBlendTbl[type];
         model->SetRenderState(S_ZWRITEENABLE, 0);
         model->flag |= 0x20;
     }
@@ -956,14 +956,14 @@ void ccEnemyL::animColor()
     ccModel* lmod;
     float lf;
     unsigned int* lip;
-    unsigned long* llp;
+    ulong* llp;
     int lfix;
 
     lmod = bobj0->model;
 
     // llp: the 64-bit GS ALPHA value after dupFlag
     lip = (unsigned int*)&lmod->dupFlag;
-    llp = (unsigned long*)(lip + 1);
+    llp = (ulong*)(lip + 1);
     switch (actNum) {
     default:
         SetObjectBlendType(bobj0, 3);
@@ -990,7 +990,7 @@ void ccEnemyL::animColor()
             SetObjectBlendType(bobj1, 2);
             break;
         case 3:
-            *llp = ((unsigned long)0x40 << 32) | 0x61;
+            *llp = ((ulong)0x40 << 32) | 0x61;
             break;
         }
         break;
@@ -1036,12 +1036,12 @@ void ccEnemyL::animColor()
             if (IsBlinkOn(damageCnt, damageBlink)) {
                 lf = 96.0f + 32.0f * sinf(DEG2RAD(damageDeg));
                 lfix = (int)lf;
-                *llp = ((unsigned long)lfix << 32) | 0x69;
+                *llp = ((ulong)lfix << 32) | 0x69;
             }
             else {
                 lf = 128.0f * (1.0f + cosf(DEG2RAD(damageDeg)));
                 lfix = (int)lf;
-                *llp = ((unsigned long)lfix << 32) | 0x61;
+                *llp = ((ulong)lfix << 32) | 0x61;
             }
             break;
         case 1:
@@ -1052,12 +1052,12 @@ void ccEnemyL::animColor()
             if (IsBlinkOn(damageCnt, damageBlink)) {
                 lf = 64.0f + 64.0f * cosf(DEG2RAD(damageDeg));
                 lfix = (int)lf;
-                *llp = ((unsigned long)lfix << 32) | 0x69;
+                *llp = ((ulong)lfix << 32) | 0x69;
             }
             else {
                 lf = 128.0f * (1.0f + cosf(DEG2RAD(damageDeg)));
                 lfix = (int)lf;
-                *llp = ((unsigned long)lfix << 32) | 0x61;
+                *llp = ((ulong)lfix << 32) | 0x61;
             }
             break;
         case 2:
@@ -1068,12 +1068,12 @@ void ccEnemyL::animColor()
             if (IsBlinkOn(damageCnt, damageBlink)) {
                 lf = 48.0f + 16.0f * sinf(DEG2RAD(damageDeg));
                 lfix = (int)lf;
-                *llp = ((unsigned long)lfix << 32) | 0x68;
+                *llp = ((ulong)lfix << 32) | 0x68;
             }
             else {
                 lf = 96.0f + 48.0f * sinf(DEG2RAD(damageDeg));
                 lfix = (int)lf;
-                *llp = ((unsigned long)lfix << 32) | 0x61;
+                *llp = ((ulong)lfix << 32) | 0x61;
             }
             break;
         case 3:
@@ -1084,12 +1084,12 @@ void ccEnemyL::animColor()
             if (IsBlinkOn(damageCnt, damageBlink)) {
                 lf = 96.0f + 64.0f * sinf(DEG2RAD(damageDeg));
                 lfix = (int)lf;
-                *llp = ((unsigned long)lfix << 32) | 0x68;
+                *llp = ((ulong)lfix << 32) | 0x68;
             }
             else {
                 lf = 96.0f + 48.0f * sinf(DEG2RAD(damageDeg));
                 lfix = (int)lf;
-                *llp = ((unsigned long)lfix << 32) | 0x61;
+                *llp = ((ulong)lfix << 32) | 0x61;
             }
             break;
         }

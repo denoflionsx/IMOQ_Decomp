@@ -67,7 +67,7 @@ inline void SetNewsState(ccSaveData* s, int no, int state)
     s->webnewsList[no] = state;
 }
 
-inline void SetParam(ccTscb* t, int i, int v)
+inline void SetParam(ccTscb* t, int i, spointer v)
 {
     t->param[i] = v;
 }
@@ -627,7 +627,7 @@ int Web_control::setPage()
         WebScrmask = new ccMask(1, 0);
         tscb = ccStartThread((void (*)(void*))LoadHtml, 2, 0x800);
         tscb->param[0] = 0;
-        SetParam(tscb, 1, (int)Html->html);
+        SetParam(tscb, 1, (spointer)Html->html);
         SetLayer(WebScrmask, Layer);
         WebScrmask->SetTex("xddesk01", "TEX_xddcurs1", 1);
         HtmlProccess++;

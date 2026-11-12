@@ -4,7 +4,7 @@
 // Partial decoder records
 typedef struct {
     /* 0x000 */ unsigned char unk_000[0xD8];
-    /* 0x0D8 */ unsigned int imageBuff;
+    /* 0x0D8 */ upointer imageBuff;
     /* 0x0DC */ unsigned char unk_0DC[0x858 - 0xDC];
     /* 0x858 */ sceMpeg* mpeg;
 } MpegDecoder;

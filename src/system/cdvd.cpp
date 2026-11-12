@@ -4,7 +4,7 @@
 #include "system/cdvd.h"
 #include "system/thread.h"
 
-static unsigned int iop_buf;
+static upointer iop_buf;
 ccCdvd* ccCd;
 
 void ccCdInit()
@@ -46,7 +46,7 @@ void ccCdInit()
 
     sceSifInitRpc(0);
     sceSifInitIopHeap();
-    iop_buf = (unsigned int)sceSifAllocIopHeap(0x20000);
+    iop_buf = (upointer)sceSifAllocIopHeap(0x20000);
     sceSifInitRpc(0);
     ccLoadModule("sio2man.irx", 0, 0);
     ccLoadModule("padman.irx", 0, 0);

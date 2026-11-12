@@ -45,7 +45,7 @@ void ccPcmSound::Open()
     pcmSema = CreateSema(&semaParam);
     tscb = ccStartThread((void (*)(void*))ccPsmSoundPlayTh, thPri, 0x800);
     tscb->name = "PCM";
-    tscb->param[0] = (int)this;
+    tscb->param[0] = (spointer)this;
     tscb->param[1] = 0;
     tscb->param[2] = 0;
     tscb->mask |= 0x40;
@@ -164,7 +164,7 @@ void ccPcmSound::PlayThread(ccTscb* tsm)
         tsm->param[1] = 0;
         if ((data = (void*)tsm->param[2]) != 0) {
             tsm->param[2] = 0;
-            sewordCmd2a(0x250, (int)data);
+            sewordCmd2a(0x250, (spointer)data);
         }
 
         if (playflag) {

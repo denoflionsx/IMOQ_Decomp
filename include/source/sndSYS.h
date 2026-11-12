@@ -1,6 +1,8 @@
 #ifndef SNDSYS_H
 #define SNDSYS_H
 
+#include "types.h"
+
 // Offset in DATA/SNDDATA.BIN, then part sizes; empty slots are 0
 class SQ_LOAD {
 public:
@@ -15,13 +17,13 @@ public:
 extern unsigned char rpc3called;
 extern unsigned char rpc4called;
 
-int sewordCmd(int command, int data);
+int sewordCmd(int command, spointer data);
 int sewordCmd2(int command, void* dataAdrs, int dataSize);
-int sewordCmd2a(int command, int data);
+int sewordCmd2a(int command, spointer data);
 void ccLoad_SndModules();
 void ccSoundMain(void* data);
-int ccSndCmd(int command, int data);
-int ccSndCmd3(int command, int data);
+int ccSndCmd(int command, spointer data);
+int ccSndCmd3(int command, spointer data);
 void ccSndInit();
 int ccSndCommSeLoad();
 int ccSndSQLoad(int param);

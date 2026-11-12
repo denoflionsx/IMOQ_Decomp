@@ -129,7 +129,7 @@ inline int ccSysMenu::ItemFunc(short x, short y)
         item->x = x;
         item->y = y;
         if (i == activeItem) {
-            item->event = event & 0xFFFFFFFFL;
+            item->event = event & (slong)0xFFFFFFFF;
             item->status = 1;
         }
         else {

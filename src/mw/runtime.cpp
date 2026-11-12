@@ -4,7 +4,7 @@
 #pragma tailcall off
 #pragma sdata off
 
-typedef unsigned int size_t;
+typedef usize size_t;
 typedef void* ConstructorDestructor;
 typedef void (*ObjectCallback)(void*, int);
 #define CTORCALL_COMPLETE(ctor, objptr) (((ObjectCallback)ctor)(objptr, 1))
@@ -76,7 +76,7 @@ extern "C" GlobalDestructorChain* __global_destructor_chain;
 extern "C" ExceptionRecord __exception_table_start__[];
 extern "C" ExceptionRecord __exception_table_end__[];
 extern "C" void abort(void);
-void* operator new(unsigned int);
+void* operator new(usize);
 void operator delete(void*);
 void operator delete[](void*);
 
@@ -98,7 +98,7 @@ int __FindExceptionTable(ExceptionInfo*, char*);
 void __SetupFrameInfo(ThrowContext*, ExceptionInfo*);
 char* __PopStackFrame(ThrowContext*, ExceptionInfo*);
 void __ThrowHandler(ThrowContext*);
-static char* FindExceptionHandler(ThrowContext*, ExceptionInfo*, long*);
+static char* FindExceptionHandler(ThrowContext*, ExceptionInfo*, slong*);
 static CatchInfo* FindMostRecentException(ThrowContext*, ExceptionInfo*);
 static void UnwindStack(ThrowContext*, ExceptionInfo*, char*);
 static unsigned char NextAction(ActionIterator*);
@@ -218,12 +218,12 @@ const char* std::exception::what() const
     return "exception";
 }
 
-void* operator new[](unsigned int size)
+void* operator new[](usize size)
 {
     return ::operator new(size);
 }
 
-extern "C" char __throw_catch_compare(const char* throwtype, const char* catchtype, long* offset_result)
+extern "C" char __throw_catch_compare(const char* throwtype, const char* catchtype, slong* offset_result)
 {
     const char* cptr1;
     const char* cptr2;
@@ -265,7 +265,7 @@ extern "C" char __throw_catch_compare(const char* throwtype, const char* catchty
         for (;;) {
             if (*cptr1 == *cptr2++) {
                 if (*cptr1++ == '!') {
-                    long offset;
+                    slong offset;
 
                     for (offset = 0; *cptr1 != '!';) {
                         offset = offset * 10 + *cptr1++ - '0';
@@ -457,7 +457,7 @@ typedef char vbase_ctor_arg_type;
 
 static inline char* DecodeAddress(char* p, void** result)
 {
-    unsigned int address = ReadUnalignedWord(p);
+    upointer address = ReadUnalignedWord(p);
 
     *result = (void*)address;
     return p + 4;
@@ -825,7 +825,7 @@ void __ThrowHandler(ThrowContext* context)
         unsigned int target;
         int catchOffset;
     } catchblock;
-    long offset;
+    slong offset;
     char* handler;
     char* data;
     CatchInfo* caught;
@@ -850,10 +850,10 @@ void __ThrowHandler(ThrowContext* context)
     data = __DecodeUnsignedNumber(data, &catchblock.target);
     __DecodeSignedNumber(data, &catchblock.catchOffset);
     UnwindStack(context, &info, handler);
-    caught = (CatchInfo*)(context->frame + (long)catchblock.catchOffset);
+    caught = (CatchInfo*)(context->frame + (slong)catchblock.catchOffset);
 
     // Here long is 64-bit; pointers are 32-bit
-    long adj = offset;
+    slong adj = offset;
     caught->object = context->object;
     caught->type = context->type;
     caught->destructor = context->destructor;
@@ -875,7 +875,7 @@ static inline int IsSpecifiedType(const char* type, char* specs, unsigned int* c
 
     for (i = 0; i < *count; specs += 4, i++) {
         const char* spectype;
-        long unused;
+        slong unused;
 
         DecodeAddress(specs, (void**)&spectype);
         if (__throw_catch_compare(type, spectype, &unused)) {
@@ -886,7 +886,7 @@ static inline int IsSpecifiedType(const char* type, char* specs, unsigned int* c
     return 0;
 }
 
-static char* FindExceptionHandler(ThrowContext* context, ExceptionInfo* info, long* offset)
+static char* FindExceptionHandler(ThrowContext* context, ExceptionInfo* info, slong* offset)
 {
     ActionIterator iterator;
 
@@ -1189,7 +1189,7 @@ static void FindExceptionRecord(char* pc, ExceptionInfo* info)
         return;
     }
 
-    pc = (char*)((long)(int)pc & ~1);
+    pc = (char*)((slong)(spointer)pc & ~1);
     if (!(record = BinarySearch(info->begin, info->end - info->begin, pc))) {
         return;
     }
@@ -1342,20 +1342,20 @@ void __SetupFrameInfo(ThrowContext* context, ExceptionInfo* info)
 
 char* __PopStackFrame(ThrowContext* context, ExceptionInfo* info)
 {
-    unsigned long regOffset = context->registers.regOffset;
+    ulong regOffset = context->registers.regOffset;
     int hasFloats = *info->unwind & 0x40;
-    unsigned long frameSize = context->registers.frameSize;
-    unsigned long regCount = context->registers.regCount;
+    ulong frameSize = context->registers.frameSize;
+    ulong regCount = context->registers.regCount;
     u_long128* registers;
     int i;
-    unsigned long fpCount;
+    ulong fpCount;
     unsigned int* floats;
     char* pc;
 
     if (hasFloats) {
         fpCount = context->registers.fpCount;
-        floats = (unsigned int*)(context->frame + (int)regOffset + (int)((fpCount * 4 + 15) & ~15UL));
-        registers = (u_long128*)((unsigned long)floats + regCount * 16);
+        floats = (unsigned int*)(context->frame + (int)regOffset + (int)((fpCount * 4 + 15) & ~(ulong)15));
+        registers = (u_long128*)((ulong)floats + regCount * 16);
     }
     else {
         registers = (u_long128*)(context->frame + (int)regOffset + (int)(regCount * 16));

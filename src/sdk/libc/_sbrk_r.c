@@ -1,6 +1,6 @@
 #include "newlib_reent.h"
 
-typedef int ptrdiff_t;
+typedef ssize ptrdiff_t;
 
 extern int errno;
 extern void* sbrk(ptrdiff_t incr);

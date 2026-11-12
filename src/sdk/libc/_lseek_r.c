@@ -1,6 +1,6 @@
 #include "newlib_reent.h"
 
-typedef long _off_t;
+typedef slong _off_t;
 
 extern int errno;
 extern _off_t lseek(int fd, _off_t pos, int whence);

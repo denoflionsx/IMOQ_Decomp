@@ -1,6 +1,7 @@
 #include "eekernel.h"
 #include "libmc.h"
 #include "sifrpc.h"
+#include "types.h"
 
 typedef struct {
     char info[32];
@@ -59,9 +60,9 @@ static int mcRunCmdNo __attribute__((section(".data"))) = 0;
 static int semaidRegFunc = -1;
 
 int printf(const char*, ...);
-char* strncpy(char*, const char*, unsigned int);
-unsigned int strlen(const char*);
-void* memcpy(void*, const void*, unsigned int);
+char* strncpy(char*, const char*, usize);
+usize strlen(const char*);
+void* memcpy(void*, const void*, usize);
 int PollSema(int);
 int iWakeupThread(int);
 int SetAlarm(unsigned short, void (*)(int, unsigned short, void*), void*);
@@ -328,7 +329,7 @@ static void mceIntrReadFixAlign(void* arg)
     int i;
 
     // Read DMA replies uncached
-    p = (McReadReply*)((unsigned int)arg | 0x20000000);
+    p = (McReadReply*)((upointer)arg | 0x20000000);
     if (p->n0 != 0) {
         d = p->d0;
         for (i = 0; i < p->n0; i++) {
@@ -402,7 +403,7 @@ int sceMcWrite(int fd, const void* buf, int len)
         sifParamOrd.addr = 0;
     }
     else {
-        n = (int)(((((unsigned int)buf - 1) & 0xFFFFFFF0) + 0x10) - (unsigned int)buf);
+        n = (int)(((((upointer)buf - 1) & 0xFFFFFFF0) + 0x10) - (upointer)buf);
         sifParamOrd.headLen = n;
         sifParamOrd.size = len - n;
         sifParamOrd.addr = (char*)buf + n;
@@ -428,7 +429,7 @@ done:
 
 static void mcHearAlarm(int id, unsigned short time, void* arg)
 {
-    iWakeupThread((int)arg);
+    iWakeupThread((spointer)arg);
     __asm__ volatile("sync\n\tei" ::: "memory");
 }
 
@@ -480,7 +481,7 @@ L050:
 
 static void mceGetInfoApdx(void* arg)
 {
-    McInfoReply* info = (McInfoReply*)((unsigned int)arg | 0x20000000);
+    McInfoReply* info = (McInfoReply*)((upointer)arg | 0x20000000);
 
     if (typeAddr) {
         *typeAddr = info->type;
@@ -615,14 +616,14 @@ static void mceStorePwd(void* arg)
     int n;
 
     if (pwd != 0) {
-        if ((unsigned int)strlen((char*)((int)currentDir | 0x20000000)) < 0x400) {
-            n = strlen((char*)((int)currentDir | 0x20000000));
+        if ((unsigned int)strlen((char*)((spointer)currentDir | 0x20000000)) < 0x400) {
+            n = strlen((char*)((spointer)currentDir | 0x20000000));
         }
         else {
             n = 0x3FF;
         }
 
-        memcpy(pwd, (char*)((int)currentDir | 0x20000000), n);
+        memcpy(pwd, (char*)((spointer)currentDir | 0x20000000), n);
         pwd[n] = 0;
     }
 }

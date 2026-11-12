@@ -8,9 +8,9 @@
 #include "system/sysview.h"
 #include "system/system.h"
 
-static unsigned long latticeGIFtag2[2] = { 0x44, 0x42 };
-static unsigned long latticeGIFtag3[2] = { 0x4026400000008000, 0x5151 };
-static unsigned long latticeGIFtag11[2] = { 0x3000000000000001, 0xEEE };
+static ulong latticeGIFtag2[2] = { 0x44, 0x42 };
+static ulong latticeGIFtag3[2] = { 0x4026400000008000, 0x5151 };
+static ulong latticeGIFtag11[2] = { 0x3000000000000001, 0xEEE };
 static int latticeAttributeColorTable[8][4] = {
     { 0xF0, 0xF0, 0xF0, 0x80 }, { 0x00, 0xF0, 0xF0, 0x80 }, { 0xF0, 0x80, 0x00, 0x80 }, { 0x00, 0x00, 0xF0, 0x80 },
     { 0xF0, 0x00, 0x00, 0x80 }, { 0x00, 0xF0, 0x00, 0x80 }, { 0xF0, 0xF0, 0x00, 0x80 }, { 0xF0, 0x00, 0xF0, 0x80 },
@@ -151,7 +151,7 @@ void ccLattice::MakePacket(int x, int a, int b, int k)
     s->pack[(int)(ptr + 3)].i32[2] = s->v2.i32[2];
     s->pack[(int)(ptr + 3)].ui32[3] = kick;
     num++;
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 
 inline void ccLattice::ClearCalcFlag()

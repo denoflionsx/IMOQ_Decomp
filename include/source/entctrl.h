@@ -1,6 +1,7 @@
 #ifndef ENTCTRL_H
 #define ENTCTRL_H
 
+#include "types.h"
 #include "source/common.h"
 #include "source/filelib.h"
 
@@ -22,7 +23,7 @@ public:
     /* 0x3C */ int y;
     /* 0x40 */ int entRoot;
     /* 0x44 */ int land;
-    /* 0x48 */ int param[4];
+    /* 0x48 */ spointer param[4];
 }; /* size 0x60 */
 
 class ccEntryObj : public ccChar {

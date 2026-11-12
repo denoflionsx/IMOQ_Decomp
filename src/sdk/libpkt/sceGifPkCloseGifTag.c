@@ -2,11 +2,11 @@
 
 void sceGifPkCloseGifTag(sceGifPacket* pPacket)
 {
-    unsigned long* tag = pPacket->pGifTag;
+    ulong* tag = pPacket->pGifTag;
     unsigned int* current = pPacket->pCurrent;
-    unsigned long value = *tag;
-    unsigned int count = (unsigned long*)current - tag - 2;
-    unsigned long format = (value >> 58) & 3;
+    ulong value = *tag;
+    unsigned int count = (ulong*)current - tag - 2;
+    ulong format = (value >> 58) & 3;
     unsigned int registers;
     unsigned int* aligned;
 
@@ -26,7 +26,7 @@ void sceGifPkCloseGifTag(sceGifPacket* pPacket)
     pPacket->pGifTag = 0;
     *tag = value + count;
     aligned = current;
-    while ((unsigned int)aligned & 0xC) {
+    while ((upointer)aligned & 0xC) {
         *aligned++ = 0;
     }
 

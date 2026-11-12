@@ -34,10 +34,10 @@ typedef struct {
     sceIpuDmaEnv dmaEnv;
     int usePtsGap;
     int unk_074;
-    long ptsGap;
+    slong ptsGap;
     int lastPts;
     int unk_084;
-    long lastShow;
+    slong lastShow;
     int halfCount;
     int ni, np, nb;
     int iCount, pCount, bCount;
@@ -46,11 +46,11 @@ typedef struct {
     int centerOffX[3], centerOffY[3];
     int dispWidth, dispHeight;
     int picStructure;
-    unsigned int imageBuff;
+    upointer imageBuff;
     int buffWidth, buffHeight, buffSize;
     int brokenLink;
     int unk_0EC;
-    long ptm;
+    slong ptm;
     int ptmState;
     unsigned int frameBuff[3];
     MpegHeap heap;
@@ -123,7 +123,7 @@ void sceMpegSetDecodeMode(sceMpeg*, int, int, int);
 void sceMpegGetDecodeMode(sceMpeg*, int*, int*, int*);
 int _dispatchMpegCallback(sceMpeg*, sceMpegCbData*);
 void _dispatchMpegCbNodata(sceMpeg*);
-void sceMpegSetDefaultPtsGap(sceMpeg*, long);
+void sceMpegSetDefaultPtsGap(sceMpeg*, slong);
 void sceMpegResetDefaultPtsGap(sceMpeg*);
 void sceMpegSetImageBuff(sceMpeg*, void*);
 int sceMpegDispWidth(sceMpeg*);
@@ -131,11 +131,11 @@ int sceMpegDispHeight(sceMpeg*);
 int* sceMpegDispCenterOffX(sceMpeg*);
 int* sceMpegDispCenterOffY(sceMpeg*);
 int sceSetBrokenLink(sceMpeg*, int);
-void sceSetPtm(sceMpeg*, long);
-void _alalcInit(MpegHeap*, unsigned int, unsigned int);
+void sceSetPtm(sceMpeg*, slong);
+void _alalcInit(MpegHeap*, upointer, unsigned int);
 void _alalcSetDynamic(MpegHeap*);
 void _alalcFree(MpegHeap*);
-unsigned int _alalcAlloc(MpegDecoder*, MpegHeap*, unsigned int, unsigned int);
+upointer _alalcAlloc(MpegDecoder*, MpegHeap*, unsigned int, unsigned int);
 unsigned int _alalcRest(MpegHeap*);
 static int _getpic(sceMpeg*);
 static int _decodeOrSkipFrame(sceMpeg*, int, int);
@@ -163,8 +163,8 @@ int sceMpegCreate(sceMpeg* mp, unsigned char* work_area, int work_area_size)
     unsigned int size;
 
     memset(work_area, 0, work_area_size);
-    p = (MpegDecoder*)(((unsigned int)work_area + 3) >> 2 << 2);
-    size = work_area_size - ((unsigned int)p - (unsigned int)work_area);
+    p = (MpegDecoder*)(((upointer)work_area + 3) >> 2 << 2);
+    size = work_area_size - ((upointer)p - (upointer)work_area);
     if (size < sizeof(MpegDecoder)) {
         _Error(p, "The size of work area is too small");
         return 0;
@@ -172,7 +172,7 @@ int sceMpegCreate(sceMpeg* mp, unsigned char* work_area, int work_area_size)
 
     heap = &p->heap;
     mp->sys = p;
-    _alalcInit(heap, (unsigned int)(p + 1), size - sizeof(MpegDecoder));
+    _alalcInit(heap, (upointer)(p + 1), size - sizeof(MpegDecoder));
     mp->width = 0;
     mp->height = 0;
     mp->frameCount = 0;
@@ -258,7 +258,7 @@ int sceMpegGetPicture(sceMpeg* mp, sceIpuRGB32* rgb32, int mbcount)
 
     p = (MpegDecoder*)mp->sys;
     p->csc = 1;
-    p->imageBuff = ((int)rgb32 & 0x0FFFFFFF) | 0x20000000;
+    p->imageBuff = ((spointer)rgb32 & 0x0FFFFFFF) | 0x20000000;
     p->buffSize = mbcount;
     p->buffHeight = 0;
     p->buffWidth = 0;
@@ -271,7 +271,7 @@ int sceMpegGetPictureRAW8(sceMpeg* mp, void* buff, int size)
 
     p = (MpegDecoder*)mp->sys;
     p->buffSize = size;
-    p->imageBuff = ((int)buff & 0x0FFFFFFF) | 0x20000000;
+    p->imageBuff = ((spointer)buff & 0x0FFFFFFF) | 0x20000000;
     p->csc = 0;
     p->buffHeight = 0;
     p->buffWidth = 0;
@@ -284,7 +284,7 @@ int sceMpegGetPictureRAW8xy(sceMpeg* mp, void* buff, int mbw, int mbh)
 
     p = (MpegDecoder*)mp->sys;
     p->buffHeight = mbh * 0x10;
-    p->imageBuff = ((int)buff & 0x0FFFFFFF) | 0x20000000;
+    p->imageBuff = ((spointer)buff & 0x0FFFFFFF) | 0x20000000;
     p->buffSize = mbw * mbh;
     p->buffWidth = mbw * 0x10;
     p->csc = 0;
@@ -423,7 +423,7 @@ void _dispatchMpegCbNodata(sceMpeg* mp)
     _dispatchMpegCallback(mp, &data);
 }
 
-void sceMpegSetDefaultPtsGap(sceMpeg* mp, long gap)
+void sceMpegSetDefaultPtsGap(sceMpeg* mp, slong gap)
 {
     MpegDecoder* p;
 
@@ -443,7 +443,7 @@ void sceMpegResetDefaultPtsGap(sceMpeg* mp)
 
 void sceMpegSetImageBuff(sceMpeg* arg0, void* arg1)
 {
-    ((MpegDecoder*)arg0->sys)->imageBuff = (unsigned int)arg1;
+    ((MpegDecoder*)arg0->sys)->imageBuff = (upointer)arg1;
 }
 
 int sceMpegDispWidth(sceMpeg* arg0)
@@ -477,7 +477,7 @@ int sceSetBrokenLink(sceMpeg* mp, int pending)
     return old;
 }
 
-void sceSetPtm(sceMpeg* mp, long ptm)
+void sceSetPtm(sceMpeg* mp, slong ptm)
 {
     MpegDecoder* p;
 
@@ -486,7 +486,7 @@ void sceSetPtm(sceMpeg* mp, long ptm)
     p->ptmState = 1;
 }
 
-void _alalcInit(MpegHeap* heap, unsigned int base, unsigned int size)
+void _alalcInit(MpegHeap* heap, upointer base, unsigned int size)
 {
     heap->base = base;
     heap->size = size;
@@ -504,7 +504,7 @@ void _alalcFree(MpegHeap* heap)
     heap->cur = heap->dynamic;
 }
 
-unsigned int _alalcAlloc(MpegDecoder* p, MpegHeap* heap, unsigned int size, unsigned int align)
+upointer _alalcAlloc(MpegDecoder* p, MpegHeap* heap, unsigned int size, unsigned int align)
 {
     unsigned int end;
     unsigned int addr;

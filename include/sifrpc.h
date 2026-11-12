@@ -1,6 +1,8 @@
 #ifndef SIFRPC_H
 #define SIFRPC_H
 
+#include "types.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -16,8 +18,8 @@ int sceFsReset(void);
 int sceSifFreeIopHeap(void* addr);
 
 typedef struct {
-    unsigned int data;
-    unsigned int addr;
+    upointer data;
+    upointer addr;
     unsigned int size;
     unsigned int mode;
 } sceSifDmaData;

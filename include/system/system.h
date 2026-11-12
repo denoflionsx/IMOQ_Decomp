@@ -202,8 +202,8 @@ public:
     /* 0x252 */ unsigned char memStatusSW;
     /* 0x253 */ unsigned char pad0[2];
     /* 0x258 */ unsigned int spadCallAdrs;
-    /* 0x25C */ unsigned int spadAdrs;
-    /* 0x260 */ unsigned int spadWork;
+    /* 0x25C */ upointer spadAdrs;
+    /* 0x260 */ upointer spadWork;
     /* 0x264 */ unsigned char spadSw;
     /* 0x268 */ ccPad pad[2];
     /* 0x350 */ int padfd;
@@ -222,7 +222,7 @@ public:
     /* 0xBC4 */ unsigned char sbuffSw;
     /* 0xBC5 */ unsigned char field;
     /* 0xBC6 */ char pad1[2];
-    /* 0xBC8 */ unsigned long zbuf_1;
+    /* 0xBC8 */ ulong zbuf_1;
     /* 0xBD0 */ unsigned short changeScreen_w;
     /* 0xBD2 */ unsigned short changeScreen_h;
     /* 0xBD4 */ signed char changeScreen_hf;

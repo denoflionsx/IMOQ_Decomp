@@ -283,7 +283,7 @@ void ccThBoss08b_Main(ccTscb* tscb)
     bs_b = new ccBoss08_b;
     tscb->func = ccThBoss08bDelete;
     tscb->tmng = bs_b;
-    tscb->param[1] = (int)bs_b;
+    tscb->param[1] = (spointer)bs_b;
     do {
         tscb->Breath(1);
         bs_b->Main();

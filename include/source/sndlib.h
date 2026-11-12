@@ -1,6 +1,8 @@
 #ifndef SNDLIB_H
 #define SNDLIB_H
 
+#include "types.h"
+
 class ccChar;
 class WaveData;
 
@@ -59,7 +61,7 @@ public:
     /* 0x004 */ int bgmVol;
     /* 0x008 */ int seVol;
     /* 0x00C */ int outputMode;
-    /* 0x010 */ int iopSQAddrOld;
+    /* 0x010 */ spointer iopSQAddrOld;
     /* 0x014 */ unsigned char standby;
     /* 0x015 */ unsigned char loadFlag;
     /* 0x016 */ unsigned char sndDebugFlag;

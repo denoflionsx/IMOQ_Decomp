@@ -17,7 +17,7 @@
 #include "stdlib.h"
 #include "string.h"
 
-static inline int GetParam(ccTscb* t, int i)
+static inline spointer GetParam(ccTscb* t, int i)
 {
     return t->param[i];
 }
@@ -1930,7 +1930,7 @@ int ccObjPartCreate0580::Ctrl()
             s->v0[0] = s->v0[1] = s->v0[2] = rockScaleTbl[rnum];
             sceVu0CopyVector(op->scale, s->v0);
             op->obj.Init(chunk[rnum], 0, 0);
-            ccSys->spadAdrs = (unsigned int)s;
+            ccSys->spadAdrs = (upointer)s;
         }
     }
 
@@ -2006,7 +2006,7 @@ void ccEffPart0580::Create(ccStrPartGrp* grp, ccEffChunk* chunk, ccCoord* coord,
             pt->eff.color = param->color;
         }
 
-        ccSys->spadAdrs = (unsigned int)s;
+        ccSys->spadAdrs = (upointer)s;
     }
 }
 
@@ -2973,7 +2973,7 @@ void ccSetStreamDemoThread(ccStream* ccs)
 
     if (funcTbl->func) {
         SetDemoThreadName(eventExTscb = ccStartThread((void (*)(void*))funcTbl->func, 96, 2048), funcTbl);
-        eventExTscb->param[0] = (int)ccs;
+        eventExTscb->param[0] = (spointer)ccs;
         eventExTscb->param[1] = 0;
     }
 }

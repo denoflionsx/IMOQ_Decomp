@@ -14,7 +14,7 @@ public:
     /* 0x0B */ char del;
     /* 0x0C */ int size;
     /* 0x10 */ int mask;
-    /* 0x14 */ int param[8]; // Owner-defined
+    /* 0x14 */ spointer param[8]; // Owner-defined
     /* 0x34 */ ccTscb* link;
     /* 0x38 */ char* name;
     /* 0x3C */ void* tmng;
@@ -40,7 +40,7 @@ public:
         link = l;
     }
 
-    void SetParam(int index, int value)
+    void SetParam(int index, spointer value)
     {
         param[index] = value;
     }

@@ -32,7 +32,7 @@ inline void SetWallpaper(ccSaveData* s, int no)
     s->dtWallpaper = no;
 }
 
-inline void SetParam(ccTscb* t, int i, int v)
+inline void SetParam(ccTscb* t, int i, spointer v)
 {
     t->param[i] = v;
 }
@@ -398,7 +398,7 @@ int Acces_control::ChangeWall()
             pushcnt = 0;
             tscb = ccStartThread(ccThWallLoad, 2, 0x800);
             tscb->param[0] = 0;
-            SetParam(tscb, 1, (int)NewWall->Wall);
+            SetParam(tscb, 1, (spointer)NewWall->Wall);
             wallProccess++;
             break;
         }

@@ -18,7 +18,7 @@
 #include "system/libccs2.h"
 #include "system/thread.h"
 
-typedef unsigned int u_long128 __attribute__((mode(TI)));
+typedef u128 u_long128;
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 

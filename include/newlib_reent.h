@@ -1,6 +1,8 @@
 #ifndef NEWLIB_REENT_H
 #define NEWLIB_REENT_H
 
+#include "types.h"
+
 #define __SLBF 0x0001
 #define __SNBF 0x0002
 #define __SRD 0x0004
@@ -50,7 +52,7 @@ struct __sFILE {
     /* 0x1C */ void* _cookie;
     /* 0x20 */ int (*_read)(void* cookie, char* buf, int n);
     /* 0x24 */ int (*_write)(void* cookie, const char* buf, int n);
-    /* 0x28 */ long (*_seek)(void* cookie, long offset, int whence);
+    /* 0x28 */ slong (*_seek)(void* cookie, slong offset, int whence);
     /* 0x2C */ int (*_close)(void* cookie);
     /* 0x30 */ struct __sbuf _ub;
     /* 0x38 */ unsigned char* _up;

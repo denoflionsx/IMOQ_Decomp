@@ -442,7 +442,7 @@ class ccDma {
 public:
     union {
         u_long128 ul128;
-        unsigned long ul64[2];
+        ulong ul64[2];
         unsigned int ul32[4];
         _sceDmaTag dmaTag;
         sceGifTag gifTag;
@@ -682,7 +682,7 @@ inline void ccModel::HitEnable(int type)
     }
 }
 
-inline unsigned long FogPrim(unsigned long prim, unsigned long sw)
+inline ulong FogPrim(ulong prim, ulong sw)
 {
     return (prim & ~0x20) | ((sw & 0xFFFF) << 5);
 }
@@ -729,7 +729,7 @@ void ccSetColor(float*, unsigned int, float);
 void makeNormal(float*, float*, float*, float*);
 
 extern ccStream* pcmTransStream;
-extern unsigned long alphaBlendTbl[];
+extern ulong alphaBlendTbl[];
 // The GS stores an 8-bit CLUT in blocks of 32 colours with the middle two groups of 8 swapped.
 static unsigned char clut256Tbl[256] = {
     0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17,
@@ -952,12 +952,12 @@ void ccStream::DecodeIndexSection()
 
 void ccStream::DecodeSetupSection()
 {
-    unsigned int dp;
+    upointer dp;
     unsigned short ccstag;
 
     section = 1;
     while (section == 1) {
-        dp = (unsigned int)readBuff->GetReadPointer();
+        dp = (upointer)readBuff->GetReadPointer();
         ccstag = readBuff->ReadU16();
         readBuff->ReadU16();
         readBuff->ReadU32();
@@ -1243,7 +1243,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
                 d16 += 3;
             }
 
-            if ((unsigned int)d16 & 2) {
+            if ((upointer)d16 & 2) {
                 *d16++ = 0;
             }
 
@@ -1318,7 +1318,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
             vd32 += s->tvnum + 13 + (s->tonum + 1 + ((s->tonum * 3 + 1) / 2 + 6 + s->tonum * 3));
             *d32++ = 0x05000000;
             *d32++ = 0x6C01C000;
-            s->gtag.ul64[0] = (unsigned long)s->tvnum | 0x3000000000008000UL;
+            s->gtag.ul64[0] = (ulong)s->tvnum | 0x3000000000008000UL;
             s->gtag.ul64[1] = 0x512;
             *d32++ = s->gtag.ul32[0];
             *d32++ = s->gtag.ul32[1];
@@ -1327,7 +1327,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         }
 
         vd32 = s->data;
-        s->calAdrs = (int)D_20C8 >> 3;
+        s->calAdrs = (spointer)D_20C8 >> 3;
         for (k = 0; k < s->transNum; k++) {
             s->tvnum = s->vnumTbl[k];
             s->tonum = s->onumTbl[k];
@@ -1335,10 +1335,10 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
             vd32 += s->tvnum + 13 + (s->tonum + 1 + ((s->tonum * 3 + 1) / 2 + 6 + s->tonum * 3));
             *d32++ = 0x11000000;
             *d32++ = 0x14000000 | s->calAdrs;
-            s->calAdrs = (int)D_2198 >> 3;
+            s->calAdrs = (spointer)D_2198 >> 3;
         }
 
-        while ((unsigned int)d32 & 15) {
+        while ((upointer)d32 & 15) {
             *d32++ = 0;
         }
 
@@ -1391,7 +1391,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
             *d32++ = 0x02000000;
             *d32++ = 0x05000000;
             *d32++ = 0x6C01C000;
-            s->gtag.ul64[0] = (unsigned long)i | 0x3000000000008000UL;
+            s->gtag.ul64[0] = (ulong)i | 0x3000000000008000UL;
             s->gtag.ul64[1] = 0x512;
             *d32++ = s->gtag.ul32[0];
             *d32++ = s->gtag.ul32[1];
@@ -1470,7 +1470,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
             }
         }
 
-        s->calAdrs = (int)D_26F0 >> 3;
+        s->calAdrs = (spointer)D_26F0 >> 3;
         vd32 = s->data;
         for (vcnt = s->vertexNum; vcnt > 0;) {
             k = vcnt > 82 ? 82 : vcnt;
@@ -1479,7 +1479,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
             vcnt -= k;
             *d32++ = 0x11000000;
             *d32++ = 0x14000000 | s->calAdrs;
-            s->calAdrs = (int)D_27D0 >> 3;
+            s->calAdrs = (spointer)D_27D0 >> 3;
         }
     }
 }
@@ -1780,7 +1780,7 @@ void ccStream::Decode_Particle()
     readBuff->ReadStruct(s, sizeof(s));
     index = &chunkIndex[s->myID];
     parent = &chunkIndex[s->parentID];
-    if (!index->chunk || (int)index->chunk == 4) {
+    if (!index->chunk || (spointer)index->chunk == 4) {
         chunk = (ccPartChunk*)ccMalloc(sizeof(ccPartChunk));
         chunk->next = partChunkRoot;
         partChunkRoot = chunk;
@@ -1804,7 +1804,7 @@ void ccStream::Decode_Shadow()
     index = &chunkIndex[s->shd.myID];
     if (s->shd.myID) {
         chunk = (ccShadowChunk*)index->chunk;
-        switch (reinterpret_cast<unsigned int>(chunk)) {
+        switch (reinterpret_cast<upointer>(chunk)) {
         case 4:
         case 0:
             chunk = (ccShadowChunk*)ccMalloc(sizeof(ccShadowChunk));
@@ -1947,7 +1947,7 @@ void ccStream::Decode_Layer()
                 shadowChunk = (ccShadowChunk*)sltbl[i].layerIndex->chunk;
 
                 // 4: chunk not decoded yet
-                switch (reinterpret_cast<unsigned int>(shadowChunk)) {
+                switch (reinterpret_cast<upointer>(shadowChunk)) {
                 case 4:
                 case 0:
                     shadowChunk = new ccShadowChunk;
@@ -2346,7 +2346,7 @@ void ccStream::Decode_DummyPos()
 
     readBuff->ReadStruct(s, sizeof(s));
     index = &chunkIndex[s->myID];
-    if (!index->chunk || (int)index->chunk == 4) {
+    if (!index->chunk || (spointer)index->chunk == 4) {
         chunk = (ccDummyPosChunk*)ccMalloc(sizeof(ccDummyPosChunk));
         chunk->next = dummyPointChunkRoot;
         dummyPointChunkRoot = chunk;
@@ -2368,7 +2368,7 @@ void ccStream::Decode_DummyPosRot()
 
     readBuff->ReadStruct(s, sizeof(s));
     index = &chunkIndex[s->myID];
-    if (!index->chunk || (int)index->chunk == 4) {
+    if (!index->chunk || (spointer)index->chunk == 4) {
         chunk = (ccDummyPosRotChunk*)ccMalloc(sizeof(ccDummyPosRotChunk));
         chunk->next = dummyPosRotChunkRoot;
         dummyPosRotChunkRoot = chunk;
@@ -2756,7 +2756,7 @@ advance:
 unsigned int ccStream::DecodeFrameChunk(unsigned int nowf, unsigned int decf, int over)
 {
     int oberCheckSave;
-    unsigned int dp;
+    upointer dp;
     unsigned short fchunk;
 
     oberCheckSave = overCheck;
@@ -2766,7 +2766,7 @@ unsigned int ccStream::DecodeFrameChunk(unsigned int nowf, unsigned int decf, in
     }
 
     while (nowf <= decf) {
-        dp = (unsigned int)readBuff->GetReadPointer();
+        dp = (upointer)readBuff->GetReadPointer();
         fchunk = readBuff->ReadU16();
         readBuff->ReadPadding(4);
         readBuff->ReadU32();
@@ -3796,7 +3796,7 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
         }
         }
 
-        ccSys->spadAdrs = (unsigned int)s;
+        ccSys->spadAdrs = (upointer)s;
         break;
     }
     case 0x202: {
@@ -3816,7 +3816,7 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
             SetMaterialUV(material, s->u, s->v);
         }
 
-        ccSys->spadAdrs = (unsigned int)s;
+        ccSys->spadAdrs = (upointer)s;
         break;
     }
     case 0x603: {
@@ -3830,7 +3830,7 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
         light0->matCalcSW = 1;
         sceVu0CopyVector(light0->color, s0->color);
         light0->intensity = s0->inten;
-        ccSys->spadAdrs = (unsigned int)s0;
+        ccSys->spadAdrs = (upointer)s0;
         break;
     }
     case 0x605: {
@@ -3855,7 +3855,7 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
         light1->hotSpot = s1->hotsp;
         light1->fallOff = s1->falof;
         light1->fallOff2 = light1->fallOff * light1->fallOff;
-        ccSys->spadAdrs = (unsigned int)s1;
+        ccSys->spadAdrs = (upointer)s1;
         break;
     }
     case 0x607: {
@@ -3881,7 +3881,7 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
         light2->hotSpotTan = tanf(light2->hotSpot);
         light2->fallOff = ((3.1415927f * s2->falof) / 180.0f) / 2.0f;
         light2->fallOffTan = tanf(light2->fallOff);
-        ccSys->spadAdrs = (unsigned int)s2;
+        ccSys->spadAdrs = (upointer)s2;
         break;
     }
     case 0x609: {
@@ -3901,7 +3901,7 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
         light3->farDownStart = s3->fards;
         light3->farDownEnd = s3->farde;
         light3->farDownEnd2 = light3->farDownEnd * light3->farDownEnd;
-        ccSys->spadAdrs = (unsigned int)s3;
+        ccSys->spadAdrs = (upointer)s3;
         break;
     }
     }
@@ -4512,7 +4512,7 @@ void ccAnm::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 
 static inline void SetModelBlendType(ccModel* model, int type)
 {
-    *reinterpret_cast<unsigned long*>(&model->alpha) = alphaBlendTbl[type];
+    *reinterpret_cast<ulong*>(&model->alpha) = alphaBlendTbl[type];
     if (type == 0) {
         model->SetRenderState(S_ZWRITEENABLE, 1);
         model->flag &= ~0x20;

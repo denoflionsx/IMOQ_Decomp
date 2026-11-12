@@ -685,12 +685,12 @@ float collisionLM(HIT_LINE* line, ccModelHit* mhit, int maskType)
         }
 
         if (hitCnt) {
-            ccSys->spadAdrs = (unsigned int)sp;
+            ccSys->spadAdrs = (upointer)sp;
             return distMin;
         }
     }
 
-    ccSys->spadAdrs = (unsigned int)sp;
+    ccSys->spadAdrs = (upointer)sp;
     return -1.0f;
 }
 
@@ -910,12 +910,12 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
         }
 
         if (hitCnt) {
-            ccSys->spadAdrs = (unsigned int)sp;
+            ccSys->spadAdrs = (upointer)sp;
             return distMin;
         }
     }
 
-    ccSys->spadAdrs = (unsigned int)sp;
+    ccSys->spadAdrs = (upointer)sp;
     return -1.0f;
 }
 
@@ -1011,7 +1011,7 @@ int ccHitResultGrouping()
         }
     }
 
-    ccSys->spadAdrs = (unsigned int)sp;
+    ccSys->spadAdrs = (upointer)sp;
     return result;
 }
 
@@ -1057,7 +1057,7 @@ float ccModelHitCheckQ(float* offset, float* pos, float radius, unsigned int mas
     }
 
     offset[3] = 1.0f;
-    ccSys->spadAdrs = (unsigned int)sp;
+    ccSys->spadAdrs = (upointer)sp;
     return d;
 }
 
@@ -1102,6 +1102,6 @@ float ccModelHitCheckQZ(float* offset, float* pos, float radius, unsigned int ma
     }
 
     offset[3] = 1.0f;
-    ccSys->spadAdrs = (unsigned int)sp;
+    ccSys->spadAdrs = (upointer)sp;
     return d;
 }

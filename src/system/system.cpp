@@ -49,11 +49,11 @@
 #define D_STAT ((volatile unsigned int*)0x1000E010)
 #define D_ENABLER ((volatile unsigned int*)0x1000F520)
 #define D_ENABLEW ((volatile unsigned int*)0x1000F590)
-#define GS_DISPFB1 ((volatile unsigned long*)0x12000070)
-#define GS_DISPLAY1 ((volatile unsigned long*)0x12000080)
-#define GS_CSR ((volatile unsigned long*)0x12001000)
+#define GS_DISPFB1 ((volatile ulong*)0x12000070)
+#define GS_DISPLAY1 ((volatile ulong*)0x12000080)
+#define GS_CSR ((volatile ulong*)0x12001000)
 
-#define DmaAddr(a) ((unsigned int)(a) & 0x0FFFFFFF)
+#define DmaAddr(a) ((upointer)(a) & 0x0FFFFFFF)
 #define ExitHandler() asm volatile("sync.l; ei")
 
 struct ccIntcEntry {
@@ -73,7 +73,7 @@ float FZeroVector[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
 float FZeroPosition[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
 ccChunkIndex nullTexIndex = { 0, "NULL", 0x300 };
 ccChunkIndex nullClutIndex = { 0, "NULL", 0x400 };
-const unsigned long alphaBlendTbl[9] = {
+const ulong alphaBlendTbl[9] = {
     0x44, 0x48, 0x42, 0x09, 0x09, 0x8000000064, 0x8000000068, 0x8000000062, 0x8000000064,
 };
 
@@ -398,7 +398,7 @@ void ccSystem::RefrashDMA()
     *(u_long128*)dp = 0;
     dp->id = 0x30;
     dp->next = (sceDmaTag*)ccInitDL_dsmS;
-    dp->qwc = ((unsigned int)ccInitDL_dsmE - (unsigned int)ccInitDL_dsmS + 15) >> 4;
+    dp->qwc = ((upointer)ccInitDL_dsmE - (upointer)ccInitDL_dsmS + 15) >> 4;
     dp++;
     rootTagDMA1 = dp;
     *(u_long128*)dp = 0;
@@ -465,8 +465,8 @@ void ccSystem::SetDisplayOffset(int x, int y)
 void ccSystem::SwapDoubleBuffer(int l_page)
 {
     if (!harfMode) {
-        *GS_DISPFB1 = *(unsigned long*)&db.disp[l_page].dispfb;
-        *GS_DISPLAY1 = *(unsigned long*)&fsaaInfo[l_page].display1;
+        *GS_DISPFB1 = *(ulong*)&db.disp[l_page].dispfb;
+        *GS_DISPLAY1 = *(ulong*)&fsaaInfo[l_page].display1;
     }
 
     field = ((*GS_CSR >> 13) & 1) != 0;
@@ -578,7 +578,7 @@ void ccSystem::SetScreenModeMain()
         db.draw0.zbuf1.ZBP = db.draw1.zbuf1.ZBP = zbuffAdrs >> 5;
     }
 
-    zbuf_1 = (unsigned long)(zbuffAdrs >> 5) | ((unsigned long)fbuffType << 24);
+    zbuf_1 = (ulong)(zbuffAdrs >> 5) | ((ulong)fbuffType << 24);
     db.disp[0].pmode.ALP = 0;
     db.disp[1].pmode.ALP = 0;
     FlushCache(0);
@@ -606,8 +606,8 @@ void ccSystem::SetScreenModeMain()
         db.disp[1].pmode.EN1 = 1;
         db.disp[0].pmode.ALP = 0x7F;
         db.disp[1].pmode.ALP = 0x7F;
-        *(unsigned long*)&fsaaInfo[0].display1 = *(unsigned long*)&db.disp[0].display;
-        *(unsigned long*)&fsaaInfo[1].display1 = *(unsigned long*)&db.disp[1].display;
+        *(ulong*)&fsaaInfo[0].display1 = *(ulong*)&db.disp[0].display;
+        *(ulong*)&fsaaInfo[1].display1 = *(ulong*)&db.disp[1].display;
         fsaaInfo[0].display1.DY = fsaaInfo[0].display1.DY + 1;
         fsaaInfo[1].display1.DY = fsaaInfo[1].display1.DY + 1;
     }

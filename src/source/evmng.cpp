@@ -657,7 +657,7 @@ void eneSplineH(float* p, float* p0, float* p1, float* p2, float* p3, float alph
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
-    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
 }
 
 static inline char* MessageNameOf(ccEvMsgData* msg)
@@ -880,12 +880,12 @@ static inline void BreakProtect(ccSaveData* s, int code)
 
 static inline void SetEventFlag(ccSaveData* data, int grp, int num)
 {
-    data->eventFlag[grp] |= 1L << num;
+    data->eventFlag[grp] |= (slong)1 << num;
 }
 
 static inline void ClearEventFlag(ccSaveData* data, int grp, int num)
 {
-    data->eventFlag[grp] &= ~(1L << num);
+    data->eventFlag[grp] &= ~((slong)1 << num);
 }
 
 static inline int AreaPrevOf(ccGame* g)
@@ -1090,9 +1090,9 @@ static inline char* ImportantItemListOf(ccSaveData* data)
     return data->impItemList;
 }
 
-inline unsigned long CheckEventFlag(ccSaveData* data, int grp, int num)
+inline ulong CheckEventFlag(ccSaveData* data, int grp, int num)
 {
-    return data->eventFlag[grp] & (1L << num);
+    return data->eventFlag[grp] & ((slong)1 << num);
 }
 
 static inline int GetParam(ccTscb* t, int i)
@@ -2615,7 +2615,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 }
                 else {
                     for (i = 0; i < ev; i++) {
-                        saveData->eventFlag[grp] |= 1L << i;
+                        saveData->eventFlag[grp] |= (slong)1 << i;
                     }
                 }
             }
@@ -3828,7 +3828,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 param.block = game->GetBlock();
                 param.entRoot = 0;
                 param.param[2] = eos->rtype;
-                param.param[3] = (int)ch;
+                param.param[3] = (spointer)ch;
                 switch (game->GetArea()) {
                 case 0:
                     param.areaNum = game->GetTown();
@@ -6063,7 +6063,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
     }
 
     if (fset) {
-        saveData->eventFlag[grp] |= 1L << ev;
+        saveData->eventFlag[grp] |= (slong)1 << ev;
     }
 
     status = 0;
@@ -6964,7 +6964,7 @@ void ccEvent::CamCtrl()
     sceVu0CopyVector(cam.cp, s->pos);
     cameraGetRot(s->rot, camID);
     cameraSetRot(s->rot, camID);
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 
 void ccEvent::CamzCtrl()
@@ -7001,7 +7001,7 @@ void ccEvent::CamzCtrl()
     sceVu0CopyVector(cam.cp, lzp->now);
     cameraGetRot(s->pos, camID);
     cameraSetRot(s->pos, camID);
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 
 void ccEvent::CamzMovMain(ccEvCamz* lzp)
@@ -7056,7 +7056,7 @@ void ccEvent::CamzMovMain(ccEvCamz* lzp)
         break;
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 
 void ccEvent::CamzInpCtrl()
@@ -7093,7 +7093,7 @@ void ccEvent::CamzInpCtrl()
     sceVu0CopyVector(cam.cp, lzp->now);
     cameraGetRot(s->pos, camID);
     cameraSetRot(s->pos, camID);
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 
 void ccEvent::CamzInpMain(ccEvCamz* lzp)
@@ -7172,7 +7172,7 @@ void ccEvent::CamzInpMain(ccEvCamz* lzp)
         break;
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 
 static void ccThCameraExecute(ccTscb* tscb)
@@ -7596,7 +7596,7 @@ static void eventSub(int grp)
             eot = eventMng->SetCurrentOpen(eot);
         }
 
-        if (!(saveData->eventFlag[grp] & (1L << ev))) {
+        if (!(saveData->eventFlag[grp] & ((slong)1 << ev))) {
             if (eventMng->CheckOpen(eot, grp, ev, 2)) {
                 eventMng->Execute(eot, grp, ev, 2);
             }

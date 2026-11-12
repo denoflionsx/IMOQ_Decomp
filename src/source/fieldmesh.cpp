@@ -57,7 +57,7 @@ static inline void SetParam(S* s, float t)
     s->param.view = s->param.layer->view;
     s->param.env = ccDrawEnv::active;
     s->param.transparency = t;
-    s->param.tex1 = *(unsigned long*)&s->param.env->tex1;
+    s->param.tex1 = *(ulong*)&s->param.env->tex1;
     s->param.prim = 0x2C;
 }
 
@@ -89,7 +89,7 @@ void FIELD_MESH::draw()
 
             SetParam(s, s->t);
             model->Draw(&s->param);
-            ccSys->spadAdrs = (unsigned int)s;
+            ccSys->spadAdrs = (upointer)s;
         }
     }
 }

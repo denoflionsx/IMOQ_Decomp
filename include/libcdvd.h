@@ -1,6 +1,8 @@
 #ifndef LIBCDVD_H
 #define LIBCDVD_H
 
+#include "types.h"
+
 typedef struct sceCdRMode {
     /* 0x00 */ unsigned char trycount;
     /* 0x01 */ unsigned char spindlctrl;
@@ -42,7 +44,7 @@ int sceCdRead(unsigned int lbn, unsigned int sectors, void* buf, sceCdRMode* mod
 int sceCdSync(int mode);
 int sceCdGetError(void);
 int sceCdStatus(void);
-int sceCdStInit(unsigned int bufmax, unsigned int bankmax, unsigned int iop_bufaddr);
+int sceCdStInit(unsigned int bufmax, unsigned int bankmax, upointer iop_bufaddr);
 int sceCdStStart(unsigned int lbn, sceCdRMode* mode);
 int sceCdStRead(unsigned int sectors, unsigned int* buf, unsigned int mode, unsigned int* err);
 int sceCdStStop(void);

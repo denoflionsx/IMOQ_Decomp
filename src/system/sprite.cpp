@@ -17,10 +17,10 @@ class ccBltGrpChunk;
 
 // Whole GS registers; no field is read here
 struct sceGsTexflush {
-    unsigned long v;
+    ulong v;
 };
 struct sceGsMiptbp1 {
-    unsigned long v;
+    ulong v;
 };
 
 class ccSpriteTex {
@@ -28,19 +28,19 @@ public:
     /* 0x00 */ _sceDmaTag nextTag;
     /* 0x10 */ sceGifTag giftag;
     /* 0x20 */ sceGsTest test;
-    /* 0x28 */ long testaddr;
+    /* 0x28 */ slong testaddr;
     /* 0x30 */ sceGsZbuf zbuf;
-    /* 0x38 */ long zbufaddr;
+    /* 0x38 */ slong zbufaddr;
     /* 0x40 */ sceGsTexflush texflush;
-    /* 0x48 */ long texflushaddr;
+    /* 0x48 */ slong texflushaddr;
     /* 0x50 */ sceGsTex0 tex0;
-    /* 0x58 */ long tex0addr;
+    /* 0x58 */ slong tex0addr;
     /* 0x60 */ sceGsTex1 tex1;
-    /* 0x68 */ long tex1addr;
+    /* 0x68 */ slong tex1addr;
     /* 0x70 */ sceGsClamp clamp1;
-    /* 0x78 */ long clamp1addr;
+    /* 0x78 */ slong clamp1addr;
     /* 0x80 */ sceGsAlpha alpha1;
-    /* 0x88 */ long alpha1addr;
+    /* 0x88 */ slong alpha1addr;
 }; /* size 0x90 */
 typedef char check_size_ccSpriteTex[sizeof(ccSpriteTex) == 0x90 ? 1 : -1];
 
@@ -83,17 +83,17 @@ public:
 }; /* size 0x28 */
 typedef char check_size_ccClutChunk[sizeof(ccClutChunk) == 0x28 ? 1 : -1];
 
-extern unsigned long alphaBlendTbl[];
+extern ulong alphaBlendTbl[];
 extern ccSprite* fontTex;
 
-static const unsigned long ccSpriteGIFtagTF[2] = { 0x60AB400000008000, 0x0000000000535316 };
-static const unsigned long ccSpriteGIFtagTRF[2] = { 0xA0AA400000000001, 0x0000005353535316 };
-static const unsigned long ccSpriteGIFtagTG[2] = { 0xD0AE400000000001, 0x0005315315315316 };
-static const unsigned long ccSpriteGIFtagTRG[2] = { 0xD0AE400000000001, 0x0005315315315316 };
-static const unsigned long ccSpriteGIFtagF[2] = { 0x30A3400000008000, 0x0000000000000551 };
-static const unsigned long ccSpriteGIFtagRF[2] = { 0x50A2400000000001, 0x0000000000055551 };
-static const unsigned long ccSpriteGIFtagG[2] = { 0x80A6400000000001, 0x0000000051515151 };
-static const unsigned long ccSpriteGIFtagRG[2] = { 0x80A6400000000001, 0x0000000051515151 };
+static const ulong ccSpriteGIFtagTF[2] = { 0x60AB400000008000, 0x0000000000535316 };
+static const ulong ccSpriteGIFtagTRF[2] = { 0xA0AA400000000001, 0x0000005353535316 };
+static const ulong ccSpriteGIFtagTG[2] = { 0xD0AE400000000001, 0x0005315315315316 };
+static const ulong ccSpriteGIFtagTRG[2] = { 0xD0AE400000000001, 0x0005315315315316 };
+static const ulong ccSpriteGIFtagF[2] = { 0x30A3400000008000, 0x0000000000000551 };
+static const ulong ccSpriteGIFtagRF[2] = { 0x50A2400000000001, 0x0000000000055551 };
+static const ulong ccSpriteGIFtagG[2] = { 0x80A6400000000001, 0x0000000051515151 };
+static const ulong ccSpriteGIFtagRG[2] = { 0x80A6400000000001, 0x0000000051515151 };
 
 ccSprite::ccSprite()
 {
@@ -116,7 +116,7 @@ ccSprite::ccSprite()
     wv = 0;
     wu = 0;
     wi = 1;
-    color[0][0] = color[0][1] = color[1][0] = color[1][1] = color[2][0] = color[2][1] = color[3][0] = color[3][1] = 0x80 | ((unsigned long)0x80 << 32);
+    color[0][0] = color[0][1] = color[1][0] = color[1][1] = color[2][0] = color[2][1] = color[3][0] = color[3][1] = 0x80 | ((ulong)0x80 << 32);
     transp = 1.0f;
     alphaBlendType = 0;
     layer = 0;
@@ -355,7 +355,7 @@ void ccSprite::MakePacketStr(char* str, int t)
     ccLayer* l;
     ccDma* p;
     S* s;
-    unsigned long a;
+    ulong a;
     int nl;
     int i;
 
@@ -372,7 +372,7 @@ void ccSprite::MakePacketStr(char* str, int t)
     s = (S*)ccSpadAlloc(sizeof(S));
     if (ctrl & 1) {
         s->tex.ul128 = 0;
-        s->tex.ul64[0] = *(unsigned long*)&tex0;
+        s->tex.ul64[0] = *(ulong*)&tex0;
         s->u = su << 4;
         s->v = sv << 4;
         s->inv = (1 << tex0.TH) << 4;
@@ -424,41 +424,41 @@ void ccSprite::MakePacketStr(char* str, int t)
     }
 
     a = (color[0][1] >> 32) & 0xFF;
-    a = (unsigned long)((float)a * transp);
+    a = (ulong)((float)a * transp);
     s->trgba01.ul64[0] = color[0][0];
     s->trgba01.ul64[1] = (color[0][1] & 0xFF) | (a << 32);
     if (ctrl & 4) {
         a = (color[1][1] >> 32) & 0xFF;
-        a = (unsigned long)((float)a * transp);
+        a = (ulong)((float)a * transp);
         s->trgba02.ul64[0] = color[1][0];
         s->trgba02.ul64[1] = (color[1][1] & 0xFF) | (a << 32);
         a = (color[2][1] >> 32) & 0xFF;
-        a = (unsigned long)((float)a * transp);
+        a = (ulong)((float)a * transp);
         s->trgba03.ul64[0] = color[2][0];
         s->trgba03.ul64[1] = (color[2][1] & 0xFF) | (a << 32);
         a = (color[3][1] >> 32) & 0xFF;
-        a = (unsigned long)((float)a * transp);
+        a = (ulong)((float)a * transp);
         s->trgba04.ul64[0] = color[3][0];
         s->trgba04.ul64[1] = (color[3][1] & 0xFF) | (a << 32);
     }
 
     if (ctrl & 0x10) {
         a = (color[0][1] >> 32) & 0xFF;
-        a = (unsigned long)((float)a * transp);
-        s->srgba01.ul64[0] = 0x10 | ((unsigned long)0x10 << 32);
+        a = (ulong)((float)a * transp);
+        s->srgba01.ul64[0] = 0x10 | ((ulong)0x10 << 32);
         s->srgba01.ul64[1] = 0x10 | (a << 32);
         if (ctrl & 4) {
             a = (color[1][1] >> 32) & 0xFF;
-            a = (unsigned long)((float)a * transp);
-            s->srgba02.ul64[0] = 0x10 | ((unsigned long)0x10 << 32);
+            a = (ulong)((float)a * transp);
+            s->srgba02.ul64[0] = 0x10 | ((ulong)0x10 << 32);
             s->srgba02.ul64[1] = 0x10 | (a << 32);
             a = (color[2][1] >> 32) & 0xFF;
-            a = (unsigned long)((float)a * transp);
-            s->srgba03.ul64[0] = 0x10 | ((unsigned long)0x10 << 32);
+            a = (ulong)((float)a * transp);
+            s->srgba03.ul64[0] = 0x10 | ((ulong)0x10 << 32);
             s->srgba03.ul64[1] = 0x10 | (a << 32);
             a = (color[3][1] >> 32) & 0xFF;
-            a = (unsigned long)((float)a * transp);
-            s->srgba04.ul64[0] = 0x10 | ((unsigned long)0x10 << 32);
+            a = (ulong)((float)a * transp);
+            s->srgba04.ul64[0] = 0x10 | ((ulong)0x10 << 32);
             s->srgba04.ul64[1] = 0x10 | (a << 32);
         }
     }
@@ -772,7 +772,7 @@ void ccSprite::MakePacketStr(char* str, int t)
         }
     }
 end:
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 ret:
     return;
 }
@@ -787,20 +787,20 @@ void ccSprite::SetTag(ccSpriteTex* t)
     t->giftag.NREG = 1;
     t->giftag.REGS0 = 0xE;
     t->testaddr = 0x47;
-    *(unsigned long*)&t->test = 0x30000;
+    *(ulong*)&t->test = 0x30000;
     t->zbufaddr = 0x4E;
-    *(unsigned long*)&t->zbuf = ccSys->zbuf_1 | ((unsigned long)1 << 32);
+    *(ulong*)&t->zbuf = ccSys->zbuf_1 | ((ulong)1 << 32);
     t->texflushaddr = 0x3F;
-    *(unsigned long*)&t->texflush = 0;
+    *(ulong*)&t->texflush = 0;
     t->tex0addr = 6;
     t->tex0 = tex0;
     t->tex1addr = 0x14;
     t->tex1 = tex1;
     t->tex1.MXL = 0;
     t->clamp1addr = 8;
-    *(unsigned long*)&t->clamp1 = 0;
+    *(ulong*)&t->clamp1 = 0;
     t->alpha1addr = 0x42;
-    *(unsigned long*)&t->alpha1 = alphaBlendTbl[alphaBlendType];
+    *(ulong*)&t->alpha1 = alphaBlendTbl[alphaBlendType];
 }
 
 static inline void CopyTexTo(ccSprite* d, ccSprite* m)
@@ -863,18 +863,18 @@ none:
     return 0;
 }
 
-static inline unsigned long Tex0Of(ccClutChunk* cc)
+static inline ulong Tex0Of(ccClutChunk* cc)
 {
-    return *(unsigned long*)&cc->tex0;
+    return *(ulong*)&cc->tex0;
 }
 
-static inline unsigned long Tex0Of(ccTexChunk* tc)
+static inline ulong Tex0Of(ccTexChunk* tc)
 {
     if (ClutOf(tc->clutIndex)) {
-        return Tex0Of(ClutOf(tc->clutIndex)) | *(unsigned long*)&tc->tex0;
+        return Tex0Of(ClutOf(tc->clutIndex)) | *(ulong*)&tc->tex0;
     }
 
-    return *(unsigned long*)&tc->tex0;
+    return *(ulong*)&tc->tex0;
 }
 
 void ccSprite::SetTex(char* ccs, char* chunk, int tr)
@@ -889,17 +889,17 @@ void ccSprite::SetTex(char* ccs, char* chunk, int tr)
     if (tc) {
         cc = ClutOf(tc->clutIndex);
         if (cc) {
-            *(unsigned long*)&tex0 = Tex0Of(tc) | Tex0Of(cc);
+            *(ulong*)&tex0 = Tex0Of(tc) | Tex0Of(cc);
             tex1 = tc->tex1;
         }
         else {
-            *(unsigned long*)&tex0 = Tex0Of(tc);
+            *(ulong*)&tex0 = Tex0Of(tc);
             tex1 = tc->tex1;
         }
     }
     else {
-        *(unsigned long*)&tex0 = 0;
-        *(unsigned long*)&tex1 = 0;
+        *(ulong*)&tex0 = 0;
+        *(ulong*)&tex1 = 0;
     }
 
     if (tr) {
@@ -988,12 +988,12 @@ static inline void SetCenterOf(ccSprite* s, float x, float y)
     s->cy = y;
 }
 
-static inline unsigned long ColorOf(ccSprite* s)
+static inline ulong ColorOf(ccSprite* s)
 {
     return (s->color[0][0] & 0xFF) | ((s->color[0][0] & 0xFF00000000) >> 24) | ((s->color[0][1] & 0xFF) << 16) | ((s->color[0][1] & 0xFF00000000) >> 8);
 }
 
-static inline void SetColorOf(ccSprite* s, unsigned long col)
+static inline void SetColorOf(ccSprite* s, ulong col)
 {
     s->color[0][0] = (col & 0xFF) | ((col & 0xFF00) << 24);
     s->color[0][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);

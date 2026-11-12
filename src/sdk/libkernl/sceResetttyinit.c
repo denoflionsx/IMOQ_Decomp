@@ -10,7 +10,7 @@ int* __errno(void);
 int sceTtyInit(void);
 int sceTtyWrite(const void* buf, unsigned int size);
 int sceTtyRead(void* buf, unsigned int size);
-void SetVSyncFlag(volatile int* flag, volatile unsigned long* count);
+void SetVSyncFlag(volatile int* flag, volatile ulong* count);
 void* EndOfHeap(void);
 
 void sceResetttyinit(void)
@@ -39,11 +39,11 @@ void VSync(void)
     }
 }
 
-unsigned long VSync2(void)
+ulong VSync2(void)
 {
     // Both are written by the kernel's VSync interrupt
     volatile int flag = 0;
-    volatile unsigned long count;
+    volatile ulong count;
     int enabled;
 
     SetVSyncFlag(&flag, &count);
@@ -117,7 +117,7 @@ int ioctl(int fd, int request, void* arg)
     return -1;
 }
 
-long lseek(int fd, long offset, int whence)
+slong lseek(int fd, slong offset, int whence)
 {
     return -1;
 }

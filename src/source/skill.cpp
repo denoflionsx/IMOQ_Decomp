@@ -1203,7 +1203,7 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
     result = 0;
     hitRate = -1;
     if (!ccCheckTarget(attacker) || (attacker->condition.dead != 0 && attacker->condition.dead != 1) || !ccCheckTarget(target) || target->condition.dead) {
-        ccSys->spadAdrs = (unsigned int)s;
+        ccSys->spadAdrs = (upointer)s;
         return 0;
     }
 
@@ -1226,7 +1226,7 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
             cmnd = cmndEneRoot;
         }
         else {
-            ccSys->spadAdrs = (unsigned int)s;
+            ccSys->spadAdrs = (upointer)s;
             return 0;
         }
 
@@ -1298,7 +1298,7 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
         result = 1;
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return result;
 }
 
@@ -1326,7 +1326,7 @@ int ccSkillDamage(ccChar* attacker, float* tPos, int tType, ccSkillParam* skillP
     ccSys->spadAdrs += sizeof(S);
     result = 0;
     if (!ccCheckTarget(attacker) || (attacker->condition.dead != 0 && attacker->condition.dead != 1)) {
-        ccSys->spadAdrs = (unsigned int)s;
+        ccSys->spadAdrs = (upointer)s;
         return 0;
     }
 
@@ -1348,7 +1348,7 @@ int ccSkillDamage(ccChar* attacker, float* tPos, int tType, ccSkillParam* skillP
             cmnd = cmndEneRoot;
         }
         else {
-            ccSys->spadAdrs = (unsigned int)s;
+            ccSys->spadAdrs = (upointer)s;
             return 0;
         }
 
@@ -1373,7 +1373,7 @@ int ccSkillDamage(ccChar* attacker, float* tPos, int tType, ccSkillParam* skillP
         result = 0;
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return result;
 }
 
@@ -1402,7 +1402,7 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
     result = 0;
     hitRate = -1;
     if (!ccCheckTarget(attacker) || (attacker->condition.dead != 0 && attacker->condition.dead != 1)) {
-        ccSys->spadAdrs = (unsigned int)s;
+        ccSys->spadAdrs = (upointer)s;
         return 0;
     }
 
@@ -1424,7 +1424,7 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
             cmnd = cmndEneRoot;
         }
         else {
-            ccSys->spadAdrs = (unsigned int)s;
+            ccSys->spadAdrs = (upointer)s;
             return 0;
         }
 
@@ -1496,7 +1496,7 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
         result = 1;
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return result;
 }
 
@@ -1519,7 +1519,7 @@ int ccSkillRecovery(ccChar* creator, ccChar* target, int id, int param)
     s = (S*)ccSpadAlloc(sizeof(S));
     result = 0;
     if (!creator || !ccCheckTarget(creator) || creator->condition.dead) {
-        ccSys->spadAdrs = (unsigned int)s;
+        ccSys->spadAdrs = (upointer)s;
         return 0;
     }
 
@@ -1542,7 +1542,7 @@ int ccSkillRecovery(ccChar* creator, ccChar* target, int id, int param)
             cmnd = cmndEneRoot;
         }
         else {
-            ccSys->spadAdrs = (unsigned int)s;
+            ccSys->spadAdrs = (upointer)s;
             return 0;
         }
 
@@ -1605,7 +1605,7 @@ int ccSkillRecovery(ccChar* creator, ccChar* target, int id, int param)
         result = 1;
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return result;
 }
 
@@ -1628,7 +1628,7 @@ int ccSkillRecovery(ccChar* creator, float* tPos, int id, int param)
     s = (S*)ccSpadAlloc(sizeof(S));
     result = 0;
     if (!creator || !ccCheckTarget(creator) || creator->condition.dead) {
-        ccSys->spadAdrs = (unsigned int)s;
+        ccSys->spadAdrs = (upointer)s;
         return 0;
     }
 
@@ -1651,7 +1651,7 @@ int ccSkillRecovery(ccChar* creator, float* tPos, int id, int param)
             cmnd = cmndEneRoot;
         }
         else {
-            ccSys->spadAdrs = (unsigned int)s;
+            ccSys->spadAdrs = (upointer)s;
             return 0;
         }
 
@@ -1691,7 +1691,7 @@ int ccSkillRecovery(ccChar* creator, float* tPos, int id, int param)
         }
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return result;
 }
 
@@ -1734,7 +1734,7 @@ int ccSkillHold(ccChar* attacker, ccChar* target, ccSkillParam* skillParam)
             cmnd = cmndEneRoot;
         }
         else {
-            ccSys->spadAdrs = (unsigned int)s;
+            ccSys->spadAdrs = (upointer)s;
             return 0;
         }
 
@@ -1759,7 +1759,7 @@ int ccSkillHold(ccChar* attacker, ccChar* target, ccSkillParam* skillParam)
         result = 1;
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return result;
 }
 
@@ -1800,7 +1800,7 @@ int ccSkillHold(ccChar* caster, float* tPos, int tType, ccSkillParam* skillParam
             cmnd = cmndEneRoot;
         }
         else {
-            ccSys->spadAdrs = (unsigned int)s;
+            ccSys->spadAdrs = (upointer)s;
             return 0;
         }
 
@@ -1821,7 +1821,7 @@ int ccSkillHold(ccChar* caster, float* tPos, int tType, ccSkillParam* skillParam
         }
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return result;
 }
 
@@ -1863,7 +1863,7 @@ int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item
             cmnd = cmndEneRoot;
         }
         else {
-            ccSys->spadAdrs = (unsigned int)s;
+            ccSys->spadAdrs = (upointer)s;
             return 0;
         }
 
@@ -1902,7 +1902,7 @@ int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item
         }
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return result;
 }
 
@@ -1933,7 +1933,7 @@ int ccSkillModifyCondition(ccChar* caster, float* tPos, int tType, int skillID, 
             cmnd = cmndEneRoot;
         }
         else {
-            ccSys->spadAdrs = (unsigned int)s;
+            ccSys->spadAdrs = (upointer)s;
             return 0;
         }
 
@@ -1964,7 +1964,7 @@ int ccSkillModifyCondition(ccChar* caster, float* tPos, int tType, int skillID, 
         result = 0;
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return result;
 }
 

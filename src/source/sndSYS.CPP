@@ -157,7 +157,7 @@ static sceSifClientData gCd2;
 static sceSifClientData gCd3;
 static sceSifClientData gCd4;
 
-static void main_loop(int iopMSINBuffAddr);
+static void main_loop(spointer iopMSINBuffAddr);
 static int ccTransToIOP(void* iopAddr, void* eeAddr, int size);
 static int rpcInit();
 static int rpcInit2();
@@ -281,7 +281,7 @@ void ccSoundMain(void* data)
     }
 }
 
-static void main_loop(int iopMSINBuffAddr)
+static void main_loop(spointer iopMSINBuffAddr)
 {
     if (((MSIN_BUFF*)msinBf)->validsize) {
         ccTransToIOP((void*)iopMSINBuffAddr, msinBf, 0x100);
@@ -518,7 +518,7 @@ void ccSound::sdCommand()
     }
 }
 
-int ccSndCmd(int command, int data)
+int ccSndCmd(int command, spointer data)
 {
     int rsize;
     unsigned int mode;
@@ -581,8 +581,8 @@ static int ccTransToIOP(void* iopAddr, void* eeAddr, int size)
     int sifDma;
     int wait;
 
-    transData.data = (unsigned int)eeAddr;
-    transData.addr = (unsigned int)iopAddr;
+    transData.data = (upointer)eeAddr;
+    transData.addr = (upointer)iopAddr;
     transData.size = size;
     transData.mode = 0;
     FlushCache(0);
@@ -700,12 +700,12 @@ static inline void SetLoadFlag(unsigned char f, ccSound* s)
 
 int ccSndCommSeLoad()
 {
-    int seHDaddrTop;
+    spointer seHDaddrTop;
     unsigned int* data;
 
     sceSifInitIopHeap();
     data = commseTbl;
-    seHDaddrTop = (int)sceSifAllocIopHeap(commseTbl[1]);
+    seHDaddrTop = (spointer)sceSifAllocIopHeap(commseTbl[1]);
     if (seHDaddrTop < 0) {
         return -1;
     }
@@ -716,7 +716,7 @@ int ccSndCommSeLoad()
     dataLoad.hdSize = data[1];
     dataLoad.bdSize = data[2];
     dataLoad.spuAddr = 0x5010;
-    ccSndCmd(0x9210, (int)&dataLoad);
+    ccSndCmd(0x9210, (spointer)&dataLoad);
     SetLoadFlag(1, ccSnd);
     while (1) {
         if (sbuff[0] == dataLoad.bdSize) {
@@ -732,7 +732,7 @@ int ccSndCommSeLoad()
     gBank[4] = 0x5010;
     sndAddr.hdAddr = gBank[0];
     sndAddr.spuAddr = gBank[4];
-    ccSndCmd(0x9050, (int)&sndAddr);
+    ccSndCmd(0x9050, (spointer)&sndAddr);
     ccSndCmd(0xA0, 0x1040);
     ccSndCmd(0xB0, 0x100);
     return 0;
@@ -740,7 +740,7 @@ int ccSndCommSeLoad()
 
 int ccSndSQLoad(int param)
 {
-    int sqHDaddrTop;
+    spointer sqHDaddrTop;
     unsigned int heapSize;
     int i;
     SQTBL* sq;
@@ -879,7 +879,7 @@ int ccSndSQLoad(int param)
         sceSifFreeIopHeap((void*)ccSnd->iopSQAddrOld);
     }
 
-    sqHDaddrTop = (int)sceSifAllocIopHeap(heapSize);
+    sqHDaddrTop = (spointer)sceSifAllocIopHeap(heapSize);
     if (sqHDaddrTop < 0) {
         return -1;
     }
@@ -891,7 +891,7 @@ int ccSndSQLoad(int param)
     dataLoad.sqSize = sqData->sqSize1 + sqData->sqSize2 + sqData->sqSize3;
     dataLoad.bdSize = sqData->bdSize;
     dataLoad.spuAddr = commseTbl[2] + 0x5020;
-    ccSndCmd(0x9310, (int)&dataLoad);
+    ccSndCmd(0x9310, (spointer)&dataLoad);
     SetLoadFlag(1, ccSnd);
     while (1) {
         if (sbuff[0] == dataLoad.bdSize) {
@@ -904,19 +904,19 @@ int ccSndSQLoad(int param)
     ccSnd->loadFlag = 0;
     sndAddr.hdAddr = sqHDaddrTop;
     sndAddr.spuAddr = dataLoad.spuAddr;
-    ccSndCmd(0x9051, (int)&sndAddr);
+    ccSndCmd(0x9051, (spointer)&sndAddr);
     ccSndCmd(0xA1, 0x2010);
     ccSndCmd(0x40, sqHDaddrTop + dataLoad.hdSize);
     ccSnd->sqNum = 1;
     if (sqData->sqSize2) {
-        ccSndCmd(0x9052, (int)&sndAddr);
+        ccSndCmd(0x9052, (spointer)&sndAddr);
         ccSndCmd(0xA2, 0x2010);
         ccSndCmd(0x41, sqData->sqSize1 + (sqHDaddrTop + dataLoad.hdSize));
         ccSnd->sqNum = 2;
     }
 
     if (sqData->sqSize3) {
-        ccSndCmd(0x9053, (int)&sndAddr);
+        ccSndCmd(0x9053, (spointer)&sndAddr);
         ccSndCmd(0xA3, 0x2010);
         ccSndCmd(0x42, sqData->sqSize2 + (sqData->sqSize1 + (sqHDaddrTop + dataLoad.hdSize)));
         ccSnd->sqNum = 3;
@@ -1148,7 +1148,7 @@ static int rpcInit2()
     return 1;
 }
 
-int ccSndCmd3(int command, int data)
+int ccSndCmd3(int command, spointer data)
 {
     int rsize;
     int mode;
@@ -1242,7 +1242,7 @@ void ccSound::bgmChange()
 void ccSndChangeData(WaveData* wave, int oldNum)
 {
     SQ_LOAD* sqData;
-    int sqHDaddrTop;
+    spointer sqHDaddrTop;
     unsigned int heapSize;
     int i;
     SQTBL* sq;
@@ -1307,7 +1307,7 @@ void ccSndChangeData(WaveData* wave, int oldNum)
         sceSifFreeIopHeap((void*)ccSnd->iopSQAddrOld);
     }
 
-    sqHDaddrTop = (int)sceSifAllocIopHeap(heapSize);
+    sqHDaddrTop = (spointer)sceSifAllocIopHeap(heapSize);
     if (sqHDaddrTop < 0) {
         return;
     }
@@ -1319,7 +1319,7 @@ void ccSndChangeData(WaveData* wave, int oldNum)
     dataLoad.sqSize = sqData->sqSize1 + sqData->sqSize2 + sqData->sqSize3;
     dataLoad.bdSize = sqData->bdSize;
     dataLoad.spuAddr = commseTbl[2] + 0x5020;
-    ccSndCmd(0x9310, (int)&dataLoad);
+    ccSndCmd(0x9310, (spointer)&dataLoad);
     SetLoadFlag(1, ccSnd);
     while (1) {
         if (sbuff[0] == dataLoad.bdSize) {
@@ -1336,19 +1336,19 @@ void ccSndChangeData(WaveData* wave, int oldNum)
     ccSndCmd(0x140, 0);
     sndAddr.hdAddr = sqHDaddrTop;
     sndAddr.spuAddr = dataLoad.spuAddr;
-    ccSndCmd(0x9051, (int)&sndAddr);
+    ccSndCmd(0x9051, (spointer)&sndAddr);
     ccSndCmd(0xA1, 0x2010);
     ccSndCmd(0x40, sqHDaddrTop + dataLoad.hdSize);
     ccSnd->sqNum = 1;
     if (sqData->sqSize2) {
-        ccSndCmd(0x9052, (int)&sndAddr);
+        ccSndCmd(0x9052, (spointer)&sndAddr);
         ccSndCmd(0xA2, 0x2010);
         ccSndCmd(0x41, sqData->sqSize1 + (sqHDaddrTop + dataLoad.hdSize));
         ccSnd->sqNum = 2;
     }
 
     if (sqData->sqSize3) {
-        ccSndCmd(0x9053, (int)&sndAddr);
+        ccSndCmd(0x9053, (spointer)&sndAddr);
         ccSndCmd(0xA3, 0x2010);
         ccSndCmd(0x42, sqData->sqSize2 + (sqData->sqSize1 + (sqHDaddrTop + dataLoad.hdSize)));
         ccSnd->sqNum = 3;
@@ -1421,7 +1421,7 @@ void ccSndChangeData(WaveData* wave, int oldNum)
     }
 }
 
-int sewordCmd(int command, int data)
+int sewordCmd(int command, spointer data)
 {
     int rsize;
 
@@ -1462,7 +1462,7 @@ int sewordCmd2(int command, void* dataAdrs, int dataSize)
     return sbuff4[0];
 }
 
-int sewordCmd2a(int command, int data)
+int sewordCmd2a(int command, spointer data)
 {
     sbuff4[0] = data;
     if (rpc4called) {

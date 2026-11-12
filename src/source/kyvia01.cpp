@@ -253,7 +253,7 @@ void ccThKyvia01(ccTscb* tscb)
     bs = new ccBossKyvia01(1);
     tscb->func = ccThKyvia01Delete;
     tscb->tmng = bs;
-    tscb->param[1] = (int)bs;
+    tscb->param[1] = (spointer)bs;
     do {
         tscb->Breath(1);
         bs->Main();

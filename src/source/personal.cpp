@@ -4030,7 +4030,7 @@ ccChar* ccAI::SearchTargetNear(int targetType, int forceFlag)
         }
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return ret;
 }
 // Charm swaps sides; confusion targets everyone
@@ -4124,7 +4124,7 @@ int ccAI::CountTargetInArea(int targetType, float range)
         }
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return result;
 }
 // Tells the party; returns -1 on level loss, 1 on gain
@@ -4202,7 +4202,7 @@ ccChar* ccAI::SearchDebuffUnusedEnemy(int sid)
         }
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return ret;
 }
 // Nearest living ally in caution range without sid
@@ -4258,7 +4258,7 @@ ccChar* ccAI::SearchBuffUnusedFellow(int sid)
         }
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return ret;
 }
 int ccAI::CheckTarget(ccChar* tp)
@@ -8057,7 +8057,7 @@ done:
         result = -1;
     }
 out:
-    ccSys->spadAdrs = (unsigned int)sp;
+    ccSys->spadAdrs = (upointer)sp;
     return result;
 }
 

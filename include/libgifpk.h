@@ -7,7 +7,7 @@ typedef struct {
     unsigned int* pCurrent;
     u_long128* pBase;
     u_long128* pDmaTag;
-    unsigned long* pGifTag;
+    ulong* pGifTag;
 } sceGifPacket; /* size 0x10 */
 
 #ifdef __cplusplus
@@ -21,7 +21,7 @@ void sceGifPkEnd(sceGifPacket* pPacket, unsigned int opt1, unsigned int opt2, un
 unsigned int* sceGifPkTerminate(sceGifPacket* pPacket);
 void sceGifPkOpenGifTag(sceGifPacket* pPacket, u_long128 gifTag);
 void sceGifPkCloseGifTag(sceGifPacket* pPacket);
-void sceGifPkAddGsAD(sceGifPacket* pPacket, unsigned int addr, unsigned long data);
+void sceGifPkAddGsAD(sceGifPacket* pPacket, unsigned int addr, ulong data);
 unsigned int* sceGifPkReserve(sceGifPacket* pPacket, unsigned int count);
 #ifdef __cplusplus
 }

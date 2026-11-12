@@ -24,7 +24,7 @@ void sceSifWriteBackDCache(void* ptr, int size);
 void sceCdDelayThread(unsigned short delay);
 int sceCdStream(unsigned int lbn, unsigned int sectors, void* buf, unsigned int command, sceCdRMode* mode);
 
-int sceCdStInit(unsigned int bufmax, unsigned int bankmax, unsigned int iop_bufaddr)
+int sceCdStInit(unsigned int bufmax, unsigned int bankmax, upointer iop_bufaddr)
 {
     stm_status = 0;
     return sceCdStream(bufmax, bankmax, (void*)iop_bufaddr, 5, &dum_mode);
@@ -174,7 +174,7 @@ int sceCdStream(unsigned int lbn, unsigned int sectors, void* buf, unsigned int 
     }
 
     // Uncached read, before releasing the command lock
-    result = *(int*)((unsigned int)_sceCd_ncmdrdata | 0x20000000);
+    result = *(int*)((upointer)_sceCd_ncmdrdata | 0x20000000);
     SignalSema(_sceCd_ncmd_semid);
     return result;
 }

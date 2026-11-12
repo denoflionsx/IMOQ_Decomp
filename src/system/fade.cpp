@@ -7,7 +7,7 @@
 
 extern ccLayer* fontLayer;
 
-static const unsigned long ccFadeGIFtag[2] = { 0x80A2400000000001, 0x51515151 };
+static const ulong ccFadeGIFtag[2] = { 0x80A2400000000001, 0x51515151 };
 
 inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* tail)
 {
@@ -70,12 +70,12 @@ void ccScFade::SendPacket()
         float sv[4];
         int dvi[4];
         int svi[4];
-        long r;
-        long g;
-        long b;
-        long a;
-        long t0;
-        long t1;
+        slong r;
+        slong g;
+        slong b;
+        slong a;
+        slong t0;
+        slong t1;
     };
     S* s;
     ccLayer* l;
@@ -192,7 +192,7 @@ void ccScFade::SendPacket()
             }
         }
 
-        ccSys->spadAdrs = (unsigned int)s;
+        ccSys->spadAdrs = (upointer)s;
         if (pp) {
             p = pp + 7;
             p->ul128 = 0;
@@ -355,13 +355,13 @@ void ccScFade::SetTag(ccScFadeTexDL* t)
     t->giftag.NREG = 1;
     t->giftag.REGS0 = 0xE;
     t->testaddr = 0x47;
-    *(unsigned long*)&t->test = 0x30000;
+    *(ulong*)&t->test = 0x30000;
     t->zbufaddr = 0x4E;
-    *(unsigned long*)&t->zbuf = ccSys->zbuf_1 | ((unsigned long)1 << 32);
+    *(ulong*)&t->zbuf = ccSys->zbuf_1 | ((ulong)1 << 32);
     t->alpha1addr = 0x42;
-    *(unsigned long*)&t->alpha1 = 0x44;
+    *(ulong*)&t->alpha1 = 0x44;
     t->pabeaddr = 0x49;
-    *(unsigned long*)&t->pabe = 0;
+    *(ulong*)&t->pabe = 0;
     t->fba1addr = 0x4A;
-    *(unsigned long*)&t->fba1 = 0;
+    *(ulong*)&t->fba1 = 0;
 }

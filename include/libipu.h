@@ -1,8 +1,10 @@
 #ifndef LIBIPU_H
 #define LIBIPU_H
 
+#include "types.h"
+
 typedef struct {
-    unsigned int d4madr;
+    upointer d4madr;
     unsigned int d4tadr;
     unsigned int d4qwc;
     unsigned int d4chcr;

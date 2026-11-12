@@ -1650,7 +1650,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* sk
     s = (S*)ccSpadAlloc(sizeof(S));
     result = 0;
     if (!ccCheckTarget(attacker) || attacker->condition.dead) {
-        ccSys->spadAdrs = (unsigned int)s;
+        ccSys->spadAdrs = (upointer)s;
         return 0;
     }
 
@@ -1659,7 +1659,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* sk
     range = skillParam->targetRange;
     if (range >= 0.0f) {
         if (!ccCheckTarget(target) || target->condition.dead) {
-            ccSys->spadAdrs = (unsigned int)s;
+            ccSys->spadAdrs = (upointer)s;
             return 0;
         }
     }
@@ -1706,7 +1706,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* sk
         result = 1;
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return result;
 }
 
@@ -1728,7 +1728,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skill
     s = (S*)ccSpadAlloc(sizeof(S));
     result = 0;
     if (!ccCheckTarget(attacker)) {
-        ccSys->spadAdrs = (unsigned int)s;
+        ccSys->spadAdrs = (upointer)s;
         return 0;
     }
 
@@ -1781,7 +1781,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skill
         result = 0;
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
     return result;
 }
 

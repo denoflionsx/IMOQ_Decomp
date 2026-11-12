@@ -100,7 +100,7 @@ int _sceCd_scmd_prechk(int);
 
 static void CB_DelayTh(int id, unsigned short time, void* arg)
 {
-    iSignalSema((int)arg);
+    iSignalSema((spointer)arg);
 
     // Alarm callbacks return with interrupts enabled
     __asm__ volatile("sync\n\tei" ::: "memory");
@@ -208,7 +208,7 @@ int sceCdInitEeCB(int priority, void* stack, int stackSize)
 
 void _sceCd_cd_read_intr(void* pkt)
 {
-    CdReadEnd* r = (CdReadEnd*)((unsigned int)pkt | 0x20000000);
+    CdReadEnd* r = (CdReadEnd*)((upointer)pkt | 0x20000000);
     unsigned char* dst;
     int i;
 
@@ -365,7 +365,7 @@ int sceCdSearchFile(sceCdlFILE* fp, const char* name)
     }
 
     // IOP returns the byte-aligned file entry in the request
-    *(CdFileBytes*)fp = ((CdSearchReq*)((unsigned int)req | 0x20000000))->file;
+    *(CdFileBytes*)fp = ((CdSearchReq*)((upointer)req | 0x20000000))->file;
     if (SCE_CD_debug > 0) {
         scePrintf("search name %s\n", fp->name);
         if (SCE_CD_debug > 0) {
@@ -376,7 +376,7 @@ int sceCdSearchFile(sceCdlFILE* fp, const char* name)
         }
     }
 
-    v = *(int*)((int)sfrdata | 0x20000000);
+    v = *(int*)((spointer)sfrdata | 0x20000000);
     SignalSema(CD_SHARED(_sceCd_ncmd_semid));
     return v;
 }
@@ -445,7 +445,7 @@ int sceCdNcmdDiskReady(void)
         return 0;
     }
 
-    v = *(int*)((int)p | 0x20000000);
+    v = *(int*)((spointer)p | 0x20000000);
     SignalSema(CD_SHARED(_sceCd_ncmd_semid));
     return v;
 }
@@ -595,9 +595,9 @@ int sceCdInit(int mode)
         }
     }
 
-    v1 = *(int*)((int)(p + 1) | 0x20000000);
-    v2 = *(int*)((int)(p + 2) | 0x20000000);
-    type = *(int*)((int)(p + 3) | 0x20000000);
+    v1 = *(int*)((spointer)(p + 1) | 0x20000000);
+    v2 = *(int*)((spointer)(p + 2) | 0x20000000);
+    type = *(int*)((spointer)(p + 3) | 0x20000000);
     ver = 1;
     if (type != 0xFF) {
         if (type == 0xFE) {
@@ -687,7 +687,7 @@ int sceCdDiskReady(int mode)
         scePrintf("DiskReady ended\n");
     }
 
-    v = *(int*)((int)_sceCd_scmdrdata | 0x20000000);
+    v = *(int*)((spointer)_sceCd_scmdrdata | 0x20000000);
     SignalSema(CD_SHARED(_sceCd_scmd_semid));
     return v;
 }
@@ -711,7 +711,7 @@ int sceCdMmode(int media)
         return 0;
     }
 
-    v = *(int*)((int)p | 0x20000000);
+    v = *(int*)((spointer)p | 0x20000000);
     SignalSema(CD_SHARED(_sceCd_scmd_semid));
     return v;
 }

@@ -18,7 +18,7 @@ ccScFade* scFadeSys;
 ccScFade* scFadeDef;
 static char fontTempStr[128];
 
-unsigned long ccSpriteColorTable[24] = {
+ulong ccSpriteColorTable[24] = {
     0x80484848, 0x80801814, 0x80141880, 0x80800880,
     0x80108010, 0x80808000, 0x80008080, 0x80808080,
     0x80202020, 0x80600808, 0x80080860, 0x80600060,
@@ -86,9 +86,9 @@ inline void FlipUp(int* f)
         *f = 126;
     }
 }
-static void bits2str(int bit, int clm, unsigned long num, char* str);
-static void dec2str(int clm, unsigned long num, char* str, int f);
-static void sdec2str(int clm, long num, char* str, int f);
+static void bits2str(int bit, int clm, ulong num, char* str);
+static void dec2str(int clm, ulong num, char* str, int f);
+static void sdec2str(int clm, slong num, char* str, int f);
 
 static const short maskTbl[5] = { 0, 1, 3, 7, 15 };
 static const char hexTbl[17] = "0123456789ABCDEF";
@@ -169,7 +169,7 @@ void ccFont::SetType(int t)
         break;
     }
 }
-void ccFont::MakeNum(int t, int clm, unsigned long num)
+void ccFont::MakeNum(int t, int clm, ulong num)
 {
     if (clm > 127) {
         clm = 127;
@@ -184,7 +184,7 @@ void ccFont::MakeNum(int t, int clm, unsigned long num)
 
     MakePacketStr(fontTempStr, 0);
 }
-void ccFont::MakeSignedNum(int clm, long num)
+void ccFont::MakeSignedNum(int clm, slong num)
 {
     if (clm > 126) {
         clm = 126;
@@ -193,9 +193,9 @@ void ccFont::MakeSignedNum(int clm, long num)
     sdec2str(clm, num, fontTempStr, 0);
     MakePacketStr(fontTempStr, 0);
 }
-static void bits2str(int bit, int clm, unsigned long num, char* str)
+static void bits2str(int bit, int clm, ulong num, char* str)
 {
-    unsigned long mask;
+    ulong mask;
     int i;
 
     mask = maskTbl[bit];
@@ -205,7 +205,7 @@ static void bits2str(int bit, int clm, unsigned long num, char* str)
         num >>= bit;
     }
 }
-static void dec2str(int clm, unsigned long num, char* str, int f)
+static void dec2str(int clm, ulong num, char* str, int f)
 {
     int i;
 
@@ -225,7 +225,7 @@ static void dec2str(int clm, unsigned long num, char* str, int f)
         }
     }
 }
-static void sdec2str(int clm, long num, char* str, int f)
+static void sdec2str(int clm, slong num, char* str, int f)
 {
     int i;
     char s;
@@ -337,9 +337,9 @@ void ccKanji::Extract(char* str)
 {
     class S {
     public:
-        /* 0x00 */ unsigned long code;
-        /* 0x08 */ unsigned long hi;
-        /* 0x10 */ unsigned long lo;
+        /* 0x00 */ ulong code;
+        /* 0x08 */ ulong hi;
+        /* 0x10 */ ulong lo;
         /* 0x18 */ unsigned char* im;
         /* 0x1C */ unsigned char* tx;
         /* 0x20 */ int tw;
@@ -590,7 +590,7 @@ void ccKanji::Extract(char* str)
         }
     }
 
-    ccSys->spadAdrs = (unsigned int)s;
+    ccSys->spadAdrs = (upointer)s;
 }
 void ccKanji::Disp(char* str, int c, float, float)
 {
@@ -674,8 +674,8 @@ void ccKanji::Disp(char* str, int c, float, float)
         int afi;
         char ch;
         int alpha;
-        unsigned long col0;
-        unsigned long col1;
+        ulong col0;
+        ulong col1;
 
         if (kt == 0 || kt == 1) {
             u = 8;

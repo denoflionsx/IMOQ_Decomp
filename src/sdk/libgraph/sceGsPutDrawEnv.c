@@ -17,11 +17,11 @@ int sceGsPutDrawEnv(sceGifTag* env)
     }
 
     *D2_QWC = (int)env->NLOOP + 1;
-    if (((unsigned int)env & 0x70000000) == 0x70000000) {
-        *D2_MADR = ((unsigned int)env & 0x0FFFFFFF) | 0x80000000;
+    if (((upointer)env & 0x70000000) == 0x70000000) {
+        *D2_MADR = ((upointer)env & 0x0FFFFFFF) | 0x80000000;
     }
     else {
-        *D2_MADR = (unsigned int)env & 0x0FFFFFFF;
+        *D2_MADR = (upointer)env & 0x0FFFFFFF;
     }
 
     *D2_CHCR = 0x101;

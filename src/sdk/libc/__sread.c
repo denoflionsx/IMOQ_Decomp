@@ -1,9 +1,9 @@
 #include "stdio.h"
 #include "newlib_reent.h"
 
-extern long _read_r(struct _reent* ptr, int fd, void* buf, unsigned int n);
-extern long _write_r(struct _reent* ptr, int fd, const void* buf, unsigned int n);
-extern long _lseek_r(struct _reent* ptr, int fd, long offset, int whence);
+extern slong _read_r(struct _reent* ptr, int fd, void* buf, unsigned int n);
+extern slong _write_r(struct _reent* ptr, int fd, const void* buf, unsigned int n);
+extern slong _lseek_r(struct _reent* ptr, int fd, slong offset, int whence);
 extern int _close_r(struct _reent* ptr, int fd);
 
 int __sread(void* cookie, char* buf, int n)
@@ -34,10 +34,10 @@ int __swrite(void* cookie, const char* buf, int n)
     return _write_r(fp->_data, fp->_file, buf, n);
 }
 
-long __sseek(void* cookie, long offset, int whence)
+slong __sseek(void* cookie, slong offset, int whence)
 {
     struct __sFILE* fp = cookie;
-    long ret;
+    slong ret;
 
     ret = _lseek_r(fp->_data, fp->_file, offset, whence);
     if (ret == -1) {
