@@ -295,10 +295,10 @@ ROOTTOWN04::~ROOTTOWN04()
 void ROOTTOWN04::DrawBG()
 {
     static float v[2] = { 0.0f, 0.0f };
-    ccMaterial* mat;
-    ccDummyPosChunk* dmy;
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
+    ccMaterial* mat;
+    ccDummyPosChunk* dmy;
 
     v[0] += 0.01f;
     v[1] += 0.002f;

@@ -375,7 +375,7 @@ public:
 }; /* size 0x29890 */
 typedef char check_size_ccBossKyvia04[sizeof(ccBossKyvia04) == 0x29890 ? 1 : -1];
 
-static signed short Skill_KYVIA_VARIOUS[7] = { 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1, 0xA2 };
+signed short Skill_KYVIA_VARIOUS[7] = { 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1, 0xA2 };
 static char* Kyvia04AnmTbl[24] = {
     "ANM_ex04nut0", "ANM_ex04dmg0", "ANM_ex04dmg0", "ANM_ex04nut0", "ANM_ex04nut0", "ANM_ex04nut0", 0, 0, 0, 0, 0, 0,
     "ANM_ex04nut0", 0, "ANM_ex04atc0", 0, 0, 0, 0, 0, "ANM_ex04nut0", "ANM_ex04nut0", "ANM_ex04nut0", "ANM_ex04nut0",
@@ -409,10 +409,10 @@ void ccThKyvia04(ccTscb* tscb)
 }
 ccBossKyvia04::ccBossKyvia04(int kLv)
 {
+    int n;
     ccDummyPosChunk* dmy;
     kyviaCore* slv;
     int i;
-    int n;
 
     SetBaseParam(ccGetBossParam(15), &param);
     StFlg = 1;
@@ -1096,9 +1096,9 @@ void ccBossKyvia04::Think()
 }
 void ccBossKyvia04::InitWallGpStart()
 {
-    int Num;
     float Setpos[4];
     float Offset[4];
+    int Num;
 
     Num = 0;
     Offset[2] = 30.0f;

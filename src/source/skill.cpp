@@ -977,9 +977,9 @@ int ccSkill::Main()
 
 void ccSkill::NoteEventAffect(unsigned int a)
 {
-    short p3;
-    short p2;
     short p1;
+    short p2;
+    short p3;
 
     switch (a) {
     case 1:
@@ -1708,10 +1708,10 @@ int ccSkillHold(ccChar* attacker, ccChar* target, ccSkillParam* skillParam)
         sceVu0FVECTOR pos1;
     };
     S* s;
-    int rType;
-    int result;
     ccChar* cmnd;
     int tType;
+    int rType;
+    int result;
     float range;
 
     s = (S*)ccSpadAlloc(sizeof(S));
@@ -1775,11 +1775,11 @@ int ccSkillHold(ccChar* caster, float* tPos, int tType, ccSkillParam* skillParam
         sceVu0FVECTOR pos0;
         sceVu0FVECTOR pos1;
     };
-    float range;
+    S* s;
+    ccChar* cmnd;
     int rType;
     int result;
-    ccChar* cmnd;
-    S* s;
+    float range;
 
     s = (S*)ccSpadAlloc(sizeof(S));
     result = 0;
@@ -2363,8 +2363,8 @@ void ccSkill::ConditionModifySystem()
 
 void ccSkill::HealingSystem()
 {
-    int n;
     int START;
+    int n;
 
     START = 75;
     if (type == 1 || count == START) {

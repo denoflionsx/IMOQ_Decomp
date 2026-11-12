@@ -601,8 +601,8 @@ inline void AddSort(float z, cczQW* pack)
 
 void ccPrimPacket::sendPacket(int sw)
 {
-    unsigned int qwc;
     cczQW* pack;
+    unsigned int qwc;
 
     if (packetNum >= 2) {
         pack = &packetTop[packetSize * flip];
@@ -1099,10 +1099,10 @@ void ccPrimRadiate::disp(ccPrimPart* ptop)
         cczQW c[4];
         float tp[4];
     };
+    S* s;
     ccPrimPart* lc;
     ccPrimVert* lv;
     int i;
-    S* s;
 
     if (packet.open(pnum * 2) == false) {
         return;
@@ -1163,9 +1163,9 @@ void ccPrimRadiate::ctrl()
 // Dust particle type from the ground attribute
 int ccCheckDustColor(ccChar* tp)
 {
-    float p[4];
-    int ha;
     int c;
+    int ha;
+    float p[4];
 
     sceVu0CopyVector(p, tp->pos);
     ccLandHitCheck(p, 0x20000000);

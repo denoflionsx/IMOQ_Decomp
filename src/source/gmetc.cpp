@@ -106,7 +106,7 @@ void ccPiLimit(float* rot);
 
 static void ccDestGimEtc(ccEntryObj* obj);
 
-ccPrimRadInfo gimRadInfo = { 4, 0x20, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0 };
+static ccPrimRadInfo gimRadInfo = { 4, 0x20, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0 };
 
 void ccGimRadiator::ctrl()
 {

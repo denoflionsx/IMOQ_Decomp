@@ -1267,10 +1267,10 @@ void ccOpening_Control::SetStream(ccStream* ccs)
 }
 void ccOpening_Control::SetBootMemCard()
 {
-    int no;
     sceVu0FVECTOR Pos;
     sceVu0FVECTOR Rot;
     sceVu0FVECTOR Sca;
+    int no;
 
     ccLayer::active = &sysLayer;
     ZERO_VECTOR(Pos);

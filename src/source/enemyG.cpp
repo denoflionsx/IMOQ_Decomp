@@ -1353,10 +1353,10 @@ void ccEnemyG::exclusive()
     }
 
     if (goldFlag && anmNum == 7) {
-        int lbr;
-        float lsc;
-        float spdper;
         float lpos[4];
+        float spdper;
+        float lsc;
+        int lbr;
 
         spdper = speed / tParam->maxSpd;
         if (spdper < 0.5f) {

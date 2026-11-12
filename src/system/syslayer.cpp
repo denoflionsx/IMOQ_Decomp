@@ -1153,8 +1153,8 @@ void ccLayer::Add()
 
 void ccLayer::Del()
 {
-    ccLayer* now;
     ccLayer* old;
+    ccLayer* now;
 
     old = (ccLayer*)&root;
     for (now = old->next; now; now = now->next) {

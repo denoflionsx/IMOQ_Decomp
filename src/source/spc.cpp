@@ -1157,9 +1157,9 @@ inline ccStream* LoadWeaponCcs(ccSPCRegistry* rp, int weaponID)
 
 void ccSPC::ChangeWeapon(int listNum, int newWeaponID)
 {
-    ccSPCRegistry* rp;
-    int reserveWeapon;
     int oldWeapon;
+    int reserveWeapon;
+    ccSPCRegistry* rp;
 
     rp = &registry[listNum];
     oldWeapon = rp->equip.weapon;

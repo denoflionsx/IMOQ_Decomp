@@ -675,9 +675,9 @@ static inline void ClearItem(ccItemList* item)
 // 17 party characters, 36 NPCs, 14 traders
 static void SetCharInfo(CHARINFO* charinfo)
 {
-    ccItemList* list;
     ccSpcParam* spc;
     ccNpcParam* npc;
+    ccItemList* list;
     int i;
     int j;
 

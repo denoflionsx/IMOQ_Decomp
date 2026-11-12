@@ -908,9 +908,9 @@ void ccChar::ClearCondition(ccEnemyParam* ep)
 
 void ccStoreSpcCondition()
 {
-    ccChar* ch;
-    int id;
     int i;
+    int id;
+    ccChar* ch;
 
     for (i = 0; i < 18; i++) {
         id = ccSpcManager.CheckSpc(i);

@@ -1367,10 +1367,10 @@ void ccBoss08_b::OnThinkBodyPress()
 
 void ccBoss08_b::OnThinkDie()
 {
-    int count;
     sceVu0FVECTOR p;
     sceVu0FVECTOR d;
     sceVu0FVECTOR offset;
+    int count;
 
     switch (actProccess) {
     case 0:

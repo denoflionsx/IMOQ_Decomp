@@ -1616,8 +1616,8 @@ static const char ffstrEXP[3] = { '.', '/', '0' };
 
 ccDamUprStr* ccEntryFlyFontNewExp(int col, int exp, float*, ccChar* ch)
 {
-    int i;
     char str[16];
+    int i;
 
     i = Int2StrFF(str, exp, 5);
     strcat(&str[i], ffstrEXP);

@@ -243,8 +243,8 @@ void ccAddRequestFileListInu()
 // NPC data for this town's pigs
 void ccRegisterInu()
 {
-    int i;
     GROWTH_PARAM* gp;
+    int i;
 
     gp = GrowthOf(TownOf(game));
     switch (game->town) {
@@ -1860,8 +1860,8 @@ static void setDog(int id)
 // Young pigs, plus the adult unless it went missing
 void ccSetChibiGuso()
 {
-    int i;
     GROWTH_PARAM* gp;
+    int i;
 
     if (game->area) {
         return;
@@ -2341,11 +2341,11 @@ void ccPGuso::evoEff()
 // Dust behind the running adult
 void ccPGuso::effect()
 {
+    ccObj* op;
     float p[4];
     float s[4];
     float offset[4];
     float m[4][4];
-    ccObj* op;
 
     if (transparency > 0.05f && grow.level >= 4 && evonum == 6) {
         speed = 10.0f;

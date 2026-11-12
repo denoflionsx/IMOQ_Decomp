@@ -484,9 +484,9 @@ void NameEntry_Control::InfoMoveCur()
 
 int NameEntry_Control::CheckSpace()
 {
-    char L_buf[38];
-    char cbuf[3];
     int res;
+    char cbuf[3];
+    char L_buf[38];
 
     L_buf = KanjiCodeBlock[m_CurPos.Y];
     cbuf[0] = L_buf[m_CurPos.X * 2];
@@ -838,10 +838,10 @@ static inline void SetTexSize(ccSprite* s, int u, int v)
 
 void NameEntry_Control::DrawWindow()
 {
-    float hi;
-    float wid;
     int x;
     int y;
+    float wid;
+    float hi;
 
     m_Windows->SetType(1);
     m_WinWaku->SetType(1);
@@ -1419,9 +1419,9 @@ inline int NameCount(NameEntry_Control* entry, char* name)
 
 void NameEntry_Control::JudgmentProcess()
 {
-    int num;
-    char TempName[20];
     int ErrFlg;
+    char TempName[20];
+    int num;
 
     ErrFlg = 0;
     switch (m_CurAct) {
@@ -1573,10 +1573,10 @@ int NameEntry_Control::CheckName(char (*TmpName)[20], int NameAct)
         "linda",
         "tartarga",
     };
+    int n;
+    int i;
     char name[20];
     char J_buf[20];
-    int i;
-    int n;
 
     strcpy(J_buf, *TmpName);
     strlwr(J_buf);
@@ -1661,13 +1661,13 @@ void NameEntry_Control::SetBufBlock()
 
 void NameEntry_Control::CutInBlock(char* cblk, int point)
 {
-    char dummy[38];
-    char bufBlock[38];
+    int n;
+    int res;
     char cbuf[3];
     char set[3] = "";
     char* torken;
-    int res;
-    int n;
+    char dummy[38];
+    char bufBlock[38];
 
     strcpy(set, "#G");
     strcpy(dummy, cblk);

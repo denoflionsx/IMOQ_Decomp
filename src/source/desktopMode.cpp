@@ -162,9 +162,9 @@ inline void SetEnableReset(ccGame* game, int enable)
 
 void Desktop_control::ChooseMode()
 {
-    int No;
-    int fn;
     int exitFlg;
+    int fn;
+    int No;
 
     switch (App) {
     case 0:
@@ -304,8 +304,8 @@ void Desktop_control::ChooseMode()
 
 void Desktop_control::SetWall()
 {
-    ccStream* Backccsc;
     int No;
+    ccStream* Backccsc;
 
     ScrBack = new ccAnm;
     No = saveData->dtWallpaper;

@@ -8,10 +8,10 @@
 #include "source/sndlib.h"
 #include "system/thread.h"
 
-ccFileList DemoFileList[5] = {
+static ccFileList DemoFileList[5] = {
     { 2, "TITLE1.CCS" }, { 2, "TITLE2.CCS" }, { 2, "TITLE3.CCS" }, { 2, "TITLE4.CCS" }, { -1, 0 },
 };
-ccFileList DemoFileWINDOWList[2] = { { 2, "XWINDO10.CCS" }, { -1, 0 } };
+static ccFileList DemoFileWINDOWList[2] = { { 2, "XWINDO10.CCS" }, { -1, 0 } };
 
 void ccAddRequestFileListDemo()
 {

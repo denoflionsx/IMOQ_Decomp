@@ -741,8 +741,8 @@ void ccParticleAttributeGuard(ccChar* target, ccChar* attacker)
 }
 void ccParticleExplode(float* pos, float* speed, float scale, int type)
 {
-    int pt;
     ccParticle* pp;
+    int pt;
 
     switch (type) {
     case 0:

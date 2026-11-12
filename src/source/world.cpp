@@ -580,11 +580,11 @@ char* tobjAnm[5] = {
     (char*)lit2312_6F5C38,
 };
 // Minimap icon rects and anchors per field type; type 4 (L) stripped
-static FIELDMAPICON FA_KEYOBJECT[2] = {
+FIELDMAPICON FA_KEYOBJECT[2] = {
     { 114, 12, 18, 18, 9, 9 },
     { 132, 12, 18, 18, 9, 9 },
 };
-static FIELDMAPICON FA_SUBOBJECT[7] = {
+FIELDMAPICON FA_SUBOBJECT[7] = {
     { 96, 0, 12, 12, 6, 6 },
     { 108, 0, 12, 12, 6, 6 },
     { 120, 0, 12, 12, 6, 6 },
@@ -593,21 +593,21 @@ static FIELDMAPICON FA_SUBOBJECT[7] = {
     { 156, 0, 12, 12, 6, 6 },
     { 150, 12, 18, 18, 9, 9 },
 };
-static FIELDMAPICON FA_BASEOBJECT[3] = {
+FIELDMAPICON FA_BASEOBJECT[3] = {
     { 168, 0, 12, 12, 6, 6 },
     { 180, 0, 12, 12, 6, 6 },
     { 168, 12, 18, 18, 9, 9 },
 };
-static FIELDMAPICON FA_TREEOBJECT[3] = {
+FIELDMAPICON FA_TREEOBJECT[3] = {
     { 192, 0, 12, 12, 6, 6 },
     { 216, 0, 12, 12, 6, 6 },
     { 204, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FB_KEYOBJECT[2] = {
+FIELDMAPICON FB_KEYOBJECT[2] = {
     { 114, 12, 18, 18, 9, 9 },
     { 132, 12, 18, 18, 9, 9 },
 };
-static FIELDMAPICON FB_SUBOBJECT[7] = {
+FIELDMAPICON FB_SUBOBJECT[7] = {
     { 96, 0, 12, 12, 6, 6 },
     { 108, 0, 12, 12, 6, 6 },
     { 156, 0, 12, 12, 6, 6 },
@@ -616,23 +616,23 @@ static FIELDMAPICON FB_SUBOBJECT[7] = {
     { 132, 0, 12, 12, 6, 6 },
     { 144, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FB_BASEOBJECT[3] = {
+FIELDMAPICON FB_BASEOBJECT[3] = {
     { 180, 0, 12, 12, 6, 6 },
     { 192, 0, 12, 12, 6, 6 },
     { 204, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FB_TREEOBJECT[5] = {
+FIELDMAPICON FB_TREEOBJECT[5] = {
     { 240, 0, 12, 12, 6, 6 },
     { 228, 12, 12, 12, 6, 6 },
     { 216, 0, 12, 12, 6, 6 },
     { 228, 0, 12, 12, 6, 6 },
     { 240, 12, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FC_KEYOBJECT[2] = {
+FIELDMAPICON FC_KEYOBJECT[2] = {
     { 114, 12, 18, 18, 9, 9 },
     { 132, 12, 18, 18, 9, 9 },
 };
-static FIELDMAPICON FC_SUBOBJECT[7] = {
+FIELDMAPICON FC_SUBOBJECT[7] = {
     { 96, 0, 12, 12, 6, 6 },
     { 108, 0, 12, 12, 6, 6 },
     { 120, 0, 12, 12, 6, 6 },
@@ -641,21 +641,21 @@ static FIELDMAPICON FC_SUBOBJECT[7] = {
     { 156, 0, 12, 12, 6, 6 },
     { 168, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FC_BASEOBJECT[3] = {
+FIELDMAPICON FC_BASEOBJECT[3] = {
     { 180, 0, 12, 12, 6, 6 },
     { 192, 0, 12, 12, 6, 6 },
     { 204, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FC_TREEOBJECT[3] = {
+FIELDMAPICON FC_TREEOBJECT[3] = {
     { 216, 0, 12, 12, 6, 6 },
     { 228, 0, 12, 12, 6, 6 },
     { 240, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FD_KEYOBJECT[2] = {
+FIELDMAPICON FD_KEYOBJECT[2] = {
     { 114, 12, 18, 18, 9, 9 },
     { 132, 12, 18, 18, 9, 9 },
 };
-static FIELDMAPICON FD_SUBOBJECT[7] = {
+FIELDMAPICON FD_SUBOBJECT[7] = {
     { 96, 0, 12, 12, 6, 6 },
     { 108, 0, 12, 12, 6, 6 },
     { 120, 0, 12, 12, 6, 6 },
@@ -664,21 +664,21 @@ static FIELDMAPICON FD_SUBOBJECT[7] = {
     { 156, 0, 12, 12, 6, 6 },
     { 168, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FD_BASEOBJECT[3] = {
+FIELDMAPICON FD_BASEOBJECT[3] = {
     { 180, 0, 12, 12, 6, 6 },
     { 192, 0, 12, 12, 6, 6 },
     { 204, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FD_TREEOBJECT[3] = {
+FIELDMAPICON FD_TREEOBJECT[3] = {
     { 216, 0, 12, 12, 6, 6 },
     { 228, 0, 12, 12, 6, 6 },
     { 240, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FG_KEYOBJECT[2] = {
+FIELDMAPICON FG_KEYOBJECT[2] = {
     { 132, 12, 18, 18, 9, 9 },
     { 114, 12, 18, 18, 9, 9 },
 };
-static FIELDMAPICON FG_SUBOBJECT[7] = {
+FIELDMAPICON FG_SUBOBJECT[7] = {
     { 132, 0, 12, 12, 6, 6 },
     { 156, 0, 12, 12, 6, 6 },
     { 144, 0, 12, 12, 6, 6 },
@@ -687,21 +687,21 @@ static FIELDMAPICON FG_SUBOBJECT[7] = {
     { 204, 0, 12, 12, 6, 6 },
     { 216, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FG_BASEOBJECT[3] = {
+FIELDMAPICON FG_BASEOBJECT[3] = {
     { 96, 0, 12, 12, 6, 6 },
     { 108, 0, 12, 12, 6, 6 },
     { 120, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FG_TREEOBJECT[3] = {
+FIELDMAPICON FG_TREEOBJECT[3] = {
     { 168, 0, 12, 12, 6, 6 },
     { 180, 0, 12, 12, 6, 6 },
     { 192, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FH_KEYOBJECT[2] = {
+FIELDMAPICON FH_KEYOBJECT[2] = {
     { 114, 12, 18, 18, 9, 9 },
     { 132, 12, 18, 18, 9, 9 },
 };
-static FIELDMAPICON FH_SUBOBJECT[7] = {
+FIELDMAPICON FH_SUBOBJECT[7] = {
     { 156, 0, 12, 12, 6, 6 },
     { 168, 0, 12, 12, 6, 6 },
     { 144, 0, 12, 12, 6, 6 },
@@ -710,27 +710,27 @@ static FIELDMAPICON FH_SUBOBJECT[7] = {
     { 108, 0, 12, 12, 6, 6 },
     { 120, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FH_BASEOBJECT[3] = {
+FIELDMAPICON FH_BASEOBJECT[3] = {
     { 216, 0, 12, 12, 6, 6 },
     { 228, 0, 12, 12, 6, 6 },
     { 240, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FH_TREEOBJECT[3] = {
+FIELDMAPICON FH_TREEOBJECT[3] = {
     { 180, 0, 12, 12, 6, 6 },
     { 192, 0, 12, 12, 6, 6 },
     { 204, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FI_KEYOBJECT[2] = {
+FIELDMAPICON FI_KEYOBJECT[2] = {
     { 114, 12, 18, 18, 9, 9 },
     { 132, 12, 18, 18, 9, 9 },
 };
-static FIELDMAPICON FI_SUBOBJECT[4] = {
+FIELDMAPICON FI_SUBOBJECT[4] = {
     { 96, 0, 12, 12, 6, 6 },
     { 108, 0, 12, 12, 6, 6 },
     { 120, 0, 12, 12, 6, 6 },
     { 132, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FI_BASEOBJECT[6] = {
+FIELDMAPICON FI_BASEOBJECT[6] = {
     { 180, 0, 12, 12, 6, 6 },
     { 192, 0, 12, 12, 6, 6 },
     { 204, 0, 12, 12, 6, 6 },
@@ -738,16 +738,16 @@ static FIELDMAPICON FI_BASEOBJECT[6] = {
     { 156, 0, 12, 12, 6, 6 },
     { 168, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FI_TREEOBJECT[3] = {
+FIELDMAPICON FI_TREEOBJECT[3] = {
     { 216, 0, 12, 12, 6, 6 },
     { 228, 0, 12, 12, 6, 6 },
     { 240, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FK_KEYOBJECT[2] = {
+FIELDMAPICON FK_KEYOBJECT[2] = {
     { 114, 12, 18, 18, 9, 9 },
     { 132, 12, 18, 18, 9, 9 },
 };
-static FIELDMAPICON FK_SUBOBJECT[9] = {
+FIELDMAPICON FK_SUBOBJECT[9] = {
     { 96, 0, 12, 12, 6, 6 },
     { 108, 0, 12, 12, 6, 6 },
     { 120, 0, 12, 12, 6, 6 },
@@ -758,21 +758,21 @@ static FIELDMAPICON FK_SUBOBJECT[9] = {
     { 156, 0, 12, 12, 6, 6 },
     { 168, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FK_BASEOBJECT[3] = {
+FIELDMAPICON FK_BASEOBJECT[3] = {
     { 180, 0, 12, 12, 6, 6 },
     { 192, 0, 12, 12, 6, 6 },
     { 204, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FK_TREEOBJECT[3] = {
+FIELDMAPICON FK_TREEOBJECT[3] = {
     { 216, 0, 12, 12, 6, 6 },
     { 228, 0, 12, 12, 6, 6 },
     { 240, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FM_KEYOBJECT[2] = {
+FIELDMAPICON FM_KEYOBJECT[2] = {
     { 114, 12, 18, 18, 9, 9 },
     { 132, 12, 18, 18, 9, 9 },
 };
-static FIELDMAPICON FM_SUBOBJECT[7] = {
+FIELDMAPICON FM_SUBOBJECT[7] = {
     { 96, 0, 12, 12, 6, 6 },
     { 108, 0, 12, 12, 6, 6 },
     { 120, 0, 12, 12, 6, 6 },
@@ -781,22 +781,22 @@ static FIELDMAPICON FM_SUBOBJECT[7] = {
     { 156, 0, 12, 12, 6, 6 },
     { 168, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FM_BASEOBJECT[3] = {
+FIELDMAPICON FM_BASEOBJECT[3] = {
     { 180, 0, 12, 12, 6, 6 },
     { 192, 0, 12, 12, 6, 6 },
     { 204, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FM_TREEOBJECT[3] = {
+FIELDMAPICON FM_TREEOBJECT[3] = {
     { 216, 0, 12, 12, 6, 6 },
     { 228, 0, 12, 12, 6, 6 },
     { 240, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FP_DUNGEON = { 96, 12, 18, 18, 9, 9 };
-static FIELDMAPICON FP_KEYOBJECT[2] = {
+FIELDMAPICON FP_DUNGEON = { 96, 12, 18, 18, 9, 9 };
+FIELDMAPICON FP_KEYOBJECT[2] = {
     { 114, 12, 18, 18, 9, 9 },
     { 132, 12, 18, 18, 9, 9 },
 };
-static FIELDMAPICON FP_SUBOBJECT[9] = {
+FIELDMAPICON FP_SUBOBJECT[9] = {
     { 168, 0, 12, 12, 6, 6 },
     { 180, 0, 12, 12, 6, 6 },
     { 192, 0, 12, 12, 6, 6 },
@@ -807,20 +807,20 @@ static FIELDMAPICON FP_SUBOBJECT[9] = {
     { 216, 0, 12, 12, 6, 6 },
     { 216, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FP_BASEOBJECT[3] = {
+FIELDMAPICON FP_BASEOBJECT[3] = {
     { 132, 0, 12, 12, 6, 6 },
     { 144, 0, 12, 12, 6, 6 },
     { 156, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON FP_TREEOBJECT[3] = {
+FIELDMAPICON FP_TREEOBJECT[3] = {
     { 96, 0, 12, 12, 6, 6 },
     { 108, 0, 12, 12, 6, 6 },
     { 120, 0, 12, 12, 6, 6 },
 };
-static FIELDMAPICON* KeyIconTBL[11] = { FA_KEYOBJECT, FB_KEYOBJECT, FC_KEYOBJECT, FD_KEYOBJECT, 0, FG_KEYOBJECT, FH_KEYOBJECT, FI_KEYOBJECT, FK_KEYOBJECT, FM_KEYOBJECT, FP_KEYOBJECT };
-static FIELDMAPICON* SubIconTBL[11] = { FA_SUBOBJECT, FB_SUBOBJECT, FC_SUBOBJECT, FD_SUBOBJECT, 0, FG_SUBOBJECT, FH_SUBOBJECT, FI_SUBOBJECT, FK_SUBOBJECT, FM_SUBOBJECT, FP_SUBOBJECT };
-static FIELDMAPICON* BaseIconTBL[11] = { FA_BASEOBJECT, FB_BASEOBJECT, FC_BASEOBJECT, FD_BASEOBJECT, 0, FG_BASEOBJECT, FH_BASEOBJECT, FI_BASEOBJECT, FK_BASEOBJECT, FM_BASEOBJECT, FP_BASEOBJECT };
-static FIELDMAPICON* TreeIconTBL[11] = { FA_TREEOBJECT, FB_TREEOBJECT, FC_TREEOBJECT, FD_TREEOBJECT, 0, FG_TREEOBJECT, FH_TREEOBJECT, FI_TREEOBJECT, FK_TREEOBJECT, FM_TREEOBJECT, FP_TREEOBJECT };
+FIELDMAPICON* KeyIconTBL[11] = { FA_KEYOBJECT, FB_KEYOBJECT, FC_KEYOBJECT, FD_KEYOBJECT, 0, FG_KEYOBJECT, FH_KEYOBJECT, FI_KEYOBJECT, FK_KEYOBJECT, FM_KEYOBJECT, FP_KEYOBJECT };
+FIELDMAPICON* SubIconTBL[11] = { FA_SUBOBJECT, FB_SUBOBJECT, FC_SUBOBJECT, FD_SUBOBJECT, 0, FG_SUBOBJECT, FH_SUBOBJECT, FI_SUBOBJECT, FK_SUBOBJECT, FM_SUBOBJECT, FP_SUBOBJECT };
+FIELDMAPICON* BaseIconTBL[11] = { FA_BASEOBJECT, FB_BASEOBJECT, FC_BASEOBJECT, FD_BASEOBJECT, 0, FG_BASEOBJECT, FH_BASEOBJECT, FI_BASEOBJECT, FK_BASEOBJECT, FM_BASEOBJECT, FP_BASEOBJECT };
+FIELDMAPICON* TreeIconTBL[11] = { FA_TREEOBJECT, FB_TREEOBJECT, FC_TREEOBJECT, FD_TREEOBJECT, 0, FG_TREEOBJECT, FH_TREEOBJECT, FI_TREEOBJECT, FK_TREEOBJECT, FM_TREEOBJECT, FP_TREEOBJECT };
 extern const unsigned char lit2313_6F5C50[];
 extern const unsigned char lit2314_6F5C70[];
 extern const unsigned char lit2315_6F5C90[];
@@ -1086,9 +1086,9 @@ void WORLD::DrawDungeonOnMiniMap(int subx, int suby, int* xpos, int* ypos)
 }
 void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float rate)
 {
-    float y;
-    float x;
     float pos[4];
+    float x;
+    float y;
 
     if (worldman->fieldMapMode == 1) {
         sceVu0CopyVector(pos, plw.pw->pos);

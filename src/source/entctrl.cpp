@@ -164,10 +164,10 @@ unsigned char ccCheckFountain()
 
 int ccCheckObjectSize(ccChar* tptr)
 {
-    int esize;
-    ccEntry* entT;
-    ccEntryParam* ep;
     ccEntryObj* tobj;
+    ccEntryParam* ep;
+    ccEntry* entT;
+    int esize;
 
     tobj = (ccEntryObj*)tptr;
     ep = &tobj->entParam;
@@ -235,8 +235,8 @@ void ccGetEnemyRace(int id, int* race, int* raceId)
 
 unsigned char ccCheckDrainEnemy(int id)
 {
-    int raceId;
     int race;
+    int raceId;
 
     ccGetEnemyRace(id, &race, &raceId);
     if (raceId == 0) {
@@ -291,8 +291,8 @@ void ccClearConditionAllEnemy()
 
 void ccGetNameBossAnm(char* sp, char* dp)
 {
-    char* cp;
     char cname[30];
+    char* cp;
 
     strcpy(cname, sp);
     cp = cname;
@@ -302,8 +302,8 @@ void ccGetNameBossAnm(char* sp, char* dp)
 
 unsigned char ccCheckNameExtObject(const char* name)
 {
-    char* cp;
     char cname[30];
+    char* cp;
 
     strcpy(cname, name);
     cp = strchr(cname, '_');
@@ -449,14 +449,14 @@ void ccRegisterEnemyList(int lsv, int ltp, int lrk)
 int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
 {
     int i;
-    ccCharBaseParam* bParam;
-    int ret;
-    int eneLevel[3];
-    int eneListEnd;
-    int* eneListP;
+    int lid;
     int* registerTable;
     ccEnemyList* eneList;
-    int lid;
+    int* eneListP;
+    int eneListEnd;
+    int eneLevel[3];
+    int ret;
+    ccCharBaseParam* bParam;
 
     eneList = &ccEnemyListInfo[lsv][ltp];
     eneListP = eneList->list;
@@ -483,8 +483,8 @@ int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
 }
 void ccInitRegisterGimmick()
 {
-    int i;
     ccEntry* ent;
+    int i;
 
     for (i = 0; i < 45; i++) {
         ent = &gimmickTbl[i].entry;
@@ -500,8 +500,8 @@ void ccInitRegisterGimmick()
 
 void ccRegisterGimmick(int lid)
 {
-    int i;
     ccEntry* ent;
+    int i;
 
     ent = &gimmickTbl[lid].entry;
     ent->exist = 1;
@@ -516,8 +516,8 @@ void ccRegisterGimmick(int lid)
 
 void ccInitRegisterNpc()
 {
-    int i;
     ccEntry* ent;
+    int i;
 
     for (i = 0; i < 175; i++) {
         ent = &npcTbl[i].entry;
@@ -533,8 +533,8 @@ void ccInitRegisterNpc()
 
 void ccRegisterNpc(int lid)
 {
-    int i;
     ccEntry* ent;
+    int i;
 
     ent = &npcTbl[lid].entry;
     ent->exist = 1;
@@ -832,8 +832,8 @@ void ccEntryCtrl::deleteEventEntry(ccEntryParam* ep)
 }
 void ccEntryCtrl::entryEnemyObject(ccEntryObj* obj)
 {
-    ccEntryParam ep;
     int lid;
+    ccEntryParam ep;
 
     if (obj->entParam.param[2] != 0 && (ccRand() & 3) == 0) {
         switch (ccRand() & 1) {
@@ -1101,8 +1101,8 @@ ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep, int objNum)
 }
 ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep)
 {
-    int objNum;
     ccEntry* entT;
+    int objNum;
 
     switch (ep->type) {
     case 0:
@@ -1154,9 +1154,9 @@ void ccEntryCtrl::deleteAllObject()
 }
 void ccEntryCtrl::initObject(ccEntryObj* lobj)
 {
+    ccEntryParam* ep;
     float lpos[4];
     float lposp[4];
-    ccEntryParam* ep;
 
     if (lobj->entParam.area == area && lobj->entParam.areaNum == areaNum && lobj->entParam.floor == floor && lobj->entParam.block == block) {
         lobj->objFlag = 1;
@@ -1223,10 +1223,10 @@ void ccEntryCtrl::restoreEntry()
 }
 ccEntryObj* ccEntryCtrl::entryEnemy(ccEntryParam* param)
 {
-    int eneId;
-    ccEntry* entT;
-    ccEntryObj* lenNow;
     ccEntryObj* lenPre;
+    ccEntryObj* lenNow;
+    ccEntry* entT;
+    int eneId;
 
     eneId = param->id;
     entT = &enemyTbl[eneId].entry;
@@ -1376,10 +1376,10 @@ void ccEntryCtrl::deleteAllMagicCircle()
 }
 ccEntryObj* ccEntryCtrl::entryGimmick(ccEntryParam* param)
 {
-    int gimId;
-    ccEntry* entT;
-    ccEntryObj* lgimNow;
     ccEntryObj* lgimPre;
+    ccEntryObj* lgimNow;
+    ccEntry* entT;
+    int gimId;
 
     gimId = param->id;
     entT = &gimmickTbl[gimId].entry;
@@ -1449,10 +1449,10 @@ void ccEntryCtrl::deleteAllGimmick()
 }
 ccEntryObj* ccEntryCtrl::entryNpc(ccEntryParam* param)
 {
-    int npcId;
-    ccEntry* entT;
-    ccEntryObj* lnpcNow;
     ccEntryObj* lnpcPre;
+    ccEntryObj* lnpcNow;
+    ccEntry* entT;
+    int npcId;
 
     npcId = param->id;
     entT = &npcTbl[npcId].entry;

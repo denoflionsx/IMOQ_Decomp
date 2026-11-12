@@ -34,7 +34,7 @@ static ccEnemyWpInfo e3x1WpInfo[2] = {
 };
 
 // Global: seWavTbl's split data references it
-ccEnemyWpInfo e3s1WpInfo[1] = {
+static ccEnemyWpInfo e3s1WpInfo[1] = {
     { "", "OBJ_t0 r finger0", 0x1F92, 0.6f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 50.0f, 1.0f } } },
 };
 

@@ -362,15 +362,15 @@ extern ccClutChunk* hitRingStrClut2;
 static ccEffect effWork[500];
 static ccEffect2 effWork2[100];
 static ccEffect effStrWork[50];
-static ccChar* effAttributeGuardEntry[20];
-static ccParticleForceField ccpfSmoke1(0);
-static ccParticleForceField ccpfSmoke2(0);
-static ccParticleForceField ccpfSmoke3(0);
-static ccParticleForceField ccpfSmoke4(0);
-static ccParticleGenerator ccpgSmoke(0, 0, 0, 0, 0);
-static ccParticleGenerator ccpgPawSmoke(0, 0, 0, 0, 0);
-static ccParticleGenerator hitPhotonDummyG(0, 0, 0, 0, 0);
-static ccParticleGenerator hitPhotonDummyStrG(0, 0, 0, 0, 0);
+ccChar* effAttributeGuardEntry[20];
+ccParticleForceField ccpfSmoke1(0);
+ccParticleForceField ccpfSmoke2(0);
+ccParticleForceField ccpfSmoke3(0);
+ccParticleForceField ccpfSmoke4(0);
+ccParticleGenerator ccpgSmoke(0, 0, 0, 0, 0);
+ccParticleGenerator ccpgPawSmoke(0, 0, 0, 0, 0);
+ccParticleGenerator hitPhotonDummyG(0, 0, 0, 0, 0);
+ccParticleGenerator hitPhotonDummyStrG(0, 0, 0, 0, 0);
 extern ccClutChunk* WoodClt1;
 extern ccClutChunk* WoodClt2;
 
@@ -1083,9 +1083,9 @@ ccEffect* ccNewEffect(int e)
 
 void ccEffect::InitEffect(int effectID, int sw)
 {
-    int i;
-    ccEffectCtrl* cp;
     int t;
+    ccEffectCtrl* cp;
+    int i;
 
     ZeroVector(offset);
     ZeroVector(rot);
@@ -4383,8 +4383,8 @@ ccEffect* effTransferRing(ccChar* t, float offZ)
 
 ccEffect* effTransfer(ccChar* t)
 {
-    float p[4];
     ccEffect* eff;
+    float p[4];
 
     eff = AllocEffect(4);
     if (eff) {
@@ -5349,8 +5349,8 @@ ccEffect* effUpheavalFlash(float* p, sceVu0FVECTOR r, float v, int n, int atr)
 }
 ccEffect* effSummonsRing(float* p, int atr, int lvl, int sw)
 {
-    ccEffect* eff;
     ccParticleGenerator* gp;
+    ccEffect* eff;
     int p1;
     int p2;
 
@@ -6362,10 +6362,10 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level
 }
 void effSkillTornadeSmoke(float* tpos, float* offset, int atr, int)
 {
+    ccParticleGenerator* gp;
+    int c = 1;
     float p[4];
     float tposP[4];
-    int c = 1;
-    ccParticleGenerator* gp;
 
     switch (atr & 0xFC) {
     case 0x4:
@@ -6835,8 +6835,8 @@ void effSkillChargeObj(ccChar* tp, float r, int atr, int* sw, int wait)
 }
 ccEffect* effSmokeIce(float* p, float* r, float v, float s, int n)
 {
-    ccEffect* eff;
     ccParticleGenerator* gp;
+    ccEffect* eff;
     float a[4];
     float m[4][4];
     int rn;
@@ -6880,8 +6880,8 @@ ccEffect* effSmokeIce(float* p, float* r, float v, float s, int n)
 
 ccEffect* effSmokeSparks(float* p, float* r, float v, float s, int n)
 {
-    ccEffect* eff;
     ccParticleGenerator* gp;
+    ccEffect* eff;
     float a[4];
     float m[4][4];
     int rn;
@@ -7006,8 +7006,8 @@ ccEffect* effSmokeElectric(float* p, float* r, float v, float s, int n)
 }
 ccEffect* effSmokeSmoke(float* p, float* r, float v, float s, int n)
 {
-    ccEffect* eff;
     ccParticleGenerator* gp;
+    ccEffect* eff;
     float a[4];
     float m[4][4];
     int rn;

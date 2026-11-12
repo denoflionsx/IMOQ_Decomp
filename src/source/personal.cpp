@@ -2196,11 +2196,11 @@ void ccAI::LeavePlayer()
 // Detours: path finding in dungeons, open direction on fields
 void ccAI::FollowTarget(ccChar* target)
 {
+    short ds;
     sceVu0FVECTOR ap;
     sceVu0FVECTOR tp;
     sceVu0FVECTOR posP;
     sceVu0FVECTOR dirc;
-    short ds;
 
     if (ccCheckTarget(target) != 0) {
         sceVu0CopyVector(posP, bodyPtr->posP);
@@ -2309,11 +2309,11 @@ void ccAI::FollowTarget(ccChar* target)
 }
 void ccAI::FollowTargetTown(ccChar* target)
 {
+    short ds;
     sceVu0FVECTOR ap;
     sceVu0FVECTOR tp;
     sceVu0FVECTOR posP;
     sceVu0FVECTOR dirc;
-    short ds;
 
     if (ccCheckTarget(target) != 0) {
         sceVu0CopyVector(posP, bodyPtr->posP);
@@ -2381,11 +2381,11 @@ void ccAI::FollowBeacon()
 }
 void ccAI::FollowTargetDirc(ccChar* target)
 {
+    short ds;
     sceVu0FVECTOR ap;
     sceVu0FVECTOR tp;
     sceVu0FVECTOR posP;
     sceVu0FVECTOR dirc;
-    short ds;
 
     if (ccCheckTarget(target) != 0 && target->condition.dead != 1) {
         sceVu0CopyVector(posP, bodyPtr->posP);
@@ -7276,8 +7276,8 @@ void ccAI::ChatMessageLevelUp()
 }
 void ccAI::ChatMessagePresentOtherFellow(ccChar* tp)
 {
-    sceVu0FVECTOR r;
     ccSpcChar* bp;
+    sceVu0FVECTOR r;
 
     if (ccCheckTarget(tp) != 0) {
         bp = (ccSpcChar*)bodyPtr;
@@ -7302,8 +7302,8 @@ void ccAI::ChatMessageDeadOtherFellow(char* tname)
 }
 void ccAI::ChatMessageOpenTrapBox()
 {
-    sceVu0FVECTOR r;
     ccSpcChar* bp;
+    sceVu0FVECTOR r;
 
     bp = (ccSpcChar*)bodyPtr;
     if (bp->partyFlag == 1) {
@@ -7335,8 +7335,8 @@ void ccAI::ChatMessageConditionModifyEnemy()
 }
 void ccAI::ChatMessageOpenTreasureBox()
 {
-    sceVu0FVECTOR r;
     ccSpcChar* bp;
+    sceVu0FVECTOR r;
 
     bp = (ccSpcChar*)bodyPtr;
     if (bp->partyFlag == 1 && (rand() >> 3) % 3 == 0) {
@@ -7392,8 +7392,8 @@ void ccAI::ChatMessageFellowIsHighLevel(char* tname)
 }
 void ccAI::ChatMessageGratsLevelUp(ccChar* tp)
 {
-    sceVu0FVECTOR r;
     ccSpcChar* bp;
+    sceVu0FVECTOR r;
 
     bp = (ccSpcChar*)bodyPtr;
     if (bp->partyFlag == 1) {
@@ -8311,10 +8311,10 @@ ccChar* ccAI::CheckHealSkillOtherSPC(int hp)
 // With n 0, also type-0x40 enemies with no spawner
 ccChar* ccAI::CheckBossEntry(int n)
 {
-    int targetType;
-    ccEntryObj* ep;
-    ccChar* result;
     ccChar* cmndE;
+    ccChar* result;
+    ccEntryObj* ep;
+    int targetType;
 
     result = 0;
     if (n == 0) {
@@ -8423,8 +8423,8 @@ int ccAI::CheckHealingSchedule()
 }
 int ccAI::CheckSchedule()
 {
-    int n;
     unsigned short m;
+    int n;
 
     m = sysMsg.id;
     n = CheckHealingSchedule();

@@ -670,8 +670,8 @@ void ccBoss04::OnThinkDmg()
 
 void ccBoss04::OnThinkWave()
 {
-    int aws;
     float v[4];
+    int aws;
 
     switch (actProccess) {
     case 0:
@@ -1736,8 +1736,8 @@ void ccBoss04::OnThinkEpitaph()
 
 void ccBoss04::OnThinkEpitaphWave()
 {
-    int aws;
     float v[4];
+    int aws;
 
     switch (actProccess) {
     case 0:

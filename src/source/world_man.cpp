@@ -3717,8 +3717,8 @@ void WORLD_MAN::SetLastStage()
 }
 EVENTAREA_INFO* ccGetEventAreaInfo(int num)
 {
-    int i;
     EVENTAREA_INFO* ret;
+    int i;
 
     ret = 0;
     for (i = 0; i < eventAreaInfoNum; i++) {

@@ -217,8 +217,8 @@ ccBossAfterImageEx::~ccBossAfterImageEx()
 
 void ccBossAfterImageEx::Init(ccAnm* l_anm, float* p, float* d, ENTRYAFTERIMAGE_T* eai, unsigned int sw)
 {
-    ccAnm* anm;
     int anmEnd;
+    ccAnm* anm;
 
     anm = &m_anm;
     Release();

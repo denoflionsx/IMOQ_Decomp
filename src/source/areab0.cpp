@@ -363,9 +363,9 @@ void EVENTAREAB0::DrawBG()
 {
     static float v;
     static signed char init;
-    ccMaterial* mat;
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
+    ccMaterial* mat;
 
     if (!init) {
         v = 0.0f;

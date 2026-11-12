@@ -6,7 +6,7 @@
 #include "system/libccs.h"
 #include "system/thread.h"
 
-ccFileList desktopFileList[2] = { { 3, "xddesk01.CCS" }, { -1, 0 } };
+static ccFileList desktopFileList[2] = { { 3, "xddesk01.CCS" }, { -1, 0 } };
 
 unsigned char DESKTOP_FLG;
 

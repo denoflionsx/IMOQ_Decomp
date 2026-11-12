@@ -1412,8 +1412,8 @@ void ccBoss02::Pattern03(int time)
 
 void ccBoss02::Pattern05(int dist)
 {
-    float dd;
     sceVu0FVECTOR tp;
+    float dd;
 
     if (PFlg) {
         pDist = targetDist;
@@ -1525,8 +1525,8 @@ void ccBoss02::Pattern07()
 
 void ccBoss02::Pattern08()
 {
-    int SwitchFlg;
     sceVu0FVECTOR tp;
+    int SwitchFlg;
 
     if (cou == 0 && CheckRange(pos) == 1) {
         ActionFlg = 1;
@@ -1708,8 +1708,8 @@ void ccBoss02::Pattern10()
 
 void ccBoss02::Pattern11(int dist)
 {
-    float dd;
     sceVu0FVECTOR tp;
+    float dd;
 
     if (cou == 0) {
         if (CheckRange(pos) == 1) {
@@ -1873,11 +1873,11 @@ void ccBoss02::Checkstate()
 
 unsigned char ccBoss02::CheckRange(float* pos)
 {
+    unsigned char PosFlg = 0;
     float PX;
     float PY;
     float MaxX;
     float MaxY;
-    unsigned char PosFlg = 0;
 
     PX = fabs((double)pos[0]);
     PY = fabs((double)pos[1]);

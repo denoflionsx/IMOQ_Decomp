@@ -390,10 +390,10 @@ static ccDummyPosChunk* GetLightPoint(ccStream* s)
 void ROOTTOWN02::DrawBG()
 {
     static float v[2] = { 0.0f, 0.0f };
-    ccMaterial* mat;
-    ccDummyPosChunk* dmy;
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
+    ccMaterial* mat;
+    ccDummyPosChunk* dmy;
     static float v2 = 0.0f;
 
     v[0] += 0.01f;

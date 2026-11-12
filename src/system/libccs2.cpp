@@ -952,8 +952,8 @@ void ccStream::DecodeIndexSection()
 
 void ccStream::DecodeSetupSection()
 {
-    unsigned short ccstag;
     unsigned int dp;
+    unsigned short ccstag;
 
     section = 1;
     while (section == 1) {
@@ -3520,8 +3520,8 @@ static inline void FreeCtrlWork(ccAnm* anm)
 
 ccAnm::~ccAnm()
 {
-    ccAnmClumpList* next;
     ccAnmClumpList* now;
+    ccAnmClumpList* next;
 
     if (anmChunk) {
         HitDisable();
@@ -4182,8 +4182,8 @@ void ccAnm::SetLightEnv(ccAnmOption opt)
 
 void ccAnm::GetSubstAdrs(const char* name, ccSubstSearchResult* result)
 {
-    int i;
     ccSearchChunkName tmp;
+    int i;
 
     ccSetSearchChunkName(tmp, name);
     for (i = 0; i < anmChunk->indexNum; i++) {
@@ -4195,8 +4195,8 @@ void ccAnm::GetSubstAdrs(const char* name, ccSubstSearchResult* result)
 
 void* ccAnm::GetSubstAdrsF(const char* name, bool f)
 {
-    int i;
     ccSearchChunkName tmp;
+    int i;
 
     ccSetSearchChunkName(tmp, name);
     for (i = 0; i < anmChunk->indexNum; i++) {

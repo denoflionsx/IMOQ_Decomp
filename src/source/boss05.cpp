@@ -344,8 +344,8 @@ void ccThBoss05(ccTscb* tscb)
 
 ccBoss05::ccBoss05()
 {
-    sceVu0FVECTOR tr;
     ccBoss05Brother* slv;
+    sceVu0FVECTOR tr;
 
     SetBaseParam(ccGetBossParam(4), &param);
     actAnmTbl = Boss05AnmTbl;
@@ -1633,10 +1633,10 @@ void ccBoss05::OnThinkEpitaphWave()
 // Runs both brothers, facing the boss
 void ccBoss05::Slave()
 {
-    ccBoss05Brother* br0;
-    ccBoss05Brother* br1;
     sceVu0FVECTOR p0;
     sceVu0FVECTOR p1;
+    ccBoss05Brother* br0;
+    ccBoss05Brother* br1;
 
     br0 = m_brotherP;
     br1 = m_brotherM;

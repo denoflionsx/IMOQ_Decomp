@@ -1391,8 +1391,8 @@ void ccConvergenceElement::ShockSE()
 }
 void ccConvergenceElement::Shock3(float* _pos)
 {
-    float v;
     float r[4];
+    float v;
 
     ClearVector(r);
     r[0] = DEG2RAD(-0x4000);
@@ -1410,8 +1410,8 @@ void ccConvergenceElement::Shock3(float* _pos)
 }
 void ccConvergenceElement::Shock4(float* _pos)
 {
-    float v;
     float r[4];
+    float v;
 
     ClearVector(r);
     r[0] = DEG2RAD(-0x4000);
@@ -1419,9 +1419,9 @@ void ccConvergenceElement::Shock4(float* _pos)
     v = 45.0f;
     switch (m_attr) {
     case 0x10: {
-        float s;
-        float spd[4];
         ccEffectElement* eff;
+        float spd[4];
+        float s;
 
         ClearVector(spd);
         s = 5.0f;
@@ -1432,9 +1432,9 @@ void ccConvergenceElement::Shock4(float* _pos)
         break;
     }
     case 0x8: {
-        float s;
-        float spd[4];
         ccEffectElement* eff;
+        float spd[4];
+        float s;
 
         ClearVector(spd);
         s = 5.0f;
@@ -1447,9 +1447,9 @@ void ccConvergenceElement::Shock4(float* _pos)
         break;
     }
     case 0x20: {
-        float s;
-        float spd[4];
         ccEffectElement* eff;
+        float spd[4];
+        float s;
 
         ClearVector(spd);
         s = 5.0f;
@@ -1460,9 +1460,9 @@ void ccConvergenceElement::Shock4(float* _pos)
         break;
     }
     case 0x40: {
-        float s;
-        float spd[4];
         ccEffectElement* eff;
+        float spd[4];
+        float s;
 
         ClearVector(spd);
         s = 5.0f;
@@ -1471,9 +1471,9 @@ void ccConvergenceElement::Shock4(float* _pos)
             eff->SetScaleAnm(1.0f, s, 15.0f);
         }
 
-        ccParticleGenerator* gp;
         ccParticleGeneratorParam* gen;
         ccParticleForceFieldParam* ff;
+        ccParticleGenerator* gp;
 
         gen = &effElementGeneratorTbl[2];
         ff = &effElementFFTbl[8];
@@ -1488,9 +1488,9 @@ void ccConvergenceElement::Shock4(float* _pos)
         break;
     }
     case 0x80: {
-        float s;
-        float spd[4];
         ccEffectElement* eff;
+        float spd[4];
+        float s;
 
         ClearVector(spd);
         s = 5.0f;
@@ -1931,9 +1931,9 @@ void ccIceUpheavalMngrElement::_Level4()
             ccSeOn3D(0xE3, m_tPos);
         }
         else if (count == 15) {
+            ccParticleGenerator* gp;
             ccParticleGeneratorParam* gen;
             ccParticleForceFieldParam* ff;
-            ccParticleGenerator* gp;
 
             gen = &effElementGeneratorTbl[10];
             ff = &effElementFFTbl[18];
@@ -4411,9 +4411,9 @@ ccLightBallElement::~ccLightBallElement()
 }
 void ccLightBallElement::Init(float* pos, short attr)
 {
+    short tex;
     ccParticleGeneratorParam* gen;
     ccParticleForceFieldParam* ff;
-    short tex;
 
     sceVu0CopyVector(m_pos, pos);
     sceVu0CopyVector(m_sp, pos);
@@ -4676,8 +4676,8 @@ ccStarElement::~ccStarElement()
 // Spins 12 degrees per frame
 void ccStarElement::Draw()
 {
-    float rot;
     ccEff* eff = &m_star;
+    float rot;
 
     eff->scaleX = eff->scaleY = m_scale[0];
     eff->transparency = m_transparency;
@@ -6074,8 +6074,8 @@ void effThunderShock(float* pos, int type)
 }
 ccEffectElement* ccSummonsElementGenerate(ccSkill* skillPtr, int attr, int level)
 {
-    float pos[4];
     ccSummonsSystemElement* eff = new ccSummonsSystemElement(skillPtr, attr, level);
+    float pos[4];
 
     ccEffectElementManager::GetInstance()->Entry(eff);
     sceVu0CopyVector(pos, skillPtr->tPos);
@@ -6215,10 +6215,10 @@ ccThunderBoltElement::ccThunderBoltElement(float* vec, int SetTime, float Ran, i
 }
 void ccThunderBoltElement::UnitPoint()
 {
-    float mat[4][4];
-    float B;
-    int i;
     THUNDER_T* tbl = m_thunderTbl;
+    int i;
+    float B;
+    float mat[4][4];
 
     B = BottomRange / 10;
     for (i = 0; i < Num; i++) {
@@ -6340,10 +6340,10 @@ ccResistantShieldElement::~ccResistantShieldElement()
 }
 void ccResistantShieldElement::Main()
 {
+    int anmEnd;
     float posP[4];
     float offset[4];
     float mat[4][4];
-    int anmEnd;
 
     if (!ccCheckTarget(m_targetChar) || (m_targetChar->condition.dead != 0 && m_targetChar->condition.dead != 1)) {
         m_delFlag = 1;

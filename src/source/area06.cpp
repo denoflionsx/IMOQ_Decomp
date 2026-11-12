@@ -67,7 +67,7 @@ MOVETEX EA_moveTex06[1] = {
     { 0.0f, 0.0f, -0.03f, 0.0025f, "MAT_se3_5clo2" },
 };
 
-LIGHT_INFO eventarea06Light[1] = {
+static LIGHT_INFO eventarea06Light[1] = {
     { 0, "LGT_se3_5lig1" },
 };
 

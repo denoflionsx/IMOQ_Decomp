@@ -18,7 +18,7 @@
 #include "system/system.h"
 #include "system/thread.h"
 
-ccFileList GameOverFileList[2] = {
+static ccFileList GameOverFileList[2] = {
     { 1, "OVER.CCS" },
     { -1, 0 },
 };

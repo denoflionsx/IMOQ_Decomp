@@ -1971,8 +1971,8 @@ void ccEnemy::actSlide(float tMd, float pMd, float tSpd, float pSpd, float pRed)
 
 void ccEnemy::actEscape()
 {
-    float escReduce;
     int escType;
+    float escReduce;
 
     if (!raceId) {
         actEscapeX();

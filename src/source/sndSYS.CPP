@@ -740,11 +740,11 @@ int ccSndCommSeLoad()
 
 int ccSndSQLoad(int param)
 {
+    int sqHDaddrTop;
     unsigned int heapSize;
     int i;
     SQTBL* sq;
     SQ_LOAD* sqData;
-    int sqHDaddrTop;
     char* playType;
 
     ccSnd->initBeforeLoad();
@@ -1241,11 +1241,11 @@ void ccSound::bgmChange()
 
 void ccSndChangeData(WaveData* wave, int oldNum)
 {
+    SQ_LOAD* sqData;
+    int sqHDaddrTop;
     unsigned int heapSize;
     int i;
-    SQ_LOAD* sqData;
     SQTBL* sq;
-    int sqHDaddrTop;
 
     switch (oldNum) {
     case -1:

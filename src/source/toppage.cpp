@@ -13,7 +13,7 @@
 #include "system/system.h"
 #include "system/thread.h"
 
-ccFileList toppageFileList[2] = {
+static ccFileList toppageFileList[2] = {
     { 4, "XDTTOPEN0.CCS" },
     { -1, 0 },
 };

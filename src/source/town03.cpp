@@ -907,8 +907,8 @@ inline void SetUVOf(ccAnm* a, float u, float v, int n)
 void ROOTTOWN03::Draw()
 {
     static float u = 0.0f;
-    int i;
     ccObj* obj;
+    int i;
     sceVu0FVECTOR camPos;
 
     worldman->SetActiveLayer(1);

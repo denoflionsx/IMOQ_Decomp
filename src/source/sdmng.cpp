@@ -1940,8 +1940,8 @@ void ccSaveData::SetTradeItemTown()
                 }
 
                 if (im == 0) {
-                    int j;
                     ccItemList* ilt;
+                    int j;
                     im = 0;
                     ilt = npcTradeList[i];
                     for (j = 0; j < 15; ilt++, j++) {

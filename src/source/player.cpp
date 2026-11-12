@@ -1563,8 +1563,8 @@ void ccPlayer::MapLoopAdjustPos()
 
 int ccPlayer::W2MPos(float* mp, float* wp)
 {
-    sceVu0FVECTOR tp;
     int result = 0;
+    sceVu0FVECTOR tp;
 
     sceVu0CopyVector(tp, wp);
     if (tp[0] < worldman->minx) {
@@ -1593,10 +1593,10 @@ int ccPlayer::W2MPos(float* mp, float* wp)
 
 int ccPlayer::W2PPos(float* pp, float* wp)
 {
-    sceVu0FVECTOR tp;
-    float halfY;
-    float halfX;
     int result = 0;
+    float halfX;
+    float halfY;
+    sceVu0FVECTOR tp;
 
     sceVu0SubVector(tp, wp, pos);
     tp[3] = 1.0f;

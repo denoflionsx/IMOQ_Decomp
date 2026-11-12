@@ -196,8 +196,8 @@ static int calcPan(float* pos);
 
 void ccSetMainVol(int vol)
 {
-    int mainVol = ccSnd->mainVol;
     int volume;
+    int mainVol = ccSnd->mainVol;
 
     if (mainVol != vol) {
         volume = (vol * 0x3FFF) >> 8;
@@ -346,8 +346,8 @@ void ccSndChangeOption()
 
 void ccSqPlay(int sqId)
 {
-    int midiport;
     int hdport;
+    int midiport;
 
     if (sqId < ccSnd->sqNum) {
         if (sqStatus[sqId] == 1 || sqStatus[sqId] == 3) {
@@ -365,8 +365,8 @@ void ccSqPlay(int sqId)
 
 void ccSqPlayVol(int sqId, unsigned short vol)
 {
-    int midiport;
     int hdport;
+    int midiport;
 
     if (sqId >= ccSnd->sqNum) {
         return;
@@ -687,8 +687,8 @@ static int calcPan(float* pos)
 
 void ccSeOffLoop(int code, int id)
 {
-    SETBL* se;
     sceMSInHsMsg hsMsg;
+    SETBL* se;
 
     se = &seData[code];
     hsMsg.d[0] = 0xFD;
@@ -865,9 +865,9 @@ void ccSeSetParamPC(unsigned int param, ccChar* ch, int ccstype)
 
 void ccSeSetParamEnemy(unsigned int param, ccChar* ch, int category)
 {
-    sceVu0FVECTOR pos;
-    SE_NT* setbl;
     ccCharBaseParam* bp = ch->base;
+    SE_NT* setbl;
+    sceVu0FVECTOR pos;
 
     sceVu0CopyVector(pos, ch->pos);
     setbl = enemySeTbl[category];
@@ -909,8 +909,8 @@ void ccSeSetParamInu(unsigned int param, ccChar* ch)
 
 void ccPortVolSet(int port, unsigned short vol)
 {
-    int volume;
     int portParam;
+    int volume;
 
     portParam = port + 0xB0;
     switch (port) {
@@ -1330,9 +1330,9 @@ void bgmChurch()
 
 void bgmBreed()
 {
-    ccDummyPosRotChunk* dmy;
-    float dist;
     sceVu0FVECTOR ppos;
+    float dist;
+    ccDummyPosRotChunk* dmy;
 
     if (ccSnd->free[3] == 0) {
         dmy = (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF("DMY_merchant6", 0);
@@ -1432,8 +1432,8 @@ void ccSndStreamBGM(int)
 
 void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
 {
-    int i;
     int sflag = sdata->size;
+    int i;
 
     if (!ccSnd->moviePlayerFlag) {
         strPtr->strcode = code;

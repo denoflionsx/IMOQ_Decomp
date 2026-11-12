@@ -1202,7 +1202,7 @@ void ccBoss01::OnCrossAtk()
 
 void ccBoss01::OnWaveAtk()
 {
-    int aws;
+    float v[4];
 
     struct zzS {
         int a;
@@ -1210,7 +1210,7 @@ void ccBoss01::OnWaveAtk()
     enum {
         zzE
     };
-    float v[4];
+    int aws;
 
     switch (actProccess) {
     case 0:

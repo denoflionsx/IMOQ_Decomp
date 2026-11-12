@@ -112,7 +112,7 @@ typedef char check_size_ccHackMenu[sizeof(ccHackMenu) == 0xa0 ? 1 : -1];
 extern const unsigned char lit3233[8];
 #define STR_SLASH ((char*)lit3233)
 
-ccMenuList menuList[89];
+static ccMenuList menuList[89];
 extern ccChar* cmndSortRoot;
 extern ccChar* cmndPcRoot;
 extern ccChar* cmndEneRoot;
@@ -4472,7 +4472,7 @@ void ccMenuCtrl::SetPlItemList(int ca, ccItemList* itlist, int flag)
     }
 }
 // Chat command per order; 8..11 (strategy page) double as tactics
-int btInChatAct[12] = { 0, 16, 17, 18, 15, 13, 14, 19, 7, 8, 9, 10 };
+static int btInChatAct[12] = { 0, 16, 17, 18, 15, 13, 14, 19, 7, 8, 9, 10 };
 // Time-ranking prizes, first place first; category << 16 | ID
 static int timeIdolItem[5] = { 0x00000040, 0x00090042, 0x00080041, 0x00070042, 0x00060043 };
 // Returns 2: scroll used, 1: equipped. tf plays the equip change
@@ -24021,7 +24021,7 @@ static char* menuFaceCcsList[38] = {
     "xwin_f00", "TEX_xwin_f18",
 };
 // Static in retail
-char* spcAnmTbl[18] = {
+static char* spcAnmTbl[18] = {
     "ANM_ctu1nut2",
     "ANM_cbu3nut2",
     "ANM_cbu4nut2",
@@ -24041,7 +24041,7 @@ char* spcAnmTbl[18] = {
     "ANM_cwm4nut2",
     "ANM_cwm2nut2",
 };
-char* spcDmyTbl[3] = {
+static char* spcDmyTbl[3] = {
     "OBJ_dmy_spc0",
     "OBJ_dmy_spc1",
     "OBJ_dmy_spc2",

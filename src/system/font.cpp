@@ -1192,8 +1192,8 @@ char* ccKanjiStrSeparate(char* m, int n)
 }
 char* dec2sjis(int num, char* sj, int clm, int ctrl)
 {
-    char n[16];
     char* ret = sj;
+    char n[16];
 
     if (clm > 0) {
         for (int i = 15; i >= 0; i--) {

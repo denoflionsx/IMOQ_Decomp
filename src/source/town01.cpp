@@ -361,9 +361,9 @@ ROOTTOWN01::~ROOTTOWN01()
 void ROOTTOWN01::DrawBG()
 {
     static float v[2] = { 0.0f, 0.0f };
-    ccMaterial* mat;
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
+    ccMaterial* mat;
 
     v[0] += 0.01f;
     v[1] += 0.002f;

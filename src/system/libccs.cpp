@@ -755,9 +755,9 @@ void ccStream::DecodeSetup()
 // '#' paths are external references and never match
 void ccStream::GetChunkAdrs(const char* name, ccChunkSearchResult* result)
 {
-    int i;
-    ccChunkIndex* index;
     ccSearchChunkName tmp;
+    ccChunkIndex* index;
+    int i;
 
     ccSetSearchChunkName(tmp, name);
     for (i = 0; i < chunkIndexNum; i++) {
@@ -772,9 +772,9 @@ void ccStream::GetChunkAdrs(const char* name, ccChunkSearchResult* result)
 // Halts on a missing chunk unless f is set
 ccChunkBasis* ccStream::GetChunkAdrsF(const char* name, int f)
 {
-    int i;
-    ccChunkIndex* index;
     ccSearchChunkName tmp;
+    ccChunkIndex* index;
+    int i;
 
     ccSetSearchChunkName(tmp, name);
     for (i = 0; i < chunkIndexNum; i++) {
@@ -1661,8 +1661,8 @@ void ccStream::CompleteDecodeSetup()
 }
 void ccAnmNote::DelAll()
 {
-    ccAnmNote* nxt;
     ccAnmNote* now;
+    ccAnmNote* nxt;
 
     for (now = this; now; now = nxt) {
         nxt = now->next;

@@ -186,15 +186,15 @@ static char* boss0xAnmTbl[28] = {
     "ANM_ex71nut0", 0, 0, 0, "ANM_ex71atc0", 0, 0, 0, 0, 0, 0, 0, "ANM_ex7xnut0", "ANM_ex7xatc0", "ANM_ex7xdea0", 0, 0, 0, 0, 0, 0, "ANM_ex71in0", 0, 0, 0, 0, 0, 0,
 };
 
-int boss07NormalActTbl[32] = {
+static int boss07NormalActTbl[32] = {
     2, 90, 4, 1, 2, 150, 10, -1, 3, 17, 2, 90, 14, 2, 60, 4, 1, 3, 19, 2, 120, 10, -1, 2, 150, 4, 2, 60, 1, 3, 21, -1,
 };
 
-int boss07SuperActTbl[35] = {
+static int boss07SuperActTbl[35] = {
     2, 90, 20, 4, 1, 2, 90, 10, -1, 2, 150, 2, 60, 3, 19, 17, 2, 90, 14, 2, 60, 4, 1, 3, 15, 10, -1, 4, 2, 60, 1, 2, 150, 21, -1,
 };
 
-int boss07EpitaphActTbl[22] = {
+static int boss07EpitaphActTbl[22] = {
     2, 120, 4, 2, 60, 1, 3, 2, 90, 19, 3, 2, 120, 10, -1, 3, 11, 151, 2, 120, 21, -1,
 };
 
@@ -804,9 +804,9 @@ inline void MagicCamPos(float* cp, float* tpos, float d)
 
 void ccBoss07::OnThinkSkill()
 {
+    int cnt;
     float vp[4];
     float cp[4];
-    int cnt;
 
     cnt = actCount++;
     ccSetDirc(&dirc[2], targetDirc, 0x100);
@@ -1401,8 +1401,8 @@ void ccBoss07::OnThinkEpitaph()
 }
 void ccBoss07::OnThinkEpitaphWave()
 {
-    int aws;
     float v[4];
+    int aws;
 
     switch (actProccess) {
     case 0:

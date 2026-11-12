@@ -475,8 +475,8 @@ ccBossKyvia03::~ccBossKyvia03()
 }
 void ccBossKyvia03::Action()
 {
-    int Note;
     float dmyX;
+    int Note;
 
     dmyX = 0.0f;
     switch (actNum) {

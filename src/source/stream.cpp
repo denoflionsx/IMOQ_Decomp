@@ -183,7 +183,7 @@ extern int eventMsg;
 extern int strEffectStopFlag;
 
 ccStreamLoadPlay* strPtr;
-int streamEndFlag;
+static int streamEndFlag;
 
 void ccThParticle(void*);
 void ccThEffectStr(void*);

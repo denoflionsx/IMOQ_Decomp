@@ -40,6 +40,7 @@ MWCC_UNITS = {
     'source/fractal': dict(flags='-O2,p -inline auto,level=8'),
     'source/mailer': dict(context=False),
     'source/menu': dict(context=False),
+    'source/mwUtils_PS2': dict(flags='-O2,p -inline auto -lang c++'),
     'source/particle': dict(context=False),
     'source/snow': dict(flags='-O2,p'),
     'source/water': dict(flags='-O4,p -inline auto'),

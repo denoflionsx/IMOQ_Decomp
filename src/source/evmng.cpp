@@ -6973,8 +6973,8 @@ void ccEvent::CamzCtrl()
         sceVu0FVECTOR pos;
         sceVu0FVECTOR view;
     };
-    S* s;
     ccEvCamz* lzp;
+    S* s;
 
     s = (S*)ccSpadAlloc(sizeof(S));
     lzp = &cam.zcam[0];
@@ -7065,8 +7065,8 @@ void ccEvent::CamzInpCtrl()
         sceVu0FVECTOR pos;
         sceVu0FVECTOR view;
     };
-    S* s;
     ccEvCamz* lzp;
+    S* s;
 
     s = (S*)ccSpadAlloc(sizeof(S));
     lzp = &cam.zcam[0];

@@ -3022,9 +3022,9 @@ inline void ccClump::SetParent()
 
 void ccClump::Init(ccClumpChunk* chunk)
 {
+    int i;
     ccChunkIndex* objIndex;
     ccChunkIndex* baseIndex;
-    int i;
 
     index = chunk->index;
     ccstag = 0x900;
@@ -3125,8 +3125,8 @@ inline void ccObj::SetBoneObjTbl(ccCoord** boneObjTbl, unsigned int boneObjNum)
 
 void ccClump::Duplicate(unsigned int dup)
 {
-    ccCoord** oldObjTbl;
     int i;
+    ccCoord** oldObjTbl;
 
     if (dup & 0x8000) {
         oldObjTbl = objTbl;
@@ -3262,9 +3262,9 @@ void ccClump::SetHitMatrix(float lwMatrix[4][4])
 // With result: collects every match and returns null
 ccCoord* ccClump::GetObjAdrsF(const char* name, int f, ccSubstSearchResult* result)
 {
-    ccChunkIndex* index;
-    int i;
     ccSearchChunkName tmp;
+    int i;
+    ccChunkIndex* index;
 
     ccSetSearchChunkName(tmp, name);
     for (i = 0; i < objNum; i++) {

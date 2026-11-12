@@ -80,8 +80,8 @@ const unsigned long alphaBlendTbl[9] = {
 static ccIntcEntry IntcList[1] = { { 0, 0 } };
 
 ccSystem* ccSys;
-static unsigned char dma1trans;
-static unsigned int tick;
+unsigned char dma1trans;
+unsigned int tick;
 static short interMode;
 
 inline int ccGetFramePageNum(unsigned char psm, unsigned short w, int h)
