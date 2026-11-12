@@ -344,8 +344,9 @@ names, vertex colours, shape keys, and skinning; packing imports it.
 | skinned | a mesh skinned to an armature built from its clump |
 
 A skinned model's rigid parts follow one bone each and use `m<id>p<part>_<name>`.
-Bone edits are ignored: positions convert back with the file's own pose. Mirrored
-nodes are exported with X flipped. Morph targets whose base is in another file stay
+Meshes import at the rest pose: posed bones and moved object nodes are animation, and
+only a mesh's own node transform moves its vertices. Mirrored nodes are exported with
+X flipped. Morph targets whose base is in another file stay
 JSON only.
 
 Materials are opaque, alpha-tested at `aref / 128` (the GS TEST register compares

@@ -147,9 +147,15 @@ def determinant(m):
 
 
 def invert(m):
-    """Inverse of an affine 4x4 matrix."""
+    """Inverse of an affine 4x4 matrix. A zero-scale axis (a hidden object) has no inverse; it maps to 0."""
     a = [row[:3] for row in m[:3]]
     det = determinant(m)
+    if abs(det) < 1e-12:
+        translation, rotation, scale = decompose(m)
+        r = quaternion_matrix(rotation)
+        inv = [[(1 / scale[i] if abs(scale[i]) > 1e-12 else 0) * r[k][i] for k in range(3)] for i in range(3)]
+        t = [-sum(inv[i][k] * translation[k] for k in range(3)) for i in range(3)]
+        return [inv[i] + [t[i]] for i in range(3)] + [[0, 0, 0, 1]]
     inv = [[(a[(j + 1) % 3][(i + 1) % 3] * a[(j + 2) % 3][(i + 2) % 3] - a[(j + 1) % 3][(i + 2) % 3] * a[(j + 2) % 3][(i + 1) % 3]) / det
             for j in range(3)] for i in range(3)]
     t = [-sum(inv[i][k] * m[k][3] for k in range(3)) for i in range(3)]
@@ -314,7 +320,7 @@ class Folder:
                 self.models[entry['data']] = json.loads((self.directory / entry['data']).read_text())
             elif entry.get('type') == 'Anime' and 'data' in entry:
                 self.animations.append(self.directory / entry['data'])
-        self._pose, self._world = None, {}
+        self._pose, self._world, self._node_names = None, {}, None
 
     def pose(self):
         """{object name: first values} over all animations in file order; the first to drive an object wins."""
@@ -344,11 +350,9 @@ class Folder:
         return next((nodes for nodes in self.clumps if owner in nodes), self.clumps[0] if self.clumps else [])
 
     def joint_names(self, nodes):
-        """Unique bone names for a clump's nodes."""
-        counts = {}
-        for node in nodes:
-            counts[self.name(node)] = counts.get(self.name(node), 0) + 1
-        return [self.name(node) if counts[self.name(node)] == 1 else f'{self.name(node)}#{i}' for i, node in enumerate(nodes)]
+        """A clump's bone names: its nodes' glTF node names."""
+        names = self.node_names()
+        return [names[node] for node in nodes]
 
     def objects(self):
         """One node per scene object at its rest pose; mirrored nodes are flipped along X (see Folder.mirrored)."""
@@ -367,18 +371,15 @@ class Folder:
         return matrix_multiply(self.world(obj), MIRROR) if self.mirrored(obj) else self.world(obj)
 
     def node_names(self):
-        """{object: unique glTF node name}; clump nodes keep their clump's joint names."""
-        names = {}
-        for nodes in self.clumps:
-            for node, label in zip(nodes, self.joint_names(nodes)):
-                names.setdefault(node, label)
-        taken = set(names.values())
-        for obj in self.objects():
-            if obj not in names:
+        """{object: glTF node name}, unique across the file: clumps often repeat bone names (OBJ_t0 head)."""
+        if self._node_names is None:
+            names, taken = {}, set()
+            for obj in self.objects():
                 label = self.name(obj) or f'#{obj}'
                 names[obj] = label if label not in taken else f'{label}#{obj}'
                 taken.add(names[obj])
-        return names
+            self._node_names = names
+        return self._node_names
 
     def tracks(self, path):
         """[(object, {path: [(frame, glTF value)]})] for an animation's object controllers, defaults filled in."""
@@ -527,11 +528,6 @@ class Writer:
             translation, rotation, scale = decompose(convert_matrix(matrix))
             node = gltf['nodes'][self.object_nodes[obj]]
             node['translation'], node['rotation'], node['scale'] = translation, rotation, scale
-
-    def world(self, index):
-        if getattr(self, '_world', None) is None:
-            self._world = node_worlds(self.gltf['nodes'])
-        return self._world(index)
 
     def animations(self):
         """A glTF animation per Anime chunk, with object controller keys as stored."""
@@ -835,19 +831,16 @@ def node_worlds(nodes):
 IDENTITY = [[float(r == c) for c in range(4)] for r in range(4)]
 
 
-def mesh_correction(folder, gltf, world, mesh_index, owner, exported):
+def mesh_correction(folder, gltf, mesh_index, owner):
     """The matrix taking a mesh's imported vertices back to where export placed them (glTF space), or None when
-    its node has not moved."""
-    node = next((i for i, n in enumerate(gltf['nodes']) if n.get('mesh') == mesh_index), None)
+    its node has not moved. Only the mesh node's own transform counts: its owner's node holds the animated pose,
+    which import_animations reads."""
+    node = next((n for n in gltf['nodes'] if n.get('mesh') == mesh_index), None)
     if node is None:
         return None
-    if owner in exported.object_nodes:
-        expected = exported.world(exported.object_nodes[owner])
-        if folder.mirrored(owner):
-            expected = matrix_multiply(expected, [[-1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])
-    else:
-        expected = IDENTITY
-    matrix = matrix_multiply(invert(expected), world(node))
+    flip = owner is not None and folder.mirrored(owner)
+    expected = [[-1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]] if flip else IDENTITY
+    matrix = matrix_multiply(invert(expected), node_matrix(node))
     return None if all(abs(a - b) < 1e-6 for r, s in zip(matrix, IDENTITY) for a, b in zip(r, s)) else matrix
 
 
@@ -857,17 +850,39 @@ def normal_matrix(matrix):
     return [[inverse[c][r] for c in range(3)] + [0] for r in range(3)] + [[0, 0, 0, 1]]
 
 
-def skin_matrices(gltf, buffers, skin):
-    """Per joint, the mesh-to-world matrix (joint world times inverse bind). Blender folds the armature's transform
-    into these."""
-    world = node_worlds(gltf['nodes'])
+def skin_matrices(gltf, buffers, skin, rest):
+    """Per joint, the mesh-to-world matrix at the rest pose: the joint's world as export wrote it (rest, by node
+    name) times the file's inverse bind matrix. Posed joint nodes are animation, which import_animations reads, so
+    they do not move the mesh. Nodes above the joints that export did not write (Blender's armature) still apply."""
+    nodes = gltf['nodes']
+    world = node_worlds(nodes)
+    parents = {child: index for index, node in enumerate(nodes) for child in node.get('children', [])}
     entry = gltf['skins'][skin]
     count = len(entry['joints'])
     if 'inverseBindMatrices' in entry:
         inverse = [[[m[c * 4 + r] for c in range(4)] for r in range(4)] for m in read_accessor(gltf, buffers, entry['inverseBindMatrices'])]
     else:
-        inverse = [[[float(r == c) for c in range(4)] for r in range(4)]] * count
-    return [matrix_multiply(world(j), inverse[i]) for i, j in enumerate(entry['joints'])]
+        inverse = [IDENTITY] * count
+    out = []
+    for j, index in enumerate(entry['joints']):
+        name = re.sub(r'\.\d{3}$', '', nodes[index].get('name', ''))
+        if name not in rest:
+            out.append(matrix_multiply(world(index), inverse[j]))  # a joint export did not write keeps its pose
+            continue
+        above = index
+        while above in parents and re.sub(r'\.\d{3}$', '', nodes[parents[above]].get('name', '')) in rest:
+            above = parents[above]
+        armature = world(parents[above]) if above in parents else IDENTITY
+        out.append(matrix_multiply(matrix_multiply(armature, rest[name]), inverse[j]))
+    return out
+
+
+def rest_worlds(folder):
+    """{node name: world matrix} for the object nodes as export writes them (glTF space)."""
+    writer = Writer(folder)
+    writer.objects()
+    world = node_worlds(writer.gltf['nodes'])
+    return {writer.gltf['nodes'][index]['name']: world(index) for index in writer.object_nodes.values()}
 
 
 def clamp(value, low, high, what):
@@ -942,8 +957,9 @@ class Mesh:
 
 def import_rigid(folder, path, mesh, rewritten, correction=None):
     """Rebuild a rigid model and the shape keys on it; correction maps moved vertices back (see mesh_correction)."""
+    normals_by = normal_matrix(correction) if correction else None
     place = (lambda v: transform(correction, v)) if correction else (lambda v: v)
-    orient = (lambda v: rotate(normal_matrix(correction), v)) if correction else (lambda v: v)
+    orient = (lambda v: rotate(normals_by, v)) if correction else (lambda v: v)
     original = folder.models[path]
     unit = original['scale'] / 4096 * UNIT
     stem = mesh.name
@@ -1280,9 +1296,7 @@ def import_(directory):
     """Rewrite the models/*.json whose geometry in blender/*.gltf differs; returns the rewritten paths."""
     folder = Folder(directory)
     stems = {Path(path).stem: path for path in folder.models}
-    changed = []
-    exported = Writer(folder)  # the object nodes export placed meshes under
-    exported.objects()
+    changed, rest = [], None
     for gltf_path in sorted((folder.directory / 'blender').glob('*.gltf')):
         gltf = json.loads(gltf_path.read_text())
         buffers = []
@@ -1293,7 +1307,6 @@ def import_(directory):
             else:
                 buffers.append((gltf_path.parent / uri).read_bytes())
         skins = {node['mesh']: node['skin'] for node in gltf.get('nodes', []) if 'mesh' in node and 'skin' in node}
-        world = node_worlds(gltf.get('nodes', []))
         for mesh_index, entry in enumerate(gltf.get('meshes', [])):
             mesh = Mesh(gltf, buffers, entry)
             path = stems.get(mesh.name)
@@ -1302,15 +1315,16 @@ def import_(directory):
             model = folder.models[path]
             kind = model['kind'] & 0xFFFE
             if kind == 0x0:
-                correction = mesh_correction(folder, gltf, world, mesh_index, folder.owners.get(model['model']), exported)
+                correction = mesh_correction(folder, gltf, mesh_index, folder.owners.get(model['model']))
                 import_rigid(folder, path, mesh, changed, correction)
             elif kind == 0x8:
-                correction = mesh_correction(folder, gltf, world, mesh_index, folder.shadow_owners.get(model['model']), exported)
+                correction = mesh_correction(folder, gltf, mesh_index, folder.shadow_owners.get(model['model']))
                 import_shadow(folder, path, mesh, changed, correction)
             elif kind == 0x4:
                 if mesh_index not in skins:
                     raise ValueError(f'{mesh.name}: skinned model exported without its skin')
                 joint_names = [gltf['nodes'][j].get('name', '') for j in gltf['skins'][skins[mesh_index]]['joints']]
-                import_skinned(folder, path, mesh, joint_names, skin_matrices(gltf, buffers, skins[mesh_index]), changed)
+                rest = rest if rest is not None else rest_worlds(folder)
+                import_skinned(folder, path, mesh, joint_names, skin_matrices(gltf, buffers, skins[mesh_index], rest), changed)
         import_animations(folder, gltf, buffers, changed)
     return changed
