@@ -335,6 +335,23 @@ version-field probe. The four-byte `ConfigParam` layout follows
 [ps2sdk's OSD configuration header](https://github.com/ps2dev/ps2sdk/blob/d41ea62946e53d9a0c8788bb9eb8c8faf488b559/ee/kernel/include/osd_config.h),
 with its AFL 2.0 attribution retained in `include/osd_config.h`.
 
+The retail `memchr`, `memcmp`, `memcpy`, `memmove`, `memset`, `strcat`, `strchr`,
+`strcmp`, `strcpy`, `strlen`, `strncmp` and `strncpy` are not compiled C. They are
+newlib's hand-written quadword assembly for the R5900 (`libc/machine/r5900/*.S`,
+Cygnus Solutions, 1999), the same files as in
+[KH1's toolchain](https://github.com/ethteck/gcc-kh1/tree/master/newlib/libc/machine/r5900);
+retail keeps the source's unusual `pcpyud` operands and placeholder `nop`s.
+Preprocessed with EE `cpp` and assembled by the pinned `2.9` (991111a) assembler with
+`-EL -mcpu=5900 -mips3 -G0`, `memchr`, `memcmp`, `strcat`, `strchr`, `strcmp`, `strlen`
+and `strncmp` reproduce retail exactly. `memcpy`, `memmove`, `memset`, `strcpy` and
+`strncpy` differ only in their short byte-tail loops: retail places the loop's last
+instruction before the branch with a `nop` in the slot, which none of nine tested
+assemblers produces from the Cygnus text, so retail used a revision that moves that
+instruction out of the `noreorder` block. The `2.96` assembler rejects these loops as
+problematic short loops. The C drafts below are therefore not recoverable source;
+linking these units would need a preprocessed-assembly build path and earns no C
+credit.
+
 `sdk/memcmp.c` is an unlinked draft. Its scalar TImode MMI wrappers keep the
 quadword XOR and reduction in registers; EE GCC 2.9 with the 2.96 assembler
 reproduces the unsigned byte tail. The block loop still differs in cursor
