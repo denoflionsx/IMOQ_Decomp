@@ -326,7 +326,7 @@ GCC_AS_CPUS = {
 }
 FILE_FLAGS = {
     'mw/runtime': '-O3,p -inline auto -sdatathreshold 0',
-    'msl/iostream': '-O4,p -inline auto -Cpp_exceptions on -RTTI on',
+    'msl/iostream': '-O4,p -inline auto',
     'mw/gcc_wrapper': '-O3,p -inline auto',
     'source/mwUtils_PS2': '-O2', 'system/main': '-O2',
     'source/MediaTbl': '-O2', 'source/NameCodeTbl': '-O2',
@@ -395,10 +395,13 @@ def symbol_names(target):
     return read_symbol_names(symbol_name_files(target))
 
 
-def split_function_assembly(segment, target, image):
+def split_function_assembly(segment, target, image, link_objects):
     directory = Path('asm', target, 'nonmatchings', segment.name)
     directory.mkdir(parents=True, exist_ok=True)
     rodata = segment.siblings.get('.rodata')
+    if (rodata is not None and segment.type in ('c', 'cpp')
+            and str(Path('build', str(rodata.asm_out_path()) + '.o')) in link_objects):
+        rodata = None
     rodata_section = rodata.spim_section.get_section() if rodata is not None else None
     literals = {}
     if rodata_section is not None:
@@ -513,7 +516,7 @@ def build_target(ninja, target, basename, entries):
                 code_units.append(unit)
             path = seg.asm_out_path() if kind == 'hasm' else Path(f'asm/{target}/{unit}.s')
             if kind != 'hasm' and source_path(unit) is not None:
-                literals[unit] = split_function_assembly(seg, target, data)
+                literals[unit] = split_function_assembly(seg, target, data, link_objects)
         elif hasattr(seg, 'asm_out_path'):
             path = seg.asm_out_path()
         else:
@@ -886,7 +889,9 @@ def configure(noclean, objdiff, nonmatching=()):
         owned_vtables = {unit: set() for unit in owned_sections}
         for context in contexts:
             for piece in context['pieces']:
-                if piece['unit'] in context['linked'] or piece['compiled']:
+                assembly_linked = (piece['path'] is not None
+                                   and f"build/{piece['path']}.o" in context['link_objects'])
+                if piece['compiled'] or (piece['unit'] in context['linked'] and not assembly_linked):
                     owned_sections[piece['unit']].add(piece['section'])
                 # A vtable segment is source-owned only once its assembly copy leaves the link (linker_entry: false).
                 if (piece['unit'] in owned_vtables and piece['section'] == '.vtables' and piece['path'] is not None
