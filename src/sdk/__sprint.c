@@ -34,6 +34,7 @@
  * SUCH DAMAGE.
  */
 
+#include "include_asm.h"
 #include "stdio.h"
 #include "newlib_stdio.h"
 #include "newlib_fvwrite.h"
@@ -136,6 +137,7 @@ int VFPRINTF(FILE* fp, const char* fmt0, va_list ap)
     return _VFPRINTF_R(fp->_data, fp, fmt0, ap);
 }
 
+#ifdef NON_MATCHING
 int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
 {
     register char* fmt;
@@ -652,6 +654,9 @@ done:
 error:
     return (__sferror(fp) ? EOF : ret);
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/__sprint", _vfprintf_r);
+#endif
 
 extern char* _dtoa_r(struct _reent*, double, int, int, int*, int*, char**);
 

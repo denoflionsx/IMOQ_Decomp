@@ -3103,9 +3103,10 @@ The 160-byte padding/string prefix of rodata matches retail exactly; the
 switch table retains compiler-generated relocatable branch targets.
 EE GCC 2.96 with assembler 2.9 reproduces five routines exactly in the raw
 compiler object. `_vfprintf_r` retains differences in allocation and scheduling
-around argument extraction, vector flushing, and padding. The whole unit
-remains an unlinked C draft with original assembly ownership; no functions
-are split out to obtain partial GCC progress.
+around argument extraction, vector flushing, and padding. The unit links the
+five matching routines from C and keeps `_vfprintf_r` as an assembly fallback
+that owns all of the unit's rodata. Its function-static `blanks.0` and
+`zeroes.1` tables use assembler-safe names mapped back through the name table.
 
 ### Field center updates
 

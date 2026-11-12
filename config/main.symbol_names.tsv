@@ -5048,3 +5048,5 @@ func_5C8800	CloseDoor2__7DUNGEONFii
 func_5C8820	OpenDoor__7DUNGEONFii
 func_5C8F50	CloseDoor__7DUNGEONFii
 func_59B9C0	ccTransPosFW2LW__FPfPf
+blanks_0	blanks.0
+zeroes_1	zeroes.1
