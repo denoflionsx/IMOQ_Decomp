@@ -66,9 +66,7 @@ public:
     void SetMatrix_PosRotXYZScale(float* pos, float* rot, float* scale);
     void SetMatrix_RotZYX(float* rot);
     void _SetLWMatrix();
-#ifdef CCCOORD_TRANSPARENCY
     float _GetTransparency();
-#endif
 #ifdef LIBCC3D_IMPL
     ccCoord(ccCoord& orig);
 #endif
@@ -563,7 +561,7 @@ public:
 #if !defined(LIBCCS2_IMPL) && !defined(LIBCC3D_IMPL)
     void SetUV(int u, int v, ccMaterialChunk* check, int mask);
 #endif
-#if (defined(BOSSEFF_IMPL) || defined(CCMODEL_CHANGE_CLUT)) && !defined(LIBCCS2_IMPL) && !defined(LIBCC3D_IMPL)
+#if !defined(LIBCCS2_IMPL) && !defined(LIBCC3D_IMPL)
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
 #endif
 #ifdef LIBCC3D_IMPL

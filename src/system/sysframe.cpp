@@ -1,7 +1,6 @@
 #include "cchalt.h"
 #include "system/system.h"
 // Later files in the combined system TU inline these
-#define SYSFRAME_OUT_OF_LINE
 #include "system/sysframe.h"
 
 static short psmct32Tbl[4][8] = {

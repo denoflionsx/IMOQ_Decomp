@@ -1077,17 +1077,18 @@ environment setting.
 
 Header visibility guards (`#ifdef` macros that hide declarations from some units, labeled
 `FAKEMATCH: visibility guard`): 50 were folded out together with every link object
-unchanged, and the four fade guards by declaring the default arguments once (below). Of
-the 31 left, two are fine alone but each changes one object next to the
-others (`CCCOORD_TRANSPARENCY`: enemyC, `CCEFF_STREAM_CONSTRUCTOR`: world); eleven change
-objects on their own, mostly gmcircle and the boss and enemy units (`CCSAVEDATA_ENEMY_KILL`
-changes 47 units and `CC_SYSTEM_INLINE_API` 81, the latter because it exposes inline
-bodies that other units call out of line); sixteen do not compile when forced on because
-other guards repeat or order their declarations; and two select real variants
-(`SYSFRAME_OUT_OF_LINE`, `LIBCC3D_IMPL`). Moving a guarded member to
-another position in its class does not help: the units that change call the overloaded
-member themselves. Test a guard by forcing it on in every unit and comparing all link
-objects, alone and together with the ones already removed.
+unchanged, the four fade guards by declaring the default arguments once (below), and
+five more when the test compared code rather than whole objects: an added declaration
+renumbers the compiler's `@N` literal names, which changes the object but not the image.
+Of the 25 left, ten change code (`CCCHAR_BOSS_PARAM`, `CCCHAR_CHECK_LEVEL_UP`,
+`CCCHAR_ENEMY_PARAM`, `CCCLUMP_DEFAULT_CTOR`, `CCCLUMP_STREAM_CTOR`,
+`CCEFF_STREAM_CONSTRUCTOR`, `CC_SYSTEM_INLINE_API`, `ENEMY_ACT_ESCAPE_TYPE`,
+`ENTRYAFTERIMAGE_T_CTOR`, `WORLD_MAN_INIT_API`): each exposes an inline body or an
+overload to more units, and a few early functions there then read different residue
+(`CCCLUMP_DEFAULT_CTOR` changes two, `ccMagicCircle::main` and `WORLD::Init`). The other
+fifteen do not compile when forced on, because units still carry private copies of the
+guarded declarations. Test a guard by forcing it on in every unit and requiring the five
+image checksums, alone and together with the ones already removed.
 
 Default arguments read what the declarations before them left. A default argument's
 float node is created once, where the declaration is parsed, at the start of the node

@@ -1,4 +1,3 @@
-#define CCCOORD_TRANSPARENCY
 #define LIBCC3D_IMPL
 
 // Static initializer inlines three constructor levels

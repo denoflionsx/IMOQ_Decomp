@@ -1,7 +1,5 @@
 // Adapted from gzip 1.2.4; inflate by Mark Adler (public domain).
 
-#define UNGZIP_INTERNALS
-
 #include "include_asm.h"
 #include "cchalt.h"
 #include "string.h"

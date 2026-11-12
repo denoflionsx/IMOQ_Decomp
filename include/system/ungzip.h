@@ -23,8 +23,6 @@ public:
     /* 0x3C */ unsigned int insize;
     /* 0x40 */ unsigned int crc;
 
-#ifdef UNGZIP_INTERNALS
-    // FAKEMATCH: visibility guard
     struct huft {
         /* 0x0 */ unsigned char e;
         /* 0x1 */ unsigned char b;
@@ -33,13 +31,11 @@ public:
             huft* t;
         } v;
     }; /* size 0x8 */
-#endif
 
     ccUngzip();
     ~ccUngzip();
     void SetBuffer(ccRingBufferTh* r, ccRingBufferTh* w);
     unsigned int Decode(unsigned int n);
-#ifdef UNGZIP_INTERNALS
     unsigned char get_byte();
     unsigned int updcrc(unsigned char* s, unsigned int n);
     int GetMethod(int in);
@@ -52,7 +48,6 @@ public:
     int inflate_dynamic();
     int inflate_block(int* e);
     int inflate();
-#endif
 }; /* size 0x44 */
 typedef char check_size_ccUngzip[sizeof(ccUngzip) == 0x44 ? 1 : -1];
 

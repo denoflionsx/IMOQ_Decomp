@@ -1,7 +1,6 @@
 #define CCCLUMP_DEFAULT_CTOR
 #define CCEFF_STREAM_CONSTRUCTOR
 #define CCCLUMP_STREAM_CTOR
-#define CCMODEL_CHANGE_CLUT
 
 #pragma inline_depth(4)
 

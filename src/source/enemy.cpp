@@ -1,7 +1,6 @@
 #define ENEMY_CPP
 #define ENEMY_ACT_ESCAPE_TYPE
 #define CCCHAR_ENEMY_PARAM
-#define CCSAVEDATA_ENEMY_KILL
 #include "source/calc.h"
 #include "source/ccSaveData.h"
 #include "source/camera.h"

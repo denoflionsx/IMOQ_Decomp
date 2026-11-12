@@ -18,51 +18,7 @@ enum {
     PSMZ16S = 0x3A,
 };
 
-#ifdef SYSFRAME_OUT_OF_LINE
-
 unsigned int ccGetTexTransSize(unsigned char psm, unsigned short w, unsigned short h);
 unsigned short ccGetTexTransW(unsigned char psm, unsigned short w);
-#else
-// Size in quadwords
-inline unsigned int ccGetTexTransSize(unsigned char psm, unsigned short w, unsigned short h)
-{
-    unsigned int bsize;
-
-    switch (psm) {
-    default:
-        bsize = 32;
-        break;
-    case PSMCT16:
-    case PSMCT16S:
-    case PSMZ16:
-    case PSMZ16S:
-        bsize = 16;
-        break;
-    case PSMT8:
-    case PSMT8H:
-        bsize = 8;
-        break;
-    case PSMT4:
-    case PSMT4HL:
-    case PSMT4HH:
-        bsize = 4;
-        break;
-    }
-
-    return (w * h * bsize + 127) >> 7;
-}
-
-// Buffer width in 64-pixel units
-inline unsigned short ccGetTexTransW(unsigned char psm, unsigned short w)
-{
-    switch (psm) {
-    default:
-        return (w + 63) >> 6;
-    case PSMT8:
-    case PSMT4:
-        return ((w + 127) >> 7) * 2;
-    }
-}
-#endif
 
 #endif

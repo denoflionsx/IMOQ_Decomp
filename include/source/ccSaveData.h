@@ -182,7 +182,6 @@ public:
     {
         return mailOrderList[no];
     }
-#ifdef CCSAVEDATA_ENEMY_KILL
     void AddEnemyKill(int id)
     {
         enemyKillCount[id]++;
@@ -197,7 +196,6 @@ public:
         enemyKillArea[id][2] = b;
         enemyKillArea[id][3] = c;
     }
-#endif
     void SetFountain(int w);
 }; /* size 0x8530 */
 typedef char check_size_ccSaveData[sizeof(ccSaveData) == 0x8530 ? 1 : -1];

@@ -1,4 +1,3 @@
-#define CCCOORD_TRANSPARENCY
 #define CCCLUMP_STREAM_CTOR
 #include "include_asm.h"
 // Inlines all three vector destructor levels
