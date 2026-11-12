@@ -274,7 +274,7 @@ def build_target(ninja, target, basename, entries):
     names = symbol_names(target)
     refs, defs = set(), set()
     for piece in pieces:
-        if piece['unit'] in linked or piece['path'] is None:
+        if piece['path'] is None:
             continue
         # Extraction-only references add no assembly linkage.
         if str(Path('build', str(piece['path']) + '.o')) not in link_objects:
@@ -410,7 +410,7 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units):
 def overlay_header(target, region):
     fields = [f'_{target}_{name}' for name in ('text_size', 'data_size', 'bss_size', 'init_start', 'init_end')]
     # MWLD needs declarations before WRITEW.
-    body = [f'{field} = 0;' for field in fields]
+    body = [f'_{target}_segment_start = .;'] + [f'{field} = 0;' for field in fields]
     body += [f'WRITEW {value};' for value in ('0x336F574D', f'OVERLAYID(.{target})', f'ADDR(.{target})', *fields)]
     body += [f'WRITEB 0x{value:02X};' for value in region.encode('ascii').ljust(32, b'\0')]
     return body + [f'_{target}_text_start = .;']
@@ -471,12 +471,10 @@ def target_layout(target, basename, entries, linked):
             body.append(f'_{target}_init_end = _{target}_static_init_end;')
         else:
             body += [f'_{target}_init_start = _{target}_bss_start;', f'_{target}_init_end = _{target}_bss_start;']
-        if target == 'gcmn':
-            # The heap follows GCMN, the largest overlay.
-            body.append('_end = .;')
     segment = entries[0].segment.get_most_parent()
+    # Overlays load where main ends.
     memory = (f'{region} (RWX) : ORIGIN = 0x{segment.vram_start:X}, LENGTH = 0' if target == 'main' else
-              f'{region} (RWXO) : ORIGIN = 0x{segment.vram_start:X}, LENGTH = 0 > {basename}')
+              f'{region} (RWXO) : ORIGIN = AFTER(main), LENGTH = 0 > {basename}')
     section = [f'\t.{target} :', '\t{', *(f'\t\t{line}' for line in body), f'\t}} > {region}']
     fixed = ['config/undefined_syms.txt', f'build/undefined_funcs_auto_{target}.txt', f'build/undefined_syms_auto_{target}.txt']
     imports = config_path(target, '.imports.txt')
@@ -497,10 +495,13 @@ def flat_name(path):
 
 
 def build_link(ninja, layouts):
-    lcf = ['MEMORY', '{', *(f'\t{layout["memory"]}' for layout in layouts), '}', '', 'SECTIONS', '{']
+    # The heap follows the largest image, as retail's empty `heap` section does.
+    regions = ', '.join(layout['info']['section'] for layout in layouts)
+    lcf = ['MEMORY', '{', *(f'\t{layout["memory"]}' for layout in layouts),
+           f'\theap (RW) : ORIGIN = AFTER({regions}), LENGTH = 0', '}', '', 'SECTIONS', '{']
     for layout in layouts:
         lcf += layout['section'] + ['']
-    lcf.append('}')
+    lcf += ['\t.heap :', '\t{', '\t\t_end = .;', '\t} > heap', '}']
     write_file('build/link.lcf', '\n'.join(lcf) + '\n')
     objects, targets = {}, {}
     owners = {obj: layout['target'] for layout in layouts for obj in layout['code']}

@@ -1,6 +1,2 @@
-// particle calls three GCMN functions; main cannot resolve overlay code yet.
-ccCheckTarget__FP6ccChar = 0x00519920;
-CheckCharAttribute__6ccCharFi = 0x005701D0;
-ccTransPosFW2LW__FPfPf = 0x0059B9C0;
 // VU1 microprogram at address zero, a fixed VU address.
 D_0 = 0x00000000;

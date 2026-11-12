@@ -179,7 +179,9 @@ def main():
     directory.mkdir(parents=True)
     fixed = stage(manifest, directory)
     layout = args.lcf.read_text()
-    assignments = ''.join(f'\t{name} = 0x{value:X};\n' for name, value in sorted(fixed.items()))
+    # The layout's own symbols need no fixed address.
+    derived = set(re.findall(r'^\t\t(\w+) = ', layout, re.M))
+    assignments = ''.join(f'\t{name} = 0x{value:X};\n' for name, value in sorted(fixed.items()) if name not in derived)
     layout = layout.replace('SECTIONS\n{\n', 'SECTIONS\n{\n' + assignments, 1)
     (directory / 'link.lcf').write_text(layout)
     basename = manifest['targets']['main']['basename']

@@ -488,9 +488,7 @@ Unknown references, address conflicts, and linker warnings fail.
 `main.imports.txt` defines `D_0`, the VU1 microprogram entry at address zero that
 `ccSetMatrixPacket` starts with MSCAL. It is a fixed VU memory address, so it stays out of
 `undefined_syms.txt`: Splat would otherwise symbolize every zero data word as `D_0`.
-The file also binds three GCMN functions that `particle` calls
-(`ccCheckTarget`, `ccChar::CheckCharAttribute`, and `ccTransPosFW2LW`) until
-main can resolve overlay code.
+Main resolves overlay code and data through the joint link, without imports.
 
 GCMN has no fixed-address imports. The two former voice-table bindings to
 private fellow14 and areab0 literals were false pointer detections: the words
@@ -1559,16 +1557,35 @@ two pointers in their own registers.
 ## Shiftability
 
 The images match at retail addresses; the complete program is not yet shiftable.
-Origin-shift and independent text, data, and BSS growth checks preserved inspected
-pointer relocations, overlay headers, and ELF bounds. They do not establish runtime
-correctness or complete instruction relocation coverage.
+The retail ELF keeps MWLD's relocation records for all five images (`.relmain`,
+`.relgcmn.prg`, and so on). They say which words and instruction fields are
+addresses, and of which symbol; MWLD omits only the references to symbols that
+its linker script defines. A layout change is checked by padding one image,
+relinking, and comparing every record's site with its target's new address.
+This does not establish runtime correctness.
+
+The LCF places every overlay with `ORIGIN = AFTER(main)` and the heap after all
+five images, which reproduces retail's empty `heap` section; `_end` belongs to it.
+`linker_data` is retail's `_overlay_group_addresses`: its second word, the overlay
+load address that `mother` reads, is bound to `_gcmn_segment_start`.
+
+Main is split without the overlays' symbols, so its assembly-owned vtables and
+small data for overlay units would hold overlay addresses as numbers.
+`main.reloc_addrs.txt` reproduces those retail `R_MIPS_32` records by name. A
+word that retail does not relocate takes `MIPS_NONE` instead: short strings,
+colors, and TLB entries can read as addresses.
 
 Remaining work:
 
-- Replace remaining address-only imports with shared link-time definitions. Main
-  and overlays reference one another; overlapping overlay addresses alone imply no dependency.
-- Verify GP placement, heap bounds, data ownership, alignment, and code relocations
-  under layout changes.
+- Sixteen pointers in main's assembly-owned small data (`world`, `menu`, `area04`,
+  `area06`) refer to their GCMN unit's own literals. They bind once the unit owns
+  that data, as `dungeon` does through `INCLUDE_RODATA`.
+- Six of sndlib's fallback literals share their name with another literal
+  (`lit2810` and `lit2810_3744D0`), so they stay file-local and its data table
+  binds to them by address.
+- The VU1 entry points (`D_0` to `D_3208`) are addresses in VU memory from Splat.
+  Retail names them (`mc_SetMatrix`, `mc0_CheckBoundingBox`, ...); they move only
+  with the microprogram, which is linked as data.
 
 MWLD 2.4 is not established as the original linker version. `_gp`, overlay headers,
 initializer table starts, and the empty exception table are layout-derived. The
