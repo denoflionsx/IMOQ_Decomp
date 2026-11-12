@@ -146,7 +146,6 @@ typedef struct {
     unsigned char ipuTags[0x840];
 } MpegDecoder;
 
-// IPU and DMA registers require uncached, volatile accesses.
 #define REG32(addr) (*(volatile unsigned int*)(addr))
 #define REG64(addr) (*(volatile long long*)(addr))
 
@@ -314,8 +313,7 @@ void _getAllRefs(MpegDecoder* dec, int x, int y, int mbflags, int motion_type, i
             }
         }
         else {
-            // Field pictures have no use for the field-line flag, which selects the reference set instead:
-            // 0 for the previous frame's fields, 1 for the first field of this frame.
+            // Here fld picks references: 0 previous frame, 1 this frame's first field
             int bottom;
 
             fields[0][0] = dec->forwTop;
@@ -522,10 +520,8 @@ static void _doMC(MpegDecoder* dec, int idx)
     }
 }
 
-// The sixteen interpolation kernels are hand-written noreorder MMI assembly: fixed registers, trapping addi row counters and
-// delay slots filled by hand. Each is one assembly statement; the compiler supplies only the return.
-// Reference rows cross a macroblock boundary after rows0. Luma skips chroma
-// bytes; chroma skips the rest of the block and processes Cb and Cr separately.
+// Hand-written MMI kernels. Source rows cross a macroblock after rows0
+// Luma skips chroma bytes; chroma does Cb and Cr separately
 void _rix_000(MCRefDesc* desc)
 {
     __asm__ volatile(
@@ -1073,8 +1069,7 @@ void _ri0_100(MCRefDesc* desc)
     );
 }
 
-// This kernel always biases the low eight lanes; the high lanes use a
-// signed-positive bias. The distinction is retained for packed halfwords.
+// Low lanes always add 1; high lanes only when positive
 void _rix_101(MCRefDesc* desc)
 {
     __asm__ volatile(
@@ -1488,7 +1483,7 @@ void _ri0_111(MCRefDesc* desc)
     );
 }
 
-// Adds the residual to the prediction, clamps each halfword to 0..255 and packs the bytes; hand-written MMI assembly.
+// Adds residual, clamps to 0..255, packs to bytes
 void _copyAddRefImage(void* dst, void* ref, void* diff)
 {
     __asm__ volatile(
@@ -1519,7 +1514,7 @@ void _copyAddRefImage(void* dst, void* ref, void* diff)
     );
 }
 
-// Clamps each halfword to 0..255 and packs the bytes. The aligned mask stays in this routine's text before the compiler's return.
+// Clamps to 0..255, packs to bytes; _maxval sits in its text
 void _copyRefImage(void* dst, void* src)
 {
     __asm__ volatile(
@@ -1568,7 +1563,7 @@ int _waitBdecOut(MpegDecoder* dec)
         }
     }
     bp = REG32(0x10002020);
-    // TOP is stable once block decoding has stopped.
+    // IPU_TOP is stable once block decoding stops
     top = *(long long*)0x10002030;
     dec->top32 = top;
     if (top < 0) {
@@ -2064,7 +2059,7 @@ int _ipuVdec(MpegDecoder* dec, int tbl)
         }
     }
     bp = REG32(0x10002020);
-    // TOP is stable after the VDEC command completes.
+    // IPU_TOP is stable after VDEC completes
     top = *(long long*)0x10002030;
     dec->top32 = top;
     if (top < 0) {
@@ -2294,7 +2289,7 @@ static void _updateTempTackData(MpegDecoder* dec, int temporal_reference)
     int wrapped = 0;
     int lastRef = 0;
 
-    // This version initializes the tracking locals on each call.
+    // Not static in retail: both reset every call
     if (dec->picture_coding_type != 3 && temporal_reference != lastRef) {
         if (temporal_reference < lastRef && dec->tmpRefGOPreset == 0) {
             wrapped = 1;

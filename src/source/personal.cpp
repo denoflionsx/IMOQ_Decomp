@@ -1,6 +1,6 @@
 #include "include_asm.h"
 
-// Auto-inlined wrappers expand their own inline helpers here, as in sndlib and audio.
+// Auto-inlined wrappers also inline their helpers
 #pragma inline_depth(4)
 
 #include "source/personal.h"
@@ -46,7 +46,7 @@ extern int SkillDamageValueAttributeCritical;
 extern int SkillDamageValueAttributeGuard;
 extern int checkHealSkillOtherSPCFlag;
 
-// Chat lines per character, defined with the other party messages.
+// Chat lines per character
 extern char* deadOtherFellowMessages[];
 extern char* gotoWeaponShopMessages[];
 extern char* gotoMagicShopMessages[];
@@ -142,7 +142,7 @@ ccSkillParam* ccGetSkillParam(int id);
 ccItemParam* ccGetItemParam(int id);
 int ccSkillCheckType(ccSkillParam* param);
 int ccCheckGtHack();
-// ccChar::CheckCharAttribute; common.h only declares the member for its own unit.
+// Member of ccChar that common.h hides from other units
 extern "C" int CheckCharAttribute__6ccCharFi(ccChar*, int);
 int ccSkillRecoveryCheck(int sid);
 void disbandSpc(int spcID);
@@ -223,7 +223,6 @@ char* attributeStrTbl2[8] = {
     "Thunder",
 };
 
-// Inferred inline APIs; the names are ours.
 static inline void SetMoveRun(ccAI* a, int f)
 {
     ((ccSpcChar*)a->bodyPtr)->moveFlag = f;
@@ -252,7 +251,6 @@ static inline int LevelGap(int target, int self)
     return target - self;
 }
 
-// Inferred inline helper; the name is ours.
 static inline int CountSkillType(ccChar* c, int type)
 {
     ccEnemy* e = (ccEnemy*)c;
@@ -270,19 +268,18 @@ static inline int CountSkillType(ccChar* c, int type)
     return n;
 }
 
-// This character's ID in the AI message system.
+// Character's AI message ID
 static inline int MsgID(ccAI* a)
 {
     return a->sysMsg.id;
 }
 
-// Finds a queued message of class n addressed to r.
+// Queued message of class n for receiver r
 static inline ccAISysMsg* SearchMsg(unsigned int n, unsigned short r)
 {
     return ccAISys->SearchMessage(n, r);
 }
 
-// Inferred inline APIs for the per-command acknowledgements; the names are ours.
 static inline void SayLine(ccAI* a, char** table)
 {
     ccSpcChar* bp;
@@ -317,7 +314,7 @@ static inline void SkillUseAccept(ccAI* a)
     }
 }
 
-// True when tp (the body when null) is alive with HP under rate percent of its maximum.
+// True if alive and HP under rate percent
 static inline int HpUnderRate(ccAI* a, ccChar* tp, float rate)
 {
     int result;
@@ -422,7 +419,7 @@ static inline void DeleteDelay(unsigned int n, int s, int r)
     ccAISysMsgDeleteDelay(n, s, r);
 }
 
-// HP below which a character with this ID asks for healing in battle.
+// HP below which it asks for healing
 static inline int HealLine(int maxHP, int id)
 {
     return maxHP * spcAIParam[id].healRate / 100;
@@ -443,7 +440,6 @@ static inline void OpenChat(ccChar* c, char* m)
     ccChat->OpenChat(c, m);
 }
 
-// Retail widens the IDs before these calls.
 static inline int SysMsgSend(int name, int p, int sender, int receiver, int priority, int delayTime)
 {
     return ccAISysMsgSend(name, p, sender, receiver, priority, delayTime);
@@ -499,7 +495,7 @@ ccAI::ccAI(int spcID)
     Imprint(spcID);
     navi.finishFlag = 1;
     sysMsg.id = -1;
-    // Greet on arrival, except when re-entering a field or during a gate hack.
+    // Greet on arrival; not on field re-entry or gate hack
     switch (game->area) {
     case 2:
         if (worldman->GetFieldType() != 4 || game->dungeon) {
@@ -527,7 +523,7 @@ void ccAI::Imprint(int spcID)
 {
     param = &spcAIParam[spcID];
 }
-// Per-frame AI update. The result is only set when the body is alive or a ghost.
+// Per-frame AI update; result unset unless alive or a ghost
 int ccAI::Brains()
 {
     int result;
@@ -608,7 +604,6 @@ skip:
     }
     return result;
 }
-// Field behaviour for one frame, dispatched on mode.
 int ccAI::ActInField()
 {
     ccChar* tt;
@@ -924,8 +919,7 @@ lost:
     }
     return 0;
 }
-// Inferred inline helpers; the names are ours. In dungeons the party member walks the beacon
-// route until it is close to the leader, and only follows once a path to the leader exists.
+// Beacon route until near the leader, then follow
 static inline void FollowLeaderInDungeon(ccAI* ai)
 {
     sceVu0FVECTOR a;
@@ -982,7 +976,6 @@ static inline void CheckLeaderPath(ccAI* ai, ccSpcChar* bp)
     }
 }
 
-// Dungeon behaviour for one frame, dispatched on mode.
 int ccAI::ActInDungeon()
 {
     ccChar* tt;
@@ -1267,8 +1260,6 @@ int ccAI::ActInDungeon()
     }
     return 0;
 }
-// Town behaviour for one frame: party members wander between landmarks and shops, rejoin the
-// leader, or leave the party.
 int ccAI::ActInTown()
 {
     ccSpcChar* bp;
@@ -1733,7 +1724,7 @@ move:
     }
     return 0;
 }
-// Runs the scripted remote command; remoteFlag stays set while the command is in progress.
+// Scripted remote command; remoteFlag set while running
 int ccAI::ManualControl()
 {
     ccSpcChar* sp;
@@ -1881,8 +1872,6 @@ void ccAI::SetDircZ(unsigned short dd)
     d[2] = DEG2RAD(dd);
     sceVu0CopyVector(p->dirc, d);
 }
-// Keeps formation behind the party leader: walks or runs to match, stops when close, and
-// detours around obstacles as FollowTarget does.
 void ccAI::FollowPlayer()
 {
     short angle;
@@ -1908,7 +1897,7 @@ void ccAI::FollowPlayer()
     sceVu0CopyVector(posP, bp->posP);
     sceVu0CopyVector(dirc, bp->dirc);
     if (bp->moveFlag) {
-        // Aim for this member's slot, offset from the leader's facing by party position.
+        // Party slot, offset from the leader's facing
         sceVu0CopyVector(pp, lp->dirc);
         angle = RAD2DEG(pp[2]);
         dd = DEG2RAD(angle + fpAngleOffset[checkPartyMenberNum(bp->base->id)]);
@@ -2015,7 +2004,7 @@ void ccAI::FollowPlayer()
         sceVu0CopyVector(bp->dirc, dirc);
     }
 }
-// Backs away from the party leader until about 260 units apart.
+// Backs away to about 260 units
 void ccAI::LeavePlayer()
 {
     float dd;
@@ -2084,8 +2073,7 @@ void ccAI::LeavePlayer()
         break;
     }
 }
-// Faces target and starts or stops moving toward it, detouring around obstacles: by path
-// finding in dungeons, by the open direction CheckFrontObstacleF reports on fields.
+// Detours: path finding in dungeons, open direction on fields
 void ccAI::FollowTarget(ccChar* target)
 {
     sceVu0FVECTOR ap;
@@ -2230,7 +2218,7 @@ void ccAI::FollowBeacon()
     sceVu0FVECTOR mp;
     sceVu0FVECTOR tp;
     ccSpcChar* bp;
-    int n; // not in the retail locals; an int copy keeps the index unextended
+    int n; // Not a retail local
 
     bp = (ccSpcChar*)bodyPtr;
     sceVu0CopyVector(mp, bp->pos);
@@ -2296,7 +2284,7 @@ int ccAI::TownNavigatorPos(float* start, float* goal)
 {
     return navi.RouteSearchByMap(start, goal);
 }
-// Turns toward p2 and starts moving; returns the remaining distance less the body radius.
+// Returns remaining distance less body radius
 float ccAI::MoveP2P(float* p1, float* p2, int runFlag)
 {
     short ds;
@@ -2327,7 +2315,7 @@ float ccAI::MoveP2P(float* p1, float* p2, int runFlag)
     return distP;
 }
 
-// Gap between the two body cylinders on the ground plane; 100000 when the target is invalid.
+// Gap between body cylinders; 100000 if invalid
 float ccAI::DistanceToTarget(ccChar* tt)
 {
     sceVu0FVECTOR ap;
@@ -2432,7 +2420,6 @@ void ccAI::SetGoalPos(float* v, int t)
     }
     sceVu0CopyVector(gPos, v);
 }
-// Accepts a chat command from the player: sets the strategy and the kinds of skill allowed.
 void ccAI::RequestChatCmd(int cmd, ccChar* tp, int skillID)
 {
     ccCondition* cp;
@@ -2520,8 +2507,7 @@ void ccAI::RequestChatCmd(int cmd, ccChar* tp, int skillID)
     targetPtrCCmd = tp;
     chatCmdFlag = 6;
 }
-// Decides whether the requested chat command can be carried out, answering with a refusal line
-// when it cannot. A command that only needs acknowledging is closed without the refused state.
+// Refuses with a line; acknowledge-only commands just close
 int ccAI::ChatCommandFulfilCheck()
 {
     int n;
@@ -2658,8 +2644,7 @@ cancel:
     chatCmdFlag = 0;
     return 0;
 }
-// Chat command state machine: takes up a newly requested command, drops the current one once it
-// no longer applies, and restores the party strategy when a battle ends.
+// State machine; restores party strategy after battle
 void ccAI::ChatCommand()
 {
     ccCondition* cp;
@@ -2675,7 +2660,7 @@ void ccAI::ChatCommand()
     else if (chatCmdFlag == -2 && (!goBackFlag || distPl <= 1750.0f)) {
         goBackFlag = 0;
         if (chatCmd == chatCmdNew) {
-            // Repeating the current command only needs the body to be able to act.
+            // Repeating a command only needs an able body
             cp = &bodyPtr->condition;
             if (bodyPtr->condition.dead) {
                 if (!((rand() >> 3) & 3)) {
@@ -2728,7 +2713,7 @@ accept:
             if (chatCmdSkill == SkillOf(bodyPtr) && bodyPtr->targetChar == targetPtrCCmd) {
                 goto clear;
             }
-            // Not in the retail locals; retail keeps this pointer apart from cp.
+            // Not a retail local; kept apart from cp
             ccCondition* cd = &bodyPtr->condition;
 
             if (bodyPtr->condition.confusion || cd->charm) {
@@ -2797,8 +2782,7 @@ clear:
         battleFlag = 0;
     }
 }
-// Schedules a cure for target's condition sid (any curable one for 0), by skill, by item, or by
-// asking another member. Returns 1 when it acts itself.
+// Returns 1 if it acts itself; sid 0 means any curable
 int ccAI::CureSPC(ccChar* target, int sid)
 {
     int c;
@@ -2808,7 +2792,7 @@ int ccAI::CureSPC(ccChar* target, int sid)
     int iid;
     ccSpcChar* tp;
     ccSpcChar* op;
-    int item; // not in the retail locals; retail reads the helper flag once
+    int item; // Not a retail local
 
     if (selfFlag && target != bodyPtr) {
         return 0;
@@ -2898,7 +2882,7 @@ int ccAI::CureSPC(ccChar* target, int sid)
     }
     return 1;
 }
-// Schedules a cure for another party member suffering condition sid, or any curable one for 0.
+// Any curable condition when sid is 0
 int ccAI::CureOtherSPC(int sid)
 {
     int c;
@@ -2910,7 +2894,7 @@ int ccAI::CureOtherSPC(int sid)
     ccSpcChar* op;
     ccSpcChar* tp;
     ccCondition* cd;
-    int item; // not in the retail locals; retail reads the helper flag once
+    int item; // Not a retail local
 
     if (selfFlag) {
         return 0;
@@ -2994,7 +2978,7 @@ int ccAI::CureOtherSPC(int sid)
     }
     return 0;
 }
-// Schedules a cure for another party member who is charmed or confused. Returns 1 when it acts itself.
+// Returns 1 if it acts itself
 int ccAI::CureOnlyCharmConfusionOtherSPC()
 {
     int c;
@@ -3006,7 +2990,7 @@ int ccAI::CureOnlyCharmConfusionOtherSPC()
     ccSpcChar* op;
     ccSpcChar* tp;
     ccCondition* cd;
-    int item; // not in the retail locals; retail reads the helper flag once
+    int item; // Not a retail local
 
     if (selfFlag) {
         return 0;
@@ -3090,7 +3074,6 @@ int ccAI::CureOnlyCharmConfusionOtherSPC()
     }
     return 0;
 }
-// As CureOnlyCharmConfusionOtherSPC, for paralysis and sleep.
 int ccAI::CureOnlyParalysisSleepOtherSPC()
 {
     int c;
@@ -3102,7 +3085,7 @@ int ccAI::CureOnlyParalysisSleepOtherSPC()
     ccSpcChar* op;
     ccSpcChar* tp;
     ccCondition* cd;
-    int item; // not in the retail locals; retail reads the helper flag once
+    int item; // Not a retail local
 
     if (selfFlag) {
         return 0;
@@ -3186,8 +3169,7 @@ int ccAI::CureOnlyParalysisSleepOtherSPC()
     }
     return 0;
 }
-// Schedules a poison cure for the poisoned party member with the lowest HP (only itself when
-// selfFlag is set), by skill, by item, or by asking another member. Returns 1 when it acts itself.
+// Lowest-HP poisoned member; returns 1 if it acts itself
 int ccAI::CurePoisonSPC()
 {
     int i;
@@ -3259,8 +3241,7 @@ int ccAI::CurePoisonSPC()
     }
     return 1;
 }
-// Works through this character's debuff priority table; -1 and -2 stand for the ability and
-// attribute skill groups. Returns 1 once a debuff is scheduled.
+// Table: -1 ability group, -2 attribute group; returns 1 if scheduled
 int ccAI::ChatCommandDeBuffPlz()
 {
     int i;
@@ -3348,7 +3329,7 @@ int ccAI::ChatCommandDeBuffPlz()
     }
     return 0;
 }
-// As ChatCommandDeBuffPlz, for buffs on allies; the command is also closed after a success.
+// Also closes the command on success
 int ccAI::ChatCommandBuffPlz()
 {
     int i;
@@ -3450,8 +3431,7 @@ void ccAI::ChatMessage(char* message, char* temp, char* arg1, char* arg2)
         chatRequest = 1;
     }
 }
-// Expands a chat template into chatText: #0 is the player's name, #1 is name (the player's when
-// null), #a and #b are the two arguments.
+// Escapes: #0 player, #1 name (player if null), #a/#b args
 void ccAI::ChatMessageModify(char* message, char* name, char* arg1, char* arg2)
 {
     int n;
@@ -3557,7 +3537,7 @@ void ccAI::ChatMessageSender()
         arrivalChatCnt--;
     }
 }
-// Thanks the caster after a heal, revive or buff, or comments on a status effect.
+// Thanks the caster, or remarks on a status
 void ccAI::AffectMessages(int words, ccChar* pp, int sid)
 {
     switch (words) {
@@ -3577,8 +3557,7 @@ void ccAI::AffectMessages(int words, ccChar* pp, int sid)
         break;
     }
 }
-// Closes on target and attacks. A party member too far from the leader on a field breaks off
-// and returns instead.
+// On fields, breaks off if too far from the leader
 void ccAI::AttackTarget(ccChar* target)
 {
     ccSpcChar* bp;
@@ -3679,8 +3658,7 @@ ccChar* ccAI::SearchTarget(int targetType, int forceFlag)
     }
     return rp;
 }
-// Nearest living target of the given types; forceFlag ignores the caution range. A boss on the
-// field is always eligible.
+// Field bosses always count; forceFlag ignores caution range
 ccChar* ccAI::SearchTargetNear(int targetType, int forceFlag)
 {
     class S {
@@ -3772,8 +3750,7 @@ ccChar* ccAI::SearchTargetNear(int targetType, int forceFlag)
     ccSys->spadAdrs = (unsigned int)s;
     return ret;
 }
-// Counts living targets of the given types within range. Charm swaps allies and enemies;
-// confusion targets everyone.
+// Charm swaps sides; confusion targets everyone
 int ccAI::CountTargetInArea(int targetType, float range)
 {
     class S {
@@ -3861,7 +3838,7 @@ int ccAI::CountTargetInArea(int targetType, float range)
     ccSys->spadAdrs = (unsigned int)s;
     return result;
 }
-// Reports a level change since the last check to the party: -1 for a loss, 1 for a gain.
+// Tells the party; returns -1 on level loss, 1 on gain
 int ccAI::levelCheck()
 {
     int result;
@@ -3882,7 +3859,7 @@ int ccAI::levelCheck()
     levelOld = bp->base->level;
     return result;
 }
-// Nearest living enemy in caution range that skill sid has not yet affected.
+// Nearest living enemy in caution range without sid
 ccChar* ccAI::SearchDebuffUnusedEnemy(int sid)
 {
     class S {
@@ -3910,7 +3887,7 @@ ccChar* ccAI::SearchDebuffUnusedEnemy(int sid)
     if (cmnd) {
         for (; cmnd; cmnd = cmnd->cmndLink) {
             if (cmnd->condition.dead <= 1) {
-                // In dungeons the target must also be in line of sight.
+                // Dungeons also need line of sight
                 if (game->area == 2) {
                     sceVu0CopyVector(s->posWS, s->posW0);
                     sceVu0CopyVector(s->posW1, cmnd->pos);
@@ -3936,7 +3913,7 @@ ccChar* ccAI::SearchDebuffUnusedEnemy(int sid)
     ccSys->spadAdrs = (unsigned int)s;
     return ret;
 }
-// Nearest living ally in caution range that skill sid has not yet affected.
+// Nearest living ally in caution range without sid
 ccChar* ccAI::SearchBuffUnusedFellow(int sid)
 {
     class S {
@@ -3964,7 +3941,7 @@ ccChar* ccAI::SearchBuffUnusedFellow(int sid)
     if (cmnd) {
         for (; cmnd; cmnd = cmnd->cmndLink) {
             if (!cmnd->condition.dead) {
-                // In dungeons the target must also be in line of sight.
+                // Dungeons also need line of sight
                 if (game->area == 2) {
                     sceVu0CopyVector(s->posWS, s->posW0);
                     sceVu0CopyVector(s->posW1, cmnd->pos);
@@ -3994,7 +3971,6 @@ int ccAI::CheckTarget(ccChar* tp)
 {
     return ccCheckTarget(tp);
 }
-// Inferred inline APIs; the names are ours.
 static inline short* SkillListOf(ccSaveData* s, int id)
 {
     return s->skillList[id];
@@ -4018,7 +3994,7 @@ int ccAI::CheckSkillList(int skillID)
     }
     return 0;
 }
-// Counts known skills of the given type whose target type intersects ttype.
+// Counts known stype skills whose targets match ttype
 int ccAI::CheckSkillList2(int stype, int ttype)
 {
     int i;
@@ -4034,7 +4010,7 @@ int ccAI::CheckSkillList2(int stype, int ttype)
     }
     return result;
 }
-// Counts the buff skills this character knows, leaving out skills 178 to 180.
+// Skips skills 178-180
 int ccAI::CheckBuffSkillListNum()
 {
     int i;
@@ -4073,7 +4049,7 @@ int ccAI::CheckDebuffSkillListNum()
     }
     return result;
 }
-// Largest HP amount this character can currently heal with its own skills.
+// Most HP its own skills can heal now
 int ccAI::CheckHealHpSkill()
 {
     int i;
@@ -4109,8 +4085,8 @@ int ccAI::CheckHealHpSkill()
     }
     return result;
 }
-// Party needs as bits: 1 revive, 2 heal, 4 and 8 cures. Returns 2 when this character can meet
-// all of them, 1 for some, 0 for none, -1 when only short of SP, and -2 when nothing is needed.
+// Need bits: 1 revive, 2 heal, 4/8 cures
+// Returns 2 all, 1 some, 0 none, -1 no SP, -2 no need
 int ccAI::CheckHealParty(int flag)
 {
     int i;
@@ -4223,7 +4199,7 @@ int ccAI::CheckHealParty(int flag)
     }
     return result;
 }
-// Picks the cheapest affordable heal covering tp's missing HP, else the strongest one available.
+// Cheapest heal covering the missing HP, else the strongest
 int ccAI::SearchHealSkill(ccChar* tp)
 {
     int nhp;
@@ -4283,7 +4259,7 @@ int ccAI::SearchHealSkill(ccChar* tp)
     }
     return result;
 }
-// Item IDs carry the category in the high half; categories 10 to 15 can be used in the field.
+// Item ID high half is the category; 10-15 are field-usable
 int ccAI::CheckUsableItem(int itemID)
 {
     switch (itemID >> 16) {
@@ -4314,7 +4290,7 @@ int ccAI::CheckItemList(int itemID)
     }
     return 0;
 }
-// Counts the usable items of one kind: 0 revive, 2 heal, 4/5 by skill, 6 buff, 7 debuff, 8 attack.
+// Kinds: 0 revive, 2 heal, 4/5 cures, 6 buff, 7 debuff, 8 attack
 int ccAI::CheckItemList2(int itype)
 {
     int i;
@@ -4389,7 +4365,7 @@ int ccAI::CheckItemList2(int itype)
     }
     return result;
 }
-// Uses one of an item; returns the number left, or -1 when the character has none.
+// Returns the count left, -1 if none
 int ccAI::ConsumeItemList(int itemID)
 {
     int c;
@@ -4413,7 +4389,7 @@ int ccAI::ConsumeItemList(int itemID)
     }
     return -1;
 }
-// Returns the ID of a carried item that casts skill n, or -1.
+// Returns an item casting skill n, or -1
 int ccAI::SearchItemListBySkill(int n)
 {
     ccItemList* il;
@@ -4433,7 +4409,7 @@ int ccAI::SearchItemListBySkill(int n)
     }
     return -1;
 }
-// Finds a healing item sized for n missing HP; falls back to the last healing item seen.
+// Sized for n missing HP; falls back to the last healing item
 int ccAI::SearchItemListByHeal(int n)
 {
     ccItemList* il;
@@ -4550,7 +4526,7 @@ int ccAI::StopNormalAttack()
     }
     return sid;
 }
-// Returns the cast result: -1 when the body cannot act or is out of range, 1 once the skill starts.
+// Returns -1 if unable or out of range, 1 once started
 int ccAI::UseSkill(int sid, ccChar* target)
 {
     int result;
@@ -4577,7 +4553,7 @@ int ccAI::UseSkill(int sid, ccChar* target)
                 }
             }
         }
-        // Skill 180 revives, so it alone may target the dead.
+        // Skill 180 revives, so it may target the dead
         else if (sid == 180 && DeadOf(target) != 0 && DeadOf(target) != 5) {
             if (!(bp->base->type & 1) && (bp->base->type & 4)) {
                 result = ((ccFellow*)bodyPtr)->UseSkill(sid, target);
@@ -4611,7 +4587,7 @@ cancel:
     }
     return result;
 }
-// Returns 1 when the item's effect needs follow-up by the caller.
+// Returns 1 if the caller must follow up
 int ccAI::UseItem(int iid, ccChar* target)
 {
     int result;
@@ -4668,7 +4644,7 @@ int ccAI::UseItem(int iid, ccChar* target)
     }
     return result;
 }
-// Switches the AI mode; unless f is set the change is announced to this character's own queue first.
+// Unless f, announces the change to its own queue
 void ccAI::ChangeMode(int n, int f)
 {
     int i;
@@ -4693,7 +4669,7 @@ void ccAI::ChangeMode(int n, int f)
         battleFlag = -1;
     }
 }
-// True when tp (or this character) is below full HP, or below its healRate percentage in battle.
+// Below full HP, or below healRate percent in battle
 int ccAI::CheckNeedHealing(ccChar* tp, int flag)
 {
     int result;
@@ -4719,8 +4695,7 @@ int ccAI::CheckNeedHealing(ccChar* tp, int flag)
     }
     return result;
 }
-// Returns the ID of a debuff or bad status on p (this character when null), or 0. n names one
-// status to test; -1 selects the physical group, -2 the magical group and -3 all of them.
+// Returns status ID or 0; n: -1 physical, -2 magical, -3 all
 int ccAI::CheckConditionMinus(ccChar* p, int n)
 {
     ccAttribute* ap;
@@ -4972,7 +4947,7 @@ int ccAI::CheckConditionMinus(ccChar* p, int n)
     }
     return result;
 }
-// Casts a ray ahead of the body along d (or the current facing for -999) and reports a wall hit.
+// Heading d; -999 means current facing
 int ccAI::CheckFrontObstacle(float d)
 {
     float dd;
@@ -5001,8 +4976,7 @@ int ccAI::CheckFrontObstacle(float d)
     }
     return 0;
 }
-// Probes six rays fanned around the goal direction and picks an open heading into aiOpenDirc.
-// Returns 0 when the way ahead is clear, 1 or 2 when a detour was chosen, and -1 when boxed in.
+// Returns 0 clear, 1/2 detour (aiOpenDirc), -1 boxed in
 int ccAI::CheckFrontObstacleF(float* goal)
 {
     int result;
@@ -5236,7 +5210,7 @@ void ccAI::SysMsgWithdrawal()
 {
     ccAISysMsgWithdrawal(sysMsg.id);
 }
-// Handles every queued AI system message for this character. Returns the last skill/item result.
+// Returns the last skill or item result
 int ccAI::ReadSysMsg()
 {
     ccAISysMsg* m;
@@ -5365,7 +5339,7 @@ int ccAI::ReadSysMsg()
                     break;
                 case 20:
                     if (((ccSpcChar*)bodyPtr)->moveFlag && game->inBattle != 1) {
-                        // Always true: the one-bit flag is compared with -1.
+                        // Always true: one-bit flag vs -1
                         if (goBackFlag != -1) {
                             ChatMessageWalkingTalk();
                         }
@@ -5530,7 +5504,7 @@ int ccAI::ReadSysMsg()
     }
     return result;
 }
-// Drains the message queue without acting on it.
+// Drains the queue without acting
 int ccAI::ReadSysMsg2()
 {
     ccAISysMsg* m;
@@ -5578,7 +5552,7 @@ ccAISystem::ccAISystem()
         entry[i] = 0;
     }
 }
-// Registers a character's queue under a fresh ID; returns the ID, or -1 when all five slots are taken.
+// Returns the ID, or -1 when full
 int ccAISystem::AddEntry(ccAI* a, ccAIEntry* p)
 {
     int i;
@@ -5611,13 +5585,12 @@ retry:
     entryNum++;
     return entry[i]->id;
 }
-// Delivers a due message to its receiver, or to every entry for 0xFFFF, and logs it in the history.
-// Returns -1 while the message is not due or its sender has left.
+// Receiver 0xFFFF broadcasts; -1 if not due or sender gone
 int ccAISystem::SendMessage(ccAISysMsg* m)
 {
     int i;
     int result;
-    int sender; // not in the retail locals; retail reads the sender before the time check
+    int sender; // Not a retail local
 
     result = 0;
     sender = m->sender;
@@ -5667,7 +5640,7 @@ int ccAISystem::SendMessage(ccAISysMsg* m)
     m->state = 0;
     return result;
 }
-// Finds a delivered message by name; t limits the search to the last t ticks, -1 searches everything.
+// Searches the last t ticks; -1 searches all
 ccAISysMsg* ccAISystem::SearchHistoryMessage(unsigned int n, int t)
 {
     int i;
@@ -5704,7 +5677,7 @@ ccAISysMsg* ccAISystem::SearchHistoryMessage(unsigned int n, int t)
     }
     return 0;
 }
-// As SearchHistoryMessage, also matching the parameter and, when given, the pointer.
+// Also matches p, and ptr if given
 ccAISysMsg* ccAISystem::SearchHistoryMessageP(unsigned int n, int p, int t, void* ptr)
 {
     int i;
@@ -5741,7 +5714,7 @@ ccAISysMsg* ccAISystem::SearchHistoryMessageP(unsigned int n, int p, int t, void
     }
     return 0;
 }
-// Sums the damage reports (0x10008) about p in the history; t limits them to the last t ticks.
+// Sums damage reports (0x10008) on p in the last t ticks
 int ccAISystem::CalcEstimateDamage(ccChar* p, int t)
 {
     int i;
@@ -5780,9 +5753,9 @@ int ccAISystem::CalcEstimateDamage(ccChar* p, int t)
     }
     return result;
 }
-// Retail calls this from ccAISysMsgDeleteDelay; MWCC would expand it there.
+// Retail does not inline this
 #pragma dont_inline on
-// Cancels queued messages matching the name; 0xFFFF matches any sender or receiver.
+// Sender or receiver 0xFFFF matches any
 int ccAISystem::DeleteDelayMessage(unsigned int n, unsigned short s, unsigned short r)
 {
     int i;
@@ -5804,7 +5777,6 @@ int ccAISystem::DeleteDelayMessage(unsigned int n, unsigned short s, unsigned sh
     return num;
 }
 #pragma dont_inline reset
-// AI message thread: advances the clock and delivers queued messages each frame.
 void ccThAISystem(void* data)
 {
     ccTscb* tsm = (ccTscb*)data;
@@ -5823,7 +5795,7 @@ void ccThAISystemDelete(void*)
 {
     delete ccAISys;
 }
-// Pushes a message onto the front of the receiver's ring buffer, dropping the oldest when full.
+// Pushes to the front; drops the oldest when full
 int ccAISysMsgReceiveTop(ccAIEntry* receiver, ccAISysMsg* message)
 {
     int result;
@@ -5846,7 +5818,6 @@ int ccAISysMsgReceiveTop(ccAIEntry* receiver, ccAISysMsg* message)
     *mp = *message;
     return result;
 }
-// Appends a message to the receiver's ring buffer.
 int ccAISysMsgReceiveTail(ccAIEntry* receiver, ccAISysMsg* message)
 {
     int result;
@@ -5915,8 +5886,7 @@ int ccAISysMsgDeleteDelay(unsigned int n, unsigned short s, unsigned short r)
 {
     return ccAISys->DeleteDelayMessage(n, s, r);
 }
-// Carries out the accepted chat command for this frame. Returns 0 when the command leaves the
-// normal behaviour in charge.
+// Returns 0 when normal behaviour continues
 int ccAI::ChatCommandExecute()
 {
     ccChar* tp;
@@ -6035,7 +6005,7 @@ int ccAI::ChatCommandExecute()
         }
         break;
     case 19:
-        // Use the ocarina once no other member is already doing so.
+        // Ocarina, unless another member is using it
         if (!ocarinaUseFlag && eventMng->puppetShow != 1 && !ccAISys->SearchHistoryMessage(7, 90) && !ccAISys->SearchQueued(7)) {
             if (bp->skillID == 1) {
                 StopNormalAttack();
@@ -6063,7 +6033,7 @@ int ccAI::ChatCommandExecute()
     }
     return 1;
 }
-// Comments on the enemy being engaged. Returns which kind of line was chosen, or 0 for none.
+// Returns the kind of line, 0 for none
 int ccAI::ChatMessageAttackTarget(ccChar* tp)
 {
     int result;
@@ -6123,7 +6093,7 @@ int ccAI::ChatMessageAttackTarget(ccChar* tp)
     }
     return result;
 }
-// Message tables are indexed by character ID; ID 1 switches to row 18 once talkNum[1] is set.
+// Row in the per-character message tables
 int ccAI::MessageIndex()
 {
     int id;
@@ -6326,8 +6296,7 @@ void ccAI::ChatMessageVictory()
         ChatMessage(victoryMessages[MessageIndex()][m], 0, 0, 0);
     }
 }
-// Idle chatter outside battle. Characters 11 and 12 may instead remark on another member's
-// level or weapon.
+// Idle chatter outside battle
 void ccAI::ChatMessageNeutral()
 {
     ccSpcChar* bp;
@@ -6529,7 +6498,6 @@ void ccAI::ChatMessageEnteredTown()
         }
     }
 }
-// Acknowledges chat command cmd with the line that fits it.
 void ccAI::ChatMessageChatCmdAccept(int cmd)
 {
     switch (cmd) {
@@ -6571,8 +6539,7 @@ void ccAI::ChatMessageChatCmdAccept(int cmd)
         break;
     }
 }
-// Comments on every third hit taken. When the hit leaves HP under a third, schedules the delayed
-// 0x10016 note to itself; a light hit cancels it.
+// Every third hit; low HP queues note 0x10016, light hits cancel it
 void ccAI::ChatMessageDamage(int dmg)
 {
     ccSpcChar* bp;
@@ -6615,7 +6582,7 @@ void ccAI::ChatMessageDamage(int dmg)
         DeleteDelay(0x10016, sysMsg.id, sysMsg.id);
     }
 }
-// Comments on every third hit dealt: a guarded attribute, or how large the damage was.
+// Every third hit dealt
 void ccAI::ChatMessageAttack(ccChar* tp, int dmg, int sid)
 {
     ccSpcChar* bp;
@@ -6745,7 +6712,7 @@ void ccAI::ChatMessageAssignAccept()
         ChatMessage(chatCmdAssignAcceptMessages[MessageIndex()], 0, 0, 0);
     }
 }
-// Remarks on a status ailment just received and restarts the delayed 0x10012 note to itself.
+// Restarts the delayed 0x10012 note to itself
 void ccAI::ChatMessageConditionModify(int sid)
 {
     ccSpcChar* bp;
@@ -6962,7 +6929,7 @@ void ccAI::ChatMessageWalkingTalk()
             tt = 0;
         }
         else {
-            // Pick another party member to address, giving up after five draws.
+            // Pick another member; give up after five draws
             do {
                 tt = (rand() >> 3) % pn;
                 i++;
@@ -6978,7 +6945,7 @@ found:;
         ChatMessage(walkingTalkMessages[MessageIndex()][(rand() >> 3) % 3], CharName(getPartyMenberChar(tt)), 0, 0);
     }
 }
-// Chooses this frame's target. Returns 1 when the mode changed.
+// Picks the target; returns 1 if the mode changed
 int ccAI::Reconnoiter()
 {
     int result;
@@ -7156,7 +7123,7 @@ void ccAI::ChangeStrategyCMD(int n)
     strategyCMD = n;
     strategy = n;
 }
-// The party leader keeps the commanded strategy.
+// The leader keeps the commanded strategy
 void ccAI::ChangeStrategy(int n)
 {
     if (((ccSpcChar*)bodyPtr)->SpcListNum) {
@@ -7167,7 +7134,7 @@ int ccAI::CheckTargetConditionBySkill(ccChar* tp, int sid)
 {
     return ccCheckTargetConditionBySkill(tp, sid);
 }
-// Schedules skill sid, cast or from an item, on the nearest enemy that does not have it yet.
+// By skill or item, on the nearest enemy without sid
 int ccAI::DebuffForUnusedEnemy(int sid)
 {
     int si;
@@ -7209,7 +7176,6 @@ int ccAI::DebuffForUnusedEnemy(int sid)
     }
     return 0;
 }
-// As DebuffForUnusedEnemy, for the nearest ally.
 int ccAI::BuffForUnusedFellow(int sid)
 {
     int si;
@@ -7253,7 +7219,6 @@ int ccAI::BuffForUnusedFellow(int sid)
 }
 extern int SelectAttackSkillResult;
 
-// Inferred helper; counts the known skills of one type that the character can afford.
 static inline int UsableSkillNum(ccAI* ai, int stype)
 {
     int sid;
@@ -7272,14 +7237,12 @@ static inline int UsableSkillNum(ccAI* ai, int stype)
     return result;
 }
 
-// Inferred inline accessor; the name is ours.
 static inline int MaxSPOf(ccChar* character)
 {
     return character->maxSP;
 }
 
-// Ranks the four strongest affordable attacks against tp and picks one; the choice is left in
-// SelectAttackSkillResult. Returns 1 for a skill, 2 for an item, and -1 for none.
+// Returns 1 skill, 2 item, -1 none; choice in SelectAttackSkillResult
 int ccAI::SelectAttackSkill(ccChar* tp)
 {
     class SP {
@@ -7557,8 +7520,7 @@ int ccAI::CheckSkillMask()
 {
     return skillMask;
 }
-// Estimates the damage of skill sid from p on tp, scaled by how well the skill suits p's job.
-// Also records whether the skill hits tp's weak or guarded attribute.
+// Damage estimate scaled by job fit; flags weak/guarded attribute
 int ccSkillDamageValue(ccChar* p, ccChar* tp, int sid)
 {
     int dmg;
@@ -7703,7 +7665,7 @@ int ccSkillDamageValue(ccChar* p, ccChar* tp, int sid)
     }
     return dmg;
 }
-// Finds another party member allowed and able to use skill sid, by casting or by item.
+// Another member who can use sid, by skill or item
 ccChar* ccAI::CheckSkillOtherSPC(int sid)
 {
     ccSpcChar* tp;
@@ -7757,7 +7719,7 @@ ccChar* ccAI::CheckSkillOtherSPC(int sid)
     }
     return 0;
 }
-// Finds another party member able to heal hp points by skill or item.
+// Another member who can heal hp, by skill or item
 ccChar* ccAI::CheckHealSkillOtherSPC(int hp)
 {
     ccSpcChar* tp;
@@ -7791,7 +7753,7 @@ ccChar* ccAI::CheckHealSkillOtherSPC(int hp)
     }
     return 0;
 }
-// Finds a boss on the field; n == 0 also accepts type-0x40 enemies that were not spawned by another.
+// With n 0, also type-0x40 enemies with no spawner
 ccChar* ccAI::CheckBossEntry(int n)
 {
     int targetType;
@@ -7817,7 +7779,7 @@ ccChar* ccAI::CheckBossEntry(int n)
     }
     return result;
 }
-// True when request n about tp, or its answer, is already queued or was handled recently.
+// True if request n about tp is queued or recent
 int ccAI::CheckSolution(int n, ccChar* tp)
 {
     int nm;
@@ -7859,7 +7821,7 @@ int ccAI::CheckSolution(int n, ccChar* tp)
     }
     return 0;
 }
-// Returns the class of the first heal, cure or revive request already queued for this character.
+// Class of the first queued heal, cure or revive request
 int ccAI::CheckHealingSchedule()
 {
     unsigned short m;
@@ -7909,7 +7871,6 @@ int ccAI::CheckSchedule()
     }
     return 0;
 }
-// Queues a delayed note to this character's own queue about tp.
 int ccAI::SysMsgFromMeToMe(int n, ccChar* tp, int t, int p, ccChar* pp)
 {
     int nm;
@@ -7962,8 +7923,7 @@ int ccAI::ChatCommandHealPlz()
     }
     return result;
 }
-// Schedules a revival (skill 180 or an item casting it) for a dead party member, or asks
-// another member to do it. Returns 1 when it acts itself.
+// Returns 1 if it acts itself
 int ccAI::ResurrectSPC()
 {
     int i;
@@ -7973,7 +7933,7 @@ int ccAI::ResurrectSPC()
     ccSpcChar* op;
     ccSpcChar* tp;
     ccCondition* cd;
-    int item; // not in the retail locals; retail reads the helper flag once
+    int item; // Not a retail local
 
     if (selfFlag) {
         return 0;
@@ -8024,8 +7984,7 @@ int ccAI::ResurrectSPC()
     }
     return 0;
 }
-// Schedules healing for target, or for the member with the lowest HP under rate percent when
-// target is null, by skill, by item, or by asking another member. Returns 1 when it acts itself.
+// Null target: lowest HP under rate percent; 1 if it acts itself
 int ccAI::HealSPC(ccChar* target, float rate)
 {
     int i;
@@ -8037,7 +7996,7 @@ int ccAI::HealSPC(ccChar* target, float rate)
     ccSpcChar* cp;
     ccSpcChar* op;
     ccCondition* cd;
-    int item; // not in the retail locals; retail reads the helper flag once
+    int item; // Not a retail local
 
     mhp = 9999;
     tp = 0;
@@ -8108,7 +8067,7 @@ int ccAI::HealSPC(ccChar* target, float rate)
     }
     return 1;
 }
-// Out of battle: tries each kind of recovery in priority order and reports whether one was started.
+// Out of battle; returns 1 if a recovery started
 int ccAI::HealPlzNormalMode()
 {
     if (CureOnlyCharmConfusionOtherSPC()) {
@@ -8168,7 +8127,7 @@ int ccAI::HealPlzBattleMode()
     }
     return 0;
 }
-// True when p is not on the same map cell as the last beacon of the current route.
+// True when p is off the last beacon's cell
 int ccAI::CheckGoalBeaconPos(float* p)
 {
     sceVu0FVECTOR t;
@@ -8188,7 +8147,6 @@ int ccAI::CheckGoalBeaconPos(float* p)
     }
     return 0;
 }
-// Casts a ray between the two characters at three quarters of this character's height.
 float ccAI::CheckEyeLineToTarget(ccChar* tp)
 {
     sceVu0FVECTOR a;

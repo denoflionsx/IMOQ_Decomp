@@ -413,7 +413,7 @@ void ccEnemyU::action()
     }
 }
 
-// FAKEMATCH: provisional declarations alter MWCC literal ordering.
+// FAKEMATCH
 void ccEnemyU::moveEU()
 {
     int* ldircP;
@@ -582,7 +582,6 @@ void ccEnemyU::moveEU()
             switch (eneId) {
             case 245:
                 if (atkCnt == 0) {
-
                     dirc[2] = mdirc[2] = targetDirc;
                 }
                 if (atkCnt < 32 && targetDist > tParam->atkRangeA) {

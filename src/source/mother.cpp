@@ -2,7 +2,7 @@
 #include "mwUtils_PS2.h"
 #include "source/namemsg.h"
 
-// volumeNum uses full-address loads, not gp-relative addressing.
+// Not gp-relative in retail
 int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 1;
 
 #include "source/camera.h"
@@ -33,7 +33,7 @@ public:
     void ResetPause();
 };
 
-// Overlay load addresses follow the exception table.
+// Overlay load addresses follow the exception table
 extern void* __overlay_info[];
 
 void ccThCamera(void* data);
@@ -132,7 +132,6 @@ static inline void DecFlip(ccLayer* l)
     }
 }
 
-// Wakes the paused threads and restores flipping. The name is ours.
 static inline void WakeFlipOn(ccGame* g)
 {
     ccWakeAllThread();
@@ -303,7 +302,6 @@ void ccGame::ChangeArea(int a, int n)
     }
 }
 
-// Fades the whole 512x384 screen. The name is ours.
 static inline int FadeScreen(int t, int c0, int c1)
 {
     return game->fade->EntryFade(t, c0, c1, 0.0f, 0.0f, 512.0f, 384.0f);
@@ -438,7 +436,7 @@ static void ccThMotherDelete(void* data)
     delete eventMng;
 }
 
-// Places the font cursor in character cells. The name is ours.
+// In character cells
 static inline void SetCharPos(ccFont* f, float x, float y)
 {
     f->dx = x * f->sx;
@@ -451,7 +449,7 @@ void ccThMother(void* data)
     int fn;
     ccFont* fb;
     ccTscb* evTscb;
-    // FAKEMATCH: holding the pad test in a local colors it after the status load and the shared 1.
+    // FAKEMATCH: local
     int on;
 
     tsm = (ccTscb*)data;
@@ -520,7 +518,7 @@ restart:
                 FlipOff(game);
                 evTscb->mask &= ~2;
                 ccSleepThread(evTscb);
-                // FAKEMATCH: the dead statements shift arena state for EntryFade's float order.
+                // FAKEMATCH
                 (void)0;
                 (void)0;
                 fn = game->fade->EntryFade(1, 0, 0x58000000, 0.0f, 0.0f, 512.0f, 384.0f);

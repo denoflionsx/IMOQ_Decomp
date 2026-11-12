@@ -34,8 +34,7 @@
 
 extern "C" int _AnimateFrame__5ccAnmFUi(ccAnm* anm, unsigned int frame);
 
-// A ccChar member missing from the shared header, which would shift other
-// files' float order if declared there.
+// Declaring it in the header shifts other files' float order
 extern "C" void CalcReal__6ccCharFi(ccChar* ch, int n);
 extern "C" void ClearCondition__6ccCharFv(ccChar* ch);
 
@@ -49,7 +48,7 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int n, float radius);
 
 class ccBossBlur {  // size 0x30
 public:
-    /* 0x00 */ char unk_00[0x30];  // see boss01.cpp
+    /* 0x00 */ char unk_00[0x30]; // Layout in boss01.cpp
 };
 
 class ccBossEffCinemaFade;
@@ -68,7 +67,7 @@ extern ccBossEffManager* _g_bossEffManager;
 
 extern ccSkillParam BossSkillTbl[61];
 
-// A ccChar overload missing from the shared header.
+// Overload missing from the shared header
 extern "C" int CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(ccChar* ch, ccChar* t, ccSkillParam* s, float mag, int h);
 
 void ccThBoss01(ccTscb* tscb);
@@ -107,8 +106,7 @@ void ccSetFileListBoss(int bn)
     ccAddFileListOne(&bossEffect);
 }
 
-// FAKEMATCH: defined here because its literals' MWCC float-order state follows
-// the definition point; the original location is unknown. The name is ours.
+// FAKEMATCH: definition point
 inline void SetStageFrame(ccLayer* l)
 {
     l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
@@ -255,7 +253,6 @@ void ccBossAfterImageEx::Release()
     memset(&m_eai, 0, sizeof(ENTRYAFTERIMAGE_T));
 }
 
-// The names are ours.
 inline ccDrawEnv* EnvOf()
 {
     return ccDrawEnv::active;
@@ -427,7 +424,6 @@ ccBoss::~ccBoss()
     ReleaseAfterImage();
 }
 
-// Takes the menu last so it is loaded before the value. The name is ours.
 inline void SetForbid(short f, ccMenuCtrl* m)
 {
     m->forbid = f;
@@ -623,8 +619,7 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
 
     _index = index;
     pattern = patTbl[index++];
-    // FAKEMATCH: an and af are unread; their initializations affect register
-    // allocation. Their original use is unresolved.
+    // FAKEMATCH: unread
     an = 0;
     af = 1;
     moveSpd = 0.0f;
@@ -1069,7 +1064,7 @@ int ccBoss::IsValidArea(float* _posP)
     float x;
     float y;
     sceVu0FVECTOR _pos;
-    // FAKEMATCH: a shared constant local loads 3000.0f first; DWARF does not list it.
+    // FAKEMATCH: shared constant
     const float w = 3000.0f;
 
     ccTransPosP2W(_pos, _posP);
@@ -1693,7 +1688,6 @@ static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skill
     return result;
 }
 
-// The name is ours.
 inline int IsEraseTarget(ccBoss* b)
 {
     return b->m_bEraseTarget;
@@ -1713,7 +1707,6 @@ int ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skillParam)
     return result;
 }
 
-// Inlined into the skill-ID overload below and never emitted.
 static inline int ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* skillParam)
 {
     int result;

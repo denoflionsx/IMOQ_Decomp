@@ -62,7 +62,7 @@ public:
 }; /* size 0xC0 */
 typedef char check_size_ccEffect[sizeof(ccEffect) == 0xC0 ? 1 : -1];
 
-// A running skill; effect elements read its target position.
+// Running skill; effect elements read its target position
 class ccSkill {
 public:
     /* 0x00 */ int ID;
@@ -101,16 +101,15 @@ typedef char check_size_ccSkill[sizeof(ccSkill) == 0xB0 ? 1 : -1];
 
 int ccSkillEntryCheck(ccSkill* ptr);
 
-// The VU0 zero register, stored as a vector clear.
+// Stores vf0: (0, 0, 0, 1)
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
-// The same clear as a function. The name is ours.
 static inline void ClearVector(float* v)
 {
     ZERO_VECTOR(v);
 }
 
-// Fade, scale and movement animation shared by every skill effect element.
+// Fade, scale and movement shared by effect elements
 class ccAnimateObject {
 public:
     /* 0x00 */ float m_startFade;
@@ -161,7 +160,6 @@ public:
         m_fadeAccel = 0.0f;
     }
     void SetFade(float s, float e, float t);
-    // Inferred inline API; the name is ours.
     void SetScale(float s)
     {
         m_scale[0] = m_scale[1] = m_scale[2] = s;
@@ -210,7 +208,7 @@ public:
 }; /* size 0x190 */
 typedef char check_size_ccEffectElement[sizeof(ccEffectElement) == 0x190 ? 1 : -1];
 
-// Owns every live effect element and runs them each frame.
+// Owns the live effect elements; runs them each frame
 class ccEffectElementManager {
 public:
     /* 0x000 */ ccEffectElement* m_effTbl[1024];
@@ -221,7 +219,6 @@ public:
     ~ccEffectElementManager();
     void Main();
 
-    // Inferred inline API; the name is ours.
     static ccEffectElementManager* GetInstance()
     {
         if (!m_instance) {
@@ -229,7 +226,6 @@ public:
         }
         return m_instance;
     }
-    // Stores an element in the first free slot. The name is ours.
     bool Entry(ccEffectElement* eff)
     {
         int no = -1;
@@ -249,7 +245,7 @@ public:
 }; /* size 0x1000 */
 typedef char check_size_ccEffectElementManager[sizeof(ccEffectElementManager) == 0x1000 ? 1 : -1];
 
-// An element that draws itself after it moves.
+// Draws itself after it moves
 class ccDrawElement : public ccEffectElement {
 public:
     ccDrawElement()
@@ -261,7 +257,7 @@ public:
 }; /* size 0x190 */
 typedef char check_size_ccDrawElement[sizeof(ccDrawElement) == 0x190 ? 1 : -1];
 
-// An element that runs a list of draw elements.
+// Runs a list of draw elements
 class ccMoveElement : public ccEffectElement {
 public:
     /* 0x190 */ ccDrawElement* m_drawElmTbl[256];
@@ -475,7 +471,6 @@ public:
     /* 0x1A0 */ float m_fadeLimit;
 
     ccMagicCircleElement(int attr);
-    // Inferred inline APIs; the names are ours.
     void SetScaleRamp(float spd, float limit)
     {
         m_scaleSpd = spd;
@@ -486,7 +481,6 @@ public:
         m_fadeLimit = limit;
         m_fadeSpd = spd;
     }
-    // Fades toward limit over the given number of frames. The name is ours.
     void FadeOut(float limit, float frames)
     {
         m_fadeLimit = limit;

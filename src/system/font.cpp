@@ -51,7 +51,7 @@ static short englishFontOfsS[128] = {
 
 void vLineSend();
 
-// "#0" and "#1" in a message expand to these. The names are ours.
+// "#0" and "#1" in messages expand to these
 inline char* PlName()
 {
     return saveData->plName;

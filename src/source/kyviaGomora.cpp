@@ -27,7 +27,6 @@ extern ccParticleForceFieldParam GomoraGeneratorForceField[];
 extern ccParticleGeneratorParam GomoraAuraGenerator[];
 extern ccParticleForceFieldParam GomoraAuraGeneratorForceField[];
 
-// Inferred inline API; the name is ours.
 inline void SetSyncPos(ccParticleGenerator* gp, float* p)
 {
     gp->syncPosType = 0;
@@ -66,7 +65,6 @@ void effSkillStart(ccChar* ch, int sid, int a, int b);
 void ccSkillRequestParam(ccChar* ch, ccChar* tg, int sid, int param);
 void ccItemSkillRequest(ccChar* ch, ccChar* tg, int sid, int param);
 
-// Inferred inline API and copy type; their names are ours.
 struct Vec4 {
     float v[4];
 };
@@ -98,7 +96,7 @@ static signed short* Gomora4_1[4] = { GomoList4_11, GomoList4_12, GomoList2_21, 
 static signed short* Gomora4_2[4] = { GomoList4_21, GomoList4_22, GomoList4_23, 0 };
 static signed short* Gomora4_3[4] = { GomoList2_21, GomoList2_22, GomoList2_23, 0 };
 static signed short* Gomora4_EX[3] = { GomoList4_EX_1, GomoList4_EX_2, 0 };
-// Small enough for main's .sdata.
+// Small enough for .sdata
 static signed short** AllGomoraList_1[2] = { Gomora1, 0 };
 static signed short** AllGomoraList_2[3] = { Gomora2_1, Gomora2_2, 0 };
 static signed short** AllGomoraList_4[5] = { Gomora4_1, Gomora4_2, Gomora4_3, Gomora4_EX, 0 };
@@ -254,7 +252,6 @@ void kyviaGomora::GomoraInit(int kLv)
     bossCamSW = 0;
 }
 
-// Returns this slave's entry in the current move list.
 int kyviaGomora::GetAttribute()
 {
     signed short* List;
@@ -263,8 +260,7 @@ int kyviaGomora::GetAttribute()
     return List[slaveID];
 }
 
-// Starts the slave from its move list entry: sets its parameters and attack wait by
-// attribute, then places it next to the core (final form) or on a departure path.
+// Set up by attribute; starts at the core or a departure path
 int kyviaGomora::StartInit()
 {
     float DmyPos[4];
@@ -521,7 +517,6 @@ void kyviaGomora::Affect()
     }
 }
 
-// Inferred transition API; the name is ours.
 static inline void ChangeActionAndSlow(ccBoss* boss, int action, int forbid, int anm)
 {
     boss->ChangeAction(action, forbid, anm);
@@ -834,7 +829,7 @@ void kyviaGomora::Move()
     }
 }
 
-// Moves along the departure path; returns 1 once it is finished.
+// Returns 1 when the departure path is finished
 int kyviaGomora::DepartureMove()
 {
     if (KyviaExFlg) {
@@ -877,7 +872,6 @@ void kyviaGomora::NextGList()
     }
 }
 
-// Selects move list num for the current level when it exists.
 void kyviaGomora::ListStepUp(int num)
 {
     switch (KyviaLV) {
@@ -1024,7 +1018,7 @@ void kyviaGomora::ActionDecision()
     endFlg = 2;
 }
 
-// Strengthens the aura as the attack wait runs down: below 80%, 50%, and 30% of AtkTime.
+// Aura strengthens as the attack wait runs down
 void kyviaGomora::TimeAuraCount()
 {
     if (0.3 * AtkTime > AtkWait && AuraLv == 2) {
@@ -1049,8 +1043,7 @@ void kyviaGomora::TimeAuraCount()
     }
 }
 
-// Counts down the attack wait and, when it expires, attacks by attribute:
-// 0 a ripple skill, 1 and 2 a random item skill, 3 a charge.
+// Attribute: 0 ripple skill, 1/2 random item skill, 3 charge
 void kyviaGomora::CheckCountAtkTime()
 {
     int num;
@@ -1134,7 +1127,7 @@ void kyviaGomora::CheckCountAtkTime()
     }
 }
 
-// Picks a random target; falls back to the first living player.
+// Falls back to the first living player
 ccChar* kyviaGomora::RndTarget()
 {
     ccChar* target;
@@ -1170,7 +1163,7 @@ retry:
     return target;
 }
 
-// Picks a random skill ID from the support (1) or debuff (2) list.
+// type: 1 support, 2 debuff
 int kyviaGomora::GetRndSkill(int type)
 {
     int skill;
@@ -1220,7 +1213,6 @@ void kyviaGomora::MoveGomora()
     }
 }
 
-// Fades the slave in (states 1 and 5) or out (state 6, or while dying).
 void kyviaGomora::FadeGomora()
 {
     if (!timeFlg) {
@@ -1277,7 +1269,7 @@ void kyviaGomora::SwitchActionPattern()
     }
 }
 
-// Places the slave on the Catmull-Rom spline at SetT, or at time when SetT is 0.
+// Catmull-Rom at SetT, or at time when SetT is 0
 void kyviaGomora::MoveSpline(float* point1, float* point2, float* point3, float* point4, float SetT)
 {
     float b1;
@@ -1302,8 +1294,7 @@ void kyviaGomora::MoveSpline(float* point1, float* point2, float* point3, float*
     pos[3] = 1.0f;
 }
 
-// Picks a new orbit path: a random point around DiscPos, then one of four random
-// offset patterns scaled by level and step.
+// Random point near DiscPos, then one of four offset patterns
 void kyviaGomora::SetSpPoint()
 {
     float InitPos[4];
@@ -1499,7 +1490,7 @@ void kyviaGomora::SetSpPoint()
     }
 }
 
-// Builds the attack path from the current position to AtkTarPos.
+// Attack path from the current position to AtkTarPos
 void kyviaGomora::SetAtkPoint()
 {
     float RndVec[4];
@@ -1533,4 +1524,3 @@ void kyviaGomora::SetMasterPos(float (*POS)[4])
     sceVu0CopyVector(pos, *CorePos);
     sceVu0AddVector(pos, pos, OffSet);
 }
-

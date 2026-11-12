@@ -60,7 +60,7 @@ public:
         m_exit = 0;
     }
 
-    // Holds the current parameters while the blur fades out. The name is ours.
+    // Fades out from the current parameters
     void Disable()
     {
         m_enabled = 0;
@@ -77,7 +77,7 @@ inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
 
 class ccEffect {
 public:
-    /* 0x00 */ char unk_00[0x60]; // not reconstructed yet
+    /* 0x00 */ char unk_00[0x60]; // Unknown
     /* 0x60 */ unsigned char distSW : 1;
     unsigned char dispSW : 1;
     unsigned char pauseSW : 1;
@@ -202,7 +202,6 @@ inline void DelLight(ccLight* l)
     cc3d->lightGrp.DelGrp(l);
 }
 
-// Places a coordinate frame at pos. The name is ours.
 inline void SetCoordPos(ccCoord* c, float* pos)
 {
     sceVu0UnitMatrix(c->matrix);
@@ -210,7 +209,7 @@ inline void SetCoordPos(ccCoord* c, float* pos)
     c->matCalcSW = 1;
 }
 
-// Points the event camera at vp from offset, rotated by d. The name is ours.
+// Event camera views vp from offset rotated by d
 inline void MagicCamera(float* vp, float* d, float* offset)
 {
     sceVu0FMATRIX mat;
@@ -299,7 +298,7 @@ ccBoss06::ccBoss06()
 {
     SetBaseParam(ccGetBossParam(5), &param);
     {
-        // FAKEMATCH: the local copy loads this before the table address, as retail does.
+        // FAKEMATCH: local this
         ccBoss06* b = this;
 
         b->actAnmTbl = BOSS06AnmTbl;
@@ -379,7 +378,7 @@ int ccBoss06::ExecPatternIndex(int* _patTbl, int _index)
 
     index = _index;
     pattern = _patTbl[index++];
-    // The restart shares this otherwise unused flag's constant.
+    // Otherwise unused
     af = 1;
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
@@ -817,7 +816,7 @@ void ccBoss06::OnThinkEscape()
         else {
             md = 1.5707964f + targetDirc;
         }
-        // The game never wraps a direction above pi.
+        // Retail never wraps above pi
         if (md > 3.1415927f) {
             md = md; // FAKEMATCH
         }
@@ -916,7 +915,7 @@ void ccBoss06::OnThinkBackDash()
 
     if (actCount++ == 0) {
         EraseCmndTarget();
-        // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
+        // FAKEMATCH
         struct zzSw_0 {
             int a;
         };
@@ -1152,7 +1151,7 @@ void ccBoss06::OnThinkWave()
             break;
         }
         if (frameNow == 40) {
-            // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
+            // FAKEMATCH
             struct zzSw_0 {
                 int a;
             };
@@ -1380,7 +1379,7 @@ void ccBoss06::OnThinkEpitaphWave()
         }
         if (actCount++ == 0) {
             ccBossEffWaveShockCreate(pos, dirc, 2.0f);
-            // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
+            // FAKEMATCH
             struct zzSw_0 {
                 int a;
             };

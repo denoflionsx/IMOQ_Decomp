@@ -53,7 +53,7 @@ extern char* TownCCS[5];
 extern char* TownDCCS[5];
 extern char* tobjName[5];
 
-// Generation overrides use 0xFF to retain a rolled value; dungeonSize uses zero.
+// 0xFF keeps the rolled value; dungeonSize uses 0
 WORDPARAM word_a1[29] = {
     { "Bursting", 0, 900, 0xFF, 0, 0xFF, 0xFF, 1, 1, 0xFF, 0xFF, 0xFF },
     { "Hidden", 1, 900, 0xFF, 0, 0xFF, 0xFF, 0, 1, 0xFF, 0xFF, 0xFF },
@@ -395,7 +395,7 @@ WORDPARAM word_c4[25] = {
     { "Knights", 301, 930, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
 };
 
-// Floors and rooms per floor for each dungeon size.
+// Indexed by dungeon size
 DUNGEON_INFO dungeonData[11] = {
     { 2, 5 }, { 2, 5 }, { 2, 7 }, { 3, 7 }, { 3, 9 }, { 4, 7 }, { 4, 9 }, { 4, 11 }, { 5, 7 }, { 5, 9 }, { 5, 11 },
 };
@@ -655,7 +655,7 @@ static int eventAreaInfoNum = sizeof(eventAreaInfo) / sizeof(EVENTAREA_INFO);
 WORLD_MAN* worldman = new WORLD_MAN;
 int randcnt;
 
-// Linear congruential generator behind all field and dungeon generation.
+// Drives all field and dungeon generation
 unsigned int fieldrand(unsigned int range)
 {
     randcnt++;
@@ -663,7 +663,7 @@ unsigned int fieldrand(unsigned int range)
     return seed % range;
 }
 
-// VU0 conversion to signed 12-bit fixed point.
+// VU0 float to signed 12-bit fixed point
 inline long Ftoi12(float f)
 {
     long fixed_point;
@@ -1355,7 +1355,7 @@ void WORLD_MAN::Enter(float* pos)
                 switch (eventAreaNumber) {
                 case 27:
                     game->ChangeArea(1, 1);
-                    // Fall through.
+                    // Fall through
                 case 46:
                     game->ChangeArea(1, 2);
                     break;
@@ -1408,7 +1408,7 @@ void WORLD_MAN::GetCenter(float* c)
     sceVu0CopyVector(c, centerPos);
 }
 
-// Copies the fields of wp2 that are set; 0xFF (or 0 for dungeonSize) means unset.
+// 0xFF (dungeonSize: 0) means unset
 static void CopyWordParam(WORDPARAM* wp, WORDPARAM* wp2)
 {
     if (wp2->fieldType != 0xFF) {
@@ -1439,7 +1439,6 @@ static void CopyWordParam(WORDPARAM* wp, WORDPARAM* wp2)
         wp->circleOfs = wp2->circleOfs;
     }
 }
-// Field types 0-4 allow weather 0-3, 7-10 allow 0-7, and 5-6 remap 8 and 9 to 4 and 5.
 static inline int CheckWeather(int fieldType, int weather)
 {
     switch (fieldType) {
@@ -1476,9 +1475,7 @@ static inline int CheckWeather(int fieldType, int weather)
     return weather;
 }
 
-// Seeds the generator from an area's three keywords and rolls its parameters. The
-// keywords' own parameters then override the rolls in ascending priority, and event
-// areas override them again.
+// Keywords seed the rolls; keyword parameters, then event areas, override them
 void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
 {
     int i;

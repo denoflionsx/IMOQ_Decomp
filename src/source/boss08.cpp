@@ -50,17 +50,17 @@ class ccParticleGeneratorParam;
 
 class ccParticleForceFieldParam {
 public:
-    /* 0x00 */ char unk_00[0x20]; // not reconstructed yet
+    /* 0x00 */ char unk_00[0x20]; // Unknown
 }; /* size 0x20 */
 
-// Only the members this file uses.
+// Partial
 class ccParticleGenerator {
 public:
     /* 0x00 */ ccParticleGeneratorParam* param;
     /* 0x04 bit 0 */ unsigned char distSW : 1;
-    /* 0x05 */ char unk_05[0x5B]; // not reconstructed yet
+    /* 0x05 */ char unk_05[0x5B]; // Unknown
     /* 0x60 */ sceVu0FVECTOR pos;
-    /* 0x70 */ char unk_70[0x90]; // not reconstructed yet
+    /* 0x70 */ char unk_70[0x90]; // Unknown
 
     ccParticleGenerator(ccParticleGeneratorParam* gen, ccParticleForceFieldParam* ff0, ccParticleForceFieldParam* ff1, ccParticleForceFieldParam* ff2,
                         ccParticleForceFieldParam* ff3);
@@ -124,7 +124,7 @@ inline void SetForbidChatExcept(short f, ccMenuCtrl* m)
     m->forbidChatExcept = f;
 }
 
-// Counts a timer down; true when it runs out. The name is ours.
+// Decrements *t; true when it hits zero
 inline int TimeUp(int* t)
 {
     if (*t && --*t <= 0) {
@@ -134,7 +134,6 @@ inline int TimeUp(int* t)
     return 0;
 }
 
-// A point on the cubic Bezier curve a-b-c-d at time t. The name is ours.
 inline void Bezier3(float* out, float* a, float* b, float* c, float* d, float t)
 {
     float T = 1.0f - t;
@@ -245,7 +244,6 @@ public:
     void _BeginBlink(int count, unsigned int color);
     void _InitPress();
 
-    // Launches the first num idle seeds. The name is ours.
     void ShotSeed(int num)
     {
         ccBoss08Seed* tbl = m_seedTbl;
@@ -288,7 +286,7 @@ inline void MagicCamPos(float* cp, float* tpos, float d)
     ccTransPosP2W(cp, cp);
 }
 
-// Launches a seed along the rotation r at speed v, spinning randomly. The name is ours.
+// Along rotation r at speed v, with random spin
 inline void LaunchSeed(ccBoss08Seed* s, float* r, float v)
 {
     int rnd = rand() >> 3;
@@ -307,7 +305,7 @@ inline void LaunchSeed(ccBoss08Seed* s, float* r, float v)
     s->m_rotSpeed[2] = (rnd >> 8) & 0xF000;
 }
 
-// Starts a jump from pos 1000 units away along d, peaking 1000 units up. The name is ours.
+// Jumps 1000 units along d, peaking 1000 up
 inline void BeginJump(ccJumpData* j, float* pos, float d)
 {
     sceVu0FVECTOR p;
@@ -325,7 +323,6 @@ inline void BeginJump(ccJumpData* j, float* pos, float d)
     j->time = 0.0f;
 }
 
-// Opens stream n of the movie menu. The name is ours.
 inline void OpenStreamMenu(ccMenuCtrl* m, int n)
 {
     m->streamNum = 100;
@@ -335,7 +332,6 @@ inline void OpenStreamMenu(ccMenuCtrl* m, int n)
     m->firstTime = 1;
 }
 
-// Swings the camera position around the boss. The name is ours.
 inline void SwingCamera(float* cp, float r)
 {
     sceVu0FVECTOR v;
@@ -696,7 +692,6 @@ void ccBoss08::SendMessage(ccBoss08Seed* seedPtr, int msg)
         break;
     }
 }
-// Inferred inline setter; original name unknown.
 inline void ccBoss08::SetEntrySeedNum(int n)
 {
     m_entrySeedNum = n;
@@ -711,7 +706,7 @@ int ccBoss08::ExecPatternIndex(int* _patTbl, int _index)
 
     index = _index;
     pattern = _patTbl[index++];
-    // The restart shares this otherwise unused flag's constant.
+    // Otherwise unused
     af = 1;
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
@@ -916,7 +911,7 @@ void ccBoss08::OnThinkEscape()
         else {
             md = 1.5707964f + targetDirc;
         }
-        // The game never wraps a direction above pi.
+        // Retail never wraps above pi
         if (md > 3.1415927f) {
             md = md; // FAKEMATCH
         }

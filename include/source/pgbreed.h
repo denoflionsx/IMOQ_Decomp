@@ -10,7 +10,7 @@ class ccClump;
 class ccEntry;
 class ccStream;
 
-// How one food changes a grunty's growth parameters.
+// A food's effect on grunty growth
 class FOOD_PARAM {
 public:
     /* 0x0 */ signed short size;
@@ -21,7 +21,7 @@ public:
     /* 0xA */ signed short pure;
 }; /* size 0xc */
 
-// A grunty on the ranch or, once grown, in a field.
+// Grunty on the ranch or, once grown, in a field
 class ccPGuso : public ccGimmick {
 public:
     /* 0x1E0 */ ccClump* clumpB;

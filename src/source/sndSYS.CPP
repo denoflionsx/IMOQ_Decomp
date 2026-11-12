@@ -14,7 +14,7 @@
 #include "system/cdvd.h"
 #include "system/thread.h"
 
-// From the SDK's csl.h and modmsin.h.
+// From SDK csl.h and modmsin.h
 typedef struct {
     int sema;
     void* buff;
@@ -37,7 +37,7 @@ typedef struct {
     unsigned char ch[16];
 } sceHSynChStat;
 
-// From the SDK's libsdr.h.
+// From SDK libsdr.h
 typedef struct {
     int core;
     int mode;
@@ -52,7 +52,7 @@ int sceMSIn_Init(sceCslCtx* ctx);
 int sceMSIn_PutMsg(sceCslCtx* ctx, int port, unsigned int msg);
 }
 
-// sceCslMidiStream followed by a flag word.
+// A sceCslMidiStream plus a flag word
 typedef struct {
     unsigned int buffsize;
     unsigned int validsize;
@@ -72,7 +72,7 @@ public:
     /* 0x4 */ unsigned int spuAddr;
 }; /* size 0x8 */
 
-// Reconstructed sndbase bank-load request.
+// Bank-load request for sndbase
 class SND_DATALOAD {
 public:
     /* 0x00 */ unsigned int iopAddr;

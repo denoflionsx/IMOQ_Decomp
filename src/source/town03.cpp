@@ -26,10 +26,10 @@
 #include "system/sysview.h"
 #include "system/system.h"
 
-// Only the members and functions this file uses.
+// Only what this file uses
 class ccTexChunk {
 public:
-    /* 0x00 */ char unk_00[0x48]; // not reconstructed yet
+    /* 0x00 */ char unk_00[0x48]; // Unknown
 
     ccTexChunk(ccChunkIndex* texIndex, ccChunkIndex* clutIndex, ccTexChunkDesc* desc)
     {
@@ -102,11 +102,11 @@ extern "C" void Duplicate__5ccObjFUi(ccObj* o, unsigned int dup);
 
 static AIRSHIP* town03Ship;
 
-// The town map window origin on screen. The names are ours.
+// Town map window origin on screen
 static const float mapX = 340.0f;
 static const float mapY = 36.0f;
 
-// VU0 conversion to signed 12-bit fixed point.
+// VU0 float to fixed point, 12 fraction bits
 inline long Ftoi12(float f)
 {
     long fixed_point;
@@ -367,10 +367,9 @@ inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
     }
 }
 
-// The town map window. The name is ours.
 inline void SetMapFrame(ccLayer* l)
 {
-    // FAKEMATCH: the dead statements shift arena state for the SetFrame copy order.
+    // FAKEMATCH
     if (0) {
     }
     if (0) {
@@ -530,7 +529,6 @@ ROOTTOWN03::ROOTTOWN03()
     obj = (ccObj*)GetSubst(waterAnm[0], "OBJ_sr3wat00");
     ChangeTexOf(obj, texChunk, 0);
 }
-
 
 static ccObj* GetWaterObj(ccAnm* a)
 {
@@ -791,7 +789,7 @@ void ROOTTOWN03::DrawMap()
             }
             map[1]->SetAlpha(RT03ICONPOS[i].alpha);
             map[1]->MakePacket(0, 1);
-            // FAKEMATCH: the one-pass loop raises the alpha pointer's spill cost above i's, as in retail.
+            // FAKEMATCH: one-pass loop
             do {
                 if (RT03ICONPOS[i].alpha != 128) {
                     RT03ICONPOS[i].alpha += 4;
@@ -860,7 +858,6 @@ void ROOTTOWN03::DrawMap()
     map[0]->SendPacketS();
     map[1]->SendPacketS();
 }
-
 
 inline void SetUVOf(ccAnm* a, float u, float v, int n)
 {

@@ -6,8 +6,7 @@
 static u_long128 dmaBuff0[16] __attribute__((aligned(64)));
 static u_long128 dmaBuff1[16] __attribute__((aligned(64)));
 
-// The left stick's angle for each direction-button combination (bits 12-15
-// of the buttons, active low); 4 means none.
+// Stick angle per d-pad state (bits 12-15, active low); 4 = none
 static const float dircTbl[16] = {
     4.0f, 3.1415927f, -1.5707964f, -2.3561945f, 0.0f, 4.0f, -0.7853982f, 4.0f, 1.5707964f, 2.3561945f, 4.0f, 4.0f, 0.7853982f, 4.0f, 4.0f, 4.0f,
 };

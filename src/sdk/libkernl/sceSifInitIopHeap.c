@@ -23,7 +23,7 @@ int sceSifInitIopHeap(void)
             _bind = 0;
             break;
         }
-        // Delay before retrying the IOP heap server binding.
+        // Delay before retrying the bind
         for (i = 0x100000; i != -1; i--) {
         }
     }

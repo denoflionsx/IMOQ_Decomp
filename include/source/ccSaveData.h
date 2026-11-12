@@ -163,13 +163,13 @@ public:
     void SetSpcBaseMsg();
     void SetSpcItemTown();
     void SetTradeItemTown();
-    void NewGame(int f); // source/sdmng.cpp
+    void NewGame(int f);
     void LoadGame();
     void ConvGame();
 
     void CheckWriteBbs(int& th, int& msg);
 #ifdef CCSAVEDATA_SOUND_ENV
-    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    // FAKEMATCH: visibility guard
     void SetSoundEnv();
 #endif
 #if defined(CCSAVEDATA_EVENT_ENTRY) && !defined(SDMNG_IMPL)
@@ -227,7 +227,6 @@ public:
     }
 #endif
 #ifdef CCSAVEDATA_ENEMY_KILL
-    // Inferred inline APIs; their names are ours.
     void AddEnemyKill(int id)
     {
         enemyKillCount[id]++;
@@ -247,6 +246,6 @@ public:
 }; /* size 0x8530 */
 typedef char check_size_ccSaveData[sizeof(ccSaveData) == 0x8530 ? 1 : -1];
 
-extern ccSaveData* saveData; // source/dtmenu.cpp
+extern ccSaveData* saveData;
 
 #endif

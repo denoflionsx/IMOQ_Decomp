@@ -119,7 +119,7 @@ int __ieee754_rem_pio2(double x, double* y)
     SET_LOW_WORD(z, low);
     e0 = (int)((ix >> 20) - 1046);
     SET_HIGH_WORD(z, ix - ((int)e0 << 20));
-    // Split the scaled argument into three base-2^24 chunks.
+    // Split into three base-2^24 chunks
     for (i = 0; i < 2; i++) {
         tx[i] = (double)((int)(z));
         z = (z - tx[i]) * two24;

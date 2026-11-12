@@ -11,7 +11,7 @@
 
 typedef ccUngzip::huft huft;
 
-// newlib's stderr (only what fprintf needs).
+// Minimal newlib _reent for stderr
 struct __sFILE;
 struct _reent {
     /* 0x0 */ int _errno;
@@ -19,7 +19,7 @@ struct _reent {
     /* 0x8 */ __sFILE* _stdout;
     /* 0xC */ __sFILE* _stderr;
 };
-// The retail pointer uses .data, not small data.
+// In .data, not small data
 extern "C" _reent* _impure_ptr __attribute__((section(".data")));
 extern "C" int fprintf(__sFILE* fp, const char* fmt, ...);
 #define stderr (_impure_ptr->_stderr)
@@ -241,7 +241,7 @@ int ccUngzip::GetMethod(int)
     method = -1;
     magic[0] = (char)get_byte();
     magic[1] = (char)get_byte();
-    // The original compares the second magic byte with the old magic's first byte.
+    // Retail quirk: magic[1] is compared with OLD_GZIP_MAGIC[0]
     if ((magic[0] == ((char*)GZIP_MAGIC)[0] && magic[1] == ((char*)GZIP_MAGIC)[1]) || (magic[0] == ((char*)OLD_GZIP_MAGIC)[0] && magic[1] == ((char*)OLD_GZIP_MAGIC)[0])) {
         method = get_byte();
         if (method != DEFLATED) {

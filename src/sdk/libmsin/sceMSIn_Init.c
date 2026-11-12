@@ -20,7 +20,6 @@ typedef struct {
     unsigned char d[7];
 } sceMSInHsMsg; /* size 0x7 */
 
-// Each MIDI buffer starts with its allocation size and queued-byte count.
 typedef struct {
     /* 0x00 */ unsigned int buffsize;
     /* 0x04 */ unsigned int validsize;

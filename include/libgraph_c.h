@@ -3,7 +3,7 @@
 
 #include "eetypes.h"
 
-// Register records for C SDK calls; unused bitfields remain opaque.
+// For C SDK calls; unused bitfields stay opaque
 typedef struct {
     /* 0x00 bit 0 */ unsigned int EN1 : 1;
     /* 0x00 bit 1 */ unsigned int EN2 : 1;

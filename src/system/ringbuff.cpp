@@ -29,7 +29,7 @@ ccRingBufferTh::~ccRingBufferTh()
     CloseBuffer();
 }
 
-// Read straight from memory: one block covering everything from adrs up.
+// Reads straight from memory; one block from adrs up
 void ccRingBufferTh::OpenData(void* adrs)
 {
     CloseBuffer();

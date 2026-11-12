@@ -7,9 +7,8 @@
 
 #pragma exceptions on
 
-// Partial MSL exception types used by vector insertion.
+// Partial MSL exception types
 namespace std {
-
 class exception {
 public:
     exception()
@@ -89,8 +88,7 @@ public:
     }
 }; /* size 0xC */
 
-// Partial MSL locale declarations. The facet id's empty constructor leaves the
-// static initializer only its template guard; the unreferenced id is stripped.
+// Partial MSL locale; empty id() forces a guard-only static initializer
 class locale {
 public:
     class id {
@@ -110,7 +108,6 @@ template <class charT> locale::id ctype<charT>::id;
 
 template class ctype<wchar_t>;
 
-// Inlined MSL algorithm forms used by insertion.
 template <class InputIterator, class OutputIterator> inline OutputIterator copy(InputIterator first, InputIterator last, OutputIterator result)
 {
     for (; first < last; ++first, ++result) {
@@ -156,7 +153,7 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
     if (newsize <= newcap) {
         xp = &x;
         t1 = end() - position;
-        // Preserve a value that the backward shift would overwrite.
+        // May alias an element being shifted
         if (end() - (t1 - n) <= xp && xp < end()) {
             xp += n;
         }
@@ -169,8 +166,7 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
     else {
         olddata = data_;
         pos = position - olddata;
-        // FAKEMATCH: retail's library compiler fills this zero default as a branch-likely, which no available
-        // MWCC build emits; the asm spells that beqzl/addiu pair instead of `if (newcap == 0) newcap = 1;`.
+        // FAKEMATCH: branch-likely
         asm {
             .set noreorder
             beqzl newcap, nonzero
@@ -180,7 +176,7 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
         }
         while (newsize > newcap) {
             newcap = newcap < 0x1FFFFFFF ? 2 * newcap : 0x3FFFFFFF;
-            // FAKEMATCH: the same compiler leaves a nop at this join; the asm places it.
+            // FAKEMATCH: join nop
             asm { nop }
         }
         data_ = (T*)::operator new(newcap * sizeof(T));
@@ -203,5 +199,4 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
 }
 
 template class __vector_pod<unsigned int, allocator<unsigned int> >;
-
 }

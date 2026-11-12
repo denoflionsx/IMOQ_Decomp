@@ -2,7 +2,7 @@
 #include "libvu0.h"
 #include "math.h"
 
-// Rotation axis: cross two rows of m - I using the largest cofactor. Returns -1 for a degenerate axis.
+// Rotation axis of m; -1 if degenerate
 int EigenVector(float* t, float* v0, float (*m)[4])
 {
     float me[4][4];
@@ -38,7 +38,7 @@ int EigenVector(float* t, float* v0, float (*m)[4])
     return maxf < 1e-11f ? -1 : 1;
 }
 
-// Build an orthonormal basis with ev and t as its first two columns.
+// Orthonormal basis; ev and t are its first two columns
 void EigenVec2Mat(float (*smat)[4], float* ev, float* t)
 {
     float mv0[4];
@@ -59,7 +59,7 @@ void EigenVec2Mat(float (*smat)[4], float* ev, float* t)
     smat[0][2] = mv2[0];
     smat[1][2] = mv2[1];
     smat[2][2] = mv2[2];
-    // FAKEMATCH: the extra statement prevents automatic inlining.
+    // FAKEMATCH: blocks inlining
     (void)0;
 }
 
@@ -86,8 +86,7 @@ void m2a(float* a, float (*m)[4])
     }
 }
 
-// Axis and angle to matrix (Rodrigues): cos * I + sin * [axis] + (1 - cos) *
-// axis * axis^T.
+// Axis-angle to matrix (Rodrigues)
 void a2m(float (*m)[4], float* a)
 {
     float xyz[3][4];

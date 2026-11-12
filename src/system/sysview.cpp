@@ -31,7 +31,6 @@ void ccView::GetScreenClip(int* pos)
     sceVu0FTOI4Vector(pos, vec);
 }
 
-// Transform by m and convert to integer coordinates with VU0.
 inline void ccApplyMatrixFTOI0(int* ivec, float (*m)[4], float* fvec)
 {
     asm {

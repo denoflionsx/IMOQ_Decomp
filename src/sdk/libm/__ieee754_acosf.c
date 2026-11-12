@@ -19,7 +19,7 @@ float __ieee754_acosf(float x)
     const float one = 0x1.0p+0f;
     const float pi = 0x1.921fb4p+1f;
     const float pio2_hi = 0x1.921fb4p+0f;
-    // Nearest single-precision values for the endpoint sums.
+    // Rounded sums pi + 2*pio2_lo and pio2_hi + pio2_lo
     const float pi_rounded = 0x1.921fb6p+1f;
     const float pio2_rounded = 0x1.921fb6p+0f;
     const float pio2_lo = 0x1.4442dp-24f;
@@ -73,7 +73,7 @@ float __ieee754_acosf(float x)
 
         z = (one - x) * 0.5f;
         s = __ieee754_sqrtf(z);
-        // Recover the root residual after truncating its low twelve mantissa bits.
+        // Truncated root in df; c corrects it
         df = s;
         GET_FLOAT_WORD(idf, df);
         SET_FLOAT_WORD(df, idf & 0xFFFFF000);

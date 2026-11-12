@@ -58,7 +58,7 @@ public:
 }; /* size 0x110 */
 class ccSubstSearchTbl;
 
-void ccEntryCmnd(ccChar* cmnd); // source/gamectrl.cpp
+void ccEntryCmnd(ccChar* cmnd); // gamectrl.cpp
 int ccCheckParticleGenerator(ccParticleGenerator* gp);
 int ccBossEffAutoSamonRingCreate(float* pos, float* rot, float* prm, int n);
 extern ccParticleGeneratorParam g_leafDeadGen;
@@ -76,7 +76,7 @@ void ccSeOnNote(int code, char note);
 void ccHitMarkDisp(ccChar* v, ccChar* p);
 void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
 void ccBossEffThunderCreate(float* pos);
-extern ccChar* cmndPcRoot; // source/gamectrl.cpp
+extern ccChar* cmndPcRoot; // gamectrl.cpp
 int ccCalcTagPos(float (&pos)[4], int (&scr)[4], float* offset);
 void effSmokeRock(float* pos, float* rot, float scale, int num, int type, int life);
 void ccEnemyEffDust(float* lpos, int num, float scale);
@@ -84,7 +84,6 @@ extern ccParticleForceFieldParam g_leafMarkerFF[];
 extern ccParticleGeneratorParam g_energyChargeGenerator[];
 extern ccParticleForceFieldParam g_energyChargeForceField[];
 
-// Inferred inline API; the name is ours.
 inline void OpenBossMenu(ccMenuCtrl* menu, int stream, int member)
 {
     menu->streamNum = stream;
@@ -94,14 +93,12 @@ inline void OpenBossMenu(ccMenuCtrl* menu, int stream, int member)
     menu->firstTime = 1;
 }
 
-// Inferred inline API; the name is ours.
 inline void SetSyncPos(ccParticleGenerator* gp, float* p)
 {
     gp->syncPosType = 0;
     gp->syncPos = p;
 }
 
-// Inferred inline API; the name is ours.
 inline void SetTexMod(ccParticleGenerator* gp, signed short m)
 {
     gp->pTexMod = m;
@@ -239,7 +236,6 @@ public:
     /* 0x14 */ float scale;
 }; /* size 0x18 */
 
-// Inferred inline API; the name is ours.
 static inline unsigned int FrameMaxOf(ccAnm* a)
 {
     return a->anmChunk->frameMax;
@@ -341,7 +337,7 @@ public:
     void ChangeAction(short act, short forbid, int af);
     int CheckBlink();
     void SetBlinkTime(unsigned int t);
-    // Fades from t to zero over the current animation. The name is ours.
+    // Fades from t to zero over the animation
     void SetFadeOut(float t)
     {
         m_transparency = t;
@@ -430,7 +426,7 @@ public:
     void OnThinkLaser();
     void OnThinkRise();
     void OnThinkFall();
-    // Revives the first resting leaf with an order; returns its slave ID or -1. The name is ours.
+    // Revives the first resting leaf; returns its slave ID or -1
     int EntryLeaf(int on)
     {
         int id = -1;
@@ -458,19 +454,18 @@ inline void CopyWorldPos(float* d, ccCoord* c)
     sceVu0CopyVector(d, c->lwMatrix[3]);
 }
 
-// FAKEMATCH: retail tests m_stopTime as a halfword; the original helper is unknown.
+// FAKEMATCH: halfword test
 static inline int StopCount(signed short t)
 {
     return t;
 }
 
-// Inferred inline API; the name is ours.
 inline void SetLocalTp(ccCoord* c, float t)
 {
     c->localtp = t;
 }
 
-// Sets a frame's transparency, deferring the world value when it is derived. The name is ours.
+// Derived frames defer the world value
 static inline void SetFrameTransparency(ccCoord* c, float t)
 {
     c->localtp = t;
@@ -482,7 +477,7 @@ static inline void SetFrameTransparency(ccCoord* c, float t)
     }
 }
 
-// Flashes the whole 512x384 screen for the wave attacks. Inferred inline API; the name is ours.
+// Full-screen flash
 static inline void WaveFlash()
 {
     float x;
@@ -492,19 +487,16 @@ static inline void WaveFlash()
     scFadeDef->EntryFlash(15, 0x80E0FFFF, x, y, 512.0f, 384.0f);
 }
 
-// Inferred inline API; the name is ours.
 static inline void WaveSpdDown(ccBoss03* b)
 {
     b->SpdDown(0.0f, 5.0f);
 }
 
-// Inferred inline API; the name is ours.
 static inline void DropSpdUp(ccBoss03* b)
 {
     b->SpdUp(10.0f, 10.0f);
 }
 
-// Outside the epitaph, the boss reacts to each leaf it loses.
 static inline void NotifyLeafExit(ccBoss03* m)
 {
     if (!m->CheckEpitaph()) {
@@ -757,7 +749,7 @@ void ccBoss03::CalcCamera()
         break;
     }
 }
-// Pairs each laser-shock frame, named by a two-digit angle, with its neighboring leaf.
+// Pairs each shock frame, named by angle, with its leaf
 void ccBoss03::SetupLaserShock()
 {
     ccObj* obj;
@@ -1087,7 +1079,7 @@ int ccBoss03::ExecPatternIndex(int* tbl, int _index)
         }
         else {
             id = patTbl[index++];
-            // FAKEMATCH: both arms pick the boss, but retail keeps the pattern 9 test.
+            // Both arms equal
             if (pattern == 9) {
                 cp = this;
             }
@@ -1196,7 +1188,7 @@ void ccBoss03::SetupLeafObjPtr()
     }
 }
 
-// Leaf frames end in "af" or a two-digit number; returns that leaf's slot.
+// Leaf names end in "af" or two digits; returns the leaf's slot
 int ccBoss03::_GetLeafIndex(ccSubstSearchTbl* tbl)
 {
     ccChunkIndex* index;
@@ -1218,7 +1210,7 @@ int ccBoss03::_GetLeafIndex(ccSubstSearchTbl* tbl)
         index = ((ccMaterial*)tbl->adrs)->chunk->index;
         break;
     case 0xB00:
-        // FAKEMATCH: retail keeps an empty block here; the original statement is unknown.
+        // FAKEMATCH: dead store
         name = 0;
         break;
     case 0xE00:
@@ -1866,7 +1858,7 @@ void ccBoss03::OnThinkEscape()
         }
         actDirc[0] = d;
     }
-    // Retail steers toward dirc[0], not the actDirc[0] target computed above.
+    // Retail steers by dirc[0], not actDirc[0]
     ccSetDirc(&moveDirc, dirc[0], 0x200);
     if (!IsValidArea(posP)) {
         ChangeNextPattern();
@@ -2600,7 +2592,7 @@ void ccBoss03Leaf::OnThinkCountDown()
         if (CheckBlink()) {
             SetBlinkTime((unsigned int)(m_expCntr * 15 * 2) / 450);
             if (m_bBlink) {
-                // FAKEMATCH: retail computes and clamps this note but never uses it.
+                // Unused
                 char n = 10 - (char)(m_expCntr * 10 / 450 / 2);
 
                 if (n > 10) {
@@ -2814,7 +2806,6 @@ void ccBoss03LeafExplode::Init()
     m_stExp = m_stEff;
     m_stExp.alpha = 1.0f;
 }
-// Places a frame at a translation and marks it for recalculation. The name is ours.
 static inline void SetFramePos(ccCoord* c, float* p)
 {
     sceVu0UnitMatrix(c->matrix);
@@ -2822,7 +2813,6 @@ static inline void SetFramePos(ccCoord* c, float* p)
     c->matCalcSW = 1;
 }
 
-// Copies a matrix into a frame and marks it for recalculation. The name is ours.
 static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
 {
     sceVu0CopyMatrix(c->matrix, m);

@@ -76,7 +76,6 @@ public:
         sy = h;
         sv = h;
     }
-    // Inferred: separate screen and texel sizes. The names are ours.
     void SetDrawSize(float w, float h)
     {
         sx = w;

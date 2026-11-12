@@ -1,7 +1,6 @@
 #include "eetypes.h"
 #include "include_asm.h"
 
-// Preserve ordinary call frames in the runtime entry points.
 #pragma tailcall off
 #pragma sdata off
 
@@ -353,7 +352,7 @@ extern "C" void __initialize_cpp_rts(void (**begin)(), void (**end)())
 
 char* __DecodeUnsignedNumber(char* stream, unsigned int* result)
 {
-    // Low prefix bits select a one-, two-, three-, or four-byte encoding.
+    // Low bits select a 1- to 4-byte encoding
     unsigned int first = (unsigned char)stream[0];
     if (!(first & 1)) {
         *result = first >> 1;
@@ -407,7 +406,6 @@ extern "C" void __end__catch(CatchInfo* info)
     }
 }
 
-// Unwind records encode pointers as four little-endian bytes without alignment.
 static inline unsigned int ReadUnalignedWord(const char* p)
 {
     const unsigned char* bytes = (const unsigned char*)p;
@@ -822,7 +820,7 @@ void __ThrowHandler(ThrowContext* context)
     __DecodeSignedNumber(data, &catchblock.catchOffset);
     UnwindStack(context, &info, handler);
     caught = (CatchInfo*)(context->frame + (long)catchblock.catchOffset);
-    // long is 64-bit here; the adjustment is applied to 32-bit pointer words.
+    // Here long is 64-bit; pointers are 32-bit
     long adj = offset;
     caught->object = context->object;
     caught->type = context->type;
@@ -837,7 +835,7 @@ void __ThrowHandler(ThrowContext* context)
     __TransferControl(context, &info, info.function + catchblock.target);
 }
 
-// Whether the thrown type appears in an exception specification's type list. The name is ours.
+// Thrown type is in the exception specification
 static inline int IsSpecifiedType(const char* type, char* specs, unsigned int* count)
 {
     unsigned int i;
@@ -1171,7 +1169,7 @@ static void FindExceptionRecord(char* pc, ExceptionInfo* info)
     info->action = info->unwind + offset;
 }
 
-// Restores the callee-saved registers the throw saved, then jumps to the handler.
+// Restores the saved registers, then jumps to the handler
 asm void __TransferControl(ThrowContext* context, ExceptionInfo* info, char* address)
 {
     .set noreorder
@@ -1202,8 +1200,7 @@ asm void __TransferControl(ThrowContext* context, ExceptionInfo* info, char* add
     sub sp, sp, v0
 }
 
-// Captures the thrower's callee-saved registers and stack in a ThrowContext on its own
-// frame, then dispatches. The context does not return here.
+// Builds a ThrowContext on its frame; never returns
 extern "C" asm void __throw(char* throwtype, void* location, void* dtor)
 {
     .set noreorder

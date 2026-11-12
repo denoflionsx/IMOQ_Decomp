@@ -1,11 +1,11 @@
-"""Original GNU assembly units, preprocessed and assembled by a pinned EE GCC toolchain."""
+"""`.S` units, assembled by a pinned EE toolchain."""
 from splat.segtypes.common.asm import CommonSegAsm
 from splat.util import options
 
 
 class PS2SegGas(CommonSegAsm):
     def out_path(self):
-        # Link the object built from src/<name>.S; Splat writes only the reference disassembly.
+        # Link the object built from src/<name>.S; Splat only disassembles.
         return options.opts.src_path / self.dir / f'{self.name}.S'
 
     def split(self, rom_bytes):

@@ -84,7 +84,7 @@ short f_limitTbl[20] = {
     5, 15, 26, 38, 51, 11, 21, 36, 52, 69, 9, 19, 30, 42, 55, 15, 25, 40, 56, 73,
 };
 
-// Messages are NUL-separated lines.
+// NUL-separated lines
 static char* saveSysMsgNOCARD1 = "memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 1.\0\0";
 static char* saveSysMsgNOCARD2 = "memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 2.\0\0";
 static char* saveSysMsgTYPE = "This is not a memory card (8MB)\0(for PlayStation%E2).\0\0\0";
@@ -139,7 +139,7 @@ static char* saveSysMsgDATA_BRK = "Data is corrupted.\0\0\0\0";
 static char* saveSysMsgNOCARD_Boot = "memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 685KB is needed to\0save this game.\0Start the game anyway?\0";
 static char* saveSysMsgMEMFULL_Boot = "There is not enough space in this memory card\0(8MB) (for PlayStation%E2). At least 685KB\0is needed to save this game.\0Start the game anyway?\0";
 
-// Indexed by message number; unused slots are null.
+// Indexed by message number
 static char* saveSysMsg[64] = {
     0, 0, 0, 0,
     0, saveSysMsgNOCARD1, saveSysMsgNOCARD2, saveSysMsgTYPE,
@@ -901,7 +901,7 @@ void ccSaveSys::NextProccess(int sel)
     case 0x28:
     case 0x29:
         if (sel == 0) {
-            // FAKEMATCH: the dead store keeps retail's branch around this early return.
+            // FAKEMATCH: dead store
             sel = 0;
             return;
         }
@@ -1107,7 +1107,7 @@ void ccSaveData::Init(int flag)
         areaBan[i][2] = -1;
         areaBan[i][3] = -1;
     }
-    // Retail clears 32 entries despite the five-entry declaration.
+    // Retail clears 32 entries; only five declared
     for (i = 0; i < 32; i++) {
         protectArea[i] = 0;
     }
@@ -1699,7 +1699,7 @@ void ccSaveData::InitTradeItem()
     for (int i = 0; i < 24; i++) {
         int j;
         for (j = 0; j < 3; j++) {
-            // Retail uses the first list for all three switches.
+            // Retail tests list 0 for all three
             if (tpcTradeList[i][0][0].category >= 0) {
                 tpcTradeListSW[i][j] = 1;
             }
@@ -2098,7 +2098,7 @@ void ccDelSkill(short* sl, int n)
     }
 }
 
-// Category and item id pairs.
+// Category, item ID
 static short addItemCategoryTbl[15][2] = {
     { 10, 24 }, { 13, 3 }, { 11, 72 }, { 12, 34 }, { 14, 22 }, { 0, 82 }, { 1, 77 }, { 2, 97 },
     { 3, 75 }, { 4, 74 }, { 5, 76 }, { 6, 69 }, { 7, 68 }, { 8, 67 }, { 9, 68 },

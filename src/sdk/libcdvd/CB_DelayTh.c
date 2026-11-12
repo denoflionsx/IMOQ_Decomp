@@ -2,7 +2,7 @@
 #include "libcdvd.h"
 #include "sifrpc.h"
 
-// These state accesses cross the callback thread and SIF interrupt handler.
+// Shared with the callback thread and SIF interrupt
 #define CD_SHARED(value) (*(volatile int*)&(value))
 
 typedef void (*CdCallback)(int);
@@ -101,7 +101,7 @@ int _sceCd_scmd_prechk(int);
 static void CB_DelayTh(int id, unsigned short time, void* arg)
 {
     iSignalSema((int)arg);
-    // Alarm callbacks return with interrupts enabled after publishing the wakeup.
+    // Alarm callbacks return with interrupts enabled
     __asm__ volatile("sync\n\tei" ::: "memory");
 }
 
@@ -214,7 +214,7 @@ void _sceCd_cd_read_intr(void* pkt)
             dst[i] = r->buf2[i];
         }
     }
-    // Finish unaligned head/tail copies before releasing the read command.
+    // Copies must finish before the read is released
     _sceCd_cd_callback((void*)&sceCdCbfunc_num);
 }
 
@@ -338,7 +338,7 @@ int sceCdSearchFile(sceCdlFILE* fp, const char* name)
         SignalSema(CD_SHARED(_sceCd_ncmd_semid));
         return 0;
     }
-    // The IOP returns the complete byte-aligned file entry in the DMA request.
+    // IOP returns the byte-aligned file entry in the request
     *(CdFileBytes*)fp = ((CdSearchReq*)((unsigned int)req | 0x20000000))->file;
     if (SCE_CD_debug > 0) {
         scePrintf("search name %s\n", fp->name);

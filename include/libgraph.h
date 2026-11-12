@@ -3,7 +3,6 @@
 
 #include "eetypes.h"
 
-// GS register packing macros from the SDK's libgraph.h.
 #define SCE_GS_SET_ALPHA(a, b, c, d, fix) \
     ((u_long)(a) | ((u_long)(b) << 2) | ((u_long)(c) << 4) | ((u_long)(d) << 6) | ((u_long)(fix) << 32))
 #define SCE_GS_SET_CLAMP(wms, wmt, minu, maxu, minv, maxv) \

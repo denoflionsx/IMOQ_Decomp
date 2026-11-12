@@ -253,7 +253,6 @@ public:
     /* 0x8 */ int type;
 }; /* size 0xC */
 
-// Inferred optional layer override; the name is ours.
 static inline void OverrideEffectLayer(ccEffect* eff, ccLayer* layerPtr)
 {
     if (layerPtr) {
@@ -273,7 +272,6 @@ public:
     void Main();
     void MainStr();
 
-    // Inferred inline API; the name is ours.
     ccEffect* NewEffect(int e, int sw)
     {
         int i;
@@ -289,7 +287,6 @@ public:
         return ep;
     }
 
-    // Inferred inline API; the name is ours.
     ccEffect2* NewEffect2(int e)
     {
         int i;
@@ -305,7 +302,6 @@ public:
         return ep;
     }
 
-    // Inferred inline API; the name is ours.
     ccEffect* NewEffectStr(int e, ccLayer* layerPtr)
     {
         int i;
@@ -324,7 +320,7 @@ public:
 }; /* size 0x2C0 */
 typedef char check_size_ccEffectCtrl[sizeof(ccEffectCtrl) == 0x2C0 ? 1 : -1];
 
-// Owned by GCMN's effect2 unit.
+// Owned by gcmn effect2
 class ccEffectElementManager {
 public:
     /* 0x000 */ ccEffectElement* m_effTbl[1024];
@@ -335,7 +331,6 @@ public:
     ~ccEffectElementManager();
     void Main();
 
-    // Inferred inline API; the name is ours.
     static ccEffectElementManager* GetInstance()
     {
         if (!m_instance) {
@@ -350,7 +345,7 @@ extern int tableAbilityUpS2[7];
 extern int tableAbilityDownS1[7];
 extern int tableAbilityDownS2[7];
 
-// File-local in retail; the assembly .sbss still owns the small-data pointers.
+// Static in retail; .sbss is still assembly
 extern ccEffectCtrl* effc;
 extern ccEffectCtrl* effcStr;
 extern int strEffectStopFlag;
@@ -384,19 +379,17 @@ static inline void ZeroVector(float* v)
     __asm__ volatile("sq $0, 0x0(%0)" : : "r"(v));
 }
 
-// Inferred inline API; the name is ours.
 static inline void SetEffClut(void* eff, ccClutChunk* clut)
 {
     static_cast<ccEff*>(eff)->tex.clutChunk = clut;
 }
 
-// Stores VU0's constant vf0, (0, 0, 0, 1). The name is ours.
+// Sets (0, 0, 0, 1)
 static inline void ClearVector(float* v)
 {
     __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v));
 }
 
-// Inferred inline API; the name is ours.
 static inline float* PosOf(ccChar* c)
 {
     return c->pos;
@@ -408,7 +401,6 @@ inline void SetSyncPos(ccParticleGenerator* gp, float* p)
     gp->syncPos = p;
 }
 
-// Inferred inline APIs; the names are ours.
 static inline ccEff* TexOf(ccEffect* e)
 {
     return static_cast<ccEff*>(e->effPtr);
@@ -419,21 +411,17 @@ static inline void SetOffset(ccEffect* e, float* o)
     sceVu0CopyVector(e->offset, o);
 }
 
-// Inferred inline API; the name is ours.
 static inline void CopyCharPos(float* d, ccChar* c)
 {
     sceVu0CopyVector(d, c->pos);
 }
 
-// Inferred inline API; the name is ours. Binds an effect to a character and snapshots its position.
 static inline void SetTarget(ccEffect* e, ccChar* c)
 {
     e->targetPtr = c;
     CopyCharPos(e->posT, e->targetPtr);
 }
 
-// Inferred inline API; the name is ours. Unlike ccEffectCtrl::NewEffect, retail
-// clears the result before it loads the controller.
 static inline ccEffect* AllocEffect(int e)
 {
     ccEffect* ep = 0;
@@ -733,7 +721,6 @@ int tableAbilityDownS3[7] = { 202, 198, 199, 43, 200, 201, 203 };
 ccParticleForceFieldParam hitPhotonDummyF1 = { 1, 0, 1, 0, 0.0f, { -0.2f, 0.0f, 0.0f, 1.0f } };
 ccParticleForceFieldParam hitPhotonDummyF2 = { 1, 0, 6, 0, 0.0f, { 4.0f, 1.0f, 30.0f, 1.0f } };
 
-
 void ccSetQuaternion(float* q, float* v, float w)
 {
     float t[4];
@@ -743,14 +730,12 @@ void ccSetQuaternion(float* q, float* v, float w)
     sceVu0CopyVector(q, t);
 }
 
-// Inferred quaternion component indices; the names are ours. Retail's operand orders are the parser's for subscripts
-// that name const objects, which it ranks above literal indices.
 const int QX = 0;
 const int QY = 1;
 const int QZ = 2;
 const int QW = 3;
 
-// Retail expands this into ccEffect::Main, so it had at most 14 statements; which assignments shared one is not recorded.
+// Commas keep it within the 14-statement auto-inline limit
 void ccQuaternionToMatrix(float (*m)[4], float* q)
 {
     float norm;
@@ -776,7 +761,7 @@ void ccQuaternionToMatrix(float (*m)[4], float* q)
     m[0][2] = xz + wy, m[1][2] = yz - wx, m[2][2] = 1.0f - (xx + yy);
 }
 
-// Inferred inline API; the name is ours. The shortest-arc rotation from a to b.
+// Shortest-arc rotation from a to b
 static inline void ccQuaternionArc(float* q, float* a, float* b)
 {
     float axis[4];
@@ -801,7 +786,6 @@ static inline void ccQuaternionArc(float* q, float* a, float* b)
     }
 }
 
-// Inferred inline API; the name is ours. The unit rotation axis of a quaternion.
 static inline void ccQuaternionAxis(float* v, float* q)
 {
     float t[4];
@@ -861,7 +845,6 @@ void ccThEffectStrDelete(void*)
     delete effcStr;
 }
 
-// Inferred inline API; the name is ours. Sets a full-screen frame with the given scale.
 static inline void SetLayerFrame(ccLayer* l, float sx, float sy)
 {
     l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, sx, sy);
@@ -1004,7 +987,7 @@ ccEffectCtrl::~ccEffectCtrl()
         }
     }
     if (strFlag) {
-        // Retail checks the first force field before deleting the second.
+        // Retail bug: tests ff[0] before deleting ff[1]
         if (hitPhotonDummyStrG.ff[0]) {
             delete hitPhotonDummyStrG.ff[0];
         }
@@ -1142,31 +1125,26 @@ void ccEffect::InitEffect(int effectID, int sw)
         break;
     }
 }
-// Inferred inline API; the name is ours.
 static inline ccCharBaseParam* BaseOf(ccChar* c)
 {
     return c->base;
 }
 
-// Inferred inline API; the name is ours.
 static inline void ResetShadowAlpha(ccDrawEnv* e, int a)
 {
     e->shadowAlpha = a;
 }
 
-// Inferred inline API; the name is ours.
 static inline void SetShadowLength(ccDrawEnv* e, float l)
 {
     e->shadowLength = l;
 }
 
-// Inferred inline API; the name is ours.
 static inline float* PosOf(ccEffect* e)
 {
     return e->pos;
 }
 
-// Inferred inline API; the name is ours. Faults unconditionally.
 static inline void EffHalt()
 {
     asm {
@@ -3914,7 +3892,7 @@ ccEffect* effHugeFlareRing(float* pos, int col)
 
 ccEffect* effStackRangeRing(float* pos, int range)
 {
-    // FAKEMATCH: the dead initializer orders the result clear before life.
+    // FAKEMATCH: dead initializer
     ccEffect* eff = 0;
     int life = 9;
 
@@ -3990,7 +3968,6 @@ ccEffect* effAfterDrain(ccChar* target, int size)
     return eff;
 }
 
-// Inferred inline API; the name is ours. Faults when the condition fails.
 static inline void EffAssert(unsigned char c)
 {
     if (!c) {
@@ -4285,7 +4262,6 @@ int effSmokeN(float* pos, float* speed, float scale, int life, int id, unsigned 
     return 0;
 }
 
-// Inferred inline API; the name is ours. effSmoke's particle setup on the paw generator.
 static inline int PawSmoke(float* pos, float* speed, float scale, int life, int id, unsigned short f_in, unsigned short f_out)
 {
     ccParticle* pp;
@@ -4305,7 +4281,6 @@ static inline int PawSmoke(float* pos, float* speed, float scale, int life, int 
     return 0;
 }
 
-// Inferred inline API; the name is ours.
 static inline float* WorldPosOf(ccCoord* c)
 {
     return c->lwMatrix[3];
@@ -4546,7 +4521,6 @@ ccEffect* effVirusCrystal(float* pos)
     return eff;
 }
 
-// Inferred fragment setup API; the name is ours.
 static inline void InitFragment(ccEffect* eff, float* p, float* a, float v, float r, int rn, int c)
 {
     sceVu0ScaleVector(eff->speed, a, v * ((100.0f - (rn >> 8) % 50) / 100.0f));
@@ -5421,7 +5395,7 @@ ccEffect* effPhysicalSkillHitShockWave(float* p, int atr)
         effSmokeSparks(p, sp, 30.0f, 2.0f, 8);
         break;
     case 0x20:
-        // FAKEMATCH: joined with commas only to move the next call's float nodes; its argument order depends on that.
+        // FAKEMATCH: comma join
         p1 = 0xA4, p2 = 0xDC, p3 = 0xD5;
         effSmokeLeaf(p, sp, 30.0f, 1.0f, 16);
         break;
@@ -5432,7 +5406,7 @@ ccEffect* effPhysicalSkillHitShockWave(float* p, int atr)
         effSmokeElectric(p, sp, 30.0f, 1.0f, 16);
         break;
     case 0x80:
-        // FAKEMATCH: joined with commas only to move the next call's float nodes; its argument order depends on that.
+        // FAKEMATCH: comma join
         p1 = 0xA5, p2 = 0xDD, p3 = 0xD6;
         effSmokeSmoke(p, sp, 30.0f, 2.0f, 8);
         break;
@@ -5874,7 +5848,7 @@ ccEffect* effSkillTornadeRings(ccChar* tp, int atr, int level)
     return 0;
 }
 
-// Inferred; the names are ours. The CLUT and texture selectors of one tornado element.
+// CLUT (c1-c3) and texture (tx) selectors
 struct TornadeClut {
     int c1;
     int c2;
@@ -6789,7 +6763,7 @@ ccEffect* effAbilityDown(ccChar* tp, int ab)
     SetSyncPos(gp, PosOf(tp));
     gp->pTexMod = tableAbilityDownS2[checkEffAbilityColor(ab)];
     startParticleGenerator(gp);
-    // Retail reuses the second table for the third generator.
+    // Retail: third generator reuses tableAbilityDownS2
     gp = new ccParticleGenerator(&particleGeneratorTbl[219], 0, 0, 0, 0);
     SetSyncPos(gp, PosOf(tp));
     gp->pTexMod = tableAbilityDownS2[checkEffAbilityColor(ab)];
@@ -7075,7 +7049,6 @@ ccEffect* effTCDrillMissile(float* p, float* c, int size)
     }
     return eff;
 }
-// Inferred inline API; the name is ours. The stream counterpart of effTransferRing.
 static inline ccEffect* effTransferRingStr(float* pos, float offZ, ccLayer* layerPtr)
 {
     ccEffect* eff;
@@ -7382,4 +7355,3 @@ int effDelAttributeGuardEntry(ccChar* tp)
     }
     return -1;
 }
-

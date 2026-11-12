@@ -67,11 +67,11 @@ LIGHT_INFO town04Light[6] = {
     { 0, "LGT_sr4lig1" }, { 1, "LGT_sr4omn1" }, { 1, "LGT_sr4omn2" }, { 1, "LGT_sr4omn3" }, { 1, "LGT_sr4omn4" }, { 1, "LGT_sr4omn5" },
 };
 
-// The town map window origin on screen. The names are ours.
+// Town map window origin on screen
 static const float mapX = 340.0f;
 static const float mapY = 36.0f;
 
-// The player marker's x position on the map, in screen pixels.
+// Player marker x, in screen pixels
 static inline int IconX(float x)
 {
     return (int)(70.0f + (mapX + x));
@@ -93,10 +93,9 @@ inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, float cx,
     l->view->SetFrame(x, y, w, h, cx, cy, sx, sy);
 }
 
-// The town map window. The name is ours.
 inline void SetMapFrame(ccLayer* l)
 {
-    // FAKEMATCH: the dead statements shift arena state for the SetFrame copy order.
+    // FAKEMATCH
     if (0) {
     }
     {
@@ -104,10 +103,9 @@ inline void SetMapFrame(ccLayer* l)
     l->view[0].SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
-// The town fog. The name is ours.
 inline void SetTownFog(unsigned int color)
 {
-    // FAKEMATCH: the dead statements shift arena state for SetFog's float order.
+    // FAKEMATCH
     {
     }
     (void)0;
@@ -138,7 +136,7 @@ inline void SetPosI(ccSprite* s, int x, int y)
     s->dy = y;
 }
 
-// VU0 conversion to signed 12-bit fixed point.
+// VU0 float to fixed point, 12 fraction bits
 inline long Ftoi12(float f)
 {
     long fixed_point;
@@ -627,4 +625,3 @@ void ROOTTOWN04::Draw()
     }
     worldman->SetActiveLayer(0);
 }
-

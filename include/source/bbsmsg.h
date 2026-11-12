@@ -1,7 +1,7 @@
 #ifndef BBSMSG_H
 #define BBSMSG_H
 
-// A message-board post. message holds maxLines NUL-terminated lines.
+// Board post; message holds maxLines NUL-terminated lines
 class ccBBSMsgList {
 public:
     /* 0x00 */ int dateindex;
@@ -12,7 +12,6 @@ public:
 }; /* size 0x14 */
 typedef char check_size_ccBBSMsgList[sizeof(ccBBSMsgList) == 0x14 ? 1 : -1];
 
-// A thread: its title, first post, and post count.
 class ccBBSThreadList {
 public:
     /* 0x00 */ char* title;

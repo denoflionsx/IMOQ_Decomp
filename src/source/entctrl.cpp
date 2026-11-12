@@ -354,7 +354,6 @@ void ccInitRegisterEnemy()
     ccRegisterDrainNum = 0;
 }
 
-// Inferred helper; the name is ours. Marks an enemy table entry as present.
 static inline void ccSetEntryExist(int id)
 {
     ccEntry* ent;
@@ -363,7 +362,6 @@ static inline void ccSetEntryExist(int id)
     ent->exist = 1;
 }
 
-// Inferred helper; retail expands it at both drain registrations.
 inline void ccRegisterDrain(int did)
 {
     int i;
@@ -525,8 +523,7 @@ public:
     char name[30];
 };
 
-// A middle boss's stream name is its base name with 'X' as the fourth letter. Retail records no locals for these
-// conversions, so they are inline functions; the reference parameters keep each argument evaluated at its use.
+// Reference parameters (here and below) are needed to match
 static inline void ccGetNameBossCCS(char*& sp, char*& dp)
 {
     char* np;
@@ -540,7 +537,6 @@ static inline void ccGetNameBossCCS(char*& sp, char*& dp)
     strcpy(dp, cp);
 }
 
-// A stream's lookup name is its lowercase file name without the extension.
 static inline void ccGetNameCCS(char*& sp, char* dp)
 {
     char* cp;
@@ -575,7 +571,6 @@ void ccAddRequestFileListEntry()
             if (bid >= 0) {
                 entB = &enemyTbl[bid].entry;
                 ent->anm = entB->anm;
-                // FAKEMATCH: retail copies the CLUT name as a 30-byte aggregate, not through memcpy.
                 *(ccEntryClutName*)ent->clut = *(ccEntryClutName*)entB->clut;
                 ent->fileList = entB->fileList;
             }
@@ -737,7 +732,7 @@ void ccEntryCtrl::initEntryCCS()
 {
     ccEntry* ent;
     int i;
-    // FAKEMATCH: the alignment lays both name buffers out with the small objects, above the inlined buffers as retail does.
+    // FAKEMATCH: alignment
     char ccsName[30] __attribute__((aligned(8)));
 
     for (i = 0; i < 0x12F; i++) {
@@ -750,7 +745,7 @@ void ccEntryCtrl::initEntryCCS()
             ccFileList bossFileList = { 13, "EUGX.CCS" };
             ctype = enemyTbl[i].param.base.type;
             if (ctype == 0x40) {
-                // FAKEMATCH: aligned like the outer buffer for retail's frame layout.
+                // FAKEMATCH: alignment
                 char ccsName[30] __attribute__((aligned(8)));
 
                 bossFileList.category = ent->fileList.category;
@@ -816,7 +811,6 @@ void ccEntryCtrl::entryEnemyObject(ccEntryObj* obj)
         ccSeOn3D(0xD7, ep.pos);
     }
 }
-// Inferred helper; both random entries expand it inline.
 inline int ccRandomRegisterEnemy()
 {
     int r;
@@ -886,7 +880,6 @@ void ccEntryCtrl::entryCircleObject(ccEntryObj* obj)
         entryObject(&ep, lnum);
     }
 }
-// Inferred helper; retail expands this event-entry test inline.
 inline int ccCheckEntryEvent(ccEntryParam* ep)
 {
     unsigned char ret;
@@ -1441,7 +1434,6 @@ void ccEntryCtrl::deleteAllNpc()
 void ccEntryEventMng();
 void ccThEntryCtrlDelete(void* t);
 
-// Inferred helpers: run one list's active objects and delete those whose main() reports the end.
 inline void ccRoutineEnemy(ccEntryCtrl* entc)
 {
     ccEntryObj* obj;
@@ -1526,7 +1518,6 @@ inline void ccRoutineNpc(ccEntryCtrl* entc)
     }
 }
 
-// The entry thread: restores or creates the area's objects, then runs them every frame.
 void ccThEntryCtrl(void* t)
 {
     ccTscb* tscb;
@@ -1578,7 +1569,7 @@ void ccThEntryCtrl(void* t)
     }
 }
 
-// Inferred helper: a field return keeps event-placed enemies.
+// Keeps event-placed enemies
 inline void ccDeleteFieldEnemy(ccEntryCtrl* entc)
 {
     ccEntryObj* obj;
@@ -1597,7 +1588,7 @@ inline void ccDeleteFieldEnemy(ccEntryCtrl* entc)
     }
 }
 
-// Inferred helper: a field return also drops gimmicks that are fading out.
+// Also drops gimmicks that are fading out
 inline void ccDeleteFieldGimmick(ccEntryCtrl* entc)
 {
     ccEntryObj* obj;
@@ -1616,7 +1607,6 @@ inline void ccDeleteFieldGimmick(ccEntryCtrl* entc)
     }
 }
 
-// Inferred inline API; the name is ours.
 static inline int GameStatus(ccGame* g)
 {
     return g->status;
@@ -1658,32 +1648,27 @@ void ccThEntryCtrlDelete(void* t)
 #pragma pop
 void ccThDrainEnemyDelete(void* t);
 
-// Inferred helper; a layer can be drawn to when it is not mid-flip.
 inline int ccLayerDrawable(ccLayer* layer)
 {
     return layer->flipFlag > 0 ? 0 : 1;
 }
 
-// Inferred inline API; the name is ours. A thread's parameters read from its untyped block.
 static inline int ThreadParam(void* data, int i)
 {
     return ((ccTscb*)data)->param[i];
 }
 
-// Inferred inline API; the name is ours. enemy.cpp loads its animation chunks the same way.
 inline void* GetChunk(ccStream* s, char* name)
 {
     return s->GetChunkAdrsF(name, 0);
 }
 
-// Inferred inline API; the name is ours.
 static inline ccMaterialChunk* ClutMaterial(ccStream* s)
 {
     return (ccMaterialChunk*)s->GetChunkAdrsF("MAT_clut", 0);
 }
 
-// FAKEMATCH: ccEntryChangeCLUT copy for the first CLUT change in ccThDrainEnemy; reading the material
-// through ClutMaterial gives its spill slots retail's sizes.
+// FAKEMATCH: ccEntryChangeCLUT copy
 static inline void DrainChangeCLUT(ccEntry* ent, ccClump* clump)
 {
     ccStream* ccsc;
@@ -1703,7 +1688,7 @@ static inline void DrainChangeCLUT(ccEntry* ent, ccClump* clump)
 
 #pragma push
 #pragma inline_depth(4)
-// The data-drain cutscene's display thread: shows the enemy, its boss overlay, and the drained form.
+// Data-drain cutscene display thread
 void ccThDrainEnemy(void* data)
 {
     ccTscb* tsm;
@@ -1718,7 +1703,7 @@ void ccThDrainEnemy(void* data)
     int id;
     int did;
     ccDispDrainEnemy* wk;
-    // FAKEMATCH: the alignment lays cname out with the small objects, above the inlined buffer as in retail.
+    // FAKEMATCH: alignment
     char cname[30] __attribute__((aligned(4)));
     ccStream* strmccs;
 

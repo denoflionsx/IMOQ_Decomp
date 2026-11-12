@@ -240,7 +240,7 @@ void ccEnemyV::think()
     defaultThink();
 }
 
-// FAKEMATCH: these helpers and their dead statements set arena state for actFollow's float order.
+// FAKEMATCH: arena
 inline void FollowWander2(ccEnemyV* e)
 {
     {
@@ -282,7 +282,7 @@ void ccEnemyV::action()
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         else {
-            // FAKEMATCH: the dead statement shifts arena state for the float literal order.
+            // FAKEMATCH
             (void)0;
             ccSetDist(&speed, 0.0f, 0.3f);
         }
@@ -297,7 +297,7 @@ void ccEnemyV::action()
         switch (eneType) {
         case 0:
             actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.06f, 1.0f);
-            // FAKEMATCH: the dead statements shift arena state for the float literal order.
+            // FAKEMATCH
             (void)0;
             if (0) {
             }
@@ -313,7 +313,7 @@ void ccEnemyV::action()
             break;
         case 3:
             actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.03f, 0.8f);
-            // FAKEMATCH: the dead statements shift arena state for the float literal order.
+            // FAKEMATCH
             if (0) {
             }
             if (0) {

@@ -80,7 +80,7 @@ static inline fp_number_type* _fpmul_parts(fp_number_type* a, fp_number_type* b,
         b->sign = a->sign != b->sign;
         return b;
     }
-    // Multiply the 32-bit halves and propagate carries into the high word.
+    // 128-bit product from 32-bit halves
     {
         fractype nl = a->fraction.ll & 0xFFFFFFFF;
         fractype nh = a->fraction.ll >> 32;
@@ -125,7 +125,7 @@ static inline fp_number_type* _fpmul_parts(fp_number_type* a, fp_number_type* b,
         }
         low <<= 1;
     }
-    // Retain exact-tie information for the packer's final rounding step.
+    // Low bits break an exact tie
     if ((high & 0xFF) == 0x80) {
         if (high & 0x100) {
             high += 0x80;

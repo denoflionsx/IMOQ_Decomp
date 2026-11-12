@@ -162,8 +162,7 @@ public:
 }; /* size 0xC0 */
 typedef char check_size_ccEffect[sizeof(ccEffect) == 0xC0 ? 1 : -1];
 
-
-// Status particles shown on a character, one generator per condition.
+// One particle generator per status condition
 class ccConditionEffect {
 public:
     /* 0x00 */ ccParticleGenerator* gene[5];
@@ -181,8 +180,7 @@ extern ccParticle particlesStr[150];
 extern ccParticleGeneratorParam particleGeneratorTbl[];
 extern ccParticleForceFieldParam particleForceFieldTbl[];
 
-// Up to four generators per effect; sync 2 and 3 lift a synced generator to the
-// character's head or half its height.
+// Sync 2: head height; 3: half height
 class ccParticleEffectParam {
 public:
     /* 0x00 */ signed short sync[4];
@@ -201,7 +199,6 @@ ccEffect* effAbilityUp(ccChar* tp, int ab);
 ccEffect* effAbilityDown(ccChar* tp, int ab);
 extern ccLayer* effSBL;
 
-// Inferred inline API; the name is ours.
 static inline float* PosOf(ccChar* c)
 {
     return c->pos;
@@ -215,8 +212,7 @@ inline void SetSyncPos(ccParticleGenerator* gp, float* p)
 
 int ccCheckParticleGenerator(ccParticleGenerator* gp);
 
-// File-local in retail; the assembly .sbss still owns them because MWCC packs
-// p2Num beside particleThreadStrFlag, while retail pads each short to a word.
+// File-local in retail; .sbss still assembly
 extern ccParticleCtrl* particleSystem;
 extern ccParticleCtrl* particleSystemStr;
 extern unsigned int generatorSerialNum;
@@ -232,7 +228,7 @@ void normal2Angle(float* angle, float* normal);
 void ccSetQuaternion(float* q, float* v, float w);
 void ccQuaternionToMatrix(float (*m)[4], float* q);
 
-// The VU0 zero register, stored as a vector clear.
+// Stores VU0's zero register
 inline void ClearVector(float* v)
 {
     __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v));
@@ -681,7 +677,7 @@ int effCheckAttributeGuardEntry(ccChar* tp);
 int effAddAttributeGuardEntry(ccChar* tp);
 unsigned char ccCheckTarget(ccChar* cmnd);
 
-// Tints the critical-hit sparks by the target's attribute.
+// Critical-hit sparks, tinted by target attribute
 void ccParticleAttributeCritical(ccChar* target)
 {
     ccParticleGenerator* gp;
@@ -768,7 +764,7 @@ void ccParticleExplode(float* pos, float* speed, float scale, int type)
         pp->scale[0] = pp->scale[1] = scale;
     }
 }
-// Applies one force field to a particle. Returns 1 when a decelerating particle stops.
+// Returns 1 when a decelerating particle stops
 int ccParticleForceField::Calc(void* p)
 {
     ccParticle* p2;
@@ -981,7 +977,7 @@ int ccParticleForceField::Calc(void* p)
     }
     return 0;
 }
-// Explicit force-field parameters override the generator table's force-field numbers.
+// Explicit f1-f4 override the table's force fields
 ccParticleGenerator::ccParticleGenerator(ccParticleGeneratorParam* p, ccParticleForceFieldParam* f1, ccParticleForceFieldParam* f2, ccParticleForceFieldParam* f3,
                                          ccParticleForceFieldParam* f4)
 {
@@ -1323,7 +1319,6 @@ void ccParticleGenerator::Main()
     if (gSyncFlag && syncRot) {
         sceVu0CopyVector(rot, (float*)syncRot);
     }
-    // Sync type 1 follows a dummy point chunk; type 0 follows a raw vector.
     if (syncPosType) {
         if (gSyncFlag && syncPos) {
             sceVu0AddVector(pos, offset, ((ccDummyPosRotChunk*)syncPos)->pos);
@@ -1407,7 +1402,6 @@ public:
 
 extern ccParticleParam particleTbl[];
 
-// Particle table accessors; the names are ours.
 static inline char ParticleStyle(int t)
 {
     return particleTbl[t].style;
@@ -1417,14 +1411,12 @@ static inline char ParticleAnm(int t)
     return particleTbl[t].anm;
 }
 
-// Inferred inline setter; the name is ours. It takes the value first, so the drawable is loaded before it.
 static inline void SetEffTransparency(float t, ccEff* e)
 {
     e->transparency = t;
 }
 
-// Picks the particle's texture (recoloured variants share a base texture through a
-// CLUT), optionally offsets it by a random pattern, and creates its drawable.
+// Recoloured variants share a base texture via CLUT
 void ccParticle::Setup(ccParticleGenerator* genPtr, int pTex, int patNum, int distCheck)
 {
     int texture;
@@ -1775,7 +1767,6 @@ retry:
     }
 }
 
-// Updates one particle: fades, force fields, motion, camera culling, and drawing.
 void ccParticle::Main()
 {
     class S {
@@ -2024,7 +2015,7 @@ void ccParticle::Main()
     ccSys->spadAdrs = (unsigned int)s;
 }
 
-// Updates one streamed-demo particle: fades, force fields, motion, and drawing.
+// Main for streamed-demo particles
 void ccParticle::MainStr()
 {
     class S {
@@ -2249,7 +2240,7 @@ void ccParticleCtrl::FreeParticleCtrl()
         }
     }
 }
-// Searches for a free particle (texID -1), alternating direction on each call.
+// Free particles have texID -1; search direction alternates
 ccParticle* ccParticleCtrl::GenerateParticle()
 {
     ccParticle* p;
@@ -2334,7 +2325,7 @@ void ccParticleCtrl::Main()
             else {
                 p2->Main();
             }
-            // A particle that finished this frame releases its counts.
+            // Finished this frame
             if (p2->texID == -1) {
                 if (p2->gene) {
                     p2->gene->pCnt--;
@@ -2346,7 +2337,7 @@ void ccParticleCtrl::Main()
     ccLayer::active = alp;
 }
 
-// Inferred inline API; the name is ours. -1 keeps the generator's own texture.
+// Pass -1 to keep the generator's texture
 static inline void SetTexMod(ccParticleGenerator* gp, int tx)
 {
     if (tx != -1) {
@@ -2708,7 +2699,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
         break;
     }
 }
-// now is 0 to fade the generators out, or -1 to remove them at once.
+// Fade out if now is 0, remove at once if -1
 ccConditionEffect::~ccConditionEffect()
 {
     int i;
@@ -2794,7 +2785,6 @@ void startParticleEffect(ccChar* cp, int num)
     }
 }
 
-// The name is ours; the second sync point of a two-point generator.
 inline void SetSyncPos2(ccParticleGenerator* gp, float* p)
 {
     gp->syncPosType2 = 0;

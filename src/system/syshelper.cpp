@@ -7,7 +7,7 @@ float clipy = 240.0f;
 
 #pragma auto_inline on
 
-// Compare 30 bytes of a 32-byte chunk name; ignore its final two bytes.
+// Compares 30 of 32 bytes; ignores the last two
 int ccCmpChunkName(const char* name1, const char* name2)
 {
     if (*(const u64*)(name1 + 0) == *(const u64*)(name2 + 0) && *(const u64*)(name1 + 8) == *(const u64*)(name2 + 8)
@@ -17,7 +17,7 @@ int ccCmpChunkName(const char* name1, const char* name2)
     return 0;
 }
 
-// Path flags: 0 = full word; 1 = bytes 1-3; 2 = exclude '#'; 3 = require '#'.
+// flag: 0 full word, 1 bytes 1-3, 2 exclude '#', 3 require '#'
 int ccCmpChunkPathName(const char* cpath, const char* cname, ccChunkIndex* index, int flag)
 {
     char* s1;
@@ -53,7 +53,6 @@ int ccCmpChunkPathName(const char* cpath, const char* cname, ccChunkIndex* index
     return 0;
 }
 
-// Search names are zero-filled to 30 bytes.
 void ccSetSearchChunkName(ccSearchChunkName& tmp, const char* name)
 {
     int i;
@@ -75,7 +74,7 @@ void ccSetSearchChunkName(ccSearchChunkName& tmp, const char* name)
     tmp.flag = f != 0;
 }
 
-// ccstag 0xA00 identifies an external-object index.
+// ccstag 0xA00 marks an external-object index
 ccChunkIndex* ccGetExternalIndex(const ccChunkIndex* index)
 {
     ccCoordChunk* coordChunk;
@@ -90,13 +89,13 @@ ccChunkIndex* ccGetExternalIndex(const ccChunkIndex* index)
     return (ccChunkIndex*)index;
 }
 
-// A path starting with '#' refers to another CCS file's index.
+// A '#' path refers to another CCS file's index
 ccChunkIndex* ccGetExternalCCSIndex(const ccChunkIndex* index)
 {
     return index->path[0] == '#' ? index->chunk->index : (ccChunkIndex*)index;
 }
 
-// EXT names match external indices directly; other names resolve the referenced index first.
+// EXT names match external indices; others resolve the reference first
 ccChunkIndex* ccMatchIndex(const ccSearchChunkName& match, const ccChunkIndex* index)
 {
     int f;
@@ -197,7 +196,6 @@ void ccSubstSearchResult::SetTbl(void* data, unsigned short ccstag)
     tbl[num++].ccstag = ccstag;
 }
 
-// Build view, clip and clip-to-screen matrices.
 void ccSetViewScreenClipMatrix(
     float (*m)[4],
     float (*mc)[4],
@@ -268,7 +266,7 @@ void ccRotate(float& rot, float rad)
     }
 }
 
-// The original tests *sp == '?', not *p0 == '?'.
+// Retail quirk: tests *sp == '?', not *p0
 static char* ccMatchStr2(const char* sp, const char* p0, const char* p1, int f)
 {
     char* c0;
@@ -295,7 +293,7 @@ static char* ccMatchStr2(const char* sp, const char* p0, const char* p1, int f)
     return 0;
 }
 
-// Wildcard match: p0 is a pattern with '*' (any run) and '?' (any character).
+// Pattern p0: '*' any run, '?' any character
 int ccMatchStr(const char* sp, const char* p0)
 {
     int f;

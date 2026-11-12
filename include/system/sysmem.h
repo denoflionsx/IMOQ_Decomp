@@ -25,7 +25,6 @@ public:
     /* 0x00 */ ccHeapFreeList2* next;
     /* 0x04 */ ccHeapFreeList2* before;
 
-    // Empty list: both links point at the head itself.
     void Init()
     {
         before = this;
@@ -57,8 +56,7 @@ public:
     }
 }; /* sizeof = 0x08 */
 
-// A free block: linked into freeTbl by size (16-byte buckets below 4 KB,
-// one sorted list above).
+// freeTbl: 16-byte buckets below 4 KB, one sorted list above
 class ccHeapFree {
 public:
     /* 0x00 */ ccHeapFreeList2 list;

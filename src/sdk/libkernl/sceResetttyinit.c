@@ -39,7 +39,7 @@ void VSync(void)
 
 unsigned long VSync2(void)
 {
-    // The kernel updates both locations from its VSync interrupt handler.
+    // Both are written by the kernel's VSync interrupt
     volatile int flag = 0;
     volatile unsigned long count;
     int enabled;
@@ -122,7 +122,7 @@ void* sbrk(int incr)
 
     __asm__ volatile("mfc0 %0,$12" : "=r"(enabled));
     enabled &= 0x10000;
-    // Wait for EIE to clear before accessing the shared heap pointer.
+    // Repeat di until EIE reads clear
     if (enabled) {
         do {
             __asm__ volatile("di" : : : "memory");

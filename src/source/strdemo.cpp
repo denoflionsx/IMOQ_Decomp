@@ -23,13 +23,11 @@
 #include "stdlib.h"
 #include "string.h"
 
-// Inferred thread-parameter inline API, as in audio.cpp.
 static inline int GetParam(ccTscb* t, int i)
 {
     return t->param[i];
 }
 
-// Inferred stream frame accessors; the names are ours. Retail keeps `tim = end - now` live in the caller and loads frameNow first.
 static inline unsigned int FrameNow(ccStream* ccs)
 {
     return ccs->frameNow;
@@ -40,7 +38,6 @@ static inline unsigned int FrameEnd(ccStream* ccs)
     return ccs->frameEnd;
 }
 
-// Inferred random-range inline APIs. Names are ours.
 static inline int StrRand(int num)
 {
     return num ? rand() % num : 0;
@@ -54,7 +51,6 @@ static inline float StrRandF(float sc)
 class BossSkillName;
 class ccBufferShade_sc;
 
-// Wrapper method names are inferred from their inlined callers.
 class ccRasterNoize {
 public:
     /* 0x00 */ ccLayer* layer;
@@ -423,7 +419,6 @@ public:
 }; /* size 0xF8 */
 typedef char check_size_ccBufferShade_sc[sizeof(ccBufferShade_sc) == 0xF8 ? 1 : -1];
 
-// Inferred inline API; the name is ours.
 static inline void SetSpriteTransp(ccSprite* s, float t)
 {
     s->transp = t;
@@ -436,7 +431,6 @@ public:
     /* 0x08 */ int index;
 }; /* size 0xC */
 
-// Inferred inline API, as in audio.cpp.
 static inline void SetLayer(ccSprite* s, ccLayer* l)
 {
     s->layer = l;
@@ -452,7 +446,7 @@ public:
     {
         const BossSkillNameTbl* tbl = p;
 
-        // Retail branches back into the null block from the status test.
+        // Retail jumps back into the null block
         if (!game) {
         none:
             layer = 0;
@@ -521,7 +515,6 @@ public:
         delete bs;
         delete layer;
     }
-    // Inferred inline API; the name is ours.
     void CtrlRn()
     {
         rn->Ctrl();
@@ -557,21 +550,19 @@ public:
     {
         Init(stream, table);
     }
-    // Inferred inline API; the name is ours.
     void Init(ccStream* stream, const ccEventObjTbl* table)
     {
         ccCoord* c;
 
         ccs = stream;
         tbl = table;
-        // Retail leaves the initial coordinate unspecified for a null name.
+        // Retail leaves it uninitialized for a null name
         if (table->name) {
             c = (ccCoord*)ccs->GetSubstAdrsF(table->name, 1);
         }
         coord = c;
     }
     ccCoord* SetObj(unsigned int eventNum);
-    // Inferred accessors; the names are ours.
     ccCoord* GetCoord()
     {
         return coord;
@@ -582,13 +573,11 @@ public:
     }
 }; /* size 0xC */
 
-// Inferred inline API; the name is ours.
 static inline void SetSceneFog(ccStream* ccs)
 {
     ccs->drawEnv->SetFog(200.0f, 7000.0f, 0x141E00);
 }
 
-// Inferred inline API for scene-local object exclusion lists. The name is ours.
 static inline void DisableSceneFog(ccStream* ccs, char** names)
 {
     int i;
@@ -612,7 +601,7 @@ public:
         back = this;
         next = this;
     }
-    // Inserts this node after root. Inferred inline API; the name is ours.
+    // Inserts after root
     void Link(ccPartList* root)
     {
         next = root->next;
@@ -842,7 +831,6 @@ public:
 }; /* size 0x44 */
 typedef char check_size_ccObjPartCreate0580[sizeof(ccObjPartCreate0580) == 0x44 ? 1 : -1];
 
-
 class demoFuncTbl {
 public:
     /* 0x00 */ char* ccsName;
@@ -871,7 +859,6 @@ static void Func_str0610(ccTscb* tscb);
 static void Func_str9001(ccTscb* tscb);
 static void Func_str9000(ccTscb* tscb);
 
-
 ccLayer* strEffLayer;
 extern int strEffectStopFlag;
 int eventMsg = -2;
@@ -883,7 +870,6 @@ static ccAnmNote eventExNoteTbl[8];
 static unsigned int eventExNoteParamTbl[8];
 static unsigned int eventExNum;
 
-// Inferred inline API; the name is ours.
 static inline void SetEffLayerView(ccStream* ccs)
 {
     if (strEffLayer) {
@@ -891,7 +877,7 @@ static inline void SetEffLayerView(ccStream* ccs)
     }
 }
 
-// Pops the newest queued stream note and its parameter. Inferred inline API; the name is ours.
+// Pops the newest queued note
 static inline ccAnmNote* GetEventExNote(unsigned int& param)
 {
     if (eventExNum) {
@@ -909,7 +895,6 @@ class ccEffect;
 ccEffect* effHitMarkStr(float* pos, float* rot, ccLayer* layerPtr);
 ccEffect* effTransferStr(float* pos, float offZ, ccLayer* layerPtr);
 
-// Inferred lookup API accepting the optional stream suffix. The name is ours.
 static inline ccStream* GetSceneStream(const char* name)
 {
     ccStream* stream;
@@ -927,7 +912,6 @@ static inline ccStream* GetSceneStream(const char* name)
     return stream;
 }
 
-// Inferred inline API for stream-note hit effects. The name is ours.
 static inline void EmitSceneHit(ccAnmNote* note, const float* angles, ccLayer* layer)
 {
     sceVu0FVECTOR rot;
@@ -971,7 +955,7 @@ ccCoord* ccEventObj::SetObj(unsigned int eventNum)
     return 0;
 
 found:
-    // Retail leaves the coordinate value uninitialized when the name is null.
+    // Retail leaves it uninitialized for a null name
     if (l_tbl->name) {
         c = (ccCoord*)ccs->GetSubstAdrsF(l_tbl->name, 1);
     }
@@ -1030,7 +1014,6 @@ int ccGetStreamDemoMsg()
 static const float charHeightTbl[18] = { 160.0f, 190.0f, 190.0f, 190.0f, 185.0f, 220.0f, 180.0f, 180.0f, 210.0f,
                                          190.0f, 150.0f, 170.0f, 170.0f, 175.0f, 170.0f, 165.0f, 160.0f, 210.0f };
 
-// Inferred inline API for transfer notes. The name is ours.
 static inline void EmitSceneTransfer(ccAnmNote* note, int type, ccLayer* layer)
 {
     if (layer) {
@@ -1351,7 +1334,7 @@ static void Func_str7100(ccTscb* tscb)
         while ((eventExNote = GetEventExNote(eventExNoteParam))) {
             switch (eventExNoteParam % 10) {
             case 5:
-                // Retail uses the same blur parameters in both branches.
+                // Both arms equal
                 if (ccsnum == 2) {
                     bs->Enable(1.015f, 0.0f, 0x50808080);
                 }
@@ -1439,7 +1422,7 @@ static void Func_str0001(ccTscb* tscb)
                 break;
             }
         }
-        // Written out: one inline level shallower than ccStrEffectCtrl::Ctrl(), which retail's spill order here needs.
+        // Written out on purpose instead of ectrl->Ctrl()
         ectrl->bs->Ctrl();
         ectrl->fd->Ctrl();
         ectrl->rn->Ctrl();
@@ -1792,7 +1775,7 @@ static void Func_str0570(ccTscb* tscb)
                 break;
             }
         }
-        // Written out, as in Func_str0001: the shade loop's registers need the shallower inline level.
+        // Written out on purpose instead of ectrl->Ctrl()
         ectrl->bs->Ctrl();
         ectrl->fd->Ctrl();
         ectrl->rn->Ctrl();
@@ -1842,7 +1825,6 @@ int ccObjPart0580::Ctrl()
 }
 
 static const float rockScaleTbl[4] = { 0.2f, 0.4f, 1.0f, 1.0f };
-// The inline assembly also keeps ccSpadAlloc's size arithmetic unfolded in the caller, as retail has it.
 static inline void ZeroVector(float* v)
 {
     __asm__ volatile("sq $0, 0x0(%0)" : : "r"(v));
@@ -1979,7 +1961,6 @@ void ccEffPart0580::Create(ccStrPartGrp* grp, ccEffChunk* chunk, ccCoord* coord,
     }
 }
 
-// Read-only in retail: the tables sit in .rodata after their strings.
 static const ccEventObjTbl eventObjTbl_0580[104] = {
     { 0, "EXT_t0", 2, &p0580_0 },
     { 500, "OBJ_pas_center01", 2, &p0580_0 },
@@ -2212,7 +2193,7 @@ static void Func_str0580(ccTscb* tscb)
         }
         ccLayer::active = ccs->defaultLayer;
         part->Ctrl();
-        // Written out, as in Func_str0001: the shade loop's registers need the shallower inline level.
+        // Written out on purpose instead of ectrl->Ctrl()
         ectrl->bs->Ctrl();
         ectrl->fd->Ctrl();
         ectrl->rn->Ctrl();
@@ -2364,7 +2345,7 @@ static void Func_str0581(ccTscb* tscb)
         }
         ccLayer::active = ccs->defaultLayer;
         part->Ctrl();
-        // Written out, as in Func_str0001; the noise call goes through CtrlRn for retail's spill slots.
+        // Written out on purpose instead of ectrl->Ctrl(); keep CtrlRn
         ectrl->bs->Ctrl();
         ectrl->fd->Ctrl();
         ectrl->CtrlRn();
@@ -2665,7 +2646,7 @@ static void Func_str0120(ccTscb* tscb)
             case 612:
             case 613:
             case 614:
-                // Retail uses the A table for both hit sequences.
+                // Retail uses table A for both
                 EmitSceneHit(eventExNote, hitRot0120a[hitRotCntB++], strEffLayer);
                 bs->Enable(1.02f, 0.0f, 0x60808080);
                 bs->execTime = 2;
@@ -2844,7 +2825,6 @@ static const demoFuncTbl StreamDemoFuncTbl[23] = {
     { "", 0 },
 };
 
-// Names a demo thread after its table entry. Inferred inline API; the name is ours.
 static inline void SetDemoThreadName(ccTscb* t, const demoFuncTbl* f)
 {
     t->name = f->ccsName;
@@ -2872,7 +2852,7 @@ void ccSetStreamDemoThread(ccStream* ccs)
         ccsName[sl] = 0;
     }
     if (ccsName[3] == '7' && ccsName[4] >= '0' && ccsName[4] < '5') {
-        // Retail writes digit 5 twice here.
+        // Retail writes index 5 twice
         ccsName[5] = '1';
         ccsName[5] = '0';
         ccsName[6] = '0';

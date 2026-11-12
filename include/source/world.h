@@ -76,7 +76,7 @@ public:
 }; /* size 0x8 */
 typedef char check_size_FOBJECT_TABLE[sizeof(FOBJECT_TABLE) == 0x8 ? 1 : -1];
 
-// A field: an 80x80 height grid drawn as 40x40 mesh chips, with objects, weather, and effects.
+// Field: 80x80 height grid drawn as 40x40 mesh chips
 class WORLD {
 public:
     /* 0x0000 */ int maxKeyObj;

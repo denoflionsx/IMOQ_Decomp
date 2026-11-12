@@ -54,7 +54,7 @@ void sceIpuRestartDMA(sceIpuDmaEnv* env)
     unsigned int bp = env->ipubp;
     int bitOffset = bp & 0x7F;
     int buffered = ((bp >> 16) & 3) + ((bp >> 8) & 15);
-    // Rewind the input transfer by the quadwords still buffered inside the IPU.
+    // Rewind by the quadwords still buffered in the IPU
     int madr = env->d4madr - buffered * 16;
     int qwc = env->d4qwc + buffered;
 

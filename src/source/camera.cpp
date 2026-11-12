@@ -44,7 +44,6 @@ float ccSetGroundHeight(float x, float y);
 
 static const float shakePowerTbl[3] = { 10.0f, 20.0f, 30.0f };
 static const unsigned short shakeCycleTbl[3] = { 8, 6, 4 };
-// The distance a camera reset eases back to. The name is ours.
 static const float camResetDist = 970.0f;
 
 extern CAMERA tcam;
@@ -55,7 +54,6 @@ CAMERA* cameraList[4] = { &tcam, &tcam, &bcam, &ecam };
 int camCtrlType = 1;
 int camRevLR = 1;
 
-// Retail .sbss shorts are four-byte aligned.
 CAMERA* activeCamPtr;
 short memDircZ __attribute__((aligned(4)));
 short camResetFlag __attribute__((aligned(4)));

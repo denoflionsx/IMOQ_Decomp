@@ -222,7 +222,6 @@ public:
     /* 0x74 */ ccStream* Effccsc;
     /* 0x78 */ ccClump* EffCmp;
 
-    // Inferred flag setter.
     void SetEnyFlg(unsigned char flag)
     {
         EnyFlg = flag;
@@ -1528,7 +1527,6 @@ ccEffect* effRadiateSomething2(float*, float*, float, int, int);
 int ccBossEffWaveShockCreate(float*, float*, float);
 void ccThBossEffectDelete(void*);
 
-
 inline ccBossEffEruption::ccBossEffEruption(float* pos, short tex)
 {
     ccParticleGenerator* gp;
@@ -1575,10 +1573,8 @@ inline ccBossEffWave::ccBossEffWave(float* pos, void (*func)(ccAnm*, float*))
     m_bEnabled = 1;
 }
 
-
 extern unsigned long alphaBlendTbl[];
 
-// Inferred inline API, following the animation model blend helper.
 static inline void SetObjBlendType(ccObj* obj, int type)
 {
     ccModel* model = obj->model;
@@ -1600,7 +1596,6 @@ static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX mat)
     sceVu0CopyMatrix(c->matrix, mat);
     c->matCalcSW = 1;
 }
-
 
 static inline void GetVelocityToward(float* velocity, float* pos, float* target, float speed)
 {
@@ -1649,7 +1644,6 @@ static inline void SetBlurScale(ccBossBlur* blur, float scale)
     blur->m_scale = scale;
 }
 
-// Registers an effect in the first free slot. The name is ours.
 static inline int RegisterBossEff(ccIBossEff* eff)
 {
     ccIBossEff** tbl;
@@ -1667,7 +1661,6 @@ static inline int RegisterBossEff(ccIBossEff* eff)
     }
     return index;
 }
-
 
 void ccBoss03BlurParamCB(float* s, float* r, unsigned int* abgr)
 {
@@ -1730,7 +1723,6 @@ void ccThBossEffectDelete(void* data)
     _g_bossEffManager = 0;
 }
 
-// Inferred thread cleanup setter.
 inline void SetThreadCleanup(ccTscb* thread, void (*function)(void*), void* data)
 {
     thread->func = function;
@@ -1750,7 +1742,6 @@ void ccThBossEffect(void* data)
         _g_bossEffManager->Draw();
     }
 }
-
 
 ccIBossEff* ccGetBossEffAdrs(int n)
 {
@@ -1885,16 +1876,13 @@ unsigned char ccBossEffManager::IsValidAdrs(ccIBossEff* eff)
     return 0;
 }
 
-
 ccEffSamonRing::~ccEffSamonRing()
 {
     delete EffCmp;
 }
 
-
 void ccEffSamonRing::SetModel(int Mode)
 {
-
     switch (Mode) {
     case 0x20:
     case 0xA1:
@@ -2086,7 +2074,6 @@ void ccEffSamonRing::SetModel(int Mode)
     }
 }
 
-
 ccEffSamonRing::ccEffSamonRing(float* VP, float* VR, float* VS, int Mode)
 {
     int ClutFlg;
@@ -2164,8 +2151,6 @@ ccBossEffIceMissile::~ccBossEffIceMissile()
     }
 }
 
-
-// Inferred inline APIs; the names are ours.
 static inline void SetSyncPos(ccParticleGenerator* gp, float* pos)
 {
     gp->syncPosType = 0;
@@ -2227,7 +2212,6 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1635_6AA7A8);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1636_6AA7B8);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1637_6AA7C8);
 
-// Same lookup inline as the area units.
 inline void* GetSubst(ccAnm* anm, char* name)
 {
     return anm->GetSubstAdrsF(name, 0);
@@ -2292,7 +2276,6 @@ ccBossEffIceMissile::ccBossEffIceMissile(float (*vec)[4], int ModelFlg, int (*fu
     QuakeVector[2] = 10.0f;
 }
 
-// Inferred inline API; the name is ours.
 static inline void IceRockBurst(float* p, float* r, float v, float s)
 {
     effIceRock(p, r, v, s, 20);
@@ -2457,7 +2440,6 @@ ccBossEffLightningMissile::~ccBossEffLightningMissile()
     }
 }
 
-
 ccBossEffLightningMissile::ccBossEffLightningMissile(float (*vec)[4], int ModelFlg, int (*func)(float*, int), ccBossCam* Cam)
 {
     char* ANMSTR;
@@ -2607,7 +2589,6 @@ void ccBossEffLightningMissile::Spline()
     Pos[3] = 1.0f;
 }
 
-// Inferred inline API; the name is ours.
 static inline void EnemyDust(float* p)
 {
     ccEnemyEffDust(p, 10, 5.0f);
@@ -2662,7 +2643,7 @@ void ccBossEffExplode::Draw()
     if (transparency < 0.0f) {
         transparency = 0.0f;
     }
-    // Retail uses dirc before copying the player's direction into it.
+    // Retail bug: dirc is used before it is set
     cmpDome->SetMatrix_PosRotZYXScale(pos, dirc, scale);
     cmpDome->SetTransparency(transparency);
     cmpDome->Draw();
@@ -2673,7 +2654,6 @@ void ccBossEffExplode::Draw()
         m_bEnabled = 0;
     }
 }
-
 
 ccBossEffBlazeMissile::~ccBossEffBlazeMissile()
 {
@@ -2854,7 +2834,6 @@ void ccBossEffBlazeMissile::Draw()
     }
     t += Tpoint;
 }
-
 
 void ccBossEffBlazeMissile::Spline()
 {
@@ -3096,7 +3075,6 @@ void ccBossEffMeteoriteMissile::Draw()
     m_bEnabled = 0;
 }
 
-
 void ccBossEffMeteoriteMissile::Spline(float* Pos, float* Vec1, float* Vec2, float* Vec3, float* Vec4, float t)
 {
     float b1;
@@ -3121,7 +3099,6 @@ ccBossEffThunderbolt::~ccBossEffThunderbolt()
     delete[] BreakPoint;
     delete[] Spot;
 }
-
 
 ccBossEffThunderbolt::ccBossEffThunderbolt(float* vec, int SetTime, int Ran, short num, ThunderData* dat)
 {
@@ -3194,7 +3171,6 @@ ccBossEffThunderbolt::ccBossEffThunderbolt(float* vec, int SetTime, int Ran, sho
     m_bEnabled = 1;
     hoge = 0;
 }
-
 
 void ccBossEffThunderbolt::UnitPoint()
 {
@@ -3376,8 +3352,6 @@ ccBossEffLight::ccBossEffLight(float* vec, int setmode, int settime, int setdela
     m_bEnabled = 1;
 }
 
-
-// Inferred light-group removal helper.
 inline void UnlinkLight(ccLight* light)
 {
     cc3d->lightGrp.DelGrp(light);
@@ -3397,8 +3371,6 @@ ccBossEffLight::~ccBossEffLight()
     }
 }
 
-
-// Inferred inline API; the name is ours.
 static inline void AddLight(ccLight* l)
 {
     cc3d->lightGrp.AddGrp(l);
@@ -3466,7 +3438,7 @@ void ccBossEffLight::Draw()
                     count = 255;
                 }
             }
-            // Retail uses a comparison when forming the green and blue channels.
+            // Retail: >= comparisons, not >> shifts
             color = ((count >= 2) & 255) | ((count << 16) | (((count >= 2) & 255) << 8));
             light->SetColor(color, 1.0f);
             {
@@ -3478,7 +3450,7 @@ void ccBossEffLight::Draw()
             break;
         case 1:
             cameraGetRot(CamRot, camID);
-            // FAKEMATCH: retail reloads and stores the angle here. Arithmetic no-ops fold away; only a self-copy keeps it.
+            // FAKEMATCH
             CamRot[2] = CamRot[2];
             if (CamRot[2] > 3.1415927f) {
                 CamRot[2] -= 6.2831855f;
@@ -3506,7 +3478,7 @@ void ccBossEffLight::Draw()
             break;
         case 2:
             cameraGetRot(CamRot, camID);
-            // FAKEMATCH: retail reloads and stores the angle here. Arithmetic no-ops fold away; only a self-copy keeps it.
+            // FAKEMATCH
             CamRot[2] = CamRot[2];
             count2++;
             if (count2 >= 15) {
@@ -3565,7 +3537,6 @@ void ccBossEffLight::Draw()
     }
 }
 
-
 ccBossEffMagicalBall::~ccBossEffMagicalBall()
 {
     if (EffAnm) {
@@ -3592,7 +3563,6 @@ ccBossEffMagicalBall::~ccBossEffMagicalBall()
     delete[] time;
     delete[] Mode;
 }
-
 
 void ccBossEffMagicalBall::InitData(float ran, float* Setpos, ccBossBlur* pblur, int (*func)(float*, int))
 {
@@ -3654,7 +3624,6 @@ void ccBossEffMagicalBall::InitData(float ran, float* Setpos, ccBossBlur* pblur,
         Mode[n] = 0;
     }
 }
-
 
 static inline void FadeToZero(float* value, float step)
 {
@@ -3810,7 +3779,6 @@ void ccBossEffMagicalBall::Draw()
     }
 }
 
-
 void ccBossEffMagicalBall::DrawPlasma()
 {
     int n;
@@ -3834,7 +3802,7 @@ void ccBossEffMagicalBall::DrawPlasma()
                 time[n] = 0.0f;
                 Mode[n]++;
             }
-            // Retail retains the previous spline position in states without a spline call.
+            // Retail: PlPos keeps its last value in the other states
             switch (Mode[n]) {
             case 1:
                 Spline(PlPos, SBpoint3[n], SBpoint3[n], SBpoint2[n], SBpoint1[n], time[n]);
@@ -4112,7 +4080,6 @@ void HellSpecialExpress::Init(float* pos, HeDataSet* dataSet)
     HellCou = 0;
 }
 
-
 HellSpecialExpress::~HellSpecialExpress()
 {
     if (BungAnm) {
@@ -4283,7 +4250,6 @@ void HellSpecialExpress::Draw()
     }
 }
 
-
 void HellSpecialExpress::Spline(float* pos, float* p1, float* p2, float* p3, float* p4, float time)
 {
     float b1;
@@ -4423,8 +4389,6 @@ void ccBossEffCinemaFade::SetupSkillName(CINEMASKILLNAME_T* c)
     }
 }
 
-
-// Inferred cinema-name lookup.
 inline CINEMASKILLNAME_T* CinemaSkillName(int skillID)
 {
     CINEMASKILLNAME_T* name;
@@ -4458,14 +4422,12 @@ void ccBossEffCinemaFade::CinemaOff()
     CineMode = 4;
 }
 
-// Inferred inline APIs; the names are ours.
 static inline void SetFadeLayer(ccScFade* fade, ccLayer* layer)
 {
     fade->layer = layer;
 }
 
-// The frame arguments' order depends on compiler arena state; the explicit this-> is the spelling that
-// reproduces it. See docs/decompilation.md.
+// Explicit this-> is needed to match
 void ccBossEffCinemaFade::Init(CinemaDataSet* Data)
 {
     int i;
@@ -4540,7 +4502,7 @@ void ccBossEffCinemaFade::Draw()
         break;
     case 1:
         flg = 1;
-        // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+        // FAKEMATCH
         (void)this;
         do {
         } while (0);
@@ -4559,7 +4521,7 @@ void ccBossEffCinemaFade::Draw()
         CineMode = 3;
         flg = 1;
         scfade[0].EntryFlash(flg, Color, 0.0f, tempDat.TopY, 512.0f, CinemaHight);
-        // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+        // FAKEMATCH
         do {
         } while (0);
         scfade[1].EntryFlash(flg, Color, 0.0f, tempDat.BotY, 512.0f, CinemaHight);
@@ -4581,7 +4543,7 @@ void ccBossEffCinemaFade::Draw()
             flg++;
         }
         tempDat.BotY = CinemaData.BotY - NowCinemaData.BotY;
-        // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+        // FAKEMATCH
         {
         }
         scfade[0].EntryFlash(1, Color, 0.0f, tempDat.TopY, 512.0f, CinemaHight);
@@ -4623,7 +4585,7 @@ void ccBossEffCinemaFade::Draw()
             flg++;
         }
         tempDat.BotY = CinemaData.BotY + (CinemaHight + NowCinemaData.BotY);
-        // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+        // FAKEMATCH
         do {
         } while (0);
         scfade[0].EntryFlash(1, Color, 0.0f, tempDat.TopY, 512.0f, CinemaHight);
@@ -4693,7 +4655,6 @@ ccBossEffNeedle::ccBossEffNeedle(float* p, float l, float v, float a, int n, sho
     actProccess = 0;
     m_bEnabled = 1;
 }
-
 
 ccBossEffNeedle::~ccBossEffNeedle()
 {
@@ -4834,7 +4795,6 @@ ccBossEffMeteoSworm::ccBossEffMeteoSworm(float* sp, float* ep, int n, float radi
     ClearVector(m_camView);
 }
 
-
 ccBossEffMeteoSworm::METEO_T::~METEO_T()
 {
 }
@@ -4921,7 +4881,6 @@ ccBossEffMeteo2::~ccBossEffMeteo2()
     delete m_cmpLight;
 }
 
-
 void ccBossEffMeteo2::Init(float* sp, float* ep, float v, int (*cbFunc)(float*), float accel)
 {
     float tan;
@@ -5001,7 +4960,6 @@ void ccBossEffMeteo2::Draw()
     }
 }
 
-
 void ccBossEffMeteo2::Move()
 {
     float posP[4];
@@ -5057,7 +5015,6 @@ ccBossEffIceBreak::ccBossEffIceBreak(float* tPos, float scale)
     m_bEnabled = 1;
 }
 
-
 ccBossEffIceBreak::~ccBossEffIceBreak()
 {
     delete m_cmpIce;
@@ -5070,7 +5027,7 @@ void ccBossEffIceBreak::Draw()
 {
     switch (m_proccess) {
     case 0:
-        // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+        // FAKEMATCH
         {
         }
         {
@@ -5097,7 +5054,7 @@ void ccBossEffIceBreak::Draw()
 
             sceVu0CopyVector(tpos, m_tPos);
             m_proccess++;
-            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+            // FAKEMATCH
             do {
             } while (0);
             {
@@ -5138,7 +5095,6 @@ void ccBossEffIceBreak::Draw()
     }
 }
 
-
 ccBossEffThunder2::ccBossEffThunder2(float* pos, float scale, int type)
 {
     ccStream* ccscEff;
@@ -5176,7 +5132,6 @@ ccBossEffThunder2::ccBossEffThunder2(float* pos, float scale, int type)
     }
     m_bEnabled = 1;
 }
-
 
 ccBossEffThunder2::~ccBossEffThunder2()
 {
@@ -5421,7 +5376,6 @@ void ccBossEffThunderStorm::Draw()
     }
 }
 
-
 ccBossEffBrightMagicSquare::ccBossEffBrightMagicSquare(float* sp, float* dirc, float velocity, float genR, float outR, int num, int life, int type)
 {
     FOTON_T* foton;
@@ -5599,7 +5553,6 @@ void ccBossEffBrightMagicSquare::Draw()
     }
 }
 
-
 ccBossEffRockTower::ccBossEffRockTower(float* pos, int num)
 {
     int i;
@@ -5643,7 +5596,6 @@ ccBossEffRockTower::ccBossEffRockTower(float* pos, int num)
     m_camShakeWidth[2] = 50.0f + ccRandF(100.0f);
     m_bEnabled = 1;
 }
-
 
 ccBossEffRockTower::TOWER_T::~TOWER_T()
 {
@@ -5775,7 +5727,6 @@ ccBossEffTransform::ccBossEffTransform(float* pos)
     }
     m_bEnabled = 1;
 }
-
 
 ccBossEffTransform::~ccBossEffTransform()
 {
@@ -5919,7 +5870,6 @@ void ccBossEffFinalPhotonFlash::Draw()
     }
 }
 
-
 void ccBossEffFinalPhotonFlash::Explode()
 {
     float offset[4];
@@ -5956,7 +5906,6 @@ void ccBossEffFinalPhotonFlash::Explode()
     startParticleGenerator(gp5);
     ccEnemyEffDust(m_pos, 10, 5.0f);
 }
-
 
 ccBossEffSpikeRain::ccBossEffSpikeRain(ccChar* ch, ccChar* master, void (*funcCB)(ccChar*, float*, int))
 {
@@ -6023,7 +5972,6 @@ ccBossEffSpikeRain::ccBossEffSpikeRain(ccChar* ch, ccChar* master, void (*funcCB
     }
     m_bEnabled = 1;
 }
-
 
 ccBossEffSpikeRain::SPIKE_T::~SPIKE_T()
 {
@@ -6154,12 +6102,10 @@ ccBossEffLaserShot::ccBossEffLaserShot(float* sp, float* ep, float v)
     m_bEnabled = 1;
 }
 
-
 ccBossEffLaserShot::~ccBossEffLaserShot()
 {
     delete m_laser;
 }
-
 
 void ccBossEffLaserShot::Draw()
 {
@@ -6328,7 +6274,7 @@ ccBossEffStarDustFlash::ccBossEffStarDustFlash(float* p, float* tp)
 
 ccBossEffStarDustFlash::~ccBossEffStarDustFlash()
 {
-    // Retail releases this array through scalar delete.
+    // Retail bug: scalar delete on an array
     delete m_starTbl;
     delete m_effRain;
 }
@@ -6353,7 +6299,6 @@ void ccBossEffStarDustFlash::Draw()
         break;
     }
 }
-
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit3747);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit3866_6AA980);
@@ -6557,7 +6502,6 @@ void ccBossEffStarDustFlash::_Birst()
     eff->Draw(m_cp, 0);
 }
 
-
 void ccBossEffStarDustFlash::_CameraDown()
 {
     float h;
@@ -6664,7 +6608,6 @@ ccBossEffThunder3::ccBossEffThunder3(float (*sp)[4], float (*ep)[4], float scale
     m_coTbl = new CONNECTION_T[m_tblNum];
     m_bEnabled = 1;
 }
-
 
 ccBossEffThunder3::~ccBossEffThunder3()
 {
@@ -6778,7 +6721,6 @@ void ccBossEffThunder3::Draw()
     m_anmIndex++;
 }
 
-
 ccBossEffEnergyGrow::ccBossEffEnergyGrow(float* pos, float* gp, float* vp, float* rp, float* fp, int life, int type)
 {
     int n;
@@ -6822,7 +6764,7 @@ ccBossEffEnergyGrow::ccBossEffEnergyGrow(float* pos, float* gp, float* vp, float
         clt = (ccClutChunk*)ccscPtcl->GetChunkAdrsF(cltStr, 0);
     }
     m_energy.Init(eff, 1);
-    // Retail leaves the CLUT pointer unset for types outside the table.
+    // Retail bug: clt is unset for other types
     m_energy.tex.clutChunk = clt;
     m_energy.scaleX = m_energy.scaleY = 5.0f;
     _Entry(1);
@@ -7049,7 +6991,6 @@ ccBossEffRefrectionLaser::ccBossEffRefrectionLaser(float* sp, float* ep, ccChar*
     m_bEnabled = 1;
 }
 
-
 ccBossEffRefrectionLaser::~ccBossEffRefrectionLaser()
 {
     delete[] m_refCharTbl;
@@ -7191,7 +7132,6 @@ void ccBossEffRefrectionLaser::Draw()
     }
 }
 
-
 void ccBossEffRefrectionLaser::OffEnabled()
 {
     m_bEnabled = 0;
@@ -7202,7 +7142,6 @@ ccBossEffWave::~ccBossEffWave()
     delete m_anmWave;
 }
 
-// Places a frame at pos with no rotation. The name is ours.
 static inline void SetFramePos(ccCoord* c, float* pos)
 {
     sceVu0UnitMatrix(c->matrix);
@@ -7222,7 +7161,6 @@ void ccBossEffWave::Draw()
     }
     m_func(m_anmWave, m_pos);
 }
-
 
 ccBossEffEnergyGrow2::ccBossEffEnergyGrow2(float* pos)
 {
@@ -7411,15 +7349,13 @@ ccBossEffTeraLaser::ccBossEffTeraLaser(float* pos, float* dirc, float* scale, fl
     m_bEnabled = 1;
 }
 
-
 ccBossEffTeraLaser::~ccBossEffTeraLaser()
 {
     delete m_cmpLaser;
     delete m_energyGrow;
 }
 
-// The float arguments' order at the EntryFlash and SetScaleAnm calls depends on compiler arena state; `&cp[0]`,
-// `this->m_energyGrow` and the two prefix increments are the spelling that reproduces it. See docs/decompilation.md.
+// Needed to match: &cp[0], this-> and prefix ++
 void ccBossEffTeraLaser::Draw()
 {
     ccClump* cmpLaser;
@@ -7614,7 +7550,6 @@ ccBossEffLaserRain2::ccBossEffLaserRain2(float* tpos, float range, float (*posTb
     m_bEnabled = 1;
 }
 
-
 ccBossEffLaserRain2::~ccBossEffLaserRain2()
 {
     delete m_laserBlue;
@@ -7727,7 +7662,6 @@ void ccBossEffLaserRain2::Draw()
     }
 }
 
-// Inferred inline API; the name is ours.
 static inline void SetHitScale(ccEffectElement* eff, float s, float e)
 {
     eff->SetScaleAnm(s, e, 15.0f);
@@ -7880,7 +7814,6 @@ ccBossEffLaserRain::ccBossEffLaserRain(float* tpos)
     m_bEnabled = 1;
 }
 
-
 ccBossEffLaserRain::~ccBossEffLaserRain()
 {
     delete m_laserWhite;
@@ -7993,8 +7926,6 @@ void ccBossEffLaserRain::Draw()
     }
 }
 
-
-// Inferred inline API; the name is ours.
 static inline void SetExplodeScale(ccEffectElement* eff, float scale, float time)
 {
     eff->SetScaleAnm(1.0f, scale, time);
@@ -8196,7 +8127,7 @@ ccBossEffPhantom::ccBossEffPhantom(float* pos, float dirc)
         sceVu0CopyVector(m_camPos, cp);
         sceVu0CopyVector(cp, m_pos);
         cmn_bossCam->SetMode(5, 0.0f, 0, 0);
-        // Retail passes the uninitialized view vector here.
+        // Retail bug: vp is uninitialized
         cmn_bossCam->SetFreeCamPosView(cp, vp);
     }
     m_bEnabled = 1;
@@ -8302,7 +8233,6 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5950);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5951);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit6060);
 
-// Inferred inline API; the name is ours.
 inline void ccBossEffPhantom::InitFallParam()
 {
     ELEMENT_T* element;
@@ -8556,7 +8486,6 @@ int ccBossEffThunderCreate(float* pos)
     return -1;
 }
 
-
 int ccBossEffSamonRingCreate(float* pos, float* rot, float* scale, int mode)
 {
     return RegisterBossEff(new ccEffSamonRing(pos, rot, scale, mode));
@@ -8702,11 +8631,10 @@ int ccBossEffMagicSquareCreate(float* pos, int Mode)
     if (gp) {
         startParticleGenerator(gp);
     }
-    // Retail leaves the light timing uninitialized for other modes.
+    // Retail bug: time and delay are unset for other modes
     ccBossEffLightCreate(pos, Mode, time, delay);
     return -1;
 }
-
 
 int ccBossEffExplodeCreate(float* pos)
 {
@@ -8750,7 +8678,6 @@ int ccBossEffDeadCreate(float* pos, float* ran, int time)
     return RegisterBossEff(new ccBossEffDead(pos, ran, time));
 }
 
-
 int ccBossEffRockTowerCreate(float* pos, int num)
 {
     return RegisterBossEff((ccIBossEff*)new ccBossEffRockTower(pos, num));
@@ -8766,12 +8693,10 @@ int ccBossEffAutoSamonRingCreate(float* pos, float* dirc, float* param, int type
     return RegisterBossEff(new ccBossEffAutoSamonRing(pos, dirc, param, type));
 }
 
-
 int ccBossEffFinalPhotonFlashCreate(float* pos)
 {
     return RegisterBossEff(new ccBossEffFinalPhotonFlash(pos));
 }
-
 
 int ccBossEffSpikeRainCreate(ccChar* ch, ccChar* master, void (*funcCB)(ccChar*, float*, int))
 {
@@ -8903,7 +8828,6 @@ int ccBossEffTransEffectCreate(float* pos)
     return -1;
 }
 
-
 int ccBossEffPhantomCreate(float* pos, float dirc)
 {
     return RegisterBossEff(new ccBossEffPhantom(pos, dirc));
@@ -8917,13 +8841,11 @@ int ccBossEffWaveCreate(float* pos, void (*func)(ccAnm*, float*))
     return RegisterBossEff(n);
 }
 
-
 int ccBossEffFlushCreate(float* pos, float ss, float es)
 {
     return RegisterBossEff(new ccBossEffFlush(pos, ss, es));
 }
 #pragma inline_depth(smart)
-
 
 ccIBossEff* ccBossEffLaserRainCreate2(float* tpos, float range, float (*posTbl)[4], int tblNum)
 {
@@ -8958,7 +8880,6 @@ ccIBossEff* ccBossEffRootDrainCreate(float* pos)
     }
     return eff;
 }
-
 
 ccIBossEff* ccBossEffTransformCreate(float* pos)
 {

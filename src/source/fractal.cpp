@@ -387,7 +387,6 @@ void FIREFLY::Draw()
     }
 }
 
-
 FRACTAL2::FRACTAL2(int len)
 {
     size = len;
@@ -468,7 +467,6 @@ void FRACTAL2::InitNaturalSpline(tagNSPLINEDATA* data)
     delete[] localVal;
 }
 
-// Moves to the next key once the current frame passes the end of its segment.
 static inline void UpdateKey(FRACTAL2* f, tagNSPLINEDATA* data)
 {
     if (!(f->nowFrame < data[f->nowKey].frameno + data[f->nowKey].framespan)) {
@@ -476,7 +474,6 @@ static inline void UpdateKey(FRACTAL2* f, tagNSPLINEDATA* data)
     }
 }
 
-// Advances one frame and returns the spline's value there.
 static inline float NextValue(FRACTAL2* f, tagNSPLINEDATA* data)
 {
     float t;
@@ -499,7 +496,7 @@ void FRACTAL2::Generate()
     float vv;
 
     val = new float[size * keyNum];
-    // vv records the lowest clamped height but is never read.
+    // vv tracks the lowest clamped height; never read
     vv = 100.0f;
     for (j = 0; j < keyNum; j++) {
         for (i = 0; i < keyNum; i++) {

@@ -1,8 +1,7 @@
 #ifndef SNDSYS_H
 #define SNDSYS_H
 
-// A sound bank load: the bank's offset in DATA/SNDDATA.BIN and the sizes of its header, three sequence slots, and
-// body. An empty slot is 0 and takes no space.
+// Offset in DATA/SNDDATA.BIN, then part sizes; empty slots are 0
 class SQ_LOAD {
 public:
     /* 0x00 */ int ofs;

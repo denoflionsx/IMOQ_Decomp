@@ -102,7 +102,7 @@ static char* puccigusoCharTbl[9] = {
     "cdogbod0", "cdogbod2", "cdogbod3", "cdogbod4", "cdogbod5", "cdogbod6", "cdogbod7", "cdogbod8", "cdogbod9",
 };
 
-// The rider's animations; the digit after "cdg" is set to the dog's color.
+// Digit after "cdg" is set to the dog's color
 static char puccigusoAnimTblPG[7][21] = {
     "ANM_cdg0nut0", "ANM_cdg0nut1", "ANM_cdg0nut0", "ANM_cdg0nut1", "ANM_cdg0nut0", "ANM_cdg0run0", "ANM_cdg0wal0",
 };
@@ -147,7 +147,6 @@ inline void SetNoteProcess(ccAnm* a, void (*func)(ccAnmNote*))
     a->funcNoteProcess = func;
 }
 
-// Fades the whole 512x384 screen. The name is ours.
 inline int FadeScreen(int t, int c0, int c1)
 {
     float x;
@@ -645,7 +644,7 @@ void ccPucciguso::CameraPosCalc()
 {
     float CamOffset;
 
-    CamOffset = posView[2]; // Unused local retained from retail DWARF.
+    CamOffset = posView[2]; // Unused
     sceVu0CopyVector(posView, pos);
     posView[2] += 190.0f;
     posView[3] = 1.0f;

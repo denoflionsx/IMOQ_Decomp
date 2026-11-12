@@ -662,14 +662,12 @@ inline void SetBgColor(ccSystem* sys, unsigned int color)
     *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
-// Inferred message-record name accessor; the name is ours.
 static inline char* MessageNameOf(ccEvMsgData* msg)
 {
     return msg->name;
 }
 
-// Inferred message-record line reader; the name is ours.
-// Empty-line handling follows matched useitem code.
+// Empty line reads as null
 inline char* MessageLineOrNull(ccEvMsgData* msg, int n)
 {
     char* s;
@@ -681,21 +679,18 @@ inline char* MessageLineOrNull(ccEvMsgData* msg, int n)
     return s;
 }
 
-// Full-screen flash; the name is inferred. Passing the height through a parameter
-// gives the retail EntryFlash argument scheduling.
+// Full-screen flash
 inline void FlashScreen(int time, int color, float h = 384.0f)
 {
     scFadeDef->EntryFlash(time, color, 0.0f, 0.0f, 512.0f, h);
 }
 
-// Inferred message-change forwarder; the name is ours.
 static inline void ChangeMessage(ccMessage* message, ccMsgData* m, char* name, int grp, int msgnum)
 {
     message->Change(m, name, grp, msgnum);
 }
 
-// Inferred indexed counterpart of the matched ChangeEpitaph inline.
-// FAKEMATCH: the first line by reference keeps case 9's own m0 as its 4-byte stack home.
+// FAKEMATCH: m0 by reference
 static inline void ChangeInfoInstant(ccMessage* message, char*& m0, char* m1, char* m2, int grp, int msgnum)
 {
     message->ChangeInfo(m0, m1, m2, 0, grp, msgnum);
@@ -703,13 +698,11 @@ static inline void ChangeInfoInstant(ccMessage* message, char*& m0, char* m1, ch
     message->windowAlpha = 0;
 }
 
-// Frame forwarding follows the matched BBS controller.
 static inline void SetFrameOf(ccLayer* layer, float x, float y, float w, float h, float cx, float cy, float sx, float sy)
 {
     layer->view->SetFrame(x, y, w, h, cx, cy, sx, sy);
 }
 
-// Inferred event-thread state and time APIs; the names are ours.
 static inline void ClearOperateState(ccEvent* event)
 {
     event->operateSet = -1;
@@ -732,13 +725,11 @@ static inline void UpdatePartyTime(ccSaveData* data, int id)
     }
 }
 
-// Inferred word-unlock setter; the name is ours.
 static inline void SetWordFlag(ccSaveData* data, int id)
 {
     data->wordList[id / 32] |= 1 << (id % 32);
 }
 
-// Inferred desktop-unlock setters; the names are ours.
 static inline void SetWallFlag(ccSaveData* data, int id)
 {
     data->dtWallpaperList[id / 32] |= 1 << (id % 32);
@@ -754,14 +745,12 @@ static inline void SetStrFlag(ccSaveData* data, int id)
     data->dtStrList[id / 32] |= 1 << (id % 32);
 }
 
-// Inferred desktop-menu setter; the name is ours.
 static inline void SetExternFlag(ccDtMenu* menu, int flag)
 {
     menu->externFlag = flag;
 }
 
-// FAKEMATCH: holds case 9's frame constants. Parsed here they give retail's load order
-// (x, w, cx, sx first); spelled at the call they load in argument order.
+// FAKEMATCH: constant holder
 static inline void SetInfoFrame(ccLayer* layer)
 {
     SetFrameOf(layer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
@@ -772,7 +761,6 @@ inline ccCharBaseParam* ccChar::GetBaseParam()
     return base;
 }
 
-// Inferred fixed-color setter; the name is ours.
 static inline void SetAffectColor(ccChar* ch, unsigned int color, int rate)
 {
     ch->affectColorFix = 1;
@@ -780,25 +768,21 @@ static inline void SetAffectColor(ccChar* ch, unsigned int color, int rate)
     ch->affectColorRate = rate;
 }
 
-// Inferred indexed target accessor; the name is ours.
 static inline ccEvTarget* EventTarget(ccEvent* event, int index)
 {
     return &event->target[index];
 }
 
-// Follows the matched SPC and town-character accessors.
 static inline int RegistryIDOf(ccSPC* manager, int listNum)
 {
     return manager->registry[listNum].id;
 }
 
-// Inferred accessor; the name is ours.
 static inline ccSpcChar* RegistryCharOf(ccSPC* manager, int listNum)
 {
     return manager->registry[listNum].charPtr;
 }
 
-// Shared chunk lookup from matched area and town code.
 static inline void* GetChunk(ccStream* stream, char* name)
 {
     return stream->GetChunkAdrsF(name, 0);
@@ -809,7 +793,6 @@ static inline ccDummyPosRotChunk* EventMarker(char* name)
     return (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
 }
 
-// Inferred event field setters; the names are ours.
 static inline void SetEntryType(ccEvent* event, int index, int type)
 {
     event->entry[index].type = type;
@@ -825,13 +808,11 @@ static inline void SetBossEntry(ccEvent* event, int id)
     event->bossEntry = id;
 }
 
-// Inferred registration-count update; the name is ours.
 static inline void AddRegistNpcNum(ccEvent* event, int num)
 {
     event->registNpcNum += num;
 }
 
-// Inferred indexed event-record accessors; the names are ours.
 static inline ccEvPos* EventPosition(ccEvent* event, int index)
 {
     return &event->evPos[index];
@@ -852,13 +833,11 @@ static inline ccEvEntryMc* EventEntryMc(ccEvent* event, int index)
     return &event->entryMc[index];
 }
 
-// Inferred event registration setter; the name is ours.
 static inline void SetRegistNpc(ccEvent* event, int index, int id)
 {
     event->registNpc[index] = id;
 }
 
-// Inferred inline phase-control API. The name is ours.
 static inline void SetEnablePhase(ccEvent* event, int phase)
 {
     event->enablePhase = phase;
@@ -874,37 +853,31 @@ inline void SetPlAttack(short f, ccMenuCtrl* m)
     m->plAttack = f;
 }
 
-// Inferred desktop-menu setter; the name is ours.
 static inline void SetDtForbid(ccDtMenu* menu, int f)
 {
     menu->forbid = f;
 }
 
-// Inferred desktop-menu request; the name is ours.
 static inline void RequestDtMenu(ccDtMenu* menu, int request)
 {
     menu->openReqNum = request;
 }
 
-// Inferred AI turn setter; the name is ours.
 static inline void SetRotSpeed(ccAI* ai, int sp)
 {
     ai->gRotSp = sp;
 }
 
-// Inferred character ID reader; the name is ours.
 static inline short CharacterIDOf(ccChar* character)
 {
     return character->base->id;
 }
 
-// Inferred inline API, following menu's protect-area writer.
 static inline void BreakProtect(ccSaveData* s, int code)
 {
     s->protectArea[code / 32] |= 1 << (code % 32);
 }
 
-// Inferred event-flag writer; the name is ours.
 static inline void SetEventFlag(ccSaveData* data, int grp, int num)
 {
     data->eventFlag[grp] |= 1L << num;
@@ -915,27 +888,16 @@ static inline void ClearEventFlag(ccSaveData* data, int grp, int num)
     data->eventFlag[grp] &= ~(1L << num);
 }
 
-
-
-// Inferred previous-area reader, following ccGame's other Prev accessors; the name is ours.
 static inline int AreaPrevOf(ccGame* g)
 {
     return g->areaPrev;
 }
 
-
-
-
-
-
-// Inferred fade-number reader; the name is ours.
 static inline int FadeNumOf(ccEvent* event)
 {
     return event->fadeNum;
 }
 
-
-// Inferred request helper, following the matched menu-opening callers.
 static inline void RequestMenu(ccMenuCtrl* menu, int request, int mode)
 {
     menu->openReqNum = request;
@@ -943,7 +905,6 @@ static inline void RequestMenu(ccMenuCtrl* menu, int request, int mode)
     menu->firstTime = 1;
 }
 
-// Inferred menu-control inline APIs; the names are ours.
 inline void SetForbid(short f, ccMenuCtrl* m)
 {
     m->forbid = f;
@@ -969,7 +930,6 @@ static inline int GameStatus(ccGame* g)
     return g->status;
 }
 
-// Inferred event phase reader; the name is ours.
 static inline int EventPhaseOf(ccEvent* event)
 {
     return event->enablePhase;
@@ -980,14 +940,11 @@ inline char EventStatus(ccSaveData* s, int id)
     return s->eventStatus[id];
 }
 
-// Inferred event-status writer; the name is ours.
 static inline void SetEventStatus(ccSaveData* data, int index, int num)
 {
     data->eventStatus[index] = num;
 }
 
-// Inferred saved-state and party accessors; the names are ours.
-// Shared news-state writer from matched webnews code.
 static inline void SetNewsState(ccSaveData* data, int id, int state)
 {
     data->webnewsList[id] = state;
@@ -1003,13 +960,11 @@ static inline int CheckPartyMemberCall(ccSaveData* data, int member)
     return data->partyMemberCall & (1 << member);
 }
 
-// Inferred party-call flag writer; the name is ours.
 static inline void ClearPartyMemberCall(ccSaveData* data, int member)
 {
     data->partyMemberCall &= ~(1 << member);
 }
 
-// Inferred party flag writers; the names are ours.
 static inline void SetPartyMemberFlag(ccSaveData* data, int member)
 {
     data->partyMemberFlag |= 1 << member;
@@ -1040,7 +995,6 @@ static inline void ClearPartyMemberExp(ccSaveData* data, int member)
     data->partyMemberExp &= ~(1 << member);
 }
 
-// Inferred party-call save and restore; the names are ours.
 static inline void StorePartyMemberCall(ccSaveData* data)
 {
     data->partyMemberCallStore = data->partyMemberCall;
@@ -1053,7 +1007,6 @@ static inline void RestorePartyMemberCall(ccSaveData* data)
     data->partyMemberCallStore = 0;
 }
 
-// Inferred gate-word mark writers; the names are ours.
 static inline void SetGateMark(ccSaveData* s, int t, int n)
 {
     s->gateListMark[t][n / 32] |= 1 << (n % 32);
@@ -1064,13 +1017,11 @@ static inline void ClearGateMark(ccSaveData* s, int t, int n)
     s->gateListMark[t][n / 32] &= ~(1 << (n % 32));
 }
 
-// Inferred noise setter; the name is ours.
 static inline void SetInterNoiz(ccMenuCtrl* menu, int type)
 {
     menu->interNoiz = type;
 }
 
-// Inferred saved-state setters; the names are ours.
 static inline void SetCrisis(ccSaveData* data, int crisis)
 {
     data->crisis = crisis;
@@ -1099,25 +1050,21 @@ static inline int FriendshipOf(ccSaveData* data, int id)
     return d->friendship;
 }
 
-// Inferred target-record type reader; the name is ours.
 static inline int TargetTypeOf(ccEvTarget* record)
 {
     return record->type;
 }
 
-// Inferred operation-record exclusion reader; the name is ours.
 static inline int OperateExceptOf(ccEvOperate* record)
 {
     return record->except;
 }
 
-// Shared party-member reader from matched common code.
 static inline ccChar* PartyMemberOf(ccParty* party, int n)
 {
     return party->memberChar[n];
 }
 
-// Inferred indexed counterpart of PartyMemberOf.
 static inline int PartyMemberIDOf(ccParty* party, int n)
 {
     return party->memberID[n];
@@ -1128,7 +1075,6 @@ static inline int PartyNumOf(ccParty* party)
     return party->num;
 }
 
-// Shared saved-state accessors from matched common and personal code.
 static inline int CheckPartyMemberFlag(ccSaveData* data, int member)
 {
     return data->partyMemberFlag & (1 << member);
@@ -1139,43 +1085,37 @@ static inline ccItemList* ItemListOf(ccSaveData* data, int id)
     return data->itemList[id];
 }
 
-// Inferred important-item list accessor, paired with ItemListOf.
 static inline char* ImportantItemListOf(ccSaveData* data)
 {
     return data->impItemList;
 }
 
-// Inferred flag helper, following CheckPartyMemberFlag; the name is ours.
 inline unsigned long CheckEventFlag(ccSaveData* data, int grp, int num)
 {
     return data->eventFlag[grp] & (1L << num);
 }
 
-// Inferred thread-parameter inline API, as in audio.cpp.
 static inline int GetParam(ccTscb* t, int i)
 {
     return t->param[i];
 }
 
-// Inferred boss-entry accessor; the name is ours.
 static inline int BossEntry(ccEvent* e)
 {
     return e->bossEntry;
 }
 
-// Operation-mask ranges; names are inferred.
+// Operation-mask ranges
 static const signed char OPERATE_FIRST = 0;
 static const signed char OPERATE_END = 18;
 static const signed char OPERATE_SF_FIRST = 19;
 static const signed char OPERATE_SF_END = 29;
 
-// Inferred saved-data inline APIs; the names are ours.
 static inline ccSaveData* SaveOf()
 {
     return saveData;
 }
 
-// Shared desktop-list readers from matched access and audio code.
 static inline int WallOn(ccSaveData* sd, int no)
 {
     return *(no / 32 + sd->dtWallpaperList) & (1 << (no % 32));
@@ -1196,7 +1136,7 @@ static inline void SetBbsFlag(int th, int msg, int value)
     SaveOf()->bbsList[th][msg] = value;
 }
 
-// Inferred pointer-based setter for the unread-post marks; the name is ours.
+// Pointer form of SetBbsFlag; intentional
 static inline void MarkBbsFlag(int th, int msg, int value)
 {
     char* flag = &SaveOf()->bbsList[th][msg];
@@ -1385,7 +1325,6 @@ ccEvMsgData** evMsgTblp[10] = {
     0,
     0,
 };
-
 
 signed short* ccEvent::SetCurrentOpen(signed short* tbl)
 {
@@ -2390,8 +2329,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
     return ret;
 }
 
-// Info-window message command body (event tag 8); the name is ours. Its inline locals give
-// the retail stack homes of the three lines.
+// Info-window message command, event tag 8
 static inline void ShowInfo8(ccEvMsgData* sm, ccLayer*& msgLayer, int grp, ccEvMessage* eos, int& i)
 {
     char* m0 = ccKanjiStrSeparate(sm->str, 0);
@@ -2473,8 +2411,7 @@ static inline void ShowInfo8(ccEvMsgData* sm, ccLayer*& msgLayer, int grp, ccEvM
     }
 }
 
-// Instant info-window message command body (event tag 9); the name is ours.
-// FAKEMATCH: the do-while raises the body's spill costs to Execute's loop depth.
+// FAKEMATCH: do-while
 static inline void ShowInfo9(ccEvMsgData* sm, ccLayer*& msgLayer, int grp, ccEvMessage* eos, int& i)
 {
     char* m0 = ccKanjiStrSeparate(sm->str, 0);
@@ -2558,7 +2495,7 @@ static inline void ShowInfo9(ccEvMsgData* sm, ccLayer*& msgLayer, int grp, ccEvM
     } while (0);
 }
 
-// FAKEMATCH: the extra inline level creates case 9's line objects after case 8's.
+// FAKEMATCH: extra inline level
 static inline void Wrap9(ccEvMsgData* sm, ccLayer*& msgLayer, int grp, ccEvMessage* eos, int& i)
 {
     ShowInfo9(sm, msgLayer, grp, eos, i);
@@ -3763,7 +3700,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     }
                 }
                 else {
-                    // FAKEMATCH: redundant store leaves retail's branch over the empty else block.
+                    // FAKEMATCH: redundant store
                     ch = 0;
                 }
                 ccEntryParamClear(&param);
@@ -6038,8 +5975,7 @@ void ccEvent::MenuClr()
     menuClrWait = 2;
 }
 
-// The frame arguments' order depends on compiler arena state; the assignments in the conditions and the first
-// `== 0` test are the spellings that reproduce it. See docs/decompilation.md.
+// Assignments in conditions and the first `== 0` are intentional
 void ccEvent::DispInfo(char* str0, char* str1, char* str2)
 {
     int i;
@@ -6451,7 +6387,6 @@ void ccEvent::SetEventPoint(int floor, int block, int evnum)
     }
 }
 
-// Inferred three-component divider; the name is ours.
 static inline void DivideCameraVector(float* v, float rate)
 {
     v[0] /= rate;
@@ -6459,7 +6394,6 @@ static inline void DivideCameraVector(float* v, float rate)
     v[2] /= rate;
 }
 
-// Inferred angle-delta writer; the name is ours.
 static inline void SetWrappedCameraDelta(float& delta, float r)
 {
     delta = r;
@@ -6471,7 +6405,7 @@ static inline void SetWrappedCameraDelta(float& delta, float r)
     }
 }
 
-// FAKEMATCH: GetEnemy copy for CamCtrl; the volatile read reloads base before the id compare.
+// FAKEMATCH: GetEnemy copy, volatile read
 static inline ccEntryObj* CamGetEnemy(int code)
 {
     ccEntryObj* ch;
@@ -7166,7 +7100,6 @@ void ccStartEventConvert()
     saveData->eventFlag[grp] |= 0x4000000000000000L;
 }
 
-// Inferred inline API; the name is ours.
 static inline ccTscb* StartStreamThread(int num)
 {
     ccTscb* t = ccStartThread((void (*)(void*))ccThExecuteStream, 33, 0x1000);
@@ -7175,8 +7108,7 @@ static inline ccTscb* StartStreamThread(int num)
     return t;
 }
 
-// The frame arguments' order depends on compiler arena state; the explicit `!= 0` tests are the spelling that
-// reproduces it. See docs/decompilation.md.
+// Explicit `!= 0` tests are intentional
 void ccEventStream(int num, int mf)
 {
     unsigned int bgcol;
@@ -7359,7 +7291,7 @@ static void eventSub(int grp)
     }
     eventMng->ClearCurrentOpen();
     for (ev = 0; ev < 62; ev++) {
-        // The terminator test is the else of an empty arm; retail keeps its separate jump.
+        // -1 terminates; the empty arm is intentional
         if (*eot != -1) {
         }
         else {
@@ -7402,7 +7334,7 @@ void ccEventFlagSet(int grp)
     }
     eventMng->CheckOpen(eot, grp, -1, 0);
     for (ev = 0; ev < 62; ev++) {
-        // The terminator test is the else of an empty arm; retail keeps its separate jump.
+        // -1 terminates; the empty arm is intentional
         if (*eot != -1) {
         }
         else {
@@ -7944,7 +7876,6 @@ static void ccRegisterRegularNpc()
         break;
     }
 }
-
 
 static void ccRegisterRandomNpc(int entNum)
 {

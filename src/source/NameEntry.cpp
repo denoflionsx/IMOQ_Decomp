@@ -35,7 +35,7 @@ public:
     /* 0x8 */ int ResetFlg;
 }; /* size 0xC */
 
-// NUL-separated messages end in an empty line. STR_WARNING retains its Shift-JIS text.
+// NUL-separated lines, empty line ends; STR_WARNING is Shift-JIS
 static char* STR_YES_J = "YES";
 static char* STR_NO_J = "NO";
 static char* STR_WARNING = "\x89\xB9\x93\xC7\x82\xDD\x93\xFC\x97\xCD\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\0";
@@ -164,7 +164,6 @@ int NameEntry_Control::Main()
 
 void NameEntry_Control::MoveCur()
 {
-
     m_SW = 0;
     Cur_SW = 0;
     m_XY = 0;
@@ -2029,7 +2028,6 @@ void NameEntry_Control::SetNameThree()
 
 void NameEntry_Control::PlayNameThree()
 {
-
     switch (m_SW) {
     case 1:
         if (m_dialog != 0) {
@@ -2073,7 +2071,6 @@ void NameEntry_Control::SetStartInfoMsg()
 
 void NameEntry_Control::PlayStartInfoMsg()
 {
-
     switch (m_SW) {
     case 1:
         m_Tlans_Act = 1;
@@ -2106,7 +2103,6 @@ void NameEntry_Control::SetInfoMsg()
 
 void NameEntry_Control::PlayInfoMsg()
 {
-
     switch (m_SW) {
     case 1:
         m_Tlans_Act = 1;
@@ -2137,7 +2133,6 @@ void NameEntry_Control::SetKana()
 
 void NameEntry_Control::PlayKana()
 {
-
     if (m_NowMode != 1) {
         switch (m_NowMode) {
         case 0:
@@ -2176,7 +2171,6 @@ void NameEntry_Control::SetHira()
 
 void NameEntry_Control::PlayHira()
 {
-
     if (m_NowMode != 0) {
         switch (m_NowMode) {
         case 0:
@@ -2215,7 +2209,6 @@ void NameEntry_Control::SetEigo()
 
 void NameEntry_Control::PlayEigo()
 {
-
     if (m_NowMode != 2) {
         switch (m_NowMode) {
         case 0:
@@ -2256,7 +2249,6 @@ void NameEntry_Control::SetKanji()
 
 void NameEntry_Control::PlayKanji()
 {
-
     switch (m_KanjiAct) {
     case 0:
         if ((m_SW == 1) && (m_NameNum < m_StrMaxNum) && (m_CurAct == 0)) {
@@ -2359,7 +2351,6 @@ void NameEntry_Control::SetKigou()
 
 void NameEntry_Control::PlayKigou()
 {
-
     if (m_NowMode != 3) {
         switch (m_NowMode) {
         case 0:

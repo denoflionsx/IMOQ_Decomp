@@ -71,7 +71,7 @@ void ccLattice::ClearCnt()
     }
 }
 
-// FAKEMATCH: assigning the bound prevents folding the always-false comparison.
+// FAKEMATCH: bound assignment
 void ccLattice::MakePacket(int x, int a, int b, int k)
 {
     struct S {

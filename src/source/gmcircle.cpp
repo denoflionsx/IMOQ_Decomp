@@ -408,7 +408,7 @@ static void ccDestMagicCircle(ccEntryObj* obj)
     gw->DeletePart();
 }
 
-// Keep this definition before the constructor to preserve string order.
+// Must stay before the constructor (string order)
 void ccMagicCircle::InitPart()
 {
     int i;
@@ -471,7 +471,7 @@ inline void CountDungeonComplete(ccSaveData* sd)
     }
 }
 
-// Definition order affects MWCC literal ordering.
+// Keep here: definition order sets literal order
 inline void ccMagicCircle::DrawCircle()
 {
     float rate;

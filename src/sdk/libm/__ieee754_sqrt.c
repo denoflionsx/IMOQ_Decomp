@@ -53,7 +53,7 @@ double __ieee754_sqrt(double x)
     m >>= 1;
     ix0 += ix0 + ((ix1 & sign) >> 31);
     ix1 += ix1;
-    // Produce the high and low root words while retaining the remainder.
+    // Root bit by bit; ix0:ix1 keeps the remainder
     q = q1 = s0 = s1 = 0;
     r = 0x00200000;
     while (r != 0) {
@@ -87,7 +87,7 @@ double __ieee754_sqrt(double x)
         ix1 += ix1;
         r >>= 1;
     }
-    // A nonzero remainder requires the final rounding correction.
+    // Nonzero remainder: round the result
     if ((ix0 | ix1) != 0) {
         z = one - tiny;
         if (z >= one) {

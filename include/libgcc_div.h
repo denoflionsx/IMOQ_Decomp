@@ -186,7 +186,7 @@ static inline UDItype __udivmoddi4(UDItype n, UDItype d, UDItype* rp)
         }
         else {
             if (d0 == 0) {
-                // Preserve the runtime helper's deliberate divide-by-zero trap.
+                // Deliberate divide-by-zero trap
                 d0 = 1 / d0;
             }
 

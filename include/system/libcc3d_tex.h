@@ -22,7 +22,7 @@ public:
     /* 0x00 bit 60 */ unsigned long pad60 : 4;
 }; /* size 0x8 */
 
-// Also declared by syslayer.h, for units that do not take the texture classes.
+// Also declared in syslayer.h
 #ifndef SYSLAYER_H
 class sceGsClamp {
 public:
@@ -36,7 +36,7 @@ public:
 }; /* size 0x8 */
 #endif
 
-// A VRAM position in 64-pixel frame-buffer units.
+// VRAM pixel position
 #ifndef CCBUFFPOS_DEFINED
 #define CCBUFFPOS_DEFINED
 class ccBuffPos {

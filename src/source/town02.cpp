@@ -23,10 +23,10 @@
 #include "system/sysview.h"
 #include "system/system.h"
 
-// Only the members and functions this file uses.
+// Only what this file uses
 class ccTexChunk {
 public:
-    /* 0x00 */ char unk_00[0x48]; // not reconstructed yet
+    /* 0x00 */ char unk_00[0x48]; // Unknown
 
     ccTexChunk(ccChunkIndex* texIndex, ccChunkIndex* clutIndex, ccTexChunkDesc* desc)
     {
@@ -42,7 +42,7 @@ extern ccLayer* fontLayer;
 extern ccChunkIndex nullTexIndex;
 extern ccChunkIndex nullClutIndex;
 
-// Members not declared in the shared headers, by their mangled names.
+// Members missing from shared headers, by mangled name
 extern "C" void SetUV__5ccAnmFiiP15ccMaterialChunki(ccAnm* a, int u, int v, ccMaterialChunk* mat, int n);
 
 int waterUVModifi2(ccObj* obj, float* camPos, float clp);
@@ -68,11 +68,11 @@ public:
 }; /* size 0x24 */
 typedef char check_size_ICONPOS[sizeof(ICONPOS) == 0x24 ? 1 : -1];
 
-// The town map window origin on screen. The names are ours.
+// Town map window origin on screen
 static const float mapX = 340.0f;
 static const float mapY = 36.0f;
 
-// The player marker's x position on the map, in screen pixels.
+// Player marker x, in screen pixels
 static inline int IconX(float x)
 {
     return (int)(68.0f + (mapX + x));
@@ -94,18 +94,16 @@ inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, float cx,
     l->view->SetFrame(x, y, w, h, cx, cy, sx, sy);
 }
 
-// The town map window. The name is ours.
 inline void SetMapFrame(ccLayer* l)
 {
-    // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+    // FAKEMATCH
     (void)(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     l->view[0].SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
-// The town fog. The name is ours.
 inline void SetTownFog(unsigned int color)
 {
-    // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+    // FAKEMATCH
     (void)(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, color);
 }
@@ -133,7 +131,7 @@ inline void SetPosI(ccSprite* s, int x, int y)
     s->dy = y;
 }
 
-// VU0 conversion to signed 12-bit fixed point.
+// VU0 float to fixed point, 12 fraction bits
 inline long Ftoi12(float f)
 {
     long fixed_point;
@@ -350,7 +348,6 @@ ROOTTOWN02::ROOTTOWN02()
     obj = (ccObj*)GetSubst(waterAnm[0], "OBJ_sr2wat00");
     ChangeTexOf(obj, texChunk, 0);
 }
-// The water surface the constructor and Draw use. The name is ours.
 static ccObj* GetWaterObj(ccAnm* a)
 {
     return (ccObj*)a->GetSubstAdrsF("OBJ_sr2wat00", 0);
@@ -373,7 +370,7 @@ ROOTTOWN02::~ROOTTOWN02()
     delete texChunk;
 }
 
-// The light point the background sun and the lens flare sit at. The name is ours.
+// Where the sun and lens flare sit
 static ccDummyPosChunk* GetLightPoint(ccStream* s)
 {
     return (ccDummyPosChunk*)s->GetChunkAdrsF("DMY_sr2lig_1point", 0);

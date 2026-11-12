@@ -16,7 +16,7 @@ static int kputchar(int c)
 {
     unsigned int base;
 
-    // Wait for the UART transmit FIFO before writing one byte.
+    // Wait for UART transmit FIFO space
     do {
         base = 0x10000000;
     } while (*(volatile unsigned int*)(base | 0xF130) & 0x8000);
@@ -125,7 +125,7 @@ static void printfloat(double v)
     }
 }
 
-// Arguments occupy eight-byte EE register-save slots, including float values.
+// All arguments, floats too, are in 8-byte slots
 void _printf(char* fmt, char* ap)
 {
     char buf[32];

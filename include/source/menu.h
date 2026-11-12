@@ -110,7 +110,7 @@ public:
     /* 0x23C */ int trapNum;
 
 #ifdef MENU_IMPL
-    // The full member list, in retail order, for the owning unit.
+    // Full member list, retail order, for the owning unit
     ccMenuCtrl();
     ~ccMenuCtrl();
     void InitMenuList();
@@ -131,7 +131,7 @@ public:
     void CloseMenu();
     void CloseMenuDisp();
     void ChangeMenu();
-    void ChangeMenu(int arg0);  // names from mangling only
+    void ChangeMenu(int arg0);
     int CheckMenuType();
     int Select(int pn, int lim, int af);
     int SelectScr(int pn, int lim, int ofs);
@@ -265,7 +265,6 @@ public:
     void TransFieldMenu();
     void AreaInfoMenu();
 
-    // Inferred inline API; the name is ours.
     void BackMenu();
 #else
     void Disp();
@@ -282,11 +281,11 @@ public:
     int AddSpcItem(ccChar* spc, int ca, int id, int num, int tf);
 #endif
 #ifdef CCMENU_PANEL_BURE
-    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    // FAKEMATCH: visibility guard
     void SetPanelBure(int n, short t);
 #endif
 #ifdef CCMENU_SET_PROTECT
-    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    // FAKEMATCH: visibility guard
     void SetProtect(int sw, ccChar* ch);
 #endif
 #endif

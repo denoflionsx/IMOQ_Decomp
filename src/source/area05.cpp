@@ -61,10 +61,9 @@ LIGHT_INFO eventarea05Light[1] = {
     { 0, "LGT_se2_6lig1" },
 };
 
-// The area fog. The name is ours.
 inline void SetAreaFog(unsigned int color)
 {
-    // FAKEMATCH: the dead statement shifts arena state for SetFog's float order.
+    // FAKEMATCH
     (void)0;
     cc3d->SetFog(9000.0f, 14000.0f, 0.0f, 70.0f, color);
 }

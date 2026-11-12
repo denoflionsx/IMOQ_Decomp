@@ -14,7 +14,7 @@ double floor(double);
 
 static const int init_jk[] = { 2, 3, 4, 6 };
 
-// Base-2^24 chunks of pi/2 used to reconstruct the fractional remainder.
+// Base-2^24 chunks of pi/2
 static const double PIo2[] = {
     0x1.921fb40000000p+0,  0x1.4442d00000000p-24,  0x1.8469880000000p-48,  0x1.8cc5160000000p-72,
     0x1.01b8380000000p-96, 0x1.a252040000000p-120, 0x1.3822280000000p-145, 0x1.9f31d00000000p-169,

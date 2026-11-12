@@ -55,7 +55,7 @@ static unsigned char stdtbl[10] __attribute__((aligned(8))) = { 0, 1, 2, 0, 0, 0
 static unsigned char mfdtbl[10] __attribute__((aligned(8))) = { 0, 2, 3, 0, 0, 0, 0, 0, 0, 0 };
 sceDmaEnv sceDmaCurrentEnv __attribute__((aligned(8))) = { 0 };
 
-// Clear a local CHCR copy before publishing the complete register word.
+// Clears STR with one whole-word CHCR write
 static __inline__ void dmaTimeout(sceDmaChan* d)
 {
     tD_CHCR chcr = d->chcr;

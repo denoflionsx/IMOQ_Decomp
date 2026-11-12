@@ -61,7 +61,7 @@ void ccAnmCtrlColor_Set(float* val, char*& work, unsigned int time, unsigned int
     }
     }
 }
-// Color keys hold absolute values; the rest keys repeat the neighboring color.
+// Keys are absolute; rest keys repeat the neighboring color
 void* ccAnmCtrlColor_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax)
 {
     unsigned int i;
@@ -138,7 +138,6 @@ void ccAnmCtrlFloat_Init(char*& work, void* ctrl, unsigned int flag)
     }
     }
 }
-// Linear controls advance through keys until time falls inside the current key.
 void ccAnmCtrlFloat_Set(float& val, char*& work, unsigned int time, unsigned int flag, float defval)
 {
     switch (flag) {
@@ -168,8 +167,7 @@ void ccAnmCtrlFloat_Set(float& val, char*& work, unsigned int time, unsigned int
     }
     }
 }
-// Builds a control from stream data: fixed values are stored inline, keyed ones
-// become deltas in 24.8 fixed-point frames, padded with rest keys at either end.
+// Keys become deltas in 24.8 frames, rest-padded at both ends
 void* ccAnmCtrlFloat_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax)
 {
     unsigned int i;
@@ -287,7 +285,7 @@ void ccAnmCtrlFVec3_Set(float* vec, char*& work, unsigned int time, unsigned int
     }
     }
 }
-// Matrix form: the vector becomes a scale on the diagonal.
+// Matrix overload: the vector becomes a diagonal scale
 void ccAnmCtrlFVec3_Set(float (*m1)[4], char*& work, unsigned int time, unsigned int flag)
 {
     sceVu0UnitMatrix(m1);
@@ -421,7 +419,7 @@ void ccAnmCtrlRot_Init(char*& work, void* ctrl, unsigned int flag)
     }
     }
 }
-// Linear rotation keys are axis-angle steps accumulated into the work matrix.
+// Keys are axis-angle steps accumulated into the work matrix
 void ccAnmCtrlRot_Set(float (*m0)[4], char*& work, unsigned int time, unsigned int flag)
 {
     sceVu0UnitMatrix(m0);
@@ -459,8 +457,8 @@ void ccAnmCtrlRot_Set(float (*m0)[4], char*& work, unsigned int time, unsigned i
     }
 }
 
-// Quantize degrees to the signed 16-bit angle representation before converting to radians.
-// FAKEMATCH: volatile forces retail's stack short for the quantized angle; the original qualifier is unconfirmed.
+// Quantize to a 16-bit angle
+// FAKEMATCH: volatile
 static inline float AngleRad(float deg)
 {
     volatile signed short t;
@@ -469,7 +467,7 @@ static inline float AngleRad(float deg)
     return 9.58738e-05f * t;
 }
 
-// Keyed rotations are stored as the axis-angle step from each key to the next.
+// Keys store the axis-angle step to the next key
 void* ccAnmCtrlRot_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax)
 {
     unsigned int i;

@@ -127,7 +127,7 @@ void BreakMirror::SetData()
     f = 1;
 }
 
-// FAKEMATCH: the dead store prevents branch threading.
+// FAKEMATCH: dead store
 void BreakMirror::Mbreak()
 {
     sceVu0FVECTOR pos;

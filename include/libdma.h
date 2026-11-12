@@ -7,9 +7,9 @@ typedef struct _sceDmaTag {
     /* 0x03 */ unsigned char id;
     /* 0x04 */ struct _sceDmaTag* next;
     /* 0x08 */ unsigned int p[2];
-} __attribute__((aligned(16))) sceDmaTag; /* size 0x10 */ // the SDK's DMA tags are quadword aligned
+} __attribute__((aligned(16))) sceDmaTag; /* size 0x10 */
 
-// The SDK declares this in eeregs.h.
+// Declared in eeregs.h in the SDK
 typedef struct {
     unsigned DIR : 1;
     unsigned p0 : 1;

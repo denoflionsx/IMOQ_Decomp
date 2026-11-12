@@ -3,7 +3,7 @@
 #define CCSAVEDATA_MAIL
 #define MSL_VECTOR_INSERT
 #include "include_asm.h"
-// Inline all three vector destructor levels.
+// Inlines all three vector destructor levels
 #pragma inline_depth(4)
 #include "msl_vector.h"
 #include "string.h"
@@ -83,13 +83,11 @@ static inline float Div(float a, float b)
     return a / b;
 }
 
-// Y of a window's bottom tile row. The name is ours; retail inlines it, which makes MWCC
-// evaluate this SetPos argument before resmask.
+// Y of a window's bottom tile row
 static inline float BottomRowY(float hi, int y)
 {
     return hi - 8.0f + y;
 }
-
 
 int MailList_control::MainMailer()
 {
@@ -138,7 +136,7 @@ MailList_control::MailList_control()
 {
     int n;
 
-    // The explicit this-> on each store sets MWCC's float-constant order for the SetFrame calls.
+    // Explicit this-> is intentional
     this->reflg = 0;
     this->mailnumber = 0;
     this->mail = 0;
@@ -267,8 +265,7 @@ MailList_control::~MailList_control()
 
 void MailList_control::SetBack(ccStream* ccsc, ccLayer* layer, ccMask* mask1)
 {
-    // The explicit this-> here and the destructor's != 0 tests set MWCC's float-argument order
-    // for the SetFrame call.
+    // Explicit this-> and the destructor's != 0 tests are intentional
     this->mask = mask1;
     this->kanjiLayer = layer;
     this->SetViewFrameAx(kanjiLayer, laysize.x, laysize.y, laysize.wid, laysize.hi, 1.0f, 0.85714287f);
@@ -1476,7 +1473,7 @@ void MailList_control::CheckList(int CheckNo)
 
 int MailList_control::InfoWindow()
 {
-    // FAKEMATCH: the dead local and empty if shift arena state for SetViewFrame's float order.
+    // FAKEMATCH
     int dummy;
 
     if (0) {
@@ -1492,7 +1489,7 @@ int MailList_control::InfoWindow()
 
 void MailList_control::InfoWindowEnd()
 {
-    // FAKEMATCH: the dead local and empty if shift arena state for SetViewFrame's float order.
+    // FAKEMATCH
     int dummy;
 
     if (0) {

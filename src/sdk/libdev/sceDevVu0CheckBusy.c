@@ -169,7 +169,7 @@ int sceDevVu0GetCnd(Vu0Condition* cnd)
     if (sceDevVu0CheckBusy()) {
         return 0;
     }
-    // The retail getter leaves the vector-register area unchanged.
+    // Retail leaves cnd->vf unwritten
     __asm__("cfc2 %0,$16" : "=r"(value));
     cnd->status = value;
     __asm__("cfc2 %0,$17" : "=r"(value));

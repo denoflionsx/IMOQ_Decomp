@@ -86,7 +86,7 @@ segments:
   - [0x20790, cpp, source/fellow16]
   - [0x20a00, cpp, source/fellow17]
   - {start: 0x20c70, type: cpp, name: source/town01, linker_entry: false}
-  # Preserve retail order for the derived methods and empty ROOTTOWN drawing virtuals.
+  # Retail order of the ROOTTOWN virtuals.
   - {start: auto, type: o, name: src/source/town01.cpp, section: .text.__ct__10ROOTTOWN01Fv .text.__dt__10ROOTTOWN01Fv .text.DrawBG__10ROOTTOWN01Fv .text.DrawObj__10ROOTTOWN01FPf .text.DrawObj2__10ROOTTOWN01FPf .text.DrawFloor__10ROOTTOWN01FPf .text.DrawMap__10ROOTTOWN01Fv .text.Draw__10ROOTTOWN01Fv .text.DrawObj__8ROOTTOWNFv .text.DrawObj2__8ROOTTOWNFv .text.DrawFloor__8ROOTTOWNFv, linker_section_order: .text}
   - {start: auto, type: o, name: src/source/town01.cpp, section: .text.DrawBG__8ROOTTOWNFv .text.DrawObj__8ROOTTOWNFPf .text.DrawObj2__8ROOTTOWNFPf .text.DrawFloor__8ROOTTOWNFPf .text.DrawMap__8ROOTTOWNFv, linker_section_order: .text}
   - [0x238c0, cpp, source/town02]
@@ -186,7 +186,7 @@ segments:
   - [0x116ff4, pad, pad_116FF4]
   - [0x117000, cpp, source/gamectrl]
   - {start: 0x11a8b0, type: cpp, name: source/uprollstr, linker_entry: false}
-  # Separate selectors preserve linker order across the inline destructor.
+  # Retail order across the inline destructor.
   - {start: auto, type: o, name: src/source/uprollstr.cpp, section: .text.__ct__11ccUprollStrFv, linker_section_order: .text}
   - {start: auto, type: o, name: src/source/uprollstr.cpp, section: .text.AddStr__11ccUprollStrFPCciiff, linker_section_order: .text}
   - {start: auto, type: o, name: src/source/uprollstr.cpp, section: .text.Draw__11ccUprollStrFv, linker_section_order: .text}

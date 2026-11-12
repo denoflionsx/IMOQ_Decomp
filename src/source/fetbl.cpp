@@ -1,4 +1,4 @@
-// Equipment IDs in fountain rank order.
+// Equipment IDs in fountain rank order
 
 short feTblH[59] = {
     0, 20, 40, 1, 21, 41, 2, 22, 42, 3, 23, 43,

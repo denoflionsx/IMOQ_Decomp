@@ -17,7 +17,7 @@
 
 extern ccSprite* menuWin;
 
-// Messages are NUL-separated lines ending in an empty line.
+// NUL-separated lines; empty line ends
 static char* STR_YES = "YES\0";
 static char* STR_NO = "NO\0";
 static char* STR_LV = "Lv. ";
@@ -87,7 +87,7 @@ int SaveData_control::MainSaveData_control()
 
 void SaveData_control::SetData(ccStream* ccsc, ccLayer* TempLay)
 {
-    // FAKEMATCH: provisional declarations alter MWCC literal ordering.
+    // FAKEMATCH
     {
     }
     {
@@ -329,7 +329,7 @@ void SaveData_control::DiaWindow()
 {
     char ColStr[10] = "";
 
-    // FAKEMATCH: provisional declarations alter MWCC literal ordering.
+    // FAKEMATCH
     typedef int KnobT;
     strcpy(ColStr, "#G");
     diakanji[0].SetAlpha(alpha);
@@ -379,7 +379,6 @@ void SaveData_control::DrawCur()
     float Y;
 
     X = laysize.x;
-    // FAKEMATCH: the no-op cast changes expression evaluation order.
     Y = (float)(laysize.y) + MoveY * listNO + MoveY + 3.0f;
     TimeAlphaCurDraw(X, Y, 0);
 }
@@ -873,7 +872,7 @@ void SaveData_control::InfoWindow(char* str, int pn)
     }
 }
 
-// The window frame behind the yes/no question, in 8x8 tiles.
+// Frame behind the yes/no question
 void SaveData_control::ResWindow()
 {
     int X;

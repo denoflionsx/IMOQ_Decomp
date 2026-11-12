@@ -19,9 +19,9 @@ public:
     /* 0x8 */ unsigned int dupFlag;
 
 #ifdef LIBCC3D_IMPL
-    // Binds a texture and its CLUT, skipping unresolved chunk links. The name is ours.
+    // Sets texture and its CLUT
     void Set(ccTexChunk* t);
-    // Replaces the texture, keeping the CLUT when the new texture has none. The name is ours.
+    // Keeps the old CLUT if the texture has none
     void Change(ccTexChunk* t);
 #endif
 }; /* size 0xc */
@@ -46,11 +46,11 @@ public:
     /* 0x16 */ unsigned short v;
 
 #if defined(LIBCC3D_IMPL) || defined(LIBCCS_IMPL)
-    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    // FAKEMATCH: visibility guard
     void Init(ccMaterialChunk* chunk);
 #endif
 #ifdef LIBCC3D_IMPL
-    // A copy shares the texture chunks but owns no duplicated data.
+    // Copy shares chunks; owns nothing
     ccMaterial(const ccMaterial& m)
     {
         tex.texChunk = m.tex.texChunk;
@@ -70,7 +70,6 @@ public:
 #endif
 }; /* size 0x18 */
 typedef char check_size_ccMaterial[sizeof(ccMaterial) == 0x18 ? 1 : -1];
-
 
 class ccEff {
 public:

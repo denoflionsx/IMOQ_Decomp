@@ -98,7 +98,6 @@ public:
     /* 0x06 */ signed short pad0;
 }; /* size 0x8 */
 
-// Inferred inline game-state accessors, as in the sibling units; the names are ours.
 static inline int FieldOf(ccGame* g)
 {
     return g->field;
@@ -114,32 +113,27 @@ static inline int BlockOf(ccGame* g)
     return g->block;
 }
 
-// Inferred inline animation accessor, as in boss03; the name is ours.
 static inline unsigned int FrameMaxOf(ccAnm* a)
 {
     return a->anmChunk->frameMax;
 }
 
-// Replaces a coordinate frame's local matrix. Inferred inline API; the name is ours.
 static inline void SetCoordMatrix(ccCoord* c, float (*m)[4])
 {
     sceVu0CopyMatrix(c->matrix, m);
     c->matCalcSW = 1;
 }
 
-// Looks up an animation chunk by name. Inferred inline API; the name is ours.
 static inline ccAnmChunk* AnmChunkOf(ccStream* s, char* name)
 {
     return (ccAnmChunk*)s->GetChunkAdrsF(name, 0);
 }
 
-// Inferred inline menu API. The name is ours.
 static inline void SetMapStatus(ccMenuCtrl* m, int status)
 {
     m->mapStatus = status;
 }
 
-// Inferred inline pattern-opacity API. The name is ours.
 static inline float EffectPatternTransparency(ccEff* eff, unsigned short frame)
 {
     return eff->transparency * ((float)eff->pat[frame].transparency / 4096.0f);
@@ -188,13 +182,11 @@ public:
 }; /* size 0x40 */
 typedef char check_size_ROOMLIGHT[sizeof(ROOMLIGHT) == 0x40 ? 1 : -1];
 
-// Inferred inline light and effect APIs, as in the sibling units; the names are ours.
 static inline void DelLight(ccLight* l)
 {
     cc3d->lightGrp.DelGrp(l);
 }
 
-// SetWorldPos places a coordinate frame at a world position.
 static inline void SetWorldPos(ccCoord* c, float* p)
 {
     sceVu0UnitMatrix(c->matrix);
@@ -207,7 +199,6 @@ static inline void SetFarDownStart(ccOmniLight* l, float s)
     l->farDownStart = s;
 }
 
-// Sets the far fade distance and its square.
 static inline void SetFarDown(ccOmniLight* l, float e)
 {
     l->farDownEnd = e;
@@ -219,14 +210,12 @@ static inline void AddLight(ccLight* l)
     cc3d->lightGrp.AddGrp(l);
 }
 
-// Clears PRIM bits. The 64-bit flag parameter is what leaves retail's long mask where the bit is cleared twice in a block.
+// 64-bit flag is needed to match
 static inline void OffPrim(ccEff* e, unsigned long f)
 {
     e->prim = e->prim & ~f;
 }
 
-// Inferred inline room-light setup APIs. The names are ours. The stream precedes the coordinate frame: retail
-// loads the frame first.
 static inline void SetupRoomLight(ROOMLIGHT* roomlight, ccStream* stream, ccCoord* coord, char* name, float x, float y, float z, unsigned int color)
 {
     sceVu0FVECTOR ofs;
@@ -248,7 +237,7 @@ static inline void SetupRoomLight(ROOMLIGHT* roomlight, ccStream* stream, ccCoor
     ccSetColor(roomlight->light->color, color, 1.0f);
     SetFarDownStart(roomlight->light, 100.0f);
     SetFarDown(roomlight->light, 250.0f);
-    // The light is placed through the frame parameter; retail keeps the frame and the light in one variable.
+    // Retail reuses coord for the light
     coord = static_cast<ccCoord*>(roomlight->light);
     SetWorldPos(coord, p);
     AddLight(roomlight->light);
@@ -281,7 +270,6 @@ int ccGetItemEditCode(int code);
 unsigned char ccCheckActiveObject();
 unsigned char ccCheckActiveObject(int floor, int block);
 
-// Inferred inline object texture API. The name is ours.
 static inline void ChangeObjectTexture(ccObj* obj, ccTexChunk* tex, ccTexChunk* check)
 {
     if (obj->model) {
@@ -289,7 +277,6 @@ static inline void ChangeObjectTexture(ccObj* obj, ccTexChunk* tex, ccTexChunk* 
     }
 }
 
-// Inferred inline door APIs. Names are ours.
 static inline void PlayDoorSound(int type, float* pos)
 {
     switch (type) {
@@ -325,7 +312,6 @@ static inline void DisableObjectHit(ccObj* obj)
     }
 }
 
-// Inferred inline animation palette API. The name is ours.
 static inline void ChangeDungeonAnmClut(DUNGEON* dungeon, ccAnm* anm)
 {
     int i;
@@ -340,7 +326,6 @@ static inline void ChangeDungeonAnmClut(DUNGEON* dungeon, ccAnm* anm)
     }
 }
 
-// Inferred inline gimmick registration and matrix-angle APIs. The names are ours.
 static inline void StoreGimmickPosition(DUNGEON* d, float* pos, float* dirc, int room, int type)
 {
     int i;
@@ -350,7 +335,7 @@ static inline void StoreGimmickPosition(DUNGEON* d, float* pos, float* dirc, int
             break;
         }
     }
-    // Retail does not handle exhaustion of the position array.
+    // Retail: no check for a full gimPos
     sceVu0CopyVector(d->gimPos[i].pos, pos);
     sceVu0CopyVector(d->gimPos[i].dirc, dirc);
     d->gimPos[i].floor = d->level;
@@ -358,14 +343,12 @@ static inline void StoreGimmickPosition(DUNGEON* d, float* pos, float* dirc, int
     d->gimPos[i].type = type;
 }
 
-// Quadword clear, as in enesub, effect and strdemo. Inline assembly in a function also keeps MWCC from sharing address
-// computations across its statements, which SetAllGim shows throughout.
 static inline void ZeroVector(float* v)
 {
     __asm__ volatile("sq $0, 0x0(%0)" : : "r"(v));
 }
 
-// Z rotation of a matrix as a direction vector. Inferred inline; the name is ours.
+// Rotation of m about Z
 static inline void MatrixZDirection(float* dirc, float m[4][4])
 {
     sceVu0FVECTOR v;
@@ -383,7 +366,6 @@ static inline void MatrixZDirection(float* dirc, float m[4][4])
     dirc[3] = 0.0f;
 }
 
-// Inferred inline editing APIs. Names are ours.
 static inline int TakeGimmickPosition(DUNGEON* d, int type)
 {
     int i;
@@ -412,13 +394,12 @@ static inline ROOMDATA* FindEditRoom(EDITDUNGEON* edit, int floor, int block)
     return 0;
 }
 
-// Inferred inline; the name is ours.
 static inline int ToDigit(int n)
 {
     return n + '0';
 }
 
-// Item code of an edit gimmick: type in the high half, a number below 256 in the low byte. Inferred inline; the name is ours.
+// Flag: type in the high half, number in the low byte
 static inline int ItemCodeFromGimmickFlag(int flag)
 {
     int c0;
@@ -454,14 +435,12 @@ static inline int ItemCodeFromEditID(int id)
     return ccGetItemEditCode((type << 24) | (c0 << 16) | (c1 << 8) | c2);
 }
 
-// Inferred inline position API. The name is ours.
 static inline void CopyWorldPosition(ccCoord* coord, float* p)
 {
     coord->UpdateLWMatrix();
     sceVu0CopyVector(p, coord->lwMatrix[3]);
 }
 
-// Inferred inline clump palette API. The name is ours.
 static inline void ChangeDungeonClut(DUNGEON* dungeon, ccClump* clump)
 {
     int i;
@@ -476,7 +455,6 @@ static inline void ChangeDungeonClut(DUNGEON* dungeon, ccClump* clump)
     }
 }
 
-// Inferred inline animation palette API. The name is ours.
 static inline void ChangeDungeonClut(DUNGEON* dungeon, ccAnm* anm)
 {
     int i;
@@ -491,7 +469,6 @@ static inline void ChangeDungeonClut(DUNGEON* dungeon, ccAnm* anm)
     }
 }
 
-// Inferred inline lookup API. The name is ours.
 static inline int EventRoomType(EDITDUNGEON* edit, int floor, int block)
 {
     int i;
@@ -507,7 +484,7 @@ static inline int EventRoomType(EDITDUNGEON* edit, int floor, int block)
     return 0;
 }
 
-// VU0 conversion to signed 12-bit fixed point, shared with the town renderers.
+// Float to fixed point, 12 fraction bits
 inline long Ftoi12(float f)
 {
     long fixed_point;
@@ -524,7 +501,7 @@ inline void SetUVOf(ccAnm* a, float u, float v, int n)
     a->SetUV(iu, iv, 0, n);
 }
 
-// The room-object name tables are still assembly fallbacks; their placeholders are byte arrays.
+// Still assembly; byte arrays are placeholders
 extern const unsigned char lroom_obj_info40[];
 extern const unsigned char lroom_obj_info41[];
 extern const unsigned char lroom_obj_info42[];
@@ -2430,7 +2407,7 @@ FOOT::FOOT(int level, MAP_INFO (*RealMap)[80][80])
     live = 1;
     direc = 0;
     oldDirec = 0;
-    // This discarded draw advances the dungeon generation sequence.
+    // Result unused; keeps the RNG sequence
     s = fieldrand(1000);
     size = ChooseRoomSize();
     if (volumeNum != 1 && game->server >= 2 && size == 2 && fieldrand(100) > 30) {
@@ -2533,7 +2510,7 @@ retry:
     }
     i = exitNum;
     while (i) {
-        // Retail retries draws whose quotient is outside the four directions.
+        // Retail: only 0-3 match; other draws retry
         switch (fieldrand(400) / 4) {
         case 0:
             if (!(direc & 1)) {
@@ -2791,14 +2768,12 @@ unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
     return d;
 }
 
-// Sets the frame clear color, as in areab0. Inferred inline API; the name is ours.
 static inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color & 0xFFFFFF;
     *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
-// Looks up the edited dungeon for an event area and entry code. Inferred inline API; the name is ours.
 static inline EDITDUNGEON* FindEditDungeon(int val, int idx)
 {
     int i;
@@ -2816,7 +2791,6 @@ static inline EDITDUNGEON* FindEditDungeon(int val, int idx)
     return 0;
 }
 
-// Layer setters for the map masks and the font. Inferred inline APIs; the names are ours.
 static inline void SetMaskLayer(ccMask* m, ccLayer* l)
 {
     m->layer = l;
@@ -4170,7 +4144,6 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3657);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3658);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3659);
 
-// Inferred inline accessor; the name is ours.
 static inline int RoomIndexOf(ROOMDATA* r)
 {
     return r->index;
@@ -4200,7 +4173,7 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
     }
     idx = RoomIndexOf(roomdata);
     if (idx >= 15) {
-        // An asm trap: retail reuses the level load across it.
+        // Deliberate trap
         asm { sw zero, 0(zero); nop }
     }
     ret = EventRoomType(edit, level, idx);
@@ -4220,11 +4193,9 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
     else {
         roomsize = 16;
     }
-    // rpos is never passed by address here, so MWCC keeps it in registers and out of the debug records, as retail shows.
     rpos[0] = blocksize * (roomdata->x + roomsize / 2);
     rpos[1] = blocksize * (roomdata->y + roomsize / 2);
-    // Never read here; SetRoom fills the same vector this way. Retail's two zero-angle tests below compile as they do
-    // only when this earlier 0.0f precedes them.
+    // Never read; needed to match
     rpos[2] = 0.0f;
     direc = roomdata->dirc;
     for (k = 0; k < num; k++) {
@@ -4443,8 +4414,7 @@ void DUNGEON::MakeRealMap()
                     realmap[level][j + roomdata[i].x][k + roomdata[i].y].here = roomdata[i].index;
                 }
             }
-            // FAKEMATCH: the repeated read makes k a common-subexpression temporary, colored after the row offset
-            // and sharing the inner counter's register, as retail has it.
+            // FAKEMATCH: repeated read
             k = roomdata[i].dirc;
             k = roomdata[i].dirc;
             if (k & 1) {
@@ -4592,7 +4562,7 @@ void DUNGEON::SetItemBox()
             dmy[0] = edit->gimname[i].x;
             dmy[1] = edit->gimname[i].y;
             dmy[2] = 0.0f;
-            // The first copied homogeneous component is unspecified in retail.
+            // Retail bug: dmy[3] is unset on the first pass
             sceVu0CopyVector(param.pos, dmy);
             param.type = 1;
             param.area = 2;
@@ -4734,7 +4704,7 @@ void DUNGEON::SetMagicCircle()
                 dmy[0] = edit->gimname[i].x;
                 dmy[1] = edit->gimname[i].y;
                 dmy[2] = 0.0f;
-                // Retail leaves the copied homogeneous component unspecified.
+                // Retail bug: dmy[3] is never set
                 sceVu0CopyVector(param.pos, dmy);
                 param.type = 1;
                 param.id = 15;
@@ -4865,7 +4835,7 @@ void DUNGEON::EntryBreakObjectMain(char* name, int gimID)
         break;
     }
     room[level][idx]->GetSubstAdrs(name, &result);
-    // Never read. Retail colors the lookup above as it does only when a second 4-byte per-room read follows it.
+    // Never read; needed to match
     rot[2] = rotate[level][idx];
     for (i = 0; i < result.num; i++) {
         coord = (ccCoord*)result.tbl[i].adrs;
@@ -5398,7 +5368,6 @@ void DUNGEON::SetClutList(char* add)
     }
 }
 
-// Looks up a palette chunk by name. Inferred inline API; the name is ours.
 static inline ccClutChunk* ClutChunkOf(ccStream* s, char* name)
 {
     return (ccClutChunk*)s->GetChunkAdrsF(name, 0);
@@ -5831,7 +5800,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[1] = (roomdata->y + 8) * blocksize;
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
-            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+            // FAKEMATCH
             (void)0;
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv((ccAnmOption)1);
@@ -5845,7 +5814,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             roomdata = FindEditRoom(edit, lvl, idx);
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
-            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+            // FAKEMATCH
             {
                 int dummy;
             }
@@ -5865,7 +5834,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             roomdata = FindEditRoom(edit, lvl, idx);
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
-            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+            // FAKEMATCH
             if (0) {
             }
             rpos[2] = 0.0f;
@@ -5884,7 +5853,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             roomdata = FindEditRoom(edit, lvl, idx);
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
-            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+            // FAKEMATCH
             (void)(0, 0);
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv((ccAnmOption)1);
@@ -5902,7 +5871,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             roomdata = FindEditRoom(edit, lvl, idx);
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
-            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+            // FAKEMATCH
             {
             }
             rpos[2] = 0.0f;
@@ -5931,7 +5900,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             roomdata = FindEditRoom(edit, lvl, idx);
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
-            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+            // FAKEMATCH
             (void)this;
             if (0) {
             }
@@ -5951,7 +5920,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             roomdata = FindEditRoom(edit, lvl, idx);
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
-            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+            // FAKEMATCH
             (void)(0, 0, 0, 0, 0, 0, 0);
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv((ccAnmOption)1);
@@ -6175,7 +6144,7 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5658);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5756);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5757);
 
-// Retail's debug records locate `j`, `color` and `coord`, so each is assigned; `j` and `coord` are never read.
+// Retail: j and coord are set but never read
 void DUNGEON::SetLight(int lvl, int idx)
 {
     int i = 0;
@@ -6437,7 +6406,7 @@ void DUNGEON::SetObject(int lvl, int idx)
             sceVu0CopyMatrix(m, coord->matrix);
             sceVu0RotMatrix(m, m, rot);
             sceVu0TransMatrix(m, m, p);
-            // Retail uses the search index for the matrix destination in both passes.
+            // Retail bug: indexes with i, not k
             sceVu0CopyMatrix(anmobj[i]->matrix, m);
             anmobj[k]->matCalcSW = 1;
             anmobj[k]->HitEnable(1);
@@ -6475,7 +6444,7 @@ void DUNGEON::SetObject(int lvl, int idx)
             sceVu0CopyMatrix(m, coord->matrix);
             sceVu0RotMatrix(m, m, rot);
             sceVu0TransMatrix(m, m, p);
-            // Retail uses the search index for the matrix destination in both passes.
+            // Retail bug: indexes with i, not k
             sceVu0CopyMatrix(anmobj[i]->matrix, m);
             anmobj[k]->matCalcSW = 1;
             anmobj[k]->HitEnable(1);
@@ -6548,7 +6517,7 @@ void DUNGEON::SetDoor(int lvl, int idx)
     }
     now = GetEditDungeonPtr(isEventArea);
     if (now) {
-        // Retail retains an empty loop over the event gimmicks.
+        // Retail: empty loop
         for (j = 0; j < now->gimnum; j++) {
         }
     }
@@ -6709,7 +6678,7 @@ void DUNGEON::OpenDoor(int lvl, int idx)
     }
     now = GetEditDungeonPtr(isEventArea);
     if (now) {
-        // Retail retains an empty loop over the event gimmicks.
+        // Retail: empty loop
         for (j = 0; j < now->gimnum; j++) {
         }
     }
@@ -6951,13 +6920,12 @@ int DUNGEON::GetNearDoorPosition(float* nxt, float* now, int floor, int block)
             sceVu0CopyVector(doorPos, p);
         }
     }
-    // Retail leaves doorPos unspecified if no candidate is within the initial distance.
+    // Retail bug: doorPos is unset if no door is within 12000
     sceVu0CopyVector(nxt, doorPos);
     return 1;
 }
 
-// Block indices of two map-space offsets for a given block size; retail discards them. Both arguments are
-// evaluated before either conversion, x last. Inferred inline; the name is ours.
+// Result discarded in retail
 static inline void MapBlockBy(float y, float x, float size)
 {
     int i;
@@ -6967,7 +6935,6 @@ static inline void MapBlockBy(float y, float x, float size)
     j = (int)(y / size);
 }
 
-// Room, neighbor, and exit fields of one map cell. The x index is converted before y. Inferred inline; the name is ours.
 static inline void GetMapInfo(DUNGEON* d, int y, int x, unsigned char& here, unsigned char& next, unsigned char& dir)
 {
     here = d->realmap[d->level][x][y].here;
@@ -7257,7 +7224,7 @@ normal:
             worldman->warpFlag = 1;
         }
         else if (next == roomdata->next2 && roomdata->eFlag) {
-            // Retail tests the east flag and uses the west flag for this warp.
+            // Retail bug: tests eFlag but uses wFlag
             sceVu0CopyVector(nxt, worldman->warpPoint[roomdata->wFlag - 1].pos);
             if (isEventArea == 52) {
                 nxt[3] = 0.0f;
@@ -7307,7 +7274,6 @@ enter:
     return next;
 }
 
-// Pixel data of a loaded texture chunk. Inferred inline; the name is ours.
 static inline unsigned char* TextureDataOf(ccTexChunk* tex)
 {
     if (tex->bltData) {
@@ -7839,8 +7805,6 @@ void DUNGEON::DrawBG(int here)
     }
 }
 
-// Block indices of two map-space offsets. Both arguments are evaluated before either conversion, x last.
-// Inferred inline; the name is ours.
 static inline void MapBlockOf(int& bx, int& by, float y, float x)
 {
     bx = (int)(x / 750.0f);
@@ -8002,8 +7966,7 @@ void DUNGEON::GetRoom2DPos(int* pos2d)
     pos2d[2] = size;
 }
 
-// Block indices of two map-space offsets; retail discards them. Its arguments are evaluated before either
-// conversion, x last. Inferred inline; the name is ours.
+// Result discarded in retail
 static inline void MapBlock(float y, float x)
 {
     int i;
@@ -8013,7 +7976,6 @@ static inline void MapBlock(float y, float x)
     j = (int)(y / 750.0f);
 }
 
-// Map block index of a world coordinate. Inferred inline; the name is ours.
 static inline int ToBlock(float v)
 {
     return (int)(v / 750.0f);

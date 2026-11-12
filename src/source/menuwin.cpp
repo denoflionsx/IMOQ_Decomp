@@ -13,7 +13,7 @@
 #include "stdlib.h"
 #include "source/mother.h"
 
-// Draws the frame buffer mirrored.
+// Mirrors the frame buffer
 class ccBufferReverce {
 public:
     ccBufferReverce();
@@ -21,7 +21,7 @@ public:
     void MakePacket();
 }; /* size 0x1 */
 
-// Horizontal wave distortion of the frame buffer, one offset per line band.
+// Horizontal wave, one offset per line band
 class ccRasterNoize {
 public:
     /* 0x00 */ ccLayer* layer;
@@ -70,7 +70,6 @@ public:
         }
     }
 
-    // The names of these inline helpers are ours.
     void SetTex(unsigned int fx, unsigned int fy)
     {
         int i;
@@ -115,8 +114,6 @@ static inline void SetScale(ccSprite* s, float w, float h)
     s->sy = h;
 }
 
-
-
 ccMenuWindow::ccMenuWindow()
 {
     CopyTex(menuWin);
@@ -141,8 +138,7 @@ void ccMenuWindow::InitCursol(int f)
     pageCursolAlphaCnt = 0;
 }
 
-// Draws the selection cursor for item sn at (x, y), w cells wide. Bit 1 of df draws
-// fading bars behind recent selections, bit 0 the trailing wings, bit 2 the arrow.
+// Width w in cells; df bits: 0 wings, 1 fade bars, 2 arrow
 void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int df)
 {
     int i;
@@ -321,7 +317,6 @@ void ccMenuWindow::SetType(int t)
     }
 }
 
-// Draws one label character: digits, capitals, or a blank tile. The name is ours.
 inline void PutLabelChar(ccMenuWindow* w, char c)
 {
     if (c >= '0' && c <= '9') {
@@ -335,9 +330,8 @@ inline void PutLabelChar(ccMenuWindow* w, char c)
     }
 }
 
-// Draws one row of a window. str holds tile codes ending in -1: 0 skips the next
-// byte's count of cells, and the row's stretch code repeats a tile that many cells.
-// Row 0 draws str as a label, and row 5 takes a width in place of str.
+// Tile codes end in -1; skip (0) and stretch codes take a count
+// Row 0: str is a label; row 5: str is a width
 void ccMenuWindow::DispLine(int cn, int len, char* str)
 {
     float x = dx;
@@ -578,7 +572,7 @@ void ccMenuWindow::DispSquareName(int w, int h)
     DispLine(5, 0, (char*)w);
 }
 
-// Draws a box with m tabs above it; tab n is selected and sn cells wide.
+// Tab n of m is selected, sn cells wide
 void ccMenuWindow::DispSquareTag(int w, int h, int n, int m, int sn)
 {
     char tag[32];
@@ -855,7 +849,6 @@ void ccMenuWindow::DispLineV(int v)
     MakePacket(18, 1);
 }
 
-// Draws controller button icon bn, pulsing in size with the frame count.
 void ccMenuWindow::DispButton(int bn)
 {
     float t;

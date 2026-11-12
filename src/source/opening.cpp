@@ -22,7 +22,7 @@
 
 #include "source/namemsg.h"
 
-// The VU0 zero register, stored as a vector clear.
+// Stores VU0's zero register
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 int ccDecodeMpeg(char* name, unsigned int flag);
@@ -33,8 +33,7 @@ static inline void SetParodyFlag(ccSaveData* data)
     data->parodyFlag = 1;
 }
 
-// Data_Control::CurRepeat without its OK/cancel exclusion: true on a press, then repeating after 30 frames held
-// and every 9 after that.
+// True on press and on each auto-repeat
 static inline unsigned char CurRepeat(ccOpening_Control* p, unsigned int key)
 {
     if (ccSys->pad[0].push & key) {
@@ -57,7 +56,6 @@ static inline unsigned char CurRepeat(ccOpening_Control* p, unsigned int key)
     return 0;
 }
 
-// The names are ours.
 inline ccCoord* GetObjCoord(ccAnm* a, char* name)
 {
     return (ccCoord*)a->GetSubstAdrsF(name, 0);
@@ -69,7 +67,6 @@ inline void GetWorldPos(float* pos, ccCoord* c)
     sceVu0CopyVector(pos, c->lwMatrix[3]);
 }
 
-// Places a coordinate frame at pos. The name is ours.
 inline void SetCoordPos(ccCoord* c, float* pos)
 {
     sceVu0UnitMatrix(c->matrix);
@@ -713,7 +710,7 @@ void ccOpening_Control::Init()
     m_NutLock = 1;
     saveSys->StartReq(1);
     m_Layer = new ccLayer(0x82, 0);
-    // FAKEMATCH: the dead blocks shift arena state for SetFrameOf's float order.
+    // FAKEMATCH
     if (0) {
         m_A_APP = new ccAnm[5];
     }

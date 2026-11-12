@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-// Intentional null store followed by nop.
+// Halts with a null store
 inline void ccHalt()
 {
     *reinterpret_cast<s32*>(0) = 0;

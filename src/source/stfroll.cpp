@@ -499,7 +499,7 @@ void ccThStaffRollCtrl::BuildPage(int page)
     }
 }
 
-// Fills a line with random printable characters, replacing the # and % escape characters.
+// Avoids the # and % escapes
 inline void SetRandomStr(char* buffer)
 {
     int j;

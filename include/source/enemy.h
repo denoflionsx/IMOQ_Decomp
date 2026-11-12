@@ -89,7 +89,7 @@ public:
     /* 0x2D4 */ int skillNum;
     /* 0x2D8 */ ccEnemySkill skillList[6];
 
-    // Virtual functions in __vt__7ccEnemy's order.
+    // Virtuals in vtable order
     ccEnemy();
     unsigned char main();
     virtual unsigned char freeze();
@@ -104,7 +104,7 @@ public:
     unsigned char selectTarget(int lttype);
     unsigned char selectTarget();
 #ifdef CCENEMY_INIT_SKILL_LIST
-    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    // FAKEMATCH: visibility guard
     void initSkillList();
     void setSkillRate();
 #endif

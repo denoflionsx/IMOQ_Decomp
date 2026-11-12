@@ -20,7 +20,7 @@ int fflush(register struct __sFILE* fp)
         return 0;
     }
     n = fp->_p - p;
-    // Reset before the write callback can change buffering or longjmp.
+    // Reset first: the write callback may rebuffer or longjmp
     fp->_p = p;
     fp->_w = t & (__SLBF | __SNBF) ? 0 : fp->_bf._size;
     while (n > 0) {

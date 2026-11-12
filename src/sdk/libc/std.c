@@ -68,7 +68,7 @@ struct __sFILE* __sfp(struct _reent* d)
     d->_errno = ENOMEM;
     return 0;
 found:
-    // Reserve the slot before the caller installs its actual stream flags.
+    // Reserve the slot; caller sets the real flags
     fp->_flags = 1;
     fp->_p = 0;
     fp->_w = 0;

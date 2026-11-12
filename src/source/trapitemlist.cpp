@@ -1,4 +1,4 @@
-// Packed item codes selected by area, floor and chest type.
+// Packed item codes by area, floor and chest type
 
 static int areaItemList00[130] = {
     0x000A0000, 0x000A000C, 0x000A0004, 0x000A0003, 0x000A0000, 0x000A000C, 0x000A0004, 0x000A0003,

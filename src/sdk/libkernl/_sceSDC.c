@@ -23,7 +23,7 @@ void _sceSDC(unsigned int start, unsigned int end)
     int index = 0;
     unsigned int address;
 
-    // Each index addresses both ways; compare the loaded physical tag inclusively.
+    // Both ways per index; end is inclusive
     do {
         sync_cache();
         cache_operation(0x10, 0, index);
@@ -73,7 +73,7 @@ void _sceIDC(unsigned int start, unsigned int end)
     int index = 0;
     unsigned int address;
 
-    // Each index addresses both ways; compare the loaded physical tag inclusively.
+    // Both ways per index; end is inclusive
     do {
         sync_cache();
         cache_operation(0x10, 0, index);

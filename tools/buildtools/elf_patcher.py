@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Adapt Metrowerks ELF metadata and prepare objects for linking."""
+"""Adapt Metrowerks ELF metadata; prepare link objects."""
 import argparse
 import re
 import struct
@@ -31,7 +31,7 @@ def symbols(elf):
 
 
 def restore_alignment(data, original, assembly):
-    """Restore byte alignment for compiler literals and imported assembly data."""
+    """Restore alignment of compiler literals and imported assembly data."""
     elf = read_elf(data)
     compiled = read_elf(original)
     for index, section in enumerate(elf.iter_sections()):
@@ -48,7 +48,7 @@ def restore_alignment(data, original, assembly):
 
 
 def fix(data):
-    """Adapt Metrowerks metadata for GNU tools in comparison copies."""
+    """Adapt Metrowerks metadata for GNU tools."""
     elf = read_elf(data)
     for index, section in enumerate(elf.iter_sections()):
         if section['sh_type'] in ('SHT_MIPS_DEBUG', SHT_MWCATS):
@@ -62,7 +62,7 @@ def fix(data):
 
 
 def align_literals(data, minimum):
-    """Apply the inferred retail alignment only to the link copy."""
+    """Apply retail literal alignment to the link copy."""
     elf = read_elf(data)
     literals = {symbol['st_shndx'] for _, symbol in symbols(elf) if symbol.name.startswith('@')}
     for index, section in enumerate(elf.iter_sections()):
@@ -73,7 +73,7 @@ def align_literals(data, minimum):
 
 
 def local_symbols(data, exported_data, keep_local):
-    """Export requested definitions while preserving ambiguous file-local names."""
+    """Export requested definitions; keep ambiguous file-local names."""
     names = []
     elf = read_elf(data)
     for _, symbol in symbols(elf):
@@ -94,9 +94,8 @@ def make_undefined(data, offset):
 
 
 def extern_sections(data, names, data_literals=None):
-    """Make exported symbols in removed sections undefined. A file-local compiler literal that kept code uses binds
-    to the one retail literal in the unit's assembly-owned data with the same bytes; one no kept code uses goes with
-    its section. Returns the removed section names and {local name: retail name} for the bound literals."""
+    """Undefine exported symbols of removed sections; bind each used file-local literal to the retail literal with its bytes.
+    Returns removed section names and {local: retail} bindings."""
     elf = read_elf(data)
     sections = list(elf.iter_sections())
     targets = {index: section.name for index, section in enumerate(sections) if section.name in names}
@@ -133,7 +132,7 @@ def extern_sections(data, names, data_literals=None):
 
 
 def dropped_rodata(elf, functions, keep):
-    """Literal sections referenced only by discarded inline functions."""
+    """Literal sections used only by discarded inline functions."""
     users = {}
     for section in elf.iter_sections():
         if section['sh_type'] != 'SHT_REL':
@@ -150,7 +149,7 @@ def dropped_rodata(elf, functions, keep):
 
 
 def bind_literals(data, literals):
-    """Share identical compiler literals and assembly fallbacks within a partial TU."""
+    """Share identical compiler literals and fallbacks within a partial unit."""
     elf = read_elf(data)
     sections = list(elf.iter_sections())
     entries = list(symbols(elf))
@@ -216,11 +215,7 @@ def bind_literals(data, literals):
 
 
 def bind_placeholders(data):
-    """Bind undefined references to same-named definitions in the TU.
-
-    mwccgap gives each data placeholder fresh undefined references, even to symbols
-    that another INCLUDE_RODATA placeholder in the same TU defines.
-    """
+    """Bind undefined references to same-named definitions; mwccgap leaves them undefined."""
     elf = read_elf(data)
     defined = {symbol.name: symbol for _, symbol in symbols(elf) if symbol.name and isinstance(symbol['st_shndx'], int)}
     bound = set()
@@ -228,8 +223,7 @@ def bind_placeholders(data):
         target = defined.get(symbol.name)
         if symbol['st_shndx'] != 'SHN_UNDEF' or target is None:
             continue
-        # Calls from C++ to an exported assembly fallback resolve at link time;
-        # binding them would localize the function for every other image.
+        # Exported fallbacks resolve at link time; binding would localize them.
         if target['st_info']['type'] == 'STT_FUNC' and target['st_info']['bind'] == 'STB_GLOBAL':
             continue
         struct.pack_into('<II', data, offset + 4, target['st_value'], target['st_size'])
@@ -240,7 +234,7 @@ def bind_placeholders(data):
 
 
 def rename_sections(data, renamed):
-    """Rewrite section names by index, appending a new section name table."""
+    """Rename sections by index with a new name table."""
     elf = read_elf(data)
     table = bytearray(b'\0')
     for index, section in enumerate(elf.iter_sections()):
@@ -259,7 +253,7 @@ def function_sections(elf):
 
 
 def discard_unkept(data, keep, keep_ctors=False):
-    """Discard unowned definitions, their unused literals, and catalog entries for the -nodead link."""
+    """Discard unowned definitions, their literals, and catalog entries."""
     elf = read_elf(data)
     sections = list(elf.iter_sections())
     functions = function_sections(elf)
@@ -294,7 +288,7 @@ def discard_unkept(data, keep, keep_ctors=False):
 
 
 def reorder_functions(data, order):
-    """Move function sections, each with the sections MWCC emits after it, into the given order."""
+    """Reorder function sections, each with the sections emitted after it."""
     elf = read_elf(data)
     count = elf.num_sections()
     functions = {name: index for index, name in function_sections(elf).items()}
@@ -335,14 +329,14 @@ def reorder_functions(data, order):
 
 
 def restore_multidef(data, names):
-    """GNU objcopy demotes binding 13 to local; restore it."""
+    """Restore binding 13, which objcopy demotes to local."""
     for offset, symbol in symbols(read_elf(data)):
         if symbol.name in names and symbol['st_shndx'] != 'SHN_UNDEF' and symbol['st_info']['type'] != 'STT_SECTION':
             data[offset + 12] = (STB_MULTIDEF << 4) | (data[offset + 12] & 0xF)
 
 
 def objcopy(path, arguments, renames=None, multidefs=()):
-    """Run GNU objcopy without losing Metrowerks duplicate-definition bindings."""
+    """Run objcopy, keeping Metrowerks duplicate-definition bindings."""
     names = {symbol.name for _, symbol in symbols(read_elf(path.read_bytes()))
              if symbol['st_shndx'] != 'SHN_UNDEF'
              and (symbol['st_info']['bind'] == 'STB_LOPROC' or symbol.name in multidefs)}
@@ -373,7 +367,7 @@ def read_symbol_names(tables):
 
 
 def bind_local_data_names(data, names):
-    """Bind a fallback's assembler-safe spelling to a named local data or function definition."""
+    """Bind a fallback's assembler-safe name to the local definition."""
     elf = read_elf(data)
     entries = list(symbols(elf))
     definitions = {}
@@ -394,7 +388,7 @@ def bind_local_data_names(data, names):
         if len(offsets) != 1 or len(definitions[real]) != 1:
             raise ValueError(f'ambiguous local name: {real}')
         definition = definitions[real][0]
-        # Objcopy localizes the alias and restores the symbol-table partition below.
+        # Objcopy localizes the alias below.
         data[offsets[0] + 4:offsets[0] + 16] = data[definition + 4:definition + 16]
         data[offsets[0] + 12] = (STB_GLOBAL << 4) | 1
     bound = {offsets[0] for offsets in aliases.values()}
@@ -402,7 +396,7 @@ def bind_local_data_names(data, names):
 
 
 def restore_names(path, names):
-    """Undo assembler-safe spelling for stock objdiff; preserve ambiguous locals."""
+    """Restore real names for objdiff; keep ambiguous locals."""
     present = {symbol.name for _, symbol in symbols(read_elf(path.read_bytes()))}
     pairs = {safe: names[safe] for safe in present if safe in names and ' ' not in names[safe]}
     counts = Counter(pairs.values())
@@ -432,7 +426,7 @@ def main():
     if args.data_literals:
         data_literals = {name: bytes.fromhex(value) for name, value in
                          (line.split() for line in args.data_literals.read_text().splitlines())}
-    # Unowned definitions go first, so only literals that kept code uses need a retail binding.
+    # Discard first, so only used literals need a binding.
     discard_unkept(data, set(args.keep_symbols.read_text().split()), args.keep_ctors)
     gone, bound_data = extern_sections(data, args.extern_section, data_literals)
     literals = {}

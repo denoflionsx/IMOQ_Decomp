@@ -3,7 +3,7 @@
 
 typedef struct {
     /* 0x00 */ int size;
-    // The DECI2 handler produces bytes while sceTtyRead polls this count.
+    // Written by the DECI2 handler, polled by sceTtyRead
     /* 0x04 */ volatile int count;
     /* 0x08 */ unsigned char* rp;
     /* 0x0C */ unsigned char* wp;
@@ -24,7 +24,7 @@ typedef struct {
     /* 0x0C */ unsigned char data[256];
 } TtyPacket; /* size 0x10C */
 
-// The first four words are shared with the interrupt-level DECI2 handler.
+// First four words are shared with the DECI2 interrupt
 typedef struct {
     /* 0x00 */ volatile int socket;
     /* 0x04 */ volatile int wlen;
@@ -134,7 +134,7 @@ int sceTtyWrite(const char* buf, int len)
     tinfo.writing = 1;
     packet = UNCACHED(wbuf);
     tinfo.wbuf = (unsigned char*)packet;
-    // Count source bytes separately from CR bytes inserted before LF.
+    // Only count includes the inserted CRs
     out = packet->data;
     while (len-- != 0) {
         if (*buf == '\n') {
@@ -192,7 +192,7 @@ int sceTtyInit(void)
     tinfo.writing = 0;
     tinfo.wlen = 0;
     tinfo.rlen = 0;
-    // DECI2 transfers use uncached aliases of the aligned packet buffers.
+    // DECI2 needs uncached buffers
     tinfo.rbuf = UNCACHED(rbuf);
     hdr = UNCACHED(wbuf);
     tinfo.wbuf = (unsigned char*)hdr;

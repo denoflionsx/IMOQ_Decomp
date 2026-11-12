@@ -1,6 +1,6 @@
 #include "newlib_malloc.h"
 
-// Doug Lea's public-domain malloc 2.6.4, as distributed with newlib.
+// Doug Lea's public-domain malloc 2.6.4 (newlib)
 
 typedef struct malloc_chunk* mchunkptr;
 typedef struct malloc_chunk* mbinptr;
@@ -208,7 +208,6 @@ int _malloc_trim_r(struct _reent* ptr, unsigned int pad)
     }
 
     else {
-
         current_brk = (char*)(MORECORE(0));
         if (current_brk != (char*)(top) + top_size) {
             MALLOC_UNLOCK;
@@ -219,7 +218,6 @@ int _malloc_trim_r(struct _reent* ptr, unsigned int pad)
             new_brk = (char*)(MORECORE(-extra));
 
             if (new_brk == (char*)(MORECORE_FAILURE)) {
-
                 current_brk = (char*)(MORECORE(0));
                 top_size = current_brk - (char*)top;
                 if (top_size >= (long)MINSIZE) {
@@ -232,7 +230,6 @@ int _malloc_trim_r(struct _reent* ptr, unsigned int pad)
             }
 
             else {
-
                 set_head(top, (top_size - extra) | PREV_INUSE);
                 sbrked_mem -= extra;
 

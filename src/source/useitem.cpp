@@ -31,7 +31,7 @@ extern ccChar* cmndSortRoot;
 extern int compulsionGameOver;
 extern ccSprite* menuWin;
 
-// Epitaph pages; each entry holds up to three NUL-separated lines.
+// Each page holds up to three NUL-separated lines
 char* epitaphStr00[2] = {
     "#RShunning the field broken by Wave,#W\0"
     "#RThe shadowed girl whispers, #W\0"
@@ -223,7 +223,6 @@ void ccPuccigusoStart(int num);
 void ccThBook(void* p);
 static void ccEpitaphMsg(char** estr0, int mn);
 
-
 int ccCheckItemUseful(int ca, int id)
 {
     int ret;
@@ -352,7 +351,6 @@ int ccCheckSkillUseful(int sid)
     return ret;
 }
 
-// Accessors in the style of gmbox's AffectPersonOf; the names are ours.
 inline int MaxHPOf(ccChar* c)
 {
     return c->maxHP;
@@ -363,7 +361,6 @@ inline int MaxSPOf(ccChar* c)
     return c->maxSP;
 }
 
-// Opens the info window with up to three lines. The name is ours.
 inline void OpenInfoMsg(char* m0, char* m1, char* m2)
 {
     ccMsg->OpenInfo(m0, m1, m2, 0, -1, -1);
@@ -374,7 +371,6 @@ inline void SetPanelStatus(ccMenuCtrl* m, short st)
     m->panelStatus = st;
 }
 
-// The name is ours, after SetPanelStatus.
 inline void SetBgStatus(ccMenuCtrl* m, short st)
 {
     m->bgStatus = st;
@@ -1068,7 +1064,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
     }
 }
 
-// Returns the n-th separated string, or null when it is empty. The name is ours.
+// Null when the line is empty
 inline char* ccStrSeparateOrNull(char* str, int n)
 {
     char* s;
@@ -1080,7 +1076,6 @@ inline char* ccStrSeparateOrNull(char* str, int n)
     return s;
 }
 
-// Replaces the info window text and resets its fade. The name is ours.
 inline void ccMessage::ChangeEpitaph(char* m0, char* m1, char* m2)
 {
     ChangeInfo(m0, m1, m2, 0, -1, -1);
@@ -1088,7 +1083,6 @@ inline void ccMessage::ChangeEpitaph(char* m0, char* m1, char* m2)
     windowAlpha = 0;
 }
 
-// Shows one epitaph page in the info window. The name is ours.
 inline void ccEpitaphPage(char** str)
 {
     char* m0;
@@ -1101,7 +1095,6 @@ inline void ccEpitaphPage(char** str)
     ccMsg->ChangeEpitaph(m0, m1, m2);
 }
 
-// Shows each epitaph page and waits for the confirm button.
 static void ccEpitaphMsg(char** estr0, int mn)
 {
     int i;

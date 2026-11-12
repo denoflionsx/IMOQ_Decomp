@@ -148,7 +148,6 @@ void Desktop_control::SelectMode()
     }
 }
 
-// Fades the whole 512x384 screen. The name is ours.
 inline int FadeScreen(int t, int c0, int c1)
 {
     return scFadeDef->EntryFade(t, c0, c1, 0.0f, 0.0f, 512.0f, 384.0f);

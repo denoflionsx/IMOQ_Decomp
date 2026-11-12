@@ -26,10 +26,10 @@
 #include "system/font.h"
 #include "system/syshelper.h"
 
-void ccVoiceRequest(int grp, int num); // source/sndlib.cpp
-void effEvolvePG(ccChar* p);          // source/effect.cpp
-void effGrowPG(ccChar* p);            // source/effect.cpp
-int ccCheckVoiceGrp(int id);          // source/sndlib.cpp
+void ccVoiceRequest(int grp, int num);
+void effEvolvePG(ccChar* p);
+void effGrowPG(ccChar* p);
+int ccCheckVoiceGrp(int id);
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
@@ -58,7 +58,7 @@ static inline void OpenChat(ccChar* c, char* msg)
     ccChat->OpenChat(c, msg);
 }
 
-// Places the debug font in character cells.
+// In character cells
 static inline void SetFontLocate(ccFont* f, float x, float y)
 {
     f->dx = x * f->sx;
@@ -75,7 +75,7 @@ static inline ccSaveData* SaveOf()
     return saveData;
 }
 
-// Counts adults raised per pig, saturating at 10000.
+// Adults raised per pig
 static inline void AddInuCount(int id)
 {
     ccSaveData* sd;
@@ -242,7 +242,7 @@ void ccAddRequestFileListInu()
         break;
     }
 }
-// Registers the NPC data for this town's pigs before entry.
+// NPC data for this town's pigs
 void ccRegisterInu()
 {
     int i;
@@ -405,7 +405,7 @@ ccChar* ccEntryChibiGuso(ccEntry* ent)
     inu = new ccPGuso(ent);
     return inu;
 }
-// Adults (IDs 0x91-0x99) start idle; chicks wander between their markers.
+// Adults (0x91-0x99) start idle; chicks wander between markers
 ccPGuso::ccPGuso(ccEntry* ent)
 {
     ccEntryParam* lep;
@@ -742,7 +742,7 @@ void ccPGuso::adultMain()
     Draw();
     worldman->SetActiveLayer(0);
 }
-// Walks toward nextPos; at a marker it either rests or skips ahead one to three markers.
+// At a marker: rest, or skip ahead 1-3
 void ccPGuso::move()
 {
     ccDummyPosChunk* dmy;
@@ -824,7 +824,7 @@ void ccPGuso::move()
     }
     posCnt++;
 }
-// Applies a meal to the stats, then evolves, picks the adult form, or names the food wanted next.
+// Applies a meal: evolve, pick adult form, or name next food
 void ccPGuso::paramCalc()
 {
     FOOD_PARAM* fp;
@@ -912,7 +912,7 @@ void ccPGuso::paramCalc()
             short iq = gp->iq - grow.iq;
             short pure = gp->pure - grow.pure;
 
-            // A stat counts as on target within 7 either way.
+            // On target within 7 either way
             if (smell >= -7 && smell < 8) {
                 judge[0] = 1;
             }
@@ -1014,7 +1014,7 @@ void ccPGuso::evoAct()
         break;
     }
 }
-// Grows the chick into a young pig.
+// Chick to young pig
 void ccPGuso::evoActChibi2()
 {
     switch (evonum) {
@@ -1059,7 +1059,7 @@ void ccPGuso::evoActChibi2()
         break;
     }
 }
-// Grows the chick into the middle form, circling the camera and cross-fading bodies.
+// Chick to middle form; camera circles, bodies cross-fade
 void ccPGuso::evoActPon1()
 {
     float pos1[4];
@@ -1215,13 +1215,12 @@ void ccPGuso::evoActPon1()
     }
     worldman->SetActiveLayer(0);
 }
-// Sets an animation's local opacity. The name is ours.
 static inline void SetLocalTp(ccAnm* a, float tp)
 {
     a->localtp = tp;
 }
 
-// Grows the young pig into its final size. A chick skips straight here and cross-fades bodies.
+// Young pig to full size; chicks skip here and cross-fade
 void ccPGuso::evoActPon2()
 {
     ccAnm* anmNow;
@@ -1378,7 +1377,7 @@ void ccPGuso::evoActPon2()
         worldman->SetActiveLayer(0);
     }
 }
-// Plays the adult's reveal, then it either stays or runs off and vanishes.
+// Adult reveal; then stays, or runs off and vanishes
 void ccPGuso::evoActAdult()
 {
     ccAnm* anmNow;
@@ -1626,7 +1625,6 @@ void ccPGuso::evoActAdult()
         break;
     }
 }
-// Flees toward nextPos, bouncing on a half sine wave.
 void ccPGuso::runAway()
 {
     float ds;
@@ -1666,7 +1664,7 @@ void ccPGuso::pgDead()
     sceVu0ApplyMatrix(s, m, s);
     effSmoke(p, s, 10.0f, 30, 1, 0x200, 0x20);
 }
-// Loads the adult body for the chosen pig and records the adult in the save data.
+// Loads the adult body; records it in the save
 void ccPGuso::adultSetup()
 {
     char* ccsname;
@@ -1708,7 +1706,7 @@ void ccPGuso::adultSetup()
     *gSaveParam = grow;
     AddInuCount(localID);
 }
-// Levels 0-1 animate the chick, 2-3 the young pig, and 4 the adult form.
+// Level 0-1 chick, 2-3 young pig, 4 adult
 void ccPGuso::changeAnmPG(int anmNo, int level)
 {
     switch (level) {
@@ -1772,7 +1770,7 @@ static void setDog(int id)
     }
     g_entCtrl->entryObject(&ep);
 }
-// Spawns this town's young pigs, and the adult unless a raised one has gone missing.
+// Young pigs, plus the adult unless it went missing
 void ccSetChibiGuso()
 {
     int i;
@@ -1853,7 +1851,7 @@ void ccSetChibiGuso()
         break;
     }
 }
-// Reacts to the chick's commands; action 8 (evolving) ignores them.
+// Chick commands; ignored during action 8 (evolving)
 static void dogAction(ccChar* p)
 {
     ccPGuso* inu;
@@ -1944,7 +1942,7 @@ static void dogAction(ccChar* p)
         break;
     }
 }
-// An adult answers its owner with a random line.
+// Adult answers its owner with a random line
 static void dogAction2(ccChar* p)
 {
     ccPGuso* inu;
@@ -2244,7 +2242,7 @@ void ccPGuso::evoEff()
     sceVu0ApplyMatrix(s, m, s);
     effSmoke(p, s, 4.0f, 10, 0x6D, 0x200, 0x20);
 }
-// Kicks up dust behind the running adult.
+// Dust behind the running adult
 void ccPGuso::effect()
 {
     float p[4];
@@ -2298,7 +2296,7 @@ void ccPGuso::moveCam()
     cameraSetView(camView, camID);
 }
 
-// Returns which pig (0-2) the town's raised adult came from, or a negative value.
+// Which pig (0-2) the town's adult came from, or negative
 int ccPgAdultCheck(int townNum, int pgType)
 {
     int result;

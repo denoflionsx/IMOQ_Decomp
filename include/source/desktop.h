@@ -97,7 +97,7 @@ public:
 }; /* size 0x1d0 */
 typedef char check_size_Desktop_control[sizeof(Desktop_control) == 0x1d0 ? 1 : -1];
 
-extern unsigned char DESKTOP_FLG; // set while the desktop thread runs
+extern unsigned char DESKTOP_FLG; // Set while the desktop thread runs
 
 void ccThDesktopDelete(void* data);
 void ccAddRequestFileListDesktop();

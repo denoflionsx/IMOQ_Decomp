@@ -184,7 +184,7 @@ void ccEnemyW::think()
     defaultThink();
 }
 
-// FAKEMATCH: provisional declarations alter MWCC literal ordering.
+// FAKEMATCH
 void ccEnemyW::action()
 {
     switch (actNum) {

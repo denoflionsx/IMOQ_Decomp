@@ -1,6 +1,6 @@
 #include "newlib_malloc.h"
 
-// Doug Lea's public-domain malloc 2.6.4, as distributed with newlib.
+// Doug Lea's public-domain malloc 2.6.4 (newlib)
 
 typedef struct malloc_chunk* mchunkptr;
 typedef struct malloc_chunk* mbinptr;
@@ -212,7 +212,7 @@ static void malloc_extend_top(struct _reent* ptr, INTERNAL_SIZE_T nb)
         set_head(top, top_size | PREV_INUSE);
 
         if (old_top != initial_top) {
-            // Fenceposts prevent consolidation across intervening sbrk allocations.
+            // Fenceposts stop merging across foreign sbrk memory
             if (old_top_size < MINSIZE) {
                 set_head(top, PREV_INUSE);
                 return;
@@ -322,9 +322,7 @@ void* _malloc_r(struct _reent* ptr, unsigned int bytes)
     }
 
     if ((block = idx2binblock(idx)) <= binblocks) {
-
         if ((block & binblocks) == 0) {
-
             idx = (idx & ~(BINBLOCKWIDTH - 1)) + BINBLOCKWIDTH;
             block <<= 1;
             while ((block & binblocks) == 0) {
@@ -338,7 +336,6 @@ void* _malloc_r(struct _reent* ptr, unsigned int bytes)
             q = bin = bin_at(idx);
 
             do {
-
                 for (victim = last(bin); victim != bin; victim = victim->bk) {
                     victim_size = chunksize(victim);
                     remainder_size = long_sub_size_t(victim_size, nb);
@@ -393,7 +390,6 @@ void* _malloc_r(struct _reent* ptr, unsigned int bytes)
 
     remainder_size = long_sub_size_t(chunksize(top), nb);
     if (chunksize(top) < nb || remainder_size < (long)MINSIZE) {
-
         malloc_extend_top(ptr, nb);
         remainder_size = long_sub_size_t(chunksize(top), nb);
         if (chunksize(top) < nb || remainder_size < (long)MINSIZE) {

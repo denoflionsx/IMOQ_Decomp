@@ -1554,7 +1554,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     t->EntryAffect(this, 4, dsp, 0, 0);
                     effDrainCtrl(this, t, 1, 5, 5);
                 }
-                // Retail tests the target's flag but uses the attacker's chance.
+                // Retail: target's flag, attacker's chance
                 if (t->condition.invincible && rand() % 100 <= con->invincible) {
                     dmg = 0;
                     ccParticleNoDamage(t);

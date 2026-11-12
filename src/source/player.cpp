@@ -61,7 +61,7 @@ public:
     /* 0x00 */ short id;
 };
 
-// Only the members this file uses.
+// Only what this file uses
 class ccAI {
 public:
     /* 0x00 bit 0 */ unsigned char manualSW : 1;
@@ -430,7 +430,6 @@ ccPlayer::~ccPlayer()
     }
 }
 
-// Inferred inline coordinate setter; the name is ours.
 inline void SetCoordTransparency(ccCoord* coord, float t)
 {
     coord->localtp = t;
@@ -684,7 +683,7 @@ int ccPlayer::ControlMove()
             break;
         }
         if (pow) {
-            // Retail DWARF lists no block local here; it may have been an inline helper local.
+            // Not a retail local; maybe an inline helper's
             float dd;
 
             if (skillStatus) {

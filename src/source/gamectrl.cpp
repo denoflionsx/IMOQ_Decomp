@@ -79,7 +79,6 @@ void ccClearConditionAllEnemy();
 void ccSndGameOver();
 void ccSkillRequest(ccChar* cp, ccChar* tp, int id);
 
-// Inferred inline APIs; the names are ours.
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
@@ -174,7 +173,6 @@ static inline ccSpcChar* SpcChar(int n)
     return ccSpcManager.registry[n].charPtr;
 }
 
-// Sleep, paralysis, confusion and charm take the leader's commands away.
 static inline int ActDisable(ccCondition* c)
 {
     return c->sleep | c->paralysis | c->confusion | c->charm;
@@ -358,7 +356,7 @@ void ccThGameCtrl(ccTscb* tsm)
         switch (cmndNum) {
         case 0:
             if (ccMenu->CheckMenuType() == -1 && (ccMenu->openReqNum & 0xFFF) != 0x4A) {
-                // Retail records `an` ahead of `f`; where it was used is not recovered.
+                // Unused; original use unknown
                 int an;
                 int f;
                 ccCondition* con;
@@ -596,7 +594,6 @@ void ccThGameCtrl(ccTscb* tsm)
     }
 }
 
-// Inferred inline APIs; their names are ours.
 inline void SetCmndDist(ccChar* c, float dist, float dirc)
 {
     c->cmndDist = dist;
@@ -613,7 +610,7 @@ inline ccChar* NextSortedCharacter(ccChar* cmnd)
     return cmnd->cmndSort;
 }
 
-// Inserts each character within range into the distance-sorted list from the leader.
+// Sorted by distance from the leader; in range only
 static void ccSortCmnd(ccChar* cmnd)
 {
     class S {
@@ -676,7 +673,7 @@ static void ccSortCmnd(ccChar* cmnd)
     }
 }
 
-// FAKEMATCH: these accessors' inline result temps give retail's caller-saved and saved-register order.
+// FAKEMATCH: inline temps
 inline int InBattle(ccGame* g)
 {
     return g->inBattle;
@@ -687,8 +684,7 @@ inline int TypeOf(ccChar* c)
     return c->base->type;
 }
 
-// Picks the next target in priority order: enemies, then objects, then party members.
-// f selects whether the wider arc counts; f == 2 cycles to the next candidate.
+// Enemies, then objects, then party. f adds the wider arc; 2 cycles
 static ccChar* ccSelectTarget(int f)
 {
     ccCondition* con;
@@ -736,7 +732,7 @@ static ccChar* ccSelectTarget(int f)
                             }
                         }
                         else if (fn & 0xE0) {
-                            // FAKEMATCH: the redundant store keeps retail's branch for this empty arm.
+                            // FAKEMATCH: redundant store
                             cset = 1;
                         }
                         else if (fn && (!InBattle(game) || f < 2)) {
@@ -844,7 +840,7 @@ static ccChar* ccSelectTarget(int f)
     return 0;
 }
 
-// Returns 1 when cmnd is within the leader's targeting range and arc, 2 for the wider battle arc.
+// Returns 1 in range and arc, 2 in the wider battle arc
 #pragma opt_lifetimes on
 static int ccCheckTargetRange(ccChar* cmnd)
 {
@@ -943,7 +939,6 @@ static int ccCheckTargetRange(ccChar* cmnd)
 }
 #pragma opt_lifetimes reset
 
-// Appends cmnd to the command list for its character type.
 void ccEntryCmnd(ccChar* cmnd)
 {
     int ct;
@@ -988,15 +983,14 @@ inline void SetCmndLink(ccChar* c, ccChar* link)
 
 inline ccChar* NextCmnd(ccChar* c)
 {
-    // FAKEMATCH: the local keeps the tail test's reload in its own temp below the cursor.
+    // FAKEMATCH: local
     ccChar* next;
 
     next = c->cmndLink;
     return next;
 }
 
-// Removes cmnd from one command list, updating the list's root and last entry.
-// FAKEMATCH: retail's records list cmndt as a ccDeleteCmnd local; the per-list helper only reproduces its register order.
+// FAKEMATCH: per-list helper
 inline void ccUnlinkCmnd(ccChar*& root, ccChar*& last, ccChar* cmnd)
 {
     ccChar* cmndt;
@@ -1055,7 +1049,7 @@ void ccChangeCmndTarget(ccChar* cmnd)
     }
 }
 
-// Returns whether cmnd is in one of the command lists.
+// Whether cmnd is in a command list
 unsigned char ccCheckTarget(ccChar* cmnd)
 {
     ccChar* cmndt;
@@ -1081,7 +1075,6 @@ unsigned char ccCheckTarget(ccChar* cmnd)
     return 0;
 }
 
-// Finds a listed character matching the type mask and id.
 ccChar* ccCheckTargetTypeId(int type, int id)
 {
     ccChar* cmnd;
@@ -1116,7 +1109,7 @@ ccChar* ccCheckTargetTypeId(int type, int id)
     return 0;
 }
 
-// Returns the nearest character of the given types within lim whose death state matches dcon.
+// Nearest of type within lim; dcon is the required death state
 ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
 {
     class S {
@@ -1216,7 +1209,7 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
     return ret;
 }
 
-// Returns whether any character of the given types with a matching death state is within lim; lim < 0 accepts any distance.
+// lim < 0 accepts any distance
 static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
 {
     class S {
@@ -1305,7 +1298,7 @@ static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
     return 0;
 }
 
-// Returns 1 when the tag is on screen; with fl set, 2 when it is outside the inner margin.
+// Returns 1 on screen; with fl, 2 outside the inner margin
 int ccCalcTagPosChar(ccChar* cmnd, int (&hv)[4], float* ofs, int fl)
 {
     class S {
@@ -1338,7 +1331,7 @@ int ccCalcTagPosChar(ccChar* cmnd, int (&hv)[4], float* ofs, int fl)
     return ret;
 }
 
-// Projects pos + ofs to screen coordinates for a name tag; returns whether it is in front of the camera.
+// Tag screen position; returns 0 behind the camera
 int ccCalcTagPos(float (&pos)[4], int (&hv)[4], float* ofs)
 {
     int ret;
@@ -1440,7 +1433,6 @@ void ccEntryFlyFontNum(int col, int num, float* pos, float x, float y, int xofs)
     }
 }
 
-// Scales a sprite and its center separately in x and y. The name is ours.
 inline void ScaleOf(ccSprite* sp, float x, float y)
 {
     sp->sx *= x;
@@ -1449,7 +1441,7 @@ inline void ScaleOf(ccSprite* sp, float x, float y)
     sp->cy *= y;
 }
 
-// Draws the floating damage numbers; t pauses their countdown.
+// Floating damage numbers; t pauses their countdown
 void ccCtrlFlyFont(int t)
 {
     class S {
@@ -1500,7 +1492,6 @@ void ccCtrlFlyFont(int t)
                 font->MakeSignedNum(sn, ff->num);
             }
             else {
-                // FAKEMATCH: the redundant cast changes argument evaluation order.
                 font->MakePacketStr((char*)ff->str, 0);
             }
         }
@@ -1508,7 +1499,7 @@ void ccCtrlFlyFont(int t)
     ccSys->spadAdrs = (unsigned int)s;
 }
 
-// Writes r as fly-font digit glyphs, k digits wide; returns the length.
+// Fly-font digit glyphs, k wide; returns the length
 static int Int2StrFF(char* str, int r, int k)
 {
     int i = 0;
@@ -1535,8 +1526,7 @@ static int Int2StrFF(char* str, int r, int k)
     return i;
 }
 
-// Glyph indices in the fly-font sheet; the strings have no terminator.
-// Retail tables have eight-byte alignment.
+// Fly-font glyph indices; no terminator
 #pragma align(8)
 static const char ffstrLEVELDOWN[10] = { '1', '.', '2', '.', '1', ' ', '3', '4', '5', '6' };
 static const char ffstrMISS[4] = { '+', ',', '-', '-' };

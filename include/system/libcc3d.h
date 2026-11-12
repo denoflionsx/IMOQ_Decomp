@@ -68,13 +68,13 @@ public:
 #endif
     void SetMatrix_PosRotZYX(float* pos, float* rot);
 #ifdef CCCOORD_ROT_XYZ
-    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    // FAKEMATCH: visibility guard
     void SetMatrix_PosRotXYZ(float* pos, float* rot);
 #endif
     void SetMatrix_PosRotZYXScale(float* pos, float* rot, float* scale);
     void SetMatrix_PosRotXYZScale(float* pos, float* rot, float* scale);
 #ifdef CCCOORD_ROT_ZYX
-    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    // FAKEMATCH: visibility guard
     void SetMatrix_RotZYX(float* rot);
 #endif
     void _SetLWMatrix();
@@ -152,7 +152,7 @@ public:
     /* 0x04 */ ccLight* end;
 
 #ifdef LIBCC3D_IMPL
-    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    // FAKEMATCH: visibility guard
     void AddNext(ccLight* prev, ccLight* light);
 #endif
     void AddGrp(ccLight* light);
@@ -291,7 +291,7 @@ public:
 
     ccDistantLight();
 #if defined(LIBCC3D_IMPL) || defined(SHADOW_IMPL)
-    // Provisional header boundary: the declaration changes float ordering in other units.
+    // FAKEMATCH: visibility guard
     ~ccDistantLight();
 #endif
     void Init(ccLightChunk* c);
@@ -338,7 +338,7 @@ public:
     }
 #endif
 #if defined(LIBCC3D_IMPL) || defined(SHADOW_IMPL)
-    // Provisional header boundary: the declaration changes float ordering in other units.
+    // FAKEMATCH: visibility guard
     ~ccOmniLight();
 #endif
     void Init(ccLightChunk* c);
@@ -408,8 +408,7 @@ public:
 #endif
 
 #ifdef SHADOW_IMPL
-// FAKEMATCH: shadow keeps retail's copies of the light destructors, which inline the base
-// destructor and DelGrp; libcc3d defines both out of line.
+// FAKEMATCH: shadow's inline copies
 inline void ccLightGrp::DelGrp(ccLight* light)
 {
     if (!light->grpRoot || light->grpRoot != this) {
@@ -440,10 +439,9 @@ inline ccLight::~ccLight()
 }
 #endif
 
-extern float lightVector[4]; // system/libcc3d.cpp
+extern float lightVector[4];
 #ifdef LIBCC3D_IMPL
 
-// Refreshes the world direction after the frame moves. The name is ours.
 inline void ccDistantLight::CalcDirc()
 {
     if (matCalcSW) {
@@ -519,7 +517,7 @@ public:
     /* 0x30 */ void* csBoneData;
     /* 0x34 */ unsigned int csBoneSize;
 #ifdef LIBCC3D_IMPL
-    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    // FAKEMATCH: visibility guard
     ccMmat()
     {
     }
@@ -528,7 +526,7 @@ public:
     void Copy(const ccMmat& orig);
     void Duplicate(unsigned int dup, unsigned short type);
 #endif
-} __attribute__((aligned(16))); /* size 0x40 */ // DWARF rounds the 0x38-byte members to a 0x40-byte size.
+} __attribute__((aligned(16))); /* size 0x40 */
 typedef char check_size_ccMmat[sizeof(ccMmat) == 0x40 ? 1 : -1];
 
 class ccModel {
@@ -579,7 +577,7 @@ public:
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
 #endif
 #ifdef LIBCC3D_IMPL
-    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    // FAKEMATCH: visibility guard
     ccModel(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
     {
         Init(chunk, boneObjTbl, boneObjNum);
@@ -629,7 +627,7 @@ public:
 #endif
     int CheckBoundingBox();
 #if defined(CCOBJ_DRAW) || defined(LIBCC3D_IMPL)
-    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    // FAKEMATCH: visibility guard
     ~ccObj();
     void Init(ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
     void Draw(float t);
@@ -660,6 +658,6 @@ public:
 }; /* size 0xb0 */
 typedef char check_size_ccObj[sizeof(ccObj) == 0xb0 ? 1 : -1];
 
-extern ccDrawEnv* cc3d; // system/syslayer.cpp
+extern ccDrawEnv* cc3d;
 
 #endif

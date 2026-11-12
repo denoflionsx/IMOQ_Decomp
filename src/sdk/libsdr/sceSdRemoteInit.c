@@ -3,7 +3,7 @@
 #include "stdio.h"
 #include "ee_stdarg.h"
 
-// This RPC reads integer words from eight-byte EE argument slots.
+// EE argument slots are 8 bytes
 #define va_arg(ap, type) (*(type*)(((ap) += ((sizeof(type) + 7) & ~7)) - ((sizeof(type) + 7) & ~7)))
 
 extern sceSifClientData sceSd_gCd;
@@ -27,7 +27,7 @@ int sceSdRemoteInit(void)
             printf("sceSdRemoteInit() RPC bind error!\n");
             return -1;
         }
-        // Leave time for the IOP server to publish its binding.
+        // Give the IOP time to bind
         for (delay = 10000; delay != -1; delay--) {
         }
         if (sceSd_gCd.serve) {
@@ -77,7 +77,7 @@ int sceSdRemote(int arg, ...)
     unsigned int mode;
     sceSifEndFunc callback = 0;
     int result;
-    // FAKEMATCH: reserves the retail 16-byte local frame slot.
+    // FAKEMATCH: frame slot
     int pad[4];
 
     va_start(args, arg);
@@ -122,6 +122,6 @@ int sceSdRemote(int arg, ...)
         sceSifCallRpc(&sceSd_gCd, func, mode, sbuff, 64, sbuff, 16, callback, sbuff);
         result = sbuff[0];
     }
-    // The 0x8140 receive path leaves the synchronous return value unspecified.
+    // Unset on the 0x8140 path
     return result;
 }

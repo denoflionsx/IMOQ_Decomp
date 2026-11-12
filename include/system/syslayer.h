@@ -69,9 +69,7 @@ typedef char check_size_ccLayer[sizeof(ccLayer) == 0x40 ? 1 : -1];
 
 extern ccLayer sysLayer;
 
-// Declared here as well as in libcc3d_tex.h, each under the other's include guard: the type's position in a
-// unit's declarations affects MWCC's later code generation (as does a new macro), and units matched against
-// either order.
+// Also in libcc3d_tex.h; declaration order affects codegen
 #ifndef LIBCC3D_TEX_H
 class sceGsClamp {
 public:

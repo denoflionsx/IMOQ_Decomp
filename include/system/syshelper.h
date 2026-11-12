@@ -70,7 +70,7 @@ public:
 class ccSearchChunkName {
 public:
     /* 0x00 */ ccChunkName name;
-    /* 0x1E */ unsigned char flag; // name contains a ? or * wildcard
+    /* 0x1E */ unsigned char flag; // Name has a ? or * wildcard
 }; /* sizeof = 0x20 */
 
 class ccChunkSearchTbl {

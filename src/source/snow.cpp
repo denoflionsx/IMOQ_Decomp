@@ -382,8 +382,7 @@ CLOUD::~CLOUD()
     delete eff;
 }
 
-// Converts degrees through the 16-bit angle representation. The angle is stored and
-// reloaded as a short, as libccs does; the pointer keeps it in memory.
+// Quantize to a 16-bit angle; the pointer keeps it in memory
 static inline float CloudRad(float deg)
 {
     signed short t;

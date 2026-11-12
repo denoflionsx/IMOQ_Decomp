@@ -1,4 +1,4 @@
-// FAKEMATCH: retain this unit's earlier game declaration boundary.
+// FAKEMATCH: header knobs
 #define MOTHER_LEGACY_API
 #define CCCLUMP_CHANGE_CLUT
 #define ENEMY_ACT_ESCAPE_TYPE
@@ -52,7 +52,6 @@ public:
 }; /* size 0x380 */
 typedef char check_size_ccEnemyG[sizeof(ccEnemyG) == 0x380 ? 1 : -1];
 
-// Retail tables have eight-byte alignment.
 #pragma align(8)
 char egx1AnmTbl[12][30] = {
     "ANM_egx1atc0", "ANM_egx1atc1", "", "", "", "", "ANM_egx1nut0", "ANM_egx1mov0", "ANM_egx1dmg0", "ANM_egx1dmg1", "ANM_egx1dwn0", "ANM_egx1nut1",
@@ -425,7 +424,7 @@ void ccEnemyG::moveEG()
             actFollow(targetDirc, 0.125f, 0.0f, 0.0f, 0.0f);
         }
         else {
-            // FAKEMATCH: the dead branch shifts arena state for the float literal order.
+            // FAKEMATCH
             if (0) {
             }
             ccSetDist(&speed, 0.0f, 0.3f);
@@ -433,7 +432,7 @@ void ccEnemyG::moveEG()
         break;
     case 2:
         if (!(actCnt & 0xF)) {
-            // FAKEMATCH: the dead local shifts arena state for the float literal order.
+            // FAKEMATCH
             int dummy;
 
             ccSetRadDisperse(&targetDirc, 1.5707964f);
@@ -453,7 +452,7 @@ void ccEnemyG::moveEG()
         break;
     case 5:
         if (targetFlag) {
-            // FAKEMATCH: the dead statements shift arena state for the float literal order.
+            // FAKEMATCH
             (void)0;
             (void)0;
             actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
@@ -471,7 +470,7 @@ void ccEnemyG::moveEG()
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
-        // FAKEMATCH: the dead branch shifts arena state for the float literal order.
+        // FAKEMATCH
         if (0) {
         }
         ccSetDist(&speed, 0.0f, 0.5f);
@@ -486,7 +485,7 @@ void ccEnemyG::moveEGG()
     float ls;
     float dd;
 
-    // FAKEMATCH: the dead branch shifts arena state for the float literal order.
+    // FAKEMATCH
     if (0) {
     }
     switch (actNum) {
@@ -500,12 +499,12 @@ void ccEnemyG::moveEGG()
         break;
     case 2:
         if (!(actCnt & 0xF)) {
-            // FAKEMATCH: the dead local shifts arena state for the float literal order.
+            // FAKEMATCH
             int dummy;
 
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
-        // FAKEMATCH: the dead statements shift arena state for the float literal order.
+        // FAKEMATCH
         (void)0;
         (void)0;
         (void)0;
@@ -516,7 +515,7 @@ void ccEnemyG::moveEGG()
             break;
         case 6:
             actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.03f, 0.6f);
-            // FAKEMATCH: the dead statements shift arena state for the float literal order.
+            // FAKEMATCH
             if (0) {
             }
             if (0) {
@@ -551,7 +550,7 @@ void ccEnemyG::moveEGG()
                 le = 1;
             }
             ls = 0.7f;
-            // FAKEMATCH: the dead statements shift arena state for the float literal order.
+            // FAKEMATCH
             (void)0;
             (void)0;
             (void)0;
@@ -564,13 +563,13 @@ void ccEnemyG::moveEGG()
         break;
     case 5:
         if (targetFlag) {
-            // FAKEMATCH: the dead local shifts arena state for the float literal order.
+            // FAKEMATCH
             int dummy;
 
             actFollow(targetDirc, 0.05f, 0.0f, 0.3f, 0.0f);
         }
         else {
-            // FAKEMATCH: the dead statement shifts arena state for the float literal order.
+            // FAKEMATCH
             (void)0;
             ccSetDist(&speed, 0.0f, 0.3f);
         }
@@ -1046,7 +1045,7 @@ void ccEnemyG::moveGold()
     switch (actNum) {
     case 0:
         if (targetFlag) {
-            // FAKEMATCH: the dead statements shift arena state for the float literal order.
+            // FAKEMATCH
             int dummy;
 
             (void)0;
@@ -1066,7 +1065,7 @@ void ccEnemyG::moveGold()
         break;
     case 3:
         if (targetFlag) {
-            // FAKEMATCH: the dead statements shift arena state for the float literal order.
+            // FAKEMATCH
             {
             }
             (void)0;
@@ -1116,14 +1115,14 @@ void ccEnemyG::moveGold()
         }
         break;
     case 4:
-        // FAKEMATCH: the empty block shifts arena state for the float literal order.
+        // FAKEMATCH
         {
         }
         actMove(baseDirc, 0.05f, mdirc[2], 0.2f, goldSpeed, goldAccel, 1.0f);
         break;
     case 5:
         if (targetFlag) {
-            // FAKEMATCH: the dead statements shift arena state for the float literal order.
+            // FAKEMATCH
             (void)0;
             (void)0;
             actFollow(targetDirc, 0.125f, 0.0f, 0.05f, 1.0f);
@@ -1183,7 +1182,6 @@ void ccEnemyG::moveGold()
     }
 }
 
-// opt_lifetimes splits each constant-holding local's web from its later values.
 #pragma opt_lifetimes on
 void ccEnemyG::actEscapeGold(float zoom)
 {
@@ -1201,7 +1199,7 @@ void ccEnemyG::actEscapeGold(float zoom)
         crisisDirc += ccRandF(0.9424779f * (1.0f - crisisRate));
         break;
     case 1:
-        // FAKEMATCH: loading the constant through a local gives retail's operand order.
+        // FAKEMATCH: constant via local
         lraise = 3.1415927f;
         crisisDirc = ccPiLimit(lraise + targetDirc);
         crisisDirc += ccRandF(3.1415927f * (1.0f - crisisRate), 0.31415927f * (1.0f - crisisRate));
@@ -1219,7 +1217,7 @@ void ccEnemyG::actEscapeGold(float zoom)
             if (!((eneRand >> 1) & 1)) {
                 lraise = 0.0f;
             }
-            // FAKEMATCH: the dead copy keeps retail's branch around the empty assignment.
+            // FAKEMATCH
             lraise = lraise;
         }
         break;
@@ -1260,7 +1258,7 @@ void ccEnemyG::actEscapeGold(float zoom)
         }
         break;
     default:
-        // FAKEMATCH: loading the constant through a local gives retail's operand order.
+        // FAKEMATCH: constant via local
         lp = 2.0f;
         lp = 10.0f * crisisRate * lp;
         lp = lp * lp / 400.0f;
@@ -1273,7 +1271,7 @@ void ccEnemyG::actEscapeGold(float zoom)
         crisisAccel = crisisRate / 10.0f;
         break;
     default:
-        // FAKEMATCH: loading the constant through a local gives retail's operand order.
+        // FAKEMATCH: constant via local
         lp = 2.0f;
         lp = 10.0f * crisisRate * lp;
         crisisAccel = lp * lp / 400.0f;

@@ -71,7 +71,7 @@ unsigned int isceSifSendCmd(int cid, void* packet, int packet_size, void* src, v
 static int _sceSifCmdIntrHdlr(int channel);
 void sceSifWriteBackDCache(void* ptr, int size);
 void sceSifSetDChain(void);
-// Retail calls this as if undeclared: the unused int result keeps v0 out of the load that follows the call.
+// Declared int: retail calls it as if undeclared
 int isceSifSetDChain(void);
 unsigned int isceSifSetDma(sceSifDmaData* sdd, int count);
 unsigned int sceSifGetReg(unsigned int reg);
@@ -182,7 +182,7 @@ SifCmdHandlerData* sceSifSetSysCmdBuffer(SifCmdHandlerData* buffer, int count)
     return old;
 }
 
-// EE table offsets discard the system-command bit when eight-byte entries are indexed.
+// Indexing by cid * 8 drops the system-command bit
 void sceSifAddCmdHandler(int cid, SifCmdHandler handler, void* data)
 {
     if (cid < 0) {
@@ -207,7 +207,7 @@ void sceSifRemoveCmdHandler(int cid)
 
 static unsigned int _sceSifSendCmd(int cid, int mode, void* packet, int packet_size, void* src, void* dest, int size)
 {
-    // The caller owns opt; data DMA precedes the command-header DMA.
+    // Caller sets opt; data DMA goes before the header
     sceSifDmaData dmat[2];
     SifCmdHeader* header = packet;
     int count;
@@ -273,7 +273,7 @@ static int _sceSifCmdIntrHdlr(int channel)
         return 0;
     }
     n = (n + 15) / 16;
-    // Release the receive slot before copying; handlers see the cleared size byte.
+    // Free the slot before copying; handlers see psize 0
     header->psize = 0;
     src = (u_long128*)header;
     for (i = 0; i < n; i++) {
@@ -303,10 +303,8 @@ static int _sceSifCmdIntrHdlr(int channel)
     return 0;
 }
 
-// CACHE 0x18 writes back a 64-byte line; sync orders each operation. The lines are flushed singly up to a multiple of
-// eight, then eight at a time. The routine is hand-written noreorder assembly that returns by itself: the first
-// instruction of the eight-line loop sits in the delay slot of the branch that skips it, and the compiler's own return
-// follows without a delay slot. It must stay the unit's last function, since noreorder is left in effect.
+// CACHE 0x18 writes back one 64-byte line
+// Must stay the unit's last function: noreorder stays on
 void sceSifWriteBackDCache(void* ptr, int size)
 {
     __asm__ volatile(

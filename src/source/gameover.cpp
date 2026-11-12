@@ -240,7 +240,7 @@ inline ccLayer*& FadeLayer(ccScFade* f)
     return f->layer;
 }
 
-// FAKEMATCH: provisional declarations alter MWCC literal ordering.
+// FAKEMATCH
 void ccGameOverNoise::StretchTV_Y()
 {
     int Ay2;

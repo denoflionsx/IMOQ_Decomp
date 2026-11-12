@@ -150,7 +150,7 @@ int _id2type(int* type, int* num, unsigned long long id)
 
 int sceMpegDemuxPssRing(sceMpeg* mp, unsigned char* buf, int size, unsigned char* ring, int ringSize)
 {
-    // Bit positions remain relative to the input even when pointers wrap in the ring.
+    // Bit positions stay input-relative across ring wraps
     SysBit bsbuf;
     PssPkt pktbuf;
     SysBit* bs;

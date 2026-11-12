@@ -95,7 +95,7 @@ static fp_number_type* _fpadd_parts(fp_number_type* a, fp_number_type* b, fp_num
             diff = -diff;
         }
         if (diff < 64) {
-            // Preserve discarded bits in the sticky low bit while aligning exponents.
+            // Shifted-out bits stay in the sticky low bit
             while (a_normal_exp > b_normal_exp) {
                 b_normal_exp++;
                 LSHIFT(b_fraction);

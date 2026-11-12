@@ -4,12 +4,12 @@
 #include "types.h"
 #include "libdma.h"
 
-// Header of a block in a packet work area; the block's data follows it.
+// Work-area block header; data follows
 class ccDrawPacketTag {
 public:
     /* 0x00 */ ccDrawPacketTag* next;
-    /* 0x04 */ ccDrawPacketTag** grpRootPtr; // group list the block is on; 0 = free
-    /* 0x08 */ unsigned int size; // including this header
+    /* 0x04 */ ccDrawPacketTag** grpRootPtr; // Owning group list; 0 = free
+    /* 0x08 */ unsigned int size; // Includes this header
 } __attribute__((aligned(16))); /* sizeof = 0x10 */
 
 class ccDrawPacket {
@@ -32,7 +32,7 @@ public:
     static sceDmaTag* SearchFreeWork(int size, ccDrawPacketTag*& grpRoot, int csize1);
 
     static ccDrawPacket* root;
-    // The unused tail of the last block handed out, kept for quick reuse.
+    // Unused tail of the last block, kept for reuse
     static unsigned char* checkAdrs;
     static int checkSize;
     static ccDrawPacketTag* checkTag;
@@ -61,8 +61,7 @@ public:
 }; /* size 0x20 */
 
 #ifdef CC_SYSTEM_INLINE_API
-// A DMA tag pair whose second tag holds a function to call when the chain
-// reaches it.
+// Second tag's callback runs when the chain reaches it
 class ccDmaFuncTag {
 public:
     /* 0x00 */ sceDmaTag dmaTag;
@@ -88,7 +87,6 @@ inline ccDrawPacketCtrl::~ccDrawPacketCtrl()
     }
 }
 
-// Inferred packet-group swap API; the name is ours.
 inline void FlipPacketGroups(ccDrawPacketCtrl* ctrl)
 {
     ccDrawPacketTag* tag;
@@ -105,7 +103,7 @@ inline void FlipPacketGroups(ccDrawPacketCtrl* ctrl)
 
 #endif
 
-// Included before optimization_level 4 so this body retains -O2.
+// Needs -O2: include before optimization_level 4
 inline void ccDrawPacketCtrl::AddPacketBack(sceDmaTag* head, sceDmaTag* tail)
 {
     sceDmaTag* t;

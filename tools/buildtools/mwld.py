@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Link the main image and overlays in one MWLD run and extract the retail load images."""
+"""Link main and the overlays in one MWLD run; extract the load images."""
 import argparse
 import json
 import os
@@ -31,7 +31,7 @@ def read_symbols(path):
 
 
 def unused_sections(path):
-    """Assemblers emit empty .text/.data/.bss sections that the layout never places."""
+    """Empty default sections that the layout never places."""
     elf = read_elf(path.read_bytes())
     used = {s['st_shndx'] for _, s in symbols(elf) if s['st_info']['type'] != 'STT_SECTION'}
     for section in elf.iter_sections():
@@ -80,7 +80,7 @@ def stage(manifest, directory):
     defined = set().union(*visible.values())
     counts = Counter(name for target, names in visible.items() if target != 'main' for name in names)
     shared = {name for name, count in counts.items() if count > 1}
-    # Limit alias lookup to the current overlay and main.
+    # Aliases resolve within the overlay and main.
     visible = {target: defined if target == 'main' else names | visible['main'] for target, names in visible.items()}
     unresolved = set()
     for obj in objects:
@@ -90,9 +90,9 @@ def stage(manifest, directory):
         renames = {name: names[name] for name in missing if names.get(name) in scope}
         unresolved.update(missing - renames.keys() - defined)
         path = directory / obj['name']
-        # Keep these steps separate: objcopy rejects multiple rename sources with one target.
+        # Separate steps: objcopy rejects several renames to one target.
         rename_symbols(path, renames)
-        # MWLD otherwise resolves duplicate inline names to the first overlay's copy.
+        # Else MWLD binds duplicate inline names to the first overlay.
         if obj['target'] != 'main':
             current = {renames.get(name, name) for name in exports | undefined}
             rename_symbols(path, {name: f'{name}{OVERLAY_SUFFIX}{obj["target"]}' for name in current & shared})
@@ -104,7 +104,7 @@ def stage(manifest, directory):
 
 
 def write_maps(xmap, elf_path, manifest, out):
-    """Combine xMAP input ranges and ELF symbols into GNU-style maps for the diff tools."""
+    """Write GNU-style maps from the xMAP and ELF symbols."""
     owner = {obj['name']: obj for obj in manifest['objects']}
     pattern = re.compile(r'^  ([0-9A-F]{8}) ([0-9A-F]{8}) (\.[\w.]+)\s+.+?\t\((\S+)\)$')
     runs = {target: [] for target in manifest['targets']}
@@ -142,7 +142,7 @@ def write_maps(xmap, elf_path, manifest, out):
         addresses = sorted(names[target])
         base = elf.get_section_by_name(info['section'])['sh_addr']
         if target != 'main':
-            # Keep the generated header in the map's ROM-offset calculation.
+            # Count the generated header in ROM offsets.
             run.insert(0, dict(section='.header', start=base, end=base + 0x40, path=out / 'link.lcf'))
             end = bounds[f'_{target}_bss_start'] + bounds[f'_{target}_bss_size']
         else:

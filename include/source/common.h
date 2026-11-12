@@ -15,7 +15,6 @@ class ccClump;
 class ccSpcParam;
 class ccStream;
 
-// Character parameters.
 class ccCharBaseParam {
 public:
     /* 0x00 */ char* name;
@@ -80,7 +79,6 @@ public:
 }; /* size 0xa */
 typedef char check_size_ccBattleEffect[sizeof(ccBattleEffect) == 0xa ? 1 : -1];
 
-// An item: its name, item code, skill, price, and description.
 class ccItemParam {
 public:
     /* 0x00 */ char* name;
@@ -91,7 +89,7 @@ public:
 }; /* size 0x14 */
 typedef char check_size_ccItemParam[sizeof(ccItemParam) == 0x14 ? 1 : -1];
 
-// A piece of equipment. ccsname is its model file, if it has its own.
+// ccsname: its own model file, if any
 class ccEquipmentParam {
 public:
     /* 0x00 */ char* name;
@@ -118,7 +116,7 @@ public:
 }; /* size 0xc */
 typedef char check_size_ccEquipment[sizeof(ccEquipment) == 0xc ? 1 : -1];
 
-// A party character's starting parameters.
+// Party character's starting parameters
 class ccSpcParamData {
 public:
     /* 0x00 */ ccCharBaseParam base;
@@ -228,7 +226,7 @@ public:
     void SetBaseParam(ccGimmickParam* b);
     void SetBaseParam(ccNpcParam* b);
 #ifdef CCCHAR_BOSS_PARAM
-    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    // FAKEMATCH: visibility guard
     void SetBaseParam(ccBossParamData* b, ccBossParam* p);
 #endif
     int Draw();
@@ -249,7 +247,7 @@ public:
     void CalcReal(int flag);
 #endif
 #ifdef CCCHAR_CONDITION_EFFECT
-    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    // FAKEMATCH: visibility guard
     void ConditionTimeCount();
     void ConditionBattleEffect();
     void DispConditionEffect();
@@ -258,7 +256,7 @@ public:
     void LevelDown();
 #endif
 #ifdef CCCHAR_CHECK_LEVEL_UP
-    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    // FAKEMATCH: visibility guard
     int CheckLevelUp();
     void ClearCondition(ccSpcParam* sp);
 #endif

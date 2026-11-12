@@ -32,19 +32,16 @@ extern ccParticleForceFieldParam KyviaGeneratorForceField[];
 void ccClearSpcCondition();
 int ccBossEffMeteoriteMissileCreate(float (*pos)[4], float r, int n, int type, int (*func)(float*), ccBossCam* cam);
 
-// Inferred inline APIs; the names are ours.
 static inline void SetForbid(short f, ccMenuCtrl* m)
 {
     m->forbid = f;
 }
 
-// Inferred inline API; the name is ours.
 static inline void StopBoss(ccBoss* boss)
 {
     boss->SpdDown(0.0f, 5.0f);
 }
 
-// Inferred inline API; the name is ours.
 static inline float XrotOf(ccBossCam* cam)
 {
     return cam->Xrot;
@@ -67,7 +64,6 @@ static inline void SetInitLock(ccBossCam* c, unsigned char f)
     c->InitLock = f;
 }
 
-// Opens a boss menu stream. The name is ours.
 static inline void OpenBossMenu(ccMenuCtrl* m, int stream, int flag)
 {
     m->streamNum = stream;
@@ -77,7 +73,6 @@ static inline void OpenBossMenu(ccMenuCtrl* m, int stream, int flag)
     m->firstTime = 1;
 }
 
-// Inferred inline API; the name is ours.
 static inline void SetCamRotXLimit(ccBoss* b)
 {
     b->bossCam->SetRotXLimit(0.6f);
@@ -239,7 +234,6 @@ public:
     int EntrySlave(int sn, int on);
 }; /* size 0x296a0 */
 typedef char check_size_ccBossKyvia01[sizeof(ccBossKyvia01) == 0x296a0 ? 1 : -1];
-
 
 static char* Kyvia01AnmTbl[15] = {
     "ANM_ex01nut0", "ANM_ex01dmg0", "ANM_ex01dmg0", "ANM_ex01atc0", "ANM_ex01atc0", "ANM_ex01atc0", 0, 0, 0, 0, 0, 0, "ANM_ex01nut0", 0, "ANM_ex01dea0",
@@ -538,7 +532,6 @@ void ccBossKyvia01::Action()
         break;
     }
 }
-// Death cry: SE 0xBF/0xC0 at timed frames with varying notes.
 void ccBossKyvia01::DeadKyviaVoice()
 {
     if (actCount == 30) {
@@ -599,7 +592,7 @@ void ccBossKyvia01::DeadKyviaVoice()
         ccSeOn3DNote(0xC0, pos, 72);
     }
 }
-// Death camera: two random orbit shots around the body, then a slow rise.
+// Two random orbit shots, then a slow rise
 void ccBossKyvia01::DeadKyviaCam()
 {
     if (actCount == 70) {
@@ -730,7 +723,7 @@ void ccBossKyvia01::Think()
         break;
     }
 }
-// Cycles through the three attack actions each time the core asks for one.
+// Cycles three attacks when the core asks
 void ccBossKyvia01::SwitchActionPattern()
 {
     SwitchDeadCheck();
@@ -765,7 +758,7 @@ void ccBossKyvia01::SwitchDeadCheck()
         SetAtkFlg(SlaveCore, 2);
     }
     else if (SlaveCore->kDmgFlg == 4) {
-        // Always true in retail.
+        // Always true
         if (actNum != 2 || actNum != 1) {
             ChangeAction(2, 0, 4);
         }
@@ -776,8 +769,7 @@ void ccBossKyvia01::SwitchDeadCheck()
         ChangeAction(14, 2, 4);
     }
 }
-// Tracks the disc. When the core goes down, shakes the camera and moves the disc to the next
-// stage; while it moves, the camera follows from behind, and on arrival a new core is sent out.
+// Core down: disc to the next stage, then a new core
 void ccBossKyvia01::CheckDiscMove()
 {
     float tempDiscPos[4];
@@ -880,7 +872,7 @@ void ccBossKyvia01::CheckDiscMove()
         }
     }
 }
-// Each time HP drops past another SwitchHp step, starts a smoke generator near the body.
+// New smoke generator per SwitchHp of HP lost
 int ccBossKyvia01::CheckDmgSmokeEff()
 {
     int dmyProccess;
@@ -909,7 +901,7 @@ int ccBossKyvia01::CheckDmgSmokeEff()
     HpProccess++;
     return HpProccess;
 }
-// Magic damage callback: hits every live, targetable party member.
+// Magic damage callback
 int ccBossKyvia01::KyviaMagicDamage(float* pos)
 {
     int i;
@@ -923,7 +915,7 @@ int ccBossKyvia01::KyviaMagicDamage(float* pos)
     }
     return 1;
 }
-// Scatters the six beam points around the disc.
+// Scatters the six beam points around the disc
 void ccBossKyvia01::SetBPos()
 {
     sceVu0CopyVector(LPoint[0], DiscPos);
@@ -951,7 +943,7 @@ void ccBossKyvia01::SetBPos()
     LPoint[4][2] += 100.0 + fabs(ccRandF(550.0f));
     LPoint[5][2] += 100.0 + fabs(ccRandF(400.0f));
 }
-// The hand sweeps in front of the camera; the hit lands on frame 48.
+// Hit lands on frame 48
 void ccBossKyvia01::HandAtk()
 {
     int view;
@@ -1078,7 +1070,7 @@ void ccBossKyvia01::HandAtk()
         break;
     }
 }
-// A point on the Catmull-Rom spline p1-p2-p3-p4; a zero time falls back to *base. The name is ours.
+// Catmull-Rom point; zero time gives *base
 static inline void Spline(float* pos, float* p1, float* p2, float* p3, float* p4, float time, float* base)
 {
     float b1;
@@ -1444,7 +1436,6 @@ void ccBossKyvia01::Slave()
         }
     }
 }
-// Starts the first idle core of group sn at the disc; returns its slave ID or -1.
 int ccBossKyvia01::EntrySlave(int sn, int on)
 {
     int ret;

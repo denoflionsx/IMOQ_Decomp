@@ -29,7 +29,7 @@ inline void SetShadowAlpha(ccDrawEnv* e, float a)
     e->shadowAlpha = ((int)(256.0f * a) + 1) >> 1;
 }
 
-// VU0 conversion to signed 12-bit fixed point.
+// VU0 float to fixed point, 12 fraction bits
 inline long Ftoi12(float f)
 {
     long fixed_point;

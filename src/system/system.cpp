@@ -1,6 +1,6 @@
 #define CC_SYSTEM_INLINE_API
 
-// Header inlines retain -O2; the combined system definitions use optimization level 4.
+// Header inlines keep -O2; combined definitions use level 4
 #pragma sym off
 #include "system/libcc3d.h"
 #include "system/sysdl.h"
@@ -152,7 +152,7 @@ inline void ccResetViewFrameAll()
     }
 }
 
-// Keep the shared interrupt exit for the original delay-slot scheduling.
+// The shared ret exit is intentional
 static void DmacVIF1()
 {
     unsigned int dStat;
@@ -217,10 +217,9 @@ static void VSyncCallBack()
     ExitHandler();
 }
 
-// Inline the full menu-item constructor chain.
+// Inlines the menu-item constructor chain
 #pragma inline_depth(4)
 
-// Inline system, view, draw-environment and layer initialization.
 void InitCCSys()
 {
     unsigned int* data;
@@ -474,7 +473,6 @@ void ccSystem::SetScreenMode(unsigned short w, unsigned short h, unsigned int hf
     vblankMode = 0;
 }
 
-// Returns a buffer start at the VRAM tail and advances the tail past its size.
 inline int ReserveBuff(int& tail, int size)
 {
     int top;
@@ -484,7 +482,7 @@ inline int ReserveBuff(int& tail, int size)
     return top;
 }
 
-// Starts the free VRAM region at adrs; halts if pages are already allocated or VRAM overflows.
+// Halts if pages are allocated or VRAM overflows
 inline void SetFreeTop(ccFrameBuffer* fb, int adrs)
 {
     int end;

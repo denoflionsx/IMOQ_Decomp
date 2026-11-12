@@ -233,7 +233,6 @@ ccStreamLoadPlay::ccStreamLoadPlay()
     }
 }
 
-// The inlined body supplies strings before WaitEnd's table.
 void ccStreamLoadPlay::StartThreads()
 {
     tsm0 = ccStartThread((void (*)(void*))ccReadThread, pri + 2, 0x800);

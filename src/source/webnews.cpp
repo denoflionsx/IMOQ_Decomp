@@ -1,6 +1,6 @@
 #include "include_asm.h"
 #include "source/namemsg.h"
-// Inline all three vector destructor levels.
+// Inlines the three vector destructor levels
 #pragma inline_depth(4)
 #include "msl_vector.h"
 #include "string.h"

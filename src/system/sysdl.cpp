@@ -1,6 +1,5 @@
 #include "system/sysdl.h"
 
-// Direct entry to the sysmem allocator.
 void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int flag);
 
 ccDrawPacket* ccDrawPacket::root;
@@ -39,7 +38,6 @@ inline void ReturnCheck()
     ccDrawPacket::checkTag = 0;
 }
 
-// Both pointers are tested with one integer OR.
 inline void Unify(ccDrawPacket* p)
 {
     ccDrawPacketTag* tag;
@@ -105,12 +103,12 @@ ccDrawPacketTag* ccDrawPacket::GetFreeWork(int size, ccDrawPacketTag*& grpRoot)
     }
     return 0;
 found:
-    // Note: resumes at the start unless the block found was the last one.
+    // Retail restarts at workTop unless the found block was last
     searchTop = (ccDrawPacketTag*)((unsigned char*)tag + tag->size) == workEnd ? (ccDrawPacketTag*)((unsigned char*)tag + tag->size) : workTop;
     return tag;
 }
 
-// Reuse the largest unused tail; return the smaller remainder to the free list.
+// Reuses the largest unused tail; frees the smaller remainder
 sceDmaTag* ccDrawPacket::SearchFreeWork(int size, ccDrawPacketTag*& grpRoot, int csize1)
 {
     ccDrawPacket* now;
@@ -171,7 +169,7 @@ inline void* GetWorkSub(int size, ccDrawPacketTag*& grpRoot, int csize)
         return ccDrawPacket::SearchFreeWork(size, grpRoot, csize);
     }
     if (ccDrawPacket::checkRoot != &grpRoot) {
-        // The tail belongs to another group: split it off as a block of its own.
+        // Tail belongs to another group; split it off
         ccDrawPacketTag* ctag;
         ccDrawPacketTag* tag;
         unsigned char* next;

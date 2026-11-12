@@ -8,7 +8,7 @@ void mwInit(void)
     __initialize_cpp_rts(__static_init, __static_init_end, __exception_table_start__, __exception_table_end__);
 }
 
-// Returns the bytes read, -1 on error, or 0 for an empty/unreadable file.
+// Returns bytes read; -1 error, 0 empty or unreadable
 int mwBload(char* pFilePath, void* pAddress)
 {
     int rfd;
@@ -39,8 +39,8 @@ int mwBload(char* pFilePath, void* pAddress)
     return size;
 }
 
-// PRG header: BSS size at +0x14; initializer bounds at +0x18 and +0x1C.
-// FIXME: hdr is absent from the retail debug information.
+// PRG header: +0x14 BSS size, +0x18/+0x1C initializer bounds
+// FIXME: hdr is not a retail local
 int mwLoadOverlay(char* pFilePath, void* pAddress)
 {
     int size;

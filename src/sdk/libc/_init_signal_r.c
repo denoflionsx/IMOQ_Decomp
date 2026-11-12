@@ -1,4 +1,4 @@
-// Newlib signal handling, originally by G. Haley.
+// Newlib signal handling by G. Haley
 #include "newlib_reent.h"
 
 typedef void (*_sig_func_ptr)(int);

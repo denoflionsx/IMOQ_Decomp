@@ -48,7 +48,7 @@ void sceIpuInit(void)
     *IPU_FIFO = iqval[1].value;
     *IPU_FIFO = iqval[2].value;
     *IPU_FIFO = iqval[3].value;
-    // Repeat the flat non-intra matrix for the remaining four quadwords.
+    // Flat non-intra matrix: same quadword four times
     *IPU_FIFO = iqval[4].value;
     *IPU_FIFO = iqval[4].value;
     *IPU_FIFO = iqval[4].value;

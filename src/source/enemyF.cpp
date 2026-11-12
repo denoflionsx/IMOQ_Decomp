@@ -20,7 +20,6 @@ public:
 }; /* size 0x350 */
 typedef char check_size_ccEnemyF[sizeof(ccEnemyF) == 0x350 ? 1 : -1];
 
-// Retail tables have eight-byte alignment.
 #pragma align(8)
 char efx1AnmTbl[11][30] = {
     "ANM_efx1atc0", "", "", "", "", "", "ANM_efx1nut0", "ANM_efx1nut0", "ANM_efx1dmg0", "ANM_efx1dmg0", "ANM_efx1dwn0",
@@ -190,7 +189,7 @@ void ccEnemyF::think()
     defaultThink();
 }
 
-// FAKEMATCH: these helpers and their dead statements set arena state for actFollow's float order.
+// FAKEMATCH: arena
 inline void FollowChase(ccEnemyF* e)
 {
     int dummy;
@@ -244,7 +243,7 @@ void ccEnemyF::action()
         break;
     case 2:
         if (actCnt == 0) {
-            // FAKEMATCH: the dead statements shift arena state for the float literal order.
+            // FAKEMATCH
             int dummy;
 
             if (0) {

@@ -1,7 +1,7 @@
 #include "libipu.h"
 #include "libmpeg.h"
 
-// Partial private decoder state.
+// Partial decoder state
 typedef struct {
     /* 0x00 */ unsigned char unk_00[0x4C];
     /* 0x4C */ sceIpuDmaEnv dmaEnv;
@@ -10,7 +10,7 @@ typedef struct {
 extern void sceIpuStopDMA(sceIpuDmaEnv* env);
 extern void sceIpuRestartDMA(sceIpuDmaEnv* env);
 
-// The SDK callbacks leave their return values unspecified.
+// These callbacks return no value
 int _defStopDMA(sceMpeg* mp, sceMpegCbData* cbdata, void* anyData)
 {
     sceIpuStopDMA(&((MpegSys*)mp->sys)->dmaEnv);

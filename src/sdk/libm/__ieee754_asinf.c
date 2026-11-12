@@ -19,7 +19,6 @@ float __ieee754_asinf(float x)
 {
     const float one = 0x1.0p+0f;
     const float huge = 0x1.93e594p+99f;
-    // Split pi/2 keeps the endpoint and cancellation corrections separate.
     const float pio2_hi = 0x1.921fb4p+0f;
     const float pio2_lo = 0x1.4442dp-24f;
     const float pio4_hi = 0x1.921fb6p-1f;
@@ -70,7 +69,7 @@ float __ieee754_asinf(float x)
     else {
         int iw;
 
-        // Truncate the root before recovering the residual in c.
+        // Truncated root in w; c corrects it
         w = s;
         GET_FLOAT_WORD(iw, w);
         SET_FLOAT_WORD(w, iw & 0xFFFFF000);

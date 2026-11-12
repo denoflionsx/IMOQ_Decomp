@@ -16,7 +16,6 @@ public:
 }; /* size 0x350 */
 typedef char check_size_ccEnemyT[sizeof(ccEnemyT) == 0x350 ? 1 : -1];
 
-// Retail tables have eight-byte alignment.
 #pragma align(8)
 char etx1AnmTbl[13][30] = {
     "ANM_etx1atc0", "", "", "", "", "", "ANM_etx1nut0", "ANM_etx1nut0", "ANM_etx1dmg0", "ANM_etx1dmg0", "ANM_etx1dwn0", "", "",

@@ -12,7 +12,7 @@
 #include "math.h"
 #include "ieee_words.h"
 
-// Base-256 digits of 2/pi, stored in 32-bit words.
+// Base-256 digits of 2/pi
 static const int two_over_pi[] = {
     0xA2, 0xF9, 0x83, 0x6E, 0x4E, 0x44, 0x15, 0x29, 0xFC,
     0x27, 0x57, 0xD1, 0xF5, 0x34, 0xDD, 0xC0, 0xDB, 0x62,
@@ -38,7 +38,7 @@ static const int two_over_pi[] = {
     0x73, 0xA8, 0xC9, 0x60, 0xE2, 0x7B, 0xC0, 0x8C, 0x6B,
 };
 
-// Float encodings of small multiples of pi/2, with the low eight bits cleared.
+// Float bits of n*pi/2, low 8 bits zero
 static const int npio2_hw[] = {
     0x3fc90f00, 0x40490f00, 0x4096cb00, 0x40c90f00, 0x40fb5300, 0x4116cb00,
     0x412fed00, 0x41490f00, 0x41623100, 0x417b5300, 0x418a3a00, 0x4196cb00,
@@ -120,7 +120,7 @@ int __ieee754_rem_pio2f(float x, float* y)
             y[0] = r - w;
             GET_FLOAT_WORD(high, y[0]);
             i = j - ((high >> 23) & 0xFF);
-            // Recover additional pi/2 pieces when cancellation consumes significant bits.
+            // Cancellation: use more pi/2 terms
             if (i > 8) {
                 t = r;
                 w = fn * pio2_2;
@@ -148,7 +148,7 @@ int __ieee754_rem_pio2f(float x, float* y)
             return n;
         }
     }
-    // Expand a large argument into three base-256 chunks for the kernel reducer.
+    // Three base-256 chunks for the kernel reducer
     e0 = (ix >> 23) - 134;
     SET_FLOAT_WORD(z, ix - (e0 << 23));
     for (i = 0; i < 2; i++) {

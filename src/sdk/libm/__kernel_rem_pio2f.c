@@ -13,7 +13,7 @@
 
 static const int init_jk[] = { 4, 7, 9 };
 
-// Base-256 chunks of pi/2 used to reconstruct the fractional remainder.
+// Base-256 chunks of pi/2
 static const float PIo2[] = {
     0x1.9200000000000p+0f,  0x1.e000000000000p-12f, 0x1.b400000000000p-16f, 0x1.4400000000000p-24f, 0x1.0800000000000p-34f, 0x1.a000000000000p-41f,
     0x1.8400000000000p-48f, 0x1.a000000000000p-58f, 0x1.8800000000000p-64f, 0x1.8c00000000000p-72f, 0x1.8800000000000p-81f,

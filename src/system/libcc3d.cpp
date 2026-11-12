@@ -4,9 +4,9 @@
 #define LIBCC3D_IMPL
 #define CCCLUMP_CHANGE_CLUT
 
-// The static initializer expands ccDistantLight, ccLight, and ccCoord constructors.
+// Static initializer inlines three constructor levels
 #pragma inline_depth(3)
-// Retail emits the headers' inline members out of line without scheduling.
+// Header inline members are emitted unscheduled
 #pragma schedule off
 #include "include_asm.h"
 #include "cchalt.h"
@@ -29,7 +29,7 @@
 #include "system/system.h"
 #pragma schedule on
 
-unsigned short ccGetTexTransW(unsigned char psm, unsigned short w); // system/sysframe.cpp
+unsigned short ccGetTexTransW(unsigned char psm, unsigned short w);
 extern "C" void sceVu0CameraMatrix(sceVu0FMATRIX m, sceVu0FVECTOR p, sceVu0FVECTOR zd, sceVu0FVECTOR yd);
 
 class ccModelHitChunk : public ccChunkBasis {
@@ -156,7 +156,7 @@ public:
     }
 } __attribute__((aligned(16))); /* size 0x50 */
 
-// Returns the chunk bound to an index, or null while it is unresolved.
+// Null while unresolved
 static inline ccChunkBasis* GetChunk(ccChunkIndex* index)
 {
     if (index->chunk == 0 || index->chunk == (ccChunkBasis*)4) {
@@ -255,7 +255,7 @@ public:
     /* 0x08 */ ccCamChunk* next;
 }; /* size 0x10 */
 
-// VU1 microprogram entry points, linked as absolute addresses.
+// VU1 microprogram entry points (absolute addresses)
 extern char D_130[];
 extern char D_170[];
 extern char D_A08[];
@@ -267,7 +267,7 @@ extern char D_7F0[];
 extern char D_AA0[];
 extern char D_C08[];
 extern char D_2078[];
-// VU0 microprogram entry point for the bounding-box test.
+// VU0 bounding-box test entry point
 extern char D_F8[];
 
 int _ccCheckBoundingBoxEx(float vec[][4], ccView* view, float localScreen[][4], int func);
@@ -398,10 +398,9 @@ void ccModelDmaData_SetDmaTag(ccMmat* mmat, unsigned short type);
 void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2);
 
 float lightVector[4] = { 0.0f, 0.0f, -1.0f, 0.0f };
-// VU1 ITOP values for the two double-buffered triangle blocks.
+// VU1 ITOP for the two double-buffered triangle blocks
 static int triOffsTbl[2] = { 0x276, 0xEC };
 
-// Retail also defined an unreferenced defaultMaterial, which its link stripped.
 ccCam defaultCamera;
 ccDistantLight defaultDistantLight;
 
@@ -559,7 +558,7 @@ void ccTexChunk::DelBltData()
     bltData = 0;
     flag &= ~3;
 }
-// Points the transfers and TEX0/MIPTBP1 at the given buffer addresses, one per mip level.
+// One buffer address per mip level
 void ccTexChunk::SetBuffAdrs(short* buffAdrs)
 {
     unsigned int i;
@@ -760,7 +759,7 @@ ccBltGrpChunk::~ccBltGrpChunk()
         }
     }
 }
-// Finds the transfer group named by index, creating it on first use.
+// Creates the group on first use
 ccBltGrpChunk* ccBltGrpChunk::SearchChunk(ccChunkIndex* index)
 {
     ccBltGrpChunk* chunk;
@@ -994,8 +993,7 @@ void ccCoord::SetMatrix_PosRotZYX(float* pos, float* rot)
     matCalcSW = 1;
     ccSys->spadAdrs = (unsigned int)s;
 }
-// Rebuilds stale local-to-world matrices from the root down. VU0 memory holds the parent chain:
-// VI1 pushes frames, VI2 marks the topmost frame whose matCalcSW is set.
+// Rebuilds stale matrices root-down; VI1 stacks parents, VI2 marks the topmost stale
 void ccCoord::_SetLWMatrix()
 {
     asm {
@@ -1072,7 +1070,7 @@ void ccCoord::_SetLWMatrix()
         nop
     }
 }
-// Resolves a frame's world transparency through its parent chain, refreshing stale links.
+// World transparency through the parent chain; refreshes stale links
 float ccCoord::_GetTransparency()
 {
     class S {
@@ -1191,7 +1189,7 @@ void ccCam::SetMatrix_PosTarget(float* pos, float* view)
 
     s = (S*)ccSpadAlloc(sizeof(S));
     sceVu0SubVector(s->v0, view, pos);
-    // Looking straight down needs a different up vector.
+    // Straight down needs a different up vector
     if (s->v0[0] == 0.0f && s->v0[1] == 0.0f) {
         s->v1[0] = 1.0f;
         s->v1[1] = 0.0f;
@@ -1207,7 +1205,7 @@ void ccCam::SetMatrix_PosTarget(float* pos, float* view)
     sceVu0CameraMatrix(matrix, pos, s->v0, s->v1);
     ccSys->spadAdrs = (unsigned int)s;
 }
-// FAKEMATCH: retail's copy is unscheduled; the pragmas reproduce it.
+// FAKEMATCH: unscheduled copy
 #pragma push
 #pragma optimization_level 1
 #pragma opt_common_subs on
@@ -1217,7 +1215,7 @@ ccCam::~ccCam()
 {
 }
 #pragma pop
-// Converts a 12-bit fixed-point vertex range to a float bounding box.
+// vmm is 12-bit fixed point
 void ccBbox_SetBox(ccBbox* bbox, ccVertexMinMum* vmm, float scale)
 {
     bbox->center[0] = scale / 4096.0f * ((vmm->minx + vmm->maxx) >> 1);
@@ -1247,7 +1245,7 @@ ccLight* ccCreateLight(ccLightChunk* chunk)
     }
     return 0;
 }
-// Unpacks an RGB color, or an HSV one when the top byte is set, scaled by rate.
+// col: RGB, or HSV if the top byte is set
 void ccSetColor(float* vec, unsigned int col, float rate)
 {
     if (!(col >> 24)) {
@@ -1362,7 +1360,7 @@ ccLight::~ccLight()
         grpRoot->DelGrp(this);
     }
 }
-// Links light after prev, or at the head when prev is null.
+// Null prev inserts at the head
 void ccLightGrp::AddNext(ccLight* prev, ccLight* light)
 {
     if (light->grpRoot) {
@@ -1389,7 +1387,7 @@ void ccLightGrp::AddNext(ccLight* prev, ccLight* light)
         end = light;
     }
 }
-// Inserts a light after every light of equal or higher priority.
+// Goes after lights of equal or higher priority
 void ccLightGrp::AddGrp(ccLight* light)
 {
     ccLight* prev;
@@ -1744,7 +1742,7 @@ void ccMmat::Copy(const ccMmat& orig)
     csBoneSize = orig.csBoneSize;
     dupFlag = 0;
 }
-// Copies a vertex stream into a new DMA buffer with a cleared tail quadword. The names are ours.
+// New buffer's tail quadword is cleared first
 inline ccModelDmaVertex* ccModelDmaVertex_Duplicate(ccModelDmaVertex* src, unsigned int num)
 {
     unsigned int size = ccModelDmaVertex_GetUseSize(num);
@@ -1816,7 +1814,7 @@ void ccMmat::Duplicate(unsigned int dup, unsigned short type)
         if ((dup & 0xF) && (data = csBoneData)) {
             dp1 = (__int128*)ccMalloc(csBoneSize * 16);
             dp0 = (__int128*)data;
-            // Retail copies the new, uninitialized buffer over the old one.
+            // Retail bug: copies the new, uninitialized buffer over the old
             for (i = 0; i < csBoneSize; i++) {
                 dp0[i] = dp1[i];
             }
@@ -1870,7 +1868,7 @@ void ccMmat::Duplicate(unsigned int dup, unsigned short type)
         }
     }
 }
-// Frees the buffers this copy owns; dupFlag marks each duplicated one.
+// dupFlag marks the buffers this copy owns
 inline ccMmat::~ccMmat()
 {
     if ((dupFlag & 0xF) && csBoneData) {
@@ -2044,7 +2042,6 @@ void ccModel::SetUV(int u, int v, ccMaterialChunk* check, int mask)
         }
     }
 }
-// Collects each distinct material used by the model's meshes.
 void ccModel::SetUseMaterialTbl()
 {
     class CreateTbl {
@@ -2114,7 +2111,6 @@ void ccMorpher::SetTargetNum(int num)
 {
     targetNum = num;
 }
-// VU0 conversions between integers and floats; the names are ours.
 inline float Itof0(int i)
 {
     float f;
@@ -2131,14 +2127,12 @@ inline int Ftoi0(float f)
     return i;
 }
 
-// Reserves packet work through the layer, as fade and shadow do through zzGetWork; the name is ours.
 inline void* zzLayerGetWork(ccLayer* l, int size)
 {
     return l->packetCtrl.GetWork(size);
 }
 
-// Inferred inline helper; the name is ours. Redirects the draw to a fresh vertex buffer on first use
-// and returns the source vertices.
+// Switches to a fresh vertex buffer once; returns the source
 static inline ccModelDmaVertex* SetupVertex(ccDrawModelParam* param, ccModelDmaVertex*& v1, int& ok)
 {
     unsigned int size;
@@ -2239,7 +2233,7 @@ void ccMorpher::Modify(ccDrawModelParam* param)
                 unsigned long lrate;
 
                 frate = tbl[i].rate;
-                // 4.12 fixed-point rate, replicated into the three halfwords the blend multiplies.
+                // 4.12 fixed-point rate in three halfwords
                 __asm__ volatile(
                     "qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll $t0, %0, 16; or $t0, $t0, %0; dsll $t0, $t0, 16; or %0, $t0, %0"
                     : "=r"(lrate)
@@ -2250,7 +2244,7 @@ void ccMorpher::Modify(ccDrawModelParam* param)
             }
         }
     }
-    // One string binds the C pointers; bare v0/v1 are register names.
+    // Operands bind v0/v1; bare names would be registers
     __asm__ volatile(
         ".set noreorder; \
         addu $t1, $zero, %2; \
@@ -2553,15 +2547,12 @@ inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* ta
     }
 }
 
-
-// GetWork through an inline, as in fade and shadow: dl coalesces into the inline's result,
-// which gives retail's saved-register order and dl's DWARF record. The name is ours.
 inline void* zzGetWork(ccDrawPacketCtrl* c, int size)
 {
     return c->GetWork(size);
 }
 
-// Draws one camera-facing sprite frame through the VU1 effect microprogram.
+// Camera-facing sprite via the VU1 effect microprogram
 void ccEff::Draw(unsigned short patNum)
 {
     class S {
@@ -2597,7 +2588,7 @@ void ccEff::Draw(unsigned short patNum)
     sceVu0MulMatrix(s->m0, view->fview, s->m0);
     sceVu0TransMatrix(s->m0, s->m0, pos);
     sceVu0MulMatrix(s->m0, view->world_screen, s->m0);
-    // FAKEMATCH: one limit local for both depth bounds (absent from DWARF) gives retail's float registers.
+    // FAKEMATCH: shared limit local
     lim = view->bboxClipMin[3];
     if (!(s->m0[3][3] < lim) && (lim = view->bboxClipMax[3], s->m0[3][3] <= lim)) {
         dl = (ccEffPac0*)zzGetWork(&layer->packetCtrl, sizeof(ccEffPac0));
@@ -2788,7 +2779,7 @@ int ccEffObj::CheckAnimate()
 {
     return (pat == 0xFFFF) ? 0 : 1;
 }
-// Builds an object from its shared chunk, then applies the instance's coordinate chunk.
+// chunk is shared; coord is per instance
 inline ccObj::ccObj(ccCoordChunk* coord, ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
 {
     Init(chunk, boneObjTbl, boneObjNum);
@@ -2830,7 +2821,7 @@ inline ccEffObj::ccEffObj(ccEffChunk* chunk, ccCoordChunk* coord)
     }
 }
 
-// Links each object to its parent from the clump chunk; root objects hang off the clump.
+// Roots (-1) parent to the clump
 inline void ccClump::SetParent()
 {
     int i;
@@ -2914,7 +2905,7 @@ inline ccCoord::ccCoord(ccCoord& orig)
     worldtp = orig.worldtp;
 }
 
-// Shares the source's model and shadow; Duplicate decides what to copy.
+// Shares model and shadow until Duplicate
 inline ccObj::ccObj(ccObj& orig)
     : ccCoord(orig)
 {
@@ -2930,7 +2921,7 @@ inline ccObj::ccObj(ccObj& orig)
     partFlag = orig.partFlag;
 }
 
-// Points a boned model at its clump's object table.
+// Only boned models (type & 4)
 inline void ccModel::SetBoneObjTbl(ccCoord** boneObjTbl, unsigned int boneObjNum)
 {
     if (type & 4) {
@@ -3080,7 +3071,7 @@ void ccClump::SetHitMatrix(float m[4][4])
         }
     }
 }
-// Finds an object by chunk name. With a result, every match is collected and null is returned.
+// With result: collects every match and returns null
 ccCoord* ccClump::GetObjAdrsF(const char* name, int f, ccSubstSearchResult* result)
 {
     ccChunkIndex* index;
@@ -3243,7 +3234,7 @@ void ccClump::SetTransparency(float t)
         }
     }
 }
-// DMA tag bytes for vertexNum vertices, sent in 48-vertex blocks.
+// Bytes of DMA tags; 48 vertices per block
 unsigned int ccModelDmaTag_GetUseSize(unsigned int vertexNum, unsigned short type)
 {
     unsigned int n;
@@ -3279,7 +3270,7 @@ unsigned int ccModelDmaST_GetUseSize(unsigned int vertexNum)
     size = (vertexNum * sizeof(ccModelDmaST) + 15) & ~15;
     return size;
 }
-// Builds the per-block VIF/GIF headers and MSCAL tags; the data REF tags are filled by the Set* functions.
+// Per-block VIF/GIF headers and MSCAL tags; Set* fill the REF tags
 void ccModelDmaTag_SetTag(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type)
 {
     int sk2;
@@ -3330,7 +3321,7 @@ void ccModelDmaTag_SetTag(_sceDmaTag* dp, unsigned int vertexNum, unsigned short
     dp->p[0] = 0;
     dp->p[1] = 0x01000404;
 }
-// Fills each 48-vertex block's REF tag that unpacks positions as V3-16.
+// Positions unpack as V3-16
 void ccModelDmaTag_SetVertex(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaVertex* vertexData)
 {
     int sk2;
@@ -3356,7 +3347,7 @@ void ccModelDmaTag_SetVertex(_sceDmaTag* dp, unsigned int vertexNum, unsigned sh
         } while ((int)vertexNum > 0);
     }
 }
-// Fills each block's normal REF tag. Unlit-color models first mask the fourth component with STMASK.
+// Unlit-color models mask the fourth component with STMASK
 void ccModelDmaTag_SetNormal(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaNormal* normalData)
 {
     int sk2;
@@ -3401,7 +3392,7 @@ void ccModelDmaTag_SetNormal(_sceDmaTag* dp, unsigned int vertexNum, unsigned sh
         } while ((int)vertexNum > 0);
     }
 }
-// Fills each block's color REF tag. Models without vertex colors reuse a default 48-color block.
+// Without vertex colors, reuses a default 48-color block
 void ccModelDmaTag_SetColor(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaColor* colorData)
 {
     class colorTbl {
@@ -3462,7 +3453,7 @@ void ccModelDmaTag_SetColor(_sceDmaTag* dp, unsigned int vertexNum, unsigned sho
         }
     }
 }
-// Fills each 48-vertex block's REF tag that unpacks texture coordinates as V2-16.
+// Texture coordinates unpack as V2-16
 void ccModelDmaTag_SetST(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaST* stData)
 {
     int sk1;
@@ -3499,7 +3490,7 @@ void ccModelDmaData_SetDmaTag(ccMmat* mmat, unsigned short type)
     ccModelDmaTag_SetColor(mmat->dmaTagData, mmat->vertexNum, type, mmat->colorData);
     ccModelDmaTag_SetST(mmat->dmaTagData, mmat->vertexNum, type, mmat->stData);
 }
-// Mixes the blend and fog colors by depth. fog receives the GS fog coefficient (0-255).
+// fog receives the GS fog coefficient, 0-255
 static void ccSetFogBlendColor(float& fog, unsigned int& fogCol, float zz, int flag)
 {
     float nz;
@@ -3541,7 +3532,7 @@ static void ccSetFogBlendColor(float& fog, unsigned int& fogCol, float zz, int f
     fog = 2.55f * (100.0f - ((br > fr) ? br : fr));
 }
 
-// Splices head..tail after tag, stepping past payloads selected by the tag ID.
+// Steps past payloads, selected by tag ID
 inline void AddPacketAfter(_sceDmaTag* head, _sceDmaTag* tail, _sceDmaTag* tag)
 {
     if ((1 << (tag->id >> 4)) & 0x39) {
@@ -3554,7 +3545,7 @@ inline void AddPacketAfter(_sceDmaTag* head, _sceDmaTag* tail, _sceDmaTag* tag)
     tag->next = head;
 }
 
-// Material UV offset, packed as u | v << 16.
+// Packed as u | v << 16
 static inline unsigned int GetMaterialUV(ccMaterial* material)
 {
     return material ? *(unsigned int*)&material->u : 0;
@@ -3580,9 +3571,9 @@ static inline void InitModelPacket(ccModel_ModelD0* d0, ccModel_ModelD1* d1, _sc
     *(float*)&d0->vif0[7] = 1.0f;
 }
 
-// ccModel::Draw calls it out of line, although -inline auto would expand it.
+// ccModel::Draw calls this out of line
 #pragma auto_inline off
-// Builds the mesh's DMA tags on first use, then queues a CALL with the texture-offset row.
+// Builds tags on first use; queues a CALL with texture offsets
 _sceDmaTag* ccSetModelPacket(ccDrawModelParam* param)
 {
     ccModel_ModelPacket* pk;
@@ -3606,8 +3597,6 @@ _sceDmaTag* ccSetModelPacket(ccDrawModelParam* param)
 }
 #pragma auto_inline reset
 
-
-// Inferred inline API; the name is ours.
 static inline void SetScissor(ccModel_MatrixD0* d0, ccView* view, float* vec, float zMax, float zMin)
 {
     vec[0] = 0.0f;
@@ -3630,8 +3619,7 @@ static inline void SetScissor(ccModel_MatrixD0* d0, ccView* view, float* vec, fl
     d0->scissorMax[3] = 1.0f;
 }
 
-// Queues the VU1 transform block: local-to-screen and light matrices, clip and scissor
-// ranges, and fog parameters.
+// VU1 transform block: matrices, clip and scissor ranges, fog
 static ccModel_MatrixPacket* ccSetMatrixPacket(ccDrawModelParam* param)
 {
     class S {
@@ -3707,13 +3695,13 @@ static ccModel_MatrixPacket* ccSetMatrixPacket(ccDrawModelParam* param)
     return pk;
 }
 
-// Upper GIF tag word: NREG 4, PRE set, PRIM p.
+// Upper GIF tag word: NREG 4, PRE set, PRIM p
 inline unsigned int PrimTag(int p)
 {
     return p << 15 | 0x40004000;
 }
 
-// Queues the GS register writes for the material (texture, alpha, depth test) and the VU1 setup.
+// GS texture, alpha and depth-test registers, plus VU1 setup
 _sceDmaTag* ccSetMaterialPacket(ccDrawModelParam* param)
 {
     ccModel_MaterialPacket* pk;
@@ -3794,7 +3782,7 @@ _sceDmaTag* ccSetMaterialPacket(ccDrawModelParam* param)
     }
     return &pk->nextTag;
 }
-// Runs the VU0 bounding-box microprogram at func; VI1 returns the visibility result.
+// func is the VU0 microprogram address; VI1 returns visibility
 int _ccCheckBoundingBoxEx(float vec[][4], ccView* view, float localScreen[][4], int func)
 {
     float(*clipMin)[4];
@@ -3849,8 +3837,7 @@ int _ccCheckBoundingBoxEx(float vec[][4], ccView* view, float localScreen[][4], 
     }
     return res;
 }
-// Points t's next field at next, stepping past the payload of a tag that carries one.
-// The helper names below are ours.
+// Steps past the tag's payload, if it has one
 inline void LinkTag(_sceDmaTag* t, _sceDmaTag* next)
 {
     if ((1 << (t->id >> 4)) & 0x39) {
@@ -3858,7 +3845,6 @@ inline void LinkTag(_sceDmaTag* t, _sceDmaTag* next)
     }
     t->next = next;
 }
-// Puts head..tail at the front of the layer's current packet group.
 inline void AddPacketFront(ccLayer* layer, _sceDmaTag* head, _sceDmaTag* tail)
 {
     if (layer->packetCtrl.useGrp->dtag0) {
@@ -3870,7 +3856,7 @@ inline void AddPacketFront(ccLayer* layer, _sceDmaTag* head, _sceDmaTag* tail)
         layer->packetCtrl.useGrp->dtag1 = tail;
     }
 }
-// Queues a material's texture and CLUT uploads ahead of tag.
+// Queues texture and CLUT uploads ahead of tag
 static inline void LoadMaterial(ccMaterial* mat, ccLayer* layer, _sceDmaTag* tag)
 {
     if (mat->tex.texChunk && mat->tex.texChunk->bltData) {
@@ -4013,7 +3999,6 @@ void ccModel::Draw(ccDrawModelParam* param)
 void ccModifier::Modify(ccDrawModelParam* param)
 {
 }
-// Draws the model while it is shown and visible enough, plus its shadow when enabled.
 void ccObj::Draw(float tp)
 {
     unsigned int f;
@@ -4091,7 +4076,7 @@ static inline float ccAbs(float x)
     return x < 0.0f ? -x : x;
 }
 
-// General 4x4 inverse by Gauss-Jordan elimination with partial pivoting.
+// General 4x4 inverse: Gauss-Jordan with partial pivoting
 void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2)
 {
     float m1[4][4];
@@ -4139,7 +4124,7 @@ void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2)
     }
 }
 
-// Builds one VU1 packet for a skinned model: bone matrices, GS state, and a REF to each mesh's csBoneData.
+// One VU1 packet: bone matrices, GS state, REFs to csBoneData
 void ccModel::DrawBoneType(ccDrawModelParam* param)
 {
     class S {

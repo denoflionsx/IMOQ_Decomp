@@ -3,10 +3,10 @@
 #include "system/libcc3d.h"
 #include "system/system.h"
 
-// Header inlines retain -O2; subsequent definitions use optimization level 4.
+// Header inlines keep -O2; definitions below use level 4
 #pragma optimization_level 4
 
-// Scratchpad work areas.
+// Scratchpad work areas
 class S {
 public:
     /* 0x00 */ sceVu0FVECTOR c1;
@@ -150,7 +150,7 @@ void ccDrawEnv::SetFog(float fogNear, float fogFar, unsigned int color)
     SetFog(fogNear, fogFar, 0.0f, 100.0f, color);
 }
 
-// Keep the three highest-priority lights that reach checkPos.
+// Keeps the three highest-priority lights that reach checkPos
 inline void AddLight(SetLightMatrixWork* s, ccLight* light, float* checkPos)
 {
     int num;

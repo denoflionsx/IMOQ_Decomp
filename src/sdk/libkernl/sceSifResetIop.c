@@ -15,7 +15,7 @@ typedef struct {
     /* 0x18 */ char args[80];
 } ResetPacket; /* size 0x68 */
 
-// Only the reset-packet prefix of this BSS allocation is understood.
+// Only the reset-packet prefix is understood
 extern ResetPacket rdata_37DD00;
 
 unsigned int sceSifGetReg(unsigned int reg);
@@ -35,7 +35,7 @@ int sceSifResetIop(const char* arg, int mode)
     sceSifStopDma();
     dest = sceSifGetReg(0x80000000);
     rdata_37DD00.mode = mode;
-    // The receiver uses arglen; retail does not append a terminator here.
+    // No terminator; the receiver uses arglen
     for (i = 0; arg[i]; i++) {
         rdata_37DD00.args[i] = arg[i];
     }
@@ -87,7 +87,7 @@ int sceSifRebootIop(const char* img)
     while (*end) {
         end++;
     }
-    // FAKEMATCH: associate the address-distance sum to preserve retail's loop-exit calculation.
+    // FAKEMATCH: association
     if ((unsigned int)end + sizeof("rom0:UDNL ") - (unsigned int)img > sizeof(args)) {
         scePrintf("too long parameter '%s'\n", img);
         return 0;

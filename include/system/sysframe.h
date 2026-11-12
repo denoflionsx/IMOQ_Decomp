@@ -1,8 +1,7 @@
-// SYSFRAME_OUT_OF_LINE selects the combined system TU definitions; other TUs use header inlines.
 #ifndef SYSFRAME_H
 #define SYSFRAME_H
 
-// Pixel storage formats (the GS's PSM codes).
+// GS pixel formats (PSM)
 enum {
     PSMCT32 = 0x00,
     PSMCT24 = 0x01,
@@ -24,7 +23,7 @@ enum {
 unsigned int ccGetTexTransSize(unsigned char psm, unsigned short w, unsigned short h);
 unsigned short ccGetTexTransW(unsigned char psm, unsigned short w);
 #else
-// The size of a texture transfer in quadwords.
+// Size in quadwords
 inline unsigned int ccGetTexTransSize(unsigned char psm, unsigned short w, unsigned short h)
 {
     unsigned int bsize;
@@ -52,7 +51,7 @@ inline unsigned int ccGetTexTransSize(unsigned char psm, unsigned short w, unsig
     return (w * h * bsize + 127) >> 7;
 }
 
-// A texture's buffer width in 64-pixel units.
+// Buffer width in 64-pixel units
 inline unsigned short ccGetTexTransW(unsigned char psm, unsigned short w)
 {
     switch (psm) {

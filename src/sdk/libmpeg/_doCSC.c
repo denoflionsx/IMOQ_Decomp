@@ -1,7 +1,7 @@
 #include "eekernel.h"
 #include "libmpeg.h"
 
-// Partial decoder and reference-image records.
+// Partial decoder records
 typedef struct {
     /* 0x000 */ unsigned char unk_000[0xD8];
     /* 0x0D8 */ unsigned int imageBuff;
@@ -17,7 +17,7 @@ typedef struct {
 } RefImage;
 
 typedef struct {
-    // Updated by the channel-3 interrupt while the conversion waits.
+    // Updated by the DMA channel-3 interrupt
     volatile int count;
     int error;
     int rest;

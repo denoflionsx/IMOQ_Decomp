@@ -134,7 +134,7 @@ typedef char check_size_ccFellow[sizeof(ccFellow) == 0x250 ? 1 : -1];
 
 class ccSPCRegistry {
 public:
-    /* 0x00 */ int id; // Unsigned 16-bit character ID, or -1 for an unused slot.
+    /* 0x00 */ int id; // Unsigned 16-bit character ID; -1 when unused
     /* 0x04 */ int partyFlag;
     /* 0x08 */ int bootParam;
     /* 0x0C */ signed short reserveWeapon;

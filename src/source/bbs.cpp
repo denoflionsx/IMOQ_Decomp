@@ -59,7 +59,6 @@ public:
 }; /* size 0x210 */
 typedef char check_size_ccBBSThreadObj[sizeof(ccBBSThreadObj) == 0x210 ? 1 : -1];
 
-
 static inline void SetTexPosOf(ccSprite* s, int u, int v, int i)
 {
     s->wu = u << 4;
@@ -243,7 +242,7 @@ void ccThBBSCtrl::Init(ccThToppageCtrl* tc)
     m_MsgPage.m_sbHigh.Init(62, 133, 7);
     m_MsgPage.m_sbLow.Init(225, 165, 10);
     m_lpLayer = new ccLayer(127, 0);
-    // FAKEMATCH: provisional declarations alter MWCC literal ordering.
+    // FAKEMATCH
     enum {
         zzEq_0 = 1
     };

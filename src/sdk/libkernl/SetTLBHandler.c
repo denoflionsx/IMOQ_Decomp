@@ -325,7 +325,7 @@ void InitTLB(void)
 
 static int InitTLB32MB(void)
 {
-    // FAKEMATCH: pin i to t9 and rely on strength reduction to shift it before the return.
+    // FAKEMATCH: pinned register
     register int i __asm__("$25");
     int n;
     int j;
@@ -339,7 +339,7 @@ static int InitTLB32MB(void)
         TLBInfo.NumKernelTLBEntries + TLBInfo.NumDefaultTLBEntries,
         TLBInfo.NumKernelTLBEntries + TLBInfo.NumDefaultTLBEntries + TLBInfo.NumExtendedTLBEntries - 1
     );
-    // CP0 Wired is cleared before installing the kernel and default mappings.
+    // Clear CP0 Wired
     __asm__ volatile("mtc0 $0, $6\n\tsync.p" : : : "memory");
     n = TLBInfo.NumKernelTLBEntries;
     i = 0;

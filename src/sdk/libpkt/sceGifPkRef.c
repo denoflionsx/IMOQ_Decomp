@@ -5,7 +5,7 @@ void sceGifPkRef(sceGifPacket* pPacket, u_long128* pRef, unsigned int size, unsi
     sceGifPkTerminate(pPacket);
     size |= 0x30000000;
     *pPacket->pCurrent++ = flag | size;
-    // Preserve the scratchpad bit while stripping the CPU segment bits.
+    // Strip segment bits, keep the scratchpad bit
     *pPacket->pCurrent++ = (unsigned int)pRef & 0x9FFFFFFF;
     *pPacket->pCurrent++ = opt1;
     *pPacket->pCurrent++ = opt2;

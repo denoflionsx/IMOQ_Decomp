@@ -23,7 +23,7 @@
 #include "stdio.h"
 #include "string.h"
 
-extern ccSprite* menuWin; // source/menuwin.cpp
+extern ccSprite* menuWin; // menuwin.cpp
 extern ccItemList tpcTradeList[][3][4];
 extern ccSkillParam skillTbl[];
 extern char* cheatHpStr;
@@ -31,7 +31,7 @@ extern char* cheatHpStr;
 char* ccGetItemName(ccItemList* item);
 char* ccGetItemName(int category, int id);
 
-// Pixel width and left edge of the centred book window.
+// Window width and left edge, in pixels
 #define BOOK_WIN_W(type) ((BookOfs[(type) * 3 + 1] + 2) * 14)
 #define BOOK_WIN_X(type) ((512 - BOOK_WIN_W(type)) / 2)
 
@@ -372,7 +372,7 @@ BOOKITEMDATA bookItemList[189] = {
     { 4, 88 },
     { 4, 89 },
 };
-// Three layout values per book type.
+// Three layout values per book type
 int BookOfs[24] = {
     80, 18, 4,
     80, 21, 5,
@@ -639,7 +639,6 @@ BOOKITEM Book82Item[2] = {
 ccMsgData BookHelp30 = { 0x100, 0 };
 ccMsgData BookHelp40 = { 0x100, 0 };
 
-// Inferred inline APIs; the names are ours.
 static inline int IsNpcEntered(ccEntryCtrl* ctrl, int id)
 {
     int i;
@@ -672,7 +671,7 @@ static inline void ClearItem(ccItemList* item)
     item->num = -1;
 }
 
-// Fills the character list: 17 party characters, 36 NPCs and 14 traders.
+// 17 party characters, 36 NPCs, 14 traders
 static void SetCharInfo(CHARINFO* charinfo)
 {
     ccItemList* list;
@@ -783,7 +782,7 @@ static void SetCharInfo(CHARINFO* charinfo)
         charinfo++;
     }
 }
-// Writes num as four digits, blanking leading zeros.
+// Four digits, leading zeros blanked
 static void itoa(char* s0, int num)
 {
     int flag;
@@ -828,7 +827,7 @@ static void itoa(char* s0, int num)
     i++;
     s0[i] = 0;
 }
-// Writes num with up to four digits, dropping leading zeros.
+// Up to four digits, no leading zeros
 static void itoa_ns(char* s0, int num)
 {
     int flag;
@@ -861,8 +860,7 @@ static void itoa_ns(char* s0, int num)
     i++;
     s0[i] = 0;
 }
-// Time formatters; the names are ours. Callers expand them and the linker strips these
-// copies, so only their format literals keep this position in retail.
+// Always inlined; defined here to place their format literals
 void SetTimeStr3(char* s, int hour, int min, int sec)
 {
     sprintf(s, "%3d:%.2d:%.2d", hour, min, sec);
@@ -873,7 +871,7 @@ void SetTimeStr(char* s, int hour, int min, int sec)
     sprintf(s, "%d:%.2d:%.2d", hour, min, sec);
 }
 
-// Clamps val to the current volume's count limit for this book and flags the overflow.
+// Clamps val to the volume's limit; sets countOver
 int BOOK::CheckBookLimit(int idx, int val)
 {
     int vol;
@@ -938,19 +936,16 @@ int BOOK::CheckBookLimit(int idx, int val)
     }
     return val;
 }
-// Inferred inline API; the name is ours.
 static inline void SetLayer(ccSprite* s, ccLayer* l)
 {
     s->layer = l;
 }
 
-// Inferred inline API; the name is ours.
 static inline void OnCtrl(ccSprite* s, int f)
 {
     s->ctrl |= f;
 }
 
-// Inferred inline counterpart of SetCharInfo; the name is ours.
 static inline void SetEnemyInfo(ENEMYINFO* enemyinfo)
 {
     int i;
@@ -989,7 +984,7 @@ BOOK::BOOK(int t)
     SetLayer(win, ccMenu->menuLayer);
     win->SetType(1);
     buttonLayer = new ccLayer(0xF3, 0);
-    // FAKEMATCH: the scoped values keep retail's float argument order.
+    // FAKEMATCH: scoped values
     {
         ccLayer* layer = buttonLayer;
         float x = 0.0f;
@@ -1041,7 +1036,6 @@ BOOK::BOOK(int t)
         break;
     }
 }
-// Inferred inline APIs; the names are ours.
 static inline void SetWinPos(ccSprite* s, int x, int y)
 {
     s->dx = x;
@@ -1220,8 +1214,6 @@ void BOOK::PadControl()
         exit = 1;
     }
 }
-// Inferred inline APIs; the names are ours.
-// Plays the reward flash twice while the book keeps drawing.
 static inline void RewardFlash(BOOK* b)
 {
     ccScFade* fd;
@@ -1250,7 +1242,6 @@ static inline void OpenMsg(char* m0, char* m1, char* m2)
     ccMsg->OpenInfo(m0, m1, m2, 0, -1, -1);
 }
 
-// Places the open message window and keeps the book drawing until it is dismissed.
 static inline void WaitMsg(BOOK* b)
 {
     SetMsgPos(ccMsg, 39.0f, 430.0f);
@@ -1263,7 +1254,7 @@ static inline void WaitMsg(BOOK* b)
     b->msgDispFlag = 0;
 }
 
-// Unlocks the next desktop reward in bookItemList and announces it.
+// Unlocks the next desktop reward and announces it
 int BOOK::BookAddItem(BOOKITEM* item)
 {
     int flag;
@@ -1475,7 +1466,6 @@ void BOOK::GetBook04Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         }
     }
 }
-// Only GetBookItem uses this; retail has no out-of-line copy.
 inline void BOOK::GetBook05Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
 {
     char str[128];
@@ -1629,9 +1619,9 @@ void BOOK::GetBook08Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         }
     }
 }
-// GetBook05Item and its helpers expand three levels deep here.
+// GetBook05Item and its helpers inline three deep
 #pragma inline_depth(4)
-// Awards every reward step in itemtbl that value has reached.
+// Awards every reward step value has reached
 void BOOK::GetBookItem(BOOKITEM* itemtbl, int value, int type, int sel)
 {
     int n;
@@ -1673,13 +1663,12 @@ void BOOK::GetBookItem(BOOKITEM* itemtbl, int value, int type, int sel)
     }
 }
 #pragma inline_depth(smart)
-// Inferred inline API; the name is ours.
 static inline void SetKanjiType(ccKanji* k, int t)
 {
     k->kt = t;
 }
 
-// Ryu Book I: areas visited and play time.
+// Ryu Book I: areas visited, play time
 void BOOK::Disp01()
 {
     int x;
@@ -1886,7 +1875,6 @@ void BOOK::CheckItemGet03()
         GetBookItem(Book33Item, checkValue[3], type, 3);
     }
 }
-// Steps the list cursor one row at a time until it reaches target.
 static inline void ScrollTo(SCROLL_INFO* s, int target)
 {
     if (s->allIndex == target) {
@@ -1923,7 +1911,6 @@ static inline void ScrollTo(SCROLL_INFO* s, int target)
         }
     }
 }
-// Inferred inline APIs; the names are ours.
 static inline int NextChar(CHARINFO* data, int n)
 {
     int i;
@@ -2027,7 +2014,6 @@ void BOOK::CheckItemGet04()
         GetBookItem(Book41Item, checkValue[1], type, 1);
     }
 }
-// Inferred inline APIs; the names are ours.
 static inline int NextEnemy(ENEMYINFO* data, int n)
 {
     int i;
@@ -2130,7 +2116,7 @@ void BOOK::PadControl04()
         keyWait = 0;
     }
 }
-// Inferred inline API; the name is ours. It searches the first 17 entries only.
+// Party characters only (first 17)
 static inline int NextFriend(CHARINFO* data, int n)
 {
     int i;
@@ -2285,7 +2271,6 @@ void BOOK::PadControl07()
         wait--;
     }
 }
-// Inferred inline APIs; the names are ours.
 static inline int NextFood(int n)
 {
     int i;
@@ -2458,7 +2443,7 @@ void BOOK::PadControl08()
         break;
     }
 }
-// Ryu Book II: magic portal counts.
+// Ryu Book II: magic portal counts
 void BOOK::Disp02()
 {
     int x;
@@ -2622,7 +2607,6 @@ void BOOK::Disp02()
         }
     }
 }
-// Inferred inline APIs; the names are ours.
 static inline int CountChar(CHARINFO* data)
 {
     int i;
@@ -2638,7 +2622,7 @@ static inline int CountChar(CHARINFO* data)
     return n;
 }
 
-// 999999999 marks a completed list for the reward tables.
+// 999999999 marks a complete list
 static inline int CharComplete(CHARINFO* data)
 {
     int i;
@@ -2668,8 +2652,6 @@ static inline int TradeComplete(CHARINFO* data)
     return 999999999;
 }
 
-// Inferred inline APIs; the names are ours. The list pages take their origin through these, which leaves
-// x and y without registers of their own as in retail's records.
 static inline int ListX(int type)
 {
     return BOOK_WIN_X(type) + 28;
@@ -2680,9 +2662,9 @@ static inline int ListY(int type)
     return BookOfs[type * 3] + 50;
 }
 
-// TradeComplete expands CharComplete two levels below this function.
+// For TradeComplete, which inlines CharComplete
 #pragma inline_depth(4)
-// Ryu Book III: character list and trade counts; the sub-window lists a character's items.
+// Ryu Book III: characters, trade counts; sub-window lists items
 void BOOK::Disp03()
 {
     int i;
@@ -2712,7 +2694,7 @@ void BOOK::Disp03()
             tradeNum += charData[i].tradeNum;
         }
         for (i = 0; i < scrollInfo.pageIndexNum; i++) {
-            // FAKEMATCH: the unused load and the reference make the element address a register of its own.
+            // FAKEMATCH: unused load
             ccKanji* m = msg[i];
             ccKanji*& k = msg[i];
             SetWinPos(k, x, y);
@@ -2898,7 +2880,6 @@ void BOOK::Disp03()
     }
 }
 #pragma inline_depth(smart)
-// Inferred inline APIs; the names are ours.
 static inline int CountEnemy(ENEMYINFO* data)
 {
     int i;
@@ -2932,7 +2913,7 @@ static inline int EnemyComplete(ENEMYINFO* data)
     return 999999999;
 }
 
-// Ryu Book IV: monster list and kill counts; the sub-window shows one monster's data.
+// Ryu Book IV: monsters, kill counts; sub-window shows one monster
 void BOOK::Disp04()
 {
     int i;
@@ -2962,7 +2943,7 @@ void BOOK::Disp04()
     if (!isSubWinOpen) {
         y += 40;
         for (i = 1; i < scrollInfo.pageIndexNum + 1; i++) {
-            // FAKEMATCH: the unused load and the reference make the element address a register of its own.
+            // FAKEMATCH: unused load
             ccKanji* m = msg[i];
             ccKanji*& k = msg[i];
             SetWinPos(k, x, y);
@@ -3071,7 +3052,7 @@ void BOOK::Disp04()
         msg[6]->SetColor(7);
         hp = enemyTbl[now].param.maxHP;
         if (hp > 9999) {
-            // Five-digit HP is shown with substitute glyphs.
+            // Five-digit HP uses substitute glyphs
             memset(s0, 0, 128);
             hp %= 10000;
             s0[0] = cheatHpStr[hp / 1000];
@@ -3095,9 +3076,9 @@ void BOOK::Disp04()
         SetWinPos(msg[8], x + 56, y + 100);
         msg[8]->SetColor(7);
         sp = enemyTbl[now].param.maxSP;
-        // The five-digit case is empty and the value is formatted twice in retail.
+        // Retail: empty five-digit case; value formatted twice
         if (sp > 9999) {
-            // FAKEMATCH: the dead store keeps the empty compare.
+            // FAKEMATCH: dead store
             num = sp;
         }
         itoa(s0, sp);
@@ -3184,7 +3165,7 @@ void BOOK::Disp04()
         button->DispButton(0);
     }
 }
-// Ryu Book V: gifts given to each party member.
+// Ryu Book V: gifts given to each party member
 void BOOK::Disp05()
 {
     int i;
@@ -3323,7 +3304,7 @@ void BOOK::Disp05()
     SetWinPos(win, BOOK_WIN_X(type) + 34, BookOfs[type * 3] + 70);
     win->DispLineH(13);
 }
-// Ryu Book VI: treasure, object and idol counts.
+// Ryu Book VI: treasure, object and idol counts
 void BOOK::Disp06()
 {
     int x;
@@ -3489,7 +3470,7 @@ void BOOK::Disp06()
         }
     }
 }
-// Ryu Book VII: fountain visits and symbols.
+// Ryu Book VII: fountain visits and symbols
 void BOOK::Disp07()
 {
     int x;
@@ -3652,7 +3633,6 @@ void BOOK::Disp07()
         }
     }
 }
-// Inferred inline APIs; the names are ours. 999999999 marks a completed list.
 static inline int InuNum(ccSaveData* s, int n)
 {
     return s->inuCount[n];
@@ -3663,7 +3643,7 @@ static inline int FoodNum(ccSaveData* s, int n)
     return s->pucciFoodCount[n];
 }
 
-// Grunty food gimmicks use IDs from 26 up.
+// Grunty food gimmick IDs start at 26
 static inline int FoodCount(ccSaveData* s, int id)
 {
     id -= 26;
@@ -3694,7 +3674,7 @@ static inline int FoodComplete()
     return 999999999;
 }
 
-// Ryu Book VIII: Grunty list and Grunty food list, each in its own sub-window.
+// Ryu Book VIII: Grunty and Grunty food lists
 void BOOK::Disp08()
 {
     int i;
@@ -3895,7 +3875,6 @@ void ccThBookDelete(void*)
     delete book;
     book = 0;
 }
-// Inferred inline APIs; the names are ours.
 static inline int GetParam(ccTscb* t, int i)
 {
     return t->param[i];
@@ -3912,7 +3891,6 @@ static inline void SetBgColor(ccSystem* sys, unsigned int color)
     *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
-// One frame of the open book: draw, hand out rewards, then read the pad.
 static inline void BookMain(BOOK* b)
 {
     b->Draw();
@@ -3928,8 +3906,7 @@ static inline void BookMain(BOOK* b)
     }
 }
 
-// Ryu Book thread: plays the book's opening stream, then runs the book until it is closed.
-// param[0] is the book number and param[1] reports progress to the item menu.
+// Book number in param[0]; param[1] reports progress to the item menu
 void ccThBook(void* data)
 {
     unsigned int bgcol;
@@ -3947,7 +3924,7 @@ void ccThBook(void* data)
     tsm->Breath(1);
     streamNum = tsm->param[0] + 112;
     fd = ccMenu->menuFade;
-    // FAKEMATCH: the scoped values keep retail's float argument order.
+    // FAKEMATCH: scoped values
     {
         float origin = 0.0f;
         float height = 448.0f;
@@ -3973,7 +3950,7 @@ void ccThBook(void* data)
         ccBreathThread(1);
     }
     if (tsm->param[0] > 0) {
-        // Each later book recolours the shared cover texture.
+        // Later books recolour the shared cover texture
         char* clutname[8] = {
             "CLT_x800bac1",
             "CLT_x800bac1c1",
@@ -3996,7 +3973,7 @@ void ccThBook(void* data)
         }
         ccBreathThread(1);
     }
-    // FAKEMATCH: the scoped values keep retail's float argument order.
+    // FAKEMATCH: scoped values
     {
         float height = 448.0f;
         float origin = 0.0f;

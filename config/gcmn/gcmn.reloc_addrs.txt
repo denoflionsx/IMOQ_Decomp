@@ -1,14 +1,14 @@
 // Retail .relgcmn.prg: elgSkillTbl[elgType - 1].
 rom:0x4D400 reloc:MIPS_HI16 symbol:elgSkillTbl addend:-0x20
 rom:0x4D404 reloc:MIPS_LO16 symbol:elgSkillTbl addend:-0x20
-// menu indexes breedTeachMsgTbl2[n - 1] with the -1 folded into the address.
+// breedTeachMsgTbl2[n - 1], -1 folded into the address.
 rom:0x1436F8 reloc:MIPS_HI16 symbol:breedTeachMsgTbl2 addend:-0x4
 rom:0x1436FC reloc:MIPS_LO16 symbol:breedTeachMsgTbl2 addend:-0x4
 // Particle generator pLife/pTex pairs, not references into the item lists.
 rom:0x1EF314 reloc:MIPS_NONE symbol:none
 rom:0x1EF8F4 reloc:MIPS_NONE symbol:none
 rom:0x1EFD8C reloc:MIPS_NONE symbol:none
-// Numbers in effect, enemy, and equipment parameters that read as addresses in msgtbl.
+// Numbers that read as addresses in msgtbl.
 rom:0x1EC85C reloc:MIPS_NONE symbol:none
 rom:0x1EF1FC reloc:MIPS_NONE symbol:none
 rom:0x1EF76C reloc:MIPS_NONE symbol:none
@@ -35,12 +35,11 @@ rom:0x20D324 reloc:MIPS_NONE symbol:none
 rom:0x244448 reloc:MIPS_NONE symbol:none
 rom:0x2445B0 reloc:MIPS_NONE symbol:none
 rom:0x244640 reloc:MIPS_NONE symbol:none
-// Voice offsets and sizes in voicetbl, and string bytes in npctbl, that read as addresses in msgtbl.
+// Voice offsets, sizes and string bytes that read as addresses in msgtbl.
 rom:0x297FA8 reloc:MIPS_NONE symbol:none
 rom:0x299128 reloc:MIPS_NONE symbol:none
 rom:0x2B0F08 reloc:MIPS_NONE symbol:none
-// Numbers and string bytes in effect, equipment, voice, enemy, gimmick, and skill tables that read as
-// addresses in spcchat.
+// Numbers and string bytes that read as addresses in spcchat.
 rom:0x1EE45C reloc:MIPS_NONE symbol:none
 rom:0x23F230 reloc:MIPS_NONE symbol:none
 rom:0x23F9D0 reloc:MIPS_NONE symbol:none
@@ -74,7 +73,7 @@ rom:0x2F51D4 reloc:MIPS_NONE symbol:none
 rom:0x2AAD5C reloc:MIPS_NONE symbol:none
 rom:0x2AAD6C reloc:MIPS_NONE symbol:none
 rom:0x2AA9E0 reloc:MIPS_NONE symbol:none
-// book indexes countStopMsg[volumeNum - 1] with the -1 folded into the address.
+// countStopMsg[volumeNum - 1], -1 folded into the address.
 rom:0x10168 reloc:MIPS_HI16 symbol:countStopMsg addend:-0x4
 rom:0x1016C reloc:MIPS_LO16 symbol:countStopMsg addend:-0x4
 rom:0x105C4 reloc:MIPS_HI16 symbol:countStopMsg addend:-0x4
@@ -107,7 +106,7 @@ rom:0x18ED8 reloc:MIPS_HI16 symbol:countStopMsg addend:-0x4
 rom:0x18EDC reloc:MIPS_LO16 symbol:countStopMsg addend:-0x4
 rom:0x19E70 reloc:MIPS_HI16 symbol:countStopMsg addend:-0x4
 rom:0x19E74 reloc:MIPS_LO16 symbol:countStopMsg addend:-0x4
-// Values in other units' tables that only resemble addresses inside menu's data.
+// Values that only resemble addresses in menu's data.
 rom:0x1EF84C reloc:MIPS_NONE symbol:none
 rom:0x1F0824 reloc:MIPS_NONE symbol:none
 rom:0x1F0AFC reloc:MIPS_NONE symbol:none

@@ -32,7 +32,6 @@ inline ccEff::ccEff(ccStream* stream, const char* name, int n)
     Init((ccEffChunk*)stream->GetChunkAdrsF(name, 0), n);
 }
 
-// Inferred inline API; the name is ours. Retail reads the skill ID before the other arguments.
 inline int SkillDamage(ccSkill* sk)
 {
     int ID = sk->ID;
@@ -40,7 +39,6 @@ inline int SkillDamage(ccSkill* sk)
     return ccSkillDamage2(sk->creator, sk->target, sk->tPos, sk->tType, sk->acFlag, ID);
 }
 
-// Inferred inline API; the name is ours. The positional variant of SkillDamage.
 inline int SkillDamage(ccChar* attacker, ccSkill* sk)
 {
     int ID = sk->ID;
@@ -48,13 +46,11 @@ inline int SkillDamage(ccChar* attacker, ccSkill* sk)
     return ccSkillDamage(attacker, sk->tPos, sk->tType, ID);
 }
 
-// Inferred inline API; the name is ours.
 inline ccDrawElement* ConvergenceElementAt(ccConvergenceElement::ELEMENT_T* elements, int index)
 {
     return elements[index].elm;
 }
 
-// Inferred inline API; the name is ours.
 inline void SetSpeedRamp(ccAnimateObject* object, float* start, float* end, float frames)
 {
     ClearVector(object->m_accel);
@@ -66,7 +62,6 @@ inline void SetSpeedRamp(ccAnimateObject* object, float* start, float* end, floa
     object->m_accelFlag = 1;
 }
 
-// Inferred inline APIs; the names are ours.
 inline ccChar* SkillCreator(ccSkill* skill)
 {
     return skill->creator;
@@ -77,13 +72,11 @@ inline ccChar* SkillTarget(ccSkill* skill)
     return skill->target;
 }
 
-// Inferred inline API; the name is ours.
 inline int PatternCount(ccEff* eff)
 {
     return eff->patNum;
 }
 
-// Inferred inline APIs; the names are ours.
 inline float ElementSpeedX(ccEffectElement* eff)
 {
     return eff->m_speed[0];
@@ -94,38 +87,32 @@ inline void SetElementPos(ccEffectElement* eff, float* pos)
     sceVu0CopyVector(eff->m_pos, pos);
 }
 
-// Inferred inline API; the name is ours.
 inline void SetSyncPos(ccParticleGenerator* gp, float* p)
 {
     gp->syncPosType = 0;
     gp->syncPos = p;
 }
 
-// Inferred inline API; the name is ours.
 inline void SetGeneratorPos(ccParticleGenerator* gp, float* p)
 {
     sceVu0CopyVector(gp->pos, p);
 }
 
-// Inferred inline API; the name is ours.
 inline void PauseGenerator(ccParticleGenerator* gp)
 {
     gp->pauseFlag = 1;
 }
 
-// Inferred inline API; the name is ours.
 inline void EnableGeneratorSync(ccParticleGenerator* gp)
 {
     gp->gSyncFlag = 1;
 }
 
-// Inferred inline API; the name is ours.
 inline void DisableGeneratorDist(ccParticleGenerator* gp)
 {
     gp->distSW = 0;
 }
 
-// Copies a matrix into a frame and marks it for recalculation. The name is ours.
 static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
 {
     sceVu0CopyMatrix(c->matrix, m);
@@ -144,7 +131,6 @@ static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
 #include "system/system.h"
 #include "cchalt.h"
 
-// Particle generators for the skill effects; ffNum indexes effElementFFTbl.
 static ccParticleGeneratorParam effElementGeneratorTbl[13] = {
     { 0, 2, 1, 0, 0, 1, 1, 30, 10.0f, 25, 44, 0, 0, 10.0f, 30.0f, 0.4f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
     { 0, 2, 1, 1, 0, 1, 0, -1, 70.0f, 10, 114, 0, 0, 6.0f, 5.0f, 0.2f, 0.0f, 0.0f, 0, 0, 4352, 80, { -1, -1, -1, -1 } },
@@ -160,7 +146,6 @@ static ccParticleGeneratorParam effElementGeneratorTbl[13] = {
     { 0, 2, 1, 0, 0, 0, 0, 1, 300.0f, 35, 141, 0, 0, 10.0f, 100.0f, 0.3f, 0.0f, 0.0f, 0, 0, 256, 1024, { -1, -1, -1, -1 } },
     { 0, 0, 2, 1, 0, 0, 0, -1, 50.0f, 20, 31, 0, 0, 3.0f, 60.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
 };
-// Force fields for the generators above.
 static ccParticleForceFieldParam effElementFFTbl[22] = {
     { 0, 0, 6, 0, 0.0f, { 1.4f, 15.0f, 30.0f, 1.0f } },
     { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.5f, 1.0f } },
@@ -185,7 +170,7 @@ static ccParticleForceFieldParam effElementFFTbl[22] = {
     { 1, 0, 6, 0, 0.0f, { 10.0f, 0.1f, 50.0f, 1.0f } },
     { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, 1.0f, 1.0f } },
 };
-// Spawns an attribute-coloured ring at a random offset around _pos.
+// Attribute-coloured ring at a random offset
 static void ccElementShock(float* _pos, int attr)
 {
     float dirc[4];
@@ -253,7 +238,6 @@ ccEffectElementManager::~ccEffectElementManager()
 ccEffectElement::~ccEffectElement()
 {
 }
-// Runs every live element, deleting the ones that have finished, four table slots per pass.
 void ccEffectElementManager::Main()
 {
     int m;
@@ -308,7 +292,7 @@ void ccEffectElementManager::Main()
     }
     worldman->SetActiveLayer(0);
 }
-// Fades the transparency from s to e over t frames; a non-positive t sets e at once.
+// From s to e over t frames
 void ccAnimateObject::SetFade(float s, float e, float t)
 {
     if (t <= 0.0f) {
@@ -322,7 +306,7 @@ void ccAnimateObject::SetFade(float s, float e, float t)
         m_fadeFlag = 1;
     }
 }
-// Steps the fade; returns 1 once it has reached its end or is idle.
+// Returns 1 when finished or idle
 int ccAnimateObject::AnimateFade()
 {
     if (m_fadeFlag) {
@@ -355,7 +339,7 @@ void ccAnimateObject::SetScaleAnm(float s, float e, float t)
     ev[3] = 1.0f;
     SetScaleAnm(sv, ev, t);
 }
-// Scales from s to e over t frames; a non-positive t sets e at once.
+// From s to e over t frames
 void ccAnimateObject::SetScaleAnm(float* s, float* e, float t)
 {
     if (t <= 0.0f) {
@@ -485,7 +469,7 @@ int ccAnimateObject::AnimatePos()
     AnimateSpeed();
     return 0;
 }
-// Level 2 spirals the elements down around the target; levels 3 and 4 drop them from random points onto the ground.
+// Level 2: spiral around the target; levels 3-4: random drops
 ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
 {
     float tpos[4];
@@ -587,7 +571,7 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
         float epP[4];
         float offset[4];
         float mat[4][4];
-        // FAKEMATCH: drad is recorded but never read; its dead initializer keeps retail's reload of this.
+        // FAKEMATCH: dead initializer
         float drad = 6.2831855f / m_elmNum;
         float rad = 0.0f;
         float tan;
@@ -654,7 +638,7 @@ ccFallElement::~ccFallElement()
 ccDrawElement::~ccDrawElement()
 {
 }
-// Drops each element until it reaches its end point, then shocks there; damage lands on four beats.
+// Elements fall, then shock; damage on four beats
 void ccFallElement::Main()
 {
     ELEMENT_T* elements = m_elements;
@@ -740,7 +724,6 @@ void ccFallElement::Main()
         break;
     }
 }
-// Counts down the element's life, then draws it.
 void ccDrawElement::Main()
 {
     if (m_life >= 0) {
@@ -796,7 +779,7 @@ void ccFallElement::Shock(float* pos)
         effSkillBreakSE(pos, m_attr);
     }
 }
-// Levels 3 and 4 drop bolts from random points above the target down to the ground.
+// Levels 3-4: bolts from random points above the target
 ccThunderFallElement::ccThunderFallElement(ccSkill* skillPtr, int level)
 {
     ELEMENT_T* elements;
@@ -859,7 +842,7 @@ ccThunderFallElement::~ccThunderFallElement()
     }
     delete[] m_elements;
 }
-// Bolts fall in sequence; damage lands on four beats and a final burst follows the last bolt.
+// Bolts fall in turn; damage on four beats; burst at the end
 void ccThunderFallElement::Main()
 {
     ELEMENT_T* elements = m_elements;
@@ -942,7 +925,7 @@ void ccThunderFallElement::Shock(float* pos)
     ccSeOn3DNote(0x29, pos, 0x43);
     effSkillBreakSE(pos, 0x40);
 }
-// Creates one element per attribute; levels 3 and 4 start them on random arcs that converge on the target.
+// Element type by attribute; levels 3-4 start on random arcs
 ccConvergenceElement::ccConvergenceElement(ccSkill* skillPtr, int attr, int level)
 {
     int levelCount[4] = { 3, 6, 8, 24 };
@@ -1062,7 +1045,7 @@ ccConvergenceElement::~ccConvergenceElement()
     }
     delete[] m_elements;
 }
-// Elements fade in, drift out, then home in on the target. Level 3 shocks each on arrival; level 4 rings them and ends in one big shock.
+// Fade in, drift out, home in; level 4 ends in one shock
 void ccConvergenceElement::Main()
 {
     ELEMENT_T* elements = m_elements;
@@ -1145,7 +1128,7 @@ void ccConvergenceElement::Main()
 
                             gen = &effElementGeneratorTbl[2];
                             ff = &effElementFFTbl[8];
-                            // Relies on MWCC's argument evaluation order: fields 9, then 8.
+                            // Relies on MWCC argument order: force fields 9, then 8
                             gp = new ccParticleGenerator(gen, ff, ff++, 0, 0);
                             if (gp) {
                                 sceVu0CopyVector(gp->pos, m_tPos);
@@ -1307,7 +1290,6 @@ void ccConvergenceElement::Main()
     }
 }
 
-// Starts the movement sound once.
 void ccConvergenceElement::MoveSE(float* pos)
 {
     if (!m_moveSEOne) {
@@ -1464,7 +1446,7 @@ void ccConvergenceElement::Shock4(float* _pos)
         cameraShake(2, 2, 20, 2);
     }
 }
-// Opens a magic circle and an energy column, and starts the summon that matches the skill attribute.
+// Magic circle, energy column, and the attribute's summon
 ccSummonsSystemElement::ccSummonsSystemElement(ccSkill* skillPtr, int attr, int level)
 {
     int energyTex;
@@ -1581,7 +1563,7 @@ void ccSummonsSystemElement::Main()
         }
     }
 }
-// Starts on the ground below the target when a floor is found there.
+// Starts on the floor below the target, if any
 ccDarkUpheavalMngrElement::ccDarkUpheavalMngrElement(ccSkill* skillPtr, int level)
 {
     float tpos[4];
@@ -1648,7 +1630,7 @@ void ccDarkUpheavalMngrElement::Main()
         m_delFlag = 1;
     }
 }
-// Raises a dark hand on ring s around the manager.
+// Dark hand at slot s (1-16), four per ring
 ccEffectElement* ccDarkUpheavalMngrElement::_Entry(int s)
 {
     ccEffectElement* elm;
@@ -1720,7 +1702,7 @@ ccIceUpheavalMngrElement::~ccIceUpheavalMngrElement()
         }
     }
 }
-// Bursts the ice into debris and rings, then retires the manager.
+// Bursts the ice into debris and rings
 void ccIceUpheavalMngrElement::Delete()
 {
     float d[4];
@@ -1914,7 +1896,7 @@ void ccIceUpheavalMngrElement::_Level4()
         break;
     }
 }
-// Claims cnt free slots among the first elmMax; returns the last one, or -1 when full.
+// Claims cnt free slots; returns the last, or -1 if full
 int ccIceUpheavalMngrElement::_Entry(int elmMax, int cnt)
 {
     int index;
@@ -1961,7 +1943,7 @@ void ccIceUpheavalMngrElement::_SetupLevel3()
         elements[i].status = 0;
     }
 }
-// Level 4 raises one big ice block, then rings it with 128 shards tilted outward.
+// Big ice block ringed by shards
 void ccIceUpheavalMngrElement::_SetupLevel4()
 {
     float ss[4];
@@ -2107,7 +2089,7 @@ void ccTreeUpheavalMngrElement::_Level3()
         m_delFlag = 1;
     }
 }
-// Lifts the big tree out of the ground, raises four rings of trees around it with four damage pulses, then shrinks it away.
+// Big tree lifts, four tree rings with damage, then shrinks
 void ccTreeUpheavalMngrElement::_Level4()
 {
     ccAnimateObject* animate = &m_treeAnimate;
@@ -2213,7 +2195,7 @@ void ccTreeUpheavalMngrElement::_Level4()
     }
     }
 }
-// Raises a tree on ring s around the start point.
+// Tree at slot s (1-16), four per ring
 ccEffectElement* ccTreeUpheavalMngrElement::_EntryLevel4(int s)
 {
     ccEffectElement* eff;
@@ -2256,12 +2238,11 @@ ccEffectElement* ccTreeUpheavalMngrElement::_EntryLevel4(int s)
     }
     return eff;
 }
-// Level 3 needs no extra setup.
 void ccTreeUpheavalMngrElement::_SetupLevel3()
 {
 }
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3289);
-// Level 4 grows one big tree with roots and falling leaves over the target.
+// One big tree with roots and falling leaves
 void ccTreeUpheavalMngrElement::_SetupLevel4()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -2375,7 +2356,7 @@ void ccSoilUpheavalMngrElement::_Level4()
         m_delFlag = 1;
     }
 }
-// Raises a rock pillar on ring s around the start point.
+// Rock pillar at slot s (1-16), four per ring
 ccEffectElement* ccSoilUpheavalMngrElement::_Entry(int s)
 {
     ccEffectElement* eff;
@@ -2423,7 +2404,7 @@ ccEffectElement* ccSoilUpheavalMngrElement::_Entry(int s)
     }
     return eff;
 }
-// Scatters explosions around the target; level 1 places a single one on it.
+// Scatters explosions; level 1 puts one on the target
 ccFireSummonElement::ccFireSummonElement(ccSkill* skillPtr, int level)
 {
     ccEffectElement* elm;
@@ -2514,7 +2495,7 @@ void ccFireSummonElement::Main()
         m_delFlag = 1;
     }
 }
-// Level 3 drops a single ice fall; level 4 scatters bubbles that burst in turn.
+// Level 3: one ice fall; level 4: scattered bubbles
 ccWaterSummonsElement::ccWaterSummonsElement(ccSkill* skillPtr, int level)
 {
     int levelCount[4] = { 1, 2, 4, 16 };
@@ -2599,7 +2580,6 @@ void ccWaterSummonsElement::Main()
         Level4();
     }
 }
-// Level 3 drops the ice fall and deals the damage when it lands.
 void ccWaterSummonsElement::Level3()
 {
     m_iceFall->Main();
@@ -2680,7 +2660,7 @@ ccThunderSummonsElement::ccThunderSummonsElement(ccSkill* skillPtr, int level)
 ccThunderSummonsElement::~ccThunderSummonsElement()
 {
 }
-// Drops up to num small bolts at random points around the target.
+// Up to num small bolts at random points
 void ccThunderSummonsElement::_EntryThunder(int num)
 {
     float sp[4];
@@ -2737,7 +2717,7 @@ void ccThunderSummonsElement::_EntryThunder(int num)
     effSkillBreakSE(m_tPos, 0x40);
     ccSeOn3D(0x29, m_tPos);
 }
-// Aims the six main bolts from above the base point at the target, then rings the base.
+// Aims six main bolts at the target; rings the base
 void ccThunderSummonsElement::_Init()
 {
     ccThunderElement* eff;
@@ -2787,7 +2767,7 @@ void ccThunderSummonsElement::_Init()
     }
     m_thunderTbl[0].elm.m_scale[0] = m_thunderTbl[0].elm.m_scale[1] = m_thunderTbl[0].elm.m_scale[2] = 5.0f;
 }
-// Level 3 fires the six main bolts; level 4 first rains small bolts for 60 frames.
+// Level 4 rains small bolts for 60 frames first
 void ccThunderSummonsElement::Main()
 {
     int allEnd = 1;
@@ -2917,7 +2897,7 @@ void ccThunderSummonsElement::Main()
     }
     }
 }
-// Level 3 prepares 32 bats; level 4 prepares four dark balls. Both start under a large dark ball.
+// Level 3: 32 bats; level 4: four dark balls
 ccDarkSummonsElement::ccDarkSummonsElement(ccSkill* skillPtr, int level)
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -2998,7 +2978,7 @@ ccDarkSummonsElement::~ccDarkSummonsElement()
         delete[] m_elements;
     }
 }
-// Inferred inline API; the name is ours. Gives d the sign of v.
+// Returns d, negated if v < 0
 static inline float SignOf(float v, float d)
 {
     if (v < 0.0f) {
@@ -3007,7 +2987,7 @@ static inline float SignOf(float v, float d)
     return d;
 }
 
-// Picks the ball's spline control point: one of three directions around the target, or a random spot near the caster.
+// timeMode 0: around the target; else random near m_pos
 void ccDarkSummonsElement::CalcSplinePoint(BALL_T* ball)
 {
     int index;
@@ -3036,7 +3016,6 @@ void ccDarkSummonsElement::CalcSplinePoint(BALL_T* ball)
         break;
     }
 }
-// Inferred inline API; the name is ours. Evaluates a cubic Bezier curve through the VU0 matrix of its control points.
 static inline void BezierPoint(float* out, float* p0, float* p1, float* p2, float* p3, float t)
 {
     float b[4];
@@ -3057,7 +3036,7 @@ static inline void BezierPoint(float* out, float* p0, float* p1, float* p2, floa
     out[3] = 1.0f;
 }
 
-// Inferred inline API; the name is ours. Like BezierPoint, but takes world points and evaluates the curve in screen space.
+// BezierPoint on world points, via W2P and P2W
 static inline void BezierPointW(float* out, float* p0, float* p1, float* p2, float* p3, float t)
 {
     float b[4];
@@ -3079,7 +3058,7 @@ static inline void BezierPointW(float* out, float* p0, float* p1, float* p2, flo
     out[3] = 1.0f;
 }
 
-// Level 3 flies bats along their curves into the target; level 4 swings dark balls around the target until each explodes.
+// Level 3: bats fly in; level 4: dark balls swing, then explode
 void ccDarkSummonsElement::Main()
 {
     ELEMENT_T* elements = m_elements;
@@ -3215,7 +3194,6 @@ void ccDarkSummonsElement::Main()
     }
     }
 }
-// Starts up to num idle balls rising from the caster toward random points around the end point.
 void ccDarkSummonsElement::EntryBall(int num)
 {
     int index;
@@ -3274,7 +3252,6 @@ void ccDarkSummonsElement::EntryBall(int num)
         create++;
     }
 }
-// Launches a bat from the first free slot along a random curve toward the end point.
 void ccDarkSummonsElement::EntryBat()
 {
     int index = -1;
@@ -3334,7 +3311,7 @@ void ccDarkSummonsElement::EntryBat()
         m_batShockSE = 0;
     }
 }
-// Scatters rocks on a wide ring above the target; they later fall in pairs.
+// Scatters rocks far above the target; they fall in pairs
 ccSoilSummonsElement::ccSoilSummonsElement(ccSkill* skillPtr, int level)
 {
     ELEMENT_T* elements;
@@ -3394,7 +3371,7 @@ ccSoilSummonsElement::~ccSoilSummonsElement()
 {
     delete[] m_elements;
 }
-// Each rock waits out its interval, then accelerates toward its end point and shatters there.
+// Rocks wait, accelerate to the end point, then shatter
 void ccSoilSummonsElement::Main()
 {
     ELEMENT_T* elements = m_elements;
@@ -3477,7 +3454,7 @@ void ccSoilSummonsElement::Main()
         m_delFlag = 1;
     }
 }
-// Inferred inline API; the name is ours. Drops pos onto the ground below it; returns the hit check's result.
+// Drops pos to the ground; returns -1 if none
 static inline float GroundPos(float* out, float* pos, float h)
 {
     float sp[4];
@@ -3493,7 +3470,7 @@ static inline float GroundPos(float* out, float* pos, float h)
     return t;
 }
 
-// Plants the tree on the ground at the target; level 4 also readies 32 needles above it.
+// Tree on the ground at the target; level 4 adds 32 needles
 ccTreeSummonsElement::ccTreeSummonsElement(ccSkill* skillPtr, int level)
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -3586,7 +3563,7 @@ ccTreeSummonsElement::ccTreeSummonsElement(ccSkill* skillPtr, int level)
     ROOTS_T* roots = m_rootsTbl;
     float rot = 0.0f;
 
-    // Retail never advances roots, so only the first entry is placed.
+    // Retail bug: roots never advances; only entry 0 is set
     for (int i = 0; i < 8; i++) {
         sceVu0CopyVector(roots->pos, m_pos);
         roots->pos[0] += 100.0f * cosf(rot);
@@ -3607,7 +3584,7 @@ ccTreeSummonsElement::~ccTreeSummonsElement()
     m_gpLeaf->pauseFlag = 0;
     m_gpLeaf->ParticleKill();
 }
-// FAKEMATCH: AnimateFade with one result variable; retail's inlined copy here presets the result to 1.
+// FAKEMATCH: AnimateFade copy
 static inline int StepFade(ccAnimateObject* o)
 {
     int end = 1;
@@ -3631,7 +3608,7 @@ static inline int StepFade(ccAnimateObject* o)
     }
     return end;
 }
-// Grows the tree, then (level 4) fires its needles along curves into the target before fading out.
+// Tree grows; level 4 then fires its needles at the target
 void ccTreeSummonsElement::Main()
 {
     ccClump* tree = m_cmpTree;
@@ -3816,7 +3793,7 @@ void ccTreeSummonsElement::Main()
         break;
     }
 }
-// Level 3 drops eight stars from above the target; level 4 prepares eight star trails at the gate.
+// Level 3: eight falling stars; level 4: eight star trails
 ccGoblinSummonsElement::ccGoblinSummonsElement(ccSkill* skillPtr, int level)
 {
     float tpos[4];
@@ -3932,7 +3909,7 @@ ccGoblinSummonsElement::~ccGoblinSummonsElement()
         delete[] m_elements;
     }
 }
-// Level 3 drops stars onto the target; level 4 swings goblins along their curves and explodes them on arrival.
+// Level 3: stars drop; level 4: star trails curve in, explode
 void ccGoblinSummonsElement::Main()
 {
     int allEnd = 1;
@@ -4051,7 +4028,7 @@ void ccGoblinSummonsElement::Main()
     }
     }
 }
-// Releases up to n star trails from the gate toward random points around the end point.
+// Releases up to n star trails
 void ccGoblinSummonsElement::_EntryElement(int n)
 {
     int index;
@@ -4110,7 +4087,7 @@ void ccGoblinSummonsElement::_EntryElement(int n)
         star->m_gpTail->pauseFlag = 1;
     }
 }
-// Recolours the circle for the skill attribute; water keeps the base palette.
+// Water (0x8) keeps the base palette
 ccMagicCircleElement::ccMagicCircleElement(int attr)
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -4162,7 +4139,7 @@ ccMagicCircleElement::~ccMagicCircleElement()
 {
     delete m_cmpCircle;
 }
-// Grows and fades toward their limits, counting each finished ramp in m_status.
+// m_status[0] counts finished fades, [1] finished scales
 void ccMagicCircleElement::Draw()
 {
     ccClump* cmp = m_cmpCircle;
@@ -4248,7 +4225,7 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5111);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5112);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5113);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5172);
-// The hand fades in over six frames.
+// Fades in over six frames
 ccDarkHandElement::ccDarkHandElement()
 {
     ccStream* ccs = ccStream::GetCCSAdrs("particle");
@@ -4266,7 +4243,6 @@ ccDarkHandElement::~ccDarkHandElement()
 {
     delete m_hand;
 }
-// The hand rises out of the ground, settles, waits, then fades away.
 void ccDarkHandElement::Draw()
 {
     int cnt;
@@ -4473,7 +4449,7 @@ ccStarElement::~ccStarElement()
         m_gpTail->ParticleKill();
     }
 }
-// Draws the star and spins it a fifteenth of a turn per frame.
+// Spins 12 degrees per frame
 void ccStarElement::Draw()
 {
     float rot;
@@ -4513,7 +4489,6 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5745);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5746);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5747);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5748);
-// The dark mass starts at a random orientation.
 ccDarkElement::ccDarkElement()
 {
     ccStream* ccs = ccStream::GetCCSAdrs("particle");
@@ -4527,7 +4502,6 @@ ccDarkElement::~ccDarkElement()
 {
     delete m_cmpDark;
 }
-// Draws the dark mass and spins it about its Y and Z axes.
 void ccDarkElement::Draw()
 {
     ccClump* cmp = m_cmpDark;
@@ -4555,7 +4529,7 @@ ccThunderElement::~ccThunderElement()
 {
     delete m_bow;
 }
-// Jitters 18 joints between the start and end points, then draws one bow segment per revealed joint.
+// Jitters 18 joints; draws anmIndex bow segments
 void ccThunderElement::Draw()
 {
     CONNECTION_T* co;
@@ -4689,7 +4663,7 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5980);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5981);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5982);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5983);
-// Selects the ring model and its palette for an attribute or texture id.
+// Mode is a ring texture id
 void ccRingElement::SetModel(int Mode)
 {
     switch (Mode) {
@@ -4896,7 +4870,7 @@ ccRingElement::ccRingElement(float* VP, float* VR, float* VS, int Mode)
     sceVu0CopyVector(Scale, VS);
     Spoint[0] = Spoint[1] = Spoint[2] = Spoint[3] = 0.5f;
 }
-// A spreading ring grows by Spoint and fades by Tpoint each frame until it vanishes.
+// Grows by Spoint, fades by Tpoint per frame
 void ccRingElement::Draw()
 {
     float t;
@@ -4975,7 +4949,6 @@ ccSoilUpheavalElement::ccSoilUpheavalElement(int type)
     m_rock.Init((ccClumpChunk*)ccsc->GetChunkAdrsF(nameTbl[type], 0));
     SetFade(0.0f, 1.0f, 8.0f);
 }
-// The rock bursts out of the ground, settles, waits, then fades away.
 void ccSoilUpheavalElement::Draw()
 {
     ccClump* rock = &m_rock;
@@ -5060,7 +5033,6 @@ ccTreeUpheavalElement::ccTreeUpheavalElement(int type)
 ccTreeUpheavalElement::~ccTreeUpheavalElement()
 {
 }
-// The tree bursts out of the ground, settles, waits, then fades away.
 void ccTreeUpheavalElement::Draw()
 {
     int LIFTUP = 14;
@@ -5183,12 +5155,11 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6763);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6764);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6765_6AC510);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6766);
-// Same inline helper as the area units.
 inline void* GetSubst(ccAnm* anm, char* name)
 {
     return anm->GetSubstAdrsF(name, 0);
 }
-// Recolours the explosion's four parts with the attribute's palette variant.
+// Recolours the four parts by attribute
 ccExplodeElement::ccExplodeElement(int attr)
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -5270,7 +5241,7 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6876);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6877);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6878);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6879);
-// gp, vp, rp and fp hold the generation, motion, radius and fade parameters; types 0x86-0x8C pick a palette.
+// gp/vp/rp/fp: generation, motion, radius, fade parameters
 ccEnergyGrowElement::ccEnergyGrowElement(float* gp, float* vp, float* rp, float* fp, int type)
 {
     int n;
@@ -5306,7 +5277,6 @@ ccEnergyGrowElement::ccEnergyGrowElement(float* gp, float* vp, float* rp, float*
     if (type >= 0x86 && type <= 0x8C) {
         char* c[7] = { "CLT_x005", "CLT_x005c1", "CLT_x005c2", "CLT_x005c3", "CLT_x005c4", "CLT_x005c5", "CLT_x005c6" };
 
-        // FAKEMATCH: the unsigned cast keeps the index subtraction out of the table offset.
         cltStr = c[(unsigned int)(type - 0x86)];
     }
     if (cltStr) {
@@ -5321,7 +5291,7 @@ ccEnergyGrowElement::~ccEnergyGrowElement()
 {
     delete[] m_energyTbl;
 }
-// Each particle fades in, holds, then fades out while rising; new ones keep spawning while the element lives.
+// Particles fade in, hold, then fade out while rising
 void ccEnergyGrowElement::Draw()
 {
     ENERGY_T* tbl;
@@ -5401,7 +5371,7 @@ void ccEnergyGrowElement::Draw()
         m_delFlag = 1;
     }
 }
-// Starts n idle particles at random points on the generation ring, scaling speed and fade times by their random rates.
+// Starts n idle particles on the generation ring
 void ccEnergyGrowElement::_Entry(int n)
 {
     int i;
@@ -5466,7 +5436,6 @@ void ccEnergyGrowElement::_Entry(int n)
         }
     }
 }
-// The bubble fades in and grows tenfold over eight frames.
 ccBubbleElement::ccBubbleElement()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -5481,7 +5450,6 @@ ccBubbleElement::~ccBubbleElement()
 {
     delete m_bubble;
 }
-// The bubble animates through its patterns, then fades and shrinks away once fully grown.
 void ccBubbleElement::Draw()
 {
     ccEff* eff = m_bubble;
@@ -5517,7 +5485,6 @@ ccEffectElement* ccFallElementGenerate(ccSkill* skillPtr, int atr, int level)
 {
     ccEffectElement* eff;
 
-    // FAKEMATCH: the unsigned cast keeps the two masks from sharing a register.
     if (((unsigned int)atr & 0xFC) == 0x40) {
         eff = new ccThunderFallElement(skillPtr, level);
     }
@@ -5530,7 +5497,7 @@ ccEffectElement* ccFallElementGenerate(ccSkill* skillPtr, int atr, int level)
     }
     return eff;
 }
-// Spaces three tornado offsets evenly around the target.
+// Three offsets, 120 degrees apart
 ccTornadeElement::ccTornadeElement(ccSkill* skillPtr, int level)
 {
     float r;
@@ -5572,17 +5539,15 @@ void ccTornadeElement::Main()
         _Level4();
     }
 }
-// Inferred inline API; the name is ours.
 inline void ccTornadeElement::EntryRings(int index, ccSkillParam* param, int level)
 {
     effSkillTornadeRingsPos(m_tPos, m_offsets[index], param->type & 0xFC, level);
 }
-// Inferred inline API; the name is ours.
 inline void ccTornadeElement::EntrySmoke(int index, ccSkillParam* param, int level)
 {
     effSkillTornadeSmoke(m_tPos, m_offsets[index], param->type & 0xFC, level);
 }
-// Smoke rises at three columns, rings spin up, then the tornado strikes nine times.
+// Three smoke columns, rings, then nine strikes
 void ccTornadeElement::_Level3()
 {
     int START_1[4] = { 20, 25, 30, 35 };
@@ -5664,7 +5629,7 @@ void ccTornadeElement::_Level3()
         cameraShake(2, 2, 20, 2);
     }
 }
-// Like _Level3 with a fourth smoke column; only the last column spawns a ring, and the final rings play louder.
+// _Level3 with four columns; only the last spawns smoke
 void ccTornadeElement::_Level4()
 {
     int START_1[4] = { 20, 25, 30, 35 };
@@ -5992,7 +5957,7 @@ void ccThunderBoltElement::SetBreakPoint()
         tbl[i].breakPoint = abs(ccRand() & 7) + 5;
     }
 }
-// Each bolt is a chain of randomly bent segments from its spot; smoke rises at the start and bursts at the end.
+// Bolts are chains of randomly bent segments
 void ccThunderBoltElement::Draw()
 {
     int tempBre;

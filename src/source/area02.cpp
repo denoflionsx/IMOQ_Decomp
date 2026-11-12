@@ -140,10 +140,9 @@ EVENTAREA02::~EVENTAREA02()
     }
 }
 
-// The block fogs. The names are ours.
 inline void SetBlock0Fog()
 {
-    // FAKEMATCH: the dead blocks shift arena state for SetFog's float order.
+    // FAKEMATCH
     if (0) {
     }
     if (0) {
@@ -154,7 +153,7 @@ inline void SetBlock0Fog()
 
 inline void SetBlock1Fog()
 {
-    // FAKEMATCH: the empty block shifts arena state for SetFog's float order.
+    // FAKEMATCH
     {
     }
 

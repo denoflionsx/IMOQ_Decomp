@@ -12,7 +12,7 @@ class ccIBossEff;
 class ccLayer;
 class ccScFade;
 
-// The VU0 zero register, stored as a vector clear. The name is ours.
+// Stores vf0: (0, 0, 0, 1)
 inline void ClearVector(float* v)
 {
     __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v));
@@ -41,7 +41,7 @@ public:
     /* 0x30 */ sceVu0FVECTOR es;
     /* 0x40 */ float scaleTime;
 #ifdef ENTRYAFTERIMAGE_T_CTOR
-    // Provisional header boundary: boss08_b constructs its members with this; boss08 does not.
+    // Provisional: only boss08_b uses this constructor
 
     ENTRYAFTERIMAGE_T()
     {
@@ -325,7 +325,6 @@ public:
 }; /* size 0x29350 */
 typedef char check_size_ccBoss[sizeof(ccBoss) == 0x29350 ? 1 : -1];
 
-// Vtable pointer follows the members at 0x0C.
 class ccIBossEff {
 public:
     /* 0x00 */ unsigned char m_bEnabled;
@@ -342,7 +341,7 @@ public:
     virtual void Draw() = 0;
     virtual ~ccIBossEff();
 #else
-    virtual void Dummy0(); // not reconstructed yet
+    virtual void Dummy0(); // Placeholder virtual
 #endif
 
     static ccBossCam* cmn_bossCam;

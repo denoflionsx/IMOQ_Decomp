@@ -4,7 +4,7 @@
 #include "sifrpc.h"
 #include "string.h"
 
-// A negative semaphore identifies a no-wait request; result points into the caller's reply storage.
+// Negative sema means no-wait; result points to caller's reply storage
 #define FS_HEADER                                                                                                                                                        \
     int sema;                                                                                                                                                            \
     void* result;                                                                                                                                                        \
@@ -237,7 +237,7 @@ static FsWordBytes _fsversion;
 static char _sif_FsRcv_Data[64] __attribute__((aligned(64)));
 static FsPowerData _sif_FsPoff_Data __attribute__((aligned(64)));
 
-// The reply interrupt releases these no-wait request slots.
+// No-wait slots, released by the reply interrupt
 volatile int _sceFs_q[32] = { -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1 };
 static int _fs_init = 0;
 static int _fs_semid = -1;
@@ -861,7 +861,7 @@ int sceIoctl(int fd, int request, void* argp)
     int i;
     int result;
     struct SemaParam sema;
-    // FAKEMATCH: this overwritten initializer keeps the shared value 1 live across dispatch.
+    // FAKEMATCH: dead initializer
     rc = 1;
     iob = get_iob(fd);
     _sceFsWaitS(5);

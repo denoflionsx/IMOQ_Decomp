@@ -75,7 +75,7 @@ void ccThDemo(void* data)
         flg = 0;
         while (!flg) {
             tsm->Breath(1);
-            // FIXME: the call result assigned to the unused cnt local is unconfirmed.
+            // FIXME: unconfirmed that cnt takes this result
             cnt = open->Main();
             flg = cnt;
         }

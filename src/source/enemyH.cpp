@@ -259,7 +259,7 @@ void ccEnemyH::action()
     }
 }
 
-// FAKEMATCH: provisional declarations alter MWCC literal ordering.
+// FAKEMATCH
 void ccEnemyH::moveEH()
 {
     switch (actNum) {

@@ -58,7 +58,7 @@ typedef int wchar_t;
 #define MB_CUR_MAX __mb_cur_max
 #define cantwrite(fp) (((fp)->_flags & __SWR) == 0 || (fp)->_bf._base == 0 ? __swsetup(fp) : 0)
 #define __sferror(fp) ((fp)->_flags & __SERR)
-// Both 32-bit and 64-bit arguments occupy eight-byte EE argument slots.
+// EE argument slots are 8 bytes
 #define va_arg(ap, type) ({ char* __p = (char*)(ap); (ap) = __p + 8; *(type*)__p; })
 
 extern int __mb_cur_max;
@@ -341,7 +341,6 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
         case 'i':
             _uquad = SARG();
             if ((long)_uquad < 0) {
-
                 _uquad = -_uquad;
                 sign = '-';
             }
@@ -456,7 +455,6 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
                 cp = "(null)";
             }
             if (prec >= 0) {
-
                 char* p = memchr(cp, 0, prec);
 
                 if (p != NULL) {
@@ -504,7 +502,6 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
 
             cp = buf + BUF;
             if (_uquad != 0 || prec != 0) {
-
                 switch (base) {
                 case OCT:
                     do {
@@ -587,7 +584,6 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
         else {
             if (ch >= 'f') {
                 if (_fpvalue == 0) {
-
                     PRINT("0", 1);
                     if (expt < ndig || (flags & ALT) != 0) {
                         PRINT(decimal_point, 1);
@@ -625,7 +621,6 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
                         PRINT(cp, ndig - 1);
                     }
                     else {
-
                         PAD(ndig - 1, zeroes);
                     }
                 }
@@ -662,7 +657,6 @@ static char* cvt(struct _reent* data, double value, int ndigits, int flags, char
         mode = 3;
     }
     else {
-
         if (ch == 'e' || ch == 'E') {
             ndigits++;
         }

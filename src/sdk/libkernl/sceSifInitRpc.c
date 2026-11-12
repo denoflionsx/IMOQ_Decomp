@@ -49,7 +49,6 @@ typedef struct {
     sceSifServeData* server;
 } SifRpcCallPkt;
 
-// A source address, bind ID, or reply command occupies the same wire word, depending on the command.
 typedef struct {
     SifCmdHeader header;
     int recId;
@@ -96,7 +95,7 @@ typedef struct {
 typedef void (*SifCmdHandler)(void*, void*);
 
 static int _sceSifInitCheck __attribute__((aligned(8), section(".data"))) = 0;
-// Command and reply slots are cache-line aligned for SIF DMA.
+// Cache-line aligned for SIF DMA
 static SifRpcPkt _packet_buffer[32] __attribute__((section(".bss"), aligned(64)));
 static unsigned char _free_buffer[2048] __attribute__((section(".bss"), aligned(64)));
 static unsigned char _free_buffer2[2048] __attribute__((section(".bss"), aligned(64)));
@@ -421,7 +420,7 @@ static void _request_call(void* packet, void* data)
         q->end->next = sd;
     }
     q->end = sd;
-    // FAKEMATCH: retain the queue-tail store before the request reads.
+    // FAKEMATCH: store barrier
     __asm__ volatile("" : : : "memory");
     {
         unsigned int address = req->pktAddr;
@@ -457,7 +456,7 @@ int sceSifCallRpc(
     void* end_param
 )
 {
-    // FAKEMATCH: volatile views retain the slot-ID read and client publication order.
+    // FAKEMATCH: volatile view
     volatile sceSifClientData* vcd = cd;
     SifRpcTransferWire* pkt;
     struct SemaParam buf;
@@ -479,7 +478,6 @@ int sceSifCallRpc(
     pkt->pktAddr = (unsigned int)pkt;
     pkt->receiver = (unsigned int)cd;
     pkt->payload.call.server = (unsigned int)cd->serve;
-    // A shared send/receive buffer needs the larger cache writeback range.
     if ((mode & 2) == 0) {
         if (sendbuf == recvbuf) {
             sceSifWriteBackDCache(sendbuf, (ssize < rsize) ? rsize : ssize);
@@ -573,7 +571,7 @@ void sceSifRegisterRpc(sceSifServeData* sd, unsigned int sid, sceSifRpcFunc func
     DIntr();
     sd->next = 0;
     sd->link = 0;
-    // FAKEMATCH: these barriers retain the link clears, command store, and queue-head read order.
+    // FAKEMATCH: store barriers
     __asm__ volatile("" : : : "memory");
     sd->command = sid;
     __asm__ volatile("" : : : "memory");

@@ -40,7 +40,7 @@ public:
 }; /* size 0x2cc */
 typedef char check_size_ccUprollStr[sizeof(ccUprollStr) == 0x2cc ? 1 : -1];
 
-// A node of a circular doubly linked list.
+// Circular doubly linked list node
 class ccList2 {
 public:
     /* 0x00 */ ccList2* before;
@@ -67,7 +67,7 @@ public:
 }; /* size 0x8 */
 typedef char check_size_ccList2[sizeof(ccList2) == 0x8 ? 1 : -1];
 
-// The rolling strings over one character.
+// Rolling strings over one character
 class ccDamUprStr {
 public:
     /* 0x000 */ ccList2 list;

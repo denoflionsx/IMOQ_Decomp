@@ -32,7 +32,7 @@ float __ieee754_atan2f(float y, float x)
         return atanf(y);
     }
     m = ((hy >> 31) & 1) | ((hx >> 30) & 2);
-    // EE zero handling includes subnormal operands.
+    // EE treats subnormals as zero
     if (iy <= 0x007FFFFF) {
         switch (m) {
         case 0:

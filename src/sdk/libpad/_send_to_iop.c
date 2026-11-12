@@ -112,7 +112,7 @@ int scePadInit(int mode)
     int major;
     int i;
 
-    // Inferred: a compile-time frame-size check. The branch folds away, but GCC 2.9 still emits its literal.
+    // Dead size check; its string is still emitted
     if (sizeof(PadDmaFrame) != 128) {
         printf("libpad: tPadDma Structure Invalid\n");
         return 0;
@@ -220,7 +220,6 @@ int scePadPortOpen(int port, int slot, void* addr)
         return 0;
     }
     PadInfo[port][slot].opened = 1;
-    // The reply slot is read as a pointer, not through the int array.
     PadInfo[port][slot].iopBuf = *(PadCommand**)&buffer[5];
     PadInfo[port][slot].dmaArea = addr;
     cmd = &dma_iop_data[port][slot];
@@ -256,7 +255,7 @@ static PadDmaFrame* scePadGetDmaStr(int port, int slot)
 {
     PadDmaFrame* p = PadInfo[port][slot].dmaArea;
     int newer;
-    // Both DMA frames must be visible before comparing their sequence numbers.
+    // Sync both frames before comparing sequence numbers
     SyncDCache(p, p + 2);
     newer = p[0].frame < p[1].frame;
     return &p[newer];

@@ -3,7 +3,7 @@
 
 #include "string.h"
 
-// Doug Lea's public-domain malloc 2.6.4 chunk and clearing interface.
+// Doug Lea's public-domain malloc 2.6.4
 
 typedef unsigned int INTERNAL_SIZE_T;
 

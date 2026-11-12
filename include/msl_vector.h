@@ -1,11 +1,11 @@
-// Partial MSL vector reconstruction. Pointer vectors share the unsigned-int __vector_pod implementation.
+// Partial MSL vector; pointer vectors share the unsigned-int __vector_pod
 #ifndef MSL_VECTOR_H
 #define MSL_VECTOR_H
 
 #include "stdlib.h"
 
 struct __sFILE;
-// newlib's per-thread state: only the standard streams.
+// Minimal newlib _reent: standard streams only
 struct _reent {
     int _errno;
     __sFILE* _stdin;
@@ -16,7 +16,6 @@ extern "C" _reent* _impure_ptr __attribute__((section(".data")));
 extern "C" int fprintf(__sFILE* fp, const char* fmt, ...);
 
 namespace std {
-
 template <class T> class allocator { };
 
 template <class T, class Allocator> class __vector_pod {
@@ -73,7 +72,7 @@ public:
     }
 };
 
-// Four-byte POD and pointer vectors.
+// Only four-byte POD and pointer elements
 template <class T> class vector : public __vector_imp<T> {
 public:
 #ifdef MSL_VECTOR_INSERT
@@ -115,7 +114,6 @@ public:
         this->insert(__vector_pod<unsigned int, allocator<unsigned int> >::end(), 1, (const unsigned int&)x);
     }
 };
-
 }
 
 #endif

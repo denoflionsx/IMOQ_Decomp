@@ -80,7 +80,6 @@ void ccEnemyInfluence(ccChar* ch)
     }
 }
 
-// Animation note handler for the enemy whose notes are being processed.
 void ccEnemyCheckNote(ccAnmNote* note)
 {
     ccEnemy* ene;
@@ -158,7 +157,7 @@ ccEnemy::ccEnemy()
     clearSkillList();
 }
 
-// Runs one frame. Returns 1 once the enemy has been released or drained.
+// Returns 1 when the enemy should be deleted
 unsigned char ccEnemy::main()
 {
     mycon = &condition;
@@ -232,7 +231,6 @@ unsigned char ccEnemy::freeze()
 
 typedef void (*ccNoteFunc)(ccAnmNote*);
 
-// Inferred inline APIs; their names are ours.
 inline void* GetChunk(ccStream* s, char* name)
 {
     return s->GetChunkAdrsF(name, 0);
@@ -243,7 +241,6 @@ inline ccNoteFunc& NoteFunc(ccAnm* a)
     return a->funcNoteProcess;
 }
 
-// Builds the clump and animation; middle bosses also get a second set from ccsc2.
 void ccEnemy::initEnemyCCS(ccEntry* ent)
 {
     int bid;
@@ -369,8 +366,6 @@ void ccEnemy::clearConditionEnemy()
     ClearConditionEffect();
 }
 
-// Raises crisisRate as the target closes inside atkRangeA.
-// checkEnemy calls it out of line, although -inline auto would expand it.
 #pragma dont_inline on
 void ccEnemy::checkCrisisRate()
 {
@@ -398,7 +393,6 @@ void ccEnemy::checkCrisisRate()
 }
 #pragma dont_inline reset
 
-// Returns whether the skill target can still be affected; skill 180 may target the dead.
 inline unsigned char ccEnemy::checkSkillTarget(ccChar* t)
 {
     if (ccCheckTarget(t) == 0) {
@@ -410,7 +404,7 @@ inline unsigned char ccEnemy::checkSkillTarget(ccChar* t)
     return 1;
 }
 
-// Refreshes the base and target direction and distance in plane coordinates.
+// Updates base and target direction and distance
 void ccEnemy::checkEnemy()
 {
     float mp[4];
@@ -478,7 +472,6 @@ void ccEnemy::routineEnemy()
     }
 }
 
-// Inferred inline APIs; the names are ours.
 inline ccChar* PersonOf(ccChar* c)
 {
     return c->affectPerson;
@@ -499,7 +492,7 @@ static inline short Param0Of(ccChar* character)
     return character->affectParam[0];
 }
 
-// Applies a queued affect (damage, healing, SP changes). Returns 1 for affect 13.
+// Returns 1 for affect 13 (drain)
 unsigned char ccEnemy::affectEnemy()
 {
     signed short nhp;
@@ -610,8 +603,7 @@ unsigned char ccEnemy::affectEnemy()
     return 0;
 }
 
-// Moves along mdirc at speed, retrying with a narrower hit body and a turned
-// direction while the body collides, then steers away from the obstruction.
+// On collision, retries narrower and turned, then steers away
 void ccEnemy::moveEnemy()
 {
     int correctRate;
@@ -765,7 +757,7 @@ void ccEnemy::moveEnemy()
     sceVu0CopyVector(bodyHit.pos, pos);
 }
 
-// Changes the animation when anmNum changes and sets its speed, in 1/256 frame units.
+// Animation speed in 1/256 frame units
 void ccEnemy::animEnemy()
 {
     char anmName1[30];
@@ -776,7 +768,7 @@ void ccEnemy::animEnemy()
     signed short lact;
 
     if (anmNumOld != anmNum) {
-        // The cast makes MWCC compute the destination before the source, as retail does.
+        // Cast is needed to match
         strcpy((char*)anmName1, anmTbl[anmNum]);
         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmName1, 0), 0);
         if (ccs2Flag) {
@@ -883,7 +875,6 @@ void ccEnemy::dispEnemy()
     Draw();
 }
 
-// Default action state machine, indexed by actNum.
 void ccEnemy::defaultThink()
 {
     if (0.0f != tParam->atkRangeA && (actCnt & 3) == 1 && actNum != 6) {
@@ -1053,7 +1044,7 @@ void ccEnemy::defaultThink()
     }
 }
 
-// Overrides the current action for range limits, conditions, damage and death.
+// Overrides the action for range, conditions, damage, death
 void ccEnemy::interruptThink()
 {
     if (targetFlag && actNum != 6 && targetDist > tParam->viewRange) {
@@ -1170,7 +1161,6 @@ void ccEnemy::interruptThink()
     }
 }
 
-// Spawns the drained form of this enemy at its position.
 void ccEnemy::entryDrainEnemy()
 {
     ccChar* ch;
@@ -1217,7 +1207,6 @@ void ccEnemy::startSkill()
 void ccEnemy::affectSkill()
 {
     if (checkSkillTarget(skillTarget) != 0 && ccSkillRangeCheck(skillParam, targetDist)) {
-        // FAKEMATCH: the redundant cast changes argument evaluation order.
         ccSkillDamage(this, (ccChar*)skillTarget, skillParam, 0);
     }
 }
@@ -1240,7 +1229,6 @@ void ccEnemy::clearSkillList()
     skillNum = 0;
 }
 
-// Builds the usable skill list from the animation table and skill parameters.
 void ccEnemy::initSkillList()
 {
     int num;
@@ -1319,7 +1307,6 @@ void ccEnemy::initSkillList()
     setSkillRate();
 }
 
-// Splits the selection rate evenly, then weights it by skill.
 void ccEnemy::setSkillRate()
 {
     ccEnemySkill* lst;
@@ -1364,8 +1351,7 @@ void ccEnemy::setSkillRate()
     }
 }
 
-// Refreshes each entry's interrupt, range, cost and usable flags and picks its
-// target. Returns the number of usable entries.
+// Returns the usable entry count
 int ccEnemy::checkSkillList()
 {
     ccEnemySkill* lst;
@@ -1507,8 +1493,7 @@ unsigned char ccEnemy::checkSkillRange(ccChar* ch, float range)
     return ret;
 }
 
-// Picks a skill target by the skill's target type: the weakest enemy below half
-// life, the first affected enemy, or the player with the lowest tolerance.
+// Weakest enemy under half life, first eligible enemy, or least tolerant player
 ccChar* ccEnemy::selectSkillTarget(int sid, ccSkillParam* spp)
 {
     ccTolerance* tot;
@@ -1560,8 +1545,7 @@ ccChar* ccEnemy::selectSkillTarget(int sid, ccSkillParam* spp)
     return ret;
 }
 
-// Picks the next attack. Charm and confusion force the basic attack; an interrupt
-// skill takes priority; otherwise the choice is weighted by percentage.
+// Charm/confusion force the basic attack; interrupt skills go first
 unsigned char ccEnemy::selectAttack()
 {
     ccEnemySkill* lst;
@@ -1653,14 +1637,13 @@ void ccEnemy::clearTarget()
     targetDirc = mdirc[2] = dirc[2];
 }
 
-// FAKEMATCH: the inline result temp colors tt after the scratchpad pointer.
+// FAKEMATCH: inline temp
 inline ccChar* NextPc(ccChar* c)
 {
     return c->cmndLink;
 }
 
-// Chooses a player target. lttype 0 picks the nearest player in view range,
-// 1 the lowest HP and 2 the lowest level. Charm and confusion override it.
+// lttype 0: nearest in view; 1: lowest HP; 2: lowest level
 unsigned char ccEnemy::selectTarget(int lttype)
 {
     class S1 {
@@ -1914,8 +1897,7 @@ void ccEnemy::actEscape()
     actEscape(escType, escReduce);
 }
 
-// Flees from the target; escType picks how the move and turn are damped.
-// The explicit this-> on actEscapeX sets MWCC's float-argument order for the escType 0 actMove.
+// escType selects the damping; explicit this-> is needed to match
 void ccEnemy::actEscape(int escType, float escReduce)
 {
     float crisisDirc;
@@ -1968,8 +1950,7 @@ void ccEnemy::actEscape(int escType, float escReduce)
         break;
     }
 }
-// Escape for race 0: flee faster and wider as crisisRate rises.
-// The explicit this-> spellings set MWCC's float-argument order for actFollow and actMove.
+// Escape for raceId 0; explicit this-> is needed to match
 void ccEnemy::actEscapeX()
 {
     float crisisDirc;
@@ -2012,4 +1993,3 @@ void ccEnemy::actEscapeX()
     crisisDirc = ccPiLimit(crisisDirc + lp);
     actMove(crisisDirc, 0.2f, crisisDirc, 0.5f, crisisSpeed, crisisRate, 2.0f);
 }
-

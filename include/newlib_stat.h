@@ -3,7 +3,7 @@
 
 struct _reent;
 
-// Newlib's non-SVR4 stat layout with the EE's 64-bit long and time_t.
+// Newlib non-SVR4 layout; EE long and time_t are 64-bit
 struct stat {
     /* 0x00 */ short st_dev;
     /* 0x02 */ unsigned short st_ino;

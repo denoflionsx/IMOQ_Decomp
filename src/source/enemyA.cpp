@@ -296,7 +296,7 @@ void ccEnemyA::think()
     defaultThink();
 }
 
-// FAKEMATCH: provisional declarations alter MWCC literal ordering.
+// FAKEMATCH
 void ccEnemyA::action()
 {
     int le;

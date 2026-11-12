@@ -1,7 +1,7 @@
 #include "source/namemsg.h"
 #include "source/walltbl.h"
 
-// Wallpapers 49-51 are the original (unlockable) ones.
+// Unlockable wallpapers
 int ORIGINAL_WALL_1 = 49;
 int ORIGINAL_WALL_2 = 50;
 int ORIGINAL_WALL_3 = 51;

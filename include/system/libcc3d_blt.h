@@ -27,10 +27,10 @@ public:
     /* 0x28 */ ccBltGrpTexList* texRoot;
     /* 0x2C */ ccBltGrpClutList* clutRoot;
     /* 0x30 */ ccBltGrpChunk* next;
-    /* 0x34 */ int unk34; // Unknown field; retail size is 0x38.
+    /* 0x34 */ int unk34; // Unknown; needed for size 0x38
 
 #ifdef LIBCC3D_IMPL
-    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    // FAKEMATCH: visibility guard
     static ccBltGrpChunk* root;
 
     ccBltGrpChunk(ccChunkIndex* index)

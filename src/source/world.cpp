@@ -582,8 +582,7 @@ char* tobjAnm[5] = {
     (char*)lit2311_6F5C28,
     (char*)lit2312_6F5C38,
 };
-// Minimap icon atlas rectangles and anchors per field type. The field-type 4 (L) set and
-// the unused dungeon icons are discarded in retail, so their values are unknown.
+// Minimap icon rects and anchors per field type; type 4 (L) stripped
 static FIELDMAPICON FA_KEYOBJECT[2] = {
     { 114, 12, 18, 18, 9, 9 },
     { 132, 12, 18, 18, 9, 9 },
@@ -842,9 +841,7 @@ char* field_c_etcObj[3] = {
     (char*)lit2318_6F5CE0,
 };
 
-
-// Converts a field cell index to a minimap pixel coordinate across the two map halves.
-// Inferred inline API; the name is ours.
+// Field cell to minimap pixel, across both map halves
 static inline int MiniMapPos(int m, int* pos)
 {
     if (m >= 40) {
@@ -888,7 +885,6 @@ void WORLD::DrawKeyObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, flo
         }
     }
 }
-
 
 void WORLD::DrawSubObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, float rate)
 {
@@ -955,7 +951,7 @@ void WORLD::DrawLakeOnMiniMap(int subx, int suby, int* xpos, int* ypos)
         x = 160 - x;
         y = fobj2[water]->wp[1] / 300.0f;
         for (i = 0; i < 9; i++) {
-            // The cast keeps 80 and 9 separate, as retail computes them.
+            // Cast keeps 80 and 9 separate
             minimap->SetDrawPos(x + (int)(subx - 80) - 9 + posofs[i * 2], y + suby - 9 + posofs[i * 2 + 1]);
             minimap->SetCenter(0.0f, 0.0f);
             minimap->MakePacket(0, 1);
@@ -1186,8 +1182,7 @@ extern char* mapmsg[2];
 unsigned char ccCheckFountain();
 void ccRotate(float& rot, float rad);
 
-// FAKEMATCH: retail had Global CSE on yet recomputes subx * 2 for every use. The optimizer is off,
-// and px/py reproduce the shared xpos[1]/ypos[1] addresses.
+// FAKEMATCH: optimizer off
 #pragma global_optimizer off
 void WORLD::DrawMiniMap()
 {
@@ -1204,7 +1199,7 @@ void WORLD::DrawMiniMap()
     int* py;
     static float r = 0.0f;
     static float alpharate = 0.7f;
-    // FAKEMATCH: a code-free typedef that only shifts compiler state so the two 1.0f Disp arguments load in retail order.
+    // FAKEMATCH
     typedef int KnobT;
 
     if (worldman->fieldMapMode != 2) {
@@ -2837,13 +2832,11 @@ inline void SetBgColor(ccSystem* sys, unsigned int color)
     *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
-// The field minimap window. Inferred inline API; the name is ours.
 inline void SetMapFrame(ccLayer* l)
 {
     l->view[0].SetFrame(340.0f, 28.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
-// Layer setters for the map masks and the font. Inferred inline APIs; the names are ours.
 static inline void SetMaskLayer(ccMask* m, ccLayer* l)
 {
     m->layer = l;
@@ -2854,8 +2847,7 @@ static inline void SetKanjiLayer(ccKanji* k, ccLayer* l)
     k->layer = l;
 }
 
-// Prelights a clump's objects once so their vertex colors carry the field light.
-// Inferred inline API; the name is ours.
+// Bakes the field light into vertex colors
 inline void CalcClumpVertexColor(float* amb, ccStream* ccs, char* name, ccDistantLight* light)
 {
     ccClump* clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
@@ -3135,8 +3127,6 @@ void WORLD::SetSmoke2d(int i)
     smoke2d[i].speedY -= 10;
 }
 
-// Inferred inline helpers; the names are ours.
-// Rounds a field coordinate down to the even grid.
 static inline int EvenOf(int v)
 {
     v /= 2;
@@ -3144,16 +3134,13 @@ static inline int EvenOf(int v)
     return v;
 }
 
-// Tests the square of mount chips at (x, y) that spans `half` chips each way.
 static inline int CheckMountSquare(FIELD* f, int x, int y, int half)
 {
     return f->CheckMount(x, y, x + half, y + half);
 }
 
-// Raises a FRACTAL2 patch somewhere CheckMount allows; gives up after 100 tries.
-// The patch is placed on even grid coordinates and marked in the 40x40 mnt grid.
-// FAKEMATCH: dead-assignment elimination removes EvenOf's parameter copies once they are unused. Left in, they are
-// merged with x and y, which then lose their saved registers to i and j.
+// Up to 100 tries; even grid coordinates
+// FAKEMATCH: dead-assignment pragma
 #pragma opt_dead_assignments on
 int WORLD::MakeHill(int size)
 {
@@ -3445,7 +3432,7 @@ found:
         Duplicate__5ccObjFUi(obj, 0x2000);
     }
 }
-// VU0 conversion to signed 12-bit fixed point.
+// VU0 float to signed 12-bit fixed point
 inline long Ftoi12(float f)
 {
     long fixed_point;
@@ -3456,7 +3443,7 @@ inline long Ftoi12(float f)
     return fixed_point;
 }
 
-// The UV variant truncates to the 16-bit texture offset.
+// Truncated to the 16-bit texture offset
 inline unsigned short Ftoi12UV(float f)
 {
     long fixed_point;
@@ -3467,7 +3454,6 @@ inline unsigned short Ftoi12UV(float f)
     return fixed_point;
 }
 
-// Inferred inline APIs; the names are ours.
 inline void ObjSetUV(ccObj* o, int u, int v, ccMaterialChunk* check, int mask)
 {
     if (o->model) {
@@ -3542,7 +3528,6 @@ void WORLD::DrawBG()
     ccLayer::active = worldman->bgLayer[0];
 }
 
-// Inferred inline helper; the name is ours.
 static inline int WrapChip(int n)
 {
     int r;
@@ -3761,14 +3746,13 @@ void WORLD::DrawSnow()
     }
 }
 
-
 #include "system/system.h"
 
 extern short camID;
 void cameraGetPos(float* pos, int id);
 int effSmoke(float* pos, float* speed, float scale, int life, int id, unsigned short f_in, unsigned short f_out);
 
-// Stores VU0's constant vf0, (0, 0, 0, 1). The name is ours.
+// Stores vf0: (0, 0, 0, 1)
 static inline void ClearVector(float* v)
 {
     __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v));
@@ -3956,7 +3940,6 @@ void cameraGetRot(float* rot, int id);
 void cameraGetRot2(float* rot, int id);
 void waterUVModifi(ccObj* obj);
 
-// Inferred inline APIs; the names are ours.
 inline void GetWorldPos(ccCoord* c, float* p)
 {
     c->UpdateLWMatrix();
@@ -3970,7 +3953,6 @@ inline void SetWorldPos(ccCoord* c, float* p)
     c->matCalcSW = 1;
 }
 
-// Inferred inline API; the name is ours.
 inline void SetLocalTp(ccCoord* c, float t)
 {
     c->localtp = t;
@@ -4169,8 +4151,7 @@ void WORLD::SetCenter(float x, float y)
     ofs_y = y;
     field->mx = x / 600.0f;
     field->my = y / 600.0f;
-    // FAKEMATCH: never read. Retail forms both cell offsets as values, which needs a later access to the same
-    // members; what the original derived from them is unknown.
+    // FAKEMATCH: never read
     addx = field->mx;
     addy = field->my;
     for (i = 0; i < 40; i++) {
@@ -4205,7 +4186,7 @@ void WORLD::AddCenter(float x, float y)
     }
 }
 
-// Returns the terrain height under a world position, or -500 over a blocked cell.
+// Returns -500 over a blocked cell
 float WORLD::GetHeight(float xpos, float ypos)
 {
     float x;
@@ -4871,7 +4852,6 @@ void WORLD::SetSubObject(FOBJECT_TABLE* tbl, int loop)
     }
 }
 
-// Inferred helper; places a coordinate frame at a translation.
 inline void ccSetCoordTrans(ccCoord* coord, float* pos)
 {
     sceVu0UnitMatrix(coord->matrix);
@@ -5093,7 +5073,6 @@ void WORLD::SetHackFlag(int f)
 {
     isHacked = f;
 }
-
 
 void ccSeOn3D(int code, float* pos);
 int effSmoke(float* pos, float* speed, float scale, int life, int id, unsigned short f_in, unsigned short f_out);

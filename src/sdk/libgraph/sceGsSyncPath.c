@@ -28,7 +28,7 @@
 
 int sceGsSyncPath(int mode, unsigned short timeout)
 {
-    // Retail ignores timeout and shares one polling budget across all five stages.
+    // Retail ignores timeout; one budget for all five stages
     unsigned int count = 0;
     int result;
     int status;
@@ -68,7 +68,7 @@ int sceGsSyncPath(int mode, unsigned short timeout)
         }
         return 0;
     }
-    // Busy bits: VIF1 DMA, GIF DMA, VIF1, VU1, GIF.
+    // Busy bits: VIF1 DMA, GIF DMA, VIF1, VU1, GIF
     result = 0;
     if (*D1_CHCR & 0x100) {
         result |= 1;

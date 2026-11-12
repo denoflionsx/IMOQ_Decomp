@@ -331,8 +331,7 @@ EVENTAREAB0::~EVENTAREAB0()
     }
 }
 
-// A float as a 12-bit fixed-point integer, by the VU0, as in tobj.cpp. The
-// name is ours.
+// Fixed point, 12 fraction bits
 inline long Ftoi12(float f)
 {
     long i;

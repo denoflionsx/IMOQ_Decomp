@@ -32,7 +32,7 @@
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
-// Only the members this file uses.
+// Only what this file uses
 class ccAIEntry {
 public:
     /* 0x00 */ short id;
@@ -77,13 +77,12 @@ public:
 
 typedef char check_size_ccAI[sizeof(ccAI) == 0x260 ? 1 : -1];
 
-// The name is ours.
 inline void StopLattice(ccLattice* l)
 {
     l->cFlag = 1;
 }
 
-// The first five floats form WORLD_MAN::SetCharPosition's input/output record.
+// First five floats: WORLD_MAN::SetCharPosition's in/out record
 class STPOS {
 public:
     /* 0x00 */ float type;
@@ -138,7 +137,7 @@ int ccAISysMsgSend(int name, short sender, unsigned short receiver, unsigned sho
 
 ccSPC ccSpcManager;
 STPOS StartPos[5];
-// The small-BSS variables stay assembly until their layout is reconstructed.
+// Small BSS is still assembly; layout unresolved
 extern int partyStrategy;
 extern unsigned char spcConditionEffectFlag;
 extern int spcMotherFlag;
@@ -246,7 +245,6 @@ void ccSpcChar::SetActNumOld(int n)
 }
 void ccMakeModelName(char* name, char* file, int cmd);
 
-// Inferred inline API; the name is ours.
 static inline void SetWeaponOf(ccSpcParam* p, short w)
 {
     p->equipment.weapon = w;
@@ -583,7 +581,6 @@ int ccSpcChar::CheckAction(int actType)
     }
     return 0;
 }
-// Inferred inline accessor; original name unknown.
 inline ccCharBaseParam* ccChar::GetBaseParam()
 {
     return base;
@@ -733,7 +730,6 @@ void ccSpcChar::ConditionAdjustment()
 }
 extern unsigned int hitResultCharType;
 
-// Inferred helper; the XY length of a screen-relative position.
 inline float PlaneLength(float* p)
 {
     float v[4];
@@ -967,7 +963,6 @@ int ccSPC::CheckSpc(int spcID)
     }
     return -1;
 }
-// The first unused registry slot, or -1. The name is ours.
 inline int FreeSlot(ccSPC* spc)
 {
     int i;
@@ -1094,7 +1089,6 @@ void ccSPC::ChangeBoots(int listNum, int newBootsID)
         rp->equip.leg = newBootsID;
     }
 }
-// Inferred helper; loads and returns a registry member's weapon stream.
 inline ccStream* LoadWeaponCcs(ccSPCRegistry* rp, int weaponID)
 {
     ccEquipmentParam* ep;
@@ -1169,7 +1163,6 @@ void ccSPC::ClearReserveWeapon(int listNum)
     rp->oldWeapon = -1;
     rp->weaponNew = 0;
 }
-// Inferred party setter; its original name is unknown.
 inline void SetPartyMemberChar(int index, ccChar* character)
 {
     ccPartyManager.memberChar[index] = character;
@@ -1239,7 +1232,6 @@ void ccGetStartPositions(int f1, int f2, int f3)
         }
     }
 }
-// Inferred registry loader.
 inline void LoadRegistry(ccSPC* manager, int listNum)
 {
     ccSPCRegistry* rp;
@@ -1252,7 +1244,6 @@ inline void LoadRegistry(ccSPC* manager, int listNum)
     rp->weapon = ccStream::GetCCSAdrs(ccGetJobWeaponParam(ccGetCharParam(rp->id)->job, rp->equip.weapon)->ccsname);
 }
 
-// Inferred registry ID accessor.
 inline int RegistryIDOf(ccSPC* manager, int listNum)
 {
     return manager->registry[listNum].id;
@@ -1288,7 +1279,6 @@ void ccSPC::Reboot()
 void ccSPC::DeleteNoPartyMember()
 {
 }
-// Inferred helper; the AI message ID of a character, or -1 without AI.
 inline int AIMsgIdOf(ccSpcChar* c)
 {
     int id;
@@ -1302,7 +1292,6 @@ inline int AIMsgIdOf(ccSpcChar* c)
     return id;
 }
 
-// Inferred helper, the counterpart of StopLattice.
 inline void ResetLattice(ccLattice* l)
 {
     l->iNum = 0;
@@ -1356,7 +1345,6 @@ void ccSPC::Wakeup()
     }
     ccAISysMsgSend(0x1000E, -1, AIMsgIdOf(registry[0].charPtr), 0xFFFF, 0, 15);
 }
-// The name is ours.
 inline int InBattle()
 {
     return game->inBattle;
@@ -1468,7 +1456,6 @@ ccChar* ccSpcGetCharPtr(int n)
 {
     return ccSpcManager.registry[n].charPtr;
 }
-// Inferred helper, the load counterpart of DelBodyCcs.
 inline ccStream* LoadBodyCcs(int spcID)
 {
     if (spcID < 0) {
@@ -1482,7 +1469,6 @@ inline ccStream* LoadBodyCcs(int spcID)
 
 #pragma push
 #pragma inline_depth(2)
-// Inferred equipment loader.
 inline void LoadSpcEquipment(int spcID, int listNum)
 {
     ccSPCRegistry* rp;
@@ -1723,7 +1709,6 @@ void ccAddBattleAbility(ccBattleAbility*, ccBattleAbility*, int, int);
 void ccAddAttribute(ccAttribute*, ccAttribute*, int, int);
 void ccAddTolerance(ccTolerance*, ccTolerance*, int, int);
 
-// Inferred helpers, as in common.cpp.
 inline int CheckPartyMemberFlag(ccSaveData* data, int member)
 {
     return data->partyMemberFlag & (1 << member);

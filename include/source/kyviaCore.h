@@ -80,7 +80,7 @@ public:
     /* 0x2959C */ int MovePattern;
 
     kyviaCore();
-    // Overrides in vtable order.
+    // Overrides in vtable order
     ~kyviaCore();
     void Main();
     void Affect();

@@ -10,7 +10,7 @@
 
 class ccLayer;
 
-// Direct entry to the sysmem allocator; the link copy exports it.
+// sysmem's static allocator; the link copy exports it
 void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int flag);
 void _ccFree(void* adrs);
 
@@ -29,8 +29,7 @@ public:
     /* 0x20 */ unsigned char dupFlag;
 
 #ifdef LIBCC3D_IMPL
-    // libcc3d was built against an earlier ccBltData: default construction,
-    // ccFree, and the global operator delete.
+    // libcc3d was built with an older ccBltData
     ccBltData()
     {
     }
@@ -41,12 +40,11 @@ public:
         }
     }
 
-    // Points both transfer addresses at one VRAM block. The name is ours.
     void SetBuffAdrs(short adrs)
     {
         bitbltbuf.DBP = bitbltbuf.SBP = adrs;
     }
-    // Queues the upload unless the data is already resident in VRAM. The names are ours.
+    // Skips data already in VRAM
     void MakePacketLoadData(ccLayer* layer, int num, _sceDmaTag* tag)
     {
         if (~flag & 2) {

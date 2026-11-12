@@ -57,7 +57,7 @@ int __sfvwrite(register struct __sFILE* fp, register struct __suio* uio)
         do {
             GETIOV(;);
             w = fp->_w;
-            // String streams consume all input even when only a prefix fits.
+            // String streams accept all input, storing what fits
             if (fp->_flags & __SSTR) {
                 if (len < w) {
                     w = len;

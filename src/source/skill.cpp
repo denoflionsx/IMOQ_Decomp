@@ -1697,7 +1697,6 @@ int ccSkillHold(ccChar* caster, float* tPos, int tType, ccSkillParam* skillParam
     return result;
 }
 
-// Inferred inline API; the name is ours.
 static inline void CopyCharPosP(float* d, ccChar* c)
 {
     sceVu0CopyVector(d, c->posP);
@@ -2402,7 +2401,7 @@ void ccSkill::RecoverySystem()
     }
 }
 
-// Retail DWARF omits START because it is fully propagated.
+// START is absent from retail's locals
 void ccSkill::TornadoSystem()
 {
     int START;
@@ -2742,8 +2741,6 @@ void ccSkill::ConvergenceSystem()
     }
 }
 
-// Inferred inline API; the name is ours. Retail's allocator weighs the index's four stores one inline level deep,
-// which keeps the index and its generator out of the spill candidates.
 inline void UpheavalGeneratorIndex(int type, int& n)
 {
     switch (type) {
@@ -2887,8 +2884,7 @@ void ccSkill::UpheavalSystem()
         }
     }
     if ((level < 3 && count == TC1 + sc) || (level == 2 && count == TC2 + sc)) {
-        // FAKEMATCH: these locals only set the order in which the call's four saved arguments are colored
-        // (target, type, id, creator); retail's debug records list none.
+        // FAKEMATCH: coloring locals
         ccChar* cr;
         ccChar* tg;
         int tt;

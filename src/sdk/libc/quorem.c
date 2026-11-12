@@ -47,7 +47,7 @@ static int quorem(_Bigint* b, _Bigint* S)
     sxe = sx + --n;
     bx = b->_x;
     bxe = bx + n;
-    // The estimate never exceeds the quotient; a final subtraction corrects it.
+    // Never exceeds the true quotient; corrected below
     q = *bxe / (*sxe + 1);
     if (q) {
         borrow = 0;
@@ -103,9 +103,8 @@ static int quorem(_Bigint* b, _Bigint* S)
     }
     return q;
 }
-// Modes 0/1 produce a shortest representation; 2/4 limit significant digits,
-// and 3/5 limit decimal places. Modes 6-9 disable the floating-point fast path.
-// The reentrant result buffer is reused by the next conversion.
+// Modes: 0/1 shortest, 2/4 digits, 3/5 decimals, 6-9 no fast path
+// Result buffer is reused by the next call
 char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, int* sign, char** rve)
 {
     int bbits, b2, b5, be, dig, i, ieps, ilim, ilim0, ilim1, j, j1, k, k0, k_check, leftright, m2, m5, s2, s5, spec_case, try_quick;
@@ -162,7 +161,7 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
         i -= (Bias + (P - 1) - 1) + 1;
         denorm = 1;
     }
-    // Estimate floor(log10(d)); exact comparisons correct the possible overestimate.
+    // Estimates floor(log10(d)); may be one too high
     ds = (d2.d - 1.5) * 0x1.287a7636f4361p-2 + 0x1.68a288b60c8b3p-3 + i * 0.301029995663981;
     k = (int)ds;
     if (ds < 0. && ds != k) {

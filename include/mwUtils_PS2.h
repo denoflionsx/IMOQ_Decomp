@@ -11,7 +11,7 @@ typedef struct ExceptionTableIndex {
     /* 0x8 */ char* exception_table;
 } ExceptionTableIndex; /* size 0xc */
 
-// Linker symbols: the main program's static initializers and exception table.
+// Linker symbols for the main program
 extern void (*__static_init[])(void);
 extern void (*__static_init_end[])(void);
 extern ExceptionTableIndex __exception_table_start__[];

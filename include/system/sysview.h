@@ -18,7 +18,7 @@ public:
     /* 0x0C */ float viewRange;
     /* 0x10 */ sceVu0FVECTOR matrix[4];
 
-// libcc3d's defaultCamera has no constructor call in retail's static initializer.
+// libcc3d never constructs defaultCamera
 #ifndef LIBCC3D_IMPL
     ccCam()
     {
@@ -33,13 +33,12 @@ public:
     }
 #endif
 #if defined(LIBCC3D_IMPL) || defined(LIBCCS_IMPL)
-    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    // FAKEMATCH: visibility guard
     void SetMatrix_PosRotXYZDebug(float* pos, float* rot, float (*debugMat)[4]);
     void SetMatrix_PosRotXYZ(float* pos, float* rot);
 #endif
     void SetMatrix_PosTarget(float* pos, float* target);
 #ifdef LIBCCS_IMPL
-    // Retail's weak __dt__5ccCamFv is this empty body.
     ~ccCam()
     {
     }
@@ -95,7 +94,6 @@ public:
     void ApplyLayerScreenMatrix(int* ivec, float* fvec);
     void SetFrame(float x, float y, float w, float h, float cx, float cy, float ax, float ay);
 #ifdef CC_SYSTEM_INLINE_API
-    // Inferred centered-frame overload.
     void SetFrame(float x, float y, float w, float h)
     {
         SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, 1.0f);

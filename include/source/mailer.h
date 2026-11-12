@@ -118,12 +118,10 @@ public:
     {
         return reskanji;
     }
-    // Frames l's view at (x, y, w, h), centred, with vertical aspect ay. The name is ours.
     void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
     {
         l->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, ay);
     }
-    // As SetViewFrame, with horizontal aspect ax as well. The name is ours.
     void SetViewFrameAx(ccLayer* l, float x, float y, float w, float h, float ax, float ay)
     {
         l->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, ax, ay);

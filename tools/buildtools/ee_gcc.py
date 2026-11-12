@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile C units, or preprocess `.S` assembly units, with the pinned EE GCC and GNU assembler."""
+"""Compile C, or preprocess `.S`, with the pinned EE GCC and assembler."""
 import argparse
 import subprocess
 import tempfile
@@ -56,7 +56,7 @@ def main():
         subprocess.run([args.assembler, '-EL', '-mcpu=' + args.assembler_cpu, '-mips3', '-G0', *assembler_flags,
                         '-o', str(raw), str(assembly)], check=True)
         original = raw.read_bytes()
-    # The raw object keeps the vendor ABI flags; the comparison and link copy is normalized for GNU tools.
+    # Raw keeps the vendor ABI flags; the output is normalized for GNU tools.
     normalized = bytearray(original)
     fix(normalized)
     args.raw.write_bytes(original)

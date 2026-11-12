@@ -5,19 +5,19 @@
 
 class ccTscb;
 
-// Ring of 256 one-kilobyte blocks shared with the sound-driver thread.
+// Ring of 256 1 KB blocks for the sound thread
 class ccPcmSound {
 public:
     /* 0x00 */ char* pcmBuff;
     /* 0x04 */ int pcmSema;
     /* 0x08 */ ccTscb* tscb;
-    /* 0x0C */ signed short pcmBuffCnt; // filled blocks
-    /* 0x0E */ signed short pcmBuffWNum; // next block to write
-    /* 0x10 */ signed short pcmBuffRNum; // next block to send
-    /* 0x12 */ volatile signed short pcmBuffCntNext; // shared with interrupt-time code under DIntr/EIntr
+    /* 0x0C */ signed short pcmBuffCnt; // Filled blocks
+    /* 0x0E */ signed short pcmBuffWNum; // Next block to write
+    /* 0x10 */ signed short pcmBuffRNum; // Next block to send
+    /* 0x12 */ volatile signed short pcmBuffCntNext; // Shared; written under DIntr/EIntr
     /* 0x14 */ signed short pcmBuffMax;
     /* 0x16 */ signed short thPri;
-    /* 0x18 */ int pcmErr0; // writes refused (ring full)
+    /* 0x18 */ int pcmErr0; // Writes refused (ring full)
 
     ccPcmSound()
     {
@@ -40,8 +40,8 @@ public:
     void SetWriteBlock();
     void PlayThread(ccTscb* tsm);
 
-    static ccPcmSound* active; // system/system.cpp
-    static int sbuff[16]; // system/system.cpp
+    static ccPcmSound* active;
+    static int sbuff[16];
 
     static void operator delete(void* p);
 }; /* size 0x1c */

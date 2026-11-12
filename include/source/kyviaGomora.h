@@ -83,7 +83,7 @@ public:
     /* 0x295E8 */ int tmpstate;
 
     kyviaGomora();
-    // Overrides in vtable order.
+    // Overrides in vtable order
     ~kyviaGomora();
     void Main();
     void Move();

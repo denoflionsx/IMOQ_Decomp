@@ -53,14 +53,12 @@ static inline int GameStatus(ccGame* g)
     return g->status;
 }
 
-// Inferred inline API; the name is ours.
 static inline void SetScreenOffset(ccSaveData* sd, int x, int y)
 {
     sd->screenX = x;
     sd->screenY = y;
 }
 
-// Inferred inline APIs; the names are ours.
 static inline void SetMsgPos(ccMessage* m, float x, float y)
 {
     m->dx = x;
@@ -82,7 +80,6 @@ static inline void SetThreadParam(ccTscb* t, int p)
     t->param[0] = p;
 }
 
-// Inferred inline API; the name is ours.
 static inline ccMenuList* CurList(ccDtMenu* m)
 {
     return &m->menuListDt[m->menu];
@@ -154,7 +151,6 @@ static inline void SetInstantFunc(ccTscb* t, void (*f)(void*), void* p)
     t->tmngI = p;
 }
 
-// Inferred inline API; the int return sign-extends the request for OpenMenu.
 static inline int OpenReqNum(ccDtMenu* m)
 {
     return m->openReqNum;
@@ -167,7 +163,7 @@ static inline void DecFlip(ccLayer* l)
     }
 }
 
-// Each list starts with its disp type, width, and item count, followed by the item pages.
+// Layout: disp type, width, item count, then item pages
 static signed short defOptionMenu[10] = { 7, 9, 7, 2, 3, 4, 5, 10, 11, 6 };
 static signed short defTitleOptionMenu[9] = { 5, 9, 6, 2, 3, 4, 5, 10, 11 };
 static signed short defDialogMenu[5] = { 11, 6, 2, -1, -1 };
@@ -274,7 +270,6 @@ ccDtMenu::~ccDtMenu()
     delete menuWin;
     delete menuLayer;
 }
-// Binds each page to its element and reads the disp type, width, and item count from its list.
 void ccDtMenu::InitMenuList()
 {
     int i;
@@ -287,7 +282,6 @@ void ccDtMenu::InitMenuList()
         menuListDt[i].y = *menuListDt[i].data++;
     }
 }
-// Fades the window in and out with menuStatus and draws the list pages.
 void ccDtMenu::Disp()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -425,7 +419,6 @@ void ccDtMenu::StillOff()
     fontOnFlip();
     menuLayer->OnFlipExcept();
 }
-// Opening outside play also stills the game: threads sleep and its layers stop flipping.
 void ccDtMenu::OpenMenu(short n)
 {
     openReqNum = -1;
@@ -455,7 +448,7 @@ int ccDtMenu::CheckMenuType()
 {
     return menu != menuNext ? 12 : menu;
 }
-// Moves the cursor with up/down; flag bit 1 clamps instead of wrapping.
+// Flag bit 1: clamp instead of wrap
 void ccDtMenu::Select(int a, int flag)
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -487,7 +480,7 @@ void ccDtMenu::Select(int a, int flag)
         }
     }
 }
-// Moves a 2D cursor; flag bit 0 clamps x and bit 1 clamps y instead of wrapping.
+// Flag bit 0 clamps x, bit 1 clamps y, instead of wrapping
 void ccDtMenu::SelectXY(int xmin, int xmax, int ymin, int ymax, int flag, int dx, int dy)
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -541,7 +534,7 @@ void ccDtMenu::SelectXY(int xmin, int xmax, int ymin, int ymax, int flag, int dx
         }
     }
 }
-// Inferred inline API; the name is ours. Switches pages once the old one has closed.
+// Switches pages once the old one has closed
 static inline void ChangeMenu(ccDtMenu* m)
 {
     if (m->CheckMenuType() == 12) {
@@ -555,7 +548,6 @@ static inline void ChangeMenu(ccDtMenu* m)
     }
 }
 
-// Owns the menu for the life of the thread and runs the current page each frame.
 void ccThDtMenu(void* data)
 {
     ccTscb* tscb = (ccTscb*)data;
@@ -622,7 +614,6 @@ void ccThDtMenu(void* data)
         }
     }
 }
-// Lists the submenu names in one string for the kanji renderer.
 void ccDtMenu::SystemMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -730,7 +721,6 @@ void ccDtMenu::SystemMenu()
         break;
     }
 }
-// Loads the controller diagram on its own thread, then picks a camera control type.
 void ccDtMenu::ControllerMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -841,7 +831,6 @@ void ccThControllerMenu(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
-// Lists the button layouts and draws the pad diagram with labels for the current one.
 void ccDtMenu::ControllerMenuDisp()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -872,7 +861,7 @@ void ccDtMenu::ControllerMenuDisp()
             if (ml->select == i) {
                 menuWindow->DispSelectCursol(x, y + i * 20, ml->x, ml->select, alpha, 3);
             }
-            // The highlighted layout is the current one.
+            // Highlight the current layout
             if (ml->index == i) {
                 menuKanji->SetColor(6);
             }
@@ -1092,7 +1081,7 @@ void ccDtMenu::ControllerMenuDisp()
         break;
     }
 
-    // Arrows point at the buttons for the current camera type; ctrl 0x40 and 0x20 flip them.
+    // Button arrows for the camera type; ctrl 0x40 and 0x20 flip them
     menuWindow->SetType(1);
     switch (saveData->camType) {
     case 0:
@@ -1221,7 +1210,7 @@ void ccDtMenu::VibrationMenu()
         }
         else if (key == saveData->assignPADok) {
             menuWindow->InitCursol(1);
-            // Turning vibration on gives a short rumble as feedback.
+            // Short rumble as feedback
             if (ml->select == 0) {
                 ccPad::actuaterSw = saveData->vibration = 1;
                 ccSys->pad[0].SetActuater(1, 160, 200);
@@ -1261,7 +1250,7 @@ void ccDtMenu::VibrationMenuDisp()
 
                 menuWindow->DispSelectCursol(x, i * 20 + 264, w, ml->select, alpha, 3);
             }
-            // The highlighted choice is the current setting.
+            // Highlight the current setting
             if (i == 0) {
                 if (saveData->vibration) {
                     menuKanji->SetColor(6);
@@ -1284,7 +1273,7 @@ void ccDtMenu::VibrationMenuDisp()
         menuKanji->MakePacket(i, 1);
     }
 }
-// Adjusts the display offset; the cursor stores it biased by (48, 16).
+// Display offset; the cursor is biased by (48, 16)
 void ccDtMenu::ScreenMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -1326,7 +1315,6 @@ void ccDtMenu::ScreenMenu()
         break;
     }
 }
-// Shows the offset and draws a blinking frame of edge markers.
 void ccDtMenu::ScreenMenuDisp()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -1419,7 +1407,7 @@ void ccDtMenu::ScreenMenuDisp()
     menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
 }
-// temp[0..2] hold the main, BGM, and SE volumes on a 0-32 scale; temp[3] is the output mode.
+// temp[0..2]: main, BGM, SE volume (0-32); temp[3]: output mode
 void ccDtMenu::SoundMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -1508,7 +1496,7 @@ void ccDtMenu::SoundMenu()
         break;
     }
 }
-// Three volume bars, then the mono/stereo choice; the cursor row for output adds the current mode.
+// Three volume bars, then mono/stereo
 void ccDtMenu::SoundMenuDisp()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -1603,7 +1591,7 @@ void ccDtMenu::SoundMenuDisp()
     menuKanji->SetPos(72.0f + (12.0f + x), 16.0f + y);
     menuKanji->MakePacket(5, 1);
 }
-// Two confirmations; the second requests a return to the title.
+// Two confirmations, then back to the title
 void ccDtMenu::ResetMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -1725,7 +1713,7 @@ void ccDtMenu::ResetMenu()
         break;
     }
 }
-// Closing: dims the screen, waits for the caller to finish, then fades back in.
+// Dims, waits for externFlag, then fades back in
 void ccDtMenu::FadeMenu()
 {
     switch (proccess) {
@@ -1760,7 +1748,7 @@ void ccDtMenu::FadeMenu()
         break;
     }
 }
-// Asks whether to save before leaving; the help text depends on the volume.
+// Asks whether to save before leaving
 void ccDtMenu::SaveSelMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -1845,8 +1833,7 @@ void ccDtMenu::SaveSelMenu()
     m1 = ccKanjiStrSeparate(str, 1);
     ccMsg->DispInfo(ccKanjiStrSeparate(str, 0), m1, m2, 0);
 }
-// Drives ccSaveSys: pick a card slot, then a file, then save. Results with 0x3000 or 0x8000 set
-// are prompts that wait for a confirmation before the save system continues.
+// Result bits 0x3000: wait for OK; 0x8000: yes/no prompt
 void ccDtMenu::SaveMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -2033,7 +2020,7 @@ void ccDtMenu::SaveMenu()
         if (code == 2) {
             saveSys->LoadInfoReq(ml->index);
         }
-        // ml->sx remembers the last result so each error sounds once.
+        // Last result kept in ml->sx; each error sounds once
         if (code == 0x1C) {
             if (result != ml->sx) {
                 ccSeOn(0x4A);
@@ -2169,7 +2156,7 @@ void ccDtMenu::SaveMenu()
         }
     }
 }
-// exceptionDisp 1 lists the card slots; 2 lists the files with name, level, and play time.
+// exceptionDisp 1: card slots; 2: file list
 void ccDtMenu::SaveMenuDisp()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -2215,7 +2202,7 @@ void ccDtMenu::SaveMenuDisp()
         menuWindow->DispSquare(ml->x, ml->y, 0);
         font->SetType(1);
         font->ctrl &= ~0x10;
-        // Each settingKanji holds eight file names.
+        // Eight file names per settingKanji
         k = 0;
         for (i = 0; i < 12; i++) {
             col = i % 8;
@@ -2258,7 +2245,7 @@ void ccDtMenu::SaveMenuDisp()
                     font->MakeNum(0, 2, info->level);
                 }
                 font->SetPos(x + 238, i * 20 + 96);
-                // Play time counts frames at 60 per second; values of 100+ print a leading zero.
+                // Play time is in frames (60/s); +100 forces a leading zero
                 if (info->playtime < 999 * 216000 + 59 * 3600 + 59 * 60) {
                     t = info->playtime;
                     h = t / 216000;
@@ -2388,7 +2375,7 @@ void ccDtMenu::VoiceMenuDisp()
             if (ml->select == i) {
                 menuWindow->DispSelectCursol(200, i * 20 + 264, w, ml->select, alpha, 3);
             }
-            // The highlighted choice is the current setting.
+            // Highlight the current setting
             if (i == 0) {
                 if (saveData->voice == 1) {
                     menuKanji->SetColor(6);
@@ -2501,7 +2488,7 @@ void ccDtMenu::StrwinMenuDisp()
             if (ml->select == i) {
                 menuWindow->DispSelectCursol(200, i * 20 + 264, w, ml->select, alpha, 3);
             }
-            // The highlighted choice is the current setting.
+            // Highlight the current setting
             if (i == 0) {
                 if (saveData->strWinMode) {
                     menuKanji->SetColor(6);

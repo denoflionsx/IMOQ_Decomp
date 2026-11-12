@@ -4,7 +4,7 @@
 #include "eekernel.h"
 
 class ccStream;
-extern ccStream* pcmTransStream; // system/libccs2.cpp
+extern ccStream* pcmTransStream;
 
 void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int flag);
 void _ccFree(void* adrs);
@@ -21,7 +21,7 @@ inline void ccPcmSound::operator delete(void* p)
     _ccFree(p);
 }
 
-// Thread flags in tscb->param[1].
+// Thread flags in tscb->param[1]
 enum {
     PCM_START = 1,
     PCM_END = 2,
@@ -106,7 +106,7 @@ void ccPcmSound::Close()
     }
 }
 
-// The next block to fill, or 0 when the ring is full (counted in pcmErr0).
+// Returns 0 when the ring is full (counted in pcmErr0)
 char* ccPcmSound::GetWriteBlock()
 {
     if (tscb == 0) {
@@ -119,7 +119,7 @@ char* ccPcmSound::GetWriteBlock()
     return pcmBuff + pcmBuffWNum * 1024;
 }
 
-// Mark the block from GetWriteBlock as filled.
+// Marks GetWriteBlock's block as filled
 void ccPcmSound::SetWriteBlock()
 {
     int f;

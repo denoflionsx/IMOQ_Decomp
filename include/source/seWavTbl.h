@@ -1,7 +1,7 @@
 #ifndef SEWAVTBL_H
 #define SEWAVTBL_H
 
-// A line in a VOICE bank: 16-bit PCM at 48 kHz, streamed by SEWORDS.IRX.
+// VOICE bank line: 16-bit 48 kHz PCM, streamed by SEWORDS.IRX
 class VOICE_DATA {
 public:
     /* 0x0 */ int ofs;

@@ -606,7 +606,7 @@ void ccEnemyL::moveEL()
     switch (actNum) {
     case 0:
         if (targetFlag) {
-            // FAKEMATCH: the dead local shifts arena state for the float literal order.
+            // FAKEMATCH
             int dummy;
 
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
@@ -619,7 +619,7 @@ void ccEnemyL::moveEL()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
-        // FAKEMATCH: the dead statements shift arena state for the float literal order.
+        // FAKEMATCH
         if (0) {
         }
         if (0) {
@@ -636,7 +636,7 @@ void ccEnemyL::moveEL()
         actEscape();
         break;
     case 4:
-        // FAKEMATCH: the dead statement shifts arena state for the float literal order.
+        // FAKEMATCH
         (void)0;
         actFollow(baseDirc, 0.03f, 0.6f * maxSpd, 0.3f, 1.0f);
         break;
@@ -650,14 +650,14 @@ void ccEnemyL::moveEL()
         break;
     case 6:
         if (targetFlag) {
-            // FAKEMATCH: the dead local shifts arena state for the float literal order.
+            // FAKEMATCH
             int dummy;
 
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         break;
     case 7:
-        // FAKEMATCH: the empty block shifts arena state for the float literal order.
+        // FAKEMATCH
         {
         }
         ccSetDist(&speed, 0.0f, 0.5f);
@@ -674,7 +674,7 @@ void ccEnemyL::moveEL2()
     switch (actNum) {
     case 0:
         if (targetFlag) {
-            // FAKEMATCH: the dead statements shift arena state for the float literal order.
+            // FAKEMATCH
             if (0) {
             }
             if (0) {
@@ -687,13 +687,13 @@ void ccEnemyL::moveEL2()
         break;
     case 2:
         if (!(actCnt & 0xF)) {
-            // FAKEMATCH: the dead local shifts arena state for the float literal order.
+            // FAKEMATCH
             int dummy;
 
             ccSetRadDisperse(&targetDirc, 0.7853982f);
         }
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
-        // FAKEMATCH: the dead statements shift arena state for the float literal order.
+        // FAKEMATCH
         if (0) {
         }
         if (0) {
@@ -701,7 +701,7 @@ void ccEnemyL::moveEL2()
         break;
     case 3:
         if (targetFlag) {
-            // FAKEMATCH: the dead statements shift arena state for the float literal order.
+            // FAKEMATCH
             if (0) {
             }
             if (0) {
@@ -713,7 +713,7 @@ void ccEnemyL::moveEL2()
         actEscape(1, 0.3f);
         break;
     case 4:
-        // FAKEMATCH: the dead statements shift arena state for the float literal order.
+        // FAKEMATCH
         if (0) {
         }
         if (0) {
@@ -722,7 +722,7 @@ void ccEnemyL::moveEL2()
         break;
     case 5:
         if (targetFlag) {
-            // FAKEMATCH: the dead statements shift arena state for the float literal order.
+            // FAKEMATCH
             if (0) {
             }
             if (0) {
@@ -791,7 +791,6 @@ void ccEnemyL::exclELW()
     }
 }
 
-// Inferred breath-height API; the name is ours.
 inline void ApproachBreathHeight(float* height, float rate)
 {
     ccSetDist(height, 300.0f, rate);
@@ -896,7 +895,6 @@ void ccEnemyL::animScale()
 }
 extern unsigned long alphaBlendTbl[];
 
-// Inferred blend-selection API; the name is ours.
 inline void SetModelBlendType(ccModel* model, int type)
 {
     if (model) {
@@ -911,7 +909,6 @@ inline void SetObjectBlendType(ccCoord* obj, int type)
     SetModelBlendType(((ccObj*)obj)->model, type);
 }
 
-// On for the first half of each damage blink period. The name is ours.
 inline int IsBlinkOn(int cnt, int blink)
 {
     return cnt % blink < blink / 2;
@@ -926,7 +923,7 @@ void ccEnemyL::animColor()
     int lfix;
 
     lmod = bobj0->model;
-    // llp is the 64-bit GS ALPHA value that follows dupFlag.
+    // llp: the 64-bit GS ALPHA value after dupFlag
     lip = (unsigned int*)&lmod->dupFlag;
     llp = (unsigned long*)(lip + 1);
     switch (actNum) {
@@ -1114,7 +1111,6 @@ void ccEnemyL::animTexture()
         break;
     }
 }
-// Inferred light-position and range APIs; the names are ours.
 inline void SetLightPosition(ccOmniLight* light, float* pos)
 {
     sceVu0UnitMatrix(light->matrix);
@@ -1128,13 +1124,11 @@ inline void SetLightRange(ccOmniLight* light, float range)
     light->farDownEnd2 = range * range;
 }
 
-// Inferred scene-light API; the name is ours.
 inline void AddSceneLight(ccOmniLight* light)
 {
     cc3d->lightGrp.AddGrp(light);
 }
 
-// Inferred light-flicker API; the name is ours.
 static inline void AddLightJitter(float* position)
 {
     position[0] += ccRandF(30.0f, 10.0f);
@@ -1191,7 +1185,7 @@ void ccEnemyL::delLight()
     }
 }
 
-// Extra skills indexed by elgType (1-3).
+// Indexed by elgType (1-3)
 static const int elgSkillTbl[3][8] = {
     { 0xC4, 0xC8, 0xCC, 0xD0, 0x104, 0x108, 0x10C, 0x110 },
     { 0xF4, 0xF8, 0xFC, 0x100, 0xD4, 0xD8, 0xDC, 0xE0 },

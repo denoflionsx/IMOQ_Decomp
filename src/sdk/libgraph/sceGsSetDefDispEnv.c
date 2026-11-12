@@ -1,7 +1,6 @@
 #include "libgraph_c.h"
 #include "stdio.h"
 
-// Signed 64-bit GS register word.
 typedef long long s_long;
 
 void sceGsSetDefDispEnv(sceGsDispEnv* disp, short psm, short w, short h, short dx, short dy)
@@ -24,8 +23,7 @@ void sceGsSetDefDispEnv(sceGsDispEnv* disp, short psm, short w, short h, short d
 
     if (gp->sceGsOutMode == 2) {
         if (gp->sceGsInterMode == 1) {
-            // FAKEMATCH: the empty asm reads the offset sum before masking, which places
-            // the divide-by-zero trap ahead of the shift.
+            // FAKEMATCH: read before mask
             s_long ddy = (s_long)(({
                 int e = dy + 0x32;
                 __asm__("" : "+r"(e));
@@ -55,8 +53,7 @@ void sceGsSetDefDispEnv(sceGsDispEnv* disp, short psm, short w, short h, short d
     }
     else if (gp->sceGsOutMode == 3) {
         if (gp->sceGsInterMode == 1) {
-            // FAKEMATCH: the empty asm reads the offset sum before masking, which places
-            // the divide-by-zero trap ahead of the shift.
+            // FAKEMATCH: read before mask
             s_long ddy = (s_long)(({
                 int e = dy + 0x48;
                 __asm__("" : "+r"(e));

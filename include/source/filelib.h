@@ -7,7 +7,7 @@ public:
     /* 0x4 */ char* name;
 }; /* size 0x8 */
 
-// A DATA.BIN entry: flag is the decompressed size of a gzip-compressed file.
+// DATA.BIN entry; flag is the decompressed size when gzipped
 class FILEDATA {
 public:
     /* 0x00 */ char fn[32];

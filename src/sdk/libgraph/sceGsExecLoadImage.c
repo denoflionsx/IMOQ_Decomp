@@ -7,7 +7,7 @@
 
 int sceGsExecLoadImage(sceGsLoadImage* lp, u_long128* srcaddr)
 {
-    // Both DMA waits share the timeout budget.
+    // One timeout budget for both DMA waits
     unsigned int count = 0;
 
     while (*D2_CHCR & 0x100) {

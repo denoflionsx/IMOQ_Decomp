@@ -90,7 +90,7 @@ ccThToppageCtrl::~ccThToppageCtrl()
     delete m_bc;
 }
 
-// Defined after the constructor so only later callers inline it.
+// After the constructor so it is not inlined there
 inline void ccThToppageCtrl::Init()
 {
     ccStream* ccsc;
@@ -132,7 +132,7 @@ void ccThToppageCtrl::_ChangeMode(int mode)
     }
 }
 
-// Defined after the constructor so only later callers inline it.
+// After the constructor so it is not inlined there
 inline void ccThToppageCtrl::_SetCommand(int cmd)
 {
     m_cmd = cmd;
@@ -181,7 +181,7 @@ void ccThToppageCtrl::Main()
     }
 }
 
-// FAKEMATCH: provisional declarations alter MWCC literal ordering.
+// FAKEMATCH
 void ccThToppageCtrl::_Enter()
 {
     int anmEnd;
@@ -276,7 +276,7 @@ void ccThToppageCtrl::_Exit()
     }
 }
 
-// FAKEMATCH: provisional declarations alter MWCC literal ordering.
+// FAKEMATCH
 void ccThToppageCtrl::_BBS()
 {
     if (m_bc && m_bc->m_initialized) {

@@ -69,7 +69,7 @@ public:
     /* 0x10 */ ccStream* ccsc;
     /* 0x14 */ ccStream* ccsc2;
     /* 0x18 */ char (*anm)[30];
-    /* 0x1C */ int unk1C; // Unknown field; clut begins at 0x20.
+    /* 0x1C */ int unk1C;
     /* 0x20 */ char clut[30];
     /* 0x40 */ ccFileList fileList;
 }; /* size 0x48 */
@@ -95,7 +95,7 @@ public:
     /* 0x3C */ ccEntryObj* npcFoot;
 
 #ifdef ENTCTRL_IMPL
-    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    // FAKEMATCH: visibility guard
     ccEntryCtrl()
     {
         enNum = 0;

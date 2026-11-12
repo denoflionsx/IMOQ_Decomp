@@ -60,7 +60,7 @@ LIGHT_INFO eventareaB8Light[1] = {
     { 0, "LGT_se1_6lig1" },
 };
 
-// Keep these declarations local until the shared headers are reconstructed.
+// Local until the shared headers are reconstructed
 extern "C" int _AnimateFrame__5ccAnmFUi(ccAnm* anm, unsigned int frame);
 extern "C" void SetHitMatrix__7ccClumpFPA4_f(ccClump* clump, float m[4][4]);
 
@@ -68,7 +68,7 @@ static char* rockname[6] = {
     "CMP_se1_6ro1", "CMP_se1_6ro2", "CMP_se1_6ro3", "CMP_se1_6ro4", "CMP_se1_6ro5", "CMP_se1_6ro6",
 };
 
-// Rock occupancy in a 10x10 grid.
+// Occupancy grid
 static char floatRockPos[10][10];
 
 static void SetFloatRockParam(FLOATROCK* rock);

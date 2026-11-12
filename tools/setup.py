@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install the pinned Linux toolchain and analysis tools."""
+"""Install the pinned toolchain and tools."""
 import hashlib
 import io
 import tarfile

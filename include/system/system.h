@@ -261,7 +261,7 @@ int ccGetTexBuffSizeSub(unsigned char psm, unsigned short w, unsigned short h);
 signed short ccGetBuffAdrs(unsigned char type, short fx, short fy);
 signed short ccGetPageAdrs(unsigned char type, short fx, short fy);
 
-// Allocate aligned scratchpad space; callers release it by restoring spadAdrs.
+// Free by restoring spadAdrs
 inline void* ccSpadAlloc(int size)
 {
     void* p;

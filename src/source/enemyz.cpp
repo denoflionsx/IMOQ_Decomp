@@ -311,7 +311,7 @@ void ccEnemyZ::action()
     }
 }
 
-// FAKEMATCH: provisional declarations alter MWCC literal ordering.
+// FAKEMATCH
 void ccEnemyZ::moveEZ()
 {
     switch (actNum) {

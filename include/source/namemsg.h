@@ -1,8 +1,8 @@
-// Each desktop TU owns its static messages and initializer table; the original header name is unknown.
+// Each TU gets its own copies; original header name unknown
 #ifndef NAMEMSG_H
 #define NAMEMSG_H
 
-// Messages are NUL-separated lines ending in an empty line.
+// NUL-separated lines; an empty line ends the message
 static char* STR_NAME = "Please enter your last name.\0\0";
 static char* STR_SUR_NAME = "Please enter your user name.\0\0";
 static char* STR_GAME_NAME = "Please enter your character's\0name.\0";

@@ -328,7 +328,6 @@ void ccBoss02::Move()
     }
 }
 
-// Inferred inline API (the sibling bosses' idiom); the name is ours.
 inline void OpenDrainMenu(ccMenuCtrl* m, int n)
 {
     m->streamNum = 42;
@@ -338,19 +337,16 @@ inline void OpenDrainMenu(ccMenuCtrl* m, int n)
     m->firstTime = 1;
 }
 
-// Inferred inline API; the name is ours.
 inline void SetSlaveTarget(ccBoss02Slave* s, float* p)
 {
     sceVu0CopyVector(s->TargetPOS, p);
 }
 
-// Inferred inline API; the name is ours.
 inline int SlaveEndFlg(ccBoss02Slave* s)
 {
     return s->EndFlg;
 }
 
-// Inferred inline APIs; the names are ours.
 static inline int RandDir()
 {
     return ccRand() % 4;
@@ -361,8 +357,7 @@ inline void SetSlaveCamera(ccBoss02Slave* s, ccBossCam* c)
     s->bcamera = c;
 }
 
-// The float arguments' order at the SpdDown and BeginDeadEffect calls depends on compiler arena state; the five
-// prefix increments are the spelling that reproduces it. See docs/decompilation.md.
+// The five prefix increments are needed to match
 void ccBoss02::Action()
 {
     unsigned char check = 0;
@@ -1691,7 +1686,7 @@ void ccBoss02::SkillAttack()
         bossCam->SetMode(5, 0.0f, 0, 0);
         ZoomVec[1] += 800.0f;
         ZoomVec[2] += 50.0f;
-        // The retail sequence initializes only the height of this temporary.
+        // Retail sets only the height
         tempView[2] = 250.0f;
         sceVu0AddVector(tempView, tempView, pos);
         sceVu0ApplyMatrix(tempPos, CamMat, ZoomVec);
@@ -2007,7 +2002,6 @@ void ccBoss02::MagicSquare()
     }
 }
 
-// Inferred camera API; the name is ours.
 inline void ResetBossCamera(ccBoss02* boss)
 {
     boss->bossCam->SetMode(6, 0.0f, 0, 0);
@@ -2053,7 +2047,6 @@ void ccBoss02::EnemyAttack()
     ChangeAction(5, 3, 4);
 }
 
-// Inferred inline API; the name is ours.
 static inline void FlashRect(int time, int color, float x, float y, float h)
 {
     scFadeDef->EntryFlash(time, color, x, y, 512.0f, h);
@@ -2408,7 +2401,6 @@ static char* Mon1[15] = { "ANM_ex21mon1" };
 static char* Mon2[15] = { "ANM_ex21mon2" };
 static char* Mon3[15] = { "ANM_ex21mon3" };
 
-
 ccBoss02Slave::ccBoss02Slave()
 {
     int n;
@@ -2461,7 +2453,6 @@ void ccBoss02Slave::SetMonster(int ID)
     samonID = ID;
 }
 
-// Inferred menu-opening API; the name is ours.
 inline void OpenBossMenuStream(ccMenuCtrl* menu, int stream)
 {
     menu->streamNum = stream;

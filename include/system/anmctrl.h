@@ -3,8 +3,7 @@
 
 class ccAnmIndex;
 
-// Animation control blocks are read from CCS frame data; each type has a fixed
-// value form (flag 1) and a keyed linear form (flag 2) with matching work areas.
+// CCS frame data; flag 1 = fixed, 2 = keyed linear
 class ccAnmCtrl {
 public:
     /* 0x00 */ unsigned short ccstag;
@@ -116,7 +115,7 @@ public:
     /* 0x10 */ ccAnmCtrlFVec3LinerKey* key;
 } __attribute__((aligned(16))); /* size 0x20 */
 
-// Fixed rotations are stored in degrees.
+// Stored in degrees
 class ccAnmCtrlRotFix {
 public:
     /* 0x00 */ float vec[4];

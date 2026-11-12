@@ -33,7 +33,7 @@ public:
     /* 0x0C */ float armsRange;
 };
 
-// Only the members this file uses.
+// Partial layout
 class ccAI {
 public:
     /* 0x00 bit 0 */ unsigned char manualSW : 1;
@@ -48,15 +48,15 @@ public:
     /* 0x00 bit 10 */ int targetFlag : 2;
     /* 0x00 bit 12 */ int chatCmdFlag : 3;
     /* 0x01 bit 7 */ unsigned char firstTime : 1;
-    /* 0x02 */ char unk_02[0x12]; // not reconstructed yet
+    /* 0x02 */ char unk_02[0x12]; // Unknown
     /* 0x14 */ ccAIParam* param;
-    /* 0x18 */ char unk_18[0x68]; // not reconstructed yet
+    /* 0x18 */ char unk_18[0x68]; // Unknown
     /* 0x80 */ signed short arrivalChatCnt;
-    /* 0x82 */ char unk_82[0x4]; // not reconstructed yet
+    /* 0x82 */ char unk_82[0x4]; // Unknown
     /* 0x86 */ signed short actType;
-    /* 0x88 */ char unk_88[0x20]; // not reconstructed yet
+    /* 0x88 */ char unk_88[0x20]; // Unknown
     /* 0xA8 */ float distTg;
-    /* 0xAC */ char unk_AC[0x6]; // not reconstructed yet
+    /* 0xAC */ char unk_AC[0x6]; // Unknown
     /* 0xB2 */ signed short atkTargetCnt;
 
     int CheckSkillMask();
@@ -77,7 +77,7 @@ extern int SelectAttackSkillResult;
 extern ccSPC ccSpcManager;
 extern int gateHackingOutID;
 
-// Only the members this file uses; see spc.cpp.
+// Partial; see spc.cpp
 class STPOS {
 public:
     /* 0x00 */ float type;
@@ -93,7 +93,6 @@ extern STPOS StartPos[5];
 
 typedef void (*ccNoteFunc)(ccAnmNote*);
 
-// Inferred inline APIs; their names are ours.
 inline void* GetChunk(ccStream* s, char* name)
 {
     return s->GetChunkAdrsF(name, 0);
@@ -109,7 +108,6 @@ inline void CopyVec(float* d, float* s)
     sceVu0CopyVector(d, s);
 }
 
-// Turns the fellow toward its target; the manual AI also turns its control direction.
 #define FACE_TARGET()                                                                    \
     {                                                                                    \
         sceVu0FVECTOR tpos;                                                              \
@@ -318,7 +316,6 @@ void ccFellow::Main()
         weaponChangeSW = 0;
         break;
     }
-    // FAKEMATCH: the redundant noDeathFlag cast keeps retail's byte mask.
     if (base->id == 8 && eventMng->puppetShow == 1 && CheckControlMode() == 1 && (unsigned char)noDeathFlag == 1) {
         p = -1;
     }
@@ -455,7 +452,6 @@ void ccFellow::Move()
     nowSpeed = condition.speedValue * spd * (rate * speedRate);
 }
 
-// Inferred inline accessors.
 static inline short HPOf(ccChar* character)
 {
     return character->HP;
@@ -696,8 +692,7 @@ react:
     }
 }
 
-
-// Runs skill and attack phases, idle reactions, death and revival fades, and the animation.
+// Skill and attack phases, idle reactions, death fades, animation
 void ccFellow::Action()
 {
     float rate;
@@ -909,14 +904,13 @@ void ccFellow::Action()
         atkAnmCnt++;
     }
 
-    // Idle reactions: after a while standing still, play a reaction and chat.
+    // Idle reaction and chat
     if (!ai->manualSW && !condition.hold && !condition.sleep && !condition.paralysis && !condition.dead && actNum < 4 && game->inBattle != 1) {
         if (++reactCnt > 450) {
             reactCnt = rand() % 60;
             switch (actNum) {
             case 0:
                 SetActNum(1);
-                // FAKEMATCH: the cast keeps retail's byte mask.
                 if (ai && game->area && game->inBattle != 1 && (unsigned char)ghostFlag == 0) {
                     ccAISysMsgDeleteDelay(0x10015, CheckSysMsgID(), CheckSysMsgID());
                     ccAISysMsgSendP(0x10015, -1, CheckSysMsgID(), CheckSysMsgID(), 0, (rand() >> 3) % 3 * 11, -1, this);
@@ -924,7 +918,6 @@ void ccFellow::Action()
                 break;
             case 2:
                 SetActNum(3);
-                // FAKEMATCH: the cast keeps retail's byte mask.
                 if (ai && game->area && game->inBattle != 1 && (unsigned char)ghostFlag == 0) {
                     ccAISysMsgDeleteDelay(0x10015, CheckSysMsgID(), CheckSysMsgID());
                     ccAISysMsgSendP(0x10015, -1, CheckSysMsgID(), CheckSysMsgID(), 0, (rand() >> 3) % 3 * 11, -1, this);
@@ -937,7 +930,7 @@ void ccFellow::Action()
         reactCnt = 0;
     }
 
-    // Advance finished one-shot animations.
+    // Advance finished one-shot animations
     if (anmFlag) {
         switch (actNum) {
         case 17:
@@ -1011,7 +1004,7 @@ void ccFellow::Action()
         }
     }
 
-    // Death fades the fellow out; a dead fellow lingers as a half-transparent ghost.
+    // Dead 3/4: fade out; the dead linger as half-transparent ghosts
     if (condition.dead == 3 || condition.dead == 4) {
         switch (actNum) {
         case 10: {
@@ -1064,7 +1057,7 @@ void ccFellow::Action()
         }
     }
 
-    // Revival fades the fellow back in.
+    // Dead 5: revival fade-in
     if (condition.dead == 5) {
         if (cnt < 18) {
             rate2 = 0.0f;
@@ -1085,7 +1078,7 @@ void ccFellow::Action()
         cloak = rate2;
     }
 
-    // Switch between standing, walking, and running.
+    // Stand, walk, run switching
     if (stopFlag == 1 && moveFlag == 1) {
         stopFlag = 0;
         if (actNum < 5) {
@@ -1124,7 +1117,7 @@ void ccFellow::Action()
         anm->SetAnm((ccAnmChunk*)GetChunk(ccsc, motionTbl[actNum]), 0);
     }
 
-    // frameSpd is 8.8 fixed point.
+    // frameSpd is 8.8 fixed point
     if (actNum == 5) {
         anm->frameSpd = 256.0f * (1.375f * speedRate * condition.speedValue);
     }
@@ -1136,7 +1129,7 @@ void ccFellow::Action()
     }
     anmFlag = anm->AnimateForward();
 
-    // Transfer in (12) and out (13).
+    // 12 transfers in, 13 out
     switch (actNum) {
     case 12: {
         int start;
@@ -1236,7 +1229,7 @@ void ccFellow::Action()
         atkDellay--;
     }
 }
-// Handles animation notes: 0x8005 lands the attack, 1 and 2 are footsteps.
+// 0x8005 lands the attack; 1 and 2 are footsteps
 void ccFellow::CheckNote(ccAnmNote* note)
 {
     bool hit;
@@ -1320,7 +1313,7 @@ int ccFellow::UseSkill(int sid, ccChar* tp)
     return 1;
 }
 
-// Attacks tp with a normal attack, a skill, or an item chosen by the AI.
+// Normal attack, or an AI-chosen skill or item
 int ccFellow::Attack(ccChar* tp, int)
 {
     int sid;
@@ -1426,4 +1419,3 @@ counted:
 void ccFellow::Brains()
 {
 }
-

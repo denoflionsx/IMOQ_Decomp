@@ -349,7 +349,7 @@ static inline ccBossParam* BossParamOf(ccChar* c)
     return (ccBossParam*)c->personality;
 }
 
-// FAKEMATCH: one creates an earlier 1.0f temporary.
+// FAKEMATCH: 1.0f temporary
 static inline int IconNo(int i, ccCondition*& con, ccBattleAbility* bta, ccAttribute* atr)
 {
     int n1 = -1;

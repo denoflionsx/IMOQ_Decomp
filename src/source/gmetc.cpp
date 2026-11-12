@@ -100,7 +100,7 @@ void lwmat2lmat(float (*m)[4], int f);
 void ccSetMat2Rot(float (*m)[4], float* rot);
 void ccTransPosW2P(float* p, float* w);
 void ccTransPosP2W(float* w, float* p);
-// Keep this overload local until the shared headers are reconstructed.
+// Local until the shared headers exist
 void ccPiLimit(float* rot);
 
 static void ccDestGimEtc(ccEntryObj* obj);
@@ -380,7 +380,7 @@ void ccGimEtc::delLight()
     }
 }
 
-// Light helpers; the names are ours. SetFarDown sets the far fade distance and its square.
+// Far fade distance
 inline void SetFarDown(ccOmniLight* l, float e)
 {
     l->farDownEnd = e;
@@ -399,7 +399,7 @@ inline void SetWorldPos(ccCoord* c, float* p)
     c->matCalcSW = 1;
 }
 
-// FAKEMATCH: these helpers and their dead statements set arena state for the float literals' order.
+// FAKEMATCH: arena
 inline void FlashIn()
 {
     int dummy;

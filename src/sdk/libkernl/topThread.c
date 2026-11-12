@@ -5,7 +5,7 @@ typedef struct {
     /* 0x01 */ unsigned char argument;
 } TopRequest; /* size 0x2 */
 
-// Interrupt handlers enqueue byte-sized requests for the worker thread.
+// Filled by interrupt handlers, drained by topThread
 typedef struct {
     /* 0x000 */ int read;
     /* 0x004 */ int write;

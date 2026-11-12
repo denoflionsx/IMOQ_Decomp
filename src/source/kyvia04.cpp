@@ -40,25 +40,21 @@ void ccSeOnNote(int code, char note);
 int ccBossEffMagicalBallCreate(float r, float* pos, ccBossBlur* blur, int (*func)(float*, int));
 int ccBossEffMeteoriteMissileCreate(float (*pos)[4], float r, int n, int type, int (*func)(float*), ccBossCam* cam);
 
-// Inferred inline APIs; the names are ours.
 static inline void SetForbid(short f, ccMenuCtrl* m)
 {
     m->forbid = f;
 }
 
-// Inferred inline API; the name is ours.
 static inline void StopBoss(ccBoss* boss)
 {
     boss->SpdDown(0.0f, 5.0f);
 }
 
-// Inferred inline API; the name is ours.
 static inline float XrotOf(ccBossCam* cam)
 {
     return cam->Xrot;
 }
 
-// Inferred inline API; the name is ours.
 static inline void SetCursolOff(short f, ccMenuCtrl* m)
 {
     m->cursolOff = f;
@@ -86,7 +82,6 @@ static inline void SetInitLock(ccBossCam* c, unsigned char f)
     c->InitLock = f;
 }
 
-// Opens a boss menu stream. The name is ours.
 static inline void OpenBossMenu(ccMenuCtrl* m, int stream, int flag)
 {
     m->streamNum = stream;
@@ -106,7 +101,6 @@ static inline void SetBossCamMode(ccBoss* b, int m)
     b->bossCam->SetMode(m, 0.0f, 0, 0);
 }
 
-// Inferred inline API; the name is ours.
 static inline void SetCamRotXLimit(ccBoss* b)
 {
     b->bossCam->SetRotXLimit(0.6f);
@@ -117,13 +111,11 @@ static inline void SetDammyCam(kyviaCore* c, ccBossCam* cam)
     c->DammyBossCam = cam;
 }
 
-// Inferred inline API; the name is ours.
 static inline void SetPause(ccParticleGenerator* gp, int f)
 {
     gp->pauseFlag = f;
 }
 
-// Inferred inline API; the name is ours.
 static inline void SetDistSW(ccParticleGenerator* gp, int f)
 {
     gp->distSW = f;
@@ -192,13 +184,12 @@ public:
 
 extern ccBossEffManager* _g_bossEffManager;
 
-// Full-screen lightning flash. The name is ours.
+// Full-screen lightning flash
 static inline void ThunderFlash(int t, int c)
 {
     scFadeDef->EntryFlash(t, c, 0.0f, 0.0f, 512.0f, 384.0f);
 }
 
-// Inferred inline API; the name is ours.
 static inline int CheckFadeOf(int id)
 {
     return scFadeDef->CheckFade(id);
@@ -340,7 +331,6 @@ public:
     /* 0x29880 */ int StageID;
     /* 0x29884 */ int FadeNum;
 
-
     static kyviaCore* CORE_THIS;
     static ccBossKyvia04* KYVIATHIS;
 
@@ -384,11 +374,6 @@ public:
     int EntrySlave(int sn, int on);
 }; /* size 0x29890 */
 typedef char check_size_ccBossKyvia04[sizeof(ccBossKyvia04) == 0x29890 ? 1 : -1];
-
-
-
-
-
 
 static signed short Skill_KYVIA_VARIOUS[7] = { 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1, 0xA2 };
 static char* Kyvia04AnmTbl[24] = {
@@ -512,7 +497,7 @@ ccBossKyvia04::ccBossKyvia04(int kLv)
         ClearVector(WallPos[n]);
         ClearVector(WallPos2[n]);
     }
-    // Core appearance points and the gate walls on each floor.
+    // Per-floor core points and gate walls
     CoreAppearPos[0][0] = -576.0f;
     CoreAppearPos[0][1] = -9903.0f;
     CoreAppearPos[0][2] = 910.0f;
@@ -776,7 +761,6 @@ void ccBossKyvia04::Action()
         break;
     }
 }
-// Death cry: SE 0xBF/0xC0 at timed frames with varying notes.
 void ccBossKyvia04::DeadKyviaVoice()
 {
     if (actCount == 30) {
@@ -837,7 +821,7 @@ void ccBossKyvia04::DeadKyviaVoice()
         ccSeOn3DNote(0xC0, pos, 72);
     }
 }
-// Death camera: two random orbit shots around the body, then a slow rise.
+// Two random orbit shots, then a slow rise
 void ccBossKyvia04::DeadKyviaCam()
 {
     if (actCount == 60) {
@@ -879,7 +863,7 @@ void ccBossKyvia04::DeadKyviaCam()
         bossCam->SetFreeCamPosView(Atk_vec, LOffset);
     }
 }
-// Death bursts around the body at fixed frames.
+// Bursts around the body at fixed frames
 void ccBossKyvia04::DeadKyviaRipus()
 {
     ccParticleGenerator* gp;
@@ -1152,7 +1136,7 @@ void ccBossKyvia04::DeadCheck()
         LiveFlg = 0;
     }
 }
-// Final form: reacts to the core's attack and damage flags, then cycles five attacks.
+// Final form: core flags first, then cycles five attacks
 void ccBossKyvia04::KyviaSwitchActionPattern()
 {
     signed short flg;
@@ -1280,15 +1264,14 @@ void ccBossKyvia04::SwitchDeadCheck()
         SetAtkFlg(SlaveCore, 2);
     }
     else if (SlaveCore->kDmgFlg == 4) {
-        // Always true in retail.
+        // Always true
         if (actNum != 2 || actNum != 1) {
             ChangeAction(2, 0, 4);
         }
         SlaveCore->kDmgFlg = 0;
     }
 }
-// The disc carries the player. At each core point the next core appears; after the last floor the
-// intro scene starts the final form.
+// Next core at each core point; final form after the last floor
 void ccBossKyvia04::CheckDiscMove()
 {
     CopyPosOf(DiscPos, (ccChar*)plw.pw);
@@ -1345,7 +1328,7 @@ void ccBossKyvia04::CheckDiscMove()
         }
     }
 }
-// Final-form intro: opens the gate, frames the disc, and drifts the camera; returns 1 when done.
+// Final-form intro; returns 1 when done
 int ccBossKyvia04::KyviaScene()
 {
     ccParticleGenerator* gp;
@@ -1422,7 +1405,7 @@ int ccBossKyvia04::KyviaScene()
     }
     return 0;
 }
-// Each time HP drops past another SwitchHp step, starts a smoke generator near the body.
+// New smoke generator per SwitchHp of HP lost
 int ccBossKyvia04::CheckDmgSmokeEff()
 {
     int dmyProccess;
@@ -1458,7 +1441,7 @@ int ccBossKyvia04::CheckDmgSmokeEff()
     HpProccess++;
     return HpProccess;
 }
-// Picks a random target; falls back to the first living party member.
+// Falls back to the first living party member
 ccChar* ccBossKyvia04::KyviaRndTarget()
 {
     ccChar* target;
@@ -1489,7 +1472,6 @@ retake:
     }
     return target;
 }
-// Returns 1 once the disc is within 250 of the next core's appearance point.
 int ccBossKyvia04::CheckCorePoint()
 {
     if (DiscLV >= CoreLvCount && 250.0f > ccGetDist(DiscPos, CoreAppearPos[CoreLvCount])) {
@@ -1497,7 +1479,6 @@ int ccBossKyvia04::CheckCorePoint()
     }
     return 0;
 }
-// Closes gate n: its wall effect resumes and the next gate's effects pause.
 void ccBossKyvia04::SwitchGateON(int n)
 {
     switch (n) {
@@ -1532,7 +1513,6 @@ void ccBossKyvia04::SwitchGateON(int n)
         break;
     }
 }
-// Opens gate n and removes the previous gate's wall effects.
 void ccBossKyvia04::SwitchGateOFF(int n)
 {
     switch (n) {
@@ -1561,7 +1541,7 @@ void ccBossKyvia04::SwitchGateOFF(int n)
         break;
     }
 }
-// Pulls each party member to a random point around Pos.
+// Moves each party member to a random point around Pos
 void ccBossKyvia04::TogetherCharPos(float* Pos, int ExFlg)
 {
     int i;
@@ -1596,7 +1576,7 @@ void ccBossKyvia04::TogetherCharPos(float* Pos, int ExFlg)
         }
     }
 }
-// Magic damage callback: hits every live, targetable party member.
+// Magic damage callback
 int ccBossKyvia04::KyviaMagicDamage(float* pos)
 {
     int i;
@@ -1610,7 +1590,7 @@ int ccBossKyvia04::KyviaMagicDamage(float* pos)
     }
     return 1;
 }
-// Magical ball callback: n selects the hit (0 and 1) or the end of the attack (2).
+// Magical ball callback; n: 0/1 hit, 2 end
 int ccBossKyvia04::KyviaMagicalBallDamage(float* pos, int n)
 {
     if (n == 0) {
@@ -1664,7 +1644,7 @@ void ccBossKyvia04::Kyvia_HellE_Damage(ccChar* target)
     KYVIATHIS->actProccess = 5;
 }
 
-// Scatters the six beam points around the disc.
+// Scatters the six beam points around the disc
 void ccBossKyvia04::SetBPos()
 {
     sceVu0CopyVector(LPoint[0], DiscPos);
@@ -1853,7 +1833,7 @@ void ccBossKyvia04::HandAtk()
         break;
     }
 }
-// A point on the Catmull-Rom spline p1-p2-p3-p4; a zero time falls back to *base. The name is ours.
+// Catmull-Rom point; zero time gives *base
 static inline void Spline(float* pos, float* p1, float* p2, float* p3, float* p4, float time, float* base)
 {
     float b1;
@@ -2742,19 +2722,18 @@ void ccBossKyvia04::ThunderboltAtk()
         break;
     }
 }
-// Inferred inline API; the name is ours.
 static inline ccChar* LeaderOf(ccParty* p)
 {
     return p->memberChar[0];
 }
 
-// Full-screen flash from the given origin. The name is ours.
+// Full-screen flash from (x, y)
 static inline void FullFlash(int t, int c, float x, float y)
 {
     scFadeDef->EntryFlash(t, c, x, y, 512.0f, 384.0f);
 }
 
-// Megid Flame at full strength: a long flash, then the blast hits the party leader.
+// Long flash, then the blast hits the party leader
 void ccBossKyvia04::BIGMegidFlame()
 {
     ccParticleGenerator* gp;
@@ -2841,7 +2820,7 @@ void ccBossKyvia04::BIGMegidFlame()
         break;
     }
 }
-// Hell's Gate: before the final form it opens at the current core point; afterwards, on a target.
+// Hell's Gate: at the core point; on a target in final form
 void ccBossKyvia04::HellE_Atk()
 {
     switch (actProccess) {
@@ -2911,7 +2890,6 @@ void ccBossKyvia04::HellE_Atk()
         break;
     }
 }
-// Inferred inline API; the name is ours.
 static inline int KyviaRndSkill()
 {
     int num = 7;
@@ -2919,7 +2897,7 @@ static inline int KyviaRndSkill()
     return Skill_KYVIA_VARIOUS[abs(ccRand() % num)];
 }
 
-// The core casts five random spells at random targets.
+// Five random spells at random targets
 void ccBossKyvia04::Skill_Atk()
 {
     float OffSetPos[4];
@@ -2992,7 +2970,7 @@ void ccBossKyvia04::Skill_Atk()
         break;
     }
 }
-// Thunder strikes on a per-type schedule; the last one lands at ThunderTime.
+// Per-type strike schedule; the last lands at ThunderTime
 void ccBossKyvia04::ThunderDmg()
 {
     switch (ThunderType) {
@@ -3076,7 +3054,7 @@ void ccBossKyvia04::ThunderDmg()
         break;
     }
 }
-// Lightning flashes and thunder; returns 1 when the sequence ends.
+// Returns 1 when the sequence ends
 unsigned char ccBossKyvia04::ThunderSound()
 {
     actCount++;
@@ -3116,7 +3094,6 @@ void ccBossKyvia04::Slave()
         }
     }
 }
-// Starts the first idle core of group sn at the next appearance point; returns its slave ID or -1.
 int ccBossKyvia04::EntrySlave(int sn, int on)
 {
     int ret;

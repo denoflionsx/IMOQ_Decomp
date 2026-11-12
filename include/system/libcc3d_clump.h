@@ -1,4 +1,4 @@
-// Keep these inline definitions separate: adding them to libcc3d.h changes MWCC literal ordering.
+// Separate from libcc3d.h to keep MWCC literal order
 #ifndef LIBCC3D_CLUMP_H
 #define LIBCC3D_CLUMP_H
 

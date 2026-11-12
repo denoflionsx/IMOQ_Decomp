@@ -1,4 +1,4 @@
-// Kept separate because extra declarations in enemy.h change MWCC literal ordering.
+// Split from enemy.h: extra declarations reorder MWCC literals
 #ifndef ENETHINK_H
 #define ENETHINK_H
 

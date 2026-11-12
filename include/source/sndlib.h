@@ -53,7 +53,6 @@ public:
     /* 0x4 */ CCSND_STR_BGM* strbgm;
 }; /* size 0x8 */
 
-// Sound-system state.
 class ccSound {
 public:
     /* 0x000 */ int mainVol;

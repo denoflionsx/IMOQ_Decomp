@@ -83,7 +83,7 @@ public:
 }; /* size 0x40 */
 typedef char check_size_HIT_SPHERE[sizeof(HIT_SPHERE) == 0x40 ? 1 : -1];
 
-// Work vectors on the scratchpad.
+// Scratchpad work vectors
 class SP {
 public:
     /* 0x00 */ sceVu0FVECTOR rv;

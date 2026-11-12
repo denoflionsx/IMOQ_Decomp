@@ -2,7 +2,7 @@
 #include "libmpeg.h"
 #include "stdio.h"
 
-// Partial decoder records; unidentified members retain their offsets.
+// Partial decoder records
 
 typedef struct {
     unsigned int base, size, cur, dynamic;
@@ -85,7 +85,6 @@ typedef struct {
 #define D9_QWC ((volatile unsigned int*)0x1000D420)
 #define IPU_CMD ((volatile unsigned int*)0x10002000)
 #define IPU_CTRL ((volatile unsigned int*)0x10002010)
-// Frame and field views use the accelerated uncached alias.
 static inline unsigned int _uncachedAddr(int addr)
 {
     return (addr & 0x0FFFFFFF) | 0x20000000;

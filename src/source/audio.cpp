@@ -1,11 +1,11 @@
 #include "include_asm.h"
 static char* STR_STR_MODE = "Movie Mode";
 static char* STR_SND_MODE = "Sound Mode";
-// NUL-separated lines, picked with ccKanjiStrSeparate.
+// NUL-separated lines for ccKanjiStrSeparate
 static char* STR_STR_LOCK = "#YClear the game#W\0for #YVol.\0#W movies.\0Watch movies \0you've obtained.\0"
                             "Change desktop \0music.\0???\0#YClear the game#W.\0Cannot be used in\0Parody Mode.\0";
 #include "source/namemsg.h"
-// Inline all three vector destructor levels.
+// Vector destructors nest three deep
 #pragma inline_depth(4)
 #include "msl_vector.h"
 #include "string.h"
@@ -81,7 +81,7 @@ inline void SetBgColor(ccSystem* sys, unsigned int color)
     *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
-// FAKEMATCH: the helper and its dead local set arena state for EntryFlash's float order.
+// FAKEMATCH: arena
 inline void FlashScreen()
 {
     int dummy;
@@ -165,7 +165,7 @@ int Audio_control::MainAudio_control()
         }
         Wavelist();
     case 3:
-        // FAKEMATCH: the dead copy keeps case 3's jump-table entry on the shared branch.
+        // FAKEMATCH: dead copy
         TempAccesmode = Accesmode;
         break;
     case 6:
@@ -186,7 +186,7 @@ Audio_control::Audio_control()
     int flg;
     char* Null;
 
-    // Unused locals retained from retail DWARF.
+    // Unused locals
     Null = "NULL";
     flg = 0;
     checkListNo = 0;
@@ -302,7 +302,7 @@ void Audio_control::SetData()
 void Audio_control::ControlDataSet(ccLayer* TempLayer)
 {
     layer = TempLayer;
-    // FAKEMATCH: the dead statement shifts arena state for SetViewFrame's float order.
+    // FAKEMATCH
     (void)0;
     SetViewFrame(layer, laysize.x, laysize.y, laysize.wid, laysize.hi, 0.85714287f);
     ClearFlg = saveData->clearFlag;

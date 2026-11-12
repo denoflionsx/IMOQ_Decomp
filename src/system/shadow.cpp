@@ -10,7 +10,7 @@
 #include "system/sysmem.h"
 #include "system/system.h"
 
-// GS register setup for drawing into the shadow buffer.
+// GS setup for drawing into the shadow buffer
 class gss_Packet {
 public:
     /* 0x00 */ unsigned long nextTag;
@@ -33,7 +33,7 @@ public:
     /* 0x98 */ unsigned long scissora;
 } __attribute__((aligned(16))); /* size 0xa0 */
 
-// Copies the frame buffer into the shadow buffer.
+// Copies the frame buffer into the shadow buffer
 class tfb_Packet {
 public:
     /* 0x00 */ unsigned long nextTag;
@@ -72,7 +72,7 @@ public:
     /* 0x118 */ unsigned long xyz1a;
 } __attribute__((aligned(16))); /* size 0x120 */
 
-// Fills the shadow buffer with a sprite.
+// Fills the shadow buffer with a sprite
 class ftb_Packet {
 public:
     /* 0x00 */ unsigned long nextTag;
@@ -113,7 +113,7 @@ public:
     /* 0x38 */ unsigned long xyz1a;
 }; /* size 0x40 */
 
-// Clears the shadow buffer to one alpha level.
+// Clears the shadow buffer to one alpha level
 class fsb_Packet {
 public:
     /* 0x00 */ unsigned long nextTag;
@@ -161,7 +161,7 @@ public:
     /* 0x48 */ unsigned long xyz1a;
 }; /* size 0x50 */
 
-// Draws the shadow buffer over the frame, once per blur copy.
+// Shadow buffer over the frame, once per blur copy
 class BuffTransShdPacket {
 public:
     /* 0x00 */ unsigned long nextTag;
@@ -212,7 +212,7 @@ public:
     /* 0x6 */ signed short nid;
 }; /* size 0x8 */
 
-// One mesh edge: its two vertices and the normals of the polygons that share it.
+// Mesh edge: its two vertices and adjoining polygon normals
 class ccShadowWork {
 public:
     /* 0x00 */ signed short flag;
@@ -296,8 +296,7 @@ public:
     /* 0x14 */ signed int maxz;
 }; /* size 0x18 */
 
-// VIF code blocks of the shadow-volume packet that DecodeShadowModel builds:
-// the normal upload, then polygon and silhouette-edge batches of up to 24 entries.
+// Shadow-volume VIF blocks: normals, polygon batches, edge batches (24 max)
 class sdnVif0 {
 public:
     /* 0x00 */ unsigned int vif[4];
@@ -351,7 +350,7 @@ public:
     /* 0x0E */ signed short idn2;
 }; /* size 0x10 */
 
-// VU1 microprogram entry points for the polygon and edge batches.
+// VU1 entry points for the polygon and edge batches
 extern char D_2F78[];
 extern char D_3208[];
 
@@ -437,7 +436,7 @@ public:
     void Draw(ccDrawModelParam* param);
 } __attribute__((aligned(16))); /* size 0x50 */
 
-// VU0 bounding-box test and VU1 shadow-volume entry points, linked as absolute addresses.
+// VU0 bounding-box test and VU1 shadow-volume entry points (absolute addresses)
 extern char D_0[];
 extern char D_2E90[];
 
@@ -507,8 +506,7 @@ inline void OuterProductIVector(int* dst, int* a, int* b)
     dst[2] = z;
 }
 
-// Inferred inline APIs; the names are ours. The normals are 12-bit fixed point,
-// so the cross product is shifted back.
+// 12-bit fixed point, so the product is shifted back
 inline void OuterProductIVector12(int* dst, int* a, int* b)
 {
     long x = (long)a[1] * (long)b[2] - (long)a[2] * (long)b[1];
@@ -553,7 +551,7 @@ static int SetShadowNormal2(Spad00* s)
         sceVu0ITOF0Vector(s->v2, s->inTbl[i]);
         sceVu0Normalize(s->v2, s->v2);
         f = sceVu0InnerProduct(s->v1, s->v2);
-        // Reuse nearly parallel normals.
+        // Reuse nearly parallel normals
         if (f > 0.99609375f) {
             return i;
         }
@@ -896,7 +894,7 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
     if (alpha > 0x80) {
         alpha = 0x80;
     }
-    // Open-coded ccSpadAlloc; the inline form colours the saved registers differently.
+    // Open-coded ccSpadAlloc; the inline changes register allocation
     {
         int size = sizeof(Spad01);
 
@@ -1541,7 +1539,7 @@ void ccShadowPacket::SetBuffer(int x, int y, int w, int h)
     buffTh = j;
 }
 
-// libcc3d's vtables use these destructors, so shadow defines its own view of the modifiers.
+// Local view of the modifiers; libcc3d's vtables use these destructors
 class ccModifier {
 public:
     /* 0x00 */ ccModifier* next;
@@ -1567,8 +1565,7 @@ public:
     void Modify(ccDrawModelParam* param);
 }; /* size 0x94 */
 
-// FAKEMATCH: retail's copies of these destructors are unscheduled, except ccMorpher's; the
-// optimization pragmas reproduce that.
+// FAKEMATCH: unscheduled copy
 #pragma push
 #pragma optimization_level 1
 #pragma opt_common_subs on

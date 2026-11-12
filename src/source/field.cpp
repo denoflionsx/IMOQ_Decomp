@@ -163,7 +163,7 @@ void FIELD::SetSmallMESH(int x, int y, ccModel* model)
 }
 #pragma inline_depth(smart)
 
-// Intentional null store followed by nop; keep this asm block non-volatile.
+// Intentional null store; keep the asm block as is
 void FIELD::SetObjectPosition2(unsigned int x, unsigned int y, int w, int h, ccClump* clump, int flatflag, float z)
 {
     int i;

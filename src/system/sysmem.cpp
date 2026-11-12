@@ -63,7 +63,7 @@ void ccHeap::InitFirst()
     free->AddTbl(reinterpret_cast<u32>(he) - reinterpret_cast<u32>(free));
 }
 
-// Use 16-byte buckets below 4 KB, then the size-sorted large-block list.
+// 16-byte buckets below 4 KB, then the size-sorted large list
 ccHeapFree* ccHeapFree::SearchFree(unsigned int l_size)
 {
     ccHeapFreeList2* lnow;
@@ -90,7 +90,7 @@ ccHeapFree* ccHeapFree::SearchFree(unsigned int l_size)
     return 0;
 }
 
-// Small buckets are address-ordered; the large-block list is size-ordered.
+// Buckets are address-ordered; the large list is size-ordered
 void ccHeapFree::AddTbl(unsigned int l_size)
 {
     ccHeapFreeList2* ltop;
@@ -122,7 +122,7 @@ void ccHeapFree::AddTbl(unsigned int l_size)
     list.Insert_Before(ltop);
 }
 
-// flag & 2 allocates top-down; flag & 1 returns null on exhaustion. Both failure paths share halt.
+// flag & 2: top-down; flag & 1: null on exhaustion
 static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int flag)
 {
     int dif;

@@ -7,7 +7,7 @@ class BlockInfo {
 public:
     /* 0x00 */ unsigned int size;
     /* 0x04 */ char* adrs;
-    /* 0x08 */ volatile unsigned char state; // Shared with the reader/writer thread.
+    /* 0x08 */ volatile unsigned char state; // Shared between threads
 }; /* size 0xc */
 typedef char check_size_BlockInfo[sizeof(BlockInfo) == 0xc ? 1 : -1];
 
@@ -79,7 +79,7 @@ public:
     ~ccStreamReader();
     void SetStreamBuffer(void* adrs, int bsize, short bnum, short (*check)(), short flag);
 #ifdef LIBCCS_IMPL
-    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    // FAKEMATCH: visibility guard
     void SetDataAdrs(void* adrs);
 #endif
 }; /* size 0x40 */

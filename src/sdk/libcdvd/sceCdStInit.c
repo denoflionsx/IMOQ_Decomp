@@ -56,7 +56,7 @@ int sceCdStRead(unsigned int sectors, unsigned int* buf, unsigned int mode, unsi
 {
     int done;
     int read_size;
-    // FAKEMATCH: keep error in s0 and saved_error in s7 until their original lifetimes are recovered.
+    // FAKEMATCH: pinned registers
     register unsigned int error __asm__("$16");
     int status;
     register unsigned int saved_error __asm__("$23");
@@ -64,7 +64,7 @@ int sceCdStRead(unsigned int sectors, unsigned int* buf, unsigned int mode, unsi
     if (SCE_CD_debug > 0) {
         scePrintf("sceCdStRead call read size= %d mode= %d\n", sectors, mode);
     }
-    // An inactive stream leaves the caller's error word untouched.
+    // Leaves *err unset
     if (!stm_status) {
         return 0;
     }
@@ -72,7 +72,7 @@ int sceCdStRead(unsigned int sectors, unsigned int* buf, unsigned int mode, unsi
     done = 0;
     sceSifWriteBackDCache(buf, sectors << 11);
     if (mode) {
-        // Blocking reads issue one request even when sectors is zero.
+        // Runs once even when sectors is zero
         do {
             status = sceCdStream(0, sectors - done, (unsigned char*)buf + (done << 11), 2, &dum_mode);
             read_size = status & 0xFFFF;
@@ -159,7 +159,7 @@ int sceCdStream(unsigned int lbn, unsigned int sectors, void* buf, unsigned int 
     if (SCE_CD_debug > 0) {
         scePrintf("cdread end\n");
     }
-    // Read the IOP reply through the uncached alias before releasing the command lock.
+    // Uncached read, before releasing the command lock
     result = *(int*)((unsigned int)_sceCd_ncmdrdata | 0x20000000);
     SignalSema(_sceCd_ncmd_semid);
     return result;

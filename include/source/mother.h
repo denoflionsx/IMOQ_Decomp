@@ -112,7 +112,7 @@ public:
 }; /* size 0x88 */
 typedef char check_size_ccGame[sizeof(ccGame) == 0x88 ? 1 : -1];
 
-// Use full-address loads for volumeNum, not gp-relative addressing.
+// Accessed by full address, not gp-relative
 extern int volumeNum __attribute__((section(".data")));
 extern unsigned char ResetOpFlg;
 extern ccGame* game;

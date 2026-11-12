@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run MWCC with its compiler context and mwccgap assembly fallbacks."""
+"""Run MWCC with its context unit and mwccgap fallbacks."""
 import argparse
 import re
 import struct
@@ -14,7 +14,7 @@ from .elf_patcher import CROSS, bind_local_data_names, fix, make_undefined, objc
 
 
 def source_lines(path, dependencies):
-    """Expand included implementations for mwccgap, retaining source paths and line numbers."""
+    """Expand included implementations for mwccgap, keeping paths and lines."""
     dependencies.add(path)
     for number, line in enumerate(path.read_text().splitlines(keepends=True), 1):
         include = re.fullmatch(r'\s*#include\s+"([^"]+\.(?:c|cpp))"\s*', line, re.I)
@@ -54,7 +54,7 @@ def main():
 
     def compile_file(source):
         with tempfile.TemporaryDirectory(dir=args.raw.parent) as temporary:
-            # Wibo 1.2.0 needs relative paths in checkouts containing spaces.
+            # Wibo 1.2.0 needs relative paths when the checkout path has spaces.
             directory = Path(temporary).relative_to(Path.cwd())
             source = source.resolve().relative_to(Path.cwd())
             sources = ([args.context] if args.context else []) + [str(source)]
@@ -107,7 +107,7 @@ def main():
                         section = elf.get_section(index)
                         jump_table = any(symbol['st_value'] <= offset < symbol['st_value'] + symbol['st_size']
                                          for offset in jump_entries.get(index, ()))
-                        # MWCC aligns jump tables and objects of 16 bytes or more to 16.
+                        # MWCC aligns jump tables and objects of 16+ bytes to 16.
                         minimum = 16 if jump_table or symbol['st_size'] >= 16 else 8
                         if section.name in ('.sdata', '.sbss'):
                             alignment[symbol.name] = section['sh_addralign']
@@ -117,7 +117,7 @@ def main():
                             imported_data[symbol.name] = (section.name, section['sh_type'], section['sh_flags'])
                 if sections:
                     data = bytearray(data)
-                    # Supply zero bytes while mwccgap transplants NOBITS data.
+                    # Zero bytes for transplanted NOBITS data.
                     for index in sections:
                         section = elf.get_section(index)
                         if section['sh_type'] == 'SHT_NOBITS':
@@ -166,7 +166,7 @@ def main():
                 if name.startswith(mwccgap.SYMBOL_AT):
                     name = '@' + name.removeprefix(mwccgap.SYMBOL_AT)
                 defined.add(name)
-        # Upstream treats every rodata relocation as a local jump-table label.
+        # Upstream treats every rodata relocation as a local label.
         elf = read_elf(data)
         sections = {}
         for offset, symbol in symbols(elf):

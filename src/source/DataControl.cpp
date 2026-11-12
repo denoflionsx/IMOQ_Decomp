@@ -13,7 +13,7 @@
 #include "system/sysview.h"
 #include "system/system.h"
 
-// Messages are NUL-separated lines ending in an empty line.
+// NUL-separated lines; an empty line ends the message
 static char* STR_YES = "YES\0";
 static char* STR_NO = "NO\0";
 static char* STR_LV = "Lv. ";
@@ -538,7 +538,7 @@ void Data_Control::YesNoDialogue(int dialog, bool FLG)
 
 void Data_Control::WriteDataList()
 {
-    // FAKEMATCH: provisional declarations alter MWCC literal ordering.
+    // FAKEMATCH
     typedef int KnobT;
     int pn;
     int n;
@@ -567,7 +567,7 @@ void Data_Control::WriteDataList()
 
 void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
 {
-    // FAKEMATCH: provisional declarations alter MWCC literal ordering.
+    // FAKEMATCH
     typedef int KnobT;
     char LV[10] = "";
     char H[10] = "";
@@ -937,7 +937,7 @@ void BootMem_Control::BootCheck()
 void BootMem_Control::Init()
 {
     int n;
-    // FAKEMATCH: provisional declarations alter MWCC literal ordering.
+    // FAKEMATCH
     {
     }
     enum KnobE {

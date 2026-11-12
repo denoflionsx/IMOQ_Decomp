@@ -2,7 +2,7 @@
 #include "sifrpc.h"
 #include "eekernel.h"
 
-// These reads are ordered with the shared callback state.
+// Shared callback state
 #define CD_SHARED(value) (*(volatile int*)&(value))
 
 typedef struct {

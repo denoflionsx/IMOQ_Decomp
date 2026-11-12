@@ -8,7 +8,7 @@ public:
     /* 0x08 */ int size;
     /* 0x0C */ signed short type;
     /* 0x0E */ signed short flag;
-    /* 0x10 */ unsigned int gzip; // decompressed size
+    /* 0x10 */ unsigned int gzip; // Decompressed size
 }; /* size 0x14 */
 typedef char check_size_STREAMDATA[sizeof(STREAMDATA) == 0x14 ? 1 : -1];
 

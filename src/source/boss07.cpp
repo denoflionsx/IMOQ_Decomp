@@ -67,7 +67,7 @@ inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
 
 class ccEffect {
 public:
-    /* 0x00 */ char unk_00[0x60]; // not reconstructed yet
+    /* 0x00 */ char unk_00[0x60]; // Unknown
     /* 0x60 */ unsigned char distSW : 1;
     unsigned char dispSW : 1;
     unsigned char pauseSW : 1;
@@ -173,7 +173,6 @@ int ccSkillCheckType(int id);
 void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
 void ccEntryCmnd(ccChar* cmnd);
 
-// Inferred menu-opening API; the name is ours.
 inline void OpenBossMenu(ccMenuCtrl* menu, int stream, int member)
 {
     menu->streamNum = stream;
@@ -296,7 +295,7 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
 
     index = _index;
     pattern = _patTbl[index++];
-    // The restart shares this otherwise unused flag's constant.
+    // Otherwise unused
     af = 1;
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
@@ -1251,7 +1250,7 @@ void ccBoss07::OnThinkEscape()
             md = 1.5707964f + targetDirc;
         }
         if (md > 3.1415927f) {
-            // FAKEMATCH: retail retains this branch without a positive-angle correction.
+            // FAKEMATCH
             md = md;
         }
         else if (md < -3.1415927f) {

@@ -83,13 +83,11 @@ typedef char check_size_ccRtownPC[sizeof(ccRtownPC) == 0x2f0 ? 1 : -1];
 
 ccEffect* effAfterDrain(ccChar* ch, int type);
 void ccEntryCmnd(ccChar* cmnd);
-// The name is ours.
 inline void Chat(char* m, ccChar* c)
 {
     ccChat->OpenChat(c, m);
 }
 
-// The name is ours.
 inline float VecLength(float* v)
 {
     return sqrtf(sceVu0InnerProduct(v, v));
@@ -461,7 +459,6 @@ ccChar* ccEntryRtownPC(ccEntry* ent)
 
     return rtpc;
 }
-// The names are ours.
 inline char* RtpcWeapon(int id)
 {
     id -= 30;
@@ -1264,7 +1261,7 @@ void ccRtownPC::returnRoute()
 
     navi.finishFlag = 1;
     ccNaviGetLandmarkPos(pos2, targetNumStart);
-    // The previous-waypoint lookup is unused.
+    // Previous-waypoint lookup is unused
     step = navi.landmark;
     if (step < 2) {
         step = 2;

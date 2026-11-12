@@ -20,7 +20,6 @@
 #include "source/area.h"
 #include "source/player.h"
 
-// Inferred inline API; the name is ours.
 inline void SetSyncPos(ccParticleGenerator* gp, float* p)
 {
     gp->syncPosType = 0;
@@ -54,7 +53,6 @@ inline ccChar* PersonOf(ccChar* c)
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
-// Inferred inline API; the name follows boss06.cpp.
 inline void CopyPosOf(float* d, ccChar* c)
 {
     sceVu0CopyVector(d, c->pos);
@@ -162,7 +160,7 @@ void kyviaCore::ResetData()
     ZERO_VECTOR(SpVec4);
 }
 
-// Loads the core for level kLv and creates its five slaves.
+// Loads the level-kLv core and its five slaves
 void kyviaCore::CoreInit(signed short kLv)
 {
     kyviaGomora* slv;
@@ -211,7 +209,7 @@ void kyviaCore::CoreInit(signed short kLv)
         slv->GomoraInit(kLv);
         slv->SetMaster(this, i);
         slv->state = 2;
-        // Retail stores whether the flag's address is non-null, not the flag itself.
+        // Retail quirk: tests the flag's address, not the flag
         slv->LifeFlg = &GomoraFlg[i] != 0;
         slv++;
     }
@@ -225,7 +223,7 @@ void kyviaCore::CoreInit(signed short kLv)
     InitAfterImage(anm, 40);
 }
 
-// Loads the parameters for level kLv; attribute picks which of the paired tables is used.
+// attribute picks one of the paired tables
 void kyviaCore::SetCoreBaseParam(int kLv, int attribute)
 {
     ccBossParamData* BossParam;
@@ -331,7 +329,6 @@ kyviaCore::~kyviaCore()
     delete[] (kyviaGomora*)slaveCtrl[0];
 }
 
-// Inferred inline API; the name is ours.
 static inline void StopMotion(ccBoss* boss, float rate)
 {
     boss->SpdDown(0.0f, rate);
@@ -632,7 +629,7 @@ void kyviaCore::Affect()
     }
 }
 
-// Places the core at a random angle around DiscPos and starts its aura.
+// Random angle around DiscPos; starts the aura
 void kyviaCore::StartInit()
 {
     float InitPos[4];
@@ -661,8 +658,7 @@ void kyviaCore::StartInit()
     ConeVoiceCou = 0;
 }
 
-// Starts the battle: creates both attribute auras, pausing the inactive one, and
-// sets the damage threshold.
+// Battle start: both auras, inactive one paused; sets the damage threshold
 void kyviaCore::ActionStart()
 {
     float OffSet[4];
@@ -725,7 +721,7 @@ void kyviaCore::ActionStart()
     }
 }
 
-// Starts the final form; the damage threshold scales with level and lost cores.
+// Final-form start: damage threshold by level and lost cores
 void kyviaCore::ActionStart_K()
 {
     ccEntryCmnd(this);
@@ -769,7 +765,7 @@ void kyviaCore::ActionStart_K()
     }
 }
 
-// Switches to the final form at the DMY_marker01 position and converts every slave.
+// Final form at DMY_marker01; converts every slave
 void kyviaCore::KyviaExModeOn()
 {
     float OffSetPos[4];
@@ -906,7 +902,7 @@ void kyviaCore::Think()
     condition.hold = 0;
 }
 
-// Speeds up along the path and fades out, then returns with the other attribute.
+// Speeds off and fades out, then returns with the other attribute
 void kyviaCore::ThinkESCAPE()
 {
     switch (ThinkProccess) {
@@ -950,7 +946,7 @@ void kyviaCore::ThinkESCAPE()
     }
 }
 
-// Toggles the core's attribute and reloads its parameters, keeping HP and death state.
+// Reloads parameters; keeps HP and death state
 void kyviaCore::ChangeAttribute()
 {
     int TempDead;
@@ -974,7 +970,6 @@ void kyviaCore::ChangeAttribute()
     }
 }
 
-// Holds party members within RangeX by RangeY of Vec.
 void kyviaCore::CharHoldON(float* Vec, int RangeX, int RangeY)
 {
     ccChar* ch;
@@ -996,7 +991,6 @@ void kyviaCore::CharHoldON(float* Vec, int RangeX, int RangeY)
     }
 }
 
-// Fades the core in (state 7) or out (state 8) by 0.05 per frame.
 void kyviaCore::FadeCore()
 {
     if (0.0f == timeFlg) {
@@ -1032,7 +1026,7 @@ void kyviaCore::EndFadeEX()
     EntryCmndTarget();
 }
 
-// Returns 0 while a living slave has not finished fading.
+// 0 while a living slave is still fading
 unsigned char kyviaCore::FadeCheck()
 {
     int flg;
@@ -1050,7 +1044,7 @@ unsigned char kyviaCore::FadeCheck()
     return FadeFlg;
 }
 
-// CheckCase: 0 idle/dying, 1 or 3 exited, 2 exited or alive.
+// CheckCase: 0 idle/dying, 1 or 3 exited, 2 exited or alive
 unsigned char kyviaCore::GetGomoraState(int CheckCase)
 {
     unsigned char Gomorastate;
@@ -1135,8 +1129,7 @@ void kyviaCore::JudgmentDmgAnm()
     }
 }
 
-// Ends the slave phase after Dmgtime frames (kAtkFlg 2) or after DmgWait damage
-// (kAtkFlg 1) and moves the core to state 4.
+// Slave phase ends after Dmgtime frames (kAtkFlg 2) or DmgWait damage (1)
 void kyviaCore::CheckCountAtkTime()
 {
     int KillFlg;
@@ -1216,8 +1209,7 @@ void kyviaCore::CheckCountGomora()
     }
 }
 
-// Ends the slave phase after Dmgtime frames (kAtkFlg 2) or after DmgWait damage
-// (kAtkFlg 1) and moves the core to state 4.
+// Slave phase ends after Dmgtime frames (kAtkFlg 2) or DmgWait damage (1)
 void kyviaCore::CheckCountAtkTimeEX()
 {
     int KillFlg;
@@ -1324,7 +1316,7 @@ void kyviaCore::SetCoreState(int ste)
         FadeFlg = 0;
         break;
     case 8:
-        // Retail tests with || here, so both conditions are always true.
+        // Always true
         if (CoreState != 8 || CoreState != 6) {
             tempState = CoreState;
         }
@@ -1367,7 +1359,7 @@ void kyviaCore::ActionDecision()
     targetChar = SelectTarget(CharFlg, 999999.0f);
 }
 
-// Moves the core along its spline path, one segment per timeMode.
+// Spline path, one segment per timeMode
 void kyviaCore::SwitchActionPattern()
 {
     switch (CoreState) {
@@ -1416,7 +1408,7 @@ void kyviaCore::SwitchActionPattern()
     }
 }
 
-// Places the core on the Catmull-Rom spline through the four points at parameter time.
+// Catmull-Rom through the four points at time
 void kyviaCore::MoveSpline(float* point1, float* point2, float* point3, float* point4)
 {
     float bVec[4];
@@ -1444,8 +1436,7 @@ void kyviaCore::SetEnterPos(float* Setpos)
     sceVu0CopyVector(DiscPos, Setpos);
 }
 
-// Picks a new spline path: a random target point around DiscPos, then one of three
-// random offset patterns for the middle and end points.
+// Random target near DiscPos, then one of three offset patterns
 void kyviaCore::SetSpPoint()
 {
     float InitPos[4];
@@ -1541,7 +1532,6 @@ void kyviaCore::Slave()
     }
 }
 
-// Starts the first exited slave in group sn with order on; returns its slave ID or -1.
 int kyviaCore::EntrySlave(int sn, int on)
 {
     int ret;
@@ -1593,7 +1583,7 @@ void kyviaCore::StepAllGomoraList()
     }
 }
 
-// Kills every living slave and returns how many slaves had not exited.
+// Returns how many slaves had not exited
 int kyviaCore::KillGomora()
 {
     int DeadCou;
@@ -1625,7 +1615,6 @@ int kyviaCore::KillGomora()
     return DeadCou;
 }
 
-// Orders every living slave to attack.
 int kyviaCore::AtkGomora()
 {
     int DeadCou;
@@ -1671,7 +1660,7 @@ void kyviaCore::FadeInGomora()
     }
 }
 
-// Revives the first dead slave at DiscPos, skipping attribute 4 slaves.
+// Revives the first dead slave; skips attribute 4
 void kyviaCore::EntryGomora()
 {
     kyviaGomora* slv;
@@ -1705,7 +1694,6 @@ void kyviaCore::StartGomora()
     }
 }
 
-// Returns 1 if a slave other than ID is in action 4.
 int kyviaCore::CheckGomoraSkillAct(int ID)
 {
     kyviaGomora* slv;
@@ -1720,4 +1708,3 @@ int kyviaCore::CheckGomoraSkillAct(int ID)
     }
     return 0;
 }
-

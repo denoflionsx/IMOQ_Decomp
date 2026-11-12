@@ -154,7 +154,7 @@ typedef char check_size_ccBoss05Brother[sizeof(ccBoss05Brother) == 0x294E0 ? 1 :
 
 class ccEffect {
 public:
-    /* 0x00 */ char unk_00[0x60]; // not reconstructed yet
+    /* 0x00 */ char unk_00[0x60]; // Unknown
     /* 0x60 */ unsigned char distSW : 1;
     unsigned char dispSW : 1;
     unsigned char pauseSW : 1;
@@ -203,7 +203,6 @@ public:
 
 extern ccBossEffManager* _g_bossEffManager;
 
-// Inferred inline API; the name is ours.
 inline int IsBossEffValid(ccIBossEff* eff)
 {
     return _g_bossEffManager->IsValidAdrs(eff);
@@ -227,7 +226,7 @@ void ccSeOnNote(int code, char note);
 void ccClearSpcCondition();
 int ccBossEffFinalPhotonFlashCreate(float* pos);
 
-// Opens the boss menu stream for party member n. The name is ours.
+// For party member n
 inline void OpenBossMenu(ccMenuCtrl* m, int stream, int n)
 {
     m->streamNum = stream;
@@ -237,7 +236,7 @@ inline void OpenBossMenu(ccMenuCtrl* m, int stream, int n)
     m->firstTime = 1;
 }
 
-// Points the event camera at vp from offset, rotated by d. The name is ours.
+// Event camera views vp from offset rotated by d
 inline void MagicCamera(float* vp, float* d, float* offset)
 {
     sceVu0FMATRIX mat;
@@ -270,14 +269,12 @@ inline ccChar* PersonOf(ccChar* c)
     return c->affectPerson;
 }
 
-// Inferred inline API; the name is ours.
 inline void SetTransparencyOf(ccChar* c, float t)
 {
     c->transparency = t;
     c->setTransparency = t;
 }
 
-// Inferred inline API; the name is ours.
 inline ccBossParam* BossParamOf(ccChar* c)
 {
     return (ccBossParam*)c->personality;
@@ -407,7 +404,7 @@ ccBoss05::~ccBoss05()
     delete[] (ccBoss05Brother*)slaveCtrl[0];
 }
 
-// Recomputes battle parameters; when PP runs out the brothers become protected again.
+// When PPcount expires, PP refills and the brothers are protected
 void ccBoss05::CalcRealEx(int flag)
 {
     ccBossParamData* dt;
@@ -449,7 +446,7 @@ void ccBoss05::CalcRealEx(int flag)
     }
 }
 
-// Transforms i from boss-local to world coordinates.
+// Boss-local to world
 void ccBoss05::TransPosB2W(float* o, float* i)
 {
     ccBoss05* p;
@@ -481,7 +478,7 @@ int ccBoss05::ExecPatternIndex(int* patTbl, int index)
 
     _index = index;
     pattern = patTbl[index++];
-    // The restart shares this otherwise unused flag's constant.
+    // Otherwise unused
     af = 1;
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
@@ -606,7 +603,7 @@ int ccBoss05::IsValidArea(float* _posP)
     float x;
     float y;
     sceVu0FVECTOR _pos;
-    // FAKEMATCH: as in ccBoss::IsValidArea, a shared constant local loads 3000.0f first.
+    // FAKEMATCH: shared constant
     const float w = 3000.0f;
 
     ccTransPosP2W(_pos, _posP);
@@ -624,7 +621,7 @@ void ccBoss05::Affect()
 {
 }
 
-// ccBoss::Main, with the brothers sharing hold and PP and drawn by Slave.
+// Like ccBoss::Main, plus the brothers' shared hold and PP
 void ccBoss05::Main()
 {
     int i;
@@ -716,7 +713,6 @@ void ccBoss05::Move()
     ccTransPosP2W(pos, posP);
 }
 
-// The brothers follow every action change.
 void ccBoss05::ChangeAction(short act, short forbid, int af)
 {
     ccBoss::ChangeAction(act, forbid, af);
@@ -830,14 +826,14 @@ void ccBoss05::OnThinkDrain()
     patIndex = ExecPatternIndex(tbl, 0);
 }
 
-// Places a brother at boss-local posB. The name is ours.
+// Boss-local posB
 inline void SetBrotherPos(ccBoss05Brother* br, float* posB)
 {
     ((ccBoss05*)br->master)->TransPosB2W(br->pos, posB);
     sceVu0CopyVector(br->m_posB, posB);
 }
 
-// Places the brothers on either side of the boss and frames the death with the event camera.
+// Brothers flank the boss; event camera frames the death
 void ccBoss05::OnThinkDead()
 {
     sceVu0FVECTOR posB;
@@ -852,7 +848,7 @@ void ccBoss05::OnThinkDead()
         OffBodyHit();
         m_brotherP->Order(14);
         m_brotherM->Order(14);
-        // FAKEMATCH: loading centerDirc into d first keeps retail's register.
+        // FAKEMATCH: load order
         d = centerDirc;
         d = 1.5707964f + d;
         if (d > 3.1415927f) {
@@ -891,7 +887,7 @@ void ccBoss05::OnThinkDead()
     }
 }
 
-// Runs sideways from the target, turning back toward the center at the edge.
+// Runs sideways from the target; turns back at the edge
 void ccBoss05::OnThinkEscape()
 {
     int cnt;
@@ -907,7 +903,7 @@ void ccBoss05::OnThinkEscape()
         else {
             md = 1.5707964f + targetDirc;
         }
-        // The game never wraps a direction above pi.
+        // Retail never wraps above pi
         if (md > 3.1415927f) {
             md = md; // FAKEMATCH
         }
@@ -960,7 +956,7 @@ void ccBoss05::OnThinkDmg()
     SpdDown(0.0f, sSlowdownRate);
 }
 
-// The brothers fade out while the boss curses the target at m_talkPos, then fade back in.
+// Brothers fade out while the boss curses the target
 void ccBoss05::OnThinkKerse()
 {
     sceVu0FVECTOR camPos;
@@ -1092,7 +1088,6 @@ void ccBoss05::OnThinkKerse()
     }
 }
 
-// Walks in a random direction until the pattern advances.
 void ccBoss05::OnThinkWander()
 {
     switch (actProccess) {
@@ -1120,7 +1115,7 @@ void ccBoss05::OnThinkWander()
     }
 }
 
-// The minus brother casts a random item skill at the target under the event camera.
+// Minus brother casts a random item skill at the target
 void ccBoss05::OnThinkMagic()
 {
     sceVu0FVECTOR vp;
@@ -1213,7 +1208,7 @@ void ccBoss05::OnThinkDataDrainAtk()
     }
 }
 
-// Dashes to dashPos, knocking the brothers along with afterimages.
+// Dashes to dashPos; the brothers leave afterimages
 void ccBoss05::OnThinkDashCenter()
 {
     sceVu0FVECTOR tpP;
@@ -1287,7 +1282,7 @@ void ccBoss05::OnThinkTornade()
     }
 }
 
-// One brother charges a random skill; it fires when the start effect ends.
+// A brother charges a random skill; fires when the start effect ends
 void ccBoss05::OnThinkSkill()
 {
     ccSetDirc(&dirc[2], targetDirc, 0x100);
@@ -1404,7 +1399,6 @@ void ccBoss05::OnThinkTalk()
     }
 }
 
-// Inferred inline API; the name is ours.
 static inline void CopyBrotherDirc(float* destination, ccBoss05Brother* brother)
 {
     sceVu0CopyVector(destination, brother->m_dircB);
@@ -1461,7 +1455,7 @@ void ccBoss05::OnThinkWave()
     }
 }
 
-// Charges at the target with the brothers facing the same way.
+// Charges the target; brothers face the same way
 void ccBoss05::OnThinkChase()
 {
     switch (actProccess) {
@@ -1567,7 +1561,7 @@ void ccBoss05::OnThinkEpitaphWave()
     }
 }
 
-// Turns both brothers toward the boss and runs them.
+// Runs both brothers, facing the boss
 void ccBoss05::Slave()
 {
     ccBoss05Brother* br0;
@@ -1585,7 +1579,7 @@ void ccBoss05::Slave()
     br1->Main();
 }
 
-// Revives the first exited slave in group sn with order on; returns its slave ID or -1.
+// Revives group sn's first exited slave; returns its ID or -1
 int ccBoss05::EntrySlave(int sn, int on)
 {
     int ret;
@@ -1606,19 +1600,17 @@ int ccBoss05::EntrySlave(int sn, int on)
     return ret;
 }
 
-// Inferred accessor; the name is ours.
 static inline short AffectTypeOf(ccChar* c)
 {
     return c->affectType;
 }
 
-// Inferred accessor; the name is ours.
 static inline int SendMsgFlagOf(ccBoss05Brother* b, int m)
 {
     return b->m_sendMsgFlag[m];
 }
 
-// Shares damage, healing, and state transitions between the boss and both brothers.
+// Shares damage, healing and state changes with the brothers
 void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
 {
     short hp;
@@ -1689,7 +1681,6 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
             if (GetPP() < GetMaxPP() >> 1) {
                 break;
             }
-            // FAKEMATCH: the redundant cast evaluates the table argument before this.
             SetPatternTbl((int*)boss05SuperActTbl);
             m_patMode = 1;
             patIndex = ExecPatternIndex(boss05SuperActTbl, 0);
@@ -1835,7 +1826,7 @@ ccBoss05Brother::~ccBoss05Brother()
     anm = 0;
 }
 
-// Sets up a brother at boss-local offset; id 1 uses the minus brother's animations.
+// Boss-local offset; id 1 is the minus brother
 void ccBoss05Brother::Init(ccBoss05* _master, float* offset, int id)
 {
     ENTRYAFTERIMAGE_T* t;
@@ -1891,7 +1882,7 @@ void ccBoss05Brother::Init(ccBoss05* _master, float* offset, int id)
     t->transSpd = (t->transparency - 1.0f) / t->maxFrame;
 }
 
-// Moves in the boss-local frame, then converts to world and applies the usual movement.
+// Moves in boss-local space, then converts to world
 void ccBoss05Brother::Move()
 {
     float spdB;
@@ -1963,7 +1954,7 @@ void ccBoss05Brother::Think()
     }
 }
 
-// Faces the boss and circles it by one degree per frame.
+// Circles the boss, one degree per frame
 void ccBoss05Brother::OnThinkNeutral()
 {
     float centerDirc;
@@ -2012,7 +2003,7 @@ void ccBoss05Brother::OnThinkEpitaph()
     }
 }
 
-// Moves out from the boss, circles half a turn, then casts the wave and returns.
+// Moves out, circles half a turn, casts the wave, returns
 void ccBoss05Brother::OnThinkEpitaphWave()
 {
     int aws;
@@ -2116,13 +2107,12 @@ void ccBoss05Brother::OnThinkEpitaphWave()
     }
 }
 
-// Inferred accessor; the name is ours.
 static inline float& TornadeAngleOf(ccBoss05Brother* brother)
 {
     return brother->m_fRad;
 }
 
-// Fades out and back in, then spins around the boss with increasing speed.
+// Fades out and in, then spins around the boss ever faster
 void ccBoss05Brother::OnThinkTornade()
 {
     sceVu0FVECTOR mpP;
@@ -2241,7 +2231,7 @@ void ccBoss05Brother::OnThinkTornade()
     }
 }
 
-// Like OnThinkEpitaphWave, with afterimages and per-brother wave animations.
+// OnThinkEpitaphWave with afterimages and per-brother animations
 void ccBoss05Brother::OnThinkWave()
 {
     int aws;
@@ -2375,7 +2365,7 @@ void ccBoss05Brother::OnThinkDead()
     }
 }
 
-// Follows the boss's action change.
+// Follows the boss's action change
 void ccBoss05Brother::Order(int on)
 {
     switch (on) {
@@ -2407,8 +2397,7 @@ void ccBoss05Brother::Order(int on)
     }
 }
 
-// Any hit, except a hold during the epitaph, is reported to the boss. Each brother shields
-// against its own skill type.
+// Reports hits to the boss, except holds (13) in the epitaph
 void ccBoss05Brother::Affect()
 {
     if (affectType == 13) {

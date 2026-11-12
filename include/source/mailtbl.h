@@ -1,7 +1,7 @@
 #ifndef MAILTBL_H
 #define MAILTBL_H
 
-// A reply Kite can send. sentence holds line NUL-terminated lines.
+// Player reply; sentence holds `line` NUL-terminated lines
 class ccReMailData {
 public:
     /* 0x00 */ int mailFlg;
@@ -12,7 +12,6 @@ public:
 }; /* size 0x14 */
 typedef char check_size_ccReMailData[sizeof(ccReMailData) == 0x14 ? 1 : -1];
 
-// A received mail and the two replies offered for it.
 class ccMailData {
 public:
     /* 0x00 */ int NO;

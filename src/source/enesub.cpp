@@ -178,7 +178,6 @@ public:
     void anim();
     void explode();
 
-    // Counts down the part's life and frees it at zero. The name is ours.
     bool decLife()
     {
         if (--life == 0) {
@@ -228,7 +227,6 @@ inline void DelLight(ccLight* l)
     cc3d->lightGrp.DelGrp(l);
 }
 
-// Places a coordinate frame at pos. The name is ours.
 inline void SetCoordPos(ccCoord* c, float* pos)
 {
     sceVu0UnitMatrix(c->matrix);
@@ -236,7 +234,7 @@ inline void SetCoordPos(ccCoord* c, float* pos)
     c->matCalcSW = 1;
 }
 
-// Converts a packed 8-bit HSV colour (V low, H high) to packed RGB.
+// Packed 8-bit HSV: V low, H high
 unsigned int hsv2rgb(unsigned int col)
 {
     int ivec[4];
@@ -303,8 +301,7 @@ unsigned int hsv2rgb(unsigned int col)
     return dcol;
 }
 
-// Blends two packed RGBA colours by per.
-// The green and blue clamps write to r, as in retail.
+// Retail bug: green and blue clamps write r
 unsigned int ccFractionalRgba(unsigned int c0, unsigned int c1, float per)
 {
     int r0;
@@ -406,7 +403,7 @@ unsigned int ccFractionalRgba(unsigned int c0, unsigned int c1, float per)
     return ret;
 }
 
-// Scales an HSV colour's saturation by 1.4 - rate and its alpha by alpha.
+// Scales saturation by (1.4 - rate); returns RGBA
 unsigned int ccFractionalHsv(unsigned int hsv, float rate, float alpha)
 {
     int h;
@@ -442,7 +439,7 @@ unsigned int ccFractionalHsv(unsigned int hsv, float rate, float alpha)
     return (a << 24) | col;
 }
 
-// Cubic Bezier through p0..p3 at t.
+// Cubic Bezier
 void eneSplineB(float* dp, float* p0, float* p1, float* p2, float* p3, float t)
 {
     float T = 1.0f - t;
@@ -457,7 +454,7 @@ void eneSplineB(float* dp, float* p0, float* p1, float* p2, float* p3, float t)
     dp[3] = 1.0f;
 }
 
-// Hermite spline between p1 and p2; alpha is the tangent tension.
+// Hermite from p1 to p2; alpha is the tangent tension
 void eneSplineH(float* dp, float* p0, float* p1, float* p2, float* p3, float t, float alpha)
 {
     float t2;
@@ -689,7 +686,6 @@ void ccPrimRadiate::init()
     param[0] = param[1] = param[2] = param[3] = 0.0f;
 }
 
-// Light helpers; the names are ours. SetColor drops the alpha byte.
 inline void ccOmniLight::SetFar(float e, float e2)
 {
     farDownEnd = e;
@@ -701,7 +697,6 @@ inline void ccOmniLight::SetColor(unsigned int col, float rate)
     ccSetColor(color, col & 0xFFFFFF, rate);
 }
 
-// Alternates the two colours around a part's vertices. The name is ours.
 inline void ccPrimPart::setColorPart(unsigned int c0, unsigned int c1)
 {
     ccPrimVert* lv;
@@ -1017,7 +1012,7 @@ void ccPrimRadiate::createRing(float (*mat0)[4])
     }
 }
 
-// Starts a new double-buffered packet for pnum segments. The name is ours.
+// Starts a double-buffered packet for pnum segments
 inline bool ccPrimPacket::open(int pnum)
 {
     packetNum = 0;
@@ -1028,7 +1023,6 @@ inline bool ccPrimPacket::open(int pnum)
     return packetTop == 0 ? false : true;
 }
 
-// Packs a 32-bit colour into the RGBAQ register layout. The name is ours.
 inline u_long128 ccRgbaq(unsigned int col)
 {
     cczQW q;
@@ -1105,7 +1099,7 @@ void ccPrimRadiate::ctrl()
 {
 }
 
-// Picks the dust particle type from the ground attribute under a character.
+// Dust particle type from the ground attribute
 int ccCheckDustColor(ccChar* tp)
 {
     float p[4];
@@ -1389,7 +1383,6 @@ void lwmat2lmat(float (*lmat)[4], int type)
     }
 }
 
-// Recovers XYZ rotation angles from a rotation matrix.
 void ccSetMat2Rot(float (*mat)[4], float* rot)
 {
     struct S {
@@ -1424,7 +1417,6 @@ void ccSetMat2Rot(float (*mat)[4], float* rot)
     ccSys->spadAdrs = (unsigned int)s;
 }
 
-// Converts a movement vector to rotation angles.
 static void mov2rot(float* mov, float* rot, float*)
 {
     float lmat[4][4];
@@ -1496,7 +1488,6 @@ static void mov2rot(float* mov, float* rot, float*)
     rot[3] = 0.0f;
 }
 
-// Turns a breath frame to face along the mouth's axis. The name is ours.
 inline void ccSetBreathAxis(float (*lmat)[4], int axis)
 {
     float tpos[4];
@@ -1572,7 +1563,7 @@ void ccEnemyBrPart::anim()
         }
         eff->scaleX += bparam->param2[3];
         eff->scaleY += bparam->param2[3];
-        // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
+        // FAKEMATCH
         struct zzSw_0 {
             int a;
         };
@@ -1967,7 +1958,7 @@ void ccEnemyWeapon::init(int stype)
     head = tail = 0;
 }
 
-// Sets each edge's position along the blade's longest axis, from 0 to 1.
+// Edge position along the blade's longest axis, 0 to 1
 void ccEnemyWeapon::setEdgeRate()
 {
     float lv0[4];
@@ -2082,7 +2073,7 @@ inline ccEnemyCell* ccEnemyWeapon::insertCell(ccEnemyCell* lpre, ccEnemyCell* ln
     return icp;
 }
 
-// Inserts spline samples between the second and third newest cells.
+// Spline samples between the 2nd and 3rd newest cells
 void ccEnemyWeapon::interpolateCell()
 {
     ccEnemyCell* lcp;
@@ -2131,7 +2122,6 @@ void ccEnemyWeapon::interpolateCell()
     }
 }
 
-// Raises a colour's alpha by 10%, clamped. The name is ours.
 inline unsigned int ccAlphaUp(unsigned int col)
 {
     int r;
@@ -2206,7 +2196,7 @@ void ccEnemyWeapon::makePacketCell(ccPrimVert* lv0, int k)
     ccSys->spadAdrs = (unsigned int)s;
 }
 
-// Builds the weapon's world matrix from its object and dummy. The name is ours.
+// World matrix from objp and dmyp
 inline void ccEnemyWeapon::getMatrix(float (*mat)[4])
 {
     float wmat[4][4];
@@ -2230,7 +2220,6 @@ inline void ccEnemyWeapon::getMatrix(float (*mat)[4])
     sceVu0CopyMatrix(mat, wmat);
 }
 
-// Restarts the radiate effect at p. The name is ours.
 inline void ccPrimRadiate::start(float* p, int a, int l, float sc)
 {
     init();
@@ -2606,4 +2595,3 @@ void ccEnemyWeaponCtrl::note(ccEntryObj* lobj, ccAnmNote* note)
         break;
     }
 }
-

@@ -1,6 +1,6 @@
 #include "include_asm.h"
 #include "source/namemsg.h"
-// Inline all three vector destructor levels.
+// Vector destructors nest three deep
 #pragma inline_depth(4)
 #include "msl_vector.h"
 #include "string.h"
@@ -47,7 +47,7 @@ inline void SetEnableReset(ccGame* g, int v)
     g->enableReset = v;
 }
 
-// FAKEMATCH: the dead store preserves this branch target.
+// FAKEMATCH: dead store
 inline void Idle()
 {
     int x;

@@ -1,4 +1,4 @@
-// mcard indexes mcDirName[volumeNum - 1] with the -1 folded into the address.
+// mcDirName[volumeNum - 1], -1 folded into the address.
 rom:0x656F4 reloc:MIPS_HI16 symbol:mcDirName addend:-0x4
 rom:0x656F8 reloc:MIPS_LO16 symbol:mcDirName addend:-0x4
 rom:0x659F0 reloc:MIPS_HI16 symbol:mcDirName addend:-0x4
@@ -19,8 +19,7 @@ rom:0x66DD8 reloc:MIPS_HI16 symbol:mcDirName addend:-0x4
 rom:0x66DDC reloc:MIPS_LO16 symbol:mcDirName addend:-0x4
 rom:0x66E2C reloc:MIPS_HI16 symbol:mcDirName addend:-0x4
 rom:0x66E30 reloc:MIPS_LO16 symbol:mcDirName addend:-0x4
-// mother, evmng, and camera reach GCMN's party and character managers and start positions, which
-// move with GCMN's data; bind them to GCMN's symbols instead of their retail addresses.
+// GCMN party and character data referenced from main: bound to GCMN's symbols.
 rom:0x60AAC reloc:MIPS_HI16 symbol:StartPos addend:0x20
 rom:0x60AB0 reloc:MIPS_LO16 symbol:StartPos addend:0x20
 rom:0x60AEC reloc:MIPS_HI16 symbol:StartPos addend:0x30
@@ -169,14 +168,14 @@ rom:0xB6E94 reloc:MIPS_HI16 symbol:ccSpcManager
 rom:0xB6E98 reloc:MIPS_LO16 symbol:ccSpcManager
 rom:0xB6EC4 reloc:MIPS_HI16 symbol:ccSpcManager addend:0x8
 rom:0xB6EC8 reloc:MIPS_LO16 symbol:ccSpcManager addend:0x8
-// crt0 clears memory up to _end and passes it to SetupHeap; the C library starts its heap there.
+// crt0 clears memory up to _end; the heap starts there.
 rom:0xC reloc:MIPS_HI16 symbol:_end
 rom:0x14 reloc:MIPS_LO16 symbol:_end
 rom:0x6C reloc:MIPS_HI16 symbol:_end
 rom:0x74 reloc:MIPS_LO16 symbol:_end
 rom:0x1F77D4 reloc:MIPS_32 symbol:_end
 
-// The empty exception table has distinct start/end linker symbols.
+// The empty exception table has distinct start and end symbols.
 rom:0xD400 reloc:MIPS_HI16 symbol:__exception_table_start__
 rom:0xD404 reloc:MIPS_LO16 symbol:__exception_table_start__
 
@@ -245,7 +244,7 @@ rom:0xB37FC reloc:MIPS_HI16 symbol:ccPartyManager addend:0x0
 rom:0xB3800 reloc:MIPS_LO16 symbol:ccPartyManager addend:0x0
 rom:0xB6FD4 reloc:MIPS_HI16 symbol:ccSpcManager addend:0xDC
 rom:0xB6FD8 reloc:MIPS_LO16 symbol:ccSpcManager addend:0xDC
-// scePadInit's 0xFFFF and _sceFs_Rcv_Intr's uncached-buffer offset 0x140 are numbers, not addresses.
+// Numbers, not addresses.
 rom:0x2C700 reloc:MIPS_NONE symbol:none
 rom:0x2C73C reloc:MIPS_NONE symbol:none
 rom:0x2C758 reloc:MIPS_NONE symbol:none

@@ -58,7 +58,6 @@ public:
     /* 0x28 */ int m_exit;
     /* 0x2C */ void (*m_func)(float*, float*, unsigned int*);
 
-    // Helper names are ours; DWARF records no inline blur methods.
     void Hold()
     {
         m_enabled = 0;
@@ -229,7 +228,6 @@ static inline void DeleteFadeOf(int id)
     scFadeDef->DeleteFade(id);
 }
 
-// Opens a menu stream. The name is ours.
 inline void OpenMenuStream(ccMenuCtrl* m, int stream, int flag)
 {
     m->streamNum = stream;
@@ -255,10 +253,9 @@ static char* boss08RootAnmTblB[19] = {
     "ANM_ex8nnut3", 0, 0, "ANM_ex8natc3", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 
-// The barrier animation for a hit. DWARF also lists unused neutral and wave barrier names.
 static char* boss08DmgBarriar = "ANM_ex8bdmg0";
 
-// Screen blur parameters: a slow scale and rotation wobble at a fixed color.
+// Slow scale and rotation wobble, fixed color
 static void boss08BBlurParamCB(float* s, float* r, unsigned int* abgr)
 {
     static float blurRad = 0.0f;
@@ -277,7 +274,7 @@ static void ccThBoss08bDelete(void* bs)
     delete (ccBoss08_b*)bs;
 }
 
-// Runs the second form until it exits, then deletes it and returns to the caller's thread.
+// Runs the second form until it exits
 void ccThBoss08b_Main(ccTscb* tscb)
 {
     ccBoss08_b* bs;
@@ -480,7 +477,7 @@ void ccBoss08_b::Main()
     }
 }
 
-// Runs the roots; a root's quake timer shakes the boss camera.
+// Runs the roots; quake timers shake the camera
 void ccBoss08_b::Slave()
 {
     ccBoss08Root* roots;
@@ -618,7 +615,6 @@ void ccBoss08_b::Think()
     }
 }
 
-// A reserved barrier setup runs before the next pattern.
 void ccBoss08_b::ChangeNextPattern()
 {
     if (m_reserveSetupBarrier) {
@@ -657,7 +653,7 @@ int ccBoss08_b::ExecPatternIndex(int* _patTbl, int _index)
 
     index = _index;
     pattern = _patTbl[index++];
-    // The restart shares this otherwise unused flag's constant.
+    // Otherwise unused
     af = 1;
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
@@ -700,14 +696,13 @@ void ccBoss08_b::ChangeAction(short n, short forbid, int af)
     ccBoss::ChangeAction(n, forbid, af);
 }
 
-// Copies a matrix into a frame and marks it for recalculation. The name is ours.
 static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
 {
     sceVu0CopyMatrix(c->matrix, m);
     c->matCalcSW = 1;
 }
 
-// Sets a frame's transparency, deferring the world value when it is derived. The name is ours.
+// Derived frames defer the world value
 static inline void SetFrameTransparency(ccCoord* c, float t)
 {
     c->localtp = t;
@@ -767,8 +762,7 @@ int ccBoss08_b::IsValidArea(float* _posP)
     return 0;
 }
 
-// Places the camera at offset from vp, rotated by d. id 3 uses the event camera and 2 the boss
-// camera's free mode.
+// Event camera for id 3; boss camera free mode for id 2
 void ccBoss08_b::OnMagicCamera(float* vp, float* d, float* offset, int id)
 {
     sceVu0FMATRIX mat;
@@ -845,7 +839,7 @@ void ccBoss08_b::OnThinkEscape()
         else {
             md = 1.5707964f + targetDirc;
         }
-        // The game never wraps a direction above pi.
+        // Retail never wraps above pi
         if (md > 3.1415927f) {
             md = md; // FAKEMATCH
         }
@@ -1051,7 +1045,7 @@ void ccBoss08_b::OnThinkStarDust()
     }
 }
 
-// Returns tpos plus (x, 0, z) rotated by d in the ground plane. The name is ours.
+// Returns tpos + (x, 0, z) rotated by d
 static inline void GetOffsetPos(float* out, float* tpos, float d, float x, float z)
 {
     sceVu0FVECTOR offset;
@@ -1458,7 +1452,7 @@ void ccBoss08_b::OnThinkSetupBarrier()
     }
 }
 
-// Drives in a star pattern: one 150-degree turn, then three 120-degree turns.
+// Star pattern: one 150-degree turn, then three 120-degree turns
 void ccBoss08_b::OnThinkRandomDrive()
 {
     float next;
@@ -1574,7 +1568,7 @@ void ccBoss08_b::OnThinkRandomDrive()
     ccSetDirc(&dirc[2], moveDirc, 0x100);
 }
 
-// Spawns one free body element on a random arc around the target.
+// Spawns one body element at a random angle from the target
 void ccBoss08_b::_EntryElement()
 {
     sceVu0FVECTOR tposP;
@@ -1618,7 +1612,7 @@ void ccBoss08_b::_EntryElement()
     }
 }
 
-// Draws and advances the live body elements; returns whether any were drawn.
+// Also advances them; returns whether any were drawn
 int ccBoss08_b::_DrawElement()
 {
     ENTRYAFTERIMAGE_T* eai;
@@ -1690,7 +1684,6 @@ int ccBoss08_b::_DrawElement()
     return bDraw;
 }
 
-// Gives every body element the boss's current animation and clears it.
 void ccBoss08_b::_InitElement()
 {
     BODYELEMENT_T* tbl;
@@ -1707,7 +1700,7 @@ void ccBoss08_b::_InitElement()
     }
 }
 
-// Returns (x, 0, z) rotated by d in the ground plane. The name is ours.
+// Returns (x, 0, z) rotated by d
 static inline void GetOffsetVec(float* out, float d, float x, float z)
 {
     sceVu0FVECTOR offset;
@@ -1727,7 +1720,6 @@ static inline void GetOffsetVec(float* out, float d, float x, float z)
     ccTransPosP2W(out, out);
 }
 
-// Places a frame at pos with no rotation. The name is ours.
 static inline void SetFramePos(ccCoord* c, float* pos)
 {
     sceVu0UnitMatrix(c->matrix);
@@ -2007,7 +1999,7 @@ void ccBoss08_b::OnThinkRootDrain()
     }
 }
 
-// Spaces the roots along the line to the target, each with a small random side offset.
+// Spaces the roots toward the target with random side offsets
 void ccBoss08_b::SetupRoot()
 {
     sceVu0FVECTOR tposP;
@@ -2042,7 +2034,7 @@ void ccBoss08_b::SetupRoot()
     }
 }
 
-// Revives the first exited root; returns its index or -1.
+// Revives the first exited root; returns its index or -1
 int ccBoss08_b::EntryRoot()
 {
     int n;

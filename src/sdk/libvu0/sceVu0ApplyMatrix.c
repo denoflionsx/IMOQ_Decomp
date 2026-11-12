@@ -2,11 +2,11 @@
 #include "eetypes.h"
 #include "ieee_words.h"
 
-// VU macro-mode arithmetic uses caller-saved VF4..VF12, ACC, Q, and status flags.
+// Uses caller-saved VF4-VF12, ACC, Q and status flags
 #define VU_OP(op) __asm__ volatile(op)
 #define VU_LOAD(reg, ptr, offset) __asm__ volatile("lqc2 $vf" #reg "," #offset "(%0)" : : "r"(ptr) : "memory")
 #define VU_STORE(reg, ptr, offset) __asm__ volatile("sqc2 $vf" #reg "," #offset "(%0)" : : "r"(ptr) : "memory")
-// The scalar bridge uses the native library's caller-saved t0 scratch register.
+// The library uses t0 ($8) as scratch
 #define VU_SET_FLOAT(reg, value) __asm__ volatile("mfc1 $8,%0\n\tqmtc2 $8,$vf" #reg : : "f"(value) : "$8")
 #define VU_SET(reg, value) __asm__ volatile("qmtc2 %0,$vf" #reg : : "r"(value))
 
@@ -30,10 +30,9 @@ void sceVu0ClampVector(float v0[4], float v1[4], float min, float max);
 void sceVu0CameraMatrix(float m[4][4], float p[4], float zd[4], float yd[4]);
 void sceVu0ViewScreenMatrix(float m[4][4], float scrz, float ax, float ay, float cx, float cy, float zmin, float zmax, float nearz, float farz);
 void sceVu0DropShadowMatrix(float m[4][4], float lp[4], float a, float b, float c, int mode);
-// Counts are positive; retail executes the first vector before decrementing n.
+// Needs n > 0: the loop runs before testing n
 void sceVu0RotTransPersN(int v0[][4], float m0[4][4], float v1[][4], int n, int mode);
 void sceVu0CopyVectorXYZ(float v0[4], float v1[4]);
-// XYZ interpolation retains v1.w.
 void sceVu0InterVectorXYZ(float v0[4], float v1[4], float v2[4], float r);
 void sceVu0ScaleVectorXYZ(float v0[4], float v1[4], float s);
 int sceVu0ClipScreen(float v0[4]);
@@ -55,8 +54,7 @@ void sceVu0ApplyMatrix(float v0[4], float m0[4][4], float v1[4])
     VU_STORE(9, v0, 0);
 }
 
-// Whole-routine assembly statements keep the library's fixed scratch registers and trapping addi loop counters;
-// the assembler fills their branch delay slots.
+// Whole-routine assembly keeps the library's registers and trapping addi
 void sceVu0MulMatrix(float m0[4][4], float m1[4][4], float m2[4][4])
 {
     __asm__ volatile(
@@ -146,7 +144,7 @@ void sceVu0TransposeMatrix(float m0[4][4], float m1[4][4])
     );
 }
 
-// Rigid affine inverse: transpose the orthonormal basis and negate its translation.
+// Inverts rigid transforms only (rotation + translation)
 void sceVu0InversMatrix(float m0[4][4], float m1[4][4])
 {
     __asm__ volatile(
@@ -326,8 +324,7 @@ void sceVu0UnitMatrix(float m[4][4])
     VU_STORE(7, m, 0);
 }
 
-// VF6.x supplies the adjusted angle and $7 selects the cosine's sign; VF4.xy returns sine/cosine and VF5 is cleared.
-// The axis rotations call it from their own assembly, so it takes no C arguments.
+// In: VF6.x angle, $7 cosine sign. Out: VF4.xy sine/cosine; clears VF5
 static void _sceVu0ecossin(void)
 {
     __asm__ volatile(
@@ -363,7 +360,7 @@ static void _sceVu0ecossin(void)
     );
 }
 
-// The return address rides in $6 across the helper call; $7 carries the cosine-branch flag, then the row count.
+// $6 holds ra; $7 is cosine flag, then row count
 void sceVu0RotMatrixZ(float m0[4][4], float m1[4][4], float angle)
 {
     __asm__ volatile(
@@ -409,7 +406,7 @@ void sceVu0RotMatrixZ(float m0[4][4], float m1[4][4], float angle)
     );
 }
 
-// The return address rides in $6 across the helper call; $7 carries the cosine-branch flag, then the row count.
+// $6 holds ra; $7 is cosine flag, then row count
 void sceVu0RotMatrixX(float m0[4][4], float m1[4][4], float angle)
 {
     __asm__ volatile(
@@ -456,7 +453,7 @@ void sceVu0RotMatrixX(float m0[4][4], float m1[4][4], float angle)
     );
 }
 
-// The return address rides in $6 across the helper call; $7 carries the cosine-branch flag, then the row count.
+// $6 holds ra; $7 is cosine flag, then row count
 void sceVu0RotMatrixY(float m0[4][4], float m1[4][4], float angle)
 {
     __asm__ volatile(
@@ -590,7 +587,7 @@ void sceVu0ViewScreenMatrix(float m[4][4], float scrz, float ax, float ay, float
 void sceVu0DropShadowMatrix(float m[4][4], float lp[4], float a, float b, float c, int mode)
 {
     if (mode) {
-        // Point light at lp.
+        // Point light at lp
         float x = lp[0];
         float y = lp[1];
         float z = lp[2];
@@ -614,7 +611,7 @@ void sceVu0DropShadowMatrix(float m[4][4], float lp[4], float a, float b, float 
         m[3][3] = d - (float)1;
     }
     else {
-        // Parallel light along lp.
+        // Parallel light along lp
         float p = lp[0];
         float q = lp[1];
         float r = lp[2];
@@ -697,7 +694,7 @@ void sceVu0CopyVectorXYZ(float v0[4], float v1[4])
     v0[2] = v1[2];
 }
 
-// XYZ interpolation retains v1.w.
+// Result keeps v1.w
 void sceVu0InterVectorXYZ(float v0[4], float v1[4], float v2[4], float r)
 {
     VU_LOAD(4, v1, 0);

@@ -167,7 +167,6 @@ public:
     /* 0x28 */ int m_exit;
     /* 0x2C */ void (*m_func)(float*, float*, unsigned int*);
 
-    // Helper names are ours; DWARF records no inline blur methods.
     void Hold()
     {
         m_enabled = 0;
@@ -210,7 +209,6 @@ inline int IsBossEffEnabled(ccIBossEff* eff)
     return _g_bossEffManager->IsEnabledEffect(eff);
 }
 
-// Opens a menu stream. The name is ours.
 inline void OpenMenuStream(ccMenuCtrl* m, int stream, int flag)
 {
     m->streamNum = stream;
@@ -254,7 +252,7 @@ inline ccChar* PersonOf(ccChar* c)
     return c->affectPerson;
 }
 
-// Returns tpos plus (x, 0, z) rotated by d in the ground plane. The name is ours.
+// Returns tpos + (x, 0, z) rotated by d
 static inline void GetOffsetPos(float* out, float* tpos, float d, float x, float z)
 {
     sceVu0FVECTOR offset;
@@ -279,7 +277,7 @@ inline void SetTransparencyOf(ccChar* c, float t)
     c->setTransparency = t;
 }
 
-// Moves cp 2.22 units along d from tpos. The name is ours.
+// Sets cp 2.22 units from tpos along d
 inline void DriftPos(float* cp, float* tpos, float d)
 {
     float op[4];
@@ -298,8 +296,7 @@ inline void DriftPos(float* cp, float* tpos, float d)
     ccTransPosP2W(cp, cp);
 }
 
-// Launches an eye along the rotation r at speed v, spinning randomly. The name
-// follows boss08.cpp's LaunchSeed.
+// Along rotation r at speed v, with random spin
 inline void LaunchEye(ccBoss08KillerEye* s, float* r, float v)
 {
     int rnd = rand() >> 3;
@@ -326,7 +323,7 @@ static void ccThBoss08cDelete(void* bs)
 {
     delete (ccBoss08_c*)bs;
 }
-// Runs the third form until it exits; its delete callback frees it.
+// Runs the third form; freed by the delete callback
 void ccThBoss08c_Main(ccTscb* tscb)
 {
     ccBoss08_c* bs;
@@ -341,7 +338,7 @@ void ccThBoss08c_Main(ccTscb* tscb)
         bs->Main();
     } while (!bs->CheckExit());
 }
-// Rings a hit eye with summoning circles and tells it to flash.
+// Rings the hit eye with summoning circles and flashes it
 void _RefrectLaserCB(ccChar* ch)
 {
     sceVu0FVECTOR pos;
@@ -550,7 +547,7 @@ retry:
     }
     patNum = pattern;
     OffPauseSlave();
-    // The restart shares this otherwise unused flag's constant.
+    // Otherwise unused
     af = 1;
     switch (pattern) {
     case 18:
@@ -571,7 +568,7 @@ retry:
         ChangeAction(4, 3, 1);
         break;
     case 17:
-        // Skips the summon while any killer eye is still alive.
+        // No summon while a killer eye is alive
         eye = m_killerEyeTbl;
         for (i = 0; i < 3; i++) {
             if (!eye[i].CheckExit()) {
@@ -622,7 +619,6 @@ void ccBoss08_c::OnPauseSlave()
     m_pauseSlaveFlag = 1;
 }
 
-
 void ccBoss08_c::OffPauseSlave()
 {
     m_pauseSlaveFlag = 0;
@@ -665,7 +661,7 @@ void ccBoss08_c::OnThinkNeutral()
         m_stopTime = 0;
     }
     else if (m_stopTime == -3) {
-        // Waits while any living killer eye is still acting.
+        // Wait while a living killer eye is acting
         eye = m_killerEyeTbl;
         for (i = 0; i < 3; i++) {
             if (!eye->CheckExit() && eye->CheckActNum()) {
@@ -685,7 +681,6 @@ void ccBoss08_c::OnThinkDmg()
 {
     ChangeAction(0, 1, 0);
 }
-// Removes every living killer eye from the command targets. The name is ours.
 inline void EraseEyeTargets(ccBoss08_c* b)
 {
     ccBoss08KillerEye* eye;
@@ -700,7 +695,6 @@ inline void EraseEyeTargets(ccBoss08_c* b)
     }
 }
 
-// Restores every living killer eye as a command target. The name is ours.
 inline void EntryEyeTargets(ccBoss08_c* b)
 {
     ccBoss08KillerEye* eye;
@@ -715,7 +709,7 @@ inline void EntryEyeTargets(ccBoss08_c* b)
     }
 }
 
-// Drains the target's data through the menu while every eye is untargetable.
+// Data drain via the menu; eyes untargetable meanwhile
 void ccBoss08_c::OnThinkDataDrain()
 {
     int pn;
@@ -750,7 +744,7 @@ void ccBoss08_c::OnThinkDataDrain()
         break;
     }
 }
-// Summons the killer eyes from the boss's eye while the camera circles it.
+// Summons the killer eyes while the camera circles
 void ccBoss08_c::OnThinkEntryEye()
 {
     int count;
@@ -867,7 +861,7 @@ void ccBoss08_c::OnThinkWave()
         break;
     }
 }
-// Fades everything out, then sweeps the tera laser across the arena while the eyes rain fire.
+// Fades out, then sweeps the laser while the eyes rain fire
 void ccBoss08_c::OnThinkTeraLaser()
 {
     switch (actProccess) {
@@ -1301,13 +1295,12 @@ void ccBoss08_c::OnThinkWander()
     }
     dirc[2] = moveDirc;
 }
-// Inferred inline API; the name is ours.
 static inline void FlashRows(int time, unsigned int color, float y, float h)
 {
     scFadeDef->EntryFlash(time, color, 0.0f, y, 512.0f, h);
 }
 
-// Fades the orbiting eyes out, charges, then fires reflecting lasers at the party.
+// Fades the eyes out, charges, fires reflecting lasers
 void ccBoss08_c::OnThinkLaser()
 {
     int count;
@@ -1546,7 +1539,7 @@ void ccBoss08_c::Slave()
         eye++;
     }
 }
-// Creates the sixteen orbiting eyes at random points on a shell around the boss.
+// Creates sixteen eyes at random points on a shell around the boss
 void ccBoss08_c::SetupSlave()
 {
     ccBoss08Eye* eye;
@@ -1581,7 +1574,6 @@ void ccBoss08_c::SetupSlave()
         eye++;
     }
 }
-// Regenerates every killer eye that has exited.
 void ccBoss08_c::EntryKiller(int n)
 {
     ccBoss08KillerEye* eye;
@@ -1598,8 +1590,7 @@ void ccBoss08_c::EntryKiller(int n)
 }
 static char* boss08EyeAnmTbl[15] = { "ANM_ex8nut6", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 
-
-// Places the sixteen eyes in rings of 3, 5, and 8 around the target.
+// Rings of 3, 5 and 8 eyes around the target
 void ccBoss08_c::CalcTeraLaserPos()
 {
     int i;
@@ -1666,9 +1657,7 @@ void ccBoss08_c::CalcTeraLaserPos()
     }
 }
 
-
-// Places the sixteen eyes in rings of 3, 5, and 8 facing away from the target for
-// the reflected laser, keeping their previous positions in actPos.
+// Rings of 3, 5 and 8 facing away; actPos keeps old positions
 void ccBoss08_c::SetupRefrectLaserPos()
 {
     int i;
@@ -1755,7 +1744,7 @@ void ccBoss08_c::SetupRefrectLaserPos()
     }
 }
 
-// Returns the eyes to their resting positions. Only the first eye is ever reset.
+// Retail bug: eye never advances, so only the first is reset
 void ccBoss08_c::ResetRefrectLaserPos()
 {
     int i;
@@ -1766,7 +1755,7 @@ void ccBoss08_c::ResetRefrectLaserPos()
         sceVu0CopyVector(eye->pos, eye->actPos);
     }
 }
-// Picks three to five distinct eyes for the reflected laser to bounce between.
+// Picks three to five distinct eyes as bounce points
 void ccBoss08_c::CalcLaserTurningPoints(ccChar** chTbl, int* ptNum)
 {
     int num;
@@ -1936,7 +1925,7 @@ void ccBoss08Eye::Order(int cmd)
         break;
     }
 }
-// Follows the boss's eye dummy point, offset by this eye's own drift.
+// Follows the boss's eye point plus this eye's drift
 void ccBoss08Eye::CalcMasterCoord()
 {
     sceVu0FVECTOR mposP;
@@ -2052,7 +2041,7 @@ void ccBoss08KillerEye::Affect()
         }
     }
 }
-// Spawns this eye at the boss's eye point, aimed at its assigned party member.
+// Spawns at the boss's eye, aimed at its party member
 void ccBoss08KillerEye::Generate()
 {
     ccBoss08_c* parent;
@@ -2127,7 +2116,7 @@ int ccBoss08KillerEye::ExecPatternIndex(int* _patTbl, int _index)
 
     index = _index;
     pattern = _patTbl[index++];
-    // FAKEMATCH: an and af are unread, as in ccBoss::ExecPatternIndex.
+    // FAKEMATCH: unread
     an = 0;
     af = 1;
     moveSpd = 0.0f;
@@ -2165,7 +2154,7 @@ int ccBoss08KillerEye::ExecPatternIndex(int* _patTbl, int _index)
     return index;
 }
 
-// Keeps close eyes inside the camera's view while waiting for the next pattern.
+// Keeps close eyes inside the camera's view
 void ccBoss08KillerEye::OnThinkNeutral()
 {
     sceVu0FVECTOR rot;
@@ -2332,7 +2321,7 @@ void ccBoss08KillerEye::OnThinkGenerate()
     }
 }
 
-// Dives onto the target from above, then returns to where it started.
+// Dives onto the target from above, then returns
 void ccBoss08KillerEye::OnThinkBodyPress()
 {
     switch (actProccess) {

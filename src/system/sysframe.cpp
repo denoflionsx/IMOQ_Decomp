@@ -1,6 +1,6 @@
 #include "cchalt.h"
 #include "system/system.h"
-// Later files in the combined system TU inline these definitions.
+// Later files in the combined system TU inline these
 #define SYSFRAME_OUT_OF_LINE
 #include "system/sysframe.h"
 
@@ -50,7 +50,7 @@ static const signed char BlockTbl_16S[32] = {
     0x04, 0x06, 0x14, 0x16, 0x05, 0x07, 0x15, 0x17, 0x0C, 0x0E, 0x1C, 0x1E, 0x0D, 0x0F, 0x1D, 0x1F,
 };
 
-// The size of a w x h texture in 256-byte blocks.
+// In 256-byte blocks
 int ccGetTexBuffSizeSub(unsigned char psm, unsigned short w, unsigned short h)
 {
     int s;
@@ -83,7 +83,7 @@ int ccGetTexBuffSizeSub(unsigned char psm, unsigned short w, unsigned short h)
     return p - 31 + s * 32;
 }
 
-// The size of a texture transfer in quadwords.
+// In quadwords
 unsigned int ccGetTexTransSize(unsigned char psm, unsigned short w, unsigned short h)
 {
     unsigned int bsize;
@@ -111,7 +111,7 @@ unsigned int ccGetTexTransSize(unsigned char psm, unsigned short w, unsigned sho
     return (w * h * bsize + 127) >> 7;
 }
 
-// A texture's buffer width in 64-pixel units.
+// Buffer width in 64-pixel units
 unsigned short ccGetTexTransW(unsigned char psm, unsigned short w)
 {
     switch (psm) {
@@ -152,7 +152,7 @@ ccFrameBuffer::ccFrameBuffer()
     }
 }
 
-// The block address of pixel (fx, fy) within its page.
+// Block address of pixel (fx, fy)
 signed short ccGetBuffAdrs(unsigned char type, short fx, short fy)
 {
     const signed char* btbl;
@@ -199,7 +199,6 @@ signed short ccGetBuffAdrs(unsigned char type, short fx, short fy)
     return (fy / 32 + fx / 64 * 32) * 32 + btbl[(fy % 32) / dy * (64 / dx) + (fx % 64) / dx];
 }
 
-// The page address of pixel (fx, fy).
 signed short ccGetPageAdrs(unsigned char type, short fx, short fy)
 {
     switch (type) {

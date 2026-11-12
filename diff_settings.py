@@ -57,7 +57,7 @@ def object_paths(args, map_path):
 def apply(config, args):
     basename = TARGETS[args.target]
     config['arch'] = 'mipsee'
-    # Decompals' objdump 2.40 includes stray relocations when filtering by symbol.
+    # Decompals objdump 2.40 adds stray relocations when filtering by symbol.
     config['objdump_executable'] = 'mips-linux-gnu-objdump'
     config['baseimg'] = f'iso/{basename}' + ('.rom' if args.target == 'main' else '')
     config['myimg'] = f'build/{basename}.rom'
@@ -75,7 +75,7 @@ def apply(config, args):
         raise SystemExit('--unit requires -o.')
     if args.diff_obj:
         object_paths(args, config['mapfile'])
-        # -D preserves symbol filtering across MWCC's repeated .text sections; -d clears it.
+        # -D keeps symbol filtering across MWCC's repeated .text sections.
         config['objdump_flags'] = [f'--disassemble={args.start}', '-j', f'.text.{args.start}']
         config['disassemble_all'] = True
     elif args.start and (args.start[0].isalpha() or args.start[0] == '_') and not args.file:

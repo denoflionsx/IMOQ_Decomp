@@ -133,7 +133,7 @@ public:
     float DistanceToTarget(ccChar* tt);
     float DirectionOfTarget(ccChar* tt);
     void SetTargetPosDirc(float* tp);
-    void Greeting(ccChar* target, int n); // the second parameter is unnamed in DWARF
+    void Greeting(ccChar* target, int n);
     void ManualMode();
     void SetRemoteCmd(int cmd);
     void SetGoalPos(float* v, int t);
@@ -285,7 +285,6 @@ public:
     int CalcEstimateDamage(ccChar* p, int t);
     int DeleteDelayMessage(unsigned int n, unsigned short s, unsigned short r);
 
-    // Inferred inline APIs; the names are ours.
     unsigned int Time()
     {
         return time;
@@ -329,7 +328,7 @@ public:
         }
         return 0;
     }
-    // Finds a queued message of class n addressed to r.
+    // n is the message class (name's high 16 bits)
     ccAISysMsg* SearchMessage(unsigned int n, unsigned short r)
     {
         int i;

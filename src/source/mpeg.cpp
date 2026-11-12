@@ -20,7 +20,7 @@
 #include "system/system.h"
 #include "system/thread.h"
 
-// EE registers (eeregs.h).
+// EE registers (eeregs.h)
 #define D3_CHCR ((volatile unsigned int*)0x1000B000)
 #define D3_MADR ((volatile unsigned int*)0x1000B010)
 #define D3_QWC ((volatile unsigned int*)0x1000B020)
@@ -161,7 +161,7 @@ public:
     /* 0x00 */ VoData* data;
     /* 0x04 */ VoTag* tag;
     /* 0x08 */ int write;
-    /* 0x0C */ volatile int count; // Shared with interrupt handlers.
+    /* 0x0C */ volatile int count; // Shared with interrupt handlers
     /* 0x10 */ int size;
 }; /* size 0x14 */
 typedef char check_size_VoBuf[sizeof(VoBuf) == 0x14 ? 1 : -1];
@@ -503,7 +503,7 @@ int voBufIsFull(VoBuf* f)
     return f->count == f->size;
 }
 
-// Output-buffer helpers from the SDK videoout.c sample.
+// From SDK sample videoout.c
 static inline int voBufIsEmpty(VoBuf* f)
 {
     return f->count == 0;
@@ -872,7 +872,7 @@ int strFileRead(StrFile* file, void* buff, int size)
     return count;
 }
 
-// DMA control register writes with all channels paused (vibuf.c).
+// Writes with all DMA channels paused
 static inline void setD3_CHCR(unsigned int val)
 {
     DIntr();
@@ -900,8 +900,7 @@ static inline int IsInRegion(int i, int start, int len, int n)
 #define VB_IsInRegion(i, start, len, n) ((0 <= (((i) + (n) - (start)) % (n))) && ((((i) + (n) - (start)) % (n)) < (len)))
 #define VB_MIN(a, b) ((a) > (b) ? (b) : (a))
 #define VB_MAX(a, b) ((a) < (b) ? (b) : (a))
-// The viBuf functions follow the 2.4.2 SDK's mpeg streaming sample
-// (sample/cdvd/OLD/mpgst_cd/vibuf.c), with its macros and helpers.
+// From SDK 2.4.2 sample mpgst_cd/vibuf.c
 #define VB_TAG_ADDR(i) ((unsigned int)DmaAddr(f->tag + i))
 #define VB_DATA_ADDR(i) ((unsigned int)f->data + VIBUF_ELM_SIZE * (i))
 #define VB_WRAP_ADDR(addr) ((unsigned int)(f->data) + (((unsigned int)(addr) - (unsigned int)(f->data)) % (VIBUF_ELM_SIZE * f->n)))

@@ -1,5 +1,5 @@
 #include "include_asm.h"
-// Auto-inlined ccSqPlay calls also expand ccPortVolSet (ccSndMoviePlayer).
+// Inlined ccSqPlay must also expand ccPortVolSet
 #pragma inline_depth(4)
 #include "source/sndlib.h"
 #include "source/sndSYS.h"
@@ -127,7 +127,7 @@ extern VOICE_DATA bgmWavTbl[];
 
 class ROOTTOWN01;
 
-// Only the stream state used by the sound dispatcher.
+// Only what the sound dispatcher uses
 class ccStreamLoadPlay {
 public:
     /* 0x000 */ char unk000[0x25C];
@@ -866,8 +866,7 @@ void ccSoundFadeOut()
 
 void ccSndBgmCtrl()
 {
-    // FAKEMATCH: one shared saveData copy merges the crisis-test webs so the
-    // town-switch constants stay under the colorer's degree limit.
+    // FAKEMATCH: shared copy
     ccSaveData* sd;
 
     switch (ccSnd->sqLoadParam) {
@@ -1411,8 +1410,7 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
     }
 }
 
-// FAKEMATCH: these copies of ccSeOn and ccSeOnNote keep a dead store on the busy path, which
-// preserves retail's branch through the inlined exit.
+// FAKEMATCH: ccSeOn copies
 static inline void SeOnEv(int code)
 {
     SETBL* se = &seData[code];

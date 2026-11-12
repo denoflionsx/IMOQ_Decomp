@@ -68,7 +68,7 @@ public:
         m_exit = 0;
     }
 
-    // Holds the current parameters while the blur fades out. The name is ours.
+    // Fades out from the current parameters
     void Disable()
     {
         m_enabled = 0;
@@ -85,7 +85,7 @@ inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
 
 class ccEffect {
 public:
-    /* 0x00 */ char unk_00[0x60]; // not reconstructed yet
+    /* 0x00 */ char unk_00[0x60]; // Unknown
     /* 0x60 */ unsigned char distSW : 1;
     unsigned char dispSW : 1;
     unsigned char pauseSW : 1;
@@ -136,7 +136,7 @@ public:
 
     void Set(int id);
 
-    // Returns nonzero once the text animation has finished. The name is ours.
+    // Nonzero once the text animation ends
     int Draw()
     {
         int aws;
@@ -163,7 +163,7 @@ public:
 }; /* size 0x40 */
 typedef char check_size_PREDICTION_T[sizeof(PREDICTION_T) == 0x40 ? 1 : -1];
 
-// Draws the frame buffer mirrored.
+// Mirrors the frame buffer
 class ccBufferReverce {
 public:
     ccBufferReverce();
@@ -258,7 +258,7 @@ static int boss04SuperActTbl[50] = { 2, 60, 16, 3, 17, 2, 30, 10, 0, 2, 90, 6, 1
 
 static int boss04EpitaphActTbl[31] = { 2, 60, 6, 1000, 3, 18, 2, 90, 4, 1, 3, 3, 10, 0, 2, 90, 17, 3, 18, 2, 90, 1, 3, 17, 3, 11, 151, 2, 60, 3, -1 };
 
-// Inferred helper: switches patterns without overriding a reserved prediction.
+// A reserved prediction takes priority
 inline void ccBoss04::ChangePatternTbl(int* tbl, int mode)
 {
     int* t;
@@ -275,7 +275,7 @@ inline void ccBoss04::ChangePatternTbl(int* tbl, int mode)
     }
 }
 
-// Shows prediction text id in front of the camera and plays its voice. The name is ours.
+// Shows text id before the camera and plays its voice
 inline void PRED_TEXT::Set(int id)
 {
     char* anmName[4] = { "ANM_ex41txt1", "ANM_ex41txt2", "ANM_ex41txt4", "ANM_ex41txt3" };
@@ -307,7 +307,6 @@ inline void PRED_TEXT::Set(int id)
     ccEvVoiceRequest(-40, voice[id]);
 }
 
-
 static char* boss0xAnmTbl[26] = {
     "ANM_ex41nut", 0, 0, 0, "ANM_ex41act2", 0, 0, 0, 0, 0, 0, 0, "ANM_ex4xnut", "ANM_ex4xact1", "ANM_ex4xdea0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
@@ -336,7 +335,6 @@ void ccThBoss04(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
-
 
 ccBoss04::ccBoss04()
 {
@@ -521,7 +519,7 @@ int ccBoss04::ExecPatternIndex(int* patTbl, int index)
 
     _index = index;
     pattern = patTbl[index++];
-    // The restart shares this otherwise unused flag's constant.
+    // Read only by the restart below
     af = 1;
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
@@ -645,7 +643,7 @@ void ccBoss04::OnThinkDmg()
     else {
         ChangeAction(0, 1, 4);
     }
-    // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
+    // FAKEMATCH
     struct zzSw_0 {
         int a;
     };
@@ -678,7 +676,7 @@ void ccBoss04::OnThinkWave()
         }
         if (anm->frameNow == 45) {
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
-            // FAKEMATCH: provisional declarations alter MWCC's float argument order.
+            // FAKEMATCH
             struct zzSw_1 {
                 int a;
             };
@@ -720,7 +718,7 @@ void ccBoss04::OnThinkDrain()
     moveSpd = 0.0f;
 }
 
-// Places the camera 1500 units out along d from p. The name is ours.
+// Camera 1500 units from p along d
 inline void PredictionCamPos(float* cp, float* p, float d)
 {
     float op[4];
@@ -1033,7 +1031,7 @@ int ccBoss04::OnMeteoSworm()
             cview[2] += 200.0f;
             cameraSetPos(cpos, camID);
             cameraSetView(cview, camID);
-            // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
+            // FAKEMATCH
             struct zzSw_0 {
                 int a;
             };
@@ -1217,7 +1215,6 @@ int ccBoss04::OnThunderStorm()
     }
     return 0;
 }
-
 
 int ccBoss04::OnGroundQuake()
 {
@@ -1908,4 +1905,3 @@ void ccBoss04::OnThinkMagic()
         break;
     }
 }
-

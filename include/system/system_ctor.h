@@ -1,4 +1,4 @@
-// Each constructor level clears the base fields again.
+// Each constructor re-clears the base fields
 #ifndef SYSTEM_CTOR_H
 #define SYSTEM_CTOR_H
 

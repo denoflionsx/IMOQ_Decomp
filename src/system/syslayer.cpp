@@ -8,7 +8,6 @@
 #include "system/system.h"
 #include "stdlib.h"
 
-// VU0 conversion to a sign-extended integer.
 inline int Ftoi0(float f)
 {
     int i;
@@ -22,7 +21,7 @@ inline int ScaleY(ccLayer* layer, float y)
     return Ftoi0(layer->view->layer_screen[1][1] * y) >> 4;
 }
 
-// A node of a layer's depth-sorted display list: a binary tree on z.
+// Depth-sorted display list node; a binary tree on z
 class ccDLSortNode {
 public:
     /* 0x00 */ float z;
@@ -34,7 +33,7 @@ public:
     void StoreDLNode(ccDrawPacketCtrl* packetCtrl);
 }; /* size 0x14 */
 
-// Horizontal wave distortion of the frame buffer, one offset per line band.
+// Horizontal wave distortion; one offset per line band
 class ccRasterNoize {
 public:
     /* 0x00 */ ccLayer* layer;
@@ -54,7 +53,7 @@ public:
     void MakePacket();
 }; /* size 0x54 */
 
-// Applies a full-screen framebuffer blend.
+// Full-screen framebuffer blend
 class ccBufferReverce {
 public:
     ccBufferReverce();
@@ -287,7 +286,6 @@ ccLayer* ccLayer::active;
 ccDrawPacketTag* ccDrawPacket::delGrpTbl[64];
 ccLayer sysLayer;
 
-// Inferred layer packet APIs; the names are ours.
 inline void* GetLayerWork(ccLayer* layer, unsigned int size0, unsigned int size1)
 {
     ccDrawPacketTag*& grpRoot = layer->packetCtrl.useGrp->grpRoot;
@@ -297,7 +295,7 @@ inline void* GetLayerWork(ccLayer* layer, unsigned int size0, unsigned int size1
         return ccDrawPacket::SearchFreeWork(size0 + size1, grpRoot, csize);
     }
     if (ccDrawPacket::checkRoot != &grpRoot) {
-        // The tail belongs to another group: split it off as a block of its own.
+        // Tail belongs to another group; split it off
         int size;
         ccDrawPacketTag* ctag;
         ccDrawPacketTag* tag;
@@ -959,7 +957,6 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
 }
 #pragma inline_depth(smart)
 
-
 #pragma dont_inline on
 void ccDLSortNode::StoreDLNode(ccDrawPacketCtrl* packetCtrl)
 {
@@ -1064,7 +1061,7 @@ void ccLayer::AddAll(_sceDmaTag* tag)
                 pk->d0.nextTag.qwc = 2;
                 pk->d0.nextTag.p[0] = 0x11000000;
                 pk->d0.nextTag.p[1] = 0x50000002;
-                // One end-of-packet packed A+D register.
+                // GIF tag: one packed A+D register, EOP
                 ((unsigned long*)&pk->d0.gifTag)[1] = 14;
                 *(unsigned long*)&pk->d0.gifTag = 0x1000000000008001UL;
                 pk->d0.g0.scissorAdrs = 0x40;

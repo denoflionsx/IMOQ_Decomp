@@ -1,4 +1,4 @@
-// Each character-grid row contains five space-separated characters.
+// Each grid row holds five space-separated characters
 #ifndef NAMECODETBL_H
 #define NAMECODETBL_H
 

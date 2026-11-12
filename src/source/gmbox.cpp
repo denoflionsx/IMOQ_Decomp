@@ -45,7 +45,6 @@ inline ccChar* AffectPersonOf(ccChar* c)
     return c->affectPerson;
 }
 
-// Retail tables have eight-byte alignment.
 #pragma align(8)
 const char tboxAnimTbl[4][30] = { "ANM_xgbbox00", "ANM_xgbbox01", "ANM_xgbbox02", "ANM_xgbbox03" };
 #pragma align

@@ -23,10 +23,10 @@
 #include "system/sysview.h"
 #include "system/system.h"
 
-// Only the members and functions this file uses.
+// Only what this file uses
 class ccTexChunk {  // size 0x48
 public:
-    /* 0x00 */ char unk_00[0x48];  // not reconstructed yet
+    /* 0x00 */ char unk_00[0x48]; // Unknown
 
     ccTexChunk(ccChunkIndex* texIndex, ccChunkIndex* clutIndex, ccTexChunkDesc* desc)
     {
@@ -42,7 +42,7 @@ extern ccLayer* fontLayer;
 extern ccChunkIndex nullTexIndex;
 extern ccChunkIndex nullClutIndex;
 
-// Members not declared in the shared headers, by their mangled names.
+// Members missing from shared headers, by mangled name
 extern "C" void ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(ccModel* m, ccTexChunk* t, ccTexChunk* c);
 extern "C" void Duplicate__5ccObjFUi(ccObj* o, unsigned int dup);
 extern "C" void SetUV__5ccAnmFiiP15ccMaterialChunki(ccAnm* a, int u, int v, ccMaterialChunk* mat, int n);
@@ -132,12 +132,10 @@ LIGHT_INFO town00Light[6] = {
     { 1, "LGT_sr1omn05" },
 };
 
-// The town map window origin on screen. The names are ours.
+// Town map window origin on screen
 static const float mapX = 340.0f;
 static const float mapY = 36.0f;
 
-// Inline helpers: the game evaluates their arguments before the pointer they
-// act on. The names are ours.
 inline void* GetSubst(ccAnm* anm, char* name)
 {
     return anm->GetSubstAdrsF(name, 0);
@@ -148,14 +146,13 @@ inline void* GetChunk(ccStream* s, char* name)
     return s->GetChunkAdrsF(name, 0);
 }
 
-// FAKEMATCH: unused; its parse keeps the arena state SetMapFrame's float order needs.
+// FAKEMATCH: arena
 inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, float cx, float cy, float sx, float sy)
 {
     l->view->SetFrame(x, y, w, h, cx, cy, sx, sy);
 }
 
-// The town map window. The name is ours.
-// FAKEMATCH: the indexed view access sets MWCC's float order for the SetFrame copies.
+// FAKEMATCH: indexed view
 inline void SetMapFrame(ccLayer* l)
 {
     l->view[0].SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
@@ -191,8 +188,7 @@ inline void SetRot(ccSprite* s, float r)
     s->rot = r;
 }
 
-// A float as a 12-bit fixed-point integer, by the VU0, as in tobj.cpp. The
-// name is ours.
+// VU0 float to fixed point, 12 fraction bits
 inline long Ftoi12(float f)
 {
     long i;
@@ -701,8 +697,7 @@ void ROOTTOWN01::DrawMap()
     map[1]->SendPacketS();
 }
 
-// Scrolls an animation's texture by a 0 to 1 offset. Inline: the offsets are
-// loaded before the animation. The name is ours.
+// Offsets are 0 to 1
 inline void SetUVOf(ccAnm* a, float u, float v, int n)
 {
     unsigned short iu = Ftoi12(u);
@@ -711,9 +706,7 @@ inline void SetUVOf(ccAnm* a, float u, float v, int n)
     SetUV__5ccAnmFiiP15ccMaterialChunki(a, iu, iv, 0, n);
 }
 
-// The index of the water object nearest to the map centre (the town has
-// one). Inline: its locals are not in the debug info. The name is ours.
-// The name is ours.
+// NearestWater: one water object in this town
 inline void ObjPos(ccObj* o, float* pos)
 {
     sceVu0CopyVector(pos, o->matrix[3]);

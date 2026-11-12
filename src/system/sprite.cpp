@@ -15,7 +15,7 @@
 class ccChunkIndex;
 class ccBltGrpChunk;
 
-// Whole GS registers: nothing here reads their fields.
+// Whole GS registers; no field is read here
 struct sceGsTexflush {
     unsigned long v;
 };
@@ -903,7 +903,7 @@ static inline void SendIf(ccSprite* p)
     }
 }
 
-// Common subexpressions are disabled to preserve packet reloads.
+// Preserves the packet reloads
 #pragma opt_common_subs off
 void ccMask::SendPacketS()
 {

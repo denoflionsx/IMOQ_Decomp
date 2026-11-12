@@ -237,7 +237,7 @@ int sceMpegCreate(sceMpeg* mp, unsigned char* work_area, int work_area_size)
     p->unk_854 = 0;
     p->unk_84C = 0;
     p->refBlockp = 0x70003600;
-    // The SDK leaves the success return value unspecified.
+    // No return value on success
 }
 
 int sceMpegDelete(sceMpeg* mp)

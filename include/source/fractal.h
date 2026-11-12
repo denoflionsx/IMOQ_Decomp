@@ -7,8 +7,7 @@ class ccEff;
 class ccStream;
 class FIREFLY2;
 
-// One key of a natural cubic spline: val is the key value, and a-d are the segment's
-// coefficients in t = (frame - frameno) / framespan.
+// Natural cubic spline key; t = (frame - frameno) / framespan
 class tagNSPLINEDATA {
 public:
     /* 0x00 */ float val;
@@ -123,8 +122,7 @@ public:
 }; /* size 0x1E0 */
 typedef char check_size_FIREFLY[sizeof(FIREFLY) == 0x1E0 ? 1 : -1];
 
-// A square height patch for field hills: splines through random keys along each row,
-// then down each column.
+// Square hill height patch: random-key splines by row, then column
 class FRACTAL2 {
 public:
     /* 0x00 */ int keyNum;

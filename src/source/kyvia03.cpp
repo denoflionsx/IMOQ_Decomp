@@ -37,31 +37,26 @@ void ccSeOnNote(int code, char note);
 int ccBossEffMagicalBallCreate(float r, float* pos, ccBossBlur* blur, int (*func)(float*, int));
 int ccBossEffMeteoriteMissileCreate(float (*pos)[4], float r, int n, int type, int (*func)(float*), ccBossCam* cam);
 
-// Inferred inline APIs; the names are ours.
 static inline void SetForbid(short f, ccMenuCtrl* m)
 {
     m->forbid = f;
 }
 
-// Inferred inline API; the name is ours.
 static inline void StopMotion(ccBoss* boss, float rate)
 {
     boss->SpdDown(0.0f, rate);
 }
 
-// Inferred inline API; the name is ours.
 static inline void StopBoss(ccBoss* boss)
 {
     boss->SpdDown(0.0f, 5.0f);
 }
 
-// Inferred inline API; the name is ours.
 static inline void SetDistSW(ccParticleGenerator* gp, int f)
 {
     gp->distSW = f;
 }
 
-// Inferred inline API; the name is ours.
 static inline float XrotOf(ccBossCam* cam)
 {
     return cam->Xrot;
@@ -84,7 +79,6 @@ static inline void SetInitLock(ccBossCam* c, unsigned char f)
     c->InitLock = f;
 }
 
-// Opens a boss menu stream. The name is ours.
 static inline void OpenBossMenu(ccMenuCtrl* m, int stream, int flag)
 {
     m->streamNum = stream;
@@ -104,7 +98,6 @@ static inline void SetBossCamMode(ccBoss* b, int m)
     b->bossCam->SetMode(m, 0.0f, 0, 0);
 }
 
-// Inferred inline API; the name is ours.
 static inline void SetCamRotXLimit(ccBoss* b)
 {
     b->bossCam->SetRotXLimit(0.6f);
@@ -317,7 +310,7 @@ public:
     void MagicBallAtk();
     int EntrySlave(int sn, int on);
 
-    // Follows the disc from behind. The name is ours.
+    // Follows the disc from behind
     void DiscCamera()
     {
         float offPos[4];
@@ -345,19 +338,16 @@ public:
 }; /* size 0x29730 */
 typedef char check_size_ccBossKyvia03[sizeof(ccBossKyvia03) == 0x29730 ? 1 : -1];
 
-
 static char* Kyvia03AnmTbl[22] = {
     "ANM_ex03nut0", "ANM_ex03dmg0", "ANM_ex03dmg0", "ANM_ex03atc0", "ANM_ex03atc0", "ANM_ex03atc0", 0, 0, 0, 0, 0,
     0, "ANM_ex03nut0", 0, "ANM_ex03dea0", 0, 0, 0, 0, 0, "ANM_ex03atc0", "ANM_ex03atc0",
 };
 
-// Full-screen lightning flash. The name is ours.
+// Full-screen lightning flash
 static inline void ThunderFlash(int t, int c)
 {
     scFadeDef->EntryFlash(t, c, 0.0f, 0.0f, 512.0f, 384.0f);
 }
-
-
 
 void ccThKyvia03Delete(void* bs)
 {
@@ -666,7 +656,6 @@ void ccBossKyvia03::Action()
         break;
     }
 }
-// Death cry: SE 0xBF/0xC0 at timed frames with varying notes.
 void ccBossKyvia03::DeadKyviaVoice()
 {
     if (actCount == 30) {
@@ -727,7 +716,7 @@ void ccBossKyvia03::DeadKyviaVoice()
         ccSeOn3DNote(0xC0, pos, 72);
     }
 }
-// Death camera: two random orbit shots around the body, then a slow rise.
+// Two random orbit shots, then a slow rise
 void ccBossKyvia03::DeadKyviaCam()
 {
     if (actCount == 60) {
@@ -862,8 +851,7 @@ void ccBossKyvia03::Think()
         break;
     }
 }
-// Picks the next attack from the pattern step and the disc stage; at the last stage the cycle
-// only advances past step 3 once HP is below 70% of the maximum.
+// Last stage: passes step 3 only below 70% HP
 void ccBossKyvia03::SwitchActionPattern()
 {
     SwitchDeadCheck();
@@ -941,7 +929,7 @@ void ccBossKyvia03::SwitchDeadCheck()
         SetAtkFlg(SlaveCore, 2);
     }
     else if (SlaveCore->kDmgFlg == 4) {
-        // Always true in retail.
+        // Always true
         if (actNum != 2 || actNum != 1) {
             ChangeAction(2, 0, 4);
         }
@@ -952,8 +940,7 @@ void ccBossKyvia03::SwitchDeadCheck()
         ChangeAction(14, 2, 4);
     }
 }
-// Tracks the disc. When the core goes down, the camera follows the disc to the next stage; on
-// arrival a new core is sent out and HP steps are recomputed.
+// Core down: disc to the next stage, then a new core
 void ccBossKyvia03::CheckDiscMove()
 {
     float tempDiscPos[4];
@@ -1051,7 +1038,7 @@ void ccBossKyvia03::CheckDiscMove()
         }
     }
 }
-// Each time HP drops past another SwitchHp step, starts a smoke generator near the body.
+// New smoke generator per SwitchHp of HP lost
 int ccBossKyvia03::CheckDmgSmokeEff()
 {
     int dmyProccess;
@@ -1087,7 +1074,7 @@ int ccBossKyvia03::CheckDmgSmokeEff()
     HpProccess++;
     return HpProccess;
 }
-// Magic damage callback: hits every live, targetable party member.
+// Magic damage callback
 int ccBossKyvia03::KyviaMagicDamage(float* pos)
 {
     int i;
@@ -1101,7 +1088,7 @@ int ccBossKyvia03::KyviaMagicDamage(float* pos)
     }
     return 1;
 }
-// Magical ball callback: n selects the hit (0 and 1), the end of the attack (2), or a shake (3).
+// Magical ball callback; n: 0/1 hit, 2 end, 3 shake
 int ccBossKyvia03::KyviaMagicalBallDamage(float* pos, int n)
 {
     if (n == 0) {
@@ -1123,7 +1110,7 @@ int ccBossKyvia03::KyviaMagicalBallDamage(float* pos, int n)
     }
     return 0;
 }
-// Scatters the six beam points around the disc.
+// Scatters the six beam points around the disc
 void ccBossKyvia03::SetBPos()
 {
     sceVu0CopyVector(LPoint[0], DiscPos);
@@ -1291,7 +1278,7 @@ void ccBossKyvia03::HandAtk()
         break;
     }
 }
-// A point on the Catmull-Rom spline p1-p2-p3-p4; a zero time falls back to *base. The name is ours.
+// Catmull-Rom point; zero time gives *base
 static inline void Spline(float* pos, float* p1, float* p2, float* p3, float* p4, float time, float* base)
 {
     float b1;
@@ -1963,7 +1950,7 @@ void ccBossKyvia03::ThunderboltAtk()
         break;
     }
 }
-// Thunder strikes on a per-type schedule; the last one lands at ThunderTime.
+// Per-type strike schedule; the last lands at ThunderTime
 void ccBossKyvia03::ThunderDmg()
 {
     switch (ThunderType) {
@@ -2098,7 +2085,7 @@ void ccBossKyvia03::ThunderDmg()
         break;
     }
 }
-// Lightning flashes and thunder; returns 1 when the sequence ends.
+// Returns 1 when the sequence ends
 unsigned char ccBossKyvia03::ThunderSound()
 {
     actCount++;
@@ -2138,7 +2125,6 @@ void ccBossKyvia03::Slave()
         }
     }
 }
-// Starts the first idle core of group sn at the disc; returns its slave ID or -1.
 int ccBossKyvia03::EntrySlave(int sn, int on)
 {
     int ret;

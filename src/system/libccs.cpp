@@ -226,7 +226,7 @@ inline void SetShadowAlpha(ccDrawEnv* e, float a)
     e->shadowAlpha = ((int)(256.0f * a) + 1) >> 1;
 }
 
-// A derived world transparency is deferred until the frame is recalculated.
+// Derived world transparency waits for the next recalculation
 inline void ccCoord::SetTransparency(float t)
 {
     unsigned char* f = &flag;
@@ -284,7 +284,6 @@ class ccMorpherChunk : public ccChunkBasis {
 public:
     /* 0x08 */ ccChunkIndex* modelIndex;
 }; /* size 0xC */
-
 
 ccStreamReader::ccStreamReader()
 {
@@ -381,7 +380,7 @@ ccStream* ccStream::GetCCSAdrs(const char* name)
     ccHalt();
     return 0;
 }
-// Like GetCCSAdrs, but a missing stream is not fatal.
+// A missing stream is not fatal
 ccStream* ccStream::GetCCSAdrsNE(const char* name)
 {
     ccStream* ccs;
@@ -404,13 +403,11 @@ ccStream* ccStream::GetCCSAdrs(ccStream* check)
     }
     return 0;
 }
-// Whether idx points into this stream's chunk index table. The name is ours.
 static inline int OwnsIndex(ccStream* ccs, ccChunkIndex* idx)
 {
     return idx >= ccs->chunkIndex && idx < &ccs->chunkIndex[ccs->chunkIndexNum] ? 1 : 0;
 }
-// Unbinds other streams' external references to this stream, then frees every chunk
-// and scene object it decoded. Index 0 is the stream's own entry.
+// Unbinds other streams' references first; index 0 is the stream
 ccStream::~ccStream()
 {
     ccStream* ccs;
@@ -679,7 +676,7 @@ void ccStream::DelLightChunk(void* chunk)
 {
     ccFree(chunk);
 }
-// Retail halts if the first word is 'CCSF' or its low half is not the header category (1).
+// Retail halts on a 'CCSF' first word
 void ccStream::DecodeSetup()
 {
     unsigned int vcheck;
@@ -717,7 +714,7 @@ void ccStream::DecodeSetup()
     }
     DecodeSetupSection();
 }
-// Chunk names starting with '#' are external references and never match.
+// '#' paths are external references and never match
 void ccStream::GetChunkAdrs(const char* name, ccChunkSearchResult* result)
 {
     int i;
@@ -734,7 +731,7 @@ void ccStream::GetChunkAdrs(const char* name, ccChunkSearchResult* result)
         }
     }
 }
-// Halts on a missing chunk unless f is set.
+// Halts on a missing chunk unless f is set
 ccChunkBasis* ccStream::GetChunkAdrsF(const char* name, int f)
 {
     int i;
@@ -755,7 +752,7 @@ ccChunkBasis* ccStream::GetChunkAdrsF(const char* name, int f)
     }
     return 0;
 }
-// While a scene plays, substitutes come from its animation index instead.
+// During a scene, substitutes come from its animation index
 void* ccStream::GetSubstAdrsF(const char* name, int f)
 {
     ccSearchChunkName tmp;
@@ -785,7 +782,7 @@ void* ccStream::GetSubstAdrsF(const char* name, int f)
     }
     return 0;
 }
-// Maps an object local chunk number to its animation slot, adding it if new.
+// Local chunk number to animation slot; adds new ones
 static inline unsigned int GetObjectALCNum(ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned int lcnum)
 {
     unsigned int i;
@@ -803,7 +800,7 @@ found:
     return i;
 }
 
-// Object frames carry a flag word; each clear bit means a value follows.
+// Flag word: each clear bit means a value follows
 static void ConvALCNum_Obj(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
 {
     unsigned int flag;
@@ -846,7 +843,7 @@ static void ConvALCNum_Obj(ccStreamReader* readPtr, unsigned char*& dataPtr, ccA
     }
 }
 
-// Camera frames use the object flag word for position, target, roll, and lens.
+// Object-style flag word: position, target, roll, lens
 static void ConvALCNum_Camera(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
 {
     unsigned int flag;
@@ -880,7 +877,7 @@ static void ConvALCNum_Camera(ccStreamReader* readPtr, unsigned char*& dataPtr, 
     }
 }
 
-// Vertex animation frames: groups of 16-bit vertex triples, each group padded to a word.
+// Groups of 16-bit vertex triples, each padded to a word
 static void ConvALCNum_ModelVertex(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
 {
     unsigned int i;
@@ -1008,7 +1005,7 @@ static void ConvALCNum_FsetMatCtrl(ccStreamReader* readPtr, unsigned char*& data
         tbl[alc].ctrl = ctrl;
     }
     else {
-        // Fixed-value controls (form 1) point into the frame data; keyed ones were allocated.
+        // Form 1 points into frame data; keyed forms were allocated
         if (ctrl->upos != 0 && ctrl->flag.upos != 1) {
             ccFree(ctrl->upos);
         }
@@ -1019,14 +1016,12 @@ static void ConvALCNum_FsetMatCtrl(ccStreamReader* readPtr, unsigned char*& data
     }
 }
 
-// Frame-conversion helpers; the names are ours.
-// Copies one word through and returns it.
 static inline unsigned int CopyU32(ccStreamReader* readPtr, unsigned char*& dataPtr)
 {
     return *((unsigned int*&)dataPtr)++ = readPtr->ReadU32();
 }
 
-// Copies a frame chunk header (tag, padding, size word) and returns the tag.
+// Header is tag, padding, size word; returns the tag
 static inline unsigned short ConvChunkHeader(ccStreamReader* readPtr, unsigned char*& dataPtr)
 {
     unsigned short tag = readPtr->ReadU16();
@@ -1038,7 +1033,7 @@ static inline unsigned short ConvChunkHeader(ccStreamReader* readPtr, unsigned c
     return tag;
 }
 
-// Morph target weights: a count, then a target slot and weight word per entry.
+// Count, then a target slot and weight word per entry
 static inline void ConvALCNum_Morpher(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
 {
     *((unsigned int*&)dataPtr)++ = GetObjectALCNum(tbl, num, readPtr->ReadU32());
@@ -1054,7 +1049,7 @@ static inline void ConvALCNum_Morpher(ccStreamReader* readPtr, unsigned char*& d
     }
 }
 
-// Per-mesh normal words: a mesh count, then a word count and words per mesh.
+// Mesh count, then a word count and words per mesh
 static inline void ConvALCNum_ModelNormal(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
 {
     unsigned int m;
@@ -1073,7 +1068,7 @@ static inline void ConvALCNum_ModelNormal(ccStreamReader* readPtr, unsigned char
     }
 }
 
-// Distant light frames: rotation, color word, and an optional extra word.
+// Rotation, color word, optional extra word
 static inline void ConvALCNum_DistantLight(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
 {
     *((unsigned int*&)dataPtr)++ = GetObjectALCNum(tbl, num, readPtr->ReadU32());
@@ -1089,7 +1084,7 @@ static inline void ConvALCNum_DistantLight(ccStreamReader* readPtr, unsigned cha
     }
 }
 
-// Direct light frames: position, rotation, color, and attenuation.
+// Position, rotation, color, attenuation
 static inline void ConvALCNum_DirectLight(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
 {
     *((unsigned int*&)dataPtr)++ = GetObjectALCNum(tbl, num, readPtr->ReadU32());
@@ -1108,7 +1103,7 @@ static inline void ConvALCNum_DirectLight(ccStreamReader* readPtr, unsigned char
     *((float*&)dataPtr)++ = readPtr->ReadFloat();
 }
 
-// Spot light frames: position, rotation, color, attenuation, and cone.
+// Position, rotation, color, attenuation, cone
 static inline void ConvALCNum_SpotLight(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
 {
     *((unsigned int*&)dataPtr)++ = GetObjectALCNum(tbl, num, readPtr->ReadU32());
@@ -1127,7 +1122,7 @@ static inline void ConvALCNum_SpotLight(ccStreamReader* readPtr, unsigned char*&
     *((float*&)dataPtr)++ = readPtr->ReadFloat();
 }
 
-// Omni light frames: position, color, and attenuation.
+// Position, color, attenuation
 static inline void ConvALCNum_OmniLight(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
 {
     *((unsigned int*&)dataPtr)++ = GetObjectALCNum(tbl, num, readPtr->ReadU32());
@@ -1141,7 +1136,7 @@ static inline void ConvALCNum_OmniLight(ccStreamReader* readPtr, unsigned char*&
     *((float*&)dataPtr)++ = readPtr->ReadFloat();
 }
 
-// Tag 0x108 frames carry two words; their meaning is unknown.
+// Tag 0x108: two words, meaning unknown
 static inline void ConvALCNum_Obj108(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
 {
     *((unsigned int*&)dataPtr)++ = GetObjectALCNum(tbl, num, readPtr->ReadU32());
@@ -1149,7 +1144,6 @@ static inline void ConvALCNum_Obj108(ccStreamReader* readPtr, unsigned char*& da
     *((unsigned int*&)dataPtr)++ = readPtr->ReadU32();
 }
 
-// Object controls: the slot gets a keyed controller unless it already has one.
 static inline void ConvALCNum_FsetObjCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned int frameMax)
 {
     ccAnmObjCtrl* ctrl;
@@ -1166,7 +1160,6 @@ static inline void ConvALCNum_FsetObjCtrl(ccStreamReader* readPtr, unsigned char
     ctrl->tp = ccAnmCtrlFloat_SetCtrl(readPtr, dataPtr, flag >> 9, frameMax);
 }
 
-// Light controls replace the slot's controller.
 static inline void ConvALCNum_FsetDistantLight(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned int frameMax)
 {
     ccAnmDistantLightCtrl* ctrl = new ccAnmDistantLightCtrl;
@@ -1227,7 +1220,7 @@ static inline void ConvALCNum_FsetOmniLight(ccStreamReader* readPtr, unsigned ch
     ctrl->farDownEnd = ccAnmCtrlFloat_SetCtrl(readPtr, dataPtr, ctrl->flag.farDownEnd, frameMax);
 }
 
-// Material frames carry a flag word and up to two values.
+// Flag word and up to two values
 static inline void ConvALCNum_Material(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
 {
     *((unsigned int*&)dataPtr)++ = GetObjectALCNum(tbl, num, readPtr->ReadU32());
@@ -1243,8 +1236,7 @@ static inline void ConvALCNum_Material(ccStreamReader* readPtr, unsigned char*& 
 }
 
 #pragma inline_depth(4)
-// Rewrites each frame chunk's local chunk numbers as animation slot numbers and
-// builds the keyed controllers, until the end-of-animation frame marker.
+// Local chunk numbers become animation slots; builds keyed controllers
 void ccAnmChunk::ConvLCNum2ALCNum(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned short version)
 {
     unsigned int frame = 0;
@@ -1328,8 +1320,7 @@ void ccAnmChunk::ConvLCNum2ALCNum(ccStreamReader* readPtr, unsigned char*& dataP
 #include "system/anmctrl.cpp"
 static ccAnmIndexCntTbl ALCNumTbl[1024];
 
-// Converts an animation's local index numbers, trims the chunk, and links each
-// animated coordinate to its parent's slot.
+// Converts index numbers, trims the chunk, links coordinates to parents
 void ccStream::MakeAnimeIndex(ccAnmChunk* anmChunk)
 {
     ccAnmIndexCntTbl* tbl;
@@ -1381,8 +1372,7 @@ void ccStream::MakeAnimeIndex(ccAnmChunk* anmChunk)
     next:;
     }
 }
-// External references (chunk == 4) are resolved by path against the other loaded
-// streams, both into this stream and from earlier streams still waiting on it.
+// Resolves external references (chunk == 4) by path, both ways
 void ccStream::CompleteIndexChunkAdrs()
 {
     ccStream* ccs;
@@ -1432,7 +1422,7 @@ void ccStream::CompleteIndexChunkAdrs()
     resolved:;
     }
 }
-// Index links are stored as (index << 2) | 1 until resolved. The name is ours.
+// Unresolved links are (index << 2) | 1
 static inline void ResolveIndex(ccStream* ccs, unsigned int& index)
 {
     if (index & 1) {
@@ -1468,7 +1458,7 @@ void ccStream::CompleteChunkAdrs()
         }
     }
 }
-// A resolved chunk pointer, or 0 while it is missing or still external (4). The name is ours.
+// Null while missing or still external (4)
 static inline ccChunkBasis* LoadedChunk(ccChunkIndex* index)
 {
     if (index->chunk && index->chunk != (ccChunkBasis*)4) {
@@ -1498,7 +1488,6 @@ void ccStream::CompleteChunk()
             ((ccModelChunk*)LoadedChunk(hitChunk->modelIndex))->hitIndex = hitChunk->index;
         }
     }
-    // Bounding boxes are copied into their models and their chunks released.
     for (bboxChunk = bboxChunkRoot; bboxChunk; bboxChunk = next) {
         if (LoadedChunk(bboxChunk->modelIndex)) {
             ((ccModelChunk*)LoadedChunk(bboxChunk->modelIndex))->bbox = bboxChunk->bbox;
@@ -1530,7 +1519,7 @@ void ccStream::CompleteChunk()
             clumpChunk->parentTbl[i] = j;
         }
     }
-    // Shadow models in clumps become their parent object's shadow and leave the clump.
+    // Clump shadow models become their parent's shadow, leaving the clump
     for (ccs = ccscRoot; ccs; ccs = ccs->next) {
         if (ccs->shadowChunkFlag) {
             for (clumpChunk = ccs->clumpChunkRoot; clumpChunk; clumpChunk = clumpChunk->next) {
@@ -1593,7 +1582,7 @@ void ccAnmNote::DelAll()
         delete now;
     }
 }
-// Deletes the scene objects the animation index owns (flag bit 0).
+// Flag bit 0: the index owns its scene object
 void ccStream::DeleteAnmIndex()
 {
     ccAnmIndex* l_anmIndex;
@@ -1736,8 +1725,7 @@ ccShadowChunk::ccShadowChunk()
     shift = 0;
     length = 1000.0f;
 }
-// Allocates the material-substitution table: matNum entries, each with room for 16
-// substitutes. The name is ours.
+// matNum entries, 16 substitutes each
 static inline ccAnmModifyMatAll* NewModifyMatAll(unsigned int matNum)
 {
     ccAnmModifyMatAll* mma;
@@ -1754,12 +1742,10 @@ static inline ccAnmModifyMatAll* NewModifyMatAll(unsigned int matNum)
     return mma;
 }
 
-// Names the next material-substitution entry. The name is ours.
 static inline void AddModifyMatName(ccAnmModifyMatAll* mma, char (*name)[30])
 {
     mma->modifyMatTbl[mma->matNum++].name = name;
 }
-// Records material in the substitution table entry whose name it matches. The name is ours.
 static inline void AddSubstMaterial(ccAnmModifyMatAll* mma, ccMaterial* material)
 {
     int m;
@@ -1780,8 +1766,7 @@ static inline void AddSubstMaterial(ccAnmModifyMatAll* mma, ccMaterial* material
         }
     }
 }
-// Builds the scene objects for every chunk, binds clump objects and models to
-// their animation slots, and sorts drawable objects into per-layer draw lists.
+// Builds scene objects, binds animation slots, sorts per-layer draw lists
 void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
 {
     int i;
@@ -2097,7 +2082,7 @@ ccTscb* ccStream::PlayScene(unsigned int pri, void* func, unsigned int flag)
     sceneTscb->param[3] = flag;
     return sceneTscb;
 }
-// flag bit 0 loops the scene, bit 1 prints its status, and bit 2 holds the last frame.
+// flag bits: 0 loop, 1 print status, 2 hold last frame
 void ccStream::PlaySceneMain(ccTscb* tscb, void* func, unsigned int flag)
 {
     if (state & 0x80) {
@@ -2108,7 +2093,7 @@ void ccStream::PlaySceneMain(ccTscb* tscb, void* func, unsigned int flag)
         if (!(state & 0x10)) {
             ccStreamDrawLayer* dl;
 
-            // Layers stay hidden while the frame is decoded.
+            // Hide layers while the frame decodes
             for (dl = drawLayerList->root; dl; dl = dl->next) {
                 ccLayer* l = dl->layer;
 
@@ -2163,7 +2148,6 @@ void ccStream::PlaySceneMain(ccTscb* tscb, void* func, unsigned int flag)
             ResetScene();
             goto top;
         }
-        // FAKEMATCH: retail tests the hold flag both here and in the loop condition.
         if (!(flag & 4)) {
             break;
         }

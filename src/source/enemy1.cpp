@@ -19,7 +19,6 @@ public:
 }; /* size 0x350 */
 typedef char check_size_ccEnemy1[sizeof(ccEnemy1) == 0x350 ? 1 : -1];
 
-// Retail tables have eight-byte alignment.
 #pragma align(8)
 char e1x1AnmTbl[11][30] = {
     "ANM_e1x1atc0", "ANM_e1x1atc1", "", "", "", "", "ANM_e1x1nut0", "ANM_e1x1mov0", "ANM_e1x1dmg0", "ANM_e1x1dmg1", "ANM_e1x1dwn0",
@@ -268,7 +267,7 @@ void ccEnemy1::think()
     defaultThink();
 }
 
-// FAKEMATCH: provisional declarations alter MWCC literal ordering.
+// FAKEMATCH
 void ccEnemy1::action()
 {
     int* ldircP;

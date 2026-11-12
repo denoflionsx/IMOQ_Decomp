@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Split the retail images and configure Ninja from the Splat layouts."""
+"""Split the retail images and write build.ninja."""
 import argparse
 import hashlib
 import json
@@ -29,9 +29,8 @@ WIBO = 'tools/toolchain/wibo'
 PATCHER = 'tools/buildtools/elf_patcher.py'
 CONTEXT = 'tools/buildtools/mwcc_context.cpp'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude -Isrc'
-# Compiler settings go by source directory: a key ending in "/" covers every unit below it, and a unit's own key
-# overrides its directories. See unit_settings().
-# MWCC: game code is MWCC 3.0.1 and compiles after the context unit; the Metrowerks runtime and MSL are MWCC 3.0.
+# Settings by source directory: "dir/" covers its units; a unit key overrides.
+# MWCC: game code is 3.0.1 after the context unit; runtime and MSL are 3.0.
 MWCC_DEFAULT = dict(version='3.0.1', flags='-O2,p -inline auto', context=True)
 MWCC_UNITS = {
     'mw/': dict(version='3.0', flags='-O3,p -inline auto -sdatathreshold 0'),
@@ -51,8 +50,7 @@ MWCC_UNITS = {
     'system/libccs2': dict(flags='-O4,p -inline auto'),
     'system/shadow': dict(flags='-O4,p -inline auto'),
 }
-# EE GCC, by the toolchain names in tools/setup.py: Sony's libraries build with the DTL-S13010 toolchain; newlib and
-# libgcc build with GCC 2.96 and the older 991111 assembler.
+# EE GCC: Sony libraries use DTL-S13010; newlib and libgcc use 2.96 with the 991111 assembler.
 NEWLIB = dict(compiler='2.96', assembler='2.9-991111', flags='-O2 -G0 -g -fno-builtin')
 GCC_UNITS = {
     'sdk/': dict(compiler='2.9-dtls13010', assembler='2.9-dtls13010', assembler_cpu='5900', flags='-O2 -G0'),
@@ -66,15 +64,15 @@ GCC_UNITS = {
     'sdk/libm/fabsf': dict(flags=NEWLIB['flags'] + ' -mcpu=r4000'),
     'sdk/libm/modff': dict(assembler='2.96', assembler_cpu='4000'),
 }
-# Original `.S` units are preprocessed and assembled by this toolchain.
+# Toolchain for `.S` units.
 GAS_VERSION = '2.9-dtls13010'
-# Retail ships an empty exception table and index, so compiled exception tables are never linked.
+# Retail's exception table is empty; compiled ones are not linked.
 DATA_SECTIONS = {'.data', '.rodata', '.sdata', '.sbss', '.bss', '.init', '.vtables', '.exception', '.exceptix'}
 AS_FLAGS = '-EL -march=r5900 -mabi=o64 -G0 -no-pad-sections -mno-pdr -mno-branch-relocs -Iinclude'
 
 
 def unit_settings(table, unit, defaults=()):
-    """A unit's settings: the defaults, then each directory entry containing it, then its own entry."""
+    """Defaults, then matching directory entries, then the unit's own."""
     settings = dict(defaults)
     for key in sorted(table, key=len):
         if unit == key or (key.endswith('/') and unit.startswith(key)):
@@ -109,7 +107,7 @@ def asm_labels(path):
 
 @cache
 def source_path(unit):
-    # Case affects MWCC's __sinit_* symbol, notably sndSYS.CPP.
+    # MWCC names __sinit_* after the file, case included (sndSYS.CPP).
     parent = Path('src', unit).parent
     return next((p for p in parent.glob(Path(unit).name + '.*')
                  if p.suffix.lower() in ('.c', '.cpp', '.s')), None)
@@ -133,7 +131,7 @@ def symbol_names(target):
 
 
 def rodata_literals(rodata_section, target, image):
-    """{name: hex bytes} of the compiler literals (retail '@' names) in a rodata section."""
+    """{name: hex bytes} of the '@' literals in a rodata section."""
     literals = {}
     if rodata_section is not None:
         for symbol in rodata_section.symbolList:
@@ -162,7 +160,7 @@ def split_function_assembly(segment, target, image, link_objects):
     rodata_section = rodata.spim_section.get_section() if rodata is not None else None
     literals = rodata_literals(rodata_section, target, image)
     entries = spimdisasm.mips.FunctionRodataEntry.getAllEntriesFromSections(segment.spim_section.get_section(), rodata_section)
-    # Emit string padding explicitly for mwccgap's byte-array placeholders.
+    # Explicit string padding for mwccgap placeholders.
     string_guesser = spimdisasm.common.GlobalConfig.RODATA_STRING_GUESSER_LEVEL
     spimdisasm.common.GlobalConfig.RODATA_STRING_GUESSER_LEVEL = 0
     try:
@@ -173,7 +171,7 @@ def split_function_assembly(segment, target, image, link_objects):
                 path = directory / (entry.function.getNameUnquoted() + '.s')
                 file = StringIO()
                 file.write('.set noat\n.set noreorder\n')
-                # Alignment inside the extracted block is relative to this file.
+                # Alignment is relative to this file.
                 parents = {}
                 for symbol in entry.rodataSyms + entry.lateRodataSyms:
                     parent = symbol.parent
@@ -215,8 +213,7 @@ def split_data_assembly(segment, target):
         spimdisasm.common.GlobalConfig.DATA_STRING_GUESSER_LEVEL = string_guesser
 
 
-# Splat folds zero-filled pad blocks into the preceding small-data literal, but each
-# mwccgap placeholder holds one symbol; compiler alignment recreates the padding.
+# One symbol per mwccgap placeholder: drop Splat's folded zero pads.
 ZERO_PAD = re.compile(r'\nnonmatching (D_\w+)\n\n/\* Automatically generated and unreferenced pad \*/\n'
                       r'dlabel \1\n((?:[^\n]*\.(?:byte|short|word|space) 0x0+\n)+)enddlabel \1\n')
 
@@ -229,7 +226,7 @@ def build_target(ninja, target, basename, entries):
     groups = {id(entry.segment.get_most_parent()): entry.segment.get_most_parent() for entry in entries}
     segments = [segment for group in groups.values() for segment in group.subsegments]
     linked = {segment.name: 'S' if segment.type == 'gas' else segment.type for segment in segments if segment.type in ('c', 'cpp', 'gas')}
-    # The retail objects of original assembly units were aligned beyond their `.align` directives.
+    # Retail aligned `.S` objects beyond their `.align`.
     text_align = {segment.name: segment.align for segment in segments if segment.type == 'gas' and segment.align}
     link_objects = {str(entry.object_path) for entry in entries if entry.object_path is not None}
 
@@ -237,7 +234,7 @@ def build_target(ninja, target, basename, entries):
     pieces, code_units, literals, data_literals = [], [], {}, {}
     for seg in segments:
         if seg.type == 'o' and Path(seg.name).parts[0] == 'src' and not seg.section.startswith('.text'):
-            # A compiled section placed by another image's layout, such as an overlay unit's small data in main.
+            # Compiled section placed by another image, e.g. overlay small data in main.
             unit = str(Path(seg.name).relative_to('src').with_suffix(''))
             pieces.append(dict(unit=unit, path=None, section=seg.section, asmsection=seg.section, compiled=True))
         if seg.type in ('o', 'pad'):
@@ -249,7 +246,7 @@ def build_target(ninja, target, basename, entries):
             path = seg.asm_out_path() if kind == 'hasm' else Path(f'asm/{target}/{unit}.s')
             if kind in ('asm', 'c', 'cpp') and source_path(unit) is not None:
                 literals[unit] = split_function_assembly(seg, target, data, link_objects)
-                # Compiled code may use literals that the unit's assembly-owned rodata keeps under retail names.
+                # Compiled code may use literals kept by assembly-owned rodata.
                 rodata = seg.siblings.get('.rodata')
                 if kind in ('c', 'cpp') and rodata is not None and rodata.type == 'rodata':
                     data_literals[unit] = rodata_literals(rodata.spim_section.get_section(), target, data)
@@ -279,7 +276,7 @@ def build_target(ninja, target, basename, entries):
     for piece in pieces:
         if piece['unit'] in linked or piece['path'] is None:
             continue
-        # Extraction-only references do not impose assembly linkage on compiled data.
+        # Extraction-only references add no assembly linkage.
         if str(Path('build', str(piece['path']) + '.o')) not in link_objects:
             continue
         assembly = piece['path'].read_text()
@@ -302,7 +299,7 @@ def build_target(ninja, target, basename, entries):
 
 
 def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units):
-    """Compile edges for one image's source units; data ownership may span images."""
+    """Compile edges for one image's units."""
     target, entries, linked, pieces = image['target'], image['entries'], image['linked'], image['pieces']
     names, refs_path = image['names'], image['refs_path']
     commands = []
@@ -317,7 +314,7 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units):
                 raise ValueError(f'{unit}: linked source unit has no source file')
             continue
         if src.suffix == '.s':
-            # Native bootstrap assembly is linked by Splat, without C/C++ progress credit.
+            # Native assembly, linked by Splat.
             report['metadata']['source_path'] = str(src)
             continue
         if unit not in linked:
@@ -362,7 +359,7 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units):
         link = f'build/src/{unit}.{linked[unit]}.o'
         text_entries = [entry.section_link for entry in entries
                         if str(entry.object_path) == link and entry.section_link.startswith('.text.')]
-        # Assembly fallbacks keep address-suffixed names until their source definition replaces them.
+        # Fallbacks keep address-suffixed names.
         keep_names = list(dict.fromkeys([names.get(function, function) for function in functions] + functions)) + sorted(owned_vtables[unit])
         write_file(keep, ''.join(name + '\n' for name in keep_names))
         keep_local = f'build/{target}/keep/{unit}.local.txt'
@@ -375,11 +372,11 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units):
         extern = ' '.join('--extern-section ' + section for section in sorted(DATA_SECTIONS - owned))
         dependencies += [keep, keep_local, refs_path]
         outputs = [link]
-        # GCC units link their normalized object, MWCC units their raw one.
+        # GCC links the normalized object, MWCC the raw one.
         link_input = obj if gcc else raw
         literals = ''
         if has_assembly:
-            # mwccgap compiles the unit again with placeholders and transplants its assembly fallbacks.
+            # mwccgap recompiles with placeholders and transplants fallbacks.
             link_input = f'build/{target}/{src}.asm.o'
             variables['assembly'] = f'--asm-output {link_input}'
             outputs += [link_input, str(Path(link_input).with_suffix('.raw.o'))]
@@ -393,7 +390,7 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units):
             write_file(data_literal_path, ''.join(f'{name} {value}\n' for name, value in image['data_literals'][unit].items()))
             dependencies.append(data_literal_path)
             literals += f'--data-literals {data_literal_path} '
-        # Separate text entries in the layout place functions out of compiler order.
+        # Separate text entries reorder functions.
         order = ''
         if len(text_entries) > 1:
             order_path = f'build/{target}/keep/{unit}.order.txt'
@@ -412,7 +409,7 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units):
 
 def overlay_header(target, region):
     fields = [f'_{target}_{name}' for name in ('text_size', 'data_size', 'bss_size', 'init_start', 'init_end')]
-    # MWLD requires declarations before WRITEW; later assignments supply the linked values.
+    # MWLD needs declarations before WRITEW.
     body = [f'{field} = 0;' for field in fields]
     body += [f'WRITEW {value};' for value in ('0x336F574D', f'OVERLAYID(.{target})', f'ADDR(.{target})', *fields)]
     body += [f'WRITEB 0x{value:02X};' for value in region.encode('ascii').ljust(32, b'\0')]
@@ -420,7 +417,7 @@ def overlay_header(target, region):
 
 
 def target_layout(target, basename, entries, linked):
-    """One output section of the joint MWLD link, in Splat's layout order."""
+    """One MWLD output section, in layout order."""
     overlay = target != 'main'
     region = f'{target}.prg' if overlay else 'main'
     body = overlay_header(target, region) if overlay else []
@@ -437,7 +434,7 @@ def target_layout(target, basename, entries, linked):
             continue
         obj = str(entry.object_path)
         selector = entry.section_link
-        # `.text.<function>` entries only order a unit's functions; its text is one contiguous group.
+        # `.text.<function>` entries only order functions.
         if selector.startswith('.text.'):
             selector = '.text'
         if (obj, selector) in seen:
@@ -454,10 +451,10 @@ def target_layout(target, basename, entries, linked):
                     body += ['. = ALIGN(0x80);', f'_{target}_{name} = .;']
                     boundaries.add(name)
         if entry.segment.name == 'static_init' or (ctor_entries and entry is ctor_entries[0]):
-            # The initializer table is 16-byte aligned; the last .init object may end short of it.
+            # The initializer table is 16-byte aligned.
             body += [f'_{target}_init_start = .;'] if overlay else ['. = ALIGN(0x10);', '__static_init = .;']
         if target == 'main' and entry.section_order_type == '.sdata' and '.sdata' not in boundaries:
-            # Small data starts 0x8000 below GP; the empty exception table precedes it.
+            # Small data starts 0x8000 below GP, after the empty exception table.
             boundaries.add('.sdata')
             body += ['_gp = . + 0x8000;', '__exception_table_start__ = .;', '__overlay_info = .;']
         body.extend(f'{flat_name(obj)} ({section})' for section in selector.split())
@@ -475,7 +472,7 @@ def target_layout(target, basename, entries, linked):
         else:
             body += [f'_{target}_init_start = _{target}_bss_start;', f'_{target}_init_end = _{target}_bss_start;']
         if target == 'gcmn':
-            # The heap starts after GCMN, the largest overlay, as in retail (_end = _gcmn_bss_end).
+            # The heap follows GCMN, the largest overlay.
             body.append('_end = .;')
     segment = entries[0].segment.get_most_parent()
     memory = (f'{region} (RWX) : ORIGIN = 0x{segment.vram_start:X}, LENGTH = 0' if target == 'main' else
@@ -491,9 +488,9 @@ def target_layout(target, basename, entries, linked):
 
 
 def flat_name(path):
-    # LCF file references cannot contain directories.
+    # LCF names cannot contain directories.
     name = Path(path).relative_to('build').as_posix().replace('/', '.')
-    # MWLD 2.4 cannot open an object whose name is longer than 63 characters.
+    # MWLD 2.4 rejects names over 63 characters.
     if len(name) > 63:
         name = 'h' + hashlib.sha1(name.encode()).hexdigest()[:8] + '.' + name[-53:]
     return name
@@ -510,7 +507,7 @@ def build_link(ninja, layouts):
     for layout in layouts:
         targets[layout['target']] = layout['info']
         for obj in layout['objects']:
-            # A compiled unit belongs to its code image, even when main holds its small data.
+            # A unit belongs to its code image, even with small data in main.
             objects.setdefault(obj, dict(path=obj, name=flat_name(obj), target=owners.get(obj, layout['target'])))
     if len({obj['name'] for obj in objects.values()}) != len(objects):
         raise ValueError('link objects have colliding staged filenames')
@@ -583,7 +580,7 @@ def configure(noclean, objdiff):
             symbols.reset_symbols()
             split.main([config_path(target)], modes=['all'], verbose=False, use_cache=False)
             contexts.append(build_target(ninja, target, basename, split.linker_writer.entries))
-        # A unit with no code is linked when its layout selects compiled data from its source.
+        # A code-free unit is linked when a layout takes its compiled data.
         code_linked = {unit for context in contexts for unit in context['linked']}
         data_only = {}
         for context in contexts:
@@ -595,7 +592,7 @@ def configure(noclean, objdiff):
             home = next((context for context, section in placements if section in ('.data', '.rodata', '.init', '.bss')),
                         placements[0][0])
             home['linked'][unit] = source_path(unit).suffix.lower().lstrip('.')
-        # An overlay unit's compiled small data and vtables may be placed in main's layout.
+        # Overlay small data and vtables may sit in main's layout.
         owned_sections = {unit: set() for context in contexts for unit in context['linked']}
         owned_vtables = {unit: set() for unit in owned_sections}
         for context in contexts:
@@ -604,7 +601,7 @@ def configure(noclean, objdiff):
                                    and f"build/{piece['path']}.o" in context['link_objects'])
                 if piece['compiled'] or (piece['unit'] in context['linked'] and not assembly_linked):
                     owned_sections[piece['unit']].add(piece['section'])
-                # A vtable segment is source-owned only once its assembly copy leaves the link (linker_entry: false).
+                # Source owns a vtable once its assembly copy leaves the link.
                 if (piece['unit'] in owned_vtables and piece['section'] == '.vtables' and piece['path'] is not None
                         and f"build/{piece['path']}.o" not in context['link_objects']):
                     owned_vtables[piece['unit']].update(context['names'].get(name, name) for name in asm_labels(piece['path']))

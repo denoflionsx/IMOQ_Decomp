@@ -693,7 +693,7 @@ inline unsigned long FogPrim(unsigned long prim, unsigned long sw)
 }
 
 extern "C" void sceVu0ITOF4Vector(float*, int*);
-// VU1 microprogram entry points for the skinned-model packets, linked as absolute addresses.
+// VU1 skinned-model entry points (absolute addresses)
 extern char D_20C8[];
 extern char D_2198[];
 extern char D_26F0[];
@@ -897,7 +897,7 @@ void ccStream::DecodeIndexSection()
         l_chunkIndex[i].ccstag = 0;
         readBuff->ReadStruct(l_chunkIndex[i].name, 30);
         l_chunkIndex[i].path = l_cpathIndex[readBuff->ReadU16()].name;
-        // Retail normalizes the full 32-byte name/tag slot.
+        // Zero-fills the whole 32-byte slot, past the 30-byte name
         for (j = 0; j < 32; j++) {
             if (!l_chunkIndex[i].name[j]) {
                 break;
@@ -1089,7 +1089,7 @@ void ccStream::Decode_Bbox()
     }
 }
 
-// Words one skinned packet of n vertices occupies. The name is ours.
+// In words, for n vertices
 static inline int ccMmatPacketSize(int n)
 {
     return n == 0 ? 0 : n + 6 + (n + 1 + (n * 3 + 12));
@@ -1847,7 +1847,7 @@ void ccStream::Decode_Layer()
         case 1:
             if (sltbl[i].layerIndex) {
                 shadowChunk = (ccShadowChunk*)sltbl[i].layerIndex->chunk;
-                // 4 marks an index whose chunk has not been decoded.
+                // 4: chunk not decoded yet
                 switch (reinterpret_cast<unsigned int>(shadowChunk)) {
                 case 4:
                 case 0:
@@ -2743,7 +2743,7 @@ void ccStream::DecodeF_Material()
     if (!(flag & 2)) {
         s.vf = readBuff->ReadFloat();
     }
-    // UVs use 12 fractional bits and wrap as signed 16-bit values.
+    // 12 fractional bits; wraps as signed 16-bit
     s.u = static_cast<int>(4096.0f * s.uf);
     s.v = static_cast<int>(4096.0f * s.vf);
     mma = static_cast<ccAnmModifyMat*>(SubstOf(this, myID));
@@ -3246,7 +3246,7 @@ void ccStream::DecodeF_ModelVertex()
             }
             break;
         }
-        // Fall through.
+        // Fall through
     default:
 skip:
         for (i = 0; i < mmatNum; i++) {
@@ -3291,7 +3291,7 @@ void ccStream::DecodeF_ModelNormal()
             }
             break;
         }
-        // Fall through.
+        // Fall through
     default:
 skip:
         for (i = 0; i < mmatNum; i++) {
@@ -3320,8 +3320,6 @@ ccAnm::ccAnm()
     funcNoteProcess = funcDefaultNoteProcess;
 }
 
-// Frees the control-work list. Retail records no locals for it in the destructor or SetAnm, so it is an inline;
-// the name is ours.
 static inline void FreeCtrlWork(ccAnm* anm)
 {
     if (anm->workRoot) {
@@ -3544,7 +3542,7 @@ void ccAnm::InitAnmCtrlWork(ccAnmCtrl* c, ccAnmIndex* anmIndex)
     ResetAnmCtrlWork(wp);
 }
 
-// Applies a texture-scroll offset relative to the material's crop origin. The name is ours.
+// Offset is relative to the material's crop origin
 static inline void SetMaterialUV(ccMaterial* material, int u, int v)
 {
     material->u = u - material->chunk->cropU;
@@ -3713,14 +3711,12 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
     }
 }
 
-// Names the next material-substitution entry. The name is ours.
 static inline void AddModifyMatName(ccAnmModifyMatAll* mma, char (*name)[30])
 {
     mma->modifyMatTbl[mma->matNum++].name = name;
 }
 
-// Allocates the material-substitution table: matNum entries, each with room for 16
-// substitutes. The name is ours.
+// matNum entries, 16 substitutes each
 static inline ccAnmModifyMatAll* NewModifyMatAll(int matNum)
 {
     ccAnmModifyMatAll* mma;
@@ -3737,7 +3733,6 @@ static inline ccAnmModifyMatAll* NewModifyMatAll(int matNum)
     return mma;
 }
 
-// Records material in the substitution table entry whose name it matches. The name is ours.
 static inline void AddSubstMaterial(ccAnmModifyMatAll* mma, ccMaterial* material)
 {
     int m;
@@ -3759,7 +3754,6 @@ static inline void AddSubstMaterial(ccAnmModifyMatAll* mma, ccMaterial* material
     }
 }
 
-// matNo is missing from retail DWARF because strength reduction removes it entirely; the name is ours.
 void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
 {
     unsigned int i;
@@ -4178,7 +4172,6 @@ int ccAnm::_AnimateFrame(unsigned int frame)
     return fn;
 }
 
-// Inferred inline API; the name is ours.
 static inline ccView* ActiveViewOf()
 {
     return ccLayer::active->view;
@@ -4279,7 +4272,6 @@ void ccAnm::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
     }
 }
 
-// Inferred inline API; the name is ours.
 static inline void SetModelBlendType(ccModel* model, int type)
 {
     *reinterpret_cast<unsigned long*>(&model->alpha) = alphaBlendTbl[type];

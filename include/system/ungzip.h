@@ -24,7 +24,7 @@ public:
     /* 0x40 */ unsigned int crc;
 
 #ifdef UNGZIP_INTERNALS
-    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    // FAKEMATCH: visibility guard
     struct huft {
         /* 0x0 */ unsigned char e;
         /* 0x1 */ unsigned char b;

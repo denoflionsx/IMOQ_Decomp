@@ -3,7 +3,7 @@
 
 float scalbnf(float x, int n)
 {
-    // Nearest single-precision values of 1e30 and 1e-30.
+    // 1e30 and 1e-30
     const float huge = 0x1.93e594p+99f;
     const float tiny = 0x1.4484c0p-100f;
     int ix, k;

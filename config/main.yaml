@@ -37,7 +37,7 @@ options:
   generated_s_preamble: .set noreorder
   make_full_disasm_for_code: true
   disassemble_all: true
-  # Disassemble functions that embed data, such as _copyRefImage's clamp mask, keeping the data as words.
+  # Keep data embedded in functions as words.
   disasm_unknown: true
   do_c_func_detection: false
   create_c_files: false
@@ -251,7 +251,7 @@ segments:
   - [0x366b0, c, sdk/libc/_write_r]
   - [0x36710, c, sdk/libc/__swsetup]
   - [0x36820, cpp, system/libcc3d]
-  # MWCC emits the ccBltData constructor after SetBltData, its only user; retail places it before AddBltGrp.
+  # Retail places the ccBltData constructor before AddBltGrp.
   - {start: auto, type: o, name: src/system/libcc3d.cpp, section: .text.__ct__9ccBltDataFv, linker_section_order: .text}
   - {start: auto, type: o, name: src/system/libcc3d.cpp, section: .text.AddBltGrp__10ccTexChunkFP12ccChunkIndex, linker_section_order: .text}
   - [0x400e0, cpp, system/shadow]

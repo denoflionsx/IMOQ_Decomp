@@ -31,7 +31,7 @@ static ccEnemyWpInfo e3x1WpInfo[2] = {
     { "", "OBJ_t0 r finger0", 0x1F92, 0.6f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 0.0f, 1.0f } } },
 };
 
-// Global: seWavTbl's data holds a word the split resolves to e3s1WpInfo.
+// Global: seWavTbl's split data references it
 ccEnemyWpInfo e3s1WpInfo[1] = {
     { "", "OBJ_t0 r finger0", 0x1F92, 0.6f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 50.0f, 1.0f } } },
 };
@@ -200,7 +200,7 @@ void ccEnemy3::action()
     }
 }
 
-// FAKEMATCH: provisional declarations alter MWCC literal ordering.
+// FAKEMATCH
 void ccEnemy3::moveE3()
 {
     switch (actNum) {

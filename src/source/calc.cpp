@@ -65,7 +65,7 @@ void ccInitRand()
     int i;
 
     sgenrand(0x1100);
-    // The game's precedence: (i < count) & 0x1F.
+    // Retail bug: parses as (i < count) & 0x1F
     for (i = 0; i < ccSys->count & 0x1F; i++) {
         ccRand();
         ccRandS();
@@ -108,7 +108,6 @@ float ccRandF(float sc, float abs)
 
 signed short ccRandS()
 {
-
     lastRnd = (unsigned short)((lastRnd ^ 0x1100) - 0x6553) << 2 | (long)((unsigned short)((lastRnd ^ 0x1100) - 0x6553) >> 14);
     return lastRnd;
 }
@@ -522,7 +521,7 @@ float ccGetCameraTransparency(float* pos, float lw, float lh, float farDist, flo
     return 1.0f;
 }
 
-// FAKEMATCH: volatile forces a stack slot; the original qualifier is unconfirmed.
+// FAKEMATCH: volatile
 signed short RAD2DEG(float r)
 {
     volatile signed short result;
@@ -533,7 +532,7 @@ signed short RAD2DEG(float r)
     return result;
 }
 
-// FAKEMATCH: volatile forces a stack slot; the original qualifier is unconfirmed.
+// FAKEMATCH: volatile
 float DEG2RAD(short d)
 {
     volatile signed short t;

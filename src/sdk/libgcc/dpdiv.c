@@ -90,7 +90,7 @@ static inline fp_number_type* _fpdiv_parts(fp_number_type* a, fp_number_type* b)
         bit >>= 1;
         numerator *= 2;
     }
-    // The remaining numerator distinguishes an exact guard-byte tie.
+    // Nonzero remainder breaks an exact tie
     if ((quotient & 0xFF) == 0x80) {
         if (quotient & 0x100) {
             quotient += 0x80;

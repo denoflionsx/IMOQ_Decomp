@@ -14,7 +14,7 @@ typedef struct {
     void* data;
     char name[1024];
 } McNameReq; /* size 0x414 */
-// Get-info uses size, offset, and headLen as format/free/type request flags.
+// Get-info reuses size, offset and headLen as format/free/type flags
 typedef struct {
     int fd;
     int port;
@@ -42,7 +42,7 @@ typedef struct {
     char padding[44];
 } McInfoReply; /* size 0xC0 */
 
-// Successful asynchronous calls hold the semaphore until sceMcSync completes them.
+// Async calls hold the semaphore until sceMcSync
 static sceSifClientData mcClientID __attribute__((aligned(64)));
 static int* typeAddr;
 static int* freeAddr;
@@ -296,7 +296,7 @@ static void mceIntrReadFixAlign(void* arg)
     char* d;
     int i;
 
-    // DMA replies must be read through the uncached alias.
+    // Read DMA replies uncached
     p = (McReadReply*)((unsigned int)arg | 0x20000000);
     if (p->n0 != 0) {
         d = p->d0;

@@ -35,7 +35,7 @@ public:
 }; /* size 0x1f0 */
 typedef char check_size_ccGimIdol[sizeof(ccGimIdol) == 0x1f0 ? 1 : -1];
 
-// Global: seWavTbl's data holds a word the split resolves to idolAnimTbl + 0x10.
+// Global: seWavTbl's split data references idolAnimTbl + 0x10
 extern const char idolAnimTbl[7][3][30];
 const char idolAnimTbl[7][3][30] = {
     { "ANM_xgsanut0", "ANM_xgsadwn0", "ANM_xgsanut1" }, { "ANM_xgsfnut0", "ANM_xgsfdwn0", "ANM_xgsfnut1" }, { "ANM_xgswnut0", "ANM_xgswdwn0", "ANM_xgswnut1" },
@@ -183,7 +183,7 @@ unsigned char ccGimIdol::main()
                 effsw = 0;
             }
             if (actCnt > 100 && !(actCnt & 1)) {
-                // FAKEMATCH: provisional declarations alter MWCC literal ordering.
+                // FAKEMATCH
                 int zz0;
                 int zz1;
                 struct zzS {

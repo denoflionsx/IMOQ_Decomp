@@ -75,7 +75,7 @@ float __kernel_tanf(float x, float y, int iy)
         float a, t;
         int i;
 
-        // Split the reciprocal operands to retain the low-part correction.
+        // Computes -1/(x + r) accurately
         z = w;
         GET_FLOAT_WORD(i, z);
         SET_FLOAT_WORD(z, i & 0xFFFFF000);

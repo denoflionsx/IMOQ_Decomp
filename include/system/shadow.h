@@ -9,7 +9,6 @@
 
 class ccView;
 
-// A shadow's buffer settings in a CCS file.
 class ccShadowChunk {
 public:
     /* 0x00 */ char base[8]; // ccChunkBasis
