@@ -3132,11 +3132,14 @@ Motion-vector decoding follows the reference decoder's conditional residual
 reads. Compiled literals form one contiguous pool after the fallback-owned
 strings, so only the final run of diagnostics, from the macroblock-increment
 error onward, is C-owned. Earlier string-owning routines keep their fallbacks,
-matching or not. `_getRef0` and `_cpr8` match only in the compiler-only object:
-the placeholder compilation swaps two of their stack slots. Variable-length
-decoding and block-decoder waits fold the IPU `TOP` address into a 64-bit load
-that no tested spelling reproduces. The DMA tag buffer remains assembly-owned
-BSS with its fallback.
+matching or not. `_getRef0` and `_cpr8` spill several values, and GCC hands
+out stack slots in pseudo-register order: variables in declaration order,
+expression temporaries as their statements are expanded. `_cpr8` declares `n`
+first. `_getRef0` declares its count and descriptor pointers without
+initializers and assigns them after the declarations; initializers would
+create their temporaries ahead of the later variables and swap two slots.
+Variable-length decoding and block-decoder waits fold the IPU `TOP` address
+into a 64-bit load that no tested spelling reproduces.
 
 ## Buffered formatted output
 
