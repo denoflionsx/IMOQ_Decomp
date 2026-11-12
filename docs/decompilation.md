@@ -3701,6 +3701,14 @@ constant arguments.
 
 ### Saved games, inventory, and town trades
 
+`fetbl` owns the fountain equipment ordering data: ten recorded signed-short
+arrays containing 610 IDs, followed by the ten-entry category lookup. Each
+array is a permutation of its ID range; `feTbl3` retains its longer
+79-entry range. The lookup uses symbolic pointers to the six weapon lists,
+then the head, body, arm and leg lists. This preserves ten real relocations
+and removes 57 false pointer detections from packed pairs of short IDs.
+Native data, linked symbol bounds and the complete data range agree with retail.
+
 `source/sdmng.cpp` links all 78 native functions; `NextProccess` keeps its
 zero-selection branch pair with a labeled `FAKEMATCH` dead store. The
 memory-card manager and save-menu callers agree on the slot information,
