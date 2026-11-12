@@ -572,7 +572,6 @@ static int _getpic(sceMpeg* mp)
 INCLUDE_ASM("asm/main/nonmatchings/sdk/sceMpegInit", _getpic);
 #endif
 
-#ifdef NON_MATCHING
 static int _decodeOrSkipFrame(sceMpeg* mp, int count, int limit)
 {
     MpegDecoder* p;
@@ -587,8 +586,9 @@ static int _decodeOrSkipFrame(sceMpeg* mp, int count, int limit)
             mp->frameCount = 0;
             p->outState = 1;
         }
+        ret = _updateRefImage(p, 0);
         decoded = 0;
-        if (_updateRefImage(p, 0) != 0) {
+        if (ret != 0) {
             decoded = _decPicture(p) != 0;
         }
         ret = decoded;
@@ -609,9 +609,6 @@ static int _decodeOrSkipFrame(sceMpeg* mp, int count, int limit)
     }
     return ret;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceMpegInit", _decodeOrSkipFrame);
-#endif
 
 static int _decodeOrSkip(sceMpeg* mp, int count, int limit)
 {
@@ -621,13 +618,13 @@ static int _decodeOrSkip(sceMpeg* mp, int count, int limit)
     return _decodeOrSkipFrame(mp, count, limit);
 }
 
-#ifdef NON_MATCHING
 static int _decodeOrSkipField(sceMpeg* mp, int count, int limit)
 {
     MpegDecoder* p;
     int decode;
     int ret;
-    int result;
+    int updated;
+    int expected;
 
     decode = 0;
     p = (MpegDecoder*)mp->sys;
@@ -645,32 +642,38 @@ static int _decodeOrSkipField(sceMpeg* mp, int count, int limit)
         }
     }
     p->isSecondField = 1;
-    if (_nextHeader(p) != 0) {
-        result = -1;
-        if (p->picture_structure == (p->picStructure == 1 ? 2 : 1)) {
-            ret = 0;
-            if ((_updateRefImage(p, 1) != 0) && (decode != 0)) {
-                ret = _decPicture(p) != 0;
-            }
-            _outputFrame(p, p->frame, p->refCount);
-            p->isSecondField = 0;
-            mp->frameCount = p->frame - p->frameBase;
-            p->frame += 1;
-            p->refCount += 1;
-            if (decode == 0) {
-                _dispatchMpegCbNodata(mp);
-            }
-            result = ret;
-        }
-        return result;
+    if (_nextHeader(p) == 0) {
+        _sceMpegFlush(mp);
+        p->isEnd = 1;
+        return 0;
     }
-    _sceMpegFlush(mp);
-    p->isEnd = 1;
-    return 0;
+    expected = (p->picStructure == 1) ? 2 : 1;
+    if (p->picture_structure != expected) {
+        return -1;
+    }
+    ret = _updateRefImage(p, 1);
+    updated = 0;
+    if (ret != 0) {
+        updated = 1;
+    }
+    ret = 0;
+    if (updated != 0) {
+        if (decode != 0) {
+            if (_decPicture(p) != 0) {
+                ret = 1;
+            }
+        }
+    }
+    _outputFrame(p, p->frame, p->refCount);
+    p->isSecondField = 0;
+    mp->frameCount = p->frame - p->frameBase;
+    p->frame += 1;
+    p->refCount += 1;
+    if (decode == 0) {
+        _dispatchMpegCbNodata(mp);
+    }
+    return ret;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceMpegInit", _decodeOrSkipField);
-#endif
 
 int _sceMpegFlush(sceMpeg* mp)
 {

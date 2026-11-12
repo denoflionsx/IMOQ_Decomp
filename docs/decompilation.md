@@ -2492,18 +2492,23 @@ does not invent success values. Arena alignment uses unsigned division,
 including its native division-by-zero trap, rather than assuming a
 power-of-two alignment.
 
-The GCC 2.9 frontend with the 2.96 assembler reproduces thirty-one functions
+The GCC 2.9 frontend with the 2.96 assembler reproduces thirty-three functions
 exactly. Callback registration stores the user data before reading the old
 callback, indexing the table directly each time. Arena allocation returns
-early on success, which places the error report out of line. Creation, picture
-selection, and frame/field decoding still differ in scheduling, register
-allocation, and branch layout. Picture selection matches when the output test
+early on success, which places the error report out of line. Frame decoding
+keeps the first call's result in `ret`, clears its flag after that call returns
+and only then tests the result, which puts the flag in `v1` and the zero in the
+branch delay slot. Field decoding handles end-of-stream first and returns -1
+early on a field mismatch; its 0/1 flags are assigned directly ahead of their
+tests (`x = 0; if (r) x = 1;`), the shape the compiler turns into retail's
+`movn` with the constant 1 held in a saved register. Creation still differs in
+scheduling and register allocation. Picture selection matches when the output test
 breaks inside the loop body and the loop condition checks only end-of-stream.
 It cannot link before creation: retail places both functions' strings and the
 16-byte-aligned switch table in one pool, which a separate compiled section
 cannot reproduce. Creation stores the user-visible -1 timestamps after the
 decoder fields, independent of statement order. The unit links as a partial C
-unit: those four keep fallbacks, and their two strings and switch table travel
+unit: creation and picture selection keep fallbacks, and their two strings and switch table travel
 with them. The first string carries a 16-byte alignment in the symbol list, which
 opens the unit's rodata at its retail boundary.
 
