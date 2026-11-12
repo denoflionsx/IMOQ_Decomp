@@ -852,17 +852,54 @@ def node_worlds(nodes):
 IDENTITY = [[float(r == c) for c in range(4)] for r in range(4)]
 
 
-def mesh_correction(folder, gltf, mesh_index, owner):
+def mesh_correction(folder, gltf, mesh_index, owner, context):
     """The matrix taking a mesh's imported vertices back to where export placed them (glTF space), or None when
-    its node has not moved. Only the mesh node's own transform counts: its owner's node holds the animated pose,
-    which import_animations reads."""
-    node = next((n for n in gltf['nodes'] if n.get('mesh') == mesh_index), None)
-    if node is None:
+    its node has not moved. Under a joint of a skin at rest, world positions compare, since Blender may reorient the
+    bone and adjust the mesh's local transform to match. Otherwise only the mesh node's own transform counts: its
+    owner's node may hold an animated pose, which import_animations reads."""
+    world, parents, resting, rest = context
+    index = next((i for i, n in enumerate(gltf['nodes']) if n.get('mesh') == mesh_index), None)
+    if index is None:
         return None
     flip = owner is not None and folder.mirrored(owner)
-    expected = [[-1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]] if flip else IDENTITY
-    matrix = matrix_multiply(invert(expected), node_matrix(node))
+    mirror = [[-1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]] if flip else IDENTITY
+    parent = parents.get(index)
+    name = re.sub(r'\.\d{3}$', '', gltf['nodes'][parent].get('name', '')) if parent is not None else None
+    if parent in resting and name in rest:
+        matrix = matrix_multiply(invert(matrix_multiply(rest[name], mirror)), world(index))
+    else:
+        matrix = matrix_multiply(invert(mirror), node_matrix(gltf['nodes'][index]))
     return None if all(abs(a - b) < 1e-6 for r, s in zip(matrix, IDENTITY) for a, b in zip(r, s)) else matrix
+
+
+def skin_rest(nodes, world, parents, joints, inverse):
+    """The mesh-to-world matrix a skin's joints share at rest, or None when they are posed: at rest every joint's
+    world times its inverse bind is one matrix, the transform of the armature above the joints."""
+    own = [matrix_multiply(world(index), inverse[j]) for j, index in enumerate(joints)
+           if abs(determinant(world(index))) > 1e-9 and abs(determinant(inverse[j])) > 1e-9]
+    if not own:
+        return None
+    top = joints[0]
+    while top in parents and parents[top] in joints:
+        top = parents[top]
+    armature = world(parents[top]) if top in parents else IDENTITY
+    if all(abs(a - b) < 1e-4 for m in own + [armature] for ra, rb in zip(m, own[0]) for a, b in zip(ra, rb)):
+        return own[0]
+    return None
+
+
+def resting_joints(gltf, buffers):
+    """The joint nodes of skins whose joints agree on one mesh-to-world matrix, that is, are at rest."""
+    world = node_worlds(gltf['nodes'])
+    parents = {c: i for i, n in enumerate(gltf['nodes']) for c in n.get('children', [])}
+    out = set()
+    for skin in gltf.get('skins', []):
+        if 'inverseBindMatrices' not in skin:
+            continue
+        inverse = [[[m[c * 4 + r] for c in range(4)] for r in range(4)] for m in read_accessor(gltf, buffers, skin['inverseBindMatrices'])]
+        if skin_rest(gltf['nodes'], world, parents, skin['joints'], inverse) is not None:
+            out.update(skin['joints'])
+    return out
 
 
 def normal_matrix(matrix):
@@ -886,6 +923,12 @@ def skin_matrices(gltf, buffers, skin, rest):
         inverse = [[[m[c * 4 + r] for c in range(4)] for r in range(4)] for m in read_accessor(gltf, buffers, entry['inverseBindMatrices'])]
     else:
         inverse = [IDENTITY] * count
+    # At rest, every joint's world times its inverse bind is the mesh-to-world matrix, in whatever bone frames the
+    # file uses (Blender reorients bones). When the file's joints agree, they are at rest.
+    shared = skin_rest(nodes, world, parents, entry['joints'], inverse)
+    if shared is not None:
+        return [shared] * count
+    # Posed joints: take the rest from the export's basis instead.
     known = []
     for j, index in enumerate(entry['joints']):
         name = re.sub(r'\.\d{3}$', '', nodes[index].get('name', ''))
@@ -1242,6 +1285,35 @@ def motion_distance(path, a, b):
     return max(abs(x - y) for x, y in zip(a, b))
 
 
+def restore_signs(actual, obj, tracks):
+    """Respell an object's glTF rotation and scale keys with its track's scale signs where the parity allows.
+    Blender keeps a mirror's transform but may move its negative scale to another axis with a half turn; the game
+    interpolates scale and rotation keys separately, so the original spelling is kept."""
+    rotation, scale = actual.get((obj, 'rotation')), actual.get((obj, 'scale'))
+    if not rotation or not scale or rotation[2] != 'LINEAR' or scale[2] != 'LINEAR':
+        return
+    reference = tracks['scale']
+    times = sorted(set(rotation[0]) | set(scale[0]))
+    rotations, scales, flipped, previous = [], [], False, None
+    for time in times:
+        q, size = sample(*rotation, time), sample(*scale, time)
+        want = sample([f / FPS for f, _ in reference], [v for _, v in reference], 'LINEAR', time)
+        flips = [-1 if (w < 0) != (v < 0) else 1 for w, v in zip(want, size)]
+        if -1 in flips and flips.count(-1) % 2 == 0:
+            size = [v * f for v, f in zip(size, flips)]
+            m = quaternion_matrix(q)
+            q = list(quaternion([[m[r][c] * flips[c] for c in range(3)] for r in range(3)]))
+            flipped = True
+        if previous and sum(a * b for a, b in zip(q, previous)) < 0:
+            q = [-c for c in q]
+        previous = q
+        rotations.append(list(q))
+        scales.append(list(size))
+    if flipped:
+        actual[(obj, 'rotation')] = (times, rotations, 'LINEAR')
+        actual[(obj, 'scale')] = (times, scales, 'LINEAR')
+
+
 def trs_matrix(translation, rotation, scale):
     r = quaternion_matrix(rotation)
     return [[r[i][0] * scale[0], r[i][1] * scale[1], r[i][2] * scale[2], translation[i]] for i in range(3)] + [[0, 0, 0, 1]]
@@ -1256,8 +1328,18 @@ def same_transform(tracks, changed, time):
         return sample(*source[path], time)
     expected = trs_matrix(*(value(p, tracks) for p in ('translation', 'rotation', 'scale')))
     actual = trs_matrix(*(value(p, changed if p in changed else tracks) for p in ('translation', 'rotation', 'scale')))
-    return all(abs(expected[r][c] - actual[r][c]) <= (MOTION_TOLERANCE['translation'] if c == 3 else MOTION_TOLERANCE['rotation'])
-               for r in range(3) for c in range(4))
+    if any(abs(expected[r][3] - actual[r][3]) > MOTION_TOLERANCE['translation'] for r in range(3)):
+        return False
+    if determinant(expected) * determinant(actual) < 0:
+        return False
+    for c in range(3):  # each axis: its length is a scale, its direction a rotation
+        e, a = [expected[r][c] for r in range(3)], [actual[r][c] for r in range(3)]
+        ne, na = math.sqrt(sum(x * x for x in e)), math.sqrt(sum(x * x for x in a))
+        if abs(ne - na) > MOTION_TOLERANCE['scale']:
+            return False
+        if ne > 1e-6 and na > 1e-6 and math.sqrt(sum((x / ne - y / na) ** 2 for x, y in zip(e, a))) > MOTION_TOLERANCE['rotation']:
+            return False
+    return True
 
 
 def rebuilt_track(folder, obj, path, channel, original):
@@ -1311,6 +1393,8 @@ def import_animations(folder, gltf, buffers, rewritten):
             actual[(obj, target['path'])] = (times,
                                              [list(v) for v in read_accessor(gltf, buffers, sampler['output'])],
                                              sampler.get('interpolation', 'LINEAR'))
+        for obj, tracks in controllers:
+            restore_signs(actual, obj, tracks)
         edits = {}
         for obj, tracks in controllers:
             for path, keys in tracks.items():
@@ -1364,6 +1448,9 @@ def import_(directory):
             else:
                 buffers.append((gltf_path.parent / uri).read_bytes())
         skins = {node['mesh']: node['skin'] for node in gltf.get('nodes', []) if 'mesh' in node and 'skin' in node}
+        rest = rest if rest is not None else rest_worlds(folder)
+        context = (node_worlds(gltf['nodes']), {c: i for i, n in enumerate(gltf['nodes']) for c in n.get('children', [])},
+                   resting_joints(gltf, buffers), rest)
         for mesh_index, entry in enumerate(gltf.get('meshes', [])):
             mesh = Mesh(gltf, buffers, entry)
             path = stems.get(mesh.name)
@@ -1372,10 +1459,10 @@ def import_(directory):
             model = folder.models[path]
             kind = model['kind'] & 0xFFFE
             if kind == 0x0:
-                correction = mesh_correction(folder, gltf, mesh_index, folder.owners.get(model['model']))
+                correction = mesh_correction(folder, gltf, mesh_index, folder.owners.get(model['model']), context)
                 import_rigid(folder, path, mesh, changed, correction)
             elif kind == 0x8:
-                correction = mesh_correction(folder, gltf, mesh_index, folder.shadow_owners.get(model['model']))
+                correction = mesh_correction(folder, gltf, mesh_index, folder.shadow_owners.get(model['model']), context)
                 import_shadow(folder, path, mesh, changed, correction)
             elif kind == 0x4:
                 if mesh_index not in skins:
