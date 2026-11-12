@@ -561,10 +561,14 @@ static int _getpic(sceMpeg* mp)
             p->bCount++;
             break;
         }
-    } while (!p->isOutputPicture && !p->isEnd);
+        if (p->isOutputPicture) {
+            break;
+        }
+    } while (!p->isEnd);
     return 1;
 }
 #else
+// Matches, but its jump table shares sceMpegCreate's 16-byte-aligned rodata pool.
 INCLUDE_ASM("asm/main/nonmatchings/sdk/sceMpegInit", _getpic);
 #endif
 
