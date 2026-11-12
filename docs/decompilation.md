@@ -429,9 +429,11 @@ draft.
 
 `sdk/__ieee754_sqrtf.c` is an unlinked draft. It reconstructs the
 trial-subtraction root, exponent-zero passthrough, negative input operation,
-and final guard-bit rounding. R4000 assembler scheduling preserves the initial
-FPU transfer delay. Normalization scheduling and a constant addition's
-`addu`/`daddu` expansion still differ from retail with EE GCC 2.96.
+and final guard-bit rounding. EE GCC 2.96 emits the final constant addition as
+an `la` macro; the `ee-gcc2.9-991111` assembler targeting the R5900 expands it
+with retail's `addu` and keeps the initial FPU transfer delay, while R4000
+targets expand it with `daddu`. Normalization still schedules the mantissa
+mask and exponent halving differently from retail.
 
 `sdk/floorf.c` matches all 240 bytes with EE GCC 2.96 and the assembler from
 `ee-gcc2.9-991111`. This vendor build preserves the FPU transfer delays while
