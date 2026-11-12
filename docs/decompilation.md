@@ -4796,9 +4796,18 @@ records no `m0`-`m2` in cases 8 and 9, and its stack homes follow inline creatio
 order, so their displays are inlines (`ShowInfo8`, and `ShowInfo9` one level deeper
 through a labeled `FAKEMATCH` wrapper) under `inline_depth(4)`. `FlashScreen` takes its
 height as a parameter, which gives `EntryFlash`'s argument scheduling, and message
-changes go through an inferred `ChangeMessage` forwarder. The frame-setting calls in
-cases 6 and 9 and `DispInfo` after the executor use labeled no-code arena padding
-(`FAKEMATCH`) for their float-argument order. The executor uses the shared
+changes go through an inferred `ChangeMessage` forwarder. Case 9's frame call loads
+`x`, `w`, `cx`, `sx` first: its constant nodes 2, 4 and 6 must read nonzero and the odd
+ones zero. Every function body is parsed from the same arena start, so constants in
+`ShowInfo9` read what `ShowInfo8`'s parse left, and there they fall in the two zeroed
+scratch blocks (0x3c + 0x1c per argument) of `ShowInfo8`'s own frame call; the nearest
+fitting positions are 0x9e8 earlier or 0x3518 later. A labeled `FAKEMATCH` inline,
+`SetInfoFrame`, holds the constants instead; defined anywhere from after `SetWordFlag`
+to after `ccChar::GetBaseParam` it reads the needed bytes, and forwarding through
+`SetFrameOf` leaves the later functions' arena blocks in place (a direct
+`view->SetFrame` body moves `DispInfo`'s). Case 6 needs all zeros, which two plain
+spellings ahead of its call give (`!tag` and a direct `enablePhase` read, -0x170).
+The executor uses the shared
 saved-state, marker, registry, and character accessors used by matched siblings.
 It and the camera read party
 characters through the matched common-code `PartyMemberOf` reader, whose

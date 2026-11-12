@@ -760,6 +760,13 @@ static inline void SetExternFlag(ccDtMenu* menu, int flag)
     menu->externFlag = flag;
 }
 
+// FAKEMATCH: holds case 9's frame constants. Parsed here they give retail's load order
+// (x, w, cx, sx first); spelled at the call they load in argument order.
+static inline void SetInfoFrame(ccLayer* layer)
+{
+    SetFrameOf(layer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
+}
+
 inline ccCharBaseParam* ccChar::GetBaseParam()
 {
     return base;
@@ -2514,15 +2521,7 @@ static inline void ShowInfo9(ccEvMsgData* sm, ccLayer*& msgLayer, int grp, ccEvM
         else {
             if (sm) {
                 msgLayer = new ccLayer(242, 0);
-                // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
-                { } { } { } { } { } { } { } { } { }
-                (void)(
-                    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                    0, 0, 0, 0, 0, 0, 0
-                );
-                SetFrameOf(msgLayer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
+                SetInfoFrame(msgLayer);
                 ccInitMenuWindow(msgLayer);
                 ccMsg = new ccMessage;
                 ccMsg->layer = msgLayer;
@@ -2556,8 +2555,6 @@ static inline void ShowInfo9(ccEvMsgData* sm, ccLayer*& msgLayer, int grp, ccEvM
                 ccBreathThread(1);
             }
         }
-        // FAKEMATCH: arena padding (no code) for DispInfo's float-argument order.
-        0;
     } while (0);
 }
 
@@ -2582,7 +2579,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
     }
     for (;;) {
         tag = *eot++;
-        if (tag == 0) {
+        if (!tag) {
             break;
         }
         switch (tag) {
@@ -2673,7 +2670,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     m.str[2] = 0;
                     m.str[3] = 0;
                 }
-                i = EventPhaseOf(eventMng);
+                i = eventMng->enablePhase;
                 if (i >= 4) {
                     i = GameStatus(game);
                     if (i == 2 || i == 3) {
@@ -2721,9 +2718,6 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 else {
                     if (sm) {
                         msgLayer = new ccLayer(242, 0);
-                        // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
-                        { }
-                        (void)(0, 0);
                         SetFrameOf(msgLayer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
                         ccInitMenuWindow(msgLayer);
                         ccMsg = new ccMessage;
