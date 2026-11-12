@@ -3117,9 +3117,7 @@ function-local DMA tag buffer retains 512 bytes with 64-byte alignment; it is
 the unit's whole `.bss`, which the C object owns. `dmaRefImage` reads the second
 source address into a local ahead of the last-row test: the loop pass hoists
 invariants in the order the body first mentions them, and retail hoists the
-second address base before `cnt - 1`. `_doMC` matches as written, but its
-diagnostic string moves the unit's string pool by eight bytes when it comes
-from C, so it keeps its fallback until that pool is owned.
+second address base before `cnt - 1`.
 Splat's inferred `D_20000020` is a tag stride or reply-member offset after
 selecting an uncached alias, rather than a linked address; symbol metadata
 ignores that false pointer alongside the adjacent offsets.
@@ -3138,11 +3136,16 @@ macroblock marks its record before the decoder's DC reset flag, and the slice
 loop advances the macroblock address and record index before the remaining
 increment. Bit reads compute the result before resetting the cached length.
 Motion-vector decoding follows the reference decoder's conditional residual
-reads. Compiled literals form one contiguous pool after the fallback-owned
-strings, so only the final run of diagnostics, from the intra/skip error
-onward, is C-owned. Earlier string-owning routines keep their fallbacks,
-matching or not. `_getRef0` and `_cpr8` spill several values, and GCC hands
-out stack slots in pseudo-register order: variables in declaration order,
+reads. Compiled literals form one contiguous `.rodata` section, while each
+fallback's strings are sections of their own, so fallback-owned strings can
+only precede the whole compiled pool: a string-owning routine can leave its
+fallback only once every later string owner has. All of the unit's strings
+are now compiled. `_getAllRefs` keeps one variable for the field-line flag
+passed to frame-picture references and for the reference-set selector of
+field pictures, with the field parity as a separate local; retail holds the
+first two in one register and the allocator's priority order needs their
+combined reference count. `_getRef0` and `_cpr8` spill several values, and GCC
+hands out stack slots in pseudo-register order: variables in declaration order,
 expression temporaries as their statements are expanded. `_cpr8` declares `n`
 first. `_getRef0` declares its count and descriptor pointers without
 initializers and assigns them after the declarations; initializers would
