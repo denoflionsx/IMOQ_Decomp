@@ -1,5 +1,6 @@
 #define CCPARTICLE_FORCE_FIELD_CTOR
 
+#include "cchalt.h"
 #include "include_asm.h"
 #include "libvu0.h"
 #include "source/common.h"
@@ -1174,10 +1175,7 @@ static inline float* PosOf(ccEffect* e)
 
 static inline void EffHalt()
 {
-    asm {
-        sw zero, 0(zero)
-        nop
-    }
+    CC_HALT()
 }
 
 static float effSR = 0.8f;
@@ -4167,10 +4165,7 @@ ccEffect* effAfterDrain(ccChar* target, int size)
 static inline void EffAssert(unsigned char c)
 {
     if (!c) {
-        asm {
-            sw zero, 0(zero)
-            nop
-        }
+        CC_HALT()
     }
 }
 

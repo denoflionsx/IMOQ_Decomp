@@ -7149,7 +7149,7 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
     idx = RoomIndexOf(roomdata);
     if (idx >= 15) {
         // Deliberate trap
-        asm { sw zero, 0(zero); nop }
+        CC_HALT()
     }
 
     ret = EventRoomType(edit, level, idx);

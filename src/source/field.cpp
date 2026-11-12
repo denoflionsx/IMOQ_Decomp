@@ -1,3 +1,4 @@
+#include "cchalt.h"
 #include "include_asm.h"
 #include "libvu0.h"
 #include "source/field.h"
@@ -180,7 +181,7 @@ void FIELD::SetObjectPosition2(unsigned int x, unsigned int y, int w, int h, ccC
     int j;
 
     if (!(x < 40 && y < 40)) {
-        asm { sw zero, 0(zero); nop }
+        CC_HALT()
     }
 
     for (j = 0; j < h; j++) {
@@ -276,7 +277,7 @@ void FIELD::Hide(int x, int y, int w, int h)
     for (j = y; j < h + y; j++) {
         for (i = x; i < w + x; i++) {
             if (!(i < 40 && j < 40)) {
-                asm { sw zero, 0(zero); nop }
+                CC_HALT()
             }
 
             check3[i][j] = 1;

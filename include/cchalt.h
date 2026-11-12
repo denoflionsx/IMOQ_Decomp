@@ -17,4 +17,11 @@ inline void ccHalt()
     __I_nop();
 }
 
+// The same halt as one statement; Metrowerks code spells it in assembly
+#ifdef __MWERKS__
+#define CC_HALT() asm { sw zero, 0(zero); nop }
+#else
+#define CC_HALT() ccHalt();
+#endif
+
 #endif

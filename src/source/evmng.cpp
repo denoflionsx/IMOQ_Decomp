@@ -1,5 +1,6 @@
 #define CCCHAR_CHECK_LEVEL_UP
 
+#include "cchalt.h"
 #include "include_asm.h"
 #include <math.h>
 #include <stdlib.h>
@@ -2605,10 +2606,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 if (eos->num >= 30) {
-                    asm {
-                        sw zero, 0(zero)
-                        nop
-                    }
+                    CC_HALT()
                 }
                 else if (eos->num >= 0) {
                     SetEventFlag(saveData, grp, eos->num);
@@ -2853,10 +2851,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (AddEntry(eos) == -1) {
-                    asm {
-                        sw zero, 0(zero)
-                        nop
-                    }
+                    CC_HALT()
                 }
             }
             break;
@@ -2866,10 +2861,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (AddEntryMc(eos) == -1) {
-                    asm {
-                        sw zero, 0(zero)
-                        nop
-                    }
+                    CC_HALT()
                 }
             }
             break;
@@ -5803,10 +5795,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         dmy = (ccDummyPosRotChunk*)GetChunk(worldman->eventmap->ccs, markerEvTbl[eos->marker]);
                     }
                     else {
-                        asm {
-                            sw zero, 0(zero)
-                            nop
-                        }
+                        CC_HALT()
                     }
                     break;
                 case 2: {

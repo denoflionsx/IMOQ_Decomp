@@ -1,3 +1,4 @@
+#include "cchalt.h"
 #include "libvu0.h"
 #include "math.h"
 #include "stdio.h"
@@ -273,7 +274,7 @@ set:
         while (route[++nn] != 0xFF) {
         }
 
-        asm { sw zero, 0(zero); nop }
+        CC_HALT()
     }
 
     ccNaviGetLandmarkPos(tp, smp);
@@ -309,7 +310,7 @@ unsigned char* ccNavi::SetRouteM2M(unsigned char* rt, int start, int goal)
         }
     }
 
-    asm { sw zero, 0(zero); nop }
+    CC_HALT()
     return rt;
 }
 
@@ -375,9 +376,9 @@ unsigned char* ccNavi::SetRouteMainLine(unsigned char* rt, int num, int start, i
         }
     }
 
-    asm { sw zero, 0(zero); nop }
-    found : if (f)
-    {
+    CC_HALT()
+found:
+    if (f) {
         while (goal != line[k]) {
             *rt++ = line[k];
             k--;
@@ -613,7 +614,7 @@ float ccNavi::CheckDistMainLine(int ml, int sjct, int gjct)
         }
     }
 
-    asm { sw zero, 0(zero); nop }
+    CC_HALT()
 found:
     while (b != m[j + a]) {
         sceVu0SubVector(tp, naviMapPtr[static_cast<int>(m[j + a])].pos, naviMapPtr[static_cast<int>(m[j + a + 1])].pos);
@@ -671,7 +672,7 @@ unsigned char* ccNavi::SetRouteMainLineLink(unsigned char* rt, unsigned char* li
         goal = link[i - 1];
         j = CheckCommonMainLine(start, goal);
         if (!j) {
-            asm { sw zero, 0(zero); nop }
+            CC_HALT()
         }
 next_line:
         k = j & 0xFF;

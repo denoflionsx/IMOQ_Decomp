@@ -84,8 +84,7 @@ MODERN_COMPILERS = {
 # Units a modern compiler rejects, by blocker; their edges exist, but `ninja modern` leaves them out.
 MODERN_BLOCKED = {
     'Metrowerks inline assembly': [
-        'msl/iostream', 'mw/runtime', 'source/ccnavi', 'source/dungeon', 'source/effect', 'source/evmng', 'source/field',
-        'system/libcc3d', 'system/system',
+        'msl/iostream', 'mw/runtime', 'system/libcc3d', 'system/system',
     ],
     'array assignment': ['source/NameEntry', 'source/boss02', 'system/shadow'],
     'function pointer stored as void*': ['system/thread'],
