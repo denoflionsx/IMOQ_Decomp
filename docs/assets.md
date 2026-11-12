@@ -30,6 +30,7 @@ rebuild byte for byte. Packing reruns only when a file or folder under `disc/` c
 | executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles, `evmsg`, the event dialogue, GCMN's `msgtbl`, field, shop, and character messages, DESKTOP's mail (`mailtbl`, `mailtblp`), TOPPAGE's message board (`bbsmsg`, `bbsmsgP`), the menus' text (`menumsg`), the party members' chat (`spcchat`), the town players' speech bubbles (`rtownnpc`'s chat tables), and GCMN's parameter tables: items, equipment, skills, enemies, bosses, town characters, and field objects (`itemtbl`, `equiptbl`, `skilltbl`, `enemytbl`, `bosstbl`, `npctbl`, `gimtbl`), DEMO's party characters (`chartbl`), DESKTOP's staff roll (`srdata`), the loading screen's town names (`loaddisp`), book messages and rewards (`book`), and world keywords and generation tables (`world_man`)) |
 | `DATA/SNDDATA.BIN` | `DATA/SNDDATA/SNDDATA.json` (banks in file order, `snddtbl`'s tables) and one folder per bank: `bank.json`, one WAV per sample, one MIDI file per sequence |
 | item tables in GCMN | `TEXT/trapitemlist.json` (area, trapped-chest, and Suka box drop lists) and `TEXT/fetbl.json` (fountain equipment orders), each entry an item code and its name |
+| fonts in the executable | `FONT/<font>.png` (16-level glyph sheets, 16 cells wide) and `FONT/spacing.json` (the English fonts' per-glyph spacing) |
 | `PSS`, `MODULES`, `ICON.BIN`, `OUTSIDE.BIN` | copied unchanged |
 
 The pipeline lives in `tools/assets/`:
@@ -43,6 +44,7 @@ The pipeline lives in `tools/assets/`:
 | `sound.py`, `adpcm.py`, `midi.py` | `SNDDATA.BIN`'s sound banks and `snddtbl`, SPU ADPCM, and SQ sequences as MIDI |
 | `text.py`, `table_units.py` | executable text, parameter tables, and recovered mixed table layouts |
 | `item_tables.py` | item drop lists and fountain equipment orders |
+| `font.py` | the executable's font sheets and English glyph spacing |
 | `iso.py` | the disc image |
 | `executable.py` | tables read from the retail executable, and the generated includes |
 | `ccs.py`, `chunks.py`, `setup_chunks.py` | CCS folders, chunk walking, and named setup records |
@@ -368,6 +370,35 @@ at Mac Anu: with every English line's case swapped (which keeps every string's l
 so the layout does not move) and the changed words written into RAM, the player
 character BIG said "uH... WAIT A SEC... uM... UH... MAN, i FORGOT WHAT i WAS GOING TO
 SAY!". Trade offers and the floating speech bubbles come from other tables.
+
+## Fonts
+
+The executable links six 4-bit bitmap fonts as raw data in main (splat's `vu/` segments,
+named by the retail symbols). Each is a sheet 16 glyph cells wide, stored row by row with
+the left pixel in the low nibble:
+
+| Font | Cell | Glyphs | Sheet | Contents |
+| --- | --- | --- | --- | --- |
+| `ef8x16` | 8x16 | 112 | 128x112 | English, small |
+| `ef12x20` | 12x20 | 112 | 192x140 | English, large |
+| `kf14x16` | 14x16 | 3,440 | 224x3440 | JIS X 0208 symbols, kana, and kanji, small |
+| `kf20x20` | 20x20 | 3,440 | 320x4300 | the same, large |
+| `kfa14x16` | 14x16 | 176 | 224x176 | further kanji and emoticons, small |
+| `kfa20x20` | 20x20 | 176 | 320x220 | the same, large |
+
+`ccKanji::Extract` (`src/system/font.cpp`) draws text from the English fonts only: printable
+ASCII selects cells from 0x20, and `%0`-`%9` and `%A` onward select the cells after 0x5F
+(digits and letters in a second style). `englishFontOfsS` and `englishFontOfsL` give each cell
+the pixels its advance is trimmed by in proportional text. The kanji fonts list JIS X 0208 in
+code order with unassigned codes left out; no code in the executable or overlays references
+them.
+
+`FONT/<font>.png` is a 16-colour indexed image: index 0 is the background and 15 full ink.
+The grey palette only previews the levels; the game's CLUT colours them. A greyscale or RGB
+save keeps working if the levels stay grey values in steps of 17. `FONT/spacing.json` lists
+each English cell with the text that selects it. Packing writes the sheets to
+`build/assets/main/vu/`, which Ninja assembles in place of splat's retail extraction, and
+regenerates `system/font_spacing.inc`.
 
 ## Disc layout
 
