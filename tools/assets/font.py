@@ -10,8 +10,8 @@ ef8x16 and ef12x20 are the English fonts ccKanji::Extract copies from; their cel
 trims from its advance (englishFontOfsS for ef8x16, englishFontOfsL for ef12x20). The kanji fonts (kf*, kfa*)
 list JIS X 0208 in order with the unassigned codes left out; this executable does not reference them.
 
-Packing writes the sheets under build/assets/main/vu/, where configure.py assembles the vu/ segments from, and
-regenerates system/font_spacing.inc.
+Packing writes the sheets as assets/main/vu/<font>.databin.bin under the override directory, which
+`configure.py --override` assembles in place of splat's retail extraction, and regenerates system/font_spacing.inc.
 """
 import json
 from pathlib import Path
@@ -107,8 +107,8 @@ def write_if_changed(path, data):
 
 
 def pack(src, include):
-    """Write each sheet as main's vu/ segment binary beside the include path, and the spacing include."""
-    binaries = include.parent / 'main' / 'vu'
+    """Write each sheet as main's vu/ segment binary under the override directory, and the spacing include."""
+    binaries = include.parent / 'assets' / 'main' / 'vu'
     for name in FONTS:
         path = src / 'FONT' / f'{name}.png'
         output = binaries / f'{name}.databin.bin'

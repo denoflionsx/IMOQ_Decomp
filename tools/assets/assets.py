@@ -5,15 +5,19 @@
   pack     disc/ -> build/disc/                    identical to the retail files when nothing was edited
   check    compare build/disc/ with config/disc.sha1
   image    build/disc/ and the built executables -> build/game.iso
+  build    pack, rebuild the executables with the regenerated tables and fonts, then image
   blender  CCS folders (all under disc/ by default) -> <folder>/blender/<file>.gltf; packing imports the edits
 
-Run from the repository root after tools/setup.py, with the full disc extracted to iso/disc/. configure.py
-runs pack, check, and image from Ninja when disc/ exists.
+Run from the repository root after tools/setup.py, with the full disc extracted to iso/disc/. The build
+itself knows nothing of the disc: `build` writes the executables' regenerated inputs under build/override/
+and configures with `configure.py --override build/override`. Rerun configure.py to build retail inputs.
 """
 import argparse
 import hashlib
 import json
 import shutil
+import subprocess
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -61,7 +65,9 @@ def unpack(disc, elf, out):
         iso.unpack(RETAIL_IMAGE, out / 'iso')
 
 
-def pack(src, out, depfile=None, include=None):
+def pack(src, out, override=None):
+    """Pack src into out; with override, also write the executables' regenerated inputs under it."""
+    include = override / 'include' if override else None
     with ProcessPoolExecutor() as pool:
         archive.pack_data_bin(src, out, pool, include)
         stream.pack(src, out, pool, include)
@@ -72,10 +78,6 @@ def pack(src, out, depfile=None, include=None):
         item_tables.pack(src, include)
         font.pack(src, include)
     copy_tree(src, out, PASSTHROUGH)
-    if depfile:
-        # Folders are listed too, so a new file (such as a Blender export) triggers a pack.
-        inputs = sorted(str(path).replace(' ', '\\ ') for path in [src, *src.rglob('*')])
-        depfile.write_text(f'{depfile.with_suffix("")}: ' + ' '.join(inputs) + '\n')
 
 
 def executable(retail, linked, output):
@@ -115,34 +117,59 @@ def image(src, out, output):
     iso.pack(src / 'iso', sources, output)
 
 
-def check(out, sums):
-    failed = 0
+def build(src, out, override, output):
+    pack(src, out, override)
+    subprocess.run([sys.executable, 'configure.py', '--noclean', '--override', str(override)], check=True)
+    # The executables' retail checksums are not targets here: an edited disc changes them.
+    subprocess.run(['ninja', 'build/SLUS_202.67.elf', *PROGRAMS.values()], check=True)
+    changed = differing(out, Path('config/disc.sha1'))
+    print(f'{out}: {len(changed)} packed files differ from retail' + ''.join(f'\n  {name}' for name in changed))
+    if (src / 'iso').is_dir():
+        image(src, out, output)
+        digest = Path('config/image.sha1').read_text().split()[0]
+        print(f'{output}: {"matches retail" if hashlib.sha1(output.read_bytes()).hexdigest() == digest else "differs from retail"}')
+
+
+def differing(out, sums):
+    """The files under out whose contents differ from the retail checksums."""
+    changed = []
     for line in sums.read_text().splitlines():
         digest, name = line.split(maxsplit=1)
         path = out / name
-        ok = path.is_file() and hashlib.sha1(path.read_bytes()).hexdigest() == digest
-        failed += not ok
-        print(f'{name}: {"OK" if ok else "FAILED"}')
-    raise SystemExit(1 if failed else 0)
+        if not path.is_file() or hashlib.sha1(path.read_bytes()).hexdigest() != digest:
+            changed.append(name)
+    return changed
+
+
+def check(out, sums):
+    changed = differing(out, sums)
+    for line in sums.read_text().splitlines():
+        name = line.split(maxsplit=1)[1]
+        print(f'{name}: {"FAILED" if name in changed else "OK"}')
+    raise SystemExit(1 if changed else 0)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('command', choices=('unpack', 'pack', 'check', 'image', 'blender'))
-    parser.add_argument('folders', nargs='*', type=Path, help='with blender: CCS folders under disc/ (default: all of them)')
+    parser.add_argument('command', choices=('unpack', 'pack', 'check', 'image', 'build', 'blender'))
+    parser.add_argument('folders', nargs='*', type=Path, help='with blender: CCS folders under disc/ (default: all of them); with build: the editable tree')
     parser.add_argument('--disc', type=Path, default=Path('iso/disc'), help='extracted retail disc')
     parser.add_argument('--elf', type=Path, default=RETAIL_EXECUTABLE, help='retail executable, for its tables')
     parser.add_argument('--src', type=Path, default=Path('disc'), help='editable tree')
     parser.add_argument('--out', type=Path, default=Path('build/disc'))
     parser.add_argument('--sums', type=Path, default=Path('config/disc.sha1'))
     parser.add_argument('--image', type=Path, default=Path('build/game.iso'), help='with image: output path')
-    parser.add_argument('--depfile', type=Path, help='with pack: write a Ninja depfile listing every input')
-    parser.add_argument('--tables', type=Path, help='with pack: write the regenerated executable tables under this include path')
+    parser.add_argument('--override', type=Path, default=None,
+                        help='with pack: also write the executables\' regenerated tables and fonts under this directory '
+                             '(build uses build/override)')
     args = parser.parse_args()
     if args.command == 'unpack':
         unpack(args.disc, args.elf, args.src)
     elif args.command == 'pack':
-        pack(args.src, args.out, args.depfile, args.tables)
+        pack(args.src, args.out, args.override)
+    elif args.command == 'build':
+        # The directory to build may be given in place of --src.
+        build(args.folders[0] if args.folders else args.src, args.out, args.override or Path('build/override'), args.image)
     elif args.command == 'blender':
         import gltf
         # With no folders, export every CCS folder under the editable tree.

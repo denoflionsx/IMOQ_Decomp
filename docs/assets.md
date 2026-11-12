@@ -10,15 +10,20 @@ GNU gzip 1.2.4), and unpack:
 
 ```sh
 7z x "game.iso" -oiso/disc
-cp "game.iso" iso/game.iso                # optional: enables the disc image build
+cp "game.iso" iso/game.iso                # optional: enables the disc image
 python tools/assets/assets.py unpack      # iso/disc (and iso/game.iso) -> disc/
-python configure.py && ninja              # packs disc/ -> build/disc/, builds build/game.iso, checks both
-ninja build/game.iso                      # after editing: build the image without stopping at checksums
+python tools/assets/assets.py build disc  # pack, rebuild the executables, build build/game.iso
 ```
 
-`disc/` mirrors the disc and is ignored by Git. When `disc/` exists, Ninja packs it
-into `build/disc/` and compares the result with `config/disc.sha1`; unedited files
-rebuild byte for byte. Packing reruns only when a file or folder under `disc/` changes.
+`disc/` mirrors the disc and is ignored by Git; `build` takes any directory unpacked this
+way. It packs the tree into `build/disc/`, writes the tables and fonts the executables
+link under `build/override/`, configures with `configure.py --override build/override`,
+builds the executables and, when the tree has `iso/`, the disc image. It then lists the
+packed files that differ from `config/disc.sha1` and says whether the image matches
+`config/image.sha1`; an unedited tree rebuilds byte for byte. `pack` and `check` run the
+first and last steps alone. The build itself knows nothing of the disc: `--override` only
+puts the directory's `include/` ahead of `include/` and its `assets/` files in place of
+splat's. Run `configure.py` again to return to the retail inputs.
 
 | Disc file | Editable form |
 | --- | --- |
@@ -180,8 +185,8 @@ sector aligned and zero padded, so a file that grows moves everything after it.
 The executable finds files through `datatbl.cpp`'s `FILEDATA` tables (name, offset in
 the category, compressed size, decompressed size) and `filelib.cpp`'s category offsets.
 Both include their data from `include/source/datatbl_*.inc`, which hold the retail
-values. Packing writes regenerated copies to `build/assets/include/`, which comes
-first on the include path when `disc/` exists, so editing a file rebuilds `DATA.BIN`,
+values. `build` writes regenerated copies to `build/override/include/`, which
+`--override` puts first on the include path, so editing a file rebuilds `DATA.BIN`,
 these tables, and the executable together. The retail checksums then report which
 files changed. GCMN's voice line tables work the same way: `seWavTbl.cpp` and
 `voicetbl.cpp` include `seWavTbl.inc` and `voicetbl.inc`, and packing regenerates
@@ -397,8 +402,8 @@ them.
 The grey palette only previews the levels; the game's CLUT colours them. A greyscale or RGB
 save keeps working if the levels stay grey values in steps of 17. `FONT/spacing.json` lists
 each English cell with the text that selects it. Packing writes the sheets to
-`build/assets/main/vu/`, which Ninja assembles in place of splat's retail extraction, and
-regenerates `system/font_spacing.inc`.
+`build/override/assets/main/vu/`, which `configure.py --override` assembles in place of
+splat's retail extraction, and regenerates `system/font_spacing.inc`.
 
 ## Disc layout
 

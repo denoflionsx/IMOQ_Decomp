@@ -1,8 +1,8 @@
 """Tables read from the retail executable, and the generated includes that replace them.
 
 Unpacking reads each table by symbol from iso/SLUS_202.67, as the game's loaders do. Packing writes the
-regenerated tables as includes under build/assets/include/, which configure.py puts ahead of include/ when
-disc/ exists, so the executable is rebuilt to match the packed files.
+regenerated tables as includes under the override directory's include/, which `configure.py --override`
+puts ahead of include/, so the executables are rebuilt to match the packed files.
 """
 import struct
 
