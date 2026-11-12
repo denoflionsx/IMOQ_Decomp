@@ -183,4 +183,51 @@ public:
 typedef char check_size_ccThBBSCtrl[sizeof(ccThBBSCtrl) == 0x850 ? 1 : -1];
 #endif
 
+class ccBBSMsgObj {
+public:
+    /* 0x00 */ char m_timeRankName[5][61];
+    /* 0x131 */ char m_timeRankTime[5][61];
+    /* 0x264 */ ccBBSThreadObj* m_lpParent;
+    /* 0x268 */ ccBBSMsgList* m_msgList;
+    /* 0x26C */ int m_MaxMsgTbl;
+    /* 0x270 */ int m_read;
+    /* 0x274 */ char* m_sentenceTbl[128];
+    /* 0x474 */ char* m_lpTransName;
+    /* 0x478 */ int m_logicalindex;
+    /* 0x47C */ int m_selectColorF;
+
+    ccBBSMsgObj();
+    ~ccBBSMsgObj();
+    void Init(ccBBSThreadObj* parent, int logic, ccBBSMsgList* list, int state);
+    void _SetupTimeIdolMessage();
+    int GetLineLengthNoColor(int line);
+    char* GetLineText(int line);
+    void SetSaveState(int state);
+    int GetLogicalIndex()
+    {
+        return m_logicalindex;
+    }
+}; /* size 0x480 */
+typedef char check_size_ccBBSMsgObj[sizeof(ccBBSMsgObj) == 0x480 ? 1 : -1];
+
+class ccBBSThreadObj {
+public:
+    /* 0x00 */ int m_logicalindex;
+    /* 0x04 */ ccBBSThreadList* m_thList;
+    /* 0x08 */ ccBBSMsgObj* m_msgTbl[128];
+    /* 0x208 */ int m_maxVisibles;
+    /* 0x20C */ int m_read;
+
+    ccBBSThreadObj();
+    ~ccBBSThreadObj();
+    void Init(ccBBSThreadList* th, int logic);
+    void CreateViewTbl();
+    int BbsCheck();
+    int GetLogicalIndex()
+    {
+        return m_logicalindex;
+    }
+}; /* size 0x210 */
+typedef char check_size_ccBBSThreadObj[sizeof(ccBBSThreadObj) == 0x210 ? 1 : -1];
+
 #endif

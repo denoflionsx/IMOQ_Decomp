@@ -141,4 +141,23 @@ void ccSeOn3DNote(int code, float* pos, char note);
 void ccVoicePgFood(int id);
 void ccSeSetParamInu(unsigned int param, ccChar* ch);
 
+class SETBL {
+public:
+    /* 0x0 */ char progNo;
+    /* 0x1 */ char port;
+    /* 0x2 */ char ch;
+    /* 0x3 */ char note;
+    /* 0x4 */ char velocity;
+    /* 0x5 */ char dummy;
+    /* 0x6 */ short decay;
+}; /* size 0x8 */
+
+class SE_NT {
+public:
+    /* 0x0 */ int code;
+    /* 0x4 */ char note;
+    /* 0x5 */ char velocity;
+    /* 0x6 */ short dummy;
+}; /* size 0x8 */
+
 #endif

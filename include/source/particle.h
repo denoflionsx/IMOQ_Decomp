@@ -118,4 +118,29 @@ void startParticleGenerator(ccParticleGenerator* gp);
 
 void ccParticleExplode(float* pos, float* speed, float scale, int type);
 
+class ccConditionEffect {
+public:
+    /* 0x00 */ ccParticleGenerator* gene[5];
+    /* 0x14 */ void* eff;
+    /* 0x18 */ unsigned int effSN;
+    /* 0x1C */ signed int now;
+
+    ccConditionEffect(ccChar* cp, int now);
+    ~ccConditionEffect();
+}; /* size 0x20 */
+
+class ccParticleEffectParam {
+public:
+    /* 0x00 */ signed short sync[4];
+    /* 0x08 */ signed short geneNum[4];
+    /* 0x10 */ float offset[4];
+}; /* size 0x20 */
+
+class ccParticleParam {
+public:
+    unsigned short style : 4;
+    unsigned short anm : 4;
+    unsigned short pat : 8;
+}; /* size 0x2 */
+
 #endif

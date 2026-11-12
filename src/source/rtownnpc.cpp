@@ -24,12 +24,6 @@
 #include "system/libccs.h"
 #include "system/libccs2.h"
 
-class ccRtpcGroup {
-public:
-    /* 0x00 */ short gpID;
-    /* 0x02 */ short gpNum;
-}; /* size 0x4 */
-
 class ccRtownPC : public ccGimmick {
 public:
     /* 0x1E0 */ unsigned char thinkMode;

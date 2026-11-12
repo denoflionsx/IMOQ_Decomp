@@ -134,4 +134,48 @@ public:
 }; /* size 0x110 */
 typedef char check_size_ccAnm[sizeof(ccAnm) == 0x110 ? 1 : -1];
 
+class HIT_POLYGON {
+public:
+    /* 0x00 */ float xmin;
+    /* 0x04 */ float ymin;
+    /* 0x08 */ float zmin;
+    /* 0x0C */ unsigned int attlibute;
+    /* 0x10 */ float xmax;
+    /* 0x14 */ float ymax;
+    /* 0x18 */ float zmax;
+    /* 0x1C */ float d;
+    /* 0x20 */ sceVu0FVECTOR vp1;
+    /* 0x30 */ sceVu0FVECTOR vp2;
+    /* 0x40 */ sceVu0FVECTOR vp3;
+    /* 0x50 */ sceVu0FVECTOR nv;
+    /* 0x60 */ sceVu0FVECTOR dv1;
+    /* 0x70 */ sceVu0FVECTOR dv2;
+    /* 0x80 */ sceVu0FVECTOR dv3;
+    /* 0x90 */ sceVu0FVECTOR dvs;
+}; /* size 0xa0 */
+typedef char check_size_HIT_POLYGON[sizeof(HIT_POLYGON) == 0xa0 ? 1 : -1];
+
+class ccBoneData {
+public:
+    short x;
+    short y;
+    short z;
+    unsigned short pow : 9;
+    unsigned short flag : 1;
+    unsigned short id : 6;
+}; /* size 0x8 */
+
+class S1 {
+public:
+    /* 0x00 */ float uf;
+    /* 0x04 */ float vf;
+    /* 0x08 */ unsigned short u;
+    /* 0x0A */ unsigned short v;
+}; /* size 0xC */
+
+class ccCpathIndex {
+public:
+    char name[32];
+}; /* size 0x20 */
+
 #endif

@@ -57,4 +57,46 @@ float ccHitCheckLM2(float* sp, float* ep, unsigned int mask);
 float ccHitCheckLM(float* sp, float* ep, unsigned int mask);
 float ccModelHitCheckQZ(float* mp, float* pos, float r, unsigned int mask, int f);
 
+class ccAnmClumpList {
+public:
+    /* 0x00 */ ccAnmClumpList* next;
+    /* 0x04 */ ccClump* clump;
+}; /* size 0x8 */
+
+class HIT_MODEL {
+public:
+    /* 0x00 */ float xmin;
+    /* 0x04 */ float ymin;
+    /* 0x08 */ float zmin;
+    /* 0x0C */ float dummy;
+    /* 0x10 */ float xmax;
+    /* 0x14 */ float ymax;
+    /* 0x18 */ float zmax;
+    /* 0x1C */ int objectNum;
+}; /* size 0x20 */
+typedef char check_size_HIT_MODEL[sizeof(HIT_MODEL) == 0x20 ? 1 : -1];
+
+class HIT_OBJECT {
+public:
+    /* 0x00 */ float xmin;
+    /* 0x04 */ float ymin;
+    /* 0x08 */ float zmin;
+    /* 0x0C */ float dummy;
+    /* 0x10 */ float xmax;
+    /* 0x14 */ float ymax;
+    /* 0x18 */ float zmax;
+    /* 0x1C */ int polygonNum;
+}; /* size 0x20 */
+typedef char check_size_HIT_OBJECT[sizeof(HIT_OBJECT) == 0x20 ? 1 : -1];
+
+class SP {
+public:
+    /* 0x00 */ sceVu0FVECTOR rv;
+    /* 0x10 */ sceVu0FVECTOR op;
+    /* 0x20 */ sceVu0FVECTOR tv;
+    /* 0x30 */ sceVu0FVECTOR qv;
+    /* 0x40 */ sceVu0FVECTOR hp;
+}; /* size 0x50 */
+typedef char check_size_SP[sizeof(SP) == 0x50 ? 1 : -1];
+
 #endif

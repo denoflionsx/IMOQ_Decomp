@@ -37,12 +37,6 @@ public:
     /* 0x18 */ ccAnm* anmd;
 }; /* size 0x1C */
 
-class ccEnemyList {
-public:
-    /* 0x00 */ int* list;
-    /* 0x04 */ int num;
-}; /* size 0x8 */
-
 class ccEntryList {
 public:
     /* 0x00 */ int flag;

@@ -54,20 +54,6 @@ public:
 }; /* size 0x8 */
 typedef char check_size_LIGHT_INFO[sizeof(LIGHT_INFO) == 0x8 ? 1 : -1];
 
-class ICONPOS {
-public:
-    /* 0x00 */ int x;
-    /* 0x04 */ int y;
-    /* 0x08 */ int u;
-    /* 0x0C */ int v;
-    /* 0x10 */ int tmpx;
-    /* 0x14 */ int tmpy;
-    /* 0x18 */ int tmpx2;
-    /* 0x1C */ int tmpy2;
-    /* 0x20 */ int alpha;
-}; /* size 0x24 */
-typedef char check_size_ICONPOS[sizeof(ICONPOS) == 0x24 ? 1 : -1];
-
 // Town map window origin on screen
 static const float mapX = 340.0f;
 static const float mapY = 36.0f;

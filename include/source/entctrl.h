@@ -138,4 +138,10 @@ void ccEntryParamClear(ccEntryParam* p);
 void ccRegisterNpc(int lid);
 void ccEntryChangeCLUT(ccEntry* ent, ccClump* clump);
 
+class ccEnemyList {
+public:
+    /* 0x00 */ int* list;
+    /* 0x04 */ int num;
+}; /* size 0x8 */
+
 #endif

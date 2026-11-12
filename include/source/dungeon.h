@@ -259,4 +259,31 @@ public:
 }; /* size 0xd3910 */
 typedef char check_size_DUNGEON[sizeof(DUNGEON) == 0xd3910 ? 1 : -1];
 
+class GIMPOS {
+public:
+    /* 0x00 */ sceVu0FVECTOR pos;
+    /* 0x10 */ sceVu0FVECTOR dirc;
+    /* 0x20 */ char floor;
+    /* 0x21 */ char room;
+    /* 0x22 */ char type;
+}; /* size 0x30 */
+typedef char check_size_GIMPOS[sizeof(GIMPOS) == 0x30 ? 1 : -1];
+
+class ROOM_INFO {
+public:
+    /* 0x00 */ char** roomobj;
+    /* 0x04 */ unsigned int num;
+    /* 0x08 */ unsigned char exit;
+    /* 0x0C */ float r;
+}; /* size 0x10 */
+typedef char check_size_ROOM_INFO[sizeof(ROOM_INFO) == 0x10 ? 1 : -1];
+
+class ccEffUVPat {
+public:
+    /* 0x00 */ unsigned short u;
+    /* 0x02 */ unsigned short v;
+    /* 0x04 */ unsigned short transparency;
+    /* 0x06 */ signed short pad0;
+}; /* size 0x8 */
+
 #endif

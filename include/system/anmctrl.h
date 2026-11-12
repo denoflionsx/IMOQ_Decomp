@@ -146,4 +146,115 @@ public:
     /* 0x44 */ ccAnmCtrlRotLinerKey* key;
 }; /* size 0x50 */
 
+class ccObjChunk : public ccCoordChunk {
+public:
+    /* 0x10 */ ccObjChunk* next;
+    /* 0x14 */ ccChunkIndex* modelIndex;
+    /* 0x18 */ ccChunkIndex* shadowIndex;
+    /* 0x1C */ ccChunkIndex* modifierIndex;
+    /* 0x20 */ ccChunkIndex* layerIndex;
+    /* 0x24 */ ccChunkIndex* slayerIndex;
+}; /* size 0x28 */
+
+class ccAnmIndexTbl {
+public:
+    /* 0x00 */ ccChunkIndex* index;
+    /* 0x04 */ ccAnmCtrl* ctrl;
+}; /* size 0x8 */
+
+class ccAnmObjCtrlFlag {
+public:
+    unsigned int trans : 3;
+    unsigned int rot : 3;
+    unsigned int scale : 3;
+    unsigned int tp : 3;
+};
+
+class ccAnmMatCtrlFlag {
+public:
+    unsigned int upos : 3;
+    unsigned int vpos : 3;
+};
+
+class ccAnmLightCtrlFlag {
+public:
+    unsigned int trans : 3;
+    unsigned int rot : 3;
+    unsigned int color : 3;
+    unsigned int intensity : 3;
+    unsigned int farDownStart : 3;
+    unsigned int farDownEnd : 3;
+    unsigned int hotSpot : 3;
+    unsigned int fallOff : 3;
+};
+
+class ccAnmObjCtrl : public ccAnmCtrl {
+public:
+    class ccAnmObjCtrlFlag flag;
+    void* trans;
+    void* rot;
+    void* scale;
+    void* tp;
+};
+
+class ccAnmDistantLightCtrl : public ccAnmCtrl {
+public:
+    class ccAnmLightCtrlFlag flag;
+    void* rot;
+    void* color;
+    void* intensity;
+};
+
+class ccAnmDirectLightCtrl : public ccAnmCtrl {
+public:
+    class ccAnmLightCtrlFlag flag;
+    void* trans;
+    void* rot;
+    void* color;
+    void* intensity;
+    void* farDownStart;
+    void* farDownEnd;
+    void* hotSpot;
+    void* fallOff;
+};
+
+class ccAnmSpotLightCtrl : public ccAnmCtrl {
+public:
+    class ccAnmLightCtrlFlag flag;
+    void* trans;
+    void* rot;
+    void* color;
+    void* intensity;
+    void* farDownStart;
+    void* farDownEnd;
+    void* hotSpot;
+    void* fallOff;
+};
+
+class ccAnmOmniLightCtrl : public ccAnmCtrl {
+public:
+    class ccAnmLightCtrlFlag flag;
+    void* trans;
+    void* color;
+    void* intensity;
+    void* farDownStart;
+    void* farDownEnd;
+};
+
+class ccPartChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ ccPartChunk* next;
+    /* 0x0C */ ccChunkIndex* parentIndex;
+}; /* size 0x10 */
+
+class ccLayerChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ short pri;
+}; /* size 0xC */
+
+class ccMorpherChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ ccChunkIndex* modelIndex;
+}; /* size 0xC */
+
 #endif

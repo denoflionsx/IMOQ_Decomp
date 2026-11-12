@@ -17,18 +17,6 @@
 #include "system/thread.h"
 #include "system/ungzip.h"
 
-class ccStreamLoadTbl {
-public:
-    /* 0x00 */ char* name;
-    /* 0x04 */ ccStream* adrs;
-    /* 0x08 */ signed short type;
-    /* 0x0A */ signed short flag;
-    /* 0x0C */ unsigned int gzip;
-    /* 0x10 */ int ofs;
-    /* 0x14 */ int size;
-}; /* size 0x18 */
-typedef char check_size_ccStreamLoadTbl[sizeof(ccStreamLoadTbl) == 0x18 ? 1 : -1];
-
 class ccStreamLoadOnmTbl {
 public:
     /* 0x00 */ int* param;

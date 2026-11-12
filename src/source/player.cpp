@@ -30,12 +30,6 @@ PLWORK plw;
 class ccDamUprStr;
 class ccEffect;
 
-class ccAnmClumpList {
-public:
-    /* 0x00 */ ccAnmClumpList* next;
-    /* 0x04 */ ccClump* clump;
-}; /* size 0x8 */
-
 class STPOS {
 public:
     /* 0x00 */ float type;

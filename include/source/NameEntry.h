@@ -156,4 +156,11 @@ public:
 }; /* size 0x268 */
 typedef char check_size_NameEntry_Control[sizeof(NameEntry_Control) == 0x268 ? 1 : -1];
 
+class ExtCutInData {
+public:
+    /* 0x0 */ int Wid;
+    /* 0x4 */ int NullFlg;
+    /* 0x8 */ int ResetFlg;
+}; /* size 0xC */
+
 #endif

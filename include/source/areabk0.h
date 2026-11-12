@@ -53,4 +53,16 @@ public:
 }; /* size 0xcc0 */
 typedef char check_size_EVENTAREAB8[sizeof(EVENTAREAB8) == 0xcc0 ? 1 : -1];
 
+class ThunderData {
+public:
+    /* 0x00 */ float DefaultAngle;
+    /* 0x04 */ float RandAngle;
+    /* 0x08 */ int DefaultScale;
+    /* 0x0C */ int RandScale;
+    /* 0x10 */ int Mode;
+    /* 0x14 */ unsigned char EFF_SW;
+    /* 0x20 */ sceVu0FVECTOR RndPoint;
+    /* 0x30 */ sceVu0FVECTOR OffSet;
+}; /* size 0x40 */
+
 #endif

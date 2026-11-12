@@ -28,13 +28,6 @@ void ccPortVolSet(int port, unsigned short vol);
 extern unsigned int hdSynPortVol[];
 extern ccSprite* menuWin;
 
-class ExtCutInData {
-public:
-    /* 0x0 */ int Wid;
-    /* 0x4 */ int NullFlg;
-    /* 0x8 */ int ResetFlg;
-}; /* size 0xC */
-
 // NUL-separated lines, empty line ends; STR_WARNING is Shift-JIS
 static char* STR_YES_J = "YES";
 static char* STR_NO_J = "NO";

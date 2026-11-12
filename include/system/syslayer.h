@@ -112,4 +112,60 @@ public:
 }; /* size 0x38 */
 typedef char check_size_ccBufferSampling[sizeof(ccBufferSampling) == 0x38 ? 1 : -1];
 
+class ccDLSortNode {
+public:
+    /* 0x00 */ float z;
+    /* 0x04 */ ccDLSortNode* front;
+    /* 0x08 */ ccDLSortNode* back;
+    /* 0x0C */ _sceDmaTag* headTag;
+    /* 0x10 */ _sceDmaTag* tailTag;
+
+    void StoreDLNode(ccDrawPacketCtrl* packetCtrl);
+}; /* size 0x14 */
+
+class sceGsUv {
+public:
+    /* 0x00 bit 0 */ ulong U : 14;
+    /* 0x00 bit 14 */ ulong pad14 : 2;
+    /* 0x00 bit 16 */ ulong V : 14;
+    /* 0x00 bit 30 */ ulong pad30 : 34;
+}; /* size 0x8 */
+
+class sceGsTexa {
+public:
+    /* 0x00 bit 0 */ ulong TA0 : 8;
+    /* 0x00 bit 8 */ ulong pad08 : 7;
+    /* 0x00 bit 15 */ ulong AEM : 1;
+    /* 0x00 bit 16 */ ulong pad16 : 16;
+    /* 0x00 bit 32 */ ulong TA1 : 8;
+    /* 0x00 bit 40 */ ulong pad40 : 24;
+}; /* size 0x8 */
+
+class ccBufferSamplingBox {
+public:
+    /* 0x00 */ sceGsUv uv;
+    /* 0x08 */ slong uvaddr;
+    /* 0x10 */ sceGsXyz xyz;
+    /* 0x18 */ slong xyzaddr;
+}; /* size 0x20 */
+
+class ccLayer_g0 {
+public:
+    /* 0x00 */ sceGsScissor scissor;
+    /* 0x08 */ ulong scissorAdrs;
+}; /* size 0x10 */
+
+class ccLayer_d0 {
+public:
+    /* 0x00 */ sceDmaTag nextTag;
+    /* 0x10 */ sceGifTag gifTag;
+    /* 0x20 */ ccLayer_g0 g0;
+}; /* size 0x30 */
+
+class ccLayer_Packet {
+public:
+    /* 0x00 */ ccLayer_d0 d0;
+}; /* size 0x30 */
+typedef char check_size_ccLayer_Packet[sizeof(ccLayer_Packet) == 0x30 ? 1 : -1];
+
 #endif

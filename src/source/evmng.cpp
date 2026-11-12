@@ -55,12 +55,6 @@ public:
 }; /* size 0x210 */
 typedef char check_size_ccMerchan[sizeof(ccMerchan) == 0x210 ? 1 : -1];
 
-class ccRtpcGroup {
-public:
-    /* 0x00 */ short gpID;
-    /* 0x02 */ short gpNum;
-}; /* size 0x4 */
-
 class ccRtownPC : public ccGimmick {
 public:
     /* 0x1E0 */ unsigned char thinkMode;

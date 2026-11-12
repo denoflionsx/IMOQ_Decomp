@@ -64,12 +64,6 @@ public:
 
 ccStream* ccscRoot;
 
-class ccAnmIndexTbl {
-public:
-    /* 0x00 */ ccChunkIndex* index;
-    /* 0x04 */ ccAnmCtrl* ctrl;
-}; /* size 0x8 */
-
 extern void (*funcDefaultNoteProcess)(ccAnmNote*);
 extern float ccDefAmbientColor[4];
 extern ccCam defaultCamera;
@@ -245,27 +239,12 @@ public:
     /* 0x10 */ ccBbox bbox;
 }; /* size 0x40 */
 
-class ccObjChunk : public ccCoordChunk {
-public:
-    /* 0x10 */ ccObjChunk* next;
-    /* 0x14 */ ccChunkIndex* modelIndex;
-    /* 0x18 */ ccChunkIndex* shadowIndex;
-    /* 0x1C */ ccChunkIndex* modifierIndex;
-    /* 0x20 */ ccChunkIndex* layerIndex;
-    /* 0x24 */ ccChunkIndex* slayerIndex;
-}; /* size 0x28 */
-
 class ccHitChunk : public ccChunkBasis {
 public:
     /* 0x08 */ ccHitChunk* next;
     /* 0x0C */ ccChunkIndex* modelIndex;
     /* 0x10 */ HIT_MODEL* hitModel;
 }; /* size 0x14 */
-
-class ccLayerChunk : public ccChunkBasis {
-public:
-    /* 0x08 */ short pri;
-}; /* size 0xC */
 
 class ccLayerChunkTbl {
 public:
@@ -277,11 +256,6 @@ public:
 
     ~ccLayerChunkTbl();
 }; /* size 0x10 */
-
-class ccMorpherChunk : public ccChunkBasis {
-public:
-    /* 0x08 */ ccChunkIndex* modelIndex;
-}; /* size 0xC */
 
 ccStreamReader::ccStreamReader()
 {
@@ -961,11 +935,6 @@ static void ConvALCNum_ModelVertex(ccStreamReader* readPtr, unsigned char*& data
         dataPtr = (unsigned char*)(((upointer)dataPtr + 3) & ~3);
     }
 }
-class ccAnmMatCtrlFlag {
-public:
-    unsigned int upos : 3;
-    unsigned int vpos : 3;
-};
 
 class ccAnmMatCtrl : public ccAnmCtrl {
 public:
@@ -973,79 +942,6 @@ public:
     /* 0x08 */ void* upos;
     /* 0x0C */ void* vpos;
 }; /* size 0x10 */
-
-class ccAnmObjCtrlFlag {
-public:
-    unsigned int trans : 3;
-    unsigned int rot : 3;
-    unsigned int scale : 3;
-    unsigned int tp : 3;
-};
-
-class ccAnmLightCtrlFlag {
-public:
-    unsigned int trans : 3;
-    unsigned int rot : 3;
-    unsigned int color : 3;
-    unsigned int intensity : 3;
-    unsigned int farDownStart : 3;
-    unsigned int farDownEnd : 3;
-    unsigned int hotSpot : 3;
-    unsigned int fallOff : 3;
-};
-
-class ccAnmObjCtrl : public ccAnmCtrl {
-public:
-    class ccAnmObjCtrlFlag flag;
-    void* trans;
-    void* rot;
-    void* scale;
-    void* tp;
-};
-
-class ccAnmDistantLightCtrl : public ccAnmCtrl {
-public:
-    class ccAnmLightCtrlFlag flag;
-    void* rot;
-    void* color;
-    void* intensity;
-};
-
-class ccAnmDirectLightCtrl : public ccAnmCtrl {
-public:
-    class ccAnmLightCtrlFlag flag;
-    void* trans;
-    void* rot;
-    void* color;
-    void* intensity;
-    void* farDownStart;
-    void* farDownEnd;
-    void* hotSpot;
-    void* fallOff;
-};
-
-class ccAnmSpotLightCtrl : public ccAnmCtrl {
-public:
-    class ccAnmLightCtrlFlag flag;
-    void* trans;
-    void* rot;
-    void* color;
-    void* intensity;
-    void* farDownStart;
-    void* farDownEnd;
-    void* hotSpot;
-    void* fallOff;
-};
-
-class ccAnmOmniLightCtrl : public ccAnmCtrl {
-public:
-    class ccAnmLightCtrlFlag flag;
-    void* trans;
-    void* color;
-    void* intensity;
-    void* farDownStart;
-    void* farDownEnd;
-};
 
 void* ccAnmCtrlFVec3_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax);
 void* ccAnmCtrlRot_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax);

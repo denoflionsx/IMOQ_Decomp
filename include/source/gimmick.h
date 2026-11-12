@@ -15,4 +15,10 @@ public:
 
 void ccGimmickAffect(ccChar* p);
 
+class ccRtpcGroup {
+public:
+    /* 0x00 */ short gpID;
+    /* 0x02 */ short gpNum;
+}; /* size 0x4 */
+
 #endif

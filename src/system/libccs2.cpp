@@ -23,27 +23,6 @@
 #include "system/system.h"
 #include "system/syspcm.h"
 
-class HIT_POLYGON {
-public:
-    /* 0x00 */ float xmin;
-    /* 0x04 */ float ymin;
-    /* 0x08 */ float zmin;
-    /* 0x0C */ unsigned int attlibute;
-    /* 0x10 */ float xmax;
-    /* 0x14 */ float ymax;
-    /* 0x18 */ float zmax;
-    /* 0x1C */ float d;
-    /* 0x20 */ sceVu0FVECTOR vp1;
-    /* 0x30 */ sceVu0FVECTOR vp2;
-    /* 0x40 */ sceVu0FVECTOR vp3;
-    /* 0x50 */ sceVu0FVECTOR nv;
-    /* 0x60 */ sceVu0FVECTOR dv1;
-    /* 0x70 */ sceVu0FVECTOR dv2;
-    /* 0x80 */ sceVu0FVECTOR dv3;
-    /* 0x90 */ sceVu0FVECTOR dvs;
-}; /* size 0xa0 */
-typedef char check_size_HIT_POLYGON[sizeof(HIT_POLYGON) == 0xa0 ? 1 : -1];
-
 class CCSTRM_PCM {
 public:
     unsigned int myID;
@@ -85,32 +64,6 @@ public:
     unsigned short transparency;
     signed short pad0;
 };
-
-class HIT_MODEL {
-public:
-    /* 0x00 */ float xmin;
-    /* 0x04 */ float ymin;
-    /* 0x08 */ float zmin;
-    /* 0x0C */ float dummy;
-    /* 0x10 */ float xmax;
-    /* 0x14 */ float ymax;
-    /* 0x18 */ float zmax;
-    /* 0x1C */ int objectNum;
-}; /* size 0x20 */
-typedef char check_size_HIT_MODEL[sizeof(HIT_MODEL) == 0x20 ? 1 : -1];
-
-class HIT_OBJECT {
-public:
-    /* 0x00 */ float xmin;
-    /* 0x04 */ float ymin;
-    /* 0x08 */ float zmin;
-    /* 0x0C */ float dummy;
-    /* 0x10 */ float xmax;
-    /* 0x14 */ float ymax;
-    /* 0x18 */ float zmax;
-    /* 0x1C */ int polygonNum;
-}; /* size 0x20 */
-typedef char check_size_HIT_OBJECT[sizeof(HIT_OBJECT) == 0x20 ? 1 : -1];
 
 class CCSTRM_HIT {
 public:
@@ -208,101 +161,12 @@ public:
     /* 0x10 */ ccBbox bbox;
 }; /* size 0x40 */
 
-class ccAnmObjCtrlFlag {
-public:
-    unsigned int trans : 3;
-    unsigned int rot : 3;
-    unsigned int scale : 3;
-    unsigned int tp : 3;
-};
-
-class ccAnmMatCtrlFlag {
-public:
-    unsigned int upos : 3;
-    unsigned int vpos : 3;
-};
-
-class ccAnmLightCtrlFlag {
-public:
-    unsigned int trans : 3;
-    unsigned int rot : 3;
-    unsigned int color : 3;
-    unsigned int intensity : 3;
-    unsigned int farDownStart : 3;
-    unsigned int farDownEnd : 3;
-    unsigned int hotSpot : 3;
-    unsigned int fallOff : 3;
-};
-
-class ccAnmObjCtrl : public ccAnmCtrl {
-public:
-    class ccAnmObjCtrlFlag flag;
-    void* trans;
-    void* rot;
-    void* scale;
-    void* tp;
-};
-
 class ccAnmMatCtrl : public ccAnmCtrl {
 public:
     class ccAnmMatCtrlFlag flag;
     void* upos;
     void* vpos;
 };
-
-class ccAnmDistantLightCtrl : public ccAnmCtrl {
-public:
-    class ccAnmLightCtrlFlag flag;
-    void* rot;
-    void* color;
-    void* intensity;
-};
-
-class ccAnmDirectLightCtrl : public ccAnmCtrl {
-public:
-    class ccAnmLightCtrlFlag flag;
-    void* trans;
-    void* rot;
-    void* color;
-    void* intensity;
-    void* farDownStart;
-    void* farDownEnd;
-    void* hotSpot;
-    void* fallOff;
-};
-
-class ccAnmSpotLightCtrl : public ccAnmCtrl {
-public:
-    class ccAnmLightCtrlFlag flag;
-    void* trans;
-    void* rot;
-    void* color;
-    void* intensity;
-    void* farDownStart;
-    void* farDownEnd;
-    void* hotSpot;
-    void* fallOff;
-};
-
-class ccAnmOmniLightCtrl : public ccAnmCtrl {
-public:
-    class ccAnmLightCtrlFlag flag;
-    void* trans;
-    void* color;
-    void* intensity;
-    void* farDownStart;
-    void* farDownEnd;
-};
-
-class ccObjChunk : public ccCoordChunk {
-public:
-    /* 0x10 */ ccObjChunk* next;
-    /* 0x14 */ ccChunkIndex* modelIndex;
-    /* 0x18 */ ccChunkIndex* shadowIndex;
-    /* 0x1C */ ccChunkIndex* modifierIndex;
-    /* 0x20 */ ccChunkIndex* layerIndex;
-    /* 0x24 */ ccChunkIndex* slayerIndex;
-}; /* size 0x28 */
 
 class ccEffChunk : public ccChunkBasis {
 public:
@@ -421,16 +285,6 @@ public:
     float falof;
 };
 
-class ccBoneData {
-public:
-    short x;
-    short y;
-    short z;
-    unsigned short pow : 9;
-    unsigned short flag : 1;
-    unsigned short id : 6;
-}; /* size 0x8 */
-
 class ccsVertex {
 public:
     short x;
@@ -463,20 +317,6 @@ public:
     /* 0x06 */ short matNum;
     /* 0x08 */ ccAnmModifyMat modifyMatTbl[0];
 }; /* size 0x8 */
-
-class ccAnmClumpList {
-public:
-    /* 0x00 */ ccAnmClumpList* next;
-    /* 0x04 */ ccClump* clump;
-}; /* size 0x8 */
-
-class S1 {
-public:
-    /* 0x00 */ float uf;
-    /* 0x04 */ float vf;
-    /* 0x08 */ unsigned short u;
-    /* 0x0A */ unsigned short v;
-}; /* size 0xC */
 
 class CCSTRM_FB_PAGE {
 public:
@@ -516,11 +356,6 @@ public:
     /* 0x08 */ ccCamChunk* next;
 }; /* size 0xC */
 
-class ccCpathIndex {
-public:
-    char name[32];
-}; /* size 0x20 */
-
 class ccStreamDrawLayer;
 class ccStreamDrawLayerList {
 public:
@@ -537,17 +372,6 @@ public:
     /* 0x04 */ void* subst;
     /* 0x08 */ unsigned short ccstag;
     /* 0x0A */ unsigned char flag;
-}; /* size 0xC */
-
-class ccPartChunk : public ccChunkBasis {
-public:
-    /* 0x08 */ ccPartChunk* next;
-    /* 0x0C */ ccChunkIndex* parentIndex;
-}; /* size 0x10 */
-
-class ccMorpherChunk : public ccChunkBasis {
-public:
-    /* 0x08 */ ccChunkIndex* modelIndex;
 }; /* size 0xC */
 
 class CCSTRM_PARTICLE {
@@ -587,17 +411,6 @@ public:
     }
     void Init(ccPartChunk* chunk);
 }; /* size 0xA0 */
-
-class ccAnmIndexTbl {
-public:
-    /* 0x00 */ ccChunkIndex* index;
-    /* 0x04 */ ccAnmCtrl* ctrl;
-}; /* size 0x8 */
-
-class ccLayerChunk : public ccChunkBasis {
-public:
-    /* 0x08 */ short pri;
-}; /* size 0xC */
 
 class ccLayerChunkTbl {
 public:

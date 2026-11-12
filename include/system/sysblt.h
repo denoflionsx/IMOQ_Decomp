@@ -98,4 +98,22 @@ public:
 }; /* size 0x8 */
 typedef char check_size_ccBltGrp[sizeof(ccBltGrp) == 0x8 ? 1 : -1];
 
+class ccLoadImageDL {
+public:
+    /* 0x00 */ sceDmaTag dmaTag0;
+    /* 0x10 */ sceGifTag gifTag0;
+    /* 0x20 */ sceGsBitbltbuf bitbltbuf;
+    /* 0x28 */ slong bitbltbufAdrs;
+    /* 0x30 */ sceGsTrxpos trxpos;
+    /* 0x38 */ slong trxposAdrs;
+    /* 0x40 */ sceGsTrxreg trxreg;
+    /* 0x48 */ slong trxregAdrs;
+    /* 0x50 */ sceGsTrxdir trxdir;
+    /* 0x58 */ slong trxdirAdrs;
+    /* 0x60 */ sceGifTag gifTag1;
+    /* 0x70 */ sceDmaTag dmaTag1;
+    /* 0x80 */ sceDmaTag dmaTag2;
+}; /* size 0x90 */
+typedef char check_size_ccLoadImageDL[sizeof(ccLoadImageDL) == 0x90 ? 1 : -1];
+
 #endif

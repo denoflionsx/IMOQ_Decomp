@@ -6,24 +6,6 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 
-class ccLoadImageDL {
-public:
-    /* 0x00 */ sceDmaTag dmaTag0;
-    /* 0x10 */ sceGifTag gifTag0;
-    /* 0x20 */ sceGsBitbltbuf bitbltbuf;
-    /* 0x28 */ slong bitbltbufAdrs;
-    /* 0x30 */ sceGsTrxpos trxpos;
-    /* 0x38 */ slong trxposAdrs;
-    /* 0x40 */ sceGsTrxreg trxreg;
-    /* 0x48 */ slong trxregAdrs;
-    /* 0x50 */ sceGsTrxdir trxdir;
-    /* 0x58 */ slong trxdirAdrs;
-    /* 0x60 */ sceGifTag gifTag1;
-    /* 0x70 */ sceDmaTag dmaTag1;
-    /* 0x80 */ sceDmaTag dmaTag2;
-}; /* size 0x90 */
-typedef char check_size_ccLoadImageDL[sizeof(ccLoadImageDL) == 0x90 ? 1 : -1];
-
 inline void AddPacketAfter(sceDmaTag* tag, sceDmaTag* head, sceDmaTag* tail)
 {
     if ((1 << (tag->id >> 4)) & 0x39) {
@@ -56,7 +38,6 @@ inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* ta
         c->useGrp->dtag1 = tail;
     }
 }
-
 
 void ccBltData::Init(unsigned char type, unsigned char psm, unsigned short w, unsigned short h)
 {
@@ -126,7 +107,6 @@ void ccBltData::MakePacketLoadDataSub(ccLayer* layer, sceDmaTag* tag)
         }
     }
 }
-
 
 #pragma inline_depth(smart)
 void ccBltData::LoadData()

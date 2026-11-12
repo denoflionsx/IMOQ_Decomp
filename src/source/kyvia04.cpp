@@ -195,18 +195,6 @@ static inline int CheckFadeOf(int id)
     return scFadeDef->CheckFade(id);
 }
 
-class ThunderData {
-public:
-    /* 0x00 */ float DefaultAngle;
-    /* 0x04 */ float RandAngle;
-    /* 0x08 */ int DefaultScale;
-    /* 0x0C */ int RandScale;
-    /* 0x10 */ int Mode;
-    /* 0x14 */ unsigned char EFF_SW;
-    /* 0x20 */ sceVu0FVECTOR RndPoint;
-    /* 0x30 */ sceVu0FVECTOR OffSet;
-}; /* size 0x40 */
-
 class ccBossEffThunderbolt : public ccIBossEff {
 public:
     /* 0x010 */ sceVu0FVECTOR CenterPos;

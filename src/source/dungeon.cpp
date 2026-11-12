@@ -31,25 +31,6 @@
 #include "cchalt.h"
 #include "math.h"
 
-class GIMPOS {
-public:
-    /* 0x00 */ sceVu0FVECTOR pos;
-    /* 0x10 */ sceVu0FVECTOR dirc;
-    /* 0x20 */ char floor;
-    /* 0x21 */ char room;
-    /* 0x22 */ char type;
-}; /* size 0x30 */
-typedef char check_size_GIMPOS[sizeof(GIMPOS) == 0x30 ? 1 : -1];
-
-class ROOM_INFO {
-public:
-    /* 0x00 */ char** roomobj;
-    /* 0x04 */ unsigned int num;
-    /* 0x08 */ unsigned char exit;
-    /* 0x0C */ float r;
-}; /* size 0x10 */
-typedef char check_size_ROOM_INFO[sizeof(ROOM_INFO) == 0x10 ? 1 : -1];
-
 class FOOT {
 public:
     /* 0x00 */ int x;
@@ -79,14 +60,6 @@ public:
     /* 0x04 */ int roomNum;
     /* 0x08 */ int prevRoom;
 }; /* size 0xC */
-
-class ccEffUVPat {
-public:
-    /* 0x00 */ unsigned short u;
-    /* 0x02 */ unsigned short v;
-    /* 0x04 */ unsigned short transparency;
-    /* 0x06 */ signed short pad0;
-}; /* size 0x8 */
 
 static inline int FieldOf(ccGame* g)
 {
@@ -7116,7 +7089,6 @@ void DUNGEON::SetAllGim(int idx)
     }
 }
 
-
 static inline int RoomIndexOf(ROOMDATA* r)
 {
     return r->index;
@@ -7888,7 +7860,6 @@ void DUNGEON::EntryBreakObjectMain(char* name, int gimID)
     }
 }
 
-
 void DUNGEON::EntryBreakObject()
 {
     int i;
@@ -8543,7 +8514,6 @@ void DUNGEON::DeleteRoom(int lvl, int idx)
     }
 }
 
-
 void DUNGEON::SetRoom(int lvl, int idx)
 {
     int i;
@@ -8995,7 +8965,6 @@ ROOMLIGHT::~ROOMLIGHT()
     delete light;
 }
 
-
 // Retail: j and coord are set but never read
 void DUNGEON::SetLight(int lvl, int idx)
 {
@@ -9341,7 +9310,6 @@ void DUNGEON::SetObject(int lvl, int idx)
         }
     }
 }
-
 
 void DUNGEON::SetDoor(int lvl, int idx)
 {
@@ -10424,7 +10392,6 @@ void DUNGEON::DrawMap()
         }
     }
 }
-
 
 void DUNGEON::MoveDoor(int here)
 {
