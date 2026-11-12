@@ -3104,7 +3104,13 @@ before starting channel 9. Callback payloads use the shared typed union.
 The 168-byte writable data section retains the two private dispatch tables
 and the global `_isDirty` and `_showCount` arrays. Its 104 non-pointer bytes
 match retail, and all 16 pointers remain section-relative relocations. The
-function-local DMA tag buffer retains 512 bytes with 64-byte alignment.
+function-local DMA tag buffer retains 512 bytes with 64-byte alignment; it is
+the unit's whole `.bss`, which the C object owns. `dmaRefImage` reads the second
+source address into a local ahead of the last-row test: the loop pass hoists
+invariants in the order the body first mentions them, and retail hoists the
+second address base before `cnt - 1`. `_doMC` matches as written, but its
+diagnostic string moves the unit's string pool by eight bytes when it comes
+from C, so it keeps its fallback until that pool is owned.
 Splat's inferred `D_20000020` is a tag stride or reply-member offset after
 selecting an uncached alias, rather than a linked address; symbol metadata
 ignores that false pointer alongside the adjacent offsets.
