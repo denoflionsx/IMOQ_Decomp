@@ -2609,14 +2609,17 @@ state: freelists and cached powers remain in `_reent`. Text and the
 constant tables link from C.
 
 `sdk/sceSifInitRpc.c` reconstructs all twenty-two SIF RPC routines from
-typed m2c and links seventeen in a partial C unit. `sifrpc.h` carries the receive, server, queue,
-and callback declarations from the
+typed m2c and links all twenty-two from C, without function fallbacks.
+`sifrpc.h` carries the receive, server, queue, and callback declarations from the
 [SDK interfaces](https://github.com/ethteck/kh1/blob/master/include/sdk/ee/sifrpc.h).
 Private 64-byte packet slots, bind/call/data/reply views, and the runtime
 table cover the observed layouts. The
 [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libkernl/sifrpc.c)
-corroborates the protocol; this draft uses typed packet/record fields
-rather than its raw integer alias views or volatile client temporaries.
+corroborates the protocol. Typed packet and record fields retain the SDK
+interfaces. `SifRpcTransferWire` holds transported addresses as 32-bit words;
+its named payload union represents data addresses, bind IDs, call arguments,
+and reply fields without raw word indexing. Pointers are decoded only where
+the handler consumes them.
 All four command handlers use the command interface's `void*, void*`
 signature and recover typed packet/runtime views inside the handler.
 Registration therefore needs no incompatible function-pointer casts, and
@@ -2630,17 +2633,21 @@ write back the larger range. Direct DMA retries retain the native empty
 delay, without inserting NOPs or introducing volatile loop counters.
 Server removal retains the predecessor/head return behavior.
 
-EE GCC 2.9 reproduces seventeen routines in both compiler-only and placeholder
-comparisons. The reply handler, incoming data/bind/call handlers,
-and `sceSifCallRpc` retain their guarded drafts and assembly fallbacks:
-load/store ordering and register allocation still differ.
-The normal SDK pointer and callback types remain.
+EE GCC 2.9 reproduces all twenty-two compiler-only functions. Before removing
+the last fallback, all twenty-one recovered bodies also matched in the
+placeholder compilation. Data and bind replies snapshot their packet address
+and receiver before writing the reply. The shared wire view preserves the
+native aliasing between a request's source-address word and a reply's command
+word. Completion uses `sceSifRpcData`, the common prefix of client and receive
+records, rather than treating every recipient as a complete client.
+
 Registration uses two empty compiler barriers, labeled `FAKEMATCH`, between
-the link clears, command store, and queue-head read. Default alias analysis
-otherwise hoists the head read ahead of initialization; disabling strict
-aliasing changes other matched functions. The barriers emit no instructions
-and preserve the SDK's typed fields. The original source's ordering boundary
-is still unknown.
+the link clears, command store, and queue-head read. The call callback uses
+one after updating the queue tail, retaining that store before packet reads.
+The barriers emit no instructions. `sceSifCallRpc` uses labeled volatile views
+for its slot-ID read and four client publication stores; ordinary typed
+accesses swap the packet-pointer and packet-ID stores. These ordering boundaries
+remain provisional. Public SDK field and callback types stay unchanged.
 
 Three private 2,048-byte DMA tables retain 64-byte alignment, followed by
 the 44-byte runtime record. The split labels inside `_free_buffer` are
@@ -2652,13 +2659,13 @@ first pointer is not itself an independently aligned DMA buffer. Explicit
 segment alignment in the layout preserves that boundary after the RPC
 runtime's 44 bytes, rather than extending the record with artificial padding.
 
-The guarded call routine references `_data_table_37C500`, an assembler-safe
-spelling of this unit's private `_data_table`; the preceding SIF command unit
-owns another object with that name. The GCC adapter now uses the same local
-alias binding as the MWCC adapter, resolving that fallback reference to the
-same-unit definition before global link aliases are considered. The alias
-retains its section-relative offset and local binding; raw compiler and
-placeholder objects remain unchanged.
+This unit's private `_data_table` and the preceding SIF command unit's object
+of the same name remain distinct. Native references retain their local,
+section-relative binding. For partial units, the GCC adapter also supports the
+MWCC adapter's local alias binding: an address-suffixed fallback reference such
+as `_data_table_37C500` resolves to the same-unit C definition before global
+link aliases are considered. Raw compiler and placeholder objects remain
+unchanged.
 
 `sdk/__moddi3.c` restores the signed remainder wrapper from typed m2c
 and libgcc2. It normalizes both operands, requests the unsigned remainder,

@@ -1,6 +1,5 @@
 #include "eekernel.h"
 #include "sifrpc.h"
-#include "include_asm.h"
 
 typedef struct {
     unsigned int psize : 8;
@@ -49,6 +48,38 @@ typedef struct {
     int rmode;
     sceSifServeData* server;
 } SifRpcCallPkt;
+
+// A source address, bind ID, or reply command occupies the same wire word, depending on the command.
+typedef struct {
+    SifCmdHeader header;
+    int recId;
+    unsigned int pktAddr;
+    unsigned int rpcId;
+    unsigned int receiver;
+    union {
+        struct {
+            unsigned int src;
+            unsigned int dest;
+            int size;
+        } data;
+        unsigned int cid;
+        unsigned int sid;
+        struct {
+            unsigned int fno;
+            int size;
+            unsigned int receive;
+            int rsize;
+            int rmode;
+            unsigned int server;
+        } call;
+        struct {
+            unsigned int cid;
+            unsigned int server;
+            unsigned int buff;
+            unsigned int cbuff;
+        } reply;
+    } payload;
+} SifRpcTransferWire;
 typedef struct {
     int pid;
     void* pkt_table;
@@ -205,57 +236,51 @@ elem:
     return rd->client_table + rid * 64;
 }
 
-#ifdef NON_MATCHING
 static void _request_end(void* packet, void* data)
 {
-    SifRpcRendPkt* rend = packet;
+    SifRpcTransferWire* rend = packet;
     sceSifClientData* c;
     sceSifEndFunc fn;
+    sceSifRpcData* rpc;
 
-    switch (rend->cid) {
+    switch (rend->payload.cid) {
     case 0x8000000A:
-        c = rend->client;
+        c = (sceSifClientData*)rend->receiver;
         fn = c->func;
         if (fn != 0) {
             fn(c->para);
         }
         break;
     case 0x80000009:
-        c = rend->client;
-        c->serve = rend->server;
-        c->buff = rend->buff;
-        c->cbuff = rend->cbuff;
+        c = (sceSifClientData*)rend->receiver;
+        c->serve = (sceSifServeData*)rend->payload.reply.server;
+        c->buff = (void*)rend->payload.reply.buff;
+        c->cbuff = (void*)rend->payload.reply.cbuff;
         break;
 
     case 0x8000000C:
         break;
     }
-    c = rend->client;
-    if (c->rpcd.tid >= 0) {
-        iSignalSema(c->rpcd.tid);
+    rpc = (sceSifRpcData*)rend->receiver;
+    if (rpc->tid >= 0) {
+        iSignalSema(rpc->tid);
     }
-    _sceRpcFreePacket(c->rpcd.paddr);
-    c->rpcd.paddr = 0;
+    _sceRpcFreePacket(rpc->paddr);
+    rpc->paddr = 0;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceSifInitRpc", _request_end);
-#endif
 
-#ifdef NON_MATCHING
 static void _request_rdata(void* packet, void* context)
 {
-    SifRpcOtherDataPkt* req = packet;
-    SifRpcData* data = context;
-    SifRpcRendPkt* reply = _sceRpcGetFPacket(data);
+    SifRpcTransferWire* req = packet;
+    SifRpcTransferWire* reply = _sceRpcGetFPacket(context);
+    unsigned int address = req->pktAddr;
+    unsigned int receiver = req->receiver;
 
-    reply->rpch.pktAddr = req->rpch.pktAddr;
-    reply->client = (sceSifClientData*)req->receive;
-    reply->cid = 0x8000000C;
-    isceSifSendCmd(0x80000008, reply, 64, req->src, req->dest, req->size);
+    reply->pktAddr = address;
+    reply->receiver = receiver;
+    reply->payload.cid = 0x8000000C;
+    isceSifSendCmd(0x80000008, reply, 64, (void*)req->payload.data.src, (void*)req->payload.data.dest, req->payload.data.size);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceSifInitRpc", _request_rdata);
-#endif
 
 int sceSifGetOtherData(sceSifReceiveData* rd, void* src, void* dest, int size, unsigned int mode)
 {
@@ -314,33 +339,31 @@ static sceSifServeData* _search_svdata(unsigned int sid, SifRpcData* rd)
     return 0;
 }
 
-#ifdef NON_MATCHING
 static void _request_bind(void* packet, void* context)
 {
-    SifRpcBindPkt* req = packet;
+    SifRpcTransferWire* req = packet;
     SifRpcData* data = context;
-    SifRpcRendPkt* reply = _sceRpcGetFPacket(data);
+    SifRpcTransferWire* reply = _sceRpcGetFPacket(data);
+    unsigned int address = req->pktAddr;
+    unsigned int receiver = req->receiver;
     sceSifServeData* server;
 
-    reply->client = req->client;
-    reply->rpch.pktAddr = req->rpch.pktAddr;
-    reply->cid = 0x80000009;
-    server = _search_svdata(req->sid, data);
-    if (server) {
-        reply->server = server;
-        reply->buff = server->buff;
-        reply->cbuff = server->cbuff;
+    reply->receiver = receiver;
+    reply->pktAddr = address;
+    reply->payload.reply.cid = 0x80000009;
+    server = _search_svdata(req->payload.sid, data);
+    if (server == 0) {
+        reply->payload.reply.server = 0;
+        reply->payload.reply.buff = 0;
+        reply->payload.reply.cbuff = 0;
     }
     else {
-        reply->server = 0;
-        reply->buff = 0;
-        reply->cbuff = 0;
+        reply->payload.reply.server = (unsigned int)server;
+        reply->payload.reply.buff = (unsigned int)server->buff;
+        reply->payload.reply.cbuff = (unsigned int)server->cbuff;
     }
     isceSifSendCmd(0x80000008, reply, 64, 0, 0, 0);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceSifInitRpc", _request_bind);
-#endif
 
 int sceSifBindRpc(sceSifClientData* cd, unsigned int sid, unsigned int mode)
 {
@@ -385,11 +408,10 @@ int sceSifBindRpc(sceSifClientData* cd, unsigned int sid, unsigned int mode)
     return 0;
 }
 
-#ifdef NON_MATCHING
 static void _request_call(void* packet, void* data)
 {
-    SifRpcCallPkt* req = packet;
-    sceSifServeData* sd = req->server;
+    SifRpcTransferWire* req = packet;
+    sceSifServeData* sd = (sceSifServeData*)req->payload.call.server;
     sceSifQueueData* q = sd->base;
 
     if (!q->start) {
@@ -399,23 +421,30 @@ static void _request_call(void* packet, void* data)
         q->end->next = sd;
     }
     q->end = sd;
-    sd->paddr = req->rpch.pktAddr;
-    sd->client = req->client;
-    sd->fno = req->fno;
-    sd->size = req->size;
-    sd->receive = req->receive;
-    sd->rsize = req->rsize;
-    sd->rmode = req->rmode;
-    sd->rid = req->rpch.recId;
-    if (q->key >= 0 && !q->active) {
-        iWakeupThread(q->key);
-    }
-}
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceSifInitRpc", _request_call);
-#endif
+    // FAKEMATCH: retain the queue-tail store before the request reads.
+    __asm__ volatile("" : : : "memory");
+    {
+        unsigned int address = req->pktAddr;
+        unsigned int receiver = req->receiver;
 
-#ifdef NON_MATCHING
+        sd->paddr = (void*)address;
+        sd->client = (sceSifClientData*)receiver;
+    }
+    sd->fno = req->payload.call.fno;
+    sd->size = req->payload.call.size;
+    sd->receive = (void*)req->payload.call.receive;
+    sd->rsize = req->payload.call.rsize;
+    sd->rmode = req->payload.call.rmode;
+    sd->rid = req->recId;
+    if (q->key < 0) {
+        return;
+    }
+    if (q->active != 0) {
+        return;
+    }
+    iWakeupThread(q->key);
+}
+
 int sceSifCallRpc(
     sceSifClientData* cd,
     unsigned int rpc_number,
@@ -428,26 +457,28 @@ int sceSifCallRpc(
     void* end_param
 )
 {
-    SifRpcCallPkt* pkt;
+    // FAKEMATCH: volatile views retain the slot-ID read and client publication order.
+    volatile sceSifClientData* vcd = cd;
+    SifRpcTransferWire* pkt;
     struct SemaParam buf;
     int pid;
 
-    pkt = (SifRpcCallPkt*)_sceRpcGetPacket(&_data_table);
+    pkt = _sceRpcGetPacket(&_data_table);
     if (pkt == 0) {
         return -1;
     }
-    pid = pkt->rpch.rpcId;
-    cd->para = end_param;
-    cd->rpcd.paddr = pkt;
-    cd->rpcd.pid = pid;
-    cd->func = end_func;
-    pkt->fno = rpc_number;
-    pkt->size = ssize;
-    pkt->receive = recvbuf;
-    pkt->rsize = rsize;
-    pkt->rpch.pktAddr = pkt;
-    pkt->server = cd->serve;
-    pkt->client = cd;
+    pid = ((volatile SifRpcTransferWire*)pkt)->rpcId;
+    vcd->para = end_param;
+    vcd->rpcd.paddr = pkt;
+    vcd->rpcd.pid = pid;
+    vcd->func = end_func;
+    pkt->payload.call.fno = rpc_number;
+    pkt->payload.call.size = ssize;
+    pkt->payload.call.receive = (unsigned int)recvbuf;
+    pkt->payload.call.rsize = rsize;
+    pkt->pktAddr = (unsigned int)pkt;
+    pkt->receiver = (unsigned int)cd;
+    pkt->payload.call.server = (unsigned int)cd->serve;
     // A shared send/receive buffer needs the larger cache writeback range.
     if ((mode & 2) == 0) {
         if (sendbuf == recvbuf) {
@@ -464,10 +495,10 @@ int sceSifCallRpc(
     }
     if (mode & 1) {
         if (end_func == 0) {
-            pkt->rmode = 0;
+            pkt->payload.call.rmode = 0;
         }
         else {
-            pkt->rmode = 1;
+            pkt->payload.call.rmode = 1;
         }
         cd->rpcd.tid = -1;
         if (sceSifSendCmd(0x8000000A, pkt, 0x40, sendbuf, (void*)cd->buff, ssize) != 0) {
@@ -483,7 +514,7 @@ int sceSifCallRpc(
         _sceRpcFreePacket(pkt);
         return -3;
     }
-    pkt->rmode = 1;
+    pkt->payload.call.rmode = 1;
     if (sceSifSendCmd(0x8000000A, pkt, 0x40, sendbuf, (void*)cd->buff, ssize) == 0) {
         DeleteSema(cd->rpcd.tid);
         _sceRpcFreePacket(pkt);
@@ -493,9 +524,6 @@ int sceSifCallRpc(
     DeleteSema(cd->rpcd.tid);
     return 0;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceSifInitRpc", sceSifCallRpc);
-#endif
 
 int sceSifCheckStatRpc(sceSifRpcData* cd)
 {
