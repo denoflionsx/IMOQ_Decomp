@@ -1606,13 +1606,16 @@ int ccBoss05::EntrySlave(int sn, int on)
     return ret;
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss05", lit2074_5EC260);
-
-#ifdef NON_MATCHING
 // Inferred accessor; the name is ours.
 static inline short AffectTypeOf(ccChar* c)
 {
     return c->affectType;
+}
+
+// Inferred accessor; the name is ours.
+static inline int SendMsgFlagOf(ccBoss05Brother* b, int m)
+{
+    return b->m_sendMsgFlag[m];
 }
 
 // Shares damage, healing, and state transitions between the boss and both brothers.
@@ -1640,8 +1643,8 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
                 if (hp < mhp / 2) {
                     hp = mhp / 2;
                 }
-                if (BossParamOf(br)->PPcount >= 0) {
-                    BossParamOf(this)->PPcount = BossParamOf(br)->PPcount;
+                if (((ccBossParam*)br->personality)->PPcount >= 0) {
+                    BossParamOf(this)->PPcount = ((ccBossParam*)br->personality)->PPcount;
                 }
                 if (BossParamOf(br)->PPcount == 300) {
                     ccBoss05Brother* p = m_brotherP;
@@ -1686,7 +1689,8 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
             if (GetPP() < GetMaxPP() >> 1) {
                 break;
             }
-            SetPatternTbl(boss05SuperActTbl);
+            // FAKEMATCH: the redundant cast evaluates the table argument before this.
+            SetPatternTbl((int*)boss05SuperActTbl);
             m_patMode = 1;
             patIndex = ExecPatternIndex(boss05SuperActTbl, 0);
             break;
@@ -1744,7 +1748,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
         break;
     }
     case 5:
-        if (m_brotherP->m_sendMsgFlag[msg] && m_brotherM->m_sendMsgFlag[msg]) {
+        if (SendMsgFlagOf(m_brotherP, msg) && SendMsgFlagOf(m_brotherM, msg)) {
             sceVu0FVECTOR vp;
             sceVu0FVECTOR cp;
 
@@ -1761,7 +1765,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
         }
         break;
     case 6:
-        if (m_brotherP->m_sendMsgFlag[msg] && m_brotherM->m_sendMsgFlag[msg]) {
+        if (SendMsgFlagOf(m_brotherP, msg) && SendMsgFlagOf(m_brotherM, msg)) {
             changeCamera(2);
             UnlockPlayer();
             m_brotherP->EntryCmndTarget();
@@ -1770,7 +1774,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
         }
         break;
     case 7:
-        if (m_brotherP->m_sendMsgFlag[msg] && m_brotherM->m_sendMsgFlag[msg]) {
+        if (SendMsgFlagOf(m_brotherP, msg) && SendMsgFlagOf(m_brotherM, msg)) {
             int tbl[4] = { 0xC8, 0xD4, 0xE8, 0x108 };
 
             if (ccCheckTarget(targetChar) && !targetChar->condition.dead) {
@@ -1781,7 +1785,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
         }
         break;
     case 2:
-        if (m_brotherP->m_sendMsgFlag[msg] && m_brotherM->m_sendMsgFlag[msg]) {
+        if (SendMsgFlagOf(m_brotherP, msg) && SendMsgFlagOf(m_brotherM, msg)) {
             UnlockPlayer();
             m_brotherP->EntryCmndTarget();
             m_brotherM->EntryCmndTarget();
@@ -1791,7 +1795,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
         }
         break;
     case 4:
-        if (m_brotherP->m_sendMsgFlag[msg] && m_brotherM->m_sendMsgFlag[msg]) {
+        if (SendMsgFlagOf(m_brotherP, msg) && SendMsgFlagOf(m_brotherM, msg)) {
             OnExit();
             m_brotherP->m_sendMsgFlag[msg] = 0;
             m_brotherM->m_sendMsgFlag[msg] = 0;
@@ -1807,10 +1811,6 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
         break;
     }
 }
-
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", SendMessage__8ccBoss05FP15ccBoss05Brotheri);
-#endif
 
 ccBoss05Brother::ccBoss05Brother()
 {
