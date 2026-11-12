@@ -1,8 +1,8 @@
 """Edit CCS models and animations in Blender through glTF.
 
 export: <CCS folder>/blender/<file>.gltf (+ .bin) with a node per scene object in its hierarchy at its rest pose,
-        one mesh per model (named after its models/*.json) under its object, materials that use the unpacked texture
-        PNGs, and one animation per animations/*.json with each object controller's keys at 30 frames per second.
+        one mesh per model (named after its models/*.json) under its object, materials with copies of the folder's
+        texture PNGs embedded, and one animation per animations/*.json with each object controller's keys at 30 frames per second.
 import: rebuild the models/*.json whose triangles changed and the object controller tracks whose motion changed;
         unchanged models and tracks keep their exact data.
 
@@ -610,8 +610,15 @@ class Writer:
             image = folder.textures.get(folder.materials.get(identifier))
             if image:
                 if image not in self.image_index:
+                    # Embedded, so the glTF opens anywhere; texture edits still go to the folder's PNGs.
+                    data = (folder.directory / image).read_bytes()
+                    while len(self.blob) % 4:
+                        self.blob.append(0)
+                    self.gltf['bufferViews'].append({'buffer': 0, 'byteOffset': len(self.blob), 'byteLength': len(data)})
+                    self.blob.extend(data)
                     self.image_index[image] = len(self.gltf['images'])
-                    self.gltf['images'].append({'uri': f'../{image}'})
+                    self.gltf['images'].append({'name': Path(image).stem, 'mimeType': 'image/png',
+                                                'bufferView': len(self.gltf['bufferViews']) - 1})
                     self.gltf['textures'].append({'source': self.image_index[image], 'sampler': 0})
                 entry['pbrMetallicRoughness']['baseColorTexture'] = {'index': self.image_index[image]}
             self.material_index[key] = len(self.gltf['materials'])

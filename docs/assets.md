@@ -68,7 +68,8 @@ python tools/assets/assets.py blender disc/DATA/DATA.BIN/field/FIELD_K.CCS
 Without a folder, it exports every CCS folder under `disc/` (under a minute for all
 1,189). Each export writes `<folder>/blender/<file>.gltf` with one mesh per model,
 named after its `models/*.json`, with materials named `m<material id>_<name>` that
-use the folder's texture PNGs. Import it into Blender, edit, and export glTF over the same file,
+carry embedded copies of the folder's texture PNGs, so the file opens from anywhere.
+Edit textures in `textures/`; importing reads only meshes and animations. Import it into Blender, edit, and export glTF over the same file,
 keeping mesh, material, and bone names, and including vertex colours, shape keys,
 and skinning (the defaults). Packing then rebuilds each model whose triangles
 changed (`tools/assets/gltf.py`): positions snap to the model's 16-bit grid, normals
