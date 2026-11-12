@@ -537,7 +537,6 @@ void sceSifSetRpcQueue(sceSifQueueData* qd, int key)
     EIntr();
 }
 
-#ifdef NON_MATCHING
 void sceSifRegisterRpc(sceSifServeData* sd, unsigned int sid, sceSifRpcFunc func, void* buff, sceSifRpcFunc cfunc, void* cbuff, sceSifQueueData* qd)
 {
     sceSifServeData* head;
@@ -546,7 +545,10 @@ void sceSifRegisterRpc(sceSifServeData* sd, unsigned int sid, sceSifRpcFunc func
     DIntr();
     sd->next = 0;
     sd->link = 0;
+    // FAKEMATCH: these barriers retain the link clears, command store, and queue-head read order.
+    __asm__ volatile("" : : : "memory");
     sd->command = sid;
+    __asm__ volatile("" : : : "memory");
     head = qd->link;
     sd->func = func;
     sd->buff = buff;
@@ -563,9 +565,6 @@ void sceSifRegisterRpc(sceSifServeData* sd, unsigned int sid, sceSifRpcFunc func
     }
     EIntr();
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceSifInitRpc", sceSifRegisterRpc);
-#endif
 
 sceSifServeData* sceSifRemoveRpc(sceSifServeData* sd, sceSifQueueData* qd)
 {
