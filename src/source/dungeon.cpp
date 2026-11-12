@@ -1,7 +1,6 @@
 #define CCANM_CHANGE_CLUT
 #define CCDIRECTLIGHT_API
 
-#include "include_asm.h"
 #include "source/dungeon.h"
 #include "source/ccSaveData.h"
 #include "source/calc.h"
@@ -504,215 +503,6 @@ inline void SetUVOf(ccAnm* a, float u, float v, int n)
 }
 
 // Still assembly; byte arrays are placeholders
-extern const unsigned char lroom_obj_info40[];
-extern const unsigned char lroom_obj_info41[];
-extern const unsigned char lroom_obj_info42[];
-extern const unsigned char lroom_obj_info43[];
-extern const unsigned char lroom_obj_info44[];
-extern const unsigned char lroom_obj_info45[];
-extern const unsigned char lroom_obj_info46[];
-extern const unsigned char lroom_obj_info40_2[];
-extern const unsigned char lroom_obj_info41_2[];
-extern const unsigned char lroom_obj_info42_2[];
-extern const unsigned char lroom_obj_info43_2[];
-extern const unsigned char lroom_obj_info44_2[];
-extern const unsigned char lroom_obj_infoA0[];
-extern const unsigned char lroom_obj_infoA1[];
-extern const unsigned char lroom_obj_infoA2[];
-extern const unsigned char lroom_obj_infoA3[];
-extern const unsigned char lroom_obj_infoA4[];
-extern const unsigned char lroom_obj_infoA5[];
-extern const unsigned char lroom_obj_infoA6[];
-extern const unsigned char lroom_obj_infoA0_2[];
-extern const unsigned char lroom_obj_infoA1_2[];
-extern const unsigned char lroom_obj_infoA2_2[];
-extern const unsigned char lroom_obj_infoA3_2[];
-extern const unsigned char lroom_obj_infoA4_2[];
-extern const unsigned char lroom_obj_infoB0[];
-extern const unsigned char lroom_obj_infoB1[];
-extern const unsigned char lroom_obj_infoB2[];
-extern const unsigned char lroom_obj_infoB3[];
-extern const unsigned char lroom_obj_infoB4[];
-extern const unsigned char lroom_obj_infoB5[];
-extern const unsigned char lroom_obj_infoB6[];
-extern const unsigned char lroom_obj_infoB0_2[];
-extern const unsigned char lroom_obj_infoB1_2[];
-extern const unsigned char lroom_obj_infoB2_2[];
-extern const unsigned char lroom_obj_infoB3_2[];
-extern const unsigned char lroom_obj_infoB4_2[];
-extern const unsigned char lroom_obj_infoC0[];
-extern const unsigned char lroom_obj_infoC1[];
-extern const unsigned char lroom_obj_infoC2[];
-extern const unsigned char lroom_obj_infoC3[];
-extern const unsigned char lroom_obj_infoC4[];
-extern const unsigned char lroom_obj_infoC5[];
-extern const unsigned char lroom_obj_infoC6[];
-extern const unsigned char lroom_obj_infoC0_2[];
-extern const unsigned char lroom_obj_infoC1_2[];
-extern const unsigned char lroom_obj_infoC2_2[];
-extern const unsigned char lroom_obj_infoC3_2[];
-extern const unsigned char lroom_obj_infoC4_2[];
-extern const unsigned char lroom_obj_infoE0[];
-extern const unsigned char lroom_obj_infoE1[];
-extern const unsigned char lroom_obj_infoE2[];
-extern const unsigned char lroom_obj_infoE3[];
-extern const unsigned char lroom_obj_infoE4[];
-extern const unsigned char lroom_obj_infoE5[];
-extern const unsigned char lroom_obj_infoE6[];
-extern const unsigned char lroom_obj_infoE01[];
-extern const unsigned char lroom_obj_infoE11[];
-extern const unsigned char lroom_obj_infoE21[];
-extern const unsigned char lroom_obj_infoE31[];
-extern const unsigned char lroom_obj_infoE41[];
-extern const unsigned char lroom_obj_infoE51[];
-extern const unsigned char lroom_obj_infoE61[];
-extern const unsigned char lroom_obj_infoE02[];
-extern const unsigned char lroom_obj_infoE12[];
-extern const unsigned char lroom_obj_infoE22[];
-extern const unsigned char lroom_obj_infoE32[];
-extern const unsigned char lroom_obj_infoE42[];
-extern const unsigned char lroom_obj_infoE52[];
-extern const unsigned char lroom_obj_infoE62[];
-extern const unsigned char lroom_obj_infoE04[];
-extern const unsigned char lroom_obj_infoE14[];
-extern const unsigned char lroom_obj_infoE24[];
-extern const unsigned char lroom_obj_infoE34[];
-extern const unsigned char lroom_obj_infoE44[];
-extern const unsigned char lroom_obj_infoE54[];
-extern const unsigned char lroom_obj_infoE64[];
-extern const unsigned char lroom_obj_infoX0[];
-extern const unsigned char lroom_obj_infoX1[];
-extern const unsigned char lroom_obj_infoX2[];
-extern const unsigned char lroom_obj_infoX3[];
-extern const unsigned char lroom_obj_infoX4[];
-extern const unsigned char lroom_obj_infoX5[];
-extern const unsigned char lroom_obj_infoX6[];
-extern const unsigned char mroom_obj_info40[];
-extern const unsigned char mroom_obj_info41[];
-extern const unsigned char mroom_obj_info42[];
-extern const unsigned char mroom_obj_info43[];
-extern const unsigned char mroom_obj_info44[];
-extern const unsigned char mroom_obj_info45[];
-extern const unsigned char mroom_obj_info46[];
-extern const unsigned char mroom_obj_infoA0[];
-extern const unsigned char mroom_obj_infoA1[];
-extern const unsigned char mroom_obj_infoA2[];
-extern const unsigned char mroom_obj_infoA3[];
-extern const unsigned char mroom_obj_infoA4[];
-extern const unsigned char mroom_obj_infoA5[];
-extern const unsigned char mroom_obj_infoA6[];
-extern const unsigned char mroom_obj_infoB0[];
-extern const unsigned char mroom_obj_infoB1[];
-extern const unsigned char mroom_obj_infoB2[];
-extern const unsigned char mroom_obj_infoB3[];
-extern const unsigned char mroom_obj_infoB4[];
-extern const unsigned char mroom_obj_infoB5[];
-extern const unsigned char mroom_obj_infoB6[];
-extern const unsigned char mroom_obj_infoC0[];
-extern const unsigned char mroom_obj_infoC1[];
-extern const unsigned char mroom_obj_infoC2[];
-extern const unsigned char mroom_obj_infoC3[];
-extern const unsigned char mroom_obj_infoC4[];
-extern const unsigned char mroom_obj_infoC5[];
-extern const unsigned char mroom_obj_infoC6[];
-extern const unsigned char mroom_obj_infoE0[];
-extern const unsigned char mroom_obj_infoE1[];
-extern const unsigned char mroom_obj_infoE2[];
-extern const unsigned char mroom_obj_infoE3[];
-extern const unsigned char mroom_obj_infoE4[];
-extern const unsigned char mroom_obj_infoE5[];
-extern const unsigned char mroom_obj_infoE6[];
-extern const unsigned char mroom_obj_infoE01[];
-extern const unsigned char mroom_obj_infoE11[];
-extern const unsigned char mroom_obj_infoE21[];
-extern const unsigned char mroom_obj_infoE31[];
-extern const unsigned char mroom_obj_infoE41[];
-extern const unsigned char mroom_obj_infoE51[];
-extern const unsigned char mroom_obj_infoE61[];
-extern const unsigned char mroom_obj_infoE02[];
-extern const unsigned char mroom_obj_infoE12[];
-extern const unsigned char mroom_obj_infoE22[];
-extern const unsigned char mroom_obj_infoE32[];
-extern const unsigned char mroom_obj_infoE42[];
-extern const unsigned char mroom_obj_infoE52[];
-extern const unsigned char mroom_obj_infoE62[];
-extern const unsigned char mroom_obj_infoE04[];
-extern const unsigned char mroom_obj_infoE14[];
-extern const unsigned char mroom_obj_infoE24[];
-extern const unsigned char mroom_obj_infoE34[];
-extern const unsigned char mroom_obj_infoE44[];
-extern const unsigned char mroom_obj_infoE54[];
-extern const unsigned char mroom_obj_infoE64[];
-extern const unsigned char mroom_obj_infoX0[];
-extern const unsigned char mroom_obj_infoX1[];
-extern const unsigned char mroom_obj_infoX2[];
-extern const unsigned char mroom_obj_infoX3[];
-extern const unsigned char mroom_obj_infoX4[];
-extern const unsigned char mroom_obj_infoX5[];
-extern const unsigned char mroom_obj_infoX6[];
-extern const unsigned char sroom_obj_info40[];
-extern const unsigned char sroom_obj_info41[];
-extern const unsigned char sroom_obj_info42[];
-extern const unsigned char sroom_obj_info43[];
-extern const unsigned char sroom_obj_info44[];
-extern const unsigned char sroom_obj_info45[];
-extern const unsigned char sroom_obj_info46[];
-extern const unsigned char sroom_obj_infoA0[];
-extern const unsigned char sroom_obj_infoA1[];
-extern const unsigned char sroom_obj_infoA2[];
-extern const unsigned char sroom_obj_infoA3[];
-extern const unsigned char sroom_obj_infoA4[];
-extern const unsigned char sroom_obj_infoA5[];
-extern const unsigned char sroom_obj_infoA6[];
-extern const unsigned char sroom_obj_infoB0[];
-extern const unsigned char sroom_obj_infoB1[];
-extern const unsigned char sroom_obj_infoB2[];
-extern const unsigned char sroom_obj_infoB3[];
-extern const unsigned char sroom_obj_infoB4[];
-extern const unsigned char sroom_obj_infoB5[];
-extern const unsigned char sroom_obj_infoB6[];
-extern const unsigned char sroom_obj_infoC0[];
-extern const unsigned char sroom_obj_infoC1[];
-extern const unsigned char sroom_obj_infoC2[];
-extern const unsigned char sroom_obj_infoC3[];
-extern const unsigned char sroom_obj_infoC4[];
-extern const unsigned char sroom_obj_infoC5[];
-extern const unsigned char sroom_obj_infoC6[];
-extern const unsigned char sroom_obj_infoE0[];
-extern const unsigned char sroom_obj_infoE1[];
-extern const unsigned char sroom_obj_infoE2[];
-extern const unsigned char sroom_obj_infoE3[];
-extern const unsigned char sroom_obj_infoE4[];
-extern const unsigned char sroom_obj_infoE5[];
-extern const unsigned char sroom_obj_infoE6[];
-extern const unsigned char sroom_obj_infoE01[];
-extern const unsigned char sroom_obj_infoE11[];
-extern const unsigned char sroom_obj_infoE21[];
-extern const unsigned char sroom_obj_infoE31[];
-extern const unsigned char sroom_obj_infoE41[];
-extern const unsigned char sroom_obj_infoE51[];
-extern const unsigned char sroom_obj_infoE61[];
-extern const unsigned char sroom_obj_infoE02[];
-extern const unsigned char sroom_obj_infoE12[];
-extern const unsigned char sroom_obj_infoE22[];
-extern const unsigned char sroom_obj_infoE32[];
-extern const unsigned char sroom_obj_infoE42[];
-extern const unsigned char sroom_obj_infoE52[];
-extern const unsigned char sroom_obj_infoE62[];
-extern const unsigned char sroom_obj_infoE04[];
-extern const unsigned char sroom_obj_infoE14[];
-extern const unsigned char sroom_obj_infoE24[];
-extern const unsigned char sroom_obj_infoE34[];
-extern const unsigned char sroom_obj_infoE44[];
-extern const unsigned char sroom_obj_infoE54[];
-extern const unsigned char sroom_obj_infoE64[];
-extern const unsigned char sroom_obj_infoX0[];
-extern const unsigned char sroom_obj_infoX1[];
-extern const unsigned char sroom_obj_infoX2[];
-extern const unsigned char sroom_obj_infoX3[];
-extern const unsigned char sroom_obj_infoX4[];
-extern const unsigned char sroom_obj_infoX5[];
-extern const unsigned char sroom_obj_infoX6[];
 extern ROOM_INFO lroom_info4[23];
 extern ROOM_INFO lroom_info4_2[23];
 extern ROOM_INFO lroom_infoA[23];
@@ -763,1354 +553,4942 @@ extern float dungeonFog_hacked_TEX[36];
 extern float dungeonFog_hacked_TEX_C1[36];
 extern float dungeonFog_hacked_TEX_C2[36];
 extern float dungeonFog_forest[36];
-extern const unsigned char D0001_gim[];
-extern const unsigned char D0001_room[];
-extern const unsigned char D0021_gim[];
-extern const unsigned char D0021_room[];
-extern const unsigned char D0031_gim[];
-extern const unsigned char D0031_room[];
-extern const unsigned char D0041_gim[];
-extern const unsigned char D0041_room[];
-extern const unsigned char D0051_gim[];
-extern const unsigned char D0051_room[];
-extern const unsigned char D0061_gim[];
-extern const unsigned char D0061_room[];
-extern const unsigned char D0071_gim[];
-extern const unsigned char D0071_room[];
-extern const unsigned char D0081_gim[];
-extern const unsigned char D0081_room[];
-extern const unsigned char D0091_gim[];
-extern const unsigned char D0091_room[];
-extern const unsigned char D0101_gim[];
-extern const unsigned char D0101_room[];
-extern const unsigned char D0111_gim[];
-extern const unsigned char D0111_room[];
-extern const unsigned char D0121_gim[];
-extern const unsigned char D0121_room[];
-extern const unsigned char D0151_gim[];
-extern const unsigned char D0151_room[];
-extern const unsigned char D0161_gim[];
-extern const unsigned char D0161_room[];
-extern const unsigned char D0171_gim[];
-extern const unsigned char D0171_room[];
-extern const unsigned char D0181_gim[];
-extern const unsigned char D0181_room[];
-extern const unsigned char D0201_gim[];
-extern const unsigned char D0201_room[];
-extern const unsigned char D0211_gim[];
-extern const unsigned char D0211_room[];
-extern const unsigned char D0221_gim[];
-extern const unsigned char D0221_room[];
-extern const unsigned char D0241_gim[];
-extern const unsigned char D0241_room[];
-extern const unsigned char D0251_gim[];
-extern const unsigned char D0251_room[];
-extern const unsigned char D0261_gim[];
-extern const unsigned char D0261_room[];
-extern const unsigned char D0271_gim[];
-extern const unsigned char D0271_room[];
-extern const unsigned char D0291_gim[];
-extern const unsigned char D0291_room[];
-extern const unsigned char D0301_gim[];
-extern const unsigned char D0301_room[];
-extern const unsigned char D0311_gim[];
-extern const unsigned char D0311_room[];
-extern const unsigned char D0321_gim[];
-extern const unsigned char D0321_room[];
-extern const unsigned char D0331_gim[];
-extern const unsigned char D0331_room[];
-extern const unsigned char D0341_gim[];
-extern const unsigned char D0341_room[];
-extern const unsigned char D0351_gim[];
-extern const unsigned char D0351_room[];
-extern const unsigned char D0361_gim[];
-extern const unsigned char D0361_room[];
-extern const unsigned char D0371_gim[];
-extern const unsigned char D0371_room[];
-extern const unsigned char D0391_gim[];
-extern const unsigned char D0391_room[];
-extern const unsigned char D0401_gim[];
-extern const unsigned char D0401_room[];
-extern const unsigned char D0411_gim[];
-extern const unsigned char D0411_room[];
-extern const unsigned char D0421_gim[];
-extern const unsigned char D0421_room[];
-extern const unsigned char D0431_gim[];
-extern const unsigned char D0431_room[];
-extern const unsigned char D0441_gim[];
-extern const unsigned char D0441_room[];
-extern const unsigned char D0451_gim[];
-extern const unsigned char D0451_room[];
-extern const unsigned char D0461_gim[];
-extern const unsigned char D0461_room[];
-extern const unsigned char D0471_gim[];
-extern const unsigned char D0471_room[];
-extern const unsigned char D0481_gim[];
-extern const unsigned char D0481_room[];
-extern const unsigned char D0491_gim[];
-extern const unsigned char D0491_room[];
-extern const unsigned char D0501_gim[];
-extern const unsigned char D0501_room[];
-extern const unsigned char D0511_gim[];
-extern const unsigned char D0511_room[];
-extern const unsigned char D0521_gim[];
-extern const unsigned char D0521_room[];
-extern const unsigned char D0531_gim[];
-extern const unsigned char D0531_room[];
-extern const unsigned char D0541_gim[];
-extern const unsigned char D0541_room[];
-extern const unsigned char D0551_gim[];
-extern const unsigned char D0551_room[];
-extern const unsigned char D0561_gim[];
-extern const unsigned char D0561_room[];
-extern const unsigned char D0571_gim[];
-extern const unsigned char D0571_room[];
-extern const unsigned char D0591_gim[];
-extern const unsigned char D0591_room[];
-extern const unsigned char D0601_gim[];
-extern const unsigned char D0601_room[];
-extern const unsigned char D0611_gim[];
-extern const unsigned char D0611_room[];
-extern const unsigned char D0621_gim[];
-extern const unsigned char D0621_room[];
-extern const unsigned char D0631_gim[];
-extern const unsigned char D0631_room[];
-extern const unsigned char D0641_gim[];
-extern const unsigned char D0641_room[];
-extern const unsigned char D0651_gim[];
-extern const unsigned char D0651_room[];
-extern const unsigned char D0661_gim[];
-extern const unsigned char D0661_room[];
-extern const unsigned char D0671_gim[];
-extern const unsigned char D0671_room[];
-extern const unsigned char D0681_gim[];
-extern const unsigned char D0681_room[];
-extern const unsigned char D0691_gim[];
-extern const unsigned char D0691_room[];
-extern const unsigned char D0701_gim[];
-extern const unsigned char D0701_room[];
-extern const unsigned char D0711_gim[];
-extern const unsigned char D0711_room[];
-extern const unsigned char D0721_gim[];
-extern const unsigned char D0721_room[];
-extern const unsigned char D0731_gim[];
-extern const unsigned char D0731_room[];
-extern const unsigned char D0741_gim[];
-extern const unsigned char D0741_room[];
-extern const unsigned char D0751_gim[];
-extern const unsigned char D0751_room[];
-extern const unsigned char D0761_gim[];
-extern const unsigned char D0761_room[];
-extern const unsigned char D0771_gim[];
-extern const unsigned char D0771_room[];
-extern const unsigned char D0781_gim[];
-extern const unsigned char D0781_room[];
-extern const unsigned char D0791_gim[];
-extern const unsigned char D0791_room[];
-extern const unsigned char D0801_gim[];
-extern const unsigned char D0801_room[];
-extern const unsigned char D0811_gim[];
-extern const unsigned char D0811_room[];
-extern const unsigned char D0821_gim[];
-extern const unsigned char D0821_room[];
-extern const unsigned char D0831_gim[];
-extern const unsigned char D0831_room[];
-extern const unsigned char D0841_gim[];
-extern const unsigned char D0841_room[];
-extern const unsigned char D0861_gim[];
-extern const unsigned char D0861_room[];
-extern const unsigned char D0871_gim[];
-extern const unsigned char D0871_room[];
-extern const unsigned char D0881_gim[];
-extern const unsigned char D0881_room[];
-extern const unsigned char D0891_gim[];
-extern const unsigned char D0891_room[];
-extern const unsigned char D120_gim[];
-extern const unsigned char D120_room[];
-extern const unsigned char D121_gim[];
-extern const unsigned char D121_room[];
-extern const unsigned char D122_gim[];
-extern const unsigned char D122_room[];
-extern const unsigned char D123_gim[];
-extern const unsigned char D123_room[];
-extern const unsigned char D124_gim[];
-extern const unsigned char D124_room[];
-extern const unsigned char D125_gim[];
-extern const unsigned char D125_room[];
 extern EDITDUNGEON EditDungeon[88];
-extern const unsigned char lit1434_6F8320[];
-extern const unsigned char lit1435_6F8328[];
-extern const unsigned char lit1436_6F8330[];
-extern const unsigned char lit1437_6F8338[];
-extern const unsigned char lit1438_6F8340[];
-extern const unsigned char lit1439_6F8348[];
-extern const unsigned char lit1440_6F8350[];
-extern const unsigned char lit1441_6F8358[];
-extern const unsigned char lit1442_6F8360[];
-extern const unsigned char lit1443_6F8368[];
 extern char* levelstr[10];
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoA0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoA1);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoA2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoA3);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoA4);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoA5);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoA6);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoA0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoA1);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoA2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoA3);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoA4);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", mroom_obj_infoA5);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", mroom_obj_infoA6);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoA0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoA1);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoA2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoA3);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoA4);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lroom_obj_infoA5);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lroom_obj_infoA6);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoA0_2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoA1_2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoA2_2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoA3_2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoA4_2);
+char* sroom_obj_infoA0[5] = { "ANM_sd1s0n00", "ANM_sd1s0n01", "ANM_sd1s0n30", "ANM_sd1s0n40", "ANM_sd1s0n60" };
+char* sroom_obj_infoA1[5] = { "ANM_sd1s1n00", "ANM_sd1s1n30", "ANM_sd1s1n50", "ANM_sd1s1n60", "ANM_sd1s1n80" };
+char* sroom_obj_infoA2[5] = { "ANM_sd1s2n00", "ANM_sd1s2n01", "ANM_sd1s2n30", "ANM_sd1s2n60", "ANM_sd1s2n80" };
+char* sroom_obj_infoA3[4] = { "ANM_sd1s3n00", "ANM_sd1s3n30", "ANM_sd1s3n40", "ANM_sd1s3n80" };
+char* sroom_obj_infoA4[4] = { "ANM_sd1s4n00", "ANM_sd1s4n01", "ANM_sd1s4n40", "ANM_sd1s4n80" };
+char* sroom_obj_infoA5[1] = { "ANM_sd1s5n00" };
+char* sroom_obj_infoA6[1] = { "ANM_sd1s6n00" };
+char* mroom_obj_infoA0[6] = { "ANM_sd1m0n00", "ANM_sd1m0n01", "ANM_sd1m0n30", "ANM_sd1m0n40", "ANM_sd1m0n50", "ANM_sd1m0n60" };
+char* mroom_obj_infoA1[8] = { "ANM_sd1m1n00", "ANM_sd1m1n01", "ANM_sd1m1n30", "ANM_sd1m1n31", "ANM_sd1m1n40", "ANM_sd1m1n50", "ANM_sd1m1n60", "ANM_sd1m1n99" };
+char* mroom_obj_infoA2[8] = { "ANM_sd1m2n00", "ANM_sd1m2n01", "ANM_sd1m2n30", "ANM_sd1m2n31", "ANM_sd1m2n40", "ANM_sd1m2n50", "ANM_sd1m2n60", "ANM_sd1m2n99" };
+char* mroom_obj_infoA3[7] = { "ANM_sd1m3n00", "ANM_sd1m3n01", "ANM_sd1m3n30", "ANM_sd1m3n40", "ANM_sd1m3n50", "ANM_sd1m3n60", "ANM_sd1m3n99" };
+char* mroom_obj_infoA4[7] = { "ANM_sd1m4n00", "ANM_sd1m4n01", "ANM_sd1m4n30", "ANM_sd1m4n40", "ANM_sd1m4n50", "ANM_sd1m4n60", "ANM_sd1m4n99" };
+char* mroom_obj_infoA5[1] = { "ANM_sd1m5n00" };
+char* mroom_obj_infoA6[1] = { "ANM_sd1m6n00" };
+char* lroom_obj_infoA0[7] = { "ANM_sd1l0n00", "ANM_sd1l0n20", "ANM_sd1l0n30", "ANM_sd1l0n31", "ANM_sd1l0n40", "ANM_sd1l0n50", "ANM_sd1l0n60" };
+char* lroom_obj_infoA1[7] = { "ANM_sd1l1n00", "ANM_sd1l1n01", "ANM_sd1l1n30", "ANM_sd1l1n31", "ANM_sd1l1n40", "ANM_sd1l1n50", "ANM_sd1l1n60" };
+char* lroom_obj_infoA2[7] = { "ANM_sd1l2n00", "ANM_sd1l2n01", "ANM_sd1l2n30", "ANM_sd1l2n31", "ANM_sd1l2n40", "ANM_sd1l2n50", "ANM_sd1l2n60" };
+char* lroom_obj_infoA3[6] = { "ANM_sd1l3n00", "ANM_sd1l3n01", "ANM_sd1l3n30", "ANM_sd1l3n40", "ANM_sd1l3n50", "ANM_sd1l3n60" };
+char* lroom_obj_infoA4[6] = { "ANM_sd1l4n00", "ANM_sd1l4n01", "ANM_sd1l4n30", "ANM_sd1l4n40", "ANM_sd1l4n50", "ANM_sd1l4n60" };
+char* lroom_obj_infoA5[1] = { "ANM_sd1l5n00" };
+char* lroom_obj_infoA6[1] = { "ANM_sd1l6n00" };
+char* lroom_obj_infoA0_2[7] = { "ANM_sd1l0n00", "ANM_sd1l0n20", "ANM_sd1l0n30", "ANM_sd1l0n31", "ANM_sd1l0n40", "ANM_sd1l0n50", "ANM_sd1l0n60" };
+char* lroom_obj_infoA1_2[10] = {
+    "ANM_sd1l1n00",
+    "ANM_sd1l1n01",
+    "ANM_sd1l1n30",
+    "ANM_sd1l1n31",
+    "ANM_sd1l1n40",
+    "ANM_sd1l1n50",
+    "ANM_sd1l1n60",
+    "ANM_sd1l1n01",
+    "ANM_sd1l1n30",
+    "ANM_sd1l1n31",
+};
+char* lroom_obj_infoA2_2[11] = {
+    "ANM_sd1l2n00",
+    "ANM_sd1l2n01",
+    "ANM_sd1l2n30",
+    "ANM_sd1l2n31",
+    "ANM_sd1l2n40",
+    "ANM_sd1l2n50",
+    "ANM_sd1l2n60",
+    "ANM_sd1l2n30",
+    "ANM_sd1l2n31",
+    "ANM_sd1l2n30",
+    "ANM_sd1l2n31",
+};
+char* lroom_obj_infoA3_2[11] = {
+    "ANM_sd1l3n00",
+    "ANM_sd1l3n01",
+    "ANM_sd1l3n30",
+    "ANM_sd1l3n40",
+    "ANM_sd1l3n50",
+    "ANM_sd1l3n60",
+    "ANM_sd1l3n00",
+    "ANM_sd1l3n30",
+    "ANM_sd1l3n40",
+    "ANM_sd1l3n50",
+    "ANM_sd1l3n60",
+};
+char* lroom_obj_infoA4_2[10] = {
+    "ANM_sd1l4n00",
+    "ANM_sd1l4n01",
+    "ANM_sd1l4n30",
+    "ANM_sd1l4n40",
+    "ANM_sd1l4n50",
+    "ANM_sd1l4n60",
+    "ANM_sd1l4n00",
+    "ANM_sd1l4n40",
+    "ANM_sd1l4n50",
+    "ANM_sd1l4n60",
+};
 ROOM_INFO sroom_infoA[23] = {
-    { (char**)sroom_obj_infoA0, 5, 1, 3.1415927f },
-    { (char**)sroom_obj_infoA0, 5, 2, 0.0f },
-    { (char**)sroom_obj_infoA0, 5, 8, -1.5707964f },
-    { (char**)sroom_obj_infoA0, 5, 4, 1.5707964f },
-    { (char**)sroom_obj_infoA1, 5, 3, 0.0f },
-    { (char**)sroom_obj_infoA1, 5, 12, 1.5707964f },
-    { (char**)sroom_obj_infoA2, 5, 9, -1.5707964f },
-    { (char**)sroom_obj_infoA2, 5, 10, 0.0f },
-    { (char**)sroom_obj_infoA2, 5, 6, 1.5707964f },
-    { (char**)sroom_obj_infoA2, 5, 5, 3.1415927f },
-    { (char**)sroom_obj_infoA3, 4, 11, 0.0f },
-    { (char**)sroom_obj_infoA3, 4, 14, 1.5707964f },
-    { (char**)sroom_obj_infoA3, 4, 7, 3.1415927f },
-    { (char**)sroom_obj_infoA3, 4, 13, -1.5707964f },
-    { (char**)sroom_obj_infoA4, 4, 15, 0.0f },
-    { (char**)sroom_obj_infoA5, 1, 17, 3.1415927f },
-    { (char**)sroom_obj_infoA5, 1, 18, 0.0f },
-    { (char**)sroom_obj_infoA5, 1, 24, -1.5707964f },
-    { (char**)sroom_obj_infoA5, 1, 20, 1.5707964f },
-    { (char**)sroom_obj_infoA6, 1, 33, 3.1415927f },
-    { (char**)sroom_obj_infoA6, 1, 34, 0.0f },
-    { (char**)sroom_obj_infoA6, 1, 40, -1.5707964f },
-    { (char**)sroom_obj_infoA6, 1, 36, 1.5707964f },
+    { sroom_obj_infoA0, 5, 1, 3.1415927f },
+    { sroom_obj_infoA0, 5, 2, 0.0f },
+    { sroom_obj_infoA0, 5, 8, -1.5707964f },
+    { sroom_obj_infoA0, 5, 4, 1.5707964f },
+    { sroom_obj_infoA1, 5, 3, 0.0f },
+    { sroom_obj_infoA1, 5, 12, 1.5707964f },
+    { sroom_obj_infoA2, 5, 9, -1.5707964f },
+    { sroom_obj_infoA2, 5, 10, 0.0f },
+    { sroom_obj_infoA2, 5, 6, 1.5707964f },
+    { sroom_obj_infoA2, 5, 5, 3.1415927f },
+    { sroom_obj_infoA3, 4, 11, 0.0f },
+    { sroom_obj_infoA3, 4, 14, 1.5707964f },
+    { sroom_obj_infoA3, 4, 7, 3.1415927f },
+    { sroom_obj_infoA3, 4, 13, -1.5707964f },
+    { sroom_obj_infoA4, 4, 15, 0.0f },
+    { sroom_obj_infoA5, 1, 17, 3.1415927f },
+    { sroom_obj_infoA5, 1, 18, 0.0f },
+    { sroom_obj_infoA5, 1, 24, -1.5707964f },
+    { sroom_obj_infoA5, 1, 20, 1.5707964f },
+    { sroom_obj_infoA6, 1, 33, 3.1415927f },
+    { sroom_obj_infoA6, 1, 34, 0.0f },
+    { sroom_obj_infoA6, 1, 40, -1.5707964f },
+    { sroom_obj_infoA6, 1, 36, 1.5707964f },
 };
 ROOM_INFO mroom_infoA[23] = {
-    { (char**)mroom_obj_infoA0, 6, 1, 3.1415927f },
-    { (char**)mroom_obj_infoA0, 6, 2, 0.0f },
-    { (char**)mroom_obj_infoA0, 6, 8, -1.5707964f },
-    { (char**)mroom_obj_infoA0, 6, 4, 1.5707964f },
-    { (char**)mroom_obj_infoA1, 8, 3, 0.0f },
-    { (char**)mroom_obj_infoA1, 8, 12, 1.5707964f },
-    { (char**)mroom_obj_infoA2, 8, 9, -1.5707964f },
-    { (char**)mroom_obj_infoA2, 8, 10, 0.0f },
-    { (char**)mroom_obj_infoA2, 8, 6, 1.5707964f },
-    { (char**)mroom_obj_infoA2, 8, 5, 3.1415927f },
-    { (char**)mroom_obj_infoA3, 7, 11, 0.0f },
-    { (char**)mroom_obj_infoA3, 7, 14, 1.5707964f },
-    { (char**)mroom_obj_infoA3, 7, 7, 3.1415927f },
-    { (char**)mroom_obj_infoA3, 7, 13, -1.5707964f },
-    { (char**)mroom_obj_infoA4, 7, 15, 0.0f },
-    { (char**)mroom_obj_infoA5, 1, 17, 3.1415927f },
-    { (char**)mroom_obj_infoA5, 1, 18, 0.0f },
-    { (char**)mroom_obj_infoA5, 1, 24, -1.5707964f },
-    { (char**)mroom_obj_infoA5, 1, 20, 1.5707964f },
-    { (char**)mroom_obj_infoA6, 1, 33, 3.1415927f },
-    { (char**)mroom_obj_infoA6, 1, 34, 0.0f },
-    { (char**)mroom_obj_infoA6, 1, 40, -1.5707964f },
-    { (char**)mroom_obj_infoA6, 1, 36, 1.5707964f },
+    { mroom_obj_infoA0, 6, 1, 3.1415927f },
+    { mroom_obj_infoA0, 6, 2, 0.0f },
+    { mroom_obj_infoA0, 6, 8, -1.5707964f },
+    { mroom_obj_infoA0, 6, 4, 1.5707964f },
+    { mroom_obj_infoA1, 8, 3, 0.0f },
+    { mroom_obj_infoA1, 8, 12, 1.5707964f },
+    { mroom_obj_infoA2, 8, 9, -1.5707964f },
+    { mroom_obj_infoA2, 8, 10, 0.0f },
+    { mroom_obj_infoA2, 8, 6, 1.5707964f },
+    { mroom_obj_infoA2, 8, 5, 3.1415927f },
+    { mroom_obj_infoA3, 7, 11, 0.0f },
+    { mroom_obj_infoA3, 7, 14, 1.5707964f },
+    { mroom_obj_infoA3, 7, 7, 3.1415927f },
+    { mroom_obj_infoA3, 7, 13, -1.5707964f },
+    { mroom_obj_infoA4, 7, 15, 0.0f },
+    { mroom_obj_infoA5, 1, 17, 3.1415927f },
+    { mroom_obj_infoA5, 1, 18, 0.0f },
+    { mroom_obj_infoA5, 1, 24, -1.5707964f },
+    { mroom_obj_infoA5, 1, 20, 1.5707964f },
+    { mroom_obj_infoA6, 1, 33, 3.1415927f },
+    { mroom_obj_infoA6, 1, 34, 0.0f },
+    { mroom_obj_infoA6, 1, 40, -1.5707964f },
+    { mroom_obj_infoA6, 1, 36, 1.5707964f },
 };
 ROOM_INFO lroom_infoA[23] = {
-    { (char**)lroom_obj_infoA0, 7, 1, 3.1415927f },
-    { (char**)lroom_obj_infoA0, 7, 2, 0.0f },
-    { (char**)lroom_obj_infoA0, 7, 8, -1.5707964f },
-    { (char**)lroom_obj_infoA0, 7, 4, 1.5707964f },
-    { (char**)lroom_obj_infoA1, 7, 3, 0.0f },
-    { (char**)lroom_obj_infoA1, 7, 12, 1.5707964f },
-    { (char**)lroom_obj_infoA2, 7, 9, -1.5707964f },
-    { (char**)lroom_obj_infoA2, 7, 10, 0.0f },
-    { (char**)lroom_obj_infoA2, 7, 6, 1.5707964f },
-    { (char**)lroom_obj_infoA2, 7, 5, 3.1415927f },
-    { (char**)lroom_obj_infoA3, 6, 11, 0.0f },
-    { (char**)lroom_obj_infoA3, 6, 14, 1.5707964f },
-    { (char**)lroom_obj_infoA3, 6, 7, 3.1415927f },
-    { (char**)lroom_obj_infoA3, 6, 13, -1.5707964f },
-    { (char**)lroom_obj_infoA4, 6, 15, 0.0f },
-    { (char**)lroom_obj_infoA5, 1, 17, 3.1415927f },
-    { (char**)lroom_obj_infoA5, 1, 18, 0.0f },
-    { (char**)lroom_obj_infoA5, 1, 24, -1.5707964f },
-    { (char**)lroom_obj_infoA5, 1, 20, 1.5707964f },
-    { (char**)lroom_obj_infoA6, 1, 33, 3.1415927f },
-    { (char**)lroom_obj_infoA6, 1, 34, 0.0f },
-    { (char**)lroom_obj_infoA6, 1, 40, -1.5707964f },
-    { (char**)lroom_obj_infoA6, 1, 36, 1.5707964f },
+    { lroom_obj_infoA0, 7, 1, 3.1415927f },
+    { lroom_obj_infoA0, 7, 2, 0.0f },
+    { lroom_obj_infoA0, 7, 8, -1.5707964f },
+    { lroom_obj_infoA0, 7, 4, 1.5707964f },
+    { lroom_obj_infoA1, 7, 3, 0.0f },
+    { lroom_obj_infoA1, 7, 12, 1.5707964f },
+    { lroom_obj_infoA2, 7, 9, -1.5707964f },
+    { lroom_obj_infoA2, 7, 10, 0.0f },
+    { lroom_obj_infoA2, 7, 6, 1.5707964f },
+    { lroom_obj_infoA2, 7, 5, 3.1415927f },
+    { lroom_obj_infoA3, 6, 11, 0.0f },
+    { lroom_obj_infoA3, 6, 14, 1.5707964f },
+    { lroom_obj_infoA3, 6, 7, 3.1415927f },
+    { lroom_obj_infoA3, 6, 13, -1.5707964f },
+    { lroom_obj_infoA4, 6, 15, 0.0f },
+    { lroom_obj_infoA5, 1, 17, 3.1415927f },
+    { lroom_obj_infoA5, 1, 18, 0.0f },
+    { lroom_obj_infoA5, 1, 24, -1.5707964f },
+    { lroom_obj_infoA5, 1, 20, 1.5707964f },
+    { lroom_obj_infoA6, 1, 33, 3.1415927f },
+    { lroom_obj_infoA6, 1, 34, 0.0f },
+    { lroom_obj_infoA6, 1, 40, -1.5707964f },
+    { lroom_obj_infoA6, 1, 36, 1.5707964f },
 };
 ROOM_INFO lroom_infoA_2[23] = {
-    { (char**)lroom_obj_infoA0_2, 7, 1, 3.1415927f },
-    { (char**)lroom_obj_infoA0_2, 7, 2, 0.0f },
-    { (char**)lroom_obj_infoA0_2, 7, 8, -1.5707964f },
-    { (char**)lroom_obj_infoA0_2, 7, 4, 1.5707964f },
-    { (char**)lroom_obj_infoA1_2, 10, 3, 0.0f },
-    { (char**)lroom_obj_infoA1_2, 10, 12, 1.5707964f },
-    { (char**)lroom_obj_infoA2_2, 11, 9, -1.5707964f },
-    { (char**)lroom_obj_infoA2_2, 11, 10, 0.0f },
-    { (char**)lroom_obj_infoA2_2, 11, 6, 1.5707964f },
-    { (char**)lroom_obj_infoA2_2, 11, 5, 3.1415927f },
-    { (char**)lroom_obj_infoA3_2, 11, 11, 0.0f },
-    { (char**)lroom_obj_infoA3_2, 11, 14, 1.5707964f },
-    { (char**)lroom_obj_infoA3_2, 11, 7, 3.1415927f },
-    { (char**)lroom_obj_infoA3_2, 11, 13, -1.5707964f },
-    { (char**)lroom_obj_infoA4_2, 10, 15, 0.0f },
-    { (char**)lroom_obj_infoA5, 1, 17, 3.1415927f },
-    { (char**)lroom_obj_infoA5, 1, 18, 0.0f },
-    { (char**)lroom_obj_infoA5, 1, 24, -1.5707964f },
-    { (char**)lroom_obj_infoA5, 1, 20, 1.5707964f },
-    { (char**)lroom_obj_infoA6, 1, 33, 3.1415927f },
-    { (char**)lroom_obj_infoA6, 1, 34, 0.0f },
-    { (char**)lroom_obj_infoA6, 1, 40, -1.5707964f },
-    { (char**)lroom_obj_infoA6, 1, 36, 1.5707964f },
+    { lroom_obj_infoA0_2, 7, 1, 3.1415927f },
+    { lroom_obj_infoA0_2, 7, 2, 0.0f },
+    { lroom_obj_infoA0_2, 7, 8, -1.5707964f },
+    { lroom_obj_infoA0_2, 7, 4, 1.5707964f },
+    { lroom_obj_infoA1_2, 10, 3, 0.0f },
+    { lroom_obj_infoA1_2, 10, 12, 1.5707964f },
+    { lroom_obj_infoA2_2, 11, 9, -1.5707964f },
+    { lroom_obj_infoA2_2, 11, 10, 0.0f },
+    { lroom_obj_infoA2_2, 11, 6, 1.5707964f },
+    { lroom_obj_infoA2_2, 11, 5, 3.1415927f },
+    { lroom_obj_infoA3_2, 11, 11, 0.0f },
+    { lroom_obj_infoA3_2, 11, 14, 1.5707964f },
+    { lroom_obj_infoA3_2, 11, 7, 3.1415927f },
+    { lroom_obj_infoA3_2, 11, 13, -1.5707964f },
+    { lroom_obj_infoA4_2, 10, 15, 0.0f },
+    { lroom_obj_infoA5, 1, 17, 3.1415927f },
+    { lroom_obj_infoA5, 1, 18, 0.0f },
+    { lroom_obj_infoA5, 1, 24, -1.5707964f },
+    { lroom_obj_infoA5, 1, 20, 1.5707964f },
+    { lroom_obj_infoA6, 1, 33, 3.1415927f },
+    { lroom_obj_infoA6, 1, 34, 0.0f },
+    { lroom_obj_infoA6, 1, 40, -1.5707964f },
+    { lroom_obj_infoA6, 1, 36, 1.5707964f },
 };
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoB0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoB1);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoB2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoB3);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoB4);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoB5);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoB6);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoB0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoB1);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoB2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoB3);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoB4);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", mroom_obj_infoB5);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", mroom_obj_infoB6);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoB0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoB1);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoB2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoB3);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoB4);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lroom_obj_infoB5);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lroom_obj_infoB6);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoB0_2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoB1_2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoB2_2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoB3_2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoB4_2);
+char* sroom_obj_infoB0[5] = { "ANM_sd2s0n00", "ANM_sd2s0n01", "ANM_sd2s0n30", "ANM_sd2s0n31", "ANM_sd2s0n40" };
+char* sroom_obj_infoB1[5] = { "ANM_sd2s1n00", "ANM_sd2s1n30", "ANM_sd2s1n40", "ANM_sd2s1n50", "ANM_sd2s1n80" };
+char* sroom_obj_infoB2[5] = { "ANM_sd2s2n00", "ANM_sd2s2n01", "ANM_sd2s2n30", "ANM_sd2s2n40", "ANM_sd2s2n80" };
+char* sroom_obj_infoB3[4] = { "ANM_sd2s3n00", "ANM_sd2s3n30", "ANM_sd2s3n40", "ANM_sd2s3n80" };
+char* sroom_obj_infoB4[4] = { "ANM_sd2s4n00", "ANM_sd2s4n01", "ANM_sd2s4n40", "ANM_sd2s4n80" };
+char* sroom_obj_infoB5[1] = { "ANM_sd2s5n00" };
+char* sroom_obj_infoB6[1] = { "ANM_sd2s6n00" };
+char* mroom_obj_infoB0[6] = { "ANM_sd2m0n00", "ANM_sd2m0n01", "ANM_sd2m0n30", "ANM_sd2m0n31", "ANM_sd2m0n40", "ANM_sd2m0n50" };
+char* mroom_obj_infoB1[8] = { "ANM_sd2m1n00", "ANM_sd2m1n01", "ANM_sd2m1n30", "ANM_sd2m1n31", "ANM_sd2m1n32", "ANM_sd2m1n40", "ANM_sd2m1n50", "ANM_sd2m1n99" };
+char* mroom_obj_infoB2[8] = { "ANM_sd2m2n00", "ANM_sd2m2n01", "ANM_sd2m2n02", "ANM_sd2m2n30", "ANM_sd2m2n31", "ANM_sd2m2n40", "ANM_sd2m2n50", "ANM_sd2m2n99" };
+char* mroom_obj_infoB3[7] = { "ANM_sd2m3n00", "ANM_sd2m3n01", "ANM_sd2m3n30", "ANM_sd2m3n31", "ANM_sd2m3n40", "ANM_sd2m3n50", "ANM_sd2m3n99" };
+char* mroom_obj_infoB4[7] = { "ANM_sd2m4n00", "ANM_sd2m4n01", "ANM_sd2m4n30", "ANM_sd2m4n31", "ANM_sd2m4n40", "ANM_sd2m4n50", "ANM_sd2m4n99" };
+char* mroom_obj_infoB5[1] = { "ANM_sd2m5n00" };
+char* mroom_obj_infoB6[1] = { "ANM_sd2m6n00" };
+char* lroom_obj_infoB0[7] = { "ANM_sd2l0n00", "ANM_sd2l0n01", "ANM_sd2l0n20", "ANM_sd2l0n30", "ANM_sd2l0n31", "ANM_sd2l0n40", "ANM_sd2l0n50" };
+char* lroom_obj_infoB1[7] = { "ANM_sd2l1n00", "ANM_sd2l1n01", "ANM_sd2l1n02", "ANM_sd2l1n30", "ANM_sd2l1n31", "ANM_sd2l1n40", "ANM_sd2l1n50" };
+char* lroom_obj_infoB2[7] = { "ANM_sd2l2n00", "ANM_sd2l2n01", "ANM_sd2l2n02", "ANM_sd2l2n30", "ANM_sd2l2n31", "ANM_sd2l2n40", "ANM_sd2l2n50" };
+char* lroom_obj_infoB3[6] = { "ANM_sd2l3n00", "ANM_sd2l3n01", "ANM_sd2l3n02", "ANM_sd2l3n30", "ANM_sd2l3n40", "ANM_sd2l3n50" };
+char* lroom_obj_infoB4[6] = { "ANM_sd2l4n00", "ANM_sd2l4n01", "ANM_sd2l4n02", "ANM_sd2l4n30", "ANM_sd2l4n40", "ANM_sd2l4n50" };
+char* lroom_obj_infoB5[1] = { "ANM_sd2l5n00" };
+char* lroom_obj_infoB6[1] = { "ANM_sd2l6n00" };
+char* lroom_obj_infoB0_2[12] = {
+    "ANM_sd2l0n00",
+    "ANM_sd2l0n01",
+    "ANM_sd2l0n20",
+    "ANM_sd2l0n30",
+    "ANM_sd2l0n31",
+    "ANM_sd2l0n40",
+    "ANM_sd2l0n50",
+    "ANM_sd2l0n20",
+    "ANM_sd2l0n30",
+    "ANM_sd2l0n31",
+    "ANM_sd2l0n40",
+    "ANM_sd2l0n50",
+};
+char* lroom_obj_infoB1_2[10] = {
+    "ANM_sd2l1n00",
+    "ANM_sd2l1n01",
+    "ANM_sd2l1n02",
+    "ANM_sd2l1n30",
+    "ANM_sd2l1n31",
+    "ANM_sd2l1n40",
+    "ANM_sd2l1n50",
+    "ANM_sd2l1n01",
+    "ANM_sd2l1n30",
+    "ANM_sd2l1n31",
+};
+char* lroom_obj_infoB2_2[16] = {
+    "ANM_sd2l2n00",
+    "ANM_sd2l2n01",
+    "ANM_sd2l2n02",
+    "ANM_sd2l2n30",
+    "ANM_sd2l2n31",
+    "ANM_sd2l2n40",
+    "ANM_sd2l2n50",
+    "ANM_sd2l2n00",
+    "ANM_sd2l2n02",
+    "ANM_sd2l2n30",
+    "ANM_sd2l2n31",
+    "ANM_sd2l2n40",
+    "ANM_sd2l2n50",
+    "ANM_sd2l2n02",
+    "ANM_sd2l2n30",
+    "ANM_sd2l2n31",
+};
+char* lroom_obj_infoB3_2[11] = {
+    "ANM_sd2l3n00",
+    "ANM_sd2l3n01",
+    "ANM_sd2l3n02",
+    "ANM_sd2l3n30",
+    "ANM_sd2l3n40",
+    "ANM_sd2l3n50",
+    "ANM_sd2l3n00",
+    "ANM_sd2l3n02",
+    "ANM_sd2l3n30",
+    "ANM_sd2l3n40",
+    "ANM_sd2l3n50",
+};
+char* lroom_obj_infoB4_2[10] = {
+    "ANM_sd2l4n00",
+    "ANM_sd2l4n01",
+    "ANM_sd2l4n02",
+    "ANM_sd2l4n30",
+    "ANM_sd2l4n40",
+    "ANM_sd2l4n50",
+    "ANM_sd2l4n00",
+    "ANM_sd2l4n02",
+    "ANM_sd2l4n40",
+    "ANM_sd2l4n50",
+};
 ROOM_INFO sroom_infoB[23] = {
-    { (char**)sroom_obj_infoB0, 5, 1, 3.1415927f },
-    { (char**)sroom_obj_infoB0, 5, 2, 0.0f },
-    { (char**)sroom_obj_infoB0, 5, 8, -1.5707964f },
-    { (char**)sroom_obj_infoB0, 5, 4, 1.5707964f },
-    { (char**)sroom_obj_infoB1, 5, 3, 0.0f },
-    { (char**)sroom_obj_infoB1, 5, 12, 1.5707964f },
-    { (char**)sroom_obj_infoB2, 5, 9, -1.5707964f },
-    { (char**)sroom_obj_infoB2, 5, 10, 0.0f },
-    { (char**)sroom_obj_infoB2, 5, 6, 1.5707964f },
-    { (char**)sroom_obj_infoB2, 5, 5, 3.1415927f },
-    { (char**)sroom_obj_infoB3, 4, 11, 0.0f },
-    { (char**)sroom_obj_infoB3, 4, 14, 1.5707964f },
-    { (char**)sroom_obj_infoB3, 4, 7, 3.1415927f },
-    { (char**)sroom_obj_infoB3, 4, 13, -1.5707964f },
-    { (char**)sroom_obj_infoB4, 4, 15, 0.0f },
-    { (char**)sroom_obj_infoB5, 1, 17, 3.1415927f },
-    { (char**)sroom_obj_infoB5, 1, 18, 0.0f },
-    { (char**)sroom_obj_infoB5, 1, 24, -1.5707964f },
-    { (char**)sroom_obj_infoB5, 1, 20, 1.5707964f },
-    { (char**)sroom_obj_infoB6, 1, 33, 3.1415927f },
-    { (char**)sroom_obj_infoB6, 1, 34, 0.0f },
-    { (char**)sroom_obj_infoB6, 1, 40, -1.5707964f },
-    { (char**)sroom_obj_infoB6, 1, 36, 1.5707964f },
+    { sroom_obj_infoB0, 5, 1, 3.1415927f },
+    { sroom_obj_infoB0, 5, 2, 0.0f },
+    { sroom_obj_infoB0, 5, 8, -1.5707964f },
+    { sroom_obj_infoB0, 5, 4, 1.5707964f },
+    { sroom_obj_infoB1, 5, 3, 0.0f },
+    { sroom_obj_infoB1, 5, 12, 1.5707964f },
+    { sroom_obj_infoB2, 5, 9, -1.5707964f },
+    { sroom_obj_infoB2, 5, 10, 0.0f },
+    { sroom_obj_infoB2, 5, 6, 1.5707964f },
+    { sroom_obj_infoB2, 5, 5, 3.1415927f },
+    { sroom_obj_infoB3, 4, 11, 0.0f },
+    { sroom_obj_infoB3, 4, 14, 1.5707964f },
+    { sroom_obj_infoB3, 4, 7, 3.1415927f },
+    { sroom_obj_infoB3, 4, 13, -1.5707964f },
+    { sroom_obj_infoB4, 4, 15, 0.0f },
+    { sroom_obj_infoB5, 1, 17, 3.1415927f },
+    { sroom_obj_infoB5, 1, 18, 0.0f },
+    { sroom_obj_infoB5, 1, 24, -1.5707964f },
+    { sroom_obj_infoB5, 1, 20, 1.5707964f },
+    { sroom_obj_infoB6, 1, 33, 3.1415927f },
+    { sroom_obj_infoB6, 1, 34, 0.0f },
+    { sroom_obj_infoB6, 1, 40, -1.5707964f },
+    { sroom_obj_infoB6, 1, 36, 1.5707964f },
 };
 ROOM_INFO mroom_infoB[23] = {
-    { (char**)mroom_obj_infoB0, 6, 1, 3.1415927f },
-    { (char**)mroom_obj_infoB0, 6, 2, 0.0f },
-    { (char**)mroom_obj_infoB0, 6, 8, -1.5707964f },
-    { (char**)mroom_obj_infoB0, 6, 4, 1.5707964f },
-    { (char**)mroom_obj_infoB1, 8, 3, 0.0f },
-    { (char**)mroom_obj_infoB1, 8, 12, 1.5707964f },
-    { (char**)mroom_obj_infoB2, 8, 9, -1.5707964f },
-    { (char**)mroom_obj_infoB2, 8, 10, 0.0f },
-    { (char**)mroom_obj_infoB2, 8, 6, 1.5707964f },
-    { (char**)mroom_obj_infoB2, 8, 5, 3.1415927f },
-    { (char**)mroom_obj_infoB3, 7, 11, 0.0f },
-    { (char**)mroom_obj_infoB3, 7, 14, 1.5707964f },
-    { (char**)mroom_obj_infoB3, 7, 7, 3.1415927f },
-    { (char**)mroom_obj_infoB3, 7, 13, -1.5707964f },
-    { (char**)mroom_obj_infoB4, 7, 15, 0.0f },
-    { (char**)mroom_obj_infoB5, 1, 17, 3.1415927f },
-    { (char**)mroom_obj_infoB5, 1, 18, 0.0f },
-    { (char**)mroom_obj_infoB5, 1, 24, -1.5707964f },
-    { (char**)mroom_obj_infoB5, 1, 20, 1.5707964f },
-    { (char**)mroom_obj_infoB6, 1, 33, 3.1415927f },
-    { (char**)mroom_obj_infoB6, 1, 34, 0.0f },
-    { (char**)mroom_obj_infoB6, 1, 40, -1.5707964f },
-    { (char**)mroom_obj_infoB6, 1, 36, 1.5707964f },
+    { mroom_obj_infoB0, 6, 1, 3.1415927f },
+    { mroom_obj_infoB0, 6, 2, 0.0f },
+    { mroom_obj_infoB0, 6, 8, -1.5707964f },
+    { mroom_obj_infoB0, 6, 4, 1.5707964f },
+    { mroom_obj_infoB1, 8, 3, 0.0f },
+    { mroom_obj_infoB1, 8, 12, 1.5707964f },
+    { mroom_obj_infoB2, 8, 9, -1.5707964f },
+    { mroom_obj_infoB2, 8, 10, 0.0f },
+    { mroom_obj_infoB2, 8, 6, 1.5707964f },
+    { mroom_obj_infoB2, 8, 5, 3.1415927f },
+    { mroom_obj_infoB3, 7, 11, 0.0f },
+    { mroom_obj_infoB3, 7, 14, 1.5707964f },
+    { mroom_obj_infoB3, 7, 7, 3.1415927f },
+    { mroom_obj_infoB3, 7, 13, -1.5707964f },
+    { mroom_obj_infoB4, 7, 15, 0.0f },
+    { mroom_obj_infoB5, 1, 17, 3.1415927f },
+    { mroom_obj_infoB5, 1, 18, 0.0f },
+    { mroom_obj_infoB5, 1, 24, -1.5707964f },
+    { mroom_obj_infoB5, 1, 20, 1.5707964f },
+    { mroom_obj_infoB6, 1, 33, 3.1415927f },
+    { mroom_obj_infoB6, 1, 34, 0.0f },
+    { mroom_obj_infoB6, 1, 40, -1.5707964f },
+    { mroom_obj_infoB6, 1, 36, 1.5707964f },
 };
 ROOM_INFO lroom_infoB[23] = {
-    { (char**)lroom_obj_infoB0, 7, 1, 3.1415927f },
-    { (char**)lroom_obj_infoB0, 7, 2, 0.0f },
-    { (char**)lroom_obj_infoB0, 7, 8, -1.5707964f },
-    { (char**)lroom_obj_infoB0, 7, 4, 1.5707964f },
-    { (char**)lroom_obj_infoB1, 7, 3, 0.0f },
-    { (char**)lroom_obj_infoB1, 7, 12, 1.5707964f },
-    { (char**)lroom_obj_infoB2, 7, 9, -1.5707964f },
-    { (char**)lroom_obj_infoB2, 7, 10, 0.0f },
-    { (char**)lroom_obj_infoB2, 7, 6, 1.5707964f },
-    { (char**)lroom_obj_infoB2, 7, 5, 3.1415927f },
-    { (char**)lroom_obj_infoB3, 6, 11, 0.0f },
-    { (char**)lroom_obj_infoB3, 6, 14, 1.5707964f },
-    { (char**)lroom_obj_infoB3, 6, 7, 3.1415927f },
-    { (char**)lroom_obj_infoB3, 6, 13, -1.5707964f },
-    { (char**)lroom_obj_infoB4, 6, 15, 0.0f },
-    { (char**)lroom_obj_infoB5, 1, 17, 3.1415927f },
-    { (char**)lroom_obj_infoB5, 1, 18, 0.0f },
-    { (char**)lroom_obj_infoB5, 1, 24, -1.5707964f },
-    { (char**)lroom_obj_infoB5, 1, 20, 1.5707964f },
-    { (char**)lroom_obj_infoB6, 1, 33, 3.1415927f },
-    { (char**)lroom_obj_infoB6, 1, 34, 0.0f },
-    { (char**)lroom_obj_infoB6, 1, 40, -1.5707964f },
-    { (char**)lroom_obj_infoB6, 1, 36, 1.5707964f },
+    { lroom_obj_infoB0, 7, 1, 3.1415927f },
+    { lroom_obj_infoB0, 7, 2, 0.0f },
+    { lroom_obj_infoB0, 7, 8, -1.5707964f },
+    { lroom_obj_infoB0, 7, 4, 1.5707964f },
+    { lroom_obj_infoB1, 7, 3, 0.0f },
+    { lroom_obj_infoB1, 7, 12, 1.5707964f },
+    { lroom_obj_infoB2, 7, 9, -1.5707964f },
+    { lroom_obj_infoB2, 7, 10, 0.0f },
+    { lroom_obj_infoB2, 7, 6, 1.5707964f },
+    { lroom_obj_infoB2, 7, 5, 3.1415927f },
+    { lroom_obj_infoB3, 6, 11, 0.0f },
+    { lroom_obj_infoB3, 6, 14, 1.5707964f },
+    { lroom_obj_infoB3, 6, 7, 3.1415927f },
+    { lroom_obj_infoB3, 6, 13, -1.5707964f },
+    { lroom_obj_infoB4, 6, 15, 0.0f },
+    { lroom_obj_infoB5, 1, 17, 3.1415927f },
+    { lroom_obj_infoB5, 1, 18, 0.0f },
+    { lroom_obj_infoB5, 1, 24, -1.5707964f },
+    { lroom_obj_infoB5, 1, 20, 1.5707964f },
+    { lroom_obj_infoB6, 1, 33, 3.1415927f },
+    { lroom_obj_infoB6, 1, 34, 0.0f },
+    { lroom_obj_infoB6, 1, 40, -1.5707964f },
+    { lroom_obj_infoB6, 1, 36, 1.5707964f },
 };
 ROOM_INFO lroom_infoB_2[23] = {
-    { (char**)lroom_obj_infoB0_2, 12, 1, 3.1415927f },
-    { (char**)lroom_obj_infoB0_2, 12, 2, 0.0f },
-    { (char**)lroom_obj_infoB0_2, 12, 8, -1.5707964f },
-    { (char**)lroom_obj_infoB0_2, 12, 4, 1.5707964f },
-    { (char**)lroom_obj_infoB1_2, 10, 3, 0.0f },
-    { (char**)lroom_obj_infoB1_2, 10, 12, 1.5707964f },
-    { (char**)lroom_obj_infoB2_2, 16, 9, -1.5707964f },
-    { (char**)lroom_obj_infoB2_2, 16, 10, 0.0f },
-    { (char**)lroom_obj_infoB2_2, 16, 6, 1.5707964f },
-    { (char**)lroom_obj_infoB2_2, 16, 5, 3.1415927f },
-    { (char**)lroom_obj_infoB3_2, 11, 11, 0.0f },
-    { (char**)lroom_obj_infoB3_2, 11, 14, 1.5707964f },
-    { (char**)lroom_obj_infoB3_2, 11, 7, 3.1415927f },
-    { (char**)lroom_obj_infoB3_2, 11, 13, -1.5707964f },
-    { (char**)lroom_obj_infoB4_2, 10, 15, 0.0f },
-    { (char**)lroom_obj_infoB5, 1, 17, 3.1415927f },
-    { (char**)lroom_obj_infoB5, 1, 18, 0.0f },
-    { (char**)lroom_obj_infoB5, 1, 24, -1.5707964f },
-    { (char**)lroom_obj_infoB5, 1, 20, 1.5707964f },
-    { (char**)lroom_obj_infoB6, 1, 33, 3.1415927f },
-    { (char**)lroom_obj_infoB6, 1, 34, 0.0f },
-    { (char**)lroom_obj_infoB6, 1, 40, -1.5707964f },
-    { (char**)lroom_obj_infoB6, 1, 36, 1.5707964f },
+    { lroom_obj_infoB0_2, 12, 1, 3.1415927f },
+    { lroom_obj_infoB0_2, 12, 2, 0.0f },
+    { lroom_obj_infoB0_2, 12, 8, -1.5707964f },
+    { lroom_obj_infoB0_2, 12, 4, 1.5707964f },
+    { lroom_obj_infoB1_2, 10, 3, 0.0f },
+    { lroom_obj_infoB1_2, 10, 12, 1.5707964f },
+    { lroom_obj_infoB2_2, 16, 9, -1.5707964f },
+    { lroom_obj_infoB2_2, 16, 10, 0.0f },
+    { lroom_obj_infoB2_2, 16, 6, 1.5707964f },
+    { lroom_obj_infoB2_2, 16, 5, 3.1415927f },
+    { lroom_obj_infoB3_2, 11, 11, 0.0f },
+    { lroom_obj_infoB3_2, 11, 14, 1.5707964f },
+    { lroom_obj_infoB3_2, 11, 7, 3.1415927f },
+    { lroom_obj_infoB3_2, 11, 13, -1.5707964f },
+    { lroom_obj_infoB4_2, 10, 15, 0.0f },
+    { lroom_obj_infoB5, 1, 17, 3.1415927f },
+    { lroom_obj_infoB5, 1, 18, 0.0f },
+    { lroom_obj_infoB5, 1, 24, -1.5707964f },
+    { lroom_obj_infoB5, 1, 20, 1.5707964f },
+    { lroom_obj_infoB6, 1, 33, 3.1415927f },
+    { lroom_obj_infoB6, 1, 34, 0.0f },
+    { lroom_obj_infoB6, 1, 40, -1.5707964f },
+    { lroom_obj_infoB6, 1, 36, 1.5707964f },
 };
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoC0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoC1);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoC2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoC3);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoC4);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoC5);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoC6);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoC0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoC1);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoC2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoC3);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoC4);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", mroom_obj_infoC5);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", mroom_obj_infoC6);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoC0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoC1);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoC2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoC3);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoC4);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lroom_obj_infoC5);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lroom_obj_infoC6);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoC0_2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoC1_2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoC2_2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoC3_2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoC4_2);
+char* sroom_obj_infoC0[5] = { "ANM_sd3s0n00", "ANM_sd3s0n01", "ANM_sd3s0n30", "ANM_sd3s0n40", "ANM_sd3s0n80" };
+char* sroom_obj_infoC1[5] = { "ANM_sd3s1n00", "ANM_sd3s1n01", "ANM_sd3s1n30", "ANM_sd3s1n40", "ANM_sd3s1n80" };
+char* sroom_obj_infoC2[5] = { "ANM_sd3s2n00", "ANM_sd3s2n01", "ANM_sd3s2n30", "ANM_sd3s2n40", "ANM_sd3s2n80" };
+char* sroom_obj_infoC3[4] = { "ANM_sd3s3n00", "ANM_sd3s3n30", "ANM_sd3s3n40", "ANM_sd3s3n80" };
+char* sroom_obj_infoC4[4] = { "ANM_sd3s4n00", "ANM_sd3s4n01", "ANM_sd3s4n40", "ANM_sd3s4n80" };
+char* sroom_obj_infoC5[1] = { "ANM_sd3s5n00" };
+char* sroom_obj_infoC6[1] = { "ANM_sd3s6n00" };
+char* mroom_obj_infoC0[7] = { "ANM_sd3m0n00", "ANM_sd3m0n01", "ANM_sd3m0n30", "ANM_sd3m0n40", "ANM_sd3m0n50", "ANM_sd3m0n60", "ANM_sd3m0n99" };
+char* mroom_obj_infoC1[8] = { "ANM_sd3m1n00", "ANM_sd3m1n01", "ANM_sd3m1n30", "ANM_sd3m1n40", "ANM_sd3m1n41", "ANM_sd3m1n50", "ANM_sd3m1n60", "ANM_sd3m1n99" };
+char* mroom_obj_infoC2[8] = { "ANM_sd3m2n00", "ANM_sd3m2n01", "ANM_sd3m2n02", "ANM_sd3m2n30", "ANM_sd3m2n40", "ANM_sd3m2n50", "ANM_sd3m2n60", "ANM_sd3m2n99" };
+char* mroom_obj_infoC3[7] = { "ANM_sd3m3n00", "ANM_sd3m3n01", "ANM_sd3m3n30", "ANM_sd3m3n40", "ANM_sd3m3n50", "ANM_sd3m3n60", "ANM_sd3m3n99" };
+char* mroom_obj_infoC4[7] = { "ANM_sd3m4n00", "ANM_sd3m4n01", "ANM_sd3m4n30", "ANM_sd3m4n31", "ANM_sd3m4n50", "ANM_sd3m4n60", "ANM_sd3m4n99" };
+char* mroom_obj_infoC5[1] = { "ANM_sd3m5n00" };
+char* mroom_obj_infoC6[1] = { "ANM_sd3m6n00" };
+char* lroom_obj_infoC0[7] = { "ANM_sd3l0n00", "ANM_sd3l0n01", "ANM_sd3l0n30", "ANM_sd3l0n40", "ANM_sd3l0n41", "ANM_sd3l0n50", "ANM_sd3l0n60" };
+char* lroom_obj_infoC1[7] = { "ANM_sd3l1n00", "ANM_sd3l1n01", "ANM_sd3l1n30", "ANM_sd3l1n31", "ANM_sd3l1n40", "ANM_sd3l1n50", "ANM_sd3l1n60" };
+char* lroom_obj_infoC2[7] = { "ANM_sd3l2n00", "ANM_sd3l2n01", "ANM_sd3l2n30", "ANM_sd3l2n40", "ANM_sd3l2n41", "ANM_sd3l2n50", "ANM_sd3l2n60" };
+char* lroom_obj_infoC3[6] = { "ANM_sd3l3n00", "ANM_sd3l3n01", "ANM_sd3l3n30", "ANM_sd3l3n40", "ANM_sd3l3n50", "ANM_sd3l3n60" };
+char* lroom_obj_infoC4[6] = { "ANM_sd3l4n00", "ANM_sd3l4n01", "ANM_sd3l4n30", "ANM_sd3l4n40", "ANM_sd3l4n50", "ANM_sd3l4n60" };
+char* lroom_obj_infoC5[1] = { "ANM_sd3l5n00" };
+char* lroom_obj_infoC6[1] = { "ANM_sd3l6n00" };
+char* lroom_obj_infoC0_2[12] = {
+    "ANM_sd3l0n00",
+    "ANM_sd3l0n01",
+    "ANM_sd3l0n30",
+    "ANM_sd3l0n40",
+    "ANM_sd3l0n41",
+    "ANM_sd3l0n50",
+    "ANM_sd3l0n60",
+    "ANM_sd3l0n01",
+    "ANM_sd3l0n30",
+    "ANM_sd3l0n40",
+    "ANM_sd3l0n41",
+    "ANM_sd3l0n50",
+};
+char* lroom_obj_infoC1_2[10] = {
+    "ANM_sd3l1n00",
+    "ANM_sd3l1n01",
+    "ANM_sd3l1n30",
+    "ANM_sd3l1n31",
+    "ANM_sd3l1n40",
+    "ANM_sd3l1n50",
+    "ANM_sd3l1n60",
+    "ANM_sd3l1n01",
+    "ANM_sd3l1n30",
+    "ANM_sd3l1n31",
+};
+char* lroom_obj_infoC2_2[13] = {
+    "ANM_sd3l2n00",
+    "ANM_sd3l2n01",
+    "ANM_sd3l2n30",
+    "ANM_sd3l2n40",
+    "ANM_sd3l2n41",
+    "ANM_sd3l2n50",
+    "ANM_sd3l2n60",
+    "ANM_sd3l2n00",
+    "ANM_sd3l2n30",
+    "ANM_sd3l2n40",
+    "ANM_sd3l2n41",
+    "ANM_sd3l2n50",
+    "ANM_sd3l2n60",
+};
+char* lroom_obj_infoC3_2[11] = {
+    "ANM_sd3l3n00",
+    "ANM_sd3l3n01",
+    "ANM_sd3l3n30",
+    "ANM_sd3l3n40",
+    "ANM_sd3l3n50",
+    "ANM_sd3l3n60",
+    "ANM_sd3l3n00",
+    "ANM_sd3l3n30",
+    "ANM_sd3l3n40",
+    "ANM_sd3l3n50",
+    "ANM_sd3l3n60",
+};
+char* lroom_obj_infoC4_2[10] = {
+    "ANM_sd3l4n00",
+    "ANM_sd3l4n01",
+    "ANM_sd3l4n30",
+    "ANM_sd3l4n40",
+    "ANM_sd3l4n50",
+    "ANM_sd3l4n60",
+    "ANM_sd3l4n00",
+    "ANM_sd3l4n40",
+    "ANM_sd3l4n50",
+    "ANM_sd3l4n60",
+};
 ROOM_INFO sroom_infoC[23] = {
-    { (char**)sroom_obj_infoC0, 5, 1, 3.1415927f },
-    { (char**)sroom_obj_infoC0, 5, 2, 0.0f },
-    { (char**)sroom_obj_infoC0, 5, 8, -1.5707964f },
-    { (char**)sroom_obj_infoC0, 5, 4, 1.5707964f },
-    { (char**)sroom_obj_infoC1, 5, 3, 0.0f },
-    { (char**)sroom_obj_infoC1, 5, 12, 1.5707964f },
-    { (char**)sroom_obj_infoC2, 5, 9, -1.5707964f },
-    { (char**)sroom_obj_infoC2, 5, 10, 0.0f },
-    { (char**)sroom_obj_infoC2, 5, 6, 1.5707964f },
-    { (char**)sroom_obj_infoC2, 5, 5, 3.1415927f },
-    { (char**)sroom_obj_infoC3, 4, 11, 0.0f },
-    { (char**)sroom_obj_infoC3, 4, 14, 1.5707964f },
-    { (char**)sroom_obj_infoC3, 4, 7, 3.1415927f },
-    { (char**)sroom_obj_infoC3, 4, 13, -1.5707964f },
-    { (char**)sroom_obj_infoC4, 4, 15, 0.0f },
-    { (char**)sroom_obj_infoC5, 1, 17, 3.1415927f },
-    { (char**)sroom_obj_infoC5, 1, 18, 0.0f },
-    { (char**)sroom_obj_infoC5, 1, 24, -1.5707964f },
-    { (char**)sroom_obj_infoC5, 1, 20, 1.5707964f },
-    { (char**)sroom_obj_infoC6, 1, 33, 3.1415927f },
-    { (char**)sroom_obj_infoC6, 1, 34, 0.0f },
-    { (char**)sroom_obj_infoC6, 1, 40, -1.5707964f },
-    { (char**)sroom_obj_infoC6, 1, 36, 1.5707964f },
+    { sroom_obj_infoC0, 5, 1, 3.1415927f },
+    { sroom_obj_infoC0, 5, 2, 0.0f },
+    { sroom_obj_infoC0, 5, 8, -1.5707964f },
+    { sroom_obj_infoC0, 5, 4, 1.5707964f },
+    { sroom_obj_infoC1, 5, 3, 0.0f },
+    { sroom_obj_infoC1, 5, 12, 1.5707964f },
+    { sroom_obj_infoC2, 5, 9, -1.5707964f },
+    { sroom_obj_infoC2, 5, 10, 0.0f },
+    { sroom_obj_infoC2, 5, 6, 1.5707964f },
+    { sroom_obj_infoC2, 5, 5, 3.1415927f },
+    { sroom_obj_infoC3, 4, 11, 0.0f },
+    { sroom_obj_infoC3, 4, 14, 1.5707964f },
+    { sroom_obj_infoC3, 4, 7, 3.1415927f },
+    { sroom_obj_infoC3, 4, 13, -1.5707964f },
+    { sroom_obj_infoC4, 4, 15, 0.0f },
+    { sroom_obj_infoC5, 1, 17, 3.1415927f },
+    { sroom_obj_infoC5, 1, 18, 0.0f },
+    { sroom_obj_infoC5, 1, 24, -1.5707964f },
+    { sroom_obj_infoC5, 1, 20, 1.5707964f },
+    { sroom_obj_infoC6, 1, 33, 3.1415927f },
+    { sroom_obj_infoC6, 1, 34, 0.0f },
+    { sroom_obj_infoC6, 1, 40, -1.5707964f },
+    { sroom_obj_infoC6, 1, 36, 1.5707964f },
 };
 ROOM_INFO mroom_infoC[23] = {
-    { (char**)mroom_obj_infoC0, 7, 1, 3.1415927f },
-    { (char**)mroom_obj_infoC0, 7, 2, 0.0f },
-    { (char**)mroom_obj_infoC0, 7, 8, -1.5707964f },
-    { (char**)mroom_obj_infoC0, 7, 4, 1.5707964f },
-    { (char**)mroom_obj_infoC1, 8, 3, 0.0f },
-    { (char**)mroom_obj_infoC1, 8, 12, 1.5707964f },
-    { (char**)mroom_obj_infoC2, 8, 9, -1.5707964f },
-    { (char**)mroom_obj_infoC2, 8, 10, 0.0f },
-    { (char**)mroom_obj_infoC2, 8, 6, 1.5707964f },
-    { (char**)mroom_obj_infoC2, 8, 5, 3.1415927f },
-    { (char**)mroom_obj_infoC3, 7, 11, 0.0f },
-    { (char**)mroom_obj_infoC3, 7, 14, 1.5707964f },
-    { (char**)mroom_obj_infoC3, 7, 7, 3.1415927f },
-    { (char**)mroom_obj_infoC3, 7, 13, -1.5707964f },
-    { (char**)mroom_obj_infoC4, 7, 15, 0.0f },
-    { (char**)mroom_obj_infoC5, 1, 17, 3.1415927f },
-    { (char**)mroom_obj_infoC5, 1, 18, 0.0f },
-    { (char**)mroom_obj_infoC5, 1, 24, -1.5707964f },
-    { (char**)mroom_obj_infoC5, 1, 20, 1.5707964f },
-    { (char**)mroom_obj_infoC6, 1, 33, 3.1415927f },
-    { (char**)mroom_obj_infoC6, 1, 34, 0.0f },
-    { (char**)mroom_obj_infoC6, 1, 40, -1.5707964f },
-    { (char**)mroom_obj_infoC6, 1, 36, 1.5707964f },
+    { mroom_obj_infoC0, 7, 1, 3.1415927f },
+    { mroom_obj_infoC0, 7, 2, 0.0f },
+    { mroom_obj_infoC0, 7, 8, -1.5707964f },
+    { mroom_obj_infoC0, 7, 4, 1.5707964f },
+    { mroom_obj_infoC1, 8, 3, 0.0f },
+    { mroom_obj_infoC1, 8, 12, 1.5707964f },
+    { mroom_obj_infoC2, 8, 9, -1.5707964f },
+    { mroom_obj_infoC2, 8, 10, 0.0f },
+    { mroom_obj_infoC2, 8, 6, 1.5707964f },
+    { mroom_obj_infoC2, 8, 5, 3.1415927f },
+    { mroom_obj_infoC3, 7, 11, 0.0f },
+    { mroom_obj_infoC3, 7, 14, 1.5707964f },
+    { mroom_obj_infoC3, 7, 7, 3.1415927f },
+    { mroom_obj_infoC3, 7, 13, -1.5707964f },
+    { mroom_obj_infoC4, 7, 15, 0.0f },
+    { mroom_obj_infoC5, 1, 17, 3.1415927f },
+    { mroom_obj_infoC5, 1, 18, 0.0f },
+    { mroom_obj_infoC5, 1, 24, -1.5707964f },
+    { mroom_obj_infoC5, 1, 20, 1.5707964f },
+    { mroom_obj_infoC6, 1, 33, 3.1415927f },
+    { mroom_obj_infoC6, 1, 34, 0.0f },
+    { mroom_obj_infoC6, 1, 40, -1.5707964f },
+    { mroom_obj_infoC6, 1, 36, 1.5707964f },
 };
 ROOM_INFO lroom_infoC[23] = {
-    { (char**)lroom_obj_infoC0, 7, 1, 3.1415927f },
-    { (char**)lroom_obj_infoC0, 7, 2, 0.0f },
-    { (char**)lroom_obj_infoC0, 7, 8, -1.5707964f },
-    { (char**)lroom_obj_infoC0, 7, 4, 1.5707964f },
-    { (char**)lroom_obj_infoC1, 7, 3, 0.0f },
-    { (char**)lroom_obj_infoC1, 7, 12, 1.5707964f },
-    { (char**)lroom_obj_infoC2, 7, 9, -1.5707964f },
-    { (char**)lroom_obj_infoC2, 7, 10, 0.0f },
-    { (char**)lroom_obj_infoC2, 7, 6, 1.5707964f },
-    { (char**)lroom_obj_infoC2, 7, 5, 3.1415927f },
-    { (char**)lroom_obj_infoC3, 6, 11, 0.0f },
-    { (char**)lroom_obj_infoC3, 6, 14, 1.5707964f },
-    { (char**)lroom_obj_infoC3, 6, 7, 3.1415927f },
-    { (char**)lroom_obj_infoC3, 6, 13, -1.5707964f },
-    { (char**)lroom_obj_infoC4, 6, 15, 0.0f },
-    { (char**)lroom_obj_infoC5, 1, 17, 3.1415927f },
-    { (char**)lroom_obj_infoC5, 1, 18, 0.0f },
-    { (char**)lroom_obj_infoC5, 1, 24, -1.5707964f },
-    { (char**)lroom_obj_infoC5, 1, 20, 1.5707964f },
-    { (char**)lroom_obj_infoC6, 1, 33, 3.1415927f },
-    { (char**)lroom_obj_infoC6, 1, 34, 0.0f },
-    { (char**)lroom_obj_infoC6, 1, 40, -1.5707964f },
-    { (char**)lroom_obj_infoC6, 1, 36, 1.5707964f },
+    { lroom_obj_infoC0, 7, 1, 3.1415927f },
+    { lroom_obj_infoC0, 7, 2, 0.0f },
+    { lroom_obj_infoC0, 7, 8, -1.5707964f },
+    { lroom_obj_infoC0, 7, 4, 1.5707964f },
+    { lroom_obj_infoC1, 7, 3, 0.0f },
+    { lroom_obj_infoC1, 7, 12, 1.5707964f },
+    { lroom_obj_infoC2, 7, 9, -1.5707964f },
+    { lroom_obj_infoC2, 7, 10, 0.0f },
+    { lroom_obj_infoC2, 7, 6, 1.5707964f },
+    { lroom_obj_infoC2, 7, 5, 3.1415927f },
+    { lroom_obj_infoC3, 6, 11, 0.0f },
+    { lroom_obj_infoC3, 6, 14, 1.5707964f },
+    { lroom_obj_infoC3, 6, 7, 3.1415927f },
+    { lroom_obj_infoC3, 6, 13, -1.5707964f },
+    { lroom_obj_infoC4, 6, 15, 0.0f },
+    { lroom_obj_infoC5, 1, 17, 3.1415927f },
+    { lroom_obj_infoC5, 1, 18, 0.0f },
+    { lroom_obj_infoC5, 1, 24, -1.5707964f },
+    { lroom_obj_infoC5, 1, 20, 1.5707964f },
+    { lroom_obj_infoC6, 1, 33, 3.1415927f },
+    { lroom_obj_infoC6, 1, 34, 0.0f },
+    { lroom_obj_infoC6, 1, 40, -1.5707964f },
+    { lroom_obj_infoC6, 1, 36, 1.5707964f },
 };
 ROOM_INFO lroom_infoC_2[23] = {
-    { (char**)lroom_obj_infoC0_2, 12, 1, 3.1415927f },
-    { (char**)lroom_obj_infoC0_2, 12, 2, 0.0f },
-    { (char**)lroom_obj_infoC0_2, 12, 8, -1.5707964f },
-    { (char**)lroom_obj_infoC0_2, 12, 4, 1.5707964f },
-    { (char**)lroom_obj_infoC1_2, 10, 3, 0.0f },
-    { (char**)lroom_obj_infoC1_2, 10, 12, 1.5707964f },
-    { (char**)lroom_obj_infoC2_2, 13, 9, -1.5707964f },
-    { (char**)lroom_obj_infoC2_2, 13, 10, 0.0f },
-    { (char**)lroom_obj_infoC2_2, 13, 6, 1.5707964f },
-    { (char**)lroom_obj_infoC2_2, 13, 5, 3.1415927f },
-    { (char**)lroom_obj_infoC3_2, 11, 11, 0.0f },
-    { (char**)lroom_obj_infoC3_2, 11, 14, 1.5707964f },
-    { (char**)lroom_obj_infoC3_2, 11, 7, 3.1415927f },
-    { (char**)lroom_obj_infoC3_2, 11, 13, -1.5707964f },
-    { (char**)lroom_obj_infoC4_2, 10, 15, 0.0f },
-    { (char**)lroom_obj_infoC5, 1, 17, 3.1415927f },
-    { (char**)lroom_obj_infoC5, 1, 18, 0.0f },
-    { (char**)lroom_obj_infoC5, 1, 24, -1.5707964f },
-    { (char**)lroom_obj_infoC5, 1, 20, 1.5707964f },
-    { (char**)lroom_obj_infoC6, 1, 33, 3.1415927f },
-    { (char**)lroom_obj_infoC6, 1, 34, 0.0f },
-    { (char**)lroom_obj_infoC6, 1, 40, -1.5707964f },
-    { (char**)lroom_obj_infoC6, 1, 36, 1.5707964f },
+    { lroom_obj_infoC0_2, 12, 1, 3.1415927f },
+    { lroom_obj_infoC0_2, 12, 2, 0.0f },
+    { lroom_obj_infoC0_2, 12, 8, -1.5707964f },
+    { lroom_obj_infoC0_2, 12, 4, 1.5707964f },
+    { lroom_obj_infoC1_2, 10, 3, 0.0f },
+    { lroom_obj_infoC1_2, 10, 12, 1.5707964f },
+    { lroom_obj_infoC2_2, 13, 9, -1.5707964f },
+    { lroom_obj_infoC2_2, 13, 10, 0.0f },
+    { lroom_obj_infoC2_2, 13, 6, 1.5707964f },
+    { lroom_obj_infoC2_2, 13, 5, 3.1415927f },
+    { lroom_obj_infoC3_2, 11, 11, 0.0f },
+    { lroom_obj_infoC3_2, 11, 14, 1.5707964f },
+    { lroom_obj_infoC3_2, 11, 7, 3.1415927f },
+    { lroom_obj_infoC3_2, 11, 13, -1.5707964f },
+    { lroom_obj_infoC4_2, 10, 15, 0.0f },
+    { lroom_obj_infoC5, 1, 17, 3.1415927f },
+    { lroom_obj_infoC5, 1, 18, 0.0f },
+    { lroom_obj_infoC5, 1, 24, -1.5707964f },
+    { lroom_obj_infoC5, 1, 20, 1.5707964f },
+    { lroom_obj_infoC6, 1, 33, 3.1415927f },
+    { lroom_obj_infoC6, 1, 34, 0.0f },
+    { lroom_obj_infoC6, 1, 40, -1.5707964f },
+    { lroom_obj_infoC6, 1, 36, 1.5707964f },
 };
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoX0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoX1);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoX2);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoX3);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoX4);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoX5);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoX6);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoX0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoX1);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoX2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoX3);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoX4);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", mroom_obj_infoX5);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", mroom_obj_infoX6);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoX0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoX1);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoX2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoX3);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoX4);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lroom_obj_infoX5);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lroom_obj_infoX6);
+char* sroom_obj_infoX0[6] = { "ANM_sd4s0n00", "ANM_sd4s0n01", "ANM_sd4s0n02", "ANM_sd4s0n03", "ANM_sd4s0n04", "ANM_sd4s0n05" };
+char* sroom_obj_infoX1[2] = { "ANM_sd4s1n00", "ANM_sd4s1n01" };
+char* sroom_obj_infoX2[2] = { "ANM_sd4s2n00", "ANM_sd4s2n01" };
+char* sroom_obj_infoX3[2] = { "ANM_sd4s3n00", "ANM_sd4s3n01" };
+char* sroom_obj_infoX4[2] = { "ANM_sd4s4n00", "ANM_sd4s4n01" };
+char* sroom_obj_infoX5[1] = { "ANM_sd4s0n00" };
+char* sroom_obj_infoX6[1] = { "ANM_sd4s6n00" };
+char* mroom_obj_infoX0[4] = { "ANM_sd4m0n00", "ANM_sd4m0n01", "ANM_sd4m0n02", "ANM_sd4m0n03" };
+char* mroom_obj_infoX1[3] = { "ANM_sd4m1n00", "ANM_sd4m1n01", "ANM_sd4m1n30" };
+char* mroom_obj_infoX2[3] = { "ANM_sd4m2n00", "ANM_sd4m2n01", "ANM_sd4m2n30" };
+char* mroom_obj_infoX3[3] = { "ANM_sd4m3n00", "ANM_sd4m3n01", "ANM_sd4m3n30" };
+char* mroom_obj_infoX4[3] = { "ANM_sd4m4n00", "ANM_sd4m4n01", "ANM_sd4m4n30" };
+char* mroom_obj_infoX5[1] = { "ANM_sd4m0n00" };
+char* mroom_obj_infoX6[1] = { "ANM_sd4m6n00" };
+char* lroom_obj_infoX0[4] = { "ANM_sd4l0n00", "ANM_sd4l0n01", "ANM_sd4l0n30", "ANM_sd4l0n31" };
+char* lroom_obj_infoX1[3] = { "ANM_sd4l1n00", "ANM_sd4l1n30", "ANM_sd4l1n31" };
+char* lroom_obj_infoX2[3] = { "ANM_sd4l2n00", "ANM_sd4l2n30", "ANM_sd4l2n31" };
+char* lroom_obj_infoX3[3] = { "ANM_sd4l3n00", "ANM_sd4l3n30", "ANM_sd4l3n31" };
+char* lroom_obj_infoX4[3] = { "ANM_sd4l4n00", "ANM_sd4l4n30", "ANM_sd4l4n31" };
+char* lroom_obj_infoX5[1] = { "ANM_sd4l0n00" };
+char* lroom_obj_infoX6[1] = { "ANM_sd4l6n00" };
 ROOM_INFO sroom_infoX[23] = {
-    { (char**)sroom_obj_infoX0, 6, 1, 3.1415927f },
-    { (char**)sroom_obj_infoX0, 6, 2, 0.0f },
-    { (char**)sroom_obj_infoX0, 6, 8, -1.5707964f },
-    { (char**)sroom_obj_infoX0, 6, 4, 1.5707964f },
-    { (char**)sroom_obj_infoX1, 2, 3, 0.0f },
-    { (char**)sroom_obj_infoX1, 2, 12, 1.5707964f },
-    { (char**)sroom_obj_infoX2, 2, 9, -1.5707964f },
-    { (char**)sroom_obj_infoX2, 2, 10, 0.0f },
-    { (char**)sroom_obj_infoX2, 2, 6, 1.5707964f },
-    { (char**)sroom_obj_infoX2, 2, 5, 3.1415927f },
-    { (char**)sroom_obj_infoX3, 2, 11, 0.0f },
-    { (char**)sroom_obj_infoX3, 2, 14, 1.5707964f },
-    { (char**)sroom_obj_infoX3, 2, 7, 3.1415927f },
-    { (char**)sroom_obj_infoX3, 2, 13, -1.5707964f },
-    { (char**)sroom_obj_infoX4, 2, 15, 0.0f },
-    { (char**)sroom_obj_infoX5, 1, 17, 3.1415927f },
-    { (char**)sroom_obj_infoX5, 1, 18, 0.0f },
-    { (char**)sroom_obj_infoX5, 1, 24, -1.5707964f },
-    { (char**)sroom_obj_infoX5, 1, 20, 1.5707964f },
-    { (char**)sroom_obj_infoX6, 1, 33, 3.1415927f },
-    { (char**)sroom_obj_infoX6, 1, 34, 0.0f },
-    { (char**)sroom_obj_infoX6, 1, 40, -1.5707964f },
-    { (char**)sroom_obj_infoX6, 1, 36, 1.5707964f },
+    { sroom_obj_infoX0, 6, 1, 3.1415927f },
+    { sroom_obj_infoX0, 6, 2, 0.0f },
+    { sroom_obj_infoX0, 6, 8, -1.5707964f },
+    { sroom_obj_infoX0, 6, 4, 1.5707964f },
+    { sroom_obj_infoX1, 2, 3, 0.0f },
+    { sroom_obj_infoX1, 2, 12, 1.5707964f },
+    { sroom_obj_infoX2, 2, 9, -1.5707964f },
+    { sroom_obj_infoX2, 2, 10, 0.0f },
+    { sroom_obj_infoX2, 2, 6, 1.5707964f },
+    { sroom_obj_infoX2, 2, 5, 3.1415927f },
+    { sroom_obj_infoX3, 2, 11, 0.0f },
+    { sroom_obj_infoX3, 2, 14, 1.5707964f },
+    { sroom_obj_infoX3, 2, 7, 3.1415927f },
+    { sroom_obj_infoX3, 2, 13, -1.5707964f },
+    { sroom_obj_infoX4, 2, 15, 0.0f },
+    { sroom_obj_infoX5, 1, 17, 3.1415927f },
+    { sroom_obj_infoX5, 1, 18, 0.0f },
+    { sroom_obj_infoX5, 1, 24, -1.5707964f },
+    { sroom_obj_infoX5, 1, 20, 1.5707964f },
+    { sroom_obj_infoX6, 1, 33, 3.1415927f },
+    { sroom_obj_infoX6, 1, 34, 0.0f },
+    { sroom_obj_infoX6, 1, 40, -1.5707964f },
+    { sroom_obj_infoX6, 1, 36, 1.5707964f },
 };
 ROOM_INFO mroom_infoX[23] = {
-    { (char**)mroom_obj_infoX0, 4, 1, 3.1415927f },
-    { (char**)mroom_obj_infoX0, 4, 2, 0.0f },
-    { (char**)mroom_obj_infoX0, 4, 8, -1.5707964f },
-    { (char**)mroom_obj_infoX0, 4, 4, 1.5707964f },
-    { (char**)mroom_obj_infoX1, 3, 3, 0.0f },
-    { (char**)mroom_obj_infoX1, 3, 12, 1.5707964f },
-    { (char**)mroom_obj_infoX2, 3, 9, -1.5707964f },
-    { (char**)mroom_obj_infoX2, 3, 10, 0.0f },
-    { (char**)mroom_obj_infoX2, 3, 6, 1.5707964f },
-    { (char**)mroom_obj_infoX2, 3, 5, 3.1415927f },
-    { (char**)mroom_obj_infoX3, 3, 11, 0.0f },
-    { (char**)mroom_obj_infoX3, 3, 14, 1.5707964f },
-    { (char**)mroom_obj_infoX3, 3, 7, 3.1415927f },
-    { (char**)mroom_obj_infoX3, 3, 13, -1.5707964f },
-    { (char**)mroom_obj_infoX4, 3, 15, 0.0f },
-    { (char**)mroom_obj_infoX5, 1, 17, 3.1415927f },
-    { (char**)mroom_obj_infoX5, 1, 18, 0.0f },
-    { (char**)mroom_obj_infoX5, 1, 24, -1.5707964f },
-    { (char**)mroom_obj_infoX5, 1, 20, 1.5707964f },
-    { (char**)mroom_obj_infoX6, 1, 33, 3.1415927f },
-    { (char**)mroom_obj_infoX6, 1, 34, 0.0f },
-    { (char**)mroom_obj_infoX6, 1, 40, -1.5707964f },
-    { (char**)mroom_obj_infoX6, 1, 36, 1.5707964f },
+    { mroom_obj_infoX0, 4, 1, 3.1415927f },
+    { mroom_obj_infoX0, 4, 2, 0.0f },
+    { mroom_obj_infoX0, 4, 8, -1.5707964f },
+    { mroom_obj_infoX0, 4, 4, 1.5707964f },
+    { mroom_obj_infoX1, 3, 3, 0.0f },
+    { mroom_obj_infoX1, 3, 12, 1.5707964f },
+    { mroom_obj_infoX2, 3, 9, -1.5707964f },
+    { mroom_obj_infoX2, 3, 10, 0.0f },
+    { mroom_obj_infoX2, 3, 6, 1.5707964f },
+    { mroom_obj_infoX2, 3, 5, 3.1415927f },
+    { mroom_obj_infoX3, 3, 11, 0.0f },
+    { mroom_obj_infoX3, 3, 14, 1.5707964f },
+    { mroom_obj_infoX3, 3, 7, 3.1415927f },
+    { mroom_obj_infoX3, 3, 13, -1.5707964f },
+    { mroom_obj_infoX4, 3, 15, 0.0f },
+    { mroom_obj_infoX5, 1, 17, 3.1415927f },
+    { mroom_obj_infoX5, 1, 18, 0.0f },
+    { mroom_obj_infoX5, 1, 24, -1.5707964f },
+    { mroom_obj_infoX5, 1, 20, 1.5707964f },
+    { mroom_obj_infoX6, 1, 33, 3.1415927f },
+    { mroom_obj_infoX6, 1, 34, 0.0f },
+    { mroom_obj_infoX6, 1, 40, -1.5707964f },
+    { mroom_obj_infoX6, 1, 36, 1.5707964f },
 };
 ROOM_INFO lroom_infoX[23] = {
-    { (char**)lroom_obj_infoX0, 4, 1, 3.1415927f },
-    { (char**)lroom_obj_infoX0, 4, 2, 0.0f },
-    { (char**)lroom_obj_infoX0, 4, 8, -1.5707964f },
-    { (char**)lroom_obj_infoX0, 4, 4, 1.5707964f },
-    { (char**)lroom_obj_infoX1, 3, 3, 0.0f },
-    { (char**)lroom_obj_infoX1, 3, 12, 1.5707964f },
-    { (char**)lroom_obj_infoX2, 3, 9, -1.5707964f },
-    { (char**)lroom_obj_infoX2, 3, 10, 0.0f },
-    { (char**)lroom_obj_infoX2, 3, 6, 1.5707964f },
-    { (char**)lroom_obj_infoX2, 3, 5, 3.1415927f },
-    { (char**)lroom_obj_infoX3, 3, 11, 0.0f },
-    { (char**)lroom_obj_infoX3, 3, 14, 1.5707964f },
-    { (char**)lroom_obj_infoX3, 3, 7, 3.1415927f },
-    { (char**)lroom_obj_infoX3, 3, 13, -1.5707964f },
-    { (char**)lroom_obj_infoX4, 3, 15, 0.0f },
-    { (char**)lroom_obj_infoX5, 1, 17, 3.1415927f },
-    { (char**)lroom_obj_infoX5, 1, 18, 0.0f },
-    { (char**)lroom_obj_infoX5, 1, 24, -1.5707964f },
-    { (char**)lroom_obj_infoX5, 1, 20, 1.5707964f },
-    { (char**)lroom_obj_infoX6, 1, 33, 3.1415927f },
-    { (char**)lroom_obj_infoX6, 1, 34, 0.0f },
-    { (char**)lroom_obj_infoX6, 1, 40, -1.5707964f },
-    { (char**)lroom_obj_infoX6, 1, 36, 1.5707964f },
+    { lroom_obj_infoX0, 4, 1, 3.1415927f },
+    { lroom_obj_infoX0, 4, 2, 0.0f },
+    { lroom_obj_infoX0, 4, 8, -1.5707964f },
+    { lroom_obj_infoX0, 4, 4, 1.5707964f },
+    { lroom_obj_infoX1, 3, 3, 0.0f },
+    { lroom_obj_infoX1, 3, 12, 1.5707964f },
+    { lroom_obj_infoX2, 3, 9, -1.5707964f },
+    { lroom_obj_infoX2, 3, 10, 0.0f },
+    { lroom_obj_infoX2, 3, 6, 1.5707964f },
+    { lroom_obj_infoX2, 3, 5, 3.1415927f },
+    { lroom_obj_infoX3, 3, 11, 0.0f },
+    { lroom_obj_infoX3, 3, 14, 1.5707964f },
+    { lroom_obj_infoX3, 3, 7, 3.1415927f },
+    { lroom_obj_infoX3, 3, 13, -1.5707964f },
+    { lroom_obj_infoX4, 3, 15, 0.0f },
+    { lroom_obj_infoX5, 1, 17, 3.1415927f },
+    { lroom_obj_infoX5, 1, 18, 0.0f },
+    { lroom_obj_infoX5, 1, 24, -1.5707964f },
+    { lroom_obj_infoX5, 1, 20, 1.5707964f },
+    { lroom_obj_infoX6, 1, 33, 3.1415927f },
+    { lroom_obj_infoX6, 1, 34, 0.0f },
+    { lroom_obj_infoX6, 1, 40, -1.5707964f },
+    { lroom_obj_infoX6, 1, 36, 1.5707964f },
 };
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_info40);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_info41);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_info42);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_info43);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_info44);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_info45);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_info46);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_info40);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_info41);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_info42);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_info43);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_info44);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", mroom_obj_info45);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", mroom_obj_info46);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_info40);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_info41);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_info42);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_info43);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_info44);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lroom_obj_info45);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lroom_obj_info46);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_info40_2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_info41_2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_info42_2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_info43_2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_info44_2);
+char* sroom_obj_info40[5] = { "ANM_sd5s0n00", "ANM_sd5s0n01", "ANM_sd5s0n30", "ANM_sd5s0n40", "ANM_sd5s0n80" };
+char* sroom_obj_info41[5] = { "ANM_sd5s1n00", "ANM_sd5s1n01", "ANM_sd5s1n30", "ANM_sd5s1n40", "ANM_sd5s1n80" };
+char* sroom_obj_info42[5] = { "ANM_sd5s2n00", "ANM_sd5s2n01", "ANM_sd5s2n30", "ANM_sd5s2n40", "ANM_sd5s2n80" };
+char* sroom_obj_info43[4] = { "ANM_sd5s3n00", "ANM_sd5s3n01", "ANM_sd5s3n40", "ANM_sd5s3n80" };
+char* sroom_obj_info44[4] = { "ANM_sd5s4n00", "ANM_sd5s4n01", "ANM_sd5s4n40", "ANM_sd5s4n80" };
+char* sroom_obj_info45[1] = { "ANM_sd5s5n00" };
+char* sroom_obj_info46[1] = { "ANM_sd5s6n00" };
+char* mroom_obj_info40[7] = { "ANM_sd5m0n00", "ANM_sd5m0n01", "ANM_sd5m0n30", "ANM_sd5m0n31", "ANM_sd5m0n40", "ANM_sd5m0n70", "ANM_sd5m0n99" };
+char* mroom_obj_info41[8] = { "ANM_sd5m1n00", "ANM_sd5m1n01", "ANM_sd5m1n30", "ANM_sd5m1n31", "ANM_sd5m1n40", "ANM_sd5m1n41", "ANM_sd5m1n70", "ANM_sd5m1n99" };
+char* mroom_obj_info42[8] = { "ANM_sd5m2n00", "ANM_sd5m2n01", "ANM_sd5m2n02", "ANM_sd5m2n30", "ANM_sd5m2n31", "ANM_sd5m2n40", "ANM_sd5m2n70", "ANM_sd5m2n99" };
+char* mroom_obj_info43[7] = { "ANM_sd5m3n00", "ANM_sd5m3n01", "ANM_sd5m3n30", "ANM_sd5m3n31", "ANM_sd5m3n40", "ANM_sd5m3n70", "ANM_sd5m3n99" };
+char* mroom_obj_info44[7] = { "ANM_sd5m4n00", "ANM_sd5m4n01", "ANM_sd5m4n30", "ANM_sd5m4n31", "ANM_sd5m4n40", "ANM_sd5m4n70", "ANM_sd5m4n99" };
+char* mroom_obj_info45[1] = { "ANM_sd5m5n00" };
+char* mroom_obj_info46[1] = { "ANM_sd5m6n00" };
+char* lroom_obj_info40[7] = { "ANM_sd5l0n00", "ANM_sd5l0n01", "ANM_sd5l0n30", "ANM_sd5l0n31", "ANM_sd5l0n40", "ANM_sd5l0n41", "ANM_sd5l0n70" };
+char* lroom_obj_info41[7] = { "ANM_sd5l1n00", "ANM_sd5l1n01", "ANM_sd5l1n30", "ANM_sd5l1n31", "ANM_sd5l1n40", "ANM_sd5l1n41", "ANM_sd5l1n70" };
+char* lroom_obj_info42[7] = { "ANM_sd5l2n00", "ANM_sd5l2n01", "ANM_sd5l2n30", "ANM_sd5l2n31", "ANM_sd5l2n40", "ANM_sd5l2n41", "ANM_sd5l2n70" };
+char* lroom_obj_info43[6] = { "ANM_sd5l3n00", "ANM_sd5l3n01", "ANM_sd5l3n30", "ANM_sd5l3n31", "ANM_sd5l3n40", "ANM_sd5l3n70" };
+char* lroom_obj_info44[6] = { "ANM_sd5l4n00", "ANM_sd5l4n01", "ANM_sd5l4n30", "ANM_sd5l4n31", "ANM_sd5l4n40", "ANM_sd5l4n70" };
+char* lroom_obj_info45[1] = { "ANM_sd5l5n00" };
+char* lroom_obj_info46[1] = { "ANM_sd5l6n00" };
+char* lroom_obj_info40_2[12] = {
+    "ANM_sd5l0n00",
+    "ANM_sd5l0n01",
+    "ANM_sd5l0n30",
+    "ANM_sd5l0n31",
+    "ANM_sd5l0n40",
+    "ANM_sd5l0n41",
+    "ANM_sd5l0n70",
+    "ANM_sd5l0n01",
+    "ANM_sd5l0n30",
+    "ANM_sd5l0n31",
+    "ANM_sd5l0n40",
+    "ANM_sd5l0n41",
+};
+char* lroom_obj_info41_2[10] = {
+    "ANM_sd5l1n00",
+    "ANM_sd5l1n01",
+    "ANM_sd5l1n30",
+    "ANM_sd5l1n31",
+    "ANM_sd5l1n40",
+    "ANM_sd5l1n41",
+    "ANM_sd5l1n70",
+    "ANM_sd5l1n01",
+    "ANM_sd5l1n31",
+    "ANM_sd5l1n41",
+};
+char* lroom_obj_info42_2[13] = {
+    "ANM_sd5l2n00",
+    "ANM_sd5l2n01",
+    "ANM_sd5l2n30",
+    "ANM_sd5l2n31",
+    "ANM_sd5l2n40",
+    "ANM_sd5l2n41",
+    "ANM_sd5l2n70",
+    "ANM_sd5l2n00",
+    "ANM_sd5l2n30",
+    "ANM_sd5l2n31",
+    "ANM_sd5l2n40",
+    "ANM_sd5l2n41",
+    "ANM_sd5l2n70",
+};
+char* lroom_obj_info43_2[11] = {
+    "ANM_sd5l3n00",
+    "ANM_sd5l3n01",
+    "ANM_sd5l3n30",
+    "ANM_sd5l3n31",
+    "ANM_sd5l3n40",
+    "ANM_sd5l3n70",
+    "ANM_sd5l3n00",
+    "ANM_sd5l3n30",
+    "ANM_sd5l3n31",
+    "ANM_sd5l3n40",
+    "ANM_sd5l3n70",
+};
+char* lroom_obj_info44_2[10] = {
+    "ANM_sd5l4n00",
+    "ANM_sd5l4n01",
+    "ANM_sd5l4n30",
+    "ANM_sd5l4n31",
+    "ANM_sd5l4n40",
+    "ANM_sd5l4n70",
+    "ANM_sd5l4n00",
+    "ANM_sd5l4n30",
+    "ANM_sd5l4n40",
+    "ANM_sd5l4n70",
+};
 ROOM_INFO sroom_info4[23] = {
-    { (char**)sroom_obj_info40, 5, 1, 3.1415927f },
-    { (char**)sroom_obj_info40, 5, 2, 0.0f },
-    { (char**)sroom_obj_info40, 5, 8, -1.5707964f },
-    { (char**)sroom_obj_info40, 5, 4, 1.5707964f },
-    { (char**)sroom_obj_info41, 5, 3, 0.0f },
-    { (char**)sroom_obj_info41, 5, 12, 1.5707964f },
-    { (char**)sroom_obj_info42, 5, 9, -1.5707964f },
-    { (char**)sroom_obj_info42, 5, 10, 0.0f },
-    { (char**)sroom_obj_info42, 5, 6, 1.5707964f },
-    { (char**)sroom_obj_info42, 5, 5, 3.1415927f },
-    { (char**)sroom_obj_info43, 4, 11, 0.0f },
-    { (char**)sroom_obj_info43, 4, 14, 1.5707964f },
-    { (char**)sroom_obj_info43, 4, 7, 3.1415927f },
-    { (char**)sroom_obj_info43, 4, 13, -1.5707964f },
-    { (char**)sroom_obj_info44, 4, 15, 0.0f },
-    { (char**)sroom_obj_info45, 1, 17, 3.1415927f },
-    { (char**)sroom_obj_info45, 1, 18, 0.0f },
-    { (char**)sroom_obj_info45, 1, 24, -1.5707964f },
-    { (char**)sroom_obj_info45, 1, 20, 1.5707964f },
-    { (char**)sroom_obj_info46, 1, 33, 3.1415927f },
-    { (char**)sroom_obj_info46, 1, 34, 0.0f },
-    { (char**)sroom_obj_info46, 1, 40, -1.5707964f },
-    { (char**)sroom_obj_info46, 1, 36, 1.5707964f },
+    { sroom_obj_info40, 5, 1, 3.1415927f },
+    { sroom_obj_info40, 5, 2, 0.0f },
+    { sroom_obj_info40, 5, 8, -1.5707964f },
+    { sroom_obj_info40, 5, 4, 1.5707964f },
+    { sroom_obj_info41, 5, 3, 0.0f },
+    { sroom_obj_info41, 5, 12, 1.5707964f },
+    { sroom_obj_info42, 5, 9, -1.5707964f },
+    { sroom_obj_info42, 5, 10, 0.0f },
+    { sroom_obj_info42, 5, 6, 1.5707964f },
+    { sroom_obj_info42, 5, 5, 3.1415927f },
+    { sroom_obj_info43, 4, 11, 0.0f },
+    { sroom_obj_info43, 4, 14, 1.5707964f },
+    { sroom_obj_info43, 4, 7, 3.1415927f },
+    { sroom_obj_info43, 4, 13, -1.5707964f },
+    { sroom_obj_info44, 4, 15, 0.0f },
+    { sroom_obj_info45, 1, 17, 3.1415927f },
+    { sroom_obj_info45, 1, 18, 0.0f },
+    { sroom_obj_info45, 1, 24, -1.5707964f },
+    { sroom_obj_info45, 1, 20, 1.5707964f },
+    { sroom_obj_info46, 1, 33, 3.1415927f },
+    { sroom_obj_info46, 1, 34, 0.0f },
+    { sroom_obj_info46, 1, 40, -1.5707964f },
+    { sroom_obj_info46, 1, 36, 1.5707964f },
 };
 ROOM_INFO mroom_info4[23] = {
-    { (char**)mroom_obj_info40, 7, 1, 3.1415927f },
-    { (char**)mroom_obj_info40, 7, 2, 0.0f },
-    { (char**)mroom_obj_info40, 7, 8, -1.5707964f },
-    { (char**)mroom_obj_info40, 7, 4, 1.5707964f },
-    { (char**)mroom_obj_info41, 8, 3, 0.0f },
-    { (char**)mroom_obj_info41, 8, 12, 1.5707964f },
-    { (char**)mroom_obj_info42, 8, 9, -1.5707964f },
-    { (char**)mroom_obj_info42, 8, 10, 0.0f },
-    { (char**)mroom_obj_info42, 8, 6, 1.5707964f },
-    { (char**)mroom_obj_info42, 8, 5, 3.1415927f },
-    { (char**)mroom_obj_info43, 7, 11, 0.0f },
-    { (char**)mroom_obj_info43, 7, 14, 1.5707964f },
-    { (char**)mroom_obj_info43, 7, 7, 3.1415927f },
-    { (char**)mroom_obj_info43, 7, 13, -1.5707964f },
-    { (char**)mroom_obj_info44, 7, 15, 0.0f },
-    { (char**)mroom_obj_info45, 1, 17, 3.1415927f },
-    { (char**)mroom_obj_info45, 1, 18, 0.0f },
-    { (char**)mroom_obj_info45, 1, 24, -1.5707964f },
-    { (char**)mroom_obj_info45, 1, 20, 1.5707964f },
-    { (char**)mroom_obj_info46, 1, 33, 3.1415927f },
-    { (char**)mroom_obj_info46, 1, 34, 0.0f },
-    { (char**)mroom_obj_info46, 1, 40, -1.5707964f },
-    { (char**)mroom_obj_info46, 1, 36, 1.5707964f },
+    { mroom_obj_info40, 7, 1, 3.1415927f },
+    { mroom_obj_info40, 7, 2, 0.0f },
+    { mroom_obj_info40, 7, 8, -1.5707964f },
+    { mroom_obj_info40, 7, 4, 1.5707964f },
+    { mroom_obj_info41, 8, 3, 0.0f },
+    { mroom_obj_info41, 8, 12, 1.5707964f },
+    { mroom_obj_info42, 8, 9, -1.5707964f },
+    { mroom_obj_info42, 8, 10, 0.0f },
+    { mroom_obj_info42, 8, 6, 1.5707964f },
+    { mroom_obj_info42, 8, 5, 3.1415927f },
+    { mroom_obj_info43, 7, 11, 0.0f },
+    { mroom_obj_info43, 7, 14, 1.5707964f },
+    { mroom_obj_info43, 7, 7, 3.1415927f },
+    { mroom_obj_info43, 7, 13, -1.5707964f },
+    { mroom_obj_info44, 7, 15, 0.0f },
+    { mroom_obj_info45, 1, 17, 3.1415927f },
+    { mroom_obj_info45, 1, 18, 0.0f },
+    { mroom_obj_info45, 1, 24, -1.5707964f },
+    { mroom_obj_info45, 1, 20, 1.5707964f },
+    { mroom_obj_info46, 1, 33, 3.1415927f },
+    { mroom_obj_info46, 1, 34, 0.0f },
+    { mroom_obj_info46, 1, 40, -1.5707964f },
+    { mroom_obj_info46, 1, 36, 1.5707964f },
 };
 ROOM_INFO lroom_info4[23] = {
-    { (char**)lroom_obj_info40, 7, 1, 3.1415927f },
-    { (char**)lroom_obj_info40, 7, 2, 0.0f },
-    { (char**)lroom_obj_info40, 7, 8, -1.5707964f },
-    { (char**)lroom_obj_info40, 7, 4, 1.5707964f },
-    { (char**)lroom_obj_info41, 7, 3, 0.0f },
-    { (char**)lroom_obj_info41, 7, 12, 1.5707964f },
-    { (char**)lroom_obj_info42, 7, 9, -1.5707964f },
-    { (char**)lroom_obj_info42, 7, 10, 0.0f },
-    { (char**)lroom_obj_info42, 7, 6, 1.5707964f },
-    { (char**)lroom_obj_info42, 7, 5, 3.1415927f },
-    { (char**)lroom_obj_info43, 6, 11, 0.0f },
-    { (char**)lroom_obj_info43, 6, 14, 1.5707964f },
-    { (char**)lroom_obj_info43, 6, 7, 3.1415927f },
-    { (char**)lroom_obj_info43, 6, 13, -1.5707964f },
-    { (char**)lroom_obj_info44, 6, 15, 0.0f },
-    { (char**)lroom_obj_info45, 1, 17, 3.1415927f },
-    { (char**)lroom_obj_info45, 1, 18, 0.0f },
-    { (char**)lroom_obj_info45, 1, 24, -1.5707964f },
-    { (char**)lroom_obj_info45, 1, 20, 1.5707964f },
-    { (char**)lroom_obj_info46, 1, 33, 3.1415927f },
-    { (char**)lroom_obj_info46, 1, 34, 0.0f },
-    { (char**)lroom_obj_info46, 1, 40, -1.5707964f },
-    { (char**)lroom_obj_info46, 1, 36, 1.5707964f },
+    { lroom_obj_info40, 7, 1, 3.1415927f },
+    { lroom_obj_info40, 7, 2, 0.0f },
+    { lroom_obj_info40, 7, 8, -1.5707964f },
+    { lroom_obj_info40, 7, 4, 1.5707964f },
+    { lroom_obj_info41, 7, 3, 0.0f },
+    { lroom_obj_info41, 7, 12, 1.5707964f },
+    { lroom_obj_info42, 7, 9, -1.5707964f },
+    { lroom_obj_info42, 7, 10, 0.0f },
+    { lroom_obj_info42, 7, 6, 1.5707964f },
+    { lroom_obj_info42, 7, 5, 3.1415927f },
+    { lroom_obj_info43, 6, 11, 0.0f },
+    { lroom_obj_info43, 6, 14, 1.5707964f },
+    { lroom_obj_info43, 6, 7, 3.1415927f },
+    { lroom_obj_info43, 6, 13, -1.5707964f },
+    { lroom_obj_info44, 6, 15, 0.0f },
+    { lroom_obj_info45, 1, 17, 3.1415927f },
+    { lroom_obj_info45, 1, 18, 0.0f },
+    { lroom_obj_info45, 1, 24, -1.5707964f },
+    { lroom_obj_info45, 1, 20, 1.5707964f },
+    { lroom_obj_info46, 1, 33, 3.1415927f },
+    { lroom_obj_info46, 1, 34, 0.0f },
+    { lroom_obj_info46, 1, 40, -1.5707964f },
+    { lroom_obj_info46, 1, 36, 1.5707964f },
 };
 ROOM_INFO lroom_info4_2[23] = {
-    { (char**)lroom_obj_info40_2, 12, 1, 3.1415927f },
-    { (char**)lroom_obj_info40_2, 12, 2, 0.0f },
-    { (char**)lroom_obj_info40_2, 12, 8, -1.5707964f },
-    { (char**)lroom_obj_info40_2, 12, 4, 1.5707964f },
-    { (char**)lroom_obj_info41_2, 10, 3, 0.0f },
-    { (char**)lroom_obj_info41_2, 10, 12, 1.5707964f },
-    { (char**)lroom_obj_info42_2, 13, 9, -1.5707964f },
-    { (char**)lroom_obj_info42_2, 13, 10, 0.0f },
-    { (char**)lroom_obj_info42_2, 13, 6, 1.5707964f },
-    { (char**)lroom_obj_info42_2, 13, 5, 3.1415927f },
-    { (char**)lroom_obj_info43_2, 11, 11, 0.0f },
-    { (char**)lroom_obj_info43_2, 11, 14, 1.5707964f },
-    { (char**)lroom_obj_info43_2, 11, 7, 3.1415927f },
-    { (char**)lroom_obj_info43_2, 11, 13, -1.5707964f },
-    { (char**)lroom_obj_info44_2, 10, 15, 0.0f },
-    { (char**)lroom_obj_info45, 1, 17, 3.1415927f },
-    { (char**)lroom_obj_info45, 1, 18, 0.0f },
-    { (char**)lroom_obj_info45, 1, 24, -1.5707964f },
-    { (char**)lroom_obj_info45, 1, 20, 1.5707964f },
-    { (char**)lroom_obj_info46, 1, 33, 3.1415927f },
-    { (char**)lroom_obj_info46, 1, 34, 0.0f },
-    { (char**)lroom_obj_info46, 1, 40, -1.5707964f },
-    { (char**)lroom_obj_info46, 1, 36, 1.5707964f },
+    { lroom_obj_info40_2, 12, 1, 3.1415927f },
+    { lroom_obj_info40_2, 12, 2, 0.0f },
+    { lroom_obj_info40_2, 12, 8, -1.5707964f },
+    { lroom_obj_info40_2, 12, 4, 1.5707964f },
+    { lroom_obj_info41_2, 10, 3, 0.0f },
+    { lroom_obj_info41_2, 10, 12, 1.5707964f },
+    { lroom_obj_info42_2, 13, 9, -1.5707964f },
+    { lroom_obj_info42_2, 13, 10, 0.0f },
+    { lroom_obj_info42_2, 13, 6, 1.5707964f },
+    { lroom_obj_info42_2, 13, 5, 3.1415927f },
+    { lroom_obj_info43_2, 11, 11, 0.0f },
+    { lroom_obj_info43_2, 11, 14, 1.5707964f },
+    { lroom_obj_info43_2, 11, 7, 3.1415927f },
+    { lroom_obj_info43_2, 11, 13, -1.5707964f },
+    { lroom_obj_info44_2, 10, 15, 0.0f },
+    { lroom_obj_info45, 1, 17, 3.1415927f },
+    { lroom_obj_info45, 1, 18, 0.0f },
+    { lroom_obj_info45, 1, 24, -1.5707964f },
+    { lroom_obj_info45, 1, 20, 1.5707964f },
+    { lroom_obj_info46, 1, 33, 3.1415927f },
+    { lroom_obj_info46, 1, 34, 0.0f },
+    { lroom_obj_info46, 1, 40, -1.5707964f },
+    { lroom_obj_info46, 1, 36, 1.5707964f },
 };
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE1);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE3);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE4);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE5);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE6);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE1);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE3);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE4);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE5);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE6);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE1);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE3);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE4);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE5);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE6);
+char* sroom_obj_infoE0[6] = { "ANM_sd1s0n00", "ANM_sd1s0n60", "ANM_sd1s0n00", "ANM_sd1s0n00", "ANM_sd1s0n00", "ANM_sd1s0n00" };
+char* sroom_obj_infoE1[6] = { "ANM_sd1s1n00", "ANM_sd1s1n50", "ANM_sd1s1n30", "ANM_sd1s1n60", "ANM_sd1s1n00", "ANM_sd1s1n00" };
+char* sroom_obj_infoE2[6] = { "ANM_sd1s2n00", "ANM_sd1s2n60", "ANM_sd1s2n30", "ANM_sd1s2n01", "ANM_sd1s2n00", "ANM_sd1s2n00" };
+char* sroom_obj_infoE3[6] = { "ANM_sd1s3n00", "ANM_sd1s3n30", "ANM_sd1s3n00", "ANM_sd1s3n00", "ANM_sd1s3n00", "ANM_sd1s3n00" };
+char* sroom_obj_infoE4[6] = { "ANM_sd1s4n00", "ANM_sd1s4n40", "ANM_sd1s4n00", "ANM_sd1s4n00", "ANM_sd1s4n00", "ANM_sd1s4n00" };
+char* sroom_obj_infoE5[6] = { "ANM_sd1s5n00", "ANM_sd1s5n00", "ANM_sd1s5n00", "ANM_sd1s5n00", "ANM_sd1s5n00", "ANM_sd1s5n00" };
+char* sroom_obj_infoE6[6] = { "ANM_sd1s6n00", "ANM_sd1s6n00", "ANM_sd1s6n00", "ANM_sd1s6n00", "ANM_sd1s6n00", "ANM_sd1s6n00" };
+char* mroom_obj_infoE0[6] = { "ANM_sd1m0n00", "ANM_sd1m0n30", "ANM_sd1m0n01", "ANM_sd1m0n00", "ANM_sd1m0n00", "ANM_sd1m0n99" };
+char* mroom_obj_infoE1[6] = { "ANM_sd1m1n00", "ANM_sd1m1n60", "ANM_sd1m1n30", "ANM_sd1m1n50", "ANM_sd1m1n00", "ANM_sd1m1n99" };
+char* mroom_obj_infoE2[6] = { "ANM_sd1m2n00", "ANM_sd1m2n60", "ANM_sd1m2n99", "ANM_sd1m2n00", "ANM_sd1m2n00", "ANM_sd1m2n99" };
+char* mroom_obj_infoE3[6] = { "ANM_sd1m3n00", "ANM_sd1m3n00", "ANM_sd1m3n00", "ANM_sd1m3n00", "ANM_sd1m3n00", "ANM_sd1m3n99" };
+char* mroom_obj_infoE4[6] = { "ANM_sd1m4n00", "ANM_sd1m4n50", "ANM_sd1m4n00", "ANM_sd1m4n00", "ANM_sd1m4n00", "ANM_sd1m4n99" };
+char* mroom_obj_infoE5[6] = { "ANM_sd1m5n00", "ANM_sd1m5n00", "ANM_sd1m5n00", "ANM_sd1m5n00", "ANM_sd1m5n00", "ANM_sd1m5n00" };
+char* mroom_obj_infoE6[6] = { "ANM_sd1m6n00", "ANM_sd1m6n00", "ANM_sd1m6n00", "ANM_sd1m6n00", "ANM_sd1m6n00", "ANM_sd1m6n00" };
+char* lroom_obj_infoE0[6] = { "ANM_sd1l0n20", "ANM_sd1l0n30", "ANM_sd1l0n00", "ANM_sd1l0n00", "ANM_sd1l0n00", "ANM_sd1l0n00" };
+char* lroom_obj_infoE1[6] = { "ANM_sd1l1n00", "ANM_sd1l1n00", "ANM_sd1l1n00", "ANM_sd1l1n00", "ANM_sd1l1n00", "ANM_sd1l1n00" };
+char* lroom_obj_infoE2[6] = { "ANM_sd1l2n00", "ANM_sd1l2n01", "ANM_sd1l2n00", "ANM_sd1l2n00", "ANM_sd1l2n00", "ANM_sd1l2n00" };
+char* lroom_obj_infoE3[6] = { "ANM_sd1l3n00", "ANM_sd1l3n01", "ANM_sd1l3n00", "ANM_sd1l3n00", "ANM_sd1l3n00", "ANM_sd1l3n00" };
+char* lroom_obj_infoE4[6] = { "ANM_sd1l4n00", "ANM_sd1l4n00", "ANM_sd1l4n00", "ANM_sd1l4n00", "ANM_sd1l4n00", "ANM_sd1l4n00" };
+char* lroom_obj_infoE5[6] = { "ANM_sd1l5n00", "ANM_sd1l5n00", "ANM_sd1l5n00", "ANM_sd1l5n00", "ANM_sd1l5n00", "ANM_sd1l5n00" };
+char* lroom_obj_infoE6[6] = { "ANM_sd1l6n00", "ANM_sd1l6n00", "ANM_sd1l6n00", "ANM_sd1l6n00", "ANM_sd1l6n00", "ANM_sd1l6n00" };
 ROOM_INFO sroom_infoE0[23] = {
-    { (char**)sroom_obj_infoE0, 6, 1, 3.1415927f },
-    { (char**)sroom_obj_infoE0, 6, 2, 0.0f },
-    { (char**)sroom_obj_infoE0, 6, 8, -1.5707964f },
-    { (char**)sroom_obj_infoE0, 6, 4, 1.5707964f },
-    { (char**)sroom_obj_infoE1, 6, 3, 0.0f },
-    { (char**)sroom_obj_infoE1, 6, 12, 1.5707964f },
-    { (char**)sroom_obj_infoE2, 6, 9, -1.5707964f },
-    { (char**)sroom_obj_infoE2, 6, 10, 0.0f },
-    { (char**)sroom_obj_infoE2, 6, 6, 1.5707964f },
-    { (char**)sroom_obj_infoE2, 6, 5, 3.1415927f },
-    { (char**)sroom_obj_infoE3, 6, 11, 0.0f },
-    { (char**)sroom_obj_infoE3, 6, 14, 1.5707964f },
-    { (char**)sroom_obj_infoE3, 6, 7, 3.1415927f },
-    { (char**)sroom_obj_infoE3, 6, 13, -1.5707964f },
-    { (char**)sroom_obj_infoE4, 6, 15, 0.0f },
-    { (char**)sroom_obj_infoE5, 6, 17, 3.1415927f },
-    { (char**)sroom_obj_infoE5, 6, 18, 0.0f },
-    { (char**)sroom_obj_infoE5, 6, 24, -1.5707964f },
-    { (char**)sroom_obj_infoE5, 6, 20, 1.5707964f },
-    { (char**)sroom_obj_infoE6, 6, 33, 3.1415927f },
-    { (char**)sroom_obj_infoE6, 6, 34, 0.0f },
-    { (char**)sroom_obj_infoE6, 6, 40, -1.5707964f },
-    { (char**)sroom_obj_infoE6, 6, 36, 1.5707964f },
+    { sroom_obj_infoE0, 6, 1, 3.1415927f },
+    { sroom_obj_infoE0, 6, 2, 0.0f },
+    { sroom_obj_infoE0, 6, 8, -1.5707964f },
+    { sroom_obj_infoE0, 6, 4, 1.5707964f },
+    { sroom_obj_infoE1, 6, 3, 0.0f },
+    { sroom_obj_infoE1, 6, 12, 1.5707964f },
+    { sroom_obj_infoE2, 6, 9, -1.5707964f },
+    { sroom_obj_infoE2, 6, 10, 0.0f },
+    { sroom_obj_infoE2, 6, 6, 1.5707964f },
+    { sroom_obj_infoE2, 6, 5, 3.1415927f },
+    { sroom_obj_infoE3, 6, 11, 0.0f },
+    { sroom_obj_infoE3, 6, 14, 1.5707964f },
+    { sroom_obj_infoE3, 6, 7, 3.1415927f },
+    { sroom_obj_infoE3, 6, 13, -1.5707964f },
+    { sroom_obj_infoE4, 6, 15, 0.0f },
+    { sroom_obj_infoE5, 6, 17, 3.1415927f },
+    { sroom_obj_infoE5, 6, 18, 0.0f },
+    { sroom_obj_infoE5, 6, 24, -1.5707964f },
+    { sroom_obj_infoE5, 6, 20, 1.5707964f },
+    { sroom_obj_infoE6, 6, 33, 3.1415927f },
+    { sroom_obj_infoE6, 6, 34, 0.0f },
+    { sroom_obj_infoE6, 6, 40, -1.5707964f },
+    { sroom_obj_infoE6, 6, 36, 1.5707964f },
 };
 ROOM_INFO mroom_infoE0[23] = {
-    { (char**)mroom_obj_infoE0, 6, 1, 3.1415927f },
-    { (char**)mroom_obj_infoE0, 6, 2, 0.0f },
-    { (char**)mroom_obj_infoE0, 6, 8, -1.5707964f },
-    { (char**)mroom_obj_infoE0, 6, 4, 1.5707964f },
-    { (char**)mroom_obj_infoE1, 6, 3, 0.0f },
-    { (char**)mroom_obj_infoE1, 6, 12, 1.5707964f },
-    { (char**)mroom_obj_infoE2, 6, 9, -1.5707964f },
-    { (char**)mroom_obj_infoE2, 6, 10, 0.0f },
-    { (char**)mroom_obj_infoE2, 6, 6, 1.5707964f },
-    { (char**)mroom_obj_infoE2, 6, 5, 3.1415927f },
-    { (char**)mroom_obj_infoE3, 6, 11, 0.0f },
-    { (char**)mroom_obj_infoE3, 6, 14, 1.5707964f },
-    { (char**)mroom_obj_infoE3, 6, 7, 3.1415927f },
-    { (char**)mroom_obj_infoE3, 6, 13, -1.5707964f },
-    { (char**)mroom_obj_infoE4, 6, 15, 0.0f },
-    { (char**)mroom_obj_infoE5, 6, 17, 3.1415927f },
-    { (char**)mroom_obj_infoE5, 6, 18, 0.0f },
-    { (char**)mroom_obj_infoE5, 6, 24, -1.5707964f },
-    { (char**)mroom_obj_infoE5, 6, 20, 1.5707964f },
-    { (char**)mroom_obj_infoE6, 6, 33, 3.1415927f },
-    { (char**)mroom_obj_infoE6, 6, 34, 0.0f },
-    { (char**)mroom_obj_infoE6, 6, 40, -1.5707964f },
-    { (char**)mroom_obj_infoE6, 6, 36, 1.5707964f },
+    { mroom_obj_infoE0, 6, 1, 3.1415927f },
+    { mroom_obj_infoE0, 6, 2, 0.0f },
+    { mroom_obj_infoE0, 6, 8, -1.5707964f },
+    { mroom_obj_infoE0, 6, 4, 1.5707964f },
+    { mroom_obj_infoE1, 6, 3, 0.0f },
+    { mroom_obj_infoE1, 6, 12, 1.5707964f },
+    { mroom_obj_infoE2, 6, 9, -1.5707964f },
+    { mroom_obj_infoE2, 6, 10, 0.0f },
+    { mroom_obj_infoE2, 6, 6, 1.5707964f },
+    { mroom_obj_infoE2, 6, 5, 3.1415927f },
+    { mroom_obj_infoE3, 6, 11, 0.0f },
+    { mroom_obj_infoE3, 6, 14, 1.5707964f },
+    { mroom_obj_infoE3, 6, 7, 3.1415927f },
+    { mroom_obj_infoE3, 6, 13, -1.5707964f },
+    { mroom_obj_infoE4, 6, 15, 0.0f },
+    { mroom_obj_infoE5, 6, 17, 3.1415927f },
+    { mroom_obj_infoE5, 6, 18, 0.0f },
+    { mroom_obj_infoE5, 6, 24, -1.5707964f },
+    { mroom_obj_infoE5, 6, 20, 1.5707964f },
+    { mroom_obj_infoE6, 6, 33, 3.1415927f },
+    { mroom_obj_infoE6, 6, 34, 0.0f },
+    { mroom_obj_infoE6, 6, 40, -1.5707964f },
+    { mroom_obj_infoE6, 6, 36, 1.5707964f },
 };
 ROOM_INFO lroom_infoE0[23] = {
-    { (char**)lroom_obj_infoE0, 6, 1, 3.1415927f },
-    { (char**)lroom_obj_infoE0, 6, 2, 0.0f },
-    { (char**)lroom_obj_infoE0, 6, 8, -1.5707964f },
-    { (char**)lroom_obj_infoE0, 6, 4, 1.5707964f },
-    { (char**)lroom_obj_infoE1, 6, 3, 0.0f },
-    { (char**)lroom_obj_infoE1, 6, 12, 1.5707964f },
-    { (char**)lroom_obj_infoE2, 6, 9, -1.5707964f },
-    { (char**)lroom_obj_infoE2, 6, 10, 0.0f },
-    { (char**)lroom_obj_infoE2, 6, 6, 1.5707964f },
-    { (char**)lroom_obj_infoE2, 6, 5, 3.1415927f },
-    { (char**)lroom_obj_infoE3, 6, 11, 0.0f },
-    { (char**)lroom_obj_infoE3, 6, 14, 1.5707964f },
-    { (char**)lroom_obj_infoE3, 6, 7, 3.1415927f },
-    { (char**)lroom_obj_infoE3, 6, 13, -1.5707964f },
-    { (char**)lroom_obj_infoE4, 6, 15, 0.0f },
-    { (char**)lroom_obj_infoE5, 6, 17, 3.1415927f },
-    { (char**)lroom_obj_infoE5, 6, 18, 0.0f },
-    { (char**)lroom_obj_infoE5, 6, 24, -1.5707964f },
-    { (char**)lroom_obj_infoE5, 6, 20, 1.5707964f },
-    { (char**)lroom_obj_infoE6, 6, 33, 3.1415927f },
-    { (char**)lroom_obj_infoE6, 6, 34, 0.0f },
-    { (char**)lroom_obj_infoE6, 6, 40, -1.5707964f },
-    { (char**)lroom_obj_infoE6, 6, 36, 1.5707964f },
+    { lroom_obj_infoE0, 6, 1, 3.1415927f },
+    { lroom_obj_infoE0, 6, 2, 0.0f },
+    { lroom_obj_infoE0, 6, 8, -1.5707964f },
+    { lroom_obj_infoE0, 6, 4, 1.5707964f },
+    { lroom_obj_infoE1, 6, 3, 0.0f },
+    { lroom_obj_infoE1, 6, 12, 1.5707964f },
+    { lroom_obj_infoE2, 6, 9, -1.5707964f },
+    { lroom_obj_infoE2, 6, 10, 0.0f },
+    { lroom_obj_infoE2, 6, 6, 1.5707964f },
+    { lroom_obj_infoE2, 6, 5, 3.1415927f },
+    { lroom_obj_infoE3, 6, 11, 0.0f },
+    { lroom_obj_infoE3, 6, 14, 1.5707964f },
+    { lroom_obj_infoE3, 6, 7, 3.1415927f },
+    { lroom_obj_infoE3, 6, 13, -1.5707964f },
+    { lroom_obj_infoE4, 6, 15, 0.0f },
+    { lroom_obj_infoE5, 6, 17, 3.1415927f },
+    { lroom_obj_infoE5, 6, 18, 0.0f },
+    { lroom_obj_infoE5, 6, 24, -1.5707964f },
+    { lroom_obj_infoE5, 6, 20, 1.5707964f },
+    { lroom_obj_infoE6, 6, 33, 3.1415927f },
+    { lroom_obj_infoE6, 6, 34, 0.0f },
+    { lroom_obj_infoE6, 6, 40, -1.5707964f },
+    { lroom_obj_infoE6, 6, 36, 1.5707964f },
 };
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE01);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE11);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE21);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE31);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE41);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE51);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE61);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE01);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE11);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE21);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE31);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE41);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE51);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE61);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE01);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE11);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE21);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE31);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE41);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE51);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE61);
+char* sroom_obj_infoE01[6] = { "ANM_sd2s0n00", "ANM_sd2s0n30", "ANM_sd2s0n40", "ANM_sd2s0n00", "ANM_sd2s0n00", "ANM_sd2s0n00" };
+char* sroom_obj_infoE11[6] = { "ANM_sd2s1n00", "ANM_sd2s1n30", "ANM_sd2s1n50", "ANM_sd2s1n00", "ANM_sd2s1n00", "ANM_sd2s1n00" };
+char* sroom_obj_infoE21[6] = { "ANM_sd2s2n00", "ANM_sd2s2n01", "ANM_sd2s2n30", "ANM_sd2s2n00", "ANM_sd2s2n00", "ANM_sd2s2n00" };
+char* sroom_obj_infoE31[6] = { "ANM_sd2s3n00", "ANM_sd2s3n30", "ANM_sd2s3n40", "ANM_sd2s3n00", "ANM_sd2s3n00", "ANM_sd2s3n00" };
+char* sroom_obj_infoE41[6] = { "ANM_sd2s4n00", "ANM_sd2s4n40", "ANM_sd2s4n80", "ANM_sd2s4n00", "ANM_sd2s4n00", "ANM_sd2s4n00" };
+char* sroom_obj_infoE51[3] = { "ANM_sd2s5n00", "ANM_sd2s5n00", "ANM_sd2s5n00" };
+char* sroom_obj_infoE61[3] = { "ANM_sd2s6n00", "ANM_sd2s6n00", "ANM_sd2s6n00" };
+char* mroom_obj_infoE01[6] = { "ANM_sd2m0n00", "ANM_sd2m0n01", "ANM_sd2m0n30", "ANM_sd2m0n00", "ANM_sd2m0n00", "ANM_sd2m0n99" };
+char* mroom_obj_infoE11[6] = { "ANM_sd2m1n00", "ANM_sd2m1n30", "ANM_sd2m1n31", "ANM_sd2m1n00", "ANM_sd2m1n00", "ANM_sd2m1n99" };
+char* mroom_obj_infoE21[6] = { "ANM_sd2m2n00", "ANM_sd2m2n01", "ANM_sd2m2n02", "ANM_sd2m2n30", "ANM_sd2m2n00", "ANM_sd2m2n99" };
+char* mroom_obj_infoE31[6] = { "ANM_sd2m3n00", "ANM_sd2m3n00", "ANM_sd2m3n00", "ANM_sd2m3n00", "ANM_sd2m3n00", "ANM_sd2m3n99" };
+char* mroom_obj_infoE41[6] = { "ANM_sd2m4n00", "ANM_sd2m4n30", "ANM_sd2m4n50", "ANM_sd2m4n31", "ANM_sd2m4n00", "ANM_sd2m4n99" };
+char* mroom_obj_infoE51[6] = { "ANM_sd2m5n00", "ANM_sd2m5n00", "ANM_sd2m5n00", "ANM_sd2m5n00", "ANM_sd2m5n00", "ANM_sd2m5n00" };
+char* mroom_obj_infoE61[6] = { "ANM_sd2m6n00", "ANM_sd2m6n00", "ANM_sd2m6n00", "ANM_sd2m6n00", "ANM_sd2m6n00", "ANM_sd2m6n00" };
+char* lroom_obj_infoE01[6] = { "ANM_sd2l0n00", "ANM_sd2l0n20", "ANM_sd2l0n30", "ANM_sd2l0n00", "ANM_sd2l0n00", "ANM_sd2l0n00" };
+char* lroom_obj_infoE11[6] = { "ANM_sd2l1n00", "ANM_sd2l1n00", "ANM_sd2l1n00", "ANM_sd2l1n00", "ANM_sd2l1n00", "ANM_sd2l1n00" };
+char* lroom_obj_infoE21[6] = { "ANM_sd2l2n00", "ANM_sd2l2n01", "ANM_sd2l2n00", "ANM_sd2l2n00", "ANM_sd2l2n00", "ANM_sd2l2n00" };
+char* lroom_obj_infoE31[6] = { "ANM_sd2l3n00", "ANM_sd2l3n01", "ANM_sd2l3n00", "ANM_sd2l3n00", "ANM_sd2l3n00", "ANM_sd2l3n00" };
+char* lroom_obj_infoE41[6] = { "ANM_sd2l4n00", "ANM_sd2l4n00", "ANM_sd2l4n00", "ANM_sd2l4n00", "ANM_sd2l4n00", "ANM_sd2l4n00" };
+char* lroom_obj_infoE51[6] = { "ANM_sd2l5n00", "ANM_sd2l5n00", "ANM_sd2l5n00", "ANM_sd2l5n00", "ANM_sd2l5n00", "ANM_sd2l5n00" };
+char* lroom_obj_infoE61[6] = { "ANM_sd2l6n00", "ANM_sd2l6n00", "ANM_sd2l6n00", "ANM_sd2l6n00", "ANM_sd2l6n00", "ANM_sd2l6n00" };
 ROOM_INFO sroom_infoE1[23] = {
-    { (char**)sroom_obj_infoE01, 6, 1, 3.1415927f },
-    { (char**)sroom_obj_infoE01, 6, 2, 0.0f },
-    { (char**)sroom_obj_infoE01, 6, 8, -1.5707964f },
-    { (char**)sroom_obj_infoE01, 6, 4, 1.5707964f },
-    { (char**)sroom_obj_infoE11, 6, 3, 0.0f },
-    { (char**)sroom_obj_infoE11, 6, 12, 1.5707964f },
-    { (char**)sroom_obj_infoE21, 6, 9, -1.5707964f },
-    { (char**)sroom_obj_infoE21, 6, 10, 0.0f },
-    { (char**)sroom_obj_infoE21, 6, 6, 1.5707964f },
-    { (char**)sroom_obj_infoE21, 6, 5, 3.1415927f },
-    { (char**)sroom_obj_infoE31, 6, 11, 0.0f },
-    { (char**)sroom_obj_infoE31, 6, 14, 1.5707964f },
-    { (char**)sroom_obj_infoE31, 6, 7, 3.1415927f },
-    { (char**)sroom_obj_infoE31, 6, 13, -1.5707964f },
-    { (char**)sroom_obj_infoE41, 6, 15, 0.0f },
-    { (char**)sroom_obj_infoE51, 3, 17, 3.1415927f },
-    { (char**)sroom_obj_infoE51, 3, 18, 0.0f },
-    { (char**)sroom_obj_infoE51, 3, 24, -1.5707964f },
-    { (char**)sroom_obj_infoE51, 3, 20, 1.5707964f },
-    { (char**)sroom_obj_infoE61, 3, 33, 3.1415927f },
-    { (char**)sroom_obj_infoE61, 3, 34, 0.0f },
-    { (char**)sroom_obj_infoE61, 3, 40, -1.5707964f },
-    { (char**)sroom_obj_infoE61, 3, 36, 1.5707964f },
+    { sroom_obj_infoE01, 6, 1, 3.1415927f },
+    { sroom_obj_infoE01, 6, 2, 0.0f },
+    { sroom_obj_infoE01, 6, 8, -1.5707964f },
+    { sroom_obj_infoE01, 6, 4, 1.5707964f },
+    { sroom_obj_infoE11, 6, 3, 0.0f },
+    { sroom_obj_infoE11, 6, 12, 1.5707964f },
+    { sroom_obj_infoE21, 6, 9, -1.5707964f },
+    { sroom_obj_infoE21, 6, 10, 0.0f },
+    { sroom_obj_infoE21, 6, 6, 1.5707964f },
+    { sroom_obj_infoE21, 6, 5, 3.1415927f },
+    { sroom_obj_infoE31, 6, 11, 0.0f },
+    { sroom_obj_infoE31, 6, 14, 1.5707964f },
+    { sroom_obj_infoE31, 6, 7, 3.1415927f },
+    { sroom_obj_infoE31, 6, 13, -1.5707964f },
+    { sroom_obj_infoE41, 6, 15, 0.0f },
+    { sroom_obj_infoE51, 3, 17, 3.1415927f },
+    { sroom_obj_infoE51, 3, 18, 0.0f },
+    { sroom_obj_infoE51, 3, 24, -1.5707964f },
+    { sroom_obj_infoE51, 3, 20, 1.5707964f },
+    { sroom_obj_infoE61, 3, 33, 3.1415927f },
+    { sroom_obj_infoE61, 3, 34, 0.0f },
+    { sroom_obj_infoE61, 3, 40, -1.5707964f },
+    { sroom_obj_infoE61, 3, 36, 1.5707964f },
 };
 ROOM_INFO mroom_infoE1[23] = {
-    { (char**)mroom_obj_infoE01, 6, 1, 3.1415927f },
-    { (char**)mroom_obj_infoE01, 6, 2, 0.0f },
-    { (char**)mroom_obj_infoE01, 6, 8, -1.5707964f },
-    { (char**)mroom_obj_infoE01, 6, 4, 1.5707964f },
-    { (char**)mroom_obj_infoE11, 6, 3, 0.0f },
-    { (char**)mroom_obj_infoE11, 6, 12, 1.5707964f },
-    { (char**)mroom_obj_infoE21, 6, 9, -1.5707964f },
-    { (char**)mroom_obj_infoE21, 6, 10, 0.0f },
-    { (char**)mroom_obj_infoE21, 6, 6, 1.5707964f },
-    { (char**)mroom_obj_infoE21, 6, 5, 3.1415927f },
-    { (char**)mroom_obj_infoE31, 6, 11, 0.0f },
-    { (char**)mroom_obj_infoE31, 6, 14, 1.5707964f },
-    { (char**)mroom_obj_infoE31, 6, 7, 3.1415927f },
-    { (char**)mroom_obj_infoE31, 6, 13, -1.5707964f },
-    { (char**)mroom_obj_infoE41, 6, 15, 0.0f },
-    { (char**)mroom_obj_infoE51, 6, 17, 3.1415927f },
-    { (char**)mroom_obj_infoE51, 6, 18, 0.0f },
-    { (char**)mroom_obj_infoE51, 6, 24, -1.5707964f },
-    { (char**)mroom_obj_infoE51, 6, 20, 1.5707964f },
-    { (char**)mroom_obj_infoE61, 6, 33, 3.1415927f },
-    { (char**)mroom_obj_infoE61, 6, 34, 0.0f },
-    { (char**)mroom_obj_infoE61, 6, 40, -1.5707964f },
-    { (char**)mroom_obj_infoE61, 6, 36, 1.5707964f },
+    { mroom_obj_infoE01, 6, 1, 3.1415927f },
+    { mroom_obj_infoE01, 6, 2, 0.0f },
+    { mroom_obj_infoE01, 6, 8, -1.5707964f },
+    { mroom_obj_infoE01, 6, 4, 1.5707964f },
+    { mroom_obj_infoE11, 6, 3, 0.0f },
+    { mroom_obj_infoE11, 6, 12, 1.5707964f },
+    { mroom_obj_infoE21, 6, 9, -1.5707964f },
+    { mroom_obj_infoE21, 6, 10, 0.0f },
+    { mroom_obj_infoE21, 6, 6, 1.5707964f },
+    { mroom_obj_infoE21, 6, 5, 3.1415927f },
+    { mroom_obj_infoE31, 6, 11, 0.0f },
+    { mroom_obj_infoE31, 6, 14, 1.5707964f },
+    { mroom_obj_infoE31, 6, 7, 3.1415927f },
+    { mroom_obj_infoE31, 6, 13, -1.5707964f },
+    { mroom_obj_infoE41, 6, 15, 0.0f },
+    { mroom_obj_infoE51, 6, 17, 3.1415927f },
+    { mroom_obj_infoE51, 6, 18, 0.0f },
+    { mroom_obj_infoE51, 6, 24, -1.5707964f },
+    { mroom_obj_infoE51, 6, 20, 1.5707964f },
+    { mroom_obj_infoE61, 6, 33, 3.1415927f },
+    { mroom_obj_infoE61, 6, 34, 0.0f },
+    { mroom_obj_infoE61, 6, 40, -1.5707964f },
+    { mroom_obj_infoE61, 6, 36, 1.5707964f },
 };
 ROOM_INFO lroom_infoE1[23] = {
-    { (char**)lroom_obj_infoE01, 6, 1, 3.1415927f },
-    { (char**)lroom_obj_infoE01, 6, 2, 0.0f },
-    { (char**)lroom_obj_infoE01, 6, 8, -1.5707964f },
-    { (char**)lroom_obj_infoE01, 6, 4, 1.5707964f },
-    { (char**)lroom_obj_infoE11, 6, 3, 0.0f },
-    { (char**)lroom_obj_infoE11, 6, 12, 1.5707964f },
-    { (char**)lroom_obj_infoE21, 6, 9, -1.5707964f },
-    { (char**)lroom_obj_infoE21, 6, 10, 0.0f },
-    { (char**)lroom_obj_infoE21, 6, 6, 1.5707964f },
-    { (char**)lroom_obj_infoE21, 6, 5, 3.1415927f },
-    { (char**)lroom_obj_infoE31, 6, 11, 0.0f },
-    { (char**)lroom_obj_infoE31, 6, 14, 1.5707964f },
-    { (char**)lroom_obj_infoE31, 6, 7, 3.1415927f },
-    { (char**)lroom_obj_infoE31, 6, 13, -1.5707964f },
-    { (char**)lroom_obj_infoE41, 6, 15, 0.0f },
-    { (char**)lroom_obj_infoE51, 6, 17, 3.1415927f },
-    { (char**)lroom_obj_infoE51, 6, 18, 0.0f },
-    { (char**)lroom_obj_infoE51, 6, 24, -1.5707964f },
-    { (char**)lroom_obj_infoE51, 6, 20, 1.5707964f },
-    { (char**)lroom_obj_infoE61, 6, 33, 3.1415927f },
-    { (char**)lroom_obj_infoE61, 6, 34, 0.0f },
-    { (char**)lroom_obj_infoE61, 6, 40, -1.5707964f },
-    { (char**)lroom_obj_infoE61, 6, 36, 1.5707964f },
+    { lroom_obj_infoE01, 6, 1, 3.1415927f },
+    { lroom_obj_infoE01, 6, 2, 0.0f },
+    { lroom_obj_infoE01, 6, 8, -1.5707964f },
+    { lroom_obj_infoE01, 6, 4, 1.5707964f },
+    { lroom_obj_infoE11, 6, 3, 0.0f },
+    { lroom_obj_infoE11, 6, 12, 1.5707964f },
+    { lroom_obj_infoE21, 6, 9, -1.5707964f },
+    { lroom_obj_infoE21, 6, 10, 0.0f },
+    { lroom_obj_infoE21, 6, 6, 1.5707964f },
+    { lroom_obj_infoE21, 6, 5, 3.1415927f },
+    { lroom_obj_infoE31, 6, 11, 0.0f },
+    { lroom_obj_infoE31, 6, 14, 1.5707964f },
+    { lroom_obj_infoE31, 6, 7, 3.1415927f },
+    { lroom_obj_infoE31, 6, 13, -1.5707964f },
+    { lroom_obj_infoE41, 6, 15, 0.0f },
+    { lroom_obj_infoE51, 6, 17, 3.1415927f },
+    { lroom_obj_infoE51, 6, 18, 0.0f },
+    { lroom_obj_infoE51, 6, 24, -1.5707964f },
+    { lroom_obj_infoE51, 6, 20, 1.5707964f },
+    { lroom_obj_infoE61, 6, 33, 3.1415927f },
+    { lroom_obj_infoE61, 6, 34, 0.0f },
+    { lroom_obj_infoE61, 6, 40, -1.5707964f },
+    { lroom_obj_infoE61, 6, 36, 1.5707964f },
 };
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE02);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE12);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE22);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE32);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE42);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE52);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE62);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE02);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE12);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE22);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE32);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE42);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE52);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE62);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE02);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE12);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE22);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE32);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE42);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE52);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE62);
+char* sroom_obj_infoE02[6] = { "ANM_sd3s0n00", "ANM_sd3s0n40", "ANM_sd3s0n00", "ANM_sd3s0n00", "ANM_sd3s0n00", "ANM_sd3s0n00" };
+char* sroom_obj_infoE12[6] = { "ANM_sd3s1n00", "ANM_sd3s1n01", "ANM_sd3s1n00", "ANM_sd3s1n00", "ANM_sd3s1n00", "ANM_sd3s1n00" };
+char* sroom_obj_infoE22[6] = { "ANM_sd3s2n00", "ANM_sd3s2n40", "ANM_sd3s2n00", "ANM_sd3s2n00", "ANM_sd3s2n00", "ANM_sd3s2n00" };
+char* sroom_obj_infoE32[6] = { "ANM_sd3s3n00", "ANM_sd3s3n30", "ANM_sd3s3n00", "ANM_sd3s3n00", "ANM_sd3s3n00", "ANM_sd3s3n00" };
+char* sroom_obj_infoE42[6] = { "ANM_sd3s4n00", "ANM_sd3s4n01", "ANM_sd3s4n00", "ANM_sd3s4n00", "ANM_sd3s4n00", "ANM_sd3s4n00" };
+char* sroom_obj_infoE52[6] = { "ANM_sd3s5n00", "ANM_sd3s5n00", "ANM_sd3s5n00", "ANM_sd3s5n00", "ANM_sd3s5n00", "ANM_sd3s5n00" };
+char* sroom_obj_infoE62[6] = { "ANM_sd3s6n00", "ANM_sd3s6n00", "ANM_sd3s6n00", "ANM_sd3s6n00", "ANM_sd3s6n00", "ANM_sd3s6n00" };
+char* mroom_obj_infoE02[6] = { "ANM_sd3m0n00", "ANM_sd3m0n30", "ANM_sd3m0n00", "ANM_sd3m0n00", "ANM_sd3m0n00", "ANM_sd3m0n99" };
+char* mroom_obj_infoE12[6] = { "ANM_sd3m1n00", "ANM_sd3m1n30", "ANM_sd3m1n00", "ANM_sd3m1n00", "ANM_sd3m1n00", "ANM_sd3m1n99" };
+char* mroom_obj_infoE22[6] = { "ANM_sd3m2n00", "ANM_sd3m2n01", "ANM_sd3m2n02", "ANM_sd3m2n00", "ANM_sd3m2n00", "ANM_sd3m2n99" };
+char* mroom_obj_infoE32[6] = { "ANM_sd3m3n00", "ANM_sd3m3n30", "ANM_sd3m3n00", "ANM_sd3m3n00", "ANM_sd3m3n00", "ANM_sd3m3n99" };
+char* mroom_obj_infoE42[6] = { "ANM_sd3m4n00", "ANM_sd3m4n01", "ANM_sd3m4n30", "ANM_sd3m4n31", "ANM_sd3m4n50", "ANM_sd3m4n99" };
+char* mroom_obj_infoE52[6] = { "ANM_sd3m5n00", "ANM_sd3m5n00", "ANM_sd3m5n00", "ANM_sd3m5n00", "ANM_sd3m5n00", "ANM_sd3m5n00" };
+char* mroom_obj_infoE62[6] = { "ANM_sd3m6n00", "ANM_sd3m6n00", "ANM_sd3m6n00", "ANM_sd3m6n00", "ANM_sd3m6n00", "ANM_sd3m6n00" };
+char* lroom_obj_infoE02[6] = { "ANM_sd3l0n00", "ANM_sd3l0n01", "ANM_sd3l0n30", "ANM_sd3l0n00", "ANM_sd3l0n00", "ANM_sd3l0n00" };
+char* lroom_obj_infoE12[6] = { "ANM_sd3l1n00", "ANM_sd3l1n30", "ANM_sd3l1n31", "ANM_sd3l1n00", "ANM_sd3l1n00", "ANM_sd3l1n00" };
+char* lroom_obj_infoE22[6] = { "ANM_sd3l2n00", "ANM_sd3l2n40", "ANM_sd3l2n00", "ANM_sd3l2n00", "ANM_sd3l2n00", "ANM_sd3l2n00" };
+char* lroom_obj_infoE32[6] = { "ANM_sd3l3n00", "ANM_sd3l3n01", "ANM_sd3l3n00", "ANM_sd3l3n00", "ANM_sd3l3n00", "ANM_sd3l3n00" };
+char* lroom_obj_infoE42[6] = { "ANM_sd3l4n00", "ANM_sd3l4n00", "ANM_sd3l4n00", "ANM_sd3l4n00", "ANM_sd3l4n00", "ANM_sd3l4n00" };
+char* lroom_obj_infoE52[6] = { "ANM_sd3l5n00", "ANM_sd3l5n00", "ANM_sd3l5n00", "ANM_sd3l5n00", "ANM_sd3l5n00", "ANM_sd3l5n00" };
+char* lroom_obj_infoE62[6] = { "ANM_sd3l6n00", "ANM_sd3l6n00", "ANM_sd3l6n00", "ANM_sd3l6n00", "ANM_sd3l6n00", "ANM_sd3l6n00" };
 ROOM_INFO sroom_infoE2[23] = {
-    { (char**)sroom_obj_infoE02, 6, 1, 3.1415927f },
-    { (char**)sroom_obj_infoE02, 6, 2, 0.0f },
-    { (char**)sroom_obj_infoE02, 6, 8, -1.5707964f },
-    { (char**)sroom_obj_infoE02, 6, 4, 1.5707964f },
-    { (char**)sroom_obj_infoE12, 6, 3, 0.0f },
-    { (char**)sroom_obj_infoE12, 6, 12, 1.5707964f },
-    { (char**)sroom_obj_infoE22, 6, 9, -1.5707964f },
-    { (char**)sroom_obj_infoE22, 6, 10, 0.0f },
-    { (char**)sroom_obj_infoE22, 6, 6, 1.5707964f },
-    { (char**)sroom_obj_infoE22, 6, 5, 3.1415927f },
-    { (char**)sroom_obj_infoE32, 6, 11, 0.0f },
-    { (char**)sroom_obj_infoE32, 6, 14, 1.5707964f },
-    { (char**)sroom_obj_infoE32, 6, 7, 3.1415927f },
-    { (char**)sroom_obj_infoE32, 6, 13, -1.5707964f },
-    { (char**)sroom_obj_infoE42, 6, 15, 0.0f },
-    { (char**)sroom_obj_infoE52, 6, 17, 3.1415927f },
-    { (char**)sroom_obj_infoE52, 6, 18, 0.0f },
-    { (char**)sroom_obj_infoE52, 6, 24, -1.5707964f },
-    { (char**)sroom_obj_infoE52, 6, 20, 1.5707964f },
-    { (char**)sroom_obj_infoE62, 6, 33, 3.1415927f },
-    { (char**)sroom_obj_infoE62, 6, 34, 0.0f },
-    { (char**)sroom_obj_infoE62, 6, 40, -1.5707964f },
-    { (char**)sroom_obj_infoE62, 6, 36, 1.5707964f },
+    { sroom_obj_infoE02, 6, 1, 3.1415927f },
+    { sroom_obj_infoE02, 6, 2, 0.0f },
+    { sroom_obj_infoE02, 6, 8, -1.5707964f },
+    { sroom_obj_infoE02, 6, 4, 1.5707964f },
+    { sroom_obj_infoE12, 6, 3, 0.0f },
+    { sroom_obj_infoE12, 6, 12, 1.5707964f },
+    { sroom_obj_infoE22, 6, 9, -1.5707964f },
+    { sroom_obj_infoE22, 6, 10, 0.0f },
+    { sroom_obj_infoE22, 6, 6, 1.5707964f },
+    { sroom_obj_infoE22, 6, 5, 3.1415927f },
+    { sroom_obj_infoE32, 6, 11, 0.0f },
+    { sroom_obj_infoE32, 6, 14, 1.5707964f },
+    { sroom_obj_infoE32, 6, 7, 3.1415927f },
+    { sroom_obj_infoE32, 6, 13, -1.5707964f },
+    { sroom_obj_infoE42, 6, 15, 0.0f },
+    { sroom_obj_infoE52, 6, 17, 3.1415927f },
+    { sroom_obj_infoE52, 6, 18, 0.0f },
+    { sroom_obj_infoE52, 6, 24, -1.5707964f },
+    { sroom_obj_infoE52, 6, 20, 1.5707964f },
+    { sroom_obj_infoE62, 6, 33, 3.1415927f },
+    { sroom_obj_infoE62, 6, 34, 0.0f },
+    { sroom_obj_infoE62, 6, 40, -1.5707964f },
+    { sroom_obj_infoE62, 6, 36, 1.5707964f },
 };
 ROOM_INFO mroom_infoE2[23] = {
-    { (char**)mroom_obj_infoE02, 6, 1, 3.1415927f },
-    { (char**)mroom_obj_infoE02, 6, 2, 0.0f },
-    { (char**)mroom_obj_infoE02, 6, 8, -1.5707964f },
-    { (char**)mroom_obj_infoE02, 6, 4, 1.5707964f },
-    { (char**)mroom_obj_infoE12, 6, 3, 0.0f },
-    { (char**)mroom_obj_infoE12, 6, 12, 1.5707964f },
-    { (char**)mroom_obj_infoE22, 6, 9, -1.5707964f },
-    { (char**)mroom_obj_infoE22, 6, 10, 0.0f },
-    { (char**)mroom_obj_infoE22, 6, 6, 1.5707964f },
-    { (char**)mroom_obj_infoE22, 6, 5, 3.1415927f },
-    { (char**)mroom_obj_infoE32, 6, 11, 0.0f },
-    { (char**)mroom_obj_infoE32, 6, 14, 1.5707964f },
-    { (char**)mroom_obj_infoE32, 6, 7, 3.1415927f },
-    { (char**)mroom_obj_infoE32, 6, 13, -1.5707964f },
-    { (char**)mroom_obj_infoE42, 6, 15, 0.0f },
-    { (char**)mroom_obj_infoE52, 6, 17, 3.1415927f },
-    { (char**)mroom_obj_infoE52, 6, 18, 0.0f },
-    { (char**)mroom_obj_infoE52, 6, 24, -1.5707964f },
-    { (char**)mroom_obj_infoE52, 6, 20, 1.5707964f },
-    { (char**)mroom_obj_infoE62, 6, 33, 3.1415927f },
-    { (char**)mroom_obj_infoE62, 6, 34, 0.0f },
-    { (char**)mroom_obj_infoE62, 6, 40, -1.5707964f },
-    { (char**)mroom_obj_infoE62, 6, 36, 1.5707964f },
+    { mroom_obj_infoE02, 6, 1, 3.1415927f },
+    { mroom_obj_infoE02, 6, 2, 0.0f },
+    { mroom_obj_infoE02, 6, 8, -1.5707964f },
+    { mroom_obj_infoE02, 6, 4, 1.5707964f },
+    { mroom_obj_infoE12, 6, 3, 0.0f },
+    { mroom_obj_infoE12, 6, 12, 1.5707964f },
+    { mroom_obj_infoE22, 6, 9, -1.5707964f },
+    { mroom_obj_infoE22, 6, 10, 0.0f },
+    { mroom_obj_infoE22, 6, 6, 1.5707964f },
+    { mroom_obj_infoE22, 6, 5, 3.1415927f },
+    { mroom_obj_infoE32, 6, 11, 0.0f },
+    { mroom_obj_infoE32, 6, 14, 1.5707964f },
+    { mroom_obj_infoE32, 6, 7, 3.1415927f },
+    { mroom_obj_infoE32, 6, 13, -1.5707964f },
+    { mroom_obj_infoE42, 6, 15, 0.0f },
+    { mroom_obj_infoE52, 6, 17, 3.1415927f },
+    { mroom_obj_infoE52, 6, 18, 0.0f },
+    { mroom_obj_infoE52, 6, 24, -1.5707964f },
+    { mroom_obj_infoE52, 6, 20, 1.5707964f },
+    { mroom_obj_infoE62, 6, 33, 3.1415927f },
+    { mroom_obj_infoE62, 6, 34, 0.0f },
+    { mroom_obj_infoE62, 6, 40, -1.5707964f },
+    { mroom_obj_infoE62, 6, 36, 1.5707964f },
 };
 ROOM_INFO lroom_infoE2[23] = {
-    { (char**)lroom_obj_infoE02, 6, 1, 3.1415927f },
-    { (char**)lroom_obj_infoE02, 6, 2, 0.0f },
-    { (char**)lroom_obj_infoE02, 6, 8, -1.5707964f },
-    { (char**)lroom_obj_infoE02, 6, 4, 1.5707964f },
-    { (char**)lroom_obj_infoE12, 6, 3, 0.0f },
-    { (char**)lroom_obj_infoE12, 6, 12, 1.5707964f },
-    { (char**)lroom_obj_infoE22, 6, 9, -1.5707964f },
-    { (char**)lroom_obj_infoE22, 6, 10, 0.0f },
-    { (char**)lroom_obj_infoE22, 6, 6, 1.5707964f },
-    { (char**)lroom_obj_infoE22, 6, 5, 3.1415927f },
-    { (char**)lroom_obj_infoE32, 6, 11, 0.0f },
-    { (char**)lroom_obj_infoE32, 6, 14, 1.5707964f },
-    { (char**)lroom_obj_infoE32, 6, 7, 3.1415927f },
-    { (char**)lroom_obj_infoE32, 6, 13, -1.5707964f },
-    { (char**)lroom_obj_infoE42, 6, 15, 0.0f },
-    { (char**)lroom_obj_infoE52, 6, 17, 3.1415927f },
-    { (char**)lroom_obj_infoE52, 6, 18, 0.0f },
-    { (char**)lroom_obj_infoE52, 6, 24, -1.5707964f },
-    { (char**)lroom_obj_infoE52, 6, 20, 1.5707964f },
-    { (char**)lroom_obj_infoE62, 6, 33, 3.1415927f },
-    { (char**)lroom_obj_infoE62, 6, 34, 0.0f },
-    { (char**)lroom_obj_infoE62, 6, 40, -1.5707964f },
-    { (char**)lroom_obj_infoE62, 6, 36, 1.5707964f },
+    { lroom_obj_infoE02, 6, 1, 3.1415927f },
+    { lroom_obj_infoE02, 6, 2, 0.0f },
+    { lroom_obj_infoE02, 6, 8, -1.5707964f },
+    { lroom_obj_infoE02, 6, 4, 1.5707964f },
+    { lroom_obj_infoE12, 6, 3, 0.0f },
+    { lroom_obj_infoE12, 6, 12, 1.5707964f },
+    { lroom_obj_infoE22, 6, 9, -1.5707964f },
+    { lroom_obj_infoE22, 6, 10, 0.0f },
+    { lroom_obj_infoE22, 6, 6, 1.5707964f },
+    { lroom_obj_infoE22, 6, 5, 3.1415927f },
+    { lroom_obj_infoE32, 6, 11, 0.0f },
+    { lroom_obj_infoE32, 6, 14, 1.5707964f },
+    { lroom_obj_infoE32, 6, 7, 3.1415927f },
+    { lroom_obj_infoE32, 6, 13, -1.5707964f },
+    { lroom_obj_infoE42, 6, 15, 0.0f },
+    { lroom_obj_infoE52, 6, 17, 3.1415927f },
+    { lroom_obj_infoE52, 6, 18, 0.0f },
+    { lroom_obj_infoE52, 6, 24, -1.5707964f },
+    { lroom_obj_infoE52, 6, 20, 1.5707964f },
+    { lroom_obj_infoE62, 6, 33, 3.1415927f },
+    { lroom_obj_infoE62, 6, 34, 0.0f },
+    { lroom_obj_infoE62, 6, 40, -1.5707964f },
+    { lroom_obj_infoE62, 6, 36, 1.5707964f },
 };
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE04);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE14);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE24);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE34);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE44);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE54);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE64);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE04);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE14);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE24);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE34);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE44);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE54);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoE64);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE04);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE14);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE24);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE34);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE44);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE54);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE64);
+char* sroom_obj_infoE04[6] = { "ANM_sd5s0n00", "ANM_sd5s0n01", "ANM_sd5s0n40", "ANM_sd5s0n00", "ANM_sd5s0n00", "ANM_sd5s0n00" };
+char* sroom_obj_infoE14[6] = { "ANM_sd5s1n00", "ANM_sd5s1n30", "ANM_sd5s1n40", "ANM_sd5s1n00", "ANM_sd5s1n00", "ANM_sd5s1n00" };
+char* sroom_obj_infoE24[6] = { "ANM_sd5s2n00", "ANM_sd5s2n30", "ANM_sd5s2n00", "ANM_sd5s2n00", "ANM_sd5s2n00", "ANM_sd5s2n00" };
+char* sroom_obj_infoE34[6] = { "ANM_sd5s3n00", "ANM_sd5s3n40", "ANM_sd5s3n00", "ANM_sd5s3n00", "ANM_sd5s3n00", "ANM_sd5s3n00" };
+char* sroom_obj_infoE44[6] = { "ANM_sd5s4n00", "ANM_sd5s4n40", "ANM_sd5s4n00", "ANM_sd5s4n00", "ANM_sd5s4n00", "ANM_sd5s4n00" };
+char* sroom_obj_infoE54[6] = { "ANM_sd5s5n00", "ANM_sd5s5n00", "ANM_sd5s5n00", "ANM_sd5s5n00", "ANM_sd5s5n00", "ANM_sd5s5n00" };
+char* sroom_obj_infoE64[6] = { "ANM_sd5s6n00", "ANM_sd5s6n00", "ANM_sd5s6n00", "ANM_sd5s6n00", "ANM_sd5s6n00", "ANM_sd5s6n00" };
+char* mroom_obj_infoE04[6] = { "ANM_sd5m0n00", "ANM_sd5m0n01", "ANM_sd5m0n00", "ANM_sd5m0n00", "ANM_sd5m0n00", "ANM_sd5m0n99" };
+char* mroom_obj_infoE14[6] = { "ANM_sd5m1n00", "ANM_sd5m1n30", "ANM_sd5m1n00", "ANM_sd5m1n00", "ANM_sd5m1n00", "ANM_sd5m1n99" };
+char* mroom_obj_infoE24[6] = { "ANM_sd5m2n00", "ANM_sd5m2n01", "ANM_sd5m2n02", "ANM_sd5m2n00", "ANM_sd5m2n00", "ANM_sd5m2n99" };
+char* mroom_obj_infoE34[6] = { "ANM_sd5m3n00", "ANM_sd5m3n01", "ANM_sd5m3n00", "ANM_sd5m3n00", "ANM_sd5m3n00", "ANM_sd5m3n99" };
+char* mroom_obj_infoE44[6] = { "ANM_sd5m4n00", "ANM_sd5m4n30", "ANM_sd5m4n31", "ANM_sd5m4n00", "ANM_sd5m4n00", "ANM_sd5m4n99" };
+char* mroom_obj_infoE54[6] = { "ANM_sd5m5n00", "ANM_sd5m5n00", "ANM_sd5m5n00", "ANM_sd5m5n00", "ANM_sd5m5n00", "ANM_sd5m5n00" };
+char* mroom_obj_infoE64[6] = { "ANM_sd5m6n00", "ANM_sd5m6n00", "ANM_sd5m6n00", "ANM_sd5m6n00", "ANM_sd5m6n00", "ANM_sd5m6n00" };
+char* lroom_obj_infoE04[6] = { "ANM_sd5l0n00", "ANM_sd5l0n01", "ANM_sd5l0n30", "ANM_sd5l0n00", "ANM_sd5l0n00", "ANM_sd5l0n00" };
+char* lroom_obj_infoE14[6] = { "ANM_sd5l1n00", "ANM_sd5l1n30", "ANM_sd5l1n31", "ANM_sd5l1n00", "ANM_sd5l1n00", "ANM_sd5l1n00" };
+char* lroom_obj_infoE24[6] = { "ANM_sd5l2n00", "ANM_sd5l2n40", "ANM_sd5l2n00", "ANM_sd5l2n00", "ANM_sd5l2n00", "ANM_sd5l2n00" };
+char* lroom_obj_infoE34[6] = { "ANM_sd5l3n00", "ANM_sd5l3n01", "ANM_sd5l3n00", "ANM_sd5l3n00", "ANM_sd5l3n00", "ANM_sd5l3n00" };
+char* lroom_obj_infoE44[6] = { "ANM_sd5l4n00", "ANM_sd5l4n00", "ANM_sd5l4n00", "ANM_sd5l4n00", "ANM_sd5l4n00", "ANM_sd5l4n00" };
+char* lroom_obj_infoE54[6] = { "ANM_sd5l5n00", "ANM_sd5l5n00", "ANM_sd5l5n00", "ANM_sd5l5n00", "ANM_sd5l5n00", "ANM_sd5l5n00" };
+char* lroom_obj_infoE64[6] = { "ANM_sd5l6n00", "ANM_sd5l6n00", "ANM_sd5l6n00", "ANM_sd5l6n00", "ANM_sd5l6n00", "ANM_sd5l6n00" };
 ROOM_INFO sroom_infoE4[23] = {
-    { (char**)sroom_obj_infoE04, 6, 1, 3.1415927f },
-    { (char**)sroom_obj_infoE04, 6, 2, 0.0f },
-    { (char**)sroom_obj_infoE04, 6, 8, -1.5707964f },
-    { (char**)sroom_obj_infoE04, 6, 4, 1.5707964f },
-    { (char**)sroom_obj_infoE14, 6, 3, 0.0f },
-    { (char**)sroom_obj_infoE14, 6, 12, 1.5707964f },
-    { (char**)sroom_obj_infoE24, 6, 9, -1.5707964f },
-    { (char**)sroom_obj_infoE24, 6, 10, 0.0f },
-    { (char**)sroom_obj_infoE24, 6, 6, 1.5707964f },
-    { (char**)sroom_obj_infoE24, 6, 5, 3.1415927f },
-    { (char**)sroom_obj_infoE34, 6, 11, 0.0f },
-    { (char**)sroom_obj_infoE34, 6, 14, 1.5707964f },
-    { (char**)sroom_obj_infoE34, 6, 7, 3.1415927f },
-    { (char**)sroom_obj_infoE34, 6, 13, -1.5707964f },
-    { (char**)sroom_obj_infoE44, 6, 15, 0.0f },
-    { (char**)sroom_obj_infoE54, 6, 17, 3.1415927f },
-    { (char**)sroom_obj_infoE54, 6, 18, 0.0f },
-    { (char**)sroom_obj_infoE54, 6, 24, -1.5707964f },
-    { (char**)sroom_obj_infoE54, 6, 20, 1.5707964f },
-    { (char**)sroom_obj_infoE64, 6, 33, 3.1415927f },
-    { (char**)sroom_obj_infoE64, 6, 34, 0.0f },
-    { (char**)sroom_obj_infoE64, 6, 40, -1.5707964f },
-    { (char**)sroom_obj_infoE64, 6, 36, 1.5707964f },
+    { sroom_obj_infoE04, 6, 1, 3.1415927f },
+    { sroom_obj_infoE04, 6, 2, 0.0f },
+    { sroom_obj_infoE04, 6, 8, -1.5707964f },
+    { sroom_obj_infoE04, 6, 4, 1.5707964f },
+    { sroom_obj_infoE14, 6, 3, 0.0f },
+    { sroom_obj_infoE14, 6, 12, 1.5707964f },
+    { sroom_obj_infoE24, 6, 9, -1.5707964f },
+    { sroom_obj_infoE24, 6, 10, 0.0f },
+    { sroom_obj_infoE24, 6, 6, 1.5707964f },
+    { sroom_obj_infoE24, 6, 5, 3.1415927f },
+    { sroom_obj_infoE34, 6, 11, 0.0f },
+    { sroom_obj_infoE34, 6, 14, 1.5707964f },
+    { sroom_obj_infoE34, 6, 7, 3.1415927f },
+    { sroom_obj_infoE34, 6, 13, -1.5707964f },
+    { sroom_obj_infoE44, 6, 15, 0.0f },
+    { sroom_obj_infoE54, 6, 17, 3.1415927f },
+    { sroom_obj_infoE54, 6, 18, 0.0f },
+    { sroom_obj_infoE54, 6, 24, -1.5707964f },
+    { sroom_obj_infoE54, 6, 20, 1.5707964f },
+    { sroom_obj_infoE64, 6, 33, 3.1415927f },
+    { sroom_obj_infoE64, 6, 34, 0.0f },
+    { sroom_obj_infoE64, 6, 40, -1.5707964f },
+    { sroom_obj_infoE64, 6, 36, 1.5707964f },
 };
 ROOM_INFO mroom_infoE4[23] = {
-    { (char**)mroom_obj_infoE04, 6, 1, 3.1415927f },
-    { (char**)mroom_obj_infoE04, 6, 2, 0.0f },
-    { (char**)mroom_obj_infoE04, 6, 8, -1.5707964f },
-    { (char**)mroom_obj_infoE04, 6, 4, 1.5707964f },
-    { (char**)mroom_obj_infoE14, 6, 3, 0.0f },
-    { (char**)mroom_obj_infoE14, 6, 12, 1.5707964f },
-    { (char**)mroom_obj_infoE24, 6, 9, -1.5707964f },
-    { (char**)mroom_obj_infoE24, 6, 10, 0.0f },
-    { (char**)mroom_obj_infoE24, 6, 6, 1.5707964f },
-    { (char**)mroom_obj_infoE24, 6, 5, 3.1415927f },
-    { (char**)mroom_obj_infoE34, 6, 11, 0.0f },
-    { (char**)mroom_obj_infoE34, 6, 14, 1.5707964f },
-    { (char**)mroom_obj_infoE34, 6, 7, 3.1415927f },
-    { (char**)mroom_obj_infoE34, 6, 13, -1.5707964f },
-    { (char**)mroom_obj_infoE44, 6, 15, 0.0f },
-    { (char**)mroom_obj_infoE54, 6, 17, 3.1415927f },
-    { (char**)mroom_obj_infoE54, 6, 18, 0.0f },
-    { (char**)mroom_obj_infoE54, 6, 24, -1.5707964f },
-    { (char**)mroom_obj_infoE54, 6, 20, 1.5707964f },
-    { (char**)mroom_obj_infoE64, 6, 33, 3.1415927f },
-    { (char**)mroom_obj_infoE64, 6, 34, 0.0f },
-    { (char**)mroom_obj_infoE64, 6, 40, -1.5707964f },
-    { (char**)mroom_obj_infoE64, 6, 36, 1.5707964f },
+    { mroom_obj_infoE04, 6, 1, 3.1415927f },
+    { mroom_obj_infoE04, 6, 2, 0.0f },
+    { mroom_obj_infoE04, 6, 8, -1.5707964f },
+    { mroom_obj_infoE04, 6, 4, 1.5707964f },
+    { mroom_obj_infoE14, 6, 3, 0.0f },
+    { mroom_obj_infoE14, 6, 12, 1.5707964f },
+    { mroom_obj_infoE24, 6, 9, -1.5707964f },
+    { mroom_obj_infoE24, 6, 10, 0.0f },
+    { mroom_obj_infoE24, 6, 6, 1.5707964f },
+    { mroom_obj_infoE24, 6, 5, 3.1415927f },
+    { mroom_obj_infoE34, 6, 11, 0.0f },
+    { mroom_obj_infoE34, 6, 14, 1.5707964f },
+    { mroom_obj_infoE34, 6, 7, 3.1415927f },
+    { mroom_obj_infoE34, 6, 13, -1.5707964f },
+    { mroom_obj_infoE44, 6, 15, 0.0f },
+    { mroom_obj_infoE54, 6, 17, 3.1415927f },
+    { mroom_obj_infoE54, 6, 18, 0.0f },
+    { mroom_obj_infoE54, 6, 24, -1.5707964f },
+    { mroom_obj_infoE54, 6, 20, 1.5707964f },
+    { mroom_obj_infoE64, 6, 33, 3.1415927f },
+    { mroom_obj_infoE64, 6, 34, 0.0f },
+    { mroom_obj_infoE64, 6, 40, -1.5707964f },
+    { mroom_obj_infoE64, 6, 36, 1.5707964f },
 };
 ROOM_INFO lroom_infoE4[23] = {
-    { (char**)lroom_obj_infoE04, 6, 1, 3.1415927f },
-    { (char**)lroom_obj_infoE04, 6, 2, 0.0f },
-    { (char**)lroom_obj_infoE04, 6, 8, -1.5707964f },
-    { (char**)lroom_obj_infoE04, 6, 4, 1.5707964f },
-    { (char**)lroom_obj_infoE14, 6, 3, 0.0f },
-    { (char**)lroom_obj_infoE14, 6, 12, 1.5707964f },
-    { (char**)lroom_obj_infoE24, 6, 9, -1.5707964f },
-    { (char**)lroom_obj_infoE24, 6, 10, 0.0f },
-    { (char**)lroom_obj_infoE24, 6, 6, 1.5707964f },
-    { (char**)lroom_obj_infoE24, 6, 5, 3.1415927f },
-    { (char**)lroom_obj_infoE34, 6, 11, 0.0f },
-    { (char**)lroom_obj_infoE34, 6, 14, 1.5707964f },
-    { (char**)lroom_obj_infoE34, 6, 7, 3.1415927f },
-    { (char**)lroom_obj_infoE34, 6, 13, -1.5707964f },
-    { (char**)lroom_obj_infoE44, 6, 15, 0.0f },
-    { (char**)lroom_obj_infoE54, 6, 17, 3.1415927f },
-    { (char**)lroom_obj_infoE54, 6, 18, 0.0f },
-    { (char**)lroom_obj_infoE54, 6, 24, -1.5707964f },
-    { (char**)lroom_obj_infoE54, 6, 20, 1.5707964f },
-    { (char**)lroom_obj_infoE64, 6, 33, 3.1415927f },
-    { (char**)lroom_obj_infoE64, 6, 34, 0.0f },
-    { (char**)lroom_obj_infoE64, 6, 40, -1.5707964f },
-    { (char**)lroom_obj_infoE64, 6, 36, 1.5707964f },
+    { lroom_obj_infoE04, 6, 1, 3.1415927f },
+    { lroom_obj_infoE04, 6, 2, 0.0f },
+    { lroom_obj_infoE04, 6, 8, -1.5707964f },
+    { lroom_obj_infoE04, 6, 4, 1.5707964f },
+    { lroom_obj_infoE14, 6, 3, 0.0f },
+    { lroom_obj_infoE14, 6, 12, 1.5707964f },
+    { lroom_obj_infoE24, 6, 9, -1.5707964f },
+    { lroom_obj_infoE24, 6, 10, 0.0f },
+    { lroom_obj_infoE24, 6, 6, 1.5707964f },
+    { lroom_obj_infoE24, 6, 5, 3.1415927f },
+    { lroom_obj_infoE34, 6, 11, 0.0f },
+    { lroom_obj_infoE34, 6, 14, 1.5707964f },
+    { lroom_obj_infoE34, 6, 7, 3.1415927f },
+    { lroom_obj_infoE34, 6, 13, -1.5707964f },
+    { lroom_obj_infoE44, 6, 15, 0.0f },
+    { lroom_obj_infoE54, 6, 17, 3.1415927f },
+    { lroom_obj_infoE54, 6, 18, 0.0f },
+    { lroom_obj_infoE54, 6, 24, -1.5707964f },
+    { lroom_obj_infoE54, 6, 20, 1.5707964f },
+    { lroom_obj_infoE64, 6, 33, 3.1415927f },
+    { lroom_obj_infoE64, 6, 34, 0.0f },
+    { lroom_obj_infoE64, 6, 40, -1.5707964f },
+    { lroom_obj_infoE64, 6, 36, 1.5707964f },
 };
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0001_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0001_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0021_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0021_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0031_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0031_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0041_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0041_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0051_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0051_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0061_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0061_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0071_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0071_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0081_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0081_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0091_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0091_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0101_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0101_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0111_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0111_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0121_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0121_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0151_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0151_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0161_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0161_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0171_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0171_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0181_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0181_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0201_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0201_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0211_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0211_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0221_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0221_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0241_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0241_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0251_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0251_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0261_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0261_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0271_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0271_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0291_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0291_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0301_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0301_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0311_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0311_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0321_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0321_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0331_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0331_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0341_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0341_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0351_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0351_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0361_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0361_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0371_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0371_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0391_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0391_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0401_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0401_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0411_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0411_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0421_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0421_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0431_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0431_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0441_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0441_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0451_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0451_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0461_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0461_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0471_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0471_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0481_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0481_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0491_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0491_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0501_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0501_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0511_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0511_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0521_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0521_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0531_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0531_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0541_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0541_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0551_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0551_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0561_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0561_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0571_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0571_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0591_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0591_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0601_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0601_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0611_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0611_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0621_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0621_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0631_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0631_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0641_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0641_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0651_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0651_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0661_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0661_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0671_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0671_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0681_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0681_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0691_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0691_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0701_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0701_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0711_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0711_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0721_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0721_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0731_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0731_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0741_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0741_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0751_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0751_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0761_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0761_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0771_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0771_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0781_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0781_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0791_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0791_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0801_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0801_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0811_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0811_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0821_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0821_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0831_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0831_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0841_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0841_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0861_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0861_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0871_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0871_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0881_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0881_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0891_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0891_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D120_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D120_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D121_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D121_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D122_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D122_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D123_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D123_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D124_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D124_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D125_room);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D125_gim);
+ROOMDATA D0001_room[10] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 4, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 12, 10, 0, 2, 0, 0, 1, 14, 0, 0, 0, 0, 20, 0, 2, 3, 0 },
+    { 0, 2, 8, 16, 0, 0, 0, 0, 6, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 0, 3, 28, 14, 0, 1, 0, 0, 2, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
+    { 0, 4, 30, 10, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 1, 0, 18, 22, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 18, 14, 0, 1, 0, 0, 3, 15, 0, 0, 0, 0, 4, 0, 3, 2, 0 },
+    { 1, 2, 26, 14, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 3, 10, 14, 0, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 4, 18, 6, 14, 1, 0, 1, 5, 2, 0, 0, 0, 0, 20, 1, 20, 20, 3211265 },
+};
+GIMMICKDATA D0001_gim[15] = {
+    { 0, 2, 7500, 13500, 0, 0, 4456504, 2 },
+    { 0, 4, 24046, 9000, 2, 4, 0, 0 },
+    { 0, 0, 15093, 21046, 0, 0, 5373957, 1 },
+    { 1, 1, 16640, 13171, 2, 3, 0, 1 },
+    { 1, 1, 16640, 13453, 2, 0, 0, 0 },
+    { 1, 1, 16921, 13734, 2, 1, 0, 0 },
+    { 1, 1, 16500, 13781, 2, 2, 0, 0 },
+    { 0, 0, 14765, 21046, 3, 1, 0, 1 },
+    { 1, 2, 22875, 13546, 2, 5, 0, 0 },
+    { 1, 3, 10500, 13734, 2, 6, 0, 0 },
+    { 1, 0, 16640, 19828, 2, 7, 0, 0 },
+    { 1, 2, 22546, 13546, 0, 0, 5373957, 0 },
+    { 1, 3, 10171, 13500, 0, 0, 5373953, 0 },
+    { 1, 3, 11906, 13500, 1, 0, 0, 0 },
+    { 1, 2, 21093, 13500, 1, 0, 0, 0 },
+};
+ROOMDATA D0021_room[20] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 2, 0 },
+    { 0, 2, 24, 18, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 4, 20, 1, 3, 0 },
+    { 0, 3, 32, 20, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 0, 4, 20, 2, 0, 2, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 5, 20, 0 },
+    { 0, 5, 12, 6, 13, 1, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 1, 0, 29, 8, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 1, 21, 6, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 0, 0 },
+    { 1, 2, 17, 8, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 1, 0 },
+    { 1, 3, 17, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 4, 20, 20, 0 },
+    { 1, 4, 15, 16, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 5, 6, 0 },
+    { 1, 5, 11, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 1, 6, 23, 16, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 7, 4, 20, 0 },
+    { 1, 7, 25, 24, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 2, 0, 28, 12, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 1, 26, 16, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 0, 20, 2, 20, 0 },
+    { 2, 2, 18, 16, 5, 1, 0, 0, 2, 12, 0, 0, 0, 0, 20, 20, 3, 1, 0 },
+    { 2, 3, 10, 16, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 4, 5, 20, 2, 0 },
+    { 2, 4, 10, 8, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 2, 5, 10, 24, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+};
+GIMMICKDATA D0021_gim[10] = {
+    { 0, 3, 25500, 16593, 0, 0, 0, 3 },
+    { 1, 5, 9750, 15046, 0, 0, 0, 2 },
+    { 0, 5, 12046, 7359, 3, 4, 0, 2 },
+    { 2, 2, 16546, 15000, 2, 3, 0, 0 },
+    { 0, 0, 15093, 20953, 2, 0, 0, 1 },
+    { 2, 2, 18468, 14953, 2, 1, 0, 2 },
+    { 2, 2, 16218, 15000, 2, 2, 0, 2 },
+    { 2, 2, 17484, 13968, 2, 4, 0, 3 },
+    { 2, 2, 17671, 15796, 2, 5, 0, 3 },
+    { 2, 1, 19875, 15046, 3, 6, 0, 0 },
+};
+ROOMDATA D0031_room[38] = {
+    { 0, 0, 19, 6, 12, 0, 0, 0, 1, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 0, 1, 17, 10, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 0, 20, 20, 2, 0 },
+    { 0, 2, 25, 12, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 6, 3, 1, 20, 0 },
+    { 0, 3, 25, 16, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 4, 20, 20, 0 },
+    { 0, 4, 23, 20, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 5, 20, 0 },
+    { 0, 5, 19, 22, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 0, 6, 25, 8, 1, 0, 1, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 0, 20, 24, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 1, 4, 18, 1, 2, 1, 0, 0, 9, 0, 0, 0, 0, 2, 20, 20, 0, 0 },
+    { 1, 2, 8, 10, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },
+    { 1, 3, 8, 2, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 2, 20, 6, 0 },
+    { 1, 4, 16, 12, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 1, 5, 4, 12, 1, 0, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 1, 6, 16, 4, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 2, 0, 16, 6, 12, 0, 0, 0, 2, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 2, 1, 20, 6, 3, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 0, 20, 0 },
+    { 2, 2, 18, 10, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 1, 20, 3, 20, 0 },
+    { 2, 3, 10, 10, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 7, 4, 20, 2, 0 },
+    { 2, 4, 10, 18, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 5, 0 },
+    { 2, 5, 18, 20, 3, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 6, 4, 20, 0 },
+    { 2, 6, 18, 24, 12, 0, 0, 0, 0, 33, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
+    { 2, 7, 12, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 3, 0, 18, 16, 12, 0, 0, 0, 3, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 3, 1, 18, 20, 2, 0, 2, 0, 0, 9, 0, 0, 0, 0, 0, 20, 20, 2, 0 },
+    { 3, 2, 22, 18, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
+    { 3, 3, 22, 10, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 5, 20, 0 },
+    { 3, 5, 18, 12, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 3, 0 },
+    { 3, 6, 14, 12, 2, 0, 2, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 5, 0 },
+    { 3, 7, 14, 16, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 6, 8, 20, 20, 0 },
+    { 3, 8, 14, 20, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
+    { 4, 0, 18, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
+    { 4, 1, 16, 20, 5, 1, 0, 0, 4, 3, 0, 0, 0, 0, 2, 5, 20, 20, 0 },
+    { 4, 2, 16, 12, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 6, 7, 0 },
+    { 4, 3, 14, 28, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 4, 4, 22, 28, 2, 0, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 4, 5, 18, 28, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 1, 0, 3, 4, 0 },
+    { 4, 6, 8, 12, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 4, 7, 24, 12, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+};
+GIMMICKDATA D0031_gim[10] = {
+    { 4, 1, 15000, 18421, 2, 2, 0, 0 },
+    { 4, 5, 15000, 21421, 3, 6, 0, 0 },
+    { 4, 1, 15000, 17625, 2, 3, 0, 1 },
+    { 2, 7, 10546, 6234, 0, 0, 0, 1 },
+    { 4, 3, 12000, 22500, 0, 0, 0, 2 },
+    { 1, 4, 13500, 10500, 0, 0, 0, 3 },
+    { 4, 1, 14718, 17578, 2, 4, 0, 1 },
+    { 4, 1, 15000, 16218, 2, 1, 0, 1 },
+    { 0, 0, 15796, 5953, 2, 0, 0, 0 },
+    { 0, 2, 20250, 10500, 3, 4, 0, 3 },
+};
+ROOMDATA D0041_room[17] = {
+    { 0, 0, 17, 33, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 15, 25, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 17, 21, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
+    { 0, 4, 17, 17, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 21, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 1, 2, 15, 13, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },
+    { 1, 3, 15, 5, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
+    { 1, 4, 23, 9, 2, 2, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 1, 5, 11, 15, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 2, 0 },
+    { 1, 6, 17, 1, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 1, 7, 3, 13, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 16, 14, 5, 1, 0, 0, 1, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 2, 3, 16, 6, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 2, 20, 4, 0 },
+    { 2, 4, 24, 6, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+};
+GIMMICKDATA D0041_gim[5] = {
+    { 2, 2, 15093, 12656, 2, 0, 0, 1 },
+    { 2, 1, 15093, 16875, 3, 6, 0, 0 },
+    { 2, 2, 15046, 15093, 2, 1, 0, 0 },
+    { 2, 2, 15234, 14109, 2, 2, 0, 1 },
+    { 2, 2, 14625, 13781, 2, 3, 0, 1 },
+};
+ROOMDATA D0051_room[35] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 18, 22, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },
+    { 0, 2, 14, 22, 2, 0, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 0, 3, 16, 14, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 1, 20, 20, 0 },
+    { 0, 4, 10, 22, 2, 0, 2, 0, 0, 11, 0, 0, 0, 0, 7, 9, 20, 2, 0 },
+    { 0, 5, 22, 22, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
+    { 0, 6, 26, 22, 2, 0, 2, 0, 0, 7, 0, 0, 0, 0, 8, 11, 5, 20, 0 },
+    { 0, 7, 8, 14, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 13, 4, 20, 20, 0 },
+    { 0, 8, 24, 14, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 12, 6, 20, 20, 0 },
+    { 0, 9, 10, 26, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 0, 10, 16, 6, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 3, 13, 12, 0 },
+    { 0, 11, 26, 26, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 0, 12, 24, 6, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 8, 10, 20, 0 },
+    { 0, 13, 8, 6, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 10, 0 },
+    { 1, 0, 26, 18, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 1, 1, 18, 22, 1, 0, 1, 0, 0, 13, 0, 0, 0, 0, 7, 20, 3, 2, 0 },
+    { 1, 2, 22, 22, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 4, 0 },
+    { 1, 3, 14, 22, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },
+    { 1, 4, 26, 22, 1, 0, 1, 0, 0, 7, 0, 0, 0, 0, 0, 9, 2, 20, 0 },
+    { 1, 5, 10, 22, 1, 0, 1, 0, 0, 11, 0, 0, 0, 0, 6, 8, 20, 3, 0 },
+    { 1, 6, 10, 18, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 1, 7, 16, 14, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 1, 20, 20, 0 },
+    { 1, 8, 8, 26, 2, 1, 2, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
+    { 1, 9, 24, 26, 2, 1, 2, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 1, 10, 16, 6, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 7, 12, 11, 0 },
+    { 1, 11, 24, 6, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 13, 20, 10, 20, 0 },
+    { 1, 12, 8, 6, 3, 1, 0, 0, 0, 9, 0, 0, 0, 0, 14, 20, 20, 10, 0 },
+    { 1, 13, 26, 2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 11, 20, 20, 0 },
+    { 1, 14, 10, 2, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 12, 20, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 0, 2, 20, 0 },
+    { 2, 2, 12, 24, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 1, 0 },
+    { 2, 3, 8, 24, 2, 0, 2, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 2, 0 },
+    { 2, 4, 6, 16, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 5, 3, 20, 20, 0 },
+    { 2, 5, 6, 8, 0, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+};
+GIMMICKDATA D0051_gim[5] = {
+    { 0, 9, 9000, 21046, 0, 0, 0, 0 },
+    { 0, 5, 17953, 18000, 3, 4, 0, 2 },
+    { 1, 13, 21000, 3093, 0, 0, 0, 0 },
+    { 1, 6, 8953, 15187, 0, 0, 0, 1 },
+    { 1, 1, 15000, 18750, 3, 4, 0, 0 },
+};
+ROOMDATA D0061_room[22] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 6, 4, 0 },
+    { 0, 2, 16, 10, 4, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 11, 5, 0 },
+    { 0, 3, 18, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 4, 24, 18, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 0, 5, 24, 10, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 8, 4, 2, 9, 0 },
+    { 0, 6, 8, 18, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 1, 0 },
+    { 0, 7, 10, 26, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 0, 8, 24, 2, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 10, 0 },
+    { 0, 9, 32, 12, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 0, 10, 32, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },
+    { 0, 11, 12, 12, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 1, 0, 11, 23, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 1, 15, 21, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 0, 20, 0 },
+    { 1, 2, 15, 13, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 2, 1, 2, 0, 0, 11, 0, 0, 0, 0, 2, 0, 20, 5, 0 },
+    { 2, 2, 16, 14, 5, 1, 0, 0, 2, 6, 0, 0, 0, 0, 20, 1, 3, 20, 0 },
+    { 2, 3, 8, 14, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 2, 0 },
+    { 2, 4, 8, 6, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 2, 5, 24, 22, 2, 1, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+};
+GIMMICKDATA D0061_gim[10] = {
+    { 2, 2, 15187, 12093, 2, 1, 0, 1 },
+    { 2, 2, 14671, 12468, 2, 0, 0, 0 },
+    { 2, 2, 15281, 14343, 2, 2, 0, 0 },
+    { 2, 2, 14953, 14390, 2, 3, 0, 0 },
+    { 2, 2, 15421, 14625, 2, 4, 0, 0 },
+    { 0, 3, 14953, 6046, 0, 0, 0, 1 },
+    { 0, 7, 9000, 21046, 0, 0, 0, 0 },
+    { 2, 1, 15046, 16875, 3, 6, 0, 0 },
+    { 2, 2, 15234, 12562, 2, 5, 0, 0 },
+    { 2, 2, 14953, 12750, 2, 6, 0, 0 },
+};
+ROOMDATA D0071_room[17] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 12, 10, 2, 2, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
+    { 0, 2, 28, 16, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 0, 3, 8, 16, 2, 0, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 0, 27, 15, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 1, 1, 15, 21, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 4, 20, 0 },
+    { 1, 2, 15, 13, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 1, 20, 3, 0 },
+    { 1, 3, 23, 15, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 0, 0 },
+    { 1, 4, 11, 23, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },
+    { 1, 5, 7, 23, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 2, 0, 28, 24, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 2, 1, 16, 22, 7, 1, 0, 0, 0, 9, 0, 0, 0, 0, 2, 20, 20, 3, 0 },
+    { 2, 2, 16, 14, 5, 1, 0, 0, 2, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
+    { 2, 3, 24, 24, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 0, 0 },
+    { 2, 4, 16, 6, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 6, 5, 0 },
+    { 2, 5, 24, 6, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 2, 6, 8, 6, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+};
+GIMMICKDATA D0071_gim[5] = {
+    { 2, 2, 14859, 13031, 2, 0, 0, 1 },
+    { 2, 2, 15234, 13921, 2, 1, 0, 0 },
+    { 2, 2, 15562, 14062, 2, 2, 0, 0 },
+    { 2, 2, 14953, 14015, 2, 3, 0, 0 },
+    { 2, 1, 15093, 16875, 3, 6, 0, 0 },
+};
+ROOMDATA D0081_room[16] = {
+    { 0, 0, 24, 2, 6, 0, 0, 0, 2, 18, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 0, 1, 22, 18, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 2, 20, 20, 0 },
+    { 0, 2, 24, 26, 7, 0, 0, 0, 0, 33, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 3, 18, 8, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 0, 4, 24, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 1, 20, 20, 0 },
+    { 0, 5, 22, 6, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 0, 4, 3, 6, 0 },
+    { 0, 6, 30, 8, 1, 0, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 1, 0, 13, 6, 6, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 1, 1, 13, 10, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 0, 20, 20, 2, 0 },
+    { 1, 2, 17, 8, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 4, 3, 1, 20, 0 },
+    { 1, 3, 13, 16, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 1, 4, 19, 4, 7, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 2, 0, 20, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 18, 23, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },
+    { 2, 2, 14, 3, 25, 2, 0, 0, 1, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 2, 3, 20, 19, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 1, 20, 20, 0 },
+};
+GIMMICKDATA D0081_gim[2] = { { 0, 3, 14953, 7453, 0, 0, 0, 2 }, { 2, 3, 16500, 14718, 3, 6, 0, 0 } };
+ROOMDATA D0091_room[26] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 0, 7, 4, 0 },
+    { 0, 2, 16, 10, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 6, 20, 0 },
+    { 0, 3, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 4, 24, 18, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 0, 5, 24, 10, 2, 1, 2, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 0, 6, 8, 10, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 2, 0 },
+    { 0, 7, 8, 18, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 17, 25, 1, 0, 1, 0, 0, 14, 0, 0, 0, 0, 20, 0, 8, 4, 0 },
+    { 1, 2, 15, 13, 0, 1, 0, 0, 1, 3, 0, 0, 0, 0, 3, 6, 20, 20, 0 },
+    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 4, 21, 25, 2, 0, 2, 0, 0, 13, 0, 0, 0, 0, 5, 20, 1, 10, 0 },
+    { 1, 5, 21, 21, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 4, 6, 20, 0 },
+    { 1, 6, 17, 21, 2, 0, 2, 0, 0, 13, 0, 0, 0, 0, 2, 20, 7, 5, 0 },
+    { 1, 7, 13, 21, 2, 0, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
+    { 1, 8, 13, 25, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 1, 0 },
+    { 1, 9, 5, 23, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 11, 20, 20, 8, 0 },
+    { 1, 10, 25, 23, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 12, 20, 4, 20, 0 },
+    { 1, 11, 7, 19, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 9, 20, 20, 0 },
+    { 1, 12, 27, 19, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 10, 20, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 3, 4, 0 },
+    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 3, 8, 22, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 2, 4, 24, 22, 1, 1, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+};
+GIMMICKDATA D0091_gim[5] = {
+    { 1, 2, 14203, 14390, 2, 0, 0, 1 },
+    { 1, 12, 21750, 15750, 0, 0, 0, 1 },
+    { 1, 11, 6750, 15843, 0, 0, 0, 1 },
+    { 1, 7, 11203, 17250, 0, 0, 0, 0 },
+    { 1, 1, 14203, 19875, 3, 4, 0, 1 },
+};
+ROOMDATA D0101_room[27] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 2, 0, 9, 4, 0 },
+    { 0, 2, 16, 10, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 5, 0 },
+    { 0, 3, 16, 2, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 2, 8, 7, 0 },
+    { 0, 4, 24, 18, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 0, 5, 24, 10, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 7, 4, 2, 20, 0 },
+    { 0, 6, 12, 12, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 0, 7, 24, 2, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 3, 20, 0 },
+    { 0, 8, 8, 2, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 0, 9, 8, 18, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 0, 23, 24, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 1, 15, 22, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 4, 5, 0, 0 },
+    { 1, 2, 17, 18, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 6, 1, 20, 20, 0 },
+    { 1, 3, 17, 10, 2, 0, 2, 0, 0, 15, 0, 0, 0, 0, 11, 6, 8, 7, 0 },
+    { 1, 4, 17, 30, 2, 0, 2, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 5, 11, 24, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 6, 17, 14, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 3, 2, 20, 20, 0 },
+    { 1, 7, 21, 8, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 10, 20, 3, 20, 0 },
+    { 1, 8, 9, 8, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 3, 0 },
+    { 1, 9, 11, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 1, 10, 23, 4, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 1, 11, 17, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 2, 0, 12, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 12, 28, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 3, 0 },
+    { 2, 2, 12, 6, 25, 2, 0, 0, 1, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 2, 3, 16, 26, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 2, 5, 18, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 3, 20, 20, 0 },
+};
+GIMMICKDATA D0101_gim[6] = {
+    { 1, 9, 9750, 4546, 0, 0, 0, 1 },
+    { 1, 11, 14203, 6046, 0, 0, 0, 0 },
+    { 1, 5, 9750, 19500, 0, 0, 0, 0 },
+    { 1, 10, 18703, 4218, 0, 0, 0, 0 },
+    { 1, 10, 18703, 5109, 0, 0, 0, 0 },
+    { 2, 5, 15093, 17015, 3, 6, 0, 0 },
+};
+ROOMDATA D0111_room[21] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 8, 6, 0 },
+    { 0, 4, 8, 10, 2, 1, 2, 0, 0, 2, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 0, 5, 24, 10, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 0, 6, 24, 18, 1, 1, 1, 0, 0, 7, 0, 0, 0, 0, 5, 7, 1, 20, 0 },
+    { 0, 7, 24, 26, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 0, 8, 8, 18, 2, 1, 2, 0, 0, 11, 0, 0, 0, 0, 4, 9, 20, 1, 0 },
+    { 0, 9, 8, 26, 2, 1, 2, 0, 0, 1, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
+    { 1, 0, 15, 21, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 1, 1, 23, 13, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 11, 0 },
+    { 1, 2, 15, 13, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 3, 0, 4, 1, 0 },
+    { 1, 3, 17, 9, 1, 0, 1, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 4, 7, 13, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 2, 0 },
+    { 1, 9, 3, 15, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 1, 11, 31, 15, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 2, 0, 12, 24, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 2, 1, 16, 22, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 3, 0, 4, 0 },
+    { 2, 2, 16, 14, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 3, 18, 30, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 4, 24, 24, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },
+    { 2, 5, 28, 22, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+};
+GIMMICKDATA D0111_gim[6] = {
+    { 2, 2, 14343, 13406, 2, 0, 0, 2 },
+    { 2, 2, 15140, 13406, 2, 1, 0, 3 },
+    { 2, 2, 15375, 13968, 2, 2, 0, 3 },
+    { 2, 2, 15890, 12984, 2, 3, 0, 3 },
+    { 1, 9, 3703, 12796, 0, 0, 0, 2 },
+    { 2, 3, 15046, 24046, 0, 0, 0, 0 },
+};
+ROOMDATA D0121_room[41] = {
+    { 0, 0, 17, 33, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 15, 25, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
+    { 0, 2, 15, 17, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 0, 3, 25, 21, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 0, 4, 23, 25, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
+    { 0, 5, 7, 25, 3, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 0, 6, 9, 21, 3, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 1, 0, 17, 21, 12, 0, 0, 0, 3, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 1, 1, 11, 15, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 2, 0 },
+    { 1, 2, 15, 13, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 3, 0, 1, 4, 0 },
+    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 4, 23, 15, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 6, 0 },
+    { 1, 5, 7, 15, 2, 0, 2, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 1, 0 },
+    { 1, 6, 27, 15, 2, 0, 2, 0, 0, 6, 0, 0, 0, 0, 20, 7, 4, 20, 0 },
+    { 1, 7, 25, 19, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 1, 8, 5, 19, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 4, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 5, 0 },
+    { 2, 2, 16, 14, 3, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 9, 0 },
+    { 2, 3, 32, 8, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 10, 20, 0 },
+    { 2, 4, 8, 22, 2, 1, 2, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 2, 5, 24, 22, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 9, 20, 1, 20, 0 },
+    { 2, 6, 8, 14, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 8, 4, 20, 2, 0 },
+    { 2, 7, 4, 8, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 8, 0 },
+    { 2, 8, 8, 6, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 6, 7, 20, 0 },
+    { 2, 9, 24, 14, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 10, 5, 2, 20, 0 },
+    { 2, 10, 24, 6, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 3, 0 },
+    { 3, 0, 23, 26, 12, 0, 0, 0, 5, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 3, 1, 15, 24, 7, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 0, 0 },
+    { 3, 2, 15, 16, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 5, 0 },
+    { 3, 3, 7, 16, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 10, 4, 20, 2, 0 },
+    { 3, 4, 7, 24, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 1, 0 },
+    { 3, 5, 23, 16, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 2, 20, 0 },
+    { 3, 6, 25, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 3, 8, 23, 8, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 6, 5, 9, 20, 0 },
+    { 3, 9, 15, 8, 7, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 2, 10, 8, 0 },
+    { 3, 10, 7, 8, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 9, 0 },
+    { 4, 0, 16, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 4, 1, 14, 25, 0, 1, 0, 0, 6, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 4, 2, 14, 17, 0, 1, 0, 0, 7, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 4, 3, 10, 1, 16, 2, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+};
+GIMMICKDATA D0121_gim[1] = { { 4, 2, 13500, 13312, 3, 6, 0, 0 } };
+ROOMDATA D0151_room[56] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 7, 0 },
+    { 0, 2, 16, 10, 1, 1, 1, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 0, 4, 12, 20, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },
+    { 0, 5, 4, 18, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 4, 0 },
+    { 0, 6, 6, 14, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 0, 7, 24, 20, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 8, 0 },
+    { 0, 8, 28, 18, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 9, 20, 7, 20, 0 },
+    { 0, 9, 30, 14, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 1, 0, 9, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 1, 1, 15, 21, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 2, 20, 4, 5, 0 },
+    { 1, 2, 15, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 4, 7, 21, 1, 1, 1, 0, 0, 11, 0, 0, 0, 0, 9, 0, 20, 1, 0 },
+    { 1, 5, 23, 21, 1, 1, 1, 0, 0, 7, 0, 0, 0, 0, 7, 6, 1, 20, 0 },
+    { 1, 6, 25, 29, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
+    { 1, 7, 23, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 5, 20, 20, 0 },
+    { 1, 8, 23, 5, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 1, 9, 7, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 4, 20, 20, 0 },
+    { 1, 10, 7, 5, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 9, 20, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 12, 6, 2, 2, 2, 0, 0, 14, 0, 0, 0, 0, 20, 1, 3, 4, 0 },
+    { 2, 3, 4, 10, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 2, 0 },
+    { 2, 4, 28, 10, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 6, 2, 20, 0 },
+    { 2, 5, 4, 18, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 9, 20, 20, 0 },
+    { 2, 6, 28, 18, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 7, 20, 20, 0 },
+    { 2, 7, 28, 26, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 8, 20, 0 },
+    { 2, 8, 24, 28, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
+    { 2, 9, 4, 26, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 10, 0 },
+    { 2, 10, 12, 28, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 9, 20, 0 },
+    { 3, 0, 5, 30, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 3, 1, 9, 28, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 2, 0 },
+    { 3, 2, 17, 28, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 3, 0 },
+    { 3, 3, 25, 28, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 2, 20, 0 },
+    { 3, 4, 25, 20, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 5, 3, 20, 20, 0 },
+    { 3, 5, 21, 4, 0, 2, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 6, 20, 0 },
+    { 3, 6, 5, 4, 0, 2, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 5, 0 },
+    { 3, 7, 9, 20, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 6, 20, 9, 8, 0 },
+    { 3, 8, 17, 22, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
+    { 3, 9, 5, 22, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
+    { 4, 0, 9, 22, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 4, 1, 21, 20, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 12, 0 },
+    { 4, 2, 13, 20, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 9, 0, 20, 0 },
+    { 4, 3, 21, 28, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 14, 0 },
+    { 4, 4, 21, 12, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 10, 0 },
+    { 4, 5, 23, 8, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 6, 20, 0 },
+    { 4, 6, 19, 8, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 5, 0 },
+    { 4, 7, 15, 8, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 6, 0 },
+    { 4, 8, 13, 12, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
+    { 4, 9, 13, 28, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 2, 20, 20, 3, 0 },
+    { 4, 10, 29, 14, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 11, 4, 20, 0 },
+    { 4, 11, 29, 18, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 10, 12, 20, 20, 0 },
+    { 4, 12, 29, 22, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 11, 13, 1, 20, 0 },
+    { 4, 13, 29, 26, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 12, 14, 20, 20, 0 },
+    { 4, 14, 29, 30, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 13, 20, 3, 20, 0 },
+};
+GIMMICKDATA D0151_gim[5] = {
+    { 1, 6, 20250, 23390, 0, 0, 0, 0 },
+    { 0, 6, 6000, 12234, 0, 0, 0, 1 },
+    { 2, 8, 19546, 22500, 0, 0, 0, 3 },
+    { 3, 9, 5250, 18000, 0, 0, 0, 2 },
+    { 4, 7, 12750, 7593, 0, 0, 5767169, 0 },
+};
+ROOMDATA D0161_room[21] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
+    { 0, 2, 12, 2, 2, 2, 2, 0, 0, 14, 0, 0, 0, 0, 20, 1, 7, 6, 0 },
+    { 0, 3, 32, 20, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 0, 4, 24, 18, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 3, 0 },
+    { 0, 5, 8, 18, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 14, 1, 0 },
+    { 0, 6, 28, 8, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 0, 7, 8, 8, 3, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 0, 14, 4, 20, 1, 0, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 1, 0, 22, 28, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 1, 26, 26, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 2, 20, 0, 20, 0 },
+    { 1, 2, 28, 22, 3, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 26, 14, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 2, 4, 20, 0 },
+    { 1, 4, 18, 14, 3, 1, 0, 0, 0, 13, 0, 0, 0, 0, 5, 20, 6, 3, 0 },
+    { 1, 5, 20, 10, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 1, 6, 2, 10, 1, 2, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 3, 0 },
+    { 2, 2, 16, 14, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 3, 24, 22, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 2, 4, 8, 22, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+};
+GIMMICKDATA D0161_gim[5] = {
+    { 2, 2, 15375, 14531, 2, 1, 0, 3 },
+    { 2, 2, 14531, 14484, 2, 0, 0, 2 },
+    { 2, 2, 14953, 14859, 2, 2, 0, 0 },
+    { 2, 2, 14953, 14250, 2, 3, 0, 1 },
+    { 0, 3, 25500, 16500, 0, 0, 0, 3 },
+};
+ROOMDATA D0171_room[45] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 5, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
+    { 0, 2, 16, 10, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 0, 3, 30, 26, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 0, 4, 24, 20, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 6, 0 },
+    { 0, 5, 12, 20, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 1, 0 },
+    { 0, 6, 28, 18, 1, 1, 1, 0, 0, 7, 0, 0, 0, 0, 10, 3, 4, 20, 0 },
+    { 0, 7, 4, 18, 1, 1, 1, 0, 0, 11, 0, 0, 0, 0, 8, 9, 20, 5, 0 },
+    { 0, 8, 4, 10, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 13, 0 },
+    { 0, 9, 6, 26, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
+    { 0, 10, 28, 10, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 6, 11, 20, 0 },
+    { 0, 11, 24, 12, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 10, 0 },
+    { 0, 13, 12, 12, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },
+    { 1, 0, 11, 15, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 7, 13, 20, 0 },
+    { 1, 1, 15, 21, 1, 1, 1, 0, 0, 13, 0, 0, 0, 0, 2, 20, 4, 5, 0 },
+    { 1, 2, 17, 17, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 1, 4, 11, 23, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 1, 0 },
+    { 1, 5, 23, 23, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 6, 20, 1, 20, 0 },
+    { 1, 6, 23, 19, 2, 0, 2, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 9, 0 },
+    { 1, 7, 11, 19, 2, 0, 2, 0, 0, 6, 0, 0, 0, 0, 20, 4, 8, 20, 0 },
+    { 1, 8, 7, 19, 2, 0, 2, 0, 0, 9, 0, 0, 0, 0, 13, 20, 20, 7, 0 },
+    { 1, 9, 27, 19, 2, 0, 2, 0, 0, 5, 0, 0, 0, 0, 10, 20, 6, 20, 0 },
+    { 1, 10, 27, 15, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 9, 11, 20, 0 },
+    { 1, 11, 23, 15, 0, 0, 0, 0, 2, 8, 0, 0, 0, 0, 20, 20, 20, 10, 0 },
+    { 1, 13, 7, 15, 1, 0, 1, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 0, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },
+    { 2, 3, 18, 10, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 2, 4, 24, 14, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 7, 2, 20, 0 },
+    { 2, 5, 8, 14, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 2, 0 },
+    { 2, 6, 10, 22, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
+    { 2, 7, 26, 22, 0, 0, 0, 0, 3, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 3, 0, 16, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 3, 1, 16, 25, 1, 0, 1, 0, 0, 14, 0, 0, 0, 0, 20, 0, 7, 3, 0 },
+    { 3, 2, 14, 13, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 3, 3, 20, 25, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 4, 20, 1, 8, 0 },
+    { 3, 4, 20, 21, 2, 0, 2, 0, 0, 6, 0, 0, 0, 0, 20, 3, 5, 20, 0 },
+    { 3, 5, 16, 21, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 6, 4, 0 },
+    { 3, 6, 12, 21, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 5, 0 },
+    { 3, 7, 12, 25, 2, 0, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 3, 8, 24, 23, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 10, 11, 3, 20, 0 },
+    { 3, 9, 4, 19, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
+    { 3, 10, 26, 19, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 3, 11, 26, 31, 0, 0, 0, 0, 4, 1, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
+};
+GIMMICKDATA D0171_gim[10] = {
+    { 0, 9, 6000, 20718, 0, 0, 0, 0 },
+    { 0, 9, 6000, 21187, 0, 0, 0, 0 },
+    { 3, 11, 21000, 24890, 0, 0, 4522041, 0 },
+    { 0, 9, 6000, 21562, 0, 0, 4522038, 0 },
+    { 1, 11, 18750, 12843, 0, 0, 4522039, 2 },
+    { 2, 6, 9000, 18093, 0, 0, 0, 0 },
+    { 3, 10, 21046, 15890, 0, 0, 0, 1 },
+    { 0, 13, 10500, 10500, 0, 0, 0, 0 },
+    { 3, 7, 10453, 20250, 0, 0, 0, 2 },
+    { 2, 7, 21046, 18093, 0, 0, 4522040, 0 },
+};
+ROOMDATA D0181_room[21] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 12, 10, 1, 2, 1, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 18, 6, 1, 0, 1, 0, 0, 14, 0, 0, 0, 0, 20, 1, 4, 3, 0 },
+    { 0, 3, 22, 6, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 5, 0 },
+    { 0, 4, 14, 6, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 2, 0 },
+    { 0, 5, 26, 6, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 0, 6, 10, 6, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 1, 0, 10, 26, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 1, 14, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 3, 0 },
+    { 1, 2, 22, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 4, 0 },
+    { 1, 3, 18, 26, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 5, 20, 1, 2, 0 },
+    { 1, 4, 26, 26, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 1, 5, 12, 10, 1, 2, 1, 0, 0, 3, 0, 0, 0, 0, 6, 3, 20, 20, 0 },
+    { 1, 6, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 3, 0 },
+    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 3, 24, 22, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 2, 4, 8, 22, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 2, 5, 24, 14, 14, 1, 0, 0, 2, 2, 0, 0, 0, 0, 20, 3, 20, 20, 3342416 },
+    { 2, 6, 8, 14, 2, 1, 2, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+};
+GIMMICKDATA D0181_gim[9] = {
+    { 0, 0, 15000, 21328, 2, 0, 0, 1 },
+    { 2, 5, 21000, 14578, 2, 1, 0, 0 },
+    { 0, 0, 15000, 21609, 2, 4, 0, 0 },
+    { 0, 0, 15375, 21468, 2, 6, 0, 0 },
+    { 0, 0, 14625, 21515, 2, 5, 0, 0 },
+    { 2, 5, 21328, 14625, 2, 2, 0, 0 },
+    { 2, 5, 20718, 14625, 2, 3, 0, 0 },
+    { 1, 4, 20953, 21000, 0, 0, 0, 3 },
+    { 0, 6, 9046, 6046, 0, 0, 0, 2 },
+};
+ROOMDATA D0201_room[42] = {
+    { 0, 0, 16, 26, 12, 1, 0, 0, 1, 17, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 0, 1, 18, 18, 1, 0, 1, 0, 0, 15, 0, 0, 0, 0, 2, 4, 5, 6, 0 },
+    { 0, 2, 16, 10, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 7, 8, 0 },
+    { 0, 3, 18, 6, 13, 0, 0, 0, 2, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 4, 18, 22, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 1, 0, 20, 20, 0 },
+    { 0, 5, 14, 18, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 10, 1, 0 },
+    { 0, 6, 22, 18, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 9, 0 },
+    { 0, 7, 12, 12, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 11, 2, 0 },
+    { 0, 8, 24, 12, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 12, 0 },
+    { 0, 9, 26, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
+    { 0, 10, 10, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 0, 11, 8, 12, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
+    { 0, 12, 28, 12, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },
+    { 1, 0, 19, 23, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 1, 1, 15, 19, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 2, 0 },
+    { 1, 2, 19, 19, 1, 0, 1, 0, 0, 14, 0, 0, 0, 0, 20, 0, 1, 7, 0 },
+    { 1, 3, 17, 9, 13, 0, 0, 0, 3, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 1, 4, 17, 13, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 5, 20, 0 },
+    { 1, 5, 9, 11, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 4, 0 },
+    { 1, 6, 11, 19, 1, 0, 1, 0, 0, 11, 0, 0, 0, 0, 5, 8, 20, 1, 0 },
+    { 1, 7, 23, 17, 2, 1, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 1, 8, 9, 23, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 11, 9, 0 },
+    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 5, 4, 0 },
+    { 2, 3, 18, 10, 13, 0, 0, 0, 4, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 2, 4, 24, 16, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 10, 0 },
+    { 2, 5, 12, 16, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 2, 0 },
+    { 2, 6, 4, 14, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 12, 20, 5, 0 },
+    { 2, 7, 28, 24, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 8, 20, 9, 20, 0 },
+    { 2, 8, 28, 20, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 10, 7, 20, 20, 0 },
+    { 2, 9, 24, 24, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 7, 0 },
+    { 2, 10, 28, 16, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 8, 4, 20, 0 },
+    { 2, 11, 12, 24, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 12, 1, 0 },
+    { 2, 12, 4, 22, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 11, 0 },
+    { 3, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 3, 1, 15, 21, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 3, 0 },
+    { 3, 2, 15, 13, 0, 1, 0, 0, 5, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 3, 3, 23, 23, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },
+    { 3, 4, 11, 23, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 1, 0 },
+    { 3, 5, 27, 21, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 3, 6, 3, 21, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+};
+GIMMICKDATA D0201_gim[18] = {
+    { 0, 0, 15093, 24421, 2, 0, 0, 1 },
+    { 0, 0, 15093, 23859, 2, 1, 0, 1 },
+    { 0, 0, 15421, 24093, 2, 2, 0, 1 },
+    { 0, 3, 15000, 5953, 2, 4, 0, 1 },
+    { 1, 3, 14343, 8437, 2, 5, 0, 1 },
+    { 2, 3, 15046, 9046, 2, 6, 0, 1 },
+    { 3, 2, 14250, 13500, 2, 7, 0, 0 },
+    { 3, 2, 14156, 13031, 2, 14, 0, 1 },
+    { 3, 2, 14625, 13546, 2, 8, 0, 0 },
+    { 3, 2, 13968, 13546, 2, 9, 0, 0 },
+    { 3, 2, 14296, 14250, 2, 10, 0, 0 },
+    { 3, 2, 14625, 14296, 2, 11, 0, 0 },
+    { 3, 2, 13968, 14296, 2, 12, 0, 0 },
+    { 3, 2, 14531, 14625, 2, 13, 0, 0 },
+    { 0, 0, 14765, 24093, 2, 3, 0, 1 },
+    { 0, 3, 15000, 6703, 2, 15, 0, 0 },
+    { 0, 3, 15375, 6609, 2, 16, 0, 0 },
+    { 0, 3, 14578, 6656, 2, 17, 0, 0 },
+};
+ROOMDATA D0211_room[26] = {
+    { 0, 0, 17, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 15, 24, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 17, 20, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 0, 3, 15, 12, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 4, 2, 5, 8, 0 },
+    { 0, 4, 17, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 0, 5, 11, 14, 1, 0, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 0, 8, 23, 14, 1, 0, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 21, 3, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 2, 0 },
+    { 1, 2, 23, 21, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 8, 0 },
+    { 1, 4, 7, 21, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 1, 5, 23, 13, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 7, 2, 20, 20, 0 },
+    { 1, 6, 7, 13, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 9, 4, 20, 20, 0 },
+    { 1, 7, 25, 9, 2, 0, 2, 0, 0, 6, 0, 0, 0, 0, 20, 5, 8, 20, 0 },
+    { 1, 8, 21, 9, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 7, 0 },
+    { 1, 9, 9, 9, 2, 0, 2, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 10, 0 },
+    { 1, 10, 13, 9, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 9, 20, 0 },
+    { 2, 0, 24, 24, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 2, 1, 16, 22, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 2, 3, 4, 0, 0 },
+    { 2, 2, 16, 14, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 1, 6, 7, 0 },
+    { 2, 3, 18, 30, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 4, 12, 24, 2, 0, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 2, 5, 16, 6, 14, 1, 0, 0, 2, 2, 0, 0, 0, 0, 20, 2, 20, 20, 5570564 },
+    { 2, 6, 8, 14, 3, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 2, 7, 24, 14, 3, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+};
+GIMMICKDATA D0211_gim[5] = {
+    { 1, 10, 11203, 8250, 0, 0, 0, 3 },
+    { 2, 3, 15000, 24000, 0, 0, 0, 0 },
+    { 2, 5, 15328, 8578, 2, 1, 0, 0 },
+    { 2, 5, 14625, 8578, 2, 2, 0, 0 },
+    { 2, 5, 14953, 8531, 2, 0, 0, 0 },
+};
+ROOMDATA D0221_room[21] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 4, 0, 3, 2, 0 },
+    { 0, 2, 24, 18, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 6, 1, 20, 0 },
+    { 0, 3, 8, 18, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 1, 0 },
+    { 0, 4, 12, 2, 1, 2, 1, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 0, 5, 10, 26, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 0, 6, 26, 26, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 1, 0, 17, 9, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 1, 15, 21, 4, 1, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 4, 3, 0 },
+    { 1, 2, 15, 13, 4, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 1, 20, 20, 0 },
+    { 1, 3, 23, 17, 2, 2, 2, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 1, 4, 11, 23, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 1, 0 },
+    { 1, 5, 29, 13, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 1, 6, 3, 21, 4, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 4, 0 },
+    { 1, 7, 5, 17, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 4, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 12, 6, 1, 2, 1, 0, 0, 14, 0, 0, 0, 0, 20, 1, 4, 3, 0 },
+    { 2, 3, 28, 10, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 2, 20, 0 },
+    { 2, 4, 4, 10, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 2, 5, 28, 2, 14, 1, 0, 0, 2, 2, 0, 0, 0, 0, 20, 3, 20, 20, 3211324 },
+};
+GIMMICKDATA D0221_gim[11] = {
+    { 0, 0, 15093, 20343, 2, 0, 0, 1 },
+    { 1, 5, 23250, 11671, 0, 0, 0, 1 },
+    { 2, 5, 24046, 5531, 2, 4, 0, 0 },
+    { 1, 5, 23250, 10921, 0, 0, 0, 1 },
+    { 0, 5, 9000, 20578, 0, 0, 0, 0 },
+    { 0, 5, 9046, 21187, 0, 0, 0, 0 },
+    { 0, 0, 15046, 20671, 2, 1, 0, 0 },
+    { 0, 0, 15515, 20484, 2, 2, 0, 0 },
+    { 0, 0, 14671, 20390, 2, 3, 0, 0 },
+    { 2, 5, 23718, 5437, 2, 6, 0, 0 },
+    { 2, 5, 24375, 5437, 2, 5, 0, 0 },
+};
+ROOMDATA D0241_room[18] = {
+    { 0, 0, 16, 24, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 16, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 0, 2, 20, 0 },
+    { 0, 2, 6, 16, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 8, 9, 10, 1, 0 },
+    { 0, 3, 22, 16, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 5, 4, 20, 7, 0 },
+    { 0, 4, 22, 24, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 0, 5, 22, 8, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 3, 6, 20, 0 },
+    { 0, 6, 14, 8, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 1, 8, 5, 0 },
+    { 0, 7, 30, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 0, 8, 6, 8, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 2, 20, 6, 0 },
+    { 0, 9, 6, 24, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 0, 10, 2, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 1, 0, 20, 1, 12, 1, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 1, 1, 20, 9, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 0, 3, 2, 20, 0 },
+    { 1, 2, 12, 9, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 1, 0 },
+    { 1, 3, 16, 17, 26, 2, 0, 1, 1, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 4, 4, 9, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 6, 5, 20, 2, 0 },
+    { 1, 5, 6, 17, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 1, 6, 6, 5, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+};
+GIMMICKDATA D0241_gim[6] = {
+    { 0, 10, 3000, 15046, 0, 0, 0, 2 },
+    { 0, 7, 23953, 15093, 0, 0, 0, 3 },
+    { 1, 1, 18046, 12375, 3, 6, 0, 0 },
+    { 1, 5, 6000, 14296, 0, 0, 0, 0 },
+    { 1, 6, 6000, 5250, 0, 0, 0, 1 },
+    { 1, 3, 18000, 18562, 2, 0, 0, 0 },
+};
+ROOMDATA D0251_room[33] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 5, 0 },
+    { 0, 2, 16, 10, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 7, 20, 0 },
+    { 0, 3, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 4, 8, 18, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 1, 0 },
+    { 0, 5, 24, 18, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 1, 20, 0 },
+    { 0, 6, 24, 10, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 0, 7, 8, 10, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 2, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 17, 25, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 0, 20, 20, 0 },
+    { 1, 2, 15, 13, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 5, 4, 0 },
+    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 4, 23, 13, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 8, 2, 7, 0 },
+    { 1, 5, 7, 13, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 12, 6, 2, 0 },
+    { 1, 6, 3, 15, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 1, 7, 31, 15, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 1, 8, 25, 21, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 1, 9, 17, 21, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 2, 1, 11, 10, 0 },
+    { 1, 10, 21, 21, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 9, 20, 0 },
+    { 1, 11, 13, 21, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 12, 9, 0 },
+    { 1, 12, 9, 21, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 11, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 9, 1, 3, 4, 64 },
+    { 2, 3, 8, 14, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 8, 6, 12, 2, 0 },
+    { 2, 4, 24, 14, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 7, 5, 2, 11, 0 },
+    { 2, 5, 26, 22, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 2, 6, 10, 22, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 2, 7, 26, 10, 1, 0, 1, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 2, 8, 10, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 2, 9, 16, 6, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 4259904 },
+    { 2, 11, 32, 16, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 2, 12, 4, 16, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+};
+GIMMICKDATA D0251_gim[6] = {
+    { 2, 5, 21000, 18187, 0, 0, 65, 0 },
+    { 2, 8, 9000, 9046, 0, 0, 3211329, 1 },
+    { 1, 8, 20250, 18000, 0, 0, 0, 0 },
+    { 1, 8, 20250, 17390, 0, 0, 0, 0 },
+    { 1, 8, 20203, 16828, 0, 0, 0, 0 },
+    { 1, 6, 3703, 12796, 0, 0, 0, 2 },
+};
+ROOMDATA D0261_room[31] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 12, 10, 0, 2, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 6, 2, 0 },
+    { 0, 2, 28, 16, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 5, 3, 1, 20, 0 },
+    { 0, 3, 28, 20, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 0, 4, 8, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 0, 5, 28, 12, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 6, 8, 16, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 4, 7, 20, 1, 0 },
+    { 0, 7, 8, 20, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 21, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 6, 4, 0 },
+    { 1, 2, 9, 1, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 1, 4, 23, 21, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 1, 5, 23, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 9, 4, 20, 20, 0 },
+    { 1, 6, 7, 21, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 7, 10, 20, 1, 0 },
+    { 1, 7, 7, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 6, 20, 20, 0 },
+    { 1, 8, 7, 5, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 7, 20, 20, 0 },
+    { 1, 9, 23, 5, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 1, 10, 9, 29, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 11, 12, 0 },
+    { 2, 2, 16, 14, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 1, 3, 4, 68 },
+    { 2, 3, 12, 16, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 2, 4, 24, 16, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 2, 5, 18, 10, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
+    { 2, 6, 18, 6, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 5, 9, 7, 0 },
+    { 2, 7, 22, 6, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 8, 0 },
+    { 2, 8, 26, 4, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 5505045 },
+    { 2, 9, 14, 6, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 10, 6, 0 },
+    { 2, 10, 6, 4, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
+    { 2, 11, 8, 22, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 2, 12, 24, 22, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+};
+GIMMICKDATA D0261_gim[2] = { { 2, 3, 10453, 13500, 0, 0, 0, 2 }, { 0, 7, 7546, 16593, 0, 0, 0, 0 } };
+ROOMDATA D0271_room[34] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 18, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 16, 14, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 1, 10, 4, 0 },
+    { 0, 3, 18, 6, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 5, 7, 6, 0 },
+    { 0, 4, 24, 16, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 12, 0 },
+    { 0, 5, 18, 10, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 2, 20, 20, 0 },
+    { 0, 6, 22, 6, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 0, 7, 14, 6, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 0, 10, 12, 16, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 11, 2, 0 },
+    { 0, 11, 4, 14, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 14, 20, 10, 0 },
+    { 0, 12, 28, 14, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 13, 4, 20, 0 },
+    { 0, 13, 28, 22, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 12, 20, 20, 20, 0 },
+    { 0, 14, 4, 22, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 11, 20, 20, 20, 0 },
+    { 1, 0, 13, 25, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 1, 17, 25, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 3, 9, 0, 2, 0 },
+    { 1, 2, 21, 25, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 3, 17, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
+    { 1, 4, 17, 17, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 3, 6, 5, 0 },
+    { 1, 5, 21, 15, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 7, 0 },
+    { 1, 6, 9, 15, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 4, 0 },
+    { 1, 7, 29, 17, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 1, 8, 5, 17, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
+    { 1, 9, 17, 29, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 0, 14, 30, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 2, 1, 16, 22, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 3, 5, 7, 0 },
+    { 2, 2, 16, 14, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 20, 4718656 },
+    { 2, 3, 18, 30, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 1, 20, 0, 4, 0 },
+    { 2, 4, 22, 30, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 2, 5, 8, 22, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 2, 6, 8, 14, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 10, 5, 20, 2, 0 },
+    { 2, 7, 24, 22, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 1, 20, 0 },
+    { 2, 8, 24, 14, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 9, 7, 20, 20, 0 },
+    { 2, 9, 26, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 2, 10, 10, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+};
+GIMMICKDATA D0271_gim[4] = {
+    { 2, 9, 21000, 8531, 0, 0, 3211330, 1 },
+    { 2, 9, 21000, 9468, 0, 0, 0, 1 },
+    { 2, 10, 9046, 8718, 0, 0, 0, 1 },
+    { 0, 6, 17953, 6046, 0, 0, 0, 3 },
+};
+ROOMDATA D0291_room[28] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 8, 0, 2, 4, 0 },
+    { 0, 2, 12, 20, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 0, 3, 28, 14, 1, 1, 1, 0, 0, 7, 0, 0, 0, 0, 10, 13, 5, 20, 0 },
+    { 0, 4, 24, 20, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 0, 5, 24, 16, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 3, 0 },
+    { 0, 6, 12, 16, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 7, 20, 0 },
+    { 0, 7, 4, 14, 1, 1, 1, 0, 0, 11, 0, 0, 0, 0, 11, 12, 20, 6, 0 },
+    { 0, 8, 18, 14, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 9, 1, 20, 20, 0 },
+    { 0, 9, 16, 6, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 0, 10, 30, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 0, 11, 6, 10, 1, 0, 1, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 0, 12, 6, 22, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
+    { 0, 13, 30, 22, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 1, 0, 25, 17, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 1, 1, 15, 21, 3, 1, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 5, 4, 0 },
+    { 1, 2, 15, 13, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 4, 23, 21, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 0, 20, 1, 20, 0 },
+    { 1, 5, 7, 21, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 1, 0 },
+    { 1, 7, 9, 17, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 2, 0, 18, 22, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 14, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },
+    { 2, 2, 24, 6, 1, 1, 1, 0, 0, 6, 0, 0, 0, 0, 20, 5, 3, 20, 0 },
+    { 2, 3, 16, 6, 5, 1, 0, 0, 1, 14, 0, 0, 0, 0, 20, 1, 4, 2, 0 },
+    { 2, 4, 8, 6, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 3, 0 },
+    { 2, 5, 24, 14, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 1, 20, 0 },
+    { 2, 6, 8, 14, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 1, 0 },
+};
+GIMMICKDATA D0291_gim[16] = {
+    { 1, 0, 20859, 14203, 0, 0, 4456450, 1 },
+    { 2, 3, 15046, 6890, 2, 0, 0, 0 },
+    { 2, 3, 15234, 8062, 2, 1, 0, 1 },
+    { 2, 3, 14765, 7734, 2, 2, 0, 1 },
+    { 2, 3, 15093, 8812, 2, 3, 0, 0 },
+    { 2, 1, 15140, 10921, 3, 6, 0, 0 },
+    { 0, 12, 6000, 18140, 0, 0, 0, 0 },
+    { 0, 10, 24000, 8953, 0, 0, 0, 1 },
+    { 0, 13, 24796, 17906, 0, 0, 4456450, 0 },
+    { 0, 13, 24046, 18093, 0, 0, 4456487, 0 },
+    { 1, 0, 19875, 14203, 0, 0, 4456451, 1 },
+    { 1, 0, 20296, 14203, 0, 0, 4456487, 1 },
+    { 2, 0, 15703, 17906, 0, 0, 4456450, 1 },
+    { 2, 0, 14343, 17906, 0, 0, 4456451, 1 },
+    { 2, 0, 15093, 17906, 0, 0, 4456487, 1 },
+    { 0, 13, 23296, 17953, 0, 0, 4456451, 0 },
+};
+ROOMDATA D0301_room[23] = {
+    { 0, 0, 18, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 24, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
+    { 0, 2, 12, 8, 1, 2, 1, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 0, 3, 18, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 4, 24, 24, 3, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 0, 5, 8, 24, 3, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 21, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 2, 0, 3, 4, 0 },
+    { 1, 2, 17, 17, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 7, 1, 20, 20, 0 },
+    { 1, 3, 11, 23, 3, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 1, 0 },
+    { 1, 4, 23, 23, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },
+    { 1, 5, 27, 21, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 8, 20, 4, 20, 0 },
+    { 1, 6, 3, 21, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 3, 0 },
+    { 1, 7, 15, 9, 1, 1, 1, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 8, 29, 17, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 1, 9, 5, 17, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 2, 0, 26, 22, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 2, 1, 16, 14, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 2, 0 },
+    { 2, 2, 24, 14, 1, 1, 1, 0, 0, 6, 0, 0, 0, 0, 20, 0, 1, 20, 0 },
+    { 2, 3, 16, 6, 5, 1, 0, 0, 1, 14, 0, 0, 0, 0, 20, 1, 4, 6, 0 },
+    { 2, 4, 8, 6, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 3, 0 },
+    { 2, 5, 8, 14, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 1, 0 },
+    { 2, 6, 24, 6, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+};
+GIMMICKDATA D0301_gim[15] = {
+    { 1, 9, 5250, 14296, 0, 0, 0, 1 },
+    { 2, 3, 14953, 8718, 2, 0, 0, 0 },
+    { 2, 3, 15468, 7687, 2, 1, 0, 1 },
+    { 2, 3, 15609, 8578, 2, 2, 0, 0 },
+    { 2, 3, 16218, 9187, 2, 3, 0, 0 },
+    { 2, 3, 15140, 9234, 2, 4, 0, 0 },
+    { 0, 0, 15656, 25546, 0, 0, 4456450, 1 },
+    { 0, 0, 15000, 25406, 0, 0, 4456485, 1 },
+    { 0, 0, 14343, 25546, 0, 0, 4456450, 0 },
+    { 1, 0, 14671, 23343, 0, 0, 4456485, 1 },
+    { 1, 0, 13781, 23343, 0, 0, 4456485, 1 },
+    { 2, 0, 21562, 17578, 0, 0, 4456450, 1 },
+    { 2, 0, 20343, 17578, 0, 0, 4456450, 1 },
+    { 2, 0, 21562, 18375, 0, 0, 4456485, 1 },
+    { 2, 1, 15093, 11015, 3, 6, 0, 0 },
+};
+ROOMDATA D0311_room[25] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 4, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 5, 1, 0, 0, 1, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 18, 14, 2, 0, 2, 0, 0, 15, 0, 0, 0, 0, 6, 1, 3, 4, 0 },
+    { 0, 3, 14, 14, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 2, 0 },
+    { 0, 4, 22, 14, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 5, 20, 2, 20, 0 },
+    { 0, 5, 22, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 0, 6, 18, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 7, 14, 10, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 21, 5, 1, 0, 0, 2, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 1, 2, 15, 13, 7, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 4, 3, 0 },
+    { 1, 3, 23, 13, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 2, 20, 0 },
+    { 1, 4, 7, 13, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 2, 0 },
+    { 1, 5, 15, 5, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 8, 20, 7, 6, 0 },
+    { 1, 6, 23, 5, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 3, 5, 20, 0 },
+    { 1, 7, 7, 5, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 5, 0 },
+    { 1, 8, 17, 1, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 2, 0, 32, 24, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
+    { 2, 1, 16, 18, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 9, 20, 20, 0 },
+    { 2, 3, 16, 6, 17, 1, 0, 0, 3, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 2, 4, 18, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 2, 6, 24, 26, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 7, 20, 9, 20, 0 },
+    { 2, 7, 24, 18, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 8, 0 },
+    { 2, 8, 32, 20, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 0, 7, 20, 0 },
+    { 2, 9, 16, 26, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 1, 20, 20, 6, 0 },
+};
+GIMMICKDATA D0311_gim[13] = {
+    { 0, 7, 12656, 8437, 0, 0, 4456457, 1 },
+    { 2, 4, 15000, 10921, 3, 6, 0, 0 },
+    { 0, 7, 11390, 8390, 0, 0, 4456457, 1 },
+    { 0, 7, 12000, 8859, 0, 0, 4456474, 1 },
+    { 0, 5, 17953, 9046, 0, 0, 0, 1 },
+    { 0, 6, 14953, 8953, 3, 4, 0, 1 },
+    { 2, 0, 24890, 19875, 0, 0, 4456457, 2 },
+    { 1, 0, 14250, 23250, 0, 0, 4456474, 1 },
+    { 1, 0, 15000, 23156, 0, 0, 4456487, 1 },
+    { 2, 0, 26203, 18984, 0, 0, 4456487, 3 },
+    { 2, 0, 24890, 18937, 0, 0, 4456474, 2 },
+    { 2, 0, 26156, 19921, 0, 0, 4456474, 3 },
+    { 1, 0, 13500, 23156, 0, 0, 4456474, 1 },
+};
+ROOMDATA D0321_room[29] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 4, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
+    { 0, 2, 16, 10, 2, 1, 2, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 0, 4, 24, 18, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 6, 1, 11, 0 },
+    { 0, 5, 8, 18, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 7, 13, 1, 0 },
+    { 0, 6, 24, 26, 3, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 8, 0 },
+    { 0, 7, 8, 26, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 9, 20, 0 },
+    { 0, 8, 32, 28, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
+    { 0, 9, 4, 28, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 12, 20, 20, 7, 0 },
+    { 0, 10, 32, 24, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 11, 20, 20, 20, 0 },
+    { 0, 11, 32, 20, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 10, 4, 20, 0 },
+    { 0, 12, 4, 24, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 9, 20, 20, 0 },
+    { 0, 13, 4, 20, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 21, 5, 1, 0, 0, 1, 15, 0, 0, 0, 0, 2, 0, 4, 6, 0 },
+    { 1, 2, 15, 13, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 10, 11, 0 },
+    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 4, 11, 23, 7, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },
+    { 1, 5, 3, 21, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 4, 0 },
+    { 1, 6, 23, 23, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 7, 0 },
+    { 1, 7, 27, 21, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 8, 20, 6, 20, 0 },
+    { 1, 8, 27, 13, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 1, 9, 3, 13, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 1, 10, 11, 15, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 1, 11, 23, 15, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 2, 0, 18, 26, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 18, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 16, 14, 5, 1, 0, 0, 3, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 2, 3, 16, 6, 24, 1, 0, 0, 2, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+};
+GIMMICKDATA D0321_gim[25] = {
+    { 0, 12, 4781, 19359, 0, 0, 4456469, 1 },
+    { 1, 1, 14250, 19125, 2, 0, 0, 1 },
+    { 1, 1, 14343, 19640, 2, 1, 0, 0 },
+    { 1, 1, 14062, 20531, 2, 2, 0, 0 },
+    { 2, 2, 15000, 11015, 3, 6, 0, 1 },
+    { 2, 2, 15046, 12750, 2, 3, 0, 1 },
+    { 2, 2, 15140, 14343, 2, 4, 0, 0 },
+    { 2, 2, 15515, 15046, 2, 5, 0, 0 },
+    { 2, 2, 14859, 14953, 2, 6, 0, 0 },
+    { 2, 2, 13125, 15375, 2, 10, 0, 0 },
+    { 2, 2, 13640, 13921, 2, 7, 0, 3 },
+    { 2, 2, 13218, 13875, 2, 8, 0, 2 },
+    { 2, 2, 13640, 14343, 2, 9, 0, 0 },
+    { 0, 12, 4218, 19359, 0, 0, 4456469, 1 },
+    { 1, 0, 13687, 22875, 0, 0, 4456485, 1 },
+    { 1, 0, 13734, 23718, 0, 0, 4456469, 1 },
+    { 1, 0, 14953, 23671, 0, 0, 4456469, 1 },
+    { 1, 0, 14859, 22781, 0, 0, 4456485, 1 },
+    { 2, 0, 15421, 20578, 0, 0, 4456469, 1 },
+    { 2, 0, 14625, 20578, 0, 0, 4456485, 1 },
+    { 0, 8, 25546, 22593, 0, 0, 0, 3 },
+    { 0, 10, 25500, 19546, 0, 0, 0, 0 },
+    { 0, 13, 4453, 16546, 0, 0, 0, 2 },
+    { 2, 0, 15046, 21468, 0, 0, 4456485, 1 },
+    { 1, 11, 18703, 12703, 3, 4, 0, 3 },
+};
+ROOMDATA D0331_room[21] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
+    { 0, 2, 16, 10, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 0, 3, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 4, 24, 18, 2, 1, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 7, 0 },
+    { 0, 5, 8, 18, 2, 1, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 1, 0 },
+    { 0, 6, 4, 20, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 0, 7, 32, 20, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 21, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 1, 2, 15, 13, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 15, 5, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 4, 5, 0 },
+    { 1, 4, 7, 5, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 3, 0 },
+    { 1, 5, 23, 5, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 7, 0 },
+    { 1, 6, 3, 7, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 1, 7, 31, 7, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 2, 0, 24, 28, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 2, 1, 16, 26, 4, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 0, 0 },
+    { 2, 2, 20, 2, 29, 2, 0, 0, 1, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 2, 3, 24, 18, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 2, 20, 4, 20, 0 },
+    { 2, 4, 16, 18, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 1, 20, 3, 0 },
+};
+GIMMICKDATA D0331_gim[12] = {
+    { 2, 3, 21046, 13921, 3, 6, 0, 0 },
+    { 0, 3, 15421, 5859, 0, 0, 4456485, 1 },
+    { 0, 3, 14578, 5859, 0, 0, 4456480, 1 },
+    { 2, 0, 19265, 21796, 0, 0, 4456485, 2 },
+    { 0, 7, 25453, 16546, 3, 4, 0, 3 },
+    { 0, 6, 4453, 16593, 0, 0, 0, 2 },
+    { 1, 0, 14625, 22781, 0, 0, 4456485, 1 },
+    { 1, 0, 13828, 22828, 0, 0, 4456480, 1 },
+    { 1, 0, 14625, 23671, 0, 0, 4456457, 1 },
+    { 1, 0, 13875, 23625, 0, 0, 4456457, 1 },
+    { 2, 0, 19218, 23156, 0, 0, 4456457, 2 },
+    { 2, 0, 19406, 22453, 0, 0, 4456480, 2 },
+};
+ROOMDATA D0341_room[35] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 3, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 3, 0 },
+    { 0, 2, 24, 10, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
+    { 0, 3, 24, 18, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 1, 20, 0 },
+    { 0, 4, 8, 18, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 0, 6, 8, 10, 7, 1, 0, 0, 0, 5, 0, 0, 0, 0, 9, 20, 10, 20, 0 },
+    { 0, 7, 24, 2, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 2, 8, 20, 0 },
+    { 0, 8, 16, 2, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 7, 0 },
+    { 0, 9, 8, 2, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 8, 0 },
+    { 0, 10, 4, 12, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 11, 12, 20, 6, 0 },
+    { 0, 11, 4, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 10, 20, 20, 0 },
+    { 0, 12, 4, 16, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 10, 20, 20, 20, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 21, 3, 1, 0, 0, 0, 11, 0, 0, 0, 0, 7, 0, 20, 2, 0 },
+    { 1, 2, 23, 23, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 4, 0 },
+    { 1, 3, 7, 5, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 8, 0 },
+    { 1, 4, 27, 21, 3, 1, 0, 0, 0, 7, 0, 0, 0, 0, 6, 5, 2, 20, 0 },
+    { 1, 5, 29, 29, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 1, 6, 29, 17, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 1, 7, 15, 13, 3, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 1, 9, 20, 0 },
+    { 1, 8, 15, 5, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 7, 3, 10, 0 },
+    { 1, 9, 7, 13, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 7, 0 },
+    { 1, 10, 23, 5, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 11, 12, 8, 20, 0 },
+    { 1, 11, 25, 1, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 10, 20, 20, 0 },
+    { 1, 12, 25, 13, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 10, 20, 20, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 16, 14, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },
+    { 2, 3, 16, 6, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 2, 4, 24, 16, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 6, 0 },
+    { 2, 5, 12, 16, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 2, 0 },
+    { 2, 6, 28, 14, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 2, 7, 4, 14, 7, 1, 0, 0, 0, 11, 0, 0, 0, 0, 8, 9, 20, 5, 0 },
+    { 2, 8, 6, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 2, 9, 6, 22, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
+};
+GIMMICKDATA D0341_gim[16] = {
+    { 0, 12, 4546, 13500, 0, 0, 0, 0 },
+    { 2, 3, 15046, 6843, 2, 0, 0, 1 },
+    { 2, 3, 15281, 7125, 2, 1, 0, 0 },
+    { 2, 3, 14859, 7125, 2, 2, 0, 0 },
+    { 2, 3, 15046, 7453, 2, 3, 0, 0 },
+    { 0, 11, 5203, 7125, 0, 0, 4456487, 3 },
+    { 1, 6, 23203, 14484, 0, 0, 0, 0 },
+    { 2, 8, 6000, 9000, 0, 0, 0, 0 },
+    { 0, 11, 3843, 7125, 0, 0, 4456462, 2 },
+    { 0, 11, 5203, 8062, 0, 0, 4456463, 3 },
+    { 1, 0, 14671, 22687, 0, 0, 4456462, 1 },
+    { 1, 0, 13781, 22734, 0, 0, 4456463, 1 },
+    { 1, 0, 13828, 23625, 0, 0, 4456487, 1 },
+    { 2, 0, 15609, 23484, 0, 0, 4456462, 1 },
+    { 2, 0, 14343, 23484, 0, 0, 4456463, 1 },
+    { 2, 0, 15609, 24375, 0, 0, 4456487, 1 },
+};
+ROOMDATA D0351_room[32] = {
+    { 0, 0, 17, 9, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 17, 5, 2, 0, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 2, 3, 0 },
+    { 0, 2, 13, 5, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 1, 0 },
+    { 0, 3, 21, 5, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },
+    { 0, 4, 5, 3, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 2, 0 },
+    { 0, 5, 25, 3, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 8, 3, 20, 0 },
+    { 0, 6, 7, 11, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 4, 12, 20, 20, 0 },
+    { 0, 8, 27, 11, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 5, 10, 20, 20, 0 },
+    { 0, 10, 25, 15, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 8, 11, 20, 20, 0 },
+    { 0, 11, 25, 23, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 10, 20, 14, 20, 0 },
+    { 0, 12, 5, 15, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 6, 13, 20, 20, 0 },
+    { 0, 13, 5, 23, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 12, 20, 20, 20, 0 },
+    { 0, 14, 21, 25, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 11, 0 },
+    { 1, 0, 31, 11, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
+    { 1, 1, 17, 5, 1, 0, 1, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 2, 0 },
+    { 1, 2, 21, 5, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 4, 0 },
+    { 1, 4, 25, 3, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 6, 2, 20, 0 },
+    { 1, 6, 27, 11, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 0, 0 },
+    { 1, 8, 15, 13, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 9, 10, 20, 20, 0 },
+    { 1, 9, 17, 9, 3, 0, 0, 0, 0, 3, 0, 0, 0, 0, 1, 8, 20, 20, 0 },
+    { 1, 10, 15, 21, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 8, 11, 20, 20, 0 },
+    { 1, 11, 17, 29, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 10, 20, 20, 12, 0 },
+    { 1, 12, 21, 29, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 11, 13, 0 },
+    { 1, 13, 25, 27, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 14, 20, 12, 20, 0 },
+    { 1, 14, 27, 23, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 13, 20, 20, 0 },
+    { 2, 0, 18, 22, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 2, 1, 24, 14, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 2, 2, 16, 14, 5, 1, 0, 0, 3, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },
+    { 2, 3, 16, 6, 0, 1, 0, 0, 1, 14, 0, 0, 0, 0, 20, 2, 5, 4, 0 },
+    { 2, 4, 24, 6, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 1, 3, 20, 0 },
+    { 2, 5, 8, 6, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 3, 0 },
+    { 2, 6, 8, 14, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
+};
+GIMMICKDATA D0351_gim[9] = {
+    { 2, 0, 15375, 17953, 0, 0, 4456450, 0 },
+    { 2, 3, 15187, 7171, 2, 0, 0, 1 },
+    { 2, 0, 14484, 17953, 0, 0, 4456450, 0 },
+    { 0, 14, 17156, 19687, 0, 0, 4456450, 2 },
+    { 0, 14, 17203, 20953, 0, 0, 4456485, 2 },
+    { 1, 0, 25312, 9140, 0, 0, 4456485, 2 },
+    { 1, 0, 24281, 9234, 0, 0, 4456450, 2 },
+    { 1, 0, 25312, 10453, 0, 0, 4456485, 2 },
+    { 1, 0, 24234, 10406, 0, 0, 4456450, 2 },
+};
+ROOMDATA D0361_room[31] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 18, 14, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
+    { 0, 3, 18, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 0, 4, 18, 10, 2, 0, 2, 0, 0, 15, 0, 0, 0, 0, 3, 2, 5, 6, 0 },
+    { 0, 5, 10, 8, 2, 1, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 4, 0 },
+    { 0, 6, 22, 8, 2, 1, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 8, 0 },
+    { 0, 7, 6, 10, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 10, 20, 20, 5, 0 },
+    { 0, 8, 30, 10, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 9, 20, 6, 20, 0 },
+    { 0, 9, 30, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 0, 10, 6, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 21, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 5, 4, 0 },
+    { 1, 2, 7, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 5, 20, 20, 0 },
+    { 1, 3, 7, 5, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 9, 2, 20, 20, 0 },
+    { 1, 4, 23, 21, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 1, 20, 0 },
+    { 1, 5, 7, 21, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 2, 20, 20, 1, 0 },
+    { 1, 6, 23, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 4, 20, 20, 0 },
+    { 1, 7, 23, 5, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 6, 20, 20, 0 },
+    { 1, 8, 25, 1, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 1, 9, 9, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 7, 4, 0 },
+    { 2, 2, 16, 14, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 6, 0 },
+    { 2, 3, 16, 6, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 2, 4, 24, 22, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 9, 1, 20, 0 },
+    { 2, 5, 8, 14, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 2, 0 },
+    { 2, 6, 24, 14, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 2, 7, 8, 22, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 5, 8, 20, 1, 0 },
+    { 2, 8, 10, 30, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
+    { 2, 9, 26, 30, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+};
+GIMMICKDATA D0361_gim[18] = {
+    { 0, 9, 24046, 6046, 0, 0, 0, 0 },
+    { 2, 3, 15000, 8109, 2, 0, 0, 1 },
+    { 2, 3, 15375, 8906, 2, 1, 0, 0 },
+    { 2, 3, 14531, 8906, 2, 2, 0, 0 },
+    { 2, 3, 15000, 9375, 2, 3, 0, 0 },
+    { 2, 3, 14906, 7218, 2, 4, 0, 1 },
+    { 2, 8, 9000, 24046, 0, 0, 0, 0 },
+    { 2, 9, 21000, 24000, 3, 4, 0, 0 },
+    { 0, 10, 6703, 5812, 0, 0, 4456480, 1 },
+    { 0, 10, 5296, 5859, 0, 0, 4456480, 1 },
+    { 1, 0, 14859, 22828, 0, 0, 4456456, 1 },
+    { 1, 0, 13734, 22781, 0, 0, 4456456, 1 },
+    { 1, 0, 14859, 23812, 0, 0, 4456481, 1 },
+    { 0, 3, 15000, 5906, 3, 4, 0, 1 },
+    { 1, 0, 13687, 23718, 0, 0, 4456481, 1 },
+    { 2, 0, 15750, 23531, 0, 0, 4456456, 1 },
+    { 2, 0, 14296, 23484, 0, 0, 4456481, 1 },
+    { 2, 0, 15046, 24093, 0, 0, 4456480, 1 },
+};
+ROOMDATA D0371_room[53] = {
+    { 0, 0, 17, 31, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 17, 27, 0, 0, 0, 0, 3, 15, 5, 0, 5, 1, 4, 0, 3, 2, 0 },
+    { 0, 2, 21, 27, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 0, 3, 13, 27, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 0, 4, 17, 23, 0, 0, 0, 0, 0, 15, 2, 5, 5, 5, 5, 1, 6, 7, 0 },
+    { 0, 5, 17, 19, 0, 0, 0, 0, 0, 15, 5, 3, 5, 5, 10, 4, 8, 9, 0 },
+    { 0, 6, 13, 23, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 0, 7, 21, 23, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 0, 8, 13, 19, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 0, 9, 21, 19, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 0, 10, 17, 15, 0, 0, 0, 0, 0, 15, 5, 5, 4, 5, 13, 5, 11, 12, 0 },
+    { 0, 11, 13, 15, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 10, 0 },
+    { 0, 12, 21, 15, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 10, 20, 0 },
+    { 0, 13, 17, 11, 0, 0, 0, 0, 0, 3, 0, 5, 0, 0, 14, 10, 20, 20, 0 },
+    { 0, 14, 17, 7, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 13, 20, 20, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 21, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 2, 0 },
+    { 1, 2, 23, 21, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
+    { 1, 3, 23, 13, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 9, 2, 4, 20, 0 },
+    { 1, 4, 15, 13, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 1, 5, 3, 0 },
+    { 1, 5, 7, 13, 2, 1, 2, 0, 0, 11, 0, 0, 0, 0, 7, 6, 20, 4, 0 },
+    { 1, 6, 7, 21, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
+    { 1, 7, 7, 5, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 5, 10, 8, 0 },
+    { 1, 8, 15, 5, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
+    { 1, 9, 23, 5, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 11, 0 },
+    { 1, 10, 3, 7, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
+    { 1, 11, 31, 7, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 9, 20, 0 },
+    { 2, 0, 31, 18, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 2, 1, 23, 16, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 2, 20, 20, 0, 0 },
+    { 2, 2, 19, 0, 1, 2, 1, 0, 0, 6, 0, 0, 0, 0, 20, 1, 3, 20, 0 },
+    { 2, 3, 3, 0, 2, 2, 2, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 2, 0 },
+    { 2, 4, 7, 16, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 3, 5, 9, 20, 0 },
+    { 2, 5, 7, 24, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 4, 20, 10, 6, 0 },
+    { 2, 6, 15, 24, 2, 1, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 7, 0 },
+    { 2, 7, 23, 24, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 8, 0 },
+    { 2, 8, 31, 26, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
+    { 2, 9, 3, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 2, 10, 3, 26, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 3, 0, 4, 16, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 3, 1, 8, 14, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 2, 0 },
+    { 3, 2, 16, 14, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 5, 20, 1, 3, 0 },
+    { 3, 3, 24, 14, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 6, 2, 9, 0 },
+    { 3, 4, 16, 22, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 8, 7, 6, 0 },
+    { 3, 5, 16, 6, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 3, 6, 24, 22, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 4, 20, 0 },
+    { 3, 7, 8, 22, 1, 1, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 3, 8, 18, 30, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 3, 9, 32, 16, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 4, 0, 18, 1, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 4, 1, 16, 25, 0, 1, 0, 0, 2, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 4, 2, 18, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
+    { 4, 3, 16, 5, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 4, 20, 20, 0 },
+    { 4, 4, 16, 13, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 2, 20, 20, 0 },
+};
+GIMMICKDATA D0371_gim[26] = {
+    { 0, 4, 14250, 18703, 3, 7, 0, 0 },
+    { 0, 5, 14343, 15796, 3, 8, 0, 0 },
+    { 0, 10, 14343, 12703, 3, 9, 0, 0 },
+    { 0, 13, 14296, 9703, 3, 10, 0, 0 },
+    { 0, 1, 14296, 21796, 3, 11, 0, 0 },
+    { 0, 14, 14906, 7218, 0, 0, 4456451, 0 },
+    { 4, 2, 15000, 18281, 3, 6, 0, 0 },
+    { 1, 11, 25218, 6796, 0, 0, 0, 3 },
+    { 1, 11, 24703, 6796, 0, 0, 0, 3 },
+    { 1, 11, 24187, 6796, 0, 0, 0, 3 },
+    { 2, 10, 3750, 21000, 0, 0, 0, 2 },
+    { 3, 9, 25500, 13546, 3, 4, 0, 0 },
+    { 0, 14, 13546, 7125, 0, 0, 4456451, 0 },
+    { 0, 14, 13593, 6140, 0, 0, 4456450, 0 },
+    { 0, 14, 14859, 6234, 0, 0, 4456450, 0 },
+    { 1, 0, 15000, 23203, 0, 0, 4456457, 0 },
+    { 1, 0, 13593, 23156, 0, 0, 4456457, 0 },
+    { 2, 0, 24703, 14390, 0, 0, 4456450, 2 },
+    { 2, 0, 24796, 15656, 0, 0, 4456451, 2 },
+    { 3, 0, 4218, 12890, 0, 0, 4456450, 3 },
+    { 3, 0, 4265, 14062, 0, 0, 4456451, 3 },
+    { 3, 0, 5109, 14109, 0, 0, 4456457, 3 },
+    { 3, 0, 4968, 12843, 0, 0, 4456457, 3 },
+    { 4, 0, 15515, 2015, 0, 0, 4456457, 0 },
+    { 4, 0, 14531, 2015, 0, 0, 4456450, 0 },
+    { 4, 0, 15562, 2812, 0, 0, 4456451, 0 },
+};
+ROOMDATA D0391_room[34] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 4, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 5, 1, 0, 0, 1, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 16, 10, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 4, 5, 0 },
+    { 0, 3, 18, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 4, 8, 10, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 7, 20, 8, 2, 0 },
+    { 0, 5, 24, 10, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 6, 20, 2, 11, 0 },
+    { 0, 6, 26, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 0, 7, 10, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 0, 8, 4, 12, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 0, 11, 32, 12, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 1, 0, 23, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 1, 1, 17, 25, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 14, 20, 13, 4, 0 },
+    { 1, 2, 15, 13, 5, 1, 0, 0, 2, 3, 0, 0, 0, 0, 3, 14, 20, 20, 0 },
+    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 4, 21, 23, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 5, 0, 1, 20, 0 },
+    { 1, 5, 23, 19, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 9, 0 },
+    { 1, 6, 7, 19, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 10, 20, 20, 7, 0 },
+    { 1, 7, 11, 19, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 13, 6, 20, 0 },
+    { 1, 8, 25, 11, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 9, 20, 20, 0 },
+    { 1, 9, 27, 19, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 5, 20, 0 },
+    { 1, 10, 5, 11, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 1, 11, 11, 31, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 13, 20, 20, 20, 0 },
+    { 1, 13, 9, 23, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 7, 11, 20, 1, 0 },
+    { 1, 14, 17, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 1, 20, 20, 0 },
+    { 2, 0, 26, 26, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
+    { 2, 1, 22, 22, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 10, 7, 0 },
+    { 2, 2, 18, 14, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 4, 0 },
+    { 2, 3, 16, 6, 5, 1, 0, 0, 3, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 2, 4, 22, 14, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 2, 20, 0 },
+    { 2, 5, 22, 18, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 4, 20, 11, 6, 0 },
+    { 2, 6, 26, 18, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 7, 5, 20, 0 },
+    { 2, 7, 26, 22, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 6, 0, 1, 20, 0 },
+    { 2, 10, 18, 22, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 2, 11, 18, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+};
+GIMMICKDATA D0391_gim[12] = {
+    { 2, 11, 15328, 14953, 0, 0, 0, 0 },
+    { 2, 3, 15093, 7500, 2, 0, 0, 0 },
+    { 2, 3, 15046, 7968, 2, 1, 0, 0 },
+    { 2, 3, 15046, 8343, 2, 2, 0, 0 },
+    { 2, 3, 15375, 8203, 2, 3, 0, 0 },
+    { 2, 3, 14718, 8203, 2, 4, 0, 0 },
+    { 2, 11, 14625, 14953, 0, 0, 0, 0 },
+    { 1, 2, 14343, 12796, 2, 12, 0, 1 },
+    { 2, 10, 15000, 18093, 0, 0, 0, 0 },
+    { 1, 11, 9750, 24750, 0, 0, 0, 0 },
+    { 0, 7, 9046, 6046, 0, 0, 0, 1 },
+    { 0, 11, 25500, 10546, 0, 0, 0, 3 },
+};
+ROOMDATA D0401_room[28] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 3, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 0, 1, 0, 0, 1, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 18, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
+    { 0, 3, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 0, 4, 18, 10, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 3, 2, 6, 5, 0 },
+    { 0, 5, 22, 8, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 0, 6, 10, 8, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 21, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 7, 2, 0 },
+    { 1, 2, 23, 23, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 5, 20, 1, 4, 0 },
+    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 11, 20, 20, 0 },
+    { 1, 4, 27, 23, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 12, 2, 20, 0 },
+    { 1, 5, 23, 19, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
+    { 1, 6, 21, 11, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 11, 20, 0 },
+    { 1, 7, 11, 23, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 9, 20, 8, 1, 0 },
+    { 1, 8, 7, 23, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 13, 20, 7, 0 },
+    { 1, 9, 11, 19, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 10, 7, 20, 20, 0 },
+    { 1, 10, 9, 11, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 11, 0 },
+    { 1, 11, 17, 13, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 10, 6, 0 },
+    { 1, 12, 25, 27, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 1, 13, 5, 27, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
+    { 2, 0, 10, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 6, 5, 0 },
+    { 2, 2, 18, 18, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
+    { 2, 3, 16, 6, 5, 1, 0, 0, 2, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 2, 4, 18, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 2, 20, 20, 0 },
+    { 2, 5, 24, 22, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 2, 6, 8, 22, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 1, 0 },
+};
+GIMMICKDATA D0401_gim[10] = {
+    { 0, 1, 15234, 17343, 2, 2, 0, 0 },
+    { 0, 1, 15000, 17062, 2, 0, 0, 0 },
+    { 0, 1, 14812, 17390, 2, 1, 0, 0 },
+    { 0, 1, 15000, 18421, 2, 9, 0, 0 },
+    { 2, 3, 15093, 8437, 2, 3, 0, 0 },
+    { 2, 3, 15000, 6984, 2, 4, 0, 1 },
+    { 2, 3, 15093, 7781, 2, 5, 0, 1 },
+    { 2, 3, 15093, 8718, 2, 6, 0, 0 },
+    { 2, 3, 15796, 9140, 2, 7, 0, 0 },
+    { 2, 3, 14531, 9140, 2, 8, 0, 0 },
+};
+ROOMDATA D0411_room[30] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 5, 1, 0, 0, 1, 3, 0, 0, 0, 0, 11, 0, 20, 20, 0 },
+    { 0, 2, 14, 10, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 9, 12, 20, 8, 0 },
+    { 0, 3, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 0, 4, 22, 14, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 5, 20, 11, 6, 0 },
+    { 0, 5, 22, 10, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 7, 4, 8, 20, 0 },
+    { 0, 6, 26, 12, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 0, 7, 22, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 0, 8, 18, 10, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 2, 20, 0 },
+    { 0, 9, 14, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 11, 18, 14, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 12, 4, 0 },
+    { 0, 12, 14, 14, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 13, 11, 0 },
+    { 0, 13, 6, 12, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 12, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 17, 25, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 9, 10, 0 },
+    { 1, 2, 15, 13, 0, 1, 0, 0, 2, 3, 0, 0, 0, 0, 3, 4, 20, 20, 0 },
+    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 4, 17, 21, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 5, 20, 0 },
+    { 1, 5, 13, 21, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 9, 6, 4, 0 },
+    { 1, 6, 5, 19, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 1, 7, 21, 21, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 10, 20, 8, 0 },
+    { 1, 8, 25, 19, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
+    { 1, 9, 13, 25, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 1, 10, 21, 25, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 7, 20, 1, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },
+    { 2, 3, 16, 6, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 2, 4, 24, 14, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 2, 5, 8, 14, 14, 1, 0, 0, 3, 8, 0, 0, 0, 0, 20, 20, 20, 2, 4522050 },
+};
+GIMMICKDATA D0411_gim[12] = {
+    { 0, 1, 14812, 15140, 2, 10, 0, 1 },
+    { 0, 1, 15421, 15890, 2, 1, 0, 3 },
+    { 0, 1, 14718, 15890, 2, 2, 0, 2 },
+    { 0, 1, 15375, 16546, 2, 3, 0, 3 },
+    { 0, 1, 14718, 16500, 2, 4, 0, 2 },
+    { 0, 1, 15093, 16125, 2, 0, 0, 0 },
+    { 1, 2, 14343, 12750, 2, 5, 0, 1 },
+    { 2, 5, 10406, 13078, 2, 6, 0, 3 },
+    { 0, 1, 15468, 15093, 2, 11, 0, 1 },
+    { 0, 7, 18093, 6046, 0, 0, 0, 1 },
+    { 2, 5, 10312, 13406, 2, 7, 0, 3 },
+    { 2, 5, 10406, 13781, 2, 8, 0, 3 },
+};
+ROOMDATA D0421_room[18] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 12, 10, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },
+    { 0, 3, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 21, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 2, 0, 5, 20, 0 },
+    { 1, 2, 15, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 15, 5, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 4, 20, 0 },
+    { 1, 4, 11, 7, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 7, 3, 0 },
+    { 1, 5, 11, 23, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 1, 0 },
+    { 1, 7, 3, 5, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 9, 20, 20, 0 },
+    { 1, 8, 3, 21, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 5, 0 },
+    { 1, 9, 3, 13, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 8, 20, 20, 0 },
+    { 1, 10, 5, 1, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 12, 14, 0, 2, 0, 0, 0, 15, 0, 0, 0, 0, 3, 0, 2, 4, 0 },
+    { 2, 2, 4, 18, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 2, 3, 16, 6, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 4, 28, 18, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+};
+GIMMICKDATA D0421_gim[14] = {
+    { 1, 4, 9703, 6796, 0, 0, 0, 2 },
+    { 2, 3, 15000, 6937, 2, 0, 0, 1 },
+    { 2, 3, 15000, 7500, 2, 1, 0, 0 },
+    { 2, 3, 15515, 7734, 2, 2, 0, 0 },
+    { 2, 3, 14671, 7687, 2, 3, 0, 0 },
+    { 0, 3, 15750, 5625, 0, 0, 4456451, 3 },
+    { 0, 3, 14296, 5625, 0, 0, 4456450, 2 },
+    { 0, 3, 15750, 6468, 0, 0, 4456487, 3 },
+    { 1, 0, 14718, 23296, 0, 0, 4456450, 1 },
+    { 1, 0, 13828, 23250, 0, 0, 4456451, 1 },
+    { 2, 0, 15609, 23578, 0, 0, 4456487, 3 },
+    { 2, 0, 15609, 24562, 0, 0, 4456451, 3 },
+    { 2, 0, 14437, 23625, 0, 0, 4456487, 2 },
+    { 2, 0, 14437, 24562, 0, 0, 4456450, 2 },
+};
+ROOMDATA D0431_room[25] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 5, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 18, 14, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 4, 1, 5, 6, 0 },
+    { 0, 3, 8, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 0, 4, 18, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 5, 14, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 2, 0 },
+    { 0, 6, 22, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 7, 0 },
+    { 0, 7, 26, 12, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 9, 20, 6, 20, 0 },
+    { 0, 8, 6, 12, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 5, 0 },
+    { 0, 9, 28, 8, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 21, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
+    { 1, 2, 15, 13, 0, 1, 0, 0, 3, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 4, 23, 23, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 10, 20, 1, 20, 0 },
+    { 1, 5, 11, 23, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 1, 6, 11, 19, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 7, 5, 20, 20, 0 },
+    { 1, 7, 11, 15, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 1, 10, 23, 19, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 11, 4, 20, 20, 0 },
+    { 1, 11, 23, 15, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 10, 20, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 3, 1, 4, 20, 0 },
+    { 2, 3, 16, 6, 0, 1, 0, 0, 4, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 2, 4, 8, 14, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+};
+GIMMICKDATA D0431_gim[8] = {
+    { 2, 3, 15046, 9468, 2, 2, 0, 0 },
+    { 1, 2, 14296, 12890, 2, 1, 0, 1 },
+    { 2, 3, 15093, 7687, 2, 0, 0, 1 },
+    { 2, 3, 15375, 9562, 2, 3, 0, 0 },
+    { 2, 3, 14671, 9562, 2, 4, 0, 0 },
+    { 2, 3, 14718, 7828, 2, 5, 0, 0 },
+    { 2, 3, 15468, 7828, 2, 6, 0, 0 },
+    { 0, 9, 22500, 7453, 0, 0, 0, 1 },
+};
+ROOMDATA D0441_room[29] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 6, 0 },
+    { 0, 4, 12, 20, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 1, 0 },
+    { 0, 5, 12, 24, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 9, 20, 20, 0 },
+    { 0, 6, 24, 20, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 7, 1, 20, 0 },
+    { 0, 7, 24, 24, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 8, 20, 20, 0 },
+    { 0, 8, 22, 28, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 7, 20, 10, 20, 0 },
+    { 0, 9, 10, 28, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
+    { 0, 10, 18, 30, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 8, 0 },
+    { 1, 0, 23, 23, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 1, 15, 21, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 2, 20, 20, 0, 0 },
+    { 1, 2, 15, 13, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 5, 3, 0 },
+    { 1, 3, 23, 15, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 2, 20, 0 },
+    { 1, 4, 23, 11, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 9, 0 },
+    { 1, 5, 11, 15, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 2, 0 },
+    { 1, 6, 11, 11, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 10, 20, 0 },
+    { 1, 9, 27, 11, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 12, 4, 20, 0 },
+    { 1, 10, 7, 11, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 11, 20, 6, 0 },
+    { 1, 11, 7, 15, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 10, 20, 20, 20, 0 },
+    { 1, 12, 27, 15, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 9, 20, 20, 20, 0 },
+    { 2, 0, 8, 8, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 2, 2, 18, 14, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 3, 7, 4, 6, 0 },
+    { 2, 3, 16, 6, 14, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 4522266 },
+    { 2, 4, 14, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 2, 0 },
+    { 2, 5, 6, 12, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 0, 20, 20, 4, 0 },
+    { 2, 6, 22, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 8, 0 },
+    { 2, 7, 18, 18, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 2, 8, 26, 12, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 9, 20, 6, 20, 0 },
+    { 2, 9, 28, 8, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+};
+GIMMICKDATA D0441_gim[7] = {
+    { 1, 11, 6750, 12187, 0, 0, 0, 0 },
+    { 2, 3, 15093, 9609, 2, 0, 0, 1 },
+    { 2, 3, 15421, 9656, 2, 1, 0, 3 },
+    { 2, 3, 14765, 9656, 2, 2, 0, 2 },
+    { 1, 11, 6750, 12843, 0, 0, 0, 0 },
+    { 1, 11, 6750, 13453, 0, 0, 0, 0 },
+    { 2, 9, 22500, 7593, 0, 0, 0, 1 },
+};
+ROOMDATA D0451_room[29] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 12, 10, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 16, 2, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 4, 3, 0 },
+    { 0, 3, 24, 2, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 5, 0 },
+    { 0, 4, 8, 2, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 2, 0 },
+    { 0, 5, 32, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 0, 7, 4, 4, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 4, 0 },
+    { 0, 8, 4, 8, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
+    { 1, 0, 17, 9, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 1, 1, 15, 13, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 0, 20, 4, 5, 0 },
+    { 1, 2, 31, 3, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 11, 20, 20, 0 },
+    { 1, 3, 3, 7, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 10, 0 },
+    { 1, 4, 7, 13, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 10, 20, 20, 1, 0 },
+    { 1, 5, 23, 13, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 1, 20, 0 },
+    { 1, 8, 23, 5, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 11, 0 },
+    { 1, 10, 7, 5, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 3, 20, 0 },
+    { 1, 11, 31, 7, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 8, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 7, 0 },
+    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 5, 10, 0 },
+    { 2, 3, 16, 6, 0, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 2, 4, 12, 24, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 2, 5, 12, 16, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 2, 0 },
+    { 2, 6, 12, 20, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 5, 4, 8, 20, 0 },
+    { 2, 7, 24, 24, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 9, 20, 1, 20, 0 },
+    { 2, 8, 4, 18, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
+    { 2, 9, 24, 20, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 10, 7, 20, 11, 0 },
+    { 2, 10, 24, 16, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 9, 2, 20, 0 },
+    { 2, 11, 28, 20, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 9, 20, 0 },
+};
+GIMMICKDATA D0451_gim[7] = {
+    { 2, 3, 15000, 8015, 2, 1, 0, 0 },
+    { 2, 3, 15000, 7593, 2, 0, 0, 1 },
+    { 2, 3, 15609, 8859, 2, 2, 0, 0 },
+    { 2, 3, 14390, 8953, 2, 3, 0, 0 },
+    { 0, 5, 25500, 4453, 0, 0, 0, 3 },
+    { 1, 3, 3703, 6750, 0, 0, 0, 2 },
+    { 2, 11, 22546, 16593, 0, 0, 0, 3 },
+};
+ROOMDATA D0461_room[23] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
+    { 0, 2, 16, 10, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 0, 4, 24, 18, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 1, 20, 0 },
+    { 0, 5, 8, 18, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 0, 6, 10, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 7, 5, 20, 20, 0 },
+    { 0, 7, 8, 6, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 0, 8, 26, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 4, 20, 20, 0 },
+    { 0, 9, 24, 6, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 1, 0, 15, 29, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 17, 25, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 3, 0 },
+    { 1, 2, 11, 9, 0, 2, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 1, 3, 21, 25, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 5, 13, 25, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 2, 0, 12, 24, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 2, 1, 16, 22, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 0, 20, 0 },
+    { 2, 2, 18, 18, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 4, 1, 5, 6, 0 },
+    { 2, 3, 16, 6, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 2, 4, 18, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 2, 20, 20, 0 },
+    { 2, 5, 14, 18, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 2, 0 },
+    { 2, 6, 22, 18, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 7, 0 },
+    { 2, 7, 26, 16, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
+    { 2, 9, 6, 16, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+};
+GIMMICKDATA D0461_gim[4] = {
+    { 1, 5, 11296, 20390, 0, 0, 0, 2 },
+    { 2, 3, 15000, 7453, 2, 0, 0, 1 },
+    { 2, 3, 15140, 8156, 2, 1, 0, 0 },
+    { 2, 3, 14718, 8343, 2, 2, 0, 0 },
+};
+ROOMDATA D0471_room[30] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 2, 0 },
+    { 0, 2, 24, 18, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 0, 3, 16, 10, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 1, 7, 5, 0 },
+    { 0, 4, 24, 2, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 6, 20, 0 },
+    { 0, 5, 24, 10, 7, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 2, 20, 20, 0 },
+    { 0, 6, 16, 2, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 4, 0 },
+    { 0, 7, 8, 10, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 8, 9, 20, 3, 0 },
+    { 0, 8, 10, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 0, 9, 10, 18, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
+    { 1, 0, 17, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 21, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 8, 4, 0 },
+    { 1, 2, 15, 13, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 3, 20, 7, 10, 0 },
+    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 4, 23, 23, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },
+    { 1, 5, 27, 21, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 6, 13, 4, 20, 0 },
+    { 1, 6, 27, 13, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 12, 5, 10, 20, 0 },
+    { 1, 7, 11, 15, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 1, 8, 11, 23, 2, 0, 2, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 1, 0 },
+    { 1, 9, 11, 19, 2, 0, 2, 0, 0, 6, 0, 0, 0, 0, 20, 8, 11, 20, 0 },
+    { 1, 10, 23, 15, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 6, 0 },
+    { 1, 11, 3, 17, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
+    { 1, 12, 29, 9, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 1, 13, 29, 29, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
+    { 2, 0, 12, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 2, 1, 18, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 2, 0 },
+    { 2, 2, 22, 24, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 2, 3, 18, 4, 34, 2, 0, 0, 1, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 2, 4, 10, 24, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 1, 0 },
+    { 2, 5, 24, 20, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 3, 2, 20, 20, 0 },
+};
+GIMMICKDATA D0471_gim[6] = {
+    { 2, 5, 19546, 15421, 3, 6, 0, 0 },
+    { 1, 12, 23296, 8250, 0, 0, 0, 1 },
+    { 0, 9, 9000, 15093, 0, 0, 0, 0 },
+    { 2, 3, 19687, 7921, 2, 0, 0, 1 },
+    { 1, 13, 23296, 23343, 0, 0, 0, 0 },
+    { 1, 7, 9703, 12796, 0, 0, 0, 2 },
+};
+ROOMDATA D0481_room[25] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 2, 0 },
+    { 0, 2, 24, 18, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 0, 3, 16, 10, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 5, 0 },
+    { 0, 4, 8, 18, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 1, 0 },
+    { 0, 5, 24, 10, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 3, 20, 0 },
+    { 0, 8, 8, 10, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 0, 9, 16, 2, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 1, 0, 16, 26, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 16, 18, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 11, 4, 0 },
+    { 1, 2, 10, 8, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 10, 8, 20, 0 },
+    { 1, 3, 24, 16, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 4, 20, 20, 0 },
+    { 1, 4, 24, 20, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
+    { 1, 5, 22, 8, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 3, 6, 20, 0 },
+    { 1, 6, 18, 10, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 2, 5, 0 },
+    { 1, 8, 6, 10, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 1, 10, 12, 16, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 11, 20, 20, 0 },
+    { 1, 11, 12, 20, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 10, 20, 20, 1, 0 },
+    { 2, 0, 24, 16, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 2, 1, 16, 22, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 4, 0, 0 },
+    { 2, 3, 16, 6, 14, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 5505035 },
+    { 2, 4, 12, 16, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 5, 6, 20, 2, 0 },
+    { 2, 5, 12, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 2, 6, 12, 20, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+};
+GIMMICKDATA D0481_gim[3] = { { 2, 5, 10453, 10500, 0, 0, 3211331, 1 }, { 2, 6, 10453, 16546, 0, 0, 0, 0 }, { 1, 8, 5953, 9046, 0, 0, 0, 2 } };
+ROOMDATA D0491_room[25] = {
+    { 0, 0, 18, 9, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 1, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
+    { 0, 2, 24, 3, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },
+    { 0, 3, 12, 3, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 1, 0 },
+    { 0, 4, 4, 1, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 3, 0 },
+    { 0, 5, 28, 1, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 6, 2, 20, 0 },
+    { 0, 6, 30, 9, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 7, 20, 20, 0 },
+    { 0, 7, 28, 13, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 9, 20, 0 },
+    { 0, 8, 6, 9, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 10, 20, 20, 0 },
+    { 0, 9, 20, 13, 13, 1, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
+    { 0, 10, 4, 13, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 11, 0 },
+    { 0, 11, 12, 13, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 10, 20, 0 },
+    { 1, 0, 23, 21, 12, 1, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 1, 15, 21, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 4, 5, 0, 0 },
+    { 1, 2, 15, 13, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 4, 17, 29, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 5, 7, 21, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 16, 14, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },
+    { 2, 3, 16, 6, 14, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 5570585 },
+    { 2, 4, 24, 14, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 2, 5, 8, 14, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 2, 0 },
+    { 2, 7, 4, 16, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+};
+GIMMICKDATA D0491_gim[2] = { { 1, 4, 14250, 23250, 3, 4, 0, 0 }, { 2, 7, 4500, 13593, 0, 0, 0, 2 } };
+ROOMDATA D0501_room[26] = {
+    { 0, 0, 18, 26, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 18, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 7, 0 },
+    { 0, 4, 12, 20, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },
+    { 0, 5, 8, 20, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 10, 6, 20, 4, 0 },
+    { 0, 6, 6, 24, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
+    { 0, 7, 24, 20, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 8, 0 },
+    { 0, 8, 28, 20, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 11, 9, 7, 20, 0 },
+    { 0, 9, 26, 24, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
+    { 0, 10, 6, 12, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 13, 5, 20, 20, 0 },
+    { 0, 11, 26, 12, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 12, 8, 20, 20, 0 },
+    { 0, 12, 28, 8, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 11, 20, 20, 0 },
+    { 0, 13, 8, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 10, 20, 20, 0 },
+    { 1, 0, 17, 25, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 1, 1, 21, 19, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 2, 20, 0 },
+    { 1, 2, 17, 21, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 6, 1, 0 },
+    { 1, 3, 17, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 1, 5, 17, 13, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 8, 0 },
+    { 1, 6, 9, 19, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 2, 0 },
+    { 1, 8, 21, 11, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 1, 5, 20, 0 },
+    { 1, 9, 9, 11, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 2, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 22, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 5, 0 },
+    { 2, 2, 16, 14, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 2, 3, 16, 6, 14, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 4718657 },
+    { 2, 4, 8, 22, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 2, 5, 24, 22, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+};
+GIMMICKDATA D0501_gim[2] = { { 0, 12, 22546, 7031, 0, 0, 0, 0 }, { 0, 12, 22546, 7875, 0, 0, 0, 0 } };
+ROOMDATA D0511_room[33] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 28, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 14, 20, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },
+    { 0, 3, 10, 4, 1, 2, 1, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
+    { 0, 4, 22, 22, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 0, 5, 10, 22, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 0, 6, 16, 0, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 24, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 1, 2, 17, 20, 2, 0, 2, 0, 0, 15, 0, 0, 0, 0, 5, 1, 4, 3, 0 },
+    { 1, 3, 21, 20, 2, 0, 2, 0, 0, 5, 0, 0, 0, 0, 6, 20, 2, 20, 0 },
+    { 1, 4, 13, 20, 2, 0, 2, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 2, 0 },
+    { 1, 5, 17, 16, 3, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 6, 21, 16, 3, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 3, 20, 20, 0 },
+    { 1, 7, 13, 16, 3, 0, 0, 0, 0, 3, 0, 0, 0, 0, 10, 4, 20, 20, 0 },
+    { 1, 8, 17, 12, 1, 0, 1, 0, 0, 13, 0, 0, 0, 0, 11, 20, 10, 9, 0 },
+    { 1, 9, 21, 12, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 6, 8, 20, 0 },
+    { 1, 10, 13, 12, 1, 0, 1, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 8, 0 },
+    { 1, 11, 17, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 2, 0, 17, 33, 12, 0, 0, 0, 3, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 15, 25, 3, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 6, 2, 0 },
+    { 2, 2, 23, 25, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
+    { 2, 3, 23, 17, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 2, 20, 20, 0 },
+    { 2, 4, 23, 9, 1, 1, 1, 0, 0, 6, 0, 0, 0, 0, 20, 3, 5, 20, 0 },
+    { 2, 5, 15, 9, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 10, 9, 20, 4, 0 },
+    { 2, 6, 7, 25, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 1, 0 },
+    { 2, 7, 7, 17, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 6, 20, 20, 0 },
+    { 2, 8, 7, 9, 1, 1, 1, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 2, 9, 15, 17, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 5, 1, 20, 20, 0 },
+    { 2, 10, 17, 5, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 3, 0, 18, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 3, 1, 16, 23, 5, 1, 0, 0, 5, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 3, 2, 12, 7, 30, 2, 0, 1, 6, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+};
+GIMMICKDATA D0511_gim[8] = {
+    { 3, 1, 15093, 22125, 2, 1, 0, 0 },
+    { 3, 1, 15421, 21046, 2, 0, 0, 0 },
+    { 3, 1, 15234, 20015, 2, 2, 0, 1 },
+    { 3, 1, 15515, 18796, 2, 3, 0, 3 },
+    { 3, 1, 14859, 18796, 2, 4, 0, 2 },
+    { 3, 1, 15093, 17671, 3, 6, 0, 0 },
+    { 0, 4, 17953, 17906, 0, 0, 0, 3 },
+    { 0, 5, 8906, 18046, 0, 0, 0, 2 },
+};
+ROOMDATA D0521_room[23] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 3, 0 },
+    { 0, 2, 16, 20, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 0, 3, 22, 20, 1, 2, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 0, 4, 10, 26, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 24, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 8, 3, 0 },
+    { 1, 2, 17, 20, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 1, 3, 23, 24, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
+    { 1, 4, 23, 16, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 5, 3, 20, 20, 0 },
+    { 1, 5, 23, 8, 3, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 6, 20, 0 },
+    { 1, 6, 15, 8, 3, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 7, 10, 5, 0 },
+    { 1, 7, 17, 16, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 1, 8, 7, 24, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 1, 0 },
+    { 1, 9, 7, 16, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 10, 8, 20, 20, 0 },
+    { 1, 10, 7, 8, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 6, 0 },
+    { 2, 0, 18, 19, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 2, 1, 8, 3, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 2, 2, 16, 3, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 2, 3, 8, 11, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 1, 20, 20, 4, 0 },
+    { 2, 4, 16, 11, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 2, 0, 3, 5, 0 },
+    { 2, 5, 24, 11, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 6, 20, 4, 20, 0 },
+    { 2, 6, 24, 3, 2, 1, 2, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+};
+GIMMICKDATA D0521_gim[5] = {
+    { 2, 2, 15093, 5906, 2, 0, 0, 0 },
+    { 2, 2, 15375, 6328, 2, 1, 0, 0 },
+    { 2, 2, 14906, 6328, 2, 2, 0, 0 },
+    { 2, 2, 15093, 4687, 2, 3, 0, 1 },
+    { 2, 4, 15187, 8671, 3, 6, 0, 0 },
+};
+ROOMDATA D0531_room[37] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 7, 0 },
+    { 0, 2, 14, 8, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 9, 20, 5, 8, 0 },
+    { 0, 3, 6, 24, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 0, 4, 22, 16, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 8, 7, 20, 6, 0 },
+    { 0, 5, 6, 8, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 0, 6, 30, 16, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 0, 7, 22, 24, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
+    { 0, 8, 22, 8, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 4, 2, 20, 0 },
+    { 0, 9, 16, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 1, 2, 17, 20, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 17, 16, 1, 0, 1, 0, 0, 14, 0, 0, 0, 0, 20, 2, 5, 4, 0 },
+    { 1, 4, 21, 14, 1, 1, 1, 0, 0, 7, 0, 0, 0, 0, 6, 10, 3, 20, 0 },
+    { 1, 5, 9, 14, 1, 1, 1, 0, 0, 11, 0, 0, 0, 0, 8, 7, 20, 3, 0 },
+    { 1, 6, 21, 6, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 9, 20, 0 },
+    { 1, 7, 11, 22, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
+    { 1, 8, 9, 6, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 9, 0 },
+    { 1, 9, 17, 8, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 6, 0 },
+    { 1, 10, 23, 22, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 2, 0, 17, 17, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 1, 15, 21, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 9, 20, 20, 0 },
+    { 2, 2, 23, 21, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 4, 8, 20, 20, 0 },
+    { 2, 3, 7, 21, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 5, 10, 20, 20, 0 },
+    { 2, 4, 23, 13, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
+    { 2, 5, 7, 13, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
+    { 2, 6, 25, 9, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 2, 7, 9, 9, 1, 0, 1, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 2, 8, 23, 29, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 9, 20, 0 },
+    { 2, 9, 15, 29, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 1, 20, 10, 8, 0 },
+    { 2, 10, 7, 29, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 9, 0 },
+    { 3, 0, 11, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 3, 1, 17, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 4, 20, 20, 0 },
+    { 3, 2, 11, 6, 19, 2, 0, 0, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 3, 3, 11, 28, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 4, 0 },
+    { 3, 4, 15, 26, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 1, 20, 3, 20, 0 },
+};
+GIMMICKDATA D0531_gim[5] = {
+    { 3, 2, 14296, 11109, 2, 0, 0, 0 },
+    { 3, 2, 14718, 11531, 2, 0, 0, 0 },
+    { 3, 2, 14109, 11484, 2, 0, 0, 0 },
+    { 3, 1, 14250, 16968, 3, 6, 0, 0 },
+    { 1, 7, 9656, 17859, 0, 0, 0, 0 },
+};
+ROOMDATA D0541_room[22] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 16, 20, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 0, 3, 16, 16, 1, 0, 1, 0, 0, 10, 0, 0, 0, 0, 20, 2, 20, 4, 0 },
+    { 0, 4, 20, 14, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 5, 6, 3, 20, 0 },
+    { 0, 5, 22, 10, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 0, 6, 22, 22, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 1, 2, 17, 20, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 17, 16, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 2, 4, 20, 0 },
+    { 1, 4, 9, 14, 2, 1, 2, 0, 0, 11, 0, 0, 0, 0, 6, 5, 20, 3, 0 },
+    { 1, 5, 11, 22, 2, 0, 2, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 1, 6, 11, 10, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 2, 0, 18, 27, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 2, 1, 16, 11, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 2, 20, 20, 6, 0 },
+    { 2, 2, 16, 3, 5, 1, 0, 0, 2, 6, 0, 0, 0, 0, 20, 1, 5, 20, 0 },
+    { 2, 3, 16, 19, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 1, 0, 20, 4, 0 },
+    { 2, 4, 24, 19, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 6, 20, 3, 20, 0 },
+    { 2, 5, 8, 3, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 2, 0 },
+    { 2, 6, 24, 11, 1, 1, 1, 0, 0, 6, 0, 0, 0, 0, 20, 4, 1, 20, 0 },
+    { 2, 7, 8, 11, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+};
+GIMMICKDATA D0541_gim[11] = {
+    { 2, 2, 15281, 6140, 2, 4, 0, 0 },
+    { 2, 2, 15656, 6375, 2, 5, 0, 0 },
+    { 2, 2, 15000, 6328, 2, 6, 0, 0 },
+    { 2, 2, 15234, 4593, 2, 7, 0, 1 },
+    { 0, 0, 13546, 25171, 2, 3, 0, 1 },
+    { 0, 0, 13546, 25734, 2, 0, 0, 0 },
+    { 0, 0, 13875, 26062, 2, 1, 0, 0 },
+    { 0, 0, 13406, 26062, 2, 2, 0, 0 },
+    { 2, 2, 15328, 5390, 2, 8, 0, 1 },
+    { 2, 1, 15093, 8671, 3, 6, 0, 0 },
+    { 0, 6, 18000, 18046, 0, 0, 0, 0 },
+};
+ROOMDATA D0551_room[42] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
+    { 0, 2, 22, 24, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
+    { 0, 3, 6, 24, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 0, 4, 24, 20, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 5, 8, 20, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 24, 4, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 6, 2, 0 },
+    { 1, 2, 23, 24, 4, 1, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 1, 4, 0 },
+    { 1, 3, 25, 20, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 11, 2, 20, 20, 0 },
+    { 1, 4, 31, 26, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 13, 20, 2, 20, 0 },
+    { 1, 6, 7, 24, 4, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 1, 0 },
+    { 1, 7, 9, 20, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 8, 6, 20, 20, 0 },
+    { 1, 8, 7, 12, 1, 1, 1, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 1, 11, 25, 16, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 3, 12, 20, 0 },
+    { 1, 12, 17, 14, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 11, 0 },
+    { 1, 13, 31, 22, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 2, 0, 19, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 17, 23, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 7, 0, 2, 3, 0 },
+    { 2, 2, 13, 25, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },
+    { 2, 3, 25, 25, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 6, 20, 1, 20, 0 },
+    { 2, 4, 23, 13, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 2, 5, 5, 23, 4, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 2, 6, 25, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 3, 20, 20, 0 },
+    { 2, 7, 19, 19, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 8, 1, 20, 20, 0 },
+    { 2, 8, 19, 15, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 7, 9, 20, 0 },
+    { 2, 9, 15, 15, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 10, 8, 0 },
+    { 2, 10, 7, 13, 13, 1, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
+    { 3, 0, 23, 24, 12, 1, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 3, 1, 19, 26, 1, 0, 1, 0, 0, 13, 0, 0, 0, 0, 2, 20, 3, 0, 0 },
+    { 3, 2, 19, 22, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 3, 3, 11, 24, 1, 1, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 4, 0, 18, 27, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 4, 1, 18, 23, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 3, 0 },
+    { 4, 2, 16, 15, 5, 1, 0, 0, 1, 3, 0, 0, 0, 0, 7, 1, 20, 20, 0 },
+    { 4, 3, 22, 23, 1, 0, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 4, 4, 14, 23, 1, 0, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 4, 7, 18, 11, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 9, 8, 0 },
+    { 4, 8, 22, 11, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 11, 0 },
+    { 4, 9, 14, 11, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 10, 7, 0 },
+    { 4, 10, 6, 9, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
+    { 4, 11, 26, 9, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },
+};
+GIMMICKDATA D0551_gim[8] = {
+    { 4, 2, 15093, 15187, 2, 0, 0, 0 },
+    { 4, 2, 15468, 15515, 2, 1, 0, 0 },
+    { 4, 2, 14859, 15468, 2, 2, 0, 0 },
+    { 4, 2, 15187, 13171, 2, 3, 0, 1 },
+    { 4, 2, 15468, 14109, 2, 4, 0, 3 },
+    { 4, 2, 14765, 14109, 2, 0, 0, 2 },
+    { 0, 4, 19453, 16500, 0, 0, 0, 1 },
+    { 4, 1, 15000, 17671, 3, 6, 0, 0 },
+};
+ROOMDATA D0561_room[26] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 3, 0 },
+    { 0, 2, 16, 20, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 0, 3, 22, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 9, 0 },
+    { 0, 4, 10, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },
+    { 0, 5, 6, 26, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 4, 0 },
+    { 0, 6, 6, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 7, 5, 20, 20, 0 },
+    { 0, 7, 4, 14, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 13, 0 },
+    { 0, 8, 24, 14, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 10, 11, 20, 0 },
+    { 0, 9, 26, 26, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 10, 20, 3, 20, 0 },
+    { 0, 10, 26, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 8, 9, 20, 20, 0 },
+    { 0, 11, 20, 16, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 12, 8, 0 },
+    { 0, 12, 16, 16, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 13, 11, 0 },
+    { 0, 13, 12, 16, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 12, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 24, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 1, 2, 17, 20, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 0, 14, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 10, 20, 20, 20, 0 },
+    { 2, 1, 16, 11, 4, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 3, 20, 20, 0 },
+    { 2, 2, 16, 3, 5, 1, 0, 0, 1, 6, 0, 0, 0, 0, 20, 1, 6, 20, 0 },
+    { 2, 3, 18, 19, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 1, 20, 9, 20, 0 },
+    { 2, 6, 8, 3, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 2, 0 },
+    { 2, 7, 8, 11, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 2, 9, 14, 19, 1, 0, 1, 0, 0, 10, 0, 0, 0, 0, 20, 10, 20, 3, 0 },
+    { 2, 10, 12, 23, 4, 1, 0, 0, 0, 7, 0, 0, 0, 0, 9, 0, 13, 20, 0 },
+    { 2, 13, 4, 23, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 10, 0 },
+};
+GIMMICKDATA D0561_gim[2] = { { 2, 2, 15140, 5156, 2, 0, 0, 1 }, { 2, 1, 15046, 8625, 3, 6, 0, 0 } };
+ROOMDATA D0571_room[25] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 4, 0 },
+    { 0, 2, 14, 16, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 0, 3, 14, 8, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 4, 22, 24, 3, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 6, 0 },
+    { 0, 5, 6, 24, 3, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 0, 6, 30, 26, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 1, 0, 3, 18, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 1, 1, 15, 24, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 2, 6, 20, 20, 0 },
+    { 1, 2, 15, 16, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 3, 1, 4, 5, 0 },
+    { 1, 3, 15, 8, 2, 1, 2, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 4, 7, 16, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 2, 0 },
+    { 1, 5, 23, 16, 2, 1, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 1, 6, 17, 32, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 0, 17, 4, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 2, 1, 15, 24, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 2, 20, 20, 6, 0 },
+    { 2, 2, 15, 16, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 2, 3, 15, 8, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 0, 2, 4, 5, 0 },
+    { 2, 4, 7, 8, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 2, 5, 23, 8, 2, 1, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 2, 6, 23, 26, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 3, 0, 12, 27, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 3, 1, 18, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 3, 20, 20, 0 },
+    { 3, 2, 12, 5, 31, 2, 0, 1, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 3, 3, 16, 25, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 1, 20, 0, 20, 0 },
+};
+GIMMICKDATA D0571_gim[1] = { { 3, 1, 15000, 16218, 3, 6, 0, 0 } };
+ROOMDATA D0591_room[26] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 8, 0, 20, 2, 0 },
+    { 0, 2, 22, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 3, 0 },
+    { 0, 3, 26, 26, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 2, 20, 0 },
+    { 0, 4, 24, 18, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 0, 5, 20, 6, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 11, 20, 0 },
+    { 0, 6, 18, 14, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
+    { 0, 7, 10, 12, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 10, 9, 20, 6, 0 },
+    { 0, 8, 16, 20, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 1, 9, 20, 0 },
+    { 0, 9, 12, 20, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 8, 0 },
+    { 0, 10, 12, 8, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 11, 0 },
+    { 0, 11, 16, 8, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 10, 5, 0 },
+    { 1, 0, 11, 26, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 1, 15, 24, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 9, 0, 3, 0 },
+    { 1, 2, 17, 20, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 1, 3, 23, 26, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 9, 17, 32, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 0, 18, 23, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 2, 1, 16, 11, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 2, 3, 20, 11, 0 },
+    { 2, 2, 16, 3, 0, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 3, 18, 19, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 1, 0, 5, 20, 0 },
+    { 2, 5, 14, 19, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 3, 0 },
+    { 2, 6, 6, 17, 0, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 2, 9, 26, 17, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 10, 20, 20, 20, 0 },
+    { 2, 10, 28, 13, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 9, 11, 20, 0 },
+    { 2, 11, 24, 13, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 10, 0 },
+};
+GIMMICKDATA D0591_gim[15] = {
+    { 2, 2, 15046, 6187, 2, 0, 0, 0 },
+    { 2, 2, 15375, 6328, 2, 1, 0, 0 },
+    { 2, 2, 14765, 6375, 2, 2, 0, 0 },
+    { 2, 2, 15140, 4031, 2, 3, 0, 1 },
+    { 2, 2, 15234, 4453, 2, 4, 0, 0 },
+    { 2, 2, 14906, 4453, 2, 5, 0, 0 },
+    { 0, 4, 21890, 16359, 1, 0, 0, 0 },
+    { 0, 4, 20156, 16312, 1, 0, 0, 0 },
+    { 0, 5, 18000, 6421, 0, 0, 0, 3 },
+    { 0, 5, 17953, 8531, 0, 0, 0, 3 },
+    { 0, 5, 19078, 7453, 0, 0, 0, 3 },
+    { 0, 7, 12562, 11765, 1, 0, 0, 0 },
+    { 0, 1, 13359, 20953, 1, 0, 0, 0 },
+    { 0, 5, 16781, 7500, 0, 0, 0, 3 },
+    { 0, 7, 10359, 14109, 1, 0, 0, 0 },
+};
+ROOMDATA D0601_room[21] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 14, 16, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },
+    { 0, 3, 14, 8, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 7, 6, 0 },
+    { 0, 4, 22, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 0, 5, 10, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 0, 6, 22, 10, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 0, 7, 10, 10, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 1, 0, 12, 15, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 1, 1, 18, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 6, 20, 20, 0 },
+    { 1, 2, 16, 13, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 4, 1, 0, 3, 0 },
+    { 1, 3, 24, 15, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 1, 4, 18, 9, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 2, 20, 20, 0 },
+    { 1, 5, 16, 1, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 1, 6, 16, 25, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 0, 16, 27, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 2, 1, 16, 11, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 2, 3, 20, 5, 0 },
+    { 2, 2, 16, 3, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 3, 16, 19, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 1, 0, 4, 20, 0 },
+    { 2, 4, 8, 19, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 2, 5, 24, 11, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+};
+GIMMICKDATA D0601_gim[11] = {
+    { 2, 2, 15000, 6093, 2, 0, 0, 0 },
+    { 2, 2, 15562, 6234, 2, 1, 0, 0 },
+    { 2, 2, 14671, 6234, 2, 2, 0, 0 },
+    { 2, 2, 15093, 4687, 2, 3, 0, 1 },
+    { 2, 2, 15234, 7734, 2, 7, 0, 0 },
+    { 2, 2, 14859, 7734, 2, 8, 0, 0 },
+    { 2, 2, 15421, 6656, 2, 4, 0, 3 },
+    { 2, 2, 15093, 6703, 2, 5, 0, 2 },
+    { 2, 2, 14531, 6703, 2, 6, 0, 2 },
+    { 0, 5, 8953, 15093, 0, 0, 0, 2 },
+    { 1, 3, 19453, 12796, 0, 0, 0, 3 },
+};
+ROOMDATA D0611_room[24] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 0, 1, 0, 0, 1, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 16, 20, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 4, 3, 0 },
+    { 0, 3, 20, 20, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 2, 20, 0 },
+    { 0, 4, 12, 20, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 2, 0 },
+    { 0, 5, 18, 12, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
+    { 0, 6, 10, 12, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 4, 20, 20, 0 },
+    { 0, 7, 20, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 0, 8, 12, 8, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 24, 5, 1, 0, 0, 3, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 1, 2, 17, 20, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 15, 12, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 6, 2, 5, 4, 0 },
+    { 1, 4, 23, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 7, 0 },
+    { 1, 5, 11, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 3, 0 },
+    { 1, 6, 17, 8, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 3, 20, 20, 0 },
+    { 1, 7, 27, 12, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 1, 8, 3, 12, 13, 1, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 1, 9, 15, 0, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 2, 0, 24, 11, 12, 1, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 2, 1, 16, 11, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 3, 4, 0, 0 },
+    { 2, 2, 16, 3, 0, 1, 0, 0, 4, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 3, 18, 19, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 4, 8, 11, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+};
+GIMMICKDATA D0611_gim[8] = {
+    { 0, 1, 13546, 18984, 2, 0, 0, 1 },
+    { 1, 1, 14203, 19078, 2, 1, 0, 1 },
+    { 2, 2, 14953, 5859, 2, 9, 0, 0 },
+    { 2, 2, 15421, 5953, 2, 10, 0, 0 },
+    { 2, 2, 14671, 5953, 2, 11, 0, 0 },
+    { 2, 2, 14953, 5296, 2, 8, 0, 1 },
+    { 0, 8, 10453, 7500, 0, 0, 0, 1 },
+    { 2, 3, 15046, 15750, 0, 0, 0, 0 },
+};
+ROOMDATA D0621_room[19] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 10, 16, 0, 2, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 6, 3, 0 },
+    { 0, 2, 16, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 0, 3, 26, 20, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 0, 6, 2, 20, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 0, 7, 24, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 1, 15, 24, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 0, 4, 0 },
+    { 1, 2, 15, 16, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 15, 8, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 6, 5, 0 },
+    { 1, 4, 23, 24, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 5, 23, 8, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 1, 6, 7, 8, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 2, 0, 6, 17, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 2, 1, 26, 17, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },
+    { 2, 2, 16, 3, 0, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 2, 3, 14, 19, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 4, 0 },
+    { 2, 4, 18, 19, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 5, 20, 3, 8, 0 },
+    { 2, 5, 16, 11, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 4, 20, 20, 0 },
+    { 2, 8, 22, 19, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 1, 0 },
+};
+GIMMICKDATA D0621_gim[4] = {
+    { 2, 2, 15140, 4921, 2, 0, 0, 1 },
+    { 2, 2, 15187, 5437, 2, 1, 0, 0 },
+    { 2, 2, 14859, 5625, 2, 2, 0, 0 },
+    { 0, 2, 13593, 10546, 3, 4, 0, 1 },
+};
+ROOMDATA D0631_room[19] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },
+    { 0, 2, 24, 12, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 0, 3, 14, 16, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 5, 6, 0 },
+    { 0, 4, 8, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 0, 5, 6, 16, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 3, 0 },
+    { 0, 6, 22, 16, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 3, 20, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 1, 2, 15, 16, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 5, 3, 0 },
+    { 1, 3, 23, 16, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 2, 20, 0 },
+    { 1, 4, 19, 0, 0, 2, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 7, 0 },
+    { 1, 5, 7, 16, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 1, 7, 35, 6, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 2, 0, 12, 21, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 2, 1, 16, 11, 0, 1, 0, 0, 3, 3, 0, 0, 0, 0, 2, 3, 20, 20, 0 },
+    { 2, 2, 16, 3, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 5570572 },
+    { 2, 3, 16, 19, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 1, 20, 0, 4, 0 },
+    { 2, 4, 24, 21, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+};
+GIMMICKDATA D0631_gim[4] = {
+    { 2, 4, 19453, 17250, 0, 0, 0, 3 },
+    { 2, 1, 15093, 10687, 2, 0, 0, 1 },
+    { 2, 1, 15187, 11015, 2, 1, 0, 0 },
+    { 2, 1, 14906, 11109, 2, 2, 0, 0 },
+};
+ROOMDATA D0641_room[27] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 28, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 6, 5, 0 },
+    { 0, 2, 16, 24, 0, 0, 0, 0, 2, 15, 10, 0, 10, 1, 7, 1, 4, 3, 0 },
+    { 0, 3, 20, 24, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 2, 20, 0 },
+    { 0, 4, 12, 24, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 2, 0 },
+    { 0, 5, 20, 28, 0, 0, 0, 0, 0, 5, 10, 0, 0, 0, 3, 20, 1, 20, 0 },
+    { 0, 6, 12, 28, 0, 0, 0, 0, 0, 9, 10, 0, 0, 0, 4, 20, 20, 1, 0 },
+    { 0, 7, 16, 20, 0, 0, 0, 0, 3, 15, 0, 0, 10, 10, 10, 2, 9, 8, 0 },
+    { 0, 8, 20, 20, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
+    { 0, 9, 12, 20, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
+    { 0, 10, 14, 12, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 11, 7, 20, 20, 0 },
+    { 0, 11, 16, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 10, 20, 20, 0 },
+    { 1, 0, 18, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 16, 22, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 1, 2, 18, 18, 0, 0, 0, 0, 4, 15, 9, 0, 2, 9, 5, 1, 3, 4, 0 },
+    { 1, 3, 14, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 1, 4, 22, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 1, 5, 18, 14, 0, 0, 0, 0, 5, 15, 9, 0, 3, 9, 8, 2, 7, 6, 0 },
+    { 1, 6, 22, 14, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 1, 7, 14, 14, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 1, 8, 18, 10, 0, 0, 0, 0, 6, 15, 0, 0, 9, 9, 11, 5, 9, 10, 0 },
+    { 1, 9, 14, 10, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 8, 0 },
+    { 1, 10, 22, 10, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },
+    { 1, 11, 18, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 2, 0, 18, 19, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 11, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 16, 3, 14, 1, 0, 0, 7, 2, 0, 0, 0, 0, 20, 1, 20, 20, 4522267 },
+};
+GIMMICKDATA D0641_gim[13] = {
+    { 0, 2, 13546, 19546, 2, 0, 0, 1 },
+    { 0, 7, 13546, 16500, 2, 1, 0, 1 },
+    { 0, 7, 13593, 17343, 3, 7, 0, 0 },
+    { 0, 1, 13546, 23109, 3, 16, 0, 0 },
+    { 1, 2, 14953, 15093, 2, 2, 0, 1 },
+    { 1, 5, 14953, 12000, 2, 3, 0, 1 },
+    { 1, 8, 14953, 9000, 2, 4, 0, 1 },
+    { 1, 5, 15000, 12750, 3, 8, 0, 0 },
+    { 1, 8, 14906, 9750, 3, 9, 0, 0 },
+    { 1, 1, 15093, 21609, 3, 15, 0, 0 },
+    { 2, 2, 15093, 7312, 2, 6, 0, 0 },
+    { 2, 2, 14765, 7500, 2, 7, 0, 0 },
+    { 2, 2, 15000, 6890, 2, 5, 0, 1 },
+};
+ROOMDATA D0651_room[22] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 11, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 3, 0 },
+    { 0, 3, 22, 24, 11, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },
+    { 0, 4, 6, 24, 11, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 1, 0 },
+    { 0, 5, 30, 26, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 0, 6, 2, 26, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 1, 0, 11, 26, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 1, 15, 24, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 0, 2, 0 },
+    { 1, 2, 23, 26, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 3, 15, 16, 6, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
+    { 1, 4, 15, 8, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 3, 6, 5, 0 },
+    { 1, 5, 23, 10, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 7, 0 },
+    { 1, 6, 11, 10, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 4, 0 },
+    { 1, 7, 27, 8, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 9, 5, 20, 0 },
+    { 1, 8, 3, 8, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 10, 20, 6, 0 },
+    { 1, 9, 27, 16, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
+    { 1, 10, 3, 16, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
+    { 2, 0, 16, 19, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 11, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 3, 0 },
+    { 2, 2, 16, 3, 14, 1, 0, 0, 2, 2, 0, 0, 0, 0, 20, 1, 20, 20, 4522268 },
+    { 2, 3, 24, 13, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 2, 4, 12, 13, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+};
+GIMMICKDATA D0651_gim[6] = {
+    { 2, 2, 14953, 6843, 2, 0, 0, 1 },
+    { 2, 2, 15187, 7218, 2, 1, 0, 0 },
+    { 2, 2, 14765, 7312, 2, 2, 0, 0 },
+    { 0, 6, 2953, 21000, 0, 0, 0, 2 },
+    { 2, 4, 10406, 11250, 0, 0, 0, 2 },
+    { 2, 3, 19500, 11296, 0, 0, 0, 3 },
+};
+ROOMDATA D0661_room[40] = {
+    { 0, 0, 17, 29, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 15, 21, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 17, 17, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 6, 1, 20, 9, 0 },
+    { 0, 3, 25, 5, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 0, 4, 7, 9, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 12, 10, 20, 6, 0 },
+    { 0, 5, 23, 9, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 3, 11, 6, 20, 0 },
+    { 0, 6, 15, 9, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 4, 5, 0 },
+    { 0, 8, 13, 17, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 10, 2, 0 },
+    { 0, 9, 21, 17, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 11, 0 },
+    { 0, 10, 9, 17, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 8, 0 },
+    { 0, 11, 25, 17, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 9, 20, 0 },
+    { 0, 12, 9, 5, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 1, 0, 19, 21, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
+    { 1, 1, 19, 5, 13, 0, 0, 0, 2, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 2, 17, 9, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 1, 8, 4, 3, 0 },
+    { 1, 3, 25, 9, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 1, 4, 9, 9, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 1, 8, 19, 17, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 0, 17, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 11, 15, 0, 2, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
+    { 2, 2, 27, 19, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 2, 3, 3, 19, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 1, 0 },
+    { 2, 4, 5, 15, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
+    { 2, 5, 29, 15, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
+    { 2, 6, 27, 7, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 8, 20, 0 },
+    { 2, 7, 3, 7, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 9, 0 },
+    { 2, 8, 19, 7, 13, 1, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
+    { 2, 9, 11, 7, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
+    { 3, 0, 24, 28, 12, 1, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 3, 1, 16, 28, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 2, 0, 0 },
+    { 3, 2, 8, 28, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 3, 3, 12, 12, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
+    { 3, 4, 18, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 4, 0, 19, 20, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 4, 1, 17, 12, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 3, 4, 0 },
+    { 4, 2, 17, 4, 0, 1, 0, 0, 3, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 4, 3, 13, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },
+    { 4, 4, 25, 14, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 6, 0 },
+    { 4, 5, 5, 12, 0, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 4, 6, 29, 12, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+};
+GIMMICKDATA D0661_gim[3] = { { 0, 0, 14296, 23390, 2, 0, 0, 1 }, { 1, 1, 15750, 5437, 2, 1, 0, 1 }, { 0, 8, 11109, 14296, 0, 0, 0, 3 } };
+ROOMDATA D0671_room[25] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 14, 16, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 1, 3, 20, 0 },
+    { 0, 3, 6, 16, 2, 1, 2, 0, 0, 11, 0, 0, 0, 0, 5, 4, 20, 2, 0 },
+    { 0, 4, 8, 24, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 0, 5, 8, 12, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 24, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 1, 2, 15, 16, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 1, 20, 3, 0 },
+    { 1, 3, 23, 16, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 4, 5, 2, 20, 0 },
+    { 1, 4, 25, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 1, 5, 25, 24, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 2, 0, 17, 4, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 2, 1, 13, 16, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 2, 2, 11, 20, 1, 1, 1, 0, 0, 13, 0, 0, 0, 0, 1, 20, 9, 6, 0 },
+    { 2, 3, 15, 8, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 0, 20, 5, 4, 0 },
+    { 2, 4, 23, 8, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 6, 3, 20, 0 },
+    { 2, 5, 11, 10, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 3, 0 },
+    { 2, 6, 19, 16, 1, 2, 1, 0, 0, 5, 0, 0, 0, 0, 4, 20, 2, 20, 0 },
+    { 2, 7, 3, 8, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 5, 0 },
+    { 2, 8, 5, 16, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 7, 9, 20, 20, 0 },
+    { 2, 9, 3, 20, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 2, 0 },
+    { 3, 0, 18, 29, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 3, 1, 16, 21, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 3, 2, 12, 5, 35, 2, 0, 0, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+};
+GIMMICKDATA D0671_gim[4] = {
+    { 3, 1, 15046, 16125, 3, 6, 0, 1 },
+    { 3, 2, 14906, 9609, 2, 0, 0, 1 },
+    { 1, 4, 20203, 10406, 0, 0, 0, 1 },
+    { 0, 4, 7453, 19546, 0, 0, 0, 0 },
+};
+ROOMDATA D0681_room[42] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 3, 0, 4, 20, 0 },
+    { 0, 2, 8, 14, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 10, 5, 7, 6, 0 },
+    { 0, 3, 16, 20, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 1, 20, 20, 0 },
+    { 0, 4, 10, 26, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 0, 5, 10, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 4, 20, 20, 0 },
+    { 0, 6, 16, 16, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 3, 2, 20, 0 },
+    { 0, 7, 4, 16, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 2, 0 },
+    { 0, 8, 4, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 7, 20, 20, 0 },
+    { 0, 9, 2, 4, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 12, 8, 20, 11, 0 },
+    { 0, 10, 10, 10, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 11, 2, 20, 20, 0 },
+    { 0, 11, 10, 6, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 10, 9, 20, 0 },
+    { 0, 12, 4, 0, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 9, 20, 20, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 24, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 3, 0, 20, 2, 0 },
+    { 1, 2, 23, 26, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 1, 3, 17, 20, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
+    { 1, 4, 17, 16, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 6, 0 },
+    { 1, 5, 23, 22, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 6, 21, 14, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 7, 20, 4, 9, 0 },
+    { 1, 7, 23, 10, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 8, 6, 20, 20, 0 },
+    { 1, 8, 23, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 1, 9, 29, 16, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 10, 20, 6, 20, 0 },
+    { 1, 10, 29, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 11, 9, 20, 20, 0 },
+    { 1, 11, 27, 4, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 12, 10, 20, 20, 0 },
+    { 1, 12, 29, 0, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 11, 20, 20, 0 },
+    { 2, 0, 18, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 23, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 18, 19, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 6, 0 },
+    { 2, 3, 16, 11, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 2, 20, 20, 0 },
+    { 2, 4, 18, 7, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 2, 5, 14, 19, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 2, 6, 22, 19, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 3, 0, 18, 25, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 3, 1, 16, 17, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 5, 3, 0 },
+    { 3, 2, 16, 9, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 20, 5505036 },
+    { 3, 3, 24, 17, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
+    { 3, 4, 24, 9, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
+    { 3, 5, 8, 17, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 3, 6, 8, 9, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 8, 5, 20, 2, 0 },
+    { 3, 7, 26, 5, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 3, 8, 10, 5, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+};
+GIMMICKDATA D0681_gim[5] = {
+    { 3, 7, 21046, 5296, 0, 0, 4718658, 1 },
+    { 2, 6, 18046, 15703, 0, 0, 0, 3 },
+    { 2, 5, 11906, 15750, 0, 0, 0, 2 },
+    { 1, 5, 18703, 17953, 0, 0, 0, 1 },
+    { 1, 8, 18703, 6000, 0, 0, 0, 1 },
+};
+ROOMDATA D0691_room[36] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 10, 16, 0, 2, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 7, 9, 0 },
+    { 0, 2, 10, 0, 0, 2, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 6, 3, 0 },
+    { 0, 3, 26, 6, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 0, 6, 6, 6, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 2, 0 },
+    { 0, 7, 6, 22, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 0, 8, 6, 2, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 0, 9, 26, 22, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 17, 28, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
+    { 1, 2, 21, 26, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
+    { 1, 3, 9, 26, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 1, 4, 23, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 10, 2, 20, 20, 0 },
+    { 1, 5, 11, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 3, 20, 20, 0 },
+    { 1, 6, 9, 14, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 8, 0 },
+    { 1, 8, 17, 16, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 13, 20, 6, 10, 0 },
+    { 1, 10, 21, 14, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 8, 20, 0 },
+    { 1, 13, 17, 12, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 2, 0, 18, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 23, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 4, 0, 3, 2, 0 },
+    { 2, 2, 24, 23, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 2, 3, 8, 23, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 2, 4, 12, 7, 0, 2, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 6, 5, 0 },
+    { 2, 5, 28, 13, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 2, 6, 8, 13, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 3, 0, 4, 11, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 3, 1, 16, 17, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 10, 3, 4, 0 },
+    { 3, 2, 16, 9, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 7, 20, 20, 20, 5505037 },
+    { 3, 3, 8, 17, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 3, 4, 24, 17, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 1, 20, 0 },
+    { 3, 5, 8, 9, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 6, 3, 0, 2, 0 },
+    { 3, 6, 8, 1, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 7, 0 },
+    { 3, 7, 16, 1, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 6, 20, 0 },
+    { 3, 8, 24, 9, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 9, 4, 20, 20, 0 },
+    { 3, 9, 24, 1, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 3, 10, 18, 25, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+};
+GIMMICKDATA D0691_gim[5] = {
+    { 0, 1, 19500, 16921, 3, 0, 0, 0 },
+    { 3, 10, 15000, 20250, 0, 0, 4259905, 0 },
+    { 0, 9, 21046, 18000, 0, 0, 0, 3 },
+    { 0, 3, 21000, 6046, 0, 0, 0, 3 },
+    { 2, 6, 7406, 11296, 0, 0, 0, 2 },
+};
+ROOMDATA D0701_room[34] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 2, 3, 0 },
+    { 0, 2, 6, 24, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 0, 3, 22, 24, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
+    { 0, 4, 18, 8, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 6, 3, 20, 20, 0 },
+    { 0, 5, 2, 8, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 8, 2, 20, 20, 0 },
+    { 0, 6, 22, 0, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 7, 20, 0 },
+    { 0, 7, 18, 2, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
+    { 0, 8, 6, 0, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 9, 0 },
+    { 0, 9, 14, 2, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },
+    { 1, 0, 21, 28, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 1, 17, 28, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 2, 0, 0 },
+    { 1, 2, 13, 28, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 3, 15, 20, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
+    { 1, 4, 17, 16, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 3, 8, 5, 0 },
+    { 1, 5, 21, 16, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 4, 20, 0 },
+    { 1, 6, 21, 12, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 7, 0 },
+    { 1, 7, 25, 10, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
+    { 1, 8, 13, 16, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 4, 0 },
+    { 1, 9, 13, 12, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 8, 10, 20, 0 },
+    { 1, 10, 5, 10, 0, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
+    { 2, 0, 3, 17, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 2, 1, 11, 13, 0, 2, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 0, 2, 0 },
+    { 2, 2, 27, 17, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 2, 3, 15, 5, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 5, 4, 0 },
+    { 2, 4, 23, 5, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 2, 5, 7, 5, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 3, 0, 8, 17, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 3, 1, 16, 17, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 6, 0, 3, 0 },
+    { 3, 2, 16, 9, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 5505038 },
+    { 3, 3, 24, 17, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 4, 5, 1, 20, 0 },
+    { 3, 4, 26, 13, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 3, 5, 26, 25, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 3, 6, 16, 25, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+};
+GIMMICKDATA D0701_gim[3] = { { 0, 9, 11906, 3000, 0, 0, 0, 3 }, { 3, 5, 21000, 20296, 0, 0, 0, 0 }, { 3, 4, 21000, 11343, 0, 0, 4653120, 1 } };
+ROOMDATA D0711_room[38] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 5, 0 },
+    { 0, 2, 14, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 7, 6, 0 },
+    { 0, 3, 14, 8, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 10, 2, 8, 9, 0 },
+    { 0, 4, 10, 26, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 0, 5, 22, 26, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 0, 6, 22, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 0, 7, 10, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 0, 8, 10, 10, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 0, 9, 22, 10, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 0, 10, 16, 4, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 1, 0, 31, 16, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 1, 15, 10, 0, 2, 0, 0, 0, 15, 0, 0, 0, 0, 5, 6, 2, 0, 0 },
+    { 1, 2, 7, 14, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 3, 4, 20, 1, 0 },
+    { 1, 3, 9, 10, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 4, 9, 22, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 1, 5, 19, 2, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 1, 6, 19, 26, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 0, 18, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 18, 27, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 4, 0, 3, 2, 0 },
+    { 2, 2, 22, 25, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 2, 3, 10, 25, 0, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 2, 4, 18, 23, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 1, 20, 20, 0 },
+    { 2, 5, 18, 19, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 8, 4, 7, 6, 0 },
+    { 2, 6, 22, 19, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 2, 7, 14, 19, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 2, 8, 18, 15, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 5, 20, 20, 0 },
+    { 2, 9, 18, 11, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 14, 8, 11, 10, 0 },
+    { 2, 10, 22, 11, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 12, 0 },
+    { 2, 11, 14, 11, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 13, 9, 0 },
+    { 2, 12, 26, 9, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 10, 20, 0 },
+    { 2, 13, 6, 9, 0, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 11, 0 },
+    { 2, 14, 18, 7, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 9, 20, 20, 0 },
+    { 3, 0, 12, 19, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 3, 1, 16, 17, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 4, 0, 3, 0 },
+    { 3, 2, 16, 9, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 5505039 },
+    { 3, 3, 24, 19, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 3, 4, 16, 25, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+};
+GIMMICKDATA D0711_gim[6] = {
+    { 0, 5, 18000, 21000, 0, 0, 0, 3 },
+    { 0, 7, 9000, 15046, 0, 0, 0, 2 },
+    { 0, 9, 18000, 9000, 0, 0, 0, 3 },
+    { 3, 3, 19546, 15843, 0, 0, 4325441, 3 },
+    { 2, 14, 15000, 6796, 0, 0, 0, 1 },
+    { 2, 7, 11859, 15890, 0, 0, 0, 2 },
+};
+ROOMDATA D0721_room[31] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 10, 8, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 0, 3, 14, 0, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 0, 15, 28, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 11, 12, 0, 2, 0, 0, 0, 15, 0, 0, 0, 0, 4, 0, 3, 2, 0 },
+    { 1, 2, 27, 16, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 3, 3, 16, 13, 1, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 4, 15, 4, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 0, 28, 18, 12, 1, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 2, 1, 20, 18, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 2, 4, 20, 0, 0 },
+    { 2, 2, 20, 10, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 1, 3, 20, 0 },
+    { 2, 3, 12, 10, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 7, 9, 2, 0 },
+    { 2, 4, 20, 26, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 1, 20, 5, 20, 0 },
+    { 2, 5, 12, 26, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 6, 20, 8, 4, 0 },
+    { 2, 6, 14, 22, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 2, 7, 14, 18, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 2, 8, 8, 28, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 12, 20, 20, 5, 0 },
+    { 2, 9, 8, 12, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 10, 20, 3, 0 },
+    { 2, 10, 8, 16, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 9, 20, 20, 20, 0 },
+    { 2, 12, 8, 24, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 3, 0, 24, 27, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 3, 1, 22, 19, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 4, 0, 10, 20, 0 },
+    { 3, 2, 16, 9, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 5505040 },
+    { 3, 3, 24, 11, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 3, 4, 24, 15, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 3, 5, 12, 15, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 7, 6, 20, 20, 0 },
+    { 3, 6, 10, 19, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 5, 9, 20, 10, 0 },
+    { 3, 7, 12, 11, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 2, 0 },
+    { 3, 9, 12, 27, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 3, 10, 18, 21, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 1, 0 },
+};
+GIMMICKDATA D0721_gim[3] = { { 2, 10, 7453, 13593, 0, 0, 0, 0 }, { 2, 7, 12000, 14953, 3, 4, 0, 0 }, { 3, 3, 19453, 9890, 0, 0, 3211327, 1 } };
+ROOMDATA D0731_room[34] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 7, 6, 0 },
+    { 0, 2, 10, 8, 0, 2, 0, 0, 0, 15, 0, 0, 0, 0, 5, 1, 4, 3, 0 },
+    { 0, 3, 26, 14, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 0, 4, 6, 14, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 0, 5, 14, 0, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 6, 22, 26, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 0, 7, 10, 26, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 0, 7, 8, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 5, 20, 20, 2, 0 },
+    { 1, 1, 11, 16, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 2, 6, 20, 20, 0 },
+    { 1, 2, 15, 8, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 15, 0, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 5, 4, 0 },
+    { 1, 4, 23, 0, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 7, 3, 20, 0 },
+    { 1, 5, 7, 0, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 0, 20, 3, 0 },
+    { 1, 6, 17, 32, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 7, 23, 8, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 2, 20, 0 },
+    { 2, 0, 18, 14, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 1, 16, 18, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 0, 2, 6, 5, 0 },
+    { 2, 2, 16, 26, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 1, 20, 20, 7, 0 },
+    { 2, 3, 24, 24, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 10, 0 },
+    { 2, 4, 12, 24, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 6, 8, 9, 20, 0 },
+    { 2, 5, 24, 20, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 2, 6, 12, 20, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 1, 0 },
+    { 2, 7, 24, 28, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 2, 20, 0 },
+    { 2, 8, 12, 28, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 2, 0 },
+    { 2, 9, 4, 22, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 2, 10, 28, 22, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 3, 0, 8, 17, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 3, 1, 16, 17, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 4, 0 },
+    { 3, 2, 16, 9, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 5505041 },
+    { 3, 3, 20, 27, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
+    { 3, 4, 24, 17, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 5, 6, 1, 20, 0 },
+    { 3, 5, 24, 9, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 2, 20, 0 },
+    { 3, 6, 24, 25, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 3, 20, 0 },
+};
+GIMMICKDATA D0731_gim[5] = {
+    { 3, 3, 16546, 21890, 0, 0, 3211332, 2 },
+    { 2, 5, 19453, 16546, 0, 0, 0, 3 },
+    { 2, 8, 10500, 22640, 0, 0, 0, 0 },
+    { 0, 3, 21046, 12093, 0, 0, 0, 3 },
+    { 0, 7, 8906, 21046, 3, 4, 0, 2 },
+};
+ROOMDATA D0741_room[38] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 12, 2, 0 },
+    { 0, 2, 22, 24, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 13, 20, 1, 20, 0 },
+    { 0, 3, 18, 18, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 13, 0 },
+    { 0, 4, 22, 8, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 13, 5, 20, 0 },
+    { 0, 5, 14, 8, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 4, 0 },
+    { 0, 6, 6, 8, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 11, 20, 5, 0 },
+    { 0, 7, 14, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 11, 20, 0 },
+    { 0, 11, 6, 16, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 12, 20, 7, 0 },
+    { 0, 12, 6, 24, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 11, 20, 20, 1, 0 },
+    { 0, 13, 22, 16, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 4, 2, 3, 20, 0 },
+    { 1, 0, 25, 28, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 1, 1, 17, 28, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 2, 0 },
+    { 1, 2, 21, 28, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 1, 0, 0 },
+    { 1, 3, 21, 24, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 2, 20, 20, 0 },
+    { 1, 4, 17, 24, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 1, 5, 13, 24, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 7, 6, 20, 4, 0 },
+    { 1, 6, 13, 28, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 1, 7, 13, 20, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 10, 20, 0 },
+    { 1, 8, 17, 20, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
+    { 1, 9, 21, 20, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 3, 8, 20, 0 },
+    { 1, 10, 9, 20, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
+    { 2, 0, 25, 18, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 2, 1, 17, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 4, 2, 0, 0 },
+    { 2, 2, 13, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 2, 3, 19, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 1, 20, 20, 0 },
+    { 2, 4, 19, 24, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 1, 6, 20, 20, 0 },
+    { 2, 5, 17, 4, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 2, 6, 17, 28, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 3, 0, 16, 1, 12, 1, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 3, 1, 16, 9, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 2, 20, 20, 0 },
+    { 3, 2, 16, 17, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 1, 20, 4, 3, 0 },
+    { 3, 3, 24, 17, 1, 1, 1, 0, 0, 6, 0, 0, 0, 0, 20, 5, 2, 20, 0 },
+    { 3, 4, 8, 17, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 2, 0 },
+    { 3, 5, 24, 25, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 5505042 },
+    { 3, 6, 16, 27, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
+    { 3, 7, 8, 25, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 4, 20, 8, 6, 0 },
+    { 3, 8, 4, 27, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
+};
+GIMMICKDATA D0741_gim[5] = {
+    { 3, 8, 4546, 21843, 0, 0, 3211333, 2 },
+    { 3, 6, 13546, 21843, 0, 0, 0, 3 },
+    { 0, 7, 11906, 15046, 0, 0, 0, 3 },
+    { 1, 10, 8156, 16500, 0, 0, 0, 2 },
+    { 1, 4, 14156, 19546, 0, 0, 0, 3 },
+};
+ROOMDATA D0751_room[39] = {
+    { 0, 0, 20, 24, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 18, 16, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 2, 3, 0 },
+    { 0, 2, 10, 16, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 4, 9, 20, 1, 0 },
+    { 0, 3, 26, 16, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 5, 11, 1, 20, 0 },
+    { 0, 4, 12, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
+    { 0, 5, 28, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
+    { 0, 6, 10, 4, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 8, 0 },
+    { 0, 7, 26, 4, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 10, 20, 0 },
+    { 0, 8, 18, 6, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
+    { 0, 9, 12, 24, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 0, 10, 22, 6, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
+    { 0, 11, 28, 24, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 1, 0, 11, 18, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 3, 9, 0 },
+    { 1, 1, 17, 8, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 10, 12, 8, 0 },
+    { 1, 2, 23, 18, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 11, 0 },
+    { 1, 3, 3, 16, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 5, 6, 20, 20, 0 },
+    { 1, 4, 29, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 13, 11, 20, 20, 0 },
+    { 1, 5, 5, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 14, 3, 20, 20, 0 },
+    { 1, 6, 5, 24, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 1, 7, 29, 24, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 11, 20, 20, 20, 0 },
+    { 1, 8, 21, 6, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 13, 0 },
+    { 1, 9, 15, 16, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 10, 20, 0, 2, 0 },
+    { 1, 10, 17, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 1, 9, 20, 20, 0 },
+    { 1, 11, 27, 16, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 4, 7, 2, 20, 0 },
+    { 1, 12, 9, 6, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 14, 1, 0 },
+    { 1, 13, 29, 8, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 8, 20, 0 },
+    { 1, 14, 5, 8, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 12, 0 },
+    { 2, 0, 18, 13, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 1, 18, 17, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 20, 4, 3, 0 },
+    { 2, 2, 24, 11, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 2, 3, 22, 15, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 1, 20, 0 },
+    { 2, 4, 10, 15, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 2, 5, 12, 11, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 3, 0, 18, 25, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 3, 1, 16, 17, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 0, 3, 20, 0 },
+    { 3, 3, 8, 17, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 1, 0 },
+    { 3, 4, 8, 9, 11, 1, 0, 0, 2, 3, 0, 0, 0, 0, 8, 3, 20, 20, 0 },
+    { 3, 7, 16, 1, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 5505043 },
+    { 3, 8, 8, 1, 0, 1, 0, 0, 3, 10, 0, 0, 0, 0, 20, 4, 20, 7, 0 },
+};
+GIMMICKDATA D0751_gim[5] = {
+    { 0, 10, 17953, 6000, 0, 0, 0, 2 },
+    { 0, 0, 16546, 19218, 2, 0, 0, 1 },
+    { 0, 9, 10406, 19640, 0, 0, 0, 0 },
+    { 1, 7, 23296, 19640, 0, 0, 0, 0 },
+    { 2, 2, 19500, 9703, 0, 0, 0, 1 },
+};
+ROOMDATA D0761_room[33] = {
+    { 0, 0, 16, 28, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 0, 1, 22, 14, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
+    { 0, 2, 16, 24, 2, 0, 2, 0, 0, 15, 0, 0, 0, 0, 7, 0, 4, 3, 0 },
+    { 0, 3, 20, 24, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 5, 0 },
+    { 0, 4, 12, 24, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 2, 0 },
+    { 0, 5, 24, 22, 3, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 0, 6, 14, 12, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 7, 9, 1, 0 },
+    { 0, 7, 16, 20, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
+    { 0, 8, 4, 22, 3, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 0, 9, 10, 14, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
+    { 1, 0, 5, 20, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 1, 1, 17, 28, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 8, 20, 3, 2, 0 },
+    { 1, 2, 21, 26, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 7, 20, 1, 20, 0 },
+    { 1, 3, 9, 26, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 1, 5, 9, 18, 3, 1, 0, 0, 0, 7, 0, 0, 0, 0, 6, 3, 0, 20, 0 },
+    { 1, 6, 5, 2, 1, 2, 1, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 9, 0 },
+    { 1, 7, 23, 22, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 8, 17, 24, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 1, 9, 21, 8, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
+    { 2, 0, 18, 27, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 2, 2, 18, 23, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 9, 0, 4, 3, 0 },
+    { 2, 3, 22, 23, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 6, 0 },
+    { 2, 4, 14, 23, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 2, 0 },
+    { 2, 5, 22, 5, 1, 2, 1, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 2, 6, 26, 21, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 5, 20, 3, 20, 0 },
+    { 2, 7, 6, 21, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 4, 0 },
+    { 2, 8, 2, 5, 2, 2, 2, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 2, 9, 18, 19, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 3, 0, 18, 25, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 3, 1, 16, 17, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 3, 2, 16, 9, 5, 1, 0, 0, 1, 14, 0, 0, 0, 0, 20, 1, 4, 3, 19 },
+    { 3, 3, 24, 9, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 3, 4, 8, 9, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+};
+GIMMICKDATA D0761_gim[5] = {
+    { 3, 2, 15093, 9468, 2, 0, 0, 1 },
+    { 3, 1, 15140, 13125, 3, 6, 0, 0 },
+    { 0, 9, 8953, 12000, 0, 0, 0, 2 },
+    { 1, 7, 18750, 17953, 0, 0, 0, 1 },
+    { 1, 9, 17250, 7500, 0, 0, 0, 3 },
+};
+ROOMDATA D0771_room[42] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 7, 0 },
+    { 0, 2, 28, 16, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 9, 20, 20, 0 },
+    { 0, 3, 4, 16, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 0, 4, 10, 26, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 0, 5, 10, 22, 2, 0, 2, 0, 0, 6, 0, 0, 0, 0, 20, 4, 6, 20, 0 },
+    { 0, 6, 2, 20, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 5, 0 },
+    { 0, 7, 22, 26, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 8, 20, 1, 20, 0 },
+    { 0, 8, 22, 22, 2, 0, 2, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 9, 0 },
+    { 0, 9, 26, 20, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 8, 20, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 24, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 1, 2, 15, 16, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 1, 4, 3, 0 },
+    { 1, 3, 23, 16, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 7, 20, 2, 6, 0 },
+    { 1, 4, 7, 16, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 8, 5, 2, 0 },
+    { 1, 5, 3, 18, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 1, 6, 31, 18, 2, 0, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 1, 7, 25, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 1, 8, 9, 24, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 2, 0, 32, 25, 12, 0, 0, 0, 3, 20, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 2, 1, 16, 23, 2, 1, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 2, 0 },
+    { 2, 2, 24, 23, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 4, 20, 1, 0, 0 },
+    { 2, 3, 8, 23, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 5, 20, 8, 1, 0 },
+    { 2, 4, 24, 15, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 2, 20, 20, 0 },
+    { 2, 5, 8, 15, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 3, 20, 20, 0 },
+    { 2, 6, 10, 11, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 2, 7, 26, 11, 2, 0, 2, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 2, 8, 4, 25, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 3, 0, 18, 30, 12, 0, 0, 0, 4, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 3, 1, 16, 22, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 2, 0, 3, 4, 0 },
+    { 3, 2, 18, 18, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 5, 1, 20, 20, 0 },
+    { 3, 3, 8, 22, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 1, 0 },
+    { 3, 4, 24, 22, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 9, 20, 1, 20, 0 },
+    { 3, 5, 16, 10, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 2, 7, 6, 0 },
+    { 3, 6, 24, 10, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 3, 7, 8, 10, 1, 1, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 3, 8, 10, 18, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 3, 9, 26, 18, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 4, 0, 24, 30, 12, 0, 0, 0, 5, 17, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 4, 1, 18, 24, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 3, 0 },
+    { 4, 2, 2, 18, 32, 2, 0, 0, 6, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 4, 3, 22, 22, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 0, 1, 20, 0 },
+};
+GIMMICKDATA D0771_gim[6] = {
+    { 0, 3, 4500, 13453, 0, 0, 0, 1 },
+    { 1, 8, 8296, 19546, 0, 0, 0, 0 },
+    { 1, 7, 20343, 10593, 0, 0, 0, 1 },
+    { 2, 8, 4546, 20296, 0, 0, 0, 2 },
+    { 3, 9, 21093, 14906, 3, 4, 0, 1 },
+    { 4, 1, 13968, 19500, 3, 6, 0, 0 },
+};
+ROOMDATA D0781_room[37] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 2, 0, 7, 3, 0 },
+    { 0, 2, 16, 20, 1, 0, 1, 0, 0, 15, 0, 0, 0, 0, 8, 1, 12, 6, 0 },
+    { 0, 3, 22, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 5, 0 },
+    { 0, 4, 24, 18, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 5, 20, 20, 0 },
+    { 0, 5, 26, 26, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 4, 20, 3, 20, 0 },
+    { 0, 6, 20, 20, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 0, 7, 10, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 1, 0 },
+    { 0, 8, 14, 12, 2, 1, 2, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 9, 6, 26, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 11, 20, 20, 7, 0 },
+    { 0, 10, 26, 14, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 0, 11, 4, 18, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 13, 9, 20, 12, 0 },
+    { 0, 12, 12, 20, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 11, 2, 0 },
+    { 0, 13, 6, 14, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 11, 20, 20, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 24, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
+    { 1, 2, 23, 24, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
+    { 1, 3, 7, 24, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 1, 4, 19, 8, 13, 2, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 5, 9, 20, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 2, 0, 10, 20, 12, 2, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 16, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 16, 12, 1, 0, 1, 0, 0, 15, 0, 0, 0, 0, 5, 1, 4, 3, 0 },
+    { 2, 3, 20, 10, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 2, 20, 0 },
+    { 2, 4, 8, 10, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 2, 0 },
+    { 2, 5, 16, 8, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 2, 6, 22, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 2, 7, 10, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 3, 0, 18, 25, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 3, 1, 16, 17, 2, 1, 2, 0, 4, 15, 0, 0, 0, 0, 2, 0, 3, 5, 0 },
+    { 3, 2, 16, 9, 5, 1, 0, 0, 3, 2, 0, 0, 0, 0, 20, 1, 20, 20, 19 },
+    { 3, 3, 12, 19, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 1, 0 },
+    { 3, 4, 4, 17, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 3, 0 },
+    { 3, 5, 24, 19, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 6, 0 },
+    { 3, 6, 28, 17, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 7, 5, 20, 0 },
+    { 3, 7, 28, 25, 2, 1, 2, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 3, 8, 4, 25, 14, 1, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+};
+GIMMICKDATA D0781_gim[5] = {
+    { 0, 13, 6000, 12046, 3, 34, 0, 0 },
+    { 0, 6, 16500, 16546, 3, 4, 0, 3 },
+    { 1, 5, 8250, 16546, 3, 33, 0, 0 },
+    { 2, 7, 9000, 6000, 3, 35, 0, 0 },
+    { 2, 5, 13546, 7500, 0, 0, 0, 1 },
+};
+ROOMDATA D0791_room[47] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 4, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 10, 8, 0, 2, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 5, 4, 0 },
+    { 0, 3, 16, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 4, 26, 14, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 0, 5, 6, 14, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 24, 4, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 0, 3, 20, 0 },
+    { 1, 2, 23, 10, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 13, 6, 20, 20, 0 },
+    { 1, 3, 11, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 1, 0 },
+    { 1, 4, 7, 26, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 3, 0 },
+    { 1, 5, 5, 18, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 7, 0 },
+    { 1, 6, 21, 14, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 1, 7, 13, 20, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 8, 20, 5, 20, 0 },
+    { 1, 8, 13, 16, 1, 0, 1, 0, 0, 11, 0, 0, 0, 0, 9, 7, 20, 10, 0 },
+    { 1, 9, 11, 8, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 11, 8, 20, 20, 0 },
+    { 1, 10, 17, 16, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },
+    { 1, 11, 13, 4, 1, 0, 1, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 12, 0 },
+    { 1, 12, 17, 4, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 11, 13, 0 },
+    { 1, 13, 21, 2, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 12, 20, 0 },
+    { 2, 0, 10, 4, 12, 1, 0, 0, 0, 18, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 2, 1, 18, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 7, 20, 20, 0 },
+    { 2, 2, 16, 14, 3, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 5, 3, 0 },
+    { 2, 3, 24, 16, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 4, 20, 2, 9, 0 },
+    { 2, 4, 24, 12, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 8, 3, 20, 20, 0 },
+    { 2, 5, 12, 16, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 6, 20, 10, 2, 0 },
+    { 2, 6, 12, 12, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 0, 5, 20, 20, 0 },
+    { 2, 7, 16, 26, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 8, 22, 4, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 2, 9, 28, 14, 4, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 2, 10, 4, 14, 4, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 3, 0, 16, 16, 12, 1, 0, 0, 0, 18, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 3, 1, 10, 20, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 3, 2, 22, 24, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 6, 0 },
+    { 3, 3, 18, 24, 1, 0, 1, 0, 0, 15, 0, 0, 0, 0, 0, 8, 4, 2, 0 },
+    { 3, 4, 14, 24, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 3, 0 },
+    { 3, 5, 10, 24, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 1, 20, 20, 4, 0 },
+    { 3, 6, 26, 24, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 7, 20, 2, 20, 0 },
+    { 3, 7, 26, 20, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 3, 8, 18, 28, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 4, 0, 18, 24, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 4, 1, 16, 16, 0, 1, 0, 0, 3, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 4, 2, 16, 8, 5, 1, 0, 0, 1, 14, 0, 0, 0, 0, 20, 1, 9, 10, 0 },
+    { 4, 4, 28, 8, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 10, 20, 0 },
+    { 4, 5, 4, 8, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
+    { 4, 9, 12, 10, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 2, 0 },
+    { 4, 10, 24, 10, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 4, 0 },
+};
+GIMMICKDATA D0791_gim[5] = {
+    { 1, 10, 14296, 13500, 3, 33, 0, 0 },
+    { 4, 2, 15000, 8203, 2, 0, 0, 0 },
+    { 3, 7, 21000, 16453, 3, 34, 0, 0 },
+    { 0, 4, 20953, 12046, 3, 35, 0, 0 },
+    { 3, 8, 15046, 22640, 3, 4, 0, 0 },
+};
+ROOMDATA D0801_room[37] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 28, 3, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 14, 20, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 4, 1, 5, 3, 0 },
+    { 0, 3, 22, 20, 2, 1, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 0, 4, 14, 12, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 6, 2, 8, 7, 0 },
+    { 0, 5, 6, 20, 2, 1, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 0, 6, 16, 8, 3, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 0, 7, 22, 14, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 0, 8, 10, 14, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 1, 0, 7, 22, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 1, 11, 16, 3, 2, 0, 0, 0, 15, 0, 0, 0, 0, 4, 2, 0, 3, 0 },
+    { 1, 2, 17, 32, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 3, 27, 22, 1, 0, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 4, 15, 8, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 0, 18, 26, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 1, 18, 30, 1, 0, 1, 0, 0, 13, 0, 0, 0, 0, 0, 20, 3, 2, 0 },
+    { 2, 2, 22, 28, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
+    { 2, 3, 10, 28, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 2, 4, 22, 20, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
+    { 2, 5, 10, 20, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
+    { 2, 6, 24, 16, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 2, 7, 12, 16, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 3, 0, 17, 24, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 3, 2, 15, 16, 3, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 3, 0 },
+    { 3, 3, 23, 18, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 6, 0 },
+    { 3, 4, 11, 18, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 2, 0 },
+    { 3, 5, 3, 16, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 4, 0 },
+    { 3, 6, 27, 16, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 7, 20, 3, 20, 0 },
+    { 3, 7, 29, 12, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 3, 8, 5, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 4, 0, 18, 24, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 4, 1, 16, 16, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 4, 2, 16, 8, 5, 1, 0, 0, 1, 14, 0, 0, 0, 0, 20, 1, 5, 3, 0 },
+    { 4, 3, 24, 8, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 9, 20, 2, 20, 0 },
+    { 4, 5, 8, 8, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 2, 0 },
+    { 4, 8, 8, 0, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 4, 9, 24, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+};
+GIMMICKDATA D0801_gim[5] = {
+    { 4, 1, 15093, 12375, 3, 6, 0, 0 },
+    { 4, 2, 15000, 8203, 2, 0, 0, 0 },
+    { 2, 6, 19500, 13546, 0, 0, 0, 1 },
+    { 0, 8, 8953, 12000, 0, 0, 0, 2 },
+    { 3, 8, 5250, 10546, 0, 0, 0, 1 },
+};
+ROOMDATA D0811_room[41] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 8, 2, 0 },
+    { 0, 2, 22, 24, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
+    { 0, 4, 18, 8, 1, 2, 1, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 5, 2, 18, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
+    { 0, 8, 6, 24, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 1, 0 },
+    { 0, 9, 6, 16, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 8, 5, 20, 0 },
+    { 1, 0, 19, 26, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 1, 1, 11, 16, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 6, 20, 4, 20, 0 },
+    { 1, 2, 11, 24, 0, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 0, 0 },
+    { 1, 3, 3, 24, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 2, 0 },
+    { 1, 4, 3, 16, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 5, 3, 20, 20, 0 },
+    { 1, 5, 3, 8, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 6, 0 },
+    { 1, 6, 11, 8, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 5, 8, 0 },
+    { 1, 7, 35, 10, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },
+    { 1, 8, 19, 4, 2, 2, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 7, 0 },
+    { 2, 0, 15, 3, 12, 1, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 1, 15, 11, 1, 1, 1, 0, 0, 13, 0, 0, 0, 0, 0, 20, 4, 3, 0 },
+    { 2, 2, 23, 19, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 3, 8, 20, 20, 0 },
+    { 2, 3, 23, 11, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 1, 20, 0 },
+    { 2, 4, 11, 13, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 1, 0 },
+    { 2, 5, 3, 11, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 4, 0 },
+    { 2, 6, 3, 19, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 7, 0 },
+    { 2, 7, 11, 19, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
+    { 2, 8, 25, 27, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 3, 0, 4, 26, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 3, 1, 12, 26, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 4, 20, 0, 2, 0 },
+    { 3, 2, 20, 26, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 8, 20, 1, 20, 0 },
+    { 3, 3, 14, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 3, 4, 14, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 1, 20, 20, 0 },
+    { 3, 5, 12, 14, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 3, 4, 20, 20, 0 },
+    { 3, 8, 22, 22, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 2, 20, 20, 0 },
+    { 3, 9, 20, 14, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 10, 8, 20, 20, 0 },
+    { 3, 10, 22, 10, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 11, 9, 20, 20, 0 },
+    { 3, 11, 20, 2, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 10, 20, 20, 0 },
+    { 4, 0, 16, 24, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 4, 1, 16, 16, 2, 1, 2, 0, 3, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 4, 2, 16, 8, 5, 1, 0, 0, 1, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
+    { 4, 3, 8, 0, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 4, 4, 16, 0, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 3, 5, 0 },
+    { 4, 5, 24, 0, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+};
+GIMMICKDATA D0811_gim[5] = {
+    { 3, 3, 12000, 9093, 3, 35, 0, 0 },
+    { 4, 2, 15000, 8203, 2, 0, 0, 0 },
+    { 14, 0, 28640, 46, 0, 0, 0, 0 },
+    { 2, 8, 20250, 21796, 3, 34, 0, 0 },
+    { 1, 7, 27656, 9000, 3, 33, 0, 0 },
+};
+ROOMDATA D0821_room[51] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 3, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 10, 16, 2, 2, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 6, 3, 0 },
+    { 0, 2, 10, 0, 1, 2, 1, 0, 0, 14, 0, 0, 0, 0, 20, 1, 8, 5, 0 },
+    { 0, 3, 26, 20, 2, 1, 2, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 0, 5, 26, 4, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 0, 6, 2, 20, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 1, 0 },
+    { 0, 7, 2, 12, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 8, 6, 20, 20, 0 },
+    { 0, 8, 2, 4, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 2, 0 },
+    { 1, 0, 3, 15, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 1, 11, 11, 2, 2, 2, 0, 0, 13, 0, 0, 0, 0, 3, 20, 0, 2, 0 },
+    { 1, 2, 27, 15, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 3, 15, 3, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 1, 20, 4, 0 },
+    { 1, 4, 23, 5, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 2, 0, 3, 15, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 2, 1, 11, 17, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 2, 0 },
+    { 2, 2, 15, 17, 2, 0, 2, 0, 0, 7, 0, 0, 0, 0, 5, 7, 1, 20, 0 },
+    { 2, 3, 21, 25, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 11, 20, 0 },
+    { 2, 4, 23, 21, 1, 0, 1, 0, 0, 7, 0, 0, 0, 0, 9, 3, 6, 20, 0 },
+    { 2, 5, 13, 9, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 2, 20, 8, 0 },
+    { 2, 6, 19, 21, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 4, 0 },
+    { 2, 7, 15, 21, 1, 0, 1, 0, 0, 11, 0, 0, 0, 0, 2, 11, 20, 6, 0 },
+    { 2, 8, 21, 9, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 9, 5, 20, 0 },
+    { 2, 9, 23, 17, 2, 0, 2, 0, 0, 11, 0, 0, 0, 0, 8, 4, 20, 10, 0 },
+    { 2, 10, 27, 17, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 12, 0 },
+    { 2, 11, 13, 25, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 3, 0 },
+    { 2, 12, 31, 15, 13, 1, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 10, 20, 0 },
+    { 3, 0, 3, 15, 12, 1, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 3, 1, 11, 17, 2, 0, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 0, 2, 0 },
+    { 3, 2, 15, 17, 1, 0, 1, 0, 0, 14, 0, 0, 0, 0, 20, 9, 1, 5, 0 },
+    { 3, 3, 15, 13, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 6, 20, 8, 7, 0 },
+    { 3, 4, 23, 15, 1, 1, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 3, 5, 19, 17, 2, 0, 2, 0, 0, 13, 0, 0, 0, 0, 7, 20, 2, 4, 0 },
+    { 3, 6, 13, 5, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 3, 20, 20, 0 },
+    { 3, 7, 19, 13, 1, 0, 1, 0, 0, 6, 0, 0, 0, 0, 20, 5, 3, 20, 0 },
+    { 3, 8, 11, 13, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 3, 9, 13, 21, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 11, 20, 20, 0 },
+    { 3, 10, 15, 1, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 3, 11, 15, 29, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 9, 20, 20, 20, 0 },
+    { 4, 0, 18, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 4, 1, 16, 16, 2, 1, 2, 0, 2, 3, 0, 0, 0, 0, 2, 4, 20, 20, 0 },
+    { 4, 2, 16, 8, 5, 1, 0, 0, 1, 14, 0, 0, 0, 0, 20, 1, 11, 12, 0 },
+    { 4, 3, 18, 28, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 4, 0, 7, 5, 0 },
+    { 4, 4, 18, 24, 2, 0, 2, 0, 0, 15, 0, 0, 0, 0, 1, 3, 8, 6, 0 },
+    { 4, 5, 22, 28, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 4, 6, 22, 24, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 9, 0 },
+    { 4, 7, 14, 28, 1, 0, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 4, 8, 14, 24, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 10, 4, 0 },
+    { 4, 9, 26, 22, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 20, 0 },
+    { 4, 10, 6, 22, 0, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 8, 0 },
+    { 4, 11, 8, 8, 5, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 4, 12, 24, 8, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+};
+GIMMICKDATA D0821_gim[5] = {
+    { 3, 8, 9750, 11250, 0, 0, 0, 2 },
+    { 4, 2, 15000, 8203, 2, 0, 0, 0 },
+    { 4, 5, 18046, 22546, 3, 34, 0, 0 },
+    { 1, 4, 18703, 5250, 3, 33, 0, 0 },
+    { 3, 11, 12750, 23296, 3, 35, 0, 0 },
+};
+ROOMDATA D0831_room[51] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 14, 16, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 1, 6, 3, 0 },
+    { 0, 3, 22, 18, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 4, 0 },
+    { 0, 4, 26, 18, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 13, 20, 3, 20, 0 },
+    { 0, 5, 16, 12, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 6, 10, 18, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 2, 0 },
+    { 0, 7, 6, 18, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 14, 20, 20, 6, 0 },
+    { 0, 9, 20, 8, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 12, 0 },
+    { 0, 10, 12, 8, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 11, 20, 0 },
+    { 0, 11, 4, 6, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 14, 20, 10, 0 },
+    { 0, 12, 24, 6, 3, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 13, 9, 20, 0 },
+    { 0, 13, 26, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 12, 4, 20, 20, 0 },
+    { 0, 14, 6, 14, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 11, 7, 20, 20, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 24, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 0, 7, 2, 0 },
+    { 1, 2, 23, 26, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 1, 8, 0 },
+    { 1, 3, 27, 22, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 9, 8, 20, 20, 0 },
+    { 1, 4, 21, 16, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
+    { 1, 5, 17, 20, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 1, 6, 13, 16, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 12, 20, 0 },
+    { 1, 7, 11, 26, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 14, 1, 0 },
+    { 1, 8, 27, 26, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 3, 20, 2, 20, 0 },
+    { 1, 9, 25, 14, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 3, 4, 20, 0 },
+    { 1, 12, 5, 14, 11, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 13, 20, 6, 0 },
+    { 1, 13, 7, 22, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 12, 14, 20, 20, 0 },
+    { 1, 14, 7, 26, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 13, 20, 20, 7, 0 },
+    { 2, 0, 18, 15, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 7, 6, 0 },
+    { 2, 1, 16, 23, 3, 1, 0, 0, 0, 13, 0, 0, 0, 0, 8, 20, 3, 2, 0 },
+    { 2, 2, 24, 25, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 2, 3, 12, 25, 1, 0, 1, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 1, 0 },
+    { 2, 4, 12, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
+    { 2, 5, 24, 21, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
+    { 2, 6, 22, 13, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 2, 7, 10, 13, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 0, 0 },
+    { 2, 8, 18, 19, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 3, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 3, 1, 15, 24, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 2, 0 },
+    { 3, 2, 23, 24, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
+    { 3, 3, 23, 16, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 2, 20, 20, 0 },
+    { 3, 4, 7, 24, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 3, 5, 7, 16, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 4, 20, 20, 0 },
+    { 3, 6, 7, 8, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 5, 10, 9, 0 },
+    { 3, 7, 23, 8, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 8, 0 },
+    { 3, 8, 31, 10, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 7, 20, 0 },
+    { 3, 9, 15, 8, 1, 1, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 6, 7, 0 },
+    { 3, 10, 3, 10, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 6, 0 },
+    { 4, 0, 24, 29, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 4, 1, 16, 27, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 0, 0 },
+    { 4, 2, 16, 15, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 4, 4, 18, 23, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 1, 20, 20, 0 },
+};
+GIMMICKDATA D0831_gim[6] = {
+    { 1, 6, 11250, 13453, 3, 28, 0, 0 },
+    { 0, 9, 16406, 7500, 3, 29, 0, 0 },
+    { 4, 4, 15000, 17671, 3, 6, 0, 0 },
+    { 3, 8, 24703, 9000, 3, 27, 0, 0 },
+    { 0, 10, 10593, 7453, 0, 0, 0, 3 },
+    { 1, 5, 14250, 16500, 3, 4, 0, 1 },
+};
+ROOMDATA D0841_room[86] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 5, 0 },
+    { 0, 2, 14, 16, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 7, 1, 6, 3, 0 },
+    { 0, 3, 22, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 0, 4, 10, 26, 2, 0, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 0, 5, 22, 26, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 0, 6, 10, 18, 2, 0, 2, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 0, 7, 16, 12, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 0, 17, 28, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 1, 4, 17, 24, 2, 0, 2, 0, 0, 15, 0, 0, 0, 0, 5, 0, 8, 9, 0 },
+    { 1, 5, 15, 16, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 4, 7, 6, 0 },
+    { 1, 6, 23, 18, 13, 0, 0, 0, 0, 36, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 1, 7, 11, 18, 1, 0, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 1, 8, 13, 24, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 1, 9, 21, 24, 1, 0, 1, 0, 0, 4, 0, 0, 0, 0, 20, 20, 4, 20, 0 },
+    { 2, 0, 4, 17, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 2, 1, 16, 23, 3, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 2, 0 },
+    { 2, 2, 24, 23, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
+    { 2, 3, 24, 15, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 11, 2, 7, 6, 0 },
+    { 2, 4, 8, 23, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 2, 5, 8, 15, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 10, 4, 0, 8, 0 },
+    { 2, 6, 32, 17, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 2, 7, 20, 17, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 2, 8, 16, 17, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 2, 10, 10, 11, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 2, 11, 26, 11, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 3, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 3, 1, 15, 24, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 3, 2, 15, 16, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 3, 3, 15, 8, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 2, 5, 4, 0 },
+    { 3, 4, 23, 8, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 7, 20, 3, 20, 0 },
+    { 3, 5, 7, 8, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 3, 0 },
+    { 3, 6, 9, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 3, 7, 25, 4, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 4, 0, 17, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 4, 1, 15, 23, 7, 1, 0, 0, 0, 15, 0, 0, 0, 0, 7, 0, 4, 2, 0 },
+    { 4, 2, 23, 23, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
+    { 4, 3, 25, 19, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
+    { 4, 4, 7, 23, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 4, 5, 9, 19, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 8, 4, 20, 20, 0 },
+    { 4, 6, 23, 11, 1, 1, 1, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 4, 7, 17, 19, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 9, 1, 20, 20, 0 },
+    { 4, 8, 7, 11, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 5, 20, 20, 0 },
+    { 4, 9, 15, 11, 3, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 4, 10, 9, 7, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 5, 0, 16, 30, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 5, 1, 16, 26, 2, 0, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 3, 0 },
+    { 5, 3, 20, 24, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 5, 4, 8, 24, 3, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 5, 5, 20, 16, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 3, 20, 20, 0 },
+    { 5, 6, 8, 16, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 8, 4, 20, 20, 0 },
+    { 5, 7, 20, 8, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 9, 20, 0 },
+    { 5, 8, 8, 8, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 5, 9, 16, 10, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 10, 20, 20, 7, 0 },
+    { 5, 10, 16, 6, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 9, 20, 20, 0 },
+    { 6, 0, 17, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 6, 1, 15, 23, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 2, 0, 5, 20, 0 },
+    { 6, 2, 17, 19, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 6, 3, 15, 11, 3, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 2, 20, 4, 0 },
+    { 6, 4, 23, 13, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 6, 0 },
+    { 6, 5, 11, 25, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 1, 0 },
+    { 6, 6, 27, 11, 3, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 8, 4, 20, 0 },
+    { 6, 7, 3, 23, 3, 1, 0, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 5, 0 },
+    { 6, 8, 29, 19, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 6, 9, 5, 19, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 7, 0, 29, 18, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 7, 1, 29, 22, 2, 0, 2, 0, 0, 5, 0, 0, 0, 0, 0, 20, 2, 20, 0 },
+    { 7, 2, 21, 20, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 1, 0 },
+    { 7, 3, 5, 16, 2, 2, 2, 0, 0, 11, 0, 0, 0, 0, 4, 5, 20, 2, 0 },
+    { 7, 4, 9, 8, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 3, 20, 20, 0 },
+    { 7, 5, 11, 32, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 7, 6, 11, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 8, 0, 16, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 8, 1, 14, 23, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
+    { 8, 2, 22, 23, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
+    { 8, 3, 6, 23, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 8, 4, 22, 15, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
+    { 8, 5, 6, 15, 2, 1, 2, 0, 0, 11, 0, 0, 0, 0, 8, 3, 20, 7, 0 },
+    { 8, 6, 22, 7, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 8, 7, 14, 15, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 9, 20, 5, 20, 0 },
+    { 8, 8, 6, 7, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 8, 9, 16, 11, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 9, 0, 18, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 9, 1, 16, 23, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },
+    { 9, 2, 12, 3, 24, 2, 0, 0, 1, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 9, 3, 18, 19, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 1, 20, 20, 0 },
+};
+GIMMICKDATA D0841_gim[10] = {
+    { 9, 3, 15000, 14671, 3, 6, 0, 0 },
+    { 0, 3, 17953, 15000, 3, 4, 0, 3 },
+    { 0, 5, 18140, 21046, 0, 0, 0, 3 },
+    { 1, 8, 11156, 19500, 0, 0, 0, 2 },
+    { 2, 8, 13500, 14250, 3, 4, 0, 3 },
+    { 2, 10, 9046, 9703, 0, 0, 0, 1 },
+    { 2, 7, 16453, 14296, 0, 0, 0, 2 },
+    { 2, 6, 25546, 14343, 0, 0, 0, 3 },
+    { 6, 9, 5156, 15656, 0, 0, 0, 1 },
+    { 7, 5, 9750, 25500, 3, 4, 0, 0 },
+};
+ROOMDATA D0861_room[26] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 0, 1, 0, 0, 1, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 16, 20, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 1, 0, 17, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 11, 16, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 1, 2, 17, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 15, 4, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 6, 4, 0 },
+    { 1, 4, 23, 4, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 3, 20, 0 },
+    { 1, 5, 25, 12, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 1, 6, 7, 4, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 3, 0 },
+    { 1, 7, 9, 12, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 2, 0, 18, 18, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 1, 16, 22, 0, 1, 0, 0, 0, 13, 0, 0, 0, 0, 0, 20, 2, 3, 0 },
+    { 2, 2, 8, 22, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 2, 3, 24, 22, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
+    { 2, 4, 24, 14, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 3, 20, 20, 0 },
+    { 2, 5, 8, 14, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 2, 20, 20, 0 },
+    { 2, 6, 26, 10, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 2, 7, 10, 10, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 3, 0, 18, 25, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 3, 1, 16, 17, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 3, 0 },
+    { 3, 2, 16, 9, 14, 1, 0, 0, 3, 2, 0, 0, 0, 0, 20, 1, 20, 20, 4522265 },
+    { 3, 3, 24, 17, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
+    { 3, 4, 24, 9, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 3, 5, 8, 17, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 3, 6, 8, 9, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+};
+GIMMICKDATA D0861_gim[7] = {
+    { 0, 0, 13500, 25171, 2, 0, 0, 1 },
+    { 0, 1, 11484, 20953, 2, 0, 0, 2 },
+    { 0, 1, 11953, 20953, 2, 4, 0, 3 },
+    { 0, 1, 12000, 20437, 2, 6, 0, 3 },
+    { 0, 1, 12328, 20250, 2, 6, 0, 3 },
+    { 1, 5, 20203, 10500, 0, 0, 0, 0 },
+    { 2, 7, 9000, 9000, 0, 0, 0, 1 },
+};
+ROOMDATA D0871_room[30] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 10, 16, 0, 2, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 2, 4, 0 },
+    { 0, 2, 2, 20, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 1, 0 },
+    { 0, 3, 2, 12, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 0, 4, 26, 20, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 0, 5, 26, 12, 13, 1, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 1, 0, 15, 28, 12, 1, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 17, 24, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 1, 2, 15, 16, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 15, 8, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 5, 4, 0 },
+    { 1, 4, 23, 8, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 7, 20, 3, 20, 0 },
+    { 1, 5, 7, 8, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 3, 0 },
+    { 1, 6, 9, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 1, 7, 25, 4, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 2, 0, 17, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 15, 23, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 15, 15, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 1, 4, 5, 0 },
+    { 2, 3, 15, 7, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 2, 20, 20, 0 },
+    { 2, 4, 7, 15, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 2, 0 },
+    { 2, 5, 23, 15, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 6, 0 },
+    { 2, 6, 31, 17, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 2, 7, 17, 3, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 2, 8, 3, 17, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
+    { 3, 0, 22, 25, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 3, 1, 16, 17, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 3, 6, 5, 0 },
+    { 3, 2, 16, 9, 5, 1, 0, 0, 2, 2, 0, 0, 0, 0, 20, 1, 20, 20, 19 },
+    { 3, 3, 18, 25, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 1, 20, 4, 0, 0 },
+    { 3, 4, 14, 25, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 3, 5, 24, 17, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 3, 6, 8, 17, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+};
+GIMMICKDATA D0871_gim[18] = {
+    { 1, 7, 20250, 4546, 0, 0, 0, 1 },
+    { 3, 2, 15140, 10218, 2, 0, 0, 3 },
+    { 3, 2, 14859, 10218, 2, 1, 0, 2 },
+    { 3, 2, 15046, 10593, 2, 2, 0, 0 },
+    { 3, 2, 16593, 8718, 0, 0, 5570578, 3 },
+    { 3, 2, 16640, 9375, 0, 0, 5570579, 3 },
+    { 3, 2, 16687, 10078, 0, 0, 5570580, 3 },
+    { 3, 2, 15609, 7921, 0, 0, 5373957, 1 },
+    { 3, 2, 14953, 7921, 0, 0, 5373973, 1 },
+    { 3, 2, 14296, 7921, 0, 0, 5373957, 1 },
+    { 3, 2, 13359, 8718, 0, 0, 5570582, 2 },
+    { 3, 2, 13312, 9375, 0, 0, 5570583, 2 },
+    { 3, 2, 13312, 10125, 0, 0, 5373972, 2 },
+    { 3, 2, 16687, 10734, 0, 0, 5570581, 3 },
+    { 3, 2, 13312, 10781, 0, 0, 5373954, 2 },
+    { 2, 6, 24750, 14296, 0, 0, 0, 3 },
+    { 2, 7, 14203, 3890, 0, 0, 0, 1 },
+    { 3, 4, 11906, 20296, 0, 0, 0, 2 },
+};
+ROOMDATA D0881_room[38] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 5, 1, 0, 0, 2, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 0, 2, 14, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 1, 3, 4, 0 },
+    { 0, 3, 10, 18, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 2, 0 },
+    { 0, 4, 22, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 2, 20, 0 },
+    { 0, 5, 16, 12, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+    { 1, 0, 20, 31, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 1, 1, 16, 31, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 3, 20, 2, 0, 0 },
+    { 1, 2, 12, 31, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 1, 3, 14, 23, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
+    { 1, 4, 10, 7, 0, 2, 0, 0, 0, 14, 0, 0, 0, 0, 20, 3, 6, 5, 0 },
+    { 1, 5, 26, 11, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 7, 20, 4, 20, 0 },
+    { 1, 6, 2, 11, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 4, 0 },
+    { 1, 7, 28, 7, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 1, 8, 4, 7, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 2, 0, 18, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 16, 23, 5, 1, 0, 0, 3, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 12, 7, 0, 2, 0, 0, 0, 14, 0, 0, 0, 0, 20, 1, 7, 3, 0 },
+    { 2, 3, 28, 13, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 4, 0 },
+    { 2, 4, 32, 13, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 3, 20, 0 },
+    { 2, 5, 30, 17, 5, 1, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 2, 7, 8, 13, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 2, 0 },
+    { 2, 8, 4, 13, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 20, 10, 20, 7, 0 },
+    { 2, 10, 2, 17, 13, 1, 0, 0, 0, 33, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
+    { 3, 0, 16, 4, 12, 1, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 3, 1, 16, 12, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 3, 20, 20, 0 },
+    { 3, 2, 24, 20, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 3, 20, 0 },
+    { 3, 3, 16, 20, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 1, 20, 5, 2, 0 },
+    { 3, 4, 8, 12, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 5, 20, 20, 0 },
+    { 3, 5, 8, 20, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 3, 0 },
+    { 3, 6, 24, 12, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 2, 20, 20, 0 },
+    { 3, 7, 10, 8, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 3, 8, 26, 8, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 6, 20, 20, 0 },
+    { 4, 0, 18, 24, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 4, 1, 16, 16, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 0, 4, 3, 0 },
+    { 4, 2, 16, 8, 5, 1, 0, 0, 4, 2, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 4, 3, 24, 16, 14, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 4, 4, 12, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+};
+GIMMICKDATA D0881_gim[8] = {
+    { 0, 1, 13546, 18984, 2, 0, 0, 1 },
+    { 2, 1, 14953, 20296, 2, 1, 0, 1 },
+    { 4, 2, 14953, 8953, 2, 2, 0, 1 },
+    { 0, 5, 13500, 10546, 0, 0, 0, 1 },
+    { 1, 2, 10546, 24890, 0, 0, 0, 2 },
+    { 1, 8, 4500, 6796, 0, 0, 0, 1 },
+    { 3, 8, 21000, 7453, 0, 0, 0, 1 },
+    { 4, 4, 10359, 15000, 0, 0, 0, 2 },
+};
+ROOMDATA D0891_room[33] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 14, 24, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 4, 0, 20, 5, 0 },
+    { 0, 2, 6, 6, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 0, 3, 10, 0, 0, 2, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 12, 0 },
+    { 0, 4, 14, 16, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 1, 20, 6, 0 },
+    { 0, 5, 22, 24, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 1, 20, 0 },
+    { 0, 6, 22, 16, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 5, 4, 9, 0 },
+    { 0, 9, 30, 16, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 10, 20, 6, 20, 0 },
+    { 0, 10, 32, 12, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 11, 9, 20, 20, 0 },
+    { 0, 11, 30, 4, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 10, 12, 20, 0 },
+    { 0, 12, 26, 6, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 3, 11, 0 },
+    { 1, 0, 27, 6, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 1, 1, 17, 24, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 1, 2, 15, 16, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 1, 3, 11, 0, 0, 2, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 4, 0, 0 },
+    { 1, 4, 7, 6, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 2, 0, 18, 4, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 1, 16, 8, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 2, 20, 20, 0 },
+    { 2, 2, 16, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 1, 5, 4, 3, 0 },
+    { 2, 3, 24, 16, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 8, 0 },
+    { 2, 4, 8, 16, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 14, 2, 0 },
+    { 2, 5, 16, 24, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 7, 6, 0 },
+    { 2, 6, 24, 26, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 2, 7, 12, 26, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 5, 0 },
+    { 2, 8, 32, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 3, 20, 0 },
+    { 2, 10, 4, 14, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 14, 20, 20, 0 },
+    { 2, 14, 4, 18, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 10, 20, 20, 4, 0 },
+    { 3, 0, 18, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 3, 1, 16, 17, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 2, 3, 5, 6, 0 },
+    { 3, 2, 16, 9, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 1, 20, 20, 19 },
+    { 3, 3, 16, 25, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 1, 0, 20, 20, 0 },
+    { 3, 5, 8, 17, 14, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 3, 6, 24, 17, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+};
+GIMMICKDATA D0891_gim[7] = {
+    { 3, 2, 14953, 9093, 2, 0, 0, 1 },
+    { 3, 2, 14953, 9609, 2, 1, 0, 0 },
+    { 3, 2, 15375, 9656, 2, 2, 0, 0 },
+    { 3, 2, 14484, 9703, 2, 3, 0, 0 },
+    { 2, 6, 19500, 21093, 0, 0, 0, 3 },
+    { 2, 8, 25593, 15093, 0, 0, 0, 3 },
+    { 1, 4, 6750, 6046, 0, 0, 0, 2 },
+};
+ROOMDATA D120_room[25] = {
+    { 0, 0, 17, 12, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 15, 4, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 5, 0 },
+    { 0, 2, 23, 20, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 6, 20, 8, 20, 0 },
+    { 0, 3, 7, 12, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 4, 7, 20, 20, 0 },
+    { 0, 4, 7, 4, 7, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 1, 0 },
+    { 0, 5, 23, 4, 7, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 6, 1, 20, 0 },
+    { 0, 6, 23, 12, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 5, 2, 20, 20, 0 },
+    { 0, 7, 7, 20, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 3, 20, 20, 20, 0 },
+    { 0, 8, 15, 20, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 2, 0 },
+    { 0, 9, 17, 16, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 1, 0, 17, 12, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 15, 4, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 2, 0 },
+    { 1, 2, 23, 4, 1, 1, 1, 0, 0, 6, 0, 0, 0, 0, 20, 3, 1, 20, 0 },
+    { 1, 3, 25, 12, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 2, 6, 20, 20, 0 },
+    { 1, 4, 7, 4, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 1, 0 },
+    { 1, 5, 9, 12, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 4, 7, 20, 20, 0 },
+    { 1, 6, 19, 16, 1, 2, 1, 0, 0, 3, 0, 0, 0, 0, 3, 8, 20, 20, 0 },
+    { 1, 7, 3, 16, 2, 2, 2, 0, 0, 3, 0, 0, 0, 0, 5, 9, 20, 20, 0 },
+    { 1, 8, 25, 32, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 1, 9, 9, 32, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
+    { 2, 0, 18, 20, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 2, 1, 16, 24, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 0, 20, 20, 2, 0 },
+    { 2, 2, 24, 24, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
+    { 2, 3, 24, 16, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
+    { 2, 6, 24, 8, 14, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+};
+GIMMICKDATA D120_gim[3] = { { 1, 9, 8203, 25593, 3, 4, 0, 0 }, { 2, 6, 15937, 10828, 2, 0, 0, 0 }, { 0, 0, 14250, 9843, 2, 1, 0, 1 } };
+ROOMDATA D121_room[28] = {
+    { 0, 0, 16, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 10, 16, 2, 2, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 2, 0 },
+    { 0, 2, 26, 20, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
+    { 0, 3, 26, 12, 7, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 2, 20, 20, 0 },
+    { 0, 4, 2, 20, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 0, 5, 2, 12, 7, 1, 0, 0, 0, 3, 0, 0, 0, 0, 9, 4, 20, 20, 0 },
+    { 0, 6, 26, 4, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 3, 7, 20, 0 },
+    { 0, 7, 18, 4, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 10, 20, 6, 0 },
+    { 0, 8, 10, 4, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 11, 9, 20, 0 },
+    { 0, 9, 2, 4, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 8, 0 },
+    { 0, 10, 20, 12, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 7, 20, 20, 20, 0 },
+    { 0, 11, 12, 12, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
+    { 1, 0, 17, 0, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 1, 1, 15, 4, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 0, 20, 4, 2, 0 },
+    { 1, 2, 23, 4, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 3, 1, 20, 0 },
+    { 1, 3, 23, 12, 7, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 5, 20, 20, 0 },
+    { 1, 4, 7, 4, 2, 1, 2, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 1, 0 },
+    { 1, 5, 25, 20, 1, 0, 1, 0, 0, 5, 0, 0, 0, 0, 3, 20, 6, 20, 0 },
+    { 1, 6, 21, 20, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 8, 5, 0 },
+    { 1, 7, 7, 12, 7, 1, 0, 0, 0, 1, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 1, 8, 17, 20, 1, 0, 1, 0, 0, 13, 0, 0, 0, 0, 9, 20, 10, 6, 0 },
+    { 1, 9, 17, 16, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 1, 10, 13, 20, 1, 0, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 11, 8, 0 },
+    { 1, 11, 9, 20, 1, 0, 1, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 10, 0 },
+    { 2, 0, 17, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 15, 25, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 15, 17, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 2, 3, 15, 9, 5, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+};
+GIMMICKDATA D121_gim[1] = { { 0, 11, 10500, 10546, 3, 4, 0, 0 } };
+ROOMDATA D122_room[27] = {
+    { 0, 0, 28, 28, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 0, 1, 10, 8, 1, 2, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 3, 0 },
+    { 0, 2, 26, 20, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 3, 0, 20, 20, 0 },
+    { 0, 3, 26, 12, 3, 1, 0, 0, 0, 7, 0, 0, 0, 0, 6, 2, 1, 20, 0 },
+    { 0, 4, 2, 20, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 5, 8, 20, 20, 0 },
+    { 0, 5, 2, 12, 3, 1, 0, 0, 0, 11, 0, 0, 0, 0, 9, 4, 20, 1, 0 },
+    { 0, 6, 26, 4, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 0, 8, 4, 28, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 4, 20, 20, 20, 0 },
+    { 0, 9, 2, 4, 5, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 1, 0, 17, 0, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 1, 1, 15, 4, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 5, 20, 20, 0 },
+    { 1, 2, 25, 16, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 4, 9, 20, 20, 0 },
+    { 1, 3, 9, 16, 1, 0, 1, 0, 0, 3, 0, 0, 0, 0, 7, 10, 20, 20, 0 },
+    { 1, 4, 23, 8, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 8, 2, 20, 20, 0 },
+    { 1, 5, 15, 12, 3, 1, 0, 0, 0, 3, 0, 0, 0, 0, 1, 6, 20, 20, 0 },
+    { 1, 6, 15, 20, 3, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 12, 10, 9, 0 },
+    { 1, 7, 7, 8, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 11, 3, 20, 20, 0 },
+    { 1, 8, 25, 4, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 1, 9, 23, 20, 3, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 6, 20, 0 },
+    { 1, 10, 7, 20, 3, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 6, 0 },
+    { 1, 11, 9, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 1, 12, 17, 28, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 6, 20, 20, 20, 0 },
+    { 2, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 15, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 2, 2, 17, 20, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 3, 1, 20, 20, 0 },
+    { 2, 3, 15, 12, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 2, 20, 20, 0 },
+    { 2, 4, 15, 4, 14, 1, 0, 0, 1, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+};
+GIMMICKDATA D122_gim[3] = { { 1, 12, 14203, 22640, 3, 4, 0, 0 }, { 1, 8, 20203, 4171, 0, 0, 0, 1 }, { 1, 8, 20203, 5015, 0, 0, 0, 1 } };
+ROOMDATA D123_room[34] = {
+    { 0, 0, 30, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 28, 24, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 2, 0, 10, 20, 0 },
+    { 0, 2, 28, 16, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 3, 1, 11, 20, 0 },
+    { 0, 3, 28, 8, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 4, 20, 0 },
+    { 0, 4, 20, 8, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 11, 5, 3, 0 },
+    { 0, 5, 12, 8, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 12, 6, 4, 0 },
+    { 0, 6, 4, 8, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 7, 20, 5, 0 },
+    { 0, 7, 4, 16, 2, 1, 2, 0, 0, 11, 0, 0, 0, 0, 6, 8, 20, 12, 0 },
+    { 0, 8, 4, 24, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 7, 13, 20, 9, 0 },
+    { 0, 9, 12, 24, 1, 1, 1, 0, 0, 13, 0, 0, 0, 0, 12, 20, 8, 10, 0 },
+    { 0, 10, 20, 24, 1, 1, 1, 0, 0, 13, 0, 0, 0, 0, 11, 20, 9, 1, 0 },
+    { 0, 11, 20, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 4, 10, 12, 2, 0 },
+    { 0, 12, 12, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 9, 7, 11, 0 },
+    { 0, 13, 6, 32, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
+    { 1, 0, 18, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 16, 24, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 0, 5, 2, 0 },
+    { 1, 2, 24, 24, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 9, 20, 1, 20, 0 },
+    { 1, 3, 16, 16, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 1, 10, 9, 0 },
+    { 1, 4, 24, 8, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 9, 7, 20, 0 },
+    { 1, 5, 8, 24, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 10, 20, 20, 1, 0 },
+    { 1, 6, 18, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 7, 20, 20, 0 },
+    { 1, 7, 16, 8, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 6, 20, 8, 4, 0 },
+    { 1, 8, 8, 8, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 10, 20, 7, 0 },
+    { 1, 9, 24, 16, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 4, 2, 3, 20, 0 },
+    { 1, 10, 8, 16, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 8, 5, 20, 3, 0 },
+    { 2, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 2, 1, 15, 24, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 3, 0, 6, 5, 0 },
+    { 2, 2, 23, 16, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 5, 3, 20, 0 },
+    { 2, 3, 15, 16, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 7, 1, 4, 2, 0 },
+    { 2, 4, 7, 16, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 3, 0 },
+    { 2, 5, 23, 24, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 1, 20, 0 },
+    { 2, 6, 7, 24, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 1, 0 },
+    { 2, 7, 15, 8, 0, 1, 0, 0, 1, 3, 0, 0, 0, 0, 8, 3, 20, 20, 0 },
+    { 2, 8, 15, 0, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 7, 20, 20, 5570590 },
+};
+GIMMICKDATA D123_gim[1] = { { 0, 11, 21000, 15187, 2, 0, 0, 0 } };
+ROOMDATA D124_room[39] = {
+    { 0, 0, 18, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 18, 29, 0, 0, 0, 0, 1, 14, 0, 0, 0, 0, 20, 0, 4, 2, 0 },
+    { 0, 2, 22, 27, 1, 1, 1, 0, 3, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
+    { 0, 3, 22, 19, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 8, 20, 0 },
+    { 0, 4, 10, 27, 1, 1, 1, 0, 2, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
+    { 0, 5, 10, 19, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 8, 0 },
+    { 0, 6, 18, 17, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 8, 20, 20, 0 },
+    { 0, 8, 18, 21, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 6, 20, 5, 3, 0 },
+    { 1, 0, 18, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 18, 29, 0, 0, 0, 0, 4, 14, 0, 0, 0, 0, 20, 0, 5, 2, 0 },
+    { 1, 2, 22, 27, 5, 1, 0, 0, 6, 5, 0, 0, 0, 0, 3, 20, 1, 20, 0 },
+    { 1, 3, 22, 19, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 4, 2, 20, 20, 0 },
+    { 1, 4, 22, 11, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 3, 8, 20, 0 },
+    { 1, 5, 10, 27, 5, 1, 0, 0, 5, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 1, 6, 10, 19, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 7, 5, 20, 20, 0 },
+    { 1, 7, 10, 11, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 6, 20, 8, 0 },
+    { 1, 8, 18, 13, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 9, 7, 4, 0 },
+    { 1, 9, 18, 17, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
+    { 2, 0, 18, 1, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 2, 1, 18, 29, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 11, 20, 7, 9, 0 },
+    { 2, 2, 10, 11, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 10, 6, 20, 20, 0 },
+    { 2, 3, 22, 11, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 8, 5, 20, 20, 0 },
+    { 2, 4, 18, 5, 0, 0, 0, 0, 7, 13, 0, 0, 0, 0, 0, 20, 10, 8, 0 },
+    { 2, 5, 22, 19, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 3, 9, 20, 20, 0 },
+    { 2, 6, 10, 19, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 2, 7, 20, 20, 0 },
+    { 2, 7, 10, 27, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 2, 8, 22, 3, 5, 1, 0, 0, 8, 6, 0, 0, 0, 0, 20, 3, 4, 20, 0 },
+    { 2, 9, 22, 27, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },
+    { 2, 10, 10, 3, 5, 1, 0, 0, 9, 10, 0, 0, 0, 0, 20, 2, 20, 4, 0 },
+    { 2, 11, 18, 25, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 3, 0, 18, 31, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 3, 1, 16, 23, 5, 1, 0, 0, 10, 14, 0, 0, 0, 0, 20, 0, 5, 4, 0 },
+    { 3, 2, 16, 15, 2, 1, 2, 0, 0, 13, 0, 0, 0, 0, 3, 20, 7, 6, 0 },
+    { 3, 3, 18, 11, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 8, 2, 20, 20, 0 },
+    { 3, 4, 24, 23, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 1, 20, 0 },
+    { 3, 5, 8, 23, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 7, 20, 20, 1, 0 },
+    { 3, 6, 24, 15, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 2, 20, 0 },
+    { 3, 7, 8, 15, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 5, 20, 2, 0 },
+    { 3, 8, 16, 3, 14, 1, 0, 0, 0, 2, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+};
+GIMMICKDATA D124_gim[1] = { { 3, 8, 14953, 5484, 2, 0, 0, 0 } };
+ROOMDATA D125_room[99] = {
+    { 0, 0, 18, 33, 12, 0, 0, 0, 1, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 0, 1, 16, 25, 5, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 8, 7, 0 },
+    { 0, 2, 18, 5, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 3, 20, 20, 0 },
+    { 0, 3, 16, 9, 5, 1, 0, 0, 0, 13, 0, 0, 0, 0, 2, 20, 5, 4, 0 },
+    { 0, 4, 24, 9, 1, 1, 1, 0, 0, 6, 0, 0, 0, 0, 20, 6, 3, 20, 0 },
+    { 0, 5, 8, 9, 1, 1, 1, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 3, 0 },
+    { 0, 6, 24, 17, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 7, 20, 20, 0 },
+    { 0, 7, 24, 25, 1, 1, 1, 0, 0, 5, 0, 0, 0, 0, 6, 20, 1, 20, 0 },
+    { 0, 8, 8, 25, 1, 1, 1, 0, 0, 9, 0, 0, 0, 0, 9, 20, 20, 1, 0 },
+    { 0, 9, 8, 17, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 5, 8, 20, 20, 0 },
+    { 1, 0, 18, 33, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 1, 1, 16, 25, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 3, 2, 0 },
+    { 1, 2, 24, 25, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
+    { 1, 3, 8, 25, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
+    { 1, 4, 24, 17, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 5, 20, 0 },
+    { 1, 5, 16, 17, 1, 1, 1, 0, 0, 13, 0, 0, 0, 0, 7, 20, 6, 4, 0 },
+    { 1, 6, 8, 17, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 5, 0 },
+    { 1, 7, 16, 9, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 8, 5, 20, 20, 0 },
+    { 1, 8, 16, 1, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 7, 10, 9, 0 },
+    { 1, 9, 24, 3, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 8, 20, 0 },
+    { 1, 10, 12, 3, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 8, 0 },
+    { 2, 0, 28, 30, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 2, 1, 20, 28, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 0, 0 },
+    { 2, 2, 12, 28, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 1, 0 },
+    { 2, 3, 12, 20, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 5, 2, 20, 4, 0 },
+    { 2, 4, 20, 20, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 6, 20, 3, 20, 0 },
+    { 2, 5, 12, 12, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 6, 0 },
+    { 2, 6, 20, 12, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 8, 4, 5, 20, 0 },
+    { 2, 7, 12, 4, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 9, 8, 0 },
+    { 2, 8, 20, 4, 2, 1, 2, 0, 0, 6, 0, 0, 0, 0, 20, 6, 7, 20, 0 },
+    { 2, 9, 8, 6, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 7, 0 },
+    { 3, 0, 30, 25, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 3, 1, 14, 19, 1, 2, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 0, 0 },
+    { 3, 2, 6, 23, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 3, 8, 20, 1, 0 },
+    { 3, 3, 6, 15, 2, 1, 2, 0, 0, 3, 0, 0, 0, 0, 4, 2, 20, 20, 0 },
+    { 3, 4, 6, 7, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 7, 3, 20, 5, 0 },
+    { 3, 5, 14, 3, 2, 2, 2, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 6, 0 },
+    { 3, 6, 30, 9, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 5, 20, 0 },
+    { 3, 7, 8, 3, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 3, 8, 8, 31, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 20, 20, 20, 0 },
+    { 4, 0, 17, 32, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 5, 20, 20, 20, 0 },
+    { 4, 1, 23, 16, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 2, 8, 0 },
+    { 4, 2, 15, 16, 2, 1, 2, 0, 0, 15, 0, 0, 0, 0, 4, 5, 3, 1, 0 },
+    { 4, 3, 7, 16, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 6, 2, 0 },
+    { 4, 4, 15, 8, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 2, 20, 20, 0 },
+    { 4, 5, 15, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 4, 6, 3, 18, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 3, 0 },
+    { 4, 7, 17, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 4, 8, 31, 18, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 5, 0, 19, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 5, 1, 17, 24, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 5, 2, 17, 16, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 1, 7, 6, 0 },
+    { 5, 3, 17, 8, 1, 1, 1, 0, 0, 12, 0, 0, 0, 0, 20, 20, 4, 5, 0 },
+    { 5, 4, 9, 8, 5, 1, 0, 0, 0, 11, 0, 0, 0, 0, 8, 7, 20, 3, 0 },
+    { 5, 5, 25, 8, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 9, 6, 3, 20, 0 },
+    { 5, 6, 25, 16, 2, 1, 2, 0, 0, 5, 0, 0, 0, 0, 5, 20, 2, 20, 0 },
+    { 5, 7, 9, 16, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 4, 20, 20, 2, 0 },
+    { 5, 8, 11, 4, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 5, 9, 27, 4, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 5, 20, 20, 0 },
+    { 6, 0, 18, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 6, 1, 16, 24, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 2, 0, 5, 3, 0 },
+    { 6, 2, 16, 16, 1, 1, 1, 0, 0, 14, 0, 0, 0, 0, 20, 1, 6, 4, 0 },
+    { 6, 3, 24, 24, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 4, 20, 1, 20, 0 },
+    { 6, 4, 24, 16, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 7, 3, 2, 20, 0 },
+    { 6, 5, 8, 24, 4, 1, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 6, 6, 8, 16, 2, 1, 2, 0, 0, 9, 0, 0, 0, 0, 8, 20, 20, 2, 0 },
+    { 6, 7, 24, 8, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 9, 4, 20, 20, 0 },
+    { 6, 8, 8, 8, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 6, 20, 20, 0 },
+    { 6, 9, 24, 0, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 7, 11, 20, 0 },
+    { 6, 10, 8, 0, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 8, 20, 12, 0 },
+    { 6, 11, 20, 2, 13, 0, 0, 0, 0, 40, 0, 0, 0, 0, 20, 20, 20, 9, 0 },
+    { 6, 12, 16, 2, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 20, 20, 10, 20, 0 },
+    { 7, 0, 29, 21, 12, 0, 0, 0, 0, 20, 0, 0, 0, 0, 20, 20, 1, 20, 0 },
+    { 7, 1, 13, 15, 2, 2, 2, 0, 0, 13, 0, 0, 0, 0, 2, 20, 12, 0, 0 },
+    { 7, 2, 19, 11, 2, 0, 2, 0, 0, 3, 0, 0, 0, 0, 5, 1, 20, 20, 0 },
+    { 7, 3, 23, 5, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 5, 6, 0 },
+    { 7, 4, 11, 5, 5, 1, 0, 0, 0, 12, 0, 0, 0, 0, 20, 20, 7, 5, 0 },
+    { 7, 5, 19, 7, 1, 0, 1, 0, 0, 14, 0, 0, 0, 0, 20, 2, 4, 3, 0 },
+    { 7, 6, 31, 5, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 8, 3, 20, 0 },
+    { 7, 7, 3, 5, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 9, 20, 4, 0 },
+    { 7, 8, 31, 13, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 6, 10, 20, 20, 0 },
+    { 7, 9, 3, 13, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 7, 11, 20, 20, 0 },
+    { 7, 10, 33, 21, 13, 0, 0, 0, 0, 33, 0, 0, 0, 0, 8, 20, 20, 20, 0 },
+    { 7, 11, 5, 21, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 9, 20, 20, 20, 0 },
+    { 7, 12, 9, 21, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 1, 0 },
+    { 8, 0, 31, 15, 12, 0, 0, 0, 0, 18, 0, 0, 0, 0, 20, 1, 20, 20, 0 },
+    { 8, 1, 29, 19, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 0, 20, 2, 20, 0 },
+    { 8, 2, 21, 19, 2, 1, 2, 0, 0, 11, 0, 0, 0, 0, 6, 9, 20, 1, 0 },
+    { 8, 3, 13, 19, 2, 1, 2, 0, 0, 7, 0, 0, 0, 0, 7, 8, 4, 20, 0 },
+    { 8, 4, 5, 19, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 3, 0 },
+    { 8, 5, 7, 15, 13, 0, 0, 0, 0, 34, 0, 0, 0, 0, 20, 4, 20, 20, 0 },
+    { 8, 6, 21, 11, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 2, 7, 20, 0 },
+    { 8, 7, 13, 11, 5, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 3, 20, 6, 0 },
+    { 8, 8, 13, 27, 5, 1, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 9, 0 },
+    { 8, 9, 21, 27, 5, 1, 0, 0, 0, 5, 0, 0, 0, 0, 2, 20, 8, 20, 0 },
+    { 9, 0, 17, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
+    { 9, 1, 15, 24, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 20, 20, 0 },
+    { 9, 2, 15, 16, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 4, 1, 20, 20, 0 },
+    { 9, 4, 15, 8, 5, 1, 0, 0, 3, 2, 0, 0, 0, 0, 20, 2, 20, 20, 0 },
+};
+GIMMICKDATA D125_gim[7] = {
+    { 4, 8, 25265, 15046, 0, 0, 0, 3 },
+    { 4, 8, 24750, 15046, 0, 0, 0, 3 },
+    { 4, 8, 24234, 15046, 0, 0, 0, 3 },
+    { 4, 6, 4359, 15000, 0, 0, 0, 2 },
+    { 4, 6, 3796, 15000, 0, 0, 0, 2 },
+    { 4, 6, 3328, 15000, 0, 0, 0, 2 },
+    { 9, 4, 14203, 8859, 2, 0, 0, 0 },
+};
 char* levelstr[10] = {
-    (char*)lit1434_6F8320, (char*)lit1435_6F8328, (char*)lit1436_6F8330, (char*)lit1437_6F8338, (char*)lit1438_6F8340,
-    (char*)lit1439_6F8348, (char*)lit1440_6F8350, (char*)lit1441_6F8358, (char*)lit1442_6F8360, (char*)lit1443_6F8368,
+    "B 1", "B 2", "B 3", "B 4", "B 5",
+    "B 6", "B 7", "B 8", "B 9", "B 10",
 };
 float dungeonFog[36] = {
     0.0f, 10.0f, 15.0f, 200.0f, 4000.0f, 80.0f, 55.0f, 75.0f, 80.0f,
@@ -3738,530 +7116,6 @@ void DUNGEON::SetAllGim(int idx)
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit987_6F6750);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit988_6F6760);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit989_6F6770);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit990_6F6780);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit991_6F6790);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit992_6F67A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit993_6F67B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit994_6F67C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit995_6F67D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit996_6F67E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit997_6F67F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit998_6F6800);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit999_6F6810);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1000_6F6820);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1001_6F6830);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1002_6F6840);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1003_6F6850);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1004_6F6860);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1005_6F6870);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1006_6F6880);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1007_6F6890);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1008_6F68A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1009_6F68B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1010_6F68C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1011_6F68D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1012_6F68E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1013_6F68F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1014_6F6900);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1015_6F6910);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1016_6F6920);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1017_6F6930);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1018_6F6940);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1019_6F6950);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1020_6F6960);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1021_6F6970);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1022_6F6980);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1023_6F6990);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1024_6F69A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1025_6F69B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1026_6F69C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1027_6F69D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1028_6F69E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1029_6F69F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1030_6F6A00);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1031_6F6A10);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1032_6F6A20);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1033_6F6A30);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1034_6F6A40);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1035_6F6A50);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1036_6F6A60);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1037_6F6A70);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1038_6F6A80);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1039_6F6A90);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1040_6F6AA0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1041_6F6AB0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1042_6F6AC0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1043_6F6AD0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1044_6F6AE0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1045_6F6AF0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1046_6F6B00);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1047_6F6B10);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1048_6F6B20);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1049_6F6B30);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1050_6F6B40);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1051_6F6B50);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1052_6F6B60);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1053_6F6B70);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1054_6F6B80);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1055_6F6B90);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1056_6F6BA0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1057_6F6BB0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1058_6F6BC0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1059_6F6BD0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1060_6F6BE0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1061_6F6BF0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1062_6F6C00);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1063_6F6C10);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1064_6F6C20);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1065_6F6C30);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1066_6F6C40);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1067_6F6C50);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1068_6F6C60);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1069_6F6C70);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1070_6F6C80);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1071_6F6C90);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1072_6F6CA0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1073_6F6CB0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1074_6F6CC0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1075_6F6CD0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1076_6F6CE0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1077_6F6CF0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1078_6F6D00);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1079_6F6D10);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1080_6F6D20);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1081_6F6D30);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1082_6F6D40);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1083_6F6D50);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1084_6F6D60);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1085_6F6D70);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1086_6F6D80);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1087_6F6D90);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1088_6F6DA0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1089_6F6DB0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1090_6F6DC0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1091_6F6DD0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1092_6F6DE0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1093_6F6DF0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1094_6F6E00);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1095_6F6E10);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1096_6F6E20);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1097_6F6E30);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1098_6F6E40);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1099_6F6E50);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1100_6F6E60);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1101_6F6E70);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1102_6F6E80);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1103_6F6E90);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1104_6F6EA0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1105_6F6EB0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1106_6F6EC0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1107_6F6ED0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1108_6F6EE0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1109_6F6EF0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1110_6F6F00);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1111_6F6F10);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1112_6F6F20);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1113_6F6F30);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1114_6F6F40);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1115_6F6F50);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1116_6F6F60);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1117_6F6F70);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1118_6F6F80);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1119_6F6F90);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1120_6F6FA0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1121_6F6FB0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1122_6F6FC0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1123_6F6FD0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1124_6F6FE0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1125_6F6FF0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1126_6F7000);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1127_6F7010);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1128_6F7020);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1129_6F7030);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1130_6F7040);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1131_6F7050);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1132_6F7060);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1133_6F7070);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1134_6F7080);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1135_6F7090);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1136_6F70A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1137_6F70B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1138_6F70C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1139_6F70D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1140_6F70E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1141_6F70F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1142_6F7100);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1143_6F7110);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1144_6F7120);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1145_6F7130);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1146_6F7140);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1147_6F7150);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1148_6F7160);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1149_6F7170);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1150_6F7180);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1151_6F7190);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1152_6F71A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1153_6F71B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1154_6F71C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1155_6F71D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1156_6F71E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1157_6F71F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1158_6F7200);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1159_6F7210);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1160_6F7220);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1161_6F7230);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1162_6F7240);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1163_6F7250);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1164_6F7260);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1165_6F7270);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1166_6F7280);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1167_6F7290);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1168_6F72A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1169_6F72B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1170_6F72C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1171_6F72D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1172_6F72E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1173_6F72F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1174_6F7300);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1175_6F7310);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1176_6F7320);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1177_6F7330);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1178_6F7340);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1179_6F7350);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1180_6F7360);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1181_6F7370);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1182_6F7380);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1183_6F7390);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1184_6F73A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1185_6F73B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1186_6F73C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1187_6F73D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1188_6F73E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1189_6F73F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1190_6F7400);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1191_6F7410);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1192_6F7420);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1193_6F7430);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1194_6F7440);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1195_6F7450);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1196_6F7460);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1197_6F7470);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1198_6F7480);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1199_6F7490);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1200_6F74A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1201_6F74B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1202_6F74C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1203_6F74D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1204_6F74E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1205_6F74F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1206_6F7500);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1207_6F7510);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1208_6F7520);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1209_6F7530);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1210_6F7540);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1211_6F7550);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1212_6F7560);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1213_6F7570);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1214_6F7580);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1215_6F7590);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1216_6F75A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1217_6F75B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1218_6F75C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1219_6F75D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1220_6F75E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1221_6F75F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1222_6F7600);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1223_6F7610);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1224_6F7620);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1225_6F7630);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1226_6F7640);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1227_6F7650);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1228_6F7660);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1229_6F7670);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1230_6F7680);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1231_6F7690);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1232_6F76A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1233_6F76B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1234_6F76C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1235_6F76D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1236_6F76E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1237_6F76F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1238_6F7700);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1239_6F7710);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1240_6F7720);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1241_6F7730);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1242_6F7740);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1243_6F7750);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1244_6F7760);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1245_6F7770);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1246_6F7780);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1247_6F7790);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1248_6F77A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1249_6F77B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1250_6F77C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1251_6F77D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1252_6F77E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1253_6F77F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1254_6F7800);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1255_6F7810);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1256_6F7820);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1257_6F7830);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1258_6F7840);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1259_6F7850);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1260_6F7860);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1261_6F7870);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1262_6F7880);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1263_6F7890);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1264_6F78A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1265_6F78B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1266_6F78C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1267_6F78D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1268_6F78E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1269_6F78F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1270_6F7900);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1271_6F7910);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1272_6F7920);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1273_6F7930);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1274_6F7940);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1275_6F7950);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1276_6F7960);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1277_6F7970);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1278_6F7980);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1279_6F7990);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1280_6F79A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1281_6F79B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1282_6F79C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1283_6F79D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1284_6F79E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1285_6F79F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1286_6F7A00);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1287_6F7A10);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1288_6F7A20);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1289_6F7A30);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1290_6F7A40);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1291_6F7A50);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1292_6F7A60);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1293_6F7A70);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1294_6F7A80);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1295_6F7A90);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1296_6F7AA0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1297_6F7AB0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1298_6F7AC0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1299_6F7AD0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1300_6F7AE0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1301_6F7AF0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1302_6F7B00);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1303_6F7B10);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1304_6F7B20);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1305_6F7B30);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1306_6F7B40);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1307_6F7B50);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1308_6F7B60);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1309_6F7B70);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1310_6F7B80);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1311_6F7B90);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1312_6F7BA0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1313_6F7BB0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1314_6F7BC0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1315_6F7BD0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1316_6F7BE0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1317_6F7BF0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1318_6F7C00);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1319_6F7C10);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1320_6F7C20);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1321_6F7C30);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1322_6F7C40);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1323_6F7C50);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1324_6F7C60);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1325_6F7C70);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1326_6F7C80);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1327_6F7C90);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1328_6F7CA0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1329_6F7CB0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1330_6F7CC0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1331_6F7CD0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1332_6F7CE0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1333_6F7CF0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1334_6F7D00);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1335_6F7D10);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1336_6F7D20);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1337_6F7D30);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1338_6F7D40);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1339_6F7D50);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1340_6F7D60);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1341_6F7D70);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1342_6F7D80);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1343_6F7D90);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1344_6F7DA0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1345_6F7DB0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1346_6F7DC0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1347_6F7DD0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1348_6F7DE0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1349_6F7DF0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1350_6F7E00);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1351_6F7E10);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1352_6F7E20);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1353_6F7E30);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1354_6F7E40);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1355_6F7E50);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1356_6F7E60);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1357_6F7E70);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1358_6F7E80);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1359_6F7E90);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1360_6F7EA0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1361_6F7EB0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1362_6F7EC0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1363_6F7ED0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1364_6F7EE0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1365_6F7EF0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1366_6F7F00);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1367_6F7F10);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1368_6F7F20);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1369_6F7F30);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1370_6F7F40);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1371_6F7F50);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1372_6F7F60);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1373_6F7F70);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1374_6F7F80);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1375_6F7F90);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1376_6F7FA0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1377_6F7FB0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1378_6F7FC0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1379_6F7FD0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1380_6F7FE0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1381_6F7FF0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1382_6F8000);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1383_6F8010);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1384_6F8020);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1385_6F8030);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1386_6F8040);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1387_6F8050);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1388_6F8060);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1389_6F8070);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1390_6F8080);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1391_6F8090);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1392_6F80A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1393_6F80B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1394_6F80C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1395_6F80D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1396_6F80E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1397_6F80F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1398_6F8100);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1399_6F8110);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1400_6F8120);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1401_6F8130);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1402_6F8140);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1403_6F8150);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1404_6F8160);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1405_6F8170);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1406_6F8180);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1407_6F8190);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1408_6F81A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1409_6F81B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1410_6F81C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1411_6F81D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1412_6F81E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1413_6F81F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1414_6F8200);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1415_6F8210);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1416_6F8220);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1417_6F8230);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1418_6F8240);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1419_6F8250);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1420_6F8260);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1421_6F8270);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1422_6F8280);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1423_6F8290);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1424_6F82A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1425_6F82B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1426_6F82C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1427_6F82D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1428_6F82E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1429_6F82F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1430_6F8300);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1431_6F8310);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1434_6F8320);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1435_6F8328);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1436_6F8330);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1437_6F8338);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1438_6F8340);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1439_6F8348);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1440_6F8350);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1441_6F8358);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1442_6F8360);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit1443_6F8368);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2767);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2768);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2769);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2770);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2771);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2772);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2773);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2774_6F83C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2775);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2776);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2777);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2778);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2779);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2780);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2781);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2782);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2783_6F8450);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2784);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2785);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2786);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2787);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2788);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2789_6F84B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2790);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2791);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2792);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2793);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2794);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2795);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2796);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2797);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2798);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2799);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2800);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2801);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2802_6F8580);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2803_6F8590);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2919);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2920);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2921);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2922);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2923);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3158);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3353);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3354);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3355);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3356);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3357);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3358);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3359);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3360);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3642);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3643_6F8690);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3644);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3645);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3646);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3647);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3648);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3649);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3650);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3651);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3652);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3653);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3654);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3655);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3656);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3657);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3658);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3659);
 
 static inline int RoomIndexOf(ROOMDATA* r)
 {
@@ -5034,11 +7888,6 @@ void DUNGEON::EntryBreakObjectMain(char* name, int gimID)
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4161);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4162);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4163);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4164);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4165);
 
 void DUNGEON::EntryBreakObject()
 {
@@ -5694,241 +8543,6 @@ void DUNGEON::DeleteRoom(int lvl, int idx)
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4523);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4524);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4525_6F8970);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4526);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4527);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4528);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4529);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4530);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4531);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4532);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4533_6F89F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4534);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4535);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4536);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4537);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4538);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4539);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4540);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4541);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4542);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4543);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4544);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4545);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4546);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4547);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4548);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4549);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4550);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4551);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4552);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4553);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4554);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4555);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4556);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4557);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4558);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4559);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4560);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4561);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4562_6F8BC0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4563);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4564);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4565);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4566);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4567);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4568);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4569);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4570);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4571);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4572);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4573);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4574);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4576);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4577);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4578);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4579);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4580);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4581);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4582);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4583);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4584);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4585);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4586);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4587);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4588);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4589);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4590);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4591);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4592);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4593);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4594);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4595);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4596);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4597);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4598);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4599);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4600);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4601);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4602);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4603);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4604);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4605);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4606);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4607);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4608);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4609);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4610);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4611);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4612);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4613);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4614);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4615);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4616);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4617_6F8F20);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4618_6F8F30);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4619_6F8F40);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4620_6F8F50);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4621);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4622);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4623);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4624);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4625);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4626);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4627);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4628);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4629);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4630);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4631);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4632);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4633);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4634);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4635);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4636);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4637);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4639);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4640);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4641);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4642);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4643);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4644);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4645);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4646);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4647);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4648);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4649);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4650);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4651);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4652);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4653);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4654);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4655);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4656);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4657);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4658);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4659);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4660);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4661);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4662);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4663);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4664);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4665);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4666);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4667);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4668);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4669);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4670_6F9260);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4671);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4672);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4673);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4674);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4675);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4677_6F92C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4678_6F92D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4679_6F92E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4680);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4681);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4682);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4683);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4684);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4685);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4686_6F9350);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4687);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4688);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4689);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4690);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4691);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4692);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4693);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4694_6F93D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4695);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4696);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4697);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4698);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4699);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4700);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4701);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4702);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4703);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4704_6F9470);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4705);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4706);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4707);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4708);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4709);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4710);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4711_6F94E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4712);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4713);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4714);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4715);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4716);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4717);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4718);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4720);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4721);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4722);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4723);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4724);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4725);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4726);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4727);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4728);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4729);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4730);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4731);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4732);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4733);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4734);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4735);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4736);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4737);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4738);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4739);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4740);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4741);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4742);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4743);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4744);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4745);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4746);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4747);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4748);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4749);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4750);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4751);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4752);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4753);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4754);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4755);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4756);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4757);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4758);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4759);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4817);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4819);
 
 void DUNGEON::SetRoom(int lvl, int idx)
 {
@@ -6381,22 +8995,6 @@ ROOMLIGHT::~ROOMLIGHT()
     delete light;
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5562);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5563);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5564);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5565_6F98F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5567);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5568);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5569);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5570);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5652);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5653);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5654);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5655);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5656);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5658);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5756);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5757);
 
 // Retail: j and coord are set but never read
 void DUNGEON::SetLight(int lvl, int idx)
@@ -6744,27 +9342,6 @@ void DUNGEON::SetObject(int lvl, int idx)
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7078);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7079);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7080);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7081);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7082);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7083);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7084);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7085);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7086);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7087);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7088);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7089);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7090);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7094);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7305);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7306);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7307_6F9C08);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7308_6F9C18);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7309_6F9C28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7310);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7311);
 
 void DUNGEON::SetDoor(int lvl, int idx)
 {
@@ -7848,9 +10425,6 @@ void DUNGEON::DrawMap()
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7704);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8234);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8658);
 
 void DUNGEON::MoveDoor(int here)
 {
@@ -8495,11 +11069,3 @@ int DUNGEON::CheckEntryItemBox(int lvl, int idx)
     return 1;
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9002);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9003);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9004);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9005);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9006);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9007);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9008);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9009);
