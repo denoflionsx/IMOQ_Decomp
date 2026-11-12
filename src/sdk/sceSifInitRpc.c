@@ -1,5 +1,6 @@
 #include "eekernel.h"
 #include "sifrpc.h"
+#include "include_asm.h"
 
 typedef struct {
     unsigned int psize : 8;
@@ -204,6 +205,7 @@ elem:
     return rd->client_table + rid * 64;
 }
 
+#ifdef NON_MATCHING
 static void _request_end(void* packet, void* data)
 {
     SifRpcRendPkt* rend = packet;
@@ -235,7 +237,11 @@ static void _request_end(void* packet, void* data)
     _sceRpcFreePacket(c->rpcd.paddr);
     c->rpcd.paddr = 0;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceSifInitRpc", _request_end);
+#endif
 
+#ifdef NON_MATCHING
 static void _request_rdata(void* packet, void* context)
 {
     SifRpcOtherDataPkt* req = packet;
@@ -247,6 +253,9 @@ static void _request_rdata(void* packet, void* context)
     reply->cid = 0x8000000C;
     isceSifSendCmd(0x80000008, reply, 64, req->src, req->dest, req->size);
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceSifInitRpc", _request_rdata);
+#endif
 
 int sceSifGetOtherData(sceSifReceiveData* rd, void* src, void* dest, int size, unsigned int mode)
 {
@@ -305,6 +314,7 @@ static sceSifServeData* _search_svdata(unsigned int sid, SifRpcData* rd)
     return 0;
 }
 
+#ifdef NON_MATCHING
 static void _request_bind(void* packet, void* context)
 {
     SifRpcBindPkt* req = packet;
@@ -328,6 +338,9 @@ static void _request_bind(void* packet, void* context)
     }
     isceSifSendCmd(0x80000008, reply, 64, 0, 0, 0);
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceSifInitRpc", _request_bind);
+#endif
 
 int sceSifBindRpc(sceSifClientData* cd, unsigned int sid, unsigned int mode)
 {
@@ -372,6 +385,7 @@ int sceSifBindRpc(sceSifClientData* cd, unsigned int sid, unsigned int mode)
     return 0;
 }
 
+#ifdef NON_MATCHING
 static void _request_call(void* packet, void* data)
 {
     SifRpcCallPkt* req = packet;
@@ -397,7 +411,11 @@ static void _request_call(void* packet, void* data)
         iWakeupThread(q->key);
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceSifInitRpc", _request_call);
+#endif
 
+#ifdef NON_MATCHING
 int sceSifCallRpc(
     sceSifClientData* cd,
     unsigned int rpc_number,
@@ -475,6 +493,9 @@ int sceSifCallRpc(
     DeleteSema(cd->rpcd.tid);
     return 0;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceSifInitRpc", sceSifCallRpc);
+#endif
 
 int sceSifCheckStatRpc(sceSifRpcData* cd)
 {
@@ -516,6 +537,7 @@ void sceSifSetRpcQueue(sceSifQueueData* qd, int key)
     EIntr();
 }
 
+#ifdef NON_MATCHING
 void sceSifRegisterRpc(sceSifServeData* sd, unsigned int sid, sceSifRpcFunc func, void* buff, sceSifRpcFunc cfunc, void* cbuff, sceSifQueueData* qd)
 {
     sceSifServeData* head;
@@ -541,6 +563,9 @@ void sceSifRegisterRpc(sceSifServeData* sd, unsigned int sid, sceSifRpcFunc func
     }
     EIntr();
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceSifInitRpc", sceSifRegisterRpc);
+#endif
 
 sceSifServeData* sceSifRemoveRpc(sceSifServeData* sd, sceSifQueueData* qd)
 {

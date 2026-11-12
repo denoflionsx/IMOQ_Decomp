@@ -2579,8 +2579,8 @@ YAML follows that boundary. There is no separately owned writable
 state: freelists and cached powers remain in `_reent`. Text and the
 constant tables link from C.
 
-`sdk/sceSifInitRpc.c` is an unlinked draft of all twenty-two SIF RPC
-routines from typed m2c. `sifrpc.h` carries the receive, server, queue,
+`sdk/sceSifInitRpc.c` reconstructs all twenty-two SIF RPC routines from
+typed m2c and links sixteen in a partial C unit. `sifrpc.h` carries the receive, server, queue,
 and callback declarations from the
 [SDK interfaces](https://github.com/ethteck/kh1/blob/master/include/sdk/ee/sifrpc.h).
 Private 64-byte packet slots, bind/call/data/reply views, and the runtime
@@ -2601,15 +2601,29 @@ write back the larger range. Direct DMA retries retain the native empty
 delay, without inserting NOPs or introducing volatile loop counters.
 Server removal retains the predecessor/head return behavior.
 
-EE GCC 2.9 reproduces sixteen routines exactly. Reply handling, incoming
-data/bind/call handlers, client calls, and server registration still
-differ in load/store ordering and register allocation. The normal SDK
-pointer and callback types remain.
+EE GCC 2.9 reproduces sixteen routines in both compiler-only and placeholder
+comparisons. The reply handler, incoming data/bind/call handlers,
+`sceSifCallRpc`, and `sceSifRegisterRpc` retain their guarded drafts and
+assembly fallbacks: load/store ordering and register allocation still differ.
+The normal SDK pointer and callback types remain.
 
 Three private 2,048-byte DMA tables retain 64-byte alignment, followed by
 the 44-byte runtime record. The split labels inside `_free_buffer` are
 interior references, not additional allocations. The initialized check
-word remains `.data`. All runtime code and state remain assembly-owned.
+word remains `.data`. C owns the complete runtime state. The following
+file-I/O BSS section retains 64-byte input alignment, established by its
+recovered cache-aligned buffers and verified compiler section header; its
+first pointer is not itself an independently aligned DMA buffer. Explicit
+segment alignment in the layout preserves that boundary after the RPC
+runtime's 44 bytes, rather than extending the record with artificial padding.
+
+The guarded call routine references `_data_table_37C500`, an assembler-safe
+spelling of this unit's private `_data_table`; the preceding SIF command unit
+owns another object with that name. The GCC adapter now uses the same local
+alias binding as the MWCC adapter, resolving that fallback reference to the
+same-unit definition before global link aliases are considered. The alias
+retains its section-relative offset and local binding; raw compiler and
+placeholder objects remain unchanged.
 
 `sdk/__moddi3.c` restores the signed remainder wrapper from typed m2c
 and libgcc2. It normalizes both operands, requests the unsigned remainder,
