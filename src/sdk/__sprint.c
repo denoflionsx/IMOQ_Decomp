@@ -137,7 +137,6 @@ int VFPRINTF(FILE* fp, const char* fmt0, va_list ap)
     return _VFPRINTF_R(fp->_data, fp, fmt0, ap);
 }
 
-#ifdef NON_MATCHING
 int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
 {
     register char* fmt;
@@ -153,11 +152,8 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
     wchar_t wc;
     char* decimal_point = localeconv()->decimal_point;
     char softsign;
-    union {
-        int i;
-        double d;
-    } _double_;
-#define _fpvalue (_double_.d)
+    double _double;
+#define _fpvalue _double
     int expt;
     int expsize;
     int ndig;
@@ -186,8 +182,8 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
 
 #define PRINT(ptr, len)                                                                                                                                                  \
     {                                                                                                                                                                    \
-        iovp->iov_base = (ptr);                                                                                                                                          \
         iovp->iov_len = (len);                                                                                                                                           \
+        iovp->iov_base = (ptr);                                                                                                                                          \
         uio.uio_resid += (len);                                                                                                                                          \
         iovp++;                                                                                                                                                          \
         if (++uio.uio_iovcnt >= NIOV) {                                                                                                                                  \
@@ -654,9 +650,6 @@ done:
 error:
     return (__sferror(fp) ? EOF : ret);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/__sprint", _vfprintf_r);
-#endif
 
 extern char* _dtoa_r(struct _reent*, double, int, int, int*, int*, char**);
 

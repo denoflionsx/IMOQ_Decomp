@@ -2759,21 +2759,22 @@ alignment, button, and reference-voltage RPCs reload their reply word after
 assembly remains authoritative. `scePadSetWarningLevel` returns the RPC
 result rather than void, matching the SDK interface and retail code.
 
-EE GCC 2.9 reproduces twenty-nine routines; the `D_FFFF` countdown symbol is
+EE GCC 2.9 reproduces all thirty routines; the `D_FFFF` countdown symbol is
 spimdisasm's reading of `lui 1; addiu -1`, and the bytes are identical.
-Port-open still differs in its final pointer calculation and store order:
-retail keeps the stores in source order, as if `cmd` might alias `PadInfo`.
-It is guarded with an assembly fallback.
+Port-open reads the reply's IOP buffer address through a pointer lvalue, not
+through the `int` buffer. An `int` load shares the alias set of the `opened`
+store; after reload, when no base addresses are known, that makes the store
+wait on the load, raises the load's priority, and schedules it ahead of the
+address arithmetic. The slot is filled as opened, IOP buffer, DMA area, and
+command buffer before the command frame and DMA ID are cleared; the second
+scheduling pass orders the stores by alias set from there.
 
 The orphan `tPadDma Structure Invalid` literal comes from a folded
 `sizeof(PadDmaFrame) != 128` check at the top of `scePadInit`. GCC 2.9 emits a
 literal when it expands the statement, before jump optimization deletes the
 branch. The state-name tables are defined after port-open, because their
-initializer strings follow its diagnostics in retail `.rodata`. Linked as C
-with the port-open fallback, four images pass, and main differs only in the
-fallback's two strings. The partial build compiles with `-fdata-sections`, so
-fallback rodata sections follow all of the unit's literals. The unit stays in
-assembly until port-open matches or the placeholder rodata keeps its position.
+initializer strings follow its diagnostics in retail `.rodata`. The unit links
+from C with its data, string pool, and BSS.
 
 `sdk/__divdi3.c` restores libgcc2's signed quotient wrapper from typed
 m2c and the existing shared division context. Both negative operands
@@ -3203,15 +3204,19 @@ are added to the native data flow.
 
 The 160-byte padding/string prefix of rodata matches retail exactly; the
 switch table retains compiler-generated relocatable branch targets.
-EE GCC 2.96 with assembler 2.9 reproduces five routines exactly in the raw
-compiler object. `_vfprintf_r` retains differences in allocation and scheduling
-around vector flushing and padding. Its argument reader copies the cursor,
-advances it, then loads through the copy. Advancing first and reading at `-8`
-gave 464 differing lines against 252. newlib's default `long` for
-`_POINTER_INT` makes `%p` sign-extend the pointer, as retail's `lw` does. The unit links the
-five matching routines from C and keeps `_vfprintf_r` as an assembly fallback
-that owns all of the unit's rodata. Its function-static `blanks.0` and
-`zeroes.1` tables use assembler-safe names mapped back through the name table.
+EE GCC 2.96 with assembler 2.9 reproduces all six routines, and the unit links
+from C with its rodata. `_vfprintf_r` keeps the floating argument in a plain
+`double` local, as older newlib does, not in 1.9.0's `int`/`double` union: the
+union lives in memory and is loaded into a temporary before each call, where
+retail reloads a spilled value straight into the argument register. Its
+`PRINT` macro stores the vector length before the base, so a length loaded
+for a preceding comparison is still valid when it is stored. The argument
+reader copies the cursor, advances it, then loads through the copy, which is
+what `__builtin_va_arg` expands to; va-mips.h's advance-then-read-at-`-8` form
+does not match. newlib's default `long` for `_POINTER_INT` makes `%p`
+sign-extend the pointer, as retail's `lw` does. The function-static `blanks.0`
+and `zeroes.1` tables use assembler-safe names mapped back through the name
+table.
 
 ### Field center updates
 

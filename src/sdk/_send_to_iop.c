@@ -185,13 +185,11 @@ int scePadEnd(void)
     return val;
 }
 
-#ifdef NON_MATCHING
 int scePadPortOpen(int port, int slot, void* addr)
 {
     int i;
     PadDmaFrame* p;
     PadCommand* cmd;
-    PadCommand* iop;
 
     if ((unsigned int)addr & 63) {
         if (isWarning) {
@@ -222,19 +220,16 @@ int scePadPortOpen(int port, int slot, void* addr)
     if (sceSifCallRpc(&padsif[0], 1, 0, buffer, 128, buffer, 128, 0, 0) < 0) {
         return 0;
     }
-    cmd = &dma_iop_data[port][slot];
-    iop = (PadCommand*)buffer[5];
     PadInfo[port][slot].opened = 1;
+    // The reply slot is read as a pointer, not through the int array.
+    PadInfo[port][slot].iopBuf = *(PadCommand**)&buffer[5];
+    PadInfo[port][slot].dmaArea = addr;
+    cmd = &dma_iop_data[port][slot];
+    PadInfo[port][slot].cmdBuf = cmd;
     cmd->frame = 0;
     PadInfo[port][slot].dmaId = 0;
-    PadInfo[port][slot].iopBuf = iop;
-    PadInfo[port][slot].dmaArea = addr;
-    PadInfo[port][slot].cmdBuf = cmd;
     return buffer[3];
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_send_to_iop", scePadPortOpen);
-#endif
 
 static char* PadStateStr[8] = { "DISCONNECT", "", "FINDCTP1", "", "", "EXECCMD", "STABLE", "ERROR" };
 static char* ReqStateStr[3] = { "COMPLETE", "FAILED", "BUSY" };
