@@ -2137,7 +2137,6 @@ long long _waitIpuIdle64(MpegDecoder* dec)
     return v;
 }
 
-#ifdef NON_MATCHING
 int _ipuVdec(MpegDecoder* dec, int tbl)
 {
     long long v;
@@ -2162,8 +2161,9 @@ int _ipuVdec(MpegDecoder* dec, int tbl)
             m = 0;
         }
     }
-    top = REG64(0x10002030);
     bp = REG32(0x10002020);
+    // TOP is stable after the VDEC command completes.
+    top = *(long long*)0x10002030;
     dec->top32 = top;
     if (top < 0) {
         dec->top32len = (-(bp & 0x1F)) & 0x1F;
@@ -2174,9 +2174,6 @@ int _ipuVdec(MpegDecoder* dec, int tbl)
     dec->isError = ((int)v == 0);
     return (short)v;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _ipuVdec);
-#endif
 
 int _peepBit(MpegDecoder* dec, int bits)
 {

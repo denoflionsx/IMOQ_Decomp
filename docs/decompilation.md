@@ -3145,8 +3145,9 @@ expression temporaries as their statements are expanded. `_cpr8` declares `n`
 first. `_getRef0` declares its count and descriptor pointers without
 initializers and assigns them after the declarations; initializers would
 create their temporaries ahead of the later variables and swap two slots.
-Variable-length decoding and block-decoder waits fold the IPU `TOP` address
-into a 64-bit load that no tested spelling reproduces.
+Variable-length decoding reads BP before taking a nonvolatile TOP snapshot
+after the command retires, as in the ICO reference; its busy-waits retain
+volatile accesses. The block-decoder wait's TOP load remains unmatched.
 
 ## Buffered formatted output
 
