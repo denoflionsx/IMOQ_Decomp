@@ -231,30 +231,20 @@ public:
 #endif
     int Draw();
     int CalcBattleDamage(ccChar* t, int s, float mag, int h);
-#ifdef COMMON_IMPL
     int CalcBattleDamage(ccChar* t, class ccSkillParam* sk, float mag, int h);
     void LevelDown();
     int CheckCharAttribute(int flag);
-#elif defined(CCCHAR_CHECK_ATTRIBUTE)
-    int CheckCharAttribute(int flag);
-#endif
     void EntryAffect(ccChar* ch, short t, short p0, short p1, short p2);
 #ifdef CCCHAR_ENEMY_PARAM
     void ClearCondition(ccEnemyParam* ep);
     void CalcReal(int flag);
     void SetBaseParam(ccEnemyParamData* d, ccEnemyParam* b);
-#elif defined(CCCHAR_CALC_REAL)
+#else
     void CalcReal(int flag);
 #endif
-#ifdef CCCHAR_CONDITION_EFFECT
-    // FAKEMATCH: visibility guard
     void ConditionTimeCount();
     void ConditionBattleEffect();
     void DispConditionEffect();
-#endif
-#if defined(CCCHAR_LEVEL_DOWN) && !defined(COMMON_IMPL)
-    void LevelDown();
-#endif
 #ifdef CCCHAR_CHECK_LEVEL_UP
     // FAKEMATCH: visibility guard
     int CheckLevelUp();

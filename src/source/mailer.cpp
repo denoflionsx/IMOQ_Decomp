@@ -1,7 +1,5 @@
 #define CCCOORD_TRANSPARENCY
 #define CCCLUMP_STREAM_CTOR
-#define CCSAVEDATA_MAIL
-#define MSL_VECTOR_INSERT
 #include "include_asm.h"
 // Inlines all three vector destructor levels
 #pragma inline_depth(4)

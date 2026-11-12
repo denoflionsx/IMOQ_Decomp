@@ -94,8 +94,6 @@ public:
     /* 0x38 */ ccEntryObj* npcHead;
     /* 0x3C */ ccEntryObj* npcFoot;
 
-#ifdef ENTCTRL_IMPL
-    // FAKEMATCH: visibility guard
     ccEntryCtrl()
     {
         enNum = 0;
@@ -107,7 +105,6 @@ public:
         npcNum = 0;
         npcHead = npcFoot = 0;
     }
-#endif
     ccEntryObj* entryObject(ccEntryParam* ep, int objNum);
     ccEntryObj* entryObject(ccEntryParam* ep);
     void deleteEventEntry(ccEntryParam* ep);

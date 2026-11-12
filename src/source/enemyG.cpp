@@ -1,8 +1,6 @@
 // FAKEMATCH: header knobs
 #define MOTHER_LEGACY_API
-#define CCCLUMP_CHANGE_CLUT
 #define ENEMY_ACT_ESCAPE_TYPE
-#define ENEMY_ACT_MOVE
 #include "math.h"
 #include "include_asm.h"
 #include "source/calc.h"

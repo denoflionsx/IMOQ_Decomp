@@ -1,5 +1,3 @@
-#define DESKTOP_CONTROL_DRAW
-#define CCCOORD_ROT_XYZ
 #include "source/desktop.h"
 #include "source/namemsg.h"
 #include "source/mailer.h"

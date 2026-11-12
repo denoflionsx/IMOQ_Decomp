@@ -1,7 +1,5 @@
 #define LIBCCS_IMPL
 #define CCOBJ_DRAW
-#define CCSHADOWCHUNK_CTOR
-#define CCMODEL_INIT_CTOR
 
 #include "cchalt.h"
 #include "include_asm.h"

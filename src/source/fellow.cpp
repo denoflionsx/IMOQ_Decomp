@@ -1,7 +1,6 @@
 #define CCCHAR_CHECK_LEVEL_UP
 #define CCCHAR_ENEMY_PARAM
 #define WORLD_MAN_TRANS_CENTER
-#define CCMENU_PANEL_BURE
 #include "include_asm.h"
 #include "math.h"
 #include "stdlib.h"

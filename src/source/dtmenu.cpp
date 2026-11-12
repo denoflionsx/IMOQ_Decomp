@@ -1,6 +1,4 @@
-#define DTMENU_IMPL
 #define CCSCFADE_FADE_DEFAULTS
-#define CCSAVEDATA_SOUND_ENV
 
 #include "include_asm.h"
 #include "source/camera.h"

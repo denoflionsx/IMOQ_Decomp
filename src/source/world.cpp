@@ -1,7 +1,4 @@
-#define CCANM_HIT_DISABLE
-#define CCMODEL_SET_UV
 #define CCSCFADE_FLASH_DEFAULTS
-#define CCTEXCHUNK_CTOR
 #include "include_asm.h"
 #include "source/calc.h"
 #include "source/entctrl.h"

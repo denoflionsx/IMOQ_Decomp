@@ -135,12 +135,10 @@ public:
     /* 0x45 bit 1 */ unsigned char dupGrpChunk : 1;
 
     void Init(ccChunkIndex* index, ccChunkIndex* clutIndex, ccTexChunkDesc* desc);
-#if defined(LIBCCS2_IMPL) || defined(CCTEXCHUNK_CTOR)
     ccTexChunk(ccChunkIndex* index, ccChunkIndex* clutIndex, ccTexChunkDesc* desc)
     {
         Init(index, clutIndex, desc);
     }
-#endif
     ~ccTexChunk();
     void AddBltGrp(ccChunkIndex* index);
     void SetBltData(ccTexChunkDesc* desc);

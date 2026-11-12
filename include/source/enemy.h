@@ -103,11 +103,8 @@ public:
     void setInterval();
     unsigned char selectTarget(int lttype);
     unsigned char selectTarget();
-#ifdef CCENEMY_INIT_SKILL_LIST
-    // FAKEMATCH: visibility guard
     void initSkillList();
     void setSkillRate();
-#endif
     void actFollow(float tMd, float pMd, float tSpd, float pSpd, float pRed);
     void actEscape();
 #ifdef ENEMY_ACT_ESCAPE_TYPE
@@ -118,11 +115,9 @@ public:
 
     void clearConditionEnemy();
 #endif
-#ifdef ENEMY_ACT_MOVE
 
     void actMove(float targetMd, float paramMd, float targetDd, float paramDd, float targetSpd, float paramSpd, float paramReduce);
     void actSlide(float tMd, float pMd, float tSpd, float pSpd, float pRed);
-#endif
 #ifdef ENEMY_CPP
     void dispEnemy();
     void initEnemyCCS(ccEntry* ent);

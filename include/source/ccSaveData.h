@@ -124,7 +124,6 @@ public:
     /* 0x8431 */ char cameraMode;
     /* 0x8432 */ char reserved[250];
 
-#ifdef SDMNG_IMPL
     void SetDefaultWord();
     void InitTradeItem();
     int GetEquipmentNum(int id, int type);
@@ -155,7 +154,6 @@ public:
     int CheckTimeIdolRankIn(int t);
     void NewMail(int num);
     void ReadNewMail(int num);
-#endif
     ccSaveData();
     ~ccSaveData();
     void Init(int f);
@@ -168,50 +166,8 @@ public:
     void ConvGame();
 
     void CheckWriteBbs(int& th, int& msg);
-#ifdef CCSAVEDATA_SOUND_ENV
-    // FAKEMATCH: visibility guard
     void SetSoundEnv();
-#endif
-#if defined(CCSAVEDATA_EVENT_ENTRY) && !defined(SDMNG_IMPL)
-    int CheckEventEntry(int num);
-    void ClearEventEntry(int num);
-    int CheckFountain(int w);
-#endif
-#if defined(CCSAVEDATA_AREA_BAN) && !defined(SDMNG_IMPL)
-    int CheckAreaBan(int field, int dungeon, int floor, int block);
-    void SetAreaBan(int field, int dungeon, int floor, int block);
-    void ClearAreaBan(int field, int dungeon, int floor, int block);
-#endif
-#ifdef CCSAVEDATA_ITEM_NUM
     int GetItemNum(int pid, int ca, int iid);
-#endif
-#if defined(CCSAVEDATA_ITEM_EDIT) && !defined(SDMNG_IMPL)
-    void ChangeEquipment(int id, int type, int e);
-    void AddItem(int pid, int ca, int iid, int n);
-    int GetItemSlot(int pid);
-    void DelItem(int pid, int ca, int iid, int n);
-    void AddTradeCount(int charType, int id);
-    int GetPlItemNum(int ca, int iid);
-    int GetPlItemSlot();
-    int GetEquipmentNum(int id, int type);
-    void AddPlItem(int ca, int iid, int n);
-    void DelPlItem(int ca, int iid, int n);
-    void SetTimeIdolRank(int r, char* n, char* t);
-    int CheckTimeIdolRankIn(int t);
-    void AddFriendship(int sid, int num);
-    void SetGateRecord(int t, int n);
-#endif
-#if defined(CCSAVEDATA_TRADE_COUNT) && !defined(SDMNG_IMPL)
-    int CheckTradeCount(int charType, int id);
-#endif
-#if defined(CCSAVEDATA_EROSION) && !defined(SDMNG_IMPL)
-    void AddLvErosion(int n, float f);
-#endif
-#if defined(CCSAVEDATA_TRADE_LIST) && !defined(SDMNG_IMPL)
-    void DelSpcTradeList(int pid, int n);
-    void DelNpcTradeList(int pid, int n);
-#endif
-#ifdef CCSAVEDATA_MAIL
     int CheckMail(int num);
     int GetMailStatus(int number) const
     {
@@ -225,7 +181,6 @@ public:
     {
         return mailOrderList[no];
     }
-#endif
 #ifdef CCSAVEDATA_ENEMY_KILL
     void AddEnemyKill(int id)
     {

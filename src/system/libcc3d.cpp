@@ -1,8 +1,5 @@
-#define CCCOORD_ROT_XYZ
-#define CCCOORD_ROT_ZYX
 #define CCCOORD_TRANSPARENCY
 #define LIBCC3D_IMPL
-#define CCCLUMP_CHANGE_CLUT
 
 // Static initializer inlines three constructor levels
 #pragma inline_depth(3)

@@ -1,8 +1,5 @@
-#define ENTCTRL_IMPL
 #define CCSTREAM_CHECK_ADRS
-#define CCCLUMP_CHANGE_CLUT
 #define CCENEMY_CLEAR_CONDITION
-#define CCSAVEDATA_EVENT_ENTRY
 #include "math.h"
 #include "stdlib.h"
 #include "string.h"

@@ -1,8 +1,4 @@
 #define CCOBJ_DRAW
-#define CCOBJ_RENDER_STATE
-#define CCEFF_DEFAULT_CTOR
-#define CCSTREAM_CHUNK_SEARCH
-#define CCSTREAM_LOOKUP_NE
 
 #pragma inline_depth(4)
 

@@ -1,4 +1,3 @@
-#define CCCOORD_ROT_XYZ
 #define CCCHAR_ENEMY_PARAM
 #define CCCHAR_BOSS_PARAM
 #include "include_asm.h"

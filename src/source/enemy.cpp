@@ -1,7 +1,5 @@
 #define ENEMY_CPP
-#define CCENEMY_INIT_SKILL_LIST
 #define ENEMY_ACT_ESCAPE_TYPE
-#define ENEMY_ACT_MOVE
 #define CCCHAR_ENEMY_PARAM
 #define CCSAVEDATA_ENEMY_KILL
 #include "source/calc.h"

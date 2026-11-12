@@ -1,6 +1,4 @@
 #define CCCHAR_BOSS_PARAM
-#define CCCHAR_CONDITION_EFFECT
-#define CCMENU_SET_PROTECT
 
 #include "cchalt.h"
 #include "include_asm.h"

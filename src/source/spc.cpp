@@ -1,5 +1,3 @@
-#define CCOBJ_SET_MODEL
-#define CCMODEL_INIT_CTOR
 #include "cchalt.h"
 #include "include_asm.h"
 #include "libvu0.h"

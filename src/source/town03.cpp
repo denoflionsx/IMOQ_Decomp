@@ -1,4 +1,3 @@
-#define CCCOORD_ROT_XYZ
 #include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"

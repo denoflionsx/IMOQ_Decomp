@@ -1,6 +1,3 @@
-#define CCMODEL_RENDER_STATE
-#define CCCLUMP_CHANGE_CLUT
-#define CCENEMY_INIT_SKILL_LIST
 #define ENEMY_ACT_ESCAPE_TYPE
 
 #include "math.h"

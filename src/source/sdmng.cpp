@@ -1,8 +1,3 @@
-#define SDMNG_IMPL
-#define CCSAVEDATA_MAIL
-#define CCSAVEDATA_ITEM_NUM
-#define CCSAVEDATA_SOUND_ENV
-
 #include "include_asm.h"
 #include "source/sdmng.h"
 #include "source/ccSaveData.h"

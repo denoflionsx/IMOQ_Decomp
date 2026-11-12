@@ -4,10 +4,8 @@
 #include "source/common.h"
 
 class ccTscb;
-#ifdef EVMNG_IMPL
 class ccEntryObj;
 class ccSpcChar;
-#endif
 
 class ccEvTarget {
 public:
@@ -182,7 +180,6 @@ public:
 
     ccEvent();
     void Init();
-#ifdef EVMNG_IMPL
     void ClearCurrentOpen();
     int CheckCurrentOpen(int grp);
     void DispInfo(char* str0, char* str1, char* str2);
@@ -206,10 +203,6 @@ public:
     void DelOperate(int num, int except, int sf);
     int AddEntry(ccEvEntry* e);
     int AddEntryMc(ccEvEntryMc* e);
-#endif
-#if defined(CCEVENT_AREA_CODE) && !defined(EVMNG_IMPL)
-    int CheckAreaCode(signed short c0, signed short c1, signed short c2);
-#endif
     void MenuBan();
     int CheckOperate(int num, int flag);
     void MenuClr();

@@ -1,9 +1,6 @@
-#define CCMENU_SET_PROTECT
-#define COMMON_IMPL
 #define CCCHAR_BOSS_PARAM
 #define CCCHAR_ENEMY_PARAM
 #define CCCHAR_CHECK_LEVEL_UP
-#define CCCHAR_CONDITION_EFFECT
 
 #include "include_asm.h"
 #include "stdlib.h"

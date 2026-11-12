@@ -1,17 +1,13 @@
 #ifndef LIBCC3D_H
 #define LIBCC3D_H
 
-#if defined(LIBCC3D_IMPL) || defined(CCMODEL_RENDER_STATE) || defined(CCOBJ_RENDER_STATE)
 #include "system/renderstate.h"
-#endif
 
 #ifdef LIBCC3D_IMPL
 class ccClutChunk;
 class ccMaterialChunk;
 #endif
-#ifdef CCMODEL_SET_UV
 class ccMaterialChunk;
-#endif
 #include "libvu0.h"
 #include "libgraph.h"
 
@@ -20,10 +16,8 @@ class ccBoneData;
 class ccChunkIndex;
 class ccDummyPosChunk;
 class ccClumpChunk;
-#ifdef CCCLUMP_CHANGE_CLUT
 class ccClutChunk;
 class ccMaterialChunk;
-#endif
 class ccShadowModel;
 class ccSubstSearchResult;
 class ccModelChunk;
@@ -67,16 +61,10 @@ public:
     void SetMatrix_Pos(float* pos);
 #endif
     void SetMatrix_PosRotZYX(float* pos, float* rot);
-#ifdef CCCOORD_ROT_XYZ
-    // FAKEMATCH: visibility guard
     void SetMatrix_PosRotXYZ(float* pos, float* rot);
-#endif
     void SetMatrix_PosRotZYXScale(float* pos, float* rot, float* scale);
     void SetMatrix_PosRotXYZScale(float* pos, float* rot, float* scale);
-#ifdef CCCOORD_ROT_ZYX
-    // FAKEMATCH: visibility guard
     void SetMatrix_RotZYX(float* rot);
-#endif
     void _SetLWMatrix();
 #ifdef CCCOORD_TRANSPARENCY
     float _GetTransparency();
@@ -122,12 +110,10 @@ public:
     void SetFogSw(int sw);
     void Draw();
     ccCoord* GetObjAdrsF(const char* name, int f, ccSubstSearchResult* result);
-#ifdef CCCLUMP_CHANGE_CLUT
 
     void Duplicate(unsigned int dup);
     void ChangeClut(ccClutChunk* clut, ccMaterialChunk* mater);
     void ChangeTex(ccTexChunk* tex, ccMaterialChunk* mater);
-#endif
     void SetTransparency(float t);
     void SetHitMatrix(ccCoord* coord);
     void HitEnable();
@@ -135,14 +121,10 @@ public:
 #ifdef LIBCC3D_IMPL
     void SetParent();
 #endif
-#if defined(LIBCC3D_IMPL) || defined(CCCLUMP_CHANGE_CLUT)
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
-#endif
-#if defined(LIBCC3D_IMPL) || defined(CCCLUMP_HIT_API)
     void HitEnable(int type);
     void SetHitMatrix(float m[4][4]);
     void SetShadowSw(int sw);
-#endif
 }; /* size 0xa0 */
 typedef char check_size_ccClump[sizeof(ccClump) == 0xa0 ? 1 : -1];
 
@@ -562,7 +544,7 @@ public:
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
     void SetUV(int u, int v, ccMaterialChunk* check, int mask);
     void HitEnable(int type);
-#elif defined(CCMODEL_INIT_CTOR) && !defined(LIBCC3D_IMPL)
+#elif !defined(LIBCC3D_IMPL)
     ccModel(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
     {
         Init(chunk, boneObjTbl, boneObjNum);
@@ -574,7 +556,7 @@ public:
     void Init(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
     void Draw(ccDrawModelParam* param);
     void Duplicate(unsigned int dup);
-#if defined(CCMODEL_SET_UV) && !defined(LIBCCS2_IMPL) && !defined(LIBCC3D_IMPL)
+#if !defined(LIBCCS2_IMPL) && !defined(LIBCC3D_IMPL)
     void SetUV(int u, int v, ccMaterialChunk* check, int mask);
 #endif
 #if (defined(BOSSEFF_IMPL) || defined(CCMODEL_CHANGE_CLUT)) && !defined(LIBCCS2_IMPL) && !defined(LIBCC3D_IMPL)
@@ -596,9 +578,7 @@ public:
     void SetUV(int u, int v, ccMaterialChunk* check, int mask);
     void SetUseMaterialTbl();
 #endif
-#if defined(LIBCC3D_IMPL) || defined(CCMODEL_RENDER_STATE)
     void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
-#endif
 #ifdef LIBCC3D_IMPL
     void HitEnable(int type);
     void SetHitMatrix(ccCoord* coord);
@@ -626,7 +606,7 @@ public:
     /* 0xA1 */ unsigned char partFlag;
     /* 0xA2 */ unsigned char dispSW;
 
-#if (defined(LIBCCS2_IMPL) || defined(CCOBJ_RENDER_STATE)) && !defined(LIBCC3D_IMPL)
+#ifndef LIBCC3D_IMPL
     void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
 #endif
     int CheckBoundingBox();
@@ -645,7 +625,7 @@ public:
         Init(chunk, boneObjTbl, boneObjNum);
     }
 #endif
-#if defined(CCOBJ_SET_MODEL) && !defined(LIBCC3D_IMPL)
+#ifndef LIBCC3D_IMPL
     void SetModel(ccModel* model);
 #endif
 #ifdef LIBCC3D_IMPL
@@ -656,7 +636,7 @@ public:
     void SetModel(ccModel* model);
     void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
 #endif
-#if (defined(BOSSEFF_IMPL) || defined(CCOBJ_DUPLICATE)) && !defined(LIBCC3D_IMPL)
+#ifndef LIBCC3D_IMPL
     void Duplicate(unsigned int dup);
 #endif
 }; /* size 0xb0 */

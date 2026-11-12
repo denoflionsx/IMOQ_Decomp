@@ -1,8 +1,5 @@
-#define CCCLUMP_CHANGE_CLUT
-
 #define CCCHAR_CHECK_LEVEL_UP
 #define CCCHAR_ENEMY_PARAM
-#define CCMENU_PANEL_BURE
 
 #include "include_asm.h"
 #include "source/player.h"

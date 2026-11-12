@@ -1,5 +1,3 @@
-#define GAMECTRL_IMPL
-
 #include "include_asm.h"
 #include "math.h"
 #include "string.h"

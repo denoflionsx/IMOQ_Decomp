@@ -1,4 +1,3 @@
-#define CCCOORD_ROT_XYZ
 #define CCSCFADE_DEFAULT_HEIGHT
 #include "include_asm.h"
 #include "source/DataControl.h"

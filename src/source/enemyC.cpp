@@ -1,7 +1,6 @@
 #include "libvu0.h"
 #include "source/calc.h"
 #define ENEMY_ACT_ESCAPE_TYPE
-#define ENEMY_ACT_MOVE
 #include "source/enemy.h"
 #include "source/enesub.h"
 #include "source/sndlib.h"

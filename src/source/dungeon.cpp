@@ -1,14 +1,5 @@
-#define DUNGEON_IMPL
-#define CCTEXCHUNK_CTOR
-#define CCCOORD_ROT_ZYX
-#define CCSAVEDATA_AREA_BAN
-#define CCANM_SET_UV
 #define CCANM_CHANGE_CLUT
-#define CCANM_HIT_ENABLE
-#define CCCLUMP_CHANGE_CLUT
-#define CCCLUMP_HIT_API
 #define CCDIRECTLIGHT_API
-#define CCOBJ_DUPLICATE
 
 #include "include_asm.h"
 #include "source/dungeon.h"

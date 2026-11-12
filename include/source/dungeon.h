@@ -215,7 +215,6 @@ public:
     {
         return DownRoom[level];
     }
-#ifdef DUNGEON_IMPL
     void CloseDoor2(int, int);
     void CloseDoor(int lvl, int idx);
     void OpenDoor(int lvl, int idx);
@@ -244,7 +243,6 @@ public:
     void DrawMap();
     void SetWater(int lvl, int idx);
     void SetLight(int lvl, int idx);
-#endif
     void Draw();
     void SetCenter(float x, float y);
     void AddCenter(float x, float y);

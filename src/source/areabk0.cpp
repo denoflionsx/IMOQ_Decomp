@@ -1,5 +1,3 @@
-#define CCCOORD_ROT_XYZ
-
 #include "include_asm.h"
 #include "eetypes.h"
 #include "source/area.h"

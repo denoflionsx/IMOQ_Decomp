@@ -1,12 +1,7 @@
 #define CCCLUMP_DEFAULT_CTOR
-#define CCEFF_DEFAULT_CTOR
-#define CCEFF_SET_BLEND_TYPE
 #define CCEFF_STREAM_CONSTRUCTOR
 #define CCCLUMP_STREAM_CTOR
-#define CCCLUMP_CHANGE_CLUT
 #define CCMODEL_CHANGE_CLUT
-#define CCOBJ_DUPLICATE
-#define CCCLUMP_HIT_API
 #include "include_asm.h"
 
 #pragma inline_depth(4)

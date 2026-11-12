@@ -1,8 +1,5 @@
 #define CCCHAR_CHECK_ATTRIBUTE
-#define CCCLUMP_CHANGE_CLUT
-#define CCEFF_CHANGE_CLUT
 #define CCPARTICLE_FORCE_FIELD_CTOR
-#define CCPARTICLE_GENERATOR_DTOR
 
 #include "include_asm.h"
 #include "libvu0.h"

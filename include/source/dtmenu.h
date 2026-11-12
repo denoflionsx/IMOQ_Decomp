@@ -69,7 +69,6 @@ public:
 
     void SetDispFlag(short f);
     int CheckMenuType();
-#ifdef DTMENU_IMPL
     ccDtMenu();
     ~ccDtMenu();
     void InitMenuList();
@@ -97,7 +96,6 @@ public:
     void SaveMenuDisp();
     void VoiceMenuDisp();
     void StrwinMenuDisp();
-#endif
 }; /* size 0x234 */
 typedef char check_size_ccDtMenu[sizeof(ccDtMenu) == 0x234 ? 1 : -1];
 

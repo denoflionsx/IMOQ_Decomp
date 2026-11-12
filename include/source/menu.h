@@ -12,14 +12,12 @@ class ccNoiz;
 class ccScFade;
 class ccSprite;
 class ccTscb;
-#ifdef MENU_IMPL
 class ccAttribute;
 class ccBattleAbility;
 class ccBattleEffect;
 class ccCondition;
 class ccItemList;
 class ccTolerance;
-#endif
 
 class ccMenuCtrl {
 public:
@@ -109,7 +107,6 @@ public:
     /* 0x238 */ int itemNum;
     /* 0x23C */ int trapNum;
 
-#ifdef MENU_IMPL
     // Full member list, retail order, for the owning unit
     ccMenuCtrl();
     ~ccMenuCtrl();
@@ -266,29 +263,6 @@ public:
     void AreaInfoMenu();
 
     void BackMenu();
-#else
-    void Disp();
-    void CloseMenuDisp();
-    void ChangeMenu(int m);
-    void StillOn();
-    void StillOff();
-    int CheckMenuType();
-#ifdef GAMECTRL_IMPL
-    void CloseMenu();
-#endif
-#ifdef EVMNG_IMPL
-    void SetMenuFace(int code);
-    int AddSpcItem(ccChar* spc, int ca, int id, int num, int tf);
-#endif
-#ifdef CCMENU_PANEL_BURE
-    // FAKEMATCH: visibility guard
-    void SetPanelBure(int n, short t);
-#endif
-#ifdef CCMENU_SET_PROTECT
-    // FAKEMATCH: visibility guard
-    void SetProtect(int sw, ccChar* ch);
-#endif
-#endif
 }; /* size 0x240 */
 typedef char check_size_ccMenuCtrl[sizeof(ccMenuCtrl) == 0x240 ? 1 : -1];
 

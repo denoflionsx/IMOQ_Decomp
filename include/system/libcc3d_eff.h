@@ -113,18 +113,16 @@ public:
     void Draw(float* pos, unsigned short frame);
     void Draw(unsigned short frame);
     void SetRenderState(CC_RENDER_STATE_TYPE type, int value);
-#if defined(LIBCC3D_IMPL) || defined(CCEFF_DEFAULT_CTOR)
     ccEff()
     {
     }
-#endif
 #if defined(LIBCC3D_IMPL) || defined(LIBCCS2_IMPL) || defined(BOSSEFF_IMPL)
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
     void SetBlendType(int type);
-#elif defined(CCEFF_CHANGE_CLUT)
+#else
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
 #endif
-#if defined(CCEFF_SET_BLEND_TYPE) && !defined(LIBCC3D_IMPL) && !defined(LIBCCS2_IMPL) && !defined(BOSSEFF_IMPL)
+#if !defined(LIBCC3D_IMPL) && !defined(LIBCCS2_IMPL) && !defined(BOSSEFF_IMPL)
     void SetBlendType(int type);
 #endif
 }; /* size 0x70 */

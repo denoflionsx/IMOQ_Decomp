@@ -1,12 +1,8 @@
-#define CCCOORD_ROT_ZYX
 #define LIBCCS_IMPL
 #define LIBCCS2_IMPL
 #define CCOBJ_CHUNK_CTOR
-#define CCEFF_DEFAULT_CTOR
 #define CCOBJ_DRAW
-#define CCMODEL_RENDER_STATE
 #define SYSFRAME_OUT_OF_LINE
-#define CCSHADOWCHUNK_CTOR
 
 #include "include_asm.h"
 #include "cchalt.h"

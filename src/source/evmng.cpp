@@ -1,8 +1,4 @@
-#define EVMNG_IMPL
-#define DUNGEON_IMPL
-#define SDMNG_IMPL
 #define CCCHAR_CHECK_LEVEL_UP
-#define CCSAVEDATA_MAIL
 
 #include "include_asm.h"
 #include <math.h>
