@@ -1,4 +1,3 @@
-#include "include_asm.h"
 #include "ee_stdarg.h"
 #include "eekernel.h"
 #include "sifdev.h"
@@ -313,18 +312,23 @@ static FsIob* get_iob(unsigned int i)
 
 static void _sceFs_Rcv_Intr(void* packet, void* arg)
 {
-    FsReplyValues values;
+    int id;
+    int cmd;
+    void* buf;
+    unsigned int size;
+    void* addr;
+    unsigned int len;
     int i;
     unsigned int k;
 
-    values.id.wire = *(FsWordBytes*)((unsigned int)&_rcv_data_cmd.sema | 0x20000000);
-    values.cmd.wire = *(FsWordBytes*)((unsigned int)&_rcv_data_cmd.cmd | 0x20000000);
-    values.buf.wire = *(FsWordBytes*)((unsigned int)&_rcv_data_cmd.buf | 0x20000000);
-    values.size.wire = *(FsWordBytes*)((unsigned int)&_rcv_data_cmd.size | 0x20000000);
-    if (values.id.value >= 0) {
-        memcpy(values.buf.pointer, (void*)((unsigned int)&_rcv_data_cmd.data | 0x20000000), values.size.uvalue);
+    *(FsWordBytes*)&id = *(FsWordBytes*)((unsigned int)&_rcv_data_cmd.sema | 0x20000000);
+    *(FsWordBytes*)&cmd = *(FsWordBytes*)((unsigned int)&_rcv_data_cmd.cmd | 0x20000000);
+    *(FsWordBytes*)&buf = *(FsWordBytes*)((unsigned int)&_rcv_data_cmd.buf | 0x20000000);
+    *(FsWordBytes*)&size = *(FsWordBytes*)((unsigned int)&_rcv_data_cmd.size | 0x20000000);
+    if (id >= 0) {
+        memcpy(buf, (void*)((unsigned int)&_rcv_data_cmd.data | 0x20000000), size);
     }
-    switch (values.cmd.value) {
+    switch (cmd) {
     case 2: {
         FsReadEnd* reply = (FsReadEnd*)((unsigned int)&_rcv_data_cmd.data.reply.extra.read | 0x20000000);
         if (reply->n0 > 0) {
@@ -342,36 +346,31 @@ static void _sceFs_Rcv_Intr(void* packet, void* arg)
         break;
     }
     case 11: {
-        values.addr.wire = *(FsWordBytes*)((unsigned int)&_rcv_data_cmd.data.reply.extra.dir.dest | 0x20000000);
-        *(FsDirentBytes*)values.addr.pointer = *(FsDirentBytes*)((unsigned int)&_rcv_data_cmd.data.reply.extra.dir.entry | 0x20000000);
+        *(FsWordBytes*)&addr = *(FsWordBytes*)((unsigned int)&_rcv_data_cmd.data.reply.extra.dir.dest | 0x20000000);
+        *(FsDirentBytes*)addr = *(FsDirentBytes*)((unsigned int)&_rcv_data_cmd.data.reply.extra.dir.entry | 0x20000000);
         break;
     }
     case 12: {
-        values.addr.wire = *(FsWordBytes*)((unsigned int)&_rcv_data_cmd.data.reply.extra.stat.dest | 0x20000000);
-        *(FsStatBytes*)values.addr.pointer = *(FsStatBytes*)((unsigned int)&_rcv_data_cmd.data.reply.extra.stat.stat | 0x20000000);
+        *(FsWordBytes*)&addr = *(FsWordBytes*)((unsigned int)&_rcv_data_cmd.data.reply.extra.stat.dest | 0x20000000);
+        *(FsStatBytes*)addr = *(FsStatBytes*)((unsigned int)&_rcv_data_cmd.data.reply.extra.stat.stat | 0x20000000);
         break;
     }
     case 23:
     case 25:
     case 26: {
-        values.addr.wire = *(FsWordBytes*)((unsigned int)&_rcv_data_cmd.data.reply.extra.control.dest | 0x20000000);
-        values.len.wire = *(FsWordBytes*)((unsigned int)&_rcv_data_cmd.data.reply.extra.control.length | 0x20000000);
-        k = values.len.uvalue;
+        *(FsWordBytes*)&addr = *(FsWordBytes*)((unsigned int)&_rcv_data_cmd.data.reply.extra.control.dest | 0x20000000);
+        *(FsWordBytes*)&len = *(FsWordBytes*)((unsigned int)&_rcv_data_cmd.data.reply.extra.control.length | 0x20000000);
+        k = len;
         if (k > 1024) {
-            values.len.value = 1024;
+            len = 1024;
             k = 1024;
         }
-        memcpy(values.addr.pointer, (void*)((unsigned int)&_rcv_data_cmd.data.reply.extra.control.data | 0x20000000), k);
+        memcpy(addr, (void*)((unsigned int)&_rcv_data_cmd.data.reply.extra.control.data | 0x20000000), k);
         break;
     }
     }
-    if (values.id.value < 0) {
-        // FAKEMATCH: binding id to a2 keeps it apart from the temporary that is stored back; retail copies that
-        // temporary into a2 for the search, and every plain spelling merges the two.
-        register int id __asm__("$6");
-
-        values.id.value = -values.id.value;
-        id = values.id.value;
+    if (id < 0) {
+        id = -id;
         for (i = 0; i < 32; i++) {
             if (_sceFs_q[i] == id) {
                 _sceFs_q[i] = -1;
@@ -380,7 +379,7 @@ static void _sceFs_Rcv_Intr(void* packet, void* arg)
         }
     }
     else {
-        iSignalSema(values.id.value);
+        iSignalSema(id);
     }
 }
 
@@ -851,7 +850,6 @@ int sceWrite(int fd, void* buf, int nbyte)
     return result;
 }
 
-#ifdef NON_MATCHING
 int sceIoctl(int fd, int request, void* argp)
 {
     FsIoctlReq* g = &_send_data.ioctl;
@@ -863,6 +861,8 @@ int sceIoctl(int fd, int request, void* argp)
     int i;
     int result;
     struct SemaParam sema;
+    // FAKEMATCH: this overwritten initializer keeps the shared value 1 live across dispatch.
+    rc = 1;
     iob = get_iob(fd);
     _sceFsWaitS(5);
     ip0 = argp;
@@ -934,9 +934,6 @@ int sceIoctl(int fd, int request, void* argp)
     DeleteSema(h);
     return result;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_sceFsIobSemaMK", sceIoctl);
-#endif
 
 int sceIoctl2(int fd, int request, void* argp, unsigned int arglen, void* bufp, unsigned int buflen)
 {
