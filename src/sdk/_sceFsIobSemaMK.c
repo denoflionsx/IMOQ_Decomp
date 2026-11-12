@@ -1,3 +1,4 @@
+#include "include_asm.h"
 #include "ee_stdarg.h"
 #include "eekernel.h"
 #include "sifdev.h"
@@ -239,7 +240,7 @@ static FsPowerData _sif_FsPoff_Data __attribute__((aligned(64)));
 
 // The reply interrupt releases these no-wait request slots.
 volatile int _sceFs_q[32] = { -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1 };
-static int _fs_init __attribute__((section(".data"))) = 0;
+static int _fs_init = 0;
 static int _fs_semid = -1;
 static int _fs_iob_semid = -1;
 static int _fs_fsq_semid = -1;
@@ -310,6 +311,7 @@ static FsIob* get_iob(unsigned int i)
     return p;
 }
 
+#ifdef NON_MATCHING
 static void _sceFs_Rcv_Intr(void* packet, void* arg)
 {
     FsReplyValues values;
@@ -378,6 +380,9 @@ static void _sceFs_Rcv_Intr(void* packet, void* arg)
         iSignalSema(values.id.value);
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_sceFsIobSemaMK", _sceFs_Rcv_Intr);
+#endif
 
 static char* _fswildcard = "....";
 
@@ -846,6 +851,7 @@ int sceWrite(int fd, void* buf, int nbyte)
     return result;
 }
 
+#ifdef NON_MATCHING
 int sceIoctl(int fd, int request, void* argp)
 {
     FsIoctlReq* g = &_send_data.ioctl;
@@ -928,6 +934,9 @@ int sceIoctl(int fd, int request, void* argp)
     DeleteSema(h);
     return result;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_sceFsIobSemaMK", sceIoctl);
+#endif
 
 int sceIoctl2(int fd, int request, void* argp, unsigned int arglen, void* bufp, unsigned int buflen)
 {

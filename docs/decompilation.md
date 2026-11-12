@@ -2970,8 +2970,16 @@ The receive handler snapshots the normalized request ID before scanning
 the interrupt-shared slot table, avoiding a stack-field reload on each
 iteration. Its initial slot test still differs in allocation and scheduling,
 and `sceIoctl` differs in constant placement and scheduling; neither has
-been forced with dead assignments or constant aliases. The whole GCC unit
-remains an unlinked C draft; all linked code and data remain assembly-owned.
+been forced with dead assignments or constant aliases.
+
+The unit links as a partial C unit that owns its `.data`, `.rodata` and
+`.bss`; the receive handler and `sceIoctl` keep fallbacks. `_fs_init` is a
+plain zero-initialized static: GCC 2.9 keeps an explicit `= 0` in `.data`, and
+an explicit section attribute would emit it ahead of `_sceFs_q`. The handler's
+fallback addresses `_rcv_data_cmd`'s interior, so the symbol carries its
+`0x440` size. `sceSifInitIopHeap`'s first data object, `_bind`, takes the
+eight-byte alignment that supplies the zero word after `_fswildcard`, as the
+other SDK units' first data objects do.
 
 ## Decimal conversion
 
