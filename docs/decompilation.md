@@ -2007,23 +2007,21 @@ All writable state remains assembly, including the DMA descriptor's relocatable
 assembler-named reference and unresolved callback-stack allocation. YAML and
 the diagnostic literal also remain assembly.
 
-`sdk/sceGsSetDefDispEnv.c` remains an unlinked EE GCC 2.9 draft. Typed m2c
-recovers NTSC/PAL origins, interlace and frame-mode handling, horizontal
-magnification, framebuffer width, and background clearing. The
+`sdk/sceGsSetDefDispEnv.c` restores default display setup with EE GCC 2.9,
+following the [ICO reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libgraph/graph003.c).
+NTSC/PAL origins, interlace and frame-mode handling, horizontal magnification,
+framebuffer width, and background clearing are packed as whole register words
+with retail's explicit coordinate masks. The packing uses a local `long long`
+typedef: plain `long`, `long long`, or `u_long` casts change OR association and
+register allocation, presumably because GCC 2.9 builds the typedef as a
+distinct type variant. In both interlaced arms the vertical offset sum passes
+through an empty asm, labeled `FAKEMATCH`, which places the divide-by-zero trap
+before the shift. The closest form without it, plain `long` packing with a
+ternary field height in the interlaced arms, schedules the trap correctly but
+differs in four register choices per interlaced arm. The
 [reference SDK declaration](https://github.com/parappadev/parappa2/blob/main/include/rtl/ee/libgraph.h)
 returns `void`; the existing double-buffer caller's unused `int` declaration
-is ABI-compatible. The packed words retain retail's explicit coordinate masks
-and unmasked dimension shifts.
-
-Explicit 64-bit field temporaries and sequential progressive-mode OR updates
-recover the division/multiply scheduling and the progressive paths. The current
-compiler-only draft compares at 99.68%. Interlaced packing still groups the
-magnification and Y fields where retail groups magnification and width; its
-registers and final OR operands therefore differ. Equivalent groupings,
-declaration orders, integer promotions, pinned assembler variants, and
-optimizer settings have not resolved that boundary. No workaround is selected.
-The diagnostic also retains its literal-symbol name difference. YAML text and
-the diagnostic pool remain assembly-owned, with no matched-source credit.
+is ABI-compatible. The function and diagnostic literal link from C.
 
 `sdk/__kernel_cos.c` restores the double-precision cosine kernel, its tail
 correction, and the word-based quarter-argument split from typed m2c and the
