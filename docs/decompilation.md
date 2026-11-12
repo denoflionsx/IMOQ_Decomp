@@ -2296,7 +2296,13 @@ constructor's `try` covers the pointer test, and inline MSL-style `copy_backward
 zero-capacity default compiles to `bnez` with a duplicated `sltu` where retail uses
 `beqzl` with `li` in the slot, and retail has one more `nop` at the doubling join.
 Linking it would also need compiled literals bound to the assembly-owned
-`@5005`/`@5006`.
+`@5005`/`@5006`. Retail's `beql` there is the only branch-likely instruction in any
+MWCC-compiled code across the five images, and neither pinned 3.0 build emits one for
+any zero-default spelling, flag or optimization pragma; the 2.4 build does but differs
+broadly. The unit's DWARF path (`C:\CodeWarrior\2.4_FE_Based_4.2.5\PS2 Support\Msl`)
+shows the library was built separately, so the remaining difference is likely a
+different compiler build. `newcap = capacity_ != 0 ? capacity_ : 1` gives the layout a
+delay-slot fill would turn into retail's form and is the likely original spelling.
 
 The linked methods use the default exception and RTTI settings. Exception
 support is enabled only for the insertion draft, whose reference-counted
