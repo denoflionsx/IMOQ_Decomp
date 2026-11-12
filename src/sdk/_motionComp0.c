@@ -2202,7 +2202,6 @@ void _pictureHeader(MpegDecoder* dec)
     _updateTempTackData(dec, temporal_reference);
 }
 
-#ifdef NON_MATCHING
 void _extensionAndUserData(MpegDecoder* dec)
 {
     void (*extHandler[11])(MpegDecoder*) = { _unknown_extension,
@@ -2235,9 +2234,6 @@ void _extensionAndUserData(MpegDecoder* dec)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _extensionAndUserData);
-#endif
 
 #ifdef NON_MATCHING
 void _pictureCodingExtension(MpegDecoder* dec)
@@ -2323,7 +2319,6 @@ void _groupOfPicturesHeader(MpegDecoder* dec)
     _extensionAndUserData(dec);
 }
 
-#ifdef NON_MATCHING
 void _quantMatrixExtension(MpegDecoder* dec)
 {
     if ((dec->load_intra_quantiser_matrix = _nextBit(dec, 1)) != 0) {
@@ -2343,9 +2338,6 @@ void _quantMatrixExtension(MpegDecoder* dec)
         _Error(dec, "load_chroma_non_intra_quantizer_matrix == 1");
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _quantMatrixExtension);
-#endif
 
 #ifdef NON_MATCHING
 void _pictureDisplayExtension(MpegDecoder* dec)
@@ -2399,7 +2391,6 @@ void _copyrightExtension(MpegDecoder* dec)
 INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _copyrightExtension);
 #endif
 
-#ifdef NON_MATCHING
 int _decPicture(MpegDecoder* dec)
 {
     RefImage* p;
@@ -2430,9 +2421,6 @@ int _decPicture(MpegDecoder* dec)
     }
     return r;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _decPicture);
-#endif
 
 void _outputFrame(MpegDecoder* dec, int frame, int refCount)
 {
@@ -2565,7 +2553,6 @@ int _updateRefImage(MpegDecoder* dec, int second)
 INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _updateRefImage);
 #endif
 
-#ifdef NON_MATCHING
 static int _isOutSizeOK(MpegDecoder* dec, RefImage* p)
 {
     MpegDecoder* c = dec;
@@ -2584,9 +2571,6 @@ static int _isOutSizeOK(MpegDecoder* dec, RefImage* p)
     }
     return flag;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _isOutSizeOK);
-#endif
 
 #ifdef NON_MATCHING
 void _cpr8(MpegDecoder* dec, RefImage* im)

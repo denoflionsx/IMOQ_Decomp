@@ -3117,11 +3117,11 @@ Retail embeds `_maxval` inside `_copyRefImage`'s text, so the draft constant is
 compiled only with the drafts. The extracted reference treats this mixed
 code/data function as data and reports 64 functions for the 65 entry points.
 
-The unit links as a partial C unit with its writable data. Twenty-one matching
-routines link from C. The diagnostics alternate between matching and
-nonmatching callers, and compiled literals would form one contiguous pool, so
-every string-owning routine keeps its fallback, matching or not. The
-extension dispatch table travels with `_extensionAndUserData`. `_getRef0`
+The unit links as a partial C unit with its writable data. Twenty-five
+matching routines link from C. Compiled literals form one contiguous pool
+after the fallback-owned strings, so only the final run of diagnostics, from
+the extension dispatch table onward, is C-owned. Earlier string-owning
+routines keep their fallbacks, matching or not. `_getRef0`
 matches only in the compiler-only object: the placeholder compilation assigns
 different stack slots. The DMA tag buffer remains assembly-owned BSS with its
 fallback.
