@@ -12,6 +12,7 @@ options:
   asset_path: assets/main
   src_path: src
   hasm_in_src_path: true
+  extensions_path: tools/splat_ext
   build_path: build
   ld_script_path: build/SLUS_202.67.ld
   symbol_addrs_path: [config/main.symbol_addrs.txt, config/undefined_syms.txt]
@@ -219,11 +220,11 @@ segments:
   - [0x31a20, c, sdk/malloc]
   - [0x31ac0, c, sdk/malloc_extend_top]
   - [0x32440, c, sdk/_mbtowc_r]
-  - [0x32478, asm, sdk/memchr]
-  - [0x32558, asm, sdk/memcmp]
-  - [0x325f0, asm, sdk/memcpy]
-  - [0x326a0, asm, sdk/memmove]
-  - [0x327a8, asm, sdk/memset]
+  - {start: 0x32478, type: gas, name: sdk/memchr, align: 0x8}
+  - {start: 0x32558, type: gas, name: sdk/memcmp, align: 0x8}
+  - {start: 0x325f0, type: gas, name: sdk/memcpy, align: 0x8}
+  - {start: 0x326a0, type: gas, name: sdk/memmove, align: 0x8}
+  - {start: 0x327a8, type: gas, name: sdk/memset, align: 0x8}
   - [0x32868, c, sdk/__malloc_lock]
   - [0x32938, c, sdk/_Balloc]
   - [0x33950, c, sdk/_printf_r]
@@ -234,14 +235,14 @@ segments:
   - [0x33e40, c, sdk/_kill_r]
   - [0x33eb8, c, sdk/_sprintf_r]
   - [0x33fd0, c, sdk/__sread]
-  - [0x34140, asm, sdk/strcat]
-  - [0x34270, asm, sdk/strchr]
-  - [0x34400, asm, sdk/strcmp]
-  - [0x34548, asm, sdk/strcpy]
-  - [0x34660, asm, sdk/strlen]
+  - {start: 0x34140, type: gas, name: sdk/strcat, align: 0x8}
+  - {start: 0x34270, type: gas, name: sdk/strchr, align: 0x8}
+  - {start: 0x34400, type: gas, name: sdk/strcmp, align: 0x8}
+  - {start: 0x34548, type: gas, name: sdk/strcpy, align: 0x8}
+  - {start: 0x34660, type: gas, name: sdk/strlen, align: 0x8}
   - [0x34798, c, sdk/strlwr]
-  - [0x347e8, asm, sdk/strncmp]
-  - [0x349a0, asm, sdk/strncpy]
+  - {start: 0x347e8, type: gas, name: sdk/strncmp, align: 0x8}
+  - {start: 0x349a0, type: gas, name: sdk/strncpy, align: 0x8}
   - [0x34b60, c, sdk/strstr]
   - [0x34be8, c, sdk/strupr]
   - [0x34c38, c, sdk/__sprint]

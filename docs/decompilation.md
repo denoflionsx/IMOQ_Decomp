@@ -338,25 +338,20 @@ with its AFL 2.0 attribution retained in `include/osd_config.h`.
 The retail `memchr`, `memcmp`, `memcpy`, `memmove`, `memset`, `strcat`, `strchr`,
 `strcmp`, `strcpy`, `strlen`, `strncmp` and `strncpy` are not compiled C. They are
 newlib's hand-written quadword assembly for the R5900 (`libc/machine/r5900/*.S`,
-Cygnus Solutions, 1999), the same files as in
-[KH1's toolchain](https://github.com/ethteck/gcc-kh1/tree/master/newlib/libc/machine/r5900);
+Cygnus Solutions, 1999), linked from `src/sdk/<name>.S` with the Cygnus notice intact.
+The same files ship with
+[PaRappa 2's toolchain](https://github.com/polybiusproxy/parappa2_gcc/tree/main/newlib/libc/machine/r5900),
+and [KH1's toolchain](https://github.com/ethteck/gcc-kh1/tree/master/newlib/libc/machine/r5900);
 retail keeps the source's unusual `pcpyud` operands and placeholder `nop`s.
-Preprocessed with EE `cpp` and assembled by the pinned `2.9` (991111a) assembler with
-`-EL -mcpu=5900 -mips3 -G0`, `memchr`, `memcmp`, `strcat`, `strchr`, `strcmp`, `strlen`
-and `strncmp` reproduce retail exactly. `memcpy`, `memmove`, `memset`, `strcpy` and
-`strncpy` differ only in their short byte-tail loops: retail places the loop's last
-instruction before the branch with a `nop` in the slot, which none of nine tested
-assemblers produces from the Cygnus text, so retail used a revision that moves that
-instruction out of the `noreorder` block. The `2.96` assembler rejects these loops as
-problematic short loops. The C drafts below are therefore not recoverable source;
-linking these units would need a preprocessed-assembly build path and earns no C
-credit.
-
-`sdk/memcmp.c` is an unlinked draft. Its scalar TImode MMI wrappers keep the
-quadword XOR and reduction in registers; EE GCC 2.9 with the 2.96 assembler
-reproduces the unsigned byte tail. The block loop still differs in cursor
-allocation and scheduling. The vector builtins accept V2DImode inputs, but
-vector-to-scalar casts fail and union views spill; the scalar draft avoids both.
+They build as `gas` units with the pinned `2.9` (991111a) preprocessor and assembler
+(`-EL -mcpu=5900 -mips3 -G0`); `strcat`'s `jal strcpy` stays a relocation.
+`memcpy`, `memmove`, `memset`, `strcpy` and `strncpy` use a revision of their short
+byte-tail loops: retail places the loop's last instruction before the branch with a
+`nop` in the slot, which none of nine tested assemblers produces from the Cygnus
+text, so the sources move that instruction out of the `noreorder` block. The `2.96`
+assembler rejects these loops as problematic short loops. Every pinned assembler
+records the `.align 2` text as 4-byte aligned, but retail places each object on an
+8-byte boundary, so the layout sets `align: 0x8`.
 
 In `sceGszbufaddr`, EE GCC 2.9 combines the named `sceGsInterMode` and
 `sceGsFFMode` comparisons into one 64-bit masked load. The source retains the
@@ -372,79 +367,6 @@ its small-block clearing into the caller. The macro's local byte count affects
 EE GCC 2.96 register allocation and `memset` argument preparation. The chunk
 fields and macro follow Doug Lea's public-domain malloc 2.6.4 in
 [newlib 1.9](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdlib/mallocr.c).
-
-`sdk/memcpy.c` is an unlinked draft. It recovers the aligned 32-byte
-quadword-pair loop, 8-byte remainder loop, and byte tail. The signed local
-length follows the
-[newlib 1.9 implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/string/memcpy.c).
-EE GCC 2.96 supports the quadword assignments, but saved destination allocation,
-loop scheduling, and byte-tail register reuse still differ from retail. GCC 2.9
-also differs, including additional induction pointers in its wide-copy loop.
-The released Windows EE GCC 2.95.2-273a and 2.95.3-114/136 frontends,
-using their bundled unmodified assemblers, reproduce the bulk-loop load/count
-scheduling more closely: the source compares at 92.61364%, versus 82.13636%
-with the selected 2.96 profile, and destination-register allocation and
-byte-tail scheduling still differ. They stay research-only toolchains, with no
-compiler profile, until a complete match is established. Separate unsigned
-bulk/signed tail counters and explicit copy values do not resolve the remaining
-differences.
-
-`sdk/memset.c` is an unlinked draft. It reconstructs the aligned 32-byte pair
-stores, 8-byte remainder stores, and byte tail. The byte broadcast uses the
-native `pcpyh` and `pcpyld` vector builtins. EE GCC 2.96 requires V8HImode for
-`pcpyh` and V2DImode for `pcpyld`; scalar TImode casts to these vector types
-are rejected. The typed union preserves the broadcast semantics but introduces
-stack spills absent from retail. Scalar/vector transfer, register allocation,
-and loop scheduling remain unresolved.
-
-`sdk/memchr.c` is an unlinked draft. The aligned search XORs each quadword
-against the broadcast byte, then detects zero bytes with packed byte subtraction
-and high-bit masks before its scalar tail. The native byte subtract builtin
-takes V16QImode. Its union transfers and 64-bit reduction spill to the stack,
-unlike the retail register-only MMI path; register allocation and scheduling
-remain unresolved.
-
-`sdk/strcpy.c` is an unlinked draft. It keeps the separate 16-byte packed and
-8-byte scalar paths, testing for a zero byte before storing a wide word, then
-copies the terminator through the byte tail. The packed subtraction and
-high-bit masks use native MMI builtins. Union transfers for those masks and the
-two-half reduction spill to the stack; register allocation and loop scheduling
-remain unresolved.
-
-`sdk/strcat.c` is an unlinked draft. It reconstructs the aligned packed/scalar
-destination scans, byte tail, and `strcpy` call. `ee_mmi.h` expresses the
-packed operations on scalar TImode values with small hardware-instruction
-wrappers; the two-half reduction uses an early-clobber output because its first
-instruction must preserve the input for the second. These wrappers avoid
-vector-union spills, but constant placement, loop scheduling, and retail's
-full-width saved registers remain unresolved. The native compilers accept
-`register_precision(s0, 128)` as a function attribute and emit a quadword save
-for that register; repeated attributes in a single declaration retain only the
-last one in the tested profiles. No save-width annotation is selected here.
-
-`sdk/strlen.c` is an unlinked draft. Its 16-byte packed path uses the same
-scalar MMI wrappers, alongside the 8-byte scalar path and final byte scan. It
-introduces no vector-union spills, but constant construction, register
-assignment, and loop scheduling differ from retail with both pinned compiler
-profiles. Disabling instruction scheduling changes the comparison without
-resolving those differences.
-
-`sdk/strcmp.c` is an unlinked draft. It compares aligned 16-byte blocks using
-packed word subtraction, then checks for zero bytes before advancing. The
-8-byte path uses the scalar zero-byte test, and the byte tail returns the
-unsigned character difference. The scalar MMI wrappers avoid vector-union
-spills; constant construction, register allocation, and loop scheduling remain
-unresolved. Native vector-to-vector casts compile for register operands in EE
-GCC 2.96, but folding a cast into a vector memory operand can cause an internal
-compiler error. No vector casts are needed by the selected scalar TImode draft.
-
-`sdk/memmove.c` is an unlinked draft. It copies overlapping ranges backward and
-otherwise uses the aligned quadword-pair, 8-byte, and byte loops. Its signed
-local length follows the `memcpy` draft. EE GCC 2.9 retains extra induction
-pointers and differs in saved destination, counter allocation, and scheduling;
-disabling strength reduction and GCSE removes some differences without
-recovering the retail object. Neither optimization setting is selected for this
-draft.
 
 `sdk/__ieee754_sqrtf.c` matches the complete trial-subtraction root,
 exponent-zero passthrough, negative input operation, and guard-bit rounding.
@@ -1689,14 +1611,6 @@ the image tag last and each address after its register value, fixes
 short-parameter conversion order, register allocation, and tag-store
 scheduling. The switch table and size-error string link from C.
 
-`sdk/strchr.c` is an unlinked draft. It broadcasts the requested unsigned
-byte, checks aligned 16-byte packed or 8-byte scalar blocks for zero bytes and
-matches, then searches the candidate block byte by byte. Searching for zero
-returns the string terminator. The scalar TImode MMI interface adds a packed
-XOR primitive without vector-union spills. Both pinned compiler profiles
-differ in constant construction, register allocation, and packed-loop
-scheduling; the draft selects EE GCC 2.9.
-
 `sdk/sceGsResetGraph.c` restores the reset/mode-change switch and
 `sceGsGetGParam` with EE GCC 2.9. The latter owns its initialized, aligned
 function-local `gp` record, emitted as the retail `gp.6`; the data is linked
@@ -1721,14 +1635,6 @@ without changing the argument/result ABI. The patched alarm selectors (`0xFC`,
 `0xFD`, `-0xFE`, `-0xFF`), duplicate-selector gates, and existing RFU names
 remain unchanged. Typed m2c identifies the syscall as unsupported, so the
 gates stay native source with no C/C++ progress credit.
-
-`sdk/strncpy.c` is an unlinked draft. Its first packed probe preserves
-retail's unusual `(~value - ones) & ~value` operand use, which conservatively
-falls back for many nonzero bytes. After one 16-byte copy, the later packed
-test joins the shared 8-byte copy loop; remaining bytes and terminator padding
-follow the scalar tail. The draft keeps this typed m2c control flow rather
-than normalizing it into a repeating quadword loop. EE GCC 2.9 still differs
-in register allocation, constant construction, reload width, and scheduling.
 
 `sdk/QueryIntrContext.c` restores the 14 interrupt-control/alarm functions
 with EE GCC 2.9. CP0 status reads and `sync` remain hardware primitives;
@@ -1830,15 +1736,6 @@ union initializes those tables without unsupported 128-bit constant arithmetic.
 The adjacent kernel-library marker remains separately extracted assembly data.
 An explicit YAML pad preserves the zero-filled `0x30` bytes before the syscall
 block. Both compiler-only functions match without fallbacks.
-
-`sdk/strncmp.c` is an unlinked EE GCC 2.9 draft. Typed m2c supplies the
-aligned 16-byte and 8-byte comparison loops and the bounded byte tail; existing
-MMI helpers restore packed subtraction, NUL detection, and lane reduction. Each
-matching chunk reduces the remaining length before its NUL check, and exhausted
-counts return zero without comparing another chunk. Chunk mismatches fall back
-to the byte loop, so mismatches beyond a shared NUL do not affect the result. Both
-compiler profiles still differ in packed-register allocation, mask construction,
-and instruction ordering.
 
 Adding the `ccGame` town, server, and block accessors to the shared header
 changed MWCC's literal ordering in `ccEnemyG::moveEGG`, an eight-byte GCMN

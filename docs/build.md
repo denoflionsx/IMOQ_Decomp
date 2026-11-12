@@ -21,6 +21,14 @@ runtime uses MWCC 3.0; game units use 3.0.1. GCC profiles include their
 matching EE assembler; `GCC_AS_VERSIONS` can select another pinned assembler
 independently.
 
+Original assembly sources, `src/**/*.S`, use the `gas` segment type from
+`tools/splat_ext/`. EE `cpp` preprocesses them in assembler mode, and the
+`GAS_VERSION` toolchain assembles them unless `GCC_VERSIONS` or
+`GCC_AS_VERSIONS` selects another. Their objects are normalized and linked
+like complete GCC units; a segment's `align` sets text alignment the source
+does not record. Reconstructed native `.s` units remain `hasm`, assembled by
+GNU `as` without progress credit.
+
 Under WSL, keep the checkout on the Linux filesystem for faster linking and
 reliable file watching. Windows mounts such as `/mnt/c` may not deliver change events.
 

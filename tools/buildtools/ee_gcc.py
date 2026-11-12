@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile C units with the pinned EE GCC and GNU assembler."""
+"""Compile C units, or preprocess `.S` assembly units, with the pinned EE GCC and GNU assembler."""
 import argparse
 import json
 import re
@@ -47,7 +47,11 @@ def main():
         output.parent.mkdir(parents=True, exist_ok=True)
     cpp_flags = [flag for flag in flags if flag.startswith('-D')]
     flags = [flag for flag in flags if not flag.startswith('-D')]
-    cpp = [args.cpp, *('-D' + define for define in profile['cpp_defines']), *cpp_flags, '-DM2CTX', '-Iinclude']
+    assembly_source = args.source.suffix == '.S'
+    if assembly_source and args.asm_output:
+        parser.exit(1, 'Preprocessed assembly units have no assembly fallbacks\n')
+    cpp = [args.cpp, *(['-lang-asm'] if assembly_source else []), *('-D' + define for define in profile['cpp_defines']),
+           *cpp_flags, '-DM2CTX', '-Iinclude']
     dependencies = subprocess.check_output([*cpp, '-MM', str(args.source)], text=True)
     placeholder = None
 
@@ -58,9 +62,12 @@ def main():
             preprocessed = directory / 'source.i'
             assembly = directory / 'source.s'
             raw = directory / 'source.o'
-            subprocess.run([*cpp, str(source), str(preprocessed)], check=True)
-            partial_flags = ['-ffunction-sections', '-fdata-sections'] if args.asm_output else []
-            subprocess.run([args.compiler, '-quiet', *flags, *partial_flags, str(preprocessed), '-o', str(assembly)], check=True)
+            if assembly_source:
+                subprocess.run([*cpp, str(source), str(assembly)], check=True)
+            else:
+                subprocess.run([*cpp, str(source), str(preprocessed)], check=True)
+                partial_flags = ['-ffunction-sections', '-fdata-sections'] if args.asm_output else []
+                subprocess.run([args.compiler, '-quiet', *flags, *partial_flags, str(preprocessed), '-o', str(assembly)], check=True)
             assembler_flags = ['-g'] if '-g' in flags else []
             subprocess.run([args.assembler, '-EL', '-mcpu=' + args.assembler_cpu, '-mips3', '-G0', *assembler_flags,
                             '-o', str(raw), str(assembly)], check=True)

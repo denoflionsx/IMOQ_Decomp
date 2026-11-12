@@ -398,6 +398,7 @@ def main():
     parser.add_argument('--named-text', action='store_true', help='name retained function sections for explicit layout selection')
     parser.add_argument('--keep-ctors', action='store_true', help='retain the initializer pointer table explicitly selected by the layout')
     parser.add_argument('--literals', type=Path, help='retail values of shared fallback literals')
+    parser.add_argument('--text-align', type=int, help='retail text alignment that the assembled source does not record')
     parser.add_argument('source', type=Path)
     parser.add_argument('output', type=Path)
     args = parser.parse_args()
@@ -419,6 +420,8 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes(data)
     arguments = [argument for name in sorted(bound) for argument in ('--localize-symbol', name)]
+    if args.text_align:
+        arguments += ['--set-section-alignment', f'.text={args.text_align}']
     for section in [*gone, '.discard', *([] if args.keep_ctors else ['.ctor']), '.debug', '.line', '.mdebug', '.mdebug.eabi64']:
         arguments += ['--remove-section', section, '--remove-section', '.rel' + section]
     keep_local = set(args.keep_local_names.read_text().splitlines())

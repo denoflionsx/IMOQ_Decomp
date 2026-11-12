@@ -88,7 +88,6 @@ GCC_FLAGS = {
     'sdk/__ieee754_fmodf': '-O2 -G0',
     'sdk/sceGsSetDefDBuff': '-O2 -G0',
     'sdk/sceCdRead': '-O2 -G0',
-    'sdk/strncmp': '-O2 -G0',
     'sdk/setD4_CHCR': '-O2 -G0',
     'sdk/scalbn': '-O2 -G0',
     'sdk/setD3_CHCR': '-O2 -G0',
@@ -145,15 +144,11 @@ GCC_FLAGS = {
     'sdk/litodp': '-O2 -G0',
     'sdk/__ieee754_sqrtf': '-O2 -G0',
     'sdk/sceCdStatus': '-O2 -G0',
-    'sdk/memcpy': '-O2 -G0',
-    'sdk/memset': '-O2 -G0',
-    'sdk/memchr': '-O2 -G0',
     'sdk/sceGsSetDefClear': '-O2 -G0',
     'sdk/_calloc_r': '-O2 -G0',
     'sdk/dptoul': '-O2 -G0',
     'sdk/__unpack_d': '-O2 -G0',
     'sdk/sceGszbufaddr': '-O2 -G0',
-    'sdk/memcmp': '-O2 -G0',
     'sdk/sceDeci2Open': '-O2 -G0',
     'sdk/sceGsSyncVCallback': '-O2 -G0',
     'sdk/dptoli': '-O2 -G0',
@@ -175,21 +170,14 @@ GCC_FLAGS = {
     'sdk/setup': '-O2 -G0',
     'sdk/_sysbitInit': '-O2 -G0',
     'sdk/floorf': '-O2 -G0',
-    'sdk/strcpy': '-O2 -G0',
-    'sdk/strcat': '-O2 -G0',
-    'sdk/strlen': '-O2 -G0',
     'sdk/__kernel_cosf': '-O2 -G0',
     'sdk/cosf': '-O2 -G0',
-    'sdk/memmove': '-O2 -G0',
     'sdk/__fixunsdfdi': '-O2 -G0',
     'sdk/__pack_d': '-O2 -G0',
     'sdk/sinf': '-O2 -G0',
     'sdk/__fixunssfdi': '-O2 -G0',
     'sdk/fflush': '-O2 -G0',
     'sdk/__swsetup': '-O2 -G0',
-    'sdk/strcmp': '-O2 -G0',
-    'sdk/strchr': '-O2 -G0',
-    'sdk/strncpy': '-O2 -G0',
     'sdk/cos': '-O2 -G0',
     'sdk/sin': '-O2 -G0',
     'sdk/std': '-O2 -G0',
@@ -236,23 +224,19 @@ GCC_VERSIONS = {
     'sdk/sceSifResetIop': '2.9',
     'sdk/sceGsSetDefDBuff': '2.9',
     'sdk/sceCdRead': '2.9',
-    'sdk/strncmp': '2.9',
     'sdk/setD4_CHCR': '2.9',
     'sdk/setD3_CHCR': '2.9',
     'sdk/sceDevVu0CheckBusy': '2.9',
     'sdk/sceSifInitIopHeap': '2.9',
     'sdk/sceDevVif0Reset': '2.9',
     'sdk/QueryIntrContext': '2.9',
-    'sdk/strncpy': '2.9',
     'sdk/sceGsSetDefDrawEnv': '2.9',
     'sdk/sceGsResetGraph': '2.9',
-    'sdk/strchr': '2.9',
     'sdk/sceGsSetDefLoadImage': '2.9',
     'sdk/sceGsExecLoadImage': '2.9',
     'sdk/_sceSDC': '2.9',
     'sdk/setup': '2.9',
     'sdk/_sysbitInit': '2.9',
-    'sdk/memmove': '2.9',
     'sdk/sceCdStatus': '2.9',
     'sdk/sceGsSetDefClear': '2.9',
     'sdk/sceGszbufaddr': '2.9',
@@ -270,7 +254,6 @@ GCC_VERSIONS = {
     'sdk/sceGifPkRef': '2.9',
     'sdk/sceGsSetHalfOffset': '2.9',
     'sdk/TerminateLibrary': '2.9',
-    'sdk/memcmp': '2.9',
 }
 GCC_AS_VERSIONS = {
     'sdk/SetTLBHandler': '2.96',
@@ -314,8 +297,9 @@ GCC_AS_VERSIONS = {
     'sdk/__fixunssfdi': '2.9',
     'sdk/sceGsResetPath': '2.96',
     'sdk/_sysbitInit': '2.96',
-    'sdk/memcmp': '2.96',
 }
+# Original `.S` units are preprocessed and assembled by this toolchain unless selected above.
+GAS_VERSION = '2.9'
 GCC_AS_CPUS = {
     'sdk/__ieee754_acosf': '4000',
     'sdk/__kernel_tanf': '4000',
@@ -485,7 +469,9 @@ def strip_zero_pads(text):
 def build_target(ninja, target, basename, entries):
     groups = {id(entry.segment.get_most_parent()): entry.segment.get_most_parent() for entry in entries}
     segments = [segment for group in groups.values() for segment in group.subsegments]
-    linked = {segment.name: segment.type for segment in segments if segment.type in ('c', 'cpp')}
+    linked = {segment.name: 'S' if segment.type == 'gas' else segment.type for segment in segments if segment.type in ('c', 'cpp', 'gas')}
+    # The retail objects of original assembly units were aligned beyond their `.align` directives.
+    text_align = {segment.name: segment.align for segment in segments if segment.type == 'gas' and segment.align}
     link_objects = {str(entry.object_path) for entry in entries if entry.object_path is not None}
     fallback_objects = set()
 
@@ -511,11 +497,11 @@ def build_target(ninja, target, basename, entries):
         if seg.type in ('o', 'pad'):
             continue
         kind, unit = seg.type, seg.name
-        if kind in ('asm', 'c', 'cpp', 'hasm'):
+        if kind in ('asm', 'c', 'cpp', 'hasm', 'gas'):
             if not unit.endswith('.sinit'):
                 code_units.append(unit)
             path = seg.asm_out_path() if kind == 'hasm' else Path(f'asm/{target}/{unit}.s')
-            if kind != 'hasm' and source_path(unit) is not None:
+            if kind in ('asm', 'c', 'cpp') and source_path(unit) is not None:
                 literals[unit] = split_function_assembly(seg, target, data, link_objects)
         elif hasattr(seg, 'asm_out_path'):
             path = seg.asm_out_path()
@@ -561,7 +547,8 @@ def build_target(ninja, target, basename, entries):
                                   *map(str, Path('tools/mwccgap/mwccgap').glob('*.py'))})
     return dict(target=target, basename=basename, entries=entries, linked=linked, link_objects=link_objects,
                 pieces=pieces, code_units=code_units, names=names, refs_path=refs_path, main_names=main_names,
-                duplicate_names=duplicate_names, source_dependencies=source_dependencies, literals=literals)
+                duplicate_names=duplicate_names, source_dependencies=source_dependencies, literals=literals,
+                text_align=text_align)
 
 
 def split_text_objects(entries):
@@ -598,14 +585,17 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
             if unit in linked:
                 raise ValueError(f'{unit}: linked source unit has no source file')
             continue
-        if src.suffix.lower() == '.s':
+        if src.suffix == '.s':
             # Native bootstrap assembly is linked by Splat, without C/C++ progress credit.
             report['metadata']['source_path'] = str(src)
             continue
         is_c = src.suffix.lower() == '.c'
-        commands.append({'directory': str(Path.cwd()), 'file': str(src),
-                         'arguments': ['clang' if is_c else 'clang++', '-m32', '-std=gnu89' if is_c else '-std=c++98',
-                                       '-Iinclude', '-Isrc', '-fsyntax-only', str(src)]})
+        is_gas = src.suffix == '.S'
+        gcc = unit in GCC_FLAGS or is_gas
+        if not is_gas:
+            commands.append({'directory': str(Path.cwd()), 'file': str(src),
+                             'arguments': ['clang' if is_c else 'clang++', '-m32', '-std=gnu89' if is_c else '-std=c++98',
+                                           '-Iinclude', '-Isrc', '-fsyntax-only', str(src)]})
         sources = set()
         has_assembly = re.search(r'^\s*INCLUDE_(?:ASM|RODATA)\(', ''.join(source_lines(src, sources)), re.M) is not None
         report['metadata'].update(complete=unit in linked and not has_assembly, source_path=str(src))
@@ -626,7 +616,7 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
             keep = f'build/{target}/keep/{unit}.txt'
             code = Path(f'asm/{target}/{unit}.s')
             functions = re.findall(r'^glabel (\S+)', code.read_text(), re.M) if code.exists() else []
-            link = f'build/src/{unit}{src.suffix.lower()}.o'
+            link = f'build/src/{unit}.{linked[unit]}.o'
             text_entries = [entry.section_link for entry in entries
                             if str(entry.object_path) == link and entry.section_link.startswith('.text.')]
             named_text = text_entries and link in split_text
@@ -645,7 +635,7 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
             extern = ' '.join('--extern-section ' + section for section in sorted(DATA_SECTIONS - owned))
             dependencies += [keep, keep_local, refs_path]
             outputs.append(link)
-            link_input = obj if unit in GCC_FLAGS else raw
+            link_input = obj if gcc else raw
             literals = ''
             if has_assembly:
                 link_input = f'build/{target}/{src}.asm.o'
@@ -665,23 +655,25 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
                 dependencies.append(order_path)
                 order = f'--order {order_path} '
             named = '--named-text ' if named_text else ''
+            text_align = f'--text-align {image["text_align"][unit]} ' if unit in image['text_align'] else ''
             ctors = '--keep-ctors ' if '.ctor' in owned else ''
-            variables['link_command'] = (f'&& $python -m tools.buildtools.elf_patcher {extern} {order}{literals}{named}{ctors}--keep-symbols {keep} --globalize-names {refs_path} '
+            variables['link_command'] = (f'&& $python -m tools.buildtools.elf_patcher {extern} {order}{literals}{named}{ctors}{text_align}--keep-symbols {keep} --globalize-names {refs_path} '
                 f'--keep-local-names {keep_local} {link_input} {link}')
         else:
             variables['flags'] += ' -DNON_MATCHING'
         dependencies += [str(path) for path in sorted(sources - {src})]
         rule = 'mwcc'
-        if unit in GCC_FLAGS:
-            if src.suffix != '.c':
-                raise ValueError(f'{unit}: EE GCC requires a C unit')
+        if gcc:
+            if src.suffix not in ('.c', '.S'):
+                raise ValueError(f'{unit}: EE GCC requires a C or preprocessed assembly unit')
             rule = 'ee_gcc'
             # Complete GCC units link their normalized object; alias names stay intact there.
             if unit in linked and not has_assembly:
                 variables['names'] = ''
-            variables['flags'] = GCC_FLAGS[unit] + ('' if unit in linked else ' -DNON_MATCHING')
-            profile = GCC_TOOLCHAINS[GCC_VERSIONS.get(unit, '2.96')]
-            assembler_profile = GCC_TOOLCHAINS[GCC_AS_VERSIONS.get(unit, GCC_VERSIONS.get(unit, '2.96'))]
+            variables['flags'] = GCC_FLAGS.get(unit, '') + ('' if unit in linked else ' -DNON_MATCHING')
+            version = GCC_VERSIONS.get(unit, GAS_VERSION if is_gas else '2.96')
+            profile = GCC_TOOLCHAINS[version]
+            assembler_profile = GCC_TOOLCHAINS[GCC_AS_VERSIONS.get(unit, version)]
             variables.update(gcc=profile['compiler'], gcc_cpp=profile['cpp'], gcc_as=assembler_profile['assembler'],
                              gcc_as_cpu=GCC_AS_CPUS.get(unit, '5900'))
             dependencies += [profile['compiler'], profile['cpp'], assembler_profile['assembler'], 'tools/buildtools/ee_gcc.py']
@@ -919,7 +911,7 @@ def configure(noclean, objdiff, nonmatching=()):
         configuration = {'$schema': 'https://raw.githubusercontent.com/encounter/objdiff/main/config.schema.json',
                          'min_version': '3.8.3',
                          'custom_make': 'ninja', 'build_target': False, 'build_base': True,
-                         'watch_patterns': ['src/**/*.c', 'src/**/*.cpp', 'src/**/*.CPP', 'include/**/*', 'tools/buildtools/*'],
+                         'watch_patterns': ['src/**/*.c', 'src/**/*.cpp', 'src/**/*.CPP', 'src/**/*.S', 'include/**/*', 'tools/buildtools/*'],
                          'progress_categories': [{'id': target, 'name': basename} for target, basename in TARGETS.items()],
                          'units': units}
         write_file('objdiff.json', json.dumps(configuration, indent=2) + '\n')
