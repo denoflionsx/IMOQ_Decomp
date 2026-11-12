@@ -1,6 +1,5 @@
 #define PARTICLE_IMPL
 #define CCANM_CHANGE_CLUT
-#define CCCHAR_CHECK_ATTRIBUTE
 
 #include "include_asm.h"
 #include "math.h"

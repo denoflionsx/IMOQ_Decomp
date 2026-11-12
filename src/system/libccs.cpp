@@ -1,5 +1,4 @@
 #define LIBCCS_IMPL
-#define CCOBJ_DRAW
 
 #include "cchalt.h"
 #include "include_asm.h"

@@ -1,6 +1,5 @@
 #define CCCHAR_BOSS_PARAM
 #define CCCHAR_ENEMY_PARAM
-#define CCOBJ_DRAW
 #define ENTRYAFTERIMAGE_T_CTOR
 
 #include "include_asm.h"

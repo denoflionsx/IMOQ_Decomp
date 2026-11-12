@@ -610,12 +610,9 @@ public:
     void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
 #endif
     int CheckBoundingBox();
-#if defined(CCOBJ_DRAW) || defined(LIBCC3D_IMPL)
-    // FAKEMATCH: visibility guard
     ~ccObj();
     void Init(ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
     void Draw(float t);
-#endif
 #ifdef CCOBJ_STREAM_CTOR
     ccObj(ccStream* ccsc, const char* name);
 #endif

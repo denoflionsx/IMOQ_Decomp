@@ -1,5 +1,3 @@
-#define CCOBJ_DRAW
-
 #pragma inline_depth(4)
 
 #include "cchalt.h"

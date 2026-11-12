@@ -1,7 +1,6 @@
 #define LIBCCS_IMPL
 #define LIBCCS2_IMPL
 #define CCOBJ_CHUNK_CTOR
-#define CCOBJ_DRAW
 #define SYSFRAME_OUT_OF_LINE
 
 #include "include_asm.h"

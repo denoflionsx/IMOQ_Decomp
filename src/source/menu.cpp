@@ -7,7 +7,6 @@
 #include "string.h"
 #define CCSTREAM_LOOKUP_PTR
 #define CCCHAR_CHECK_LEVEL_UP
-#define CCCHAR_CHECK_ATTRIBUTE
 #include "source/menu.h"
 #include "source/boss.h"
 #include "source/calc.h"

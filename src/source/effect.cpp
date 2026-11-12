@@ -1,4 +1,3 @@
-#define CCCHAR_CHECK_ATTRIBUTE
 #define CCPARTICLE_FORCE_FIELD_CTOR
 
 #include "include_asm.h"
