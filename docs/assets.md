@@ -104,7 +104,11 @@ Y-up in metres; 1 game unit is 1 cm, and the game's Z axis is glTF's Y.
 
 Textures are indexed PNGs whose palettes are the texture's CLUT, so edits must keep
 the image indexed. Palette alpha is the PS2 range (0x80 opaque) rescaled to 0–255.
-Mip levels are separate PNGs. Object references in `ccs.json` are indices into its
+Mip levels are separate PNGs. In `ccs.json`, a texture keeps the fields
+`Decode_Texture` reads besides those its images give (mip count and size): its CLUT,
+blit group, `flag`, `psm` (0x13 for 8-bit, 0x14 for 4-bit), alpha reference `aref`,
+and VRAM position `x` and `y`. A CLUT keeps its blit group, `flag`, `cpsm`, and VRAM
+position; its colour count follows its palette. Object references in `ccs.json` are indices into its
 `objects` list; the `name` fields are for reading and are ignored when packing.
 
 `build/game.iso` rebuilds the disc image from `disc/iso/`: the retail system area,

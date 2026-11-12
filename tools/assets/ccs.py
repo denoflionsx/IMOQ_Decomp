@@ -93,6 +93,38 @@ def safe_name(name, used):
     return candidate
 
 
+TEXTURE_HEADER = struct.Struct('<IIIBBBBBBHHHI')  # ids, flag, psm, mipmap, aref, tw, th, fill, x, y, pixel words
+CLUT_HEADER = struct.Struct('<IIBBBBHHI')  # id, blit group, flag, cpsm, two padding bytes, x, y, colour count
+
+
+def texture_fields(header):
+    """Decode_Texture's header fields that the images do not give (mip count, size, and pixel words)."""
+    texture, clut, blit, flag, psm, mipmap, aref, tw, th, fill, x, y, words = TEXTURE_HEADER.unpack(header)
+    fields = {'clut': clut, 'blit': blit, 'flag': flag, 'psm': psm, 'aref': aref, 'x': x, 'y': y}
+    if fill != 0xCDCD:
+        fields['fill'] = fill
+    return fields
+
+
+def texture_header(entry, mipmap, tw, th, words):
+    return TEXTURE_HEADER.pack(entry['texture'], entry['clut'], entry['blit'], entry['flag'], entry['psm'], mipmap,
+                               entry['aref'], tw, th, entry.get('fill', 0xCDCD), entry['x'], entry['y'], words)
+
+
+def clut_fields(header):
+    """Decode_Clut's header fields besides the colour count."""
+    clut, blit, flag, cpsm, pad0, pad1, x, y, _ = CLUT_HEADER.unpack(header)
+    fields = {'blit': blit, 'flag': flag, 'cpsm': cpsm, 'x': x, 'y': y}
+    if pad0 or pad1:
+        fields['padding'] = [pad0, pad1]
+    return fields
+
+
+def clut_header(entry, count):
+    return CLUT_HEADER.pack(entry['clut'], entry['blit'], entry['flag'], entry['cpsm'], *entry.get('padding', (0, 0)),
+                            entry['x'], entry['y'], count)
+
+
 def decode_texture(payload, palette):
     """Texture payload: ids and header (28 bytes), pixels, then mip levels of (position, word count, pixels)."""
     psm, mips, wlog, hlog = payload[13], payload[14], payload[16], payload[17]
@@ -207,7 +239,12 @@ def unpack(data, directory):
             colours, _ = palette_colours(palettes[clut])
             name = label(texture)
             entry['texture'] = texture
-            entry['header'] = header.hex()
+            fields = texture_fields(header)
+            check = dict(entry, **fields)
+            if texture_header(check, header[14], header[16], header[17], struct.unpack_from('<I', header, 24)[0]) == header:
+                entry.update(fields)
+            else:
+                entry['header'] = header.hex()
             entry['images'] = []
             stem = safe_name(name, used['textures'])
             for level, (w, h, image, position_word) in enumerate(levels):
@@ -225,7 +262,11 @@ def unpack(data, directory):
                 raw(offset, end)
                 continue
             entry['clut'] = clut
-            entry['header'] = payload[:20].hex()
+            fields = clut_fields(payload[:20])
+            if clut_header(dict(entry, **fields), count) == payload[:20]:
+                entry.update(fields)
+            else:
+                entry['header'] = payload[:20].hex()
             if clut not in texture_cluts:
                 path = directory / 'palettes' / f'{safe_name(label(clut), used["palettes"])}.png'
                 path.parent.mkdir(exist_ok=True)
@@ -293,7 +334,8 @@ def pack(directory):
     for entry in manifest['chunks']:
         if entry.get('type') == 'Texture':
             _, _, _, colours = png.read(directory / entry['images'][0]['image'])
-            clut_colours[struct.unpack_from('<I', bytes.fromhex(entry['header']), 4)[0]] = colours
+            clut = entry['clut'] if 'header' not in entry else struct.unpack_from('<I', bytes.fromhex(entry['header']), 4)[0]
+            clut_colours[clut] = colours
     audio = wav.read(directory / 'audio.wav', channels=2) if (directory / 'audio.wav').exists() else b''
     position = 0
     out = bytearray()
@@ -316,8 +358,8 @@ def pack(directory):
         elif kind in setup_chunks.KINDS and 'fields' in entry:
             payload = setup_chunks.encode(kind, entry['fields'])
         elif kind == 0x0300:
-            header = bytearray.fromhex(entry['header'])
-            psm = header[13]
+            header = bytearray.fromhex(entry['header']) if 'header' in entry else bytearray(TEXTURE_HEADER.size)
+            psm = header[13] if 'header' in entry else entry['psm']
             bits = 8 if psm == 0x13 else 4
             levels = []
             for level, item in enumerate(entry['images']):
@@ -327,17 +369,21 @@ def pack(directory):
                     header[14] = len(entry['images']) - 1
                 levels.append((item, encode_pixels(image, width, height, bits)))
             struct.pack_into('<I', header, 24, len(levels[0][1]) // 4)
+            if 'header' not in entry:
+                header = texture_header(entry, header[14], header[16], header[17], len(levels[0][1]) // 4)
             payload = bytes(header) + levels[0][1]
             for item, pixels in levels[1:]:
                 payload += struct.pack('<II', item['position'], len(pixels) // 4) + pixels
         elif kind == 0x0400:
-            header = bytes.fromhex(entry['header'])
             if 'palette' in entry:
                 width, _, rgba, _ = png.read(directory / entry['palette'])
                 colours = [tuple(rgba[i * 4:i * 4 + 4]) for i in range(width)]
             else:
                 colours = clut_colours[entry['clut']]
-            header = header[:16] + struct.pack('<I', len(colours))
+            if 'header' in entry:
+                header = bytes.fromhex(entry['header'])[:16] + struct.pack('<I', len(colours))
+            else:
+                header = clut_header(entry, len(colours))
             payload = header + b''.join(bytes((r, g, b, alpha_from_png(a))) for r, g, b, a in colours)
         elif kind == 0x0100:
             fields = [entry[k] for k in ('object', 'parent', 'model', 'shadow') if k in entry]
