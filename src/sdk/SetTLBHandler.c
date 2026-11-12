@@ -326,7 +326,7 @@ void InitTLB(void)
 
 static int InitTLB32MB(void)
 {
-    // The entry counter is pinned to t9, which the syscall wrappers leave alone.
+    // FAKEMATCH: pin i to t9 and rely on strength reduction to shift it before the return.
     register int i __asm__("$25");
     int n;
     int j;
@@ -374,6 +374,5 @@ static int InitTLB32MB(void)
     for (j = i; j < 48; j++) {
         _SetTLBEntry(j, 0, 0xE0000000 + (j << 13), 0, 0);
     }
-    // The compiler forms the loop's first address in t9, so the index comes back scaled by 8 KiB.
     return i;
 }

@@ -2054,13 +2054,12 @@ function pointers; the full kernel payload and mapping tables remain assembly.
 its shared epilogue. This inferred profile preserves the other seventeen
 native bodies and the unit's data.
 
-`InitTLB32MB` is compiled C whose entry counter is an explicit register
-variable in `t9` (`register int i __asm__("$25")`); the syscall wrappers it
-calls leave that register alone. The bound sits in a second local and the
-entry pointer is the loop cursor. The last loop passes
-`0xE0000000 + (j << 13)`; strength reduction computes its start value into
-`t9` itself, so the function returns the first free index scaled by 8 KiB even
-though the source returns `i`. Counts are signed as in retail. Unlike the
+`InitTLB32MB` retains a labeled `FAKEMATCH`: its counter is bound to `t9`,
+which the syscall wrappers preserve. Strength reduction reuses that register
+for the last loop's shifted index, so `return i` produces a byte offset.
+Ordinary C would return the unshifted index; this form depends on compiler
+register reuse and does not recover the source-level return expression.
+Counts are signed as in retail. Unlike the
 [modern implementation](https://github.com/ps2dev/ps2sdk/blob/master/ee/kernel/src/tlbfunc.c),
 retail updates `NumWiredEntries` before the extended mappings.
 
