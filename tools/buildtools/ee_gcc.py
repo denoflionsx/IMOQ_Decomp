@@ -186,9 +186,10 @@ def main():
                     raise ValueError(f'{symbol.name}: GCC placeholder does not retain the complete assembly section')
         defined = {symbol.name.removeprefix(mwccgap.FUNCTION_PREFIX) for _, symbol in symbols(read_elf(placeholder))
                    if symbol['st_shndx'] != 'SHN_UNDEF'}
-        # Upstream treats every rodata relocation as a local jump-table label.
+        # Upstream treats every rodata relocation as a local jump-table label,
+        # including function pointers to definitions elsewhere in this unit.
         for offset, symbol in symbols(read_elf(data)):
-            if symbol.name in undefined and symbol.name not in defined:
+            if symbol.name in undefined and (symbol.name not in defined or symbol['st_info']['type'] == 'STT_NOTYPE'):
                 make_undefined(data, offset)
         bound_local_names = bind_local_data_names(data, read_symbol_names(args.symbol_names))
         args.asm_output.write_bytes(data)

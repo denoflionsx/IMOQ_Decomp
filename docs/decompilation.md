@@ -3104,16 +3104,22 @@ selecting an uncached alias, rather than a linked address; symbol metadata
 ignores that false pointer alongside the adjacent offsets.
 
 EE GCC 2.9 with assembler 2.96 reproduces 24 ordinary decoder routines
-exactly in the compiler-only object. The whole unit remains an unlinked C
-draft: packed interpolation and packing differ in register allocation and
-scheduling, and the C vector kernels also leave a persistent GCC
-register-precision mask that changes some later saved registers from
-doubleword to quadword accesses. No compiler state workaround is selected.
-Retail embeds `_maxval` inside `_copyRefImage`'s text; the draft's relocatable
-constant is in rodata, so that placement remains unresolved. The extracted
-reference treats this mixed code/data function as data and reports 64
-functions for the 65 entry points. YAML text and data ownership remain with
-the original assembly.
+exactly in the compiler-only object. Packed interpolation and packing differ
+in register allocation and scheduling, and the C vector kernels also leave a
+persistent GCC register-precision mask that changes some later saved registers
+from doubleword to quadword accesses. No compiler state workaround is selected.
+Retail embeds `_maxval` inside `_copyRefImage`'s text, so the draft constant is
+compiled only with the drafts. The extracted reference treats this mixed
+code/data function as data and reports 64 functions for the 65 entry points.
+
+The unit links as a partial C unit with its writable data. Twenty-one matching
+routines link from C. The diagnostics alternate between matching and
+nonmatching callers, and compiled literals would form one contiguous pool, so
+every string-owning routine keeps its fallback, matching or not. The
+extension dispatch table travels with `_extensionAndUserData`. `_getRef0`
+matches only in the compiler-only object: the placeholder compilation assigns
+different stack slots. The DMA tag buffer remains assembly-owned BSS with its
+fallback.
 
 ## Buffered formatted output
 

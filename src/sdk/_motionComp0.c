@@ -1,3 +1,4 @@
+#include "include_asm.h"
 #include "libmpeg.h"
 #include "libipu.h"
 #include "ee_mmi.h"
@@ -243,7 +244,10 @@ static void (*_ri0[8])(MCRefDesc*) = { _ri0_000, _ri0_001, _ri0_010, _ri0_011, _
 int _isDirty[10] = { 1, 1, 0, 0, 0, 1, 1, 1, 1, 1 };
 unsigned int _showCount[16] = { 2, 0, 2, 0, 2, 3, 2, 3, 0, 0, 0, 0, 2, 4, 0, 6 };
 
+#ifdef NON_MATCHING
+// Retail embeds this mask in _copyRefImage's handwritten text.
 static const unsigned short _maxval[8] __attribute__((aligned(16))) = { 255, 255, 255, 255, 255, 255, 255, 255 };
+#endif
 
 static inline u_long128 mc_addh(u_long128 a, u_long128 b)
 {
@@ -325,6 +329,7 @@ static inline u_long128 mc_quarter(u_long128 value)
     return result;
 }
 
+#ifdef NON_MATCHING
 static int _motionComp0(MpegDecoder* dec, int mba, int inc, int mb_type, int motion_type, int PMV[2][2][2], int mv_field_sel[2][2], int* dmvector)
 {
     int col = mba % dec->mbWidth;
@@ -367,7 +372,11 @@ static int _motionComp0(MpegDecoder* dec, int mba, int inc, int mb_type, int mot
     }
     return 1;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _motionComp0);
+#endif
 
+#ifdef NON_MATCHING
 void _getAllRefs(MpegDecoder* dec, int x, int y, int mbflags, int motion_type, int PMV[2][2][2], int mv_field_sel[2][2], int* dmvector)
 {
     int DMV[4];
@@ -462,7 +471,11 @@ void _getAllRefs(MpegDecoder* dec, int x, int y, int mbflags, int motion_type, i
         }
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _getAllRefs);
+#endif
 
+#ifdef NON_MATCHING
 void _getRef0(MpegDecoder* dec, RefImage* img, int lineOff, int predIdx, int yoff, int h, int x, int y, int mvx, int mvy, int fld, int avg)
 {
     int n = dec->mbcont[dec->mbcont_index].count;
@@ -576,7 +589,11 @@ void _getRef0(MpegDecoder* dec, RefImage* img, int lineOff, int predIdx, int yof
     dec->mbcont[idx].chromaFn[n] = _ri0[chromaCmd];
     dec->mbcont[idx].count += 1;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _getRef0);
+#endif
 
+#ifdef NON_MATCHING
 static void _doMC(MpegDecoder* dec, int idx)
 {
     int i;
@@ -600,7 +617,11 @@ static void _doMC(MpegDecoder* dec, int idx)
         _copyAddRefImage(dec->mbcont[idx].dst, (void*)dec->refBlockp, (void*)dec->mbcont[idx].ipuBuf);
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _doMC);
+#endif
 
+#ifdef NON_MATCHING
 // Reference rows cross a macroblock boundary after rows0. Luma skips chroma
 // bytes; chroma skips the rest of the block and processes Cb and Cr separately.
 void _rix_000(MCRefDesc* desc)
@@ -637,7 +658,11 @@ void _rix_000(MCRefDesc* desc)
         rows = desc->rows1;
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _rix_000);
+#endif
 
+#ifdef NON_MATCHING
 void _ri0_000(MCRefDesc* desc)
 {
     const unsigned char *src0, *src1;
@@ -672,7 +697,11 @@ void _ri0_000(MCRefDesc* desc)
         }
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _ri0_000);
+#endif
 
+#ifdef NON_MATCHING
 void _rix_001(MCRefDesc* desc)
 {
     const unsigned char *src0, *src1;
@@ -724,7 +753,11 @@ void _rix_001(MCRefDesc* desc)
         rows = desc->rows1;
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _rix_001);
+#endif
 
+#ifdef NON_MATCHING
 void _ri0_001(MCRefDesc* desc)
 {
     const unsigned char *src0, *src1;
@@ -770,7 +803,11 @@ void _ri0_001(MCRefDesc* desc)
         }
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _ri0_001);
+#endif
 
+#ifdef NON_MATCHING
 void _rix_010(MCRefDesc* desc)
 {
     const unsigned char *src0, *src1;
@@ -811,7 +848,11 @@ void _rix_010(MCRefDesc* desc)
         rows = desc->rows1;
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _rix_010);
+#endif
 
+#ifdef NON_MATCHING
 void _ri0_010(MCRefDesc* desc)
 {
     const unsigned char *src0, *src1;
@@ -850,7 +891,11 @@ void _ri0_010(MCRefDesc* desc)
         }
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _ri0_010);
+#endif
 
+#ifdef NON_MATCHING
 void _rix_011(MCRefDesc* desc)
 {
     const unsigned char *src0, *src1;
@@ -909,7 +954,11 @@ void _rix_011(MCRefDesc* desc)
         rows = desc->rows1;
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _rix_011);
+#endif
 
+#ifdef NON_MATCHING
 void _ri0_011(MCRefDesc* desc)
 {
     const unsigned char *src0, *src1;
@@ -960,7 +1009,11 @@ void _ri0_011(MCRefDesc* desc)
         }
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _ri0_011);
+#endif
 
+#ifdef NON_MATCHING
 void _rix_100(MCRefDesc* desc)
 {
     const unsigned char *src0, *src1;
@@ -1000,7 +1053,11 @@ void _rix_100(MCRefDesc* desc)
         rows = desc->rows1;
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _rix_100);
+#endif
 
+#ifdef NON_MATCHING
 void _ri0_100(MCRefDesc* desc)
 {
     const unsigned char *src0, *src1;
@@ -1037,7 +1094,11 @@ void _ri0_100(MCRefDesc* desc)
         }
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _ri0_100);
+#endif
 
+#ifdef NON_MATCHING
 // This kernel always biases the low eight lanes; the high lanes use a
 // signed-positive bias. The distinction is retained for packed halfwords.
 void _rix_101(MCRefDesc* desc)
@@ -1095,7 +1156,11 @@ void _rix_101(MCRefDesc* desc)
         rows = desc->rows1;
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _rix_101);
+#endif
 
+#ifdef NON_MATCHING
 void _ri0_101(MCRefDesc* desc)
 {
     const unsigned char *src0, *src1;
@@ -1143,7 +1208,11 @@ void _ri0_101(MCRefDesc* desc)
         }
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _ri0_101);
+#endif
 
+#ifdef NON_MATCHING
 void _rix_110(MCRefDesc* desc)
 {
     const unsigned char *src0, *src1;
@@ -1188,7 +1257,11 @@ void _rix_110(MCRefDesc* desc)
         rows = desc->rows1;
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _rix_110);
+#endif
 
+#ifdef NON_MATCHING
 void _ri0_110(MCRefDesc* desc)
 {
     const unsigned char *src0, *src1;
@@ -1229,7 +1302,11 @@ void _ri0_110(MCRefDesc* desc)
         }
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _ri0_110);
+#endif
 
+#ifdef NON_MATCHING
 void _rix_111(MCRefDesc* desc)
 {
     const unsigned char *src0, *src1;
@@ -1294,7 +1371,11 @@ void _rix_111(MCRefDesc* desc)
         rows = desc->rows1;
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _rix_111);
+#endif
 
+#ifdef NON_MATCHING
 void _ri0_111(MCRefDesc* desc)
 {
     const unsigned char *src0, *src1;
@@ -1347,7 +1428,11 @@ void _ri0_111(MCRefDesc* desc)
         }
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _ri0_111);
+#endif
 
+#ifdef NON_MATCHING
 void _copyAddRefImage(void* dst, void* ref, void* diff)
 {
     u_long128* out = dst;
@@ -1365,7 +1450,11 @@ void _copyAddRefImage(void* dst, void* ref, void* diff)
         residual += 2;
     } while (--n);
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _copyAddRefImage);
+#endif
 
+#ifdef NON_MATCHING
 void _copyRefImage(void* dst, void* src)
 {
     u_long128* out = dst;
@@ -1381,12 +1470,16 @@ void _copyRefImage(void* dst, void* src)
         samples += 2;
     } while (--n);
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _copyRefImage);
+#endif
 
 void _ipuSetMPEG1(int on)
 {
     REG32(0x10002010) = (REG32(0x10002010) & 0xFF7FFFFF) | (on << 23);
 }
 
+#ifdef NON_MATCHING
 int _waitBdecOut(MpegDecoder* dec)
 {
     sceMpegCbData a, b;
@@ -1427,6 +1520,9 @@ int _waitBdecOut(MpegDecoder* dec)
     }
     return ret;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _waitBdecOut);
+#endif
 
 int _dmVector(MpegDecoder* dec)
 {
@@ -1466,6 +1562,7 @@ void _dualPrimeVector(MpegDecoder* dec, int* DMV, int* dmvector, int mvx, int mv
     }
 }
 
+#ifdef NON_MATCHING
 int _mbAddressIncrement(MpegDecoder* dec)
 {
     int cont;
@@ -1503,7 +1600,11 @@ int _mbAddressIncrement(MpegDecoder* dec)
     } while (cont);
     return sum;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _mbAddressIncrement);
+#endif
 
+#ifdef NON_MATCHING
 int _pictureData0(MpegDecoder* dec)
 {
     int n = dec->mbWidth * dec->mbHeight;
@@ -1531,7 +1632,11 @@ int _pictureData0(MpegDecoder* dec)
     }
     return r == 0;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _pictureData0);
+#endif
 
+#ifdef NON_MATCHING
 static int _sliceA0(MpegDecoder* dec, int total, int* mba, int* inc, int PMV[2][2][2])
 {
     int id;
@@ -1566,7 +1671,11 @@ static int _sliceA0(MpegDecoder* dec, int total, int* mba, int* inc, int PMV[2][
     PMV[0][1][0] = 0;
     return 0;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _sliceA0);
+#endif
 
+#ifdef NON_MATCHING
 static int _slice0(MpegDecoder* dec, int total)
 {
     int PMV[2][2][2];
@@ -1633,7 +1742,11 @@ static int _slice0(MpegDecoder* dec, int total)
         dec->mbcont_index = dec->mbcont_index ^ 1;
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _slice0);
+#endif
 
+#ifdef NON_MATCHING
 static int _skipMB0(MpegDecoder* dec, int PMV[2][2][2], int* motion_type, int mv_field_sel[2][2], int* mb_type)
 {
     int ret = 1;
@@ -1659,7 +1772,11 @@ static int _skipMB0(MpegDecoder* dec, int PMV[2][2][2], int* motion_type, int mv
     mb_type[0] = mb_type[0] & ~1;
     return ret;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _skipMB0);
+#endif
 
+#ifdef NON_MATCHING
 static int _decMB0(MpegDecoder* dec, int* mb_type, int* motion_type, int* dct_type, int PMV[2][2][2], int mv_field_sel[2][2], int* dmvector)
 {
     int mv_count;
@@ -1764,6 +1881,9 @@ static int _decMB0(MpegDecoder* dec, int* mb_type, int* motion_type, int* dct_ty
     }
     return 1;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _decMB0);
+#endif
 
 static void _decode_motion_vector(int* pred, int r_size, int motion_code, int motion_r, int full_pel)
 {
@@ -1785,6 +1905,7 @@ static void _decode_motion_vector(int* pred, int r_size, int motion_code, int mo
     *pred = full_pel ? vec * 2 : vec;
 }
 
+#ifdef NON_MATCHING
 void _motionVectors(
     MpegDecoder* dec,
     int PMV[2][2][2],
@@ -1814,7 +1935,11 @@ void _motionVectors(
         _motionVector(dec, PMV[1][s], dmvector, h_r_size, v_r_size, dmv, mvscale, 0);
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _motionVectors);
+#endif
 
+#ifdef NON_MATCHING
 void _motionVector(MpegDecoder* dec, int* PMV, int* dmvector, int h_r_size, int v_r_size, int dmv, int mvscale, int full_pel)
 {
     int motion_code;
@@ -1861,6 +1986,9 @@ c2c:
         dmvector[1] = _dmVector(dec);
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _motionVector);
+#endif
 
 void _sendIpuCommand(MpegDecoder* dec, unsigned int cmd)
 {
@@ -1894,6 +2022,7 @@ long long _waitIpuIdle64(MpegDecoder* dec)
     return v;
 }
 
+#ifdef NON_MATCHING
 int _ipuVdec(MpegDecoder* dec, int tbl)
 {
     long long v;
@@ -1930,6 +2059,9 @@ int _ipuVdec(MpegDecoder* dec, int tbl)
     dec->isError = ((int)v == 0);
     return (short)v;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _ipuVdec);
+#endif
 
 int _peepBit(MpegDecoder* dec, int bits)
 {
@@ -1968,6 +2100,7 @@ void _flushBuf(MpegDecoder* dec, int bits)
     dec->top32len = 32;
 }
 
+#ifdef NON_MATCHING
 unsigned int _nextBit(MpegDecoder* dec, int bits)
 {
     int n = 0;
@@ -1993,6 +2126,9 @@ unsigned int _nextBit(MpegDecoder* dec, int bits)
     dec->top32 = _waitIpuIdle64(dec);
     return r;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _nextBit);
+#endif
 
 void _nextStartCode(MpegDecoder* dec)
 {
@@ -2066,6 +2202,7 @@ void _pictureHeader(MpegDecoder* dec)
     _updateTempTackData(dec, temporal_reference);
 }
 
+#ifdef NON_MATCHING
 void _extensionAndUserData(MpegDecoder* dec)
 {
     void (*extHandler[11])(MpegDecoder*) = { _unknown_extension,
@@ -2098,7 +2235,11 @@ void _extensionAndUserData(MpegDecoder* dec)
         }
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _extensionAndUserData);
+#endif
 
+#ifdef NON_MATCHING
 void _pictureCodingExtension(MpegDecoder* dec)
 {
     int intra_dc_precision, q_scale_type, intra_vlc_format, alternate_scan;
@@ -2135,6 +2276,9 @@ void _pictureCodingExtension(MpegDecoder* dec)
         _nextBit(dec, 8);
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _pictureCodingExtension);
+#endif
 
 void _extrainfo(MpegDecoder* dec)
 {
@@ -2179,6 +2323,7 @@ void _groupOfPicturesHeader(MpegDecoder* dec)
     _extensionAndUserData(dec);
 }
 
+#ifdef NON_MATCHING
 void _quantMatrixExtension(MpegDecoder* dec)
 {
     if ((dec->load_intra_quantiser_matrix = _nextBit(dec, 1)) != 0) {
@@ -2198,7 +2343,11 @@ void _quantMatrixExtension(MpegDecoder* dec)
         _Error(dec, "load_chroma_non_intra_quantizer_matrix == 1");
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _quantMatrixExtension);
+#endif
 
+#ifdef NON_MATCHING
 void _pictureDisplayExtension(MpegDecoder* dec)
 {
     int n;
@@ -2227,7 +2376,11 @@ void _pictureDisplayExtension(MpegDecoder* dec)
         _nextBit(dec, 1);
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _pictureDisplayExtension);
+#endif
 
+#ifdef NON_MATCHING
 void _copyrightExtension(MpegDecoder* dec)
 {
     _nextBit(dec, 1);
@@ -2242,7 +2395,11 @@ void _copyrightExtension(MpegDecoder* dec)
     _nextBit(dec, 1);
     _nextBit(dec, 22);
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _copyrightExtension);
+#endif
 
+#ifdef NON_MATCHING
 int _decPicture(MpegDecoder* dec)
 {
     RefImage* p;
@@ -2273,6 +2430,9 @@ int _decPicture(MpegDecoder* dec)
     }
     return r;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _decPicture);
+#endif
 
 void _outputFrame(MpegDecoder* dec, int frame, int refCount)
 {
@@ -2308,6 +2468,7 @@ void _outputFrame(MpegDecoder* dec, int frame, int refCount)
     }
 }
 
+#ifdef NON_MATCHING
 int _updateRefImage(MpegDecoder* dec, int second)
 {
     MpegDecoder* r = dec;
@@ -2400,7 +2561,11 @@ int _updateRefImage(MpegDecoder* dec, int second)
     out->display_vertical_size = dec->display_vertical_size;
     return ret;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _updateRefImage);
+#endif
 
+#ifdef NON_MATCHING
 static int _isOutSizeOK(MpegDecoder* dec, RefImage* p)
 {
     MpegDecoder* c = dec;
@@ -2419,7 +2584,11 @@ static int _isOutSizeOK(MpegDecoder* dec, RefImage* p)
     }
     return flag;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _isOutSizeOK);
+#endif
 
+#ifdef NON_MATCHING
 void _cpr8(MpegDecoder* dec, RefImage* im)
 {
     MpegDecoder* r = dec;
@@ -2480,6 +2649,9 @@ void _cpr8(MpegDecoder* dec, RefImage* im)
         dst += r->buffSize * 0xC0;
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _cpr8);
+#endif
 
 static void _markOutput(MpegDecoder* dec)
 {
@@ -2491,6 +2663,7 @@ static void _markOutput(MpegDecoder* dec)
     dec->isOutputPicture = 1;
 }
 
+#ifdef NON_MATCHING
 static void _getPtsDtsFlags(MpegDecoder* dec, RefImage* img, long* pts, long* dts, unsigned long* flags)
 {
     MpegDecoder* s = dec;
@@ -2529,6 +2702,9 @@ static void _getPtsDtsFlags(MpegDecoder* dec, RefImage* img, long* pts, long* dt
     *flags = ((long long)img->progressive_sequence << 8) | ((long long)img->progressive_frame << 7) | ((long long)img->top_field_first << 6)
         | ((long long)img->repeat_first_field << 5) | ((long long)img->picture_structure << 3) | img->picture_coding_type;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _getPtsDtsFlags);
+#endif
 
 void _dispRefImage(MpegDecoder* dec, RefImage* img, int frame)
 {
@@ -2599,6 +2775,7 @@ void _dispRefImageField(MpegDecoder* dec, RefImage* top, RefImage* bot, int fram
     }
 }
 
+#ifdef NON_MATCHING
 static void dmaRefImage(MpegDecoder* dec)
 {
     static unsigned long long _sprtagdata[64] __attribute__((aligned(64)));
@@ -2621,6 +2798,9 @@ static void dmaRefImage(MpegDecoder* dec)
     REG32(0x1000D400) = 0x105;
     EIntr();
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", dmaRefImage);
+#endif
 
 static void receiveDataFromIPU(void* dst, int size)
 {
