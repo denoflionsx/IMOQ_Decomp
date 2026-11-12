@@ -11,6 +11,7 @@
 #include "source/mother.h"
 #include "source/player.h"
 #include "source/sndlib.h"
+#include "source/vector.h"
 #include "source/world_man.h"
 #include "system/libcc3d.h"
 #include "system/libcc3d_clump.h"
@@ -20,8 +21,6 @@
 #include "system/thread.h"
 
 typedef u128 u_long128;
-
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 class ccMcPart {
 public:

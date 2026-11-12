@@ -14,6 +14,7 @@
 #include "system/libcc3d_blt.h"
 #include "system/libcc3d_clump.h"
 #include "system/libcc3d_eff.h"
+#include "system/libcc3d_tex.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/sprite.h"
@@ -22,19 +23,6 @@
 #include "system/syslayer_ctor.h"
 #include "system/sysview.h"
 #include "system/system.h"
-
-// Only what this file uses
-class ccTexChunk {
-public:
-    /* 0x00 */ char unk_00[0x48]; // Unknown
-
-    ccTexChunk(ccChunkIndex* texIndex, ccChunkIndex* clutIndex, ccTexChunkDesc* desc)
-    {
-        Init(texIndex, clutIndex, desc);
-    }
-    ~ccTexChunk();
-    void Init(ccChunkIndex* texIndex, ccChunkIndex* clutIndex, ccTexChunkDesc* desc);
-}; /* size 0x48 */
 
 #include "source/town02.h"
 

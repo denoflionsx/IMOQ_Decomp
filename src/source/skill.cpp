@@ -27,17 +27,8 @@
 #include "stdlib.h"
 #include "source/entctrl.h"
 #include "source/effect2.h"
-
-class ccNoiz {
-public:
-    void SetNoizBs(int);
-};
-
-class ccAI {
-public:
-    void ChatMessageAttack(ccChar*, int, int);
-    void ChatMessageAttributeCritical();
-};
+#include "source/menuwin.h"
+#include "source/personal.h"
 
 ccEffectElement* ccSkillTornadeElementsGenerate(ccSkill* skillPtr, int level);
 ccEffectElement* ccFallElementGenerate(ccSkill* skillPtr, int atr, int level);

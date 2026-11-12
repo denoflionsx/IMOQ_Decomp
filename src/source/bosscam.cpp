@@ -7,9 +7,8 @@
 #include "source/camera.h"
 #include "source/common.h"
 #include "source/player.h"
+#include "source/vector.h"
 #include "system/system.h"
-
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 void ccBossCam::CamMain()
 {

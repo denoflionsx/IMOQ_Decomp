@@ -31,53 +31,8 @@
 #include "source/evmng.h"
 #include "source/particle.h"
 #include "source/skill.h"
-
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
-
-// Only what this file uses
-class ccAIEntry {
-public:
-    /* 0x00 */ short id;
-    /* 0x02 */ char unk_002[0xFA];
-}; /* size 0xfc */
-
-typedef char check_size_ccAIEntry[sizeof(ccAIEntry) == 0xFC ? 1 : -1];
-
-class ccAI {
-public:
-    /* 0x000 bit 0 */ unsigned char manualSW : 1;
-    /* 0x000 bit 1 */ unsigned char followSW : 1;
-    /* 0x000 bit 2 */ unsigned char talkFlag : 1;
-    /* 0x000 bit 3 */ unsigned char runFlag : 1;
-    /* 0x000 bit 4 */ unsigned char remoteFlag : 1;
-    /* 0x000 bit 5 */ unsigned char goBackFlag : 1;
-    /* 0x000 bit 6 */ unsigned char inviteFlag : 1;
-    /* 0x001 */ char unk_001[0x17];
-    /* 0x018 */ ccChar* bodyPtr;
-    /* 0x01C */ char unk_01C[0x64];
-    /* 0x080 */ signed short arrivalChatCnt;
-    /* 0x082 */ char unk_082[0x4];
-    /* 0x086 */ signed short actType;
-    /* 0x088 */ char unk_088[0x2E];
-    /* 0x0B6 */ signed short levelOld;
-    /* 0x0B8 */ char unk_0B8[0x38];
-    /* 0x0F0 */ ccNavi navi;
-    /* 0x160 */ ccAIEntry sysMsg;
-
-    void SetLevelOld(int level)
-    {
-        levelOld = level;
-    }
-
-    ccAI(int id);
-    void ChangeMode(int mode, int f);
-    void RequestChatCmd(int cmd, ccChar* tp, int sid);
-    void ManualMode();
-    void ChatMessageEquipOK();
-    void ChatMessageEquipNOT(int type);
-}; /* size 0x260 */
-
-typedef char check_size_ccAI[sizeof(ccAI) == 0x260 ? 1 : -1];
+#include "source/vector.h"
+#include "source/personal.h"
 
 inline void StopLattice(ccLattice* l)
 {

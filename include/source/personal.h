@@ -263,6 +263,10 @@ public:
     int HealPlzBattleMode();
     int CheckGoalBeaconPos(float* p);
     float CheckEyeLineToTarget(ccChar* tp);
+    void SetLevelOld(int level)
+    {
+        levelOld = level;
+    }
 }; /* size 0x260 */
 typedef char check_size_ccAI[sizeof(ccAI) == 0x260 ? 1 : -1];
 

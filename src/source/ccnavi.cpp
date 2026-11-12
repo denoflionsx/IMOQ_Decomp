@@ -7,6 +7,7 @@
 #include "source/ccnavi.h"
 #include "source/mother.h"
 #include "source/roottown.h"
+#include "source/vector.h"
 #include "source/world_man.h"
 #include "system/libccs.h"
 #include "system/libhit.h"
@@ -14,8 +15,6 @@
 #include "system/sysmem.h"
 
 typedef u128 u_long128;
-
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 class list {
 public:

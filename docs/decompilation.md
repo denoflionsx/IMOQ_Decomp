@@ -1563,6 +1563,13 @@ frame moves the other locals belong to their own blocks too
 (`ccBoss06::OnThinkLightBall`). `boss05`, `kyviaCore` and `kyviaGomora` still write the
 `ENTRYAFTERIMAGE_T` statements out, which is why `ENTRYAFTERIMAGE_T_CTOR` remains.
 
+When a unit drops a private class copy for the header's class, put the include in its
+alphabetical place first: where a header is included decides which inline bodies the
+unit's own first bodies follow. `boss04`, `town01` and `town02` matched there and not
+with the include after their other headers. A unit that still differs then usually has
+one float-order site left, and one neutral spelling near it (`this->`, `!= 0`,
+`ClearVector` for the `ZERO_VECTOR` macro) restores it.
+
 ## References
 
 - [PaRappa 2](https://github.com/parappadev/parappa2/tree/45694de3b6ed8d8bb0514e27bcaf091198698faf): Splat/Ninja structure and assembly macros.

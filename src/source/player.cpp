@@ -29,58 +29,13 @@
 #include "source/effect.h"
 #include "source/evmng.h"
 #include "source/sndlib.h"
+#include "source/vector.h"
+#include "source/personal.h"
 
 PLWORK plw;
 
 class ccDamUprStr;
 class ccEffect;
-
-class ccAIParam {
-public:
-    /* 0x00 */ int job;
-    /* 0x04 */ float cautionRange;
-    /* 0x08 */ float territory;
-    /* 0x0C */ float armsRange;
-};
-
-class ccAIEntry {
-public:
-    /* 0x00 */ short id;
-};
-
-// Only what this file uses
-class ccAI {
-public:
-    /* 0x00 bit 0 */ unsigned char manualSW : 1;
-    /* 0x00 bit 1 */ unsigned char followSW : 1;
-    /* 0x00 bit 2 */ unsigned char talkFlag : 1;
-    /* 0x00 bit 3 */ unsigned char runFlag : 1;
-    /* 0x00 bit 4 */ unsigned char remoteFlag : 1;
-    /* 0x00 bit 5 */ unsigned char goBackFlag : 1;
-    /* 0x00 bit 6 */ unsigned char inviteFlag : 1;
-    /* 0x00 bit 7 */ unsigned char selfFlag : 1;
-    /* 0x00 bit 8 */ int battleFlag : 2;
-    /* 0x00 bit 10 */ int targetFlag : 2;
-    /* 0x00 bit 12 */ int chatCmdFlag : 3;
-    /* 0x01 bit 7 */ unsigned char firstTime : 1;
-    /* 0x02 */ char unk_02[0x12];
-    /* 0x14 */ ccAIParam* param;
-    /* 0x18 */ char unk_18[0x90];
-    /* 0xA8 */ float distTg;
-    /* 0xAC */ char unk_AC[6];
-    /* 0xB2 */ short atkTargetCnt;
-    /* 0xB4 */ char unk_B4[0xAC];
-    /* 0x160 */ ccAIEntry sysMsg;
-
-    void SetDircZ(unsigned short d);
-    int CheckSkillMask();
-    int SelectAttackSkill(ccChar* tp);
-    int UseItem(int iid, ccChar* tp);
-    void SysMsgEntry();
-    int levelCheck();
-    void Brains();
-    int ReadSysMsg2();
-};
 
 extern STPOS StartPos[5];
 extern int gateHackingOutID;
@@ -99,8 +54,6 @@ extern ccChar* cmndTarget;
 extern int pgR;
 extern int SelectAttackSkillResult;
 extern float tsp;
-
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 void ccThPlayerDelete(void*);
 void ccPlayerCheckNote(ccAnmNote* note);
