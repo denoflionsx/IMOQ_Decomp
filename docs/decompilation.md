@@ -2253,7 +2253,12 @@ Private BSS types cover the complete 640-byte region: receive/send
 buffers, address-change packet, handler ID, 32-byte control record,
 64-byte-aligned system handler table, and soft registers. The initialized
 check word remains private data. All file-local pointers derive from
-linked symbols. Text and data remain assembly.
+linked symbols.
+
+The unit links as a partial C unit that owns its `.data` and `.bss`; the
+initialization, the interrupt handler and the cache writeback keep fallbacks.
+`sceSifInitRpc`'s first data object, `_sceSifInitCheck`, takes the eight-byte
+alignment that supplies the zero word after the check word.
 
 `sdk/_free_r.c` reconstructs free-list consolidation and heap trimming from
 typed m2c and Doug Lea's public-domain
