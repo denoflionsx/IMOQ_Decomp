@@ -3137,17 +3137,17 @@ loop advances the macroblock address and record index before the remaining
 increment. Bit reads compute the result before resetting the cached length.
 Motion-vector decoding follows the reference decoder's conditional residual
 reads. Compiled literals form one contiguous pool after the fallback-owned
-strings, so only the final run of diagnostics, from the macroblock-increment
-error onward, is C-owned. Earlier string-owning routines keep their fallbacks,
+strings, so only the final run of diagnostics, from the block-decoder error
+onward, is C-owned. Earlier string-owning routines keep their fallbacks,
 matching or not. `_getRef0` and `_cpr8` spill several values, and GCC hands
 out stack slots in pseudo-register order: variables in declaration order,
 expression temporaries as their statements are expanded. `_cpr8` declares `n`
 first. `_getRef0` declares its count and descriptor pointers without
 initializers and assigns them after the declarations; initializers would
 create their temporaries ahead of the later variables and swap two slots.
-Variable-length decoding reads BP before taking a nonvolatile TOP snapshot
-after the command retires, as in the ICO reference; its busy-waits retain
-volatile accesses. The block-decoder wait's TOP load remains unmatched.
+Variable-length decoding and the block-decoder wait read BP before taking a
+nonvolatile TOP snapshot once decoding stops, as in the ICO reference. Their
+busy-waits retain volatile accesses.
 
 ## Buffered formatted output
 

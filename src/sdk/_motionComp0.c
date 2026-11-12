@@ -1648,7 +1648,6 @@ void _ipuSetMPEG1(int on)
     REG32(0x10002010) = (REG32(0x10002010) & 0xFF7FFFFF) | (on << 23);
 }
 
-#ifdef NON_MATCHING
 int _waitBdecOut(MpegDecoder* dec)
 {
     sceMpegCbData a, b;
@@ -1663,8 +1662,9 @@ int _waitBdecOut(MpegDecoder* dec)
             _dispatchMpegCallback(dec->mpeg, &a);
         }
     }
-    top = REG64(0x10002030);
     bp = REG32(0x10002020);
+    // TOP is stable once block decoding has stopped.
+    top = *(long long*)0x10002030;
     dec->top32 = top;
     if (top < 0) {
         dec->top32len = (bp & 0x1F) != 0 ? 32 - (bp & 0x1F) : 0;
@@ -1689,9 +1689,6 @@ int _waitBdecOut(MpegDecoder* dec)
     }
     return ret;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _waitBdecOut);
-#endif
 
 int _dmVector(MpegDecoder* dec)
 {
