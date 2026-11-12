@@ -36,6 +36,7 @@ import struct
 from pathlib import Path
 
 import animation
+import png
 import model as model_codec
 from f32 import f32s
 
@@ -312,6 +313,7 @@ class Folder:
         self.directory = Path(directory)
         manifest = json.loads((self.directory / 'ccs.json').read_text())
         self.names, self.materials, self.textures, self.owners, self.shadow_owners = [], {}, {}, {}, {}
+        self.material_alpha, self.texture_aref = {}, {}
         self.parents, self.clumps = {}, []
         for entry in manifest['chunks']:
             kind = entry.get('type')
@@ -319,8 +321,10 @@ class Folder:
                 self.names = [o if isinstance(o, str) else o['name'] for o in entry['objects']]
             elif kind == 'Material':
                 self.materials[entry['material']] = entry['texture']
+                self.material_alpha[entry['material']] = entry.get('alpha', 1.0)
             elif kind == 'Texture':
                 self.textures[entry['texture']] = entry['images'][0]['image']
+                self.texture_aref[entry['texture']] = entry.get('aref', 0)
             elif kind == 'Obj':
                 self.owners[entry['model']] = entry['object']
                 self.parents[entry['object']] = entry['parent']
@@ -529,7 +533,7 @@ class Writer:
                      'samplers': [{}], 'accessors': [], 'bufferViews': [], 'buffers': [], 'skins': []}
         self.blob = bytearray()
         self.material_index, self.image_index, self.skins = {}, {}, {}
-        self.object_nodes = {}
+        self.object_nodes, self.alpha_cache = {}, {}
 
     def objects(self):
         """One node per scene object, in the scene hierarchy, holding its rest pose as translation, rotation, and
@@ -606,8 +610,19 @@ class Writer:
         if key not in self.material_index:
             folder = self.folder
             label = 'shadow' if identifier is None else f'm{identifier}{"" if part is None else f"p{part}"}_{folder.name(identifier)}'
-            entry = {'name': label, 'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': 1}, 'alphaMode': 'BLEND'}
+            entry = {'name': label, 'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': 1}}
             image = folder.textures.get(folder.materials.get(identifier))
+            # The game alpha-tests textures against their aref (0x80 is opaque), so see-through pixels are cut out at
+            # aref / 128; textures without a reference, translucent materials, and shadows blend.
+            alphas = self.texture_alphas(image) if image else {255}
+            aref = folder.texture_aref.get(folder.materials.get(identifier), 0)
+            if identifier is None or folder.material_alpha.get(identifier, 1.0) < 1:
+                entry['alphaMode'] = 'BLEND'
+            elif alphas != {255}:
+                if aref:
+                    entry['alphaMode'], entry['alphaCutoff'] = 'MASK', aref / 128
+                else:
+                    entry['alphaMode'] = 'BLEND'
             if image:
                 if image not in self.image_index:
                     # Embedded, so the glTF opens anywhere; texture edits still go to the folder's PNGs.
@@ -624,6 +639,13 @@ class Writer:
             self.material_index[key] = len(self.gltf['materials'])
             self.gltf['materials'].append(entry)
         return self.material_index[key]
+
+    def texture_alphas(self, image):
+        """The PNG alpha values a texture's pixels use."""
+        if image not in self.alpha_cache:
+            _, _, pixels, palette = png.read(self.folder.directory / image)
+            self.alpha_cache[image] = {palette[i][3] for i in set(pixels)} if palette else set(pixels[3::4])
+        return self.alpha_cache[image]
 
     def place(self, node, owner):
         """Attach a mesh node to its owner's object node; under a flipped bone it flips back."""

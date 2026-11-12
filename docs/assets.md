@@ -69,7 +69,11 @@ Without a folder, it exports every CCS folder under `disc/` (under a minute for 
 1,189). Each export writes `<folder>/blender/<file>.gltf` with one mesh per model,
 named after its `models/*.json`, with materials named `m<material id>_<name>` that
 carry embedded copies of the folder's texture PNGs, so the file opens from anywhere.
-Edit textures in `textures/`; importing reads only meshes and animations. Import it into Blender, edit, and export glTF over the same file,
+Edit textures in `textures/`; importing reads only meshes and animations. Materials
+are opaque unless their texture has see-through pixels. The renderer alpha-tests
+against the texture's `aref` (`aref * t >> 7` in the GS TEST register; 0x80 is
+opaque), so those materials are cut out at `aref / 128`. Translucent materials,
+textures without a reference, and shadows blend. Import it into Blender, edit, and export glTF over the same file,
 keeping mesh, material, and bone names, and including vertex colours, shape keys,
 and skinning (the defaults). Packing then rebuilds each model whose triangles
 changed (`tools/assets/gltf.py`): positions snap to the model's 16-bit grid, normals
