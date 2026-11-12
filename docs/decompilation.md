@@ -612,15 +612,16 @@ recovered functions. The brother's `OnThinkTornade` reads its angle through the
 inferred `TornadeAngleOf` reference accessor. This keeps the rotation call's
 large-offset load in its argument expression instead of sharing an address
 temporary with the later angle store. A value-returning accessor loads the angle
-ahead of the matrix arguments. Both compiler-only and placeholder bodies match;
-`SendMessage` remains guarded. Its draft uses a value-returning `AffectTypeOf`
+ahead of the matrix arguments. `SendMessage` uses a value-returning `AffectTypeOf`
 accessor to preserve the signed-short load through the nested switch. Its dynamic
 `ChangeAction` argument narrows to `unsigned char`, as in `ccBoss::Affect`, and the
 other-brother selection follows retail's branch order. The recorded `shp` local
-supplies the six 6000-HP reset stores. Remaining differences include personality
-address sharing, flag-table constant placement and the fly-font float arguments.
-Enabling instruction scheduling changes the method broadly rather than resolving
-those offsets.
+supplies the six 6000-HP reset stores. Casting `br->personality` directly in the
+`PPcount` copy reloads the pointer instead of sharing an address temporary; the
+`BossParamOf` inline there also reorders the later fly-font float arguments. The
+inferred `SendMsgFlagOf(brother, msg)` accessor loads each brother pointer before
+the flag-table offset, and a redundant `(int*)` table cast (`FAKEMATCH`) evaluates
+`SetPatternTbl`'s argument before `this`. Boss05 has no guarded drafts left.
 
 Fellow's inferred `HPOf`, `SPOf`, parameter, condition, maximum-value, person,
 and character-ID accessors preserve the saved-register allocation in `Influence`.
