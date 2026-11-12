@@ -3139,7 +3139,7 @@ loop advances the macroblock address and record index before the remaining
 increment. Bit reads compute the result before resetting the cached length.
 Motion-vector decoding follows the reference decoder's conditional residual
 reads. Compiled literals form one contiguous pool after the fallback-owned
-strings, so only the final run of diagnostics, from the block-decoder error
+strings, so only the final run of diagnostics, from the intra/skip error
 onward, is C-owned. Earlier string-owning routines keep their fallbacks,
 matching or not. `_getRef0` and `_cpr8` spill several values, and GCC hands
 out stack slots in pseudo-register order: variables in declaration order,
