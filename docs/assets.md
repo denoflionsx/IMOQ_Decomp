@@ -24,8 +24,8 @@ rebuild byte for byte. Packing reruns only when a file or folder under `disc/` c
 | --- | --- |
 | `DATA/DATA.BIN` | `DATA/DATA.BIN.json` (categories, files, gzip names and times) and one folder per CCS file under `DATA/DATA.BIN/<category>/` |
 | CCS file | `ccs.json` (chunk list, object names, objects, materials, clumps, dummies), `textures/*.png`, `palettes/*.png`, `models/*.json`, `collisions/*.json`, `animations/*.json`, `frames.json` and `audio.wav` (cutscenes), `other.bin` |
-| `VOICE*/SPC*.BIN`, `BGM.BIN`, `FOOD*.BIN` | `<bank>.json` and one WAV per line (48 kHz; `BGM` is stereo); `VOICE/seWavTbl.json` maps GCMN's line tables to the files |
-| other `VOICE*` banks | one WAV per bank |
+| `VOICE*/SPC*.BIN`, `BGM.BIN`, `FOOD*.BIN`, `PGUSO*`, `FOUNT*`, `PARTY*`, `SPCTALK*`, `PRESENT*`, `INU*` | `<bank>.json` and one WAV per line (48 kHz; `BGM` is stereo); `VOICE/seWavTbl.json` and `VOICE/voicetbl.json` map GCMN's line tables to the files |
+| `EVVOL*` banks | one WAV per bank |
 | `STREAM/*.BIN` | `STREAM/streams.json` (members, retail tables) and one CCS folder per member under `STREAM/<archive>/` |
 | executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles, `evmsg`, the event dialogue, GCMN's `msgtbl`, field, shop, and character messages, DESKTOP's mail (`mailtbl`, `mailtblp`), TOPPAGE's message board (`bbsmsg`, `bbsmsgP`), the menus' text (`menumsg`), the party members' chat (`spcchat`), the town players' speech bubbles (`rtownnpc`'s chat tables), and GCMN's parameter tables: items, equipment, skills, enemies, bosses, town characters, and field objects (`itemtbl`, `equiptbl`, `skilltbl`, `enemytbl`, `bosstbl`, `npctbl`, `gimtbl`), DEMO's party characters (`chartbl`), DESKTOP's staff roll (`srdata`), the loading screen's town names (`loaddisp`), book messages and rewards (`book`), and world keywords and generation tables (`world_man`)) |
 | `DATA/SNDDATA.BIN` | `DATA/SNDDATA/SNDDATA.json` (banks in file order, `snddtbl`'s tables) and one folder per bank: `bank.json`, one WAV per sample, one MIDI file per sequence |
@@ -38,7 +38,7 @@ The pipeline lives in `tools/assets/`:
 | `assets.py` | the command line: unpack, pack, check, image, blender |
 | `archive.py` | gzip members and `DATA.BIN` |
 | `stream.py` | `STREAM/*.BIN` and the stream tables |
-| `voice.py` | voice banks and `seWavTbl` |
+| `voice.py` | voice banks, `seWavTbl`, and `voicetbl` |
 | `sound.py`, `adpcm.py`, `midi.py` | `SNDDATA.BIN`'s sound banks and `snddtbl`, SPU ADPCM, and SQ sequences as MIDI |
 | `text.py`, `table_units.py` | executable text, parameter tables, and recovered mixed table layouts |
 | `iso.py` | the disc image |
@@ -142,9 +142,10 @@ Both include their data from `include/source/datatbl_*.inc`, which hold the reta
 values. Packing writes regenerated copies to `build/assets/include/`, which comes
 first on the include path when `disc/` exists, so editing a file rebuilds `DATA.BIN`,
 these tables, and the executable together. The retail checksums then report which
-files changed. GCMN's voice line tables work the same way: `seWavTbl.cpp` includes
-`seWavTbl.inc`, and packing regenerates it from where each line lands. A line that
-grows pushes the following lines to the next free sector.
+files changed. GCMN's voice line tables work the same way: `seWavTbl.cpp` and
+`voicetbl.cpp` include `seWavTbl.inc` and `voicetbl.inc`, and packing regenerates
+them from where each line lands. A line that grows pushes the following lines to the
+next free sector.
 
 ## Text
 
@@ -744,6 +745,16 @@ each character's line table in GCMN's `seWavTbl` (`voiceKiteTbl`, `voiceMiaTbl`,
 offsets are sector-aligned. The tables describe 6,012 lines, each starting and ending
 in silence, and the last line of each table ends at its bank's end.
 
+`voicetbl` holds the message-voice tables that `sndlib`'s dispatcher plays through
+`evVoiceFile` (`…E` for English): the eleven enemy tables (`chibigusoTbl` to
+`woodTbl`) share `PGUSO.BIN`, then `fountainVoiceTbl` uses `FOUNTAIN.BIN`,
+`partyInOutVoiceTbl` `PARTY.BIN`, `spcTalkVoiceTbl` `SPCTALK.BIN`, `presentVoiceTbl`
+`PRESENT.BIN`, and the four `inu…VoiceTbl` tables `INU.BIN`. `{-1, -1}` marks no line.
+Lines in a bank shared by several tables are named after their table, such as
+`chibiguso_000.wav`. `fidhellVoiceTbl` points to `BOSSTALK.BIN`, which is not on the
+disc, so `voicetbl.json` keeps its recorded values. Unpacking and packing every voice
+bank reproduces the banks and both includes byte for byte.
+
 ## Open questions
 
 - The texture flags (`0x1`, `0x5`, `0x9`, `0x10`, …) and blit groups.
@@ -754,7 +765,7 @@ in silence, and the last line of each table ends at its bank's end.
 - Object rotation (`rotflag`), animated props beyond frame 0, and lake water surfaces.
 - Materials whose textures are not in the same file, as in `TOWN03`.
 - The code that loads `RTPC1`–`3`.
-- Line tables for the other voice banks (`PARTY`, `INU`, `FOOD`, `SPCTALK`, …).
+- Line tables for the `EVVOL` banks.
 - The fields of the sound banks' `Smpl`, `Sset`, and `Prog` entries, and the play types in `snddtbl`.
 
 [imoqReader](https://github.com/CharlesEnding/imoqReader),
