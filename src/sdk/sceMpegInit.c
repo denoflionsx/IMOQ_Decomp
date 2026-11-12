@@ -499,7 +499,6 @@ void _alalcFree(MpegHeap* heap)
     heap->cur = heap->dynamic;
 }
 
-#ifdef NON_MATCHING
 unsigned int _alalcAlloc(MpegDecoder* p, MpegHeap* heap, unsigned int size, unsigned int align)
 {
     unsigned int end;
@@ -507,16 +506,13 @@ unsigned int _alalcAlloc(MpegDecoder* p, MpegHeap* heap, unsigned int size, unsi
 
     addr = ((unsigned int)((heap->cur + align) - 1) / align) * align;
     end = addr + size;
-    if ((unsigned int)(heap->base + heap->size) < end) {
-        _Error(p, "work area size is too small");
-        return 0U;
+    if ((unsigned int)(heap->base + heap->size) >= end) {
+        heap->cur = end;
+        return addr;
     }
-    heap->cur = end;
-    return addr;
+    _Error(p, "work area size is too small");
+    return 0U;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceMpegInit", _alalcAlloc);
-#endif
 
 unsigned int _alalcRest(MpegHeap* heap)
 {
