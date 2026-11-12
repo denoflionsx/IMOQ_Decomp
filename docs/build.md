@@ -139,6 +139,15 @@ provides consistent register names while preserving the raw code and relocation
 bytes. A raw export can otherwise show `fv1` versus `fv0f` on a relocated load
 even when the instruction encoding agrees.
 
+Before linking, `tools/buildtools/elf_patcher.py` discards a unit's definitions that
+its source does not own and the data sections that its assembly still owns. A file-local
+compiler literal that kept code uses must then bind to a retail literal: Configuration
+lists the `@`-named literals in the unit's assembly-owned rodata, with their retail
+bytes, in `build/<target>/keep/<unit>.data_literals.txt`. A compiled literal with exactly
+one byte-identical entry becomes a reference to it; any other remains an error. Compiled
+exception tables (`.exception`, `.exceptix`) are always discarded, because retail's
+exception table and index are empty.
+
 Partial GCC units use the same pinned, unmodified mwccgap as MWCC units.
 The wrapper compiles with `-ffunction-sections -fdata-sections` and adapts section
 names for mwccgap. It translates upstream's explicit nop placeholders, and the rodata arrays

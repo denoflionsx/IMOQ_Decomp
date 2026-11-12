@@ -325,7 +325,8 @@ FILE_FLAGS = {
     'source/fractal': '-O2,p -inline auto,level=8',
     'system/system': '-O2,p -inline auto -Isrc',
 }
-DATA_SECTIONS = {'.data', '.rodata', '.sdata', '.sbss', '.bss', '.init', '.vtables'}
+# Retail ships an empty exception table and index, so compiled exception tables are never linked.
+DATA_SECTIONS = {'.data', '.rodata', '.sdata', '.sbss', '.bss', '.init', '.vtables', '.exception', '.exceptix'}
 AS_FLAGS = '-EL -march=r5900 -mabi=o64 -G0 -no-pad-sections -mno-pdr -mno-branch-relocs -Iinclude'
 
 
@@ -379,14 +380,8 @@ def symbol_names(target):
     return read_symbol_names(symbol_name_files(target))
 
 
-def split_function_assembly(segment, target, image, link_objects):
-    directory = Path('asm', target, 'nonmatchings', segment.name)
-    directory.mkdir(parents=True, exist_ok=True)
-    rodata = segment.siblings.get('.rodata')
-    if (rodata is not None and segment.type in ('c', 'cpp')
-            and str(Path('build', str(rodata.asm_out_path()) + '.o')) in link_objects):
-        rodata = None
-    rodata_section = rodata.spim_section.get_section() if rodata is not None else None
+def rodata_literals(rodata_section, target, image):
+    """{name: hex bytes} of the compiler literals (retail '@' names) in a rodata section."""
     literals = {}
     if rodata_section is not None:
         for symbol in rodata_section.symbolList:
@@ -402,6 +397,18 @@ def split_function_assembly(segment, target, image, link_objects):
                 if not any(value[end:]):
                     value = value[:end]
             literals[name] = value.hex()
+    return literals
+
+
+def split_function_assembly(segment, target, image, link_objects):
+    directory = Path('asm', target, 'nonmatchings', segment.name)
+    directory.mkdir(parents=True, exist_ok=True)
+    rodata = segment.siblings.get('.rodata')
+    if (rodata is not None and segment.type in ('c', 'cpp')
+            and str(Path('build', str(rodata.asm_out_path()) + '.o')) in link_objects):
+        rodata = None
+    rodata_section = rodata.spim_section.get_section() if rodata is not None else None
+    literals = rodata_literals(rodata_section, target, image)
     entries = spimdisasm.mips.FunctionRodataEntry.getAllEntriesFromSections(segment.spim_section.get_section(), rodata_section)
     # Emit string padding explicitly for mwccgap's byte-array placeholders.
     string_guesser = spimdisasm.common.GlobalConfig.RODATA_STRING_GUESSER_LEVEL
@@ -476,7 +483,7 @@ def build_target(ninja, target, basename, entries):
     fallback_objects = set()
 
     data = Path('iso', basename + ('.rom' if target == 'main' else '')).read_bytes()
-    pieces, code_units, literals = [], [], {}
+    pieces, code_units, literals, data_literals = [], [], {}, {}
     for seg in segments:
         if seg.type == 'o' and seg.name.startswith(f'asm/{target}/nonmatchings/') and seg.name.endswith('.s'):
             obj = str(Path('build', seg.name + '.o'))
@@ -503,6 +510,10 @@ def build_target(ninja, target, basename, entries):
             path = seg.asm_out_path() if kind == 'hasm' else Path(f'asm/{target}/{unit}.s')
             if kind in ('asm', 'c', 'cpp') and source_path(unit) is not None:
                 literals[unit] = split_function_assembly(seg, target, data, link_objects)
+                # Compiled code may use literals that the unit's assembly-owned rodata keeps under retail names.
+                rodata = seg.siblings.get('.rodata')
+                if kind in ('c', 'cpp') and rodata is not None and rodata.type == 'rodata':
+                    data_literals[unit] = rodata_literals(rodata.spim_section.get_section(), target, data)
         elif hasattr(seg, 'asm_out_path'):
             path = seg.asm_out_path()
         else:
@@ -547,7 +558,7 @@ def build_target(ninja, target, basename, entries):
                                   *map(str, Path('tools/mwccgap/mwccgap').glob('*.py'))})
     return dict(target=target, basename=basename, entries=entries, linked=linked, link_objects=link_objects,
                 pieces=pieces, code_units=code_units, names=names, refs_path=refs_path, main_names=main_names,
-                duplicate_names=duplicate_names, source_dependencies=source_dependencies, literals=literals,
+                duplicate_names=duplicate_names, source_dependencies=source_dependencies, literals=literals, data_literals=data_literals,
                 text_align=text_align)
 
 
@@ -646,6 +657,11 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
                     write_file(literal_path, ''.join(f'{name} {value}\n' for name, value in image['literals'][unit].items()))
                     dependencies.append(literal_path)
                     literals = f'--literals {literal_path} '
+            if image['data_literals'].get(unit):
+                data_literal_path = f'build/{target}/keep/{unit}.data_literals.txt'
+                write_file(data_literal_path, ''.join(f'{name} {value}\n' for name, value in image['data_literals'][unit].items()))
+                dependencies.append(data_literal_path)
+                literals += f'--data-literals {data_literal_path} '
             # Separate text entries in the layout place functions out of compiler order.
             order = ''
             if len(text_entries) > 1:

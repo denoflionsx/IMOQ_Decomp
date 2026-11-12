@@ -4,9 +4,7 @@
 
 #pragma inline_depth(4)
 
-#ifdef NON_MATCHING
 #pragma exceptions on
-#endif
 
 // Partial MSL exception types used by vector insertion.
 namespace std {
@@ -27,7 +25,6 @@ public:
     /* 0x0 */ T* ptr_;
     /* 0x4 */ int* refCount_;
 
-#ifdef NON_MATCHING
     explicit _RefCountedPtr(T* p)
         : ptr_(p)
         , refCount_(0)
@@ -42,9 +39,6 @@ public:
             throw;
         }
     }
-#else
-    explicit _RefCountedPtr(T* p);
-#endif
 
     ~_RefCountedPtr()
     {
@@ -89,10 +83,11 @@ public:
         : logic_error(s)
     {
     }
-    virtual ~length_error();
+    virtual ~length_error()
+    {
+    }
 }; /* size 0xC */
 
-#ifdef NON_MATCHING
 // Inlined MSL algorithm forms used by insertion.
 template <class InputIterator, class OutputIterator> inline OutputIterator copy(InputIterator first, InputIterator last, OutputIterator result)
 {
@@ -152,11 +147,19 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
     else {
         olddata = data_;
         pos = position - olddata;
-        if (newcap == 0) {
-            newcap = 1;
+        // FAKEMATCH: retail's library compiler fills this zero default as a branch-likely, which no available
+        // MWCC build emits; the asm spells that beqzl/addiu pair instead of `if (newcap == 0) newcap = 1;`.
+        asm {
+            .set noreorder
+            beqzl newcap, nonzero
+            addiu newcap, zero, 1
+        nonzero:
+            .set reorder
         }
         while (newsize > newcap) {
             newcap = newcap < 0x1FFFFFFF ? 2 * newcap : 0x3FFFFFFF;
+            // FAKEMATCH: the same compiler leaves a nop at this join; the asm places it.
+            asm { nop }
         }
         data_ = (T*)::operator new(newcap * sizeof(T));
         fill_n(data_ + pos, n, x);
@@ -178,12 +181,5 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
 }
 
 template class __vector_pod<unsigned int, allocator<unsigned int> >;
-#else
-INCLUDE_ASM("asm/main/nonmatchings/msl/iostream", insert__Q23std38__vector_pod_Ui_Q23std13allocator_Ui__FPUiUiRCUi);
-#endif
-
-length_error::~length_error()
-{
-}
 
 }

@@ -2287,21 +2287,21 @@ order. The exception declarations restore `_MSLstring` and its nested
 allocating the reference count throws. These are partial declarations of
 the methods used here, not a replacement public MSL implementation.
 
-Optimization level 4 and `inline_depth(4)` reproduce both destructors and
-`what()` exactly in compiler-only and mwccgap placeholder compilations.
-These three methods now link from C++. Insertion retains its typed draft
-under `NON_MATCHING` and otherwise uses an assembly fallback. Its reference-counted
+Optimization level 4 and `inline_depth(4)` reproduce all four methods with MWCC 3.0.1,
+and the unit links from C++ with no fallbacks. Insertion's reference-counted
 constructor's `try` covers the pointer test, and inline MSL-style `copy_backward`,
-`fill_n` and `copy` helpers give retail's loop shapes. Four lines still differ: the
-zero-capacity default compiles to `bnez` with a duplicated `sltu` where retail uses
-`beqzl` with `li` in the slot, and retail has one more `nop` at the doubling join.
-Linking it would also need compiled literals bound to the assembly-owned
-`@5005`/`@5006`. Retail's `beql` there is the only branch-likely instruction in any
-MWCC-compiled code across the five images, and neither pinned 3.0 build emits one for
-any zero-default spelling, flag or optimization pragma; the 2.4 build does but differs
-broadly. The unit's DWARF path (`C:\CodeWarrior\2.4_FE_Based_4.2.5\PS2 Support\Msl`)
-shows the library was built separately, so the remaining difference is likely a
-different compiler build. `newcap = capacity_ != 0 ? capacity_ : 1` gives the layout a
+`fill_n` and `copy` helpers give retail's loop shapes. `length_error`'s destructor is an
+inline virtual like `logic_error`'s; MWCC emits both after the explicit instantiation,
+which gives retail's function order. Exception support is on for the unit.
+
+Two constructs are labelled `FAKEMATCH`. Retail compiles the zero-capacity default
+to `beqzl` with `li` in the slot; MWCC 3.0.1 gives `bnez` with a duplicated `sltu`, so an
+asm block spells the `beqzl`/`addiu` pair. Retail also has a `nop` at the doubling loop's
+join, which an asm `nop` reproduces. Retail's `beql` there is the only branch-likely
+instruction in any MWCC-compiled code across the five images, and neither pinned 3.0
+build emits one for any zero-default spelling, flag or optimization pragma. The unit's
+DWARF path (`C:\CodeWarrior\2.4_FE_Based_4.2.5\PS2 Support\Msl`) shows the library
+was built separately. `newcap = capacity_ != 0 ? capacity_ : 1` gives the layout a
 delay-slot fill would turn into retail's form and is the likely original spelling.
 
 All 21 CodeWarrior PS2 builds on decomp.me (2.3.3-000906 through 3.0.1b210-060308)
@@ -2313,17 +2313,12 @@ retail's destructors use `move` and `sd` exactly as 3.0 and 3.0.1 do. No flag or
 optimization level tried with 2.4 brings the destructors closer than 11 lines. The
 library's compiler is therefore a 3.0-family build that is not publicly available.
 
-The linked methods use the default exception and RTTI settings. Exception
-support is enabled only for the insertion draft, whose reference-counted
-constructor retains its allocation-failure cleanup. The matched methods need
-only references to the assembly-owned vtables;
-unused compiler vtables are discarded. The insertion draft still emits its
-throw hierarchy. Its two literals stay
-in the original assembly-linked rodata block. Configuration respects that
-ownership when extracting fallbacks and selecting compiled sections, so
-mwccgap does not duplicate them in the function fallback. The link's existing
-symbol-name map resolves the fallback's assembler-safe template spelling for C++ callers.
-The native initializer, its guard, and all unit data remain assembly-owned.
+The unit's data stays assembly-owned, RTTI records included. Insertion's two literals,
+the length-error message and the throw's type list, bind to retail's `@5005` and `@5006`
+there by content (see the build notes). Compiled exception tables are discarded:
+retail's exception table and index are empty. The matched methods need only references
+to the assembly-owned vtables; unused compiler vtables are discarded. The native
+initializer and its guard remain assembly-owned.
 
 `sdk/_initSeqAgain.c` reconstructs all nineteen MPEG sequence, reset,
 error, and DMA helpers from typed m2c. The partial decoder records cover

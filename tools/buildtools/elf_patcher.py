@@ -93,21 +93,43 @@ def make_undefined(data, offset):
     struct.pack_into('<H', data, offset + 14, 0)  # SHN_UNDEF
 
 
-def extern_sections(data, names):
-    """Make exported symbols in removed sections undefined; reject file locals."""
+def extern_sections(data, names, data_literals=None):
+    """Make exported symbols in removed sections undefined. A file-local compiler literal that kept code uses binds
+    to the one retail literal in the unit's assembly-owned data with the same bytes; one no kept code uses goes with
+    its section. Returns the removed section names and {local name: retail name} for the bound literals."""
     elf = read_elf(data)
-    targets = {index: section.name for index, section in enumerate(elf.iter_sections()) if section.name in names}
-    missing = []
-    for offset, symbol in symbols(elf):
+    sections = list(elf.iter_sections())
+    targets = {index: section.name for index, section in enumerate(sections) if section.name in names}
+    used = set()
+    for section in sections:
+        if section['sh_type'] != 'SHT_REL' or section['sh_info'] in targets:
+            continue
+        source = sections[section['sh_info']]
+        if source['sh_flags'] & 2 and source.name not in ('.discard', '.ctor'):  # allocated sections that are linked
+            used.update(relocation['r_info_sym'] for relocation in section.iter_relocations())
+    owners = {}
+    for name, value in (data_literals or {}).items():
+        owners.setdefault(value, []).append(name)
+    missing, bound = [], {}
+    for index, (offset, symbol) in enumerate(symbols(elf)):
         if symbol['st_shndx'] not in targets or symbol['st_info']['type'] == 'STT_SECTION':
             continue
-        if symbol['st_info']['bind'] == 'STB_LOCAL':
-            missing.append(symbol.name)
-        else:
+        if symbol['st_info']['bind'] != 'STB_LOCAL':
             make_undefined(data, offset)
+            continue
+        if index not in used:
+            continue
+        section = sections[symbol['st_shndx']]
+        value = section.data()[symbol['st_value']:symbol['st_value'] + symbol['st_size']]
+        candidates = owners.get(value, [])
+        if symbol.name.startswith('@') and len(candidates) == 1:
+            make_undefined(data, offset)
+            bound[symbol.name] = candidates[0]
+        else:
+            missing.append(symbol.name)
     if missing:
         raise ValueError(f'cannot discard sections defining file-local symbols: {missing}')
-    return sorted(set(targets.values()))
+    return sorted(set(targets.values())), bound
 
 
 def dropped_rodata(elf, functions, keep):
@@ -398,6 +420,7 @@ def main():
     parser.add_argument('--named-text', action='store_true', help='name retained function sections for explicit layout selection')
     parser.add_argument('--keep-ctors', action='store_true', help='retain the initializer pointer table explicitly selected by the layout')
     parser.add_argument('--literals', type=Path, help='retail values of shared fallback literals')
+    parser.add_argument('--data-literals', type=Path, help="retail values of literals in the unit's assembly-owned rodata")
     parser.add_argument('--text-align', type=int, help='retail text alignment that the assembled source does not record')
     parser.add_argument('source', type=Path)
     parser.add_argument('output', type=Path)
@@ -406,8 +429,13 @@ def main():
     align_literals(data, 8)
     if args.order:
         reorder_functions(data, args.order.read_text().split())
-    gone = extern_sections(data, args.extern_section)
+    data_literals = {}
+    if args.data_literals:
+        data_literals = {name: bytes.fromhex(value) for name, value in
+                         (line.split() for line in args.data_literals.read_text().splitlines())}
+    # Unowned definitions go first, so only literals that kept code uses need a retail binding.
     discard_unkept(data, set(args.keep_symbols.read_text().split()), args.keep_ctors)
+    gone, bound_data = extern_sections(data, args.extern_section, data_literals)
     literals = {}
     if args.literals:
         literals = {name: bytes.fromhex(value) for name, value in
@@ -420,6 +448,7 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes(data)
     arguments = [argument for name in sorted(bound) for argument in ('--localize-symbol', name)]
+    arguments += [argument for local, retail in sorted(bound_data.items()) for argument in ('--redefine-sym', f'{local}={retail}')]
     if args.text_align:
         arguments += ['--set-section-alignment', f'.text={args.text_align}']
     for section in [*gone, '.discard', *([] if args.keep_ctors else ['.ctor']), '.debug', '.line', '.mdebug', '.mdebug.eabi64']:
