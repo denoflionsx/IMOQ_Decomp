@@ -1279,9 +1279,17 @@ def restore_signs(actual, obj, tracks):
         previous = q
         rotations.append(list(q))
         scales.append(list(size))
-    if flipped:
-        actual[(obj, 'rotation')] = (times, rotations, rotation[2])
-        actual[(obj, 'scale')] = (times, scales, scale[2])
+    if not flipped:
+        return
+    respelled = ((times, rotations, rotation[2]), (times, scales, scale[2]))
+    # Respelling is exact only where the same axes flip throughout: check between keys as well as at them.
+    checks = times + [(a + b) / 2 for a, b in zip(times, times[1:])]
+    for time in checks:
+        before = trs_matrix([0, 0, 0], sample(*rotation, time), sample(*scale, time))
+        after = trs_matrix([0, 0, 0], sample(*respelled[0], time), sample(*respelled[1], time))
+        if any(abs(a - b) > MOTION_TOLERANCE['scale'] for ra, rb in zip(before, after) for a, b in zip(ra, rb)):
+            return
+    actual[(obj, 'rotation')], actual[(obj, 'scale')] = respelled
 
 
 def trs_matrix(translation, rotation, scale):
