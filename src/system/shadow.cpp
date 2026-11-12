@@ -1623,10 +1623,7 @@ public:
 
 // FAKEMATCH: unscheduled copy
 #pragma push
-#pragma optimization_level 1
-#pragma opt_common_subs on
-#pragma opt_propagation on
-#pragma opt_dead_code on
+#pragma schedule off
 #pragma inline_depth(4)
 ccModifier::~ccModifier()
 {
@@ -1638,10 +1635,7 @@ ccMorpher::~ccMorpher()
 }
 
 #pragma push
-#pragma optimization_level 1
-#pragma opt_common_subs on
-#pragma opt_propagation on
-#pragma opt_dead_code on
+#pragma schedule off
 #pragma inline_depth(4)
 ccOmniLight::~ccOmniLight()
 {

@@ -695,7 +695,16 @@ static void ccSortCmnd(ccChar* cmnd)
     }
 }
 
-// FAKEMATCH: inline temps
+inline ccCondition* ConditionOf(ccChar* c)
+{
+    return &c->condition;
+}
+
+inline ccSpcChar* SpcCharOf(ccChar* c)
+{
+    return (ccSpcChar*)c;
+}
+
 inline int InBattle(ccGame* g)
 {
     return g->inBattle;
@@ -724,7 +733,7 @@ static ccChar* ccSelectTarget(int f)
     int cn;
 
     if (ccCheckTarget(plw.pw)) {
-        con = &plw.pw->condition;
+        con = ConditionOf(plw.pw);
         if (!con->dead && !con->sleep && !con->confusion && !con->charm && !con->paralysis) {
             for (i = 0; i < 8; i++) {
                 ct1[i] = 0;
@@ -736,9 +745,9 @@ static ccChar* ccSelectTarget(int f)
                     tr = ccCheckTargetRange(cmnd);
                     if (tr) {
                         cset = 1;
-                        fn = cmnd->base->type;
+                        fn = TypeOf(cmnd);
                         if (fn & 0x700000F) {
-                            if (game->inBattle) {
+                            if (InBattle(game)) {
                                 cset = 0;
                             }
 
@@ -751,7 +760,7 @@ static ccChar* ccSelectTarget(int f)
                             }
 
                             if (fn & 4) {
-                                spc = (ccSpcChar*)cmnd;
+                                spc = SpcCharOf(cmnd);
                                 if (spc->actNum == 12 || spc->actNum == 13 || spc->actNum == 14) {
                                     cset = 0;
                                 }

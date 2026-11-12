@@ -87,6 +87,8 @@ int ccBossEffDeadCreate(float* pos, float* dirc, int n);
 ccIBossEff* ccGetBossEffAdrs(int id);
 static void bossAffectFunc(ccChar* ch);
 
+static const float sAreaSize = 3000.0f;
+
 static ccFileList bossFileList[16] = {
     { 14, "X11.CCS" }, { 14, "X21.CCS" }, { 14, "X31.CCS" }, { 14, "X41.CCS" },
     { 14, "X51.CCS" }, { 14, "X61.CCS" }, { 14, "X71.CCS" }, { 14, "X81.CCS" },
@@ -1120,12 +1122,9 @@ int ccBoss::IsValidArea(float* _posP)
     float y;
     sceVu0FVECTOR _pos;
 
-    // FAKEMATCH: shared constant
-    const float w = 3000.0f;
-
     ccTransPosP2W(_pos, _posP);
-    mx = w + centerPos[0] - 500.0f;
-    my = w + centerPos[1] - 500.0f;
+    mx = sAreaSize + centerPos[0] - 500.0f;
+    my = sAreaSize + centerPos[1] - 500.0f;
     x = fabs(_pos[0]);
     y = fabs(_pos[1]);
     if (x < mx && y < my) {

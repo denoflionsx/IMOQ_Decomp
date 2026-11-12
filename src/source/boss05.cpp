@@ -36,6 +36,7 @@
 static const float sSlowdownRate = 5.0f;
 static const float sScreenWidth = 512.0f;
 static const float sScreenHeight = 384.0f;
+static const float sAreaSize = 3000.0f;
 
 inline void CopyPosOf(float* d, ccChar* c)
 {
@@ -617,12 +618,9 @@ int ccBoss05::IsValidArea(float* _posP)
     float y;
     sceVu0FVECTOR _pos;
 
-    // FAKEMATCH: shared constant
-    const float w = 3000.0f;
-
     ccTransPosP2W(_pos, _posP);
-    mx = w + centerPos[0] - 500.0f;
-    my = w + centerPos[1] - 500.0f;
+    mx = sAreaSize + centerPos[0] - 500.0f;
+    my = sAreaSize + centerPos[1] - 500.0f;
     x = fabs(_pos[0]);
     y = fabs(_pos[1]);
     if (x < mx && y < my) {
@@ -936,9 +934,9 @@ void ccBoss05::OnThinkEscape()
             md = 1.5707964f + targetDirc;
         }
 
-        // Retail never wraps above pi
+        // Retail never wraps above pi: the correction goes to d
         if (md > 3.1415927f) {
-            md = md; // FAKEMATCH
+            d -= 6.2831855f; // FAKEMATCH
         }
         else if (md < -3.1415927f) {
             md += 6.2831855f;

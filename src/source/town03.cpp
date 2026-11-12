@@ -687,6 +687,16 @@ inline void SetPosI(ccSprite* s, int x, int y)
     s->dy = y;
 }
 
+static inline void FadeInIcon(ICONPOS* p)
+{
+    if (p->alpha != 128) {
+        p->alpha += 4;
+        if (p->alpha > 128) {
+            p->alpha = 128;
+        }
+    }
+}
+
 void ROOTTOWN03::DrawMap()
 {
     sceVu0FVECTOR direc;
@@ -821,16 +831,7 @@ void ROOTTOWN03::DrawMap()
 
             map[1]->SetAlpha(RT03ICONPOS[i].alpha);
             map[1]->MakePacket(0, 1);
-
-            // FAKEMATCH: one-pass loop
-            do {
-                if (RT03ICONPOS[i].alpha != 128) {
-                    RT03ICONPOS[i].alpha += 4;
-                    if (RT03ICONPOS[i].alpha > 128) {
-                        RT03ICONPOS[i].alpha = 128;
-                    }
-                }
-            } while (0);
+            FadeInIcon(&RT03ICONPOS[i]);
         }
         else {
             if (RT03ICONPOS[i].alpha != 0 && RT03ICONPOS[i].tmpx != -1) {

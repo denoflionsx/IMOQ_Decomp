@@ -367,11 +367,11 @@ static inline ccBossParam* BossParamOf(ccChar* c)
     return (ccBossParam*)c->personality;
 }
 
-// FAKEMATCH: 1.0f temporary
+static const float sNormalSpeed = 1.0f;
+
 static inline int IconNo(int i, ccCondition*& con, ccBattleAbility* bta, ccAttribute* atr)
 {
     int n1 = -1;
-    const float one = 1.0f;
 
     switch (i) {
     case 0:
@@ -406,10 +406,10 @@ static inline int IconNo(int i, ccCondition*& con, ccBattleAbility* bta, ccAttri
         break;
     case 6:
         if (con->speed) {
-            if (con->speedValue < one) {
+            if (con->speedValue < sNormalSpeed) {
                 n1 = 2;
             }
-            else if (con->speedValue > one) {
+            else if (con->speedValue > sNormalSpeed) {
                 n1 = 22;
             }
         }

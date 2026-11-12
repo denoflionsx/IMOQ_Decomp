@@ -1428,9 +1428,7 @@ void ccEnemyL::moveELG()
     }
     case 3:
         if (targetFlag) {
-            float rate = 0.02f;
-
-            actFollow(targetDirc, rate, maxSpd, rate, 1.5f);
+            actFollow(targetDirc, 0.02f, maxSpd, 0.02f, 1.5f);
         }
         break;
     case 1:

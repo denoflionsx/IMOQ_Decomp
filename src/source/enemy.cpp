@@ -1730,7 +1730,6 @@ void ccEnemy::clearTarget()
     targetDirc = mdirc[2] = dirc[2];
 }
 
-// FAKEMATCH: inline temp
 inline ccChar* NextPc(ccChar* c)
 {
     return c->cmndLink;

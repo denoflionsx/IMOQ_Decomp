@@ -108,10 +108,6 @@ public:
 }; /* size 0xA0 */
 typedef char check_size_ccHackMenu[sizeof(ccHackMenu) == 0xa0 ? 1 : -1];
 
-// FAKEMATCH: pooled literal
-extern const unsigned char lit3233[8];
-#define STR_SLASH ((char*)lit3233)
-
 static ccMenuList menuList[89];
 extern ccChar* cmndSortRoot;
 extern ccChar* cmndPcRoot;
@@ -1262,7 +1258,6 @@ void ccMenuCtrl::InitMenuList()
 }
 // Added to a hit party panel as its flash fades
 static const unsigned int panelFlashTbl[5] = { 0x2A2A2A, 0x3F3F3F, 0x545454, 0x696969, 0x7F7F7F };
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit3233);
 // All corners take corner 0's alpha, as retail does
 static inline void SetColor4(ulong c0, ulong c1, ulong c2, ulong c3, ccSprite* s)
 {
@@ -2895,11 +2890,11 @@ static inline void GetCondition(ccChar* c, ccCondition*& out)
     out = p;
 }
 
-// FAKEMATCH: 1.0f temporary
+static const float sNormalSpeed = 1.0f;
+
 static inline int IconNo(int i, ccCondition*& con, ccBattleAbility* bta, ccAttribute* atr)
 {
     int n1 = -1;
-    const float one = 1.0f;
 
     switch (i) {
     case 0:
@@ -2934,10 +2929,10 @@ static inline int IconNo(int i, ccCondition*& con, ccBattleAbility* bta, ccAttri
         break;
     case 6:
         if (con->speed) {
-            if (con->speedValue < one) {
+            if (con->speedValue < sNormalSpeed) {
                 n1 = 2;
             }
-            else if (con->speedValue > one) {
+            else if (con->speedValue > sNormalSpeed) {
                 n1 = 22;
             }
         }
@@ -3197,14 +3192,14 @@ void ccMenuCtrl::FacePanelDisp(float x, float y, int a, int cnum, int id, int hp
     n0 = Digits(mhp);
     font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f * (n0 - 2), 38.0f + y);
     font->MakeNum(0, n0, hp);
-    font->MakePacketStr(STR_SLASH, 0);
+    font->MakePacketStr((char*)"/", 0);
     font->MakeNum(0, n0, mhp);
     font->SetColor(ccGetNowMaxColor(sp, msp));
     font->SetAlpha(a);
     n0 = Digits(msp);
     font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f * (n0 - 2), 66.0f + y);
     font->MakeNum(0, n0, sp);
-    font->MakePacketStr(STR_SLASH, 0);
+    font->MakePacketStr((char*)"/", 0);
     font->MakeNum(0, n0, msp);
     menuFace[cnum]->SetColor((ulong)(fcol + fcol2));
     menuFace[cnum]->SetAlpha(a);
@@ -6987,7 +6982,7 @@ void ccMenuCtrl::ItemMenuDisp()
 
         font->SetPos(87, 56);
         font->MakeNum(0, 2, in);
-        font->MakePacketStr(STR_SLASH, 0);
+        font->MakePacketStr((char*)"/", 0);
         font->MakeNum(0, 2, 40);
         if (cmnd == plw.pw) {
             int ins;
@@ -7003,7 +6998,7 @@ void ccMenuCtrl::ItemMenuDisp()
 
             font->SetPos(159, 56);
             font->MakeNum(0, 2, ins);
-            font->MakePacketStr(STR_SLASH, 0);
+            font->MakePacketStr((char*)"/", 0);
             font->MakeNum(0, 2, 99);
         }
     }
@@ -18919,7 +18914,7 @@ void ccMenuCtrl::BuyMenuDisp()
 
         font->SetPos(87, 56);
         font->MakeNum(0, 2, in);
-        font->MakePacketStr(STR_SLASH, 0);
+        font->MakePacketStr((char*)"/", 0);
         font->MakeNum(0, 2, 40);
     }
 
@@ -18938,7 +18933,7 @@ void ccMenuCtrl::BuyMenuDisp()
 
         font->SetPos(159, 56);
         font->MakeNum(0, 2, ins);
-        font->MakePacketStr(STR_SLASH, 0);
+        font->MakePacketStr((char*)"/", 0);
         font->MakeNum(0, 2, 99);
     }
 
@@ -20152,7 +20147,7 @@ void ccMenuCtrl::ItemDrawMenuDisp()
 
         font->SetPos(87, 56);
         font->MakeNum(0, 2, in);
-        font->MakePacketStr(STR_SLASH, 0);
+        font->MakePacketStr((char*)"/", 0);
         font->MakeNum(0, 2, 40);
     }
 
@@ -20171,7 +20166,7 @@ void ccMenuCtrl::ItemDrawMenuDisp()
 
         font->SetPos(159, 56);
         font->MakeNum(0, 2, ins);
-        font->MakePacketStr(STR_SLASH, 0);
+        font->MakePacketStr((char*)"/", 0);
         font->MakeNum(0, 2, 99);
     }
 

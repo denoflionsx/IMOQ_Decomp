@@ -553,8 +553,10 @@ Boss07 has no assembly fallbacks. Its defense-mode update copies the complete
 parameter element; sacrifice and data-drain handlers share an inferred menu-opening
 API. The spike handler tests the low byte of the effect-manager result.
 `OnThinkEpitaphWave` uses an inferred full-screen flash wrapper and the existing
-flash-height default to preserve argument order. Escape still has a labeled
-`FAKEMATCH` for its uncorrected positive-angle branch.
+flash-height default to preserve argument order. Escape's positive-angle branch
+writes its wrap to `d` instead of `md`, as in the Boss05, Boss06 and Boss08
+siblings: retail keeps that branch with an empty body, and `d` is the only other
+float local.
 
 Boss03's two wave attacks share inferred flash and slowdown wrappers. The flash
 wrapper copies its zero origin through `x = y = 0.0f`, and both wrappers keep
@@ -758,13 +760,15 @@ from CSE and other optimizer temporaries, through inline-call results and declar
 (the first declared is highest), to plain code-generation temporaries. A coalesced group
 keeps its lowest member's index. An inline accessor (`selectTarget`'s `NextPc`
 or `ccSelectTarget`'s `InBattle`/`TypeOf`) moves the value down that order.
+Retail records `selectTarget`'s `tt` in `r2`, as `NextPc` does; a direct link read
+records it in `s3`.
 A demoted node can also leave the graph a pass earlier, changing which saved
 register its neighbors get.
 Spill candidates are chosen by cost over degree. Each reference is weighted by its
 statement's lexical loop depth, so a `do { ... } while (0);` around a few statements
-raises their nodes' costs without emitting code. In `ROOTTOWN03::DrawMap` this makes the
-alpha-pointer temp more expensive than the loop counter, so the counter spills second,
-as in retail.
+raises their nodes' costs without emitting code. `ROOTTOWN03::DrawMap` needs its
+alpha-pointer temp to cost more than the loop counter, so the counter spills second;
+the inferred `FadeInIcon` inline gives that order without a loop.
 A selected spill candidate can still receive a register during coloring. Removing
 it can make neighboring nodes simplifiable in a new pass, rotating several saved
 registers without adding stack spills. Trace both candidate selection and ordinary
@@ -1371,8 +1375,9 @@ Compiler-only and placeholder bodies match, with `StreamMenu` adjusted as above.
 and compiles under `opt_lifetimes`: retail records `n0` in `r2`, and its two inline
 result webs are then colored after the shifted alpha temporary. Open-coded chains swap
 those two saved registers. `ConditionIconDisp` shares uprollstr's `GetCondition` and
-`IconNo` inlines with `ccConditionIconNum`, including `IconNo`'s labeled `one`
-temporary, and holds the type mask in `n0` before the icon loop. That keeps `n0` out of
+`IconNo` inlines with `ccConditionIconNum`, including the `sNormalSpeed` constant
+`IconNo` compares against, and holds the type mask in `n0` before the icon loop. That
+keeps `n0` out of
 `MakePacket`'s `$a1` argument register, so `this` keeps 25 neighbours in the deciding
 simplify scan and is colored first, as in retail. `Disp` still colors `this` last.
 `Disp` follows its records: retail records `n1`, `cmnd`, `tbt` and `n0` in `r2`, the mark of
@@ -1785,13 +1790,6 @@ union initializes those tables without unsupported 128-bit constant arithmetic.
 The adjacent kernel-library marker remains separately extracted assembly data.
 An explicit YAML pad preserves the zero-filled `0x30` bytes before the syscall
 block. Both compiler-only functions match without fallbacks.
-
-Adding the `ccGame` town, server, and block accessors to the shared header
-changed MWCC's literal ordering in `ccEnemyG::moveEGG`, an eight-byte GCMN
-regression. `MOTHER_LEGACY_API` preserves that unit's prior accessor subset
-while other units retain the expanded interface. The source marks this
-inferred header boundary `FAKEMATCH`; the underlying class layout and accessor
-bodies are unchanged, and the compiler-only function matches.
 
 `sdk/libcdvd/sceCdRead.c` restores asynchronous read RPC submission with the Sony
 profile. Typed m2c supplies the 24-byte request layout,
@@ -3381,9 +3379,9 @@ replaced. Its town-type, play-type and `dtBgm` tests are compare
 chains, so their cases are listed in the reverse of retail's test order. Case 2's
 town-switch constants 3, 1 and 2 each interfere with the inlined `ccPortVolSet`
 volume webs, which are live from entry; with 25 or more neighbours they are deferred
-and colored first. Both crisis tests read `saveData` through one `sd` local
-(`FAKEMATCH`), which merges the two loads into a single web and leaves the constants
-under the limit, giving retail's registers.
+and colored first. Both crisis tests read the flag through the inferred `GetCrisis`
+accessor; its result temporaries leave the constants under the limit, giving
+retail's registers.
 
 `ccSeSetParamInu` auto-inlines `ccSeSetParamPC` and returns after the footstep
 path. `SeStepNote` is an inferred inline helper; its name is ours. Factoring
@@ -3550,12 +3548,12 @@ Two things close that. The index is selected inside an inline,
 `UpheavalGeneratorIndex(type, s1)`, that writes it through a reference: its
 four stores then weigh one inline level more, which keeps the index and the
 generator out of the spill candidates (forcing the index's cost two units
-higher in the allocator had shown the same order). The damage call's four
-member arguments are bound to block locals declared creator, target, type, id
-and loaded id, type, target, creator; retail colors the `target` argument
-first, the plain call last, and that declaration order alone of the
-twenty-four reproduces it. The locals are labeled `FAKEMATCH`, since retail's
-records list none. What did not work: `s1 = 0;` at the top gives the order but
+higher in the allocator had shown the same order). The damage call is the
+six-argument `ccSkillDamage2` overload, expanded by `-inline auto` as at its
+sibling call sites; its value parameters give retail's coloring of the four
+saved arguments (`target` first). Assigning the result to `dmg` changes that
+order, so `dmg`, which retail records, stays unassigned. What did not work:
+`s1 = 0;` at the top gives the order but
 emits a store, self-copies and overwritten stores are removed before registers
 are assigned, a one-pass loop changes the code, and inlines around the
 allocation are substituted without changing any weight.
@@ -3886,8 +3884,9 @@ parameter/local records. The thunder constructor retains the particle setup's
 `FAKEMATCH`. In cases 1 and 2 retail loads `CamRot[2]`
 and stores it back right after `cameraGetRot`, where case 0 has
 `Enyfloat = CamRot[2];`. `+= 0.0f`, `-= 0.0f`, `*= 1.0f`, `/= 1.0f` and `+= 0`
-fold away and widening through `double` adds conversions; only a copy of the
-element to itself, in any spelling, emits the pair. The likeliest origin is
+fold away and widening through `double` adds conversions. A copy of the element
+to itself, in any spelling, emits the pair, and so does the written-out
+`CamRot[2] = CamRot[2] + 0.0f`. The likeliest origin is
 case 0's line with `Enyfloat` replaced, as it is throughout case 1; that
 possibility does not establish the original source.
 
@@ -4570,6 +4569,11 @@ unlinks through a per-list helper, `ccUnlinkCmnd(root, last, cmnd)`, whose own
 cursor is created before the helper temporaries of `SetCmndLink` and
 `NextCmnd`; `NextCmnd`'s local and the helper are labeled `FAKEMATCH`, since
 retail records `cmndt` as a local of `ccDeleteCmnd` itself.
+
+`ccSelectTarget` assigns `con`, `fn` and `spc` from the inferred `ConditionOf`,
+`TypeOf` and `SpcCharOf` accessors. Retail records all three in `r2`; direct
+member reads record them in `v1`, `a0` and `s2`. Both battle tests read through
+`InBattle`.
 
 ### Entry controller teardown
 

@@ -1302,9 +1302,9 @@ void ccBoss07::OnThinkEscape()
             md = 1.5707964f + targetDirc;
         }
 
+        // Retail never wraps above pi: the correction goes to d
         if (md > 3.1415927f) {
-            // FAKEMATCH
-            md = md;
+            d -= 6.2831855f; // FAKEMATCH
         }
         else if (md < -3.1415927f) {
             md += 6.2831855f;

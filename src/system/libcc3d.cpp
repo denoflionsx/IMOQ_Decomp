@@ -1270,15 +1270,11 @@ void ccCam::SetMatrix_PosTarget(float* pos, float* view)
     ccSys->spadAdrs = (upointer)s;
 }
 // FAKEMATCH: unscheduled copy
-#pragma push
-#pragma optimization_level 1
-#pragma opt_common_subs on
-#pragma opt_propagation on
-#pragma opt_dead_code on
+#pragma schedule off
 ccCam::~ccCam()
 {
 }
-#pragma pop
+#pragma schedule on
 // vmm is 12-bit fixed point
 void ccBbox_SetBox(ccBbox* bbox, ccVertexMinMum* vmm, float scale)
 {

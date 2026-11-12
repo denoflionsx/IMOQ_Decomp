@@ -464,15 +464,17 @@ static inline void SetCharPos(ccFont* f, float x, float y)
     f->dy = y * f->sy;
 }
 
+static inline int PadConnected(ccPad* p)
+{
+    return p->status == 0 ? 0 : 1;
+}
+
 void ccThMother(void* data)
 {
     ccTscb* tsm;
     int fn;
     ccFont* fb;
     ccTscb* evTscb;
-
-    // FAKEMATCH: local
-    int on;
 
     tsm = (ccTscb*)data;
     tsm->name = "MOTHER";
@@ -536,14 +538,18 @@ restart:
             ccDeleteAllThread();
             break;
         default:
-            if (eventMng->enablePhase >= 4 && !game->pauseFlag && (on = ccSys->pad[0].status == 0 ? 0 : 1) == 0) {
+            if (eventMng->enablePhase >= 4 && !game->pauseFlag && PadConnected(&ccSys->pad[0]) == 0) {
                 FlipOff(game);
                 evTscb->mask &= ~2;
                 ccSleepThread(evTscb);
 
                 // FAKEMATCH
-                (void)0;
-                (void)0;
+                {
+                }
+
+                if (0) {
+                }
+
                 fn = game->fade->EntryFade(1, 0, 0x58000000, 0.0f, 0.0f, 512.0f, 384.0f);
                 while (1) {
                     game->fade->SendPacket();
@@ -555,7 +561,7 @@ restart:
                     font->SetColor(20);
                     font->MakePacketStr((char*)"P A U S E", 0);
                     font->SetType(0);
-                    if (ccSys->pad[0].status == 0 ? 0 : 1) {
+                    if (PadConnected(&ccSys->pad[0])) {
                         SetCharPos(font, 18.0f, 16.0f);
                         font->MakePacketStr((char*)"START button: Retun to game", 0);
                         font->SetColor(7);

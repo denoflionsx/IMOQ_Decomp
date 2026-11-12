@@ -933,7 +933,6 @@ void ccStreamLoadPlay::ccLoadStreamOnMem(STREAMDATA* sd, int* param)
 void ccRequestLoadStreamGateHack(int code, int nowArea, int afterArea)
 {
     STREAMDATA* sdata;
-    ccStreamLoadPlay* slp;
 
     ccPcmSound::active->Open();
     strPtr = 0;
@@ -955,8 +954,7 @@ void ccRequestLoadStreamGateHack(int code, int nowArea, int afterArea)
     ccSndStreamCtrl(code, sdata, 1);
     ccSnd->strSeEnd();
     ccPcmSound::active->Close();
-    slp = strPtr;
-    delete slp;
+    delete strPtr;
     strPtr = 0;
 }
 

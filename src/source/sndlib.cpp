@@ -945,25 +945,25 @@ void ccSoundFadeOut()
     ccSqFade(2, 0, 8, 3);
 }
 
+static inline int GetCrisis(ccSaveData* sd)
+{
+    return sd->crisis;
+}
+
 void ccSndBgmCtrl()
 {
-    // FAKEMATCH: shared copy
-    ccSaveData* sd;
-
     switch (ccSnd->sqLoadParam) {
     case 2:
         switch (worldman->GetTownType()) {
         case 0:
             ccSnd->stageParam = 1;
             ccSnd->waterFlag = 0;
-            sd = saveData;
-            if (sd->crisis == 1) {
+            if (GetCrisis(saveData) == 1) {
                 ccSqPlay(2);
             }
             break;
         case 2:
-            sd = saveData;
-            if (sd->crisis == 1) {
+            if (GetCrisis(saveData) == 1) {
                 ccSqPlay(2);
             }
             break;

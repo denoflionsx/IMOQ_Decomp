@@ -1,5 +1,3 @@
-// FAKEMATCH: header knobs
-#define MOTHER_LEGACY_API
 #define ENEMY_ACT_ESCAPE_TYPE
 #include "math.h"
 #include "include_asm.h"
@@ -49,6 +47,8 @@ public:
     void note(ccAnmNote* note);
 }; /* size 0x380 */
 typedef char check_size_ccEnemyG[sizeof(ccEnemyG) == 0x380 ? 1 : -1];
+
+static const float sPi = 3.1415927f;
 
 #pragma align(8)
 char egx1AnmTbl[12][30] = {
@@ -1247,18 +1247,16 @@ void ccEnemyG::actEscapeGold(float zoom)
 
     switch (goldParam[0]) {
     case 0:
-        crisisDirc = ccPiLimit(3.1415927f + targetDirc);
+        crisisDirc = ccPiLimit(sPi + targetDirc);
         crisisDirc += ccRandF(0.9424779f * (1.0f - crisisRate));
         break;
     case 1:
-        // FAKEMATCH: constant via local
-        lraise = 3.1415927f;
-        crisisDirc = ccPiLimit(lraise + targetDirc);
+        crisisDirc = ccPiLimit(sPi + targetDirc);
         crisisDirc += ccRandF(3.1415927f * (1.0f - crisisRate), 0.31415927f * (1.0f - crisisRate));
         break;
     case 2:
     default:
-        crisisDirc = ccPiLimit(3.1415927f + targetDirc);
+        crisisDirc = ccPiLimit(sPi + targetDirc);
         if (crisisRate < 0.3f) {
             lraise = ccRandF(0.31415927f);
             if ((eneRand >> 1) & 1) {

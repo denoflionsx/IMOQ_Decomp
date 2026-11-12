@@ -3104,17 +3104,8 @@ void ccSkill::UpheavalSystem()
     }
 
     if ((level < 3 && count == TC1 + sc) || (level == 2 && count == TC2 + sc)) {
-        // FAKEMATCH: coloring locals
-        ccChar* cr;
-        ccChar* tg;
-        int tt;
-        int id;
-
-        id = ID;
-        tt = tType;
-        tg = target;
-        cr = creator;
-        dmg = ccSkillDamage2(cr, tg, tPos, tt, ccGetSkillParam(id), acFlag, id);
+        // Retail records dmg, but assigning the result here recolors the saved arguments
+        ccSkillDamage2(creator, target, tPos, tType, acFlag, ID);
         ccSeOn3DNote(56, tPos, 67);
         if (checkCameraShakeRange(tPos)) {
             cameraShake(0, 2, 10, 0);
