@@ -35,10 +35,10 @@ typedef struct {
     sceIpuDmaEnv dmaEnv;
     int usePtsGap;
     int unk_074;
-    long long ptsGap;
+    long ptsGap;
     int lastPts;
     int unk_084;
-    long long lastShow;
+    long lastShow;
     int halfCount;
     int ni, np, nb;
     int iCount, pCount, bCount;
@@ -51,7 +51,7 @@ typedef struct {
     int buffWidth, buffHeight, buffSize;
     int brokenLink;
     int unk_0EC;
-    long long ptm;
+    long ptm;
     int ptmState;
     unsigned int frameBuff[3];
     MpegHeap heap;
@@ -124,7 +124,7 @@ void sceMpegSetDecodeMode(sceMpeg*, int, int, int);
 void sceMpegGetDecodeMode(sceMpeg*, int*, int*, int*);
 int _dispatchMpegCallback(sceMpeg*, sceMpegCbData*);
 void _dispatchMpegCbNodata(sceMpeg*);
-void sceMpegSetDefaultPtsGap(sceMpeg*, long long);
+void sceMpegSetDefaultPtsGap(sceMpeg*, long);
 void sceMpegResetDefaultPtsGap(sceMpeg*);
 void sceMpegSetImageBuff(sceMpeg*, void*);
 int sceMpegDispWidth(sceMpeg*);
@@ -132,7 +132,7 @@ int sceMpegDispHeight(sceMpeg*);
 int* sceMpegDispCenterOffX(sceMpeg*);
 int* sceMpegDispCenterOffY(sceMpeg*);
 int sceSetBrokenLink(sceMpeg*, int);
-void sceSetPtm(sceMpeg*, long long);
+void sceSetPtm(sceMpeg*, long);
 void _alalcInit(MpegHeap*, unsigned int, unsigned int);
 void _alalcSetDynamic(MpegHeap*);
 void _alalcFree(MpegHeap*);
@@ -157,7 +157,6 @@ int sceMpegInit(void)
     sceIpuInit();
 }
 
-#ifdef NON_MATCHING
 int sceMpegCreate(sceMpeg* mp, unsigned char* work_area, int work_area_size)
 {
     MpegHeap* heap;
@@ -237,13 +236,10 @@ int sceMpegCreate(sceMpeg* mp, unsigned char* work_area, int work_area_size)
     _alalcSetDynamic(heap);
     p->unk_850 = -1;
     p->unk_854 = 0;
-    p->refBlockp = 0x70003600;
     p->unk_84C = 0;
+    p->refBlockp = 0x70003600;
     // The SDK leaves the success return value unspecified.
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceMpegInit", sceMpegCreate);
-#endif
 
 int sceMpegDelete(sceMpeg* mp)
 {
@@ -418,7 +414,7 @@ void _dispatchMpegCbNodata(sceMpeg* mp)
     _dispatchMpegCallback(mp, &data);
 }
 
-void sceMpegSetDefaultPtsGap(sceMpeg* mp, long long gap)
+void sceMpegSetDefaultPtsGap(sceMpeg* mp, long gap)
 {
     MpegDecoder* p;
 
@@ -472,7 +468,7 @@ int sceSetBrokenLink(sceMpeg* mp, int pending)
     return old;
 }
 
-void sceSetPtm(sceMpeg* mp, long long ptm)
+void sceSetPtm(sceMpeg* mp, long ptm)
 {
     MpegDecoder* p;
 
@@ -506,12 +502,12 @@ unsigned int _alalcAlloc(MpegDecoder* p, MpegHeap* heap, unsigned int size, unsi
 
     addr = ((unsigned int)((heap->cur + align) - 1) / align) * align;
     end = addr + size;
-    if ((unsigned int)(heap->base + heap->size) >= end) {
+    if (end <= (unsigned int)(heap->base + heap->size)) {
         heap->cur = end;
         return addr;
     }
     _Error(p, "work area size is too small");
-    return 0U;
+    return 0;
 }
 
 unsigned int _alalcRest(MpegHeap* heap)
@@ -519,7 +515,6 @@ unsigned int _alalcRest(MpegHeap* heap)
     return (heap->base + heap->size) - heap->cur;
 }
 
-#ifdef NON_MATCHING
 static int _getpic(sceMpeg* mp)
 {
     int code = 1;
@@ -533,7 +528,7 @@ static int _getpic(sceMpeg* mp)
         return -1;
     }
     p->isOutputPicture = 0;
-    do {
+    while (!p->isOutputPicture && !p->isEnd) {
         if (ret != -1) {
             do {
                 code = _nextHeader(p);
@@ -561,22 +556,16 @@ static int _getpic(sceMpeg* mp)
             p->bCount++;
             break;
         }
-        if (p->isOutputPicture) {
-            break;
-        }
-    } while (!p->isEnd);
+    }
     return 1;
 }
-#else
-// Matches, but its jump table shares sceMpegCreate's 16-byte-aligned rodata pool.
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceMpegInit", _getpic);
-#endif
 
 static int _decodeOrSkipFrame(sceMpeg* mp, int count, int limit)
 {
     MpegDecoder* p;
     int ret;
     int skip;
+    int ok;
     int decoded;
 
     skip = 0;
@@ -586,9 +575,9 @@ static int _decodeOrSkipFrame(sceMpeg* mp, int count, int limit)
             mp->frameCount = 0;
             p->outState = 1;
         }
-        ret = _updateRefImage(p, 0);
+        ok = _updateRefImage(p, 0);
         decoded = 0;
-        if (ret != 0) {
+        if (ok != 0) {
             decoded = _decPicture(p) != 0;
         }
         ret = decoded;
@@ -623,8 +612,8 @@ static int _decodeOrSkipField(sceMpeg* mp, int count, int limit)
     MpegDecoder* p;
     int decode;
     int ret;
-    int updated;
-    int expected;
+    int want;
+    int ok;
 
     decode = 0;
     p = (MpegDecoder*)mp->sys;
@@ -636,10 +625,8 @@ static int _decodeOrSkipField(sceMpeg* mp, int count, int limit)
         mp->frameCount = 0;
         p->outState = 1;
     }
-    if (_updateRefImage(p, 0) != 0) {
-        if (decode != 0) {
-            _decPicture(p);
-        }
+    if ((_updateRefImage(p, 0) != 0) && (decode != 0)) {
+        _decPicture(p);
     }
     p->isSecondField = 1;
     if (_nextHeader(p) == 0) {
@@ -647,21 +634,21 @@ static int _decodeOrSkipField(sceMpeg* mp, int count, int limit)
         p->isEnd = 1;
         return 0;
     }
-    expected = (p->picStructure == 1) ? 2 : 1;
-    if (p->picture_structure != expected) {
+    want = 2;
+    if (p->picStructure != 1) {
+        want = 1;
+    }
+    if (p->picture_structure != want) {
         return -1;
     }
-    ret = _updateRefImage(p, 1);
-    updated = 0;
-    if (ret != 0) {
-        updated = 1;
-    }
     ret = 0;
-    if (updated != 0) {
-        if (decode != 0) {
-            if (_decPicture(p) != 0) {
-                ret = 1;
-            }
+    ok = 0;
+    if (_updateRefImage(p, 1) != 0) {
+        ok = 1;
+    }
+    if ((ok != 0) && (decode != 0)) {
+        if (_decPicture(p) != 0) {
+            ret = 1;
         }
     }
     _outputFrame(p, p->frame, p->refCount);
