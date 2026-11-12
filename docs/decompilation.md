@@ -4885,11 +4885,6 @@ record. Retail's executor debug information flattens its locals into one
 lexical block, so declaration ordering alone does not establish the remaining
 camera case scopes.
 
-The executor's fixed vector and message-record sizes agree with retail. In both
-info-message commands, the first line's pointer occupies a four-byte spill slot
-in retail, while the second line reserves sixteen bytes and the third stays in
-a saved register. The draft reserves sixteen bytes for each of the first two
-lines. Alignment absorbs one of these size differences; subsequent slot
-allocation shifts the following scalar and fixed objects, leaving the draft
-frame sixteen bytes larger. Recover the line pointers' inline lifetimes and
-backing objects before changing any fixed object's layout.
+The executor's fixed objects and `0x540`-byte frame match retail. The info-message
+line caches and marker pointer still occupy different spill slots; recover their
+inline lifetimes before changing fixed layouts.

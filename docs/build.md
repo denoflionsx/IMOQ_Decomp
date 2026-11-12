@@ -103,6 +103,10 @@ can differ despite resolving to the same address; check the map and linked bytes
 MWCC's repeated `.text` sections can leave target-only jump-table annotations.
 Use `-R` to hide those annotations and check the table's relocations in objdiff.
 
+asm-differ defaults to a 1,024-line window. For larger functions, raise
+`--max-lines` above the full instruction count; use `--max-lines 12000` for
+`ccEvent::Execute`. Check the last compared address before relying on a zero score.
+
 Omit `-o` to compare a linked image by symbol or ROM offset:
 
 ```sh
