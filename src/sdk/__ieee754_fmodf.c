@@ -11,19 +11,18 @@
 
 #include "ieee_words.h"
 
-static const float Zero[2] = { 0.0f, -0.0f };
+static const float one = 1.0f, Zero[2] = { 0.0f, -0.0f };
 
 float __ieee754_fmodf(float x, float y)
 {
-    int n, hx, hy, hz, ix, iy, sx;
+    int n, hx, hy, hz, ix, iy, sx, i;
 
     GET_FLOAT_WORD(hx, x);
     GET_FLOAT_WORD(hy, y);
     sx = hx & 0x80000000;
     hx ^= sx;
     hy &= 0x7FFFFFFF;
-    // Retail rejects zero and subnormal divisors before integer reduction.
-    if (hy <= 0x007FFFFF) {
+    if (FLT_UWORD_IS_ZERO(hy) || !FLT_UWORD_IS_FINITE(hx) || FLT_UWORD_IS_NAN(hy)) {
         return (x * y) / (x * y);
     }
     if (hx < hy) {
@@ -32,8 +31,22 @@ float __ieee754_fmodf(float x, float y)
     if (hx == hy) {
         return Zero[(unsigned int)sx >> 31];
     }
-    ix = (hx >> 23) - 127;
-    iy = (hy >> 23) - 127;
+    if (FLT_UWORD_IS_SUBNORMAL(hx)) {
+        for (ix = -126, i = (hx << 8); i > 0; i <<= 1) {
+            ix -= 1;
+        }
+    }
+    else {
+        ix = (hx >> 23) - 127;
+    }
+    if (FLT_UWORD_IS_SUBNORMAL(hy)) {
+        for (iy = -126, i = (hy << 8); i >= 0; i <<= 1) {
+            iy -= 1;
+        }
+    }
+    else {
+        iy = (hy >> 23) - 127;
+    }
     if (ix >= -126) {
         hx = (hx & 0x007FFFFF) | 0x00800000;
     }
