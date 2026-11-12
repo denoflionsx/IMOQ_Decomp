@@ -4088,7 +4088,7 @@ void ccBossEffMagicalBall::Spline(float* pos, float* p1, float* p2, float* p3, f
 
 void HellSpecialExpress::Clear()
 {
-    int i;
+    int n;
 
     HellDataSet.blur = 0;
     HellDataSet.bossCam = 0;
@@ -4107,14 +4107,14 @@ void HellSpecialExpress::Clear()
     ClearVector(BungRot);
     ClearVector(BungScale);
     ClearVector(targetCamPos);
-    for (i = 0; i < 5; i++) {
-        DCount[i] = 0;
-        time[i] = 0.0f;
-        ActProccess[i] = 0;
-        Sgp[i] = 0;
-        Kgp[i] = 0;
-        Pgp[i] = 0;
-        ClearVector(Pos[i]);
+    for (n = 0; n < 5; n++) {
+        DCount[n] = 0;
+        time[n] = 0.0f;
+        ActProccess[n] = 0;
+        Sgp[n] = 0;
+        Kgp[n] = 0;
+        Pgp[n] = 0;
+        ClearVector(Pos[n]);
     }
 }
 
@@ -5376,13 +5376,13 @@ ccBossEffThunder2::ccBossEffThunder2(float* pos, float scale, int type)
 
 ccBossEffThunder2::~ccBossEffThunder2()
 {
-    CONNECTION_T* p;
+    CONNECTION_T* co;
     int i;
 
-    p = m_connection;
-    for (i = 0; i < 10; p++, i++) {
-        delete p->thunder;
-        delete p->bow;
+    co = m_connection;
+    for (i = 0; i < 10; co++, i++) {
+        delete co->thunder;
+        delete co->bow;
     }
 }
 
@@ -5963,11 +5963,11 @@ ccBossEffAutoSamonRing::~ccBossEffAutoSamonRing()
 
 void ccBossEffAutoSamonRing::Draw()
 {
-    float v[4];
+    float s[4];
 
-    v[0] = v[1] = v[2] = m_scaleSpd;
-    v[3] = 1.0f;
-    m_ring->BurstScale(v);
+    s[0] = s[1] = s[2] = m_scaleSpd;
+    s[3] = 1.0f;
+    m_ring->BurstScale(s);
     m_ring->Draw();
     if (!m_ring->m_bEnabled) {
         m_bEnabled = 0;

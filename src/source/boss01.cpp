@@ -368,14 +368,14 @@ ccBoss01::ccBoss01()
     InitCenterPos();
     InitStageEffect();
     {
-        ENTRYAFTERIMAGE_T* e = &m_eai;
+        ENTRYAFTERIMAGE_T* t = &m_eai;
 
-        e->maxFrame = 20.0f;
-        e->color = -1;
-        e->colorAlpha = 100.0f;
-        e->colorSpd = 0.0f;
-        e->transparency = 1.0f;
-        e->transSpd = -0.05f;
+        t->maxFrame = 20.0f;
+        t->color = -1;
+        t->colorAlpha = 100.0f;
+        t->colorSpd = 0.0f;
+        t->transparency = 1.0f;
+        t->transSpd = -0.05f;
     }
 
     bossBlur->Enable();
@@ -565,8 +565,8 @@ void ccBoss01::PreDrawAnm()
 
 void ccBoss01::DrawCross()
 {
-    float p0[4];
-    float p1[4];
+    float posW01[4];
+    float posW02[4];
 
     if (actNum == 3) {
         if (actProccess == 0) {
@@ -576,11 +576,11 @@ void ccBoss01::DrawCross()
             m_objDmyParent = (ccObj*)clump->GetObjAdrsF("OBJ_ex11swd", 0, 0);
         }
 
-        sceVu0ApplyMatrix(p0, m_objDmyParent->lwMatrix, m_dmyW0->pos);
-        sceVu0ApplyMatrix(p1, m_objDmyParent->lwMatrix, m_dmyW1->pos);
+        sceVu0ApplyMatrix(posW01, m_objDmyParent->lwMatrix, m_dmyW0->pos);
+        sceVu0ApplyMatrix(posW02, m_objDmyParent->lwMatrix, m_dmyW1->pos);
         m_lattice->NextVertex();
-        m_lattice->SetPos(p0, 0);
-        m_lattice->SetPos(p1, 1);
+        m_lattice->SetPos(posW01, 0);
+        m_lattice->SetPos(posW02, 1);
     }
 
     m_lattice->Disp();
@@ -675,9 +675,9 @@ int ccBoss01::ExecPatternIndex(int* _patTbl, int _index)
     return index;
 }
 
-int ccBoss01::IsValidArea(float* p)
+int ccBoss01::IsValidArea(float* _posP)
 {
-    if (ccGetDist(p, centerPosP) < 1500.0f) {
+    if (ccGetDist(_posP, centerPosP) < 1500.0f) {
         return 1;
     }
 
@@ -816,7 +816,7 @@ inline void FadeOutOf(ccAnimateObject* a, float s)
 
 void ccBoss01::OnThinkChase()
 {
-    int count = actCount++;
+    int cnt = actCount++;
 
     switch (actProccess) {
     case 0:
@@ -833,9 +833,9 @@ void ccBoss01::OnThinkChase()
         actProccess++;
         break;
     case 1:
-        if ((count & 3) == 3) {
+        if ((cnt & 3) == 3) {
             EntryAfterImage(&m_eai);
-            if (count == 3) {
+            if (cnt == 3) {
                 ccSeOn3D(0x39, pos);
             }
         }
@@ -857,7 +857,7 @@ void ccBoss01::OnThinkChase()
             CalcTargetInfo();
         }
 
-        if (count >= 90) {
+        if (cnt >= 90) {
             actProccess++;
         }
 
@@ -878,9 +878,9 @@ void ccBoss01::OnThinkChase()
 
 void ccBoss01::OnThinkEscape()
 {
-    int count = actCount++;
+    int cnt = actCount++;
 
-    if (count > 90) {
+    if (cnt > 90) {
         EntryCmndTarget();
         if (ccMenu) {
             ccMenu->cursolOff = 0;
@@ -895,7 +895,7 @@ void ccBoss01::OnThinkEscape()
         return;
     }
 
-    if (count == 0) {
+    if (cnt == 0) {
         moveDirc = centerDirc;
         m_actDirc[2] = centerDirc;
     }
@@ -907,7 +907,7 @@ void ccBoss01::OnThinkEscape()
         moveDirc = m_actDirc[2] - 0.5235988f;
     }
 
-    if ((count & 0x1F) == 0) {
+    if ((cnt & 0x1F) == 0) {
         actProccess ^= 1;
     }
 

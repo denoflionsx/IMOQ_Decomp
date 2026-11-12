@@ -11907,14 +11907,14 @@ void ccMenuCtrl::ControllerMenu()
         break;
     }
 }
-static void ccThControllerMenu(ccTscb* tsm)
+static void ccThControllerMenu(ccTscb* tscb)
 {
-    tsm->mask |= 2;
-    tsm->name = "CONTROLLER LOAD";
+    tscb->mask |= 2;
+    tscb->name = "CONTROLLER LOAD";
     ccLoadFLAddOne(&flContMenu);
-    tsm->param[0] = 0;
+    tscb->param[0] = 0;
     for (;;) {
-        tsm->Breath(1);
+        tscb->Breath(1);
     }
 }
 void ccMenuCtrl::ControllerMenuDisp()
@@ -13677,7 +13677,7 @@ void ccMenuCtrl::GetItemMenu()
     }
 }
 // item < 0 rolls from the table that type selects
-int ccMenuCtrl::AreaItem(int item, int type)
+int ccMenuCtrl::AreaItem(int in, int ltype)
 {
     int ofs;
     int* il;
@@ -13685,8 +13685,8 @@ int ccMenuCtrl::AreaItem(int item, int type)
     WORDPARAM* wp;
 
     ofs = 0;
-    if (item < 0) {
-        switch (type) {
+    if (in < 0) {
+        switch (ltype) {
         case 0:
             il = ItemBoxList[AreaListIndex(game->server)];
             break;
@@ -13725,10 +13725,10 @@ int ccMenuCtrl::AreaItem(int item, int type)
         }
 
         il += ofs;
-        item = *il;
+        in = *il;
     }
 
-    return item;
+    return in;
 }
 // Bag full: discard a stack to take the item in trapNum
 void ccMenuCtrl::ReplaceItemMenu()

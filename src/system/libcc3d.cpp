@@ -605,13 +605,13 @@ void ccTexChunk::SetBuffAdrs(short* buffAdrs)
         w >>= 1;
     }
 }
-void ccTexChunk::SetBuffAdrs(ccBuffPos* pos)
+void ccTexChunk::SetBuffAdrs(ccBuffPos* buffPos)
 {
     short buffAdrs[4];
     int i;
 
     for (i = 0; i <= mipmap; i++) {
-        buffAdrs[i] = ccGetBuffAdrs(psm, pos[i].x, pos[i].y);
+        buffAdrs[i] = ccGetBuffAdrs(psm, buffPos[i].x, buffPos[i].y);
     }
 
     SetBuffAdrs(buffAdrs);
@@ -1427,56 +1427,56 @@ ccLight::~ccLight()
     }
 }
 // Null prev inserts at the head
-void ccLightGrp::AddNext(ccLight* prev, ccLight* light)
+void ccLightGrp::AddNext(ccLight* l1, ccLight* l2)
 {
-    if (light->grpRoot) {
+    if (l2->grpRoot) {
         return;
     }
 
-    light->grpRoot = this;
-    if (!prev) {
-        light->before = 0;
-        light->next = begin;
+    l2->grpRoot = this;
+    if (!l1) {
+        l2->before = 0;
+        l2->next = begin;
         if (begin) {
-            begin->before = light;
+            begin->before = l2;
         }
 
-        begin = light;
+        begin = l2;
     }
     else {
-        light->before = prev;
-        light->next = prev->next;
-        if (prev->next) {
-            prev->next->before = light;
+        l2->before = l1;
+        l2->next = l1->next;
+        if (l1->next) {
+            l1->next->before = l2;
         }
 
-        prev->next = light;
+        l1->next = l2;
     }
 
-    if (!light->next) {
-        end = light;
+    if (!l2->next) {
+        end = l2;
     }
 }
 // Goes after lights of equal or higher priority
 void ccLightGrp::AddGrp(ccLight* light)
 {
-    ccLight* prev;
-    ccLight* l;
+    ccLight* old;
+    ccLight* now;
 
     if (light->grpRoot) {
         return;
     }
 
-    prev = 0;
-    for (l = begin; l; l = l->next) {
-        if (light->priority > l->priority) {
+    old = 0;
+    for (now = begin; now; now = now->next) {
+        if (light->priority > now->priority) {
             break;
         }
 
-        prev = l;
+        old = now;
     }
 
-    AddNext(prev, light);
+    AddNext(old, light);
 }
 void ccLightGrp::DelGrp(ccLight* light)
 {
@@ -1507,15 +1507,15 @@ void ccDistantLight::Init(ccLightChunk* c)
     sceVu0CopyVector(color, ccDefBlackColor);
     intensity = 1.0f;
 }
-int ccDistantLight::CheckRange(ccLightSetInfo* info, float* pos)
+int ccDistantLight::CheckRange(ccLightSetInfo* setInfo, float* pos)
 {
     if (intensity <= 0.0078125f) {
         return 0;
     }
 
     CalcDirc();
-    sceVu0CopyVector(info->normal, dirc);
-    sceVu0ScaleVector(info->color, color, intensity);
+    sceVu0CopyVector(setInfo->normal, dirc);
+    sceVu0ScaleVector(setInfo->color, color, intensity);
     return 1;
 }
 void ccDistantLight::GetDirc(float* d)
@@ -1534,14 +1534,14 @@ void ccDirectLight::Init(ccLightChunk* c)
     hotSpot = 1000.0f;
     fallOff = 2000.0f;
 }
-int ccDirectLight::CheckRange(ccLightSetInfo* info, float* pos)
+int ccDirectLight::CheckRange(ccLightSetInfo* setInfo, float* checkPos)
 {
     class S {
     public:
         /* 0x00 */ sceVu0FVECTOR v;
     };
     S* s;
-    float r;
+    float rr;
     float in;
 
     if (intensity <= 0.0078125f) {
@@ -1563,7 +1563,7 @@ int ccDirectLight::CheckRange(ccLightSetInfo* info, float* pos)
         }
     }
 
-    sceVu0ApplyMatrix(s->v, invertMatrix, pos);
+    sceVu0ApplyMatrix(s->v, invertMatrix, checkPos);
     s->v[2] = -s->v[2];
     if (s->v[2] < 0.0f) {
         goto out;
@@ -1573,8 +1573,8 @@ int ccDirectLight::CheckRange(ccLightSetInfo* info, float* pos)
         goto out;
     }
 
-    r = s->v[0] * s->v[0] + s->v[1] * s->v[1];
-    if (r > fallOff2) {
+    rr = s->v[0] * s->v[0] + s->v[1] * s->v[1];
+    if (rr > fallOff2) {
         goto out;
     }
 
@@ -1585,17 +1585,17 @@ int ccDirectLight::CheckRange(ccLightSetInfo* info, float* pos)
         in = intensity;
     }
 
-    r = sqrtf(r);
-    if (r > hotSpot) {
-        in = in * (fallOff - r) / (fallOff - hotSpot);
+    rr = sqrtf(rr);
+    if (rr > hotSpot) {
+        in = in * (fallOff - rr) / (fallOff - hotSpot);
     }
 
     if (in <= 0.0078125f) {
         goto out;
     }
 
-    sceVu0ApplyMatrix(info->normal, lwMatrix, lightVector);
-    sceVu0ScaleVector(info->color, color, in);
+    sceVu0ApplyMatrix(setInfo->normal, lwMatrix, lightVector);
+    sceVu0ScaleVector(setInfo->color, color, in);
     ccSys->spadAdrs = (unsigned int)s;
     return 1;
 out:
@@ -2585,9 +2585,9 @@ void ccEff::Init(ccEffChunk* chunk, int fogSw)
     test = 0x50000;
     SetBlendType(chunk->flag & 7);
 }
-void ccEff::ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check)
+void ccEff::ChangeClut(ccClutChunk* clutChunk, ccClutChunk* chunk)
 {
-    if (check == tex.clutChunk) {
+    if (chunk == tex.clutChunk) {
         tex.clutChunk = clutChunk;
     }
 }
@@ -2623,12 +2623,12 @@ void ccEff::SetBlendType(int type)
     }
 }
 
-void ccEff::Draw(float* pos, unsigned short frame)
+void ccEff::Draw(float* pos, unsigned short patNum)
 {
     this->pos[0] = pos[0];
     this->pos[1] = pos[1];
     this->pos[2] = pos[2];
-    Draw(frame);
+    Draw(patNum);
 }
 extern char D_2CA8[];
 
@@ -3245,7 +3245,7 @@ void ccClump::SetHitMatrix(ccCoord* coord)
         }
     }
 }
-void ccClump::SetHitMatrix(float m[4][4])
+void ccClump::SetHitMatrix(float lwMatrix[4][4])
 {
     int i;
 
@@ -3253,7 +3253,7 @@ void ccClump::SetHitMatrix(float m[4][4])
         switch (objTbl[i]->ccstag) {
         case 0x100:
             if (((ccObj*)objTbl[i])->model) {
-                ((ccObj*)objTbl[i])->model->SetHitMatrix(m);
+                ((ccObj*)objTbl[i])->model->SetHitMatrix(lwMatrix);
             }
             break;
         }

@@ -277,17 +277,17 @@ static void ccThBoss08bDelete(void* bs)
 // Runs the second form until it exits
 void ccThBoss08b_Main(ccTscb* tscb)
 {
-    ccBoss08_b* bs;
+    ccBoss08_b* bs_b;
 
-    bs = new ccBoss08_b;
+    bs_b = new ccBoss08_b;
     tscb->func = ccThBoss08bDelete;
-    tscb->tmng = bs;
-    tscb->param[1] = (int)bs;
+    tscb->tmng = bs_b;
+    tscb->param[1] = (int)bs_b;
     do {
         tscb->Breath(1);
-        bs->Main();
-    } while (!bs->CheckExit());
-    delete bs;
+        bs_b->Main();
+    } while (!bs_b->CheckExit());
+    delete bs_b;
 }
 
 inline void CopyPosOf(float* d, ccChar* c)

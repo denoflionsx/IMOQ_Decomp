@@ -1194,17 +1194,17 @@ void ccBossKyvia04::DeadCheck()
 // Final form: core flags first, then cycles five attacks
 void ccBossKyvia04::KyviaSwitchActionPattern()
 {
-    signed short flg;
+    signed short KyviaAct;
 
-    flg = SlaveCore->kAtkFlg;
-    if (flg == 2) {
+    KyviaAct = SlaveCore->kAtkFlg;
+    if (KyviaAct == 2) {
         CheckDmgSmokeEff();
     }
-    else if (flg == 1) {
+    else if (KyviaAct == 1) {
         ChangeAction(1, 0, 4);
         SetAtkFlg(SlaveCore, 3);
     }
-    else if (flg == 3) {
+    else if (KyviaAct == 3) {
         SetAtkFlg(SlaveCore, 2);
     }
     else if (SlaveCore->kDmgFlg == 4) {
@@ -1216,7 +1216,7 @@ void ccBossKyvia04::KyviaSwitchActionPattern()
         SlaveCore->ChangeAction(0, 0, 4);
     }
 
-    if (flg == 2) {
+    if (KyviaAct == 2) {
         switch (AtkPatMode) {
         case 1:
             AtkPatMode++;
@@ -1557,9 +1557,9 @@ int ccBossKyvia04::CheckCorePoint()
 
     return 0;
 }
-void ccBossKyvia04::SwitchGateON(int n)
+void ccBossKyvia04::SwitchGateON(int gateNum)
 {
-    switch (n) {
+    switch (gateNum) {
     case 1:
         ((EVENTAREAB8*)worldman->eventmap)->HitDisable(0);
         SetPause(WallGp[0], 1);
@@ -1592,9 +1592,9 @@ void ccBossKyvia04::SwitchGateON(int n)
         break;
     }
 }
-void ccBossKyvia04::SwitchGateOFF(int n)
+void ccBossKyvia04::SwitchGateOFF(int gateNum)
 {
-    switch (n) {
+    switch (gateNum) {
     case 2:
         ((EVENTAREAB8*)worldman->eventmap)->HitEnable(0);
         SetPause(WallGp[0], 0);
@@ -1672,15 +1672,15 @@ int ccBossKyvia04::KyviaMagicDamage(float* pos)
     return 1;
 }
 // Magical ball callback; n: 0/1 hit, 2 end
-int ccBossKyvia04::KyviaMagicalBallDamage(float* pos, int n)
+int ccBossKyvia04::KyviaMagicalBallDamage(float* pos, int atkFlg)
 {
-    if (n == 0) {
+    if (atkFlg == 0) {
         ccBossSkillDamage(CORE_THIS, pos, 0x2A);
     }
-    else if (n == 1) {
+    else if (atkFlg == 1) {
         ccBossSkillDamage(CORE_THIS, pos, 0x2B);
     }
-    else if (n == 2) {
+    else if (atkFlg == 2) {
         KYVIATHIS->actProccess++;
         CORE_THIS->SetCoreState(7);
         SetBossCamMode(KYVIATHIS, 4);

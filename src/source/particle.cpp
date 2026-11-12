@@ -2266,9 +2266,9 @@ void ccParticle::MainStr()
     ccSys->spadAdrs = (unsigned int)s;
 }
 
-ccParticleCtrl::ccParticleCtrl(int strFlag)
+ccParticleCtrl::ccParticleCtrl(int n)
 {
-    InitParticleCtrl(strFlag);
+    InitParticleCtrl(n);
 }
 ccParticleCtrl::~ccParticleCtrl()
 {
@@ -2859,18 +2859,18 @@ ccConditionEffect* setConditionEffect(ccChar* cp)
     return ep;
 }
 
-void killConditionEffect(ccConditionEffect* ce)
+void killConditionEffect(ccConditionEffect* ep)
 {
-    if (ce) {
-        ce->now = 0;
-        delete ce;
+    if (ep) {
+        ep->now = 0;
+        delete ep;
     }
 }
-void deleteConditionEffect(ccConditionEffect* ce)
+void deleteConditionEffect(ccConditionEffect* ep)
 {
-    if (ce) {
-        ce->now = -1;
-        delete ce;
+    if (ep) {
+        ep->now = -1;
+        delete ep;
     }
 }
 void startParticleEffect(ccChar* cp, int num)
@@ -2951,19 +2951,19 @@ void startParticleGenerator(ccParticleGenerator* gp)
 {
     ccParticleCtrlAddGenerator(gp);
 }
-ccParticle* ccParticleSetup(int t, float* pos, int life, int x, ccParticleGenerator* gp)
+ccParticle* ccParticleSetup(int t, float* pos, int life, int pat, ccParticleGenerator* gp)
 {
-    ccParticle* p = ccParticleCtrlGenerateParticle();
+    ccParticle* pp = ccParticleCtrlGenerateParticle();
 
-    if (p) {
-        p->Setup(gp, t, x, 1);
-        sceVu0CopyVector(p->pos, pos);
-        p->lifeTime = life;
+    if (pp) {
+        pp->Setup(gp, t, pat, 1);
+        sceVu0CopyVector(pp->pos, pos);
+        pp->lifeTime = life;
         ccParticleCtrlParticleCountUp();
         p2Num++;
     }
 
-    return p;
+    return pp;
 }
 void* ccParticleAdrs(int t)
 {

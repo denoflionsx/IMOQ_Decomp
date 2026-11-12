@@ -1314,7 +1314,7 @@ int ccBoss04::OnGroundQuake()
 
 void ccBoss04::OnMagicCamera(ccChar* tp)
 {
-    float cp[4];
+    float cpos[4];
     float tpos[4];
     float vp[4];
 
@@ -1332,8 +1332,8 @@ void ccBoss04::OnMagicCamera(ccChar* tp)
 
     sceVu0CopyVector(vp, tpos);
     vp[2] += 200.0f;
-    CalcEffectCameraPos(tpos, 1500.0f, cp);
-    cameraSetPos(cp, 3);
+    CalcEffectCameraPos(tpos, 1500.0f, cpos);
+    cameraSetPos(cpos, 3);
     cameraSetView(vp, 3);
     ZERO_VECTOR(m_predInfo.camPos);
     ZERO_VECTOR(m_predInfo.camView);
@@ -1342,7 +1342,7 @@ void ccBoss04::OnMagicCamera(ccChar* tp)
     m_predInfo.transparency = 1.0f;
     m_predInfo.actCount = 0;
     m_predInfo.revLayer = 0;
-    sceVu0CopyVector(m_predInfo.camPos, cp);
+    sceVu0CopyVector(m_predInfo.camPos, cpos);
     sceVu0CopyVector(m_predInfo.camView, tpos);
 }
 
@@ -1393,7 +1393,7 @@ void ccBoss04::OnThinkBackDash()
 {
     float rot[4];
     float rot2[4];
-    float spd[4];
+    float v[4];
 
     if (actCount++ == 0) {
         EraseCmndTarget();
@@ -1431,10 +1431,10 @@ void ccBoss04::OnThinkBackDash()
                 moveDirc -= 6.2831855f;
             }
 
-            ClearVector(spd);
-            spd[0] = 3.0f * cosf(moveDirc);
-            spd[1] = 3.0f * sinf(moveDirc);
-            effSmoke(pos, spd, 8.0f, 60, 0x72, 0x200, 0x20);
+            ClearVector(v);
+            v[0] = 3.0f * cosf(moveDirc);
+            v[1] = 3.0f * sinf(moveDirc);
+            effSmoke(pos, v, 8.0f, 60, 0x72, 0x200, 0x20);
         }
 
         if (actCount > 30) {
@@ -1785,7 +1785,7 @@ void ccBoss04::OnThinkEpitaphWave()
 
 void ccBoss04::OnThinkDashCenter()
 {
-    float p[4];
+    float tpP[4];
 
     SpdUp(50.0f, 50.0f);
     switch (actProccess) {
@@ -1808,10 +1808,10 @@ void ccBoss04::OnThinkDashCenter()
             break;
         }
 
-        sceVu0CopyVector(p, dashPos);
-        ccTransPosW2P(p, p);
-        moveDirc = ccGetDirc(posP, p);
-        if (ccGetDist(posP, p) < 200.0f) {
+        sceVu0CopyVector(tpP, dashPos);
+        ccTransPosW2P(tpP, tpP);
+        moveDirc = ccGetDirc(posP, tpP);
+        if (ccGetDist(posP, tpP) < 200.0f) {
             actProccess++;
         }
 
@@ -1852,7 +1852,7 @@ void ccBoss04::OnThinkSkill()
     float vp[4];
     float d[4];
     float offset[4];
-    float h;
+    float height;
 
     ccSetDirc(&dirc[2], targetDirc, 0x100);
     switch (actProccess) {
@@ -1863,18 +1863,18 @@ void ccBoss04::OnThinkSkill()
             break;
         }
 
-        h = 200.0f;
+        height = 200.0f;
         sceVu0CopyVector(vp, targetPos);
-        vp[2] = h;
+        vp[2] = height;
         ClearVector(d);
         d[2] = targetDirc;
         ClearVector(offset);
         offset[0] = 1000.0f;
         OnMagicCamera(vp, d, offset, 3);
         {
-            int tbl[3] = { 0x9D, 0x9E, 0xA0 };
+            int s[3] = { 0x9D, 0x9E, 0xA0 };
 
-            m_skillID = tbl[abs(ccRand() % 3)];
+            m_skillID = s[abs(ccRand() % 3)];
         }
 
         m_effStart = effSkillStart(this, m_skillID, 0, 0);

@@ -136,7 +136,7 @@ void initHitCheck1()
     ccModelHitTail = 0;
 }
 
-float collisionLP(float* ls, float* le, float* pv1, float* pv2, float* pv3, float* nv)
+float collisionLP(float* ls, float* le, float* pv1, float* pv2, float* pv3, float* pn)
 {
     sceVu0FVECTOR lv;
     sceVu0FVECTOR rv;
@@ -148,9 +148,9 @@ float collisionLP(float* ls, float* le, float* pv1, float* pv2, float* pv3, floa
 
     sceVu0SubVector(lv, le, ls);
     sceVu0Normalize(lv, lv);
-    pd = -1.0f * sceVu0InnerProduct(nv, pv1);
-    ds = pd + sceVu0InnerProduct(nv, ls);
-    de = pd + sceVu0InnerProduct(nv, le);
+    pd = -1.0f * sceVu0InnerProduct(pn, pv1);
+    ds = pd + sceVu0InnerProduct(pn, ls);
+    de = pd + sceVu0InnerProduct(pn, le);
     if (ds < 0.0f) {
         goto fail;
     }
@@ -159,7 +159,7 @@ float collisionLP(float* ls, float* le, float* pv1, float* pv2, float* pv3, floa
         goto fail;
     }
 
-    de = sceVu0InnerProduct(nv, lv);
+    de = sceVu0InnerProduct(pn, lv);
     if (0.0f == de) {
         goto fail;
     }

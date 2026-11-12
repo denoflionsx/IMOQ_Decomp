@@ -325,17 +325,17 @@ static void ccThBoss08cDelete(void* bs)
 // Runs the third form; freed by the delete callback
 void ccThBoss08c_Main(ccTscb* tscb)
 {
-    ccBoss08_c* bs;
+    ccBoss08_c* bs_c;
 
-    bs = new ccBoss08_c;
+    bs_c = new ccBoss08_c;
     tscb->func = ccThBoss08cDelete;
-    tscb->tmng = bs;
-    tscb->param[1] = (int)bs;
+    tscb->tmng = bs_c;
+    tscb->param[1] = (int)bs_c;
     do {
         tscb->Breath(1);
         font->SetType(0);
-        bs->Main();
-    } while (!bs->CheckExit());
+        bs_c->Main();
+    } while (!bs_c->CheckExit());
 }
 // Rings the hit eye with summoning circles and flashes it
 void _RefrectLaserCB(ccChar* ch)
@@ -1975,12 +1975,12 @@ void ccBoss08Eye::OnThinkTeraLaser()
 }
 void ccBoss08Eye::OnThinkLaser()
 {
-    sceVu0FVECTOR p;
+    sceVu0FVECTOR tposP;
 
-    sceVu0CopyVector(p, master->posP);
+    sceVu0CopyVector(tposP, master->posP);
     ZERO_VECTOR(dirc);
-    dirc[0] = atan2f(posP[2] - p[2], ccGetDist(posP, p));
-    dirc[2] = ccGetDirc(posP, p);
+    dirc[0] = atan2f(posP[2] - tposP[2], ccGetDist(posP, tposP));
+    dirc[2] = ccGetDirc(posP, tposP);
     ZERO_VECTOR(m_moveVectorB);
     m_moveSpdB = 0.0f;
 }

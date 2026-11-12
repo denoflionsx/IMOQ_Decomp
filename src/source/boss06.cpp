@@ -725,13 +725,13 @@ void ccBoss06::OnThinkDamage()
 
 void ccBoss06::OnThinkChase()
 {
-    int count = actCount++;
+    int cnt = actCount++;
 
-    if ((count & 3) == 0) {
+    if ((cnt & 3) == 0) {
         SetBlendTypeAfterImage(1);
         EntryAfterImage(0);
         SetBlendTypeAfterImage(0);
-        if (count == 1) {
+        if (cnt == 1) {
             ccSeOn3D(0xE0, pos);
         }
     }
@@ -751,7 +751,7 @@ void ccBoss06::OnThinkChase()
         actProccess++;
         break;
     case 1:
-        if (targetDist < 300.0f || count > 300) {
+        if (targetDist < 300.0f || cnt > 300) {
             EntryCmndTarget();
             ChangeNextPattern();
             return;
@@ -766,7 +766,7 @@ void ccBoss06::OnThinkSkill()
     float vp[4];
     float d[4];
     float offset[4];
-    float h;
+    float height;
 
     ccSetDirc(&dirc[2], targetDirc, 0x100);
     switch (actProccess) {
@@ -780,16 +780,16 @@ void ccBoss06::OnThinkSkill()
         CalcTargetInfo();
         ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
         m_stageEff = BeginStageEffect(0x64000000, 15, 15, 30000);
-        h = 200.0f;
+        height = 200.0f;
         sceVu0CopyVector(vp, targetPos);
-        vp[2] = h;
+        vp[2] = height;
         ClearVector(d);
         d[2] = targetDirc;
         ClearVector(offset);
         offset[0] = 1000.0f;
         MagicCamera(vp, d, offset);
         {
-            int tbl[3] = { 0x9D, 0x9E, 0xA0 };
+            int s[3] = { 0x9D, 0x9E, 0xA0 };
 
             m_skillID = 0xA1;
         }
@@ -950,7 +950,7 @@ void ccBoss06::OnThinkBackDash()
 {
     float rot[4];
     float rot2[4];
-    float spd[4];
+    float v[4];
 
     if (actCount++ == 0) {
         EraseCmndTarget();
@@ -997,10 +997,10 @@ void ccBoss06::OnThinkBackDash()
                 moveDirc -= 6.2831855f;
             }
 
-            ClearVector(spd);
-            spd[0] = 3.0f * cosf(moveDirc);
-            spd[1] = 3.0f * sinf(moveDirc);
-            effSmoke(pos, spd, 8.0f, 60, 0x72, 0x200, 0x20);
+            ClearVector(v);
+            v[0] = 3.0f * cosf(moveDirc);
+            v[1] = 3.0f * sinf(moveDirc);
+            effSmoke(pos, v, 8.0f, 60, 0x72, 0x200, 0x20);
         }
 
         if (actCount > 30) {

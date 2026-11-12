@@ -4278,11 +4278,11 @@ static inline ccItemList* ItemListOf(ccSaveData* s, int id)
 int ccAI::CheckSkillList(int skillID)
 {
     int i;
-    short* list;
+    short* sl;
 
-    list = SkillListOf(saveData, bodyPtr->base->id);
+    sl = SkillListOf(saveData, bodyPtr->base->id);
     for (i = 0; i < 20; i++) {
-        if (skillID == list[i]) {
+        if (skillID == sl[i]) {
             return 1;
         }
     }
@@ -4850,14 +4850,14 @@ int ccAI::SearchItemListByMagicAttack()
 }
 int ccAI::StopNormalAttack()
 {
-    int sid;
+    int result;
 
-    sid = bodyPtr->skillID;
-    if (sid == 1) {
+    result = bodyPtr->skillID;
+    if (result == 1) {
         ccSkillRequest(bodyPtr, 0, 0);
     }
 
-    return sid;
+    return result;
 }
 // Returns -1 if unable or out of range, 1 once started
 int ccAI::UseSkill(int sid, ccChar* target)
@@ -6563,14 +6563,14 @@ int ccAI::ChatMessageAttackTarget(ccChar* tp)
 // Row in the per-character message tables
 int ccAI::MessageIndex()
 {
-    int id;
+    int result;
 
-    id = bodyPtr->base->id;
-    if (id == 1 && saveData->talkNum[1]) {
-        id = 18;
+    result = bodyPtr->base->id;
+    if (result == 1 && saveData->talkNum[1]) {
+        result = 18;
     }
 
-    return id;
+    return result;
 }
 void ccAI::ChatMessageAccept()
 {
@@ -8066,7 +8066,7 @@ int ccAI::CheckSkillMask()
     return skillMask;
 }
 // Damage estimate scaled by job fit; flags weak/guarded attribute
-int ccSkillDamageValue(ccChar* p, ccChar* tp, int sid)
+int ccSkillDamageValue(ccChar* cp, ccChar* tp, int sid)
 {
     int dmg;
     int tt;
@@ -8081,7 +8081,7 @@ int ccSkillDamageValue(ccChar* p, ccChar* tp, int sid)
         return 0;
     }
 
-    if ((p->base->type & 5) && (tp->base->type & 0xE0)) {
+    if ((cp->base->type & 5) && (tp->base->type & 0xE0)) {
         atr = ccSkillAttributeCheck(sid);
         if (atr != -1) {
             if (atr == CheckCharAttribute__6ccCharFi(tp, 1)) {
@@ -8094,10 +8094,10 @@ int ccSkillDamageValue(ccChar* p, ccChar* tp, int sid)
         }
     }
 
-    dmg = p->CalcBattleDamage(tp, sid, dmgRate, 0);
+    dmg = cp->CalcBattleDamage(tp, sid, dmgRate, 0);
     tt = ccGetSkillParam(sid)->type;
     if (tt & 1) {
-        job = ((ccSpcParam*)p->personality)->job;
+        job = ((ccSpcParam*)cp->personality)->job;
         switch (job) {
         case 0:
             if (tt & 0x400) {

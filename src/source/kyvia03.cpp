@@ -1150,21 +1150,21 @@ int ccBossKyvia03::KyviaMagicDamage(float* pos)
     return 1;
 }
 // Magical ball callback; n: 0/1 hit, 2 end, 3 shake
-int ccBossKyvia03::KyviaMagicalBallDamage(float* pos, int n)
+int ccBossKyvia03::KyviaMagicalBallDamage(float* pos, int atkFlg)
 {
-    if (n == 0) {
+    if (atkFlg == 0) {
         ccBossSkillDamage(CORE_THIS, pos, 0x28);
     }
-    else if (n == 1) {
+    else if (atkFlg == 1) {
         ccBossSkillDamage(CORE_THIS, pos, 0x29);
     }
-    else if (n == 2) {
+    else if (atkFlg == 2) {
         KYVIATHIS->actProccess++;
         CORE_THIS->SetCoreState(7);
         SetBossCamMode(KYVIATHIS, 4);
         return 1;
     }
-    else if (n == 3) {
+    else if (atkFlg == 3) {
         KYVIATHIS->QuakeVector[0] = 30.0f;
         KYVIATHIS->QuakeVector[1] = 30.0f;
         KYVIATHIS->QuakeVector[2] = 30.0f;

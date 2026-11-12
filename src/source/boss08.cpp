@@ -482,15 +482,15 @@ void ccBoss08::Main()
 }
 void ccBoss08::Slave()
 {
-    ccBoss08Seed* seed = m_seedTbl;
-    int n = 8;
+    ccBoss08Seed* s = m_seedTbl;
+    int num = 8;
 
-    while (n--) {
-        if (!seed->CheckExit()) {
-            seed->Main();
+    while (num--) {
+        if (!s->CheckExit()) {
+            s->Main();
         }
 
-        seed++;
+        s++;
     }
 }
 void ccBoss08::Affect()
@@ -752,18 +752,18 @@ int ccBoss08::ExecPatternIndex(int* _patTbl, int _index)
 
     return index;
 }
-void ccBoss08::SetPatternMode(int m)
+void ccBoss08::SetPatternMode(int mode)
 {
     int* tbl = 0;
 
-    switch (m) {
+    switch (mode) {
     case 0:
         tbl = boss08ActNormalTbl;
         break;
     }
 
     SetPatternTbl(tbl);
-    m_patMode = m;
+    m_patMode = mode;
     patIndex = ExecPatternIndex(tbl, 0);
 }
 void ccBoss08::OnMagicCamera(float* vp, float* d, float* offset, int id)
@@ -1346,21 +1346,21 @@ void ccBoss08::OnThinkMagic()
         break;
     }
 }
-void ccBoss08::_ChangeVibeType(int type)
+void ccBoss08::_ChangeVibeType(int n)
 {
-    m_vibeType = type;
+    m_vibeType = n;
     m_vibeChanged = 1;
     m_preFlash = 0;
-    if (type == 4) {
+    if (n == 4) {
         m_vibeChanged = 0;
         m_preFlash = 1;
         ChangeAction(3, 3, 4);
     }
 }
-void ccBoss08::_BeginBlink(int count, unsigned int color)
+void ccBoss08::_BeginBlink(int time, unsigned int color)
 {
-    m_blinkCount = count;
-    m_blinkTime = count;
+    m_blinkCount = time;
+    m_blinkTime = time;
     m_baseBlend = 0.0f;
     m_blendColor = color;
     m_blendSpd = 2.6666667f;

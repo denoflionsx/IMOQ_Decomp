@@ -2386,9 +2386,9 @@ void ccVoiceRequest(int id, int mesNum)
     }
 }
 
-int ccCheckVoiceGrp(int grp)
+int ccCheckVoiceGrp(int id)
 {
-    switch (grp) {
+    switch (id) {
     case 0x9A:
     case 0x9B:
         return -2;
@@ -2451,10 +2451,10 @@ void ccPgBgmInit()
     ccSqFade(1, 0, 8, 3);
 }
 
-void ccPgBgmEnd(int f)
+void ccPgBgmEnd(int param)
 {
     ccBgmStop();
-    if (f == 0) {
+    if (param == 0) {
         if (ccSnd->playtype != 3 && ccSnd->playtype != 2) {
             switch (ccSnd->playtype) {
             case 0:
@@ -2480,9 +2480,9 @@ void ccSndGameOver()
     ccSqFade(2, 0, 20, 3);
 }
 
-void ccSndGateHack(int f)
+void ccSndGateHack(int sw)
 {
-    switch (f) {
+    switch (sw) {
     case 0:
         ccSnd->gateHackFlag = 1;
         ccSqFade(0, 0, 20, 3);
@@ -2518,10 +2518,10 @@ void ccSndGateHackCtrl()
     }
 }
 
-void ccSndMoviePlayer(int sw, int bgm)
+void ccSndMoviePlayer(int sw, int playNum)
 {
     if (sw == 0) {
-        switch (bgm) {
+        switch (playNum) {
         case 7:
         case 27:
             ccSqStop(1);
@@ -2535,7 +2535,7 @@ void ccSndMoviePlayer(int sw, int bgm)
         return;
     }
 
-    switch (bgm) {
+    switch (playNum) {
     case 7:
     case 27:
         ccSqPlay(1);

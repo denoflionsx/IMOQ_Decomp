@@ -295,16 +295,16 @@ void ccEffectElementManager::Main()
     worldman->SetActiveLayer(0);
 }
 // From s to e over t frames
-void ccAnimateObject::SetFade(float s, float e, float t)
+void ccAnimateObject::SetFade(float st, float et, float time)
 {
-    if (t <= 0.0f) {
-        m_transparency = e;
+    if (time <= 0.0f) {
+        m_transparency = et;
     }
     else {
-        m_startFade = s;
-        m_endFade = e;
-        m_fadeSpd = (e - s) / t;
-        m_transparency = s;
+        m_startFade = st;
+        m_endFade = et;
+        m_fadeSpd = (et - st) / time;
+        m_transparency = st;
         m_fadeFlag = 1;
     }
 }
@@ -332,31 +332,31 @@ int ccAnimateObject::AnimateFade()
 
     return 1;
 }
-void ccAnimateObject::SetScaleAnm(float s, float e, float t)
+void ccAnimateObject::SetScaleAnm(float ss, float es, float time)
 {
-    sceVu0FVECTOR sv;
-    sceVu0FVECTOR ev;
+    sceVu0FVECTOR vs;
+    sceVu0FVECTOR ve;
 
-    sv[0] = sv[1] = sv[2] = s;
-    sv[3] = 1.0f;
-    ev[0] = ev[1] = ev[2] = e;
-    ev[3] = 1.0f;
-    SetScaleAnm(sv, ev, t);
+    vs[0] = vs[1] = vs[2] = ss;
+    vs[3] = 1.0f;
+    ve[0] = ve[1] = ve[2] = es;
+    ve[3] = 1.0f;
+    SetScaleAnm(vs, ve, time);
 }
 // From s to e over t frames
-void ccAnimateObject::SetScaleAnm(float* s, float* e, float t)
+void ccAnimateObject::SetScaleAnm(float* ss, float* es, float time)
 {
-    if (t <= 0.0f) {
-        sceVu0CopyVector(m_scale, e);
+    if (time <= 0.0f) {
+        sceVu0CopyVector(m_scale, es);
     }
     else {
-        sceVu0CopyVector(m_startScale, s);
-        sceVu0CopyVector(m_endScale, e);
+        sceVu0CopyVector(m_startScale, ss);
+        sceVu0CopyVector(m_endScale, es);
         for (int i = 0; i < 3; i++) {
-            m_scaleSpd[i] = (e[i] - s[i]) / t;
+            m_scaleSpd[i] = (es[i] - ss[i]) / time;
         }
 
-        sceVu0CopyVector(m_scale, s);
+        sceVu0CopyVector(m_scale, ss);
         m_scaleFlag = 1;
         ClearVector(m_scaleAccel);
     }
@@ -4449,7 +4449,7 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5172);
 // Fades in over six frames
 ccDarkHandElement::ccDarkHandElement()
 {
-    ccStream* ccs = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
 
     m_startFade = 0.0f;
     m_endFade = 1.0f;
@@ -4457,7 +4457,7 @@ ccDarkHandElement::ccDarkHandElement()
     m_transparency = 0.0f;
     m_fadeFlag = 1;
     m_hand = new ccAnm;
-    m_hand->SetAnm(ccs, "ANM_x605", 0);
+    m_hand->SetAnm(ccsc, "ANM_x605", 0);
     ZERO_VECTOR(m_offset);
 }
 ccDarkHandElement::~ccDarkHandElement()
@@ -4628,11 +4628,11 @@ void ccFireElement::Draw()
 }
 ccNeedleElement::ccNeedleElement()
 {
-    ccStream* ccs = ccStream::GetCCSAdrs("particle");
-    char* tbl[4] = { "CMP_x406a", "CMP_x406b", "CMP_x406c", "CMP_x406e" };
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    char* nameTbl[4] = { "CMP_x406a", "CMP_x406b", "CMP_x406c", "CMP_x406e" };
 
     m_needle = new ccClump;
-    m_needle->Init((ccClumpChunk*)ccs->GetChunkAdrsF(tbl[abs(ccRand() & 3)], 0));
+    m_needle->Init((ccClumpChunk*)ccsc->GetChunkAdrsF(nameTbl[abs(ccRand() & 3)], 0));
 }
 ccNeedleElement::~ccNeedleElement()
 {
@@ -4640,11 +4640,11 @@ ccNeedleElement::~ccNeedleElement()
 }
 void ccNeedleElement::Draw()
 {
-    ccClump* cmp = m_needle;
+    ccClump* needle = m_needle;
 
-    cmp->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
-    cmp->SetTransparency(m_transparency);
-    cmp->Draw();
+    needle->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
+    needle->SetTransparency(m_transparency);
+    needle->Draw();
 }
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5600);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5601);
@@ -4693,10 +4693,10 @@ void ccStarElement::Draw()
 }
 ccRockElement::ccRockElement()
 {
-    ccStream* ccs = ccStream::GetCCSAdrs("particle");
-    char* tbl[4] = { "CMP_x102a", "CMP_x102b", "CMP_x102c", "CMP_x102d" };
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    char* nameTbl[4] = { "CMP_x102a", "CMP_x102b", "CMP_x102c", "CMP_x102d" };
 
-    m_cmpRock = new ccClump(ccs, tbl[ccRand() & 3]);
+    m_cmpRock = new ccClump(ccsc, nameTbl[ccRand() & 3]);
 }
 ccRockElement::~ccRockElement()
 {
@@ -4716,9 +4716,9 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5747);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5748);
 ccDarkElement::ccDarkElement()
 {
-    ccStream* ccs = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
 
-    m_cmpDark = new ccClump(ccs, "CMP_x604");
+    m_cmpDark = new ccClump(ccsc, "CMP_x604");
     for (int i = 0; i < 3; i++) {
         m_dirc[i] = ccRandF(3.1415927f);
     }
@@ -5128,10 +5128,10 @@ void ccRingElement::Draw()
 }
 ccFireBallElement::ccFireBallElement()
 {
-    ccStream* ccs = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
 
     m_anmBall = new ccAnm;
-    m_anmBall->SetAnm(ccs, "ANM_x300", 0);
+    m_anmBall->SetAnm(ccsc, "ANM_x300", 0);
     m_anmBall->SetFogSw(0);
 }
 ccFireBallElement::~ccFireBallElement()
@@ -5153,10 +5153,10 @@ void ccFireBallElement::Draw()
 }
 ccPlasmaBallElement::ccPlasmaBallElement()
 {
-    ccStream* ccs = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
 
     m_anmBall = new ccAnm;
-    m_anmBall->SetAnm(ccs, "ANM_x502", 0);
+    m_anmBall->SetAnm(ccsc, "ANM_x502", 0);
     m_anmBall->SetFogSw(0);
 }
 ccPlasmaBallElement::~ccPlasmaBallElement()
@@ -5338,10 +5338,10 @@ void ccTreeUpheavalElement::Draw()
 }
 ccBlantchElement::ccBlantchElement()
 {
-    ccStream* ccs = ccStream::GetCCSAdrs("particle");
-    char* tbl[4] = { "CMP_x406a", "CMP_x406b", "CMP_x406c", "CMP_x406e" };
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    char* name[4] = { "CMP_x406a", "CMP_x406b", "CMP_x406c", "CMP_x406e" };
 
-    m_cmpTree = new ccClump(ccs, tbl[abs(ccRand() & 3)]);
+    m_cmpTree = new ccClump(ccsc, name[abs(ccRand() & 3)]);
 }
 ccBlantchElement::~ccBlantchElement()
 {
@@ -5349,11 +5349,11 @@ ccBlantchElement::~ccBlantchElement()
 }
 void ccBlantchElement::Draw()
 {
-    ccClump* cmp = m_cmpTree;
+    ccClump* tree = m_cmpTree;
 
-    cmp->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
-    cmp->SetTransparency(m_transparency);
-    cmp->Draw();
+    tree->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
+    tree->SetTransparency(m_transparency);
+    tree->Draw();
 }
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6408);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6409);
@@ -5364,10 +5364,10 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6520);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6521);
 ccDarkBatElement::ccDarkBatElement()
 {
-    ccStream* ccs = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
 
     m_anmBat = new ccAnm;
-    m_anmBat->SetAnm(ccs, "ANM_x603", 0);
+    m_anmBat->SetAnm(ccsc, "ANM_x603", 0);
 }
 ccDarkBatElement::~ccDarkBatElement()
 {

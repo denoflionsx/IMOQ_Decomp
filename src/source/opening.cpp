@@ -689,24 +689,24 @@ void ccOpening_Control::ChangeMainAct(int mode)
 }
 void ccOpening_Control::SetVolCcs()
 {
-    ccStream* ccs;
+    ccStream* ccsc;
 
     switch (m_NowVol) {
     case 1:
-        ccs = ccStream::GetCCSAdrs("title1");
+        ccsc = ccStream::GetCCSAdrs("title1");
         break;
     case 2:
-        ccs = ccStream::GetCCSAdrs("title2");
+        ccsc = ccStream::GetCCSAdrs("title2");
         break;
     case 3:
-        ccs = ccStream::GetCCSAdrs("title3");
+        ccsc = ccStream::GetCCSAdrs("title3");
         break;
     case 4:
-        ccs = ccStream::GetCCSAdrs("title4");
+        ccsc = ccStream::GetCCSAdrs("title4");
         break;
     }
 
-    SetStream(ccs);
+    SetStream(ccsc);
 }
 static inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, float cx, float cy, float sx, float sy)
 {
@@ -1032,17 +1032,17 @@ void ccOpening_Control::PlayParodyGame()
 }
 void ccOpening_Control::PlayDataLoad()
 {
-    int ret;
+    int sw;
 
     switch (m_DatAct) {
     case 0:
         if (m_Dat_SW) {
-            ret = m_APP_DataLoad->Main_Control();
-            if (ret == -1) {
+            sw = m_APP_DataLoad->Main_Control();
+            if (sw == -1) {
                 m_DatAct = 1;
             }
 
-            if (ret == 1) {
+            if (sw == 1) {
                 m_DatAct = 2;
                 m_FlashCount = 0;
                 scFadeDef->EntryFlash3(20, 1, 1, 0x80000000);
@@ -1113,17 +1113,17 @@ void ccOpening_Control::PlayOption()
 }
 void ccOpening_Control::PlayNextData()
 {
-    int ret;
+    int sw;
 
     switch (m_NextAct) {
     case 0:
         if (m_NextSW) {
-            ret = m_APP_NextDataLoad->Main_Control();
-            if (ret == -1) {
+            sw = m_APP_NextDataLoad->Main_Control();
+            if (sw == -1) {
                 m_NextAct = 1;
             }
 
-            if (ret == 1) {
+            if (sw == 1) {
                 m_NextAct = 2;
                 m_LoadSW = 1;
                 m_FlashCount = 0;
@@ -1162,31 +1162,31 @@ void ccOpening_Control::PlayNextData()
 }
 void ccOpening_Control::MoveCurNut()
 {
-    int moved = 0;
+    int SW = 0;
 
     if (CurRepeat(this, 0x1000)) {
         m_Nut_CurNo--;
-        moved = 1;
+        SW = 1;
         m_DemoCount = 0;
     }
 
     if (CurRepeat(this, 0x4000)) {
         m_Nut_CurNo++;
-        moved = 1;
+        SW = 1;
         m_DemoCount = 0;
     }
 
     if (m_Nut_CurNo < 0) {
         m_Nut_CurNo = 0;
-        moved = 0;
+        SW = 0;
     }
 
     if (m_Nut_CurNo > m_Max_CurNO - 1) {
         m_Nut_CurNo = m_Max_CurNO - 1;
-        moved = 0;
+        SW = 0;
     }
 
-    if (moved) {
+    if (SW) {
         SwitchCur(m_Nut_CurNo);
         ccSeOn(2);
     }

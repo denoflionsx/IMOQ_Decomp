@@ -941,23 +941,23 @@ void ccSpcChar::ChangeEquipReport(int stat)
 }
 int ccSpcChar::CheckSysMsgID()
 {
-    int id = -1;
+    int result = -1;
 
     if (ai) {
-        id = ai->sysMsg.id;
+        result = ai->sysMsg.id;
     }
 
-    return id;
+    return result;
 }
 int ccSpcChar::CheckControlMode()
 {
-    int mode = 0;
+    int result = 0;
 
     if (ai) {
-        mode = ai->manualSW;
+        result = ai->manualSW;
     }
 
-    return mode;
+    return result;
 }
 ccSPC::~ccSPC()
 {

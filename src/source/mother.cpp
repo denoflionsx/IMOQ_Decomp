@@ -937,19 +937,19 @@ static void ccSetupGameCtrl()
     ccSndBgmCtrl();
 }
 
-void ccThExecuteStream(ccTscb* tsm)
+void ccThExecuteStream(ccTscb* tscb)
 {
-    tsm->name = "EXECUTE STREAM";
-    if (tsm->param[0] == 0x6B) {
-        ccRequestLoadStreamGateHack(tsm->param[0], game->town, game->GetField());
+    tscb->name = "EXECUTE STREAM";
+    if (tscb->param[0] == 0x6B) {
+        ccRequestLoadStreamGateHack(tscb->param[0], game->town, game->GetField());
     }
     else {
-        ccRequestLoadStream(tsm->param[0]);
+        ccRequestLoadStream(tscb->param[0]);
     }
 
-    tsm->param[0] = -1;
+    tscb->param[0] = -1;
     while (1) {
-        tsm->Breath(1);
+        tscb->Breath(1);
     }
 }
 

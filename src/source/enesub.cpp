@@ -819,10 +819,10 @@ void ccPrimRadiate::setColorRadiate(unsigned int col0, unsigned int col1)
     }
 }
 
-void ccPrimRadiate::setLight(float* pos)
+void ccPrimRadiate::setLight(float* lp)
 {
-    ccTransPosFW2LW(pos, pos);
-    SetCoordPos(lgt, pos);
+    ccTransPosFW2LW(lp, lp);
+    SetCoordPos(lgt, lp);
     AddLight(lgt);
     lgtFlag = 1;
 }
@@ -2102,13 +2102,13 @@ void ccEnemyWeapon::setEdgeRate()
     }
 }
 
-void ccEnemyWeapon::initCell(ccEnemyCell* c)
+void ccEnemyWeapon::initCell(ccEnemyCell* lc)
 {
-    c->life = 0;
-    c->alpha = 1.0f;
-    c->insert = 0;
-    initCellColorHSV(c);
-    c->pre = c->next = 0;
+    lc->life = 0;
+    lc->alpha = 1.0f;
+    lc->insert = 0;
+    initCellColorHSV(lc);
+    lc->pre = lc->next = 0;
 }
 
 void ccEnemyWeapon::initCellColorHSV(ccEnemyCell* c)
@@ -2132,29 +2132,29 @@ void ccEnemyWeapon::initCellColorHSV(ccEnemyCell* c)
 
 ccEnemyCell* ccEnemyWeapon::getNewCell()
 {
-    ccEnemyCell* c;
+    ccEnemyCell* lc;
     int i;
 
     for (i = 0; i < cellNum; i++) {
-        c = &cell[i];
-        if (!c->life) {
+        lc = &cell[i];
+        if (!lc->life) {
             break;
         }
 
-        c = 0;
+        lc = 0;
     }
 
-    if (c) {
+    if (lc) {
         cellActive++;
     }
     else if (tail) {
-        c = tail;
-        c->pre->next = 0;
-        tail = c->pre;
+        lc = tail;
+        lc->pre->next = 0;
+        tail = lc->pre;
     }
 
-    initCell(c);
-    return c;
+    initCell(lc);
+    return lc;
 }
 
 inline ccEnemyCell* ccEnemyWeapon::insertCell(ccEnemyCell* lpre, ccEnemyCell* lnext, float t)
@@ -2567,12 +2567,12 @@ void ccEnemyWeapon::ctrlRadiate()
     }
 }
 
-bool ccEnemyWeapon::checkWeapon(int ev, int idx)
+bool ccEnemyWeapon::checkWeapon(int lact, int latk)
 {
     bool ret = false;
 
-    if (ev == 6) {
-        switch (idx) {
+    if (lact == 6) {
+        switch (latk) {
         case 0:
             if (type & 0x80) {
                 ret = true;

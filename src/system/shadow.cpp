@@ -1581,18 +1581,18 @@ ccShadowPacket::~ccShadowPacket()
 
 void ccShadowPacket::SetBuffer(int x, int y, int w, int h)
 {
-    int i;
-    int j;
+    int tw;
+    int th;
 
     buffAdrs = ccGetBuffAdrs(0, x, y);
-    for (i = 0; (w >> i) >= 2; i++) {
+    for (tw = 0; (w >> tw) >= 2; tw++) {
     }
 
-    for (j = 0; (h >> j) >= 2; j++) {
+    for (th = 0; (h >> th) >= 2; th++) {
     }
 
-    buffTw = i;
-    buffTh = j;
+    buffTw = tw;
+    buffTh = th;
 }
 
 // Local view of the modifiers; libcc3d's vtables use these destructors

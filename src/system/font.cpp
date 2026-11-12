@@ -881,25 +881,25 @@ void ccKanji::Disp(char* str, int c, float, float)
 
 void ccKanji::SetClm(int c, int u, int v, int wi)
 {
-    int w;
-    int h;
+    int su;
+    int sv;
 
     if (c < 0) {
         c = clm;
     }
 
     if (kt == 0 || kt == 1) {
-        w = 8;
-        h = 16;
+        su = 8;
+        sv = 16;
     }
     else {
-        w = 12;
-        h = 20;
+        su = 12;
+        sv = 20;
     }
 
-    SetSize(c * w, h);
-    wu = u * w * 16;
-    wv = v * h * 16;
+    SetSize(c * su, sv);
+    wu = u * su * 16;
+    wv = v * sv * 16;
     this->wi = wi;
 }
 ccKanji* ccInitKanji(int m, int t)

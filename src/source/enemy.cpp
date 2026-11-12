@@ -68,13 +68,13 @@ static inline void RecoverHitSpeed(ccEnemy* enemy, float target)
     ccSetDist(&enemy->hitSpd, target, 0.06f);
 }
 
-void ccEnemyInfluence(ccChar* ch)
+void ccEnemyInfluence(ccChar* p)
 {
-    ccEnemy* ene = (ccEnemy*)ch;
+    ccEnemy* ew = (ccEnemy*)p;
 
-    ene->affectFlag = 1;
-    if (ene->affectEnemy()) {
-        ene->drainFlag = 1;
+    ew->affectFlag = 1;
+    if (ew->affectEnemy()) {
+        ew->drainFlag = 1;
     }
 }
 

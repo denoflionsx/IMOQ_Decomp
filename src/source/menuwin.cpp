@@ -851,16 +851,16 @@ void ccMenuWindow::DispLineH(int h)
 {
     float x = dx;
     float y = dy;
-    float w;
+    float len;
 
     SetType(1);
-    w = 14.0f * h;
+    len = 14.0f * h;
     sx = 14.0f;
     sy = 16.0f;
     dx = x;
     dy = y;
     MakePacket(19, 1);
-    sx = w;
+    sx = len;
     sy = 16.0f;
     x = 14.0f + x;
     dx = x;
@@ -868,7 +868,7 @@ void ccMenuWindow::DispLineH(int h)
     MakePacket(21, 1);
     sx = 14.0f;
     sy = 16.0f;
-    dx = x + w;
+    dx = x + len;
     dy = y;
     MakePacket(20, 1);
 }
@@ -877,17 +877,17 @@ void ccMenuWindow::DispLineV(int v)
 {
     float x = dx;
     float y = dy;
-    float h;
+    float len;
 
     SetType(1);
-    h = v * 20;
+    len = v * 20;
     sx = 14.0f;
     sy = 16.0f;
     dx = x;
     dy = y;
     MakePacket(10, 1);
     sx = 14.0f;
-    sy = h;
+    sy = len;
     dx = x;
     y = 16.0f + y;
     dy = y;
@@ -895,7 +895,7 @@ void ccMenuWindow::DispLineV(int v)
     sx = 14.0f;
     sy = 16.0f;
     dx = x;
-    dy = y + h;
+    dy = y + len;
     MakePacket(18, 1);
 }
 

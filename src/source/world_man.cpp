@@ -1103,9 +1103,9 @@ EVENTAREA_INFO* WORLD_MAN::GetEventAreaInfo()
     return FindEventAreaInfo(eventAreaNumber);
 }
 
-EVENTAREA_INFO* WORLD_MAN::GetEventAreaInfo(int field)
+EVENTAREA_INFO* WORLD_MAN::GetEventAreaInfo(int n)
 {
-    return FindEventAreaInfo(field);
+    return FindEventAreaInfo(n);
 }
 
 static inline EVENTAREACCS* FindEventAreaCCS(int code)

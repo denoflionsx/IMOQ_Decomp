@@ -537,7 +537,7 @@ void ccThBoss03(ccTscb* tscb)
 }
 ccBoss03::ccBoss03()
 {
-    ccBoss03Leaf* leaf;
+    ccBoss03Leaf* slv;
     int i;
 
     SetBaseParam(ccGetBossParam(2), &param);
@@ -584,24 +584,24 @@ ccBoss03::ccBoss03()
     ccBoss03Leaf::cmn_ccsc = ccscEff;
     slaveNum[0] = 12;
     slaveCtrl[0] = new ccBoss03Leaf[12];
-    leaf = (ccBoss03Leaf*)slaveCtrl[0];
+    slv = (ccBoss03Leaf*)slaveCtrl[0];
     for (i = 0; i < 12; i++) {
-        leaf->SetMaster(this, i);
-        leaf++;
+        slv->SetMaster(this, i);
+        slv++;
     }
 
     ccEntryCmnd(this);
     ChangeAction(0, 3, 4);
     {
-        ENTRYAFTERIMAGE_T eai;
+        ENTRYAFTERIMAGE_T ai;
 
-        eai.color = 0xFFFFFF;
-        eai.colorAlpha = 100.0f;
-        eai.colorSpd = 0.0f;
-        eai.maxFrame = 60.0f;
-        eai.transparency = 0.5f;
-        eai.transSpd = (eai.transparency - 1.0f) / eai.maxFrame;
-        memcpy(&m_aiLaser, &eai, sizeof(ENTRYAFTERIMAGE_T));
+        ai.color = 0xFFFFFF;
+        ai.colorAlpha = 100.0f;
+        ai.colorSpd = 0.0f;
+        ai.maxFrame = 60.0f;
+        ai.transparency = 0.5f;
+        ai.transSpd = (ai.transparency - 1.0f) / ai.maxFrame;
+        memcpy(&m_aiLaser, &ai, sizeof(ENTRYAFTERIMAGE_T));
     }
 
     {
@@ -1027,20 +1027,20 @@ void ccBoss03::Think()
 void ccBoss03::Slave()
 {
     int i;
-    ccBoss03Leaf* leaf;
-    int j;
+    ccBoss03Leaf* slv;
+    int sn;
 
     for (i = 0; i < 4; i++) {
         if (slaveNum[i] != 0) {
-            leaf = (ccBoss03Leaf*)slaveCtrl[i];
+            slv = (ccBoss03Leaf*)slaveCtrl[i];
 
-            for (j = 0; j < slaveNum[i]; j++) {
-                if (!leaf->CheckExit()) {
-                    leaf->OnDraw();
+            for (sn = 0; sn < slaveNum[i]; sn++) {
+                if (!slv->CheckExit()) {
+                    slv->OnDraw();
                 }
 
-                leaf->Main();
-                leaf++;
+                slv->Main();
+                slv++;
             }
         }
     }
@@ -1595,7 +1595,7 @@ inline void FadeOutOf(ccAnimateObject* a, float s)
 
 void ccBoss03::OnThinkChase()
 {
-    int count = actCount++;
+    int cnt = actCount++;
 
     switch (actProccess) {
     case 0:
@@ -1606,9 +1606,9 @@ void ccBoss03::OnThinkChase()
         actProccess++;
         break;
     case 1:
-        if ((count & 3) == 3) {
+        if ((cnt & 3) == 3) {
             EntryAfterImage(&m_eai);
-            if (count == 6) {
+            if (cnt == 6) {
                 ccSeOn3D(0x39, pos);
             }
         }
@@ -1630,7 +1630,7 @@ void ccBoss03::OnThinkChase()
             CalcTargetInfo();
         }
 
-        if (count >= 120) {
+        if (cnt >= 120) {
             actProccess++;
         }
 
@@ -1880,7 +1880,7 @@ next:
 }
 void ccBoss03::OnThinkDash()
 {
-    sceVu0FVECTOR v;
+    sceVu0FVECTOR tpP;
 
     SpdUp(50.0f, 50.0f);
     switch (actProccess) {
@@ -1901,10 +1901,10 @@ void ccBoss03::OnThinkDash()
             break;
         }
 
-        sceVu0CopyVector(v, dashPos);
-        ccTransPosW2P(v, v);
-        moveDirc = ccGetDirc(posP, v);
-        if (ccGetDist(posP, v) < 100.0f) {
+        sceVu0CopyVector(tpP, dashPos);
+        ccTransPosW2P(tpP, tpP);
+        moveDirc = ccGetDirc(posP, tpP);
+        if (ccGetDist(posP, tpP) < 100.0f) {
             actProccess++;
         }
 
@@ -1920,10 +1920,10 @@ void ccBoss03::OnThinkDash()
 }
 void ccBoss03::OnThinkEscape()
 {
-    int count = actCount++;
+    int cnt = actCount++;
     float d;
 
-    if (count > 120) {
+    if (cnt > 120) {
         EntryCmndTarget();
         ChangeNextPattern();
         return;
@@ -1935,7 +1935,7 @@ void ccBoss03::OnThinkEscape()
         return;
     }
 
-    if (count == 0) {
+    if (cnt == 0) {
         actDirc[0] = moveDirc = centerDirc + ccRandF(3.1415927f);
         actDirc[2] = moveDirc;
         if (!(moveDirc <= 3.1415927f)) {
@@ -1948,7 +1948,7 @@ void ccBoss03::OnThinkEscape()
         sceVu0CopyVector(actPos, pos);
     }
 
-    if ((count & 0x1F) == 0x1F) {
+    if ((cnt & 0x1F) == 0x1F) {
         actProccess ^= 1;
         if (actProccess) {
             d = 0.5235988f + actDirc[2];
@@ -2416,17 +2416,17 @@ ccBoss03Leaf::ccBoss03Leaf()
     m_animateBlink.m_transparency = m_animateBlink.m_scale[0] = m_animateBlink.m_scale[1] = m_animateBlink.m_scale[2] = 0.0f;
     m_bDrop = 0;
     {
-        ENTRYAFTERIMAGE_T* t = &m_eai;
+        ENTRYAFTERIMAGE_T* eai = &m_eai;
 
-        t->color = 0x5050FF;
-        t->transparency = 0.5f;
-        t->transSpd = -1.0f / 60.0f;
-        t->colorAlpha = 100.0f;
-        t->es[0] = t->ss[0] = t->ss[1] = t->ss[2] = t->ss[3] = 1.0f;
-        t->es[1] = 4.0f;
-        t->es[2] = 2.0f;
-        t->es[3] = 1.0f;
-        t->scaleTime = 30.0f;
+        eai->color = 0x5050FF;
+        eai->transparency = 0.5f;
+        eai->transSpd = -1.0f / 60.0f;
+        eai->colorAlpha = 100.0f;
+        eai->es[0] = eai->ss[0] = eai->ss[1] = eai->ss[2] = eai->ss[3] = 1.0f;
+        eai->es[1] = 4.0f;
+        eai->es[2] = 2.0f;
+        eai->es[3] = 1.0f;
+        eai->scaleTime = 30.0f;
     }
 
     InitAfterImage(anm, 0x100);
@@ -2609,7 +2609,7 @@ void ccBoss03Leaf::DeadEffect()
     ccParticleGeneratorParam* gen;
     ccParticleForceFieldParam* ff;
     sceVu0FVECTOR param;
-    sceVu0FVECTOR v;
+    sceVu0FVECTOR p;
 
     ccSeOn3DNote(0x68, pos, 0x24);
     gen = &g_leafDeadGen;
@@ -2622,9 +2622,9 @@ void ccBoss03Leaf::DeadEffect()
     param[0] = 0.5f;
     param[1] = 1.0f;
     param[3] = 40.0f;
-    sceVu0CopyVector(v, pos);
-    v[2] += 50.0f;
-    ccBossEffAutoSamonRingCreate(v, dirc, param, 0xC3);
+    sceVu0CopyVector(p, pos);
+    p[2] += 50.0f;
+    ccBossEffAutoSamonRingCreate(p, dirc, param, 0xC3);
 }
 void ccBoss03Leaf::OnThinkDie()
 {
@@ -2653,16 +2653,16 @@ void ccBoss03Leaf::OnThinkDie()
 }
 void ccBoss03Leaf::Init()
 {
-    sceVu0FVECTOR rot;
+    sceVu0FVECTOR vec;
 
-    ZERO_VECTOR(rot);
+    ZERO_VECTOR(vec);
     CopyWorldPos(pos, m_objLeaf);
     pos[2] = 0.0f;
     sceVu0CopyVector(dirc, master->dirc);
     sceVu0CopyVector(m_vecRot, dirc);
     sceVu0UnitMatrix(m_matDrop);
-    rot[2] = dirc[2];
-    sceVu0RotMatrix(m_matDrop, m_matDrop, rot);
+    vec[2] = dirc[2];
+    sceVu0RotMatrix(m_matDrop, m_matDrop, vec);
     if (slaveID & 1) {
         anm->SetAnm(ccsc, "ANM_ex31atc1", 0);
     }
@@ -2952,10 +2952,10 @@ void ccBoss03Leaf::SetBlinkTime(unsigned int t)
 }
 ccBoss03LeafExplode::ccBoss03LeafExplode()
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("xeffect");
+    ccStream* ccs = ccStream::GetCCSAdrs("xeffect");
 
-    m_eff = new ccEffObj((ccEffChunk*)ccsc->GetChunkAdrsF("EFF_ex31exp2", 0));
-    m_exp = new ccObj((ccObjChunk*)ccsc->GetChunkAdrsF("OBJ_ex31exp1", 0), 0, 0);
+    m_eff = new ccEffObj((ccEffChunk*)ccs->GetChunkAdrsF("EFF_ex31exp2", 0));
+    m_exp = new ccObj((ccObjChunk*)ccs->GetChunkAdrsF("OBJ_ex31exp1", 0), 0, 0);
 }
 ccBoss03LeafExplode::~ccBoss03LeafExplode()
 {
@@ -2987,8 +2987,8 @@ static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
 
 int ccBoss03LeafExplode::Draw()
 {
-    sceVu0FMATRIX m;
-    sceVu0FVECTOR v;
+    sceVu0FMATRIX mat;
+    sceVu0FVECTOR vec;
 
     m_stEff.scale += m_stEff.scaleSpd;
     if (m_stEff.scale >= m_stEff.scaleMax) {
@@ -3002,14 +3002,14 @@ int ccBoss03LeafExplode::Draw()
         m_stEff.alpha = 0.0f;
     }
 
-    sceVu0UnitMatrix(m);
-    sceVu0CopyVector(v, pos);
-    v[2] += 100.0f;
-    m[0][0] = m[1][1] = m[2][2] = m_stEff.scale;
+    sceVu0UnitMatrix(mat);
+    sceVu0CopyVector(vec, pos);
+    vec[2] += 100.0f;
+    mat[0][0] = mat[1][1] = mat[2][2] = m_stEff.scale;
     m_eff->eff.transparency = m_stEff.alpha;
     m_eff->eff.scaleX = m_stEff.scale;
     m_eff->eff.scaleY = m_stEff.scale;
-    SetFramePos(m_eff, v);
+    SetFramePos(m_eff, vec);
     m_eff->UpdateLWMatrix();
     m_eff->eff.Draw(m_eff->lwMatrix[3], 0);
 
@@ -3025,10 +3025,10 @@ int ccBoss03LeafExplode::Draw()
         m_stExp.alpha = 0.0f;
     }
 
-    m[0][0] = m[1][1] = m[2][2] = m_stExp.scale;
+    mat[0][0] = mat[1][1] = mat[2][2] = m_stExp.scale;
     SetFramePos(m_exp, pos);
-    sceVu0MulMatrix(m, m_exp->matrix, m);
-    SetFrameMatrix(m_exp, m);
+    sceVu0MulMatrix(mat, m_exp->matrix, mat);
+    SetFrameMatrix(m_exp, mat);
     SetFrameTransparency(m_exp, m_stExp.alpha);
     m_exp->Draw(1.0f);
     if (m_stExp.alpha) {
@@ -3141,16 +3141,16 @@ void ccLeafMark::Draw()
 void ccLeafMark::InitAtOnce()
 {
     if (!m_bInitAtOnce) {
-        ccParticleGeneratorParam* gen;
+        ccParticleGeneratorParam* gp;
         ccParticleForceFieldParam* ff;
 
         m_bInitAtOnce = 1;
-        gen = &g_leafMarkerGen;
+        gp = &g_leafMarkerGen;
         ff = g_leafMarkerFF;
-        m_gpSmoke = new ccParticleGenerator(gen, ff++, ff, 0, 0);
+        m_gpSmoke = new ccParticleGenerator(gp, ff++, ff, 0, 0);
         SetSyncPos(m_gpSmoke, m_pos);
         SetTexMod(m_gpSmoke, 0x66);
-        m_gpSmoke2 = new ccParticleGenerator(gen, ff++, ff, 0, 0);
+        m_gpSmoke2 = new ccParticleGenerator(gp, ff++, ff, 0, 0);
         m_gpSmoke2->gSyncFlag = 1;
         SetSyncPos(m_gpSmoke2, m_pos);
         SetTexMod(m_gpSmoke2, 0x66);

@@ -1235,21 +1235,21 @@ retry:
 }
 
 // type: 1 support, 2 debuff
-int kyviaGomora::GetRndSkill(int type)
+int kyviaGomora::GetRndSkill(int atb)
 {
-    int skill;
+    int NUM;
 
-    skill = 1;
-    switch (type) {
+    NUM = 1;
+    switch (atb) {
     case 1:
-        skill = Skill_VARIOUS[abs(ccRand() % 7)];
+        NUM = Skill_VARIOUS[abs(ccRand() % 7)];
         break;
     case 2:
-        skill = Skill_DOWNER[abs(ccRand() % 12)];
+        NUM = Skill_DOWNER[abs(ccRand() % 12)];
         break;
     }
 
-    return skill;
+    return NUM;
 }
 
 void kyviaGomora::MoveGomora()

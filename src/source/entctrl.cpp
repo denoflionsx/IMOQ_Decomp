@@ -348,13 +348,13 @@ void ccInitRegisterEnemy()
 {
     ccEntry* ent;
     int i;
-    int race;
-    int raceId;
+    int lrace;
+    int lrid;
 
     for (i = 0; i < 0x12F; i++) {
         ent = &enemyTbl[i].entry;
-        ccGetEnemyRace(i, &race, &raceId);
-        ent->func = ccEntryRaceTbl[race].func;
+        ccGetEnemyRace(i, &lrace, &lrid);
+        ent->func = ccEntryRaceTbl[lrace].func;
     }
 
     for (i = 0; i < 0x12F; i++) {
@@ -1247,37 +1247,37 @@ ccEntryObj* ccEntryCtrl::entryEnemy(ccEntryParam* param)
     enNum++;
     return lenNow;
 }
-void ccEntryCtrl::deleteEnemy(ccEntryObj* obj)
+void ccEntryCtrl::deleteEnemy(ccEntryObj* en)
 {
-    ccEntryObj* pre;
-    ccEntryObj* next;
+    ccEntryObj* lenPre;
+    ccEntryObj* lenNext;
 
-    pre = obj->pre;
-    next = obj->next;
-    if (pre == 0) {
-        if (next != 0) {
-            next->pre = 0;
+    lenPre = en->pre;
+    lenNext = en->next;
+    if (lenPre == 0) {
+        if (lenNext != 0) {
+            lenNext->pre = 0;
         }
 
-        enHead = next;
+        enHead = lenNext;
     }
     else {
-        pre->next = next;
+        lenPre->next = lenNext;
     }
 
-    if (next == 0) {
-        if (pre != 0) {
-            pre->next = 0;
+    if (lenNext == 0) {
+        if (lenPre != 0) {
+            lenPre->next = 0;
         }
 
-        enFoot = pre;
+        enFoot = lenPre;
     }
     else {
-        next->pre = pre;
+        lenNext->pre = lenPre;
     }
 
     enNum--;
-    delete obj;
+    delete en;
 }
 unsigned char ccEntryObj::main()
 {
@@ -1285,17 +1285,17 @@ unsigned char ccEntryObj::main()
 }
 void ccEntryCtrl::deleteAllEnemy()
 {
-    ccEntryObj* obj;
-    ccEntryObj* next;
+    ccEntryObj* len;
+    ccEntryObj* lenNext;
     int i;
-    int num;
+    int j;
 
-    obj = enHead;
-    num = enNum;
-    for (i = 0; i < num; i++) {
-        next = obj->next;
-        deleteEnemy(obj);
-        obj = next;
+    len = enHead;
+    j = enNum;
+    for (i = 0; i < j; i++) {
+        lenNext = len->next;
+        deleteEnemy(len);
+        len = lenNext;
     }
 }
 ccEntryObj* ccEntryCtrl::entryMagicCircle(ccEntryParam* param)
@@ -1327,51 +1327,51 @@ ccEntryObj* ccEntryCtrl::entryMagicCircle(ccEntryParam* param)
     mcNum++;
     return lmcNow;
 }
-void ccEntryCtrl::deleteMagicCircle(ccEntryObj* obj)
+void ccEntryCtrl::deleteMagicCircle(ccEntryObj* mc)
 {
-    ccEntryObj* pre;
-    ccEntryObj* next;
+    ccEntryObj* lmcPre;
+    ccEntryObj* lmcNext;
 
-    pre = obj->pre;
-    next = obj->next;
-    if (pre == 0) {
-        if (next != 0) {
-            next->pre = 0;
+    lmcPre = mc->pre;
+    lmcNext = mc->next;
+    if (lmcPre == 0) {
+        if (lmcNext != 0) {
+            lmcNext->pre = 0;
         }
 
-        mcHead = next;
+        mcHead = lmcNext;
     }
     else {
-        pre->next = next;
+        lmcPre->next = lmcNext;
     }
 
-    if (next == 0) {
-        if (pre != 0) {
-            pre->next = 0;
+    if (lmcNext == 0) {
+        if (lmcPre != 0) {
+            lmcPre->next = 0;
         }
 
-        mcFoot = pre;
+        mcFoot = lmcPre;
     }
     else {
-        next->pre = pre;
+        lmcNext->pre = lmcPre;
     }
 
     mcNum--;
-    delete obj;
+    delete mc;
 }
 void ccEntryCtrl::deleteAllMagicCircle()
 {
-    ccEntryObj* obj;
-    ccEntryObj* next;
+    ccEntryObj* lmc;
+    ccEntryObj* lmcNext;
     int i;
-    int num;
+    int j;
 
-    obj = mcHead;
-    num = mcNum;
-    for (i = 0; i < num; i++) {
-        next = obj->next;
-        deleteMagicCircle(obj);
-        obj = next;
+    lmc = mcHead;
+    j = mcNum;
+    for (i = 0; i < j; i++) {
+        lmcNext = lmc->next;
+        deleteMagicCircle(lmc);
+        lmc = lmcNext;
     }
 }
 ccEntryObj* ccEntryCtrl::entryGimmick(ccEntryParam* param)
@@ -1400,51 +1400,51 @@ ccEntryObj* ccEntryCtrl::entryGimmick(ccEntryParam* param)
     gimNum++;
     return lgimNow;
 }
-void ccEntryCtrl::deleteGimmick(ccEntryObj* obj)
+void ccEntryCtrl::deleteGimmick(ccEntryObj* gim)
 {
-    ccEntryObj* pre;
-    ccEntryObj* next;
+    ccEntryObj* lgimPre;
+    ccEntryObj* lgimNext;
 
-    pre = obj->pre;
-    next = obj->next;
-    if (pre == 0) {
-        if (next != 0) {
-            next->pre = 0;
+    lgimPre = gim->pre;
+    lgimNext = gim->next;
+    if (lgimPre == 0) {
+        if (lgimNext != 0) {
+            lgimNext->pre = 0;
         }
 
-        gimHead = next;
+        gimHead = lgimNext;
     }
     else {
-        pre->next = next;
+        lgimPre->next = lgimNext;
     }
 
-    if (next == 0) {
-        if (pre != 0) {
-            pre->next = 0;
+    if (lgimNext == 0) {
+        if (lgimPre != 0) {
+            lgimPre->next = 0;
         }
 
-        gimFoot = pre;
+        gimFoot = lgimPre;
     }
     else {
-        next->pre = pre;
+        lgimNext->pre = lgimPre;
     }
 
     gimNum--;
-    delete obj;
+    delete gim;
 }
 void ccEntryCtrl::deleteAllGimmick()
 {
-    ccEntryObj* obj;
-    ccEntryObj* next;
+    ccEntryObj* lgim;
+    ccEntryObj* lgimNext;
     int i;
-    int num;
+    int j;
 
-    obj = gimHead;
-    num = gimNum;
-    for (i = 0; i < num; i++) {
-        next = obj->next;
-        deleteGimmick(obj);
-        obj = next;
+    lgim = gimHead;
+    j = gimNum;
+    for (i = 0; i < j; i++) {
+        lgimNext = lgim->next;
+        deleteGimmick(lgim);
+        lgim = lgimNext;
     }
 }
 ccEntryObj* ccEntryCtrl::entryNpc(ccEntryParam* param)
@@ -1473,51 +1473,51 @@ ccEntryObj* ccEntryCtrl::entryNpc(ccEntryParam* param)
     npcNum++;
     return lnpcNow;
 }
-void ccEntryCtrl::deleteNpc(ccEntryObj* obj)
+void ccEntryCtrl::deleteNpc(ccEntryObj* npc)
 {
-    ccEntryObj* pre;
-    ccEntryObj* next;
+    ccEntryObj* lnpcPre;
+    ccEntryObj* lnpcNext;
 
-    pre = obj->pre;
-    next = obj->next;
-    if (pre == 0) {
-        if (next != 0) {
-            next->pre = 0;
+    lnpcPre = npc->pre;
+    lnpcNext = npc->next;
+    if (lnpcPre == 0) {
+        if (lnpcNext != 0) {
+            lnpcNext->pre = 0;
         }
 
-        npcHead = next;
+        npcHead = lnpcNext;
     }
     else {
-        pre->next = next;
+        lnpcPre->next = lnpcNext;
     }
 
-    if (next == 0) {
-        if (pre != 0) {
-            pre->next = 0;
+    if (lnpcNext == 0) {
+        if (lnpcPre != 0) {
+            lnpcPre->next = 0;
         }
 
-        npcFoot = pre;
+        npcFoot = lnpcPre;
     }
     else {
-        next->pre = pre;
+        lnpcNext->pre = lnpcPre;
     }
 
     npcNum--;
-    delete obj;
+    delete npc;
 }
 void ccEntryCtrl::deleteAllNpc()
 {
-    ccEntryObj* obj;
-    ccEntryObj* next;
+    ccEntryObj* lnpc;
+    ccEntryObj* lnpcNext;
     int i;
-    int num;
+    int j;
 
-    obj = npcHead;
-    num = npcNum;
-    for (i = 0; i < num; i++) {
-        next = obj->next;
-        deleteNpc(obj);
-        obj = next;
+    lnpc = npcHead;
+    j = npcNum;
+    for (i = 0; i < j; i++) {
+        lnpcNext = lnpc->next;
+        deleteNpc(lnpc);
+        lnpc = lnpcNext;
     }
 }
 void ccEntryEventMng();
@@ -1611,18 +1611,18 @@ inline void ccRoutineNpc(ccEntryCtrl* entc)
     }
 }
 
-void ccThEntryCtrl(void* t)
+void ccThEntryCtrl(void* data)
 {
-    ccTscb* tscb;
+    ccTscb* tsm;
     ccEntryCtrl* entc;
 
-    tscb = (ccTscb*)t;
-    tscb->name = "ENTRY";
-    tscb->mask |= 0x10;
+    tsm = (ccTscb*)data;
+    tsm->name = "ENTRY";
+    tsm->mask |= 0x10;
     entc = new ccEntryCtrl;
     g_entCtrl = entc;
-    tscb->func = ccThEntryCtrlDelete;
-    tscb->tmng = entc;
+    tsm->func = ccThEntryCtrlDelete;
+    tsm->tmng = entc;
     entc->area = game->area;
     switch (entc->area) {
     case 0:
@@ -1657,7 +1657,7 @@ void ccThEntryCtrl(void* t)
 
     ccEntryEventMng();
     while (1) {
-        tscb->Breath(1);
+        tsm->Breath(1);
         ccRoutineEnemy(entc);
         ccRoutineMagicCircle(entc);
         ccRoutineGimmick(entc);
