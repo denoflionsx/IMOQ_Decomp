@@ -103,8 +103,10 @@ public:
     ccParticleGenerator(ccParticleGeneratorParam* gen, ccParticleForceFieldParam* ff0, ccParticleForceFieldParam* ff1, ccParticleForceFieldParam* ff2,
                         ccParticleForceFieldParam* ff3);
     void ParticleKill();
-#ifdef PARTICLE_IMPL
+#if defined(PARTICLE_IMPL) || defined(CCPARTICLE_GENERATOR_DTOR)
     ~ccParticleGenerator();
+#endif
+#ifdef PARTICLE_IMPL
     void Main();
     void* Generate();
 #endif

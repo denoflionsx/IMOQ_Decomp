@@ -498,10 +498,12 @@ segments:
   - {start: 0x275690, type: asm, name: source/sndSYS.sinit, linker_section: .init, linker_section_order: .init,
     linker_entry: false}
   - {start: auto, type: o, name: src/source/sndSYS.cpp, section: .init, linker_section_order: .init}
-  - {start: 0x275740, type: asm, name: source/world_man.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x275740, type: asm, name: source/world_man.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
+  - {start: auto, type: o, name: src/source/world_man.cpp, section: .init, linker_section_order: .init}
   - {start: 0x275780, type: asm, name: source/evmng.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
   - {start: auto, type: o, name: src/source/evmng.cpp, section: .init, linker_section_order: .init}
-  - {start: 0x275830, type: asm, name: source/effect.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x275830, type: asm, name: source/effect.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
+  - {start: auto, type: o, name: src/source/effect.cpp, section: .init, linker_section_order: .init}
   - [0x275970, data, static_init]
   - {start: 0x2759a0, type: data, name: system/system.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/system/system.cpp, section: .vtables, linker_section_order: .vtables}
@@ -921,7 +923,7 @@ segments:
   - {start: 0x278880, type: .bss, vram: 0x387a40, name: source/sndSYS}
   - {start: 0x278880, type: .bss, vram: 0x387f00, name: source/strdemo}
   - {start: 0x278880, type: bss, vram: 0x388060, name: source/particle}
-  - {start: 0x278880, type: bss, vram: 0x3e4a60, name: source/effect}
+  - {start: 0x278880, type: .bss, vram: 0x3e4a60, name: source/effect}
   - {start: 0x278880, type: .bss, vram: 0x3ff400, name: source/calc}
   - {start: 0x278880, type: bss, vram: 0x400780, name: common}
 - [0x278880]

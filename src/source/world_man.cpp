@@ -652,7 +652,7 @@ char* tobjName[5] = {
 
 unsigned int seed = 13;
 static int eventAreaInfoNum = sizeof(eventAreaInfo) / sizeof(EVENTAREA_INFO);
-WORLD_MAN* worldman;
+WORLD_MAN* worldman = new WORLD_MAN;
 int randcnt;
 
 // Linear congruential generator behind all field and dungeon generation.

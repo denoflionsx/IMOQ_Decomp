@@ -458,7 +458,8 @@ omit unused functions, their private literals and catalogs, debug sections, and
 unselected `.ctor` entries. Explicit `.ctor` ownership retains the compiler's
 initializer pointers and their relocations; GCMN selects its three entries in
 retail order. Main's static initializer table, the exception table, and
-`linker_data` remain assembly.
+`linker_data` remain assembly. The LCF aligns `__static_init` to the table's 16 bytes:
+effect's compiled `.init` ends eight bytes short of it.
 
 `-mno-branch-relocs` avoids MWLD 2.4's one-instruction error on GNU `R_MIPS_PC16`
 addends; `-mno-pdr` disables procedure descriptors. `mwld.py` removes GNU-only metadata
@@ -1494,7 +1495,8 @@ buffer-address calculation. Their names are inferred from the fields.
 
 The invalid event-area case uses `ccHalt`, retaining the trap's explicit `nop`.
 Compiled small BSS owns `worldman`, `randcnt`, and the local fog initialization
-state. The inferred APIs remain scoped to `WORLD_MAN_INIT_API`; extra definitions
+state. `worldman`'s `new WORLD_MAN` initializer produces `__sinit_world_man.cpp`.
+The inferred APIs remain scoped to `WORLD_MAN_INIT_API`; extra definitions
 can disturb MWCC literal ordering in other translation units.
 
 ## Shadow normal reconstruction
@@ -4051,8 +4053,11 @@ spawners. Their recorded `x` declarations remain unused in the reconstruction.
 `OverrideEffectLayer` is inferred and shared by the stream allocation paths.
 `MainStr`'s six-entry switch table is emitted with relocations; its three unused
 retail display/range declarations are retained.
-The controller pointers, guard-entry table and stop flag remain assembly-owned
-small BSS and BSS. The unit owns its `.data`, `.sdata` and `.rodata` with no
+The controller pointers and stop flag remain assembly-owned small BSS. The unit's
+`.bss` is compiled: the effect pools, the guard-entry table, and the smoke and
+hit-photon force fields and generators. Their constructor calls and destructor
+registrations form `__sinit_effect.cpp`; each generator's 12-byte destructor chain
+record follows it. The unit owns its `.data`, `.sdata` and `.rodata` with no
 fallbacks left: `oneVector`, the effect tables, the ability texture tables,
 `effDungeonEntranceColor` and the file-local `effSR`, `panelCamDist` and `effIV`
 are source definitions, and the compiler emits the local initializer pools.

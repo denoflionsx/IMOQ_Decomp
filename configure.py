@@ -752,7 +752,8 @@ def target_layout(target, basename, entries, linked):
                     body += ['. = ALIGN(0x80);', f'_{target}_{name} = .;']
                     boundaries.add(name)
         if entry.segment.name == 'static_init' or (ctor_entries and entry is ctor_entries[0]):
-            body.append(f'_{target}_init_start = .;' if overlay else '__static_init = .;')
+            # The initializer table is 16-byte aligned; the last .init object may end short of it.
+            body += [f'_{target}_init_start = .;'] if overlay else ['. = ALIGN(0x10);', '__static_init = .;']
         if target == 'main' and entry.section_order_type == '.sdata' and '.sdata' not in boundaries:
             # Small data starts 0x8000 below GP; the empty exception table precedes it.
             boundaries.add('.sdata')

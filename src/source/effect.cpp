@@ -2,6 +2,7 @@
 #define CCCLUMP_CHANGE_CLUT
 #define CCEFF_CHANGE_CLUT
 #define CCPARTICLE_FORCE_FIELD_CTOR
+#define CCPARTICLE_GENERATOR_DTOR
 
 #include "include_asm.h"
 #include "libvu0.h"
@@ -349,34 +350,34 @@ extern int tableAbilityUpS2[7];
 extern int tableAbilityDownS1[7];
 extern int tableAbilityDownS2[7];
 
-// File-local in retail; the assembly .sbss and .bss still own them.
+// File-local in retail; the assembly .sbss still owns the small-data pointers.
 extern ccEffectCtrl* effc;
 extern ccEffectCtrl* effcStr;
-extern ccChar* effAttributeGuardEntry[20];
 extern int strEffectStopFlag;
 extern ccLayer* effSBL;
 extern unsigned int effectSerialNum;
-extern ccParticleGenerator hitPhotonDummyG;
-extern ccEffect effWork[500];
-extern ccEffect2 effWork2[100];
-extern ccEffect effStrWork[50];
 extern ccAnmChunk* effTCDrillNut;
 extern ccAnmChunk* effTCDrillAct;
 extern ccStream* effTCDrillCcs;
 extern ccClutChunk* hitMarkStrClut;
 extern ccClutChunk* hitRingStrClut1;
 extern ccClutChunk* hitRingStrClut2;
-extern ccParticleForceField ccpfSmoke1;
-extern ccParticleForceField ccpfSmoke2;
-extern ccParticleForceField ccpfSmoke3;
-extern ccParticleForceField ccpfSmoke4;
-extern ccParticleGenerator ccpgPawSmoke;
-extern ccParticleGenerator hitPhotonDummyStrG;
+static ccEffect effWork[500];
+static ccEffect2 effWork2[100];
+static ccEffect effStrWork[50];
+static ccChar* effAttributeGuardEntry[20];
+static ccParticleForceField ccpfSmoke1(0);
+static ccParticleForceField ccpfSmoke2(0);
+static ccParticleForceField ccpfSmoke3(0);
+static ccParticleForceField ccpfSmoke4(0);
+static ccParticleGenerator ccpgSmoke(0, 0, 0, 0, 0);
+static ccParticleGenerator ccpgPawSmoke(0, 0, 0, 0, 0);
+static ccParticleGenerator hitPhotonDummyG(0, 0, 0, 0, 0);
+static ccParticleGenerator hitPhotonDummyStrG(0, 0, 0, 0, 0);
 extern ccClutChunk* WoodClt1;
 extern ccClutChunk* WoodClt2;
 
 extern ccParticleGeneratorParam particleGeneratorTbl[];
-extern ccParticleGenerator ccpgSmoke;
 
 static inline void ZeroVector(float* v)
 {
