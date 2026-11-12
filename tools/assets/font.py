@@ -10,8 +10,9 @@ ef8x16 and ef12x20 are the English fonts ccKanji::Extract copies from; their cel
 trims from its advance (englishFontOfsS for ef8x16, englishFontOfsL for ef12x20). The kanji fonts (kf*, kfa*)
 list JIS X 0208 in order with the unassigned codes left out; this executable does not reference them.
 
-Packing writes the sheets as assets/main/vu/<font>.databin.bin under the override directory, which
-`configure.py --override` assembles in place of splat's retail extraction, and regenerates system/font_spacing.inc.
+The build links the sheets from splat's extraction of the retail executable (assets/main/vu/). pack --fonts
+writes the edited sheets as <font>.databin.bin to a directory, such as assets/main/vu/ after configuring, and
+pack --tables regenerates system/font_spacing.inc.
 """
 import json
 from pathlib import Path
@@ -106,16 +107,16 @@ def write_if_changed(path, data):
         path.write_bytes(data)
 
 
-def pack(src, include):
-    """Write each sheet as main's vu/ segment binary under the override directory, and the spacing include."""
-    binaries = include.parent / 'assets' / 'main' / 'vu'
+def pack_sheets(src, directory):
+    """Write each edited sheet as its vu/ segment binary, <font>.databin.bin, in directory."""
     for name in FONTS:
         path = src / 'FONT' / f'{name}.png'
-        output = binaries / f'{name}.databin.bin'
         if path.exists():
-            write_if_changed(output, encode(read_sheet(path, name)))
-        else:  # older trees use splat's retail extraction
-            write_if_changed(output, Path('assets/main/vu', output.name).read_bytes())
+            write_if_changed(directory / f'{name}.databin.bin', encode(read_sheet(path, name)))
+
+
+def pack_spacing(src, include):
+    """Regenerate system/font_spacing.inc under the include path."""
     path = src / 'FONT' / 'spacing.json'
     if path.exists():
         lines = spacing_include(json.loads(path.read_text()))

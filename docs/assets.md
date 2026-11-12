@@ -12,18 +12,28 @@ GNU gzip 1.2.4), and unpack:
 7z x "game.iso" -oiso/disc
 cp "game.iso" iso/game.iso                # optional: enables the disc image
 python tools/assets/assets.py unpack      # iso/disc (and iso/game.iso) -> disc/
-python tools/assets/assets.py build disc  # pack, rebuild the executables, build build/game.iso
+python tools/assets/assets.py pack        # disc/ -> build/disc/
+python tools/assets/assets.py check       # compare build/disc/ with config/disc.sha1
 ```
 
-`disc/` mirrors the disc and is ignored by Git; `build` takes any directory unpacked this
-way. It packs the tree into `build/disc/`, writes the tables and fonts the executables
-link under `build/override/`, configures with `configure.py --override build/override`,
-builds the executables and, when the tree has `iso/`, the disc image. It then lists the
-packed files that differ from `config/disc.sha1` and says whether the image matches
-`config/image.sha1`; an unedited tree rebuilds byte for byte. `pack` and `check` run the
-first and last steps alone. The build itself knows nothing of the disc: `--override` only
-puts the directory's `include/` ahead of `include/` and its `assets/` files in place of
-splat's. Run `configure.py` again to return to the retail inputs.
+`disc/` mirrors the disc and is ignored by Git; `--src` selects another tree unpacked the
+same way. Unedited files pack byte for byte.
+
+The executables are code and build only through `configure.py` and `ninja`, which know
+nothing of the disc. Edits that change them (text and parameter tables, `DATA.BIN` and
+stream tables when files resize, fonts) reach them through their sources:
+`pack --tables include` rewrites the tables under `include/`, and `pack --fonts
+assets/main/vu` overwrites the build's extracted font sheets (after configuring, since
+configuring extracts them again). Compile as usual, then build the image from the
+compiled files:
+
+```sh
+python tools/assets/assets.py pack --tables include --fonts assets/main/vu
+ninja build/SLUS_202.67.elf build/GCMN.PRG.rom build/DEMO.PRG.rom build/DESKTOP.PRG.rom build/TOPPAGE.PRG.rom
+python tools/assets/assets.py image      # build/disc/ and the files in --programs (build/) -> build/game.iso
+```
+
+An unedited tree leaves `include/` unchanged and the image matches `config/image.sha1`.
 
 | Disc file | Editable form |
 | --- | --- |
@@ -185,10 +195,8 @@ sector aligned and zero padded, so a file that grows moves everything after it.
 The executable finds files through `datatbl.cpp`'s `FILEDATA` tables (name, offset in
 the category, compressed size, decompressed size) and `filelib.cpp`'s category offsets.
 Both include their data from `include/source/datatbl_*.inc`, which hold the retail
-values. `build` writes regenerated copies to `build/override/include/`, which
-`--override` puts first on the include path, so editing a file rebuilds `DATA.BIN`,
-these tables, and the executable together. The retail checksums then report which
-files changed. GCMN's voice line tables work the same way: `seWavTbl.cpp` and
+values. `pack --tables include` regenerates them alongside `DATA.BIN`, so the next
+compile matches the packed files. The retail checksums then report which files changed. GCMN's voice line tables work the same way: `seWavTbl.cpp` and
 `voicetbl.cpp` include `seWavTbl.inc` and `voicetbl.inc`, and packing regenerates
 them from where each line lands. A line that grows pushes the following lines to the
 next free sector.
@@ -401,9 +409,9 @@ them.
 `FONT/<font>.png` is a 16-colour indexed image: index 0 is the background and 15 full ink.
 The grey palette only previews the levels; the game's CLUT colours them. A greyscale or RGB
 save keeps working if the levels stay grey values in steps of 17. `FONT/spacing.json` lists
-each English cell with the text that selects it. Packing writes the sheets to
-`build/override/assets/main/vu/`, which `configure.py --override` assembles in place of
-splat's retail extraction, and regenerates `system/font_spacing.inc`.
+each English cell with the text that selects it. `pack --fonts DIR` writes the sheets as
+`<font>.databin.bin` to `DIR`; the build links them from splat's extraction in
+`assets/main/vu/`. `pack --tables` regenerates `system/font_spacing.inc`.
 
 ## Disc layout
 
