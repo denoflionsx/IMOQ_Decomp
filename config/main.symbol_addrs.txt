@@ -3404,6 +3404,7 @@ lit5609 = 0x003487C8; // size:0xC
 __RTTI__Q23std11logic_error = 0x003487D8; // size:0x8
 lit5607 = 0x003487E0; // size:0x14
 __RTTI__Q23std12length_error = 0x003487F8; // size:0x8
+D_00348D58 = 0x00348D58; // size:0x30 function_owner:_extensionAndUserData force_migration:True
 tiny = 0x003493F8; // size:0x8
 zero = 0x00349400; // size:0x8
 pi_o_4 = 0x00349408; // size:0x8
