@@ -1426,6 +1426,13 @@ draft's declarations against its DWARF listing before treating float order as co
 test, its cursor constant loads in retail order in both compiler-only and
 placeholder compilations. The earlier draft matched only the placeholder body.
 
+The unit defines `menuList` as its recorded 89-element array. Its existing
+constructor generates the exact `__construct_array` initializer in both
+compiler-only and placeholder builds, with 32-byte elements and no destructor
+callback. The array owns GCMN's menu BSS; its initializer references the linked
+array and main's existing `ccMenuList` constructor. All three GCMN global
+initializers now link from compiler output, separately from the text totals.
+
 A short `if`/`else if` chain on one value compares in source order; the equivalent `switch`
 is laid out as a search tree. `BreedingMenu`'s message timing (`waitCount` 0, 60, 120) is a
 chain, while the surrounding `growthNum` switch keeps an empty `case 1` that retail tests.
