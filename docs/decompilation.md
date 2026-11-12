@@ -1421,6 +1421,11 @@ from `ccMenuCtrl::BreedingMenuDisp`, which retail's DWARF still lists, moved its
 `sn` in `ControllerMenuDisp`) fixed the same float-order difference in each, so compare a
 draft's declarations against its DWARF listing before treating float order as compiler state.
 
+`SkillMenuDisp` also restores the recorded `n0` and second `x`, with `i`, `x` and
+`y` scoped to the list-rendering branch. With `this->menu` on the party-member
+test, its cursor constant loads in retail order in both compiler-only and
+placeholder compilations. The earlier draft matched only the placeholder body.
+
 A short `if`/`else if` chain on one value compares in source order; the equivalent `switch`
 is laid out as a search tree. `BreedingMenu`'s message timing (`waitCount` 0, 60, 120) is a
 chain, while the surrounding `growthNum` switch keeps an empty `case 1` that retail tests.
