@@ -3151,18 +3151,33 @@ register, and its table branch reads both raw cells before mapping them, as the
 circle does. It also sets the alpha again for the second sprite of that branch,
 and declares `circleX`, `circleY`, `pos` ahead of `x`, `y`, `i`.
 
-`WORLD::MakeHill` is guarded on fourteen instructions. Retail keeps
-`x / 2 * 2 / 2` and `y / 2 * 2 / 2` from the placement test in `s4` and `s7`
-through the fill loops, where all nine saved registers are in use, but
-recomputes `x / 2 * 2` and `y / 2 * 2` for `SetHeight` on every pass; the draft
-shares that product (and `x / 2`) as well and drops `x` and `y` after the
-search loop. A shift, a reversed product, a sum and a redundant cast are the
-same expression to the optimizer; an unsigned product is recomputed but the
-division under it is still shared, and a 64-bit product has retail's length
-with different instructions. With the optimizer off and locals for the two
-chip coordinates and half the size, 18 rows remain, and they show retail had
-the optimizer on: its `new` test copies the pointer to `fp` first, and the
-`mnt` store loads its constant and `field` ahead of the index.
+`WORLD::MakeHill` keeps `x / 2 * 2 / 2` and `y / 2 * 2 / 2` from the placement
+test in `s4` and `s7` through the fill loops but recomputes `x / 2 * 2` and
+`y / 2 * 2` for `SetHeight` on every pass. The optimizer shares any product
+computed on the same object, and only assignment-class operators (assignments,
+compound assignments, increments) keep an expression out of the
+common-subexpression pass. The `SetHeight` coordinates therefore go through
+an inline that halves and doubles its parameter in two compound steps; the
+propagation passes after that pass fold the steps back onto `x` and `y`.
+The placement test goes through an inline that takes the chip coordinates and
+half the size: its parameters put the coordinate on the left of both sums and
+evaluate the half size first. The retry loop is a `do`/`while` on
+`++cnt != 100` that jumps to the fill loops on success; a `while (1)` with a
+`break` compiles the same instructions but pads the loop-exit block instead of
+the inner loop body.
+
+The stepwise inline leaves a dead copy of `x` and of `y` into its parameter.
+The coalescer merges a copy into the lower-numbered node, and inline
+temporaries rank below declared locals, so `x` and `y` drop behind `i` and `j`
+and trade saved registers with them. `MakeHill` is compiled with
+`#pragma opt_dead_assignments on`, labeled `FAKEMATCH`, which removes those
+copies. Retail did not run that pass here: it keeps the dead `fractal` copy
+in its debug records (location `r2`), and ours drops that record. The other
+locals' records match. The pass is not a unit setting either; unit-wide it
+changes 13 other functions. Still open is a hidden form whose leftover copy
+is not merged with `x`: self-assignments fold early, a reference or pointer
+scratch, `cnt` as the scratch and a helper that takes all four coordinates
+leave 39 to 72 rows.
 
 ### Player virtual methods and literal fallbacks
 
