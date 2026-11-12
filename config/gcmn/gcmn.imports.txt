@@ -1,4 +1,1 @@
-// voicetbl still references a private fellow14 animation-name literal.
-lit777_6A6000 = 0x006A6000;
-// voicetbl also references a private areab0 light-name literal.
-lit953_6A3800 = 0x006A3800;
+// GCMN has no fixed-address imports.

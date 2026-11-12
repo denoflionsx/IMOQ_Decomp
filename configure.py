@@ -540,6 +540,9 @@ def build_target(ninja, target, basename, entries):
     for piece in pieces:
         if piece['unit'] in linked or piece['path'] is None:
             continue
+        # Extraction-only references do not impose assembly linkage on compiled data.
+        if str(Path('build', str(piece['path']) + '.o')) not in link_objects:
+            continue
         assembly = piece['path'].read_text()
         refs.update(re.findall(r'(?:\.word\s+|%(?:hi|lo|gp_rel)\()([A-Za-z_.$][\w.$]*)', assembly))
         defs.update(asm_labels(piece['path']))

@@ -47,8 +47,7 @@ static ccEnemyBrInfo ehkBreathInfo[2] = {
     { 1, 204, 0, 0, "OBJ_neckl04", "EFF_ehk1fire", "" },
 };
 
-// Global: voicetbl's data holds a pointer into it.
-ccEnemyWpInfo ehx1WpInfo[1] = {
+static ccEnemyWpInfo ehx1WpInfo[1] = {
     { "", "OBJ_t0 head", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { 100.0f, 100.0f, 0.0f, 1.0f } } },
 };
 
