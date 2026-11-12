@@ -11,7 +11,8 @@ from io import StringIO
 from pathlib import Path
 
 from tools.setup import GCC_TOOLCHAINS, file_matches
-from .elf_patcher import CROSS, fix, make_undefined, read_elf, read_symbol_names, rename_sections, restore_alignment, restore_names, symbols
+from .elf_patcher import (CROSS, bind_local_data_names, fix, make_undefined, objcopy, read_elf, read_symbol_names,
+                          rename_sections, restore_alignment, restore_names, symbols)
 from .mwcc import source_lines
 
 
@@ -180,7 +181,10 @@ def main():
         for offset, symbol in symbols(read_elf(data)):
             if symbol.name in undefined and symbol.name not in defined:
                 make_undefined(data, offset)
+        bound_local_names = bind_local_data_names(data, read_symbol_names(args.symbol_names))
         args.asm_output.write_bytes(data)
+        if bound_local_names:
+            objcopy(args.asm_output, [argument for name in sorted(bound_local_names) for argument in ('--localize-symbol', name)])
         dependencies = dependencies.rstrip() + ' ' + ' '.join(str(path).replace(' ', r'\ ') for path in sorted(included))
         dependencies += ' include/macro.inc include/gte_macros.inc\n'
     else:

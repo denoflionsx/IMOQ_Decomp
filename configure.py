@@ -522,7 +522,7 @@ def build_target(ninja, target, basename, entries):
             split_data_assembly(seg, target)
         obj = Path('build', str(path) + '.o')
         if str(obj) in link_objects:
-            alignment = min(16, seg.vram_start & -seg.vram_start) if seg.vram_start else 1
+            alignment = seg.align or (min(16, seg.vram_start & -seg.vram_start) if seg.vram_start else 1)
             align = ' '.join(f'--align-section={s}:{alignment if s == section else 1}'
                              for s in ('.text', '.data', '.rodata', '.init', '.vtables', '.sdata', '.sbss', '.bss'))
             dependencies = [CROSS + 'as', 'include/macro.inc', 'include/gte_macros.inc']
