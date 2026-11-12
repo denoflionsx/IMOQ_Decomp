@@ -1289,12 +1289,8 @@ void ccMenuCtrl::InitMenuList()
         menuList[i].y = *menuList[i].data++;
     }
 }
-#ifdef NON_MATCHING
 // Colours added to a hit party panel as its flash fades.
 static const unsigned int panelFlashTbl[5] = { 0x2A2A2A, 0x3F3F3F, 0x545454, 0x696969, 0x7F7F7F };
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", panelFlashTbl);
-#endif
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit3233);
 // Inferred inline APIs; the names are ours. Per-corner colours and alpha. Every corner keeps the
 // upper half of corner 0's second word, as retail does.
@@ -1333,7 +1329,38 @@ static inline void ScaleXY(ccSprite* s, float x, float y)
     s->cy *= y;
 }
 
-#ifdef NON_MATCHING
+// Inferred accessors; the names are ours. The live battle ability of an enemy or a boss.
+static inline ccBattleAbility* EnemyAbility(ccChar* c)
+{
+    return &((ccEnemyParam*)c->personality)->real.battleAbility;
+}
+
+static inline ccBattleAbility* BossAbility(ccChar* c)
+{
+    return &((ccBossParam*)c->personality)->real.battleAbility;
+}
+
+// Inferred inline API; the name is ours.
+static inline void SetRot(ccSprite* s, float r)
+{
+    s->rot = r;
+}
+
+// Inferred accessor; the name is ours.
+static inline int InBattle(ccGame* g)
+{
+    return g->inBattle;
+}
+
+// Inferred inline API; the name is ours. Fades the drain gauge sprite's four corners.
+// FAKEMATCH: the local reads the alpha before SetAlpha4's sprite argument, as retail does.
+static inline void DrainAlpha4(ccMenuCtrl* m)
+{
+    int a = m->drainAlpha;
+
+    SetAlpha4(a, m->menuDrain);
+}
+
 // Draws the whole menu layer each frame: the open menu's window and list, the background, the
 // minimap and drain gauge, the target window and cursor, the party panels, enemy gauges, protect
 // marks, the battle banner and new-mail notice, then sends every sprite's packets.
@@ -1355,7 +1382,7 @@ void ccMenuCtrl::Disp()
     exDefX = 0;
     font = menuFont;
     bc = 0;
-    if (game->inBattle == 1 && game->inBattleCnt == 0 && menuStatus == 0 && (CheckMenuType() == -1 || CheckMenuType() == 88)) {
+    if (InBattle(game) == 1 && game->inBattleCnt == 0 && menuStatus == 0 && (CheckMenuType() == -1 || CheckMenuType() == 88)) {
         battleCnt++;
         if (battleCnt > 48) {
             battleCnt = 0;
@@ -1385,7 +1412,7 @@ void ccMenuCtrl::Disp()
     }
     switch (menuStatus) {
     case 0:
-        alpha = 0;
+        this->alpha = 0;
         kanjiAlpha = 0;
         break;
     case 1:
@@ -1614,14 +1641,14 @@ void ccMenuCtrl::Disp()
         menuDrain->SetDrawSize(144.0f, 208.0f);
         menuDrain->SetTexelSize(48, 144);
         SetColor4(ccSpriteColorTable[0], ccSpriteColorTable[0], ccSpriteColorTable[0], ccSpriteColorTable[0], menuDrain);
-        SetAlpha4(drainAlpha, menuDrain);
+        DrainAlpha4(this);
         menuDrain->SetPos(344.0f, 56.0f);
         menuDrain->MakePacket(0, 1);
         menuDrain->SetTexPos(0, 0x90, 1);
         menuDrain->SetDrawSize(128.0f, 32.0f);
         menuDrain->SetTexelSize(128, 32);
         SetColor4(ccSpriteColorTable[2], ccSpriteColorTable[2], ccSpriteColorTable[2], ccSpriteColorTable[2], menuDrain);
-        SetAlpha4(drainAlpha, menuDrain);
+        DrainAlpha4(this);
         menuDrain->SetPos(352.0f, 64.0f);
         menuDrain->MakePacket(0, 1);
         if (saveData->erosion >= 60) {
@@ -1678,32 +1705,32 @@ void ccMenuCtrl::Disp()
             b = virusCol[ero][3][2] + (virusCol[ero][1][2] - virusCol[ero][3][2]) * cnt / 24;
             col0 = (unsigned long)drainAlpha << 24 | ((unsigned long)r | (unsigned long)g << 8 | (unsigned long)b << 16);
             SetColor4(col0, col0, col0, col1, menuDrain);
-            SetAlpha4(drainAlpha, menuDrain);
+            DrainAlpha4(this);
             menuDrain->SetPos(376.0f, 112.0f);
             menuDrain->MakePacket(0, 1);
             SetColor4(col0, col1, col0, col0, menuDrain);
-            SetAlpha4(drainAlpha, menuDrain);
+            DrainAlpha4(this);
             menuDrain->SetPos(416.0f, 112.0f);
             menuDrain->MakePacket(1, 1);
             SetColor4(col0, col0, col1, col0, menuDrain);
-            SetAlpha4(drainAlpha, menuDrain);
+            DrainAlpha4(this);
             menuDrain->SetPos(376.0f, 184.0f);
             menuDrain->MakePacket(2, 1);
             SetColor4(col1, col0, col0, col0, menuDrain);
-            SetAlpha4(drainAlpha, menuDrain);
+            DrainAlpha4(this);
             menuDrain->SetPos(416.0f, 184.0f);
             menuDrain->MakePacket(3, 1);
         }
     }
     nameStr[0] = 0;
     if (cmndt) {
-        ccKanjiStrcat(nameStr, cmndt->base->name, 16);
+        ccKanjiStrcat(nameStr, NameOf(cmndt), 16);
     }
     else {
         ccKanjiStrcat(nameStr, 0, 16);
     }
     if (cmndt) {
-        n0 = cmndt->base->type;
+        n0 = CharType(cmndt);
         if (n0 & 0x0F001F1F) {
             ccKanjiStrcat(nameStr, helpStr[0], 16);
         }
@@ -1723,7 +1750,7 @@ void ccMenuCtrl::Disp()
     for (i = 0; i < 3; i++) {
         cmnd = ccPartyManager.memberChar[i];
         if (cmnd) {
-            ccKanjiStrcat(nameStr, cmnd->base->name, 16);
+            ccKanjiStrcat(nameStr, NameOf(cmnd), 16);
         }
         else {
             ccKanjiStrcat(nameStr, 0, 16);
@@ -1746,16 +1773,16 @@ void ccMenuCtrl::Disp()
             tbtElm = 0;
             tat = 0;
             tatElm = 0;
-            if (cmndt->base->type & 0x60) {
+            if (CharType(cmndt) & 0x60) {
                 n0 = ccGetEnemyParam(cmndt->base->id)->Exdefense;
-                tbt = &((ccEnemyParam*)cmndt->personality)->real.battleAbility;
+                tbt = EnemyAbility(cmndt);
                 tbtElm = &ccGetEnemyParam(cmndt->base->id)->elm.battleAbility;
                 tat = &((ccEnemyParam*)cmndt->personality)->real.attribute;
                 tatElm = &ccGetEnemyParam(cmndt->base->id)->elm.attribute;
             }
-            else if (cmndt->base->type & 0x80) {
+            else if (CharType(cmndt) & 0x80) {
                 n0 = ccGetBossParam(cmndt->base->id)->Exdefense;
-                tbt = &((ccBossParam*)cmndt->personality)->real.battleAbility;
+                tbt = BossAbility(cmndt);
                 tbtElm = &ccGetBossParam(cmndt->base->id)->elm.battleAbility;
                 tat = &((ccBossParam*)cmndt->personality)->real.attribute;
                 tatElm = &ccGetBossParam(cmndt->base->id)->elm.attribute;
@@ -1854,7 +1881,7 @@ void ccMenuCtrl::Disp()
                     n2 = cursolAlpha * 16;
                 }
                 else if (cursolAlpha > 11) {
-                    n2 = n1 * 6;
+                    n2 = (31 - cursolAlpha) * 6;
                 }
                 else {
                     n2 = 128;
@@ -1890,7 +1917,7 @@ void ccMenuCtrl::Disp()
                     targetCursol->SetTexelSize(14, 16);
                     targetCursol->SetDrawSize(14.0f, 16.0f);
                     targetCursol->SetCenter(0.0f, 0.0f);
-                    targetCursol->rot = 0.0f;
+                    SetRot(targetCursol, 0.0f);
                     targetCursol->SetDrawPos(hv[0] - 14 - n1, hv[1] - 16 - n1);
                     targetCursol->MakePacket(3, 1);
                     targetCursol->SetDrawPos(hv[0] + n1, hv[1] - 16 - n1);
@@ -1907,7 +1934,7 @@ void ccMenuCtrl::Disp()
                         targetCursol->SetTexPos(0xB6, 0x80, 1);
                         targetCursol->SetSize(72, 32);
                         targetCursol->SetCenter(-36.0f, -16.0f);
-                        targetCursol->rot = 0.0f;
+                        SetRot(targetCursol, 0.0f);
                         targetCursol->Scale(spd);
                         targetCursol->SetDrawPos(hv[0], hv[1]);
                         targetCursol->MakePacket(0, 1);
@@ -1917,7 +1944,7 @@ void ccMenuCtrl::Disp()
                         targetCursol->SetTexelSize(24, 24);
                         targetCursol->SetDrawSize(32.0f, 32.0f);
                         targetCursol->SetCenter(-16.0f, -16.0f);
-                        targetCursol->rot = 0.7853982f;
+                        SetRot(targetCursol, 0.7853982f);
                         targetCursol->Scale(spd);
                         targetCursol->SetDrawPos(hv[0], hv[1]);
                         targetCursol->MakePacket(0, 1);
@@ -1927,7 +1954,7 @@ void ccMenuCtrl::Disp()
                 targetCursol->SetTexelSize(24, 24);
                 targetCursol->SetDrawSize(20.0f, 20.0f);
                 targetCursol->SetCenter(-10.0f, -10.0f);
-                targetCursol->rot = 0.0f;
+                SetRot(targetCursol, 0.0f);
                 targetCursol->Scale(spd);
                 for (int i = 0; i < 16; i++) {
                     if (subTarget[i]) {
@@ -2023,14 +2050,14 @@ void ccMenuCtrl::Disp()
             menuWindow->MakePacket(0, 1);
             menuWindow->SetTexPos(0x54, 0x80, 1);
             SetUV(menuWindow, 8, 8);
-            an = HPOf(cmndt) * 56 / MaxHPOf(cmndt);
-            SetScale(menuWindow, an, 8.0f);
+            n1 = HPOf(cmndt) * 56 / MaxHPOf(cmndt);
+            SetScale(menuWindow, n1, 8.0f);
             menuWindow->SetPos(85.0f, 124.0f);
             menuWindow->SetColor((unsigned long)0x80508030);
             menuWindow->SetAlpha(targetAlpha);
             menuWindow->MakePacket(0, 1);
-            if (an != 56) {
-                SetScale(menuWindow, 56 - an, 8.0f);
+            if (n1 != 56) {
+                SetScale(menuWindow, 56 - n1, 8.0f);
                 menuWindow->SetColor(18);
                 menuWindow->SetAlpha(targetAlpha);
                 menuWindow->MakePacket(0, 1);
@@ -2064,18 +2091,18 @@ void ccMenuCtrl::Disp()
             }
             else {
                 if (cmndt->maxHP > 999) {
-                    an = 4;
+                    n1 = 4;
                 }
                 else if (cmndt->maxHP > 99) {
-                    an = 3;
+                    n1 = 3;
                 }
                 else {
-                    an = 2;
+                    n1 = 2;
                 }
-                font->SetDrawPos(75 - (an - 2) * 10, 132);
-                font->MakeNum(0, an, cmndt->HP);
+                font->SetDrawPos(75 - (n1 - 2) * 10, 132);
+                font->MakeNum(0, n1, cmndt->HP);
                 font->MakePacketStr((char*)"/", 0);
-                font->MakeNum(0, an, cmndt->maxHP);
+                font->MakeNum(0, n1, cmndt->maxHP);
             }
             if (cmndt->base->type & 7) {
                 menuWindow->SetColor(7);
@@ -2086,34 +2113,34 @@ void ccMenuCtrl::Disp()
                 menuWindow->MakePacket(1, 1);
                 menuWindow->SetTexPos(0x54, 0x80, 1);
                 SetUV(menuWindow, 8, 8);
-                an = SPOf(cmndt) * 56 / MaxSPOf(cmndt);
-                SetScale(menuWindow, an, 8.0f);
+                n1 = SPOf(cmndt) * 56 / MaxSPOf(cmndt);
+                SetScale(menuWindow, n1, 8.0f);
                 menuWindow->SetPos(85.0f, 146.0f);
                 menuWindow->SetColor((unsigned long)0x80805030);
                 menuWindow->SetAlpha(targetAlpha);
                 menuWindow->MakePacket(0, 1);
-                if (an != 56) {
-                    SetScale(menuWindow, 56 - an, 8.0f);
+                if (n1 != 56) {
+                    SetScale(menuWindow, 56 - n1, 8.0f);
                     menuWindow->SetColor(18);
                     menuWindow->SetAlpha(targetAlpha);
                     menuWindow->MakePacket(0, 1);
                 }
                 if (cmndt->maxSP > 999) {
-                    an = 4;
+                    n1 = 4;
                 }
                 else if (cmndt->maxSP > 99) {
-                    an = 3;
+                    n1 = 3;
                 }
                 else {
-                    an = 2;
+                    n1 = 2;
                 }
-                font->SetDrawPos(75 - (an - 2) * 10, 154);
-                font->MakeNum(0, an, cmndt->SP);
+                font->SetDrawPos(75 - (n1 - 2) * 10, 154);
+                font->MakeNum(0, n1, cmndt->SP);
                 font->MakePacketStr((char*)"/", 0);
-                font->MakeNum(0, an, cmndt->maxSP);
+                font->MakeNum(0, n1, cmndt->maxSP);
             }
             else if (cmndt->base->type & 0xE0) {
-                                a = cmndt->CheckCharAttribute(0);
+                a = cmndt->CheckCharAttribute(0);
                 if (a >= 0) {
                     itemIcon->SetTexPos(0x38, 0x150, 4);
                     itemIcon->SetTexelSize(18, 20);
@@ -2129,7 +2156,7 @@ void ccMenuCtrl::Disp()
             if (game->area && cmndt) {
                 n0 = cmndt->base->id;
                 if (((cmndt->base->type & 0x80) && ccGetBossParam(n0)->Exdefense) || ((cmndt->base->type & 0x60) && ccGetEnemyParam(n0)->Exdefense)) {
-                                        nameKanji->SetColor(23);
+                    nameKanji->SetColor(23);
                     if (cursolAlpha < 4) {
                         a = cursolAlpha * 32;
                     }
@@ -2229,7 +2256,6 @@ void ccMenuCtrl::Disp()
         int bure;
         int ofsy;
         int flash;
-        int ela;
 
         nameKanji->SetColor(7);
         nameKanji->SetAlpha(panelAlpha);
@@ -2238,33 +2264,34 @@ void ccMenuCtrl::Disp()
         font->SetType(2);
         alertSE = 0;
         for (i = 0; i < 3; i++) {
-            cmnd = ccPartyManager.memberChar[i];
-            if (cmnd) {
+            if (ccPartyManager.memberChar[i]) {
+                cmnd = ccPartyManager.memberChar[i];
                 fcol = 0x80808080;
                 if (cmnd->condition.dead) {
-                    ela = (GetColor(menuFace[i]) >> 8) & 0xFF;
-                    ela -= 16;
-                    if (ela < 16) {
-                        ela = 16;
+                    n1 = (GetColor(menuFace[i]) >> 8) & 0xFF;
+                    n1 -= 16;
+                    if (n1 < 16) {
+                        n1 = 16;
                     }
-                    fcol = ela << 8 | 0x80 | ela << 16;
+                    fcol = n1 << 8 | 0x80 | n1 << 16;
                 }
-                else if (ccGetNowMaxColor(cmnd->HP, cmnd->maxHP) == 2) {
-                    ela = ccSys->count % 28;
-                    if (ela == 0 && !alertSE) {
+                else if (ccGetNowMaxColor(HPOf(cmnd), MaxHPOf(cmnd)) == 2) {
+                    n1 = ccSys->count % 28;
+                    if (n1 == 0 && !alertSE) {
                         alertSE = 1;
                         ccSeOn(95);
                     }
-                    if (ela >= 14) {
-                        ela = 28 - ela;
+                    if (n1 >= 14) {
+                        n1 = 28 - n1;
                     }
-                    ela = ela * 112 / 14 + 16;
-                    fcol = ela << 8 | 0x80 | ela << 16;
+                    n1 = n1 * 112 / 14 + 16;
+                    fcol = n1 << 8 | 0x80 | n1 << 16;
                 }
+                ofsy = panelBure[i];
                 bure = 0;
-                if (panelBure[i] != 0) {
-                    bure = panelBure[i] < 16 ? panelBure[i] : 16;
-                    if (panelBure[i] & 1) {
+                if (ofsy != 0) {
+                    bure = ofsy < 16 ? ofsy : 16;
+                    if (ofsy & 1) {
                         bure = -bure;
                     }
                 }
@@ -2278,6 +2305,7 @@ void ccMenuCtrl::Disp()
         }
     }
     if (!compulsionGameOver) {
+        int ela;
         ccChar* cslist[12];
         int hvE[4];
         float posE[4];
@@ -2288,11 +2316,11 @@ void ccMenuCtrl::Disp()
         font = flyFont;
         font->SetType(2);
         font->SetColor(2);
-        a = (int)ccSys->count % 30;
-        if (a > 15) {
-            a = 30 - a;
+        ela = (int)ccSys->count % 30;
+        if (ela > 15) {
+            ela = 30 - ela;
         }
-        font->SetAlpha(a * 80 / 15 + 80);
+        font->SetAlpha(ela * 80 / 15 + 80);
         for (i = 0; i < 12; i++) {
             cslist[i] = 0;
         }
@@ -2485,7 +2513,7 @@ void ccMenuCtrl::Disp()
             ccDamUprStr::DrawAll();
         }
     }
-    if (game->inBattle && !forbid && !eventMng->status && eventMng->bossEntry < 0) {
+    if (InBattle(game) && !forbid && !eventMng->status && eventMng->bossEntry < 0) {
         n0 = game->inBattleCnt;
         if (n0) {
             if (n0 > 15) {
@@ -2513,11 +2541,11 @@ void ccMenuCtrl::Disp()
                         xo += xs;
                     }
                 }
-                if (game->inBattle == 1) {
+                if (InBattle(game) == 1) {
                     eneLife->SetColor(2);
                     i = 0;
                 }
-                else if (game->inBattle == 2) {
+                else if (InBattle(game) == 2) {
                     eneLife->SetColor(17);
                     i = 1;
                 }
@@ -2538,7 +2566,7 @@ void ccMenuCtrl::Disp()
                 eneLife->SetCenter(0.0f, 0.0f);
             }
         }
-        else if (game->inBattle == 1) {
+        else if (InBattle(game) == 1) {
             eneLife->SetColor(2);
             eneLife->SetAlpha(bc);
             eneLife->SetTexPos(0, 0xA0, 1);
@@ -2657,9 +2685,6 @@ void ccMenuCtrl::Disp()
     menuNoiz->Draw();
     font = fontDef;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", Disp__10ccMenuCtrlFv);
-#endif
 void ccMenuCtrl::SetPanelBure(int id, short bure)
 {
     if (id >= 0 && id < 3) {
@@ -6938,7 +6963,7 @@ void ccMenuCtrl::ImportantItemMenu()
     case 0:
         cmndTargetFix = 1;
         ccChangeCmndTarget(0);
-        exceptionDisp = 1;
+        this->exceptionDisp = 1;
         bgStatus = 1;
         if (!saveData->plcol) {
             ml->pageNum = 2;
@@ -6977,7 +7002,7 @@ void ccMenuCtrl::ImportantItemMenu()
                 if (!useful) {
                     menuStatus = 3;
                     waitCount = 0;
-                    proccess = 10;
+                    this->proccess = 10;
                     break;
                 }
                 if (game->area == 0 && il->category != 12 && (il->category != 15 || !useful)) {
@@ -7152,6 +7177,8 @@ void ccMenuCtrl::ImportantItemMenuDisp()
     ml = &menuList[menu];
     menuWindow->SetAlpha(alpha);
     menuWindow->SetType(1);
+    // FAKEMATCH: arena padding (no code) for the window position's 39.0f, shared with DispSelectCursol.
+    (void)(0, 0, 0);
     menuWindow->SetPos(39.0f, 96.0f);
     menuWindow->DispSquareTag(ml->x, ml->y, ml->page, ml->pageNum, 8);
     if (ml->y < ml->my) {
@@ -7861,14 +7888,13 @@ void ccMenuCtrl::TargetMenu()
     }
 }
 #pragma opt_lifetimes reset
-#ifdef NON_MATCHING
-// Inferred inline API; the name is ours. A drain roll out of 100, raised by erosion.
-static inline int DrainRand(int erosion)
+// Inferred inline API; the name is ours. Turns erosion into a drain roll out of 100, raised by
+// half the erosion, in place.
+static inline void DrainRoll(int& erosion)
 {
     int r = rand() % 100;
 
     erosion = r + erosion / 2;
-    return erosion;
 }
 // Inferred helper; the name is ours. Halves a value, rounding up.
 static inline int HalfUp(int v)
@@ -7901,11 +7927,12 @@ void ccMenuCtrl::DataDrainMenu()
     switch (proccess) {
     case 0:
         {
+            // FAKEMATCH: declared ahead of its recorded position so it is colored before fn.
+            ccTscb* tsmEne;
             int fn;
             int r;
             int bgcol;
             int sn;
-            ccTscb* tsmEne;
             ccTscb* tsmStrm;
             ccStream* ccs;
             float fl;
@@ -8045,20 +8072,20 @@ void ccMenuCtrl::DataDrainMenu()
             }
             if (cmndTarget->base->type & 0x60) {
                 ccEnemyParamData* ed;
-                int q; // FAKEMATCH
 
                 ed = ccGetEnemyParam(cmndTarget->base->id);
                 if (itemNum >= 4) {
-                    q = rand() % 100 + 60;
+                    fn = rand() % 100 + 60;
                 }
                 else {
-                    q = DrainRand(saveData->erosion);
+                    fn = saveData->erosion;
+                    DrainRoll(fn);
                 }
                 drainItemCnt++;
-                if (q >= 96) {
+                if (fn >= 96) {
                     drainItem[0] = ed->item[2];
                 }
-                else if (q >= 50) {
+                else if (fn >= 50) {
                     drainItem[0] = ed->item[1];
                 }
                 else {
@@ -8075,11 +8102,10 @@ void ccMenuCtrl::DataDrainMenu()
             if (itemNum == 3 || itemNum == 5) {
                 ccChar* cmnd;
                 float pos0[4];
-                int i;
 
                 cmnd = cmndEneRoot;
                 sceVu0CopyVector(pos0, cmndTarget->posP);
-                i = 0;
+                sn = 0;
                 while (cmnd) {
                     if (cmnd != cmndTarget && cmnd->condition.dead == 0) {
                         ccSkillParam* spm;
@@ -8108,21 +8134,22 @@ void ccMenuCtrl::DataDrainMenu()
                         pos[2] = 0.0f;
                         pos[3] = 1.0f;
                         dist = sqrtf(sceVu0InnerProduct(pos, pos));
-                        if (dist <= spm->targetRange + cmnd->base->width) {
+                        if (dist <= spm->targetRange + WidthOf(cmnd->base)) {
                             if (cmnd->base->type & 0x60) {
                                 ccEnemyParamData* ed;
 
                                 ed = ccGetEnemyParam(cmnd->base->id);
-                                r = DrainRand(saveData->erosion);
+                                fn = saveData->erosion;
+                                DrainRoll(fn);
                                 drainItemCnt++;
-                                if (r >= 96) {
-                                    drainItem[i + 1] = ed->item[0];
+                                if (fn >= 96) {
+                                    drainItem[sn + 1] = ed->item[0];
                                 }
-                                else if (r >= 50) {
-                                    drainItem[i + 1] = ed->item[1];
+                                else if (fn >= 50) {
+                                    drainItem[sn + 1] = ed->item[1];
                                 }
                                 else {
-                                    drainItem[i + 1] = ed->item[2];
+                                    drainItem[sn + 1] = ed->item[2];
                                 }
                             }
                             else if (cmnd->base->type & 0x80) {
@@ -8130,10 +8157,10 @@ void ccMenuCtrl::DataDrainMenu()
 
                                 ed = ccGetBossParam(cmnd->base->id);
                                 drainItemCnt++;
-                                drainItem[i + 1] = ed->item[0];
+                                drainItem[sn + 1] = ed->item[0];
                             }
-                            i++;
-                            if (i >= 16) {
+                            sn++;
+                            if (sn >= 16) {
                                 break;
                             }
                         }
@@ -8158,7 +8185,7 @@ void ccMenuCtrl::DataDrainMenu()
         }
     case 1:
         if (saveData->erosion / 2 < rand() % 100) {
-            proccess++;
+            proccess = proccess + 1;
         }
         else {
             proccess = 10;
@@ -8258,7 +8285,7 @@ void ccMenuCtrl::DataDrainMenu()
                 }
                 break;
             case 5:
-                if (plw.pw->condition.dead == 0) {
+                if (!plw.pw->condition.dead) {
                     baTemp->mDef = -20;
                     baTime->mDef = 900;
                     SetConditionNum(plw.pw, 11);
@@ -8347,7 +8374,7 @@ void ccMenuCtrl::DataDrainMenu()
                 }
                 break;
             case 13:
-                if (ConditionOf(plw.pw)->dead == 0) {
+                if (!ConditionOf(plw.pw)->dead) {
                     if (rnd >= param->real.tolerance.spirit) {
                         ConditionOf(plw.pw)->curse = 5400;
                         SetConditionNum(plw.pw, 6);
@@ -8376,7 +8403,7 @@ void ccMenuCtrl::DataDrainMenu()
                 }
                 break;
             case 15:
-                for (int i = 0; i < 3; i++) {
+                for (int i = 0; i < 3; ++i) {
                     c = ccPartyManager.memberChar[i];
                     if (c && c->condition.dead == 0) {
                         param = (ccSpcParam*)c->personality;
@@ -8464,7 +8491,7 @@ void ccMenuCtrl::DataDrainMenu()
             case 20:
                 for (int i = 0; i < 3; i++) {
                     c = ccPartyManager.memberChar[i];
-                    if (c && c->condition.dead == 0) {
+                    if (c && !c->condition.dead) {
                         param = (ccSpcParam*)c->personality;
                         if (rnd >= param->real.tolerance.spirit) {
                             c->condition.curse = 5400;
@@ -8481,7 +8508,7 @@ void ccMenuCtrl::DataDrainMenu()
             case 21:
                 for (int i = 0; i < 3; i++) {
                     c = ccPartyManager.memberChar[i];
-                    if (c && c->condition.dead == 0) {
+                    if (c != 0 && c->condition.dead == 0) {
                         c->HP = HalfUp(c->HP);
                         effSkillStartEffect(c, 0, 1);
                     }
@@ -8574,7 +8601,7 @@ void ccMenuCtrl::DataDrainMenu()
             case 28:
                 for (int i = 0; i < 3; i++) {
                     c = ccPartyManager.memberChar[i];
-                    if (c && c->condition.dead == 0) {
+                    if (c && !c->condition.dead) {
                         c->HP = 1;
                         c->SP = 1;
                         effSkillStartEffect(c, 0, 1);
@@ -8633,6 +8660,8 @@ void ccMenuCtrl::DataDrainMenu()
             else if (trapNum >= 0) {
                 strcpy(str, ccGetItemName(trapNum >> 16, trapNum & 0xFFFF));
                 strcat(str, ccKanjiStrSeparate(dataDrainWarn, ml->index + 2));
+                // FAKEMATCH: arena padding (no code) for the warning flash's 512.0f and 384.0f.
+                (void)(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
                 OpenInfo2(ccKanjiStrSeparate(dataDrainWarn, 1), str);
                 ccSeOn(79);
                 menuFade->EntryFlash(6, 0x8000FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
@@ -8771,9 +8800,6 @@ void ccMenuCtrl::DataDrainMenu()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", DataDrainMenu__10ccMenuCtrlFv);
-#endif
 // Shows the next drained item, or closes once all have been shown.
 void ccMenuCtrl::DataDrainSubMenu()
 {
@@ -16551,7 +16577,7 @@ void ccMenuCtrl::TradeMenuDisp()
     isn = 0;
     isil = ItemListOf(saveData, 0);
     il = isil;
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < 40; ++i) {
         is[i] = -1;
         if (il->category >= 0 && il->category != 15 && il->id >= 0) {
             is[isn] = i;
@@ -16640,6 +16666,8 @@ void ccMenuCtrl::TradeMenuDisp()
         settingKanji[0]->SetClm(16, 0, 0, 1);
         settingKanji[0]->SetColor(7);
         settingKanji[0]->SetAlpha(alpha);
+        // FAKEMATCH: arena padding (no code) for the cursor column's 24.0f in DispSelectCursol.
+        (void)(0, 0);
         x = 24.0f;
         y = 24.0f;
         menuWindow->SetColor(7);
@@ -16762,7 +16790,7 @@ void ccMenuCtrl::TradeMenuDisp()
 
             il = &tsil[ts[temp[4]] * 4] + 1;
             n = 0;
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < 3; ++i) {
                 if (il[i].category < 0 || il[i].id < 0 || il[i].num <= 0) {
                     n++;
                 }
