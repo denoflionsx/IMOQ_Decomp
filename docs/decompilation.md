@@ -2492,25 +2492,18 @@ does not invent success values. Arena alignment uses unsigned division,
 including its native division-by-zero trap, rather than assuming a
 power-of-two alignment.
 
-The GCC 2.9 frontend with the 2.96 assembler reproduces thirty-three functions
-exactly. Callback registration stores the user data before reading the old
-callback, indexing the table directly each time. Arena allocation returns
-early on success, which places the error report out of line. Frame decoding
-keeps the first call's result in `ret`, clears its flag after that call returns
-and only then tests the result, which puts the flag in `v1` and the zero in the
-branch delay slot. Field decoding handles end-of-stream first and returns -1
-early on a field mismatch; its 0/1 flags are assigned directly ahead of their
-tests (`x = 0; if (r) x = 1;`), the shape the compiler turns into retail's
-`movn` with the constant 1 held in a saved register. Creation still differs in
-scheduling and register allocation. Picture selection matches when the output test
-breaks inside the loop body and the loop condition checks only end-of-stream.
-It cannot link before creation: retail places both functions' strings and the
-16-byte-aligned switch table in one pool, which a separate compiled section
-cannot reproduce. Creation stores the user-visible -1 timestamps after the
-decoder fields, independent of statement order. The unit links as a partial C
-unit: creation and picture selection keep fallbacks, and their two strings and switch table travel
-with them. The first string carries a 16-byte alignment in the symbol list, which
-opens the unit's rodata at its retail boundary.
+The decoder's PTS gap, last-shown time, and PTM are `long`, like the
+`sceMpeg` time stamps. Under the default type-based aliasing, sharing that
+alias set keeps creation's caller stores ahead of the decoder's PTM store.
+Arena allocation tests the fitting case first. Picture selection is a
+pretested loop. Frame decoding keeps the reference-update result separate
+from the decoded flag, and field decoding returns early when the stream ends
+or the second field does not match the expected picture structure.
+
+The GCC 2.9 frontend with the 2.96 assembler reproduces all thirty-five
+functions. Compiled rodata owns the three strings and the switch table, and
+its 16-byte section alignment opens the unit's rodata at its retail boundary.
+No assembly fallbacks remain.
 
 `sdk/__ieee754_fmod.c` restores double-precision remainder from typed m2c
 and Sun's [fdlibm implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/e_fmod.c),
