@@ -1,9 +1,4 @@
-"""CCS chunk types and the chunk walk.
-
-A CCS file is a sequence of chunks: a 16-bit type, a 16-bit tag (0xCCCC), a size in words, and the payload.
-Setup chunks are decoded by ccStream::DecodeSetupSection and frame chunks by DecodeFrameChunk. Controller
-chunks appear only inside Anime payloads.
-"""
+"""CCS chunk types and the chunk walk."""
 import struct
 
 CHUNKS = {

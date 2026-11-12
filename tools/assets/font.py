@@ -1,21 +1,5 @@
-"""The executable's bitmap fonts (main's vu/ data) and the English fonts' glyph spacing (system/font.cpp).
-
-Each font is a 4-bit sheet, 16 glyph cells wide, stored row by row with the left pixel in the low nibble.
-FONT/<font>.png holds the sheet as a 16-colour indexed image: index 0 is the background and 15 full ink, and the
-grey palette only previews the levels the game's CLUT gives them. Editors that save greyscale or RGB keep the
-levels as grey values in steps of 17.
-
-ef8x16 and ef12x20 are the English fonts ccKanji::Extract copies from; their cells follow ASCII from 0x20, and
-"%0"-"%9" and "%A" onward select the cells after 0x5F. FONT/spacing.json gives each cell the pixels Extract
-trims from its advance (englishFontOfsS for ef8x16, englishFontOfsL for ef12x20). The kanji fonts (kf*, kfa*)
-list JIS X 0208 in order with the unassigned codes left out; this executable does not reference them.
-
-The build links the sheets from splat's extraction of the retail executable (assets/main/vu/). pack --fonts
-writes the edited sheets as <font>.databin.bin to a directory, such as assets/main/vu/ after configuring, and
-pack --tables regenerates system/font_spacing.inc.
-"""
+"""The executable's 4-bit font sheets as PNGs, and the English fonts' spacing tables (font_spacing.inc)."""
 import json
-from pathlib import Path
 
 from elftools.elf.elffile import ELFFile
 
@@ -112,9 +96,5 @@ def pack_sheets(src, directory):
 
 def pack_spacing(src, include):
     """Regenerate system/font_spacing.inc under the include path."""
-    path = src / 'FONT' / 'spacing.json'
-    if path.exists():
-        lines = spacing_include(json.loads(path.read_text()))
-    else:
-        lines = Path('include/system/font_spacing.inc').read_text().splitlines()
+    lines = spacing_include(json.loads((src / 'FONT' / 'spacing.json').read_text()))
     write_include(include / 'system' / 'font_spacing.inc', lines)

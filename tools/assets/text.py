@@ -1,52 +1,7 @@
-"""Game text: the executable's and overlays' message tables as editable JSON.
-
-Each text unit unpacks to TEXT/<unit>.json under disc/, one line per message, with strings decoded from Shift-JIS
-(code page 932) to UTF-8. A byte or pair that does not survive that round trip is written «81AD». The
-game's control codes stay as text: #0 is the player's name, and #R, #W, and the like change the colour. Tables
-and units ending in p are Japanese. Packing writes <unit>_text.inc, the include src/source/<unit>.cpp builds its
-tables from.
-
-Message units hold ccEvMsgData: a mode, a speaker, and three lines. ccMessage::SetMsg reads exactly three lines,
-each ended by NUL, so unused lines are empty strings.
-
-  strmsg   cutscene subtitles, listed by evStrMsgTbl and evStrMsgTblp in strmsg.cpp
-  evmsg    event dialogue: static message tables, each group followed by its evMsgTbl pointer table
-  msgtbl   GCMN's field, item, and character messages, with the pointer tables that list them
-
-Pointer tables appear in the JSON as {"pointers": [table names]}; a table listing pointer tables is
-ccEvMsgData**. In msgtbl, a pointer table is recognised by every word being zero or the start of a table.
-
-Mail units (mailtbl, mailtblp in DESKTOP) hold replies (ccReMailData) and mails (ccMailData). A body is its
-lines, each ended by NUL (the compiler's terminator ends the last); its line count is stored beside it. A mail
-offers up to two replies, given as indexes into the reply table: the source initialises them from it, so the
-compiler copies them at start-up in the unit's static initialiser, which unpacking reads them from.
-
-Board units (bbsmsg, bbsmsgP in TOPPAGE) hold message-board posts (ccBBSMsgList: a date index, title, poster,
-and body like a mail's) and threads (ccBBSThreadList: a title, the index of the thread's first post, and its
-post count).
-
-String units (menumsg and loaddisp in the executable; spcchat and rtownnpc in GCMN) hold arrays of strings and single
-strings: menu labels and help, party members' chat, and the town players' speech bubbles. rtownnpc's chat tables
-are static and sit among its other data; only they are generated. A string with embedded NULs is a list of its lines. Objects small
-enough for the small data section land there, as the compiler places them; the JSON lists every object in source
-order, recovered by taking next whichever object first uses the next string in the retail layout.
-
-Parameter units (itemtbl, equiptbl, skilltbl, enemytbl, bosstbl, npctbl, gimtbl in GCMN; chartbl in DEMO; srdata in
-DESKTOP) hold arrays of classes whose names, models, and descriptions sit among stats, item codes (four-character
-constants such as 'R000'), prices, and pointers to entry functions, messages, and animations. Every field is kept by its DWARF name.
-
-Mixed units (book in GCMN and world_man in the executable) preserve the original order of strings,
-messages, reward tables, and world-generation records. Book messages have four string slots; their chain
-pointers name another message in the same unit. Layouts and declaration order are in table_units.py.
-
-Retail strings sometimes carry extra NULs that the game never reads but that keep each string's size, which
-MWCC aligns to 16 bytes from 16 bytes up and to 8 below. Unpacking recovers them from the retail layout:
-messages get extra empty lines after the three, and mail bodies a "pad" count.
-"""
+"""Executable and overlay text and parameter tables as TEXT/<unit>.json, and the <unit>_text.inc they build from."""
 import json
 import re
 import struct
-from pathlib import Path
 
 from elftools.elf.elffile import ELFFile
 
@@ -61,9 +16,8 @@ GENERATED = '// tools/assets/assets.py regenerates this file.'
 
 
 class Unit:
-    """A message unit's tables: from its first table up to the first symbol after them. Message tables are static
-    in units marked so; tables whose names start with the pointer prefix (or, with True, that hold only table
-    addresses) are pointer tables."""
+    """A message unit: tables from first up to the symbol after; pointers names the pointer-table prefix, or True to
+    detect them."""
     kind = 'messages'
 
     def __init__(self, first, after, header, static=False, pointers=None, overlay=None):
@@ -97,17 +51,13 @@ class StringUnit:
 
 
 class ParamUnit:
-    """Arrays of a parameter class whose fields mix strings with numbers, given as (name, field) pairs: 's' a
-    string, 'aN' a string in a char[N], 'i' an int, 'c' an int given as a four-character code, 'h' a short, 'f' a
-    float, 'p' a pointer to a symbol (a function by its unmangled name), 'xN' N bytes of the compiler's alignment
-    padding, 'z' an int member the header declares over a gap the DWARF leaves (always zero), a (field, count) tuple
-    an array, and a list of pairs a member class. A table is a name, or (name, class, fields) when it differs from the
-    unit's. externs gives the declaration of each symbol a pointer field (by its dotted path) may name, or None
-    for a table defined earlier in the unit."""
+    """Arrays of a parameter class. Fields are (name, kind): 's' string, 'aN' char[N], 'i' int, 'c' four-character
+    int, 'h' short, 'f' float, 'p' symbol pointer, 'xN' padding bytes, 'z' zero int over a DWARF gap, (kind, n) an
+    array, a list a member class. externs maps a pointer field's path to the declaration it needs (None: an earlier table)."""
     kind = 'params'
 
     def __init__(self, cls, fields, tables, header, overlay, externs=None, literal_boundary=True):
-        # Whether the unit's last string is padded up to the next object, as when function literals follow it.
+        # Pad the last string up to the next object.
         self.literal_boundary = literal_boundary
         self.tables = [(t, cls, fields) if isinstance(t, str) else t for t in tables]
         self.header, self.overlay, self.externs = header, overlay, externs or {}
@@ -121,7 +71,6 @@ class MixedUnit:
         self.declarations = declarations
         self.tables = [(name, cls, table_units.SCHEMAS[cls]) for name, cls, _ in declarations]
         self.overlay = overlay
-        # Function literals follow these table literals in the same TU; they constrain their own alignment.
         self.literal_boundary = False
 
 
@@ -283,8 +232,7 @@ UNITS = {
 }
 
 
-# A byte or pair Shift-JIS cannot decode, such as the game font's own glyph 81 AD, is written «81AD». Neither
-# guillemet is in code page 932, so no editable string can contain one otherwise.
+# Bytes Shift-JIS cannot decode, written «81AD»; guillemets are not in code page 932.
 GLYPH = re.compile(r'«([0-9A-F]{2}(?:[0-9A-F]{2})?)»')
 
 
@@ -311,8 +259,6 @@ def decode(raw):
 
 
 def encode(value, where):
-    if isinstance(value, dict):  # older trees
-        return bytes.fromhex(value['hex'])
     out = b''
     for index, part in enumerate(GLYPH.split(value)):
         if index % 2:
@@ -370,10 +316,8 @@ class Literals:
             literal[2].append(holder)
 
     def place(self, end=None):
-        """Give each paddable literal the size that reproduces the retail layout. A literal's size decides its
-        own alignment as well as where the next one lands, so find every feasible size from the end, then take
-        the smallest from the start; holders receive the number of extra NULs. Given the next object (its address
-        and alignment), the last literal must also reach it."""
+        """Pad each paddable literal to reproduce the retail layout, the last one reaching the next object if given;
+        holders receive their extra NUL counts."""
         ordered = sorted(self.entries.values(), key=lambda literal: literal[0])
         feasible = [None] * len(ordered)
         for index in range(len(ordered) - 1, -1, -1):
@@ -929,10 +873,6 @@ def include_params(unit, name, tables):
 def pack(src, include_path):
     for name, unit in UNITS.items():
         path = src / 'TEXT' / f'{name}.json'
-        if unit.kind == 'mixed' and not path.exists():
-            retail = Path('include/source', f'{name}_text.inc')
-            write_include(include_path / 'source' / f'{name}_text.inc', retail.read_text().splitlines())
-            continue
         tables = json.loads(path.read_text())
         writer = {'mail': include_mail, 'board': include_board, 'strings': include_strings, 'params': include_params, 'mixed': include_mixed}.get(unit.kind, include_messages)
         lines = writer(unit, name, tables)

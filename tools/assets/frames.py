@@ -1,19 +1,4 @@
-"""Cutscene frame streams and their audio.
-
-A streamed CCS file (STREAM/*.tmp) has a Frame chunk after its setup chunks, then every frame's chunks to the
-end of the file: F_Top (frame number), camera, lights, object transforms, materials, morph weights, and F_Pcm
-audio. ccs.json keeps the Frame chunk and refers to:
-
-  frames.json   one line per chunk after Frame. F_Top is {"frame": n}; F_Pcm is {"pcm": blocks} with its audio
-                in audio.wav. Recovered frame records have {"type": name, "fields": {...}}. Others retain
-                {"type": name, "v": [words]}, each word an integer or an ordinary float32.
-  audio.wav     16-bit stereo at 48 kHz: the Pcm setup chunk's samples, then each F_Pcm chunk's in order.
-
-Audio is stored in blocks of 256 samples per channel, left and right alternating. The Pcm chunk holds
-{0, 0x11000, blocks per channel, 256} and F_Pcm {0, 18 << 16 | blocks per channel, 256}; a cutscene plays
-about 1,600 samples per channel per frame (30 frames per second), so F_Pcm chunks hold 6 or 7 blocks.
-Changing the audio's length is not supported: each chunk takes the same number of blocks back.
-"""
+"""Cutscene frame streams (frames.json) and their audio (audio.wav)."""
 import json
 import math
 import struct

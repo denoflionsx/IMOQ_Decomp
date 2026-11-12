@@ -1,8 +1,4 @@
-"""Named frame payloads shared by streamed frames and embedded Anime chunks.
-
-Flag-controlled components retain the stored flag word; packing updates presence bits from the named
-fields. Other flags, packed colors, unknown note parameters, and alignment bytes are preserved.
-"""
+"""Named frame records shared by frame streams and Anime chunks."""
 import struct
 
 from chunks import pad4

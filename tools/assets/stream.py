@@ -1,14 +1,4 @@
-"""STREAM: cutscene archives of gzip CCS files and the executable's STREAMDATA tables.
-
-STR1.BIN and STRCMN.BIN hold the Japanese-voice cutscenes, STR1E.BIN and STRCMNE.BIN the English ones. Each
-is a run of gzip members, each padded to a sector with 0xFF. A cutscene is usually two members: <name>e.tmp
-(models, textures, and setup) and <name>.tmp (streamed frames). English members whose payload matches the
-Japanese member of the same name are unpacked once, under the Japanese file.
-
-STREAM/streams.json keeps the members of each file with their retail offsets, and the retail strtbl and
-strtblp tables. Packing lays the members out again and rewrites every table entry that points at a member,
-so the tables need no hand editing; entries for other volumes' files are kept as they are.
-"""
+"""STREAM cutscene archives and the strtbl/strtblp tables that point into them."""
 import hashlib
 import json
 import struct

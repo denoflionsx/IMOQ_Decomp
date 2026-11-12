@@ -1,11 +1,4 @@
-"""Rebuild the disc image from the retail layout and the built files.
-
-The image is ISO 9660 with 2,048-byte sectors: the PlayStation system area, volume descriptors, path tables,
-and directories come before the first file, and files follow contiguously in a fixed order. Unpacking keeps
-everything outside the file data verbatim (iso/header.bin and iso/tail.bin) and records each file's directory
-record in iso/layout.json. Packing writes the files in the same order, moving later files when one grows, and
-patches their directory records and the volume size. The game opens files by path, so moved files still load.
-"""
+"""The ISO 9660 disc image: retail layout around repacked files."""
 import json
 import struct
 from pathlib import Path

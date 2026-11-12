@@ -1,10 +1,4 @@
-"""CCS Hit chunks as editable collision triangles, preserving the unused second vertex block.
-
-The runtime decoder reads a header (id, parent model, group count, padding, total vertex count), then
-per-group vertex counts and attributes. Each group contains two blocks of float32 XYZ vertices. The
-first block supplies the collision triangles; the second is read and discarded by the retail decoder.
-Both blocks are kept per triangle so edits can add or remove triangles without losing their pairing.
-"""
+"""Hit chunk payloads as JSON triangles, each keeping its unused second vertex block."""
 import math
 import struct
 

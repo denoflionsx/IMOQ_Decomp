@@ -1,33 +1,4 @@
-"""Edit CCS models and animations in Blender through glTF.
-
-export: <CCS folder>/blender/<file>.gltf (+ .bin) with a node per scene object in its hierarchy at its rest pose,
-        one mesh per model (named after its models/*.json) under its object, materials with copies of the folder's
-        texture PNGs embedded, and one animation per animations/*.json with each object controller's keys at 30 frames per second.
-import: rebuild the models/*.json whose triangles changed and the object controller tracks whose motion changed;
-        unchanged models and tracks keep their exact data.
-
-Animation: the runtime interpolates positions and scales linearly and turns between rotation keys by the shortest
-rotation (ccAnmCtrlRot_Set steps along each key-to-key axis-angle), which is glTF's LINEAR slerp, so keys export
-as stored. Absent tracks are the runtime's defaults (no translation or rotation, unit scale). Importing compares
-each track's motion at every played frame and key with what the JSON gives; changed tracks take the glTF's keys
-when they fall on whole frames and one key per frame otherwise, with Euler angles chosen nearest the previous key.
-Material, light, alpha, and per-frame records stay JSON only.
-
-glTF is Y-up in metres; the game is Z-up, so a game vertex (x, y, z) is exported as (x, z, -y), and 1 game unit
-is 1 cm. Positions are quantized back to the model's 16-bit grid (scale / 4096), normals to signed bytes of
-length 64, colours to bytes (exported as value / 255), and UVs to 1/256ths. Triangles are restripped: a vertex with
-flag 1 restarts a strip, flag 0 closes a triangle with the two before it, and winding alternates along a strip.
-
-Model kinds:
-  rigid    one primitive per part.
-  morph    a morph-target model becomes a shape key of the rigid model it deforms (same parts, materials, vertex
-           counts, and strip flags), named after its JSON. Targets whose base is in another file are not exported.
-  shadow   a mesh with the material 'shadow', at the object that names it as its shadow.
-  skinned  a skin over the clump that holds the model's object, in the same rest pose (frame 0 of the first
-           animation driving each node). Rigid parts follow one bone and use the material m<id>p<part>_<name>, so
-           Blender keeps them apart; the skinned part uses m<id>_<name> with up to two weights per vertex.
-           Importing converts world positions back to bone-local ones with the same pose; bone edits are ignored.
-"""
+"""Export CCS folders to glTF for Blender, and import edited models and object animation tracks."""
 import base64
 import json
 import math
@@ -136,9 +107,7 @@ def local_matrix(position, rotation, scale):
 
 
 def first_pose(payload):
-    """{object id: (position, rotation, scale)} from the first value of each object controller in an Anime
-    payload; missing tracks are None. Controllers hold three bits per track: 1 is one value, 2 a count of
-    {frame, value} keys."""
+    """{object id: (position, rotation, scale)} from each object controller's first values; missing tracks are None."""
     size = struct.unpack_from('<I', payload, 8)[0]
     position, stop, pose = 12, 12 + size * 4, {}
     while position < stop:
@@ -341,9 +310,7 @@ class Folder:
         self._pose, self._world = None, {}
 
     def pose(self):
-        """{object name: first values} from every animation in file order. An animation drives its own object
-        entries, linked to scene objects by name; field and area files animate each prop separately, so every
-        animation contributes the objects it drives, and the first to drive an object wins."""
+        """{object name: first values} over all animations in file order; the first to drive an object wins."""
         if self._pose is None:
             self._pose = {}
             for path in self.animations:
@@ -377,7 +344,7 @@ class Folder:
         return [self.name(node) if counts[self.name(node)] == 1 else f'{self.name(node)}#{i}' for i, node in enumerate(nodes)]
 
     def objects(self):
-        """Every scene object: those with Obj chunks, their parents, and clump nodes, in id order."""
+        """One node per scene object at its rest pose; mirrored nodes are flipped along X (see Folder.mirrored)."""
         found = set(self.parents) | {p for p in self.parents.values() if p} | {n for nodes in self.clumps for n in nodes}
         return sorted(found)
 
@@ -407,9 +374,7 @@ class Folder:
         return names
 
     def tracks(self, path):
-        """[(object, {'translation'|'rotation'|'scale': [(frame, glTF value)]})] for an animation's object controllers,
-        in glTF space under the exported hierarchy. Absent tracks are the runtime's defaults: no translation or
-        rotation, unit scale."""
+        """[(object, {path: [(frame, glTF value)]})] for an animation's object controllers, defaults filled in."""
         anim = json.loads(path.read_text())
         by_name = {}
         for obj in self.objects():
@@ -557,9 +522,7 @@ class Writer:
             node['translation'], node['rotation'], node['scale'] = translation, rotation, scale
 
     def animations(self):
-        """A glTF animation per Anime chunk, named after its JSON, with each object controller's keys as stored:
-        the runtime interpolates positions and scales linearly and turns between rotation keys the short way,
-        as glTF's LINEAR sampler does. Material, light, alpha, and per-frame records stay JSON only."""
+        """A glTF animation per Anime chunk, with object controller keys as stored."""
         for path in self.folder.animations:
             if path.suffix != '.json':
                 continue
@@ -610,11 +573,10 @@ class Writer:
         if key not in self.material_index:
             folder = self.folder
             label = 'shadow' if identifier is None else f'm{identifier}{"" if part is None else f"p{part}"}_{folder.name(identifier)}'
-            # The game draws both faces of its strips, so Blender must not cull back faces.
+            # Strips wind both ways; the game draws both faces.
             entry = {'name': label, 'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': 1}, 'doubleSided': True}
             image = folder.textures.get(folder.materials.get(identifier))
-            # The game alpha-tests textures against their aref (0x80 is opaque), so see-through pixels are cut out at
-            # aref / 128; textures without a reference, translucent materials, and shadows blend.
+            # The GS alpha-tests against aref (0x80 opaque); unreferenced, translucent, and shadow materials blend.
             alphas = self.texture_alphas(image) if image else {255}
             aref = folder.texture_aref.get(folder.materials.get(identifier), 0)
             if identifier is None or folder.material_alpha.get(identifier, 1.0) < 1:
@@ -846,9 +808,8 @@ def node_matrix(node):
 
 
 def skin_matrices(gltf, buffers, skin):
-    """Per joint, the matrix taking a vertex from mesh space to its bind-pose world position (joint world times
-    inverse bind matrix). Blender folds the armature's transform into these, so positions are only meaningful
-    through them."""
+    """Per joint, the mesh-to-world matrix (joint world times inverse bind). Blender folds the armature's transform
+    into these."""
     parents = {child: index for index, node in enumerate(gltf['nodes']) for child in node.get('children', [])}
     cache = {}
 

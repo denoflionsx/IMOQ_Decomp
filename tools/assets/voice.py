@@ -1,16 +1,6 @@
-"""Voice banks: VOICE/*.BIN and VOICE_E/*.BIN.
-
-A bank is headerless 16-bit PCM at 48 kHz; BGM.BIN is stereo with interleaved samples. GCMN's seWavTbl and
-voicetbl tables give each line's byte offset and size. Banks those tables describe unpack to one WAV per line,
-with <bank>.json recording each line's offset and the fill between lines; other banks unpack whole.
-VOICE/seWavTbl.json and VOICE/voicetbl.json list every table's lines by file name.
-
-Packing puts lines back at their offsets (sector aligned on the disc), moving later lines when one grows, and
-regenerates seWavTbl.inc and voicetbl.inc for src/source/seWavTbl.cpp and voicetbl.cpp from where each line lands.
-"""
+"""Voice banks as one WAV per line, and the seWavTbl/voicetbl includes that locate the lines."""
 import json
 import struct
-from pathlib import Path
 
 from elftools.elf.elffile import ELFFile
 
@@ -157,11 +147,7 @@ def pack(src, out, include=None):
                 lines.append(f'    {{ 0x{offset:X}, {size} }},')
             lines += ['};', '']
         write_include(include / 'source' / 'seWavTbl.inc', lines)
-        voicetbl = src / 'VOICE' / 'voicetbl.json'
-        if voicetbl.is_file():
-            lines = voicetbl_include(json.loads(voicetbl.read_text()), placed)
-        else:  # older trees, which keep these banks whole, use the bundled retail include
-            lines = Path('include/source/voicetbl.inc').read_text().splitlines()
+        lines = voicetbl_include(json.loads((src / 'VOICE' / 'voicetbl.json').read_text()), placed)
         write_include(include / 'source' / 'voicetbl.inc', lines)
 
 

@@ -1,12 +1,4 @@
-"""Anime chunk payloads as editable JSON, and back to identical bytes.
-
-An Anime payload holds its object id, a frame count, and a word count, then a nested chunk stream:
-object, material, and light controllers, then per-frame chunks, each frame introduced by F_Top. An object controller
-names an object and has four tracks: position (x, y, z), rotation (Euler degrees, applied Z, then Y, then X),
-scale (x, y, z), and alpha. Material controllers hold U/V; lights hold transform, packed color, intensity,
-and attenuation/cone tracks. Tracks are absent, fixed values, or keys of {frame, values}. Named frame
-records use frame_chunks.py; unsupported records keep their payload as hex.
-"""
+"""Anime chunk payloads as JSON: named controller tracks and frame records."""
 import math
 import struct
 

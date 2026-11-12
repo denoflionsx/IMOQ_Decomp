@@ -5,9 +5,8 @@ WIDTH = 120
 
 
 def dumps(value, inline=None):
-    """value as JSON ending in a newline. A list or object is written on one line when it fits in WIDTH columns
-    or sits inline levels deep (records such as messages stay whole however long); otherwise each member gets a
-    line of its own. Text is written as UTF-8, not \\u escapes."""
+    """value as JSON: a container on one line when it fits in WIDTH or is inline levels deep, else one member per
+    line."""
     def emit(item, level):
         flat = json.dumps(item, ensure_ascii=False)
         if not isinstance(item, (list, dict)) or not item or level == inline or level + len(flat) <= WIDTH:

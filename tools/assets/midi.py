@@ -1,17 +1,4 @@
-"""Sony SQ sequences and standard MIDI files.
-
-An SQ file is a Vers chunk, a Sequ chunk, and a Midi chunk holding one sequence: a data offset, the resolution in
-ticks per quarter note, and a MIDI event stream. The stream differs from a standard MIDI track in two ways. A
-note-off carries only its key. And an event whose last data byte has its top bit set is followed by the next event
-with no delta time (a delta of zero). Under running status a one-byte event cannot carry that flag, as its byte
-would read as a status byte. The game's sequences also write other zero deltas out, with no rule the events show,
-so each sequence records which (its explicit zeros); they apply while its events are unchanged. A meta event ends
-running status; channel events otherwise use it.
-
-Sequences unpack to format 0 MIDI files at their own resolution. Packing takes format 0 or 1 files: tracks are
-merged, note-off velocities dropped, and meta events other than tempo and the end of track left out, as the
-game's sequences have no others.
-"""
+"""Sony SQ sequences as standard MIDI files."""
 import hashlib
 import struct
 
@@ -46,9 +33,7 @@ def chunk(tag, body):
 
 
 def parse_sq(data):
-    """(resolution, events, explicit zeros) from an SQ file. An event is (delta, status, data): a meta event has
-    status 0xFF and data of its type and contents; a note-off's data is its key alone. The explicit zeros are the
-    events whose zero delta is written out where it could have been implied."""
+    """(resolution, events, explicit zeros) from an SQ file; events are (delta, status, data)."""
     if data[:8] != b'IECSsreV' or data[16:24] != b'IECSuqeS' or data[48:56] != b'IECSidiM':
         raise ValueError('not an SQ sequence')
     midi = 48

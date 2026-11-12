@@ -1,31 +1,6 @@
-"""Item, shop, trade, and enemy lists in the executable and GCMN.
-
-An item is stored as (category << 16) | index. Categories 0-5 are the six weapon classes, 6-9 head, body, arm,
-and leg equipment, and 10-15 the item tables R, D, U, X, T, and E; the item and equipment tables give each
-entry the code of its category's letter and its index, such as 'R012' or 'H003'. TEXT/<unit>.json writes every
-entry as that code followed by the entry's name; only the code is read back, and the name is a label refreshed
-by unpacking. Item stacks (ccItemList) write their count after the code, as 'R000 x5 <name>'. Enemies are
-indices into enemyTbl, written as '130 <name>'. An empty slot (-1) is null. Pointer lookups list the arrays
-they select by name.
-
-  trapitemlist  menu.cpp's AreaItem picks a list by server (and field attribute), then reads one of its 130
-                codes by area level, floor, and a 0-4 roll; DangerItemBoxList for trapped chests, SukaItemBoxList
-                for Suka boxes.
-  itemlist      the same, for ordinary chests (ItemBoxList) and time idols (idolItemList, idolSubItemList).
-  enelist       entctrl.cpp registers enemies from ccEnemyListInfo[server][field attribute], reading its list
-                from an index set by area level; each list's length is written as its count.
-  shoplist      the items, equipment, and magic each town's shops sell.
-  charitem      the player's starting items and key items, and each party character's (by ID) items.
-  tradelst      party characters' (spc) and town characters' (npc) trade rates and offers, and the town player
-                trades the book records (tpcTradeList).
-  fetbl         each list holds one equipment category's indices in fountain rank order, and feTbl selects a
-                list by category.
-
-Packing regenerates <unit>_tables.inc in each unit's declaration order.
-"""
+"""Item, enemy, shop, trade, and fountain lists as TEXT/<unit>.json, and the <unit>_tables.inc they build from."""
 import json
 import struct
-from pathlib import Path
 
 from elftools.elf.elffile import ELFFile
 
@@ -41,8 +16,8 @@ NAME_TABLES = [(f'equipmentWeapon{i}Tbl', 72) for i in range(1, 7)] + [
 ENEMY_SIZE = struct.calcsize('<' + field_format(ENEMY_FIELDS))
 GENERATED = '// tools/assets/assets.py regenerates this file from disc/.'
 # Declarations are (name, kind, static, shape, category): shape lists the array's dimensions.
-# Kinds: 'item' packed item codes, 'equipment' equipment indices of category, 'enemy' enemy indices, 'stack'
-# ccItemList, 'trade' ccTradeList, 'short' plain numbers, 'lookup' a pointer per array, 'enemylist' ccEnemyList.
+# Kinds: item (packed code), equipment (index in category), enemy, stack (ccItemList), trade (ccTradeList),
+# short, lookup (array pointers), enemylist (ccEnemyList).
 CTYPES = {'item': 'int', 'equipment': 'short', 'enemy': 'int', 'stack': 'ccItemList', 'trade': 'ccTradeList', 'short': 'short',
           'enemylist': 'ccEnemyList'}
 ELEMENT_SIZES = {'item': 4, 'equipment': 2, 'enemy': 4, 'stack': 4, 'trade': 8, 'short': 2, 'lookup': 4, 'enemylist': 8}
@@ -281,9 +256,5 @@ def brace(row):
 
 def pack(src, include_path):
     for unit in UNITS:
-        path = src / 'TEXT' / f'{unit}.json'
-        if path.exists():
-            lines = include(unit, json.loads(path.read_text()))
-        else:  # older trees use the bundled retail include
-            lines = Path('include/source', f'{unit}_tables.inc').read_text().splitlines()
+        lines = include(unit, json.loads((src / 'TEXT' / f'{unit}.json').read_text()))
         write_include(include_path / 'source' / f'{unit}_tables.inc', lines)

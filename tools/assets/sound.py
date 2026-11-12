@@ -1,25 +1,4 @@
-"""Sound banks: DATA/SNDDATA.BIN.
-
-The file is 79 banks in a row, each starting on a sector: an HD header, the bank's SQ sequences (none to three),
-0xFF fill to the next sector, then the BD body of ADPCM samples, filled with 0xFF to the next sector. snddtbl's
-SQ_LOAD tables give each bank's offset and the sizes of its header, sequences, and body; commseTbl gives the shared
-sound effect bank's.
-
-An HD header is a Vers chunk, a Head chunk (the header and body sizes and where the other chunks start), and four
-indexed chunks: Vagi (each sample's offset in the body, its rate, and whether it loops), Smpl, Sset, and Prog. An
-indexed chunk is its last index, an offset table (-1 for an empty slot), and its entries in order.
-
-Banks unpack to DATA/SNDDATA/<bank>/, named after the first table entry that loads them (commse for the shared
-bank): one WAV per sample, one MIDI file per sequence (midi.py), and bank.json with the Smpl, Sset, and Prog
-entries as hex. A WAV keeps its loop in a smpl chunk and its blocks' filter and shift bytes in a vagh chunk;
-while its samples still match them it packs back to its retail blocks, and otherwise (sound editors drop the
-chunk) it is encoded afresh (adpcm.py).
-
-DATA/SNDDATA/SNDDATA.json lists the banks in file order and every declaration in snddtbl, which packing regenerates
-as snddtbl_tables.inc from where each bank lands. An SQ_LOAD entry names its bank and which of the bank's sequences
-fills each of its three slots (an empty slot takes no space), or is null (all -1) or 0 (all zero). One retail entry
-loads more body than its bank holds; bdExtra keeps the difference.
-"""
+"""DATA/SNDDATA.BIN sound banks: WAV samples, MIDI sequences, and snddtbl_tables.inc."""
 import json
 import struct
 from array import array

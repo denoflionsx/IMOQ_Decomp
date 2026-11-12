@@ -1,9 +1,4 @@
-"""Tables read from the retail executable, and the generated includes that replace them.
-
-Unpacking reads each table by symbol from iso/SLUS_202.67, as the game's loaders do. Packing writes the
-regenerated tables as includes under the include path given to `pack --tables`; with include/, compiling
-the executables as usual makes them match the packed files.
-"""
+"""Reading the retail executable and overlays by symbol, and writing generated includes."""
 import struct
 
 from elftools.elf.elffile import ELFFile

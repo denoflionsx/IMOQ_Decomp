@@ -1,14 +1,4 @@
-"""Sony SPU ADPCM (VAG data), as sound banks hold their samples.
-
-A block is 16 bytes: a filter and shift byte, a flag byte, and 28 four-bit samples. Each sample is its nibble scaled
-by the shift plus a prediction from the two before it. The game's samples begin with a silent block; a looped sample
-flags its blocks 2, with 6 at the loop start and 3 on its last block, and any other sample flags its last block 1
-and is followed by a fixed end block. Only the first block of a looped sample is flagged 0.
-
-Decoding loses nothing a nibble holds: given the filter and shift of every block, the samples give the nibbles back,
-so a sample's filter and shift bytes are enough to rebuild its retail blocks from its WAV. Where a decoded value was
-clamped, more than one nibble gives it, so those blocks are kept whole.
-"""
+"""Sony SPU ADPCM blocks. Decoding is lossless given each block's filter and shift, so retail blocks rebuild exactly."""
 from array import array
 
 FILTERS = ((0, 0), (60, 0), (115, -52), (98, -55), (122, -60))

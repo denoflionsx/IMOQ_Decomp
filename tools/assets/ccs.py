@@ -1,20 +1,4 @@
-"""Unpack CCS files into editable folders and pack them back to identical bytes.
-
-A CCS folder holds ccs.json, which lists the file's chunks in order, plus:
-
-  textures/<TEX name>.png        indexed image with its palette; mip levels as <name>.mip<n>.png
-  palettes/<CLT name>.png        palettes no texture in the file uses, as a 1-pixel-high image
-  models/<MDL name>.json         Model chunks: parts with one line per vertex (see model.py)
-  collisions/<HIT name>.json     collision groups and paired triangle vertex blocks (see collision.py)
-  animations/<ANM name>.json     Anime chunks: object controller tracks and frame chunks (see animation.py)
-  frames.json, audio.wav         a cutscene's frame stream and its audio (see frames.py); short streams
-                                 without audio stay in ccs.json as the Frame chunk's "stream"
-  other.bin                      remaining chunks, referenced by offset and size (none on the retail disc)
-
-The header (file name, version, frame count, scene sizes), objects, materials, clumps, and dummy positions are
-decoded into ccs.json fields; object references are indices into the Index chunk's object list, which ccs.json
-also holds. Palette alpha uses the PS2 range, where 0x80 is opaque; PNG alpha rescales it to 0-255.
-"""
+"""CCS files as editable folders (ccs.json, PNGs, model/animation/collision JSON), packed back byte for byte."""
 import json
 import math
 import struct
@@ -390,7 +374,7 @@ def pack(directory):
             fields = [entry[k] for k in ('object', 'parent', 'model', 'shadow') if k in entry]
             payload = struct.pack(f'<{len(fields)}I', *fields)
         elif kind == 0x0200:
-            crop = entry['extra'] if 'extra' in entry else entry['crop_u'] | (entry['crop_v'] << 16)
+            crop = entry['crop_u'] | (entry['crop_v'] << 16)
             payload = struct.pack('<IIfI', entry['material'], entry['texture'], entry['alpha'], crop)
         elif kind == 0x0900:
             payload = struct.pack(f'<II{len(entry["nodes"])}I', entry['clump'], len(entry['nodes']), *entry['nodes'])

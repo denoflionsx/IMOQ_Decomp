@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
 """Unpack the disc's game data into editable files and pack them back.
 
-  unpack   iso/disc (and iso/game.iso) -> disc/   editable tree; see docs/assets.md
-  pack     disc/ -> build/disc/                    identical to the retail files when nothing was edited
+  unpack   iso/disc (and iso/game.iso) -> disc/
+  pack     disc/ -> build/disc/; --tables include and --fonts assets/main/vu update the executables' sources
   check    compare build/disc/ with config/disc.sha1
-  image    build/disc/ and compiled executables (build/ by default) -> build/game.iso
-  blender  CCS folders (all under disc/ by default) -> <folder>/blender/<file>.gltf; packing imports the edits
+  image    build/disc/ and the compiled executables -> build/game.iso
+  blender  CCS folders -> <folder>/blender/<file>.gltf; packing imports the edits
 
-Run from the repository root after tools/setup.py, with the full disc extracted to iso/disc/. The executables
-are code: pack --tables writes the regenerated tables they include (pass include to update the source), and
-pack --fonts the font sheets they link; compile them as usual, then build the image from the compiled files.
+See docs/assets.md.
 """
 import argparse
 import hashlib
@@ -80,9 +78,8 @@ def pack(src, out, include=None, fonts=None):
 
 
 def executable(retail, linked, output):
-    """The executable for the image. When the main load image keeps its retail size, it replaces the retail ELF's
-    main section, so symbols and debug data are kept and an unedited build matches the retail file. Otherwise
-    (edited text changes its size) the linker's own ELF is used, provided main still ends before the overlays."""
+    """The image's executable: the retail ELF with the built main section when its size is unchanged, else the
+    linker's ELF, provided main still ends before the overlays."""
     with open(retail, 'rb') as file:
         section = ELFFile(file).get_section_by_name('main')
         offset, size = section['sh_offset'], section['sh_size']

@@ -1,8 +1,4 @@
-"""Named CCS setup records, following ccStream's recovered Decode_* loaders.
-
-Object numbers refer to the CCS Index. Flags and padding retain their stored values;
-unknown bit meanings are not inferred. Variable records derive their counts when packed.
-"""
+"""Named CCS setup records, as the Decode_* loaders read them."""
 import math
 import struct
 

@@ -1,13 +1,4 @@
-"""Gzip members and DATA/DATA.BIN.
-
-Every compressed file on the disc is a gzip member that records its file name and time. GNU gzip 1.2.4 at
-level 6 reproduces all of them (gzip 1.14 differs in the final bytes of some), so packing compresses with the
-copy tools/setup.py builds and restores each member's original header fields.
-
-DATA.BIN holds 19 categories of gzip CCS files, each file and category sector aligned and zero padded, laid out
-in the order of the executable's FILEDATA tables. DATA/DATA.BIN.json keeps the categories, their files, and
-each member's gzip header; packing regenerates datatbl_files.inc and datatbl_offsets.inc from the new layout.
-"""
+"""Gzip members (compressed with the pinned GNU gzip 1.2.4) and DATA/DATA.BIN with its datatbl includes."""
 import json
 import struct
 import subprocess

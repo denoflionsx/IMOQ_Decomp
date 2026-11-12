@@ -1,18 +1,4 @@
-"""Model chunk payloads as editable JSON, and back to identical bytes.
-
-A Model chunk holds its object id, a scale, a kind, a part count, flags, a signed depth offset, and a
-reserved word, then its parts. Positions are signed 16-bit values; multiply by scale / 4096 for world units. Normals are signed
-8-bit x, y, z, then a strip flag: 0 closes a triangle with the two previous vertices. UVs are signed 16-bit
-values in 1/256ths of the texture. Kinds (low bit is a flag):
-
-  0x0    rigid: parent, material, vertices {position, normal, colour RGBA, UV}
-  0x4    skinned: parts are rigid {material, unknown, parent, position, normal, UV} except the last, which is
-         skinned when its weight count is non-zero: weights {bone-local position, joint word}, one normal
-         per weight, then UVs. Joint word: bone = word >> 10 (a clump node), bit 9 ends a vertex, the low
-         byte is the weight / 255, bit 8 means a single full weight.
-  0x8    shadow: positions and 32-bit index words
-  0x600  morph target: parent, material, vertices {position, normal}
-"""
+"""Model chunk payloads as JSON, one line per vertex."""
 import struct
 
 from chunks import pad4
@@ -79,11 +65,8 @@ def decode(payload):
 
 def encode(model):
     parts, base = model['parts'], model['kind'] & 0xFFFE
-    if 'unknown' in model:
-        header = struct.pack('<IfHHII', model['model'], model['scale'], model['kind'], len(parts), *model['unknown'])
-    else:
-        header = struct.pack('<IfHHHhI', model['model'], model['scale'], model['kind'], len(parts),
-                             model['flags'], model['depth_offset'], model['reserved'])
+    header = struct.pack('<IfHHHhI', model['model'], model['scale'], model['kind'], len(parts),
+                         model['flags'], model['depth_offset'], model['reserved'])
     out = bytearray(header)
 
     def put_positions(rows, padding):
