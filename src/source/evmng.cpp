@@ -881,7 +881,7 @@ static inline void SetRotSpeed(ccAI* ai, int sp)
 // Inferred character ID reader; the name is ours.
 static inline short CharacterIDOf(ccChar* character)
 {
-    return character->GetBaseParam()->id;
+    return character->base->id;
 }
 
 // Inferred inline API, following menu's protect-area writer.
@@ -1180,6 +1180,13 @@ static inline int BbsFlag(int th, int msg)
 static inline void SetBbsFlag(int th, int msg, int value)
 {
     SaveOf()->bbsList[th][msg] = value;
+}
+
+// Inferred pointer-based setter for the unread-post marks; the name is ours.
+static inline void MarkBbsFlag(int th, int msg, int value)
+{
+    char* flag = &SaveOf()->bbsList[th][msg];
+    *flag = value;
 }
 
 ccEvent::ccEvent()
@@ -2939,7 +2946,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (!BbsFlag(eos->thread, eos->msg)) {
-                    SetBbsFlag(eos->thread, eos->msg, 1);
+                    MarkBbsFlag(eos->thread, eos->msg, 1);
                 }
             }
             else if (lv > 0) {
@@ -2960,7 +2967,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (!BbsFlag(eos->thread, eos->msg)) {
-                    SetBbsFlag(eos->thread, eos->msg, 7);
+                    MarkBbsFlag(eos->thread, eos->msg, 7);
                 }
             }
             else if (lv > 0) {
@@ -3757,28 +3764,27 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 int i;
                 for (i = 0; i < g_entCtrl->gimNum; i++) {
                     if (lobj->entParam.id == 19) {
-                        break;
+                        goto found;
                     }
                     lobj = lobj->next;
                 }
-                if (i == g_entCtrl->gimNum) {
-                    ccEntryParamClear(&param);
-                    param.pos[0] = 10.0f * eos->px;
-                    param.pos[1] = 10.0f * eos->py;
-                    param.pos[2] = 10.0f * eos->pz;
-                    param.dirc[0] = 0.0f;
-                    param.dirc[1] = 0.0f;
-                    param.dirc[2] = 0.0f;
-                    param.type = 1;
-                    param.id = 19;
-                    param.area = 2;
-                    param.floor = eos->floor;
-                    param.block = eos->block;
-                    param.entRoot = 0;
-                    param.areaNum = game->GetDungeon();
-                    g_entCtrl->entryObject(&param, 1);
-                }
+                ccEntryParamClear(&param);
+                param.pos[0] = 10.0f * eos->px;
+                param.pos[1] = 10.0f * eos->py;
+                param.pos[2] = 10.0f * eos->pz;
+                param.dirc[0] = 0.0f;
+                param.dirc[1] = 0.0f;
+                param.dirc[2] = 0.0f;
+                param.type = 1;
+                param.id = 19;
+                param.area = 2;
+                param.floor = eos->floor;
+                param.block = eos->block;
+                param.entRoot = 0;
+                param.areaNum = game->GetDungeon();
+                g_entCtrl->entryObject(&param, 1);
             }
+        found:
             break;
         }
         case 0x2f: {
@@ -4390,7 +4396,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 if (ch) {
                     switch (game->GetArea()) {
                     case 0: {
-                        ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[eos->marker]);
+                        ccDummyPosRotChunk* dmy = (ccDummyPosRotChunk*)GetChunk(worldman->roottown->ccs, markerEvTbl[eos->marker]);
                         sceVu0CopyVector(ch->pos, dmy->pos);
                         sceVu0CopyVector(ch->dirc, dmy->rot);
                         break;
@@ -4445,10 +4451,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     rot[3] = 1.0f;
                     if (eos->chg) {
                         ccEntryObj* lo = (ccEntryObj*)ch;
-                        int p = eos->chg;
-                        if (p == 1) {
-                            p = 64;
-                        }
+                        int p = eos->chg == 1 ? 64 : eos->chg;
                         lo->grotDeg = eos->dirc;
                         lo->grotSpd = p;
                     }
@@ -4488,10 +4491,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         rot[3] = 1.0f;
                         if (eos->chg) {
                             ccEntryObj* lo = (ccEntryObj*)ch;
-                            int p = eos->chg;
-                            if (p == 1) {
-                                p = 64;
-                            }
+                            int p = eos->chg == 1 ? 64 : eos->chg;
                             lo->grotDeg = RAD2DEG(rot[2]);
                             lo->grotSpd = p;
                         }
@@ -4517,7 +4517,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 if (ch) {
                     switch (game->GetArea()) {
                     case 0: {
-                        ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[eos->marker]);
+                        ccDummyPosRotChunk* dmy = (ccDummyPosRotChunk*)GetChunk(worldman->roottown->ccs, markerEvTbl[eos->marker]);
                         sceVu0CopyVector(ch->pos, dmy->pos);
                         ch->ai->SetDircZ(RAD2DEG(dmy->rot[2]));
                         break;
@@ -4568,7 +4568,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 if (ch) {
                     switch (game->GetArea()) {
                     case 0: {
-                        ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[eos->marker]);
+                        ccDummyPosRotChunk* dmy = (ccDummyPosRotChunk*)GetChunk(worldman->roottown->ccs, markerEvTbl[eos->marker]);
                         sceVu0CopyVector(ch->pos, dmy->pos);
                         ch->ai->SetDircZ(RAD2DEG(dmy->rot[2]));
                         break;
