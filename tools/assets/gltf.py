@@ -236,9 +236,19 @@ def decompose(m):
     if determinant(m) < 0:
         scale[0] = -scale[0]
     axes = [[v / scale[c] for v in columns[c]] if abs(scale[c]) > 1e-12 else None for c in range(3)]
-    # A zero scale (a hidden object) leaves its axis free: complete the rotation from the others.
-    if sum(axis is None for axis in axes) > 1:
+    # A zero scale (a hidden object) leaves its axis free: complete the rotation from the surviving axes.
+    if sum(axis is None for axis in axes) == 3:
         axes = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+    elif sum(axis is None for axis in axes) == 2:
+        k = next(c for c in range(3) if axes[c] is not None)
+        a = axes[k]
+        helper = [1, 0, 0] if abs(a[0]) < 0.9 else [0, 1, 0]
+        dot = sum(x * y for x, y in zip(helper, a))
+        b = [h - dot * x for h, x in zip(helper, a)]
+        length = math.sqrt(sum(x * x for x in b))
+        b = [x / length for x in b]
+        axes[(k + 1) % 3] = b
+        axes[(k + 2) % 3] = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
     elif None in axes:
         c = axes.index(None)
         a, b = axes[(c + 1) % 3], axes[(c + 2) % 3]
@@ -331,6 +341,15 @@ class Folder:
                 for target, values in first_pose(payload).items():
                     self._pose.setdefault(self.name(target), values)
         return self._pose
+
+    def use_basis(self, path):
+        """Take each object's rest transform from an export's basis file instead of the animations, so geometry and
+        animation convert as they were exported even after an import rewrote the animations they came from."""
+        worlds = json.loads(path.read_text())['worlds']
+        self._world = {int(obj): [m[r * 4:r * 4 + 4] for r in range(4)] for obj, m in worlds.items()}
+
+    def basis(self):
+        return {'worlds': {str(obj): [c for row in self.world(obj) for c in row] for obj in self.objects()}}
 
     def world(self, obj):
         """An object's rest transform: its first animated pose, applied under its parent's."""
@@ -656,6 +675,8 @@ class Writer:
         out.mkdir(exist_ok=True)
         (out / f'{name}.bin').write_bytes(self.blob)
         (out / f'{name}.gltf').write_text(json.dumps(gltf, indent=1) + '\n')
+        # The rest transforms this export used; importing converts back with them (see Folder.use_basis).
+        (out / f'{name}.basis.json').write_text(json.dumps(self.folder.basis()) + '\n')
 
 
 def rigid_primitives(writer, model, morphs):
@@ -851,9 +872,11 @@ def normal_matrix(matrix):
 
 
 def skin_matrices(gltf, buffers, skin, rest):
-    """Per joint, the mesh-to-world matrix at the rest pose: the joint's world as export wrote it (rest, by node
-    name) times the file's inverse bind matrix. Posed joint nodes are animation, which import_animations reads, so
-    they do not move the mesh. Nodes above the joints that export did not write (Blender's armature) still apply."""
+    """Per joint, the mesh-to-world matrix at the rest pose. There every joint's rest world (as export wrote it,
+    found by node name) times its inverse bind matrix is the same matrix, so one from a joint with a regular rest
+    transform serves all: posed joint nodes are animation, which import_animations reads, and a collapsed bone
+    (zero scale) has no inverse to skin through. Nodes above the joints that export did not write (Blender's
+    armature) still apply."""
     nodes = gltf['nodes']
     world = node_worlds(nodes)
     parents = {child: index for index, node in enumerate(nodes) for child in node.get('children', [])}
@@ -863,18 +886,15 @@ def skin_matrices(gltf, buffers, skin, rest):
         inverse = [[[m[c * 4 + r] for c in range(4)] for r in range(4)] for m in read_accessor(gltf, buffers, entry['inverseBindMatrices'])]
     else:
         inverse = [IDENTITY] * count
-    out = []
     for j, index in enumerate(entry['joints']):
         name = re.sub(r'\.\d{3}$', '', nodes[index].get('name', ''))
-        if name not in rest:
-            out.append(matrix_multiply(world(index), inverse[j]))  # a joint export did not write keeps its pose
-            continue
-        above = index
-        while above in parents and re.sub(r'\.\d{3}$', '', nodes[parents[above]].get('name', '')) in rest:
-            above = parents[above]
-        armature = world(parents[above]) if above in parents else IDENTITY
-        out.append(matrix_multiply(matrix_multiply(armature, rest[name]), inverse[j]))
-    return out
+        if name in rest and abs(determinant(rest[name])) > 1e-9 and abs(determinant(inverse[j])) > 1e-9:
+            above = index
+            while above in parents and re.sub(r'\.\d{3}$', '', nodes[parents[above]].get('name', '')) in rest:
+                above = parents[above]
+            armature = world(parents[above]) if above in parents else IDENTITY
+            return [matrix_multiply(matrix_multiply(armature, rest[name]), inverse[j])] * count
+    return [matrix_multiply(world(index), inverse[j]) for j, index in enumerate(entry['joints'])]
 
 
 def rest_worlds(folder):
@@ -1298,6 +1318,8 @@ def import_(directory):
     stems = {Path(path).stem: path for path in folder.models}
     changed, rest = [], None
     for gltf_path in sorted((folder.directory / 'blender').glob('*.gltf')):
+        if gltf_path.with_suffix('.basis.json').is_file():
+            folder.use_basis(gltf_path.with_suffix('.basis.json'))
         gltf = json.loads(gltf_path.read_text())
         buffers = []
         for buffer in gltf['buffers']:
