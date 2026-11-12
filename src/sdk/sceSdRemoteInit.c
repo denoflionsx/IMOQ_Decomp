@@ -77,12 +77,14 @@ int sceSdRemote(int arg, ...)
     unsigned int mode;
     sceSifEndFunc callback = 0;
     int result;
+    // FAKEMATCH: reserves the retail 16-byte local frame slot.
+    int pad[4];
 
     va_start(args, arg);
     sbuff[0] = (unsigned int)sbuff;
     func = va_arg(args, unsigned int);
     out = &sbuff[1];
-    for (i = 5; i >= 0; i--) {
+    for (i = 0; i < 6; i++) {
         *out++ = va_arg(args, unsigned int);
     }
     va_end(args);
