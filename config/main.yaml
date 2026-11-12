@@ -197,7 +197,7 @@ segments:
   - [0x2bf80, c, sdk/sceCdGetError]
   - [0x2c018, c, sdk/sceCdStatus]
   - [0x2c0d0, c, sdk/sceCdStInit]
-  - [0x2c5b0, asm, sdk/_send_to_iop]
+  - [0x2c5b0, c, sdk/_send_to_iop]
   - [0x2d948, c, sdk/sceMcInit]
   - [0x2f1b0, c, sdk/sceMSIn_Init]
   - [0x2f448, c, sdk/abort]
@@ -331,7 +331,7 @@ segments:
   - [0x1f8e70, data, sdk/sceSdRemoteInit]
   - [0x1f8ec0, .data, sdk/CB_DelayTh]
   - [0x1fa930, data, sdk/sceCdStInit]
-  - [0x1fa948, data, sdk/_send_to_iop]
+  - [0x1fa948, .data, sdk/_send_to_iop]
   - [0x1fa980, .data, sdk/sceMcInit]
   - [0x1fa998, data, sdk/impure]
   - [0x1fac90, data, sdk/locale_globals]
@@ -433,7 +433,7 @@ segments:
   - [0x24a3d0, .rodata, sdk/sceCdRead]
   - [0x24a3f8, .rodata, sdk/sceCdStatus]
   - [0x24a408, .rodata, sdk/sceCdStInit]
-  - [0x24a528, rodata, sdk/_send_to_iop]
+  - [0x24a528, .rodata, sdk/_send_to_iop]
   - [0x24a680, .rodata, sdk/sceMcInit]
   - [0x24a708, rodata, sdk/ctype]
   - [0x24a810, .rodata, sdk/quorem]
@@ -902,7 +902,7 @@ segments:
   - {start: 0x278880, type: bss, vram: 0x37efc0, name: sdk/sceSdRemoteInit}
   - {start: 0x278880, type: .bss, vram: 0x37f180, name: sdk/CB_DelayTh}
   - {start: 0x278880, type: bss, vram: 0x37f418, name: sdk/sceCdStInit}
-  - {start: 0x278880, type: bss, vram: 0x37f440, name: sdk/_send_to_iop}
+  - {start: 0x278880, type: .bss, vram: 0x37f440, name: sdk/_send_to_iop}
   - {start: 0x278880, type: .bss, vram: 0x37f700, name: sdk/sceMcInit}
   - {start: 0x278880, type: bss, vram: 0x380d00, name: system/libcc3d}
   - {start: 0x278880, type: .bss, vram: 0x380e50, name: system/libccs}

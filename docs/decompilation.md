@@ -2754,11 +2754,15 @@ The orphan `tPadDma Structure Invalid` literal comes from a folded
 `sizeof(PadDmaFrame) != 128` check at the top of `scePadInit`. GCC 2.9 emits a
 literal when it expands the statement, before jump optimization deletes the
 branch. The state-name tables are defined after port-open, because their
-initializer strings follow its diagnostics in retail `.rodata`. Linked as C
-with the port-open fallback, four images pass, and main differs only in the
-fallback's two strings. The partial build compiles with `-fdata-sections`, so
-fallback rodata sections follow all of the unit's literals. The unit stays in
-assembly until port-open matches or the placeholder rodata keeps its position.
+initializer strings follow its diagnostics in retail `.rodata`. The unit links
+as C, with the port-open fallback.
+
+Partial GCC units compile with `-fdata-sections`, so placeholder rodata gets a
+section of its own while string literals share `.rdata`. Renamed to `.rodata`
+and linked in header order, the placeholders would follow every literal in the
+unit. `ee_gcc.py` therefore moves literals that come after a placeholder into
+numbered subsections. Sections are created in order of first appearance, so the
+linked `.rodata` keeps source order.
 
 `sdk/__divdi3.c` restores libgcc2's signed quotient wrapper from typed
 m2c and the existing shared division context. Both negative operands

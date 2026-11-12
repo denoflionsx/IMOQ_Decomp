@@ -16,6 +16,22 @@ from .elf_patcher import (CROSS, bind_local_data_names, fix, make_undefined, obj
 from .mwcc import source_lines
 
 
+def keep_rodata_order(assembly):
+    # With -fdata-sections, placeholder rodata gets sections of its own, while string literals share `.rdata`.
+    # Every section is later renamed `.rodata` and linked in header order, which puts the placeholders after
+    # all of the unit's literals. Literals that follow a placeholder go to new subsections instead; sections
+    # are created in order of first appearance, so the linked `.rodata` keeps source order.
+    lines = assembly.read_text().split('\n')
+    chunk = 0
+    for i, line in enumerate(lines):
+        directive = line.strip()
+        if directive.startswith('.section') and directive.split()[1].split(',')[0].startswith('.rodata.'):
+            chunk += 1
+        elif directive == '.rdata' and chunk:
+            lines[i] = f'\t.section .rodata.~literals{chunk},"a",@progbits'
+    assembly.write_text('\n'.join(lines))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--compiler', required=True)
@@ -61,6 +77,8 @@ def main():
             subprocess.run([*cpp, str(source), str(preprocessed)], check=True)
             partial_flags = ['-ffunction-sections', '-fdata-sections'] if args.asm_output else []
             subprocess.run([args.compiler, '-quiet', *flags, *partial_flags, str(preprocessed), '-o', str(assembly)], check=True)
+            if args.asm_output:
+                keep_rodata_order(assembly)
             assembler_flags = ['-g'] if '-g' in flags else []
             subprocess.run([args.assembler, '-EL', '-mcpu=' + args.assembler_cpu, '-mips3', '-G0', *assembler_flags,
                             '-o', str(raw), str(assembly)], check=True)
