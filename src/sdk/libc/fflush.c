@@ -14,12 +14,15 @@ int fflush(register struct __sFILE* fp)
     if (fp == 0) {
         return _fwalk(_REENT, fflush);
     }
+
     CHECK_INIT(fp);
     t = fp->_flags;
     if ((t & __SWR) == 0 || (p = fp->_bf._base) == 0) {
         return 0;
     }
+
     n = fp->_p - p;
+
     // Reset first: the write callback may rebuffer or longjmp
     fp->_p = p;
     fp->_w = t & (__SLBF | __SNBF) ? 0 : fp->_bf._size;
@@ -29,8 +32,10 @@ int fflush(register struct __sFILE* fp)
             fp->_flags |= __SERR;
             return EOF;
         }
+
         p += t;
         n -= t;
     }
+
     return 0;
 }

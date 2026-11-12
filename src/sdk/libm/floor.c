@@ -37,10 +37,12 @@ double floor(double x)
             if (((i0 & i) | i1) == 0) {
                 return x;
             }
+
             if (x + D_00349D78 > 0.0) {
                 if (i0 < 0) {
                     i0 += 0x00100000 >> j0;
                 }
+
                 i0 &= ~i;
                 i1 = 0;
             }
@@ -50,6 +52,7 @@ double floor(double x)
         if (j0 == 0x400) {
             return x + x;
         }
+
         return x;
     }
     else {
@@ -57,6 +60,7 @@ double floor(double x)
         if ((i1 & i) == 0) {
             return x;
         }
+
         if (x + D_00349D78 > 0.0) {
             if (i0 < 0) {
                 if (j0 == 20) {
@@ -67,12 +71,15 @@ double floor(double x)
                     if (j < (unsigned int)i1) {
                         i0 += 1;
                     }
+
                     i1 = j;
                 }
             }
+
             i1 &= ~i;
         }
     }
+
     INSERT_WORDS(x, i0, i1);
     return x;
 }

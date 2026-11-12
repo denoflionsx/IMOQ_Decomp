@@ -33,6 +33,7 @@ int DIntr(void)
     else {
         enabled = 0;
     }
+
     return enabled;
 }
 

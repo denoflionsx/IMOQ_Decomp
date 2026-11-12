@@ -108,8 +108,10 @@ unsigned char ccChgate::main()
             anm1->SetMatrix_PosRotZYX(pos, dirc);
             anm1->Draw();
         }
+
         worldman->SetActiveLayer(0);
     }
+
     return 0;
 }
 
@@ -128,6 +130,7 @@ void ccChgate::gateAnm()
             anm1end = 0;
             gateSw++;
         }
+
         if (seCnt++ == 30) {
             ccSeOn3D(0x47, pos);
         }

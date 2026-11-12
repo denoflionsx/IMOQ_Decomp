@@ -36,6 +36,7 @@ int __kernel_rem_pio2f(float* x, float* y, int e0, int nx, int prec, const int* 
     if (jv < 0) {
         jv = 0;
     }
+
     q0 = e0 - 8 * (jv + 1);
 
     j = jv - jx;
@@ -48,6 +49,7 @@ int __kernel_rem_pio2f(float* x, float* y, int e0, int nx, int prec, const int* 
         for (j = 0, fw = 0.0; j <= jx; j++) {
             fw += x[j] * f[jx + i - j];
         }
+
         q[i] = fw;
     }
 
@@ -93,6 +95,7 @@ recompute:
                 iq[i] = 0xff - j;
             }
         }
+
         if (q0 > 0) {
             switch (q0) {
             case 1:
@@ -103,6 +106,7 @@ recompute:
                 break;
             }
         }
+
         if (ih == 2) {
             z = one - z;
             if (carry != 0) {
@@ -116,6 +120,7 @@ recompute:
         for (i = jz - 1; i >= jk; i--) {
             j |= iq[i];
         }
+
         if (j == 0) {
             for (k = 1; iq[jk - k] == 0; k++) {
             }
@@ -125,8 +130,10 @@ recompute:
                 for (j = 0, fw = 0.0; j <= jx; j++) {
                     fw += x[j] * f[jx + i - j];
                 }
+
                 q[i] = fw;
             }
+
             jz += k;
             goto recompute;
         }
@@ -164,6 +171,7 @@ recompute:
         for (fw = 0.0, k = 0; k <= jp && k <= jz - i; k++) {
             fw += PIo2[k] * q[i + k];
         }
+
         fq[jz - i] = fw;
     }
 
@@ -173,6 +181,7 @@ recompute:
         for (i = jz; i >= 0; i--) {
             fw += fq[i];
         }
+
         y[0] = (ih == 0) ? fw : -fw;
         break;
     case 1:
@@ -181,11 +190,13 @@ recompute:
         for (i = jz; i >= 0; i--) {
             fw += fq[i];
         }
+
         y[0] = (ih == 0) ? fw : -fw;
         fw = fq[0] - fw;
         for (i = 1; i <= jz; i++) {
             fw += fq[i];
         }
+
         y[1] = (ih == 0) ? fw : -fw;
         break;
     case 3:
@@ -194,14 +205,17 @@ recompute:
             fq[i] += fq[i - 1] - fw;
             fq[i - 1] = fw;
         }
+
         for (i = jz; i > 1; i--) {
             fw = fq[i - 1] + fq[i];
             fq[i] += fq[i - 1] - fw;
             fq[i - 1] = fw;
         }
+
         for (fw = 0.0, i = jz; i >= 2; i--) {
             fw += fq[i];
         }
+
         if (ih == 0) {
             y[0] = fq[0];
             y[1] = fq[1];
@@ -213,5 +227,6 @@ recompute:
             y[2] = -fw;
         }
     }
+
     return n & 7;
 }

@@ -101,10 +101,12 @@ static void ccDestEnemyH(ccEntryObj* obj)
     if (wc) {
         delete wc;
     }
+
     dc = gw->dc;
     if (dc) {
         delete dc;
     }
+
     for (i = 0; i < 2; i++) {
         br = gw->br[i];
         if (br) {
@@ -146,9 +148,11 @@ ccEnemyH::ccEnemyH(ccEntry* ent)
         eneType = 4;
         break;
     }
+
     for (i = 0; i < 2; i++) {
         br[i] = 0;
     }
+
     if (eneType == 3 || eneType == 4) {
         for (i = 0; i < 2; i++) {
             br[i] = new ccEnemyBreath;
@@ -160,6 +164,7 @@ ccEnemyH::ccEnemyH(ccEntry* ent)
             }
         }
     }
+
     wc = 0;
     switch (eneType) {
     case 0:
@@ -176,6 +181,7 @@ ccEnemyH::ccEnemyH(ccEntry* ent)
         wc = new ccEnemyWeaponCtrl(3, ehk1WpInfo, this);
         break;
     }
+
     dc = 0;
     switch (eneType) {
     case 2:
@@ -186,6 +192,7 @@ ccEnemyH::ccEnemyH(ccEntry* ent)
         dc = new ccEnemyDustCtrl(1, ehk1DustInfo, this);
         break;
     }
+
     destFunc = ccDestEnemyH;
 }
 
@@ -237,6 +244,7 @@ void ccEnemyH::action()
         if (actCnt == 0) {
             anmNum = (ccRand() & 1) + 8;
         }
+
         if (anmFlag) {
             actionFlag = 1;
         }
@@ -250,6 +258,7 @@ void ccEnemyH::action()
     case 9:
         break;
     }
+
     moveEH();
     if (anmNum == 7) {
         moveFlag = 1;
@@ -281,6 +290,7 @@ void ccEnemyH::moveEH()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+
         enum {
             zzE4_0 = 1
         };
@@ -319,6 +329,7 @@ void ccEnemyH::moveEH()
         };
         {
         }
+
         struct zzS2_5 {
             int a;
         };
@@ -372,9 +383,11 @@ void ccEnemyH::exclusive()
     if (wc) {
         wc->ctrl(this);
     }
+
     if (dc) {
         dc->ctrl(this, 0);
     }
+
     switch (eneType) {
     case 3:
     case 4:
@@ -392,6 +405,7 @@ void ccEnemyH::exclEHK()
         for (i = 0; i < 2; i++) {
             br[i]->ctrlBreath();
         }
+
         if (targetFlag && actNum == 6 && atkNum == 4) {
             bp = &ehkBrParam;
             br[actCnt & 1]->setBreath(bp, this);

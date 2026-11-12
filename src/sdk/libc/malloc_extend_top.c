@@ -232,6 +232,7 @@ static void malloc_extend_top(struct _reent* ptr, INTERNAL_SIZE_T nb)
     if ((unsigned long)sbrked_mem > (unsigned long)max_sbrked_mem) {
         max_sbrked_mem = sbrked_mem;
     }
+
     if ((unsigned long)(sbrked_mem) > (unsigned long)max_total_mem) {
         max_total_mem = sbrked_mem;
     }
@@ -372,6 +373,7 @@ void* _malloc_r(struct _reent* ptr, unsigned int bytes)
                     binblocks &= ~block;
                     break;
                 }
+
                 --startidx;
                 q = prev_bin(q);
             } while (first(q) == q);

@@ -55,14 +55,17 @@ float atanf(float x)
         if (hx > 0) {
             return atanhi[3] + atanlo[3];
         }
+
         return -atanhi[3] - atanlo[3];
     }
+
     if (ix < 0x3EE00000) {
         if (ix < 0x31000000) {
             if (huge + x > one) {
                 return x;
             }
         }
+
         id = -1;
     }
     else {
@@ -88,6 +91,7 @@ float atanf(float x)
             }
         }
     }
+
     z = x * x;
     w = z * z;
     s1 = z * (aT[0] + w * (aT[2] + w * (aT[4] + w * (aT[6] + w * (aT[8] + w * aT[10])))));

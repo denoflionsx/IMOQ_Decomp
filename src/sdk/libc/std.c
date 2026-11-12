@@ -38,6 +38,7 @@ struct _glue* __sfmoreglue(struct _reent* d, register int n)
     if (g == 0) {
         return 0;
     }
+
     p = (struct __sFILE*)(g + 1);
     g->_next = 0;
     g->_niobs = n;
@@ -55,16 +56,19 @@ struct __sFILE* __sfp(struct _reent* d)
     if (!d->__sdidinit) {
         __sinit(d);
     }
+
     for (g = &d->__sglue;; g = g->_next) {
         for (fp = g->_iobs, n = g->_niobs; --n >= 0; fp++) {
             if (fp->_flags == 0) {
                 goto found;
             }
         }
+
         if (g->_next == 0 && (g->_next = __sfmoreglue(d, NDYNAMIC)) == 0) {
             break;
         }
     }
+
     d->_errno = ENOMEM;
     return 0;
 found:

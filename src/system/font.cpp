@@ -174,12 +174,14 @@ void ccFont::MakeNum(int t, int clm, unsigned long num)
     if (clm > 127) {
         clm = 127;
     }
+
     if (t) {
         bits2str(t, clm, num, fontTempStr);
     }
     else {
         dec2str(clm, num, fontTempStr, 0);
     }
+
     MakePacketStr(fontTempStr, 0);
 }
 void ccFont::MakeSignedNum(int clm, long num)
@@ -187,6 +189,7 @@ void ccFont::MakeSignedNum(int clm, long num)
     if (clm > 126) {
         clm = 126;
     }
+
     sdec2str(clm, num, fontTempStr, 0);
     MakePacketStr(fontTempStr, 0);
 }
@@ -211,11 +214,13 @@ static void dec2str(int clm, unsigned long num, char* str, int f)
         str[i] = (char)(num % 10) + '0';
         num /= 10;
     }
+
     if (num == 0 && f == 0) {
         for (i = 0; i < clm - 1; i++) {
             if (str[i] != '0') {
                 break;
             }
+
             str[i] = ' ';
         }
     }
@@ -232,19 +237,23 @@ static void sdec2str(int clm, long num, char* str, int f)
     else {
         s = ' ';
     }
+
     str[0] = '0';
     str[clm + 1] = 0;
     for (i = clm; i > 0; i--) {
         str[i] = (char)(num % 10) + '0';
         num /= 10;
     }
+
     if (num == 0) {
         for (i = 0; i < clm; i++) {
             if (str[i] != '0') {
                 break;
             }
+
             str[i] = ' ';
         }
+
         str[i - 1] = s;
     }
     else {
@@ -262,6 +271,7 @@ void ccKanji::Init(int l, int m)
     if (l > 3) {
         l = 3;
     }
+
     tex0.TW = 7;
     tex0.TH = l + 4;
     tex0.TBW = tex0.TBW >> 1;
@@ -317,6 +327,7 @@ static unsigned short ccGetExtendedCode(unsigned short code)
         code = 0x2544;
         break;
     }
+
     return code;
 }
 extern char ef12x20[];
@@ -369,11 +380,13 @@ void ccKanji::Extract(char* str)
         s->clm = s->tw / 12;
         s->line = s->th / 20;
     }
+
     s->tw /= 2;
     for (;;) {
         if (*str == 0) {
             break;
         }
+
         s->hi = str[0] & 0xFF;
         s->lo = str[1] & 0xFF;
         s->hi = ccGetExtendedCode((s->hi << 8) | s->lo);
@@ -383,6 +396,7 @@ void ccKanji::Extract(char* str)
             str += 2;
             continue;
         }
+
         if (s->hi == '%') {
             str += 2;
             if (s->lo >= '0' && s->lo <= '9') {
@@ -409,6 +423,7 @@ void ccKanji::Extract(char* str)
             s->code = 0x3F;
             str++;
         }
+
         if (kt == 0 || kt == 1) {
             img = (unsigned char*)ef8x16;
             s->im = img + ((s->code >> 4) << 10) + ((s->code & 0xF) << 2);
@@ -421,6 +436,7 @@ void ccKanji::Extract(char* str)
                         for (int j = 0; j < s->afo; j++) {
                             s->tx[j] = s->im[j];
                         }
+
                         s->tx -= s->tw;
                         s->im += 0x40;
                     }
@@ -431,10 +447,12 @@ void ccKanji::Extract(char* str)
                             s->tx[j - 1] = (s->tx[j - 1] & 0xF) | ((s->im[j] << 4) & 0xF0);
                             s->tx[j] = (s->im[j] >> 4) & 0xF;
                         }
+
                         s->tx -= s->tw;
                         s->im += 0x40;
                     }
                 }
+
                 s->aflp += s->afi;
             }
             else {
@@ -444,9 +462,11 @@ void ccKanji::Extract(char* str)
                     for (int j = 0; j < s->afo; j++) {
                         s->tx[j] = 0;
                     }
+
                     for (int j = s->afo; j < 4; j++) {
                         s->tx[j] = s->im[j - s->afo];
                     }
+
                     s->tx -= s->tw;
                     s->im += 0x40;
                 }
@@ -464,6 +484,7 @@ void ccKanji::Extract(char* str)
                         for (int j = 0; j < s->afo; j++) {
                             s->tx[j] = s->im[j];
                         }
+
                         s->tx -= s->tw;
                         s->im += 0x60;
                     }
@@ -474,10 +495,12 @@ void ccKanji::Extract(char* str)
                             s->tx[j - 1] = (s->tx[j - 1] & 0xF) | ((s->im[j] << 4) & 0xF0);
                             s->tx[j] = (s->im[j] >> 4) & 0xF;
                         }
+
                         s->tx -= s->tw;
                         s->im += 0x60;
                     }
                 }
+
                 s->aflp += s->afi;
             }
             else {
@@ -487,14 +510,17 @@ void ccKanji::Extract(char* str)
                     for (int j = 0; j < s->afo; j++) {
                         s->tx[j] = 0;
                     }
+
                     for (int j = s->afo; j < 6; j++) {
                         s->tx[j] = s->im[j - s->afo];
                     }
+
                     s->tx -= s->tw;
                     s->im += 0x60;
                 }
             }
         }
+
         clm++;
         s->c++;
         if (s->c >= s->clm) {
@@ -506,6 +532,7 @@ void ccKanji::Extract(char* str)
                     for (int j = 0; j < s->afo; j++) {
                         s->tx[j] = *s->im;
                     }
+
                     s->tx -= s->tw;
                     s->im += 0x60;
                 }
@@ -518,10 +545,12 @@ void ccKanji::Extract(char* str)
                     for (int j = 0; j < s->afo; j++) {
                         s->tx[j] = *s->im;
                     }
+
                     s->tx -= s->tw;
                     s->im += 0x40;
                 }
             }
+
             s->aflp = 0;
             s->c = 0;
             s->l++;
@@ -531,6 +560,7 @@ void ccKanji::Extract(char* str)
             break;
         }
     }
+
     if (s->c) {
         if (kt == 2) {
             s->im = img;
@@ -540,6 +570,7 @@ void ccKanji::Extract(char* str)
                 for (int j = 0; j < s->afo; j++) {
                     s->tx[j] = *s->im;
                 }
+
                 s->tx -= s->tw;
                 s->im += 0x60;
             }
@@ -552,11 +583,13 @@ void ccKanji::Extract(char* str)
                 for (int j = 0; j < s->afo; j++) {
                     s->tx[j] = *s->im;
                 }
+
                 s->tx -= s->tw;
                 s->im += 0x40;
             }
         }
     }
+
     ccSys->spadAdrs = (unsigned int)s;
 }
 void ccKanji::Disp(char* str, int c, float, float)
@@ -577,6 +610,7 @@ void ccKanji::Disp(char* str, int c, float, float)
                     name++;
                     ixn++;
                 }
+
                 ix += 2;
             }
             else if (str[ix] == '#' && str[ix + 1] == '1') {
@@ -588,6 +622,7 @@ void ccKanji::Disp(char* str, int c, float, float)
                     name++;
                     ixn++;
                 }
+
                 ix += 2;
             }
             else if (str[ix] == '#' || str[ix] == '%') {
@@ -618,12 +653,14 @@ void ccKanji::Disp(char* str, int c, float, float)
                 }
             }
         }
+
         strn[ixn] = 0;
         str = strn;
         Extract(str);
         if (c < 0 || clm < c) {
             c = clm;
         }
+
         int u;
         int v;
         int x;
@@ -649,6 +686,7 @@ void ccKanji::Disp(char* str, int c, float, float)
             v = 20;
             x = 10;
         }
+
         cn = 0;
         cm = 0;
         cs = 0;
@@ -670,6 +708,7 @@ void ccKanji::Disp(char* str, int c, float, float)
                 if (cm) {
                     f |= 1;
                 }
+
                 str += 2;
             }
             else if (*str == '%') {
@@ -713,6 +752,7 @@ void ccKanji::Disp(char* str, int c, float, float)
                     str += 2;
                     continue;
                 }
+
                 str += 2;
                 cn++;
                 cm++;
@@ -726,6 +766,7 @@ void ccKanji::Disp(char* str, int c, float, float)
                 if (cs + cm >= x) {
                     f |= 1;
                 }
+
                 afi += u;
                 if (kt == 2) {
                     afi -= englishFontOfsL[*str - 0x20];
@@ -733,6 +774,7 @@ void ccKanji::Disp(char* str, int c, float, float)
                 else if (kt == 0) {
                     afi -= englishFontOfsS[*str - 0x20];
                 }
+
                 str++;
             }
             else {
@@ -741,6 +783,7 @@ void ccKanji::Disp(char* str, int c, float, float)
                 if (cs + cm >= x) {
                     f |= 1;
                 }
+
                 afi += u;
                 if (kt == 2) {
                     afi -= englishFontOfsL['_' - 0x20];
@@ -748,8 +791,10 @@ void ccKanji::Disp(char* str, int c, float, float)
                 else if (kt == 0) {
                     afi -= englishFontOfsS['_' - 0x20];
                 }
+
                 str++;
             }
+
             if (f & 1) {
                 if (kt == 2) {
                     sx = afi;
@@ -781,21 +826,26 @@ void ccKanji::Disp(char* str, int c, float, float)
                     aflp += afi;
                     afi = 0;
                 }
+
                 MakePacket(0, 1);
                 if (kt == 0) {
                     SetPos(dx + 1.0f, dy);
                 }
+
                 f &= ~1;
                 cs += cm;
                 if (cs >= x) {
                     cs = 0;
                     aflp = 0;
                 }
+
                 cm = 0;
             }
+
             if (f & 2) {
                 break;
             }
+
             if (ch) {
                 alpha = (color[0][1] >> 32) & 0xFF;
                 switch (ch) {
@@ -816,10 +866,12 @@ void ccKanji::Disp(char* str, int c, float, float)
                     SetColor(6);
                     break;
                 }
+
                 SetAlpha(alpha);
                 ch = 0;
             }
         }
+
         color[0][0] = col0;
         color[0][1] = col1;
         SendPacket();
@@ -834,6 +886,7 @@ void ccKanji::SetClm(int c, int u, int v, int wi)
     if (c < 0) {
         c = clm;
     }
+
     if (kt == 0 || kt == 1) {
         w = 8;
         h = 16;
@@ -842,6 +895,7 @@ void ccKanji::SetClm(int c, int u, int v, int wi)
         w = 12;
         h = 20;
     }
+
     SetSize(c * w, h);
     wu = u * w * 16;
     wv = v * h * 16;
@@ -870,6 +924,7 @@ void ccKanjiStrcat(char* s0, char* s1, int m)
         if (i >= m) {
             break;
         }
+
         if (s1 == 0) {
             *s2++ = ' ';
             i++;
@@ -881,6 +936,7 @@ void ccKanjiStrcat(char* s0, char* s1, int m)
                 *s2++ = *name++;
                 i++;
             }
+
             s1 += 2;
         }
         else if (s1[0] == '#' && s1[1] == '1') {
@@ -890,6 +946,7 @@ void ccKanjiStrcat(char* s0, char* s1, int m)
                 *s2++ = *name++;
                 i++;
             }
+
             s1 += 2;
         }
         else if (s1[0] == 0) {
@@ -931,6 +988,7 @@ void ccKanjiStrcat(char* s0, char* s1, int m)
             }
         }
     }
+
     *s2 = 0;
     strcat(s0, str);
 }
@@ -951,6 +1009,7 @@ int ccKanjiStrlen(char* m)
             else if (m[1] == '1') {
                 i += ccKanjiStrlen(PlRealName());
             }
+
             m += 2;
         }
         else if (*m == '%') {
@@ -982,6 +1041,7 @@ int ccKanjiStrlen(char* m)
             }
         }
     }
+
     return i;
 }
 int ccKanjiStrWidth(char* m, int kt)
@@ -1001,6 +1061,7 @@ int ccKanjiStrWidth(char* m, int kt)
             else if (m[1] == '1') {
                 i += ccKanjiStrWidth(PlRealName(), kt);
             }
+
             m += 2;
         }
         else if (*m == '%') {
@@ -1038,6 +1099,7 @@ int ccKanjiStrWidth(char* m, int kt)
                     i += 12 - englishFontOfsL[m[1] - 0x20];
                 }
             }
+
             m += 2;
         }
         else if ((unsigned char)*m >= 0x20 && (unsigned char)*m < 0x80) {
@@ -1053,6 +1115,7 @@ int ccKanjiStrWidth(char* m, int kt)
             else {
                 i += 12 - englishFontOfsL[*m - 0x20];
             }
+
             m++;
         }
         else {
@@ -1080,6 +1143,7 @@ int ccKanjiStrWidth(char* m, int kt)
                         i += 12 - englishFontOfsL[(unsigned char)code + 0x28];
                     }
                 }
+
                 m += 2;
             }
             else {
@@ -1095,10 +1159,12 @@ int ccKanjiStrWidth(char* m, int kt)
                 else {
                     i += 12 - englishFontOfsL['_' - 0x20];
                 }
+
                 m++;
             }
         }
     }
+
     return i;
 }
 char* ccKanjiStrSeparate(char* m, int n)
@@ -1111,6 +1177,7 @@ char* ccKanjiStrSeparate(char* m, int n)
                 m++;
                 break;
             }
+
             if (*m >= 0x20 && *m < 0x80) {
                 m++;
             }
@@ -1119,6 +1186,7 @@ char* ccKanjiStrSeparate(char* m, int n)
             }
         }
     }
+
     return m;
 }
 char* dec2sjis(int num, char* sj, int clm, int ctrl)
@@ -1134,6 +1202,7 @@ char* dec2sjis(int num, char* sj, int clm, int ctrl)
                 num /= 10;
             }
         }
+
         clm = 16 - clm;
         for (int i = clm; i < 16; i++) {
             if (n[i] != 0 || ctrl == 2) {
@@ -1148,6 +1217,7 @@ char* dec2sjis(int num, char* sj, int clm, int ctrl)
             }
         }
     }
+
     *sj = 0;
     return ret;
 }
@@ -1159,9 +1229,11 @@ int sjis2dec(char* sj)
     if (sj[0] < '0' || sj[0] > '9') {
         return -1;
     }
+
     if (sj[1] < '0' || sj[1] > '9') {
         return -1;
     }
+
     num = (sj[0] - '0') * 10;
     num += sj[1] - '0';
     return num;

@@ -76,20 +76,25 @@ EVENTAREA01::EVENTAREA01()
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
+
     for (i = 0; i < 25; i++) {
         anmArray[i] = 0;
     }
+
     for (i = 0; i < 5; i++) {
         bg[i] = 0;
     }
+
     modelNum = 7;
     anmNum = 1;
     for (i = 0; i < modelNum; i++) {
         modelArray[i] = new STATICMODEL(ccs, &EA_MODELTABLE01[i]);
     }
+
     for (i = 0; i < anmNum; i++) {
         anmArray[i] = new STATICOBJECT(ccs, &EA_OBJTABLE01[i]);
     }
+
     bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_1bg1", 0));
     bg[0]->SetFogSw(0);
     lgtAnm = new ccAnm;
@@ -117,6 +122,7 @@ EVENTAREA01::EVENTAREA01()
             break;
         }
     }
+
     bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
     objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
     objTexGrp2 = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj2", 0);
@@ -134,6 +140,7 @@ EVENTAREA01::EVENTAREA01()
         effLife[i] = fieldrand(100) + 30;
         effLife2[i] = fieldrand(15) + 1;
     }
+
     for (i = 0; i < 7; i++) {
         ccDummyPosChunk* dmyPos = (ccDummyPosChunk*)GetChunk(ccs, effPosName[i]);
         sceVu0CopyVector(effPos[i], dmyPos->pos);
@@ -172,11 +179,13 @@ void EVENTAREA01::DrawObj()
             modelArray[i]->Draw();
         }
     }
+
     for (i = 0; i < anmNum; i++) {
         if (anmArray[i]->type == 2) {
             anmArray[i]->Draw();
         }
     }
+
     objTexGrp->UnlockBlt();
     objTexGrp->MakePacketLoadData(ccLayer::active);
 }
@@ -191,11 +200,13 @@ void EVENTAREA01::DrawObj2()
             modelArray[i]->Draw();
         }
     }
+
     for (i = 0; i < anmNum; i++) {
         if (anmArray[i]->type == 3) {
             anmArray[i]->Draw();
         }
     }
+
     objTexGrp2->UnlockBlt();
     objTexGrp2->MakePacketLoadData(ccLayer::active);
 }
@@ -210,6 +221,7 @@ void EVENTAREA01::DrawFloor()
             modelArray[i]->Draw();
         }
     }
+
     floorTexGrp->UnlockBlt();
     floorTexGrp->MakePacketLoadData(ccLayer::active);
 }
@@ -228,6 +240,7 @@ void EVENTAREA01::Draw()
             modelArray[i]->Draw();
         }
     }
+
     worldman->SetActiveLayer(3);
     for (i = 0; i < 7; i++) {
         if (effLife[i] == 0) {

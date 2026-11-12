@@ -35,10 +35,12 @@ int sceSifResetIop(const char* arg, int mode)
     sceSifStopDma();
     dest = sceSifGetReg(0x80000000);
     rdata_37DD00.mode = mode;
+
     // No terminator; the receiver uses arglen
     for (i = 0; arg[i]; i++) {
         rdata_37DD00.args[i] = arg[i];
     }
+
     rdata_37DD00.header.dest = 0;
     rdata_37DD00.arglen = i;
     rdata_37DD00.header.cid = 0x80000003;
@@ -57,6 +59,7 @@ int sceSifResetIop(const char* arg, int mode)
         sceSifSetReg(0x80000000, 0);
         return 1;
     }
+
     return 0;
 }
 
@@ -65,6 +68,7 @@ int sceSifIsAliveIop(void)
     if (sceSifGetReg(4) & 0x10000) {
         return 1;
     }
+
     return 0;
 }
 
@@ -74,6 +78,7 @@ int sceSifSyncIop(void)
         sceResetttyinit();
         return 1;
     }
+
     return 0;
 }
 
@@ -87,20 +92,24 @@ int sceSifRebootIop(const char* img)
     while (*end) {
         end++;
     }
+
     // FAKEMATCH: association
     if ((unsigned int)end + sizeof("rom0:UDNL ") - (unsigned int)img > sizeof(args)) {
         scePrintf("too long parameter '%s'\n", img);
         return 0;
     }
+
     sceSifInitRpc(0);
     sceSifExitRpc();
     out = args;
     while (*prefix) {
         *out++ = *prefix++;
     }
+
     while (*img) {
         *out++ = *img++;
     }
+
     *out = 0;
     return sceSifResetIop(args, 0);
 }

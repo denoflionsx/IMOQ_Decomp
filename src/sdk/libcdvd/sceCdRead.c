@@ -40,9 +40,11 @@ int sceCdRead(unsigned int lbn, unsigned int sectors, void* buf, sceCdRMode* mod
             return 0;
         }
     }
+
     if (!_sceCd_ncmd_prechk(4)) {
         return 0;
     }
+
     request->lbn = lbn;
     request->sectors = sectors;
     request->buf = buf;
@@ -63,16 +65,19 @@ int sceCdRead(unsigned int lbn, unsigned int sectors, void* buf, sceCdRMode* mod
         size = sectors * 2048;
         break;
     }
+
     _sceCd_Read_cur_pos = 0;
     if (!(CD_SHARED(_sceCd_ee_read_mode) & 2)) {
         sceSifWriteBackDCache(buf, size);
     }
+
     sceSifWriteBackDCache(_sceCd_rd_intr_data, 0x90);
     sceSifWriteBackDCache(request, 0x18);
     sceSifWriteBackDCache(&_sceCd_Read_cur_pos, 4);
     if (SCE_CD_debug > 0) {
         scePrintf("call cdread cmd\n");
     }
+
     sceCdCbfunc_num = 1;
     _sceCd_c_cb_sem = 1;
     if (sceSifCallRpc(&_sceCd_cd_ncmd, 1, 1, request, 0x18, 0, 0, _sceCd_cd_read_intr, _sceCd_rd_intr_data) < 0) {
@@ -81,8 +86,10 @@ int sceCdRead(unsigned int lbn, unsigned int sectors, void* buf, sceCdRMode* mod
         SignalSema(CD_SHARED(_sceCd_ncmd_semid));
         return 0;
     }
+
     if (SCE_CD_debug > 0) {
         scePrintf("cdread end\n");
     }
+
     return 1;
 }

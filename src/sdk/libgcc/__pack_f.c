@@ -38,13 +38,16 @@ float __pack_f(fp_number_type* src)
             else {
                 fraction += 0x3F;
             }
+
             if (fraction >= 0x80000000U) {
                 fraction >>= 1;
                 exp++;
             }
+
             fraction >>= 7;
         }
     }
+
     result.bits.fraction = fraction;
     result.bits.exp = exp;
     result.bits.sign = sign;

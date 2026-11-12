@@ -131,6 +131,7 @@ inline int TimeUp(int* t)
         *t = 0;
         return 1;
     }
+
     return 0;
 }
 
@@ -488,6 +489,7 @@ void ccBoss08::Slave()
         if (!seed->CheckExit()) {
             seed->Main();
         }
+
         seed++;
     }
 }
@@ -518,18 +520,22 @@ void ccBoss08::Affect()
                         if (!s->CheckExit()) {
                             s->ChangeAction(14, 2, 4);
                         }
+
                         s++;
                     }
+
                     ChangeAction(14, 2, 4);
                 }
                 else {
                     if (!m_preFlash) {
                         m_dmgCount++;
                     }
+
                     if (affectType == 1) {
                         ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 4);
                     }
                 }
+
                 HP = hp;
             }
             break;
@@ -540,6 +546,7 @@ void ccBoss08::Affect()
             if (hp > mhp) {
                 hp = mhp;
             }
+
             HP = hp;
             break;
         case 13:
@@ -617,24 +624,29 @@ void ccBoss08::PreDrawAnm()
             m_blend = 100.0f;
             m_blendSpd = -1.0f * (100.0f - m_baseBlend) / m_blinkInterval;
         }
+
         if (m_blend < m_baseBlend) {
             change = 1;
             m_blend = m_baseBlend;
             m_blendSpd = (100.0f - m_baseBlend) / m_blinkInterval;
         }
+
         if (change) {
             m_blinkInterval = 30.0f * m_blinkCount / m_blinkTime;
         }
+
         blink = --m_blinkCount;
         if (blink < 0) {
             m_blinkCount = 0;
         }
+
         m_baseBlend += 80.0f / m_blinkTime;
         if (m_baseBlend > 80.0f) {
             m_baseBlend = 80.0f;
             m_blinkStatus = 0;
         }
     }
+
     if (m_vibeChanged) {
         m_scale += 0.016666668f;
         switch (m_vibeType) {
@@ -655,15 +667,18 @@ void ccBoss08::PreDrawAnm()
             ccHalt();
             break;
         }
+
         if (m_scale > ms) {
             m_scale = ms;
             m_vibeChanged = 0;
         }
     }
+
     sceVu0AddVector(p, m_vibeOffset, pos);
     if (m_scale > 1.0f) {
         p[2] -= 100.0f * m_scale;
     }
+
     s[0] = s[1] = s[2] = m_scale;
     s[3] = 1.0f;
     anm->SetMatrix_PosRotZYXScale(p, dirc, s);
@@ -687,6 +702,7 @@ void ccBoss08::SendMessage(ccBoss08Seed* seedPtr, int msg)
                     s->Order(5);
                 }
             }
+
             s++;
         }
         break;
@@ -706,6 +722,7 @@ int ccBoss08::ExecPatternIndex(int* _patTbl, int _index)
 
     index = _index;
     pattern = _patTbl[index++];
+
     // Otherwise unused
     af = 1;
     moveSpd = 0.0f;
@@ -714,6 +731,7 @@ int ccBoss08::ExecPatternIndex(int* _patTbl, int _index)
         pattern = _patTbl[0];
         index = 1;
     }
+
     patNum = pattern;
     switch (pattern) {
     case 15:
@@ -731,6 +749,7 @@ int ccBoss08::ExecPatternIndex(int* _patTbl, int _index)
         index = ccBoss::ExecPatternIndex(_patTbl, _index);
         break;
     }
+
     return index;
 }
 void ccBoss08::SetPatternMode(int m)
@@ -742,6 +761,7 @@ void ccBoss08::SetPatternMode(int m)
         tbl = boss08ActNormalTbl;
         break;
     }
+
     SetPatternTbl(tbl);
     m_patMode = m;
     patIndex = ExecPatternIndex(tbl, 0);
@@ -769,6 +789,7 @@ void ccBoss08::OnMagicCamera(float* vp, float* d, float* offset, int id)
         cameraSetView(vp, 3);
         return;
     }
+
     if (bossCam && id == 2) {
         bossCam->SetMode(5, 0.0f, 0, 0);
         bossCam->SetFreeCamPosView(cp, vp);
@@ -782,6 +803,7 @@ void ccBoss08::OnThinkNeutral()
         if (m_stopCounter++ <= m_stopTime) {
             return;
         }
+
         m_stopTime = 0;
     }
     else if (m_stopTime == -1) {
@@ -791,8 +813,10 @@ void ccBoss08::OnThinkNeutral()
         if (skillID) {
             return;
         }
+
         m_stopTime = 0;
     }
+
     targetChar = SelectTarget(0, 999999.0f);
     if (ccCheckTarget(targetChar)) {
         CalcTargetInfo();
@@ -858,6 +882,7 @@ void ccBoss08::OnThinkWave()
             ExecPattern(2, -1, 0, 0);
             return;
         }
+
         CalcTargetInfo();
         EraseCmndTarget();
         {
@@ -866,9 +891,11 @@ void ccBoss08::OnThinkWave()
             if (d > 3.1415927f) {
                 d -= 6.2831855f;
             }
+
             moveDirc = d;
             BeginJump(&m_jumpData, pos, d);
         }
+
         actProccess++;
         break;
     case 1:
@@ -881,12 +908,14 @@ void ccBoss08::OnThinkWave()
             if (d > 3.1415927f) {
                 d -= 6.2831855f;
             }
+
             moveDirc = d;
             BeginJump(&m_jumpData, pos, d);
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
             ccBossEffWaveCreate(pos, WaveFuncCB);
             actProccess++;
         }
+
         _calcJumpPos(pos, &m_jumpData);
         break;
     case 4:
@@ -911,6 +940,7 @@ void ccBoss08::OnThinkEscape()
         else {
             md = 1.5707964f + targetDirc;
         }
+
         // Retail never wraps above pi
         if (md > 3.1415927f) {
             md = md; // FAKEMATCH
@@ -918,12 +948,15 @@ void ccBoss08::OnThinkEscape()
         else if (md < -3.1415927f) {
             md += 6.2831855f;
         }
+
         actDirc[2] = md;
     }
+
     ccSetDirc(&moveDirc, actDirc[2], 0x100);
     if (!IsValidArea(posP)) {
         actDirc[2] = centerDirc;
     }
+
     switch (actProccess) {
     case 0:
         targetChar = SelectTarget(0, 999999.0f);
@@ -931,10 +964,12 @@ void ccBoss08::OnThinkEscape()
             ExecPattern(2, -1, 0, 0);
             return;
         }
+
         CalcTargetInfo();
         if (!IsValidArea(posP)) {
             moveDirc = centerDirc;
         }
+
         actProccess++;
         break;
     case 1:
@@ -942,11 +977,13 @@ void ccBoss08::OnThinkEscape()
             ChangeNextPattern();
             return;
         }
+
         if (stop || condition.hold) {
             moveSpd = 0.0f;
         }
         break;
     }
+
     dirc[2] = moveDirc;
 }
 void ccBoss08::OnThinkSeed()
@@ -971,8 +1008,10 @@ void ccBoss08::OnThinkSeed()
                     startParticleGenerator(gp);
                 }
             }
+
             actProccess++;
         }
+
         if (actProccess >= 3 && anmStatus) {
             ChangeNextPattern();
         }
@@ -996,6 +1035,7 @@ void ccBoss08::OnThinkFlash()
         if (stop || condition.hold) {
             return;
         }
+
         gp[0] = 5.0f;
         gp[1] = 1.0f;
         gp[2] = 500.0f;
@@ -1037,14 +1077,17 @@ void ccBoss08::OnThinkFlash()
                     }
                 }
             }
+
             EntryCmndTarget();
             seed = m_seedTbl;
             for (i = 0; i < 8; i++) {
                 if (!seed->CheckExit()) {
                     seed->EntryCmndTarget();
                 }
+
                 seed++;
             }
+
             _ChangeVibeType(0);
             ChangeAction(0, 1, 4);
         }
@@ -1069,6 +1112,7 @@ void ccBoss08::OnThinkPollen()
             if (ccCheckTarget(targetChar)) {
                 ccSkillRequest(this, targetChar, 157);
             }
+
             ChangeAction(0, 1, 4);
         }
         break;
@@ -1089,6 +1133,7 @@ void ccBoss08::OnThinkBodyPress()
     if (ccCheckTarget(targetChar)) {
         targetChar->EntryAffect(this, 5, 30000, 0, 0);
     }
+
     switch (actProccess) {
     case 0:
         if (anmStatus || anm->frameNow == 0) {
@@ -1103,6 +1148,7 @@ void ccBoss08::OnThinkBodyPress()
             if (ccCheckTarget(targetChar)) {
                 targetChar->EntryAffect(this, 1, 0, 0, 0);
             }
+
             sceVu0CopyVector(pos, tpos);
             param[0] = 1.0f;
             param[1] = 0.3f;
@@ -1110,6 +1156,7 @@ void ccBoss08::OnThinkBodyPress()
             ccBossEffAutoSamonRingCreate(tpos, dirc, param, 203);
             break;
         }
+
         sceVu0CopyVector(p1, m_prevPressPos);
         sceVu0CopyVector(p2, tpos);
         p1[2] += 500.0f;
@@ -1143,8 +1190,10 @@ void ccBoss08::OnThinkDie()
             if (!seed->CheckExit()) {
                 seed->EraseCmndTarget();
             }
+
             seed++;
         }
+
         LockPlayer(0);
         m_bossEff = ccGetBossEffAdrs(ccBossEffDeadCreate(pos, 0, 0));
         dirc[2] = centerDirc;
@@ -1166,12 +1215,15 @@ void ccBoss08::OnThinkDie()
             SwingCamera(cp, centerDirc);
             cameraSetPos(cp, camID);
         }
+
         if (count == 150) {
             m_stageEff = scFadeDef->EntryFlash3(90, 3000, 1, 0x80FFFFFF);
         }
+
         if (m_bossEff && !m_bossEff->m_bEnabled) {
             m_bossEff = 0;
         }
+
         if (count >= 250) {
             DeleteFadeOf(m_stageEff);
             OpenStreamMenu(ccMenu, 9);
@@ -1211,6 +1263,7 @@ void ccBoss08::OnThinkMagic()
             ExecPattern(2, -1, 0, 0);
             return;
         }
+
         CalcTargetInfo();
         EraseCmndTarget();
         seed = m_seedTbl;
@@ -1218,8 +1271,10 @@ void ccBoss08::OnThinkMagic()
             if (!seed->CheckExit()) {
                 seed->EraseCmndTarget();
             }
+
             seed++;
         }
+
         LockPlayer(1);
         ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
         m_stageEff = BeginStageEffect(0x64000000, 15, 15, 3000);
@@ -1247,6 +1302,7 @@ void ccBoss08::OnThinkMagic()
             actCount = 0;
             actProccess++;
         }
+
         if (count >= 95) {
             sceVu0FVECTOR cp;
 
@@ -1259,6 +1315,7 @@ void ccBoss08::OnThinkMagic()
                 actPos[2] = ccRandF(100.0f, 50.0f);
                 break;
             }
+
             cameraGetView(cp, camID);
             sceVu0AddVector(cp, cp, actPos);
             cameraSetView(cp, camID);
@@ -1277,8 +1334,10 @@ void ccBoss08::OnThinkMagic()
                 if (!seed->CheckExit()) {
                     seed->EntryCmndTarget();
                 }
+
                 seed++;
             }
+
             ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
             changeCamera(1);
             ChangeNextPattern();
@@ -1387,6 +1446,7 @@ void ccBoss08Seed::Affect()
                 else {
                     hp -= p0;
                 }
+
                 if (hp <= 0) {
                     hp = 0;
                     ClearCondition__6ccCharFv(this);
@@ -1395,8 +1455,10 @@ void ccBoss08Seed::Affect()
                 else if (affectType == 1) {
                     ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 4);
                 }
+
                 HP = hp;
             }
+
             if (ccSkillCheckType(affectParam[1]) == 1) {
                 eff = effResistantShield(this, 1, -1);
                 if (eff) {
@@ -1433,11 +1495,13 @@ void ccBoss08Seed::Main()
                     ch->EntryAffect(this, 5, 0, 0, 0);
                 }
             }
+
             if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
                 SetForbid(1, ccMenu);
                 if (bReserveForbidChatExcept) {
                     ccMenu->forbidChatExcept = 1;
                 }
+
                 bReserveForbidMenu = 0;
                 bReserveForbidChatExcept = 0;
             }
@@ -1448,30 +1512,36 @@ void ccBoss08Seed::Main()
             bReserveForbidMenu = 0;
             bReserveForbidChatExcept = 0;
         }
+
         if (stop) {
             stopCount++;
             if (stopCount > 60) {
                 stopCount = 0;
                 stop = 0;
             }
+
             moveSpd = 0.0f;
         }
         else {
             stopCount = 0;
         }
+
         Think();
         Action();
         Move();
         if (bossCam && bossCamSW) {
             bossCam->CamMain();
         }
+
         if (stageSW) {
             DrawStageEffect();
         }
+
         if (drawSW) {
             PreDrawAnm();
             Draw();
         }
+
         DrawAfterImages();
         Slave();
         condition.hold = 0;
@@ -1549,6 +1619,7 @@ void ccBoss08Seed::Order(int order)
         if (ccCheckParticleGenerator(m_gpCharge)) {
             m_gpCharge->ParticleDelete();
         }
+
         m_gpCharge = 0;
         if (!m_explodeFlag) {
             m_explodeFlag = 1;
@@ -1576,23 +1647,28 @@ void ccBoss08Seed::OnThinkFly()
                 m_rangeOutFlag = 1;
                 return;
             }
+
             m_rotSpeed[0] = 0.8f * m_rotSpeed[0];
             m_rotSpeed[2] = 0.8f * m_rotSpeed[2];
             if (abs(m_rotSpeed[0]) < 16) {
                 m_rotSpeed[0] = 0;
             }
+
             if (abs(m_rotSpeed[2]) < 16) {
                 m_rotSpeed[2] = 0;
             }
+
             moveVector[0] *= 0.8f;
             moveVector[1] *= 0.8f;
             moveVector[2] *= -0.5f;
             if (fabs(moveVector[0]) < 4.0) {
                 moveVector[0] = 0.0f;
             }
+
             if (fabs(moveVector[1]) < 4.0) {
                 moveVector[1] = 0.0f;
             }
+
             if (fabs(moveVector[2]) < 16.0) {
                 ZERO_VECTOR(moveVector);
                 dirc[0] = 0.0f;
@@ -1609,9 +1685,11 @@ void ccBoss08Seed::OnThinkFly()
             t = 0.0f;
             OnExit();
         }
+
         transparency = t;
         setTransparency = t;
     }
+
     moveVector[2] -= 4.0f;
     dirc[0] = DEG2RAD(m_rotSpeed[0] + RAD2DEG(dirc[0]));
     dirc[2] = DEG2RAD(m_rotSpeed[2] + RAD2DEG(dirc[2]));
@@ -1626,6 +1704,7 @@ void ccBoss08Seed::OnExit()
     if (ccCheckParticleGenerator(m_gpCharge)) {
         m_gpCharge->ParticleDelete();
     }
+
     m_gpCharge = 0;
 }
 void ccBoss08Seed::OnThinkCountDown()
@@ -1645,11 +1724,13 @@ void ccBoss08Seed::OnThinkCountDown()
         font->ctrl |= 0x10;
         font->MakeSignedNum(2, (long)((m_expCount + 29) / 30.0f));
     }
+
     if (!boss->m_pauseCntDownFlag) {
         if (m_expCount-- <= 0) {
             Order(5);
             return;
         }
+
         if (TimeUp(&m_blinkTime)) {
             sceVu0FVECTOR p;
             int blinkInterval;
@@ -1661,6 +1742,7 @@ void ccBoss08Seed::OnThinkCountDown()
             if (blinkInterval < 10) {
                 blinkInterval = 10;
             }
+
             m_blinkTime = blinkInterval;
         }
     }
@@ -1683,6 +1765,7 @@ void ccBoss08Seed::OnThinkFire()
             if (eff != 0) {
                 eff->SetScaleAnm(1.0f, 4.0f, 15.0f);
             }
+
             p = (ccBoss08*)master;
             p->SendMessage(this, 0);
             actProccess++;
@@ -1715,6 +1798,7 @@ void ccBoss08Seed::OnThinkDead()
             t = 0.0f;
             OnExit();
         }
+
         transparency = t;
         setTransparency = t;
         break;

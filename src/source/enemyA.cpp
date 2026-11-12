@@ -193,6 +193,7 @@ static void ccDestEnemyA(ccEntryObj* obj)
     if (wc) {
         delete wc;
     }
+
     dc = gw->dc;
     if (dc) {
         delete dc;
@@ -238,6 +239,7 @@ ccEnemyA::ccEnemyA(ccEntry* ent)
         eneType = 4;
         break;
     }
+
     wc = 0;
     switch (eneId) {
     case 48:
@@ -273,6 +275,7 @@ ccEnemyA::ccEnemyA(ccEntry* ent)
         wc = new ccEnemyWeaponCtrl(6, eak1WpInfo, this);
         break;
     }
+
     dc = 0;
     switch (eneType) {
     case 1:
@@ -288,6 +291,7 @@ ccEnemyA::ccEnemyA(ccEntry* ent)
         dc = new ccEnemyDustCtrl(4, eak1DustInfo, this);
         break;
     }
+
     destFunc = ccDestEnemyA;
 }
 
@@ -307,6 +311,7 @@ void ccEnemyA::action()
         if (actCnt == 0) {
             anmNum = 6;
         }
+
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -318,15 +323,18 @@ void ccEnemyA::action()
         if (actCnt == 0) {
             anmNum = 7;
         }
+
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 0.7853982f);
         }
+
         actFollow(targetDirc, 0.01f, 0.6f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
         if (actCnt == 0) {
             anmNum = 7;
         }
+
         if (targetFlag) {
             typedef int zzT4_0;
             typedef int zzT4_1;
@@ -339,6 +347,7 @@ void ccEnemyA::action()
             optFlag0 = ccRand() & 1;
             optFlag1 = ccRand() & 1;
         }
+
         if (eneType == 0) {
             actEscape();
         }
@@ -351,6 +360,7 @@ void ccEnemyA::action()
                 else {
                     le = 2;
                 }
+
                 ls = 0.8f;
                 break;
             case 2:
@@ -360,6 +370,7 @@ void ccEnemyA::action()
                 else {
                     le = 2;
                 }
+
                 ls = 0.6f;
                 break;
             case 3:
@@ -369,6 +380,7 @@ void ccEnemyA::action()
                 else {
                     le = 2;
                 }
+
                 ls = 0.8f;
                 break;
             case 4:
@@ -376,6 +388,7 @@ void ccEnemyA::action()
                 ls = 1.0f;
                 break;
             }
+
             actEscape(le, ls);
         }
         break;
@@ -383,6 +396,7 @@ void ccEnemyA::action()
         if (actCnt == 0) {
             anmNum = 7;
         }
+
         struct zzS3_0 {
             int a;
         };
@@ -395,6 +409,7 @@ void ccEnemyA::action()
         if (targetFlag) {
             {
             }
+
             struct zzS2_0 {
                 int a;
             };
@@ -414,6 +429,7 @@ void ccEnemyA::action()
                 actionFlag = 1;
             }
         }
+
         if (targetFlag) {
             struct zzS1_0 {
                 int a;
@@ -428,9 +444,11 @@ void ccEnemyA::action()
         if (actCnt == 0) {
             anmNum = (ccRand() & 1) + 8;
         }
+
         if (anmFlag) {
             actionFlag = 1;
         }
+
         enum {
             zzE0_0 = 1
         };
@@ -445,6 +463,7 @@ void ccEnemyA::action()
     case 9:
         break;
     }
+
     if (anmNum == 7) {
         moveFlag = 1;
     }
@@ -458,6 +477,7 @@ void ccEnemyA::exclusive()
     if (wc) {
         wc->ctrl(this);
     }
+
     if (dc) {
         dc->ctrl(this, 0);
     }
@@ -468,6 +488,7 @@ void ccEnemyA::note(ccAnmNote* note)
     if (wc) {
         wc->note(this, note);
     }
+
     switch (note->event) {
     case 1:
     case 2:

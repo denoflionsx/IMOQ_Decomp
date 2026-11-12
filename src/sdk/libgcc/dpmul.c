@@ -54,32 +54,40 @@ static inline fp_number_type* _fpmul_parts(fp_number_type* a, fp_number_type* b,
         a->sign = a->sign != b->sign;
         return a;
     }
+
     if (isnan(b)) {
         b->sign = a->sign != b->sign;
         return b;
     }
+
     if (isinf(a)) {
         if (iszero(b)) {
             return nan();
         }
+
         a->sign = a->sign != b->sign;
         return a;
     }
+
     if (isinf(b)) {
         if (iszero(a)) {
             return nan();
         }
+
         b->sign = a->sign != b->sign;
         return b;
     }
+
     if (iszero(a)) {
         a->sign = a->sign != b->sign;
         return a;
     }
+
     if (iszero(b)) {
         b->sign = a->sign != b->sign;
         return b;
     }
+
     // 128-bit product from 32-bit halves
     {
         fractype nl = a->fraction.ll & 0xFFFFFFFF;
@@ -97,15 +105,18 @@ static inline fp_number_type* _fpmul_parts(fp_number_type* a, fp_number_type* b,
         if (ps_hh__ < pp_hl) {
             res2 += 0x100000000ULL;
         }
+
         pp_hl = (ps_hh__ << 32) & 0xFFFFFFFF00000000ULL;
         res0 = pp_ll + pp_hl;
         if (res0 < pp_ll) {
             res2++;
         }
+
         res2 += ((ps_hh__ >> 32) & 0xFFFFFFFF) + pp_hh;
         high = res2;
         low = res0;
     }
+
     tmp->normal_exp = a->normal_exp + b->normal_exp;
     tmp->sign = a->sign != b->sign;
     tmp->normal_exp += 4;
@@ -115,16 +126,20 @@ static inline fp_number_type* _fpmul_parts(fp_number_type* a, fp_number_type* b,
             low >>= 1;
             low |= 1ULL << 63;
         }
+
         high >>= 1;
     }
+
     while (high < (1ULL << 60)) {
         tmp->normal_exp--;
         high <<= 1;
         if (low & (1ULL << 63)) {
             high |= 1;
         }
+
         low <<= 1;
     }
+
     // Low bits break an exact tie
     if ((high & 0xFF) == 0x80) {
         if (high & 0x100) {
@@ -134,6 +149,7 @@ static inline fp_number_type* _fpmul_parts(fp_number_type* a, fp_number_type* b,
             high += 0x80;
         }
     }
+
     tmp->fraction.ll = high;
     tmp->class = CLASS_NUMBER;
     return tmp;

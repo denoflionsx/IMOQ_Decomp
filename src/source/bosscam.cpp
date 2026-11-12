@@ -49,15 +49,18 @@ void ccBossCam::CamMain()
             if (ren >= 0.0f) {
                 Renp = ren / MaxRenge;
             }
+
             if (Renp <= 0.0f) {
                 Renp = 0.0f;
             }
+
             if (RenXrotFlg == 0) {
                 TempXrot = Xrot;
             }
             else {
                 TempXrot = Xrot * (BasisRot + Renp * LimitRot);
             }
+
             TempZrot = ZrotCont;
             sceVu0UnitMatrix(Mat);
             sceVu0RotMatrixZ(Mat, Mat, CamRot[2]);
@@ -78,8 +81,10 @@ void ccBossCam::CamMain()
             sceVu0AddVector(CamPos, CamPos, tempPos);
             sceVu0ApplyMatrix(TtempPos, Mat, TtempPos);
         }
+
         sceVu0AddVector(CamView, CamPos, TtempPos);
     }
+
     if (QuakeFlg) {
         sceVu0AddVector(Qpos, CamPos, Quakevector);
         sceVu0AddVector(Qview, CamView, Quakevector);
@@ -90,6 +95,7 @@ void ccBossCam::CamMain()
         cameraSetPos(CamPos, 2);
         cameraSetView(CamView, 2);
     }
+
     ZERO_VECTOR(Quakevector);
     QuakeFlg = 0;
 }
@@ -129,6 +135,7 @@ void ccBossCam::SetMode(int mode, float SetRenge, float* SetHi, ccChar* tmpchar)
     if (SetHi) {
         HiRange = SetHi[2];
     }
+
     switch (mode) {
     case 0:
     case 1:
@@ -203,9 +210,11 @@ void ccBossCam::Pad_Control()
                 else if (DircR < -2.3561945f) {
                     PadMoveFlg = 0;
                 }
+
                 if (DircR < 0.7853982f && DircR > -0.7853982f) {
                     PadMoveFlg = 1;
                 }
+
                 switch (PadMoveFlg) {
                 case 1:
                     MoveTransfer[1] += checkCameraDistModValue();
@@ -221,12 +230,14 @@ void ccBossCam::Pad_Control()
                     break;
                 }
             }
+
             if (ccSys->pad[0].direct & 2) {
                 ResetFlg = 1;
             }
             else if (ccSys->pad[0].direct & 1) {
                 ResetFlg = 2;
             }
+
             if (ZrotControlFlg) {
                 pow = 0.015f;
                 {
@@ -249,6 +260,7 @@ void ccBossCam::Pad_Control()
                         else if (ccSys->pad[0].pow[8] == 0) {
                             pow += 0.08f;
                         }
+
                         if (CameraType == 0) {
                             ZrotCont += pow;
                         }
@@ -263,6 +275,7 @@ void ccBossCam::Pad_Control()
                         else if (ccSys->pad[0].pow[9] == 0) {
                             pow += 0.08f;
                         }
+
                         if (CameraType == 0) {
                             ZrotCont -= pow;
                         }
@@ -271,9 +284,11 @@ void ccBossCam::Pad_Control()
                         }
                     }
                 }
+
                 if (ZrotCont > 0.5f) {
                     ZrotCont = 0.5f;
                 }
+
                 if (ZrotCont < -0.5f) {
                     ZrotCont = -0.5f;
                 }
@@ -289,18 +304,22 @@ void ccBossCam::Pad_Control()
                     MoveTransfer[1] = transfer[1] + MaxRenge;
                 }
             }
+
             if (ccSys->pad[0].direct & 8) {
                 MoveTransfer[1] += checkCameraDistModValue();
                 if (transfer[1] > MoveTransfer[1]) {
                     MoveTransfer[1] = transfer[1];
                 }
             }
+
             if (ccSys->pad[0].direct & 4) {
                 ResetFlg = 1;
             }
+
             if (ccSys->pad[0].direct & 1) {
                 ResetFlg = 2;
             }
+
             if (ZrotControlFlg) {
                 {
                     float powUD;
@@ -316,9 +335,11 @@ void ccBossCam::Pad_Control()
                         }
                     }
                 }
+
                 if (ZrotCont > 0.5f) {
                     ZrotCont = 0.5f;
                 }
+
                 if (ZrotCont < -0.5f) {
                     ZrotCont = -0.5f;
                 }
@@ -369,14 +390,17 @@ void ccBossCam::SetTransfer()
                 else {
                     Range = MoveTransfer[1] - tr;
                 }
+
                 ExTransfer = MoveTransfer[1];
             }
             else {
                 if (ExTransfer) {
                     Range = ExTransfer;
                 }
+
                 ExTransfer = 0.0f;
             }
+
             ExFlg = 1;
         }
         else if (MoveTransfer[1] > Range) {
@@ -479,11 +503,14 @@ float ccBossCam::CamZRotDeg2Dad(short memDircZ, short deg)
         else {
             dv = -RemitRotMax;
         }
+
         count++;
     }
+
     if (count > 20) {
         dv = dv * 2;
     }
+
     if (Checkdv < 0x80 && Checkdv > 0x70) {
         if (dv > 0) {
             dv = 0x80;
@@ -491,12 +518,15 @@ float ccBossCam::CamZRotDeg2Dad(short memDircZ, short deg)
         else {
             dv = -0x80;
         }
+
         count = 2;
     }
+
     if (Checkdv < 0x70) {
         dv = 0;
         count = 0;
     }
+
     if (!InitLock && dv) {
         deg += dv >> 2;
     }
@@ -504,11 +534,13 @@ float ccBossCam::CamZRotDeg2Dad(short memDircZ, short deg)
         deg = memDircZ;
         InitLock = 0;
     }
+
     if (abs(memDircZ - deg) <= 0x80) {
         deg = memDircZ;
         count = 0;
         RemitRotMax = RemitRot;
     }
+
     rot = DEG2RAD(deg);
     return rot;
 }

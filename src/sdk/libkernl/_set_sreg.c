@@ -111,6 +111,7 @@ void sceSifInitCmd(void)
         EIntr();
         return;
     }
+
     _cmd_init_check = 1;
     _data_table.pktbuf = UNCACHED(_pckt_buffer);
     _data_table.cbuf = UNCACHED(_send_buffer);
@@ -124,9 +125,11 @@ void sceSifInitCmd(void)
         _sys_buffer[i].func = 0;
         _sys_buffer[i].data = 0;
     }
+
     for (i = 0; i < 32; i++) {
         soft_reg[i] = 0;
     }
+
     _sys_buffer[0].func = (SifCmdHandler)_change_addr;
     _sys_buffer[0].data = &_data_table;
     _sys_buffer[1].func = (SifCmdHandler)_set_sreg;
@@ -136,9 +139,11 @@ void sceSifInitCmd(void)
     if (DMAC_STAT & 0x20) {
         DMAC_STAT = 0x20;
     }
+
     if (!(DMAC_SIF0_CHCR & 0x100)) {
         sceSifSetDChain();
     }
+
     sif0_handleid = AddDmacHandler(5, _sceSifCmdIntrHdlr, 0);
     EnableDmac(5);
     _data_table.iopbuf = (void*)sceSifGetReg(0x80000000);
@@ -147,8 +152,10 @@ void sceSifInitCmd(void)
         sceSifSendCmd(0x80000000, &_csdata, sizeof(_csdata), 0, 0, 0);
         return;
     }
+
     while (!(sceSifGetReg(4) & 0x20000)) {
     }
+
     _data_table.iopbuf = (void*)sceSifGetReg(2);
     sceSifSetReg(0x80000000, (unsigned int)_data_table.iopbuf);
     sceSifSetReg(0x80000001, (unsigned int)&_data_table);
@@ -215,6 +222,7 @@ static unsigned int _sceSifSendCmd(int cid, int mode, void* packet, int packet_s
     if ((unsigned int)(packet_size - 16) > 96) {
         return 0;
     }
+
     count = 0;
     if (size > 0) {
         dmat[0].data = (unsigned int)src;
@@ -232,6 +240,7 @@ static unsigned int _sceSifSendCmd(int cid, int mode, void* packet, int packet_s
         header->dsize = 0;
         header->dest = 0;
     }
+
     dmat[count].data = (unsigned int)packet;
     dmat[count].addr = (unsigned int)_data_table.iopbuf;
     dmat[count].size = packet_size;
@@ -243,6 +252,7 @@ static unsigned int _sceSifSendCmd(int cid, int mode, void* packet, int packet_s
     if (mode & 1) {
         return isceSifSetDma(dmat, count);
     }
+
     return sceSifSetDma(dmat, count);
 }
 
@@ -272,13 +282,16 @@ static int _sceSifCmdIntrHdlr(int channel)
     if (n == 0) {
         return 0;
     }
+
     n = (n + 15) / 16;
+
     // Free the slot before copying; handlers see psize 0
     header->psize = 0;
     src = (u_long128*)header;
     for (i = 0; i < n; i++) {
         packet[i] = *src++;
     }
+
     isceSifSetDChain();
     header = (volatile SifCmdHeader*)packet;
     if (header->cid < 0) {
@@ -299,6 +312,7 @@ static int _sceSifCmdIntrHdlr(int channel)
             }
         }
     }
+
     __asm__ volatile("sync\n\tei" : : : "memory");
     return 0;
 }

@@ -15,6 +15,7 @@ void __malloc_lock(struct _reent* ptr)
         call_count++;
         return;
     }
+
     WaitSema(__sce_sema_id);
     __malloc_lock_owner = thread_id;
     call_count++;

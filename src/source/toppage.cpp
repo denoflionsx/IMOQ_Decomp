@@ -128,6 +128,7 @@ void ccThToppageCtrl::_ChangeMode(int mode)
         if (m_cmd != 1) {
             ccSoundFadeOut();
         }
+
         scFadeDef->EntryFlash2(30, 1, 0x80000000, 0.0f, 0.0f, 512.0f, 384.0f);
     }
 }
@@ -218,16 +219,19 @@ void ccThToppageCtrl::_Normal()
         ccSeOn(6);
         tsel--;
     }
+
     if (ccIsKeyRepeat(0x4000, 6)) {
         ccSeOn(6);
         tsel++;
     }
+
     if (tsel < 0) {
         tsel = 2;
     }
     else if (tsel > 2) {
         tsel = 0;
     }
+
     _SetCommand(tsel);
     if ((ccSys->pad[0].push & saveData->assignPADok) && eventMng->CheckOperate(tsel + 6, 0) && eventMng->CheckOperate(tsel + 25, 0)) {
         if (tsel == 0) {
@@ -236,11 +240,13 @@ void ccThToppageCtrl::_Normal()
         else {
             ccSeOn(4);
         }
+
         _ChangeMode(2);
         if (tsel == 0 || tsel == 2) {
             game->enableReset = 0;
         }
     }
+
     m_anmCommand->AnimateForward();
     m_anmCommand->Draw();
     if (m_bBBSNew) {
@@ -259,6 +265,7 @@ void ccThToppageCtrl::_Exit()
         m_anmNew->AnimateForward();
         m_anmNew->Draw();
     }
+
     if (m_actCount++ >= 30) {
         switch (m_cmd) {
         case 0:
@@ -295,6 +302,7 @@ void ccThToppageCtrl::_BBS()
             };
             {
             }
+
             scFadeDef->EntryFlash(30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
         }
     }
@@ -317,5 +325,6 @@ unsigned char ccIsKeyRepeat(unsigned int key, unsigned int interval)
             return 1;
         }
     }
+
     return 0;
 }

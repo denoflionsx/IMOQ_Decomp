@@ -326,17 +326,21 @@ static void ccDestEnemyL(ccEntryObj* obj)
     if (wc) {
         delete wc;
     }
+
     dc = gw->dc;
     if (dc) {
         delete dc;
     }
+
     br = gw->br;
     if (br) {
         delete br;
     }
+
     if (gw->stBuf0) {
         delete gw->stBuf0;
     }
+
     gw->delLight();
     for (i = 0; i < 2; i++) {
         if (gw->lgt[i]) {
@@ -407,6 +411,7 @@ ccEnemyL::ccEnemyL(ccEntry* ent)
         eneType = 4;
         break;
     }
+
     wc = 0;
     switch (eneType) {
     case 0:
@@ -462,6 +467,7 @@ ccEnemyL::ccEnemyL(ccEntry* ent)
         }
         break;
     }
+
     dc = 0;
     switch (eneType) {
     case 2:
@@ -471,6 +477,7 @@ ccEnemyL::ccEnemyL(ccEntry* ent)
         dc = new ccEnemyDustCtrl(7, eld1DustInfo, this);
         break;
     }
+
     br = 0;
     switch (eneType) {
     case 2:
@@ -485,6 +492,7 @@ ccEnemyL::ccEnemyL(ccEntry* ent)
                 lid = eneId - 201;
                 break;
             }
+
             bi = &elBrInfo[lid];
             bi->objp = (ccObj*)clump->GetObjAdrsF(bi->objName, 0, 0);
             bi->ccsc = ccsc;
@@ -492,6 +500,7 @@ ccEnemyL::ccEnemyL(ccEntry* ent)
         }
         break;
     }
+
     bobj0 = bobj1 = 0;
     stBuf0 = 0;
     surfaceDeg = 0;
@@ -507,11 +516,13 @@ ccEnemyL::ccEnemyL(ccEntry* ent)
     for (i = 0; i < 2; i++) {
         lgt[i] = 0;
     }
+
     lgtFlag = 0;
     lgtDeg = 0;
     if (eneType == 3) {
         initELG();
     }
+
     destFunc = ccDestEnemyL;
 }
 
@@ -563,6 +574,7 @@ void ccEnemyL::action()
         if (actCnt == 0) {
             anmNum = (ccRand() & 1) + 8;
         }
+
         if (anmFlag) {
             actionFlag = 1;
         }
@@ -576,6 +588,7 @@ void ccEnemyL::action()
     case 9:
         break;
     }
+
     switch (eneType) {
     case 4:
     case 2:
@@ -590,12 +603,14 @@ void ccEnemyL::action()
         moveELG();
         break;
     }
+
     if (anmNum == 7) {
         moveFlag = 1;
     }
     else {
         moveFlag = 0;
     }
+
     if (eneType == 3) {
         dispSW = 0;
     }
@@ -619,11 +634,14 @@ void ccEnemyL::moveEL()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+
         // FAKEMATCH
         if (0) {
         }
+
         if (0) {
         }
+
         actFollow(targetDirc, 0.02f, 0.5f * maxSpd, 0.03f, 1.0f);
         ccSetRad(&dirc[2], mdirc[2], 0.05f);
         break;
@@ -660,6 +678,7 @@ void ccEnemyL::moveEL()
         // FAKEMATCH
         {
         }
+
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
@@ -677,8 +696,10 @@ void ccEnemyL::moveEL2()
             // FAKEMATCH
             if (0) {
             }
+
             if (0) {
             }
+
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -692,10 +713,13 @@ void ccEnemyL::moveEL2()
 
             ccSetRadDisperse(&targetDirc, 0.7853982f);
         }
+
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
+
         // FAKEMATCH
         if (0) {
         }
+
         if (0) {
         }
         break;
@@ -704,8 +728,10 @@ void ccEnemyL::moveEL2()
             // FAKEMATCH
             if (0) {
             }
+
             if (0) {
             }
+
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
@@ -716,8 +742,10 @@ void ccEnemyL::moveEL2()
         // FAKEMATCH
         if (0) {
         }
+
         if (0) {
         }
+
         actFollow(baseDirc, 0.01f, 0.5f * maxSpd, 0.06f, 0.0f);
         break;
     case 5:
@@ -725,8 +753,10 @@ void ccEnemyL::moveEL2()
             // FAKEMATCH
             if (0) {
             }
+
             if (0) {
             }
+
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -759,12 +789,15 @@ void ccEnemyL::exclusive()
     if (eneType == 3) {
         dispELG();
     }
+
     if (wc) {
         wc->ctrl(this);
     }
+
     if (dc) {
         dc->ctrl(this, 0);
     }
+
     switch (eneType) {
     case 2:
         exclELW();
@@ -817,6 +850,7 @@ void ccEnemyL::exclELD()
         else {
             ApproachGroundHeight(&yoffs, 0.1f);
         }
+
         if (br) {
             br->ctrlBreath();
             if (targetFlag && actNum == 6 && (atkNum == 4 || atkNum == 5)) {
@@ -828,6 +862,7 @@ void ccEnemyL::exclELD()
                     bp = &elBrParam[1];
                     break;
                 }
+
                 br->setBreath(bp, this);
             }
         }
@@ -880,15 +915,18 @@ void ccEnemyL::animScale()
         }
         break;
     }
+
     if (springCnt < 0.01f) {
         springCnt = 0.0f;
     }
+
     if (springCnt) {
         springCnt -= springDec;
         scale1[0] = 1.0f + springZoom * springCnt * sinf(1.5707964f + 6.2831855f * springCnt);
         scale1[1] = 1.0f + springZoom * springCnt * cosf(1.5707964f + 6.2831855f * springCnt);
         scale1[2] = 1.0f + springZoom * springCnt * sinf(6.2831855f * springCnt);
     }
+
     scale[0] = scale0[0] * scale1[0];
     scale[1] = scale0[1] * scale1[1];
     scale[2] = scale0[2] * scale1[2];
@@ -923,6 +961,7 @@ void ccEnemyL::animColor()
     int lfix;
 
     lmod = bobj0->model;
+
     // llp: the 64-bit GS ALPHA value after dupFlag
     lip = (unsigned int*)&lmod->dupFlag;
     llp = (unsigned long*)(lip + 1);
@@ -940,6 +979,7 @@ void ccEnemyL::animColor()
         if (actCnt == 0) {
             attackType = ccRand() & 3;
         }
+
         switch (attackType) {
         case 0:
             SetObjectBlendType(bobj1, 1);
@@ -987,11 +1027,13 @@ void ccEnemyL::animColor()
                 break;
             }
         }
+
         switch (damageNum) {
         case 0:
             if (damageCnt == 0) {
                 damageBlink = ccRand() % 3 + 6;
             }
+
             if (IsBlinkOn(damageCnt, damageBlink)) {
                 lf = 96.0f + 32.0f * sinf(DEG2RAD(damageDeg));
                 lfix = (int)lf;
@@ -1007,6 +1049,7 @@ void ccEnemyL::animColor()
             if (damageCnt == 0) {
                 damageBlink = ccRand() % 3 + 6;
             }
+
             if (IsBlinkOn(damageCnt, damageBlink)) {
                 lf = 64.0f + 64.0f * cosf(DEG2RAD(damageDeg));
                 lfix = (int)lf;
@@ -1022,6 +1065,7 @@ void ccEnemyL::animColor()
             if (damageCnt == 0) {
                 damageBlink = ccRand() % 3 + 6;
             }
+
             if (IsBlinkOn(damageCnt, damageBlink)) {
                 lf = 48.0f + 16.0f * sinf(DEG2RAD(damageDeg));
                 lfix = (int)lf;
@@ -1037,6 +1081,7 @@ void ccEnemyL::animColor()
             if (damageCnt == 0) {
                 damageBlink = ccRand() % 3 + 6;
             }
+
             if (IsBlinkOn(damageCnt, damageBlink)) {
                 lf = 96.0f + 64.0f * sinf(DEG2RAD(damageDeg));
                 lfix = (int)lf;
@@ -1089,11 +1134,14 @@ void ccEnemyL::animTexture()
         if (lf >= 255.0f) {
             lf -= 255.0f;
         }
+
         if (lf < 0.0f) {
             lf += 255.0f;
         }
+
         stData[i].s = lf;
     }
+
     switch (actNum) {
     case 6:
         lmod = bobj1->model;
@@ -1106,6 +1154,7 @@ void ccEnemyL::animTexture()
             if (lf > 255.0f) {
                 lf -= 128.0f;
             }
+
             stData[i].s = lf;
         }
         break;
@@ -1157,6 +1206,7 @@ void ccEnemyL::setLight()
             lvec[0] = -180.0f;
             break;
         }
+
         sceVu0ApplyMatrix(lvec, lmat, lvec);
         sceVu0CopyVector(lpos, bobj0->lwMatrix[3]);
         AddLightJitter(lpos);
@@ -1168,6 +1218,7 @@ void ccEnemyL::setLight()
         SetLightRange(lgt[i], 1000.0f + 1000.0f * (1.0f + sinf(DEG2RAD(lgtDeg))));
         AddSceneLight(lgt[i]);
     }
+
     lgtFlag = 1;
 }
 
@@ -1181,6 +1232,7 @@ void ccEnemyL::delLight()
                 cc3d->lightGrp.DelGrp(lgt[i]);
             }
         }
+
         lgtFlag = 0;
     }
 }
@@ -1202,6 +1254,7 @@ void ccEnemyL::setExtendSkill()
     if (actNum == 6) {
         return;
     }
+
     for (i = 0; i < skillNum; i++) {
         lst = &skillList[i];
         switch (lst->atkId) {
@@ -1213,19 +1266,24 @@ void ccEnemyL::setExtendSkill()
                 if (lsid < 0) {
                     lsid = -lsid;
                 }
+
                 if (lsid < 150) {
                     lsid += 150;
                 }
+
                 if (lsid > 294) {
                     lsid -= 9;
                 }
+
                 if (lsid == 152 || lsid == 155 || (lsid >= 163 && lsid <= 192 && lsid != 177)) {
                     lsid = ccRand() % 102;
                     if (lsid < 0) {
                         lsid = -lsid;
                     }
+
                     lsid += 193;
                 }
+
                 lspp = ccGetSkillParam(lsid);
                 if (lsid >= 193 && lspp->level == 1) {
                     lsid++;
@@ -1238,16 +1296,19 @@ void ccEnemyL::setExtendSkill()
                 if (lsid < 0) {
                     lsid = -lsid;
                 }
+
                 lsid = elgSkillTbl[elgType - 1][lsid];
                 lspp = ccGetSkillParam(lsid);
                 break;
             }
+
             lst->skiId = lsid;
             lst->skiParam = lspp;
             setSkillRate();
             break;
         }
     }
+
     SP = 999;
 }
 
@@ -1259,6 +1320,7 @@ inline void* DupMem(void* src, int n, int es)
     if (p) {
         memcpy(p, src, size);
     }
+
     return p;
 }
 
@@ -1299,6 +1361,7 @@ void ccEnemyL::initELG()
     case 3:
         break;
     }
+
     switch (elgType) {
     case 1:
     case 2:
@@ -1306,6 +1369,7 @@ void ccEnemyL::initELG()
             for (i = 0; i < 2; i++) {
                 lgt[i] = new ccOmniLight;
             }
+
             switch (elgType) {
             case 1:
             default:
@@ -1315,6 +1379,7 @@ void ccEnemyL::initELG()
                 m1 = 0xFF4040;
                 break;
             }
+
             for (i = 0; i < 2; i++) {
                 lgt[i]->farDownStart = 0.0f;
                 SetFarDown(lgt[i]);
@@ -1323,6 +1388,7 @@ void ccEnemyL::initELG()
         }
         break;
     }
+
     m0 = sParam->mag0;
     m1 = sParam->mag1;
     sParam->mag0 = 1;
@@ -1354,6 +1420,7 @@ void ccEnemyL::moveELG()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 0.7853982f);
         }
+
         float targetSpeed = 0.5f * maxSpd;
         float reduction = 1.0f;
 
@@ -1416,6 +1483,7 @@ void ccEnemyL::dispELG()
         dispSW = 0;
         return;
     }
+
     dispSW = 1;
     switch (elgType) {
     case 0:
@@ -1464,6 +1532,7 @@ void ccEnemyL::note(ccAnmNote* note)
     if (wc) {
         wc->note(this, note);
     }
+
     switch (note->event) {
     case 1:
     case 2:

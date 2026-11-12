@@ -72,6 +72,7 @@ void TOBJ::Init(ccStream* ccsp, char* name, int t)
         dog[1] = new ccAnm;
         dog[1]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sft5run0", 0), 0);
     }
+
     tmp = fieldrand(360) - 180;
     r = tmp / 57.295776f;
     speed = 10.0f;
@@ -86,6 +87,7 @@ void TOBJ::Init(ccStream* ccsp, char* name, int t)
         pos[0] -= 2500.0f;
         pos[1] -= 2500.0f;
     }
+
     alpha = 0.0f;
     rot[2] = r;
     sleep = 0;
@@ -95,6 +97,7 @@ void TOBJ::Init(ccStream* ccsp, char* name, int t)
         rot[2] = 0.0f;
         life = 1;
     }
+
     if (type == 0 || type == 2) {
         tobjSeLoopStart(pos);
     }
@@ -110,17 +113,20 @@ void TOBJ::Draw()
     if (sleep) {
         return;
     }
+
     anm->AnimateForward();
     if (type == 4) {
         dog[0]->AnimateForward();
         dog[1]->AnimateForward();
     }
+
     if (type == 0) {
         SetTp(anm, 0.8f);
     }
     else {
         SetTp(anm, 1.0f);
     }
+
     if (life > 100 && alpha < 1.0f) {
         alpha += 0.01f;
         if (type == 0 || type == 2) {
@@ -133,23 +139,27 @@ void TOBJ::Draw()
                 alpha = 1.0f;
             }
         }
+
         anm->localtp = alpha;
         if (type == 4) {
             dog[0]->localtp = alpha;
             dog[1]->localtp = alpha;
         }
     }
+
     if (life < 100) {
         alpha -= 0.01f;
         if (alpha < 0.0f) {
             alpha = 0.0f;
         }
+
         anm->localtp = alpha;
         if (type == 4) {
             dog[0]->localtp = alpha;
             dog[1]->localtp = alpha;
         }
     }
+
     if (type != 3) {
         anm->SetMatrix_PosRotZYX(pos, rot);
         if (type == 4) {
@@ -176,9 +186,11 @@ void TOBJ::Draw()
         rot[2] = 0.0f;
         anm->SetMatrix_PosRotZYX(pos, rot);
     }
+
     if ((type == 0 || type == 2 || type == 4) && alpha != 0.0f) {
         tobjSeLoop(pos, alpha);
     }
+
     if (clip == 0) {
         ccDrawEnv::active->shadowLength = 3.0f * pos[2];
         SetShadowAlpha(ccDrawEnv::active, alpha);
@@ -188,6 +200,7 @@ void TOBJ::Draw()
             dog[0]->Draw();
             dog[1]->Draw();
         }
+
         SetShadowPacket(ccDrawEnv::active, worldman->shadow);
     }
 }
@@ -207,6 +220,7 @@ void TOBJ::Move()
         sleep--;
         return;
     }
+
     switch (type) {
     case 0:
     case 2:
@@ -220,6 +234,7 @@ void TOBJ::Move()
         if (sqrt(lp[0] * lp[0] + lp[1] * lp[1]) > 19200.0) {
             clip = 1;
         }
+
         h = worldman->GetHeight(pos[0], pos[1]);
         if (h > 0.0f) {
             pos[2] = 2400.0f + h;
@@ -236,12 +251,14 @@ void TOBJ::Move()
         if (u > 1.0f) {
             u -= 1.0f;
         }
+
         mat = (ccMaterial*)ccs->GetSubstAdrsF("MAT_sft2clo2", 0);
         mat->v = Ftoi12(v) - mat->chunk->cropV;
         v += 0.0015f;
         if (v > 1.0f) {
             v -= 1.0f;
         }
+
         ccTransPosW2P(lp, pos);
         ccTransPosP2W(pos, lp);
         h = worldman->GetHeight(pos[0], pos[1]);
@@ -265,6 +282,7 @@ void TOBJ::Move()
         }
         break;
     }
+
     life--;
     if (life == 0) {
         r = (int)(fieldrand(360) - 180) / 57.295776f;
@@ -283,6 +301,7 @@ void TOBJ::Move()
         else {
             pos[2] = 2400.0f;
         }
+
         if (type == 1) {
             pos[2] += 1600.0f;
             rot[2] = 0.0f;
@@ -293,6 +312,7 @@ void TOBJ::Move()
             tp[0] = pos[0];
             tp[1] = pos[2];
         }
+
         if (type == 3) {
             sceVu0CopyVector(pos, plw.pw->pos);
             tmp = fieldrand(4000);
@@ -300,6 +320,7 @@ void TOBJ::Move()
             tmp = fieldrand(4000);
             pos[1] = pos[1] + (tmp - 2000.0f);
         }
+
         sleep = fieldrand(100) + 30;
     }
 }
@@ -362,6 +383,7 @@ void BIRD::Move()
     if (sqrt(lp[0] * lp[0] + lp[1] + lp[1]) > 9600.0) {
         clip = 1;
     }
+
     rot2[2] = rot;
     clump->SetMatrix_PosRotZYX(pos, rot2);
     rot += step;

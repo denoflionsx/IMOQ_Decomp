@@ -77,6 +77,7 @@ static int __sprint(FILE* fp, struct __suio* uio)
         uio->uio_iovcnt = 0;
         return (0);
     }
+
     err = __sfvwrite(fp, uio);
     uio->uio_resid = 0;
     uio->uio_iovcnt = 0;
@@ -103,9 +104,11 @@ static int __sbprintf(FILE* fp, const char* fmt, va_list ap)
     if (ret >= 0 && fflush(&fake)) {
         ret = EOF;
     }
+
     if (fake._flags & __SERR) {
         fp->_flags |= __SERR;
     }
+
     return (ret);
 }
 
@@ -237,13 +240,16 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
                 break;
             }
         }
+
         if ((m = fmt - cp) != 0) {
             PRINT(cp, m);
             ret += m;
         }
+
         if (n <= 0) {
             goto done;
         }
+
         fmt++;
 
         flags = 0;
@@ -261,6 +267,7 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
             if (!sign) {
                 sign = ' ';
             }
+
             goto rflag;
         case '#':
             flags |= ALT;
@@ -270,6 +277,7 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
             if ((width = va_arg(ap, int)) >= 0) {
                 goto rflag;
             }
+
             width = -width;
 
         case '-':
@@ -284,11 +292,13 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
                 prec = n < 0 ? -1 : n;
                 goto rflag;
             }
+
             n = 0;
             while (is_digit(ch)) {
                 n = 10 * n + to_digit(ch);
                 ch = *fmt++;
             }
+
             prec = n < 0 ? -1 : n;
             goto reswitch;
         case '0':
@@ -325,6 +335,7 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
             else {
                 flags |= LONGINT;
             }
+
             goto rflag;
         case 'q':
             flags |= QUADINT;
@@ -344,6 +355,7 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
                 _uquad = -_uquad;
                 sign = '-';
             }
+
             base = DEC;
             goto number;
         case 'e':
@@ -369,10 +381,12 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
                 if (_fpvalue < 0) {
                     sign = '-';
                 }
+
                 cp = "Inf";
                 size = 3;
                 break;
             }
+
             if (isnan(_fpvalue)) {
                 cp = "NaN";
                 size = 3;
@@ -391,6 +405,7 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
                     ch = 'g';
                 }
             }
+
             if (ch <= 'e') {
                 --expt;
                 expsize = exponent(expstr, expt, ch);
@@ -434,6 +449,7 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
             else {
                 *va_arg(ap, int*) = ret;
             }
+
             continue;
         case 'O':
             flags |= LONGINT;
@@ -454,6 +470,7 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
             if ((cp = va_arg(ap, char*)) == NULL) {
                 cp = "(null)";
             }
+
             if (prec >= 0) {
                 char* p = memchr(cp, 0, prec);
 
@@ -470,6 +487,7 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
             else {
                 size = strlen(cp);
             }
+
             sign = '\0';
             break;
         case 'U':
@@ -520,6 +538,7 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
                         *--cp = to_char(_uquad % 10);
                         _uquad /= 10;
                     }
+
                     *--cp = to_char(_uquad);
                     break;
 
@@ -536,6 +555,7 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
                     goto skipsize;
                 }
             }
+
             size = buf + BUF - cp;
         skipsize:
             break;
@@ -627,6 +647,7 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
                 else {
                     PRINT(cp, 1);
                 }
+
                 PRINT(expstr, expsize);
             }
         }
@@ -660,6 +681,7 @@ static char* cvt(struct _reent* data, double value, int ndigits, int flags, char
         if (ch == 'e' || ch == 'E') {
             ndigits++;
         }
+
         mode = 2;
     }
 
@@ -681,15 +703,19 @@ static char* cvt(struct _reent* data, double value, int ndigits, int flags, char
             if (*digits == '0' && value) {
                 *decpt = -ndigits + 1;
             }
+
             bp += *decpt;
         }
+
         if (value == 0) {
             rve = bp;
         }
+
         while (rve < bp) {
             *rve++ = '0';
         }
     }
+
     *length = rve - digits;
     return (digits);
 }
@@ -708,6 +734,7 @@ static int exponent(char* p0, int exp, int fmtch)
     else {
         *p++ = '+';
     }
+
     t = expbuf + MAXEXP;
     if (exp > 9) {
         do {
@@ -721,5 +748,6 @@ static int exponent(char* p0, int exp, int fmtch)
         *p++ = '0';
         *p++ = to_char(exp);
     }
+
     return (p - p0);
 }

@@ -76,12 +76,14 @@ int sceDevVu0Pause(void)
         break;
     case 4:
         WRITE_VI(28, READ_VI(28) | 1);
+
         // fallthrough
     case 0:
     case 3:
         result = 1;
         break;
     }
+
     return result;
 }
 
@@ -96,6 +98,7 @@ int sceDevVu0Continue(void)
             result = 1;
         }
     }
+
     return result;
 }
 
@@ -109,6 +112,7 @@ void sceDevVu0PutDBit(int value)
     else {
         control &= ~4;
     }
+
     WRITE_VI(28, control);
 }
 
@@ -122,6 +126,7 @@ void sceDevVu0PutTBit(int value)
     else {
         control &= ~8;
     }
+
     WRITE_VI(28, control);
 }
 
@@ -142,12 +147,15 @@ int sceDevVu0Sync(void)
     if (status & 2) {
         return 1;
     }
+
     if (status & 4) {
         return 2;
     }
+
     if (status & 8) {
         return 3;
     }
+
     return (status & 1) * 4;
 }
 
@@ -169,6 +177,7 @@ int sceDevVu0GetCnd(Vu0Condition* cnd)
     if (sceDevVu0CheckBusy()) {
         return 0;
     }
+
     // Retail leaves cnd->vf unwritten
     __asm__("cfc2 %0,$16" : "=r"(value));
     cnd->status = value;
@@ -225,6 +234,7 @@ int sceDevVu0PutCnd(const Vu0Condition* cnd)
     if (sceDevVu0CheckBusy()) {
         return 0;
     }
+
     __asm__ volatile("lqc2 vf0,0x0(%0)" : : "r"(vf) : "memory");
     __asm__ volatile("lqc2 vf1,0x10(%0)" : : "r"(vf) : "memory");
     __asm__ volatile("lqc2 vf2,0x20(%0)" : : "r"(vf) : "memory");

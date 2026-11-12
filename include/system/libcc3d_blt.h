@@ -46,6 +46,7 @@ public:
         if (texRoot == 0 && clutRoot == 0) {
             return 1;
         }
+
         return 0;
     }
     ~ccBltGrpChunk();

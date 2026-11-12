@@ -19,6 +19,7 @@ float __ieee754_acosf(float x)
     const float one = 0x1.0p+0f;
     const float pi = 0x1.921fb4p+1f;
     const float pio2_hi = 0x1.921fb4p+0f;
+
     // Rounded sums pi + 2*pio2_lo and pio2_hi + pio2_lo
     const float pi_rounded = 0x1.921fb6p+1f;
     const float pio2_rounded = 0x1.921fb6p+0f;
@@ -49,10 +50,12 @@ float __ieee754_acosf(float x)
     else if (ix > 0x3F800000) {
         return (x - x) / (x - x);
     }
+
     if (ix < 0x3F000000) {
         if (ix <= 0x23000000) {
             return pio2_rounded;
         }
+
         z = x * x;
         p = z * (pS0 + z * (pS1 + z * (pS2 + z * (pS3 + z * (pS4 + z * pS5)))));
         q = one + z * (qS1 + z * (qS2 + z * (qS3 + z * qS4)));
@@ -73,6 +76,7 @@ float __ieee754_acosf(float x)
 
         z = (one - x) * 0.5f;
         s = __ieee754_sqrtf(z);
+
         // Truncated root in df; c corrects it
         df = s;
         GET_FLOAT_WORD(idf, df);

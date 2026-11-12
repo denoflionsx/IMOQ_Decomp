@@ -28,11 +28,13 @@ int ccParty::AddMember(int spcID)
             if (memberChar[i] == 0) {
                 return -1;
             }
+
             memberID[i] = (unsigned short)spcID;
             num++;
             return i;
         }
     }
+
     return -1;
 }
 
@@ -55,6 +57,7 @@ int ccParty::CheckMemberID(int spcID)
             return i;
         }
     }
+
     return -1;
 }
 
@@ -91,6 +94,7 @@ inline int ccParty::CheckAnnihilation()
             }
         }
     }
+
     return dead == n;
 }
 

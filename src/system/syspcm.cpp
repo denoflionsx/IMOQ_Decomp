@@ -56,6 +56,7 @@ void ccPcmSound::StartPlay()
     if (pcmSetData) {
         pcmSetData = 0;
     }
+
     if (tscb) {
         tscb->param[1] |= PCM_START;
         SignalSema(pcmSema);
@@ -69,11 +70,13 @@ void ccPcmSound::NextData()
     if (pcmSetData) {
         pcmSetData = 0;
     }
+
     if (tscb) {
         f = DIntr();
         if (pcmBuffCntNext < 0) {
             pcmBuffCntNext = pcmBuffCnt;
         }
+
         if (f) {
             EIntr();
         }
@@ -85,6 +88,7 @@ void ccPcmSound::EndPlay()
     if (pcmSetData) {
         pcmSetData = 0;
     }
+
     if (tscb) {
         tscb->param[1] |= PCM_END;
         SignalSema(pcmSema);
@@ -112,10 +116,12 @@ char* ccPcmSound::GetWriteBlock()
     if (tscb == 0) {
         return 0;
     }
+
     if (pcmBuff == 0 || pcmBuffCnt == 256) {
         pcmErr0++;
         return 0;
     }
+
     return pcmBuff + pcmBuffWNum * 1024;
 }
 
@@ -132,6 +138,7 @@ void ccPcmSound::SetWriteBlock()
         if (f) {
             EIntr();
         }
+
         SignalSema(pcmSema);
     }
 }
@@ -145,6 +152,7 @@ void ccPcmSound::PlayThread(ccTscb* tsm)
     while (rpc3called == 1) {
         tsm->Breath(1);
     }
+
     sewordCmd(0x120, 0);
     sbuff[0] = 0x100;
     sbuff[1] = 8;
@@ -158,6 +166,7 @@ void ccPcmSound::PlayThread(ccTscb* tsm)
             tsm->param[2] = 0;
             sewordCmd2a(0x250, (int)data);
         }
+
         if (playflag) {
             if (f & PCM_END) {
                 playflag = 0;
@@ -175,15 +184,18 @@ void ccPcmSound::PlayThread(ccTscb* tsm)
             if (f & PCM_CLOSE) {
                 break;
             }
+
             if (f & PCM_START) {
                 playflag = 1;
                 sewordCmd2(0x230, sbuff, 0x40);
             }
         }
+
         while (pcmBuffCnt) {
             if (pcmBuffCntNext == 0) {
                 sewordCmd2a(0x260, 0);
             }
+
             sewordCmd2(0x220, pcmBuff + pcmBuffRNum * 1024, 0x400);
             f = DIntr();
             pcmBuffRNum = (pcmBuffRNum + 1) % 256;
@@ -191,11 +203,13 @@ void ccPcmSound::PlayThread(ccTscb* tsm)
             if (pcmBuffCntNext >= 0) {
                 pcmBuffCntNext--;
             }
+
             if (f) {
                 EIntr();
             }
         }
     }
+
     sewordCmd2a(0x210, 0);
     DeleteSema(pcmSema);
     pcmSema = -1;

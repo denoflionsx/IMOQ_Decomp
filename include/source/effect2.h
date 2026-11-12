@@ -224,6 +224,7 @@ public:
         if (!m_instance) {
             m_instance = new ccEffectElementManager;
         }
+
         return m_instance;
     }
     bool Entry(ccEffectElement* eff)
@@ -237,9 +238,11 @@ public:
                 break;
             }
         }
+
         if (no == -1) {
             return false;
         }
+
         return true;
     }
 }; /* size 0x1000 */

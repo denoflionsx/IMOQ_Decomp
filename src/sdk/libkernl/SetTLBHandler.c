@@ -69,6 +69,7 @@ void* SetDebugHandler(int cause, void* handler)
     if ((unsigned int)(cause - 1) >= 13) {
         return (void*)0xFFFFFFFF;
     }
+
     old = _kDebugHandler[cause];
     _kDebugHandler[cause] = handler;
     if ((unsigned int)(cause - 1) < 3) {
@@ -77,6 +78,7 @@ void* SetDebugHandler(int cause, void* handler)
     else {
         SetVCommonHandler(cause, _kDebugException);
     }
+
     return old;
 }
 
@@ -106,6 +108,7 @@ static int kCopy(void* dst, const void* src, unsigned int size)
     for (i = 0; i < count; i++) {
         *destination++ = *source++;
     }
+
     return 0;
 }
 
@@ -208,6 +211,7 @@ int SetTLBEntry(unsigned int index, unsigned int mask, unsigned int hi, unsigned
     if (index - 13 >= 35) {
         return -1;
     }
+
     return _SetTLBEntry(index, mask, hi, lo0, lo1);
 }
 
@@ -339,6 +343,7 @@ static int InitTLB32MB(void)
         TLBInfo.NumKernelTLBEntries + TLBInfo.NumDefaultTLBEntries,
         TLBInfo.NumKernelTLBEntries + TLBInfo.NumDefaultTLBEntries + TLBInfo.NumExtendedTLBEntries - 1
     );
+
     // Clear CP0 Wired
     __asm__ volatile("mtc0 $0, $6\n\tsync.p" : : : "memory");
     n = TLBInfo.NumKernelTLBEntries;
@@ -347,17 +352,21 @@ static int InitTLB32MB(void)
         kprintf("# TLB over flow (1)");
         Exit(1);
     }
+
     for (entry = TLBInfo.kernelTLB; i < n; i++, entry++) {
         _SetTLBEntry(i, entry->PageMask, entry->EntryHi, entry->EntryLo0, entry->EntryLo1);
     }
+
     n = i + TLBInfo.NumDefaultTLBEntries;
     if (n >= 49) {
         kprintf("# TLB over flow (2)");
         Exit(1);
     }
+
     for (entry = TLBInfo.defaultTLB; i < n; i++, entry++) {
         _SetTLBEntry(i, entry->PageMask, entry->EntryHi, entry->EntryLo0, entry->EntryLo1);
     }
+
     TLBInfo.NumWiredEntries = i;
     __asm__ volatile("mtc0 %0, $6\n\tsync.p" : : "r"(i) : "memory");
     if (TLBInfo.NumExtendedTLBEntries > 0) {
@@ -366,12 +375,15 @@ static int InitTLB32MB(void)
             kprintf("# TLB over flow (3)");
             Exit(1);
         }
+
         for (entry = TLBInfo.extendedTLB; i < n; i++, entry++) {
             _SetTLBEntry(i, entry->PageMask, entry->EntryHi, entry->EntryLo0, entry->EntryLo1);
         }
     }
+
     for (j = i; j < 48; j++) {
         _SetTLBEntry(j, 0, 0xE0000000 + (j << 13), 0, 0);
     }
+
     return i;
 }

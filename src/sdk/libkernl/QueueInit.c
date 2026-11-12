@@ -85,10 +85,12 @@ static void sceTtyHandler(int event, int param, void* opt)
             if (ti->rlen + param > sizeof(rbuf)) {
                 kprintf("TTY: packet size larger than expect\n");
             }
+
             count = sceDeci2ExRecv(ti->socket, ti->rbuf + ti->rlen, param);
             if (count < 0) {
                 kprintf("TTY: receive error");
             }
+
             ti->rlen += count;
         }
         else {
@@ -97,8 +99,10 @@ static void sceTtyHandler(int event, int param, void* opt)
                 *ti->queue->wp = ti->rbuf[count];
                 QueuePeekWriteDone(ti->queue);
             }
+
             ti->rlen = 0;
         }
+
         return;
     case 3:
         sent = sceDeci2ExSend(ti->socket, ti->wbuf, ti->wlen);
@@ -106,6 +110,7 @@ static void sceTtyHandler(int event, int param, void* opt)
             kprintf("TTY: send err %d\n", sent);
             break;
         }
+
         ti->wbuf += sent;
         ti->wlen -= sent;
         return;
@@ -117,6 +122,7 @@ static void sceTtyHandler(int event, int param, void* opt)
     default:
         return;
     }
+
     ti->writing = 0;
 }
 
@@ -130,10 +136,12 @@ int sceTtyWrite(const char* buf, int len)
     if (tinfo.writing) {
         return -1;
     }
+
     DIntr();
     tinfo.writing = 1;
     packet = UNCACHED(wbuf);
     tinfo.wbuf = (unsigned char*)packet;
+
     // Only count includes the inserted CRs
     out = packet->data;
     while (len-- != 0) {
@@ -143,6 +151,7 @@ int sceTtyWrite(const char* buf, int len)
                 break;
             }
         }
+
         *out++ = *buf++;
         count++;
         written++;
@@ -150,6 +159,7 @@ int sceTtyWrite(const char* buf, int len)
             break;
         }
     }
+
     tinfo.wlen = count + sizeof(TtyHdr);
     packet->hdr.len = tinfo.wlen;
     if (sceDeci2ReqSend(tinfo.socket, packet->hdr.dest) < 0) {
@@ -157,9 +167,11 @@ int sceTtyWrite(const char* buf, int len)
         EIntr();
         return -1;
     }
+
     while (tinfo.writing) {
         sceDeci2Poll(tinfo.socket);
     }
+
     EIntr();
     return written;
 }
@@ -171,12 +183,14 @@ int sceTtyRead(char* buf, int len)
     for (i = 0; i < len; i++) {
         while (tinfo.queue->count == 0) {
         }
+
         buf[i] = *tinfo.queue->rp;
         QueuePeekReadDone(tinfo.queue);
         if (buf[i] == '\n' || buf[i] == '\r') {
             return i + 1;
         }
     }
+
     return i;
 }
 
@@ -189,9 +203,11 @@ int sceTtyInit(void)
     if (tinfo.socket < 0) {
         return 0;
     }
+
     tinfo.writing = 0;
     tinfo.wlen = 0;
     tinfo.rlen = 0;
+
     // DECI2 needs uncached buffers
     tinfo.rbuf = UNCACHED(rbuf);
     hdr = UNCACHED(wbuf);

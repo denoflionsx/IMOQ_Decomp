@@ -168,6 +168,7 @@ static void ccDestEnemyD(ccEntryObj* obj)
     if (wc) {
         delete wc;
     }
+
     dc = gw->dc;
     if (dc) {
         delete dc;
@@ -208,6 +209,7 @@ ccEnemyD::ccEnemyD(ccEntry* ent)
         eneType = 4;
         break;
     }
+
     wc = 0;
     switch (eneType) {
     case 0:
@@ -226,6 +228,7 @@ ccEnemyD::ccEnemyD(ccEntry* ent)
         wc = new ccEnemyWeaponCtrl(6, ede1WpInfo, this);
         break;
     }
+
     dc = 0;
     switch (eneType) {
     case 1:
@@ -241,6 +244,7 @@ ccEnemyD::ccEnemyD(ccEntry* ent)
         dc = new ccEnemyDustCtrl(6, ede1DustInfo, this);
         break;
     }
+
     destFunc = ccDestEnemyD;
 }
 
@@ -292,6 +296,7 @@ void ccEnemyD::action()
         if (actCnt == 0) {
             anmNum = (ccRand() & 1) + 8;
         }
+
         if (anmFlag) {
             actionFlag = 1;
         }
@@ -305,6 +310,7 @@ void ccEnemyD::action()
     case 9:
         break;
     }
+
     switch (eneType) {
     default:
     case 0:
@@ -317,6 +323,7 @@ void ccEnemyD::action()
         moveEDD();
         break;
     }
+
     if (anmNum == 7) {
         moveFlag = 1;
     }
@@ -345,6 +352,7 @@ void ccEnemyD::moveED()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+
         // FAKEMATCH
         (void)(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
@@ -399,6 +407,7 @@ void ccEnemyD::moveED()
         // FAKEMATCH
         {
         }
+
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
@@ -419,6 +428,7 @@ void ccEnemyD::moveEDD()
             // FAKEMATCH
             {
             }
+
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -429,6 +439,7 @@ void ccEnemyD::moveEDD()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+
         // FAKEMATCH
         (void)(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
         actFollow(targetDirc, 0.004f, 0.6f * maxSpd, 0.2f, 1.0f);
@@ -444,6 +455,7 @@ void ccEnemyD::moveEDD()
         if (actCnt == 0) {
             optFlag0 = ccRand() & 1;
         }
+
         switch (optFlag0) {
         case 0:
             ls = 0.8f;
@@ -489,9 +501,11 @@ void ccEnemyD::exclusive()
     if (wc) {
         wc->ctrl(this);
     }
+
     if (dc) {
         dc->ctrl(this, 0);
     }
+
     switch (eneType) {
     case 3:
         switch (actNum) {
@@ -500,6 +514,7 @@ void ccEnemyD::exclusive()
             // FAKEMATCH
             if (0) {
             }
+
             ccSetDist(&zoffs, -50.0f, 0.08f);
             break;
         default:
@@ -515,6 +530,7 @@ void ccEnemyD::note(ccAnmNote* note)
     if (wc) {
         wc->note(this, note);
     }
+
     switch (note->event) {
     case 1:
     case 2:

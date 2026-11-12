@@ -113,6 +113,7 @@ int sceDmaReset(int mode)
             d->sadr = 0;
         }
     }
+
     *D_STAT = 0xFF1F;
     *D_STAT = *D_STAT & 0xFF1F0000;
     memclr(&env, sizeof(env));
@@ -120,6 +121,7 @@ int sceDmaReset(int mode)
     if (mode == 1) {
         *D_CTRL |= 1;
     }
+
     return old;
 }
 
@@ -144,15 +146,19 @@ int sceDmaPutEnv(sceDmaEnv* env)
     if (env->sts >= 10) {
         return -1;
     }
+
     if (env->std >= 10) {
         return -2;
     }
+
     if (env->mfd >= 10) {
         return -3;
     }
+
     if (env->rcycle >= 7) {
         return -4;
     }
+
     ctrl = (ctrl & 0xFFFFFFCF) | (ststbl[env->sts] << 4);
     ctrl = (ctrl & 0xFFFFFF3F) | (stdtbl[env->std] << 6);
     ctrl = (ctrl & 0xFFFFFFF3) | (mfdtbl[env->mfd] << 2);
@@ -163,6 +169,7 @@ int sceDmaPutEnv(sceDmaEnv* env)
     else {
         ctrl &= 0xFFFFFFFD;
     }
+
     pcr = ((unsigned int)env->express << 16) | env->notify;
     sqwc = ((unsigned int)env->tqwc << 16) | env->sqwc;
     rbor = (unsigned int)env->rbadr;
@@ -189,6 +196,7 @@ void* sceDmaPutStallAddr(void* addr)
     if (addr != (void*)-1) {
         *D_STADR = (unsigned int)addr;
     }
+
     return old;
 }
 
@@ -200,6 +208,7 @@ void sceDmaSend(sceDmaChan* d, void* addr)
     if (BUS(d)->tadr != (void*)-1) {
         d->tadr = (sceDmaTag*)addr;
     }
+
     d->qwc = 0;
     SET_CHCR(d, 1, 1);
 }
@@ -212,6 +221,7 @@ void sceDmaSendN(sceDmaChan* d, void* addr, int size)
     if (BUS(d)->madr != (void*)-1) {
         d->madr = addr;
     }
+
     d->qwc = size;
     SET_CHCR(d, 0, 1);
 }
@@ -224,6 +234,7 @@ void sceDmaSendI(sceDmaChan* d, void* addr, int size)
     if (BUS(d)->madr != (void*)-1) {
         d->madr = addr;
     }
+
     d->qwc = size;
     SET_CHCR(d, 2, 1);
 }
@@ -245,6 +256,7 @@ void sceDmaRecvN(sceDmaChan* d, void* addr, int size)
     if (BUS(d)->madr != (void*)-1) {
         d->madr = addr;
     }
+
     d->qwc = size;
     SET_CHCR(d, 0, 0);
 }
@@ -257,6 +269,7 @@ void sceDmaRecvI(sceDmaChan* d, void* addr, int size)
     if (BUS(d)->madr != (void*)-1) {
         d->madr = addr;
     }
+
     d->qwc = size;
     SET_CHCR(d, 2, 0);
 }
@@ -266,9 +279,11 @@ int sceDmaSync(sceDmaChan* d, int mode, int timeout)
     if (mode == 1) {
         return (CHCR_WORD(d) >> 8) & 1;
     }
+
     if (timeout == 0) {
         timeout = 0x1000000;
     }
+
     DMA_WAIT(d, timeout);
     return 0;
 }
@@ -278,15 +293,18 @@ int sceDmaWatch(sceDmaChan* d, void* addr, int mode, int timeout)
     if (mode == 1) {
         return (unsigned int)BUS(d)->madr < (unsigned int)addr;
     }
+
     if (timeout == 0) {
         timeout = 0x1000000;
     }
+
     while ((unsigned int)BUS(d)->madr < (unsigned int)addr) {
         if (--timeout < 0) {
             printf("libdma: sync timeout\n");
             dmaTimeout(d);
         }
     }
+
     return 0;
 }
 
@@ -300,6 +318,7 @@ unsigned int sceDmaPause(sceDmaChan* d)
     if (*D_ENABLE_R == 0) {
         *D_ENABLE_W = 0x1000;
     }
+
     chcr.word = CHCR_WORD(d);
     CHCR_WORD(d) = chcr.word & 0xFFFFFEFF;
     *D_ENABLE_W = 0;

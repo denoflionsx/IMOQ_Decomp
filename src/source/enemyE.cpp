@@ -111,6 +111,7 @@ static void ccDestEnemyE(ccEntryObj* obj)
     if (wc) {
         delete wc;
     }
+
     dc = gw->dc;
     if (dc) {
         delete dc;
@@ -148,6 +149,7 @@ ccEnemyE::ccEnemyE(ccEntry* ent)
         eneType = 3;
         break;
     }
+
     wc = 0;
     switch (eneType) {
     case 0:
@@ -163,6 +165,7 @@ ccEnemyE::ccEnemyE(ccEntry* ent)
         wc = new ccEnemyWeaponCtrl(4, eet1WpInfo, this);
         break;
     }
+
     dc = 0;
     switch (eneType) {
     case 1:
@@ -172,6 +175,7 @@ ccEnemyE::ccEnemyE(ccEntry* ent)
         dc = new ccEnemyDustCtrl(8, eet1DustInfo, this);
         break;
     }
+
     destFunc = ccDestEnemyE;
 }
 
@@ -188,6 +192,7 @@ void ccEnemyE::action()
         if (actCnt == 0) {
             anmNum = 6;
         }
+
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -199,9 +204,11 @@ void ccEnemyE::action()
         if (actCnt == 0) {
             anmNum = 7;
         }
+
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+
         switch (eneType) {
         case 0:
             enum {
@@ -209,6 +216,7 @@ void ccEnemyE::action()
             };
             {
             }
+
             struct zzS5_1 {
                 int a;
             };
@@ -228,6 +236,7 @@ void ccEnemyE::action()
         if (actCnt == 0) {
             anmNum = 7;
         }
+
         if (targetFlag) {
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
@@ -243,6 +252,7 @@ void ccEnemyE::action()
             if (actCnt == 0) {
                 optFlag0 = ccRand() & 1;
             }
+
             switch (optFlag0) {
             case 0:
                 actEscape(1, 0.5f);
@@ -258,6 +268,7 @@ void ccEnemyE::action()
         if (actCnt == 0) {
             anmNum = 7;
         }
+
         typedef int zzT3_0;
         actFollow(baseDirc, 0.01f, 0.6f * maxSpd, 0.06f, 0.0f);
         break;
@@ -279,6 +290,7 @@ void ccEnemyE::action()
                 actionFlag = 1;
             }
         }
+
         if (targetFlag) {
             switch (eneType) {
             case 0:
@@ -300,6 +312,7 @@ void ccEnemyE::action()
                     };
                     {
                     }
+
                     struct zzS1_2 {
                         int a;
                     };
@@ -327,9 +340,11 @@ void ccEnemyE::action()
         if (actCnt == 0) {
             anmNum = (ccRand() & 1) + 8;
         }
+
         if (anmFlag) {
             actionFlag = 1;
         }
+
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
@@ -341,6 +356,7 @@ void ccEnemyE::action()
     case 9:
         break;
     }
+
     if (anmNum == 7) {
         moveFlag = 1;
     }
@@ -354,6 +370,7 @@ void ccEnemyE::exclusive()
     if (wc) {
         wc->ctrl(this);
     }
+
     if (dc) {
         dc->ctrl(this, 0);
     }
@@ -374,6 +391,7 @@ void ccEnemyE::note(ccAnmNote* note)
     if (wc) {
         wc->note(this, note);
     }
+
     if (eneType == 3 && anmNum == 7 && (note->event == 1 || note->event == 2)) {
         if (frameNum < 46) {
             for (i = 0; i < 2; i++) {

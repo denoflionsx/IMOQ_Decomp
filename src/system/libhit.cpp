@@ -154,13 +154,16 @@ float collisionLP(float* ls, float* le, float* pv1, float* pv2, float* pv3, floa
     if (ds < 0.0f) {
         goto fail;
     }
+
     if (!(ds < 0.0f || de <= 0.0f)) {
         goto fail;
     }
+
     de = sceVu0InnerProduct(nv, lv);
     if (0.0f == de) {
         goto fail;
     }
+
     sceVu0SubVector(tv, pv2, pv1);
     sceVu0OuterProduct(op, tv, lv);
     sceVu0SubVector(rv, ls, pv1);
@@ -168,6 +171,7 @@ float collisionLP(float* ls, float* le, float* pv1, float* pv2, float* pv3, floa
     if (sceVu0InnerProduct(op, rv) < -0.001f) {
         goto fail;
     }
+
     sceVu0SubVector(tv, pv3, pv2);
     sceVu0OuterProduct(op, tv, lv);
     sceVu0SubVector(rv, ls, pv2);
@@ -175,6 +179,7 @@ float collisionLP(float* ls, float* le, float* pv1, float* pv2, float* pv3, floa
     if (sceVu0InnerProduct(op, rv) < -0.001f) {
         goto fail;
     }
+
     sceVu0SubVector(tv, pv1, pv3);
     sceVu0OuterProduct(op, tv, lv);
     sceVu0SubVector(rv, ls, pv3);
@@ -182,6 +187,7 @@ float collisionLP(float* ls, float* le, float* pv1, float* pv2, float* pv3, floa
     if (sceVu0InnerProduct(op, rv) < -0.001f) {
         goto fail;
     }
+
     sceVu0ScaleVector(tv, lv, -1.0f * ds);
     sceVu0DivVector(tv, tv, de);
     de = sqrtf(sceVu0InnerProduct(tv, tv));
@@ -220,9 +226,11 @@ void ccCharHit::HitEnable()
         if (!ccCharHitTop) {
             ccCharHitTop = this;
         }
+
         if (ccCharHitTail) {
             ccCharHitTail->next = this;
         }
+
         ccCharHitTail = this;
         ccCharHitEntryNum++;
     }
@@ -245,11 +253,13 @@ void ccCharHit::HitDisable()
             while (pp->next != this) {
                 pp = pp->next;
             }
+
             pp->next = next;
             if (ccCharHitTail == this) {
                 ccCharHitTail = pp;
             }
         }
+
         ccCharHitEntryNum--;
     }
 }
@@ -283,8 +293,10 @@ int ccCharHit::CollisionDetection()
             if (ccCharHitTail == this) {
                 goto model;
             }
+
             pp = pp->next;
         }
+
         while (pp) {
             if (pp != this && pp->hitSW && (mask & pp->type)) {
                 sceVu0SubVector(tp, pp->pos, pos);
@@ -299,6 +311,7 @@ int ccCharHit::CollisionDetection()
                     hitResultCharType |= pp->type;
                 }
             }
+
             pp = pp->next;
         }
     }
@@ -313,6 +326,7 @@ model:
             attlibute = checkHitResultAttlibute();
         }
     }
+
     return result;
 }
 
@@ -346,9 +360,11 @@ void ccModelHit::HitEnable(int t)
         if (!ccModelHitTop) {
             ccModelHitTop = this;
         }
+
         if (ccModelHitTail) {
             ccModelHitTail->next = this;
         }
+
         ccModelHitTail = this;
         ccModelHitEntryNum++;
     }
@@ -372,11 +388,13 @@ void ccModelHit::HitDisable()
             while (pp->next != this) {
                 pp = pp->next;
             }
+
             pp->next = next;
             if (ccModelHitTail == this) {
                 ccModelHitTail = pp;
             }
         }
+
         next = 0;
         ccModelHitEntryNum--;
         age = 0;
@@ -423,11 +441,13 @@ float _ccHitCheckLM(float* sp, float* ep, unsigned int mask, int maskType)
             break;
         }
     }
+
     if (hitResultNum) {
         setNearest();
         sceVu0CopyVector(ep, hitResultNearest.cp);
         return hitResultNearest.dist;
     }
+
     return -1.0f;
 }
 
@@ -445,6 +465,7 @@ static void prepareHitLine(HIT_LINE* line, float* sp, float* ep, unsigned int ma
         sceVu0ApplyMatrix(line->ep, tempM, line->ep);
         line->sp[3] = line->ep[3] = 1.0f;
     }
+
     if (line->ep[0] > line->sp[0]) {
         line->xmin = line->sp[0];
         line->xmax = line->ep[0];
@@ -453,6 +474,7 @@ static void prepareHitLine(HIT_LINE* line, float* sp, float* ep, unsigned int ma
         line->xmin = line->ep[0];
         line->xmax = line->sp[0];
     }
+
     if (line->ep[1] > line->sp[1]) {
         line->ymin = line->sp[1];
         line->ymax = line->ep[1];
@@ -461,6 +483,7 @@ static void prepareHitLine(HIT_LINE* line, float* sp, float* ep, unsigned int ma
         line->ymin = line->ep[1];
         line->ymax = line->sp[1];
     }
+
     if (line->ep[2] > line->sp[2]) {
         line->zmin = line->sp[2];
         line->zmax = line->ep[2];
@@ -469,6 +492,7 @@ static void prepareHitLine(HIT_LINE* line, float* sp, float* ep, unsigned int ma
         line->zmin = line->ep[2];
         line->zmax = line->sp[2];
     }
+
     sceVu0SubVector(line->dv, line->ep, line->sp);
     sceVu0Normalize(line->dv, line->dv);
     line->mask = mask;
@@ -483,6 +507,7 @@ static void prepareHitSphere(HIT_SPHERE* q, float* cp, float radius, unsigned in
         sceVu0SubVector(q->cp, q->cp, mhit->im[3]);
         q->cp[3] = 1.0f;
     }
+
     q->xmin = q->cp[0] - radius;
     q->xmax = q->cp[0] + radius;
     q->ymin = q->cp[1] - radius;
@@ -510,6 +535,7 @@ static void setNearest()
             d = hitResult[i].dist;
         }
     }
+
     hitResultNearest = hitResult[j];
 }
 
@@ -530,8 +556,10 @@ unsigned int checkHitResultAttlibute()
             col = hitResult[i].face.attlibute;
             dist = hitResult[i].dist;
         }
+
         attlibute |= hitResult[i].face.attlibute;
     }
+
     attlibute &= 0xFF0F0F0F;
     attlibute |= col & 0xF0F0F0;
     return attlibute;
@@ -575,6 +603,7 @@ float collisionLM(HIT_LINE* line, ccModelHit* mhit, int maskType)
                                 continue;
                             }
                         }
+
                         if (!(line->xmin <= poly->xmax && line->xmax >= poly->xmin && line->ymin <= poly->ymax && line->ymax >= poly->ymin && line->zmin <= poly->zmax
                               && line->zmax >= poly->zmin)) {
                             continue;
@@ -584,34 +613,41 @@ float collisionLM(HIT_LINE* line, ccModelHit* mhit, int maskType)
                         if (ds < 0.0f) {
                             continue;
                         }
+
                         if (!(ds < 0.0f || de <= 0.0f)) {
                             continue;
                         }
+
                         de = sceVu0InnerProduct(poly->nv, line->dv);
                         if (0.0f == de) {
                             continue;
                         }
+
                         sceVu0OuterProduct(sp->op, poly->dv1, line->dv);
                         sceVu0SubVector(sp->rv, line->sp, poly->vp1);
                         if (sceVu0InnerProduct(sp->op, sp->rv) < -0.001f) {
                             continue;
                         }
+
                         sceVu0OuterProduct(sp->op, poly->dv2, line->dv);
                         sceVu0SubVector(sp->rv, line->sp, poly->vp2);
                         if (sceVu0InnerProduct(sp->op, sp->rv) < -0.001f) {
                             continue;
                         }
+
                         sceVu0OuterProduct(sp->op, poly->dv3, line->dv);
                         sceVu0SubVector(sp->rv, line->sp, poly->vp3);
                         if (sceVu0InnerProduct(sp->op, sp->rv) < -0.001f) {
                             continue;
                         }
+
                         if (hitResultNum >= 32) {
                             hr = &hitResult[31];
                         }
                         else {
                             hr = &hitResult[hitResultNum];
                         }
+
                         sceVu0ScaleVector(sp->tv, line->dv, -1.0f * ds);
                         sceVu0DivVector(sp->tv, sp->tv, de);
                         dist = sqrtf(sceVu0InnerProduct(sp->tv, sp->tv));
@@ -638,18 +674,22 @@ float collisionLM(HIT_LINE* line, ccModelHit* mhit, int maskType)
                                 hitResultPtr = hitResultNum;
                             }
                         }
+
                         hitResultNum++;
                         hitCnt++;
                     }
                 }
             }
+
             obj = (HIT_OBJECT*)((char*)obj + (obj->polygonNum * sizeof(HIT_POLYGON) + sizeof(HIT_OBJECT)));
         }
+
         if (hitCnt) {
             ccSys->spadAdrs = (unsigned int)sp;
             return distMin;
         }
     }
+
     ccSys->spadAdrs = (unsigned int)sp;
     return -1.0f;
 }
@@ -694,18 +734,22 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
                                 continue;
                             }
                         }
+
                         if (!(q->xmin <= poly->xmax && q->xmax >= poly->xmin && q->ymin <= poly->ymax && q->ymax >= poly->ymin && q->zmin <= poly->zmax && q->zmax >= poly->zmin)) {
                             continue;
                         }
+
                         evFlag = 0;
                         ds = poly->d + sceVu0InnerProduct(poly->nv, q->cp);
                         if (ds < 0.0f) {
                             continue;
                         }
+
                         if (0.0f != ds) {
                             if (!(ds <= q->r)) {
                                 continue;
                             }
+
                             step = 1;
                             dist = ds;
                             sceVu0ScaleVector(sp->qv, poly->nv, -1.0f * ds);
@@ -728,6 +772,7 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
                                 }
                             }
                         }
+
                         step = 2;
                         if (0.0f != poly->dv1[0] || 0.0f != poly->dv1[1] || 0.0f != poly->dv1[2]) {
                             de = sceVu0InnerProduct(poly->dv1, q->cp);
@@ -744,6 +789,7 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
                                 }
                             }
                         }
+
                         if (0.0f != poly->dv2[0] || 0.0f != poly->dv2[1] || 0.0f != poly->dv2[2]) {
                             de = sceVu0InnerProduct(poly->dv2, q->cp);
                             t = de - sceVu0InnerProduct(poly->vp2, poly->dv2);
@@ -763,6 +809,7 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
                                 }
                             }
                         }
+
                         if (0.0f != poly->dv3[0] || 0.0f != poly->dv3[1] || 0.0f != poly->dv3[2]) {
                             de = sceVu0InnerProduct(poly->dv3, q->cp);
                             t = de - sceVu0InnerProduct(poly->vp3, poly->dv3);
@@ -777,6 +824,7 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
                                     if (evFlag && !(de <= dist)) {
                                         goto hit;
                                     }
+
                                     sceVu0CopyVector(sp->hp, sp->rv);
                                     dist = de;
                                     evFlag = 3;
@@ -784,6 +832,7 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
                                 }
                             }
                         }
+
                         if (!evFlag) {
                             step = 3;
                             sceVu0SubVector(sp->tv, poly->vp1, q->cp);
@@ -793,6 +842,7 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
                                 sceVu0CopyVector(sp->hp, poly->vp1);
                                 evFlag = 1;
                             }
+
                             sceVu0SubVector(sp->tv, poly->vp2, q->cp);
                             de = sceVu0InnerProduct(sp->tv, sp->tv);
                             if (de <= q->r2) {
@@ -803,11 +853,13 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
                                     evFlag = 2;
                                 }
                             }
+
                             sceVu0SubVector(sp->tv, poly->vp3, q->cp);
                             de = sceVu0InnerProduct(sp->tv, sp->tv);
                             if (de > q->r2 && !evFlag) {
                                 continue;
                             }
+
                             de = sqrtf(de);
                             if (!evFlag || de <= dist) {
                                 dist = de;
@@ -822,6 +874,7 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
                         else {
                             hr = &hitResult[hitResultNum];
                         }
+
                         hr->dist = dist;
                         sp->hp[3] = 1.0f;
                         sceVu0ApplyMatrix(hr->cp, mhit->rm, sp->hp);
@@ -846,18 +899,22 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
                                 hitResultPtr = hitResultNum;
                             }
                         }
+
                         hitResultNum++;
                         hitCnt++;
                     }
                 }
             }
+
             obj = (HIT_OBJECT*)((char*)obj + (obj->polygonNum * sizeof(HIT_POLYGON) + sizeof(HIT_OBJECT)));
         }
+
         if (hitCnt) {
             ccSys->spadAdrs = (unsigned int)sp;
             return distMin;
         }
     }
+
     ccSys->spadAdrs = (unsigned int)sp;
     return -1.0f;
 }
@@ -915,6 +972,7 @@ int ccHitResultGrouping()
             for (i = 0; i < hitNum; i++) {
                 hitResult[i].temp = -1;
             }
+
             for (i = 0; i < hitNum - 1; i++) {
                 if (hitResult[i].temp == -1) {
                     hitResult[i].temp = i;
@@ -930,9 +988,11 @@ int ccHitResultGrouping()
                     }
                 }
             }
+
             if (hitResult[hitNum - 1].temp == -1) {
                 hitResult[hitNum - 1].temp = hitNum - 1;
             }
+
             for (i = 0; i < hitNum - 1; i++) {
                 if (i == hitResult[i].temp) {
                     for (j = i + 1, k = i; j < hitNum; j++) {
@@ -950,6 +1010,7 @@ int ccHitResultGrouping()
             }
         }
     }
+
     ccSys->spadAdrs = (unsigned int)sp;
     return result;
 }
@@ -971,6 +1032,7 @@ float ccModelHitCheckQ(float* offset, float* pos, float radius, unsigned int mas
         prepareHitSphere(&hitSphere, sp->rv, radius, mask, mhit);
         collisionQM(&hitSphere, mhit, f);
     }
+
     if (hitResultNum) {
         setNearest();
         sceVu0CopyVector(sp->rv, hitResultNearest.cp);
@@ -979,6 +1041,7 @@ float ccModelHitCheckQ(float* offset, float* pos, float radius, unsigned int mas
     else {
         d = -1.0f;
     }
+
     if (-1.0f != d) {
         ccHitResultGrouping();
         hitNum = hitResultNum;
@@ -992,6 +1055,7 @@ float ccModelHitCheckQ(float* offset, float* pos, float radius, unsigned int mas
             }
         }
     }
+
     offset[3] = 1.0f;
     ccSys->spadAdrs = (unsigned int)sp;
     return d;
@@ -1014,6 +1078,7 @@ float ccModelHitCheckQZ(float* offset, float* pos, float radius, unsigned int ma
         prepareHitSphere(&hitSphere, sp->rv, radius, mask, mhit);
         collisionQM(&hitSphere, mhit, f);
     }
+
     if (hitResultNum) {
         setNearest();
         sceVu0CopyVector(sp->rv, hitResultNearest.cp);
@@ -1022,6 +1087,7 @@ float ccModelHitCheckQZ(float* offset, float* pos, float radius, unsigned int ma
     else {
         d = -1.0f;
     }
+
     if (-1.0f != d) {
         ccHitResultGrouping();
         hitNum = hitResultNum;
@@ -1034,6 +1100,7 @@ float ccModelHitCheckQZ(float* offset, float* pos, float radius, unsigned int ma
             }
         }
     }
+
     offset[3] = 1.0f;
     ccSys->spadAdrs = (unsigned int)sp;
     return d;

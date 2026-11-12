@@ -19,6 +19,7 @@ void sceGsSetDefDispEnv(sceGsDispEnv* disp, short psm, short w, short h, short d
     else {
         *(u_long*)&disp->smode2 = 2;
     }
+
     *(u_long*)&disp->dispfb = ((s_long)(psm & 0xF) << 15) | ((s_long)(((w + 0x3F) >> 6) & 0x3F) << 9);
 
     if (gp->sceGsOutMode == 2) {
@@ -41,6 +42,7 @@ void sceGsSetDefDispEnv(sceGsDispEnv* disp, short psm, short w, short h, short d
             else {
                 display = magh | dw | (ddx | (s_long)(h - 1) << 44) | ddy;
             }
+
             *(u_long*)&disp->display = display;
         }
         else {
@@ -71,6 +73,7 @@ void sceGsSetDefDispEnv(sceGsDispEnv* disp, short psm, short w, short h, short d
             else {
                 display = magh | dw | (ddx | (s_long)(h - 1) << 44) | ddy;
             }
+
             *(u_long*)&disp->display = display;
         }
         else {
@@ -84,5 +87,6 @@ void sceGsSetDefDispEnv(sceGsDispEnv* disp, short psm, short w, short h, short d
     else {
         printf("sceGsDefDispEnv:Not support displaymode for %d!!\n", gp->sceGsOutMode);
     }
+
     *(u_long*)&disp->bgcolor = 0;
 }

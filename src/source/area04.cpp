@@ -80,15 +80,19 @@ EVENTAREA04::EVENTAREA04()
     for (i = 0; i < 25; i++) {
         cloud[i] = 0;
     }
+
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
+
     for (i = 0; i < 25; i++) {
         anmArray[i] = 0;
     }
+
     for (i = 0; i < 5; i++) {
         bg[i] = 0;
     }
+
     lgtAnm = 0;
     pos[0] = 0.0f;
     pos[1] = 0.0f;
@@ -104,24 +108,30 @@ EVENTAREA04::EVENTAREA04()
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
+
     for (i = 0; i < 25; i++) {
         anmArray[i] = 0;
     }
+
     for (i = 0; i < 5; i++) {
         bg[i] = 0;
     }
+
     modelNum = 11;
     anmNum = 1;
     for (i = 0; i < modelNum; i++) {
         modelArray[i] = new STATICMODEL(ccs, &EA_MODELTABLE04[i]);
     }
+
     for (i = 0; i < anmNum; i++) {
         anmArray[i] = new STATICOBJECT(ccs, &EA_OBJTABLE04[i]);
     }
+
     for (i = 0; i < sizeof(EA_BGNAME04) / sizeof(char*); i++) {
         bg[i] = new ccClump((ccClumpChunk*)GetChunk(ccs, EA_BGNAME04[i]));
         bg[i]->SetFogSw(0);
     }
+
     bg[2]->SetFogSw(1);
     bg[3]->SetFogSw(1);
     bg[4]->SetFogSw(1);
@@ -150,6 +160,7 @@ EVENTAREA04::EVENTAREA04()
             break;
         }
     }
+
     if (game->areaPrev == 2) {
         dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_dummy2", 0);
         dmy->pos[0] = -8000.0f;
@@ -164,10 +175,12 @@ EVENTAREA04::EVENTAREA04()
         dmy->pos[2] = 910.0f;
         dmy->pos[3] = 3.1415927f;
     }
+
     worldman->SetStartPos(dmy->pos);
     for (i = 0; i < 25; i++) {
         cloud[i] = new CLOUD;
     }
+
     lensflare = new LENSFLARE(effccs);
 }
 
@@ -189,6 +202,7 @@ void EVENTAREA04::DrawBG()
     for (i = 0; i < sizeof(EA_moveTex04) / sizeof(MOVETEX); i++) {
         MoveTexture(&EA_moveTex04[i], ccs);
     }
+
     for (i = 0; i < 6; i++) {
         ccLayer::active = worldman->bgLayer[i];
         bg[i]->SetMatrix_PosRotZYX(pos, rot);
@@ -206,11 +220,13 @@ void EVENTAREA04::DrawObj()
             modelArray[i]->Draw();
         }
     }
+
     for (i = 0; i < anmNum; i++) {
         if (anmArray[i]->type == 2) {
             anmArray[i]->Draw();
         }
     }
+
     objTexGrp->UnlockBlt();
     objTexGrp->MakePacketLoadData(ccLayer::active);
 }
@@ -225,11 +241,13 @@ void EVENTAREA04::DrawObj2()
             modelArray[i]->Draw();
         }
     }
+
     for (i = 0; i < anmNum; i++) {
         if (anmArray[i]->type == 3) {
             anmArray[i]->Draw();
         }
     }
+
     objTexGrp2->UnlockBlt();
     objTexGrp2->MakePacketLoadData(ccLayer::active);
 }
@@ -244,11 +262,13 @@ void EVENTAREA04::DrawFloor()
             modelArray[i]->Draw();
         }
     }
+
     for (i = 0; i < anmNum; i++) {
         if (anmArray[i]->type == 1) {
             anmArray[i]->Draw();
         }
     }
+
     floorTexGrp->UnlockBlt();
     floorTexGrp->MakePacketLoadData(ccLayer::active);
 }
@@ -263,6 +283,7 @@ void EVENTAREA04::Draw()
             cloud[i]->Init(effccs, 0);
         }
     }
+
     DrawBG();
     worldman->SetActiveLayer(1);
     for (i = 0; i < modelNum; i++) {
@@ -270,11 +291,13 @@ void EVENTAREA04::Draw()
             modelArray[i]->Draw();
         }
     }
+
     for (i = 0; i < anmNum; i++) {
         if (anmArray[i]->type == 0) {
             anmArray[i]->Draw();
         }
     }
+
     worldman->SetActiveLayer(3);
     lensflare->Draw(ccs, "DMY_dummy5", 0);
     for (i = 0; i < 25; i++) {

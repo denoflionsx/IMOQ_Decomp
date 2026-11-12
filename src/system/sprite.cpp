@@ -204,6 +204,7 @@ inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* ta
         if ((1 << (t->id >> 4)) & 0x39) {
             t = (_sceDmaTag*)((char*)t + (t->qwc + 1) * 16);
         }
+
         t->next = c->useGrp->dtag0;
         c->useGrp->dtag0 = head;
     }
@@ -221,6 +222,7 @@ static inline ccLayer* LayerOf(ccSprite* s)
     if (!l) {
         l = ccLayer::GetActive();
     }
+
     return l;
 }
 
@@ -232,9 +234,11 @@ static inline ccDma* PacketTop(ccSprite* s, ccLayer* l)
             return 0;
         }
     }
+
     if (s->ctrl & 8) {
         return (ccDma*)((char*)s->packet + (s->packetNum * (s->nreg + 1) << 4) + 0xA0);
     }
+
     return (ccDma*)((char*)s->packet + (s->packetNum * s->nreg << 4) + 0xB0);
 }
 
@@ -277,11 +281,13 @@ void ccSprite::SendPacket()
                 AddPacketFront(&l->packetCtrl, &p->dmaTag, &p->dmaTag);
             }
         }
+
         if (packet) {
             SetTag((ccSpriteTex*)packet);
             SendTexTag(l, packet);
             Trans();
         }
+
         packetNum = 0;
         packet = 0;
     }
@@ -298,6 +304,7 @@ void ccSprite::MakePacket(int code, int t)
     else {
         str[1] = -1;
     }
+
     MakePacketStr(str, t);
 }
 
@@ -355,11 +362,13 @@ void ccSprite::MakePacketStr(char* str, int t)
     if (flipFlag || !fontTex) {
         goto ret;
     }
+
     l = LayerOf(this);
     p = PacketTop(this, LayerOf(this));
     if (!p) {
         goto ret;
     }
+
     s = (S*)ccSpadAlloc(sizeof(S));
     if (ctrl & 1) {
         s->tex.ul128 = 0;
@@ -371,6 +380,7 @@ void ccSprite::MakePacketStr(char* str, int t)
         s->wv = wv;
         s->wi = wi;
     }
+
     if (ctrl & 2) {
         sceVu0UnitMatrix(s->m);
         sceVu0RotMatrixZ(s->m, s->m, -rot);
@@ -412,6 +422,7 @@ void ccSprite::MakePacketStr(char* str, int t)
         s->bvi = s->dvi[0];
         s->bvf[1][0] = dx;
     }
+
     a = (color[0][1] >> 32) & 0xFF;
     a = (unsigned long)((float)a * transp);
     s->trgba01.ul64[0] = color[0][0];
@@ -430,6 +441,7 @@ void ccSprite::MakePacketStr(char* str, int t)
         s->trgba04.ul64[0] = color[3][0];
         s->trgba04.ul64[1] = (color[3][1] & 0xFF) | (a << 32);
     }
+
     if (ctrl & 0x10) {
         a = (color[0][1] >> 32) & 0xFF;
         a = (unsigned long)((float)a * transp);
@@ -450,6 +462,7 @@ void ccSprite::MakePacketStr(char* str, int t)
             s->srgba04.ul64[1] = 0x10 | (a << 32);
         }
     }
+
     while (1) {
         s->cdi = *str;
         str++;
@@ -459,22 +472,27 @@ void ccSprite::MakePacketStr(char* str, int t)
             if (s->cdi == 0) {
                 break;
             }
+
             if (s->cdi == 10) {
                 nl = 1;
             }
+
             if (s->cdi <= 32 || s->cdi >= 0x80) {
                 goto advance;
             }
+
             s->cdi -= 32;
         }
         else {
             if (s->cdi == 0xFF) {
                 break;
             }
+
             if (s->cdi == 0xFE) {
                 nl = 1;
             }
         }
+
         if (nl) {
             if (ctrl & 2) {
                 s->bvf[0][0] += s->nyv[0];
@@ -490,16 +508,20 @@ void ccSprite::MakePacketStr(char* str, int t)
                 dx = s->bvf[1][0];
                 dy += sy;
             }
+
             continue;
         }
+
         for (i = 0; i < 2; i++) {
             if (packetNum >= packetMax) {
                 goto end;
             }
+
             if (i == 0) {
                 if (!(ctrl & 0x10)) {
                     continue;
                 }
+
                 if (ctrl & 2) {
                     s->dv[0] += l->view->layer_screen[0][0];
                     s->dv[1] += l->view->layer_screen[1][1];
@@ -508,6 +530,7 @@ void ccSprite::MakePacketStr(char* str, int t)
                     s->dvi[0] += l->view->layer_screen[0][0];
                     s->dvi[1] += l->view->layer_screen[1][1];
                 }
+
                 s->rgba01.ul128 = s->srgba01.ul128;
                 s->rgba02.ul128 = s->srgba02.ul128;
                 s->rgba03.ul128 = s->srgba03.ul128;
@@ -524,11 +547,13 @@ void ccSprite::MakePacketStr(char* str, int t)
                         s->dvi[1] -= l->view->layer_screen[1][1];
                     }
                 }
+
                 s->rgba01.ul128 = s->trgba01.ul128;
                 s->rgba02.ul128 = s->trgba02.ul128;
                 s->rgba03.ul128 = s->trgba03.ul128;
                 s->rgba04.ul128 = s->trgba04.ul128;
             }
+
             if (ctrl & 8) {
                 if (ctrl & 1) {
                     s->t01.ul128 = 0;
@@ -553,6 +578,7 @@ void ccSprite::MakePacketStr(char* str, int t)
                         s->t03.ul32[0]--;
                         s->t04.ul32[0]--;
                     }
+
                     if (ctrl & 0x40) {
                         s->v01.ul128 = s->t01.ul128;
                         s->t01.ul128 = s->t02.ul128;
@@ -562,12 +588,14 @@ void ccSprite::MakePacketStr(char* str, int t)
                         s->t04.ul128 = s->v01.ul128;
                     }
                 }
+
                 if (ctrl & 2) {
                     s->rlim = 0;
                     l->view->ApplyLayerScreenMatrix(s->dvi, s->dv);
                     if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
                         s->rlim++;
                     }
+
                     s->v01.ul128 = 0;
                     s->v01.ul32[0] = s->dvi[0];
                     s->v01.ul32[1] = s->dvi[1];
@@ -579,6 +607,7 @@ void ccSprite::MakePacketStr(char* str, int t)
                     if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
                         s->rlim++;
                     }
+
                     s->v02.ul128 = 0;
                     s->v02.ul32[0] = s->dvi[0];
                     s->v02.ul32[1] = s->dvi[1];
@@ -590,6 +619,7 @@ void ccSprite::MakePacketStr(char* str, int t)
                     if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
                         s->rlim++;
                     }
+
                     s->v03.ul128 = 0;
                     s->v03.ul32[0] = s->dvi[0];
                     s->v03.ul32[1] = s->dvi[1];
@@ -601,6 +631,7 @@ void ccSprite::MakePacketStr(char* str, int t)
                     if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
                         s->rlim++;
                     }
+
                     s->v04.ul128 = 0;
                     s->v04.ul32[0] = s->dvi[0];
                     s->v04.ul32[1] = s->dvi[1];
@@ -612,6 +643,7 @@ void ccSprite::MakePacketStr(char* str, int t)
                     if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
                         continue;
                     }
+
                     s->v01.ul128 = 0;
                     s->v01.ul32[0] = s->dvi[0];
                     s->v01.ul32[1] = s->dvi[1];
@@ -623,6 +655,7 @@ void ccSprite::MakePacketStr(char* str, int t)
                     s->v04.ul32[0] += s->svi[0];
                     s->v04.ul32[1] += s->svi[1];
                 }
+
                 p[0].ul64[0] = tag[0];
                 p[0].ul64[1] = tag[1];
                 switch (type) {
@@ -673,6 +706,7 @@ void ccSprite::MakePacketStr(char* str, int t)
                     p[8].ul128 = s->v04.ul128;
                     break;
                 }
+
                 packetNum++;
                 p += nreg + 1;
             }
@@ -680,6 +714,7 @@ void ccSprite::MakePacketStr(char* str, int t)
                 if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
                     continue;
                 }
+
                 s->v01.ul128 = 0;
                 s->v01.ul32[0] = s->dvi[0];
                 s->v01.ul32[1] = s->dvi[1];
@@ -700,11 +735,13 @@ void ccSprite::MakePacketStr(char* str, int t)
                         s->t01.ul32[0]--;
                         s->t02.ul32[0]--;
                     }
+
                     if (ctrl & 0x40) {
                         s->v03.ul32[1] = s->t01.ul32[1];
                         s->t01.ul32[1] = s->t02.ul32[1];
                         s->t02.ul32[1] = s->v03.ul32[1];
                     }
+
                     p[0].ul128 = s->tex.ul128;
                     p[1].ul128 = s->rgba01.ul128;
                     p[2].ul128 = s->t01.ul128;
@@ -717,6 +754,7 @@ void ccSprite::MakePacketStr(char* str, int t)
                     p[1].ul128 = s->v01.ul128;
                     p[2].ul128 = s->v02.ul128;
                 }
+
                 packetNum++;
                 p += nreg;
             }
@@ -804,6 +842,7 @@ void ccSprite::Trans()
         if (texChunk->bltData) {
             LoadBlt(texChunk->bltData, l, texChunk->mipmap + 1);
         }
+
         if (clutChunk && clutChunk->bltData) {
             LoadClut(clutChunk->bltData, l);
         }
@@ -818,6 +857,7 @@ static inline ccClutChunk* ClutOf(ccChunkIndex* i)
     if (i->chunk == 0 || i->chunk == (ccChunkBasis*)4) {
         goto none;
     }
+
     return static_cast<ccClutChunk*>(i->chunk);
 none:
     return 0;
@@ -833,6 +873,7 @@ static inline unsigned long Tex0Of(ccTexChunk* tc)
     if (ClutOf(tc->clutIndex)) {
         return Tex0Of(ClutOf(tc->clutIndex)) | *(unsigned long*)&tc->tex0;
     }
+
     return *(unsigned long*)&tc->tex0;
 }
 
@@ -860,6 +901,7 @@ void ccSprite::SetTex(char* ccs, char* chunk, int tr)
         *(unsigned long*)&tex0 = 0;
         *(unsigned long*)&tex1 = 0;
     }
+
     if (tr) {
         texChunk = tc;
         clutChunk = cc;
@@ -891,6 +933,7 @@ static inline ccDma* PacketTopS(ccSprite* s, ccLayer* l)
             goto fail;
         }
     }
+
     return (s->ctrl & 8) ? (ccDma*)((char*)s->packet + (s->packetNum * (s->nreg + 1) << 4) + 0xA0) : (ccDma*)((char*)s->packet + (s->packetNum * s->nreg << 4) + 0xB0);
 fail:
     return 0;
@@ -911,6 +954,7 @@ void ccMask::SendPacketS()
     if (!packetNum) {
         (void)PacketTopS(this, LayerOf(this));
     }
+
     SendPacket();
 }
 #pragma opt_common_subs reset

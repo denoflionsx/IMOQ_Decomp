@@ -94,6 +94,7 @@ inline void SetLayerScreen(ccView* v)
     if (v->frot != 0.0f) {
         sceVu0RotMatrixZ(s[0], s[0], v->frot);
     }
+
     sceVu0UnitMatrix(s[1]);
     s[1][0][0] = (float)(ccSys->screenW << 4) * v->ax / 512.0f;
     s[1][1][1] = (float)(ccSys->screenH << 4) * v->ay / 384.0f;
@@ -135,6 +136,7 @@ void ccView::SetView(const ccCam& cam, float (*mat)[4])
     else {
         sceVu0CopyMatrix(s->m0, (float(*)[4])cam.matrix);
     }
+
     sceVu0CopyMatrix(world_view, s->m0);
     sceVu0UnitMatrix(s->m1);
     sceVu0RotMatrixX(s->m1, s->m1, -3.1415927f);

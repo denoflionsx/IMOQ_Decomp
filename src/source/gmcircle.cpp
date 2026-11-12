@@ -91,6 +91,7 @@ public:
             for (i = 0; i < 128; i++) {
                 mcpart[i].Delete();
             }
+
             partFlag = 0;
         }
     }
@@ -129,16 +130,20 @@ void ccMcPart::fade()
         if (r) {
             r--;
         }
+
         if (g) {
             g--;
         }
+
         if (b) {
             b--;
         }
     }
+
     if (a++ > 0xFF) {
         a = 0xFF;
     }
+
     lcol = (a << 24) | (b << 16) | (g << 8) | r;
     eff->color = lcol;
 }
@@ -188,6 +193,7 @@ void ccMcPart::main()
             if (eff->scaleX > 1.0f) {
                 eff->scaleX -= 0.04f;
             }
+
             if (eff->scaleY > 1.0f) {
                 eff->scaleY -= 0.04f;
             }
@@ -226,9 +232,11 @@ void ccMcPart::main()
             if (speed > 3.1415927f) {
                 speed -= 6.2831855f;
             }
+
             if (speed < -3.1415927f) {
                 speed += 6.2831855f;
             }
+
             sceVu0RotMatrixX(lmat, lmat, speed);
             sceVu0RotMatrixY(lmat, lmat, speed);
             sceVu0RotMatrixZ(lmat, lmat, speed);
@@ -238,6 +246,7 @@ void ccMcPart::main()
             if (eff->scaleX > 1.0f) {
                 eff->scaleX -= 0.28f;
             }
+
             if (eff->scaleY > 1.0f) {
                 eff->scaleY -= 0.28f;
             }
@@ -276,6 +285,7 @@ void ccMcPart::main()
             if (eff->scaleX > 2.0f) {
                 eff->scaleX -= 0.06f;
             }
+
             if (eff->scaleY > 2.0f) {
                 eff->scaleY -= 0.06f;
             }
@@ -311,20 +321,24 @@ void ccMcPart::main()
             if (eff->scaleX > 1.0f) {
                 eff->scaleX -= 0.03f;
             }
+
             if (eff->scaleY > 1.0f) {
                 eff->scaleY -= 0.03f;
             }
         }
         break;
     }
+
     fade();
     if (cnt++ > life) {
         anmFlag = 1;
     }
+
     effAnmPat++;
     if (effAnmPat >= eff->patNum) {
         effAnmPat = 0;
     }
+
     if (anmFlag == 1) {
         status = 0;
     }
@@ -349,12 +363,14 @@ void ccMagicCircle::setPart(int ptype, float (*lmat)[4], int num)
             if (k >= 128) {
                 k -= 128;
             }
+
             pa = &mcpart[k];
             if (pa->status == 0) {
                 pa->Start(ptype, lmat, actCnt);
                 goto next;
             }
         }
+
         pa = &mcpart[partTop];
         pa->Start(ptype, lmat, actCnt);
         partTop++;
@@ -416,6 +432,7 @@ void ccMagicCircle::InitPart()
     for (i = 0; i < 128; i++) {
         mcpart[i].Create(ccsc);
     }
+
     partFlag = 1;
     partTop = 0;
 }
@@ -491,13 +508,16 @@ inline void ccMagicCircle::DrawCircle()
             if (rate > 1.0f) {
                 rate = 1.0f;
             }
+
             if (rate < 0.0f) {
                 rate = 0.0f;
             }
+
             pa->eff->transparency = rate;
             pa->eff->Draw(pa->effAnmPat);
         }
     }
+
     worldman->SetActiveLayer(0);
 }
 
@@ -507,9 +527,11 @@ unsigned char ccMagicCircle::main()
         DeletePart();
         return 0;
     }
+
     if (!partFlag) {
         InitPart();
     }
+
     ccTransPosW2P(posP, pos);
     ccTransPosP2W(pos, posP);
     switch (actNum) {
@@ -565,10 +587,12 @@ unsigned char ccMagicCircle::main()
                     }
                 }
             }
+
             return 1;
         }
         break;
     }
+
     createPart();
     MovePart();
     if (actNum != 0 || plDist < 7000.0f) {
@@ -580,5 +604,6 @@ unsigned char ccMagicCircle::main()
             }
         }
     }
+
     return 0;
 }

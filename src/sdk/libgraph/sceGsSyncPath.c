@@ -40,51 +40,63 @@ int sceGsSyncPath(int mode, unsigned short timeout)
                 DUMP_PATH_STATUS();
             }
         }
+
         while (*D2_CHCR & 0x100) {
             if (count++ > 0x1000000) {
                 printf("sceGsSyncPath: DMA Ch.2 does not terminate\r\n");
                 DUMP_PATH_STATUS();
             }
         }
+
         while (*VIF1_STAT & 0x1F000003) {
             if (count++ > 0x1000000) {
                 printf("sceGsSyncPath: VIF1 does not terminate\r\n");
                 DUMP_PATH_STATUS();
             }
         }
+
         READ_VPU_STATUS(status);
         while (status & 0x100) {
             if (count++ > 0x1000000) {
                 printf("sceGsSyncPath: VU1 does not terminate\r\n");
                 DUMP_PATH_STATUS();
             }
+
             READ_VPU_STATUS(status);
         }
+
         while (*GIF_STAT & 0xC00) {
             if (count++ > 0x1000000) {
                 printf("sceGsSyncPath: GIF does not terminate\r\n");
                 DUMP_PATH_STATUS();
             }
         }
+
         return 0;
     }
+
     // Busy bits: VIF1 DMA, GIF DMA, VIF1, VU1, GIF
     result = 0;
     if (*D1_CHCR & 0x100) {
         result |= 1;
     }
+
     if (*D2_CHCR & 0x100) {
         result |= 2;
     }
+
     if (*VIF1_STAT & 0x1F000003) {
         result |= 4;
     }
+
     READ_VPU_STATUS(status);
     if (status & 0x100) {
         result |= 8;
     }
+
     if (*GIF_STAT & 0xC00) {
         result |= 0x10;
     }
+
     return result;
 }

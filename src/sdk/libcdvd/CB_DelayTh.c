@@ -101,6 +101,7 @@ int _sceCd_scmd_prechk(int);
 static void CB_DelayTh(int id, unsigned short time, void* arg)
 {
     iSignalSema((int)arg);
+
     // Alarm callbacks return with interrupts enabled
     __asm__ volatile("sync\n\tei" ::: "memory");
 }
@@ -125,6 +126,7 @@ CdCallback sceCdCallback(CdCallback func)
     if (sceCdSync(1) != 0) {
         return 0;
     }
+
     DIntr();
     ret = sceCdCbfunc;
     sceCdCbfunc = func;
@@ -143,6 +145,7 @@ void _sceCd_cd_callback(void* data)
         _sceCd_c_cb_sem = 0;
         return;
     }
+
     iSignalSema(CD_SHARED(_sceCd_ncmd_semid));
     if (cb_thid != 0 && sceCdCbfunc != 0) {
         iSignalSema(CD_SHARED(cb_semid));
@@ -150,6 +153,7 @@ void _sceCd_cd_callback(void* data)
     else {
         _sceCd_c_cb_sem = 0;
     }
+
     sceCdCbfunc_num = 0;
 }
 
@@ -164,12 +168,15 @@ void _Cdvd_cbLoop(void* arg)
             CD_SHARED(sceCdPoffCbfunc_num) = 0;
             ExitDeleteThread();
         }
+
         if (SCE_CD_debug > 0) {
             scePrintf("sceCdCbfunc= %d sceCdCbfunc_num= %d\n", sceCdCbfunc, sceCdCbfunc_number);
         }
+
         if (sceCdCbfunc != 0 && sceCdCbfunc_number != 0) {
             sceCdCbfunc(sceCdCbfunc_number);
         }
+
         _sceCd_c_cb_sem = 0;
     }
 }
@@ -193,6 +200,7 @@ int sceCdInitEeCB(int priority, void* stack, int stackSize)
         ChangeThreadPriority(cb_thid, priority);
         r = 0;
     }
+
     return r;
 }
 
@@ -208,12 +216,14 @@ void _sceCd_cd_read_intr(void* pkt)
             dst[i] = r->buf1[i];
         }
     }
+
     if (r->size2 > 0) {
         dst = r->dest2;
         for (i = 0; i < r->size2; i++) {
             dst[i] = r->buf2[i];
         }
     }
+
     // Copies must finish before the read is released
     _sceCd_cd_callback((void*)&sceCdCbfunc_num);
 }
@@ -242,6 +252,7 @@ static void cdvd_exit(void)
 
         SignalSema(CD_SHARED(cb_semid));
     }
+
     DeleteSema(_sceCd_ncmd_semid);
     DeleteSema(_sceCd_scmd_semid);
     DeleteSema(cb_semid);
@@ -256,6 +267,7 @@ CdPowerCallback sceCdPOffCallback(CdPowerCallback func, void* arg)
     if (_icmd_bind < 0) {
         PowerOffCB();
     }
+
     DIntr();
     ret = sceCdPoffCbfunc;
     sceCdPoffCbdata = arg;
@@ -293,12 +305,14 @@ int sceCdSearchFile(sceCdlFILE* fp, const char* name)
     if (_sceCd_ncmd_semid != PollSema(CD_SHARED(_sceCd_ncmd_semid))) {
         return 0;
     }
+
     ncmd_sema_keep_cmd = 1;
     ReferThreadStatus(my_thid, &my_th_info);
     if (sceCdSync(1) != 0) {
         SignalSema(CD_SHARED(_sceCd_ncmd_semid));
         return 0;
     }
+
     sceSifInitRpc(0);
     if (_sf_bind < 0) {
         while (1) {
@@ -306,38 +320,47 @@ int sceCdSearchFile(sceCdlFILE* fp, const char* name)
                 if (SCE_CD_debug > 0) {
                     scePrintf("Libcdvd bind err CdSearchFile\n");
                 }
+
                 w = 0x100000;
                 while (w--) {
                 }
+
                 continue;
             }
+
             if (cdrdsf.serve != 0) {
                 _sf_bind = 0;
                 break;
             }
+
             w = 0x100000;
             while (w--) {
             }
         }
     }
+
     for (i = 0; i < 0x100; i++) {
         if ((_sf_data.name[i] = name[i]) == 0) {
             break;
         }
     }
+
     if (i == 0x100) {
         _sf_data.name[i - 1] = 0;
     }
+
     req = &_sf_data;
     req->addr = req;
     if (SCE_CD_debug > 0) {
         scePrintf("ee call cmd search %s\n", req->name);
     }
+
     sceSifWriteBackDCache(req, 0x128);
     if (sceSifCallRpc(&cdrdsf, 0, 0, req, 0x128, sfrdata, 4, 0, 0) < 0) {
         SignalSema(CD_SHARED(_sceCd_ncmd_semid));
         return 0;
     }
+
     // IOP returns the byte-aligned file entry in the request
     *(CdFileBytes*)fp = ((CdSearchReq*)((unsigned int)req | 0x20000000))->file;
     if (SCE_CD_debug > 0) {
@@ -349,6 +372,7 @@ int sceCdSearchFile(sceCdlFILE* fp, const char* name)
             }
         }
     }
+
     v = *(int*)((int)sfrdata | 0x20000000);
     SignalSema(CD_SHARED(_sceCd_ncmd_semid));
     return v;
@@ -363,14 +387,17 @@ int _sceCd_ncmd_prechk(int cmd)
         if (SCE_CD_debug > 0) {
             scePrintf("Ncmd fail sema cur_cmd:%d keep_cmd:%d\n", cmd, ncmd_sema_keep_cmd);
         }
+
         return 0;
     }
+
     ncmd_sema_keep_cmd = cmd;
     ReferThreadStatus(my_thid, &my_th_info);
     if (sceCdSync(1) != 0) {
         SignalSema(CD_SHARED(_sceCd_ncmd_semid));
         return 0;
     }
+
     sceSifInitRpc(0);
     if (_ncmd_bind < 0) {
         while (1) {
@@ -378,20 +405,25 @@ int _sceCd_ncmd_prechk(int cmd)
                 if (SCE_CD_debug > 0) {
                     scePrintf("Libcdvd bind err N CMD\n");
                 }
+
                 w = 0x100000;
                 while (w--) {
                 }
+
                 continue;
             }
+
             if (_sceCd_cd_ncmd.serve != 0) {
                 _ncmd_bind = 0;
                 break;
             }
+
             w = 0x100000;
             while (w--) {
             }
         }
     }
+
     return 1;
 }
 
@@ -402,11 +434,13 @@ int sceCdNcmdDiskReady(void)
     if (_sceCd_ncmd_prechk(2) == 0) {
         return 0;
     }
+
     p = _sceCd_ncmdrdata;
     if (sceSifCallRpc(&_sceCd_cd_ncmd, 0xE, 0, 0, 0, p, 4, 0, 0) < 0) {
         SignalSema(CD_SHARED(_sceCd_ncmd_semid));
         return 0;
     }
+
     v = *(int*)((int)p | 0x20000000);
     SignalSema(CD_SHARED(_sceCd_ncmd_semid));
     return v;
@@ -418,14 +452,18 @@ int sceCdSync(int mode)
         if (SCE_CD_debug > 0) {
             scePrintf("N cmd wait\n");
         }
+
         while (_sceCd_c_cb_sem != 0 || sceSifCheckStatRpc(&_sceCd_cd_ncmd.rpcd)) {
             sceCdDelayThread(0x3C);
         }
+
         return 0;
     }
+
     if (_sceCd_c_cb_sem != 0 || sceSifCheckStatRpc(&_sceCd_cd_ncmd.rpcd) != 0) {
         return 1;
     }
+
     return 0;
 }
 
@@ -435,11 +473,14 @@ int sceCdSyncS(int mode)
         if (SCE_CD_debug > 0) {
             scePrintf("S cmd wait\n");
         }
+
         while (sceSifCheckStatRpc(&_sceCd_cd_scmd.rpcd)) {
             sceCdDelayThread(0x3C);
         }
+
         return 0;
     }
+
     return sceSifCheckStatRpc(&_sceCd_cd_scmd.rpcd);
 }
 
@@ -452,14 +493,17 @@ int _sceCd_scmd_prechk(int cmd)
         if (SCE_CD_debug > 0) {
             scePrintf("Scmd fail sema cur_cmd:%d keep_cmd:%d\n", cmd, scmd_sema_keep_cmd);
         }
+
         return 0;
     }
+
     scmd_sema_keep_cmd = cmd;
     ReferThreadStatus(my_thid, &my_th_info);
     if (sceCdSyncS(1) != 0) {
         SignalSema(CD_SHARED(_sceCd_scmd_semid));
         return 0;
     }
+
     sceSifInitRpc(0);
     if (_scmd_bind < 0) {
         while (1) {
@@ -467,20 +511,25 @@ int _sceCd_scmd_prechk(int cmd)
                 if (SCE_CD_debug > 0) {
                     scePrintf("Libcdvd bind err S cmd\n");
                 }
+
                 w = 0x100000;
                 while (w--) {
                 }
+
                 continue;
             }
+
             if (_sceCd_cd_scmd.serve != 0) {
                 _scmd_bind = 0;
                 break;
             }
+
             w = 0x100000;
             while (w--) {
             }
         }
     }
+
     return 1;
 }
 
@@ -498,6 +547,7 @@ int sceCdInit(int mode)
     if (sceCdSyncS(1) != 0) {
         return 0;
     }
+
     sceSifInitRpc(0);
     my_thid = GetThreadId();
     CD_SHARED(Init_seq) = 1;
@@ -515,11 +565,14 @@ int sceCdInit(int mode)
             if (SCE_CD_debug > 0) {
                 scePrintf("Libcdvd bind err %d CD_Init %d\n", r, c_cnt);
             }
+
             w = 0x100000;
             while (w--) {
             }
+
             continue;
         }
+
         if (cdit.serve != 0) {
             _i_mode = mode;
             _it_bind = 0;
@@ -531,10 +584,12 @@ int sceCdInit(int mode)
             }
             break;
         }
+
         w = 0x100000;
         while (w--) {
         }
     }
+
     v1 = *(int*)((int)(p + 1) | 0x20000000);
     v2 = *(int*)((int)(p + 2) | 0x20000000);
     type = *(int*)((int)(p + 3) | 0x20000000);
@@ -547,12 +602,14 @@ int sceCdInit(int mode)
             ver = 2;
         }
     }
+
     CD_SHARED(Init_seq) = 0;
     switch (mode) {
     case 5:
         if (SCE_CD_debug > 0) {
             scePrintf("Libcdvd Exit\n");
         }
+
         cdvd_exit();
         CD_SHARED(_sceCd_ncmd_semid) = -1;
         CD_SHARED(_sceCd_scmd_semid) = -1;
@@ -565,6 +622,7 @@ int sceCdInit(int mode)
         PowerOffCB();
         break;
     }
+
     return ver;
 }
 
@@ -576,14 +634,17 @@ int sceCdDiskReady(int mode)
     if (SCE_CD_debug > 0) {
         scePrintf("DiskReady 0\n");
     }
+
     cmd_sem_init();
     if (_sceCd_scmd_semid != PollSema(CD_SHARED(_sceCd_scmd_semid))) {
         return 6;
     }
+
     if (sceCdSyncS(1) != 0) {
         SignalSema(CD_SHARED(_sceCd_scmd_semid));
         return (mode != 8) ? 6 : -1;
     }
+
     sceSifInitRpc(0);
     if (_scmd_dr_bind < 0) {
         while (1) {
@@ -591,29 +652,36 @@ int sceCdDiskReady(int mode)
                 if (SCE_CD_debug > 0) {
                     scePrintf("Libcdvd bind err CdDiskReady\n");
                 }
+
                 w = 0x100000;
                 while (w--) {
                 }
+
                 continue;
             }
+
             if (cddr.serve != 0) {
                 _scmd_dr_bind = 0;
                 break;
             }
+
             w = 0x100000;
             while (w--) {
             }
         }
     }
+
     _dr_mode = mode;
     sceSifWriteBackDCache(&_dr_mode, 4);
     if (sceSifCallRpc(&cddr, 0, 0, &_dr_mode, 4, _sceCd_scmdrdata, 4, 0, 0) < 0) {
         SignalSema(CD_SHARED(_sceCd_scmd_semid));
         return (mode != 8) ? 6 : -1;
     }
+
     if (SCE_CD_debug > 0) {
         scePrintf("DiskReady ended\n");
     }
+
     v = *(int*)((int)_sceCd_scmdrdata | 0x20000000);
     SignalSema(CD_SHARED(_sceCd_scmd_semid));
     return v;
@@ -628,6 +696,7 @@ int sceCdMmode(int media)
     if (_sceCd_scmd_prechk(0x22) == 0) {
         return 0;
     }
+
     sd[0] = media;
     sceSifWriteBackDCache(sd, 4);
     p = _sceCd_scmdrdata;
@@ -635,6 +704,7 @@ int sceCdMmode(int media)
         SignalSema(CD_SHARED(_sceCd_scmd_semid));
         return 0;
     }
+
     v = *(int*)((int)p | 0x20000000);
     SignalSema(CD_SHARED(_sceCd_scmd_semid));
     return v;

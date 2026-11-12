@@ -76,17 +76,21 @@ ccHeapFree* ccHeapFree::SearchFree(unsigned int l_size)
             if (lnow != lnow->next) {
                 return (ccHeapFree*)lnow->next;
             }
+
             lnow++;
         }
     }
+
     lend = &freeTbl[256];
     lnow = lend->next;
     while (lnow != lend) {
         if (((ccHeapFree*)lnow)->size >= l_size) {
             return (ccHeapFree*)lnow;
         }
+
         lnow = lnow->next;
     }
+
     return 0;
 }
 
@@ -102,15 +106,18 @@ void ccHeapFree::AddTbl(unsigned int l_size)
             list.Insert_After(ltop);
             return;
         }
+
         for (lnow = ltop->before; lnow != ltop; lnow = lnow->next) {
             if (lnow < &list) {
                 list.Insert_After(lnow);
                 return;
             }
         }
+
         list.Insert_After(ltop);
         return;
     }
+
     size = l_size;
     ltop = &freeTbl[256];
     for (lnow = ltop->next; lnow != ltop; lnow = lnow->next) {
@@ -119,6 +126,7 @@ void ccHeapFree::AddTbl(unsigned int l_size)
             return;
         }
     }
+
     list.Insert_Before(ltop);
 }
 
@@ -141,12 +149,14 @@ static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int 
             if (dif) {
                 EIntr();
             }
+
             if (flag & 1) {
                 return 0;
             }
         halt:
             ccHalt();
         }
+
         before = free->heap;
         next = before->next;
         now = (ccHeap*)free;
@@ -167,17 +177,21 @@ static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int 
         if ((unsigned int)free < ccHeap::useEndB && fsize >= 0x20) {
             free->list.Remove();
         }
+
         now = (ccHeap*)((char*)next - size);
         if ((unsigned int)now < ccHeap::useEnd) {
             if (dif) {
                 EIntr();
             }
+
             if (flag & 1) {
                 return 0;
             }
+
             goto halt;
         }
     }
+
     if (align) {
         al = ((unsigned int)now + 0x10) & (align - 1);
         if (al) {
@@ -185,6 +199,7 @@ static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int 
             size -= align - al;
         }
     }
+
     now->size = size;
     now->before = before;
     now->next = next;
@@ -194,16 +209,19 @@ static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int 
     if (ccHeap::useMax < ccHeap::useSize) {
         ccHeap::useMax = ccHeap::useSize;
     }
+
     if (!(flag & 2)) {
         free = (ccHeapFree*)((char*)now + size);
         fsize = reinterpret_cast<unsigned int>(next) - reinterpret_cast<unsigned int>(free);
         if (ccHeap::useEnd < (unsigned int)free) {
             ccHeap::useEnd = (unsigned int)free;
         }
+
         if (fsize >= 0x20) {
             free->AddTbl(fsize);
             free->heap = now;
         }
+
         free = (ccHeapFree*)((char*)before + before->size);
         fsize = (char*)now - (char*)free;
         if (fsize >= 0x20) {
@@ -220,9 +238,11 @@ static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int 
             free->heap = before;
         }
     }
+
     if (dif) {
         EIntr();
     }
+
     return now + 1;
 }
 
@@ -236,6 +256,7 @@ static void _ccFree(void* adrs)
     if (adrs == 0) {
         return;
     }
+
     dif = DIntr();
     now = (ccHeap*)adrs - 1;
     before = now->before;
@@ -249,15 +270,18 @@ static void _ccFree(void* adrs)
         if (ccHeap::useEnd == (unsigned int)now + now->size) {
             ccHeap::useEnd = (unsigned int)before + before->size;
         }
+
         free = (ccHeapFree*)((char*)now + now->size);
         size = reinterpret_cast<unsigned int>(next) - reinterpret_cast<unsigned int>(free);
         if (size >= 0x20) {
             free->list.Remove();
         }
+
         free = reinterpret_cast<ccHeapFree*>(reinterpret_cast<unsigned int>(before) + before->size);
         if (reinterpret_cast<unsigned int>(now) - reinterpret_cast<unsigned int>(free) >= 0x20) {
             free->list.Remove();
         }
+
         size = reinterpret_cast<unsigned int>(next) - reinterpret_cast<unsigned int>(free);
         if (size >= 0x20) {
             free->AddTbl(size);
@@ -271,14 +295,17 @@ static void _ccFree(void* adrs)
         if (reinterpret_cast<unsigned int>(now) - reinterpret_cast<unsigned int>(free) >= 0x20) {
             free->list.Remove();
         }
+
         free = reinterpret_cast<ccHeapFree*>(reinterpret_cast<unsigned int>(before) + before->size);
         size = reinterpret_cast<unsigned int>(next) - reinterpret_cast<unsigned int>(free);
         if (size >= 0x20) {
             free->AddTbl(size);
             free->heap = before;
         }
+
         ccHeap::useEndB = (unsigned int)next;
     }
+
     if (dif) {
         EIntr();
     }
@@ -297,6 +324,7 @@ int ccMemReduce(void* adrs, unsigned int newsize)
     if (newsize == now->size) {
         return 0;
     }
+
     dif = DIntr();
     next = now->next;
     ccHeap::useSize -= now->size - newsize;
@@ -304,11 +332,13 @@ int ccMemReduce(void* adrs, unsigned int newsize)
         if (ccHeap::useEnd == (unsigned int)now + now->size) {
             ccHeap::useEnd = (unsigned int)now + newsize;
         }
+
         free = (ccHeapFree*)((char*)now + now->size);
         size = reinterpret_cast<unsigned int>(next) - reinterpret_cast<unsigned int>(free);
         if (size >= 0x20) {
             free->list.Remove();
         }
+
         free = (ccHeapFree*)((char*)now + newsize);
         size = reinterpret_cast<unsigned int>(next) - reinterpret_cast<unsigned int>(free);
         if (size >= 0x20) {
@@ -319,10 +349,12 @@ int ccMemReduce(void* adrs, unsigned int newsize)
     else if (ccHeap::useEndB == (unsigned int)now) {
         ccHeap::useEndB = (unsigned int)next;
     }
+
     now->size = newsize;
     if (dif) {
         EIntr();
     }
+
     return 1;
 }
 

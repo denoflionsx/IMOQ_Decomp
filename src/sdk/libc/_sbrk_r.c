@@ -13,5 +13,6 @@ void* _sbrk_r(struct _reent* ptr, ptrdiff_t incr)
     if ((ret = sbrk(incr)) == (void*)-1 && errno != 0) {
         ptr->_errno = errno;
     }
+
     return ret;
 }

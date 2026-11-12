@@ -153,6 +153,7 @@ static void ccDestEnemyV(ccEntryObj* obj)
     if (wc) {
         delete wc;
     }
+
     dc = gw->dc;
     if (dc) {
         delete dc;
@@ -192,6 +193,7 @@ ccEnemyV::ccEnemyV(ccEntry* ent)
         eneType = 4;
         break;
     }
+
     wc = 0;
     switch (eneType) {
     case 0:
@@ -220,6 +222,7 @@ ccEnemyV::ccEnemyV(ccEntry* ent)
         wc = new ccEnemyWeaponCtrl(5, evg1WpInfo, this);
         break;
     }
+
     dc = 0;
     switch (eneType) {
     case 1:
@@ -232,6 +235,7 @@ ccEnemyV::ccEnemyV(ccEntry* ent)
         dc = new ccEnemyDustCtrl(3, evg1DustInfo, this);
         break;
     }
+
     destFunc = ccDestEnemyV;
 }
 
@@ -245,6 +249,7 @@ inline void FollowWander2(ccEnemyV* e)
 {
     {
     }
+
     (void)0;
     e->actFollow(e->targetDirc, 0.005f, 0.5f * e->maxSpd, 0.06f, 2.0f);
 }
@@ -253,6 +258,7 @@ inline void FollowWander1(ccEnemyV* e)
 {
     {
     }
+
     (void)0;
     (void)0;
     (void)0;
@@ -263,6 +269,7 @@ inline void FollowWait(ccEnemyV* e)
 {
     if (0) {
     }
+
     e->actFollow(e->targetDirc, 0.08f, 0.0f, 0.2f, 0.0f);
 }
 
@@ -278,6 +285,7 @@ void ccEnemyV::action()
         if (actCnt == 0) {
             anmNum = 6;
         }
+
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -291,16 +299,20 @@ void ccEnemyV::action()
         if (actCnt == 0) {
             anmNum = 7;
         }
+
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+
         switch (eneType) {
         case 0:
             actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.06f, 1.0f);
+
             // FAKEMATCH
             (void)0;
             if (0) {
             }
+
             if (0) {
             }
             break;
@@ -313,9 +325,11 @@ void ccEnemyV::action()
             break;
         case 3:
             actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.03f, 0.8f);
+
             // FAKEMATCH
             if (0) {
             }
+
             if (0) {
             }
             break;
@@ -325,6 +339,7 @@ void ccEnemyV::action()
         if (actCnt == 0) {
             anmNum = 7;
         }
+
         if (targetFlag) {
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
@@ -335,12 +350,14 @@ void ccEnemyV::action()
             optFlag0 = ccRand() & 1;
             optFlag1 = ccRand() & 1;
         }
+
         actEscape();
         break;
     case 4:
         if (actCnt == 0) {
             anmNum = 7;
         }
+
         actFollow(baseDirc, 0.01f, 0.6f * maxSpd, 0.06f, 0.0f);
         break;
     case 5:
@@ -361,6 +378,7 @@ void ccEnemyV::action()
                 actionFlag = 1;
             }
         }
+
         if (targetFlag) {
             switch (eneId) {
             case 267:
@@ -381,9 +399,11 @@ void ccEnemyV::action()
         if (actCnt == 0) {
             anmNum = (ccRand() & 1) + 8;
         }
+
         if (anmFlag) {
             actionFlag = 1;
         }
+
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
@@ -395,6 +415,7 @@ void ccEnemyV::action()
     case 9:
         break;
     }
+
     if (anmNum == 7) {
         moveFlag = 1;
     }
@@ -408,6 +429,7 @@ void ccEnemyV::exclusive()
     if (wc) {
         wc->ctrl(this);
     }
+
     if (dc) {
         dc->ctrl(this, 0);
     }

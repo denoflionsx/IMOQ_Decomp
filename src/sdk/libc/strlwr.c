@@ -9,7 +9,9 @@ char* strlwr(char* a)
         if (isupper(*a)) {
             *a = tolower(*a);
         }
+
         ++a;
     }
+
     return ret;
 }

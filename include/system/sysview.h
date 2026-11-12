@@ -125,6 +125,7 @@ inline ccView::~ccView()
             }
             break;
         }
+
         prev = now;
     }
 }

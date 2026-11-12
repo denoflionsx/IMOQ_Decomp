@@ -65,8 +65,10 @@ int Acces_control::MainAcces_control()
             if (ccSys->pad[0].push & saveData->assignPADcancel) {
                 Accesmode = 3;
             }
+
             return 0;
         }
+
         SetData();
         Accesmode = 1;
         break;
@@ -80,10 +82,12 @@ int Acces_control::MainAcces_control()
             KillFlg++;
             break;
         }
+
         DelData();
         ResetData();
         return -1;
     }
+
     return Accesmode;
 }
 
@@ -115,6 +119,7 @@ Acces_control::Acces_control()
     for (i = 0; i < 9; i++) {
         PhantomCharFlg[i] = 0;
     }
+
     HideCharStr[0] = "ANM_xddw_tk0_a";
     HideCharStr[1] = "ANM_xddw_mm0_a";
     HideCharStr[2] = "ANM_xddw_ba0_a";
@@ -142,18 +147,22 @@ Acces_control::~Acces_control()
         delete[] PhantomAnm;
         PhantomAnm = 0;
     }
+
     if (kanji) {
         delete[] kanji;
         kanji = 0;
     }
+
     if (mask) {
         delete mask;
         mask = 0;
     }
+
     if (scrmask) {
         delete scrmask;
         scrmask = 0;
     }
+
     if (ScrLayer) {
         delete ScrLayer;
         ScrLayer = 0;
@@ -190,6 +199,7 @@ void Acces_control::SetData()
         SetLayer(&kanji[m], layer);
         SetColorOf(&kanji[m], 7);
     }
+
     ScrLayer = new ccLayer(0x81, 0);
     SetViewFrame(ScrLayer, laysize.x, laysize.y, laysize.wid, laysize.hi, 1.0f);
     SetLayer(mask, layer);
@@ -214,14 +224,17 @@ void Acces_control::DelData()
         delete[] kanji;
         kanji = 0;
     }
+
     if (mask) {
         delete mask;
         mask = 0;
     }
+
     if (scrmask) {
         delete scrmask;
         scrmask = 0;
     }
+
     if (ScrLayer) {
         delete ScrLayer;
         ScrLayer = 0;
@@ -245,16 +258,20 @@ void Acces_control::AddWallList()
         if (strncmp(WallTbl[checkListNo].title, "NULL", 5) == 0) {
             break;
         }
+
         if (checkListNo != ORIGINAL_WALL_1 && checkListNo != ORIGINAL_WALL_2 && checkListNo != ORIGINAL_WALL_3) {
             Flg = WallOn(saveData, ListNo);
             if (Flg) {
                 wallList.push_back(&WallTbl[checkListNo]);
                 WallNumber = wallList.size();
             }
+
             ListNo++;
         }
+
         checkListNo++;
     }
+
     wallList.push_back(&WallTbl[ORIGINAL_WALL_1]);
     WallNumber = wallList.size();
     wallList.push_back(&WallTbl[ORIGINAL_WALL_2]);
@@ -268,6 +285,7 @@ void Acces_control::WallList()
     if (ChangeFlg == 0) {
         ListMove();
     }
+
     SetLength();
     WriteList();
     if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
@@ -275,12 +293,14 @@ void Acces_control::WallList()
         if (ChangeFlg == 0) {
             ChangeFlg = 1;
         }
+
         game->enableReset = 0;
     }
     else if (ChangeFlg == 0 && (ccSys->pad[0].push & saveData->assignPADcancel)) {
         Accesmode = 3;
         ChangeFlg = 0;
     }
+
     if (ChangeFlg == 1) {
         ChangeFlg = ChangeWall();
         if (ChangeFlg == 0) {
@@ -309,9 +329,11 @@ void Acces_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
         tp0 = 0x50;
         tp1 = 0xA0;
     }
+
     if (TmpAlpha >= tp0) {
         TmpAlpha = tp1 - TmpAlpha;
     }
+
     if (Modeflg) {
         mask->SetAlpha((int)(48.0f + TmpAlpha));
         mask->SetTexPos(0, 0, 1);
@@ -322,6 +344,7 @@ void Acces_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
         mask->SetTexPos(13, 0, 1);
         mask->SetSize(14, 11);
     }
+
     mask->SetPos(x, y);
     mask->MakePacket(0, 1);
     mask->SendPacket();
@@ -341,6 +364,7 @@ void Acces_control::CheckPhantomWall(WallData* Data)
             for (i = 0; i < 9; i++) {
                 PhantomCharFlg[i] = EventStatus(saveData, CharID[i]);
             }
+
             Phantccsc = ccStream::GetCCSAdrs(Data->name);
             for (i = 0; i < 9; i++) {
                 if (PhantomCharFlg[i] == 6) {
@@ -378,6 +402,7 @@ int Acces_control::ChangeWall()
             wallProccess++;
             break;
         }
+
         return 0;
     case 1:
         if (tscb->param[0]) {
@@ -396,6 +421,7 @@ int Acces_control::ChangeWall()
         wallProccess = 0;
         return 0;
     }
+
     return 1;
 }
 
@@ -417,6 +443,7 @@ void Acces_control::DrawBack()
     if (mask) {
         mask->SendPacket();
     }
+
     if (scrmask) {
         scrmask->SendPacket();
     }
@@ -462,6 +489,7 @@ void Acces_control::SetLength()
     if (Len > scrsize.hi) {
         Len = scrsize.hi;
     }
+
     scrmask->SetTexPos(0, 23, 1);
     SetTexSize(scrmask, 7, 7);
     SetScale(scrmask, scrsize.wid, Len);
@@ -473,6 +501,7 @@ void Acces_control::SetLength()
     else {
         y = scrsize.y + moveY * MinMax;
     }
+
     scrmask->SetPos(x, y);
     scrmask->MakePacket(0, 1);
     scrmask->SetTexPos(0, 23, 1);
@@ -510,11 +539,13 @@ void Acces_control::WriteList()
             kanji[n].SetPos(32.0f, n * 17 + 3);
             kanji[n].Disp(TempWall->title, -1, 1.0f, 1.0f);
         }
+
         n++;
         if (n == Numremit) {
             break;
         }
     }
+
     TimeAlphaCurDraw(20, csr + 3, 0);
 }
 
@@ -528,6 +559,7 @@ void Acces_control::ListMove()
         pushflg = 0;
         pushcnt = 0;
     }
+
     if (KeyRepeat(0x1000)) {
         ccSeOn(6);
         listNO--;
@@ -549,10 +581,12 @@ void Acces_control::ListMove()
             MinMax = 0;
         }
     }
+
     Listremit = WallNumber - (MinMax + Numremit);
     if (shiftRemit < listNO - MinMax && SW == 1 && Listremit > 0) {
         MinMax++;
     }
+
     if (SW == 2 && MinMax > 0 && listNO - UpRemit < MinMax) {
         MinMax--;
     }

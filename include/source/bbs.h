@@ -78,9 +78,11 @@ public:
         for (i = 0; i < 7; i++) {
             m_kTitleTbl[i] = 0;
         }
+
         for (i = 0; i < 10; i++) {
             m_kMsgTbl[i] = 0;
         }
+
         thStart = 0;
         thExtra = 0;
         index = 0;

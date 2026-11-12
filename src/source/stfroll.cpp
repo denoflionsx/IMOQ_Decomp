@@ -120,6 +120,7 @@ public:
         if (!l) {
             l = &sysLayer;
         }
+
         SetKanjiLayer(m_kanji, l);
         m_setLayer = l;
     }
@@ -136,8 +137,10 @@ public:
             if (*tbl == 0) {
                 return 0;
             }
+
             tbl++;
         }
+
         return 1;
     }
 }; /* size 0x104 */
@@ -235,6 +238,7 @@ static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, 
         if (inBuffer[i] == 0) {
             break;
         }
+
         if (inBuffer[i] == '#') {
             if (inBuffer[i + 1] == '0') {
                 int readIndex;
@@ -245,13 +249,16 @@ static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, 
                     if (writeIndex >= (bufferSize & ~1)) {
                         break;
                     }
+
                     if (playerName[readIndex] == 0) {
                         break;
                     }
+
                     outBuffer[writeIndex] = playerName[readIndex];
                     readIndex++;
                     writeIndex++;
                 }
+
                 i++;
             }
             else if (inBuffer[i + 1] == '1') {
@@ -263,13 +270,16 @@ static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, 
                     if (writeIndex >= (bufferSize & ~1)) {
                         break;
                     }
+
                     if (playerRealName[readIndex] == 0) {
                         break;
                     }
+
                     outBuffer[writeIndex] = playerRealName[readIndex];
                     readIndex++;
                     writeIndex++;
                 }
+
                 i++;
             }
             else {
@@ -348,6 +358,7 @@ ccThStaffRollCtrl::ccThStaffRollCtrl()
         lineTbl->m_y = y;
         lineTbl++;
     }
+
     grp = g_srDataGrp;
     m_pageNum = 0;
     m_pageIndex = 0;
@@ -356,9 +367,11 @@ ccThStaffRollCtrl::ccThStaffRollCtrl()
         if (!grp->data && !grp->dataNum && !grp->bgName) {
             break;
         }
+
         m_pageNum++;
         grp++;
     }
+
     m_bs = new ccBufferSampling;
     m_scale = 0.0f;
     m_rot = 0.0f;
@@ -374,6 +387,7 @@ ccThStaffRollCtrl::ccThStaffRollCtrl()
     if (m_stopNumRate == 0) {
         m_stopNumRate = 1;
     }
+
     m_stopTimeRate = SR_RND_FADEIN_TIME / 44;
 }
 
@@ -408,6 +422,7 @@ void ccThStaffRollCtrl::Main()
             ChangeStatus(0);
             break;
         }
+
         worldman->SetActiveLayer(0);
     }
 }
@@ -441,6 +456,7 @@ void ccThStaffRollCtrl::ChangePage(int n)
         m_ax = 5.0f;
         m_ay = 5.0f;
     }
+
     m_layer->SetFrame(0.0f, 0.0f, m_w, m_h, m_cx, m_cy, m_ax, m_ay);
     m_layer->view->SetLayerCenter(m_cx, m_cy);
     m_transparency = 0.0f;
@@ -448,6 +464,7 @@ void ccThStaffRollCtrl::ChangePage(int n)
         m_exit = 1;
         return;
     }
+
     grp = g_srDataGrp;
     bgName = grp[n].bgName;
     m_maskBG->SetTex(CcsName(), bgName, 1);
@@ -477,6 +494,7 @@ void ccThStaffRollCtrl::BuildPage(int page)
         lineTbl->Init();
         lineTbl++;
     }
+
     grp = g_srDataGrp;
     dataTbl = grp[page].data;
     dataNum = grp[page].dataNum;
@@ -489,9 +507,11 @@ void ccThStaffRollCtrl::BuildPage(int page)
         else if (lineIndex == -2) {
             lineIndex = 18;
         }
+
         m_lineTbl[lineIndex].SetLink(dataTbl);
         dataTbl++;
     }
+
     tblNum = 19;
     while (tblNum--) {
         lineTbl->Build();
@@ -509,10 +529,12 @@ inline void SetRandomStr(char* buffer)
         if ((unsigned char)buffer[j] == '#') {
             buffer[j] = '$';
         }
+
         if ((unsigned char)buffer[j] == '%') {
             buffer[j] = '&';
         }
     }
+
     buffer[44] = 0;
 }
 
@@ -545,15 +567,18 @@ void ccThStaffRollCtrl::_Random()
     if (ax < 1.0f) {
         ax = 1.0f;
     }
+
     if (ay < 1.0f) {
         ay = 1.0f;
     }
+
     m_ax = ax;
     m_ay = ay;
     t += 1.0f / SR_RND_FADEIN_TIME;
     if (!(t <= 1.0f)) {
         t = 1.0f;
     }
+
     m_transparency = t;
     m_layer->SetFrame(0.0f, 0.0f, w, h, cx, cy, ax, ay);
     for (i = 0; i < 19; i++) {
@@ -562,6 +587,7 @@ void ccThStaffRollCtrl::_Random()
         line->Draw(lineBuffer);
         line++;
     }
+
     stopNum = m_stopNumRate;
     allStop = 1;
     if (m_stopTimeRate == m_count - m_prevCount) {
@@ -572,6 +598,7 @@ void ccThStaffRollCtrl::_Random()
                 allStop = 0;
                 line->StopChar(stopNum);
             }
+
             line++;
         }
     }
@@ -581,10 +608,13 @@ void ccThStaffRollCtrl::_Random()
             if (line->IsAllStop() == 0) {
                 line->StopChar(44);
             }
+
             line++;
         }
+
         allStop = 1;
     }
+
     m_count++;
     if (allStop && t == 1.0f) {
         ChangeStatus(1);
@@ -615,6 +645,7 @@ void ccThStaffRollCtrl::_Fix()
         line->Draw(0);
         line++;
     }
+
     {
         int i;
         ccMask* maskBG;
@@ -625,6 +656,7 @@ void ccThStaffRollCtrl::_Fix()
             line->DrawBackShadow(m_maskBackShadow);
             line++;
         }
+
         maskBG = m_maskBG;
         maskBG->transp = m_bgTransparency;
         maskBG->SetTexPos(0, 0, 1);
@@ -636,6 +668,7 @@ void ccThStaffRollCtrl::_Fix()
         maskBG->MakePacket(0, 1);
         maskBG->SendPacket();
     }
+
     if (t == 0.0f && bgt == 1.0f) {
         ChangeStatus(2);
         m_transparency = 1.0f;
@@ -645,11 +678,13 @@ void ccThStaffRollCtrl::_Fix()
         if (t < 0.0f) {
             t = 0.0f;
         }
+
         m_transparency = t;
         bgt += 1.0f / SR_BG_FADEIN_TIME;
         if (bgt > 1.0f) {
             bgt = 1.0f;
         }
+
         m_bgTransparency = bgt;
     }
 }
@@ -675,35 +710,42 @@ void ccThStaffRollCtrl::_End()
             if (m_ax < 0.0f) {
                 m_ax = 0.0f;
             }
+
             if (m_ay < 0.0f) {
                 m_ay = 0.0f;
             }
+
             t -= 1.0f / SR_BG_FADEOUT_TIME;
             if (t < 0.0f) {
                 ChangePage(m_pageIndex + 1);
                 return;
             }
+
             m_transparency = t;
             bgt -= 1.0f / SR_BG_FADEOUT_TIME;
             if (bgt < 0.0f) {
                 bgt = 0.0f;
             }
+
             m_bgTransparency = bgt;
         }
         break;
     }
+
     line = m_lineTbl;
     while (tblNum--) {
         line->m_transparency = t;
         line->DrawFix();
         line++;
     }
+
     line = m_lineTbl;
     for (i = 0; i < 19; i++) {
         line->m_backShadowAlpha = m_bgTransparency;
         line->DrawBackShadow(m_maskBackShadow);
         line++;
     }
+
     maskBG = m_maskBG;
     maskBG->transp = m_bgTransparency;
     maskBG->SetTexPos(0, 0, 1);
@@ -743,6 +785,7 @@ void ccThStaffRollCtrl::_BGOnly()
         }
         break;
     }
+
     maskBG = m_maskBG;
 
     maskBG->transp = m_bgTransparency;
@@ -763,6 +806,7 @@ void ccThStaffRollCtrl::_BGOnly()
         maskBG->sx = 512.0f;
         maskBG->sy = 384.0f;
     }
+
     maskBG->MakePacket(0, 1);
     maskBG->SendPacket();
     m_bgTransparency = t;
@@ -814,6 +858,7 @@ void ccThStaffRollLine::Draw(const char* str)
             }
         }
     }
+
     SetPosOf(kanji, m_x, m_y);
     kanji->transp = m_transparency;
     kanji->Disp(viewBuffer, -1, 1.0f, 1.0f);
@@ -847,6 +892,7 @@ void ccThStaffRollLine::SetLink(ccSRData* data)
     while (last && last->next) {
         last = last->next;
     }
+
     if (last) {
         last->next = newElm;
     }
@@ -866,6 +912,7 @@ void ccThStaffRollLine::ClearLink()
         delete elm;
         elm = next;
     }
+
     m_linkRoot = 0;
 }
 
@@ -885,12 +932,15 @@ void ccThStaffRollLine::StopChar(int n)
             if (!exitNum--) {
                 break;
             }
+
             index = abs(rand() % 44);
             if (tbl[index] == 1) {
                 continue;
             }
+
             goto set;
         }
+
         for (index = 0; index < 44; index++) {
             if (tbl[index] == 0) {
                 break;
@@ -919,6 +969,7 @@ void ccThStaffRollLine::Build()
     if (!link) {
         return;
     }
+
     {
         while (link) {
             memset(tmpBuffer, 0, 46);
@@ -940,10 +991,12 @@ void ccThStaffRollLine::Build()
             else if (index >= 42) {
                 goto skip;
             }
+
             bytes = len;
             if (index + bytes > 42) {
                 bytes = 42 - index;
             }
+
             memcpy(buffer + index, tmpBuffer, bytes);
             memcpy(link->convertBuffer, tmpBuffer, bytes);
         skip:
@@ -952,6 +1005,7 @@ void ccThStaffRollLine::Build()
             link->y = m_y;
             link = link->Next();
         }
+
         buffer[44] = 0;
         memcpy(m_strStop, buffer, 45);
     }
@@ -997,6 +1051,7 @@ void ccThStaffRollLine::Except()
             if (index + bytes > 44) {
                 bytes = 44 - index;
             }
+
             for (i = index; i < index + bytes; i++) {
                 a = (unsigned char*)&orgnStrBuffer[i];
                 if (*a != ' ') {
@@ -1004,6 +1059,7 @@ void ccThStaffRollLine::Except()
                 }
             }
         }
+
         link = link->Next();
     }
 }

@@ -18,6 +18,7 @@ inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* ta
         if ((1 << (t->id >> 4)) & 0x39) {
             t = (_sceDmaTag*)((char*)t + (t->qwc + 1) * 16);
         }
+
         t->next = c->useGrp->dtag0;
         c->useGrp->dtag0 = head;
     }
@@ -35,6 +36,7 @@ ccScFade::ccScFade()
     for (i = 0; i < 4; i++) {
         elm[i].status = 0;
     }
+
     layer = 0;
 }
 
@@ -87,6 +89,7 @@ void ccScFade::SendPacket()
         if (!l) {
             l = fontLayer;
         }
+
         p = 0;
         pp = 0;
         pn = 0;
@@ -97,11 +100,13 @@ void ccScFade::SendPacket()
                 pn++;
             }
         }
+
         if (pn) {
             pp = zzGetWork(&l->packetCtrl, (pn * 9 + 1) * 16 + 0x70);
             if (pp) {
                 p = pp + 8;
             }
+
             for (int i = 0; i < 4; i++) {
                 ccScFadeElement* e = &elm[i];
 
@@ -158,6 +163,7 @@ void ccScFade::SendPacket()
                         p[8] = s->v04;
                         p += 9;
                     }
+
                     e->cnt++;
                     if (e->cnt > e->tcnt) {
                         if (e->status & 2) {
@@ -185,6 +191,7 @@ void ccScFade::SendPacket()
                 }
             }
         }
+
         ccSys->spadAdrs = (unsigned int)s;
         if (pp) {
             p = pp + 7;
@@ -224,6 +231,7 @@ int ccScFade::EntryFlash(int t, int c0, float dx, float dy, float sx, float sy)
             break;
         }
     }
+
     return pn;
 }
 
@@ -251,6 +259,7 @@ int ccScFade::EntryFlash2(int t0, int t1, int c0, float dx, float dy, float sx, 
             break;
         }
     }
+
     return pn;
 }
 
@@ -279,6 +288,7 @@ int ccScFade::EntryFlash3(int t0, int t1, int t2, int c0, float dx, float dy, fl
             break;
         }
     }
+
     return pn;
 }
 
@@ -305,6 +315,7 @@ int ccScFade::EntryFade(int t, int c0, int c1, float dx, float dy, float sx, flo
             break;
         }
     }
+
     return pn;
 }
 

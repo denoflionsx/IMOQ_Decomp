@@ -25,9 +25,11 @@ double sin(double x)
     if (ix <= 0x3FE921FB) {
         return __kernel_sin(x, z, 0);
     }
+
     if (ix >= 0x7FF00000) {
         return x - x;
     }
+
     n = __ieee754_rem_pio2(x, y);
     switch (n & 3) {
     case 0:

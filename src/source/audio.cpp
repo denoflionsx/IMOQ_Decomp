@@ -112,8 +112,10 @@ int Audio_control::MainAudio_control()
                 Accesmode = 2;
                 ccSeOn(7);
             }
+
             return 0;
         }
+
         Strlist();
         break;
     case 5:
@@ -123,10 +125,12 @@ int Audio_control::MainAudio_control()
                 delete[] Strkanji;
                 Strkanji = 0;
             }
+
             if (kanji) {
                 delete[] kanji;
                 kanji = 0;
             }
+
             ccSndMoviePlayer(0, NowNum);
             ccSys->SetFrameRate(2);
             tsmWake = ccCheckThreadMovingName("DESKTOP");
@@ -142,11 +146,13 @@ int Audio_control::MainAudio_control()
                 SetLayer(&Strkanji[m], layer);
                 SetColorOf(&Strkanji[m], 7);
             }
+
             ccSndMoviePlayer(1, NowNum);
             ccSys->SetFrameRate(1);
             tsmWake->mask &= ~2;
             FlashScreen();
         }
+
         Strlist();
         if (--PreviewCount == -1) {
             Accesmode = 4;
@@ -161,8 +167,10 @@ int Audio_control::MainAudio_control()
                 Accesmode = 2;
                 ccSeOn(7);
             }
+
             return 0;
         }
+
         Wavelist();
     case 3:
         // FAKEMATCH: dead copy
@@ -173,10 +181,12 @@ int Audio_control::MainAudio_control()
             KillFlg++;
             break;
         }
+
         DelData();
         ResetData();
         return -1;
     }
+
     return Accesmode;
 }
 
@@ -227,22 +237,27 @@ Audio_control::~Audio_control()
         delete[] kanji;
         kanji = 0;
     }
+
     if (Strkanji) {
         delete[] Strkanji;
         Strkanji = 0;
     }
+
     if (Infokanji) {
         delete[] Infokanji;
         Infokanji = 0;
     }
+
     if (mask) {
         delete mask;
         mask = 0;
     }
+
     if (scrmask) {
         delete scrmask;
         scrmask = 0;
     }
+
     if (ScrLayer) {
         delete ScrLayer;
         ScrLayer = 0;
@@ -269,9 +284,11 @@ void Audio_control::SetData()
     if (WaveNumber) {
         kanji = new ccKanji[Numremit];
     }
+
     if (StrNumber) {
         Strkanji = new ccKanji[Numremit];
     }
+
     Infokanji = new ccKanji[7];
     mask = new ccMask(2, 0);
     scrmask = new ccMask(2, 0);
@@ -281,16 +298,19 @@ void Audio_control::SetData()
             SetColorOf(&kanji[m], 7);
         }
     }
+
     if (StrNumber) {
         for (m = 0; m < Numremit; m++) {
             SetLayer(&Strkanji[m], layer);
             SetColorOf(&Strkanji[m], 7);
         }
     }
+
     for (m = 0; m < 7; m++) {
         SetLayer(&Infokanji[m], layer);
         SetColorOf(&Infokanji[m], 7);
     }
+
     ScrLayer = new ccLayer(0x81, 0);
     SetViewFrame(ScrLayer, Tmpsize.x, Tmpsize.y, Tmpsize.wid, Tmpsize.hi);
     SetLayer(mask, layer);
@@ -302,6 +322,7 @@ void Audio_control::SetData()
 void Audio_control::ControlDataSet(ccLayer* TempLayer)
 {
     layer = TempLayer;
+
     // FAKEMATCH
     (void)0;
     SetViewFrame(layer, laysize.x, laysize.y, laysize.wid, laysize.hi, 0.85714287f);
@@ -314,22 +335,27 @@ void Audio_control::DelData()
         delete[] Infokanji;
         Infokanji = 0;
     }
+
     if (Strkanji) {
         delete[] Strkanji;
         Strkanji = 0;
     }
+
     if (kanji) {
         delete[] kanji;
         kanji = 0;
     }
+
     if (mask) {
         delete mask;
         mask = 0;
     }
+
     if (scrmask) {
         delete scrmask;
         scrmask = 0;
     }
+
     if (ScrLayer) {
         delete ScrLayer;
         ScrLayer = 0;
@@ -355,13 +381,16 @@ void Audio_control::AddWaveList()
         if (strncmp(Wave[checkListNo].title, "NULL", 5) == 0) {
             break;
         }
+
         Flg = BgmOn(saveData, checkListNo);
         if (checkListNo < MAX_WAVE_NUM && Flg) {
             WaveList.push_back(&Wave[checkListNo]);
             WaveNumber = WaveList.size();
         }
+
         checkListNo++;
     }
+
     WaveList.push_back(&Wave[MAX_WAVE_NUM]);
     WaveNumber = WaveList.size();
 }
@@ -377,6 +406,7 @@ void Audio_control::AddStrList()
         if (strncmp(Stream[checkListNo].name, "NULL", 5) == 0) {
             break;
         }
+
         Flg = StrOn(saveData, checkListNo);
         if (Flg) {
             StrList.push_back(&Stream[checkListNo]);
@@ -393,8 +423,10 @@ void Audio_control::AddStrList()
             else if (StreamListNum[2] <= checkListNo) {
                 StrNum = 4;
             }
+
             StrNumList.push_back(StrNum);
         }
+
         checkListNo++;
     }
 }
@@ -416,12 +448,15 @@ int Audio_control::SelectMode()
         AccsMode++;
         ccSeOn(6);
     }
+
     if (AccsMode <= 0) {
         AccsMode = 2;
     }
+
     if (AccsMode > 2) {
         AccsMode = 1;
     }
+
     if (ccSys->pad[0].push & saveData->assignPADok) {
         if (AccsMode == 2 && saveData->parodyFlag) {
             ccSeOn(20);
@@ -435,6 +470,7 @@ int Audio_control::SelectMode()
                 Mode = 4;
                 break;
             }
+
             listNO = 0;
             MinMax = 0;
             ccSeOn(4);
@@ -443,6 +479,7 @@ int Audio_control::SelectMode()
     else if (ccSys->pad[0].push & saveData->assignPADcancel) {
         Mode = 6;
     }
+
     switch (AccsMode) {
     case 1:
         strcat(colortitle, STR_SND_MODE);
@@ -487,6 +524,7 @@ int Audio_control::SelectMode()
         }
         break;
     }
+
     return Mode;
 }
 
@@ -518,9 +556,11 @@ void Audio_control::StartStream()
         Accesmode = 2;
         ccSeOn(7);
     }
+
     if (PreviewCount >= 0) {
         PreviewCount++;
     }
+
     if (PreviewCount == 30) {
         Accesmode = 5;
     }
@@ -539,15 +579,19 @@ void Audio_control::SimplePlayStream(int num)
     while ((ccs = ccGetStreamAdrs()) == 0) {
         ccBreathThread(1);
     }
+
     while (!(ccs->state & 8)) {
         ccBreathThread(1);
     }
+
     for (;;) {
         if (GetParam(tsmStrm, 0) == -1) {
             break;
         }
+
         ccBreathThread(1);
     }
+
     ccDeleteThread(tsmStrm);
     SetBgColor(ccSys, bgcol & 0xFFFFFF);
 }
@@ -571,8 +615,10 @@ void Audio_control::ChangeWeve()
             SetEnableReset(game, 1);
             return;
         }
+
         return;
     }
+
     if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
         ccSeOn(4);
         NO = WaveList[listNO]->NO;
@@ -611,9 +657,11 @@ void Audio_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
         tp0 = 0x50;
         tp1 = 0xA0;
     }
+
     if (TmpAlpha >= tp0) {
         TmpAlpha = tp1 - TmpAlpha;
     }
+
     if (Modeflg) {
         mask->SetAlpha((int)(48.0f + TmpAlpha));
         mask->SetTexPos(0, 0, 1);
@@ -624,6 +672,7 @@ void Audio_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
         mask->SetTexPos(13, 0, 1);
         mask->SetSize(14, 11);
     }
+
     mask->SetPos(x, y);
     mask->MakePacket(0, 1);
     mask->SendPacket();
@@ -652,6 +701,7 @@ void Audio_control::DrawBack()
     if (mask) {
         mask->SendPacket();
     }
+
     if (scrmask) {
         scrmask->SendPacket();
     }
@@ -680,6 +730,7 @@ void Audio_control::SetLength(int MinMax, int Number)
     if (Len > h) {
         Len = h;
     }
+
     scrmask->SetTexPos(0, 23, 1);
     SetUVSize(scrmask, 7, 7);
     SetScale(scrmask, scrsize.wid, Len);
@@ -692,6 +743,7 @@ void Audio_control::SetLength(int MinMax, int Number)
     else {
         y = scrsize.y + Temp * MinMax;
     }
+
     scrmask->SetPos(x, y);
     scrmask->MakePacket(0, 1);
 }
@@ -748,11 +800,13 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
                 SetColorOf(&Strkanji[n], 7);
             }
         }
+
         n++;
         if (n == Numremit) {
             break;
         }
     }
+
     TimeAlphaCurDraw(20, csr + 1, 0);
 }
 
@@ -783,11 +837,13 @@ void Audio_control::WriteList()
             kanji[n].SetPos(32.0f, n * 17 + 5);
             kanji[n].Disp(TempWave->title);
         }
+
         n++;
         if (n == Numremit) {
             break;
         }
     }
+
     TimeAlphaCurDraw(20, csr + 1, 0);
 }
 
@@ -801,6 +857,7 @@ void Audio_control::ListMove(int& listNO, int& MinMax, int& Number)
         pushflg = 0;
         pushcnt = 0;
     }
+
     if (!loadFlag) {
         if (KeyRepeat(0x1000)) {
             listNO--;
@@ -812,6 +869,7 @@ void Audio_control::ListMove(int& listNO, int& MinMax, int& Number)
                     MinMax = 0;
                 }
             }
+
             ccSeOn(6);
         }
         else if (KeyRepeat(0x4000)) {
@@ -827,10 +885,12 @@ void Audio_control::ListMove(int& listNO, int& MinMax, int& Number)
     else {
         return;
     }
+
     Listremit = Number - (MinMax + Numremit);
     if (shiftRemit < listNO - MinMax && SW == 1 && Listremit > 0) {
         MinMax++;
     }
+
     if (SW == 2 && MinMax > 0 && listNO - UpRemit < MinMax) {
         MinMax--;
     }

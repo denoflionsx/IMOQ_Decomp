@@ -28,6 +28,7 @@ void sceGsResetGraph(short mode, short inter, short omode, short ffmode)
             gp->sceGsVSCfunc = 0;
             gp->sceGsVSCid = 0;
         }
+
         SetGsCrt(inter & 1, omode & 0xFF, ffmode & 1);
         break;
     case 1:

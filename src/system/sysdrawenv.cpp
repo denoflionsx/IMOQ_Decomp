@@ -180,6 +180,7 @@ inline void AddLight(SetLightMatrixWork* s, ccLight* light, float* checkPos)
             s->ptbl[2].item.num = n;
             num = n;
         }
+
         s->lightInfo.normal[3] = 1.0f;
         s->lightInfo.color[3] = 0.0f;
         sceVu0CopyVector((*s->lightNormalPtr)[num], s->lightInfo.normal);
@@ -214,11 +215,13 @@ void ccDrawEnv::SetLightMatrix(float (*lightNormal)[4], float (*lightColor)[4], 
             light = light->GetNext();
         }
     }
+
     light = lightGrp.begin;
     while (light) {
         AddLight(s, light, checkPos);
         light = light->GetNext();
     }
+
     sceVu0NormalLightMatrix(lightNormal, lightNormal[0], lightNormal[1], lightNormal[2]);
     ccSys->spadAdrs = (unsigned int)s;
 }

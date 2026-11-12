@@ -225,6 +225,7 @@ ROOTTOWN01::ROOTTOWN01()
     else {
         ccs = ccStream::GetCCSAdrs("town01");
     }
+
     wat1 = ccStream::GetCCSAdrs("wat1");
     r = 0x70;
     g = 0x48;
@@ -234,15 +235,19 @@ ROOTTOWN01::ROOTTOWN01()
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
+
     for (i = 0; i < 15; i++) {
         anmArray[i] = 0;
     }
+
     for (i = 0; i < sizeof(RT_MODELTABLE00) / sizeof(STATIC_MODEL_INFO); i++) {
         modelArray[i] = new STATICMODEL(ccs, &RT_MODELTABLE00[i]);
     }
+
     for (i = 0; i < sizeof(RT_OBJTABLE00) / sizeof(STATIC_OBJ_INFO); i++) {
         anmArray[i] = new STATICOBJECT(ccs, &RT_OBJTABLE00[i]);
     }
+
     bg = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr1bac1", 0));
     bg->SetFogSw(0);
     cbg[0] = 0;
@@ -256,6 +261,7 @@ ROOTTOWN01::ROOTTOWN01()
         cbg[1]->SetFogSw(0);
         cbg[2]->SetFogSw(0);
     }
+
     waterAnm[0] = new ccAnm;
     waterAnm[0]->SetAnm((ccAnmChunk*)GetChunk(wat1, wateranmname[0]), 0);
     waterAnm[0]->SetFogSw(0);
@@ -305,6 +311,7 @@ ROOTTOWN01::ROOTTOWN01()
         map[1]->layer = fontLayer;
         map[1]->SetTex("town01", "TEX_sr1map1", 1);
     }
+
     map[2] = new ccMask(6, 6);
     map[2]->layer = worldman->mapLayer;
     map[2]->SetTex("xallow0", "TEX_xallow0", 1);
@@ -333,6 +340,7 @@ ROOTTOWN01::ROOTTOWN01()
             break;
         }
     }
+
     bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
     objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
     objTexGrp2 = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj2", 0);
@@ -346,6 +354,7 @@ ROOTTOWN01::~ROOTTOWN01()
     for (i = 0; i < 3; i++) {
         delete waterAnm[i];
     }
+
     delete texChunk;
 }
 
@@ -361,9 +370,11 @@ void ROOTTOWN01::DrawBG()
     if (v[0] > 1.0f) {
         v[0] = 0.0f;
     }
+
     if (v[1] > 1.0f) {
         v[1] = 0.0f;
     }
+
     bgTexGrp->LockBlt();
     pos[0] = 0.0f;
     pos[1] = 0.0f;
@@ -458,6 +469,7 @@ void ROOTTOWN01::DrawObj(float* camPos)
             }
         }
     }
+
     objTexGrp->UnlockBlt();
     objTexGrp->MakePacketLoadData(ccLayer::active);
 }
@@ -483,13 +495,16 @@ void ROOTTOWN01::DrawObj2(float* camPos)
                 if (camPos[1] > 2600.0f && (i == 12 || (unsigned int)(i - 25) <= 1)) {
                     continue;
                 }
+
                 if (camPos[0] < -3000.0f && camPos[1] < -3200.0f && (i == 21 || i == 25 || i == 28)) {
                     continue;
                 }
+
                 modelArray[i]->Draw();
             }
         }
     }
+
     for (i = 0; i < sizeof(RT_OBJTABLE00) / sizeof(STATIC_OBJ_INFO); i++) {
         if (anmArray[i]->type == 3) {
             if (!(camPos[0] < -3000.0f && camPos[1] < -3200.0f)) {
@@ -497,6 +512,7 @@ void ROOTTOWN01::DrawObj2(float* camPos)
             }
         }
     }
+
     objTexGrp2->UnlockBlt();
     objTexGrp2->MakePacketLoadData(ccLayer::active);
 }
@@ -523,6 +539,7 @@ void ROOTTOWN01::DrawFloor(float* camPos)
             }
         }
     }
+
     floorTexGrp->UnlockBlt();
     floorTexGrp->MakePacketLoadData(ccLayer::active);
 }
@@ -546,14 +563,17 @@ void ROOTTOWN01::DrawMap()
     if (worldman->townMapMode == 1) {
         return;
     }
+
     ccRotate(r, 0.31415927f);
     alpha = (int)(64.0f * cosf(r)) + 80;
     if (alpha > 128) {
         alpha = 128;
     }
+
     if (cy < 0) {
         cy = 0;
     }
+
     map[0]->transp = worldman->GetMapAlpha();
     map[1]->transp = worldman->GetMapAlpha();
     map[2]->transp = worldman->GetMapAlpha();
@@ -578,6 +598,7 @@ void ROOTTOWN01::DrawMap()
             y = 0.0f;
         }
     }
+
     SetScale(map[0], 140.0f, 160.0f);
     SetTexSize(map[0], 140, 160);
     map[0]->SetTexPos(0, cy + addy, 1);
@@ -610,6 +631,7 @@ void ROOTTOWN01::DrawMap()
                 RT01ICONPOS[i].tmpy = (int)(mapY + RT01ICONPOS[i].y - cy - addy - 59.0f);
                 map[1]->ctrl |= 0x20;
             }
+
             map[1]->SetAlpha(RT01ICONPOS[i].alpha);
             map[1]->MakePacket(0, 1);
             map[1]->ctrl &= ~0x20;
@@ -626,6 +648,7 @@ void ROOTTOWN01::DrawMap()
                 RT01ICONPOS[i].tmpx2 = (int)(6.0f + (15.0f + (mapX + RT01ICONPOS[i].x) - 54.0f));
                 RT01ICONPOS[i].tmpy2 = (int)(14.0f + (mapY + RT01ICONPOS[i].y - cy - addy - 59.0f));
             }
+
             map[1]->SetAlpha(RT01ICONPOS[i].alpha);
             map[1]->MakePacket(0, 1);
             if (RT01ICONPOS[i].alpha != 128) {
@@ -649,6 +672,7 @@ void ROOTTOWN01::DrawMap()
                 else {
                     map[1]->ctrl |= 0x20;
                 }
+
                 map[1]->MakePacket(0, 1);
                 map[1]->ctrl &= ~0x20;
                 map[1]->SetTexPos(RT01ICONPOS[i].u, RT01ICONPOS[i].v, 1);
@@ -668,6 +692,7 @@ void ROOTTOWN01::DrawMap()
             }
         }
     }
+
     coveralpha = 128;
     map[0]->SetTexPos(0x8C, 0, 1);
     SetScale(map[0], 24.0f, 140.0f);
@@ -678,6 +703,7 @@ void ROOTTOWN01::DrawMap()
     if (cy + addy <= 9) {
         coveralpha = ((cy + addy) << 7) / 10;
     }
+
     map[0]->SetAlpha(coveralpha);
     map[0]->MakePacketS(0, 1);
     map[0]->SetTexPos(0x8C, 0, 1);
@@ -690,6 +716,7 @@ void ROOTTOWN01::DrawMap()
     if (addy > 38) {
         coveralpha = ((cy - addy) << 7) / 10;
     }
+
     map[0]->SetAlpha(coveralpha);
     map[0]->MakePacketS(0, 1);
     map[2]->SendPacketS();
@@ -729,6 +756,7 @@ inline int NearestWater(ccObj** obj, float* pos, float* cpos)
             d = dist;
         }
     }
+
     return n;
 }
 
@@ -745,6 +773,7 @@ void ROOTTOWN01::Draw()
         u = 0.0f;
         init = 1;
     }
+
     clip[0] = 0;
     clip[1] = 0;
     clip[2] = 0;
@@ -752,12 +781,15 @@ void ROOTTOWN01::Draw()
     if (camPos[1] > 1600.0f) {
         clip[2] = 1;
     }
+
     if (camPos[0] > -600.0f && camPos[0] < 600.0f && camPos[1] > 4900.0f && camPos[1] < 6900.0f) {
         clip[0] = 1;
     }
+
     if (camPos[0] > -1200.0f && camPos[0] < 1200.0f && camPos[1] > -6300.0f && camPos[1] < -4600.0f) {
         clip[1] = 2;
     }
+
     cpos[0] = cx;
     cpos[1] = cy;
     cpos[2] = 0.0f;
@@ -769,6 +801,7 @@ void ROOTTOWN01::Draw()
             anmArray[i]->Draw();
         }
     }
+
     DrawBG();
     worldman->SetActiveLayer(1);
     DrawObj2(camPos);
@@ -780,6 +813,7 @@ void ROOTTOWN01::Draw()
     if (u > 1.0f) {
         u -= 1.0f;
     }
+
     worldman->SetActiveLayer(1);
     waterUVModifi2(waterObj[0], camPos, 9000.0f);
     waterAnm[2]->AnimateForward();

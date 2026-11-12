@@ -33,6 +33,7 @@ double atan(double x)
         if (ix > 0x7ff00000 || (ix == 0x7ff00000 && (low != 0))) {
             return x + x;
         }
+
         if (hx > 0) {
             return atanhi[3] + atanlo[3];
         }
@@ -40,12 +41,14 @@ double atan(double x)
             return -atanhi[3] - atanlo[3];
         }
     }
+
     if (ix < 0x3fdc0000) {
         if (ix < 0x3e200000) {
             if (huge + x > one) {
                 return x;
             }
         }
+
         id = -1;
     }
     else {
@@ -71,6 +74,7 @@ double atan(double x)
             }
         }
     }
+
     z = x * x;
     w = z * z;
     s1 = z * (aT[0] + w * (aT[2] + w * (aT[4] + w * (aT[6] + w * (aT[8] + w * aT[10])))));

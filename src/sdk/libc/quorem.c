@@ -43,10 +43,12 @@ static int quorem(_Bigint* b, _Bigint* S)
     if (b->_wds < n) {
         return 0;
     }
+
     sx = S->_x;
     sxe = sx + --n;
     bx = b->_x;
     bxe = bx + n;
+
     // Never exceeds the true quotient; corrected below
     q = *bxe / (*sxe + 1);
     if (q) {
@@ -70,9 +72,11 @@ static int quorem(_Bigint* b, _Bigint* S)
             while (--bxe > bx && !*bxe) {
                 --n;
             }
+
             b->_wds = n;
         }
     }
+
     if (cmp(b, S) >= 0) {
         q++;
         borrow = 0;
@@ -98,9 +102,11 @@ static int quorem(_Bigint* b, _Bigint* S)
             while (--bxe > bx && !*bxe) {
                 --n;
             }
+
             b->_wds = n;
         }
     }
+
     return q;
 }
 // Modes: 0/1 shortest, 2/4 digits, 3/5 decimals, 6-9 no fast path
@@ -122,6 +128,7 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
         Bfree(ptr, ptr->_result);
         ptr->_result = 0;
     }
+
     if (word0(d) & Sign_bit) {
         *sign = 1;
         word0(d) &= ~Sign_bit;
@@ -129,22 +136,27 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
     else {
         *sign = 0;
     }
+
     if ((word0(d) & Exp_mask) == Exp_mask) {
         *decpt = 9999;
         s = !word1(d) && !(word0(d) & 0xfffff) ? "Infinity" : "NaN";
         if (rve) {
             *rve = s[3] ? s + 8 : s + 3;
         }
+
         return s;
     }
+
     if (!d.d) {
         *decpt = 1;
         s = "0";
         if (rve) {
             *rve = s + 1;
         }
+
         return s;
     }
+
     b = d2b(ptr, d.d, &be, &bbits);
     if ((i = (int)(word0(d) >> Exp_shift1 & (Exp_mask >> Exp_shift1))) != 0) {
         d2.d = d.d;
@@ -161,19 +173,23 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
         i -= (Bias + (P - 1) - 1) + 1;
         denorm = 1;
     }
+
     // Estimates floor(log10(d)); may be one too high
     ds = (d2.d - 1.5) * 0x1.287a7636f4361p-2 + 0x1.68a288b60c8b3p-3 + i * 0.301029995663981;
     k = (int)ds;
     if (ds < 0. && ds != k) {
         k--;
     }
+
     k_check = 1;
     if (k >= 0 && k <= Ten_pmax) {
         if (d.d < tens[k]) {
             k--;
         }
+
         k_check = 0;
     }
+
     j = bbits - i - 1;
     if (j >= 0) {
         b2 = 0;
@@ -183,6 +199,7 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
         b2 = -j;
         s2 = 0;
     }
+
     if (k >= 0) {
         b5 = 0;
         s5 = k;
@@ -193,14 +210,17 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
         b5 = -k;
         s5 = 0;
     }
+
     if (mode < 0 || mode > 9) {
         mode = 0;
     }
+
     try_quick = 1;
     if (mode > 5) {
         mode -= 4;
         try_quick = 0;
     }
+
     leftright = 1;
     ilim = ilim1 = -1;
     switch (mode) {
@@ -215,6 +235,7 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
         if (ndigits <= 0) {
             ndigits = 1;
         }
+
         ilim = ilim1 = i = ndigits;
         break;
     case 3:
@@ -227,10 +248,12 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
             i = 1;
         }
     }
+
     j = sizeof(__ULong);
     for (ptr->_result_k = 0; sizeof(_Bigint) - sizeof(__ULong) + j <= i; j <<= 1) {
         ptr->_result_k++;
     }
+
     ptr->_result = Balloc(ptr, ptr->_result_k);
     s = s0 = (char*)ptr->_result;
     if (ilim >= 0 && ilim <= Quick_max && try_quick) {
@@ -247,12 +270,14 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
                 d.d /= bigtens[n_bigtens - 1];
                 ieps++;
             }
+
             for (; j; j >>= 1, i++) {
                 if (j & 1) {
                     ieps++;
                     ds *= bigtens[i];
                 }
             }
+
             d.d /= ds;
         }
         else if ((j1 = -k) != 0) {
@@ -264,15 +289,18 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
                 }
             }
         }
+
         if (k_check && d.d < 1. && ilim > 0) {
             if (ilim1 <= 0) {
                 goto fast_failed;
             }
+
             ilim = ilim1;
             k--;
             d.d *= 10.;
             ieps++;
         }
+
         eps.d = ieps * d.d + 7.;
         word0(eps) -= (P - 1) * Exp_msk1;
         if (ilim == 0) {
@@ -281,11 +309,14 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
             if (d.d > eps.d) {
                 goto one_digit;
             }
+
             if (d.d < -eps.d) {
                 goto no_digits;
             }
+
             goto fast_failed;
         }
+
         if (leftright) {
             eps.d = 0.5 / tens[ilim - 1] - eps.d;
             for (i = 0;;) {
@@ -295,12 +326,15 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
                 if (d.d < eps.d) {
                     goto ret1;
                 }
+
                 if (1. - d.d < eps.d) {
                     goto bump_up;
                 }
+
                 if (++i >= ilim) {
                     break;
                 }
+
                 eps.d *= 10.;
                 d.d *= 10.;
             }
@@ -318,6 +352,7 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
                     else if (d.d < 0.5 - eps.d) {
                         while (*--s == '0') {
                         }
+
                         s++;
                         goto ret1;
                     }
@@ -331,6 +366,7 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
         k = k0;
         ilim = ilim0;
     }
+
     if (be >= 0 && k <= Int_max) {
         ds = tens[k];
         if (ndigits < 0 && ilim <= 0) {
@@ -338,8 +374,10 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
             if (ilim < 0 || d.d <= 5 * ds) {
                 goto no_digits;
             }
+
             goto one_digit;
         }
+
         for (i = 1;; i++) {
             L = d.d / ds;
             d.d -= L * ds;
@@ -355,16 +393,20 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
                             break;
                         }
                     }
+
                     ++*s++;
                 }
                 break;
             }
+
             if (!(d.d *= 10.)) {
                 break;
             }
         }
+
         goto ret1;
     }
+
     m2 = b2;
     m5 = b5;
     mhi = mlo = 0;
@@ -382,21 +424,25 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
                 b5 += j;
                 m5 = 0;
             }
+
             if ((i = ilim) < 0) {
                 m2 -= i;
                 i = 0;
             }
         }
+
         b2 += i;
         s2 += i;
         mhi = i2b(ptr, 1);
     }
+
     if (m2 > 0 && s2 > 0) {
         i = m2 < s2 ? m2 : s2;
         b2 -= i;
         m2 -= i;
         s2 -= i;
     }
+
     if (b5 > 0) {
         if (leftright) {
             if (m5 > 0) {
@@ -405,6 +451,7 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
                 Bfree(ptr, b);
                 b = b1;
             }
+
             if ((j = b5 - m5) != 0) {
                 b = pow5mult(ptr, b, j);
             }
@@ -413,10 +460,12 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
             b = pow5mult(ptr, b, b5);
         }
     }
+
     S = i2b(ptr, 1);
     if (s5 > 0) {
         S = pow5mult(ptr, S, s5);
     }
+
     spec_case = 0;
     if (mode < 2) {
         if (!word1(d) && !(word0(d) & Bndry_mask) && word0(d) & Exp_mask) {
@@ -425,9 +474,11 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
             spec_case = 1;
         }
     }
+
     if ((i = ((s5 ? 32 - hi0bits(S->_x[S->_wds - 1]) : 1) + s2) & 0x1f) != 0) {
         i = 32 - i;
     }
+
     if (i > 4) {
         i -= 4;
         b2 += i;
@@ -440,12 +491,15 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
         m2 += i;
         s2 += i;
     }
+
     if (b2 > 0) {
         b = lshift(ptr, b, b2);
     }
+
     if (s2 > 0) {
         S = lshift(ptr, S, s2);
     }
+
     if (k_check) {
         if (cmp(b, S) < 0) {
             k--;
@@ -453,9 +507,11 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
             if (leftright) {
                 mhi = multadd(ptr, mhi, 10, 0);
             }
+
             ilim = ilim1;
         }
     }
+
     if (ilim <= 0 && mode > 2) {
         if (ilim < 0 || cmp(b, S = multadd(ptr, S, 5, 0)) <= 0) {
         no_digits:
@@ -467,16 +523,19 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
         k++;
         goto ret;
     }
+
     if (leftright) {
         if (m2 > 0) {
             mhi = lshift(ptr, mhi, m2);
         }
+
         mlo = mhi;
         if (spec_case) {
             mhi = Balloc(ptr, mhi->_k);
             Bcopy(mhi, mlo);
             mhi = lshift(ptr, mhi, Log2P);
         }
+
         for (i = 1;; i++) {
             dig = quorem(b, S) + '0';
             j = cmp(b, mlo);
@@ -487,12 +546,15 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
                 if (dig == '9') {
                     goto round_9_up;
                 }
+
                 if (j > 0) {
                     dig++;
                 }
+
                 *s++ = dig;
                 goto ret;
             }
+
             if ((j < 0) || ((j == 0) && !mode && !(word1(d) & 1))) {
                 if (j1 > 0) {
                     b = lshift(ptr, b, 1);
@@ -501,22 +563,27 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
                         goto round_9_up;
                     }
                 }
+
                 *s++ = dig;
                 goto ret;
             }
+
             if (j1 > 0) {
                 if (dig == '9') {
                 round_9_up:
                     *s++ = '9';
                     goto roundoff;
                 }
+
                 *s++ = dig + 1;
                 goto ret;
             }
+
             *s++ = dig;
             if (i == ilim) {
                 break;
             }
+
             b = multadd(ptr, b, 10, 0);
             if (mlo == mhi) {
                 mlo = mhi = multadd(ptr, mhi, 10, 0);
@@ -533,9 +600,11 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
             if (i >= ilim) {
                 break;
             }
+
             b = multadd(ptr, b, 10, 0);
         }
     }
+
     b = lshift(ptr, b, 1);
     j = cmp(b, S);
     if ((j > 0) || ((j == 0) && (dig & 1))) {
@@ -547,11 +616,13 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
                 goto ret;
             }
         }
+
         ++*s++;
     }
     else {
         while (*--s == '0') {
         }
+
         s++;
     }
 ret:
@@ -560,6 +631,7 @@ ret:
         if (mlo && mlo != mhi) {
             Bfree(ptr, mlo);
         }
+
         Bfree(ptr, mhi);
     }
 ret1:
@@ -569,5 +641,6 @@ ret1:
     if (rve) {
         *rve = s;
     }
+
     return s0;
 }

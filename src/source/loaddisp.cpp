@@ -122,6 +122,7 @@ ccLoadDisp::~ccLoadDisp()
     case 2:
         break;
     }
+
     delete loadLayer;
     delete backLayer;
     delete backAnm;
@@ -144,9 +145,11 @@ ccTscb* ccLoadDispInit()
                 if (strPtr) {
                     return 0;
                 }
+
                 if (game->field == 8) {
                     return 0;
                 }
+
                 ld = new ccLoadDisp;
                 ld->loadType = 1;
                 ld->setupInit();
@@ -166,6 +169,7 @@ ccTscb* ccLoadDispInit()
                 if (strPtr) {
                     return 0;
                 }
+
                 ld = new ccLoadDisp;
                 ld->loadType = 1;
                 ld->setupInit();
@@ -180,8 +184,10 @@ ccTscb* ccLoadDispInit()
         default:
             return 0;
         }
+
         return ccStartThread(ccLoadDispTh, 0x11, 0x1000);
     }
+
     return 0;
 }
 
@@ -210,6 +216,7 @@ void ccLoadDisp::townSetup()
         SetLayer(kanji[i], loadLayer);
         SetKt(kanji[i], 2);
     }
+
     towntype = worldman->GetTownType();
     strcpy(dest1, townNameTbl[towntype][0]);
     strcpy(dest2, townNameTbl[towntype][1]);
@@ -229,6 +236,7 @@ void ccLoadDisp::serverSetup()
         SetLayer(kanji[i], loadLayer);
         SetKt(kanji[i], 2);
     }
+
     strcpy(svname1, serverNameTbl[game->server]);
     strcpy(svname2, "Server");
     sx = 364.0f;
@@ -250,6 +258,7 @@ void ccLoadDisp::fieldSetup()
         SetLayer(kanji[i], loadLayer);
         SetKt(kanji[i], 2);
     }
+
     paramA = worldman->GetWordParamPtr(worldman->A);
     strA = paramA->word;
     paramB = worldman->GetWordParamPtr(worldman->B);
@@ -285,6 +294,7 @@ void ccLoadDisp::allDisp(int sw)
         }
         break;
     }
+
     switch (loadType) {
     case 0:
         townDisp();
@@ -297,6 +307,7 @@ void ccLoadDisp::allDisp(int sw)
         }
         break;
     }
+
     if (loadType < 2 && ccGetStreamCode() != 0x6B) {
         wakuMask->SetTexPos(0, 0, 1);
         SetScale(wakuMask, 256.0f, 128.0f);
@@ -360,6 +371,7 @@ void ccLoadDisp::serverDisp()
         SetColorOf(kanji[4], 5);
         break;
     }
+
     kanji[3]->SetAlpha(alpha);
     kanji[3]->SetPos(sx, sy);
     kanji[3]->Disp(svname1, -1, 1.0f, 1.0f);
@@ -391,16 +403,19 @@ void ccLoadDispTh(void* data)
             ld->DrawBack();
         }
     }
+
     if (ld->loadType < 2) {
         for (i = 0; i < 30; i++) {
             ccBreathThread(1);
             ld->allDisp(1);
         }
+
         for (i = 0; i < 17; i++) {
             ccBreathThread(1);
             ld->allDisp(2);
         }
     }
+
     ccBreathThread(2);
     delete ld;
     ld = 0;
@@ -412,5 +427,6 @@ int ccLoadDispCheck()
     if (ld) {
         return ld->loadDispFlag;
     }
+
     return 0;
 }

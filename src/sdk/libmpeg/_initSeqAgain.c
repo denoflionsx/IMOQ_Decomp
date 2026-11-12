@@ -154,6 +154,7 @@ void _lastFrame(MpegDecoder* decoder)
     else {
         _dispRefImageField(decoder, decoder->backTop, decoder->backBot, frame - 1);
     }
+
     decoder->isSecondField = 0;
 }
 
@@ -236,6 +237,7 @@ void _sendDataToIPU(MpegDecoder* decoder, unsigned int data, int size)
         p += len;
         tag++;
     }
+
     FlushCache(0);
     DIntr();
     *D4_TADR = (unsigned int)first & 0x0FFFFFFF;
@@ -264,6 +266,7 @@ void _sequenceHeader(MpegDecoder* decoder)
     if (decoder->vertical_size > 2800) {
         _Error(decoder, "vertical size > 2800");
     }
+
     v = _nextBit(decoder, 30);
     decoder->bit_rate = v >> 12;
     decoder->vbv_buffer_size = (v >> 1) & 0x3FF;
@@ -276,6 +279,7 @@ void _sequenceHeader(MpegDecoder* decoder)
     else {
         _setDefaultQM(decoder, 0x50000000, _defIQM);
     }
+
     decoder->load_non_intra_quantiser_matrix = _nextBit(decoder, 1);
     if (decoder->load_non_intra_quantiser_matrix) {
         _waitIpuIdle(decoder);
@@ -285,6 +289,7 @@ void _sequenceHeader(MpegDecoder* decoder)
     else {
         _setDefaultQM(decoder, 0x58000000, _defNIQM);
     }
+
     _extensionAndUserData(decoder);
     _initSeq(decoder->mpeg);
 }
@@ -304,6 +309,7 @@ void _initSeq(sceMpeg* mp)
         decoder->frame_pred_frame_dct = 1;
         decoder->matrix_coefficients = 5;
     }
+
     decoder->mbWidth = (decoder->horizontal_size + 15) >> 4;
     decoder->mbHeight = decoder->isMpeg2 && !decoder->progressive_sequence ? ((decoder->vertical_size + 31) >> 5) * 2 : (decoder->vertical_size + 15) >> 4;
     width = decoder->mbWidth * 16;
@@ -420,6 +426,7 @@ void _sequenceExtension(MpegDecoder* decoder)
     if (decoder->chroma_format != 1) {
         _Error(decoder, "_chroma_format needs to be 1: 420");
     }
+
     decoder->progressive_sequence = (v >> 19) & 1;
     profile = v >> 20;
     v = _nextBit(decoder, 16);
@@ -427,6 +434,7 @@ void _sequenceExtension(MpegDecoder* decoder)
     if (profile != 0x48 && profile != 0x58 && profile != 0x44) {
         _Error(decoder, "Unsupported profile/level");
     }
+
     decoder->horizontal_size = (horiz_ext << 12) | (decoder->horizontal_size & 0xFFF);
     decoder->vertical_size = (vert_ext << 12) | (decoder->vertical_size & 0xFFF);
     decoder->bit_rate += bit_rate_ext << 18;
@@ -441,6 +449,7 @@ void _sequenceDisplayExtension(MpegDecoder* decoder)
         _nextBit(decoder, 8);
         decoder->matrix_coefficients = _nextBit(decoder, 8);
     }
+
     decoder->display_horizontal_size = _nextBit(decoder, 14);
     _nextBit(decoder, 1);
     decoder->display_vertical_size = _nextBit(decoder, 14);

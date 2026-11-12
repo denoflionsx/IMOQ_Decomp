@@ -119,6 +119,7 @@ void kyviaCore::InitData()
     for (no = 0; no < 5; no++) {
         GomoraFlg[no] = 0;
     }
+
     ZERO_VECTOR(SpVec1);
     ZERO_VECTOR(SpVec2);
     ZERO_VECTOR(SpVec3);
@@ -154,6 +155,7 @@ void kyviaCore::ResetData()
     for (no = 0; no < 5; no++) {
         GomoraFlg[no] = 0;
     }
+
     ZERO_VECTOR(SpVec1);
     ZERO_VECTOR(SpVec2);
     ZERO_VECTOR(SpVec3);
@@ -201,6 +203,7 @@ void kyviaCore::CoreInit(signed short kLv)
         ChangeAction(0, 0, 4);
         break;
     }
+
     slaveNum[0] = 5;
     slaveCtrl[0] = new kyviaGomora[5];
     slv = (kyviaGomora*)slaveCtrl[0];
@@ -209,10 +212,12 @@ void kyviaCore::CoreInit(signed short kLv)
         slv->GomoraInit(kLv);
         slv->SetMaster(this, i);
         slv->state = 2;
+
         // Retail quirk: tests the flag's address, not the flag
         slv->LifeFlg = &GomoraFlg[i] != 0;
         slv++;
     }
+
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = base->width;
     bodyHit.height = base->height;
@@ -247,10 +252,12 @@ void kyviaCore::SetCoreBaseParam(int kLv, int attribute)
             BossParam = ccGetBossParam(0x23);
             BossParam2 = ccGetBossParam(0x22);
         }
+
         if (DeadFlg) {
             BossParam->maxHP += 3000;
             BossParam2->maxHP += 3000;
         }
+
         SetBaseParam(BossParam, &param);
         break;
     case 3:
@@ -262,10 +269,12 @@ void kyviaCore::SetCoreBaseParam(int kLv, int attribute)
             BossParam = ccGetBossParam(0x25);
             BossParam2 = ccGetBossParam(0x24);
         }
+
         if (DeadFlg) {
             BossParam->maxHP += 1500;
             BossParam2->maxHP += 1500;
         }
+
         SetBaseParam(BossParam, &param);
         break;
     case 4:
@@ -277,10 +286,12 @@ void kyviaCore::SetCoreBaseParam(int kLv, int attribute)
             BossParam = ccGetBossParam(0x27);
             BossParam2 = ccGetBossParam(0x26);
         }
+
         if (DeadFlg) {
             BossParam->maxHP += 1000;
             BossParam2->maxHP += 1000;
         }
+
         SetBaseParam(BossParam, &param);
         break;
     case 5:
@@ -290,6 +301,7 @@ void kyviaCore::SetCoreBaseParam(int kLv, int attribute)
         }
         break;
     }
+
     KyviaLV = kLv;
 }
 
@@ -324,6 +336,7 @@ kyviaCore::~kyviaCore()
     if (clump) {
         delete clump;
     }
+
     delete anm;
     delete anmw;
     delete[] (kyviaGomora*)slaveCtrl[0];
@@ -350,12 +363,14 @@ void kyviaCore::Action()
         if (anmStatus) {
             ChangeAction(0, 0, 4);
         }
+
         SpdDown(0.0f, 5.0f);
         break;
     case 2:
         if (anmStatus) {
             ChangeAction(0, 0, 4);
         }
+
         StopMotion(this, 5.0f);
         break;
     case 3:
@@ -370,6 +385,7 @@ void kyviaCore::Action()
             if (Gcheck) {
                 ChangeAction(0, 1, 4);
             }
+
             StopMotion(this, 5.0f);
             break;
         }
@@ -408,6 +424,7 @@ void kyviaCore::Action()
                     }
                 }
             }
+
             aws = anmw->AnimateForward();
             anmw->SetMatrix_PosRotXYZ(pos, dirc);
             DrawParts(anmw, 0);
@@ -416,6 +433,7 @@ void kyviaCore::Action()
             }
             break;
         }
+
         StopMotion(this, 5.0f);
         break;
     case 14:
@@ -426,10 +444,12 @@ void kyviaCore::Action()
                 Aura->ParticleKill();
                 Aura = 0;
             }
+
             if (Aura2) {
                 Aura2->ParticleKill();
                 Aura2 = 0;
             }
+
             sceVu0CopyVector(DeadPos, pos);
             ZERO_VECTOR(DeadRot);
             sceVu0UnitMatrix(Mat);
@@ -460,6 +480,7 @@ void kyviaCore::Action()
                 sceVu0CopyVector(gp->pos, DeadPos);
                 startParticleGenerator(gp);
             }
+
             if (Alpha <= 0.0f) {
                 Alpha = 0.0f;
                 DeadCount++;
@@ -497,11 +518,13 @@ void kyviaCore::Main()
                     ch->EntryAffect(this, 5, 0x7FFF, 0, 0);
                 }
             }
+
             if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
                 SetForbid(1, ccMenu);
                 if (bReserveForbidChatExcept) {
                     ccMenu->forbidChatExcept = 1;
                 }
+
                 bReserveForbidMenu = 0;
                 bReserveForbidChatExcept = 0;
             }
@@ -512,17 +535,20 @@ void kyviaCore::Main()
             bReserveForbidMenu = 0;
             bReserveForbidChatExcept = 0;
         }
+
         if (stop) {
             stopCount++;
             if (stopCount > 60) {
                 stopCount = 0;
                 stop = 0;
             }
+
             moveSpd = 0.0f;
         }
         else {
             stopCount = 0;
         }
+
         FadeCore();
         Think();
         Action();
@@ -530,18 +556,22 @@ void kyviaCore::Main()
         if (bossCam) {
             bossCam->CamMain();
         }
+
         if (stageSW) {
             DrawStageEffect();
         }
+
         if (drawSW) {
             PreDrawAnm();
             setTransparency = transparency = Alpha;
             Draw();
             DrawAfterImages();
         }
+
         if (effSW) {
             DrawBossEffect();
         }
+
         Slave();
     }
 }
@@ -573,6 +603,7 @@ void kyviaCore::Affect()
                 else {
                     hp -= p0;
                 }
+
                 if (hp <= 0) {
                     hp = 0;
                     ClearCondition();
@@ -581,8 +612,10 @@ void kyviaCore::Affect()
                 else if (affectType == 1) {
                     ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 4);
                 }
+
                 HP = hp;
             }
+
             if (!KyviaExFlg) {
                 skillID = affectParam[1];
                 skillType = ccSkillCheckType(skillID);
@@ -601,6 +634,7 @@ void kyviaCore::Affect()
             if (hp > mhp) {
                 hp = mhp;
             }
+
             HP = hp;
             break;
         case 13:
@@ -644,6 +678,7 @@ void kyviaCore::StartInit()
     else {
         InitPos[1] = 5.0f;
     }
+
     sceVu0RotMatrixZ(InitMat, InitMat, ccRandF(3.1415927f));
     sceVu0ApplyMatrix(InitPos, InitMat, InitPos);
     sceVu0AddVector(pos, InitPos, DiscPos);
@@ -676,6 +711,7 @@ void kyviaCore::ActionStart()
         sceVu0CopyVector(Aura2->offset, OffSet);
         startParticleGenerator(Aura2);
     }
+
     if (!Myattribute) {
         if (Aura2) {
             Aura2->pauseFlag = 1;
@@ -684,6 +720,7 @@ void kyviaCore::ActionStart()
     else if (Aura) {
         Aura->pauseFlag = 1;
     }
+
     switch (KyviaLV) {
     case 1:
         DmgWait = 800;
@@ -811,9 +848,11 @@ void kyviaCore::CoreVoice(int Mode)
         if (ConeVoiceCou == 1) {
             ccSeOn3DNote(0xC1, pos, 0x3A);
         }
+
         if (ConeVoiceCou == 5) {
             ccSeOn3DNote(0xC2, pos, 0x40);
         }
+
         if (ConeVoiceCou == 12) {
             ccSeOn3DNote(0xC1, pos, 0x39);
         }
@@ -822,9 +861,11 @@ void kyviaCore::CoreVoice(int Mode)
         if (ConeVoiceCou == 1) {
             ccSeOn3DNote(0xC1, pos, 0x38);
         }
+
         if (ConeVoiceCou == 5) {
             ccSeOn3DNote(0xC2, pos, 0x3C);
         }
+
         if (ConeVoiceCou == 12) {
             ccSeOn3DNote(0xC1, pos, 0x3A);
         }
@@ -839,6 +880,7 @@ void kyviaCore::Think()
             if (0.0f == Alpha) {
                 StartInit();
             }
+
             Alpha += 0.02f;
             if (Alpha >= 1.0f) {
                 StFlg = 0;
@@ -846,13 +888,16 @@ void kyviaCore::Think()
                 ActionStart();
             }
         }
+
         dirc[2] += 0.03f;
         if (dirc[2] > 3.1415927f) {
             dirc[2] -= 6.2831855f;
         }
+
         if (dirc[2] < -3.1415927f) {
             dirc[2] += 6.2831855f;
         }
+
         JudgmentDmgAnm();
         CheckCountGomora();
         CheckCountAtkTime();
@@ -867,18 +912,22 @@ void kyviaCore::Think()
             Alpha = 1.0f;
             ActionStart_K();
         }
+
         JudgmentDmgAnm();
         CheckCountGomoraEX();
         CheckCountAtkTimeEX();
     }
+
     switch (actNum) {
     case 0:
         if (!endFlg) {
             ActionEnd();
         }
+
         if (endFlg == 1) {
             ActionDecision();
         }
+
         if (!condition.hold) {
             SwitchActionPattern();
         }
@@ -899,6 +948,7 @@ void kyviaCore::Think()
         ChangeAction(0, 0, 4);
         break;
     }
+
     condition.hold = 0;
 }
 
@@ -928,13 +978,16 @@ void kyviaCore::ThinkESCAPE()
         if (Alpha <= 0.0f) {
             Alpha = 0.0f;
         }
+
         if (AFcou > AFtiming) {
             AFcou = 0;
         }
+
         if (AFcou == 1) {
             t.transparency = Alpha;
             EntryAfterImage(&t);
         }
+
         if (0.0f == Alpha && EscapeCou == 2) {
             CoreState = 0;
             timeCount = TempTime;
@@ -956,12 +1009,14 @@ void kyviaCore::ChangeAttribute()
         if (condition.dead == 1) {
             TempDead = 1;
         }
+
         if (!Myattribute) {
             Myattribute = 1;
         }
         else {
             Myattribute = 0;
         }
+
         SetCoreBaseParam(KyviaLV, Myattribute);
         HP = DmgCount;
         if (TempDead) {
@@ -1039,8 +1094,10 @@ unsigned char kyviaCore::FadeCheck()
         if (slv->state != 2 && slv->state != 3 && !flg) {
             return 0;
         }
+
         slv++;
     }
+
     return FadeFlg;
 }
 
@@ -1064,6 +1121,7 @@ unsigned char kyviaCore::GetGomoraState(int CheckCase)
             else {
                 return 0;
             }
+
             slv++;
         }
     }
@@ -1078,6 +1136,7 @@ unsigned char kyviaCore::GetGomoraState(int CheckCase)
             else {
                 return 0;
             }
+
             slv++;
         }
     }
@@ -1097,6 +1156,7 @@ unsigned char kyviaCore::GetGomoraState(int CheckCase)
                 else {
                     return 0;
                 }
+
                 slv++;
             }
         }
@@ -1115,6 +1175,7 @@ unsigned char kyviaCore::GetGomoraState(int CheckCase)
             }
         }
     }
+
     return Gomorastate;
 }
 
@@ -1138,6 +1199,7 @@ void kyviaCore::CheckCountAtkTime()
     if (Gomorahold == KillFlg || CoreState == 4 || Alpha < 1.0f) {
         return;
     }
+
     if (NowDmgtime++ >= Dmgtime) {
         timeFlg = 0.0f;
         KillFlg = KillGomora();
@@ -1169,6 +1231,7 @@ void kyviaCore::CheckCountAtkTime()
             CoreState = 4;
         }
     }
+
     if (DmgCount < HP) {
         DmgCount = HP;
     }
@@ -1182,6 +1245,7 @@ void kyviaCore::CheckCountGomora()
     if (CoreState == 4 || Alpha < 1.0f) {
         return;
     }
+
     if (Gomorahold < 2 && GcuntRimit <= GomoraCount) {
         if (GomoraMeter < 5 && GsCount++ == GsRimit) {
             EntryGomora();
@@ -1197,6 +1261,7 @@ void kyviaCore::CheckCountGomora()
     else {
         GomoraCount++;
     }
+
     if (Gomorahold == 2 && GomoraMeter && GetGomoraState(1)) {
         GomoraMeter = 0;
         GomoraCount = 0;
@@ -1218,6 +1283,7 @@ void kyviaCore::CheckCountAtkTimeEX()
     if (Gomorahold == KillFlg || CoreState == 4 || Alpha < 1.0f) {
         return;
     }
+
     if (NowDmgtime++ >= Dmgtime) {
         timeFlg = 0.0f;
         KillFlg = KillGomora();
@@ -1249,6 +1315,7 @@ void kyviaCore::CheckCountAtkTimeEX()
             CoreState = 4;
         }
     }
+
     if (DmgCount < HP) {
         DmgCount = HP;
     }
@@ -1262,6 +1329,7 @@ void kyviaCore::CheckCountGomoraEX()
     if (CoreState == 4 || Alpha < 1.0f) {
         return;
     }
+
     if (Gomorahold < 2 && GcuntRimit <= GomoraCount) {
         if (GomoraMeter < 5 && GsCount++ == GsRimit) {
             EntryGomora();
@@ -1277,6 +1345,7 @@ void kyviaCore::CheckCountGomoraEX()
     else {
         GomoraCount++;
     }
+
     if (Gomorahold == 2 && GomoraMeter && GetGomoraState(1)) {
         GomoraMeter = 0;
         GomoraCount = 0;
@@ -1313,6 +1382,7 @@ void kyviaCore::SetCoreState(int ste)
                 Aura2->pauseFlag = 0;
             }
         }
+
         FadeFlg = 0;
         break;
     case 8:
@@ -1320,15 +1390,18 @@ void kyviaCore::SetCoreState(int ste)
         if (CoreState != 8 || CoreState != 6) {
             tempState = CoreState;
         }
+
         if (CoreState != 8 || CoreState != 6) {
             timeFlg = 0.0f;
             EraseCmndTarget();
             CoreState = 8;
             FadeOutGomora();
         }
+
         FadeFlg = 0;
         break;
     }
+
     CoreState = ste;
 }
 
@@ -1342,6 +1415,7 @@ int kyviaCore::GetActNum()
     if (actNum == 0 || actNum == 14) {
         check = 1;
     }
+
     return check && Gcheck;
 }
 
@@ -1375,6 +1449,7 @@ void kyviaCore::SwitchActionPattern()
     case 10:
         break;
     }
+
     if (!KyviaExFlg) {
         if (time > 1.0f) {
             time = 0.0f;
@@ -1382,8 +1457,10 @@ void kyviaCore::SwitchActionPattern()
             if (CoreState == 4) {
                 EscapeCou++;
             }
+
             ThinkLock = 1;
         }
+
         switch (timeMode) {
         case 1:
             MoveSpline(SpVec1, SpVec1, SpVec2, SpVec3);
@@ -1399,6 +1476,7 @@ void kyviaCore::SwitchActionPattern()
             timeMode = 1;
             break;
         }
+
         if (timeFlg) {
             time += timeCount;
         }
@@ -1548,13 +1626,16 @@ int kyviaCore::EntrySlave(int sn, int on)
             else {
                 slv->SetMasterPos(&GomoraKpos);
             }
+
             slv->OffExit();
             slv->Order(on);
             ret = slv->CheckSlaveID();
             break;
         }
+
         slv++;
     }
+
     return ret;
 }
 
@@ -1608,10 +1689,13 @@ int kyviaCore::KillGomora()
                     voiceFlg = 0;
                 }
             }
+
             DeadCou++;
         }
+
         slv++;
     }
+
     return DeadCou;
 }
 
@@ -1627,8 +1711,10 @@ int kyviaCore::AtkGomora()
         if (slv->state != 2 && slv->state != 3) {
             slv->TmpAtkFlg = 1;
         }
+
         slv++;
     }
+
     return DeadCou;
 }
 
@@ -1642,6 +1728,7 @@ void kyviaCore::FadeOutGomora()
         if (slv->state != 2 && slv->state != 3) {
             slv->SetGomoraState(6);
         }
+
         slv++;
     }
 }
@@ -1656,6 +1743,7 @@ void kyviaCore::FadeInGomora()
         if (slv->state != 2 && slv->state != 3) {
             slv->SetGomoraState(5);
         }
+
         slv++;
     }
 }
@@ -1672,11 +1760,13 @@ void kyviaCore::EntryGomora()
             slv++;
             continue;
         }
+
         if (slv->state == 2 || slv->state == 3) {
             slv->SetDiscPos(DiscPos);
             NowGomoraNum = EntrySlave(0, 1);
             return;
         }
+
         slv++;
     }
 }
@@ -1704,7 +1794,9 @@ int kyviaCore::CheckGomoraSkillAct(int ID)
         if (i != ID && slv->CheckActNum() == 4) {
             return 1;
         }
+
         slv++;
     }
+
     return 0;
 }

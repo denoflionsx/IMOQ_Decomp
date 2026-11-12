@@ -132,14 +132,17 @@ void ccSymFire::fade(int act, int var)
         if (r > 0xFF) {
             r = 0xFF;
         }
+
         g += var;
         if (g > 0xFF) {
             g = 0xFF;
         }
+
         b += var;
         if (b > 0xFF) {
             b = 0xFF;
         }
+
         a += var;
         if (a > 0xFF) {
             a = 0xFF;
@@ -150,20 +153,24 @@ void ccSymFire::fade(int act, int var)
         if (r < 0) {
             r = 0xFF;
         }
+
         g -= var;
         if (g < 0) {
             g = 0xFF;
         }
+
         b -= var;
         if (b < 0) {
             b = 0xFF;
         }
+
         a -= var;
         if (a < 0) {
             a = 0xFF;
         }
         break;
     }
+
     lcol = (a << 24) | (b << 16) | (g << 8) | r;
     eff->color = lcol;
 }
@@ -181,6 +188,7 @@ void ccSymFire::main(int sw)
                 eff->scaleX = eff->scaleY = 1.2f;
                 actCnt++;
             }
+
             eff->pos[2] += 0.8f;
             if (anmFlag) {
                 anmFlag = 0;
@@ -188,6 +196,7 @@ void ccSymFire::main(int sw)
                 actCnt = 0;
                 effAnmPat = 0;
             }
+
             fade(actNum, 3);
             break;
         case 1:
@@ -201,13 +210,16 @@ void ccSymFire::main(int sw)
     case 3:
         break;
     }
+
     if (anmFlag == 1) {
         status = 0;
     }
+
     if (status) {
         if (sw) {
             eff->Draw(effAnmPat);
         }
+
         effAnmPat++;
         if (effAnmPat == eff->patNum) {
             anmFlag = 1;
@@ -231,6 +243,7 @@ static void ccDestGimSymbol(ccEntryObj* obj)
     if (gw->fireFlag) {
         gw->deleteFire();
     }
+
     gw->symDelLight();
     if (gw->lgt) {
         delete gw->lgt;
@@ -270,6 +283,7 @@ ccGimSymbol::ccGimSymbol(ccEntry* ent)
         sceVu0CopyVector(effPos, lposp);
         return;
     }
+
     sceVu0CopyVector(lposp, pos);
     lposp[2] += 160.0f;
     sceVu0CopyVector(effPos, lposp);
@@ -299,6 +313,7 @@ void ccGimSymbol::initFire()
         fr->status = 0;
         fr->eff = new ccEff((ccEffChunk*)ccsc->GetChunkAdrsF("EFF_x008", 0), 0);
     }
+
     fireFlag = 1;
 }
 
@@ -312,6 +327,7 @@ void ccGimSymbol::deleteFire()
         fr->status = 0;
         delete fr->eff;
     }
+
     fireFlag = 0;
 }
 
@@ -401,6 +417,7 @@ unsigned char ccGimSymbol::main()
     if (freezeFlag) {
         return 0;
     }
+
     ccTransPosW2P(posP, pos);
     ccTransPosP2W(pos, posP);
     switch (gimId) {
@@ -411,6 +428,7 @@ unsigned char ccGimSymbol::main()
         ret = objMain();
         break;
     }
+
     return ret;
 }
 
@@ -422,16 +440,20 @@ unsigned char ccGimSymbol::symMain()
             actNum = 2;
             actCnt = 0;
         }
+
         initFlag = 0;
     }
+
     if (actNum != 2) {
         symAddLight();
     }
+
     switch (actNum) {
     case 0:
         if (actCnt & 1) {
             setFire(1, 1);
         }
+
         actCnt++;
         if (affectFlag) {
             affectFlag = 0;
@@ -458,12 +480,14 @@ unsigned char ccGimSymbol::symMain()
             symDelLight();
             break;
         }
+
         setFire(1, 1);
         invokeEff();
         break;
     case 2:
         break;
     }
+
     if (dispSW) {
         dispSW = ccCheckCameraDeg(pos, 0x3000) != 0;
         if (dispSW) {
@@ -475,6 +499,7 @@ unsigned char ccGimSymbol::symMain()
             worldman->SetActiveLayer(0);
         }
     }
+
     return 0;
 }
 
@@ -516,6 +541,7 @@ unsigned char ccGimSymbol::objMain()
     case 2:
         return 1;
     }
+
     if (!(actCnt & 1)) {
         sceVu0UnitMatrix(lmat);
         sceVu0RotMatrixX(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
@@ -534,5 +560,6 @@ unsigned char ccGimSymbol::objMain()
         expSpd[2] += 2.5f;
         effSmoke(expPos, expSpd, 1.0f, 8, 0xCC, 0x200, 0x20);
     }
+
     return 0;
 }

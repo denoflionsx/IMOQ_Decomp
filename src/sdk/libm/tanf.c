@@ -15,6 +15,7 @@ float tanf(float x)
     if (ix <= 0x3F490FDA) {
         return __kernel_tanf(x, z, 1);
     }
+
     n = __ieee754_rem_pio2f(x, y);
     return __kernel_tanf(y[0], y[1], 1 - ((n & 1) << 1));
 }

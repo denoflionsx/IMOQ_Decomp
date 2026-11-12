@@ -86,6 +86,7 @@ void FIELD_MESH::draw()
                 s->t = 7200.0f - l;
                 s->t /= 500.0f;
             }
+
             SetParam(s, s->t);
             model->Draw(&s->param);
             ccSys->spadAdrs = (unsigned int)s;
@@ -101,9 +102,11 @@ static inline void SetVertexHeightFirst(FIELD_MESH* m, ccModelDmaVertex* v, int 
     if (h > m->maxz) {
         m->maxz = h;
     }
+
     if (h < m->minz) {
         m->minz = h;
     }
+
     h = h / m->model->vertexScale;
     h = 4096.0f * h;
     v->z = h;
@@ -117,9 +120,11 @@ static inline void SetVertexHeight(FIELD_MESH* m, ccModelDmaVertex* v, int x, in
     if (h > m->maxz) {
         m->maxz = h;
     }
+
     if (h < m->minz) {
         m->minz = h;
     }
+
     h = 4096.0f * (h / m->model->vertexScale);
     v->z = h;
 }
@@ -210,6 +215,7 @@ static inline void PlaceMesh(FIELD_MESH* m, int x, int y, float dx, float dy)
     if (m->parent->check3[x][y] == 1) {
         m->dispSW = 0;
     }
+
     m->pos[0] += dx;
     m->pos[1] += dy;
     m->SetMESH2(x, y, 2, 2);

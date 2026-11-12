@@ -49,6 +49,7 @@ int __sfvwrite(register struct __sFILE* fp, register struct __suio* uio)
             if (w <= 0) {
                 goto err;
             }
+
             p += w;
             len -= w;
         } while ((uio->uio_resid -= w) != 0);
@@ -57,11 +58,13 @@ int __sfvwrite(register struct __sFILE* fp, register struct __suio* uio)
         do {
             GETIOV(;);
             w = fp->_w;
+
             // String streams accept all input, storing what fits
             if (fp->_flags & __SSTR) {
                 if (len < w) {
                     w = len;
                 }
+
                 COPY(w);
                 fp->_w -= w;
                 fp->_p += w;
@@ -86,6 +89,7 @@ int __sfvwrite(register struct __sFILE* fp, register struct __suio* uio)
                 fp->_w -= w;
                 fp->_p += w;
             }
+
             p += w;
             len -= w;
         } while ((uio->uio_resid -= w) != 0);
@@ -99,6 +103,7 @@ int __sfvwrite(register struct __sFILE* fp, register struct __suio* uio)
                 nldist = nl ? nl + 1 - p : len + 1;
                 nlknown = 1;
             }
+
             s = MIN(len, nldist);
             w = fp->_w + fp->_bf._size;
             if (fp->_p > fp->_bf._base && s > w) {
@@ -120,16 +125,20 @@ int __sfvwrite(register struct __sFILE* fp, register struct __suio* uio)
                 fp->_w -= w;
                 fp->_p += w;
             }
+
             if ((nldist -= w) == 0) {
                 if (fflush(fp)) {
                     goto err;
                 }
+
                 nlknown = 0;
             }
+
             p += w;
             len -= w;
         } while ((uio->uio_resid -= w) != 0);
     }
+
     return 0;
 
 err:

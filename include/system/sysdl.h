@@ -76,6 +76,7 @@ inline ccDrawPacketCtrl::~ccDrawPacketCtrl()
     for (tag = useGrp->grpRoot; tag; tag = tag->next) {
         tag->grpRootPtr = 0;
     }
+
     tag = drawGrp->grpRoot;
     if (tag) {
         root = &ccDrawPacket::delGrpTbl[ccDrawPacket::delGrpNum];
@@ -83,6 +84,7 @@ inline ccDrawPacketCtrl::~ccDrawPacketCtrl()
         for (; tag; tag = tag->next) {
             tag->grpRootPtr = root;
         }
+
         ccDrawPacket::delGrpNum++;
     }
 }
@@ -96,6 +98,7 @@ inline void FlipPacketGroups(ccDrawPacketCtrl* ctrl)
     for (tag = ctrl->drawGrp->grpRoot; tag; tag = tag->next) {
         tag->grpRootPtr = 0;
     }
+
     ctrl->drawGrp->grpRoot = 0;
     ctrl->useGrp = ctrl->drawGrp;
     ctrl->drawGrp = ctrl->drawGrp == &ctrl->grp[0] ? &ctrl->grp[1] : &ctrl->grp[0];
@@ -113,6 +116,7 @@ inline void ccDrawPacketCtrl::AddPacketBack(sceDmaTag* head, sceDmaTag* tail)
         if ((1 << (t->id >> 4)) & 0x39) {
             t = (sceDmaTag*)((char*)t + (t->qwc + 1) * 16);
         }
+
         t->next = head;
         useGrp->dtag1 = tail;
     }

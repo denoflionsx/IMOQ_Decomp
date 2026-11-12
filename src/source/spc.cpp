@@ -222,15 +222,19 @@ ccSpcChar::~ccSpcChar()
     if (modelWeaponL != 0) {
         delete modelWeaponL;
     }
+
     if (modelWeaponR != 0) {
         delete modelWeaponR;
     }
+
     if (weaponEffL != 0) {
         delete weaponEffL;
     }
+
     if (weaponEffR != 0) {
         delete weaponEffR;
     }
+
     if (ai != 0) {
         delete ai;
     }
@@ -262,6 +266,7 @@ void ccSpcChar::EquipWeapon()
         ccsWeapon = ccSpcManager.registry[SpcListNum].weapon;
         ccSpcManager.ClearReserveWeapon(SpcListNum);
     }
+
     switch (((ccSpcParam*)personality)->job) {
     case 1:
     case 2:
@@ -269,6 +274,7 @@ void ccSpcChar::EquipWeapon()
         if (modelWeaponR != 0) {
             delete modelWeaponR;
         }
+
         modelWeaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
         objHandR->SetModel(modelWeaponR);
         weaponPos[0] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w01", 1);
@@ -282,12 +288,14 @@ void ccSpcChar::EquipWeapon()
         if (modelWeaponR != 0) {
             delete modelWeaponR;
         }
+
         modelWeaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
         objHandR->SetModel(modelWeaponR);
         ccMakeModelName(name, ccsWeapon->ccsName, 2);
         if (modelWeaponL != 0) {
             delete modelWeaponL;
         }
+
         modelWeaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
         objHandL->SetModel(modelWeaponL);
         weaponPos[0] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w01", 1);
@@ -297,6 +305,7 @@ void ccSpcChar::EquipWeapon()
         if (weaponEffL == 0) {
             weaponEffL = new ccLattice(2, 0);
         }
+
         if (weaponEffR == 0) {
             weaponEffR = new ccLattice(2, 0);
         }
@@ -306,6 +315,7 @@ void ccSpcChar::EquipWeapon()
         if (modelWeaponL != 0) {
             delete modelWeaponL;
         }
+
         modelWeaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
         objHandL->SetModel(modelWeaponL);
         weaponPos[0] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w01", 1);
@@ -319,6 +329,7 @@ void ccSpcChar::EquipWeapon()
         if (modelWeaponR != 0) {
             delete modelWeaponR;
         }
+
         modelWeaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
         objHandR->SetModel(modelWeaponR);
         weaponPos[0] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w01", 1);
@@ -332,6 +343,7 @@ void ccSpcChar::EquipWeapon()
         if (modelWeaponR != 0) {
             delete modelWeaponR;
         }
+
         modelWeaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
         objHandR->SetModel(modelWeaponR);
         weaponPos[0] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w02", 1);
@@ -359,6 +371,7 @@ void ccSpcChar::ArmsEffect()
     if (weaponPos[0] == 0 && weaponPos[1] == 0 && weaponPos[2] == 0 && weaponPos[3] == 0) {
         return;
     }
+
     switch (((ccSpcParam*)personality)->job) {
     case 0:
         sceVu0ApplyMatrix(weaponEffPos[0], objHandR->lwMatrix, weaponPos[0]->pos);
@@ -383,6 +396,7 @@ void ccSpcChar::ArmsEffect()
                 _SetArmsEffectColor(asw);
             }
         }
+
         weaponEffR->Disp();
         weaponEffL->Disp();
         break;
@@ -404,6 +418,7 @@ void ccSpcChar::ArmsEffect()
                 _SetArmsEffectColor(asw);
             }
         }
+
         weaponEffR->Disp();
         break;
     case 1:
@@ -428,6 +443,7 @@ void ccSpcChar::ArmsEffect()
                 _SetArmsEffectColor(asw);
             }
         }
+
         weaponEffR->Disp();
         break;
     case 3:
@@ -445,6 +461,7 @@ void ccSpcChar::ArmsEffect()
                 _SetArmsEffectColor(asw);
             }
         }
+
         weaponEffL->Disp();
         break;
     default:
@@ -542,6 +559,7 @@ int ccSpcChar::CheckAction(int actType)
             if (actNum == 15 || actNum == 16) {
                 return 1;
             }
+
             if (!skillStatus && actNum < 7) {
                 return 1;
             }
@@ -553,6 +571,7 @@ int ccSpcChar::CheckAction(int actType)
             if (actNum == 15 || actNum == 16) {
                 return 1;
             }
+
             if (!skillStatus && actNum < 9) {
                 return 1;
             }
@@ -579,6 +598,7 @@ int ccSpcChar::CheckAction(int actType)
         }
         break;
     }
+
     return 0;
 }
 inline ccCharBaseParam* ccChar::GetBaseParam()
@@ -599,6 +619,7 @@ float ccSpcChar::DistanceToTarget(ccChar* tt)
         ap[3] = 1.0f;
         result = sqrtf(sceVu0InnerProduct(ap, ap)) - (tt->GetBaseParam()->width + GetBaseParam()->width);
     }
+
     return result;
 }
 int ccSpcChar::CheckBootStatus()
@@ -612,12 +633,14 @@ void ccSpcChar::SetBootStatus(int cmd)
             ai->ManualMode();
         }
     }
+
     if (cmd & 1) {
         actNum = 2;
         if (!condition.dead) {
             bodyHit.HitEnable();
         }
     }
+
     if (cmd & 2) {
         actNum = 14;
         transferLag = 0;
@@ -625,6 +648,7 @@ void ccSpcChar::SetBootStatus(int cmd)
         cloak = 0.0f;
         bodyHit.HitDisable();
     }
+
     if (cmd & 8) {
         actNum = 13;
         transferLag = 1;
@@ -657,11 +681,13 @@ void ccSpcChar::TransferOut()
             actNum = 12;
             actNumOld = 12;
         }
+
         anmFlag = 0;
         actCnt = 0;
         moveFlag = 0;
         bodyHit.HitDisable();
     }
+
     if (ai) {
         if (!ai->manualSW) {
             ccDeleteCmnd(this);
@@ -680,11 +706,13 @@ void ccSpcChar::ManualModeAI(int ev)
             ghostFlag = 0;
             bodyHit.HitEnable();
         }
+
         if (actNum == 9 || actNum == 10 || actNum == 11) {
             actNum = 2;
             actNumOld = -1;
         }
     }
+
     if (ai) {
         ai->ManualMode();
     }
@@ -765,17 +793,21 @@ int ccSpcChar::HitCheck(float* movePos)
             return result;
         }
     }
+
     if (actNum == 14 || condition.dead == 4) {
         bodyHit.HitDisable();
     }
+
     if (CheckControlMode()) {
         msk = bodyHit.mask;
         bodyHit.mask = -8;
     }
+
     if (bodyHit.CollisionDetection()) {
         if (hitResultCharType & 2) {
             result |= 1;
         }
+
         sceVu0AddVector(hp1, movePos, bodyHit.offset);
         hp1[0] += pos[0];
         hp1[1] += pos[1];
@@ -787,6 +819,7 @@ int ccSpcChar::HitCheck(float* movePos)
             if (hitResultCharType & 2) {
                 result |= 1;
             }
+
             sceVu0AddVector(hp2, hp1, bodyHit.offset);
             hp2[2] = ccLandHitCheck(hp2, 0x20000001);
             hp2[3] = 1.0f;
@@ -795,6 +828,7 @@ int ccSpcChar::HitCheck(float* movePos)
             hp1[3] = 1.0f;
             hp1[2] = ccLandHitCheck(hp1, 0x20000001);
         }
+
         sceVu0CopyVector(ap, pos);
         sceVu0CopyVector(bp, hp1);
         ap[2] += bodyHit.height;
@@ -808,6 +842,7 @@ int ccSpcChar::HitCheck(float* movePos)
             ap[2] = 0.0f;
             ap[3] = sqrtf(sceVu0InnerProduct(ap, ap));
         }
+
         sceVu0CopyVector(ap, pos);
         sceVu0AddVector(bp, pos, movePos);
         ap[2] += bodyHit.height;
@@ -816,6 +851,7 @@ int ccSpcChar::HitCheck(float* movePos)
         if (ccHitCheckLM2(ap, bp, 0x40000001) != -1.0f) {
             ZERO_VECTOR(movePos);
         }
+
         spd = runFlag ? 8.0f : 1.0f;
         if (movePos[0] < spd && movePos[0] > -spd && movePos[1] < spd && movePos[1] > -spd) {
             result |= 2;
@@ -830,9 +866,11 @@ int ccSpcChar::HitCheck(float* movePos)
             ZERO_VECTOR(movePos);
         }
     }
+
     if (CheckControlMode()) {
         bodyHit.mask = msk;
     }
+
     return result;
 }
 int ccSpcChar::CheckSpRegeneSpeed()
@@ -840,6 +878,7 @@ int ccSpcChar::CheckSpRegeneSpeed()
     if (moveFlag || skillID) {
         return 0;
     }
+
     return 1;
 }
 int ccSpcChar::CheckChangeEquip()
@@ -847,27 +886,35 @@ int ccSpcChar::CheckChangeEquip()
     if (condition.hold) {
         return 1;
     }
+
     if (condition.sleep) {
         return 2;
     }
+
     if (condition.paralysis) {
         return 3;
     }
+
     if (condition.charm) {
         return 4;
     }
+
     if (condition.confusion) {
         return 5;
     }
+
     if (skillID > 1) {
         return 7;
     }
+
     if (actNum == 12 || actNum == 13) {
         return 8;
     }
+
     if (actNum == 14) {
         return 9;
     }
+
     return 0;
 }
 void ccSpcChar::ChangeEquipReport(int stat)
@@ -901,6 +948,7 @@ int ccSpcChar::CheckSysMsgID()
     if (ai) {
         id = ai->sysMsg.id;
     }
+
     return id;
 }
 int ccSpcChar::CheckControlMode()
@@ -910,6 +958,7 @@ int ccSpcChar::CheckControlMode()
     if (ai) {
         mode = ai->manualSW;
     }
+
     return mode;
 }
 ccSPC::~ccSPC()
@@ -961,6 +1010,7 @@ int ccSPC::CheckSpc(int spcID)
             return i;
         }
     }
+
     return -1;
 }
 inline int FreeSlot(ccSPC* spc)
@@ -972,6 +1022,7 @@ inline int FreeSlot(ccSPC* spc)
             return i;
         }
     }
+
     return -1;
 }
 
@@ -983,10 +1034,12 @@ int ccSPC::EntrySpc(int spcID)
     if (registryNum == 5) {
         return -1;
     }
+
     n = CheckSpc(spcID);
     if (n != -1) {
         return n;
     }
+
     n = FreeSlot(this);
     registryNum++;
     rp = &registry[n];
@@ -1096,6 +1149,7 @@ inline ccStream* LoadWeaponCcs(ccSPCRegistry* rp, int weaponID)
     if (weaponID < 0) {
         return 0;
     }
+
     spcTempFileList.category = 7;
     ep = ccGetJobWeaponParam(ccGetCharParam(rp->id)->job, weaponID);
     spcTempFileList.name = ep->ccsname;
@@ -1130,12 +1184,15 @@ void ccSPC::ChangeWeapon(int listNum, int newWeaponID)
         if (reserveWeapon == newWeaponID) {
             return;
         }
+
         DelWeaponCcs(listNum, reserveWeapon);
     }
+
     rp->reserveWeapon = newWeaponID;
     if (rp->oldWeapon == -1) {
         rp->oldWeapon = rp->equip.weapon;
     }
+
     rp->equip.weapon = newWeaponID;
     if (rp->charPtr != 0) {
         rp->weaponNew = LoadWeaponCcs(rp, newWeaponID);
@@ -1183,6 +1240,7 @@ void ccSPC::SetParty()
                     goto found;
                 }
             }
+
             ccHalt();
         found:
             SetPartyMemberChar(i, registry[j].charPtr);
@@ -1273,6 +1331,7 @@ void ccSPC::Reboot()
             }
         }
     }
+
     SetParty();
 }
 
@@ -1289,6 +1348,7 @@ inline int AIMsgIdOf(ccSpcChar* c)
     if (ai != 0) {
         id = ai->sysMsg.id;
     }
+
     return id;
 }
 
@@ -1338,11 +1398,13 @@ void ccSPC::Wakeup()
                         break;
                     }
                 }
+
                 ccEntryCmnd(sp);
                 ccWakeThread(sp->tptr);
             }
         }
     }
+
     ccAISysMsgSend(0x1000E, -1, AIMsgIdOf(registry[0].charPtr), 0xFFFF, 0, 15);
 }
 inline int InBattle()
@@ -1402,6 +1464,7 @@ void ccThSpc(void* data)
             }
             break;
         }
+
         spcCheckInBattleOld = InBattle();
         tsm->Breath(1);
     }
@@ -1461,6 +1524,7 @@ inline ccStream* LoadBodyCcs(int spcID)
     if (spcID < 0) {
         return 0;
     }
+
     spcTempFileList.category = 9;
     spcTempFileList.name = ccGetCharParam((unsigned short)spcID)->base.ccsname;
     ccLoadFLAddOne(&spcTempFileList);
@@ -1495,9 +1559,11 @@ ccChar* inviteSpc(int spcID)
         if (listNum != -1) {
             LoadSpcEquipment(spcID, listNum);
         }
+
         if (listNum == -1) {
             return 0;
         }
+
         ccGetChgatePosDirc(StartPos[listNum].pos, StartPos[listNum].dirc);
         angle = DEG2RAD(RAD2DEG(StartPos[listNum].dirc[2]) + inviteOffsetTbl[listNum]);
         StartPos[listNum].pos[0] += 150.0f * sinf(angle);
@@ -1516,6 +1582,7 @@ ccChar* inviteSpc(int spcID)
             if (ccSpcManager.registry[sw->SpcListNum].bootParam & 4) {
                 sw->ai->ManualMode();
             }
+
             ap->inviteFlag = 1;
             ap->actType = 0x5F;
             ap->arrivalChatCnt = -1;
@@ -1537,6 +1604,7 @@ ccChar* inviteSpc(int spcID)
             }
         }
     }
+
     return sw;
 }
 #pragma pop
@@ -1584,6 +1652,7 @@ void ccAddRequestFileListSpc()
             ccAddRequestFileListEquip(spcID);
         }
     }
+
     if ((game->area == 1 || (worldman->GetFieldType() == 4 && game->dungeon == 0)) && game->areaPrev == 0) {
         info = worldman->GetEventAreaInfo();
         if (ccCheckGtHack()) {
@@ -1650,6 +1719,7 @@ void ccAddRequestFileListSpc()
                 gateHackingOutID = -1;
                 break;
             }
+
             if (gateHackingOutID != -1) {
                 strcpy(tempName, "x");
                 strcat(tempName, GateHackOutCcsName[gateHackingOutID]);
@@ -1729,6 +1799,7 @@ void ccSpcCheckLevelUp()
     if (game->area == 0) {
         return;
     }
+
     for (n = 1; n < 18; n++) {
         if (CheckPartyMemberFlag(saveData, n) && CheckPartyMemberExp(saveData, n) && checkPartyMenberNum(n) == -1) {
             p = &saveData->spcParam[n];
@@ -1769,6 +1840,7 @@ void ccSpcShoutOperationName()
                     strcat(str, ccKanjiStrSeparate(chatActionStr, 6));
                     ccChat->OpenChat(getPartyMenberChar(0), str);
                 }
+
                 if (spcOpnCnt > 0) {
                     spcOpnCnt--;
                 }
@@ -1806,6 +1878,7 @@ void ccSpcMessageOpenTrapBox()
     if (pc->ai) {
         id = pc->ai->sysMsg.id;
     }
+
     ccAISysMsgSend(0x1000F, -1, id, 0xFFFF, 0, 30);
 }
 void ccSpcMessageOpenTreasureBox()
@@ -1816,6 +1889,7 @@ void ccSpcMessageOpenTreasureBox()
     if (pc->ai) {
         id = pc->ai->sysMsg.id;
     }
+
     ccAISysMsgSend(0x10010, -1, id, 0xFFFF, 0, 30);
 }
 void ccSpcMessagePresentOtherFellow(ccChar* target)
@@ -1828,10 +1902,12 @@ void ccSpcMessagePresentOtherFellow(ccChar* target)
     if (getPartyMenberNum() < 3) {
         return;
     }
+
     n = checkPartyMenberNum(target->base->id);
     if (n == -1) {
         return;
     }
+
     for (i = 0; i < 3; i++) {
         if (i != 0 && i != n) {
             pc = (ccSpcChar*)getPartyMenberChar(i);
@@ -1839,6 +1915,7 @@ void ccSpcMessagePresentOtherFellow(ccChar* target)
             if (pc->ai) {
                 id = pc->ai->sysMsg.id;
             }
+
             ccAISysMsgSendP(0x10011, -1, id, id, 0, 30, -1, target);
         }
     }

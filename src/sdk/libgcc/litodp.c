@@ -17,15 +17,18 @@ double litodp(int arg_a)
             if (arg_a == (-2147483647 - 1)) {
                 return -2147483648.0;
             }
+
             in.fraction.ll = -arg_a;
         }
         else {
             in.fraction.ll = arg_a;
         }
+
         while (in.fraction.ll < 0x1000000000000000ULL) {
             in.fraction.ll <<= 1;
             in.normal_exp--;
         }
     }
+
     return __pack_d(&in);
 }

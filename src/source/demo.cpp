@@ -50,6 +50,7 @@ void ccThDemo(void* data)
         tsm->Breath(1);
         flg = open->PlayBootMemCard();
     }
+
     if (!ResetOpFlg) {
         flg = 0;
         ResetOpFlg = 1;
@@ -61,6 +62,7 @@ void ccThDemo(void* data)
         ccSetMainVol(saveData->mainVol);
         ccSqPlay(0);
     }
+
     tsm->func = ccThDemoDelete;
     tsm->tmng = open;
     do {
@@ -71,14 +73,17 @@ void ccThDemo(void* data)
                 dtMenu->SetDispFlag(1);
             }
         }
+
         open->PlayOpeningStream();
         flg = 0;
         while (!flg) {
             tsm->Breath(1);
+
             // FIXME: unconfirmed that cnt takes this result
             cnt = open->Main();
             flg = cnt;
         }
+
         switch (flg) {
         case 2:
             saveData->NewGame(0);

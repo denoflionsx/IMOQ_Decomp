@@ -19,9 +19,11 @@ int (*sceGsSyncVCallback(int (*func)(int)))(int)
             DisableIntc(2);
             RemoveIntcHandler(2, gp->sceGsVSCid);
         }
+
         gp->sceGsVSCfunc = (volatile int (*)(int))func;
         gp->sceGsVSCid = AddIntcHandler(2, func, -1);
         EnableIntc(2);
     }
+
     return previous;
 }

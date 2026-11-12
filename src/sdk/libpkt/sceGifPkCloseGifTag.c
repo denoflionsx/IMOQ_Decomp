@@ -13,18 +13,22 @@ void sceGifPkCloseGifTag(sceGifPacket* pPacket)
     if (format != 1) {
         count >>= 1;
     }
+
     if (format != 2) {
         registers = value >> 60;
         if (!registers) {
             registers = 16;
         }
+
         count = (count + registers - 1) / registers;
     }
+
     pPacket->pGifTag = 0;
     *tag = value + count;
     aligned = current;
     while ((unsigned int)aligned & 0xC) {
         *aligned++ = 0;
     }
+
     pPacket->pCurrent = aligned;
 }

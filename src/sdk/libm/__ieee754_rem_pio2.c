@@ -41,6 +41,7 @@ int __ieee754_rem_pio2(double x, double* y)
         y[1] = 0;
         return 0;
     }
+
     if (ix < 0x4002d97c) {
         if (hx > 0) {
             z = x - pio2_1;
@@ -53,6 +54,7 @@ int __ieee754_rem_pio2(double x, double* y)
                 y[0] = z - pio2_2t;
                 y[1] = (z - y[0]) - pio2_2t;
             }
+
             return 1;
         }
         else {
@@ -66,9 +68,11 @@ int __ieee754_rem_pio2(double x, double* y)
                 y[0] = z + pio2_2t;
                 y[1] = (z - y[0]) + pio2_2t;
             }
+
             return -1;
         }
     }
+
     if (ix <= 0x413921fb) {
         t = fabs(x);
         n = (int)(t * invpio2 + half);
@@ -101,6 +105,7 @@ int __ieee754_rem_pio2(double x, double* y)
                 }
             }
         }
+
         y[1] = (r - y[0]) - w;
         if (hx < 0) {
             y[0] = -y[0];
@@ -111,29 +116,35 @@ int __ieee754_rem_pio2(double x, double* y)
             return n;
         }
     }
+
     if (ix >= 0x7ff00000) {
         y[0] = y[1] = x - x;
         return 0;
     }
+
     GET_LOW_WORD(low, x);
     SET_LOW_WORD(z, low);
     e0 = (int)((ix >> 20) - 1046);
     SET_HIGH_WORD(z, ix - ((int)e0 << 20));
+
     // Split into three base-2^24 chunks
     for (i = 0; i < 2; i++) {
         tx[i] = (double)((int)(z));
         z = (z - tx[i]) * two24;
     }
+
     tx[2] = z;
     nx = 3;
     while (tx[nx - 1] == zero) {
         nx--;
     }
+
     n = __kernel_rem_pio2(tx, y, e0, nx, 2, two_over_pi);
     if (hx < 0) {
         y[0] = -y[0];
         y[1] = -y[1];
         return -n;
     }
+
     return n;
 }

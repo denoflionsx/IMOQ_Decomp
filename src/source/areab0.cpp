@@ -117,6 +117,7 @@ EVENTAREAB0::EVENTAREAB0()
             EA_MODELTABLEB0[i].modelname[6] = '1';
             EA_MODELTABLEB0[i].modelname[8] = '5';
         }
+
         for (i = 0; i < sizeof(eventareaB0Light) / sizeof(LIGHT_INFO); i++) {
             eventareaB0Light[i].lightName[6] = '1';
             eventareaB0Light[i].lightName[8] = '5';
@@ -128,6 +129,7 @@ EVENTAREAB0::EVENTAREAB0()
             EA_MODELTABLEB0[i].modelname[6] = '2';
             EA_MODELTABLEB0[i].modelname[8] = '3';
         }
+
         for (i = 0; i < sizeof(eventareaB0Light) / sizeof(LIGHT_INFO); i++) {
             eventareaB0Light[i].lightName[6] = '2';
             eventareaB0Light[i].lightName[8] = '3';
@@ -139,6 +141,7 @@ EVENTAREAB0::EVENTAREAB0()
             EA_MODELTABLEB0[i].modelname[6] = '2';
             EA_MODELTABLEB0[i].modelname[8] = '4';
         }
+
         for (i = 0; i < sizeof(eventareaB0Light) / sizeof(LIGHT_INFO); i++) {
             eventareaB0Light[i].lightName[6] = '2';
             eventareaB0Light[i].lightName[8] = '4';
@@ -150,6 +153,7 @@ EVENTAREAB0::EVENTAREAB0()
             EA_MODELTABLEB0[i].modelname[6] = '3';
             EA_MODELTABLEB0[i].modelname[8] = '2';
         }
+
         for (i = 0; i < sizeof(eventareaB0Light) / sizeof(LIGHT_INFO); i++) {
             eventareaB0Light[i].lightName[6] = '3';
             eventareaB0Light[i].lightName[8] = '2';
@@ -161,6 +165,7 @@ EVENTAREAB0::EVENTAREAB0()
             EA_MODELTABLEB0[i].modelname[6] = '3';
             EA_MODELTABLEB0[i].modelname[8] = '4';
         }
+
         for (i = 0; i < sizeof(eventareaB0Light) / sizeof(LIGHT_INFO); i++) {
             eventareaB0Light[i].lightName[6] = '3';
             eventareaB0Light[i].lightName[8] = '4';
@@ -172,6 +177,7 @@ EVENTAREAB0::EVENTAREAB0()
             EA_MODELTABLEB0[i].modelname[6] = '4';
             EA_MODELTABLEB0[i].modelname[8] = '3';
         }
+
         for (i = 0; i < sizeof(eventareaB0Light) / sizeof(LIGHT_INFO); i++) {
             eventareaB0Light[i].lightName[6] = '4';
             eventareaB0Light[i].lightName[8] = '3';
@@ -183,6 +189,7 @@ EVENTAREAB0::EVENTAREAB0()
             EA_MODELTABLEB0[i].modelname[6] = '4';
             EA_MODELTABLEB0[i].modelname[8] = '5';
         }
+
         for (i = 0; i < sizeof(eventareaB0Light) / sizeof(LIGHT_INFO); i++) {
             eventareaB0Light[i].lightName[6] = '4';
             eventareaB0Light[i].lightName[8] = '5';
@@ -194,15 +201,18 @@ EVENTAREAB0::EVENTAREAB0()
             EA_MODELTABLEB0[i].modelname[6] = '4';
             EA_MODELTABLEB0[i].modelname[8] = '7';
         }
+
         for (i = 0; i < sizeof(eventareaB0Light) / sizeof(LIGHT_INFO); i++) {
             eventareaB0Light[i].lightName[6] = '4';
             eventareaB0Light[i].lightName[8] = '7';
         }
+
         ccs2 = ccStream::GetCCSAdrs("se4_8");
         lastStage = new ccAnm;
         lastStage->SetAnm((ccAnmChunk*)ccs2->GetChunkAdrsF("ANM_se4_8bac1a", 0), 0);
         break;
     }
+
     r = 0x1E;
     g = 0x1E;
     b = 0x1E;
@@ -212,17 +222,21 @@ EVENTAREAB0::EVENTAREAB0()
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
+
     for (i = 0; i < 25; i++) {
         anmArray[i] = 0;
     }
+
     for (i = 0; i < 5; i++) {
         bg[i] = 0;
     }
+
     modelNum = 9;
     anmNum = 0;
     for (i = 0; i < modelNum; i++) {
         modelArray[i] = new STATICMODEL(ccs, &EA_MODELTABLEB0[i]);
     }
+
     lgtAnm = new ccAnm;
     lgtAnm->SetLightEnv((ccAnmOption)1);
     switch (game->field) {
@@ -275,6 +289,7 @@ EVENTAREAB0::EVENTAREAB0()
         bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_7clo2", 0));
         break;
     }
+
     bg[0]->SetFogSw(0);
     bg[1]->SetFogSw(0);
     bg[2]->SetFogSw(0);
@@ -300,6 +315,7 @@ EVENTAREAB0::EVENTAREAB0()
             break;
         }
     }
+
     bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
     objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
     floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
@@ -316,6 +332,7 @@ EVENTAREAB0::EVENTAREAB0()
             fly[i]->SetBasePosition(dmy->pos);
         }
     }
+
     stageSW = 0;
 }
 
@@ -326,6 +343,7 @@ EVENTAREAB0::~EVENTAREAB0()
     for (i = 0; i < 54; i++) {
         delete fly[i];
     }
+
     if (game->field == 8) {
         delete lastStage;
     }
@@ -353,6 +371,7 @@ void EVENTAREAB0::DrawBG()
         v = 0.0f;
         init = 1;
     }
+
     mat = 0;
     pos[0] = 0.0f;
     pos[1] = 0.0f;
@@ -383,6 +402,7 @@ void EVENTAREAB0::DrawBG()
         mat = (ccMaterial*)ccs->GetSubstAdrsF("MAT_se4_7clo1", 0);
         break;
     }
+
     if (mat) {
         mat->v = Ftoi12(v) - mat->chunk->cropV;
         v += 0.0015f;
@@ -390,6 +410,7 @@ void EVENTAREAB0::DrawBG()
             v -= 1.0f;
         }
     }
+
     ccLayer::active = worldman->bgLayer[0];
     bg[0]->SetMatrix_PosRotZYX(pos, rot);
     bg[0]->Draw();
@@ -411,6 +432,7 @@ void EVENTAREAB0::DrawObj()
             modelArray[i]->Draw();
         }
     }
+
     objTexGrp->UnlockBlt();
     objTexGrp->MakePacketLoadData(ccLayer::active);
 }
@@ -429,6 +451,7 @@ void EVENTAREAB0::DrawFloor()
             modelArray[i]->Draw();
         }
     }
+
     floorTexGrp->UnlockBlt();
     floorTexGrp->MakePacketLoadData(ccLayer::active);
 }
@@ -460,12 +483,14 @@ void EVENTAREAB0::Draw()
         else {
             worldman->SetActiveLayer(1);
         }
+
         modelArray[5]->Draw();
         worldman->SetActiveLayer(3);
         for (i = 0; i < 54; i++) {
             fly[i]->Draw();
             fly[i]->Move();
         }
+
         for (i = 0; i < 3; i++) {
             modelArray[6 + i]->GetPos(pos);
             if (!sw[i]) {
@@ -480,6 +505,7 @@ void EVENTAREAB0::Draw()
                     sw[i] = 0;
                 }
             }
+
             modelArray[6 + i]->SetPos(pos);
         }
     }
@@ -507,13 +533,16 @@ void EVENTAREAB0::NextStage()
             delete modelArray[i];
             modelArray[i] = 0;
         }
+
         for (i = 0; i < 25; i++) {
             delete anmArray[i];
             anmArray[i] = 0;
         }
+
         for (i = lightNum - 1; i > 0; i--) {
             RemoveLight(lightList[i]);
         }
+
         stageSW = 1;
         lastStage->HitEnable();
         lastStage->SetHitMatrix();

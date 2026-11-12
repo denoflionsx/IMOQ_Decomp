@@ -15,6 +15,7 @@ int sceGsSetDefDBuff(sceGsDBuff* db, short psm, short w, short h, short ztest, s
         sceGsSetDefClear(&db->clear0, ztest, 0x800 - (w >> 1), 0x800 - (h >> 1), w, h, 0, 0, 0, 0, 0);
         sceGsSetDefClear(&db->clear1, ztest, 0x800 - (w >> 1), 0x800 - (h >> 1), w, h, 0, 0, 0, 0, 0);
     }
+
     *(u_long128*)&db->giftag0 = 0;
     *(u_long128*)&db->giftag1 = 0;
     db->giftag0.NLOOP = clear ? 14 : 8;

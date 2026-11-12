@@ -40,6 +40,7 @@ float ccLandHitCheck(float* pos, unsigned int mask)
     if (d == -1.0f) {
         sp->model[2] = sp->mp[2];
     }
+
     switch (game->area) {
     case 0:
         resultZ = sp->model[2];
@@ -56,6 +57,7 @@ float ccLandHitCheck(float* pos, unsigned int mask)
                 if (resultZ < 0.0f) {
                     resultZ = sp->mesh[2] = sp->mp[2];
                 }
+
                 sceVu0CopyVector(hitResultNearest.cp, sp->mesh);
                 __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(hitResultNearest.nv));
                 hitResultNearest.nv[2] = 1.0f;
@@ -77,6 +79,7 @@ float ccLandHitCheck(float* pos, unsigned int mask)
         resultZ = sp->model[2];
         break;
     }
+
     ccSys->spadAdrs = (unsigned int)sp;
     return resultZ;
 }
@@ -115,10 +118,12 @@ float ccLandHitCheck2(float* pos, float offsetZ, unsigned int mask)
         else if (!(sp->e[2] < z) && !(sp->e[2] <= d2)) {
             result = sp->e[2];
         }
+
         if (result != -1.0f) {
             goto end;
         }
     }
+
     if (d != -1.0f && !(sp->e[2] < z)) {
         result = sp->e[2];
     }

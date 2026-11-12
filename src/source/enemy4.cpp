@@ -112,6 +112,7 @@ ccEnemy4::ccEnemy4(ccEntry* ent)
         eneType = 2;
         break;
     }
+
     wc = 0;
     switch (eneType) {
     case 0:
@@ -124,6 +125,7 @@ ccEnemy4::ccEnemy4(ccEntry* ent)
         wc = new ccEnemyWeaponCtrl(1, e4w1WpInfo, this);
         break;
     }
+
     switch (eneType) {
     case 1:
     case 2:
@@ -142,6 +144,7 @@ ccEnemy4::ccEnemy4(ccEntry* ent)
         }
         break;
     }
+
     destFunc = ccDestEnemy4;
 }
 
@@ -193,6 +196,7 @@ void ccEnemy4::action()
         if (actCnt == 0) {
             anmNum = (ccRand() & 1) + 8;
         }
+
         if (anmFlag) {
             actionFlag = 1;
         }
@@ -206,6 +210,7 @@ void ccEnemy4::action()
     case 9:
         break;
     }
+
     moveE4();
     if (anmNum == 7) {
         moveFlag = 1;
@@ -216,6 +221,7 @@ void ccEnemy4::action()
     else {
         moveFlag = 0;
     }
+
     if (moveFlag == 1) {
         float dd;
 
@@ -250,6 +256,7 @@ void ccEnemy4::moveE4()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+
         enum {
             zzE5_0 = 1
         };
@@ -292,6 +299,7 @@ void ccEnemy4::moveE4()
         if (actCnt == 0) {
             optFlag0 = ccRand() & 1;
         }
+
         switch (optFlag0) {
         case 0:
             actEscape(0, 0.8f);
@@ -348,6 +356,7 @@ void ccEnemy4::moveE4()
         if (targetFlag) {
             {
             }
+
             struct zzS0_0 {
                 int a;
             };

@@ -14,9 +14,11 @@ void BreakMirror::MainMirror()
     if (f == 0) {
         SetData();
     }
+
     if (f == 1) {
         Mbreak();
     }
+
     if (f == 2) {
         EndData();
     }
@@ -52,10 +54,12 @@ void BreakMirror::SetStream(ccStream* Setccs, int ID)
         CluName[4] = "CMP_ex21ef25";
         break;
     }
+
     for (i = 0; i < 60; i++) {
         if (n > 4) {
             n = 0;
         }
+
         Mirclump[i] = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF(CluName[n], 0));
         n++;
     }
@@ -68,6 +72,7 @@ BreakMirror::BreakMirror()
     for (i = 0; i < 60; i++) {
         Mirclump[i] = 0;
     }
+
     g = 9.8f;
     dt = 0.6f;
     AX = 0.0f;
@@ -98,32 +103,39 @@ void BreakMirror::SetData()
         __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(m_pos[i]));
         __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(m_rot[i]));
     }
+
     for (i = 0; i < 60; i++) {
         SubV0 = ccRand() % 6 * 10;
         SubV0 = abs((int)SubV0);
         V0[i] = 80.0f + SubV0;
     }
+
     for (i = 0; i < 60; i++) {
         spin[i][0] = ccRandF(0.4f);
         spin[i][1] = ccRandF(0.6f);
         spin[i][2] = ccRandF(0.5f);
     }
+
     for (i = 0; i < 60; i++) {
         subT = rand() % 1 * 10;
         subT += 55.0f;
         theta[i] = 3.1415927f * subT / 180.0f;
     }
+
     for (i = 0; i < 60; i++) {
         Zrot[i] = ccRandF(3.14f);
     }
+
     for (i = 0; i < 60; i++) {
         VX[i] = V0[i] * cos(theta[i]);
         VZ[i] = V0[i] * sin(theta[i]);
     }
+
     for (i = 0; i < 60; i++) {
         X[i] = 0.0f;
         Z[i] = 0.0f;
     }
+
     f = 1;
 }
 
@@ -146,6 +158,7 @@ void BreakMirror::Mbreak()
         SlaveMaster->GetPosRot(&Nut_Pos, &Nut_Rot);
         SetPointFlg = 0;
     }
+
     for (i = 0; i < 60; i++) {
         __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(m_pos[i]));
         VX[i] = VX[i] + AX * dt;
@@ -160,21 +173,27 @@ void BreakMirror::Mbreak()
         if (m_rot[i][0] > 3.1415927f) {
             m_rot[i][0] -= 6.2831855f;
         }
+
         if (m_rot[i][1] > 3.1415927f) {
             m_rot[i][1] -= 6.2831855f;
         }
+
         if (m_rot[i][2] > 3.1415927f) {
             m_rot[i][2] -= 6.2831855f;
         }
+
         if (m_rot[i][0] < -3.1415927f) {
             m_rot[i][0] += 6.2831855f;
         }
+
         if (m_rot[i][1] < -3.1415927f) {
             m_rot[i][1] += 6.2831855f;
         }
+
         if (m_rot[i][2] < -3.1415927f) {
             m_rot[i][2] += 6.2831855f;
         }
+
         sceVu0RotMatrixZ(Mat, Mat, -1.5707964f);
         sceVu0RotMatrixZ(Mat, Mat, Zrot[i]);
         sceVu0ApplyMatrix(tes, Mat, m_pos[i]);
@@ -187,6 +206,7 @@ void BreakMirror::Mbreak()
                 tes[2] = hi;
             }
         }
+
         Mirclump[i]->SetMatrix_PosRotZYX(tes, m_rot[i]);
         if ((unsigned char)(20.0f > VX[i]) | (unsigned char)(tes[2] < -300.0f)) {
             Flg[i] = 0;
@@ -194,16 +214,19 @@ void BreakMirror::Mbreak()
         else {
             Flg[i] = 1;
         }
+
         if (Flg[i] == 1) {
             SlaveMaster->DrawPartsClump(Mirclump[i]);
         }
     }
+
     for (i = 0; i < 60; i++) {
         check = Flg[i];
         if (check) {
             check = 0;
             break;
         }
+
         if (i == 59 && check == 0) {
             f = 2;
         }
@@ -228,5 +251,6 @@ unsigned char BreakMirror::CheckAnmEnd()
         f = 0;
         return 1;
     }
+
     return 0;
 }

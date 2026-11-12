@@ -294,6 +294,7 @@ inline void* GetLayerWork(ccLayer* layer, unsigned int size0, unsigned int size1
     if (csize == 0 || csize < static_cast<int>(size0 + size1)) {
         return ccDrawPacket::SearchFreeWork(size0 + size1, grpRoot, csize);
     }
+
     if (ccDrawPacket::checkRoot != &grpRoot) {
         // Tail belongs to another group; split it off
         int size;
@@ -322,6 +323,7 @@ inline void* GetLayerWork(ccLayer* layer, unsigned int size0, unsigned int size1
             ccDrawPacket::checkRoot = &grpRoot;
             ccDrawPacket::checkTag = tag;
         }
+
         return tag + 1;
     }
     else {
@@ -338,6 +340,7 @@ inline void LinkTag(sceDmaTag* t, sceDmaTag* next)
     if ((1 << (t->id >> 4)) & 0x39) {
         t = (sceDmaTag*)((char*)t + (t->qwc + 1) * 16);
     }
+
     t->next = next;
 }
 
@@ -362,6 +365,7 @@ void ccRasterNoize::Init(ccLayer* l_layer)
     if (h > 32) {
         h = 32;
     }
+
     SetNoize(32);
 }
 
@@ -481,6 +485,7 @@ void ccRasterNoize::MakePacket()
             *(unsigned long*)&pk0->v0.g0.line[i].xyz1 = (unsigned long)(spos[2] + ampli[i]) | ((unsigned long)(spos[1] + ((y + i + 1) << 4)) << 16) | ((unsigned long)-1 << 32);
             pk0->v0.g0.line[i].xyz1Adrs = 5;
         }
+
         AddLayerPacketFront(layer, &pk0->dtag0, &pk0->dtag0);
         wpos[1] += y << 4;
         wpos[3] = wpos[1] + 0x200;
@@ -787,6 +792,7 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
             if (thw == 0) {
                 thw = 1;
             }
+
             bs1->nextTag.p[0] = 0x11000000;
             bs1->nextTag.p[1] = 0x50000000 | bs1->nextTag.qwc;
             *(unsigned long*)&bs1->giftag = 0x118A400000008000UL | (long)(bs1->nextTag.qwc - 1);
@@ -963,6 +969,7 @@ void ccDLSortNode::StoreDLNode(ccDrawPacketCtrl* packetCtrl)
     if (front) {
         front->StoreDLNode(packetCtrl);
     }
+
     packetCtrl->AddPacketBack(headTag, tailTag);
     if (back) {
         back->StoreDLNode(packetCtrl);
@@ -1000,6 +1007,7 @@ void ccDLSort::Add(float z, _sceDmaTag* headTag, _sceDmaTag* tailTag)
                 }
             }
         }
+
         root = node;
         return;
     }
@@ -1016,6 +1024,7 @@ void ccLayer::Init(short pri, ccView* view)
         this->view = new ccView;
         viewFlag = 1;
     }
+
     priority = pri;
     flipFlag = 0;
     Add();
@@ -1030,6 +1039,7 @@ ccLayer::~ccLayer()
     if (active == this) {
         active = &sysLayer;
     }
+
     if (viewFlag) {
         delete view;
     }
@@ -1053,6 +1063,7 @@ void ccLayer::AddAll(_sceDmaTag* tag)
         if (now->sort.root) {
             now->sort.root->StoreDLNode(&now->packetCtrl);
         }
+
         if (now->flipFlag == 0) {
             pk = (ccLayer_Packet*)GetWorkSub(sizeof(ccLayer_Packet), now->packetCtrl.useGrp->grpRoot, ccDrawPacket::checkSize);
             if (pk) {
@@ -1061,6 +1072,7 @@ void ccLayer::AddAll(_sceDmaTag* tag)
                 pk->d0.nextTag.qwc = 2;
                 pk->d0.nextTag.p[0] = 0x11000000;
                 pk->d0.nextTag.p[1] = 0x50000002;
+
                 // GIF tag: one packed A+D register, EOP
                 ((unsigned long*)&pk->d0.gifTag)[1] = 14;
                 *(unsigned long*)&pk->d0.gifTag = 0x1000000000008001UL;
@@ -1068,8 +1080,10 @@ void ccLayer::AddAll(_sceDmaTag* tag)
                 pk->d0.g0.scissor = now->view->scissor;
                 AddPacketFront(&now->packetCtrl, &pk->d0.nextTag, &pk->d0.nextTag);
             }
+
             FlipPacketGroups(&now->packetCtrl);
         }
+
         if (now->packetCtrl.drawGrp->dtag0) {
             AddPacketAfter(tag, now->packetCtrl.drawGrp->dtag0, now->packetCtrl.drawGrp->dtag1);
         }
@@ -1090,6 +1104,7 @@ void ccLayer::OffFlipExcept()
                 goto next;
             }
         }
+
         if (++now->flipFlag > 0x7E) {
             now->flipFlag = 0x7E;
         }
@@ -1110,6 +1125,7 @@ void ccLayer::OnFlipExcept()
                 goto next;
             }
         }
+
         if (--now->flipFlag < 0) {
             now->flipFlag = 0;
         }
@@ -1127,8 +1143,10 @@ void ccLayer::Add()
         if (now->priority < priority) {
             break;
         }
+
         old = now;
     }
+
     next = old->next;
     old->next = this;
 }
@@ -1144,6 +1162,7 @@ void ccLayer::Del()
             old->next = now->next;
             return;
         }
+
         old = now;
     }
 }
@@ -1211,6 +1230,7 @@ void* ccMakePacketDrawBuffTrans(unsigned int tbp0, unsigned int tbw, unsigned in
         *(unsigned long*)&pk->d0.vif0.gif0.xyz1 = (unsigned long)(texw << 4) | ((unsigned long)(texh << 4) << 16);
         pk->d0.vif0.gif0.xyz1a = 0x5;
     }
+
     return pk;
 }
 #pragma inline_depth(smart)
@@ -1219,6 +1239,7 @@ static inline ccClutChunk* ClutOf(ccChunkIndex* i)
     if (i->chunk == 0 || i->chunk == (ccChunkBasis*)4) {
         goto none;
     }
+
     return static_cast<ccClutChunk*>(i->chunk);
 none:
     return 0;
@@ -1234,6 +1255,7 @@ static inline unsigned long Tex0Of(ccTexChunk* tc)
     if (ClutOf(tc->clutIndex)) {
         return Tex0Of(ClutOf(tc->clutIndex)) | *(unsigned long*)&tc->tex0;
     }
+
     return *(unsigned long*)&tc->tex0;
 }
 

@@ -7,6 +7,7 @@ float __floatdisf(long long value)
             value |= 0x800;
         }
     }
+
     result = (int)(value >> 32);
     result *= 65536.0;
     result *= 65536.0;

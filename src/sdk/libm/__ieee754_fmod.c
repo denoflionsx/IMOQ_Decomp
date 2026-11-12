@@ -26,10 +26,12 @@ double __ieee754_fmod(double x, double y)
     if ((hy | ly) == 0 || (hx >= 0x7ff00000) || ((hy | ((ly | -ly) >> 31)) > 0x7ff00000)) {
         return (x * y) / (x * y);
     }
+
     if (hx <= hy) {
         if ((hx < hy) || (lx < ly)) {
             return x;
         }
+
         if (lx == ly) {
             return Zero[(unsigned int)sx >> 31];
         }
@@ -81,6 +83,7 @@ double __ieee754_fmod(double x, double y)
             lx = 0;
         }
     }
+
     if (iy >= -1022) {
         hy = 0x00100000 | (0x000fffff & hy);
     }
@@ -103,6 +106,7 @@ double __ieee754_fmod(double x, double y)
         if (lx < ly) {
             hz -= 1;
         }
+
         if (hz < 0) {
             hx = hx + hx + (lx >> 31);
             lx = lx + lx;
@@ -111,15 +115,18 @@ double __ieee754_fmod(double x, double y)
             if ((hz | lz) == 0) {
                 return Zero[(unsigned int)sx >> 31];
             }
+
             hx = hz + hz + (lz >> 31);
             lx = lz + lz;
         }
     }
+
     hz = hx - hy;
     lz = lx - ly;
     if (lx < ly) {
         hz -= 1;
     }
+
     if (hz >= 0) {
         hx = hz;
         lx = lz;
@@ -128,11 +135,13 @@ double __ieee754_fmod(double x, double y)
     if ((hx | lx) == 0) {
         return Zero[(unsigned int)sx >> 31];
     }
+
     while (hx < 0x00100000) {
         hx = hx + hx + (lx >> 31);
         lx = lx + lx;
         iy -= 1;
     }
+
     if (iy >= -1022) {
         hx = ((hx - 0x00100000) | ((iy + 1023) << 20));
         INSERT_WORDS(x, hx | sx, lx);
@@ -151,8 +160,10 @@ double __ieee754_fmod(double x, double y)
             lx = hx >> (n - 32);
             hx = sx;
         }
+
         INSERT_WORDS(x, hx | sx, lx);
         x *= one;
     }
+
     return x;
 }

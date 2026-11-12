@@ -130,6 +130,7 @@ static ccEntryObj* setMerchant(int npcId)
         ep.areaNum = game->dungeon;
         break;
     }
+
     ep.floor = game->floor;
     ep.block = game->block;
     ep.entRoot = -1;
@@ -137,6 +138,7 @@ static ccEntryObj* setMerchant(int npcId)
         ep.pos[i] = 0.0f;
         ep.dirc[i] = 0.0f;
     }
+
     switch (npcId) {
     case 0:
     case 5:
@@ -180,10 +182,12 @@ static ccEntryObj* setMerchant(int npcId)
         dmy = (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF("DMY_merchant6", 0);
         break;
     }
+
     if (npcId != 0x1D && npcId != 0x9E) {
         sceVu0CopyVector(ep.pos, dmy->pos);
         sceVu0CopyVector(ep.dirc, dmy->rot);
     }
+
     return g_entCtrl->entryObject(&ep);
 }
 
@@ -245,6 +249,7 @@ ccEntryObj* ccSetMerchant(int flag)
             break;
         }
     }
+
     return e;
 }
 
@@ -303,6 +308,7 @@ ccMerchan::ccMerchan(ccEntry* ent)
         }
         break;
     }
+
     switch (npcNum) {
     case 10:
     case 16:
@@ -317,6 +323,7 @@ ccMerchan::ccMerchan(ccEntry* ent)
         bodyHit.HitDisable();
         break;
     }
+
     anm = new ccAnm;
     ChangeAnm(anmTbl[0]);
     anmOld = 0;
@@ -344,6 +351,7 @@ unsigned char ccMerchan::main()
     else {
         breederAct();
     }
+
     sceVu0CopyVector(bodyHit.pos, pos);
     if (bodyHit.CollisionDetection()) {
         bodyHitFlag = 1;
@@ -353,12 +361,14 @@ unsigned char ccMerchan::main()
         bodyHitFlag = 0;
         bodyHitCnt = 0;
     }
+
     if (l < 4600.0f && camFlag) {
         anm->AnimateForward();
         anm->SetMatrix_PosRotZYX(pos, dirc);
         setTransparency = transparency = transrate;
         Draw();
     }
+
     return 0;
 }
 
@@ -370,6 +380,7 @@ void ccMerchan::breederAct()
             if (anmOld) {
                 ChangeAnm(anmTbl[0]);
             }
+
             anmOld = 0;
             actProcess++;
         }
@@ -379,9 +390,11 @@ void ccMerchan::breederAct()
             if (anmOld != 2) {
                 ChangeAnm(anmTbl[2]);
             }
+
             anmOld = 2;
             actProcess++;
         }
+
         ccSetDirc(&dirc[2], plDirc, 0x40);
         if (anm->frameNow >= 0x78) {
             actProcess = 0;
@@ -393,9 +406,11 @@ void ccMerchan::breederAct()
             if (anmOld) {
                 ChangeAnm(anmTbl[0]);
             }
+
             anmOld = 0;
             actProcess++;
         }
+
         ccSetDirc(&dirc[2], defaultDirc[2], 0x80);
         break;
     }
@@ -420,6 +435,7 @@ int ccMerchan::sysopeAct()
             ChangeAnm(anmTbl[2]);
             actProcess++;
         }
+
         ccSetDirc(&dirc[2], plDirc, 0x40);
         if (anm->frameNow >= 0x78) {
             actProcess = 0;
@@ -441,10 +457,12 @@ int ccMerchan::sysopeAct()
             if (transrate < 0.0f) {
                 transrate = 0.0f;
             }
+
             if (actCnt++ > 140) {
                 if (actNum == 5) {
                     return 1;
                 }
+
                 actProcess++;
             }
             break;
@@ -508,6 +526,7 @@ int ccMerchan::sysopeAct()
         }
         break;
     }
+
     return 0;
 }
 

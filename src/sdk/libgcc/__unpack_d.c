@@ -33,6 +33,7 @@ void __unpack_d(double* src, fp_number_type* dst)
             else {
                 dst->class = CLASS_SNAN;
             }
+
             dst->fraction.ll = fraction;
         }
     }

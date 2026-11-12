@@ -101,6 +101,7 @@ inline int ccGetFramePageNum(unsigned char psm, unsigned short w, int h)
         bh = (h + 63) / 64;
         break;
     }
+
     return bw * bh;
 }
 
@@ -111,12 +112,14 @@ inline void ccPadActTimer(ccPad* pad)
     while (pad->actCtrlNum > 0 && pad->actCtrl[pad->actCtrlNum].time == 0) {
         pad->actCtrlNum--;
     }
+
     if (pad->actCtrlNum > 0) {
         time = pad->actCtrl[pad->actCtrlNum].time;
         time -= ccSys->GetFrameRate();
         if (time < 0) {
             time = 0;
         }
+
         pad->actCtrl[pad->actCtrlNum].time = time;
     }
 }
@@ -166,12 +169,15 @@ static void DmacVIF1()
     if (dStat & 0x4000) {
         goto ret;
     }
+
     if (dStat & 0x2000) {
         goto ret;
     }
+
     if (dStat & 0x8000) {
         goto ret;
     }
+
     d1chcr = *D1_CHCR;
     id = (d1chcr >> 24) & 0x70;
     irq = (d1chcr >> 31) & 1;
@@ -179,15 +185,19 @@ static void DmacVIF1()
     if (irq == 1) {
         return;
     }
+
     if (id == 0x50 && asp == 2) {
         return;
     }
+
     if (id == 0x60 && asp == 0) {
         return;
     }
+
     if (id != 0x70 && id != 0) {
         return;
     }
+
     ft = (ccDmaFuncTag*)(*D1_MADR - 0x10);
     if (ft->dmaTag.next == 0) {
         ccSys->vif1Pcount = *T0_COUNT;
@@ -196,9 +206,11 @@ static void DmacVIF1()
         ExitHandler();
         return;
     }
+
     if (ft->dmaTag2.p[0]) {
         ((void (*)(void*))ft->dmaTag2.p[0])((void*)ft->dmaTag2.p[1]);
     }
+
     *D1_QWC = 0;
     *D1_MADR = 0;
     *D1_TADR = DmaAddr(ft->dmaTag2.next);
@@ -238,6 +250,7 @@ void InitCCSys()
     for (i = 0; i < 0x10000; i++) {
         data[i] = 0;
     }
+
     {
         int i;
 
@@ -248,6 +261,7 @@ void InitCCSys()
             sceGsSyncPath(0, 0);
         }
     }
+
     _ccFree(data);
     AddDmacHandler(1, (int (*)(int))DmacVIF1, 0);
     ccAddIntcHandlers();
@@ -287,6 +301,7 @@ void ccSystem::Ctrl()
         if (stillFlag != 1) {
             cpuPcount = *T0_COUNT;
         }
+
         do {
             if (sceGsSyncPath(0, 0)) {
                 sceGsResetPath();
@@ -298,6 +313,7 @@ void ccSystem::Ctrl()
                 sceGsSyncV(0);
             } while (frameRate > frameRateCnt);
         }
+
         *T0_COUNT = 0;
         frameRateCnt = 0;
         count++;
@@ -311,12 +327,14 @@ void ccSystem::Ctrl()
                 SwapDoubleBuffer(page ^ 1);
             }
         }
+
         fontSend(&stillLayer);
         ccLayer::AddAll(rootTagDMA1);
         if (changeScreen < 0) {
             SendDMA();
             iEnableDmac(1);
         }
+
         ccPadActTimer(&ccSys->pad[0]);
         ccPadActTimer(&ccSys->pad[1]);
         ccSys->pad[0].Read();
@@ -418,16 +436,20 @@ void ccSystem::SetDisplayOffset(int x, int y)
     if (x < 0) {
         x = 0;
     }
+
     if (x > 0xFFF) {
         x = 0xFFF;
     }
+
     y += gsDisplayDy;
     if (y < 0) {
         y = 0;
     }
+
     if (y > 0x7FE) {
         y = 0x7FE;
     }
+
     db.disp[0].display.DX = x;
     db.disp[1].display.DX = x;
     db.disp[0].display.DY = y;
@@ -446,10 +468,12 @@ void ccSystem::SwapDoubleBuffer(int l_page)
         *GS_DISPFB1 = *(unsigned long*)&db.disp[l_page].dispfb;
         *GS_DISPLAY1 = *(unsigned long*)&fsaaInfo[l_page].display1;
     }
+
     field = ((*GS_CSR >> 13) & 1) != 0;
     if (harfMode) {
         sceGsSetHalfOffset(l_page ? &db.draw1 : &db.draw0, 0x800, 0x800, field ^ 1);
     }
+
     sceGsSwapDBuff(&db, l_page);
     page = l_page;
 }
@@ -490,10 +514,12 @@ inline void SetFreeTop(ccFrameBuffer* fb, int adrs)
     if (fb->page.size) {
         ccHalt();
     }
+
     end = fb->free.adrs + fb->free.size;
     if (end < adrs) {
         ccHalt();
     }
+
     fb->free.size = end - adrs;
     fb->free.adrs = adrs;
     fb->page.adrs = adrs;
@@ -513,6 +539,7 @@ void ccSystem::SetScreenModeMain()
     if (changeScreen_h <= 256) {
         hf = 0;
     }
+
     harfMode = hf;
     screenW = changeScreen_w;
     screenH = changeScreen_h;
@@ -522,6 +549,7 @@ void ccSystem::SetScreenModeMain()
         fh >>= 1;
         screenH >>= 1;
     }
+
     screenAspect = 4.0f / 3.0f * screenH / screenW;
     adrs = ccGetFramePageNum(fbuffType, screenW, screenH) * 32;
     fbuffAdrs[0] = 0;
@@ -542,12 +570,14 @@ void ccSystem::SetScreenModeMain()
         interMode = 1;
         sceGsResetGraph(0, interMode, 2, 1);
     }
+
     sceGsSetDefDBuff(&db, fbuffType, screenW, screenH, zbuffSw == 0 ? 0 : 3, zbuffType, 1);
     if (!hf) {
         db.disp[0].dispfb.FBP = fbuffAdrs[1] >> 5;
         db.draw1.frame1.FBP = fbuffAdrs[1] >> 5;
         db.draw0.zbuf1.ZBP = db.draw1.zbuf1.ZBP = zbuffAdrs >> 5;
     }
+
     zbuf_1 = (unsigned long)(zbuffAdrs >> 5) | ((unsigned long)fbuffType << 24);
     db.disp[0].pmode.ALP = 0;
     db.disp[1].pmode.ALP = 0;
@@ -561,6 +591,7 @@ void ccSystem::SetScreenModeMain()
     for (i = 0; i < 0x800; i++) {
         clearBuff[i] = 0;
     }
+
     tailAdrs = zbuffAdrs * 64;
     for (adrs = 0; adrs < tailAdrs; adrs += 0x800) {
         sceGsSetDefLoadImage(&gs_limage, adrs / 64, 1, 0, 0, 0, 64, 32);
@@ -568,6 +599,7 @@ void ccSystem::SetScreenModeMain()
         sceGsExecLoadImage(&gs_limage, (u_long128*)clearBuff);
         sceGsSyncPath(0, 0);
     }
+
     _ccFree(clearBuff);
     if (!hf) {
         db.disp[0].pmode.EN1 = 1;
@@ -579,6 +611,7 @@ void ccSystem::SetScreenModeMain()
         fsaaInfo[0].display1.DY = fsaaInfo[0].display1.DY + 1;
         fsaaInfo[1].display1.DY = fsaaInfo[1].display1.DY + 1;
     }
+
     gsDisplayDx = db.disp[0].display.DX;
     gsDisplayDy = db.disp[0].display.DY;
     SetDisplayOffset(gsDisplayDxOffs, gsDisplayDyOffs);

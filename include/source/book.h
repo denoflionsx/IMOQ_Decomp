@@ -93,6 +93,7 @@ public:
         for (i = 0; i < 140; i++) {
             delete msg[i];
         }
+
         delete title;
     }
     int CheckBookLimit(int idx, int val);

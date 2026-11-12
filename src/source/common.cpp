@@ -177,6 +177,7 @@ void ccChar::EntryAffect(ccChar* ch, short t, short p0, short p1, short p2)
             condition.hold = 1;
             return;
         }
+
         if (t != 6 && affectFunc) {
             affectPerson = ch;
             affectType = t;
@@ -202,11 +203,13 @@ void ccChar::EntryAffect(ccChar* ch, short t, short p0, short p1, short p2)
                 affectColor = 0xD0FF60;
                 break;
             }
+
             if (affectColor) {
                 conditionColor = 0;
                 conditionColorRate = 0;
                 conditionColorCnt = 12;
             }
+
             if (!(affectMask & (1 << t))) {
                 affectFunc(this);
             }
@@ -258,6 +261,7 @@ int ccChar::Draw()
             affectColorRate = 0;
             affectColor = 0;
         }
+
         ccDrawEnv::active->SetFogBlend(affectColorRate, affectColor);
     }
     else {
@@ -284,6 +288,7 @@ int ccChar::Draw()
                 break;
             }
         }
+
         if (conditionColor) {
             conditionColorRate += conditionColorCnt;
             if (conditionColorRate >= 60) {
@@ -294,19 +299,23 @@ int ccChar::Draw()
                 conditionColorRate = 0;
                 conditionColorCnt = 12;
             }
+
             ccDrawEnv::active->SetFogBlend(conditionColorRate, conditionColor);
         }
     }
+
     near = 0;
     if (!transDist || checkCameraType() == 1) {
         near = 1;
     }
+
     if (game->area == 0) {
         rate = ccGetCameraTransparency(pos, base->width, base->height, 4000.0f, 400.0f, near);
     }
     else {
         rate = ccGetCameraTransparency(pos, base->width, base->height, 7000.0f, 600.0f, near);
     }
+
     transparency = setTransparency * rate;
     if (near) {
         SetShadowAlpha(ccDrawEnv::active, setTransparency);
@@ -314,6 +323,7 @@ int ccChar::Draw()
     else {
         SetShadowAlpha(ccDrawEnv::active, transparency);
     }
+
     anm->localtp = transparency;
     if (!(transparency < 0.05f) || near) {
         ccDrawEnv::active->shadowLength = base->height + 2.0f * base->height;
@@ -331,8 +341,10 @@ int ccChar::Draw()
         else {
             anm->Draw();
         }
+
         result = 1;
     }
+
     ResetShadowAlpha(ccDrawEnv::active, 0x80);
     ccDrawEnv::active->ResetFogBlend();
     worldman->SetActiveLayer(0);
@@ -433,6 +445,7 @@ void ccChar::CalcReal(int flag)
         if (!flag) {
             ConditionTimeCount();
         }
+
         ConditionBattleEffect();
         ccAddParamElement(&b->real, &b->temp, 999, -999);
     }
@@ -445,6 +458,7 @@ void ccChar::CalcReal(int flag)
         if (!flag) {
             ConditionTimeCount();
         }
+
         ConditionBattleEffect();
         ccAddParamElement(&b->real, &b->temp, 32767, 0);
         if (!flag && b->PPcount) {
@@ -465,6 +479,7 @@ void ccChar::CalcReal(int flag)
         if (!flag) {
             ConditionTimeCount();
         }
+
         ConditionBattleEffect();
         ccAddParamElement(&b->real, &b->temp, 32767, 0);
         if (!flag && b->PPcount && b->PP >= 0) {
@@ -479,15 +494,18 @@ void ccChar::CalcReal(int flag)
                 else {
                     b->PP = dt->maxPP / 2;
                 }
+
                 siz = 2;
                 if (base->id == 0) {
                     siz = 1;
                 }
+
                 effProtect(this, 1, siz);
                 ccMenu->SetProtect(1, this);
             }
         }
     }
+
     if (flag <= 0 && game->area) {
         DispConditionEffect();
     }
@@ -518,6 +536,7 @@ void ccChar::ConditionTimeCount()
     else {
         return;
     }
+
     if (time->battleAbility.pAtk > 0) {
         if (!--time->battleAbility.pAtk) {
             temp->battleAbility.pAtk = 0;
@@ -527,6 +546,7 @@ void ccChar::ConditionTimeCount()
         time->battleAbility.pAtk = 0;
         temp->battleAbility.pAtk = 0;
     }
+
     if (time->battleAbility.pDef > 0) {
         if (!--time->battleAbility.pDef) {
             temp->battleAbility.pDef = 0;
@@ -536,6 +556,7 @@ void ccChar::ConditionTimeCount()
         time->battleAbility.pDef = 0;
         temp->battleAbility.pDef = 0;
     }
+
     if (time->battleAbility.pHit > 0) {
         if (!--time->battleAbility.pHit) {
             temp->battleAbility.pHit = 0;
@@ -545,6 +566,7 @@ void ccChar::ConditionTimeCount()
         time->battleAbility.pHit = 0;
         temp->battleAbility.pHit = 0;
     }
+
     if (time->battleAbility.mAtk > 0) {
         if (!--time->battleAbility.mAtk) {
             temp->battleAbility.mAtk = 0;
@@ -554,6 +576,7 @@ void ccChar::ConditionTimeCount()
         time->battleAbility.mAtk = 0;
         temp->battleAbility.mAtk = 0;
     }
+
     if (time->battleAbility.mDef > 0) {
         if (!--time->battleAbility.mDef) {
             temp->battleAbility.mDef = 0;
@@ -563,6 +586,7 @@ void ccChar::ConditionTimeCount()
         time->battleAbility.mDef = 0;
         temp->battleAbility.mDef = 0;
     }
+
     if (time->battleAbility.mHit > 0) {
         if (!--time->battleAbility.mHit) {
             temp->battleAbility.mHit = 0;
@@ -572,6 +596,7 @@ void ccChar::ConditionTimeCount()
         time->battleAbility.mHit = 0;
         temp->battleAbility.mHit = 0;
     }
+
     if (time->attribute.soil > 0) {
         if (!--time->attribute.soil) {
             temp->attribute.soil = 0;
@@ -581,6 +606,7 @@ void ccChar::ConditionTimeCount()
         time->attribute.soil = 0;
         temp->attribute.soil = 0;
     }
+
     if (time->attribute.water > 0) {
         if (!--time->attribute.water) {
             temp->attribute.water = 0;
@@ -590,6 +616,7 @@ void ccChar::ConditionTimeCount()
         time->attribute.water = 0;
         temp->attribute.water = 0;
     }
+
     if (time->attribute.fire > 0) {
         if (!--time->attribute.fire) {
             temp->attribute.fire = 0;
@@ -599,6 +626,7 @@ void ccChar::ConditionTimeCount()
         time->attribute.fire = 0;
         temp->attribute.fire = 0;
     }
+
     if (time->attribute.wind > 0) {
         if (!--time->attribute.wind) {
             temp->attribute.wind = 0;
@@ -608,6 +636,7 @@ void ccChar::ConditionTimeCount()
         time->attribute.wind = 0;
         temp->attribute.wind = 0;
     }
+
     if (time->attribute.thunder > 0) {
         if (!--time->attribute.thunder) {
             temp->attribute.thunder = 0;
@@ -617,6 +646,7 @@ void ccChar::ConditionTimeCount()
         time->attribute.thunder = 0;
         temp->attribute.thunder = 0;
     }
+
     if (time->attribute.dark > 0) {
         if (!--time->attribute.dark) {
             temp->attribute.dark = 0;
@@ -626,30 +656,35 @@ void ccChar::ConditionTimeCount()
         time->attribute.dark = 0;
         temp->attribute.dark = 0;
     }
+
     if (condition.sleep > 0) {
         condition.sleep--;
     }
     else if (condition.sleep < 0) {
         condition.sleep = 0;
     }
+
     if (condition.confusion > 0) {
         condition.confusion--;
     }
     else if (condition.confusion < 0) {
         condition.confusion = 0;
     }
+
     if (condition.charm > 0) {
         condition.charm--;
     }
     else if (condition.charm < 0) {
         condition.charm = 0;
     }
+
     if (condition.paralysis > 0) {
         condition.paralysis--;
     }
     else if (condition.paralysis < 0) {
         condition.paralysis = 0;
     }
+
     if (condition.speed > 0) {
         if (!--condition.speed) {
             condition.speedValue = 1.0f;
@@ -659,6 +694,7 @@ void ccChar::ConditionTimeCount()
         condition.speed = 0;
         condition.speedValue = 1.0f;
     }
+
     if (condition.regeneHP) {
         condition.regeneHP--;
         if (!(condition.regeneHP % 60)) {
@@ -666,9 +702,11 @@ void ccChar::ConditionTimeCount()
             if (!sv) {
                 sv = 1;
             }
+
             EntryAffect(this, 9, sv, 0, 0);
         }
     }
+
     if (condition.poison && ccMenu && ccMenu->CheckMenuType() == -1) {
         condition.poison--;
         if (!(condition.poison % 90)) {
@@ -676,15 +714,18 @@ void ccChar::ConditionTimeCount()
             if ((t & 7) && ((ccSpcChar*)this)->noDeathFlag) {
                 sv = -1;
             }
+
             if (!sv) {
                 sv = maxHP / 100;
                 if (!sv) {
                     sv = 1;
                 }
+
                 EntryAffect(this, 3, sv, 0, 0);
             }
         }
     }
+
     if (!condition.curse) {
         if (t & 7) {
             ccSpcChar* spc = (ccSpcChar*)this;
@@ -695,6 +736,7 @@ void ccChar::ConditionTimeCount()
                         if (!sv) {
                             sv = 1;
                         }
+
                         SP += sv;
                     }
                 }
@@ -704,6 +746,7 @@ void ccChar::ConditionTimeCount()
                         if (!sv) {
                             sv = 1;
                         }
+
                         SP += sv;
                     }
                 }
@@ -715,6 +758,7 @@ void ccChar::ConditionTimeCount()
                         if (!sv) {
                             sv = 1;
                         }
+
                         SP += sv;
                     }
                 }
@@ -724,10 +768,12 @@ void ccChar::ConditionTimeCount()
                         if (!sv) {
                             sv = 1;
                         }
+
                         SP += sv;
                     }
                 }
             }
+
             if (SP > maxSP) {
                 SP = maxSP;
             }
@@ -737,12 +783,14 @@ void ccChar::ConditionTimeCount()
             if (!sv) {
                 sv = 1;
             }
+
             SP += sv;
             if (SP > maxSP) {
                 SP = maxSP;
             }
         }
     }
+
     if (condition.regeneSP) {
         condition.regeneSP--;
         if (!(condition.regeneSP % 60)) {
@@ -750,9 +798,11 @@ void ccChar::ConditionTimeCount()
             if (!sv) {
                 sv = 1;
             }
+
             EntryAffect(this, 10, sv, 0, 0);
         }
     }
+
     if (condition.curse) {
         condition.curse--;
         if (!(condition.curse % 90)) {
@@ -760,6 +810,7 @@ void ccChar::ConditionTimeCount()
             if (!sv) {
                 sv = 1;
             }
+
             EntryAffect(this, 4, sv, 0, 0);
         }
     }
@@ -806,6 +857,7 @@ void ccChar::ConditionBattleEffect()
             eqp = ccGetEquipWeapon6Param(eq->weapon);
             break;
         }
+
         ccSetBeffToCondition(&condition, &eqp->beff);
     }
     else if (t & 0x60) {
@@ -992,15 +1044,19 @@ int ccChar::CheckLevelUp()
         if (p->maxHP <= 0) {
             p->maxHP = 1;
         }
+
         if (p->maxHP > 9999) {
             p->maxHP = 9999;
         }
+
         if (p->maxSP <= 0) {
             p->maxSP = 1;
         }
+
         if (p->maxSP > 999) {
             p->maxSP = 999;
         }
+
         maxHP = p->maxHP;
         maxSP = p->maxSP;
         HP += tbl->maxHP;
@@ -1008,9 +1064,11 @@ int ccChar::CheckLevelUp()
         if (HP > 9999) {
             HP = 9999;
         }
+
         if (SP > 999) {
             SP = 999;
         }
+
         c++;
         if (base->level >= 99) {
             base->level = 99;
@@ -1018,6 +1076,7 @@ int ccChar::CheckLevelUp()
             break;
         }
     }
+
     return c;
 }
 
@@ -1034,6 +1093,7 @@ void ccChar::LevelDown()
         base->level = 1;
         return;
     }
+
     tbl = &LevelUpParamTbl[base->id];
     p = (ccSpcParam*)personality;
     elm = &p->elm;
@@ -1061,20 +1121,25 @@ void ccChar::LevelDown()
     if (p->maxHP <= 0) {
         p->maxHP = 1;
     }
+
     if (p->maxHP > 9999) {
         p->maxHP = 9999;
     }
+
     if (p->maxSP <= 0) {
         p->maxSP = 1;
     }
+
     if (p->maxSP > 999) {
         p->maxSP = 999;
     }
+
     maxHP = p->maxHP;
     maxSP = p->maxSP;
     if (HP > p->maxHP) {
         HP = p->maxHP;
     }
+
     if (SP > p->maxSP) {
         SP = p->maxSP;
     }
@@ -1141,15 +1206,19 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
     if (ccCheckTarget(this) == 0) {
         return -1;
     }
+
     if (condition.dead != 0 && condition.dead != 1) {
         return -1;
     }
+
     if (ccCheckTarget(t) == 0) {
         return -1;
     }
+
     if (t->condition.dead) {
         return -1;
     }
+
     dmg = -1;
     hit = h;
     if (hit < 0) {
@@ -1161,6 +1230,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
     else {
         h = -1;
     }
+
     rec = 0;
     sat = &sk->attribute;
     charType = TypeOf(this);
@@ -1195,14 +1265,17 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
         batd.dark = 0;
         hit = 100;
     }
+
     npd = 0;
     spc = (ccSpcChar*)this;
     if ((charType & 7) && spc->noDeathFlag) {
         npd = 1;
     }
+
     if (ccMenu->forbid) {
         npd = 1;
     }
+
     charType = TypeOf(t);
     tbtElm = 0;
     tatElm = 0;
@@ -1228,6 +1301,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
     else {
         return -1;
     }
+
     if (!adef
         || (!((adef & 1) && (sk->type & 1) && tbt->pDef >= tbtElm->pDef) && !((adef & 2) && (sk->type & 2) && tbt->mDef >= tbtElm->mDef)
             && !((adef & 0x4) && (sk->type & 0x4) && tat->soil >= tatElm->soil) && !((adef & 0x8) && (sk->type & 0x8) && tat->water >= tatElm->water)
@@ -1264,6 +1338,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                 }
             }
         }
+
         if (dmg > 0) {
             if (!(adef & 0xFD)) {
                 d0 = bbt->pAtk + sk->atk;
@@ -1271,15 +1346,18 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                 if (d0 <= 0) {
                     d0 = 1;
                 }
+
                 if (d1 <= 0) {
                     d1 = 1;
                 }
+
                 dmg = d0 * d0 / (d1 * 2);
                 dmg *= hit;
                 dmg /= 100;
                 if (dmg <= 0) {
                     dmg = 1;
                 }
+
                 if (sk->type & 0x4) {
                     if (sat->soil) {
                         d0 = (sat->soil + bat->soil) / 10;
@@ -1287,11 +1365,14 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (d0 <= 0) {
                             d0 = 1;
                         }
+
                         if (d1 <= 0) {
                             d1 = 1;
                         }
+
                         asodmg = d0 * d0 / (d1 * 2);
                     }
+
                     if (asodmg < 0) {
                         asodmg = 0;
                     }
@@ -1300,9 +1381,11 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (rectemp <= 0) {
                             rectemp = 1;
                         }
+
                         rec += rectemp;
                     }
                 }
+
                 if (sk->type & 0x8) {
                     if (sat->water) {
                         d0 = (sat->water + bat->water) / 10;
@@ -1310,11 +1393,14 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (d0 <= 0) {
                             d0 = 1;
                         }
+
                         if (d1 <= 0) {
                             d1 = 1;
                         }
+
                         awadmg = d0 * d0 / (d1 * 2);
                     }
+
                     if (awadmg < 0) {
                         awadmg = 0;
                     }
@@ -1323,9 +1409,11 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (rectemp <= 0) {
                             rectemp = 1;
                         }
+
                         rec += rectemp;
                     }
                 }
+
                 if (sk->type & 0x10) {
                     if (sat->fire) {
                         d0 = (sat->fire + bat->fire) / 10;
@@ -1333,11 +1421,14 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (d0 <= 0) {
                             d0 = 1;
                         }
+
                         if (d1 <= 0) {
                             d1 = 1;
                         }
+
                         afidmg = d0 * d0 / (d1 * 2);
                     }
+
                     if (afidmg < 0) {
                         afidmg = 0;
                     }
@@ -1346,9 +1437,11 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (rectemp <= 0) {
                             rectemp = 1;
                         }
+
                         rec += rectemp;
                     }
                 }
+
                 if (sk->type & 0x20) {
                     if (sat->wind) {
                         d0 = (sat->wind + bat->wind) / 10;
@@ -1356,11 +1449,14 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (d0 <= 0) {
                             d0 = 1;
                         }
+
                         if (d1 <= 0) {
                             d1 = 1;
                         }
+
                         awidmg = d0 * d0 / (d1 * 2);
                     }
+
                     if (awidmg < 0) {
                         awidmg = 0;
                     }
@@ -1369,9 +1465,11 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (rectemp <= 0) {
                             rectemp = 1;
                         }
+
                         rec += rectemp;
                     }
                 }
+
                 if (sk->type & 0x40) {
                     if (sat->thunder) {
                         d0 = (sat->thunder + bat->thunder) / 10;
@@ -1379,11 +1477,14 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (d0 <= 0) {
                             d0 = 1;
                         }
+
                         if (d1 <= 0) {
                             d1 = 1;
                         }
+
                         athdmg = d0 * d0 / (d1 * 2);
                     }
+
                     if (athdmg < 0) {
                         athdmg = 0;
                     }
@@ -1392,9 +1493,11 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (rectemp <= 0) {
                             rectemp = 1;
                         }
+
                         rec += rectemp;
                     }
                 }
+
                 if (sk->type & 0x80) {
                     if (sat->dark) {
                         d0 = (sat->dark + bat->dark) / 10;
@@ -1402,11 +1505,14 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (d0 <= 0) {
                             d0 = 1;
                         }
+
                         if (d1 <= 0) {
                             d1 = 1;
                         }
+
                         adadmg = d0 * d0 / (d1 * 2);
                     }
+
                     if (adadmg < 0) {
                         adadmg = 0;
                     }
@@ -1415,9 +1521,11 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (rectemp <= 0) {
                             rectemp = 1;
                         }
+
                         rec += rectemp;
                     }
                 }
+
                 dmg = asodmg + awadmg + afidmg + awidmg + athdmg + adadmg + dmg;
                 dmg = dmg * sk->dmgRate / 100;
                 dmg = (int)((float)dmg * mag);
@@ -1429,8 +1537,10 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                 if (h < 0 && !(adef & ~0xFC)) {
                     ccParticleAttributeGuard(t, this);
                 }
+
                 dmg = 0;
             }
+
             if (h < 0 && saveData->plcol && !(adef & 0xFD)) {
                 if (charType & 0x60) {
                     if (!ccCheckDrainEnemy(t->base->id)) {
@@ -1443,15 +1553,18 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                                 if (d0 <= 0) {
                                     d0 = 1;
                                 }
+
                                 if (d1 <= 0) {
                                     d1 = 1;
                                 }
+
                                 pdmg = d0 * d0 / (d1 * 2);
                                 pdmg *= hit;
                                 pdmg /= 100;
                                 if (pdmg <= 0) {
                                     pdmg = 1;
                                 }
+
                                 pdmg = asodmg + awadmg + afidmg + awidmg + athdmg + adadmg + pdmg;
                                 pdmg = pdmg * sk->dmgRate / 100;
                                 pdmg = (int)((float)pdmg * mag);
@@ -1462,6 +1575,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                             else {
                                 pdmg = 0;
                             }
+
                             ep->PP += pdmg;
                             if (ep->PP >= epd->maxPP) {
                                 ep->PP = epd->maxPP;
@@ -1486,25 +1600,30 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                                 if (d0 <= 0) {
                                     d0 = 1;
                                 }
+
                                 if (d1 <= 0) {
                                     d1 = 1;
                                 }
+
                                 pdmg = d0 * d0 / (d1 * 2);
                                 pdmg *= hit;
                                 pdmg /= 80;
                                 if (pdmg <= 0) {
                                     pdmg = 1;
                                 }
+
                                 pdmg = asodmg + awadmg + afidmg + awidmg + athdmg + adadmg + pdmg;
                                 pdmg = pdmg * sk->dmgRate / 100;
                                 if (pdmg > 9999) {
                                     pdmg = 9999;
                                 }
+
                                 pdmg = (int)((float)pdmg * mag);
                             }
                             else {
                                 pdmg = 0;
                             }
+
                             ep->PP += pdmg;
                             if (ep->PP >= epd->maxPP) {
                                 ep->PPcount = 300;
@@ -1513,6 +1632,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                                 if (base->id == 0) {
                                     siz = 1;
                                 }
+
                                 effProtect(t, 0, siz);
                                 ccMenu->SetProtect(0, t);
                             }
@@ -1520,6 +1640,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     }
                 }
             }
+
             if (h < 0 && !sk->cost && !(adef & 0xFD)) {
                 ccCondition* con = ConditionOf(this);
                 ccEnemy* en = (ccEnemy*)t;
@@ -1527,6 +1648,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     dmg += dmg;
                     ccParticleCritical(t);
                 }
+
                 if (con->dying && !(charType & 0x80) && en->entParam.entRoot && rand() % 100 <= con->dying) {
                     int hp = t->HP * 3 / 4;
                     if (dmg < hp) {
@@ -1534,26 +1656,32 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         ccParticleDying(t);
                     }
                 }
+
                 if (con->drainHP && rand() % 100 <= con->drainHP) {
                     int dhp = (dmg + 1) / 2;
                     if (t->HP < dmg) {
                         dhp = (t->HP + 1) / 2;
                     }
+
                     EntryAffect(t, 9, dhp, 0, 0);
                     effDrainCtrl(this, t, 0, 5, 5);
                 }
+
                 if (con->drainSP && rand() % 100 <= con->drainSP) {
                     int dsp = (dmg + 1) / 2;
                     if (t->HP < dmg) {
                         dsp = (t->HP + 1) / 2;
                     }
+
                     if (t->SP < dsp) {
                         dsp = t->SP;
                     }
+
                     EntryAffect(t, 10, dsp, 0, 0);
                     t->EntryAffect(this, 4, dsp, 0, 0);
                     effDrainCtrl(this, t, 1, 5, 5);
                 }
+
                 // Retail: target's flag, attacker's chance
                 if (t->condition.invincible && rand() % 100 <= con->invincible) {
                     dmg = 0;
@@ -1585,6 +1713,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                 }
             }
         }
+
         if (dmg > 0) {
             if (!(adef & 0xFE)) {
                 d0 = bbt->mAtk + sk->atk;
@@ -1592,15 +1721,18 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                 if (d0 <= 0) {
                     d0 = 1;
                 }
+
                 if (d1 <= 0) {
                     d1 = 1;
                 }
+
                 dmg = d0 * d0 / (d1 * 2);
                 dmg *= hit;
                 dmg /= 100;
                 if (dmg <= 0) {
                     dmg = 1;
                 }
+
                 if (sk->type & 0x4) {
                     if (sat->soil) {
                         d0 = (sat->soil + bat->soil) / 10;
@@ -1608,11 +1740,14 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (d0 <= 0) {
                             d0 = 1;
                         }
+
                         if (d1 <= 0) {
                             d1 = 1;
                         }
+
                         asodmg = d0 * d0 / (d1 * 2);
                     }
+
                     if (asodmg < 0) {
                         asodmg = 0;
                     }
@@ -1621,9 +1756,11 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (rectemp <= 0) {
                             rectemp = 1;
                         }
+
                         rec += rectemp;
                     }
                 }
+
                 if (sk->type & 0x8) {
                     if (sat->water) {
                         d0 = (sat->water + bat->water) / 10;
@@ -1631,11 +1768,14 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (d0 <= 0) {
                             d0 = 1;
                         }
+
                         if (d1 <= 0) {
                             d1 = 1;
                         }
+
                         awadmg = d0 * d0 / (d1 * 2);
                     }
+
                     if (awadmg < 0) {
                         awadmg = 0;
                     }
@@ -1644,9 +1784,11 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (rectemp <= 0) {
                             rectemp = 1;
                         }
+
                         rec += rectemp;
                     }
                 }
+
                 if (sk->type & 0x10) {
                     if (sat->fire) {
                         d0 = (sat->fire + bat->fire) / 10;
@@ -1654,11 +1796,14 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (d0 <= 0) {
                             d0 = 1;
                         }
+
                         if (d1 <= 0) {
                             d1 = 1;
                         }
+
                         afidmg = d0 * d0 / (d1 * 2);
                     }
+
                     if (afidmg < 0) {
                         afidmg = 0;
                     }
@@ -1667,9 +1812,11 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (rectemp <= 0) {
                             rectemp = 1;
                         }
+
                         rec += rectemp;
                     }
                 }
+
                 if (sk->type & 0x20) {
                     if (sat->wind) {
                         d0 = (sat->wind + bat->wind) / 10;
@@ -1677,11 +1824,14 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (d0 <= 0) {
                             d0 = 1;
                         }
+
                         if (d1 <= 0) {
                             d1 = 1;
                         }
+
                         awidmg = d0 * d0 / (d1 * 2);
                     }
+
                     if (awidmg < 0) {
                         awidmg = 0;
                     }
@@ -1690,9 +1840,11 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (rectemp <= 0) {
                             rectemp = 1;
                         }
+
                         rec += rectemp;
                     }
                 }
+
                 if (sk->type & 0x40) {
                     if (sat->thunder) {
                         d0 = (sat->thunder + bat->thunder) / 10;
@@ -1700,11 +1852,14 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (d0 <= 0) {
                             d0 = 1;
                         }
+
                         if (d1 <= 0) {
                             d1 = 1;
                         }
+
                         athdmg = d0 * d0 / (d1 * 2);
                     }
+
                     if (athdmg < 0) {
                         athdmg = 0;
                     }
@@ -1713,9 +1868,11 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (rectemp <= 0) {
                             rectemp = 1;
                         }
+
                         rec += rectemp;
                     }
                 }
+
                 if (sk->type & 0x80) {
                     if (sat->dark) {
                         d0 = (sat->dark + bat->dark) / 10;
@@ -1723,11 +1880,14 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (d0 <= 0) {
                             d0 = 1;
                         }
+
                         if (d1 <= 0) {
                             d1 = 1;
                         }
+
                         adadmg = d0 * d0 / (d1 * 2);
                     }
+
                     if (adadmg < 0) {
                         adadmg = 0;
                     }
@@ -1736,9 +1896,11 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (rectemp <= 0) {
                             rectemp = 1;
                         }
+
                         rec += rectemp;
                     }
                 }
+
                 dmg = asodmg + awadmg + afidmg + awidmg + athdmg + adadmg + dmg;
                 dmg = dmg * sk->dmgRate / 100;
                 dmg = (int)((float)dmg * mag);
@@ -1750,8 +1912,10 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                 if (h < 0 && !(adef & ~0xFC)) {
                     ccParticleAttributeGuard(t, this);
                 }
+
                 dmg = 0;
             }
+
             if (h < 0 && saveData->plcol && !(adef & 0xFE)) {
                 if (charType & 0x60) {
                     if (!ccCheckDrainEnemy(t->base->id)) {
@@ -1764,15 +1928,18 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                                 if (d0 <= 0) {
                                     d0 = 1;
                                 }
+
                                 if (d1 <= 0) {
                                     d1 = 1;
                                 }
+
                                 pdmg = d0 * d0 / (d1 * 2);
                                 pdmg *= hit;
                                 pdmg /= 100;
                                 if (pdmg <= 0) {
                                     pdmg = 1;
                                 }
+
                                 pdmg = asodmg + awadmg + afidmg + awidmg + athdmg + adadmg + pdmg;
                                 pdmg = pdmg * sk->dmgRate / 100;
                                 pdmg = (int)((float)pdmg * mag);
@@ -1783,6 +1950,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                             else {
                                 pdmg = 0;
                             }
+
                             ep->PP += pdmg;
                             if (ep->PP >= epd->maxPP) {
                                 ep->PP = epd->maxPP;
@@ -1806,15 +1974,18 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                             if (d0 <= 0) {
                                 d0 = 1;
                             }
+
                             if (d1 <= 0) {
                                 d1 = 1;
                             }
+
                             pdmg = d0 * d0 / (d1 * 2);
                             pdmg *= hit;
                             pdmg /= 80;
                             if (pdmg <= 0) {
                                 pdmg = 1;
                             }
+
                             pdmg = asodmg + awadmg + afidmg + awidmg + athdmg + adadmg + pdmg;
                             pdmg = pdmg * sk->dmgRate / 100;
                             pdmg = (int)((float)pdmg * mag);
@@ -1825,6 +1996,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         else {
                             pdmg = 0;
                         }
+
                         ep->PP += pdmg;
                         if (ep->PP >= epd->maxPP) {
                             ep->PPcount = 300;
@@ -1833,6 +2005,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                             if (base->id == 0) {
                                 siz = 1;
                             }
+
                             effProtect(t, 0, siz);
                             ccMenu->SetProtect(0, t);
                         }
@@ -1841,9 +2014,11 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
             }
         }
     }
+
     if (h < 0 && rec > 0) {
         ccEntryRecoveryReq(t, rec);
     }
+
     return dmg;
 }
 
@@ -1861,66 +2036,82 @@ void ccChar::DispConditionEffect()
             conditionEffect = 0;
             conditionNum = -1;
         }
+
         return;
     }
+
     if ((base->type & 4) && (ccSpcConditionEffectSW() == 0 || (base->id == 0 && checkCameraType() == 1))) {
         if (cep) {
             deleteConditionEffect(cep);
             conditionEffect = 0;
             conditionNum = -1;
         }
+
         return;
     }
+
     if (condition.paralysis) {
         if (conditionNum == 1) {
             goto keepEffect;
         }
+
         if (selectEffect == -1) {
             selectEffect = 1;
         }
     }
+
     if (condition.sleep) {
         if (conditionNum == 5) {
             goto keepEffect;
         }
+
         if (selectEffect == -1) {
             selectEffect = 5;
         }
     }
+
     if (condition.confusion) {
         if (conditionNum == 4) {
             goto keepEffect;
         }
+
         if (selectEffect == -1) {
             selectEffect = 4;
         }
     }
+
     if (condition.charm) {
         if (conditionNum == 3) {
             goto keepEffect;
         }
+
         if (selectEffect == -1) {
             selectEffect = 3;
         }
     }
+
     if (condition.speed) {
         if (!(condition.speedValue <= 1.0f)) {
             if (conditionNum == 22) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 22;
             }
         }
+
         if (condition.speedValue < 1.0f) {
             if (conditionNum == 2) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 2;
             }
         }
     }
+
     if (base->type & 7) {
         ccSpcParam* spcP = (ccSpcParam*)personality;
         temp = &spcP->temp;
@@ -1936,262 +2127,321 @@ void ccChar::DispConditionEffect()
         temp = &enemyP->temp;
         time = &enemyP->time;
     }
+
     if (time->battleAbility.pAtk) {
         if (temp->battleAbility.pAtk > 0) {
             if (conditionNum == 23) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 23;
             }
         }
+
         if (temp->battleAbility.pAtk < 0) {
             if (conditionNum == 7) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 7;
             }
         }
     }
+
     if (time->battleAbility.pDef) {
         if (temp->battleAbility.pDef > 0) {
             if (conditionNum == 24) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 24;
             }
         }
+
         if (temp->battleAbility.pDef < 0) {
             if (conditionNum == 8) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 8;
             }
         }
     }
+
     if (time->battleAbility.pHit) {
         if (temp->battleAbility.pHit > 0) {
             if (conditionNum == 25) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 25;
             }
         }
+
         if (temp->battleAbility.pHit < 0) {
             if (conditionNum == 9) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 9;
             }
         }
     }
+
     if (time->battleAbility.mAtk) {
         if (temp->battleAbility.mAtk > 0) {
             if (conditionNum == 26) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 26;
             }
         }
+
         if (temp->battleAbility.mAtk < 0) {
             if (conditionNum == 10) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 10;
             }
         }
     }
+
     if (time->battleAbility.mDef) {
         if (temp->battleAbility.mDef > 0) {
             if (conditionNum == 27) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 27;
             }
         }
+
         if (temp->battleAbility.mDef < 0) {
             if (conditionNum == 11) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 11;
             }
         }
     }
+
     if (time->battleAbility.mHit) {
         if (temp->battleAbility.mHit > 0) {
             if (conditionNum == 28) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 28;
             }
         }
+
         if (temp->battleAbility.mHit < 0) {
             if (conditionNum == 12) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 12;
             }
         }
     }
+
     if (time->attribute.soil) {
         if (temp->attribute.soil > 0) {
             if (conditionNum == 29) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 29;
             }
         }
+
         if (temp->attribute.soil < 0) {
             if (conditionNum == 13) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 13;
             }
         }
     }
+
     if (time->attribute.water) {
         if (temp->attribute.water > 0) {
             if (conditionNum == 30) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 30;
             }
         }
+
         if (temp->attribute.water < 0) {
             if (conditionNum == 14) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 14;
             }
         }
     }
+
     if (time->attribute.fire) {
         if (temp->attribute.fire > 0) {
             if (conditionNum == 31) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 31;
             }
         }
+
         if (temp->attribute.fire < 0) {
             if (conditionNum == 15) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 15;
             }
         }
     }
+
     if (time->attribute.wind) {
         if (temp->attribute.wind > 0) {
             if (conditionNum == 32) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 32;
             }
         }
+
         if (temp->attribute.wind < 0) {
             if (conditionNum == 16) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 16;
             }
         }
     }
+
     if (time->attribute.thunder) {
         if (temp->attribute.thunder > 0) {
             if (conditionNum == 33) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 33;
             }
         }
+
         if (temp->attribute.thunder < 0) {
             if (conditionNum == 17) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 17;
             }
         }
     }
+
     if (time->attribute.dark) {
         if (temp->attribute.dark > 0) {
             if (conditionNum == 34) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 34;
             }
         }
+
         if (temp->attribute.dark < 0) {
             if (conditionNum == 18) {
                 goto keepEffect;
             }
+
             if (selectEffect == -1) {
                 selectEffect = 18;
             }
         }
     }
+
     if (condition.regeneHP) {
         if (conditionNum == 20) {
             goto keepEffect;
         }
+
         if (selectEffect == -1) {
             selectEffect = 20;
         }
     }
+
     if (condition.regeneSP) {
         if (conditionNum == 21) {
             goto keepEffect;
         }
+
         if (selectEffect == -1) {
             selectEffect = 21;
         }
     }
+
     if (condition.poison) {
         if (conditionNum == 0) {
             goto keepEffect;
         }
+
         if (selectEffect == -1) {
             selectEffect = 0;
         }
     }
+
     if (condition.curse) {
         if (conditionNum == 6) {
             goto keepEffect;
         }
+
         if (selectEffect == -1) {
             selectEffect = 6;
         }
     }
+
     if (conditionNum != -1) {
         killConditionEffect(cep);
         conditionEffect = 0;
         conditionNum = -1;
     }
+
     if (selectEffect == -1) {
         return;
     }
+
     conditionNum = selectEffect;
     goto createEffect;
 
@@ -2200,6 +2450,7 @@ keepEffect:
         if (conditionNum == cep->now) {
             return;
         }
+
         killConditionEffect(cep);
     }
 createEffect:
@@ -2212,6 +2463,7 @@ void ccChar::ClearConditionEffect()
         deleteConditionEffect((ccConditionEffect*)conditionEffect);
         conditionEffect = 0;
     }
+
     conditionNum = -1;
 }
 
@@ -2232,6 +2484,7 @@ int ccChar::CheckCharAttribute(int flag)
     else {
         return -1;
     }
+
     mn = att->soil;
     an = 2;
     if (mn < att->water) {
@@ -2241,6 +2494,7 @@ int ccChar::CheckCharAttribute(int flag)
     else if (mn == att->water) {
         an = -1;
     }
+
     if (mn < att->fire) {
         mn = att->fire;
         an = 4;
@@ -2248,6 +2502,7 @@ int ccChar::CheckCharAttribute(int flag)
     else if (mn == att->fire) {
         an = -1;
     }
+
     if (mn < att->wind) {
         mn = att->wind;
         an = 5;
@@ -2255,6 +2510,7 @@ int ccChar::CheckCharAttribute(int flag)
     else if (mn == att->wind) {
         an = -1;
     }
+
     if (mn < att->thunder) {
         mn = att->thunder;
         an = 6;
@@ -2262,6 +2518,7 @@ int ccChar::CheckCharAttribute(int flag)
     else if (mn == att->thunder) {
         an = -1;
     }
+
     if (mn < att->dark) {
         mn = att->dark;
         an = 7;
@@ -2269,6 +2526,7 @@ int ccChar::CheckCharAttribute(int flag)
     else if (mn == att->dark) {
         an = -1;
     }
+
     if (an >= 0 && flag) {
         if (an == 2) {
             an = 5;
@@ -2289,6 +2547,7 @@ int ccChar::CheckCharAttribute(int flag)
             an = 6;
         }
     }
+
     return an;
 }
 
@@ -2328,6 +2587,7 @@ void ccAddBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int limMax, int 
     else if (d->pAtk < limMin) {
         d->pAtk = limMin;
     }
+
     d->pDef += s->pDef;
     if (d->pDef > limMax) {
         d->pDef = limMax;
@@ -2335,6 +2595,7 @@ void ccAddBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int limMax, int 
     else if (d->pDef < limMin) {
         d->pDef = limMin;
     }
+
     d->pHit += s->pHit;
     if (d->pHit > limMax) {
         d->pHit = limMax;
@@ -2342,6 +2603,7 @@ void ccAddBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int limMax, int 
     else if (d->pHit < limMin) {
         d->pHit = limMin;
     }
+
     d->pEva += s->pEva;
     if (d->pEva > limMax) {
         d->pEva = limMax;
@@ -2349,6 +2611,7 @@ void ccAddBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int limMax, int 
     else if (d->pEva < limMin) {
         d->pEva = limMin;
     }
+
     d->mAtk += s->mAtk;
     if (d->mAtk > limMax) {
         d->mAtk = limMax;
@@ -2356,6 +2619,7 @@ void ccAddBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int limMax, int 
     else if (d->mAtk < limMin) {
         d->mAtk = limMin;
     }
+
     d->mDef += s->mDef;
     if (d->mDef > limMax) {
         d->mDef = limMax;
@@ -2363,6 +2627,7 @@ void ccAddBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int limMax, int 
     else if (d->mDef < limMin) {
         d->mDef = limMin;
     }
+
     d->mHit += s->mHit;
     if (d->mHit > limMax) {
         d->mHit = limMax;
@@ -2370,6 +2635,7 @@ void ccAddBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int limMax, int 
     else if (d->mHit < limMin) {
         d->mHit = limMin;
     }
+
     d->mEva += s->mEva;
     if (d->mEva > limMax) {
         d->mEva = limMax;
@@ -2388,6 +2654,7 @@ void ccAddAttribute(ccAttribute* d, ccAttribute* s, int limMax, int limMin)
     else if (d->soil < limMin) {
         d->soil = limMin;
     }
+
     d->water += s->water;
     if (d->water > limMax) {
         d->water = limMax;
@@ -2395,6 +2662,7 @@ void ccAddAttribute(ccAttribute* d, ccAttribute* s, int limMax, int limMin)
     else if (d->water < limMin) {
         d->water = limMin;
     }
+
     d->fire += s->fire;
     if (d->fire > limMax) {
         d->fire = limMax;
@@ -2402,6 +2670,7 @@ void ccAddAttribute(ccAttribute* d, ccAttribute* s, int limMax, int limMin)
     else if (d->fire < limMin) {
         d->fire = limMin;
     }
+
     d->wind += s->wind;
     if (d->wind > limMax) {
         d->wind = limMax;
@@ -2409,6 +2678,7 @@ void ccAddAttribute(ccAttribute* d, ccAttribute* s, int limMax, int limMin)
     else if (d->wind < limMin) {
         d->wind = limMin;
     }
+
     d->thunder += s->thunder;
     if (d->thunder > limMax) {
         d->thunder = limMax;
@@ -2416,6 +2686,7 @@ void ccAddAttribute(ccAttribute* d, ccAttribute* s, int limMax, int limMin)
     else if (d->thunder < limMin) {
         d->thunder = limMin;
     }
+
     d->dark += s->dark;
     if (d->dark > limMax) {
         d->dark = limMax;
@@ -2434,6 +2705,7 @@ void ccAddTolerance(ccTolerance* d, ccTolerance* s, int limMax, int limMin)
     else if (d->spirit < limMin) {
         d->spirit = limMin;
     }
+
     d->body += s->body;
     if (d->body > limMax) {
         d->body = limMax;
@@ -2452,6 +2724,7 @@ void ccMulBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int m)
     else if (d->pAtk < 0) {
         d->pAtk = 0;
     }
+
     d->pDef += s->pDef * m;
     if (d->pDef > 999) {
         d->pDef = 999;
@@ -2459,6 +2732,7 @@ void ccMulBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int m)
     else if (d->pDef < 0) {
         d->pDef = 0;
     }
+
     d->pHit += s->pHit * m;
     if (d->pHit > 999) {
         d->pHit = 999;
@@ -2466,6 +2740,7 @@ void ccMulBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int m)
     else if (d->pHit < 0) {
         d->pHit = 0;
     }
+
     d->pEva += s->pEva * m;
     if (d->pEva > 999) {
         d->pEva = 999;
@@ -2473,6 +2748,7 @@ void ccMulBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int m)
     else if (d->pEva < 0) {
         d->pEva = 0;
     }
+
     d->mAtk += s->mAtk * m;
     if (d->mAtk > 999) {
         d->mAtk = 999;
@@ -2480,6 +2756,7 @@ void ccMulBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int m)
     else if (d->mAtk < 0) {
         d->mAtk = 0;
     }
+
     d->mDef += s->mDef * m;
     if (d->mDef > 999) {
         d->mDef = 999;
@@ -2487,6 +2764,7 @@ void ccMulBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int m)
     else if (d->mDef < 0) {
         d->mDef = 0;
     }
+
     d->mHit += s->mHit * m;
     if (d->mHit > 999) {
         d->mHit = 999;
@@ -2494,6 +2772,7 @@ void ccMulBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int m)
     else if (d->mHit < 0) {
         d->mHit = 0;
     }
+
     d->mEva += s->mEva * m;
     if (d->mEva > 999) {
         d->mEva = 999;
@@ -2512,6 +2791,7 @@ void ccMulAttribute(ccAttribute* d, ccAttribute* s, int m)
     else if (d->soil < 0) {
         d->soil = 0;
     }
+
     d->water += s->water * m;
     if (d->water > 999) {
         d->water = 999;
@@ -2519,6 +2799,7 @@ void ccMulAttribute(ccAttribute* d, ccAttribute* s, int m)
     else if (d->water < 0) {
         d->water = 0;
     }
+
     d->fire += s->fire * m;
     if (d->fire > 999) {
         d->fire = 999;
@@ -2526,6 +2807,7 @@ void ccMulAttribute(ccAttribute* d, ccAttribute* s, int m)
     else if (d->fire < 0) {
         d->fire = 0;
     }
+
     d->wind += s->wind * m;
     if (d->wind > 999) {
         d->wind = 999;
@@ -2533,6 +2815,7 @@ void ccMulAttribute(ccAttribute* d, ccAttribute* s, int m)
     else if (d->wind < 0) {
         d->wind = 0;
     }
+
     d->thunder += s->thunder * m;
     if (d->thunder > 999) {
         d->thunder = 999;
@@ -2540,6 +2823,7 @@ void ccMulAttribute(ccAttribute* d, ccAttribute* s, int m)
     else if (d->thunder < 0) {
         d->thunder = 0;
     }
+
     d->dark += s->dark * m;
     if (d->dark > 999) {
         d->dark = 999;
@@ -2554,15 +2838,19 @@ void ccSetBeffToCondition(ccCondition* d, ccBattleEffect* s)
     if (d->drainHP < s->drainHP) {
         d->drainHP = s->drainHP;
     }
+
     if (d->drainSP < s->drainSP) {
         d->drainSP = s->drainSP;
     }
+
     if (d->critical < s->critical) {
         d->critical = s->critical;
     }
+
     if (d->dying < s->dying) {
         d->dying = s->dying;
     }
+
     if (d->invincible < s->invincible) {
         d->invincible = s->invincible;
     }
@@ -2620,6 +2908,7 @@ ccItemParam* ccGetItemParam(int i)
         it = itemTblE;
         break;
     }
+
     return &it[low];
 }
 
@@ -2709,6 +2998,7 @@ ccEquipmentParam* ccGetEquipParam(int type, int i)
         eq = &equipmentWeapon6Tbl[i];
         break;
     }
+
     return eq;
 }
 
@@ -2745,6 +3035,7 @@ ccEquipmentParam* ccGetJobWeaponParam(int job, int i)
         ep = &equipmentWeapon6Tbl[i];
         break;
     }
+
     return ep;
 }
 
@@ -2772,6 +3063,7 @@ int ccGetJobWeaponCategory(int job)
         wt = 5;
         break;
     }
+
     return wt;
 }
 
@@ -2831,6 +3123,7 @@ void ccExpDistributor(short lv)
                 else if (dlv > 10) {
                     dlv = 10;
                 }
+
                 exp = expCalcTbl[10 + dlv];
                 AddExperience(pc->base, exp);
                 sceVu0CopyVector(pos, pc->pos);
@@ -2849,6 +3142,7 @@ void ccExpDistributor(short lv)
                 else if (dlv > 10) {
                     dlv = 10;
                 }
+
                 exp = expCalcTbl[10 + dlv];
                 exp = exp * 60 / 100;
                 sp->base.exp = sp->base.exp + exp;
@@ -2867,9 +3161,11 @@ void ccHitMarkDisp(ccChar* v, ccChar* p)
     if (!v || !ccCheckTarget(v)) {
         return;
     }
+
     if (!p || !ccCheckTarget(p)) {
         return;
     }
+
     sceVu0CopyVector(a, v->pos);
     a[2] += 0.5f * v->base->height;
     sceVu0CopyVector(b, p->pos);
@@ -2895,6 +3191,7 @@ void ccHitMarkDisp(ccChar* v, ccChar* p)
         sceVu0SubVector(b, b, a);
         rot[2] = DEG2RAD(RAD2DEG(atan2f(b[1], b[0])) + 0x4000);
     }
+
     effHitRing(pos, rot);
     if (v == p) {
         sceVu0CopyVector(b, v->dirc);
@@ -2912,6 +3209,7 @@ void ccHitMarkDisp(ccChar* v, ccChar* p)
     else {
         rot[2] = DEG2RAD(RAD2DEG(atan2f(b[1], b[0])) - 0x8000);
     }
+
     rot[0] = DEG2RAD(-0x1000);
     effHitPhoton(pos, rot);
 }
@@ -2925,6 +3223,7 @@ int ccCheckConditionSkillSuccess(ccChar* t, int s)
     if (ccCheckTarget(t) == 0) {
         return 0;
     }
+
     ret = 1;
     charType = t->base->type;
     if (charType & 7) {
@@ -2939,6 +3238,7 @@ int ccCheckConditionSkillSuccess(ccChar* t, int s)
     else {
         return 0;
     }
+
     if ((unsigned int)(s - 156) <= 2 || (unsigned int)(s - 163) <= 2 || (unsigned int)(s - 169) <= 4 || s == 174) {
         if (tot->body >= 1000) {
             ret = 0;
@@ -2947,6 +3247,7 @@ int ccCheckConditionSkillSuccess(ccChar* t, int s)
             ret = 0;
         }
     }
+
     if ((unsigned int)(s - 159) <= 3 || (unsigned int)(s - 166) <= 1 || s == 168) {
         if (tot->spirit >= 1000) {
             ret = 0;
@@ -2955,6 +3256,7 @@ int ccCheckConditionSkillSuccess(ccChar* t, int s)
             ret = 0;
         }
     }
+
     return ret;
 }
 
@@ -2982,6 +3284,7 @@ void ccSetLevelParam(ccSpcParam* p, int lvs)
         else if (elm->tolerance.spirit < 0) {
             elm->tolerance.spirit = 0;
         }
+
         elm->tolerance.body += tbl->tolerance.body * lv;
         if (elm->tolerance.body > 999) {
             elm->tolerance.body = 999;
@@ -2989,6 +3292,7 @@ void ccSetLevelParam(ccSpcParam* p, int lvs)
         else if (elm->tolerance.body < 0) {
             elm->tolerance.body = 0;
         }
+
         p->maxHP += tbl->maxHP * lv;
         p->maxSP += tbl->maxSP * lv;
     }
@@ -3000,6 +3304,7 @@ void ccSetLevelParam(ccSpcParam* p, int lvs)
                 base->level = 1;
                 break;
             }
+
             ba.pAtk = -tbl->battleAbility.pAtk;
             ba.pDef = -tbl->battleAbility.pDef;
             ba.pHit = -tbl->battleAbility.pHit;
@@ -3023,17 +3328,22 @@ void ccSetLevelParam(ccSpcParam* p, int lvs)
             p->maxSP -= tbl->maxSP;
         }
     }
+
     if (p->maxHP <= 0) {
         p->maxHP = 1;
     }
+
     if (p->maxHP > 9999) {
         p->maxHP = 9999;
     }
+
     if (p->maxSP <= 0) {
         p->maxSP = 1;
     }
+
     if (p->maxSP > 999) {
         p->maxSP = 999;
     }
+
     base->level = lvs;
 }

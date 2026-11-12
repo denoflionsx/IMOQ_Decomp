@@ -14,5 +14,6 @@ int _fwalk(struct _reent* ptr, int (*function)(struct __sFILE*))
             }
         }
     }
+
     return ret;
 }

@@ -46,10 +46,12 @@ int ccCmpChunkPathName(const char* cpath, const char* cname, ccChunkIndex* index
             }
             break;
         }
+
         if (((u32*)cpath)[1] == ((u32*)s1)[1] && ((u64*)cpath)[1] == ((u64*)s1)[1] && ((u64*)cpath)[2] == ((u64*)s1)[2] && ((u64*)cpath)[3] == ((u64*)s1)[3]) {
             return 1;
         }
     }
+
     return 0;
 }
 
@@ -63,14 +65,18 @@ void ccSetSearchChunkName(ccSearchChunkName& tmp, const char* name)
         if (name[i] == '?' || name[i] == '*') {
             f = 1;
         }
+
         if (name[i] == 0) {
             break;
         }
+
         tmp.name[i] = name[i];
     }
+
     for (; i < sizeof(tmp.name); i++) {
         tmp.name[i] = 0;
     }
+
     tmp.flag = f != 0;
 }
 
@@ -84,8 +90,10 @@ ccChunkIndex* ccGetExternalIndex(const ccChunkIndex* index)
         if (coordChunk == 0 || coordChunk == (ccCoordChunk*)4) {
             return 0;
         }
+
         index = coordChunk->index;
     }
+
     return (ccChunkIndex*)index;
 }
 
@@ -111,12 +119,14 @@ ccChunkIndex* ccMatchIndex(const ccSearchChunkName& match, const ccChunkIndex* i
             return 0;
         }
     }
+
     if (match.flag) {
         f = ccMatchStr(index->name, match.name);
     }
     else {
         f = ccCmpChunkName(index->name, match.name);
     }
+
     return f ? (ccChunkIndex*)index : 0;
 }
 
@@ -125,6 +135,7 @@ static inline void Grow_Search_Table_Capacity(u16& capacity)
     if (capacity >= 0x8000) {
         ccHalt();
     }
+
     capacity *= 2;
 }
 
@@ -133,9 +144,11 @@ template <class Entry> static inline void Reset_Search_Table(Entry*& table, u16&
     if (table) {
         delete[] table;
     }
+
     if (requested_size == 0) {
         requested_size = 64;
     }
+
     table = new Entry[requested_size];
     capacity = requested_size;
     count = 0;
@@ -156,15 +169,18 @@ void ccChunkSearchResult::SetTbl(ccChunkBasis* data)
             return;
         }
     }
+
     if (num == tblSize) {
         Grow_Search_Table_Capacity(tblSize);
         newTbl = new ccChunkSearchTbl[tblSize];
         for (i = 0; i < num; i++) {
             newTbl[i] = tbl[i];
         }
+
         delete[] tbl;
         tbl = newTbl;
     }
+
     tbl[num++].adrs = data;
 }
 
@@ -183,15 +199,18 @@ void ccSubstSearchResult::SetTbl(void* data, unsigned short ccstag)
             return;
         }
     }
+
     if (num == tblSize) {
         Grow_Search_Table_Capacity(tblSize);
         newTbl = new ccSubstSearchTbl[tblSize];
         for (i = 0; i < num; i++) {
             newTbl[i] = tbl[i];
         }
+
         delete[] tbl;
         tbl = newTbl;
     }
+
     tbl[num].adrs = data;
     tbl[num++].ccstag = ccstag;
 }
@@ -280,9 +299,11 @@ static char* ccMatchStr2(const char* sp, const char* p0, const char* p1, int f)
                 if (*c0 != *c1 && *c1 != '?') {
                     goto mismatch;
                 }
+
                 c1++;
                 c0++;
             }
+
             return c0;
         }
     mismatch:
@@ -290,6 +311,7 @@ static char* ccMatchStr2(const char* sp, const char* p0, const char* p1, int f)
             return 0;
         }
     }
+
     return 0;
 }
 
@@ -303,25 +325,31 @@ int ccMatchStr(const char* sp, const char* p0)
     if (*p0 == 0) {
         return 1;
     }
+
     for (;;) {
         if (*p0 == 0) {
             if (f == 1 || *sp == 0) {
                 return 1;
             }
+
             return 0;
         }
+
         if (*p0 == '*') {
             f = 1;
             p0++;
             continue;
         }
+
         p1 = (char*)p0;
         while (*p1 != 0 && *p1 != '*') {
             p1++;
         }
+
         if ((sp = ccMatchStr2(sp, p0, p1, f)) == 0) {
             return 0;
         }
+
         p0 = p1;
         f = 0;
     }

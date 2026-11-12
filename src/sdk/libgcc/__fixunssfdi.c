@@ -7,6 +7,7 @@ unsigned long long __fixunssfdi(float original_a)
     if (a < 0) {
         return 0;
     }
+
     b = a / 4294967296.0;
     v = (unsigned int)b;
     v <<= 32;
@@ -17,5 +18,6 @@ unsigned long long __fixunssfdi(float original_a)
     else {
         v += (unsigned int)a;
     }
+
     return v;
 }

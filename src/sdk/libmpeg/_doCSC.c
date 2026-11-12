@@ -56,6 +56,7 @@ static void _doCSC(MpegDecoder* decoder, unsigned int addr, int n)
 
     while (*IPU_CTRL < 0) {
     }
+
     DIntr();
     *D3_MADR = addr & 0x0FFFFFFF;
     *D3_QWC = n << 6;
@@ -66,6 +67,7 @@ static void _doCSC(MpegDecoder* decoder, unsigned int addr, int n)
     _dispatchMpegCallback(decoder->mpeg, &buf);
     while ((*D3_CHCR >> 8) & 1) {
     }
+
     while (*IPU_CTRL < 0) {
     }
 }
@@ -78,6 +80,7 @@ static int _ch3dmaCSC(int channel, CscDma* data)
         data->error = 1;
         return 0;
     }
+
     if (data->count < data->chunks - 1) {
         DIntr();
         *D3_MADR = data->addr;
@@ -96,6 +99,7 @@ static int _ch3dmaCSC(int channel, CscDma* data)
         EIntr();
         *IPU_CMD = data->rest | 0x70000000;
     }
+
     __asm__ volatile("sync\n\tei" : : : "memory");
     return 0;
 }
@@ -114,6 +118,7 @@ static void _doCSC2(MpegDecoder* decoder, unsigned int addr, int n)
     data.count = 0;
     while (*IPU_CTRL < 0) {
     }
+
     id = AddDmacHandler2(3, _ch3dmaCSC, 0, &data);
     *D_STAT = 8;
     EnableDmac(3);
@@ -127,11 +132,14 @@ static void _doCSC2(MpegDecoder* decoder, unsigned int addr, int n)
     _dispatchMpegCallback(decoder->mpeg, &buf);
     while (data.count < data.chunks) {
     }
+
     if (data.error) {
         _Error(decoder, "CSC handler error\n");
     }
+
     while (*IPU_CTRL < 0) {
     }
+
     DisableDmac(3);
     RemoveDmacHandler(3, id);
 }
@@ -142,6 +150,7 @@ static int _ch4dma(int channel, StoreDma* data)
     if (data->qwc == 0) {
         return 1;
     }
+
     if (data->qwc > 0xFFFF) {
         DIntr();
         *D4_MADR = data->addr;
@@ -159,6 +168,7 @@ static int _ch4dma(int channel, StoreDma* data)
         EIntr();
         data->qwc = 0;
     }
+
     return 0;
 }
 
@@ -177,11 +187,14 @@ void _csc_storeRefImage(MpegDecoder* decoder, RefImage* image)
     if (*IPU_CTRL & 0x4000) {
         *IPU_CTRL = 0x40000000;
     }
+
     while (*IPU_CTRL < 0) {
     }
+
     _sendIpuCommand(decoder, 0);
     while (*IPU_CTRL < 0) {
     }
+
     addr = image->addr & 0x0FFFFFFF;
     qwc = n * 24;
     data.qwc = qwc;
@@ -203,6 +216,7 @@ void _csc_storeRefImage(MpegDecoder* decoder, RefImage* image)
         else {
             _doCSC2(decoder, decoder->imageBuff, n);
         }
+
         DisableDmac(4);
         RemoveDmacHandler(4, hid);
     }
@@ -220,6 +234,7 @@ void _csc_storeRefImage(MpegDecoder* decoder, RefImage* image)
             _doCSC2(decoder, decoder->imageBuff, n);
         }
     }
+
     buf.type = sceMpegCbRestartDMA;
     _dispatchMpegCallback(decoder->mpeg, &buf);
 }

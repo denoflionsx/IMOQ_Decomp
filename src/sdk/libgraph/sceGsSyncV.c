@@ -23,5 +23,6 @@ int sceGsSyncV(int mode)
             return (int)field;
         }
     }
+
     return 1;
 }

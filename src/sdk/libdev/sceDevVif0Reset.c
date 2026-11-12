@@ -53,15 +53,18 @@ int sceDevVif0Pause(int mode)
     if (status == 0) {
         return 0;
     }
+
     if (status == 1) {
         return 0;
     }
+
     if (mode == 0) {
         *VIF0_FBRST = 2;
     }
     else if (mode == 1) {
         *VIF0_FBRST = 4;
     }
+
     return 1;
 }
 
@@ -70,6 +73,7 @@ int sceDevVif0Continue(void)
     if (sceDevVif0Sync() != 1) {
         return 0;
     }
+
     *VIF0_FBRST = 8;
     return 1;
 }
@@ -94,12 +98,15 @@ int sceDevVif0Sync(void)
     if (!(status & 3)) {
         return 0;
     }
+
     if (status & 0x700) {
         return 1;
     }
+
     if (status & 0xC) {
         return 2;
     }
+
     return status & 0x3000 ? 3 : 4;
 }
 
@@ -110,6 +117,7 @@ int sceDevVif0GetCnd(Vif0Condition* cnd)
     if ((unsigned int)sceDevVif0Sync() >= 2) {
         return 0;
     }
+
     cnd->r[0] = *VIF0_R0;
     cnd->r[1] = *VIF0_R1;
     cnd->r[2] = *VIF0_R2;
@@ -140,8 +148,10 @@ int sceDevVif0PutFifo(const u_long128* src, int qwc)
         if (*VIF0_STAT & 0x10000000) {
             return written;
         }
+
         *VIF0_FIFO = *src++;
         written++;
     }
+
     return written;
 }

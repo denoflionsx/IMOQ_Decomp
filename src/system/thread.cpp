@@ -30,6 +30,7 @@ ccTscb::ccTscb(int s)
     if (s < 0x800) {
         s = 0x800;
     }
+
     stack = (char*)ccMalloc(size = s + 0x400);
 }
 
@@ -54,6 +55,7 @@ void ccTscb::GoThread(void (*func)(void*), int pri)
     else {
         sr = 1;
     }
+
     ccSys->spadAdrs = (unsigned int)t;
 }
 
@@ -62,6 +64,7 @@ void ccTscb::Breath(int cnt)
     while (cnt--) {
         Sleep();
     }
+
     while (sleep || del) {
         Sleep();
     }
@@ -85,6 +88,7 @@ void ccDeleteThread(ccTscb* tscb)
     if (!(tscb->mask & 1) && !tscb->del) {
         tscb->del = 1;
     }
+
     if (tscb->tid == GetThreadId() && !(tscb->mask & 1)) {
         tscb->Sleep();
     }
@@ -100,10 +104,12 @@ void ccDeleteAllThread()
         if (!tscb) {
             break;
         }
+
         if (!(tscb->mask & 1) && !tscb->del) {
             tscb->del = 1;
         }
     }
+
     tscb = ccCheckThreadMoving(GetThreadId());
     if (!(tscb->mask & 1)) {
         tscb->Sleep();
@@ -115,6 +121,7 @@ void ccSleepThread(ccTscb* tscb)
     if (!(tscb->mask & 2)) {
         tscb->sleep++;
     }
+
     if (tscb->tid == GetThreadId() && !(tscb->mask & 2)) {
         tscb->Sleep();
     }
@@ -130,10 +137,12 @@ void ccSleepAllThread()
         if (!tscb) {
             break;
         }
+
         if (!(tscb->mask & 2)) {
             tscb->sleep++;
         }
     }
+
     tscb = ccCheckThreadMoving(GetThreadId());
     if (!(tscb->mask & 2)) {
         tscb->Sleep();
@@ -150,12 +159,14 @@ void ccSleepNoSleepThread(int mask, int compel)
         if (!tscb) {
             break;
         }
+
         if (!(mask & tscb->mask)) {
             if (!tscb->sleep || compel) {
                 tscb->sleep++;
             }
         }
     }
+
     tscb = ccCheckThreadMoving(GetThreadId());
     if (!(tscb->mask & 2)) {
         tscb->Sleep();
@@ -179,6 +190,7 @@ void ccWakeAllThread()
         if (!tscb) {
             break;
         }
+
         if (tscb->sleep) {
             tscb->sleep--;
         }
@@ -197,6 +209,7 @@ void ccBreathThread(int cnt)
             return;
         }
     }
+
     tscb->Sleep();
 }
 
@@ -214,6 +227,7 @@ ccTscb* ccCheckThreadMoving(int tid)
             }
         }
     }
+
     return ret;
 }
 
@@ -231,6 +245,7 @@ ccTscb* ccCheckThreadMovingName(char* n)
             }
         }
     }
+
     return ret;
 }
 
@@ -258,14 +273,17 @@ void ccThControl(void*)
             if (!tscb) {
                 break;
             }
+
             if (tscb->sr) {
                 tscb->sr = 0;
                 StartThread(tscb->tid, tscb);
                 continue;
             }
+
             if (tscb->del) {
                 tscb->del++;
             }
+
             if (tscb->del != 0) {
                 if (tscb->del == 2) {
                     if (tscb->funcI) {
@@ -277,19 +295,24 @@ void ccThControl(void*)
                     if (tscb == tscbEnd->link) {
                         tscbEnd->link = prev;
                     }
+
                     if (tscb->func) {
                         tscb->func(tscb->tmng);
                     }
+
                     delete tscb;
                     tscb = prev;
                 }
+
                 continue;
             }
+
             if (tscb->mask & 8) {
                 tscb->mask &= ~8;
                 ResumeThread(tscb->tid);
                 continue;
             }
+
             if (tscb->sleep == 0 && (tscb->mask & 0x20)) {
                 WakeupThread(tscb->tid);
             }

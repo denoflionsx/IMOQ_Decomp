@@ -18,6 +18,7 @@ char* _setlocale_r(struct _reent* ptr, int category, const char* locale)
             return 0;
         }
     }
+
     return "C";
 }
 

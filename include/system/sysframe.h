@@ -48,6 +48,7 @@ inline unsigned int ccGetTexTransSize(unsigned char psm, unsigned short w, unsig
         bsize = 4;
         break;
     }
+
     return (w * h * bsize + 127) >> 7;
 }
 

@@ -169,6 +169,7 @@ int sceMpegCreate(sceMpeg* mp, unsigned char* work_area, int work_area_size)
         _Error(p, "The size of work area is too small");
         return 0;
     }
+
     heap = &p->heap;
     mp->sys = p;
     _alalcInit(heap, (unsigned int)(p + 1), size - sizeof(MpegDecoder));
@@ -237,6 +238,7 @@ int sceMpegCreate(sceMpeg* mp, unsigned char* work_area, int work_area_size)
     p->unk_854 = 0;
     p->unk_84C = 0;
     p->refBlockp = 0x70003600;
+
     // No return value on success
 }
 
@@ -350,26 +352,32 @@ int sceMpegClearRefBuff(sceMpeg* mp)
     if (forwFrame != 0) {
         forwFrame->valid = 0;
     }
+
     forwTop = p->forwTop;
     if (forwTop != 0) {
         forwTop->valid = 0;
     }
+
     forwBot = p->forwBot;
     if (forwBot != 0) {
         forwBot->valid = 0;
     }
+
     backFrame = p->backFrame;
     if (backFrame != 0) {
         backFrame->valid = 0;
     }
+
     backTop = p->backTop;
     if (backTop != 0) {
         backTop->valid = 0;
     }
+
     backBot = p->backBot;
     if (backBot != 0) {
         backBot->valid = 0;
     }
+
     return 1;
 }
 
@@ -402,6 +410,7 @@ int _dispatchMpegCallback(sceMpeg* mp, sceMpegCbData* data)
             }
         }
     }
+
     return result;
 }
 
@@ -505,6 +514,7 @@ unsigned int _alalcAlloc(MpegDecoder* p, MpegHeap* heap, unsigned int size, unsi
         heap->cur = end;
         return addr;
     }
+
     _Error(p, "work area size is too small");
     return 0;
 }
@@ -526,6 +536,7 @@ static int _getpic(sceMpeg* mp)
         _Error1(p, "image buffer needs to be aligned to 64byte boundary(0x%08x)", addr);
         return -1;
     }
+
     p->isOutputPicture = 0;
     while (!p->isOutputPicture && !p->isEnd) {
         if (ret != -1) {
@@ -533,6 +544,7 @@ static int _getpic(sceMpeg* mp)
                 code = _nextHeader(p);
             } while (code && p->picture_structure != p->picStructure && p->isMpeg2);
         }
+
         switch (code) {
         case 0:
             _sceMpegFlush(mp);
@@ -556,6 +568,7 @@ static int _getpic(sceMpeg* mp)
             break;
         }
     }
+
     return 1;
 }
 
@@ -574,11 +587,13 @@ static int _decodeOrSkipFrame(sceMpeg* mp, int count, int limit)
             mp->frameCount = 0;
             p->outState = 1;
         }
+
         ok = _updateRefImage(p, 0);
         decoded = 0;
         if (ok != 0) {
             decoded = _decPicture(p) != 0;
         }
+
         ret = decoded;
     }
     else {
@@ -586,15 +601,18 @@ static int _decodeOrSkipFrame(sceMpeg* mp, int count, int limit)
         ret = _updateRefImage(p, 0);
         _dispatchMpegCbNodata(mp);
     }
+
     _outputFrame(p, p->frame, p->refCount);
     if ((p->picture_structure != 3) && (skip == 0)) {
         p->isSecondField = p->isSecondField == 0;
     }
+
     mp->frameCount = p->frame - p->frameBase;
     if (p->isSecondField == 0) {
         p->frame += 1;
         p->refCount += 1;
     }
+
     return ret;
 }
 
@@ -603,6 +621,7 @@ static int _decodeOrSkip(sceMpeg* mp, int count, int limit)
     if (((MpegDecoder*)mp->sys)->picture_structure != 3) {
         return _decodeOrSkipField(mp, count, limit);
     }
+
     return _decodeOrSkipFrame(mp, count, limit);
 }
 
@@ -620,36 +639,44 @@ static int _decodeOrSkipField(sceMpeg* mp, int count, int limit)
     if ((limit == -1) || (count < limit)) {
         decode = 1;
     }
+
     if (p->outState == 0) {
         mp->frameCount = 0;
         p->outState = 1;
     }
+
     if ((_updateRefImage(p, 0) != 0) && (decode != 0)) {
         _decPicture(p);
     }
+
     p->isSecondField = 1;
     if (_nextHeader(p) == 0) {
         _sceMpegFlush(mp);
         p->isEnd = 1;
         return 0;
     }
+
     want = 2;
     if (p->picStructure != 1) {
         want = 1;
     }
+
     if (p->picture_structure != want) {
         return -1;
     }
+
     ret = 0;
     ok = 0;
     if (_updateRefImage(p, 1) != 0) {
         ok = 1;
     }
+
     if ((ok != 0) && (decode != 0)) {
         if (_decPicture(p) != 0) {
             ret = 1;
         }
     }
+
     _outputFrame(p, p->frame, p->refCount);
     p->isSecondField = 0;
     mp->frameCount = p->frame - p->frameBase;
@@ -658,6 +685,7 @@ static int _decodeOrSkipField(sceMpeg* mp, int count, int limit)
     if (decode == 0) {
         _dispatchMpegCbNodata(mp);
     }
+
     return ret;
 }
 
@@ -676,5 +704,6 @@ int _sceMpegFlush(sceMpeg* mp)
             p->refCount = 0;
         }
     }
+
     return ret;
 }

@@ -156,9 +156,11 @@ ccBossAfterImageEx* ccBossAfterImageManager::EntryAfterImageAnm(ccAnm* a, ENTRYA
             break;
         }
     }
+
     if (newImage == -1) {
         return 0;
     }
+
     if (eai) {
         img->Init(a, p, d, eai, 0);
     }
@@ -180,6 +182,7 @@ ccBossAfterImageEx* ccBossAfterImageManager::EntryAfterImageAnm(ccAnm* a, ENTRYA
         t.transSpd = -0.0125f;
         img->Init(a, p, d, &t, 0);
     }
+
     return img;
 }
 
@@ -231,9 +234,11 @@ void ccBossAfterImageEx::Init(ccAnm* l_anm, float* p, float* d, ENTRYAFTERIMAGE_
             _AnimateFrame__5ccAnmFUi(anm, (l_anm->anmChunk->frameMax - 1) << 8);
         }
     }
+
     if (m_mngr->blendType != -1) {
         anm->SetBlendType(m_mngr->blendType);
     }
+
     m_preDrawCB = m_mngr->m_setPreDrawCB;
     m_eai = *eai;
     sceVu0CopyVector(m_pos, p);
@@ -242,6 +247,7 @@ void ccBossAfterImageEx::Init(ccAnm* l_anm, float* p, float* d, ENTRYAFTERIMAGE_
     if (eai->scaleTime <= 0.0f) {
         m_scale[0] = m_scale[1] = m_scale[2] = 1.0f;
     }
+
     SetMatrix_PosRotZYXScale(p, d, m_scale);
 }
 
@@ -284,6 +290,7 @@ int ccBossAfterImageEx::Draw()
     if (!m_bDrawing) {
         return 0;
     }
+
     eai = &m_eai;
     color = eai->color;
     maxFrame = eai->maxFrame;
@@ -298,24 +305,29 @@ int ccBossAfterImageEx::Draw()
     if (maxFrame <= 0.0f) {
         maxFrame = 0.0f;
     }
+
     if (colorSpd != 0.0f) {
         colorAlpha += colorSpd;
         if (colorAlpha < 0.0f) {
             colorAlpha = 0.0f;
         }
+
         if (colorAlpha > 100.0f) {
             colorAlpha = 100.0f;
         }
     }
+
     transparency += transSpd;
     if (transparency <= 0.0f) {
         transparency = 0.0f;
         m_bDrawing = 0;
     }
+
     if (transparency >= 1.0f) {
         transparency = 1.0f;
         m_bDrawing = 0;
     }
+
     if (scaleTime > 0.0f) {
         sceVu0SubVector(sv, es, ss);
         sceVu0ScaleVector(sv, sv, 1.0f / scaleTime);
@@ -326,11 +338,14 @@ int ccBossAfterImageEx::Draw()
                 s[i] = es[i];
             }
         }
+
         sceVu0CopyVector(m_scale, s);
     }
+
     if (color != -1) {
         ccDrawEnv::active->SetFogBlend(colorAlpha, color);
     }
+
     mngr = m_mngr;
     SetShadowPacket(worldman->shadow);
     ccDrawEnv::active->shadowLength = mngr->m_shadowLength;
@@ -341,10 +356,12 @@ int ccBossAfterImageEx::Draw()
     if (m_preDrawCB) {
         m_preDrawCB(anm);
     }
+
     anm->Draw();
     if (color != -1) {
         ccDrawEnv::active->ResetFogBlend();
     }
+
     eai->maxFrame = maxFrame;
     eai->colorAlpha = colorAlpha;
     eai->transparency = transparency;
@@ -381,6 +398,7 @@ ccBoss::ccBoss()
         slaveNum[i] = 0;
         slaveCtrl[i] = 0;
     }
+
     affectFunc = bossAffectFunc;
     m_bUseAfterImage = 0;
     useBossEffect = 0;
@@ -415,11 +433,13 @@ ccBoss::~ccBoss()
         delete stageLayer;
         delete scStageFade;
     }
+
     if (bossCam) {
         delete bossCam;
         bossCam = 0;
         ccIBossEff::cmn_bossCam = 0;
     }
+
     UnlockPlayer();
     ReleaseAfterImage();
 }
@@ -446,11 +466,13 @@ void ccBoss::Main()
                 stopCount = 0;
                 stop = 0;
             }
+
             moveSpd = 0.0f;
         }
         else {
             stopCount = 0;
         }
+
         Think();
         Action();
         if (lockPlayer) {
@@ -460,11 +482,13 @@ void ccBoss::Main()
                     ch->EntryAffect(this, 5, 0x7FFF, 0, 0);
                 }
             }
+
             if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
                 SetForbid(1, ccMenu);
                 if (bReserveForbidChatExcept) {
                     ccMenu->forbidChatExcept = 1;
                 }
+
                 bReserveForbidMenu = 0;
                 bReserveForbidChatExcept = 0;
             }
@@ -475,18 +499,22 @@ void ccBoss::Main()
             bReserveForbidMenu = 0;
             bReserveForbidChatExcept = 0;
         }
+
         Move();
         if (bossCam && bossCamSW) {
             bossCam->CamMain();
         }
+
         if (stageSW) {
             DrawStageEffect();
         }
+
         if (drawSW) {
             PreDrawAnm();
             Draw();
             DrawAfterImages();
         }
+
         Slave();
         condition.hold = 0;
     }
@@ -502,6 +530,7 @@ void ccBoss::Move()
         posP[0] += spd * sinf(moveDirc);
         posP[1] -= spd * cosf(moveDirc);
     }
+
     sceVu0AddVector(posP, posP, moveVector);
     ccTransPosP2W(pos, posP);
     bodyHit.SetHitSW(bodyHitSW);
@@ -562,6 +591,7 @@ void ccBoss::Affect()
                     else {
                         hp -= p0;
                     }
+
                     if (hp <= 0) {
                         hp = 0;
                         ccClearSpcCondition();
@@ -571,6 +601,7 @@ void ccBoss::Affect()
                     else if (affectType == 1) {
                         ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 4);
                     }
+
                     HP = hp;
                 }
             }
@@ -582,6 +613,7 @@ void ccBoss::Affect()
             if (hp > mhp) {
                 hp = mhp;
             }
+
             HP = hp;
             break;
         case 13:
@@ -619,6 +651,7 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
 
     _index = index;
     pattern = patTbl[index++];
+
     // FAKEMATCH: unread
     an = 0;
     af = 1;
@@ -628,6 +661,7 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
         pattern = patTbl[0];
         index = 1;
     }
+
     patNum = pattern;
     switch (pattern) {
     case 2: {
@@ -641,6 +675,7 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
                 st = 30;
             }
         }
+
         m_stopTime = st;
         m_stopCounter = 0;
         if (!CheckEpitaph()) {
@@ -703,14 +738,17 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
                 ExecPattern(2, 30, 0, 0);
                 return _index;
             }
+
             CalcTargetInfo();
         }
+
         if (pattern == 9) {
             target = targetChar;
         }
         else {
             target = this;
         }
+
         ccItemSkillRequest(this, target, id, 0);
         ExecPattern(2, 30, 0, 0);
         break;
@@ -732,6 +770,7 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
                 }
             }
         }
+
         {
             int i;
             ccChar* ch;
@@ -743,9 +782,11 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
                 }
             }
         }
+
         if (ccCheckTarget(lastChar) && !lastChar->condition.dead) {
             ccItemSkillRequest(this, lastChar, id, 1);
         }
+
         ExecPattern(2, -2, 0, 0);
         break;
     }
@@ -758,6 +799,7 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
         }
         break;
     }
+
     return index;
 }
 
@@ -781,6 +823,7 @@ void ccBoss::ChangeNextPattern()
     if (tbl[patIndex] == -1) {
         patIndex = 0;
     }
+
     moveSpd = 0.0f;
     ClearVector(moveVector);
     if (!CheckEpitaph()) {
@@ -789,6 +832,7 @@ void ccBoss::ChangeNextPattern()
     else {
         ChangeAction(12, 3, 4);
     }
+
     patIndex = ExecPatternIndex(tbl, patIndex);
 }
 
@@ -816,6 +860,7 @@ void ccBoss::ChangeAction(short n, short forbid, int af)
         chg = 1;
         break;
     }
+
     if (chg) {
         actNum = n;
         actProccess = 0;
@@ -878,6 +923,7 @@ void ccBoss::Draw()
             affectColorRate = 0;
             affectColor = 0;
         }
+
         ccDrawEnv::active->SetFogBlend(affectColorRate, affectColor);
     }
     else {
@@ -904,6 +950,7 @@ void ccBoss::Draw()
                 break;
             }
         }
+
         if (conditionColor) {
             conditionColorRate += conditionColorCnt;
             if (conditionColorRate >= 60) {
@@ -914,9 +961,11 @@ void ccBoss::Draw()
                 conditionColorRate = 0;
                 conditionColorCnt = 12;
             }
+
             ccDrawEnv::active->SetFogBlend(conditionColorRate, conditionColor);
         }
     }
+
     near = 0;
     if (transDist && checkCameraType() != 1) {
         if (game->area == 0) {
@@ -925,6 +974,7 @@ void ccBoss::Draw()
         else {
             rate = ccGetCameraTransparency(pos, base->width, base->height, 7000.0f, 600.0f, near);
         }
+
         transparency = setTransparency * rate;
         if (near) {
             SetShadowAlpha(ccDrawEnv::active, setTransparency);
@@ -937,6 +987,7 @@ void ccBoss::Draw()
         transparency = setTransparency;
         SetShadowAlpha(ccDrawEnv::active, setTransparency);
     }
+
     anm->localtp = transparency;
     if (!(transparency < 0.05f) || near) {
         ccDrawEnv::active->shadowLength = base->height + 2.0f * base->height;
@@ -955,6 +1006,7 @@ void ccBoss::Draw()
             anm->Draw();
         }
     }
+
     ResetShadowAlpha(ccDrawEnv::active, 0x80);
     ccDrawEnv::active->ResetFogBlend();
     worldman->SetActiveLayer(0);
@@ -971,6 +1023,7 @@ void ccBoss::DrawParts(ccAnm* pa, int cf)
             ccDrawEnv::active->SetFogBlend(conditionColorRate, conditionColor);
         }
     }
+
     pa->Draw();
     ccDrawEnv::active->ResetFogBlend();
     worldman->SetActiveLayer(0);
@@ -1032,6 +1085,7 @@ ccBossAfterImageEx* ccBoss::EntryAfterImage(ENTRYAFTERIMAGE_T* eai)
     if (m_bUseAfterImage == 1) {
         return m_aiMngr.EntryAfterImageAnm(anm, eai, pos, dirc);
     }
+
     return 0;
 }
 
@@ -1054,6 +1108,7 @@ ccBossAfterImageEx* ccBoss::EntryAfterImageAnm(ccAnm* a, float* p, float* d, ENT
     if (m_bUseAfterImage == 1) {
         return m_aiMngr.EntryAfterImageAnm(a, eai, p, d);
     }
+
     return 0;
 }
 
@@ -1064,6 +1119,7 @@ int ccBoss::IsValidArea(float* _posP)
     float x;
     float y;
     sceVu0FVECTOR _pos;
+
     // FAKEMATCH: shared constant
     const float w = 3000.0f;
 
@@ -1075,6 +1131,7 @@ int ccBoss::IsValidArea(float* _posP)
     if (x < mx && y < my) {
         return 1;
     }
+
     return 0;
 }
 
@@ -1096,6 +1153,7 @@ void ccBoss::EntryCmndTarget()
             OnBodyHit();
             m_bBodyHitOnErase = 0;
         }
+
         m_bEraseTarget = 0;
     }
 }
@@ -1130,6 +1188,7 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
             pcnum++;
         }
     }
+
     if (pcnum == 1) {
         ccCondition* tcon = &pc->condition;
 
@@ -1139,9 +1198,11 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
             return 0;
         }
     }
+
     if (targetType == 0) {
         return ccSearchNearPerson(this, 3, 0, radius);
     }
+
     if (targetType == 1) {
         ccChar* ret;
         float dist0;
@@ -1163,6 +1224,7 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
                 }
             }
         }
+
         return ret;
     }
     else {
@@ -1184,6 +1246,7 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
                 pc = pc->cmndLink;
                 continue;
             }
+
             tba = &((ccSpcParam*)pc->personality)->real.battleAbility;
             cd = ConditionOf(pc);
             switch (targetType) {
@@ -1261,24 +1324,31 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
                 if (cd->curse) {
                     sn++;
                 }
+
                 if (cd->sleep) {
                     sn++;
                 }
+
                 if (cd->confusion) {
                     sn++;
                 }
+
                 if (cd->charm) {
                     sn++;
                 }
+
                 if (cd->poison) {
                     sn++;
                 }
+
                 if (cd->paralysis) {
                     sn++;
                 }
+
                 if (cd->speed && cd->speedValue < 1.0f) {
                     sn++;
                 }
+
                 if (sn > maxV) {
                     maxV = sn;
                     maxChar = pc;
@@ -1292,24 +1362,31 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
                 if (cd->curse) {
                     sn++;
                 }
+
                 if (cd->sleep) {
                     sn++;
                 }
+
                 if (cd->confusion) {
                     sn++;
                 }
+
                 if (cd->charm) {
                     sn++;
                 }
+
                 if (cd->poison) {
                     sn++;
                 }
+
                 if (cd->paralysis) {
                     sn++;
                 }
+
                 if (cd->speed && cd->speedValue < 1.0f) {
                     sn++;
                 }
+
                 if (sn > minV) {
                     minV = sn;
                     minChar = pc;
@@ -1317,8 +1394,10 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
                 break;
             }
             }
+
             pc = pc->cmndLink;
         }
+
         ret = 0;
         if (minChar) {
             ret = minChar;
@@ -1326,6 +1405,7 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
         else if (maxChar) {
             ret = maxChar;
         }
+
         if (ret && radius != 0.0f) {
             sceVu0FVECTOR tposP;
             sceVu0FVECTOR p;
@@ -1336,6 +1416,7 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
                 ret = 0;
             }
         }
+
         return ret;
     }
 }
@@ -1358,11 +1439,13 @@ void ccBoss::InitBossCamera(float height, float depth)
     if (bossCam) {
         delete bossCam;
     }
+
     bossCam = new ccBossCam(v, &pos);
     bossCamSW = 1;
     if (bossCam) {
         changeCamera(2);
     }
+
     ccIBossEff::cmn_bossCam = bossCam;
 }
 
@@ -1396,6 +1479,7 @@ int ccBoss::BeginStageEffect(int rgba, int t0, int t1, int t2)
         bStageEffFlag = 1;
         return scStageFade->EntryFlash3(t0, t1, t2, rgba, 0.0f, 0.0f, 512.0f, 384.0f);
     }
+
     return -1;
 }
 
@@ -1404,6 +1488,7 @@ int ccBoss::CheckStageEffect(int id)
     if (id < 0 || id >= 4) {
         return 0;
     }
+
     return scStageFade->CheckFade(id);
 }
 
@@ -1416,6 +1501,7 @@ void ccBoss::EndStageEffect(int& id, int rgba, int t)
                 bStageEffFlag = 0;
                 scStageFade->EntryFlash(t, rgba, 0.0f, 0.0f, 512.0f, 384.0f);
             }
+
             id = -1;
         }
     }
@@ -1490,8 +1576,10 @@ void ccBoss::OffBossCamera()
             cameraSetView(cv, 1);
             cameraSetRot(cr, 1);
         }
+
         changeCamera(1);
     }
+
     bossCamSW = 0;
 }
 
@@ -1520,6 +1608,7 @@ ccIBossEff* ccBoss::BeginDeadEffect(float dist, float height)
     if (bossID < 7 || bossID > 9) {
         ccSqFade(0, 0, 30, 3);
     }
+
     return ccGetBossEffAdrs(ccBossEffDeadCreate(pos, pos, 0));
 }
 
@@ -1564,6 +1653,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* sk
         ccSys->spadAdrs = (unsigned int)s;
         return 0;
     }
+
     rType = skillParam->type;
     halfDmgFlag = rType & 0x8000;
     range = skillParam->targetRange;
@@ -1573,6 +1663,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* sk
             return 0;
         }
     }
+
     if (range > 0.0f) {
         int i;
 
@@ -1590,6 +1681,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* sk
                     if (halfDmgFlag && target != cmnd) {
                         damage *= 0.5f;
                     }
+
                     cmnd->EntryAffect(attacker, 1, damage, 0, 0);
                     result++;
                 }
@@ -1613,6 +1705,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* sk
         target->EntryAffect(attacker, 1, damage, 0, 0);
         result = 1;
     }
+
     ccSys->spadAdrs = (unsigned int)s;
     return result;
 }
@@ -1638,6 +1731,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skill
         ccSys->spadAdrs = (unsigned int)s;
         return 0;
     }
+
     halfDmgFlag = skillParam->type & 0x8000;
     rType = skillParam->type & 0x2000;
     range = skillParam->targetRange;
@@ -1647,6 +1741,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skill
     else {
         ccTransPosW2P(s->pos0, tPos);
     }
+
     if (range > 0.0f) {
         int i;
 
@@ -1663,6 +1758,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skill
                     if (halfDmgFlag) {
                         damage *= 0.5f;
                     }
+
                     cmnd->EntryAffect(attacker, 1, damage, 0, 0);
                     result++;
                 }
@@ -1684,6 +1780,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skill
     else {
         result = 0;
     }
+
     ccSys->spadAdrs = (unsigned int)s;
     return result;
 }
@@ -1704,6 +1801,7 @@ int ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skillParam)
     if (bEraseCmnd) {
         attacker->EraseCmndTarget();
     }
+
     return result;
 }
 
@@ -1718,6 +1816,7 @@ static inline int ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillPar
     if (bEraseCmnd) {
         attacker->EraseCmndTarget();
     }
+
     return result;
 }
 

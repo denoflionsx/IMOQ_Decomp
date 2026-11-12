@@ -113,6 +113,7 @@ template <class InputIterator, class OutputIterator> inline OutputIterator copy(
     for (; first < last; ++first, ++result) {
         *result = *first;
     }
+
     return result;
 }
 
@@ -122,6 +123,7 @@ inline BidirectionalIterator2 copy_backward(BidirectionalIterator1 first, Bidire
     while (last > first) {
         *--result = *--last;
     }
+
     return result;
 }
 
@@ -130,6 +132,7 @@ template <class OutputIterator, class Size, class T> inline OutputIterator fill_
     for (; n > 0; --n, ++first) {
         *first = value;
     }
+
     return first;
 }
 
@@ -145,27 +148,33 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
     if (n == 0) {
         return;
     }
+
     if (n > 0x3FFFFFFF || size_ > 0x3FFFFFFF - n) {
         throw length_error("vector::insert length error");
     }
+
     newcap = capacity_;
     newsize = size_ + n;
     if (newsize <= newcap) {
         xp = &x;
         t1 = end() - position;
+
         // May alias an element being shifted
         if (end() - (t1 - n) <= xp && xp < end()) {
             xp += n;
         }
+
         if (t1) {
             copy_backward(position, end(), end() + n);
         }
+
         fill_n(position, n, *xp);
         size_ += n;
     }
     else {
         olddata = data_;
         pos = position - olddata;
+
         // FAKEMATCH: branch-likely
         asm {
             .set noreorder
@@ -176,9 +185,11 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
         }
         while (newsize > newcap) {
             newcap = newcap < 0x1FFFFFFF ? 2 * newcap : 0x3FFFFFFF;
+
             // FAKEMATCH: join nop
             asm { nop }
         }
+
         data_ = (T*)::operator new(newcap * sizeof(T));
         fill_n(data_ + pos, n, x);
         if (olddata) {
@@ -191,8 +202,10 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
                     *d++ = *first++;
                 }
             }
+
             ::operator delete(olddata);
         }
+
         size_ = newsize;
         capacity_ = newcap;
     }

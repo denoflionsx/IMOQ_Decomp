@@ -272,9 +272,11 @@ void ccRegisterInu()
                 }
             }
         }
+
         if (gp->level == 4) {
             ccRegisterNpc(0x9A);
         }
+
         switch (gp->level) {
         case 0:
             ccRegisterNpc(0x9A);
@@ -289,6 +291,7 @@ void ccRegisterInu()
             ccRegisterNpc(0x9D);
             break;
         }
+
         ccRegisterNpc(0xA);
         break;
     case 2:
@@ -307,9 +310,11 @@ void ccRegisterInu()
                 }
             }
         }
+
         if (gp->level == 4) {
             ccRegisterNpc(0x9A);
         }
+
         switch (gp->level) {
         case 0:
             ccRegisterNpc(0x9A);
@@ -324,6 +329,7 @@ void ccRegisterInu()
             ccRegisterNpc(0x9D);
             break;
         }
+
         ccRegisterNpc(0x10);
         break;
     case 3:
@@ -342,9 +348,11 @@ void ccRegisterInu()
                 }
             }
         }
+
         if (gp->level == 4) {
             ccRegisterNpc(0x9A);
         }
+
         switch (gp->level) {
         case 0:
             ccRegisterNpc(0x9A);
@@ -359,6 +367,7 @@ void ccRegisterInu()
             ccRegisterNpc(0x9D);
             break;
         }
+
         ccRegisterNpc(0x16);
         break;
     case 4:
@@ -377,9 +386,11 @@ void ccRegisterInu()
                 }
             }
         }
+
         if (gp->level == 4) {
             ccRegisterNpc(0x9A);
         }
+
         switch (gp->level) {
         case 0:
             ccRegisterNpc(0x9A);
@@ -394,6 +405,7 @@ void ccRegisterInu()
             ccRegisterNpc(0x9D);
             break;
         }
+
         ccRegisterNpc(0x1C);
         break;
     }
@@ -422,6 +434,7 @@ ccPGuso::ccPGuso(ccEntry* ent)
     else {
         affectFunc = dogAction2;
     }
+
     SetBaseParam(ccGetNpcParam(inuID));
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = 65.0f;
@@ -436,6 +449,7 @@ ccPGuso::ccPGuso(ccEntry* ent)
     else {
         anmTbl = pgAnmPtrAdult[(unsigned int)(inuID - 0x91)];
     }
+
     ccsc = ent->ccsc;
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
     ccscB = ccStream::GetCCSAdrs("cdogbodb");
@@ -479,6 +493,7 @@ ccPGuso::ccPGuso(ccEntry* ent)
         actNum = actNumOld = 9;
         pgScale = 1.0f;
     }
+
     camFlag = 0;
     delFlag = 0;
     scale[0] = pgScale;
@@ -508,6 +523,7 @@ ccPGuso::ccPGuso(ccEntry* ent)
         discNum = 3;
         break;
     }
+
     selFood = 0;
     testScale = 1.0f;
     pgPtr = this;
@@ -544,6 +560,7 @@ unsigned char ccPGuso::main()
             actProcess++;
             break;
         }
+
         ccSetDirc(&dirc[2], plDirc, 0x40);
         break;
     case 2:
@@ -552,9 +569,11 @@ unsigned char ccPGuso::main()
             if (anmNum) {
                 changeAnmPG(0, grow.level);
             }
+
             actProcess++;
             break;
         }
+
         ccSetDirc(&dirc[2], plDirc, 0x40);
         break;
     case 3:
@@ -567,6 +586,7 @@ unsigned char ccPGuso::main()
                 actNumOld = actNum;
                 break;
             }
+
             testDisp();
         }
         break;
@@ -576,10 +596,12 @@ unsigned char ccPGuso::main()
             if (actNum != actNumOld) {
                 changeAnmPG(0, grow.level);
             }
+
             actProcess++;
             actNumOld = actNum;
             break;
         }
+
         if (actCnt > 150) {
             actNum = 3;
             actProcess = 0;
@@ -607,9 +629,11 @@ unsigned char ccPGuso::main()
             else {
                 anmNow = anmB;
             }
+
             if (anmNow->frameNow == 110 || anmNow->frameNow == 115 || anmNow->frameNow == 120) {
                 burpEff();
             }
+
             if (anmNow->frameNow >= 130) {
                 actProcess = 3;
                 paramCalc();
@@ -629,6 +653,7 @@ unsigned char ccPGuso::main()
         case 4:
             break;
         }
+
         testDisp();
         break;
     case 7:
@@ -638,6 +663,7 @@ unsigned char ccPGuso::main()
         adultMain();
         return 0;
     }
+
     sceVu0CopyVector(bodyHit.pos, pos);
     if (bodyHit.CollisionDetection()) {
         sceVu0AddVector(pos, pos, bodyHit.offset);
@@ -650,6 +676,7 @@ unsigned char ccPGuso::main()
         bodyHitFlag = 0;
         bodyHitCnt = 0;
     }
+
     if (!evoflag) {
         worldman->SetActiveLayer(5);
         switch (dmylevel) {
@@ -682,10 +709,12 @@ unsigned char ccPGuso::main()
             else {
                 anmB->Draw();
             }
+
             if (foodMode && chatFlag) {
                 if (!chatcnt && msgNum >= 3) {
                     OpenChat(this, pgChatTbl[(msgNum - 3) / 2]);
                 }
+
                 chatcnt++;
                 if (chatcnt > 210) {
                     chatcnt = 0;
@@ -715,11 +744,14 @@ unsigned char ccPGuso::main()
             }
             break;
         }
+
         worldman->SetActiveLayer(0);
     }
+
     if (evonum == 7 && grow.level == 4) {
         return 0;
     }
+
     return 0;
 }
 void ccPGuso::adultMain()
@@ -736,6 +768,7 @@ void ccPGuso::adultMain()
         bodyHitFlag = 0;
         bodyHitCnt = 0;
     }
+
     anm->NoteProcess();
     anm->AnimateForward();
     anm->SetMatrix_PosRotZYX(pos, dirc);
@@ -773,6 +806,7 @@ void ccPGuso::move()
                     bodyHitCnt = 0;
                 }
             }
+
             if (actNum == 3) {
                 pos[0] += 1.5f * sinf(deg);
                 pos[1] -= 1.5f * cosf(deg);
@@ -797,11 +831,13 @@ void ccPGuso::move()
                     }
                 }
             }
+
             dmy = GetMarker(*markPos);
             sceVu0CopyVector(nextPos, dmy->pos);
             posCnt = 0;
         }
     }
+
     ccTransPosW2M(tp, pos);
     pos[2] = ccLandHitCheck(tp, 0x20000002);
     hitAttribute = checkHitResultAttlibute();
@@ -810,18 +846,22 @@ void ccPGuso::move()
         if (ds > 50.0f || ds < -50.0f) {
             posCnt = 0;
         }
+
         ds = pos[1] - oldPos[1];
         if (ds > 50.0f || ds < -50.0f) {
             posCnt = 0;
         }
+
         ds = pos[2] - oldPos[2];
         if (ds > 50.0f || ds < -50.0f) {
             posCnt = 0;
         }
     }
+
     if (posCnt == 0) {
         sceVu0CopyVector(oldPos, pos);
     }
+
     posCnt++;
 }
 // Applies a meal: evolve, pick adult form, or name next food
@@ -874,6 +914,7 @@ void ccPGuso::paramCalc()
         }
         break;
     }
+
     gpSub[0] = gp->smell - grow.smell;
     gpSub[1] = gp->crooked - grow.crooked;
     gpSub[2] = gp->cruel - grow.cruel;
@@ -919,24 +960,28 @@ void ccPGuso::paramCalc()
             else {
                 judge[0] = 0;
             }
+
             if (crooked >= -7 && crooked < 8) {
                 judge[1] = 1;
             }
             else {
                 judge[1] = 0;
             }
+
             if (cruel >= -7 && cruel < 8) {
                 judge[2] = 1;
             }
             else {
                 judge[2] = 0;
             }
+
             if (iq >= -7 && iq < 8) {
                 judge[3] = 1;
             }
             else {
                 judge[3] = 0;
             }
+
             if (pure >= -7 && pure < 8) {
                 judge[4] = 1;
             }
@@ -944,10 +989,12 @@ void ccPGuso::paramCalc()
                 judge[4] = 0;
             }
         }
+
         judge[5] = 0;
         for (i = 0; i < 5; i++) {
             judge[5] += judge[i];
         }
+
         if (judge[5] == 5) {
             adultType = 1;
             adultSetup();
@@ -959,18 +1006,22 @@ void ccPGuso::paramCalc()
                     break;
                 }
             }
+
             if (typeSel) {
                 adultType = 0;
             }
             else {
                 adultType = 2;
             }
+
             adultSetup();
         }
+
         actProcess = 0;
         actNum = 7;
         evonum = 0;
     }
+
     food[0] = gp->smell - grow.smell;
     food[1] = gp->crooked - grow.crooked;
     food[2] = gp->cruel - grow.cruel;
@@ -985,6 +1036,7 @@ void ccPGuso::paramCalc()
             needFood = i + 1;
         }
     }
+
     if (tmp < 7) {
         msgNum = 0x21;
     }
@@ -997,6 +1049,7 @@ void ccPGuso::paramCalc()
             msgNum += (needFoodTbl1[needFood][rand() & 3] - 1) * 2;
         }
     }
+
     grow.foodNum = msgNum;
     *gSaveParam = grow;
 }
@@ -1046,6 +1099,7 @@ void ccPGuso::evoActChibi2()
                 scale[1] += 0.01f;
                 scale[2] -= 0.02f;
             }
+
             if (anm->frameNow == 30) {
                 effEvolvePG(this);
             }
@@ -1103,9 +1157,11 @@ void ccPGuso::evoActPon1()
                 scale[1] += 0.01f;
                 scale[2] -= 0.01f;
             }
+
             if (anm->frameNow > 35 && anm->frameNow % 3 == 0) {
                 evoEff();
             }
+
             if (anm->frameNow == 30) {
                 effEvolvePG(this);
             }
@@ -1115,6 +1171,7 @@ void ccPGuso::evoActPon1()
         if (camdist > 220.0f) {
             camdist -= 2.0f;
         }
+
         deg = RAD2DEG(camdeg);
         deg -= 0x200;
         camdeg = DEG2RAD(deg);
@@ -1126,6 +1183,7 @@ void ccPGuso::evoActPon1()
         if (camView[2] < 140.0f) {
             camView[2] += 0.5f;
         }
+
         cameraSetView(camView, camID);
         sceVu0CopyVector(camPos, pos1);
         font->SetType(0);
@@ -1165,6 +1223,7 @@ void ccPGuso::evoActPon1()
         chatFlag = 1;
         break;
     }
+
     worldman->SetActiveLayer(5);
     anm->AnimateForward();
     anm->SetMatrix_PosRotZYXScale(pos, dirc, scale);
@@ -1191,6 +1250,7 @@ void ccPGuso::evoActPon1()
                 anmB->localtp = transrate[1];
                 anmB->Draw();
             }
+
             worldman->AwakeDistantLight();
             ccDrawEnv::active->SetAmbient(amb);
         }
@@ -1203,6 +1263,7 @@ void ccPGuso::evoActPon1()
                 anmB->Draw();
             }
         }
+
         evocnt++;
         evocnt = (unsigned char)evocnt;
         break;
@@ -1213,6 +1274,7 @@ void ccPGuso::evoActPon1()
         anmB->Draw();
         break;
     }
+
     worldman->SetActiveLayer(0);
 }
 static inline void SetLocalTp(ccAnm* a, float tp)
@@ -1242,6 +1304,7 @@ void ccPGuso::evoActPon2()
             changeAnmPG(4, 2);
             evonum++;
         }
+
         transrate[0] = transparency;
         transrate[1] = 0.0f;
         changeAnmPG(4, 2);
@@ -1255,6 +1318,7 @@ void ccPGuso::evoActPon2()
         else {
             anmNow = anmB;
         }
+
         if (anmNow->frameNow >= 60) {
             grow.level = dmylevel = 3;
             changeAnmPG(0, dmylevel);
@@ -1274,9 +1338,11 @@ void ccPGuso::evoActPon2()
                 scale[1] += 0.01f;
                 scale[2] -= 0.02f;
             }
+
             if (anmNow->frameNow > 30 && (anmNow->frameNow & 1)) {
                 evoEff();
             }
+
             if (anmNow->frameNow == 30) {
                 effEvolvePG(this);
             }
@@ -1311,9 +1377,11 @@ void ccPGuso::evoActPon2()
                 scale[1] += 0.01f;
                 scale[2] -= 0.02f;
             }
+
             if (anmNow->frameNow > 30 && (anmNow->frameNow & 1)) {
                 evoEff();
             }
+
             if (anmNow->frameNow == 30) {
                 effEvolvePG(this);
             }
@@ -1326,6 +1394,7 @@ void ccPGuso::evoActPon2()
         chatFlag = 1;
         return;
     }
+
     if (evoflag) {
         worldman->SetActiveLayer(5);
         anm->AnimateForward();
@@ -1353,6 +1422,7 @@ void ccPGuso::evoActPon2()
                     anmB->localtp = transrate[1];
                     anmB->Draw();
                 }
+
                 worldman->AwakeDistantLight();
                 ccDrawEnv::active->SetAmbient(amb);
             }
@@ -1365,6 +1435,7 @@ void ccPGuso::evoActPon2()
                     anmB->Draw();
                 }
             }
+
             evocnt++;
             evocnt = (unsigned char)evocnt;
             break;
@@ -1374,6 +1445,7 @@ void ccPGuso::evoActPon2()
             anmB->Draw();
             break;
         }
+
         worldman->SetActiveLayer(0);
     }
 }
@@ -1397,12 +1469,14 @@ void ccPGuso::evoActAdult()
             changeAnmPG(0, 2);
             evonum++;
         }
+
         evocnt = 0;
         break;
     case 1:
         if (evocnt == 30) {
             growthNum = 2;
         }
+
         if (evocnt > 120) {
             if (grow.level < 2) {
                 changeAnmPG(4, 0);
@@ -1412,6 +1486,7 @@ void ccPGuso::evoActAdult()
                 changeAnmPG(4, 2);
                 evonum++;
             }
+
             switch (localID) {
             case 0:
                 ccVoiceRequest(ccCheckVoiceGrp(0x91), 0x17);
@@ -1442,9 +1517,11 @@ void ccPGuso::evoActAdult()
                 break;
             }
         }
+
         if (evocnt == 20) {
             effGrowPG(this);
         }
+
         evocnt++;
         break;
     case 2:
@@ -1454,6 +1531,7 @@ void ccPGuso::evoActAdult()
         else {
             anmNow = anmB;
         }
+
         if (anmNow->frameNow >= 60) {
             grow.level = dmylevel = 4;
             changeAnmPG(0, dmylevel);
@@ -1470,6 +1548,7 @@ void ccPGuso::evoActAdult()
             else {
                 msgNum = 1;
             }
+
             ccEvVoiceStop();
             growthNum = 3;
             evocnt = 0;
@@ -1484,6 +1563,7 @@ void ccPGuso::evoActAdult()
                 scale[1] += 0.01f;
                 scale[2] -= 0.02f;
             }
+
             if (anmNow->frameNow == 50) {
                 effEvolvePG(this);
             }
@@ -1514,6 +1594,7 @@ void ccPGuso::evoActAdult()
                     nextPos[2] = 1198.51f;
                     break;
                 }
+
                 evocnt = 0;
                 changeAnmPG(3, grow.level);
             }
@@ -1562,6 +1643,7 @@ void ccPGuso::evoActAdult()
                 break;
             }
         }
+
         if (evocnt > 150) {
             evonum++;
             changeAnmPG(2, grow.level);
@@ -1584,6 +1666,7 @@ void ccPGuso::evoActAdult()
                 }
             }
         }
+
         if (evocnt == 50) {
             switch (localID) {
             case 0:
@@ -1615,6 +1698,7 @@ void ccPGuso::evoActAdult()
                 break;
             }
         }
+
         if (evocnt++ > 120) {
             evonum++;
             growthNum = 5;
@@ -1646,6 +1730,7 @@ void ccPGuso::runAway()
     if (spdeg > 0x8000) {
         spdeg = 0x8000;
     }
+
     hitAttribute = checkHitResultAttlibute();
 }
 void ccPGuso::pgDead()
@@ -1695,6 +1780,7 @@ void ccPGuso::adultSetup()
         }
         break;
     }
+
     ccsname = ccsTblPG[localID];
     ccscC = ccStream::GetCCSAdrs(ccsname);
     clumpC = new ccClump((ccClumpChunk*)ccscC->GetChunkAdrsF("CMP_trall", 0));
@@ -1725,6 +1811,7 @@ void ccPGuso::changeAnmPG(int anmNo, int level)
         anmC->SetAnm((ccAnmChunk*)ccscC->GetChunkAdrsF(anmTbl[anmNo], 0), 0);
         break;
     }
+
     anmNum = anmNo;
 }
 static void setDog(int id)
@@ -1764,10 +1851,12 @@ static void setDog(int id)
                 markPos += 2;
             }
         }
+
         dmy = (ccDummyPosRotChunk*)GetMarker(*markPos);
         sceVu0CopyVector(ep.pos, dmy->pos);
         sceVu0CopyVector(ep.dirc, dmy->rot);
     }
+
     g_entCtrl->entryObject(&ep);
 }
 // Young pigs, plus the adult unless it went missing
@@ -1779,10 +1868,12 @@ void ccSetChibiGuso()
     if (game->area) {
         return;
     }
+
     gp = GrowthOf(TownOf(game));
     if (game->town <= 0) {
         return;
     }
+
     for (i = 0; i < 3; i++) {
         if (gp->type[i]) {
             switch (i) {
@@ -1824,10 +1915,12 @@ void ccSetChibiGuso()
             }
         }
     }
+
     if (gp->level == 4) {
         if (gp->type[0] && gp->type[1] && gp->type[2]) {
             return;
         }
+
         gp->level = 0;
         gp->size = 0;
         gp->smell = 0;
@@ -1836,6 +1929,7 @@ void ccSetChibiGuso()
         gp->iq = 0;
         gp->pure = 0;
     }
+
     switch (gp->level) {
     case 0:
         setDog(0x9A);
@@ -1871,6 +1965,7 @@ static void dogAction(ccChar* p)
             else {
                 inu->msgNum = inu->grow.foodNum;
             }
+
             inu->chatFlag = 0;
             ccChat->CloseChat();
         }
@@ -1883,6 +1978,7 @@ static void dogAction(ccChar* p)
             if (inu->grow.level == 4) {
                 inu->msgNum = 0;
             }
+
             inu->chatFlag = 0;
         }
         break;
@@ -2189,6 +2285,7 @@ void ccPGuso::burpEff()
         burpSize = 2.5f;
         break;
     }
+
     sceVu0CopyVector(p, pos);
     sceVu0ApplyMatrix(offset, m, offset);
     p[0] += offset[0];
@@ -2229,6 +2326,7 @@ void ccPGuso::evoEff()
         offset[2] = 70.0f;
         break;
     }
+
     offset[0] = ccRandF(63.0f, 31.0f) - 32.0f;
     sceVu0CopyVector(p, pos);
     sceVu0ApplyMatrix(offset, m, offset);
@@ -2293,6 +2391,7 @@ void ccPGuso::moveCam()
         ccSetDist(&camView[2], 80.0f + pos[2], 0.1f);
         break;
     }
+
     cameraSetView(camView, camID);
 }
 
@@ -2306,9 +2405,11 @@ int ccPgAdultCheck(int townNum, int pgType)
     if (townNum == 0) {
         return result;
     }
+
     if (pgType > 2) {
         return result;
     }
+
     gp = &SaveOf()->growth[townNum];
     switch (townNum) {
     case 1:
@@ -2384,6 +2485,7 @@ int ccPgAdultCheck(int townNum, int pgType)
         }
         break;
     }
+
     return result - 0x91;
 }
 void ccPGuso::testDisp()

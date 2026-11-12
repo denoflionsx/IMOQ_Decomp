@@ -6,6 +6,7 @@ unsigned long long __fixunsdfdi(double a)
     if (a < 0) {
         return 0;
     }
+
     b = a / 4294967296.0;
     v = (unsigned int)b;
     v <<= 32;
@@ -16,5 +17,6 @@ unsigned long long __fixunsdfdi(double a)
     else {
         v += (unsigned int)a;
     }
+
     return v;
 }

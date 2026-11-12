@@ -203,6 +203,7 @@ static void ccElementShock(float* _pos, int attr)
         ringTex = -1;
         break;
     }
+
     if (ringTex != -1) {
         dirc[1] = ccRandF(3.1415927f);
         dirc[2] = ccRandF(3.1415927f);
@@ -232,6 +233,7 @@ ccEffectElementManager::~ccEffectElementManager()
         if (*eff) {
             delete *eff;
         }
+
         eff++;
     }
 }
@@ -258,6 +260,7 @@ void ccEffectElementManager::Main()
                 eff->Main();
             }
         }
+
         eff = tbl[1];
         if (eff) {
             if (eff->m_delFlag) {
@@ -268,6 +271,7 @@ void ccEffectElementManager::Main()
                 eff->Main();
             }
         }
+
         eff = tbl[2];
         if (eff) {
             if (eff->m_delFlag) {
@@ -278,6 +282,7 @@ void ccEffectElementManager::Main()
                 eff->Main();
             }
         }
+
         eff = tbl[3];
         if (eff) {
             if (eff->m_delFlag) {
@@ -288,8 +293,10 @@ void ccEffectElementManager::Main()
                 eff->Main();
             }
         }
+
         tbl += 4;
     }
+
     worldman->SetActiveLayer(0);
 }
 // From s to e over t frames
@@ -323,9 +330,11 @@ int ccAnimateObject::AnimateFade()
             m_fadeFlag = 0;
             return 1;
         }
+
         m_fadeSpd += m_fadeAccel;
         return 0;
     }
+
     return 1;
 }
 void ccAnimateObject::SetScaleAnm(float s, float e, float t)
@@ -351,6 +360,7 @@ void ccAnimateObject::SetScaleAnm(float* s, float* e, float t)
         for (int i = 0; i < 3; i++) {
             m_scaleSpd[i] = (e[i] - s[i]) / t;
         }
+
         sceVu0CopyVector(m_scale, s);
         m_scaleFlag = 1;
         ClearVector(m_scaleAccel);
@@ -385,13 +395,16 @@ int ccAnimateObject::AnimateScale()
                 allEnd = 0;
             }
         }
+
         if (allEnd) {
             m_scaleFlag = 0;
         }
+
         sceVu0CopyVector(m_scale, s);
         sceVu0AddVector(m_scaleSpd, m_scaleSpd, m_scaleAccel);
         return 0;
     }
+
     return allEnd;
 }
 int ccAnimateObject::AnimateSpeed()
@@ -423,12 +436,14 @@ int ccAnimateObject::AnimateSpeed()
                 allEnd = 0;
             }
         }
+
         sceVu0CopyVector(m_speed, v);
         if (allEnd) {
             m_accelFlag = 0;
             return 1;
         }
     }
+
     return 0;
 }
 int ccAnimateObject::AnimatePos()
@@ -460,12 +475,14 @@ int ccAnimateObject::AnimatePos()
                 allEnd = 0;
             }
         }
+
         ccTransPosP2W(m_pos, posP);
         if (allEnd) {
             m_posFlag = 0;
             return 1;
         }
     }
+
     AnimateSpeed();
     return 0;
 }
@@ -523,6 +540,7 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
         ccHalt();
         break;
     }
+
     switch (level) {
     case 2: {
         float sp[4];
@@ -556,6 +574,7 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
             if (rad >= 3.1415927f) {
                 rad -= 6.2831855f;
             }
+
             elements[i].height = tpos[2] + SPIRAL_HEIGHT;
             elements[i].radius = SPIRAL_RADIUS;
             elements[i].rad = rad;
@@ -571,6 +590,7 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
         float epP[4];
         float offset[4];
         float mat[4][4];
+
         // FAKEMATCH: dead initializer
         float drad = 6.2831855f / m_elmNum;
         float rad = 0.0f;
@@ -599,6 +619,7 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
                 sceVu0CopyVector(epP, spP);
                 epP[2] = tposP[2] + ccRandF(200.0f);
             }
+
             ccTransPosP2W(ep, epP);
             sceVu0CopyVector(elements[i].elm->m_sp, sp);
             sceVu0CopyVector(elements[i].elm->m_ep, ep);
@@ -633,6 +654,7 @@ ccFallElement::~ccFallElement()
     for (int i = 0; i < m_elmNum; i++) {
         delete m_elements[i].elm;
     }
+
     delete[] m_elements;
 }
 ccDrawElement::~ccDrawElement()
@@ -669,8 +691,10 @@ void ccFallElement::Main()
                         else if (attr != 0x8) {
                             ccSeOn3D(0x39, drawElm->m_pos);
                         }
+
                         elements->seOn = 1;
                     }
+
                     sceVu0CopyVector(pos, drawElm->m_pos);
                     sceVu0CopyVector(sp, drawElm->m_sp);
                     sceVu0CopyVector(ep, drawElm->m_ep);
@@ -686,17 +710,21 @@ void ccFallElement::Main()
                         sceVu0Normalize(speed, drawElm->m_speed);
                         sceVu0ScaleVector(drawElm->m_speed, speed, 200.0f);
                     }
+
                     drawElm->Main();
                     if (pos[2] <= ep[2]) {
                         pos[2] = ep[2];
                         drawElm->m_delFlag = 1;
                         Shock(ep);
                     }
+
                     allEnd = 0;
                 }
             }
+
             elements++;
         }
+
         int DAMAGE[4] = { 0, 10, 20, 30 };
         if (m_attr != 0x8 && (count == DAMAGE[0] + 5 || count == DAMAGE[1] + 5 || count == DAMAGE[2] + 5 || count == DAMAGE[3] + 5)) {
             if (ccSkillEntryCheck(m_skillPtr)) {
@@ -712,6 +740,7 @@ void ccFallElement::Main()
                 ccSkillDamage2(creator, m_skillPtr->target, tPos, tType, m_skillPtr->acFlag, ID);
             }
         }
+
         if (allEnd) {
             m_count = 0;
             m_proccess++;
@@ -731,6 +760,7 @@ void ccDrawElement::Main()
             m_delFlag = 1;
         }
     }
+
     Draw();
 }
 void ccFallElement::Shock(float* pos)
@@ -763,11 +793,13 @@ void ccFallElement::Shock(float* pos)
         attr = 5;
         break;
     }
+
     effExplode3(pos, spd, 2.0f, attr);
     effRadiateSomething2(pos, r, 20.0f, m_attr & 0xFC, 4);
     if (checkCameraShakeRange(pos)) {
         cameraShake(2, 2, 3, 2);
     }
+
     if (m_attr == 0x8) {
         ccSeOn3D(0x41, pos);
         if (!m_iceShockSEOne) {
@@ -822,6 +854,7 @@ ccThunderFallElement::ccThunderFallElement(ccSkill* skillPtr, int level)
             if (ccHitCheckLM2(sp, ep, 0x20000000) == -1.0f) {
                 sceVu0CopyVector(ep, tpos);
             }
+
             sceVu0CopyVector(elements[i].elm->m_sp, sp);
             sceVu0CopyVector(elements[i].elm->m_ep, ep);
             sceVu0CopyVector(elements[i].elm->m_pos, sp);
@@ -840,6 +873,7 @@ ccThunderFallElement::~ccThunderFallElement()
     for (int i = 0; i < m_elmNum; i++) {
         delete m_elements[i].elm;
     }
+
     delete[] m_elements;
 }
 // Bolts fall in turn; damage on four beats; burst at the end
@@ -854,6 +888,7 @@ void ccThunderFallElement::Main()
     if (ccSkillEntryCheck(m_skillPtr)) {
         sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
     }
+
     while (elmNum--) {
         elm = elements->elm;
         if (!elm->m_delFlag) {
@@ -864,10 +899,13 @@ void ccThunderFallElement::Main()
                     elements->status++;
                 }
             }
+
             allEnd = 0;
         }
+
         elements++;
     }
+
     int DAMAGE[4] = { 0, 10, 20, 30 };
     if (count == DAMAGE[0] + 25 || count == DAMAGE[1] + 25 || count == DAMAGE[2] + 25 || count == DAMAGE[3] + 25) {
         if (ccSkillEntryCheck(m_skillPtr)) {
@@ -887,6 +925,7 @@ void ccThunderFallElement::Main()
             }
         }
     }
+
     if (allEnd) {
         ccParticleGeneratorParam* gen;
         ccParticleForceFieldParam* ff;
@@ -917,11 +956,13 @@ void ccThunderFallElement::Shock(float* pos)
             eff->SetScaleAnm(0.0f, 4.0f, 15.0f);
             eff->SetFade(1.0f, 0.0f, 30.0f);
         }
+
         ccSeOn3DNote(0x38, m_tPos, 0x48);
     }
     else {
         effExplode3(pos, spd, 2.0f, 2);
     }
+
     ccSeOn3DNote(0x29, pos, 0x43);
     effSkillBreakSE(pos, 0x40);
 }
@@ -973,6 +1014,7 @@ ccConvergenceElement::ccConvergenceElement(ccSkill* skillPtr, int attr, int leve
         ccHalt();
         break;
     }
+
     switch (level) {
     case 3:
     case 4: {
@@ -1043,6 +1085,7 @@ ccConvergenceElement::~ccConvergenceElement()
     for (int i = 0; i < m_elmNum; i++) {
         delete m_elements[i].elm;
     }
+
     delete[] m_elements;
 }
 // Fade in, drift out, home in; level 4 ends in one shock
@@ -1066,6 +1109,7 @@ void ccConvergenceElement::Main()
     if (ccSkillEntryCheck(m_skillPtr)) {
         sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
     }
+
     sceVu0CopyVector(tpos, m_tPos);
     ccTransPosW2P(tposP, tpos);
     switch (m_level) {
@@ -1076,11 +1120,13 @@ void ccConvergenceElement::Main()
             if (elements[i].elm->m_delFlag) {
                 continue;
             }
+
             if (--elements[i].interval <= 0) {
                 if (!generateSEOne) {
                     ccSeOn3D(0x3F, m_tPos);
                     m_generateSEOne = 1;
                 }
+
                 elm = ConvergenceElementAt(elements, i);
                 elm->Main();
                 sceVu0CopyVector(sp, elm->m_sp);
@@ -1098,6 +1144,7 @@ void ccConvergenceElement::Main()
                         if (i == 0) {
                             MoveSE(elements[i].elm->m_pos);
                         }
+
                         elements[i].status++;
                     }
                     break;
@@ -1128,6 +1175,7 @@ void ccConvergenceElement::Main()
 
                             gen = &effElementGeneratorTbl[2];
                             ff = &effElementFFTbl[8];
+
                             // Relies on MWCC argument order: force fields 9, then 8
                             gp = new ccParticleGenerator(gen, ff, ff++, 0, 0);
                             if (gp) {
@@ -1136,6 +1184,7 @@ void ccConvergenceElement::Main()
                                 startParticleGenerator(gp);
                             }
                         }
+
                         ShockSE();
                         elm->m_delFlag = 1;
                         if (checkCameraShakeRange(m_tPos)) {
@@ -1146,8 +1195,10 @@ void ccConvergenceElement::Main()
                     break;
                 }
             }
+
             allEnd = 0;
         }
+
         if (allEnd) {
             m_delFlag = 1;
         }
@@ -1166,6 +1217,7 @@ void ccConvergenceElement::Main()
                 if (elm->m_delFlag) {
                     continue;
                 }
+
                 elm->Main();
                 sceVu0CopyVector(sp, elm->m_sp);
                 sceVu0CopyVector(ep, elm->m_ep);
@@ -1183,6 +1235,7 @@ void ccConvergenceElement::Main()
                             m_generateSEOne = 1;
                             ccSeOn3D(0x3F, elements[i].elm->m_pos);
                         }
+
                         fadeEnd = elm->AnimateFade();
                         scaleEnd = elm->AnimateScale();
                         if (fadeEnd && scaleEnd) {
@@ -1194,9 +1247,11 @@ void ccConvergenceElement::Main()
                             else {
                                 MoveSE(elm->m_pos);
                             }
+
                             elements[i].status++;
                         }
                     }
+
                     allClash = 0;
                     break;
                 case 1:
@@ -1214,6 +1269,7 @@ void ccConvergenceElement::Main()
                         SetSpeedRamp(elm, elm->m_speed, v, 15.0f);
                         elements[i].life = 15;
                     }
+
                     allClash = 0;
                     break;
                 case 2:
@@ -1238,12 +1294,14 @@ void ccConvergenceElement::Main()
                             ringTex = 0xA4;
                             break;
                         }
+
                         if (ringTex != -1) {
                             ClearVector(dirc);
                             dirc[1] = ccRandF(3.1415927f);
                             dirc[2] = ccRandF(3.1415927f);
                             effSummonRingElement(pos, dirc, ringTex);
                         }
+
                         ShockSE();
                         elements[i].status++;
                         if (checkCameraShakeRange(m_tPos)) {
@@ -1251,10 +1309,12 @@ void ccConvergenceElement::Main()
                             cameraShake(2, 2, 20, 2);
                         }
                     }
+
                     allClash = 0;
                     break;
                 }
             }
+
             if (allClash) {
                 m_proccess++;
             }
@@ -1268,6 +1328,7 @@ void ccConvergenceElement::Main()
             for (i = 0; i < elmNum; i++) {
                 elements[i].elm->Main();
             }
+
             if (m_count++ == 30) {
                 Shock4(m_tPos);
                 sceVu0CopyVector(p, m_tPos);
@@ -1276,10 +1337,12 @@ void ccConvergenceElement::Main()
                 if (m_attr == 8) {
                     ccSeOn3DNote(0x42, p, 0x30);
                 }
+
                 if (checkCameraShakeRange(p)) {
                     ccMenu->menuNoiz->SetNoizBs(20);
                     cameraShake(2, 2, 20, 2);
                 }
+
                 m_delFlag = 1;
             }
             break;
@@ -1384,6 +1447,7 @@ void ccConvergenceElement::Shock4(float* _pos)
         if (eff) {
             eff->SetScaleAnm(1.0f, s, 15.0f);
         }
+
         effRadiateSomething(_pos, r, v, m_attr & 0xFC, m_level * 5 / 2);
         break;
     }
@@ -1411,6 +1475,7 @@ void ccConvergenceElement::Shock4(float* _pos)
         if (eff) {
             eff->SetScaleAnm(1.0f, s, 15.0f);
         }
+
         ccParticleGenerator* gp;
         ccParticleGeneratorParam* gen;
         ccParticleForceFieldParam* ff;
@@ -1423,6 +1488,7 @@ void ccConvergenceElement::Shock4(float* _pos)
             gp->pTexMod = 0x9C;
             startParticleGenerator(gp);
         }
+
         effRadiateSomething(_pos, r, v, m_attr & 0xFC, m_level * 5 / 2);
         break;
     }
@@ -1437,10 +1503,12 @@ void ccConvergenceElement::Shock4(float* _pos)
         if (eff) {
             eff->SetScaleAnm(1.0f, s, 15.0f);
         }
+
         effRadiateSomething(_pos, r, v, m_attr & 0xFC, m_level * 5 / 2);
         break;
     }
     }
+
     if (checkCameraShakeRange(m_tPos)) {
         ccMenu->menuNoiz->SetNoizBs(20);
         cameraShake(2, 2, 20, 2);
@@ -1492,6 +1560,7 @@ ccSummonsSystemElement::ccSummonsSystemElement(ccSkill* skillPtr, int attr, int 
         energyTex = 0x8B;
         break;
     }
+
     sceVu0CopyVector(tpos, skillPtr->tPos);
     tpos[2] += 10.0f;
     m_effCircle = new ccMagicCircleElement(attr);
@@ -1545,15 +1614,18 @@ void ccSummonsSystemElement::Main()
             fadeEnd = 1;
             break;
         }
+
         if (eff->m_status[1]) {
             scaleEnd = 1;
         }
+
         if (fadeEnd) {
             eff->m_delFlag = 1;
             m_effCircle = 0;
             m_proccess++;
         }
     }
+
     if (m_count >= 30) {
         if (!m_effSummon->m_delFlag) {
             m_effSummon->Main();
@@ -1603,29 +1675,37 @@ void ccDarkUpheavalMngrElement::Main()
     if (ccSkillEntryCheck(m_skillPtr)) {
         sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
     }
+
     count = m_count++;
     level = m_level;
     if (count == 0) {
         ccSeOn3DNote(0xBF, m_pos, 0x48);
     }
+
     if (count == 0x14 || count == 0x16 || count == 0x18 || count == 0x1A) {
         _Entry((count - 0x14) / 2 + 1);
     }
+
     if (count == 0x28 || count == 0x2A || count == 0x2C || count == 0x2E) {
         _Entry((count - 0x28) / 2 + 5);
     }
+
     if (count == 0x3C || count == 0x3E || count == 0x40 || count == 0x42) {
         _Entry((count - 0x3C) / 2 + 9);
     }
+
     if (level == 4 && (count == 0x50 || count == 0x52 || count == 0x54 || count == 0x56)) {
         _Entry((count - 0x50) / 2 + 13);
     }
+
     if (count == 0x50 || count == 0x64 || count == 0x78 || (level == 4 && count == 0x8C)) {
         if (ccSkillEntryCheck(m_skillPtr)) {
             SkillDamage(m_skillPtr);
         }
+
         ccSeOn3DNote(0xAB, m_tPos, 0x38);
     }
+
     if ((level == 3 && count == 0x7E) || (level == 4 && count == 0x92)) {
         m_delFlag = 1;
     }
@@ -1655,6 +1735,7 @@ ccEffectElement* ccDarkUpheavalMngrElement::_Entry(int s)
     else {
         r = 400.0f;
     }
+
     d = DEG2RAD(pillarDegTbl[s - 1]);
     sceVu0CopyVector(pp, m_pos);
     pp[0] += r * cosf(d);
@@ -1669,6 +1750,7 @@ ccEffectElement* ccDarkUpheavalMngrElement::_Entry(int s)
         delete elm;
         elm = 0;
     }
+
     return elm;
 }
 ccIceUpheavalMngrElement::ccIceUpheavalMngrElement(ccSkill* skillPtr, int level)
@@ -1683,6 +1765,7 @@ ccIceUpheavalMngrElement::ccIceUpheavalMngrElement(ccSkill* skillPtr, int level)
         m_elements[i].elm = 0;
         m_elements[i].status = 0;
     }
+
     m_bigIce = 0;
     switch (level) {
     case 3:
@@ -1720,6 +1803,7 @@ void ccIceUpheavalMngrElement::Delete()
             sceVu0CopyVector(eff->scale, s);
         }
     }
+
     for (int i = 0; i < 24; i++) {
         d[1] = DEG2RAD(-0x4000);
         d[2] = ccRandF(3.1415927f);
@@ -1729,11 +1813,13 @@ void ccIceUpheavalMngrElement::Delete()
             sceVu0CopyVector(eff->scale, s);
         }
     }
+
     for (int i = 0; i < 5; i++) {
         d[1] = 0.7853982f;
         d[2] = ccRandF(3.1415927f);
         effSummonRingElement(m_pos, d, 0xA1);
     }
+
     m_delFlag = 1;
 }
 void ccIceUpheavalMngrElement::Main()
@@ -1741,6 +1827,7 @@ void ccIceUpheavalMngrElement::Main()
     if (ccSkillEntryCheck(m_skillPtr)) {
         sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
     }
+
     switch (m_level) {
     case 3:
         _Level3();
@@ -1770,6 +1857,7 @@ void ccIceUpheavalMngrElement::_Level3()
             }
         }
     }
+
     switch (m_proccess) {
     case 0:
         if (m_count++ == 15) {
@@ -1787,12 +1875,15 @@ void ccIceUpheavalMngrElement::_Level3()
                 m_proccess++;
                 m_count = 0;
             }
+
             ccSeOn3DNote(0x38, m_tPos, 0x43);
             if (checkCameraShakeRange(m_tPos)) {
                 cameraShake(2, 2, 10, 2);
             }
+
             ccMenu->menuNoiz->SetNoizBs(20);
         }
+
         if ((count == DAMAGE[0] || count == DAMAGE[1]) && ccSkillEntryCheck(m_skillPtr)) {
             SkillDamage(m_skillPtr);
         }
@@ -1805,9 +1896,11 @@ void ccIceUpheavalMngrElement::_Level3()
             if (checkCameraShakeRange(m_tPos)) {
                 cameraShake(2, 2, 30, 0);
             }
+
             if (ccSkillEntryCheck(m_skillPtr)) {
                 SkillDamage(m_skillPtr);
             }
+
             Delete();
         }
         break;
@@ -1836,6 +1929,7 @@ void ccIceUpheavalMngrElement::_Level4()
             }
         }
     }
+
     switch (m_proccess) {
     case 0:
         if (count == 0) {
@@ -1856,6 +1950,7 @@ void ccIceUpheavalMngrElement::_Level4()
             m_proccess++;
             m_count = 0;
         }
+
         bigIce->AnimateFade();
         break;
     case 1:
@@ -1870,11 +1965,13 @@ void ccIceUpheavalMngrElement::_Level4()
                 m_count = 0;
                 m_proccess++;
             }
+
             if (count == 15 || count == 23 || count == 31) {
                 ccSeOn3DNote(0x38, m_tPos, 0x43);
                 if (checkCameraShakeRange(m_tPos)) {
                     cameraShake(0, 2, 10, 0);
                 }
+
                 if (ccSkillEntryCheck(m_skillPtr)) {
                     SkillDamage(m_skillPtr);
                 }
@@ -1888,9 +1985,11 @@ void ccIceUpheavalMngrElement::_Level4()
             if (checkCameraShakeRange(m_tPos)) {
                 cameraShake(2, 2, 10, 0);
             }
+
             if (ccSkillEntryCheck(m_skillPtr)) {
                 SkillDamage(m_skillPtr);
             }
+
             Delete();
         }
         break;
@@ -1913,11 +2012,14 @@ int ccIceUpheavalMngrElement::_Entry(int elmMax, int cnt)
                 break;
             }
         }
+
         if (index == -1) {
             return -1;
         }
+
         elements[index].status = 1;
     }
+
     return index;
 }
 void ccIceUpheavalMngrElement::_SetupLevel3()
@@ -1987,6 +2089,7 @@ void ccIceUpheavalMngrElement::_SetupLevel4()
         if (zrad > 3.1415927f) {
             zrad -= 6.2831855f;
         }
+
         sceVu0CopyVector(spP, posP);
         spP[0] += r * cosf(zrad);
         spP[1] += r * sinf(zrad);
@@ -2029,9 +2132,11 @@ ccTreeUpheavalMngrElement::~ccTreeUpheavalMngrElement()
         m_gpLeaf->pauseFlag = 0;
         m_gpLeaf->ParticleKill();
     }
+
     if (m_bigTree) {
         delete m_bigTree;
     }
+
     if (m_anmRoots) {
         delete m_anmRoots;
     }
@@ -2041,6 +2146,7 @@ void ccTreeUpheavalMngrElement::Main()
     if (ccSkillEntryCheck(m_skillPtr)) {
         sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
     }
+
     if (m_level == 3) {
         _Level3();
     }
@@ -2076,10 +2182,12 @@ void ccTreeUpheavalMngrElement::_Level3()
             elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 3.0f;
         }
     }
+
     if (count == 0x31 || count == 0x45 || count == 0x59) {
         if (ccSkillEntryCheck(m_skillPtr)) {
             SkillDamage(m_skillPtr);
         }
+
         ccSeOn3DNote(0x38, m_tPos, 0x43);
         if (checkCameraShakeRange(m_tPos)) {
             cameraShake(0, 2, 10, 0);
@@ -2141,6 +2249,7 @@ void ccTreeUpheavalMngrElement::_Level4()
                 moveEnd = 1;
             }
         }
+
         sceVu0AddVector(spP, spP, offset);
         sceVu0CopyVector(m_treeOffset, offset);
         ccTransPosP2W(animate->m_pos, spP);
@@ -2168,15 +2277,18 @@ void ccTreeUpheavalMngrElement::_Level4()
         else if (count == 0x5F || count == 0x61 || count == 0x63 || count == 0x65) {
             _EntryLevel4((count - 0x5F) / 2 + 13);
         }
+
         if (count == 0x31 || count == 0x45 || count == 0x59 || count == 0x6D) {
             if (ccSkillEntryCheck(m_skillPtr)) {
                 SkillDamage(m_skillPtr);
             }
+
             ccSeOn3DNote(0x38, m_tPos, 0x43);
             if (checkCameraShakeRange(m_tPos)) {
                 cameraShake(0, 2, 10, 0);
             }
         }
+
         if (count == 0x83) {
             animate->SetFade(1.0f, 0.0f, 10.0f);
             animate->SetScaleAnm(5.0f, 0.0f, 10.0f);
@@ -2220,6 +2332,7 @@ ccEffectElement* ccTreeUpheavalMngrElement::_EntryLevel4(int s)
         else {
             r = 700.0f;
         }
+
         d = DEG2RAD(pillarDegTbl[s - 1]);
         ccTransPosW2P(pp, m_sp);
         pp[0] += r * cosf(d);
@@ -2236,6 +2349,7 @@ ccEffectElement* ccTreeUpheavalMngrElement::_EntryLevel4(int s)
             eff = 0;
         }
     }
+
     return eff;
 }
 void ccTreeUpheavalMngrElement::_SetupLevel3()
@@ -2279,6 +2393,7 @@ void ccSoilUpheavalMngrElement::Main()
     if (ccSkillEntryCheck(m_skillPtr)) {
         sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
     }
+
     if (m_level == 3) {
         _Level3();
     }
@@ -2314,10 +2429,12 @@ void ccSoilUpheavalMngrElement::_Level3()
             elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 2.0f;
         }
     }
+
     if (count == 0x31 || count == 0x45 || count == 0x59) {
         if (ccSkillEntryCheck(m_skillPtr)) {
             SkillDamage(m_skillPtr);
         }
+
         ccSeOn3DNote(0x38, m_tPos, 0x43);
         if (checkCameraShakeRange(m_tPos)) {
             cameraShake(0, 2, 10, 0);
@@ -2343,10 +2460,12 @@ void ccSoilUpheavalMngrElement::_Level4()
     else if (count == 0x5F || count == 0x61 || count == 0x63 || count == 0x65) {
         _Entry((count - 0x5F) / 2 + 13);
     }
+
     if (count == 0x31 || count == 0x45 || count == 0x59 || count == 0x6D) {
         if (ccSkillEntryCheck(m_skillPtr)) {
             SkillDamage(m_skillPtr);
         }
+
         ccSeOn3DNote(0x38, m_tPos, 0x43);
         if (checkCameraShakeRange(m_tPos)) {
             cameraShake(0, 2, 10, 0);
@@ -2386,6 +2505,7 @@ ccEffectElement* ccSoilUpheavalMngrElement::_Entry(int s)
             r = 500.0f;
             sc = 3.5f;
         }
+
         d = DEG2RAD(pillarDegTbl[s - 1]);
         ccTransPosW2P(pp, m_sp);
         pp[0] += r * cosf(d);
@@ -2402,6 +2522,7 @@ ccEffectElement* ccSoilUpheavalMngrElement::_Entry(int s)
             eff = 0;
         }
     }
+
     return eff;
 }
 // Scatters explosions; level 1 puts one on the target
@@ -2445,6 +2566,7 @@ ccFireSummonElement::ccFireSummonElement(ccSkill* skillPtr, int level)
             sceVu0AddVector(spP, tposP, offset);
             ccTransPosP2W(sp, spP);
         }
+
         sceVu0CopyVector(elm->m_pos, sp);
         sceVu0CopyVector(elm->m_sp, sp);
         m_elements[i].interval = i * 5 / 2 + 1;
@@ -2459,6 +2581,7 @@ ccFireSummonElement::~ccFireSummonElement()
     for (int i = 0; i < m_elmNum; i++) {
         delete m_elements[i].elm;
     }
+
     if (m_elmNum == 1) {
         delete m_elements;
     }
@@ -2482,15 +2605,19 @@ void ccFireSummonElement::Main()
                         ccMenu->menuNoiz->SetNoizBs(20);
                         cameraShake(2, 2, 20, 2);
                     }
+
                     if (i == 0 && ccSkillEntryCheck(m_skillPtr)) {
                         SkillDamage(m_skillPtr);
                     }
                 }
+
                 elements->elm->Main();
             }
+
             allEnd = 0;
         }
     }
+
     if (allEnd) {
         m_delFlag = 1;
     }
@@ -2564,6 +2691,7 @@ ccWaterSummonsElement::~ccWaterSummonsElement()
     if (m_elements) {
         delete[] m_elements;
     }
+
     if (m_iceFall) {
         delete m_iceFall;
     }
@@ -2573,6 +2701,7 @@ void ccWaterSummonsElement::Main()
     if (ccSkillEntryCheck(m_skillPtr)) {
         sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
     }
+
     if (m_level == 3) {
         Level3();
     }
@@ -2587,6 +2716,7 @@ void ccWaterSummonsElement::Level3()
         if (ccSkillEntryCheck(m_skillPtr)) {
             SkillDamage(m_skillPtr);
         }
+
         m_delFlag = 1;
     }
 }
@@ -2614,19 +2744,24 @@ void ccWaterSummonsElement::Level4()
                         ccSeOn3D(0x23, m_tPos);
                         ccSeOn3DNote(0x42, m_tPos, 0x34);
                     }
+
                     if (i & 1) {
                         ccElementShock(elements->elm.m_pos, 8);
                     }
+
                     if (i == 0 && ccSkillEntryCheck(m_skillPtr)) {
                         SkillDamage(m_skillPtr);
                     }
                 }
+
                 elm = &elements->elm;
                 elm->Main();
             }
+
             allEnd = 0;
         }
     }
+
     if (allEnd) {
         m_delFlag = 1;
     }
@@ -2684,9 +2819,11 @@ void ccThunderSummonsElement::_EntryThunder(int num)
                 break;
             }
         }
+
         if (index == -1) {
             break;
         }
+
         eff = new ccThunderElement;
         sceVu0CopyVector(ep, m_tPos);
         ccTransPosW2P(epP, ep);
@@ -2711,9 +2848,11 @@ void ccThunderSummonsElement::_EntryThunder(int num)
             delete eff;
             break;
         }
+
         smallTbl[index].thunder = eff;
         smallTbl[index].status = 0;
     }
+
     effSkillBreakSE(m_tPos, 0x40);
     ccSeOn3D(0x29, m_tPos);
 }
@@ -2756,6 +2895,7 @@ void ccThunderSummonsElement::_Init()
         sceVu0CopyVector(eff->m_ep, ep);
         thunder[i].status = 0;
     }
+
     int levelCnt[4] = { 1, 2, 8, 16 };
     for (int i = 0; i < levelCnt[m_level - 1]; i++) {
         float dirc[4];
@@ -2765,6 +2905,7 @@ void ccThunderSummonsElement::_Init()
         dirc[2] = ccRandF(3.1415927f);
         effSummonRingElement(m_basePos, dirc, 0xA3);
     }
+
     m_thunderTbl[0].elm.m_scale[0] = m_thunderTbl[0].elm.m_scale[1] = m_thunderTbl[0].elm.m_scale[2] = 5.0f;
 }
 // Level 4 rains small bolts for 60 frames first
@@ -2775,6 +2916,7 @@ void ccThunderSummonsElement::Main()
     if (ccSkillEntryCheck(m_skillPtr)) {
         sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
     }
+
     switch (m_level) {
     case 3: {
         THUNDER_T* tbl = m_thunderTbl;
@@ -2793,6 +2935,7 @@ void ccThunderSummonsElement::Main()
                         if (i == 5) {
                             effThunderShock(thunder->m_ep, 0);
                         }
+
                         if (checkCameraShakeRange(thunder->m_ep)) {
                             if (!m_shockSEOne) {
                                 m_shockSEOne = 1;
@@ -2801,17 +2944,21 @@ void ccThunderSummonsElement::Main()
                                 effSkillBreakSE(m_tPos, 0x40);
                                 ccSeOn3D(0x29, m_tPos);
                             }
+
                             cameraShake(2, 2, 30, 2);
                         }
+
                         if (i == 0 && ccSkillEntryCheck(m_skillPtr)) {
                             SkillDamage(m_skillPtr);
                         }
+
                         allEnd = 0;
                     }
                     break;
                 }
             }
         }
+
         if (allEnd) {
             m_delFlag = 1;
         }
@@ -2834,6 +2981,7 @@ void ccThunderSummonsElement::Main()
                 if (!(count & 7)) {
                     _EntryThunder(2);
                 }
+
                 stbl = m_smallThunderTbl;
                 for (i = 0; i < 6; stbl++, i++) {
                     thunder = stbl->thunder;
@@ -2870,6 +3018,7 @@ void ccThunderSummonsElement::Main()
                                         SkillDamage(m_skillPtr);
                                     }
                                 }
+
                                 if (checkCameraShakeRange(thunder->m_ep)) {
                                     if (!m_shockSEOne) {
                                         m_shockSEOne = 1;
@@ -2878,14 +3027,17 @@ void ccThunderSummonsElement::Main()
                                         effSkillBreakSE(m_tPos, 0x40);
                                         ccSeOn3D(0x29, m_tPos);
                                     }
+
                                     cameraShake(2, 2, 30, 2);
                                 }
+
                                 allEnd = 0;
                             }
                             break;
                         }
                     }
                 }
+
                 if (allEnd) {
                     m_delFlag = 1;
                 }
@@ -2945,6 +3097,7 @@ ccDarkSummonsElement::ccDarkSummonsElement(ccSkill* skillPtr, int level)
             if (ball[i].elm.m_gpBall) {
                 ball[i].elm.m_gpBall->pauseFlag = 1;
             }
+
             ball[i].status = 0;
             ball[i].splineTime = 0.0f;
             ball[i].addTime = 0.04f + ccRandF(0.01f);
@@ -2955,6 +3108,7 @@ ccDarkSummonsElement::ccDarkSummonsElement(ccSkill* skillPtr, int level)
         break;
     }
     }
+
     int ringNum = 16;
     for (int i = 0; i < ringNum; i++) {
         float dirc[4];
@@ -2964,6 +3118,7 @@ ccDarkSummonsElement::ccDarkSummonsElement(ccSkill* skillPtr, int level)
         dirc[2] = ccRandF(3.1415927f);
         effSummonRingElement(m_pos, dirc, 0xA5);
     }
+
     m_batGenerateSE = 0;
     m_batShockSE = 0;
     m_smokeGenerateSEOne = 0;
@@ -2974,6 +3129,7 @@ ccDarkSummonsElement::~ccDarkSummonsElement()
     if (m_ballTbl) {
         delete[] m_ballTbl;
     }
+
     if (m_elements) {
         delete[] m_elements;
     }
@@ -2984,6 +3140,7 @@ static inline float SignOf(float v, float d)
     if (v < 0.0f) {
         d *= -1.0f;
     }
+
     return d;
 }
 
@@ -3074,6 +3231,7 @@ void ccDarkSummonsElement::Main()
     if (ccSkillEntryCheck(m_skillPtr)) {
         sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
     }
+
     switch (m_level) {
     case 3: {
         for (i = 0; i < 32; elements++, i++) {
@@ -3092,10 +3250,12 @@ void ccDarkSummonsElement::Main()
                         m_batShockSE = 1;
                         m_proccess = m_count;
                     }
+
                     if (!(i & 3)) {
                         ccSeOn3DNote(0xAA, m_tPos, 0x34);
                     }
                 }
+
                 elements->splineTime += 0.03f;
                 ClearVector(dirc);
                 dirc[1] = atan2f(posP[2] - nposP[2], ccGetDist(posP, nposP));
@@ -3105,6 +3265,7 @@ void ccDarkSummonsElement::Main()
                 allEnd = 0;
             }
         }
+
         m_darkBall->Main();
         if (m_count >= 60) {
             if (allEnd) {
@@ -3117,9 +3278,11 @@ void ccDarkSummonsElement::Main()
         else if (!(m_count & 0x20)) {
             EntryBat();
         }
+
         if (m_batShockSE && m_count - m_proccess == 60) {
             m_batShockSE = 0;
         }
+
         m_count++;
         break;
     }
@@ -3143,6 +3306,7 @@ void ccDarkSummonsElement::Main()
                     break;
                 }
             }
+
             if (bAllEnd) {
                 m_delFlag = 1;
                 if (ccSkillEntryCheck(m_skillPtr)) {
@@ -3150,6 +3314,7 @@ void ccDarkSummonsElement::Main()
                 }
             }
         }
+
         for (int i = 0; i < 4; tbl++, i++) {
             elm = &tbl->elm;
             Btime = tbl->splineTime;
@@ -3165,17 +3330,21 @@ void ccDarkSummonsElement::Main()
                     if (eff) {
                         eff->SetScaleAnm(1.0f, 3.0f, 15.0f);
                     }
+
                     if (checkCameraShakeRange(m_tPos)) {
                         ccMenu->menuNoiz->SetNoizBs(20);
                         cameraShake(2, 2, 20, 2);
                     }
+
                     ccSeOn3D(0x39, m_tPos);
                     ccSeOn3DNote(0x23, m_tPos, 0x37);
                     if (elm->m_gpBall) {
                         elm->m_gpBall->pauseFlag = 1;
                     }
+
                     tbl->status = 0;
                 }
+
                 Btime += tbl->addTime;
                 if (Btime >= 1.0f) {
                     tbl->timeMode++;
@@ -3186,9 +3355,11 @@ void ccDarkSummonsElement::Main()
                         sceVu0CopyVector(tbl->cpP, tbl->epP);
                     }
                 }
+
                 tbl->splineTime = Btime;
             }
         }
+
         m_darkBall->Main();
         break;
     }
@@ -3217,9 +3388,11 @@ void ccDarkSummonsElement::EntryBall(int num)
                 break;
             }
         }
+
         if (index == -1) {
             break;
         }
+
         elm = &ball[index].elm;
         ccTransPosW2P(posP, m_pos);
         ClearVector(dirc);
@@ -3242,6 +3415,7 @@ void ccDarkSummonsElement::EntryBall(int num)
         if (ball[index].elm.m_gpBall) {
             ball[index].elm.m_gpBall->pauseFlag = 0;
         }
+
         ball[index].timeMode = 0;
         ball[index].splineTime = 0.0f;
         CalcSplinePoint(&ball[index]);
@@ -3249,6 +3423,7 @@ void ccDarkSummonsElement::EntryBall(int num)
             m_smokeGenerateSEOne = 1;
             ccSeOn3DNote(0xAE, m_tPos, 0x24);
         }
+
         create++;
     }
 }
@@ -3272,6 +3447,7 @@ void ccDarkSummonsElement::EntryBat()
             break;
         }
     }
+
     if (index != -1) {
         elm = &elements[index].elm;
         ccTransPosW2P(posP, m_pos);
@@ -3391,6 +3567,7 @@ void ccSoilSummonsElement::Main()
     if (ccSkillEntryCheck(m_skillPtr)) {
         sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
     }
+
     for (i = 0; i < m_elmNum; i++) {
         elm = &elements[i].elm;
         if (!elm->m_delFlag) {
@@ -3427,29 +3604,36 @@ void ccSoilSummonsElement::Main()
                         pos[2] += ccRandF(100.0f);
                         effExplode3(pos, spd, 1.0f, 5);
                     }
+
                     if (checkCameraShakeRange(m_tPos)) {
                         ccMenu->menuNoiz->SetNoizBs(20);
                         cameraShake(2, 2, 20, 2);
                     }
+
                     effRadiateSomething(elm->m_pos, elm->m_dirc, 45.0f, 4, 4);
                     if (i == 0 && ccSkillEntryCheck(m_skillPtr)) {
                         SkillDamage(m_skillPtr);
                     }
+
                     ccSeOn3D(0x41, elm->m_pos);
                     elm->m_delFlag = 1;
                 }
+
                 speed += 1.0f;
                 if (!(speed < 100.0f)) {
                     speed = 100.0f;
                 }
+
                 elm->m_speed[0] = elm->m_speed[1] = elm->m_speed[2] = speed;
                 elm->AnimateFade();
                 elm->Main();
                 break;
             }
+
             allEnd = 0;
         }
     }
+
     if (allEnd) {
         m_delFlag = 1;
     }
@@ -3467,6 +3651,7 @@ static inline float GroundPos(float* out, float* pos, float h)
     if (t != -1.0f) {
         ccTransPosP2W(out, ep);
     }
+
     return t;
 }
 
@@ -3487,6 +3672,7 @@ ccTreeSummonsElement::ccTreeSummonsElement(ccSkill* skillPtr, int level)
     if (GroundPos(m_pos, tpos, 1000.0f) == -1.0f) {
         sceVu0CopyVector(m_pos, tpos);
     }
+
     sceVu0CopyVector(m_sp, m_pos);
     m_anmRoots = new ccAnm;
     m_anmRoots->SetAnm(ccsc, "ANM_x403", 0);
@@ -3506,6 +3692,7 @@ ccTreeSummonsElement::ccTreeSummonsElement(ccSkill* skillPtr, int level)
         dirc[2] = ccRandF(3.1415927f);
         effSummonRingElement(m_pos, dirc, 0xA4);
     }
+
     sceVu0CopyVector(gpos, m_pos);
     gpos[2] += 400.0f;
     gen = &effElementGeneratorTbl[7];
@@ -3560,6 +3747,7 @@ ccTreeSummonsElement::ccTreeSummonsElement(ccSkill* skillPtr, int level)
             elm->SetScaleAnm(0.0f, 1.0f, 15.0f);
         }
     }
+
     ROOTS_T* roots = m_rootsTbl;
     float rot = 0.0f;
 
@@ -3579,6 +3767,7 @@ ccTreeSummonsElement::~ccTreeSummonsElement()
     if (m_needleTbl) {
         delete[] m_needleTbl;
     }
+
     delete m_cmpTree;
     delete m_anmRoots;
     m_gpLeaf->pauseFlag = 0;
@@ -3603,9 +3792,11 @@ static inline int StepFade(ccAnimateObject* o)
             o->m_fadeFlag = 0;
             return end;
         }
+
         o->m_fadeSpd += o->m_fadeAccel;
         end = 0;
     }
+
     return end;
 }
 // Tree grows; level 4 then fires its needles at the target
@@ -3621,12 +3812,14 @@ void ccTreeSummonsElement::Main()
     if (ccSkillEntryCheck(m_skillPtr)) {
         sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
     }
+
     sceVu0ScaleVector(scale, m_scale, 0.5f);
     for (i = 0; i < 8; rootsTbl++, i++) {
         roots->SetMatrix_PosRotZYXScale(rootsTbl->pos, m_dirc, scale);
         roots->localtp = m_transparency;
         roots->Draw();
     }
+
     switch (m_level) {
     case 3:
         switch (m_proccess) {
@@ -3664,11 +3857,13 @@ void ccTreeSummonsElement::Main()
                         SkillDamage(m_skillPtr);
                     }
                 }
+
                 fadeEnd = StepFade(this);
                 if (fadeEnd) {
                     m_delFlag = 1;
                 }
             }
+
             if (!(m_count & 0xF)) {
                 ccSeOn3D(0x38, m_tPos);
                 if (checkCameraShakeRange(m_tPos)) {
@@ -3676,6 +3871,7 @@ void ccTreeSummonsElement::Main()
                     cameraShake(2, 2, 20, 2);
                 }
             }
+
             m_count++;
             break;
         }
@@ -3689,6 +3885,7 @@ void ccTreeSummonsElement::Main()
                 cameraShake(2, 2, 20, 2);
             }
         }
+
         switch (m_proccess) {
         case 0: {
             int fadeEnd = AnimateFade();
@@ -3727,6 +3924,7 @@ void ccTreeSummonsElement::Main()
                     if (needle[i].interval-- < 0) {
                         needle[i].status++;
                     }
+
                     allEnd = 0;
                     break;
                 case 1: {
@@ -3736,6 +3934,7 @@ void ccTreeSummonsElement::Main()
                     if (fadeEnd && scaleEnd) {
                         needle[i].status++;
                     }
+
                     allEnd = 0;
                     break;
                 }
@@ -3771,6 +3970,7 @@ void ccTreeSummonsElement::Main()
                             }
                         }
                     }
+
                     allEnd = 0;
                     break;
                 }
@@ -3780,10 +3980,12 @@ void ccTreeSummonsElement::Main()
                             needle[i].status++;
                         }
                     }
+
                     allEnd = 0;
                     break;
                 }
             }
+
             if (allEnd) {
                 m_delFlag = 1;
             }
@@ -3824,6 +4026,7 @@ ccGoblinSummonsElement::ccGoblinSummonsElement(ccSkill* skillPtr, int level)
         dirc[2] = ccRandF(3.1415927f);
         effSummonRingElement(m_pos, dirc, 0xA6);
     }
+
     m_starTbl = 0;
     m_elements = 0;
     switch (level) {
@@ -3858,6 +4061,7 @@ ccGoblinSummonsElement::ccGoblinSummonsElement(ccSkill* skillPtr, int level)
                 sceVu0CopyVector(epP, spP);
                 epP[2] = tposP[2] + ccRandF(200.0f);
             }
+
             ccTransPosP2W(ep, epP);
             elm = &star->elm;
             sceVu0CopyVector(elm->m_sp, sp);
@@ -3901,11 +4105,13 @@ ccGoblinSummonsElement::~ccGoblinSummonsElement()
     if (m_starTbl) {
         delete[] m_starTbl;
     }
+
     if (m_elements) {
         for (int i = 0; i < 8; i++) {
             m_elements[i].gp->pauseFlag = 0;
             m_elements[i].gp->ParticleKill();
         }
+
         delete[] m_elements;
     }
 }
@@ -3932,6 +4138,7 @@ void ccGoblinSummonsElement::Main()
             if (star->elm.m_delFlag) {
                 continue;
             }
+
             switch (star->status) {
             case 0:
                 if (star->interval-- < 0) {
@@ -3948,6 +4155,7 @@ void ccGoblinSummonsElement::Main()
                 if (elm->m_speed[2] < -200.0f) {
                     elm->m_speed[2] = -200.0f;
                 }
+
                 if (elm->m_pos[2] <= elm->m_ep[2]) {
                     elm->m_delFlag = 1;
                     elm->m_gpTail->pauseFlag = 1;
@@ -3961,12 +4169,15 @@ void ccGoblinSummonsElement::Main()
                 }
                 break;
             }
+
             allEnd = 0;
         }
+
         if (allEnd) {
             if (ccSkillEntryCheck(m_skillPtr)) {
                 SkillDamage(m_skillPtr);
             }
+
             m_delFlag = 1;
         }
         break;
@@ -3984,6 +4195,7 @@ void ccGoblinSummonsElement::Main()
             if (!elements->status) {
                 continue;
             }
+
             BezierPointW(npP, genPosP, elements->cpP[0], elements->cpP[1], elements->epP, elements->splineTime);
             ccTransPosW2P(posP, elements->pos);
             ccTransPosP2W(np, npP);
@@ -4000,19 +4212,23 @@ void ccGoblinSummonsElement::Main()
                         eff->SetScaleAnm(1.0f, 3.0f, 15.0f);
                     }
                 }
+
                 if (checkCameraShakeRange(m_tPos)) {
                     ccMenu->menuNoiz->SetNoizBs(20);
                     cameraShake(2, 2, 20, 2);
                 }
+
                 dirc[0] = DEG2RAD(-0x4000);
                 effSkillBreakSE(skillPtr->tPos, 16);
             }
+
             elements->splineTime = splineTime;
             sceVu0CopyVector(elements->pos, np);
             sceVu0CopyVector(elements->star.m_pos, np);
             elements->star.Main();
             allEnd = 0;
         }
+
         if (m_count++ < 60) {
             if (m_count & 0x1F) {
                 _EntryElement(3);
@@ -4022,6 +4238,7 @@ void ccGoblinSummonsElement::Main()
             if (ccSkillEntryCheck(m_skillPtr)) {
                 SkillDamage(m_skillPtr);
             }
+
             m_delFlag = 1;
         }
         break;
@@ -4052,9 +4269,11 @@ void ccGoblinSummonsElement::_EntryElement(int n)
                 break;
             }
         }
+
         if (index == -1) {
             break;
         }
+
         ClearVector(offset);
         sceVu0UnitMatrix(mat);
         offset[0] = 100.0 + fabs(ccRandF(1000.0f));
@@ -4123,12 +4342,14 @@ ccMagicCircleElement::ccMagicCircleElement(int attr)
         }
         break;
     }
+
     if (name) {
         clt = (ccClutChunk*)ccsc->GetChunkAdrsF(name, 0);
         cltOld = (ccClutChunk*)ccsc->GetChunkAdrsF(cltTbl[6], 0);
         m_cmpCircle->Duplicate(0x2000);
         m_cmpCircle->ChangeClut(clt, cltOld);
     }
+
     m_cmpCircle->SetFogSw(0);
     m_fadeSpd = 0.0f;
     m_fadeLimit = 1.0f;
@@ -4162,8 +4383,10 @@ void ccMagicCircleElement::Draw()
             m_scaleSpd = 0.0f;
             m_status[1]++;
         }
+
         m_scale[0] = m_scale[1] = m_scale[2] = s;
     }
+
     if (m_fadeSpd != 0.0f) {
         float t = m_transparency;
 
@@ -4180,6 +4403,7 @@ void ccMagicCircleElement::Draw()
             m_fadeSpd = 0.0f;
             m_status[0]++;
         }
+
         m_transparency = t;
     }
 }
@@ -4205,8 +4429,10 @@ void ccLightBallElement::Init(float* pos, short attr)
         if (attr < 0) {
             attr = 0;
         }
+
         tex = attr + 0x6D;
     }
+
     gen = &effElementGeneratorTbl[12];
     ff = &effElementFFTbl[14];
     m_gpBall = new ccParticleGenerator(gen, ff, 0, 0, 0);
@@ -4273,11 +4499,13 @@ void ccDarkHandElement::Draw()
         if (cnt == STOP) {
             ccSeOn3D(0x38, m_pos);
         }
+
         m_speed[0] = m_speed[1] = m_speed[2] = -10.0f;
     }
     else {
         offset[2] += ElementSpeedX(this);
     }
+
     hand->AnimateForward();
     hand->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
     hand->localtp = m_transparency;
@@ -4394,6 +4622,7 @@ void ccFireElement::Draw()
     if (anmEnd) {
         fire->SetAnm(fire->anmChunk, 0);
     }
+
     SetFrameMatrix(kasa, mat);
     kasa->SetTransparency(m_transparency);
     kasa->Draw();
@@ -4464,6 +4693,7 @@ void ccStarElement::Draw()
     if (rot > 3.1415927f) {
         rot -= 6.2831855f;
     }
+
     m_dirc[1] = rot;
 }
 ccRockElement::ccRockElement()
@@ -4575,6 +4805,7 @@ void ccThunderElement::Draw()
         ccTransPosP2W(co->pos, co->posP);
         co++;
     }
+
     co = nco - 1;
     for (int i = 0; i < anmIndex; i++) {
         sceVu0CopyVector(posP, co->posP);
@@ -4598,14 +4829,17 @@ void ccThunderElement::Draw()
         co++;
         nco++;
     }
+
     if (anmIndex != 19 && ++anmIndex == 19) {
         m_bShock = 1;
     }
+
     if (m_bShock == 1) {
         m_endFlag = 1;
         m_status[0] = 1;
         m_bShock = 2;
     }
+
     if (m_bShock == 2) {
         float t = m_transparency;
 
@@ -4614,8 +4848,10 @@ void ccThunderElement::Draw()
             t = 0.0f;
             m_delFlag = 1;
         }
+
         m_transparency = t;
     }
+
     m_anmIndex = anmIndex;
 }
 ccIceElement::ccIceElement(int type)
@@ -4626,6 +4862,7 @@ ccIceElement::ccIceElement(int type)
     if (type < 0 || type > 8) {
         type = abs(ccRand()) % 8;
     }
+
     m_cmpIce = new ccClump(ccsc, nameTbl[type]);
 }
 ccIceElement::~ccIceElement()
@@ -4865,6 +5102,7 @@ ccRingElement::ccRingElement(float* VP, float* VR, float* VS, int Mode)
         tempChunk = (ccClutChunk*)Effccsc->GetChunkAdrsF(CLUTSTR, 0);
         EffCmp->ChangeClut(tempChunk, (ccClutChunk*)Effccsc->GetChunkAdrsF(CLUT, 0));
     }
+
     sceVu0CopyVector(Pos, VP);
     sceVu0CopyVector(Rot, VR);
     sceVu0CopyVector(Scale, VS);
@@ -4887,8 +5125,10 @@ void ccRingElement::Draw()
         if (t < 0.0f) {
             m_delFlag = 1;
         }
+
         Transparency = t;
     }
+
     EffCmp->Draw();
 }
 ccFireBallElement::ccFireBallElement()
@@ -4946,6 +5186,7 @@ ccSoilUpheavalElement::ccSoilUpheavalElement(int type)
     if (type < 0 || type > 3) {
         type = abs(ccRand() & 3);
     }
+
     m_rock.Init((ccClumpChunk*)ccsc->GetChunkAdrsF(nameTbl[type], 0));
     SetFade(0.0f, 1.0f, 8.0f);
 }
@@ -4984,6 +5225,7 @@ void ccSoilUpheavalElement::Draw()
     else {
         offset[2] += speed[0];
     }
+
     sceVu0CopyVector(m_offset, offset);
     sceVu0CopyVector(m_speed, speed);
     ccTransPosW2P(spP, m_sp);
@@ -5026,6 +5268,7 @@ ccTreeUpheavalElement::ccTreeUpheavalElement(int type)
     if (type < 0 || type > 3) {
         type = abs(ccRand() & 3);
     }
+
     m_tree.Init((ccClumpChunk*)ccsc->GetChunkAdrsF(nameTbl[type], 0));
     SetFade(0.0f, 1.0f, 8.0f);
     m_scale[0] = m_scale[1] = m_scale[2] = 2.0f;
@@ -5070,6 +5313,7 @@ void ccTreeUpheavalElement::Draw()
     else {
         offset[2] += speed[0];
     }
+
     sceVu0CopyVector(m_offset, offset);
     sceVu0CopyVector(m_speed, speed);
     ccTransPosW2P(spP, m_sp);
@@ -5195,6 +5439,7 @@ ccExplodeElement::ccExplodeElement(int attr)
         c = "c5";
         break;
     }
+
     for (i = 0; i < 4; i++) {
         obj = (ccObj*)GetSubst(m_anm, nameTbl[i]);
         strcpy(buff, cltTbl[i]);
@@ -5204,6 +5449,7 @@ ccExplodeElement::ccExplodeElement(int attr)
         if (obj->model) {
             obj->model->ChangeClut(clut, 0);
         }
+
         obj->fogSW = 0;
     }
 }
@@ -5279,9 +5525,11 @@ ccEnergyGrowElement::ccEnergyGrowElement(float* gp, float* vp, float* rp, float*
 
         cltStr = c[(unsigned int)(type - 0x86)];
     }
+
     if (cltStr) {
         clt = (ccClutChunk*)ccscPtcl->GetChunkAdrsF(cltStr, 0);
     }
+
     m_energy.Init(eff, 1);
     m_energy.tex.clutChunk = clt;
     m_energy.SetPrim(m_energy.GetPrim() & ~0x20);
@@ -5316,6 +5564,7 @@ void ccEnergyGrowElement::Draw()
             if (movV < movMax && v > movMax) {
                 v = movMax;
             }
+
             tbl->velocity = v;
             switch (tbl->status) {
             case 1:
@@ -5325,6 +5574,7 @@ void ccEnergyGrowElement::Draw()
                     t = 1.0f;
                     tbl->status++;
                 }
+
                 tbl->transparency = t;
                 break;
             case 2:
@@ -5334,6 +5584,7 @@ void ccEnergyGrowElement::Draw()
                     t = 0.0f;
                     tbl->status++;
                 }
+
                 tbl->noFade = t;
                 break;
             case 3:
@@ -5343,27 +5594,35 @@ void ccEnergyGrowElement::Draw()
                     t = 0.0f;
                     tbl->status = 0;
                 }
+
                 tbl->transparency = t;
                 break;
             }
         }
+
         tbl++;
     }
+
     if (m_life) {
         _Entry(m_genV);
     }
+
     if (m_genA) {
         m_genV += m_genA;
     }
+
     if (m_genRnd) {
         m_genV = m_genV * ccRandF(1.0f, m_genRnd);
     }
+
     if (m_genV < 0) {
         m_genV = -m_genV;
     }
+
     if (m_radius < m_radMax) {
         m_radius += m_radV;
     }
+
     if (m_life > 0) {
         m_life--;
     }
@@ -5412,6 +5671,7 @@ void ccEnergyGrowElement::_Entry(int n)
                         rnd = movRnd + fabs(ccRandF(1.0f - movRnd));
                     }
                 }
+
                 tbl->velocity = velocity * rnd;
                 rnd = 1.0f;
                 if (fadeRnd) {
@@ -5422,6 +5682,7 @@ void ccEnergyGrowElement::_Entry(int n)
                         rnd = fadeRnd + fabs(ccRandF(1.0f - fadeRnd));
                     }
                 }
+
                 tbl->fadeIn = fadeIn * rnd;
                 tbl->noFade = noFade * rnd;
                 tbl->fadeOut = fadeOut * rnd;
@@ -5431,6 +5692,7 @@ void ccEnergyGrowElement::_Entry(int n)
                 tbl++;
                 break;
             }
+
             index++;
             tbl++;
         }
@@ -5464,6 +5726,7 @@ void ccBubbleElement::Draw()
     if (m_pat >= PatternCount(eff)) {
         m_pat = 0;
     }
+
     fadeEnd = AnimateFade();
     scaleEnd = AnimateScale();
     switch (m_proccess) {
@@ -5491,10 +5754,12 @@ ccEffectElement* ccFallElementGenerate(ccSkill* skillPtr, int atr, int level)
     else {
         eff = new ccFallElement(skillPtr, atr & 0xFC, level);
     }
+
     if (ccEffectElementManager::GetInstance()->Entry(eff) == false) {
         delete eff;
         eff = 0;
     }
+
     return eff;
 }
 // Three offsets, 120 degrees apart
@@ -5521,6 +5786,7 @@ ccTornadeElement::ccTornadeElement(ccSkill* skillPtr, int level)
             r -= 6.2831855f;
         }
     }
+
     ClearVector(m_offsets[3]);
 }
 void ccTornadeElement::Main()
@@ -5532,6 +5798,7 @@ void ccTornadeElement::Main()
             return;
         }
     }
+
     if (m_level == 3) {
         _Level3();
     }
@@ -5573,6 +5840,7 @@ void ccTornadeElement::_Level3()
         creator = m_skillPtr->creator;
         target = m_skillPtr->target;
     }
+
     sceVu0CopyVector(tPos, m_tPos);
     ccTransPosW2P(tPosP, tPos);
     if (count == START_1[0]) {
@@ -5584,6 +5852,7 @@ void ccTornadeElement::_Level3()
     else if (count == START_1[2]) {
         index = 2;
     }
+
     if (index >= 0) {
         float p[4];
 
@@ -5591,6 +5860,7 @@ void ccTornadeElement::_Level3()
         sceVu0AddVector(p, tPos, m_offsets[m_index]);
         effSummonRingElement(p, m_dirc, 0xC3);
     }
+
     index = -1;
     if (count == START_2[0]) {
         index = 0;
@@ -5601,6 +5871,7 @@ void ccTornadeElement::_Level3()
     else if (count == START_2[2]) {
         index = 2;
     }
+
     if (index >= 0) {
         int sndcode[4] = { 0x3A, 0x3B, 0x3C, 0x3D };
         float p[4];
@@ -5611,6 +5882,7 @@ void ccTornadeElement::_Level3()
         ccSeOn3D(sndcode[m_level - 1], p);
         EntryRings(m_index++, m_skillPtr->param, 2);
     }
+
     if (count == TC1 || count == TC2 || count == TC3 || count == TC4 || count == TC5 || count == TC6 || count == TC7 || count == TC8 || count == TC9) {
         if (ccSkillEntryCheck(m_skillPtr)) {
             if (target && ccCheckTarget(target)) {
@@ -5624,6 +5896,7 @@ void ccTornadeElement::_Level3()
     else if (count > TC9) {
         m_delFlag = 1;
     }
+
     if (count == BLUR && checkCameraShakeRange(m_tPos)) {
         ccMenu->menuNoiz->SetNoizBs(20);
         cameraShake(2, 2, 20, 2);
@@ -5655,6 +5928,7 @@ void ccTornadeElement::_Level4()
         target = SkillTarget(m_skillPtr);
         creator = SkillCreator(m_skillPtr);
     }
+
     sceVu0CopyVector(tPos, m_tPos);
     ccTransPosW2P(tPosP, tPos);
     if (count == START_1[0]) {
@@ -5669,6 +5943,7 @@ void ccTornadeElement::_Level4()
     else if (count == START_1[3]) {
         index = 3;
     }
+
     if (index == 3) {
         float p[4];
 
@@ -5676,6 +5951,7 @@ void ccTornadeElement::_Level4()
         sceVu0AddVector(p, tPos, m_offsets[m_index]);
         effSummonRingElement(p, m_dirc, 0xC3);
     }
+
     index = -1;
     if (count == START_2[0]) {
         index = 0;
@@ -5689,6 +5965,7 @@ void ccTornadeElement::_Level4()
     else if (count == START_2[3]) {
         index = 3;
     }
+
     if (index >= 0) {
         int level = 2;
         int sndcode[4] = { 0x3A, 0x3B, 0x3C, 0x3D };
@@ -5697,12 +5974,14 @@ void ccTornadeElement::_Level4()
         if (index == 3) {
             level = 4;
         }
+
         ccTransPosW2P(p, m_tPos);
         sceVu0AddVector(p, p, m_offsets[m_index]);
         ccTransPosP2W(p, p);
         ccSeOn3D(sndcode[level - 1], p);
         EntryRings(m_index++, m_skillPtr->param, level);
     }
+
     if (count == TC1 || count == TC2 || count == TC3 || count == TC4 || count == TC5 || count == TC6 || count == TC7 || count == TC8 || count == TC9) {
         if (ccSkillEntryCheck(m_skillPtr)) {
             if (target && ccCheckTarget(target)) {
@@ -5716,6 +5995,7 @@ void ccTornadeElement::_Level4()
     else if (count > TC9) {
         m_delFlag = 1;
     }
+
     if (count == BLUR && checkCameraShakeRange(m_tPos)) {
         ccMenu->menuNoiz->SetNoizBs(20);
         cameraShake(0, 2, 20, 2);
@@ -5757,6 +6037,7 @@ ccEffectElement* effExplode3(float* pos, float* spd, float scale, int attr)
     if (attr < 0 || attr > 5) {
         attr = abs(ccRand() % 6);
     }
+
     eff = new ccExplodeElement(attrTbl[attr] & 0xFC);
     sceVu0CopyVector(eff->m_pos, pos);
     sceVu0CopyVector(eff->m_speed, spd);
@@ -5765,6 +6046,7 @@ ccEffectElement* effExplode3(float* pos, float* spd, float scale, int attr)
         delete eff;
         eff = 0;
     }
+
     return eff;
 }
 void effThunderShock(float* pos, int type)
@@ -5780,6 +6062,7 @@ void effThunderShock(float* pos, int type)
     if (type < 0 || type > 2) {
         type = 0;
     }
+
     ClearVector(dirc);
     ClearVector(spd);
     effSummonRingElement(pos, dirc, 200);
@@ -5833,10 +6116,12 @@ ccEffectElement* ccUpheavalElementGenerate(ccSkill* skillPtr, int level)
         eff = new ccDarkUpheavalMngrElement(skillPtr, level);
         break;
     }
+
     if (ccEffectElementManager::GetInstance()->Entry(eff) == false) {
         delete eff;
         eff = 0;
     }
+
     return eff;
 }
 ccEffectElement* ccSkillTornadeElementsGenerate(ccSkill* skillPtr, int level)
@@ -5847,6 +6132,7 @@ ccEffectElement* ccSkillTornadeElementsGenerate(ccSkill* skillPtr, int level)
         delete eff;
         eff = 0;
     }
+
     return eff;
 }
 ccThunderBoltElement::~ccThunderBoltElement()
@@ -5904,6 +6190,7 @@ ccThunderBoltElement::ccThunderBoltElement(float* vec, int SetTime, float Ran, i
         ClearVector(DefaultData.OffSet);
         sceVu0CopyVector(DefaultData.RndPoint, RndPoint);
     }
+
     sceVu0CopyVector(CenterPos, vec);
     CLUT = "CLT_x012";
     switch (Thunder_Mode) {
@@ -5917,6 +6204,7 @@ ccThunderBoltElement::ccThunderBoltElement(float* vec, int SetTime, float Ran, i
         CLUTSTR = CLUT;
         break;
     }
+
     CmpStr = "CMP_x012";
     PlaStr = "particle";
     Effccsc = ccStream::GetCCSAdrs(PlaStr);
@@ -5991,15 +6279,18 @@ void ccThunderBoltElement::Draw()
         else {
             MissileSmokeGenerator[8].gRadius = BottomRange + 100.0f;
         }
+
         gp = new ccParticleGenerator(&MissileSmokeGenerator[8], &MissileSmokeForceField[9], 0, 0, 0);
         sceVu0AddVector(CenterPos, CenterPos, DefaultData.OffSet);
         sceVu0CopyVector(gp->pos, CenterPos);
         if (gp) {
             gp->distSW = 0;
         }
+
         startParticleGenerator(gp);
         flg = 0;
     }
+
     ModelRange = 200.0f;
     range = 0.0011111111f * ModelRange;
     for (i = 0; i < num; i++) {
@@ -6028,8 +6319,10 @@ void ccThunderBoltElement::Draw()
             SetFrameMatrix(thunder, ModelMat);
             thunder->Draw();
         }
+
         tbl++;
     }
+
     if (hoge++ == Time) {
         m_delFlag = 1;
         EndFlg = 1;
@@ -6040,6 +6333,7 @@ void ccThunderBoltElement::Draw()
             if (gp2) {
                 gp2->distSW = 0;
             }
+
             sceVu0CopyVector(gp2->pos, CenterPos);
             startParticleGenerator(gp2);
         }
@@ -6087,6 +6381,7 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, int size)
         if (size < 0) {
             size = ccCheckObjectSize(ch);
         }
+
         switch (size) {
         case 4:
             s = 2.0f;
@@ -6098,6 +6393,7 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, int size)
             s = 7.0f;
             break;
         }
+
         scale[0] = scale[1] = scale[2] = 0.5f * s;
         eff = effResistantShield(ch, type, scale);
     }
@@ -6115,6 +6411,7 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, int size)
             s = 7.0f;
             break;
         }
+
         if (s > 0.0f) {
             scale[0] = scale[1] = scale[2] = s;
         }
@@ -6125,8 +6422,10 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, int size)
             scale[3] = 1.0f;
             sceVu0ScaleVector(scale, scale, 0.01f);
         }
+
         eff = effResistantShield(ch, type, scale);
     }
+
     return eff;
 }
 inline ccResistantShieldElement::ccResistantShieldElement(ccChar* ch, int type)
@@ -6139,6 +6438,7 @@ inline ccResistantShieldElement::ccResistantShieldElement(ccChar* ch, int type)
     else if (type > 1) {
         type = 1;
     }
+
     m_anmShield = new ccAnm;
     if (type == 0) {
         m_anmShield->SetAnm(ccsc, "ANM_x070", 0);
@@ -6146,6 +6446,7 @@ inline ccResistantShieldElement::ccResistantShieldElement(ccChar* ch, int type)
     else {
         m_anmShield->SetAnm(ccsc, "ANM_x069", 0);
     }
+
     m_targetChar = ch;
 }
 ccEffectElement* effResistantShield(ccChar* ch, int type, float* scale)
@@ -6161,10 +6462,12 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, float* scale)
     if (!ccCheckTarget(ch) || (ch->condition.dead != 0 && ch->condition.dead != 1)) {
         return 0;
     }
+
     tch = ch->affectPerson;
     if (ccCheckTarget(tch) && tch->condition.dead != 0 && tch->condition.dead != 1) {
         return 0;
     }
+
     eff = new ccResistantShieldElement(ch, type);
     if (eff && ccEffectElementManager::GetInstance()->Entry(eff)) {
         ClearVector(offset);
@@ -6184,5 +6487,6 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, float* scale)
         delete eff;
         eff = 0;
     }
+
     return eff;
 }

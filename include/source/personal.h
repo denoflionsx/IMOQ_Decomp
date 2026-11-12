@@ -304,6 +304,7 @@ public:
                 return &msgBuff[i];
             }
         }
+
         return 0;
     }
     ccAISysMsg* SearchQueued(int n)
@@ -315,6 +316,7 @@ public:
                 return &msgBuff[i];
             }
         }
+
         return 0;
     }
     ccAISysMsg* SearchQueuedP(int n, int p, void* ptr)
@@ -326,6 +328,7 @@ public:
                 return &msgBuff[i];
             }
         }
+
         return 0;
     }
     // n is the message class (name's high 16 bits)
@@ -338,6 +341,7 @@ public:
                 return &msgBuff[i];
             }
         }
+
         return 0;
     }
     void Deliver()
@@ -360,6 +364,7 @@ public:
                 return entryAI[i];
             }
         }
+
         return 0;
     }
     int EntryIndex(int n)
@@ -371,6 +376,7 @@ public:
                 return i;
             }
         }
+
         return -1;
     }
     ccChar* CheckEntryChar(int n)
@@ -382,6 +388,7 @@ public:
                 return entryAI[i]->bodyPtr;
             }
         }
+
         return 0;
     }
     void Withdrawal(int id)

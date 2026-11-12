@@ -80,6 +80,7 @@ int ccGetTexBuffSizeSub(unsigned char psm, unsigned short w, unsigned short h)
         s = ((w + 127) / 128) * ((h + 127) / 128);
         break;
     }
+
     return p - 31 + s * 32;
 }
 
@@ -108,6 +109,7 @@ unsigned int ccGetTexTransSize(unsigned char psm, unsigned short w, unsigned sho
         bsize = 4;
         break;
     }
+
     return (w * h * bsize + 127) >> 7;
 }
 
@@ -196,6 +198,7 @@ signed short ccGetBuffAdrs(unsigned char type, short fx, short fy)
         ccHalt();
         break;
     }
+
     return (fy / 32 + fx / 64 * 32) * 32 + btbl[(fy % 32) / dy * (64 / dx) + (fx % 64) / dx];
 }
 
@@ -215,5 +218,6 @@ signed short ccGetPageAdrs(unsigned char type, short fx, short fy)
     case PSMT4:
         break;
     }
+
     return fy / 32 + fx / 64 * 32;
 }

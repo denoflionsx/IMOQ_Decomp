@@ -66,6 +66,7 @@ void ccLattice::ClearCnt()
         for (i = 0; i < maxX; i++) {
             vertex[i].cnt = 0;
         }
+
         cFlag = 0;
         tail = head;
     }
@@ -98,6 +99,7 @@ void ccLattice::MakePacket(int x, int a, int b, int k)
         vertex[x].calcFlag[a] = 1;
         sortZ += vertex[x].pos[a][2];
     }
+
     if (vertex[x].calcFlag[b]) {
         sceVu0CopyVector(s->v2.fv, (float*)vertex[x].pos2[b]);
     }
@@ -108,9 +110,11 @@ void ccLattice::MakePacket(int x, int a, int b, int k)
         vertex[x].calcFlag[b] = 1;
         sortZ += vertex[x].pos[b][2];
     }
+
     if (s->v1.ui32[2] > (unsigned)(ptr = -1) || s->v1.i32[2] < 0 || s->v2.i32[2] < 0) {
         kick = 0x8000;
     }
+
     s->v1.i32[0] -= 0x7000;
     s->v1.i32[1] -= 0x7200;
     s->v2.i32[0] -= 0x7000;
@@ -118,12 +122,14 @@ void ccLattice::MakePacket(int x, int a, int b, int k)
     if (abs(s->v1.i32[0]) > 0x2800 || abs(s->v1.i32[1]) > 0x2400 || abs(s->v2.i32[0]) > 0x2800 || abs(s->v2.i32[1]) > 0x2400) {
         kick = 0x8000;
     }
+
     if (vertex[x].cnt < 5) {
         n = alpha * vertex[x].cnt / 5;
     }
     else {
         n = alpha;
     }
+
     s->c.ul128 = *(u_long128*)latticeAttributeColorTable[color & 0xF];
     s->c.i32[3] = n;
     ptr = num * 4 + 6;
@@ -131,6 +137,7 @@ void ccLattice::MakePacket(int x, int a, int b, int k)
     if (k) {
         kick = 0x8000;
     }
+
     s->pack[ptr].ul128 = s->c.ul128;
     s->pack[(int)(ptr + 1)].ul128 = 0;
     s->pack[(int)(ptr + 1)].i32[0] = s->v1.i32[0] + 0x7000;
@@ -194,6 +201,7 @@ void ccLattice::SendPacket()
         AddSort(sortZ, pack);
         ccLayer::active = alp;
     }
+
     nFlag = 0;
     num = 0;
     sortZ = 0.0f;
@@ -216,14 +224,17 @@ void ccLattice::NextVertex()
     if (head == tail) {
         nFlag = 1;
     }
+
     if (--head < 0) {
         head = maxX - 1;
     }
+
     if (head == tail) {
         if (--tail < 0) {
             tail = maxX - 1;
         }
     }
+
     vertex[head].cnt = 6;
     if (!iFlag) {
         n = ++iNum;
@@ -249,6 +260,7 @@ void ccLattice::Disp()
             packetSize = maxX * (maxY - 1) * 4 + 6;
             packetTop = (ccQW*)ccMalloc(packetSize * 32);
         }
+
         alp = ccLayer::active;
         worldman->SetActiveLayer(3);
         y1 = 0;
@@ -259,6 +271,7 @@ void ccLattice::Disp()
             if (x1 >= 16) {
                 x1 = 0;
             }
+
             while (x1 != tail) {
                 MakePacket(x1, y1, y2, 0);
                 x1++;
@@ -266,14 +279,17 @@ void ccLattice::Disp()
                     x1 = 0;
                 }
             }
+
             MakePacket(x1, y1, y2, 0);
             y1++;
             if (y1 >= maxY - 1) {
                 break;
             }
+
             MakePacket(head, y1, y1 + 1, 1);
         }
     }
+
     SendPacket();
     ccLayer::active = alp;
     for (i = 0, j = 0; i < 16; i++) {
@@ -290,6 +306,7 @@ void ccLattice::Disp()
             j++;
         }
     }
+
     if (j == 16 && head != tail) {
         tail = head;
     }

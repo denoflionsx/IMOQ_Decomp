@@ -13,5 +13,6 @@ float dptofp(double arg_a)
     if (in.fraction.ll & 0x3FFFFFFF) {
         frac |= 1;
     }
+
     return __make_fp(in.class, in.sign, in.normal_exp, frac);
 }

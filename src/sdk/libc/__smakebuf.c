@@ -20,6 +20,7 @@ void __smakebuf(register struct __sFILE* fp)
         fp->_bf._size = 1;
         return;
     }
+
     if (fp->_file < 0 || _fstat_r(fp->_data, fp->_file, &st) < 0) {
         couldbetty = 0;
         size = BUFSIZ;
@@ -36,6 +37,7 @@ void __smakebuf(register struct __sFILE* fp)
             fp->_flags |= __SNPT;
         }
     }
+
     if ((p = _malloc_r(fp->_data, size)) == 0) {
         fp->_flags |= __SNBF;
         fp->_bf._base = fp->_p = fp->_nbuf;

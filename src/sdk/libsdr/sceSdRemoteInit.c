@@ -27,13 +27,16 @@ int sceSdRemoteInit(void)
             printf("sceSdRemoteInit() RPC bind error!\n");
             return -1;
         }
+
         // Give the IOP time to bind
         for (delay = 10000; delay != -1; delay--) {
         }
+
         if (sceSd_gCd.serve) {
             break;
         }
     }
+
     FlushCache(0);
     return 0;
 }
@@ -45,6 +48,7 @@ int sceSdTransToIOP(void* buff, unsigned int sendAddr, unsigned int size, unsign
     if (!isBlock) {
         return -1;
     }
+
     transData.data = (unsigned int)buff;
     transData.addr = sendAddr;
     transData.size = size;
@@ -53,10 +57,12 @@ int sceSdTransToIOP(void* buff, unsigned int sendAddr, unsigned int size, unsign
     if (!id) {
         return -1;
     }
+
     if (isBlock == 1) {
         while (sceSifDmaStat(id) >= 0) {
         }
     }
+
     return 0;
 }
 
@@ -77,6 +83,7 @@ int sceSdRemote(int arg, ...)
     unsigned int mode;
     sceSifEndFunc callback = 0;
     int result;
+
     // FAKEMATCH: frame slot
     int pad[4];
 
@@ -87,12 +94,14 @@ int sceSdRemote(int arg, ...)
     for (i = 0; i < 6; i++) {
         *out++ = va_arg(args, unsigned int);
     }
+
     va_end(args);
     mode = 0;
     if (arg == 0) {
         mode = 1;
         callback = sceSd_gEnd_func;
     }
+
     if (func == 0x8160) {
         if (sbuff[1] == 0) {
             _sce_sdr_transIntr0Hdr = sbuff[2];
@@ -107,6 +116,7 @@ int sceSdRemote(int arg, ...)
         _sce_sdr_spu2IntrHdr = sbuff[1];
         _sce_sdr_spu2IntrArg = sbuff[2];
     }
+
     if (func == 0x8130) {
         sceSifCallRpc(&sceSd_gCd, 0x8130 | sbuff[1], mode, (void*)sbuff[2], 64, 0, 0, callback, (void*)sbuff[0]);
         result = sbuff[0];
@@ -122,6 +132,7 @@ int sceSdRemote(int arg, ...)
         sceSifCallRpc(&sceSd_gCd, func, mode, sbuff, 64, sbuff, 16, callback, sbuff);
         result = sbuff[0];
     }
+
     // Unset on the 0x8140 path
     return result;
 }

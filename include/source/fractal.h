@@ -50,6 +50,7 @@ public:
             if (!path) {
                 path = new tagNSPLINEDATA[keyNum];
             }
+
             path[index].val = value;
         }
     }
@@ -77,6 +78,7 @@ public:
                 end = 1;
             }
         }
+
         t = (nowFrame - path[nowKey].frameno) / path[nowKey].framespan;
         t2 = t * t;
         t3 = t2 * t;

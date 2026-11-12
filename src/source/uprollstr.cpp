@@ -37,6 +37,7 @@ ccUprollStr::ccUprollStr()
         line[i].sx = 1.0f;
         line[i].sy = 1.0f;
     }
+
     lineTop = 0;
     lineNum = 0;
     x = 0;
@@ -65,6 +66,7 @@ void ccUprollStr::AddStr(const char* str, int fontColor, int fontType, float _sx
         sp0++;
         str++;
     }
+
     *sp0 = 0;
     len = sp0 - newl->str;
     newl->alphaCnt = 24;
@@ -83,6 +85,7 @@ void ccUprollStr::AddStr(const char* str, int fontColor, int fontType, float _sx
     if (oldl->ly < v + 16) {
         oldl->addly = v + 16 - oldl->ly;
     }
+
     newl->addly = 0x120;
 }
 
@@ -143,9 +146,11 @@ void ccUprollStr::Ctrl()
                 if (yd == 0) {
                     yd = 1;
                 }
+
                 now->ly += yd;
                 now->addly -= yd;
             }
+
             ly += now->ly;
             now->alphaCnt--;
             if (now->alphaCnt < -8) {
@@ -159,9 +164,11 @@ void ccUprollStr::Ctrl()
                 alpha = 0x80;
                 displine = i + 1;
             }
+
             if (ly > 0xA00) {
                 break;
             }
+
             if (ly > 0x500) {
                 alpha -= ((ly - 0x500) * 8) / 80;
                 if (alpha < 0) {
@@ -171,12 +178,14 @@ void ccUprollStr::Ctrl()
                     displine = i + 1;
                 }
             }
+
             now->alpha = alpha;
             now--;
             if (now < line) {
                 now = &line[15];
             }
         }
+
         lineNum = displine;
     }
 }
@@ -218,6 +227,7 @@ void ccDamUprStr::CtrlAll()
         if (!damupr->ch) {
             continue;
         }
+
         if (ccCheckTarget(damupr->ch) == 0) {
             if (damupr->uproll.lineNum == 0) {
                 delete damupr;
@@ -237,6 +247,7 @@ void ccDamUprStr::CtrlAll()
                     damupr->uproll.dispSw = 1;
                     goto ctrl;
                 }
+
                 sceVu0CopyVector(vec, damupr->ch->pos);
             }
             else {
@@ -244,6 +255,7 @@ void ccDamUprStr::CtrlAll()
                 vec[2] += 0.9f * damupr->ch->base->height;
                 meterOfsY = 16;
             }
+
             f = 0;
             __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(vec2));
             vec2[2] = 160.0f;
@@ -259,21 +271,25 @@ void ccDamUprStr::CtrlAll()
                     ivec[1] += 0xE00;
                     ivec[1] /= 16;
                 }
+
                 if (ivec[0] < 26) {
                     ivec[0] = 26;
                 }
                 else if (ivec[0] > 486) {
                     ivec[0] = 486;
                 }
+
                 if (ivec[1] < 90) {
                     ivec[1] = 90;
                 }
                 else if (ivec[1] > 436) {
                     ivec[1] = 436;
                 }
+
                 damupr->uproll.SetPos(ivec[0], ivec[1] + meterOfsY);
                 f = 1;
             }
+
             damupr->uproll.dispSw = f != 0;
         }
     ctrl:
@@ -301,6 +317,7 @@ static inline ccDamUprStr* Search(ccChar* ch)
             return (ccDamUprStr*)nowl;
         }
     }
+
     return 0;
 }
 
@@ -313,6 +330,7 @@ ccDamUprStr* ccDamUprStr::AddStr(const char* str, int col, int ftype, ccChar* ch
         damupr = new ccDamUprStr;
         damupr->ch = ch;
     }
+
     damupr->uproll.AddStr(str, col, ftype, sx, sy);
     damupr->uproll.dispSw = 0;
     return damupr;
@@ -502,6 +520,7 @@ static inline int IconNo(int i, ccCondition*& con, ccBattleAbility* bta, ccAttri
         }
         break;
     }
+
     return n1;
 }
 
@@ -532,11 +551,13 @@ int ccConditionIconNum(ccChar* cmnd)
         bta = &bprm->temp.battleAbility;
         atr = &bprm->temp.attribute;
     }
+
     for (int i = 0; i < 21; i++) {
         n1 = IconNo(i, con, bta, atr);
         if (n1 != -1) {
             n0++;
         }
     }
+
     return n0;
 }

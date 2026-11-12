@@ -104,12 +104,15 @@ EVENTAREA02::EVENTAREA02()
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
+
     for (i = 0; i < 25; i++) {
         anmArray[i] = 0;
     }
+
     for (i = 0; i < 5; i++) {
         bg[i] = 0;
     }
+
     lightNum = 0;
     lgtAnm = 0;
     revAnm = 0;
@@ -145,6 +148,7 @@ inline void SetBlock0Fog()
     // FAKEMATCH
     if (0) {
     }
+
     if (0) {
     }
 
@@ -172,19 +176,23 @@ void EVENTAREA02::ChangeBlock(int block)
         delete modelArray[i];
         modelArray[i] = 0;
     }
+
     for (i = 0; i < 25; i++) {
         delete anmArray[i];
         anmArray[i] = 0;
     }
+
     for (i = 0; i < 5; i++) {
         delete bg[i];
         bg[i] = 0;
     }
+
     if (lightNum) {
         for (i = lightNum - 1; i > 0; i--) {
             RemoveLight(lightList[i]);
         }
     }
+
     delete lgtAnm;
     lgtAnm = 0;
     delete revAnm;
@@ -196,9 +204,11 @@ void EVENTAREA02::ChangeBlock(int block)
         for (i = 0; i < modelNum; i++) {
             modelArray[i] = new STATICMODEL(ccs, &EA_MODELTABLE02[i]);
         }
+
         for (i = 0; i < anmNum; i++) {
             anmArray[i] = new STATICOBJECT(ccs, &EA_OBJTABLE02[i]);
         }
+
         bg[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_2bg1_1", 0));
         bg[3]->SetFogSw(0);
         bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_2wa1_1", 0));
@@ -232,6 +242,7 @@ void EVENTAREA02::ChangeBlock(int block)
                 break;
             }
         }
+
         bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
         objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
         objTexGrp2 = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj2", 0);
@@ -247,9 +258,11 @@ void EVENTAREA02::ChangeBlock(int block)
         for (i = 0; i < modelNum; i++) {
             modelArray[i] = new STATICMODEL(ccs, &EA_MODELTABLE0202[i]);
         }
+
         for (i = 0; i < anmNum; i++) {
             anmArray[i] = new STATICOBJECT(ccs, &EA_OBJTABLE0202[i]);
         }
+
         bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_2bg1_2", 0));
         bg[0]->SetFogSw(0);
         lgtAnm = new ccAnm;
@@ -277,6 +290,7 @@ void EVENTAREA02::ChangeBlock(int block)
                 break;
             }
         }
+
         bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
         objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
         objTexGrp2 = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj2", 0);
@@ -311,6 +325,7 @@ void EVENTAREA02::DrawLensFlare()
         else {
             cameraGetRot(crot, 1);
         }
+
         cameraGetView(viewPos, camID);
         viewPos[0] = 0.0f;
         viewPos[1] = -2500.0f;
@@ -347,6 +362,7 @@ void EVENTAREA02::DrawBG()
         for (i = 0; i < sizeof(EA_moveTex02) / sizeof(MOVETEX); i++) {
             MoveTexture(&EA_moveTex02[i], ccs);
         }
+
         ccLayer::active = worldman->bgLayer[3];
         bg[3]->SetMatrix_PosRotZYX(pos, rot);
         bg[3]->Draw();
@@ -377,11 +393,13 @@ void EVENTAREA02::DrawObj()
             modelArray[i]->Draw();
         }
     }
+
     for (i = 0; i < anmNum; i++) {
         if (anmArray[i]->type == 2) {
             anmArray[i]->Draw();
         }
     }
+
     objTexGrp->UnlockBlt();
     objTexGrp->MakePacketLoadData(ccLayer::active);
 }
@@ -401,6 +419,7 @@ void EVENTAREA02::DrawObj2()
             }
         }
     }
+
     objTexGrp2->UnlockBlt();
     objTexGrp2->MakePacketLoadData(ccLayer::active);
 }
@@ -415,6 +434,7 @@ void EVENTAREA02::DrawFloor()
             modelArray[i]->Draw();
         }
     }
+
     floorTexGrp->UnlockBlt();
     floorTexGrp->MakePacketLoadData(ccLayer::active);
 }
@@ -435,6 +455,7 @@ void EVENTAREA02::Draw()
         revAnm->SetMatrix_PosRotZYX(pos, rot);
         revAnm->Draw();
     }
+
     worldman->SetActiveLayer(1);
     DrawFloor();
     worldman->SetActiveLayer(1);
@@ -443,6 +464,7 @@ void EVENTAREA02::Draw()
             modelArray[i]->Draw();
         }
     }
+
     worldman->SetActiveLayer(3);
     if (blk == 1 && !eventMng->puppetShow) {
         DrawLensFlare();

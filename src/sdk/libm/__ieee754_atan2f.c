@@ -31,7 +31,9 @@ float __ieee754_atan2f(float y, float x)
     if (hx == 0x3F800000) {
         return atanf(y);
     }
+
     m = ((hy >> 31) & 1) | ((hx >> 30) & 2);
+
     // EE treats subnormals as zero
     if (iy <= 0x007FFFFF) {
         switch (m) {
@@ -44,9 +46,11 @@ float __ieee754_atan2f(float y, float x)
             return -pi;
         }
     }
+
     if (ix <= 0x007FFFFF) {
         return hy < 0 ? -pi_o_2 : pi_o_2;
     }
+
     k = (iy - ix) >> 23;
     if (k > 60) {
         z = pi_o_2_hi;
@@ -57,6 +61,7 @@ float __ieee754_atan2f(float y, float x)
     else {
         z = atanf(fabsf(y / x));
     }
+
     switch (m) {
     case 0:
         return z;

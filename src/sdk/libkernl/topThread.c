@@ -66,12 +66,14 @@ int InitThread(void)
     if (topId > 0) {
         return -1;
     }
+
     sema.initCount = 0;
     sema.maxCount = 255;
     topSema = CreateSema(&sema);
     if (topSema < 0) {
         return -1;
     }
+
     thread.entry = topThread;
     thread.stack = stack;
     thread.stackSize = 1024;
@@ -82,6 +84,7 @@ int InitThread(void)
         DeleteSema(topSema);
         return -1;
     }
+
     topArg.read = 0;
     topArg.write = 0;
     StartThread(topId, &topArg);
@@ -97,9 +100,11 @@ int iWakeupThread(int tid)
     if (current != tid) {
         return _iWakeupThread(tid);
     }
+
     if ((unsigned int)current >= 256 || !topId) {
         return -1;
     }
+
     index = topArg.write & 0x1FF;
     topArg.write = index + 1;
     topArg.requests[index].operation = 0;
@@ -115,6 +120,7 @@ int iRotateThreadReadyQueue(int priority)
     if ((unsigned int)priority >= 128 || !topId) {
         return -1;
     }
+
     index = topArg.write & 0x1FF;
     topArg.write = index + 1;
     topArg.requests[index].operation = 1;
@@ -131,9 +137,11 @@ int iSuspendThread(int tid)
     if (current != tid) {
         return _iSuspendThread(tid);
     }
+
     if ((unsigned int)current >= 256 || !topId) {
         return -1;
     }
+
     index = topArg.write & 0x1FF;
     topArg.write = index + 1;
     topArg.requests[index].operation = 2;

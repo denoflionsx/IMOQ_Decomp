@@ -14,8 +14,10 @@ short sceGszbufaddr(short psm, short width, short height)
     else {
         pages_high = (height + 31) / 32;
     }
+
     if (gp->sceGsInterMode == 1 && gp->sceGsFFMode == 0) {
         return pages_wide * pages_high;
     }
+
     return pages_wide * pages_high * 2;
 }

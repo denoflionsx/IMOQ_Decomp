@@ -29,9 +29,11 @@ inline void AddPacketAfter(sceDmaTag* tag, sceDmaTag* head, sceDmaTag* tail)
     if ((1 << (tag->id >> 4)) & 0x39) {
         tag = (sceDmaTag*)((char*)tag + (tag->qwc + 1) * 16);
     }
+
     if ((1 << (tail->id >> 4)) & 0x39) {
         tail = (sceDmaTag*)((char*)tail + (tail->qwc + 1) * 16);
     }
+
     tail->next = tag->next;
     tag->next = head;
 }
@@ -45,6 +47,7 @@ inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* ta
         if ((1 << (t->id >> 4)) & 0x39) {
             t = (_sceDmaTag*)((char*)t + (t->qwc + 1) * 16);
         }
+
         t->next = c->useGrp->dtag0;
         c->useGrp->dtag0 = head;
     }
@@ -141,6 +144,7 @@ void ccBltData::SetDataAdrs(u_long128* dataAdrs)
     if (dupFlag) {
         _ccFree(this->dataAdrs);
     }
+
     dupFlag = 0;
     this->dataAdrs = dataAdrs;
 }
@@ -180,6 +184,7 @@ void ccBltGrp::AddBltInfo(ccBltData* blt)
     else {
         infoEnd->next = blt;
     }
+
     infoEnd = blt;
     blt->next = 0;
 }

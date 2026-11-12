@@ -117,6 +117,7 @@ static void ccDestEnemyK(ccEntryObj* obj)
     if (wc) {
         delete wc;
     }
+
     dc = gw->dc;
     if (dc) {
         delete dc;
@@ -149,6 +150,7 @@ ccEnemyK::ccEnemyK(ccEntry* ent)
         eneType = 3;
         break;
     }
+
     wc = 0;
     switch (eneType) {
     case 0:
@@ -164,12 +166,14 @@ ccEnemyK::ccEnemyK(ccEntry* ent)
         wc = new ccEnemyWeaponCtrl(2, eka1WpInfo, this);
         break;
     }
+
     dc = 0;
     switch (eneType) {
     case 3:
         dc = new ccEnemyDustCtrl(3, eka1DustInfo, this);
         break;
     }
+
     destFunc = ccDestEnemyK;
 }
 
@@ -186,6 +190,7 @@ void ccEnemyK::action()
         if (actCnt == 0) {
             anmNum = 6;
         }
+
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -197,9 +202,11 @@ void ccEnemyK::action()
         if (actCnt == 0) {
             anmNum = 7;
         }
+
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+
         switch (eneType) {
         case 0:
         case 1:
@@ -218,6 +225,7 @@ void ccEnemyK::action()
         if (actCnt == 0) {
             anmNum = 7;
         }
+
         if (targetFlag) {
             struct zzS2_0 {
                 int a;
@@ -232,12 +240,14 @@ void ccEnemyK::action()
             optFlag0 = ccRand() & 1;
             optFlag1 = ccRand() & 1;
         }
+
         actEscape();
         break;
     case 4:
         if (actCnt == 0) {
             anmNum = 7;
         }
+
         typedef int zzT1_0;
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
@@ -259,12 +269,14 @@ void ccEnemyK::action()
                 actionFlag = 1;
             }
         }
+
         if (targetFlag) {
             switch (eneId) {
             case 184:
                 if (atkCnt == 0) {
                     dirc[2] = mdirc[2] = targetDirc;
                 }
+
                 if (atkCnt < 32 && targetDist > 200.0f) {
                     enum {
                         zzE0_0 = 1
@@ -318,9 +330,11 @@ void ccEnemyK::action()
         if (actCnt == 0) {
             anmNum = (ccRand() & 1) + 8;
         }
+
         if (anmFlag) {
             actionFlag = 1;
         }
+
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
@@ -332,6 +346,7 @@ void ccEnemyK::action()
     case 9:
         break;
     }
+
     if (anmNum == 7) {
         moveFlag = 1;
     }
@@ -345,6 +360,7 @@ void ccEnemyK::exclusive()
     if (wc) {
         wc->ctrl(this);
     }
+
     if (dc) {
         dc->ctrl(this, 0);
     }
@@ -355,6 +371,7 @@ void ccEnemyK::note(ccAnmNote* note)
     if (wc) {
         wc->note(this, note);
     }
+
     switch (note->event) {
     case 1:
     case 2:

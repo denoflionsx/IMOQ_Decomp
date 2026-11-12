@@ -13,12 +13,15 @@ DItype __moddi3(DItype u, DItype v)
         c = ~c;
         uu.ll = __negdi2(uu.ll);
     }
+
     if (vv.s.high < 0) {
         vv.ll = __negdi2(vv.ll);
     }
+
     (void)__udivmoddi4(uu.ll, vv.ll, (UDItype*)&w);
     if (c) {
         w = __negdi2(w);
     }
+
     return w;
 }

@@ -23,6 +23,7 @@ int mwBload(char* pFilePath, void* pAddress)
         size = sceLseek(rfd, 0, SCE_SEEK_END);
         sceLseek(rfd, 0, SCE_SEEK_SET);
     }
+
     if (size > 0) {
         size2 = size;
         *(unsigned char*)argp = 0x10;
@@ -33,9 +34,11 @@ int mwBload(char* pFilePath, void* pAddress)
             size = -1;
         }
     }
+
     if (rfd >= 0) {
         sceClose(rfd);
     }
+
     return size;
 }
 
@@ -57,8 +60,10 @@ int mwLoadOverlay(char* pFilePath, void* pAddress)
             pAddress = (char*)pAddress + size;
             memset(pAddress, 0, result);
         }
+
         __initialize_cpp_rts((void (**)(void))hdr[6], (void (**)(void))hdr[7], 0, 0);
         result = 1;
     }
+
     return result;
 }

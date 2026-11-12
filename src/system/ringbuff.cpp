@@ -77,6 +77,7 @@ void ccRingBufferTh::OpenBuffer(void* adrs, unsigned int bsize, unsigned int bnu
         buffMine = 1;
         buffAdrs = (char*)ccMemalign(0x80, buffSize);
     }
+
     blockInfo = (BlockInfo*)ccMemalign(0x80, bnum * sizeof(BlockInfo));
     exitWrite = 0;
     ResetBuffer();
@@ -89,15 +90,18 @@ void ccRingBufferTh::CloseBuffer()
         DeleteSema(wsema);
         wsema = -1;
     }
+
     if (rsema != -1) {
         DeleteSema(rsema);
         rsema = -1;
     }
+
     ccFree(blockInfo);
     blockInfo = 0;
     if (buffMine && buffAdrs) {
         ccFree(buffAdrs);
     }
+
     buffMine = 0;
     buffAdrs = 0;
     buffSize = 0;
@@ -142,6 +146,7 @@ void ccRingBufferTh::EndWriteBlock()
         wbptr = 0;
         wbend = 0;
     }
+
     exitWrite = 0;
     if (f) {
         EIntr();
@@ -159,18 +164,22 @@ unsigned int ccRingBufferTh::CheckWriteBlock(char** wadrs)
         if (wsize) {
             goto end;
         }
+
         wblock->size = wbptr - wblock->adrs;
         wblock->state = 1;
         wbyte += wblock->size;
         wblock = wblock + 1 < blockInfo + blockNum ? wblock + 1 : blockInfo;
         wbend = 0;
     }
+
     if (f) {
         EIntr();
     }
+
     while (wblock->state) {
         ccBreathThread(1);
     }
+
     f = DIntr();
     wbptr = wblock->adrs;
     wbend = wblock->adrs + blockSize;
@@ -179,12 +188,15 @@ end:
     if (f) {
         EIntr();
     }
+
     if (wadrs) {
         *wadrs = wbptr;
     }
+
     if (wblock->state) {
         ccHalt();
     }
+
     return wsize;
 }
 
@@ -204,9 +216,11 @@ void ccRingBufferTh::CancelReadBlock()
             if (f) {
                 EIntr();
             }
+
             while (rblock->state == 0) {
                 ccBreathThread(1);
             }
+
             f = DIntr();
         }
         else {
@@ -215,6 +229,7 @@ void ccRingBufferTh::CancelReadBlock()
             rblock = rblock + 1 < blockInfo + blockNum ? rblock + 1 : blockInfo;
         }
     }
+
     if (f) {
         EIntr();
     }
@@ -231,10 +246,12 @@ void ccRingBufferTh::EndReadBlock()
             rblock->size = 0;
             rblock->state = 0;
         }
+
         rblock = rblock + 1 < blockInfo + blockNum ? rblock + 1 : blockInfo;
         rbptr = 0;
         rbend = 0;
     }
+
     if (f) {
         EIntr();
     }
@@ -251,20 +268,25 @@ unsigned int ccRingBufferTh::CheckReadBlock(char** radrs)
         if (rsize || rblock->state == 2) {
             goto end;
         }
+
         if (!buffType) {
             rbyte += rblock->size;
             rblock->size = 0;
             rblock->state = 0;
         }
+
         rblock = rblock + 1 < blockInfo + blockNum ? rblock + 1 : blockInfo;
         rbend = 0;
     }
+
     if (f) {
         EIntr();
     }
+
     while (!rblock->state) {
         ccBreathThread(1);
     }
+
     f = DIntr();
     rbptr = rblock->adrs;
     rbend = rblock->adrs + blockSize;
@@ -273,9 +295,11 @@ end:
     if (f) {
         EIntr();
     }
+
     if (radrs) {
         *radrs = rbptr;
     }
+
     return rsize;
 }
 
@@ -289,6 +313,7 @@ void* ccRingBufferTh::GetReadPointer()
     if (buffType) {
         return rbptr;
     }
+
     return 0;
 }
 
@@ -307,6 +332,7 @@ unsigned char ccRingBufferTh::ReadU8()
     if (rbptr < rbend || CheckReadBlock(0)) {
         return *((unsigned char*&)rbptr)++;
     }
+
     return 0;
 }
 
@@ -315,6 +341,7 @@ unsigned short ccRingBufferTh::ReadU16()
     if (rbptr < rbend || CheckReadBlock(0)) {
         return *((unsigned short*&)rbptr)++;
     }
+
     return 0;
 }
 
@@ -323,6 +350,7 @@ signed short ccRingBufferTh::ReadS16()
     if (rbptr < rbend || CheckReadBlock(0)) {
         return *((signed short*&)rbptr)++;
     }
+
     return 0;
 }
 
@@ -331,6 +359,7 @@ unsigned int ccRingBufferTh::ReadU32()
     if (rbptr < rbend || CheckReadBlock(0)) {
         return *((unsigned int*&)rbptr)++;
     }
+
     return 0;
 }
 
@@ -339,6 +368,7 @@ int ccRingBufferTh::ReadS32()
     if (rbptr < rbend || CheckReadBlock(0)) {
         return *((int*&)rbptr)++;
     }
+
     return 0;
 }
 
@@ -347,6 +377,7 @@ float ccRingBufferTh::ReadFloat()
     if (rbptr < rbend || CheckReadBlock(0)) {
         return *((float*&)rbptr)++;
     }
+
     return 0.0f;
 }
 
@@ -363,6 +394,7 @@ void ccRingBufferTh::ReadStruct(void* data, unsigned int size)
                 continue;
             }
         }
+
         size1 = rbend - rbptr;
         size1 = size1 < size ? size1 : size;
         size -= size1;
@@ -371,10 +403,12 @@ void ccRingBufferTh::ReadStruct(void* data, unsigned int size)
                 *(unsigned int*)data = *((unsigned int*&)rbptr)++;
                 data = (char*)data + 4;
             }
+
             if ((size1 >> 1) & 1) {
                 *(unsigned short*)data = *((unsigned short*&)rbptr)++;
                 data = (char*)data + 2;
             }
+
             if (size1 & 1) {
                 *(unsigned char*)data = *((unsigned char*&)rbptr)++;
                 data = (char*)data + 1;

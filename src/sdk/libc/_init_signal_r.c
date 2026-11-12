@@ -22,10 +22,12 @@ int _init_signal_r(struct _reent* ptr)
         if (ptr->_sig_func == 0) {
             return -1;
         }
+
         for (i = 0; i < NSIG; i++) {
             ptr->_sig_func[i] = SIG_DFL;
         }
     }
+
     return 0;
 }
 
@@ -37,9 +39,11 @@ _sig_func_ptr _signal_r(struct _reent* ptr, int sig, _sig_func_ptr func)
         ptr->_errno = EINVAL;
         return SIG_ERR;
     }
+
     if (ptr->_sig_func == 0 && _init_signal_r(ptr) != 0) {
         return SIG_ERR;
     }
+
     old_func = ptr->_sig_func[sig];
     ptr->_sig_func[sig] = func;
     return old_func;
@@ -53,9 +57,11 @@ int _raise_r(struct _reent* ptr, int sig)
         ptr->_errno = EINVAL;
         return -1;
     }
+
     if (ptr->_sig_func == 0 && _init_signal_r(ptr) != 0) {
         return -1;
     }
+
     func = ptr->_sig_func[sig];
     if (func == SIG_DFL) {
         return _kill_r(ptr, _getpid_r(ptr), sig);
@@ -81,9 +87,11 @@ int __sigtramp_r(struct _reent* ptr, int sig)
     if (sig < 0 || sig >= NSIG) {
         return -1;
     }
+
     if (ptr->_sig_func == 0 && _init_signal_r(ptr) != 0) {
         return -1;
     }
+
     func = ptr->_sig_func[sig];
     if (func == SIG_DFL) {
         return 1;

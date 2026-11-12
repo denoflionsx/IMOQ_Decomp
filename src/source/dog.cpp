@@ -147,6 +147,7 @@ unsigned char ccDog::main()
             actProcess++;
             break;
         }
+
         move();
         break;
     case 1:
@@ -156,6 +157,7 @@ unsigned char ccDog::main()
             actProcess++;
             break;
         }
+
         ccSetDirc(&dirc[2], plDirc, 0x40);
         break;
     case 2:
@@ -165,6 +167,7 @@ unsigned char ccDog::main()
             actProcess++;
             break;
         }
+
         ccSetDirc(&dirc[2], plDirc, 0x40);
         break;
     case 4:
@@ -174,6 +177,7 @@ unsigned char ccDog::main()
             actProcess++;
             break;
         }
+
         move();
         break;
     case 5:
@@ -187,6 +191,7 @@ unsigned char ccDog::main()
             if (actCnt > 100) {
                 actProcess++;
             }
+
             actCnt++;
             break;
         case 2:
@@ -204,12 +209,14 @@ unsigned char ccDog::main()
         }
         break;
     }
+
     if (plDist < 300.0f) {
         bodyHit.mask2 = 0x40000001;
     }
     else {
         bodyHit.mask2 = 1;
     }
+
     sceVu0CopyVector(bodyHit.pos, pos);
     if (bodyHit.CollisionDetection()) {
         sceVu0AddVector(pos, pos, bodyHit.offset);
@@ -222,6 +229,7 @@ unsigned char ccDog::main()
         bodyHitFlag = 0;
         bodyHitCnt = 0;
     }
+
     anm->AnimateForward();
     anm->SetMatrix_PosRotZYX(pos, dirc);
     inuPtr = this;
@@ -257,6 +265,7 @@ void ccDog::move()
                     bodyHitCnt = 0;
                 }
             }
+
             if (actNum == 4) {
                 pos[0] += 1.5f * sinf(deg);
                 pos[1] -= 1.5f * cosf(deg);
@@ -282,11 +291,13 @@ void ccDog::move()
                         actProcess = 0;
                     }
                 }
+
                 markPosOld = markPos;
                 markPos++;
                 if (*markPos == 0) {
                     markPos = markPosRes;
                 }
+
                 ccDummyPosChunk* dmy = GetMarker(*markPos);
                 sceVu0CopyVector(nextPos, dmy->pos);
             }
@@ -299,9 +310,11 @@ void ccDog::move()
                 ccDummyPosChunk* dmy = GetMarker(*markPos);
                 sceVu0CopyVector(nextPos, dmy->pos);
             }
+
             posCnt = 0;
         }
     }
+
     float tp[4];
 
     ccTransPosW2M(tp, pos);
@@ -312,18 +325,22 @@ void ccDog::move()
         if (ds > 50.0f || ds < -50.0f) {
             posCnt = 0;
         }
+
         ds = pos[1] - oldPos[1];
         if (ds > 50.0f || ds < -50.0f) {
             posCnt = 0;
         }
+
         ds = pos[2] - oldPos[2];
         if (ds > 50.0f || ds < -50.0f) {
             posCnt = 0;
         }
     }
+
     if (posCnt == 0) {
         sceVu0CopyVector(oldPos, pos);
     }
+
     posCnt++;
 }
 
@@ -388,6 +405,7 @@ static void inuCheckNote(ccAnmNote* note)
         if (note->param) {
             ccSeSetParamInu(note->param, inuPtr);
         }
+
         if (note->param == 1) {
             inuPtr->effect();
         }

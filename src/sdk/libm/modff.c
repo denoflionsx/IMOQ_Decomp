@@ -12,12 +12,14 @@ float modff(float x, float* iptr)
             SET_FLOAT_WORD(*iptr, i0 & 0x80000000);
             return x;
         }
+
         i = 0x007FFFFF >> j0;
         if ((i0 & i) != 0) {
             SET_FLOAT_WORD(*iptr, i0 & ~i);
             return x - *iptr;
         }
     }
+
     *iptr = x;
     SET_FLOAT_WORD(x, i0 & 0x80000000);
     return x;

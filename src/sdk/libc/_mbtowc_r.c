@@ -9,12 +9,15 @@ int _mbtowc_r(struct _reent* r, wchar_t* pwc, const char* s, size_t n)
     if (pwc == 0) {
         pwc = &dummy;
     }
+
     if (s == 0) {
         return 0;
     }
+
     if (n == 0) {
         return -1;
     }
+
     *pwc = (unsigned char)*s;
     return (unsigned char)*s != 0;
 }

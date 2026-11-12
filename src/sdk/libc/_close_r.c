@@ -11,5 +11,6 @@ int _close_r(struct _reent* ptr, int fd)
     if ((ret = close(fd)) == -1 && errno != 0) {
         ptr->_errno = errno;
     }
+
     return ret;
 }

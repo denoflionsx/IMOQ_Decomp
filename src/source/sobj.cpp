@@ -27,6 +27,7 @@ STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info)
         pos[i] = 0.0f;
         rot[i] = 0.0f;
     }
+
     if (info->anmname) {
         anm = new ccAnm;
         anm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(info->anmname, 0), 0);
@@ -34,6 +35,7 @@ STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info)
     else {
         clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(info->clumpname, 0));
     }
+
     if (info->posname) {
         switch (info->postype) {
         case 1:
@@ -47,11 +49,13 @@ STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info)
             break;
         }
     }
+
     clip = info->clip;
     type = info->type;
     if (anm) {
         anm->SetMatrix_PosRotZYX(pos, rot);
     }
+
     if (clump) {
         clump->SetMatrix_PosRotZYX(pos, rot);
     }
@@ -69,6 +73,7 @@ STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info, int)
         pos[i] = 0.0f;
         rot[i] = 0.0f;
     }
+
     if (info->anmname) {
         anm = new ccAnm;
         anm->SetLightEnv((ccAnmOption)1);
@@ -77,6 +82,7 @@ STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info, int)
     else {
         clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(info->clumpname, 0));
     }
+
     if (info->posname) {
         switch (info->postype) {
         case 1:
@@ -90,11 +96,13 @@ STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info, int)
             break;
         }
     }
+
     clip = info->clip;
     type = info->type;
     if (anm) {
         anm->SetMatrix_PosRotZYX(pos, rot);
     }
+
     if (clump) {
         clump->SetMatrix_PosRotZYX(pos, rot);
     }
@@ -105,6 +113,7 @@ STATICOBJECT::~STATICOBJECT()
     if (anm) {
         delete anm;
     }
+
     if (clump) {
         delete clump;
     }
@@ -152,12 +161,14 @@ STATICMODEL::STATICMODEL(ccStream* ccs, STATIC_MODEL_INFO* info)
         pos[i] = 0.0f;
         rot[i] = 0.0f;
     }
+
     model = new ccModel((ccModelChunk*)ccs->GetChunkAdrsF(info->modelname, 0));
     if (model->hit) {
         if (model->hit) {
             model->hit->HitEnable(0);
         }
     }
+
     if (info->posname) {
         switch (info->postype) {
         case 1:
@@ -171,6 +182,7 @@ STATICMODEL::STATICMODEL(ccStream* ccs, STATIC_MODEL_INFO* info)
             break;
         }
     }
+
     clip = info->clip;
     type = info->type;
 }

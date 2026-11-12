@@ -28,6 +28,7 @@ inline float FadeValue(float l)
         t = 7200.0f - l;
         t /= 500.0f;
     }
+
     return t;
 }
 
@@ -47,6 +48,7 @@ inline float FadeValue2(float l)
         t = 9600.0f - l;
         t /= 1000.0f;
     }
+
     return t;
 }
 
@@ -81,6 +83,7 @@ FOBJECT::~FOBJECT()
     if (clump) {
         delete clump;
     }
+
     if (anm) {
         delete anm;
     }
@@ -99,6 +102,7 @@ void FOBJECT::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, 
     else {
         clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
     }
+
     f->SetObjectPosition2(x, y, w, h, clump, 0, 0.0f);
     xpos = 1200.0f * x + 1200.0f * w / 2.0f;
     ypos = 1200.0f * y + 1200.0f * h / 2.0f;
@@ -150,9 +154,11 @@ FOBJECT2::~FOBJECT2()
     if (model) {
         delete model;
     }
+
     if (clump && !flag) {
         delete clump;
     }
+
     if (anm) {
         delete anm;
     }
@@ -174,6 +180,7 @@ void FOBJECT2::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs,
     else {
         clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
     }
+
     xpos = 1200.0f * x + 1200.0f * w / 2.0f;
     ypos = 1200.0f * y + 1200.0f * h / 2.0f;
     wp[0] = xpos;
@@ -184,6 +191,7 @@ void FOBJECT2::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs,
             f->check[i][j] = 1;
         }
     }
+
     mx = (int)(xpos / 600.0f);
     my = (int)(ypos / 600.0f);
 }
@@ -211,6 +219,7 @@ void FOBJECT2::Draw()
         if (clump) {
             clump->HitDisable();
         }
+
         disp = 0;
     }
     else {
@@ -308,6 +317,7 @@ void FCOVER::SetPosition(int, int, int t, FIELD*, ccStream* ccs, char* name, flo
         pos[1] = 300.0f;
         break;
     }
+
     z = 2.5f;
     pos[2] = z;
 }
@@ -338,6 +348,7 @@ void FCOVER::Draw(float* p)
                 s->t = 7200.0f - l;
                 s->t /= 500.0f;
             }
+
             SetDrawParam(&s->param, s->local_world, s->t);
             model->Draw(&s->param);
             ccSys->spadAdrs = (unsigned int)s;

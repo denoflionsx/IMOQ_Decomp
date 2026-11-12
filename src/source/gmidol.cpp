@@ -93,6 +93,7 @@ ccGimIdol::ccGimIdol(ccEntry* ent)
         deleteCmnd(1);
         break;
     }
+
     lccsc = ent->ccsc;
     ccsc = lccsc;
     lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_trall", 0));
@@ -137,13 +138,16 @@ unsigned char ccGimIdol::main()
     if (freezeFlag) {
         return 0;
     }
+
     boxRadiate->main();
     if (initFlag) {
         if (effsw == 1) {
             IdolEffect(this);
         }
+
         initFlag = 0;
     }
+
     ccTransPosW2P(posP, pos);
     ccTransPosP2W(pos, posP);
     switch (actNum) {
@@ -171,6 +175,7 @@ unsigned char ccGimIdol::main()
                 effOpenBox(pos);
                 boxRadiate->radFlag = 1;
             }
+
             deleteCmnd(1);
             g_entCtrl->deleteEventEntry(&entParam);
             entParam.param[2] = 0;
@@ -182,6 +187,7 @@ unsigned char ccGimIdol::main()
                 ccSeOn3D(0x38, pos);
                 effsw = 0;
             }
+
             if (actCnt > 100 && !(actCnt & 1)) {
                 // FAKEMATCH
                 int zz0;
@@ -191,6 +197,7 @@ unsigned char ccGimIdol::main()
                 };
                 IdolDust(this, 4.0f, 100.0f);
             }
+
             if (anmFlag) {
                 actNum = 2;
                 actCnt = 0;
@@ -206,6 +213,7 @@ unsigned char ccGimIdol::main()
         }
         break;
     }
+
     anmFlag = anm->AnimateForward();
     anm->SetMatrix_PosRotZYX(pos, dirc);
     Draw();

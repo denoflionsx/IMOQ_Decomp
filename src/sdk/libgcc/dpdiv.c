@@ -54,25 +54,31 @@ static inline fp_number_type* _fpdiv_parts(fp_number_type* a, fp_number_type* b)
     if (isnan(a)) {
         return a;
     }
+
     if (isnan(b)) {
         return b;
     }
+
     a->sign ^= b->sign;
     if (isinf(a) || iszero(a)) {
         if (a->class == b->class) {
             return nan();
         }
+
         return a;
     }
+
     if (isinf(b)) {
         a->fraction.ll = 0;
         a->normal_exp = 0;
         return a;
     }
+
     if (iszero(b)) {
         a->class = CLASS_INFINITY;
         return a;
     }
+
     a->normal_exp -= b->normal_exp;
     numerator = a->fraction.ll;
     denominator = b->fraction.ll;
@@ -80,6 +86,7 @@ static inline fp_number_type* _fpdiv_parts(fp_number_type* a, fp_number_type* b)
         numerator *= 2;
         a->normal_exp--;
     }
+
     bit = 1ULL << 60;
     quotient = 0;
     while (bit) {
@@ -87,9 +94,11 @@ static inline fp_number_type* _fpdiv_parts(fp_number_type* a, fp_number_type* b)
             quotient |= bit;
             numerator -= denominator;
         }
+
         bit >>= 1;
         numerator *= 2;
     }
+
     // Nonzero remainder breaks an exact tie
     if ((quotient & 0xFF) == 0x80) {
         if (quotient & 0x100) {
@@ -99,6 +108,7 @@ static inline fp_number_type* _fpdiv_parts(fp_number_type* a, fp_number_type* b)
             quotient += 0x80;
         }
     }
+
     a->fraction.ll = quotient;
     return a;
 }

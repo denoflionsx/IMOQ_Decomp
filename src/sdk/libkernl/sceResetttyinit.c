@@ -27,8 +27,10 @@ void VSync(void)
     if (enabled) {
         EIntr();
     }
+
     while (!(*INTC_STAT & 4)) {
     }
+
     enabled = DIntr();
     *INTC_STAT = 4;
     __asm__ volatile("sync" : : : "memory");
@@ -51,14 +53,17 @@ unsigned long VSync2(void)
     if (enabled) {
         EIntr();
     }
+
     while (!(*INTC_STAT & 4) && !flag) {
     }
+
     enabled = DIntr();
     *INTC_STAT = 4;
     __asm__ volatile("sync" : : : "memory");
     if (enabled) {
         EIntr();
     }
+
     return count;
 }
 
@@ -69,10 +74,13 @@ int write(int fd, const void* buf, unsigned int size)
             if (!sceTtyInit()) {
                 return -1;
             }
+
             ttyinit = 1;
         }
+
         return sceTtyWrite(buf, size);
     }
+
     return -1;
 }
 
@@ -83,10 +91,13 @@ int read(int fd, void* buf, unsigned int size)
             if (!sceTtyInit()) {
                 return -1;
             }
+
             ttyinit = 1;
         }
+
         return sceTtyRead(buf, size);
     }
+
     return -1;
 }
 
@@ -122,6 +133,7 @@ void* sbrk(int incr)
 
     __asm__ volatile("mfc0 %0,$12" : "=r"(enabled));
     enabled &= 0x10000;
+
     // Repeat di until EIE reads clear
     if (enabled) {
         do {
@@ -130,6 +142,7 @@ void* sbrk(int incr)
             __asm__ volatile("mfc0 %0,$12" : "=r"(status));
         } while (status & 0x10000);
     }
+
     next = heap_ptr + incr;
     limit = EndOfHeap();
     if (next > limit) {
@@ -137,6 +150,7 @@ void* sbrk(int incr)
         if (enabled) {
             __asm__ volatile("ei" : : : "memory");
         }
+
         previous = (void*)-1;
     }
     else {
@@ -146,6 +160,7 @@ void* sbrk(int incr)
             __asm__ volatile("ei" : : : "memory");
         }
     }
+
     return previous;
 }
 
@@ -171,6 +186,7 @@ int kill(int pid, int sig)
     if (pid == 1) {
         Exit(sig);
     }
+
     return 0;
 }
 

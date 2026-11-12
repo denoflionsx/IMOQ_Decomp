@@ -244,10 +244,12 @@ void ccThGameCtrl(ccTscb* tsm)
                             ch->ManualModeAI(1);
                             ch->ai->SetRemoteCmd(0);
                         }
+
                         ccDeleteCmnd(ch);
                     }
                 }
             }
+
             ccClearConditionAllEnemy();
             tsm->Breath(1);
             ccChat->CloseChat();
@@ -270,14 +272,17 @@ void ccThGameCtrl(ccTscb* tsm)
                                 ch->ManualModeAI(1);
                                 ch->ai->SetRemoteCmd(0);
                             }
+
                             ccDeleteCmnd(ch);
                         }
                     }
+
                     SetForbid(1, ccMenu);
                     SetPanelStatus(3, ccMenu);
                     SetMapStatus(3, ccMenu);
                     tsm->Breath(1);
                 }
+
                 game->InitScene();
                 tsm->mask |= 1;
                 ccDeleteAllThread();
@@ -292,6 +297,7 @@ void ccThGameCtrl(ccTscb* tsm)
                 }
             }
         }
+
         ccCtrlRecoveryReq();
         cmndSortRoot = 0;
         ccSortCmnd(cmndPcRoot);
@@ -319,19 +325,23 @@ void ccThGameCtrl(ccTscb* tsm)
                         }
                     }
                 }
+
                 game->SetInBattle(ib);
             }
             else {
                 ResetInBattle(game);
             }
         }
+
         if (ccCheckGtHackAnm()) {
             continue;
         }
+
         if (menuClrWait > 0) {
             menuClrWait--;
             continue;
         }
+
         if ((ccSys->pad[0].push & saveData->assignPADmap) && eventMng->CheckOperate(13, 0)) {
             worldman->ChangeMapMode();
             switch (game->area) {
@@ -346,13 +356,16 @@ void ccThGameCtrl(ccTscb* tsm)
                 break;
             }
         }
+
         if (!ccPlayerMenuCheck() || ccLoadDispCheck()) {
             continue;
         }
+
         if (startCnt < 5) {
             startCnt++;
             continue;
         }
+
         switch (cmndNum) {
         case 0:
             if (ccMenu->CheckMenuType() == -1 && (ccMenu->openReqNum & 0xFFF) != 0x4A) {
@@ -377,6 +390,7 @@ void ccThGameCtrl(ccTscb* tsm)
                         else {
                             f = 1;
                         }
+
                         ccChangeCmndTarget(ccSelectTarget(f));
                     }
                 }
@@ -386,6 +400,7 @@ void ccThGameCtrl(ccTscb* tsm)
                         ccChangeCmndTarget(0);
                     }
                 }
+
                 if (!((ccSpcChar*)plw.pw)->CheckControlMode()) {
                     if (ccMenu->forbid) {
                         if (ccMenu->forbidChatExcept && (ccSys->pad[0].push & saveData->assignPADchat) && eventMng->CheckOperate(10, 0)) {
@@ -430,6 +445,7 @@ void ccThGameCtrl(ccTscb* tsm)
                             }
                             break;
                         }
+
                         OpenMenu(ccMenu, i, 0);
                     }
                     else if (con->dead) {
@@ -445,6 +461,7 @@ void ccThGameCtrl(ccTscb* tsm)
                                 SetPause(pl, 0);
                                 break;
                             }
+
                             fn = cmndTarget->base->type;
                             if (fn & 0x6) {
                                 if (game->area == 0) {
@@ -453,6 +470,7 @@ void ccThGameCtrl(ccTscb* tsm)
                                 else {
                                     OpenMenu(ccMenu, 0x15, 0);
                                 }
+
                                 SetPause(pl, 1);
                                 cmndNum = 5;
                             }
@@ -562,9 +580,11 @@ void ccThGameCtrl(ccTscb* tsm)
                                     SetPlAttack(1, ccMenu);
                                     cmndTargetFix = 1;
                                 }
+
                                 cmndNum = 0;
                             }
                         }
+
                         if (ccMenu->plAttack && ccSkillCheck(cmnd) != 1) {
                             SetPlAttack(0, ccMenu);
                             cmndTargetFix = 0;
@@ -633,6 +653,7 @@ static void ccSortCmnd(ccChar* cmnd)
             if (cmnd == pl) {
                 continue;
             }
+
             sceVu0CopyVector(s->vec, cmnd->posP);
             s->vec[0] -= s->plpos[0];
             s->vec[1] -= s->plpos[1];
@@ -659,16 +680,19 @@ static void ccSortCmnd(ccChar* cmnd)
                             cmnd->cmndSort = 0;
                             break;
                         }
+
                         if (cmndn->cmndDist > s->dist) {
                             cmnds->cmndSort = cmnd;
                             cmnd->cmndSort = cmndn;
                             break;
                         }
+
                         cmnds = cmndn;
                     }
                 }
             }
         }
+
         ccSys->spadAdrs = (unsigned int)s;
     }
 }
@@ -708,6 +732,7 @@ static ccChar* ccSelectTarget(int f)
                 ct1[i] = 0;
                 ct2[i] = 0;
             }
+
             for (cmnd = cmndSortRoot, ci1 = 0, ci2 = 0; cmnd; cmnd = cmnd->cmndSort) {
                 if (!cmnd->condition.dead) {
                     tr = ccCheckTargetRange(cmnd);
@@ -718,12 +743,15 @@ static ccChar* ccSelectTarget(int f)
                             if (game->inBattle) {
                                 cset = 0;
                             }
+
                             if (game->field > 0 && game->field < 13) {
                                 cset = 0;
                             }
+
                             if (cmnd->condition.confusion || cmnd->condition.charm || cmnd->condition.sleep || cmnd->condition.paralysis) {
                                 cset = 0;
                             }
+
                             if (fn & 4) {
                                 spc = (ccSpcChar*)cmnd;
                                 if (spc->actNum == 12 || spc->actNum == 13 || spc->actNum == 14) {
@@ -738,6 +766,7 @@ static ccChar* ccSelectTarget(int f)
                         else if (fn && (!InBattle(game) || f < 2)) {
                             cset = 1;
                         }
+
                         if (cset) {
                             if (tr == 1) {
                                 ct1[ci1++] = cmnd;
@@ -749,6 +778,7 @@ static ccChar* ccSelectTarget(int f)
                     }
                 }
             }
+
             cn = ci1 + ci2;
             if (f == 2 && cn) {
                 cmndTargetPriNum++;
@@ -756,6 +786,7 @@ static ccChar* ccSelectTarget(int f)
                     cmndTargetPriNum = 0;
                 }
             }
+
             cia = 0;
             {
                 int i;
@@ -765,10 +796,12 @@ static ccChar* ccSelectTarget(int f)
                         if (cia >= cmndTargetPriNum) {
                             return ct1[i];
                         }
+
                         cia++;
                     }
                 }
             }
+
             {
                 int i;
 
@@ -778,11 +811,13 @@ static ccChar* ccSelectTarget(int f)
                             if (cia >= cmndTargetPriNum) {
                                 return ct2[i];
                             }
+
                             cia++;
                         }
                     }
                 }
             }
+
             {
                 int i;
 
@@ -791,10 +826,12 @@ static ccChar* ccSelectTarget(int f)
                         if (cia >= cmndTargetPriNum) {
                             return ct1[i];
                         }
+
                         cia++;
                     }
                 }
             }
+
             {
                 int i;
 
@@ -804,11 +841,13 @@ static ccChar* ccSelectTarget(int f)
                             if (cia >= cmndTargetPriNum) {
                                 return ct2[i];
                             }
+
                             cia++;
                         }
                     }
                 }
             }
+
             {
                 int i;
 
@@ -817,10 +856,12 @@ static ccChar* ccSelectTarget(int f)
                         if (cia >= cmndTargetPriNum) {
                             return ct1[i];
                         }
+
                         cia++;
                     }
                 }
             }
+
             {
                 int i;
 
@@ -830,6 +871,7 @@ static ccChar* ccSelectTarget(int f)
                             if (cia >= cmndTargetPriNum) {
                                 return ct2[i];
                             }
+
                             cia++;
                         }
                     }
@@ -837,6 +879,7 @@ static ccChar* ccSelectTarget(int f)
             }
         }
     }
+
     return 0;
 }
 
@@ -865,6 +908,7 @@ static int ccCheckTargetRange(ccChar* cmnd)
                 if (cmnd->base->type & 0x8000) {
                     return 0;
                 }
+
                 if (!(cmnd->base->type & 0x78400EF)) {
                     rd = 60.0f;
                 }
@@ -872,6 +916,7 @@ static int ccCheckTargetRange(ccChar* cmnd)
                     rd = 150.0f;
                 }
             }
+
             ds = cmnd->cmndDist;
             if (ds <= 60.0f + plbase->width + base->width) {
                 ret = 1;
@@ -885,6 +930,7 @@ static int ccCheckTargetRange(ccChar* cmnd)
                 else if (dirc < -3.1415927f) {
                     dirc += 6.2831855f;
                 }
+
                 ds = 1.2f;
                 if (dirc <= ds && dirc >= -ds) {
                     ret = 1;
@@ -908,6 +954,7 @@ static int ccCheckTargetRange(ccChar* cmnd)
                 if (cmnd->base->type & 0x8000) {
                     return 0;
                 }
+
                 if (!(cmnd->base->type & 0x78400EF)) {
                     rd = 60.0f;
                 }
@@ -918,6 +965,7 @@ static int ccCheckTargetRange(ccChar* cmnd)
             else if (cmnd->base->type & 0x8001F00) {
                 rd = 300.0f;
             }
+
             ds = cmnd->cmndDist;
             if (ds <= base->width + (rd + plbase->width)) {
                 sceVu0CopyVector(dircPl, pl->dirc);
@@ -928,6 +976,7 @@ static int ccCheckTargetRange(ccChar* cmnd)
                 else if (dirc < -3.1415927f) {
                     dirc += 6.2831855f;
                 }
+
                 ds = 0.49f;
                 if (dirc <= ds && dirc >= -ds) {
                     ret = 1;
@@ -935,6 +984,7 @@ static int ccCheckTargetRange(ccChar* cmnd)
             }
         }
     }
+
     return ret;
 }
 #pragma opt_lifetimes reset
@@ -952,6 +1002,7 @@ void ccEntryCmnd(ccChar* cmnd)
             else {
                 cmndPcLast->cmndLink = cmnd;
             }
+
             cmndPcLast = cmnd;
         }
         else if (ct & 0xE0) {
@@ -961,6 +1012,7 @@ void ccEntryCmnd(ccChar* cmnd)
             else {
                 cmndEneLast->cmndLink = cmnd;
             }
+
             cmndEneLast = cmnd;
         }
         else {
@@ -970,8 +1022,10 @@ void ccEntryCmnd(ccChar* cmnd)
             else {
                 cmndObjLast->cmndLink = cmnd;
             }
+
             cmndObjLast = cmnd;
         }
+
         cmnd->cmndLink = 0;
     }
 }
@@ -1030,6 +1084,7 @@ void ccDeleteCmnd(ccChar* cmnd)
         else {
             ccUnlinkCmnd(cmndObjRoot, cmndObjLast, cmnd);
         }
+
         if (cmnd == cmndTarget) {
             ccChangeCmndTarget(0);
         }
@@ -1057,21 +1112,25 @@ unsigned char ccCheckTarget(ccChar* cmnd)
     if (!cmnd) {
         return 0;
     }
+
     for (cmndt = cmndPcRoot; cmndt; cmndt = cmndt->cmndLink) {
         if (cmndt == cmnd) {
             return 1;
         }
     }
+
     for (cmndt = cmndEneRoot; cmndt; cmndt = cmndt->cmndLink) {
         if (cmndt == cmnd) {
             return 1;
         }
     }
+
     for (cmndt = cmndObjRoot; cmndt; cmndt = cmndt->cmndLink) {
         if (cmndt == cmnd) {
             return 1;
         }
     }
+
     return 0;
 }
 
@@ -1088,6 +1147,7 @@ ccChar* ccCheckTargetTypeId(int type, int id)
             }
         }
     }
+
     if (type & 0xE0) {
         for (cmnd = cmndEneRoot; cmnd; cmnd = cmnd->cmndLink) {
             ccCharBaseParam* base = cmnd->base;
@@ -1097,6 +1157,7 @@ ccChar* ccCheckTargetTypeId(int type, int id)
             }
         }
     }
+
     if (type & ~0xE7) {
         for (cmnd = cmndObjRoot; cmnd; cmnd = cmnd->cmndLink) {
             ccCharBaseParam* base = cmnd->base;
@@ -1106,6 +1167,7 @@ ccChar* ccCheckTargetTypeId(int type, int id)
             }
         }
     }
+
     return 0;
 }
 
@@ -1148,6 +1210,7 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
             }
         }
     }
+
     if (type & 6) {
         cmnd = cmndPcRoot;
         if (cmnd) {
@@ -1167,6 +1230,7 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
             }
         }
     }
+
     if (type & 0xE0) {
         for (cmnd = cmndEneRoot; cmnd; cmnd = cmnd->cmndLink) {
             b = cmnd->base;
@@ -1183,6 +1247,7 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
             }
         }
     }
+
     if (type & ~0xE7) {
         for (cmnd = cmndObjRoot; cmnd; cmnd = cmnd->cmndLink) {
             b = cmnd->base;
@@ -1199,12 +1264,14 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
             }
         }
     }
+
     if (!ret) {
         con = &ch->condition;
         if (con->charm || con->confusion) {
             ret = ch;
         }
     }
+
     ccSys->spadAdrs = (unsigned int)s;
     return ret;
 }
@@ -1243,6 +1310,7 @@ static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
             }
         }
     }
+
     if ((type & 6) && cmndPcRoot) {
         for (cmnd = cmndPcRoot->cmndLink; cmnd; cmnd = cmnd->cmndLink) {
             b = cmnd->base;
@@ -1260,6 +1328,7 @@ static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
             }
         }
     }
+
     if (type & 0xE0) {
         for (cmnd = cmndEneRoot; cmnd; cmnd = cmnd->cmndLink) {
             b = cmnd->base;
@@ -1277,6 +1346,7 @@ static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
             }
         }
     }
+
     if (type & ~0xE7) {
         for (cmnd = cmndObjRoot; cmnd; cmnd = cmnd->cmndLink) {
             b = cmnd->base;
@@ -1294,6 +1364,7 @@ static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
             }
         }
     }
+
     ccSys->spadAdrs = (unsigned int)s;
     return 0;
 }
@@ -1327,6 +1398,7 @@ int ccCalcTagPosChar(ccChar* cmnd, int (&hv)[4], float* ofs, int fl)
             ret = 2;
         }
     }
+
     ccSys->spadAdrs = (unsigned int)s;
     return ret;
 }
@@ -1348,6 +1420,7 @@ int ccCalcTagPos(float (&pos)[4], int (&hv)[4], float* ofs)
         hv[1] /= 16;
         ret = 1;
     }
+
     return ret;
 }
 
@@ -1423,6 +1496,7 @@ void ccEntryFlyFontNum(int col, int num, float* pos, float x, float y, int xofs)
                 ff->num = num;
                 ff->str[0] = 0;
             }
+
             sceVu0CopyVector(ff->pos, pos);
             ff->pos[2] += 140.0f;
             ff->sx = x;
@@ -1458,12 +1532,15 @@ void ccCtrlFlyFont(int t)
         if (!ff->cnt) {
             continue;
         }
+
         if (!t) {
             ff->cnt--;
         }
+
         if (!ccCalcTagPos(ff->pos, s->hv, FZeroVector)) {
             continue;
         }
+
         s->hv[0] += ff->xofs;
         s->hv[1] += -(40 - ff->cnt) * 3 / 2;
         if (s->hv[0] > -64 && s->hv[0] < 576) {
@@ -1477,6 +1554,7 @@ void ccCtrlFlyFont(int t)
             else {
                 font->SetAlpha(0x80);
             }
+
             font->ctrl |= 0x10;
             if (!ff->str[0]) {
                 sn = 4;
@@ -1489,6 +1567,7 @@ void ccCtrlFlyFont(int t)
                 else if (ff->num < 1000) {
                     sn = 3;
                 }
+
                 font->MakeSignedNum(sn, ff->num);
             }
             else {
@@ -1496,6 +1575,7 @@ void ccCtrlFlyFont(int t)
             }
         }
     }
+
     ccSys->spadAdrs = (unsigned int)s;
 }
 
@@ -1512,6 +1592,7 @@ static int Int2StrFF(char* str, int r, int k)
         r = -r;
         str[i++] = 0x37;
     }
+
     while (k) {
         kk = digTbl[k];
         rr = r / kk;
@@ -1519,9 +1600,11 @@ static int Int2StrFF(char* str, int r, int k)
             str[i++] = rr + 0x21;
             f = 1;
         }
+
         r -= rr * kk;
         k--;
     }
+
     str[i] = 0;
     return i;
 }
@@ -1560,6 +1643,7 @@ ccDamUprStr* ccEntryFlyFontNew(int col, int num, float*, ccChar* ch, float sx, f
     if (num == -1) {
         return ccDamUprStr::AddStr(ffstrMISS, 0, 3, ch, 1.0f, 1.0f);
     }
+
     Int2StrFF(str, num, 5);
     if (num >= 1000) {
         sy = sx = 1.6f;
@@ -1570,6 +1654,7 @@ ccDamUprStr* ccEntryFlyFontNew(int col, int num, float*, ccChar* ch, float sx, f
     else {
         sy = sx = 1.0f;
     }
+
     return ccDamUprStr::AddStr(str, col, 3, ch, sx, sy);
 }
 

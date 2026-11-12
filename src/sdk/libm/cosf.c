@@ -25,6 +25,7 @@ float cosf(float x)
     if (ix <= 0x3F490FD8) {
         return __kernel_cosf(x, z);
     }
+
     n = __ieee754_rem_pio2f(x, y);
     switch (n & 3) {
     case 0:

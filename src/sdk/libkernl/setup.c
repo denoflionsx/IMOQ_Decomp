@@ -52,6 +52,7 @@ static int kCopy(void* dst, const void* src, unsigned int size)
     for (i = 0; i < count; i++) {
         *destination++ = *source++;
     }
+
     return 0;
 }
 

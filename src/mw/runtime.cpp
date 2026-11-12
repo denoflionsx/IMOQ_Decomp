@@ -152,6 +152,7 @@ extern "C" void __destroy_new_array(void* block, ConstructorDestructor dtor)
                 DTORCALL_COMPLETE(dtor, p);
             }
         }
+
         ::operator delete[]((ArrayHeader*)block - 1);
     }
 }
@@ -195,6 +196,7 @@ extern "C" void* __construct_new_array(void* block, ConstructorDestructor ctor, 
             }
         }
     }
+
     return ptr;
 }
 
@@ -238,14 +240,17 @@ extern "C" char __throw_catch_compare(const char* throwtype, const char* catchty
         if (*cptr2 == 'C') {
             cptr2++;
         }
+
         if (*cptr2 == 'V') {
             cptr2++;
         }
+
         if (*cptr2 == 'v') {
             if (*cptr1 == 'P' || *cptr1 == '*') {
                 return true;
             }
         }
+
         cptr2 = catchtype;
     }
 
@@ -255,6 +260,7 @@ extern "C" char __throw_catch_compare(const char* throwtype, const char* catchty
         if (*cptr1++ != *cptr2++) {
             return false;
         }
+
         for (;;) {
             if (*cptr1 == *cptr2++) {
                 if (*cptr1++ == '!') {
@@ -263,6 +269,7 @@ extern "C" char __throw_catch_compare(const char* throwtype, const char* catchty
                     for (offset = 0; *cptr1 != '!';) {
                         offset = offset * 10 + *cptr1++ - '0';
                     }
+
                     *offset_result = offset;
                     return true;
                 }
@@ -270,8 +277,10 @@ extern "C" char __throw_catch_compare(const char* throwtype, const char* catchty
             else {
                 while (*cptr1++ != '!') {
                 }
+
                 while (*cptr1++ != '!') {
                 }
+
                 if (*cptr1 == 0) {
                     return false;
                 }
@@ -279,6 +288,7 @@ extern "C" char __throw_catch_compare(const char* throwtype, const char* catchty
                 cptr2 = catchtype + 1;
             }
         }
+
         return false;
     }
 
@@ -290,8 +300,10 @@ extern "C" char __throw_catch_compare(const char* throwtype, const char* catchty
             if (*cptr1 == 'C') {
                 cptr1++;
             }
+
             cptr2++;
         }
+
         if (*cptr1 == 'C') {
             return false;
         }
@@ -300,8 +312,10 @@ extern "C" char __throw_catch_compare(const char* throwtype, const char* catchty
             if (*cptr1 == 'V') {
                 cptr1++;
             }
+
             cptr2++;
         }
+
         if (*cptr1 == 'V') {
             return false;
         }
@@ -358,16 +372,19 @@ char* __DecodeUnsignedNumber(char* stream, unsigned int* result)
         *result = first >> 1;
         return stream + 1;
     }
+
     unsigned int second = (unsigned char)stream[1];
     if (!(first & 2)) {
         *result = ((first >> 2) << 8) | second;
         return stream + 2;
     }
+
     unsigned int third = (unsigned char)stream[2];
     if (!(first & 4)) {
         *result = ((first >> 3) << 16) | (second << 8) | third;
         return stream + 3;
     }
+
     *result = ((first >> 3) << 24) | (second << 16) | (third << 8) | (unsigned char)stream[3];
     return stream + 4;
 }
@@ -379,16 +396,19 @@ char* __DecodeSignedNumber(char* stream, int* result)
         *result = first >> 1;
         return stream + 1;
     }
+
     unsigned int second = (unsigned char)stream[1];
     if (!(first & 2)) {
         *result = ((first >> 2) << 8) | second;
         return stream + 2;
     }
+
     unsigned int third = (unsigned char)stream[2];
     if (!(first & 4)) {
         *result = ((first >> 3) << 16) | (second << 8) | third;
         return stream + 3;
     }
+
     *result = ((first >> 3) << 24) | (second << 16) | (third << 8) | (unsigned char)stream[3];
     return stream + 4;
 }
@@ -805,6 +825,7 @@ void __ThrowHandler(ThrowContext* context)
     if (!info.unwind) {
         std::terminate();
     }
+
     __SetupFrameInfo(context, &info);
     if (!context->type) {
         context->recent = FindMostRecentException(context, &info);
@@ -812,6 +833,7 @@ void __ThrowHandler(ThrowContext* context)
     else {
         context->recent = 0;
     }
+
     handler = FindExceptionHandler(context, &info, &offset);
     data = handler;
     data = DecodeAddress(data + 1, (void**)&catchblock.type);
@@ -820,6 +842,7 @@ void __ThrowHandler(ThrowContext* context)
     __DecodeSignedNumber(data, &catchblock.catchOffset);
     UnwindStack(context, &info, handler);
     caught = (CatchInfo*)(context->frame + (long)catchblock.catchOffset);
+
     // Here long is 64-bit; pointers are 32-bit
     long adj = offset;
     caught->object = context->object;
@@ -832,6 +855,7 @@ void __ThrowHandler(ThrowContext* context)
     else {
         caught->adjusted = (char*)context->object + adj;
     }
+
     __TransferControl(context, &info, info.function + catchblock.target);
 }
 
@@ -849,6 +873,7 @@ static inline int IsSpecifiedType(const char* type, char* specs, unsigned int* c
             return 1;
         }
     }
+
     return 0;
 }
 
@@ -874,6 +899,7 @@ static char* FindExceptionHandler(ThrowContext* context, ExceptionInfo* info, lo
             if (!__throw_catch_compare(context->type, catchblock.type, offset)) {
                 break;
             }
+
             goto found;
         }
         case 15: {
@@ -915,6 +941,7 @@ static char* FindExceptionHandler(ThrowContext* context, ExceptionInfo* info, lo
             std::terminate();
             goto found;
         }
+
         action = NextAction(&iterator);
     }
 found:
@@ -952,6 +979,7 @@ static CatchInfo* FindMostRecentException(ThrowContext* context, ExceptionInfo* 
         }
         break;
     }
+
     int offset;
     __DecodeSignedNumber(iterator.info.action + 1, &offset);
     CatchInfo* caught = (CatchInfo*)(iterator.context.frame + offset);
@@ -971,11 +999,13 @@ static void UnwindStack(ThrowContext* context, ExceptionInfo* info, char* handle
             if (!info->unwind) {
                 std::terminate();
             }
+
             __SetupFrameInfo(context, info);
             if (!info->action) {
                 continue;
             }
         }
+
         action = *(unsigned char*)info->action;
         switch (action & EXACTION_MASK) {
         case 1:
@@ -1015,6 +1045,7 @@ static void UnwindStack(ThrowContext* context, ExceptionInfo* info, char* handle
             if (handler == info->action) {
                 return;
             }
+
             SkipCatchBlock(info);
             break;
         case 13:
@@ -1024,12 +1055,14 @@ static void UnwindStack(ThrowContext* context, ExceptionInfo* info, char* handle
             if (handler == info->action) {
                 return;
             }
+
             SkipSpecification(info);
             break;
         default:
             std::terminate();
             break;
         }
+
         if (action & EXACTION_ENDBIT) {
             info->action = 0;
         }
@@ -1047,6 +1080,7 @@ static unsigned char NextAction(ActionIterator* iterator)
             if (!info->unwind) {
                 std::terminate();
             }
+
             __SetupFrameInfo(context, info);
             if (!info->action) {
                 continue;
@@ -1098,9 +1132,11 @@ static unsigned char NextAction(ActionIterator* iterator)
                 break;
             }
         }
+
         while ((action = *(unsigned char*)info->action & EXACTION_MASK) == 1) {
             Branch(info);
         }
+
         return action;
     }
 }
@@ -1123,6 +1159,7 @@ static inline ExceptionRecord* BinarySearch(ExceptionRecord* table, unsigned int
             return record;
         }
     }
+
     return 0;
 }
 
@@ -1137,16 +1174,19 @@ static void FindExceptionRecord(char* pc, ExceptionInfo* info)
     if (!__FindExceptionTable(info, pc)) {
         return;
     }
+
     pc = (char*)((long)(int)pc & ~1);
     if (!(record = BinarySearch(info->begin, info->end - info->begin, pc))) {
         return;
     }
+
     if (record->length & 1) {
         info->unwind = (char*)&record->unwind;
     }
     else {
         info->unwind = record->unwind;
     }
+
     info->function = record->start;
     position = pc - record->start;
     data = __SkipUnwindInfo(info->unwind);
@@ -1155,17 +1195,20 @@ static void FindExceptionRecord(char* pc, ExceptionInfo* info)
         if (!gap) {
             return;
         }
+
         data = __DecodeUnsignedNumber(data, &size);
         data = __DecodeUnsignedNumber(data, &offset);
         currentPC += gap;
         if (position < currentPC) {
             return;
         }
+
         currentPC += size;
         if (position <= currentPC) {
             break;
         }
     }
+
     info->action = info->unwind + offset;
 }
 
@@ -1246,6 +1289,7 @@ char* __SkipUnwindInfo(char* data)
     if (hasFloats) {
         data = __DecodeUnsignedNumber(data, &value);
     }
+
     return data;
 }
 
@@ -1271,6 +1315,7 @@ void __SetupFrameInfo(ThrowContext* context, ExceptionInfo* info)
     else {
         context->frame = context->sp;
     }
+
     if (hasFloats) {
         __DecodeUnsignedNumber(data, &context->registers.fpCount);
     }
@@ -1299,9 +1344,11 @@ char* __PopStackFrame(ThrowContext* context, ExceptionInfo* info)
     else {
         registers = (u_long128*)(context->frame + (int)regOffset + (int)(regCount * 16));
     }
+
     if (context->registers.usesFp) {
         registers++;
     }
+
     pc = *(char**)registers;
     if (context->registers.usesFp) {
         context->registers.regs[30] = *--registers;
@@ -1310,10 +1357,12 @@ char* __PopStackFrame(ThrowContext* context, ExceptionInfo* info)
         context->registers.regs[30] = *--registers;
         regCount--;
     }
+
     registers -= regCount;
     for (i = 0; i < regCount; i++) {
         context->registers.regs[16 + i] = *registers++;
     }
+
     context->sp = context->frame + (int)frameSize;
     if (hasFloats) {
         floats -= fpCount;
@@ -1321,5 +1370,6 @@ char* __PopStackFrame(ThrowContext* context, ExceptionInfo* info)
             context->registers.fpregs[20 + i] = *floats++;
         }
     }
+
     return pc;
 }

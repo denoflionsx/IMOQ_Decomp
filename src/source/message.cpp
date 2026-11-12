@@ -72,6 +72,7 @@ ccMessage::ccMessage()
         kanji[i] = ccInitKanji(16, 2);
         sf[i] = 0;
     }
+
     mode = 7;
     kanjiStatus = 0;
     windowStatus = 0;
@@ -94,6 +95,7 @@ ccMessage::~ccMessage()
     for (i = 0; i < 4; i++) {
         delete kanji[i];
     }
+
     delete window;
 }
 
@@ -122,6 +124,7 @@ void ccMessage::Disp()
         Close();
         break;
     }
+
     switch (windowStatus) {
     case 0:
         wf = 0;
@@ -147,6 +150,7 @@ void ccMessage::Disp()
         }
         break;
     }
+
     switch (kanjiStatus) {
     case 0:
         kf = 0;
@@ -179,6 +183,7 @@ void ccMessage::Disp()
         }
         break;
     }
+
     if (wf) {
         window->SetType(1);
         window->SetAlpha(windowAlpha);
@@ -197,6 +202,7 @@ void ccMessage::Disp()
             window->DispSquare(0x1D, ln, 0);
         }
     }
+
     if (kf) {
         if (type == 5) {
             if (!(msg.emode & 0x100)) {
@@ -219,6 +225,7 @@ void ccMessage::Disp()
                     }
                 }
             }
+
             iy = (strLine < 4) ? strLine : 3;
             for (i = 0; i <= iy; i++) {
                 if (sf[i] && strClm[i]) {
@@ -230,10 +237,12 @@ void ccMessage::Disp()
                         else {
                             SetKanjiKt(kanji[i], 2);
                         }
+
                         ofs = 6;
                         if (i != 0) {
                             ofs = 14;
                         }
+
                         kanji[i]->SetPos(28.0f + x, ofs + (y + i * 21));
                         if (cursol == 4 && select + 2 == i) {
                             SetColorOf(kanji[i], 22);
@@ -241,6 +250,7 @@ void ccMessage::Disp()
                         else {
                             SetColorOf(kanji[i], 7);
                         }
+
                         kanji[i]->SetAlpha(kanjiAlpha);
                         kanji[i]->Disp(msg.str[i], strClm[i], 1.0f, 1.0f);
                     }
@@ -261,6 +271,7 @@ void ccMessage::Disp()
                             SetKanjiKt(kanji[i], 2);
                             SetPosOf(kanji[i], 256 - ccKanjiStrWidth(msgStr[i], 2) / 2, iy + 12 + i * 21);
                         }
+
                         SetColorOf(kanji[i], 7);
                         kanji[i]->SetAlpha(kanjiAlpha);
                         kanji[i]->Disp(msg.str[i], -1, 1.0f, 1.0f);
@@ -269,6 +280,7 @@ void ccMessage::Disp()
             }
         }
     }
+
     if (cursol == 1 || cursol == 2) {
         if (type == 5) {
             window->SetPos(256.0f, 92.0f + y);
@@ -276,6 +288,7 @@ void ccMessage::Disp()
         else {
             window->SetPos(256.0f, y - 20.0f);
         }
+
         window->DispPageCursol(0);
     }
     else if (cursol == 3) {
@@ -286,6 +299,7 @@ void ccMessage::Disp()
             else {
                 window->SetPos(256.0f, y - 4.0f);
             }
+
             window->DispPageCursol(1);
         }
     }
@@ -297,6 +311,7 @@ void ccMessage::Disp()
     else {
         window->InitCursol(0);
     }
+
     window->SendPacket();
 }
 
@@ -306,6 +321,7 @@ void ccMessage::Close()
         mode = 7;
         windowStatus = 4;
     }
+
     kanjiStatus = 4;
 }
 
@@ -335,6 +351,7 @@ void ccMessage::SetMsg(ccMsgData* m, char* n)
             strLine = 0;
         }
     }
+
     data = m;
     msg.emode = m->emode;
     msg.chain = m->chain;
@@ -368,6 +385,7 @@ void ccMessage::SetMsg(ccMsgData* m, char* n)
             msg.str[i] = 0;
         }
     }
+
     cursol = 0;
 }
 
@@ -379,6 +397,7 @@ void ccMessage::Open(ccMsgData* m, char* n, int grp, int msgnum)
         if (grp != -1) {
             ccEvVoiceRequest(grp, msgnum);
         }
+
         mode = 7;
         type = 5;
         windowStatus = 1;
@@ -401,11 +420,13 @@ void ccMessage::Change(ccMsgData* m, char* n, int grp, int msgnum)
         if (grp != -1) {
             ccEvVoiceRequest(grp, msgnum);
         }
+
         if (type != 5 || windowStatus != 2) {
             type = 5;
             windowStatus = 1;
             windowAlpha = -24;
         }
+
         kanjiStatus = 1;
         kanjiAlpha = -24;
         waitCnt = 10;
@@ -436,6 +457,7 @@ void ccMessage::SetMsg(ccEvMsgData* m, char* n)
             strLine = 0;
         }
     }
+
     data = m;
     msg.emode = m->emode;
     msg.chain = 0;
@@ -457,6 +479,7 @@ void ccMessage::SetMsg(ccEvMsgData* m, char* n)
         strClm[0] = 0;
         msg.str[0] = 0;
     }
+
     for (i = 1; i < 4; i++) {
         str = ccKanjiStrSeparate(m->str, i - 1);
         if (*str) {
@@ -477,6 +500,7 @@ void ccMessage::SetMsg(ccEvMsgData* m, char* n)
             msg.str[i] = 0;
         }
     }
+
     cursol = 0;
 }
 
@@ -485,11 +509,13 @@ void ccMessage::Open(ccEvMsgData* m, char* n, int grp, int msgnum)
     if (!m || !m->str) {
         m = (ccEvMsgData*)&errorData;
     }
+
     grpNum = grp;
     msgNum = msgnum;
     if (grp != -1) {
         ccEvVoiceRequest(grp, msgnum);
     }
+
     mode = 7;
     type = 5;
     windowStatus = 1;
@@ -508,16 +534,19 @@ void ccMessage::Change(ccEvMsgData* m, char* n, int grp, int msgnum)
     if (!m || !m->str) {
         m = (ccEvMsgData*)&errorData;
     }
+
     grpNum = grp;
     msgNum = msgnum;
     if (grp != -1) {
         ccEvVoiceRequest(grp, msgnum);
     }
+
     if (type != 5 || windowStatus != 2) {
         type = 5;
         windowStatus = 1;
         windowAlpha = -24;
     }
+
     kanjiStatus = 1;
     kanjiAlpha = -24;
     waitCnt = 10;
@@ -537,15 +566,18 @@ int ccMessage::Check(int chk)
         if (waitCnt > 10) {
             waitCnt = 10;
         }
+
         if (waitCnt <= 0) {
             waitCnt = 0;
         }
     }
+
     if (waitCloseCnt) {
         waitCloseCnt--;
         if (waitCloseCnt > 2) {
             waitCloseCnt = 2;
         }
+
         if (waitCloseCnt <= 0) {
             waitCloseCnt = -1;
             cursol = 0;
@@ -560,6 +592,7 @@ int ccMessage::Check(int chk)
                 if (grpNum != -1) {
                     msgNum++;
                 }
+
                 if (chk == 0) {
                     Change((ccMsgData*)data + 1, name, grpNum, msgNum);
                 }
@@ -580,6 +613,7 @@ int ccMessage::Check(int chk)
             }
         }
     }
+
     if (!waitCnt && !waitCloseCnt) {
         if (ccSys->pad[0].push & saveData->assignPADok) {
             if (cursol == 0) {
@@ -628,6 +662,7 @@ int ccMessage::Check(int chk)
                         select = 1;
                     }
                 }
+
                 if (ccSys->pad[0].repeat & 0x4000) {
                     ccSeOn(0x11);
                     select++;
@@ -639,6 +674,7 @@ int ccMessage::Check(int chk)
             }
         }
     }
+
     return ret;
 }
 
@@ -650,6 +686,7 @@ void ccMessage::DispMsg(ccMsgData* m, char* n)
     else {
         SetMsg(m, n);
     }
+
     mode = 8;
     dx = 39.0f;
     dy = 328.0f;
@@ -663,6 +700,7 @@ void ccMessage::DispMsg(ccEvMsgData* m, char* n)
     else {
         SetMsg(m, n);
     }
+
     mode = 8;
     dx = 39.0f;
     dy = 328.0f;
@@ -711,6 +749,7 @@ void ccMessage::OpenInfo(char* m0, char* m1, char* m2, char* m3, int grp, int ms
     if (grp != -1) {
         ccEvVoiceRequest(grp, msgnum);
     }
+
     waitCnt = 10;
     waitCloseCnt = 0;
     SetInfo(mc);
@@ -731,6 +770,7 @@ void ccMessage::ChangeInfo(char* m0, char* m1, char* m2, char* m3, int grp, int 
         windowStatus = 1;
         windowAlpha = -24;
     }
+
     kanjiStatus = 1;
     kanjiAlpha = -24;
     grpNum = grp;
@@ -738,6 +778,7 @@ void ccMessage::ChangeInfo(char* m0, char* m1, char* m2, char* m3, int grp, int 
     if (grp != -1) {
         ccEvVoiceRequest(grp, msgnum);
     }
+
     waitCnt = 10;
     waitCloseCnt = 0;
     SetInfo(mc);
@@ -759,6 +800,7 @@ void ccMessage::DispInfo(char* m0, char* m1, char* m2, char* m3)
         mc[3] = m3;
         SetInfo(mc);
     }
+
     mode = 8;
     dx = 39.0f;
     dy = 240.0f;
@@ -779,6 +821,7 @@ ccChatMsg::ccChatMsg()
         chatChar[i] = 0;
         scope[i][3] = 30;
     }
+
     layer = 0;
 }
 
@@ -789,6 +832,7 @@ ccChatMsg::~ccChatMsg()
     for (i = 0; i < 4; i++) {
         delete chat[i];
     }
+
     delete window;
 }
 
@@ -808,6 +852,7 @@ void ccChatMsg::Disp(int t)
             if (cf[i] > 0 && !t) {
                 cf[i]--;
             }
+
             if (cf[i] > 0) {
                 if (ccCheckTarget(chatChar[i])) {
                     pos[2] = 0.9f * chatChar[i]->base->height;
@@ -824,6 +869,7 @@ void ccChatMsg::Disp(int t)
             }
         }
     }
+
     CheckScope();
     {
         int i;
@@ -836,10 +882,12 @@ void ccChatMsg::Disp(int t)
                 if (chatChar[i] == MemberOf(0)) {
                     col = 0x12;
                 }
+
                 a = 72;
                 if (cf[i] < 10) {
                     a = cf[i] * 72 / 10;
                 }
+
                 DrawWindow(scope[i][0], scope[i][1], cn[i], col, a);
                 SetLayer(chat[i], layer);
                 SetPosOf(chat[i], scope[i][0], scope[i][1]);
@@ -849,6 +897,7 @@ void ccChatMsg::Disp(int t)
             }
         }
     }
+
     window->SendPacket();
 }
 
@@ -887,9 +936,11 @@ void ccChatMsg::CheckScope()
 
                 scope[i][1] = y0;
             }
+
             if (y0 < ymin) {
                 ymin = y0;
             }
+
             if (ymax < y1) {
                 ymax = y1;
             }
@@ -912,6 +963,7 @@ int ccChatMsg::OpenChat(ccChar* c, char* m)
             }
         }
     }
+
     {
         int i;
 
@@ -925,6 +977,7 @@ int ccChatMsg::OpenChat(ccChar* c, char* m)
             }
         }
     }
+
     return ret;
 }
 

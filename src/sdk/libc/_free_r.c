@@ -146,6 +146,7 @@ void _free_r(struct _reent* ptr, void* mem)
         if ((unsigned long)(sz) >= (unsigned long)trim_threshold) {
             _malloc_trim_r(ptr, top_pad);
         }
+
         MALLOC_UNLOCK;
         return;
     }

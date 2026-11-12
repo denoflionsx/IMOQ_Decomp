@@ -60,29 +60,37 @@ static fp_number_type* _fpadd_parts(fp_number_type* a, fp_number_type* b, fp_num
     if (isnan(a)) {
         return a;
     }
+
     if (isnan(b)) {
         return b;
     }
+
     if (isinf(a)) {
         if (isinf(b) && a->sign != b->sign) {
             return nan();
         }
+
         return a;
     }
+
     if (isinf(b)) {
         return b;
     }
+
     if (iszero(b)) {
         if (iszero(a)) {
             *tmp = *a;
             tmp->sign = a->sign & b->sign;
             return tmp;
         }
+
         return a;
     }
+
     if (iszero(a)) {
         return b;
     }
+
     {
         int diff;
 
@@ -94,12 +102,14 @@ static fp_number_type* _fpadd_parts(fp_number_type* a, fp_number_type* b, fp_num
         if (diff < 0) {
             diff = -diff;
         }
+
         if (diff < 64) {
             // Shifted-out bits stay in the sticky low bit
             while (a_normal_exp > b_normal_exp) {
                 b_normal_exp++;
                 LSHIFT(b_fraction);
             }
+
             while (b_normal_exp > a_normal_exp) {
                 a_normal_exp++;
                 LSHIFT(a_fraction);
@@ -116,6 +126,7 @@ static fp_number_type* _fpadd_parts(fp_number_type* a, fp_number_type* b, fp_num
             }
         }
     }
+
     if (a->sign != b->sign) {
         if (a->sign) {
             tfraction = -a_fraction + b_fraction;
@@ -123,6 +134,7 @@ static fp_number_type* _fpadd_parts(fp_number_type* a, fp_number_type* b, fp_num
         else {
             tfraction = a_fraction - b_fraction;
         }
+
         if (tfraction >= 0) {
             tmp->sign = 0;
             tmp->normal_exp = a_normal_exp;
@@ -133,6 +145,7 @@ static fp_number_type* _fpadd_parts(fp_number_type* a, fp_number_type* b, fp_num
             tmp->normal_exp = a_normal_exp;
             tmp->fraction.ll = -tfraction;
         }
+
         while (tmp->fraction.ll < (1ULL << 60) && tmp->fraction.ll) {
             tmp->fraction.ll <<= 1;
             tmp->normal_exp--;
@@ -143,11 +156,13 @@ static fp_number_type* _fpadd_parts(fp_number_type* a, fp_number_type* b, fp_num
         tmp->normal_exp = a_normal_exp;
         tmp->fraction.ll = a_fraction + b_fraction;
     }
+
     tmp->class = CLASS_NUMBER;
     if (tmp->fraction.ll >= (1ULL << 61)) {
         LSHIFT(tmp->fraction.ll);
         tmp->normal_exp++;
     }
+
     return tmp;
 }
 

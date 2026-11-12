@@ -17,6 +17,7 @@ void ccDrawPacket::Init(int size)
     if (root) {
         for (p = root; p->next; p = p->next) {
         }
+
         next = 0;
         p->next = this;
     }
@@ -74,10 +75,12 @@ void ccDrawPacket::UnifyFreeWorkAll()
             ntag->grpRootPtr = 0;
         }
     }
+
     delGrpNum = 0;
     if (checkSize) {
         ReturnCheck();
     }
+
     for (now = root; now; now = now->next) {
         Unify(now);
     }
@@ -96,11 +99,13 @@ ccDrawPacketTag* ccDrawPacket::GetFreeWork(int size, ccDrawPacketTag*& grpRoot)
             goto found;
         }
     }
+
     for (tag = workTop; tag != stag; tag = (ccDrawPacketTag*)((unsigned char*)tag + tag->size)) {
         if (tag->size > size && tag->grpRootPtr == 0 && tag != ctag) {
             goto found;
         }
     }
+
     return 0;
 found:
     // Retail restarts at workTop unless the found block was last
@@ -145,9 +150,11 @@ sceDmaTag* ccDrawPacket::SearchFreeWork(int size, ccDrawPacketTag*& grpRoot, int
                     ((ccDrawPacketTag*)cadrs1)->grpRootPtr = 0;
                 }
             }
+
             return (sceDmaTag*)(tag + 1);
         }
     }
+
     return 0;
 }
 
@@ -168,6 +175,7 @@ inline void* GetWorkSub(int size, ccDrawPacketTag*& grpRoot, int csize)
     if (csize == 0 || csize < size) {
         return ccDrawPacket::SearchFreeWork(size, grpRoot, csize);
     }
+
     if (ccDrawPacket::checkRoot != &grpRoot) {
         // Tail belongs to another group; split it off
         ccDrawPacketTag* ctag;
@@ -194,6 +202,7 @@ inline void* GetWorkSub(int size, ccDrawPacketTag*& grpRoot, int csize)
             ccDrawPacket::checkRoot = &grpRoot;
             ccDrawPacket::checkTag = tag;
         }
+
         return tag + 1;
     }
     else {

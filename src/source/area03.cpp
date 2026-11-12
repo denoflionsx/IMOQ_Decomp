@@ -90,17 +90,21 @@ EVENTAREA03::EVENTAREA03()
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
+
     for (i = 0; i < 25; i++) {
         anmArray[i] = 0;
     }
+
     for (i = 0; i < 5; i++) {
         bg[i] = 0;
     }
+
     modelNum = 2;
     anmNum = 0;
     for (i = 0; i < modelNum; i++) {
         modelArray[i] = new STATICMODEL(ccs, &EA_MODELTABLE03[i]);
     }
+
     lgtAnm = new ccAnm;
     lgtAnm->SetLightEnv((ccAnmOption)1);
     lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se2_1_1a", 0), 0);
@@ -126,6 +130,7 @@ EVENTAREA03::EVENTAREA03()
             break;
         }
     }
+
     bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
     objTexGrp = 0;
     floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
@@ -168,6 +173,7 @@ void EVENTAREA03::DrawFloor()
             modelArray[i]->Draw();
         }
     }
+
     floorTexGrp->UnlockBlt();
     floorTexGrp->MakePacketLoadData(ccLayer::active);
 }
@@ -193,11 +199,13 @@ void EVENTAREA03::Draw()
             cameraSetRot(dirc, camID);
             eventMng->MenuBan();
         }
+
         if (cnt < 140) {
             time = cnt / 120.0f;
             if (time > 1.0f) {
                 time = 1.0f;
             }
+
             view[0] = area03CamViewStart[0] + time * (area03CamViewEnd[0] - area03CamViewStart[0]);
             view[1] = area03CamViewStart[1] + time * (area03CamViewEnd[1] - area03CamViewStart[1]);
             view[2] = area03CamViewStart[2] + time * (area03CamViewEnd[2] - area03CamViewStart[2]);
@@ -210,10 +218,12 @@ void EVENTAREA03::Draw()
             cameraSetRot(dirc, camID);
             cnt++;
         }
+
         if (cnt == 140) {
             ccMsg->Open(kiteSelfTalk, 0, -1, -1);
             cnt++;
         }
+
         if (cnt == 141) {
             if (ccMsg->Check(0)) {
                 eventMng->MenuClr();
@@ -222,6 +232,7 @@ void EVENTAREA03::Draw()
             }
         }
     }
+
     worldman->SetActiveLayer(1);
     DrawFloor();
     for (i = 0; i < modelNum; i++) {

@@ -283,6 +283,7 @@ int ccCheckItemUseful(int ca, int id)
         }
         break;
     }
+
     return ret;
 }
 
@@ -338,16 +339,19 @@ int ccCheckSkillUseful(int sid)
                                         }
                                     }
                                 }
+
                                 ret = 1;
                                 break;
                             }
                         }
                     }
                 }
+
                 cmnd = cmnd->cmndSort;
             }
         }
     }
+
     return ret;
 }
 
@@ -388,6 +392,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
         if (cp == plw.pw) {
             plw.pw->pauseSW = 1;
         }
+
         category = itemID >> 16;
         id = itemID & 0xFFFF;
         sceVu0CopyVector(pos, tp->pos);
@@ -406,6 +411,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                         ccMenu->Disp();
                         ccBreathThread(1);
                     }
+
                     tp->EntryAffect(cp, 8, MaxSPOf(tp), 0, 0);
                     break;
                 }
@@ -448,6 +454,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     ccBreathThread(1);
                 }
             }
+
             spc = (ccSpcParam*)tp->personality;
             bta = &spc->elm.battleAbility;
             atr = &spc->elm.attribute;
@@ -459,6 +466,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (bta->pAtk > 999) {
                     bta->pAtk = 999;
                 }
+
                 sn = 2;
                 un = 1;
                 break;
@@ -467,6 +475,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (bta->pDef > 999) {
                     bta->pDef = 999;
                 }
+
                 sn = 3;
                 un = 1;
                 break;
@@ -475,6 +484,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (bta->mAtk > 999) {
                     bta->mAtk = 999;
                 }
+
                 sn = 6;
                 un = 1;
                 break;
@@ -483,6 +493,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (bta->mDef > 999) {
                     bta->mDef = 999;
                 }
+
                 sn = 7;
                 un = 1;
                 break;
@@ -491,6 +502,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (bta->pHit > 999) {
                     bta->pHit = 999;
                 }
+
                 sn = 4;
                 un = 1;
                 break;
@@ -499,6 +511,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (bta->pEva > 999) {
                     bta->pEva = 999;
                 }
+
                 sn = 5;
                 un = 1;
                 break;
@@ -507,6 +520,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (atr->soil > 999) {
                     atr->soil = 999;
                 }
+
                 sn = 10;
                 un = 1;
                 break;
@@ -515,6 +529,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (atr->water > 999) {
                     atr->water = 999;
                 }
+
                 sn = 11;
                 un = 1;
                 break;
@@ -523,6 +538,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (atr->fire > 999) {
                     atr->fire = 999;
                 }
+
                 sn = 12;
                 un = 1;
                 break;
@@ -531,6 +547,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (atr->wind > 999) {
                     atr->wind = 999;
                 }
+
                 sn = 13;
                 un = 1;
                 break;
@@ -539,6 +556,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (atr->thunder > 999) {
                     atr->thunder = 999;
                 }
+
                 sn = 14;
                 un = 1;
                 break;
@@ -547,6 +565,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (atr->dark > 999) {
                     atr->dark = 999;
                 }
+
                 sn = 15;
                 un = 1;
                 break;
@@ -555,6 +574,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (bta->pAtk > 999) {
                     bta->pAtk = 999;
                 }
+
                 sn = 2;
                 un = 2;
                 break;
@@ -563,6 +583,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (bta->pDef > 999) {
                     bta->pDef = 999;
                 }
+
                 sn = 3;
                 un = 2;
                 break;
@@ -571,6 +592,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (bta->mAtk > 999) {
                     bta->mAtk = 999;
                 }
+
                 sn = 6;
                 un = 2;
                 break;
@@ -579,6 +601,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (bta->mDef > 999) {
                     bta->mDef = 999;
                 }
+
                 sn = 7;
                 un = 2;
                 break;
@@ -587,6 +610,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (bta->pHit > 999) {
                     bta->pHit = 999;
                 }
+
                 sn = 4;
                 un = 2;
                 break;
@@ -595,6 +619,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (bta->pEva > 999) {
                     bta->pEva = 999;
                 }
+
                 sn = 5;
                 un = 2;
                 break;
@@ -603,6 +628,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (atr->soil > 999) {
                     atr->soil = 999;
                 }
+
                 sn = 10;
                 un = 2;
                 break;
@@ -611,6 +637,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (atr->water > 999) {
                     atr->water = 999;
                 }
+
                 sn = 11;
                 un = 2;
                 break;
@@ -619,6 +646,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (atr->fire > 999) {
                     atr->fire = 999;
                 }
+
                 sn = 12;
                 un = 2;
                 break;
@@ -627,6 +655,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (atr->wind > 999) {
                     atr->wind = 999;
                 }
+
                 sn = 13;
                 un = 2;
                 break;
@@ -635,6 +664,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (atr->thunder > 999) {
                     atr->thunder = 999;
                 }
+
                 sn = 14;
                 un = 2;
                 break;
@@ -643,6 +673,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (atr->dark > 999) {
                     atr->dark = 999;
                 }
+
                 sn = 15;
                 un = 2;
                 break;
@@ -651,6 +682,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (bta->mAtk < 0) {
                     bta->mAtk = 0;
                 }
+
                 sn = 6;
                 un = -1;
                 break;
@@ -659,6 +691,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (atr->water > 999) {
                     atr->water = 999;
                 }
+
                 sn = 11;
                 un = 3;
                 break;
@@ -667,6 +700,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (bta->mHit > 999) {
                     bta->mHit = 999;
                 }
+
                 sn = 8;
                 un = 1;
                 break;
@@ -675,6 +709,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (bta->mEva > 999) {
                     bta->mEva = 999;
                 }
+
                 sn = 9;
                 un = 1;
                 break;
@@ -683,6 +718,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (bta->mHit > 999) {
                     bta->mHit = 999;
                 }
+
                 sn = 8;
                 un = 2;
                 break;
@@ -691,6 +727,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (bta->mEva > 999) {
                     bta->mEva = 999;
                 }
+
                 sn = 9;
                 un = 2;
                 break;
@@ -701,6 +738,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (sn > 9999) {
                     sn = 9999;
                 }
+
                 tp->HP = sn;
                 sn = 16;
                 un = 30;
@@ -712,6 +750,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (sn > 999) {
                     sn = 999;
                 }
+
                 tp->SP = sn;
                 sn = 17;
                 un = 15;
@@ -723,6 +762,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (sn > 9999) {
                     sn = 9999;
                 }
+
                 tp->HP = sn;
                 sn = 16;
                 un = 10;
@@ -734,11 +774,13 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 if (sn > 999) {
                     sn = 999;
                 }
+
                 tp->SP = sn;
                 sn = 17;
                 un = 5;
                 break;
             }
+
             if (cp == plw.pw && tp == plw.pw) {
                 strcpy(str, ccKanjiStrSeparate(statusUpStr, sn));
                 if (un < 0) {
@@ -754,6 +796,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     strcat(str, strNum);
                     strcat(str, ".");
                 }
+
                 OpenInfoMsg(str, 0, 0);
                 SetPanelStatus(ccMenu, 3);
                 SetBgStatus(ccMenu, 1);
@@ -761,6 +804,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
+
                 ccMsg->Close();
             }
             break;
@@ -781,6 +825,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
+
                 OpenInfoMsg(trapDischargeStr, 0, 0);
                 SetPanelStatus(ccMenu, 3);
                 SetBgStatus(ccMenu, 1);
@@ -790,6 +835,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
+
                 ccMsg->Close();
                 ((ccEntryObj*)tp)->entParam.entRoot = boxent;
                 tp->EntryAffect(cp, 12, 0, 0, 0);
@@ -807,12 +853,14 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     ccAISysMsgSend(6, -1, plw.pw->CheckSysMsgID(), 0xFFFF, 0, 1);
                     ccAISysMsgSend(7, -1, plw.pw->CheckSysMsgID(), 0xFFFF, 0, 50);
                 }
+
                 for (i = 0; i < 3; i++) {
                     ch = (ccSpcChar*)ccPartyManager.memberChar[i];
                     if (ch) {
                         ch->noDeathFlag = 1;
                     }
                 }
+
                 ccMenu->ChangeMenu(0x56);
                 break;
             }
@@ -825,21 +873,25 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
+
                 OpenInfoMsg(showMapInfo, 0, 0);
                 for (i = 0; i < 7; i++) {
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
+
                 cnt = 0;
                 while (!worldman->ShowMap()) {
                     cnt++;
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
+
                 while (cnt++ < 20) {
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
+
                 ccMsg->Close();
                 break;
             }
@@ -865,6 +917,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
+
                 ccMsg->CloseInstant();
                 while (checkPartyAnnihilation() || compulsionGameOver) {
                     ccDamUprStr::CtrlAll();
@@ -873,11 +926,13 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     menuWin->Trans();
                     ccBreathThread(1);
                 }
+
                 ccSeOn(0x51);
                 ccClearConditionAllEnemy();
                 if (pn < 0 || pn > 8) {
                     pn = 0;
                 }
+
                 ccPuccigusoStart(pn);
                 plw.pauseSW = 0;
                 while (pgRideFlag) {
@@ -887,6 +942,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     menuWin->Trans();
                     ccBreathThread(1);
                 }
+
                 plw.pw->noDeathFlag = ndf != 0;
                 break;
             }
@@ -897,6 +953,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 else {
                     ccEpitaphMsg(epitaphStr00, 2);
                 }
+
                 ccMsg->Close();
                 break;
             case 0x2B:
@@ -906,6 +963,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 else {
                     ccEpitaphMsg(epitaphStr01, 1);
                 }
+
                 ccMsg->Close();
                 break;
             case 0x2C:
@@ -915,6 +973,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 else {
                     ccEpitaphMsg(epitaphStr02, 3);
                 }
+
                 ccMsg->Close();
                 break;
             case 0x2D:
@@ -924,6 +983,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 else {
                     ccEpitaphMsg(epitaphStr03, 2);
                 }
+
                 ccMsg->Close();
                 break;
             case 0x2E:
@@ -933,6 +993,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 else {
                     ccEpitaphMsg(epitaphStr04, 3);
                 }
+
                 ccMsg->Close();
                 break;
             case 0x2F: {
@@ -943,10 +1004,12 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
+
                 while (!ccMsg->Check(0)) {
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
+
                 ccMsg->Close();
                 break;
             }
@@ -957,6 +1020,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 else {
                     ccEpitaphMsg(epitaphStr10, 3);
                 }
+
                 ccMsg->Close();
                 break;
             case 0x44:
@@ -966,6 +1030,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 else {
                     ccEpitaphMsg(epitaphStr11, 4);
                 }
+
                 ccMsg->Close();
                 break;
             case 0x3C:
@@ -978,15 +1043,18 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
+
                 ccSeOnNote(0xC4, 0x34);
                 for (i = 0; i < 8; i++) {
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
+
                 while (!ccMsg->Check(0)) {
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
+
                 ccMsg->Close();
                 break;
             }
@@ -1011,8 +1079,10 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     if (booktsm->param[1] == 1) {
                         ccMenu->Disp();
                     }
+
                     ccBreathThread(1);
                 }
+
                 ccDeleteThread(booktsm);
                 break;
             }
@@ -1023,6 +1093,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 else {
                     ccEpitaphMsg(epitaphStrM0, 3);
                 }
+
                 ccMsg->Close();
                 break;
             case 0x120:
@@ -1032,6 +1103,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 else {
                     ccEpitaphMsg(epitaphStrM1, 3);
                 }
+
                 ccMsg->Close();
                 break;
             case 0x121:
@@ -1041,6 +1113,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 else {
                     ccEpitaphMsg(epitaphStrM2, 3);
                 }
+
                 ccMsg->Close();
                 break;
             case 0x122:
@@ -1050,6 +1123,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 else {
                     ccEpitaphMsg(epitaphStrM3, 2);
                 }
+
                 ccMsg->Close();
                 break;
             }
@@ -1058,6 +1132,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
             ccItemSkillRequest(cp, tp, ccGetItemParam(itemID)->skillID, 0);
             break;
         }
+
         if (cp == plw.pw) {
             plw.pw->pauseSW = 0;
         }
@@ -1073,6 +1148,7 @@ inline char* ccStrSeparateOrNull(char* str, int n)
     if (!*s) {
         s = 0;
     }
+
     return s;
 }
 
@@ -1104,17 +1180,20 @@ static void ccEpitaphMsg(char** estr0, int mn)
         ccMenu->Disp();
         ccBreathThread(1);
     }
+
     for (i = 0; i < mn; i++) {
         ccEpitaphPage(estr0 + i);
         for (j = 0; j < 5; j++) {
             ccMenu->Disp();
             ccBreathThread(1);
         }
+
         do {
             ccMenu->Disp();
             ccBreathThread(1);
         } while (!(ccSys->pad[0].push & saveData->assignPADok));
     }
+
     ccMsg->Close();
     for (i = 0; i < 8; i++) {
         ccMenu->Disp();

@@ -49,12 +49,14 @@ int sceMSIn_Init(sceCslCtx* ctx)
                         }
                     } while (++i < count);
                 }
+
                 return 0;
             buffer_error:
                 return -1;
             }
         }
     }
+
     return -1;
 }
 
@@ -79,21 +81,25 @@ static int put_message(sceCslCtx* ctx, unsigned int port, const unsigned char* d
     if (!ctx) {
         return -1;
     }
+
     group = &ctx->buffGrp[1];
     if (port >= (unsigned int)group->buffNum) {
         return -1;
     }
+
     buffer = group->buffCtx[port].buff;
     used = buffer->validsize;
     next = used + size;
     if (buffer->buffsize < next + 8) {
         return -1;
     }
+
     out = buffer->data + used;
     buffer->validsize = next;
     while (size--) {
         *out++ = *data++;
     }
+
     return 0;
 }
 
@@ -116,6 +122,7 @@ int sceMSIn_PutMsg(sceCslCtx* ctx, unsigned int port, unsigned int msg)
     default:
         return -1;
     }
+
     return put_message(ctx, port, (const unsigned char*)&msg, size);
 }
 
@@ -127,11 +134,13 @@ int sceMSIn_PutExcMsg(sceCslCtx* ctx, unsigned int port, unsigned char* msg, uns
     if (*p++ != 0xF0) {
         return -1;
     }
+
     for (length = 2; length <= size; length++) {
         if (*p++ == 0xF7) {
             return put_message(ctx, port, msg, length);
         }
     }
+
     return -1;
 }
 
@@ -149,5 +158,6 @@ int sceMSIn_PutHsMsg(sceCslCtx* ctx, unsigned int port, sceMSInHsMsg* msg)
     default:
         return -1;
     }
+
     return put_message(ctx, port, msg->d, size);
 }

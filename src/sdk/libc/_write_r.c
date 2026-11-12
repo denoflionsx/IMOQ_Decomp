@@ -13,5 +13,6 @@ long _write_r(struct _reent* ptr, int fd, const void* buf, size_t cnt)
     if ((ret = write(fd, buf, cnt)) == -1 && errno != 0) {
         ptr->_errno = errno;
     }
+
     return ret;
 }

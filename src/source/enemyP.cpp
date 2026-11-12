@@ -78,6 +78,7 @@ static void ccDestEnemyP(ccEntryObj* obj)
     if (wc) {
         delete wc;
     }
+
     dc = gw->dc;
     if (dc) {
         delete dc;
@@ -114,6 +115,7 @@ ccEnemyP::ccEnemyP(ccEntry* ent)
         eneType = 3;
         break;
     }
+
     wc = 0;
     switch (eneType) {
     case 0:
@@ -129,6 +131,7 @@ ccEnemyP::ccEnemyP(ccEntry* ent)
         wc = new ccEnemyWeaponCtrl(2, epm1WpInfo, this);
         break;
     }
+
     dc = 0;
     switch (eneType) {
     case 2:
@@ -138,6 +141,7 @@ ccEnemyP::ccEnemyP(ccEntry* ent)
         dc = new ccEnemyDustCtrl(1, epm1DustInfo, this);
         break;
     }
+
     destFunc = ccDestEnemyP;
 }
 
@@ -154,6 +158,7 @@ void ccEnemyP::action()
         if (actCnt == 0) {
             anmNum = 6;
         }
+
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -165,9 +170,11 @@ void ccEnemyP::action()
         if (actCnt == 0) {
             anmNum = 7;
         }
+
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+
         switch (eneType) {
         case 0:
         case 1:
@@ -181,6 +188,7 @@ void ccEnemyP::action()
             };
             {
             }
+
             struct zzS5_1 {
                 int a;
             };
@@ -195,6 +203,7 @@ void ccEnemyP::action()
         if (actCnt == 0) {
             anmNum = 7;
         }
+
         if (targetFlag) {
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
         }
@@ -205,12 +214,14 @@ void ccEnemyP::action()
             optFlag0 = ccRand() & 1;
             optFlag1 = ccRand() & 1;
         }
+
         actEscape();
         break;
     case 4:
         if (actCnt == 0) {
             anmNum = 7;
         }
+
         typedef int zzT4_0;
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
@@ -256,6 +267,7 @@ void ccEnemyP::action()
                 actionFlag = 1;
             }
         }
+
         if (targetFlag) {
             switch (eneId) {
             case 218:
@@ -325,9 +337,11 @@ void ccEnemyP::action()
         if (actCnt == 0) {
             anmNum = (ccRand() & 1) + 8;
         }
+
         if (anmFlag) {
             actionFlag = 1;
         }
+
         enum {
             zzE0_0 = 1
         };
@@ -351,6 +365,7 @@ void ccEnemyP::action()
     case 9:
         break;
     }
+
     if (anmNum == 7) {
         moveFlag = 1;
     }
@@ -364,6 +379,7 @@ void ccEnemyP::exclusive()
     if (wc) {
         wc->ctrl(this);
     }
+
     if (dc) {
         dc->ctrl(this, 0);
     }

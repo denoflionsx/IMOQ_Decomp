@@ -50,11 +50,13 @@ int DisableIntc(int cause)
     if (enabled) {
         DIntr();
     }
+
     result = _DisableIntc(cause);
     __asm__ volatile("sync" : : : "memory");
     if (enabled) {
         EIntr();
     }
+
     return result;
 }
 
@@ -68,11 +70,13 @@ int EnableIntc(int cause)
     if (enabled) {
         DIntr();
     }
+
     result = _EnableIntc(cause);
     __asm__ volatile("sync" : : : "memory");
     if (enabled) {
         EIntr();
     }
+
     return result;
 }
 
@@ -86,11 +90,13 @@ int DisableDmac(int channel)
     if (enabled) {
         DIntr();
     }
+
     result = _DisableDmac(channel);
     __asm__ volatile("sync" : : : "memory");
     if (enabled) {
         EIntr();
     }
+
     return result;
 }
 
@@ -104,11 +110,13 @@ int EnableDmac(int channel)
     if (enabled) {
         DIntr();
     }
+
     result = _EnableDmac(channel);
     __asm__ volatile("sync" : : : "memory");
     if (enabled) {
         EIntr();
     }
+
     return result;
 }
 
@@ -173,6 +181,7 @@ static int kCopy(void* dst, const void* src, unsigned int size)
     for (i = 0; i < count; i++) {
         *destination++ = *source++;
     }
+
     return 0;
 }
 

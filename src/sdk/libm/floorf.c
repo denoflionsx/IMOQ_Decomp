@@ -34,14 +34,18 @@ float floorf(float x)
             if ((i0 & i) == 0) {
                 return x;
             }
+
             if (huge + x > 0.0f) {
                 if (i0 < 0) {
                     i0 += 0x00800000 >> j0;
                 }
+
                 i0 &= ~i;
             }
         }
+
         SET_FLOAT_WORD(x, i0);
     }
+
     return x;
 }

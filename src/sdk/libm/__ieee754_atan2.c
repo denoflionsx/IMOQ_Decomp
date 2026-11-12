@@ -33,9 +33,11 @@ double __ieee754_atan2(double y, double x)
     if (((ix | ((lx | -lx) >> 31)) > 0x7ff00000) || ((iy | ((ly | -ly) >> 31)) > 0x7ff00000)) {
         return x + y;
     }
+
     if (((hx - 0x3ff00000) | lx) == 0) {
         return atan(y);
     }
+
     m = ((hy >> 31) & 1) | ((hx >> 30) & 2);
 
     if ((iy | ly) == 0) {
@@ -95,6 +97,7 @@ double __ieee754_atan2(double y, double x)
     else {
         z = atan(fabs(y / x));
     }
+
     switch (m) {
     case 0:
         return z;

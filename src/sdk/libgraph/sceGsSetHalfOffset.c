@@ -14,5 +14,6 @@ void sceGsSetHalfOffset(sceGsDrawEnv1* draw, short centerx, short centery, short
     else {
         packed_y = y << 36;
     }
+
     *(u_long*)&draw->xyoffset1 = x | packed_y;
 }

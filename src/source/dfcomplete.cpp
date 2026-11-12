@@ -30,6 +30,7 @@ void ccThDfComp(ccTscb* tscb)
         tscb->Breath(1);
         flg = dfcomp->Main();
     }
+
     ccDeleteThread(tscb);
 }
 
@@ -60,6 +61,7 @@ int ccDfComp::Main()
         else {
             m_n1 = (m_n0 - 5) * 96 / 10;
         }
+
         xo = xs = 0.0f;
         if (m_n0 > EndCou) {
             xs = 0.5f;
@@ -68,12 +70,14 @@ int ccDfComp::Main()
                 xo += xs;
             }
         }
+
         SetSpriteColor(m_dfInfo, 6);
         m_dfInfo->SetAlpha(m_n1);
         if (m_n0 < 15) {
             m_scale += 0.06f;
             m_Y += 0.5f;
         }
+
         m_dfInfo->SetSize(128, 16);
         m_dfInfo->SetTexPos(0, m_Sy, 1);
         m_dfInfo->SetCenter(-64.0f, -9.0f);
@@ -93,6 +97,7 @@ int ccDfComp::Main()
         m_Y = 0.0f;
         return 0;
     }
+
     m_n0--;
     m_dfInfo->SendPacket();
     return 1;

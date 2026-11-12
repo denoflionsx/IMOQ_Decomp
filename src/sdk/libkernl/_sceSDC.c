@@ -34,6 +34,7 @@ void _sceSDC(unsigned int start, unsigned int end)
             cache_operation(0x14, 0, index);
             sync_cache();
         }
+
         sync_cache();
         cache_operation(0x10, 1, index);
         sync_cache();
@@ -43,6 +44,7 @@ void _sceSDC(unsigned int start, unsigned int end)
             cache_operation(0x14, 1, index);
             sync_cache();
         }
+
         sync_cache();
         index += 0x40;
     } while (index < 0x1000);
@@ -57,6 +59,7 @@ void SyncDCache(void* start, void* end)
     if (enabled) {
         DIntr();
     }
+
     _sceSDC((unsigned int)start & ~63U, (unsigned int)end & ~63U);
     if (enabled) {
         EIntr();
@@ -84,6 +87,7 @@ void _sceIDC(unsigned int start, unsigned int end)
             cache_operation(0x16, 0, index);
             sync_cache();
         }
+
         sync_cache();
         cache_operation(0x10, 1, index);
         sync_cache();
@@ -93,6 +97,7 @@ void _sceIDC(unsigned int start, unsigned int end)
             cache_operation(0x16, 1, index);
             sync_cache();
         }
+
         sync_cache();
         index += 0x40;
     } while (index < 0x1000);
@@ -107,6 +112,7 @@ void InvalidDCache(void* start, void* end)
     if (enabled) {
         DIntr();
     }
+
     _sceIDC((unsigned int)start & ~63U, (unsigned int)end & ~63U);
     if (enabled) {
         EIntr();

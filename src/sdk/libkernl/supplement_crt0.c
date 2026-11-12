@@ -39,6 +39,7 @@ static unsigned int* kFindAddress(unsigned int value)
     while (*address != value) {
         address++;
     }
+
     return address;
 }
 

@@ -41,13 +41,16 @@ void sceIpuInit(void)
     *IPU_CTRL = 0x40000000;
     while ((int)*IPU_CTRL < 0) {
     }
+
     *IPU_CMD = 0;
     while ((int)*IPU_CTRL < 0) {
     }
+
     *IPU_FIFO = iqval[0].value;
     *IPU_FIFO = iqval[1].value;
     *IPU_FIFO = iqval[2].value;
     *IPU_FIFO = iqval[3].value;
+
     // Flat non-intra matrix: same quadword four times
     *IPU_FIFO = iqval[4].value;
     *IPU_FIFO = iqval[4].value;
@@ -56,20 +59,25 @@ void sceIpuInit(void)
     *IPU_CMD = 0x50000000;
     while ((int)*IPU_CTRL < 0) {
     }
+
     *IPU_CMD = 0x58000000;
     while ((int)*IPU_CTRL < 0) {
     }
+
     *IPU_FIFO = vqval[0].value;
     *IPU_FIFO = vqval[1].value;
     *IPU_CMD = 0x60000000;
     while ((int)*IPU_CTRL < 0) {
     }
+
     *IPU_CMD = 0x90000000;
     while ((int)*IPU_CTRL < 0) {
     }
+
     *IPU_CTRL = 0x40000000;
     while ((int)*IPU_CTRL < 0) {
     }
+
     *IPU_CMD = 0;
     while ((int)*IPU_CTRL < 0) {
     }

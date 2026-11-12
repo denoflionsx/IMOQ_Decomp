@@ -148,6 +148,7 @@ static void ccDestEnemyG(ccEntryObj* obj)
     if (gw->wc) {
         delete gw->wc;
     }
+
     if (gw->dc) {
         delete gw->dc;
     }
@@ -166,6 +167,7 @@ ccEnemyG::ccEnemyG(ccEntry* ent)
         clump->Duplicate(0x2000);
         clump->ChangeClut(clut, mater);
     }
+
     actNum = 0;
     actCnt = 0;
     anmNumOld = -1;
@@ -240,9 +242,11 @@ ccEnemyG::ccEnemyG(ccEntry* ent)
         eneType = 6;
         break;
     }
+
     if (goldFlag) {
         checkGold();
     }
+
     wc = 0;
     switch (eneType) {
     case 0:
@@ -267,6 +271,7 @@ ccEnemyG::ccEnemyG(ccEntry* ent)
         wc = new ccEnemyWeaponCtrl(3, egg1WpInfo, this);
         break;
     }
+
     dc = 0;
     switch (eneType) {
     case 1:
@@ -282,6 +287,7 @@ ccEnemyG::ccEnemyG(ccEntry* ent)
         dc = new ccEnemyDustCtrl(5, egg1DustInfo, this);
         break;
     }
+
     switch (eneType) {
     case 4:
         for (i = 0; i < skillNum; i++) {
@@ -299,6 +305,7 @@ ccEnemyG::ccEnemyG(ccEntry* ent)
         }
         break;
     }
+
     destFunc = ccDestEnemyG;
 }
 unsigned char ccEnemyG::freeze()
@@ -309,10 +316,13 @@ unsigned char ccEnemyG::freeze()
             if (!cmndFlag) {
                 ccEntryCmnd(this);
             }
+
             return 0;
         }
+
         return 1;
     }
+
     return 0;
 }
 void ccEnemyG::think()
@@ -367,6 +377,7 @@ void ccEnemyG::action()
         if (actCnt == 0) {
             anmNum = (ccRand() & 1) + 8;
         }
+
         if (anmFlag) {
             actionFlag = 1;
         }
@@ -379,6 +390,7 @@ void ccEnemyG::action()
     case 9:
         break;
     }
+
     if (goldFlag) {
         moveGold();
         if (anmNum == 7) {
@@ -401,6 +413,7 @@ void ccEnemyG::action()
             moveEG();
             break;
         }
+
         if (anmNum == 7) {
             moveFlag = 1;
         }
@@ -427,6 +440,7 @@ void ccEnemyG::moveEG()
             // FAKEMATCH
             if (0) {
             }
+
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
@@ -437,6 +451,7 @@ void ccEnemyG::moveEG()
 
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+
         actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.02f, 1.0f);
         break;
     case 3:
@@ -473,6 +488,7 @@ void ccEnemyG::moveEG()
         // FAKEMATCH
         if (0) {
         }
+
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 9:
@@ -488,6 +504,7 @@ void ccEnemyG::moveEGG()
     // FAKEMATCH
     if (0) {
     }
+
     switch (actNum) {
     case 0:
         if (targetFlag) {
@@ -504,6 +521,7 @@ void ccEnemyG::moveEGG()
 
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+
         // FAKEMATCH
         (void)0;
         (void)0;
@@ -515,9 +533,11 @@ void ccEnemyG::moveEGG()
             break;
         case 6:
             actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.03f, 0.6f);
+
             // FAKEMATCH
             if (0) {
             }
+
             if (0) {
             }
             break;
@@ -532,6 +552,7 @@ void ccEnemyG::moveEGG()
         if (actCnt == 0) {
             optFlag0 = ccRand() & 1;
         }
+
         switch (eneType) {
         case 5:
             if (!optFlag0) {
@@ -540,6 +561,7 @@ void ccEnemyG::moveEGG()
             else {
                 le = 2;
             }
+
             ls = 0.8f;
             break;
         case 6:
@@ -549,13 +571,16 @@ void ccEnemyG::moveEGG()
             else {
                 le = 1;
             }
+
             ls = 0.7f;
+
             // FAKEMATCH
             (void)0;
             (void)0;
             (void)0;
             break;
         }
+
         actEscape(le, ls);
         break;
     case 4:
@@ -588,6 +613,7 @@ void ccEnemyG::moveEGG()
     case 9:
         break;
     }
+
     if (moveFlag == 1) {
         dd = fabs(ccPiLimit(mdirc[2] - dirc[2]));
         if (dd > 0.7853982f) {
@@ -629,6 +655,7 @@ void ccEnemyG::checkGold()
         goldVolume = 4;
         break;
     }
+
     switch (eneType) {
     case 1:
         switch (eneId) {
@@ -656,6 +683,7 @@ void ccEnemyG::checkGold()
         goldType = 5;
         break;
     }
+
     switch (goldVolume) {
     case 3:
     case 4:
@@ -664,6 +692,7 @@ void ccEnemyG::checkGold()
         tParam->viewRange = 50000.0f;
         break;
     }
+
     switch (goldVolume) {
     case 1:
         goldParam[0] = 0;
@@ -801,6 +830,7 @@ void ccEnemyG::setActGold(int act)
         actNum = act;
         break;
     }
+
     if (actNum != actNumOld) {
         actCnt = 0;
     }
@@ -814,6 +844,7 @@ void ccEnemyG::thinkGold()
     if (targetDist > tParam->atkRangeA) {
         selectTarget();
     }
+
     if (mycon->sleep || mycon->confusion || mycon->charm || mycon->paralysis) {
         switch (goldVolume) {
         case 1:
@@ -829,24 +860,28 @@ void ccEnemyG::thinkGold()
             dtime = 4;
             break;
         }
+
         if (mycon->sleep > 0) {
             mycon->sleep -= dtime;
             if (mycon->sleep < 0) {
                 mycon->sleep = 0;
             }
         }
+
         if (mycon->confusion > 0) {
             mycon->confusion -= dtime;
             if (mycon->confusion < 0) {
                 mycon->confusion = 0;
             }
         }
+
         if (mycon->charm > 0) {
             mycon->charm -= dtime;
             if (mycon->charm < 0) {
                 mycon->charm = 0;
             }
         }
+
         if (mycon->paralysis > 0) {
             mycon->paralysis -= dtime;
             if (mycon->paralysis < 0) {
@@ -854,6 +889,7 @@ void ccEnemyG::thinkGold()
             }
         }
     }
+
     switch (goldDisHold) {
     case 0:
         break;
@@ -867,12 +903,14 @@ void ccEnemyG::thinkGold()
         if (!cmndFlag) {
             ccEntryCmnd(this);
         }
+
         goldDisHold = 3;
         break;
     case 3:
         goldDisHold = 0;
         break;
     }
+
     if (goldVolume > 1) {
         if (affectFlag && mycon->hold && !mycon->paralysis && !mycon->sleep && !eventMng->puppetShow) {
             switch (affectType) {
@@ -888,12 +926,14 @@ void ccEnemyG::thinkGold()
                     if (!goldEscCnt) {
                         goldEscCnt = 1;
                     }
+
                     sceVu0CopyVector(goldEscPos, pos);
                 }
                 else {
                     if (goldEscCnt) {
                         goldEscCnt++;
                     }
+
                     ccTransPosFW2LW(goldEscPos, goldEscPos);
                     if (ccGetDist(pos, goldEscPos) > 500.0f) {
                         if (!goldDisHold) {
@@ -914,6 +954,7 @@ void ccEnemyG::thinkGold()
             }
         }
     }
+
     goldPreHold = mycon->hold;
     switch (actNum) {
     case 0:
@@ -966,6 +1007,7 @@ void ccEnemyG::thinkGold()
         if (!(actCnt & 0xFF) && (ccRand() & 3)) {
             setActGold(5);
         }
+
         if (selectTarget()) {
             setActGold(3);
         }
@@ -993,6 +1035,7 @@ void ccEnemyG::thinkGold()
             speed = 0.0f;
             setActGold(0);
         }
+
         if (actCnt > 32 && !(ccRand() & 3)) {
             switch (ccRand() & 3) {
             case 0:
@@ -1013,12 +1056,14 @@ void ccEnemyG::thinkGold()
         if (!actCnt) {
             actionFlag = 0;
         }
+
         actCnt++;
         if (actionFlag || actCnt > 300) {
             setActGold(0);
             actionFlag = 0;
             setInterval();
         }
+
         if (!targetFlag) {
             setActGold(0);
         }
@@ -1027,6 +1072,7 @@ void ccEnemyG::thinkGold()
         if (!actCnt) {
             actionFlag = 0;
         }
+
         actCnt++;
         if (actionFlag) {
             setActGold(0);
@@ -1061,6 +1107,7 @@ void ccEnemyG::moveGold()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+
         actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.02f, 1.0f);
         break;
     case 3:
@@ -1068,6 +1115,7 @@ void ccEnemyG::moveGold()
             // FAKEMATCH
             {
             }
+
             (void)0;
             (void)0;
             (void)0;
@@ -1100,13 +1148,16 @@ void ccEnemyG::moveGold()
                 else {
                     ldg -= lcr / 30.0f * goldEscCnt;
                 }
+
                 lcr = 1.0f - lcr;
                 if (lcr < 0.7f) {
                     lcr = 0.7f;
                 }
+
                 crisisRate = lcr + ccRandF(0.1f);
                 break;
             }
+
             lep -= ldg;
             actEscapeGold(lep);
         }
@@ -1118,6 +1169,7 @@ void ccEnemyG::moveGold()
         // FAKEMATCH
         {
         }
+
         actMove(baseDirc, 0.05f, mdirc[2], 0.2f, goldSpeed, goldAccel, 1.0f);
         break;
     case 5:
@@ -1138,6 +1190,7 @@ void ccEnemyG::moveGold()
         if (lep > 1.6f) {
             lep = 1.6f;
         }
+
         lep -= 1.6f;
         actEscapeGold(lep);
         break;
@@ -1163,6 +1216,7 @@ void ccEnemyG::moveGold()
                 if (lep > 3.0f) {
                     lep = 3.0f;
                 }
+
                 lep -= 1.5f;
                 crisisRate = 0.8f;
                 actEscapeGold(lep);
@@ -1217,14 +1271,17 @@ void ccEnemyG::actEscapeGold(float zoom)
             if (!((eneRand >> 1) & 1)) {
                 lraise = 0.0f;
             }
+
             // FAKEMATCH
             lraise = lraise;
         }
         break;
     }
+
     if ((actCnt & 3) == 2) {
         goldDirc = crisisDirc;
     }
+
     switch (goldParam[1]) {
     case 0:
         lp = ccRandF(0.2f * (1.0f - crisisRate));
@@ -1242,12 +1299,15 @@ void ccEnemyG::actEscapeGold(float zoom)
         }
         break;
     }
+
     if (mycon->hold) {
         crisisRotate *= 0.25f;
     }
+
     if ((actCnt & 3) == 1) {
         goldRotate = crisisRotate;
     }
+
     switch (goldVolume) {
     case 1:
         if (zoom >= 0.0f) {
@@ -1265,6 +1325,7 @@ void ccEnemyG::actEscapeGold(float zoom)
         crisisSpeed = maxSpd + zoom * (maxSpd * lp);
         break;
     }
+
     goldSpeed = crisisSpeed;
     switch (goldVolume) {
     case 1:
@@ -1277,6 +1338,7 @@ void ccEnemyG::actEscapeGold(float zoom)
         crisisAccel = lp * lp / 400.0f;
         break;
     }
+
     goldAccel = crisisAccel;
     actMove(goldDirc, goldRotate, mdirc[2], 0.2f, goldSpeed, goldAccel, 1.0f);
 }
@@ -1287,9 +1349,11 @@ void ccEnemyG::exclusive()
     if (wc) {
         wc->ctrl(this);
     }
+
     if (dc) {
         dc->ctrl(this, 0);
     }
+
     if (goldFlag && anmNum == 7) {
         int lbr;
         float lsc;
@@ -1309,6 +1373,7 @@ void ccEnemyG::exclusive()
             if (!(actCnt & 0xF) && !(ccRand() & 7)) {
                 ccSeOn3D(0xA1, pos);
             }
+
             lbr = 2;
             lsc = 4.0f;
         }
@@ -1329,9 +1394,11 @@ void ccEnemyG::exclusive()
                     break;
                 }
             }
+
             lbr = 1;
             lsc = 5.0f;
         }
+
         if (actCnt % lbr == 0) {
             sceVu0CopyVector(lpos, pos);
             ccTransPosFW2LW(lpos, lpos);
@@ -1344,6 +1411,7 @@ void ccEnemyG::note(ccAnmNote* note)
     if (wc) {
         wc->note(this, note);
     }
+
     switch (note->event) {
     case 1:
     case 2:

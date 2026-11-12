@@ -27,6 +27,7 @@ double __kernel_cos(double x, double y)
             return 1.0;
         }
     }
+
     z = x * x;
     r = z * (C1 + z * (C2 + z * (C3 + z * (C4 + z * (C5 + z * C6)))));
     if (ix < 0x3FD33333) {
@@ -39,6 +40,7 @@ double __kernel_cos(double x, double y)
         else {
             INSERT_WORDS(qx, ix - 0x00200000, 0);
         }
+
         hz = 0.5 * z - qx;
         a = 1.0 - qx;
         return a - (hz - (z * r - x * y));

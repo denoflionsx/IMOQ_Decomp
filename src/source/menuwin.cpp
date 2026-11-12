@@ -130,10 +130,12 @@ void ccMenuWindow::InitCursol(int f)
     else {
         cursolSelNum = -2;
     }
+
     cursolIndex = 0;
     for (i = 0; i < 12; i++) {
         cursolAlpha[i] = 0;
     }
+
     pageCursolAlpha = 0;
     pageCursolAlphaCnt = 0;
 }
@@ -151,6 +153,7 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
             wingY[j] = y - 18.0f;
         }
     }
+
     if (sn != cursolSelNum) {
         short m;
         int j;
@@ -163,11 +166,13 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
                 cursolIndex = j;
             }
         }
+
         cursolAlpha[cursolIndex] = 128;
         cursolW[cursolIndex] = (w - 1) * 14;
         cursolX[cursolIndex] = 6.0f + x;
         cursolY[cursolIndex] = y - 2.0f;
     }
+
     SetTexPos(96, 96, 3);
     su = 16;
     sv = 20;
@@ -175,6 +180,7 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
         if (!cursolAlpha[i]) {
             continue;
         }
+
         if (i == cursolIndex) {
             if (cursolAlpha[i] < 48) {
                 cursolAlpha[i] = 96;
@@ -186,6 +192,7 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
                 if (d >= 0) {
                     d = -1;
                 }
+
                 cursolAlpha[i] += d;
             }
         }
@@ -196,15 +203,18 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
             if (d < 4) {
                 d = 4;
             }
+
             cursolAlpha[i] -= d;
             if (cursolAlpha[i] < 8) {
                 cursolAlpha[i] = 0;
                 continue;
             }
         }
+
         if (cursolAlpha[i] > a) {
             cursolAlpha[i] = a;
         }
+
         if (df & 2) {
             SetAlpha(cursolAlpha[i]);
             sx = 16.0f;
@@ -221,6 +231,7 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
             MakePacket(2, 1);
         }
     }
+
     if (df & 1) {
         float s;
 
@@ -236,6 +247,7 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
             s /= 12.0f;
             s -= 4.0f;
         }
+
         x += s - 16.0f;
         y += s - 18.0f;
         for (i = 5; i >= 0; i--) {
@@ -253,6 +265,7 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
                 if (a < al) {
                     al = a;
                 }
+
                 SetAlpha(al);
             }
             else {
@@ -261,10 +274,12 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
                 SetColor(7);
                 SetAlpha(a);
             }
+
             SetPos(wingX[i], wingY[i]);
             MakePacket(10, 1);
         }
     }
+
     if (df & 4) {
         float sc;
 
@@ -352,10 +367,12 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
                 if ((k = *str++) == 0) {
                     break;
                 }
+
                 PutLabelChar(this, k);
                 len++;
             }
         }
+
         MakePacket(38, 1);
         MakePacket(27, 1);
         dx = x;
@@ -388,11 +405,13 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
             if (c == -1) {
                 break;
             }
+
             if (c == 0) {
                 k = *str++;
                 dx += su * k;
                 continue;
             }
+
             if (c >= 110) {
                 SetTexPos(176, 68, 5);
                 su = 14;
@@ -408,6 +427,7 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
                 su = 14;
                 sv = 16;
             }
+
             if (c == 'f' || c == 'p') {
                 k = *str++;
                 SetScale(su * k, sv);
@@ -419,14 +439,17 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
             else {
                 SetScale(su, sv);
             }
+
             if (c >= 110) {
                 c -= 110;
             }
             else if (c >= 100) {
                 c -= 100;
             }
+
             MakePacket(c, 1);
         }
+
         SetPos(x, y + sv);
         SetType(1);
         break;
@@ -436,11 +459,13 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
             if (c == -1) {
                 break;
             }
+
             if (c == 0) {
                 k = *str++;
                 dx += su * k;
                 continue;
             }
+
             if (c == 6) {
                 k = *str++;
                 SetScale(su * k, sv);
@@ -448,8 +473,10 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
             else {
                 SetScale(su, sv);
             }
+
             MakePacket(c, 1);
         }
+
         SetPos(x, y + sv);
         break;
     case 2:
@@ -458,11 +485,13 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
             if (c == -1) {
                 break;
             }
+
             if (c == 0) {
                 k = *str++;
                 dx += su * k;
                 continue;
             }
+
             if (c == 7) {
                 k = *str++;
                 SetScale(su * k, sv);
@@ -470,8 +499,10 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
             else {
                 SetScale(su, sv);
             }
+
             MakePacket(c, 1);
         }
+
         SetPos(x, y + sv);
         break;
     case 3:
@@ -481,11 +512,13 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
             if (c == -1) {
                 break;
             }
+
             if (c == 0) {
                 k = *str++;
                 dx += su * k;
                 continue;
             }
+
             if (c == 1) {
                 k = *str++;
                 SetScale(su * k, len);
@@ -493,8 +526,10 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
             else {
                 SetScale(su, len);
             }
+
             MakePacket(c, 1);
         }
+
         SetPos(x, y + len);
         break;
     case 4:
@@ -503,11 +538,13 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
             if (c == -1) {
                 break;
             }
+
             if (c == 0) {
                 k = *str++;
                 dx += su * k;
                 continue;
             }
+
             if (c == 21) {
                 k = *str++;
                 SetScale(su * k, sv);
@@ -515,8 +552,10 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
             else {
                 SetScale(su, sv);
             }
+
             MakePacket(c, 1);
         }
+
         SetPos(x, y + sv);
         break;
     }
@@ -533,16 +572,19 @@ void ccMenuWindow::DispSquare(int w, int h, char* str)
 
         DispLine(1, 0, s);
     }
+
     if (h > 0) {
         char s[] = { 8, 1, w, 9, -1 };
 
         DispLine(3, h, s);
     }
+
     {
         char s[] = { 4, 7, w, 5, -1 };
 
         DispLine(2, 0, s);
     }
+
     if (str) {
         dx = x;
         dy = y;
@@ -562,11 +604,13 @@ void ccMenuWindow::DispSquareName(int w, int h)
 
         DispLine(3, h + 1, s);
     }
+
     {
         char s[] = { 4, 7, w, 5, -1 };
 
         DispLine(2, 0, s);
     }
+
     dx = x;
     dy = y;
     DispLine(5, 0, (char*)w);
@@ -615,6 +659,7 @@ void ccMenuWindow::DispSquareTag(int w, int h, int n, int m, int sn)
                 line[li++] = 0x6F;
                 used++;
             }
+
             tag[ti++] = 0x66;
             tag[ti++] = sn;
             line[li++] = 0x70;
@@ -644,6 +689,7 @@ void ccMenuWindow::DispSquareTag(int w, int h, int n, int m, int sn)
             used++;
         }
     }
+
     tag[ti] = -1;
     line[li++] = 6;
     line[li++] = w + 1 - used;
@@ -659,6 +705,7 @@ void ccMenuWindow::DispSquareTag(int w, int h, int n, int m, int sn)
 
         DispLine(3, h, s);
     }
+
     {
         char s[] = { 4, 7, w, 5, -1 };
 
@@ -679,11 +726,13 @@ void ccMenuWindow::DispSquareW2(int w0, int w1, int h, char* str)
 
         DispLine(1, 0, s);
     }
+
     if (h > 0) {
         char s[] = { 0, w0 + 1, 22, 0, w1 + 1, -1 };
 
         DispLine(3, h, s);
     }
+
     {
         char s[] = { 0, w0 + 1, 18, 0, w1 + 1, -1 };
 
@@ -715,6 +764,7 @@ void ccMenuWindow::DispScrollBar(int w, int h, int n, int m)
     if (len < 0.0f) {
         len = 0.0f;
     }
+
     sx = 8.0f;
     sy = 12.0f;
     dx = x;
@@ -868,9 +918,11 @@ void ccMenuWindow::DispButton(int bn)
         half = 24.0f;
         full = 48.0f;
     }
+
     if (!(t < half)) {
         t = full - t;
     }
+
     t = 16.0f + 112.0f * t / half;
     a = t;
     t = 128.0f - a;
@@ -998,6 +1050,7 @@ void ccMenuWindow::DispButton(int bn)
         MakePacket(27, 1);
         break;
     }
+
     cx = 0.0f;
     cy = 0.0f;
 }
@@ -1025,16 +1078,19 @@ void ccMenuWindow::DispTarget(int sn, int df)
                 sy = 24.0f;
                 MakePacket(4, 1);
             }
+
             sx = 16.0f;
             sy = 24.0f;
             MakePacket(5, 1);
             rest -= 32.0f + w;
         }
+
         if (rest > 0.0f) {
             sx = rest;
             sy = 24.0f;
             MakePacket(1, 1);
         }
+
         sx = 16.0f;
         sy = 24.0f;
         MakePacket(2, 1);
@@ -1069,6 +1125,7 @@ void ccMenuWindow::DispTarget(int sn, int df)
                 rest -= w;
             }
         }
+
         sx = 16.0f;
         sy = 24.0f;
         MakePacket(5, 1);
@@ -1077,6 +1134,7 @@ void ccMenuWindow::DispTarget(int sn, int df)
             sy = 24.0f;
             MakePacket(1, 1);
         }
+
         SetTexPos(40, 96, 1);
         su = 8;
         sv = 24;
@@ -1097,6 +1155,7 @@ void ccMenuWindow::DispPageCursol(int f)
         else {
             pageCursolAlphaCnt = 8;
         }
+
         pageCursolAlpha = 0;
     }
     else if (pageCursolAlpha >= 128) {
@@ -1106,8 +1165,10 @@ void ccMenuWindow::DispPageCursol(int f)
         else {
             pageCursolAlphaCnt = -4;
         }
+
         pageCursolAlpha = 128;
     }
+
     if (!f) {
         float w = 20.0f * pageCursolAlpha / 128.0f;
         float h = 6.0f * pageCursolAlpha / 128.0f;
@@ -1203,6 +1264,7 @@ void ccInitMenuWindow(ccLayer* layer)
     else {
         menuWin->SetTex("xwindo10", "TEX_xwindo10", 1);
     }
+
     menuWin->layer = layer;
 }
 
@@ -1306,6 +1368,7 @@ void ccNoiz::SetNoiz(int rn, int bs, int br)
     if (rn || bs || br) {
         ccSeOn(0x5E);
     }
+
     if (rn > 0) {
         ccRasterNoizeMenuSDM* r;
 
@@ -1329,6 +1392,7 @@ void ccNoiz::SetNoiz(int rn, int bs, int br)
     else if (rn == 0) {
         cntRn = 0;
     }
+
     SetNoizBs(bs);
     SetNoizBr(br);
 }
@@ -1343,13 +1407,16 @@ void ccNoiz::Draw()
         if (cntRn < 0) {
             cntRn = 0;
         }
+
         raster->MakePacket();
     }
+
     if (cntBs) {
         cntBs--;
         if (cntBs < 0) {
             cntBs = 0;
         }
+
         bsample->MakePacket(noizLayer);
     }
     else if (cntBsRem) {
@@ -1359,13 +1426,16 @@ void ccNoiz::Draw()
         bsample->MakePacket(noizLayer);
         cntBsRem--;
     }
+
     if (cntBr) {
         cntBr--;
         if (cntBr < 0) {
             cntBr = 0;
         }
+
         breverse->MakePacket();
     }
+
     ccLayer::active = old;
 }
 
@@ -1445,6 +1515,7 @@ void ccFacePanel::Draw(float x, float y, int a)
         win->SetAlpha(a);
         win->MakePacket(0, 1);
     }
+
     sp = msp = saveData->spcParam[0].maxSP;
     n0 = sp * 56 / msp;
     SetScale(win, n0, 8.0f);
@@ -1458,6 +1529,7 @@ void ccFacePanel::Draw(float x, float y, int a)
         win->SetAlpha(a);
         win->MakePacket(0, 1);
     }
+
     win->SetColor(7);
     font->SetType(2);
     font->SetColor(22);

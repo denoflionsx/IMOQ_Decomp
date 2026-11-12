@@ -12,6 +12,7 @@ int _kill_r(struct _reent* ptr, int pid, int sig)
     if ((ret = kill(pid, sig)) == -1 && errno != 0) {
         ptr->_errno = errno;
     }
+
     return ret;
 }
 

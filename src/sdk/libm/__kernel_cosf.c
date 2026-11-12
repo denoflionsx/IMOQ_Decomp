@@ -27,17 +27,20 @@ float __kernel_cosf(float x, float y)
             return 1.0f;
         }
     }
+
     z = x * x;
     r = z * (C1 + z * (C2 + z * (C3 + z * (C4 + z * (C5 + z * C6)))));
     if (ix < 0x3E99999A) {
         return 1.0f - (0.5f * z - (z * r - x * y));
     }
+
     if (ix > 0x3F480000) {
         qx = 0.28125f;
     }
     else {
         SET_FLOAT_WORD(qx, ix - 0x01000000);
     }
+
     hz = 0.5f * z - qx;
     a = 1.0f - qx;
     return a - (hz - (z * r - x * y));

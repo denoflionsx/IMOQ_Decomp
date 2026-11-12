@@ -62,6 +62,7 @@ template <class T, class Allocator> T& __vector_pod<T, Allocator>::at(unsigned i
         fprintf(_impure_ptr->_stderr, "vector::at index out of range");
         abort();
     }
+
     return data_[n];
 }
 

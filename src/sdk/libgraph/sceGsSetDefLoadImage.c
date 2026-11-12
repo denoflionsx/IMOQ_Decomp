@@ -30,10 +30,12 @@ int sceGsSetDefLoadImage(sceGsLoadImage* lp, short dbp, short dbw, short dpsm, s
         qwc = (w * h) >> 5;
         break;
     }
+
     if (qwc > 0x7FFF) {
         printf("sceGsSetDefLoadImage: too big size\r\n");
         return 0;
     }
+
     *(u_long128*)&lp->giftag0 = 0;
     lp->giftag0.NLOOP = 4;
     lp->giftag0.NREG = 1;

@@ -34,6 +34,7 @@ static void deci2Putchar(int c)
         linebuf[0x7F] = 0;
         kputs(linebuf);
     }
+
     n = count;
     if (c == 0xA) {
         count = 0;
@@ -68,9 +69,11 @@ static int ftoi(unsigned long long a)
     if (e < -53) {
         return 0;
     }
+
     if (e >= 13) {
         return 9999;
     }
+
     m = (m << 12) >> 12;
     m |= (unsigned long long)1 << 52;
     if (e < 0) {
@@ -89,6 +92,7 @@ static int ftoi(unsigned long long a)
     else {
         m <<= e;
     }
+
     return (int)m;
 }
 
@@ -102,6 +106,7 @@ static void printfloat(double v)
         v = zero - v;
         _putchar('-');
     }
+
     if (v < 0.1) {
         while (v < 0.1) {
             v *= 10.0;
@@ -114,6 +119,7 @@ static void printfloat(double v)
             e++;
         }
     }
+
     v *= 1000000.0;
     n = ftoi(v);
     kprintf("0.%d", n);
@@ -162,11 +168,13 @@ void _printf(char* fmt, char* ap)
                         if (n >= 32) {
                             n = 31;
                         }
+
                         s = p + 2;
                     }
                     else {
                         s = p + 1;
                     }
+
                     pad = &buf[31 - n];
                     if (n > 0) {
                         p = s + 1;
@@ -176,11 +184,14 @@ void _printf(char* fmt, char* ap)
                         if (n > 0) {
                             goto fill;
                         }
+
                         goto next;
                     }
+
                     p = s + 1;
                     goto next;
                 }
+
                 p++;
                 goto next;
             case 'l':
@@ -204,6 +215,7 @@ void _printf(char* fmt, char* ap)
                     ap += 8;
                     uval = *(unsigned int*)(ap - 8);
                 }
+
                 s = &buf[31];
                 *s = 0;
                 if (uval == 0) {
@@ -217,9 +229,11 @@ void _printf(char* fmt, char* ap)
                         uval >>= 3;
                     } while (uval != 0);
                 }
+
                 if (pad != 0 && pad < s) {
                     s = pad;
                 }
+
                 while (*s) {
                     (*_putchar)(*s++);
                 }
@@ -237,6 +251,7 @@ void _printf(char* fmt, char* ap)
                     ap += 8;
                     uval = *(unsigned int*)(ap - 8);
                 }
+
                 s = &buf[31];
                 *s = 0;
                 if (uval == 0) {
@@ -253,12 +268,15 @@ void _printf(char* fmt, char* ap)
                         else {
                             *--s = d + 'a' - 10;
                         }
+
                         uval >>= 4;
                     } while (uval != 0);
                 }
+
                 if (pad != 0 && pad < s) {
                     s = pad;
                 }
+
                 while (*s) {
                     (*_putchar)(*s++);
                 }
@@ -276,6 +294,7 @@ void _printf(char* fmt, char* ap)
                     ap += 8;
                     val = *(int*)(ap - 8);
                 }
+
                 s = &buf[31];
                 *s = 0;
                 if (val == 0) {
@@ -287,15 +306,19 @@ void _printf(char* fmt, char* ap)
                         val = -val;
                         (*_putchar)('-');
                     }
+
                     while (val != 0) {
                         *--s = val % 10 + '0';
                         val /= 10;
                     }
+
                     p++;
                 }
+
                 if (pad != 0 && pad < s) {
                     s = pad;
                 }
+
                 while (*s) {
                     (*_putchar)(*s++);
                 }
@@ -313,6 +336,7 @@ void _printf(char* fmt, char* ap)
                     ap += 8;
                     uval = *(unsigned int*)(ap - 8);
                 }
+
                 s = &buf[31];
                 *s = 0;
                 if (uval == 0) {
@@ -326,9 +350,11 @@ void _printf(char* fmt, char* ap)
                         uval /= 10;
                     }
                 }
+
                 if (pad != 0 && pad < s) {
                     s = pad;
                 }
+
                 while (*s) {
                     (*_putchar)(*s++);
                 }
@@ -343,6 +369,7 @@ void _printf(char* fmt, char* ap)
                 else {
                     printfloat(f);
                 }
+
                 goto skip;
             }
             case 's':
@@ -363,6 +390,7 @@ void _printf(char* fmt, char* ap)
                         q++;
                     }
                 }
+
                 goto skip;
             case 'c':
                 ap += 8;
@@ -379,6 +407,7 @@ void _printf(char* fmt, char* ap)
         skip:
             p++;
         }
+
         s = p;
     }
 }

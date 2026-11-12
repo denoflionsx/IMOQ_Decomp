@@ -57,19 +57,23 @@ void ccThGameOver(ccTscb* tscb)
     for (br = 0; br < 180; br++) {
         tscb->Breath(1);
     }
+
     MainSW = 1;
     AnmSW = 0;
     while (MainSW) {
         tscb->Breath(1);
         MainSW = GOnoiz->Main();
     }
+
     tscb->param[0] = 1;
     while (tscb->param[0] < 2) {
         tscb->Breath(1);
     }
+
     for (Wait = 0; Wait < 40; Wait++) {
         tscb->Breath(1);
     }
+
     ccsc = ccStream::GetCCSAdrs("over");
     OverLay = new ccLayer(0x81, 0);
     over = new ccAnm;
@@ -81,6 +85,7 @@ void ccThGameOver(ccTscb* tscb)
         AnmSW = over->AnimateForward();
         over->Draw();
     }
+
     delete over;
     delete OverLay;
     tscb->mask &= ~1;
@@ -96,6 +101,7 @@ unsigned char ccGameOverNoise::Main()
     else {
         NOISE();
     }
+
     return MainSW;
 }
 
@@ -129,6 +135,7 @@ void ccGameOverNoise::NOISE()
                 Noise2();
             }
         }
+
         if (NoiseCount++ == 50) {
             NoiseAct = 2;
             NoiseCount = 0;
@@ -141,6 +148,7 @@ void ccGameOverNoise::NOISE()
                 Noise3();
             }
         }
+
         if (NoiseCount++ == 40) {
             NoiseAct = 3;
             NoiseCount = 0;
@@ -151,6 +159,7 @@ void ccGameOverNoise::NOISE()
         if (game->area == 2) {
             ClearDungeonFog(worldman->dungeon, game->dungeon);
         }
+
         Noise();
         NoiseAct = 0;
         NoiseCount = 0;
@@ -165,19 +174,24 @@ void ccGameOverNoise::NOISE()
         }
         break;
     }
+
     if (noiztime > 0) {
         if (noiztime % 10 == 1 && !S_Sw) {
             ccSeOn(0x5E);
         }
+
         if (RnSW <= 0) {
             RnSW = abs(ccRand() % 50);
         }
+
         if (BsSW <= 0) {
             BsSW = abs(ccRand() % 50);
         }
+
         if (RnSW >= 0) {
             noiz->SetNoizRn(1);
         }
+
         noiz->Draw();
         noiztime--;
         RnSW--;
@@ -249,12 +263,14 @@ void ccGameOverNoise::StretchTV_Y()
     if (!Ay2) {
         Ay2 = 1;
     }
+
     Ay = Ay - Ay2;
     if (Ay == 1) {
         S_Sw++;
         FlashSW = 1;
         ccSeOn(0x5A);
     }
+
     Cy = (384 - Ay) / 2;
     as = Ay / 384.0f;
     as2 = 0.85714287f * as;
@@ -265,6 +281,7 @@ void ccGameOverNoise::StretchTV_Y()
         SF1->EntryFlash(6, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
         FlashSW = 0;
     }
+
     SF1->SendPacket();
     enum {
         zzE1_0 = 1
@@ -274,6 +291,7 @@ void ccGameOverNoise::StretchTV_Y()
     };
     {
     }
+
     struct zzS1_2 {
         int a;
     };
@@ -288,10 +306,12 @@ void ccGameOverNoise::StretchTV_X()
     if (!Ax2) {
         Ax2 = 1;
     }
+
     Ax = Ax - Ax2;
     if (Ax == 1) {
         S_Sw = 6;
     }
+
     Cx = (512 - Ax) / 2;
     as = Ax / 512.0f;
     view->SetFrame(Cx, Cy, Ax, Ay, Ax / 2.0f, Ay / 2.0f, 1.0f, as);

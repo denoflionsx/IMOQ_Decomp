@@ -25,6 +25,7 @@ double scalbn(double x, int n)
         if ((lx | (hx & 0x7FFFFFFF)) == 0) {
             return x;
         }
+
         x *= two54;
         GET_HIGH_WORD(hx, x);
         k = ((hx & 0x7FF00000) >> 20) - 54;
@@ -32,23 +33,29 @@ double scalbn(double x, int n)
             return x * D_00349DA0;
         }
     }
+
     if (k == 0x7FF) {
         return x + x;
     }
+
     k += n;
     if (k > 0x7FE) {
         return copysign(D_00349DA8, x) * D_00349DA8;
     }
+
     if (k > 0) {
         SET_HIGH_WORD(x, (hx & 0x800FFFFF) | (k << 20));
         return x;
     }
+
     if (k <= -54) {
         if (n > 50000) {
             return copysign(D_00349DA8, x) * D_00349DA8;
         }
+
         return copysign(D_00349DA0, x) * D_00349DA0;
     }
+
     k += 54;
     SET_HIGH_WORD(x, (hx & 0x800FFFFF) | (k << 20));
     return x * twom54;

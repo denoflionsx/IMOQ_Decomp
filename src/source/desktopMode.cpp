@@ -89,6 +89,7 @@ void Desktop_control::PlayOpening()
             ccSeOn(1);
             OpenFlg = 0;
         }
+
         SetView(Back->cam);
         view = Opening->AnimateForward();
         Opening->Draw();
@@ -124,6 +125,7 @@ void Desktop_control::SelectMode()
                 if (5 < dsel) {
                     dsel = 6;
                 }
+
                 if (flg) {
                     flg = 0;
                 }
@@ -138,11 +140,13 @@ void Desktop_control::SelectMode()
                 }
             }
         }
+
         if (ccSys->pad[0].push & 0x100) {
             if (DrawFlg != 1) {
                 DrawFlg = 1;
                 return;
             }
+
             DrawFlg = 0;
         }
     }
@@ -175,12 +179,14 @@ void Desktop_control::ChooseMode()
             DrawBack();
             ccBreathThread(1);
         }
+
         game->ChangeRequest(4, 7);
         break;
     case 1:
         if (DrawFlg == 1) {
             DrawFlg = 0;
         }
+
         Mailer->SetBack(ccsc, kanjilayer, mask);
         ccSeOn(4);
         for (;;) {
@@ -189,15 +195,18 @@ void Desktop_control::ChooseMode()
                 ccSeOn(7);
                 break;
             }
+
             Mailer->DrawBack();
             DrawMailer();
             ccBreathThread(1);
         }
+
         goto redraw;
     case 2:
         if (DrawFlg == 1) {
             DrawFlg = 0;
         }
+
         weber->SetData(ccsc, kanjilayer);
         ccSeOn(4);
         for (;;) {
@@ -206,6 +215,7 @@ void Desktop_control::ChooseMode()
                 ccSeOn(7);
                 break;
             }
+
             weber->DrawBack();
             if (exitFlg != 3) {
                 DrawWebnews(1);
@@ -213,8 +223,10 @@ void Desktop_control::ChooseMode()
             else {
                 DrawWebnews(0);
             }
+
             ccBreathThread(1);
         }
+
         goto redraw;
     case 3:
         No = saveData->dtWallpaper;
@@ -224,21 +236,25 @@ void Desktop_control::ChooseMode()
         if (DrawFlg == 1) {
             DrawFlg = 0;
         }
+
         for (;;) {
             exitFlg = acces->MainAcces_control();
             if (exitFlg == -1) {
                 ccSeOn(7);
                 break;
             }
+
             DrawAccess();
             acces->DrawBack();
             ccBreathThread(1);
         }
+
         goto redraw;
     case 4:
         if (DrawFlg == 1) {
             DrawFlg = 0;
         }
+
         audio->ControlDataSet(kanjilayer);
         ccSeOn(4);
         for (;;) {
@@ -247,15 +263,18 @@ void Desktop_control::ChooseMode()
                 ccSeOn(7);
                 break;
             }
+
             audio->DrawBack();
             DrawAudio();
             ccBreathThread(1);
         }
+
         goto redraw;
     case 5:
         if (DrawFlg == 1) {
             DrawFlg = 0;
         }
+
         SetEnableReset(game, 0);
         ccSeOn(4);
         saveSys->StartReq(3);
@@ -268,10 +287,12 @@ void Desktop_control::ChooseMode()
                 saveSys->EndReq();
                 break;
             }
+
             save->DrawBack();
             DrawData();
             ccBreathThread(1);
         }
+
         goto redraw;
     default:
     redraw:
@@ -279,6 +300,7 @@ void Desktop_control::ChooseMode()
         DrawBack();
         break;
     }
+
     App = -1;
 }
 
@@ -366,6 +388,7 @@ void Desktop_control::SetStream(ccStream* ccsc1)
         Icon[n].SetAnm(ccsc, IconAnm[n], 0);
         (Icon + n)[6].SetAnm(ccsc, IconAnm_ON[n], 0);
     }
+
     PageTitleAnm_L_O[0] = "ANM_xddl_ou1";
     PageTitleAnm_L_O[1] = "ANM_xddl_ou2";
     PageTitleAnm_L_O[2] = "ANM_xddl_ou3";
@@ -411,6 +434,7 @@ void Desktop_control::SetStream(ccStream* ccsc1)
     for (n = 0; n < 2; n++) {
         Mailview[n].SetAnm(ccsc, MailviewAnm[n], 0);
     }
+
     switch (volumeNum) {
     case 0:
     case 1:
@@ -426,6 +450,7 @@ void Desktop_control::SetStream(ccStream* ccsc1)
         WebnewsAnm = "ANM_xddpage3_4";
         break;
     }
+
     Webnews->SetAnm(ccsc, WebnewsAnm, 0);
     AccesAnm = "ANM_xddpage4";
     Acces->SetAnm(ccsc, AccesAnm, 0);
@@ -438,6 +463,7 @@ void Desktop_control::SetStream(ccStream* ccsc1)
     for (n = 0; n < 4; n++) {
         Data[n].SetAnm(ccsc, DataAnm[n], 0);
     }
+
     SetLayer(mask, kanjilayer);
     mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
     mask->SetTexPos(0, 0, 1);
@@ -452,6 +478,7 @@ void Desktop_control::AddAllList()
         infoFlg = 0;
         ccSeOn(3);
     }
+
     weber->AddHtmlList();
     acces->AddWallList();
     audio->AddWaveList();
@@ -463,6 +490,7 @@ inline int HasNewMail(MailList_control* mailer)
     if (mailer->NewMailNum <= 0) {
         return 0;
     }
+
     return 1;
 }
 
@@ -471,6 +499,7 @@ inline int HasNewWeb(Web_control* weber)
     if (weber->NewWebNum <= 0) {
         return 0;
     }
+
     return 1;
 }
 
@@ -498,12 +527,14 @@ void Desktop_control::NewIconDraw()
         if (tmpIrot > 3.1415927f) {
             tmpIrot -= 6.2831855f;
         }
+
         if (IconY >= 12.566371f) {
             fl++;
             IconY = 0;
             tmpIrot = 0;
             TmpCou = 126;
         }
+
         if (fl == 2) {
             fl = 0;
         }
@@ -514,6 +545,7 @@ void Desktop_control::NewIconDraw()
             fl = 1;
         }
     }
+
     if (fl) {
         IconRot[0] = tmpIrot;
     }
@@ -524,6 +556,7 @@ void Desktop_control::NewIconDraw()
             Tmpcolor = tp1;
         }
     }
+
     tp0 = 255 - Tmpcolor;
     color = (tp0 << 8) | 0xFF0000 | tp0;
     ccDrawEnv::active->SetFogBlend(90, color);
@@ -531,10 +564,12 @@ void Desktop_control::NewIconDraw()
         NewIcon->SetMatrix_PosRotXYZ(IconPos[0], IconRot);
         NewIcon->Draw();
     }
+
     if (HasNewWeb(weber)) {
         NewIcon->SetMatrix_PosRotXYZ(IconPos[1], IconRot);
         NewIcon->Draw();
     }
+
     ccDrawEnv::active->ResetFogBlend();
 }
 
@@ -551,6 +586,7 @@ void Desktop_control::DrawBack()
     if (acces->PhantomFlg) {
         acces->PhantomDrawBack();
     }
+
     NewIconDraw();
     if (DrawFlg != 1) {
         Back[1].Draw();
@@ -561,11 +597,13 @@ void Desktop_control::DrawBack()
                 Back[n].SetAnm(ccsc, BackAnm[n], 0);
             }
         }
+
         Title->Draw();
     }
     else {
         BackBar->Draw();
     }
+
     for (n = 0; n < 6; n++) {
         view = Icon[n].AnimateForward();
         view2 = (Icon + n)[6].AnimateForward();
@@ -596,25 +634,30 @@ void Desktop_control::DrawBack()
             break;
         }
     }
+
     if (NewMail) {
         if (200 < infoFlg) {
             if (NewMail == 1) {
                 Mailer->SetA(Mailer->InfoKanji, alpha);
                 alpha -= 5;
             }
+
             if (alpha <= 0) {
                 NewMail = 0;
             }
         }
+
         if (infoFlg < 200 && NewMail == 1) {
             if (alpha < 128) {
                 alpha += 5;
                 if (alpha >= 128) {
                     alpha = 128;
                 }
+
                 Mailer->SetA(Mailer->InfoKanji, alpha);
             }
         }
+
         infoFlg = Mailer->InfoWindow();
     }
 }
@@ -633,6 +676,7 @@ int Desktop_control::DrawLogo()
         if (Lock) {
             Logo->SetAnm(ccsc, LogoAnm[0], 0);
         }
+
         Logo->AnimateForward();
         Logo->Draw();
         if (LRflg) {
@@ -642,6 +686,7 @@ int Desktop_control::DrawLogo()
                 Title->SetAnm(ccsc, TitleLogo[0], 0);
                 Lock = 0;
             }
+
             Inflg = PageTitle_IN->AnimateForward();
             Outflg = PageTitle_OUT->AnimateForward();
             Titleflg = Title->AnimateForward();
@@ -653,6 +698,7 @@ int Desktop_control::DrawLogo()
                 return 1;
             }
         }
+
         if ((Titleflg == 1) && (Inflg == 1) && (Outflg == 1)) {
             dsel = 0;
         }
@@ -661,6 +707,7 @@ int Desktop_control::DrawLogo()
         if (Lock) {
             Logo->SetAnm(ccsc, LogoAnm[0], 0);
         }
+
         Logo->AnimateForward();
         Logo->Draw();
         if (LRflg) {
@@ -669,6 +716,7 @@ int Desktop_control::DrawLogo()
                 Title->SetAnm(ccsc, TitleLogo[0], 0);
                 Lock = 0;
             }
+
             Inflg = PageTitle_IN->AnimateForward();
             Titleflg = Title->AnimateForward();
             Outflg = 1;
@@ -680,12 +728,14 @@ int Desktop_control::DrawLogo()
             }
             break;
         }
+
         if (Lock) {
             PageTitle_IN->SetAnm(ccsc, PageTitleAnm_L_I[0], 0);
             PageTitle_OUT->SetAnm(ccsc, PageTitleAnm_R_O[1], 0);
             Title->SetAnm(ccsc, TitleLogo[0], 0);
             Lock = 0;
         }
+
         Outflg = PageTitle_OUT->AnimateForward();
         Inflg = PageTitle_IN->AnimateForward();
         Titleflg = Title->AnimateForward();
@@ -701,6 +751,7 @@ int Desktop_control::DrawLogo()
         if (Lock) {
             Logo->SetAnm(ccsc, LogoAnm[1], 0);
         }
+
         Logo->AnimateForward();
         Logo->Draw();
         if (LRflg) {
@@ -710,6 +761,7 @@ int Desktop_control::DrawLogo()
                 PageTitle_OUT->SetAnm(ccsc, PageTitleAnm_L_O[0], 0);
                 Lock = 0;
             }
+
             Inflg = PageTitle_IN->AnimateForward();
             Outflg = PageTitle_OUT->AnimateForward();
             Titleflg = Title->AnimateForward();
@@ -724,12 +776,14 @@ int Desktop_control::DrawLogo()
             }
             break;
         }
+
         if (Lock) {
             Title->SetAnm(ccsc, TitleLogo[1], 0);
             PageTitle_IN->SetAnm(ccsc, PageTitleAnm_L_I[1], 0);
             PageTitle_OUT->SetAnm(ccsc, PageTitleAnm_R_O[2], 0);
             Lock = 0;
         }
+
         Titleflg = Title->AnimateForward();
         Inflg = PageTitle_IN->AnimateForward();
         Outflg = PageTitle_OUT->AnimateForward();
@@ -745,6 +799,7 @@ int Desktop_control::DrawLogo()
         if (Lock) {
             Logo->SetAnm(ccsc, LogoAnm[2], 0);
         }
+
         Logo->AnimateForward();
         Logo->Draw();
         if (LRflg) {
@@ -754,6 +809,7 @@ int Desktop_control::DrawLogo()
                 Title->SetAnm(ccsc, TitleLogo[2], 0);
                 Lock = 0;
             }
+
             Inflg = PageTitle_IN->AnimateForward();
             Outflg = PageTitle_OUT->AnimateForward();
             Titleflg = Title->AnimateForward();
@@ -766,12 +822,14 @@ int Desktop_control::DrawLogo()
             }
             break;
         }
+
         if (Lock) {
             PageTitle_IN->SetAnm(ccsc, PageTitleAnm_L_I[2], 0);
             PageTitle_OUT->SetAnm(ccsc, PageTitleAnm_R_O[3], 0);
             Title->SetAnm(ccsc, TitleLogo[2], 0);
             Lock = 0;
         }
+
         Inflg = PageTitle_IN->AnimateForward();
         Outflg = PageTitle_OUT->AnimateForward();
         Titleflg = Title->AnimateForward();
@@ -787,6 +845,7 @@ int Desktop_control::DrawLogo()
         if (Lock) {
             Logo->SetAnm(ccsc, LogoAnm[3], 0);
         }
+
         Logo->AnimateForward();
         Logo->Draw();
         if (LRflg) {
@@ -796,6 +855,7 @@ int Desktop_control::DrawLogo()
                 Title->SetAnm(ccsc, TitleLogo[3], 0);
                 Lock = 0;
             }
+
             Inflg = PageTitle_IN->AnimateForward();
             Outflg = PageTitle_OUT->AnimateForward();
             Titleflg = Title->AnimateForward();
@@ -808,12 +868,14 @@ int Desktop_control::DrawLogo()
             }
             break;
         }
+
         if (Lock) {
             PageTitle_IN->SetAnm(ccsc, PageTitleAnm_L_I[3], 0);
             PageTitle_OUT->SetAnm(ccsc, PageTitleAnm_R_O[4], 0);
             Title->SetAnm(ccsc, TitleLogo[3], 0);
             Lock = 0;
         }
+
         Inflg = PageTitle_IN->AnimateForward();
         Outflg = PageTitle_OUT->AnimateForward();
         Titleflg = Title->AnimateForward();
@@ -829,6 +891,7 @@ int Desktop_control::DrawLogo()
         if (Lock) {
             Logo->SetAnm(ccsc, LogoAnm[4], 0);
         }
+
         Logo->AnimateForward();
         Logo->Draw();
         if (LRflg) {
@@ -838,6 +901,7 @@ int Desktop_control::DrawLogo()
                 PageTitle_OUT->SetAnm(ccsc, PageTitleAnm_L_O[3], 0);
                 Lock = 0;
             }
+
             Inflg = PageTitle_IN->AnimateForward();
             Outflg = PageTitle_OUT->AnimateForward();
             Titleflg = Title->AnimateForward();
@@ -850,12 +914,14 @@ int Desktop_control::DrawLogo()
             }
             break;
         }
+
         if (Lock) {
             Title->SetAnm(ccsc, TitleLogo[4], 0);
             PageTitle_IN->SetAnm(ccsc, PageTitleAnm_L_I[4], 0);
             PageTitle_OUT->SetAnm(ccsc, PageTitleAnm_R_O[5], 0);
             Lock = 0;
         }
+
         Inflg = PageTitle_IN->AnimateForward();
         Outflg = PageTitle_OUT->AnimateForward();
         Titleflg = Title->AnimateForward();
@@ -871,6 +937,7 @@ int Desktop_control::DrawLogo()
         if (Lock) {
             Logo->SetAnm(ccsc, LogoAnm[5], 0);
         }
+
         Logo->AnimateForward();
         Logo->Draw();
         if (LRflg) {
@@ -880,6 +947,7 @@ int Desktop_control::DrawLogo()
                 PageTitle_OUT->SetAnm(ccsc, PageTitleAnm_L_O[4], 0);
                 Lock = 0;
             }
+
             Inflg = PageTitle_IN->AnimateForward();
             Outflg = PageTitle_OUT->AnimateForward();
             Titleflg = Title->AnimateForward();
@@ -892,12 +960,14 @@ int Desktop_control::DrawLogo()
             }
             break;
         }
+
         if (Lock) {
             Title->SetAnm(ccsc, TitleLogo[5], 0);
             PageTitle_IN->SetAnm(ccsc, PageTitleAnm_L_I[4], 0);
             PageTitle_OUT->SetAnm(ccsc, PageTitleAnm_R_O[5], 0);
             Lock = 0;
         }
+
         Inflg = PageTitle_IN->AnimateForward();
         Outflg = PageTitle_OUT->AnimateForward();
         Titleflg = Title->AnimateForward();
@@ -913,6 +983,7 @@ int Desktop_control::DrawLogo()
         if (Lock) {
             Logo->SetAnm(ccsc, LogoAnm[5], 0);
         }
+
         Logo->AnimateForward();
         Logo->Draw();
         if (LRflg != 1) {
@@ -922,6 +993,7 @@ int Desktop_control::DrawLogo()
                 PageTitle_OUT->SetAnm(ccsc, PageTitleAnm_R_O[0], 0);
                 Lock = 0;
             }
+
             Inflg = PageTitle_IN->AnimateForward();
             Outflg = PageTitle_OUT->AnimateForward();
             Titleflg = Title->AnimateForward();
@@ -933,15 +1005,18 @@ int Desktop_control::DrawLogo()
                 return 1;
             }
         }
+
         if ((Titleflg == 1) && (Inflg == 1) && (Outflg == 1)) {
             dsel = 5;
         }
         break;
     }
+
     if ((Titleflg == 1) && (Inflg == 1) && (Outflg == 1)) {
         StartFlg = 1;
         return 1;
     }
+
     PageTitle_IN->frameSpd = 768;
     PageTitle_OUT->frameSpd = 768;
     Title->frameSpd = 768;
@@ -967,6 +1042,7 @@ void Desktop_control::DrawWebnews(int)
     if (weber->PreMode == 3) {
         Webnews->Draw();
     }
+
     Webnews->Draw();
     if (view) {
         Webnews->SetAnm(ccsc, WebnewsAnm, 0);

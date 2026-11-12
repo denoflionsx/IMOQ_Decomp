@@ -11,6 +11,7 @@ unsigned int ccAnmCtrlColor_GetSize(unsigned int flag)
     case 2:
         return sizeof(ccAnmCtrlColorLinerWork);
     }
+
     return 0;
 }
 void ccAnmCtrlColor_Init(char*& work, void* ctrl, unsigned int flag)
@@ -54,6 +55,7 @@ void ccAnmCtrlColor_Set(float* val, char*& work, unsigned int time, unsigned int
             key++;
             w->key = key;
         }
+
         w->fcnt = time;
         ccSetBlendColor(val, w->val, key->val, (float)time / (float)key->time);
         work += sizeof(ccAnmCtrlColorLinerWork);
@@ -96,17 +98,20 @@ void* ccAnmCtrlColor_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
             key->val = val;
             key++;
         }
+
         for (i = 1; i < num; i++) {
             time += key->time = (readPtr->ReadU32() << 8) - time;
             key->val = val = readPtr->ReadU32();
             key++;
         }
+
         liner->keyNum = keyNum + (time < frameMax << 8 ? 1 : 0);
         key->time = (frameMax << 8) - time;
         key->val = val;
         return liner;
     }
     }
+
     return 0;
 }
 unsigned int ccAnmCtrlFloat_GetSize(unsigned int flag)
@@ -117,6 +122,7 @@ unsigned int ccAnmCtrlFloat_GetSize(unsigned int flag)
     case 2:
         return sizeof(ccAnmCtrlFloatLinerWork);
     }
+
     return 0;
 }
 void ccAnmCtrlFloat_Init(char*& work, void* ctrl, unsigned int flag)
@@ -160,6 +166,7 @@ void ccAnmCtrlFloat_Set(float& val, char*& work, unsigned int time, unsigned int
             key++;
             w->key = key;
         }
+
         w->fcnt = time;
         val = w->val + key->val * ((float)time / (float)key->time);
         work += sizeof(ccAnmCtrlFloatLinerWork);
@@ -201,17 +208,20 @@ void* ccAnmCtrlFloat_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
             key->val = 0.0f;
             key++;
         }
+
         for (i = 1; i < num; i++) {
             time += key->time = (readPtr->ReadU32() << 8) - time;
             val += key->val = readPtr->ReadFloat() - val;
             key++;
         }
+
         liner->keyNum = keyNum + (time < frameMax << 8 ? 1 : 0);
         key->time = (frameMax << 8) - time;
         key->val = 0.0f;
         return liner;
     }
     }
+
     return 0;
 }
 unsigned int ccAnmCtrlFVec3_GetSize(unsigned int flag)
@@ -222,6 +232,7 @@ unsigned int ccAnmCtrlFVec3_GetSize(unsigned int flag)
     case 2:
         return sizeof(ccAnmCtrlFVec3LinerWork);
     }
+
     return 0;
 }
 void ccAnmCtrlFVec3_Init(char*& work, void* ctrl, unsigned int flag)
@@ -275,6 +286,7 @@ void ccAnmCtrlFVec3_Set(float* vec, char*& work, unsigned int time, unsigned int
             key++;
             w->key = key;
         }
+
         w->fcnt = time;
         t = (float)time / (float)key->time;
         vec[0] = w->x + key->x * t;
@@ -316,6 +328,7 @@ void ccAnmCtrlFVec3_Set(float (*m1)[4], char*& work, unsigned int time, unsigned
             key++;
             w->key = key;
         }
+
         w->fcnt = time;
         t = (float)time / (float)key->time;
         m1[0][0] = w->x + key->x * t;
@@ -367,6 +380,7 @@ void* ccAnmCtrlFVec3_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
             key->x = key->y = key->z = 0.0f;
             key++;
         }
+
         for (i = 1; i < num; i++) {
             time += key->time = (readPtr->ReadU32() << 8) - time;
             x += key->x = readPtr->ReadFloat() - x;
@@ -374,12 +388,14 @@ void* ccAnmCtrlFVec3_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
             z += key->z = readPtr->ReadFloat() - z;
             key++;
         }
+
         liner->keyNum = keyNum + (time < frameMax << 8 ? 1 : 0);
         key->time = (frameMax << 8) - time;
         key->x = key->y = key->z = 0.0f;
         return liner;
     }
     }
+
     return 0;
 }
 unsigned int ccAnmCtrlRot_GetSize(unsigned int flag)
@@ -390,6 +406,7 @@ unsigned int ccAnmCtrlRot_GetSize(unsigned int flag)
     case 2:
         return sizeof(ccAnmCtrlRotLinerWork);
     }
+
     return 0;
 }
 void ccAnmCtrlRot_Init(char*& work, void* ctrl, unsigned int flag)
@@ -443,6 +460,7 @@ void ccAnmCtrlRot_Set(float (*m0)[4], char*& work, unsigned int time, unsigned i
             key++;
             w->key = key;
         }
+
         w->fcnt = time;
         rate = (float)time / (float)key->time;
         axis[0] = key->axis[0];
@@ -502,6 +520,7 @@ void* ccAnmCtrlRot_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, uns
             liner->keyTbl[0].axis[2] = 0.0f;
             liner->keyTbl[0].axis[3] = 0.0f;
         }
+
         rot[0] = AngleRad(readPtr->ReadFloat());
         rot[1] = AngleRad(readPtr->ReadFloat());
         rot[2] = AngleRad(readPtr->ReadFloat());
@@ -528,6 +547,7 @@ void* ccAnmCtrlRot_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, uns
             liner->keyTbl[i].axis[3] = a[3];
             sceVu0CopyMatrix(m0, m1);
         }
+
         if (t1 < frameMax << 8) {
             liner->keyNum++;
             liner->keyTbl[i].time = t1 - (frameMax << 8);
@@ -536,8 +556,10 @@ void* ccAnmCtrlRot_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, uns
             liner->keyTbl[i].axis[2] = a[2];
             liner->keyTbl[i].axis[3] = a[3];
         }
+
         return liner;
     }
     }
+
     return 0;
 }

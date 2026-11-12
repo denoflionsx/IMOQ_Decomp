@@ -122,11 +122,14 @@ void ccGimFood::actRolling()
         if (dirc[1] > 3.1415927f) {
             dirc[1] -= 6.2831855f;
         }
+
         if (dirc[1] < -3.1415927f) {
             dirc[1] += 6.2831855f;
         }
+
         ccSetDirc(&roll[1], 0.0f, rollDump);
     }
+
     if (yrollEnd) {
         roll[1] = 0.0f;
         roll[0] = 0.0f;
@@ -149,6 +152,7 @@ unsigned char ccGimFood::main()
     if (freezeFlag) {
         return 0;
     }
+
     ccTransPosW2P(posP, pos);
     ccTransPosP2W(pos, posP);
     if (plDist > 1000.0f) {
@@ -162,9 +166,11 @@ unsigned char ccGimFood::main()
             springCnt = 0.0f;
             ccVoicePgFood(foodId);
         }
+
         ccSetDirc(&dirc[2], plDirc, 0x80);
         perceive = 1;
     }
+
     if (springCnt) {
         if (springCnt < 0.01f) {
             springCnt = 0.0f;
@@ -190,6 +196,7 @@ unsigned char ccGimFood::main()
             if (actNum != 2) {
                 ccSeOn3D(0xA4, pos);
             }
+
             spr_time = ccRand() & 7;
             springCnt = spr_time;
             spr_zoom = 0.3f;
@@ -198,6 +205,7 @@ unsigned char ccGimFood::main()
             break;
         }
     }
+
     if (rollCnt) {
         actRolling();
     }
@@ -227,6 +235,7 @@ unsigned char ccGimFood::main()
             break;
         }
     }
+
     switch (actNum) {
     case 0:
         switch (actCnt++) {
@@ -234,6 +243,7 @@ unsigned char ccGimFood::main()
             deg[0] = ccRandS();
             break;
         }
+
         if (affectFlag) {
             affectFlag = 0;
             switch (affectType) {
@@ -273,6 +283,7 @@ unsigned char ccGimFood::main()
             if (lcv < 0.0f) {
                 lcv *= -1.0f;
             }
+
             scale[2] = 0.5f + 0.02f * actCnt + lcv * (0.01f * actCnt);
             break;
         case 30:
@@ -280,6 +291,7 @@ unsigned char ccGimFood::main()
         }
         break;
     }
+
     if (dispSW) {
         dispSW = ccCheckCameraDeg(pos, 0x3000) != 0;
         if (dispSW) {
@@ -288,5 +300,6 @@ unsigned char ccGimFood::main()
             Draw();
         }
     }
+
     return 0;
 }

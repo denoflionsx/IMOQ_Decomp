@@ -13,5 +13,6 @@ long _read_r(struct _reent* ptr, int fd, void* buf, size_t cnt)
     if ((ret = read(fd, buf, cnt)) == -1 && errno != 0) {
         ptr->_errno = errno;
     }
+
     return ret;
 }

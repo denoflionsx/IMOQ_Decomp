@@ -28,10 +28,12 @@ int EigenVector(float* t, float* v0, float (*m)[4])
             }
         }
     }
+
     for (i = 0; i < 3; i++) {
         v0[i] = me[(maxcol + 1) % 3][i];
         v1[i] = me[(maxcol + 2) % 3][i];
     }
+
     v0[3] = v1[3] = 1.0f;
     sceVu0OuterProduct(nv, v0, v1);
     sceVu0Normalize(t, nv);
@@ -59,6 +61,7 @@ void EigenVec2Mat(float (*smat)[4], float* ev, float* t)
     smat[0][2] = mv2[0];
     smat[1][2] = mv2[1];
     smat[2][2] = mv2[2];
+
     // FAKEMATCH: blocks inlining
     (void)0;
 }
@@ -101,6 +104,7 @@ void a2m(float (*m)[4], float* a)
     for (i = 0; i < 3; i++) {
         sceVu0ScaleVector(xyz[i], a, a[i]);
     }
+
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 3; j++) {
             if (i == j) {
@@ -114,10 +118,12 @@ void a2m(float (*m)[4], float* a)
             }
         }
     }
+
     c = 1.0f - c;
     for (i = 0; i < 3; i++) {
         sceVu0ScaleVector(xyz[i], xyz[i], c);
     }
+
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 3; j++) {
             m[i][j] += xyz[i][j];

@@ -149,6 +149,7 @@ ccGimBox::ccGimBox(ccEntry* ent)
         strcpy(anmName, "ANM_xgbegg1");
         break;
     }
+
     lccsc = ent->ccsc;
     ccsc = lccsc;
     lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF(cmpName, 0));
@@ -184,6 +185,7 @@ ccGimBox::ccGimBox(ccEntry* ent)
         }
         break;
     }
+
     switch (entParam.param[2]) {
     case 0:
         skillID = 1;
@@ -197,6 +199,7 @@ ccGimBox::ccGimBox(ccEntry* ent)
         skillID = 0xA2;
         break;
     }
+
     transparency = 0.0f;
     setTransparency = 0.0f;
     fadeFlag = 1;
@@ -268,6 +271,7 @@ void ccGimBox::invokeTrap()
         smokeCol = 4;
         break;
     }
+
     ccSeOn3D(0x27, pos);
     sceVu0CopyVector(lpos, pos);
     bParam = base;
@@ -320,6 +324,7 @@ unsigned char ccGimBox::boxMain()
             break;
         }
     }
+
     ccTransPosW2P(posP, pos);
     ccTransPosP2W(pos, posP);
     switch (actNum) {
@@ -344,6 +349,7 @@ unsigned char ccGimBox::boxMain()
             fadeFlag = 2;
             fadeCnt = 30;
         }
+
         if (actCnt > 30) {
             return 1;
         }
@@ -354,10 +360,12 @@ unsigned char ccGimBox::boxMain()
             if (gimId == 1) {
                 invokeTrap();
             }
+
             deleteCmnd(1);
             if (entParam.param[1] != -1) {
                 g_entCtrl->deleteEventEntry(&entParam);
             }
+
             anmName = (char*)tboxAnimTbl[2];
             anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmName, 0), 0);
             anmFlag = 0;
@@ -366,6 +374,7 @@ unsigned char ccGimBox::boxMain()
             boxRadiate->radFlag = 1;
             break;
         }
+
         if (anmFlag && actCnt > 30) {
             actNum = 3;
             actCnt = 0;
@@ -376,11 +385,13 @@ unsigned char ccGimBox::boxMain()
             fadeFlag = 2;
             fadeCnt = 30;
         }
+
         if (actCnt > 30) {
             return 1;
         }
         break;
     }
+
     sceVu0CopyVector(bodyHit.pos, pos);
     return 0;
 }
@@ -416,6 +427,7 @@ unsigned char ccGimBox::objectMain()
                     ep.id = 4;
                     break;
                 }
+
                 ch = g_entCtrl->entryObject(&ep);
                 ch->transparency = 1.0f;
                 ch->setTransparency = 1.0f;
@@ -429,6 +441,7 @@ unsigned char ccGimBox::objectMain()
             break;
         }
     }
+
     ccTransPosW2P(posP, pos);
     ccTransPosP2W(pos, posP);
     switch (actNum) {
@@ -445,13 +458,16 @@ unsigned char ccGimBox::objectMain()
                 breakObject();
                 break;
             }
+
             deleteCmnd(1);
             if (entParam.param[1] != -1) {
                 g_entCtrl->deleteEventEntry(&entParam);
             }
+
             fadeFlag = 2;
             fadeCnt = 5;
         }
+
         if (actCnt > 5) {
             actNum = 2;
             actCnt = 0;
@@ -463,6 +479,7 @@ unsigned char ccGimBox::objectMain()
         }
         break;
     }
+
     sceVu0CopyVector(bodyHit.pos, pos);
     return 0;
 }
@@ -482,6 +499,7 @@ unsigned char ccGimBox::virusMain()
             break;
         }
     }
+
     ccTransPosW2P(posP, pos);
     ccTransPosP2W(pos, posP);
     switch (actNum) {
@@ -494,6 +512,7 @@ unsigned char ccGimBox::virusMain()
                 g_entCtrl->deleteEventEntry(&entParam);
             }
         }
+
         if (actCnt > 28) {
             actNum = 2;
             actCnt = 0;
@@ -508,11 +527,13 @@ unsigned char ccGimBox::virusMain()
             effPos[2] += 100.0f;
             effVirusCrystal(effPos);
         }
+
         if (actCnt > 30) {
             return 1;
         }
         break;
     }
+
     sceVu0CopyVector(bodyHit.pos, pos);
     return 0;
 }
@@ -529,8 +550,10 @@ unsigned char ccGimBox::main()
         if (entParam.entRoot != -1 && entParam.entRoot != 0) {
             return 1;
         }
+
         return 0;
     }
+
     boxRadiate->main();
     switch (gimId) {
     case 0:
@@ -558,6 +581,7 @@ unsigned char ccGimBox::main()
         layer = 3;
         break;
     }
+
     anmFlag = anm->AnimateForward();
     if (dispSW) {
         dispSW = ccCheckCameraDeg(pos, 0x3000) != 0;
@@ -574,5 +598,6 @@ unsigned char ccGimBox::main()
             ResetShadowAlpha(ccDrawEnv::active, 0x80);
         }
     }
+
     return ret;
 }

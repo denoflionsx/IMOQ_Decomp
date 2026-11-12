@@ -31,6 +31,7 @@ int sceGsSetDefClear(
     else {
         cp->testb.value = 0x30000;
     }
+
     __asm__ volatile("sync" : : : "memory");
     return 6;
 }

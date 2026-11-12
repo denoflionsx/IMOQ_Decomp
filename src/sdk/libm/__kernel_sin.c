@@ -35,11 +35,13 @@ double __kernel_sin(double x, double y, int iy)
             return x;
         }
     }
+
     z = x * x;
     v = z * x;
     r = S2 + z * (S3 + z * (S4 + z * (S5 + z * S6)));
     if (iy == 0) {
         return x + v * (S1 + z * r);
     }
+
     return x - ((z * (0.5 * y - v * r) - y) - v * S1);
 }

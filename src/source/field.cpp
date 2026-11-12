@@ -26,6 +26,7 @@ FIELD::FIELD()
             mnt[i][j] = 0;
         }
     }
+
     for (i = 0; i < 80; i++) {
         for (j = 0; j < 80; j++) {
             color[i][j][0] = color[i][j][1] = color[i][j][2] = 128.0f;
@@ -47,15 +48,19 @@ float FIELD::GetHeight(int x, int y)
     if (x >= 80) {
         x -= 80;
     }
+
     if (x < 0) {
         x += 79;
     }
+
     if (y >= 80) {
         y -= 80;
     }
+
     if (y < 0) {
         y += 79;
     }
+
     return map[x][y];
 }
 
@@ -64,9 +69,11 @@ void FIELD::SetHeight(int x, int y, float z)
     if (x >= 80) {
         x -= 80;
     }
+
     if (y >= 80) {
         y -= 80;
     }
+
     map[x][y] = z;
     if (z < 0.0f) {
         map[x][y] = 0.0f;
@@ -91,6 +98,7 @@ void FIELD::MakeField(int type)
             check3[i][j] = 0;
         }
     }
+
     switch (type) {
     case 0:
         for (i = 0; i < 80; i++) {
@@ -119,9 +127,11 @@ static inline void SetMeshVertex(FIELD* field, ccModelDmaVertex* v, ccModelDmaCo
     if (h > max) {
         max = h;
     }
+
     if (h < min) {
         min = h;
     }
+
     h = 4096.0f * (h / scale);
     v->z = h;
     field->GetColor(col, x, y);
@@ -172,6 +182,7 @@ void FIELD::SetObjectPosition2(unsigned int x, unsigned int y, int w, int h, ccC
     if (!(x < 40 && y < 40)) {
         asm { sw zero, 0(zero); nop }
     }
+
     for (j = 0; j < h; j++) {
         for (i = 0; i < w; i++) {
             check[x + i][y + j] = flatflag + 1;
@@ -194,6 +205,7 @@ int FIELD::CheckArea(int x, int y, int x2, int y2)
             }
         }
     }
+
     return 0;
 }
 
@@ -213,15 +225,18 @@ int FIELD::CheckAreaHeight(int x, int y, int w, int h)
                 if (quad[i][j].pos[k][2] > max) {
                     max = quad[i][j].pos[k][2];
                 }
+
                 if (quad[i][j].pos[k][2] < min) {
                     min = quad[i][j].pos[k][2];
                 }
             }
         }
     }
+
     if (max - min > 64.0f) {
         return 1;
     }
+
     return 0;
 }
 
@@ -237,6 +252,7 @@ int FIELD::CheckMount(int x, int y, int x2, int y2)
             }
         }
     }
+
     return 0;
 }
 
@@ -262,6 +278,7 @@ void FIELD::Hide(int x, int y, int w, int h)
             if (!(i < 40 && j < 40)) {
                 asm { sw zero, 0(zero); nop }
             }
+
             check3[i][j] = 1;
         }
     }
@@ -280,15 +297,19 @@ void FIELD::GetColor(float* n, int x, int y)
     if (x >= 80) {
         x -= 80;
     }
+
     if (x < 0) {
         x += 80;
     }
+
     if (y >= 80) {
         y -= 80;
     }
+
     if (y < 0) {
         y += 80;
     }
+
     sceVu0CopyVector(n, color[x][y]);
 }
 
@@ -297,15 +318,19 @@ static inline tagQUAD* GetQuad(FIELD* field, int x, int y)
     if (x >= 80) {
         x -= 80;
     }
+
     if (x < 0) {
         x += 80;
     }
+
     if (y >= 80) {
         y -= 80;
     }
+
     if (y < 0) {
         y += 80;
     }
+
     return &field->quad[x][y];
 }
 
@@ -408,6 +433,7 @@ void FIELD::InitQuad()
             sceVu0Normalize(quad[i][j].face[1], ln);
         }
     }
+
     CalcQuadVertexNormal();
 }
 
@@ -429,6 +455,7 @@ void Lambert(float* light, float* n, float* color, float* ambient, float* lightc
     if (w < 0.0f) {
         w = 0.0f;
     }
+
     for (i = 0; i < 3; i++) {
         color[i] = color[i] * (ambient[i] + w * lightcolor[i]);
         if (color[i] < 0.0f) {

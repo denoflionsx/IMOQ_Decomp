@@ -91,6 +91,7 @@ public:
                 return 1;
             }
         }
+
         return 0;
     }
 }; /* size 0xb8 */

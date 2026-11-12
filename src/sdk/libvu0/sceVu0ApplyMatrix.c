@@ -684,6 +684,7 @@ void sceVu0RotTransPers(int v0[4], float m0[4][4], float v1[4], int mode)
     if (mode) {
         VU_OP("vftoi0.zw $vf10,$vf9");
     }
+
     VU_STORE(10, v0, 0);
 }
 

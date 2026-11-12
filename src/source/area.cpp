@@ -24,15 +24,19 @@ EVENTAREA::~EVENTAREA()
     for (i = 0; i < 50; i++) {
         delete modelArray[i];
     }
+
     for (i = 0; i < 25; i++) {
         delete anmArray[i];
     }
+
     for (i = lightNum - 1; i > 0; i--) {
         DelLight(lightList[i]);
     }
+
     for (i = 0; i < 6; i++) {
         delete bg[i];
     }
+
     delete lgtAnm;
 }
 

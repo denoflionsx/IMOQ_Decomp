@@ -140,6 +140,7 @@ void sceSifInitRpc(unsigned int mode)
         EIntr();
         return;
     }
+
     _sceSifInitCheck = 1;
     EIntr();
     sceSifInitCmd();
@@ -162,11 +163,13 @@ void sceSifInitRpc(unsigned int mode)
     if (sceSifGetReg(0x80000002) != 0) {
         return;
     }
+
     hdr = &_packet_buffer[1].rpch.header;
     hdr->opt = 1;
     sceSifSendCmd(0x80000002, hdr, 0x10, 0, 0, 0);
     while (sceSifGetSreg(0) == 0) {
     }
+
     sceSifSetReg(0x80000002, 1);
 }
 
@@ -195,13 +198,16 @@ static void* _sceRpcGetPacket(SifRpcData* rd)
             else {
                 sid = rd->pid;
             }
+
             p->rpch.pktAddr = p;
             p->rpch.rpcId = sid;
             EIntr();
             return p;
         }
+
         p++;
     }
+
     EIntr();
     return 0;
 }
@@ -226,6 +232,7 @@ static void* _sceRpcGetFPacket2(SifRpcData* rd, int rid)
     if (rid < 0) {
         goto err;
     }
+
     if (rid < rd->client_table_len) {
         goto elem;
     }
@@ -260,10 +267,12 @@ static void _request_end(void* packet, void* data)
     case 0x8000000C:
         break;
     }
+
     rpc = (sceSifRpcData*)rend->receiver;
     if (rpc->tid >= 0) {
         iSignalSema(rpc->tid);
     }
+
     _sceRpcFreePacket(rpc->paddr);
     rpc->paddr = 0;
 }
@@ -291,6 +300,7 @@ int sceSifGetOtherData(sceSifReceiveData* rd, void* src, void* dest, int size, u
     if (pkt == 0) {
         return -1;
     }
+
     pid = pkt->rpch.rpcId;
     rd->rpcd.paddr = pkt;
     rd->rpcd.pid = pid;
@@ -307,20 +317,24 @@ int sceSifGetOtherData(sceSifReceiveData* rd, void* src, void* dest, int size, u
             _sceRpcFreePacket(pkt);
             return -3;
         }
+
         if (sceSifSendCmd(0x8000000C, pkt, 0x40, 0, 0, 0) == 0) {
             _sceRpcFreePacket(pkt);
             DeleteSema(rd->rpcd.tid);
             return -2;
         }
+
         WaitSema(rd->rpcd.tid);
         DeleteSema(rd->rpcd.tid);
         return 0;
     }
+
     rd->rpcd.tid = -1;
     if (sceSifSendCmd(0x8000000C, pkt, 0x40, 0, 0, 0) == 0) {
         _sceRpcFreePacket(pkt);
         return -2;
     }
+
     return 0;
 }
 
@@ -335,6 +349,7 @@ static sceSifServeData* _search_svdata(unsigned int sid, SifRpcData* rd)
             }
         }
     }
+
     return 0;
 }
 
@@ -361,6 +376,7 @@ static void _request_bind(void* packet, void* context)
         reply->payload.reply.buff = (unsigned int)server->buff;
         reply->payload.reply.cbuff = (unsigned int)server->cbuff;
     }
+
     isceSifSendCmd(0x80000008, reply, 64, 0, 0, 0);
 }
 
@@ -376,6 +392,7 @@ int sceSifBindRpc(sceSifClientData* cd, unsigned int sid, unsigned int mode)
     if (pkt == 0) {
         return -1;
     }
+
     pid = pkt->rpch.rpcId;
     cd->rpcd.paddr = pkt;
     cd->rpcd.pid = pid;
@@ -390,20 +407,24 @@ int sceSifBindRpc(sceSifClientData* cd, unsigned int sid, unsigned int mode)
             _sceRpcFreePacket(pkt);
             return -3;
         }
+
         if (sceSifSendCmd(0x80000009, pkt, 0x40, 0, 0, 0) == 0) {
             _sceRpcFreePacket(pkt);
             DeleteSema(cd->rpcd.tid);
             return -2;
         }
+
         WaitSema(cd->rpcd.tid);
         DeleteSema(cd->rpcd.tid);
         return 0;
     }
+
     cd->rpcd.tid = -1;
     if (sceSifSendCmd(0x80000009, pkt, 0x40, 0, 0, 0) == 0) {
         _sceRpcFreePacket(pkt);
         return -2;
     }
+
     return 0;
 }
 
@@ -419,7 +440,9 @@ static void _request_call(void* packet, void* data)
     else {
         q->end->next = sd;
     }
+
     q->end = sd;
+
     // FAKEMATCH: store barrier
     __asm__ volatile("" : : : "memory");
     {
@@ -429,6 +452,7 @@ static void _request_call(void* packet, void* data)
         sd->paddr = (void*)address;
         sd->client = (sceSifClientData*)receiver;
     }
+
     sd->fno = req->payload.call.fno;
     sd->size = req->payload.call.size;
     sd->receive = (void*)req->payload.call.receive;
@@ -438,9 +462,11 @@ static void _request_call(void* packet, void* data)
     if (q->key < 0) {
         return;
     }
+
     if (q->active != 0) {
         return;
     }
+
     iWakeupThread(q->key);
 }
 
@@ -466,6 +492,7 @@ int sceSifCallRpc(
     if (pkt == 0) {
         return -1;
     }
+
     pid = ((volatile SifRpcTransferWire*)pkt)->rpcId;
     vcd->para = end_param;
     vcd->rpcd.paddr = pkt;
@@ -486,11 +513,13 @@ int sceSifCallRpc(
             if (ssize > 0) {
                 sceSifWriteBackDCache(sendbuf, ssize);
             }
+
             if (rsize > 0) {
                 sceSifWriteBackDCache(recvbuf, rsize);
             }
         }
     }
+
     if (mode & 1) {
         if (end_func == 0) {
             pkt->payload.call.rmode = 0;
@@ -498,13 +527,16 @@ int sceSifCallRpc(
         else {
             pkt->payload.call.rmode = 1;
         }
+
         cd->rpcd.tid = -1;
         if (sceSifSendCmd(0x8000000A, pkt, 0x40, sendbuf, (void*)cd->buff, ssize) != 0) {
             return 0;
         }
+
         _sceRpcFreePacket(pkt);
         return -2;
     }
+
     buf.maxCount = 1;
     buf.initCount = 0;
     cd->rpcd.tid = CreateSema(&buf);
@@ -512,12 +544,14 @@ int sceSifCallRpc(
         _sceRpcFreePacket(pkt);
         return -3;
     }
+
     pkt->payload.call.rmode = 1;
     if (sceSifSendCmd(0x8000000A, pkt, 0x40, sendbuf, (void*)cd->buff, ssize) == 0) {
         DeleteSema(cd->rpcd.tid);
         _sceRpcFreePacket(pkt);
         return -2;
     }
+
     WaitSema(cd->rpcd.tid);
     DeleteSema(cd->rpcd.tid);
     return 0;
@@ -529,9 +563,11 @@ int sceSifCheckStatRpc(sceSifRpcData* cd)
     if (p == 0) {
         goto ret0;
     }
+
     if (cd->pid != p->rpch.rpcId) {
         goto ret0;
     }
+
     if (p->rpch.recId & 1) {
         goto ret1;
     }
@@ -558,8 +594,10 @@ void sceSifSetRpcQueue(sceSifQueueData* qd, int key)
     else {
         for (q = _data_table.active_queue; q->next != 0; q = q->next) {
         }
+
         q->next = qd;
     }
+
     EIntr();
 }
 
@@ -571,6 +609,7 @@ void sceSifRegisterRpc(sceSifServeData* sd, unsigned int sid, sceSifRpcFunc func
     DIntr();
     sd->next = 0;
     sd->link = 0;
+
     // FAKEMATCH: store barriers
     __asm__ volatile("" : : : "memory");
     sd->command = sid;
@@ -587,8 +626,10 @@ void sceSifRegisterRpc(sceSifServeData* sd, unsigned int sid, sceSifRpcFunc func
     else {
         for (q = head; q->link != 0; q = q->link) {
         }
+
         q->link = sd;
     }
+
     EIntr();
 }
 
@@ -606,9 +647,11 @@ sceSifServeData* sceSifRemoveRpc(sceSifServeData* sd, sceSifQueueData* qd)
                 q->link = sd->link;
                 break;
             }
+
             q = q->link;
         }
     }
+
     EIntr();
     return q;
 }
@@ -627,9 +670,11 @@ sceSifQueueData* sceSifRemoveRpcQueue(sceSifQueueData* qd)
                 q->next = qd->next;
                 break;
             }
+
             q = q->next;
         }
     }
+
     EIntr();
     return q;
 }
@@ -644,6 +689,7 @@ sceSifServeData* sceSifGetNextRequest(sceSifQueueData* qd)
         qd->active = 0;
         goto after;
     }
+
     v = p->next;
     qd->active = 1;
     qd->start = v;
@@ -666,12 +712,15 @@ void sceSifExecRequest(sceSifServeData* sd)
     if (rec != 0) {
         size = sd->rsize;
     }
+
     if (sd->size > 0) {
         sceSifWriteBackDCache(sd->buff, sd->size);
     }
+
     if (size > 0) {
         sceSifWriteBackDCache(rec, size);
     }
+
     DIntr();
     if (sd->rid & 4) {
         pkt = _sceRpcGetFPacket2(&_data_table, sd->rid >> 16);
@@ -679,14 +728,17 @@ void sceSifExecRequest(sceSifServeData* sd)
     else {
         pkt = _sceRpcGetFPacket(&_data_table);
     }
+
     EIntr();
     pkt->cid = 0x8000000A;
     pkt->client = sd->client;
     if (sd->rmode != 0) {
         while (sceSifSendCmd(0x80000008, pkt, 0x40, rec, sd->receive, size) == 0) {
         }
+
         return;
     }
+
     pkt->rpch.rpcId = 0;
     i = 0;
     pkt->rpch.recId = 0;
@@ -697,6 +749,7 @@ void sceSifExecRequest(sceSifServeData* sd)
         dmat[0].mode = 0;
         i = 1;
     }
+
     dmat[i].data = (unsigned int)pkt;
     dmat[i].addr = (unsigned int)sd->paddr;
     dmat[i].size = 0x40;
@@ -707,6 +760,7 @@ void sceSifExecRequest(sceSifServeData* sd)
         if (r != 0) {
             break;
         }
+
         for (j = 0x100000; j != -1; j--) {
         }
     } while (r == 0);
@@ -719,6 +773,7 @@ void sceSifRpcLoop(sceSifQueueData* qd)
         while ((item = sceSifGetNextRequest(qd)) != 0) {
             sceSifExecRequest(item);
         }
+
         SleepThread();
     }
 }

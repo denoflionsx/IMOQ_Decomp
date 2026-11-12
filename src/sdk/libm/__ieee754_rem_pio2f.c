@@ -76,6 +76,7 @@ int __ieee754_rem_pio2f(float x, float* y)
         y[1] = 0;
         return 0;
     }
+
     if (ix < 0x4016CBE4) {
         if (hx > 0) {
             z = x - pio2_1;
@@ -88,6 +89,7 @@ int __ieee754_rem_pio2f(float x, float* y)
                 y[0] = z - pio2_2t;
                 y[1] = (z - y[0]) - pio2_2t;
             }
+
             return 1;
         }
         else {
@@ -101,9 +103,11 @@ int __ieee754_rem_pio2f(float x, float* y)
                 y[0] = z + pio2_2t;
                 y[1] = (z - y[0]) + pio2_2t;
             }
+
             return -1;
         }
     }
+
     if (ix <= 0x43490F80) {
         t = fabsf(x);
         n = (int)(t * invpio2 + half);
@@ -120,6 +124,7 @@ int __ieee754_rem_pio2f(float x, float* y)
             y[0] = r - w;
             GET_FLOAT_WORD(high, y[0]);
             i = j - ((high >> 23) & 0xFF);
+
             // Cancellation: use more pi/2 terms
             if (i > 8) {
                 t = r;
@@ -138,6 +143,7 @@ int __ieee754_rem_pio2f(float x, float* y)
                 }
             }
         }
+
         y[1] = (r - y[0]) - w;
         if (hx < 0) {
             y[0] = -y[0];
@@ -148,6 +154,7 @@ int __ieee754_rem_pio2f(float x, float* y)
             return n;
         }
     }
+
     // Three base-256 chunks for the kernel reducer
     e0 = (ix >> 23) - 134;
     SET_FLOAT_WORD(z, ix - (e0 << 23));
@@ -155,16 +162,19 @@ int __ieee754_rem_pio2f(float x, float* y)
         tx[i] = (float)(int)z;
         z = (z - tx[i]) * two8;
     }
+
     tx[2] = z;
     nx = 3;
     while (tx[nx - 1] == zero) {
         nx--;
     }
+
     n = __kernel_rem_pio2f(tx, y, e0, nx, 2, two_over_pi);
     if (hx < 0) {
         y[0] = -y[0];
         y[1] = -y[1];
         return -n;
     }
+
     return n;
 }

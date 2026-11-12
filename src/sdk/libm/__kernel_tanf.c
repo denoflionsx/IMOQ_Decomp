@@ -43,19 +43,23 @@ float __kernel_tanf(float x, float y, int iy)
             if ((ix | (iy + 1)) == 0) {
                 return 1.0f / fabsf(x);
             }
+
             return iy == 1 ? x : -1.0f / x;
         }
     }
+
     if (ix >= 0x3F2CA140) {
         if (hx < 0) {
             x = -x;
             y = -y;
         }
+
         z = pio4 - x;
         w = pio4lo - y;
         x = z + w;
         y = 0.0f;
     }
+
     z = x * x;
     w = z * z;
     r = T[1] + w * (T[3] + w * (T[5] + w * (T[7] + w * (T[9] + w * T[11]))));
@@ -68,6 +72,7 @@ float __kernel_tanf(float x, float y, int iy)
         v = (float)iy;
         return (float)(1 - ((hx >> 30) & 2)) * (v - 2.0f * (x - (w * w / (w + v) - r)));
     }
+
     if (iy == 1) {
         return w;
     }

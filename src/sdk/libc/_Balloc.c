@@ -44,9 +44,11 @@ _Bigint* Balloc(struct _reent* ptr, int k)
         if (rv == 0) {
             return 0;
         }
+
         rv->_k = k;
         rv->_maxwds = x;
     }
+
     rv->_sign = rv->_wds = 0;
     return rv;
 }
@@ -83,9 +85,11 @@ _Bigint* multadd(struct _reent* ptr, _Bigint* b, int m, int a)
             Bfree(ptr, b);
             b = b1;
         }
+
         b->_x[wds++] = a;
         b->_wds = wds;
     }
+
     return b;
 }
 
@@ -98,6 +102,7 @@ _Bigint* s2b(struct _reent* ptr, _CONST char* s, int nd0, int nd, __ULong y9)
     x = (nd + 8) / 9;
     for (k = 0, y = 1; x > y; y <<= 1, k++) {
     }
+
     b = Balloc(ptr, k);
     b->_x[0] = y9;
     b->_wds = 1;
@@ -113,9 +118,11 @@ _Bigint* s2b(struct _reent* ptr, _CONST char* s, int nd0, int nd, __ULong y9)
     else {
         s += 10;
     }
+
     for (; i < nd; i++) {
         b = multadd(ptr, b, 10, *s++ - '0');
     }
+
     return b;
 }
 
@@ -127,24 +134,29 @@ int hi0bits(register __ULong x)
         k = 16;
         x <<= 16;
     }
+
     if (!(x & 0xff000000)) {
         k += 8;
         x <<= 8;
     }
+
     if (!(x & 0xf0000000)) {
         k += 4;
         x <<= 4;
     }
+
     if (!(x & 0xc0000000)) {
         k += 2;
         x <<= 2;
     }
+
     if (!(x & 0x80000000)) {
         k++;
         if (!(x & 0x40000000)) {
             return 32;
         }
     }
+
     return k;
 }
 
@@ -157,30 +169,37 @@ int lo0bits(__ULong* y)
         if (x & 1) {
             return 0;
         }
+
         if (x & 2) {
             *y = x >> 1;
             return 1;
         }
+
         *y = x >> 2;
         return 2;
     }
+
     k = 0;
     if (!(x & 0xffff)) {
         k = 16;
         x >>= 16;
     }
+
     if (!(x & 0xff)) {
         k += 8;
         x >>= 8;
     }
+
     if (!(x & 0xf)) {
         k += 4;
         x >>= 4;
     }
+
     if (!(x & 0x3)) {
         k += 2;
         x >>= 2;
     }
+
     if (!(x & 1)) {
         k++;
         x >>= 1;
@@ -188,6 +207,7 @@ int lo0bits(__ULong* y)
             return 32;
         }
     }
+
     *y = x;
     return k;
 }
@@ -215,6 +235,7 @@ _Bigint* mult(struct _reent* ptr, _Bigint* a, _Bigint* b)
         a = b;
         b = c;
     }
+
     k = a->_k;
     wa = a->_wds;
     wb = b->_wds;
@@ -222,10 +243,12 @@ _Bigint* mult(struct _reent* ptr, _Bigint* a, _Bigint* b)
     if (wc > a->_maxwds) {
         k++;
     }
+
     c = Balloc(ptr, k);
     for (x = c->_x, xa = x + wc; x < xa; x++) {
         *x = 0;
     }
+
     xa = a->_x;
     xae = xa + wa;
     xb = b->_x;
@@ -245,6 +268,7 @@ _Bigint* mult(struct _reent* ptr, _Bigint* a, _Bigint* b)
             } while (x < xae);
             *xc = carry;
         }
+
         if ((y = *xb >> 16) != 0) {
             x = xa;
             xc = xc0;
@@ -260,8 +284,10 @@ _Bigint* mult(struct _reent* ptr, _Bigint* a, _Bigint* b)
             *xc = z2;
         }
     }
+
     for (xc0 = c->_x, xc = xc0 + wc; wc > 0 && !*--xc; --wc) {
     }
+
     c->_wds = wc;
     return c;
 }
@@ -279,26 +305,32 @@ _Bigint* pow5mult(struct _reent* ptr, _Bigint* b, int k)
     if (!(k >>= 2)) {
         return b;
     }
+
     if (!(p5 = ptr->_p5s)) {
 
         p5 = ptr->_p5s = i2b(ptr, 625);
         p5->_next = 0;
     }
+
     for (;;) {
         if (k & 1) {
             b1 = mult(ptr, b, p5);
             Bfree(ptr, b);
             b = b1;
         }
+
         if (!(k >>= 1)) {
             break;
         }
+
         if (!(p51 = p5->_next)) {
             p51 = p5->_next = mult(ptr, p5, p5);
             p51->_next = 0;
         }
+
         p5 = p51;
     }
+
     return b;
 }
 
@@ -314,11 +346,13 @@ _Bigint* lshift(struct _reent* ptr, _Bigint* b, int k)
     for (i = b->_maxwds; n1 > i; i <<= 1) {
         k1++;
     }
+
     b1 = Balloc(ptr, k1);
     x1 = b1->_x;
     for (i = 0; i < n; i++) {
         *x1++ = 0;
     }
+
     x = b->_x;
     xe = x + b->_wds;
     if (k &= 0x1f) {
@@ -337,6 +371,7 @@ _Bigint* lshift(struct _reent* ptr, _Bigint* b, int k)
             *x1++ = *x++;
         } while (x < xe);
     }
+
     b1->_wds = n1 - 1;
     Bfree(ptr, b);
     return b1;
@@ -352,6 +387,7 @@ int cmp(_Bigint* a, _Bigint* b)
     if (i -= j) {
         return i;
     }
+
     xa0 = a->_x;
     xa = xa0 + j;
     xb0 = b->_x;
@@ -360,10 +396,12 @@ int cmp(_Bigint* a, _Bigint* b)
         if (*--xa != *--xb) {
             return *xa < *xb ? -1 : 1;
         }
+
         if (xa <= xa0) {
             break;
         }
     }
+
     return 0;
 }
 
@@ -382,6 +420,7 @@ _Bigint* diff(struct _reent* ptr, _Bigint* a, _Bigint* b)
         c->_x[0] = 0;
         return c;
     }
+
     if (i < 0) {
         c = a;
         a = b;
@@ -391,6 +430,7 @@ _Bigint* diff(struct _reent* ptr, _Bigint* a, _Bigint* b)
     else {
         i = 0;
     }
+
     c = Balloc(ptr, a->_k);
     c->_sign = i;
     wa = a->_wds;
@@ -419,9 +459,11 @@ _Bigint* diff(struct _reent* ptr, _Bigint* a, _Bigint* b)
         Sign_Extend(borrow, z);
         Storeinc(xc, z, y);
     }
+
     while (!*--xc) {
         wa--;
     }
+
     c->_wds = wa;
     return c;
 }
@@ -450,6 +492,7 @@ double ulp(double _x)
             word1(a) = L >= 31 ? 1 : 1 << (31 - L);
         }
     }
+
     return a.d;
 }
 
@@ -472,6 +515,7 @@ double b2d(_Bigint* a, int* e)
         d1 = y << ((32 - Ebits) + k) | w >> (Ebits - k);
         goto ret_d;
     }
+
     z = xa > xa0 ? *--xa : 0;
     if (k -= Ebits) {
         d0 = Exp_1 | y << k | z >> (32 - k);
@@ -508,6 +552,7 @@ _Bigint* d2b(struct _reent* ptr, double _d, int* e, int* bits)
     if ((de = (int)(d0 >> Exp_shift)) != 0) {
         z |= Exp_msk1;
     }
+
     if (d1) {
         y = d1;
         k = lo0bits(&y);
@@ -518,6 +563,7 @@ _Bigint* d2b(struct _reent* ptr, double _d, int* e, int* bits)
         else {
             x[0] = y;
         }
+
         i = b->_wds = (x[1] = z) ? 2 : 1;
     }
     else {
@@ -526,6 +572,7 @@ _Bigint* d2b(struct _reent* ptr, double _d, int* e, int* bits)
         i = b->_wds = 1;
         k += 32;
     }
+
     if (de) {
         *e = de - Bias - (P - 1) + k;
         *bits = P - k;
@@ -534,6 +581,7 @@ _Bigint* d2b(struct _reent* ptr, double _d, int* e, int* bits)
         *e = de - Bias - (P - 1) + 1 + k;
         *bits = 32 * i - hi0bits(x[i - 1]);
     }
+
     return b;
 }
 #undef d0
@@ -555,6 +603,7 @@ double ratio(_Bigint* a, _Bigint* b)
         k = -k;
         word0(db) += k * Exp_msk1;
     }
+
     return da.d / db.d;
 }
 
@@ -574,9 +623,11 @@ double _mprec_log10(int dig)
     if (dig < 24) {
         return tens[dig];
     }
+
     while (dig > 0) {
         v *= 10;
         dig--;
     }
+
     return v;
 }

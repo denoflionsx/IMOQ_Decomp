@@ -32,8 +32,10 @@ void ccThFellow12(void* data)
         if (fw->exitFlag) {
             break;
         }
+
         fw->Main();
     }
+
     expulsionSpc(fw->SpcListNum);
     ccDeleteThread(tsm);
 }

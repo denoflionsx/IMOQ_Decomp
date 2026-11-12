@@ -94,6 +94,7 @@ ccEnemy3::ccEnemy3(ccEntry* ent)
         eneType = 2;
         break;
     }
+
     wc = 0;
     switch (eneType) {
     case 0:
@@ -106,6 +107,7 @@ ccEnemy3::ccEnemy3(ccEntry* ent)
         wc = new ccEnemyWeaponCtrl(2, e3m1WpInfo, this);
         break;
     }
+
     switch (eneType) {
     case 1:
     case 2:
@@ -124,6 +126,7 @@ ccEnemy3::ccEnemy3(ccEntry* ent)
         }
         break;
     }
+
     destFunc = ccDestEnemy3;
 }
 
@@ -175,6 +178,7 @@ void ccEnemy3::action()
         if (actCnt == 0) {
             anmNum = (ccRand() & 1) + 8;
         }
+
         if (anmFlag) {
             actionFlag = 1;
         }
@@ -188,6 +192,7 @@ void ccEnemy3::action()
     case 9:
         break;
     }
+
     moveE3();
     if (anmNum == 7) {
         moveFlag = 1;
@@ -222,6 +227,7 @@ void ccEnemy3::moveE3()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+
         enum {
             zzE4_0 = 1
         };
@@ -354,6 +360,7 @@ void ccEnemy3::moveE3()
         if (targetFlag) {
             {
             }
+
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         break;

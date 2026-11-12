@@ -54,8 +54,10 @@ inline unsigned char ccUngzip::get_byte()
         if (insize == 0) {
             ccHalt();
         }
+
         inptr = 0;
     }
+
     return inbuf[inptr++];
 }
 
@@ -163,10 +165,12 @@ unsigned int ccUngzip::Decode(unsigned int)
         window2 = 0;
         outcnt = 0;
     }
+
     GetMethod(0);
     if (method < 0) {
         ccHalt();
     }
+
     updcrc(0, 0);
     if (method == DEFLATED) {
         res = inflate();
@@ -179,9 +183,11 @@ unsigned int ccUngzip::Decode(unsigned int)
             return bytes_out;
         }
     }
+
     for (n = 0; n < 8; n++) {
         buf[n] = get_byte();
     }
+
     orig_crc = buf[0] | (buf[1] << 8) | (buf[2] << 16) | (buf[3] << 24);
     orig_len = buf[4] | (buf[5] << 8) | (buf[6] << 16) | (buf[7] << 24);
     updcrc((unsigned char*)-1, 0);
@@ -207,6 +213,7 @@ unsigned int ccUngzip::updcrc(unsigned char* s, unsigned int n)
             } while (--n);
         }
     }
+
     crc = c;
     return c ^ 0xFFFFFFFF;
 }
@@ -241,6 +248,7 @@ int ccUngzip::GetMethod(int)
     method = -1;
     magic[0] = (char)get_byte();
     magic[1] = (char)get_byte();
+
     // Retail quirk: magic[1] is compared with OLD_GZIP_MAGIC[0]
     if ((magic[0] == ((char*)GZIP_MAGIC)[0] && magic[1] == ((char*)GZIP_MAGIC)[1]) || (magic[0] == ((char*)OLD_GZIP_MAGIC)[0] && magic[1] == ((char*)OLD_GZIP_MAGIC)[0])) {
         method = get_byte();
@@ -248,11 +256,13 @@ int ccUngzip::GetMethod(int)
             exit_code = 1;
             return -1;
         }
+
         flags = get_byte();
         stamp = GzipLong(this);
         if (stamp != 0) {
             time_stamp = stamp;
         }
+
         (void)get_byte();
         (void)get_byte();
         if ((flags & EXTRA_FIELD) != 0) {
@@ -261,16 +271,19 @@ int ccUngzip::GetMethod(int)
                 (void)get_byte();
             }
         }
+
         if ((flags & ORIG_NAME) != 0) {
             do {
                 c = get_byte();
             } while (c != 0);
         }
+
         if ((flags & COMMENT) != 0) {
             while (get_byte() != 0) {
             }
         }
     }
+
     return method;
 }
 
@@ -281,11 +294,13 @@ void ccUngzip::flush_window()
     if (outcnt == 0) {
         return;
     }
+
     updcrc(window, outcnt);
     if (window2) {
         for (i = 0; i < outcnt; i++) {
             window2[i] = window[i];
         }
+
         wb->SetWriteBlock(outcnt);
         bytes_out += (unsigned long)outcnt;
         outcnt = 0;
@@ -342,19 +357,23 @@ int ccUngzip::huft_build(unsigned int* b, unsigned int n, unsigned int s, unsign
             break;
         }
     }
+
     k = j;
     if ((unsigned int)l < j) {
         l = j;
     }
+
     for (i = BMAX; i; i--) {
         if (c[i]) {
             break;
         }
     }
+
     g = i;
     if ((unsigned int)l > i) {
         l = i;
     }
+
     *m = l;
 
     for (y = 1 << j; j < i; j++, y <<= 1) {
@@ -362,9 +381,11 @@ int ccUngzip::huft_build(unsigned int* b, unsigned int n, unsigned int s, unsign
             return 2;
         }
     }
+
     if ((y -= c[i]) < 0) {
         return 2;
     }
+
     c[i] += y;
 
     x[1] = j = 0;
@@ -405,17 +426,21 @@ int ccUngzip::huft_build(unsigned int* b, unsigned int n, unsigned int s, unsign
                         if ((f <<= 1) <= *++xp) {
                             break;
                         }
+
                         f -= *xp;
                     }
                 }
+
                 z = 1 << j;
 
                 if ((q = (huft*)ccMalloc((z + 1) * sizeof(huft))) == 0) {
                     if (h) {
                         huft_free(u[0]);
                     }
+
                     return 3;
                 }
+
                 hufts += z + 1;
                 *t = q + 1;
                 *(t = &(q->v.t)) = 0;
@@ -453,6 +478,7 @@ int ccUngzip::huft_build(unsigned int* b, unsigned int n, unsigned int s, unsign
             for (j = 1 << (k - 1); i & j; j >>= 1) {
                 i ^= j;
             }
+
             i ^= j;
 
             while ((i & ((1 << w) - 1)) != x[h]) {
@@ -476,6 +502,7 @@ int ccUngzip::huft_free(huft* t)
         ccFree(p);
         p = q;
     }
+
     return 0;
 }
 
@@ -504,11 +531,13 @@ int ccUngzip::inflate_codes(huft* tl, huft* td, int bl, int bd)
                 if (e == 99) {
                     return 1;
                 }
+
                 DUMPBITS(t->b)
                 e -= 16;
                 NEEDBITS(e)
             } while ((e = (t = t->v.t + ((unsigned int)b & mask_bits[e]))->e) > 16);
         }
+
         DUMPBITS(t->b)
         if (e == 16) {
             slide[w++] = (unsigned char)t->v.n;
@@ -532,11 +561,13 @@ int ccUngzip::inflate_codes(huft* tl, huft* td, int bl, int bd)
                     if (e == 99) {
                         return 1;
                     }
+
                     DUMPBITS(t->b)
                     e -= 16;
                     NEEDBITS(e)
                 } while ((e = (t = t->v.t + ((unsigned int)b & mask_bits[e]))->e) > 16);
             }
+
             DUMPBITS(t->b)
             NEEDBITS(e)
             d = w - t->v.n - ((unsigned int)b & mask_bits[e]);
@@ -554,6 +585,7 @@ int ccUngzip::inflate_codes(huft* tl, huft* td, int bl, int bd)
                         slide[w++] = slide[d++];
                     } while (--e);
                 }
+
                 if (w == WSIZE) {
                     flush_output(w);
                     w = 0;
@@ -589,6 +621,7 @@ int ccUngzip::inflate_stored()
     if (n != (unsigned int)((~b) & 0xffff)) {
         return 1;
     }
+
     DUMPBITS(16)
 
     while (n--) {
@@ -598,6 +631,7 @@ int ccUngzip::inflate_stored()
             flush_output(w);
             w = 0;
         }
+
         DUMPBITS(8)
     }
 
@@ -619,15 +653,19 @@ int ccUngzip::inflate_fixed()
     for (i = 0; i < 144; i++) {
         l[i] = 8;
     }
+
     for (; i < 256; i++) {
         l[i] = 9;
     }
+
     for (; i < 280; i++) {
         l[i] = 7;
     }
+
     for (; i < 288; i++) {
         l[i] = 8;
     }
+
     bl = 7;
     if ((i = huft_build(l, 288, 257, cplens, cplext, &tl, &bl)) != 0) {
         return i;
@@ -636,6 +674,7 @@ int ccUngzip::inflate_fixed()
     for (i = 0; i < 30; i++) {
         l[i] = 5;
     }
+
     bd = 5;
     if ((i = huft_build(l, 30, 0, cpdist, cpdext, &td, &bd)) > 1) {
         huft_free(tl);
@@ -690,6 +729,7 @@ int ccUngzip::inflate_dynamic()
         ll[border[j]] = (unsigned int)b & 7;
         DUMPBITS(3)
     }
+
     for (; j < 19; j++) {
         ll[border[j]] = 0;
     }
@@ -699,6 +739,7 @@ int ccUngzip::inflate_dynamic()
         if (i == 1) {
             huft_free(tl);
         }
+
         return i;
     }
 
@@ -720,6 +761,7 @@ int ccUngzip::inflate_dynamic()
             if ((unsigned int)i + j > n) {
                 return 1;
             }
+
             while (j--) {
                 ll[i++] = l;
             }
@@ -731,9 +773,11 @@ int ccUngzip::inflate_dynamic()
             if ((unsigned int)i + j > n) {
                 return 1;
             }
+
             while (j--) {
                 ll[i++] = 0;
             }
+
             l = 0;
         }
         else {
@@ -743,9 +787,11 @@ int ccUngzip::inflate_dynamic()
             if ((unsigned int)i + j > n) {
                 return 1;
             }
+
             while (j--) {
                 ll[i++] = 0;
             }
+
             l = 0;
         }
     }
@@ -761,14 +807,17 @@ int ccUngzip::inflate_dynamic()
             fprintf(stderr, " incomplete literal tree\n");
             huft_free(tl);
         }
+
         return i;
     }
+
     bd = dbits;
     if ((i = huft_build(ll + nl, nd, 0, cpdist, cpdext, &td, &bd)) != 0) {
         if (i == 1) {
             fprintf(stderr, " incomplete distance tree\n");
             huft_free(td);
         }
+
         huft_free(tl);
         return i;
     }
@@ -805,12 +854,15 @@ int ccUngzip::inflate_block(int* e)
     if (t == 2) {
         return inflate_dynamic();
     }
+
     if (t == 0) {
         return inflate_stored();
     }
+
     if (t == 1) {
         return inflate_fixed();
     }
+
     return 2;
 }
 
@@ -829,10 +881,12 @@ int ccUngzip::inflate()
         if (wb->CheckCancelWriteBlock()) {
             return -1;
         }
+
         hufts = 0;
         if ((r = inflate_block(&e)) != 0) {
             return r;
         }
+
         if (hufts > h) {
             h = hufts;
         }

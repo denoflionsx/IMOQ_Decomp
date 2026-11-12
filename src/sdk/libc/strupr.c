@@ -9,7 +9,9 @@ char* strupr(char* a)
         if (islower(*a)) {
             *a = toupper(*a);
         }
+
         ++a;
     }
+
     return ret;
 }

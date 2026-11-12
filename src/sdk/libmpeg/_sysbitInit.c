@@ -27,8 +27,10 @@ void _sysbitFlush(SysBit* bit, int n)
         if (bit->ptr >= bit->ring_end) {
             bit->ptr = bit->ring_start;
         }
+
         bit->bits += 8;
     }
+
     bit->position += n;
 }
 
@@ -57,6 +59,7 @@ void _sysbitJump(SysBit* bit, int n)
     if (bit->ptr >= bit->ring_end) {
         bit->ptr -= bit->ring_size;
     }
+
     _sysbitFlush(bit, 0);
 }
 
@@ -67,5 +70,6 @@ unsigned char* _sysbitPtr(SysBit* bit, int n)
     if (ptr >= bit->ring_end) {
         ptr -= bit->ring_size;
     }
+
     return ptr;
 }

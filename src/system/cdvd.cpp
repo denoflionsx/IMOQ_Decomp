@@ -14,8 +14,10 @@ void ccCdInit()
     sceCdMmode(2);
     while (!sceSifRebootIop("cdrom0:\\IOPRP243.IMG;1")) {
     }
+
     while (!sceSifSyncIop()) {
     }
+
     sceSifInitRpc(0);
     sceCdInit(0);
     sceCdMmode(2);
@@ -26,16 +28,22 @@ void ccCdInit()
     ccCd->cdMode.datapattern = 0;
     while (!sceCdSearchFile(&ccCd->fpSound, "\\DATA\\SNDDATA.BIN;1")) {
     }
+
     while (!sceCdSearchFile(&ccCd->fpData, "\\DATA\\DATA.BIN;1")) {
     }
+
     while (!sceCdSearchFile(&ccCd->fpStream[0], "\\STREAM\\STRCMN.BIN;1")) {
     }
+
     while (!sceCdSearchFile(&ccCd->fpStreamP[0], "\\STREAM\\STRCMNE.BIN;1")) {
     }
+
     while (!sceCdSearchFile(&ccCd->fpStream[1], "\\STREAM\\STR1.BIN;1")) {
     }
+
     while (!sceCdSearchFile(&ccCd->fpStreamP[1], "\\STREAM\\STR1E.BIN;1")) {
     }
+
     sceSifInitRpc(0);
     sceSifInitIopHeap();
     iop_buf = (unsigned int)sceSifAllocIopHeap(0x20000);
@@ -61,11 +69,14 @@ int ccCdvd::Read2(unsigned int lsn, unsigned int sectSize, void* buf)
         while (sceCdDiskReady(1) != 2) {
             ccBreathThread(1);
         }
+
         while (!sceCdRead(lsn, sectSize, buf, &ccCd->cdMode)) {
             ccBreathThread(1);
         }
+
         while (sceCdSync(1)) {
         }
+
         err = sceCdGetError();
     } while (err);
     return 1;
@@ -96,10 +107,12 @@ int ccCdStRead(unsigned int sectSize, void* buf, unsigned int breath, unsigned i
         if (status != 1) {
             break;
         }
+
         if (breath) {
             ccBreathThread(breath);
         }
     }
+
     for (;;) {
         ret = sceCdStRead(sectSize, (unsigned int*)buf, 1, &err);
         if (ret == sectSize) {
@@ -117,11 +130,13 @@ int ccCdStRead(unsigned int sectSize, void* buf, unsigned int breath, unsigned i
                 return 1;
             }
         }
+
         while (!sceCdStStop()) {
             if (breath) {
                 ccBreathThread(breath);
             }
         }
+
         while (!sceCdStStart(readlsn, &cdMode)) {
             if (breath) {
                 ccBreathThread(breath);
@@ -147,12 +162,14 @@ void ccCdvd::StStart(unsigned int lsn)
         if (ret == 1) {
             break;
         }
+
         ccBreathThread(1);
         errCnt++;
         if (errCnt > 300) {
             errCnt = 0;
         }
     }
+
     readlsn = lsn;
 }
 

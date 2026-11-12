@@ -123,6 +123,7 @@ static void ccDestEnemyC(ccEntryObj* obj)
     if (wc) {
         delete wc;
     }
+
     dc = gw->dc;
     if (dc) {
         delete dc;
@@ -156,6 +157,7 @@ ccEnemyC::ccEnemyC(ccEntry* ent)
         eneType = 3;
         break;
     }
+
     wc = 0;
     switch (eneType) {
     case 0:
@@ -171,6 +173,7 @@ ccEnemyC::ccEnemyC(ccEntry* ent)
         wc = new ccEnemyWeaponCtrl(2, ecs1WpInfo, this);
         break;
     }
+
     dc = 0;
     switch (eneType) {
     case 1:
@@ -180,6 +183,7 @@ ccEnemyC::ccEnemyC(ccEntry* ent)
         dc = new ccEnemyDustCtrl(4, ecs1DustInfo, this);
         break;
     }
+
     destFunc = ccDestEnemyC;
 }
 
@@ -231,6 +235,7 @@ void ccEnemyC::action()
         if (actCnt == 0) {
             anmNum = (ccRand() & 1) + 8;
         }
+
         if (anmFlag) {
             actionFlag = 1;
         }
@@ -244,6 +249,7 @@ void ccEnemyC::action()
     case 9:
         break;
     }
+
     switch (eneType) {
     case 0:
     case 1:
@@ -254,6 +260,7 @@ void ccEnemyC::action()
         moveECS();
         break;
     }
+
     if (anmNum == 7) {
         moveFlag = 1;
     }
@@ -284,6 +291,7 @@ void ccEnemyC::moveEC()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+
         struct zzS4_0 {
             int a;
         };
@@ -522,6 +530,7 @@ void ccEnemyC::moveECS()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+
         enum {
             zzE2_0 = 1
         };
@@ -704,6 +713,7 @@ void ccEnemyC::moveECS()
         if (actCnt == 0) {
             ccSeOn3D(0xB3, pos);
         }
+
         actEscape(2, 1.8f);
         break;
     case 4:
@@ -730,21 +740,26 @@ void ccEnemyC::moveECS()
                     driftAngle = dirc[2] - ldirc;
                 }
             }
+
             if (driftAngle > 3.1415927f) {
                 driftAngle -= 6.2831855f;
             }
+
             if (driftAngle < -3.1415927f) {
                 driftAngle += 6.2831855f;
             }
         }
+
         ldirc = driftAngle;
         actMove(dirc[2], 0.0f, ldirc, 0.1f, 0.0f, 0.1f, 0.0f);
         if (actCnt == 0) {
             ccSeOn3D(0xB3, pos);
         }
+
         if (!(actCnt & 7)) {
             ccSeOn3D(0x24, pos);
         }
+
         if (speed < 5.0f) {
             speed = 0.0f;
             actNum = 0;
@@ -776,9 +791,11 @@ void ccEnemyC::exclusive()
     if (wc) {
         wc->ctrl(this);
     }
+
     if (dc) {
         dc->ctrl(this, 0);
     }
+
     switch (eneType) {
     case 3:
         if (actNum == 5 && (actCnt & 1)) {

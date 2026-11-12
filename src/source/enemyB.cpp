@@ -105,6 +105,7 @@ static void ccDestEnemyB(ccEntryObj* obj)
     if (wc) {
         delete wc;
     }
+
     dc = gw->dc;
     if (dc) {
         delete dc;
@@ -141,6 +142,7 @@ ccEnemyB::ccEnemyB(ccEntry* ent)
         eneType = 3;
         break;
     }
+
     wc = 0;
     switch (eneType) {
     case 0:
@@ -156,6 +158,7 @@ ccEnemyB::ccEnemyB(ccEntry* ent)
         wc = new ccEnemyWeaponCtrl(6, ebk1WpInfo, this);
         break;
     }
+
     dc = 0;
     switch (eneType) {
     case 1:
@@ -168,6 +171,7 @@ ccEnemyB::ccEnemyB(ccEntry* ent)
         dc = new ccEnemyDustCtrl(3, ebk1DustInfo, this);
         break;
     }
+
     destFunc = ccDestEnemyB;
 }
 
@@ -219,6 +223,7 @@ void ccEnemyB::action()
         if (actCnt == 0) {
             anmNum = (ccRand() & 1) + 8;
         }
+
         if (anmFlag) {
             actionFlag = 1;
         }
@@ -232,6 +237,7 @@ void ccEnemyB::action()
     case 9:
         break;
     }
+
     moveEB();
     if (anmNum == 7) {
         moveFlag = 1;
@@ -263,6 +269,7 @@ void ccEnemyB::moveEB()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+
         struct zzS3_0 {
             int a;
         };
@@ -275,6 +282,7 @@ void ccEnemyB::moveEB()
         if (targetFlag) {
             {
             }
+
             struct zzS2_0 {
                 int a;
             };
@@ -323,6 +331,7 @@ void ccEnemyB::exclusive()
     if (wc) {
         wc->ctrl(this);
     }
+
     if (dc) {
         dc->ctrl(this, 0);
     }
@@ -333,6 +342,7 @@ void ccEnemyB::note(ccAnmNote* note)
     if (wc) {
         wc->note(this, note);
     }
+
     switch (note->event) {
     case 1:
     case 2:

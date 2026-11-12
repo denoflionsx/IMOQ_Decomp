@@ -414,18 +414,21 @@ inline void ccLightGrp::DelGrp(ccLight* light)
     if (!light->grpRoot || light->grpRoot != this) {
         return;
     }
+
     if (light->next) {
         light->next->before = light->before;
     }
     else {
         end = light->before;
     }
+
     if (light->before) {
         light->before->next = light->next;
     }
     else {
         begin = light->next;
     }
+
     light->grpRoot = 0;
     light->before = 0;
     light->next = 0;
@@ -454,6 +457,7 @@ inline void ccDistantLight::CalcDirc()
                 _SetLWMatrix();
             }
         }
+
         sceVu0ApplyMatrix(dirc, lwMatrix, lightVector);
         matCalcSW = 0;
     }

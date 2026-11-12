@@ -95,6 +95,7 @@ public:
         if (--time <= 0) {
             return 1;
         }
+
         return 0;
     }
     void Setup(int py, int ph)
@@ -187,6 +188,7 @@ public:
             if (!(ccs->ctrl & 1)) {
                 Move();
             }
+
             MakePacket();
         }
     }
@@ -287,13 +289,16 @@ public:
                     }
                 }
             }
+
             a = fadeAlpha0 + ((fadeTime * fadeAlpha1) >> 12);
             if (a > 255) {
                 a = 255;
             }
+
             if (a < 0) {
                 a = 0;
             }
+
             color = (color & 0xFFFFFF) + (a << 24);
             MakePacket(GetLayer());
             break;
@@ -346,6 +351,7 @@ public:
             DeleteFade(fdpn);
             fdpn = -1;
         }
+
         flag = 0;
     }
     void Entry(unsigned int t, int c0, int c1)
@@ -399,6 +405,7 @@ public:
             ofs *= 2.0f;
             block *= 2;
         }
+
         flag = 2;
     }
     void Ctrl()
@@ -410,8 +417,10 @@ public:
             for (i = flag - 1; i >= 0; i--) {
                 bs[i].color = (alpha << 24) + (bs[i].color & 0xFFFFFF);
             }
+
             alphaFadeTime--;
         }
+
         for (i = flag - 1; i >= 0; i--) {
             bs[i].MakePacket(layer);
         }
@@ -456,6 +465,7 @@ public:
             if (game->status == 2 || game->status == 7) {
                 goto none;
             }
+
             layer = new ccLayer(101, 0);
             mask = new ccMask(128, 0);
             SetLayer(mask, layer);
@@ -556,10 +566,12 @@ public:
 
         ccs = stream;
         tbl = table;
+
         // Retail leaves it uninitialized for a null name
         if (table->name) {
             c = (ccCoord*)ccs->GetSubstAdrsF(table->name, 1);
         }
+
         coord = c;
     }
     ccCoord* SetObj(unsigned int eventNum);
@@ -675,6 +687,7 @@ public:
             next = pt->next;
             delete (ccPartCreate*)pt;
         }
+
         for (pt = root.next; pt != &root; pt = next) {
             next = pt->next;
             delete (ccStrPart*)pt;
@@ -691,6 +704,7 @@ public:
                 delete (ccPartCreate*)pt;
             }
         }
+
         for (pt = root.next; pt != &root; pt = next) {
             next = pt->next;
             if (((ccStrPart*)pt)->Ctrl()) {
@@ -885,6 +899,7 @@ static inline ccAnmNote* GetEventExNote(unsigned int& param)
         param = eventExNoteParamTbl[eventExNum];
         return &eventExNoteTbl[eventExNum];
     }
+
     param = 0;
     return 0;
 }
@@ -909,6 +924,7 @@ static inline ccStream* GetSceneStream(const char* name)
         ccsName[len + 1] = 0;
         stream = ccStream::GetCCSAdrs(ccsName);
     }
+
     return stream;
 }
 
@@ -952,6 +968,7 @@ ccCoord* ccEventObj::SetObj(unsigned int eventNum)
             }
         } while (eventNum > l_tbl->eventNum);
     }
+
     return 0;
 
 found:
@@ -959,6 +976,7 @@ found:
     if (l_tbl->name) {
         c = (ccCoord*)ccs->GetSubstAdrsF(l_tbl->name, 1);
     }
+
     coord = c;
     tbl = l_tbl;
     return coord;
@@ -999,6 +1017,7 @@ static void ccSetStreamDemoNote(ccAnmNote* anmNote)
         eventMsg = anmNote->param;
         break;
     }
+
     ccSndStreamSE(anmNote);
 }
 
@@ -1091,9 +1110,11 @@ static void Func_str8000(ccTscb* tscb)
                 fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
             }
         }
+
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+
     tscb->Breath(1);
     delete ectrl;
     ccDeleteThread(tscb);
@@ -1159,9 +1180,11 @@ static void Func_str8800(ccTscb* tscb)
                 break;
             }
         }
+
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+
     tscb->Breath(1);
     delete ectrl;
     ccDeleteThread(tscb);
@@ -1232,9 +1255,11 @@ static void Func_str9001(ccTscb* tscb)
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             Func_str9001sub(eventExNoteParam, ectrl, ccs);
         }
+
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+
     tscb->Breath(1);
     delete ectrl;
     ccDeleteThread(tscb);
@@ -1307,9 +1332,11 @@ static void Func_str9000(ccTscb* tscb)
             }
             }
         }
+
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+
     tscb->Breath(1);
     view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
     delete ectrl;
@@ -1361,9 +1388,11 @@ static void Func_str7100(ccTscb* tscb)
                 break;
             }
         }
+
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+
     tscb->Breath(1);
     delete ectrl;
     ccDeleteThread(tscb);
@@ -1422,6 +1451,7 @@ static void Func_str0001(ccTscb* tscb)
                 break;
             }
         }
+
         // Written out on purpose instead of ectrl->Ctrl()
         ectrl->bs->Ctrl();
         ectrl->fd->Ctrl();
@@ -1431,8 +1461,10 @@ static void Func_str0001(ccTscb* tscb)
         if (ectrl->bsn) {
             ectrl->bsn->Ctrl();
         }
+
         tscb->Breath(1);
     }
+
     bs->flag = 0;
     bs->execTime = 0;
     bs->fadeTime = 0;
@@ -1469,9 +1501,11 @@ static void Func_str0150(ccTscb* tscb)
                 break;
             }
         }
+
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+
     tscb->Breath(1);
     delete ectrl;
     ccDeleteThread(tscb);
@@ -1544,9 +1578,11 @@ static void Func_str0300(ccTscb* tscb)
                 break;
             }
         }
+
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+
     bs->SetFlag(0);
     bs->execTime = 0;
     bs->fadeTime = 0;
@@ -1578,6 +1614,7 @@ static void Func_str0240(ccTscb* tscb)
     if (strEffLayer) {
         strEffLayer->view = ccs->defaultLayer->view;
     }
+
     hitRotCnt = 0;
     ectrl = new ccStrEffectCtrl(ccs);
     rn = ectrl->rn;
@@ -1603,9 +1640,11 @@ static void Func_str0240(ccTscb* tscb)
                 break;
             }
         }
+
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+
     tscb->Breath(1);
     delete ectrl;
     ccDeleteThread(tscb);
@@ -1628,6 +1667,7 @@ static void Func_str0250(ccTscb* tscb)
     if (strEffLayer) {
         strEffLayer->view = ccs->defaultLayer->view;
     }
+
     ectrl = new ccStrEffectCtrl(ccs);
     rn = ectrl->rn;
     fd = ectrl->fd;
@@ -1690,9 +1730,11 @@ static void Func_str0250(ccTscb* tscb)
                 break;
             }
         }
+
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+
     bs->flag = 0;
     bs->execTime = 0;
     bs->fadeTime = 0;
@@ -1707,6 +1749,7 @@ static void Func_str0570(ccTscb* tscb)
     if (strEffLayer) {
         strEffLayer->view = ccs->defaultLayer->view;
     }
+
     ccStrEffectCtrl* ectrl = new ccStrEffectCtrl(ccs);
     ccRasterNoizeSDM_sc* rn = ectrl->rn;
     ccScFade_sc* fd = ectrl->fd;
@@ -1719,9 +1762,11 @@ static void Func_str0570(ccTscb* tscb)
         if (ccs->frameNow == 1455) {
             fd->Entry(10, 0x80FFFFFF, 0xFFFFFF);
         }
+
         if (ccs->frameNow == 1470) {
             fd->Clear();
         }
+
         while ((eventExNote = GetEventExNote(eventExNoteParam))) {
             switch (eventExNoteParam) {
             case 15:
@@ -1775,6 +1820,7 @@ static void Func_str0570(ccTscb* tscb)
                 break;
             }
         }
+
         // Written out on purpose instead of ectrl->Ctrl()
         ectrl->bs->Ctrl();
         ectrl->fd->Ctrl();
@@ -1784,8 +1830,10 @@ static void Func_str0570(ccTscb* tscb)
         if (ectrl->bsn) {
             ectrl->bsn->Ctrl();
         }
+
         tscb->Breath(1);
     }
+
     bs->flag = 0;
     bs->execTime = 0;
     bs->fadeTime = 0;
@@ -1820,6 +1868,7 @@ int ccObjPart0580::Ctrl()
     if (!obj.CheckBoundingBox()) {
         return 1;
     }
+
     obj.Draw(1.0f);
     return 0;
 }
@@ -1888,10 +1937,12 @@ int ccObjPartCreate0580::Ctrl()
             ccSys->spadAdrs = (unsigned int)s;
         }
     }
+
     time++;
     if (time < timeEnd) {
         return 0;
     }
+
     return 1;
 }
 
@@ -1905,6 +1956,7 @@ int ccEffPart0580::Ctrl()
     if (tr < 0.01f) {
         return 1;
     }
+
     eff.transparency = tr;
     eff.scaleX = xscale;
     eff.scaleY = yscale;
@@ -1957,6 +2009,7 @@ void ccEffPart0580::Create(ccStrPartGrp* grp, ccEffChunk* chunk, ccCoord* coord,
             pt->patNum = chunk->patNum;
             pt->eff.color = param->color;
         }
+
         ccSys->spadAdrs = (unsigned int)s;
     }
 }
@@ -2089,13 +2142,16 @@ static void Func_str0580(ccTscb* tscb)
         if (res.num != 4) {
             ccHalt();
         }
+
         for (i = 0; i < 4; i++) {
             rockChunk[i] = (ccObjChunk*)res.tbl[i].adrs;
         }
+
         if (res.tbl != 0) {
             delete[] res.tbl;
         }
     }
+
     ccs->defaultLayer->view->divZ = 2000.0f;
     ccEventObj* evobj = new ccEventObj(ccs, &eventObjTbl_0580[0]);
     ccStrPartGrp* part = new ccStrPartGrp;
@@ -2135,6 +2191,7 @@ static void Func_str0580(ccTscb* tscb)
             bs->flag = 2;
             break;
         }
+
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             if (eventExNoteParam >= 500 && eventExNoteParam < 611) {
                 if (evobj->SetObj(eventExNoteParam)) {
@@ -2191,8 +2248,10 @@ static void Func_str0580(ccTscb* tscb)
                 }
             }
         }
+
         ccLayer::active = ccs->defaultLayer;
         part->Ctrl();
+
         // Written out on purpose instead of ectrl->Ctrl()
         ectrl->bs->Ctrl();
         ectrl->fd->Ctrl();
@@ -2202,8 +2261,10 @@ static void Func_str0580(ccTscb* tscb)
         if (ectrl->bsn) {
             ectrl->bsn->Ctrl();
         }
+
         tscb->Breath(1);
     }
+
     eventExTscb2 = tscb;
     bs->flag = 0;
     bs->execTime = 0;
@@ -2216,10 +2277,12 @@ static void Func_str0580(ccTscb* tscb)
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+
     for (int i = 0; i < 3; i++) {
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+
     delete ectrl;
     ccDeleteThread(tscb);
 }
@@ -2270,6 +2333,7 @@ static void Func_str0581(ccTscb* tscb)
         case 2:
             break;
         }
+
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             if (eventExNoteParam >= 600 && eventExNoteParam < 611) {
                 if (evobj->SetObj(eventExNoteParam)) {
@@ -2343,8 +2407,10 @@ static void Func_str0581(ccTscb* tscb)
                 }
             }
         }
+
         ccLayer::active = ccs->defaultLayer;
         part->Ctrl();
+
         // Written out on purpose instead of ectrl->Ctrl(); keep CtrlRn
         ectrl->bs->Ctrl();
         ectrl->fd->Ctrl();
@@ -2354,8 +2420,10 @@ static void Func_str0581(ccTscb* tscb)
         if (ectrl->bsn) {
             ectrl->bsn->Ctrl();
         }
+
         tscb->Breath(1);
     }
+
     bs->flag = 0;
     bs->execTime = 0;
     bs->fadeTime = 0;
@@ -2397,9 +2465,11 @@ static void Func_str0090(ccTscb* tscb)
                 break;
             }
         }
+
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+
     bs->flag = 0;
     bs->execTime = 0;
     bs->fadeTime = 0;
@@ -2422,6 +2492,7 @@ static void Func_str0301(ccTscb* tscb)
     if (strEffLayer) {
         strEffLayer->view = ccs->defaultLayer->view;
     }
+
     ectrl = new ccStrEffectCtrl(ccs);
     fd = ectrl->fd;
     while (tscb->param[1] == 0 && (ccs->state & 0x40)) {
@@ -2436,9 +2507,11 @@ static void Func_str0301(ccTscb* tscb)
                 break;
             }
         }
+
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+
     tscb->Breath(1);
     delete ectrl;
     ccDeleteThread(tscb);
@@ -2458,6 +2531,7 @@ static void Func_str0350(ccTscb* tscb)
     if (strEffLayer != 0) {
         strEffLayer->view = ccs->defaultLayer->view;
     }
+
     ectrl = new ccStrEffectCtrl(ccs);
     fd = ectrl->fd;
     ccs->drawEnv->SetFog(1000.0f, 7500.0f, 0.0f, 85.0f, 0x144870);
@@ -2471,9 +2545,11 @@ static void Func_str0350(ccTscb* tscb)
                 break;
             }
         }
+
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+
     tscb->Breath(1);
     delete ectrl;
     ccDeleteThread(tscb);
@@ -2495,6 +2571,7 @@ static void Func_str0305(ccTscb* tscb)
     if (strEffLayer) {
         strEffLayer->view = ccs->defaultLayer->view;
     }
+
     ectrl = new ccStrEffectCtrl(ccs);
     rn = ectrl->rn;
     fd = ectrl->fd;
@@ -2519,9 +2596,11 @@ static void Func_str0305(ccTscb* tscb)
                 break;
             }
         }
+
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+
     tscb->Breath(1);
     delete ectrl;
     ccDeleteThread(tscb);
@@ -2586,9 +2665,11 @@ static void Func_str0110(ccTscb* tscb)
                 break;
             }
         }
+
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+
     bs->SetFlag(0);
     bs->execTime = 0;
     bs->fadeTime = 0;
@@ -2687,9 +2768,11 @@ static void Func_str0120(ccTscb* tscb)
                 break;
             }
         }
+
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+
     bs->SetFlag(0);
     bs->execTime = 0;
     bs->fadeTime = 0;
@@ -2725,9 +2808,11 @@ static void Func_str0130(ccTscb* tscb)
                 break;
             }
         }
+
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+
     bs->flag = 0;
     bs->execTime = 0;
     bs->fadeTime = 0;
@@ -2778,9 +2863,11 @@ static void Func_str0610(ccTscb* tscb)
                 break;
             }
         }
+
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+
     tscb->Breath(1);
     delete ectrl;
     ccDeleteThread(tscb);
@@ -2843,6 +2930,7 @@ void ccSetStreamDemoThread(ccStream* ccs)
         eventExTscb2->param[1] = 2;
         eventExTscb2 = 0;
     }
+
     eventExNum = 0;
     eventMsg = -2;
     vecWorkCnt = 0;
@@ -2851,6 +2939,7 @@ void ccSetStreamDemoThread(ccStream* ccs)
     if (ccsName[sl] == 'p') {
         ccsName[sl] = 0;
     }
+
     if (ccsName[3] == '7' && ccsName[4] >= '0' && ccsName[4] < '5') {
         // Retail writes index 5 twice
         ccsName[5] = '1';
@@ -2869,17 +2958,21 @@ void ccSetStreamDemoThread(ccStream* ccs)
             ccsName[6] = '0';
         }
     }
+
     ccs->funcNoteProcess = ccSetStreamDemoNote;
     funcTbl = StreamDemoFuncTbl;
     for (;;) {
         if (!funcTbl->ccsName[0]) {
             return;
         }
+
         if (!strcmp(funcTbl->ccsName, ccsName)) {
             break;
         }
+
         funcTbl++;
     }
+
     if (funcTbl->func) {
         SetDemoThreadName(eventExTscb = ccStartThread((void (*)(void*))funcTbl->func, 96, 2048), funcTbl);
         eventExTscb->param[0] = (int)ccs;

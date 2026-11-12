@@ -41,6 +41,7 @@ void sceIpuStopDMA(sceIpuDmaEnv* env)
     env->d4chcr = *D4_CHCR;
     while (*IPU_CTRL & 0xF0) {
     }
+
     setD3_CHCR(0);
     env->d3madr = *D3_MADR;
     env->d3qwc = *D3_QWC;
@@ -54,6 +55,7 @@ void sceIpuRestartDMA(sceIpuDmaEnv* env)
     unsigned int bp = env->ipubp;
     int bitOffset = bp & 0x7F;
     int buffered = ((bp >> 16) & 3) + ((bp >> 8) & 15);
+
     // Rewind by the quadwords still buffered in the IPU
     int madr = env->d4madr - buffered * 16;
     int qwc = env->d4qwc + buffered;
@@ -63,11 +65,14 @@ void sceIpuRestartDMA(sceIpuDmaEnv* env)
         *D3_QWC = env->d3qwc;
         setD3_CHCR(env->d3chcr | 0x100);
     }
+
     while ((int)*IPU_CTRL < 0) {
     }
+
     *IPU_CMD = bitOffset;
     while ((int)*IPU_CTRL < 0) {
     }
+
     if (madr) {
         if (qwc) {
             *D4_MADR = madr;
@@ -86,11 +91,13 @@ int sceIpuSync(int mode, int timeout)
     case 0:
         while ((int)*IPU_CTRL < 0) {
         }
+
         result = 0;
         break;
     case 1:
         result = *IPU_CTRL >> 31;
         break;
     }
+
     return result;
 }

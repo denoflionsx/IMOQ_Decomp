@@ -45,13 +45,16 @@ double __pack_d(fp_number_type* src)
             else {
                 fraction += 0x7F;
             }
+
             if (fraction >= (1ULL << 61)) {
                 fraction >>= 1;
                 exp++;
             }
+
             fraction >>= 8;
         }
     }
+
     result.bits.fraction = fraction;
     result.bits.exp = exp;
     result.bits.sign = sign;
