@@ -223,7 +223,8 @@ segments:
   - [0x1cf1b0, cpp, source/sobj]
   - [0x1cfcbc, pad, pad_1CFCBC]
   - [0x1cfcc0, cpp, source/tobj]
-  - [0x1d1000, data, source/LvUpPar]
+  - {start: 0x1d1000, type: data, name: source/LvUpPar, linker_entry: false}
+  - {start: auto, type: o, name: src/source/LvUpPar.cpp, section: .data, linker_section_order: .data}
   - [0x1d1290, .data, source/area01]
   - [0x1d1400, .data, source/area02]
   - [0x1d1600, .data, source/area03]
@@ -333,8 +334,10 @@ segments:
   - {start: auto, type: o, name: src/source/setbl.cpp, section: .data, linker_section_order: .data}
   - {start: 0x23a0d0, type: data, name: source/equiptbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/equiptbl.cpp, section: .data, linker_section_order: .data}
-  - [0x2474c0, data, source/charitem]
-  - [0x247850, data, source/shoplist]
+  - {start: 0x2474c0, type: data, name: source/charitem, linker_entry: false}
+  - {start: auto, type: o, name: src/source/charitem.cpp, section: .data, linker_section_order: .data}
+  - {start: 0x247850, type: data, name: source/shoplist, linker_entry: false}
+  - {start: auto, type: o, name: src/source/shoplist.cpp, section: .data, linker_section_order: .data}
   - {start: 0x247e70, type: data, name: source/itemlist, linker_entry: false}
   - {start: auto, type: o, name: src/source/itemlist.cpp, section: .data, linker_section_order: .data}
   - [0x2505a0, .data, source/gameover]

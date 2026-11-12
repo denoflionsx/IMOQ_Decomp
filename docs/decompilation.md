@@ -3694,9 +3694,9 @@ Three effect-generator words formerly read as references into
 Their `MIPS_NONE` annotations preserve these numeric fields without exporting
 the unrelated private item array.
 
-Ten further data-only units define their tables in C++: `setbl`, `itemlist`,
-`navitbl`, `enelist` and `efftblB` in GCMN, and `ptcltbl`, `sndtbl`, `evWav1`,
-`evWav2` and `tradelst` in main. Each keeps the retail DWARF's declaration order,
+Thirteen further data-only units define their tables in C++: `setbl`, `itemlist`,
+`navitbl`, `enelist`, `efftblB`, `shoplist`, `charitem` and `LvUpPar` in GCMN, and
+`ptcltbl`, `sndtbl`, `evWav1`, `evWav2` and `tradelst` in main. Each keeps the retail DWARF's declaration order,
 names, linkage and types, with the record classes defined in the unit. Pointers are
 symbolic: a pointer into a two-dimensional table names its element (`sqVoltypeA[0]`).
 Bitfields pack from the low bit within storage units of their declared type, as in
