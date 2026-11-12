@@ -3779,6 +3779,22 @@ trailing NULs only where the next object's retail address needs them (MWCC align
 literals of 16 bytes or more to 16, shorter ones to 8). `effect2`'s 58 literal
 fallbacks were left from before its functions compiled and are gone.
 
+Four units keep literal fallbacks because retail created a literal earlier than any
+compiled use. MWCC numbers and places a literal when it generates code that uses it; an
+inline function that is never called creates none.
+- `bosseff`: retail numbers `"particle"` and `"EFF_x011"` (`lit1514`, `lit1515`) before
+  `ccEffSamonRing::SetModel`'s literals, and `"OBJ_ex31les0"` (`lit3866`) near
+  `ccBossEffStarDustFlash`, though their compiled first users come later. Keeping the
+  first 44 fallbacks and `lit3866` would suffice; the other 36 only hold their
+  literals' places.
+- `strdemo`: retail creates `""` (`lit2153`) while compiling `Func_str8000`, whose code
+  never references it; `StreamDemoFuncTbl` and the scripts' fog lists reuse it. Both
+  fallbacks are needed together.
+- `runtime`: `std::exception`'s vtable points at `lit196`'s RTTI record, so retail
+  compiled the class with RTTI. `-RTTI on` makes MWCC emit the record and name, but last
+  in the unit and with different code.
+- `menu`: two `"/"` literals (see the FAKEMATCH on `lit3233`).
+
 `source/sdmng.cpp` links all 78 native functions; `NextProccess` keeps its
 zero-selection branch pair with a labeled `FAKEMATCH` dead store. The
 memory-card manager and save-menu callers agree on the slot information,
