@@ -303,7 +303,7 @@ GCC_AS_VERSIONS = {
     'sdk/atanf': '2.9-991111',
     'sdk/floor': '2.9',
     'sdk/__kernel_sin': '2.9',
-    'sdk/__ieee754_fmodf': '2.9',
+    'sdk/__ieee754_fmodf': '2.9-991111',
     'sdk/scalbn': '2.9',
     'sdk/sceDevVif0Reset': '2.96',
     'sdk/sin': '2.9',

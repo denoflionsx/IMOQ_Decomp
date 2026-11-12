@@ -115,18 +115,10 @@ int __ieee754_rem_pio2(double x, double* y)
         y[0] = y[1] = x - x;
         return 0;
     }
-    do {
-        ieee_double_shape_type u;
-        u.value = x;
-        low = u.parts.lsw;
-    } while (0);
-    {
-        ieee_double_shape_type u;
-        u.parts.lsw = low;
-        e0 = (int)((ix >> 20) - 1046);
-        u.parts.msw = ix - ((int)e0 << 20);
-        z = u.value;
-    }
+    GET_LOW_WORD(low, x);
+    SET_LOW_WORD(z, low);
+    e0 = (int)((ix >> 20) - 1046);
+    SET_HIGH_WORD(z, ix - ((int)e0 << 20));
     // Split the scaled argument into three base-2^24 chunks.
     for (i = 0; i < 2; i++) {
         tx[i] = (double)((int)(z));

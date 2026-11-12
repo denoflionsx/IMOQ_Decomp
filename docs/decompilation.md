@@ -1635,14 +1635,14 @@ itself remains asynchronous. Restored C GS register records mirror the existing
 C++ declarations. The timeout string is owned by this unit's compiled rodata,
 and scratchpad DMA addresses retain the retail low-address mask and SPR flag.
 
-`sdk/sceGsSetDefLoadImage.c` is an unlinked draft. The pixel-format switch
+`sdk/sceGsSetDefLoadImage.c` matches with EE GCC 2.9. The pixel-format switch
 computes quadword counts for 32-, 24-, 16-, 8-, and 4-bit transfers;
 unsupported formats retain the retail zero count. The initializer uses typed
 GIF tag fields and GS register packing macros, then synchronizes before
-returning the six-quadword packet size. EE GCC 2.9 recovers the operation
-sequence, but short-parameter conversion, register allocation, and tag-store
-scheduling remain unresolved. The switch table and size-error string remain
-owned by extracted assembly rodata.
+returning the six-quadword packet size. Writing the packet in memory order,
+the image tag last and each address after its register value, fixes
+short-parameter conversion order, register allocation, and tag-store
+scheduling. The switch table and size-error string link from C.
 
 `sdk/strchr.c` is an unlinked draft. It broadcasts the requested unsigned
 byte, checks aligned 16-byte packed or 8-byte scalar blocks for zero bytes and
@@ -1826,16 +1826,15 @@ allocation; the second display FBP is assigned before the first draw FBP.
 The existing integer API is retained, but retail leaves its return value
 unspecified. Compiler-only code matches without fallbacks.
 
-`sdk/__ieee754_fmodf.c` is an unlinked EE GCC 2.96 draft compared with the
-2.9 assembler. Typed m2c recovers signed-zero selection, exponent extraction,
-shift/subtract reduction, and result normalization. Unlike the general
-[newlib float implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/ef_fmod.c),
-retail rejects zero and subnormal divisors at the first check, omits the general
-nonfinite-input checks, and computes exponents directly. The shared `n` variable
-also supplies the normalization shifts, preserving the integer register allocation.
-An FPU-transfer delay and exponent-instruction ordering remain unresolved. YAML
-and the signed-zero table remain assembly. The Sun notice and Ian Lance Taylor
-conversion attribution are retained.
+`sdk/__ieee754_fmodf.c` matches with EE GCC 2.96 and the `ee-gcc2.9-991111`
+assembler, which preserves the FPU-transfer delay. It follows the
+[newlib float implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/ef_fmod.c)
+with the later `FLT_UWORD_*` classification for an EE float unit without
+denormals or infinities: zero and subnormal divisors are rejected first, the
+nonfinite checks fold away, and the dead subnormal `ilogb` loops still keep
+retail's exponent-instruction ordering. Retail omits the final `x *= one`, but
+the unused `one` remains in the unit's rodata before the signed-zero table.
+The Sun notice and Ian Lance Taylor conversion attribution are retained.
 
 `sdk/sceSifResetIop.c` links the IOP reset, two status queries, and reboot
 command builder from C with EE GCC 2.9. Typed m2c supplies the reset packet,
@@ -2509,20 +2508,16 @@ draft from typed m2c and Sun's
 with its notice preserved. It retains the direct small-input result,
 signed one-step reductions, cancellation-driven second/third corrections,
 nonfinite-input handling, and three base-`2^24` chunks for the kernel
-reducer. The scaled double is reconstructed through both initialized
-union fields, with its low word assigned before its new exponent word.
+reducer. The scaled double is rebuilt with newlib's `GET_LOW_WORD`,
+`SET_LOW_WORD`, and `SET_HIGH_WORD` macros; each macro's full union round trip
+fixes the word masking and scheduling.
 
-EE GCC 2.96 with `-fno-builtin` and the 2.9 assembler reproduces the reduction
-and arithmetic paths apart from literal-pool names, but large-input word
-reconstruction still differs in temporary allocation and scheduling.
-Alternative initialized word-update forms do not resolve the difference.
-
-The two integer tables, ten scalar doubles, and repeated literal pools
-cover 592 bytes ending at `0x00349710`. Their constants retain exact
+EE GCC 2.96 with `-fno-builtin` and the 2.9 assembler matches the unit. The
+two integer tables, ten scalar doubles, and repeated literal pools cover 592
+bytes ending at `0x00349710` and link from C. Their constants retain exact
 hexadecimal encodings. Retail ELF section symbols assign the following
-four-byte `one`, padding, and `Zero` array to the float remainder unit;
-that unused `one` is not added to this draft. Text and data remain
-assembly-linked.
+four-byte `one`, padding, and `Zero` array to the float remainder unit, whose
+rodata now starts there.
 
 `sdk/__umoddi3.c` restores unsigned 64-bit remainder from typed m2c and
 [GCC 2.95.3's libgcc2](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/libgcc2.c),
