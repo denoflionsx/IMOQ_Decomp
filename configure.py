@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Split the retail images and configure Ninja from the Splat layouts."""
 import argparse
+import hashlib
 import json
 import re
 import shlex
@@ -767,7 +768,11 @@ def target_layout(target, basename, entries, linked):
 
 def flat_name(path):
     # LCF file references cannot contain directories.
-    return Path(path).relative_to('build').as_posix().replace('/', '.')
+    name = Path(path).relative_to('build').as_posix().replace('/', '.')
+    # MWLD 2.4 cannot open an object whose name is longer than 63 characters.
+    if len(name) > 63:
+        name = 'h' + hashlib.sha1(name.encode()).hexdigest()[:8] + '.' + name[-53:]
+    return name
 
 
 def build_link(ninja, layouts):

@@ -2162,7 +2162,7 @@ identify the following 56 bytes (`one` and `C1` through `C6`) as the next cosine
 object's static constants, distinct from its later literal pool. They remain
 assembly-owned by `sdk/__kernel_cos_constants`, outside this unit's C data.
 
-`sdk/sceVu0ApplyMatrix.c` is an unlinked draft of all 42 VU0 library
+`sdk/sceVu0ApplyMatrix.c` reconstructs all 42 VU0 library
 functions, starting from individually generated typed m2c. Interfaces
 follow `libvu0.h` and the
 [SDK declarations](https://github.com/parappadev/parappa2/blob/main/include/rtl/ee/libvu0.h);
@@ -2195,8 +2195,15 @@ internal branch labels in the axis rotations are not separate C functions.
 The sine coefficient vector and the two-quadword VIF0 reset packet retain
 private scope and 16-byte alignment. Their 48 bytes match retail. The
 reset uses volatile VIF0 registers, the COP2 reset primitive, and aligned
-FIFO writes. Both tables remain relocatable in the draft. Text and data
-still link from assembly.
+FIFO writes. The C object owns both tables in its `.data`.
+
+The unit links as a partial C unit: the 25 exact functions come from C and
+the other 17 keep fallbacks. The handwritten `sceVu0RotMatrixX`, `Y` and `Z`
+each have an alternate entry point (`alabel`) that their own first block
+jumps to; the fallback transplant leaves that symbol in the wrong section, so
+these three link as standalone assembly objects between two function groups
+of the C object. MWLD 2.4 cannot open an object whose staged name is longer
+than 63 characters, so `configure.py` shortens longer names with a hash prefix.
 
 `sdk/_set_sreg.c` is an unlinked draft of all sixteen SIF command functions
 from typed m2c. Existing DMA and kernel interfaces provide the surrounding
