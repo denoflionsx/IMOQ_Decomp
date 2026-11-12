@@ -532,10 +532,10 @@ The file also binds three GCMN functions that `particle` calls
 (`ccCheckTarget`, `ccChar::CheckCharAttribute`, and `ccTransPosFW2LW`) until
 main can resolve overlay code.
 
-`gcmn.imports.txt` retains fixed addresses for voicetbl's references to two
-private literals: fellow14's animation name and areab0's light name. These
-bindings still need shared-literal ownership reconstruction; they are not
-evidence of shiftability.
+GCMN has no fixed-address imports. The two former voice-table bindings to
+private fellow14 and areab0 literals were false pointer detections: the words
+are voice-file offsets, as the `VOICE_DATA` fields and sound consumers show.
+The source-owned integer tables retain those offsets without relocations.
 
 GCMN's assembly-owned player BSS exports `plw`, which main resolves through the
 joint link. The 14 HI16/LO16 pairs in retail `.relmain` retain `plw + 0x20` for
@@ -3379,6 +3379,16 @@ label the adjusted table base as an unrelated nearby object. Recover the
 actual table and index from DWARF ownership and the linked address, rather than
 carrying those misleading names into C++. Negative voice-group requests use
 the named per-character voice arrays in GCMN.
+
+`voicetbl` owns 40 `VOICE_DATA` arrays in retail declaration order, using the
+shared type from `seWavTbl.h`. Their 1,108 records contain signed integer byte
+offsets and sizes, including the recorded `-1` sentinels; their 8,864 bytes of
+payload and compiler alignment reproduce the complete data range. Splat had
+mistaken 75 integer words for pointers, including the two formerly imported
+private literals. Native and linked data have no relocations. Configuration
+collects assembly references only from selected link objects, so extraction-only
+files cannot force data exports. `enemyH`'s `ehx1WpInfo` consequently retains
+its recorded static linkage instead of exporting it for a false voice offset.
 
 The stream sound dispatcher reads `STREAMDATA::size` at offset 8 for its two
 control bits, despite the separate `flag` member at offset 14. Water ambience
