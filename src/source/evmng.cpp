@@ -2238,12 +2238,13 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvFlagGrp* eos = (ccEvFlagGrp*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
-                int ig = eos->grp;
+                i = eos->grp;
+                int ig = i;
                 if (ig < 0) {
                     ig = grp;
                 }
                 saveData->eventFlag[ig] |= 0x8000000000000000L;
-                if (eos->grp == -2) {
+                if (i == -2) {
                     saveData->eventFlag[ig] |= 0x4000000000000000L;
                 }
             }
@@ -2289,7 +2290,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 i = 0;
-                while (eos->count >= i++) {
+                while (i++ <= eos->count) {
                     ccBreathThread(1);
                 }
             }
@@ -2319,7 +2320,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     m.str[2] = 0;
                     m.str[3] = 0;
                 }
-                if (eventMng->enablePhase >= 4) {
+                i = EventPhaseOf(eventMng);
+                if (i >= 4) {
                     i = GameStatus(game);
                     if (i == 2 || i == 3) {
                         for (;;) {
@@ -2418,10 +2420,14 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 ccEvMsgData* sm;
                 sm = &(saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50][eos->msg];
                 ccLayer* msgLayer;
-                char* m0 = MessageLineOrNull(sm, 0);
+                char* m0 = ccKanjiStrSeparate(sm->str, 0);
+                if (!*m0) {
+                    m0 = 0;
+                }
                 char* m1 = MessageLineOrNull(sm, 1);
                 char* m2 = MessageLineOrNull(sm, 2);
-                if (eventMng->enablePhase >= 4) {
+                i = EventPhaseOf(eventMng);
+                if (i >= 4) {
                     i = GameStatus(game);
                     if (i == 2 || i == 3) {
                         while (dtMenu->CheckMenuType() != -1 && dtMenu->CheckMenuType() != 7) {
@@ -2503,7 +2509,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 char* m0 = MessageLineOrNull(sm, 0);
                 char* m1 = MessageLineOrNull(sm, 1);
                 char* m2 = MessageLineOrNull(sm, 2);
-                if (eventMng->enablePhase >= 4) {
+                i = EventPhaseOf(eventMng);
+                if (i >= 4) {
                     i = GameStatus(game);
                     if (i == 2 || i == 3) {
                         while (dtMenu->CheckMenuType() != -1 && dtMenu->CheckMenuType() != 7) {
@@ -2967,8 +2974,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     sceVu0CopyVector(cam.vpTarget, dmy->pos);
                     break;
                 }
-                case 2:
                 case 1:
+                case 2:
                     for (int i = 0; i < 16; i++) {
                         ccEvPos* ep = &evPos[i];
                         if (ep->posnum == eos->marker) {
@@ -3057,8 +3064,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     sceVu0CopyVector(pos, dmy->pos);
                     break;
                 }
-                case 2:
                 case 1:
+                case 2:
                     for (int i = 0; i < 16; i++) {
                         ccEvPos* ep = &evPos[i];
                         if (ep->posnum == eos->marker) {
@@ -3153,8 +3160,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     sceVu0CopyVector(cam.vpTarget, dmy->pos);
                     break;
                 }
-                case 2:
                 case 1:
+                case 2:
                     for (int i = 0; i < 16; i++) {
                         ccEvPos* ep = &evPos[i];
                         if (ep->posnum == eos->marker) {
@@ -3726,8 +3733,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                             sceVu0CopyVector(pos, dmy->pos);
                             break;
                         }
-                        case 2:
                         case 1:
+                        case 2:
                             for (int i = 0; i < 16; i++) {
                                 ccEvPos* ep = &evPos[i];
                                 if (ep->posnum == eos->marker) {
@@ -4057,8 +4064,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         sceVu0CopyVector(pos, dmy->pos);
                         break;
                     }
-                    case 2:
                     case 1:
+                    case 2:
                         for (int i = 0; i < 16; i++) {
                             ccEvPos* ep = &evPos[i];
                             if (ep->posnum == eos->marker) {
@@ -4227,8 +4234,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         sceVu0CopyVector(ch->dirc, dmy->rot);
                         break;
                     }
-                    case 2:
                     case 1:
+                    case 2:
                         for (int i = 0; i < 16; i++) {
                             ccEvPos* ep = &evPos[i];
                             if (ep->posnum == eos->marker) {
@@ -4354,8 +4361,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         ch->ai->SetDircZ(RAD2DEG(dmy->rot[2]));
                         break;
                     }
-                    case 2:
                     case 1:
+                    case 2:
                         if (eos->marker >= 0) {
                             for (int i = 0; i < 16; i++) {
                                 ccEvPos* ep = &evPos[i];
@@ -4405,8 +4412,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         ch->ai->SetDircZ(RAD2DEG(dmy->rot[2]));
                         break;
                     }
-                    case 2:
                     case 1:
+                    case 2:
                         for (int i = 0; i < 16; i++) {
                             ccEvPos* ep = &evPos[i];
                             if (ep->posnum == eos->marker) {
@@ -5272,7 +5279,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         break;
                     case 3:
                         ccSeOn(74);
-                        DispInfo(ccKanjiStrSeparate(sm[saveData->eventStatus[24]].str, 0), 0, 0);
+                        sm += saveData->eventStatus[24];
+                        DispInfo(ccKanjiStrSeparate(sm->str, 0), 0, 0);
                         FlashScreen(8, 0x608080ff);
                         SetAffectColor(ch, 0x8080ff, 65);
                         ccBreathThread(5);
@@ -5281,7 +5289,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         break;
                     case 5:
                         ccSeOn(74);
-                        DispInfo(ccKanjiStrSeparate(sm[saveData->eventStatus[24]].str, 0), 0, 0);
+                        sm += saveData->eventStatus[24];
+                        DispInfo(ccKanjiStrSeparate(sm->str, 0), 0, 0);
                         FlashScreen(8, 0x6000ffff);
                         SetAffectColor(ch, 0x40c8ff, 65);
                         ccBreathThread(5);
@@ -5290,7 +5299,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         break;
                     case 7: {
                         ccSeOn(74);
-                        DispInfo(ccKanjiStrSeparate(sm[saveData->eventStatus[24]].str, 0), 0, 0);
+                        sm += saveData->eventStatus[24];
+                        DispInfo(ccKanjiStrSeparate(sm->str, 0), 0, 0);
                         FlashScreen(8, 0x60ffffff);
                         cnt = 1;
                         for (int i = 0; i < 13; i++) {
@@ -5318,7 +5328,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         switch (eos->code) {
                         case 0:
                             ccSeOn(74);
-                            DispInfo(ccKanjiStrSeparate(sm[saveData->eventStatus[24]].str, 0), 0, 0);
+                            sm += saveData->eventStatus[24];
+                            DispInfo(ccKanjiStrSeparate(sm->str, 0), 0, 0);
                             FlashScreen(8, 0x60ffffff);
                             break;
                         case 1:
