@@ -2041,13 +2041,15 @@ function pointers; the full kernel payload and mapping tables remain assembly.
 its shared epilogue. This inferred profile preserves the other seventeen
 native bodies and the unit's data.
 
-`InitTLB32MB` remains guarded. Its handwritten body keeps a persistent counter
-in `t9` across syscall calls; the C
-draft reconstructs that counter as an ordinary local, writes the wired count
-before extended mappings, clears remaining slots in 8 KiB steps, and preserves
-the byte-scaled return value. Counts are signed as in retail. Unlike the
+`InitTLB32MB` is compiled C whose entry counter is an explicit register
+variable in `t9` (`register int i __asm__("$25")`); the syscall wrappers it
+calls leave that register alone. The bound sits in a second local and the
+entry pointer is the loop cursor. The last loop passes
+`0xE0000000 + (j << 13)`; strength reduction computes its start value into
+`t9` itself, so the function returns the first free index scaled by 8 KiB even
+though the source returns `i`. Counts are signed as in retail. Unlike the
 [modern implementation](https://github.com/ps2dev/ps2sdk/blob/master/ee/kernel/src/tlbfunc.c),
-retail updates `NumWiredEntries` and returns the shifted index.
+retail updates `NumWiredEntries` before the extended mappings.
 
 `sdk/sceCdStInit.c` restores the ten streaming entry points with EE GCC 2.9.
 Typed m2c restores the command buffer's 20-byte prefix and mode-byte
@@ -2247,11 +2249,13 @@ callback/data bindings.
 EE GCC 2.9 reproduces ten functions exactly. Handler registration/removal
 and the packet builder differ only in names for control-record interior
 references. Initialization still differs in store scheduling; interrupt
-dispatch has one register-allocation difference. Cache writeback is
-reconstructed as C line/group loops around the actual cache and sync
-primitives, preserving leading partial groups and eight-line batches. Its
-registers and loop scheduling differ from the handwritten kernel, whose
-unreachable trailing return remains in retail assembly.
+dispatch has one register-allocation difference. Cache writeback is one
+`noreorder` assembly statement, as the kernel routine is written: the first
+instruction of its eight-line loop sits in the delay slot of the branch that
+skips the loop, and it returns by itself. The compiler's own return follows
+without a delay slot because `noreorder` stays in effect, which is retail's
+unreachable trailing `jr`; the routine therefore has to remain the unit's
+last function.
 
 Private BSS types cover the complete 640-byte region: receive/send
 buffers, address-change packet, handler ID, 32-byte control record,
@@ -2260,7 +2264,7 @@ check word remains private data. All file-local pointers derive from
 linked symbols.
 
 The unit links as a partial C unit that owns its `.data` and `.bss`; the
-initialization, the interrupt handler and the cache writeback keep fallbacks.
+initialization and the interrupt handler keep fallbacks.
 `sceSifInitRpc`'s first data object, `_sceSifInitCheck`, takes the eight-byte
 alignment that supplies the zero word after the check word.
 

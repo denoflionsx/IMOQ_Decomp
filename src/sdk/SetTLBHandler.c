@@ -324,13 +324,12 @@ void InitTLB(void)
     }
 }
 
-#ifdef NON_MATCHING
 static int InitTLB32MB(void)
 {
-    int i;
-    int end;
-    int first_free;
-    unsigned int invalid;
+    // The entry counter is pinned to t9, which the syscall wrappers leave alone.
+    register int i __asm__("$25");
+    int n;
+    int j;
     const TLBEntry* entry;
 
     kprintf(
@@ -343,45 +342,38 @@ static int InitTLB32MB(void)
     );
     // CP0 Wired is cleared before installing the kernel and default mappings.
     __asm__ volatile("mtc0 $0, $6\n\tsync.p" : : : "memory");
-    if (TLBInfo.NumKernelTLBEntries >= 49) {
+    n = TLBInfo.NumKernelTLBEntries;
+    i = 0;
+    if (n >= 49) {
         kprintf("# TLB over flow (1)");
         Exit(1);
     }
-    entry = TLBInfo.kernelTLB;
-    for (i = 0; i < TLBInfo.NumKernelTLBEntries; i++, entry++) {
+    for (entry = TLBInfo.kernelTLB; i < n; i++, entry++) {
         _SetTLBEntry(i, entry->PageMask, entry->EntryHi, entry->EntryLo0, entry->EntryLo1);
     }
-    end = i + TLBInfo.NumDefaultTLBEntries;
-    if (end >= 49) {
+    n = i + TLBInfo.NumDefaultTLBEntries;
+    if (n >= 49) {
         kprintf("# TLB over flow (2)");
         Exit(1);
     }
-    entry = TLBInfo.defaultTLB;
-    for (; i < end; i++, entry++) {
+    for (entry = TLBInfo.defaultTLB; i < n; i++, entry++) {
         _SetTLBEntry(i, entry->PageMask, entry->EntryHi, entry->EntryLo0, entry->EntryLo1);
     }
     TLBInfo.NumWiredEntries = i;
     __asm__ volatile("mtc0 %0, $6\n\tsync.p" : : "r"(i) : "memory");
     if (TLBInfo.NumExtendedTLBEntries > 0) {
-        end = i + TLBInfo.NumExtendedTLBEntries;
-        if (end >= 49) {
+        n = i + TLBInfo.NumExtendedTLBEntries;
+        if (n >= 49) {
             kprintf("# TLB over flow (3)");
             Exit(1);
         }
-        entry = TLBInfo.extendedTLB;
-        for (; i < end; i++, entry++) {
+        for (entry = TLBInfo.extendedTLB; i < n; i++, entry++) {
             _SetTLBEntry(i, entry->PageMask, entry->EntryHi, entry->EntryLo0, entry->EntryLo1);
         }
     }
-    first_free = i;
-    invalid = 0xE0000000 + ((unsigned int)i << 13);
-    for (; i < 48; i++, invalid += 0x2000) {
-        _SetTLBEntry(i, 0, invalid, 0, 0);
+    for (j = i; j < 48; j++) {
+        _SetTLBEntry(j, 0, 0xE0000000 + (j << 13), 0, 0);
     }
-    // Retail returns the first unused slot scaled to an 8 KiB offset.
-    return first_free << 13;
+    // The compiler forms the loop's first address in t9, so the index comes back scaled by 8 KiB.
+    return i;
 }
-
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/SetTLBHandler", InitTLB32MB);
-#endif
