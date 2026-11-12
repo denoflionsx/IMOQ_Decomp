@@ -1997,16 +1997,23 @@ All writable state remains assembly, including the DMA descriptor's relocatable
 assembler-named reference and unresolved callback-stack allocation. YAML and
 the diagnostic literal also remain assembly.
 
-`sdk/sceGsSetDefDispEnv.c` is an unlinked EE GCC 2.9 draft of default display
-setup. Typed m2c recovers NTSC/PAL origins, interlace and frame-mode handling,
-horizontal magnification, framebuffer width, and background clearing. The
+`sdk/sceGsSetDefDispEnv.c` remains an unlinked EE GCC 2.9 draft. Typed m2c
+recovers NTSC/PAL origins, interlace and frame-mode handling, horizontal
+magnification, framebuffer width, and background clearing. The
 [reference SDK declaration](https://github.com/parappadev/parappa2/blob/main/include/rtl/ee/libgraph.h)
 returns `void`; the existing double-buffer caller's unused `int` declaration
-is ABI-compatible. The packed words preserve retail's explicit coordinate
-masks and unmasked dimension shifts rather than assigning individual bitfields.
-A local raw display packer keeps the runtime video-mode origins explicit.
-Division placement, multiply scheduling, and packed-expression register
-allocation remain unresolved. YAML and the diagnostic literal stay assembly.
+is ABI-compatible. The packed words retain retail's explicit coordinate masks
+and unmasked dimension shifts.
+
+Explicit 64-bit field temporaries and sequential progressive-mode OR updates
+recover the division/multiply scheduling and the progressive paths. The current
+compiler-only draft compares at 99.68%. Interlaced packing still groups the
+magnification and Y fields where retail groups magnification and width; its
+registers and final OR operands therefore differ. Equivalent groupings,
+declaration orders, integer promotions, pinned assembler variants, and
+optimizer settings have not resolved that boundary. No workaround is selected.
+The diagnostic also retains its literal-symbol name difference. YAML text and
+the diagnostic pool remain assembly-owned, with no matched-source credit.
 
 `sdk/__kernel_cos.c` restores the double-precision cosine kernel, its tail
 correction, and the word-based quarter-argument split from typed m2c and the
