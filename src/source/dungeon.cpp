@@ -229,7 +229,6 @@ static inline void SetupRoomLightSecondary(ROOMLIGHT* roomlight, ccStream* strea
 void waterUVModifi(ccObj* obj);
 extern "C" void ChangeClut__5ccEffFP11ccClutChunkP11ccClutChunk(ccEff* eff, ccClutChunk* clutChunk, ccClutChunk* check);
 extern "C" void HitDisable__5ccAnmFv(ccAnm* anm);
-extern "C" void ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(ccModel* model, ccTexChunk* tex, ccTexChunk* check);
 
 unsigned char ccCheckActiveObject();
 unsigned char ccCheckActiveObject(int floor, int block);
@@ -237,7 +236,7 @@ unsigned char ccCheckActiveObject(int floor, int block);
 static inline void ChangeObjectTexture(ccObj* obj, ccTexChunk* tex, ccTexChunk* check)
 {
     if (obj->model) {
-        ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(obj->model, tex, check);
+        obj->model->ChangeTex(tex, check);
     }
 }
 

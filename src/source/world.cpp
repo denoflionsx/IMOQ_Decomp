@@ -1675,13 +1675,11 @@ void WORLD::SetRainEffect()
 
 extern ccChunkIndex nullTexIndex;
 extern ccChunkIndex nullClutIndex;
-extern "C" void ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(ccModel* m, ccTexChunk* t, ccTexChunk* c);
-extern "C" void Duplicate__5ccObjFUi(ccObj* o, unsigned int dup);
 
 inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
 {
     if (o->model) {
-        ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(o->model, t, c);
+        o->model->ChangeTex(t, c);
     }
 }
 
@@ -1988,7 +1986,7 @@ void WORLD::Init()
         mirageWall->SetAnm((ccAnmChunk*)mirage->GetChunkAdrsF("ANM_sfzair1a", 0), 0);
         mirageWall->SetFogSw(0);
         obj = (ccObj*)mirageWall->GetSubstAdrsF("OBJ_sfzair00", false);
-        Duplicate__5ccObjFUi(obj, 0x2008);
+        obj->Duplicate(0x2008);
         desc.flag = 0x50;
         desc.psm = 0;
         desc.tw = 7;
@@ -2341,10 +2339,10 @@ found:
 
     if (waterSurface2) {
         obj = (ccObj*)waterSurface2->GetSubstAdrsF("OBJ_water00", false);
-        Duplicate__5ccObjFUi(obj, 0x2008);
+        obj->Duplicate(0x2008);
         ChangeTexOf(obj, texChunk, 0);
         obj = (ccObj*)waterSurface3->GetSubstAdrsF("OBJ_water00", false);
-        Duplicate__5ccObjFUi(obj, 0x2000);
+        obj->Duplicate(0x2000);
     }
 }
 // VU0 float to signed 12-bit fixed point

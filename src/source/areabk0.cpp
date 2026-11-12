@@ -53,8 +53,6 @@ LIGHT_INFO eventareaB8Light[1] = {
 };
 
 // Local until the shared headers are reconstructed
-extern "C" int _AnimateFrame__5ccAnmFUi(ccAnm* anm, unsigned int frame);
-extern "C" void SetHitMatrix__7ccClumpFPA4_f(ccClump* clump, float m[4][4]);
 
 static char* rockname[6] = {
     "CMP_se1_6ro1", "CMP_se1_6ro2", "CMP_se1_6ro3", "CMP_se1_6ro4", "CMP_se1_6ro5", "CMP_se1_6ro6",
@@ -276,7 +274,7 @@ EVENTAREAB8::EVENTAREAB8()
         cam = (ccCam*)GetSubst(discAnm, "CAM_camera2_4");
         coord = (ccCoord*)GetSubst(discAnm, "OBJ_dummy2_4");
         if (game->GetFieldPrev() == game->GetField()) {
-            _AnimateFrame__5ccAnmFUi(discAnm, 0x1A300);
+            discAnm->_AnimateFrame(0x1A300);
             discAnm->AnimateForward();
         }
         break;
@@ -324,9 +322,9 @@ EVENTAREAB8::EVENTAREAB8()
         body[0]->HitEnable();
         body[1]->HitEnable();
         body[2]->HitEnable();
-        SetHitMatrix__7ccClumpFPA4_f(body[0], body[0]->matrix);
-        SetHitMatrix__7ccClumpFPA4_f(body[1], body[1]->matrix);
-        SetHitMatrix__7ccClumpFPA4_f(body[2], body[2]->matrix);
+        body[0]->SetHitMatrix(body[0]->matrix);
+        body[1]->SetHitMatrix(body[1]->matrix);
+        body[2]->SetHitMatrix(body[2]->matrix);
         bodyanm = new ccAnm;
         bodyanm->SetAnm(bodyccs, "ANM_se4_7_1a", 0);
         bodyanm->HitEnable();

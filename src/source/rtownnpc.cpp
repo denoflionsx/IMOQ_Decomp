@@ -85,8 +85,6 @@ inline float VecLength(float* v)
     return sqrtf(sceVu0InnerProduct(v, v));
 }
 
-extern "C" void SetModel__5ccObjFP7ccModel(ccObj* o, ccModel* m);
-
 static char* rtpcCcsName[49] = {
     "ctwit", "ctval", "cth_k", "ctbu2",
     "ctbu4", "ctbu5", "cthb2", "ctla1",
@@ -521,7 +519,7 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
             strcpy(weaponName, "MDL_");
             strcat(weaponName, RtpcWeapon(lep->id));
             weaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
-            SetModel__5ccObjFP7ccModel(objHandL, weaponL);
+            objHandL->SetModel(weaponL);
             break;
         case 9:
         case 10:
@@ -532,12 +530,12 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
             strcat(weaponName, RtpcWeapon(lep->id));
             strcat(weaponName, "l");
             weaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
-            SetModel__5ccObjFP7ccModel(objHandL, weaponL);
+            objHandL->SetModel(weaponL);
             strcpy(weaponName, "MDL_");
             strcat(weaponName, RtpcWeapon(lep->id));
             strcat(weaponName, "r");
             weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
-            SetModel__5ccObjFP7ccModel(objHandR, weaponR);
+            objHandR->SetModel(weaponR);
             break;
         default:
             if (lep->id >= 128) {
@@ -553,7 +551,7 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
                 strcpy(weaponName, "MDL_");
                 strcat(weaponName, RtpcWeapon(lep->id));
                 weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
-                SetModel__5ccObjFP7ccModel(objHandR, weaponR);
+                objHandR->SetModel(weaponR);
             }
             break;
         }
@@ -569,12 +567,12 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
                 strcat(weaponName, TvpcWeapon(lep->id));
                 strcat(weaponName, "l");
                 weaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
-                SetModel__5ccObjFP7ccModel(objHandL, weaponL);
+                objHandL->SetModel(weaponL);
                 strcpy(weaponName, "MDL_");
                 strcat(weaponName, TvpcWeapon(lep->id));
                 strcat(weaponName, "r");
                 weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
-                SetModel__5ccObjFP7ccModel(objHandR, weaponR);
+                objHandR->SetModel(weaponR);
             break;
         default:
                 objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
@@ -583,7 +581,7 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
                 strcpy(weaponName, "MDL_");
                 strcat(weaponName, TvpcWeapon(lep->id));
                 weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
-                SetModel__5ccObjFP7ccModel(objHandR, weaponR);
+                objHandR->SetModel(weaponR);
             break;
         }
     }
@@ -594,7 +592,7 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
         strcpy(weaponName, "MDL_");
         strcat(weaponName, RtpcWeapon(lep->id));
         weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
-        SetModel__5ccObjFP7ccModel(objHandR, weaponR);
+        objHandR->SetModel(weaponR);
     }
     else {
         weaponR = 0;

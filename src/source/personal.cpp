@@ -142,7 +142,6 @@ int ccAISysMsgSend(int name, short, unsigned short sender, unsigned short receiv
 int ccAISysMsgSendP(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, int param, void* ptr);
 int ccSkillCheckType(ccSkillParam* param);
 // Member of ccChar that common.h hides from other units
-extern "C" int CheckCharAttribute__6ccCharFi(ccChar*, int);
 void disbandSpc(int spcID);
 ccEquipmentParam* ccGetEquipParam(int type, int id);
 int ccSkillAttributeCheck(int id);
@@ -6510,7 +6509,7 @@ int ccAI::ChatMessageAttackTarget(ccChar* tp)
 
         if (tp && !(tp->base->type & 0xC0)) {
             n = bp->base->id;
-            a = CheckCharAttribute__6ccCharFi(tp, 0);
+            a = tp->CheckCharAttribute(0);
             if (a != -1 && ((rand() >> 3) & 1)) {
                 ChatMessageAttributeFollow(a);
                 result = 4;
@@ -7090,7 +7089,7 @@ void ccAI::ChatMessageAttack(ccChar* tp, int dmg, int sid)
     if (bp->partyFlag == 1) {
         if (sid > 1 && (tp->base->type & 0xE0)) {
             atr = ccSkillAttributeCheck(sid);
-            if (atr != -1 && atkMsgCnt >= 0 && dmg == 0 && atr == CheckCharAttribute__6ccCharFi(tp, 0)) {
+            if (atr != -1 && atkMsgCnt >= 0 && dmg == 0 && atr == tp->CheckCharAttribute(0)) {
                 ChatMessageAttributeGuard(atr);
                 atkMsgCnt = -3;
                 return;
@@ -8081,11 +8080,11 @@ int ccSkillDamageValue(ccChar* cp, ccChar* tp, int sid)
     if ((cp->base->type & 5) && (tp->base->type & 0xE0)) {
         atr = ccSkillAttributeCheck(sid);
         if (atr != -1) {
-            if (atr == CheckCharAttribute__6ccCharFi(tp, 1)) {
+            if (atr == tp->CheckCharAttribute(1)) {
                 dmgRate = 2.0f;
                 SkillDamageValueAttributeCritical = 1;
             }
-            else if (atr == CheckCharAttribute__6ccCharFi(tp, 0)) {
+            else if (atr == tp->CheckCharAttribute(0)) {
                 SkillDamageValueAttributeGuard = 1;
             }
         }

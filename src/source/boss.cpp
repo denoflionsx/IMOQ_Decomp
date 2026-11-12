@@ -36,11 +36,7 @@
 #include "source/boss02.h"
 #include "source/bosseff.h"
 
-extern "C" int _AnimateFrame__5ccAnmFUi(ccAnm* anm, unsigned int frame);
-
 // Declaring it in the header shifts other files' float order
-extern "C" void CalcReal__6ccCharFi(ccChar* ch, int n);
-extern "C" void ClearCondition__6ccCharFv(ccChar* ch);
 
 class ccDamUprStr;
 extern int compulsionGameOver;
@@ -53,7 +49,6 @@ class ccBossEffCinemaFade;
 extern ccSkillParam BossSkillTbl[61];
 
 // Overload missing from the shared header
-extern "C" int CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(ccChar* ch, ccChar* t, ccSkillParam* s, float mag, int h);
 
 void ccThBoss01(ccTscb* tscb);
 void ccThBoss03(ccTscb* tscb);
@@ -194,10 +189,10 @@ void ccBossAfterImageEx::Init(ccAnm* l_anm, float* p, float* d, ENTRYAFTERIMAGE_
         anm->AnimateForward();
     }
     else {
-        anmEnd = _AnimateFrame__5ccAnmFUi(anm, l_anm->frameNow << 8);
+        anmEnd = anm->_AnimateFrame(l_anm->frameNow << 8);
         if (anmEnd) {
             anm->SetAnm(l_anm->anmChunk, 0);
-            _AnimateFrame__5ccAnmFUi(anm, (l_anm->anmChunk->frameMax - 1) << 8);
+            anm->_AnimateFrame((l_anm->anmChunk->frameMax - 1) << 8);
         }
     }
 
@@ -421,7 +416,7 @@ void ccBoss::Main()
     ccChar* ch;
 
     if (!exit) {
-        CalcReal__6ccCharFi(this, 0);
+        CalcReal(0);
         CalcTargetInfo();
         ccTransPosW2P(centerPosP, centerPos);
         centerDist = ccGetDist(posP, centerPosP);
@@ -561,7 +556,7 @@ void ccBoss::Affect()
                     if (hp <= 0) {
                         hp = 0;
                         ccClearSpcCondition();
-                        ClearCondition__6ccCharFv(this);
+                        this->ClearCondition();
                         ChangeAction(14, 2, 4);
                     }
                     else if (affectType == 1) {
@@ -1640,7 +1635,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* sk
                 s->pos1[3] = 1.0f;
                 s->dist = DistXY(s->pos1, cmnd->base);
                 if (s->dist <= range) {
-                    damage = CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(attacker, cmnd, skillParam, 1.0f, -1);
+                    damage = attacker->CalcBattleDamage(cmnd, skillParam, 1.0f, -1);
                     if (halfDmgFlag && target != cmnd) {
                         damage *= 0.5f;
                     }
@@ -1657,14 +1652,14 @@ static int _ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* sk
         for (i = 0; i < 3; i++) {
             cmnd = MemberOf(i);
             if (ccCheckTarget(cmnd) && !cmnd->condition.dead) {
-                damage = CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(attacker, cmnd, skillParam, 1.0f, -1);
+                damage = attacker->CalcBattleDamage(cmnd, skillParam, 1.0f, -1);
                 cmnd->EntryAffect(attacker, 1, damage, 0, 0);
                 result++;
             }
         }
     }
     else {
-        damage = CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(attacker, target, skillParam, 1.0f, -1);
+        damage = attacker->CalcBattleDamage(target, skillParam, 1.0f, -1);
         target->EntryAffect(attacker, 1, damage, 0, 0);
         result = 1;
     }
@@ -1717,7 +1712,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skill
                 s->pos1[3] = 1.0f;
                 s->dist = DistXY(s->pos1, cmnd->base);
                 if (s->dist <= range) {
-                    damage = CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(attacker, cmnd, skillParam, 1.0f, -1);
+                    damage = attacker->CalcBattleDamage(cmnd, skillParam, 1.0f, -1);
                     if (halfDmgFlag) {
                         damage *= 0.5f;
                     }
@@ -1734,7 +1729,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skill
         for (i = 0; i < 3; i++) {
             cmnd = MemberOf(i);
             if (ccCheckTarget(cmnd) && !cmnd->condition.dead) {
-                damage = CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(attacker, cmnd, skillParam, 1.0f, -1);
+                damage = attacker->CalcBattleDamage(cmnd, skillParam, 1.0f, -1);
                 cmnd->EntryAffect(attacker, 1, damage, 0, 0);
                 result++;
             }

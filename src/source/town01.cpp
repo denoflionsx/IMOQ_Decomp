@@ -30,11 +30,6 @@ extern ccLayer* fontLayer;
 extern ccChunkIndex nullTexIndex;
 extern ccChunkIndex nullClutIndex;
 
-// Members missing from shared headers, by mangled name
-extern "C" void ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(ccModel* m, ccTexChunk* t, ccTexChunk* c);
-extern "C" void Duplicate__5ccObjFUi(ccObj* o, unsigned int dup);
-extern "C" void SetUV__5ccAnmFiiP15ccMaterialChunki(ccAnm* a, int u, int v, ccMaterialChunk* mat, int n);
-
 int waterUVModifi2(ccObj* obj, float* camPos, float clp);
 
 STATIC_MODEL_INFO RT_MODELTABLE00[32] = {
@@ -128,7 +123,7 @@ inline void SetMapFrame(ccLayer* l)
 inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
 {
     if (o->model) {
-        ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(o->model, t, c);
+        o->model->ChangeTex(t, c);
     }
 }
 
@@ -233,17 +228,17 @@ ROOTTOWN01::ROOTTOWN01()
     waterAnm[0]->SetAnm((ccAnmChunk*)GetChunk(wat1, wateranmname[0]), 0);
     waterAnm[0]->SetFogSw(0);
     obj = (ccObj*)waterAnm[0]->GetSubstAdrsF("OBJ_wat00", 0);
-    Duplicate__5ccObjFUi(obj, 0x2008);
+    obj->Duplicate(0x2008);
     waterAnm[1] = new ccAnm;
     waterAnm[1]->SetAnm((ccAnmChunk*)GetChunk(wat1, wateranmname[0]), 0);
     waterAnm[1]->SetFogSw(0);
     obj = (ccObj*)waterAnm[1]->GetSubstAdrsF("OBJ_wat00", 0);
-    Duplicate__5ccObjFUi(obj, 0x2000);
+    obj->Duplicate(0x2000);
     waterAnm[2] = new ccAnm;
     waterAnm[2]->SetAnm((ccAnmChunk*)GetChunk(wat1, wateranmname[0]), 0);
     waterAnm[2]->SetFogSw(0);
     obj = (ccObj*)waterAnm[2]->GetSubstAdrsF("OBJ_wat00", 0);
-    Duplicate__5ccObjFUi(obj, 0x2000);
+    obj->Duplicate(0x2000);
     waterAnm[0]->SetMatrix_PosRotZYX(pos, rot);
     waterAnm[0]->AnimateForward();
     waterAnm[1]->SetMatrix_PosRotZYX(pos, rot);
@@ -697,7 +692,7 @@ inline void SetUVOf(ccAnm* a, float u, float v, int n)
     unsigned short iu = Ftoi12(u);
     unsigned short iv = Ftoi12(v);
 
-    SetUV__5ccAnmFiiP15ccMaterialChunki(a, iu, iv, 0, n);
+    a->SetUV(iu, iv, 0, n);
 }
 
 // NearestWater: one water object in this town

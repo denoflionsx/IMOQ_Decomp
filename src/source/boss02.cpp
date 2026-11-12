@@ -46,7 +46,6 @@ extern ccParticleForceFieldParam TornadoForceField[3];
 extern ccParticleGeneratorParam BurstGenerator[5];
 extern ccParticleForceFieldParam BurstForceField[6];
 extern ccScFade* scFadeDef;
-extern "C" void CalcReal__6ccCharFi(ccChar* ch, int n);
 
 static char* boss02AnmTbl[15] = { "ANM_ex21nut0", "ANM_ex21dmg0", "ANM_ex21dmg0", "ANM_ex21nut0", "ANM_ex21nut0", 0, 0, "ANM_ex21dmg0", 0, 0, 0, 0, "ANM_ex2xnut0", 0,
                                   "ANM_ex2xdea0" };
@@ -599,7 +598,7 @@ void ccBoss02::Main()
     ccChar* ch;
 
     if (!exit) {
-        CalcReal__6ccCharFi(this, 0);
+        CalcReal(0);
         CalcTargetInfo();
         ccTransPosW2P(centerPosP, centerPos);
         centerDist = ccGetDist(posP, centerPosP);

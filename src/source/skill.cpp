@@ -40,8 +40,6 @@ short FallSystemLevelTbl[4] = { 1, 2, 3, 4 };
 short fsDelay[4] = { 0, 20, 17, 15 };
 extern ccParticleGeneratorParam particleGeneratorTbl[];
 
-extern "C" int CheckCharAttribute__6ccCharFi(ccChar*, int);
-
 int SkillEntryNum;
 ccSkill* nowSkillPtr;
 ccSkill* SkillEntryTop;
@@ -93,7 +91,6 @@ void _ccSkillModifyCondition(ccChar*, ccChar*, int);
 int ccCheckTargetConditionBySkill(ccChar*, int);
 ccEffect* effSkillStart(ccChar*, int, int, int);
 class ccDamUprStr;
-extern "C" int CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(ccChar*, ccChar*, ccSkillParam*, float, int);
 
 int ccSkillCheckType(int);
 
@@ -429,7 +426,7 @@ ccSkill* _ccSkillRequest(ccChar* cp, ccChar* tp, int id, int type)
 
                 if ((!(adef & 1) || !(sp->skillType & 1) || tbtElm->pDef < tbt->pDef) && (!(adef & 2) || !(sp->skillType & 2) || tbtElm->mDef < tbt->mDef)) {
                     atr = ccSkillAttributeCheck(ccGetSkillParam(id));
-                    if (atr != -1 && atr == CheckCharAttribute__6ccCharFi(tp, 1) && (rand() >> 3) % 100 < 50) {
+                    if (atr != -1 && atr == tp->CheckCharAttribute(1) && (rand() >> 3) % 100 < 50) {
                         sp->acFlag = 1;
                     }
                 }
@@ -1070,7 +1067,7 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
                         dmgRate = 1.0f;
                     }
 
-                    damage = CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(attacker, cmnd, skillParam, dmgRate, hitRate);
+                    damage = attacker->CalcBattleDamage(cmnd, skillParam, dmgRate, hitRate);
                     cmnd->EntryAffect(attacker, 1, damage, sid, 0);
                     if (target == cmnd) {
                         if ((attacker->base->type & 6) && attacker->base->id && ((ccSpcChar*)attacker)->partyFlag) {
@@ -1099,7 +1096,7 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
         }
 
         dmgRate = acFlag ? 2.0f : 1.0f;
-        damage = CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(attacker, target, skillParam, dmgRate, hitRate);
+        damage = attacker->CalcBattleDamage(target, skillParam, dmgRate, hitRate);
         target->EntryAffect(attacker, 1, damage, sid, 0);
         if ((attacker->base->type & 6) && attacker->base->id && ((ccSpcChar*)attacker)->partyFlag) {
             if (((ccSpcChar*)attacker)->ai && (target->base->type & 0xE0)) {
@@ -1172,7 +1169,7 @@ int ccSkillDamage(ccChar* attacker, float* tPos, int tType, ccSkillParam* skillP
                 s->pos1[3] = 1.0f;
                 s->dist = DistXY(s->pos1, cmnd->base);
                 if (s->dist <= range) {
-                    damage = CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(attacker, cmnd, skillParam, halfDmgFlag ? 0.5f : 1.0f, -1);
+                    damage = attacker->CalcBattleDamage(cmnd, skillParam, halfDmgFlag ? 0.5f : 1.0f, -1);
                     cmnd->EntryAffect(attacker, 1, damage, sid, 0);
                     result++;
                 }
@@ -1268,7 +1265,7 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
                         dmgRate = 1.0f;
                     }
 
-                    damage = CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(attacker, cmnd, skillParam, dmgRate, hitRate);
+                    damage = attacker->CalcBattleDamage(cmnd, skillParam, dmgRate, hitRate);
                     cmnd->EntryAffect(attacker, 1, damage, sid, 0);
                     if (target == cmnd) {
                         if ((attacker->base->type & 6) && attacker->base->id && ((ccSpcChar*)attacker)->partyFlag) {
@@ -1297,7 +1294,7 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
         }
 
         dmgRate = acFlag ? 2.0f : 1.0f;
-        damage = CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(attacker, target, skillParam, dmgRate, hitRate);
+        damage = attacker->CalcBattleDamage(target, skillParam, dmgRate, hitRate);
         target->EntryAffect(attacker, 1, damage, sid, 0);
         if ((attacker->base->type & 6) && attacker->base->id && ((ccSpcChar*)attacker)->partyFlag) {
             if (((ccSpcChar*)attacker)->ai && (target->base->type & 0xE0)) {

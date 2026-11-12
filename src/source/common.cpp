@@ -24,6 +24,7 @@
 #include "source/effect.h"
 #include "source/entctrl.h"
 #include "source/particle.h"
+#include "source/personal.h"
 
 class ccStoreCondition {
 public:
@@ -50,7 +51,6 @@ public:
 
 extern ccLevelUpTbl LevelUpParamTbl[];
 
-extern "C" void SetRemoteCmd__4ccAIFi(ccAI*, int);
 void ccSpcConditionEffectOFF();
 
 ccEnemyParamData* ccGetEnemyParam(int);
@@ -997,7 +997,7 @@ void ccClearSpcCondition()
                 con = &ch->condition;
                 df = con->dead;
                 ch->ManualModeAI(1);
-                SetRemoteCmd__4ccAIFi(ch->ai, 0);
+                ch->ai->SetRemoteCmd(0);
                 ch->noDeathFlag = 1;
                 ccDeleteCmnd(ch);
                 ch->ClearCondition((ccSpcParam*)ch->personality);

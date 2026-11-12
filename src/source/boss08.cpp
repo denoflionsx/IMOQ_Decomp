@@ -312,8 +312,6 @@ int ccCheckParticleGenerator(ccParticleGenerator* gp);
 ccEffectElement* effExplode3(float* pos, float* vec, float scale, int type);
 class ccDamUprStr;
 extern int compulsionGameOver;
-extern "C" void ClearCondition__6ccCharFv(ccChar* c);
-extern "C" void CalcReal__6ccCharFi(ccChar* ch, int n);
 ccEffectElement* effResistantShield(ccChar* ch, int type, int t);
 int ccSkillCheckType(int id);
 void startParticleGenerator(ccParticleGenerator* gp);
@@ -1370,7 +1368,7 @@ void ccBoss08Seed::Affect()
 
                 if (hp <= 0) {
                     hp = 0;
-                    ClearCondition__6ccCharFv(this);
+                    ClearCondition();
                     ChangeAction(14, 2, 4);
                 }
                 else if (affectType == 1) {
@@ -1404,7 +1402,7 @@ void ccBoss08Seed::Main()
     ccChar* ch;
 
     if (!exit) {
-        CalcReal__6ccCharFi(this, 0);
+        CalcReal(0);
         CalcTargetInfo();
         ccTransPosW2P(centerPosP, centerPos);
         centerDist = ccGetDist(posP, centerPosP);

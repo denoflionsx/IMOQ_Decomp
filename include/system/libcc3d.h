@@ -565,6 +565,7 @@ public:
 #endif
 #if !defined(LIBCCS2_IMPL) && !defined(LIBCC3D_IMPL)
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
+    void ChangeTex(ccTexChunk* texChunk, ccTexChunk* check);
 #endif
 #ifdef LIBCC3D_IMPL
     // FAKEMATCH: visibility guard

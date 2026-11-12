@@ -30,9 +30,6 @@ extern ccLayer* fontLayer;
 extern ccChunkIndex nullTexIndex;
 extern ccChunkIndex nullClutIndex;
 
-// Members missing from shared headers, by mangled name
-extern "C" void SetUV__5ccAnmFiiP15ccMaterialChunki(ccAnm* a, int u, int v, ccMaterialChunk* mat, int n);
-
 int waterUVModifi2(ccObj* obj, float* camPos, float clp);
 
 // Town map window origin on screen
@@ -152,13 +149,10 @@ LIGHT_INFO town02Light[6] = {
     { 1, "LGT_sr2omn05" },
 };
 
-extern "C" void ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(ccModel* m, ccTexChunk* t, ccTexChunk* c);
-extern "C" void Duplicate__5ccObjFUi(ccObj* o, unsigned int dup);
-
 inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
 {
     if (o->model) {
-        ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(o->model, t, c);
+        o->model->ChangeTex(t, c);
     }
 }
 
@@ -295,17 +289,17 @@ ROOTTOWN02::ROOTTOWN02()
     waterAnm[0]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sr2wat1a", 0), 0);
     waterAnm[0]->SetFogSw(0);
     obj = (ccObj*)GetSubst(waterAnm[0], "OBJ_sr2wat00");
-    Duplicate__5ccObjFUi(obj, 0x2008);
+    obj->Duplicate(0x2008);
     waterAnm[1] = new ccAnm;
     waterAnm[1]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sr2wat1a", 0), 0);
     waterAnm[1]->SetFogSw(0);
     obj = (ccObj*)GetSubst(waterAnm[1], "OBJ_sr2wat00");
-    Duplicate__5ccObjFUi(obj, 0x2000);
+    obj->Duplicate(0x2000);
     waterAnm[2] = new ccAnm;
     waterAnm[2]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sr2wat1a", 0), 0);
     waterAnm[2]->SetFogSw(0);
     obj = (ccObj*)GetSubst(waterAnm[2], "OBJ_sr2wat00");
-    Duplicate__5ccObjFUi(obj, 0x2000);
+    obj->Duplicate(0x2000);
     waterAnm[0]->SetMatrix_PosRotZYX(pos, rot);
     waterAnm[0]->AnimateForward();
     waterAnm[1]->SetMatrix_PosRotZYX(pos, rot);
@@ -699,7 +693,7 @@ inline void SetUVOf(ccAnm* a, float u, float v, int n)
     unsigned short iu = Ftoi12(u);
     unsigned short iv = Ftoi12(v);
 
-    SetUV__5ccAnmFiiP15ccMaterialChunki(a, iu, iv, 0, n);
+    a->SetUV(iu, iv, 0, n);
 }
 
 void ROOTTOWN02::Draw()
