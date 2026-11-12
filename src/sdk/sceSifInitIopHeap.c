@@ -9,7 +9,7 @@ sceSifClientData cd __attribute__((aligned(64), section(".bss")));
 int rdata[16] __attribute__((aligned(64), section(".bss")));
 int sdata[16] __attribute__((aligned(64), section(".bss")));
 LoadRequest _lih_data __attribute__((aligned(64), section(".bss")));
-int _bind = -1;
+int _bind __attribute__((aligned(8))) = -1;
 
 int sceSifInitIopHeap(void)
 {
