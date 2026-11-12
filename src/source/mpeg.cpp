@@ -439,7 +439,7 @@ static void initAll(char* bsfilename)
     voBufCreate(voBuf, 2);
     setThreadName(wakeTesb = ccStartThread((void (*)(void*))WakeThread, 3, 0x800), "MPEG WAKE");
     defMainStack = ccMalloc(0x4000);
-    th_param.entry = (void*)defMain;
+    th_param.entry = (void (*)(void*))defMain;
     th_param.stack = defMainStack;
     th_param.stackSize = 0x4000;
     th_param.initPriority = 20;
@@ -447,7 +447,7 @@ static void initAll(char* bsfilename)
     th_param.option = 0;
     defMainTh = CreateThread(&th_param);
     videoDecStack = ccMalloc(0x4000);
-    th_param.entry = (void*)videoDecMain;
+    th_param.entry = (void (*)(void*))videoDecMain;
     th_param.stack = videoDecStack;
     th_param.stackSize = 0x4000;
     th_param.initPriority = 20;

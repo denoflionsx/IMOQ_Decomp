@@ -87,7 +87,6 @@ MODERN_BLOCKED = {
         'msl/iostream', 'mw/runtime', 'system/libcc3d', 'system/system',
     ],
     'array assignment': ['source/NameEntry', 'source/boss02', 'system/shadow'],
-    'function pointer stored as void*': ['system/thread'],
     'jump past an initializer': ['source/effect2'],
     'GCC 2.9 `h` (HI register) constraint': [
         'sdk/libgcc/__divdi3', 'sdk/libgcc/__moddi3', 'sdk/libgcc/__muldi3', 'sdk/libgcc/__udivdi3', 'sdk/libgcc/__umoddi3',

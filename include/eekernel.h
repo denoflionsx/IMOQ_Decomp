@@ -12,7 +12,7 @@ struct SemaParam {
 
 struct ThreadParam {
     /* 0x00 */ int status;
-    /* 0x04 */ void* entry;
+    /* 0x04 */ void (*entry)(void*);
     /* 0x08 */ void* stack;
     /* 0x0C */ int stackSize;
     /* 0x10 */ void* gpReg;
