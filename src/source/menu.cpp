@@ -313,13 +313,6 @@ static inline void SetConditionNum(ccChar* c, int n)
 {
     c->conditionNum = n;
 }
-// Inferred inline API; the name is ours. A drain roll out of 100, raised by erosion.
-static inline int DrainRand(int erosion)
-{
-    int r = rand() % 100;
-
-    return r + erosion / 2;
-}
 int ccCheckObjectSize(ccChar* cp);
 void ccThDrainEnemy(void* t);
 unsigned int ccGetStreamFrame();
@@ -1679,11 +1672,11 @@ void ccMenuCtrl::Disp()
             r = virusCol[ero][2][0] + (virusCol[ero][0][0] - virusCol[ero][2][0]) * cnt / 24;
             g = virusCol[ero][2][1] + (virusCol[ero][0][1] - virusCol[ero][2][1]) * cnt / 24;
             b = virusCol[ero][2][2] + (virusCol[ero][0][2] - virusCol[ero][2][2]) * cnt / 24;
-            col0 = (unsigned long)drainAlpha << 24 | ((unsigned long)r | (unsigned long)g << 8 | (unsigned long)b << 16);
+            col1 = (unsigned long)drainAlpha << 24 | ((unsigned long)r | (unsigned long)g << 8 | (unsigned long)b << 16);
             r = virusCol[ero][3][0] + (virusCol[ero][1][0] - virusCol[ero][3][0]) * cnt / 24;
             g = virusCol[ero][3][1] + (virusCol[ero][1][1] - virusCol[ero][3][1]) * cnt / 24;
             b = virusCol[ero][3][2] + (virusCol[ero][1][2] - virusCol[ero][3][2]) * cnt / 24;
-            col1 = (unsigned long)drainAlpha << 24 | ((unsigned long)r | (unsigned long)g << 8 | (unsigned long)b << 16);
+            col0 = (unsigned long)drainAlpha << 24 | ((unsigned long)r | (unsigned long)g << 8 | (unsigned long)b << 16);
             SetColor4(col0, col0, col0, col1, menuDrain);
             SetAlpha4(drainAlpha, menuDrain);
             menuDrain->SetPos(376.0f, 112.0f);
@@ -2020,6 +2013,7 @@ void ccMenuCtrl::Disp()
             char str[8];
             int mhp;
             int an;
+            int a;
 
             menuWindow->SetColor(7);
             menuWindow->SetAlpha(targetAlpha);
@@ -2029,7 +2023,7 @@ void ccMenuCtrl::Disp()
             menuWindow->MakePacket(0, 1);
             menuWindow->SetTexPos(0x54, 0x80, 1);
             SetUV(menuWindow, 8, 8);
-            an = cmndt->HP * 56 / cmndt->maxHP;
+            an = HPOf(cmndt) * 56 / MaxHPOf(cmndt);
             SetScale(menuWindow, an, 8.0f);
             menuWindow->SetPos(85.0f, 124.0f);
             menuWindow->SetColor((unsigned long)0x80508030);
@@ -2092,7 +2086,7 @@ void ccMenuCtrl::Disp()
                 menuWindow->MakePacket(1, 1);
                 menuWindow->SetTexPos(0x54, 0x80, 1);
                 SetUV(menuWindow, 8, 8);
-                an = cmndt->SP * 56 / cmndt->maxSP;
+                an = SPOf(cmndt) * 56 / MaxSPOf(cmndt);
                 SetScale(menuWindow, an, 8.0f);
                 menuWindow->SetPos(85.0f, 146.0f);
                 menuWindow->SetColor((unsigned long)0x80805030);
@@ -2119,9 +2113,7 @@ void ccMenuCtrl::Disp()
                 font->MakeNum(0, an, cmndt->maxSP);
             }
             else if (cmndt->base->type & 0xE0) {
-                int a;
-
-                a = cmndt->CheckCharAttribute(0);
+                                a = cmndt->CheckCharAttribute(0);
                 if (a >= 0) {
                     itemIcon->SetTexPos(0x38, 0x150, 4);
                     itemIcon->SetTexelSize(18, 20);
@@ -2132,64 +2124,62 @@ void ccMenuCtrl::Disp()
                     itemIcon->MakePacket(a - 2, 1);
                 }
             }
-        }
-        menuWindow->SetColor(7);
-        ConditionIconDisp(cmndt, 39.0f, 63.0f, targetAlpha);
-        if (game->area && cmndt) {
-            n0 = cmndt->base->id;
-            if (((cmndt->base->type & 0x80) && ccGetBossParam(n0)->Exdefense) || ((cmndt->base->type & 0x60) && ccGetEnemyParam(n0)->Exdefense)) {
-                int a;
-
-                nameKanji->SetColor(23);
-                if (cursolAlpha < 4) {
-                    a = cursolAlpha * 32;
-                }
-                else if (cursolAlpha > 23) {
-                    a = (31 - cursolAlpha) * 16;
-                }
-                else {
-                    a = 128;
-                }
-                if (targetAlpha < a) {
-                    a = targetAlpha;
-                }
-                nameKanji->SetAlpha(a);
-                nameKanji->SetPos(145.0f, 122.0f);
-                nameKanji->MakePacket(5, 1);
-                if (exDefX) {
-                    itemIcon->SetTexPos(0, 0x180, 1);
-                    itemIcon->SetTexelSize(72, 16);
-                    if (exDefX & 1) {
-                        itemIcon->SetDrawSize(88.0f, 16.0f);
+            menuWindow->SetColor(7);
+            ConditionIconDisp(cmndt, 39.0f, 63.0f, targetAlpha);
+            if (game->area && cmndt) {
+                n0 = cmndt->base->id;
+                if (((cmndt->base->type & 0x80) && ccGetBossParam(n0)->Exdefense) || ((cmndt->base->type & 0x60) && ccGetEnemyParam(n0)->Exdefense)) {
+                                        nameKanji->SetColor(23);
+                    if (cursolAlpha < 4) {
+                        a = cursolAlpha * 32;
                     }
-                    else if (exDefX & 2) {
-                        itemIcon->SetDrawSize(68.0f, 16.0f);
-                    }
-                    else if (exDefX & 4) {
-                        itemIcon->SetDrawSize(72.0f, 16.0f);
-                    }
-                    else if (exDefX & 8) {
-                        itemIcon->SetDrawSize(72.0f, 16.0f);
-                    }
-                    else if (exDefX & 0x10) {
-                        itemIcon->SetDrawSize(60.0f, 16.0f);
-                    }
-                    else if (exDefX & 0x20) {
-                        itemIcon->SetDrawSize(64.0f, 16.0f);
-                    }
-                    else if (exDefX & 0x40) {
-                        itemIcon->SetDrawSize(86.0f, 16.0f);
-                    }
-                    else if (exDefX & 0x80) {
-                        itemIcon->SetDrawSize(94.0f, 16.0f);
+                    else if (cursolAlpha > 23) {
+                        a = (31 - cursolAlpha) * 16;
                     }
                     else {
-                        itemIcon->SetDrawSize(72.0f, 16.0f);
+                        a = 128;
                     }
-                    itemIcon->SetColor(7);
-                    itemIcon->SetAlpha(targetAlpha);
-                    itemIcon->SetPos(145.0f, 122.0f);
-                    itemIcon->MakePacket(0, 1);
+                    if (targetAlpha < a) {
+                        a = targetAlpha;
+                    }
+                    nameKanji->SetAlpha(a);
+                    nameKanji->SetPos(145.0f, 122.0f);
+                    nameKanji->MakePacket(5, 1);
+                    if (exDefX) {
+                        itemIcon->SetTexPos(0, 0x180, 1);
+                        itemIcon->SetTexelSize(72, 16);
+                        if (exDefX & 1) {
+                            itemIcon->SetDrawSize(88.0f, 16.0f);
+                        }
+                        else if (exDefX & 2) {
+                            itemIcon->SetDrawSize(68.0f, 16.0f);
+                        }
+                        else if (exDefX & 4) {
+                            itemIcon->SetDrawSize(72.0f, 16.0f);
+                        }
+                        else if (exDefX & 8) {
+                            itemIcon->SetDrawSize(72.0f, 16.0f);
+                        }
+                        else if (exDefX & 0x10) {
+                            itemIcon->SetDrawSize(60.0f, 16.0f);
+                        }
+                        else if (exDefX & 0x20) {
+                            itemIcon->SetDrawSize(64.0f, 16.0f);
+                        }
+                        else if (exDefX & 0x40) {
+                            itemIcon->SetDrawSize(86.0f, 16.0f);
+                        }
+                        else if (exDefX & 0x80) {
+                            itemIcon->SetDrawSize(94.0f, 16.0f);
+                        }
+                        else {
+                            itemIcon->SetDrawSize(72.0f, 16.0f);
+                        }
+                        itemIcon->SetColor(7);
+                        itemIcon->SetAlpha(targetAlpha);
+                        itemIcon->SetPos(145.0f, 122.0f);
+                        itemIcon->MakePacket(0, 1);
+                    }
                 }
             }
         }
@@ -2272,13 +2262,8 @@ void ccMenuCtrl::Disp()
                     fcol = ela << 8 | 0x80 | ela << 16;
                 }
                 bure = 0;
-                if (panelBure[i]) {
-                    if (panelBure[i] < 16) {
-                        bure = panelBure[i];
-                    }
-                    else {
-                        bure = 16;
-                    }
+                if (panelBure[i] != 0) {
+                    bure = panelBure[i] < 16 ? panelBure[i] : 16;
                     if (panelBure[i] & 1) {
                         bure = -bure;
                     }
@@ -2287,7 +2272,7 @@ void ccMenuCtrl::Disp()
                 if (flash) {
                     flash = panelFlashTbl[flash];
                 }
-                FacePanelDisp(i * 170, bure + 352, panelAlpha, i, cmnd->base->id, cmnd->HP, cmnd->maxHP, cmnd->SP, cmnd->maxSP, fcol, flash);
+                FacePanelDisp(i * 170, bure + 352, panelAlpha, i, CharID(cmnd), HPOf(cmnd), MaxHPOf(cmnd), SPOf(cmnd), MaxSPOf(cmnd), fcol, flash);
                 ConditionIconDisp(cmnd, i * 170 + 12, bure + 320, panelAlpha);
             }
         }
@@ -2356,10 +2341,11 @@ void ccMenuCtrl::Disp()
                                 a = 16;
                             }
                             else {
-                                a = (int)(112.0f * ((2200.0f - d) / 1800.0f)) + 16;
+                                a = (int)(112.0f * ((2200.0f - d) / 1800.0f));
+                                a += 16;
                             }
                         }
-                        n0 = cmnd->HP * 50 / cmnd->maxHP;
+                        n0 = HPOf(cmnd) * 50 / MaxHPOf(cmnd);
                         eneLife->SetTexPos(0x54, 0x80, 1);
                         SetUV(eneLife, 8, 8);
                         SetScale(eneLife, n0, 6.0f);
@@ -2465,7 +2451,8 @@ void ccMenuCtrl::Disp()
                                 a = 16;
                             }
                             else {
-                                a = (int)(112.0f * ((2200.0f - d) / 1800.0f)) + 16;
+                                a = (int)(112.0f * ((2200.0f - d) / 1800.0f));
+                                a += 16;
                             }
                         }
                         if (hv[1] < 94) {
@@ -7871,6 +7858,34 @@ void ccMenuCtrl::TargetMenu()
 }
 #pragma opt_lifetimes reset
 #ifdef NON_MATCHING
+// Inferred inline API; the name is ours. A drain roll out of 100, raised by erosion.
+static inline int DrainRand(int erosion)
+{
+    int r = rand() % 100;
+
+    erosion = r + erosion / 2;
+    return erosion;
+}
+// Inferred helper; the name is ours. Halves a value, rounding up.
+static inline int HalfUp(int v)
+{
+    return (v + 1) / 2;
+}
+// FAKEMATCH: unused; its parse shifts compiler arena state for the fade constants.
+static inline int DrainPad(int x)
+{
+    x = x + 0;
+    x = x + 1;
+    x = x + 2;
+    x = x + 3;
+    x = x + 4;
+    x = x + 5;
+    x = x + 6;
+    x = x + 7;
+    x = x + 8;
+    x = x + 9;
+    return x;
+}
 // The data drain: a stream plays while the target is drained, its items are queued, and erosion
 // may set off a side effect (buffs, ailments, lost EXP or an item). Each drain also evolves the
 // bracelet at set counts.
@@ -8026,19 +8041,20 @@ void ccMenuCtrl::DataDrainMenu()
             }
             if (cmndTarget->base->type & 0x60) {
                 ccEnemyParamData* ed;
+                int q; // FAKEMATCH
 
                 ed = ccGetEnemyParam(cmndTarget->base->id);
                 if (itemNum >= 4) {
-                    r = rand() % 100 + 60;
+                    q = rand() % 100 + 60;
                 }
                 else {
-                    r = DrainRand(saveData->erosion);
+                    q = DrainRand(saveData->erosion);
                 }
                 drainItemCnt++;
-                if (r >= 96) {
+                if (q >= 96) {
                     drainItem[0] = ed->item[2];
                 }
-                else if (r >= 50) {
+                else if (q >= 50) {
                     drainItem[0] = ed->item[1];
                 }
                 else {
@@ -8462,7 +8478,7 @@ void ccMenuCtrl::DataDrainMenu()
                 for (int i = 0; i < 3; i++) {
                     c = ccPartyManager.memberChar[i];
                     if (c && c->condition.dead == 0) {
-                        c->HP = (c->HP + 1) / 2;
+                        c->HP = HalfUp(c->HP);
                         effSkillStartEffect(c, 0, 1);
                     }
                 }
@@ -8471,7 +8487,7 @@ void ccMenuCtrl::DataDrainMenu()
                 for (int i = 0; i < 3; i++) {
                     c = ccPartyManager.memberChar[i];
                     if (c && c->condition.dead == 0) {
-                        c->SP = (c->SP + 1) / 2;
+                        c->SP = HalfUp(c->SP);
                         effSkillStartEffect(c, 0, 1);
                     }
                 }
