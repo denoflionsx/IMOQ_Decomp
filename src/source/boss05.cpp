@@ -192,22 +192,9 @@ public:
 class ccEffectElement : public ccAnimateObject {
 };
 
-class ccBossEffManager {
-public:
-    int IsValidAdrs(ccIBossEff* eff);
-};
-
-extern ccBossEffManager* _g_bossEffManager;
-
-inline int IsBossEffValid(ccIBossEff* eff)
-{
-    return _g_bossEffManager->IsValidAdrs(eff);
-}
-
 ccEffectElement* effResistantShield(ccChar* ch, int type, int t);
 int ccSkillCheckType(int id);
 class ccDamUprStr;
-ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
 extern int compulsionGameOver;
 ccEffect* effSkillStart(ccChar* ch, int id, int p0, int p1);
 

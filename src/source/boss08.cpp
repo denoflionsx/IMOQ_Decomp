@@ -364,8 +364,6 @@ ccBoss08* ccBoss08::cmn_thisPtr;
 int ccCheckParticleGenerator(ccParticleGenerator* gp);
 ccEffectElement* effExplode3(float* pos, float* vec, float scale, int type);
 class ccDamUprStr;
-ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
-ccDamUprStr* ccEntryFlyFontNum(int col, int num, float* pos, float sx, float sy, int dy);
 extern int compulsionGameOver;
 extern "C" void ClearCondition__6ccCharFv(ccChar* c);
 extern "C" void CalcReal__6ccCharFi(ccChar* ch, int n);

@@ -60,7 +60,6 @@ inline void CopyPosOf(float* d, ccChar* c)
 
 class ccDummyPosChunk;
 
-void ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
 int ccSkillCheckType(int id);
 void effResistantShield(ccChar* ch, int type, int t);
 

@@ -55,18 +55,6 @@ public:
     unsigned char endFlag : 1;
 }; /* size 0xc0 */
 
-class ccBossEffManager {
-public:
-    int IsEnabledEffect(ccIBossEff* eff);
-};
-
-extern ccBossEffManager* _g_bossEffManager;
-
-inline int IsBossEffEnabled(ccIBossEff* eff)
-{
-    return _g_bossEffManager->IsEnabledEffect(eff);
-}
-
 inline void SetPP(ccBossParam* p, short pp)
 {
     p->PP = pp;
@@ -124,7 +112,6 @@ typedef char check_size_ccBoss06[sizeof(ccBoss06) == 0x293d0 ? 1 : -1];
 
 class ccDamUprStr;
 
-ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
 ccEffect* effSkillStart(ccChar* ch, int id, int p0, int p1);
 extern int compulsionGameOver;
 

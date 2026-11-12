@@ -133,26 +133,6 @@ public:
 }; /* size 0x60 */
 typedef char check_size_ccBossEffCinemaFade[sizeof(ccBossEffCinemaFade) == 0x60 ? 1 : -1];
 
-class ccBossEffManager {
-public:
-    /* 0x0000 */ ccBossEffCinemaFade* m_cinema;
-    /* 0x0004 */ ccBossBlur m_blur;
-    /* 0x0034 */ ccIBossEff* m_effTbl[1024];
-    /* 0x1034 */ unsigned char m_bInitialized;
-
-    ccBossEffManager();
-    ~ccBossEffManager();
-    void Init();
-    void Draw();
-    void OnCinemaMode(int skillID);
-    void OffCinemaMode();
-    void Release();
-    void DeleteAllEffects();
-    unsigned char IsEnabledEffect(ccIBossEff* eff);
-    unsigned char IsValidAdrs(ccIBossEff* eff);
-}; /* size 0x1038 */
-typedef char check_size_ccBossEffManager[sizeof(ccBossEffManager) == 0x1038 ? 1 : -1];
-
 class ccEffSamonRing : public ccIBossEff {
 public:
     /* 0x10 */ sceVu0FVECTOR Pos;
@@ -485,16 +465,6 @@ public:
     virtual void Draw();
 }; /* size 0x40 */
 typedef char check_size_ccBossEffIceBreak[sizeof(ccBossEffIceBreak) == 0x40 ? 1 : -1];
-
-class HeDataSet {
-public:
-    /* 0x0 */ ccBossBlur* blur;
-    /* 0x4 */ ccBossCam* bossCam;
-    /* 0x8 */ void (*cbFunc)(ccChar*);
-    /* 0xC */ ccChar* target;
-    /* 0x10 */ int KyviaLV;
-}; /* size 0x14 */
-typedef char check_size_HeDataSet[sizeof(HeDataSet) == 0x14 ? 1 : -1];
 
 class HellSpecialExpress : public ccIBossEff {
 public:

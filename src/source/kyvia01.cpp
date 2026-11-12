@@ -105,14 +105,6 @@ class ccParticleGenerator;
 
 class ccBossEffCinemaFade;
 
-class ccBossEffManager {
-public:
-    /* 0x0000 */ ccBossEffCinemaFade* m_cinema;
-    /* 0x0004 */ ccBossBlur m_blur;
-};
-
-extern ccBossEffManager* _g_bossEffManager;
-
 class ccBossKyvia01 : public ccBoss {
 public:
     /* 0x29350 */ ccClump* clumpx;

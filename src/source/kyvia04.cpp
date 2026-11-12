@@ -136,14 +136,6 @@ class ccParticleGenerator;
 
 class ccBossEffCinemaFade;
 
-class ccBossEffManager {
-public:
-    /* 0x0000 */ ccBossEffCinemaFade* m_cinema;
-    /* 0x0004 */ ccBossBlur m_blur;
-};
-
-extern ccBossEffManager* _g_bossEffManager;
-
 static inline int CheckFadeOf(int id)
 {
     return scFadeDef->CheckFade(id);
@@ -176,15 +168,6 @@ public:
     /* 0x108 */ int Time;
     /* 0x10C */ unsigned char EndFlg;
 }; /* size 0x110 */
-
-class HeDataSet {
-public:
-    /* 0x00 */ ccBossBlur* blur;
-    /* 0x04 */ ccBossCam* bossCam;
-    /* 0x08 */ void (*cbFunc)(ccChar*);
-    /* 0x0C */ ccChar* target;
-    /* 0x10 */ int KyviaLV;
-}; /* size 0x14 */
 
 class ccBossKyvia04 : public ccBoss {
 public:

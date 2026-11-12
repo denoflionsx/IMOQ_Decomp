@@ -63,7 +63,6 @@ extern ccParticleForceFieldParam g_leafDeadFF;
 extern ccParticleGeneratorParam g_leafMarkerGen;
 int ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* sp);
 class ccDamUprStr;
-ccDamUprStr* ccEntryFlyFontNum(int col, int num, float* pos, float sx, float sy, int dy);
 extern ccChar* cmndPcRoot; // gamectrl.cpp
 void ccEnemyEffDust(float* lpos, int num, float scale);
 extern ccParticleForceFieldParam g_leafMarkerFF[];

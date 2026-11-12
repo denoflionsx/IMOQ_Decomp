@@ -116,7 +116,6 @@ inline void CopyVec(float* d, float* s)
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
-void ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx = 1.0f, float sy = 1.0f);
 void effDrainCtrl(ccChar* tp, ccChar* ch, int a, int b, int c);
 void ccAISysMsgDeleteDelay(unsigned int name, unsigned short receiver, unsigned short priority);
 int ccSkillDamageValue(ccChar* ch, ccChar* tg, int sid);

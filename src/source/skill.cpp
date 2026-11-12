@@ -250,7 +250,6 @@ void _ccSkillModifyCondition(ccChar*, ccChar*, int);
 int ccCheckTargetConditionBySkill(ccChar*, int);
 ccEffect* effSkillStart(ccChar*, int, int, int);
 class ccDamUprStr;
-ccDamUprStr* ccEntryFlyFontNew(int, int, float*, ccChar*, float, float);
 extern "C" int CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(ccChar*, ccChar*, ccSkillParam*, float, int);
 
 int ccSkillCheckType(int);

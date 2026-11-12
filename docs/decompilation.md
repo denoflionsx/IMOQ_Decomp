@@ -1535,6 +1535,18 @@ Sony markers include `libkernl2430`, `libmc 2430`, `libcdvd 2420`, `libpad 2410`
 `libdma 2400`, `libsdr 2400`, and `libgraph2400`. They support a 2.4.x SDK family,
 not one version for every library member.
 
+The debug records name ten headers that own functions (`eventarea.h`, `roottown.h`,
+`fellow.h`, `entctrl.h`, `enemy.h`, `enesub.h`, `boss.h`, `bosseff.h`, `effect2.h`,
+`uprollstr.h`) and give every class's data members and every function's return and
+parameter types. They give neither member functions nor declaration order (types come
+out in hash order). A class or function that several units use is declared once, in the
+defining unit's header; private class copies and local prototypes in `.cpp` files are
+left over from matching units one at a time. When merging one, take the types from the
+records: a member recorded as returning `unsigned char` was declared `int` in some
+callers to avoid a mask, and with the real type `!f()` needs none while `f() == 0` gets
+one. Retail loading a call's argument before its receiver pointer means the call sat in
+an inline function that took the argument as a parameter.
+
 ## References
 
 - [PaRappa 2](https://github.com/parappadev/parappa2/tree/45694de3b6ed8d8bb0514e27bcaf091198698faf): Splat/Ninja structure and assembly macros.

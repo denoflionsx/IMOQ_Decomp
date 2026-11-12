@@ -50,12 +50,6 @@ inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
 
 class ccEffect;
 
-class ccBossEffManager {
-public:
-    void OnCinemaMode(int mode);
-    void OffCinemaMode();
-};
-
 class ccAnimateObject {
 public:
     /* 0x00 */ float m_startFade;
@@ -170,7 +164,6 @@ inline void OpenDrainMenu(ccMenuCtrl* m, int n)
 }
 extern ccScFade* scFadeDef;
 extern WORLD_MAN* worldman;
-extern ccBossEffManager* _g_bossEffManager;
 
 int boss01NormalActTbl[23] = {
     2, 30, 4, 14, 4, 14, 2, 60, 3, 2, 30, 4, 1, 2, 60, 6, 1000, 2, 30, 16, 6, 500, -1,

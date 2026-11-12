@@ -1,13 +1,55 @@
 #ifndef BOSSEFF_H
 #define BOSSEFF_H
 
+#include "source/boss.h"
+
+class ccBossEffCinemaFade;
 class ccIBossEff;
 class ccBossCam;
 class ThunderData;
-class HeDataSet;
-class ccBossBlur;
 class ccChar;
 class ccAnm;
+
+class HeDataSet {
+public:
+    /* 0x00 */ ccBossBlur* blur;
+    /* 0x04 */ ccBossCam* bossCam;
+    /* 0x08 */ void (*cbFunc)(ccChar*);
+    /* 0x0C */ ccChar* target;
+    /* 0x10 */ int KyviaLV;
+}; /* size 0x14 */
+
+class ccBossEffManager {
+public:
+    /* 0x0000 */ ccBossEffCinemaFade* m_cinema;
+    /* 0x0004 */ ccBossBlur m_blur;
+    /* 0x0034 */ ccIBossEff* m_effTbl[1024];
+    /* 0x1034 */ unsigned char m_bInitialized;
+
+    ccBossEffManager();
+    ~ccBossEffManager();
+    void Init();
+    void Draw();
+    void OnCinemaMode(int skillID);
+    void OffCinemaMode();
+    void Release();
+    void DeleteAllEffects();
+    unsigned char IsEnabledEffect(ccIBossEff* eff);
+    unsigned char IsValidAdrs(ccIBossEff* eff);
+}; /* size 0x1038 */
+typedef char check_size_ccBossEffManager[sizeof(ccBossEffManager) == 0x1038 ? 1 : -1];
+
+extern ccBossEffManager* _g_bossEffManager;
+
+inline unsigned char IsBossEffEnabled(ccIBossEff* eff)
+{
+    return _g_bossEffManager->IsEnabledEffect(eff);
+}
+
+inline unsigned char IsBossEffValid(ccIBossEff* eff)
+{
+    return _g_bossEffManager->IsValidAdrs(eff);
+}
 
 void ccBoss03BlurParamCB(float* s, float* r, unsigned int* abgr);
 void ccThBossEffect(void* data);

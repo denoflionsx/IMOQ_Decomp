@@ -106,7 +106,6 @@ void ccThPlayerDelete(void*);
 void ccPlayerCheckNote(ccAnmNote* note);
 static void Influence(ccChar* p);
 int ccAISysMsgSend(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time);
-ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx = 1.0f, float sy = 1.0f);
 ccEffect* effDrainCtrl(ccChar* ap, ccChar* bp, int type, int time, int num);
 int ccSkillRangeCheck(int id, float dist);
 int ccSkillDamageValue(ccChar* cp, ccChar* tp, int sid);

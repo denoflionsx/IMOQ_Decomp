@@ -36,19 +36,7 @@ class ccTscb;
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
-class ccBossEffManager {
-public:
-    /* 0x00 */ ccBossEffCinemaFade* m_cinema;
-    /* 0x04 */ ccBossBlur m_blur;
-    /* 0x34 */ ccIBossEff* m_effTbl[1024];
-    /* 0x1034 */ unsigned char m_bInitialized;
-}; /* size 0x1038 */
-
-extern ccBossEffManager* _g_bossEffManager;
 extern int compulsionGameOver;
-
-ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
-ccDamUprStr* ccEntryFlyFontNum(int col, int num, float* pos, float sx, float sy, int dy);
 
 class ccBoss08Root : public ccBoss {
 public:

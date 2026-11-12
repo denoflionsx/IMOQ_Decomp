@@ -53,18 +53,6 @@ public:
     unsigned char endFlag : 1;
 }; /* size 0xc0 */
 
-class ccBossEffManager {
-public:
-    int IsEnabledEffect(ccIBossEff* eff);
-};
-
-extern ccBossEffManager* _g_bossEffManager;
-
-inline int IsBossEffEnabled(ccIBossEff* eff)
-{
-    return _g_bossEffManager->IsEnabledEffect(eff);
-}
-
 inline void SetPP(ccBossParam* p, short pp)
 {
     p->PP = pp;
@@ -1036,7 +1024,7 @@ void ccBoss07::OnThinkSpikeShot()
             targetChar->EntryAffect(this, 5, 0, 0, 0);
         }
 
-        if (!(unsigned char)IsBossEffEnabled(m_effSpike)) {
+        if (IsBossEffEnabled(m_effSpike) == 0) {
             ChangeNextPattern();
         }
         break;

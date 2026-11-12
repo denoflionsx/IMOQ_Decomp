@@ -156,18 +156,6 @@ typedef char check_size_ccBoss08_c[sizeof(ccBoss08_c) == 0xa4f30 ? 1 : -1];
 
 extern int compulsionGameOver;
 
-class ccBossEffManager {
-public:
-    int IsEnabledEffect(ccIBossEff* eff);
-};
-
-extern ccBossEffManager* _g_bossEffManager;
-
-inline int IsBossEffEnabled(ccIBossEff* eff)
-{
-    return _g_bossEffManager->IsEnabledEffect(eff);
-}
-
 inline void OpenMenuStream(ccMenuCtrl* m, int stream, int flag)
 {
     m->streamNum = stream;
@@ -183,7 +171,6 @@ void _RefrectLaserCB(ccChar* ch);
 extern ccParticleGeneratorParam g_energyChargeGenerator[];
 extern ccParticleForceFieldParam g_energyChargeForceField[];
 
-ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
 void effResistantShield(ccChar* ch, int type, int t);
 int ccSkillCheckType(int id);
 

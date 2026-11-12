@@ -31,19 +31,9 @@
 class ccBufferSampling;
 
 class ccBossEffCinemaFade;
-class ccBossEffManager {
-public:
-    /* 0x00 */ ccBossEffCinemaFade* m_cinema;
-    /* 0x04 */ ccBossBlur m_blur;
-    /* 0x34 */ ccIBossEff* m_effTbl[1024];
-    /* 0x1034 */ unsigned char m_bInitialized;
-}; /* size 0x1038 */
-
-extern ccBossEffManager* _g_bossEffManager;
 
 class ccDamUprStr;
 class ccEffectElement;
-ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx = 1.0f, float sy = 1.0f);
 int ccSkillCheckType(int id);
 ccEffectElement* effResistantShield(ccChar* ch, int type, int size);
 extern int compulsionGameOver;

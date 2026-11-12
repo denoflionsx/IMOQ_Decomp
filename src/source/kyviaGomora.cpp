@@ -60,7 +60,6 @@ inline ccChar* PersonOf(ccChar* c)
     return c->affectPerson;
 }
 
-void ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
 void effSkillStart(ccChar* ch, int sid, int a, int b);
 
 struct Vec4 {

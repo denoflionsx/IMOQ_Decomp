@@ -63,18 +63,6 @@ public:
     unsigned char endFlag : 1;
 }; /* size 0xc0 */
 
-class ccBossEffManager {
-public:
-    int IsEnabledEffect(ccIBossEff* eff);
-};
-
-extern ccBossEffManager* _g_bossEffManager;
-
-inline int IsBossEffEnabled(ccIBossEff* eff)
-{
-    return _g_bossEffManager->IsEnabledEffect(eff);
-}
-
 inline void SetPP(ccBossParam* p, short pp)
 {
     p->PP = pp;

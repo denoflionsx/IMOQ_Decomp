@@ -46,7 +46,7 @@ static inline void StopMotion(ccBoss* boss, float rate)
 
 static inline void StopBoss(ccBoss* boss)
 {
-    StopMotion(boss, 5.0f);
+    boss->SpdDown(0.0f, 5.0f);
 }
 
 static inline void SetDistSW(ccParticleGenerator* gp, int f)
@@ -122,14 +122,6 @@ class ccCoord;
 class ccParticleGenerator;
 
 class ccBossEffCinemaFade;
-
-class ccBossEffManager {
-public:
-    /* 0x0000 */ ccBossEffCinemaFade* m_cinema;
-    /* 0x0004 */ ccBossBlur m_blur;
-};
-
-extern ccBossEffManager* _g_bossEffManager;
 
 class ccBossEffThunderbolt : public ccIBossEff {
 public:

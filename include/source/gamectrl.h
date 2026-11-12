@@ -19,5 +19,7 @@ void ccCtrlFlyFont(int t);
 ccDamUprStr* ccEntryFlyFontNewMiss(float*, ccChar* ch);
 ccDamUprStr* ccEntryFlyFontNewExp(int col, int exp, float*, ccChar* ch);
 ccDamUprStr* ccEntryFlyFontNewLevelDown(int col, float*, ccChar* ch);
+ccDamUprStr* ccEntryFlyFontNew(int col, int num, float*, ccChar* ch, float sx = 1.0f, float sy = 1.0f);
+void ccEntryFlyFontNum(int col, int num, float* pos, float x, float y, int xofs);
 
 #endif

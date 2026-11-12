@@ -41,21 +41,10 @@ extern "C" void CalcReal__6ccCharFi(ccChar* ch, int n);
 extern "C" void ClearCondition__6ccCharFv(ccChar* ch);
 
 class ccDamUprStr;
-ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
 extern int compulsionGameOver;
 extern ccChar* cmndPcRoot;
 
 class ccBossEffCinemaFade;
-
-class ccBossEffManager {  // size 0x1038
-public:
-    /* 0x0000 */ ccBossEffCinemaFade* m_cinema;
-    /* 0x0004 */ ccBossBlur m_blur;
-    /* 0x0034 */ ccIBossEff* m_effTbl[1024];
-    /* 0x1034 */ unsigned char m_bInitialized;
-};
-
-extern ccBossEffManager* _g_bossEffManager;
 
 #include "source/skillparam.h"
 

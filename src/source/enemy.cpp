@@ -37,7 +37,6 @@ extern ccChar* cmndEneRoot;
 
 static ccEnemy* ccEnemyNoteChar;
 
-void ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
 int ccSkillCheckType(int id);
 void effResistantShield(ccChar* ch, int type, int t);
 int ccSkillCostCheck(ccChar* ch, ccSkillParam* spp);
