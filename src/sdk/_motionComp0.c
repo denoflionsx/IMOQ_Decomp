@@ -470,18 +470,20 @@ void _getAllRefs(MpegDecoder* dec, int x, int y, int mbflags, int motion_type, i
 INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _getAllRefs);
 #endif
 
-#ifdef NON_MATCHING
 void _getRef0(MpegDecoder* dec, RefImage* img, int lineOff, int predIdx, int yoff, int h, int x, int y, int mvx, int mvy, int fld, int avg)
 {
-    int n = dec->mbcont[dec->mbcont_index].count;
-    MCRefDesc* luma = &dec->mbcont[dec->mbcont_index].luma[n];
-    MCRefDesc* chroma = &dec->mbcont[dec->mbcont_index].chroma[n];
+    int n;
+    MCRefDesc* luma;
+    MCRefDesc* chroma;
     int dst;
     int lumaCmd, chromaCmd;
     int ix, rx, ry, px, py, fy, blk, t, xh, yh;
     int cmvx, cmvy, cpx, cpy, cyoff, ch;
     int base, idx, lrow, lrow2, cbase, crow, crow2;
 
+    n = dec->mbcont[dec->mbcont_index].count;
+    luma = &dec->mbcont[dec->mbcont_index].luma[n];
+    chroma = &dec->mbcont[dec->mbcont_index].chroma[n];
     ix = mvx >> 1;
     dst = dec->refBlockp;
     rx = ix + x;
@@ -584,9 +586,6 @@ void _getRef0(MpegDecoder* dec, RefImage* img, int lineOff, int predIdx, int yof
     dec->mbcont[idx].chromaFn[n] = _ri0[chromaCmd];
     dec->mbcont[idx].count += 1;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _getRef0);
-#endif
 
 #ifdef NON_MATCHING
 static void _doMC(MpegDecoder* dec, int idx)
@@ -2672,9 +2671,9 @@ static int _isOutSizeOK(MpegDecoder* dec, RefImage* p)
     return flag;
 }
 
-#ifdef NON_MATCHING
 void _cpr8(MpegDecoder* dec, RefImage* im)
 {
+    int n;
     MpegDecoder* r = dec;
     int src = im->addr & 0x0FFFFFFF;
     int dst = r->imageBuff & 0x0FFFFFFF;
@@ -2682,7 +2681,6 @@ void _cpr8(MpegDecoder* dec, RefImage* im)
     int sstride;
     int dstride;
     int qwc;
-    int n;
     int i;
     int j;
 
@@ -2733,9 +2731,6 @@ void _cpr8(MpegDecoder* dec, RefImage* im)
         dst += r->buffSize * 0xC0;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _cpr8);
-#endif
 
 static void _markOutput(MpegDecoder* dec)
 {
@@ -2855,7 +2850,6 @@ void _dispRefImageField(MpegDecoder* dec, RefImage* top, RefImage* bot, int fram
     }
 }
 
-#ifdef NON_MATCHING
 static void dmaRefImage(MpegDecoder* dec)
 {
     static unsigned long long _sprtagdata[64] __attribute__((aligned(64)));
@@ -2863,11 +2857,13 @@ static void dmaRefImage(MpegDecoder* dec)
     int cnt = dec->mbcont[dec->mbcont_index].count;
     int i;
     int id;
+    unsigned int second;
 
     for (i = 0; i < cnt; i++) {
         tag[0] = ((unsigned long long)((unsigned int)dec->mbcont[dec->mbcont_index].srcAddr[0][i] & 0x0FFFFFFF) << 32) | 0x30000030;
+        second = (unsigned int)dec->mbcont[dec->mbcont_index].srcAddr[1][i] & 0x0FFFFFFF;
         id = i == cnt - 1 ? 0 : 3;
-        tag[2] = ((unsigned long long)((unsigned int)dec->mbcont[dec->mbcont_index].srcAddr[1][i] & 0x0FFFFFFF) << 32) | ((unsigned long long)id << 28) | 0x30;
+        tag[2] = ((unsigned long long)second << 32) | ((unsigned long long)id << 28) | 0x30;
         tag += 4;
     }
     DIntr();
@@ -2878,9 +2874,6 @@ static void dmaRefImage(MpegDecoder* dec)
     REG32(0x1000D400) = 0x105;
     EIntr();
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", dmaRefImage);
-#endif
 
 static void receiveDataFromIPU(void* dst, int size)
 {

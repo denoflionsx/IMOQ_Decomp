@@ -887,7 +887,7 @@ segments:
   - {start: 0x278880, type: bss, vram: 0x378e80, name: source/crt0}
   - {start: 0x278880, type: .bss, vram: 0x378fd0, name: system/system}
   - {start: 0x278880, type: bss, vram: 0x379bc0, name: mw/runtime}
-  - {start: 0x278880, type: bss, vram: 0x379c00, name: sdk/_motionComp0}
+  - {start: 0x278880, type: .bss, vram: 0x379c00, name: sdk/_motionComp0}
   - {start: 0x278880, type: .bss, vram: 0x379e00, name: sdk/topThread}
   - {start: 0x278880, type: .bss, vram: 0x37a610, name: sdk/sceDeci2Open}
   - {start: 0x278880, type: .bss, vram: 0x37a640, name: sdk/QueueInit}

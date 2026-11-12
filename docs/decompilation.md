@@ -3104,7 +3104,13 @@ before starting channel 9. Callback payloads use the shared typed union.
 The 168-byte writable data section retains the two private dispatch tables
 and the global `_isDirty` and `_showCount` arrays. Its 104 non-pointer bytes
 match retail, and all 16 pointers remain section-relative relocations. The
-function-local DMA tag buffer retains 512 bytes with 64-byte alignment.
+function-local DMA tag buffer retains 512 bytes with 64-byte alignment; it is
+the unit's whole `.bss`, which the C object owns. `dmaRefImage` reads the second
+source address into a local ahead of the last-row test: the loop pass hoists
+invariants in the order the body first mentions them, and retail hoists the
+second address base before `cnt - 1`. `_doMC` matches as written, but its
+diagnostic string moves the unit's string pool by eight bytes when it comes
+from C, so it keeps its fallback until that pool is owned.
 Splat's inferred `D_20000020` is a tag stride or reply-member offset after
 selecting an uncached alias, rather than a linked address; symbol metadata
 ignores that false pointer alongside the adjacent offsets.
@@ -3126,11 +3132,14 @@ Motion-vector decoding follows the reference decoder's conditional residual
 reads. Compiled literals form one contiguous pool after the fallback-owned
 strings, so only the final run of diagnostics, from the macroblock-increment
 error onward, is C-owned. Earlier string-owning routines keep their fallbacks,
-matching or not. `_getRef0` and `_cpr8` match only in the compiler-only object:
-the placeholder compilation swaps two of their stack slots. Variable-length
-decoding and block-decoder waits fold the IPU `TOP` address into a 64-bit load
-that no tested spelling reproduces. The DMA tag buffer remains assembly-owned
-BSS with its fallback.
+matching or not. `_getRef0` and `_cpr8` spill several values, and GCC hands
+out stack slots in pseudo-register order: variables in declaration order,
+expression temporaries as their statements are expanded. `_cpr8` declares `n`
+first. `_getRef0` declares its count and descriptor pointers without
+initializers and assigns them after the declarations; initializers would
+create their temporaries ahead of the later variables and swap two slots.
+Variable-length decoding and block-decoder waits fold the IPU `TOP` address
+into a 64-bit load that no tested spelling reproduces.
 
 ## Buffered formatted output
 
