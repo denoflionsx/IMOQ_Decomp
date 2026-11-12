@@ -587,7 +587,6 @@ void _getRef0(MpegDecoder* dec, RefImage* img, int lineOff, int predIdx, int yof
     dec->mbcont[idx].count += 1;
 }
 
-#ifdef NON_MATCHING
 static void _doMC(MpegDecoder* dec, int idx)
 {
     int i;
@@ -611,9 +610,6 @@ static void _doMC(MpegDecoder* dec, int idx)
         _copyAddRefImage(dec->mbcont[idx].dst, (void*)dec->refBlockp, (void*)dec->mbcont[idx].ipuBuf);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _doMC);
-#endif
 
 // The sixteen interpolation kernels are hand-written noreorder MMI assembly: fixed registers, trapping addi row counters and
 // delay slots filled by hand. Each is one assembly statement; the compiler supplies only the return.
