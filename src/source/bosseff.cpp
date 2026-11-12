@@ -2197,7 +2197,6 @@ static inline void SetDistSW(ccParticleGenerator* gp, int enabled)
     gp->distSW = enabled;
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1514_6AA518);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1515_6AA528);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1596_6AA538);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1597_6AA548);
@@ -4540,17 +4539,6 @@ ccBossEffCinemaFade::ccBossEffCinemaFade(CinemaDataSet* Data)
     m_cinemaName = 0;
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1965_6AA888);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2076_6AA898);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2166_6AA8A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2516);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2517);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2518);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2815_6AA8E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2817_6AA8F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2818_6AA908);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit3211);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit3212);
 
 void ccBossEffCinemaFade::SetupSkillName(CINEMASKILLNAME_T* c)
 {
@@ -6596,7 +6584,6 @@ void ccBossEffStarDustFlash::Draw()
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit3747);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit3866_6AA980);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit4050);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit4085);
@@ -8612,9 +8599,6 @@ void ccBossEffPhantom::ChangePtclGenerator()
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5646);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5647);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5648);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5881);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5950);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5951);

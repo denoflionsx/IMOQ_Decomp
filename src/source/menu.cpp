@@ -21509,7 +21509,6 @@ void ccMenuCtrl::GtNewMenuDisp()
         }
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit21514);
 // Gate from the order list; protected areas hack first
 void ccMenuCtrl::GtListMenu()
 {

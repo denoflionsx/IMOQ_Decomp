@@ -1447,9 +1447,8 @@ MWCC writes each string literal to its own `.rodata` section when a compiled fun
 uses it, so shared literals follow the first user in compile order, not the function where
 Splat placed them. Retail's "#B" and " " sit after `GtNewMenuDisp` only because `GtRandomMenu`,
 their first user, and the functions after it emit no rodata of their own; compiling
-`GtRandomMenu` reproduces that order. `GtNewMenuDisp` is the first user of "WORD"; while it
-links from assembly, the `INCLUDE_RODATA` fallback after it keeps that literal ahead of
-`GtListMenu`'s data.
+`GtRandomMenu` reproduces that order. `GtNewMenuDisp` is the first user of "WORD", which
+it places ahead of `GtListMenu`'s data.
 
 MWCC folds a run of consecutive equality tests in an `||` chain into one unsigned range test:
 `fn == 36 || fn == 37 || fn == 38` compiles to `addiu v1, v0, -36; sltiu at, v1, 3`
@@ -3784,16 +3783,16 @@ compiled use. MWCC numbers and places a literal when it generates code that uses
 inline function that is never called creates none.
 - `bosseff`: retail numbers `"particle"` and `"EFF_x011"` (`lit1514`, `lit1515`) before
   `ccEffSamonRing::SetModel`'s literals, and `"OBJ_ex31les0"` (`lit3866`) near
-  `ccBossEffStarDustFlash`, though their compiled first users come later. Keeping the
-  first 44 fallbacks and `lit3866` would suffice; the other 36 only hold their
-  literals' places.
+  `ccBossEffStarDustFlash`, though their compiled first users come later. 65 of its 81
+  fallbacks remain: a placeholder holds its place only beside its neighbours, so a lone
+  `lit3866` does not, and removing any further one moves the pool.
 - `strdemo`: retail creates `""` (`lit2153`) while compiling `Func_str8000`, whose code
   never references it; `StreamDemoFuncTbl` and the scripts' fog lists reuse it. Both
   fallbacks are needed together.
 - `runtime`: `std::exception`'s vtable points at `lit196`'s RTTI record, so retail
   compiled the class with RTTI. `-RTTI on` makes MWCC emit the record and name, but last
   in the unit and with different code.
-- `menu`: two `"/"` literals (see the FAKEMATCH on `lit3233`).
+- `menu`: two `"/"` literals (see the FAKEMATCH on `lit3233`); the `"WORD"` fallback is gone.
 
 `source/sdmng.cpp` links all 78 native functions; `NextProccess` keeps its
 zero-selection branch pair with a labeled `FAKEMATCH` dead store. The
