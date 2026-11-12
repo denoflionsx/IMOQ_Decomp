@@ -2255,8 +2255,10 @@ callback/data bindings.
 
 EE GCC 2.9 reproduces ten functions exactly. Handler registration/removal
 and the packet builder differ only in names for control-record interior
-references. Initialization still differs in store scheduling; interrupt
-dispatch has one register-allocation difference. Cache writeback is one
+references. Initialization still differs in store scheduling. The interrupt
+handler loads the command id into `v1` after `isceSifSetDChain` because that
+call has an unused `int` result, the form an undeclared call takes, which keeps
+`v0` busy at the load. Cache writeback is one
 `noreorder` assembly statement, as the kernel routine is written: the first
 instruction of its eight-line loop sits in the delay slot of the branch that
 skips the loop, and it returns by itself. The compiler's own return follows
@@ -2270,8 +2272,8 @@ buffers, address-change packet, handler ID, 32-byte control record,
 check word remains private data. All file-local pointers derive from
 linked symbols.
 
-The unit links as a partial C unit that owns its `.data` and `.bss`; the
-initialization and the interrupt handler keep fallbacks.
+The unit links as a partial C unit that owns its `.data` and `.bss`; only the
+initialization keeps a fallback.
 `sceSifInitRpc`'s first data object, `_sceSifInitCheck`, takes the eight-byte
 alignment that supplies the zero word after the check word.
 
