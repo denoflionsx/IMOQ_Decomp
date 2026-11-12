@@ -1,4 +1,5 @@
 #include "eekernel.h"
+#include "include_asm.h"
 #include "libpad.h"
 #include "sifrpc.h"
 #include "stdio.h"
@@ -58,8 +59,6 @@ static int buffer[32] __attribute__((aligned(64)));
 
 static int isInit __attribute__((section(".data"))) = 0;
 static int isWarning = 1;
-static char* PadStateStr[8] = { "DISCONNECT", "", "FINDCTP1", "", "", "EXECCMD", "STABLE", "ERROR" };
-static char* ReqStateStr[3] = { "COMPLETE", "FAILED", "BUSY" };
 
 static int _send_to_iop(int, int);
 int scePadInit2(int);
@@ -114,6 +113,11 @@ int scePadInit(int mode)
     int major;
     int i;
 
+    // Inferred: a compile-time frame-size check. The branch folds away, but GCC 2.9 still emits its literal.
+    if (sizeof(PadDmaFrame) != 128) {
+        printf("libpad: tPadDma Structure Invalid\n");
+        return 0;
+    }
     isInit = 1;
     while (1) {
         sceSifBindRpc(&padsif[0], 0x80000100, 0);
@@ -181,6 +185,7 @@ int scePadEnd(void)
     return val;
 }
 
+#ifdef NON_MATCHING
 int scePadPortOpen(int port, int slot, void* addr)
 {
     int i;
@@ -227,6 +232,12 @@ int scePadPortOpen(int port, int slot, void* addr)
     PadInfo[port][slot].cmdBuf = cmd;
     return buffer[3];
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_send_to_iop", scePadPortOpen);
+#endif
+
+static char* PadStateStr[8] = { "DISCONNECT", "", "FINDCTP1", "", "", "EXECCMD", "STABLE", "ERROR" };
+static char* ReqStateStr[3] = { "COMPLETE", "FAILED", "BUSY" };
 
 int scePadPortClose(int port, int slot)
 {

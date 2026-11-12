@@ -2689,12 +2689,21 @@ alignment, button, and reference-voltage RPCs reload their reply word after
 assembly remains authoritative. `scePadSetWarningLevel` returns the RPC
 result rather than void, matching the SDK interface and retail code.
 
-EE GCC 2.9 reproduces twenty-five routines exactly. Four others differ
-only at private string references or the false `D_FFFF` countdown symbol.
-Port-open still differs in pointer calculation and store scheduling. The
-whole unit remains an unlinked draft. The orphan `tPadDma Structure Invalid`
-diagnostic remains in assembly; the C source has no branch or object that
-references it.
+EE GCC 2.9 reproduces twenty-nine routines; the `D_FFFF` countdown symbol is
+spimdisasm's reading of `lui 1; addiu -1`, and the bytes are identical.
+Port-open still differs in its final pointer calculation and store order:
+retail keeps the stores in source order, as if `cmd` might alias `PadInfo`.
+It is guarded with an assembly fallback.
+
+The orphan `tPadDma Structure Invalid` literal comes from a folded
+`sizeof(PadDmaFrame) != 128` check at the top of `scePadInit`. GCC 2.9 emits a
+literal when it expands the statement, before jump optimization deletes the
+branch. The state-name tables are defined after port-open, because their
+initializer strings follow its diagnostics in retail `.rodata`. Linked as C
+with the port-open fallback, four images pass, and main differs only in the
+fallback's two strings. The partial build compiles with `-fdata-sections`, so
+fallback rodata sections follow all of the unit's literals. The unit stays in
+assembly until port-open matches or the placeholder rodata keeps its position.
 
 `sdk/__divdi3.c` restores libgcc2's signed quotient wrapper from typed
 m2c and the existing shared division context. Both negative operands
