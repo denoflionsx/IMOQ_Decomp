@@ -4,6 +4,10 @@ rom:0x4D404 reloc:MIPS_LO16 symbol:elgSkillTbl addend:-0x20
 // menu indexes breedTeachMsgTbl2[n - 1] with the -1 folded into the address.
 rom:0x1436F8 reloc:MIPS_HI16 symbol:breedTeachMsgTbl2 addend:-0x4
 rom:0x1436FC reloc:MIPS_LO16 symbol:breedTeachMsgTbl2 addend:-0x4
+// Particle generator pLife/pTex pairs, not references into the item lists.
+rom:0x1EF314 reloc:MIPS_NONE symbol:none
+rom:0x1EF8F4 reloc:MIPS_NONE symbol:none
+rom:0x1EFD8C reloc:MIPS_NONE symbol:none
 // Numbers in effect, enemy, and equipment parameters that read as addresses in msgtbl.
 rom:0x1EC85C reloc:MIPS_NONE symbol:none
 rom:0x1EF1FC reloc:MIPS_NONE symbol:none

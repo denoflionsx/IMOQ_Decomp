@@ -3718,6 +3718,18 @@ then the head, body, arm and leg lists. This preserves ten real relocations
 and removes 57 false pointer detections from packed pairs of short IDs.
 Native data, linked symbol bounds and the complete data range agree with retail.
 
+`trapitemlist` owns 65 private arrays of 130 packed item codes each, retaining
+retail names, declaration order and static linkage. The public `areaItemList`
+and `DangerItemBoxList` lookups each select six field attributes per server;
+`SukaItemBoxList` selects one list per server. Their 65 pointers remain symbolic
+relocations to the private arrays. Native payload, all 68 linked symbol bounds
+and bindings, and the complete aligned data range agree with retail.
+Three effect-generator words formerly read as references into
+`DangerItemBoxList23`: they are the adjacent short `pLife`/`pTex` fields in
+`BurstSmokeGenerator`, `MagicSquareGenerator` and `g_energyOutGenerator`.
+Their `MIPS_NONE` annotations preserve these numeric fields without exporting
+the unrelated private item array.
+
 `source/sdmng.cpp` links all 78 native functions; `NextProccess` keeps its
 zero-selection branch pair with a labeled `FAKEMATCH` dead store. The
 memory-card manager and save-menu callers agree on the slot information,
