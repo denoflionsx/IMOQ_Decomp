@@ -124,7 +124,7 @@ typedef char check_size_ccHackMenu[sizeof(ccHackMenu) == 0xa0 ? 1 : -1];
 extern const unsigned char lit3233[8];
 #define STR_SLASH ((char*)lit3233)
 
-extern ccMenuList menuList[89];
+ccMenuList menuList[89];
 extern ccChar* cmndSortRoot;
 extern ccChar* cmndPcRoot;
 extern ccChar* cmndEneRoot;
