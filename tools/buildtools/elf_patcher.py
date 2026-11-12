@@ -417,7 +417,6 @@ def main():
     parser.add_argument('--extern-section', action='append', default=[])
     parser.add_argument('--keep-symbols', type=Path, required=True)
     parser.add_argument('--order', type=Path, help='function order for units the layout places out of compiler order')
-    parser.add_argument('--named-text', action='store_true', help='name retained function sections for explicit layout selection')
     parser.add_argument('--keep-ctors', action='store_true', help='retain the initializer pointer table explicitly selected by the layout')
     parser.add_argument('--literals', type=Path, help='retail values of shared fallback literals')
     parser.add_argument('--data-literals', type=Path, help="retail values of literals in the unit's assembly-owned rodata")
@@ -442,9 +441,6 @@ def main():
                     (line.split() for line in args.literals.read_text().splitlines())}
     bound = bind_literals(data, literals) if literals else set()
     bound |= bind_placeholders(data)
-    if args.named_text:
-        functions = function_sections(read_elf(data))
-        rename_sections(data, {index: '.text.' + name for index, name in functions.items()})
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes(data)
     arguments = [argument for name in sorted(bound) for argument in ('--localize-symbol', name)]

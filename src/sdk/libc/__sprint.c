@@ -34,7 +34,6 @@
  * SUCH DAMAGE.
  */
 
-#include "include_asm.h"
 #include "stdio.h"
 #include "newlib_stdio.h"
 #include "newlib_fvwrite.h"

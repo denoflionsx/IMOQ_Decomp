@@ -1,5 +1,4 @@
 #include "eekernel.h"
-#include "include_asm.h"
 #include "libpad.h"
 #include "sifrpc.h"
 #include "stdio.h"

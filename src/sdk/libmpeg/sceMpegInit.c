@@ -1,4 +1,3 @@
-#include "include_asm.h"
 #include "eekernel.h"
 #include "string.h"
 #include "libmpeg.h"

@@ -7,7 +7,7 @@ This is a matching PS2 decompilation of USA SLUS_202.67. See
 - Edit Splat YAML directly. Do not patch generated assembly, linker scripts, or reconstructed C/C++ instruction bytes. Upstream mwccgap may replace its explicit assembly placeholders.
 - Run `ninja` before and after matching changes. All five image hashes must pass.
 - Do not add test suites. Verify changes with the build, retail checksums, and the relevant diff tools.
-- Keep untouched translation units as `asm`. Partially decompiled units may link C/C++ with `INCLUDE_ASM`/`INCLUDE_RODATA` fallbacks. Diff compiler-only objects so assembly fallbacks never count as recovered source; mark a unit complete only after removing its fallbacks.
+- Keep untouched translation units as `asm`. Partially decompiled MWCC units may link C/C++ with `INCLUDE_ASM`/`INCLUDE_RODATA` fallbacks; EE GCC units have none, and every source file must be linked by its layout. Diff compiler-only objects so assembly fallbacks never count as recovered source; mark a unit complete only after removing its fallbacks.
 - Preserve names, types, scope, and declaration order supported by retail evidence. Keep unknown names until their purpose is established across callers and overlays.
 - Follow the code and comment style below; preserve matching when formatting.
 - Prefer a natural match. A construct that exists only to force one (a dead initializer or store, a self-assignment, a discarded read, arena padding and the like) is a FAKEMATCH: allowed once ideas for a more natural match are exhausted, and only with a `// FAKEMATCH` comment that says what the construct does. Investigate compiler state separately from source.
@@ -26,7 +26,8 @@ This is a matching PS2 decompilation of USA SLUS_202.67. See
 - `config/<overlay>/<overlay>.*`: the same files for `gcmn`, `demo`, `desktop`, and `toppage`.
 - `config/iso.sha1`, `config/undefined_syms.txt`: shared input checksums and symbols.
 - `config/<overlay>/<overlay>.imports.txt`: remaining explicit address imports; prefer linked ownership.
-- `src/`, `include/`: reconstructed source and declarations.
+- `src/`, `include/`: reconstructed source and declarations. `src/source` and `src/system` hold the game, `src/mw` and `src/msl` the Metrowerks runtime and MSL, and `src/sdk/<library>` the Sony libraries, newlib (`libc`, `libm`), and `libgcc`.
+- `configure.py`: compilers and flags by source directory (`MWCC_UNITS`, `GCC_UNITS`), then the few files that differ. Prefer a directory setting to a per-file one.
 - `iso/`: locally extracted retail files; ignored by Git.
 - `asm/`, `assets/`, `build/`, `obj/`: generated files; ignored by Git.
 - `tools/setup.py`: pinned tool downloads.
@@ -69,13 +70,13 @@ foo_bar = func_83123456(
 2. Build before editing to establish the current checksum status. Get the declarations, rodata ownership, and control flow right before chasing scheduling or registers.
 3. Before writing or revising each function, generate [m2c pseudocode with its type context](docs/decompilation.md#starting-a-function-with-m2c) and use it as the base. Recover context declarations from the headers and retail DWARF; correct inferred types and restore inline APIs before tuning code generation.
 4. Integrate, build, and diff compiler-only and mwccgap placeholder objects. Both
-   must match before removing `NON_MATCHING` or crediting source progress.
+   must match before crediting source progress.
 5. Check that the new code is actually linked.
 
 Distinguish persistent runtime-helper masks from within-TU allocator state; see the verified compiler observations in `docs/decompilation.md`. An earlier TU is not a general solution to compiler entropy.
 
 Label every provisional matching trick `// FAKEMATCH` and say in the comment
-what it does. A function that needs one may be unguarded and counted once
+what it does. A function that needs one may be linked and counted once
 ideas for a more natural match are exhausted; replace the trick when its
 original form is recovered. Do not replace struct/class field access with
 pointer arithmetic.

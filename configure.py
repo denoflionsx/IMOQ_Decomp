@@ -28,306 +28,58 @@ TARGETS = {
 WIBO = 'tools/toolchain/wibo'
 PATCHER = 'tools/buildtools/elf_patcher.py'
 CONTEXT = 'tools/buildtools/mwcc_context.cpp'
-BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude'
-DEFAULT_FLAGS = '-O2,p -inline auto'
-MWCC_VERSIONS = {'mw/runtime': '3.0'}
-GCC_FLAGS = {
-    'sdk/__sprint': '-O2 -G0',
-    'sdk/_motionComp0': '-O2 -G0',
-    'sdk/quorem': '-O2 -G0',
-    'sdk/_sceFsIobSemaMK': '-O2 -G0',
-    'sdk/__kernel_rem_pio2': '-O2 -G0',
-    'sdk/sceMcInit': '-O2 -G0',
-    'sdk/__kernel_rem_pio2f': '-O2 -G0',
-    'sdk/_type2id': '-O2 -G0',
-    'sdk/malloc_extend_top': '-O2 -G0',
-    'sdk/CB_DelayTh': '-O2 -G0',
-    'sdk/kputchar': '-O2 -G0',
-    'sdk/__divdi3': '-O2 -G0',
-    'sdk/_send_to_iop': '-O2 -G0',
-    'sdk/__moddi3': '-O2 -G0',
-    'sdk/sceSifInitRpc': '-O2 -G0',
-    'sdk/_Balloc': '-O2 -G0',
-    'sdk/__udivdi3': '-O2 -G0',
-    'sdk/_lf_bind': '-O2 -G0',
-    'sdk/__umoddi3': '-O2 -G0',
-    'sdk/__ieee754_rem_pio2': '-O2 -G0 -fno-builtin',
-    'sdk/atan': '-O2 -G0 -fno-builtin',
-    'sdk/__ieee754_fmod': '-O2 -G0',
-    'sdk/sceMpegInit': '-O2 -G0',
-    'sdk/__sfvwrite': '-O2 -G0',
-    'sdk/memclr': '-O2 -G0',
-    'sdk/_initSeqAgain': '-O2 -G0',
-    'sdk/_doCSC': '-O2 -G0',
-    'sdk/__ieee754_atan2': '-O2 -G0 -fno-builtin',
-    'sdk/_free_r': '-O2 -G0 -fargument-noalias-global',
-    'sdk/_set_sreg': '-O2 -G0',
-    'sdk/sceVu0ApplyMatrix': '-O2 -G0',
-    'sdk/__ieee754_rem_pio2f': '-O2 -G0 -fno-builtin',
-    'sdk/__ieee754_sqrt': '-O2 -G0',
-    'sdk/QueueInit': '-O2 -G0',
-    'sdk/sceGsSyncPath': '-O2 -G0',
-    'sdk/__ieee754_acosf': '-O2 -G0 -fno-builtin',
-    'sdk/__ieee754_asinf': '-O2 -G0 -fno-builtin',
-    'sdk/sceCdStInit': '-O2 -G0',
-    'sdk/SetTLBHandler': '-O2 -G0 -fexceptions -fsjlj-exceptions',
-    'sdk/_fpadd_parts': '-O2 -G0',
-    'sdk/dpmul': '-O2 -G0',
-    'sdk/__kernel_cos': '-O2 -G0',
-    'sdk/sceGsSetDefDispEnv': '-O2 -G0',
-    'sdk/sceSdRemoteInit': '-O2 -G0',
-    'sdk/atanf': '-O2 -G0 -fno-builtin',
-    'sdk/floor': '-O2 -G0',
-    'sdk/__kernel_tanf': '-O2 -G0 -fno-builtin',
-    'sdk/topThread': '-O2 -G0',
-    'sdk/__ieee754_atan2f': '-O2 -G0 -fno-builtin',
-    'sdk/__kernel_sin': '-O2 -G0',
-    'sdk/sceMSIn_Init': '-O2 -G0',
-    'sdk/sceResetttyinit': '-O2 -G0',
-    'sdk/sceSifResetIop': '-O2 -G0',
-    'sdk/__ieee754_fmodf': '-O2 -G0',
-    'sdk/sceGsSetDefDBuff': '-O2 -G0',
-    'sdk/sceCdRead': '-O2 -G0',
-    'sdk/setD4_CHCR': '-O2 -G0',
-    'sdk/scalbn': '-O2 -G0',
-    'sdk/setD3_CHCR': '-O2 -G0',
-    'sdk/sceDevVu0CheckBusy': '-O2 -G0',
-    'sdk/sceSifInitIopHeap': '-O2 -G0 -fno-common',
-    'sdk/__errno': '-O2 -G0', 'sdk/sceGifPkInit': '-O2 -G0',
-    'sdk/sceGifPkReset': '-O2 -G0', 'sdk/acosf': '-O2 -G0',
-    'sdk/asinf': '-O2 -G0', 'sdk/atan2': '-O2 -G0',
-    'sdk/atan2f': '-O2 -G0', 'sdk/fmod': '-O2 -G0',
-    'sdk/fmodf': '-O2 -G0', 'sdk/sceGifPkReserve': '-O2 -G0',
-    'sdk/sqrt': '-O2 -G0', 'sdk/sqrtf': '-O2 -G0',
-    'sdk/_defStopDMA': '-O2 -G0', 'sdk/sceGifPkOpenGifTag': '-O2 -G0',
-    'sdk/abort': '-O2 -G0 -fno-optimize-sibling-calls', 'sdk/sceGifPkAddGsAD': '-O2 -G0',
-    'sdk/abs': '-O2 -G0', 'sdk/fabsf': '-O2 -G0 -mcpu=r4000',
-    'sdk/__make_dp': '-O2 -G0', 'sdk/__make_fp': '-O2 -G0',
-    'sdk/fabs': '-O2 -G0 -g',
-    'sdk/copysignf': '-O2 -G0',
-    'sdk/isnan': '-O2 -G0',
-    'sdk/copysign': '-O2 -G0',
-    'sdk/isinf': '-O2 -G0',
-    'sdk/fptodp': '-O2 -G0',
-    'sdk/_mbtowc_r': '-O2 -G0',
-    'sdk/fprintf': '-O2 -G0',
-    'sdk/dpcmp': '-O2 -G0',
-    'sdk/dptofp': '-O2 -G0',
-    'sdk/__fixsfdi': '-O2 -G0',
-    'sdk/sceGsResetPath': '-O2 -G0',
-    'sdk/__muldi3': '-O2 -G0',
-    'sdk/srand': '-O2 -G0',
-    'sdk/__unpack_f': '-O2 -G0',
-    'sdk/sceGifPkCnt': '-O2 -G0',
-    'sdk/sceGifPkEnd': '-O2 -G0',
-    'sdk/DIntr': '-Os -G0',
-    'sdk/_close_r': '-O2 -G0',
-    'sdk/_read_r': '-O2 -G0',
-    'sdk/_sbrk_r': '-O2 -G0',
-    'sdk/_write_r': '-O2 -G0',
-    'sdk/strlwr': '-O2 -G0',
-    'sdk/strupr': '-O2 -G0',
-    'sdk/_fstat_r': '-O2 -G0',
-    'sdk/_lseek_r': '-O2 -G0',
-    'sdk/sceGifPkTerminate': '-O2 -G0',
-    'sdk/_kill_r': '-O2 -G0',
-    'sdk/sceGsSwapDBuff': '-O2 -G0',
-    'sdk/sceGifPkRef': '-O2 -G0',
-    'sdk/malloc': '-O2 -G0',
-    'sdk/sceGsSetHalfOffset': '-O2 -G0',
-    'sdk/_printf_r': '-O2 -G0',
-    'sdk/tanf': '-O2 -G0',
-    'sdk/fptosi': '-O2 -G0',
-    'sdk/fptoui': '-O2 -G0',
-    'sdk/__sread': '-O2 -G0',
-    'sdk/scalbnf': '-O2 -G0',
-    'sdk/litodp': '-O2 -G0',
-    'sdk/__ieee754_sqrtf': '-O2 -G0',
-    'sdk/sceCdStatus': '-O2 -G0',
-    'sdk/sceGsSetDefClear': '-O2 -G0',
-    'sdk/_calloc_r': '-O2 -G0',
-    'sdk/dptoul': '-O2 -G0',
-    'sdk/__unpack_d': '-O2 -G0',
-    'sdk/sceGszbufaddr': '-O2 -G0',
-    'sdk/sceDeci2Open': '-O2 -G0',
-    'sdk/sceGsSyncVCallback': '-O2 -G0',
-    'sdk/dptoli': '-O2 -G0',
-    'sdk/_setlocale_r': '-O2 -G0',
-    'sdk/sceGifPkCloseGifTag': '-O2 -G0',
-    'sdk/sceCdGetError': '-O2 -G0',
-    'sdk/_fwalk': '-O2 -G0',
-    'sdk/supplement_crt0': '-O2 -G0',
-    'sdk/strstr': '-O2 -G0',
-    'sdk/sceGsSyncV': '-O2 -G0',
-    'sdk/_sprintf_r': '-O2 -G0',
-    'sdk/modff': '-O2 -G0',
-    'sdk/sceGsPutDispEnv': '-O2 -G0',
-    'sdk/sceGsPutDrawEnv': '-O2 -G0',
-    'sdk/__floatdidf': '-O2 -G0 -g',
-    'sdk/__floatdisf': '-O2 -G0 -g',
-    'sdk/__kernel_sinf': '-O2 -G0',
-    'sdk/__pack_f': '-O2 -G0',
-    'sdk/setup': '-O2 -G0',
-    'sdk/_sysbitInit': '-O2 -G0',
-    'sdk/floorf': '-O2 -G0',
-    'sdk/__kernel_cosf': '-O2 -G0',
-    'sdk/cosf': '-O2 -G0',
-    'sdk/__fixunsdfdi': '-O2 -G0',
-    'sdk/__pack_d': '-O2 -G0',
-    'sdk/sinf': '-O2 -G0',
-    'sdk/__fixunssfdi': '-O2 -G0',
-    'sdk/fflush': '-O2 -G0',
-    'sdk/__swsetup': '-O2 -G0',
-    'sdk/cos': '-O2 -G0',
-    'sdk/sin': '-O2 -G0',
-    'sdk/std': '-O2 -G0',
-    'sdk/_init_signal_r': '-O2 -G0',
-    'sdk/__smakebuf': '-O2 -G0',
-    'sdk/sceGsExecLoadImage': '-O2 -G0',
-    'sdk/sceGsResetGraph': '-O2 -G0',
-    'sdk/sceDevVif0Reset': '-O2 -G0',
-    'sdk/sceGsSetDefDrawEnv': '-O2 -G0',
-    'sdk/sceGsSetDefLoadImage': '-O2 -G0',
-    'sdk/__fpcmp_parts_d': '-O2 -G0',
-    'sdk/dpdiv': '-O2 -G0',
-    'sdk/_sceSDC': '-O2 -G0',
-    'sdk/QueryIntrContext': '-O2 -G0',
-    'sdk/__malloc_lock': '-O2 -G0',
-    'sdk/TerminateLibrary': '-O2 -G0',
+BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude -Isrc'
+# Compiler settings go by source directory: a key ending in "/" covers every unit below it, and a unit's own key
+# overrides its directories. See unit_settings().
+# MWCC: game code is MWCC 3.0.1 and compiles after the context unit; the Metrowerks runtime and MSL are MWCC 3.0.
+MWCC_DEFAULT = dict(version='3.0.1', flags='-O2,p -inline auto', context=True)
+MWCC_UNITS = {
+    'mw/': dict(version='3.0', flags='-O3,p -inline auto -sdatathreshold 0'),
+    'msl/': dict(version='3.0', flags='-O4,p -inline auto'),
+    'source/desktop': dict(flags='-O2'),
+    'source/evmng': dict(context=False),
+    'source/fractal': dict(flags='-O2,p -inline auto,level=8'),
+    'source/mailer': dict(context=False),
+    'source/menu': dict(context=False),
+    'source/particle': dict(context=False),
+    'source/snow': dict(flags='-O2,p'),
+    'source/water': dict(flags='-O4,p -inline auto'),
+    'source/webnews': dict(context=False),
+    'system/fade': dict(flags='-O2,p'),
+    'system/libcc3d': dict(flags='-O4,p -inline auto', context=False),
+    'system/libccs': dict(flags='-O4,p -inline auto'),
+    'system/libccs2': dict(flags='-O4,p -inline auto'),
+    'system/shadow': dict(flags='-O4,p -inline auto'),
 }
-GCC_VERSIONS = {
-    'sdk/DIntr': '2.9',
-    'sdk/_motionComp0': '2.9',
-    'sdk/_sceFsIobSemaMK': '2.9',
-    'sdk/sceMcInit': '2.9',
-    'sdk/_type2id': '2.9',
-    'sdk/CB_DelayTh': '2.9',
-    'sdk/kputchar': '2.9',
-    'sdk/_send_to_iop': '2.9',
-    'sdk/sceSifInitRpc': '2.9',
-    'sdk/_lf_bind': '2.9',
-    'sdk/sceMpegInit': '2.9',
-    'sdk/memclr': '2.9',
-    'sdk/_initSeqAgain': '2.9',
-    'sdk/_doCSC': '2.9',
-    'sdk/_set_sreg': '2.9',
-    'sdk/sceVu0ApplyMatrix': '2.9-dtls13010',
-    'sdk/QueueInit': '2.9',
-    'sdk/sceGsSyncPath': '2.9',
-    'sdk/sceCdStInit': '2.9',
-    'sdk/SetTLBHandler': '2.9',
-    'sdk/sceGsSetDefDispEnv': '2.9',
-    'sdk/sceSdRemoteInit': '2.9',
-    'sdk/topThread': '2.9',
-    'sdk/sceMSIn_Init': '2.9',
-    'sdk/sceResetttyinit': '2.9',
-    'sdk/sceSifResetIop': '2.9',
-    'sdk/sceGsSetDefDBuff': '2.9',
-    'sdk/sceCdRead': '2.9',
-    'sdk/setD4_CHCR': '2.9',
-    'sdk/setD3_CHCR': '2.9',
-    'sdk/sceDevVu0CheckBusy': '2.9',
-    'sdk/sceSifInitIopHeap': '2.9',
-    'sdk/sceDevVif0Reset': '2.9',
-    'sdk/QueryIntrContext': '2.9',
-    'sdk/sceGsSetDefDrawEnv': '2.9',
-    'sdk/sceGsResetGraph': '2.9',
-    'sdk/sceGsSetDefLoadImage': '2.9',
-    'sdk/sceGsExecLoadImage': '2.9',
-    'sdk/_sceSDC': '2.9',
-    'sdk/setup': '2.9',
-    'sdk/_sysbitInit': '2.9',
-    'sdk/sceCdStatus': '2.9',
-    'sdk/sceGsSetDefClear': '2.9',
-    'sdk/sceGszbufaddr': '2.9',
-    'sdk/sceDeci2Open': '2.9',
-    'sdk/sceGsSyncVCallback': '2.9',
-    'sdk/sceGifPkCloseGifTag': '2.9',
-    'sdk/sceCdGetError': '2.9',
-    'sdk/supplement_crt0': '2.9',
-    'sdk/sceGsSyncV': '2.9',
-    'sdk/sceGsPutDispEnv': '2.9',
-    'sdk/sceGsPutDrawEnv': '2.9',
-    'sdk/_defStopDMA': '2.9', 'sdk/sceGsResetPath': '2.9',
-    'sdk/sceGifPkCnt': '2.9', 'sdk/sceGifPkEnd': '2.9', 'sdk/sceGifPkTerminate': '2.9',
-    'sdk/sceGsSwapDBuff': '2.9',
-    'sdk/sceGifPkRef': '2.9',
-    'sdk/sceGsSetHalfOffset': '2.9',
-    'sdk/TerminateLibrary': '2.9',
+# EE GCC, by the toolchain names in tools/setup.py: Sony's libraries build with the DTL-S13010 toolchain; newlib and
+# libgcc build with GCC 2.96 and the older 991111 assembler.
+NEWLIB = dict(compiler='2.96', assembler='2.9-991111', flags='-O2 -G0 -g -fno-builtin')
+GCC_UNITS = {
+    'sdk/': dict(compiler='2.9-dtls13010', assembler='2.9-dtls13010', assembler_cpu='5900', flags='-O2 -G0'),
+    'sdk/libc/': NEWLIB,
+    'sdk/libgcc/': NEWLIB,
+    'sdk/libm/': NEWLIB,
+    'sdk/libc/_free_r': dict(flags=NEWLIB['flags'] + ' -fargument-noalias-global'),
+    'sdk/libc/abort': dict(flags=NEWLIB['flags'] + ' -fno-optimize-sibling-calls'),
+    'sdk/libkernl/DIntr': dict(flags='-Os -G0'),
+    'sdk/libkernl/SetTLBHandler': dict(flags='-O2 -G0 -fexceptions -fsjlj-exceptions'),
+    'sdk/libm/fabsf': dict(flags=NEWLIB['flags'] + ' -mcpu=r4000'),
+    'sdk/libm/modff': dict(assembler='2.96', assembler_cpu='4000'),
 }
-GCC_AS_VERSIONS = {
-    'sdk/SetTLBHandler': '2.96',
-    'sdk/sceCdRead': '2.96',
-    'sdk/__kernel_rem_pio2f': '2.9-991111',
-    'sdk/__ieee754_rem_pio2f': '2.9-991111',
-    'sdk/__ieee754_asinf': '2.9-991111',
-    'sdk/floorf': '2.9-991111',
-    'sdk/__ieee754_sqrtf': '2.9-991111',
-    'sdk/DIntr': '2.96',
-    'sdk/__sprint': '2.9',
-    'sdk/_motionComp0': '2.96',
-    'sdk/quorem': '2.9',
-    'sdk/__kernel_rem_pio2': '2.9',
-    'sdk/CB_DelayTh': '2.96',
-    'sdk/kputchar': '2.9-dtls13010',
-    'sdk/_Balloc': '2.9',
-    'sdk/__ieee754_rem_pio2': '2.9',
-    'sdk/atan': '2.9',
-    'sdk/__ieee754_fmod': '2.9',
-    'sdk/sceMpegInit': '2.96',
-    'sdk/memclr': '2.96',
-    'sdk/_initSeqAgain': '2.96',
-    'sdk/_doCSC': '2.96',
-    'sdk/__ieee754_atan2': '2.9',
-    'sdk/sceVu0ApplyMatrix': '2.9-dtls13010',
-    'sdk/__ieee754_sqrt': '2.9',
-    'sdk/QueueInit': '2.96',
-    'sdk/sceGsSyncPath': '2.96',
-    'sdk/__kernel_cos': '2.9',
-    'sdk/atanf': '2.9-991111',
-    'sdk/floor': '2.9',
-    'sdk/__kernel_sin': '2.9',
-    'sdk/__ieee754_fmodf': '2.9-991111',
-    'sdk/scalbn': '2.9',
-    'sdk/sceDevVif0Reset': '2.96',
-    'sdk/sin': '2.9',
-    'sdk/cos': '2.9',
-    'sdk/__fixsfdi': '2.9',
-    'sdk/__fixunsdfdi': '2.9',
-    'sdk/__fixunssfdi': '2.9',
-    'sdk/sceGsResetPath': '2.96',
-    'sdk/_sysbitInit': '2.96',
-}
-# Original `.S` units are preprocessed and assembled by this toolchain unless selected above.
-GAS_VERSION = '2.9'
-GCC_AS_CPUS = {
-    'sdk/__ieee754_acosf': '4000',
-    'sdk/__kernel_tanf': '4000',
-    'sdk/__ieee754_atan2f': '4000',
-    'sdk/modff': '4000',
-    'sdk/__kernel_sinf': '4000',
-    'sdk/__kernel_cosf': '4000',
-}
-FILE_FLAGS = {
-    'mw/runtime': '-O3,p -inline auto -sdatathreshold 0',
-    'msl/iostream': '-O4,p -inline auto',
-    'mw/gcc_wrapper': '-O3,p -inline auto',
-    'source/mwUtils_PS2': '-O2', 'system/main': '-O2',
-    'source/MediaTbl': '-O2', 'source/NameCodeTbl': '-O2',
-    'source/desktop': '-O2', 'source/htmltbl': '-O2',
-    'source/walltbl': '-O2', 'source/wavetbl': '-O2',
-    'system/fade': '-O2,p', 'source/snow': '-O2,p',
-    'system/oakdebug': '-O4,p', 'system/shadow': '-O4,p -inline auto',
-    'system/libcc3d': '-O4,p -inline auto',
-    'system/libccs': '-O4,p -inline auto -Isrc',
-    'system/libccs2': '-O4,p -inline auto',
-    'source/water': '-O4,p -inline auto',
-    'source/fractal': '-O2,p -inline auto,level=8',
-    'system/system': '-O2,p -inline auto -Isrc',
-}
+# Original `.S` units are preprocessed and assembled by this toolchain.
+GAS_VERSION = '2.9-dtls13010'
 # Retail ships an empty exception table and index, so compiled exception tables are never linked.
 DATA_SECTIONS = {'.data', '.rodata', '.sdata', '.sbss', '.bss', '.init', '.vtables', '.exception', '.exceptix'}
 AS_FLAGS = '-EL -march=r5900 -mabi=o64 -G0 -no-pad-sections -mno-pdr -mno-branch-relocs -Iinclude'
+
+
+def unit_settings(table, unit, defaults=()):
+    """A unit's settings: the defaults, then each directory entry containing it, then its own entry."""
+    settings = dict(defaults)
+    for key in sorted(table, key=len):
+        if unit == key or (key.endswith('/') and unit.startswith(key)):
+            settings.update(table[key])
+    return settings
 
 
 def config_path(target, suffix='.yaml'):
@@ -480,23 +232,10 @@ def build_target(ninja, target, basename, entries):
     # The retail objects of original assembly units were aligned beyond their `.align` directives.
     text_align = {segment.name: segment.align for segment in segments if segment.type == 'gas' and segment.align}
     link_objects = {str(entry.object_path) for entry in entries if entry.object_path is not None}
-    fallback_objects = set()
 
     data = Path('iso', basename + ('.rom' if target == 'main' else '')).read_bytes()
     pieces, code_units, literals, data_literals = [], [], {}, {}
     for seg in segments:
-        if seg.type == 'o' and seg.name.startswith(f'asm/{target}/nonmatchings/') and seg.name.endswith('.s'):
-            obj = str(Path('build', seg.name + '.o'))
-            if obj not in fallback_objects:
-                unit = Path(seg.name).parent.relative_to(Path('asm', target, 'nonmatchings')).as_posix()
-                source = next(s for s in segments if s.name == unit and s.type in ('c', 'cpp'))
-                function = next(f for f in source.spim_section.get_section().symbolList if f.getNameUnquoted() == Path(seg.name).stem)
-                alignment = function.contextSym.getAlignment()
-                if alignment is None:
-                    alignment = min(16, function.vram & -function.vram) if function.vram else 1
-                ninja.build(obj, 'ee_as', ['include/macro.inc', seg.name],
-                            implicit=[CROSS + 'as', 'include/gte_macros.inc'], variables={'align': f'--align-section=.text:{alignment}'})
-                fallback_objects.add(obj)
         if seg.type == 'o' and Path(seg.name).parts[0] == 'src' and not seg.section.startswith('.text'):
             # A compiled section placed by another image's layout, such as an overlay unit's small data in main.
             unit = str(Path(seg.name).relative_to('src').with_suffix(''))
@@ -562,29 +301,10 @@ def build_target(ninja, target, basename, entries):
                 text_align=text_align)
 
 
-def split_text_objects(entries):
-    """Objects whose text groups have another object or explicit padding between them."""
-    seen, split, previous = set(), set(), None
-    for entry in entries:
-        if entry.section_order_type != '.text':
-            continue
-        if entry.segment.type == 'pad':
-            previous = None
-            continue
-        obj = str(entry.object_path)
-        if obj != previous:
-            if obj in seen:
-                split.add(obj)
-            seen.add(obj)
-            previous = obj
-    return split
-
-
-def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonmatching):
+def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units):
     """Compile edges for one image's source units; data ownership may span images."""
     target, entries, linked, pieces = image['target'], image['entries'], image['linked'], image['pieces']
     names, refs_path = image['names'], image['refs_path']
-    split_text = split_text_objects(entries)
     commands = []
     for unit in dict.fromkeys([*image['code_units'], *linked]):
         src = source_path(unit)
@@ -600,111 +320,93 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
             # Native bootstrap assembly is linked by Splat, without C/C++ progress credit.
             report['metadata']['source_path'] = str(src)
             continue
+        if unit not in linked:
+            raise ValueError(f'{unit}: its layout does not link this source unit')
         is_c = src.suffix.lower() == '.c'
         is_gas = src.suffix == '.S'
-        gcc = unit in GCC_FLAGS or is_gas
+        gcc = unit_settings(GCC_UNITS, unit)
         if not is_gas:
             commands.append({'directory': str(Path.cwd()), 'file': str(src),
                              'arguments': ['clang' if is_c else 'clang++', '-m32', '-std=gnu89' if is_c else '-std=c++98',
                                            '-Iinclude', '-Isrc', '-fsyntax-only', str(src)]})
         sources = set()
         has_assembly = re.search(r'^\s*INCLUDE_(?:ASM|RODATA)\(', ''.join(source_lines(src, sources)), re.M) is not None
-        report['metadata'].update(complete=unit in linked and not has_assembly, source_path=str(src))
-        dependencies = image['source_dependencies'].copy()
-        context = '' if unit in ('source/evmng', 'source/mailer', 'source/menu', 'source/webnews', 'system/libcc3d', 'source/particle', 'mw/runtime') else f'--context {CONTEXT}'
-        if context:
-            dependencies.append(CONTEXT)
-        compiler = MWCC_TOOLCHAINS[MWCC_VERSIONS.get(unit, '3.0.1')]['compiler']
-        dependencies.append(compiler)
-        variables = {'compiler': compiler, 'flags': FILE_FLAGS.get(unit, DEFAULT_FLAGS), 'context': context,
-                     'names': ' '.join('--symbol-names ' + str(path) for path in symbol_name_files(target))}
         obj = f'build/{target}/{src}.o'
         raw = str(Path(obj).with_suffix('.raw.o'))
-        variables['raw'] = raw
-        outputs = []
-        if unit in linked:
-            owned = owned_sections[unit]
-            keep = f'build/{target}/keep/{unit}.txt'
-            code = Path(f'asm/{target}/{unit}.s')
-            functions = re.findall(r'^glabel (\S+)', code.read_text(), re.M) if code.exists() else []
-            link = f'build/src/{unit}.{linked[unit]}.o'
-            text_entries = [entry.section_link for entry in entries
-                            if str(entry.object_path) == link and entry.section_link.startswith('.text.')]
-            named_text = text_entries and link in split_text
-            if named_text:
-                functions = [name.removeprefix('.text.') for selector in text_entries for name in selector.split()]
-            # Assembly fallbacks keep address-suffixed names until their source definition replaces them.
-            keep_names = list(dict.fromkeys([names.get(function, function) for function in functions] + functions)) + sorted(owned_vtables[unit])
-            write_file(keep, ''.join(name + '\n' for name in keep_names))
-            keep_local = f'build/{target}/keep/{unit}.local.txt'
-            if target == 'main':
-                local_names = {name for piece in pieces if piece['unit'] != unit and piece['asmsection'] != '.text'
-                               and piece['path'] is not None for name in asm_labels(piece['path'])} | image['duplicate_names']
-            else:
-                local_names = image['main_names'] | image['duplicate_names']
-            write_file(keep_local, ''.join(name + '\n' for name in sorted(local_names)))
-            extern = ' '.join('--extern-section ' + section for section in sorted(DATA_SECTIONS - owned))
-            dependencies += [keep, keep_local, refs_path]
-            outputs.append(link)
-            link_input = obj if gcc else raw
-            literals = ''
-            if has_assembly:
-                link_input = f'build/{target}/{src}.asm.o'
-                variables['assembly'] = f'--asm-output {link_input}'
-                outputs += [link_input, str(Path(link_input).with_suffix('.raw.o'))]
-                if image['literals'].get(unit):
-                    literal_path = f'build/{target}/keep/{unit}.literals.txt'
-                    write_file(literal_path, ''.join(f'{name} {value}\n' for name, value in image['literals'][unit].items()))
-                    dependencies.append(literal_path)
-                    literals = f'--literals {literal_path} '
-            if image['data_literals'].get(unit):
-                data_literal_path = f'build/{target}/keep/{unit}.data_literals.txt'
-                write_file(data_literal_path, ''.join(f'{name} {value}\n' for name, value in image['data_literals'][unit].items()))
-                dependencies.append(data_literal_path)
-                literals += f'--data-literals {data_literal_path} '
-            # Separate text entries in the layout place functions out of compiler order.
-            order = ''
-            if len(text_entries) > 1:
-                order_path = f'build/{target}/keep/{unit}.order.txt'
-                write_file(order_path, ''.join(names.get(name, name) + '\n' for selector in text_entries
-                                               for name in (part.removeprefix('.text.') for part in selector.split())))
-                dependencies.append(order_path)
-                order = f'--order {order_path} '
-            named = '--named-text ' if named_text else ''
-            text_align = f'--text-align {image["text_align"][unit]} ' if unit in image['text_align'] else ''
-            ctors = '--keep-ctors ' if '.ctor' in owned else ''
-            variables['link_command'] = (f'&& $python -m tools.buildtools.elf_patcher {extern} {order}{literals}{named}{ctors}{text_align}--keep-symbols {keep} --globalize-names {refs_path} '
-                f'--keep-local-names {keep_local} {link_input} {link}')
-        else:
-            variables['flags'] += ' -DNON_MATCHING'
-        dependencies += [str(path) for path in sorted(sources - {src})]
-        rule = 'mwcc'
+        report['metadata'].update(complete=not has_assembly, source_path=str(src))
+        report['base_path'] = obj
+        dependencies = image['source_dependencies'].copy()
+        variables = {'raw': raw}
         if gcc:
             if src.suffix not in ('.c', '.S'):
                 raise ValueError(f'{unit}: EE GCC requires a C or preprocessed assembly unit')
+            if has_assembly:
+                raise ValueError(f'{unit}: EE GCC units have no assembly fallbacks')
             rule = 'ee_gcc'
-            # Complete GCC units link their normalized object; alias names stay intact there.
-            if unit in linked and not has_assembly:
-                variables['names'] = ''
-            variables['flags'] = GCC_FLAGS.get(unit, '') + ('' if unit in linked else ' -DNON_MATCHING')
-            version = GCC_VERSIONS.get(unit, GAS_VERSION if is_gas else '2.96')
-            profile = GCC_TOOLCHAINS[version]
-            assembler_profile = GCC_TOOLCHAINS[GCC_AS_VERSIONS.get(unit, version)]
-            variables.update(gcc=profile['compiler'], gcc_cpp=profile['cpp'], gcc_as=assembler_profile['assembler'],
-                             gcc_as_cpu=GCC_AS_CPUS.get(unit, '5900'))
+            profile = GCC_TOOLCHAINS[GAS_VERSION if is_gas else gcc['compiler']]
+            assembler_profile = GCC_TOOLCHAINS[GAS_VERSION if is_gas else gcc['assembler']]
+            variables.update(flags='' if is_gas else gcc['flags'], gcc=profile['compiler'], gcc_cpp=profile['cpp'],
+                             gcc_as=assembler_profile['assembler'], gcc_as_cpu=gcc['assembler_cpu'])
             dependencies += [profile['compiler'], profile['cpp'], assembler_profile['assembler'], 'tools/buildtools/ee_gcc.py']
+        else:
+            rule = 'mwcc'
+            mwcc = unit_settings(MWCC_UNITS, unit, MWCC_DEFAULT)
+            compiler = MWCC_TOOLCHAINS[mwcc['version']]['compiler']
+            variables.update(flags=mwcc['flags'], compiler=compiler, context=f'--context {CONTEXT}' if mwcc['context'] else '',
+                             names=' '.join('--symbol-names ' + str(path) for path in symbol_name_files(target)))
+            dependencies += [compiler] + ([CONTEXT] if mwcc['context'] else [])
+        owned = owned_sections[unit]
+        keep = f'build/{target}/keep/{unit}.txt'
+        code = Path(f'asm/{target}/{unit}.s')
+        functions = re.findall(r'^glabel (\S+)', code.read_text(), re.M) if code.exists() else []
+        link = f'build/src/{unit}.{linked[unit]}.o'
+        text_entries = [entry.section_link for entry in entries
+                        if str(entry.object_path) == link and entry.section_link.startswith('.text.')]
+        # Assembly fallbacks keep address-suffixed names until their source definition replaces them.
+        keep_names = list(dict.fromkeys([names.get(function, function) for function in functions] + functions)) + sorted(owned_vtables[unit])
+        write_file(keep, ''.join(name + '\n' for name in keep_names))
+        keep_local = f'build/{target}/keep/{unit}.local.txt'
+        if target == 'main':
+            local_names = {name for piece in pieces if piece['unit'] != unit and piece['asmsection'] != '.text'
+                           and piece['path'] is not None for name in asm_labels(piece['path'])} | image['duplicate_names']
+        else:
+            local_names = image['main_names'] | image['duplicate_names']
+        write_file(keep_local, ''.join(name + '\n' for name in sorted(local_names)))
+        extern = ' '.join('--extern-section ' + section for section in sorted(DATA_SECTIONS - owned))
+        dependencies += [keep, keep_local, refs_path]
+        outputs = [link]
+        # GCC units link their normalized object, MWCC units their raw one.
+        link_input = obj if gcc else raw
+        literals = ''
+        if has_assembly:
+            # mwccgap compiles the unit again with placeholders and transplants its assembly fallbacks.
+            link_input = f'build/{target}/{src}.asm.o'
+            variables['assembly'] = f'--asm-output {link_input}'
+            outputs += [link_input, str(Path(link_input).with_suffix('.raw.o'))]
+            if image['literals'].get(unit):
+                literal_path = f'build/{target}/keep/{unit}.literals.txt'
+                write_file(literal_path, ''.join(f'{name} {value}\n' for name, value in image['literals'][unit].items()))
+                dependencies.append(literal_path)
+                literals = f'--literals {literal_path} '
+        if image['data_literals'].get(unit):
+            data_literal_path = f'build/{target}/keep/{unit}.data_literals.txt'
+            write_file(data_literal_path, ''.join(f'{name} {value}\n' for name, value in image['data_literals'][unit].items()))
+            dependencies.append(data_literal_path)
+            literals += f'--data-literals {data_literal_path} '
+        # Separate text entries in the layout place functions out of compiler order.
+        order = ''
+        if len(text_entries) > 1:
+            order_path = f'build/{target}/keep/{unit}.order.txt'
+            write_file(order_path, ''.join(names.get(name, name) + '\n' for selector in text_entries
+                                           for name in (part.removeprefix('.text.') for part in selector.split())))
+            dependencies.append(order_path)
+            order = f'--order {order_path} '
+        text_align = f'--text-align {image["text_align"][unit]} ' if unit in image['text_align'] else ''
+        ctors = '--keep-ctors ' if '.ctor' in owned else ''
+        variables['link_command'] = (f'&& $python -m tools.buildtools.elf_patcher {extern} {order}{literals}{ctors}{text_align}--keep-symbols {keep} --globalize-names {refs_path} '
+            f'--keep-local-names {keep_local} {link_input} {link}')
+        dependencies += [str(path) for path in sorted(sources - {src})]
         ninja.build(obj, rule, str(src), implicit=dependencies, implicit_outputs=[raw] + outputs, variables=variables)
-        if unit in linked or report['name'] in nonmatching:
-            report['base_path'] = obj
-        if unit in linked and has_assembly:
-            attempt = f'build/{target}/nonmatching/{src}.o'
-            attempt_raw = str(Path(attempt).with_suffix('.raw.o'))
-            attempt_variables = variables | {'flags': variables['flags'] + ' -DNON_MATCHING',
-                                             'raw': attempt_raw, 'assembly': '', 'link_command': ''}
-            ninja.build(attempt, rule, str(src),
-                        implicit=dependencies, implicit_outputs=[attempt_raw], variables=attempt_variables)
-            if report['name'] in nonmatching:
-                report['base_path'] = attempt
     return commands
 
 
@@ -729,14 +431,14 @@ def target_layout(target, basename, entries, linked):
     if ctor_entries and has_init:
         raise ValueError(f'{target}: constructor table has both compiled and assembly ownership')
     has_init = has_init or bool(ctor_entries)
-    named_text = split_text_objects(entries)
     for entry in entries:
         if entry.segment.type == 'pad':
             body.append(f'. = . + 0x{entry.segment.size:X};')
             continue
         obj = str(entry.object_path)
         selector = entry.section_link
-        if selector.startswith('.text.') and obj not in named_text:
+        # `.text.<function>` entries only order a unit's functions; its text is one contiguous group.
+        if selector.startswith('.text.'):
             selector = '.text'
         if (obj, selector) in seen:
             continue
@@ -844,7 +546,7 @@ def build_objdiff_objects(units):
     print(f'Prepared {len(units)} objdiff reference objects.')
 
 
-def configure(noclean, objdiff, nonmatching=()):
+def configure(noclean, objdiff):
     asm_labels.cache_clear()
     symbol_names.cache_clear()
     source_path.cache_clear()
@@ -869,7 +571,7 @@ def configure(noclean, objdiff, nonmatching=()):
                            f'$context $assembly $names --source $in --output $out --raw $raw -- {BASE_FLAGS} $flags $link_command')
         ninja.rule('mwcc', compile_command, description='MWCC $in', depfile='$out.d', deps='gcc')
         gcc_command = ('$python -m tools.buildtools.ee_gcc --compiler $gcc --cpp $gcc_cpp --assembler $gcc_as '
-                       '--assembler-cpu $gcc_as_cpu $assembly $names --source $in --output $out --raw $raw -- $flags $link_command')
+                       '--assembler-cpu $gcc_as_cpu --source $in --output $out --raw $raw -- $flags $link_command')
         ninja.rule('ee_gcc', gcc_command, description='EE GCC $in', depfile='$out.d', deps='gcc')
         ninja.rule('mwld', f'$python -m tools.buildtools.mwld --linker {LINKER} --wibo {WIBO} '
                    '$in', description='MWLD $out')
@@ -914,17 +616,10 @@ def configure(noclean, objdiff, nonmatching=()):
             raise ValueError(f'source units and linked objects disagree: {sorted(actual ^ (linked | native))}')
         commands = []
         for context in contexts:
-            commands += build_units(ninja, context, owned_sections, owned_vtables, units, nonmatching)
+            commands += build_units(ninja, context, owned_sections, owned_vtables, units)
         build_link(ninja, [target_layout(c['target'], c['basename'], c['entries'], c['linked']) for c in contexts])
         ninja.default(['build/iso.ok'] + [f'build/{basename}.rom.ok' for basename in TARGETS.values()])
     if objdiff:
-        selected = [unit for unit in units if unit['name'] in nonmatching and 'base_path' in unit]
-        missing = set(nonmatching) - {unit['name'] for unit in selected}
-        if missing:
-            raise ValueError(f'No source unit for: {", ".join(sorted(missing))}')
-        if selected:
-            ninja_path = shutil.which('ninja') or str(Path(sys.executable).with_name('ninja'))
-            subprocess.run([ninja_path] + [unit['base_path'] for unit in selected], check=True)
         configuration = {'$schema': 'https://raw.githubusercontent.com/encounter/objdiff/main/config.schema.json',
                          'min_version': '3.8.3',
                          'custom_make': 'ninja', 'build_target': False, 'build_base': True,
@@ -941,8 +636,5 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('-noc', '--noclean', action='store_true', help='keep existing split and build artifacts')
     parser.add_argument('-objdiff', '--objdiff', action='store_true', help='keep the build and prepare reference objects for objdiff')
-    parser.add_argument('--nonmatching', action='append', default=[], metavar='TARGET/UNIT',
-                        help='build and enable a source attempt in objdiff (repeatable; implies --objdiff)')
     args = parser.parse_args()
-    objdiff = args.objdiff or bool(args.nonmatching)
-    configure(args.noclean or objdiff, objdiff, args.nonmatching)
+    configure(args.noclean or args.objdiff, args.objdiff)

@@ -34,18 +34,6 @@ GCC_TOOLCHAINS = {
         'compiler_hash': '59ec92b3f9f3513e0633331af304733e3094de30884e662a8cb584a51c1c42b5',
         'cpp_hash': 'f6f6b598f39649edfe171d6da8c7f91d07f2b87c2aeeffffbc5f566bfb1a39a9',
     },
-    '2.9': {
-        'cpp_defines': ['__GNUC__=2', '__GNUC_MINOR__=9'],
-        'root': 'tools/toolchain/ee-gcc2.9-991111a',
-        'assembler': 'tools/toolchain/ee-gcc2.9-991111a/ee/bin/as',
-        'assembler_hash': 'b086aa22d765e505d4e5158158dd598db5fc99a81420e5e859827ea93ccfccb0',
-        'compiler': 'tools/toolchain/ee-gcc2.9-991111a/lib/gcc-lib/ee/2.9-ee-991111-01/cc1',
-        'cpp': 'tools/toolchain/ee-gcc2.9-991111a/lib/gcc-lib/ee/2.9-ee-991111-01/cpp',
-        'url': 'https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.9-991111a.tar.xz',
-        'archive_hash': 'f07d1f38afa847197fb816237dbce64e79b2d37b738cb93fa4df3ac7aa1d16f3',
-        'compiler_hash': '9c86999a19f906edc86a05ed6c5ae5efcb49977d3deee8ca11a8022571d424a6',
-        'cpp_hash': 'b8aea7e60c9aaedc688e1eb27724ed01a7419cc931a287ba157dfd4b037781fa',
-    },
     '2.9-dtls13010': {
         'cpp_defines': ['__GNUC__=2', '__GNUC_MINOR__=9'],
         'root': 'tools/toolchain/ee-gcc2.9-dtls13010',

@@ -1,5 +1,4 @@
 #include "eekernel.h"
-#include "include_asm.h"
 
 typedef struct {
     int syscall;

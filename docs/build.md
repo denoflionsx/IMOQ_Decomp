@@ -13,18 +13,24 @@ python tools/setup.py
 ```
 
 Setup verifies installed downloads and preserves unchanged extracted files.
-It installs MWCC 3.0 / 3.0.1 and EE GCC 2.96-ee-001003-1 / 2.9-ee-991111-01; source units
-select their compiler in `configure.py`. Additional pinned 2.9-ee-991111
-archives supply the assembler variants used by units such as `floorf` and
-`kputchar`; the DTL-S13010 variant includes its Linux loader/runtime. The C++
-runtime uses MWCC 3.0; game units use 3.0.1. GCC profiles include their
-matching EE assembler; `GCC_AS_VERSIONS` can select another pinned assembler
-independently.
+It installs MWCC 3.0 / 3.0.1 and three EE GCC toolchains: 2.96-ee-001003-1, the
+DTL-S13010 SDK's 2.9-ee-991111-01 with its Linux loader/runtime, and the earlier
+2.9-ee-991111 release for its assembler.
+
+`configure.py` selects compilers and flags by source directory, then lists the
+few files that differ (`MWCC_UNITS`, `GCC_UNITS`):
+
+| Directory | Compiler | Flags |
+| --- | --- | --- |
+| `src/source`, `src/system` | MWCC 3.0.1 | `-O2,p -inline auto` |
+| `src/mw` | MWCC 3.0 | `-O3,p -inline auto -sdatathreshold 0` |
+| `src/msl` | MWCC 3.0 | `-O4,p -inline auto` |
+| `src/sdk/<Sony library>` | GCC 2.9-ee-991111-01 and assembler (DTL-S13010) | `-O2 -G0` |
+| `src/sdk/libc`, `libm`, `libgcc` | GCC 2.96 with the 2.9-ee-991111 assembler | `-O2 -G0 -g -fno-builtin` |
 
 Original assembly sources, `src/**/*.S`, use the `gas` segment type from
-`tools/splat_ext/`. EE `cpp` preprocesses them in assembler mode, and the
-`GAS_VERSION` toolchain assembles them unless `GCC_VERSIONS` or
-`GCC_AS_VERSIONS` selects another. Their objects are normalized and linked
+`tools/splat_ext/`. The `GAS_VERSION` toolchain preprocesses them in assembler
+mode and assembles them. Their objects are normalized and linked
 like complete GCC units; a segment's `align` sets text alignment the source
 does not record. Reconstructed native `.s` units remain `hasm`, assembled by
 GNU `as` without progress credit.
@@ -76,17 +82,13 @@ the combined object's C/C++ when an initial compiler-only comparison differs.
 `matched_data` does not establish data ownership or cover all game data. Image
 checksums exclude BSS; check its bounds and symbol addresses in the map.
 
-Enable an unfinished source attempt:
+Export one unit's comparison from the command line:
 
 ```sh
-python configure.py --nonmatching gcmn/source/dungeon
 tools/objdiff/objdiff-cli diff -p . -u gcmn/source/dungeon -o build/dungeon.diff.json
 ```
 
-Repeat `--nonmatching TARGET/UNIT` to select several attempts. They compile with
-`NON_MATCHING`, remain incomplete, and are not linked. Running `--objdiff` without
-selections restores the linked-source comparisons. CLI exports read existing
-objects; run Ninja after editing source.
+CLI exports read existing objects; run Ninja after editing source.
 
 [asm-differ](https://github.com/simonlindholm/asm-differ) uses the same reference
 and comparison objects:
@@ -148,24 +150,14 @@ one byte-identical entry becomes a reference to it; any other remains an error. 
 exception tables (`.exception`, `.exceptix`) are always discarded, because retail's
 exception table and index are empty.
 
-Partial GCC units use the same pinned, unmodified mwccgap as MWCC units.
-The wrapper compiles with `-ffunction-sections -fdata-sections` and adapts section
-names for mwccgap. It translates upstream's explicit nop placeholders, and the rodata arrays
-that follow them, into GNU assembly declarations; GCC would otherwise emit the
-arrays after every function, away from their text. Upstream performs the
-assembly transplant. Empty vendor
-RELA containers and unused empty default sections become discarded metadata.
-The adapter checks that each placeholder retains the complete assembled text
-section. The raw compiler and placeholder objects remain untouched. Compare the
-recovered functions in both compilations before linking. `--nonmatching`
-compiles the C drafts with GCC and excludes fallbacks.
-Compiler-only comparison copies for partial and unlinked GCC units restore
-assembler-safe symbol spellings through the reference name tables. Raw objects
-and combined link objects retain the original relocatable names.
+Only MWCC units can hold assembly fallbacks (`INCLUDE_ASM`, `INCLUDE_RODATA`), through
+the pinned, unmodified mwccgap; the raw compiler and placeholder objects remain
+untouched. Compare the recovered functions in both compilations before linking.
+EE GCC units are complete: `configure.py` rejects a fallback in one. It also
+rejects a source file that its layout does not link, so there are no unlinked drafts.
 
 `build/src/` contains the MWLD link copies; `build/link/` holds the staged link
-inputs. A partial linked unit's `--nonmatching` attempt goes under
-`build/<target>/nonmatching/src/`; it does not replace the linked fallback.
+inputs.
 
 ## Inspecting debug information
 

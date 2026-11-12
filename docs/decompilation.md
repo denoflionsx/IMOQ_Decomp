@@ -77,9 +77,10 @@ float temporary, was not needed and has no DWARF support.
    with the compiler output in `build/<target>/src/`.
 2. Recover declarations, ownership, and control flow before tuning allocation.
    Compiler flags are in `configure.py`; preserve source filename case.
-3. Change the code segment to `c` or `cpp`. Use
-   `INCLUDE_ASM("asm/<target>/nonmatchings/<unit>", symbol);` for unfinished functions.
-   Guard a C/C++ attempt with `NON_MATCHING` and put its include in the `#else` branch.
+3. Change the code segment to `c` or `cpp`. In an MWCC unit,
+   `INCLUDE_ASM("asm/<target>/nonmatchings/<unit>", symbol);` links an unfinished
+   function from assembly. EE GCC units have no fallbacks, and every source file
+   must be linked by its layout.
 4. Use dotted data entries (`.data`, `.rodata`, etc.) for sections owned by the
    compiled unit. Data stored in main by an overlay unit needs an `o` entry and a
    `linker_entry: false` extraction reference. Put BSS and small-BSS `o` entries
@@ -167,12 +168,22 @@ isolates mutually exclusive overlays in a shared context; it does not recover TU
 data ownership or resolve cross-image imports. Overlapping addresses alone do
 not establish an overlay-to-overlay dependency.
 
-C units listed in `configure.py`'s `GCC_FLAGS` default to the pinned EE GCC
-2.96-ee-001003-1 Linux preprocessor, frontend, and EE assembler. `GCC_VERSIONS`
-selects another pinned profile for a unit, `GCC_AS_VERSIONS` its assembler
-independently, and `GCC_AS_CPUS` the assembler's scheduling CPU. The frontend
-requires its input before `-o`. Partial GCC units use the same unmodified
-mwccgap as MWCC units; see [build.md](build.md#partial-units-and-build-objects).
+EE GCC units take their toolchain and flags from their directory (`GCC_UNITS` in
+`configure.py`), each a pinned Linux preprocessor, frontend, and EE assembler.
+Sony's libraries (the Sony profile) build with the DTL-S13010 SDK's GCC
+2.9-ee-991111-01 and its assembler at `-O2 -G0`. newlib's `libc` and `libm` and
+`libgcc` (the newlib profile) build with GCC 2.96-ee-001003-1 at
+`-O2 -G0 -g -fno-builtin`, newlib's own flags, and the assembler of the earlier
+`ee-gcc2.9-991111` release. Six files differ: `DIntr`, `SetTLBHandler`, `abort`,
+`_free_r` and `fabsf` add a flag, and `modff` takes the 2.96 assembler with R4000
+scheduling. Every unit was compiled with each pinned frontend and assembler:
+the three 2.9 frontends agree on every Sony unit except `sceVu0ApplyMatrix`,
+and only 2.96 reproduces newlib and `libgcc`. Among the assemblers, the
+DTL-S13010 one is the only one that reproduces every Sony unit (it fills return
+and call delay slots and keeps the floating-compare hazard nop), and the
+991111 one the only one that reproduces every newlib unit but `modff` (it keeps
+software floating-point call slots and FPU transfer delays). The frontend
+requires its input before `-o`. EE GCC units have no assembly fallbacks.
 Comparison copies normalize GCC's ELF ABI flags; link copies omit `.mdebug` and
 `.mdebug.eabi64`, which MWLD cannot place. Compiler-only raw objects stay untouched.
 
@@ -187,8 +198,8 @@ call and live stack frame shown in retail.
 ordering of its sign-mask construction and word load.
 `fabs` uses the scoped word-conversion macros from
 [fdlibm](https://github.com/mirror/newlib-cygwin/blob/master/newlib/libm/common/fdlibm.h).
-Their `do` scopes affect GCC's instruction ordering. Its `-g` option also reaches
-the historical assembler, which retains the final move before the return instead
+Their `do` scopes affect GCC's instruction ordering. The profile's `-g` also reaches
+the assembler, which then retains the final move before the return instead
 of moving it into the delay slot.
 
 The soft-float parts layout in `libgcc_fp.h` follows the [libgcc fp-bit interface](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/config/fp-bit.c#L312).
@@ -200,15 +211,14 @@ The single-precision variant uses a 32-bit fraction at `0xC`, confirmed by
 The historical EE assembler expands `move` to `daddu`; current binutils use `or`.
 Both perform a move, but `abs` needs the former for an instruction-exact match.
 
-`__fixsfdi`, `__fixunsdfdi`, and `__fixunssfdi` use the 2.96 frontend with the
-2.9 assembler, which preserves the software floating-point helper calls' delay
+`__fixsfdi`, `__fixunsdfdi`, and `__fixunssfdi` depend on the newlib profile's
+older assembler, which preserves the software floating-point helper calls' delay
 slots. In `__fixsfdi` it also retains the floating-point compare hazard nop,
-and with it the retail branch-target alignment; the newer assembler omits that
-nop for the EE CPU. For `__fixunsdfdi`, the 2.96 assembler also matches when
-given `-g`; the selected profile uses the older assembler without debug flags.
+and with it the retail branch-target alignment; the 2.96 assembler omits that
+nop for the EE CPU.
 
-`sceGsResetPath` uses the 2.9 frontend and 2.96 assembler, which places the final
-GIF reset store in the return delay slot. Its local `init_vif_regs.3` owns two
+`sceGsResetPath` depends on the Sony profile's assembler, which places the final
+GIF reset store in the return delay slot; the 991111 releases leave a nop. Its local `init_vif_regs.3` owns two
 aligned quadwords of VIF commands. The VU reset assembly's disposable zero-valued
 input operand is inferred from retail's scratch-register initialization; its
 overwritten value is never used by the surrounding C code.
@@ -227,8 +237,8 @@ Retail `__unpack_f` flushes exponent-zero inputs to `CLASS_ZERO`, including
 nonzero subnormal fractions. Every nonzero exponent follows the normal-number
 path; the fraction gains seven guard bits and an implicit one at bit 30.
 
-`sdk/DIntr.c` reconstructs both interrupt-control entry points with EE GCC 2.9,
-`-Os -G0`, and the 2.96 assembler. All 96 compiler-emitted bytes match.
+`sdk/libkernl/DIntr.c` reconstructs both interrupt-control entry points with the Sony profile
+at `-Os -G0`. All 96 compiler-emitted bytes match.
 `DIntr` preserves the initial masked status, computes its return flag inside
 the enabled branch, and polls CP0 through a separate block-local value.
 The status-mask order and loop alignment follow
@@ -244,7 +254,7 @@ driver's `-v -E` command. Direct `cpp` invocation does not define `__GNUC__` by
 itself. `strlwr` needs that identity to select newlib's scoped `tolower` macro
 instead of an out-of-line function call.
 
-`sceGsSwapDBuff` uses the 2.9 frontend and returns the selected draw-environment
+`sceGsSwapDBuff` returns the selected draw-environment
 call's result through a local. `libgraph_c.h` preserves the named double-buffer
 members and SDK record sizes, with named fields as needed and opaque unused registers;
 the detailed C++ bitfields remain in `libgraph.h`. `sceGsPutDispEnv` returns `void`.
@@ -255,7 +265,7 @@ the [CodeWarrior bridge in recvx-decomp](https://github.com/AshfordFamily/recvx-
 with the MIT notice retained. `dpcmp` uses an ordinary `int` declaration; replacing
 the explicit calls with C double comparisons changes the generated tests.
 
-`sceGsSetHalfOffset` uses the 2.9 frontend and the named scissor and XY-offset
+`sceGsSetHalfOffset` uses the named scissor and XY-offset
 fields in the C SDK view. Its coordinates use 16 subpixels per pixel, with an
 eight-subpixel half-field adjustment. Keeping the Y subpixel conversion before
 the branch preserves the retail allocation and packing order, as the permuter
@@ -286,20 +296,22 @@ with a negative shift count. Skipping that fold for an analysis invocation avoid
 the crash, but the generated signed test still needs its 64-bit width restored
 from the retail instruction. The installed m2c source remains unchanged.
 
-`__floatdidf` uses EE GCC 2.96 with `-g`, including the matching assembler
-option. Without debug information the assembler fills additional delay slots.
+`__floatdidf` depends on the newlib profile's `-g`, which also reaches the
+assembler. Without debug information the 2.96 assembler fills additional delay slots.
 The low-word mask remains explicit before the unsigned conversion, as in retail.
 
-`_sysbitInit` uses the 2.9 frontend with the 2.96 assembler, which places
-`_sysbitNext`'s final signed narrowing in the return delay slot; the 2.9
-assembler leaves a separate nop. The private bit-reader record is reconstructed
+`_sysbitInit` depends on the Sony profile's assembler, which places
+`_sysbitNext`'s final signed narrowing in the return delay slot; the 991111
+releases leave a separate nop. The private bit-reader record is reconstructed
 from the SDK's field accesses; no corresponding retail DWARF type was found.
 
-`modff`, `__kernel_sinf`, and `__kernel_cosf` use the 2.96 assembler's R4000
-scheduling. This preserves the FPU transfer delays and their effect on local
-branch alignment; R5900 scheduling omits those delays.
+`modff` uses the 2.96 assembler's R4000 scheduling, the one per-file assembler
+selection. This preserves the FPU transfer delays and their effect on local
+branch alignment; that assembler's R5900 scheduling omits those delays.
+`__kernel_sinf` and `__kernel_cosf` need the same delays, which the newlib
+profile's assembler also emits; with it `modff` differs in one branch target.
 
-`sdk/supplement_crt0.c` restores the seven startup-supplement functions with
+`sdk/libkernl/supplement_crt0.c` restores the seven startup-supplement functions with
 EE GCC 2.9. Each semaphore has its own chained count initialization. The syscall
 gates bind operands to their kernel ABI registers; `_setup` supplies its call
 number as a register input, allowing that register to hold the table base after
@@ -323,7 +335,7 @@ ps2sdk implementation reserves 56 bytes and marks that size as uncertain.
 This reconstruction keeps the retail allocation and derives its uncached alias
 from the linked object.
 
-`sdk/setup` keeps the early-kernel patch payload `osdsrc` in assembly data.
+`sdk/libkernl/setup` keeps the early-kernel patch payload `osdsrc` in assembly data.
 It is copied to the fixed kernel execution address `0x80074000`; its embedded
 kernel addresses remain unresolved bindings within that separate image. The
 host syscall table and library marker are owned by C, with the `kCopy` handler
@@ -338,13 +350,14 @@ with its AFL 2.0 attribution retained in `include/osd_config.h`.
 The retail `memchr`, `memcmp`, `memcpy`, `memmove`, `memset`, `strcat`, `strchr`,
 `strcmp`, `strcpy`, `strlen`, `strncmp` and `strncpy` are not compiled C. They are
 newlib's hand-written quadword assembly for the R5900 (`libc/machine/r5900/*.S`,
-Cygnus Solutions, 1999), linked from `src/sdk/<name>.S` with the Cygnus notice intact.
+Cygnus Solutions, 1999), linked from `src/sdk/libc/<name>.S` with the Cygnus notice intact.
 The same files ship with
 [PaRappa 2's toolchain](https://github.com/polybiusproxy/parappa2_gcc/tree/main/newlib/libc/machine/r5900),
 and [KH1's toolchain](https://github.com/ethteck/gcc-kh1/tree/master/newlib/libc/machine/r5900);
 retail keeps the source's unusual `pcpyud` operands and placeholder `nop`s.
-They build as `gas` units with the pinned `2.9` (991111a) preprocessor and assembler
-(`-EL -mcpu=5900 -mips3 -G0`); `strcat`'s `jal strcpy` stays a relocation.
+They build as `gas` units with the DTL-S13010 preprocessor and assembler (`GAS_VERSION`;
+`-EL -mcpu=5900 -mips3 -G0`); `strcat`'s `jal strcpy` stays a relocation. The 991111
+assembler encodes `memset`, `strcat`, `strlen` and `strncpy` differently.
 `memcpy`, `memmove`, `memset`, `strcpy` and `strncpy` use a revision of their short
 byte-tail loops: retail places the loop's last instruction before the branch with a
 `nop` in the slot, which none of nine tested assemblers produces from the Cygnus
@@ -368,7 +381,7 @@ EE GCC 2.96 register allocation and `memset` argument preparation. The chunk
 fields and macro follow Doug Lea's public-domain malloc 2.6.4 in
 [newlib 1.9](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdlib/mallocr.c).
 
-`sdk/__ieee754_sqrtf.c` matches the complete trial-subtraction root,
+`sdk/libm/__ieee754_sqrtf.c` matches the complete trial-subtraction root,
 exponent-zero passthrough, negative input operation, and guard-bit rounding.
 It retains fdlibm's subnormal-normalization branch under the shared EE
 `FLT_UWORD_*` classification macros, as `__ieee754_fmodf` does. Although the
@@ -378,10 +391,10 @@ constant addition as an `la` macro; the `ee-gcc2.9-991111` assembler targeting
 the R5900 expands it with retail's `addu` and keeps the initial FPU transfer
 delay. R4000 targets expand it with `daddu`.
 
-`sdk/floorf.c` matches all 240 bytes with EE GCC 2.96 and the assembler from
+`sdk/libm/floorf.c` matches all 240 bytes with EE GCC 2.96 and the assembler from
 `ee-gcc2.9-991111`. This vendor build preserves the FPU transfer delays while
-encoding EE's ordered `c.lt.s` comparison. The `991111a` and DTL-S13010
-variants omit those transfer delays; assembler 2.96 with R4000 scheduling
+encoding EE's ordered `c.lt.s` comparison. The later 991111a and DTL-S13010
+assemblers omit those transfer delays; assembler 2.96 with R4000 scheduling
 retains the delays but uses the different `0x3C` compare encoding. No
 function-body changes or instruction padding are needed. The complete C unit
 preserves exponent-zero negative passthrough and the exact single-precision
@@ -401,9 +414,9 @@ its low 32 bits in `__sFILE._offset`; the `__SOFF` flag tracks cache validity.
 [newlib 1.9's private stdio header](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdio/local.h).
 It binds an uninitialized stream to `_REENT` before testing `__sdidinit`.
 The shared reentrancy and locale globals remain assembly-backed dependencies:
-`impure_data` and `_impure_ptr` are grouped under `sdk/impure`, following
+`impure_data` and `_impure_ptr` are grouped under `sdk/libc/impure`, following
 [newlib's impure.c](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/reent/impure.c),
-and `__mb_cur_max` is under `sdk/locale_globals`, following
+and `__mb_cur_max` is under `sdk/libc/locale_globals`, following
 [newlib's locale.c](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/locale/locale.c).
 Keeping those data owners separate from `fflush` also allows the link adapter
 to remove its empty compiler data section.
@@ -426,10 +439,13 @@ The kernel argument area remains owned by the existing assembly BSS segment.
 
 ## Metrowerks compatibility
 
-`mwcc.py` runs the pinned compiler under Wibo. An empirical context TU precedes the
-game TU in the same process and its object is discarded. `configure.py` omits
-that context for `source/evmng`, `source/mailer`, `source/menu`, `source/webnews`,
-`source/particle`, `system/libcc3d`, and `mw/runtime`. In menu the context's helper masks keep
+`mwcc.py` runs the pinned compiler under Wibo. `configure.py`'s `MWCC_UNITS` gives
+the compiler version, flags and context by directory, then the files that differ;
+game code is MWCC 3.0.1 at `-O2,p -inline auto`. An empirical context TU precedes the
+game TU in the same process and its object is discarded. Of 202 units, 159 compile
+to the same object with or without it and 37 need it; the table omits
+it for the six that need its absence: `source/evmng`, `source/mailer`, `source/menu`,
+`source/webnews`, `source/particle`, and `system/libcc3d`. In menu the context's helper masks keep
 `ccMenuCtrl::TradeMenuDisp`'s font pointer out of `a0` next to its `(int)x` conversions.
 In evmng the first `fptosi` in `ccEvent::Execute` makes `a0` and `a1` interfere across
 the whole executor, moving every temporary two registers up.
@@ -552,8 +568,7 @@ rodata fallback. `ExecPatternIndex` is linked with its labeled identical-arm
 unknown. `SetupLaserShock` declares its locals in the retail
 debug-record order and reuses `li`: it first holds the frame index's parity, then
 the paired leaf index. That evaluates the parity test before the shock address,
-as retail does; a fresh conditional evaluates it afterward. Boss03 has no guarded
-drafts left.
+as retail does; a fresh conditional evaluates it afterward.
 
 Boss05 copies the complete `ccCharParamElement` in `CalcRealEx`; assigning its
 three members separately changes the copy loops. Its inferred screen dimensions,
@@ -571,7 +586,7 @@ supplies the six 6000-HP reset stores. Casting `br->personality` directly in the
 `BossParamOf` inline there also reorders the later fly-font float arguments. The
 inferred `SendMsgFlagOf(brother, msg)` accessor loads each brother pointer before
 the flag-table offset, and a redundant `(int*)` table cast (`FAKEMATCH`) evaluates
-`SetPatternTbl`'s argument before `this`. Boss05 has no guarded drafts left.
+`SetPatternTbl`'s argument before `this`.
 
 Fellow's inferred `HPOf`, `SPOf`, parameter, condition, maximum-value, person,
 and character-ID accessors preserve the saved-register allocation in `Influence`.
@@ -956,8 +971,7 @@ out-of-line constructor still calls.
 
 Strdemo's inferred `inline_depth(4)` similarly expands its scene effect-controller
 constructor and nested noise, sampling, shade, and skill-name updates. Without
-that scope, the compiler emits wrapper calls absent from retail. The unit's
-remaining guarded scene functions still need source and allocator investigation.
+that scope, the compiler emits wrapper calls absent from retail.
 
 At `-O2,p`, labels inside structured loops receive eight-byte alignment
 (`0x49ADC0`). A backward `goto` does not establish the same loop context;
@@ -1023,7 +1037,7 @@ Stock 3.0.1 retains runtime-helper register masks between files. A preceding
 double-add TU changes `EigenVector`'s instructions; disassembly at `0x4A5390`
 shows an empty reset loop. This supports the explicit compiler context without
 establishing the historical invocation.
-Seven units compile without the preceding context TU (listed under Metrowerks
+Six units compile without the preceding context TU (listed under Metrowerks
 compatibility). In libcc3d,
 the context adds interference edges against `a0` and `a1`, changing the fog-color
 temporary and GIF tag constant allocations.
@@ -1076,22 +1090,10 @@ defaults and numeric conversions found no form matching both. Debugger-modified
 objects are diagnostic: keep them outside the link and rebuild ordinary objects
 before checking image hashes.
 
-Compiling the genuine `moveED` and `moveEDD` drafts before `exclusive` resolves
-both call orders with the unmodified compiler. The enemyD profile enables those
-drafts with `NON_MATCHING`; the layout selects only the seven verified native
-functions and keeps both movement routines and their jump tables in standalone
-assembly objects. The adapter drops the unselected native definitions and their
-private tables. That linked `exclusive` first. Both movement routines now
-link from C as well, with labeled `FAKEMATCH` arena padding ahead of their
-float-order calls, and the unit is back on its plain `cpp` and `.rodata`
-entries with default flags.
-
-Text groups separated by another object use named function sections in the link
-copy, allowing native code before and after an assembly fallback. Adjacent groups
-retain the existing whole-object ordering, including required inline definitions.
-Comparison objects keep their original metadata. Standalone fallback alignment
-comes from the retail function's metadata or its address alignment, like other
-assembly inputs; no instruction or compiler bytes are changed.
+Compiling `moveED` and `moveEDD` before `exclusive` resolves both call orders
+with the unmodified compiler. Both movement routines link from C, with labeled
+`FAKEMATCH` arena padding ahead of their float-order calls, and the unit uses
+plain `cpp` and `.rodata` entries with default flags.
 
 Output that depends on stale arena bytes can also depend on the checkout path. At
 one commit, with identical command lines and environment, `ccBoss08::OnThinkMagic`'s
@@ -1293,8 +1295,8 @@ orders that differ from the reverse of the DWARF listing.
 
 The stale float-node flag couples neighbouring functions. Compiling `ccMenuCtrl::ItemMenuDisp`
 from source instead of its placeholder flipped the `DispSelectCursol` constant load in the
-already matching `ImportantItemMenuDisp` that follows it. When a new function breaks a
-later one only in float argument order, keep the new one guarded until both agree.
+already matching `ImportantItemMenuDisp` that follows it. A change that breaks a
+later function only in float argument order has to be solved together with it.
 
 `ccMenuCtrl::StreamMenu`'s fade call needs its `448.0f` node nonzero and the second `0.0f`
 node zero. With `TargetMenu` compiled, that takes a skip test spelled
@@ -1545,7 +1547,7 @@ compiler-owned `.ctor` entries, with its start and end derived from the first
 and last selected entries; layout padding supplies the trailing zero words.
 Keep unknown references fatal and check every image byte.
 
-The six `sdk/_sceSDC` cache functions use EE GCC 2.9. Small inline wrappers
+The six `sdk/libkernl/_sceSDC` cache functions use EE GCC 2.9. Small inline wrappers
 express cache operations, `sync`, and CP0 tag reads; the index loops and
 inclusive physical-address checks remain C. Each 64-byte index visits both
 cache ways. The interrupt-safe entry points preserve the original interrupt
@@ -1553,7 +1555,7 @@ enable state, while the `i` variants only align the endpoints and tail-call
 the cache loop. Compiler-only objects match all six functions without assembly
 fallbacks.
 
-`sdk/_kTLBException.s` preserves native TLB/debug exception entry and return.
+`sdk/libkernl/_kTLBException.s` preserves native TLB/debug exception entry and return.
 The shared save macro uses `k0` to reach the linked `hstack` context without
 using the interrupted stack; the reserved `k0`/`k1` slots remain unsaved.
 Local continuation labels replace function-plus-offset references when entering
@@ -1562,14 +1564,14 @@ their extracted data sections, with symbol relocations retained. Typed m2c
 cannot reconstruct this nonstandard stack and exception-return ABI, so this
 native source receives no C/C++ progress credit.
 
-`sdk/cos.c` and `sdk/sin.c` restore the double-precision fdlibm wrappers,
+`sdk/libm/cos.c` and `sdk/libm/sin.c` restore the double-precision fdlibm wrappers,
 including the nonfinite `x - x` path and the reduced-angle quadrant dispatch.
-Like the 64-bit conversion helpers, their EE GCC 2.96 output needs the pinned
-2.9 assembler to preserve the retail helper-call delay slots. Both sources use
+Like the 64-bit conversion helpers, their EE GCC 2.96 output needs the profile's
+older assembler to preserve the retail helper-call delay slots. Both sources use
 the original scoped high-word macro and ordinary double arithmetic; neither has
 assembly fallbacks.
 
-`sdk/std.c` restores the six newlib FILE initialization/allocation functions
+`sdk/libc/std.c` restores the six newlib FILE initialization/allocation functions
 with EE GCC 2.96. The private `std` helper installs the existing stream
 callbacks; `__sfmoreglue` allocates four-record batches for `__sfp`, and cleanup
 walks the streams through `fflush`. The typed m2c result agrees with newlib
@@ -1578,7 +1580,7 @@ This software was developed by the University of California, Berkeley; its
 redistribution terms remain in `licenses/BSD-UC-1990.txt`. All six compiler-only
 functions match without assembly fallbacks.
 
-`sdk/__fpcmp_parts_d.c` uses the existing libgcc classification predicates.
+`sdk/libgcc/__fpcmp_parts_d.c` uses the existing libgcc classification predicates.
 Its paired-infinity and paired-zero checks precede the individual-operand
 checks, as in [GCC's fp-bit comparator](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/config/fp-bit.c#L1059).
 That control flow preserves separate conditional moves for infinity and zero
@@ -1586,7 +1588,7 @@ results. EE GCC 2.96 matches the complete function. The adapted source retains
 GCC's original notice and runtime linking exception; GPL text is in
 `licenses/GPL-2.0.txt`.
 
-`sdk/__smakebuf.c` restores newlib's stream-buffer allocation and terminal
+`sdk/libc/__smakebuf.c` restores newlib's stream-buffer allocation and terminal
 line-buffering path with EE GCC 2.96. `newlib_stat.h` follows the non-SVR4
 [newlib stat layout](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/include/sys/stat.h),
 with the [underlying types](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/include/sys/types.h)
@@ -1604,7 +1606,7 @@ itself remains asynchronous. Restored C GS register records mirror the existing
 C++ declarations. The timeout string is owned by this unit's compiled rodata,
 and scratchpad DMA addresses retain the retail low-address mask and SPR flag.
 
-`sdk/sceGsSetDefLoadImage.c` matches with EE GCC 2.9. The pixel-format switch
+`sdk/libgraph/sceGsSetDefLoadImage.c` matches with EE GCC 2.9. The pixel-format switch
 computes quadword counts for 32-, 24-, 16-, 8-, and 4-bit transfers;
 unsupported formats retain the retail zero count. The initializer uses typed
 GIF tag fields and GS register packing macros, then synchronizes before
@@ -1613,7 +1615,7 @@ the image tag last and each address after its register value, fixes
 short-parameter conversion order, register allocation, and tag-store
 scheduling. The switch table and size-error string link from C.
 
-`sdk/sceGsResetGraph.c` restores the reset/mode-change switch and
+`sdk/libgraph/sceGsResetGraph.c` restores the reset/mode-change switch and
 `sceGsGetGParam` with EE GCC 2.9. The latter owns its initialized, aligned
 function-local `gp` record, emitted as the retail `gp.6`; the data is linked
 from C with no absolute alias. Full reset masks GS interrupts, removes an
@@ -1622,7 +1624,7 @@ flush bit, while mode 5 updates parameters and CRT mode without resetting the
 GS. The kernel declarations follow the PS2SDK interfaces for `SetGsCrt` and
 64-bit `GsPutIMR`. Both compiler-only functions match without fallbacks.
 
-`sdk/sceGsSetDefDrawEnv.c` restores the eight-quadword drawing environment
+`sdk/libgraph/sceGsSetDefDrawEnv.c` restores the eight-quadword drawing environment
 with EE GCC 2.9. The C header mirrors the existing primitive-mode,
 color-clamp, and dithering bitfields, preserving their unused bits on updates.
 Frame, Z-buffer, scissor, test, and XY offset packing use the original GS
@@ -1630,7 +1632,7 @@ macros. The typed short return from `sceGszbufaddr` and short half-dimensions
 preserve the retail sign extensions before 64-bit register packing. The
 compiler-only function matches without assembly fallbacks.
 
-`sdk/RFU000_FullReset.s` restores the 138 native kernel syscall gates as an
+`sdk/libkernl/RFU000_FullReset.s` restores the 138 native kernel syscall gates as an
 ordered `EE_SYSCALL` table. Every gate loads its signed selector into `v1`,
 executes `syscall`, and returns through the original `jr ra`/`nop` sequence
 without changing the argument/result ABI. The patched alarm selectors (`0xFC`,
@@ -1638,13 +1640,13 @@ without changing the argument/result ABI. The patched alarm selectors (`0xFC`,
 remain unchanged. Typed m2c identifies the syscall as unsupported, so the
 gates stay native source with no C/C++ progress credit.
 
-`sdk/QueryIntrContext.c` restores the 14 interrupt-control/alarm functions
+`sdk/libkernl/QueryIntrContext.c` restores the 14 interrupt-control/alarm functions
 with EE GCC 2.9. CP0 status reads and `sync` remain hardware primitives;
 ordinary wrappers preserve the previous EIE state and the syscall result.
 The four private setup/copy gates retain their actual register-bound ABI,
 and the host `SysEntry` table owns a relocatable pointer to its private `kCopy`.
 
-The alarm patch payloads remain in `sdk/alarm_payload` assembly data:
+The alarm patch payloads remain in `sdk/libkernl/alarm_payload` assembly data:
 `srcfile` is copied to kernel address `0x80076000`, and `eenull` to `0x82000`.
 Their embedded kernel references remain separate-image bindings, without C
 progress credit. Explicit byte types prevent payload instruction words from
@@ -1659,7 +1661,7 @@ arena state in unrelated C++ units; upstream observed this in enemy4's
 `moveE4` floating-point argument order when exposing `SetGsCrt`/`GsPutIMR`.
 Those declarations are likewise kept in their GS C implementation.
 
-`sdk/dpdiv.c` restores libgcc's inline `_fpdiv_parts` API and NaN accessor
+`sdk/libgcc/dpdiv.c` restores libgcc's inline `_fpdiv_parts` API and NaN accessor
 with EE GCC 2.96. The typed m2c flow agrees with fp-bit's classification,
 sign/exponent handling, bitwise quotient construction, and remainder-aware
 guard-byte rounding. The NaN accessor refers to linked `__thenan_df`, owned by
@@ -1668,8 +1670,8 @@ address. The adapted source retains GCC's notice and runtime linking
 exception, with GPL text in `licenses/GPL-2.0.txt`. Compiler-only code matches
 without fallbacks.
 
-`sdk/sceDevVif0Reset.c` restores all eight VIF0 control functions with the
-EE GCC 2.9 frontend and pinned 2.96 assembler. The local `Vif0Condition`
+`sdk/libdev/sceDevVif0Reset.c` restores all eight VIF0 control functions with the
+Sony profile. The local `Vif0Condition`
 layout is inferred from register reads and stores, rather than a recovered
 DWARF type name. It retains the cycle read before the sync-state check and
 the mixed word/halfword/byte snapshot fields. FIFO submission uses the retail
@@ -1678,7 +1680,7 @@ status-bit check stops submission; error setup returns the value retained in
 `v0`. Local interface declarations avoid shared-header MWCC state changes. All
 eight compiler-only functions match without fallbacks.
 
-`sdk/_init_signal_r.c` restores all eight newlib signal functions with EE GCC
+`sdk/libc/_init_signal_r.c` restores all eight newlib signal functions with EE GCC
 2.96. Typed function-pointer array indexing replaces m2c's inferred byte-offset
 arithmetic; callbacks take one signal argument. The 32-entry allocation,
 invalid-signal errno handling, sentinel results, and reset-to-default before
@@ -1687,7 +1689,7 @@ originally by G. Haley. GCC reverses the source's forward initialization loop
 into the descending retail stores. Interface declarations remain local to this
 C unit. All eight compiler-only functions match without fallbacks.
 
-`sdk/sceSifInitIopHeap.c` restores the six IOP heap RPC functions with EE GCC
+`sdk/libkernl/sceSifInitIopHeap.c` restores the six IOP heap RPC functions with EE GCC
 2.9. The requests retain the size/mode/address word order and the load request's
 252-byte, explicitly terminated filename. The binding retry uses an empty
 countdown loop; the compiler inserts its retail pipeline-delay NOPs. Splat's
@@ -1697,7 +1699,7 @@ that false relocation. The RPC client and request/reply buffers retain their
 attributes keep this older GCC profile from emitting the buffers as COMMON
 or zero-filled initialized data.
 
-`sdk/sceDevVu0CheckBusy.c` restores the thirteen VU0 control functions with
+`sdk/libdev/sceDevVu0CheckBusy.c` restores the thirteen VU0 control functions with
 EE GCC 2.9. Local COP2 accessors implement the control-register operations.
 The condition getter leaves the vector-register area unchanged; its distinct
 COP2 reads share one C temporary. The setter keeps a separate vector-area
@@ -1708,7 +1710,7 @@ The inferred condition record has a 16-byte-aligned vector area, six control
 words at `0x200`, and 16 halfwords at `0x218`. The pause switch owns its compiled
 jump table in rodata. No assembly fallbacks remain.
 
-`sdk/setD3_CHCR.c` restores five IPU DMA-control functions with EE GCC 2.9.
+`sdk/libipu/setD3_CHCR.c` restores five IPU DMA-control functions with EE GCC 2.9.
 The channel-control writers disable CPU interrupts, suspend DMA through the
 separate enable read/write registers, update CHCR, clear the suspend bit, and
 reenable interrupts. Stop/restart preserve the existing `sceIpuDmaEnv` layout;
@@ -1718,8 +1720,8 @@ QWC preserves the restart routine's temporary allocation. `sceIpuSync` retains
 its unused timeout argument and its blocking/polling mode distinction. All five
 compiler-only functions match without fallbacks.
 
-`sdk/scalbn.c` restores double-precision exponent scaling with EE GCC 2.96
-and the 2.9 assembler, including subnormal normalization, signed overflow and
+`sdk/libm/scalbn.c` restores double-precision exponent scaling with the newlib
+profile, including subnormal normalization, signed overflow and
 underflow, and NaN/infinity propagation. Typed m2c uses integer bit patterns for
 the soft-double call ABI; the source restores the double signature and IEEE
 word macros. The two read-only constants retain their extracted symbol names,
@@ -1729,7 +1731,7 @@ into `li.d` pseudos; the usual decimal spellings also parse one bit below retail
 in this compiler. The early underflow expression evaluates `x` before its
 constant. Compiler-only code and the owned read-only data match without fallbacks.
 
-`sdk/setD4_CHCR.c` restores IPU initialization and its private channel-control
+`sdk/libipu/setD4_CHCR.c` restores IPU initialization and its private channel-control
 writer with EE GCC 2.9. Typed m2c recovers the command/poll sequence and FIFO
 uploads. The aligned quadword tables retain their bytes and mutable-data
 ownership; volatile table reads preserve the retail reload before every FIFO
@@ -1746,8 +1748,8 @@ while other units retain the expanded interface. The source marks this
 inferred header boundary `FAKEMATCH`; the underlying class layout and accessor
 bodies are unchanged, and the compiler-only function matches.
 
-`sdk/sceCdRead.c` restores asynchronous read RPC submission with EE GCC
-2.9 and the 2.96 assembler. Typed m2c supplies the 24-byte request layout,
+`sdk/libcdvd/sceCdRead.c` restores asynchronous read RPC submission with the Sony
+profile. Typed m2c supplies the 24-byte request layout,
 mode flags, cache writebacks, callback-state updates, and failure semaphore
 release. A typed view covers the shared 4096-byte command buffer's request
 prefix without migrating its ownership. Sector patterns 1 and 2 select
@@ -1756,12 +1758,12 @@ prefix without migrating its ownership. Sector patterns 1 and 2 select
 The read-mode and failure semaphore accesses use volatile views of the
 shared globals. This preserves the common format-switch load and orders
 the semaphore-ID read after both callback flags are cleared, as retail
-does; their storage declarations remain unchanged. The 2.96 assembler
+does; their storage declarations remain unchanged. The profile's assembler
 places the semaphore load in the call delay slot. `scePrintf` retains its
 void SDK interface. Compiler-only code matches all 480 bytes, and the two
 private diagnostics are compiler-owned.
 
-`sdk/sceGsSetDefDBuff.c` restores double-buffer environment setup with EE GCC
+`sdk/libgraph/sceGsSetDefDBuff.c` restores double-buffer environment setup with EE GCC
 2.9. Typed m2c recovers the two display/draw environments, optional clear packets,
 GIF-tag fields, and mode-dependent second framebuffer offset. The C frame record
 exposes the existing C++ FBP/FBW/PSM/FBMSK bitfields alongside its packed-word
@@ -1770,7 +1772,7 @@ allocation; the second display FBP is assigned before the first draw FBP.
 The existing integer API is retained, but retail leaves its return value
 unspecified. Compiler-only code matches without fallbacks.
 
-`sdk/__ieee754_fmodf.c` matches with EE GCC 2.96 and the `ee-gcc2.9-991111`
+`sdk/libm/__ieee754_fmodf.c` matches with EE GCC 2.96 and the `ee-gcc2.9-991111`
 assembler, which preserves the FPU-transfer delay. It follows the
 [newlib float implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/ef_fmod.c)
 with the later `FLT_UWORD_*` classification for an EE float unit without
@@ -1780,7 +1782,7 @@ retail's exponent-instruction ordering. Retail omits the final `x *= one`, but
 the unused `one` remains in the unit's rodata before the signed-zero table.
 The Sun notice and Ian Lance Taylor conversion attribution are retained.
 
-`sdk/sceSifResetIop.c` links the IOP reset, two status queries, and reboot
+`sdk/libkernl/sceSifResetIop.c` links the IOP reset, two status queries, and reboot
 command builder from C with EE GCC 2.9. Typed m2c supplies the reset packet,
 DMA descriptor, register handshake, status queries, and reboot command construction. The packet model covers only the known
 `0x68`-byte prefix; the larger BSS allocation and its following region remain
@@ -1802,7 +1804,7 @@ fallbacks remain. Link staging removes unused empty sections from compiler
 objects as well as assembly objects: the now-complete unit otherwise leaves
 an empty `.bss` section that MWLD rejects. Raw objects remain untouched.
 
-`sdk/sceResetttyinit.c` restores sixteen terminal, VSync, heap-growth, and
+`sdk/libkernl/sceResetttyinit.c` restores sixteen terminal, VSync, heap-growth, and
 syscall-shim functions. Typed m2c recovers lazy TTY initialization, supported
 descriptors, error results, and the interrupt-preserving heap update. The
 VSync flag and 64-bit timestamp are volatile interrupt mailboxes; this keeps
@@ -1816,7 +1818,7 @@ when checking short-loop spacing and adds an unnecessary NOP. All sixteen
 compiler-only functions match with EE GCC 2.9; compiled data owns `ttyinit`
 and the relocatable heap pointer. No assembly fallbacks remain.
 
-`sdk/sceMSIn_Init.c` restores seven MIDI input functions with EE GCC 2.9.
+`sdk/libmsin/sceMSIn_Init.c` restores seven MIDI input functions with EE GCC 2.9.
 Typed m2c and the retail context/buffer-group layouts recover buffer
 validation, packed channel messages, terminated exclusive messages, and the
 five- or seven-byte high-speed messages. The public signatures agree with the
@@ -1829,26 +1831,26 @@ and `do` loop preserve the distinct outer-validation and per-buffer error
 exits and the retail register allocation. All seven compiler-only functions
 match, and the unit links from C without assembly fallbacks.
 
-`sdk/__kernel_sin.c` restores the fdlibm double-precision sine kernel, including
+`sdk/libm/__kernel_sin.c` restores the fdlibm double-precision sine kernel, including
 the tiny-input conversion and optional tail correction. Typed m2c agrees with
 the [newlib reference](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/k_sin.c).
-Exact hexadecimal coefficients preserve the retail double words. EE GCC 2.96
-with the GCC 2.9 assembler preserves software floating-point call delay slots
+Exact hexadecimal coefficients preserve the retail double words. The newlib
+profile's assembler preserves software floating-point call delay slots
 and the seven literal-pool entries, including the repeated `S1` coefficient.
 The following `init_jk_349C28` table belongs to `__kernel_rem_pio2f` and links
 from that unit's rodata.
 
-`sdk/__ieee754_atan2f.c` restores the float quadrant reduction and tail
+`sdk/libm/__ieee754_atan2f.c` restores the float quadrant reduction and tail
 correction from typed m2c. The
 [newlib reference](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/ef_atan2.c)
 confirms the quadrant logic and sign-bit flip. Retail treats subnormals
 as zero and omits the general NaN/infinity cases. Exact hexadecimal constants
 retain its quadrant results, including the rounded half-pi correction used
-when the exponent difference exceeds 60. EE GCC 2.96 uses `-fno-builtin` to
-retain the `fabsf` call, and R4000 assembler scheduling preserves the FPU-transfer
+when the exponent difference exceeds 60. `-fno-builtin` retains
+the `fabsf` call, and the newlib profile's assembler preserves the FPU-transfer
 delays. The complete function links from C.
 
-`sdk/topThread.c` restores the kernel's deferred interrupt requests. Typed m2c
+`sdk/libkernl/topThread.c` restores the kernel's deferred interrupt requests. Typed m2c
 recovers the 512-entry ring, two-byte operation/argument records, worker
 dispatch, and initialization failure paths. Wake and suspend requests for the
 interrupted thread are queued; requests for another thread use the low-level
@@ -1862,17 +1864,17 @@ C. Explicit BSS sections keep the zero-initialized objects out of this
 compiler profile's initialized data; the queue retains its eight-byte alignment.
 Only the semaphore fields and thread fields written by retail are initialized.
 
-`sdk/__kernel_tanf.c` restores the float tangent kernel and its thirteen
+`sdk/libm/__kernel_tanf.c` restores the float tangent kernel and its thirteen
 coefficients. Typed m2c agrees with the
 [newlib reference](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/kf_tan.c),
 including the quarter-pi reduction and compensated reciprocal. The reciprocal
 path clears twelve low significand bits in both operands before evaluating
 the correction. Exact hexadecimal coefficients preserve the retail table.
-EE GCC 2.96 with `-fno-builtin` retains the tiny-input `fabsf` call, and R4000
-assembler scheduling preserves FPU-transfer delays. The complete function
+`-fno-builtin` retains the tiny-input `fabsf` call, and the newlib profile's
+assembler preserves FPU-transfer delays. The complete function
 and coefficient table link from C.
 
-`sdk/floor.c` restores fdlibm's double-precision integer rounding from typed
+`sdk/libm/floor.c` restores fdlibm's double-precision integer rounding from typed
 m2c and the
 [newlib reference](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/s_floor.c).
 The low word remains signed during extraction, while the carry comparison uses
@@ -1880,12 +1882,12 @@ unsigned arithmetic. The final `INSERT_WORDS` union reconstructs the double
 without fixed-address references. Keeping `x` before the large constant in the
 inexact-raising additions preserves the retail helper argument order.
 
-EE GCC 2.96 with the GCC 2.9 assembler matches the complete function. The
+The newlib profile matches the complete function. The
 constant at `D_00349D78` links with this function rather than with the `atan`
 data. The following unreferenced scaling constants stay in a separate assembly
 segment.
 
-`sdk/atanf.c` restores float arctangent from typed m2c and the
+`sdk/libm/atanf.c` restores float arctangent from typed m2c and the
 [newlib reference](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/sf_atan.c):
 four range reductions, the split polynomial, and high/low angle tables.
 Retail omits the general NaN branch. Exact hexadecimal values recover all
@@ -1898,7 +1900,7 @@ expansion. The complete function matches with EE GCC 2.96. Read-only data owns
 all 84 constant bytes, with the retail ELF's local `atanhi`, `atanlo`, `aT`,
 `one`, and `huge` names restored. No assembly fallbacks remain.
 
-`sdk/sceSdRemoteInit.c` links four EE GCC 2.9 sound RPC functions from C. Typed m2c recovers binding, DMA submission and polling, callback
+`sdk/libsdr/sceSdRemoteInit.c` links four EE GCC 2.9 sound RPC functions from C. Typed m2c recovers binding, DMA submission and polling, callback
 replacement, and command-specific transfer layouts. The
 [reference SDK header](https://github.com/parappadev/parappa2/blob/main/include/rtl/ee/libsdr.h)
 confirms one fixed `sceSdRemote` argument followed by varargs. The dispatcher
@@ -1923,7 +1925,7 @@ All writable state remains assembly, including the DMA descriptor's relocatable
 assembler-named reference and unresolved callback-stack allocation. YAML and
 the diagnostic literal also remain assembly.
 
-`sdk/sceGsSetDefDispEnv.c` restores default display setup with EE GCC 2.9,
+`sdk/libgraph/sceGsSetDefDispEnv.c` restores default display setup with EE GCC 2.9,
 following the [ICO reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libgraph/graph003.c).
 NTSC/PAL origins, interlace and frame-mode handling, horizontal magnification,
 framebuffer width, and background clearing are packed as whole register words
@@ -1939,17 +1941,17 @@ differs in four register choices per interlaced arm. The
 returns `void`; the existing double-buffer caller's unused `int` declaration
 is ABI-compatible. The function and diagnostic literal link from C.
 
-`sdk/__kernel_cos.c` restores the double-precision cosine kernel, its tail
+`sdk/libm/__kernel_cos.c` restores the double-precision cosine kernel, its tail
 correction, and the word-based quarter-argument split from typed m2c and the
 [newlib reference](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/k_cos.c).
 The `INSERT_WORDS` macro is shared with `floor` through `ieee_words.h`; both
 words are assigned before reading the union's double value. Exact hexadecimal
-coefficients preserve all six retail literal-pool entries. EE GCC 2.96 with
-the GCC 2.9 assembler retains the software floating-point call delay slots.
+coefficients preserve all six retail literal-pool entries. The newlib
+profile's assembler retains the software floating-point call delay slots.
 The complete kernel and its literal pool link from C. The following `init_jk`
 table belongs to `__kernel_rem_pio2` and links from that unit's rodata.
 
-`sdk/dpmul.c` restores software double multiplication from typed m2c and
+`sdk/libgcc/dpmul.c` restores software double multiplication from typed m2c and
 [GCC's fp-bit implementation](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/config/fp-bit.c).
 The four products of 32-bit significand halves, cross-product carry, normalization,
 and guard-byte tie handling match with EE GCC 2.96. The low accumulator retains
@@ -1958,7 +1960,7 @@ The shared `__thenan_df` record is read-only and remains relocatable for the
 division and addition helpers. The complete function and record link from C.
 The GNU notice and linking exception are retained.
 
-`sdk/_fpadd_parts.c` restores software double addition and subtraction and
+`sdk/libgcc/_fpadd_parts.c` restores software double addition and subtraction and
 their shared parts helper from typed m2c and
 [GCC's fp-bit implementation](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/config/fp-bit.c).
 The signed fraction difference remains 64-bit; narrower m2c temporaries do
@@ -1969,8 +1971,8 @@ and the shared NaN reference resolves to `dpmul`'s read-only record. All three
 functions match with EE GCC 2.96 and link from C. The GNU notice and linking
 exception are retained.
 
-`sdk/SetTLBHandler.c` links eighteen of nineteen TLB and debug functions
-from C with EE GCC 2.9 and the 2.96 assembler. Typed m2c supplies vector
+`sdk/libkernl/SetTLBHandler.c` links eighteen of nineteen TLB and debug functions
+from C with the Sony profile and exception flags. Typed m2c supplies vector
 registration, index validation, syscall installation, and the 32 MB mapping
 phases. The
 [PS2SDK interface](https://github.com/ps2dev/ps2sdk/blob/master/ee/kernel/include/kernel.h)
@@ -1994,7 +1996,7 @@ Counts are signed as in retail. Unlike the
 [modern implementation](https://github.com/ps2dev/ps2sdk/blob/master/ee/kernel/src/tlbfunc.c),
 retail updates `NumWiredEntries` before the extended mappings.
 
-`sdk/sceCdStInit.c` restores the ten streaming entry points with EE GCC 2.9.
+`sdk/libcdvd/sceCdStInit.c` restores the ten streaming entry points with EE GCC 2.9.
 Typed m2c restores the command buffer's 20-byte prefix and mode-byte
 copy, cache writeback, command semaphore, and uncached reply read. The mode
 record's padding byte remains untouched. Blocking reads issue at least one
@@ -2011,7 +2013,7 @@ Stream state and the dummy mode remain assembly data. The current data span
 also contains the adjacent libpad marker at ROM `0x1FA938`; migrating the
 stream state must preserve that separate library boundary.
 
-`sdk/__ieee754_asinf.c` reconstructs inverse sine from typed m2c and the
+`sdk/libm/__ieee754_asinf.c` reconstructs inverse sine from typed m2c and the
 [fdlibm float implementation](https://github.com/mirror/newlib-cygwin/blob/master/newlib/libm/math/ef_asin.c).
 The retail split pi/2 uses `0x3FC90FDA` and `0x33A22168`, rather than the
 newer reference's split. Exact hexadecimal floats preserve these and the
@@ -2024,7 +2026,7 @@ without C-body changes. That vendor assembler preserves the native FPU
 transfer delays and ordered `c.lt.s` encoding together. The complete unit
 links from C without assembly fallbacks or separate read-only data.
 
-`sdk/__ieee754_acosf.c` restores inverse cosine from typed m2c and the
+`sdk/libm/__ieee754_acosf.c` restores inverse cosine from typed m2c and the
 [fdlibm float implementation](https://github.com/mirror/newlib-cygwin/blob/master/newlib/libm/math/ef_acos.c).
 The three approximation regions preserve the split pi/2 correction and
 positive-input square-root residual, including truncation of the root's
@@ -2032,11 +2034,11 @@ low twelve mantissa bits. The nearest-float endpoint sums are explicit
 hexadecimal constants: folding `pi + 2 * pio2_lo` or `pio2_hi + pio2_lo`
 with the pinned compiler otherwise rounds one ULP below retail.
 
-EE GCC 2.96 with R4000 assembler scheduling matches the complete function,
+The newlib profile matches the complete function,
 which links from C. This unit has no separate read-only data to migrate.
 The Sun notice and float-conversion attribution remain.
 
-`sdk/sceGsSyncPath.c` reconstructs all five graphics-path waits from typed
+`sdk/libgraph/sceGsSyncPath.c` reconstructs all five graphics-path waits from typed
 m2c, restoring volatile MMIO reads and the VPU status `cfc2` primitive.
 The public timeout argument is unused in retail; the waits share one
 post-incrementing counter with a fixed `0x01000000` limit. A timeout prints
@@ -2045,14 +2047,14 @@ Nonblocking mode reports five independent busy bits in pipeline order.
 The [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/master/sce/libgraph/graph012.c)
 corroborates the interface and repeated diagnostic macro.
 
-The GCC 2.9 frontend and 2.96 assembler reproduce every instruction,
+The Sony profile reproduces every instruction,
 including the conditional busy-bit updates. Pairing the fifteen diagnostic
 strings with the function resolves the raw diff's string-relocation names.
 Their 400 bytes match retail; the following object's 16-byte alignment
 supplies the remaining eight bytes of section padding. Code and strings
 link from C without assembly fallbacks.
 
-`sdk/QueueInit.c` restores the DECI2 terminal unit from typed m2c. The
+`sdk/libkernl/QueueInit.c` restores the DECI2 terminal unit from typed m2c. The
 256-byte ring, twelve-byte packet header, and 28-byte control record follow
 their retail accesses; the
 [matching SDK reconstruction](https://github.com/denzi-gh/crashwoc-decomp-ps2/blob/main/src/sdk/sce/tty.c)
@@ -2063,7 +2065,7 @@ inserts CR before LF and counts consumed source bytes separately from
 packet bytes; the reader includes the terminating CR or LF in its result.
 Receive-size diagnostics preserve the retail continuation behavior.
 
-The GCC 2.9 frontend and 2.96 assembler reproduce the instruction stream,
+The Sony profile reproduces the instruction stream,
 including the four NOPs emitted for the empty receive-queue wait. No NOPs
 are inserted in source. Six functions have exact raw comparisons;
 `sceTtyRead` still reports two HI16 name/addend differences when objdiff
@@ -2080,7 +2082,7 @@ also link from C. `0x0037A800` is the `FILEDATA.ofs` value for
 ignored prevents an analysis-only file table from exporting private TTY
 data. The file table already stores the archive offset as an integer.
 
-`sdk/__ieee754_sqrt.c` restores the software double square root from typed
+`sdk/libm/__ieee754_sqrt.c` restores the software double square root from typed
 m2c and the
 [fdlibm implementation](https://github.com/mirror/newlib-cygwin/blob/master/newlib/libm/math/e_sqrt.c).
 The analysis context represents software-double arguments and results as
@@ -2091,7 +2093,7 @@ rounding follow the retail word arithmetic. `INSERT_WORDS` reconstructs
 the result without an uninitialized value or an absolute data binding.
 The Sun notice remains.
 
-EE GCC 2.96 with the 2.9 assembler reproduces the complete instruction
+The newlib profile reproduces the complete instruction
 stream. The nonvolatile local rounding constants fold to immediate one
 while the software comparison calls remain, as in retail. Splat had paired
 the high-word trial-bit load with a much later increment and invented
@@ -2099,7 +2101,7 @@ the high-word trial-bit load with a much later increment and invented
 independent integer constants. The complete function links from C and
 has no separately owned data.
 
-`sdk/__ieee754_rem_pio2f.c` restores range reduction from typed m2c and the
+`sdk/libm/__ieee754_rem_pio2f.c` restores range reduction from typed m2c and the
 [fdlibm float implementation](https://github.com/mirror/newlib-cygwin/blob/master/newlib/libm/math/ef_rem_pio2.c):
 the one-step signed pi/2 cases, cancellation-driven second and third
 corrections, and three base-256 chunks passed to the kernel reducer. The
@@ -2116,9 +2118,9 @@ Compiled read-only data owns 198 base-256 digits of 2/pi, 32 cancellation keys,
 and ten floats: 960 bytes ending at `0x00349AE0`. Retail ELF section symbols
 identify the following 56 bytes (`one` and `C1` through `C6`) as the next cosine
 object's static constants, distinct from its later literal pool. They remain
-assembly-owned by `sdk/__kernel_cos_constants`, outside this unit's C data.
+assembly-owned by `sdk/libm/__kernel_cos_constants`, outside this unit's C data.
 
-`sdk/sceVu0ApplyMatrix.c` reconstructs all 42 VU0 library
+`sdk/libvu0/sceVu0ApplyMatrix.c` reconstructs all 42 VU0 library
 functions, starting from individually generated typed m2c. Interfaces
 follow `libvu0.h` and the
 [SDK declarations](https://github.com/parappadev/parappa2/blob/main/include/rtl/ee/libvu0.h);
@@ -2139,8 +2141,8 @@ requested vector, before reading sticky clip flags. Batched projection
 and clipping preserve the native first-iteration behavior for their
 positive-count interfaces.
 
-The unit compiles and assembles with the `2.9-dtls13010` toolchain, and all 42
-functions are exact. That assembler encodes `vsqrt` without bit 21 and still
+The unit needs both the compiler and the assembler of the Sony profile's
+`2.9-dtls13010` toolchain, and all 42 functions are exact. That assembler encodes `vsqrt` without bit 21 and still
 fills the reset routine's return delay slot; the 2.96 assembler sets the bit and
 the 991111a assembler leaves the slot empty. Its compiler pads each FPU divide
 with the two `nop`s retail has in the projection and shadow matrices, which the
@@ -2169,7 +2171,7 @@ formula row at a time.
 MWLD 2.4 cannot open an object whose staged name is longer
 than 63 characters, so `configure.py` shortens longer names with a hash prefix.
 
-`sdk/_set_sreg.c` reconstructs all sixteen SIF command functions from typed
+`sdk/libkernl/_set_sreg.c` reconstructs all sixteen SIF command functions from typed
 m2c and links without function fallbacks. Existing DMA and kernel interfaces provide the surrounding
 context; the
 [SDK reconstruction](https://github.com/denzi-gh/crashwoc-decomp-ps2/blob/main/src/sdk/sce/sifcmd.c)
@@ -2218,7 +2220,7 @@ The complete unit owns its `.data` and `.bss`, with no function fallbacks.
 `sceSifInitRpc`'s first data object, `_sceSifInitCheck`, takes the eight-byte
 alignment that supplies the zero word after the check word.
 
-`sdk/_free_r.c` reconstructs free-list consolidation and heap trimming from
+`sdk/libc/_free_r.c` reconstructs free-list consolidation and heap trimming from
 typed m2c and Doug Lea's public-domain
 [malloc 2.6.4 in newlib 1.9](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdlib/mallocr.c).
 The existing 32-bit chunk header is retained alongside EE's 64-bit long
@@ -2233,9 +2235,9 @@ global bookkeeping. That alias contract allows the trim-threshold load before
 the merged-top stores, recovering their scheduling and the trim-call argument
 setup without changing the C body. The reentrancy pointer is only forwarded to
 other functions. The complete unit links from C without assembly fallbacks;
-allocator state remains owned by `sdk/malloc_extend_top`.
+allocator state remains owned by `sdk/libc/malloc_extend_top`.
 
-`sdk/__ieee754_atan2.c` restores double-precision quadrant reduction from
+`sdk/libm/__ieee754_atan2.c` restores double-precision quadrant reduction from
 typed m2c and Sun's
 [fdlibm implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/e_atan2.c),
 with its notice preserved. The software-double interface retains NaN
@@ -2244,15 +2246,15 @@ shortcuts, and the high-word sign change. Unlike the EE single-precision
 variant, the double implementation tests both words and retains the
 standard special-value paths.
 
-EE GCC 2.96 with `-fno-builtin` and the 2.9 assembler reproduces the entire
+The newlib profile reproduces the entire
 function and its 176-byte read-only section. Disabling builtins retains
 the explicit `fabs` call. Six file-local constants remain in retail order,
 followed by compiler-generated literal pools, including repeated values.
 ELF section symbols put the section start at `tiny` and its end before
-`sdk/__ieee754_fmod`'s `one`; the YAML follows those translation-unit
+`sdk/libm/__ieee754_fmod`'s `one`; the YAML follows those translation-unit
 boundaries.
 
-`sdk/_doCSC.c` restores all five IPU color-conversion and DMA feeder
+`sdk/libmpeg/_doCSC.c` restores all five IPU color-conversion and DMA feeder
 routines from typed m2c. Partial decoder/reference-image types
 cover the observed buffer, callback-owner, and macroblock-dimension fields.
 The [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libmpeg/csc.c)
@@ -2272,7 +2274,7 @@ reference-image conversion, and background callbacks run after conversion
 starts. DMA setup retains interrupt masking, and the channel-3 handler ends
 with the hardware sync/EI primitives.
 
-EE GCC 2.9 with the 2.96 assembler reproduces all five functions. The
+The Sony profile reproduces all five functions. The
 callback dispatcher returns `int`, as confirmed by its matched definition in
 `sceMpegInit.c`. Declaring it `void` changes the following IPU-control test's
 register allocation even though the caller discards the result. The scoped
@@ -2290,7 +2292,7 @@ allocating the reference count throws. These are partial declarations of
 the methods used here, not a replacement public MSL implementation.
 
 With the labeled assembly below, optimization level 4 and `inline_depth(4)`
-reproduce all four methods with MWCC 3.0.1, without assembly fallbacks.
+reproduce all four methods with MWCC 3.0 (3.0.1 gives the same object), without assembly fallbacks.
 Insertion's reference-counted
 constructor's `try` covers the pointer test, and inline MSL-style `copy_backward`,
 `fill_n` and `copy` helpers give retail's loop shapes. `length_error`'s destructor is an
@@ -2328,7 +2330,7 @@ template guard. `wchar_type` gives the DWARF's `ctype<w>` mangling. Retail dead-
 the unreferenced id (the DWARF records it, the symbol table does not), so the guard's
 `.sbss` stays assembly: the `-nodead` link would keep the compiled id ahead of it.
 
-`sdk/_initSeqAgain.c` reconstructs all nineteen MPEG sequence, reset,
+`sdk/libmpeg/_initSeqAgain.c` reconstructs all nineteen MPEG sequence, reset,
 error, and DMA helpers from typed m2c. The partial decoder records cover
 only identified members and explicitly padded unknown ranges. The
 [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libmpeg/init.c)
@@ -2349,7 +2351,7 @@ Error reporting preserves the owner load before the decoder-null check,
 callback fallback, and fixed 256-byte formatting buffer. Unsupported
 extensions report errors without inventing bitstream skipping behavior.
 
-EE GCC 2.9 with the 2.96 assembler reproduces all nineteen functions.
+The Sony profile reproduces all nineteen functions.
 `_initSeq` keeps signed `height / 2` expressions in its six field-initializer
 calls. The compiler reduces these even dimensions to one arithmetic shift;
 precomputing a half-height or spelling it as a shift changes the branch
@@ -2366,11 +2368,11 @@ scope. The first uses a 64-byte boundary, consistent with the
 This alignment supplies the gap after the preceding stream table. Their data
 section ends before the following IPU library-info record, as the retail ELF
 section symbols establish; that record remains assembly-owned by
-`sdk/ipu_library_info`. The nine strings match all 323 emitted bytes; the
+`sdk/libipu/ipu_library_info`. The nine strings match all 323 emitted bytes; the
 native span includes five additional alignment bytes. Compiled data owns both
 tables and the string pool; no assembly fallbacks remain.
 
-`sdk/memclr.c` reconstructs all seventeen libdma controller routines from
+`sdk/libdma/memclr.c` reconstructs all seventeen libdma controller routines from
 typed m2c, the shared channel layout, and the
 [SDK declarations](https://github.com/ethteck/kh1/blob/master/include/sdk/ee/libdma.h).
 The [archive reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libdma/libdma.c)
@@ -2394,7 +2396,7 @@ polls MADR against the requested limit. Pause retains the DMA-enable
 register sequence and returns the previous full CHCR; restart reports
 its previous start bit.
 
-EE GCC 2.9 with the 2.96 assembler reproduces all seventeen functions.
+The Sony profile reproduces all seventeen functions.
 The timeout helper keeps separate current and updated CHCR copies: it
 clears the updated start bit, copies that value back for the loop test,
 and publishes the updated word. Keeping that shared operation inline
@@ -2413,7 +2415,7 @@ arrays/library info retain their original scope. The disassembler's
 metadata ignores that false address. Text, writable data, and the private
 diagnostic pool are compiler-owned, with no assembly fallbacks.
 
-`sdk/__sfvwrite.c` restores newlib's vector stream writer from typed m2c
+`sdk/libc/__sfvwrite.c` restores newlib's vector stream writer from typed m2c
 and the [newlib 1.9 implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdio/fvwrite.c).
 The BSD notice is retained. `newlib_fvwrite.h` supplies the eight-byte
 `__siov` and twelve-byte `__suio` records, including the signed residual
@@ -2426,10 +2428,10 @@ String streams copy only the prefix that fits but consume the entire
 input count, preserving bounded-formatting length behavior. Line-buffered
 streams retain the newline-distance state across partial writes and flush
 when the newline is consumed. Write/flush failures preserve the remaining
-residual and set `__SERR`. The default EE GCC 2.96 profile reproduces the
+residual and set `__SERR`. The newlib profile reproduces the
 entire function exactly; it owns no separate data or read-only section.
 
-`sdk/sceMpegInit.c` reconstructs all thirty-five MPEG public-control,
+`sdk/libmpeg/sceMpegInit.c` reconstructs all thirty-five MPEG public-control,
 callback, arena-allocation, and picture-dispatch routines from typed m2c.
 The [SDK declarations](https://github.com/ethteck/kh1/blob/master/include/sdk/ee/libmpeg.h)
 confirm that callback registration returns the previous callback pointer;
@@ -2457,12 +2459,12 @@ pretested loop. Frame decoding keeps the reference-update result separate
 from the decoded flag, and field decoding returns early when the stream ends
 or the second field does not match the expected picture structure.
 
-The GCC 2.9 frontend with the 2.96 assembler reproduces all thirty-five
+The Sony profile reproduces all thirty-five
 functions. Compiled rodata owns the three strings and the switch table, and
 its 16-byte section alignment opens the unit's rodata at its retail boundary.
 No assembly fallbacks remain.
 
-`sdk/__ieee754_fmod.c` restores double-precision remainder from typed m2c
+`sdk/libm/__ieee754_fmod.c` restores double-precision remainder from typed m2c
 and Sun's [fdlibm implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/e_fmod.c),
 with its notice preserved. The high/low-word shift-and-subtract reduction
 retains subnormal normalization, borrow propagation, signed-zero returns,
@@ -2470,29 +2472,29 @@ and the exceptional multiply/divide path. The shared word macros rebuild
 the result without introducing an uninitialized C value; the temporary
 register reads in retail arise from the compiler's union-field updates.
 
-EE GCC 2.96 with the 2.9 assembler reproduces all `0x41C` code bytes and
+The newlib profile reproduces all `0x41C` code bytes and
 the 24-byte read-only section. The file-local `one` and signed `Zero`
 array retain retail order and scope. The assembler profile preserves the
 indexed-load expansion used by the signed-zero lookup. The whole unit
 links from C.
 
-`sdk/atan.c` restores double-precision arctangent from typed m2c and Sun's
+`sdk/libm/atan.c` restores double-precision arctangent from typed m2c and Sun's
 [fdlibm implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/s_atan.c),
 with its notice preserved. The four reduction intervals, separate odd/even
 polynomials, high/low correction tables, NaN propagation, and signed
 large-input limits follow retail. Exact hexadecimal constants avoid the
 historical compiler's decimal conversion differences.
 
-EE GCC 2.96 with `-fno-builtin` and the 2.9 assembler reproduces the
+The newlib profile reproduces the
 instruction stream; the raw comparison retains only a name difference
-for the generated `huge` literal pool. The flag preserves the explicit
+for the generated `huge` literal pool. `-fno-builtin` preserves the explicit
 `fabs` call. All 176 read-only bytes match, including the three private
 tables, `one`, `huge`, and the repeated compiler literal. Retail ELF
 section symbols put the next object's private `huge` at `0x00349D70`;
-that constant belongs to `sdk/floor.c`, ahead of its literal. Both units
+that constant belongs to `sdk/libm/floor.c`, ahead of its literal. Both units
 link from C.
 
-`sdk/__ieee754_rem_pio2.c` is an unlinked double-precision range-reduction
+`sdk/libm/__ieee754_rem_pio2.c` is an unlinked double-precision range-reduction
 draft from typed m2c and Sun's
 [fdlibm implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/e_rem_pio2.c),
 with its notice preserved. It retains the direct small-input result,
@@ -2502,14 +2504,14 @@ reducer. The scaled double is rebuilt with newlib's `GET_LOW_WORD`,
 `SET_LOW_WORD`, and `SET_HIGH_WORD` macros; each macro's full union round trip
 fixes the word masking and scheduling.
 
-EE GCC 2.96 with `-fno-builtin` and the 2.9 assembler matches the unit. The
+The newlib profile matches the unit. The
 two integer tables, ten scalar doubles, and repeated literal pools cover 592
 bytes ending at `0x00349710` and link from C. Their constants retain exact
 hexadecimal encodings. Retail ELF section symbols assign the following
 four-byte `one`, padding, and `Zero` array to the float remainder unit, whose
 rodata now starts there.
 
-`sdk/__umoddi3.c` restores unsigned 64-bit remainder from typed m2c and
+`sdk/libgcc/__umoddi3.c` restores unsigned 64-bit remainder from typed m2c and
 [GCC 2.95.3's libgcc2](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/libgcc2.c),
 using the MIPS multiply primitive and generic C division, subtraction,
 and leading-zero macros from
@@ -2521,11 +2523,11 @@ primitive uses assembly; normalization and division control flow are C.
 
 The halfword base is explicitly `USItype`: upstream's `1L` becomes a
 64-bit value under EE GCC, whereas retail uses 32-bit arithmetic here.
-Restoring that type reproduces every instruction with the default
-EE GCC 2.96 profile. The complete unit links from C, including its private
+Restoring that type reproduces every instruction with the newlib
+profile. The complete unit links from C, including its private
 256-byte leading-zero lookup table.
 
-`sdk/_lf_bind.c` reconstructs all eighteen SIF loadfile routines from typed
+`sdk/libkernl/_lf_bind.c` reconstructs all eighteen SIF loadfile routines from typed
 m2c and the shared RPC interface. The
 [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libkernl/eeloadfile.c)
 corroborates the global request buffer and version-stamp protocol; retail
@@ -2556,7 +2558,7 @@ its DMA/cache-line role and the SDK reconstruction; its extraction
 metadata carries that boundary rather than relying on the preceding BSS
 span to supply the gap. All text and data link from C.
 
-`sdk/__udivdi3.c` restores the unsigned quotient wrapper from typed m2c
+`sdk/libgcc/__udivdi3.c` restores the unsigned quotient wrapper from typed m2c
 and the same libgcc normalized division helper as `__umoddi3`. The helper,
 its fixed-width types, arithmetic macros, and notices live in
 `libgcc_div.h`. Each translation unit owns a private leading-zero table and
@@ -2564,10 +2566,10 @@ an inlined copy of the helper; no writable runtime state or exported
 division helper is shared. Passing a null remainder pointer lets the
 optimizer discard remainder-only work.
 
-The default EE GCC 2.96 profile reproduces the complete `0x57C` function
+The newlib profile reproduces the complete `0x57C` function
 and 256-byte lookup table. Both text and table link from C.
 
-`sdk/_Balloc.c` restores all seventeen multiple-precision conversion
+`sdk/libc/_Balloc.c` restores all seventeen multiple-precision conversion
 helpers from typed m2c and David M. Gay's
 [newlib 1.9 implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdlib/mprec.c).
 The AT&T notice is retained in the source/header and
@@ -2577,8 +2579,8 @@ and cached powers-of-five interfaces, and the original packed-word,
 union-word, and copy macros. Limbs and carry/borrow temporaries are
 explicitly 32-bit, independently of EE's 64-bit `long`.
 
-The default EE GCC 2.96 frontend with the 2.9 assembler reproduces all
-seventeen instruction streams. The older assembler retains the shift
+The newlib profile reproduces all
+seventeen instruction streams. Its older assembler retains the shift
 scheduling in `_ulp` and `_ratio`. The raw power-of-five comparison has
 only the name difference for `p05[i - 1]`'s negative table addend; the
 source retains the indexed array access and the function-local table.
@@ -2593,7 +2595,7 @@ YAML follows that boundary. There is no separately owned writable
 state: freelists and cached powers remain in `_reent`. Text and the
 constant tables link from C.
 
-`sdk/sceSifInitRpc.c` reconstructs all twenty-two SIF RPC routines from
+`sdk/libkernl/sceSifInitRpc.c` reconstructs all twenty-two SIF RPC routines from
 typed m2c and links all twenty-two from C, without function fallbacks.
 `sifrpc.h` carries the receive, server, queue, and callback declarations from the
 [SDK interfaces](https://github.com/ethteck/kh1/blob/master/include/sdk/ee/sifrpc.h).
@@ -2646,13 +2648,9 @@ runtime's 44 bytes, rather than extending the record with artificial padding.
 
 This unit's private `_data_table` and the preceding SIF command unit's object
 of the same name remain distinct. Native references retain their local,
-section-relative binding. For partial units, the GCC adapter also supports the
-MWCC adapter's local alias binding: an address-suffixed fallback reference such
-as `_data_table_37C500` resolves to the same-unit C definition before global
-link aliases are considered. Raw compiler and placeholder objects remain
-unchanged.
+section-relative binding.
 
-`sdk/__moddi3.c` restores the signed remainder wrapper from typed m2c
+`sdk/libgcc/__moddi3.c` restores the signed remainder wrapper from typed m2c
 and libgcc2. It normalizes both operands, requests the unsigned remainder,
 and restores only the dividend's sign. `libgcc_div.h` includes the
 original word-by-word `__negdi2` inline helper under the signed-wrapper
@@ -2660,11 +2658,11 @@ selection macros, preserving its low-word borrow instead of substituting
 a native 64-bit negation; the unsigned quotient and remainder units do not
 select it. The flag retains GCC's machine-word type.
 
-The default EE GCC 2.96 profile reproduces all `0x690` instruction bytes
+The newlib profile reproduces all `0x690` instruction bytes
 and the private 256-byte lookup table. The negation helper remains inline.
 The entire signed remainder unit links from C.
 
-`sdk/_send_to_iop.c` reconstructs all thirty libpad routines from typed
+`sdk/libpad/_send_to_iop.c` reconstructs all thirty libpad routines from typed
 m2c and the [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libpad/libpad.c).
 The retail command record is 32 bytes, with eight command buffers rather
 than the reference's 64-byte slots. The 128-byte input frame includes the
@@ -2696,7 +2694,7 @@ branch. The state-name tables are defined after port-open, because their
 initializer strings follow its diagnostics in retail `.rodata`. The unit links
 from C with its data, string pool, and BSS.
 
-`sdk/__divdi3.c` restores libgcc2's signed quotient wrapper from typed
+`sdk/libgcc/__divdi3.c` restores libgcc2's signed quotient wrapper from typed
 m2c and the existing shared division context. Both negative operands
 complement the machine-word sign flag; the quotient is negated exactly
 when their signs differ. The original word-by-word negation and null
@@ -2707,7 +2705,7 @@ EE GCC 2.96 reproduces all `0x694` instruction bytes and the private
 256-byte leading-zero table. The entire unit links from C using the
 same shared header configuration as the other division wrappers.
 
-`sdk/kputchar.c` reconstructs all eight kernel-printing routines from
+`sdk/libkernl/kputchar.c` reconstructs all eight kernel-printing routines from
 scoped, typed m2c and the
 [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libkernl/kprintf.c).
 The UART polls its transmit status through volatile MMIO; serial output
@@ -2725,21 +2723,20 @@ that surprising conversion is present in retail. Analysis uses 64-bit
 bit-pattern prototypes for software-double helpers; production uses C
 math expressions and the ordinary float-to-double conversion.
 
-EE GCC 2.9 with the DTL-S13010 SDK's 2.9-ee-991111 assembler reproduces
-all eight routines. This assembler preserves the floating-compare hazard NOP
+The Sony profile reproduces all eight routines, and this unit fixes the profile's
+assembler: only the DTL-S13010 SDK's preserves the floating-compare hazard NOP
 and the resulting branch alignment while filling the UART store and integer
-conversion return delay slots. The `2.9` profile's own assembler leaves those
+conversion return delay slots. The 991111a assembler leaves those
 return slots empty; assembler 2.96 omits the floating-compare delay. The source
 needs no instruction padding or scheduling assembly.
 
-`GCC_AS_VERSIONS` selects the separately pinned `2.9-dtls13010` archive for this
-unit. Setup checks the archive, executable wrappers, binaries, and bundled Linux
+Setup checks the DTL-S13010 archive, executable wrappers, binaries, and bundled Linux
 loader/runtime; the build wrapper also checks those runtime files. Compiled data
 owns the relocatable output-sink pointer and count; the first data object keeps
 the eight-byte boundary observed between SDK units. It also owns the floating
 constants, format strings and switch table, and the 128-byte BSS line buffer.
 
-`sdk/CB_DelayTh.c` reconstructs all twenty-one libcdvd core routines
+`sdk/libcdvd/CB_DelayTh.c` reconstructs all twenty-one libcdvd core routines
 from typed m2c and the
 [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libcdvd/cdvd000.c).
 The retail library is version 2420. Its power-off setup only installs
@@ -2761,7 +2758,7 @@ two byte counts, two destinations, and two 64-byte bounce buffers. Search
 replies copy the complete byte-aligned 36-byte wire entry before using typed
 file fields. The native search diagnostic checks are nested.
 
-EE GCC 2.9 with assembler 2.96 reproduces all twenty-one routines,
+The Sony profile reproduces all twenty-one routines,
 including the delay handler. Its `sync`/`ei` hardware primitive follows
 the C semaphore call; no handwritten prologue or copied function body is
 needed. The read interrupt's two low-half `D_20000010`/`D_20000050`
@@ -2787,7 +2784,7 @@ The `0x294` BSS bytes end at `0x37f414`; the following stream-mode object
 retains its separate owner and four-byte alignment gap. All code and
 owned data link from C, with no assembly fallbacks.
 
-`sdk/malloc_extend_top.c` restores both `malloc_extend_top` and
+`sdk/libc/malloc_extend_top.c` restores both `malloc_extend_top` and
 `_malloc_r` from typed m2c and newlib's public-domain
 [dlmalloc 2.6.4](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdlib/mallocr.c).
 The allocator retains 32-bit chunk words, 16-byte alignment, 4,096-byte
@@ -2803,12 +2800,12 @@ ordered large bins, block-bit scanning, and top-chunk fallback. The bin
 initializer uses the original relocatable self-references rather than
 fixed addresses.
 
-The default EE GCC 2.96 profile reproduces both routines exactly:
+The newlib profile reproduces both routines exactly:
 `0x258` and `0x728` instruction bytes. The complete unit, including the
 128 bin heads and all allocator configuration/statistics data, links
 from C.
 
-`sdk/_type2id.c` reconstructs all eight PSS stream-mapping, demultiplexing,
+`sdk/libmpeg/_type2id.c` reconstructs all eight PSS stream-mapping, demultiplexing,
 and packet-header routines from typed m2c and the
 [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libmpeg/pack.c).
 It retains the ten stream templates, ring-relative bit positions,
@@ -2834,7 +2831,7 @@ The 16-byte header-length table remains a local initialized array copied from
 rodata on entry. Compiled data owns the 160-byte stream table, parser
 initializer, and error string, with no assembly fallbacks.
 
-`sdk/__kernel_rem_pio2f.c` reconstructs the float large-argument
+`sdk/libm/__kernel_rem_pio2f.c` reconstructs the float large-argument
 pi/2 reduction kernel from typed m2c and
 [newlib's fdlibm float conversion](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/kf_rem_pio2.c).
 It retains base-256 input digits, quotient reduction modulo eight,
@@ -2851,10 +2848,10 @@ initial precision counts, alignment, eleven pi/2 chunks, and four scalar
 constants. The next object's alignment supplies the four-byte gap before
 `0x349C78`. Retail section and local symbols identify the following `one`,
 `pio4`, and `pio4lo` as tangent constants; they remain assembly-owned by
-`sdk/__kernel_tanf_constants`, separate from this kernel and the tangent's
+`sdk/libm/__kernel_tanf_constants`, separate from this kernel and the tangent's
 compiled coefficient table.
 
-`sdk/sceMcInit.c` reconstructs the complete memory-card RPC library from
+`sdk/libmc/sceMcInit.c` reconstructs the complete memory-card RPC library from
 retail assembly, typed m2c, and the
 [ICO libmc reference](https://github.com/nathanialf/ico-pc/blob/main/sce/libmc/libmc.c).
 Retail identifies this release as `PsIIlibmc   2430`; it includes
@@ -2876,9 +2873,9 @@ The source owns the library stamp at `0x2fa980`, its two state words,
 the four diagnostic strings, and the full BSS interval
 `0x37f700..0x380d00`. The stamp belongs to libmc, not to the preceding
 libpad data interval. The following `_ctype_` table at `0x34a708` remains
-assembly-owned under `sdk/ctype`; it is not part of libmc.
+assembly-owned under `sdk/libc/ctype`; it is not part of libmc.
 
-`sdk/__kernel_rem_pio2.c` reconstructs the double large-argument pi/2
+`sdk/libm/__kernel_rem_pio2.c` reconstructs the double large-argument pi/2
 reduction kernel from typed m2c and
 [newlib's fdlibm source](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/k_rem_pio2.c).
 It retains the 24-bit digit products, quotient modulo eight, complement
@@ -2887,11 +2884,11 @@ precision compression paths. Software-double helper prototypes are used
 only for m2c analysis; production source uses ordinary double arithmetic.
 The Sun permission notice is preserved.
 
-EE GCC 2.96 with the GCC 2.9 assembler reproduces the complete 0xB4C-byte
+The newlib profile reproduces the complete 0xB4C-byte
 function. The 112 constant bytes from `0x349b48` also match retail,
 including the initial precision table and eight pi/2 chunks. The next
 `half` and `S1` through `S6` constants belong to the sine kernel, as
-confirmed by retail local symbols; `sdk/__kernel_sin` owns them ahead of
+confirmed by retail local symbols; `sdk/libm/__kernel_sin` owns them ahead of
 its literal pool.
 
 `mw/runtime.cpp` reconstructs the Metrowerks array helpers, exception
@@ -2916,8 +2913,9 @@ ordinary runtime call frames retained and small-data addressing disabled.
 The unmodified released compiler reproduces `__end__catch` and
 `__throw_catch_compare` directly; 3.0.1 differs in their delay slots.
 This supports the runtime profile without establishing the compiler for
-other units. The preceding compiler context does not change runtime code or
-symbolic bindings and is omitted. The compact-number decoders and
+other units. `mw/gcc_wrapper` and `msl/iostream` compile to the same objects with
+3.0 and 3.0.1, so both library directories use 3.0. The preceding compiler context
+does not change runtime code or symbolic bindings. The compact-number decoders and
 `std::terminate` remain out of line. `__SetupFrameInfo` returns void;
 treating its incidental final register value as a pointer changes
 call-argument scheduling. Catch offsets are 64-bit `long` on EE.
@@ -2948,7 +2946,7 @@ The following `PsIIlibgraph2400` stamp belongs to `sceGsResetGraph`, as
 confirmed by its retail section symbols; it precedes that source's
 `gp` data, with the intervening alignment gap kept in the layout.
 
-`sdk/_sceFsIobSemaMK.c` reconstructs the complete 40-routine EE file-I/O
+`sdk/libkernl/_sceFsIobSemaMK.c` reconstructs the complete 40-routine EE file-I/O
 RPC unit from typed m2c, retail assembly, and the
 [ICO filestub reference](https://github.com/nathanialf/ico-pc/blob/main/sce/libkernl/filestub.c).
 Named request views replace the reference's word-indexed command buffer.
@@ -3003,7 +3001,7 @@ data objects do.
 
 ## Decimal conversion
 
-`sdk/quorem.c` restores the bigint quotient helper and `_dtoa_r` from typed
+`sdk/libc/quorem.c` restores the bigint quotient helper and `_dtoa_r` from typed
 m2c and [newlib 1.9.0's dtoa implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdlib/dtoa.c).
 The AT&T notice is retained in the source and
 [`licenses/AT&T-dtoa.txt`](../licenses/AT&T-dtoa.txt).
@@ -3019,17 +3017,17 @@ subsequent calls. The reconstruction retains subnormal normalization,
 signed zero, infinity/NaN strings, decimal exponent correction, and ties-to-even
 rounding.
 
-EE GCC 2.96 with the 2.9 assembler reproduces both instruction sequences.
+The newlib profile reproduces both instruction sequences.
 Exact hexadecimal literals preserve the two logarithm coefficients that its
 decimal parser otherwise rounds one bit below retail. Both routines link from
 C, including their strings, coefficients, and switch table.
 The native rodata ends after the six-entry switch table at `0x34A868`.
 Retail section symbols place the following `"C"` string with `impure_data`;
-the YAML assigns that interval to the `sdk/impure` unit.
+the YAML assigns that interval to the `sdk/libc/impure` unit.
 
 ## Motion compensation and picture decoding
 
-`sdk/_motionComp0.c` reconstructs all 65 entry points from typed m2c, retail
+`sdk/libmpeg/_motionComp0.c` reconstructs all 65 entry points from typed m2c, retail
 assembly, and the [ICO MPEG reference](https://github.com/nathanialf/ico-pc/blob/main/sce/libmpeg/mpc.c).
 The game passes a decoder pointer where the reference uses globals. Typed
 records recover the `0x10C0` decoder, `0x68` reference image, `0x140`
@@ -3070,7 +3068,7 @@ Splat's inferred `D_20000020` is a tag stride or reply-member offset after
 selecting an uncached alias, rather than a linked address; symbol metadata
 ignores that false pointer alongside the adjacent offsets.
 
-EE GCC 2.9 with assembler 2.96 matches the complete translation unit.
+The Sony profile matches the complete translation unit.
 Earlier C versions of the vector kernels left a persistent GCC
 register-precision mask that saved later `s7` values as quadwords; the
 assembly-statement kernels do not, so the motion-vector and timestamp routines
@@ -3102,7 +3100,7 @@ busy-waits retain volatile accesses.
 
 ## Buffered formatted output
 
-`sdk/__sprint.c` reconstructs the vector flush helper, buffered-stream wrapper,
+`sdk/libc/__sprint.c` reconstructs the vector flush helper, buffered-stream wrapper,
 `vfprintf`, `_vfprintf_r`, decimal conversion adapter, and exponent formatter
 from typed m2c and [newlib 1.9.0](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdio/vfprintf.c).
 The Berkeley notice is retained in the source and
@@ -3893,8 +3891,7 @@ Their inferred inline APIs, including `ccObjPartCreate0580::Create`, retain the
 native layouts; names absent from the retail records are ours.
 
 The `str0580` event table has 104 records, including its sentinel. Its particle
-parameters and the sibling `str0581` event table are reconstructed in guarded
-source. `str0580` destroys particles before waiting for thread parameter 2,
+parameters and the sibling `str0581` event table are reconstructed in source. `str0580` destroys particles before waiting for thread parameter 2,
 then draws three more effect frames before deleting its controller.
 Its frame-number `switch` lists each case group in ascending order, since MWCC
 emits a compare chain in reverse source order, and its remaining notes go
@@ -4174,13 +4171,6 @@ keeps the case's branch into the loop test.
 The constructor's drop case gives its recorded but unread `drad` case 2's angle step
 as an initializer (`FAKEMATCH`): the back end deletes the division but keeps the
 reload of `this` ahead of `rad = 0.0f`, as retail schedules it.
-
-The dark, tree and soil managers' entry drafts share a slot-search mismatch in
-`ccEffectElementManager::Entry`: retail keeps the manager, loop index and selected
-slot in `$a0`, `$a1` and `$a2`; the current inline uses `$v1`, `$a0` and `$a1`.
-The success constant is also `daddiu` in retail and `addiu` in the draft.
-Compiling all `NON_MATCHING` bodies together leaves the mismatch unchanged, as
-do wrapper, table-local, return-spelling and optimizer-setting variants.
 
 The weak tail is ordered `ccThunderBoltElement::Main`, `ccTornadeElement`'s
 implicit destructor, `ccEnergyGrowElement::Main`, `ccSoilUpheavalElement`'s
@@ -4761,8 +4751,7 @@ writes use `SetEnablePhase`.
 The information display reuses its recorded `i` for the phase and game status
 before the display loops. It uses `GameStatus`, the BBS frame-forwarding pattern,
 and an inferred desktop-menu external-flag setter. Its frame setup matches in
-both linked-source comparisons; compiling the guarded executor alongside it can
-still change the float nodes' arena state.
+both linked-source comparisons.
 
 The camera, `CamCtrl`, includes the explicit direct-position case in
 its orbit switch, retaining retail's jump table. Its inferred three-component

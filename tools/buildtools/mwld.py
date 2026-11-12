@@ -118,8 +118,6 @@ def write_maps(xmap, elf_path, manifest, out):
         if not m or m.group(4) not in owner or current is None:
             continue
         address, size, section, staged = int(m.group(1), 16), int(m.group(2), 16), m.group(3), m.group(4)
-        if section.startswith('.text.'):
-            section = '.text'
         obj = owner[staged]
         run = runs[current]
         if not run or run[-1]['key'] != (staged, section):
