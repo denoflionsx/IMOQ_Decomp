@@ -107,8 +107,9 @@ class ParamUnit:
     for a table defined earlier in the unit."""
     kind = 'params'
 
-    def __init__(self, cls, fields, tables, header, overlay, externs=None):
-        self.literal_boundary = True
+    def __init__(self, cls, fields, tables, header, overlay, externs=None, literal_boundary=True):
+        # Whether the unit's last string is padded up to the next object, as when function literals follow it.
+        self.literal_boundary = literal_boundary
         self.tables = [(t, cls, fields) if isinstance(t, str) else t for t in tables]
         self.header, self.overlay, self.externs = header, overlay, externs or {}
 
@@ -148,6 +149,7 @@ SKILL_FIELDS = [
     ('condition', 'i'), ('triggerRange', 'f'), ('targetRange', 'f'), ('targetType', 'i'), ('cost', 'i'), ('type', 'i'),
     ('level', 'h'), ('dmgRate', 'h'), ('str', 's')]
 
+LEVEL_UP_FIELDS = [('maxHP', 'h'), ('maxSP', 'h')] + EQUIPMENT_FIELDS[3][1]
 NPC_FIELDS = [('param', [('base', CHAR_BASE_FIELDS)]), (None, 'z'), ('entry', ENTRY_FIELDS)]
 ENEMY_FIELDS = [
     ('param', BOSS_FIELDS), ('entry', ENTRY_FIELDS),
@@ -261,6 +263,16 @@ UNITS = {
         'ccSkillParam', SKILL_FIELDS, ['skillTbl'],
         ['// Skills: name, file, attack, hit, attributes, condition, ranges, target type, cost, type, level, damage rate,',
          '// and description.'],
+        ('DATA/GCMN.PRG', GCMN_BASE)),
+    'BossSkilltbl': ParamUnit(
+        'ccSkillParam', SKILL_FIELDS, ['BossSkillTbl'],
+        ['// Boss skills: name, effect file, attack, hit, attributes, condition, ranges, target, cost, type, level, damage',
+         '// rate, and description.'],
+        ('DATA/GCMN.PRG', GCMN_BASE), literal_boundary=False),
+    'LvUpPar': ParamUnit(
+        'ccLevelUpTbl', LEVEL_UP_FIELDS, ['LevelUpParamTbl'],
+        ["// Each party character's gains per level, by character ID: HP, SP, battle abilities, attributes, and",
+         '// tolerances.'],
         ('DATA/GCMN.PRG', GCMN_BASE)),
     'itemtbl': ParamUnit(
         'ccItemParam', ITEM_FIELDS, 'itemTblR itemTblD itemTblU itemTblX itemTblT itemTblE'.split(),
@@ -591,7 +603,7 @@ def unpack_params(elf, memory, unit):
         lines = raw.rstrip(b'\0').split(b'\0')
         entry = decoded[address] = {'lines': [decode(line) for line in lines], 'pad': 0}
         literals.add(address, len(raw.rstrip(b'\0')) + 1, lambda extra, entry=entry: entry.update(pad=extra))
-    if unit.literal_boundary:
+    if unit.literal_boundary and strings:
         following = next(entry for entry in objects(elf) if entry['st_value'] > strings[-1])
         literals.place((following['st_value'], alignment(following['st_size'])))
     else:

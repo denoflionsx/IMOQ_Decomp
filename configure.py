@@ -39,7 +39,9 @@ ASSET_TABLES = [f'{ASSET_INCLUDE}/source/{name}' for name in ('datatbl_files.inc
                                                                     'bbsmsg_text.inc', 'bbsmsgP_text.inc', 'menumsg_text.inc', 'spcchat_text.inc', 'rtownnpc_text.inc',
                                                                     'itemtbl_text.inc', 'equiptbl_text.inc', 'skilltbl_text.inc', 'bosstbl_text.inc',
                                                                     'enemytbl_text.inc', 'npctbl_text.inc', 'gimtbl_text.inc', 'srdata_text.inc', 'loaddisp_text.inc', 'chartbl_text.inc',
-                                                                    'snddtbl_tables.inc', 'book_text.inc', 'world_man_text.inc', 'voicetbl.inc', 'trapitemlist_tables.inc', 'fetbl_tables.inc')]
+                                                                    'snddtbl_tables.inc', 'book_text.inc', 'world_man_text.inc', 'voicetbl.inc', 'trapitemlist_tables.inc', 'fetbl_tables.inc',
+                                                                    'itemlist_tables.inc', 'enelist_tables.inc', 'shoplist_tables.inc', 'charitem_tables.inc', 'tradelst_tables.inc',
+                                                                    'BossSkilltbl_text.inc', 'LvUpPar_text.inc')]
 ASSET_TABLES += [f'{ASSET_INCLUDE}/system/font_spacing.inc']
 # Font sheets packed from disc/FONT/, assembled in place of splat's retail extraction of main's vu/ segments.
 ASSET_FONTS = ('vu/kf14x16', 'vu/kf20x20', 'vu/kfa20x20', 'vu/kfa14x16', 'vu/ef12x20', 'vu/ef8x16')
@@ -536,7 +538,8 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
                                                     'source/mailtbl', 'source/mailtblp',
                                                     'source/bbsmsg', 'source/bbsmsgP', 'source/menumsg', 'source/spcchat', 'source/rtownnpc',
                                                     'source/itemtbl', 'source/equiptbl', 'source/skilltbl', 'source/bosstbl',
-                                                    'source/enemytbl', 'source/npctbl', 'source/gimtbl', 'source/srdata', 'source/loaddisp', 'source/snddtbl', 'source/chartbl', 'source/book', 'source/world_man', 'source/voicetbl', 'source/trapitemlist', 'source/fetbl', 'system/font'):
+                                                    'source/enemytbl', 'source/npctbl', 'source/gimtbl', 'source/srdata', 'source/loaddisp', 'source/snddtbl', 'source/chartbl', 'source/book', 'source/world_man', 'source/voicetbl', 'source/trapitemlist', 'source/fetbl', 'system/font',
+                                                    'source/itemlist', 'source/enelist', 'source/shoplist', 'source/charitem', 'source/tradelst', 'source/BossSkilltbl', 'source/LvUpPar'):
             dependencies = dependencies + ASSET_TABLES
         ninja.build(obj, rule, str(src), implicit=dependencies, implicit_outputs=[raw] + outputs, variables=variables)
     return commands

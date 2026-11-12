@@ -27,9 +27,9 @@ rebuild byte for byte. Packing reruns only when a file or folder under `disc/` c
 | `VOICE*/SPC*.BIN`, `BGM.BIN`, `FOOD*.BIN`, `PGUSO*`, `FOUNT*`, `PARTY*`, `SPCTALK*`, `PRESENT*`, `INU*` | `<bank>.json` and one WAV per line (48 kHz; `BGM` is stereo); `VOICE/seWavTbl.json` and `VOICE/voicetbl.json` map GCMN's line tables to the files |
 | `EVVOL*` banks | one WAV per bank |
 | `STREAM/*.BIN` | `STREAM/streams.json` (members, retail tables) and one CCS folder per member under `STREAM/<archive>/` |
-| executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles, `evmsg`, the event dialogue, GCMN's `msgtbl`, field, shop, and character messages, DESKTOP's mail (`mailtbl`, `mailtblp`), TOPPAGE's message board (`bbsmsg`, `bbsmsgP`), the menus' text (`menumsg`), the party members' chat (`spcchat`), the town players' speech bubbles (`rtownnpc`'s chat tables), and GCMN's parameter tables: items, equipment, skills, enemies, bosses, town characters, and field objects (`itemtbl`, `equiptbl`, `skilltbl`, `enemytbl`, `bosstbl`, `npctbl`, `gimtbl`), DEMO's party characters (`chartbl`), DESKTOP's staff roll (`srdata`), the loading screen's town names (`loaddisp`), book messages and rewards (`book`), and world keywords and generation tables (`world_man`)) |
+| executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles, `evmsg`, the event dialogue, GCMN's `msgtbl`, field, shop, and character messages, DESKTOP's mail (`mailtbl`, `mailtblp`), TOPPAGE's message board (`bbsmsg`, `bbsmsgP`), the menus' text (`menumsg`), the party members' chat (`spcchat`), the town players' speech bubbles (`rtownnpc`'s chat tables), and GCMN's parameter tables: items, equipment, skills, boss skills, level-up gains, enemies, bosses, town characters, and field objects (`itemtbl`, `equiptbl`, `skilltbl`, `BossSkilltbl`, `LvUpPar`, `enemytbl`, `bosstbl`, `npctbl`, `gimtbl`), DEMO's party characters (`chartbl`), DESKTOP's staff roll (`srdata`), the loading screen's town names (`loaddisp`), book messages and rewards (`book`), and world keywords and generation tables (`world_man`)) |
 | `DATA/SNDDATA.BIN` | `DATA/SNDDATA/SNDDATA.json` (banks in file order, `snddtbl`'s tables) and one folder per bank: `bank.json`, one WAV per sample, one MIDI file per sequence |
-| item tables in GCMN | `TEXT/trapitemlist.json` (area, trapped-chest, and Suka box drop lists) and `TEXT/fetbl.json` (fountain equipment orders), each entry an item code and its name |
+| item and enemy lists | `TEXT/trapitemlist.json` and `TEXT/itemlist.json` (chest, trapped-chest, Suka box, and time idol drop lists), `TEXT/enelist.json` (enemy spawn lists by server and field attribute), `TEXT/shoplist.json` (shop stock), `TEXT/charitem.json` (starting items), `TEXT/tradelst.json` (trade rates and offers), and `TEXT/fetbl.json` (fountain equipment orders); items are written as a code and name (`R012 <name>`, stacks `R000 x5 <name>`), enemies as an `enemyTbl` index and name, empty slots as null |
 | fonts in the executable | `FONT/<font>.png` (16-level glyph sheets, 16 cells wide) and `FONT/spacing.json` (the English fonts' per-glyph spacing) |
 | `PSS`, `MODULES`, `ICON.BIN`, `OUTSIDE.BIN` | copied unchanged |
 
@@ -43,7 +43,7 @@ The pipeline lives in `tools/assets/`:
 | `voice.py` | voice banks, `seWavTbl`, and `voicetbl` |
 | `sound.py`, `adpcm.py`, `midi.py` | `SNDDATA.BIN`'s sound banks and `snddtbl`, SPU ADPCM, and SQ sequences as MIDI |
 | `text.py`, `table_units.py` | executable text, parameter tables, and recovered mixed table layouts |
-| `item_tables.py` | item drop lists and fountain equipment orders |
+| `item_tables.py` | item, enemy, shop, starting-item, and trade lists, and fountain equipment orders |
 | `font.py` | the executable's font sheets and English glyph spacing |
 | `iso.py` | the disc image |
 | `executable.py` | tables read from the retail executable, and the generated includes |
