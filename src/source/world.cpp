@@ -3135,9 +3135,26 @@ void WORLD::SetSmoke2d(int i)
     smoke2d[i].speedY -= 10;
 }
 
-#ifdef NON_MATCHING
+// Inferred inline helpers; the names are ours.
+// Rounds a field coordinate down to the even grid.
+static inline int EvenOf(int v)
+{
+    v /= 2;
+    v *= 2;
+    return v;
+}
+
+// Tests the square of mount chips at (x, y) that spans `half` chips each way.
+static inline int CheckMountSquare(FIELD* f, int x, int y, int half)
+{
+    return f->CheckMount(x, y, x + half, y + half);
+}
+
 // Raises a FRACTAL2 patch somewhere CheckMount allows; gives up after 100 tries.
 // The patch is placed on even grid coordinates and marked in the 40x40 mnt grid.
+// FAKEMATCH: dead-assignment elimination removes EvenOf's parameter copies once they are unused. Left in, they are
+// merged with x and y, which then lose their saved registers to i and j.
+#pragma opt_dead_assignments on
 int WORLD::MakeHill(int size)
 {
     int x;
@@ -3150,30 +3167,26 @@ int WORLD::MakeHill(int size)
     cnt = 0;
     fractal = new FRACTAL2(size);
     fractal->Generate();
-    while (1) {
+    do {
         x = fieldrand(80 - size);
         y = fieldrand(80 - size);
-        if (!field->CheckMount(x / 2 * 2 / 2, y / 2 * 2 / 2, x / 2 * 2 / 2 + size / 2, y / 2 * 2 / 2 + size / 2)) {
-            break;
+        if (!CheckMountSquare(field, x / 2 * 2 / 2, y / 2 * 2 / 2, size / 2)) {
+            goto found;
         }
-        if (++cnt == 100) {
-            delete fractal;
-            return 0;
-        }
-    }
+    } while (++cnt != 100);
+    delete fractal;
+    return 0;
+found:
     for (i = 0; i < size; i++) {
         for (j = 0; j < size; j++) {
-            field->SetHeight(i + x / 2 * 2, j + y / 2 * 2, fractal->getHeight(i, j));
+            field->SetHeight(i + EvenOf(x), j + EvenOf(y), fractal->getHeight(i, j));
             field->mnt[x / 2 * 2 / 2 + i / 2][y / 2 * 2 / 2 + j / 2] = 1;
         }
     }
     delete fractal;
     return 1;
 }
-
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", MakeHill__5WORLDFi);
-#endif
+#pragma opt_dead_assignments reset
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4126);
 #include "system/sysblt.h"
