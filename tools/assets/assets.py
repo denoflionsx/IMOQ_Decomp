@@ -21,6 +21,7 @@ from elftools.elf.elffile import ELFFile
 
 import archive
 import iso
+import item_tables
 import sound
 import stream
 import text
@@ -52,6 +53,7 @@ def unpack(disc, elf, out):
         sound.unpack(disc, elf, out, pool)
     voice.unpack(disc, elf, out)
     text.unpack(disc, elf, out)
+    item_tables.unpack(disc, elf, out)
     copy_tree(disc, out, PASSTHROUGH)
     if RETAIL_IMAGE.is_file():
         iso.unpack(RETAIL_IMAGE, out / 'iso')
@@ -65,6 +67,7 @@ def pack(src, out, depfile=None, include=None):
     voice.pack(src, out, include)
     if include:
         text.pack(src, include)
+        item_tables.pack(src, include)
     copy_tree(src, out, PASSTHROUGH)
     if depfile:
         # Folders are listed too, so a new file (such as a Blender export) triggers a pack.

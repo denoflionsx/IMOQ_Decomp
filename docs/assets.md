@@ -29,6 +29,7 @@ rebuild byte for byte. Packing reruns only when a file or folder under `disc/` c
 | `STREAM/*.BIN` | `STREAM/streams.json` (members, retail tables) and one CCS folder per member under `STREAM/<archive>/` |
 | executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles, `evmsg`, the event dialogue, GCMN's `msgtbl`, field, shop, and character messages, DESKTOP's mail (`mailtbl`, `mailtblp`), TOPPAGE's message board (`bbsmsg`, `bbsmsgP`), the menus' text (`menumsg`), the party members' chat (`spcchat`), the town players' speech bubbles (`rtownnpc`'s chat tables), and GCMN's parameter tables: items, equipment, skills, enemies, bosses, town characters, and field objects (`itemtbl`, `equiptbl`, `skilltbl`, `enemytbl`, `bosstbl`, `npctbl`, `gimtbl`), DEMO's party characters (`chartbl`), DESKTOP's staff roll (`srdata`), the loading screen's town names (`loaddisp`), book messages and rewards (`book`), and world keywords and generation tables (`world_man`)) |
 | `DATA/SNDDATA.BIN` | `DATA/SNDDATA/SNDDATA.json` (banks in file order, `snddtbl`'s tables) and one folder per bank: `bank.json`, one WAV per sample, one MIDI file per sequence |
+| item tables in GCMN | `TEXT/trapitemlist.json` (area, trapped-chest, and Suka box drop lists) and `TEXT/fetbl.json` (fountain equipment orders), each entry an item code and its name |
 | `PSS`, `MODULES`, `ICON.BIN`, `OUTSIDE.BIN` | copied unchanged |
 
 The pipeline lives in `tools/assets/`:
@@ -41,6 +42,7 @@ The pipeline lives in `tools/assets/`:
 | `voice.py` | voice banks, `seWavTbl`, and `voicetbl` |
 | `sound.py`, `adpcm.py`, `midi.py` | `SNDDATA.BIN`'s sound banks and `snddtbl`, SPU ADPCM, and SQ sequences as MIDI |
 | `text.py`, `table_units.py` | executable text, parameter tables, and recovered mixed table layouts |
+| `item_tables.py` | item drop lists and fountain equipment orders |
 | `iso.py` | the disc image |
 | `executable.py` | tables read from the retail executable, and the generated includes |
 | `ccs.py`, `chunks.py`, `setup_chunks.py` | CCS folders, chunk walking, and named setup records |
@@ -261,6 +263,28 @@ The desktop's name-entry messages in `namemsg.h` still stay outside this pipelin
 each including unit keeps its own copy, and the screens that show them are still
 assembly. Strings written in code, such as `sdmng`'s memory card messages, also
 remain in their owning functions.
+
+### Item drop lists and fountain orders
+
+GCMN stores an item as `(category << 16) | index`. Categories 0-5 are the weapon
+classes, 6-9 head, body, arm, and leg equipment, and 10-15 the item tables `R`, `D`,
+`U`, `X`, `T`, and `E`. The item and equipment tables give each entry a code made of
+its category's character (`1`-`6`, `H`, `A`, `G`, `B`, `R`, `D`, `U`, `X`, `T`, `E`)
+and its index, such as `R012` or `H003`, which `TEXT/itemtbl.json` and
+`TEXT/equiptbl.json` show as `code`.
+
+`TEXT/trapitemlist.json` writes every entry as that code and the entry's name, such
+as `"R000 Health Drink"`. Only the code is read back; unpacking refreshes the names.
+`areaItemList` and `DangerItemBoxList` select one of 30 lists by server and field
+attribute, and `SukaItemBoxList` one of five by server. `ccMenuCtrl::AreaItem`
+reads entry `area level offset + floor + 1 + rand() % 5` of a list, capped at 129,
+so every list keeps its 130 entries. The lookups list the arrays they select by name.
+
+`TEXT/fetbl.json` holds the ten fountain equipment orders, one per category in
+`feTbl`'s order (the six weapon classes, then head, body, arm, and leg). Every entry
+must use its list's category; packing rejects any other code. Keep each list's
+length: the fountain code's limits have not been traced. Unpacking and packing both units reproduces the retail includes, and all five
+image hashes match.
 
 With names and descriptions case-swapped and written into RAM from the free-roam
 savestate, the Items menu listed "hEALTH dRINK" ("rESTORE 150 hp.") and Equipment showed
