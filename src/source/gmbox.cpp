@@ -29,7 +29,9 @@ public:
     unsigned char virusMain();
     unsigned char main();
 }; /* size 0x1f0 */
+#ifdef __MWERKS__
 typedef char check_size_ccGimBox[sizeof(ccGimBox) == 0x1f0 ? 1 : -1];
+#endif
 
 inline void SetShadowAlpha(ccDrawEnv* e, float a)
 {

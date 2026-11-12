@@ -185,7 +185,9 @@ public:
 
     void SetPatMode(int m);
 }; /* size 0x296b0 */
+#ifdef __MWERKS__
 typedef char check_size_ccBoss01[sizeof(ccBoss01) == 0x296b0 ? 1 : -1];
+#endif
 
 extern ccMenuCtrl* ccMenu;
 

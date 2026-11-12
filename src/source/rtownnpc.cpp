@@ -77,7 +77,9 @@ public:
     void changeRoute(int f);
     void returnRoute();
 }; /* size 0x2f0 */
+#ifdef __MWERKS__
 typedef char check_size_ccRtownPC[sizeof(ccRtownPC) == 0x2f0 ? 1 : -1];
+#endif
 
 ccEffect* effAfterDrain(ccChar* ch, int type);
 void ccEntryCmnd(ccChar* cmnd);

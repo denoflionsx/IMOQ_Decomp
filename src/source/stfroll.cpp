@@ -35,7 +35,9 @@ public:
         return next;
     }
 }; /* size 0x210 */
+#ifdef __MWERKS__
 typedef char check_size_LINKELEMENT_T[sizeof(LINKELEMENT_T) == 0x210 ? 1 : -1];
+#endif
 
 inline void SetKanjiLayer(ccSprite* k, ccLayer* l)
 {

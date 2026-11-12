@@ -14,7 +14,9 @@ public:
     void exclusive();
     void note(ccAnmNote* note);
 }; /* size 0x350 */
+#ifdef __MWERKS__
 typedef char check_size_ccEnemyT[sizeof(ccEnemyT) == 0x350 ? 1 : -1];
+#endif
 
 #pragma align(8)
 char etx1AnmTbl[13][30] = {

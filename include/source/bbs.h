@@ -91,7 +91,9 @@ public:
         msgLast = 0;
     }
 }; /* size 0x380 */
+#ifdef __MWERKS__
 typedef char check_size_ccMsgPage[sizeof(ccMsgPage) == 0x380 ? 1 : -1];
+#endif
 
 class ccWriteMsgPage {
 public:
@@ -123,7 +125,9 @@ public:
         bWrite = 0;
     }
 }; /* size 0x118 */
+#ifdef __MWERKS__
 typedef char check_size_ccWriteMsgPage[sizeof(ccWriteMsgPage) == 0x118 ? 1 : -1];
+#endif
 
 class ccScrollMark {
 public:
@@ -175,6 +179,8 @@ public:
     void SelectMessage();
     void ShowMessage();
 }; /* size 0x850 */
+#ifdef __MWERKS__
 typedef char check_size_ccThBBSCtrl[sizeof(ccThBBSCtrl) == 0x850 ? 1 : -1];
+#endif
 
 #endif

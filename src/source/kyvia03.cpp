@@ -337,7 +337,9 @@ public:
         bossCam->SetFreeCamPosView(offSet, offSet2);
     }
 }; /* size 0x29730 */
+#ifdef __MWERKS__
 typedef char check_size_ccBossKyvia03[sizeof(ccBossKyvia03) == 0x29730 ? 1 : -1];
+#endif
 
 static char* Kyvia03AnmTbl[22] = {
     "ANM_ex03nut0", "ANM_ex03dmg0", "ANM_ex03dmg0", "ANM_ex03atc0", "ANM_ex03atc0", "ANM_ex03atc0", 0, 0, 0, 0, 0,

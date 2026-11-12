@@ -60,7 +60,9 @@ public:
     void OnThinkBodyPress();
     void OnThinkDead();
 }; /* size 0x293c0 */
+#ifdef __MWERKS__
 typedef char check_size_ccBoss08KillerEye[sizeof(ccBoss08KillerEye) == 0x293c0 ? 1 : -1];
+#endif
 
 class ccBoss08Eye : public ccBoss {
 public:
@@ -84,7 +86,9 @@ public:
     void OnThinkLaser();
     void CalcMasterCoord();
 }; /* size 0x293a0 */
+#ifdef __MWERKS__
 typedef char check_size_ccBoss08Eye[sizeof(ccBoss08Eye) == 0x293a0 ? 1 : -1];
+#endif
 
 class ccBoss08_c : public ccBoss {
 public:
@@ -144,7 +148,9 @@ public:
     void ResetRefrectLaserPos();
     void CalcLaserTurningPoints(ccChar** chTbl, int* ptNum);
 }; /* size 0xa4f30 */
+#ifdef __MWERKS__
 typedef char check_size_ccBoss08_c[sizeof(ccBoss08_c) == 0xa4f30 ? 1 : -1];
+#endif
 
 extern int compulsionGameOver;
 

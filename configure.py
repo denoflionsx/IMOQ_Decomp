@@ -69,6 +69,39 @@ GAS_VERSION = '2.9-dtls13010'
 # Retail's exception table is empty; compiled ones are not linked.
 DATA_SECTIONS = {'.data', '.rodata', '.sdata', '.sbss', '.bss', '.init', '.vtables', '.exception', '.exceptix'}
 AS_FLAGS = '-EL -march=r5900 -mabi=o64 -G0 -no-pad-sections -mno-pdr -mno-branch-relocs -Iinclude'
+# Modern build (`--modern`, `ninja modern`): non-matching R5900 objects from a current GCC, in build/modern.
+# The EABI with 64-bit registers is retail's ABI and passes arguments as retail does. GCC ties a 64-bit `long`
+# to 64-bit pointers, so `long` is 32-bit here. The game halts with null stores and puns types freely.
+MODERN_FLAGS = ('-EL -march=r5900 -mabi=eabi -mgp64 -mlong32 -mhard-float -msingle-float -mno-abicalls -fno-pic -G0 -O2 '
+                '-ffreestanding -fno-strict-aliasing -fno-delete-null-pointer-checks -fwrapv -nostdinc -Iinclude -Isrc')
+MODERN_COMPILERS = {
+    '.c': 'mips-linux-gnu-gcc -std=gnu89',
+    # The prefix gives C++ units the EE's 64-bit `long`.
+    '.cpp': ('mips-linux-gnu-g++ -std=gnu++98 -fno-exceptions -fno-rtti -nostdinc++ -Wno-write-strings -Wno-multichar '
+             '-include tools/buildtools/ee_long.h'),
+}
+# Units a modern compiler rejects, by blocker; their edges exist, but `ninja modern` leaves them out.
+MODERN_BLOCKED = {
+    'Metrowerks inline assembly': [
+        'msl/iostream', 'mw/runtime', 'source/ccnavi', 'source/dungeon', 'source/effect', 'source/evmng', 'source/field',
+        'system/libcc3d', 'system/system',
+    ],
+    'array assignment': ['source/NameEntry', 'source/boss02', 'system/shadow'],
+    'function pointer stored as void*': ['system/thread'],
+    'jump past an initializer': ['source/effect2'],
+    '32-bit `UL` literal with the 64-bit `long` prefix': ['source/menuwin'],
+    '64-bit `long` bit-fields': [
+        'sdk/libgraph/sceGsExecLoadImage', 'sdk/libgraph/sceGsPutDispEnv', 'sdk/libgraph/sceGsPutDrawEnv',
+        'sdk/libgraph/sceGsResetGraph', 'sdk/libgraph/sceGsSetDefClear', 'sdk/libgraph/sceGsSetDefDBuff',
+        'sdk/libgraph/sceGsSetDefDispEnv', 'sdk/libgraph/sceGsSetDefDrawEnv', 'sdk/libgraph/sceGsSetDefLoadImage',
+        'sdk/libgraph/sceGsSetHalfOffset', 'sdk/libgraph/sceGsSwapDBuff', 'sdk/libgraph/sceGsSyncPath',
+        'sdk/libgraph/sceGsSyncV', 'sdk/libgraph/sceGsSyncVCallback', 'sdk/libgraph/sceGszbufaddr',
+    ],
+    'GCC 2.9 `h` (HI register) constraint': [
+        'sdk/libgcc/__divdi3', 'sdk/libgcc/__moddi3', 'sdk/libgcc/__muldi3', 'sdk/libgcc/__udivdi3', 'sdk/libgcc/__umoddi3',
+    ],
+    'VU0 operands without `$` (ACC, Q, vf0, vi27)': ['sdk/libdev/sceDevVu0CheckBusy', 'sdk/libvu0/sceVu0ApplyMatrix'],
+}
 
 
 def unit_settings(table, unit, defaults=()):
@@ -407,6 +440,26 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units):
     return commands
 
 
+def build_modern(ninja, sources):
+    """Compile edges for the modern build of every linked C and C++ unit."""
+    units = {str(src.relative_to('src').with_suffix('')): src for src in sources}
+    blocked = {unit for group in MODERN_BLOCKED.values() for unit in group}
+    if blocked - units.keys():
+        raise ValueError(f'MODERN_BLOCKED names unknown units: {sorted(blocked - units.keys())}')
+    ninja.variable('modern_flags', MODERN_FLAGS)
+    ninja.rule('modern_cc', '$compiler $modern_flags -MD -MF $out.d -c $in -o $out', description='MODERN $in', depfile='$out.d', deps='gcc')
+    objects = []
+    for unit, src in units.items():
+        obj = f'build/modern/{src}.o'
+        # `INCLUDE_RODATA` assembles its fallbacks with these macros.
+        ninja.build(obj, 'modern_cc', str(src), implicit=['include/labels.inc', 'include/gte_macros.inc'],
+                    variables={'compiler': MODERN_COMPILERS[src.suffix.lower()]})
+        if unit not in blocked:
+            objects.append(obj)
+    ninja.build('modern', 'phony', objects)
+    print(f'Modern build: {len(objects)} of {len(units)} units in `ninja modern`.')
+
+
 def overlay_header(target, region):
     fields = [f'_{target}_{name}' for name in ('text_size', 'data_size', 'bss_size', 'init_start', 'init_end')]
     # MWLD needs declarations before WRITEW.
@@ -544,7 +597,7 @@ def build_objdiff_objects(units):
     print(f'Prepared {len(units)} objdiff reference objects.')
 
 
-def configure(noclean, objdiff):
+def configure(noclean, objdiff, modern):
     asm_labels.cache_clear()
     symbol_names.cache_clear()
     source_path.cache_clear()
@@ -616,6 +669,8 @@ def configure(noclean, objdiff):
         for context in contexts:
             commands += build_units(ninja, context, owned_sections, owned_vtables, units)
         build_link(ninja, [target_layout(c['target'], c['basename'], c['entries'], c['linked']) for c in contexts])
+        if modern:
+            build_modern(ninja, [Path(command['file']) for command in commands])
         ninja.default(['build/iso.ok'] + [f'build/{basename}.rom.ok' for basename in TARGETS.values()])
     if objdiff:
         configuration = {'$schema': 'https://raw.githubusercontent.com/encounter/objdiff/main/config.schema.json',
@@ -634,5 +689,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('-noc', '--noclean', action='store_true', help='keep existing split and build artifacts')
     parser.add_argument('-objdiff', '--objdiff', action='store_true', help='keep the build and prepare reference objects for objdiff')
+    parser.add_argument('-modern', '--modern', action='store_true', help='add the `modern` target: non-matching objects from a current GCC')
     args = parser.parse_args()
-    configure(args.noclean or args.objdiff, args.objdiff)
+    configure(args.noclean or args.objdiff, args.objdiff, args.modern)

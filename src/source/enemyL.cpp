@@ -60,7 +60,9 @@ public:
     void exclELG();
     void note(ccAnmNote* note);
 }; /* size 0x3b0 */
+#ifdef __MWERKS__
 typedef char check_size_ccEnemyL[sizeof(ccEnemyL) == 0x3b0 ? 1 : -1];
+#endif
 
 class ccEnemySkillParam {
 public:

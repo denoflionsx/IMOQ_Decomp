@@ -255,7 +255,9 @@ public:
     int Draw();
     void SetMatrix_PosRotZYX(float* _pos, float* _rot);
 }; /* size 0x70 */
+#ifdef __MWERKS__
 typedef char check_size_ccBoss03LeafExplode[sizeof(ccBoss03LeafExplode) == 0x70 ? 1 : -1];
+#endif
 
 class ccBoss03LaserShock {
 public:
@@ -446,7 +448,9 @@ public:
         return id;
     }
 }; /* size 0x52A60 */
+#ifdef __MWERKS__
 typedef char check_size_ccBoss03[sizeof(ccBoss03) == 0x52A60 ? 1 : -1];
+#endif
 
 inline void CopyWorldPos(float* d, ccCoord* c)
 {

@@ -14,7 +14,9 @@ public:
     void exclusive();
     void note(ccAnmNote* note);
 }; /* size 0x350 */
+#ifdef __MWERKS__
 typedef char check_size_ccEnemyB[sizeof(ccEnemyB) == 0x350 ? 1 : -1];
+#endif
 
 char ebx1AnmTbl[11][30] = {
     "ANM_ebx1atc0", "", "", "", "", "", "ANM_ebx1nut0", "ANM_ebx1mov0", "ANM_ebx1dmg0", "ANM_ebx1dmg1", "ANM_ebx1dwn0",

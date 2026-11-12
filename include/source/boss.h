@@ -118,7 +118,9 @@ public:
         }
     }
 }; /* size 0x29050 */
+#ifdef __MWERKS__
 typedef char check_size_ccBossAfterImageManager[sizeof(ccBossAfterImageManager) == 0x29050 ? 1 : -1];
+#endif
 
 class ccBossParamData {
 public:
@@ -323,7 +325,9 @@ public:
     void OffBossCamera();
     ccIBossEff* BeginDeadEffect(float dist, float height);
 }; /* size 0x29350 */
+#ifdef __MWERKS__
 typedef char check_size_ccBoss[sizeof(ccBoss) == 0x29350 ? 1 : -1];
+#endif
 
 class ccIBossEff {
 public:

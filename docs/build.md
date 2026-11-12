@@ -159,6 +159,28 @@ rejects a source file that its layout does not link, so there are no unlinked dr
 `build/src/` contains the MWLD link copies; `build/link/` holds the staged link
 inputs.
 
+## Modern-compiler build
+
+`--modern` adds a non-matching build of the same sources with a current GCC:
+
+```sh
+sudo apt install gcc-mips-linux-gnu g++-mips-linux-gnu
+python configure.py --modern
+ninja modern
+```
+
+Each linked C and C++ unit compiles to `build/modern/<source>.o` for the R5900; see `MODERN_FLAGS` and
+`MODERN_COMPILERS` in `configure.py`. The matching build is unchanged, and nothing links these objects yet.
+They use retail's ABI, the EABI with 64-bit registers, so arguments travel in retail's registers. GCC cannot
+pair that ABI's 32-bit pointers with the EE's 64-bit `long`: C++ units get a 64-bit `long` from the prefix
+`tools/buildtools/ee_long.h`; C units keep GCC's 32-bit `long`.
+
+`MODERN_BLOCKED` lists the units GCC rejects, by blocker. Their edges exist, so
+`ninja build/modern/src/system/thread.cpp.o` shows one unit's errors.
+
+Guard compiler-specific source with `#ifdef __MWERKS__` and keep the retail branch unchanged. Size assertions
+on classes with virtual functions or padded bases hold only for Metrowerks' object layout, so they carry that guard.
+
 ## Inspecting debug information
 
 [decomp-toolkit](https://github.com/encounter/decomp-toolkit) reads the retail DWARF:

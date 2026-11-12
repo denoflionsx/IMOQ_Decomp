@@ -126,6 +126,8 @@ public:
     void MakePacketS(int code, int t);
     void SendPacketS();
 }; /* size 0xd8 */
+#ifdef __MWERKS__
 typedef char check_size_ccMask[sizeof(ccMask) == 0xd8 ? 1 : -1];
+#endif
 
 #endif

@@ -322,7 +322,9 @@ public:
         bossCam->SetFreeCamPosView(offSet, offSet2);
     }
 }; /* size 0x29730 */
+#ifdef __MWERKS__
 typedef char check_size_ccBossKyvia02[sizeof(ccBossKyvia02) == 0x29730 ? 1 : -1];
+#endif
 
 // Full-screen lightning flash
 static inline void ThunderFlash(int t, int c)

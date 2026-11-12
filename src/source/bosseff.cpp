@@ -855,7 +855,9 @@ public:
     /* 0x188: vtable pointer */
 }; /* size 0x190 */
 
+#ifdef __MWERKS__
 typedef char check_size_ccEffectElement[sizeof(ccEffectElement) == 0x190 ? 1 : -1];
+#endif
 
 class ccBossEffThunder2 : public ccIBossEff {
 public:

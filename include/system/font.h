@@ -50,7 +50,9 @@ public:
     void SetClm(int c, int u, int v, int wi);
     void Extract(char* str);
 }; /* size 0xe8 */
+#ifdef __MWERKS__
 typedef char check_size_ccKanji[sizeof(ccKanji) == 0xe8 ? 1 : -1];
+#endif
 
 void fontInit();
 void fontSend(ccLayer* layer);

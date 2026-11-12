@@ -18,7 +18,9 @@ public:
     }
     void note(ccAnmNote* note);
 }; /* size 0x350 */
+#ifdef __MWERKS__
 typedef char check_size_ccEnemyF[sizeof(ccEnemyF) == 0x350 ? 1 : -1];
+#endif
 
 #pragma align(8)
 char efx1AnmTbl[11][30] = {

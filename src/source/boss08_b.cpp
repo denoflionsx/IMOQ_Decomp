@@ -209,7 +209,9 @@ public:
     void SetupRoot();
     int EntryRoot();
 }; /* size 0xFA5E0 */
+#ifdef __MWERKS__
 typedef char check_size_ccBoss08_b[sizeof(ccBoss08_b) == 0xFA5E0 ? 1 : -1];
+#endif
 
 static inline void StopBoss(ccBoss* boss)
 {

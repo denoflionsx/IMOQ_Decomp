@@ -98,7 +98,9 @@ public:
     /* 0x2E0 */ ccModel* weaponR;
     /* 0x2E4 */ ccStream* ccsWeapon;
 }; /* size 0x2f0 */
+#ifdef __MWERKS__
 typedef char check_size_ccRtownPC[sizeof(ccRtownPC) == 0x2f0 ? 1 : -1];
+#endif
 
 class ccEvTown {
 public:

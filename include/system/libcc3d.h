@@ -263,7 +263,9 @@ public:
     }
     /* 0xA4: vtable pointer */
 }; /* size 0xb0 */
+#ifdef __MWERKS__
 typedef char check_size_ccLight[sizeof(ccLight) == 0xb0 ? 1 : -1];
+#endif
 
 class ccDistantLight : public ccLight {
 public:
@@ -328,7 +330,9 @@ public:
     void SetFar(float e, float e2);
     void SetColor(unsigned int col, float rate);
 }; /* size 0xd0 */
+#ifdef __MWERKS__
 typedef char check_size_ccOmniLight[sizeof(ccOmniLight) == 0xd0 ? 1 : -1];
+#endif
 
 #if defined(LIBCC3D_IMPL) || defined(LIBCCS_IMPL) || defined(SHADOW_IMPL)
 class ccLightChunk : public ccChunkBasis {

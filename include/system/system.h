@@ -64,7 +64,9 @@ public:
     ccSysMenuItemOnOff();
     int MenuFunc();
 }; /* size 0x1c */
+#ifdef __MWERKS__
 typedef char check_size_ccSysMenuItemOnOff[sizeof(ccSysMenuItemOnOff) == 0x1c ? 1 : -1];
+#endif
 
 class ccSysMenuItemSel : public ccSysMenuItem {
 public:
@@ -243,7 +245,9 @@ public:
     void SetScreenMode(unsigned short w, unsigned short h, unsigned int hf);
     void SetScreenModeMain();
 }; /* size 0xe40 */
+#ifdef __MWERKS__
 typedef char check_size_ccSystem[sizeof(ccSystem) == 0xe40 ? 1 : -1];
+#endif
 
 extern ccSystem* ccSys;
 extern float ccDefAmbientColor[4];

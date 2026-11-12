@@ -265,7 +265,9 @@ public:
 
     static ccBoss08* cmn_thisPtr;
 }; /* size 0x1732c0 */
+#ifdef __MWERKS__
 typedef char check_size_ccBoss08[sizeof(ccBoss08) == 0x1732c0 ? 1 : -1];
+#endif
 
 extern ccMenuCtrl* ccMenu;
 

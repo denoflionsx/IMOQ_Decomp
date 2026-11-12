@@ -226,7 +226,9 @@ public:
     void OnThinkMagic();
     void ChangePatternTbl(int* tbl, int mode);
 }; /* size 0x29580 */
+#ifdef __MWERKS__
 typedef char check_size_ccBoss04[sizeof(ccBoss04) == 0x29580 ? 1 : -1];
+#endif
 
 void ccSeOnNote(int code, char note);
 void ccEntryCmnd(ccChar* cmnd);

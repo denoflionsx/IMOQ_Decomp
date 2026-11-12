@@ -82,7 +82,9 @@ public:
         sceVu0CopyVector(dirc, c->dirc);
     }
 }; /* size 0x1d0 */
+#ifdef __MWERKS__
 typedef char check_size_ccPucciguso[sizeof(ccPucciguso) == 0x1d0 ? 1 : -1];
+#endif
 
 ccCharBaseParam pcgsTbl = {
     "\x83v\x83`\x83O\x83\\\x82\xC9\x8F\xE6\x82\xC1\x82\xBD\x83J\x83"

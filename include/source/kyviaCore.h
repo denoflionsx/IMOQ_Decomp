@@ -127,6 +127,8 @@ public:
     void StartGomora();
     int CheckGomoraSkillAct(int ID);
 }; /* size 0x295A0 */
+#ifdef __MWERKS__
 typedef char check_size_kyviaCore[sizeof(kyviaCore) == 0x295A0 ? 1 : -1];
+#endif
 
 #endif
