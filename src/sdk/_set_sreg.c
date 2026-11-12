@@ -1,4 +1,3 @@
-#include "include_asm.h"
 #include "eekernel.h"
 #include "sifrpc.h"
 #include "eetypes.h"
@@ -30,7 +29,7 @@ typedef struct {
 } SifCmdHandlerData; /* size 0x8 */
 
 typedef struct {
-    /* 0x00 */ SifCmdHeader* pktbuf;
+    /* 0x00 */ void* pktbuf;
     /* 0x04 */ void* cbuf;
     /* 0x08 */ void* iopbuf;
     /* 0x0C */ SifCmdHandlerData* sys_cmd_handlers;
@@ -103,7 +102,6 @@ SifCmdData* sceSifGetDataTable(void)
     return &_data_table;
 }
 
-#ifdef NON_MATCHING
 void sceSifInitCmd(void)
 {
     int i;
@@ -158,9 +156,6 @@ void sceSifInitCmd(void)
     _csdata.header.opt = 0;
     sceSifSendCmd(0x80000002, &_csdata, sizeof(_csdata), 0, 0, 0);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_set_sreg", sceSifInitCmd);
-#endif
 
 void sceSifExitCmd(void)
 {

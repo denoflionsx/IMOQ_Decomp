@@ -2233,8 +2233,8 @@ formula row at a time.
 MWLD 2.4 cannot open an object whose staged name is longer
 than 63 characters, so `configure.py` shortens longer names with a hash prefix.
 
-`sdk/_set_sreg.c` is an unlinked draft of all sixteen SIF command functions
-from typed m2c. Existing DMA and kernel interfaces provide the surrounding
+`sdk/_set_sreg.c` reconstructs all sixteen SIF command functions from typed
+m2c and links without function fallbacks. Existing DMA and kernel interfaces provide the surrounding
 context; the
 [SDK reconstruction](https://github.com/denzi-gh/crashwoc-decomp-ps2/blob/main/src/sdk/sce/sifcmd.c)
 corroborates the packet, handler, and control-record layouts. The 16-byte
@@ -2253,9 +2253,15 @@ size byte is also present in the callback's packet. Initialization retains
 its interrupt-enable behavior, both IOP handshake paths, and relocatable
 callback/data bindings.
 
-EE GCC 2.9 reproduces ten functions exactly. Handler registration/removal
+EE GCC 2.9 reproduces twelve compiler-only functions exactly. Handler registration/removal
 and the packet builder differ only in names for control-record interior
-references. Initialization still differs in store scheduling. The interrupt
+references. The private receive-buffer field is an untyped DMA address;
+using `void*` reproduces initialization store ordering while the interrupt
+handler reads it through a typed volatile header. Initialization matches in
+both partial-unit compilations. In the complete object, objdiff names its
+callback-address HI16 after the text-section base rather than the handler;
+the section-relative pair still resolves to `_sceSifCmdIntrHdlr`, and its
+instructions and linked bytes match retail. The interrupt
 handler loads the command id into `v1` after `isceSifSetDChain` because that
 call has an unused `int` result, the form an undeclared call takes, which keeps
 `v0` busy at the load. Cache writeback is one
@@ -2272,8 +2278,7 @@ buffers, address-change packet, handler ID, 32-byte control record,
 check word remains private data. All file-local pointers derive from
 linked symbols.
 
-The unit links as a partial C unit that owns its `.data` and `.bss`; only the
-initialization keeps a fallback.
+The complete unit owns its `.data` and `.bss`, with no function fallbacks.
 `sceSifInitRpc`'s first data object, `_sceSifInitCheck`, takes the eight-byte
 alignment that supplies the zero word after the check word.
 
