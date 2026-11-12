@@ -129,8 +129,10 @@ even when the instruction encoding agrees.
 
 Partial GCC units use the same pinned, unmodified mwccgap as MWCC units.
 The wrapper compiles with `-ffunction-sections -fdata-sections` and adapts section
-names for mwccgap. It translates upstream's explicit nop placeholders into GNU
-assembly declarations; upstream performs the assembly transplant. Empty vendor
+names for mwccgap. It translates upstream's explicit nop placeholders, and the rodata arrays
+that follow them, into GNU assembly declarations; GCC would otherwise emit the
+arrays after every function, away from their text. Upstream performs the
+assembly transplant. Empty vendor
 RELA containers and unused empty default sections become discarded metadata.
 The adapter checks that each placeholder retains the complete assembled text
 section. The raw compiler and placeholder objects remain untouched. Compare the

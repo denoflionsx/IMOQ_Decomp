@@ -130,11 +130,18 @@ def main():
                 name = match[1]
                 size = 4 * match[2].count('nop')
                 assembly = (f'.section .text.{name},"ax",@progbits\n.align 3\n.globl {name}\n'
-                            f'.type {name},@function\n{name}:\n.space {size}\n.size {name},.-{name}\n.text\n')
-                return '__asm__(' + json.dumps(assembly) + ');'
+                            f'.type {name},@function\n{name}:\n.space {size}\n.size {name},.-{name}\n')
+                # GCC emits initialized arrays after all functions; upstream expects rodata right after its text.
+                # Keep the word alignment GCC gives char arrays.
+                for static, symbol, size in re.findall(r'(static )?const unsigned char (\w+)\[(\d+)\] = \{(?:0, )*\};', match[3]):
+                    binding = '' if static else f'.globl {symbol}\n'
+                    assembly += (f'.section .rodata.{symbol},"a",@progbits\n.align 3\n{binding}.type {symbol},@object\n'
+                                 f'{symbol}:\n.space {size}\n.size {symbol},{size}\n')
+                return '__asm__(' + json.dumps(assembly + '.text\n') + ');'
 
-            # Translate only upstream's explicit nop placeholders; it performs the transplant.
-            text = re.sub(r'asm void (mwccgap_\w+)\(\) \{\s*((?:nop\s*)+)\}', gcc_placeholder, '\n'.join(lines))
+            # Translate only upstream's explicit placeholders; it performs the transplant.
+            placeholder_rodata = r'(?:\s*(?:static )?const unsigned char \w+\[\d+\] = \{(?:0, )*\};)*'
+            text = re.sub(r'asm void (mwccgap_\w+)\(\) \{\s*((?:nop\s*)+)\}(' + placeholder_rodata + ')', gcc_placeholder, '\n'.join(lines))
             return text.splitlines(), includes
 
         mwccgap.Preprocessor.preprocess_c_file = preprocess_unit
@@ -154,7 +161,9 @@ def main():
                     if index == 'SHN_UNDEF':
                         undefined.add(symbol.name)
                     elif isinstance(index, int) and elf.get_section(index).name == '.rodata':
-                        alignment[symbol.name] = elf.get_section(index)['sh_addralign']
+                        # A symbol inside the section keeps only the alignment its offset implies.
+                        offset = symbol['st_value']
+                        alignment[symbol.name] = min(elf.get_section(index)['sh_addralign'], offset & -offset or 1 << 32)
                 return data
 
         mwccgap.Assembler = Assembler
