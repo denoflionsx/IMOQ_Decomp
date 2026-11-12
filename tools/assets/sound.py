@@ -271,6 +271,8 @@ def unpack(disc, elf_path, out, pool):
 def read_sample(path, where):
     """(rate, samples, loop block, blocks or None): the retail blocks when the vagh chunk still applies."""
     rate, raw, chunks = wav.read_chunks(path)
+    if not 0 < rate <= 0xFFFF:
+        raise ValueError(f'{where}: the bank stores sample rates up to 65535 Hz, not {rate}')
     samples = array('h', raw)
     loop = None
     if b'smpl' in chunks and struct.unpack_from('<I', chunks[b'smpl'], 28)[0]:

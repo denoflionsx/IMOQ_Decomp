@@ -321,7 +321,7 @@ def pack(directory):
             _, _, _, colours = png.read(directory / entry['images'][0]['image'])
             clut = entry['clut'] if 'header' not in entry else struct.unpack_from('<I', bytes.fromhex(entry['header']), 4)[0]
             clut_colours[clut] = colours
-    audio = wav.read(directory / 'audio.wav', channels=2) if (directory / 'audio.wav').exists() else b''
+    audio = wav.read(directory / 'audio.wav', 2) if (directory / 'audio.wav').exists() else b''
     position = 0
     out = bytearray()
     for entry in manifest['chunks']:
@@ -402,4 +402,6 @@ def pack(directory):
             raise ValueError(f'{directory}: cannot pack chunk {entry}')
         words = entry.get('words', len(payload) // 4)
         out += struct.pack('<HHI', kind, entry.get('tag', TAG), words) + payload
+    if position < len(audio):
+        raise ValueError(f'{directory}/audio.wav is {len(audio) - position} bytes longer than its PCM chunks hold')
     return bytes(out)

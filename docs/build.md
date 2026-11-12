@@ -17,14 +17,15 @@ Wine 8 was used for the archive comparison.
 
 ```sh
 git submodule update --init --recursive
-sudo apt install python3-venv binutils-mips-linux-gnu cpp p7zip-full less libc6-i386 clang lld llvm
+sudo apt install python3-venv binutils-mips-linux-gnu cpp p7zip-full less libc6-i386 clang lld llvm build-essential gzip
 python3 -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
 python tools/setup.py
 ```
 
-Setup verifies installed downloads and preserves unchanged extracted files.
+Setup verifies installed downloads and preserves unchanged extracted files. It also builds GNU gzip
+1.2.4 for the asset tools, which needs `make` and a C compiler (`build-essential`).
 It installs MWCC 3.0 / 3.0.1 and the EE GCC tools. Newlib uses the
 DTL-S2324 SDK's 2.96-ee-001003 C frontend. Setup also installs its hard-float
 `libgcc.a` for the native link. If an earlier checkout already has the

@@ -65,12 +65,11 @@ def read_sheet(path, name):
     found_width, found_height, pixels, palette = png.read(path)
     if (found_width, found_height) != (width, height):
         raise ValueError(f'{path}: the sheet must be {width}x{height}, not {found_width}x{found_height}')
-    if palette is None:  # greyscale or RGB: levels in steps of 17
-        levels = bytes(round(pixels[i] / 17) for i in range(0, len(pixels), 4))
-    else:
-        levels = pixels
-    if max(levels) > 15:
-        raise ValueError(f'{path}: use only the first 16 palette entries')
+    # Levels are grey values in steps of 17, read through the palette so editors may reorder it.
+    colours = [pixels[i:i + 3] for i in range(0, len(pixels), 4)] if palette is None else [palette[i][:3] for i in pixels]
+    if any(r != g or g != b for r, g, b in set(map(tuple, colours))):
+        raise ValueError(f'{path}: font sheets must be grey')
+    levels = bytes(round(c[0] / 17) for c in colours)
     return levels
 
 

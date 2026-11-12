@@ -93,6 +93,8 @@ class Labels:
 
 def parse(text, category=None):
     """The (category, index) of a label's code; category, when given, is the only one allowed."""
+    if not isinstance(text, str) or not text.split():
+        raise ValueError(f'{text!r} is not an item code')
     code = text.split(maxsplit=1)[0]
     found = LETTERS.find(code[0]) if len(code) == 4 and code[1:].isdigit() else -1
     if found < 0 or (category is not None and found != category):
@@ -110,7 +112,7 @@ def parse_stack(text):
 
 
 def parse_enemy(text):
-    code = str(text).split(maxsplit=1)[0]
+    code = str(text).split(maxsplit=1)[0] if text is not None else ''
     if not code.isdigit():
         raise ValueError(f'{text!r} is not an enemy number')
     return int(code)

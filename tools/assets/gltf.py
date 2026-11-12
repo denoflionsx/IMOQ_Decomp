@@ -20,14 +20,10 @@ MATERIAL = re.compile(r'm(\d+)(?:p(\d+))?_')
 
 
 def colour_attribute(attributes, gltf, buffers):
-    """The vertex colours to use. Blender 4.2 exports a constant white COLOR_0 for its material and the mesh's own
-    colours as COLOR_1, so constant white sets are skipped and the last set with data wins."""
-    chosen = None
-    for name in sorted(k for k in attributes if k.startswith('COLOR_')):
-        values = read_accessor(gltf, buffers, attributes[name])
-        if any(any(abs(c - 1) > 1e-6 for c in v) for v in values):
-            chosen = values
-    return chosen
+    """The vertex colours to use: the last set. Blender 4.2 writes the mesh's colours after a constant white
+    COLOR_0; export writes one set."""
+    names = sorted((k for k in attributes if k.startswith('COLOR_')), key=lambda k: int(k[6:]))
+    return read_accessor(gltf, buffers, attributes[names[-1]]) if names else None
 
 
 def to_gltf(x, y, z):
@@ -259,20 +255,31 @@ def slerp(a, b, t):
 
 
 def sample(times, values, interpolation, time):
-    """A glTF channel's value at time: held before the first and after the last key."""
-    if interpolation == 'CUBICSPLINE':
-        values = values[1::3]
+    """A glTF channel's value at time: held before the first and after the last key. CUBICSPLINE values are
+    (in-tangent, value, out-tangent) triples."""
+    cubic = interpolation == 'CUBICSPLINE'
+    points = values[1::3] if cubic else values
     if time <= times[0] or len(times) == 1:
-        return list(values[0])
+        return list(points[0])
     if time >= times[-1]:
-        return list(values[-1])
+        return list(points[-1])
     k = next(i for i in range(1, len(times)) if times[i] >= time)
     if interpolation == 'STEP':
-        return list(values[k - 1] if time < times[k] else values[k])
-    t = (time - times[k - 1]) / (times[k] - times[k - 1])
-    if len(values[0]) == 4:
-        return slerp(values[k - 1], values[k], t)
-    return [a + (b - a) * t for a, b in zip(values[k - 1], values[k])]
+        return list(points[k - 1] if time < times[k] else points[k])
+    span = times[k] - times[k - 1]
+    t = (time - times[k - 1]) / span
+    if cubic:
+        t2, t3 = t * t, t * t * t
+        out_tangent, in_tangent = values[3 * (k - 1) + 2], values[3 * k]
+        value = [(2 * t3 - 3 * t2 + 1) * p0 + (t3 - 2 * t2 + t) * span * m0 + (-2 * t3 + 3 * t2) * p1 + (t3 - t2) * span * m1
+                 for p0, m0, p1, m1 in zip(points[k - 1], out_tangent, points[k], in_tangent)]
+        if len(value) == 4:
+            length = math.sqrt(sum(c * c for c in value)) or 1
+            value = [c / length for c in value]
+        return value
+    if len(points[0]) == 4:
+        return slerp(points[k - 1], points[k], t)
+    return [a + (b - a) * t for a, b in zip(points[k - 1], points[k])]
 
 
 class Folder:
@@ -520,6 +527,11 @@ class Writer:
             translation, rotation, scale = decompose(convert_matrix(matrix))
             node = gltf['nodes'][self.object_nodes[obj]]
             node['translation'], node['rotation'], node['scale'] = translation, rotation, scale
+
+    def world(self, index):
+        if getattr(self, '_world', None) is None:
+            self._world = node_worlds(self.gltf['nodes'])
+        return self._world(index)
 
     def animations(self):
         """A glTF animation per Anime chunk, with object controller keys as stored."""
@@ -807,17 +819,48 @@ def node_matrix(node):
     return [[rot[i][0] * sx, rot[i][1] * sy, rot[i][2] * sz, (tx, ty, tz)[i]] for i in range(3)] + [[0, 0, 0, 1]]
 
 
-def skin_matrices(gltf, buffers, skin):
-    """Per joint, the mesh-to-world matrix (joint world times inverse bind). Blender folds the armature's transform
-    into these."""
-    parents = {child: index for index, node in enumerate(gltf['nodes']) for child in node.get('children', [])}
+def node_worlds(nodes):
+    """A function giving each node's world matrix."""
+    parents = {child: index for index, node in enumerate(nodes) for child in node.get('children', [])}
     cache = {}
 
     def world(index):
         if index not in cache:
-            matrix = node_matrix(gltf['nodes'][index])
+            matrix = node_matrix(nodes[index])
             cache[index] = matrix_multiply(world(parents[index]), matrix) if index in parents else matrix
         return cache[index]
+    return world
+
+
+IDENTITY = [[float(r == c) for c in range(4)] for r in range(4)]
+
+
+def mesh_correction(folder, gltf, world, mesh_index, owner, exported):
+    """The matrix taking a mesh's imported vertices back to where export placed them (glTF space), or None when
+    its node has not moved."""
+    node = next((i for i, n in enumerate(gltf['nodes']) if n.get('mesh') == mesh_index), None)
+    if node is None:
+        return None
+    if owner in exported.object_nodes:
+        expected = exported.world(exported.object_nodes[owner])
+        if folder.mirrored(owner):
+            expected = matrix_multiply(expected, [[-1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])
+    else:
+        expected = IDENTITY
+    matrix = matrix_multiply(invert(expected), world(node))
+    return None if all(abs(a - b) < 1e-6 for r, s in zip(matrix, IDENTITY) for a, b in zip(r, s)) else matrix
+
+
+def normal_matrix(matrix):
+    """The inverse transpose of a matrix's 3x3 part, which carries normals."""
+    inverse = invert(matrix)
+    return [[inverse[c][r] for c in range(3)] + [0] for r in range(3)] + [[0, 0, 0, 1]]
+
+
+def skin_matrices(gltf, buffers, skin):
+    """Per joint, the mesh-to-world matrix (joint world times inverse bind). Blender folds the armature's transform
+    into these."""
+    world = node_worlds(gltf['nodes'])
     entry = gltf['skins'][skin]
     count = len(entry['joints'])
     if 'inverseBindMatrices' in entry:
@@ -897,8 +940,10 @@ class Mesh:
             self.primitives.append((material, attrs, colours, [index_list[k:k + 3] for k in range(0, len(index_list) - 2, 3)], targets))
 
 
-def import_rigid(folder, path, mesh, rewritten):
-    """Rebuild a rigid model and the shape keys on it; returns the paths rewritten."""
+def import_rigid(folder, path, mesh, rewritten, correction=None):
+    """Rebuild a rigid model and the shape keys on it; correction maps moved vertices back (see mesh_correction)."""
+    place = (lambda v: transform(correction, v)) if correction else (lambda v: v)
+    orient = (lambda v: rotate(normal_matrix(correction), v)) if correction else (lambda v: v)
     original = folder.models[path]
     unit = original['scale'] / 4096 * UNIT
     stem = mesh.name
@@ -909,9 +954,9 @@ def import_rigid(folder, path, mesh, rewritten):
         match = MATERIAL.match(name)
         if not match:
             raise ValueError(f'{stem}: material {name!r} does not name a CCS material (m<id>_...)')
-        points = attrs['POSITION']
-        count = len(points)
-        normals = attrs.get('NORMAL', [(0, 1, 0)] * count)
+        count = len(attrs['POSITION'])
+        raw_points, raw_normals = attrs['POSITION'], attrs.get('NORMAL', [(0, 1, 0)] * count)
+        points, normals = [place(v) for v in raw_points], [orient(v) for v in raw_normals]
         colours = colours or [(128 / 255,) * 4] * count
         uvs = attrs.get('TEXCOORD_0', [(0, 1)] * count)
         rows = []
@@ -926,8 +971,8 @@ def import_rigid(folder, path, mesh, rewritten):
             rows.append(tuple(xyz + normal + colour + uv))
             for t, target in enumerate(targets):
                 # Shape keys map by the base vertex's position and UV to the target's float position and normal.
-                p = [a + b for a, b in zip(points[i], target['POSITION'][i])]
-                n = [a + b for a, b in zip(normals[i], target.get('NORMAL', [(0, 0, 0)] * count)[i])]
+                p = place([a + b for a, b in zip(raw_points[i], target['POSITION'][i])])
+                n = orient([a + b for a, b in zip(raw_normals[i], target.get('NORMAL', [(0, 0, 0)] * count)[i])])
                 # Vertices that meet in the base (closed lips, say) can part in a target, so a key keeps every candidate.
                 found = shapes.setdefault(t, {}).setdefault(tuple(xyz + uv), [])
                 if (from_gltf(*p), from_gltf(*n)) not in found:
@@ -984,12 +1029,13 @@ def import_rigid(folder, path, mesh, rewritten):
         rewritten.append(target_path)
 
 
-def import_shadow(folder, path, mesh, rewritten):
+def import_shadow(folder, path, mesh, rewritten, correction=None):
     original = folder.models[path]
     unit = original['scale'] / 4096 * UNIT
     tris = []
     for _, attrs, _, tris_index, _ in mesh.primitives:
-        points = [tuple(clamp(round(c / unit), -32768, 32767, f'{mesh.name} position') for c in from_gltf(*p))
+        points = [tuple(clamp(round(c / unit), -32768, 32767, f'{mesh.name} position')
+                        for c in from_gltf(*(transform(correction, p) if correction else p)))
                   for p in attrs['POSITION']]
         tris += [tuple(points[i] for i in k) for k in tris_index if len({points[i] for i in k}) == 3]
 
@@ -1103,10 +1149,14 @@ def import_skinned(folder, path, mesh, joint_names, joint_matrices, rewritten):
             parts.append({'material': part['material'], 'unknown': part['unknown'], 'parent': part['parent'],
                           'vertices': [list(vertices[v][:6]) + [flag] + list(vertices[v][6:]) for v, flag in strip]})
             continue
+        # Coincident vertices with different weights stay distinct.
         encoded = {}
+
+        def key(p, n, influence, uv):
+            return p, n, uv, tuple(sorted(influence.items()))
         for t in tris:
             for p, n, influence, uv in t:
-                if (p, n, uv) in encoded:
+                if key(p, n, influence, uv) in encoded:
                     continue
                 pairs = sorted(influence.items(), key=lambda kv: -kv[1])[:2] or [(0, 1.0)]
                 total = sum(w for _, w in pairs)
@@ -1122,10 +1172,10 @@ def import_skinned(folder, path, mesh, joint_names, joint_matrices, rewritten):
                     normal = [max(-127, min(127, round(c * NORMAL))) for c in rotate(matrix, n)]
                     word = bone << 10 | weight | (0x200 if k == len(groups) - 1 else 0)
                     words.append(xyz + [word] + normal)
-                encoded[(p, n, uv)] = (tuple(tuple(w) for w in words), uv)
+                encoded[key(p, n, influence, uv)] = (tuple(tuple(w) for w in words), uv)
         vertices = sorted(set(encoded.values()))
         ids = {v: i for i, v in enumerate(vertices)}
-        strip = stripify([tuple(ids[encoded[(p, n, uv)]] for p, n, _, uv in t) for t in tris])
+        strip = stripify([tuple(ids[encoded[key(*v)]] for v in t) for t in tris])
         weights, uvs = [], []
         for v, flag in strip:
             words, uv = vertices[v]
@@ -1149,8 +1199,6 @@ def motion_distance(path, a, b):
 def rebuilt_track(folder, obj, path, channel, original):
     """A controller track from a glTF channel: its keys when they fall on frames, otherwise one key per frame."""
     times, values, interpolation = channel
-    if interpolation == 'CUBICSPLINE':
-        values = values[1::3]
     on_frames = all(abs(t * FPS - round(t * FPS)) < 1e-3 for t in times) and interpolation == 'LINEAR'
     if on_frames:
         keys = [(round(t * FPS), v) for t, v in zip(times, values)]
@@ -1233,6 +1281,8 @@ def import_(directory):
     folder = Folder(directory)
     stems = {Path(path).stem: path for path in folder.models}
     changed = []
+    exported = Writer(folder)  # the object nodes export placed meshes under
+    exported.objects()
     for gltf_path in sorted((folder.directory / 'blender').glob('*.gltf')):
         gltf = json.loads(gltf_path.read_text())
         buffers = []
@@ -1243,16 +1293,20 @@ def import_(directory):
             else:
                 buffers.append((gltf_path.parent / uri).read_bytes())
         skins = {node['mesh']: node['skin'] for node in gltf.get('nodes', []) if 'mesh' in node and 'skin' in node}
+        world = node_worlds(gltf.get('nodes', []))
         for mesh_index, entry in enumerate(gltf.get('meshes', [])):
             mesh = Mesh(gltf, buffers, entry)
             path = stems.get(mesh.name)
             if path is None:
                 continue
-            kind = folder.models[path]['kind'] & 0xFFFE
+            model = folder.models[path]
+            kind = model['kind'] & 0xFFFE
             if kind == 0x0:
-                import_rigid(folder, path, mesh, changed)
+                correction = mesh_correction(folder, gltf, world, mesh_index, folder.owners.get(model['model']), exported)
+                import_rigid(folder, path, mesh, changed, correction)
             elif kind == 0x8:
-                import_shadow(folder, path, mesh, changed)
+                correction = mesh_correction(folder, gltf, world, mesh_index, folder.shadow_owners.get(model['model']), exported)
+                import_shadow(folder, path, mesh, changed, correction)
             elif kind == 0x4:
                 if mesh_index not in skins:
                     raise ValueError(f'{mesh.name}: skinned model exported without its skin')

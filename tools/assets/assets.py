@@ -78,25 +78,13 @@ def pack(src, out, include=None, fonts=None):
 
 
 def executable(retail, linked, output):
-    """The image's executable: the retail ELF with the built main section when its size is unchanged, else the
-    linker's ELF, provided main still ends before the overlays."""
+    """The image's executable: the retail ELF with the built main section when its size is unchanged (keeping
+    retail's symbols and debug data), else the linker's ELF."""
     with open(retail, 'rb') as file:
         section = ELFFile(file).get_section_by_name('main')
         offset, size = section['sh_offset'], section['sh_size']
     with open(linked, 'rb') as file:
-        elf = ELFFile(file)
-        image = elf.get_section_by_name('main').data()
-        segments = [(s['p_vaddr'], s['p_vaddr'] + s['p_memsz']) for s in elf.iter_segments() if s['p_type'] == 'PT_LOAD']
-        heap = elf.get_section_by_name('.symtab').get_symbol_by_name('_end')[0]['st_value']
-    overlays = segments[1][0]
-    if segments[0][1] > overlays:
-        raise ValueError(f'{linked}: main ends at {segments[0][1]:#x}, {segments[0][1] - overlays:#x} bytes into the overlays '
-                         f'at {overlays:#x}; shorten the edited text')
-    for start, end in segments[1:]:
-        # The heap starts at _end, after GCMN; the other overlays must still end before it.
-        if end > heap:
-            raise ValueError(f'{linked}: an overlay ends at {end:#x}, {end - heap:#x} bytes past the heap at {heap:#x}; '
-                             'shorten the edited text')
+        image = ELFFile(file).get_section_by_name('main').data()
     if len(image) == size:
         data = bytearray(retail.read_bytes())
         data[offset:offset + size] = image

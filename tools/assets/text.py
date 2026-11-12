@@ -6,7 +6,7 @@ import struct
 from elftools.elf.elffile import ELFFile
 
 import table_units
-from executable import Memory, objects, symbol, write_include
+from executable import Memory, objects, symbol, symbols, write_include
 from f32 import f32
 from jsonfmt import dumps
 
@@ -536,7 +536,7 @@ def unpack_params(elf, memory, unit):
         literals.place()
 
     names = {entry['st_value']: entry.name.split('__F')[0] if entry['st_info']['type'] == 'STT_FUNC' else entry.name
-             for entry in elf.get_section_by_name('.symtab').iter_symbols()
+             for entry in symbols(elf)
              if entry['st_info']['type'] in ('STT_OBJECT', 'STT_FUNC') and entry['st_value']}
 
     def build(fields, values):

@@ -115,8 +115,9 @@ def pack(src, out, include=None):
         for manifest_path in sorted((src / folder).glob('*.BIN.json')):
             manifest = json.loads(manifest_path.read_text())
             name = manifest_path.name.removesuffix('.json')
+            channels = 2 if name == 'BGM.BIN' else 1
             if 'wav' in manifest:
-                bank = wav.read(src / folder / manifest['wav'])
+                bank = wav.read(src / folder / manifest['wav'], channels)
             else:
                 bank = bytearray()
                 for line in manifest['lines']:
@@ -127,7 +128,7 @@ def pack(src, out, include=None):
                         bank += bytes([fill]) * (line['offset'] - len(bank))
                     else:
                         bank += bytes([fill]) * (-len(bank) % SECTOR)
-                    samples = wav.read(src / folder / name / line['file'])
+                    samples = wav.read(src / folder / name / line['file'], channels)
                     placed[(f'{folder}/{name}', line['file'])] = (len(bank), len(samples))
                     bank += samples
                 if 'tail' in manifest:

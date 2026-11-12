@@ -64,23 +64,25 @@ def read(path):
             row[x] = (row[x] + (0, left, up, (left + up) // 2, _paeth(left, up, corner))[kind]) & 0xFF
         rows.append(row)
         previous = row
-    if depth == 16:
-        raise ValueError(f'{path}: 16-bit PNGs are not supported')
+    count, mask = width * channels, (1 << min(depth, 8)) - 1
+
+    def samples(row):
+        """A row's samples as bytes; 16-bit samples keep their high byte."""
+        if depth >= 8:
+            return row[::depth // 8][:count]
+        per_byte = 8 // depth
+        return bytes((row[i // per_byte] >> (8 - depth * (i % per_byte + 1))) & mask for i in range(count))
     if colour == 3:
-        pixels = bytearray()
-        for row in rows:
-            if depth == 8:
-                pixels += row[:width]
-            else:
-                per_byte = 8 // depth
-                pixels += bytes((row[x // per_byte] >> (8 - depth * (x % per_byte + 1))) & ((1 << depth) - 1)
-                                for x in range(width))
+        pixels = b''.join(samples(row) for row in rows)
         palette = [palette[i] + ((alpha[i],) if i < len(alpha) else (255,)) for i in range(len(palette))]
-        return width, height, bytes(pixels), palette
+        return width, height, pixels, palette
     rgba = bytearray()
     for row in rows:
+        values = samples(row)
+        if depth < 8:  # greyscale only: scale levels to 0-255
+            values = bytes(v * 255 // mask for v in values)
         for x in range(width):
-            pixel = row[x * channels:(x + 1) * channels]
+            pixel = values[x * channels:(x + 1) * channels]
             if colour == 0:
                 rgba += bytes((pixel[0],) * 3 + (255,))
             elif colour == 2:

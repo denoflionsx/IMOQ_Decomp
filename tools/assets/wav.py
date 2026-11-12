@@ -14,11 +14,12 @@ def write(path, samples, channels=1, rate=RATE):
         file.writeframes(samples)
 
 
-def read(path, channels=None):
-    """Interleaved sample bytes; raises when the file is not 16-bit or not the expected channel count."""
+def read(path, channels, rate=RATE):
+    """Interleaved sample bytes; raises unless the file is 16-bit PCM with the given channels and rate."""
     with wave.open(str(path), 'rb') as file:
-        if file.getsampwidth() != 2 or (channels and file.getnchannels() != channels):
-            raise ValueError(f'{path}: expected 16-bit PCM{f" with {channels} channels" if channels else ""}')
+        if (file.getsampwidth(), file.getnchannels(), file.getframerate()) != (2, channels, rate):
+            raise ValueError(f'{path}: expected 16-bit PCM, {channels} channel(s) at {rate} Hz, not '
+                             f'{file.getsampwidth() * 8}-bit, {file.getnchannels()} channel(s) at {file.getframerate()} Hz')
         return file.readframes(file.getnframes())
 
 

@@ -1,6 +1,7 @@
 """Cutscene frame streams (frames.json) and their audio (audio.wav)."""
 import json
 import math
+import re
 import struct
 
 import chunks
@@ -10,6 +11,7 @@ from f32 import f32
 BLOCK = 256  # samples per channel in each block
 PCM_HEADER = (0, 0x11000)  # the Pcm setup chunk's first two words
 F_PCM_HEADER = (0, 18)  # an F_Pcm chunk's first word and the high half of its second
+SPACE = re.compile(r'\s*')
 
 
 def word_value(word):
@@ -60,7 +62,8 @@ def decode_pcm(payload, header):
 
 
 def encode_pcm(blocks, audio, header):
-    data = frames_to_blocks(audio)
+    """A Pcm or F_Pcm payload of blocks from audio; audio shorter than the blocks is padded with silence."""
+    data = frames_to_blocks(audio.ljust(blocks * BLOCK * 4, b'\0'))
     if header is PCM_HEADER:
         return struct.pack('<4I', *header, blocks, BLOCK) + data
     return struct.pack('<3I', header[0], header[1] << 16 | blocks, BLOCK) + data
@@ -124,13 +127,17 @@ def write(path, lines):
 
 
 def read(path):
-    """frames.json lines one at a time, relying on write()'s one-chunk-per-line layout when it holds."""
-    with open(path) as file:
-        text = file.readline()
-        if text.strip() != '[':
-            yield from json.loads(text + file.read())  # reformatted by hand: read it whole
-            return
-        for text in file:
-            text = text.strip().rstrip(',')
-            if text and text != ']':
-                yield json.loads(text)
+    """frames.json's records one at a time, whatever its formatting, without building the whole list."""
+    text, decoder = path.read_text(), json.JSONDecoder()
+    position = SPACE.match(text).end()
+    if text[position:position + 1] != '[':
+        raise ValueError(f'{path}: expected a JSON array')
+    position = SPACE.match(text, position + 1).end()
+    while text[position:position + 1] != ']':
+        entry, position = decoder.raw_decode(text, position)
+        yield entry
+        position = SPACE.match(text, position).end()
+        if text[position:position + 1] == ',':
+            position = SPACE.match(text, position + 1).end()
+        elif text[position:position + 1] != ']':
+            raise ValueError(f'{path}: expected , or ] at character {position}')

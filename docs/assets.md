@@ -81,9 +81,8 @@ retail order and are packed contiguously; a file that grows moves later files, a
 packing patches their records and the volume size. The game opens files by path.
 
 `SLUS_202.67` is the retail ELF with its `main` section replaced by the built load
-image. If main's size changes, the linker's ELF is used instead. Main must end before
-the overlays at `0x400800` (0x7C bytes of room), and every other overlay must end
-before `_end`, which follows GCMN and starts the heap.
+image, or the linker's ELF if main's size changed. The overlays link after main and
+the heap after the largest overlay, so edits may resize any image.
 
 ## DATA.BIN
 
@@ -453,8 +452,8 @@ stored row by row with the left pixel in the low nibble:
 `englishFontOfsL` trim each cell's advance; `FONT/spacing.json` holds them. Nothing
 references the kanji fonts.
 
-`FONT/<font>.png` is indexed: 0 is background and 15 full ink. Greyscale or RGB saves
-work if levels stay multiples of 17.
+`FONT/<font>.png` holds each pixel's level as a grey value in steps of 17 (black is
+background, white full ink), in any PNG mode.
 
 ## Sound
 

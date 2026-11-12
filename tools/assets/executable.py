@@ -6,19 +6,30 @@ from elftools.elf.elffile import ELFFile
 OVERLAY_BASE = 0x400800  # every overlay (DATA/*.PRG) loads here
 
 
+def cached(elf, key, build):
+    """A value built once per ELF; extraction reads many tables from one executable."""
+    cache = elf.__dict__.setdefault('_assets', {})
+    if key not in cache:
+        cache[key] = build()
+    return cache[key]
+
+
 def read_address(elf, address, size):
-    for segment in elf.iter_segments():
-        start = segment['p_vaddr']
-        if segment['p_type'] == 'PT_LOAD' and start <= address < start + segment['p_filesz']:
-            return segment.data()[address - start:address - start + size]
+    segments = cached(elf, 'segments', lambda: [(s['p_vaddr'], s.data()) for s in elf.iter_segments() if s['p_type'] == 'PT_LOAD'])
+    for start, data in segments:
+        if start <= address < start + len(data):
+            return data[address - start:address - start + size]
     raise ValueError(f'{address:#x} is not in a loaded segment')
 
 
+def symbols(elf):
+    """Every symbol, in table order."""
+    return cached(elf, 'symbols', lambda: list(elf.get_section_by_name('.symtab').iter_symbols()))
+
+
 def symbol(elf, name):
-    # Reuse the section's name index while extracting many tables from one executable.
-    if not hasattr(elf, '_asset_symtab'):
-        elf._asset_symtab = elf.get_section_by_name('.symtab')
-    return elf._asset_symtab.get_symbol_by_name(name)[0]
+    by_name = cached(elf, 'by_name', lambda: {s.name: s for s in reversed(symbols(elf))})
+    return by_name[name]
 
 
 def symbol_bytes(elf, name):
@@ -52,8 +63,8 @@ def string(elf, address, size=64):
 
 def objects(elf):
     """Every data symbol, in address order."""
-    entries = [s for s in elf.get_section_by_name('.symtab').iter_symbols() if s['st_info']['type'] == 'STT_OBJECT']
-    return sorted(entries, key=lambda s: s['st_value'])
+    return cached(elf, 'objects', lambda: sorted((s for s in symbols(elf) if s['st_info']['type'] == 'STT_OBJECT'),
+                                                 key=lambda s: s['st_value']))
 
 
 def data_tables(elf_path):
