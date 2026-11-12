@@ -29,10 +29,9 @@
 #include "source/gamectrl.h"
 #include "system/libhit.h"
 #include "source/player.h"
+#include "source/effect2.h"
 
 class ccLayer;
-class ccSkill;
-
 class ccParticle {
 public:
     /* 0x00 bit 0 */ signed int style : 3;
@@ -72,126 +71,6 @@ public:
 }; /* size 0xb0 */
 typedef char check_size_ccParticle[sizeof(ccParticle) == 0xb0 ? 1 : -1];
 
-class FreeTemp {
-public:
-    union {
-        float f;
-        int i;
-        short s[2];
-        char c[4];
-    };
-}; /* size 0x4 */
-
-class ccEffect {
-public:
-    /* 0x00 */ sceVu0FVECTOR pos;
-    /* 0x10 */ sceVu0FVECTOR offset;
-    /* 0x20 */ sceVu0FVECTOR rot;
-    /* 0x30 */ sceVu0FVECTOR speed;
-    /* 0x40 */ sceVu0FVECTOR scale;
-    /* 0x50 */ sceVu0FVECTOR posT;
-    /* 0x60 bit 0 */ unsigned char distSW : 1;
-    /* 0x60 bit 1 */ unsigned char dispSW : 1;
-    /* 0x60 bit 2 */ unsigned char pauseSW : 1;
-    /* 0x60 bit 3 */ unsigned char endFlag : 1;
-    /* 0x60 bit 4 */ unsigned char zyxFlag : 1;
-    /* 0x60 bit 5 */ int level : 4;
-    /* 0x64 */ int param;
-    /* 0x68 */ int flags;
-    /* 0x6C */ short id;
-    /* 0x6E */ short status;
-    /* 0x70 */ short lifeTime;
-    /* 0x72 */ short age;
-    /* 0x74 */ short cnt;
-    /* 0x76 */ unsigned short texAnmPat;
-    /* 0x78 */ unsigned short rotSpeed[4];
-    /* 0x80 */ float velocity;
-    /* 0x84 */ float transparency;
-    /* 0x88 */ ccChar* targetPtr;
-    /* 0x8C */ void* effPtr;
-    /* 0x90 */ float (*posPtr)[4];
-    /* 0x94 */ float (*rotPtr)[4];
-    /* 0x98 */ ccEffect* linkPtr;
-    /* 0x9C */ ccLayer* layer;
-    /* 0xA0 */ FreeTemp temp[4];
-    /* 0xB0 */ unsigned int sn;
-
-    void InitEffect(int effectID, int sw);
-    void Main();
-    void MainStr();
-    void FadeIn(int fadeInTime, int tt);
-    void FadeOut(int fadeOutTime, int tt);
-    void FadeInOut(int fadeInTime, int fadeOutTime, int life);
-}; /* size 0xC0 */
-typedef char check_size_ccEffect[sizeof(ccEffect) == 0xC0 ? 1 : -1];
-
-class ccAnimateObject {
-public:
-    /* 0x00 */ float m_startFade;
-    /* 0x04 */ float m_endFade;
-    /* 0x08 */ float m_fadeSpd;
-    /* 0x0C */ float m_fadeAccel;
-    /* 0x10 */ int m_fadeFlag;
-    /* 0x20 */ sceVu0FVECTOR m_startScale;
-    /* 0x30 */ sceVu0FVECTOR m_endScale;
-    /* 0x40 */ sceVu0FVECTOR m_scaleSpd;
-    /* 0x50 */ sceVu0FVECTOR m_scaleAccel;
-    /* 0x60 */ int m_scaleFlag;
-    /* 0x70 */ sceVu0FVECTOR m_accel;
-    /* 0x80 */ sceVu0FVECTOR m_startSpeed;
-    /* 0x90 */ sceVu0FVECTOR m_endSpeed;
-    /* 0xA0 */ int m_posFlag;
-    /* 0xA4 */ int m_accelFlag;
-    /* 0xB0 */ sceVu0FVECTOR m_pos;
-    /* 0xC0 */ sceVu0FVECTOR m_dirc;
-    /* 0xD0 */ sceVu0FVECTOR m_offset;
-    /* 0xE0 */ sceVu0FVECTOR m_speed;
-    /* 0xF0 */ sceVu0FVECTOR m_sp;
-    /* 0x100 */ sceVu0FVECTOR m_ep;
-    /* 0x110 */ sceVu0FVECTOR m_scale;
-    /* 0x120 */ float m_transparency;
-
-    void SetFade(float s, float e, float t);
-    void AnimateFade();
-}; /* size 0x130 */
-typedef char check_size_ccAnimateObject[sizeof(ccAnimateObject) == 0x130 ? 1 : -1];
-
-class ccEffectElement : public ccAnimateObject {
-public:
-    /* 0x130 */ ccSkill* m_skillPtr;
-    /* 0x134 */ ccChar* m_target;
-    /* 0x138 */ int m_level;
-    /* 0x13C */ int m_endFlag;
-    /* 0x140 */ int m_delFlag;
-    /* 0x144 */ int m_life;
-    /* 0x148 */ int m_attr;
-    /* 0x14C */ int m_count;
-    /* 0x150 */ int m_proccess;
-    /* 0x154 */ int m_status[4];
-    /* 0x164 */ int m_interval;
-    /* 0x170 */ sceVu0FVECTOR m_accel;
-    /* 0x180 */ float (*m_syncPos)[4];
-    /* 0x184 */ float (*m_syncDirc)[4];
-
-    virtual void Main();
-    virtual ~ccEffectElement();
-}; /* size 0x190 */
-#ifdef __MWERKS__
-typedef char check_size_ccEffectElement[sizeof(ccEffectElement) == 0x190 ? 1 : -1];
-#endif
-
-class ccEffThunderData {
-public:
-    /* 0x00 */ float DefaultAngle;
-    /* 0x04 */ float RandAngle;
-    /* 0x08 */ float DefaultScale;
-    /* 0x0C */ float RandScale;
-    /* 0x10 */ int Mode;
-    /* 0x14 */ unsigned char EFF_SW;
-    /* 0x20 */ sceVu0FVECTOR RndPoint;
-    /* 0x30 */ sceVu0FVECTOR OffSet;
-}; /* size 0x40 */
-
 class THUNDER_T;
 
 class ccEffTimeTbl {
@@ -199,39 +78,6 @@ public:
     /* 0x0 */ signed char time;
     /* 0x1 */ signed char param;
 }; /* size 0x2 */
-
-class ccThunderBoltElement : public ccEffectElement {
-public:
-    /* 0x190 */ THUNDER_T* m_thunderTbl;
-    /* 0x1A0 */ sceVu0FVECTOR CenterPos;
-    /* 0x1B0 */ sceVu0FVECTOR TopPos;
-    /* 0x1C0 */ float (*Pos)[4];
-    /* 0x1C4 */ float (*Scale)[4];
-    /* 0x1C8 */ float TopRange;
-    /* 0x1CC */ float BottomRange;
-    /* 0x1D0 */ int Thunder_Mode;
-    /* 0x1D4 */ int Num;
-    /* 0x1D8 */ unsigned char flg;
-    /* 0x1D9 */ unsigned char flg2;
-    /* 0x1DC */ int hoge;
-    /* 0x1E0 */ ccEffThunderData DefaultData;
-    /* 0x220 */ float DefaultAngle;
-    /* 0x224 */ float RandAngle;
-    /* 0x228 */ int DefaultScale;
-    /* 0x22C */ int RandScale;
-    /* 0x230 */ sceVu0FVECTOR RndPoint;
-    /* 0x240 */ sceVu0FMATRIX SpMat;
-    /* 0x280 */ ccStream* Effccsc;
-    /* 0x284 */ ccClump* EffCmp;
-    /* 0x288 */ int Time;
-    /* 0x28C */ unsigned char EndFlg;
-
-    ccThunderBoltElement(float* pos, int num, float range, int mode, ccEffThunderData* data);
-    void Main();
-    ~ccThunderBoltElement();
-    void Draw();
-}; /* size 0x290 */
-typedef char check_size_ccThunderBoltElement[sizeof(ccThunderBoltElement) == 0x290 ? 1 : -1];
 
 class ccEffect2 {
 public:
@@ -327,26 +173,6 @@ public:
 typedef char check_size_ccEffectCtrl[sizeof(ccEffectCtrl) == 0x2C0 ? 1 : -1];
 
 // Owned by gcmn effect2
-class ccEffectElementManager {
-public:
-    /* 0x000 */ ccEffectElement* m_effTbl[1024];
-
-    static ccEffectElementManager* m_instance;
-
-    ccEffectElementManager();
-    ~ccEffectElementManager();
-    void Main();
-
-    static ccEffectElementManager* GetInstance()
-    {
-        if (!m_instance) {
-            m_instance = new ccEffectElementManager;
-        }
-
-        return m_instance;
-    }
-}; /* size 0x1000 */
-
 extern int tableAbilityUpS1[7];
 extern int tableAbilityUpS2[7];
 extern int tableAbilityDownS1[7];
@@ -389,12 +215,6 @@ static inline void ZeroVector(float* v)
 static inline void SetEffClut(void* eff, ccClutChunk* clut)
 {
     static_cast<ccEff*>(eff)->tex.clutChunk = clut;
-}
-
-// Sets (0, 0, 0, 1)
-static inline void ClearVector(float* v)
-{
-    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v));
 }
 
 static inline float* PosOf(ccChar* c)

@@ -1,3 +1,5 @@
+#define ENTRYAFTERIMAGE_T_CTOR
+
 #include "cchalt.h"
 #include "libvu0.h"
 #include "math.h"
@@ -126,7 +128,6 @@ ccBossAfterImageEx* ccBossAfterImageManager::EntryAfterImageAnm(ccAnm* a, ENTRYA
     int newImage;
     ccBossAfterImageEx* img;
     int i;
-    ENTRYAFTERIMAGE_T t;
 
     m = maxAfterImgs;
     newImage = -1;
@@ -146,15 +147,8 @@ ccBossAfterImageEx* ccBossAfterImageManager::EntryAfterImageAnm(ccAnm* a, ENTRYA
         img->Init(a, p, d, eai, 0);
     }
     else {
-        t.color = -1;
-        t.colorAlpha = 0.0f;
-        t.colorSpd = 0.0f;
-        t.maxFrame = 0.0f;
-        t.transparency = 0.0f;
-        t.transSpd = 0.0f;
-        ClearVector(t.ss);
-        ClearVector(t.es);
-        t.scaleTime = 0.0f;
+        ENTRYAFTERIMAGE_T t;
+
         t.maxFrame = 40.0f;
         t.color = 0x505000;
         t.colorAlpha = 100.0f;
@@ -175,15 +169,6 @@ void ccBossAfterImageManager::Release()
 
 ccBossAfterImageEx::ccBossAfterImageEx()
 {
-    m_eai.color = -1;
-    m_eai.colorAlpha = 0.0f;
-    m_eai.colorSpd = 0.0f;
-    m_eai.maxFrame = 0.0f;
-    m_eai.transparency = 0.0f;
-    m_eai.transSpd = 0.0f;
-    ClearVector(m_eai.ss);
-    ClearVector(m_eai.es);
-    m_eai.scaleTime = 0.0f;
     m_bDrawing = 0;
     m_mngr = 0;
     ClearVector(m_pos);

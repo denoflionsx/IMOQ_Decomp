@@ -1,6 +1,7 @@
 #ifndef EFFECT2_H
 #define EFFECT2_H
 
+#include "source/vector.h"
 #include "libvu0.h"
 #include "string.h"
 #include "system/libcc3d.h"
@@ -59,6 +60,13 @@ public:
     /* 0x9C */ ccLayer* layer;
     /* 0xA0 */ FreeTemp temp[4];
     /* 0xB0 */ unsigned int sn;
+
+    void InitEffect(int effectID, int sw);
+    void Main();
+    void MainStr();
+    void FadeIn(int fadeInTime, int tt);
+    void FadeOut(int fadeOutTime, int tt);
+    void FadeInOut(int fadeInTime, int fadeOutTime, int life);
 }; /* size 0xC0 */
 typedef char check_size_ccEffect[sizeof(ccEffect) == 0xC0 ? 1 : -1];
 
@@ -96,18 +104,23 @@ public:
     /* 0x80 */ ccAnm* nTrack;
     /* 0x84 */ ccEffect* effPtr[8];
     /* 0xA4 */ class ccEffectElement* m_effElm;
+
+    ccSkill(int);
+    ~ccSkill();
+    int Main();
+    void NoteEventAffect(unsigned int);
+    void ConditionModifySystem();
+    void HealingSystem();
+    void RecoverySystem();
+    void TornadoSystem();
+    void FallSystem();
+    void ConvergenceSystem();
+    void UpheavalSystem();
+    void SummonsSystem();
 }; /* size 0xB0 */
 typedef char check_size_ccSkill[sizeof(ccSkill) == 0xB0 ? 1 : -1];
 
 int ccSkillEntryCheck(ccSkill* ptr);
-
-// Stores vf0: (0, 0, 0, 1)
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
-
-static inline void ClearVector(float* v)
-{
-    ZERO_VECTOR(v);
-}
 
 // Fade, scale and movement shared by effect elements
 class ccAnimateObject {

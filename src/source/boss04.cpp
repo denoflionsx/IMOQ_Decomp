@@ -1,4 +1,5 @@
 #define CCCHAR_BOSS_PARAM
+#define ENTRYAFTERIMAGE_T_CTOR
 
 #include "include_asm.h"
 #include "libvu0.h"
@@ -11,6 +12,7 @@
 #include "source/camera.h"
 #include "source/common.h"
 #include "source/effect.h"
+#include "source/effect2.h"
 #include "source/gamectrl.h"
 #include "source/menu.h"
 #include "source/menuwin.h"
@@ -32,8 +34,6 @@
 #include "source/areab0.h"
 #include "source/bosseff.h"
 
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
-
 static const float sPi = 3.1415927f;
 static const float sScreenWidth = 512.0f;
 static const float sScreenHeight = 384.0f;
@@ -53,15 +53,6 @@ inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
 {
     b->m_func = f;
 }
-
-class ccEffect {
-public:
-    /* 0x00 */ char unk_00[0x60]; // Unknown
-    /* 0x60 */ unsigned char distSW : 1;
-    unsigned char dispSW : 1;
-    unsigned char pauseSW : 1;
-    unsigned char endFlag : 1;
-}; /* size 0xc0 */
 
 inline void SetPP(ccBossParam* p, short pp)
 {
@@ -114,6 +105,21 @@ public:
     /* 0x28 */ float transparency;
     /* 0x2C */ int actCount;
     /* 0x30 */ ccLayer* revLayer;
+
+    PREDICTION_T()
+    {
+        Init();
+    }
+    void Init()
+    {
+        ZERO_VECTOR(camPos);
+        ZERO_VECTOR(camView);
+        quakeSW = 0;
+        quakeOffset = 0.0f;
+        transparency = 1.0f;
+        actCount = 0;
+        revLayer = 0;
+    }
 }; /* size 0x40 */
 typedef char check_size_PREDICTION_T[sizeof(PREDICTION_T) == 0x40 ? 1 : -1];
 
@@ -275,23 +281,6 @@ void ccThBoss04(ccTscb* tscb)
 
 ccBoss04::ccBoss04()
 {
-    m_eai.color = -1;
-    m_eai.colorAlpha = 0.0f;
-    m_eai.colorSpd = 0.0f;
-    m_eai.maxFrame = 0.0f;
-    m_eai.transparency = 0.0f;
-    m_eai.transSpd = 0.0f;
-    ZERO_VECTOR(m_eai.ss);
-    ZERO_VECTOR(m_eai.es);
-    m_eai.scaleTime = 0.0f;
-    ZERO_VECTOR(m_predInfo.camPos);
-    ZERO_VECTOR(m_predInfo.camView);
-    m_predInfo.quakeSW = 0;
-    m_predInfo.quakeOffset = 0.0f;
-    m_predInfo.transparency = 1.0f;
-    m_predInfo.actCount = 0;
-    m_predInfo.revLayer = 0;
-
     SetBaseParam(ccGetBossParam(3), &param);
     actAnmTbl = boss0xAnmTbl;
     OffExit();
@@ -317,13 +306,7 @@ ccBoss04::ccBoss04()
     m_effMagic = 0;
     actSubCount = 0;
     actSubProccess = 0;
-    ZERO_VECTOR(m_predInfo.camPos);
-    ZERO_VECTOR(m_predInfo.camView);
-    m_predInfo.quakeSW = 0;
-    m_predInfo.quakeOffset = 0.0f;
-    m_predInfo.transparency = 1.0f;
-    m_predInfo.actCount = 0;
-    m_predInfo.revLayer = 0;
+    m_predInfo.Init();
     m_stageEffId = -1;
     m_effDead = 0;
     m_effMagic = 0;
@@ -628,17 +611,6 @@ void ccBoss04::OnThinkWave()
 
         if (anm->frameNow == 45) {
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
-
-            // FAKEMATCH
-            struct zzSw_1 {
-                int a;
-            };
-            struct zzSw_2 {
-                int a;
-            };
-            struct zzSw_3 {
-                int a;
-            };
             scFadeDef->EntryFlash(15, 0x80E0FFFF);
         }
         else if (anm->frameNow == 59) {
@@ -896,13 +868,7 @@ void ccBoss04::OnThinkExecPrediction()
 
             actSubProccess = 0;
             actSubCount = 0;
-            ZERO_VECTOR(m_predInfo.camPos);
-            ZERO_VECTOR(m_predInfo.camView);
-            m_predInfo.quakeSW = 0;
-            m_predInfo.quakeOffset = 0.0f;
-            m_predInfo.transparency = 1.0f;
-            m_predInfo.actCount = 0;
-            m_predInfo.revLayer = 0;
+            m_predInfo.Init();
             m_predInfo.transparency = 1.0f;
         }
         else {
@@ -1114,7 +1080,7 @@ int ccBoss04::OnIceBreak()
             }
 
             l = new ccLayer(1, sysLayer.view);
-            l->SetFrame(0.0f, 0.0f, sScreenWidth, sScreenHeight, sScreenWidth / 2.0f, sScreenHeight / 2.0f, 1.0f, 1.0f);
+            l->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
             m_predInfo.revLayer = l;
             m_br = new ccBufferReverce;
             OffDraw();
@@ -1272,13 +1238,7 @@ void ccBoss04::OnMagicCamera(ccChar* tp)
     CalcEffectCameraPos(tpos, 1500.0f, cpos);
     cameraSetPos(cpos, 3);
     cameraSetView(vp, 3);
-    ZERO_VECTOR(m_predInfo.camPos);
-    ZERO_VECTOR(m_predInfo.camView);
-    m_predInfo.quakeSW = 0;
-    m_predInfo.quakeOffset = 0.0f;
-    m_predInfo.transparency = 1.0f;
-    m_predInfo.actCount = 0;
-    m_predInfo.revLayer = 0;
+    m_predInfo.Init();
     sceVu0CopyVector(m_predInfo.camPos, cpos);
     sceVu0CopyVector(m_predInfo.camView, tpos);
 }
@@ -1522,15 +1482,6 @@ void ccBoss04::OnThinkTransfer()
             ENTRYAFTERIMAGE_T t;
 
             t.color = -1;
-            t.colorAlpha = 0.0f;
-            t.colorSpd = 0.0f;
-            t.maxFrame = 0.0f;
-            t.transparency = 0.0f;
-            t.transSpd = 0.0f;
-            ClearVector(t.ss);
-            ClearVector(t.es);
-            t.scaleTime = 0.0f;
-            t.color = -1;
             t.transSpd = (m_transparency - 1.0f) / 15.0f;
             t.colorAlpha = 0.0f;
             t.colorSpd = 0.0f;
@@ -1607,15 +1558,6 @@ void ccBoss04::OnThinkTransfer()
         if (actCount++ == 10) {
             ENTRYAFTERIMAGE_T t;
 
-            t.color = -1;
-            t.colorAlpha = 0.0f;
-            t.colorSpd = 0.0f;
-            t.maxFrame = 0.0f;
-            t.transparency = 0.0f;
-            t.transSpd = 0.0f;
-            ClearVector(t.ss);
-            ClearVector(t.es);
-            t.scaleTime = 0.0f;
             t.color = -1;
             t.transSpd = (m_transparency - 1.0f) / 15.0f;
             t.colorAlpha = 0.0f;
@@ -1769,7 +1711,7 @@ void ccBoss04::OnThinkDead()
         moveSpd = 0.0f;
         ZERO_VECTOR(moveVector);
         ccDeleteCmnd(this);
-        m_effDead = BeginDeadEffect(2000.0f, 2000.0f);
+        m_effDead = this->BeginDeadEffect(2000.0f, 2000.0f);
         actProccess++;
         break;
     case 1:

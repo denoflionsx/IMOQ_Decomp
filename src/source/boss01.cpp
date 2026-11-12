@@ -1,4 +1,5 @@
 #define CCCHAR_BOSS_PARAM
+#define ENTRYAFTERIMAGE_T_CTOR
 
 #include "include_asm.h"
 #include "cchalt.h"
@@ -29,9 +30,8 @@
 #include "system/sysview.h"
 #include "system/thread.h"
 #include "source/areab0.h"
+#include "source/effect2.h"
 #include "source/bosseff.h"
-
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 inline void CopyPosOf(float* d, ccChar* c)
 {
@@ -47,39 +47,6 @@ inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
 {
     b->m_func = f;
 }
-
-class ccEffect;
-
-class ccAnimateObject {
-public:
-    /* 0x00 */ float m_startFade;
-    /* 0x04 */ float m_endFade;
-    /* 0x08 */ float m_fadeSpd;
-    /* 0x0C */ float m_fadeAccel;
-    /* 0x10 */ int m_fadeFlag;
-    /* 0x20 */ sceVu0FVECTOR m_startScale;
-    /* 0x30 */ sceVu0FVECTOR m_endScale;
-    /* 0x40 */ sceVu0FVECTOR m_scaleSpd;
-    /* 0x50 */ sceVu0FVECTOR m_scaleAccel;
-    /* 0x60 */ int m_scaleFlag;
-    /* 0x70 */ sceVu0FVECTOR m_accel;
-    /* 0x80 */ sceVu0FVECTOR m_startSpeed;
-    /* 0x90 */ sceVu0FVECTOR m_endSpeed;
-    /* 0xA0 */ int m_posFlag;
-    /* 0xA4 */ int m_accelFlag;
-    /* 0xB0 */ sceVu0FVECTOR m_pos;
-    /* 0xC0 */ sceVu0FVECTOR m_dirc;
-    /* 0xD0 */ sceVu0FVECTOR m_offset;
-    /* 0xE0 */ sceVu0FVECTOR m_speed;
-    /* 0xF0 */ sceVu0FVECTOR m_sp;
-    /* 0x100 */ sceVu0FVECTOR m_ep;
-    /* 0x110 */ sceVu0FVECTOR m_scale;
-    /* 0x120 */ float m_transparency;
-
-    void SetFade(float s, float e, float t);
-    void AnimateFade();
-}; /* size 0x130 */
-typedef char check_size_ccAnimateObject[sizeof(ccAnimateObject) == 0x130 ? 1 : -1];
 
 class RANDDRIVEINFO {
 public:
@@ -237,58 +204,6 @@ void ccThBoss01(ccTscb* tscb)
 
 ccBoss01::ccBoss01()
 {
-    ZERO_VECTOR(m_animate.m_pos);
-    ZERO_VECTOR(m_animate.m_dirc);
-    ZERO_VECTOR(m_animate.m_speed);
-    ZERO_VECTOR(m_animate.m_sp);
-    ZERO_VECTOR(m_animate.m_ep);
-    ZERO_VECTOR(m_animate.m_offset);
-    ZERO_VECTOR(m_animate.m_startScale);
-    ZERO_VECTOR(m_animate.m_endScale);
-    ZERO_VECTOR(m_animate.m_scaleAccel);
-    ZERO_VECTOR(m_animate.m_accel);
-    ZERO_VECTOR(m_animate.m_startSpeed);
-    ZERO_VECTOR(m_animate.m_endSpeed);
-    m_animate.m_scale[0] = m_animate.m_scale[1] = m_animate.m_scale[2] = m_animate.m_scale[3] = 1.0f;
-    m_animate.m_transparency = 1.0f;
-    m_animate.m_fadeFlag = 0;
-    m_animate.m_scaleFlag = 0;
-    m_animate.m_startFade = 0.0f;
-    m_animate.m_accelFlag = 0;
-    m_animate.m_posFlag = 0;
-    m_animate.m_endFade = 0.0f;
-    m_animate.m_fadeAccel = 0.0f;
-    ZERO_VECTOR(m_animateDead.m_pos);
-    ZERO_VECTOR(m_animateDead.m_dirc);
-    ZERO_VECTOR(m_animateDead.m_speed);
-    ZERO_VECTOR(m_animateDead.m_sp);
-    ZERO_VECTOR(m_animateDead.m_ep);
-    ZERO_VECTOR(m_animateDead.m_offset);
-    ZERO_VECTOR(m_animateDead.m_startScale);
-    ZERO_VECTOR(m_animateDead.m_endScale);
-    ZERO_VECTOR(m_animateDead.m_scaleAccel);
-    ZERO_VECTOR(m_animateDead.m_accel);
-    ZERO_VECTOR(m_animateDead.m_startSpeed);
-    ZERO_VECTOR(m_animateDead.m_endSpeed);
-    m_animateDead.m_scale[0] = m_animateDead.m_scale[1] = m_animateDead.m_scale[2] = m_animateDead.m_scale[3] = 1.0f;
-    m_animateDead.m_transparency = 1.0f;
-    m_animateDead.m_fadeFlag = 0;
-    m_animateDead.m_scaleFlag = 0;
-    m_animateDead.m_startFade = 0.0f;
-    m_animateDead.m_accelFlag = 0;
-    m_animateDead.m_posFlag = 0;
-    m_animateDead.m_endFade = 0.0f;
-    m_animateDead.m_fadeAccel = 0.0f;
-    m_eai.color = -1;
-    m_eai.colorAlpha = 0.0f;
-    m_eai.colorSpd = 0.0f;
-    m_eai.maxFrame = 0.0f;
-    m_eai.transparency = 0.0f;
-    m_eai.transSpd = 0.0f;
-    ZERO_VECTOR(m_eai.ss);
-    ZERO_VECTOR(m_eai.es);
-    m_eai.scaleTime = 0.0f;
-
     SetBaseParam(ccGetBossParam(0), &param);
     actAnmTbl = Boss01AnmTbl;
     OffExit();
@@ -401,10 +316,10 @@ void ccBoss01::Action()
         switch (actProccess) {
         case 0:
             moveSpd = 0.0f;
-            ZERO_VECTOR(moveVector);
+            ClearVector(moveVector);
             ccDeleteCmnd(this);
-            m_effDead = BeginDeadEffect(2000.0f, 2000.0f);
-            m_animateDead.SetFade(1.0f, 0.0f, 30.0f);
+            m_effDead = this->BeginDeadEffect(2000.0f, 2000.0f);
+            this->m_animateDead.SetFade(1.0f, 0.0f, 30.0f);
             actProccess++;
             break;
         case 1:

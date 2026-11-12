@@ -1,4 +1,5 @@
 #define CCCHAR_BOSS_PARAM
+#define ENTRYAFTERIMAGE_T_CTOR
 
 #include "include_asm.h"
 #include "libvu0.h"
@@ -27,9 +28,8 @@
 #include "system/system.h"
 #include "system/thread.h"
 #include "source/areab0.h"
+#include "source/effect2.h"
 #include "source/bosseff.h"
-
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 inline void CopyPosOf(float* d, ccChar* c)
 {
@@ -45,15 +45,6 @@ inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
 {
     b->m_func = f;
 }
-
-class ccEffect {
-public:
-    /* 0x00 */ char unk_00[0x60]; // Unknown
-    /* 0x60 */ unsigned char distSW : 1;
-    unsigned char dispSW : 1;
-    unsigned char pauseSW : 1;
-    unsigned char endFlag : 1;
-}; /* size 0xc0 */
 
 inline void SetPP(ccBossParam* p, short pp)
 {
@@ -959,33 +950,10 @@ void ccBoss06::OnThinkBackDash()
 }
 void ccBoss06::OnThinkLightBall()
 {
-    ENTRYAFTERIMAGE_T t;
-    float vp[4];
-    float d[4];
-    float offset[4];
-    float lp[4];
-    float mat[4][4];
-    float ofs[4];
-    float mv[4];
-    float bp[4];
-    float bmat[4][4];
-    float vp2[4];
-    float d2[4];
-    float offset2[4];
-    float rot;
-    int aws;
-
     worldman->SetActiveLayer(3);
     if (anm->frameNow <= 40 && (anm->frameNow & 3) == 0) {
-        t.color = -1;
-        t.colorAlpha = 0.0f;
-        t.colorSpd = 0.0f;
-        t.maxFrame = 0.0f;
-        t.transparency = 0.0f;
-        t.transSpd = 0.0f;
-        ClearVector(t.ss);
-        ClearVector(t.es);
-        t.scaleTime = 0.0f;
+        ENTRYAFTERIMAGE_T t;
+
         t.color = -1;
         t.transSpd = -0.033333335f;
         t.colorAlpha = 0.0f;
@@ -996,21 +964,24 @@ void ccBoss06::OnThinkLightBall()
 
     switch (actProccess) {
     case 0: {
-        ccOmniLight* l;
+        ccOmniLight* light;
+        float vp[4];
+        float d[4];
+        float offset[4];
 
         m_ballSpeed = 100.0f;
         anmBallCharge->SetAnm(ccsc, "ANM_ex61efc0", 0);
         anmBall->SetAnm(ccsc, "ANM_ex61efc1", 0);
         sceVu0CopyVector(m_ballPos, pos);
         m_ballPos[2] = 550.0f;
-        l = new ccOmniLight;
-        ccSetColor(l->color, 0xFFFFFF, 1.0f);
-        l->intensity = 1.0f;
-        l->farDownStart = 0.0f;
-        l->farDownEnd = 500.0f;
-        l->farDownEnd2 = 250000.0f;
-        AddLight(l);
-        m_light = l;
+        light = new ccOmniLight;
+        ccSetColor(light->color, 0xFFFFFF, 1.0f);
+        light->intensity = 1.0f;
+        light->farDownStart = 0.0f;
+        light->farDownEnd = 500.0f;
+        light->farDownEnd2 = 250000.0f;
+        AddLight(light);
+        m_light = light;
         m_lightRot = ccRandF(3.1415927f);
         LockPlayer(1);
         EraseCmndTarget();
@@ -1029,31 +1000,37 @@ void ccBoss06::OnThinkLightBall()
     }
     case 1:
         if (anm->frameNow >= 20) {
-            aws = anmBallCharge->AnimateForward();
-            sceVu0CopyVector(lp, pos);
-            lp[2] = 550.0f;
-            anmBallCharge->SetMatrix_PosRotZYX(lp, dirc);
+            int acs;
+            float p[4];
+            float mat[4][4];
+            float offset[4];
+            float rotZ;
+
+            acs = anmBallCharge->AnimateForward();
+            sceVu0CopyVector(p, pos);
+            p[2] = 550.0f;
+            anmBallCharge->SetMatrix_PosRotZYX(p, dirc);
             anmBallCharge->Draw();
-            sceVu0CopyVector(lp, pos);
-            lp[2] = 300.0f;
-            rot = m_lightRot;
-            rot += 0.20943952f;
-            if (rot > 3.1415927f) {
-                rot -= 6.2831855f;
+            sceVu0CopyVector(p, pos);
+            p[2] = 300.0f;
+            rotZ = m_lightRot;
+            rotZ += 0.20943952f;
+            if (rotZ > 3.1415927f) {
+                rotZ -= 6.2831855f;
             }
 
-            m_lightRot = rot;
-            ClearVector(ofs);
-            ofs[0] = 200.0f;
+            m_lightRot = rotZ;
+            ClearVector(offset);
+            offset[0] = 200.0f;
             sceVu0UnitMatrix(mat);
             sceVu0RotMatrixZ(mat, mat, -1.5707964f);
-            sceVu0RotMatrixZ(mat, mat, rot);
-            sceVu0ApplyMatrix(ofs, mat, ofs);
-            ccTransPosW2P(lp, lp);
-            sceVu0AddVector(lp, lp, ofs);
-            ccTransPosP2W(lp, lp);
-            SetCoordPos(m_light, lp);
-            if (aws) {
+            sceVu0RotMatrixZ(mat, mat, rotZ);
+            sceVu0ApplyMatrix(offset, mat, offset);
+            ccTransPosW2P(p, p);
+            sceVu0AddVector(p, p, offset);
+            ccTransPosP2W(p, p);
+            SetCoordPos(m_light, p);
+            if (acs) {
                 DelLight(m_light);
                 delete m_light;
                 m_light = 0;
@@ -1061,37 +1038,46 @@ void ccBoss06::OnThinkLightBall()
             }
         }
         break;
-    case 2:
-        rot = atan2f(550.0f, targetDist);
-        ClearVector(mv);
-        sceVu0UnitMatrix(bmat);
-        if (rot < -3.1415927f) {
-            rot += 6.2831855f;
+    case 2: {
+        float v[4];
+        float p[4];
+        float mat[4][4];
+        float tan;
+
+        tan = atan2f(550.0f, targetDist);
+        ClearVector(v);
+        sceVu0UnitMatrix(mat);
+        if (tan < -3.1415927f) {
+            tan += 6.2831855f;
         }
 
-        if (rot > 3.1415927f) {
-            rot -= 6.2831855f;
+        if (tan > 3.1415927f) {
+            tan -= 6.2831855f;
         }
 
-        mv[0] = m_ballSpeed;
-        sceVu0RotMatrixY(bmat, bmat, rot);
-        sceVu0RotMatrixZ(bmat, bmat, targetDirc);
-        sceVu0RotMatrixZ(bmat, bmat, -1.5707964f);
-        sceVu0ApplyMatrix(mv, bmat, mv);
-        ccTransPosW2P(bp, m_ballPos);
-        sceVu0AddVector(bp, bp, mv);
-        ccTransPosP2W(m_ballPos, bp);
+        v[0] = m_ballSpeed;
+        sceVu0RotMatrixY(mat, mat, tan);
+        sceVu0RotMatrixZ(mat, mat, targetDirc);
+        sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+        sceVu0ApplyMatrix(v, mat, v);
+        ccTransPosW2P(p, m_ballPos);
+        sceVu0AddVector(p, p, v);
+        ccTransPosP2W(m_ballPos, p);
         anmBall->AnimateForward();
         anmBall->SetMatrix_PosRotZYX(m_ballPos, dirc);
         anmBall->Draw();
         if (anm->frameNow == 140) {
-            sceVu0CopyVector(vp2, targetPos);
-            sceVu0CopyVector(d2, dirc);
-            ClearVector(offset2);
-            offset2[0] = 1500.0f;
-            offset2[2] = 100.0f;
-            MagicCamera(vp2, d2, offset2);
-            vp2[2] += 200.0f;
+            float vp[4];
+            float d[4];
+            float offset[4];
+
+            sceVu0CopyVector(vp, targetPos);
+            sceVu0CopyVector(d, dirc);
+            ClearVector(offset);
+            offset[0] = 1500.0f;
+            offset[2] = 100.0f;
+            MagicCamera(vp, d, offset);
+            vp[2] += 200.0f;
         }
 
         m_ballSpeed += 2.5f;
@@ -1107,6 +1093,7 @@ void ccBoss06::OnThinkLightBall()
             actCount = 0;
         }
         break;
+    }
     case 3:
         if (actCount++ >= 60 && anmStatus) {
             changeCamera(2);
@@ -1193,23 +1180,12 @@ void ccBoss06::OnThinkWave()
 }
 void ccBoss06::OnThinkCharm()
 {
-    ENTRYAFTERIMAGE_T t;
-    int col;
-    float d[4];
-    float offset[4];
-    float vp[4];
+    unsigned int col;
 
     col = 0x64FF7FFF;
     if ((anm->frameNow & 7) == 0) {
-        t.color = -1;
-        t.colorAlpha = 0.0f;
-        t.colorSpd = 0.0f;
-        t.maxFrame = 0.0f;
-        t.transparency = 0.0f;
-        t.transSpd = 0.0f;
-        ClearVector(t.ss);
-        ClearVector(t.es);
-        t.scaleTime = 0.0f;
+        ENTRYAFTERIMAGE_T t;
+
         t.color = -1;
         t.colorSpd = 0.0f;
         t.colorAlpha = 0.0f;
@@ -1220,18 +1196,21 @@ void ccBoss06::OnThinkCharm()
 
     switch (actProccess) {
     case 0: {
-        int alive = 0;
+        ccChar* ch;
+        int bAlived = 0;
         int i;
+        float d[4];
+        float offset[4];
+        float vp[4];
 
         for (i = 0; i < 3; i++) {
-            ccChar* ch = ccPartyManager.memberChar[i];
-
+            ch = ccPartyManager.memberChar[i];
             if (ccCheckTarget(ch) && !ch->condition.dead) {
-                alive = 1;
+                bAlived = 1;
             }
         }
 
-        if (!alive) {
+        if (!bAlived) {
             ExecPattern(2, -1, 0, 0);
             break;
         }
@@ -1254,11 +1233,11 @@ void ccBoss06::OnThinkCharm()
     }
     case 1:
         if (anm->frameNow == 95) {
+            ccChar* ch;
             int i;
 
             for (i = 0; i < 3; i++) {
-                ccChar* ch = ccPartyManager.memberChar[i];
-
+                ch = ccPartyManager.memberChar[i];
                 if (ccCheckTarget(ch) && !ch->condition.dead) {
                     ccItemSkillCompel(this, ch, 0x9F, 0);
                 }

@@ -20,6 +20,7 @@
 #include "system/thread.h"
 #include "source/effect.h"
 #include "source/gamectrl.h"
+#include "source/effect2.h"
 #include "system/libhit.h"
 
 class ccParticle {
@@ -121,54 +122,6 @@ public:
     }
 }; /* size 0x18 */
 
-class FreeTemp {
-public:
-    union {
-        float f;
-        int i;
-        short s[2];
-        char c[4];
-    };
-}; /* size 0x4 */
-
-class ccEffect {
-public:
-    /* 0x00 */ sceVu0FVECTOR pos;
-    /* 0x10 */ sceVu0FVECTOR offset;
-    /* 0x20 */ sceVu0FVECTOR rot;
-    /* 0x30 */ sceVu0FVECTOR speed;
-    /* 0x40 */ sceVu0FVECTOR scale;
-    /* 0x50 */ sceVu0FVECTOR posT;
-    /* 0x60 bit 0 */ unsigned char distSW : 1;
-    /* 0x60 bit 1 */ unsigned char dispSW : 1;
-    /* 0x60 bit 2 */ unsigned char pauseSW : 1;
-    /* 0x60 bit 3 */ unsigned char endFlag : 1;
-    /* 0x60 bit 4 */ unsigned char zyxFlag : 1;
-    /* 0x60 bit 5 */ int level : 4;
-    /* 0x64 */ int param;
-    /* 0x68 */ int flags;
-    /* 0x6C */ short id;
-    /* 0x6E */ short status;
-    /* 0x70 */ short lifeTime;
-    /* 0x72 */ short age;
-    /* 0x74 */ short cnt;
-    /* 0x76 */ unsigned short texAnmPat;
-    /* 0x78 */ unsigned short rotSpeed[4];
-    /* 0x80 */ float velocity;
-    /* 0x84 */ float transparency;
-    /* 0x88 */ ccChar* targetPtr;
-    /* 0x8C */ void* effPtr;
-    /* 0x90 */ float (*posPtr)[4];
-    /* 0x94 */ float (*rotPtr)[4];
-    /* 0x98 */ ccEffect* linkPtr;
-    /* 0x9C */ ccLayer* layer;
-    /* 0xA0 */ FreeTemp temp[4];
-    /* 0xB0 */ unsigned int sn;
-}; /* size 0xC0 */
-typedef char check_size_ccEffect[sizeof(ccEffect) == 0xC0 ? 1 : -1];
-
-// One particle generator per status condition
-
 ccParticle particles[2000];
 ccParticle particlesStr[150];
 void* particleCcsAdrs[245];
@@ -210,12 +163,6 @@ int strEffectStopFlag;
 float DEG2RAD(short d);
 int RAD2DEG(float r);
 int ccCheckCameraDeg(float* pos, short pdeg);
-
-// Stores VU0's zero register
-inline void ClearVector(float* v)
-{
-    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v));
-}
 
 static float oneVector[4] = { 1.0f, 1.0f, 1.0f, 0.0f };
 float Polyhedron82Table[42][4] = {

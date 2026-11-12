@@ -6,10 +6,6 @@
 #include "source/particle.h"
 #include "system/libcc3d_eff.h"
 
-class ccBossEffCinemaFade;
-class ccBossCam;
-class ccChar;
-class ccAnm;
 class ccMask;
 class ccSkill;
 class ENERGY_T;

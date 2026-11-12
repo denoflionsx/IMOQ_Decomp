@@ -1547,6 +1547,22 @@ callers to avoid a mask, and with the real type `!f()` needs none while `f() == 
 one. Retail loading a call's argument before its receiver pointer means the call sat in
 an inline function that took the argument as a parameter.
 
+A class that one unit uses can still belong to a header: the records place the empty
+`ccBossEffEruption::Draw()` in `bosseff.h` although only `bosseff.cpp` uses the class,
+so `bosseff.h` holds every boss-effect class. Declarations added to a shared header leave
+the other units' code alone; inline function bodies do not, because later bodies' float
+constants read what they leave behind. Constructors that only `bosseff.cpp` calls are
+therefore `inline X::X()` definitions in that file.
+
+Statements at the top of a constructor, or inside a block, that repeat a class's
+constructor are that constructor inlined: nine for `ENTRYAFTERIMAGE_T`, twenty-one for
+`ccAnimateObject`. Use the class's constructor and declare a local object in the block
+where the statements stood. The records list a function's locals in reverse textual
+order with nested blocks flattened, and stack slots follow textual order, so when the
+frame moves the other locals belong to their own blocks too
+(`ccBoss06::OnThinkLightBall`). `boss05`, `kyviaCore` and `kyviaGomora` still write the
+`ENTRYAFTERIMAGE_T` statements out, which is why `ENTRYAFTERIMAGE_T_CTOR` remains.
+
 ## References
 
 - [PaRappa 2](https://github.com/parappadev/parappa2/tree/45694de3b6ed8d8bb0514e27bcaf091198698faf): Splat/Ninja structure and assembly macros.

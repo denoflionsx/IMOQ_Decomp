@@ -26,111 +26,12 @@
 #include "string.h"
 #include "stdlib.h"
 #include "source/entctrl.h"
-
-class ccSkill;
-
-class ccAnimateObject {
-public:
-    /* 0x00 */ float m_startFade;
-    /* 0x04 */ float m_endFade;
-    /* 0x08 */ float m_fadeSpd;
-    /* 0x0C */ float m_fadeAccel;
-    /* 0x10 */ int m_fadeFlag;
-    /* 0x20 */ sceVu0FVECTOR m_startScale;
-    /* 0x30 */ sceVu0FVECTOR m_endScale;
-    /* 0x40 */ sceVu0FVECTOR m_scaleSpd;
-    /* 0x50 */ sceVu0FVECTOR m_scaleAccel;
-    /* 0x60 */ int m_scaleFlag;
-    /* 0x70 */ sceVu0FVECTOR m_accel;
-    /* 0x80 */ sceVu0FVECTOR m_startSpeed;
-    /* 0x90 */ sceVu0FVECTOR m_endSpeed;
-    /* 0xA0 */ int m_posFlag;
-    /* 0xA4 */ int m_accelFlag;
-    /* 0xB0 */ sceVu0FVECTOR m_pos;
-    /* 0xC0 */ sceVu0FVECTOR m_dirc;
-    /* 0xD0 */ sceVu0FVECTOR m_offset;
-    /* 0xE0 */ sceVu0FVECTOR m_speed;
-    /* 0xF0 */ sceVu0FVECTOR m_sp;
-    /* 0x100 */ sceVu0FVECTOR m_ep;
-    /* 0x110 */ sceVu0FVECTOR m_scale;
-    /* 0x120 */ float m_transparency;
-
-    void SetFade(float s, float e, float t);
-    void AnimateFade();
-}; /* size 0x130 */
-typedef char check_size_ccAnimateObject[sizeof(ccAnimateObject) == 0x130 ? 1 : -1];
-
-class ccEffectElement : public ccAnimateObject {
-public:
-    /* 0x130 */ ccSkill* m_skillPtr;
-    /* 0x134 */ ccChar* m_target;
-    /* 0x138 */ int m_level;
-    /* 0x13C */ int m_endFlag;
-    /* 0x140 */ int m_delFlag;
-    /* 0x144 */ int m_life;
-    /* 0x148 */ int m_attr;
-    /* 0x14C */ int m_count;
-    /* 0x150 */ int m_proccess;
-    /* 0x154 */ int m_status[4];
-    /* 0x164 */ int m_interval;
-    /* 0x170 */ sceVu0FVECTOR m_accel;
-    /* 0x180 */ float (*m_syncPos)[4];
-    /* 0x184 */ float (*m_syncDirc)[4];
-}; /* size 0x190 */
-typedef char check_size_ccEffectElement[sizeof(ccEffectElement) == 0x190 ? 1 : -1];
-
-class FreeTemp {
-public:
-    union {
-        float f;
-        int i;
-        short s[2];
-        char c[4];
-    };
-}; /* size 0x4 */
-
-class ccEffect {
-public:
-    /* 0x00 */ sceVu0FVECTOR pos;
-    /* 0x10 */ sceVu0FVECTOR offset;
-    /* 0x20 */ sceVu0FVECTOR rot;
-    /* 0x30 */ sceVu0FVECTOR speed;
-    /* 0x40 */ sceVu0FVECTOR scale;
-    /* 0x50 */ sceVu0FVECTOR posT;
-    /* 0x60 bit 0 */ unsigned char distSW : 1;
-    /* 0x60 bit 1 */ unsigned char dispSW : 1;
-    /* 0x60 bit 2 */ unsigned char pauseSW : 1;
-    /* 0x60 bit 3 */ unsigned char endFlag : 1;
-    /* 0x60 bit 4 */ unsigned char zyxFlag : 1;
-    /* 0x60 bit 5 */ int level : 4;
-    /* 0x64 */ int param;
-    /* 0x68 */ int flags;
-    /* 0x6C */ short id;
-    /* 0x6E */ short status;
-    /* 0x70 */ short lifeTime;
-    /* 0x72 */ short age;
-    /* 0x74 */ short cnt;
-    /* 0x76 */ unsigned short texAnmPat;
-    /* 0x78 */ unsigned short rotSpeed[4];
-    /* 0x80 */ float velocity;
-    /* 0x84 */ float transparency;
-    /* 0x88 */ ccChar* targetPtr;
-    /* 0x8C */ void* effPtr;
-    /* 0x90 */ float (*posPtr)[4];
-    /* 0x94 */ float (*rotPtr)[4];
-    /* 0x98 */ ccEffect* linkPtr;
-    /* 0x9C */ ccLayer* layer;
-    /* 0xA0 */ FreeTemp temp[4];
-    /* 0xB0 */ unsigned int sn;
-}; /* size 0xC0 */
-typedef char check_size_ccEffect[sizeof(ccEffect) == 0xC0 ? 1 : -1];
+#include "source/effect2.h"
 
 class ccNoiz {
 public:
     void SetNoizBs(int);
 };
-
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 class ccAI {
 public:
@@ -149,55 +50,6 @@ short fsDelay[4] = { 0, 20, 17, 15 };
 extern ccParticleGeneratorParam particleGeneratorTbl[];
 
 extern "C" int CheckCharAttribute__6ccCharFi(ccChar*, int);
-
-class ccSkill {
-public:
-    /* 0x00 */ int ID;
-    /* 0x04 */ ccSkill* next;
-    /* 0x08 */ ccSkillParam* param;
-    /* 0x0C bit 0 */ short type : 4;
-    /* 0x0C bit 4 */ short endFlag : 2;
-    /* 0x0C bit 6 */ unsigned char conFlag : 1;
-    /* 0x0C bit 7 */ unsigned char unwired : 1;
-    /* 0x0D bit 0 */ unsigned char holdFlag : 1;
-    /* 0x0D bit 1 */ unsigned char successFlag : 1;
-    /* 0x10 */ int level;
-    /* 0x14 */ short count;
-    /* 0x16 */ short trigger;
-    /* 0x18 */ short step;
-    /* 0x1A */ short effNum;
-    /* 0x1C */ int atkCnt;
-    /* 0x20 */ int tempCnt;
-    /* 0x24 */ int skillType;
-    /* 0x28 */ int tType;
-    /* 0x2C */ int cParam;
-    /* 0x30 */ sceVu0FVECTOR cPos;
-    /* 0x40 */ sceVu0FVECTOR cDirc;
-    /* 0x50 */ float cHeight;
-    /* 0x54 */ short acFlag;
-    /* 0x60 */ sceVu0FVECTOR tPos;
-    /* 0x70 */ ccChar* creator;
-    /* 0x74 */ ccChar* target;
-    /* 0x78 */ ccClump* clump;
-    /* 0x7C */ ccStream* nCcs;
-    /* 0x80 */ ccAnm* nTrack;
-    /* 0x84 */ ccEffect* effPtr[8];
-    /* 0xA4 */ ccEffectElement* m_effElm;
-
-    ccSkill(int);
-    ~ccSkill();
-    int Main();
-    void NoteEventAffect(unsigned int);
-    void ConditionModifySystem();
-    void HealingSystem();
-    void RecoverySystem();
-    void TornadoSystem();
-    void FallSystem();
-    void ConvergenceSystem();
-    void UpheavalSystem();
-    void SummonsSystem();
-}; /* size 0xB0 */
-typedef char check_size_ccSkill[sizeof(ccSkill) == 0xB0 ? 1 : -1];
 
 int SkillEntryNum;
 ccSkill* nowSkillPtr;
@@ -2871,7 +2723,7 @@ void ccSkill::ConvergenceSystem()
         }
         else if (effPtr[0] && effPtr[0]->temp[0].i > 1) {
             if (tempCnt == 0) {
-                if (tempCnt == 0 && target && ccCheckTarget(target)) {
+                if (tempCnt == 0 && target != 0 && ccCheckTarget(target)) {
                     sceVu0CopyVector(tp, target->pos);
                     tp[2] += 0.5f * target->base->height;
                     __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(sp));

@@ -31,6 +31,7 @@
 #include "stdio.h"
 #include "system/libhit.h"
 #include "source/areabk0.h"
+#include "source/effect2.h"
 #include "source/bosseff.h"
 
 inline void ccOmniLight::SetColor(unsigned int col, float rate)
@@ -90,77 +91,6 @@ static inline void ZeroVector(float* v)
 {
     __asm__ volatile("sq $0, 0x0(%0)" : : "r"(v));
 }
-
-class ENERGY_T {
-public:
-    /* 0x0 */ float transparency;
-    /* 0x10 */ sceVu0FVECTOR pos;
-    /* 0x20 */ short status;
-    /* 0x22 */ short anmIndex;
-    /* 0x24 */ float velocity;
-    /* 0x28 */ float fadeIn;
-    /* 0x2C */ float fadeOut;
-    /* 0x30 */ float noFade;
-}; /* size 0x40 */
-typedef char check_size_ENERGY_T[sizeof(ENERGY_T) == 0x40 ? 1 : -1];
-
-class ccAnimateObject {
-public:
-    /* 0x00 */ float m_startFade;
-    /* 0x04 */ float m_endFade;
-    /* 0x08 */ float m_fadeSpd;
-    /* 0x0C */ float m_fadeAccel;
-    /* 0x10 */ int m_fadeFlag;
-    /* 0x20 */ sceVu0FVECTOR m_startScale;
-    /* 0x30 */ sceVu0FVECTOR m_endScale;
-    /* 0x40 */ sceVu0FVECTOR m_scaleSpd;
-    /* 0x50 */ sceVu0FVECTOR m_scaleAccel;
-    /* 0x60 */ int m_scaleFlag;
-    /* 0x70 */ sceVu0FVECTOR m_accel;
-    /* 0x80 */ sceVu0FVECTOR m_startSpeed;
-    /* 0x90 */ sceVu0FVECTOR m_endSpeed;
-    /* 0xA0 */ int m_posFlag;
-    /* 0xA4 */ int m_accelFlag;
-    /* 0xB0 */ sceVu0FVECTOR m_pos;
-    /* 0xC0 */ sceVu0FVECTOR m_dirc;
-    /* 0xD0 */ sceVu0FVECTOR m_offset;
-    /* 0xE0 */ sceVu0FVECTOR m_speed;
-    /* 0xF0 */ sceVu0FVECTOR m_sp;
-    /* 0x100 */ sceVu0FVECTOR m_ep;
-    /* 0x110 */ sceVu0FVECTOR m_scale;
-    /* 0x120 */ float m_transparency;
-
-    void SetScaleAnm(float s, float e, float t);
-}; /* size 0x130 */
-
-typedef char check_size_ccAnimateObject[sizeof(ccAnimateObject) == 0x130 ? 1 : -1];
-
-class ccSkill;
-
-class ccEffectElement : public ccAnimateObject {
-public:
-    /* 0x130 */ ccSkill* m_skillPtr;
-    /* 0x134 */ ccChar* m_target;
-    /* 0x138 */ int m_level;
-    /* 0x13C */ int m_endFlag;
-    /* 0x140 */ int m_delFlag;
-    /* 0x144 */ int m_life;
-    /* 0x148 */ int m_attr;
-    /* 0x14C */ int m_count;
-    /* 0x150 */ int m_proccess;
-    /* 0x154 */ int m_status[4];
-    /* 0x164 */ int m_interval;
-    /* 0x170 */ sceVu0FVECTOR m_accel;
-    /* 0x180 */ sceVu0FVECTOR* m_syncPos;
-    /* 0x184 */ sceVu0FVECTOR* m_syncDirc;
-
-    virtual ~ccEffectElement();
-    /* 0x188: vtable pointer */
-}; /* size 0x190 */
-
-#ifdef __MWERKS__
-typedef char check_size_ccEffectElement[sizeof(ccEffectElement) == 0x190 ? 1 : -1];
-#endif
 
 CINEMASKILLNAME_T _g_cinemaSkillName[72] = {
     { 0, 0, 0 },
@@ -278,7 +208,6 @@ int ccBossEffAutoSamonRingCreate(float* pos, float* dirc, float* param, int type
 int ccBossEffThunder3Create(float (*sp)[4], float (*ep)[4], float scale, int life, int sync, int col);
 int checkPartyAnnihilation();
 void ccEnemyEffDust(float*, int, float);
-class ccEffect;
 ccEffectElement* effExplode3(float*, float*, float, int);
 int ccBossEffWaveShockCreate(float*, float*, float);
 void ccThBossEffectDelete(void*);

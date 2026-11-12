@@ -2,6 +2,7 @@
 #define BOSS_H
 
 #include "source/common.h"
+#include "source/vector.h"
 #include "system/libccs2.h"
 #include "system/syslayer.h"
 #include "system/syslayer_ctor.h"
@@ -91,12 +92,6 @@ public:
     }
 }; /* size 0x30 */
 typedef char check_size_ccBossBlur[sizeof(ccBossBlur) == 0x30 ? 1 : -1];
-
-// Stores vf0: (0, 0, 0, 1)
-inline void ClearVector(float* v)
-{
-    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v));
-}
 
 class ccBossParam {
 public:

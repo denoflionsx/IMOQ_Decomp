@@ -34,9 +34,8 @@
 #include "system/libccs2.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "source/effect2.h"
 #include "source/bosseff.h"
-
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 class ccBufferSampling;
 class ccLayer;
@@ -98,59 +97,6 @@ inline void CopyDircOf(float* d, ccChar* c)
 {
     sceVu0CopyVector(d, c->dirc);
 }
-
-class ccAnimateObject {
-public:
-    /* 0x00 */ float m_startFade;
-    /* 0x04 */ float m_endFade;
-    /* 0x08 */ float m_fadeSpd;
-    /* 0x0C */ float m_fadeAccel;
-    /* 0x10 */ int m_fadeFlag;
-    /* 0x20 */ sceVu0FVECTOR m_startScale;
-    /* 0x30 */ sceVu0FVECTOR m_endScale;
-    /* 0x40 */ sceVu0FVECTOR m_scaleSpd;
-    /* 0x50 */ sceVu0FVECTOR m_scaleAccel;
-    /* 0x60 */ int m_scaleFlag;
-    /* 0x70 */ sceVu0FVECTOR m_accel;
-    /* 0x80 */ sceVu0FVECTOR m_startSpeed;
-    /* 0x90 */ sceVu0FVECTOR m_endSpeed;
-    /* 0xA0 */ int m_posFlag;
-    /* 0xA4 */ int m_accelFlag;
-    /* 0xB0 */ sceVu0FVECTOR m_pos;
-    /* 0xC0 */ sceVu0FVECTOR m_dirc;
-    /* 0xD0 */ sceVu0FVECTOR m_offset;
-    /* 0xE0 */ sceVu0FVECTOR m_speed;
-    /* 0xF0 */ sceVu0FVECTOR m_sp;
-    /* 0x100 */ sceVu0FVECTOR m_ep;
-    /* 0x110 */ sceVu0FVECTOR m_scale;
-    /* 0x120 */ float m_transparency;
-
-    ccAnimateObject()
-    {
-        ZERO_VECTOR(m_pos);
-        ZERO_VECTOR(m_dirc);
-        ZERO_VECTOR(m_speed);
-        ZERO_VECTOR(m_sp);
-        ZERO_VECTOR(m_ep);
-        ZERO_VECTOR(m_offset);
-        ZERO_VECTOR(m_startScale);
-        ZERO_VECTOR(m_endScale);
-        ZERO_VECTOR(m_scaleAccel);
-        ZERO_VECTOR(m_accel);
-        ZERO_VECTOR(m_startSpeed);
-        ZERO_VECTOR(m_endSpeed);
-        m_transparency = m_scale[0] = m_scale[1] = m_scale[2] = m_scale[3] = 1.0f;
-        m_fadeFlag = 0;
-        m_scaleFlag = 0;
-        m_startFade = 0.0f;
-        m_accelFlag = 0;
-        m_posFlag = 0;
-        m_endFade = 0.0f;
-        m_fadeAccel = 0.0f;
-    }
-    void SetFade(float s, float e, float t);
-    int AnimateFade();
-}; /* size 0x130 */
 
 class ccLeafMark : public ccAnimateObject {
 public:

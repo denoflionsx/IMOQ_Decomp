@@ -28,8 +28,6 @@
 #include "source/common.h"
 #include "source/bosseff.h"
 
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
-
 class ccDamUprStr;
 class ccBufferSampling;
 class ccLayer;

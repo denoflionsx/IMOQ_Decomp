@@ -30,8 +30,6 @@
 #include "source/skill.h"
 #include "source/sndlib.h"
 
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
-
 extern ccChar* cmndPcRoot;
 extern ccChar* cmndEneRoot;
 

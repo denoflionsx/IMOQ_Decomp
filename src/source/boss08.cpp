@@ -1,4 +1,5 @@
 #define CCCHAR_BOSS_PARAM
+#define ENTRYAFTERIMAGE_T_CTOR
 
 #include "cchalt.h"
 #include "include_asm.h"
@@ -29,9 +30,8 @@
 #include "system/system.h"
 #include "system/thread.h"
 #include "source/areab0.h"
+#include "source/effect2.h"
 #include "source/bosseff.h"
-
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 inline void CopyPosOf(float* d, ccChar* c)
 {
@@ -42,38 +42,6 @@ inline void CopyDircOf(float* d, ccChar* c)
 {
     sceVu0CopyVector(d, c->dirc);
 }
-
-class ccAnimateObject {
-public:
-    /* 0x00 */ float m_startFade;
-    /* 0x04 */ float m_endFade;
-    /* 0x08 */ float m_fadeSpd;
-    /* 0x0C */ float m_fadeAccel;
-    /* 0x10 */ int m_fadeFlag;
-    /* 0x20 */ sceVu0FVECTOR m_startScale;
-    /* 0x30 */ sceVu0FVECTOR m_endScale;
-    /* 0x40 */ sceVu0FVECTOR m_scaleSpd;
-    /* 0x50 */ sceVu0FVECTOR m_scaleAccel;
-    /* 0x60 */ int m_scaleFlag;
-    /* 0x70 */ sceVu0FVECTOR m_accel;
-    /* 0x80 */ sceVu0FVECTOR m_startSpeed;
-    /* 0x90 */ sceVu0FVECTOR m_endSpeed;
-    /* 0xA0 */ int m_posFlag;
-    /* 0xA4 */ int m_accelFlag;
-    /* 0xB0 */ sceVu0FVECTOR m_pos;
-    /* 0xC0 */ sceVu0FVECTOR m_dirc;
-    /* 0xD0 */ sceVu0FVECTOR m_offset;
-    /* 0xE0 */ sceVu0FVECTOR m_speed;
-    /* 0xF0 */ sceVu0FVECTOR m_sp;
-    /* 0x100 */ sceVu0FVECTOR m_ep;
-    /* 0x110 */ sceVu0FVECTOR m_scale;
-    /* 0x120 */ float m_transparency;
-
-    void SetScaleAnm(float s, float e, float t);
-}; /* size 0x130 */
-
-class ccEffectElement : public ccAnimateObject {
-};
 
 inline short MaxHPOf(ccChar* c)
 {
@@ -498,7 +466,7 @@ void ccBoss08::Affect()
                     }
                 }
 
-                HP = hp;
+                this->HP = hp;
             }
             break;
         case 7:
@@ -1339,15 +1307,6 @@ ccBoss08Seed::ccBoss08Seed()
 {
     ENTRYAFTERIMAGE_T* eai;
 
-    m_eai.color = -1;
-    m_eai.colorAlpha = 0.0f;
-    m_eai.colorSpd = 0.0f;
-    m_eai.maxFrame = 0.0f;
-    m_eai.transparency = 0.0f;
-    m_eai.transSpd = 0.0f;
-    ZERO_VECTOR(m_eai.ss);
-    ZERO_VECTOR(m_eai.es);
-    m_eai.scaleTime = 0.0f;
     SetBaseParam(ccGetBossParam(44), &param);
     actAnmTbl = boss08SeedAnmTbl;
     ZERO_VECTOR(bodyHit.pos);

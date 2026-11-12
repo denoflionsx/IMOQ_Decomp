@@ -34,8 +34,6 @@ class ccDamUprStr;
 class ccBufferSampling;
 class ccTscb;
 
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
-
 extern int compulsionGameOver;
 
 class ccBoss08Root : public ccBoss {

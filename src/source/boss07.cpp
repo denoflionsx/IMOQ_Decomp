@@ -25,9 +25,8 @@
 #include "system/libccs2.h"
 #include "system/thread.h"
 #include "source/areab0.h"
+#include "source/effect2.h"
 #include "source/bosseff.h"
-
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 inline void CopyPosOf(float* d, ccChar* c)
 {
@@ -43,15 +42,6 @@ inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
 {
     b->m_func = f;
 }
-
-class ccEffect {
-public:
-    /* 0x00 */ char unk_00[0x60]; // Unknown
-    /* 0x60 */ unsigned char distSW : 1;
-    unsigned char dispSW : 1;
-    unsigned char pauseSW : 1;
-    unsigned char endFlag : 1;
-}; /* size 0xc0 */
 
 inline void SetPP(ccBossParam* p, short pp)
 {
@@ -617,7 +607,7 @@ void ccBoss07::OnThinkDead()
     switch (actProccess) {
     case 0:
         ccDeleteCmnd(this);
-        m_effDead = BeginDeadEffect(2000.0f, 2000.0f);
+        m_effDead = this->BeginDeadEffect(2000.0f, 2000.0f);
         actProccess++;
         break;
     case 1:
