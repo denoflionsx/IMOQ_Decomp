@@ -2304,6 +2304,15 @@ shows the library was built separately, so the remaining difference is likely a
 different compiler build. `newcap = capacity_ != 0 ? capacity_ : 1` gives the layout a
 delay-slot fill would turn into retail's form and is the likely original spelling.
 
+All 21 CodeWarrior PS2 builds on decomp.me (2.3.3-000906 through 3.0.1b210-060308)
+were tried on the unit. MWCC 3.0 and 3.0.1 leave only that branch and one `nop`; 3.0.3
+and the 2003-2006 betas differ throughout; none emits retail's `beqzl` there. 2.3.3 and
+2.4 emit one branch-likely, but on the capacity loop's compare, and their code generator
+differs systematically: they copy registers with `paddub` and save `ra` with `sq`, where
+retail's destructors use `move` and `sd` exactly as 3.0 and 3.0.1 do. No flag or
+optimization level tried with 2.4 brings the destructors closer than 11 lines. The
+library's compiler is therefore a 3.0-family build that is not publicly available.
+
 The linked methods use the default exception and RTTI settings. Exception
 support is enabled only for the insertion draft, whose reference-counted
 constructor retains its allocation-failure cleanup. The matched methods need
