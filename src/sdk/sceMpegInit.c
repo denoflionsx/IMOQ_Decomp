@@ -378,21 +378,16 @@ int sceMpegClearRefBuff(sceMpeg* mp)
     return 1;
 }
 
-#ifdef NON_MATCHING
 sceMpegCallback sceMpegAddCallback(sceMpeg* mp, sceMpegCbType type, sceMpegCallback callback, void* anyData)
 {
     MpegDecoder* p = (MpegDecoder*)mp->sys;
-    MpegCb* entry = &p->cb[type];
     sceMpegCallback old;
 
     p->cb[type].data = anyData;
-    old = entry->func;
-    entry->func = callback;
+    old = p->cb[type].func;
+    p->cb[type].func = callback;
     return old;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceMpegInit", sceMpegAddCallback);
-#endif
 
 int _dispatchMpegCallback(sceMpeg* mp, sceMpegCbData* data)
 {
