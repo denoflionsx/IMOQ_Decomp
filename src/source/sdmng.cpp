@@ -11,6 +11,9 @@
 #include "system/thread.h"
 #include "system/sysmem.h"
 
+ccSaveSys* saveSys;
+ccSaveData* saveData;
+
 extern ccSpcParamData charTbl[];
 class ccEvMsgData;
 extern ccEvMsgData** spcMsgTbl[];

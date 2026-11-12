@@ -780,6 +780,8 @@ ccAnmChunk::~ccAnmChunk()
     ccFree(indexTbl);
     ccFree(parentTbl);
 }
+ccBltGrpChunk* ccBltGrpChunk::root;
+
 ccBltGrpChunk::~ccBltGrpChunk()
 {
     ccBltGrpTexList* tnow;

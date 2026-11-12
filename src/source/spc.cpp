@@ -136,14 +136,14 @@ int ccAISysMsgSend(int name, short sender, unsigned short receiver, unsigned sho
 ccSPC ccSpcManager;
 STPOS StartPos[5];
 // Small BSS is still assembly; layout unresolved
-extern int partyStrategy;
-extern unsigned char spcConditionEffectFlag;
-extern int spcMotherFlag;
-extern ccFileList spcTempFileList;
-extern int gateHackingOutID;
+int partyStrategy;
+unsigned char spcConditionEffectFlag __attribute__((aligned(4)));
+int spcMotherFlag;
+ccFileList spcTempFileList;
+int gateHackingOutID;
+short spcCheckInBattleOld __attribute__((aligned(4)));
+short spcBattleCondition __attribute__((aligned(4)));
 short spcOpnCnt = 60;
-extern short spcCheckInBattleOld;
-extern short spcBattleCondition;
 
 static ccSpcChar* (*ccSpcStart[18])(int, int) = {
     ccPlayerStart, ccFellow01Start, ccFellow02Start, ccFellow03Start,

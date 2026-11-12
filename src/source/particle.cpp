@@ -215,13 +215,13 @@ inline void SetSyncPos(ccParticleGenerator* gp, float* p)
 int ccCheckParticleGenerator(ccParticleGenerator* gp);
 
 // File-local in retail; .sbss still assembly
-extern ccParticleCtrl* particleSystem;
-extern ccParticleCtrl* particleSystemStr;
-extern unsigned int generatorSerialNum;
-extern unsigned int particleSerialNum;
-extern unsigned short particleThreadStrFlag;
-extern unsigned short p2Num;
-extern int strEffectStopFlag;
+static ccParticleCtrl* particleSystem;
+static ccParticleCtrl* particleSystemStr;
+static unsigned int generatorSerialNum;
+static unsigned int particleSerialNum;
+static unsigned short particleThreadStrFlag __attribute__((aligned(4)));
+static unsigned short p2Num __attribute__((aligned(4)));
+int strEffectStopFlag;
 
 float DEG2RAD(short d);
 int RAD2DEG(float r);

@@ -3777,13 +3777,18 @@ literals of 16 bytes or more to 16, shorter ones to 8). `effect2`'s 58 literal
 fallbacks were left from before its functions compiled and are gone.
 
 Uninitialised data follows definition order: MWCC gives each object its own `.bss` or
-`.sbss` section (small objects 4-aligned, 8-byte objects 8-aligned, arrays of 16 bytes or
-more 16-aligned) and the linker keeps them in order. Units define their `.bss`/`.sbss`
+`.sbss` section (naturally aligned, 8-byte objects to 8, arrays of 16 bytes or more to 16)
+and the linker keeps them in order. Retail gives 1- and 2-byte objects 4-byte slots, which
+`__attribute__((aligned(4)))` reproduces, as in `camera.cpp`. Units define their `.bss`/`.sbss`
 variables in DWARF address order where their `extern`s were, static class members
 (`ccBoss02::THIS`) before the class's first member function; this covers `particle`'s
-pools and 22 other units' pieces. `sndlib`'s Splat `.sbss` piece also held `sndSYS`'s
+pools and 27 other units' pieces. `sndlib`'s Splat `.sbss` piece also held `sndSYS`'s
 first statics; they stay in assembly as `sndSYS_sbss`, because retail places `sndAddr`
 and `msinBfCtx` 16 bytes apart where MWCC packs them 8 apart.
+Splat's `dtmenu` `.sbss` piece spans two units in link order: `dtmenu` defines `dtMenu`,
+and `sdmng` defines `saveSys` and `saveData`. `sdmng`'s `.bss` stays in assembly: its last
+40 bytes (`D_003879D8`) have no declaration, and they place `sndlib`'s 64-byte `vBank` at
+`0x387A00`, which MWCC's 16-byte alignment does not.
 
 Four units keep literal fallbacks because retail created a literal earlier than any
 compiled use. MWCC numbers and places a literal when it generates code that uses it; an

@@ -20,6 +20,8 @@
 #include "system/system.h"
 #include "system/thread.h"
 
+ccDtMenu* dtMenu;
+
 extern ccSprite* menuWin; // source/menuwin.cpp
 extern char* voiceMenuInfo[];
 extern char* dialogVoice;
