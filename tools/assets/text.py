@@ -51,14 +51,13 @@ from pathlib import Path
 from elftools.elf.elffile import ELFFile
 
 import table_units
-from executable import GCMN_BASE, objects, read_address, symbol, write_include
+from executable import Memory, objects, symbol, write_include
+from f32 import f32
+from jsonfmt import dumps
 
 ENCODING = 'cp932'
 LINES = 3
 GENERATED = '// tools/assets/assets.py regenerates this file.'
-DESKTOP_BASE = 0x400800
-TOPPAGE_BASE = 0x400800
-DEMO_BASE = 0x400800
 
 
 class Unit:
@@ -69,7 +68,7 @@ class Unit:
 
     def __init__(self, first, after, header, static=False, pointers=None, overlay=None):
         self.first, self.after, self.header, self.static, self.pointers = first, after, header, static, pointers
-        self.overlay = overlay  # (disc path, load address) for a unit in an overlay
+        self.overlay = overlay  # the overlay file a unit lives in, such as 'GCMN.PRG'
 
 
 class MailUnit:
@@ -184,25 +183,8 @@ def field_format(fields):
     return out
 
 
-class Memory:
-    """Reads a unit's addresses from the executable, or from its overlay file."""
-
-    def __init__(self, elf, disc, overlay):
-        self.elf, self.image = elf, None
-        if overlay:
-            self.image, self.base = (disc / overlay[0]).read_bytes(), overlay[1]
-
-    def read(self, address, size):
-        if self.image is None or not self.base <= address < self.base + len(self.image):
-            return read_address(self.elf, address, size)
-        return self.image[address - self.base:address - self.base + size]
-
-    def string(self, address):
-        return self.read(address, 512).split(b'\0')[0]
-
-
 UNITS = {
-    'book': MixedUnit(table_units.BOOK, ('DATA/GCMN.PRG', GCMN_BASE)),
+    'book': MixedUnit(table_units.BOOK, 'GCMN.PRG'),
     'world_man': MixedUnit(table_units.WORLD),
     'strmsg': Unit('strMsg0090', 'evStrMsgTbl',
                    ['// Cutscene subtitles: mode, speaker, and three lines, each ended by \\0 (unused lines are empty).']),
@@ -213,9 +195,9 @@ UNITS = {
     'msgtbl': Unit('weaponMsg_01', 'spc0SeData',
                    ['// Field, item, and character messages: mode, speaker, and three lines, each ended by \\0 (unused',
                     '// lines are empty), and the pointer tables that list them.'],
-                   pointers=True, overlay=('DATA/GCMN.PRG', GCMN_BASE)),
-    'mailtbl': MailUnit('ReMail', 'MailTbl', ('DATA/DESKTOP.PRG', DESKTOP_BASE)),
-    'mailtblp': MailUnit('ReMailp', 'MailTblp', ('DATA/DESKTOP.PRG', DESKTOP_BASE)),
+                   pointers=True, overlay='GCMN.PRG'),
+    'mailtbl': MailUnit('ReMail', 'MailTbl', 'DESKTOP.PRG'),
+    'mailtblp': MailUnit('ReMailp', 'MailTblp', 'DESKTOP.PRG'),
     'menumsg': StringUnit(
         [('personalMenuHelp', 'gateWordListMsg'), ('resetMenuInfo', 'epitaphStr0X')],
         ['// Menu labels, help, and warnings: arrays of strings and single strings. A string with \\0 inside holds',
@@ -235,69 +217,69 @@ UNITS = {
             'chatCmdAcceptMessages chatCmdUseAllAttackSkillAcceptMessages enteredFieldMessages victoryMessages neutralMessages '
             'bullMessages dashForEnemyMessages timidMessages smallDamagedMessages damagedMessages fatalDamagedMessages '
             'attackSmallHitMessages attackHitMessages attackFatalHitMessages reencounterMessages walkingTalkMessages').split()},
-        overlay=('DATA/GCMN.PRG', GCMN_BASE)),
+        overlay='GCMN.PRG'),
     'rtownnpc': StringUnit(
         [('rtpcChatTbl', 'rtpc4ChatTbl')],
         ["// Town players' speech bubbles: general, by shop (weapon, magic, item, elf, record, gate), and conversations."],
-        overlay=('DATA/GCMN.PRG', GCMN_BASE), static=True),
+        overlay='GCMN.PRG', static=True),
     'enemytbl': ParamUnit(
         'ccEnemyTable', ENEMY_FIELDS, [('ccEntryRaceTbl', 'ccEnemyRace', RACE_FIELDS), 'enemyTbl'],
         ['// Enemies: each race\'s entry function, then every enemy\'s parameters (name, model, stats), entry (entry',
          '// function, animations, colour table, file), behaviour, and attacks and skills.'],
-        ('DATA/GCMN.PRG', GCMN_BASE), ENTRY_EXTERNS),
+        'GCMN.PRG', ENTRY_EXTERNS),
     'bosstbl': ParamUnit(
         'ccBossParamData', BOSS_FIELDS, ['bossTbl'],
         ['// Bosses: name, model, type, ID, level, experience, gold, size, stats, battle effects, PP, items, and Exdefense.'],
-        ('DATA/GCMN.PRG', GCMN_BASE)),
+        'GCMN.PRG'),
     'npctbl': ParamUnit(
         'ccNpcTable', NPC_FIELDS, ['npcTbl'],
         ['// Town characters: name, model, size, and messages, then the entry (entry function, animations, colour table,',
          '// file).'],
-        ('DATA/GCMN.PRG', GCMN_BASE), ENTRY_EXTERNS),
+        'GCMN.PRG', ENTRY_EXTERNS),
     'gimtbl': ParamUnit(
         'ccGimmickTable', NPC_FIELDS, ['gimmickTbl'],
         ['// Field objects (treasure, food, idols, gates): name, model, and size, then the entry (entry function,',
          '// animations, colour table, file).'],
-        ('DATA/GCMN.PRG', GCMN_BASE), ENTRY_EXTERNS),
+        'GCMN.PRG', ENTRY_EXTERNS),
     'skilltbl': ParamUnit(
         'ccSkillParam', SKILL_FIELDS, ['skillTbl'],
         ['// Skills: name, file, attack, hit, attributes, condition, ranges, target type, cost, type, level, damage rate,',
          '// and description.'],
-        ('DATA/GCMN.PRG', GCMN_BASE)),
+        'GCMN.PRG'),
     'BossSkilltbl': ParamUnit(
         'ccSkillParam', SKILL_FIELDS, ['BossSkillTbl'],
         ['// Boss skills: name, effect file, attack, hit, attributes, condition, ranges, target, cost, type, level, damage',
          '// rate, and description.'],
-        ('DATA/GCMN.PRG', GCMN_BASE), literal_boundary=False),
+        'GCMN.PRG', literal_boundary=False),
     'LvUpPar': ParamUnit(
         'ccLevelUpTbl', LEVEL_UP_FIELDS, ['LevelUpParamTbl'],
         ["// Each party character's gains per level, by character ID: HP, SP, battle abilities, attributes, and",
          '// tolerances.'],
-        ('DATA/GCMN.PRG', GCMN_BASE)),
+        'GCMN.PRG'),
     'itemtbl': ParamUnit(
         'ccItemParam', ITEM_FIELDS, 'itemTblR itemTblD itemTblU itemTblX itemTblT itemTblE'.split(),
         ['// Items by category: name, item code, skill, price, and description.'],
-        ('DATA/GCMN.PRG', GCMN_BASE)),
+        'GCMN.PRG'),
     'equiptbl': ParamUnit(
         'ccEquipmentParam', EQUIPMENT_FIELDS,
         ['equipmentHeadTbl', 'equipmentBodyTbl', 'equipmentArmTbl', 'equipmentLegTbl'] + [f'equipmentWeapon{i}Tbl' for i in range(1, 7)],
         ['// Equipment by slot, weapons by class: name, model, stats, item code, level, skills, price, and description.'],
-        ('DATA/GCMN.PRG', GCMN_BASE)),
+        'GCMN.PRG'),
     'chartbl': ParamUnit(
         'ccSpcParamData', SPC_FIELDS, ['charTbl'],
         ['// Party characters: name, model, size, stats, starting equipment, walking speed, class, and friendship.'],
-        ('DATA/DEMO.PRG', DEMO_BASE), {'base.msg': 'extern ccEvMsgData* {}[];'}),
+        'DEMO.PRG', {'base.msg': 'extern ccEvMsgData* {}[];'}),
     'srdata': ParamUnit(
         'ccSRData', SR_FIELDS, SR_TABLES + [('g_srDataGrp', 'ccSRDataGrp', SR_GROUP_FIELDS)],
         ['// Staff roll: each page\'s lines (x, y, text), then the pages (lines, line count, background texture). Two',
          '// pages\' lines (g_srDataTop and g_srDataHomePage in the DWARF) did not survive the link; their pointers are null.'],
-        ('DATA/DESKTOP.PRG', DESKTOP_BASE), {'data': None}),
+        'DESKTOP.PRG', {'data': None}),
     'loaddisp': StringUnit(
         [('townNameTbl', 'serverNameTbl')],
         ["// Loading screen: each town's title, name, and server letter, and the server letters."],
         shapes={'townNameTbl': (5, 3)}, static=True),
-    'bbsmsg': BoardUnit('bbsMsgTbl', 'bbsThreadTbl', ('DATA/TOPPAGE.PRG', TOPPAGE_BASE)),
-    'bbsmsgP': BoardUnit('bbsMsgTblP', 'bbsThreadTblP', ('DATA/TOPPAGE.PRG', TOPPAGE_BASE)),
+    'bbsmsg': BoardUnit('bbsMsgTbl', 'bbsThreadTbl', 'TOPPAGE.PRG'),
+    'bbsmsgP': BoardUnit('bbsMsgTblP', 'bbsThreadTblP', 'TOPPAGE.PRG'),
 }
 
 
@@ -628,7 +610,7 @@ def unpack_params(elf, memory, unit):
             elif field == 'c':
                 row[name] = tag(next(values))
             elif field == 'f':
-                row[name] = short_float(next(values))
+                row[name] = f32(next(values))
             elif field == 'p':
                 address = next(values)
                 if address and address not in names:
@@ -741,16 +723,6 @@ def kinds(fields):
     return out
 
 
-def short_float(value):
-    """The shortest decimal that gives back the same single-precision float."""
-    exact = struct.pack('<f', value)
-    for digits in range(1, 10):
-        text = f'{value:.{digits}g}'
-        if struct.pack('<f', float(text)) == exact:
-            return float(text)
-    return value
-
-
 def tag(value):
     """A four-character code as text when printable, as the source's multi-character constant gives it."""
     raw = struct.pack('>i', value)
@@ -766,19 +738,7 @@ def unpack(disc, elf_path, out):
             tables = reader(elf, memory, unit)
             path = out / 'TEXT' / f'{name}.json'
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(dumps(tables))
-
-
-def dumps(tables):
-    """JSON with one line per message, mail, or pointer table; text stays readable (not \\u-escaped)."""
-    parts = []
-    for name, rows in tables.items():
-        if not isinstance(rows, list):
-            parts.append(f' "{name}": {json.dumps(rows, ensure_ascii=False)}')
-        else:
-            lines = ',\n'.join('  ' + json.dumps(row, ensure_ascii=False) for row in rows)
-            parts.append(f' "{name}": [\n{lines}\n ]')
-    return '{\n' + ',\n'.join(parts) + '\n}\n'
+            path.write_text(dumps(tables, inline=2))  # one message, mail, or record per line
 
 
 def message(row, where):

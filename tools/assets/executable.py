@@ -8,7 +8,7 @@ import struct
 
 from elftools.elf.elffile import ELFFile
 
-GCMN_BASE = 0x400800  # load address of DATA/GCMN.PRG
+OVERLAY_BASE = 0x400800  # every overlay (DATA/*.PRG) loads here
 
 
 def read_address(elf, address, size):
@@ -29,6 +29,26 @@ def symbol(elf, name):
 def symbol_bytes(elf, name):
     entry = symbol(elf, name)
     return read_address(elf, entry['st_value'], entry['st_size'])
+
+
+class Memory:
+    """Reads addresses from the executable, or from an overlay file (such as 'GCMN.PRG') under disc/DATA."""
+
+    def __init__(self, elf, disc=None, overlay=None):
+        self.elf = elf
+        self.image = (disc / 'DATA' / overlay).read_bytes() if overlay else None
+
+    def read(self, address, size):
+        if self.image is None or not OVERLAY_BASE <= address < OVERLAY_BASE + len(self.image):
+            return read_address(self.elf, address, size)
+        return self.image[address - OVERLAY_BASE:address - OVERLAY_BASE + size]
+
+    def symbol(self, name):
+        entry = symbol(self.elf, name)
+        return self.read(entry['st_value'], entry['st_size'])
+
+    def string(self, address):
+        return self.read(address, 512).split(b'\0')[0]
 
 
 def string(elf, address, size=64):
@@ -64,9 +84,12 @@ def data_tables(elf_path):
         return result
 
 
-def write_include(path, lines):
-    """Write a generated include, leaving it untouched when nothing changed so dependent objects stay built."""
-    text = '\n'.join(lines).rstrip() + '\n'
+def write_if_changed(path, data):
+    """Write bytes, leaving the file untouched when nothing changed so whatever builds from it stays built."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    if not path.exists() or path.read_text() != text:
-        path.write_text(text)
+    if not path.exists() or path.read_bytes() != data:
+        path.write_bytes(data)
+
+
+def write_include(path, lines):
+    write_if_changed(path, ('\n'.join(lines).rstrip() + '\n').encode())

@@ -61,11 +61,11 @@ The pipeline lives in `tools/assets/`:
 | `item_tables.py` | item, enemy, shop, starting-item, and trade lists, and fountain equipment orders |
 | `font.py` | the executable's font sheets and English glyph spacing |
 | `iso.py` | the disc image |
-| `executable.py` | tables read from the retail executable, and the generated includes |
+| `executable.py` | reading the retail executable and overlays by symbol, and writing generated includes |
 | `ccs.py`, `chunks.py`, `setup_chunks.py` | CCS folders, chunk walking, and named setup records |
 | `model.py`, `collision.py`, `animation.py`, `frames.py`, `frame_chunks.py` | model, collision, animation, and named frame/controller JSON |
 | `gltf.py` | Blender export and import |
-| `png.py`, `wav.py`, `f32.py` | PNG and WAV files, and shortest float32 decimals |
+| `png.py`, `wav.py`, `f32.py`, `jsonfmt.py` | PNG and WAV files, shortest float32 decimals, and the editable JSON layout (one record per line) |
 
 Models are JSON with one line per vertex, holding the stored integers: position
 (multiply by `scale / 4096`), normal and strip flag (0 closes a triangle), colour, and

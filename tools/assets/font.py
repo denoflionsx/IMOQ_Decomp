@@ -20,7 +20,8 @@ from pathlib import Path
 from elftools.elf.elffile import ELFFile
 
 import png
-from executable import read_address, symbol, symbol_bytes, write_include
+from executable import read_address, symbol, symbol_bytes, write_if_changed, write_include
+from jsonfmt import dumps
 
 # Glyph cell width, height, and count.
 FONTS = {
@@ -72,7 +73,7 @@ def unpack(disc, elf_path, out):
             values = symbol_bytes(elf, table)
             spacing[name] = {f'{cell:02X} {cell_label(cell)}': int.from_bytes(values[2 * cell:2 * cell + 2], 'little', signed=True)
                              for cell in range(SPACING_CELLS)}
-    (folder / 'spacing.json').write_text(json.dumps(spacing, indent=1, ensure_ascii=False) + '\n')
+    (folder / 'spacing.json').write_text(dumps(spacing))
 
 
 def read_sheet(path, name):
@@ -99,12 +100,6 @@ def spacing_include(spacing):
         lines += ['    ' + ', '.join(map(str, values[i:i + 16])) + ',' for i in range(0, SPACING_CELLS, 16)]
         lines += ['};', '']
     return lines
-
-
-def write_if_changed(path, data):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    if not path.exists() or path.read_bytes() != data:
-        path.write_bytes(data)
 
 
 def pack_sheets(src, directory):

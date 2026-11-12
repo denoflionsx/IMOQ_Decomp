@@ -29,8 +29,9 @@ from elftools.elf.elffile import ELFFile
 import adpcm
 import midi
 import wav
-from executable import objects, read_address, symbol, write_include
+from executable import objects, read_address, symbol_bytes, write_include
 from stream import cache_key
+from jsonfmt import dumps
 
 SECTOR = 2048
 FILL = b'\xFF'
@@ -156,8 +157,7 @@ def read_tables(elf_path, banks, names):
         elf = ELFFile(file)
         addresses = {entry['st_value']: entry.name for entry in objects(elf)}
         for name, kind, _ in DECLARATIONS:
-            entry = symbol(elf, name)
-            raw = read_address(elf, entry['st_value'], entry['st_size'])
+            raw = symbol_bytes(elf, name)
             if kind == 'bank':
                 offset, header, body = struct.unpack('<3I', raw)
                 if places.get(offset) != (header, [], body):
@@ -278,18 +278,6 @@ def unpack_bank(args):
     (directory / 'bank.json').write_text(dumps(manifest))
 
 
-def dumps(manifest):
-    """bank.json with one line per entry."""
-    parts = []
-    for key, value in manifest.items():
-        if isinstance(value, list):
-            rows = ',\n'.join('  ' + json.dumps(row) for row in value)
-            parts.append(f' "{key}": [\n{rows}\n ]' if value else f' "{key}": []')
-        else:
-            parts.append(f' "{key}": {json.dumps(value)}')
-    return '{\n' + ',\n'.join(parts) + '\n}\n'
-
-
 def unpack(disc, elf_path, out, pool):
     banks = split((disc / 'DATA' / 'SNDDATA.BIN').read_bytes())
     names = bank_names(elf_path, banks)
@@ -298,8 +286,7 @@ def unpack(disc, elf_path, out, pool):
         (root / name).mkdir(parents=True, exist_ok=True)
     list(pool.map(unpack_bank, [(h, s, b, root / name) for (h, s, b), name in zip(banks, names)], chunksize=1))
     tables = read_tables(elf_path, banks, names)
-    rows = ',\n'.join('  ' + json.dumps(row) for row in tables)
-    (root / 'SNDDATA.json').write_text(f'{{\n "banks": {json.dumps(names)},\n "snddtbl": [\n{rows}\n ]\n}}\n')
+    (root / 'SNDDATA.json').write_text(dumps({'banks': names, 'snddtbl': tables}))
 
 
 def read_sample(path, where):

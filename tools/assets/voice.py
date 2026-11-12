@@ -15,7 +15,8 @@ from pathlib import Path
 from elftools.elf.elffile import ELFFile
 
 import wav
-from executable import GCMN_BASE, objects, read_address, string, symbol, write_include
+from executable import Memory, objects, string, symbol_bytes, write_include
+from jsonfmt import dumps
 
 SECTOR = 2048
 # seWavTbl tables that sndlib's voiceData and voiceDataE do not point to.
@@ -35,15 +36,15 @@ def disc_path(elf, address):
 
 def tables(disc, elf_path):
     """GCMN's voice tables in address order: [(unit, name, bank path, [(offset, size)])]."""
-    gcmn = (disc / 'DATA' / 'GCMN.PRG').read_bytes()
     banks, named = {}, dict(OTHER_TABLES)
     with open(elf_path, 'rb') as file:
         elf = ELFFile(file)
+        memory = Memory(elf, disc, 'GCMN.PRG')
         for data, paths in (('voiceData', 'spcVoiceData'), ('voiceDataE', 'spcVoiceDataE')):
-            names = struct.unpack('<18I', read_address(elf, symbol(elf, paths)['st_value'], 72))
-            for table, name in zip(struct.unpack('<18I', read_address(elf, symbol(elf, data)['st_value'], 72)), names):
+            names = struct.unpack_from('<18I', symbol_bytes(elf, paths))  # the 19th path is null
+            for table, name in zip(struct.unpack('<18I', symbol_bytes(elf, data)), names):
                 banks[table] = disc_path(elf, name)
-        files = [struct.unpack('<20I', read_address(elf, symbol(elf, name)['st_value'], 80)) for name in ('evVoiceFile', 'evVoiceFileE')]
+        files = [struct.unpack('<20I', symbol_bytes(elf, name)) for name in ('evVoiceFile', 'evVoiceFileE')]
         for name, index in EV_VOICE_FILES.items():
             named[name], named[name + 'E'] = disc_path(elf, files[0][index]), disc_path(elf, files[1][index])
         out = []
@@ -52,7 +53,7 @@ def tables(disc, elf_path):
             bank = banks.get(address) or named.get(entry.name)
             if bank and entry['st_size']:
                 unit = 'voicetbl' if entry.name.removesuffix('E') in EV_VOICE_FILES else 'seWavTbl'
-                raw = gcmn[address - GCMN_BASE:address - GCMN_BASE + entry['st_size']]
+                raw = memory.read(address, entry['st_size'])
                 out.append((unit, entry.name, bank, [struct.unpack_from('<ii', raw, i) for i in range(0, len(raw), 8)]))
     return out
 
@@ -104,7 +105,7 @@ def unpack(disc, elf_path, out):
             else:
                 wav.write(out / folder / f'{path.stem}.wav', bank, channels)
                 manifest['wav'] = f'{path.stem}.wav'
-            (out / folder / f'{path.name}.json').write_text(json.dumps(manifest, indent=1) + '\n')
+            (out / folder / f'{path.name}.json').write_text(dumps(manifest))
     for unit in NO_LINE:
         entries = []
         for table_unit, name, bank, lines in listing:
@@ -115,7 +116,7 @@ def unpack(disc, elf_path, out):
                                 'lines': [segments[bank][entry] if entry != NO_LINE[unit] and entry[1] else None for entry in lines]})
             else:
                 entries.append({'name': name, 'bank': bank, 'missing': True, 'entries': [list(entry) for entry in lines]})
-        (out / 'VOICE' / f'{unit}.json').write_text(json.dumps(entries, indent=1) + '\n')
+        (out / 'VOICE' / f'{unit}.json').write_text(dumps(entries))
 
 
 def pack(src, out, include=None):

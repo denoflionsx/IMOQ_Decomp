@@ -7,7 +7,6 @@ scale (x, y, z), and alpha. Material controllers hold U/V; lights hold transform
 and attenuation/cone tracks. Tracks are absent, fixed values, or keys of {frame, values}. Named frame
 records use frame_chunks.py; unsupported records keep their payload as hex.
 """
-import json
 import math
 import struct
 
@@ -144,23 +143,3 @@ def encode(anim):
             data = bytes.fromhex(entry['data'])
         body += struct.pack('<HHI', kind, entry.get('tag', chunks.TAG), len(data) // 4) + data
     return struct.pack('<III', anim['animation'], anim['frames'], len(body) // 4) + bytes(body)
-
-
-def dumps(anim):
-    """JSON with one line per chunk (and per key), so files stay readable and diffable."""
-    lines = []
-    for entry in anim['chunks']:
-        if 'tracks' in entry:
-            tracks = []
-            for name, track in entry['tracks'].items():
-                if isinstance(track, list):
-                    tracks.append(f'    "{name}": {json.dumps(track)}')
-                else:
-                    keys = ',\n'.join('      ' + json.dumps(key) for key in track['keys'])
-                    tracks.append(f'    "{name}": {{"keys": [\n{keys}\n    ]}}')
-            extra = ''.join(f', "{k}": {json.dumps(v)}' for k, v in entry.items() if k not in ('type', 'object', 'tracks'))
-            lines.append(f'  {{"type": {json.dumps(entry["type"])}, "object": {entry["object"]}{extra}, "tracks": {{\n' + ',\n'.join(tracks) + '\n  }}')
-        else:
-            lines.append('  ' + json.dumps(entry))
-    return (f'{{\n "animation": {anim["animation"]},\n "frames": {anim["frames"]},\n "chunks": [\n'
-            + ',\n'.join(lines) + '\n ]\n}\n')

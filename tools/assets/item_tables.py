@@ -29,11 +29,12 @@ from pathlib import Path
 
 from elftools.elf.elffile import ELFFile
 
-from executable import GCMN_BASE, read_address, symbol, write_include
-from text import ENEMY_FIELDS, field_format
+from executable import Memory, symbol, write_include
+from text import ENEMY_FIELDS, array_lines, field_format
+from jsonfmt import dumps
 
 LETTERS = '123456HAGBRDUXTE'
-# Name tables by category, with each entry's size; the name pointer is the first member.
+# Name tables by category, with each entry's size.
 NAME_TABLES = [(f'equipmentWeapon{i}Tbl', 72) for i in range(1, 7)] + [
     (f'equipment{slot}Tbl', 72) for slot in ('Head', 'Body', 'Arm', 'Leg')] + [
     (f'itemTbl{letter}', 20) for letter in 'RDUXTE']
@@ -93,17 +94,15 @@ UNITS = {
 class Labels:
     """Item and enemy names from the retail tables."""
 
-    def __init__(self, elf, gcmn):
-        self.items = []
-        for table, size in NAME_TABLES:
-            entry = symbol(elf, table)
-            base = entry['st_value'] - GCMN_BASE
-            self.items.append([string(gcmn, struct.unpack_from('<I', gcmn, offset)[0])
-                               for offset in range(base, base + entry['st_size'], size)])
-        entry = symbol(elf, 'enemyTbl')
-        base = entry['st_value'] - GCMN_BASE
-        self.enemies = [string(gcmn, struct.unpack_from('<I', gcmn, offset)[0])
-                        for offset in range(base, base + entry['st_size'], ENEMY_SIZE)]
+    def __init__(self, memory):
+        # Each entry's name pointer is its first member.
+        self.items = [self.names(memory, table, size) for table, size in NAME_TABLES]
+        self.enemies = self.names(memory, 'enemyTbl', ENEMY_SIZE)
+
+    @staticmethod
+    def names(memory, table, size):
+        raw = memory.symbol(table)
+        return [memory.string(struct.unpack_from('<I', raw, offset)[0]).decode('cp932') for offset in range(0, len(raw), size)]
 
     def item(self, category, index, count=None):
         code = f'{LETTERS[category]}{index:03d}'
@@ -115,11 +114,6 @@ class Labels:
 
     def enemy(self, index):
         return f'{index:03d} {self.enemies[index]}' if 0 <= index < len(self.enemies) else f'{index:03d}'
-
-
-def string(gcmn, address):
-    start = address - GCMN_BASE
-    return gcmn[start:gcmn.index(b'\0', start)].decode('cp932')
 
 
 def parse(text, category=None):
@@ -165,10 +159,10 @@ def flatten(value, shape, where):
 
 
 def unpack(disc, elf_path, out):
-    gcmn = (disc / 'DATA' / 'GCMN.PRG').read_bytes()
     with open(elf_path, 'rb') as file:
         elf = ELFFile(file)
-        labels = Labels(elf, gcmn)
+        memory = Memory(elf, disc, 'GCMN.PRG')
+        labels = Labels(memory)
         addresses, sizes = {}, {}
         for unit, (_, declarations) in UNITS.items():
             tables = {}
@@ -176,8 +170,7 @@ def unpack(disc, elf_path, out):
                 entry = symbol(elf, name)
                 addresses[entry['st_value']] = name
                 sizes[name] = entry['st_size'] // ELEMENT_SIZES[kind]
-                raw = read_address(elf, entry['st_value'], entry['st_size']) if entry['st_value'] < GCMN_BASE else \
-                    gcmn[entry['st_value'] - GCMN_BASE:entry['st_value'] - GCMN_BASE + entry['st_size']]
+                raw = memory.read(entry['st_value'], entry['st_size'])
                 tables[name] = nest(decode(kind, raw, category, labels, addresses, sizes), shape or [None])
             path = out / 'TEXT' / f'{unit}.json'
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -223,18 +216,6 @@ def decode(kind, raw, category, labels, addresses, sizes):
     return [addresses[v] for v in struct.unpack(f'<{len(raw) // 4}I', raw)]
 
 
-def dumps(tables):
-    """JSON with one table row per line."""
-    lines = []
-    for name, value in tables.items():
-        if value and isinstance(value[0], list) and not isinstance(value[0][0], str):
-            rows = [json.dumps(row, ensure_ascii=False) for row in value]
-        else:
-            rows = [json.dumps(item, ensure_ascii=False) for item in value]
-        lines.append(f' {json.dumps(name)}: [\n' + ',\n'.join('  ' + row for row in rows) + '\n ]')
-    return '{\n' + ',\n'.join(lines) + '\n}\n'
-
-
 def initialiser(kind, value, category, where):
     if kind == 'item':
         if value is None:
@@ -274,9 +255,7 @@ def include(unit, tables):
             if missing:
                 raise ValueError(f'{where}: {missing[0]} is not an enemy list before it')
             rows = nest([f'{{ {target}, {lengths[target]} }}' for target in names], shape)
-            lines.append(f'ccEnemyList {name}[{shape[0]}][{shape[1]}] = {{')
-            lines += ['    { ' + ', '.join(row) + ' },' for row in rows]
-            lines += ['};', '']
+            lines += array_lines(f'ccEnemyList {name}[{shape[0]}][{shape[1]}]', [brace(row) for row in rows]) + ['']
             continue
         if kind == 'lookup':
             ctype = 'short*' if unit == 'fetbl' else 'int*'
@@ -289,14 +268,10 @@ def include(unit, tables):
         dims = ''.join(f'[{size}]' for size in (shape or [len(items)]))
         declaration = f'{"static " if static else ""}{ctype} {name}{dims}'
         if shape and len(shape) > 1:
-            rows = nest(items, shape)
-            lines.append(f'{declaration} = {{')
-            lines += ['    ' + brace(row) + ',' for row in rows]
+            lines += array_lines(declaration, [brace(row) for row in nest(items, shape)])  # one row per line
         else:
-            per_line = 4 if kind in ('stack', 'trade') else 6 if kind == 'lookup' else 8 if kind == 'item' else 12
-            lines.append(f'{declaration} = {{')
-            lines += ['    ' + ', '.join(items[i:i + per_line]) + ',' for i in range(0, len(items), per_line)]
-        lines += ['};', '']
+            lines += array_lines(declaration, items, 4 if kind in ('stack', 'trade') else 6 if kind == 'lookup' else 8 if kind == 'item' else 12)
+        lines.append('')
     return lines
 
 

@@ -37,8 +37,8 @@ from pathlib import Path
 
 import animation
 import png
-import model as model_codec
 from f32 import f32s
+from jsonfmt import dumps
 
 UNIT = 0.01  # metres per game unit
 NORMAL = 64  # stored normals have this length
@@ -988,7 +988,7 @@ def import_rigid(folder, path, mesh, rewritten):
             rows = [list(vertices[v][:6]) + [flag] + list(vertices[v][6:]) for v, flag in strip]
             parts.append({'parent': parents.get(material, default_parent), 'material': material, 'vertices': rows})
         model = dict(original, parts=parts)
-        (folder.directory / path).write_text(model_codec.dumps(model))
+        (folder.directory / path).write_text(dumps(model))
         rewritten.append(path)
     for t, target_name in enumerate(mesh.target_names):
         target_path = next((p for p in folder.models if Path(p).stem == target_name), None)
@@ -1019,7 +1019,7 @@ def import_rigid(folder, path, mesh, rewritten):
             parts.append(new)
         if model is original and [[r[0:3] for r in p['vertices']] for p in parts] == [[r[0:3] for r in p['vertices']] for p in target['parts']]:
             continue
-        (folder.directory / target_path).write_text(model_codec.dumps(dict(target, parts=parts)))
+        (folder.directory / target_path).write_text(dumps(dict(target, parts=parts)))
         rewritten.append(target_path)
 
 
@@ -1045,7 +1045,7 @@ def import_shadow(folder, path, mesh, rewritten):
     positions = sorted({p for t in tris for p in t})
     ids = {p: i for i, p in enumerate(positions)}
     part = {'positions': [list(p) for p in positions], 'indices': [ids[p] for t in tris for p in t]}
-    (folder.directory / path).write_text(model_codec.dumps(dict(original, parts=[part])))
+    (folder.directory / path).write_text(dumps(dict(original, parts=[part])))
     rewritten.append(path)
 
 
@@ -1171,7 +1171,7 @@ def import_skinned(folder, path, mesh, joint_names, joint_matrices, rewritten):
             weights += [list(w) + [flag] for w in words]
             uvs.append(list(uv))
         parts.append({'material': part['material'], 'weights': weights, 'uvs': uvs})
-    (folder.directory / path).write_text(model_codec.dumps(dict(original, parts=parts)))
+    (folder.directory / path).write_text(dumps(dict(original, parts=parts)))
     rewritten.append(path)
 
 
@@ -1263,7 +1263,7 @@ def import_animations(folder, gltf, buffers, rewritten):
                 chunk['tracks'][name] = track
                 if isinstance(track, dict):
                     anim['frames'] = max(anim['frames'], track['keys'][-1][0] + 1)
-        paths[stem].write_text(animation.dumps(anim))
+        paths[stem].write_text(dumps(anim))
         rewritten.append(paths[stem].relative_to(folder.directory).as_posix())
 
 

@@ -9,6 +9,7 @@ patches their directory records and the volume size. The game opens files by pat
 import json
 import struct
 from pathlib import Path
+from jsonfmt import dumps
 
 SECTOR = 2048
 
@@ -54,7 +55,7 @@ def unpack(image_path, out):
     (out / 'header.bin').write_bytes(image[:first * SECTOR])
     (out / 'tail.bin').write_bytes(image[end * SECTOR:])
     layout = [{'path': path, 'record': record} for _, path, record, _ in files]
-    (out / 'layout.json').write_text(json.dumps({'files': layout}, indent=1) + '\n')
+    (out / 'layout.json').write_text(dumps({'files': layout}))
 
 
 def pack(src, sources, output):

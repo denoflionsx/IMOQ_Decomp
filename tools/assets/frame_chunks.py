@@ -5,7 +5,8 @@ fields. Other flags, packed colors, unknown note parameters, and alignment bytes
 """
 import struct
 
-from model import pad4, positions
+from chunks import pad4
+from model import positions
 from setup_chunks import read_fields, write_fields
 
 FIXED = {

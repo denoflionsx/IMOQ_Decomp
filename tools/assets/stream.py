@@ -19,6 +19,7 @@ from elftools.elf.elffile import ELFFile
 
 import archive
 from executable import objects, read_address, string, symbol, symbol_bytes, write_include
+from jsonfmt import dumps
 
 FILL = 0xFF
 FILES = {'STR1.BIN': 'STR1E.BIN', 'STRCMN.BIN': 'STRCMNE.BIN'}
@@ -114,24 +115,6 @@ def unpack(disc, elf_path, out, pool):
     manifest['tables'] = tables
     manifest['languages'] = {k: sorted(v) for k, v in languages.items()}
     (root / 'streams.json').write_text(dumps(manifest))
-
-
-def dumps(manifest):
-    """JSON with one line per member and table entry."""
-    lines = ['{', ' "files": {']
-    files = []
-    for name, entries in manifest['files'].items():
-        files.append(f'  "{name}": [\n' + ',\n'.join('   ' + json.dumps(e) for e in entries) + '\n  ]')
-    lines += [',\n'.join(files), ' },', ' "tables": {']
-    units = []
-    for unit, tables in manifest['tables'].items():
-        rows = []
-        for table in tables:
-            entries = ',\n'.join('     ' + json.dumps(e) for e in table['entries'])
-            rows.append(f'   {{"name": "{table["name"]}", "entries": [\n{entries}\n   ]}}')
-        units.append(f'  "{unit}": [\n' + ',\n'.join(rows) + '\n  ]')
-    lines += [',\n'.join(units), ' },', f' "languages": {json.dumps(manifest["languages"])}', '}']
-    return '\n'.join(lines) + '\n'
 
 
 def cache_key(directory, header):

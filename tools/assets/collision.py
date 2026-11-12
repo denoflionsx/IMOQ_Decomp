@@ -5,7 +5,6 @@ per-group vertex counts and attributes. Each group contains two blocks of float3
 first block supplies the collision triangles; the second is read and discarded by the retail decoder.
 Both blocks are kept per triangle so edits can add or remove triangles without losing their pairing.
 """
-import json
 import math
 import struct
 
@@ -57,12 +56,3 @@ def encode(collision):
         out += b''.join(triangle_bytes(triangle['vertices']) for triangle in triangles)
         out += b''.join(triangle_bytes(triangle['extra']) for triangle in triangles)
     return bytes(out)
-
-
-def dumps(collision):
-    groups = []
-    for group in collision['groups']:
-        triangles = ',\n'.join('   ' + json.dumps(triangle) for triangle in group['triangles'])
-        groups.append(f'  {{"attribute": {group["attribute"]}, "triangles": [\n{triangles}\n  ]}}')
-    return (f'{{\n "hit": {collision["hit"]},\n "parent": {collision["parent"]},\n'
-            f' "padding": {collision["padding"]},\n "groups": [\n' + ',\n'.join(groups) + '\n ]\n}\n')

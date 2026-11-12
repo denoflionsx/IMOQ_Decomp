@@ -16,6 +16,7 @@ from pathlib import Path
 
 import ccs
 from executable import data_tables, write_include
+from jsonfmt import dumps
 
 GZIP = Path('tools/bin/gzip-1.2.4')
 SECTOR = 2048
@@ -81,7 +82,7 @@ def unpack_data_bin(disc, elf_path, out, pool):
     for category in categories:
         for entry in category['files']:
             entry['gzip'] = next(headers)
-    (out / 'DATA' / 'DATA.BIN.json').write_text(json.dumps({'categories': categories}, indent=1) + '\n')
+    (out / 'DATA' / 'DATA.BIN.json').write_text(dumps({'categories': categories}))
 
 
 def pack_data_bin(src, out, pool, include=None):

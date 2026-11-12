@@ -29,6 +29,7 @@ import setup_chunks
 import wav
 from chunks import TAG, chunks, kind as chunk_kind, name as chunk_name
 from f32 import f32, f32s
+from jsonfmt import dumps
 
 
 def alpha_to_png(alpha):
@@ -301,7 +302,7 @@ def unpack(data, directory):
             folder, codec = {0x0700: ('animations', animation), 0x0800: ('models', model), 0x0B00: ('collisions', collision)}[kind_word]
             name = label(struct.unpack_from('<I', payload)[0])
             try:
-                text = codec.dumps(codec.decode(payload))
+                text = dumps(codec.decode(payload))
                 if codec.encode(json.loads(text)) != payload:
                     raise ValueError('not reproducible')
                 entry['data'] = write_file(folder, name + '.json', text.encode())
@@ -322,7 +323,7 @@ def unpack(data, directory):
         wav.write(directory / 'audio.wav', bytes(audio), channels=2)
     if other:
         (directory / 'other.bin').write_bytes(other)
-    (directory / 'ccs.json').write_text(json.dumps({'chunks': entries}, indent=1) + '\n')
+    (directory / 'ccs.json').write_text(dumps({'chunks': entries}))
 
 
 def pack(directory):

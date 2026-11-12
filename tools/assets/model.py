@@ -13,14 +13,10 @@ values in 1/256ths of the texture. Kinds (low bit is a flag):
   0x8    shadow: positions and 32-bit index words
   0x600  morph target: parent, material, vertices {position, normal}
 """
-import json
 import struct
 
+from chunks import pad4
 from f32 import f32
-
-
-def pad4(size):
-    return (size + 3) & ~3
 
 
 def positions(data, offset, count):
@@ -121,21 +117,3 @@ def encode(model):
             out.extend(b''.join(struct.pack('<3bB', *row[3:7]) for row in rows))
             out.extend(b''.join(struct.pack('<2h', *row[7:9]) for row in rows))
     return bytes(out)
-
-
-def dumps(model):
-    """JSON with one line per vertex, weight, UV, or index row, so files stay readable and diffable."""
-    def rows(name, values):
-        return f'   "{name}": [\n' + ',\n'.join('    ' + json.dumps(v, separators=(',', ' ')) for v in values) + '\n   ]'
-    lines = ['{', f' "model": {model["model"]},', f' "scale": {json.dumps(model["scale"])},', f' "kind": {model["kind"]},']
-    if 'unknown' in model:
-        lines.append(f' "unknown": {json.dumps(model["unknown"])},')
-    else:
-        lines += [f' "flags": {model["flags"]},', f' "depth_offset": {model["depth_offset"]},', f' "reserved": {model["reserved"]},']
-    lines.append(' "parts": [')
-    parts = []
-    for part in model['parts']:
-        fields = [f'   "{k}": {json.dumps(v)}' for k, v in part.items() if not isinstance(v, list)]
-        fields += [rows(k, v) for k, v in part.items() if isinstance(v, list)]
-        parts.append('  {\n' + ',\n'.join(fields) + '\n  }')
-    return '\n'.join(lines) + '\n' + ',\n'.join(parts) + '\n ]\n}\n'
