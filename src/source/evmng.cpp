@@ -695,7 +695,8 @@ static inline void ChangeMessage(ccMessage* message, ccMsgData* m, char* name, i
 }
 
 // Inferred indexed counterpart of the matched ChangeEpitaph inline.
-static inline void ChangeInfoInstant(ccMessage* message, char* m0, char* m1, char* m2, int grp, int msgnum)
+// FAKEMATCH: the first line by reference keeps case 9's own m0 as its 4-byte stack home.
+static inline void ChangeInfoInstant(ccMessage* message, char*& m0, char* m1, char* m2, int grp, int msgnum)
 {
     message->ChangeInfo(m0, m1, m2, 0, grp, msgnum);
     message->windowStatus = 0;
@@ -2382,6 +2383,181 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
     return ret;
 }
 
+// Info-window message command body (event tag 8); the name is ours. Its inline locals give
+// the retail stack homes of the three lines.
+static inline void ShowInfo8(ccEvMsgData* sm, ccLayer*& msgLayer, int grp, ccEvMessage* eos, int& i)
+{
+    char* m0 = ccKanjiStrSeparate(sm->str, 0);
+    if (!*m0) {
+        m0 = 0;
+    }
+    char* m1 = MessageLineOrNull(sm, 1);
+    char* m2 = MessageLineOrNull(sm, 2);
+
+    i = EventPhaseOf(eventMng);
+    if (i >= 4) {
+        i = GameStatus(game);
+        if (i == 2 || i == 3) {
+            while (dtMenu->CheckMenuType() != -1 && dtMenu->CheckMenuType() != 7) {
+                ccBreathThread(1);
+            }
+            if (dtMenu->menu == -1) {
+                dtMenu->openReqNum = 7;
+            }
+            ccMsg->ChangeInfo(m0, m1, m2, 0, grp, eos->msg);
+            ccBreathThread(5);
+            while (!ccMsg->Check(0)) {
+                ccBreathThread(1);
+            }
+            if ((unsigned char)sm->emode == 0) {
+                ccMsg->Close();
+                SetExternFlag(dtMenu, 1);
+            }
+        }
+        else {
+            while (ccMenu->CheckMenuType() != -1) {
+                ccBreathThread(1);
+            }
+            ccMsg->ChangeInfo(m0, m1, m2, 0, grp, eos->msg);
+            ccBreathThread(5);
+            while (!ccMsg->Check(0)) {
+                ccBreathThread(1);
+            }
+            ccMsg->Close();
+        }
+        ccBreathThread(10);
+    }
+    else {
+        if (sm) {
+            msgLayer = new ccLayer(242, 0);
+            SetFrameOf(msgLayer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
+            ccInitMenuWindow(msgLayer);
+            ccMsg = new ccMessage;
+            ccMsg->layer = msgLayer;
+        }
+        ccMsg->ChangeInfo(m0, m1, m2, 0, grp, eos->msg);
+        for (i = 0; i < 10; i++) {
+            ccBreathThread(1);
+            ccLayer::active = msgLayer;
+            ccMsg->Disp();
+            menuWin->Trans();
+        }
+        while (!ccMsg->Check(0)) {
+            ccBreathThread(1);
+            ccLayer::active = msgLayer;
+            ccMsg->Disp();
+            menuWin->Trans();
+        }
+        if (sm) {
+            for (i = 0; i < 8; i++) {
+                ccBreathThread(1);
+                ccLayer::active = msgLayer;
+                ccMsg->Disp();
+                menuWin->Trans();
+            }
+            ccBreathThread(2);
+            delete ccMsg;
+            delete menuWin;
+            delete msgLayer;
+        }
+        else {
+            ccBreathThread(1);
+        }
+    }
+}
+
+// Instant info-window message command body (event tag 9); the name is ours.
+// FAKEMATCH: the do-while raises the body's spill costs to Execute's loop depth.
+static inline void ShowInfo9(ccEvMsgData* sm, ccLayer*& msgLayer, int grp, ccEvMessage* eos, int& i)
+{
+    char* m0 = ccKanjiStrSeparate(sm->str, 0);
+    if (!*m0) {
+        m0 = 0;
+    }
+    char* m1 = MessageLineOrNull(sm, 1);
+    char* m2 = MessageLineOrNull(sm, 2);
+
+    do {
+        i = EventPhaseOf(eventMng);
+        if (i >= 4) {
+            i = GameStatus(game);
+            if (i == 2 || i == 3) {
+                while (dtMenu->CheckMenuType() != -1 && dtMenu->CheckMenuType() != 7) {
+                    ccBreathThread(1);
+                }
+                if (dtMenu->menu == -1) {
+                    dtMenu->openReqNum = 7;
+                }
+                ChangeInfoInstant(ccMsg, m0, m1, m2, grp, eos->msg);
+                ccBreathThread(10);
+                while (!ccMsg->Check(0)) {
+                    ccBreathThread(1);
+                }
+                if ((unsigned char)sm->emode == 0) {
+                    ccMsg->Close();
+                    SetExternFlag(dtMenu, 1);
+                }
+            }
+            else {
+                while (ccMenu->CheckMenuType() != -1) {
+                    ccBreathThread(1);
+                }
+                ChangeInfoInstant(ccMsg, m0, m1, m2, grp, eos->msg);
+                ccBreathThread(10);
+                while (!ccMsg->Check(0)) {
+                    ccBreathThread(1);
+                }
+                ccMsg->Close();
+            }
+            ccBreathThread(10);
+        }
+        else {
+            if (sm) {
+                msgLayer = new ccLayer(242, 0);
+                SetFrameOf(msgLayer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
+                ccInitMenuWindow(msgLayer);
+                ccMsg = new ccMessage;
+                ccMsg->layer = msgLayer;
+            }
+            ChangeInfoInstant(ccMsg, m0, m1, m2, grp, eos->msg);
+            for (i = 0; i < 10; i++) {
+                ccBreathThread(1);
+                ccLayer::active = msgLayer;
+                ccMsg->Disp();
+                menuWin->Trans();
+            }
+            while (!ccMsg->Check(0)) {
+                ccBreathThread(1);
+                ccLayer::active = msgLayer;
+                ccMsg->Disp();
+                menuWin->Trans();
+            }
+            if (sm) {
+                for (i = 0; i < 8; i++) {
+                    ccBreathThread(1);
+                    ccLayer::active = msgLayer;
+                    ccMsg->Disp();
+                    menuWin->Trans();
+                }
+                ccBreathThread(2);
+                delete ccMsg;
+                delete menuWin;
+                delete msgLayer;
+            }
+            else {
+                ccBreathThread(1);
+            }
+        }
+    } while (0);
+}
+
+// FAKEMATCH: the extra inline level creates case 9's line objects after case 8's.
+static inline void Wrap9(ccEvMsgData* sm, ccLayer*& msgLayer, int grp, ccEvMessage* eos, int& i)
+{
+    ShowInfo9(sm, msgLayer, grp, eos, i);
+}
+
+#pragma inline_depth(4)
 #ifdef NON_MATCHING
 int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 {
@@ -2589,82 +2765,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
                 sm += eos->msg;
                 ccLayer* msgLayer;
-                char* m0 = ccKanjiStrSeparate(sm->str, 0);
-                if (!*m0) {
-                    m0 = 0;
-                }
-                char* m1 = MessageLineOrNull(sm, 1);
-                char* m2 = MessageLineOrNull(sm, 2);
-                i = EventPhaseOf(eventMng);
-                if (i >= 4) {
-                    i = GameStatus(game);
-                    if (i == 2 || i == 3) {
-                        while (dtMenu->CheckMenuType() != -1 && dtMenu->CheckMenuType() != 7) {
-                            ccBreathThread(1);
-                        }
-                        if (dtMenu->menu == -1) {
-                            dtMenu->openReqNum = 7;
-                        }
-                        ccMsg->ChangeInfo(m0, m1, m2, 0, grp, eos->msg);
-                        ccBreathThread(5);
-                        while (!ccMsg->Check(0)) {
-                            ccBreathThread(1);
-                        }
-                        if ((unsigned char)sm->emode == 0) {
-                            ccMsg->Close();
-                            SetExternFlag(dtMenu, 1);
-                        }
-                    }
-                    else {
-                        while (ccMenu->CheckMenuType() != -1) {
-                            ccBreathThread(1);
-                        }
-                        ccMsg->ChangeInfo(m0, m1, m2, 0, grp, eos->msg);
-                        ccBreathThread(5);
-                        while (!ccMsg->Check(0)) {
-                            ccBreathThread(1);
-                        }
-                        ccMsg->Close();
-                    }
-                    ccBreathThread(10);
-                }
-                else {
-                    if (sm) {
-                        msgLayer = new ccLayer(242, 0);
-                        SetFrameOf(msgLayer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
-                        ccInitMenuWindow(msgLayer);
-                        ccMsg = new ccMessage;
-                        ccMsg->layer = msgLayer;
-                    }
-                    ccMsg->ChangeInfo(m0, m1, m2, 0, grp, eos->msg);
-                    for (i = 0; i < 10; i++) {
-                        ccBreathThread(1);
-                        ccLayer::active = msgLayer;
-                        ccMsg->Disp();
-                        menuWin->Trans();
-                    }
-                    while (!ccMsg->Check(0)) {
-                        ccBreathThread(1);
-                        ccLayer::active = msgLayer;
-                        ccMsg->Disp();
-                        menuWin->Trans();
-                    }
-                    if (sm) {
-                        for (i = 0; i < 8; i++) {
-                            ccBreathThread(1);
-                            ccLayer::active = msgLayer;
-                            ccMsg->Disp();
-                            menuWin->Trans();
-                        }
-                        ccBreathThread(2);
-                        delete ccMsg;
-                        delete menuWin;
-                        delete msgLayer;
-                    }
-                    else {
-                        ccBreathThread(1);
-                    }
-                }
+                ShowInfo8(sm, msgLayer, grp, eos, i);
             }
             break;
         }
@@ -2676,79 +2777,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
                 sm += eos->msg;
                 ccLayer* msgLayer;
-                char* m0 = MessageLineOrNull(sm, 0);
-                char* m1 = MessageLineOrNull(sm, 1);
-                char* m2 = MessageLineOrNull(sm, 2);
-                i = EventPhaseOf(eventMng);
-                if (i >= 4) {
-                    i = GameStatus(game);
-                    if (i == 2 || i == 3) {
-                        while (dtMenu->CheckMenuType() != -1 && dtMenu->CheckMenuType() != 7) {
-                            ccBreathThread(1);
-                        }
-                        if (dtMenu->menu == -1) {
-                            dtMenu->openReqNum = 7;
-                        }
-                        ChangeInfoInstant(ccMsg, m0, m1, m2, grp, eos->msg);
-                        ccBreathThread(10);
-                        while (!ccMsg->Check(0)) {
-                            ccBreathThread(1);
-                        }
-                        if ((unsigned char)sm->emode == 0) {
-                            ccMsg->Close();
-                            SetExternFlag(dtMenu, 1);
-                        }
-                    }
-                    else {
-                        while (ccMenu->CheckMenuType() != -1) {
-                            ccBreathThread(1);
-                        }
-                        ChangeInfoInstant(ccMsg, m0, m1, m2, grp, eos->msg);
-                        ccBreathThread(10);
-                        while (!ccMsg->Check(0)) {
-                            ccBreathThread(1);
-                        }
-                        ccMsg->Close();
-                    }
-                    ccBreathThread(10);
-                }
-                else {
-                    if (sm) {
-                        msgLayer = new ccLayer(242, 0);
-                        SetFrameOf(msgLayer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
-                        ccInitMenuWindow(msgLayer);
-                        ccMsg = new ccMessage;
-                        ccMsg->layer = msgLayer;
-                    }
-                    ChangeInfoInstant(ccMsg, m0, m1, m2, grp, eos->msg);
-                    for (i = 0; i < 10; i++) {
-                        ccBreathThread(1);
-                        ccLayer::active = msgLayer;
-                        ccMsg->Disp();
-                        menuWin->Trans();
-                    }
-                    while (!ccMsg->Check(0)) {
-                        ccBreathThread(1);
-                        ccLayer::active = msgLayer;
-                        ccMsg->Disp();
-                        menuWin->Trans();
-                    }
-                    if (sm) {
-                        for (i = 0; i < 8; i++) {
-                            ccBreathThread(1);
-                            ccLayer::active = msgLayer;
-                            ccMsg->Disp();
-                            menuWin->Trans();
-                        }
-                        ccBreathThread(2);
-                        delete ccMsg;
-                        delete menuWin;
-                        delete msgLayer;
-                    }
-                    else {
-                        ccBreathThread(1);
-                    }
-                }
+                Wrap9(sm, msgLayer, grp, eos, i);
             }
             break;
         }
@@ -5927,6 +5956,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 #else
 INCLUDE_ASM("asm/main/nonmatchings/source/evmng", Execute__7ccEventFRPsiii);
 #endif
+#pragma inline_depth(smart)
 
 void ccEvent::MenuBan()
 {
