@@ -163,28 +163,30 @@ void sceVu0Normalize(float v0[4], float v1[4])
 INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0Normalize);
 #endif
 
-#ifdef NON_MATCHING
 void sceVu0TransposeMatrix(float m0[4][4], float m1[4][4])
 {
-    u_long128* out = (u_long128*)m0;
-    const u_long128* in = (const u_long128*)m1;
-    u_long128 a = in[0];
-    u_long128 b = in[1];
-    u_long128 c = in[2];
-    u_long128 d = in[3];
-    u_long128 low0 = vu_pextlw(b, a);
-    u_long128 high0 = vu_pextuw(b, a);
-    u_long128 low1 = vu_pextlw(d, c);
-    u_long128 high1 = vu_pextuw(d, c);
-
-    out[0] = vu_pcpyld(low1, low0);
-    out[1] = vu_pcpyud(low0, low1);
-    out[2] = vu_pcpyld(high1, high0);
-    out[3] = vu_pcpyud(high0, high1);
+    __asm__ __volatile__(
+        "lq $8,0x0(%1)\n\t"
+        "lq $9,0x10(%1)\n\t"
+        "lq $10,0x20(%1)\n\t"
+        "lq $11,0x30(%1)\n\t"
+        "pextlw $12,$9,$8\n\t"
+        "pextuw $13,$9,$8\n\t"
+        "pextlw $14,$11,$10\n\t"
+        "pextuw $15,$11,$10\n\t"
+        "pcpyld $8,$14,$12\n\t"
+        "pcpyud $9,$12,$14\n\t"
+        "pcpyld $10,$15,$13\n\t"
+        "pcpyud $11,$13,$15\n\t"
+        "sq $8,0x0(%0)\n\t"
+        "sq $9,0x10(%0)\n\t"
+        "sq $10,0x20(%0)\n\t"
+        "sq $11,0x30(%0)"
+        :
+        : "r"(m0), "r"(m1)
+        : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0TransposeMatrix);
-#endif
 
 #ifdef NON_MATCHING
 // Rigid affine inverse: transpose the orthonormal basis and negate its translation.
@@ -290,55 +292,46 @@ void sceVu0ScaleVector(float v0[4], float v1[4], float t)
     VU_STORE(6, v0, 0);
 }
 
-#ifdef NON_MATCHING
 void sceVu0TransMatrix(float m0[4][4], float m1[4][4], float tv[4])
 {
-    u_long128* out = (u_long128*)m0;
-    const u_long128* in = (const u_long128*)m1;
-    u_long128 a, b, c;
-
-    VU_LOAD(4, tv, 0);
-    VU_LOAD(5, m1, 48);
-    a = in[0];
-    b = in[1];
-    c = in[2];
-    VU_OP("vadd.xyz $vf5,$vf5,$vf4");
-    out[0] = a;
-    out[1] = b;
-    out[2] = c;
-    VU_STORE(5, m0, 48);
+    __asm__ __volatile__(
+        "lqc2 $vf4,0x0(%2)\n\t"
+        "lqc2 $vf5,0x30(%1)\n\t"
+        "lq $7,0x0(%1)\n\t"
+        "lq $8,0x10(%1)\n\t"
+        "lq $9,0x20(%1)\n\t"
+        "vadd.xyz $vf5,$vf5,$vf4\n\t"
+        "sq $7,0x0(%0)\n\t"
+        "sq $8,0x10(%0)\n\t"
+        "sq $9,0x20(%0)\n\t"
+        "sqc2 $vf5,0x30(%0)"
+        :
+        : "r"(m0), "r"(m1), "r"(tv)
+        : "$7", "$8", "$9", "memory"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0TransMatrix);
-#endif
 
-#ifdef NON_MATCHING
 void sceVu0CopyVector(float v0[4], float v1[4])
 {
-    *(u_long128*)v0 = *(const u_long128*)v1;
+    __asm__ __volatile__("lq $6,0(%1)\n\tsq $6,0(%0)" : : "r"(v0), "r"(v1) : "$6", "memory");
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0CopyVector);
-#endif
 
-#ifdef NON_MATCHING
 void sceVu0CopyMatrix(float m0[4][4], float m1[4][4])
 {
-    u_long128* out = (u_long128*)m0;
-    const u_long128* in = (const u_long128*)m1;
-    u_long128 a = in[0];
-    u_long128 b = in[1];
-    u_long128 c = in[2];
-    u_long128 d = in[3];
-
-    out[0] = a;
-    out[1] = b;
-    out[2] = c;
-    out[3] = d;
+    __asm__ __volatile__(
+        "lq $6,0x0(%1)\n\t"
+        "lq $7,0x10(%1)\n\t"
+        "lq $8,0x20(%1)\n\t"
+        "lq $9,0x30(%1)\n\t"
+        "sq $6,0x0(%0)\n\t"
+        "sq $7,0x10(%0)\n\t"
+        "sq $8,0x20(%0)\n\t"
+        "sq $9,0x30(%0)"
+        :
+        : "r"(m0), "r"(m1)
+        : "$6", "$7", "$8", "$9", "memory"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0CopyMatrix);
-#endif
 
 void sceVu0FTOI4Vector(int v0[4], float v1[4])
 {
@@ -763,13 +756,13 @@ void sceVu0ScaleVectorXYZ(float v0[4], float v1[4], float t)
     VU_STORE(4, v0, 0);
 }
 
-#ifdef NON_MATCHING
 int sceVu0ClipScreen(float v0[4])
 {
-    unsigned long long bounds = 0x4580000045800000ULL;
+    unsigned long long bounds;
     unsigned int status;
 
     VU_OP("vsub.xyzw $vf4,$vf0,$vf0");
+    bounds = 0x4580000045800000ULL;
     VU_LOAD(7, v0, 0);
     VU_SET(6, bounds);
     VU_OP("ctc2 $0,$16");
@@ -783,17 +776,14 @@ int sceVu0ClipScreen(float v0[4])
     __asm__ volatile("cfc2 %0,$16" : "=r"(status));
     return status & 0xC0;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0ClipScreen);
-#endif
 
-#ifdef NON_MATCHING
 int sceVu0ClipScreen3(float v0[4], float v1[4], float v2[4])
 {
-    unsigned long long bounds = 0x4580000045800000ULL;
+    unsigned long long bounds;
     unsigned int status;
 
     VU_OP("vsub.xyzw $vf4,$vf0,$vf0");
+    bounds = 0x4580000045800000ULL;
     VU_LOAD(6, v0, 0);
     VU_LOAD(8, v1, 0);
     VU_LOAD(9, v2, 0);
@@ -813,9 +803,6 @@ int sceVu0ClipScreen3(float v0[4], float v1[4], float v2[4])
     __asm__ volatile("cfc2 %0,$16" : "=r"(status));
     return status & 0xC0;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0ClipScreen3);
-#endif
 
 #ifdef NON_MATCHING
 int sceVu0ClipAll(float minv[4], float maxv[4], float ms[4][4], float vm[][4], int n)

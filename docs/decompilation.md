@@ -2203,8 +2203,14 @@ private scope and 16-byte alignment. Their 48 bytes match retail. The
 reset uses volatile VIF0 registers, the COP2 reset primitive, and aligned
 FIFO writes. The C object owns both tables in its `.data`.
 
-The unit links as a partial C unit: the 25 exact functions come from C and
-the other 17 keep fallbacks. The handwritten `sceVu0RotMatrixX`, `Y` and `Z`
+The unit links as a partial C unit: 31 exact functions come from C and the
+other 11 keep fallbacks. The vector and matrix copies, the translation and
+the transpose hold their quadwords in the fixed registers retail uses (`$6`
+through `$15`), as SDK inline-assembly blocks do. The clip tests assign their
+packed bound after the first `vsub`, which places GCC's constant sequence
+where retail has it. `sceVu0Normalize` differs only in `vsqrt`'s encoding: the
+2.96 assembler sets bit 21 and the 2.9 assemblers do not, while the unit's
+other functions need 2.96. The handwritten `sceVu0RotMatrixX`, `Y` and `Z`
 each have an alternate entry point (`alabel`) that their own first block
 jumps to; the fallback transplant leaves that symbol in the wrong section, so
 these three link as standalone assembly objects between two function groups
