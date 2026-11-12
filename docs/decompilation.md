@@ -1575,14 +1575,15 @@ small data for overlay units would hold overlay addresses as numbers.
 word that retail does not relocate takes `MIPS_NONE` instead: short strings,
 colors, and TLB entries can read as addresses.
 
+On head `56f73599`, padding main or GCMN by 0x100 and relinking moves all but 12 of the
+125,833 retail relocation sites with their targets, and MWLD receives no fixed address
+inside the images (21 constants and VU addresses remain).
+
 Remaining work:
 
-- Sixteen pointers in main's assembly-owned small data (`world`, `menu`, `area04`,
-  `area06`) refer to their GCMN unit's own literals. They bind once the unit owns
-  that data, as `dungeon` does through `INCLUDE_RODATA`.
-- Six of sndlib's fallback literals share their name with another literal
-  (`lit2810` and `lit2810_3744D0`), so they stay file-local and its data table
-  binds to them by address.
+- Twelve pointers in main's assembly-owned small data for `world` (`BaseMesh_*`, `mapmsg`)
+  refer to literals of GCMN's `world` object. They bind once the unit owns that data, as
+  `dungeon` does through `INCLUDE_RODATA`.
 - The VU1 entry points (`D_0` to `D_3208`) are addresses in VU memory from Splat.
   Retail names them (`mc_SetMatrix`, `mc0_CheckBoundingBox`, ...); they move only
   with the microprogram, which is linked as data.
