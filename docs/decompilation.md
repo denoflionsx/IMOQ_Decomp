@@ -2287,8 +2287,9 @@ order. The exception declarations restore `_MSLstring` and its nested
 allocating the reference count throws. These are partial declarations of
 the methods used here, not a replacement public MSL implementation.
 
-Optimization level 4 and `inline_depth(4)` reproduce all four methods with MWCC 3.0.1,
-and the unit links from C++ with no fallbacks. Insertion's reference-counted
+With the labeled assembly below, optimization level 4 and `inline_depth(4)`
+reproduce all four methods with MWCC 3.0.1, without assembly fallbacks.
+Insertion's reference-counted
 constructor's `try` covers the pointer test, and inline MSL-style `copy_backward`,
 `fill_n` and `copy` helpers give retail's loop shapes. `length_error`'s destructor is an
 inline virtual like `logic_error`'s; MWCC emits both after the explicit instantiation,
@@ -2310,8 +2311,8 @@ and the 2003-2006 betas differ throughout; none emits retail's `beqzl` there. 2.
 2.4 emit one branch-likely, but on the capacity loop's compare, and their code generator
 differs systematically: they copy registers with `paddub` and save `ra` with `sq`, where
 retail's destructors use `move` and `sd` exactly as 3.0 and 3.0.1 do. No flag or
-optimization level tried with 2.4 brings the destructors closer than 11 lines. The
-library's compiler is therefore a 3.0-family build that is not publicly available.
+optimization level tried with 2.4 brings the destructors closer than 11 lines.
+A different 3.0-family compiler build remains likely; the survey does not identify it.
 
 The unit's data stays assembly-owned, RTTI records included. Insertion's two literals,
 the length-error message and the throw's type list, bind to retail's `@5005` and `@5006`
@@ -2324,18 +2325,6 @@ facet id has an empty inline constructor, so `__sinit_iostream.cpp` only sets th
 template guard. `wchar_type` gives the DWARF's `ctype<w>` mangling. Retail dead-stripped
 the unreferenced id (the DWARF records it, the symbol table does not), so the guard's
 `.sbss` stays assembly: the `-nodead` link would keep the compiled id ahead of it.
-
-The linked methods use the default exception and RTTI settings. Exception
-support is enabled only for the insertion draft, whose reference-counted
-constructor retains its allocation-failure cleanup. The matched methods need
-only references to the assembly-owned vtables;
-unused compiler vtables are discarded. The insertion draft still emits its
-throw hierarchy. Its two literals stay
-in the original assembly-linked rodata block. Configuration respects that
-ownership when extracting fallbacks and selecting compiled sections, so
-mwccgap does not duplicate them in the function fallback. The link's existing
-symbol-name map resolves the fallback's assembler-safe template spelling for C++ callers.
-The native initializer, its guard, and all unit data remain assembly-owned.
 
 `sdk/_initSeqAgain.c` reconstructs all nineteen MPEG sequence, reset,
 error, and DMA helpers from typed m2c. The partial decoder records cover
@@ -4545,10 +4534,10 @@ buffer as in retail.
 
 ### Event manager integration
 
-`source/evmng.cpp` reconstructs all 51 native bodies, including the event
-condition reader and the 166-command execution loop. Its partial integration
-links all 51 functions as exact source, without assembly fallbacks. The inline helpers called inferred below are
-absent from the retail records; their names are ours.
+`source/evmng.cpp` links all 51 functions from source, including the event
+condition reader and the 166-command execution loop, without assembly fallbacks.
+The inline helpers called inferred below are absent from the retail records;
+their names are ours. Labeled `FAKEMATCH` constructs remain provisional.
 
 `DispInfo` differed only in the order of its frame arguments, which follows
 the uninitialized call byte of each float-constant node. Forcing two bytes
@@ -4798,8 +4787,9 @@ jumps to the shared thread cleanup. Its frame setup uses the BBS forwarding
 pattern, and its inferred `MessageNameOf` accessor preserves the native
 message-name load position.
 
-The command executor, `Execute`, links from source. Its registry searches read characters through an inferred
-`RegistryCharOf(&ccSpcManager, i)` accessor, which merges `ch` into the inline's
+The command executor, `Execute`, links from source. Its registry searches read
+characters through an inferred `RegistryCharOf(&ccSpcManager, i)` accessor,
+which merges `ch` into the inline's
 low-numbered result node and gives retail's `i`/`ch`/`eos` coloring; party, save-data,
 menu and AI stores go through small setters as their matched callers do. Retail
 records no `m0`-`m2` in cases 8 and 9, and its stack homes follow inline creation
@@ -4807,10 +4797,10 @@ order, so their displays are inlines (`ShowInfo8`, and `ShowInfo9` one level dee
 through a labeled `FAKEMATCH` wrapper) under `inline_depth(4)`. `FlashScreen` takes its
 height as a parameter, which gives `EntryFlash`'s argument scheduling, and message
 changes go through an inferred `ChangeMessage` forwarder. The frame-setting calls in
-cases 6 and 9 and `DispInfo` after the executor need labeled no-code arena padding
-(`FAKEMATCH`) for their float-argument order; case 9's needs a 0x3518-byte shift,
-the only fitting position within the arena's first 0x20000 bytes. Its draft restores the shared saved-state, marker, registry, and
-character accessors used by matched siblings. It and the camera read party
+cases 6 and 9 and `DispInfo` after the executor use labeled no-code arena padding
+(`FAKEMATCH`) for their float-argument order. The executor uses the shared
+saved-state, marker, registry, and character accessors used by matched siblings.
+It and the camera read party
 characters through the matched common-code `PartyMemberOf` reader, whose
 inline boundary preserves the direct load into a saved register when a
 movement command uses a negative member reference. Field and dungeon marker
@@ -4866,10 +4856,10 @@ level-test form used by `CheckOpen`. This has the same signed boundary as
 `lv >= 2`, but the two forms can allocate different registers in MWCC even
 when their branch instructions agree.
 
-Apart from the six provisional `m0`/`m1`/`m2` line caches, whose lifetimes and
-stack slots still require reconstruction, all 359 local names, types, and
-declaration order agree with retail. The root `i` serves the message commands,
-party removal, call-mask clearing, party saving, the SPC color set and clear
+All 359 recorded caller locals retain their names, types, and declaration order.
+The six inferred `m0`/`m1`/`m2` line caches live inside `ShowInfo8` and `ShowInfo9`;
+their matching constraints are described above. The root `i` serves the message
+commands, party removal, call-mask clearing, party saving, the SPC color set and clear
 commands, and the registry and target-deletion searches; all-party loops use
 `j`. Message commands also reuse the root `ret` and preserve the recorded
 desktop-menu type and request caches, and book-camera messages reuse `sm` for
@@ -4907,7 +4897,3 @@ character pointer and declares its parameter object before reading the script
 record. Retail's executor debug information flattens its locals into one
 lexical block, so declaration ordering alone does not establish the remaining
 camera case scopes.
-
-The executor's fixed objects and `0x540`-byte frame match retail. The info-message
-line caches and marker pointer still occupy different spill slots; recover their
-inline lifetimes before changing fixed layouts.
