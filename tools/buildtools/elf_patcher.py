@@ -236,7 +236,7 @@ def function_sections(elf):
             and isinstance(symbol['st_shndx'], int) and elf.get_section(symbol['st_shndx']).name == '.text'}
 
 
-def discard_unkept(data, keep):
+def discard_unkept(data, keep, keep_ctors=False):
     """Discard unowned definitions, their unused literals, and catalog entries for the -nodead link."""
     elf = read_elf(data)
     sections = list(elf.iter_sections())
@@ -260,7 +260,7 @@ def discard_unkept(data, keep):
         if section['sh_type'] != 'SHT_REL' or section['sh_info'] in drop:
             continue
         source = sections[section['sh_info']]
-        if not source['sh_flags'] & 2 or source.name == '.ctor':
+        if not source['sh_flags'] & 2 or (source.name == '.ctor' and not keep_ctors):
             continue
         required.update(r['r_info_sym'] for r in section.iter_relocations())
     for index, (offset, symbol) in enumerate(symbols(elf)):
@@ -396,6 +396,7 @@ def main():
     parser.add_argument('--keep-symbols', type=Path, required=True)
     parser.add_argument('--order', type=Path, help='function order for units the layout places out of compiler order')
     parser.add_argument('--named-text', action='store_true', help='name retained function sections for explicit layout selection')
+    parser.add_argument('--keep-ctors', action='store_true', help='retain the initializer pointer table explicitly selected by the layout')
     parser.add_argument('--literals', type=Path, help='retail values of shared fallback literals')
     parser.add_argument('source', type=Path)
     parser.add_argument('output', type=Path)
@@ -405,7 +406,7 @@ def main():
     if args.order:
         reorder_functions(data, args.order.read_text().split())
     gone = extern_sections(data, args.extern_section)
-    discard_unkept(data, set(args.keep_symbols.read_text().split()))
+    discard_unkept(data, set(args.keep_symbols.read_text().split()), args.keep_ctors)
     literals = {}
     if args.literals:
         literals = {name: bytes.fromhex(value) for name, value in
@@ -418,7 +419,7 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes(data)
     arguments = [argument for name in sorted(bound) for argument in ('--localize-symbol', name)]
-    for section in [*gone, '.discard', '.ctor', '.debug', '.line', '.mdebug', '.mdebug.eabi64']:
+    for section in [*gone, '.discard', *([] if args.keep_ctors else ['.ctor']), '.debug', '.line', '.mdebug', '.mdebug.eabi64']:
         arguments += ['--remove-section', section, '--remove-section', '.rel' + section]
     keep_local = set(args.keep_local_names.read_text().splitlines())
     exported_data = set(args.globalize_names.read_text().splitlines()) - keep_local
