@@ -3,7 +3,6 @@
 #define SDMNG_IMPL
 #define CCCHAR_CHECK_LEVEL_UP
 #define CCSAVEDATA_MAIL
-#define CCSCFADE_DEFAULT_HEIGHT
 
 #include "include_asm.h"
 #include <math.h>
@@ -682,10 +681,11 @@ inline char* MessageLineOrNull(ccEvMsgData* msg, int n)
     return s;
 }
 
-// Shared full-screen flash from matched boss-effect code; the name is inferred.
-inline void FlashScreen(int time, int color)
+// Full-screen flash; the name is inferred. Passing the height through a parameter
+// gives the retail EntryFlash argument scheduling.
+inline void FlashScreen(int time, int color, float h = 384.0f)
 {
-    scFadeDef->EntryFlash(time, color, 0.0f, 0.0f, 512.0f);
+    scFadeDef->EntryFlash(time, color, 0.0f, 0.0f, 512.0f, h);
 }
 
 // Inferred indexed counterpart of the matched ChangeEpitaph inline.
@@ -5504,7 +5504,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                             col = 0xff;
                             break;
                         case 5:
-                            scFadeDef->EntryFlash(20, 0x80ffffff, 0.0f, 0.0f, 512.0f, 384.0f);
+                            FlashScreen(20, 0x80ffffff);
                             ch->affectColorFix = 0;
                             ch->affectColor = 0;
                             ch->affectColorRate = 0;
