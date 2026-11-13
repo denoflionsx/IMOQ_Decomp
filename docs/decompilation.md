@@ -156,6 +156,11 @@ sits two bytes past the six-byte `DamActuTbl` that precedes it. MWCC gives such 
 object its natural alignment, so the ELF adapter raises `.sdata` sections to four when
 it prepares the link copy.
 
+`sdk/libc/impure.c` and `sdk/libc/ctype.c` hold only data. EE GCC still defines `gcc2_compiled.` in their
+empty `.text`, which the linker cannot place, so the ELF adapter removes an empty `.text` from the link copy.
+Retail pads `impure_data` and `_impure_ptr` (0x2F4 bytes, eight-byte aligned) to 0x2F8 ahead of the four-byte
+`__mb_cur_max`; the assembler here does not pad sections, so a `pad` entry records the gap.
+
 The GCMN relocation overrides reproduce retail ELF records for
 `elgSkillTbl[elgType - 1]`. Its negative addend falls inside the preceding jump
 table; retaining the array symbol lets the two tables relocate independently.

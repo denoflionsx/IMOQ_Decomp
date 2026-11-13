@@ -337,8 +337,10 @@ segments:
   - [0x1fa930, data, sdk/libcdvd/sceCdStInit]
   - [0x1fa948, .data, sdk/libpad/_send_to_iop]
   - [0x1fa980, .data, sdk/libmc/sceMcInit]
-  - [0x1fa998, data, sdk/libc/impure]
-  - [0x1fac90, data, sdk/libc/locale_globals]
+  - {start: 0x1fa998, type: data, name: sdk/libc/impure, linker_entry: false}
+  - {start: auto, type: o, name: src/sdk/libc/impure.c, section: .data, linker_section_order: .data}
+  - [0x1fac8c, pad, pad_1FAC8C]
+  - [0x1fac90, .data, sdk/libc/_setlocale_r]
   - [0x1fac98, .data, sdk/libc/malloc_extend_top]
   - [0x1fb0f0, .data, sdk/libc/__malloc_lock]
   - [0x1fb100, .data, system/libcc3d]
@@ -441,9 +443,11 @@ segments:
   - [0x24a408, .rodata, sdk/libcdvd/sceCdStInit]
   - [0x24a528, .rodata, sdk/libpad/_send_to_iop]
   - [0x24a680, .rodata, sdk/libmc/sceMcInit]
-  - [0x24a708, rodata, sdk/libc/ctype]
+  - {start: 0x24a708, type: rodata, name: sdk/libc/ctype, linker_entry: false}
+  - {start: auto, type: o, name: src/sdk/libc/ctype.c, section: .rodata, linker_section_order: .rodata}
   - [0x24a810, .rodata, sdk/libc/quorem]
-  - [0x24a868, rodata, sdk/libc/impure]
+  - {start: 0x24a868, type: rodata, name: sdk/libc/impure, linker_entry: false}
+  - {start: auto, type: o, name: src/sdk/libc/impure.c, section: .rodata, linker_section_order: .rodata}
   - [0x24a870, .rodata, sdk/libc/_setlocale_r]
   - [0x24a8b8, .rodata, sdk/libc/_Balloc]
   - [0x24a9e0, .rodata, sdk/libc/__sprint]

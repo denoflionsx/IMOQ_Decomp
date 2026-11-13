@@ -2,6 +2,8 @@
 #include "string.h"
 #include "newlib_reent.h"
 
+int __mb_cur_max = 1;
+
 static const struct lconv lconv = {
     ".", "", "", "", "", "", "", "", "", "",
     127, 127, 127, 127, 127, 127, 127, 127
