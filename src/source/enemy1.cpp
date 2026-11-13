@@ -321,8 +321,6 @@ void ccEnemy1::action()
         enum {
             zzE1_2 = 1
         };
-        {
-        }
 
 #pragma stale_hascall(0, 1, 0, 1)
         actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.06f, 1.0f);

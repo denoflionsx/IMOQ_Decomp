@@ -3430,8 +3430,6 @@ void ccBossEffCinemaFade::Draw()
     case 1:
         flg = 1;
 
-        do {
-        } while (0);
 #pragma stale_hascall(0, 0, 1)
         scfade[0].EntryFlash(flg, Color, 0.0f, CinemaData.TopY, 512.0f, CinemaHight);
         scfade[1].EntryFlash(flg, Color, 0.0f, CinemaData.BotY, 512.0f, CinemaHight);
@@ -3977,9 +3975,6 @@ void ccBossEffIceBreak::Draw()
     switch (m_proccess) {
     case 0:
 
-        {
-        }
-
 #pragma stale_hascall(0, 0, 1, 0, 1)
         scFadeDef->EntryFlash(60, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
         m_count = 0;
@@ -4003,9 +3998,6 @@ void ccBossEffIceBreak::Draw()
 
             sceVu0CopyVector(tpos, m_tPos);
             m_proccess++;
-
-            {
-            }
 
 #pragma stale_hascall(0, 0, 1, 0, 1)
             scFadeDef->EntryFlash(30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);

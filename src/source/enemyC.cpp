@@ -275,12 +275,6 @@ void ccEnemyC::moveEC()
     switch (actNum) {
     case 0:
         if (targetFlag) {
-            struct zzS5_0 {
-                int a;
-            };
-            struct zzS5_1 {
-                int a;
-            };
 #pragma stale_hascall(0, 0, 1, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -293,9 +287,6 @@ void ccEnemyC::moveEC()
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
-        struct zzS4_0 {
-            int a;
-        };
 #pragma stale_hascall(0, 0, 0, 1)
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
@@ -326,20 +317,11 @@ void ccEnemyC::moveEC()
         enum {
             zzE2_4 = 1
         };
-        struct zzS2_5 {
-            int a;
-        };
-        struct zzS2_6 {
-            int a;
-        };
 #pragma stale_hascall(0, 0, 1, 1)
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
         if (targetFlag) {
-            struct zzS1_0 {
-                int a;
-            };
 #pragma stale_hascall(0, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
         }
@@ -518,15 +500,6 @@ void ccEnemyC::moveECS()
             };
             enum {
                 zzE3_48 = 1
-            };
-            struct zzS3_49 {
-                int a;
-            };
-            struct zzS3_50 {
-                int a;
-            };
-            struct zzS3_51 {
-                int a;
             };
 #pragma stale_hascall(0, 0, 1, 1)
             actSlide(targetDirc, 0.03f, 0.0f, 0.06f, 0.0f);

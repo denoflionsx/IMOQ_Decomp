@@ -199,7 +199,6 @@ void ccEnemyF::think()
 // FAKEMATCH: arena
 inline void FollowChase(ccEnemyF* e)
 {
-    int dummy;
 
 #pragma stale_hascall(0, 0, 1)
     e->actFollow(e->targetDirc, 0.03f, e->maxSpd, 0.02f, 1.5f);
@@ -207,24 +206,20 @@ inline void FollowChase(ccEnemyF* e)
 
 inline void FollowHome(ccEnemyF* e)
 {
-    (void)0;
-    (void)0;
 #pragma stale_hascall(0, 1, 1, 1)
     e->actFollow(e->baseDirc, 0.01f, 0.6f * e->maxSpd, 0.06f, 0.0f);
 }
 
 inline void FollowWait(ccEnemyF* e)
 {
-    (void)0;
 #pragma stale_hascall(0, 0, 0, 1)
     e->actFollow(e->targetDirc, 0.08f, 0.0f, 0.2f, 0.0f);
 }
 
 inline void FollowLunge(ccEnemyF* e)
 {
-    (void)0;
+    // FAKEMATCH
     {
-        int dummy;
     }
 
 #pragma stale_hascall(1, 0, 0, 1)
@@ -233,9 +228,6 @@ inline void FollowLunge(ccEnemyF* e)
 
 inline void FollowTarget(ccEnemyF* e)
 {
-    (void)0;
-    (void)0;
-    (void)0;
 #pragma stale_hascall(0, 0, 1, 1)
     e->actFollow(e->targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
 }
@@ -257,12 +249,6 @@ void ccEnemyF::action()
         break;
     case 2:
         if (actCnt == 0) {
-
-            if (0) {
-            }
-
-            if (0) {
-            }
 
             anmNum = 7;
         }

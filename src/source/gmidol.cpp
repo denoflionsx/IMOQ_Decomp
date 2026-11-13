@@ -190,10 +190,6 @@ unsigned char ccGimIdol::main()
             }
 
             if (actCnt > 100 && !(actCnt & 1)) {
-                int zz1;
-                struct zzS {
-                    int a;
-                };
 #pragma stale_hascall(0, 1)
                 IdolDust(this, 4.0f, 100.0f);
             }

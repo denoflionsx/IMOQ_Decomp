@@ -231,9 +231,6 @@ void ccEnemyK::action()
         }
 
         if (targetFlag) {
-            struct zzS2_0 {
-                int a;
-            };
             typedef int zzT2_1;
 #pragma stale_hascall(0, 1, 1)
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
@@ -309,15 +306,6 @@ void ccEnemyK::action()
                     };
                     enum {
                         zzE0_8 = 1
-                    };
-                    struct zzS0_9 {
-                        int a;
-                    };
-                    struct zzS0_10 {
-                        int a;
-                    };
-                    struct zzS0_11 {
-                        int a;
                     };
 #pragma stale_hascall(0, 0, 1, 1)
                     actFollow(targetDirc, 0.08f, 40.0f, 0.3f, 0.0f);

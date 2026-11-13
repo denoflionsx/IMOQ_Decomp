@@ -209,8 +209,6 @@ void ccThBBSCtrl::Init(ccThToppageCtrl* tc)
     enum {
         zzEq_3 = 1
     };
-    {
-    }
 
 #pragma stale_hascall(0, 0, 1, 0, 1, 0, 1)
     SetFrameOf(m_lpLayer, 0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 0.85714287f);

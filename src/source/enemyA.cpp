@@ -400,23 +400,12 @@ void ccEnemyA::action()
             anmNum = 7;
         }
 
-        struct zzS3_0 {
-            int a;
-        };
-        struct zzS3_1 {
-            int a;
-        };
 #pragma stale_hascall(0, 1)
         actFollow(baseDirc, 0.01f, 0.6f * maxSpd, 0.06f, 0.0f);
         break;
     case 5:
         if (targetFlag) {
-            {
-            }
 
-            struct zzS2_0 {
-                int a;
-            };
 #pragma stale_hascall(0, 0, 0, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -436,12 +425,6 @@ void ccEnemyA::action()
         }
 
         if (targetFlag) {
-            struct zzS1_0 {
-                int a;
-            };
-            struct zzS1_1 {
-                int a;
-            };
 #pragma stale_hascall(0, 0, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }

@@ -395,21 +395,12 @@ inline void SetWorldPos(ccCoord* c, float* p)
 // FAKEMATCH: arena
 inline void FlashIn()
 {
-    int dummy;
-
-    if (0) {
-    }
 
     scFadeDef->EntryFlash2(30, 30, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
 }
 
 inline void HoldDist(ccGimEtc* g)
 {
-    if (0) {
-    }
-
-    if (0) {
-    }
 
 #pragma stale_hascall(0, 0, 1)
     ccSetDist(&g->pos[2], 150.0f, 0.1f);
@@ -417,7 +408,6 @@ inline void HoldDist(ccGimEtc* g)
 
 inline void FlashOut()
 {
-    int dummy;
 
 #pragma stale_hascall(0, 0, 1, 0, 1)
     scFadeDef->EntryFlash(10, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
@@ -430,19 +420,13 @@ inline void ShrinkScale(float* s)
 
 inline void DustRing(float* p)
 {
-    {
-    }
 
-    (void)0;
-    (void)0;
 #pragma stale_hascall(0, 1)
     ccEnemyEffDustRing(p, 3.0f, 30.0f, 4, 35, 110);
 }
 
 inline void LowerWindow(ccGimEtc* g)
 {
-    {
-    }
 
 #pragma stale_hascall(0, 1)
     ccSetDist(&g->windowOfs, 0.0f, 0.01f);
@@ -450,8 +434,6 @@ inline void LowerWindow(ccGimEtc* g)
 
 inline void RaiseWindow(ccGimEtc* g)
 {
-    {
-    }
 
 #pragma stale_hascall(0, 1)
     ccSetDist(&g->windowOfs, 150.0f, 0.04f);

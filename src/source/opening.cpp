@@ -761,14 +761,6 @@ void ccOpening_Control::Init()
     saveSys->StartReq(1);
     m_Layer = new ccLayer(0x82, 0);
 
-    if (0) {
-        m_A_ICO = new ccAnm[5];
-    }
-
-    if (0) {
-        saveSys->StartReq(1);
-    }
-
 #pragma stale_hascall(0, 1, 1, 1, 1, 1)
     SetFrameOf(m_Layer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
     m_Cur = new ccMask(10, 0);

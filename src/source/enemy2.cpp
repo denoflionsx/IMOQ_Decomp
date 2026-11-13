@@ -259,21 +259,13 @@ void ccEnemy2::moveE2()
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
-        struct zzS4_0 {
-            int a;
-        };
         typedef int zzT4_1;
 #pragma stale_hascall(0, 0, 1, 1)
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
         if (targetFlag) {
-            {
-            }
 
-            struct zzS3_0 {
-                int a;
-            };
 #pragma stale_hascall(0, 1)
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
@@ -303,12 +295,6 @@ void ccEnemy2::moveE2()
         }
         break;
     case 4:
-        struct zzS2_0 {
-            int a;
-        };
-        struct zzS2_1 {
-            int a;
-        };
         typedef int zzT2_2;
 #pragma stale_hascall(0, 1, 1)
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
@@ -366,19 +352,10 @@ void ccEnemy2::moveE2()
             enum {
                 zzE1_16 = 1
             };
-            struct zzS1_17 {
-                int a;
-            };
-            struct zzS1_18 {
-                int a;
-            };
 #pragma stale_hascall(1, 0, 0, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
         }
         else {
-            struct zzS0_0 {
-                int a;
-            };
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;

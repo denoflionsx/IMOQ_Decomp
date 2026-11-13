@@ -141,9 +141,6 @@ EVENTAREA02::~EVENTAREA02()
 inline void SetBlock0Fog()
 {
 
-    if (0) {
-    }
-
     cc3d->SetFog(250.0f, 7800.0f, 0.0f, 90.0f, 0x323232);
 }
 

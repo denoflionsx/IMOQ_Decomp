@@ -8711,9 +8711,6 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
 
-            if (0) {
-            }
-
 #pragma stale_hascall(0, 1)
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv((ccAnmOption)1);

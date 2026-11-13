@@ -467,7 +467,6 @@ void ccEnemyG::moveEG()
         break;
     case 5:
         if (targetFlag) {
-            (void)0;
             actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -516,8 +515,6 @@ void ccEnemyG::moveEGG()
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
-        (void)0;
-        (void)0;
         switch (eneType) {
         case 5:
         default:
@@ -527,8 +524,6 @@ void ccEnemyG::moveEGG()
 #pragma stale_hascall(0, 1, 0, 1)
             actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.03f, 0.6f);
 
-            if (0) {
-            }
             break;
         }
         break;
@@ -564,8 +559,6 @@ void ccEnemyG::moveEGG()
 
             ls = 0.7f;
 
-            (void)0;
-            (void)0;
             break;
         }
 
@@ -1080,9 +1073,6 @@ void ccEnemyG::moveGold()
     case 0:
         if (targetFlag) {
 
-            (void)0;
-            (void)0;
-            (void)0;
 #pragma stale_hascall(0, 1, 1)
             actFollow(targetDirc, 0.125f, 0.0f, 0.2f, 1.0f);
         }
@@ -1100,9 +1090,6 @@ void ccEnemyG::moveGold()
     case 3:
         if (targetFlag) {
 
-            (void)0;
-            (void)0;
-            (void)0;
 #pragma stale_hascall(0, 0, 1)
             actFollow(targetDirc, 0.0625f, maxSpd, 0.03f, 1.0f);
         }
@@ -1157,7 +1144,6 @@ void ccEnemyG::moveGold()
         break;
     case 5:
         if (targetFlag) {
-            (void)0;
             actFollow(targetDirc, 0.125f, 0.0f, 0.05f, 1.0f);
         }
         else {

@@ -91,9 +91,6 @@ int SaveData_control::MainSaveData_control()
 void SaveData_control::SetData(ccStream* ccsc, ccLayer* TempLay)
 {
 
-    {
-    }
-
     enum KnobE {
         KNOB
     };

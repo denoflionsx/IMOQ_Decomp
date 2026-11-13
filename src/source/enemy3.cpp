@@ -214,12 +214,6 @@ void ccEnemy3::moveE3()
     switch (actNum) {
     case 0:
         if (targetFlag) {
-            struct zzS5_0 {
-                int a;
-            };
-            struct zzS5_1 {
-                int a;
-            };
 #pragma stale_hascall(0, 0, 1, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -247,26 +241,11 @@ void ccEnemy3::moveE3()
         enum {
             zzE4_4 = 1
         };
-        struct zzS4_5 {
-            int a;
-        };
-        struct zzS4_6 {
-            int a;
-        };
-        struct zzS4_7 {
-            int a;
-        };
-        struct zzS4_8 {
-            int a;
-        };
 #pragma stale_hascall(0, 0, 1, 1)
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
         if (targetFlag) {
-            struct zzS3_0 {
-                int a;
-            };
             typedef int zzT3_1;
 #pragma stale_hascall(0, 1)
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
@@ -345,17 +324,11 @@ void ccEnemy3::moveE3()
         enum {
             zzE2_22 = 1
         };
-        struct zzS2_23 {
-            int a;
-        };
 #pragma stale_hascall(1, 0, 1, 1)
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
         if (targetFlag) {
-            struct zzS1_0 {
-                int a;
-            };
             typedef int zzT1_1;
 #pragma stale_hascall(0, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
@@ -366,8 +339,6 @@ void ccEnemy3::moveE3()
         break;
     case 6:
         if (targetFlag) {
-            {
-            }
 
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }

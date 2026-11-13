@@ -528,9 +528,6 @@ restart:
                 evTscb->mask &= ~2;
                 ccSleepThread(evTscb);
 
-                if (0) {
-                }
-
 #pragma stale_hascall(0, 0, 0, 0, 1, 1, 1)
                 fn = game->fade->EntryFade(1, 0, 0x58000000, 0.0f, 0.0f, 512.0f, 384.0f);
                 while (1) {

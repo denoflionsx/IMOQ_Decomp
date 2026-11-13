@@ -297,8 +297,6 @@ void ccThToppageCtrl::_BBS()
             enum {
                 zzEf272_2 = 1
             };
-            {
-            }
 
             scFadeDef->EntryFlash(30, 0x80E0FFFF);
         }

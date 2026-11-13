@@ -1595,9 +1595,6 @@ void MailList_control::CheckList(int CheckNo)
 int MailList_control::InfoWindow()
 {
 
-    if (0) {
-    }
-
 #pragma stale_hascall(1, 1, 1)
     SetViewFrame(resLayer, 160.0f, 50.0f, ressize.wid, ressize.hi, 0.85714287f);
     InfoKanji->SetPos(48.0f, 28.0f);
@@ -1610,9 +1607,6 @@ int MailList_control::InfoWindow()
 
 void MailList_control::InfoWindowEnd()
 {
-
-    if (0) {
-    }
 
 #pragma stale_hascall(1, 1, 1)
     SetViewFrame(resLayer, 200.0f, 150.0f, ressize.wid, ressize.hi, 0.85714287f);

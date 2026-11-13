@@ -236,12 +236,6 @@ void ccEnemyW::action()
         enum {
             zzE5_5 = 1
         };
-        struct zzS5_6 {
-            int a;
-        };
-        struct zzS5_7 {
-            int a;
-        };
 #pragma stale_hascall(1, 0, 1, 1)
         actFollow(targetDirc, 0.004f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
@@ -314,15 +308,7 @@ void ccEnemyW::action()
                     enum {
                         zzE2_4 = 1
                     };
-                    {
-                    }
 
-                    struct zzS2_5 {
-                        int a;
-                    };
-                    struct zzS2_6 {
-                        int a;
-                    };
 #pragma stale_hascall(1, 1, 0, 1)
                     actFollow(targetDirc, 0.08f, 1.2f * maxSpd, 0.2f, 1.0f);
                 }
@@ -330,12 +316,7 @@ void ccEnemyW::action()
                     enum {
                         zzE1_0 = 1
                     };
-                    {
-                    }
 
-                    struct zzS1_1 {
-                        int a;
-                    };
 #pragma stale_hascall(0, 0, 0, 1)
                     actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 }
@@ -379,12 +360,6 @@ void ccEnemyW::action()
             break;
         case 8:
         case 9:
-            struct zzS0_0 {
-                int a;
-            };
-            struct zzS0_1 {
-                int a;
-            };
             typedef int zzT0_2;
 #pragma stale_hascall(0, 1)
             ccSetDist(&zoffs, 0.0f, 0.1f);

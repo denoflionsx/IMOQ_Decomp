@@ -140,15 +140,6 @@ void ccEnemyI::action()
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
-        struct zzS4_0 {
-            int a;
-        };
-        struct zzS4_1 {
-            int a;
-        };
-        struct zzS4_2 {
-            int a;
-        };
 #pragma stale_hascall(0, 1)
         actFollow(targetDirc, 0.02f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
@@ -206,12 +197,7 @@ void ccEnemyI::action()
                 }
 
                 if (atkCnt < 24 && targetDist > 250.0f) {
-                    {
-                    }
 
-                    struct zzS1_0 {
-                        int a;
-                    };
 #pragma stale_hascall(0, 0, 0, 1)
                     actFollow(targetDirc, 0.16f, 40.0f, 0.1f, 0.0f);
                 }
@@ -219,8 +205,6 @@ void ccEnemyI::action()
                     enum {
                         zzE0_0 = 1
                     };
-                    {
-                    }
 
 #pragma stale_hascall(0, 0, 1, 1)
                     actFollow(targetDirc, 0.16f, 0.0f, 0.3f, 0.0f);

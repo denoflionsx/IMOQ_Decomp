@@ -632,12 +632,6 @@ void ccBoss01::OnThinkEpitaphWave()
 {
     unsigned int frameNow;
 
-    struct zzS {
-        int a;
-    };
-    {
-    }
-
     int aws;
     float v[4];
 
@@ -1075,9 +1069,6 @@ void ccBoss01::OnWaveAtk()
 {
     float v[4];
 
-    struct zzS {
-        int a;
-    };
     enum {
         zzE
     };

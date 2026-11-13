@@ -250,30 +250,20 @@ void ccEnemyV::think()
 // FAKEMATCH: arena
 inline void FollowWander2(ccEnemyV* e)
 {
-    {
-    }
 
-    (void)0;
 #pragma stale_hascall(0, 0, 0, 1)
     e->actFollow(e->targetDirc, 0.005f, 0.5f * e->maxSpd, 0.06f, 2.0f);
 }
 
 inline void FollowWander1(ccEnemyV* e)
 {
-    {
-    }
 
-    (void)0;
-    (void)0;
-    (void)0;
 #pragma stale_hascall(1, 0, 1, 1)
     e->actFollow(e->targetDirc, 0.02f, 0.5f * e->maxSpd, 0.06f, 1.5f);
 }
 
 inline void FollowWait(ccEnemyV* e)
 {
-    if (0) {
-    }
 
 #pragma stale_hascall(1, 0, 0, 1)
     e->actFollow(e->targetDirc, 0.08f, 0.0f, 0.2f, 0.0f);
@@ -315,11 +305,6 @@ void ccEnemyV::action()
 #pragma stale_hascall(0, 0, 1)
             actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.06f, 1.0f);
 
-            if (0) {
-            }
-
-            if (0) {
-            }
             break;
         case 2:
             FollowWander2(this);
@@ -331,8 +316,6 @@ void ccEnemyV::action()
         case 3:
             actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.03f, 0.8f);
 
-            if (0) {
-            }
             break;
         }
         break;
