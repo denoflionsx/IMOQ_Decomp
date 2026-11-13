@@ -269,7 +269,6 @@ void ccEnemyH::action()
     }
 }
 
-// FAKEMATCH
 void ccEnemyH::moveEH()
 {
     switch (actNum) {
@@ -287,15 +286,11 @@ void ccEnemyH::moveEH()
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
-        enum {
-            zzE4_0 = 1
-        };
 #pragma stale_hascall(0, 1, 1, 1)
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
         if (targetFlag) {
-            typedef int zzT3_2;
 #pragma stale_hascall(0, 1)
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
@@ -304,21 +299,6 @@ void ccEnemyH::moveEH()
         actEscape();
         break;
     case 4:
-        enum {
-            zzE2_0 = 1
-        };
-        enum {
-            zzE2_1 = 1
-        };
-        enum {
-            zzE2_2 = 1
-        };
-        enum {
-            zzE2_3 = 1
-        };
-        enum {
-            zzE2_4 = 1
-        };
 
 #pragma stale_hascall(0, 0, 1)
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
@@ -338,7 +318,6 @@ void ccEnemyH::moveEH()
         }
         break;
     case 7:
-        typedef int zzT0_0;
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:

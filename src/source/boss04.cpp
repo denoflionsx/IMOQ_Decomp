@@ -558,12 +558,7 @@ void ccBoss04::OnThinkDmg()
     }
 
     // FAKEMATCH
-    struct zzSw_0 {
-        int a;
-    };
-    struct zzSw_1 {
-        int a;
-    };
+
 #pragma stale_hascall(0, 1)
     SpdDown(0.0f, 5.0f);
 }

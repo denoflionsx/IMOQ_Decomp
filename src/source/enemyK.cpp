@@ -185,7 +185,6 @@ void ccEnemyK::think()
     defaultThink();
 }
 
-// FAKEMATCH
 void ccEnemyK::action()
 {
     switch (actNum) {
@@ -214,9 +213,6 @@ void ccEnemyK::action()
         case 0:
         case 1:
         case 2:
-            enum {
-                zzE3_0 = 1
-            };
 #pragma stale_hascall(1, 0, 1)
             actFollow(targetDirc, 0.1f, 0.5f * maxSpd, 0.06f, 1.0f);
             break;
@@ -231,7 +227,6 @@ void ccEnemyK::action()
         }
 
         if (targetFlag) {
-            typedef int zzT2_1;
 #pragma stale_hascall(0, 1, 1)
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
         }
@@ -250,7 +245,6 @@ void ccEnemyK::action()
             anmNum = 7;
         }
 
-        typedef int zzT1_0;
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
@@ -280,33 +274,6 @@ void ccEnemyK::action()
                 }
 
                 if (atkCnt < 32 && targetDist > 200.0f) {
-                    enum {
-                        zzE0_0 = 1
-                    };
-                    enum {
-                        zzE0_1 = 1
-                    };
-                    enum {
-                        zzE0_2 = 1
-                    };
-                    enum {
-                        zzE0_3 = 1
-                    };
-                    enum {
-                        zzE0_4 = 1
-                    };
-                    enum {
-                        zzE0_5 = 1
-                    };
-                    enum {
-                        zzE0_6 = 1
-                    };
-                    enum {
-                        zzE0_7 = 1
-                    };
-                    enum {
-                        zzE0_8 = 1
-                    };
 #pragma stale_hascall(0, 0, 1, 1)
                     actFollow(targetDirc, 0.08f, 40.0f, 0.3f, 0.0f);
                 }

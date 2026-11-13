@@ -250,7 +250,6 @@ void ccEnemyB::action()
     }
 }
 
-// FAKEMATCH
 void ccEnemyB::moveEB()
 {
     switch (actNum) {
@@ -273,7 +272,6 @@ void ccEnemyB::moveEB()
         break;
     case 3:
         if (targetFlag) {
-
 #pragma stale_hascall(0, 1)
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
@@ -281,8 +279,7 @@ void ccEnemyB::moveEB()
     case 1:
         actEscape();
         break;
-    case 4: {
-    }
+    case 4:
 #pragma stale_hascall(0, 1, 1)
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;

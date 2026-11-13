@@ -357,7 +357,6 @@ inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
 
 inline void SetMapFrame(ccLayer* l)
 {
-
 #pragma stale_hascall(0, 0, 1, 0, 1, 0, 1, 0, 1)
     l->view[0].SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }

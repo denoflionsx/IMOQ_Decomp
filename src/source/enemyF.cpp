@@ -223,7 +223,6 @@ void ccEnemyF::action()
         break;
     case 2:
         if (actCnt == 0) {
-
             anmNum = 7;
         }
 

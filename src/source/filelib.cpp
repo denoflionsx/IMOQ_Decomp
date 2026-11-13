@@ -72,7 +72,6 @@ static FILEDATA* categoryFDTbl[20] = {
 
 static ulong cateCDOfsTbl[20] = {
 #include "source/datatbl_offsets.inc"
-
 };
 
 int ccLoadDispCheck();

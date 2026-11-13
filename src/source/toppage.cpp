@@ -274,7 +274,6 @@ void ccThToppageCtrl::_Exit()
     }
 }
 
-// FAKEMATCH
 void ccThToppageCtrl::_BBS()
 {
     if (m_bc && m_bc->m_initialized) {
@@ -282,15 +281,6 @@ void ccThToppageCtrl::_BBS()
         if (m_bc->m_exit) {
             Init();
             _ChangeMode(1);
-            enum {
-                zzEf272_0 = 1
-            };
-            enum {
-                zzEf272_1 = 1
-            };
-            enum {
-                zzEf272_2 = 1
-            };
 
             scFadeDef->EntryFlash(30, 0x80E0FFFF);
         }

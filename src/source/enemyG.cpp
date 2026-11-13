@@ -440,13 +440,11 @@ void ccEnemyG::moveEG()
             actFollow(targetDirc, 0.125f, 0.0f, 0.0f, 0.0f);
         }
         else {
-
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 2:
         if (!(actCnt & 0xF)) {
-
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
@@ -510,7 +508,6 @@ void ccEnemyG::moveEGG()
         break;
     case 2:
         if (!(actCnt & 0xF)) {
-
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
@@ -569,7 +566,6 @@ void ccEnemyG::moveEGG()
         break;
     case 5:
         if (targetFlag) {
-
             actFollow(targetDirc, 0.05f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -1071,7 +1067,6 @@ void ccEnemyG::moveGold()
     switch (actNum) {
     case 0:
         if (targetFlag) {
-
 #pragma stale_hascall(0, 1, 1)
             actFollow(targetDirc, 0.125f, 0.0f, 0.2f, 1.0f);
         }
@@ -1088,7 +1083,6 @@ void ccEnemyG::moveGold()
         break;
     case 3:
         if (targetFlag) {
-
 #pragma stale_hascall(0, 0, 1)
             actFollow(targetDirc, 0.0625f, maxSpd, 0.03f, 1.0f);
         }

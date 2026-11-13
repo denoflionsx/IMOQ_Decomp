@@ -418,7 +418,6 @@ void ccEnemyD::moveEDD()
     switch (actNum) {
     case 0:
         if (targetFlag) {
-
 #pragma stale_hascall(0, 0, 1, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }

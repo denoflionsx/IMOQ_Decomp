@@ -302,7 +302,6 @@ void ccEnemyA::think()
     defaultThink();
 }
 
-// FAKEMATCH
 void ccEnemyA::action()
 {
     int le;
@@ -338,8 +337,6 @@ void ccEnemyA::action()
         }
 
         if (targetFlag) {
-            typedef int zzT4_0;
-            typedef int zzT4_1;
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
@@ -404,7 +401,6 @@ void ccEnemyA::action()
         break;
     case 5:
         if (targetFlag) {
-
 #pragma stale_hascall(0, 0, 0, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -437,9 +433,6 @@ void ccEnemyA::action()
             actionFlag = 1;
         }
 
-        enum {
-            zzE0_0 = 1
-        };
 #pragma stale_hascall(0, 1)
         ccSetDist(&speed, 0.0f, 0.5f);
         break;

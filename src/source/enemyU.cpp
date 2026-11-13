@@ -421,7 +421,6 @@ void ccEnemyU::action()
     }
 }
 
-// FAKEMATCH
 void ccEnemyU::moveEU()
 {
     int* ldircP;
@@ -448,9 +447,6 @@ void ccEnemyU::moveEU()
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         else {
-            enum {
-                zzE8_0 = 1
-            };
 #pragma stale_hascall(0, 1)
             ccSetDist(&speed, 0.0f, 0.3f);
         }
@@ -467,30 +463,14 @@ void ccEnemyU::moveEU()
             break;
         case 2:
         case 3:
-            enum {
-                zzE7_0 = 1
-            };
-            enum {
-                zzE7_1 = 1
-            };
-            enum {
-                zzE7_2 = 1
-            };
+
 #pragma stale_hascall(1, 0, 0, 1)
             actFollow(targetDirc, 0.02f, 0.5f * maxSpd, 0.03f, 0.8f);
             break;
         case 4:
         case 5:
         case 6:
-            enum {
-                zzE6_0 = 1
-            };
-            enum {
-                zzE6_1 = 1
-            };
-            enum {
-                zzE6_2 = 1
-            };
+
 #pragma stale_hascall(0, 1, 1)
             actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.03f, 0.6f);
             break;
@@ -500,7 +480,6 @@ void ccEnemyU::moveEU()
         break;
     case 3:
         if (targetFlag) {
-            typedef int zzT5_0;
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
         }
         break;
@@ -557,12 +536,10 @@ void ccEnemyU::moveEU()
         }
         break;
     case 4:
-        typedef int zzT4_0;
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
         if (targetFlag) {
-
 #pragma stale_hascall(0, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
         }
@@ -579,7 +556,6 @@ void ccEnemyU::moveEU()
                 }
 
                 if (atkCnt < 32 && targetDist > tParam->atkRangeA) {
-                    typedef int zzT2_0;
                     actFollow(targetDirc, 0.08f, 1.5f * maxSpd, 0.3f, 0.0f);
                 }
                 else {
@@ -597,7 +573,6 @@ void ccEnemyU::moveEU()
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
-        typedef int zzT0_0;
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 9:

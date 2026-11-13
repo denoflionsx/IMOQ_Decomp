@@ -273,7 +273,6 @@ void ccEnemy1::think()
     defaultThink();
 }
 
-// FAKEMATCH
 void ccEnemy1::action()
 {
     int* ldircP;
@@ -310,16 +309,6 @@ void ccEnemy1::action()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
-
-        enum {
-            zzE1_0 = 1
-        };
-        enum {
-            zzE1_1 = 1
-        };
-        enum {
-            zzE1_2 = 1
-        };
 
 #pragma stale_hascall(0, 1, 0, 1)
         actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.06f, 1.0f);
@@ -392,8 +381,6 @@ void ccEnemy1::action()
         }
 
         if (targetFlag) {
-            typedef int zzT0_0;
-            typedef int zzT0_1;
 #pragma stale_hascall(0, 0, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }

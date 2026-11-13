@@ -170,9 +170,6 @@ void ccEnemyT::action()
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         else {
-            enum {
-                zzE3_0 = 1
-            };
 #pragma stale_hascall(0, 1)
             ccSetDist(&speed, 0.0f, 0.3f);
         }
@@ -201,34 +198,6 @@ void ccEnemyT::action()
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
-        enum {
-            zzE2_0 = 1
-        };
-        enum {
-            zzE2_1 = 1
-        };
-        enum {
-            zzE2_2 = 1
-        };
-        enum {
-            zzE2_3 = 1
-        };
-        enum {
-            zzE2_4 = 1
-        };
-        enum {
-            zzE2_5 = 1
-        };
-        enum {
-            zzE2_6 = 1
-        };
-        enum {
-            zzE2_7 = 1
-        };
-        enum {
-            zzE2_8 = 1
-        };
-
 #pragma stale_hascall(0, 1, 1, 1)
         actFollow(targetDirc, 0.1f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
@@ -253,33 +222,6 @@ void ccEnemyT::action()
         }
 
         if (targetFlag) {
-            enum {
-                zzE1_0 = 1
-            };
-            enum {
-                zzE1_1 = 1
-            };
-            enum {
-                zzE1_2 = 1
-            };
-            enum {
-                zzE1_3 = 1
-            };
-            enum {
-                zzE1_4 = 1
-            };
-            enum {
-                zzE1_5 = 1
-            };
-            enum {
-                zzE1_6 = 1
-            };
-            enum {
-                zzE1_7 = 1
-            };
-            enum {
-                zzE1_8 = 1
-            };
 #pragma stale_hascall(0, 1, 1)
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
         }

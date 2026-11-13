@@ -1062,9 +1062,6 @@ void ccBoss01::OnWaveAtk()
 {
     float v[4];
 
-    enum {
-        zzE
-    };
     int aws;
 
     switch (actProccess) {

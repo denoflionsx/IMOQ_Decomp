@@ -188,7 +188,6 @@ static signed short ccCheckReadBlock()
 
 ccStreamLoadPlay::ccStreamLoadPlay()
 {
-
     decodeNum = 0;
     sceneNum = 0;
     readNum = 0;

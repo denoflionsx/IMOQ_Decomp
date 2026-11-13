@@ -618,7 +618,6 @@ void ccEnemyL::moveEL()
     switch (actNum) {
     case 0:
         if (targetFlag) {
-
 #pragma stale_hascall(0, 0, 1, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -657,7 +656,6 @@ void ccEnemyL::moveEL()
         break;
     case 6:
         if (targetFlag) {
-
 #pragma stale_hascall(1, 0, 0, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -679,7 +677,6 @@ void ccEnemyL::moveEL2()
     switch (actNum) {
     case 0:
         if (targetFlag) {
-
 #pragma stale_hascall(0, 0, 1, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -689,7 +686,6 @@ void ccEnemyL::moveEL2()
         break;
     case 2:
         if (!(actCnt & 0xF)) {
-
             ccSetRadDisperse(&targetDirc, 0.7853982f);
         }
 
@@ -699,7 +695,6 @@ void ccEnemyL::moveEL2()
         break;
     case 3:
         if (targetFlag) {
-
 #pragma stale_hascall(0, 1)
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
@@ -714,7 +709,6 @@ void ccEnemyL::moveEL2()
         break;
     case 5:
         if (targetFlag) {
-
 #pragma stale_hascall(0, 0, 0, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
