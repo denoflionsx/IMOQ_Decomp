@@ -36,10 +36,8 @@ class ccStreamReader;
 class ccStreamShadow;
 class ccTexChunk;
 class ccTscb;
-#ifdef LIBCCS2_IMPL
 class ccMmatChunk;
 class ccVertexMinMum;
-#endif
 
 class CCS_DEBUG_CAM {
 public:
@@ -163,7 +161,6 @@ public:
     void MakeAnimeIndex(ccAnmChunk* anmChunk);
     void DecodeFrameSection();
 #endif
-#ifdef LIBCCS2_IMPL
     void Decode_Setup();
     void Decode_FBPage();
     void Decode_FBRect();
@@ -208,7 +205,6 @@ public:
     void DecodeF_Note(unsigned int);
     void DecodeF_ModelVertex();
     void DecodeF_ModelNormal();
-#endif
 }; /* size 0x190 */
 typedef char check_size_ccStream[sizeof(ccStream) == 0x190 ? 1 : -1];
 

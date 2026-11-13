@@ -4,10 +4,8 @@
 
 #include "system/renderstate.h"
 
-#ifdef LIBCC3D_IMPL
 class ccClutChunk;
 class ccMaterialChunk;
-#endif
 class ccMaterialChunk;
 #include "libvu0.h"
 #include "libgraph.h"
@@ -71,9 +69,7 @@ public:
     /* 0x8E */ unsigned short ccstag;
 
     ccCoord();
-#ifdef BOSSEFF_IMPL
     void SetMatrix_Pos(float* pos);
-#endif
     void SetMatrix_PosRotZYX(float* pos, float* rot);
     void SetMatrix_PosRotXYZ(float* pos, float* rot);
     void SetMatrix_PosRotZYXScale(float* pos, float* rot, float* scale);
@@ -81,12 +77,8 @@ public:
     void SetMatrix_RotZYX(float* rot);
     void _SetLWMatrix();
     float _GetTransparency();
-#ifdef LIBCC3D_IMPL
     ccCoord(ccCoord& orig);
-#endif
-#if defined(LIBCC3D_IMPL) || defined(LIBCCS_IMPL) || defined(BOSSEFF_IMPL)
     void SetTransparency(float t);
-#endif
 
     void UpdateLWMatrix()
     {
@@ -141,9 +133,7 @@ public:
     void SetHitMatrix(ccCoord* coord);
     void HitEnable();
     void HitDisable();
-#ifdef LIBCC3D_IMPL
     void SetParent();
-#endif
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
     void HitEnable(int type);
     void SetHitMatrix(float m[4][4]);
@@ -346,13 +336,11 @@ public:
     {
         Init(chunk);
     }
-#ifdef LIBCC3D_IMPL
     ccOmniLight(ccLightChunk* c)
         : ccLight(c, 0)
     {
         Init(c);
     }
-#endif
     ~ccOmniLight()
     {
     }

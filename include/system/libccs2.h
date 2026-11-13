@@ -40,12 +40,8 @@ public:
     /* 0x2C */ unsigned short flag;
     /* 0x2E */ signed short matNum;
 
-#if defined(LIBCC3D_IMPL) || defined(LIBCCS_IMPL)
     ~ccAnmChunk();
-#endif
-#ifdef LIBCCS_IMPL
     void ConvLCNum2ALCNum(class ccStreamReader* readPtr, unsigned char*& dataPtr, class ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned short version);
-#endif
 }; /* size 0x30 */
 typedef char check_size_ccAnmChunk[sizeof(ccAnmChunk) == 0x30 ? 1 : -1];
 
@@ -58,9 +54,7 @@ public:
     /* 0x10 */ ccCoord* coord;
     /* 0x14 */ unsigned short ccstag;
 
-#ifdef LIBCCS_IMPL
     void DelAll();
-#endif
 }; /* size 0x18 */
 typedef char check_size_ccAnmNote[sizeof(ccAnmNote) == 0x18 ? 1 : -1];
 

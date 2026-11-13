@@ -19,12 +19,10 @@ public:
     /* 0x4 */ ccClutChunk* clutChunk;
     /* 0x8 */ unsigned int dupFlag;
 
-#ifdef LIBCC3D_IMPL
     // Sets texture and its CLUT
     void Set(ccTexChunk* t);
     // Keeps the old CLUT if the texture has none
     void Change(ccTexChunk* t);
-#endif
 }; /* size 0xc */
 typedef char check_size_ccTex[sizeof(ccTex) == 0xc ? 1 : -1];
 
@@ -47,7 +45,6 @@ public:
     /* 0x16 */ unsigned short v;
 
     void Init(ccMaterialChunk* chunk);
-#ifdef LIBCC3D_IMPL
     // Copy shares chunks; owns nothing
     ccMaterial(const ccMaterial& m)
     {
@@ -59,13 +56,10 @@ public:
         u = m.u;
         v = m.v;
     }
-#endif
-#ifdef LIBCCS_IMPL
     ccMaterial(ccMaterialChunk* chunk)
     {
         Init(chunk);
     }
-#endif
 }; /* size 0x18 */
 typedef char check_size_ccMaterial[sizeof(ccMaterial) == 0x18 ? 1 : -1];
 

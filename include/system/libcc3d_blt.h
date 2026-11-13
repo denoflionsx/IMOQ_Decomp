@@ -8,7 +8,6 @@ class ccBltGrpClutList;
 class ccBltGrpTexList;
 class ccLayer;
 
-#ifdef LIBCC3D_IMPL
 class ccBltGrpTexList {
 public:
     /* 0x00 */ ccBltGrpTexList* next;
@@ -20,7 +19,6 @@ public:
     /* 0x00 */ ccBltGrpClutList* next;
     /* 0x04 */ class ccClutChunk* clutChunk;
 }; /* size 0x8 */
-#endif
 
 class ccBltGrpChunk : public ccChunkBasis {
 public:

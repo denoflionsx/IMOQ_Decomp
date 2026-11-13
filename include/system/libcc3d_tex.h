@@ -87,12 +87,10 @@ public:
     /* 0x26 bit 1 */ unsigned char dupGrpChunk : 1;
 
     void Init(ccChunkIndex* index, ccClutChunkDesc* desc);
-#ifdef LIBCCS2_IMPL
     ccClutChunk(ccChunkIndex* index, ccClutChunkDesc* desc)
     {
         Init(index, desc);
     }
-#endif
     ~ccClutChunk();
     void AddBltGrp(ccChunkIndex* index);
     void SetBltData(ccClutChunkDesc* desc);

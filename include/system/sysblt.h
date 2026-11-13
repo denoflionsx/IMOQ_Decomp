@@ -5,9 +5,7 @@
 #include "eetypes.h"
 #include "libdma.h"
 #include "libgraph.h"
-#ifdef LIBCC3D_IMPL
 #include "system/sysmem.h"
-#endif
 
 class ccLayer;
 
