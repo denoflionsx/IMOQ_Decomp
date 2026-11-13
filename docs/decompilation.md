@@ -451,8 +451,8 @@ The kernel argument area remains owned by the existing assembly BSS segment.
 `mwcc.py` runs the pinned compiler under Wibo. `configure.py`'s `MWCC_UNITS` gives
 the compiler version, flags and context by directory, then the files that differ;
 game code is MWCC 3.0.1 at `-O2,p -inline auto`. An empirical context TU precedes the
-game TU in the same process and its object is discarded. Of 202 units, 159 compile
-to the same object with or without it and 37 need it; the table omits
+game TU in the same process and its object is discarded. Of 219 units, 181 compile
+to the same code with or without it and 32 need it; the table omits
 it for the six that need its absence: `source/evmng`, `source/mailer`, `source/menu`,
 `source/webnews`, `source/particle`, and `system/libcc3d`. In menu the context's helper masks keep
 `ccMenuCtrl::TradeMenuDisp`'s font pointer out of `a0` next to its `(int)x` conversions.
@@ -1073,7 +1073,8 @@ The stale bytes come only from the unit's own earlier parsing. Measured on head 
 - Compiling the game units in one process in the retail project order gives the same code
   as compiling each alone, for all 183 units that use the default flags and the context;
   five of them differ in `.debug` bytes only.
-- The source path, the output path and their lengths do not change the code.
+- A shorter and a longer checkout path gave the same code at that head. The path's
+  length can still reach the code (checkout-path note below).
 - Padding is not stale: of 657 padding constructs in 48 files, removing any one of 653
   changes the object (delta debugging per unit against the raw object, all sections).
 - Without padding the affected nodes do not read zeros; they read other residue. In
@@ -1082,7 +1083,7 @@ The stale bytes come only from the unit's own earlier parsing. Measured on head 
 
 So the padding and the header visibility guards stand in for token-level differences
 between our headers and earlier function bodies and the original ones, not for an
-environment setting.
+environment setting. The one environment input found is the checkout path's length.
 
 Header visibility guards (`#ifdef` macros that hide declarations from some units, labeled
 `FAKEMATCH: visibility guard`): 50 were folded out together with every link object
@@ -1185,18 +1186,32 @@ with the unmodified compiler. Both movement routines link from C, with labeled
 `FAKEMATCH` arena padding ahead of their float-order calls, and the unit uses
 plain `cpp` and `.rodata` entries with default flags.
 
-Output that depends on stale arena bytes can also depend on the checkout path. At
-one commit, with identical command lines and environment, `ccBoss08::OnThinkMagic`'s
-`40.0f`/`100.0f` argument loads swap between `~/imoq` and `~/imoq2`, so GCMN passes in
-one clone and fails in the other. Verify checksums from a single, fixed checkout path.
+The length of the checkout path reaches the code. MWCC keeps full paths in its heap,
+one for every file it opens and one more for each function's debug record (Wibo
+presents `/a/b` as `Z:\a\b`; `boss08_b` ends with 521 copies of the working directory
+in 49 file paths). Each extra character moves the heap objects allocated after them
+(30 to 60 bytes per character in `boss08_b`, `town01` and `world`). A float node that
+inherits a pointer into that heap, as default-argument nodes do, takes the pointer's
+second byte, which is zero only within 256 bytes above a 64 KB boundary. Of 17,205
+float nodes in 219 units, 1,446 in 137 units inherit such a pointer. Only the length
+counts: compiling from a directory of links to the checkout gives the object of a
+checkout whose path is that long, and names of equal length never differ; the output
+directory's name does not matter, the source file's does. Compiled that way at every
+length from 14 to 110, head `ea519a26` is stable up to 80 and gives a different
+`WORLD::Init` from 81 to 95 (and `source/town01` at 94); at an earlier commit
+`ccBoss08::OnThinkMagic`'s `40.0f`/`100.0f` loads swapped between `~/imoq` and
+`~/imoq2`, so GCMN passed in one clone and failed in the other. A header change moves
+the same heap and with it the lengths at which a unit flips. When a float order
+differs on one machine only, compare the checkout paths' lengths first.
 
 An inline function's float nodes are allocated when its definition is parsed, so its
 position in the TU decides which garbage its constants read. Statements before a call
 shift the call's argument nodes: in the `ccView` constructor each `this->` on a member
-store moves them by -0x10 and `this->SetFrame(...)` by +0x80. Comment text can also
-move them under `-g`. A repeated block written as a macro allocates its nodes at each
-use instead. In `ccFellow::Action`, the face-target block as an inline function moved
-the `1.0f` argument in the following `CheckNote`; as a macro, both match.
+store moves them by -0x10 and `this->SetFrame(...)` by +0x80. Comment text does not:
+removing every comment in place, or lengthening each, leaves all 219 units' code
+unchanged at head `019f4087`. A repeated block written as a macro allocates its nodes
+at each use instead. In `ccFellow::Action`, the face-target block as an inline function
+moved the `1.0f` argument in the following `CheckNote`; as a macro, both match.
 
 The deciding node is not always the call's own literal. In the `MailList_control`
 constructor, both `SetFrame` calls follow the `IconScale = 1.0f` node's byte rather
