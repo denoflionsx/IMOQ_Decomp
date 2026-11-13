@@ -91,12 +91,10 @@ public:
     void GetScreenClip(int* pos);
     void ApplyLayerScreenMatrix(int* ivec, float* fvec);
     void SetFrame(float x, float y, float w, float h, float cx, float cy, float ax, float ay);
-#ifdef CC_SYSTEM_INLINE_API
     void SetFrame(float x, float y, float w, float h)
     {
         SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, 1.0f);
     }
-#endif
 
     void SetAspect(float _ax, float _ay);
     void SetLayerCenter(float _fcx, float _fcy);
@@ -106,7 +104,6 @@ public:
 }; /* size 0x280 */
 typedef char check_size_ccView[sizeof(ccView) == 0x280 ? 1 : -1];
 
-#ifdef CC_SYSTEM_INLINE_API
 inline ccView::~ccView()
 {
     ccView* now;
@@ -127,7 +124,6 @@ inline ccView::~ccView()
         prev = now;
     }
 }
-#endif
 
 void ccSetViewScreenClipMatrix(
     float (*m)[4],

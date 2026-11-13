@@ -1,6 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\dungeon.cpp"
 #pragma stale_helper_args(a0, a1)
-#define CCANM_CHANGE_CLUT
 
 #include "source/dungeon.h"
 #include "source/ccSaveData.h"

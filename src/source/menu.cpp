@@ -7,7 +7,6 @@
 #include "math.h"
 #include "stdlib.h"
 #include "string.h"
-#define CCSTREAM_LOOKUP_PTR
 #include "source/menu.h"
 #include "source/boss.h"
 #include "source/calc.h"

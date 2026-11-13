@@ -119,10 +119,8 @@ public:
     void setSkillRate();
     void actFollow(float tMd, float pMd, float tSpd, float pSpd, float pRed);
     void actEscape();
-#ifdef ENEMY_ACT_ESCAPE_TYPE
 
     void actEscape(int escType, float escReduce);
-#endif
 
     void actMove(float targetMd, float paramMd, float targetDd, float paramDd, float targetSpd, float paramSpd, float paramReduce);
     void actSlide(float tMd, float pMd, float tSpd, float pSpd, float pRed);

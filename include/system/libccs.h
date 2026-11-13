@@ -125,14 +125,11 @@ public:
 #ifndef LIBCCS_IMPL
     static ccStream* GetCCSAdrsNE(const char* name);
 #endif
-#if defined(CCSTREAM_LOOKUP_PTR) && !defined(LIBCCS_IMPL)
+#ifndef LIBCCS_IMPL
     static ccStream* GetCCSAdrs(ccStream* check);
 #endif
 #ifndef LIBCCS_IMPL
     void GetChunkAdrs(const char* name, ccChunkSearchResult* result);
-#endif
-#if defined(CCSTREAM_CHECK_ADRS) && !defined(LIBCCS_IMPL)
-    static ccStream* GetCCSAdrs(ccStream* check);
 #endif
     ccChunkBasis* GetChunkAdrsF(const char* name, int f);
     void* GetSubstAdrsF(const char* name, int f);

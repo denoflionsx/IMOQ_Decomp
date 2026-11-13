@@ -231,13 +231,9 @@ public:
     void LevelDown();
     int CheckCharAttribute(int flag);
     void EntryAffect(ccChar* ch, short t, short p0, short p1, short p2);
-#ifdef CCCHAR_ENEMY_PARAM
     void ClearCondition(ccEnemyParam* ep);
     void CalcReal(int flag);
     void SetBaseParam(ccEnemyParamData* d, ccEnemyParam* b);
-#else
-    void CalcReal(int flag);
-#endif
     void ConditionTimeCount();
     void ConditionBattleEffect();
     void DispConditionEffect();

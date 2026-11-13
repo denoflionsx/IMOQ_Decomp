@@ -61,7 +61,6 @@ public:
     void AddPacketBack(sceDmaTag*, sceDmaTag*);
 }; /* size 0x20 */
 
-#ifdef CC_SYSTEM_INLINE_API
 // Second tag's callback runs when the chain reaches it
 class ccDmaFuncTag {
 public:
@@ -104,8 +103,6 @@ inline void FlipPacketGroups(ccDrawPacketCtrl* ctrl)
     ctrl->useGrp = ctrl->drawGrp;
     ctrl->drawGrp = ctrl->drawGrp == &ctrl->grp[0] ? &ctrl->grp[1] : &ctrl->grp[0];
 }
-
-#endif
 
 // Needs -O2: include before optimization_level 4
 inline void ccDrawPacketCtrl::AddPacketBack(sceDmaTag* head, sceDmaTag* tail)

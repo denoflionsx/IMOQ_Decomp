@@ -1,6 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\kyviaGomora.cpp"
-#define CCCHAR_ENEMY_PARAM
-
 #include "include_asm.h"
 #include "source/kyviaGomora.h"
 #include "source/kyviaCore.h"

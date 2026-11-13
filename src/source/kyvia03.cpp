@@ -1,6 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\kyvia03.cpp"
 #pragma stale_helper_args(a0, a1)
-#define CCCHAR_ENEMY_PARAM
 #include "include_asm.h"
 #include "libvu0.h"
 #include "source/areabk0.h"

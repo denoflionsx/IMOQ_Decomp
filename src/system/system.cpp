@@ -1,6 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\system.cpp"
 #pragma stale_helper_args(a0, a1)
-#define CC_SYSTEM_INLINE_API
 
 // Header inlines keep -O2; combined definitions use level 4
 #pragma sym off

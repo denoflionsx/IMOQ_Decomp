@@ -1,6 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\player.cpp"
-#define CCCHAR_ENEMY_PARAM
-
 #include "include_asm.h"
 #include "source/player.h"
 #include "source/party.h"

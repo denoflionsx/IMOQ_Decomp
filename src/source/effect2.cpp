@@ -1,6 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\effect2.cpp"
-#define CCEFF_STREAM_CONSTRUCTOR
-
 #pragma inline_depth(4)
 
 #include "source/effect2.h"

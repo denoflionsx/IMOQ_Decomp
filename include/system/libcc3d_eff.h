@@ -96,9 +96,7 @@ public:
     {
         Init(chunk, n);
     }
-#ifdef CCEFF_STREAM_CONSTRUCTOR
     ccEff(class ccStream* stream, const char* name, int n);
-#endif
     void Init(ccEffChunk* chunk, int n);
     int GetPrim()
     {

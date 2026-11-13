@@ -4,9 +4,7 @@
 
 #include "libdma.h"
 #include "system/syslayer.h"
-#ifdef WORLD_MAN_INIT_API
 #include "system/system.h"
-#endif
 
 class ccView;
 
@@ -63,7 +61,6 @@ public:
     ccShadowPacketList* GetPacketList(int alpha);
     void AddPacket(int alpha, void* tag1, void* tag2);
     void SetBuffer(int x, int y, int w, int h);
-#ifdef WORLD_MAN_INIT_API
     void SetZBuffer(unsigned char type, short x, short y)
     {
         zbuffAdrs = ccGetPageAdrs(type, x, y) << 5;
@@ -80,7 +77,6 @@ public:
     {
         multi = value;
     }
-#endif
     static ccShadowPacket* root;
 }; /* size 0x160 */
 typedef char check_size_ccShadowPacket[sizeof(ccShadowPacket) == 0x160 ? 1 : -1];

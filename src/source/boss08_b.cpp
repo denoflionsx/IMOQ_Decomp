@@ -1,6 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss08_b.cpp"
-#define CCCHAR_ENEMY_PARAM
-
 #include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"

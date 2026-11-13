@@ -1,7 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyD.cpp"
 #include "include_asm.h"
 #include "source/calc.h"
-#define ENEMY_ACT_ESCAPE_TYPE
 #include "source/enemy.h"
 #include "system/libccs2.h"
 

@@ -1,7 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\libccs2.cpp"
 #define LIBCCS_IMPL
 #define LIBCCS2_IMPL
-#define CCOBJ_CHUNK_CTOR
 
 #include "include_asm.h"
 #include "cchalt.h"

@@ -85,7 +85,6 @@ public:
 
     ccAnm();
     ~ccAnm();
-#ifdef LIBCCS2_IMPL
     void DeleteAnmIndex();
     void ResetAnmCtrlWork(ccAnmCtrlWork*);
     void InitAnmCtrlWork(class ccAnmCtrl*, ccAnmIndex*);
@@ -94,17 +93,6 @@ public:
     void HitDisable();
     void ChangeClut(class ccClutChunk*, class ccClutChunk*);
     void SetUV(int, int, class ccMaterialChunk*, int);
-#elif defined(BOSSEFF_IMPL) || defined(CCANM_CHANGE_CLUT)
-    void ChangeClut(class ccClutChunk*, class ccClutChunk*);
-#else
-    void HitDisable();
-#endif
-#ifndef LIBCCS2_IMPL
-    void HitEnable(int);
-#endif
-#ifndef LIBCCS2_IMPL
-    void SetUV(int, int, class ccMaterialChunk*, int);
-#endif
     void SetLightEnv(ccAnmOption opt);
     void* GetSubstAdrsF(const char* name, bool f);
     void GetSubstAdrs(const char* name, ccSubstSearchResult* result);

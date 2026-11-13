@@ -1,6 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\world_man.cpp"
-#define WORLD_MAN_INIT_API
-
 #include "cchalt.h"
 #include "include_asm.h"
 #include "string.h"
@@ -9,9 +7,7 @@
 #include "system/libccs.h"
 #include "system/shadow.h"
 #include "system/syslayer.h"
-#ifdef WORLD_MAN_INIT_API
 #include "system/syslayer_ctor.h"
-#endif
 #include "system/system.h"
 #include "system/thread.h"
 #include "source/eventarea.h"

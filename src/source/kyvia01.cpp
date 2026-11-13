@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\kyvia01.cpp"
-#define CCCHAR_ENEMY_PARAM
 #include "include_asm.h"
 #include "libvu0.h"
 #include "source/areabk0.h"

@@ -1,6 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\fractal.cpp"
 #pragma stale_helper_args(a0, a1)
-#define CCEFF_STREAM_CONSTRUCTOR
 #include "math.h"
 #include "string.h"
 #include "system/libcc3d_eff.h"

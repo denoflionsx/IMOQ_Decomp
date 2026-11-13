@@ -236,12 +236,10 @@ public:
     void SetAmbient(unsigned int amb);
     unsigned int GetAmbient();
     void GetAmbient(float* amb);
-#ifdef WORLD_MAN_INIT_API
     void SetShadowPacket(ccShadowPacket* packet)
     {
         shadowPacket = packet;
     }
-#endif
     void SetFogBlend(float rate, unsigned int color);
     void ResetFogBlend();
     void SetFog(float fogNear, float fogFar, float fogMin, float fogMax, unsigned int color);
@@ -613,15 +611,14 @@ public:
     ~ccObj();
     void Init(ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
     void Draw(float t);
-#ifdef CCOBJ_STREAM_CTOR
+    ccObj()
+    {
+    }
     ccObj(ccStream* ccsc, const char* name);
-#endif
-#ifdef CCOBJ_CHUNK_CTOR
     ccObj(ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
     {
         Init(chunk, boneObjTbl, boneObjNum);
     }
-#endif
 #ifndef LIBCC3D_IMPL
     void SetModel(ccModel* model);
 #endif

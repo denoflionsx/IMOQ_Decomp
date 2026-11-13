@@ -1,7 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyC.cpp"
 #include "libvu0.h"
 #include "source/calc.h"
-#define ENEMY_ACT_ESCAPE_TYPE
 #include "source/enemy.h"
 #include "source/enesub.h"
 #include "source/sndlib.h"

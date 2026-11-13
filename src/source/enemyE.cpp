@@ -2,7 +2,6 @@
 #include "libvu0.h"
 #include "include_asm.h"
 #include "source/calc.h"
-#define ENEMY_ACT_ESCAPE_TYPE
 #include "source/enemy.h"
 #include "source/enesub.h"
 #include "system/libcc3d.h"
