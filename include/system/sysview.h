@@ -33,11 +33,8 @@ public:
         Init(chunk);
     }
 #endif
-#if defined(LIBCC3D_IMPL) || defined(LIBCCS_IMPL)
-    // FAKEMATCH: visibility guard
     void SetMatrix_PosRotXYZDebug(float* pos, float* rot, float (*debugMat)[4]);
     void SetMatrix_PosRotXYZ(float* pos, float* rot);
-#endif
     void SetMatrix_PosTarget(float* pos, float* target);
 #ifdef LIBCCS_IMPL
     ~ccCam()

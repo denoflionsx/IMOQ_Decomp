@@ -30,8 +30,6 @@ public:
     /* 0x30 */ ccBltGrpChunk* next;
     /* 0x34 */ int unk34; // Unknown; needed for size 0x38
 
-#ifdef LIBCC3D_IMPL
-    // FAKEMATCH: visibility guard
     static ccBltGrpChunk* root;
 
     ccBltGrpChunk(ccChunkIndex* index)
@@ -56,7 +54,6 @@ public:
     void AddChunk(class ccClutChunk* chunk);
     void DelChunk(class ccTexChunk* chunk);
     void DelChunk(class ccClutChunk* chunk);
-#endif
     void LockBlt();
     void UnlockBlt();
     void MakePacketLoadData(ccLayer* layer);

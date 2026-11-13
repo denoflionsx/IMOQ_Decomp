@@ -134,10 +134,7 @@ public:
     /* 0x00 */ ccLight* begin;
     /* 0x04 */ ccLight* end;
 
-#ifdef LIBCC3D_IMPL
-    // FAKEMATCH: visibility guard
     void AddNext(ccLight* prev, ccLight* light);
-#endif
     void AddGrp(ccLight* light);
     void DelGrp(ccLight* light);
 }; /* size 0x8 */
@@ -501,8 +498,6 @@ public:
     /* 0x2C */ ccBoneData** bone2Id;
     /* 0x30 */ void* csBoneData;
     /* 0x34 */ unsigned int csBoneSize;
-#ifdef LIBCC3D_IMPL
-    // FAKEMATCH: visibility guard
     ccMmat()
     {
     }
@@ -510,7 +505,6 @@ public:
     void Init(class ccMmatChunk* chunk);
     void Copy(const ccMmat& orig);
     void Duplicate(unsigned int dup, unsigned short type);
-#endif
 } __attribute__((aligned(16))); /* size 0x40 */
 typedef char check_size_ccMmat[sizeof(ccMmat) == 0x40 ? 1 : -1];
 

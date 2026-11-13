@@ -46,10 +46,7 @@ public:
     /* 0x14 */ unsigned short u;
     /* 0x16 */ unsigned short v;
 
-#if defined(LIBCC3D_IMPL) || defined(LIBCCS_IMPL)
-    // FAKEMATCH: visibility guard
     void Init(ccMaterialChunk* chunk);
-#endif
 #ifdef LIBCC3D_IMPL
     // Copy shares chunks; owns nothing
     ccMaterial(const ccMaterial& m)

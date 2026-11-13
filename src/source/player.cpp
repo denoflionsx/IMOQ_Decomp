@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\player.cpp"
-#define CCCHAR_CHECK_LEVEL_UP
 #define CCCHAR_ENEMY_PARAM
 
 #include "include_asm.h"

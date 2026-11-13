@@ -246,11 +246,8 @@ public:
     void ConditionTimeCount();
     void ConditionBattleEffect();
     void DispConditionEffect();
-#ifdef CCCHAR_CHECK_LEVEL_UP
-    // FAKEMATCH: visibility guard
     int CheckLevelUp();
     void ClearCondition(ccSpcParam* sp);
-#endif
 }; /* size 0xe0 */
 
 class ccCharHit {
