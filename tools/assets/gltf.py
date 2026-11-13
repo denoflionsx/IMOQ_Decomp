@@ -876,11 +876,8 @@ def normal_matrix(matrix):
 
 
 def skin_matrices(gltf, buffers, skin, rest):
-    """Per joint, the mesh-to-world matrix at the rest pose. There every joint's rest world (as export wrote it,
-    found by node name) times its inverse bind matrix is the same matrix, so one from a joint with a regular rest
-    transform serves all: posed joint nodes are animation, which import_animations reads, and a collapsed bone
-    (zero scale) has no inverse to skin through. Nodes above the joints that export did not write (Blender's
-    armature) still apply."""
+    """Per joint, the matrix taking the file's bind geometry to the rest pose (see import_skinned). Nodes above the
+    joints that export did not write (Blender's armature) still apply."""
     nodes = gltf['nodes']
     world = node_worlds(nodes)
     parents = {child: index for index, node in enumerate(nodes) for child in node.get('children', [])}
@@ -893,8 +890,9 @@ def skin_matrices(gltf, buffers, skin, rest):
     # Each joint converts through its rest world as export wrote it (found by name) and the file's inverse bind:
     # Blender drops bone scale from its rest and rebuilds the bind geometry around it, and posed joint nodes are
     # animation, which import_animations reads. A joint without an invertible rest (a collapsed bone) takes another
-    # joint's matrix; at rest they agree.
-    out, shared = [], None
+    # joint's matrix, since at rest they agree; when no joint has one, export's inverse binds undo the rests, leaving
+    # the armature's transform.
+    out, shared, armatures = [], None, {}
     for j, index in enumerate(entry['joints']):
         name = re.sub(r'\.\d{3}$', '', nodes[index].get('name', ''))
         if name not in rest:
@@ -909,7 +907,8 @@ def skin_matrices(gltf, buffers, skin, rest):
             shared = shared or out[-1]
         else:
             out.append(None)
-    return [m if m is not None else (shared or IDENTITY) for m in out]
+            armatures[j] = armature
+    return [m if m is not None else (shared or armatures[j]) for j, m in enumerate(out)]
 
 
 def rest_worlds(folder):
@@ -1297,15 +1296,20 @@ def trs_matrix(translation, rotation, scale):
     return [[r[i][0] * scale[0], r[i][1] * scale[1], r[i][2] * scale[2], translation[i]] for i in range(3)] + [[0, 0, 0, 1]]
 
 
-def check_times(anim, keys, times):
-    """The seconds at which an imported track is compared with the original keys."""
-    if all(abs(t * FPS - round(t * FPS)) < 1e-3 for t in times):
-        # Every played frame and every key on either side (some retail keys lie far past the end).
-        frames = set(range(anim['frames'])) | {frame for frame, _ in keys} | {round(t * FPS) for t in times}
-        return [f / FPS for f in sorted(frames)]
-    # An editor that resamples at its own rate (Blender's scene runs at 24 fps) keeps only its samples of the curve;
-    # between them it interpolates its own keys, so only the sample times say whether the motion changed.
-    return times
+def check_times(anim, keys, channel):
+    """(seconds, resampled): when an imported track is compared with the original keys, and whether it is an
+    editor's resampling of them."""
+    times, interpolation = channel[0], channel[2]
+    on_frames = all(abs(t * FPS - round(t * FPS)) < 1e-3 for t in times)
+    steps = [b - a for a, b in zip(times, times[1:])]
+    uniform = len(times) > 2 and max(steps) - min(steps) < 1e-4
+    if interpolation != 'CUBICSPLINE' and (uniform or not on_frames):
+        # An editor that resamples at its own rate (Blender samples every frame of its scene, 24 fps by default)
+        # interpolates its own samples between them, so only the sample times say whether the motion changed.
+        return times, True
+    # Every played frame and every key on either side (some retail keys lie far past the end).
+    frames = set(range(anim['frames'])) | {frame for frame, _ in keys} | {round(t * FPS) for t in times}
+    return sorted({f / FPS for f in frames} | set(times)), False
 
 
 def track_distance(path, expected, channel, time, resampled):
@@ -1407,8 +1411,7 @@ def import_animations(folder, gltf, buffers, rewritten):
                     continue
                 times, values, interpolation = channel
                 expected = ([frame / FPS for frame, _ in keys], [v for _, v in keys], 'LINEAR')
-                checked = check_times(anim, keys, times)
-                resampled = checked is times
+                checked, resampled = check_times(anim, keys, channel)
                 if any(track_distance(path, expected, channel, t, resampled) > MOTION_TOLERANCE[path] for t in checked):
                     edits.setdefault(folder.name(obj), (obj, {}))[1][path] = channel
         # A transform glTF can spell several ways (a mirror as a scale sign or a turn) is unchanged when the composed
@@ -1417,7 +1420,7 @@ def import_animations(folder, gltf, buffers, rewritten):
             tracks = dict(next(t for o, t in controllers if o == obj))
             checked = set()
             for path, channel in changed.items():
-                checked |= set(check_times(anim, tracks[path], channel[0]))
+                checked |= set(check_times(anim, tracks[path], channel)[0])
             if all(same_transform(tracks, changed, t) for t in sorted(checked)):
                 del edits[name]
         if not edits:

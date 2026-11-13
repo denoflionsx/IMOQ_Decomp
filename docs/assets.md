@@ -367,9 +367,10 @@ Object controllers export as stored: the runtime interpolates positions and scal
 linearly and rotations along the shortest arc, as glTF does. Out-of-order retail keys
 the runtime never reaches are dropped. Importing compares each track at every played
 frame and key, allowing 0.2 mm, 0.06°, and 0.0002 of scale (Blender holds a channel
-that varies by less than 0.0001 as constant). Blender resamples at its own 24 frames per
-second and interpolates quaternions component-wise, so a track keyed off our frames is
-compared at its own keys, against either interpolation. A changed track takes the
+that varies by less than 0.0001 as constant). Blender resamples every frame of its scene
+(24 per second by default) and interpolates quaternions component-wise, so a linear or
+step track keyed off our frames or at even steps is compared at its own keys, against
+either interpolation. Cubic tracks are compared at every frame. A changed track takes the
 glTF's keys on whole frames, or one key per frame. Material, light, alpha, and frame
 records stay JSON only.
 
