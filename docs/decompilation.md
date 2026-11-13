@@ -1695,6 +1695,11 @@ the cache loop. Compiler-only objects match all six functions without assembly
 fallbacks.
 
 `sdk/libkernl/_kTLBException.s` preserves native TLB/debug exception entry and return.
+It defines its own BSS, as the retail section symbol at `0x37DD80` records: a 4 KiB handler
+stack below `hstack` and the saved-context slots. `SetTLBHandler.c` defines the handler
+pointers, the three TLB entry tables, and `TLBInfo`; the kernel patch images `srcfile`,
+`eenull`, `tlbsrc`, and `osdsrc` stay extracted, since each is a program linked at its own
+kernel address and embedded as an array.
 The shared save macro uses `k0` to reach the linked `hstack` context without
 using the interrupted stack; the reserved `k0`/`k1` slots remain unsaved.
 Local continuation labels replace function-plus-offset references when entering
@@ -1933,9 +1938,8 @@ subtraction before the scan and retains both loop exits; the usual
 `(end - img) + size` form moves the addition after the loop. The expression
 is labeled `FAKEMATCH` because the original spelling is unknown. Reboot's
 compiler-only comparison is exact and owns the compiled prefix and error
-message. The reset function's comparison retains only the `rdata` versus
-`rdata_37DD00` symbol-name difference; the link preserves the relocatable
-reference to its assembly-owned BSS, and all image hashes pass. No function
+message. The reset function's 64-byte-aligned static `rdata` packet is the
+unit's compiled BSS, and all image hashes pass. No function
 fallbacks remain. Link staging removes unused empty sections from compiler
 objects as well as assembly objects: the now-complete unit otherwise leaves
 an empty `.bss` section that MWLD rejects. Raw objects remain untouched.

@@ -325,8 +325,7 @@ segments:
   - [0x1f8038, .data, sdk/libkernl/sceSifInitIopHeap]
   - [0x1f8040, .data, sdk/libkernl/_lf_bind]
   - [0x1f8048, data, sdk/libkernl/tlb_payload]
-  - [0x1f83b8, .data, sdk/libkernl/SetTLBHandler]
-  - [0x1f83f8, data, sdk/libkernl/tlb_tables]
+  - [0x1f8370, .data, sdk/libkernl/SetTLBHandler]
   - [0x1f8688, .data, sdk/libkernl/supplement_crt0]
   - [0x1f86a0, data, sdk/libkernl/osdsrc]
   - [0x1f8e48, .data, sdk/libkernl/setup]
@@ -995,8 +994,9 @@ segments:
   - {start: 0x278880, type: .bss, vram: 0x37c540, name: sdk/libkernl/_sceFsIobSemaMK, align: 0x40}
   - {start: 0x278880, type: .bss, vram: 0x37d900, name: sdk/libkernl/sceSifInitIopHeap}
   - {start: 0x278880, type: .bss, vram: 0x37dac0, name: sdk/libkernl/_lf_bind}
-  - {start: 0x278880, type: bss, vram: 0x37dd00, name: sdk/libkernl/sceSifResetIop}
-  - {start: 0x278880, type: bss, vram: 0x37ed80, name: sdk/libkernl/_kTLBException}
+  - {start: 0x278880, type: .bss, vram: 0x37dd00, name: sdk/libkernl/sceSifResetIop}
+  - {start: 0x278880, type: o, vram: 0x37dd80, name: src/sdk/libkernl/_kTLBException.s, section: .bss, linker_section_order: .bss}
+  - {start: 0x278880, type: bss, vram: 0x37dd80, name: sdk/libkernl/_kTLBException, linker_entry: false}
   - {start: 0x278880, type: .bss, vram: 0x37efc0, name: sdk/libsdr/sceSdRemoteInit}
   - {start: 0x278880, type: .bss, vram: 0x37f180, name: sdk/libcdvd/CB_DelayTh}
   - {start: 0x278880, type: .bss, vram: 0x37f418, name: sdk/libcdvd/sceCdStInit}

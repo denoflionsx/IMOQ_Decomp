@@ -16,8 +16,7 @@ typedef struct {
     /* 0x18 */ char args[80];
 } ResetPacket; /* size 0x68 */
 
-// Only the reset-packet prefix is understood
-extern ResetPacket rdata_37DD00;
+static ResetPacket rdata __attribute__((aligned(64)));
 
 unsigned int sceSifGetReg(unsigned int reg);
 unsigned int sceSifSetReg(unsigned int reg, unsigned int value);
@@ -35,23 +34,23 @@ int sceSifResetIop(const char* arg, int mode)
 
     sceSifStopDma();
     dest = sceSifGetReg(0x80000000);
-    rdata_37DD00.mode = mode;
+    rdata.mode = mode;
 
     // No terminator; the receiver uses arglen
     for (i = 0; arg[i]; i++) {
-        rdata_37DD00.args[i] = arg[i];
+        rdata.args[i] = arg[i];
     }
 
-    rdata_37DD00.header.dest = 0;
-    rdata_37DD00.arglen = i;
-    rdata_37DD00.header.cid = 0x80000003;
-    rdata_37DD00.header.dsize = 0;
-    rdata_37DD00.header.psize = 0x68;
-    dma.data = (upointer)&rdata_37DD00;
+    rdata.header.dest = 0;
+    rdata.arglen = i;
+    rdata.header.cid = 0x80000003;
+    rdata.header.dsize = 0;
+    rdata.header.psize = 0x68;
+    dma.data = (upointer)&rdata;
     dma.addr = dest;
     dma.size = 0x68;
     dma.mode = 0x44;
-    sceSifWriteBackDCache(&rdata_37DD00, 0x68);
+    sceSifWriteBackDCache(&rdata, 0x68);
     sceSifSetReg(4, 0x40000);
     if (sceSifSetDma(&dma, 1)) {
         sceSifSetReg(4, 0x10000);

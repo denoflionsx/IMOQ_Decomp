@@ -184,3 +184,87 @@ glabel _kDebugException
     break      1023, 1023
 endlabel _kDebugException
 .balign 16
+
+.section .bss
+.balign 64
+
+# The handlers run on their own stack, below the saved context.
+    .space 0x1000
+hstack:
+EEREG:
+EER00:
+    .space 0x10
+EERAT:
+    .space 0x10
+EERV0:
+    .space 0x10
+EERV1:
+    .space 0x10
+EER04:
+    .space 0x10
+EER05:
+    .space 0x10
+EER06:
+    .space 0x10
+EER07:
+    .space 0x10
+EER08:
+    .space 0x10
+EER09:
+    .space 0x10
+EER10:
+    .space 0x10
+EER11:
+    .space 0x10
+EER12:
+    .space 0x10
+EER13:
+    .space 0x10
+EER14:
+    .space 0x10
+EER15:
+    .space 0x10
+EER16:
+    .space 0x10
+EER17:
+    .space 0x10
+EER18:
+    .space 0x10
+EER19:
+    .space 0x10
+EER20:
+    .space 0x10
+EER21:
+    .space 0x10
+EER22:
+    .space 0x10
+EER23:
+    .space 0x10
+EER24:
+    .space 0x10
+EER25:
+    .space 0x10
+EER26:
+    .space 0x10
+EER27:
+    .space 0x10
+EERGP:
+    .space 0x10
+EERSP:
+    .space 0x10
+EERFP:
+    .space 0x10
+EERRA:
+    .space 0x10
+EERH0:
+    .space 0x8
+EERH1:
+    .space 0x8
+EERL0:
+    .space 0x8
+EERL1:
+    .space 0x8
+EERSA:
+    .space 0x8
+EEEPC:
+    .space 0x8
