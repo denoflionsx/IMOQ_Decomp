@@ -1040,191 +1040,37 @@ preceding file that adds doubles changes `EigenVector`'s instructions. The sourc
 state that with `#pragma stale_helper_args`
 (see [File names and stale memory](#file-names-and-stale-memory)).
 
-Float-node entropy is separate: allocation at `0x4694B0` leaves byte +5 uninitialized.
-The supplied `MQCompiler_Decomp.zip` study attributes literal ordering to earlier
-declarations within the TU; prior TUs and path-length changes did not fix its
-tested cases. The archive was inspected, not imported
+Float-node entropy is separate. The parser's literal cases (`0x4694B0`) leave byte +5 of
+a node, its `hascall` flag, unset, and call lowering loads an argument whose flag is
+nonzero ahead of the others. Nodes come from a bump arena (`0x433320`) that `0x433410`
+rewinds after each top-level declaration without clearing, so the byte is whatever the
+unit's earlier parsing left at that address: often the second byte of a pointer into the
+compiler's permanent heap, which every earlier declaration moves. MWCC zeroes fresh blocks
+itself, so nothing outside the unit contributes. The supplied `MQCompiler_Decomp.zip` study
+attributes literal ordering to earlier declarations in the same way; the archive was
+inspected, not imported
 (SHA-256 `98c147284700373bfd88ccd283265afcfafe4856ffca9caddfb87482f031143a`).
 
-Byte +5 is the float node's `hascall` flag; a stale nonzero value moves that call
-argument earlier. Nodes come from a bump arena (`0x433320`) that `0x433410` rewinds
-after top-level declarations without clearing, so the byte is whatever earlier arena
-use in the TU left at that address. Each TU starts with new blocks, and under wibo memory
-past the TU's earlier arena use reads as zero. Setting the byte under gdb (break at
-`0x4694EB` once wibo has resolved imports) gives retail's order for the affected
-calls in the `EVENTAREA03` and `EVENTAREA05` constructors, `EVENTAREA02::ChangeBlock`'s
-second fog call, `ccGimEtc::ctrlFountain`'s dust-ring and window-offset calls, and
-`Audio_control::MainAudio_control`. Several affected nodes lie beyond the TU's
-earlier arena use in the inspected compilations.
+Retail's bytes follow from source text we do not have, so the build makes every such byte
+read clear and the sources list the ones retail found set
+([File names and stale memory](#file-names-and-stale-memory)). What used to stand in for
+them is gone, or goes when found: padding statements, header visibility guards, neutral
+spellings (`this->`, `!= 0`), inline helpers that only hold a call's constants, and names
+for constant arguments. After removing one, make the unit's lists again;
+`MWRECOMP_HASCALL_TRACE=1` prints each literal's byte. Optimizer-created float nodes are
+cleared by the compiler: check the allocation path before attributing an argument order
+to a stale byte.
 
-The stale bytes come only from the unit's own earlier parsing. Measured on head `6f78ee7b`:
+A default argument's node is created once, where its declaration is parsed, and every
+call that uses the default takes that node's byte, so its list stands ahead of the
+declaration (`EntryFlash` and `EntryFade` in `fade.h`). An inline function's literals are
+created where its definition is parsed, a macro's at each use, and those of functions
+defined in a class when the class ends.
 
-- MWCC zeroes its work blocks itself: blocks pre-filled with `0x41` at `GlobalAlloc` return
-  read back as zero in every arena-sized block, so the host allocator contributes nothing.
-- Compiling the game units in one process in the retail project order gives the same code
-  as compiling each alone, for all 183 units that then used the default flags and a preceding context TU;
-  five of them differ in `.debug` bytes only.
-- A shorter and a longer checkout path gave the same code at that head. The path's
-  length can still reach the code (checkout-path note below).
-- Padding is not stale: of 657 padding constructs in 48 files, removing any one of 653
-  changes the object (delta debugging per unit against the raw object, all sections).
-- Without padding the affected nodes do not read zeros; they read other residue. In
-  `enemyB`, 12 of 39 float nodes get a zero/nonzero byte opposite to the one retail's
-  order needs.
-
-So the padding and the header visibility guards stand in for token-level differences
-between our headers and earlier function bodies and the original ones, not for an
-environment setting. The one environment input found is the checkout path's length.
-
-Header visibility guards (`#ifdef` macros that hide declarations from some units, labeled
-`FAKEMATCH: visibility guard`): 50 were folded out together with every link object
-unchanged, the four fade guards by declaring the default arguments once (below), and
-five more when the test compared code rather than whole objects: an added declaration
-renumbers the compiler's `@N` literal names, which changes the object but not the image.
-`ENTRYAFTERIMAGE_T_CTOR` and `CCPARTICLE_FORCE_FIELD_CTOR` went once the units that wrote
-those constructors out by hand used the real ones (see Retail evidence); `PARTICLE_IMPL`,
-`ENEMY_CPP` and `CCENEMY_CLEAR_CONDITION` only hid plain member declarations (the last two
-the same one, twice) and folded with no code change; `CCDIRECTLIGHT_API` went when
-`ccSpotLight` became visible together with `ccDirectLight` (alone, `ccDirectLight` moved
-one constant in `ccMenuCtrl::BuyMenuDisp`). `CCCHAR_CHECK_LEVEL_UP`, `CCCHAR_BOSS_PARAM`,
-`CCCLUMP_DEFAULT_CTOR` and `CCCLUMP_STREAM_CTOR` each moved one or two float orders and
-folded with a neutral spelling there (`++sd->circleCompleteFieldCount` in
-`ccMagicCircle::main`, `this->SetBaseParam(...)` in the `ccBoss08_b` constructor). Of the
-15 left, five change code (`CCCHAR_ENEMY_PARAM`, `CCEFF_STREAM_CONSTRUCTOR`,
-`CC_SYSTEM_INLINE_API`, `ENEMY_ACT_ESCAPE_TYPE`, `WORLD_MAN_INIT_API`): each exposes an
-inline body or an overload to more units, and a few early functions there then read
-different residue. The other ten do not compile when forced on, because units still
-carry private copies of the guarded declarations. Test a guard by forcing it on in every unit and requiring the five
-image checksums, alone and together with the ones already removed.
-
-Default arguments read what the declarations before them left. A default argument's
-float node is created once, where the declaration is parsed, at the start of the node
-arena (after the nodes of any array bound earlier in the class); a call that uses the
-default takes that node's byte. Forcing the byte when the node is created changes the
-order at every such call. What the node reads:
-
-- A function body's opening brace leaves a position record 0x80 past the arena start,
-  and the node at +0x90 reads the high byte of that brace's line number. The byte is
-  nonzero exactly when the last body parsed before the class starts at line 256 or
-  later of its file. This is the one place where line numbers reach the code.
-- Some member declarations leave a pointer where the node at +0x30 reads: seen for a
-  non-`void` member whose parameter list begins with a pointer to the class being
-  defined (`int Check(W*, float*)`, `W* Find(W* from, int id)`), not for `void` ones.
-- The `check_size_` typedefs are parsed as expressions and overwrite the same bytes.
-  Compiling all 595 out changes eleven functions, every one a call that takes
-  `EntryFlash2` or `EntryFlash3` defaults.
-
-Function bodies overwrite the arena start themselves, so this residue reaches only
-default-argument nodes.
-
-A nonzero byte is often the second byte of a pointer into the compiler's permanent heap
-(a node reads byte 1 of the word 4 bytes into it). Every declaration parsed earlier
-moves that heap, so the byte passes through zero once in 256 values, and a header change
-can flip a call that has nothing to do with it: adding 240 prototypes to headers turned
-`254` into `0` under the `5.0f` of `ccBossKyvia02`'s `StopBoss` helper and under one
-`EntryFlash3` default in `audio.cpp`. After header work, compare every function with a
-matching tree, not only the checksums of the units touched; repair a flipped call with
-a neutral spelling (`this->`, how many trailing arguments are written, one helper calling
-another), or leave that unit's includes as they were.
-
-`ccScFade::EntryFlash` shows it. Retail sets `$f12`, `$f14`, `$f13`, `$f15` in that
-order at all 113 calls that pass the rectangle (0, 0, 512, 384), in 24 units; calls
-that have to write a rectangle (448 high) vary. One declaration with default arguments
-explains that, with node bytes (nonzero, 0, nonzero, 0); with the first byte zero the
-order still comes out wherever the zero is materialised first. `fade.h` therefore
-declares the four `Entry*` functions once, and `system.h` includes it last, after
-`ccSpadAlloc` (line 270), so every unit's nodes read (0, 0, 1, 0), then (0, 0, n, n),
-(n, n, n, 1) and (n, 0, 0, n) for `EntryFlash2`, `EntryFlash3` and `EntryFade`. That
-gives `EntryFlash` at 105 calls, `EntryFlash3` in argument order, and `EntryFade` as
-12 15 13 14, retail's order at `ccMenuCtrl::InuMenu`'s second call. Open: the original
-predecessor also set the first byte. Until it is found, `ccBoss02::AllAttack`,
-`ccBoss04::OnThunderStorm`, `ccBoss08_c::OnThinkLaser`, `ccBossEffIceBreak::Draw`,
-`ccBossEffTeraLaser::Draw`, `ccGimEtc::ctrlFountain` and `ccBossKyvia04::BIGMegidFlame`
-keep a helper or a written-out rectangle; forcing that byte matches all seven with the
-plain call. `EntryFlash2` and the natural `EntryFade` calls write their rectangle.
-
-Optimizer-created float nodes can be explicitly cleared. Check the allocation
-path before attributing an argument-order mismatch to stale bytes.
-
-`ccEnemyD::exclusive` is a small reproduction of the difference between raw
-and placeholder compilation. With stock 3.0.1, the normal runtime-helper
-context and the movement drafts excluded, tracing `0x4694EB` gives these
-`hascall` bytes. The negative destination is parsed as positive `50.0f`
-under a unary minus; inspect that node, not a nonexistent negative literal.
-
-| Parsed literal | Compiler-only | Placeholder |
-| --- | ---: | ---: |
-| `50.0f` | `0x00` | `0x02` |
-| `0.08f` | `0x15` | `0x00` |
-| `0.0f` | `0x00` | `0x01` |
-| `0.2f` | `0x6C` | `0x00` |
-
-The raw compile orders the sinking call correctly and the zero-destination
-call incorrectly; the placeholder compile does the reverse. Changing only
-these four bytes to `0, 1, 1, 0` in debugger memory makes both diagnostic
-objects score zero in asm-differ, which establishes the cause without changing
-the call signatures, control flow, register allocation or compiler binary.
-The observed bytes describe this checkout and source form, not a stable
-compiler setting.
-
-Writing the destinations as `-50` and `float(0)` matches only the raw object;
-an explicit outer `default: break` matches only the placeholder object. A
-bounded check of member qualifications, explicit pointer comparisons, switch
-defaults and numeric conversions found no form matching both. Debugger-modified
-objects are diagnostic: keep them outside the link and rebuild ordinary objects
-before checking image hashes.
-
-Compiling `moveED` and `moveEDD` before `exclusive` resolves both call orders
-with the unmodified compiler. Both movement routines link from C, with labeled
-`FAKEMATCH` arena padding ahead of their float-order calls, and the unit uses
-plain `cpp` and `.rodata` entries with default flags.
-
-The length of the checkout path reaches the code. MWCC keeps full paths in its heap,
-one for every file it opens and one more for each function's debug record (Wibo
-presents `/a/b` as `Z:\a\b`; `boss08_b` ends with 521 copies of the working directory
-in 49 file paths). Each extra character moves the heap objects allocated after them
-(30 to 60 bytes per character in `boss08_b`, `town01` and `world`). A float node that
-inherits a pointer into that heap, as default-argument nodes do, takes the pointer's
-second byte, which is zero only within 256 bytes above a 64 KB boundary. Of 17,205
-float nodes in 219 units, 1,446 in 137 units inherit such a pointer. Only the length
-counts: compiling from a directory of links to the checkout gives the object of a
-checkout whose path is that long, and names of equal length never differ; the output
-directory's name does not matter, the source file's does. Compiled that way at every
-length from 14 to 110, head `ea519a26` is stable up to 80 and gives a different
-`WORLD::Init` from 81 to 95 (and `source/town01` at 94); at an earlier commit
-`ccBoss08::OnThinkMagic`'s `40.0f`/`100.0f` loads swapped between `~/imoq` and
-`~/imoq2`, so GCMN passed in one clone and failed in the other. A header change moves
-the same heap and with it the lengths at which a unit flips. When a float order
-differs on one machine only, compare the checkout paths' lengths first.
-
-That dependence ended when every file got its name on its first line
-([File names and stale memory](#file-names-and-stale-memory)): the compiler then
-holds the declared paths, not the real ones, and the 219 units compile the same at
-every checkout path length from 10 to 110.
-
-An inline function's float nodes are allocated when its definition is parsed, so its
-position in the TU decides which garbage its constants read. Statements before a call
-shift the call's argument nodes: in the `ccView` constructor each `this->` on a member
-store moves them by -0x10 and `this->SetFrame(...)` by +0x80. Comment text does not:
-removing every comment in place, or lengthening each, leaves all 219 units' code
-unchanged at head `019f4087`. A repeated block written as a macro allocates its nodes
-at each use instead. In `ccFellow::Action`, the face-target block as an inline function
-moved the `1.0f` argument in the following `CheckNote`; as a macro, both match.
-
-The deciding node is not always the call's own literal. In the `MailList_control`
-constructor, both `SetFrame` calls follow the `IconScale = 1.0f` node's byte rather
-than their own `1.0f`. Unguarding that constructor also moved later functions to a
-new arena block, so recheck every matched function after it.
-
-A shared-header edit reaches every unit that includes it. Moving `sceGsClamp` from
-`libcc3d_tex.h` to `libgraph.h`, to type `ccBufferSampling::clamp`, kept main
-matching and swapped float argument loads in `ROOTTOWN05`'s constructor and in
-`ccBoss04::OnThinkEpitaphWave` and `OnThunderStorm`. The class is now declared in
-`libcc3d_tex.h` and in `syslayer.h`, each under the other's include guard, because
-`sprite.cpp` declares reduced texture classes and cannot take the texture header;
-a new guard macro moved the nodes again. `town05.cpp` reaches `syslayer.h` first,
-and its constructor matches once the unit names `libcc3d_tex.h` itself (any
-position in its include list but one). Build all five images after a header edit.
+The checkout path's length reached the code the same way: MWCC keeps the full path of
+every file it opens, and of each function's debug record, in that heap. Naming every
+file on its first line ended that; the units compile the same at every checkout path
+length from 10 to 110.
 
 Inline assembly inhibits Global CSE in `cameraShockAbsorber`. Clearing its
 vector offset with `sq` preserves the separate old-angle conversions and retail
@@ -1456,12 +1302,9 @@ the spill tie onto `tbtElm` as in retail. Its six drain-alpha calls go through a
 `DrainAlpha4` wrapper (`FAKEMATCH`) that loads the alpha before the sprite. `DataDrainMenu`
 rolls both drains in its recorded `fn` through a `DrainRoll(int&)` inline, counts nearby
 enemies in `sn`, and declares `tsmEne` first in case 0 (`FAKEMATCH`) so it colors before
-`fn`. Labeled arena padding places the warning flash, the fade constants, and the first
-window positions of `ImportantItemMenuDisp` and `TradeMenuDisp`. menu links every function
-from C.
+`fn`. menu links every function from C.
 `GateMenu` counts its second and third loops in an extra `z` (`FAKEMATCH`; retail records
-none), which leaves `y` and `i` in retail's registers; `CurList(this)`,
-`switch (this->proccess)` and `++proccess` place its flash constants.
+none), which leaves `y` and `i` in retail's registers.
 `StatusMenu` and `StatusMenuDisp` declare `cmnd` last among their function-level locals;
 a long-lived local declared last is colored ahead of `this`, as retail's `$s0` requires.
 `StatusMenuDisp`'s party loop increments with `++y`, and `EquipmentMenuDisp` then counts
@@ -1658,12 +1501,8 @@ frame moves the other locals belong to their own blocks too
 construct in declaration order, so it has to go there before a later member can use its
 own constructor.
 
-When a unit drops a private class copy for the header's class, put the include in its
-alphabetical place first: where a header is included decides which inline bodies the
-unit's own first bodies follow. `boss04`, `town01` and `town02` matched there and not
-with the include after their other headers. A unit that still differs then usually has
-one float-order site left, and one neutral spelling near it (`this->`, `!= 0`,
-`ClearVector` for the `ZERO_VECTOR` macro) restores it.
+When a unit drops a private class copy for the header's class and a float order changes,
+make the unit's lists again; where the header is included no longer matters.
 
 A local gets a record only if it survives to the back end. One the optimizer forwards
 into its uses leaves none, nor does a bare declaration; one that is merged or dead is
@@ -3850,15 +3689,8 @@ VU memory. Its VU1 microprogram entry points link as absolute addresses (`D_20C8
 `D_2198`, `D_26F0`, `D_27D0`), as libcc3d's do; they are not main-memory pointers.
 The match depends on grouping each packet-size sum as retail evaluates it.
 
-EnemyD's `moveED` and `moveEDD` differ from plain source only in float argument
-scheduling and link with labeled `FAKEMATCH` arena padding: one
-`(void)(0, ..., 0);` with n zeros moves the later nodes 0x20 + 0x60 * n.
-`exclusive` matches with both movement bodies compiled ahead of it but differs
-with their assembly placeholders. Linked alone it is exact when its float nodes are forced, and its
-neutral spellings (`this->`, `!= 0`) move them between -0x80 and +0xc0. The
-compiler-only object fits at -0x10, +0x60 and +0xc0 and the placeholder
-object at -0x50, +0x20 and +0x90: the two compiles leave different bytes and
-no position serves both.
+EnemyD's `moveED`, `moveEDD` and `exclusive` differ from plain source only in float
+argument order, which their lists state.
 
 ### Shared character parameters and damage
 
@@ -4085,40 +3917,11 @@ fountain records.
 
 `source/bosseff.cpp` links all 214 native bodies from C.
 
-`ccBossEffCinemaFade::Init` sets its frame through `ccLayer::SetFrame` at the
-call site. An inferred file-local helper holding the constants compiled the
-same instructions in a different order: its float nodes are created when the
-helper is parsed, near the start of the arena, where the nearest position with
-the bytes retail needs (second `0.0f` and second `1.0f` nonzero, the rest zero)
-is 0x5a8 further on. At the call site the nodes sit 0xa80 further and one
-`this->` (-0x10) reaches a fitting position; it is written on the layer store.
-The bare `m_layer->view->SetFrame` loads the view before the constants and
-does not match under any bytes. The method is the one described for the event
-manager's `DispInfo`.
-
-`ccBossEffIceBreak::Draw` is exact when its call bytes are forced: both
-`EntryFlash` groups `(0.0f, 0.0f, 512.0f, 384.0f)` need nonzero, zero, nonzero,
-zero, and the second `effIceRock` pair needs its `1.0f` zero. Each `this->`
-moves the later nodes by -0x10 and `++m_proccess` by -0x40, and eleven member
-accesses lie between the two flashes, but the first flash is the first thing
-the function parses after its `switch`. Its nodes fit 0x60 or 0x70 further on
-and the only spelling ahead of them, `this->m_proccess`, moves them back, so
-that group is placed with labeled `FAKEMATCH` padding. Retail tests the state against 2,
-1 and 0 in that order, which is a `switch` and rules out an `if` chain there.
-
-`ccBossEffCinemaFade::Draw` is exact when the `512.0f` node of its first,
-second, ninth and tenth `EntryFlash` calls is forced nonzero (the fourth
-already is). The later calls have fitting positions within reach of the
-member accesses between them. The first two do not: their `512.0f` nodes are
-0x798 apart with three member accesses between, and the only pairs of fitting
-shifts that close are (+0xe0, +0xe0 or +0xb0), (+0x100, +0xe0) and
-(-0x1f0, -0x200). Ahead of the first call the function offers one `!= 0` test
-(+0x60) and seven `this->` (-0x10 each), so neither end is reachable with
-spellings and the function carries labeled `FAKEMATCH` padding.
-
-In both functions, empty blocks, discarded expressions, and dead loops can
-position the float nodes to reproduce retail; such padding is a `FAKEMATCH`
-construct and supplies no evidence for the original source.
+`ccBossEffCinemaFade::Init` sets its frame through `ccLayer::SetFrame` at the call
+site; the bare `m_layer->view->SetFrame` loads the view before the constants and does
+not match under any bytes. `ccBossEffIceBreak::Draw` and `ccBossEffCinemaFade::Draw`
+take their `EntryFlash` argument orders from lists. Retail tests the ice break's state
+against 2, 1 and 0 in that order, which is a `switch` and rules out an `if` chain.
 
 The 72-entry cinema-name table and its strings are source-owned with relocatable
 pointers. Cinema setup also owns its three field-specific CCS names. The remaining
@@ -4606,13 +4409,8 @@ and `ret` and `texp` are dead copies of the minimap result and the texture data.
 A zero-valued float argument takes its `hascall` byte from the first `0.0f`
 constant of the same value earlier in the block, which the optimizer clones into
 the call; in `SetRoom` each arm's fog call follows its `rpos[2] = 0.0f` node.
-`SetRoom` links with labeled `FAKEMATCH` arena padding ahead of seven of those
-stores. Its nine constant fog calls differ only in argument order, each taking
-the zero's byte from the arm's `rpos[2]` node and the other three from its own
-nodes, and the function is large enough that its nodes spread over several
-arena blocks, so one dump cannot plan them: the calls are placed one at a
-time, tracing again after each insertion. The two table-driven fog calls need
-their single zero clear. The `amb` image, the `symroom` table and its strings
+Its nine constant fog calls differ only in argument order, each taking the zero's
+byte from the arm's `rpos[2]` node and the other three from its own nodes. The `amb` image, the `symroom` table and its strings
 are emitted by the function instead of fallbacks.
 
 A local assigned straight from a call result is coalesced into `v0` and leaves the
