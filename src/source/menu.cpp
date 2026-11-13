@@ -5401,7 +5401,6 @@ void ccMenuCtrl::ChatMenuDisp()
     char str[177];
     int y;
     int i;
-    int mn;
 
     ml = &menuList[menu];
     y = 0;
@@ -5461,6 +5460,8 @@ void ccMenuCtrl::ChatMenuDisp()
         menuKanji->Extract(ccKanjiStrSeparate(chatMenuTag, ml->page));
         switch (ml->page) {
         case 0:
+            int mn;
+
             mn = 8;
             if (game->area != 2 || (game->area == 2 && (worldman->GetDungeonType() == 8 || worldman->GetDungeonType() == 9)) || game->inBattle || !eventMng->CheckOperate(14, 1)) {
                 mn = 7;
@@ -5536,28 +5537,24 @@ void ccMenuCtrl::ChatMenu1()
     ccMenuList* ml;
     char str[64];
     int i;
-    int pn;
     ccSpcChar* cmnd;
-    char* strc;
-    ccMsgData m;
 
     ml = &menuList[menu];
     cmnd = 0;
-    {
-        int y;
+    int y;
+    int pn;
 
-        y = 0;
-        pn = -1;
-        for (i = 1; i < 3; i++) {
-            cmnd = (ccSpcChar*)ccPartyManager.GetMemberChar(i);
-            if (cmnd) {
-                if (y == chatMember) {
-                    pn = i - 1;
-                    break;
-                }
-
-                y++;
+    y = 0;
+    pn = -1;
+    for (i = 1; i < 3; i++) {
+        cmnd = (ccSpcChar*)ccPartyManager.GetMemberChar(i);
+        if (cmnd) {
+            if (y == chatMember) {
+                pn = i - 1;
+                break;
             }
+
+            y++;
         }
     }
 
@@ -5626,8 +5623,6 @@ void ccMenuCtrl::ChatMenu1()
             BackMenu();
         }
         else if (i == saveData->assignPADok) {
-            int y;
-
             if (game->area == 0) {
                 if (ml->select == 0) {
                 {
@@ -5763,6 +5758,8 @@ void ccMenuCtrl::ChatMenu1()
             }
 
             chatSkill = -1;
+            int y;
+
             y = 0;
             switch (chatAction) {
             case 11:
@@ -5906,6 +5903,9 @@ void ccMenuCtrl::ChatMenu1()
             }
         }
 
+        char* strc;
+        ccMsgData m;
+
         strc = chatMenuHelp[i];
         m.emode = 0x100;
         m.str[0] = 0;
@@ -5950,8 +5950,6 @@ void ccMenuCtrl::ChatMenu2()
     ccChar* cmnd;
     short* sl0;
     int x;
-    ccMsgData m;
-    ccSkillParam* skp;
 
     ml = &menuList[menu];
     y = 0;
@@ -6035,6 +6033,9 @@ void ccMenuCtrl::ChatMenu2()
                 }
             }
         }
+
+        ccMsgData m;
+        ccSkillParam* skp;
 
         m.emode = 0x100;
         if (sl[ml->select] >= 0) {
@@ -13919,7 +13920,6 @@ void ccMenuCtrl::ItemStatusMenu()
     int i;
     int x;
     ccItemList* il;
-    ccMsgData m;
 
     ml = &menuList[menu];
     y = 0;
@@ -13983,6 +13983,8 @@ void ccMenuCtrl::ItemStatusMenu()
                 break;
             }
         }
+
+        ccMsgData m;
 
         m.emode = 0x100;
         SetItemHelp(&m, il->category, il->id);
@@ -14704,7 +14706,6 @@ void ccMenuCtrl::FountainMenu3()
     ccMenuList* ml;
     char str[145];
     int i;
-    ccMsgData m;
 
     ml = &menuList[menu];
     switch (proccess) {
@@ -14856,9 +14857,9 @@ void ccMenuCtrl::FountainMenu3()
         }
         break;
     case 7: {
+        int elv;
         short* fet;
         int in;
-        int elv;
 
         elv = game->GetServer();
         if (worldman->wordparam->areaLevel > 3) {
@@ -15069,6 +15070,8 @@ void ccMenuCtrl::FountainMenu3()
                         inp = 28;
                         ccSeOn(93);
                     }
+
+                    ccMsgData m;
 
                     m.emode = 0x100;
                     m.str[0] = 0;
@@ -19776,12 +19779,6 @@ void ccMenuCtrl::ItemDrawMenu()
     ccMsgData m;
     ccItemList* il;
     int x;
-    int i;
-    int mn;
-    int sn;
-    char str[41];
-    char strN[33];
-    char* strw;
 
     ml = &menuList[menu];
     switch (proccess) {
@@ -19811,21 +19808,18 @@ void ccMenuCtrl::ItemDrawMenu()
         SetPlItemList(ml->page, itlist, 1);
         il = &itlist[ml->select];
         reverseHead = 0;
-        {
-            int i;
-            int in;
+        for (int i = ml->dy; i < ml->y + ml->dy; i++) {
+            if (itlist[i].category >= 0 && itlist[i].id >= 0 && itlist[i].num > 0) {
+                int in;
 
-            for (i = ml->dy; i < ml->y + ml->dy; i++) {
-                if (itlist[i].category >= 0 && itlist[i].id >= 0 && itlist[i].num > 0) {
-                    in = saveData->GetItemNum(0, itlist[i].category, itlist[i].id);
-                    if (in > 0) {
-                        if (in >= 99) {
-                            reverseHead |= 1 << (i - ml->dy);
-                        }
-                    }
-                    else if (saveData->GetItemSlot(0) < 0) {
+                in = saveData->GetItemNum(0, itlist[i].category, itlist[i].id);
+                if (in > 0) {
+                    if (in >= 99) {
                         reverseHead |= 1 << (i - ml->dy);
                     }
+                }
+                else if (saveData->GetItemSlot(0) < 0) {
+                    reverseHead |= 1 << (i - ml->dy);
                 }
             }
         }
@@ -19838,6 +19832,8 @@ void ccMenuCtrl::ItemDrawMenu()
                 break;
             }
         }
+
+        int i;
 
         i = OkCancelPush();
         if (i == saveData->assignPADcancel) {
@@ -19882,6 +19878,9 @@ void ccMenuCtrl::ItemDrawMenu()
         ccMsg->DispMsg(&m, 0);
         break;
     case 2:
+        int mn;
+        int sn;
+
         SetPlItemList(ml->page, itlist, 0);
         il = &itlist[ml->select];
         mn = il->num;
@@ -19956,6 +19955,9 @@ void ccMenuCtrl::ItemDrawMenu()
         break;
     case 3:
         if (!menuStatus) {
+            char str[41];
+            char strN[33];
+
             SetPlItemList(ml->page, itlist, 0);
             il = &itlist[ml->select];
             strcpy(str, ccKanjiStrSeparate(itemDrawMenuHelp[1], 0));
@@ -20024,6 +20026,8 @@ void ccMenuCtrl::ItemDrawMenu()
         break;
     case 10:
         if (!menuStatus) {
+            char* strw;
+
             strw = itemDrawMenuHelp[waitCount];
             OpenInfo3(ccKanjiStrSeparate(strw, 0), ccKanjiStrSeparate(strw, 1), ccKanjiStrSeparate(strw, 2), -1, -1);
             proccess++;
@@ -22240,7 +22244,6 @@ ccHackMenu::ccHackMenu(ccStream* c)
     int i;
     ccObj* obj;
     EVENTAREA_INFO* info;
-    int s;
 
     crystal = 0;
     frame = 0;
@@ -22270,6 +22273,7 @@ ccHackMenu::ccHackMenu(ccStream* c)
     crystalAnm->AnimateForward();
     crystalAnm->SetFogSw(0);
     ccSubstSearchResult resultOn;
+    int s;
     crystalAnm->GetSubstAdrs("OBJ_xdhon*", &resultOn);
     for (i = 0; i < 32; i++) {
         ((ccObj*)resultOn.tbl[i].adrs)->dispSW = 0;

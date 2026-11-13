@@ -1794,6 +1794,7 @@ static inline void Spline(float* pos, float* p1, float* p2, float* p3, float* p4
 void ccBossKyvia04::LightAtk()
 {
     float vec[4];
+    float TogetPos[4];
     ccChar* ch;
     int charNum;
     int Rnd;
@@ -1828,8 +1829,6 @@ void ccBossKyvia04::LightAtk()
             }
         }
         else {
-            float TogetPos[4];
-
             ClearVector(LOffset);
             ClearVector(MoveTransfer);
             sceVu0CopyVector(LOffset, pos);
@@ -2374,9 +2373,6 @@ void ccBossKyvia04::MagicBallAtk()
 
 void ccBossKyvia04::ThunderboltAtk()
 {
-    int i;
-    ccParticleGenerator* Gp;
-
     switch (actProccess) {
     case 0:
         if (!FightFlg) {
@@ -2551,9 +2547,9 @@ void ccBossKyvia04::ThunderboltAtk()
         sceVu0AddVector(Ltemp, Ltemp, Lpos);
         bossCam->SetFreeCamPosView(Ltemp, Ltview);
         if (ThunderSound()) {
-            int bossNo;
-            float boltvec[4];
             ccBossEffThunderbolt* bolt;
+            float boltvec[4];
+            int bossNo;
 
             actProccess = 3;
             actCount = 0;
@@ -2566,11 +2562,13 @@ void ccBossKyvia04::ThunderboltAtk()
         break;
     }
     case 2: {
-        ccChar* ch;
-        int bossNo;
+        ccBossEffThunderbolt* bolt;
         float boltvec[4];
         float boltpos[4];
-        ccBossEffThunderbolt* bolt;
+        int bossNo;
+        ccChar* ch;
+        int i;
+        ccParticleGenerator* Gp;
 
         ClearVector(boltvec);
         boltvec[2] = 500.0f;

@@ -1615,9 +1615,6 @@ void ccBossKyvia03::MagicBallAtk()
 
 void ccBossKyvia03::ThunderboltAtk()
 {
-    int i;
-    ccParticleGenerator* Gp;
-
     switch (actProccess) {
     case 0:
         if (SlaveCore->GetActNum()) {
@@ -1748,9 +1745,9 @@ void ccBossKyvia03::ThunderboltAtk()
         sceVu0AddVector(Ltemp, Ltemp, Lpos);
         bossCam->SetFreeCamPosView(Ltemp, Ltview);
         if (ThunderSound()) {
-            int bossNo;
-            float boltvec[4];
             ccBossEffThunderbolt* bolt;
+            float boltvec[4];
+            int bossNo;
 
             actProccess = 3;
             actCount = 0;
@@ -1763,11 +1760,13 @@ void ccBossKyvia03::ThunderboltAtk()
         break;
     }
     case 2: {
-        ccChar* ch;
-        int bossNo;
+        ccBossEffThunderbolt* bolt;
         float boltvec[4];
         float boltpos[4];
-        ccBossEffThunderbolt* bolt;
+        int bossNo;
+        ccChar* ch;
+        int i;
+        ccParticleGenerator* Gp;
 
         ClearVector(boltvec);
         boltvec[2] = 500.0f;

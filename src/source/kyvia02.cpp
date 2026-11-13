@@ -1497,9 +1497,6 @@ void ccBossKyvia02::MegidFlame()
 
 void ccBossKyvia02::ThunderboltAtk()
 {
-    int i;
-    ccParticleGenerator* Gp;
-
     switch (actProccess) {
     case 0:
         if (SlaveCore->GetActNum()) {
@@ -1623,9 +1620,9 @@ void ccBossKyvia02::ThunderboltAtk()
         sceVu0AddVector(Ltemp, Ltemp, Lpos);
         bossCam->SetFreeCamPosView(Ltemp, Ltempview);
         if (ThunderSound()) {
-            int bossNo;
-            float boltvec[4];
             ccBossEffThunderbolt* bolt;
+            float boltvec[4];
+            int bossNo;
 
             actProccess = 3;
             actCount = 0;
@@ -1639,12 +1636,14 @@ void ccBossKyvia02::ThunderboltAtk()
         break;
     }
     case 2: {
-        ccChar* ch;
-        unsigned char t_flg;
-        int bossNo;
+        ccBossEffThunderbolt* bolt;
         float boltvec[4];
         float boltpos[4];
-        ccBossEffThunderbolt* bolt;
+        int bossNo;
+        unsigned char t_flg;
+        ccChar* ch;
+        int i;
+        ccParticleGenerator* Gp;
 
         ClearVector(boltvec);
         boltvec[2] = 500.0f;

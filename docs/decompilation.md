@@ -845,6 +845,13 @@ declarations fixed sndlib's `ccSeOn3D`, `calcVel` and `ccSqFade`, player's `P2WP
 and `SetTargetDist`, skill's `ccThSkill` and `ccSkillCheck`, and personal's
 `CheckSkillOtherSPC`, `CurePoisonSPC` and `MoveP2P`, which matched on the first build
 that way. Keep an initialized declaration after any declaration its initializer reads.
+The list is flat and runs over the whole function, nested blocks included, so it gives
+the order in which every local was created. A local listed after a nested block's
+variable was declared where it is first used, not at the top: `ccMenuCtrl::ChatMenu1`
+declares `y` and `pn` after its first statements, its second `y` after the three `chk`
+blocks, and `strc` and `m` where the help text is built; `FountainMenu3`, `ChatMenu2` and
+`ItemStatusMenu` declare their `ccMsgData m` the same way, and the Kyvia `ThunderboltAtk`
+functions declare `i` and `Gp` inside the last case.
 A used `const int` cache initialized from a record field still appears as a local
 in this toolchain's DWARF. The qualifier alone does not explain a missing cache name.
 
@@ -1412,8 +1419,8 @@ lists now stand ahead of the literals.
 **`#pragma stale_helper_args(a0, a1)`** on a unit's second line states what the
 compiler's helper-argument masks held when retail compiled the file. MWCC emits each
 runtime-helper call (float to int, double arithmetic) with the argument registers of
-every helper call compiled before it, in this file or an earlier one of the same run,
-because it never clears them; values computed ahead of such a call stay out of those
+every helper call compiled before it, because it never clears them; values computed
+ahead of such a call stay out of those
 registers. A file that adds two doubles leaves `a0` and `a1`. 58 functions in 38 units
 depend on that. 32 units match only with both set from the start and carry the
 pragma. Six match only without (`evmng`, `mailer`, `menu`, `webnews`, `particle`,
@@ -1425,14 +1432,35 @@ must not have them), so one run in that order does not explain the split.
 `MWRECOMP_HELPER_ARGS_TRACE=1` prints the masks.
 
 The masks grow inside a unit too, so a function with double arithmetic ahead of the
-affected one would supply the state without a pragma, even if the link dropped it.
-Nothing found does: making each unit's inline helpers ordinary functions (310 tried)
-never reproduces a unit, and `water` and `world` need the state at their first
-function. Retail's compiler was not fresh at the start of a file either: the first
-function of `camera.cpp`, `particle.cpp`, `gamectrl.cpp` and `main.cpp` (a file of one
-function) carries the restore-sp record of a function compiled before it, and has
-none when the file is compiled alone. If a unit turns out to hold such a function,
-its pragma goes.
+affected one supplies the state without a pragma, even if the link dropped it. No
+linked function does in these 32 units (none has a two-argument helper call ahead of
+its first dependent function, 15 have none at all, and `water` and `world` depend from
+their first function), and making each unit's inline helpers ordinary functions (310
+tried) never reproduces one. The pragma therefore stands in for source that is not
+reconstructed. Treat it as a FAKEMATCH and remove it when the unit's own code sets the
+state.
+
+Retail's units did hold functions that the link dropped. The restore-sp record of a
+function that never returns repeats the frame size of the function compiled
+immediately before it, and is absent after a frameless one; functions are compiled in
+the order they are defined. Retail has eleven such records and each names a frame that
+the function before it in the image does not have:
+
+| Function | Retail | Function before it in the image |
+| --- | --- | --- |
+| `ccThCamera`, `ccThParticle`, `ccThGameCtrl`, `main` | 0x10, 0x30, 0x20, 0x10 | none: first in the file |
+| `ccThAISystem` | 0x10 | `DeleteDelayMessage`, frameless |
+| `Func_str8000`, `Func_str8800` | 0x40, 0x40 | `ccGetStreamDemoMsg`, frameless; a destructor copy, 0x20 |
+| `ccThEffect` | 0x90 | `ccQuaternionToMatrix`, 0x50 |
+| `ccStream_PlaySceneThread` | 0x30 | a destructor copy, 0x20 |
+| `ccThBoss06` | 0x40 | `ccBoss06BlurParamFuncCB`, 0x30 |
+| `ccThMenu` | 0x30 | `AddSpcItemSub`, 0xC0 |
+
+`Func_str9001`, which follows the linked `Func_str9001sub`, agrees with ours. MWCC
+compiles and emits an unused `static` function and a small function it has inlined
+into its only caller, so either leaves this trace and nothing in the image; an `inline`
+function that is only expanded leaves none. The debug records hold no entry for a
+function without code, so only its place and frame size are known.
 
 ## Retail evidence
 

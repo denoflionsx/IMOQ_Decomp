@@ -1576,7 +1576,6 @@ static char* boss08EyeAnmTbl[15] = { "ANM_ex8nut6", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 // Rings of 3, 5 and 8 eyes around the target
 void ccBoss08_c::CalcTeraLaserPos()
 {
-    int i;
     float tpos[4];
     float tposP[4];
     float p[4];
@@ -1586,6 +1585,7 @@ void ccBoss08_c::CalcTeraLaserPos()
     float RT[3] = { 1000.0f, 1500.0f, 2000.0f };
     float HD[4] = { 1000.0f, 750.0f, 500.0f, 250.0f };
     float rot;
+    int i;
 
     sceVu0CopyVector(tpos, targetPos);
     ccTransPosW2P(tposP, tpos);
@@ -1645,7 +1645,6 @@ void ccBoss08_c::CalcTeraLaserPos()
 // Rings of 3, 5 and 8 facing away; actPos keeps old positions
 void ccBoss08_c::SetupRefrectLaserPos()
 {
-    int i;
     float tpos[4];
     float tposP[4];
     float p[4];
@@ -1656,6 +1655,7 @@ void ccBoss08_c::SetupRefrectLaserPos()
     float HD[4] = { 1000.0f, 2000.0f, 1000.0f, 250.0f };
     float rot;
     float BR;
+    int i;
 
     for (int i = 0; i < 16; i++) {
         sceVu0CopyVector(eye[i].actPos, eye[i].pos);

@@ -62,11 +62,10 @@ sceVu0FMATRIX vibrateMatrix;
 #pragma inline_depth(10)
 void ccThCamera(void* data)
 {
-    ccTscb* tsm;
-    int area;
     int i;
+    int area;
+    ccTscb* tsm;
 
-    area = 0;
     tsm = (ccTscb*)data;
     tsm->name = "CAMERA";
     tcam.cptr = new ccCam;
@@ -74,8 +73,7 @@ void ccThCamera(void* data)
     camResetFlag = 0;
     camTypeLock = 0;
     for (i = 0; i < 8; i++) {
-        area = i;
-        sfList[area].power = -1;
+        sfList[(int)i].power = -1; // FAKEMATCH: the cast keeps this index apart from the others
         sfList[i].cycle = 0;
         sfList[i].time = 0;
         sfList[i].dirc = 0;
@@ -84,6 +82,7 @@ void ccThCamera(void* data)
     vibrateForce = 0.0f;
     *(u_long128*)vibrateOffset = 0;
     tcam.cptr->viewRange = 45.0f;
+    area = game->GetArea(); // never read
     cameraInit(0);
     tcam.resetFlag = 0;
     bcam = ecam = tcam;
