@@ -1117,6 +1117,13 @@ combined system unit defines `ccMalloc`, `ccMemalign`, `ccFree` and the global
 calls to sysmem's static `_ccMalloc` and `_ccFree` are those expansions: the sources call
 the public names, and no class has an `operator delete` of its own.
 
+When an inline member's object is a cast expression, a compound assignment in its body
+takes the member's address first. libccs's `ccStreamDrawLayerList::SetTransparency` sets
+the flag through `addiu $t2, $t1, 0x8C` and `sb $v1, 0($t2)` because it calls
+`((ccObj*)coord)->SetTransparency(t)` and `((ccEffObj*)coord)->SetTransparency(t)`; with
+`coord->SetTransparency(t)` the store carries the offset. `ccCoord::SetTransparency` has
+one definition for every unit.
+
 Two overloads that differ in a pointer parameter make a bare `0` ambiguous. With both
 `ccModel::ChangeClut` overloads declared for every unit, bosseff and effect2 pass
 `static_cast<ccClutChunk*>(0)`. A class that declares a non-inline virtual has a key

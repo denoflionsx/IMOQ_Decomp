@@ -3215,17 +3215,6 @@ void ccClump::SetShadowSw(int sw)
     }
 }
 
-inline void ccCoord::SetTransparency(float t)
-{
-    localtp = t;
-    if (flag & 1) {
-        flag |= 4;
-    }
-    else {
-        worldtp = t;
-    }
-}
-
 void ccClump::SetTransparency(float t)
 {
     int i;

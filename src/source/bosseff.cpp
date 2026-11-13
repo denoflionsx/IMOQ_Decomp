@@ -29,17 +29,6 @@
 #include "source/effect2.h"
 #include "source/bosseff.h"
 
-inline void ccCoord::SetTransparency(float t)
-{
-    localtp = t;
-    if (flag & 1) {
-        flag |= 4;
-    }
-    else {
-        worldtp = t;
-    }
-}
-
 inline void ccCoord::SetMatrix_Pos(float* pos)
 {
     sceVu0UnitMatrix(matrix);

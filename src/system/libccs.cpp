@@ -73,20 +73,6 @@ public:
     }
 }; /* size 0xc */
 
-// Derived world transparency waits for the next recalculation
-inline void ccCoord::SetTransparency(float t)
-{
-    unsigned char* f = &flag;
-
-    localtp = t;
-    if (*f & 1) {
-        *f |= 4;
-    }
-    else {
-        worldtp = t;
-    }
-}
-
 ccStreamReader::ccStreamReader()
 {
 }
@@ -1545,11 +1531,10 @@ void ccStreamDrawLayerList::SetTransparency(float t)
             coord = onow->coord;
             switch (coord->ccstag) {
             case 0x100:
-                coord->SetTransparency(t);
+                ((ccObj*)coord)->SetTransparency(t);
                 break;
             case 0xE00:
-                coord->SetTransparency(t);
-                ((ccEffObj*)coord)->eff.transparency = t;
+                ((ccEffObj*)coord)->SetTransparency(t);
                 break;
             }
         }

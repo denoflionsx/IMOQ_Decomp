@@ -2501,23 +2501,6 @@ void ccStream::DecodeF_Shadow()
     }
 }
 
-inline void ccCoord::SetTransparency(float t)
-{
-    localtp = t;
-    if (flag & 1) {
-        flag |= 4;
-    }
-    else {
-        worldtp = t;
-    }
-}
-
-inline void ccEffObj::SetTransparency(float t)
-{
-    ccCoord::SetTransparency(t);
-    eff.transparency = t;
-}
-
 void ccStream::DecodeF_Obj()
 {
     class S2 {

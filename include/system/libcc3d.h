@@ -989,6 +989,24 @@ public:
     void Modify(ccDrawModelParam* param);
 }; /* size 0x94 */
 
+// Derived world transparency waits for the next recalculation
+inline void ccCoord::SetTransparency(float t)
+{
+    localtp = t;
+    if (flag & 1) {
+        flag |= 4;
+    }
+    else {
+        worldtp = t;
+    }
+}
+
+inline void ccEffObj::SetTransparency(float t)
+{
+    ccCoord::SetTransparency(t);
+    eff.transparency = t;
+}
+
 inline ccClump::ccClump(ccClumpChunk* chunk)
 {
     Init(chunk);
