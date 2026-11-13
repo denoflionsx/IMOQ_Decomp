@@ -1588,17 +1588,16 @@ set, `0` clear, `_` as found. Here `5.0f` is loaded before `0.0f`. A list ahead 
 declaration covers its default arguments (`EntryFlash` in `fade.h`); the literals of
 functions defined inside a class are created when the class ends, so their list
 stands there. Each list was found by recording every literal's byte in the matching
-build and reducing to the ones the unit's object needs (267 lists in 72 files).
+build and reducing to the ones the unit's object needs (294 lists in 74 files).
 `MWRECOMP_HASCALL_TRACE=1` in the compiler's environment prints each literal's byte.
 
 `on`, `off` and `reset` set what every node finds from there on; `reset` means as
-found. Two units still take stale memory as found and carry a labelled
-`#pragma stale_hascall reset`: `menu` (its own code) and `boss04` (from
-`bosseff.h` on, whose nodes that are not literals it needs). In those, and only
-there, padding and neutral spellings still steer the byte.
+found, and under it padding and neutral spellings steer the byte again. No unit
+uses them.
 
-A name for a constant does not record anything retail had: `boss05` and
-`kyviaGomora` passed `sSlowdownRate` where a list now stands ahead of `5.0f`.
+A name for a constant argument does not record anything retail had: `boss05` and
+`kyviaGomora` passed `sSlowdownRate`, and `boss04` named the screen size, where
+lists now stand ahead of the literals.
 
 ## Retail evidence
 

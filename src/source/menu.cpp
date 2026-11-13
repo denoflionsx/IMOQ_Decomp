@@ -48,9 +48,6 @@
 #include "system/system.h"
 #include "system/thread.h"
 
-// FAKEMATCH: stale memory as found
-#pragma stale_hascall reset
-
 ccMenuCtrl* ccMenu;
 
 extern ccSprite* menuWin;
@@ -1440,6 +1437,7 @@ void ccMenuCtrl::Disp()
             n0 = 39;
             n1 = 112;
             n2 = ml->x;
+#pragma stale_hascall(1)
             menuWindow->SetPos(39.0f, 96.0f);
             menuWindow->DispSquareTag(ml->x, ml->y, ml->page, ml->pageNum, 8);
             if (ml->y < ml->my) {
@@ -6589,6 +6587,7 @@ void ccMenuCtrl::SkillMenuDisp()
     menuKanji->SetAlpha(kanjiAlpha);
     settingKanji[0]->SetAlpha(kanjiAlpha);
     font->SetAlpha(kanjiAlpha);
+#pragma stale_hascall(1)
     menuWindow->SetPos(39.0f, 96.0f);
     menuWindow->DispSquareTag(ml->x, ml->y, ml->page, ml->pageNum, 8);
     if (ml->y < ml->my) {
@@ -7017,6 +7016,7 @@ void ccMenuCtrl::ItemMenuDisp()
     menuWindow->SetType(1);
     itemIcon->SetTexPos(0, 288, 9);
     itemIcon->SetSize(14, 16);
+#pragma stale_hascall(1)
     menuWindow->SetPos(39.0f, 96.0f);
     menuWindow->DispSquareTag(ml->x, ml->y, ml->page, ml->pageNum, 8);
     if (ml->y < ml->my) {
@@ -7460,6 +7460,7 @@ void ccMenuCtrl::ImportantItemMenuDisp()
 
     // FAKEMATCH
     (void)(0, 0, 0);
+#pragma stale_hascall(1)
     menuWindow->SetPos(39.0f, 96.0f);
     menuWindow->DispSquareTag(ml->x, ml->y, ml->page, ml->pageNum, 8);
     if (ml->y < ml->my) {
@@ -9200,6 +9201,7 @@ void ccMenuCtrl::StreamMenu()
             sfcnt = 1;
         }
 
+#pragma stale_hascall(0, 0, 0, 1)
         fn = menuFade->EntryFade(sfcnt, 0, sfcol, 0.0f, 0.0f, 512.0f);
         do {
             Disp();
@@ -11917,6 +11919,7 @@ void ccMenuCtrl::ControllerMenuDisp()
 
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
+#pragma stale_hascall(1)
     x = 39.0f;
     y = 56.0f;
     menuWindow->SetPos(x, y);
@@ -12287,6 +12290,7 @@ void ccMenuCtrl::VibrationMenuDisp()
     n0 = 214;
     n1 = 264;
     n2 = ml->x;
+#pragma stale_hascall(1)
     menuWindow->SetPos(200.0f, 248.0f);
     menuWindow->DispSquare(ml->x, ml->y, 0);
     menuKanji->SetClm(16, 0, 0, 1);
@@ -12723,6 +12727,7 @@ void ccMenuCtrl::DataDrainDemoMenuDisp()
     n0 = 214;
     n1 = 264;
     n2 = ml->x;
+#pragma stale_hascall(1)
     this->menuWindow->SetPos(200.0f, 248.0f);
     this->menuWindow->DispSquare(ml->x, ml->y, 0);
     menuKanji->SetClm(16, 0, 0, 1);
@@ -12809,6 +12814,7 @@ void ccMenuCtrl::VoiceMenuDisp()
 
     ml = &menuList[menu];
     n2 = ml->x;
+#pragma stale_hascall(1)
     menuWindow->SetPos(200.0f, 248.0f);
     menuWindow->DispSquare(ml->x, ml->y, 0);
     menuKanji->SetClm(16, 0, 0, 1);
@@ -12895,6 +12901,7 @@ void ccMenuCtrl::StrwinMenuDisp()
 
     ml = &menuList[menu];
     n2 = ml->x;
+#pragma stale_hascall(1)
     menuWindow->SetPos(200.0f, 248.0f);
     menuWindow->DispSquare(ml->x, ml->y, 0);
     menuKanji->SetClm(16, 0, 0, 1);
@@ -15211,6 +15218,7 @@ void ccMenuCtrl::FountainMenuDisp2()
     int y;
 
     ml = &menuList[menu];
+#pragma stale_hascall(1)
     this->menuWindow->SetPos(39.0f, 96.0f);
     if (ml->my > ml->y) {
         menuWindow->DispSquareSB(11, ml->y, ml->dy, ml->my, 0, TitleOf(ml));
@@ -16035,6 +16043,7 @@ void ccMenuCtrl::BreedingMenuDisp()
     menuKanji->SetClm(16, 0, 0, 1);
     font->SetAlpha(alpha);
     font->SetType(1);
+#pragma stale_hascall(1)
     menuWindow->SetPos(39.0f, 36.0f);
     if (ml->my > ml->y) {
         menuWindow->DispSquareSB(11, ml->y, ml->dy, ml->my, 0, TitleOf(ml));
@@ -17866,6 +17875,7 @@ void ccMenuCtrl::TradeMenuDisp()
             settingKanji[1]->Extract(str);
             settingKanji[2]->kt = 0;
             settingKanji[2]->SetClm(16, 0, 0, 1);
+#pragma stale_hascall(1)
             x = 278.0f;
             y = 144.0f;
             my = 0;
@@ -18993,6 +19003,7 @@ void ccMenuCtrl::BuyMenuDisp()
 
     menuWindow->SetAlpha(alpha);
     menuKanji->SetAlpha(alpha);
+#pragma stale_hascall(1)
     menuWindow->SetPos(39.0f, 96.0f);
     menuWindow->DispSquareTag(ml->x, ml->y, 0, 1, 8);
     if (ml->y < ml->my) {
@@ -20211,6 +20222,7 @@ void ccMenuCtrl::ItemDrawMenuDisp()
     menuWindow->SetType(1);
     itemIcon->SetTexPos(0, 288, 9);
     itemIcon->SetSize(14, 16);
+#pragma stale_hascall(1)
     menuWindow->SetPos(39.0f, 96.0f);
     menuWindow->DispSquareTag(ml->x, ml->y, ml->page, ml->pageNum, 8);
     if (ml->y < ml->my) {
@@ -20366,6 +20378,7 @@ void ccMenuCtrl::GateMenu()
         cmndTargetFix = 1;
         if (firstTime && ccCheckTarget(cmndTarget)) {
             cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
+#pragma stale_hascall(0, 0, 0, 0, 1, 1)
             menuFade->EntryFlash(8, 0x3040C0C0, 0.0f, 0.0f, 512.0f, 448.0f);
         }
 
@@ -20411,6 +20424,7 @@ void ccMenuCtrl::GateMenu()
         if (i == saveData->assignPADcancel) {
             if (ccCheckTarget(cmndTarget)) {
                 cmndTarget->EntryAffect(plw.pw, 0, 0, 0, 0);
+#pragma stale_hascall(0, 0, 0, 0, 1)
                 menuFade->EntryFlash(8, 0x3040C0C0, 0.0f, 0.0f, 512.0f, 448.0f);
             }
 
@@ -21749,6 +21763,7 @@ void ccMenuCtrl::GtListMenuDisp()
 
     font->SetType(1);
     font->ctrl = font->ctrl | 0x10;
+#pragma stale_hascall(1)
     menuWindow->SetPos(39.0f, 96.0f);
     if (ml->my > ml->y) {
         menuWindow->DispSquareSB(ml->x, ml->y, ml->dy, ml->my, 0, "WORD");
@@ -22015,6 +22030,7 @@ void ccMenuCtrl::GtRecordMenuDisp()
     ml = &menuList[menu];
     font->SetType(1);
     font->ctrl = font->ctrl | 0x10;
+#pragma stale_hascall(1)
     this->menuWindow->SetPos(39.0f, 96.0f);
     if (ml->my > ml->y) {
         menuWindow->DispSquareSB(ml->x, ml->y, ml->dy, ml->my, 0, "WORD");
@@ -22691,6 +22707,7 @@ void ccMenuCtrl::GtHackMenu()
         }
         else if (waitCount > 30) {
             waitCount = 0;
+#pragma stale_hascall(0, 0, 0, 0, 0, 1)
             menuFade->EntryFlash2(2, 8, 0x1C4040FF, 0.0f, 0.0f, 512.0f, 448.0f);
             ccSeOn(20);
             temp[4]++;
@@ -22715,6 +22732,7 @@ void ccMenuCtrl::GtHackMenu()
             }
 
             if (waitCount == 45) {
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 1)
                 fade = menuFade->EntryFade(20, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
             }
 
@@ -22748,6 +22766,7 @@ void ccMenuCtrl::GtHackMenu()
             ccBreathThread(1);
         }
 
+#pragma stale_hascall(0, 0, 0, 0, 1, 1)
         menuFade->EntryFlash(10, 0x50E0C000, 0.0f, 0.0f, 512.0f, 448.0f);
         ccs = ccStream::GetCCSAdrs("xdhhack");
         hm = new ccHackMenu(ccs);
@@ -23245,6 +23264,7 @@ void ccMenuCtrl::GateMenuT()
             ccEvVoiceStop();
             ccSeOn(16);
             cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
+#pragma stale_hascall(0, 0, 0, 1, 0, 1)
             this->menuFade->EntryFlash(8, 0x3040C0C0, 0.0f, 0.0f, 512.0f, 448.0f);
             menuStatus = 1;
             ExtractListNames(this);

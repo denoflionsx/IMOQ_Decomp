@@ -32,14 +32,9 @@
 #include "system/system.h"
 #include "system/thread.h"
 #include "source/areab0.h"
-// FAKEMATCH: stale memory as found
-#pragma stale_hascall reset
 #include "source/bosseff.h"
 
 static const float sPi = 3.1415927f;
-static const float sScreenWidth = 512.0f;
-static const float sScreenHeight = 384.0f;
-static const float sTransparencyStep = 0.016666668f;
 
 inline void CopyPosOf(float* d, ccChar* c)
 {
@@ -67,7 +62,7 @@ public:
     {
         layer = new ccLayer;
         layer->Init(0xFE, sysLayer.view);
-        layer->SetFrame(0.0f, 0.0f, sScreenWidth, sScreenHeight, sScreenWidth / 2.0f, sScreenHeight / 2.0f, 1.0f, 1.0f);
+        layer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
         ZERO_VECTOR(pos);
         ZERO_VECTOR(dirc);
     }
@@ -90,6 +85,7 @@ public:
         worldman->SetActiveLayer(0);
         return aws;
     }
+#pragma stale_hascall(0, 0, 0, 0, 0, 1, 0, 1, 0, 1)
 }; /* size 0x140 */
 typedef char check_size_PRED_TEXT[sizeof(PRED_TEXT) == 0x140 ? 1 : -1];
 
@@ -580,6 +576,7 @@ void ccBoss04::OnThinkDmg()
     struct zzSw_1 {
         int a;
     };
+#pragma stale_hascall(0, 1)
     SpdDown(0.0f, 5.0f);
 }
 
@@ -1133,6 +1130,7 @@ int ccBoss04::OnThunderStorm()
             actSubProccess++;
             actSubCount = 0;
             this->OffDraw();
+#pragma stale_hascall(0, 0, 1, 0, 1)
             scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             sceVu0CopyVector(vp, targetPos);
             sceVu0CopyVector(d, dirc);
@@ -1457,7 +1455,7 @@ void ccBoss04::OnThinkTransfer()
     case 1: {
         float rotZ;
 
-        t = m_transparency - sTransparencyStep;
+        t = m_transparency - 0.016666668f;
         if (t < 0.0f) {
             t = 0.0f;
             actProccess++;
@@ -1527,7 +1525,7 @@ void ccBoss04::OnThinkTransfer()
         float p[4];
 
         t = m_transparency;
-        t += sTransparencyStep;
+        t += 0.016666668f;
         if (t > 1.0f) {
             t = 1.0f;
         }
@@ -1710,6 +1708,7 @@ void ccBoss04::OnThinkDead()
         moveSpd = 0.0f;
         ZERO_VECTOR(moveVector);
         ccDeleteCmnd(this);
+#pragma stale_hascall(0, 1)
         m_effDead = this->BeginDeadEffect(2000.0f, 2000.0f);
         actProccess++;
         break;
