@@ -231,7 +231,7 @@ ccBoss08_b::ccBoss08_b()
 {
     ENTRYAFTERIMAGE_T* t;
 
-    this->SetBaseParam(ccGetBossParam(8), &param);
+    SetBaseParam(ccGetBossParam(8), &param);
     actAnmTbl = boss08bAnmTbl;
     OffExit();
     OnDraw();
@@ -895,42 +895,42 @@ void ccBoss08_b::OnThinkWave()
     sceVu0FVECTOR v;
     int aws;
 
-    switch (this->actProccess) {
+    switch (actProccess) {
     case 0:
-        if (this->anm->frameNow == 1) {
-            this->targetChar = this->SelectTarget(0, 999999.0f);
-            if (!ccCheckTarget(this->targetChar) || this->targetChar->condition.dead) {
-                this->ExecPattern(2, -1, 0, 0);
+        if (anm->frameNow == 1) {
+            targetChar = SelectTarget(0, 999999.0f);
+            if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+                ExecPattern(2, -1, 0, 0);
                 break;
             }
 
-            this->CalcTargetInfo();
-            this->anm->SetAnm(this->ccsc, "ANM_ex8act3", 0);
-            this->anmw->SetAnm(this->anmw->anmChunk, 0);
-            this->anmw->frameSpd = 0x200;
-            this->actProccess++;
+            CalcTargetInfo();
+            anm->SetAnm(ccsc, "ANM_ex8act3", 0);
+            anmw->SetAnm(anmw->anmChunk, 0);
+            anmw->frameSpd = 0x200;
+            actProccess++;
         }
         break;
     case 1:
-        if (this->anm->frameNow >= 105) {
-            if (this->anm->frameNow == 105) {
+        if (anm->frameNow >= 105) {
+            if (anm->frameNow == 105) {
                 scFadeDef->EntryFlash(15, 0x80E0FFFF);
-                ccBossEffWaveShockCreate(this->pos, this->dirc, 1.0f);
+                ccBossEffWaveShockCreate(pos, dirc, 1.0f);
             }
-            else if (this->anm->frameNow == 110) {
-                ccBossSkillDamage(this, this->pos, 28);
+            else if (anm->frameNow == 110) {
+                ccBossSkillDamage(this, pos, 28);
             }
 
             v[0] = v[1] = v[2] = 50.0f;
             v[3] = 1.0f;
-            this->bossCam->QuakeCam(v);
-            aws = this->anmw->AnimateForward();
-            this->anmw->SetMatrix_PosRotZYX(this->pos, this->dirc);
+            bossCam->QuakeCam(v);
+            aws = anmw->AnimateForward();
+            anmw->SetMatrix_PosRotZYX(pos, dirc);
             worldman->SetActiveLayer(3);
-            this->anmw->Draw();
+            anmw->Draw();
             worldman->SetActiveLayer(0);
-            if (aws && this->anmStatus) {
-                this->ChangeNextPattern();
+            if (aws && anmStatus) {
+                ChangeNextPattern();
             }
         }
         break;

@@ -3314,7 +3314,7 @@ void ccBossEffCinemaFade::Init(CinemaDataSet* Data)
 {
     int i;
 
-    this->m_layer = new ccLayer;
+    m_layer = new ccLayer;
     m_layer->Init(241, sysLayer.view);
 #pragma stale_hascall(0, 1, 0, 0, 0, 0, 0, 1)
     m_layer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
@@ -6382,7 +6382,7 @@ void ccBossEffTeraLaser::Draw()
     count = m_actCount++;
     switch (m_actProccess) {
     case 0:
-        this->m_energyGrow->Draw();
+        m_energyGrow->Draw();
         if (count >= 170) {
             sceVu0FVECTOR cp;
             sceVu0FVECTOR vp;

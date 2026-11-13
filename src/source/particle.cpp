@@ -2168,7 +2168,7 @@ void ccParticleCtrl::InitParticleCtrl(int sw)
 
     gTop = 0;
     gTail = 0;
-    this->strFlag = sw;
+    strFlag = sw;
     if (sw) {
         pWork = particlesStr;
         pMax = 150;

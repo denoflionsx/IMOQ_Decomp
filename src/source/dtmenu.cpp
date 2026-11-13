@@ -1763,14 +1763,14 @@ void ccDtMenu::ResetMenu()
 // Dims, waits for externFlag, then fades back in
 void ccDtMenu::FadeMenu()
 {
-    switch (this->proccess) {
+    switch (proccess) {
     case 0:
-        if (this->fade == -1) {
-            this->fade = this->menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, 512.0f, 448.0f);
+        if (fade == -1) {
+            fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, 512.0f, 448.0f);
         }
 
-        this->menuStatus = 0;
-        this->proccess++;
+        menuStatus = 0;
+        proccess++;
         break;
     case 1:
         if (externFlag) {

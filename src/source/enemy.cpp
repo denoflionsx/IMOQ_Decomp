@@ -1985,7 +1985,7 @@ void ccEnemy::actEscape(int escType, float escReduce)
     }
 
     if (!raceId) {
-        this->actEscapeX();
+        actEscapeX();
         return;
     }
 
@@ -2039,14 +2039,14 @@ void ccEnemy::actEscapeX()
     float escapeParam;
     float lp;
 
-    if (this->actCnt > 60) {
-        if (this->selectAttack()) {
+    if (actCnt > 60) {
+        if (selectAttack()) {
             setAct(6);
 #pragma stale_hascall(0, 0, 0, 1)
             actFollow(targetDirc, 0.3f, 0.0f, 0.3f, 0.0f);
         }
         else {
-            this->setAct(5);
+            setAct(5);
         }
 
         return;
@@ -2064,7 +2064,7 @@ void ccEnemy::actEscapeX()
             lp *= -1.0f;
         }
     }
-    else if (this->crisisRate < 0.8f) {
+    else if (crisisRate < 0.8f) {
         lp = 1.2566371f * crisisRate;
         if (!((eneRand >> 1) & 1)) {
             lp *= -1.0f;

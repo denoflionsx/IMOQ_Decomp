@@ -390,7 +390,7 @@ void ccBossKyvia03::Action()
             bossCam->QuakeCam(QuakeVector);
         }
 
-        this->SpdDown(0.0f, 5.0f);
+        SpdDown(0.0f, 5.0f);
         break;
     case 2:
         switch (actProccess) {

@@ -502,8 +502,8 @@ void Audio_control::Strlist()
 void Audio_control::StartStream()
 {
     if (PreviewCount == -1 && (ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
-        if (this->StrNumList[this->listNO] <= this->ClearFlg) {
-            this->PreviewCount = 0;
+        if (StrNumList[listNO] <= ClearFlg) {
+            PreviewCount = 0;
             scFadeDef->EntryFlash3(30, 1, 1, 0x80000000, 0.0f, 0.0f, 512.0f, 384.0f);
             game->enableReset = 0;
         }

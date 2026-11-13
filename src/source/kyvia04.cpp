@@ -1901,10 +1901,10 @@ void ccBossKyvia04::LightAtk()
         break;
     case 2:
         actProccess++;
-        this->gp = new ccParticleGenerator(&KyviaGenerator[0], &KyviaGeneratorForceField[0], 0, 0, 0);
-        sceVu0CopyVector(this->gp->pos, LOffset);
-        this->gp->distSW = 0;
-        startParticleGenerator(this->gp);
+        gp = new ccParticleGenerator(&KyviaGenerator[0], &KyviaGeneratorForceField[0], 0, 0, 0);
+        sceVu0CopyVector(gp->pos, LOffset);
+        gp->distSW = 0;
+        startParticleGenerator(gp);
         charNum = 0;
         for (i = 0; i < 3; i++) {
             ch = ccPartyManager.GetMemberChar(i);
@@ -2060,9 +2060,9 @@ void ccBossKyvia04::LightAtk()
 
                 ch = ccPartyManager.memberChar[i];
                 if (ccCheckTarget(ch) && ch->HP > 0) {
-                    this->gp = new ccParticleGenerator(&KyviaGenerator[3], &KyviaGeneratorForceField[12], &KyviaGeneratorForceField[4], 0, 0);
-                    sceVu0CopyVector(this->gp->pos, LBpos[i]);
-                    startParticleGenerator(this->gp);
+                    gp = new ccParticleGenerator(&KyviaGenerator[3], &KyviaGeneratorForceField[12], &KyviaGeneratorForceField[4], 0, 0);
+                    sceVu0CopyVector(gp->pos, LBpos[i]);
+                    startParticleGenerator(gp);
                 }
             }
 

@@ -1115,7 +1115,7 @@ int ccBoss04::OnThunderStorm()
             m_effMagic = ccGetBossEffAdrs(id);
             actSubProccess++;
             actSubCount = 0;
-            this->OffDraw();
+            OffDraw();
 #pragma stale_hascall(0, 0, 1, 0, 1)
             scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             sceVu0CopyVector(vp, targetPos);
@@ -1271,7 +1271,7 @@ void ccBoss04::OnThinkBackDash()
 {
     if (actCount++ == 0) {
         EraseCmndTarget();
-        this->SpdUp(150.0f, 150.0f);
+        SpdUp(150.0f, 150.0f);
         if (!IsValidArea(posP)) {
             float cr[4];
 
@@ -1695,7 +1695,7 @@ void ccBoss04::OnThinkDead()
         ZERO_VECTOR(moveVector);
         ccDeleteCmnd(this);
 #pragma stale_hascall(0, 1)
-        m_effDead = this->BeginDeadEffect(2000.0f, 2000.0f);
+        m_effDead = BeginDeadEffect(2000.0f, 2000.0f);
         actProccess++;
         break;
     case 1:

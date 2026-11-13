@@ -584,7 +584,7 @@ void ccBoss07::OnThinkDead()
     switch (actProccess) {
     case 0:
         ccDeleteCmnd(this);
-        m_effDead = this->BeginDeadEffect(2000.0f, 2000.0f);
+        m_effDead = BeginDeadEffect(2000.0f, 2000.0f);
         actProccess++;
         break;
     case 1:

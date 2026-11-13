@@ -449,7 +449,7 @@ void ccBoss08::Affect()
                     }
                 }
 
-                this->HP = hp;
+                HP = hp;
             }
             break;
         case 7:

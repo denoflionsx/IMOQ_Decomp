@@ -311,9 +311,9 @@ void ccBoss01::Action()
             moveSpd = 0.0f;
             ClearVector(moveVector);
             ccDeleteCmnd(this);
-            m_effDead = this->BeginDeadEffect(2000.0f, 2000.0f);
+            m_effDead = BeginDeadEffect(2000.0f, 2000.0f);
 #pragma stale_hascall(0, 1)
-            this->m_animateDead.SetFade(1.0f, 0.0f, 30.0f);
+            m_animateDead.SetFade(1.0f, 0.0f, 30.0f);
             actProccess++;
             break;
         case 1:

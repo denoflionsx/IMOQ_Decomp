@@ -531,7 +531,7 @@ void ccBoss::Affect()
                     if (hp <= 0) {
                         hp = 0;
                         ccClearSpcCondition();
-                        this->ClearCondition();
+                        ClearCondition();
                         ChangeAction(14, 2, 4);
                     }
                     else if (affectType == 1) {

@@ -1294,7 +1294,7 @@ void ccMenuCtrl::Disp()
 
     switch (menuStatus) {
     case 0:
-        this->alpha = 0;
+        alpha = 0;
         kanjiAlpha = 0;
         break;
     case 1:
@@ -6491,7 +6491,7 @@ void ccMenuCtrl::SkillMenuDisp()
 
     ml = &menuList[menu];
     cmnd = 0;
-    if (this->menu == 72) {
+    if (menu == 72) {
         int y;
         int i;
 
@@ -7176,7 +7176,7 @@ void ccMenuCtrl::ImportantItemMenu()
     case 0:
         cmndTargetFix = 1;
         ccChangeCmndTarget(0);
-        this->exceptionDisp = 1;
+        exceptionDisp = 1;
         bgStatus = 1;
         if (!saveData->plcol) {
             ml->pageNum = 2;
@@ -7220,7 +7220,7 @@ void ccMenuCtrl::ImportantItemMenu()
                 if (!useful) {
                     menuStatus = 3;
                     waitCount = 0;
-                    this->proccess = 10;
+                    proccess = 10;
                     break;
                 }
 
@@ -12680,12 +12680,12 @@ void ccMenuCtrl::DataDrainDemoMenuDisp()
     n1 = 264;
     n2 = ml->x;
 #pragma stale_hascall(1)
-    this->menuWindow->SetPos(200.0f, 248.0f);
-    this->menuWindow->DispSquare(ml->x, ml->y, 0);
+    menuWindow->SetPos(200.0f, 248.0f);
+    menuWindow->DispSquare(ml->x, ml->y, 0);
     menuKanji->SetClm(16, 0, 0, 1);
     for (i = 0; i < ml->y; i++) {
         if (ml->select == i) {
-            this->menuWindow->DispSelectCursol(200.0f, i * 20 + n1, n2, ml->select, alpha, 3);
+            menuWindow->DispSelectCursol(200.0f, i * 20 + n1, n2, ml->select, alpha, 3);
         }
 
         // Colour 6 marks the current setting
@@ -15179,7 +15179,7 @@ void ccMenuCtrl::FountainMenuDisp2()
 
     ml = &menuList[menu];
 #pragma stale_hascall(1)
-    this->menuWindow->SetPos(39.0f, 96.0f);
+    menuWindow->SetPos(39.0f, 96.0f);
     if (ml->my > ml->y) {
         menuWindow->DispSquareSB(11, ml->y, ml->dy, ml->my, 0, TitleOf(ml));
     }
@@ -15450,9 +15450,9 @@ void ccMenuCtrl::InuMenu()
 
         cmndTargetFix = 1;
         ExtractListNames(this);
-        if (this->firstTime) {
+        if (firstTime) {
             ml->select = 0;
-            this->fade = this->menuFade->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
+            fade = menuFade->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
             mapStatus = 3;
             menuStatus = 3;
             cursolOff = 1;
@@ -20331,7 +20331,7 @@ void ccMenuCtrl::GateMenu()
     char* str;
 
     ml = CurList(this);
-    switch (this->proccess) {
+    switch (proccess) {
     case 0:
         cmndTargetFix = 1;
         if (firstTime && ccCheckTarget(cmndTarget)) {
@@ -21980,8 +21980,8 @@ void ccMenuCtrl::GtRecordMenuDisp()
     int dy;
     WORDPARAM* wp;
 
-    if (this->exceptionDisp == 4) {
-        this->GtNewMenuDisp();
+    if (exceptionDisp == 4) {
+        GtNewMenuDisp();
         return;
     }
 
@@ -21989,7 +21989,7 @@ void ccMenuCtrl::GtRecordMenuDisp()
     font->SetType(1);
     font->ctrl = font->ctrl | 0x10;
 #pragma stale_hascall(1)
-    this->menuWindow->SetPos(39.0f, 96.0f);
+    menuWindow->SetPos(39.0f, 96.0f);
     if (ml->my > ml->y) {
         menuWindow->DispSquareSB(ml->x, ml->y, ml->dy, ml->my, 0, "WORD");
     }
@@ -22651,9 +22651,9 @@ void ccMenuCtrl::GtHackMenu()
 
     switch (proccess) {
     case 0:
-        this->menuStatus = 3;
-        this->exceptionDisp = 0;
-        this->waitCount = 30;
+        menuStatus = 3;
+        exceptionDisp = 0;
+        waitCount = 30;
         temp[4] = 0;
         proccess = proccess + 1;
         ccSndGateHack(0);
@@ -23207,7 +23207,7 @@ void ccMenuCtrl::GateMenuT()
 
         cmndTargetFix = 1;
         ccChangeCmndTarget(cmnd);
-        this->menuStatus = 0;
+        menuStatus = 0;
         OpenEvMsg(&em[30], em[30].name, 2, 30);
         proccess++;
         break;
@@ -23223,7 +23223,7 @@ void ccMenuCtrl::GateMenuT()
             ccSeOn(16);
             cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
 #pragma stale_hascall(0, 0, 0, 1, 0, 1)
-            this->menuFade->EntryFlash(8, 0x3040C0C0, 0.0f, 0.0f, 512.0f, 448.0f);
+            menuFade->EntryFlash(8, 0x3040C0C0, 0.0f, 0.0f, 512.0f, 448.0f);
             menuStatus = 1;
             ExtractListNames(this);
             reverseHead |= 29;
