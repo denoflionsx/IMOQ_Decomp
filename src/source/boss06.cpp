@@ -45,11 +45,6 @@ inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
     b->m_func = f;
 }
 
-inline void SetPP(ccBossParam* p, short pp)
-{
-    p->PP = pp;
-}
-
 class ccBoss06 : public ccBoss {
 public:
     /* 0x29350 */ ccAnm* anmw;

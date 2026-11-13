@@ -606,7 +606,7 @@ void Data_Control::WriteDataList()
                 sprintf(StrDataList[n], "%s%s", STR_DATA, StrNo);
             }
 
-            SetPosII(&m_KanjiData[n], Data_X, Data_Y + m_hi * n);
+            m_KanjiData[n].SetDrawPos(Data_X, Data_Y + m_hi * n);
             m_KanjiData[n].Disp(StrDataList[n], -1, 1.0f, 1.0f);
         }
 
@@ -746,7 +746,7 @@ void Data_Control::Init()
         m_KanjiLayer = new ccLayer(0x81, 0);
     }
 
-    SetFrameOf(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f, m_KanjiLayer);
+    m_KanjiLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
     m_SlotProc = 0;
     m_Cur = new ccMask(10, 0);
     SetLayer(m_Cur, m_KanjiLayer);

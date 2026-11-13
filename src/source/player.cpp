@@ -1319,7 +1319,7 @@ static void Influence(ccChar* p)
     cd = ConditionOf(p);
     p0 = Param0Of(p);
     if (AffectTypeOf(p)) {
-        switch (AffectTypeOf(p)) {
+        switch (p->affectType) {
         case 1:
         case 3:
             ccEntryFlyFontNew(2, p0, pos, p);
@@ -1333,7 +1333,7 @@ static void Influence(ccChar* p)
                 ccMenu->SetPanelBure(0, 10);
             }
 
-            if (DeadStateOf(p)) {
+            if (p->condition.dead) {
                 break;
             }
 
@@ -1397,7 +1397,7 @@ react:
             break;
         case 7:
         case 9:
-            if (DeadStateOf(p)) {
+            if (p->condition.dead) {
                 p0 = -1;
             }
 
@@ -1411,7 +1411,7 @@ react:
             break;
         case 8:
         case 10:
-            if (DeadStateOf(p)) {
+            if (p->condition.dead) {
                 p0 = -1;
             }
 

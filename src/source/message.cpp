@@ -245,10 +245,10 @@ void ccMessage::Disp()
 
                         kanji[i]->SetPos(28.0f + x, ofs + (y + i * 21));
                         if (cursol == 4 && select + 2 == i) {
-                            SetColorOf(kanji[i], 22);
+                            kanji[i]->SetColor(22);
                         }
                         else {
-                            SetColorOf(kanji[i], 7);
+                            kanji[i]->SetColor(7);
                         }
 
                         kanji[i]->SetAlpha(kanjiAlpha);
@@ -265,14 +265,14 @@ void ccMessage::Disp()
                     if (kanjiAlpha) {
                         if (msg.emode & 0x400) {
                             SetKanjiKt(kanji[i], 0);
-                            SetPosOf(kanji[i], 256 - sf[i] * 4, iy + 12 + i * 21);
+                            kanji[i]->SetDrawPos(256 - sf[i] * 4, iy + 12 + i * 21);
                         }
                         else {
                             SetKanjiKt(kanji[i], 2);
-                            SetPosOf(kanji[i], 256 - ccKanjiStrWidth(msgStr[i], 2) / 2, iy + 12 + i * 21);
+                            kanji[i]->SetDrawPos(256 - ccKanjiStrWidth(msgStr[i], 2) / 2, iy + 12 + i * 21);
                         }
 
-                        SetColorOf(kanji[i], 7);
+                        kanji[i]->SetColor(7);
                         kanji[i]->SetAlpha(kanjiAlpha);
                         kanji[i]->Disp(msg.str[i], -1, 1.0f, 1.0f);
                     }
@@ -304,7 +304,7 @@ void ccMessage::Disp()
         }
     }
     else if (cursol == 4) {
-        SetColorOf(window, 7);
+        window->SetColor(7);
         window->SetAlpha(kanjiAlpha);
         window->DispSelectCursol(22.0f + x, (16.0f + y) + (select + 2) * 21, 0x1A, select, kanjiAlpha, 3);
     }
@@ -992,7 +992,7 @@ void ccChatMsg::CloseChat()
 
 void ccChatMsg::DrawWindow(int h, int v, int n, int col, int a)
 {
-    SetColorOf(window, col);
+    window->SetColor(col);
     window->SetAlpha(a);
     SetScaleOf(window, 14.0f, 16.0f);
     SetPosOf(window, h - 14, v - 8);

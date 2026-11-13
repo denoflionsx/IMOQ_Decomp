@@ -399,7 +399,7 @@ int Acces_control::ChangeWall()
             pushcnt = 0;
             tscb = ccStartThread(ccThWallLoad, 2, 0x800);
             tscb->param[0] = 0;
-            SetParam(tscb, 1, (spointer)NewWall->Wall);
+            tscb->SetParam(1, (spointer)NewWall->Wall);
             wallProccess++;
             break;
         }

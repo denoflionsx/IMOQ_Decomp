@@ -53,11 +53,6 @@ inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
     b->m_func = f;
 }
 
-inline void SetPP(ccBossParam* p, short pp)
-{
-    p->PP = pp;
-}
-
 class PRED_TEXT {
 public:
     /* 0x000 */ ccLayer* layer;

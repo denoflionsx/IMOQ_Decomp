@@ -7546,7 +7546,7 @@ void DUNGEON::SetItemBox()
             param.floor = edit->gimname[i].floor;
             param.block = edit->gimname[i].index;
             param.entRoot = 0;
-            param.areaNum = DungeonOf(game);
+            param.areaNum = game->GetDungeon();
             dmy[3] = 0.0f;
             dmy[2] = 0.0f;
             dmy[1] = 0.0f;
@@ -9725,7 +9725,7 @@ void DUNGEON::RoomSelect(float* nxt, int floor, int block)
     coord = (ccCoord*)result.tbl[0].adrs;
     rot[0] = 0.0f;
     rot[1] = 0.0f;
-    rot[2] = worldman->dungeon[DungeonOf(game)]->rotate[floor][block];
+    rot[2] = worldman->dungeon[game->GetDungeon()]->rotate[floor][block];
     lp[0] = 0.0f;
     lp[1] = -200.0f;
     lp[2] = 0.0f;
@@ -9844,7 +9844,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
         ret = EventRoomType(edit, level, next);
         switch (ret) {
         case 25:
-            if (saveData->CheckAreaBan(23, DungeonOf(game), level, next)) {
+            if (saveData->CheckAreaBan(23, game->GetDungeon(), level, next)) {
                 SetRoom(level, here);
                 return -100;
             }
@@ -9871,7 +9871,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
         switch (ret) {
         case 25:
         case 28:
-            if (saveData->CheckAreaBan(25, DungeonOf(game), level, next)) {
+            if (saveData->CheckAreaBan(25, game->GetDungeon(), level, next)) {
                 SetRoom(level, here);
                 return -100;
             }
@@ -9897,7 +9897,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
         ret = EventRoomType(edit, level, next);
         switch (ret) {
         case 29:
-            if (saveData->CheckAreaBan(48, DungeonOf(game), level, next)) {
+            if (saveData->CheckAreaBan(48, game->GetDungeon(), level, next)) {
                 SetRoom(level, here);
                 return -100;
             }
@@ -9923,7 +9923,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
         ret = EventRoomType(edit, level, next);
         switch (ret) {
         case 30:
-            if (saveData->CheckAreaBan(71, DungeonOf(game), level, next)) {
+            if (saveData->CheckAreaBan(71, game->GetDungeon(), level, next)) {
                 SetRoom(level, here);
                 return -100;
             }
@@ -9949,7 +9949,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
         ret = EventRoomType(edit, level, next);
         switch (ret) {
         case 31:
-            if (saveData->CheckAreaBan(77, DungeonOf(game), level, next)) {
+            if (saveData->CheckAreaBan(77, game->GetDungeon(), level, next)) {
                 SetRoom(level, here);
                 return -100;
             }
@@ -9975,7 +9975,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
         ret = EventRoomType(edit, level, next);
         switch (ret) {
         case 32:
-            if (saveData->CheckAreaBan(101, DungeonOf(game), level, next)) {
+            if (saveData->CheckAreaBan(101, game->GetDungeon(), level, next)) {
                 SetRoom(level, here);
                 return -100;
             }
@@ -10001,7 +10001,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
         ret = EventRoomType(edit, level, next);
         switch (ret) {
         case 26:
-            if (saveData->CheckAreaBan(108, DungeonOf(game), level, next)) {
+            if (saveData->CheckAreaBan(108, game->GetDungeon(), level, next)) {
                 SetRoom(level, here);
                 return -100;
             }
@@ -10022,7 +10022,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
         ret = EventRoomType(edit, level, next);
         switch (ret) {
         case 35:
-            if (saveData->CheckAreaBan(108, DungeonOf(game), level, next)) {
+            if (saveData->CheckAreaBan(108, game->GetDungeon(), level, next)) {
                 SetRoom(level, here);
                 return -100;
             }
@@ -10051,13 +10051,13 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
     case 108:
         ret = EventRoomType(edit, level, next);
         if (ret) {
-            if (saveData->CheckAreaBan(isEventArea, DungeonOf(game), level, next)) {
+            if (saveData->CheckAreaBan(isEventArea, game->GetDungeon(), level, next)) {
                 SetRoom(level, here);
                 return -100;
             }
 
             if (isEventArea == 66) {
-                saveData->SetAreaBan(isEventArea, DungeonOf(game), level, next);
+                saveData->SetAreaBan(isEventArea, game->GetDungeon(), level, next);
             }
 
             return -255;

@@ -1447,13 +1447,13 @@ void ccFacePanel::Draw(float x, float y, int a)
     win->SetPos(10.0f + hsx, 6.0f + (52.0f + y));
     win->MakePacket(1, 1);
     win->ctrl &= ~0x20;
-    SetScale(win, 80.0f, 25.0f);
+    win->SetDrawSize(80.0f, 25.0f);
     win->SetPos(8.0f + hsx, 6.0f + (24.0f + y));
     win->MakePacket(0, 1);
-    SetScale(win, 60.0f, 25.0f);
+    win->SetDrawSize(60.0f, 25.0f);
     win->SetPos(8.0f + (10.0f + hsx), 6.0f + (52.0f + y));
     win->MakePacket(0, 1);
-    SetScale(win, 8.0f, 25.0f);
+    win->SetDrawSize(8.0f, 25.0f);
     win->SetPos(80.0f + (8.0f + hsx), 6.0f + (24.0f + y));
     win->MakePacket(1, 1);
     win->SetPos(60.0f + (8.0f + (10.0f + hsx)), 6.0f + (52.0f + y));
@@ -1469,13 +1469,13 @@ void ccFacePanel::Draw(float x, float y, int a)
     SetTexSize(win, 8, 8);
     hp = mhp = saveData->spcParam[0].maxHP;
     n0 = hp * 56 / mhp;
-    SetScale(win, n0, 8.0f);
+    win->SetDrawSize(n0, 8.0f);
     win->SetPos(84.0f + (6.0f + hsx) - 56.0f - 2.0f, 4.0f + (24.0f + y));
     win->SetColor((ulong)0x508030);
     win->SetAlpha(a);
     win->MakePacket(0, 1);
     if (n0 < 56) {
-        SetScale(win, 56 - n0, 8.0f);
+        win->SetDrawSize(56 - n0, 8.0f);
         win->SetColor(18);
         win->SetAlpha(a);
         win->MakePacket(0, 1);
@@ -1483,13 +1483,13 @@ void ccFacePanel::Draw(float x, float y, int a)
 
     sp = msp = saveData->spcParam[0].maxSP;
     n0 = sp * 56 / msp;
-    SetScale(win, n0, 8.0f);
+    win->SetDrawSize(n0, 8.0f);
     win->SetPos(84.0f + (6.0f + hsx) - 56.0f - 2.0f, 4.0f + (52.0f + y));
     win->SetColor((ulong)0x805030);
     win->SetAlpha(a);
     win->MakePacket(0, 1);
     if (n0 < 56) {
-        SetScale(win, 56 - n0, 8.0f);
+        win->SetDrawSize(56 - n0, 8.0f);
         win->SetColor(18);
         win->SetAlpha(a);
         win->MakePacket(0, 1);

@@ -2727,7 +2727,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                             dtMenu->openReqNum = 7;
                         }
 
-                        ChangeMessage(ccMsg, &m, MessageNameOf(sm), grp, eos->msg);
+                        ChangeMessage(ccMsg, &m, sm->name, grp, eos->msg);
                         ccBreathThread(5);
                         while (!ccMsg->Check(0)) {
                             ccBreathThread(1);
@@ -6090,7 +6090,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 ccSleepAllThread();
                 ccTscb* tscb = ccStartThread(ccThStaffRoll, 33, 0x800);
                 tscb->SetParam(0, 0);
-                while (!GetParam(tscb, 0)) {
+                while (!tscb->param[0]) {
                     ccBreathThread(1);
                 }
 
@@ -7499,7 +7499,7 @@ static void ccThEvHold(ccTscb* tscb)
         case 7: {
             ccTscb* bossTscb = eventMng->bossTscb;
 
-            if (id == BossEntry(eventMng) && bossTscb && GetParam(bossTscb, 0)) {
+            if (id == BossEntry(eventMng) && bossTscb && bossTscb->param[0]) {
                 ccChar* ch = ccCheckTargetTypeId(1 << cate, id);
 
                 ch->EntryAffect(0, 5, 0, 0, 0);
