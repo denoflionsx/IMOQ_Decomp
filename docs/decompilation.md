@@ -1481,6 +1481,24 @@ Sony markers include `libkernl2430`, `libmc 2430`, `libcdvd 2420`, `libpad 2410`
 `libdma 2400`, `libsdr 2400`, and `libgraph2400`. They support a 2.4.x SDK family,
 not one version for every library member.
 
+Retail's symbol table keeps the compiler's own names for the literal objects it emits
+(`@N`: strings, tables, aggregate images; 23,104 of them), and our linked ELF keeps ours
+at the same addresses. N comes from one counter per unit that also numbers labels and
+every temporary, so retail's N minus ours at a literal is how many more names retail's
+compiler had made by then. An unnamed struct, union or enum uses one name when it is
+parsed, a destructor defined in its class two, and the control flow of an inline or
+in-class body its labels (an `if` two or three, a loop five) whether or not the function
+is used. Named types, prototypes, typedefs and bodies without control flow use none; a
+compiled function uses four and more.
+
+No unit agrees yet. Table units, which make no names of their own, start at `@1` in ours
+and at `@663` (`spcchat`) to `@1019` (`mailtbl`) in retail. System units start 630 to
+660 higher than ours and most game units 930 to 1,000: every retail unit read common
+headers worth about 650 names, and the game headers added about 300, where all of our
+`system` and `source` headers together make 333. Inside a unit the difference steps
+wherever the two sources create different temporaries between two literals (54 times in
+`menu`). A unit has the original's shape only when its numbers equal retail's.
+
 The debug records name ten headers that own functions (`eventarea.h`, `roottown.h`,
 `fellow.h`, `entctrl.h`, `enemy.h`, `enesub.h`, `boss.h`, `bosseff.h`, `effect2.h`,
 `uprollstr.h`) and give every class's data members and every function's return and
