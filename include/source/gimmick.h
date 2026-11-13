@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\gimmick.h"
 #ifndef GIMMICK_H
 #define GIMMICK_H
 

@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\mwUtils_PS2.c"
 #include "mwUtils_PS2.h"
 #include "sifdev.h"
 #include "eekernel.h"

@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\area.cpp"
 #include "source/area.h"
 #include "source/sobj.h"
 #include "system/libcc3d.h"

@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\calc.h"
 #ifndef CALC_H
 #define CALC_H
 

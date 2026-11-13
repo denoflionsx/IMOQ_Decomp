@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\sysdrawenv.cpp"
 #include "eetypes.h"
 #include "libvu0.h"
 #include "system/libcc3d.h"

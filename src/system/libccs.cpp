@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\libccs.cpp"
 #define LIBCCS_IMPL
 
 #include "cchalt.h"

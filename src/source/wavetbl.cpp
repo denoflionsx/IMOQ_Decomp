@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\wavetbl.cpp"
 #include "source/namemsg.h"
 #include "source/wavetbl.h"
 

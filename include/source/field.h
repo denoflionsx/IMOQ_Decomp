@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\field.h"
 #ifndef FIELD_H
 #define FIELD_H
 

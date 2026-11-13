@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\enesub.h"
 #ifndef ENESUB_H
 #define ENESUB_H
 

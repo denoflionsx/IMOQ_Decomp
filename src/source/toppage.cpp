@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\toppage.cpp"
 #include "source/bbs.h"
 #include "source/ccSaveData.h"
 #include "source/event.h"

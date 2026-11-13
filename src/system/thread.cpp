@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\thread.cpp"
 #include "eekernel.h"
 #include "string.h"
 #include "system/system.h"

@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\ringbuff.cpp"
 #include "cchalt.h"
 #include "eekernel.h"
 #include "system/ringbuff.h"

@@ -1,3 +1,4 @@
+#line 2 "include/libgraph.h"
 #ifndef LIBGRAPH_H
 #define LIBGRAPH_H
 

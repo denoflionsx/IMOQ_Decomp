@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\hit.cpp"
 #include "libvu0.h"
 #include "source/hit.h"
 #include "source/mother.h"

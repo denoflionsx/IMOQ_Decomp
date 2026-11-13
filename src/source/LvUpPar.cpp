@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\LvUpPar.cpp"
 #include "source/common.h"
 
 // Level-up parameters.

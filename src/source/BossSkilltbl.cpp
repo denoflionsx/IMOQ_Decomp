@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\BossSkilltbl.cpp"
 #include "source/common.h"
 #include "source/skillparam.h"
 

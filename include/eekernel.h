@@ -1,3 +1,4 @@
+#line 2 "include/eekernel.h"
 #ifndef EEKERNEL_H
 #define EEKERNEL_H
 

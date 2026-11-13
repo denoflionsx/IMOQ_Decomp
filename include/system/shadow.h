@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\shadow.h"
 #ifndef SHADOW_H
 #define SHADOW_H
 

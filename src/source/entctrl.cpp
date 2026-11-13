@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\entctrl.cpp"
 #define CCSTREAM_CHECK_ADRS
 #include "math.h"
 #include "stdlib.h"

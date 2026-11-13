@@ -2,6 +2,9 @@
 """Install the pinned toolchain and tools."""
 import hashlib
 import io
+import os
+import subprocess
+import sys
 import tarfile
 from pathlib import Path
 from urllib.request import urlopen
@@ -13,6 +16,8 @@ MWCC_TOOLCHAINS = {
         'url': 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1-020123.tar.gz',
         'archive_hash': '72d823d85943c92ca13378e93d56ac1870298ccbfda0ef8a2efb9650692e968c',
         'compiler_hash': '488675890770ef9940a0db12ae2181e729bad55bccd8991e0d370754e4a021b8',
+        # What compiles: the same exe with mwccps2-recomp's extensions merged in.
+        'recomp': 'tools/toolchain/mwcps2-3.0.1-020123/recomp/mwccps2.exe',
     },
     '3.0': {
         'compiler': 'tools/toolchain/mwcps2-3.0-011126/mwccps2.exe',
@@ -66,6 +71,11 @@ GCC_TOOLCHAINS = {
         'archive_hash': '99cb5db603cd985b50fc6851157020ad69489f2227309ccf825bd43ac7bc19dd',
     },
 }
+# MWRECOMP_EXT: debug records take file names from `#line`, `#pragma stale_hascall` is obeyed.
+RECOMP_URL = 'https://github.com/denoflionsx/mwccps2-recomp.git'
+RECOMP_COMMIT = '992488b0c1dffd7506d6dadd775cdf90229ca224'
+RECOMP_ROOT = 'tools/toolchain/mwccps2-recomp'
+RECOMP_EXTENSIONS = 'line_path,stale_hascall'
 LINKER = 'tools/toolchain/mwldps2-2.4-001213/mwldps2.exe'
 LINKER_URL = 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-2.4-001213.tar.gz'
 LINKER_HASH = '9d161412e67bb96d3b0c6f75b89eb9ebc2b7601215cbd2565c6cb814c40e2737'
@@ -97,6 +107,40 @@ FILES = [
 
 def file_matches(path, expected):
     return path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == expected
+
+
+def compiler_matches(path, profile):
+    """The pinned compiler, or the recomp build that setup stamped."""
+    if str(path) != profile.get('recomp'):
+        return file_matches(path, profile['compiler_hash'])
+    stamp = path.with_suffix('.stamp')
+    return stamp.is_file() and path.is_file() and stamp.read_text().split()[1:] == [hashlib.sha256(path.read_bytes()).hexdigest()]
+
+
+def build_recomp(profile):
+    """Merge the recomp's extensions into a copy of the compiler. MWCCPS2_RECOMP names a checkout to
+    build from instead of the pinned commit."""
+    exe = Path(profile['recomp'])
+    stamp = exe.with_suffix('.stamp')
+    source = os.environ.get('MWCCPS2_RECOMP')
+    wanted = 'local' if source else RECOMP_COMMIT
+    if not source and compiler_matches(exe, profile) and stamp.read_text().split()[0] == wanted:
+        return
+    if not source:
+        source = RECOMP_ROOT
+        url = os.environ.get('MWCCPS2_RECOMP_URL', RECOMP_URL)
+        if not Path(source, '.git').is_dir():
+            print('Cloning mwccps2-recomp...')
+            subprocess.run(['git', 'clone', '--quiet', '--no-checkout', url, source], check=True)
+        if subprocess.run(['git', '-C', source, 'cat-file', '-e', RECOMP_COMMIT + '^{commit}'], capture_output=True).returncode:
+            subprocess.run(['git', '-C', source, 'fetch', '--quiet', url], check=True)
+        subprocess.run(['git', '-C', source, 'checkout', '--quiet', '--detach', RECOMP_COMMIT], check=True)
+    print('Building MWCC 3.0.1 with the recomp extensions...')
+    environment = dict(os.environ, MWCC_ORIG=str(Path(profile['compiler']).parent.resolve()))
+    subprocess.run([sys.executable, str(Path(source, 'tools/build.py')), '--ports', 'none', '-q', '--out', str(exe.parent.resolve())],
+                   env=environment, check=True)
+    (exe.parent / 'mwrecomp.env').write_text(f'MWRECOMP_EXT={RECOMP_EXTENSIONS}\n')
+    stamp.write_text(f'{wanted} {hashlib.sha256(exe.read_bytes()).hexdigest()}\n')
 
 
 def download(url, expected):
@@ -135,6 +179,9 @@ def main():
                 extract_changed(archive, path.parent)
             if not file_matches(path, expected):
                 raise ValueError(f'{label} executable checksum mismatch')
+    for profile in MWCC_TOOLCHAINS.values():
+        if 'recomp' in profile:
+            build_recomp(profile)
     for version, profile in GCC_TOOLCHAINS.items():
         gcc_tools = tuple((profile[tool], profile[tool + '_hash']) for tool in ('compiler', 'cpp', 'assembler'))
         gcc_tools += tuple((Path(profile['root'], path), expected) for path, expected in profile.get('support_hashes', {}).items())

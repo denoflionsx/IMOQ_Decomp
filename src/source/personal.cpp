@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\personal.cpp"
 #include "include_asm.h"
 #include "source/evmng.h"
 #include "source/skill.h"

@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\boss07.cpp"
 #define CCCHAR_BOSS_PARAM
 
 #include "include_asm.h"

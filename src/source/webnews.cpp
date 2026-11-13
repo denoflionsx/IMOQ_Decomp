@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\webnews.cpp"
 #include "include_asm.h"
 #include "source/namemsg.h"
 // Inlines the three vector destructor levels

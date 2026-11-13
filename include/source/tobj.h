@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\tobj.h"
 #ifndef TOBJ_H
 #define TOBJ_H
 

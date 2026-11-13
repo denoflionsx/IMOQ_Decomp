@@ -1,3 +1,4 @@
+#line 2 "include/sifrpc.h"
 #ifndef SIFRPC_H
 #define SIFRPC_H
 

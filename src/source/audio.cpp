@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\audio.cpp"
 #include "include_asm.h"
 static char* STR_STR_MODE = "Movie Mode";
 static char* STR_SND_MODE = "Sound Mode";

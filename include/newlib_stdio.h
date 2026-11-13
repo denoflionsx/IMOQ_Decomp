@@ -1,3 +1,4 @@
+#line 2 "include/newlib_stdio.h"
 /*
  * Copyright (c) 1990 The Regents of the University of California.
  * All rights reserved. See licenses/BSD-UC-1990.txt.

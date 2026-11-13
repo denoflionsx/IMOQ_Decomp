@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\sysview.cpp"
 #include "libvu0.h"
 #include "math.h"
 #include "system/libcc3d.h"

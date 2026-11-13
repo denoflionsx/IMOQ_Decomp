@@ -1,3 +1,4 @@
+#line 2 "include/source/menumsg_text.inc"
 // Menu labels, help, and warnings: arrays of strings and single strings. A string with \0 inside holds
 // several lines.
 // tools/assets/assets.py regenerates this file.

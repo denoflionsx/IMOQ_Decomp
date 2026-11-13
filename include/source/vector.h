@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\vector.h"
 #ifndef VECTOR_H
 #define VECTOR_H
 

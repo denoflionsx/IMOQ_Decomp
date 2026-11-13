@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\system.cpp"
 #define CC_SYSTEM_INLINE_API
 
 // Header inlines keep -O2; combined definitions use level 4

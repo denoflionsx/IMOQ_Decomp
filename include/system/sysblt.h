@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\sysblt.h"
 #ifndef SYSBLT_H
 #define SYSBLT_H
 

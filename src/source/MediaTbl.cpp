@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\MediaTbl.cpp"
 #include "source/namemsg.h"
 #include "source/MediaTbl.h"
 

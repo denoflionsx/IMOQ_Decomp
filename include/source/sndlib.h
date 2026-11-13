@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\sndlib.h"
 #ifndef SNDLIB_H
 #define SNDLIB_H
 

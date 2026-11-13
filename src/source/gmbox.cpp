@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\gmbox.cpp"
 #include "include_asm.h"
 #include "libvu0.h"
 #include "string.h"

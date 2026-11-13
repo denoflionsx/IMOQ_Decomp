@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\sysmem.cpp"
 #include "system/sysmem.h"
 #include "cchalt.h"
 

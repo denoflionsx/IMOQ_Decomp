@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\boss08.cpp"
 #define CCCHAR_BOSS_PARAM
 
 #include "cchalt.h"

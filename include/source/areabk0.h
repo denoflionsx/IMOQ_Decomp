@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\areabk0.h"
 #ifndef AREABK0_H
 #define AREABK0_H
 

@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\font.cpp"
 #include "string.h"
 #include "source/ccSaveData.h"
 #include "system/fade.h"

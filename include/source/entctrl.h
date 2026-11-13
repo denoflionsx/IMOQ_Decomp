@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\entctrl.h"
 #ifndef ENTCTRL_H
 #define ENTCTRL_H
 

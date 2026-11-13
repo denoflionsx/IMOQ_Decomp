@@ -1,3 +1,4 @@
+#line 2 "include/libpad.h"
 #ifndef LIBPAD_H
 #define LIBPAD_H
 

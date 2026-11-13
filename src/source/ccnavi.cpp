@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\ccnavi.cpp"
 #include "cchalt.h"
 #include "libvu0.h"
 #include "math.h"

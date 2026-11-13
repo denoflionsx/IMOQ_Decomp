@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\evmng.cpp"
 #define CCCHAR_CHECK_LEVEL_UP
 
 #include "cchalt.h"

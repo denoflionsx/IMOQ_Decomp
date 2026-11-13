@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemy.h"
 #ifndef ENEMY_H
 #define ENEMY_H
 

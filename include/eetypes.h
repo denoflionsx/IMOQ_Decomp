@@ -1,3 +1,4 @@
+#line 2 "include/eetypes.h"
 #ifndef EETYPES_H
 #define EETYPES_H
 

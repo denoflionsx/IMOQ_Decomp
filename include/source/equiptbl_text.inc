@@ -1,3 +1,4 @@
+#line 2 "include/source/equiptbl_text.inc"
 // Equipment by slot, weapons by class: name, model, stats, item code, level, skills, price, and description.
 // tools/assets/assets.py regenerates this file.
 

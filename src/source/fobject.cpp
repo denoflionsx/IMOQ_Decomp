@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\fobject.cpp"
 #include "libvu0.h"
 #include "math.h"
 #include "source/field.h"

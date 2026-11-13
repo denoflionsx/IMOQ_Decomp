@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\dtmenu.h"
 #ifndef DTMENU_H
 #define DTMENU_H
 

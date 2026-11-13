@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\fractal.cpp"
 #define CCEFF_STREAM_CONSTRUCTOR
 #include "math.h"
 #include "string.h"

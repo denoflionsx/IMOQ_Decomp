@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\gimmick.cpp"
 #include "source/gimmick.h"
 
 ccGimmick::ccGimmick()

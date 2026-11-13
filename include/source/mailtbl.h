@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\mailtbl.h"
 #ifndef MAILTBL_H
 #define MAILTBL_H
 

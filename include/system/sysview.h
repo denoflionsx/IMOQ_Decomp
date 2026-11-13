@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\sysview.h"
 #ifndef SYSVIEW_H
 #define SYSVIEW_H
 

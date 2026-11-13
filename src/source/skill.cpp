@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\skill.cpp"
 #include "include_asm.h"
 #include "cchalt.h"
 #include "source/skill.h"

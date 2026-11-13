@@ -1,3 +1,4 @@
+#line 2 "include/source/chartbl_text.inc"
 // Party characters: name, model, size, stats, starting equipment, walking speed, class, and friendship.
 // tools/assets/assets.py regenerates this file.
 

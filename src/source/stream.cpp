@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\stream.cpp"
 #include "cchalt.h"
 #include "string.h"
 #include "source/ccSaveData.h"

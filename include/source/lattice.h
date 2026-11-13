@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\lattice.h"
 #ifndef LATTICE_H
 #define LATTICE_H
 

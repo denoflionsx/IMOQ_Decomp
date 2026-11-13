@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\MediaTbl.h"
 #ifndef MEDIATBL_H
 #define MEDIATBL_H
 

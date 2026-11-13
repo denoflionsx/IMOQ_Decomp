@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\book.cpp"
 #include "include_asm.h"
 #include "source/book.h"
 #include "source/enetable.h"

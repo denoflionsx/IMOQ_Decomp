@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\font.h"
 #ifndef FONT_H
 #define FONT_H
 

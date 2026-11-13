@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\bosscam.h"
 #ifndef BOSSCAM_H
 #define BOSSCAM_H
 

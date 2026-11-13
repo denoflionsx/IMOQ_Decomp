@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\syspcm.h"
 #ifndef SYSPCM_H
 #define SYSPCM_H
 

@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\libhit.cpp"
 #include "cchalt.h"
 #include "math.h"
 #include "source/common.h"

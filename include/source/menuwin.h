@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\menuwin.h"
 #ifndef MENUWIN_H
 #define MENUWIN_H
 

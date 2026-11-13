@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\fractal.h"
 #ifndef FRACTAL_H
 #define FRACTAL_H
 

@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\ccnavi.h"
 #ifndef CCNAVI_H
 #define CCNAVI_H
 

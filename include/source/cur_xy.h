@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\cur_xy.h"
 #ifndef SOURCE_CUR_XY_H
 #define SOURCE_CUR_XY_H
 

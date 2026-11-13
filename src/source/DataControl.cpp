@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\DataControl.cpp"
 #include "include_asm.h"
 #include "stdio.h"
 #include "string.h"

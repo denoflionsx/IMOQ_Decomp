@@ -1,3 +1,4 @@
+#line 2 "include/sifdev.h"
 #ifndef SIFDEV_H
 #define SIFDEV_H
 

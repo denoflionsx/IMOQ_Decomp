@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\dfcomplete.cpp"
 #include "source/dfcomplete.h"
 #include "source/menu.h"
 #include "source/mother.h"

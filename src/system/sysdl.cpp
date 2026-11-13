@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\sysdl.cpp"
 #include "system/sysdl.h"
 
 void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int flag);

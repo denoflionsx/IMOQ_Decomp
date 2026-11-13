@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\boss03.cpp"
 #define CCCHAR_BOSS_PARAM
 #define CCCHAR_ENEMY_PARAM
 #define CCOBJ_CHUNK_CTOR

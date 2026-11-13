@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\NameEntry.h"
 #ifndef SOURCE_NAMEENTRY_H
 #define SOURCE_NAMEENTRY_H
 

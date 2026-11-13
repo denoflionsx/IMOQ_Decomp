@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\spcchar.h"
 #ifndef SPCCHAR_H
 #define SPCCHAR_H
 

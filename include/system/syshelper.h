@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\syshelper.h"
 #ifndef SYSHELPER_H
 #define SYSHELPER_H
 

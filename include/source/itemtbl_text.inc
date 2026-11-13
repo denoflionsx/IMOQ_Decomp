@@ -1,3 +1,4 @@
+#line 2 "include/source/itemtbl_text.inc"
 // Items by category: name, item code, skill, price, and description.
 // tools/assets/assets.py regenerates this file.
 

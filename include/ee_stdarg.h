@@ -1,3 +1,4 @@
+#line 2 "include/ee_stdarg.h"
 #ifndef EE_STDARG_H
 #define EE_STDARG_H
 

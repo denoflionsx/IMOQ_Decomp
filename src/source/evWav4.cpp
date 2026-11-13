@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\evWav4.cpp"
 #include "source/seWavTbl.h"
 
 // Event voice line tables (set 4): this set has no lines.

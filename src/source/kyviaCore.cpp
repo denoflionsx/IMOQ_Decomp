@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\kyviaCore.cpp"
 #define CCCHAR_ENEMY_PARAM
 #define CCCHAR_BOSS_PARAM
 

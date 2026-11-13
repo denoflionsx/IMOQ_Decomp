@@ -1,3 +1,4 @@
+#line 2 "include/source/strmsg_text.inc"
 // Cutscene subtitles: mode, speaker, and three lines, each ended by \0 (unused lines are empty).
 // tools/assets/assets.py regenerates this file.
 

@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\system.h"
 #ifndef SYSTEM_H
 #define SYSTEM_H
 

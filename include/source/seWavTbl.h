@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\seWavTbl.h"
 #ifndef SEWAVTBL_H
 #define SEWAVTBL_H
 

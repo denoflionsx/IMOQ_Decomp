@@ -1,3 +1,4 @@
+#line 2 "include/newlib_stat.h"
 #ifndef NEWLIB_STAT_H
 #define NEWLIB_STAT_H
 

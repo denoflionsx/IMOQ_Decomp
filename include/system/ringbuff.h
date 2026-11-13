@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\ringbuff.h"
 #ifndef RINGBUFF_H
 #define RINGBUFF_H
 

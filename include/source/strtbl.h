@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\strtbl.h"
 #ifndef STRTBL_H
 #define STRTBL_H
 

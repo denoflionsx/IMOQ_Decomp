@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\voicetbl.cpp"
 #include "source/seWavTbl.h"
 
 VOICE_DATA chibigusoTbl[40] = {

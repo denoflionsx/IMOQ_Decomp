@@ -1,3 +1,4 @@
+#line 2 "include/source/loaddisp_text.inc"
 // Loading screen: each town's title, name, and server letter, and the server letters.
 // tools/assets/assets.py regenerates this file.
 

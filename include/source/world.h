@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\world.h"
 #ifndef WORLD_H
 #define WORLD_H
 

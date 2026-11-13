@@ -1,3 +1,4 @@
+#line 2 "include/source/spcchat_text.inc"
 // Party members' chat: arrays of strings, most by character (19) and variant (3).
 // tools/assets/assets.py regenerates this file.
 

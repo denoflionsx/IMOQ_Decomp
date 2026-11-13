@@ -9,7 +9,7 @@ import tempfile
 from io import StringIO
 from pathlib import Path
 
-from tools.setup import MWCC_TOOLCHAINS, file_matches
+from tools.setup import MWCC_TOOLCHAINS, compiler_matches
 from .elf_patcher import CROSS, bind_local_data_names, fix, make_undefined, objcopy, read_elf, read_symbol_names, rename_sections, restore_alignment, symbols
 
 
@@ -42,8 +42,8 @@ def main():
     parser.add_argument('flags', nargs=argparse.REMAINDER)
     args = parser.parse_args()
     args.source = args.source.resolve().relative_to(Path.cwd())
-    profile = next((p for p in MWCC_TOOLCHAINS.values() if p['compiler'] == args.compiler), None)
-    if profile is None or not file_matches(Path(args.compiler), profile['compiler_hash']):
+    profile = next((p for p in MWCC_TOOLCHAINS.values() if args.compiler in (p['compiler'], p.get('recomp'))), None)
+    if profile is None or not compiler_matches(Path(args.compiler), profile):
         parser.exit(1, 'MWCC checksum mismatch; run tools/setup.py\n')
     flags = args.flags[1:] if args.flags[:1] == ['--'] else args.flags
     for output in (args.raw, args.output, args.asm_output):

@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\menuwin.cpp"
 #include "source/ccSaveData.h"
 #include "source/dtmenu.h"
 #include "source/menuwin.h"

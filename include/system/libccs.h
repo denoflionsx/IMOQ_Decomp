@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\libccs.h"
 #ifndef LIBCCS_H
 #define LIBCCS_H
 

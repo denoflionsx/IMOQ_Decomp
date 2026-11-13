@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\fellow.cpp"
 #define CCCHAR_CHECK_LEVEL_UP
 #define CCCHAR_ENEMY_PARAM
 #define WORLD_MAN_TRANS_CENTER

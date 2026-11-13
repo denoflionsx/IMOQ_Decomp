@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\filelib.h"
 #ifndef FILELIB_H
 #define FILELIB_H
 

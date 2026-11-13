@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\event.h"
 #ifndef EVENT_H
 #define EVENT_H
 

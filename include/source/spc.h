@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\spc.h"
 #ifndef SPC_H
 #define SPC_H
 

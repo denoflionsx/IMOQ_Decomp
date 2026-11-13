@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\libcc3d_tex.h"
 #ifndef LIBCC3D_TEX_H
 #define LIBCC3D_TEX_H
 

@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\system_ctor.h"
 // Each constructor re-clears the base fields
 #ifndef SYSTEM_CTOR_H
 #define SYSTEM_CTOR_H

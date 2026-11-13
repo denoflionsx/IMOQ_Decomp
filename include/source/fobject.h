@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\fobject.h"
 #ifndef FOBJECT_H
 #define FOBJECT_H
 

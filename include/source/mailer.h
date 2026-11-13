@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\mailer.h"
 #ifndef SOURCE_MAILER_H
 #define SOURCE_MAILER_H
 

@@ -1,3 +1,4 @@
+#line 2 "include/deci2.h"
 /*
  * PS2DEV Open Source Project.
  * Licenced under Academic Free License version 2.0.

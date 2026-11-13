@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\particle.cpp"
 #define CCANM_CHANGE_CLUT
 
 #include "include_asm.h"

@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\setbl.cpp"
 #include "source/sndlib.h"
 
 // Sound-effect note tables: party members' and enemy categories' effect codes, notes, and velocities.

@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\strtblp.cpp"
 #include "source/strtbl.h"
 
 extern STREAMDATA strTitle2_1Tbl[];

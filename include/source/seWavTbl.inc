@@ -1,3 +1,4 @@
+#line 2 "include/source/seWavTbl.inc"
 // Voice line tables: byte offset and size of each line in its VOICE or VOICE_E bank; {0, 0} is no line.
 // tools/assets/assets.py regenerates this file from disc/.
 

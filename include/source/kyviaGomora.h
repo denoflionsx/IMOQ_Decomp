@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\kyviaGomora.h"
 #ifndef KYVIAGOMORA_H
 #define KYVIAGOMORA_H
 

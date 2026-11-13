@@ -1,3 +1,4 @@
+#line 2 "include/source/skilltbl_text.inc"
 // Skills: name, file, attack, hit, attributes, condition, ranges, target type, cost, type, level, damage rate,
 // and description.
 // tools/assets/assets.py regenerates this file.

@@ -1,3 +1,4 @@
+#line 2 "include/libgcc_div.h"
 #ifndef LIBGCC_DIV_H
 #define LIBGCC_DIV_H
 

@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\fade.h"
 #ifndef FADE_H
 #define FADE_H
 

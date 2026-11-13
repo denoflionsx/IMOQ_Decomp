@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\particle.h"
 #ifndef PARTICLE_H
 #define PARTICLE_H
 

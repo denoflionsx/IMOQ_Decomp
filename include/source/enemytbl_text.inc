@@ -1,3 +1,4 @@
+#line 2 "include/source/enemytbl_text.inc"
 // Enemies: each race's entry function, then every enemy's parameters (name, model, stats), entry (entry
 // function, animations, colour table, file), behaviour, and attacks and skills.
 // tools/assets/assets.py regenerates this file.

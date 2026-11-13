@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\world_man.cpp"
 #define WORLD_MAN_INIT_API
 
 #include "cchalt.h"

@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\gmsymbol.cpp"
 #include "libvu0.h"
 #include "source/calc.h"
 #include "source/effect.h"

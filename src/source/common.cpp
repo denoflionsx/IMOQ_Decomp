@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\common.cpp"
 #define CCCHAR_BOSS_PARAM
 #define CCCHAR_ENEMY_PARAM
 #define CCCHAR_CHECK_LEVEL_UP

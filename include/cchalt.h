@@ -1,3 +1,4 @@
+#line 2 "include/cchalt.h"
 #ifndef CCHALT_H
 #define CCHALT_H
 

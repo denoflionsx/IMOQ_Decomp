@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\kyviaCore.h"
 #ifndef KYVIACORE_H
 #define KYVIACORE_H
 

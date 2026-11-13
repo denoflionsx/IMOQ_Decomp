@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\dungeon.cpp"
 #define CCANM_CHANGE_CLUT
 
 #include "source/dungeon.h"

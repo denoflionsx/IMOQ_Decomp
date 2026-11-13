@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\mailer.cpp"
 #define CCCLUMP_STREAM_CTOR
 #include "include_asm.h"
 // Inlines all three vector destructor levels

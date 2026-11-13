@@ -1,3 +1,4 @@
+#line 2 "include/source/bosstbl_text.inc"
 // Bosses: name, model, type, ID, level, experience, gold, size, stats, battle effects, PP, items, and Exdefense.
 // tools/assets/assets.py regenerates this file.
 

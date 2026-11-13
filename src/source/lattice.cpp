@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\lattice.cpp"
 #include "eetypes.h"
 #include "stdlib.h"
 #include "source/lattice.h"

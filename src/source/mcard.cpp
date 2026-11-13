@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\mcard.cpp"
 #include "libcdvd.h"
 #include "libmc.h"
 #include "string.h"

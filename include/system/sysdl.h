@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\sysdl.h"
 #ifndef SYSDL_H
 #define SYSDL_H
 

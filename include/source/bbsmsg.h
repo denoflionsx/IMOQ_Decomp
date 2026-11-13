@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\bbsmsg.h"
 #ifndef BBSMSG_H
 #define BBSMSG_H
 

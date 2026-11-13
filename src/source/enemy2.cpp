@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemy2.cpp"
 #include "math.h"
 #include "source/calc.h"
 #define ENEMY_ACT_ESCAPE_TYPE

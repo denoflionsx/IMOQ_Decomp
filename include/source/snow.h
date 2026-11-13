@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\snow.h"
 #ifndef SNOW_H
 #define SNOW_H
 

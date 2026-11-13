@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\filelib.cpp"
 #include "cchalt.h"
 #include "include_asm.h"
 #include "libcdvd.h"

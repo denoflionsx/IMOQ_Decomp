@@ -1,3 +1,4 @@
+#line 2 "include/source/npctbl_text.inc"
 // Town characters: name, model, size, and messages, then the entry (entry function, animations, colour table,
 // file).
 // tools/assets/assets.py regenerates this file.

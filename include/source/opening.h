@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\opening.h"
 #ifndef OPENING_H
 #define OPENING_H
 

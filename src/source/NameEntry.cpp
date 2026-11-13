@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\NameEntry.cpp"
 #include "include_asm.h"
 #include "source/NameEntry.h"
 #include "source/NameCodeTbl.h"

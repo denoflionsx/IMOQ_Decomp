@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\syshelper.cpp"
 #include "system/syshelper.h"
 #include "cchalt.h"
 #include "libvu0.h"

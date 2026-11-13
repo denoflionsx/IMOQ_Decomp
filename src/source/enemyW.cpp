@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyW.cpp"
 #include "math.h"
 #include "source/calc.h"
 #include "source/enemy.h"

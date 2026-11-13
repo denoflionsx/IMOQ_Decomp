@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\world_man.h"
 #ifndef WORLD_MAN_H
 #define WORLD_MAN_H
 

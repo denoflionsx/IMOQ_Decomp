@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\effect2.h"
 #ifndef EFFECT2_H
 #define EFFECT2_H
 

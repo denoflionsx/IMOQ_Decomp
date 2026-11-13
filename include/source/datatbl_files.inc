@@ -1,3 +1,4 @@
+#line 2 "include/source/datatbl_files.inc"
 // DATA.BIN file tables: name, byte offset in the category, compressed size, and decompressed size.
 // Each table ends with an empty entry. tools/assets/assets.py regenerates this file from disc/.
 

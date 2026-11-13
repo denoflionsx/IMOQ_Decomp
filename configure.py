@@ -372,7 +372,8 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units):
         else:
             rule = 'mwcc'
             mwcc = unit_settings(MWCC_UNITS, unit, MWCC_DEFAULT)
-            compiler = MWCC_TOOLCHAINS[mwcc['version']]['compiler']
+            profile = MWCC_TOOLCHAINS[mwcc['version']]
+            compiler = profile.get('recomp', profile['compiler'])
             variables.update(flags=mwcc['flags'], compiler=compiler, context=f'--context {CONTEXT}' if mwcc['context'] else '',
                              names=' '.join('--symbol-names ' + str(path) for path in symbol_name_files(target)))
             dependencies += [compiler] + ([CONTEXT] if mwcc['context'] else [])

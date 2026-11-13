@@ -1,3 +1,4 @@
+#line 2 "include/libgcc_fp.h"
 #ifndef LIBGCC_FP_H
 #define LIBGCC_FP_H
 

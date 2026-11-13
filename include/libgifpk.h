@@ -1,3 +1,4 @@
+#line 2 "include/libgifpk.h"
 #ifndef LIBGIFPK_H
 #define LIBGIFPK_H
 

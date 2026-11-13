@@ -1,3 +1,4 @@
+#line 2 "include/newlib_malloc.h"
 #ifndef NEWLIB_MALLOC_H
 #define NEWLIB_MALLOC_H
 

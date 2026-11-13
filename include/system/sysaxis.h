@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\sysaxis.h"
 #ifndef SYSAXIS_H
 #define SYSAXIS_H
 

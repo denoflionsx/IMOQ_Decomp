@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\ungzip.h"
 #ifndef UNGZIP_H
 #define UNGZIP_H
 

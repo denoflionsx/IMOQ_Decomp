@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\sysframe.h"
 #ifndef SYSFRAME_H
 #define SYSFRAME_H
 

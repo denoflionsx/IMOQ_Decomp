@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\dfcomplete.h"
 #ifndef DFCOMPLETE_H
 #define DFCOMPLETE_H
 

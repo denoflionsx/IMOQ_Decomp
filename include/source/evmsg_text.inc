@@ -1,3 +1,4 @@
+#line 2 "include/source/evmsg_text.inc"
 // Event dialogue: mode, speaker, and three lines, each ended by \0 (unused lines are empty),
 // and the evMsgTbl pointer tables that list each group's message tables.
 // tools/assets/assets.py regenerates this file.

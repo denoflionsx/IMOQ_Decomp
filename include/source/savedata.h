@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\savedata.h"
 #ifndef SAVEDATA_H
 #define SAVEDATA_H
 

@@ -1,3 +1,4 @@
+#line 2 "include/source/msgtbl_text.inc"
 // Field, item, and character messages: mode, speaker, and three lines, each ended by \0 (unused
 // lines are empty), and the pointer tables that list them.
 // tools/assets/assets.py regenerates this file.

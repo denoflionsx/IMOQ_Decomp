@@ -1,3 +1,4 @@
+#line 2 "include/source/bbsmsgP_text.inc"
 // Message board: posts (bbsMsgTblP) and threads (bbsThreadTblP). A post holds its line count of
 // NUL-terminated lines; a thread points at its first post and gives its post count.
 // tools/assets/assets.py regenerates this file.

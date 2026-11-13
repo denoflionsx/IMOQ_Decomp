@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\book.h"
 #ifndef BOOK_H
 #define BOOK_H
 

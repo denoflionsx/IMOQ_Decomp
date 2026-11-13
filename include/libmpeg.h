@@ -1,3 +1,4 @@
+#line 2 "include/libmpeg.h"
 #ifndef LIBMPEG_H
 #define LIBMPEG_H
 

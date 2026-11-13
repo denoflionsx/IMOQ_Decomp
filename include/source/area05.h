@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\area05.h"
 #ifndef AREA05_H
 #define AREA05_H
 

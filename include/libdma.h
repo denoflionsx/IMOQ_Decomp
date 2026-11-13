@@ -1,3 +1,4 @@
+#line 2 "include/libdma.h"
 #ifndef LIBDMA_H
 #define LIBDMA_H
 

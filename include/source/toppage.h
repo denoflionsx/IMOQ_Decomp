@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\toppage.h"
 #ifndef TOPPAGE_H
 #define TOPPAGE_H
 

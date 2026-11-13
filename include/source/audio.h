@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\audio.h"
 #ifndef SOURCE_AUDIO_H
 #define SOURCE_AUDIO_H
 

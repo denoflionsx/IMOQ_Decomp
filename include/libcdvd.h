@@ -1,3 +1,4 @@
+#line 2 "include/libcdvd.h"
 #ifndef LIBCDVD_H
 #define LIBCDVD_H
 

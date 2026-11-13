@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\skill.h"
 #ifndef SKILL_H
 #define SKILL_H
 

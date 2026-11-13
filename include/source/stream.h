@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\stream.h"
 #ifndef STREAM_H
 #define STREAM_H
 

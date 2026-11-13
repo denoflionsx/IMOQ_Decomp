@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\shadow.cpp"
 #define SHADOW_IMPL
 
 #include "include_asm.h"

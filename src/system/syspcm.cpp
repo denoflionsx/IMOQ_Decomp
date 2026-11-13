@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\syspcm.cpp"
 #include "system/syspcm.h"
 #include "system/thread.h"
 #include "source/sndSYS.h"

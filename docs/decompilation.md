@@ -1204,6 +1204,11 @@ length from 14 to 110, head `ea519a26` is stable up to 80 and gives a different
 the same heap and with it the lengths at which a unit flips. When a float order
 differs on one machine only, compare the checkout paths' lengths first.
 
+That dependence ended when every file got its name on its first line
+([File names and stale memory](#file-names-and-stale-memory)): the compiler then
+holds the declared paths, not the real ones, and the 219 units compile the same at
+every checkout path length from 10 to 110.
+
 An inline function's float nodes are allocated when its definition is parsed, so its
 position in the TU decides which garbage its constants read. Statements before a call
 shift the call's argument nodes: in the `ccView` constructor each `this->` on a member
@@ -1543,6 +1548,39 @@ statements, and `asm {}` blocks do not define a register. The vertex-buffer setu
 inline that returns the source vertices and reserves work through the layer; it gives
 retail's saved registers, and `vertexScale` is tested in a nested `if` after loading
 `modelChunk`. Its `ok` flag is not in the DWARF.
+
+## File names and stale memory
+
+MWCC 3.0.1 runs as mwccps2-recomp's extension build ([build.md](build.md)). Two
+things in the sources depend on it.
+
+**The first line of every file MWCC 3.0.1 opens is its name:**
+
+```cpp
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\world.cpp"
+```
+
+Game sources and headers (`source`, `system`) carry the path retail's debug records
+hold for their folder. Other headers and C includes carry their path in this
+repository (`include/libgraph.h`): retail has no record of where they were. The
+directive keeps line numbers as they are, names the file in debug records, and keeps
+the real path out of the compiler's heap, so neither the records nor the code depend
+on the checkout. Compiler messages still name the real file. A new file needs the
+line too; without it the unit's code can change with the checkout path again.
+`src/mw` and `src/msl` (MWCC 3.0, which has no extension) and `src/sdk` (EE GCC) have
+none: the unmodified compiler's own handling of a path on a main file's first line
+moves code (24 units did when tried).
+
+**`#pragma stale_hascall`** states what a numeric literal's node found in reused
+memory. MWCC never sets a float constant's `hascall` byte, and loads a constant
+argument whose byte is nonzero before the other arguments, so that order comes from
+whatever the node's memory held. `#pragma stale_hascall(1, 0, _)` gives the next
+literals' nodes a set byte, a clear one, or leaves them; `on`, `off` and `reset` do
+the same for every node from there on. `MWRECOMP_HASCALL_TRACE=1` in the compiler's
+environment prints each literal's byte. Replaying a unit's recorded literal bytes
+over cleared memory reproduces all but four functions (in `boss04`, `boss05`,
+`enemyG`, `kyviaGomora`), so the padding and neutral spellings that steer this byte
+can be replaced by the pragma.
 
 ## Retail evidence
 

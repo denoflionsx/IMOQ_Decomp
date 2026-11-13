@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\bosseff.h"
 #ifndef BOSSEFF_H
 #define BOSSEFF_H
 

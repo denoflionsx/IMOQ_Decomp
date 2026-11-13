@@ -1,3 +1,4 @@
+#line 2 "include/source/strtblp_files.inc"
 // Cutscene stream tables. A cutscene's first entry gives its byte offset in STREAM/STRCMN.BIN (type 0) or
 // STREAM/STR<type>.BIN; the following entries, and the str7000 continuation tables, give each gzip member's
 // offset from it, compressed size, and decompressed size. Each table ends with an empty entry. Tables for

@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\syslayer.h"
 #ifndef SYSLAYER_H
 #define SYSLAYER_H
 

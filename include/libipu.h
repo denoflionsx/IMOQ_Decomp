@@ -1,3 +1,4 @@
+#line 2 "include/libipu.h"
 #ifndef LIBIPU_H
 #define LIBIPU_H
 

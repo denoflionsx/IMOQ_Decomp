@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\sprite.h"
 #ifndef SPRITE_H
 #define SPRITE_H
 

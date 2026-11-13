@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\fade.cpp"
 #include "eetypes.h"
 #include "libvu0.h"
 #include "system/fade.h"

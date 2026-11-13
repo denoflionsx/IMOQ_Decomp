@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\htmltbl.cpp"
 #include "source/namemsg.h"
 #include "source/htmltbl.h"
 

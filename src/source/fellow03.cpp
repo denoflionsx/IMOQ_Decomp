@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\fellow03.cpp"
 #include "source/spcchar.h"
 #include "system/thread.h"
 

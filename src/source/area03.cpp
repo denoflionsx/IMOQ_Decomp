@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\area03.cpp"
 #include "include_asm.h"
 #include "eetypes.h"
 #include "source/area.h"

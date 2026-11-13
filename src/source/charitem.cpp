@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\charitem.cpp"
 #include "source/ccSaveData.h"
 
 // Characters' item lists.

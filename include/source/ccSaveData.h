@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\ccSaveData.h"
 #ifndef CCSAVEDATA_H
 #define CCSAVEDATA_H
 

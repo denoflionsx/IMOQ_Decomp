@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\enethink.h"
 // Split from enemy.h: extra declarations reorder MWCC literals
 #ifndef ENETHINK_H
 #define ENETHINK_H

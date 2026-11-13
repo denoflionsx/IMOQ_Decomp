@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\libhit.h"
 #ifndef LIBHIT_H
 #define LIBHIT_H
 

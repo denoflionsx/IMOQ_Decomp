@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\strtbl.cpp"
 #include "source/strtbl.h"
 
 #include "source/strtbl_files.inc"

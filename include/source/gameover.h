@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\gameover.h"
 #ifndef GAMEOVER_H
 #define GAMEOVER_H
 

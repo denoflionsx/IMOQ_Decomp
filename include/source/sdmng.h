@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\sdmng.h"
 #ifndef SDMNG_H
 #define SDMNG_H
 

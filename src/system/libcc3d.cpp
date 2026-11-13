@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\libcc3d.cpp"
 #define LIBCC3D_IMPL
 
 // Static initializer inlines three constructor levels

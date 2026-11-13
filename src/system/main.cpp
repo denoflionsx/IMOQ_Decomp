@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\main.cpp"
 #include "system/sysmem.h"
 #include "system/system.h"
 #include "source/mcard.h"

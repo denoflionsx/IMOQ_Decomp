@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\DataControl.h"
 #ifndef DATACONTROL_H
 #define DATACONTROL_H
 

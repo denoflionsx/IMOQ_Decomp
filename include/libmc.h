@@ -1,3 +1,4 @@
+#line 2 "include/libmc.h"
 #ifndef LIBMC_H
 #define LIBMC_H
 

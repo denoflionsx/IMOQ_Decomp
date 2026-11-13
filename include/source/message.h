@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\message.h"
 #ifndef MESSAGE_H
 #define MESSAGE_H
 

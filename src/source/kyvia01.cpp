@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\kyvia01.cpp"
 #define CCCHAR_ENEMY_PARAM
 #define CCCHAR_BOSS_PARAM
 #include "include_asm.h"

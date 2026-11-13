@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\evtbl.cpp"
 // Event tables: each event's script table and name, by area set (M main, S sub) and server.
 
 class ccEvTbl {

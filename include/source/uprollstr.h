@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\uprollstr.h"
 #ifndef UPROLLSTR_H
 #define UPROLLSTR_H
 

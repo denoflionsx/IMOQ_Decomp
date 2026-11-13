@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\fetbl.cpp"
 // Equipment IDs in fountain rank order
 
 short feTblH[59] = {

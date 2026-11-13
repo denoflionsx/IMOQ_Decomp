@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\acces.cpp"
 #include "include_asm.h"
 #include "source/namemsg.h"
 // Vector destructors nest three deep

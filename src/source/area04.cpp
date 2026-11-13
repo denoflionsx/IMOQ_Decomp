@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\area04.cpp"
 #include "eetypes.h"
 #include "source/area.h"
 #include "source/mother.h"

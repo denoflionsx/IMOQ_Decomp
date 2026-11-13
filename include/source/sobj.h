@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\sobj.h"
 #ifndef SOBJ_H
 #define SOBJ_H
 

@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\enetable.h"
 #ifndef ENETABLE_H
 #define ENETABLE_H
 

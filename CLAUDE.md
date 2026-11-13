@@ -12,6 +12,7 @@ This is a matching PS2 decompilation of USA SLUS_202.67. See
 - Follow the code and comment style below; preserve matching when formatting.
 - Prefer a natural match. A construct that exists only to force one (a dead initializer or store, a self-assignment, a discarded read, arena padding and the like) is a FAKEMATCH: allowed once ideas for a more natural match are exhausted, and only with a `// FAKEMATCH` comment that says what the construct does. Investigate compiler state separately from source.
 - Keep tool binaries, game files, generated dumps, and MQCompiler_Decomp.zip out of Git.
+- Start every file MWCC 3.0.1 opens (`src/source`, `src/system`, headers and C includes under `include`) with its name, `#line 2 "<path>"`; see [File names and stale memory](docs/decompilation.md#file-names-and-stale-memory).
 - Prefer the standard tools installed by `tools/setup.py` over new project scripts.
 - Use the pinned, unmodified mwccgap for partial units. Keep compiler-only comparisons separate from assembly fallbacks, and inspect the placeholder compilation when compiler state changes.
 - Retail checksums do not prove shiftability. Keep pointers relocatable, derive boundaries from linked symbols, and document unresolved cross-image bindings rather than hiding them with fixed addresses.

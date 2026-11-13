@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\rect.h"
 #ifndef SOURCE_RECT_H
 #define SOURCE_RECT_H
 

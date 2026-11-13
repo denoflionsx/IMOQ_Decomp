@@ -1,3 +1,4 @@
+#line 2 "include/source/gimtbl_text.inc"
 // Field objects (treasure, food, idols, gates): name, model, and size, then the entry (entry function,
 // animations, colour table, file).
 // tools/assets/assets.py regenerates this file.

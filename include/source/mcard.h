@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\mcard.h"
 #ifndef MCARD_H
 #define MCARD_H
 

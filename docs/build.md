@@ -5,7 +5,7 @@ analysis tools. asm-differ also needs GNU MIPS objdump 2.42 or newer:
 
 ```sh
 git submodule update --init --recursive
-sudo apt install python3-venv binutils-mips-linux-gnu cpp p7zip-full less libc6-i386
+sudo apt install python3-venv binutils-mips-linux-gnu cpp p7zip-full less libc6-i386 clang lld llvm
 python3 -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
@@ -16,6 +16,21 @@ Setup verifies installed downloads and preserves unchanged extracted files.
 It installs MWCC 3.0 / 3.0.1 and three EE GCC toolchains: 2.96-ee-001003-1, the
 DTL-S13010 SDK's 2.9-ee-991111-01 with its Linux loader/runtime, and the earlier
 2.9-ee-991111 release for its assembler.
+
+MWCC 3.0.1 runs as [mwccps2-recomp](https://github.com/denoflionsx/mwccps2-recomp)'s
+extension build: the pinned exe with two additions merged in, and otherwise the
+original's code. Setup clones the recomp at `RECOMP_COMMIT` (you need access to
+that repository), builds it with clang and lld, and stamps the result; set
+`MWCCPS2_RECOMP` to a checkout to build from that instead. The additions
+(`RECOMP_EXTENSIONS`):
+
+- `line_path`: the path in a file's first line, `#line 2 "<path>"`, is the file's
+  name in debug records, and the real path never reaches the compiler's tables.
+  The code no longer depends on where the checkout is.
+- `stale_hascall`: `#pragma stale_hascall` states what a constant's node found
+  in reused memory, which decides the order constant arguments are loaded in.
+
+See [decompilation.md](decompilation.md#file-names-and-stale-memory).
 
 `configure.py` selects compilers and flags by source directory, then lists the
 few files that differ (`MWCC_UNITS`, `GCC_UNITS`):

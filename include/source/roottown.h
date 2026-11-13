@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\roottown.h"
 #ifndef ROOTTOWN_H
 #define ROOTTOWN_H
 

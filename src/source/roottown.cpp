@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\roottown.cpp"
 #include "source/roottown.h"
 #include "source/sobj.h"
 #include "source/world_man.h"

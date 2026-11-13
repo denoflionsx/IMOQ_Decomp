@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\personal.h"
 #ifndef PERSONAL_H
 #define PERSONAL_H
 

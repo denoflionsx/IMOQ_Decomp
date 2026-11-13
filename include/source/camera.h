@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\camera.h"
 #ifndef CAMERA_H
 #define CAMERA_H
 

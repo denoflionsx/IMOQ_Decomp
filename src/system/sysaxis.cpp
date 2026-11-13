@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\sysaxis.cpp"
 #include "system/sysaxis.h"
 #include "libvu0.h"
 #include "math.h"

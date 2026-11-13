@@ -1,3 +1,4 @@
+#line 2 "C:\\CodeWarrior\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\vector"
 // Partial MSL vector; pointer vectors share the unsigned-int __vector_pod
 #ifndef MSL_VECTOR_H
 #define MSL_VECTOR_H

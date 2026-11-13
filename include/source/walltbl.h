@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\walltbl.h"
 #ifndef WALLTBL_H
 #define WALLTBL_H
 

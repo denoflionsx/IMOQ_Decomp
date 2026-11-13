@@ -1,3 +1,4 @@
+#line 2 "include/source/srdata_text.inc"
 // Staff roll: each page's lines (x, y, text), then the pages (lines, line count, background texture). Two
 // pages' lines (g_srDataTop and g_srDataHomePage in the DWARF) did not survive the link; their pointers are null.
 // tools/assets/assets.py regenerates this file.

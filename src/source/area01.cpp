@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\area01.cpp"
 #include "eetypes.h"
 #include "libvu0.h"
 #include "source/area.h"

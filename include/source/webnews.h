@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\webnews.h"
 #ifndef SOURCE_WEBNEWS_H
 #define SOURCE_WEBNEWS_H
 

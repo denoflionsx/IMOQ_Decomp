@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\dungeon.h"
 #ifndef DUNGEON_H
 #define DUNGEON_H
 

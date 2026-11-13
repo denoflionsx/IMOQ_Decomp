@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\town02.h"
 #ifndef TOWN02_H
 #define TOWN02_H
 

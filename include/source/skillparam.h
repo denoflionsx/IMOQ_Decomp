@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\skillparam.h"
 #ifndef SKILLPARAM_H
 #define SKILLPARAM_H
 

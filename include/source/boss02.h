@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\boss02.h"
 #ifndef BOSS02_H
 #define BOSS02_H
 

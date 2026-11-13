@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\libcc3d_blt.h"
 #ifndef LIBCC3D_BLT_H
 #define LIBCC3D_BLT_H
 

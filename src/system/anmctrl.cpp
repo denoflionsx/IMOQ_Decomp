@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\anmctrl.cpp"
 #include "system/libcc3d.h"
 #include "system/sysaxis.h"
 

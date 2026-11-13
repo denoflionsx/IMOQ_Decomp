@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\bbs.h"
 #ifndef BBS_H
 #define BBS_H
 

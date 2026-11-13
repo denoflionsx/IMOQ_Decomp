@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\cdvd.cpp"
 #include "libcdvd.h"
 #include "sifrpc.h"
 #include "string.h"

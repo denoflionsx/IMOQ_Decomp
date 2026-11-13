@@ -1,3 +1,4 @@
+#line 2 "include/source/rtownnpc_text.inc"
 // Town players' speech bubbles: general, by shop (weapon, magic, item, elf, record, gate), and conversations.
 // tools/assets/assets.py regenerates this file.
 

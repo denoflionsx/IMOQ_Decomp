@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\sysdebug.cpp"
 #include "system/font.h"
 #include "system/sprite.h"
 #include "system/system.h"

@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\mother.h"
 #ifndef MOTHER_H
 #define MOTHER_H
 

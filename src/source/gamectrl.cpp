@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\gamectrl.cpp"
 #include "include_asm.h"
 #include "math.h"
 #include "string.h"

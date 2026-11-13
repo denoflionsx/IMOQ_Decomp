@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\sndSYS.h"
 #ifndef SNDSYS_H
 #define SNDSYS_H
 

@@ -1,3 +1,4 @@
+#line 2 "include/source/mailtbl_text.inc"
 // Mail: replies (ReMail) and received mails (MailTbl). A body holds its line count of
 // NUL-terminated lines. A mail offers up to two replies, copied from the reply table at start-up.
 // tools/assets/assets.py regenerates this file.

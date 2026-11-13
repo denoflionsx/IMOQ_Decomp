@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\bosseff.cpp"
 #define BOSSEFF_IMPL
 #define CCCLUMP_STREAM_CTOR
 #define CCEFF_STREAM_CONSTRUCTOR

@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\dtmenu.cpp"
 #include "include_asm.h"
 #include "source/camera.h"
 #include "source/ccSaveData.h"

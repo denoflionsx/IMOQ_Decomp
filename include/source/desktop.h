@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\desktop.h"
 #ifndef DESKTOP_H
 #define DESKTOP_H
 

@@ -1,3 +1,4 @@
+#line 2 "include/libvu0.h"
 #ifndef LIBVU0_H
 #define LIBVU0_H
 

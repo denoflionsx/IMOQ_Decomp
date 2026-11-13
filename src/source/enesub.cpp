@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\enesub.cpp"
 #include "libdma.h"
 #include "libvu0.h"
 #include "math.h"

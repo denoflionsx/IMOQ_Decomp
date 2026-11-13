@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\navitbl.cpp"
 // Field navigation landmarks: positions, names, links, and route tables per field.
 
 #include "libvu0.h"

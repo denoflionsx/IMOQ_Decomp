@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\gamectrl.h"
 #ifndef GAMECTRL_H
 #define GAMECTRL_H
 

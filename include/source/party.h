@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\party.h"
 #ifndef PARTY_H
 #define PARTY_H
 

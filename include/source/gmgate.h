@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\gmgate.h"
 #ifndef GMGATE_H
 #define GMGATE_H
 

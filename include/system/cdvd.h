@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\cdvd.h"
 #ifndef CDVD_H
 #define CDVD_H
 

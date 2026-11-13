@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\effect2.cpp"
 #define CCCLUMP_DEFAULT_CTOR
 #define CCEFF_STREAM_CONSTRUCTOR
 #define CCCLUMP_STREAM_CTOR

@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\BreakMirror.cpp"
 #include "libvu0.h"
 #include "math.h"
 #include "stdlib.h"

@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\system\\syslayer.cpp"
 #include "system/libcc3d.h"
 #include "system/libcc3d_tex.h"
 #include "system/sysdl.h"

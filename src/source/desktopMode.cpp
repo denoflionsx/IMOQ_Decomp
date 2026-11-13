@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\desktopMode.cpp"
 #include "source/desktop.h"
 #include "source/namemsg.h"
 #include "source/mailer.h"

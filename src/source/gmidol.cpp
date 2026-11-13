@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\gmidol.cpp"
 #include "libvu0.h"
 #include "source/effect.h"
 #include "source/enesub.h"

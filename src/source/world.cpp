@@ -1,3 +1,4 @@
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\world.cpp"
 #include "source/calc.h"
 #include "source/entctrl.h"
 #include "source/field.h"
