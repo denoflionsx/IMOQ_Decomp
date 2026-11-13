@@ -27,27 +27,21 @@ TARGETS = {
 }
 WIBO = 'tools/toolchain/wibo'
 PATCHER = 'tools/buildtools/elf_patcher.py'
-CONTEXT = 'tools/buildtools/mwcc_context.cpp'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude -Isrc'
 # Settings by source directory: "dir/" covers its units; a unit key overrides.
-# MWCC: game code is 3.0.1 after the context unit; runtime and MSL are 3.0.
-MWCC_DEFAULT = dict(version='3.0.1', flags='-O2,p -inline auto', context=True)
+# MWCC: game code is 3.0.1; runtime and MSL are 3.0.
+MWCC_DEFAULT = dict(version='3.0.1', flags='-O2,p -inline auto')
 MWCC_UNITS = {
     'mw/': dict(version='3.0', flags='-O3,p -inline auto -sdatathreshold 0'),
     'mw/gcc_wrapper': dict(flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
     'msl/': dict(version='3.0', flags='-O4,p -inline auto'),
     'source/desktop': dict(flags='-O2'),
-    'source/evmng': dict(context=False),
     'source/fractal': dict(flags='-O2,p -inline auto,level=8'),
-    'source/mailer': dict(context=False),
-    'source/menu': dict(context=False),
     'source/mwUtils_PS2': dict(flags='-O2,p -inline auto -lang c++'),
-    'source/particle': dict(context=False),
     'source/snow': dict(flags='-O2,p'),
     'source/water': dict(flags='-O4,p -inline auto'),
-    'source/webnews': dict(context=False),
     'system/fade': dict(flags='-O2,p'),
-    'system/libcc3d': dict(flags='-O4,p -inline auto', context=False),
+    'system/libcc3d': dict(flags='-O4,p -inline auto'),
     'system/libccs': dict(flags='-O4,p -inline auto'),
     'system/libccs2': dict(flags='-O4,p -inline auto'),
     'system/shadow': dict(flags='-O4,p -inline auto'),
@@ -373,9 +367,9 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units):
             mwcc = unit_settings(MWCC_UNITS, unit, MWCC_DEFAULT)
             profile = MWCC_TOOLCHAINS[mwcc['version']]
             compiler = profile.get('recomp', profile['compiler'])
-            variables.update(flags=mwcc['flags'], compiler=compiler, context=f'--context {CONTEXT}' if mwcc['context'] else '',
+            variables.update(flags=mwcc['flags'], compiler=compiler,
                              names=' '.join('--symbol-names ' + str(path) for path in symbol_name_files(target)))
-            dependencies += [compiler] + ([CONTEXT] if mwcc['context'] else [])
+            dependencies += [compiler]
         owned = owned_sections[unit]
         keep = f'build/{target}/keep/{unit}.txt'
         code = Path(f'asm/{target}/{unit}.s')
@@ -610,7 +604,7 @@ def configure(noclean, objdiff, modern):
         ninja.variable('asflags', AS_FLAGS)
         ninja.rule('ee_as', '${cross}as $asflags $align -o $out $in', description='AS $in')
         compile_command = (f'$python -m tools.buildtools.mwcc --compiler $compiler --wibo {WIBO} '
-                           f'$context $assembly $names --source $in --output $out --raw $raw -- {BASE_FLAGS} $flags $link_command')
+                           f'$assembly $names --source $in --output $out --raw $raw -- {BASE_FLAGS} $flags $link_command')
         ninja.rule('mwcc', compile_command, description='MWCC $in', depfile='$out.d', deps='gcc')
         gcc_command = ('$python -m tools.buildtools.ee_gcc --compiler $gcc --cpp $gcc_cpp --assembler $gcc_as '
                        '--assembler-cpu $gcc_as_cpu --source $in --output $out --raw $raw -- $flags $link_command')

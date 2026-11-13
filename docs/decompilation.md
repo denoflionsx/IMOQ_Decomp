@@ -62,7 +62,7 @@ with a C stand-in in `PERM_PRETEND` (for example `extern "C"` blocks,
 Point `objdump_command` at `tools/binutils/mips-ps2-decompals-objdump -drz -m mips:5900`.
 
 `compile.sh` copies the input to a `.cpp` file and compiles it with the build's
-MWCC flags, `-lang c++` and `tools/buildtools/mwcc_context.cpp`, as `tools/buildtools/mwcc.py` does.
+MWCC flags and `-lang c++`, as `tools/buildtools/mwcc.py` does.
 Assemble `target.o` from the function's `.s` with `include/macro.inc` and the build's
 `asflags`. Keep the permuter outside the repository.
 
@@ -449,15 +449,8 @@ The kernel argument area remains owned by the existing assembly BSS segment.
 ## Metrowerks compatibility
 
 `mwcc.py` runs the pinned compiler under Wibo. `configure.py`'s `MWCC_UNITS` gives
-the compiler version, flags and context by directory, then the files that differ;
-game code is MWCC 3.0.1 at `-O2,p -inline auto`. An empirical context TU precedes the
-game TU in the same process and its object is discarded. Of 219 units, 181 compile
-to the same code with or without it and 32 need it; the table omits
-it for the six that need its absence: `source/evmng`, `source/mailer`, `source/menu`,
-`source/webnews`, `source/particle`, and `system/libcc3d`. In menu the context's helper masks keep
-`ccMenuCtrl::TradeMenuDisp`'s font pointer out of `a0` next to its `(int)x` conversions.
-In evmng the first `fptosi` in `ccEvent::Execute` makes `a0` and `a1` interfere across
-the whole executor, moving every temporary two registers up.
+the compiler version and flags by directory, then the files that differ;
+game code is MWCC 3.0.1 at `-O2,p -inline auto`.
 
 PaRappa's `macro.inc`, `labels.inc`, and `gte_macros.inc` are unchanged, with Splat
 macro regeneration disabled. MWCC 3.0.1 rejects GCC's global assembly syntax and
@@ -466,7 +459,7 @@ native assembly `.include` directives. The header therefore keeps PaRappa's
 [mwccgap](https://github.com/mkst/mwccgap/tree/147598b36b198f267e80adbe04dd5804d070dbb3).
 
 The unmodified mwccgap package replaces explicit assembly placeholders. The wrapper
-supplies the context TU, C++ mode, Wibo paths, and included implementations while
+supplies C++ mode, Wibo paths, and included implementations while
 preserving data alignment, ownership, and relocation targets. Configuration and the
 wrapper share source expansion and dependency discovery.
 
@@ -888,8 +881,8 @@ declaration position no longer matters. In `ccConditionEffect`'s constructor, pa
 texture locals through a value-parameter inline (`SetTexMod`) instead of testing them
 inline restored retail's saved-register rotation.
 
-Particle compiles without the runtime-helper mask context, like libcc3d. With it,
-temporaries near `fptosi` calls avoid `a1`: `ccParticleForceField::Calc`'s jump table
+Particle has no `#pragma stale_helper_args`, like libcc3d. With `a0` and `a1` set,
+temporaries ahead of `fptosi` calls avoid `a1`: `ccParticleForceField::Calc`'s jump table
 base, `Generate`'s cached `param`, and `Main`'s `killFlag`/`gLife` each move one
 register higher than retail.
 
@@ -1040,14 +1033,12 @@ Initialized function-local `static int` and `static float` variables generate a
 one-byte `init$...` guard, even for constants. Reconstruct the initializer rather
 than declaring the compiler's flag in C++.
 
-Stock 3.0.1 retains runtime-helper register masks between files. A preceding
-double-add TU changes `EigenVector`'s instructions; disassembly at `0x4A5390`
-shows an empty reset loop. This supports the explicit compiler context without
-establishing the historical invocation.
-Six units compile without the preceding context TU (listed under Metrowerks
-compatibility). In libcc3d,
-the context adds interference edges against `a0` and `a1`, changing the fog-color
-temporary and GIF tag constant allocations.
+Stock 3.0.1 never clears the argument-register masks it emits runtime-helper calls
+with (`0x53CA50` general, `0x53CA54` floating): the loop at `0x4A5390` that should
+has no body. They grow across functions and across the files of one run, so a
+preceding file that adds doubles changes `EigenVector`'s instructions. The sources
+state that with `#pragma stale_helper_args`
+(see [File names and stale memory](#file-names-and-stale-memory)).
 
 Float-node entropy is separate: allocation at `0x4694B0` leaves byte +5 uninitialized.
 The supplied `MQCompiler_Decomp.zip` study attributes literal ordering to earlier
@@ -1071,7 +1062,7 @@ The stale bytes come only from the unit's own earlier parsing. Measured on head 
 - MWCC zeroes its work blocks itself: blocks pre-filled with `0x41` at `GlobalAlloc` return
   read back as zero in every arena-sized block, so the host allocator contributes nothing.
 - Compiling the game units in one process in the retail project order gives the same code
-  as compiling each alone, for all 183 units that use the default flags and the context;
+  as compiling each alone, for all 183 units that then used the default flags and a preceding context TU;
   five of them differ in `.debug` bytes only.
 - A shorter and a longer checkout path gave the same code at that head. The path's
   length can still reach the code (checkout-path note below).
@@ -1600,6 +1591,21 @@ uses them.
 A name for a constant argument does not record anything retail had: `boss05` and
 `kyviaGomora` passed `sSlowdownRate`, and `boss04` named the screen size, where
 lists now stand ahead of the literals.
+
+**`#pragma stale_helper_args(a0, a1)`** on a unit's second line states what the
+compiler's helper-argument masks held when retail compiled the file. MWCC emits each
+runtime-helper call (float to int, double arithmetic) with the argument registers of
+every helper call compiled before it, in this file or an earlier one of the same run,
+because it never clears them; values computed ahead of such a call stay out of those
+registers. A file that adds two doubles leaves `a0` and `a1`. 58 functions in 38 units
+depend on that. 32 units match only with both set from the start and carry the
+pragma. Six match only without (`evmng`, `mailer`, `menu`, `webnews`, `particle`,
+`libcc3d`): in menu the two keep `ccMenuCtrl::TradeMenuDisp`'s font pointer out of
+`a0` next to its `(int)x` conversions, and in evmng the first `fptosi` in
+`ccEvent::Execute` would move every temporary of the executor two registers up. The
+two kinds alternate in link order (`system` needs the registers, `libcc3d` after it
+must not have them), so one run in that order does not explain the split.
+`MWRECOMP_HELPER_ARGS_TRACE=1` prints the masks.
 
 ## Retail evidence
 

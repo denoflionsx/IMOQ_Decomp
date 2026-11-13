@@ -13,6 +13,7 @@ This is a matching PS2 decompilation of USA SLUS_202.67. See
 - Prefer a natural match. A construct that exists only to force one (a dead initializer or store, a self-assignment, a discarded read, arena padding and the like) is a FAKEMATCH: allowed once ideas for a more natural match are exhausted, and only with a `// FAKEMATCH` comment that says what the construct does. Investigate compiler state separately from source.
 - Keep tool binaries, game files, generated dumps, and MQCompiler_Decomp.zip out of Git.
 - `#pragma stale_hascall(...)` records where retail's compiler found a literal's `hascall` byte set; it is not a FAKEMATCH and needs no label. `#pragma stale_hascall reset` is one: it hands a unit back to whatever the memory holds.
+- `#pragma stale_helper_args(a0, a1)` on a unit's second line records that retail compiled the file after a runtime-helper call had used both registers; it is not a FAKEMATCH either. Add or remove it only when a function's temporaries ahead of a helper call (`fptosi`, double arithmetic) are one register off.
 - Start every file MWCC 3.0.1 opens (`src/source`, `src/system`, headers and C includes under `include`) with its name, `#line 2 "<path>"`; see [File names and stale memory](docs/decompilation.md#file-names-and-stale-memory).
 - Prefer the standard tools installed by `tools/setup.py` over new project scripts.
 - Use the pinned, unmodified mwccgap for partial units. Keep compiler-only comparisons separate from assembly fallbacks, and inspect the placeholder compilation when compiler state changes.
@@ -75,7 +76,7 @@ foo_bar = func_83123456(
    must match before crediting source progress.
 5. Check that the new code is actually linked.
 
-Distinguish persistent runtime-helper masks from within-TU allocator state; see the verified compiler observations in `docs/decompilation.md`. An earlier TU is not a general solution to compiler entropy.
+Distinguish the helper-argument masks (`#pragma stale_helper_args`) from within-TU allocator state (`#pragma stale_hascall`); see [File names and stale memory](docs/decompilation.md#file-names-and-stale-memory).
 
 Label every provisional matching trick `// FAKEMATCH` and say in the comment
 what it does. A function that needs one may be linked and counted once

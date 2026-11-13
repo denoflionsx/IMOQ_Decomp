@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\savedata.cpp"
+#pragma stale_helper_args(a0, a1)
 #include "include_asm.h"
 #include "stdio.h"
 #include "string.h"

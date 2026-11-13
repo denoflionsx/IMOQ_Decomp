@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\common.cpp"
+#pragma stale_helper_args(a0, a1)
 #define CCCHAR_ENEMY_PARAM
 
 #include "include_asm.h"

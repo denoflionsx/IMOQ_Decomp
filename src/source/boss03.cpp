@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss03.cpp"
+#pragma stale_helper_args(a0, a1)
 #define CCCHAR_ENEMY_PARAM
 #define CCOBJ_CHUNK_CTOR
 

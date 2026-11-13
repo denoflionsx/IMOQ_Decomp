@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run MWCC with its context unit and mwccgap fallbacks."""
+"""Run MWCC with mwccgap fallbacks."""
 import argparse
 import re
 import struct
@@ -33,7 +33,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--compiler', required=True)
     parser.add_argument('--wibo', required=True)
-    parser.add_argument('--context', default='')
     parser.add_argument('--source', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--raw', required=True, type=Path)
@@ -57,8 +56,7 @@ def main():
             # Wibo 1.2.0 needs relative paths when the checkout path has spaces.
             directory = Path(temporary).relative_to(Path.cwd())
             source = source.resolve().relative_to(Path.cwd())
-            sources = ([args.context] if args.context else []) + [str(source)]
-            subprocess.run([args.wibo, args.compiler, *flags, '-o', str(directory), *sources],
+            subprocess.run([args.wibo, args.compiler, *flags, '-o', str(directory), str(source)],
                            env={'MWCIncludes': 'include'}, check=True)
             data = (directory / (source.stem + '.o')).read_bytes()
         if args.asm_output:

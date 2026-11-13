@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\world.cpp"
+#pragma stale_helper_args(a0, a1)
 #include "source/calc.h"
 #include "source/entctrl.h"
 #include "source/field.h"
