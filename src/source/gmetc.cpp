@@ -380,18 +380,6 @@ inline void SetFarDown(ccOmniLight* l, float e)
     l->farDownEnd2 = e * e;
 }
 
-inline void AddLight(ccLight* l)
-{
-    cc3d->lightGrp.AddGrp(l);
-}
-
-inline void SetWorldPos(ccCoord* c, float* p)
-{
-    sceVu0UnitMatrix(c->matrix);
-    sceVu0TransMatrix(c->matrix, c->matrix, p);
-    c->matCalcSW = 1;
-}
-
 unsigned char ccGimEtc::ctrlFountain()
 {
     int i;

@@ -1269,13 +1269,6 @@ void ccBoss08_c::OnThinkWander()
     dirc[2] = moveDirc;
 }
 
-// FAKEMATCH: EntryFlash's default rectangle, zero first
-static inline void FlashRows(int time, unsigned int color, float y, float h)
-{
-#pragma stale_hascall(1, 1)
-    scFadeDef->EntryFlash(time, color, 0.0f, y, 512.0f, h);
-}
-
 // Fades the eyes out, charges, fires reflecting lasers
 void ccBoss08_c::OnThinkLaser()
 {
@@ -1372,7 +1365,8 @@ void ccBoss08_c::OnThinkLaser()
     case 4:
         if (count == 60) {
             m_genEnergy->ParticleKill();
-            FlashRows(10, 0x80E0FFFF, 0.0f, 384.0f);
+#pragma stale_hascall(0, 0, 1, 0, 1)
+            scFadeDef->EntryFlash(10, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             OffDraw();
             actProccess++;
         }

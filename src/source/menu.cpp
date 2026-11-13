@@ -550,16 +550,6 @@ static inline void AddTradeCount(int charType, int id)
     saveData->AddTradeCount(charType, id);
 }
 
-static inline void SetLayer(ccSprite* s, ccLayer* l)
-{
-    s->layer = l;
-}
-
-static inline void SetLayer(ccScFade* f, ccLayer* l)
-{
-    f->layer = l;
-}
-
 static inline void SetAlphaBlendType(ccSprite* s, int t)
 {
     s->alphaBlendType = t;
@@ -631,11 +621,6 @@ static inline void SetGold(ccChar* c, int gold)
 static inline void UseItemSelf(int item)
 {
     ccUseItemRequest(plw.pw, plw.pw, item, 0);
-}
-
-static inline float CharWidth(ccChar* c)
-{
-    return c->base->width;
 }
 
 static inline ccCharBaseParam* BaseOf(ccChar* c)
@@ -7409,8 +7394,6 @@ void ccMenuCtrl::ImportantItemMenuDisp()
     menuWindow->SetAlpha(alpha);
     menuWindow->SetType(1);
 
-    // FAKEMATCH
-    (void)(0, 0, 0);
 #pragma stale_hascall(1)
     menuWindow->SetPos(39.0f, 96.0f);
     menuWindow->DispSquareTag(ml->x, ml->y, ml->page, ml->pageNum, 8);
@@ -8177,21 +8160,7 @@ static inline int HalfUp(int v)
 {
     return (v + 1) / 2;
 }
-// FAKEMATCH: arena
-static inline int DrainPad(int x)
-{
-    x = x + 0;
-    x = x + 1;
-    x = x + 2;
-    x = x + 3;
-    x = x + 4;
-    x = x + 5;
-    x = x + 6;
-    x = x + 7;
-    x = x + 8;
-    x = x + 9;
-    return x;
-}
+
 // Drains the target, rolls erosion side effects, evolves the bracelet
 void ccMenuCtrl::DataDrainMenu()
 {
@@ -17763,7 +17732,7 @@ void ccMenuCtrl::TradeMenuDisp()
 
         if (exceptionDisp < 3) {
             font->SetType(1);
-            font->ctrl = font->ctrl | 0x10;
+            font->ctrl |= 0x10;
             menuWindow->SetColor(7);
             menuWindow->SetAlpha(alpha);
             settingKanji[1]->kt = 0;
@@ -21719,7 +21688,7 @@ void ccMenuCtrl::GtListMenuDisp()
     }
 
     font->SetType(1);
-    font->ctrl = font->ctrl | 0x10;
+    font->ctrl |= 0x10;
 #pragma stale_hascall(1)
     menuWindow->SetPos(39.0f, 96.0f);
     if (ml->my > ml->y) {
@@ -21986,7 +21955,7 @@ void ccMenuCtrl::GtRecordMenuDisp()
 
     ml = &menuList[menu];
     font->SetType(1);
-    font->ctrl = font->ctrl | 0x10;
+    font->ctrl |= 0x10;
 #pragma stale_hascall(1)
     menuWindow->SetPos(39.0f, 96.0f);
     if (ml->my > ml->y) {

@@ -557,8 +557,6 @@ void ccBoss04::OnThinkDmg()
         ChangeAction(0, 1, 4);
     }
 
-    // FAKEMATCH
-
 #pragma stale_hascall(0, 1)
     SpdDown(0.0f, 5.0f);
 }

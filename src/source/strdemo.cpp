@@ -1248,9 +1248,9 @@ static void Func_str9000(ccTscb* tscb)
     ccs = (ccStream*)GetParam(tscb, 0);
     view = ccs->defaultLayer->view;
 #pragma stale_hascall(1, 0, 0, 1, 1)
-    view->ccView::SetFrame(0.0f, 30.0f, 512.0f, 324.0f, 256.0f, 162.0f, 1.0f, 324.0f / 384.0f);
+    view->SetFrame(0.0f, 30.0f, 512.0f, 324.0f, 256.0f, 162.0f, 1.0f, 324.0f / 384.0f);
 #pragma stale_hascall(0, 1)
-    ccs->drawEnv->ccDrawEnv::SetFog(1500.0f, 12000.0f, 0.0f, 70.0f, 0x1E1E1E);
+    ccs->drawEnv->SetFog(1500.0f, 12000.0f, 0.0f, 70.0f, 0x1E1E1E);
     ectrl = new ccStrEffectCtrl(ccs);
     rn = ectrl->rn;
     ccScFade_sc* fd = ectrl->fd;
@@ -2290,7 +2290,7 @@ static void Func_str0581(ccTscb* tscb)
     ccs->defaultLayer[0].view->divZ = 3000.0f;
     ccse = GetSceneStream("str0580e");
     smeff = (ccEffChunk*)ccse->GetChunkAdrsF("EFF_x001", 0);
-    ccs->drawEnv->ccDrawEnv::SetFog(30000.0f, 50000.0f, 0);
+    ccs->drawEnv->SetFog(30000.0f, 50000.0f, 0);
     DisableSceneFog(ccs, fogOffObj);
     evobj = new ccEventObj(ccs, &eventObjTbl_0581[0]);
     part = new ccStrPartGrp;

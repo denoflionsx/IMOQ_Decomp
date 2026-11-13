@@ -68,27 +68,12 @@ static inline ccMenuList* CurList(ccDtMenu* m)
     return &m->menuListDt[m->menu];
 }
 
-static inline ccMenuList* GetList(ccDtMenu* m, int n)
-{
-    return &m->menuListDt[n];
-}
-
 static inline char* NextName(ccDtMenu* m, short*& d)
 {
     ccMenuList* l = &m->menuListDt[*d];
 
     d++;
     return l->element->str;
-}
-
-static inline void SetLayer(ccSprite* s, ccLayer* l)
-{
-    s->layer = l;
-}
-
-static inline void SetLayer(ccScFade* f, ccLayer* l)
-{
-    f->layer = l;
 }
 
 static inline void SetAlphaBlendType(ccSprite* s, int t)

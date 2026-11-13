@@ -29,11 +29,6 @@ extern ccParticleForceFieldParam KyviaDmgGeneratorForceField[];
 extern ccParticleGeneratorParam KyviaGenerator[];
 extern ccParticleForceFieldParam KyviaGeneratorForceField[];
 
-static inline void SetForbid(short f, ccMenuCtrl* m)
-{
-    m->forbid = f;
-}
-
 class ccAnm;
 class ccBufferSampling;
 class ccClump;

@@ -32,11 +32,6 @@ extern ccParticleForceFieldParam KyviaGeneratorForceField[];
 extern ccParticleGeneratorParam MissileSmokeGenerator[];
 extern ccParticleForceFieldParam MissileSmokeForceField[];
 
-static inline void StopMotion(ccBoss* boss, float rate)
-{
-    boss->SpdDown(0.0f, rate);
-}
-
 class ccAnm;
 class ccBufferSampling;
 class ccClump;

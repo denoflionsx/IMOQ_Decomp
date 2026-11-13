@@ -342,12 +342,6 @@ inline void* GetSubst(ccAnm* anm, char* name)
     return anm->GetSubstAdrsF(name, 0);
 }
 
-inline void SetBgColor(ccSystem* sys, unsigned int color)
-{
-    sys->bgColor = color;
-    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
-}
-
 inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
 {
     if (o->model) {
@@ -357,8 +351,8 @@ inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
 
 inline void SetMapFrame(ccLayer* l)
 {
-#pragma stale_hascall(0, 0, 1, 0, 1, 0, 1, 0, 1)
-    l->view[0].SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
+#pragma stale_hascall(0, 1, 0, 1, 0, 1, 0, 1)
+    l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
 ROOTTOWN03::ROOTTOWN03()

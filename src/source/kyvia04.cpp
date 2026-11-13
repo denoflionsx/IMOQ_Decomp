@@ -35,11 +35,6 @@ extern ccParticleForceFieldParam MissileSmokeForceField[];
 extern ccParticleForceFieldParam KyviaGeneratorForceField[];
 extern ccParticleForceFieldParam KyviaDmgGeneratorForceField[];
 
-static inline void SetForbid(short f, ccMenuCtrl* m)
-{
-    m->forbid = f;
-}
-
 static inline void SetCursolOff(short f, ccMenuCtrl* m)
 {
     m->cursolOff = f;

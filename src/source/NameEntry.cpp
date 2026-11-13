@@ -810,12 +810,6 @@ void NameEntry_Control::AllTlans()
     }
 }
 
-static inline void SetPosition(ccSprite* s, int x, int y)
-{
-    s->dx = x;
-    s->dy = y;
-}
-
 void NameEntry_Control::DrawWindow()
 {
     int x;
@@ -915,12 +909,6 @@ void NameEntry_Control::DrawWindow()
     m_WinWaku->SendPacket();
     m_Windows->SendPacket();
     menuWin->Trans();
-}
-
-static inline void SetPosition(ccKanji* kanji, int x, int y)
-{
-    kanji->dx = x;
-    kanji->dy = y;
 }
 
 void NameEntry_Control::KanjiDraw()

@@ -6385,14 +6385,15 @@ void ccEvent::MenuClr()
     menuClrWait = 2;
 }
 
-// Assignments in conditions and the first `== 0` are intentional
 void ccEvent::DispInfo(char* str0, char* str1, char* str2)
 {
     int i;
     ccLayer* msgLayer;
 
-    if ((i = eventMng->enablePhase) >= 4) {
-        if ((i = GameStatus(game)) == 2 || i == 3) {
+    i = eventMng->enablePhase;
+    if (i >= 4) {
+        i = GameStatus(game);
+        if (i == 2 || i == 3) {
             while (dtMenu->CheckMenuType() != -1 && dtMenu->CheckMenuType() != 7) {
                 ccBreathThread(1);
             }
@@ -6403,7 +6404,7 @@ void ccEvent::DispInfo(char* str0, char* str1, char* str2)
 
             ccMsg->ChangeInfo(str0, str1, str2, 0, -1, -1);
             ccBreathThread(5);
-            while (ccMsg->Check(0) == 0) {
+            while (!ccMsg->Check(0)) {
                 ccBreathThread(1);
             }
 
@@ -7629,7 +7630,6 @@ static inline ccTscb* StartStreamThread(int num)
     return t;
 }
 
-// Explicit `!= 0` tests are intentional
 void ccEventStream(int num, int mf)
 {
     unsigned int bgcol;
@@ -7651,7 +7651,7 @@ void ccEventStream(int num, int mf)
     }
 
     sm = 0;
-    if (mf != 0) {
+    if (mf) {
         if (saveData->parodyFlag) {
             sm = evStrMsgTblp[num];
         }
@@ -7660,7 +7660,7 @@ void ccEventStream(int num, int mf)
         }
     }
 
-    if (sm != 0) {
+    if (sm) {
         msgLayer = new ccLayer(242, 0);
 #pragma stale_hascall(0, 0, 0, 0, 0, 0, 1)
         msgLayer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
@@ -7671,14 +7671,14 @@ void ccEventStream(int num, int mf)
 
     for (;;) {
         if (tsmStrm->param[0] == -1) {
-            if (sm != 0) {
+            if (sm) {
                 ccMsg->Close();
             }
 
             goto finished;
         }
 
-        if (sm != 0) {
+        if (sm) {
             int msg = ccGetStreamDemoMsg();
 
             if (msg == -1) {
@@ -7706,7 +7706,7 @@ void ccEventStream(int num, int mf)
     }
 finished:
     ccDeleteThread(tsmStrm);
-    if (sm != 0) {
+    if (sm) {
         ccBreathThread(3);
         delete ccMsg;
         delete menuWin;

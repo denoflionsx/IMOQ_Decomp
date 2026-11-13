@@ -31,12 +31,6 @@ inline void* GetSubst(ccAnm* anm, char* name)
     return anm->GetSubstAdrsF(name, 0);
 }
 
-inline void SetBgColor(ccSystem* sys, unsigned int color)
-{
-    sys->bgColor = color;
-    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
-}
-
 STATIC_MODEL_INFO EA_MODELTABLE03[2] = {
     { 0, "MDL_se2_1fl1", 0, 0, 100000.0f },
     { 0, "MDL_se2_1ba1", 0, 0, 100000.0f },

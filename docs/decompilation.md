@@ -541,28 +541,22 @@ than inline in the shared header, so they remain available to the base vtable
 in main. Explicit text-section groups retain retail order after the derived
 methods; no town01 assembly fallbacks remain.
 
-EnemyL's breath-height wrappers preserve the rise and descent argument order.
-Its scale animation combines double-precision trigonometry with float spring
+EnemyL's scale animation combines double-precision trigonometry with float spring
 motion. Texture animation retains distinct sine inputs and outputs, and its
 second mesh loop loads the unsigned texture coordinate before evaluating the
-scroll factor. The color routine uses a scoped `CCMODEL_RENDER_STATE`
-declaration and a packed GS alpha word view. `moveELG` passes its movement and
-stopping rates through block-scoped float locals. EnemyL has no assembly
-fallbacks; its helper names are inferred.
+scroll factor. The color routine sets its blend type through the inferred
+`SetModelBlendType` inline, which writes the packed GS alpha word. `moveELG` passes
+its movement and stopping rates through block-scoped float locals. EnemyL has no
+assembly fallbacks; its helper names are inferred.
 
 Boss07 has no assembly fallbacks. Its defense-mode update copies the complete
 parameter element; sacrifice and data-drain handlers share an inferred menu-opening
-API. The spike handler tests the low byte of the effect-manager result.
-`OnThinkEpitaphWave` uses an inferred full-screen flash wrapper and the existing
-flash-height default to preserve argument order. Escape's positive-angle branch
-writes its wrap to `d` instead of `md`, as in the Boss05, Boss06 and Boss08
-siblings: retail keeps that branch with an empty body, and `d` is the only other
-float local.
+API. The spike handler tests the low byte of the effect-manager result. Escape's
+positive-angle branch writes its wrap to `d` instead of `md`, as in the Boss05,
+Boss06 and Boss08 siblings: retail keeps that branch with an empty body, and `d` is
+the only other float local.
 
-Boss03's two wave attacks share inferred flash and slowdown wrappers. The flash
-wrapper copies its zero origin through `x = y = 0.0f`, and both wrappers keep
-retail's float-argument order. `OnThinkDie` matches once `OnThinkEpitaphWave` is
-compiled. The wave functions emit their own animation-name string and
+Boss03's wave functions emit their own animation-name string and
 `ExecPatternIndex` its skill-ID initializer, so the object carries neither
 rodata fallback. `ExecPatternIndex` is linked with its labeled identical-arm
 `FAKEMATCH`: retail keeps an empty pattern-9 branch whose original statement is
@@ -572,10 +566,9 @@ the paired leaf index. That evaluates the parity test before the shock address,
 as retail does; a fresh conditional evaluates it afterward.
 
 Boss05 copies the complete `ccCharParamElement` in `CalcRealEx`; assigning its
-three members separately changes the copy loops. Its inferred screen dimensions,
-slowdown constant, and brother-direction accessor preserve argument order in five
-recovered functions. The brother's `OnThinkTornade` reads its angle through the
-inferred `TornadeAngleOf` reference accessor. This keeps the rotation call's
+three members separately changes the copy loops. The brother's `OnThinkTornade`
+reads its angle through the inferred `TornadeAngleOf` reference accessor. This
+keeps the rotation call's
 large-offset load in its argument expression instead of sharing an address
 temporary with the later angle store. A value-returning accessor loads the angle
 ahead of the matrix arguments. `SendMessage` uses a value-returning `AffectTypeOf`
@@ -586,15 +579,13 @@ supplies the six 6000-HP reset stores. Casting `br->personality` directly in the
 `PPcount` copy reloads the pointer instead of sharing an address temporary; the
 `BossParamOf` inline there also reorders the later fly-font float arguments. The
 inferred `SendMsgFlagOf(brother, msg)` accessor loads each brother pointer before
-the flag-table offset, and a redundant `(int*)` table cast (`FAKEMATCH`) evaluates
+the flag-table offset, and the `(int*)` cast on the super-action table evaluates
 `SetPatternTbl`'s argument before `this`.
 
-Fellow's inferred `HPOf`, `SPOf`, parameter, condition, maximum-value, person,
-and character-ID accessors preserve the saved-register allocation in `Influence`.
-Its `p0` local is a signed short and its condition pointer is `cd`, as in retail
-DWARF. Omitting the fly-font call's unit-scale defaults preserves argument
-evaluation order. These helper names are inferred; the file's `FAKEMATCH` casts
-remain labeled.
+Fellow's inferred `MaxSPOf`, `CharacterIDOf` and `Param1Of` accessors preserve the
+saved-register allocation in `Influence`. Its `p0` local is a signed short and its
+condition pointer is `cd`, as in retail DWARF. Omitting the fly-font call's
+unit-scale defaults preserves argument evaluation order.
 
 The `sysblt` packet builders compile inside the combined `system` TU at
 optimization level 4. Their inferred `inline_depth(3)` scopes expand both the
@@ -705,8 +696,7 @@ start at 0; `AllDraw` needs its empty `case 2: case 3:` for that, and
 
 Small inlines that take an object or value as an argument evaluate it before the
 callee's own loads, which recovers retail's order where a direct expression does
-not: toppage's and opening's `SetActiveView`, roottown's and opening's `DelLight`,
-and opening's coordinate helpers (`GetObjCoord`, `GetWorldPos`, `SetCoordPos`).
+not: toppage's and opening's `SetActiveView` and opening's `GetObjCoord`.
 
 An argument that contains an inline call is evaluated before the other arguments,
 including the receiver. Mailer's `ResWindow` computes its last `SetPos` y value before
@@ -723,10 +713,9 @@ results; limiting it to the first loop changes register allocation.
 `kyviaGomora::Action` uses an inferred slowdown constant and `ChangeActionAndSlow`
 wrapper. Unused definitions alone do not reproduce retail's argument order.
 
-`Kyvia_HellE_Damage` uses inferred `PartyMemberOf` and `HellDamageOf` inlines;
-their names are ours. They preserve the double-precision HP calculation and
-the caller's retail local records. `BIGMegidFlame` passes its flash origin
-through the inferred full-screen `FullFlash` wrapper.
+`Kyvia_HellE_Damage` uses an inferred `HellDamageOf` inline; its name is ours.
+It preserves the double-precision HP calculation and the caller's retail local
+records.
 
 A dead copy can keep a branch MWCC would otherwise fold. In `ccEnemy::selectAttack`,
 `i = lsi; goto found;` (with `found` using `i`) gives retail's `bc1f` plus `b`; a bare
@@ -737,16 +726,10 @@ over that `if`'s dead body. An empty `case` has its jump-table entry threaded st
 the switch end. In `MainAudio_control`, a dead local copy in `case 3`, which case 1 falls
 into, keeps the entry on the shared `b`.
 
-Float-node garbage only reaches as far as earlier functions in the file used the arena.
-Calls whose literals sit past that point read zero, so dead statements cannot reorder
-them. `ccEnemyF::action` and `ccEnemyV::action` move those calls into inline helpers
-defined before the function, whose nodes sit low in a fresh arena. A helper parameter
-must be a plain variable such as `this`; passing a loaded value moves that load before
-the literals.
-A helper's literals are created once, at its definition, and every expansion reuses
-their `hascall` bytes. Each helper body starts at the same arena offset, so its garbage
-is whatever the previous helper left there. Solve helpers in definition order
-(`ccGimEtc::ctrlFountain`).
+An inline helper's literals are created once, at its definition, and every expansion
+reuses their `hascall` bytes, so a helper's list stands in its body. A helper argument
+that is a loaded value is loaded before the helper's literals; a plain variable such as
+`this` is not.
 
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
@@ -775,8 +758,6 @@ An anonymous GPR spill can reserve a 16-byte integer slot even when its accesses
 use `lw` and `sw`; a spill backed by a named pointer object can use four bytes.
 Inspect the spill object's type and allocation alignment before inferring its
 size from the emitted accesses or changing a fixed local's layout.
-In a translation unit that still has assembly fallbacks, tune float-order knobs against the
-linked `.asm.o`: its placeholders leave different arena garbage than the C-only object.
 
 Some switches, including one inside an inlined helper, leave the basic blocks'
 predecessor lists empty for the whole function. The delay-slot filler then copies a
@@ -914,10 +895,6 @@ Loading a constant through an otherwise eliminated local (`lp = 2.0f; lp = 10.0f
 crisisRate * lp;`) evaluates it first and gives it its own register. Under `#pragma
 opt_lifetimes on`, the local's later webs keep their own colors (`actEscapeGold`).
 
-Inline asm placed directly in a function body (the `ZERO_VECTOR` macro) uses enough
-arena to push later float nodes into fresh memory. `ccEnemy::dispEnemy`'s `600.0f`
-argument order needed the `ClearVector` inline instead.
-
 In `ccFacePanel::Draw`, assigning each label to the retail `name` local before
 `MakePacketStr()` keeps the string address ahead of the font-pointer load.
 
@@ -941,10 +918,7 @@ is pinned in `tools/setup.py`. Both it and retail contain
 Flags remain empirical. Retail library RTTI exists despite the game-class
 `-RTTI off` setting.
 
-`ccEnemy::moveEnemy` reuses `lf` for the line-collision result. Its inferred
-`RecoverHitSpeed` inline API owns the smoothing rate while the caller supplies
-the target. Defining it before the TU's functions preserves recovery-call
-argument order; its literals still depend on MWCC's arena state. The 21 retail
+`ccEnemy::moveEnemy` reuses `lf` for the line-collision result. The 21 retail
 local names, types, and locations agree.
 
 `-inline auto` expands a small, earlier-defined member such as
@@ -958,10 +932,9 @@ put it over the limit, while `ccSqPlay` is expanded. A callee that is still an
 `INCLUDE_ASM` placeholder is never expanded, so match same-TU callees first:
 `ccVoiceRequest` matched only once its callees were compiled.
 
-The combined system unit parses packet-controller cleanup inlines at `-O2` before
-switching to `-O4`. This preserves alignment NOPs in the layer destructor and
-packet-group cleanup loops. Keep these bodies scoped to `CC_SYSTEM_INLINE_API`:
-exposing new inline bodies to unrelated units can change MWCC literal ordering.
+The combined system unit's headers define the packet-controller cleanup inlines
+ahead of its `#pragma optimization_level 4`, so they compile at `-O2` (`sysdl.h`).
+This preserves alignment NOPs in the layer destructor and packet-group cleanup loops.
 The view destructor is parsed later, at `-O4`, and has different loop alignment.
 
 `-inline auto` does not inline a call inside an auto-inlined body. Like sprite,
@@ -1081,16 +1054,13 @@ the squared bound. This preserves `initELG` after reconstructing `animColor`.
 `setLight` uses an inferred jitter helper for its three random offsets and
 includes the texture header for the complete `ccClutChunk` type.
 
-`ccBoss08_b::OnThinkWave` preserves float-argument order with explicit member
-accesses. `OnThinkRootDrain` uses an inferred root-transparency getter; direct
+`ccBoss08_b::OnThinkRootDrain` uses an inferred root-transparency getter; direct
 field access changes its saved floating-point registers. RootDrain preserves
 retail local names and types; optimized debug-record order and root-cursor
 locations differ.
 
-`ccBoss08_b::OnThinkRandomDrive` shares an inferred `StopBoss` inline that owns
-both slowdown constants. Defining it with the TU's other helpers reproduces
-both `SpdDown` argument sequences; a definition beside the caller does not.
-All eight caller debug records retain retail names, types, and locations.
+All eight debug records of `ccBoss08_b::OnThinkRandomDrive` retain retail names,
+types, and locations.
 
 `ccBoss08_c::OnThinkSlaveAttack` uses an inferred attack-mode getter.
 `ccBoss08KillerEye::OnThinkGenerate` uses a transparency getter and inlined
@@ -1110,11 +1080,8 @@ An inline helper nested inside another inlined function keeps its own arithmetic
 `spadAdrs` bump. Inlined into `InitCCSys`, though, only `ccSpadAlloc` reproduces
 retail's run-time `(0x30 + 0xF) & ~0xF`.
 
-Changed literal order can also change hazard NOPs and function size: debugger-only
-flag changes recovered two NOPs that an earlier `moveELG` draft lacked.
-`OnThunderStorm` likewise matched under diagnostic changes to its float-argument
-flags; its source keeps upstream's explicit `this->OffDraw()` spelling, which
-reproduces the required order with the unmodified compiler.
+Changed literal order can also change hazard NOPs and function size: the right
+flags recovered two NOPs that an earlier `moveELG` draft lacked.
 
 In a scheduled function, MWCC also reorders instructions inside an `asm` block;
 libcc3d's VU0 bounding-box test moved `vcallmsr` above a load until the block
@@ -1238,23 +1205,6 @@ one function-level `i` shared by several loops allocates differently
 When a function matches except for which saved registers its locals use, permute the
 declaration order before changing statements. `TimeIdolMenu` and `TalkMenu` matched on
 orders that differ from the reverse of the DWARF listing.
-
-The stale float-node flag couples neighbouring functions. Compiling `ccMenuCtrl::ItemMenuDisp`
-from source instead of its placeholder flipped the `DispSelectCursol` constant load in the
-already matching `ImportantItemMenuDisp` that follows it. A change that breaks a
-later function only in float argument order has to be solved together with it.
-
-`ccMenuCtrl::StreamMenu`'s fade call needs its `448.0f` node nonzero and the second `0.0f`
-node zero. With `TargetMenu` compiled, that takes a skip test spelled
-`!(streamFlag & 0x100)` and a fade call that supplies its two zero origins explicitly
-while taking width and height from the existing defaults. `GateMenuT`'s flash
-call needs its second `0.0f` and `448.0f` nodes nonzero and `512.0f` zero: `this->` on
-the `menuStatus` store and on the flash call with `cmnd == 0` move them 0x10 there.
-`GtRecordMenuDisp`'s first `39.0f` needs a nonzero byte 0x140 further on: the
-compound `font->ctrl |= 0x10` written out moves it 0x170 and `this->` on the three
-preceding accesses moves it back 0x30. Compiling `GtListMenu` from source left the
-following `GtListMenuDisp`'s `SetPos` `39.0f` node on a zero byte; the same written-out
-`font->ctrl = font->ctrl | 0x10` there moves it onto a nonzero one and matches both.
 
 `ItemMenuDisp` declares its locals where its records place them: the item array after the
 member lookup, the key-item count block inside the bag count block, and late `n0`, `my`,
@@ -1426,7 +1376,7 @@ set, `0` clear, `_` as found. Here `5.0f` is loaded before `0.0f`. A list ahead 
 declaration covers its default arguments (`EntryFlash` in `fade.h`); the literals of
 functions defined inside a class are created when the class ends, so their list
 stands there. Each list was found by recording every literal's byte in the matching
-build and reducing to the ones the unit's object needs (294 lists in 74 files).
+build and reducing to the ones the unit's object needs (303 lists in 74 files).
 `MWRECOMP_HASCALL_TRACE=1` in the compiler's environment prints each literal's byte.
 
 `on`, `off` and `reset` set what every node finds from there on; `reset` means as
@@ -1571,8 +1521,6 @@ buffer-address calculation. Their names are inferred from the fields.
 The invalid event-area case uses `ccHalt`, retaining the trap's explicit `nop`.
 Compiled small BSS owns `worldman`, `randcnt`, and the local fog initialization
 state. `worldman`'s `new WORLD_MAN` initializer produces `__sinit_world_man.cpp`.
-The inferred APIs remain scoped to `WORLD_MAN_INIT_API`; extra definitions
-can disturb MWCC literal ordering in other translation units.
 
 ## Shadow normal reconstruction
 
@@ -1749,12 +1697,6 @@ being misread as pointers to game objects (including a false `particles`
 relocation). `InitAlarm` preserves the retail Timer 3 mode-bit `0x100` check,
 cache flushes, and dynamic syscall-handler installation. All 14 compiler-only
 functions match without fallbacks.
-
-Keep the interrupt/alarm unit's low-level syscall declarations local to its C
-source. Adding unused kernel prototypes to shared `eekernel.h` changes MWCC
-arena state in unrelated C++ units; upstream observed this in enemy4's
-`moveE4` floating-point argument order when exposing `SetGsCrt`/`GsPutIMR`.
-Those declarations are likewise kept in their GS C implementation.
 
 `sdk/libgcc/dpdiv.c` restores libgcc's inline `_fpdiv_parts` API and NaN accessor
 with EE GCC 2.96. The typed m2c flow agrees with fp-bit's classification,
@@ -3518,16 +3460,8 @@ inline, `SetSlaveCamera(slv, bossCam)`, makes the loaded pointer an inline
 temporary with a lower index; it is pushed first, the counter's degree is 24
 when the scan reaches it, and it is colored last (`$s3`).
 
-Seven calls take their float-argument order from arena state: six
-`SpdDown(0.0f, 5.0f)` and `BeginDeadEffect(3500.0f, 100.0f)`. The second
-constant loads first when its node's stale byte is nonzero and the first
-constant's is zero. Retail has the first two `SpdDown` calls in source order
-and the other four reversed. The function's nodes start in one arena block
-and continue in an earlier, reused one; that block's stale bytes have to be
-dumped before the function reaches it. Prefix increments move the later
-nodes back (`++actProccess` 0x50, `++temphi` and `++MonsterID` 0x40, `++slv`
-0x30, `this->` 0x10 or 0x20; `!= 0` on a member moves them forward 0x90).
-Five of them, in cases 2, 3 and 5, put all seven calls on fitting bytes.
+Retail loads the constants of the first two `SpdDown(0.0f, 5.0f)` calls in source
+order and those of the other four reversed; the lists state that.
 
 The normal and epitaph pattern arrays drive separate action modes. Range
 checks retain double `fabs`, while burst-ring rotations retain double additions
@@ -3666,13 +3600,8 @@ is an inferred inline getter; its name is ours. Width and height are computed
 before the mip loop, and `dataSize` is reused for transfer sizes and input words.
 
 `ccAnm::SetAnmCtrlWork`'s direct and spot light cases need their intensity
-call's `1.0f` node nonzero (and the distant light's zero). Without that, the
-flag and constant temporaries swap `$v0` and `$v1`. The nodes sit in a later
-arena block, where every fitting position is an odd multiple of 8 from the
-default, and `this->`-style spellings move them by multiples of 0x20.
-`sizeof(*s0)` for the scratchpad size in the distant light case moves the
-nodes by 0x90. Together with `sizeof(*s1)` and `&s1->color[0]` in the direct
-light case, all three nodes land on fitting bytes.
+call's `1.0f` flagged (and the distant light's clear), as their lists state.
+Without that, the flag and constant temporaries swap `$v0` and `$v1`.
 
 The control-work list is freed through an inferred inline, `FreeCtrlWork`.
 Retail records one `now`/`next` pair in the `ccAnm` destructor (the clump
@@ -3948,9 +3877,9 @@ the StarDustFlash and LaserRain2 destructors reproduce their retail bodies and
 parameter/local records. `ccEffectElement` retains its `0x130` base, recovered
 fields, and virtual destructor, giving it the retail `0x190` layout.
 
-`UnlinkLight` is an inferred inline helper; its name is ours. The thunder factory,
-cinema setup, light destructor, and final-photon draw reproduce all 13 retail
-parameter/local records. The thunder constructor retains the particle setup's
+The thunder factory, cinema setup, light destructor, and final-photon draw
+reproduce all 13 retail parameter/local records. The thunder constructor retains
+the particle setup's
 `ff++, ff` idiom; MWCC passes adjacent force-field addresses in order.
 
 `ccBossEffLight::Draw` links with two self-copies of `CamRot[2]` labeled
@@ -3963,20 +3892,12 @@ to itself, in any spelling, emits the pair, and so does the written-out
 case 0's line with `Enyfloat` replaced, as it is throughout case 1; that
 possibility does not establish the original source.
 
-`ccBossEffTeraLaser::Draw` differed only in float-argument order; even its extra
+`ccBossEffTeraLaser::Draw` differed only in constant-argument order; even its extra
 saved `$f21` came from `4.0f` being evaluated ahead of the `ccRandF` argument.
-Constants whose stale node byte is nonzero are loaded first, in argument order,
-then the rest in argument order: `EntryFlash` needs the bytes of its first `0.0f`
-and `512.0f` set, `SetScaleAnm(0.0f, 4.0f, 15.0f)` those of `4.0f` and `15.0f`,
-and the random-length call none. Measured here: an array argument written
-`&cp[0]` moves later nodes forward 0xF0, `x = x + c` for `x += c` 0x150,
-`this->m_energyGrow` back 0x10, `++m_actProccess` 0x50, `++i` in a `for` 0x30;
-`this->` on the other members, literal suffixes and compare spellings move
-nothing. `&cp[0]`, `this->m_energyGrow`, `++m_actProccess` and `++i` together
-fit all four calls. The new footprint cleared the byte under
-`ccBossEffLaserRain2::_LaserHit`'s scale start; that call goes through the
-file's two-argument `SetHitScale(eff, 4.0f)`, whose `1.0f` is parsed with the
-helper, which keeps both objects exact.
+Constants whose byte is set are loaded first, in argument order, then the rest in
+argument order: `EntryFlash` needs its first `0.0f` and `512.0f` set,
+`SetScaleAnm(0.0f, 4.0f, 15.0f)` its `4.0f` and `15.0f`, and the random-length call
+none.
 
 The eruption, death-effect, and automatic-ring factories use scoped
 `inline_depth(4)` settings to expand their constructors.
@@ -3998,12 +3919,10 @@ preserving retail's two distinct loop indices.
 
 `GetVelocityToward` is an inferred movement-vector inline; its name is ours.
 It keeps the reflection draw's temporary vectors inside the callee and preserves
-retail's caller records. `SetLocalTransparency` and `GetFrameMax` are also inferred
-inlines; their names are ours.
+retail's caller records.
 
-`BindEffectClut`, `SetBlurColor`, and Hell's blur-fade inlines are inferred; their
-names are ours. The blur operations take color and scale by value, preserving
-retail's caller records. `HellSpecialExpress::Init` captures the camera angle before
+`BindEffectClut` and Hell's blur-fade inlines are inferred; their names are ours.
+The blur operations take color and scale by value, preserving retail's caller records. `HellSpecialExpress::Init` captures the camera angle before
 each RNG call and uses the particle setters; all 11 parameter/local records agree.
 
 `FadeToZero` is an inferred inline; its name is ours. MagicalBall's `trans` supplies
@@ -4024,28 +3943,9 @@ relocatable pointers to the shared overlay strings. Vtables remain assembly-owne
 
 ### Stream demo integration
 
-`source/strdemo.cpp` reconstructs all 39 native bodies. Its partial integration
-links all 39 functions as exact source. Compiler-only comparisons preserve all 39. `Func_str0300` and
-`Func_str0120` each differed in one blur call's float order in the raw
-compilation until the function compiled before them (`Func_str0150`,
-`Func_str0110`) linked.
-
-The opening frame call of a script is its first float parse, so its argument
-order depends on where the declarations and opening statements place its
-nodes over the previous function's leftovers. Moving a local's declaration
-past the call removes one 0x60-byte object; a qualified call
-(`view->ccView::SetFrame`) adds 0x20, `ccs->defaultLayer[0].view` 0x90 and a
-redundant cast of the view 0x30. `str9000` declares its first four locals at the
-top and the rest at their first assignment, its reset duration inside the
-`case 999` block, qualifies its frame and fog calls, writes the aspect as
-`324.0f / 384.0f`, tests `GetParam(tscb, 1) == 0`, and passes the name table
-by decay. The table is readonly source data at its fallback position with its
-strings. `str0570` declares its locals with initializers and tests
-`!GetParam(tscb, 1)` without the note loop's `!= 0`, as `str7100` does.
-`str0130` reads the view through `defaultLayer[0]` and declares its locals from
-`fd` onward at their first use; `str0610` then declares its locals with
-initializers. Each form was found by compiling the unit as the build does and
-scoring every function in both objects.
+`source/strdemo.cpp` reconstructs all 39 native bodies and links them as exact
+source. `str9000`'s name table is readonly source data at its fallback position
+with its strings.
 
 `ccEffPart0580::Create`'s callers in `str0580` and `str0581` read the coordinate
 and parameter through inferred `GetCoord` and `GetObjParam` accessors on
@@ -4169,26 +4069,8 @@ records also list the wrapper locals each script assigns from its controller,
 used or not, and the drafts assign the same set. `str0350` and `str0130` test
 their single note with a one-case `switch`, which keeps retail's branch pair.
 
-Float-argument order in these scripts depends on the bytes the previously
-compiled function left in the node arena, mostly its coloring arrays. Compare
-both compiler-only and placeholder objects after linking another script.
-Tracing the mwccgap-preprocessed unit under gdb
-(break at `0x4694eb`) shows each float node's address and stale byte.
-Where the stale pattern is one allocation off, an equivalent spelling before the
-call moves the nodes: `str9001` and `str7100` read the stop flag through
-`GetParam(tscb, 1)`, `str7100` declares its locals with initializers and drops
-the note loop's `!= 0`, `str0120` uses `SetFlag` for every flag write, and
-`str0301` spells its stop test `== 0`, which settles `str0305`'s blur call.
-`str0090` and `str0110` set the same fog through the inferred `SetSceneFog`
-helper: its constants are parsed once, in the helper body, and both callers then
-load the far distance first as retail does; with the call written out, each
-script's own literals come out near-first. `str0110` also uses `SetFlag` for
-every flag write and `str0090` spells its stop test `== 0`. `str0150` sets the
-effect layer's view through the inferred `SetEffLayerView(ccs)` helper, which
-leaves all four of its fog literals flagged so they load in argument order, and
-reads its stop flag through `GetParam(tscb, 1)`. With `str0150` compiled before
-it, `str0300` uses `SetFlag` for every flag write, the `== 0` stop test, and a
-note loop without `!= 0`, and `str0250` keeps the default spellings. `str0250`'s
+Constant-argument order in these scripts is what their lists state. `str0150` sets
+the effect layer's view through the inferred `SetEffLayerView(ccs)` helper. `str0250`'s
 inner note `switch` has only cases 1 through 4 and 6, which retail compiles
 as a compare chain rather than a table, and like `str0570` it clears the blur
 wrapper after the main loop. `str9000`'s
@@ -4201,8 +4083,7 @@ block.
 
 `str8800` dispatches its notes through a
 `switch` whose `default` arm precedes `case 999`; retail aligns the default
-label, which an `if`/`else` does not. Its thread-flag test is spelled `== 0`:
-the `!` spelling changes `str7100`'s later float-argument order. The fade wrapper reads the view
+label, which an `if`/`else` does not. The fade wrapper reads the view
 rectangle into locals before choosing the duration. The blur wrapper passes its
 layer through an accessor and reads the alpha byte before clearing
 `fadeAlpha0`. The hit and transfer helpers take the effect layer as their last
@@ -4267,14 +4148,14 @@ parameter's cost to the level of `v` and `atr`. The cheapest candidate is then
 `effSmokeLeaf` declares `gp`, `eff`, `tex` first, as its debug records list
 them, and reads `tex` through the same accessor.
 
-`effMeteoFireBall2` copies the target position through `CopyCharPos`, the inline
+`effMeteoFireBall2` copies the target position through `ccChar::GetPos`, the inline
 `effEvolvePG` already used. The spill-cost weight of an inline expansion belongs
 to the block that follows a call made inside it, so the statements after each
 copy weigh one level deeper; that raises the cost of `p` and puts the
 parameters' saved registers in declaration order. Retail's recorded `z2` is
 declared and left unused.
 `effDrainCtrl` binds its target through `SetTarget`, an inline that stores the
-pointer and copies the position with `CopyCharPos`. The copy's call then sits
+pointer and copies the position with `GetPos`. The copy's call then sits
 two expansions deep, the block after it weighs three, and `type` becomes the
 second spill candidate as in retail; the flat two-statement form leaves `num`
 there. Both inline names are ours.
@@ -4405,11 +4286,7 @@ constructor's inline definition is kept separate from the shared class declarati
 The constructor declares `amb`, `r`/`g`/`b`, `color`, `rot`, and `texc` at first use,
 the order retail's DWARF lists them; `texc` is a dead copy of the null texture chunk.
 The edit-table lookup, frame clear color, and sprite layer stores go through inline
-helpers. Its fog and map-frame calls depend on stale node flags. With pre-incremented
-loops and the `!c` and `!worldman->texType` tests, both calls take retail's argument
-order: the `SetFrame` literals land where the second `160.0f` reads a nonzero flag.
-The post-increment and `== 0` spellings compile to the same code elsewhere but
-reorder those two calls.
+helpers. Lists state the constant order of its fog and map-frame calls.
 
 `DUNGEON::Draw` keeps its discarded block indices in `xp` and `yp` through a
 reference-output inline whose arguments, the two map-space offsets, are both
@@ -4550,12 +4427,6 @@ spill costs in the tracer (slot 29, altar index 83) gives the same code, which
 is how the two requirements were separated. A deeper inline around the light
 registration also raises the slot's cost, and re-weights the second loop's
 scaled index past the frame temporaries (532 register differences).
-
-`SetRoom`'s fog-argument order in the compiler-only object depends on the arena
-footprint of the helpers parsed ahead of it. The plain assignment, a C-style
-cast and an assignment inside the argument compile `SetLight` identically and
-reorder one `SetRoom` fog call there; the `static_cast` spelling keeps both
-objects exact. Recheck both objects after editing anything above `SetRoom`.
 
 ### Party AI chat routines
 
@@ -4706,28 +4577,9 @@ condition reader and the 166-command execution loop, without assembly fallbacks.
 The inline helpers called inferred below are absent from the retail records;
 their names are ours. Labeled `FAKEMATCH` constructs remain provisional.
 
-`DispInfo` differed only in the order of its frame arguments, which follows
-the uninitialized call byte of each float-constant node. Forcing two bytes
-under the debugger gave retail, so the source was right and only the nodes'
-arena position was not. Retail needs the second `0.0f` and the `0.85714287f`
-nodes nonzero and the other six zero. The method that found the position:
-
-- Trace the eight nodes, then test each candidate spelling with the wanted
-  bytes forced; a spelling that still scores zero is neutral for everything
-  but the order.
-- Measure each neutral spelling's shift from the node addresses. Here an
-  assignment inside the condition moves the nodes by -0x80, `== 0` for `!` by
-  +0x30, `ccLayer::SetFrame` for the file's helper by +0x48, the bare
-  `view->SetFrame` by +0x118 and `game->status` for the accessor by -0x1a0.
-  Integer or double literals for the arguments move nothing and take the same
-  bytes.
-- Dump the arena at the first node of the most negative variant. A bump arena
-  only writes below its pointer, so that one dump gives the bytes at every
-  higher position; list the shifts whose bytes fit.
-
-One reachable shift fitted, -0xd0: both assignments written inside their
-conditions and the first wait loop testing `== 0`. The second loop keeps `!`;
-with both changed the nodes land 0x30 further and the order is wrong again.
+`DispInfo` differs from a plain draft only in the order of its frame arguments:
+its list states the two constants retail found set (the second `0.0f` and
+`0.85714287f`).
 
 `ccEventStream` starts its stream thread through an inferred inline,
 `StartStreamThread`, which also stores the thread's parameter. Retail's debug
@@ -4736,37 +4588,14 @@ end of the function: the named local is a short web and a compiler temporary
 carries the value, as happens to `msgLayer` after `new`. Assigned straight
 from `ccStartThread` the local is one long web and takes `$s3`, which moves
 `num`, `mf` and the layer down a register each; with the inline every record
-matches. Its frame call then needed only the `1.0f` node nonzero, 0xc0 further
-on: `if (mf != 0)` and `if (sm != 0)` each move the nodes by +0x60 (`== 0`
-in the two wait loops, +0x30 each, would serve as well).
+matches.
 
-The same procedure shows that two other drafts are right in source and differ
-only in arena position. `effPhysicalSkillHitShockWave` is exact with forced
-bytes. Its five `(30.0f, x)` pairs need the nodes 0xb8 or 0x108 further on,
-while the neutral spellings found move them by multiples of 0x10 (`*sp` for
-`sp[0]`, -0x90, corrects one of the two wrong pairs). The spellings of the
-preceding function do not change the bytes. Joining a case's three palette
-assignments with commas moves the later nodes by +0x20, and the placeholder
-compile is exact with that form in the smoke case and in any one case ahead of
-the leaf call, or in the leaf case together with `*sp`. No other function of
-the unit joins statements that way, so the leaf and smoke cases carry the
-joined form labeled `FAKEMATCH` and the function is linked. The
-`ROOTTOWN02` constructor is exact with five forced bytes once the fog call is
-written at the call site as towns 1 and 3 have it; a helper taking the
-environment loads `cc3d` before the constants under any bytes. The frame
-needs the `340.0f` and second `1.0f` nodes nonzero and the fog call its last
-three. At the call sites both groups lie past the
-dense start of the arena and read zeros; the nearest fitting frame position
-is 0x280 earlier, and `this->` (-0x20 each here) and the `ccLayer::SetFrame`
-form (+0x48) do not reach it.
-The constructor links through the helper recipe of towns 4 and 5 instead:
-`SetMapFrame(ccLayer*)` and `SetTownFog(unsigned int)` hold the constants, so
-their nodes are created when the helpers are parsed, in written memory, and
-one labeled `FAKEMATCH` padding statement in each places them (the frame is
-right with `340.0f` and the second `1.0f` nonzero and `36.0f`, the second
-`160.0f` and the second `80.0f` zero; the fog call needs exactly zero,
-nonzero, nonzero, nonzero). Its `pos` initializer is `{ 0, 4200, 0, 1 }`; the
-image fallback had hidden a zero in the draft.
+`effPhysicalSkillHitShockWave` and the `ROOTTOWN02` constructor are plain source
+whose constant-argument orders their lists state. The constructor's map frame goes
+through `SetMapFrame(ccLayer*)`, as in the other towns, and its fog call is written
+at the call site: a helper taking the environment loads `cc3d` before the constants.
+Its `pos` initializer is `{ 0, 4200, 0, 1 }`; the image fallback had hidden a zero
+in the draft.
 
 `DelAreaCode` tests each entry through the array and takes `ent` only inside
 the match block. The optimizer does not unify an explicitly taken address with
@@ -4963,20 +4792,11 @@ order, so their displays are inlines (`ShowInfo8`, and `ShowInfo9` one level dee
 through a labeled `FAKEMATCH` wrapper) under `inline_depth(4)`. The ten flashes call
 `EntryFlash` with its default rectangle, and message
 changes go through an inferred `ChangeMessage` forwarder. Case 9's frame call loads
-`x`, `w`, `cx`, `sx` first: its constant nodes 2, 4 and 6 must read nonzero and the odd
-ones zero. Every function body is parsed from the same arena start, so constants in
-`ShowInfo9` read what `ShowInfo8`'s parse left, and there they fall in the two zeroed
-scratch blocks (0x3c + 0x1c per argument) of `ShowInfo8`'s own frame call; the nearest
-fitting positions are 0x9e8 earlier or 0x3518 later. A labeled `FAKEMATCH` inline,
-`SetInfoFrame`, holds the constants instead; defined anywhere from after `SetWordFlag`
-to after `ccChar::GetBaseParam` it reads the needed bytes, and forwarding through
-`SetFrameOf` leaves the later functions' arena blocks in place (a direct
-`view->SetFrame` body moves `DispInfo`'s). Case 6 needs all zeros, which two plain
-spellings ahead of its call give (`!tag` and a direct `enablePhase` read, -0x170).
+`x`, `w`, `cx`, `sx` first, as its list states.
 The executor uses the shared
 saved-state, marker, registry, and character accessors used by matched siblings.
 It and the camera read party
-characters through the matched common-code `PartyMemberOf` reader, whose
+characters through `ccParty::GetMemberChar`, whose
 inline boundary preserves the direct load into a saved register when a
 movement command uses a negative member reference. Field and dungeon marker
 lookups use `GetChunk`, following the matched area and town helper; the battle

@@ -110,11 +110,10 @@ inline void* GetChunk(ccStream* s, char* name)
     return s->GetChunkAdrsF(name, 0);
 }
 
-// FAKEMATCH: indexed view
 inline void SetMapFrame(ccLayer* l)
 {
-#pragma stale_hascall(0, 1, 0, 0, 1, 0, 1, 0, 1)
-    l->view[0].SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
+#pragma stale_hascall(1, 0, 0, 1, 0, 1, 0, 1)
+    l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
 inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)

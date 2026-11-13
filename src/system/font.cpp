@@ -64,16 +64,6 @@ inline char* PlRealName()
 }
 void vLineSysInit(int n);
 
-inline void SetLayerOf(ccSprite* s, ccLayer* l)
-{
-    s->layer = l;
-}
-
-inline void SetLayerOf(ccScFade* f, ccLayer* l)
-{
-    f->layer = l;
-}
-
 inline void FlipDown(int* f)
 {
     if (--*f < 0) {

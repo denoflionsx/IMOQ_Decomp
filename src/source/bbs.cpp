@@ -73,16 +73,6 @@ static inline int BbsFlag(int th, int msg)
     return SaveOf()->bbsList[th][msg];
 }
 
-static inline int BbsFlag2(int th, int msg)
-{
-    return saveData->bbsList[th][msg];
-}
-
-static inline void SetBbsFlag2(int th, int msg, int v)
-{
-    saveData->bbsList[th][msg] = v;
-}
-
 static inline void SetBbsFlag(int th, int msg, int v)
 {
     SaveOf()->bbsList[th][msg] = v;

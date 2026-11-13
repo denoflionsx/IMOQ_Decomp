@@ -83,13 +83,6 @@ void ccSetFileListBoss(int bn)
     ccAddFileListOne(&bossEffect);
 }
 
-// FAKEMATCH: definition point
-inline void SetStageFrame(ccLayer* l)
-{
-#pragma stale_hascall(0, 1, 0, 1, 0, 1, 0, 1)
-    l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
-}
-
 ccTscb* ccBossEntryStart(int bn)
 {
     ccTscb* tscb;
@@ -1416,6 +1409,12 @@ void ccBoss::EndStageEffect(int& id, int rgba, int t)
             id = -1;
         }
     }
+}
+
+inline void SetStageFrame(ccLayer* l)
+{
+#pragma stale_hascall(0, 1, 0, 1, 0, 1, 0, 1)
+    l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
 }
 
 void ccBoss::InitStageEffect()

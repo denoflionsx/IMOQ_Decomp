@@ -5431,8 +5431,9 @@ ccEffect* effPhysicalSkillHitShockWave(float* p, int atr)
         effSmokeSparks(p, sp, 30.0f, 2.0f, 8);
         break;
     case 0x20:
-        // FAKEMATCH: comma join
-        p1 = 0xA4, p2 = 0xDC, p3 = 0xD5;
+        p1 = 0xA4;
+        p2 = 0xDC;
+        p3 = 0xD5;
 #pragma stale_hascall(0, 1)
         effSmokeLeaf(p, sp, 30.0f, 1.0f, 16);
         break;
@@ -5443,8 +5444,9 @@ ccEffect* effPhysicalSkillHitShockWave(float* p, int atr)
         effSmokeElectric(p, sp, 30.0f, 1.0f, 16);
         break;
     case 0x80:
-        // FAKEMATCH: comma join
-        p1 = 0xA5, p2 = 0xDD, p3 = 0xD6;
+        p1 = 0xA5;
+        p2 = 0xDD;
+        p3 = 0xD6;
         effSmokeSmoke(p, sp, 30.0f, 2.0f, 8);
         break;
     default:

@@ -6693,18 +6693,6 @@ void ccBossEffLaserRain2::Draw()
     }
 }
 
-static inline void SetHitScale(ccEffectElement* eff, float s, float e)
-{
-#pragma stale_hascall(1)
-    eff->SetScaleAnm(s, e, 15.0f);
-}
-
-static inline void SetHitScale(ccEffectElement* eff, float scale)
-{
-#pragma stale_hascall(1)
-    SetHitScale(eff, 1.0f, scale);
-}
-
 void ccBossEffLaserRain2::_LaserHit(LASER_T* p)
 {
     ccEffectElement* eff;
@@ -6713,7 +6701,8 @@ void ccBossEffLaserRain2::_LaserHit(LASER_T* p)
 
     ClearVector(v);
     eff = effExplode3(p->ep, v, 1.0f, -1);
-    SetHitScale(eff, 4.0f);
+#pragma stale_hascall(1, 0, 1)
+    eff->SetScaleAnm(1.0f, 4.0f, 15.0f);
     if (m_actCount < 60) {
         ClearVector(r);
         r[1] = DEG2RAD(-0x4000);
@@ -7439,7 +7428,8 @@ void ccBossEffPhantom::Draw()
                 if (posP[2] < 0.0f) {
                     eff = effExplode3(tbl->pos, spd, 1.0f, idTbl[tbl->colorIndex]);
                     if (eff) {
-                        SetHitScale(eff, 4.0f);
+#pragma stale_hascall(1, 0, 1)
+                        eff->SetScaleAnm(1.0f, 4.0f, 15.0f);
                     }
 
                     ccSeOnNote(35, 55);

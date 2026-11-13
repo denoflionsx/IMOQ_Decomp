@@ -932,13 +932,6 @@ static inline void setD4_CHCR(unsigned int val)
     EIntr();
 }
 
-static inline int IsInRegion(int i, int start, int len, int n)
-{
-    int t = (i + n - start) % n;
-
-    return t >= 0 && t < len;
-}
-
 #define VB_IsInRegion(i, start, len, n) ((0 <= (((i) + (n) - (start)) % (n))) && ((((i) + (n) - (start)) % (n)) < (len)))
 #define VB_MIN(a, b) ((a) > (b) ? (b) : (a))
 #define VB_MAX(a, b) ((a) < (b) ? (b) : (a))

@@ -49,21 +49,10 @@ inline void* GetSubst(ccAnm* anm, char* name)
     return anm->GetSubstAdrsF(name, 0);
 }
 
-inline void SetBgColor(ccSystem* sys, unsigned int color)
-{
-    sys->bgColor = color;
-    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
-}
-
-inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, float cx, float cy, float sx, float sy)
-{
-    l->view->SetFrame(x, y, w, h, cx, cy, sx, sy);
-}
-
 inline void SetMapFrame(ccLayer* l)
 {
-#pragma stale_hascall(0, 1, 0, 0, 0, 0, 0, 0, 1)
-    l->view[0].SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
+#pragma stale_hascall(1, 0, 0, 0, 0, 0, 0, 1)
+    l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
 // VU0 float to fixed point, 12 fraction bits

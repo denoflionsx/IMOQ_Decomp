@@ -113,7 +113,6 @@ MailList_control::MailList_control()
 {
     int n;
 
-    // Explicit this-> is intentional
     reflg = 0;
     mailnumber = 0;
     mail = 0;
@@ -205,41 +204,41 @@ MailList_control::MailList_control()
 
 MailList_control::~MailList_control()
 {
-    if (kanji != 0) {
+    if (kanji) {
         delete[] kanji;
     }
 
-    if (Mailview != 0) {
+    if (Mailview) {
         delete Mailview;
     }
 
-    if (OldPhot != 0) {
+    if (OldPhot) {
         delete OldPhot;
         OldPhot = 0;
     }
 
-    if (NowPhot != 0) {
+    if (NowPhot) {
         delete NowPhot;
         NowPhot = 0;
     }
 
-    if (reskanji != 0) {
+    if (reskanji) {
         delete[] reskanji;
     }
 
-    if (sentence != 0) {
+    if (sentence) {
         delete[] sentence;
     }
 
-    if (kMail != 0) {
+    if (kMail) {
         delete[] kMail;
     }
 
-    if (ResSentence != 0) {
+    if (ResSentence) {
         delete[] ResSentence;
     }
 
-    if (ResSen != 0) {
+    if (ResSen) {
         delete[] ResSen;
     }
 
@@ -253,7 +252,6 @@ MailList_control::~MailList_control()
 
 void MailList_control::SetBack(ccStream* ccsc, ccLayer* layer, ccMask* mask1)
 {
-    // Explicit this-> and the destructor's != 0 tests are intentional
     mask = mask1;
     kanjiLayer = layer;
 #pragma stale_hascall(1, 1)

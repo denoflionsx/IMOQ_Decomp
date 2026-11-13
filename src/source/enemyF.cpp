@@ -196,16 +196,6 @@ void ccEnemyF::think()
     defaultThink();
 }
 
-inline void FollowLunge(ccEnemyF* e)
-{
-    // FAKEMATCH
-    {
-    }
-
-#pragma stale_hascall(1, 0, 0, 1)
-    e->actFollow(e->targetDirc, 0.125f, 40.0f, 0.1f, 0.0f);
-}
-
 void ccEnemyF::action()
 {
     switch (actNum) {
@@ -284,7 +274,8 @@ void ccEnemyF::action()
             switch (eneId) {
             case 116:
                 if (atkCnt < 32 && targetDist > 200.0f) {
-                    FollowLunge(this);
+#pragma stale_hascall(1, 0, 0, 1)
+                    actFollow(targetDirc, 0.125f, 40.0f, 0.1f, 0.0f);
                 }
                 else {
                     actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
