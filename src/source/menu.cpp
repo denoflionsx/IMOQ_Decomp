@@ -9021,9 +9021,6 @@ void ccMenuCtrl::DataDrainMenu()
             else if (trapNum >= 0) {
                 strcpy(str, ccGetItemName(trapNum >> 16, trapNum & 0xFFFF));
                 strcat(str, ccKanjiStrSeparate(dataDrainWarn, ml->index + 2));
-
-                // FAKEMATCH
-                (void)(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
                 OpenInfo2(ccKanjiStrSeparate(dataDrainWarn, 1), str);
                 ccSeOn(79);
                 menuFade->EntryFlash(6, 0x8000FFFF);
@@ -17478,9 +17475,6 @@ void ccMenuCtrl::TradeMenuDisp()
         settingKanji[0]->SetClm(16, 0, 0, 1);
         settingKanji[0]->SetColor(7);
         settingKanji[0]->SetAlpha(alpha);
-
-        // FAKEMATCH
-        (void)(0, 0);
         x = 24.0f;
         y = 24.0f;
         menuWindow->SetColor(7);

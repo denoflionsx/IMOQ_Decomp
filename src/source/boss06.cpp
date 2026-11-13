@@ -884,11 +884,6 @@ void ccBoss06::OnThinkBackDash()
 {
     if (actCount++ == 0) {
         EraseCmndTarget();
-
-        // FAKEMATCH
-        struct zzSw_0 {
-            int a;
-        };
         SpdUp(150.0f, 150.0f);
         if (!IsValidArea(posP)) {
             float cr[4];
@@ -1137,16 +1132,6 @@ void ccBoss06::OnThinkWave()
         }
 
         if (frameNow == 40) {
-            // FAKEMATCH
-            struct zzSw_0 {
-                int a;
-            };
-            struct zzSw_1 {
-                int a;
-            };
-            struct zzSw_2 {
-                int a;
-            };
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
             scFadeDef->EntryFlash(15, 0x00E0FFFF);
         }
@@ -1371,11 +1356,6 @@ void ccBoss06::OnThinkEpitaphWave()
 
         if (actCount++ == 0) {
             ccBossEffWaveShockCreate(pos, dirc, 2.0f);
-
-            // FAKEMATCH
-            struct zzSw_0 {
-                int a;
-            };
             scFadeDef->EntryFlash(15, 0x80E0FFFF);
         }
         else if (actCount == 15) {
