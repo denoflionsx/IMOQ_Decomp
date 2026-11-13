@@ -54,12 +54,6 @@ inline void SetKanjiTransp(ccSprite* k, float t)
     k->transp = t;
 }
 
-inline void SetPosOf(ccSprite* s, int x, int y)
-{
-    s->dx = x;
-    s->dy = y;
-}
-
 class ccThStaffRollLine {
 public:
     /* 0x000 */ ccKanji* m_kanji;
@@ -865,7 +859,7 @@ void ccThStaffRollLine::Draw(const char* str)
         }
     }
 
-    SetPosOf(kanji, m_x, m_y);
+    kanji->SetDrawPos(m_x, m_y);
     kanji->transp = m_transparency;
     kanji->Disp(viewBuffer, -1, 1.0f, 1.0f);
     kanji->SetColor(7);
@@ -1084,7 +1078,7 @@ void ccThStaffRollLine::DrawBackShadow(ccMask*)
         x = link->x;
         y = link->y;
         kanji = &link->kanjiBack;
-        SetPosOf(kanji, x - 261, y + 1);
+        kanji->SetDrawPos(x - 261, y + 1);
         kanji->transp = t;
         kanji->Disp(link->convertBuffer, -1, 1.0f, 1.0f);
         kanji->SetColor(15);

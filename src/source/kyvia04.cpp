@@ -1302,7 +1302,6 @@ void ccBossKyvia04::CheckDiscMove()
 // Final-form intro; returns 1 when done
 int ccBossKyvia04::KyviaScene()
 {
-    ccParticleGenerator* gp;
     float cView[4];
     float cPos[4];
     float OffSetPos[4];
@@ -1358,6 +1357,7 @@ int ccBossKyvia04::KyviaScene()
 
     if (WaitDiscCount == 155) {
         ccDummyPosChunk* dmy;
+        ccParticleGenerator* gp;
 
         ClearVector(OffSetPos);
         ClearVector(dummypos);

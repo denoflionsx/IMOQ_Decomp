@@ -494,10 +494,10 @@ void ccChar::CalcReal(int flag)
 
 void ccChar::ConditionTimeCount()
 {
-    int sv;
-    int t;
     ccCharParamElement* temp;
     ccCharParamElement* time;
+    int t;
+    int sv;
 
     t = base->type;
     if (t & 7) {

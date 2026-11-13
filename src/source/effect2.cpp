@@ -3149,9 +3149,8 @@ ccDarkSummonsElement::ccDarkSummonsElement(ccSkill* skillPtr, int level)
     }
 
     int ringNum = 16;
+    float dirc[4];
     for (int i = 0; i < ringNum; i++) {
-        float dirc[4];
-
         ClearVector(dirc);
         dirc[1] = ccRandF(3.1415927f);
         dirc[2] = ccRandF(3.1415927f);

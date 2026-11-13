@@ -182,7 +182,6 @@ void ccThToppageCtrl::Main()
     }
 }
 
-// FAKEMATCH
 void ccThToppageCtrl::_Enter()
 {
     int anmEnd;
@@ -198,9 +197,6 @@ void ccThToppageCtrl::_Enter()
         ccSeOn(10);
     }
     else if (anmEnd || (ccSys->pad[0].push & saveData->assignPADcancel)) {
-        struct zzSf40_0 {
-            int a;
-        };
         scFadeDef->EntryFlash(30, 0x80E0FFFF);
         _ChangeMode(1);
     }

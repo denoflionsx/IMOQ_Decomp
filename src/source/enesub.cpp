@@ -461,11 +461,17 @@ unsigned int ccFractionalHsv(unsigned int hsv, float rate, float alpha)
 // Cubic Bezier
 void eneSplineB(float* dp, float* p0, float* p1, float* p2, float* p3, float t)
 {
-    float T = 1.0f - t;
-    float b0 = T * (T * T);
-    float b1 = t * (3.0f * T * T);
-    float b2 = t * (3.0f * T * t);
-    float b3 = t * (t * t);
+    float b0;
+    float b1;
+    float b2;
+    float b3;
+    float T;
+
+    T = 1.0f - t;
+    b0 = T * (T * T);
+    b1 = t * (3.0f * T * T);
+    b2 = t * (3.0f * T * t);
+    b3 = t * (t * t);
 
     dp[0] = p0[0] * b0 + p1[0] * b1 + p2[0] * b2 + p3[0] * b3;
     dp[1] = p0[1] * b0 + p1[1] * b1 + p2[1] * b2 + p3[1] * b3;

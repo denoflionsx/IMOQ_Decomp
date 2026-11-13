@@ -1194,7 +1194,7 @@ void ccBBSMsgObj::SetSaveState(int state)
     int msgNum;
 
     thNum = m_lpParent->m_logicalindex;
-    msgNum = m_logicalindex;
+    msgNum = GetLogicalIndex();
     m_read = state;
     switch (state) {
     case 0:

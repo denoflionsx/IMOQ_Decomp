@@ -2348,11 +2348,11 @@ void ccAI::FollowTargetTown(ccChar* target)
 
 void ccAI::FollowBeacon()
 {
-    ccDummyPosChunk* dp;
-    float dd;
+    ccSpcChar* bp;
     sceVu0FVECTOR mp;
     sceVu0FVECTOR tp;
-    ccSpcChar* bp;
+    float dd;
+    ccDummyPosChunk* dp;
     int n; // Not a retail local
 
     bp = (ccSpcChar*)bodyPtr;
@@ -4374,10 +4374,10 @@ int ccAI::CheckHealHpSkill()
 {
     int i;
     int j;
+    int sid;
     int chp;
     int result;
     short* sl;
-    int sid;
 
     result = 0;
     sl = SkillListOf(saveData, bodyPtr->base->id);

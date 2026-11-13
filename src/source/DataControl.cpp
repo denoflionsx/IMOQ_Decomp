@@ -147,9 +147,9 @@ int Data_Control::Slot_Select()
     strcat(colortitle[1], STR_SLOT2);
     for (n = 0; n < 2; n++) {
         StrPos = Slot_Y + n * (m_hi * 3);
-        SetPosII(&m_MEMORYCARD[n], Slot_X - 7, StrPos - m_hi);
+        m_MEMORYCARD[n].SetDrawPos(Slot_X - 7, StrPos - m_hi);
         m_MEMORYCARD[n].Disp(colortitleMEMORY[n], -1, 1.0f, 1.0f);
-        SetPosII(&m_KanjiSlot[n], Slot_X, StrPos);
+        m_KanjiSlot[n].SetDrawPos(Slot_X, StrPos);
         m_KanjiSlot[n].Disp(colortitle[n], -1, 1.0f, 1.0f);
     }
 
@@ -565,18 +565,18 @@ void Data_Control::YesNoDialogue(int dialog, bool FLG)
 
     if (!dialog) {
         strcat(ColStr, STR_NO);
-        SetPosII(&m_KanjiDia[1], Info_X, Info_Y + Y * m_hi);
+        m_KanjiDia[1].SetDrawPos(Info_X, Info_Y + Y * m_hi);
         m_KanjiDia[1].Disp(STR_YES, -1, 1.0f, 1.0f);
-        SetPosII(&m_KanjiDia[0], Info_X, Info_Y + Y2 * m_hi);
+        m_KanjiDia[0].SetDrawPos(Info_X, Info_Y + Y2 * m_hi);
         m_KanjiDia[0].Disp(ColStr, -1, 1.0f, 1.0f);
         m_CurXY.X = Info_X - 12;
         m_CurXY.Y = Info_Y + Y2 * m_hi + 3;
     }
     else {
         strcat(ColStr, STR_YES);
-        SetPosII(&m_KanjiDia[1], Info_X, Info_Y + Y * m_hi);
+        m_KanjiDia[1].SetDrawPos(Info_X, Info_Y + Y * m_hi);
         m_KanjiDia[1].Disp(ColStr, -1, 1.0f, 1.0f);
-        SetPosII(&m_KanjiDia[0], Info_X, Info_Y + Y2 * m_hi);
+        m_KanjiDia[0].SetDrawPos(Info_X, Info_Y + Y2 * m_hi);
         m_KanjiDia[0].Disp(STR_NO, -1, 1.0f, 1.0f);
         m_CurXY.X = Info_X - 12;
         m_CurXY.Y = Info_Y + Y * m_hi + 3;
@@ -685,7 +685,7 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
         strcpy(Str_LV, STR_LV);
         strcat(Str_LV, LV);
         sprintf(Str_TIME, "%s %s:%s:%s", STR_ALLTIME, H, M, S);
-        SetPosII(&m_KanjiPar[3], Par_X, Par_Y);
+        m_KanjiPar[3].SetDrawPos(Par_X, Par_Y);
         m_KanjiPar[3].Disp(Str_Par, -1, 1.0f, 1.0f);
         SetPosII(&m_KanjiPar[0], Par_X, Par_Y + m_hi);
         m_KanjiPar[0].Disp(Str_LV, -1, 1.0f, 1.0f);

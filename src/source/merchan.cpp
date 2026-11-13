@@ -119,7 +119,7 @@ static ccEntryObj* setMerchant(int npcId)
     ep.type = 2;
     ep.id = npcId;
     ep.area = GameArea();
-    switch (GameArea()) {
+    switch (game->area) {
     case 0:
         ep.areaNum = game->town;
         break;

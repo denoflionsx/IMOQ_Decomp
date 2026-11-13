@@ -1463,7 +1463,6 @@ void ccBoss08_b::OnThinkRandomDrive()
     sceVu0FMATRIX mat;
     sceVu0FVECTOR offset;
     sceVu0FVECTOR tposP;
-    unsigned int rnd;
 
     if (stop || condition.hold) {
         moveSpd = 0.0f;
@@ -1554,7 +1553,9 @@ void ccBoss08_b::OnThinkRandomDrive()
             EntryAfterImage(&m_eaiRD);
         }
         break;
-    case 2:
+    case 2: {
+        unsigned int rnd;
+
         rnd = ccRand() & 0xFF;
         if (rnd < 0x80) {
             ChangeAction(0, 1, 0);
@@ -1575,6 +1576,7 @@ void ccBoss08_b::OnThinkRandomDrive()
             bossCam->lock = 0;
         }
         break;
+    }
     }
 
     ccSetDirc(&dirc[2], moveDirc, 0x100);

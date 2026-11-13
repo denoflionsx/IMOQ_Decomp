@@ -935,13 +935,15 @@ void ccBoss08::OnThinkEscape()
 
 void ccBoss08::OnThinkSeed()
 {
+    int count;
     ccParticleGenerator* gp;
     ccParticleGeneratorParam* gen;
     ccParticleForceFieldParam* ff;
     sceVu0FVECTOR p;
 
     if (anm->frameNow >= 50) {
-        if (actCount++ & 1) {
+        count = actCount++;
+        if (count & 1) {
             ShotSeed(1);
             if (actProccess == 0) {
                 gen = g_seedShotSmokeGen;

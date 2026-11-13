@@ -3032,8 +3032,8 @@ void ccMenuCtrl::ConditionIconDisp(ccChar* cmnd, float x, float y, int a)
     int i;
 
     conIcon->SetTexPos(0, 0, 4);
-    SetScale(conIcon, 32.0f, 32.0f);
-    SetUV(conIcon, 32, 32);
+    conIcon->SetDrawSize(32.0f, 32.0f);
+    conIcon->SetTexelSize(32, 32);
     conIcon->SetColor(7);
     conIcon->SetAlpha(a);
     n1 = 0;
@@ -11416,10 +11416,10 @@ void ccMenuCtrl::PartyInMenuDisp()
     ccMenuList* ml;
     char str[177];
     int i;
+    int x;
     int y;
     char** strT;
     ccSpcParam* spc;
-    int x;
 
     ml = &menuList[menu];
     str[0] = 0;
@@ -12278,17 +12278,21 @@ void ccMenuCtrl::VibrationMenu()
 void ccMenuCtrl::VibrationMenuDisp()
 {
     ccMenuList* ml;
+    int n0;
+    int n1;
     int n2;
     int i;
 
     ml = &menuList[menu];
+    n0 = 214;
+    n1 = 264;
     n2 = ml->x;
     menuWindow->SetPos(200.0f, 248.0f);
     menuWindow->DispSquare(ml->x, ml->y, 0);
     menuKanji->SetClm(16, 0, 0, 1);
     for (i = 0; i < ml->y; i++) {
         if (ml->select == i) {
-            menuWindow->DispSelectCursol(200.0f, i * 20 + 264, n2, ml->select, alpha, 3);
+            menuWindow->DispSelectCursol(200.0f, i * 20 + n1, n2, ml->select, alpha, 3);
         }
 
         // Colour 6 marks the current setting
@@ -12308,7 +12312,7 @@ void ccMenuCtrl::VibrationMenuDisp()
         }
 
         menuKanji->SetAlpha(kanjiAlpha);
-        menuKanji->SetPos(214.0f, i * 20 + 264);
+        menuKanji->SetPos(n0, i * 20 + n1);
         menuKanji->MakePacket(i, 1);
     }
 }
@@ -12381,56 +12385,56 @@ void ccMenuCtrl::ScreenMenuDisp()
 
     menuWindowA->SetAlpha(n);
     menuWindowA->SetTexPos(0x54, 0x81, 1);
-    SetUV(menuWindowA, 1, 1);
+    menuWindowA->SetTexelSize(1, 1);
     menuWindowA->SetCenter(0.0f, 0.0f);
-    SetScale(menuWindowA, 10.0f, 80.0f);
+    menuWindowA->SetDrawSize(10.0f, 80.0f);
     menuWindowA->SetPos(0.0f, 0.0f);
     menuWindowA->MakePacket(0, 1);
-    SetScale(menuWindowA, 70.0f, 10.0f);
+    menuWindowA->SetDrawSize(70.0f, 10.0f);
     menuWindowA->SetPos(10.0f, 0.0f);
     menuWindowA->MakePacket(0, 1);
     x = 0.0f;
     y = 368.0f;
-    SetScale(menuWindowA, 10.0f, 80.0f);
+    menuWindowA->SetDrawSize(10.0f, 80.0f);
     menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
-    SetScale(menuWindowA, 70.0f, 10.0f);
+    menuWindowA->SetDrawSize(70.0f, 10.0f);
     menuWindowA->SetPos(10.0f, 438.0f);
     menuWindowA->MakePacket(0, 1);
     x = 502.0f;
     y = 0.0f;
-    SetScale(menuWindowA, 10.0f, 80.0f);
+    menuWindowA->SetDrawSize(10.0f, 80.0f);
     menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
-    SetScale(menuWindowA, 70.0f, 10.0f);
+    menuWindowA->SetDrawSize(70.0f, 10.0f);
     menuWindowA->SetPos(432.0f, 0.0f);
     menuWindowA->MakePacket(0, 1);
     x = 502.0f;
     y = 368.0f;
-    SetScale(menuWindowA, 10.0f, 80.0f);
+    menuWindowA->SetDrawSize(10.0f, 80.0f);
     menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
-    SetScale(menuWindowA, 70.0f, 10.0f);
+    menuWindowA->SetDrawSize(70.0f, 10.0f);
     menuWindowA->SetPos(432.0f, 438.0f);
     menuWindowA->MakePacket(0, 1);
     x = 251.0f;
     y = 112.0f;
-    SetScale(menuWindowA, 10.0f, 48.0f);
+    menuWindowA->SetDrawSize(10.0f, 48.0f);
     menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
     x = 251.0f;
     y = 288.0f;
-    SetScale(menuWindowA, 10.0f, 48.0f);
+    menuWindowA->SetDrawSize(10.0f, 48.0f);
     menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
     x = 128.0f;
     y = 219.0f;
-    SetScale(menuWindowA, 48.0f, 10.0f);
+    menuWindowA->SetDrawSize(48.0f, 10.0f);
     menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
     x = 336.0f;
     y = 219.0f;
-    SetScale(menuWindowA, 48.0f, 10.0f);
+    menuWindowA->SetDrawSize(48.0f, 10.0f);
     menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
 }
@@ -12658,7 +12662,6 @@ void ccMenuCtrl::ResetMenu()
 void ccMenuCtrl::DataDrainDemoMenu()
 {
     ccMenuList* ml;
-    int i;
 
     ml = &menuList[menu];
     switch (proccess) {
@@ -12678,7 +12681,9 @@ void ccMenuCtrl::DataDrainDemoMenu()
         exceptionDisp = 1;
         proccess++;
     }
-    case 1:
+    case 1: {
+        int i;
+
         Select(0, 0, 0);
         i = OkCancelPush();
         if (i == saveData->assignPADcancel) {
@@ -12702,6 +12707,7 @@ void ccMenuCtrl::DataDrainDemoMenu()
             menuWindowPr->InitCursol(1);
         }
         break;
+    }
     }
 }
 
@@ -21769,7 +21775,7 @@ void ccMenuCtrl::GtListMenuDisp()
             settingKanji[dy]->SetColor(7);
             settingKanji[dy]->SetAlpha(alpha);
             strcpy(str, " ");
-            strcat(str, ccKanjiStrSeparate(serverStr, ServerOf(game)));
+            strcat(str, ccKanjiStrSeparate(serverStr, game->GetServer()));
             info = worldman->GetEventAreaInfo(gateList[i]);
             strcat(str, " ");
             strcat(str, info->wordA);
@@ -22035,7 +22041,7 @@ void ccMenuCtrl::GtRecordMenuDisp()
                 }
 
                 settingKanji[dy]->SetColor(7);
-                strcpy(str, ccKanjiStrSeparate(serverStr, ServerOf(game)));
+                strcpy(str, ccKanjiStrSeparate(serverStr, game->GetServer()));
                 strcat(str, " ");
                 wp = worldman->GetWordParamPtr(wi / 1000000);
                 ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));

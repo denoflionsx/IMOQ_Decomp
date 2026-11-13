@@ -1835,11 +1835,11 @@ inline ccModelDmaST* ccModelDmaST_Duplicate(ccModelDmaST* src, unsigned int num)
 
 void ccMmat::Duplicate(unsigned int dup, unsigned short type)
 {
-    int i;
-    __int128* dp1;
-    __int128* dp0;
-    unsigned char f;
     void* data;
+    unsigned char f;
+    __int128* dp0;
+    __int128* dp1;
+    int i;
 
     if ((dup & 0x2000) && (data = material)) {
         material = new ccMaterial(*(ccMaterial*)data);
@@ -3443,9 +3443,9 @@ unsigned int ccModelDmaST_GetUseSize(unsigned int vertexNum)
 // Per-block VIF/GIF headers and MSCAL tags; Set* fill the REF tags
 void ccModelDmaTag_SetTag(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type)
 {
-    int sk2;
-    int cnt;
     int num;
+    int cnt;
+    int sk2;
 
     sk2 = ((type & 1) ? 1 : 2) + 1 + ((type & 0x400) ? 0 : 1) + ((type & 1) ? 0 : 1);
     *(u_long128*)dp = 0;

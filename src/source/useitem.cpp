@@ -1169,12 +1169,12 @@ static void ccEpitaphMsg(char** estr0, int mn)
     int i;
     int j;
 
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         ccMenu->Disp();
         ccBreathThread(1);
     }
 
-    for (i = 0; i < mn; i++) {
+    for (int i = 0; i < mn; i++) {
         ccEpitaphPage(estr0 + i);
         for (j = 0; j < 5; j++) {
             ccMenu->Disp();

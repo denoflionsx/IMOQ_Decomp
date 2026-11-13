@@ -244,8 +244,8 @@ void ccFellow::Initialize(char** mtbl)
 
 void ccFellow::Main()
 {
-    float dc[4];
     int p;
+    float dc[4];
 
     nowFellowPtr = this;
     switch (weaponChangeSW) {

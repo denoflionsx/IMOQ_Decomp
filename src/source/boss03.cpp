@@ -1126,10 +1126,10 @@ void ccBoss03::SetupLeafObjPtr()
 // Leaf names end in "af" or two digits; returns the leaf's slot
 int ccBoss03::_GetLeafIndex(ccSubstSearchTbl* tbl)
 {
-    ccChunkIndex* index;
-    char* name;
-    char* p;
     int len;
+    char* p;
+    char* name;
+    ccChunkIndex* index;
 
     switch (tbl->ccstag) {
     case 0x900:
@@ -1457,7 +1457,8 @@ void ccBoss03::OnThinkNeutral()
 
 void ccBoss03::OnThinkEpitaph()
 {
-    actCount++;
+    int count = actCount++;
+
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
     ccSetDirc(&dirc[2], targetDirc, 0x100);

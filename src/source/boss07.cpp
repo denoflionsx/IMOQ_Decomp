@@ -854,8 +854,6 @@ void ccBoss07::OnThinkMagic()
     int cnt;
     float vp[4];
     float cp[4];
-    int wt;
-    float v[4];
 
     cnt = actCount++;
     switch (actProccess) {
@@ -888,7 +886,9 @@ void ccBoss07::OnThinkMagic()
             actProccess++;
         }
         break;
-    case 2:
+    case 2: {
+        int wt;
+
         switch (m_skillID) {
         case 0x114:
         case 0x10C:
@@ -900,6 +900,8 @@ void ccBoss07::OnThinkMagic()
         }
 
         if (bossCam && cnt >= 100 && cnt <= 160) {
+            float v[4];
+
             v[0] = 35.0f;
             v[1] = 35.0f;
             v[2] = 35.0f;
@@ -916,6 +918,7 @@ void ccBoss07::OnThinkMagic()
             actCount = 0;
         }
         break;
+    }
     case 3:
         if (cnt == 15) {
             ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();

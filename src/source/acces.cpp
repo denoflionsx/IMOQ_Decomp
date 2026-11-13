@@ -460,18 +460,6 @@ void Acces_control::PhantomDrawBack()
     }
 }
 
-inline void SetScale(ccSprite* s, float w, float h)
-{
-    s->sx = w;
-    s->sy = h;
-}
-
-inline void SetTexSize(ccSprite* s, int u, int v)
-{
-    s->su = u;
-    s->sv = v;
-}
-
 inline float Div(float a, float b)
 {
     return a / b;
@@ -495,8 +483,8 @@ void Acces_control::SetLength()
     }
 
     scrmask->SetTexPos(0, 23, 1);
-    SetTexSize(scrmask, 7, 7);
-    SetScale(scrmask, scrsize.wid, Len);
+    scrmask->SetTexelSize(7, 7);
+    scrmask->SetDrawSize(scrsize.wid, Len);
     x = laysize.wid - scrsize.wid;
     moveY = (Temp = scrsize.hi - Len) / (WallNumber - Numremit);
     if (MinMax == WallNumber - Numremit) {
@@ -509,8 +497,8 @@ void Acces_control::SetLength()
     scrmask->SetPos(x, y);
     scrmask->MakePacket(0, 1);
     scrmask->SetTexPos(0, 23, 1);
-    SetTexSize(scrmask, 7, 7);
-    SetScale(scrmask, laysize.wid - 21.0f, 2.0f);
+    scrmask->SetTexelSize(7, 7);
+    scrmask->SetDrawSize(laysize.wid - 21.0f, 2.0f);
     scrmask->SetPos(12.0f, 135.0f);
     scrmask->MakePacket(0, 1);
 }

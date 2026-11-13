@@ -1582,7 +1582,8 @@ void ccBoss04::OnThinkTransfer()
 
 void ccBoss04::OnThinkEpitaph()
 {
-    actCount++;
+    int count = actCount++;
+
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
     ccSetDirc(&dirc[2], targetDirc, 0x100);

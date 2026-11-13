@@ -1629,11 +1629,11 @@ void expulsionSpc(int listNum)
 
 void ccAddRequestFileListSpc()
 {
-    char tempName[20];
-    EVENTAREA_INFO* info;
-    int evn;
-    int spcID;
     int i;
+    int spcID;
+    int evn;
+    EVENTAREA_INFO* info;
+    char tempName[20];
 
     for (i = 0; i < 5; i++) {
         spcID = ccSpcManager.registry[i].id;

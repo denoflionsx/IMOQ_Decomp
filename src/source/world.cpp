@@ -3598,7 +3598,6 @@ void WORLD::SetDungeonEnter(int index, FOBJECT_TABLE* tbl)
     int y;
     float dpos[4];
     float dist;
-    ccDummyPosRotChunk* dmy;
 
     for (i = 0; i < 1; i++) {
         for (;;) {
@@ -3646,6 +3645,7 @@ void WORLD::SetDungeonEnter(int index, FOBJECT_TABLE* tbl)
         worldman->dungeonPos[i][2] = 0.0f;
         float in0[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
         float in1[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+        ccDummyPosRotChunk* dmy;
 
         dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_inpoint0", 0);
         sceVu0AddVector(in0, in0, dmy->pos);

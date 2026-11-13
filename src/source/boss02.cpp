@@ -1014,13 +1014,13 @@ void ccBoss02::SwitchActionPattern(int pattern)
 {
     SetCameraEyes();
     if (ddFlg == 0) {
+        ccParticleGenerator* gp;
         sceVu0FVECTOR tempoff;
 
         tempoff[0] = 0.0f;
         tempoff[1] = 0.0f;
         tempoff[2] = 200.0f;
         tempoff[3] = 1.0f;
-        ccParticleGenerator* gp;
         gp = new ccParticleGenerator(&InisFieldGenerator[2], &InisFieldForceField[0], &InisFieldForceField[1], 0, 0);
         sceVu0CopyVector(gp->pos, tempoff);
         startParticleGenerator(gp);
@@ -1031,13 +1031,13 @@ void ccBoss02::SwitchActionPattern(int pattern)
     }
 
     if (ddFlg == 1) {
+        ccParticleGenerator* gp;
         sceVu0FVECTOR tempoff;
 
         tempoff[0] = 0.0f;
         tempoff[1] = 0.0f;
         tempoff[2] = 200.0f;
         tempoff[3] = 1.0f;
-        ccParticleGenerator* gp;
         gp = new ccParticleGenerator(&InisFieldGenerator[0], &InisFieldForceField[0], &InisFieldForceField[1], 0, 0);
         sceVu0CopyVector(gp->pos, tempoff);
         startParticleGenerator(gp);
@@ -1285,10 +1285,10 @@ void ccBoss02::Pattern01()
 
 void ccBoss02::Pattern02()
 {
-    int SwitchFlg;
-    float dd;
-    unsigned char Rand;
     sceVu0FVECTOR tp;
+    unsigned char Rand;
+    float dd;
+    int SwitchFlg;
 
     if (PFlg) {
         pDist = targetDist;

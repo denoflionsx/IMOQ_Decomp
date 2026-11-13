@@ -573,9 +573,10 @@ void ccThEffectDelete(void*);
 
 void ccThEffect(void* data)
 {
+    ccTscb* tsm;
     ccEffectElementManager* elmMngr = ccEffectElementManager::GetInstance();
-    ccTscb* tsm = (ccTscb*)data;
 
+    tsm = (ccTscb*)data;
     effc = new ccEffectCtrl(0);
     tsm->name = "EFFECT";
     tsm->func = ccThEffectDelete;

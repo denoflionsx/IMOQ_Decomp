@@ -67,9 +67,9 @@ sceVu0FMATRIX vibrateMatrix;
 #pragma inline_depth(10)
 void ccThCamera(void* data)
 {
-    int i;
-    int area;
     ccTscb* tsm;
+    int area;
+    int i;
 
     area = 0;
     tsm = (ccTscb*)data;

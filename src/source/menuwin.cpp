@@ -141,7 +141,7 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
     SetTexPos(96, 96, 3);
     su = 16;
     sv = 20;
-    for (i = 0; i < 12; i++) {
+    for (int i = 0; i < 12; i++) {
         if (!cursolAlpha[i]) {
             continue;
         }
@@ -215,7 +215,7 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
 
         x += s - 16.0f;
         y += s - 18.0f;
-        for (i = 5; i >= 0; i--) {
+        for (int i = 5; i >= 0; i--) {
             if (i) {
                 float f = 3.0f - ccSys->GetFrameRate();
                 int c;

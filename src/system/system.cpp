@@ -237,8 +237,6 @@ void InitCCSys()
 {
     unsigned int* data;
     int i;
-    sceGsLoadImage gs_limage;
-    sceDmaChan* dma0;
 
     sceDevVif0Reset();
     sceDevVu0Reset();
@@ -254,6 +252,7 @@ void InitCCSys()
 
     {
         int i;
+        sceGsLoadImage gs_limage;
 
         for (i = 0; i < 0x100000; i += 0x10000) {
             sceGsSetDefLoadImage(&gs_limage, i / 64, 4, 0, 0, 0, 256, 256);
@@ -272,6 +271,8 @@ void InitCCSys()
     *T0_COUNT = 0;
     ccSys->vif1Pcount = 0;
     ccSys->cpuPcount = 0;
+    sceDmaChan* dma0;
+
     dma0 = sceDmaGetChan(0);
     dma0->chcr.TTE = 1;
     sceDmaSend(dma0, ccInitDL_dsmE);

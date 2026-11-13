@@ -503,15 +503,15 @@ inline int HasNewWeb(Web_control* weber)
 
 void Desktop_control::NewIconDraw()
 {
+    sceVu0FVECTOR IconRot;
+    sceVu0FMATRIX IconMat;
+    unsigned int color;
+    int tp0;
+    int tp1;
+    int tp2;
     int Tmpcolor;
     int tc0;
     int tc1;
-    int tp2;
-    int tp1;
-    int tp0;
-    unsigned int color;
-    sceVu0FVECTOR IconRot;
-    sceVu0FMATRIX IconMat;
 
     __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(IconRot));
     sceVu0UnitMatrix(IconMat);
@@ -573,11 +573,11 @@ void Desktop_control::NewIconDraw()
 
 void Desktop_control::DrawBack()
 {
-    ccKanji* temp;
-    int n;
-    int f;
-    int view2;
     int view;
+    int view2;
+    int f;
+    int n;
+    ccKanji* temp;
 
     SetView(Back->cam);
     ScrBack->Draw();

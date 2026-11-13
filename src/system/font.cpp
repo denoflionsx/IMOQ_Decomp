@@ -930,10 +930,9 @@ ccKanji* ccInitKanji(int m, int t)
 
 void ccKanjiStrcat(char* s0, char* s1, int m)
 {
+    char str[51];
     char* s2;
     int i;
-    char str[51];
-    unsigned int code;
 
     s2 = str;
     i = 0;
@@ -947,7 +946,7 @@ void ccKanjiStrcat(char* s0, char* s1, int m)
             i++;
         }
         else if (s1[0] == '#' && s1[1] == '0') {
-            char* name = PlName();
+            char* name = saveData->plName;
 
             while (i < m && *name) {
                 *s2++ = *name++;
@@ -957,7 +956,7 @@ void ccKanjiStrcat(char* s0, char* s1, int m)
             s1 += 2;
         }
         else if (s1[0] == '#' && s1[1] == '1') {
-            char* name = PlRealName();
+            char* name = saveData->plRealName;
 
             while (i < m && *name) {
                 *s2++ = *name++;
@@ -990,6 +989,8 @@ void ccKanjiStrcat(char* s0, char* s1, int m)
             i++;
         }
         else {
+            unsigned int code;
+
             code = ccGetExtendedCode(((unsigned char)s1[0] << 8) | (unsigned char)s1[1]);
             if ((unsigned char)(code >> 8) == 0x25) {
                 s2[0] = code >> 8;
@@ -1022,10 +1023,10 @@ int ccKanjiStrlen(char* m)
         }
         else if (*m == '#') {
             if (m[1] == '0') {
-                i += ccKanjiStrlen(PlName());
+                i += ccKanjiStrlen(saveData->plName);
             }
             else if (m[1] == '1') {
-                i += ccKanjiStrlen(PlRealName());
+                i += ccKanjiStrlen(saveData->plRealName);
             }
 
             m += 2;
@@ -1075,10 +1076,10 @@ int ccKanjiStrWidth(char* m, int kt)
         }
         else if (*m == '#') {
             if (m[1] == '0') {
-                i += ccKanjiStrWidth(PlName(), kt);
+                i += ccKanjiStrWidth(saveData->plName, kt);
             }
             else if (m[1] == '1') {
-                i += ccKanjiStrWidth(PlRealName(), kt);
+                i += ccKanjiStrWidth(saveData->plRealName, kt);
             }
 
             m += 2;

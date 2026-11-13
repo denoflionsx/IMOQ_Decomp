@@ -2432,7 +2432,7 @@ void ccDtMenu::VoiceMenu()
     case 1:
         Select(0, 0);
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
-            if (GameStatus(game) != 1) {
+            if (game->status != 1) {
                 ccSeOn(0x13);
             }
             else {
@@ -2442,7 +2442,7 @@ void ccDtMenu::VoiceMenu()
             key = saveData->assignPADcancel;
         }
         else if (ccSys->pad[0].push & saveData->assignPADok) {
-            if (GameStatus(game) != 1) {
+            if (game->status != 1) {
                 ccSeOn(0x12);
             }
             else {
@@ -2490,7 +2490,7 @@ void ccDtMenu::VoiceMenuDisp()
     menuWindow->DispSquare(ml->x, ml->y, 0);
     menuKanji->SetClm(16, 0, 0, 1);
     for (i = 0; i < ml->y; i++) {
-        if (GameStatus(game) == 1) {
+        if (game->status == 1) {
             if (ml->select == i) {
                 menuKanji->SetColor(20);
             }
@@ -2554,7 +2554,7 @@ void ccDtMenu::StrwinMenu()
     case 1:
         Select(0, 0);
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
-            if (GameStatus(game) != 1) {
+            if (game->status != 1) {
                 ccSeOn(0x13);
             }
             else {
@@ -2564,7 +2564,7 @@ void ccDtMenu::StrwinMenu()
             key = saveData->assignPADcancel;
         }
         else if (ccSys->pad[0].push & saveData->assignPADok) {
-            if (GameStatus(game) != 1) {
+            if (game->status != 1) {
                 ccSeOn(0x12);
             }
             else {
@@ -2612,7 +2612,7 @@ void ccDtMenu::StrwinMenuDisp()
     menuWindow->DispSquare(ml->x, ml->y, 0);
     menuKanji->SetClm(16, 0, 0, 1);
     for (i = 0; i < ml->y; i++) {
-        if (GameStatus(game) == 1) {
+        if (game->status == 1) {
             if (ml->select == i) {
                 menuKanji->SetColor(20);
             }

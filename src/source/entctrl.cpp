@@ -1316,10 +1316,10 @@ void ccEntryCtrl::deleteAllEnemy()
 
 ccEntryObj* ccEntryCtrl::entryMagicCircle(ccEntryParam* param)
 {
-    float lpos[4];
-    ccEntry* entT;
-    ccEntryObj* lmcNow;
     ccEntryObj* lmcPre;
+    ccEntryObj* lmcNow;
+    ccEntry* entT;
+    float lpos[4];
 
     entT = &gimmickTbl[15].entry;
     sceVu0CopyVector(lpos, param->pos);

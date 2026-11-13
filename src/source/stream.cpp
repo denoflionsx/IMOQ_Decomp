@@ -187,7 +187,6 @@ static signed short ccCheckReadBlock()
 
 ccStreamLoadPlay::ccStreamLoadPlay()
 {
-    int i;
 
     decodeNum = 0;
     sceneNum = 0;
@@ -212,15 +211,15 @@ ccStreamLoadPlay::ccStreamLoadPlay()
     stPause = 0;
     gateHackTown = -1;
     frameStart = 0;
-    for (i = 0; i < 16; i++) {
+    for (int i = 0; i < 16; i++) {
         ccsTbl[i].adrs = 0;
     }
 
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         ccsTbl[i].adrs = 0;
     }
 
-    for (i = 0; i < 16; i++) {
+    for (int i = 0; i < 16; i++) {
         fileSize[i] = 0;
     }
 }

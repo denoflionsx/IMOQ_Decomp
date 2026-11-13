@@ -2091,9 +2091,9 @@ void ccStream::Decode_Light()
 
 void ccStream::Decode_DummyPos()
 {
-    ccDummyPosChunk* chunk;
-    CCSTRM_DUMMY_POS s[1];
     ccChunkIndex* index;
+    CCSTRM_DUMMY_POS s[1];
+    ccDummyPosChunk* chunk;
 
     readBuff->ReadStruct(s, sizeof(s));
     index = &chunkIndex[s->myID];
@@ -2113,9 +2113,9 @@ void ccStream::Decode_DummyPos()
 
 void ccStream::Decode_DummyPosRot()
 {
-    ccDummyPosRotChunk* chunk;
-    CCSTRM_DUMMY_POSROT s[1];
     ccChunkIndex* index;
+    CCSTRM_DUMMY_POSROT s[1];
+    ccDummyPosRotChunk* chunk;
 
     readBuff->ReadStruct(s, sizeof(s));
     index = &chunkIndex[s->myID];
@@ -2139,11 +2139,11 @@ void ccStream::Decode_DummyPosRot()
 
 void ccStream::Decode_Clut()
 {
-    unsigned int alpha;
-    unsigned int d;
-    int f;
-    unsigned int i;
     ccChunkIndex* bltIndex;
+    unsigned int i;
+    int f;
+    unsigned int d;
+    unsigned int alpha;
 
     class S {
     public:
@@ -3424,7 +3424,6 @@ void ccAnm::ResetAnmCtrlWork(ccAnmCtrlWork* wp)
 
 void ccAnm::InitAnmCtrlWork(ccAnmCtrl* c, ccAnmIndex* anmIndex)
 {
-    ccAnmCtrlWork* wp;
     unsigned int size;
 
     size = sizeof(ccAnmCtrlWork);
@@ -3490,6 +3489,8 @@ void ccAnm::InitAnmCtrlWork(ccAnmCtrl* c, ccAnmIndex* anmIndex)
         break;
     }
     }
+
+    ccAnmCtrlWork* wp;
 
     wp = (ccAnmCtrlWork*)ccMalloc(size);
     wp->next = workRoot;
@@ -3743,7 +3744,6 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
     ccLight* light;
     ccModel** modelTblP1;
     ccModelChunk* modelChunk;
-    ccExtObjChunk* chunk;
     static ccModel* modelTbl[64];
 
     if (anmIndex) {
@@ -3927,7 +3927,8 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
                 }
             }
             else {
-                chunk = (ccExtObjChunk*)index->chunk;
+                ccExtObjChunk* chunk = (ccExtObjChunk*)index->chunk;
+
                 if (chunk && chunk->modifierIndex) {
                     ((ccObj*)l_anmIndex[i].subst)->modifier = (ccModifier*)chunk->modifierIndex->anmIndex->subst;
                 }

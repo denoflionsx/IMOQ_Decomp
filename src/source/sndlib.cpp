@@ -678,13 +678,13 @@ void ccSeOffLoop(int code, int id)
 
 void ccSeOnPCStep(ccChar* pc)
 {
-    char note;
-    int hitAttr;
     int code;
-    int name;
-    int type;
     int area;
+    int type;
+    int name;
+    char note;
     sceVu0FVECTOR pos;
+    int hitAttr;
 
     hitAttr = pc->hitAttribute;
     sceVu0CopyVector(pos, pc->pos);
@@ -778,8 +778,8 @@ static int seHitAttr(int hitAttr)
 
 void ccSeSetParamSPC(unsigned int param, ccChar* ch)
 {
-    sceVu0FVECTOR pos;
     SE_NT* setbl;
+    sceVu0FVECTOR pos;
     ccCharBaseParam* bp = ch->base;
 
     sceVu0CopyVector(pos, ch->pos);
