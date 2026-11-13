@@ -143,13 +143,6 @@ extern VOICE_DATA bgmWavTbl[];
 
 class ROOTTOWN01;
 
-// Only what the sound dispatcher uses
-class ccStreamLoadPlay {
-public:
-    /* 0x000 */ char unk000[0x25C];
-    /* 0x25C */ int strcode;
-};
-
 class sceMSInHsMsg {
 public:
     unsigned char d[7];

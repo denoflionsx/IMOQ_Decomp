@@ -1102,7 +1102,7 @@ classes and are unscheduled because `libcc3d.h` defines them ahead of the unit's
 `#pragma optimization_level 4`; `ccMorpher`'s is implicit, which the compiler generates at
 the end of the unit, scheduled. `ccCam`'s unscheduled destructor stands after
 `SetMatrix_PosTarget`, where no linked function needs it; it is still written out under a
-labeled pragma. The vtables stay in the assembly data block.
+labeled pragma.
 
 `ccCam` has an empty destructor: libcc3d keeps its weak `__dt__5ccCamFv` copy.
 `ccStream::~ccStream` null-checks the camera both explicitly and inside `delete`, which
@@ -3794,9 +3794,9 @@ no record for an implicit destructor. These rules place the remaining vtables:
   `ccBossEffEruption` have implicit destructors and that `ccBossEffEruption::Draw` is inline. Retail emits the
   key-less `ccBossEffEruption` vtable between those of the stripped `ccBossEffSample` and
   `ccBossEffThunder`, so its first use was in code the linker stripped; nothing linked reproduces that order.
-- `libcc3d.vt` stays in assembly. Its seven vtables follow the order of `CheckRange` and
-  `Modify` in libcc3d's text, and the six destructors after shadow's text, the end of the
-  unit, have no DWARF record.
+- `libcc3d`: its seven vtables follow the order of `CheckRange` and `Modify` in libcc3d's
+  text and link from C++. The six destructors after shadow's text, the end of the unit,
+  have no DWARF record.
 - `iostream.vt` stays in assembly: its vtables carry RTTI pointers, the first belongs to
   `mw/runtime`, and both units compile with RTTI off against assembly-owned records.
 

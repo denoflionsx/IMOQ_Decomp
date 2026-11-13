@@ -19,154 +19,41 @@
 #include "source/effect.h"
 #include "source/particle.h"
 
-class ccStreamLoadOnmTbl {
-public:
-    /* 0x00 */ int* param;
-    /* 0x04 */ STREAMDATA* sd;
-    /* 0x08 */ ccRingBufferTh* rb0;
-    /* 0x0C */ ccStreamReader* rb1;
-    /* 0x10 */ ccUngzip* ungzip;
-    /* 0x14 */ ccTscb* ungzipTscb;
-    /* 0x18 */ void* buff;
-    /* 0x1C */ unsigned char rend;
-    /* 0x1D */ unsigned char gend;
-    /* 0x20 */ ccStream* ccs;
-}; /* size 0x24 */
-typedef char check_size_ccStreamLoadOnmTbl[sizeof(ccStreamLoadOnmTbl) == 0x24 ? 1 : -1];
-
 static signed short ccCheckReadBlock();
 static void ccReadThread(ccTscb* tsm);
 static void ccGzipThread(ccTscb* tsm);
 static void ccDecodeThread(ccTscb* tsm);
 static void ccLoadStreamOnMemReadTh(ccTscb* tsm);
 static void ccLoadStreamOnMemGzipTh(ccTscb* tsm);
-class ccStreamLoadOnmTbl;
 static void ccLoadStreamOnMemDelete(ccStreamLoadOnmTbl* onm);
 
-class ccStreamLoadPlay {
-public:
-    /* 0x000 */ ccStreamReader reader;
-    /* 0x040 */ ccStreamLoadTbl ccsTbl[16];
-    /* 0x1C0 */ signed short ccsNum;
-    /* 0x1C2 */ signed short readNum;
-    /* 0x1C4 */ signed short sceneNum;
-    /* 0x1C6 */ signed short decodeNum;
-    /* 0x1C8 */ void* adrs;
-    /* 0x1CC */ int blocksize;
-    /* 0x1D0 */ signed short blocknum;
-    /* 0x1D2 */ signed short hsync;
-    /* 0x1D4 */ signed short pri;
-    /* 0x1D6 */ unsigned char exitScene;
-    /* 0x1D7 */ unsigned char flag;
-    /* 0x1D8 */ ccTscb* tsm0;
-    /* 0x1DC */ ccTscb* tsm1;
-    /* 0x1E0 */ ccStream* ccs0;
-    /* 0x1E4 */ ccStreamLoadOnmTbl* onmTbl[4];
-    /* 0x1F4 */ int onmNum;
-    /* 0x1F8 */ STREAMDATA* sd;
-    /* 0x1FC */ STREAMDATA ccsPreRead[4];
-    /* 0x24C */ int fd;
-    /* 0x250 */ unsigned int binOfs;
-    /* 0x254 */ int skip;
-    /* 0x258 */ unsigned int frameStart;
-    /* 0x25C */ int strcode;
-    /* 0x260 */ unsigned char pauseFlag;
-    /* 0x261 */ unsigned char canselFlag;
-    /* 0x262 */ unsigned char readFlag;
-    /* 0x263 */ unsigned char readStop;
-    /* 0x264 */ unsigned char testFlag;
-    /* 0x265 */ unsigned char stPause;
-    /* 0x266 */ signed char gateHackTown;
-    /* 0x268 */ unsigned int fileSize[16];
-    /* 0x2A8 */ ccTscb* tsm2;
-    /* 0x2AC */ ccStreamReader reader2;
-    /* 0x2EC */ void* adrs2;
-    /* 0x2F0 */ ccUngzip ungzip;
+inline void ccStreamLoadPlay::SetBuffers()
+{
+    flag = 1;
+    adrs = ccMemalignB(0x80, 0x20000);
+    adrs2 = ccMemalignB(0x80, 0x20000);
+    reader.SetStreamBuffer(adrs, 0x8000, 4, ccCheckReadBlock, 0);
+    reader2.SetStreamBuffer(adrs2, 0x8000, 4, ccCheckReadBlock, 0);
+}
 
-    ccStreamLoadPlay();
+inline void ccStreamLoadPlay::DeleteStreams()
+{
+    int i;
 
-    ~ccStreamLoadPlay()
-    {
-        if (tsm0) {
-            ccDeleteThread(tsm0);
-        }
-
-        if (tsm1) {
-            ccDeleteThread(tsm1);
-        }
-
-        if (flag) {
-            ccFree(adrs);
-            ccFree(adrs2);
+    for (i = 0; i < ccsNum; i++) {
+        if (ccsTbl[i].type == -1) {
+            delete ccsTbl[i].adrs;
         }
     }
-    void WaitEnd();
-    void ResetPause();
-    ccStream* CheckPause();
-    void PrtBlock(int, int);
-    void ExitScene();
-    void ReadThread(ccTscb* tsm);
-    void GzipDecodeThread(ccTscb* tsm);
-    void DecodeThread(ccTscb* tsm);
-    void RequestStrPlay(int param);
-    void searchPreLoad();
-    void ccLoadStreamOnMem(STREAMDATA* sd, int* param);
-    void RequestStrPlayGH(int nowArea, int afterArea);
 
-    int IsAllEnd()
-    {
-        return readNum == ccsNum && decodeNum == ccsNum ? 1 : 0;
-    }
-    void SetBuffers()
-    {
-        flag = 1;
-        adrs = ccMemalignB(0x80, 0x20000);
-        adrs2 = ccMemalignB(0x80, 0x20000);
-        reader.SetStreamBuffer(adrs, 0x8000, 4, ccCheckReadBlock, 0);
-        reader2.SetStreamBuffer(adrs2, 0x8000, 4, ccCheckReadBlock, 0);
-    }
-    void AddStream(STREAMDATA* d)
-    {
-        ccsTbl[ccsNum].adrs = 0;
-        ccsTbl[ccsNum].name = d->name;
-        ccsTbl[ccsNum].type = d->type;
-        ccsTbl[ccsNum].flag = d->flag;
-        ccsTbl[ccsNum].gzip = d->gzip;
-        ccsTbl[ccsNum].ofs = d->ofs;
-        ccsTbl[ccsNum].size = d->size;
-        ccsNum++;
-        ccsTbl[ccsNum].name = 0;
-        ccsTbl[ccsNum].type = 0;
-        ccsTbl[ccsNum].flag = 0;
-        ccsTbl[ccsNum].gzip = 0;
-        ccsTbl[ccsNum].ofs = 0;
-        ccsTbl[ccsNum].size = 0;
-    }
-    static void SetName(ccTscb* t, char* n)
-    {
-        t->name = n;
-    }
-    void StartThreads();
-    void DeleteStreams()
-    {
-        int i;
-
-        for (i = 0; i < ccsNum; i++) {
-            if (ccsTbl[i].type == -1) {
-                delete ccsTbl[i].adrs;
-            }
-        }
-
-        for (i = 0; i < onmNum; i++) {
-            if (onmTbl[i]) {
-                ccLoadStreamOnMemDelete(onmTbl[i]);
-                delete onmTbl[i];
-                onmTbl[i] = 0;
-            }
+    for (i = 0; i < onmNum; i++) {
+        if (onmTbl[i]) {
+            ccLoadStreamOnMemDelete(onmTbl[i]);
+            delete onmTbl[i];
+            onmTbl[i] = 0;
         }
     }
-}; /* size 0x334 */
-typedef char check_size_ccStreamLoadPlay[sizeof(ccStreamLoadPlay) == 0x334 ? 1 : -1];
+}
 
 extern ccLayer* strEffLayer;
 extern int eventMsg;

@@ -31,12 +31,6 @@ int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 
 #include "system/system.h"
 #include "system/thread.h"
 
-class ccStreamLoadPlay {
-public:
-    int CheckPause();
-    void ResetPause();
-};
-
 // Overlay load addresses follow the exception table
 extern void* __overlay_info[];
 

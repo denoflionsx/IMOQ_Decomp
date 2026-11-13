@@ -522,7 +522,8 @@ segments:
   - {start: 0x2759a0, type: data, name: system/system.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/system/system.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275a00, type: data, name: msl/iostream.vt, linker_section_order: .vtables}
-  - {start: 0x275a30, type: data, name: system/libcc3d.vt, linker_section_order: .vtables}
+  - {start: 0x275a30, type: data, name: system/libcc3d.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/system/libcc3d.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275aa0, type: data, name: source/strdemo.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/strdemo.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275af0, type: data, name: source/area.vt, linker_section_order: .vtables, linker_entry: false}
