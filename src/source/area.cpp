@@ -51,19 +51,3 @@ void EVENTAREA::AddCenter(float x, float y)
     cx += x;
     cy += y;
 }
-
-void EVENTAREA::DrawBG()
-{
-}
-
-void EVENTAREA::DrawObj()
-{
-}
-
-void EVENTAREA::DrawObj2()
-{
-}
-
-void EVENTAREA::DrawFloor()
-{
-}

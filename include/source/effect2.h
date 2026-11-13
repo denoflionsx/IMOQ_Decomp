@@ -216,7 +216,7 @@ public:
         m_skillPtr = 0;
         ZERO_VECTOR(m_accel);
     }
-    virtual void Main();
+    virtual void Main() = 0;
     virtual ~ccEffectElement();
 }; /* size 0x190 */
 typedef char check_size_ccEffectElement[sizeof(ccEffectElement) == 0x190 ? 1 : -1];
@@ -267,9 +267,9 @@ public:
     ccDrawElement()
     {
     }
-    void Main();
     ~ccDrawElement();
-    virtual void Draw();
+    void Main();
+    virtual void Draw() = 0;
 }; /* size 0x190 */
 typedef char check_size_ccDrawElement[sizeof(ccDrawElement) == 0x190 ? 1 : -1];
 
@@ -1016,8 +1016,8 @@ public:
     /* 0x5B8 */ ELEMENT_T* m_elements;
 
     ccFallElement(ccSkill* skillPtr, int atr, int level);
-    ~ccFallElement();
     void Main();
+    ~ccFallElement();
     void Shock(float* pos);
 }; /* size 0x5C0 */
 #ifdef __MWERKS__

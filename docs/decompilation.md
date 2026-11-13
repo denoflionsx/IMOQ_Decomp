@@ -3877,17 +3877,43 @@ and the linker keeps them in order. Retail gives 1- and 2-byte objects 4-byte sl
 `__attribute__((aligned(4)))` reproduces, as in `camera.cpp`. Units define their `.bss`/`.sbss`
 variables in DWARF address order where their `extern`s were, static class members
 (`ccBoss02::THIS`) before the class's first member function; this covers `particle`'s
-pools and 27 other units' pieces. `sndlib`'s Splat `.sbss` piece also held `sndSYS`'s
-first statics; they stay in assembly as `sndSYS_sbss`, because retail places `sndAddr`
-and `msinBfCtx` 16 bytes apart where MWCC packs them 8 apart.
+pools and 27 other units' pieces. `sndSYS` defines its small and large uninitialised data
+in one DWARF-ordered list. Buffers that cross the SIF are 64-byte aligned in retail:
+`sndlib`'s `vBank` sits 40 bytes past `sdmng`'s `spcNameList`, and `sndSYS`'s 8-byte
+`sndAddr` sits 8 bytes past `sifRpcFalse`, so both take `__attribute__((aligned(64)))`
+like `sndSYS`'s other SIF buffers.
 Splat's `dtmenu` `.sbss` piece spans two units in link order: `dtmenu` defines `dtMenu`,
-and `sdmng` defines `saveSys` and `saveData`. `sdmng`'s `.bss` stays in assembly: its last
-40 bytes (`D_003879D8`) have no declaration, and they place `sndlib`'s 64-byte `vBank` at
-`0x387A00`, which MWCC's 16-byte alignment does not.
-`crt0`'s `.bss` is 128-aligned (`align: 0x80`), which places it 92 bytes after
+and `sdmng` defines `saveSys` and `saveData`. `sdmng`'s `.bss` holds its two static name lists.
+`crt0.s` defines `_args` in a 128-aligned `.bss`, which places it 92 bytes after
 `__bss_start`, the end of `toppage`'s small data. `iostream`'s `.sbss` holds only the guard
 `__init__id__Q23std8ctype<w>`: retail has no storage for `ctype<wchar_t>::id`, which MWCC
 emits beside its guard, so that piece stays in assembly.
+
+MWCC emits a class's vtable where its key function, the first virtual that is not defined
+inline, is defined, and the linked `.vtables` of a unit run in reverse order of emission.
+A class with no key function gets a weak vtable where generated code first uses it, and its
+inline virtuals and implicit destructors follow the unit's text, last referenced first.
+Retail's DWARF lists each unit's vtables in emission order, stripped ones included, and has
+no record for an implicit destructor. These rules place the remaining vtables:
+- `strdemo`: the three `0580` part classes define their destructors inline, so `Ctrl` is the key.
+- `EVENTAREA` and `ROOTTOWN` define every virtual inline, as the DWARF's `eventarea.h` and
+  `roottown.h` units record. `area` and `town01` then emit the vtables and the other
+  virtuals in retail order, and `world_man` keeps the two `Draw` copies. Retail has those
+  after `WORLD_MAN::GO`; a labeled dead call there reproduces the position.
+- `effect2`: `ccEffectElement::Main` and `ccDrawElement::Draw` are pure (retail's slots are
+  null), and `ccDrawElement` declares its destructor before `Main`, `ccFallElement` after.
+- `bosseff` (still assembly): retail's layout implies that `ccBossEffDrain`, `ccBossEffSpikeRain` and
+  `ccBossEffEruption` have implicit destructors and that `ccBossEffEruption::Draw` is inline. Retail emits the
+  key-less `ccBossEffEruption` vtable between those of the stripped `ccBossEffSample` and
+  `ccBossEffThunder`, so its first use was in code the linker stripped; nothing linked reproduces that order.
+- `libcc3d.vt` stays in assembly. Its seven vtables follow the order of `CheckRange` and
+  `Modify` in libcc3d's text, and the six destructors after shadow's text have no DWARF
+  record: they are implicit, and libcc3d and shadow were probably one translation unit.
+- `iostream.vt` stays in assembly: its vtables carry RTTI pointers, the first belongs to
+  `mw/runtime`, and both units compile with RTTI off against assembly-owned records.
+
+Main's initializer table links the nine units' `.ctor` pointers. The LCF aligns the start
+of small data, and so `_gp`, to 16 bytes after the last vtable.
 
 Four units keep literal fallbacks because retail created a literal earlier than any
 compiled use. MWCC numbers and places a literal when it generates code that uses it; an

@@ -743,7 +743,9 @@ public:
     /* 0x100 */ sceVu0FVECTOR rotspd;
     /* 0x110 */ sceVu0FVECTOR scale;
 
-    virtual ~ccObjPart0580();
+    virtual ~ccObjPart0580()
+    {
+    }
     virtual int Ctrl();
 }; /* size 0x120 */
 typedef char check_size_ccObjPart0580[sizeof(ccObjPart0580) == 0x120 ? 1 : -1];
@@ -778,7 +780,9 @@ public:
         trSpd = 0.0f;
     }
     static void Create(ccStrPartGrp* grp, ccEffChunk* chunk, ccCoord* coord, ccEffPartParam0580* param);
-    virtual ~ccEffPart0580();
+    virtual ~ccEffPart0580()
+    {
+    }
     virtual int Ctrl();
 }; /* size 0xD0 */
 typedef char check_size_ccEffPart0580[sizeof(ccEffPart0580) == 0xD0 ? 1 : -1];
@@ -811,7 +815,9 @@ public:
         pt->birthNum2 = param->create.birthNum2;
         pt->timeEnd = param->create.timeEnd;
     }
-    virtual ~ccObjPartCreate0580();
+    virtual ~ccObjPartCreate0580()
+    {
+    }
     virtual int Ctrl();
 }; /* size 0x44 */
 typedef char check_size_ccObjPartCreate0580[sizeof(ccObjPartCreate0580) == 0x44 ? 1 : -1];
@@ -2949,16 +2955,4 @@ void ccSetStreamDemoThread(ccStream* ccs)
         eventExTscb->param[0] = (spointer)ccs;
         eventExTscb->param[1] = 0;
     }
-}
-
-ccEffPart0580::~ccEffPart0580()
-{
-}
-
-ccObjPartCreate0580::~ccObjPartCreate0580()
-{
-}
-
-ccObjPart0580::~ccObjPart0580()
-{
 }

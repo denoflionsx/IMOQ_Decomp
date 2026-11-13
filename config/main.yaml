@@ -510,13 +510,25 @@ segments:
   - {start: auto, type: o, name: src/source/evmng.cpp, section: .init, linker_section_order: .init}
   - {start: 0x275830, type: asm, name: source/effect.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
   - {start: auto, type: o, name: src/source/effect.cpp, section: .init, linker_section_order: .init}
-  - [0x275970, data, static_init]
+  - {start: 0x275970, type: data, name: static_init, linker_entry: false}
+  - {start: auto, type: o, name: src/system/system.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/msl/iostream.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/system/libcc3d.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/source/mother.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/source/sdmng.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/source/sndSYS.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/source/world_man.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/source/evmng.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/source/effect.cpp, section: .ctor, linker_section_order: .init}
+  - {start: 0x275994, type: pad, name: pad_275994, linker_section_order: .init}
   - {start: 0x2759a0, type: data, name: system/system.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/system/system.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275a00, type: data, name: msl/iostream.vt, linker_section_order: .vtables}
   - {start: 0x275a30, type: data, name: system/libcc3d.vt, linker_section_order: .vtables}
-  - {start: 0x275aa0, type: data, name: source/strdemo_vtables, linker_section_order: .vtables}
-  - {start: 0x275af0, type: data, name: source/area.vt, linker_section_order: .vtables}
+  - {start: 0x275aa0, type: data, name: source/strdemo.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/strdemo.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x275af0, type: data, name: source/area.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/area.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275b10, type: data, name: source/area01.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/area01.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275b30, type: data, name: source/area02.vt, linker_section_order: .vtables, linker_entry: false}
@@ -573,7 +585,6 @@ segments:
   - {start: auto, type: o, name: src/source/fellow17.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275f90, type: data, name: source/town01.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/town01.cpp, section: .vtables, linker_section_order: .vtables}
-  - {start: 0x275fc0, type: data, name: source/town01.ROOTTOWN.vt, linker_section_order: .vtables}
   - {start: 0x275ff0, type: data, name: source/town02.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/town02.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x276020, type: data, name: source/town03.vt, linker_section_order: .vtables, linker_entry: false}
@@ -683,7 +694,8 @@ segments:
   - {start: auto, type: o, name: src/source/kyviaCore.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x277570, type: data, name: source/kyviaGomora.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/kyviaGomora.cpp, section: .vtables, linker_section_order: .vtables}
-  - {start: 0x277610, type: data, name: source/effect2.vt, linker_section_order: .vtables}
+  - {start: 0x277610, type: data, name: source/effect2.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/effect2.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x277a10, type: data, name: source/merchan.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/merchan.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x277a20, type: data, name: source/rtownnpc.vt, linker_section_order: .vtables, linker_entry: false}
@@ -696,7 +708,8 @@ segments:
   - {start: auto, type: o, name: src/source/player.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x277a60, type: data, name: source/spc.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/spc.cpp, section: .vtables, linker_section_order: .vtables}
-  - {start: 0x277a70, type: data, name: source/DataControl.vt, linker_section_order: .vtables}
+  - {start: 0x277a70, type: data, name: source/DataControl.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/DataControl.cpp, section: .vtables, linker_section_order: .vtables}
   - [0x277af0, sdata, linker_data]
   - [0x277b00, .sdata, system/system]
   - [0x277b18, .sdata, system/libcc3d]
@@ -844,8 +857,7 @@ segments:
   - {start: 0x278880, type: .sbss, vram: 0x3789d0, name: source/dtmenu}
   - {start: 0x278880, type: .sbss, vram: 0x3789d4, name: source/sdmng}
   - {start: 0x278880, type: .sbss, vram: 0x3789dc, name: source/sndlib}
-  - {start: 0x278880, type: sbss, vram: 0x3789ec, name: sndSYS_sbss}
-  - {start: 0x278880, type: .sbss, vram: 0x378a10, name: source/sndSYS}
+  - {start: 0x278880, type: .sbss, vram: 0x3789ec, name: source/sndSYS}
   - {start: 0x278880, type: .sbss, vram: 0x378a54, name: source/strdemo}
   - {start: 0x278880, type: .sbss, vram: 0x378a68, name: source/stream}
   - {start: 0x278880, type: .sbss, vram: 0x378a78, name: source/loaddisp}
@@ -981,7 +993,8 @@ segments:
   - {start: 0x278880, type: sbss, vram: 0x378e18, name: source/NameEntry, linker_entry: false}
   - {start: 0x278880, type: o, vram: 0x378e1c, name: src/source/toppage.cpp, section: .sbss, linker_section_order: .sbss}
   - {start: 0x278880, type: sbss, vram: 0x378e1c, name: source/toppage, linker_entry: false}
-  - {start: 0x278880, type: bss, vram: 0x378e80, name: source/crt0, align: 0x80}
+  - {start: 0x278880, type: o, vram: 0x378e80, name: src/source/crt0.s, section: .bss, linker_section_order: .bss}
+  - {start: 0x278880, type: bss, vram: 0x378e80, name: source/crt0, align: 0x80, linker_entry: false}
   - {start: 0x278880, type: .bss, vram: 0x378fd0, name: system/system}
   - {start: 0x278880, type: .bss, vram: 0x379bc0, name: mw/runtime}
   - {start: 0x278880, type: .bss, vram: 0x379c00, name: sdk/libmpeg/_motionComp0}
@@ -1010,7 +1023,7 @@ segments:
   - {start: 0x278880, type: .bss, vram: 0x383ce0, name: source/camera}
   - {start: 0x278880, type: .bss, vram: 0x383ec0, name: source/filelib}
   - {start: 0x278880, type: .bss, vram: 0x387000, name: source/mcard}
-  - {start: 0x278880, type: bss, vram: 0x387600, name: source/sdmng}
+  - {start: 0x278880, type: .bss, vram: 0x387600, name: source/sdmng}
   - {start: 0x278880, type: .bss, vram: 0x387a00, name: source/sndlib}
   - {start: 0x278880, type: .bss, vram: 0x387a40, name: source/sndSYS}
   - {start: 0x278880, type: .bss, vram: 0x387f00, name: source/strdemo}

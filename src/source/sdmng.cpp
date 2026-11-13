@@ -20,8 +20,8 @@ ccSaveData* saveData;
 extern ccSpcParamData charTbl[];
 class ccEvMsgData;
 extern ccEvMsgData** spcMsgTbl[];
-extern char ccsNameList[18][32];
-extern char spcNameList[17][24];
+static char ccsNameList[18][32];
+static char spcNameList[17][24];
 extern int volumeNum;
 
 class ccTradeList {

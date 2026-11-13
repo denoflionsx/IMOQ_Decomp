@@ -31,11 +31,21 @@ public:
     ~EVENTAREA();
     void SetCenter(float x, float y);
     void AddCenter(float x, float y);
-    virtual void Draw();
-    virtual void DrawBG();
-    virtual void DrawObj();
-    virtual void DrawObj2();
-    virtual void DrawFloor();
+    virtual void Draw()
+    {
+    }
+    virtual void DrawBG()
+    {
+    }
+    virtual void DrawObj()
+    {
+    }
+    virtual void DrawObj2()
+    {
+    }
+    virtual void DrawFloor()
+    {
+    }
     /* 0x1C0: vtable pointer */
 }; /* size 0x1c4 */
 typedef char check_size_EVENTAREA[sizeof(EVENTAREA) == 0x1c4 ? 1 : -1];

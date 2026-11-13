@@ -498,9 +498,9 @@ def target_layout(target, basename, entries, linked):
             # The initializer table is 16-byte aligned.
             body += [f'_{target}_init_start = .;'] if overlay else ['. = ALIGN(0x10);', '__static_init = .;']
         if target == 'main' and entry.section_order_type == '.sdata' and '.sdata' not in boundaries:
-            # Small data starts 0x8000 below GP, after the empty exception table.
+            # Small data starts 16-aligned, 0x8000 below GP, after the empty exception table.
             boundaries.add('.sdata')
-            body += ['_gp = . + 0x8000;', '__exception_table_start__ = .;', '__overlay_info = .;']
+            body += ['. = ALIGN(0x10);', '_gp = . + 0x8000;', '__exception_table_start__ = .;', '__overlay_info = .;']
         body.extend(f'{flat_name(obj)} ({section})' for section in selector.split())
         if ctor_entries and entry is ctor_entries[-1]:
             body.append(f'_{target}_static_init_end = .;' if overlay else '__static_init_end = .;')

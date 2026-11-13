@@ -75,3 +75,11 @@ glabel _root
     syscall
 endlabel _root
 .balign 16
+
+/* Program arguments from the loader; SetupThread receives this block. */
+.section .bss
+.balign 128
+
+dlabel _args
+    .space 0x150
+enddlabel _args

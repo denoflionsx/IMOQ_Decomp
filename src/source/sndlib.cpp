@@ -137,7 +137,7 @@ public:
     /* 0x10 */ char fName[48];
 }; /* size 0x40 */
 
-static VOICE_BANK vBank;
+static VOICE_BANK vBank __attribute__((aligned(64)));
 extern VOICE_DATA bgmWavTbl[];
 
 class ROOTTOWN01;

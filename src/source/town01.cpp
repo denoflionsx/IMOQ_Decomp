@@ -793,23 +793,3 @@ void ROOTTOWN01::Draw()
         }
     }
 }
-
-void ROOTTOWN::DrawBG()
-{
-}
-
-void ROOTTOWN::DrawObj(float*)
-{
-}
-
-void ROOTTOWN::DrawObj2(float*)
-{
-}
-
-void ROOTTOWN::DrawFloor(float*)
-{
-}
-
-void ROOTTOWN::DrawMap()
-{
-}
