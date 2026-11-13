@@ -17,7 +17,6 @@
 #include "source/camera.h"
 #include "source/gamectrl.h"
 #include "system/libcc3d.h"
-#include "system/libcc3d_clump.h"
 #include "system/libccs.h"
 #include "system/fade.h"
 #include "system/libccs2.h"

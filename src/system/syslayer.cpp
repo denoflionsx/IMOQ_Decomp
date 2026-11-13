@@ -1,9 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\syslayer.cpp"
 #include "system/libcc3d.h"
-#include "system/libcc3d_tex.h"
 #include "system/sysdl.h"
 #include "system/syslayer.h"
-#include "system/syslayer_ctor.h"
 #include "system/sysview.h"
 #include "system/sysblt.h"
 #include "system/system.h"
@@ -28,11 +26,6 @@ inline int ScaleY(ccLayer* layer, float y)
 // Horizontal wave distortion; one offset per line band
 
 // Full-screen framebuffer blend
-
-class sceGsTexflush {
-public:
-    /* 0x00 */ ulong pad00;
-}; /* size 0x8 */
 
 class ccBufferSamplingPacket0 {
 public:

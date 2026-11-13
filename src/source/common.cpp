@@ -6,6 +6,7 @@
 #include "math.h"
 #include "source/calc.h"
 #include "source/common.h"
+#include "source/spc.h"
 #include "source/ccSaveData.h"
 #include "source/enetable.h"
 #include "source/enemy.h"
@@ -38,15 +39,6 @@ public:
 }; /* size 0x70 */
 
 static ccStoreCondition storeCondition[18];
-
-class ccLevelUpTbl {
-public:
-    /* 0x00 */ short maxHP;
-    /* 0x02 */ short maxSP;
-    /* 0x04 */ ccBattleAbility battleAbility;
-    /* 0x14 */ ccAttribute attribute;
-    /* 0x20 */ ccTolerance tolerance;
-}; /* size 0x24 */
 
 extern ccLevelUpTbl LevelUpParamTbl[];
 

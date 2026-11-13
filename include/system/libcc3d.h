@@ -2,48 +2,51 @@
 #ifndef LIBCC3D_H
 #define LIBCC3D_H
 
-#include "system/renderstate.h"
-
-class ccClutChunk;
-class ccMaterialChunk;
-class ccMaterialChunk;
-#include "libvu0.h"
 #include "libgraph.h"
-
-class ccVertexMinMum;
+#include "libvu0.h"
+#include "system/libhit.h"
+#include "system/renderstate.h"
+#include "system/syshelper.h"
 
 class _sceDmaTag;
+class ccBbox;
+class ccBltData;
+class ccBltGrpChunk;
+class ccBltGrpClutList;
+class ccBltGrpTexList;
 class ccBoneData;
 class ccChunkIndex;
-class ccDummyPosChunk;
 class ccClumpChunk;
 class ccClutChunk;
-class ccMaterialChunk;
-class ccShadowModel;
-class ccSubstSearchResult;
-class ccModelChunk;
-class ccObjChunk;
-class ccModelHit;
-class ccBbox;
 class ccCoord;
 class ccDrawEnv;
+class ccDrawModelParam;
+class ccDummyPosChunk;
+class ccEffChunk;
+class ccEffUVPat;
 class ccLayer;
 class ccLight;
 class ccLightChunk;
 class ccLightGrp;
 class ccMaterial;
+class ccMaterialChunk;
 class ccMmat;
 class ccModel;
+class ccModelChunk;
 class ccModelDmaColor;
 class ccModelDmaNormal;
 class ccModelDmaST;
 class ccModelDmaVertex;
+class ccModelHit;
+class ccObjChunk;
+class ccPartChunk;
+class ccShadowModel;
 class ccShadowPacket;
-class ccTexChunk;
-class ccView;
 class ccStream;
-
-class ccDrawModelParam;
+class ccSubstSearchResult;
+class ccTexChunk;
+class ccVertexMinMum;
+class ccView;
 
 class ccModifier {
 public:
@@ -302,16 +305,13 @@ public:
     }
     void Init(ccLightChunk* c);
     void GetDirc(float* d);
-#ifdef LIBCC3D_IMPL
     ccDistantLight(ccLightChunk* c)
         : ccLight(c, -1)
     {
         Init(c);
     }
     int CheckRange(ccLightSetInfo* info, float* pos);
-
     void CalcDirc();
-#endif
     void SetIntensity(float value)
     {
         intensity = value;
@@ -353,13 +353,11 @@ public:
 typedef char check_size_ccOmniLight[sizeof(ccOmniLight) == 0xd0 ? 1 : -1];
 #endif
 
-#if defined(LIBCC3D_IMPL) || defined(LIBCCS_IMPL)
 class ccLightChunk : public ccChunkBasis {
 public:
     /* 0x08 */ ccLightChunk* next;
     /* 0x0C */ signed short type;
 }; /* size 0x10 */
-#endif
 
 class ccDirectLight : public ccLight {
 public:
@@ -413,7 +411,6 @@ public:
 }; /* size 0x160 */
 
 extern float lightVector[4];
-#ifdef LIBCC3D_IMPL
 
 inline void ccDistantLight::CalcDirc()
 {
@@ -432,7 +429,7 @@ inline void ccDistantLight::CalcDirc()
         matCalcSW = 0;
     }
 }
-#endif
+
 class ccBbox {
 public:
     /* 0x00 */ sceVu0FVECTOR vertex[2];
@@ -520,36 +517,7 @@ public:
     /* 0x38 */ ccMaterial** useMatTbl;
     /* 0x3C */ ccModelHit* hit;
 
-#if defined(LIBCCS2_IMPL) && !defined(LIBCC3D_IMPL)
-    void SetHitMatrix(ccCoord* coord);
-    ccModel(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
-    {
-        Init(chunk, boneObjTbl, boneObjNum);
-    }
-    void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
-    void SetUV(int u, int v, ccMaterialChunk* check, int mask);
-    void HitEnable(int type);
-#elif !defined(LIBCC3D_IMPL)
-    ccModel(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
-    {
-        Init(chunk, boneObjTbl, boneObjNum);
-    }
-#endif
     ccModel(ccModelChunk* chunk);
-    ~ccModel();
-    void SetHitMatrix(float m[4][4]);
-    void Init(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
-    void Draw(ccDrawModelParam* param);
-    void Duplicate(unsigned int dup);
-#if !defined(LIBCCS2_IMPL) && !defined(LIBCC3D_IMPL)
-    void SetUV(int u, int v, ccMaterialChunk* check, int mask);
-#endif
-#if !defined(LIBCCS2_IMPL) && !defined(LIBCC3D_IMPL)
-    void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
-    void ChangeTex(ccTexChunk* texChunk, ccTexChunk* check);
-#endif
-#ifdef LIBCC3D_IMPL
-    // FAKEMATCH: visibility guard
     ccModel(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
     {
         Init(chunk, boneObjTbl, boneObjNum);
@@ -558,22 +526,24 @@ public:
     {
         Copy(orig);
     }
+    ~ccModel();
+    void Init(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
     void Copy(const ccModel& orig);
+    void Draw(ccDrawModelParam* param);
+    void DrawBoneType(ccDrawModelParam* param);
+    void Duplicate(unsigned int dup);
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
+    void ChangeClut(ccClutChunk* clutChunk, ccMaterialChunk* check);
     void ChangeTex(ccTexChunk* texChunk, ccTexChunk* check);
+    void ChangeTex(ccTexChunk* texChunk, ccMaterialChunk* check);
     void SetUV(int u, int v, ccMaterialChunk* check, int mask);
     void SetUseMaterialTbl();
-#endif
     void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
-#ifdef LIBCC3D_IMPL
-    void HitEnable(int type);
-    void SetHitMatrix(ccCoord* coord);
-    void ChangeClut(ccClutChunk* clutChunk, ccMaterialChunk* check);
-    void ChangeTex(ccTexChunk* texChunk, ccMaterialChunk* check);
     void SetBoneObjTbl(ccCoord** boneObjTbl, unsigned int boneObjNum);
     int CheckBoundingBox(float lw[4][4]);
-    void DrawBoneType(ccDrawModelParam* param);
-#endif
+    void HitEnable(int type);
+    void SetHitMatrix(ccCoord* coord);
+    void SetHitMatrix(float m[4][4]);
 }; /* size 0x40 */
 typedef char check_size_ccModel[sizeof(ccModel) == 0x40 ? 1 : -1];
 
@@ -592,9 +562,6 @@ public:
     /* 0xA1 */ unsigned char partFlag;
     /* 0xA2 */ unsigned char dispSW;
 
-#ifndef LIBCC3D_IMPL
-    void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
-#endif
     int CheckBoundingBox();
     ~ccObj();
     void Init(ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
@@ -607,20 +574,12 @@ public:
     {
         Init(chunk, boneObjTbl, boneObjNum);
     }
-#ifndef LIBCC3D_IMPL
-    void SetModel(ccModel* model);
-#endif
-#ifdef LIBCC3D_IMPL
     ccObj(ccCoordChunk* coord, ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
     ccObj(ccObj& orig);
     void SetBoneObjTbl(ccCoord** boneObjTbl, unsigned int boneObjNum);
     void Duplicate(unsigned int dup);
     void SetModel(ccModel* model);
     void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
-#endif
-#ifndef LIBCC3D_IMPL
-    void Duplicate(unsigned int dup);
-#endif
 }; /* size 0xb0 */
 typedef char check_size_ccObj[sizeof(ccObj) == 0xb0 ? 1 : -1];
 
@@ -641,5 +600,422 @@ void ccModelDmaTag_SetNormal(_sceDmaTag* dp, unsigned int vertexNum, unsigned sh
 void ccModelDmaTag_SetColor(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaColor* colorData);
 void ccModelDmaTag_SetST(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaST* stData);
 int _ccCheckBoundingBoxEx(float vec[][4], ccView* view, float localScreen[][4], int func);
+
+// VRAM pixel position
+class ccBuffPos {
+public:
+    /* 0x00 */ signed short x;
+    /* 0x02 */ signed short y;
+}; /* size 0x4 */
+typedef char check_size_ccBuffPos[sizeof(ccBuffPos) == 0x4 ? 1 : -1];
+
+class ccClutChunkDesc {
+public:
+    /* 0x00 */ unsigned short flag;
+    /* 0x02 */ unsigned char cpsm;
+    /* 0x03 */ unsigned char psm;
+    /* 0x04 */ ccBuffPos pos;
+}; /* size 0x8 */
+typedef char check_size_ccClutChunkDesc[sizeof(ccClutChunkDesc) == 0x8 ? 1 : -1];
+
+class ccTexChunkDesc {
+public:
+    /* 0x00 */ unsigned short flag;
+    /* 0x02 */ unsigned char psm;
+    /* 0x03 */ unsigned char tw;
+    /* 0x04 */ unsigned char th;
+    /* 0x05 */ unsigned char mipmap;
+    /* 0x06 */ unsigned char aref;
+    /* 0x08 */ ccBuffPos pos[4];
+}; /* size 0x18 */
+typedef char check_size_ccTexChunkDesc[sizeof(ccTexChunkDesc) == 0x18 ? 1 : -1];
+
+class ccClutChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ sceGsTex0 tex0;
+    /* 0x10 */ ccBltData* bltData;
+    /* 0x14 */ unsigned short flag;
+    /* 0x18 */ ccClutChunk* next;
+    /* 0x1C */ ccBltGrpChunk* bltGrpChunk;
+    /* 0x20 */ unsigned short w;
+    /* 0x22 */ unsigned short h;
+    /* 0x24 */ unsigned char cpsm;
+    /* 0x25 */ unsigned char psm;
+    /* 0x26 bit 0 */ unsigned char dupBltData : 1;
+    /* 0x26 bit 1 */ unsigned char dupGrpChunk : 1;
+
+    void Init(ccChunkIndex* index, ccClutChunkDesc* desc);
+    ccClutChunk(ccChunkIndex* index, ccClutChunkDesc* desc)
+    {
+        Init(index, desc);
+    }
+    ~ccClutChunk();
+    void AddBltGrp(ccChunkIndex* index);
+    void SetBltData(ccClutChunkDesc* desc);
+    void DelBltData();
+    void SetBuffAdrs(short fx, short fy);
+}; /* size 0x28 */
+typedef char check_size_ccClutChunk[sizeof(ccClutChunk) == 0x28 ? 1 : -1];
+
+class ccClutRoll {
+public:
+    /* 0x00 */ unsigned int* data;
+    /* 0x04 */ ccClutChunk* clutChunk;
+    /* 0x08 */ signed int cnt;
+    /* 0x0C */ signed short start;
+    /* 0x0E */ signed short end;
+
+    ~ccClutRoll();
+    void ClearRollRange();
+}; /* size 0x10 */
+typedef char check_size_ccClutRoll[sizeof(ccClutRoll) == 0x10 ? 1 : -1];
+
+class ccTexChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ sceGsTex0 tex0;
+    /* 0x10 */ sceGsTex1 tex1;
+    /* 0x18 */ sceGsMiptbp1 miptbp1;
+    /* 0x20 */ sceGsClamp clamp;
+    /* 0x28 */ ccBltData* bltData;
+    /* 0x2C */ unsigned short flag;
+    /* 0x30 */ ccChunkIndex* clutIndex;
+    /* 0x34 */ ccTexChunk* next;
+    /* 0x38 */ ccBltGrpChunk* bltGrpChunk;
+    /* 0x3C */ unsigned short w;
+    /* 0x3E */ unsigned short h;
+    /* 0x40 */ unsigned char mipmap;
+    /* 0x41 */ unsigned char psm;
+    /* 0x42 */ unsigned char aref;
+    /* 0x43 */ unsigned char tw;
+    /* 0x44 */ unsigned char th;
+    /* 0x45 bit 0 */ unsigned char dupBltData : 1;
+    /* 0x45 bit 1 */ unsigned char dupGrpChunk : 1;
+
+    void Init(ccChunkIndex* index, ccChunkIndex* clutIndex, ccTexChunkDesc* desc);
+    ccTexChunk(ccChunkIndex* index, ccChunkIndex* clutIndex, ccTexChunkDesc* desc)
+    {
+        Init(index, clutIndex, desc);
+    }
+    ~ccTexChunk();
+    void AddBltGrp(ccChunkIndex* index);
+    void SetBltData(ccTexChunkDesc* desc);
+    void DelBltData();
+    void SetBuffAdrs(short* buffAdrs);
+    void SetBuffAdrs(ccBuffPos* pos);
+}; /* size 0x48 */
+typedef char check_size_ccTexChunk[sizeof(ccTexChunk) == 0x48 ? 1 : -1];
+
+class ccEffUVPat {
+public:
+    /* 0x0 */ unsigned short u;
+    /* 0x2 */ unsigned short v;
+    /* 0x4 */ unsigned short transparency;
+    /* 0x6 */ signed short pad0;
+}; /* size 0x8 */
+
+class ccEffChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ ccEffChunk* next;
+    /* 0x0C */ ccChunkIndex* texIndex;
+    /* 0x10 */ unsigned int succession;
+    /* 0x14 */ ccChunkIndex* layerIndex;
+    /* 0x18 */ unsigned short flag;
+    /* 0x1A */ signed short zoffs;
+    /* 0x1C */ unsigned short patNum;
+    /* 0x1E */ unsigned char blendType;
+    /* 0x20 */ float x0;
+    /* 0x24 */ float y0;
+    /* 0x28 */ float x1;
+    /* 0x2C */ float y1;
+    /* 0x30 */ unsigned int wh;
+    /* 0x34 */ ccEffUVPat* pat;
+}; /* size 0x38 */
+
+class ccTex {
+public:
+    /* 0x0 */ ccTexChunk* texChunk;
+    /* 0x4 */ ccClutChunk* clutChunk;
+    /* 0x8 */ unsigned int dupFlag;
+
+    // Sets texture and its CLUT
+    void Set(ccTexChunk* t);
+    // Keeps the old CLUT if the texture has none
+    void Change(ccTexChunk* t);
+}; /* size 0xc */
+typedef char check_size_ccTex[sizeof(ccTex) == 0xc ? 1 : -1];
+
+class ccMaterialChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ ccMaterialChunk* next;
+    /* 0x0C */ ccChunkIndex* texIndex;
+    /* 0x10 */ float transparency;
+    /* 0x14 */ unsigned short cropU;
+    /* 0x16 */ unsigned short cropV;
+}; /* size 0x18 */
+typedef char check_size_ccMaterialChunk[sizeof(ccMaterialChunk) == 0x18 ? 1 : -1];
+
+class ccMaterial {
+public:
+    /* 0x00 */ ccTex tex;
+    /* 0x0C */ ccMaterialChunk* chunk;
+    /* 0x10 */ float transparency;
+    /* 0x14 */ unsigned short u;
+    /* 0x16 */ unsigned short v;
+
+    void Init(ccMaterialChunk* chunk);
+    // Copy shares chunks; owns nothing
+    ccMaterial(const ccMaterial& m)
+    {
+        tex.texChunk = m.tex.texChunk;
+        tex.clutChunk = m.tex.clutChunk;
+        tex.dupFlag = 0;
+        chunk = m.chunk;
+        transparency = m.transparency;
+        u = m.u;
+        v = m.v;
+    }
+    ccMaterial(ccMaterialChunk* chunk)
+    {
+        Init(chunk);
+    }
+}; /* size 0x18 */
+typedef char check_size_ccMaterial[sizeof(ccMaterial) == 0x18 ? 1 : -1];
+
+class ccEff {
+public:
+    /* 0x00 */ float x0;
+    /* 0x04 */ float y0;
+    /* 0x08 */ float x1;
+    /* 0x0C */ float y1;
+    /* 0x10 */ sceVu0FVECTOR pos;
+    /* 0x20 */ float scaleX;
+    /* 0x24 */ float scaleY;
+    /* 0x28 */ float rotate;
+    /* 0x2C */ unsigned int color;
+    /* 0x30 */ unsigned short patNum;
+    /* 0x32 */ signed short zoffs;
+    /* 0x34 */ float transparency;
+    /* 0x38 */ ccTex tex;
+    /* 0x44 */ ccChunkIndex* index;
+    /* 0x48 */ ccEffUVPat* pat;
+    /* 0x4C */ unsigned int wh;
+    /* 0x50 */ sceGsAlpha alpha;
+    /* 0x58 */ ulong test;
+    /* 0x60 */ unsigned short flag;
+    /* 0x62 */ unsigned short prim;
+
+    ccEff(ccEffChunk* chunk, int n)
+    {
+        Init(chunk, n);
+    }
+    ccEff(class ccStream* stream, const char* name, int n);
+    void Init(ccEffChunk* chunk, int n);
+    int GetPrim()
+    {
+        return prim;
+    }
+    void SetPrim(int value)
+    {
+        prim = value;
+    }
+    void Draw(float* pos, unsigned short frame);
+    void Draw(unsigned short frame);
+    void SetRenderState(CC_RENDER_STATE_TYPE type, int value);
+    ccEff()
+    {
+    }
+    void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
+    void SetBlendType(int type);
+}; /* size 0x70 */
+typedef char check_size_ccEff[sizeof(ccEff) == 0x70 ? 1 : -1];
+
+class ccBltGrpTexList {
+public:
+    /* 0x00 */ ccBltGrpTexList* next;
+    /* 0x04 */ class ccTexChunk* texChunk;
+}; /* size 0x8 */
+
+class ccBltGrpClutList {
+public:
+    /* 0x00 */ ccBltGrpClutList* next;
+    /* 0x04 */ class ccClutChunk* clutChunk;
+}; /* size 0x8 */
+
+class ccBltGrpChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ char name[30];
+    /* 0x28 */ ccBltGrpTexList* texRoot;
+    /* 0x2C */ ccBltGrpClutList* clutRoot;
+    /* 0x30 */ ccBltGrpChunk* next;
+    /* 0x34 */ int unk34; // Unknown; needed for size 0x38
+
+    static ccBltGrpChunk* root;
+
+    ccBltGrpChunk(ccChunkIndex* index)
+    {
+        texRoot = 0;
+        clutRoot = 0;
+        name[0] = index->name[0];
+        next = root;
+        root = this;
+    }
+    int IsEmpty()
+    {
+        if (texRoot == 0 && clutRoot == 0) {
+            return 1;
+        }
+
+        return 0;
+    }
+    ~ccBltGrpChunk();
+    static ccBltGrpChunk* SearchChunk(ccChunkIndex* index);
+    void AddChunk(class ccTexChunk* chunk);
+    void AddChunk(class ccClutChunk* chunk);
+    void DelChunk(class ccTexChunk* chunk);
+    void DelChunk(class ccClutChunk* chunk);
+    void LockBlt();
+    void UnlockBlt();
+    void MakePacketLoadData(ccLayer* layer);
+}; /* size 0x38 */
+typedef char check_size_ccBltGrpChunk[sizeof(ccBltGrpChunk) == 0x38 ? 1 : -1];
+
+class ccMmatChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ ccChunkIndex* materialIndex;
+    /* 0x0C */ unsigned int vertexNum;
+    /* 0x10 */ unsigned short dmaTagSize;
+    /* 0x14 */ _sceDmaTag* dmaTagData;
+    /* 0x18 */ ccModelDmaVertex* vertexData;
+    /* 0x1C */ ccModelDmaNormal* normalData;
+    /* 0x20 */ ccModelDmaColor* colorData;
+    /* 0x24 */ ccModelDmaST* stData;
+    /* 0x28 */ ccChunkIndex** boneData;
+    /* 0x2C */ unsigned int boneNum;
+    /* 0x30 */ ccBoneData* offsetTbl;
+    /* 0x34 */ unsigned int offsetNum;
+    /* 0x38 */ ccBoneData** bone2Id;
+    /* 0x3C */ unsigned short matrixNum;
+    /* 0x40 */ void* csBoneData;
+    /* 0x44 */ unsigned int csBoneSize;
+} __attribute__((aligned(16))); /* size 0x50 */
+
+class ccModelChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ ccModelChunk* next;
+    /* 0x0C */ ccChunkIndex* hitIndex;
+    /* 0x10 */ ccBbox bbox;
+    /* 0x40 */ float vertexScale;
+    /* 0x44 */ ccChunkIndex** objIndexTbl;
+    /* 0x48 */ signed int objIndexNum;
+    /* 0x4C */ unsigned char blendType;
+    /* 0x4E */ signed short zoffs;
+    /* 0x50 */ unsigned short type;
+    /* 0x52 */ unsigned short mmatNum;
+    /* 0x60 */ ccMmatChunk mmat[0];
+}; /* size 0x60 */
+
+class ccMorphTarget {
+public:
+    /* 0x00 */ ccModel* targetModel;
+    /* 0x04 */ float rate;
+}; /* size 0x8 */
+
+class ccCamChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ ccCamChunk* next;
+}; /* size 0x10 */
+
+class ccVertexMinMum {
+public:
+    /* 0x00 */ signed int minx;
+    /* 0x04 */ signed int maxx;
+    /* 0x08 */ signed int miny;
+    /* 0x0C */ signed int maxy;
+    /* 0x10 */ signed int minz;
+    /* 0x14 */ signed int maxz;
+}; /* size 0x18 */
+
+class ccEffObj : public ccCoord {
+public:
+    /* 0x090 */ ccEff eff;
+    /* 0x100 */ ccChunkIndex* index;
+    /* 0x104 */ unsigned char partFlag;
+    /* 0x106 */ unsigned short pat;
+
+    ccEffObj(ccEffChunk* chunk)
+    {
+        Init(chunk);
+    }
+    ccEffObj(ccEffChunk* chunk, ccCoordChunk* coord);
+    void Init(ccEffChunk* chunk);
+    void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* chunk);
+    void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
+    void DrawNoAnm();
+    int Animate(int frame);
+    void StartAnm();
+    void EndAnm();
+    int CheckAnimate();
+    void SetTransparency(float t);
+}; /* size 0x110 */
+
+class ccPart : public ccCoord {
+public:
+    /* 0x90 */ ccChunkIndex* index;
+
+    ccPart(ccPartChunk* chunk)
+    {
+        Init(chunk);
+    }
+    ccPart(ccPartChunk* chunk, ccCoordChunk* coord)
+    {
+        Init(chunk);
+        index = coord->index;
+    }
+    void Init(ccPartChunk* chunk);
+}; /* size 0xa0 */
+
+class ccMorpher : public ccModifier {
+public:
+    /* 0x10 */ unsigned short targetNum;
+    /* 0x14 */ ccMorphTarget targetTbl[16];
+
+    ccMorpher()
+    {
+        type = 1;
+        targetNum = 0;
+    }
+    void SetTarget(ccModel* model, float rate, int num);
+    void SetTargetNum(int num);
+    void Modify(ccDrawModelParam* param);
+}; /* size 0x94 */
+
+inline ccClump::ccClump(ccClumpChunk* chunk)
+{
+    Init(chunk);
+}
+
+inline ccModel::ccModel(ccModelChunk* chunk)
+{
+    Init(chunk, 0, 0);
+}
+
+inline void ccModel::SetHitMatrix(float m[4][4])
+{
+    if (hit) {
+        sceVu0CopyMatrix(hit->rm, m);
+        sceVu0InversMatrix(hit->im, m);
+    }
+}
+
+inline void ccOmniLight::SetColor(unsigned int col, float rate)
+{
+    ccSetColor(color, col, rate);
+}
+
+inline ccDistantLight::ccDistantLight()
+    : ccLight(1, 0)
+{
+    Init(0);
+}
 
 #endif

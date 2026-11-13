@@ -3,7 +3,6 @@
 #include "include_asm.h"
 #include "math.h"
 #include "stdlib.h"
-#include "system/libcc3d_clump.h"
 #include "system/libccs.h"
 #include "source/menu.h"
 #include "source/mother.h"

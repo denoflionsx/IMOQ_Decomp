@@ -9,10 +9,6 @@
 
 class ccLayer;
 
-// sysmem's static allocator; the link copy exports it
-void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int flag);
-void _ccFree(void* adrs);
-
 class ccBltData;
 
 class ccBltData {
@@ -27,10 +23,12 @@ public:
     /* 0x18 */ sceGsTrxreg trxreg;
     /* 0x20 */ unsigned char dupFlag;
 
-#ifdef LIBCC3D_IMPL
-    // libcc3d was built with an older ccBltData
     ccBltData()
     {
+    }
+    ccBltData(unsigned char type, unsigned char psm, unsigned short w, unsigned short h)
+    {
+        Init(type, psm, w, h);
     }
     ~ccBltData()
     {
@@ -38,7 +36,6 @@ public:
             ccFree(dataAdrs);
         }
     }
-
     void SetBuffAdrs(short adrs)
     {
         bitbltbuf.DBP = bitbltbuf.SBP = adrs;
@@ -56,22 +53,6 @@ public:
             MakePacketLoadDataSub(layer, tag);
         }
     }
-#else
-    ccBltData(unsigned char type, unsigned char psm, unsigned short w, unsigned short h)
-    {
-        Init(type, psm, w, h);
-    }
-    ~ccBltData()
-    {
-        if (dupFlag) {
-            _ccFree(dataAdrs);
-        }
-    }
-    static void operator delete(void* p)
-    {
-        _ccFree(p);
-    }
-#endif
     void Init(unsigned char type, unsigned char psm, unsigned short w, unsigned short h);
     void MakePacketLoadDataSub(ccLayer* layer, int num, _sceDmaTag* tag);
     void MakePacketLoadDataSub(ccLayer* layer, _sceDmaTag* tag);
@@ -87,10 +68,6 @@ public:
 
     ccBltGrp();
     ~ccBltGrp();
-    static void operator delete(void* p)
-    {
-        _ccFree(p);
-    }
     void SetBuffAdrs(short adrs);
     void AddBltInfo(ccBltData* blt);
     void AddLoadImageDL(ccLayer* layer);

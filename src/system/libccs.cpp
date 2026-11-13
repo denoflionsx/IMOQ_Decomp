@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\libccs.cpp"
-#define LIBCCS_IMPL
 
 #include "cchalt.h"
 #include "include_asm.h"
@@ -9,9 +8,6 @@
 #include "system/anmctrl.h"
 #include "system/font.h"
 #include "system/libcc3d.h"
-#include "system/libcc3d_clump.h"
-#include "system/libcc3d_eff.h"
-#include "system/libcc3d_tex.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/ringbuff.h"
@@ -20,7 +16,6 @@
 #include "system/sysview.h"
 #include "system/thread.h"
 #include "system/syslayer.h"
-#include "system/syslayer_ctor.h"
 #include "system/sysmem.h"
 
 #pragma optimization_level 4
@@ -30,124 +25,13 @@ class ccBoneData;
 class ccModelDmaNormal;
 class HIT_MODEL;
 
-class ccMmatChunk : public ccChunkBasis {
-public:
-    /* 0x08 */ ccChunkIndex* materialIndex;
-    /* 0x0C */ unsigned int vertexNum;
-    /* 0x10 */ unsigned short dmaTagSize;
-    /* 0x14 */ _sceDmaTag* dmaTagData;
-    /* 0x18 */ ccModelDmaVertex* vertexData;
-    /* 0x1C */ ccModelDmaNormal* normalData;
-    /* 0x20 */ ccModelDmaColor* colorData;
-    /* 0x24 */ ccModelDmaST* stData;
-    /* 0x28 */ ccChunkIndex** boneData;
-    /* 0x2C */ unsigned int boneNum;
-    /* 0x30 */ ccBoneData* offsetTbl;
-    /* 0x34 */ unsigned int offsetNum;
-    /* 0x38 */ ccBoneData** bone2Id;
-    /* 0x3C */ unsigned short matrixNum;
-    /* 0x40 */ void* csBoneData;
-    /* 0x44 */ unsigned int csBoneSize;
-} __attribute__((aligned(16))); /* size 0x50 */
-
-class ccModelChunk : public ccChunkBasis {
-public:
-    /* 0x08 */ ccModelChunk* next;
-    /* 0x0C */ ccChunkIndex* hitIndex;
-    /* 0x10 */ ccBbox bbox;
-    /* 0x40 */ float vertexScale;
-    /* 0x44 */ ccChunkIndex** objIndexTbl;
-    /* 0x48 */ signed int objIndexNum;
-    /* 0x4C */ unsigned char blendType;
-    /* 0x4E */ signed short zoffs;
-    /* 0x50 */ unsigned short type;
-    /* 0x52 */ unsigned short mmatNum;
-    /* 0x60 */ ccMmatChunk mmat[0];
-}; /* size 0x60 */
-
 ccStream* ccscRoot;
 
 extern void (*funcDefaultNoteProcess)(ccAnmNote*);
 extern float ccDefAmbientColor[4];
 extern ccCam defaultCamera;
 
-class ccAnmIndex {
-public:
-    /* 0x00 */ void* work;
-    /* 0x04 */ void* subst;
-    /* 0x08 */ unsigned short ccstag;
-    /* 0x0A */ unsigned char flag;
-}; /* size 0xc */
-
-class ccEffObj : public ccCoord {
-public:
-    /* 0x090 */ ccEff eff;
-    /* 0x100 */ ccChunkIndex* index;
-    /* 0x104 */ unsigned char partFlag;
-    /* 0x106 */ unsigned short pat;
-
-    void DrawNoAnm();
-    void EndAnm();
-}; /* size 0x110 */
-
 class ccDrawModelParam;
-
-class ccMorphTarget {
-public:
-    /* 0x00 */ ccModel* targetModel;
-    /* 0x04 */ float rate;
-}; /* size 0x8 */
-
-class ccMorpher : public ccModifier {
-public:
-    /* 0x10 */ unsigned short targetNum;
-    /* 0x14 */ ccMorphTarget targetTbl[16];
-
-    ccMorpher()
-    {
-        type = 1;
-        targetNum = 0;
-    }
-    void Modify(ccDrawModelParam* param);
-}; /* size 0x94 */
-
-class ccAnmModifyMat {
-public:
-    /* 0x00 */ ccMaterial** substTbl;
-    /* 0x04 */ signed short substNum;
-    /* 0x08 */ char (*name)[30];
-}; /* size 0xC */
-
-class ccAnmModifyMatAll {
-public:
-    /* 0x00 */ ccMaterial** substTbl;
-    /* 0x04 */ short modifyMatNum;
-    /* 0x06 */ short matNum;
-    /* 0x08 */ ccAnmModifyMat modifyMatTbl[0];
-}; /* size 0x8 */
-
-class ccEffChunk : public ccChunkBasis {
-public:
-    /* 0x08 */ ccEffChunk* next;
-    /* 0x0C */ ccChunkIndex* texIndex;
-    /* 0x10 */ unsigned int succession;
-    /* 0x14 */ ccChunkIndex* layerIndex;
-}; /* size 0x18 */
-
-class ccStreamShadow : public ccShadowPacket {
-public:
-    /* 0x160 */ sceVu0FVECTOR dirc;
-    /* 0x170 */ float length;
-    /* 0x174 */ float alpha;
-
-    ccStreamShadow(ccShadowChunk* chunk, ccView* view)
-        : ccShadowPacket(chunk, view)
-    {
-        alpha = 0.0f;
-        length = chunk->length;
-        __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(dirc));
-    }
-}; /* size 0x180 */
 
 class ccStreamDrawObj {
 public:
@@ -189,20 +73,6 @@ public:
     }
 }; /* size 0xc */
 
-class ccStreamDrawLayerList {
-public:
-    /* 0x00 */ ccStreamDrawLayer* root;
-
-    ccStreamDrawLayerList()
-    {
-        root = 0;
-    }
-
-    ~ccStreamDrawLayerList();
-    void Draw();
-    void SetTransparency(float t);
-}; /* size 0x4 */
-
 // Derived world transparency waits for the next recalculation
 inline void ccCoord::SetTransparency(float t)
 {
@@ -216,31 +86,6 @@ inline void ccCoord::SetTransparency(float t)
         worldtp = t;
     }
 }
-
-class ccBboxChunk : public ccChunkBasis {
-public:
-    /* 0x08 */ ccBboxChunk* next;
-    /* 0x0C */ ccChunkIndex* modelIndex;
-    /* 0x10 */ ccBbox bbox;
-}; /* size 0x40 */
-
-class ccHitChunk : public ccChunkBasis {
-public:
-    /* 0x08 */ ccHitChunk* next;
-    /* 0x0C */ ccChunkIndex* modelIndex;
-    /* 0x10 */ HIT_MODEL* hitModel;
-}; /* size 0x14 */
-
-class ccLayerChunkTbl {
-public:
-    /* 0x00 */ unsigned short chunkNum;
-    /* 0x02 */ unsigned short layerChunkNum;
-    /* 0x04 */ unsigned short shadowChunkNum;
-    /* 0x08 */ ccShadowChunk* defaultShadowChunk;
-    /* 0x0C */ ccLayerChunk* defaultLayerChunk;
-
-    ~ccLayerChunkTbl();
-}; /* size 0x10 */
 
 ccStreamReader::ccStreamReader()
 {
@@ -938,13 +783,6 @@ static void ConvALCNum_ModelVertex(ccStreamReader* readPtr, unsigned char*& data
         dataPtr = (unsigned char*)(((upointer)dataPtr + 3) & ~3);
     }
 }
-
-class ccAnmMatCtrl : public ccAnmCtrl {
-public:
-    /* 0x04 */ ccAnmMatCtrlFlag flag;
-    /* 0x08 */ void* upos;
-    /* 0x0C */ void* vpos;
-}; /* size 0x10 */
 
 static void ConvALCNum_FsetMatCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned int frameMax)
 {

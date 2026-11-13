@@ -23,7 +23,6 @@ static char* STR_STR_LOCK = "#YClear the game#W\0for #YVol.\0#W movies.\0Watch m
 #include "system/libccs.h"
 #include "system/sprite.h"
 #include "system/syslayer.h"
-#include "system/syslayer_ctor.h"
 #include "system/sysview.h"
 #include "system/system.h"
 #include "system/thread.h"

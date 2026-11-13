@@ -17,14 +17,6 @@
 class ccChunkIndex;
 class ccBltGrpChunk;
 
-// Whole GS registers; no field is read here
-struct sceGsTexflush {
-    ulong v;
-};
-struct sceGsMiptbp1 {
-    ulong v;
-};
-
 class ccSpriteTex {
 public:
     /* 0x00 */ _sceDmaTag nextTag;
@@ -45,45 +37,6 @@ public:
     /* 0x88 */ slong alpha1addr;
 }; /* size 0x90 */
 typedef char check_size_ccSpriteTex[sizeof(ccSpriteTex) == 0x90 ? 1 : -1];
-
-class ccTexChunk : public ccChunkBasis {
-public:
-    /* 0x08 */ sceGsTex0 tex0;
-    /* 0x10 */ sceGsTex1 tex1;
-    /* 0x18 */ sceGsMiptbp1 miptbp1;
-    /* 0x20 */ sceGsClamp clamp;
-    /* 0x28 */ ccBltData* bltData;
-    /* 0x2C */ unsigned short flag;
-    /* 0x30 */ ccChunkIndex* clutIndex;
-    /* 0x34 */ ccTexChunk* next;
-    /* 0x38 */ ccBltGrpChunk* bltGrpChunk;
-    /* 0x3C */ unsigned short w;
-    /* 0x3E */ unsigned short h;
-    /* 0x40 */ unsigned char mipmap;
-    /* 0x41 */ unsigned char psm;
-    /* 0x42 */ unsigned char aref;
-    /* 0x43 */ unsigned char tw;
-    /* 0x44 */ unsigned char th;
-    /* 0x45 */ unsigned char dupBltData : 1;
-    /* 0x45 */ unsigned char dupGrpChunk : 1;
-}; /* size 0x48 */
-typedef char check_size_ccTexChunk[sizeof(ccTexChunk) == 0x48 ? 1 : -1];
-
-class ccClutChunk : public ccChunkBasis {
-public:
-    /* 0x08 */ sceGsTex0 tex0;
-    /* 0x10 */ ccBltData* bltData;
-    /* 0x14 */ unsigned short flag;
-    /* 0x18 */ ccClutChunk* next;
-    /* 0x1C */ ccBltGrpChunk* bltGrpChunk;
-    /* 0x20 */ unsigned short w;
-    /* 0x22 */ unsigned short h;
-    /* 0x24 */ unsigned char cpsm;
-    /* 0x25 */ unsigned char psm;
-    /* 0x26 */ unsigned char dupBltData : 1;
-    /* 0x26 */ unsigned char dupGrpChunk : 1;
-}; /* size 0x28 */
-typedef char check_size_ccClutChunk[sizeof(ccClutChunk) == 0x28 ? 1 : -1];
 
 extern ulong alphaBlendTbl[];
 extern ccSprite* fontTex;

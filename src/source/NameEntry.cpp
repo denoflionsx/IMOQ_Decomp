@@ -10,19 +10,7 @@
 #include "system/system.h"
 #include "system/font.h"
 #include "system/syslayer.h"
-#include "system/syslayer_ctor.h"
 #include "source/menuwin.h"
-
-class ccFacePanel {
-public:
-    /* 0x0 */ ccSprite* face;
-    /* 0x4 */ ccMenuWindow* win;
-    /* 0x8 */ ccKanji* kanji;
-
-    ccFacePanel(ccLayer* layer);
-    ~ccFacePanel();
-    void Draw(float x, float y, int alpha);
-}; /* size 0xC */
 
 extern unsigned int hdSynPortVol[];
 extern ccSprite* menuWin;

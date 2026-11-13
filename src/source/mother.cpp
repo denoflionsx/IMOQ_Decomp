@@ -28,7 +28,6 @@ int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 
 #include "system/font.h"
 #include "system/libcc3d.h"
 #include "system/syslayer.h"
-#include "system/syslayer_ctor.h"
 #include "system/system.h"
 #include "system/thread.h"
 

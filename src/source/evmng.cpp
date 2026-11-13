@@ -22,7 +22,7 @@
 #include "source/camera.h"
 #include "system/thread.h"
 #include "system/system.h"
-#include "system/syslayer_ctor.h"
+#include "system/syslayer.h"
 #include "system/sprite.h"
 #include "system/font.h"
 #include "system/libccs.h"
@@ -42,61 +42,11 @@
 #include "source/gamectrl.h"
 #include "source/sndlib.h"
 #include "source/personal.h"
+#include "source/merchan.h"
+#include "source/rtownnpc.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
-class ccMerchan : public ccGimmick {
-public:
-    /* 0x1E0 */ sceVu0FVECTOR defaultDirc;
-    /* 0x1F0 */ int npcID;
-    /* 0x1F4 */ int actNum;
-    /* 0x1F8 */ int actProcess;
-    /* 0x1FC */ int anmOld;
-    /* 0x200 */ signed short bodyHitFlag;
-    /* 0x202 */ signed short bodyHitCnt;
-    /* 0x204 */ char** anmTbl;
-    /* 0x208 */ float transrate;
-}; /* size 0x210 */
-typedef char check_size_ccMerchan[sizeof(ccMerchan) == 0x210 ? 1 : -1];
-
-class ccRtownPC : public ccGimmick {
-public:
-    /* 0x1E0 */ unsigned char thinkMode;
-    /* 0x1F0 */ ccNavi navi;
-    /* 0x260 */ sceVu0FVECTOR nextPos;
-    /* 0x270 */ sceVu0FVECTOR oldPos;
-    /* 0x280 */ sceVu0FVECTOR evNextPos;
-    /* 0x290 */ ccRtpcGroup chatGp;
-    /* 0x294 */ float transrate;
-    /* 0x298 */ float merchanDeg;
-    /* 0x29C */ int npcNum;
-    /* 0x2A0 */ int ccsType;
-    /* 0x2A4 */ short actNum;
-    /* 0x2A6 */ short actProcess;
-    /* 0x2A8 */ short evActNum;
-    /* 0x2AA */ short evActProcess;
-    /* 0x2AC */ int actCnt;
-    /* 0x2B0 */ short bodyHitFlag;
-    /* 0x2B2 */ short bodyHitCnt;
-    /* 0x2B4 */ short posCnt;
-    /* 0x2B6 */ short changeRouteCnt;
-    /* 0x2B8 */ short chatCnt;
-    /* 0x2BA */ short shopNum;
-    /* 0x2BC */ float dist;
-    /* 0x2C0 */ float walkSpd;
-    /* 0x2C4 */ char markPos[4];
-    /* 0x2C8 */ char targetNum;
-    /* 0x2C9 */ char targetNumOld;
-    /* 0x2CA */ char targetNumStart;
-    /* 0x2CC */ char** anmTbl;
-    /* 0x2D0 */ unsigned char thinkType;
-    /* 0x2D1 */ unsigned char changeRouteFlag;
-    /* 0x2D4 */ ccObj* objHandL;
-    /* 0x2D8 */ ccObj* objHandR;
-    /* 0x2DC */ ccModel* weaponL;
-    /* 0x2E0 */ ccModel* weaponR;
-    /* 0x2E4 */ ccStream* ccsWeapon;
-}; /* size 0x2f0 */
 #ifdef __MWERKS__
 typedef char check_size_ccRtownPC[sizeof(ccRtownPC) == 0x2f0 ? 1 : -1];
 #endif
@@ -568,12 +518,6 @@ public:
     signed short count;
 };
 
-class ccEvTbl {
-public:
-    signed short* tbl;
-    char* str;
-};
-
 extern ccEvTbl* eventTbl[10];
 
 ccMessage* ccMsg;
@@ -708,11 +652,6 @@ static inline void SetStrFlag(ccSaveData* data, int id)
 static inline void SetExternFlag(ccDtMenu* menu, int flag)
 {
     menu->externFlag = flag;
-}
-
-inline ccCharBaseParam* ccChar::GetBaseParam()
-{
-    return base;
 }
 
 static inline void SetAffectColor(ccChar* ch, unsigned int color, int rate)

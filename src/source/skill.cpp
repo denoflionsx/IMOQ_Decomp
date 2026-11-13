@@ -1630,11 +1630,6 @@ static inline void CopyCharPosP(float* d, ccChar* c)
     sceVu0CopyVector(d, c->posP);
 }
 
-inline ccCharBaseParam* ccChar::GetBaseParam()
-{
-    return base;
-}
-
 int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item, int successFlag)
 {
     struct S {

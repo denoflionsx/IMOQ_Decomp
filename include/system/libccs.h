@@ -2,6 +2,10 @@
 #ifndef LIBCCS_H
 #define LIBCCS_H
 
+#include "system/libcc3d.h"
+#include "system/shadow.h"
+#include "system/syshelper.h"
+
 class ccChunkBasis;
 
 class ccAnm;
@@ -24,6 +28,7 @@ class ccEffChunk;
 class ccExtObjChunk;
 class ccHitChunk;
 class ccLayer;
+class ccLayerChunk;
 class ccLayerChunkTbl;
 class ccLightChunk;
 class ccMaterialChunk;
@@ -31,6 +36,7 @@ class ccModelChunk;
 class ccObj;
 class ccObjChunk;
 class ccPartChunk;
+class ccStreamDrawLayer;
 class ccStreamDrawLayerList;
 class ccStreamReader;
 class ccStreamShadow;
@@ -44,6 +50,92 @@ public:
     /* 0x00 */ float mat[4][4] __attribute__((aligned(16)));
     /* 0x40 */ float spd;
 }; /* size 0x50 */
+
+class ccAnmIndex {
+public:
+    /* 0x00 */ void* work;
+    /* 0x04 */ void* subst;
+    /* 0x08 */ unsigned short ccstag;
+    /* 0x0A */ unsigned char flag;
+}; /* size 0xc */
+
+class ccAnmModifyMat {
+public:
+    /* 0x00 */ ccMaterial** substTbl;
+    /* 0x04 */ signed short substNum;
+    /* 0x08 */ char (*name)[30];
+}; /* size 0xC */
+
+class ccAnmModifyMatAll {
+public:
+    /* 0x00 */ ccMaterial** substTbl;
+    /* 0x04 */ short modifyMatNum;
+    /* 0x06 */ short matNum;
+    /* 0x08 */ ccAnmModifyMat modifyMatTbl[0];
+}; /* size 0x8 */
+
+class ccBboxChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ ccBboxChunk* next;
+    /* 0x0C */ ccChunkIndex* modelIndex;
+    /* 0x10 */ ccBbox bbox;
+}; /* size 0x40 */
+
+class ccHitChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ ccHitChunk* next;
+    /* 0x0C */ ccChunkIndex* modelIndex;
+    /* 0x10 */ HIT_MODEL* hitModel;
+}; /* size 0x14 */
+
+class ccLayerChunkTbl {
+public:
+    /* 0x00 */ unsigned short chunkNum;
+    /* 0x02 */ unsigned short layerChunkNum;
+    /* 0x04 */ unsigned short shadowChunkNum;
+    /* 0x08 */ ccShadowChunk* defaultShadowChunk;
+    /* 0x0C */ ccLayerChunk* defaultLayerChunk;
+
+    ccLayerChunkTbl(unsigned int lnum, unsigned int snum)
+    {
+        chunkNum = lnum + snum;
+        layerChunkNum = lnum;
+        shadowChunkNum = snum;
+        defaultLayerChunk = 0;
+        defaultShadowChunk = 0;
+    }
+
+    ~ccLayerChunkTbl();
+}; /* size 0x10 */
+
+class ccStreamDrawLayerList {
+public:
+    /* 0x00 */ ccStreamDrawLayer* root;
+
+    ccStreamDrawLayerList()
+    {
+        root = 0;
+    }
+
+    ~ccStreamDrawLayerList();
+    void Draw();
+    void SetTransparency(float t);
+}; /* size 0x4 */
+
+class ccStreamShadow : public ccShadowPacket {
+public:
+    /* 0x160 */ sceVu0FVECTOR dirc;
+    /* 0x170 */ float length;
+    /* 0x174 */ float alpha;
+
+    ccStreamShadow(ccShadowChunk* chunk, ccView* view)
+        : ccShadowPacket(chunk, view)
+    {
+        alpha = 0.0f;
+        length = chunk->length;
+        __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(dirc));
+    }
+}; /* size 0x180 */
 
 class ccStream {
 public:
@@ -120,18 +212,8 @@ public:
     void InitScene(ccLayer* layer, ccDrawEnv* env);
     ccTscb* PlayScene(unsigned int pri, void* func, unsigned int flag);
     static ccStream* GetCCSAdrs(const char* name);
-#ifndef LIBCCS_IMPL
-    static ccStream* GetCCSAdrsNE(const char* name);
-#endif
-#ifndef LIBCCS_IMPL
-    static ccStream* GetCCSAdrs(ccStream* check);
-#endif
-#ifndef LIBCCS_IMPL
-    void GetChunkAdrs(const char* name, ccChunkSearchResult* result);
-#endif
     ccChunkBasis* GetChunkAdrsF(const char* name, int f);
     void* GetSubstAdrsF(const char* name, int f);
-#ifdef LIBCCS_IMPL
     void Init(ccStreamReader* reader);
     static ccStream* GetCCSAdrsNE(const char* name);
     static ccStream* GetCCSAdrs(ccStream* check);
@@ -160,7 +242,6 @@ public:
     void PrtDebugStatus(int lx, int ly);
     void MakeAnimeIndex(ccAnmChunk* anmChunk);
     void DecodeFrameSection();
-#endif
     void Decode_Setup();
     void Decode_FBPage();
     void Decode_FBRect();
@@ -207,5 +288,20 @@ public:
     void DecodeF_ModelNormal();
 }; /* size 0x190 */
 typedef char check_size_ccStream[sizeof(ccStream) == 0x190 ? 1 : -1];
+
+inline ccClump::ccClump(ccStream* ccsc, const char* name)
+{
+    Init(static_cast<ccClumpChunk*>(ccsc->GetChunkAdrsF(name, 0)));
+}
+
+inline ccObj::ccObj(ccStream* ccsc, const char* name)
+{
+    Init((ccObjChunk*)ccsc->GetChunkAdrsF(name, 0), 0, 0);
+}
+
+inline ccEff::ccEff(ccStream* stream, const char* name, int n)
+{
+    Init((ccEffChunk*)stream->GetChunkAdrsF(name, 0), n);
+}
 
 #endif

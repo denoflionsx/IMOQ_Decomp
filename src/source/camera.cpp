@@ -105,9 +105,7 @@ void ccThCamera(void* data)
 
 void ccThCameraDelete(void*)
 {
-    if (tcam.cptr) {
-        delete tcam.cptr;
-    }
+    delete tcam.cptr;
 }
 
 #pragma global_optimizer off

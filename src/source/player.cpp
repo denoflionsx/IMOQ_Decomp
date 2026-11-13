@@ -21,7 +21,7 @@
 #include "stdlib.h"
 #include "string.h"
 #include "source/ccSaveData.h"
-#include "system/libcc3d_clump.h"
+#include "system/libcc3d.h"
 #include "source/spc.h"
 #include "source/common.h"
 #include "source/effect.h"
@@ -106,11 +106,6 @@ typedef void (*ccPlayerNoteFunc)(ccAnmNote*);
 inline ccPlayerNoteFunc& NoteFunc(ccAnm* a)
 {
     return a->funcNoteProcess;
-}
-
-inline ccCharBaseParam* ccChar::GetBaseParam()
-{
-    return base;
 }
 
 void ccThPlayer(void* data)

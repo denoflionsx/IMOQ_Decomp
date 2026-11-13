@@ -2,7 +2,7 @@
 #include "include_asm.h"
 #include "system/ringbuff.h"
 #include "system/shadow.h"
-#include "system/syslayer_ctor.h"
+#include "system/syslayer.h"
 #include "system/sysview.h"
 #include "system/syshelper.h"
 #include "system/libcc3d.h"

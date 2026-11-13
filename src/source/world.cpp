@@ -14,8 +14,6 @@
 #include "source/world_man.h"
 #include "system/font.h"
 #include "system/libcc3d.h"
-#include "system/libcc3d_eff.h"
-#include "system/libcc3d_tex.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/sprite.h"
@@ -1685,8 +1683,6 @@ inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
     }
 }
 
-#include "system/libcc3d_clump.h"
-#include "system/syslayer_ctor.h"
 #include "system/system.h"
 
 inline void SetMapFrame(ccLayer* l)
@@ -2794,7 +2790,6 @@ void WORLD::DrawEffect()
     }
 }
 
-#include "system/libcc3d_blt.h"
 
 void waterUVModifi(ccObj* obj);
 

@@ -15,7 +15,6 @@
 #include "source/common.h"
 #include "source/world_man.h"
 #include "system/libcc3d.h"
-#include "system/libcc3d_eff.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/libhit.h"
@@ -712,11 +711,6 @@ inline void ccOmniLight::SetFar(float e, float e2)
     farDownEnd2 = e2;
 }
 
-inline void ccOmniLight::SetColor(unsigned int col, float rate)
-{
-    ccSetColor(color, col & 0xFFFFFF, rate);
-}
-
 inline void ccPrimPart::setColorPart(unsigned int c0, unsigned int c1)
 {
     ccPrimVert* lv;
@@ -794,8 +788,8 @@ void ccPrimRadiate::setColorRadiate(unsigned int col0, unsigned int col1)
     if (lgt) {
         lgt->farDownStart = 0.0f;
         lgt->SetFar(1000.0f, 1000000.0f);
-#pragma stale_hascall(1)
-        lgt->SetColor(col0, 1.0f);
+#pragma stale_hascall(0, 1)
+        lgt->SetColor(col0 & 0xFFFFFF, 1.0f);
     }
 }
 

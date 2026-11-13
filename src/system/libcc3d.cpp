@@ -3,8 +3,6 @@
 
 // Static initializer inlines three constructor levels
 #pragma inline_depth(3)
-// Header inline members are emitted unscheduled
-#pragma schedule off
 #include "include_asm.h"
 #include "cchalt.h"
 #include "libvu0.h"
@@ -12,11 +10,6 @@
 #include "system/syshelper.h"
 #include "system/anmctrl.h"
 #include "system/libcc3d.h"
-#include "system/libcc3d_distant_ctor.h"
-#include "system/libcc3d_clump.h"
-#include "system/libcc3d_blt.h"
-#include "system/libcc3d_tex.h"
-#include "system/libcc3d_eff.h"
 #include "system/libccs2.h"
 #include "system/libhit.h"
 #include "system/sysblt.h"
@@ -28,8 +21,6 @@
 
 #pragma optimization_level 4
 
-#pragma schedule on
-
 extern "C" void sceVu0CameraMatrix(sceVu0FMATRIX m, sceVu0FVECTOR p, sceVu0FVECTOR zd, sceVu0FVECTOR yd);
 
 class ccModelHitChunk : public ccChunkBasis {
@@ -39,90 +30,7 @@ public:
     /* 0x10 */ HIT_MODEL* data;
 };
 
-class ccMmatChunk : public ccChunkBasis {
-public:
-    /* 0x08 */ ccChunkIndex* materialIndex;
-    /* 0x0C */ unsigned int vertexNum;
-    /* 0x10 */ unsigned short dmaTagSize;
-    /* 0x14 */ _sceDmaTag* dmaTagData;
-    /* 0x18 */ ccModelDmaVertex* vertexData;
-    /* 0x1C */ ccModelDmaNormal* normalData;
-    /* 0x20 */ ccModelDmaColor* colorData;
-    /* 0x24 */ ccModelDmaST* stData;
-    /* 0x28 */ ccChunkIndex** boneData;
-    /* 0x2C */ unsigned int boneNum;
-    /* 0x30 */ ccBoneData* offsetTbl;
-    /* 0x34 */ unsigned int offsetNum;
-    /* 0x38 */ ccBoneData** bone2Id;
-    /* 0x3C */ unsigned short matrixNum;
-    /* 0x40 */ void* csBoneData;
-    /* 0x44 */ unsigned int csBoneSize;
-} __attribute__((aligned(16))); /* size 0x50 */
-
-class ccModelChunk : public ccChunkBasis {
-public:
-    /* 0x08 */ ccModelChunk* next;
-    /* 0x0C */ ccChunkIndex* hitIndex;
-    /* 0x10 */ ccBbox bbox;
-    /* 0x40 */ float vertexScale;
-    /* 0x44 */ ccChunkIndex** objIndexTbl;
-    /* 0x48 */ signed int objIndexNum;
-    /* 0x4C */ unsigned char blendType;
-    /* 0x4E */ signed short zoffs;
-    /* 0x50 */ unsigned short type;
-    /* 0x52 */ unsigned short mmatNum;
-    /* 0x60 */ class ccMmatChunk mmat[0];
-};
-
 extern ulong alphaBlendTbl[];
-
-class ccPart : public ccCoord {
-public:
-    /* 0x90 */ ccChunkIndex* index;
-
-    ccPart(ccPartChunk* chunk, ccCoordChunk* coord)
-    {
-        Init(chunk);
-        index = coord->index;
-    }
-    void Init(ccPartChunk* chunk);
-}; /* size 0xa0 */
-
-class ccEffChunk : public ccChunkBasis {
-public:
-    /* 0x08 */ ccEffChunk* next;
-    /* 0x0C */ ccChunkIndex* texIndex;
-    /* 0x10 */ unsigned int succession;
-    /* 0x14 */ ccChunkIndex* layerIndex;
-    /* 0x18 */ unsigned short flag;
-    /* 0x1A */ signed short zoffs;
-    /* 0x1C */ unsigned short patNum;
-    /* 0x1E */ unsigned char blendType;
-    /* 0x20 */ float x0;
-    /* 0x24 */ float y0;
-    /* 0x28 */ float x1;
-    /* 0x2C */ float y1;
-    /* 0x30 */ unsigned int wh;
-    /* 0x34 */ ccEffUVPat* pat;
-}; /* size 0x38 */
-
-class ccEffObj : public ccCoord {
-public:
-    /* 0x090 */ ccEff eff;
-    /* 0x100 */ ccChunkIndex* index;
-    /* 0x104 */ unsigned char partFlag;
-    /* 0x106 */ unsigned short pat;
-
-    ccEffObj(ccEffChunk* chunk, ccCoordChunk* coord);
-    void Init(ccEffChunk* chunk);
-    void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* chunk);
-    void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
-    void DrawNoAnm();
-    int Animate(int frame);
-    void StartAnm();
-    void EndAnm();
-    int CheckAnimate();
-}; /* size 0x110 */
 
 class ccShadowModel : public ccModel {
 public:
@@ -151,25 +59,6 @@ static inline ccChunkBasis* GetChunk(ccChunkIndex* index)
 none:
     return 0;
 }
-
-class ccMorphTarget {
-public:
-    /* 0x00 */ ccModel* targetModel;
-    /* 0x04 */ float rate;
-}; /* size 0x8 */
-
-class ccMorpher : public ccModifier {
-public:
-    /* 0x10 */ unsigned short targetNum;
-    /* 0x14 */ ccMorphTarget targetTbl[16];
-
-    ~ccMorpher()
-    {
-    }
-    void SetTarget(ccModel* model, float rate, int num);
-    void SetTargetNum(int num);
-    void Modify(ccDrawModelParam* param);
-}; /* size 0x94 */
 
 class ccModel_ModelD0 {
 public:
@@ -227,11 +116,6 @@ public:
     /* 0x160 */ ccModel_MatrixD1 d1;
 }; /* size 0x170 */
 
-class ccCamChunk : public ccChunkBasis {
-public:
-    /* 0x08 */ ccCamChunk* next;
-}; /* size 0x10 */
-
 // VU1 microprogram entry points (absolute addresses)
 extern char D_130[];
 extern char D_170[];
@@ -248,23 +132,6 @@ extern char D_2078[];
 extern char D_F8[];
 
 int _ccCheckBoundingBoxEx(float vec[][4], ccView* view, float localScreen[][4], int func);
-
-class ccVertexMinMum {
-public:
-    /* 0x00 */ signed int minx;
-    /* 0x04 */ signed int maxx;
-    /* 0x08 */ signed int miny;
-    /* 0x0C */ signed int maxy;
-    /* 0x10 */ signed int minz;
-    /* 0x14 */ signed int maxz;
-}; /* size 0x18 */
-
-class ccAnmMatCtrl : public ccAnmCtrl {
-public:
-    class ccAnmMatCtrlFlag flag;
-    void* upos;
-    void* vpos;
-};
 
 void ccModelDmaTag_SetTag(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type);
 void ccModelDmaTag_SetVertex(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaVertex* vertexData);
@@ -295,7 +162,7 @@ void ccClutChunk::Init(ccChunkIndex* index, ccClutChunkDesc* desc)
     *(ulong*)&tex0 = SCE_GS_SET_TEX0(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
     SetBltData(desc);
 }
-#pragma schedule on
+
 ccClutChunk::~ccClutChunk()
 {
     if (dupBltData && bltData) {
@@ -2583,14 +2450,6 @@ void ccEff::Draw(float* pos, unsigned short patNum)
     Draw(patNum);
 }
 extern char D_2CA8[];
-
-class ccEffUVPat {
-public:
-    /* 0x0 */ unsigned short u;
-    /* 0x2 */ unsigned short v;
-    /* 0x4 */ unsigned short transparency;
-    /* 0x6 */ signed short pad0;
-}; /* size 0x8 */
 
 class ccEffPac0 {
 public:

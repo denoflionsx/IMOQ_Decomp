@@ -3,13 +3,6 @@
 
 // Trade lists: the items characters offer and accept in trades.
 
-class ccTradeList {
-public:
-    /* 0x00 */ ccItemList lst;
-    /* 0x04 */ int sw;
-}; /* size 0x8 */
-typedef char check_size_ccTradeList[sizeof(ccTradeList) == 0x8 ? 1 : -1];
-
 short spcTradeRateTbl[17][14] = {
     { 10, 10, 13, 7, 10, 9, 10, 13, 7, 13, 7, 7, 7, 7 },
     { 10, 9, 13, 7, 10, 9, 10, 13, 7, 13, 7, 7, 7, 7 },

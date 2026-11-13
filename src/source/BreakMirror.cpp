@@ -8,7 +8,6 @@
 #include "source/calc.h"
 #include "source/hit.h"
 #include "system/libcc3d.h"
-#include "system/libcc3d_clump.h"
 #include "system/libccs.h"
 
 void BreakMirror::MainMirror()

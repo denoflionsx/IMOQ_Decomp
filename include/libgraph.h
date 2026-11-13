@@ -4,6 +4,8 @@
 
 #include "eetypes.h"
 
+#define SCE_GS_PSMT8 0x13
+
 #define SCE_GS_SET_ALPHA(a, b, c, d, fix) \
     ((u_long)(a) | ((u_long)(b) << 2) | ((u_long)(c) << 4) | ((u_long)(d) << 6) | ((u_long)(fix) << 32))
 #define SCE_GS_SET_CLAMP(wms, wmt, minu, maxu, minv, maxv) \
@@ -61,6 +63,35 @@ public:
     /* 0x00 bit 44 */ ulong pad44 : 20;
 }; /* size 0x8 */
 typedef char check_size_sceGsTex1[sizeof(sceGsTex1) == 0x8 ? 1 : -1];
+
+class sceGsMiptbp1 {
+public:
+    /* 0x00 bit 0 */ ulong TBP1 : 14;
+    /* 0x00 bit 14 */ ulong TBW1 : 6;
+    /* 0x00 bit 20 */ ulong TBP2 : 14;
+    /* 0x00 bit 34 */ ulong TBW2 : 6;
+    /* 0x00 bit 40 */ ulong TBP3 : 14;
+    /* 0x00 bit 54 */ ulong TBW3 : 6;
+    /* 0x00 bit 60 */ ulong pad60 : 4;
+}; /* size 0x8 */
+typedef char check_size_sceGsMiptbp1[sizeof(sceGsMiptbp1) == 0x8 ? 1 : -1];
+
+class sceGsClamp {
+public:
+    /* 0x00 bit 0 */ ulong WMS : 2;
+    /* 0x00 bit 2 */ ulong WMT : 2;
+    /* 0x00 bit 4 */ ulong MINU : 10;
+    /* 0x00 bit 14 */ ulong MAXU : 10;
+    /* 0x00 bit 24 */ ulong MINV : 10;
+    /* 0x00 bit 34 */ ulong MAXV : 10;
+    /* 0x00 bit 44 */ ulong pad44 : 20;
+}; /* size 0x8 */
+typedef char check_size_sceGsClamp[sizeof(sceGsClamp) == 0x8 ? 1 : -1];
+
+class sceGsTexflush {
+public:
+    /* 0x00 */ ulong pad00;
+}; /* size 0x8 */
 
 class tGS_PMODE {
 public:

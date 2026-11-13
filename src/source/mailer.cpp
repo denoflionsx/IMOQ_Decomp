@@ -11,19 +11,12 @@
 #include "source/sndlib.h"
 #include "system/font.h"
 #include "system/libcc3d.h"
-#include "system/libcc3d_clump.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/sprite.h"
 #include "system/syslayer.h"
-#include "system/syslayer_ctor.h"
 #include "system/sysview.h"
 #include "system/system.h"
-
-inline ccClump::ccClump(ccStream* ccsc, const char* name)
-{
-    Init(static_cast<ccClumpChunk*>(ccsc->GetChunkAdrsF(name, 0)));
-}
 
 #include "source/mailer.h"
 

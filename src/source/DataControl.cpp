@@ -10,7 +10,6 @@
 #include "system/font.h"
 #include "system/sprite.h"
 #include "system/syslayer.h"
-#include "system/syslayer_ctor.h"
 #include "system/sysview.h"
 #include "system/system.h"
 

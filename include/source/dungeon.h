@@ -3,6 +3,7 @@
 #define DUNGEON_H
 
 #include "libvu0.h"
+#include "system/libcc3d.h"
 
 class ccAnm;
 class ccBltGrpChunk;
@@ -27,31 +28,6 @@ class ccClutRoll;
 class ccDirectLight;
 class ccKanji;
 class ccTexChunk;
-
-#ifndef CCBUFFPOS_DEFINED
-#define CCBUFFPOS_DEFINED
-class ccBuffPos {
-public:
-    /* 0x00 */ signed short x;
-    /* 0x02 */ signed short y;
-}; /* size 0x4 */
-typedef char check_size_ccBuffPos[sizeof(ccBuffPos) == 0x4 ? 1 : -1];
-#endif
-
-#ifndef CCTEXCHUNKDESC_DEFINED
-#define CCTEXCHUNKDESC_DEFINED
-class ccTexChunkDesc {
-public:
-    /* 0x00 */ unsigned short flag;
-    /* 0x02 */ unsigned char psm;
-    /* 0x03 */ unsigned char tw;
-    /* 0x04 */ unsigned char th;
-    /* 0x05 */ unsigned char mipmap;
-    /* 0x06 */ unsigned char aref;
-    /* 0x08 */ ccBuffPos pos[4];
-}; /* size 0x18 */
-typedef char check_size_ccTexChunkDesc[sizeof(ccTexChunkDesc) == 0x18 ? 1 : -1];
-#endif
 
 class MAP_INFO {
 public:
@@ -278,13 +254,5 @@ public:
     /* 0x0C */ float r;
 }; /* size 0x10 */
 typedef char check_size_ROOM_INFO[sizeof(ROOM_INFO) == 0x10 ? 1 : -1];
-
-class ccEffUVPat {
-public:
-    /* 0x00 */ unsigned short u;
-    /* 0x02 */ unsigned short v;
-    /* 0x04 */ unsigned short transparency;
-    /* 0x06 */ signed short pad0;
-}; /* size 0x8 */
 
 #endif

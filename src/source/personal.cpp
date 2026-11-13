@@ -427,11 +427,6 @@ static inline float TargetGap(float* v, ccCharBaseParam* t)
     return sqrtf(sceVu0InnerProduct(v, v)) - t->width;
 }
 
-inline ccCharBaseParam* ccChar::GetBaseParam()
-{
-    return base;
-}
-
 static inline void OpenChat(ccChar* c, char* m)
 {
     ccChat->OpenChat(c, m);

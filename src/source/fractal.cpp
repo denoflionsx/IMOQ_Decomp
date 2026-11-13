@@ -2,7 +2,7 @@
 #pragma stale_helper_args(a0, a1)
 #include "math.h"
 #include "string.h"
-#include "system/libcc3d_eff.h"
+#include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "source/calc.h"
 #include "source/camera.h"
@@ -11,11 +11,6 @@
 #include "source/world_man.h"
 
 #pragma inline_depth(8)
-
-inline ccEff::ccEff(ccStream* stream, const char* name, int n)
-{
-    Init((ccEffChunk*)stream->GetChunkAdrsF(name, 0), n);
-}
 
 void NSPLINE::PreCalc()
 {

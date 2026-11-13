@@ -823,16 +823,8 @@ costs about four and each case two, and early returns count. `inline_max_size`,
 `inline_max_total_size`, `always_inline`, `auto_inline` and `inline_bottom_up`
 do not raise the limit.
 
-Dungeon calls `ccModel::ChangeTex` through a typed declaration of its native
-entry point. Adding the class declaration to `libcc3d.h`, even behind
-a disabled macro, swaps two floating-point argument loads in matched
-`ccBoss08::OnThinkMagic`. An isolated compiler comparison restores the match when
-that declaration is kept local to the dungeon unit.
-
 The recovered default `ccDistantLight` constructor calls `ccLight(1, 0)` and
-`Init(0)`. Its inline body lives in `libcc3d_distant_ctor.h`; its declarations
-remain in the shared class API. Conditional exposure changes float-argument
-order in `ccBoss08::OnThinkMagic` in the supported build.
+`Init(0)`.
 
 `DUNGEON::CheckEntryItemBox` returns integer 0 and 1 through explicit `if`
 statements. Returning the comparison directly adds byte zero-extension after
@@ -1104,18 +1096,33 @@ Retail calls `ccSetModelPacket` from `Draw`, so its definition sits under
 `#pragma auto_inline off`; `dont_inline` would also stop its own helper inlines.
 
 Retail places the modifier and light destructors at the end of shadow's text, the end of
-the unit: `libcc3d.cpp` includes `shadow.cpp`. All six are defined in their classes, and the
-unit inlines `~ccLight` and `ccLightGrp::DelGrp` into the light destructors by itself. Five
-are unscheduled because `libcc3d.h` defines their classes ahead of the unit's
-`#pragma optimization_level 4`; `ccMorpher`, defined in `libcc3d.cpp` after it, has a
-scheduled one. `ccCam`'s unscheduled destructor stands after `SetMatrix_PosTarget`, where
-no linked function needs it; it is still written out under a labeled pragma. The vtables
-stay in the assembly data block.
+the unit: `libcc3d.cpp` includes `shadow.cpp`. The unit inlines `~ccLight` and
+`ccLightGrp::DelGrp` into the light destructors by itself. Five are defined in their
+classes and are unscheduled because `libcc3d.h` defines them ahead of the unit's
+`#pragma optimization_level 4`; `ccMorpher`'s is implicit, which the compiler generates at
+the end of the unit, scheduled. `ccCam`'s unscheduled destructor stands after
+`SetMatrix_PosTarget`, where no linked function needs it; it is still written out under a
+labeled pragma. The vtables stay in the assembly data block.
 
 `ccCam` has an empty destructor: libcc3d keeps its weak `__dt__5ccCamFv` copy.
 `ccStream::~ccStream` null-checks the camera both explicitly and inside `delete`, which
-only an inline destructor produces. With the destructor visible to libccs and libccs2,
-both `DeleteAnmIndex` functions use a plain `delete (ccCam*)`, as their light cases do.
+only an inline destructor produces. With the destructor visible to every unit, both
+`DeleteAnmIndex` functions and camera's `ccThCameraDelete` use a plain `delete`, as the
+light cases do. Only libcc3d sees another `ccCam` (`LIBCC3D_IMPL` in `sysview.h`): its
+`defaultCamera` is never constructed, and it defines the destructor.
+
+A unit expands a small function that an earlier part of the same file defines. The
+combined system unit defines `ccMalloc`, `ccMemalign`, `ccFree` and the global
+`operator new` and `operator delete` in `sysmem.cpp`, ahead of everything else, so its
+calls to sysmem's static `_ccMalloc` and `_ccFree` are those expansions: the sources call
+the public names, and no class has an `operator delete` of its own.
+
+Two overloads that differ in a pointer parameter make a bare `0` ambiguous. With both
+`ccModel::ChangeClut` overloads declared for every unit, bosseff and effect2 pass
+`static_cast<ccClutChunk*>(0)`. A class that declares a non-inline virtual has a key
+function, and a unit that constructs it refers to the one vtable; without the declaration
+the unit emits a weak copy with the inline destructor, which the link drops (dungeon and
+`ccDistantLight::CheckRange`).
 
 `ccAnmChunk::ConvLCNum2ALCNum` inlines per-tag conversion helpers two levels deep, so it
 sits under `#pragma inline_depth(4)`. The end-of-animation `frame` is the function's only

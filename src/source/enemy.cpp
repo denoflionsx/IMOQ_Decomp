@@ -21,7 +21,6 @@
 #include "system/libccs2.h"
 #include "system/libhit.h"
 #include "system/libcc3d.h"
-#include "system/libcc3d_clump.h"
 #include "system/libccs.h"
 #include "system/system.h"
 #include "source/common.h"

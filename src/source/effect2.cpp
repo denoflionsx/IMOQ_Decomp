@@ -8,19 +8,8 @@
 #include "math.h"
 #include "source/calc.h"
 #include "system/libcc3d.h"
-#include "system/libcc3d_clump.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
-
-inline ccClump::ccClump(ccStream* ccsc, const char* name)
-{
-    Init(static_cast<ccClumpChunk*>(ccsc->GetChunkAdrsF(name, 0)));
-}
-
-inline ccEff::ccEff(ccStream* stream, const char* name, int n)
-{
-    Init((ccEffChunk*)stream->GetChunkAdrsF(name, 0), n);
-}
 
 inline int SkillDamage(ccSkill* sk)
 {
@@ -5490,7 +5479,7 @@ ccExplodeElement::ccExplodeElement(int attr)
         clut = (ccClutChunk*)ccsc->GetChunkAdrsF(buff, 0);
         obj->Duplicate(0x2000);
         if (obj->model) {
-            obj->model->ChangeClut(clut, 0);
+            obj->model->ChangeClut(clut, static_cast<ccClutChunk*>(0));
         }
 
         obj->fogSW = 0;

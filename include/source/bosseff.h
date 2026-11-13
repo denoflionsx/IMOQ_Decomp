@@ -5,7 +5,7 @@
 #include "source/areabk0.h"
 #include "source/boss.h"
 #include "source/particle.h"
-#include "system/libcc3d_eff.h"
+#include "system/libcc3d.h"
 
 class ccMask;
 class ccSkill;

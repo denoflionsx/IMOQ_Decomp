@@ -6,7 +6,6 @@
 #include "source/fieldmesh.h"
 #include "source/player.h"
 #include "system/libcc3d.h"
-#include "system/libcc3d_clump.h"
 #include "system/libccs.h"
 #include "system/syslayer.h"
 #include "system/system.h"

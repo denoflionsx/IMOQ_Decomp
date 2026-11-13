@@ -6,6 +6,7 @@
 
 class ccBufferReverce;
 class ccBufferSampling;
+class ccKanji;
 class ccLayer;
 class ccRasterNoizeMenuSDM;
 
@@ -101,5 +102,16 @@ public:
 
 void ccInitMenuWindow(ccLayer* layer);
 void ccDelMenuWindow();
+
+class ccFacePanel {
+public:
+    /* 0x0 */ ccSprite* face;
+    /* 0x4 */ ccMenuWindow* win;
+    /* 0x8 */ ccKanji* kanji;
+
+    ccFacePanel(ccLayer* layer);
+    ~ccFacePanel();
+    void Draw(float x, float y, int a);
+}; /* size 0xc */
 
 #endif

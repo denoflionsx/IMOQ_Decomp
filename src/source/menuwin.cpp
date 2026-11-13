@@ -6,7 +6,6 @@
 #include "system/sprite.h"
 #include "system/syslayer.h"
 #include "system/system.h"
-#include "system/syslayer_ctor.h"
 #include "source/sndlib.h"
 
 #pragma inline_depth(4)
@@ -54,17 +53,6 @@ public:
         }
     }
 }; /* size 0x300 */
-
-class ccFacePanel {
-public:
-    /* 0x0 */ ccSprite* face;
-    /* 0x4 */ ccMenuWindow* win;
-    /* 0x8 */ ccKanji* kanji;
-
-    ccFacePanel(ccLayer* layer);
-    ~ccFacePanel();
-    void Draw(float x, float y, int a);
-}; /* size 0xc */
 
 ccSprite* menuWin;
 

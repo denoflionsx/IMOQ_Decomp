@@ -15,31 +15,13 @@
 #include "source/world_man.h"
 #include "system/font.h"
 #include "system/libcc3d.h"
-#include "system/libcc3d_blt.h"
-#include "system/libcc3d_clump.h"
-#include "system/libcc3d_eff.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/sprite.h"
 #include "system/syshelper.h"
 #include "system/syslayer.h"
-#include "system/syslayer_ctor.h"
 #include "system/sysview.h"
 #include "system/system.h"
-
-// Only what this file uses
-class ccTexChunk {
-public:
-    /* 0x00 */ char unk_00[0x48]; // Unknown
-
-    ccTexChunk(ccChunkIndex* texIndex, ccChunkIndex* clutIndex, ccTexChunkDesc* desc)
-    {
-        Init(texIndex, clutIndex, desc);
-    }
-
-    ~ccTexChunk();
-    void Init(ccChunkIndex* texIndex, ccChunkIndex* clutIndex, ccTexChunkDesc* desc);
-}; /* size 0x48 */
 
 #include "source/town03.h"
 

@@ -1,17 +1,8 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\LvUpPar.cpp"
 #include "source/common.h"
+#include "source/spc.h"
 
 // Level-up parameters.
-
-class ccLevelUpTbl {
-public:
-    /* 0x00 */ short maxHP;
-    /* 0x02 */ short maxSP;
-    /* 0x04 */ ccBattleAbility battleAbility;
-    /* 0x14 */ ccAttribute attribute;
-    /* 0x20 */ ccTolerance tolerance;
-}; /* size 0x24 */
-typedef char check_size_ccLevelUpTbl[sizeof(ccLevelUpTbl) == 0x24 ? 1 : -1];
 
 ccLevelUpTbl LevelUpParamTbl[18] = {
     { 18, 3, { 5, 4, 13, 13, 4, 4, 6, 6 }, { 2, 2, 2, 2, 2, 2 }, { 10, 10 } },

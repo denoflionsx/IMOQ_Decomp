@@ -12,7 +12,6 @@
 #include "system/libccs.h"
 #include "system/ringbuff.h"
 #include "system/syslayer.h"
-#include "system/syslayer_ctor.h"
 #include "system/syspcm.h"
 #include "system/system.h"
 #include "system/thread.h"

@@ -1,6 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\bosseff.cpp"
 #pragma stale_helper_args(a0, a1)
-#define BOSSEFF_IMPL
 
 #include "include_asm.h"
 #include "math.h"
@@ -13,11 +12,9 @@
 #include "source/world_man.h"
 #include "system/system.h"
 #include "system/syslayer.h"
-#include "system/syslayer_ctor.h"
 #include "system/thread.h"
 #include "system/libccs.h"
-#include "system/libcc3d_tex.h"
-#include "system/libcc3d_eff.h"
+#include "system/libcc3d.h"
 #include "system/fade.h"
 #include "system/sprite.h"
 #include "source/particle.h"
@@ -31,11 +28,6 @@
 #include "source/areabk0.h"
 #include "source/effect2.h"
 #include "source/bosseff.h"
-
-inline void ccOmniLight::SetColor(unsigned int col, float rate)
-{
-    ccSetColor(color, col, rate);
-}
 
 inline void ccCoord::SetTransparency(float t)
 {
@@ -53,21 +45,6 @@ inline void ccCoord::SetMatrix_Pos(float* pos)
     sceVu0UnitMatrix(matrix);
     sceVu0TransMatrix(matrix, matrix, pos);
     matCalcSW = 1;
-}
-
-inline ccClump::ccClump(ccStream* ccsc, const char* name)
-{
-    Init(static_cast<ccClumpChunk*>(ccsc->GetChunkAdrsF(name, 0)));
-}
-
-inline ccObj::ccObj(ccStream* ccsc, const char* name)
-{
-    Init((ccObjChunk*)ccsc->GetChunkAdrsF(name, 0), 0, 0);
-}
-
-inline ccEff::ccEff(ccStream* stream, const char* name, int n)
-{
-    Init((ccEffChunk*)stream->GetChunkAdrsF(name, 0), n);
 }
 
 static inline void BindEffectClut(ccEff* effect, ccStream* stream, const char* name)
@@ -982,7 +959,7 @@ ccBossEffIceMissile::ccBossEffIceMissile(float (*vec)[4], int ModelFlg, int (*fu
             clut = static_cast<ccClutChunk*>(Effccsc->GetChunkAdrsF(buff, 0));
             obj->Duplicate(0x2000);
             if (obj->model) {
-                obj->model->ChangeClut(clut, 0);
+                obj->model->ChangeClut(clut, static_cast<ccClutChunk*>(0));
             }
         }
 

@@ -6,11 +6,10 @@
 #include "system/thread.h"
 #include "system/libccs2.h"
 #include "system/libccs.h"
-#include "system/libcc3d_eff.h"
+#include "system/libcc3d.h"
 #include "system/syshelper.h"
 #include "system/system.h"
 #include "system/syslayer.h"
-#include "system/syslayer_ctor.h"
 #include "system/sprite.h"
 #include "system/fade.h"
 #include "source/boss.h"
@@ -620,25 +619,6 @@ public:
     virtual int Ctrl();
 }; /* size 0x30 */
 typedef char check_size_ccPartCreate[sizeof(ccPartCreate) == 0x30 ? 1 : -1];
-
-class ccEffChunk : public ccChunkBasis {
-public:
-    /* 0x08 */ ccEffChunk* next;
-    /* 0x0C */ ccChunkIndex* texIndex;
-    /* 0x10 */ unsigned int succession;
-    /* 0x14 */ ccChunkIndex* layerIndex;
-    /* 0x18 */ unsigned short flag;
-    /* 0x1A */ signed short zoffs;
-    /* 0x1C */ unsigned short patNum;
-    /* 0x1E */ unsigned char blendType;
-    /* 0x20 */ float x0;
-    /* 0x24 */ float y0;
-    /* 0x28 */ float x1;
-    /* 0x2C */ float y1;
-    /* 0x30 */ unsigned int wh;
-    /* 0x34 */ ccEffUVPat* pat;
-}; /* size 0x38 */
-typedef char check_size_ccEffChunk[sizeof(ccEffChunk) == 0x38 ? 1 : -1];
 
 class ccStrPartGrp {
 public:

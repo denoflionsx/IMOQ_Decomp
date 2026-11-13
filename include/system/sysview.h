@@ -19,31 +19,26 @@ public:
     /* 0x0C */ float viewRange;
     /* 0x10 */ sceVu0FVECTOR matrix[4];
 
-// libcc3d never constructs defaultCamera
-#ifndef LIBCC3D_IMPL
+#ifdef LIBCC3D_IMPL
+    // libcc3d never constructs its defaultCamera and defines the destructor
+    ~ccCam();
+#else
     ccCam()
     {
         Init(0);
     }
-#endif
-    void Init(ccCamChunk* chunk);
-#if defined(LIBCCS2_IMPL) || defined(LIBCCS_IMPL)
     ccCam(ccCamChunk* chunk)
     {
         Init(chunk);
     }
-#endif
-    void SetMatrix_PosRotXYZDebug(float* pos, float* rot, float (*debugMat)[4]);
-    void SetMatrix_PosRotXYZ(float* pos, float* rot);
-    void SetMatrix_PosTarget(float* pos, float* target);
-#ifdef LIBCCS_IMPL
     ~ccCam()
     {
     }
 #endif
-#ifdef LIBCC3D_IMPL
-    ~ccCam();
-#endif
+    void Init(ccCamChunk* chunk);
+    void SetMatrix_PosRotXYZDebug(float* pos, float* rot, float (*debugMat)[4]);
+    void SetMatrix_PosRotXYZ(float* pos, float* rot);
+    void SetMatrix_PosTarget(float* pos, float* target);
 }; /* size 0x50 */
 typedef char check_size_ccCam[sizeof(ccCam) == 0x50 ? 1 : -1];
 

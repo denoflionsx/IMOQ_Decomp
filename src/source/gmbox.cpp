@@ -14,7 +14,6 @@
 #include "source/spc.h"
 #include "source/world_man.h"
 #include "system/libcc3d.h"
-#include "system/libcc3d_clump.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 

@@ -10,7 +10,6 @@
 #include "system/libccs2.h"
 #include "system/sprite.h"
 #include "system/syslayer.h"
-#include "system/syslayer_ctor.h"
 #include "system/thread.h"
 
 class ccLoadDisp {

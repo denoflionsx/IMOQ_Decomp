@@ -26,12 +26,6 @@ static char ccsNameList[18][32];
 static char spcNameList[17][24];
 extern int volumeNum;
 
-class ccTradeList {
-public:
-    /* 0x00 */ ccItemList lst;
-    /* 0x04 */ int sw;
-}; /* size 0x8 */
-
 extern ccTradeList spcDefTradeList[][16];
 extern ccTradeList npcDefTradeList[][16];
 extern ccItemList tpcTradeList[][3][4];

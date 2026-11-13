@@ -4,11 +4,10 @@
 #include "source/calc.h"
 #include "source/enemy.h"
 #include "source/enesub.h"
+#include "source/enetable.h"
 #include "source/player.h"
 #include "source/skillparam.h"
 #include "system/libcc3d.h"
-#include "system/libcc3d_eff.h"
-#include "system/libcc3d_tex.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/sysmem.h"
@@ -63,14 +62,6 @@ public:
 #ifdef __MWERKS__
 typedef char check_size_ccEnemyL[sizeof(ccEnemyL) == 0x3b0 ? 1 : -1];
 #endif
-
-class ccEnemySkillParam {
-public:
-    /* 0x00 */ char atc[0x70]; // ccSkillParam atc0, atc1
-    /* 0x70 */ int mag0;
-    /* 0x74 */ int mag1;
-    /* 0x78 */ char ski[0x70]; // ccSkillParam ski0, ski1
-}; /* size 0xe8 */
 
 char elx1AnmTbl[11][30] = {
     "ANM_elx1atc0", "", "", "", "", "", "ANM_elx1nut0", "ANM_elx1mov0", "ANM_elx1dmg0", "ANM_elx1dmg1", "ANM_elx1dwn0",
@@ -1265,11 +1256,6 @@ inline void SetFarDown(ccOmniLight* l, float end = 1500.0f)
 {
     l->farDownEnd = end;
     l->farDownEnd2 = end * end;
-}
-
-inline void ccOmniLight::SetColor(unsigned int col, float rate)
-{
-    ccSetColor(color, col, rate);
 }
 
 void ccEnemyL::initELG()

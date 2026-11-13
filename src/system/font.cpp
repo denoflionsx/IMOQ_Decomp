@@ -5,7 +5,6 @@
 #include "system/font.h"
 #include "system/sprite.h"
 #include "system/syslayer.h"
-#include "system/syslayer_ctor.h"
 #include "system/sysblt.h"
 #include "system/sysmem.h"
 #include "system/system.h"

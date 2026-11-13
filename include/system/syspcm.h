@@ -43,8 +43,6 @@ public:
 
     static ccPcmSound* active;
     static int sbuff[16];
-
-    static void operator delete(void* p);
 }; /* size 0x1c */
 
 void ccPsmSoundPlayTh(ccTscb* tsm);

@@ -7,7 +7,6 @@
 #include "source/player.h"
 #include "source/sndlib.h"
 #include "system/libcc3d.h"
-#include "system/libcc3d_clump.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 

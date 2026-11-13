@@ -14,6 +14,13 @@ public:
 }; /* size 0x4 */
 typedef char check_size_ccItemList[sizeof(ccItemList) == 0x4 ? 1 : -1];
 
+class ccTradeList {
+public:
+    /* 0x00 */ ccItemList lst;
+    /* 0x04 */ int sw;
+}; /* size 0x8 */
+typedef char check_size_ccTradeList[sizeof(ccTradeList) == 0x8 ? 1 : -1];
+
 class GROWTH_PARAM {
 public:
     /* 0x00 */ signed short level;

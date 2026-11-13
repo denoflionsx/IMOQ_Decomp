@@ -34,10 +34,8 @@
 #include "system/sysblt.h"
 #include "system/syshelper.h"
 #include "system/syslayer.h"
-#include "system/syslayer_ctor.h"
 #include "system/syspcm.h"
 #include "system/system.h"
-#include "system/system_ctor.h"
 #include "system/sysframe.h"
 #include "system/sysview.h"
 
@@ -246,7 +244,7 @@ void InitCCSys()
     sceSifInitRpc(0);
     sceSifInitIopHeap();
     sceSdRemoteInit();
-    data = (unsigned int*)_ccMalloc(0, 0x40000, 0, 0);
+    data = (unsigned int*)ccMalloc(0x40000);
     for (i = 0; i < 0x10000; i++) {
         data[i] = 0;
     }
@@ -263,7 +261,7 @@ void InitCCSys()
         }
     }
 
-    _ccFree(data);
+    ccFree(data);
     AddDmacHandler(1, (int (*)(int))DmacVIF1, 0);
     ccAddIntcHandlers();
     ccSys = new ccSystem;
@@ -283,7 +281,7 @@ void InitCCSys()
     ccSys->debugLayer.Init(0x7FFE, 0);
     ccSys->stillLayer.Init(0x7FFF, ccSys->debugLayer.view);
     ccRefrashDL();
-    ccDLSort::buffTop = (ccDLSortNode*)_ccMalloc(0, 0x5000, 0, 0);
+    ccDLSort::buffTop = (ccDLSortNode*)ccMalloc(0x5000);
     ccDLSort::buffNow = ccDLSort::buffTop;
     ccDLSort::buffEnd = (ccDLSortNode*)((char*)ccDLSort::buffTop + 0x5000);
     fontInit();
@@ -590,7 +588,7 @@ void ccSystem::SetScreenModeMain()
     FlushCache(0);
     SwapDoubleBuffer(page ^ 1);
     sceGsSyncPath(0, 0);
-    clearBuff = (unsigned int*)_ccMalloc(0, 0x2000, 0, 0);
+    clearBuff = (unsigned int*)ccMalloc(0x2000);
     for (i = 0; i < 0x800; i++) {
         clearBuff[i] = 0;
     }
@@ -603,7 +601,7 @@ void ccSystem::SetScreenModeMain()
         sceGsSyncPath(0, 0);
     }
 
-    _ccFree(clearBuff);
+    ccFree(clearBuff);
     if (!hf) {
         db.disp[0].pmode.EN1 = 1;
         db.disp[1].pmode.EN1 = 1;

@@ -15,7 +15,6 @@
 #include "system/libccs.h"
 #include "system/sprite.h"
 #include "system/syslayer.h"
-#include "system/syslayer_ctor.h"
 #include "system/system.h"
 #include "system/thread.h"
 

@@ -200,6 +200,13 @@ public:
     void* tp;
 };
 
+class ccAnmMatCtrl : public ccAnmCtrl {
+public:
+    /* 0x04 */ ccAnmMatCtrlFlag flag;
+    /* 0x08 */ void* upos;
+    /* 0x0C */ void* vpos;
+}; /* size 0x10 */
+
 class ccAnmDistantLightCtrl : public ccAnmCtrl {
 public:
     class ccAnmLightCtrlFlag flag;

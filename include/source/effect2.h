@@ -6,7 +6,6 @@
 #include "libvu0.h"
 #include "string.h"
 #include "system/libcc3d.h"
-#include "system/libcc3d_eff.h"
 
 class ccAnm;
 class ccChar;

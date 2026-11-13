@@ -25,8 +25,6 @@
 #include "system/fade.h"
 #include "system/font.h"
 #include "system/libcc3d.h"
-#include "system/libcc3d_clump.h"
-#include "system/libcc3d_eff.h"
 #include "system/libccs.h"
 #include "system/libhit.h"
 #include "system/libccs2.h"
@@ -38,19 +36,6 @@
 class ccBufferSampling;
 class ccLayer;
 
-class ccEffObj : public ccCoord {
-public:
-    /* 0x090 */ ccEff eff;
-    /* 0x100 */ ccChunkIndex* index;
-    /* 0x104 */ unsigned char partFlag;
-    /* 0x106 */ unsigned short pat;
-
-    ccEffObj(ccEffChunk* chunk)
-    {
-        Init(chunk);
-    }
-    void Init(ccEffChunk* chunk);
-}; /* size 0x110 */
 class ccSubstSearchTbl;
 
 void ccEntryCmnd(ccChar* cmnd); // gamectrl.cpp

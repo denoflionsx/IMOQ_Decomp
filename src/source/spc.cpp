@@ -552,11 +552,6 @@ int ccSpcChar::CheckAction(int actType)
     return 0;
 }
 
-inline ccCharBaseParam* ccChar::GetBaseParam()
-{
-    return base;
-}
-
 float ccSpcChar::DistanceToTarget(ccChar* tt)
 {
     sceVu0FVECTOR ap;

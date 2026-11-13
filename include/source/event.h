@@ -144,6 +144,13 @@ public:
 }; /* size 0x20 */
 typedef char check_size_ccEvCurrentOpen[sizeof(ccEvCurrentOpen) == 0x20 ? 1 : -1];
 
+class ccEvTbl {
+public:
+    /* 0x00 */ short* tbl;
+    /* 0x04 */ char* str;
+}; /* size 0x8 */
+typedef char check_size_ccEvTbl[sizeof(ccEvTbl) == 0x8 ? 1 : -1];
+
 class ccEvent {
 public:
     /* 0x00 */ int actEvent;

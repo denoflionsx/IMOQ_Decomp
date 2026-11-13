@@ -6,7 +6,6 @@
 #include "source/vector.h"
 #include "system/libccs2.h"
 #include "system/syslayer.h"
-#include "system/syslayer_ctor.h"
 
 class ccSkillParam;
 

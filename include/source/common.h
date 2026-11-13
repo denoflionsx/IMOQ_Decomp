@@ -218,7 +218,10 @@ public:
 
     ccChar();
     ~ccChar();
-    ccCharBaseParam* GetBaseParam();
+    ccCharBaseParam* GetBaseParam()
+    {
+        return base;
+    }
     void ClearCondition();
     void ClearConditionEffect();
     void SetBaseParam(ccSpcParam* b);

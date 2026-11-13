@@ -7,20 +7,12 @@
 class ccStream;
 extern ccStream* pcmTransStream;
 
-void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int flag);
-void _ccFree(void* adrs);
-
 static int pcmSetData;
 
 extern ccPcmSound sysPcmSound;
 ccPcmSound* ccPcmSound::active = &sysPcmSound;
 ccPcmSound sysPcmSound;
 int ccPcmSound::sbuff[16];
-
-inline void ccPcmSound::operator delete(void* p)
-{
-    _ccFree(p);
-}
 
 // Thread flags in tscb->param[1]
 enum {
@@ -40,7 +32,7 @@ void ccPcmSound::Open()
     pcmBuffRNum = 0;
     pcmBuffCntNext = -1;
     pcmErr0 = 0;
-    pcmBuff = (char*)_ccMalloc(0x80, 0x40000, 0, 0);
+    pcmBuff = (char*)ccMemalign(0x80, 0x40000);
     semaParam.initCount = 0;
     semaParam.maxCount = 0;
     pcmSema = CreateSema(&semaParam);
@@ -214,7 +206,7 @@ void ccPcmSound::PlayThread(ccTscb* tsm)
     sewordCmd2a(0x210, 0);
     DeleteSema(pcmSema);
     pcmSema = -1;
-    _ccFree(pcmBuff);
+    ccFree(pcmBuff);
     pcmBuff = 0;
     ccDeleteThread(tsm);
     tsm->Breath(1);

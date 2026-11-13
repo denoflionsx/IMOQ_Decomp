@@ -5,6 +5,7 @@
 #include "libvu0.h"
 
 class HIT_MODEL;
+class ccClump;
 class ccModelHit;
 
 class HIT_FACE {

@@ -48,7 +48,7 @@ void ccBltData::Init(unsigned char type, unsigned char psm, unsigned short w, un
     this->type = type;
     dataSize = ccGetTexTransSize(psm, w, h);
     buffSize = ccGetTexBuffSizeSub(psm, w, h);
-    dataAdrs = (u_long128*)_ccMalloc(0, dataSize << 4, 0, 0);
+    dataAdrs = (u_long128*)ccMalloc(dataSize << 4);
     flag = 0;
     dupFlag = 1;
     *(ulong*)&bitbltbuf = ((ulong)bw << 16) | ((ulong)psm << 24) | ((ulong)bw << 48) | ((ulong)psm << 56);
@@ -123,7 +123,7 @@ void ccBltData::LoadData()
 void ccBltData::SetDataAdrs(u_long128* dataAdrs)
 {
     if (dupFlag) {
-        _ccFree(this->dataAdrs);
+        ccFree(this->dataAdrs);
     }
 
     dupFlag = 0;

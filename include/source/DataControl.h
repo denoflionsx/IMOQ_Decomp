@@ -2,16 +2,12 @@
 #ifndef DATACONTROL_H
 #define DATACONTROL_H
 
+#include "source/cur_xy.h"
+
 class ccKanji;
 class ccLayer;
 class ccMask;
 class ccSaveDataInfo;
-
-class CUR_XY {
-public:
-    /* 0x0 */ int X;
-    /* 0x4 */ int Y;
-}; /* size 0x8 */
 
 class Data_Control {
 public:

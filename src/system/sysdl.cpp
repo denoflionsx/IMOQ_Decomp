@@ -1,15 +1,13 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\sysdl.cpp"
 #include "system/sysdl.h"
 
-void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int flag);
-
 ccDrawPacket* ccDrawPacket::root;
 
 void ccDrawPacket::Init(int size)
 {
     ccDrawPacket* p;
 
-    workTop = (ccDrawPacketTag*)_ccMalloc(0, size, 0, 0);
+    workTop = (ccDrawPacketTag*)ccMalloc(size);
     workTop->size = size;
     workTop->next = 0;
     workTop->grpRootPtr = 0;

@@ -67,20 +67,6 @@ typedef char check_size_ccLayer[sizeof(ccLayer) == 0x40 ? 1 : -1];
 
 extern ccLayer sysLayer;
 
-// Also in libcc3d_tex.h; declaration order affects codegen
-#ifndef LIBCC3D_TEX_H
-class sceGsClamp {
-public:
-    /* 0x00 bit 0 */ ulong WMS : 2;
-    /* 0x00 bit 2 */ ulong WMT : 2;
-    /* 0x00 bit 4 */ ulong MINU : 10;
-    /* 0x00 bit 14 */ ulong MAXU : 10;
-    /* 0x00 bit 24 */ ulong MINV : 10;
-    /* 0x00 bit 34 */ ulong MAXV : 10;
-    /* 0x00 bit 44 */ ulong pad44 : 20;
-}; /* size 0x8 */
-#endif
-
 class ccBufferSampling {
 public:
     /* 0x00 */ sceGsClamp clamp;
@@ -165,5 +151,26 @@ public:
     /* 0x00 */ ccLayer_d0 d0;
 }; /* size 0x30 */
 typedef char check_size_ccLayer_Packet[sizeof(ccLayer_Packet) == 0x30 ? 1 : -1];
+
+inline ccDLSort::ccDLSort()
+{
+    root = 0;
+}
+
+inline ccLayer::ccLayer()
+{
+}
+
+inline ccLayer::ccLayer(short pri, ccView* v)
+{
+    Init(pri, v);
+}
+
+class ccBufferReverce {
+public:
+    ccBufferReverce();
+    void Init();
+    void MakePacket();
+}; /* size 0x1 */
 
 #endif

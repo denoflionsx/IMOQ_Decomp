@@ -1,13 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\evtbl.cpp"
+#include "source/event.h"
 
 // Event tables: each event's script table and name, by area set (M main, S sub) and server.
-
-class ccEvTbl {
-public:
-    /* 0x00 */ short* tbl;
-    /* 0x04 */ char* str;
-}; /* size 0x8 */
-typedef char check_size_ccEvTbl[sizeof(ccEvTbl) == 0x8 ? 1 : -1];
 
 static short eventTblM101[270] = {
     1, 0, 4, 2, 0, -2, 3, 0, 0, 0, 113, 2, 114, 3, 10, 2, 113, 1, 10, 106, 114, 1, 6, 1, 6, 2, 156, 14, 1, 1, 15,
