@@ -65,7 +65,6 @@ public:
         return field;
     }
 
-#ifndef MOTHER_LEGACY_API
     int GetTown()
     {
         return town;
@@ -75,8 +74,6 @@ public:
     {
         return server;
     }
-
-#endif
 
     int GetFieldPrev()
     {
@@ -93,13 +90,10 @@ public:
         return dungeonPrev;
     }
 
-#ifndef MOTHER_LEGACY_API
     int GetBlock()
     {
         return block;
     }
-
-#endif
 
     int GetFloor()
     {
@@ -109,6 +103,14 @@ public:
     int GetFloorPrev()
     {
         return floorPrev;
+    }
+    int GetStatus()
+    {
+        return status;
+    }
+    void SetEnableResetFlag(int f)
+    {
+        enableReset = f;
     }
 }; /* size 0x88 */
 typedef char check_size_ccGame[sizeof(ccGame) == 0x88 ? 1 : -1];

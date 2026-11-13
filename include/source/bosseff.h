@@ -25,7 +25,9 @@ public:
         m_actCount = 0;
     }
     virtual void Draw() = 0;
-    virtual ~ccIBossEff();
+    virtual ~ccIBossEff()
+    {
+    }
 
     static ccBossCam* cmn_bossCam;
 }; /* size 0x10 */

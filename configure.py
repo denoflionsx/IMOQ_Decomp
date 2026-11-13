@@ -71,9 +71,8 @@ GAS_VERSION = '2.9-dtls13010'
 # Retail's exception table is empty; compiled ones are not linked.
 DATA_SECTIONS = {'.data', '.rodata', '.sdata', '.sbss', '.bss', '.init', '.vtables', '.exception', '.exceptix'}
 AS_FLAGS = '-EL -march=r5900 -mabi=o64 -G0 -no-pad-sections -mno-pdr -mno-branch-relocs -Iinclude'
-# Modern build (`--modern`, `ninja modern`): non-matching R5900 objects from a current GCC, in build/modern.
-# The EABI with 64-bit registers is retail's ABI and passes arguments as retail does. GCC pairs its 32-bit
-# pointers with a 32-bit `long`; include/types.h names the types whose retail width differs.
+# `--modern` / `ninja modern`: non-matching R5900 objects from a current GCC, in build/modern.
+# EABI with 64-bit registers is retail's ABI; `long` is 32-bit there (see include/types.h).
 # The game halts with null stores and puns types freely.
 MODERN_FLAGS = ('-EL -march=r5900 -mabi=eabi -mgp64 -mlong32 -mhard-float -msingle-float -mno-abicalls -fno-pic -G0 -O2 '
                 '-ffreestanding -fno-strict-aliasing -fno-delete-null-pointer-checks -fwrapv -nostdinc -Iinclude -Isrc')

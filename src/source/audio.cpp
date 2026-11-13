@@ -42,46 +42,9 @@ inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float a
     l->view->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, ay);
 }
 
-inline void SetLayer(ccSprite* s, ccLayer* l)
-{
-    s->layer = l;
-}
-
-inline void SetColorOf(ccSprite* s, int n)
-{
-    s->SetColor(n);
-}
-
-inline int GetParam(ccTscb* t, int i)
-{
-    return t->param[i];
-}
-
-inline void SetParam(ccTscb* t, int i, spointer v)
-{
-    t->param[i] = v;
-}
-
-inline void SetUVSize(ccSprite* s, int u, int v)
-{
-    s->su = u;
-    s->sv = v;
-}
-
 inline void SetDtBgm(ccSaveData* data, int number)
 {
     data->dtBgm = number;
-}
-
-inline void SetEnableReset(ccGame* g, int v)
-{
-    g->enableReset = v;
-}
-
-inline void SetBgColor(ccSystem* sys, unsigned int color)
-{
-    sys->bgColor = color;
-    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
 }
 
 int Audio_control::MainAudio_control()
@@ -136,10 +99,10 @@ int Audio_control::MainAudio_control()
             kanji = new ccKanji[Numremit];
             Strkanji = new ccKanji[Numremit];
             for (m = 0; m < Numremit; m++) {
-                SetLayer(&kanji[m], layer);
-                SetColorOf(&kanji[m], 7);
-                SetLayer(&Strkanji[m], layer);
-                SetColorOf(&Strkanji[m], 7);
+                kanji[m].SetDrawLayer(layer);
+                kanji[m].SetColor(7);
+                Strkanji[m].SetDrawLayer(layer);
+                Strkanji[m].SetColor(7);
             }
 
             ccSndMoviePlayer(1, NowNum);
@@ -153,7 +116,7 @@ int Audio_control::MainAudio_control()
             Accesmode = 4;
             pushflg = 0;
             pushcnt = 0;
-            SetEnableReset(game, 1);
+            game->SetEnableResetFlag(1);
         }
         break;
     case 1:
@@ -289,35 +252,34 @@ void Audio_control::SetData()
     scrmask = new ccMask(2, 0);
     if (WaveNumber) {
         for (m = 0; m < Numremit; m++) {
-            SetLayer(&kanji[m], layer);
-            SetColorOf(&kanji[m], 7);
+            kanji[m].SetDrawLayer(layer);
+            kanji[m].SetColor(7);
         }
     }
 
     if (StrNumber) {
         for (m = 0; m < Numremit; m++) {
-            SetLayer(&Strkanji[m], layer);
-            SetColorOf(&Strkanji[m], 7);
+            Strkanji[m].SetDrawLayer(layer);
+            Strkanji[m].SetColor(7);
         }
     }
 
     for (m = 0; m < 7; m++) {
-        SetLayer(&Infokanji[m], layer);
-        SetColorOf(&Infokanji[m], 7);
+        Infokanji[m].SetDrawLayer(layer);
+        Infokanji[m].SetColor(7);
     }
 
     ScrLayer = new ccLayer(0x81, 0);
     SetViewFrame(ScrLayer, Tmpsize.x, Tmpsize.y, Tmpsize.wid, Tmpsize.hi);
-    SetLayer(mask, layer);
+    mask->SetDrawLayer(layer);
     mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
-    SetLayer(scrmask, ScrLayer);
+    scrmask->SetDrawLayer(ScrLayer);
     scrmask->SetTex("xddesk01", "TEX_xddcurs1", 1);
 }
 
 void Audio_control::ControlDataSet(ccLayer* TempLayer)
 {
     layer = TempLayer;
-
     SetViewFrame(layer, laysize.x, laysize.y, laysize.wid, laysize.hi, 0.85714287f);
     ClearFlg = saveData->clearFlag;
 }
@@ -567,9 +529,9 @@ void Audio_control::SimplePlayStream(int num)
     ccStream* ccs;
 
     bgcol = ccSys->bgColor;
-    SetBgColor(ccSys, 0);
+    ccSys->SetClearColor(0);
     tsmStrm = ccStartThread((void (*)(void*))ccThExecuteStream, 0x21, 0x1000);
-    SetParam(tsmStrm, 0, num);
+    tsmStrm->SetParam(0, num);
     while ((ccs = ccGetStreamAdrs()) == 0) {
         ccBreathThread(1);
     }
@@ -579,7 +541,7 @@ void Audio_control::SimplePlayStream(int num)
     }
 
     for (;;) {
-        if (GetParam(tsmStrm, 0) == -1) {
+        if (tsmStrm->GetParamValue(0) == -1) {
             break;
         }
 
@@ -587,7 +549,7 @@ void Audio_control::SimplePlayStream(int num)
     }
 
     ccDeleteThread(tsmStrm);
-    SetBgColor(ccSys, bgcol & 0xFFFFFF);
+    ccSys->SetClearColor(bgcol & 0xFFFFFF);
 }
 
 void Audio_control::Wavelist()
@@ -603,10 +565,10 @@ void Audio_control::ChangeWeve()
     int NO;
 
     if (loadFlag == 1) {
-        if (GetParam(bgmLoad, 1) == 1) {
+        if (bgmLoad->GetParamValue(1) == 1) {
             ccDeleteThread(bgmLoad);
             loadFlag = 0;
-            SetEnableReset(game, 1);
+            game->SetEnableResetFlag(1);
             return;
         }
 
@@ -618,9 +580,9 @@ void Audio_control::ChangeWeve()
         NO = WaveList[listNO]->NO;
         if (NO != NowNum && loadFlag != 1) {
             bgmLoad = ccStartThread(BgmRead, 0x10, 0x800);
-            SetParam(bgmLoad, 0, reinterpret_cast<spointer>(&Wave[NO]));
-            SetParam(bgmLoad, 1, 0);
-            SetParam(bgmLoad, 2, NowNum);
+            bgmLoad->SetParam(0, reinterpret_cast<spointer>(&Wave[NO]));
+            bgmLoad->SetParam(1, 0);
+            bgmLoad->SetParam(2, NowNum);
             loadFlag = 1;
             NowNum = NO;
             SetDtBgm(saveData, NowNum);
@@ -702,12 +664,6 @@ void Audio_control::DrawBack()
     }
 }
 
-inline void SetScale(ccSprite* s, float w, float h)
-{
-    s->sx = w;
-    s->sy = h;
-}
-
 void Audio_control::SetLength(int MinMax, int Number)
 {
     float h;
@@ -727,8 +683,8 @@ void Audio_control::SetLength(int MinMax, int Number)
     }
 
     scrmask->SetTexPos(0, 23, 1);
-    SetUVSize(scrmask, 7, 7);
-    SetScale(scrmask, scrsize.wid, Len);
+    scrmask->SetTexelSize(7, 7);
+    scrmask->SetDrawSize(scrsize.wid, Len);
     x = Tmpsize.wid - scrsize.wid - 3.0f;
     moveY = (float)(Number - Numremit);
     Temp = (scrsize.hi - Len) / moveY;
@@ -771,7 +727,7 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
                 Infokanji[3].Disp(ccKanjiStrSeparate(strList->comment, 1));
             }
             else {
-                SetColorOf(&Strkanji[n], 7);
+                Strkanji[n].SetColor(7);
                 Strkanji[n].SetPos(32.0f, n * 17 + 5);
                 Strkanji[n].Disp(strList->name);
             }
@@ -789,10 +745,10 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
                 Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 8));
             }
             else {
-                SetColorOf(&Strkanji[n], 0);
+                Strkanji[n].SetColor(0);
                 Strkanji[n].SetPos(32.0f, n * 17 + 5);
                 Strkanji[n].Disp(strList->name);
-                SetColorOf(&Strkanji[n], 7);
+                Strkanji[n].SetColor(7);
             }
         }
 

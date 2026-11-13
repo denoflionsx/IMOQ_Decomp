@@ -1729,11 +1729,6 @@ inline void ccDeleteFieldGimmick(ccEntryCtrl* entc)
     }
 }
 
-static inline int GameStatus(ccGame* g)
-{
-    return g->status;
-}
-
 #pragma push
 #pragma inline_depth(4)
 void ccThEntryCtrlDelete(void* t)
@@ -1742,7 +1737,7 @@ void ccThEntryCtrlDelete(void* t)
     int gameSta;
 
     entc = (ccEntryCtrl*)t;
-    gameSta = GameStatus(game);
+    gameSta = game->GetStatus();
     if (game->CheckSceneReplace() || gameSta != 5) {
         entc->deleteAllObject();
     }

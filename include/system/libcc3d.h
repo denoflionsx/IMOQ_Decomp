@@ -44,9 +44,7 @@ class ccModifier;
 class ccShadowPacket;
 class ccTexChunk;
 class ccView;
-#ifdef CCCLUMP_STREAM_CTOR
 class ccStream;
-#endif
 
 class ccCoord {
 public:
@@ -87,6 +85,21 @@ public:
             _SetLWMatrix();
         }
     }
+    void SetLocalTp(float tp)
+    {
+        localtp = tp;
+    }
+    void GetWorldPos(float* p)
+    {
+        UpdateLWMatrix();
+        sceVu0CopyVector(p, lwMatrix[3]);
+    }
+    void SetTransMatrix(float* p)
+    {
+        sceVu0UnitMatrix(matrix);
+        sceVu0TransMatrix(matrix, matrix, p);
+        matCalcSW = 1;
+    }
 }; /* size 0x90 */
 typedef char check_size_ccCoord[sizeof(ccCoord) == 0x90 ? 1 : -1];
 
@@ -97,15 +110,11 @@ public:
     /* 0x98 */ unsigned short objNum;
     /* 0x9A bit 0 */ unsigned short dupObj : 1;
 
-#if defined(BOSSEFF_IMPL) || defined(CCCLUMP_DEFAULT_CTOR)
     ccClump()
     {
     }
-#endif
     ccClump(ccClumpChunk* chunk);
-#ifdef CCCLUMP_STREAM_CTOR
     ccClump(ccStream* ccsc, const char* name);
-#endif
     ~ccClump();
     void Init(ccClumpChunk* chunk);
     void SetFogSw(int sw);
@@ -225,6 +234,23 @@ public:
     void SetFog(float fogNear, float fogFar, float fogMin, float fogMax, unsigned int color);
     void SetFog(float fogNear, float fogFar, unsigned int color);
     void SetLightMatrix(float (*lightNormal)[4], float (*lightColor)[4], float* checkPos);
+
+    void SetShadowAlpha(float a)
+    {
+        shadowAlpha = ((int)(256.0f * a) + 1) >> 1;
+    }
+    void ResetShadowAlpha(int a)
+    {
+        shadowAlpha = a;
+    }
+    void AddLightGrp(ccLight* l)
+    {
+        lightGrp.AddGrp(l);
+    }
+    void DelLightGrp(ccLight* l)
+    {
+        lightGrp.DelGrp(l);
+    }
 }; /* size 0xe0 */
 typedef char check_size_ccDrawEnv[sizeof(ccDrawEnv) == 0xe0 ? 1 : -1];
 

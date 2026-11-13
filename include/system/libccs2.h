@@ -132,6 +132,10 @@ public:
             return _AnimateForward(frameSpd);
         }
     }
+    unsigned int GetAnmFrameMax()
+    {
+        return anmChunk->frameMax;
+    }
 }; /* size 0x110 */
 typedef char check_size_ccAnm[sizeof(ccAnm) == 0x110 ? 1 : -1];
 

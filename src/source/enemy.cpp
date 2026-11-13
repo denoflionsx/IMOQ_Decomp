@@ -105,10 +105,6 @@ void ccEnemyCheckNote(ccAnmNote* note)
     ene->note(note);
 }
 
-void ccEnemy::note(ccAnmNote* note)
-{
-}
-
 ccEnemy::ccEnemy()
 {
     targetFlag = actionFlag = drainFlag = moveFlag = madFlag = virusFlag = 0;
@@ -199,23 +195,6 @@ unsigned char ccEnemy::main()
     return 0;
 }
 
-void ccEnemy::exclusive()
-{
-}
-
-void ccEnemy::action()
-{
-}
-
-void ccEnemy::think()
-{
-}
-
-unsigned char ccEnemy::freeze()
-{
-    return freezeFlag != 0;
-}
-
 typedef void (*ccNoteFunc)(ccAnmNote*);
 
 inline void* GetChunk(ccStream* s, char* name)
@@ -235,7 +214,7 @@ void ccEnemy::initEnemyCCS(ccEntry* ent)
     ccEnemyParamData* dt;
 
     anmTbl = ent->anm;
-    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
+    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
     ccEntryChangeCLUT(ent, clump);
     anm = new ccAnm;
     anm->ApplyClump(clump, ccsc);
@@ -244,11 +223,11 @@ void ccEnemy::initEnemyCCS(ccEntry* ent)
     bid = ccCheckMiddleBoss(eneId);
     if (bid >= 0) {
         ccsc2 = ent->ccsc2;
-        clump2 = new ccClump((ccClumpChunk*)GetChunk(ccsc2, "CMP_trall"));
+        clump2 = new ccClump((ccClumpChunk*)ccsc2->GetChunkAdrsF("CMP_trall", 0));
         anm2 = new ccAnm;
         anm2->ApplyClump(clump2, ccsc2);
         ccGetNameBossAnm(anmTbl[6], anmName);
-        anm2->SetAnm((ccAnmChunk*)GetChunk(ccsc2, anmName), 0);
+        anm2->SetAnm((ccAnmChunk*)ccsc2->GetChunkAdrsF(anmName, 0), 0);
         anm2->SetShadowSw(0);
         ccs2Flag = 1;
         fadeFlag = 0;
@@ -471,11 +450,6 @@ void ccEnemy::routineEnemy()
     }
 }
 
-inline ccChar* PersonOf(ccChar* c)
-{
-    return c->affectPerson;
-}
-
 static inline short MaxHPOf(ccChar* character)
 {
     return character->maxHP;
@@ -529,7 +503,7 @@ unsigned char ccEnemy::affectEnemy()
     case 3:
         sceVu0CopyVector(dpos, pos);
         ccEntryFlyFontNew(2, afp, dpos, this, 1.0f, 1.0f);
-        ccHitMarkDisp(this, PersonOf(this));
+        ccHitMarkDisp(this, GetAffectPerson());
         if (afp >= 0) {
             afc = affectPerson;
             if ((afc->base->type & 4) && !((ccSpcChar*)afc)->partyFlag) {

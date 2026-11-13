@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\common.cpp"
-#define CCCHAR_BOSS_PARAM
 #define CCCHAR_ENEMY_PARAM
 
 #include "include_asm.h"
@@ -194,16 +193,6 @@ void ccChar::EntryAffect(ccChar* ch, short t, short p0, short p1, short p2)
     }
 }
 
-inline void SetShadowAlpha(ccDrawEnv* e, float a)
-{
-    e->shadowAlpha = ((int)(256.0f * a) + 1) >> 1;
-}
-
-inline void ResetShadowAlpha(ccDrawEnv* e, int a)
-{
-    e->shadowAlpha = a;
-}
-
 int ccChar::Draw()
 {
     int result;
@@ -296,10 +285,10 @@ int ccChar::Draw()
 
     transparency = setTransparency * rate;
     if (near) {
-        SetShadowAlpha(ccDrawEnv::active, setTransparency);
+        (ccDrawEnv::active)->SetShadowAlpha(setTransparency);
     }
     else {
-        SetShadowAlpha(ccDrawEnv::active, transparency);
+        (ccDrawEnv::active)->SetShadowAlpha(transparency);
     }
 
     anm->localtp = transparency;
@@ -323,7 +312,7 @@ int ccChar::Draw()
         result = 1;
     }
 
-    ResetShadowAlpha(ccDrawEnv::active, 0x80);
+    (ccDrawEnv::active)->ResetShadowAlpha(0x80);
     ccDrawEnv::active->ResetFogBlend();
     worldman->SetActiveLayer(0);
     return result;
@@ -947,18 +936,13 @@ void ccStoreSpcConditionOne(ccChar* ch)
     con[i].conditionNum = ch->conditionNum;
 }
 
-inline int FieldOf(ccGame* g)
-{
-    return g->field;
-}
-
 void ccRestoreSpcCondition(ccChar* ch)
 {
     int i;
     ccStoreCondition* con;
     ccSpcParam* param;
 
-    if ((game->area != 1 || FieldOf(game) != 13 || saveData->eventStatus[39] != 1) && game->area != 0 && game->areaPrev != -1) {
+    if ((game->area != 1 || game->GetField() != 13 || saveData->eventStatus[39] != 1) && game->area != 0 && game->areaPrev != -1) {
         con = storeCondition;
         i = ch->base->id;
         param = (ccSpcParam*)ch->personality;
@@ -1139,11 +1123,6 @@ void ccChar::LevelDown()
     }
 }
 
-static inline ccSpcParam* SpcParamOf(ccChar* c)
-{
-    return (ccSpcParam*)c->personality;
-}
-
 static inline ccEnemyParam* EnemyParamOf(ccChar* c)
 {
     return (ccEnemyParam*)c->personality;
@@ -1152,11 +1131,6 @@ static inline ccEnemyParam* EnemyParamOf(ccChar* c)
 static inline ccBossParam* BossParamOf(ccChar* c)
 {
     return (ccBossParam*)c->personality;
-}
-
-inline ccCondition* ConditionOf(ccChar* c)
-{
-    return &c->condition;
 }
 
 inline int TypeOf(ccChar* c)
@@ -1228,7 +1202,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
 
     rec = 0;
     sat = &sk->attribute;
-    charType = TypeOf(this);
+    charType = base->type;
     if (charType & 7) {
         bbt = &((ccSpcParam*)personality)->real.battleAbility;
         bat = &((ccSpcParam*)personality)->real.attribute;
@@ -1276,20 +1250,20 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
     tatElm = 0;
     adef = 0;
     if (charType & 7) {
-        tbt = &SpcParamOf(t)->real.battleAbility;
-        tat = &SpcParamOf(t)->real.attribute;
+        tbt = &((ccSpcParam*)t->personality)->real.battleAbility;
+        tat = &((ccSpcParam*)t->personality)->real.attribute;
     }
     else if (charType & 0x60) {
-        tbt = &EnemyParamOf(t)->real.battleAbility;
+        tbt = &((ccEnemyParam*)t->personality)->real.battleAbility;
         tbtElm = &ccGetEnemyParam(t->base->id)->elm.battleAbility;
-        tat = &EnemyParamOf(t)->real.attribute;
+        tat = &((ccEnemyParam*)t->personality)->real.attribute;
         tatElm = &ccGetEnemyParam(t->base->id)->elm.attribute;
         adef = ccGetEnemyParam(t->base->id)->Exdefense;
     }
     else if (charType & 0x80) {
         tbt = &BossParamOf(t)->real.battleAbility;
         tbtElm = &ccGetBossParam(t->base->id)->elm.battleAbility;
-        tat = &BossParamOf(t)->real.attribute;
+        tat = &((ccBossParam*)t->personality)->real.attribute;
         tatElm = &ccGetBossParam(t->base->id)->elm.attribute;
         adef = ccGetBossParam(t->base->id)->Exdefense;
     }
@@ -1640,7 +1614,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
             }
 
             if (h < 0 && !sk->cost && !(adef & 0xFD)) {
-                ccCondition* con = ConditionOf(this);
+                ccCondition* con = GetCondition();
                 ccEnemy* en = (ccEnemy*)t;
 
                 if (con->critical && rand() % 100 <= con->critical) {
@@ -2484,10 +2458,10 @@ int ccChar::CheckCharAttribute(int flag)
     if (TypeOf(this) & 4) {
         att = &ccGetCharParam(base->id)->elm.attribute;
     }
-    else if (TypeOf(this) & 0x60) {
+    else if (base->type & 0x60) {
         att = &ccGetEnemyParam(base->id)->elm.attribute;
     }
-    else if (TypeOf(this) & 0x80) {
+    else if (base->type & 0x80) {
         att = &ccGetBossParam(base->id)->elm.attribute;
     }
     else {
@@ -3094,16 +3068,6 @@ inline void ReduceErosion(ccSaveData* data, int erosion)
     }
 }
 
-inline ccChar* PartyMemberOf(ccParty* party, int n)
-{
-    return party->memberChar[n];
-}
-
-inline int CheckPartyMemberFlag(ccSaveData* data, int member)
-{
-    return data->partyMemberFlag & (1 << member);
-}
-
 inline int CheckPartyMemberExp(ccSaveData* data, int member)
 {
     return data->partyMemberExp & (1 << member);
@@ -3126,7 +3090,7 @@ void ccExpDistributor(short lv)
     for (i = 0; i < 18; i++) {
         n = checkPartyMenberNum(i);
         if (n != -1) {
-            pc = PartyMemberOf(&ccPartyManager, n);
+            pc = ccPartyManager.GetMemberChar(n);
             if (!pc->condition.dead && pc->base->level < 99) {
                 int dlv;
                 int exp;
@@ -3146,7 +3110,7 @@ void ccExpDistributor(short lv)
                 ccEntryFlyFontNewExp(19, exp, pos, pc);
             }
         }
-        else if (CheckPartyMemberFlag(saveData, i) && CheckPartyMemberExp(saveData, i)) {
+        else if (saveData->IsPartyMember(i) && CheckPartyMemberExp(saveData, i)) {
             sp = &saveData->spcParam[i];
             if (sp->base.level < 99) {
                 int dlv;

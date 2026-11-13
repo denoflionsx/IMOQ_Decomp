@@ -40,11 +40,6 @@ public:
 typedef char check_size_LINKELEMENT_T[sizeof(LINKELEMENT_T) == 0x210 ? 1 : -1];
 #endif
 
-inline void SetKanjiLayer(ccSprite* k, ccLayer* l)
-{
-    k->layer = l;
-}
-
 inline void SetKanjiKt(ccKanji* k, short kt)
 {
     k->kt = kt;
@@ -120,7 +115,7 @@ public:
             l = &sysLayer;
         }
 
-        SetKanjiLayer(m_kanji, l);
+        m_kanji->SetDrawLayer(l);
         m_setLayer = l;
     }
     void SetKt(short kt)
@@ -885,9 +880,9 @@ void ccThStaffRollLine::SetLink(ccSRData* data)
     newElm = new LINKELEMENT_T;
     newElm->data = data;
     newElm->next = 0;
-    SetKanjiLayer(&newElm->kanji, Layer());
+    newElm->kanji.SetDrawLayer(Layer());
     newElm->kanji.kt = 3;
-    SetKanjiLayer(&newElm->kanjiBack, Layer());
+    newElm->kanjiBack.SetDrawLayer(Layer());
     newElm->kanjiBack.kt = 3;
     last = m_linkRoot;
     while (last && last->next) {

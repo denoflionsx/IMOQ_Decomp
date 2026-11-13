@@ -34,21 +34,6 @@ public:
 typedef char check_size_ccGimBox[sizeof(ccGimBox) == 0x1f0 ? 1 : -1];
 #endif
 
-inline void SetShadowAlpha(ccDrawEnv* e, float a)
-{
-    e->shadowAlpha = ((int)(256.0f * a) + 1) >> 1;
-}
-
-inline void ResetShadowAlpha(ccDrawEnv* e, int a)
-{
-    e->shadowAlpha = a;
-}
-
-inline ccChar* AffectPersonOf(ccChar* c)
-{
-    return c->affectPerson;
-}
-
 #pragma align(8)
 const char tboxAnimTbl[4][30] = { "ANM_xgbbox00", "ANM_xgbbox01", "ANM_xgbbox02", "ANM_xgbbox03" };
 #pragma align
@@ -261,7 +246,7 @@ void ccGimBox::invokeTrap()
     float lpos[4];
 
     ccSpcMessageOpenTrapBox();
-    ltg = AffectPersonOf(this);
+    ltg = GetAffectPerson();
     switch (entParam.param[2]) {
     case 0:
         TrapDamage(this, ltg);
@@ -593,14 +578,14 @@ unsigned char ccGimBox::main()
         if (dispSW) {
             rate = ccGetCameraTransparency(pos, 0.0f, 0.0f, 7000.0f, 600.0f);
             rate *= setTransparency;
-            SetShadowAlpha(ccDrawEnv::active, rate);
+            (ccDrawEnv::active)->SetShadowAlpha(rate);
             ccDrawEnv::active->shadowLength = base->height + 2.0f * base->height;
             anm->localtp = rate;
             worldman->SetActiveLayer(layer);
             anm->SetMatrix_PosRotZYX(pos, dirc);
             anm->Draw();
             worldman->SetActiveLayer(0);
-            ResetShadowAlpha(ccDrawEnv::active, 0x80);
+            (ccDrawEnv::active)->ResetShadowAlpha(0x80);
         }
     }
 

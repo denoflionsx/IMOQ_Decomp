@@ -22,17 +22,6 @@ extern signed short camID;
 
 #include "source/area02.h"
 
-inline void* GetSubst(ccAnm* anm, char* name)
-{
-    return anm->GetSubstAdrsF(name, 0);
-}
-
-inline void SetBgColor(ccSystem* sys, unsigned int color)
-{
-    sys->bgColor = color;
-    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
-}
-
 inline void RemoveLight(ccLight* l)
 {
     ccLight* p = l;
@@ -95,7 +84,7 @@ EVENTAREA02::EVENTAREA02()
     b = 0x1E;
     fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(1500.0f, 12000.0f, 0.0f, 70.0f, fogcolor);
-    SetBgColor(ccSys, fogcolor);
+    ccSys->SetClearColor(fogcolor);
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
@@ -207,7 +196,7 @@ void EVENTAREA02::ChangeBlock(int block)
         lgtAnm = new ccAnm;
         lgtAnm->SetLightEnv((ccAnmOption)1);
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se1_2bac1a", 0), 0);
-        GetSubst(lgtAnm, eventarea02Light[0].lightName);
+        lgtAnm->GetSubstAdrsF(eventarea02Light[0].lightName, 0);
         lgtAnm->AnimateForward();
         lightNum = 0;
         lgtAnm->GetAmbient(amb);
@@ -215,14 +204,14 @@ void EVENTAREA02::ChangeBlock(int block)
         for (i = 0; i < sizeof(eventarea02Light) / sizeof(LIGHT_INFO); i++) {
             switch (eventarea02Light[i].type) {
             case 0:
-                dist = (ccDistantLight*)GetSubst(lgtAnm, eventarea02Light[i].lightName);
+                dist = (ccDistantLight*)lgtAnm->GetSubstAdrsF(eventarea02Light[i].lightName, 0);
                 cc3d->lightGrp.AddGrp(dist);
                 worldman->SetLightDirection(dist);
                 lightList[lightNum] = dist;
                 lightNum++;
                 break;
             case 1:
-                omni = (ccOmniLight*)GetSubst(lgtAnm, eventarea02Light[i].lightName);
+                omni = (ccOmniLight*)lgtAnm->GetSubstAdrsF(eventarea02Light[i].lightName, 0);
                 cc3d->lightGrp.AddGrp(omni);
                 lightList[lightNum] = omni;
                 lightNum++;
@@ -255,7 +244,7 @@ void EVENTAREA02::ChangeBlock(int block)
         lgtAnm = new ccAnm;
         lgtAnm->SetLightEnv((ccAnmOption)1);
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se1_2bac2a", 0), 0);
-        GetSubst(lgtAnm, eventarea0202Light[0].lightName);
+        lgtAnm->GetSubstAdrsF(eventarea0202Light[0].lightName, 0);
         lgtAnm->AnimateForward();
         lightNum = 0;
         lgtAnm->GetAmbient(amb);
@@ -263,14 +252,14 @@ void EVENTAREA02::ChangeBlock(int block)
         for (i = 0; i < sizeof(eventarea0202Light) / sizeof(LIGHT_INFO); i++) {
             switch (eventarea0202Light[i].type) {
             case 0:
-                dist = (ccDistantLight*)GetSubst(lgtAnm, eventarea0202Light[i].lightName);
+                dist = (ccDistantLight*)lgtAnm->GetSubstAdrsF(eventarea0202Light[i].lightName, 0);
                 cc3d->lightGrp.AddGrp(dist);
                 worldman->SetLightDirection(dist);
                 lightList[lightNum] = dist;
                 lightNum++;
                 break;
             case 1:
-                omni = (ccOmniLight*)GetSubst(lgtAnm, eventarea0202Light[i].lightName);
+                omni = (ccOmniLight*)lgtAnm->GetSubstAdrsF(eventarea0202Light[i].lightName, 0);
                 cc3d->lightGrp.AddGrp(omni);
                 lightList[lightNum] = omni;
                 lightNum++;

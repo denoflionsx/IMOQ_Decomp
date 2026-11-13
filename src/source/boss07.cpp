@@ -1,6 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss07.cpp"
-#define CCCHAR_BOSS_PARAM
-
 #include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
@@ -29,24 +27,9 @@
 #include "source/effect2.h"
 #include "source/bosseff.h"
 
-inline void CopyPosOf(float* d, ccChar* c)
-{
-    sceVu0CopyVector(d, c->pos);
-}
-
-inline void CopyDircOf(float* d, ccChar* c)
-{
-    sceVu0CopyVector(d, c->dirc);
-}
-
 inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
 {
     b->m_func = f;
-}
-
-inline void SetPP(ccBossParam* p, short pp)
-{
-    p->PP = pp;
 }
 
 class ccBoss07 : public ccBoss {
@@ -117,15 +100,6 @@ ccEffect* effSkillStart(ccChar* ch, int id, int p0, int p1);
 void effResistantShield(ccChar* ch, int type, int t);
 int ccSkillCheckType(int id);
 
-inline void OpenBossMenu(ccMenuCtrl* menu, int stream, int member)
-{
-    menu->streamNum = stream;
-    menu->streamFlag = 1 << member;
-    menu->openReqNum = 0x104A;
-    menu->mode = 0;
-    menu->firstTime = 1;
-}
-
 static char* boss0xAnmTbl[28] = {
     "ANM_ex71nut0", 0, 0, 0, "ANM_ex71atc0", 0, 0, 0, 0, 0, 0, 0, "ANM_ex7xnut0", "ANM_ex7xatc0", "ANM_ex7xdea0", 0, 0, 0, 0, 0, 0, "ANM_ex71in0", 0, 0, 0, 0, 0, 0,
 };
@@ -177,8 +151,8 @@ ccBoss07::ccBoss07()
     OnDraw();
     OnBodyHit();
     OnCheatHP();
-    CopyPosOf(pos, (ccChar*)plw.pw);
-    CopyDircOf(dirc, (ccChar*)plw.pw);
+    ((ccChar*)plw.pw)->GetPos(pos);
+    ((ccChar*)plw.pw)->GetDirc(dirc);
     pos[1] -= 500.0f;
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = base->width;
@@ -294,7 +268,7 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
                 abs(ccRand());
                 chNum = 0;
                 for (i = 0; i < 3; i++) {
-                    ccChar* ch = ccPartyManager.memberChar[i];
+                    ccChar* ch = ccPartyManager.GetMemberChar(i);
 
                     if (ccCheckTarget(ch) && ch->condition.dead == 0) {
                         chTbl[chNum++] = ch;
@@ -434,7 +408,7 @@ void ccBoss07::Affect()
         break;
     case 21:
         OnThinkDrain();
-        SetPP((ccBossParam*)personality, -1);
+        ((ccBossParam*)personality)->SetPP(-1);
         ((ccBossParam*)personality)->PPcount = 0;
         break;
     default:
@@ -652,7 +626,7 @@ void ccBoss07::OnThinkSacrifice()
     case 1:
         if (actCount++ == 30) {
             pn = ccPartyManager.CheckMemberID(targetChar->base->id);
-            OpenBossMenu(ccMenu, 97, pn);
+            ccMenu->RequestStreamMenu(97, 1 << pn);
             actCount = 0;
             actProccess++;
         }
@@ -986,7 +960,7 @@ void ccBoss07::OnThinkDataDrainAtk()
         LockPlayer(0);
         EraseCmndTarget();
         pn = ccPartyManager.CheckMemberID(targetChar->base->id);
-        OpenBossMenu(ccMenu, 98, pn);
+        ccMenu->RequestStreamMenu(98, 1 << pn);
         actProccess++;
         break;
     case 1:

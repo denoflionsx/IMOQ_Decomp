@@ -68,12 +68,6 @@ public:
 
 ccSprite* menuWin;
 
-static inline void SetTexSize(ccSprite* s, int u, int v)
-{
-    s->su = u;
-    s->sv = v;
-}
-
 static inline void SetScale(ccSprite* s, float w, float h)
 {
     s->sx = w;
@@ -1440,8 +1434,8 @@ void ccFacePanel::Draw(float x, float y, int a)
     win->DispTarget(8, 1);
     hsx = 74.0f + x;
     win->SetTexPos(68, 128, 2);
-    SetTexSize(win, 8, 16);
-    SetScale(win, 8.0f, 25.0f);
+    win->SetTexelSize(8, 16);
+    win->SetDrawSize(8.0f, 25.0f);
     win->ctrl |= 0x20;
     win->SetPos(hsx, 6.0f + (24.0f + y));
     win->MakePacket(1, 1);
@@ -1460,14 +1454,14 @@ void ccFacePanel::Draw(float x, float y, int a)
     win->SetPos(60.0f + (8.0f + (10.0f + hsx)), 6.0f + (52.0f + y));
     win->MakePacket(1, 1);
     win->SetTexPos(0, 128, 1);
-    SetScale(win, 84.0f, 16.0f);
-    SetTexSize(win, 84, 16);
+    win->SetDrawSize(84.0f, 16.0f);
+    win->SetTexelSize(84, 16);
     win->SetPos(6.0f + hsx, 24.0f + y);
     win->MakePacket(0, 1);
     win->SetPos(6.0f + hsx, 52.0f + y);
     win->MakePacket(1, 1);
     win->SetTexPos(84, 128, 1);
-    SetTexSize(win, 8, 8);
+    win->SetTexelSize(8, 8);
     hp = mhp = saveData->spcParam[0].maxHP;
     n0 = hp * 56 / mhp;
     win->SetDrawSize(n0, 8.0f);
@@ -1511,8 +1505,8 @@ void ccFacePanel::Draw(float x, float y, int a)
     face->SetColor(7);
     face->SetAlpha(a);
     face->SetPos(x, y);
-    SetTexSize(face, 96, 96);
-    SetScale(face, 96.0f, 96.0f);
+    face->SetTexelSize(96, 96);
+    face->SetDrawSize(96.0f, 96.0f);
     face->MakePacket(0, 1);
     win->SendPacket();
     face->SendPacket();

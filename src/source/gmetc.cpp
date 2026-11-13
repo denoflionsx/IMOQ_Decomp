@@ -413,11 +413,6 @@ inline void FlashOut()
     scFadeDef->EntryFlash(10, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
 }
 
-inline void ShrinkScale(float* s)
-{
-    ccSetDist(s, 0.0f, 0.12f);
-}
-
 inline void DustRing(float* p)
 {
 
@@ -485,7 +480,7 @@ unsigned char ccGimEtc::ctrlFountain()
             radCnt = 0.0f;
             spiritFlag = 1;
             ccSeOn(0xD7);
-            for (i = 0; i < 2; i++) {
+            for (int i = 0; i < 2; i++) {
                 lgt[i]->farDownStart = 0.0f;
                 SetFarDown(lgt[i], 1500.0f);
                 switch (spiritType) {
@@ -639,9 +634,9 @@ unsigned char ccGimEtc::ctrlFountain()
         else {
             ccSetDist(&pos[2], 1800.0f, 0.08f);
             bounceCnt = 0;
-            ShrinkScale(&scale0[0]);
-            ShrinkScale(&scale0[1]);
-            ShrinkScale(&scale0[2]);
+            ccSetDist(&scale0[0], 0.0f, 0.12f);
+            ccSetDist(&scale0[1], 0.0f, 0.12f);
+            ccSetDist(&scale0[2], 0.0f, 0.12f);
         }
 
         if (actCnt > 5 && actCnt < 60 && (actCnt & 3) == 2) {
@@ -724,8 +719,8 @@ unsigned char ccGimEtc::ctrlFountain()
 
                 lgt[i]->intensity = 0.5 + (1.0f + sinf(DEG2RAD(bounceDeg[3])));
                 SetFarDown(lgt[i], 1000.0f + 1000.0f * (1.0f + sinf(DEG2RAD(bounceDeg[3]))));
-                SetWorldPos(lgt[i], lpos);
-                AddLight(lgt[i]);
+                lgt[i]->SetTransMatrix(lpos);
+                cc3d->AddLightGrp(lgt[i]);
             }
 
             lgtFlag = 1;

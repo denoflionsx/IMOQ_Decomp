@@ -1,6 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\kyvia03.cpp"
 #define CCCHAR_ENEMY_PARAM
-#define CCCHAR_BOSS_PARAM
 #include "include_asm.h"
 #include "libvu0.h"
 #include "source/areabk0.h"
@@ -34,11 +33,6 @@ extern ccParticleForceFieldParam KyviaGeneratorForceField[];
 extern ccParticleGeneratorParam MissileSmokeGenerator[];
 extern ccParticleForceFieldParam MissileSmokeForceField[];
 
-static inline void SetForbid(short f, ccMenuCtrl* m)
-{
-    m->forbid = f;
-}
-
 static inline void StopMotion(ccBoss* boss, float rate)
 {
     boss->SpdDown(0.0f, rate);
@@ -50,47 +44,6 @@ static inline void StopBoss(ccBoss* boss)
     boss->SpdDown(0.0f, 5.0f);
 }
 
-static inline void SetDistSW(ccParticleGenerator* gp, int f)
-{
-    gp->distSW = f;
-}
-
-static inline float XrotOf(ccBossCam* cam)
-{
-    return cam->Xrot;
-}
-
-inline void SetSyncPos(ccParticleGenerator* gp, float* p)
-{
-    gp->syncPosType = 0;
-    gp->syncPos = p;
-}
-
-inline void CopyWorldPos(float* d, ccCoord* c)
-{
-    c->UpdateLWMatrix();
-    sceVu0CopyVector(d, c->lwMatrix[3]);
-}
-
-static inline void SetInitLock(ccBossCam* c, unsigned char f)
-{
-    c->InitLock = f;
-}
-
-static inline void OpenBossMenu(ccMenuCtrl* m, int stream, int flag)
-{
-    m->streamNum = stream;
-    m->streamFlag = flag;
-    m->openReqNum = 0x104A;
-    m->mode = 0;
-    m->firstTime = 1;
-}
-
-static inline short HPOf(ccChar* c)
-{
-    return c->HP;
-}
-
 static inline void SetBossCamMode(ccBoss* b, int m)
 {
     b->bossCam->SetMode(m, 0.0f, 0, 0);
@@ -100,21 +53,6 @@ static inline void SetCamRotXLimit(ccBoss* b)
 {
 #pragma stale_hascall(1)
     b->bossCam->SetRotXLimit(0.6f);
-}
-
-static inline void SetDammyCam(kyviaCore* c, ccBossCam* cam)
-{
-    c->DammyBossCam = cam;
-}
-
-static inline void SetZrotControl(ccBossCam* c, unsigned char f)
-{
-    c->ZrotControlFlg = f;
-}
-
-static inline void SetAtkFlg(kyviaCore* c, short f)
-{
-    c->kAtkFlg = f;
 }
 
 class ccAnm;
@@ -330,7 +268,7 @@ ccBossKyvia03::ccBossKyvia03(int kLv)
     CamRotX = 0.25f;
     bossCam->Xrot = CamRotX;
     SetCamRotXLimit(this);
-    SetZrotControl(bossCam, 1);
+    bossCam->SetZrotControlFlag(1);
     anmw = new ccAnm;
     anmw->SetAnm(ccsc, "ANM_ex0batc0", 0);
     transDist = 0;
@@ -355,7 +293,7 @@ ccBossKyvia03::ccBossKyvia03(int kLv)
     SlaveCore = slv;
     CORE_THIS = SlaveCore;
     for (i = 0; i < 1; i++) {
-        SetDammyCam(slv, bossCam);
+        slv->SetDammyBossCam(bossCam);
         slv->CoreInit(kLv);
         slv->SetMaster(this, i);
         slv->kAtkFlg = 0;
@@ -452,7 +390,7 @@ void ccBossKyvia03::Action()
             bossCam->QuakeCam(QuakeVector);
         }
 
-        StopMotion(this, 5.0f);
+        this->SpdDown(0.0f, 5.0f);
         break;
     case 2:
         switch (actProccess) {
@@ -514,8 +452,8 @@ void ccBossKyvia03::Action()
             DedDmgVec[1] -= 720.0f;
             DedDmgVec[0] = 0.0f;
             DeadGp = new ccParticleGenerator(&KyviaDmgGenerator[1], &KyviaDmgGeneratorForceField[2], &KyviaDmgGeneratorForceField[3], 0, 0);
-            SetSyncPos(DeadGp, DedDmgVec);
-            SetDistSW(DeadGp, 0);
+            DeadGp->SyncPos(DedDmgVec);
+            DeadGp->SetDistSW(0);
             startParticleGenerator(DeadGp);
             actCount = 0;
             ccSeOn3DNote(0xC0, pos, 48);
@@ -550,9 +488,9 @@ void ccBossKyvia03::Action()
                 DedDmgVec[2] -= 0.55f;
             }
 
-            if (1.0f < 100.0f * XrotOf(bossCam)) {
-                dmyX = XrotOf(bossCam) / 20.0f;
-                dmyX = XrotOf(bossCam) - dmyX;
+            if (1.0f < 100.0f * bossCam->GetXrot()) {
+                dmyX = bossCam->Xrot / 20.0f;
+                dmyX = bossCam->Xrot - dmyX;
                 bossCam->Xrot = dmyX;
             }
 
@@ -711,8 +649,8 @@ void ccBossKyvia03::DeadKyviaCam()
 
 void ccBossKyvia03::Main()
 {
-    int i;
     ccChar* ch;
+    int i;
 
     if (!exit) {
         CalcReal(0);
@@ -722,14 +660,14 @@ void ccBossKyvia03::Main()
         centerDirc = ccGetDirc(posP, centerPosP);
         if (lockPlayer) {
             for (i = 0; i < 3; i++) {
-                ch = ccPartyManager.memberChar[i];
+                ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch)) {
                     ch->EntryAffect(this, 5, 0x7FFF, 0, 0);
                 }
             }
 
             if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
-                SetForbid(1, ccMenu);
+                ccMenu->SetMenuForbid(1);
                 if (bReserveForbidChatExcept) {
                     ccMenu->forbidChatExcept = 1;
                 }
@@ -866,7 +804,7 @@ void ccBossKyvia03::SwitchActionPattern()
                 break;
             }
 
-            if (DiscLV == 3 && HPOf(SlaveCore) < 0.7 * MaxHP) {
+            if (DiscLV == 3 && SlaveCore->GetHP() < 0.7 * MaxHP) {
                 AtkPatMode++;
             }
             else {
@@ -890,10 +828,10 @@ void ccBossKyvia03::SwitchDeadCheck()
     }
     else if (SlaveCore->kAtkFlg == 1) {
         ChangeAction(1, 0, 4);
-        SetAtkFlg(SlaveCore, 3);
+        SlaveCore->SetAtkFlag(3);
     }
     else if (SlaveCore->kAtkFlg == 3) {
-        SetAtkFlg(SlaveCore, 2);
+        SlaveCore->SetAtkFlag(2);
     }
     else if (SlaveCore->kDmgFlg == 4) {
         // Always true
@@ -915,7 +853,7 @@ void ccBossKyvia03::CheckDiscMove()
     float tempDiscPos[4];
     unsigned int nowFrame;
 
-    CopyWorldPos(tempDiscPos, coord);
+    coord->GetWorldPos(tempDiscPos);
     sceVu0AddVector(DiscPos, tempDiscPos, pos);
     if (StFlg == 1) {
         if (!((EVENTAREAB8*)worldman->eventmap)->IsMove()) {
@@ -928,7 +866,7 @@ void ccBossKyvia03::CheckDiscMove()
                 QuakeVector[2] = 20.0f;
                 ccSeOn3DNote(0x38, DiscPos, 60);
                 bossCam->SetMode(6, 0.0f, 0, 0);
-                SetInitLock(bossCam, 1);
+                bossCam->SetInitLockFlag(1);
                 DiscExFlg = 1;
             }
 
@@ -1026,7 +964,7 @@ int ccBossKyvia03::CheckDmgSmokeEff()
         return -1;
     }
 
-    if (MaxHP - SwitchHp * dmyProccess >= HPOf(SlaveCore)) {
+    if (MaxHP - SwitchHp * dmyProccess >= SlaveCore->GetHP()) {
         if (DmgGp[HpProccess]) {
             return -1;
         }
@@ -1054,11 +992,11 @@ int ccBossKyvia03::CheckDmgSmokeEff()
 // Magic damage callback
 int ccBossKyvia03::KyviaMagicDamage(float* pos)
 {
-    int i;
     ccChar* ch;
+    int i;
 
     for (i = 0; i < 3; i++) {
-        ch = ccPartyManager.memberChar[i];
+        ch = ccPartyManager.GetMemberChar(i);
         if (ccCheckTarget(ch) && ch->HP > 0) {
             ccBossSkillDamage(CORE_THIS, ch, 0x26);
         }
@@ -1227,7 +1165,7 @@ void ccBossKyvia03::HandAtk()
         DrawParts(anmw, 0);
         if (anmw->frameNow == 48) {
             for (i = 0; i < 3; i++) {
-                ch = ccPartyManager.memberChar[i];
+                ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch) && ch->HP > 0) {
                     ccBossSkillDamage(CORE_THIS, ch, 0x24);
                 }
@@ -1298,10 +1236,10 @@ static inline void Spline(float* pos, float* p1, float* p2, float* p3, float* p4
 void ccBossKyvia03::LightAtk()
 {
     float vec[4];
-    int charNum;
-    int i;
     ccChar* ch;
+    int charNum;
     int Rnd;
+    int i;
     float Len;
     float add[4];
     ccParticleGenerator* gp;
@@ -1350,7 +1288,7 @@ void ccBossKyvia03::LightAtk()
         startParticleGenerator(this->gp);
         charNum = 0;
         for (i = 0; i < 3; i++) {
-            ch = ccPartyManager.memberChar[i];
+            ch = ccPartyManager.GetMemberChar(i);
             if (ccCheckTarget(ch) && ch->HP > 0) {
                 sceVu0CopyVector(LChar[charNum], ch->pos);
                 charNum++;
@@ -1415,10 +1353,10 @@ void ccBossKyvia03::LightAtk()
                 sceVu0CopyVector(LBpos[i], LOffset);
                 sceVu0CopyVector(LBposSub[i], LOffset);
                 Bgp[i] = new ccParticleGenerator(&KyviaGenerator[5], &KyviaGeneratorForceField[1], 0, 0, 0);
-                SetSyncPos(Bgp[i], LBpos[i]);
+                Bgp[i]->SyncPos(LBpos[i]);
                 startParticleGenerator(Bgp[i]);
                 Bgp2[i] = new ccParticleGenerator(&KyviaGenerator[5], &KyviaGeneratorForceField[8], 0, 0, 0);
-                SetSyncPos(Bgp2[i], LBposSub[i]);
+                Bgp2[i]->SyncPos(LBposSub[i]);
                 startParticleGenerator(Bgp2[i]);
                 actCount = 0;
             }
@@ -1483,7 +1421,7 @@ void ccBossKyvia03::LightAtk()
                     Bgp2[i]->ParticleKill();
                 }
 
-                ch = ccPartyManager.memberChar[i];
+                ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch) && ch->HP > 0) {
                     this->gp = new ccParticleGenerator(&KyviaGenerator[3], &KyviaGeneratorForceField[12], &KyviaGeneratorForceField[4], 0, 0);
                     sceVu0CopyVector(this->gp->pos, LBpos[i]);
@@ -1500,7 +1438,7 @@ void ccBossKyvia03::LightAtk()
         break;
     case 6:
         for (i = 0; i < 3; i++) {
-            ch = ccPartyManager.memberChar[i];
+            ch = ccPartyManager.GetMemberChar(i);
             if (ccCheckTarget(ch) && ch->HP > 0) {
                 ccBossSkillDamage(CORE_THIS, ch, 0x25);
             }
@@ -1569,7 +1507,7 @@ void ccBossKyvia03::MegidFlame()
         }
         break;
     case 3:
-        OpenBossMenu(ccMenu, 0x66, 0);
+        ccMenu->RequestStreamMenu(0x66, 0);
         if (bossCam) {
             bossCam->SetMode(5, 0.0f, 0, 0);
             sceVu0CopyVector(LOffset, pos);
@@ -1862,7 +1800,7 @@ void ccBossKyvia03::ThunderboltAtk()
         if (ThunderSound() && !bossCam->ResetFlg) {
             ccSeOn3D(0x29, DiscPos);
             for (i = 0; i < 3; i++) {
-                ch = ccPartyManager.memberChar[i];
+                ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch) && ch->HP > 0) {
                     sceVu0CopyVector(boltpos, ch->pos);
                     ccBossEffThunderboltCreate(boltpos, ThunderTime, 50, 3, &Sdat);

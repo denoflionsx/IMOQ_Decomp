@@ -161,7 +161,7 @@ void ccPcmSound::PlayThread(ccTscb* tsm)
     playflag = 0;
     for (;;) {
         WaitSema(pcmSema);
-        f = tsm->param[1];
+        f = tsm->GetParamValue(1);
         tsm->param[1] = 0;
         if ((data = (void*)tsm->param[2]) != 0) {
             tsm->param[2] = 0;

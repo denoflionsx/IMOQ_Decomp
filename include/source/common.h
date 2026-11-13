@@ -4,10 +4,8 @@
 
 #include "libvu0.h"
 
-#ifdef CCCHAR_BOSS_PARAM
 class ccBossParam;
 class ccBossParamData;
-#endif
 class ccNpcParam;
 class ccEnemyParam;
 class ccEnemyParamData;
@@ -226,10 +224,7 @@ public:
     void SetBaseParam(ccSpcParam* b);
     void SetBaseParam(ccGimmickParam* b);
     void SetBaseParam(ccNpcParam* b);
-#ifdef CCCHAR_BOSS_PARAM
-    // FAKEMATCH: visibility guard
     void SetBaseParam(ccBossParamData* b, ccBossParam* p);
-#endif
     int Draw();
     int CalcBattleDamage(ccChar* t, int s, float mag, int h);
     int CalcBattleDamage(ccChar* t, class ccSkillParam* sk, float mag, int h);
@@ -248,6 +243,45 @@ public:
     void DispConditionEffect();
     int CheckLevelUp();
     void ClearCondition(ccSpcParam* sp);
+
+    ccChar* GetAffectPerson()
+    {
+        return affectPerson;
+    }
+    short GetAffectParam(int n)
+    {
+        return affectParam[n];
+    }
+    short GetHP()
+    {
+        return HP;
+    }
+    short GetMaxHP()
+    {
+        return maxHP;
+    }
+    short GetSP()
+    {
+        return SP;
+    }
+    void GetPos(float* p)
+    {
+        sceVu0CopyVector(p, pos);
+    }
+    void GetDirc(float* d)
+    {
+        sceVu0CopyVector(d, dirc);
+    }
+    ccCondition* GetCondition()
+    {
+        ccCondition* c = &condition;
+        return c;
+    }
+    ccChar* GetCmndLink()
+    {
+        ccChar* c = cmndLink;
+        return c;
+    }
 }; /* size 0xe0 */
 
 class ccCharHit {

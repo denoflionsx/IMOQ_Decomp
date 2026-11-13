@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss03.cpp"
-#define CCCHAR_BOSS_PARAM
 #define CCCHAR_ENEMY_PARAM
 #define CCOBJ_CHUNK_CTOR
 
@@ -68,34 +67,9 @@ extern ccParticleForceFieldParam g_leafMarkerFF[];
 extern ccParticleGeneratorParam g_energyChargeGenerator[];
 extern ccParticleForceFieldParam g_energyChargeForceField[];
 
-inline void OpenBossMenu(ccMenuCtrl* menu, int stream, int member)
-{
-    menu->streamNum = stream;
-    menu->streamFlag = 1 << member;
-    menu->openReqNum = 0x104A;
-    menu->mode = 0;
-    menu->firstTime = 1;
-}
-
-inline void SetSyncPos(ccParticleGenerator* gp, float* p)
-{
-    gp->syncPosType = 0;
-    gp->syncPos = p;
-}
-
 inline void SetTexMod(ccParticleGenerator* gp, signed short m)
 {
     gp->pTexMod = m;
-}
-
-inline void CopyPosOf(float* d, ccChar* c)
-{
-    sceVu0CopyVector(d, c->pos);
-}
-
-inline void CopyDircOf(float* d, ccChar* c)
-{
-    sceVu0CopyVector(d, c->dirc);
 }
 
 class ccLeafMark : public ccAnimateObject {
@@ -136,11 +110,6 @@ public:
     /* 0x10 */ float scaleSpd;
     /* 0x14 */ float scale;
 }; /* size 0x18 */
-
-static inline unsigned int FrameMaxOf(ccAnm* a)
-{
-    return a->anmChunk->frameMax;
-}
 
 class ccBoss03LeafExplode {
 public:
@@ -244,7 +213,7 @@ public:
     void SetFadeOut(float t)
     {
         m_transparency = t;
-        m_transSpd = t / FrameMaxOf(anm);
+        m_transSpd = t / anm->GetAnmFrameMax();
     }
 }; /* size 0x29810 */
 
@@ -355,21 +324,10 @@ public:
 typedef char check_size_ccBoss03[sizeof(ccBoss03) == 0x52A60 ? 1 : -1];
 #endif
 
-inline void CopyWorldPos(float* d, ccCoord* c)
-{
-    c->UpdateLWMatrix();
-    sceVu0CopyVector(d, c->lwMatrix[3]);
-}
-
 // FAKEMATCH: halfword test
 static inline int StopCount(signed short t)
 {
     return t;
-}
-
-inline void SetLocalTp(ccCoord* c, float t)
-{
-    c->localtp = t;
 }
 
 // Derived frames defer the world value
@@ -446,8 +404,8 @@ ccBoss03::ccBoss03()
     OnDraw();
     OnBodyHit();
     OnCheatHP();
-    CopyPosOf(pos, (ccChar*)plw.pw);
-    CopyDircOf(dirc, (ccChar*)plw.pw);
+    ((ccChar*)plw.pw)->GetPos(pos);
+    ((ccChar*)plw.pw)->GetDirc(dirc);
     pos[1] -= 500.0f;
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = base->width;
@@ -770,16 +728,6 @@ void ccBoss03::Main()
     }
 }
 
-inline ccChar* PersonOf(ccChar* c)
-{
-    return c->affectPerson;
-}
-
-inline void SetPP(ccBossParam* p, short pp)
-{
-    p->PP = pp;
-}
-
 inline void SetPPCount(ccBossParam* p, short n)
 {
     p->PPcount = n;
@@ -793,7 +741,7 @@ void ccBoss03::Affect()
 
     mhp = maxHP;
     hp = HP;
-    p0 = affectParam[0];
+    p0 = GetAffectParam(0);
     if (!lockPlayer) {
         switch (affectType) {
         case 13:
@@ -801,7 +749,7 @@ void ccBoss03::Affect()
             affectType = 0;
             HP = 4500;
             maxHP = 4500;
-            SetPP((ccBossParam*)personality, -1);
+            ((ccBossParam*)personality)->SetPP(-1);
             SetPPCount((ccBossParam*)personality, 0);
             if (m_leafGrowSE != -1) {
                 ccSeOffLoop(0xE6, m_leafGrowSE);
@@ -811,7 +759,7 @@ void ccBoss03::Affect()
         case 3:
             ccEntryFlyFontNum(2, (int)p0, pos, 1.4f, 1.5f, -20);
             if (p0 >= 0) {
-                ccHitMarkDisp(this, PersonOf(this));
+                ccHitMarkDisp(this, GetAffectPerson());
                 if (cheatHP) {
                     hp -= p0 / 10;
                     if (hp < mhp / 2) {
@@ -1258,7 +1206,7 @@ void ccBoss03::PreDrawAnm()
         }
 
         anm->SetMatrix_PosRotZYX(pos, dirc);
-        SetLocalTp(anm, 1.0f);
+        anm->SetLocalTp(1.0f);
         break;
     case 25:
         if (actProccess != 1) {
@@ -1601,7 +1549,8 @@ void ccBoss03::OnThinkEpitaphWave()
         break;
     }
 
-    WaveSpdDown(this);
+#pragma stale_hascall(0, 1)
+    SpdDown(0.0f, 5.0f);
 }
 
 void ccBoss03::OnThinkDataDrainAtk()
@@ -1619,7 +1568,7 @@ void ccBoss03::OnThinkDataDrainAtk()
         CalcTargetInfo();
         LockPlayer(0);
         pn = ccPartyManager.CheckMemberID(targetChar->base->id);
-        OpenBossMenu(ccMenu, 46, pn);
+        ccMenu->RequestStreamMenu(46, 1 << pn);
         actProccess++;
         break;
     case 1:
@@ -2143,7 +2092,7 @@ void ccBoss03::OnThinkLaser()
             for (i = 0; i < 12; i++) {
                 sceVu0FVECTOR p;
 
-                CopyWorldPos(p, shock->obj);
+                shock->obj->GetWorldPos(p);
                 shock++;
                 ccBossEffThunderCreate(p);
             }
@@ -2439,7 +2388,7 @@ void ccBoss03Leaf::PreDrawAnm()
 {
     switch (actNum) {
     case 19:
-        SetLocalTp(anm, 1.0f);
+        anm->SetLocalTp(1.0f);
         anmStatus = anm->AnimateForward();
         anm->SetMatrix_PosRotZYX(pos, m_vecRot);
         break;
@@ -2449,7 +2398,7 @@ void ccBoss03Leaf::PreDrawAnm()
         break;
     case 14:
         anmStatus = anm->AnimateForward();
-        SetLocalTp(anm, 0.0f);
+        anm->SetLocalTp(0.0f);
         break;
     case 23:
         m_transparency -= m_transSpd;
@@ -2604,7 +2553,7 @@ void ccBoss03Leaf::Init()
     sceVu0FVECTOR vec;
 
     ZERO_VECTOR(vec);
-    CopyWorldPos(pos, m_objLeaf);
+    m_objLeaf->GetWorldPos(pos);
     pos[2] = 0.0f;
     sceVu0CopyVector(dirc, master->dirc);
     sceVu0CopyVector(m_vecRot, dirc);
@@ -2867,7 +2816,7 @@ void ccBoss03Leaf::Order(int n)
             m_charge->ParticleKill();
         }
 
-        CopyWorldPos(p, m_objLeaf);
+        m_objLeaf->GetWorldPos(p);
         m_charge = new ccParticleGenerator(&g_energyChargeGenerator[1], ff, ff + 3, 0, 0);
         sceVu0CopyVector(m_charge->pos, p);
         startParticleGenerator(m_charge);
@@ -2934,13 +2883,6 @@ void ccBoss03LeafExplode::Init()
     m_stExp.alpha = 1.0f;
 }
 
-static inline void SetFramePos(ccCoord* c, float* p)
-{
-    sceVu0UnitMatrix(c->matrix);
-    sceVu0TransMatrix(c->matrix, c->matrix, p);
-    c->matCalcSW = 1;
-}
-
 static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
 {
     sceVu0CopyMatrix(c->matrix, m);
@@ -2971,7 +2913,7 @@ int ccBoss03LeafExplode::Draw()
     m_eff->eff.transparency = m_stEff.alpha;
     m_eff->eff.scaleX = m_stEff.scale;
     m_eff->eff.scaleY = m_stEff.scale;
-    SetFramePos(m_eff, vec);
+    m_eff->SetTransMatrix(vec);
     m_eff->UpdateLWMatrix();
     m_eff->eff.Draw(m_eff->lwMatrix[3], 0);
 
@@ -2988,7 +2930,7 @@ int ccBoss03LeafExplode::Draw()
     }
 
     mat[0][0] = mat[1][1] = mat[2][2] = m_stExp.scale;
-    SetFramePos(m_exp, pos);
+    m_exp->SetTransMatrix(pos);
     sceVu0MulMatrix(mat, m_exp->matrix, mat);
     SetFrameMatrix(m_exp, mat);
     SetFrameTransparency(m_exp, m_stExp.alpha);
@@ -3026,7 +2968,7 @@ void ccBoss03LaserShock::Init(ccObj* o, ccObj* l, int idx)
     obj = o;
     leaf = l;
     transparency = 1.0f;
-    CopyWorldPos(basePos, obj);
+    obj->GetWorldPos(basePos);
     m_bDraw = 0;
     m_actCount = 0;
 }
@@ -3046,8 +2988,8 @@ float ccBoss03LaserShock::Draw()
     sceVu0FVECTOR spd;
     sceVu0FVECTOR rot;
 
-    CopyWorldPos(p, obj);
-    CopyWorldPos(lp, leaf);
+    obj->GetWorldPos(p);
+    leaf->GetWorldPos(lp);
     sceVu0CopyVector(v, p);
     v[2] -= 2000.0f;
     sceVu0SubVector(v, v, p);
@@ -3063,7 +3005,7 @@ float ccBoss03LaserShock::Draw()
 
         eff->eff.transparency = transparency;
         eff->eff.scaleX = eff->eff.scaleY = 6.0f;
-        SetFramePos(eff, v);
+        eff->SetTransMatrix(v);
         eff->UpdateLWMatrix();
         eff->eff.Draw(eff->lwMatrix[3], 0);
         if (m_actCount++ == 5 && m_index % 3 == 0) {
@@ -3120,11 +3062,11 @@ void ccLeafMark::InitAtOnce()
         gp = &g_leafMarkerGen;
         ff = g_leafMarkerFF;
         m_gpSmoke = new ccParticleGenerator(gp, ff++, ff, 0, 0);
-        SetSyncPos(m_gpSmoke, m_pos);
+        m_gpSmoke->SyncPos(m_pos);
         SetTexMod(m_gpSmoke, 0x66);
         m_gpSmoke2 = new ccParticleGenerator(gp, ff++, ff, 0, 0);
         m_gpSmoke2->gSyncFlag = 1;
-        SetSyncPos(m_gpSmoke2, m_pos);
+        m_gpSmoke2->SyncPos(m_pos);
         SetTexMod(m_gpSmoke2, 0x66);
         startParticleGenerator(m_gpSmoke);
         startParticleGenerator(m_gpSmoke2);

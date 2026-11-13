@@ -812,7 +812,7 @@ void ccEnemyL::exclELD()
             }
         }
         else {
-            ApproachGroundHeight(&yoffs, 0.1f);
+            ccSetDist(&yoffs, 0.0f, 0.1f);
         }
 
         if (br) {
@@ -1126,13 +1126,6 @@ void ccEnemyL::animTexture()
     }
 }
 
-inline void SetLightPosition(ccOmniLight* light, float* pos)
-{
-    sceVu0UnitMatrix(light->matrix);
-    sceVu0TransMatrix(light->matrix, light->matrix, pos);
-    light->matCalcSW = 1;
-}
-
 inline void SetLightRange(ccOmniLight* light, float range)
 {
     light->farDownEnd = range;
@@ -1180,7 +1173,7 @@ void ccEnemyL::setLight()
         ccTransPosFW2LW(lpos, lpos);
         sceVu0AddVector(lpos, lpos, lvec);
         lpos[3] = 1.0f;
-        SetLightPosition(lgt[i], lpos);
+        lgt[i]->SetTransMatrix(lpos);
         lgt[i]->intensity = 0.5f * (1.0f + sinf(DEG2RAD(lgtDeg)));
         SetLightRange(lgt[i], 1000.0f + 1000.0f * (1.0f + sinf(DEG2RAD(lgtDeg))));
         AddSceneLight(lgt[i]);

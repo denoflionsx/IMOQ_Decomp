@@ -54,6 +54,10 @@ public:
         SleepThread();
         mask &= ~0x20;
     }
+    int GetParamValue(int index)
+    {
+        return param[index];
+    }
 }; /* size 0x54 */
 
 extern char* noname;

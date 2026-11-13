@@ -106,12 +106,6 @@ unsigned char ccGameOverNoise::Main()
     return MainSW;
 }
 
-inline void SetBgColor(ccSystem* sys, unsigned int color)
-{
-    sys->bgColor = color;
-    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
-}
-
 inline void ClearDungeonFog(DUNGEON** dungeon, int i)
 {
     DUNGEON* d;
@@ -156,7 +150,7 @@ void ccGameOverNoise::NOISE()
         }
         break;
     case 3:
-        SetBgColor(ccSys, 0);
+        ccSys->SetClearColor(0);
         if (game->area == 2) {
             ClearDungeonFog(worldman->dungeon, game->dungeon);
         }

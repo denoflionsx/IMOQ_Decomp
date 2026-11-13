@@ -127,6 +127,15 @@ public:
     void EntryGomora();
     void StartGomora();
     int CheckGomoraSkillAct(int ID);
+
+    void SetAtkFlag(short f)
+    {
+        kAtkFlg = f;
+    }
+    void SetDammyBossCam(ccBossCam* c)
+    {
+        DammyBossCam = c;
+    }
 }; /* size 0x295A0 */
 #ifdef __MWERKS__
 typedef char check_size_kyviaCore[sizeof(kyviaCore) == 0x295A0 ? 1 : -1];

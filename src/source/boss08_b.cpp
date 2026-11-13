@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss08_b.cpp"
-#define CCCHAR_BOSS_PARAM
 #define CCCHAR_ENEMY_PARAM
 
 #include "include_asm.h"
@@ -147,6 +146,7 @@ public:
     void OnThinkRootDrain();
     void SetupRoot();
     int EntryRoot();
+    ccBoss08Root* GetRootTbl();
 }; /* size 0xFA5E0 */
 #ifdef __MWERKS__
 typedef char check_size_ccBoss08_b[sizeof(ccBoss08_b) == 0xFA5E0 ? 1 : -1];
@@ -166,15 +166,6 @@ static inline int CheckFadeOf(int id)
 static inline void DeleteFadeOf(int id)
 {
     scFadeDef->DeleteFade(id);
-}
-
-inline void OpenMenuStream(ccMenuCtrl* m, int stream, int flag)
-{
-    m->streamNum = stream;
-    m->streamFlag = flag;
-    m->openReqNum = 0x104A;
-    m->mode = 0;
-    m->firstTime = 1;
 }
 
 static int boss08BNormalActTbl[21] = { 2, 60, 4, 1, 2, 90, 17, 2, 120, 16, 3, 18, 2, 150, 4, 1, 3, 14, 2, 150, -1 };
@@ -231,29 +222,23 @@ void ccThBoss08b_Main(ccTscb* tscb)
     delete bs_b;
 }
 
-inline void CopyPosOf(float* d, ccChar* c)
+inline ccBoss08Root* ccBoss08_b::GetRootTbl()
 {
-    sceVu0CopyVector(d, c->pos);
-}
-
-inline void CopyDircOf(float* d, ccChar* c)
-{
-    sceVu0CopyVector(d, c->dirc);
+    return m_rootTbl;
 }
 
 ccBoss08_b::ccBoss08_b()
 {
-    int i;
-    ccBoss08Root* roots;
+    ENTRYAFTERIMAGE_T* t;
 
-    SetBaseParam(ccGetBossParam(8), &param);
+    this->SetBaseParam(ccGetBossParam(8), &param);
     actAnmTbl = boss08bAnmTbl;
     OffExit();
     OnDraw();
     OnBodyHit();
     OnCheatHP();
-    CopyPosOf(pos, (ccChar*)plw.pw);
-    CopyDircOf(dirc, (ccChar*)plw.pw);
+    ((ccChar*)plw.pw)->GetPos(pos);
+    ((ccChar*)plw.pw)->GetDirc(dirc);
     pos[1] -= 500.0f;
     pos[2] += 10.0f;
     sceVu0CopyVector(bodyHit.pos, pos);
@@ -296,20 +281,16 @@ ccBoss08_b::ccBoss08_b()
         eai.transSpd = -0.05f;
     }
 
-    {
-        ENTRYAFTERIMAGE_T* t = &m_eaiBodyPress;
-
-        t->maxFrame = 60.0f;
-        t->color = -1;
-        t->colorSpd = 0.0f;
-        t->colorAlpha = 0.0f;
-        t->transparency = 0.0f;
-        t->transSpd = 0.05f;
-    }
-
+    t = &m_eaiBodyPress;
+    t->maxFrame = 60.0f;
+    t->color = -1;
+    t->colorSpd = 0.0f;
+    t->colorAlpha = 0.0f;
+    t->transparency = 0.0f;
+    t->transSpd = 0.05f;
     SetPatternMode(0);
-    roots = m_rootTbl;
-    for (i = 0; i < 5; i++) {
+    ccBoss08Root* roots = GetRootTbl();
+    for (int i = 0; i < 5; i++) {
         roots[i].SetMaster(this, i);
     }
 }
@@ -347,20 +328,10 @@ inline ccChar* PersonOf(ccChar* c)
     return c->affectPerson;
 }
 
-inline void SetPP(ccBossParam* p, short pp)
-{
-    p->PP = pp;
-}
-
-inline void SetForbid(short f, ccMenuCtrl* m)
-{
-    m->forbid = f;
-}
-
 void ccBoss08_b::Main()
 {
-    int i;
     ccChar* ch;
+    int i;
 
     if (!exit) {
         CalcReal(0);
@@ -385,14 +356,14 @@ void ccBoss08_b::Main()
         Action();
         if (lockPlayer) {
             for (i = 0; i < 3; i++) {
-                ch = ccPartyManager.memberChar[i];
+                ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch)) {
                     ch->EntryAffect(this, 5, 0, 0, 0);
                 }
             }
 
             if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
-                SetForbid(1, ccMenu);
+                ccMenu->SetMenuForbid(1);
                 if (bReserveForbidChatExcept) {
                     ccMenu->forbidChatExcept = 1;
                 }
@@ -506,7 +477,7 @@ void ccBoss08_b::Affect()
             ChangeAction(11, 2, 4);
             affectType = 0;
             maxHP = HP = mhp / 10;
-            SetPP((ccBossParam*)personality, -1);
+            ((ccBossParam*)personality)->SetPP(-1);
             ((ccBossParam*)personality)->PPcount = 0;
             break;
         case 5:
@@ -893,7 +864,7 @@ void ccBoss08_b::OnThinkSybly()
         if (actCount++ == 15) {
             num = abs(ccRand()) % 3 + 1;
             for (i = 0; i < num; i++) {
-                ch = ccPartyManager.memberChar[i];
+                ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch) && !ch->condition.dead) {
                     ccItemSkillCompel(this, ch, 0x9D, 0);
                 }
@@ -1338,7 +1309,7 @@ void ccBoss08_b::OnThinkDie()
             DeleteFadeOf(m_stageEff);
         }
 
-        OpenMenuStream(ccMenu, 0x55, 0);
+        ccMenu->RequestStreamMenu(0x55, 0);
         OffDraw();
         actProccess++;
         break;
@@ -1742,13 +1713,6 @@ static inline void GetOffsetVec(float* out, float d, float x, float z)
     ccTransPosP2W(out, out);
 }
 
-static inline void SetFramePos(ccCoord* c, float* pos)
-{
-    sceVu0UnitMatrix(c->matrix);
-    sceVu0TransMatrix(c->matrix, c->matrix, pos);
-    c->matCalcSW = 1;
-}
-
 void ccBoss08_b::OnThinkRootDrain()
 {
     char* anmTbl[3] = { "ANM_ex8natc0", "ANM_ex8nnut0", "ANM_ex8nend0" };
@@ -1934,8 +1898,8 @@ void ccBoss08_b::OnThinkRootDrain()
         }
         break;
     case 7: {
-        int i;
         ccBoss08Root* roots;
+        int i;
         sceVu0FVECTOR oldcpP;
         sceVu0FVECTOR oldvpP;
         sceVu0FVECTOR v;
@@ -1952,7 +1916,7 @@ void ccBoss08_b::OnThinkRootDrain()
                 condition.drainHP = 0;
                 condition.drainSP = 0;
                 if (checkPartyAnnihilation() || compulsionGameOver) {
-                    roots = m_rootTbl;
+                    roots = GetRootTbl();
                     for (i = 0; i < 5; i++) {
                         roots[i].OnExit();
                     }
@@ -1974,13 +1938,13 @@ void ccBoss08_b::OnThinkRootDrain()
         }
 
         if (!m_bossEff) {
-            int i;
             ccBoss08Root* roots;
             float t;
+            int i;
             sceVu0FVECTOR cp;
             sceVu0FVECTOR vp;
 
-            roots = m_rootTbl;
+            roots = GetRootTbl();
             for (i = 0; i < 5; i++) {
                 t = roots[i].GetTransparency();
                 t -= 0.033333335f;
@@ -2035,7 +1999,7 @@ void ccBoss08_b::OnThinkRootDrain()
 
     if (m_rootTransparency > 0.0f) {
         m_rootAnmStatus = m_anmRootL->AnimateForward();
-        SetFramePos(m_anmRootL, targetPos);
+        m_anmRootL->SetTransMatrix(targetPos);
         m_anmRootL->localtp = m_rootTransparency;
         m_anmRootL->Draw();
     }
@@ -2051,8 +2015,8 @@ void ccBoss08_b::SetupRoot()
     sceVu0FVECTOR offset;
     sceVu0FVECTOR rndOffset;
     sceVu0FVECTOR rp;
-    int i;
     ccBoss08Root* roots;
+    int i;
 
     ccTransPosW2P(tposP, targetPos);
     dist = ccGetDist(posP, tposP);
@@ -2060,7 +2024,7 @@ void ccBoss08_b::SetupRoot()
     sceVu0RotMatrixZ(mat, mat, -1.5707964f);
     sceVu0RotMatrixZ(mat, mat, targetDirc);
     sceVu0RotMatrixZ(mat2, mat, -1.5707964f);
-    roots = m_rootTbl;
+    roots = GetRootTbl();
     for (i = 0; i < 5; i++) {
         ZERO_VECTOR(offset);
         offset[0] = dist * (i + 1) / 6.0f;

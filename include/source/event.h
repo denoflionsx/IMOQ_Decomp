@@ -210,6 +210,27 @@ public:
     void MenuClr();
     void SetEventPoint(int floor, int block, int evnum);
     void SetEventPos(int floor, int block, int posnum, float dirc, float* pos);
+
+    ccEvTarget* GetTarget(int n)
+    {
+        return &target[n];
+    }
+    ccEvEntry* GetEntry(int n)
+    {
+        return &entry[n];
+    }
+    ccEvEntryMc* GetEntryMc(int n)
+    {
+        return &entryMc[n];
+    }
+    ccEvAreaCode* GetAreaCode(int n)
+    {
+        return &areaCode[n];
+    }
+    ccEvPos* GetEvPos(int n)
+    {
+        return &evPos[n];
+    }
 }; /* size 0x7e0 */
 typedef char check_size_ccEvent[sizeof(ccEvent) == 0x7e0 ? 1 : -1];
 

@@ -26,6 +26,11 @@ public:
         dx = x;
         dy = y;
     }
+    void SetLocate(float x, float y)
+    {
+        dx = x * sx;
+        dy = y * sy;
+    }
 }; /* size 0xd0 */
 typedef char check_size_ccFont[sizeof(ccFont) == 0xd0 ? 1 : -1];
 

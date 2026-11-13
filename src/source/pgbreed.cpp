@@ -42,11 +42,6 @@ inline ccNoteFunc& NoteFunc(ccAnm* a)
     return a->funcNoteProcess;
 }
 
-inline void SetShadowAlpha(ccDrawEnv* e, float a)
-{
-    e->shadowAlpha = ((int)(256.0f * a) + 1) >> 1;
-}
-
 static inline void OpenChat(ccChar* c, char* msg)
 {
     ccChat->OpenChat(c, msg);
@@ -74,7 +69,7 @@ static inline void AddInuCount(int id)
 {
     ccSaveData* sd;
 
-    sd = SaveOf();
+    sd = saveData;
     sd->inuCount[id]++;
     if (sd->inuCount[id] > 10000) {
         sd->inuCount[id] = 10000;
@@ -84,11 +79,6 @@ static inline void AddInuCount(int id)
 static inline GROWTH_PARAM* GrowthOf(int townNum)
 {
     return &SaveOf()->growth[townNum];
-}
-
-static inline int TownOf(ccGame* g)
-{
-    return g->town;
 }
 
 inline ccDummyPosChunk* GetMarker(char* name)
@@ -242,7 +232,7 @@ void ccRegisterInu()
     GROWTH_PARAM* gp;
     int i;
 
-    gp = GrowthOf(TownOf(game));
+    gp = GrowthOf(game->GetTown());
     switch (game->town) {
     case 0:
         break;
@@ -1245,7 +1235,7 @@ void ccPGuso::evoActPon1()
             anm->localtp = transrate[0];
             anm->Draw();
             if (evocnt % 5 == 0) {
-                SetShadowAlpha(ccDrawEnv::active, transrate[1]);
+                (ccDrawEnv::active)->SetShadowAlpha(transrate[1]);
                 anmB->localtp = transrate[1];
                 anmB->Draw();
             }
@@ -1257,7 +1247,7 @@ void ccPGuso::evoActPon1()
             anm->localtp = transrate[0];
             anm->Draw();
             if (evocnt % 5 == 0) {
-                SetShadowAlpha(ccDrawEnv::active, transrate[1]);
+                (ccDrawEnv::active)->SetShadowAlpha(transrate[1]);
                 anmB->localtp = transrate[1];
                 anmB->Draw();
             }
@@ -1275,11 +1265,6 @@ void ccPGuso::evoActPon1()
     }
 
     worldman->SetActiveLayer(0);
-}
-
-static inline void SetLocalTp(ccAnm* a, float tp)
-{
-    a->localtp = tp;
 }
 
 // Young pig to full size; chicks skip here and cross-fade
@@ -1366,7 +1351,7 @@ void ccPGuso::evoActPon2()
             *gSaveParam = grow;
             evoflag = 0;
             transrate[0] = 0.0f;
-            SetLocalTp(anmB, transrate[1] = 1.0f);
+            anmB->SetLocalTp(transrate[1] = 1.0f);
         }
         else {
             if (anmNow->frameNow < 30) {
@@ -1418,7 +1403,7 @@ void ccPGuso::evoActPon2()
                 anm->localtp = transrate[0];
                 anm->Draw();
                 if (evocnt % 5 == 0) {
-                    SetShadowAlpha(ccDrawEnv::active, transrate[1]);
+                    (ccDrawEnv::active)->SetShadowAlpha(transrate[1]);
                     anmB->localtp = transrate[1];
                     anmB->Draw();
                 }
@@ -1430,7 +1415,7 @@ void ccPGuso::evoActPon2()
                 anm->localtp = transrate[0];
                 anm->Draw();
                 if (evocnt % 5 == 0) {
-                    SetShadowAlpha(ccDrawEnv::active, transrate[1]);
+                    (ccDrawEnv::active)->SetShadowAlpha(transrate[1]);
                     anmB->localtp = transrate[1];
                     anmB->Draw();
                 }
@@ -1872,7 +1857,7 @@ void ccSetChibiGuso()
         return;
     }
 
-    gp = GrowthOf(TownOf(game));
+    gp = GrowthOf(game->GetTown());
     if (game->town <= 0) {
         return;
     }

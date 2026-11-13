@@ -1095,12 +1095,14 @@ those constructors out by hand used the real ones (see Retail evidence); `PARTIC
 `ENEMY_CPP` and `CCENEMY_CLEAR_CONDITION` only hid plain member declarations (the last two
 the same one, twice) and folded with no code change; `CCDIRECTLIGHT_API` went when
 `ccSpotLight` became visible together with `ccDirectLight` (alone, `ccDirectLight` moved
-one constant in `ccMenuCtrl::BuyMenuDisp`). Of the 19 left, nine change code (`CCCHAR_BOSS_PARAM`, `CCCHAR_CHECK_LEVEL_UP`, `CCCHAR_ENEMY_PARAM`,
-`CCCLUMP_DEFAULT_CTOR`, `CCCLUMP_STREAM_CTOR`, `CCEFF_STREAM_CONSTRUCTOR`,
+one constant in `ccMenuCtrl::BuyMenuDisp`). `CCCHAR_CHECK_LEVEL_UP`, `CCCHAR_BOSS_PARAM`,
+`CCCLUMP_DEFAULT_CTOR` and `CCCLUMP_STREAM_CTOR` each moved one or two float orders and
+folded with a neutral spelling there (`++sd->circleCompleteFieldCount` in
+`ccMagicCircle::main`, `this->SetBaseParam(...)` in the `ccBoss08_b` constructor). Of the
+15 left, five change code (`CCCHAR_ENEMY_PARAM`, `CCEFF_STREAM_CONSTRUCTOR`,
 `CC_SYSTEM_INLINE_API`, `ENEMY_ACT_ESCAPE_TYPE`, `WORLD_MAN_INIT_API`): each exposes an
 inline body or an overload to more units, and a few early functions there then read
-different residue (`CCCLUMP_DEFAULT_CTOR` changes two, `ccMagicCircle::main` and
-`WORLD::Init`). The other ten do not compile when forced on, because units still
+different residue. The other ten do not compile when forced on, because units still
 carry private copies of the guarded declarations. Test a guard by forcing it on in every unit and requiring the five
 image checksums, alone and together with the ones already removed.
 
@@ -1654,6 +1656,28 @@ unit's own first bodies follow. `boss04`, `town01` and `town02` matched there an
 with the include after their other headers. A unit that still differs then usually has
 one float-order site left, and one neutral spelling near it (`this->`, `!= 0`,
 `ClearVector` for the `ZERO_VECTOR` macro) restores it.
+
+A local gets a record only if it survives to the back end. One the optimizer forwards
+into its uses leaves none, nor does a bare declaration; one that is merged or dead is
+recorded in `r2` (a float at `r29` plus the frame size). Reversing a function's list
+gives the textual position of every declaration, so a local listed between two block
+locals was declared between those blocks: at its point of use in a `case` body, in a
+`for` header, or mid-function. When retail records a local that the source has and the
+object lacks, respell its definition: a C-style cast for `static_cast`, two assignments
+for one (`size = n * 4; size = (size + 15) & ~15;`), the call result held in the local
+(`T* p = new T(...)`, `int count = actCount++;`), named constants (`n0 = 214;`), or an
+accessor for a table load (`ccPartyManager.GetMemberChar(i)`). Fix storage before order:
+reordering alone moves registers where the accessor is still missing.
+
+A `static inline` helper that several units repeat is a class member written out per
+unit: `SetScale(sprite, x, y)` is `sprite->SetDrawSize(x, y)`. Call the member and delete
+the helper wherever the object is unchanged. A value-first helper (`SetForbid(1, menu)`)
+stands for a member call, which evaluates the object before the arguments; a
+pointer-first helper evaluates the arguments first, and the sites that depend on that
+keep it. A new member must not take the name of a helper that some unit still defines:
+that unit's code changes whatever the member's spelling or position. Add members one at
+a time and compile every unit that includes the header; one in ten disturbs an unrelated
+float order and needs another spelling or has to wait.
 
 ## References
 

@@ -1,6 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss06.cpp"
-#define CCCHAR_BOSS_PARAM
-
 #include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
@@ -30,16 +28,6 @@
 #include "source/areab0.h"
 #include "source/effect2.h"
 #include "source/bosseff.h"
-
-inline void CopyPosOf(float* d, ccChar* c)
-{
-    sceVu0CopyVector(d, c->pos);
-}
-
-inline void CopyDircOf(float* d, ccChar* c)
-{
-    sceVu0CopyVector(d, c->dirc);
-}
 
 inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
 {
@@ -100,44 +88,6 @@ class ccDamUprStr;
 
 ccEffect* effSkillStart(ccChar* ch, int id, int p0, int p1);
 extern int compulsionGameOver;
-
-inline short MaxHPOf(ccChar* c)
-{
-    return c->maxHP;
-}
-
-inline short Param0Of(ccChar* c)
-{
-    return c->affectParam[0];
-}
-
-inline ccChar* PersonOf(ccChar* c)
-{
-    return c->affectPerson;
-}
-
-inline void GetWorldPos(float* pos, ccCoord* c)
-{
-    c->UpdateLWMatrix();
-    sceVu0CopyVector(pos, c->lwMatrix[3]);
-}
-
-inline void AddLight(ccLight* l)
-{
-    cc3d->lightGrp.AddGrp(l);
-}
-
-inline void DelLight(ccLight* l)
-{
-    cc3d->lightGrp.DelGrp(l);
-}
-
-inline void SetCoordPos(ccCoord* c, float* pos)
-{
-    sceVu0UnitMatrix(c->matrix);
-    sceVu0TransMatrix(c->matrix, c->matrix, pos);
-    c->matCalcSW = 1;
-}
 
 // Event camera views vp from offset rotated by d
 inline void MagicCamera(float* vp, float* d, float* offset)
@@ -239,8 +189,8 @@ ccBoss06::ccBoss06()
     OnDraw();
     OnBodyHit();
     OnCheatHP();
-    CopyPosOf(pos, (ccChar*)plw.pw);
-    CopyDircOf(dirc, (ccChar*)plw.pw);
+    ((ccChar*)plw.pw)->GetPos(pos);
+    ((ccChar*)plw.pw)->GetDirc(dirc);
     pos[1] -= 500.0f;
     pos[2] += 50.0f;
     sceVu0CopyVector(bodyHit.pos, pos);
@@ -365,7 +315,7 @@ int ccBoss06::ExecPatternIndex(int* _patTbl, int _index)
                 abs(ccRand());
                 chNum = 0;
                 for (i = 0; i < 3; i++) {
-                    ccChar* ch = ccPartyManager.memberChar[i];
+                    ccChar* ch = ccPartyManager.GetMemberChar(i);
 
                     if (ccCheckTarget(ch) && ch->condition.dead == 0) {
                         chTbl[chNum++] = ch;
@@ -507,8 +457,8 @@ void ccBoss06::Affect()
     int stopTime;
 
     hp = HP;
-    mhp = MaxHPOf(this);
-    p0 = Param0Of(this);
+    mhp = GetMaxHP();
+    p0 = GetAffectParam(0);
     switch (affectType) {
     case 1:
     case 3:
@@ -521,7 +471,7 @@ void ccBoss06::Affect()
             break;
         }
 
-        ccHitMarkDisp(this, PersonOf(this));
+        ccHitMarkDisp(this, GetAffectPerson());
         if (cheatHP) {
             hp -= (short)(p0 / 10);
             if (hp < mhp / 2) {
@@ -977,7 +927,7 @@ void ccBoss06::OnThinkLightBall()
         light->farDownStart = 0.0f;
         light->farDownEnd = 500.0f;
         light->farDownEnd2 = 250000.0f;
-        AddLight(light);
+        cc3d->lightGrp.AddGrp(light);
         m_light = light;
         m_lightRot = ccRandF(3.1415927f);
         LockPlayer(1);
@@ -1026,9 +976,9 @@ void ccBoss06::OnThinkLightBall()
             ccTransPosW2P(p, p);
             sceVu0AddVector(p, p, offset);
             ccTransPosP2W(p, p);
-            SetCoordPos(m_light, p);
+            m_light->SetTransMatrix(p);
             if (acs) {
-                DelLight(m_light);
+                cc3d->DelLightGrp(m_light);
                 delete m_light;
                 m_light = 0;
                 actProccess++;
@@ -1193,7 +1143,7 @@ void ccBoss06::OnThinkCharm()
         float vp[4];
 
         for (i = 0; i < 3; i++) {
-            ch = ccPartyManager.memberChar[i];
+            ch = ccPartyManager.GetMemberChar(i);
             if (ccCheckTarget(ch) && !ch->condition.dead) {
                 bAlived = 1;
             }
@@ -1226,7 +1176,7 @@ void ccBoss06::OnThinkCharm()
             int i;
 
             for (i = 0; i < 3; i++) {
-                ch = ccPartyManager.memberChar[i];
+                ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch) && !ch->condition.dead) {
                     ccItemSkillCompel(this, ch, 0x9F, 0);
                 }
@@ -1263,8 +1213,8 @@ void ccBoss06::OnThinkEyeLaser()
         sceVu0CopyVector(tpos, targetPos);
         r = (ccCoord*)anm->GetSubstAdrsF("OBJ_dummy_r_eye", 0);
         l = (ccCoord*)anm->GetSubstAdrsF("OBJ_dummy_l_eye", 0);
-        GetWorldPos(eye[0], r);
-        GetWorldPos(eye[1], l);
+        r->GetWorldPos(eye[0]);
+        l->GetWorldPos(eye[1]);
         id = ccBossEffLaserShotCreate(eye[0], tpos, 100.0f);
         ccBossEffLaserShotCreate(eye[1], tpos, 100.0f);
         m_effLaser = ccGetBossEffAdrs(id);
@@ -1388,6 +1338,8 @@ void ccBoss06::OnThinkEpitaphWave()
 
 void ccBoss06::OnThinkDataDrainAtk()
 {
+    int pn;
+
     switch (actProccess) {
     case 0:
         targetChar = SelectTarget(0, 999999.0f);
@@ -1399,7 +1351,8 @@ void ccBoss06::OnThinkDataDrainAtk()
         CalcTargetInfo();
         LockPlayer(0);
         EraseCmndTarget();
-        OpenDrainMenu(ccMenu, ccPartyManager.CheckMemberID(targetChar->base->id));
+        pn = ccPartyManager.CheckMemberID(targetChar->base->id);
+        OpenDrainMenu(ccMenu, pn);
         actProccess++;
         break;
     case 1:

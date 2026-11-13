@@ -264,6 +264,19 @@ public:
     void AreaInfoMenu();
 
     void BackMenu();
+
+    void SetMenuForbid(short f)
+    {
+        forbid = f;
+    }
+    void RequestStreamMenu(int n, int flag)
+    {
+        streamNum = n;
+        streamFlag = flag;
+        openReqNum = 0x104A;
+        mode = 0;
+        firstTime = 1;
+    }
 }; /* size 0x240 */
 typedef char check_size_ccMenuCtrl[sizeof(ccMenuCtrl) == 0x240 ? 1 : -1];
 

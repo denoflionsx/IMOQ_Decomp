@@ -13,11 +13,6 @@ EVENTAREA::EVENTAREA()
     }
 }
 
-inline void DelLight(ccLight* light)
-{
-    cc3d->lightGrp.DelGrp(light);
-}
-
 EVENTAREA::~EVENTAREA()
 {
     int i;
@@ -31,7 +26,7 @@ EVENTAREA::~EVENTAREA()
     }
 
     for (i = lightNum - 1; i > 0; i--) {
-        DelLight(lightList[i]);
+        cc3d->DelLightGrp(lightList[i]);
     }
 
     for (i = 0; i < 6; i++) {

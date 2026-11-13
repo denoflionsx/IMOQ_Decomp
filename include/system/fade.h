@@ -72,6 +72,11 @@ public:
     int CheckFade(int pn);
     void DeleteFade(int pn);
     void SetTag(ccScFadeTexDL* t);
+
+    void SetDrawLayer(ccLayer* l)
+    {
+        layer = l;
+    }
 }; /* size 0x98 */
 typedef char check_size_ccScFade[sizeof(ccScFade) == 0x98 ? 1 : -1];
 

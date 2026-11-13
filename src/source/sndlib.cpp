@@ -246,7 +246,6 @@ void ccSetOutputMode(int mode)
 void ccSndChangeOption()
 {
     int area;
-    char playtype;
 
     if (ccSnd->changeBgmVol != 0) {
         if (game->status == 5) {
@@ -281,8 +280,7 @@ void ccSndChangeOption()
                     }
                 }
                 else {
-                    playtype = ccSnd->playtype;
-                    switch (playtype) {
+                    switch (ccSnd->playtype) {
                     case 1:
                     case 2:
                         ccPortVolSet(1, ccSnd->sqtbl[0].vol);
@@ -890,7 +888,7 @@ void ccPortVolSet(int port, unsigned short vol)
     portParam = port + 0xB0;
     switch (port) {
     case 0:
-        volume = (256 * SeVolOf(ccSnd)) >> 8;
+        volume = (256 * ccSnd->seVol) >> 8;
         break;
     case 1:
     case 2:
@@ -1257,7 +1255,7 @@ void bgmChurch()
     int block;
     int volume;
 
-    block = game->block;
+    block = game->GetBlock();
     if (ccSnd->free[0] == 0) {
         ccSqPlayVol(0, 0);
         ccSnd->free[0] = 1;
@@ -1713,7 +1711,7 @@ void skillVoicePlay()
 
         if (playFlag) {
             charType = SelWordsOf(ccSnd, selNum)->charType;
-            skillID = SelWordsOf(ccSnd, selNum)->skillID;
+            skillID = ccSnd->selWordsBuf[selNum].skillID;
             if (saveData->voice == 0) {
                 openfile = spcVoiceData[charType];
             }

@@ -42,21 +42,10 @@ extern ccSprite* fontTex;
 
 void ccThControllerMenu(ccTscb* tscb);
 
-static inline int GameStatus(ccGame* g)
-{
-    return g->status;
-}
-
 static inline void SetScreenOffset(ccSaveData* sd, int x, int y)
 {
     sd->screenX = x;
     sd->screenY = y;
-}
-
-static inline void SetMsgPos(ccMessage* m, float x, float y)
-{
-    m->dx = x;
-    m->dy = y;
 }
 
 static inline int GetCamType(ccSaveData* sd)
@@ -107,31 +96,9 @@ static inline void SetAlphaBlendType(ccSprite* s, int t)
     s->alphaBlendType = t;
 }
 
-static inline void SetUV(ccSprite* s, int u, int v)
-{
-    s->su = u;
-    s->sv = v;
-}
-
-static inline void SetScale(ccSprite* s, float x, float y)
-{
-    s->sx = x;
-    s->sy = y;
-}
-
 static inline void SetCursol(ccMessage* m, int c)
 {
     m->cursol = c;
-}
-
-static inline void OnCtrl(ccSprite* s, int f)
-{
-    s->ctrl |= f;
-}
-
-static inline void OffCtrl(ccSprite* s, int f)
-{
-    s->ctrl &= ~f;
 }
 
 static inline void SetDeleteFunc(ccTscb* t, void (*f)(void*), void* p)
@@ -224,28 +191,28 @@ ccDtMenu::ccDtMenu()
     ccInitMenuWindow(menuLayer);
     menuWindow = new ccMenuWindow;
     menuWindow->SetPrim(0xC0, 0);
-    SetLayer(menuWindow, menuLayer);
+    menuWindow->SetDrawLayer(menuLayer);
     menuWindowA = new ccSprite;
     menuWindowA->SetPrim(0x30, 0);
     menuWindowA->CopyTex(menuWin);
-    SetLayer(menuWindowA, menuLayer);
+    menuWindowA->SetDrawLayer(menuLayer);
     SetAlphaBlendType(menuWindowA, 1);
     menuKanji = new ccKanji(3, 0x18);
-    SetLayer(menuKanji, menuLayer);
+    menuKanji->SetDrawLayer(menuLayer);
     for (i = 0; i < 4; i++) {
         settingKanji[i] = new ccKanji(3, 0x20);
-        SetLayer(settingKanji[i], menuLayer);
+        settingKanji[i]->SetDrawLayer(menuLayer);
     }
 
     menuFont = new ccFont;
     menuFont->SetPrim(0x140, 0);
     menuFont->CopyTex(fontTex);
-    SetLayer(menuFont, menuLayer);
+    menuFont->SetDrawLayer(menuLayer);
     menuFade = new ccScFade;
-    SetLayer(menuFade, menuLayer);
+    menuFade->SetDrawLayer(menuLayer);
     menuMask = new ccSprite;
     menuMask->SetPrim(0x40, 0);
-    SetLayer(menuMask, menuLayer);
+    menuMask->SetDrawLayer(menuLayer);
     menuNoiz = new ccNoiz;
     ccMsg = new ccMessage;
     ccMsg->layer = menuLayer;
@@ -331,7 +298,7 @@ void ccDtMenu::Disp()
         case 5:
             x = 0xC1;
             y = 0x98;
-            if (GameStatus(game) == 1) {
+            if (game->status == 1) {
                 y += 12;
             }
 
@@ -363,13 +330,13 @@ void ccDtMenu::Disp()
                         menuWindow->DispSelectCursol(x - 14, y + i * 20, w, ml->select, alpha, 3);
                     }
 
-                    if (GameStatus(game) == 1) {
+                    if (game->status == 1) {
                         menuKanji->SetColor(20);
                     }
                 }
 
                 menuKanji->SetAlpha(alpha);
-                if (GameStatus(game) == 1) {
+                if (game->status == 1) {
                     menuKanji->SetPos(x, y + i * 24);
                 }
                 else if (ml->disp == 10) {
@@ -442,7 +409,7 @@ void ccDtMenu::OpenMenu(short n)
     menuStatus = 1;
     proccess = 0;
     waitCount = 0;
-    if (GameStatus(game) != 1) {
+    if (game->GetStatus() != 1) {
         if (!still) {
             ccSleepAllThread();
             still = 1;
@@ -580,14 +547,14 @@ void ccThDtMenu(void* data)
     SetInstantFunc(tscb, ccThDtMenuDeleteInstant, dtMenu);
     while (1) {
         tscb->Breath(1);
-        if (OpenReqNum(dtMenu) >= 0) {
+        if (dtMenu->openReqNum >= 0) {
             dtMenu->OpenMenu(OpenReqNum(dtMenu));
         }
 
         ChangeMenu(dtMenu);
         switch (dtMenu->CheckMenuType()) {
         case -1:
-            if (game->enableReset && GameStatus(game) != 1 && (ccSys->pad[0].push & 0x800) && !dtMenu->forbid && eventMng->CheckOperate(11, 0)
+            if (game->enableReset && game->GetStatus() != 1 && (ccSys->pad[0].push & 0x800) && !dtMenu->forbid && eventMng->CheckOperate(11, 0)
                 && eventMng->CheckOperate(0x1C, 0)) {
                 dtMenu->OpenMenu(0);
             }
@@ -660,7 +627,7 @@ void ccDtMenu::SystemMenu()
 
         menuKanji->Extract(str);
         ccSys->spadAdrs = (upointer)str;
-        if (GameStatus(game) != 1) {
+        if (game->GetStatus() != 1) {
             if (fade == -1) {
                 fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, 512.0f, 448.0f);
             }
@@ -682,7 +649,7 @@ void ccDtMenu::SystemMenu()
     case 1:
         Select(0, 0);
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
-            if (GameStatus(game) != 1) {
+            if (game->status != 1) {
                 ccSeOn(0x13);
             }
             else {
@@ -692,7 +659,7 @@ void ccDtMenu::SystemMenu()
             key = saveData->assignPADcancel;
         }
         else if (ccSys->pad[0].push & saveData->assignPADok) {
-            if (GameStatus(game) != 1) {
+            if (game->status != 1) {
                 ccSeOn(0x12);
             }
             else {
@@ -793,13 +760,13 @@ void ccDtMenu::ControllerMenu()
         str = ctrlMenuHelp[ml->index];
         m1 = ccKanjiStrSeparate(str, 1);
         ccMsg->ChangeInfo(ccKanjiStrSeparate(str, 0), m1, 0, 0, -1, -1);
-        SetMsgPos(ccMsg, 39.0f, 444.0f);
+        ccMsg->SetDispPos(39.0f, 444.0f);
         proccess++;
         break;
     case 2:
         Select(0, 0);
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
-            if (GameStatus(game) != 1) {
+            if (game->status != 1) {
                 ccSeOn(0x13);
             }
             else {
@@ -809,7 +776,7 @@ void ccDtMenu::ControllerMenu()
             key = saveData->assignPADcancel;
         }
         else if (ccSys->pad[0].push & saveData->assignPADok) {
-            if (GameStatus(game) != 1) {
+            if (game->status != 1) {
                 ccSeOn(0x12);
             }
             else {
@@ -840,7 +807,7 @@ void ccDtMenu::ControllerMenu()
                 ccMsg->ChangeInfo(ccKanjiStrSeparate(help, 0), line1, 0, 0, -1, -1);
             }
 
-            SetMsgPos(ccMsg, 39.0f, 444.0f);
+            ccMsg->SetDispPos(39.0f, 444.0f);
         }
         break;
     case 3:
@@ -890,7 +857,7 @@ void ccDtMenu::ControllerMenuDisp()
     menuKanji->SetClm(16, 0, 0, 1);
     y += 16.0f;
     for (i = 0; i < ml->y; i++) {
-        if (GameStatus(game) == 1) {
+        if (game->status == 1) {
             if (ml->select == i) {
                 menuKanji->SetColor(20);
             }
@@ -922,8 +889,8 @@ void ccDtMenu::ControllerMenuDisp()
     menuMask->SetColor(7);
     menuMask->SetAlpha(alpha);
     menuMask->SetTexPos(0, 0, 1);
-    SetUV(menuMask, 256, 128);
-    SetScale(menuMask, 256.0f, 128.0f);
+    menuMask->SetTexelSize(256, 128);
+    menuMask->SetDrawSize(256.0f, 128.0f);
     menuMask->SetPos(x, y);
     menuMask->MakePacket(0, 1);
 
@@ -981,8 +948,8 @@ void ccDtMenu::ControllerMenuDisp()
     settingKanji[0]->SetPos(22.0f + x, y - 6.0f);
     settingKanji[0]->MakePacket(4, 1);
     menuWindow->SetTexPos(0x70, 0xEC, 1);
-    SetUV(menuWindow, 39, 12);
-    SetScale(menuWindow, 39.0f, 12.0f);
+    menuWindow->SetTexelSize(39, 12);
+    menuWindow->SetDrawSize(39.0f, 12.0f);
     menuWindow->SetPos(6.0f + x, 10.0f + y);
     menuWindow->MakePacket(0, 1);
     menuWindow->SetType(2);
@@ -992,8 +959,8 @@ void ccDtMenu::ControllerMenuDisp()
     settingKanji[0]->SetPos(22.0f + x, y - 6.0f);
     settingKanji[0]->MakePacket(5, 1);
     menuWindow->SetTexPos(0x40, 0xEC, 1);
-    SetUV(menuWindow, 48, 12);
-    SetScale(menuWindow, 48.0f, 12.0f);
+    menuWindow->SetTexelSize(48, 12);
+    menuWindow->SetDrawSize(48.0f, 12.0f);
     menuWindow->SetPos(6.0f + x, 10.0f + y);
     menuWindow->MakePacket(0, 1);
 
@@ -1066,7 +1033,7 @@ void ccDtMenu::ControllerMenuDisp()
     menuWindow->MakePacket(0x20, 1);
     menuWindow->MakePacket(0x21, 1);
     settingKanji[2]->SetPos(32.0f + x, y);
-    switch (GetCamType(saveData)) {
+    switch (saveData->camType) {
     case 0:
     case 1:
         settingKanji[2]->MakePacket(2, 1);
@@ -1082,7 +1049,7 @@ void ccDtMenu::ControllerMenuDisp()
     menuWindow->MakePacket(0x22, 1);
     menuWindow->MakePacket(0x23, 1);
     settingKanji[2]->SetPos(32.0f + x, y);
-    switch (GetCamType(saveData)) {
+    switch (saveData->camType) {
     case 0:
     case 1:
         settingKanji[2]->MakePacket(3, 1);
@@ -1099,7 +1066,7 @@ void ccDtMenu::ControllerMenuDisp()
     menuWindow->SetPos(x, y);
     menuWindow->MakePacket(0x24, 1);
     menuWindow->MakePacket(0x25, 1);
-    switch (GetCamType(saveData)) {
+    switch (saveData->camType) {
     case 0:
     case 1:
         settingKanji[2]->SetPos(46.0f + x, y);
@@ -1117,7 +1084,7 @@ void ccDtMenu::ControllerMenuDisp()
     menuWindow->MakePacket(0x26, 1);
     menuWindow->MakePacket(0x27, 1);
     settingKanji[2]->SetPos(32.0f + x, y);
-    switch (GetCamType(saveData)) {
+    switch (saveData->camType) {
     case 0:
     case 1:
         settingKanji[2]->MakePacket(4, 1);
@@ -1134,12 +1101,12 @@ void ccDtMenu::ControllerMenuDisp()
     case 0:
         x = 165.0f;
         y = 60.0f;
-        OnCtrl(menuWindow, 0x20);
+        menuWindow->OnCtrl(0x20);
         menuWindow->SetPos(x, y);
         menuWindow->MakePacket(0xE, 1);
         menuWindow->SetPos(165.0f, 76.0f);
         menuWindow->MakePacket(0x20, 1);
-        OffCtrl(menuWindow, 0x20);
+        menuWindow->OffCtrl(0x20);
         x = 355.0f;
         y = 60.0f;
         menuWindow->SetPos(x, y);
@@ -1150,30 +1117,30 @@ void ccDtMenu::ControllerMenuDisp()
     case 1:
         x = 165.0f;
         y = 56.0f;
-        OnCtrl(menuWindow, 0x40);
-        OnCtrl(menuWindow, 0x20);
+        menuWindow->OnCtrl(0x40);
+        menuWindow->OnCtrl(0x20);
         menuWindow->SetPos(x, y);
         menuWindow->MakePacket(0x20, 1);
         menuWindow->SetPos(165.0f, 72.0f);
         menuWindow->MakePacket(0xE, 1);
-        OffCtrl(menuWindow, 0x20);
+        menuWindow->OffCtrl(0x20);
         x = 355.0f;
         y = 56.0f;
         menuWindow->SetPos(x, y);
         menuWindow->MakePacket(0x20, 1);
         menuWindow->SetPos(355.0f, 72.0f);
         menuWindow->MakePacket(0xE, 1);
-        OffCtrl(menuWindow, 0x40);
+        menuWindow->OffCtrl(0x40);
         break;
     case 2:
         x = 345.0f;
         y = 290.0f;
-        OnCtrl(menuWindow, 0x20);
+        menuWindow->OnCtrl(0x20);
         menuWindow->SetPos(x, y);
         menuWindow->MakePacket(0xE, 1);
         menuWindow->SetPos(345.0f, 306.0f);
         menuWindow->MakePacket(0x20, 1);
-        OffCtrl(menuWindow, 0x20);
+        menuWindow->OffCtrl(0x20);
         x = 375.0f;
         y = 290.0f;
         menuWindow->SetPos(x, y);
@@ -1184,20 +1151,20 @@ void ccDtMenu::ControllerMenuDisp()
     case 3:
         x = 345.0f;
         y = 286.0f;
-        OnCtrl(menuWindow, 0x40);
-        OnCtrl(menuWindow, 0x20);
+        menuWindow->OnCtrl(0x40);
+        menuWindow->OnCtrl(0x20);
         menuWindow->SetPos(x, y);
         menuWindow->MakePacket(0x20, 1);
         menuWindow->SetPos(345.0f, 302.0f);
         menuWindow->MakePacket(0xE, 1);
-        OffCtrl(menuWindow, 0x20);
+        menuWindow->OffCtrl(0x20);
         x = 375.0f;
         y = 286.0f;
         menuWindow->SetPos(x, y);
         menuWindow->MakePacket(0x20, 1);
         menuWindow->SetPos(375.0f, 302.0f);
         menuWindow->MakePacket(0xE, 1);
-        OffCtrl(menuWindow, 0x40);
+        menuWindow->OffCtrl(0x40);
         break;
     }
 }
@@ -1228,7 +1195,7 @@ void ccDtMenu::VibrationMenu()
     case 1:
         Select(0, 0);
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
-            if (GameStatus(game) != 1) {
+            if (game->status != 1) {
                 ccSeOn(0x13);
             }
             else {
@@ -1238,7 +1205,7 @@ void ccDtMenu::VibrationMenu()
             key = saveData->assignPADcancel;
         }
         else if (ccSys->pad[0].push & saveData->assignPADok) {
-            if (GameStatus(game) != 1) {
+            if (game->status != 1) {
                 ccSeOn(0x12);
             }
             else {
@@ -1291,7 +1258,7 @@ void ccDtMenu::VibrationMenuDisp()
     menuWindow->DispSquare(ml->x, ml->y, 0);
     menuKanji->SetClm(16, 0, 0, 1);
     for (i = 0; i < ml->y; i++) {
-        if (GameStatus(game) == 1) {
+        if (game->status == 1) {
             if (ml->select == i) {
                 menuKanji->SetColor(20);
             }
@@ -1351,7 +1318,7 @@ void ccDtMenu::ScreenMenu()
         ccSys->SetDisplayOffset(ml->sx - 48, ml->sy - 16);
         SetScreenOffset(saveData, ml->sx - 48, ml->sy - 16);
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
-            if (GameStatus(game) != 1) {
+            if (game->status != 1) {
                 ccSeOn(0x13);
             }
             else {
@@ -1416,56 +1383,56 @@ void ccDtMenu::ScreenMenuDisp()
 
     menuWindowA->SetAlpha(n);
     menuWindowA->SetTexPos(0x54, 0x81, 1);
-    SetUV(menuWindowA, 1, 1);
+    menuWindowA->SetTexelSize(1, 1);
     menuWindowA->SetCenter(0.0f, 0.0f);
-    SetScale(menuWindowA, 10.0f, 80.0f);
+    menuWindowA->SetDrawSize(10.0f, 80.0f);
     menuWindowA->SetPos(0.0f, 0.0f);
     menuWindowA->MakePacket(0, 1);
-    SetScale(menuWindowA, 70.0f, 10.0f);
+    menuWindowA->SetDrawSize(70.0f, 10.0f);
     menuWindowA->SetPos(10.0f, 0.0f);
     menuWindowA->MakePacket(0, 1);
     x = 0.0f;
     y = 368.0f;
-    SetScale(menuWindowA, 10.0f, 80.0f);
+    menuWindowA->SetDrawSize(10.0f, 80.0f);
     menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
-    SetScale(menuWindowA, 70.0f, 10.0f);
+    menuWindowA->SetDrawSize(70.0f, 10.0f);
     menuWindowA->SetPos(10.0f, 438.0f);
     menuWindowA->MakePacket(0, 1);
     x = 502.0f;
     y = 0.0f;
-    SetScale(menuWindowA, 10.0f, 80.0f);
+    menuWindowA->SetDrawSize(10.0f, 80.0f);
     menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
-    SetScale(menuWindowA, 70.0f, 10.0f);
+    menuWindowA->SetDrawSize(70.0f, 10.0f);
     menuWindowA->SetPos(432.0f, 0.0f);
     menuWindowA->MakePacket(0, 1);
     x = 502.0f;
     y = 368.0f;
-    SetScale(menuWindowA, 10.0f, 80.0f);
+    menuWindowA->SetDrawSize(10.0f, 80.0f);
     menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
-    SetScale(menuWindowA, 70.0f, 10.0f);
+    menuWindowA->SetDrawSize(70.0f, 10.0f);
     menuWindowA->SetPos(432.0f, 438.0f);
     menuWindowA->MakePacket(0, 1);
     x = 251.0f;
     y = 112.0f;
-    SetScale(menuWindowA, 10.0f, 48.0f);
+    menuWindowA->SetDrawSize(10.0f, 48.0f);
     menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
     x = 251.0f;
     y = 288.0f;
-    SetScale(menuWindowA, 10.0f, 48.0f);
+    menuWindowA->SetDrawSize(10.0f, 48.0f);
     menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
     x = 128.0f;
     y = 219.0f;
-    SetScale(menuWindowA, 48.0f, 10.0f);
+    menuWindowA->SetDrawSize(48.0f, 10.0f);
     menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
     x = 336.0f;
     y = 219.0f;
-    SetScale(menuWindowA, 48.0f, 10.0f);
+    menuWindowA->SetDrawSize(48.0f, 10.0f);
     menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
 }
@@ -1532,7 +1499,7 @@ void ccDtMenu::SoundMenu()
         }
 
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
-            if (GameStatus(game) != 1) {
+            if (game->status != 1) {
                 ccSeOn(0x13);
             }
             else {
@@ -1587,7 +1554,7 @@ void ccDtMenu::SoundMenuDisp()
     menuKanji->SetPos(x, y);
     menuKanji->SetColor(7);
     if (ml->select == 0) {
-        if (GameStatus(game) != 1) {
+        if (game->status != 1) {
             menuWindow->DispSelectCursol(x - 14.0f, y, 12, ml->select, alpha, 3);
         }
         else {
@@ -1603,7 +1570,7 @@ void ccDtMenu::SoundMenuDisp()
     menuKanji->SetPos(x, y);
     menuKanji->SetColor(7);
     if (ml->select == 1) {
-        if (GameStatus(game) != 1) {
+        if (game->GetStatus() != 1) {
             menuWindow->DispSelectCursol(x - 14.0f, y, 12, ml->select, alpha, 3);
         }
         else {
@@ -1619,7 +1586,7 @@ void ccDtMenu::SoundMenuDisp()
     menuKanji->SetPos(x, y);
     menuKanji->SetColor(7);
     if (ml->select == 2) {
-        if (GameStatus(game) != 1) {
+        if (game->status != 1) {
             menuWindow->DispSelectCursol(x - 14.0f, y, 12, ml->select, alpha, 3);
         }
         else {
@@ -1632,7 +1599,7 @@ void ccDtMenu::SoundMenuDisp()
     y += 48.0f;
     menuKanji->SetPos(x, y);
     menuKanji->SetColor(7);
-    if (ml->select == 3 && GameStatus(game) == 1) {
+    if (ml->select == 3 && game->status == 1) {
         menuKanji->SetColor(20);
     }
 
@@ -1640,7 +1607,7 @@ void ccDtMenu::SoundMenuDisp()
     menuKanji->MakePacket(3, 1);
     if (saveData->output == 0) {
         menuKanji->SetColor(22);
-        if (ml->select == 3 && GameStatus(game) != 1) {
+        if (ml->select == 3 && game->GetStatus() != 1) {
             menuWindow->DispSelectCursol(12.0f + x - 14.0f, 16.0f + y, 4, ml->select + saveData->output, alpha, 3);
         }
     }
@@ -1653,7 +1620,7 @@ void ccDtMenu::SoundMenuDisp()
     menuKanji->MakePacket(4, 1);
     if (saveData->output == 1) {
         menuKanji->SetColor(22);
-        if (ml->select == 3 && GameStatus(game) != 1) {
+        if (ml->select == 3 && game->status != 1) {
             menuWindow->DispSelectCursol(72.0f + (12.0f + x) - 14.0f, 16.0f + y, 4, ml->select + saveData->output, alpha, 3);
         }
     }
@@ -1686,7 +1653,7 @@ void ccDtMenu::ResetMenu()
     case 1:
         Select(0, 0);
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
-            if (GameStatus(game) != 1) {
+            if (game->status != 1) {
                 ccSeOn(0x13);
             }
             else {
@@ -1696,7 +1663,7 @@ void ccDtMenu::ResetMenu()
             key = saveData->assignPADcancel;
         }
         else if (ccSys->pad[0].push & saveData->assignPADok) {
-            if (GameStatus(game) != 1) {
+            if (game->status != 1) {
                 ccSeOn(0x12);
             }
             else {
@@ -1745,7 +1712,7 @@ void ccDtMenu::ResetMenu()
     case 3:
         Select(0, 0);
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
-            if (GameStatus(game) != 1) {
+            if (game->status != 1) {
                 ccSeOn(0x13);
             }
             else {
@@ -1755,7 +1722,7 @@ void ccDtMenu::ResetMenu()
             key = saveData->assignPADcancel;
         }
         else if (ccSys->pad[0].push & saveData->assignPADok) {
-            if (GameStatus(game) != 1) {
+            if (game->status != 1) {
                 ccSeOn(0x12);
             }
             else {
@@ -1849,7 +1816,7 @@ void ccDtMenu::SaveSelMenu()
     case 1:
         Select(0, 0);
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
-            if (GameStatus(game) != 1) {
+            if (game->status != 1) {
                 ccSeOn(0x13);
             }
             else {
@@ -1859,7 +1826,7 @@ void ccDtMenu::SaveSelMenu()
             key = saveData->assignPADcancel;
         }
         else if (ccSys->pad[0].push & saveData->assignPADok) {
-            if (GameStatus(game) != 1) {
+            if (game->status != 1) {
                 ccSeOn(0x12);
             }
             else {
@@ -1959,7 +1926,7 @@ void ccDtMenu::SaveMenu()
         Select(0, 0);
         ml->index = ml->select;
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
-            if (GameStatus(game) != 1) {
+            if (game->status != 1) {
                 ccSeOn(0x13);
             }
             else {
@@ -1969,7 +1936,7 @@ void ccDtMenu::SaveMenu()
             key = saveData->assignPADcancel;
         }
         else if (ccSys->pad[0].push & saveData->assignPADok) {
-            if (GameStatus(game) != 1) {
+            if (game->status != 1) {
                 ccSeOn(0x12);
             }
             else {
@@ -2020,7 +1987,7 @@ void ccDtMenu::SaveMenu()
             Select(0, 0);
             ml->page = ml->select;
             if (ccSys->pad[0].push & saveData->assignPADcancel) {
-                if (GameStatus(game) != 1) {
+                if (game->status != 1) {
                     ccSeOn(0x13);
                 }
                 else {
@@ -2030,7 +1997,7 @@ void ccDtMenu::SaveMenu()
                 key = saveData->assignPADcancel;
             }
             else if (ccSys->pad[0].push & saveData->assignPADok) {
-                if (GameStatus(game) != 1) {
+                if (game->status != 1) {
                     ccSeOn(0x12);
                 }
                 else {
@@ -2147,7 +2114,7 @@ void ccDtMenu::SaveMenu()
                 int ok;
 
                 if (ccSys->pad[0].push & saveData->assignPADok) {
-                    if (GameStatus(game) != 1) {
+                    if (game->status != 1) {
                         ccSeOn(0x12);
                     }
                     else {
@@ -2163,7 +2130,7 @@ void ccDtMenu::SaveMenu()
                 if (ok) {
                     saveSys->NextProccess(0);
                     waitCount = 10;
-                    SetCursol(ccMsg, 0);
+                    ccMsg->cursol = 0;
                 }
             }
         }
@@ -2185,7 +2152,7 @@ void ccDtMenu::SaveMenu()
             if (waitCount == 0) {
                 Select(0, 0);
                 if (ccSys->pad[0].push & saveData->assignPADcancel) {
-                    if (GameStatus(game) != 1) {
+                    if (game->status != 1) {
                         ccSeOn(0x13);
                     }
                     else {
@@ -2195,7 +2162,7 @@ void ccDtMenu::SaveMenu()
                     key = saveData->assignPADcancel;
                 }
                 else if (ccSys->pad[0].push & saveData->assignPADok) {
-                    if (GameStatus(game) != 1) {
+                    if (game->status != 1) {
                         ccSeOn(0x12);
                     }
                     else {

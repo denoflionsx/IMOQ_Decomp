@@ -245,6 +245,12 @@ public:
     int GetFrameRate();
     void SetScreenMode(unsigned short w, unsigned short h, unsigned int hf);
     void SetScreenModeMain();
+
+    void SetClearColor(unsigned int c)
+    {
+        bgColor = c;
+        *(ulong*)&db.clear0.rgbaq = *(ulong*)&db.clear1.rgbaq = (ulong)(bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
+    }
 }; /* size 0xe40 */
 #ifdef __MWERKS__
 typedef char check_size_ccSystem[sizeof(ccSystem) == 0xe40 ? 1 : -1];

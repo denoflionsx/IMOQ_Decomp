@@ -1,6 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss04.cpp"
-#define CCCHAR_BOSS_PARAM
-
 #include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
@@ -35,16 +33,6 @@
 #include "source/bosseff.h"
 
 static const float sPi = 3.1415927f;
-
-inline void CopyPosOf(float* d, ccChar* c)
-{
-    sceVu0CopyVector(d, c->pos);
-}
-
-inline void CopyDircOf(float* d, ccChar* c)
-{
-    sceVu0CopyVector(d, c->dirc);
-}
 
 inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
 {
@@ -280,8 +268,8 @@ ccBoss04::ccBoss04()
     OnDraw();
     OnBodyHit();
     OnCheatHP();
-    CopyPosOf(pos, (ccChar*)plw.pw);
-    CopyDircOf(dirc, (ccChar*)plw.pw);
+    ((ccChar*)plw.pw)->GetPos(pos);
+    ((ccChar*)plw.pw)->GetDirc(dirc);
     pos[1] -= 500.0f;
     pos[2] += 10.0f;
     sceVu0CopyVector(bodyHit.pos, pos);
@@ -464,7 +452,7 @@ int ccBoss04::ExecPatternIndex(int* patTbl, int index)
                 abs(ccRand());
                 chNum = 0;
                 for (i = 0; i < 3; i++) {
-                    ccChar* ch = ccPartyManager.memberChar[i];
+                    ccChar* ch = ccPartyManager.GetMemberChar(i);
 
                     if (ccCheckTarget(ch) && ch->condition.dead) {
                         chTbl[chNum++] = ch;
@@ -770,6 +758,8 @@ void ccBoss04::OnThinkPrediction()
 
 void ccBoss04::OnThinkDrainAtk()
 {
+    int pn;
+
     switch (actProccess) {
     case 0:
         targetChar = SelectTarget(0, 999999.0f);
@@ -781,7 +771,8 @@ void ccBoss04::OnThinkDrainAtk()
         CalcTargetInfo();
         LockPlayer(0);
         EraseCmndTarget();
-        OpenDrainMenu(ccMenu, ccPartyManager.CheckMemberID(targetChar->base->id));
+        pn = ccPartyManager.CheckMemberID(targetChar->base->id);
+        OpenDrainMenu(ccMenu, pn);
         actProccess++;
         break;
     case 1:
@@ -958,11 +949,6 @@ int ccBoss04::OnMeteoSworm()
             cview[2] += 200.0f;
             cameraSetPos(cpos, camID);
             cameraSetView(cview, camID);
-
-            // FAKEMATCH
-            struct zzSw_0 {
-                int a;
-            };
             m_effMagic = ccGetBossEffAdrs(ccBossEffMeteoSwormCreate(cp, tp, 50, 500.0f, 50.0f, &m_predInfo.camView));
             actSubProccess++;
         }

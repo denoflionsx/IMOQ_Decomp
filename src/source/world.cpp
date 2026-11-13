@@ -1700,16 +1700,6 @@ inline void SetMapFrame(ccLayer* l)
     l->view[0].SetFrame(340.0f, 28.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
-static inline void SetMaskLayer(ccMask* m, ccLayer* l)
-{
-    m->layer = l;
-}
-
-static inline void SetKanjiLayer(ccKanji* k, ccLayer* l)
-{
-    k->layer = l;
-}
-
 // Bakes the field light into vertex colors
 inline void CalcClumpVertexColor(float* amb, ccStream* ccs, char* name, ccDistantLight* light)
 {
@@ -1749,7 +1739,7 @@ void WORLD::Init()
     worldman->mapLayer = new ccLayer(50, 0);
     SetMapFrame(worldman->mapLayer);
     minimap = new ccMask(512, 64);
-    SetMaskLayer(minimap, worldman->mapLayer);
+    minimap->SetDrawLayer(worldman->mapLayer);
     if (isHacked == 2) {
         minimap->SetTex(fieldccs[fieldType], fieldminimap[fieldType], 1);
     }
@@ -1758,14 +1748,14 @@ void WORLD::Init()
     }
 
     minimap2 = new ccMask(16, 16);
-    SetMaskLayer(minimap2, worldman->mapLayer);
+    minimap2->SetDrawLayer(worldman->mapLayer);
     minimap2->SetTex("xallow0", "TEX_xallow0", 1);
     eff2d = new ccMask(64, 64);
-    SetMaskLayer(eff2d, worldman->effLayer);
+    eff2d->SetDrawLayer(worldman->effLayer);
     eff2d->SetTex("field_eff", "TEX_sfsmo1", 1);
     kanji = ccInitKanji(16, 0);
     kanji->ctrl |= 0x10;
-    SetKanjiLayer(kanji, worldman->mapLayer);
+    kanji->SetDrawLayer(worldman->mapLayer);
     if (isHacked == 2) {
         ccs = ccStream::GetCCSAdrs(fieldccs[fieldType]);
     }
@@ -1873,7 +1863,7 @@ void WORLD::Init()
         cc3d->SetFog(BGTBL2[fieldType].p[bgNum].near, BGTBL2[fieldType].p[bgNum].far, 0.0f, BGTBL2[fieldType].p[bgNum].per, fogcolor);
     }
 
-    SetBgColor(ccSys, fogcolor & 0xFFFFFF);
+    ccSys->SetClearColor(fogcolor & 0xFFFFFF);
     lgtAnm = new ccAnm;
     lgtAnm->SetLightEnv((ccAnmOption)1);
     if (isHacked == 2) {
@@ -2813,24 +2803,6 @@ void WORLD::DrawEffect()
 
 void waterUVModifi(ccObj* obj);
 
-inline void GetWorldPos(ccCoord* c, float* p)
-{
-    c->UpdateLWMatrix();
-    sceVu0CopyVector(p, c->lwMatrix[3]);
-}
-
-inline void SetWorldPos(ccCoord* c, float* p)
-{
-    sceVu0UnitMatrix(c->matrix);
-    sceVu0TransMatrix(c->matrix, c->matrix, p);
-    c->matCalcSW = 1;
-}
-
-inline void SetLocalTp(ccCoord* c, float t)
-{
-    c->localtp = t;
-}
-
 void WORLD::Draw()
 {
     static float u = 0.0f;
@@ -2893,7 +2865,7 @@ void WORLD::Draw()
         ccTransPosP2W(pos, tmp);
         mirageWall->SetMatrix_PosRotXYZScale(pos, rot, scale);
         mirageWall->AnimateForward();
-        SetLocalTp(mirageWall, 0.7f);
+        mirageWall->SetLocalTp(0.7f);
         waterUVModifi((ccObj*)mirageWall->GetSubstAdrsF("OBJ_sfzair00", false));
         mirageWall->Draw();
     }
@@ -2904,17 +2876,17 @@ void WORLD::Draw()
         obj = (ccObj*)waterSurface3->GetSubstAdrsF("OBJ_water00", false);
         SetUVOf(obj, 0.0f, v, 1);
         worldman->SetActiveLayer(1);
-        GetWorldPos(waterSurface2, pos);
+        waterSurface2->GetWorldPos(pos);
         ccTransPosW2P(tmp, pos);
         ccTransPosP2W(pos, tmp);
-        SetWorldPos(waterSurface, pos);
+        waterSurface->SetTransMatrix(pos);
         waterSurface->AnimateForward();
         waterSurface->Draw();
-        SetWorldPos(waterSurface3, pos);
+        waterSurface3->SetTransMatrix(pos);
         waterSurface3->AnimateForward();
         waterSurface3->Draw();
         worldman->SetActiveLayer(6);
-        SetWorldPos(waterSurface2, pos);
+        waterSurface2->SetTransMatrix(pos);
         waterSurface2->AnimateForward();
         waterUVModifi((ccObj*)waterSurface2->GetSubstAdrsF("OBJ_water00", false));
         waterSurface2->Draw();
@@ -3776,13 +3748,6 @@ void WORLD::SetSubObject(FOBJECT_TABLE* tbl, int loop)
     }
 }
 
-inline void ccSetCoordTrans(ccCoord* coord, float* pos)
-{
-    sceVu0UnitMatrix(coord->matrix);
-    sceVu0TransMatrix(coord->matrix, coord->matrix, pos);
-    coord->matCalcSW = 1;
-}
-
 void WORLD::SetLake(FOBJECT_TABLE* tbl)
 {
     FOBJECT2* fp;
@@ -3819,13 +3784,13 @@ void WORLD::SetLake(FOBJECT_TABLE* tbl)
     water = KeyObjNum;
     waterSurface = new ccAnm;
     waterSurface->SetAnm((ccAnmChunk*)effccs->GetChunkAdrsF("ANM_sfwat1_1a", 0), 0);
-    ccSetCoordTrans(waterSurface, fp->wp);
+    waterSurface->SetTransMatrix(fp->wp);
     waterSurface2 = new ccAnm;
     waterSurface2->SetAnm((ccAnmChunk*)effccs->GetChunkAdrsF("ANM_sfwat1_1a", 0), 0);
-    ccSetCoordTrans(waterSurface2, fp->wp);
+    waterSurface2->SetTransMatrix(fp->wp);
     waterSurface3 = new ccAnm;
     waterSurface3->SetAnm((ccAnmChunk*)effccs->GetChunkAdrsF("ANM_sfwat1_1a", 0), 0);
-    ccSetCoordTrans(waterSurface3, fp->wp);
+    waterSurface3->SetTransMatrix(fp->wp);
     waterSurface->SetFogSw(0);
     waterSurface2->SetFogSw(0);
     waterSurface3->SetFogSw(0);

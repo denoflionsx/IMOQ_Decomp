@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\mailer.cpp"
-#define CCCLUMP_STREAM_CTOR
 #include "include_asm.h"
 // Inlines all three vector destructor levels
 #pragma inline_depth(4)
@@ -51,30 +50,6 @@ static inline float GetTransparency(ccCoord* c)
 static inline void SetLayer(ccSprite* s, ccLayer* l)
 {
     s->layer = l;
-}
-
-static inline void ClearCtrl(ccSprite* s, int flag)
-{
-    s->ctrl &= ~flag;
-}
-
-static inline void SetMatrixPos(ccCoord* c, float* pos)
-{
-    sceVu0UnitMatrix(c->matrix);
-    sceVu0TransMatrix(c->matrix, c->matrix, pos);
-    c->matCalcSW = 1;
-}
-
-static inline void SetTexSize(ccSprite* s, int u, int v)
-{
-    s->su = u;
-    s->sv = v;
-}
-
-static inline void SetScale(ccSprite* s, float w, float h)
-{
-    s->sx = w;
-    s->sy = h;
 }
 
 static inline float Div(float a, float b)
@@ -194,7 +169,7 @@ MailList_control::MailList_control()
     resmask->SetTex("xddesk01", "TEX_xddcurs1", 1);
     this->InfoKanji = new ccKanji[1];
     for (n = 0; n < 1; n++) {
-        SetLayer(&InfoKanji[n], resLayer);
+        InfoKanji[n].SetDrawLayer(resLayer);
         InfoKanji[n].SetColor(7);
     }
 
@@ -283,7 +258,7 @@ void MailList_control::SetBack(ccStream* ccsc, ccLayer* layer, ccMask* mask1)
     this->kanjiLayer = layer;
 #pragma stale_hascall(1, 1)
     this->SetViewFrameAx(kanjiLayer, laysize.x, laysize.y, laysize.wid, laysize.hi, 1.0f, 0.85714287f);
-    SetLayer(MailnumKanji, kanjiLayer);
+    MailnumKanji->SetDrawLayer(kanjiLayer);
     MailnumKanji->SetColor(7);
     MailviewList = "ANM_xddphot0";
     Mailview = new ccAnm;
@@ -401,7 +376,7 @@ void MailList_control::SetPhot()
         NowPhot = new ccClump(Tempstream, PhotName[tempmail->fromNO]);
         tmp = (ccObj*)Mailview->GetSubstAdrsF("OBJ_xddphoto", 0);
         sceVu0CopyVector(pos, tmp->matrix[3]);
-        SetMatrixPos(NowPhot, pos);
+        NowPhot->SetTransMatrix(pos);
     }
     else {
         ccObj* tmp;
@@ -410,7 +385,7 @@ void MailList_control::SetPhot()
         NowPhot = new ccClump(Tempstream, PhotName[tempmail->fromNO]);
         tmp = (ccObj*)Mailview->GetSubstAdrsF("OBJ_xddphoto", 0);
         sceVu0CopyVector(pos, tmp->matrix[3]);
-        SetMatrixPos(NowPhot, pos);
+        NowPhot->SetTransMatrix(pos);
     }
 }
 
@@ -431,7 +406,7 @@ void MailList_control::SetResPhot()
         NowPhot = new ccClump(Tempstream, PhotName[0]);
         tmp = (ccObj*)Mailview->GetSubstAdrsF("OBJ_xddphoto", 0);
         sceVu0CopyVector(pos, tmp->matrix[3]);
-        SetMatrixPos(NowPhot, pos);
+        NowPhot->SetTransMatrix(pos);
     }
     else {
         ccObj* tmp;
@@ -440,7 +415,7 @@ void MailList_control::SetResPhot()
         NowPhot = new ccClump(Tempstream, PhotName[0]);
         tmp = (ccObj*)Mailview->GetSubstAdrsF("OBJ_xddphoto", 0);
         sceVu0CopyVector(pos, tmp->matrix[3]);
-        SetMatrixPos(NowPhot, pos);
+        NowPhot->SetTransMatrix(pos);
     }
 }
 
@@ -577,16 +552,16 @@ void MailList_control::SetMailData(ccMailData* mail)
         sentence[n] = token;
         token = strchr(token, 0);
         token++;
-        SetLayer(&kMail[n], kanjiLayer);
+        kMail[n].SetDrawLayer(kanjiLayer);
         kMail[n].SetColor(7);
     }
 
-    SetLayer(&kMail[mail->line], kanjiLayer);
+    kMail[mail->line].SetDrawLayer(kanjiLayer);
     kMail[mail->line].SetColor(7);
-    ClearCtrl(&kMail[mail->line], 0x10);
-    SetLayer(&(kMail + mail->line)[1], kanjiLayer);
+    kMail[mail->line].OffCtrl(0x10);
+    (&(kMail + mail->line)[1])->SetDrawLayer(kanjiLayer);
     (kMail + mail->line)[1].SetColor(7);
-    ClearCtrl(&(kMail + mail->line)[1], 0x10);
+    (&(kMail + mail->line)[1])->OffCtrl(0x10);
 }
 
 void MailList_control::SetMailData(ccReMailData* mail)
@@ -601,16 +576,16 @@ void MailList_control::SetMailData(ccReMailData* mail)
         ResSentence[n] = token;
         token = strchr(token, 0);
         token++;
-        SetLayer(&ResSen[n], kanjiLayer);
+        ResSen[n].SetDrawLayer(kanjiLayer);
         ResSen[n].SetColor(7);
     }
 
-    SetLayer(&ResSen[mail->line], kanjiLayer);
+    ResSen[mail->line].SetDrawLayer(kanjiLayer);
     ResSen[mail->line].SetColor(7);
-    ClearCtrl(&ResSen[mail->line], 0x10);
-    SetLayer(&(ResSen + mail->line)[1], kanjiLayer);
+    ResSen[mail->line].OffCtrl(0x10);
+    (&(ResSen + mail->line)[1])->SetDrawLayer(kanjiLayer);
     (ResSen + mail->line)[1].SetColor(7);
-    ClearCtrl(&(ResSen + mail->line)[1], 0x10);
+    (&(ResSen + mail->line)[1])->OffCtrl(0x10);
 }
 
 unsigned char MailList_control::TempResDataDel()
@@ -956,7 +931,7 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
     case 8:
         reskanji = new ccKanji[4];
         for (n = 0; n < 4; n++) {
-            SetLayer(&reskanji[n], reskLayer);
+            reskanji[n].SetDrawLayer(reskLayer);
             reskanji[n].SetColor(7);
         }
 
@@ -1202,12 +1177,6 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
     return -1;
 }
 
-static inline void SetPosition(ccKanji* kanji, int x, int y)
-{
-    kanji->dx = x;
-    kanji->dy = y;
-}
-
 inline void MailList_control::WriteMail(int pos, ccReMailData* mail)
 {
     int remitpos;
@@ -1215,7 +1184,7 @@ inline void MailList_control::WriteMail(int pos, ccReMailData* mail)
 
     remitpos = 0;
     for (n = pos; n < mail->line; n++) {
-        SetPosition(&ResSen[n], 20, remitpos * 17 + 48);
+        ResSen[n].SetDrawPos(20, remitpos * 17 + 48);
         ResSen[n].Disp(ResSentence[n]);
         remitpos++;
         if (Numremit == remitpos) {
@@ -1223,9 +1192,9 @@ inline void MailList_control::WriteMail(int pos, ccReMailData* mail)
         }
     }
 
-    SetPosition(&ResSen[mail->line], 139, 22);
+    ResSen[mail->line].SetDrawPos(139, 22);
     ResSen[mail->line].Disp(mail->title);
-    SetPosition(&(ResSen + mail->line)[1], 20, 22);
+    (&(ResSen + mail->line)[1])->SetDrawPos(20, 22);
     (ResSen + mail->line)[1].Disp(mail->from);
 }
 
@@ -1398,8 +1367,8 @@ void MailList_control::SetLength(int breakRemit)
     }
 
     mask->SetTexPos(0, 23, 1);
-    SetTexSize(mask, 7, 7);
-    SetScale(mask, scrsize.wid, Len);
+    mask->SetTexelSize(7, 7);
+    mask->SetDrawSize(scrsize.wid, Len);
     x = laysize.wid - scrsize.wid - 3.0f;
     moveY = (Temp = scrsize.hi - Len) / (mailnumber - Numremit);
     if (mailNO == mailnumber - 1) {
@@ -1431,8 +1400,8 @@ void MailList_control::SetLength(int pos, int breakRemit, ccMailData* mail)
     }
 
     mask->SetTexPos(0, 23, 1);
-    SetTexSize(mask, 7, 7);
-    SetScale(mask, scrsize.wid, Len);
+    mask->SetTexelSize(7, 7);
+    mask->SetDrawSize(scrsize.wid, Len);
     x = laysize.wid - scrsize.wid - 3.0f;
     moveY = (Temp = scrsize.hi - Len) / (mail->line - Numremit);
     if (pos + Numremit >= mail->line) {
@@ -1464,8 +1433,8 @@ void MailList_control::SetLength(int pos, int breakRemit, ccReMailData* mail)
     }
 
     mask->SetTexPos(0, 23, 1);
-    SetTexSize(mask, 7, 7);
-    SetScale(mask, scrsize.wid, Len);
+    mask->SetTexelSize(7, 7);
+    mask->SetDrawSize(scrsize.wid, Len);
     x = laysize.wid - scrsize.wid - 3.0f;
     moveY = (Temp = scrsize.hi - Len) / (mail->line - Numremit);
     if (pos + Numremit >= mail->line) {

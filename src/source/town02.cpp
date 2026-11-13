@@ -71,29 +71,6 @@ inline void SetTownFog(unsigned int color)
     cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, color);
 }
 
-inline void SetScale(ccSprite* s, float w, float h)
-{
-    s->sx = w;
-    s->sy = h;
-}
-
-inline void SetTexSize(ccSprite* s, int u, int v)
-{
-    s->su = u;
-    s->sv = v;
-}
-
-inline void SetRot(ccSprite* s, float r)
-{
-    s->rot = r;
-}
-
-inline void SetPosI(ccSprite* s, int x, int y)
-{
-    s->dx = x;
-    s->dy = y;
-}
-
 // VU0 float to fixed point, 12 fraction bits
 inline slong Ftoi12(float f)
 {
@@ -190,7 +167,7 @@ ROOTTOWN02::ROOTTOWN02()
     b = 0xF0;
     fogcolor = r | (g << 8) | (b << 16);
     SetTownFog(fogcolor);
-    SetBgColor(ccSys, fogcolor);
+    ccSys->SetClearColor(fogcolor);
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
@@ -287,17 +264,17 @@ ROOTTOWN02::ROOTTOWN02()
     waterAnm[0] = new ccAnm;
     waterAnm[0]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sr2wat1a", 0), 0);
     waterAnm[0]->SetFogSw(0);
-    obj = (ccObj*)GetSubst(waterAnm[0], "OBJ_sr2wat00");
+    obj = (ccObj*)waterAnm[0]->GetSubstAdrsF("OBJ_sr2wat00", 0);
     obj->Duplicate(0x2008);
     waterAnm[1] = new ccAnm;
     waterAnm[1]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sr2wat1a", 0), 0);
     waterAnm[1]->SetFogSw(0);
-    obj = (ccObj*)GetSubst(waterAnm[1], "OBJ_sr2wat00");
+    obj = (ccObj*)waterAnm[1]->GetSubstAdrsF("OBJ_sr2wat00", 0);
     obj->Duplicate(0x2000);
     waterAnm[2] = new ccAnm;
     waterAnm[2]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sr2wat1a", 0), 0);
     waterAnm[2]->SetFogSw(0);
-    obj = (ccObj*)GetSubst(waterAnm[2], "OBJ_sr2wat00");
+    obj = (ccObj*)waterAnm[2]->GetSubstAdrsF("OBJ_sr2wat00", 0);
     obj->Duplicate(0x2000);
     waterAnm[0]->SetMatrix_PosRotZYX(pos, rot);
     waterAnm[0]->AnimateForward();
@@ -314,7 +291,7 @@ ROOTTOWN02::ROOTTOWN02()
     desc.pos[0].x = 0x380;
     desc.pos[0].y = 0;
     texChunk = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc);
-    obj = (ccObj*)GetSubst(waterAnm[0], "OBJ_sr2wat00");
+    obj = (ccObj*)waterAnm[0]->GetSubstAdrsF("OBJ_sr2wat00", 0);
     ChangeTexOf(obj, texChunk, 0);
 }
 
@@ -481,13 +458,6 @@ void ROOTTOWN02::DrawFloor()
 
 void ROOTTOWN02::DrawMap()
 {
-    int bx1;
-    int bx2;
-    int by1;
-    int by2;
-    int px;
-    int py;
-    int alpha2;
     sceVu0FVECTOR direc;
     sceVu0FVECTOR pos;
     int i;
@@ -495,6 +465,13 @@ void ROOTTOWN02::DrawMap()
     int cy;
     float x;
     float y;
+    int bx1;
+    int bx2;
+    int by1;
+    int by2;
+    int px;
+    int py;
+    int alpha2;
     int alpha;
     int coveralpha;
 
@@ -541,16 +518,16 @@ void ROOTTOWN02::DrawMap()
         }
     }
 
-    SetScale(map[0], 140.0f, 160.0f);
-    SetTexSize(map[0], 140, 160);
+    map[0]->SetDrawSize(140.0f, 160.0f);
+    map[0]->SetTexelSize(140, 160);
     map[0]->SetTexPos(0, cy + addy, 1);
     map[0]->SetPos(0.0f, 0.0f);
     map[0]->SetCenter(0.0f, 0.0f);
     map[0]->SetAlpha(128);
     map[0]->MakePacket(0, 1);
     map[2]->SetTexPos(0, 0, 1);
-    SetScale(map[2], 16.0f, 16.0f);
-    SetTexSize(map[2], 16, 16);
+    map[2]->SetDrawSize(16.0f, 16.0f);
+    map[2]->SetTexelSize(16, 16);
     map[2]->SetPos(68.0f + (mapX + x), 116.0f + y - 14.0f);
     map[2]->rot = direc[2];
     map[2]->SetCenter(-8.0f, -10.0f);
@@ -562,8 +539,8 @@ void ROOTTOWN02::DrawMap()
     for (i = 0; i < sizeof(RT02ICONPOS) / sizeof(ICONPOS); i++) {
         if (cy + addy < RT02ICONPOS[i].y) {
             map[1]->SetTexPos(0xA4, 0, 1);
-            SetTexSize(map[1], 54, 59);
-            SetScale(map[1], 54.0f, 59.0f);
+            map[1]->SetTexelSize(54, 59);
+            map[1]->SetDrawSize(54.0f, 59.0f);
             if (RT02ICONPOS[i].x > mapw / 2) {
                 map[1]->SetPos(mapX + RT02ICONPOS[i].x, mapY + RT02ICONPOS[i].y - cy - addy - 59.0f);
                 RT02ICONPOS[i].tmpx = (int)(mapX + RT02ICONPOS[i].x);
@@ -597,8 +574,8 @@ void ROOTTOWN02::DrawMap()
             map[1]->MakePacket(0, 1);
             map[1]->ctrl &= ~0x20;
             map[1]->SetTexPos(RT02ICONPOS[i].u, RT02ICONPOS[i].v, 1);
-            SetScale(map[1], 25.0f, 24.0f);
-            SetTexSize(map[1], 25, 24);
+            map[1]->SetDrawSize(25.0f, 24.0f);
+            map[1]->SetTexelSize(25, 24);
             if (RT02ICONPOS[i].x > mapw / 2) {
                 map[1]->SetPos(15.0f + (mapX + RT02ICONPOS[i].x), 14.0f + (mapY + RT02ICONPOS[i].y - cy - addy - 59.0f));
                 RT02ICONPOS[i].tmpx2 = (int)(15.0f + (mapX + RT02ICONPOS[i].x));
@@ -628,9 +605,9 @@ void ROOTTOWN02::DrawMap()
         else {
             if (RT02ICONPOS[i].alpha != 0 && RT02ICONPOS[i].tmpx != -1) {
                 map[1]->SetTexPos(0xA4, 0, 1);
-                SetTexSize(map[1], 54, 59);
-                SetScale(map[1], 54.0f, 59.0f);
-                SetPosI(map[1], RT02ICONPOS[i].tmpx, RT02ICONPOS[i].tmpy);
+                map[1]->SetTexelSize(54, 59);
+                map[1]->SetDrawSize(54.0f, 59.0f);
+                map[1]->SetDrawPos(RT02ICONPOS[i].tmpx, RT02ICONPOS[i].tmpy);
                 map[1]->SetAlpha(RT02ICONPOS[i].alpha);
                 if (RT02ICONPOS[i].x > mapw / 2) {
                     map[1]->ctrl &= ~0x20;
@@ -642,9 +619,9 @@ void ROOTTOWN02::DrawMap()
                 map[1]->MakePacket(0, 1);
                 map[1]->ctrl &= ~0x20;
                 map[1]->SetTexPos(RT02ICONPOS[i].u, RT02ICONPOS[i].v, 1);
-                SetScale(map[1], 25.0f, 24.0f);
-                SetTexSize(map[1], 25, 24);
-                SetPosI(map[1], RT02ICONPOS[i].tmpx2, RT02ICONPOS[i].tmpy2);
+                map[1]->SetDrawSize(25.0f, 24.0f);
+                map[1]->SetTexelSize(25, 24);
+                map[1]->SetDrawPos(RT02ICONPOS[i].tmpx2, RT02ICONPOS[i].tmpy2);
                 map[1]->SetAlpha(RT02ICONPOS[i].alpha);
                 map[1]->MakePacket(0, 1);
                 RT02ICONPOS[i].alpha -= 4;
@@ -660,10 +637,10 @@ void ROOTTOWN02::DrawMap()
 
     coveralpha = 128;
     map[0]->SetTexPos(0x8C, 0, 1);
-    SetScale(map[0], 24.0f, 140.0f);
-    SetTexSize(map[0], 24, 140);
+    map[0]->SetDrawSize(24.0f, 140.0f);
+    map[0]->SetTexelSize(24, 140);
     map[0]->SetPos(71.0f, 12.0f);
-    SetRot(map[0], -1.5707964f);
+    map[0]->SetRotate(-1.5707964f);
     map[0]->SetCenter(-12.0f, -70.0f);
     if (cy + addy <= 9) {
         coveralpha = ((cy + addy) << 7) / 10;
@@ -672,10 +649,10 @@ void ROOTTOWN02::DrawMap()
     map[0]->SetAlpha(coveralpha);
     map[0]->MakePacketS(0, 1);
     map[0]->SetTexPos(0x8C, 0, 1);
-    SetScale(map[0], 24.0f, 140.0f);
-    SetTexSize(map[0], 24, 140);
+    map[0]->SetDrawSize(24.0f, 140.0f);
+    map[0]->SetTexelSize(24, 140);
     map[0]->SetPos(71.0f, 148.0f);
-    SetRot(map[0], 1.5707964f);
+    map[0]->SetRotate(1.5707964f);
     map[0]->SetCenter(-12.0f, -70.0f);
     coveralpha = 128;
     if (addy > 38) {

@@ -1,6 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss02.cpp"
-#define CCCHAR_BOSS_PARAM
-
 #include "include_asm.h"
 #include "source/boss02.h"
 #include "source/BreakMirror.h"
@@ -592,15 +590,10 @@ void ccBoss02::Action()
     }
 }
 
-inline void SetForbid(short f, ccMenuCtrl* m)
-{
-    m->forbid = f;
-}
-
 void ccBoss02::Main()
 {
-    int i;
     ccChar* ch;
+    int i;
 
     if (!exit) {
         CalcReal(0);
@@ -610,14 +603,14 @@ void ccBoss02::Main()
         centerDirc = ccGetDirc(posP, centerPosP);
         if (lockPlayer) {
             for (i = 0; i < 3; i++) {
-                ch = ccPartyManager.memberChar[i];
+                ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch)) {
                     ch->EntryAffect(this, 5, 0x7FFF, 0, 0);
                 }
             }
 
             if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
-                SetForbid(1, ccMenu);
+                ccMenu->SetMenuForbid(1);
                 if (bReserveForbidChatExcept) {
                     ccMenu->forbidChatExcept = 1;
                 }
@@ -671,26 +664,6 @@ void ccBoss02::Main()
     }
 }
 
-inline void SetPP(ccBossParam* p, short pp)
-{
-    p->PP = pp;
-}
-
-inline short MaxHPOf(ccChar* c)
-{
-    return c->maxHP;
-}
-
-inline short Param0Of(ccChar* c)
-{
-    return c->affectParam[0];
-}
-
-inline ccChar* PersonOf(ccChar* c)
-{
-    return c->affectPerson;
-}
-
 void ccBoss02::Affect()
 {
     short hp;
@@ -701,15 +674,15 @@ void ccBoss02::Affect()
 
     if (affectType == 21 || (actForbid != 2 && !lockPlayer)) {
         hp = HP;
-        mhp = MaxHPOf(this);
-        p0 = Param0Of(this);
+        mhp = GetMaxHP();
+        p0 = GetAffectParam(0);
         switch (affectType) {
         case 1:
         case 3:
             if (!checkPartyAnnihilation() && !compulsionGameOver) {
                 ccEntryFlyFontNew(2, (int)p0, pos, this);
                 if (p0 >= 0) {
-                    ccHitMarkDisp(this, PersonOf(this));
+                    ccHitMarkDisp(this, GetAffectPerson());
                     if (cheatHP) {
                         hp -= p0 / 10;
                         if (hp < mhp / 2) {
@@ -757,7 +730,7 @@ void ccBoss02::Affect()
             break;
         case 21:
             maxHP = HP = mhp / 10;
-            SetPP((ccBossParam*)personality, -1);
+            ((ccBossParam*)personality)->SetPP(-1);
             ((ccBossParam*)personality)->PPcount = 0;
             break;
         case 5:
@@ -1892,11 +1865,11 @@ void ccBoss02::SetCameraEyes()
 
 void ccBoss02::CharALLHold()
 {
-    int i;
     ccChar* ch;
+    int i;
 
     for (i = 0; i < 3; i++) {
-        ch = ccPartyManager.memberChar[i];
+        ch = ccPartyManager.GetMemberChar(i);
         if (ccCheckTarget(ch)) {
             ch->EntryAffect(this, 5, -1, 0, 0);
         }

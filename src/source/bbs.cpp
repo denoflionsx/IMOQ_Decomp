@@ -26,12 +26,6 @@ static inline void SetTexSizeOf(ccSprite* s, int u, int v)
     s->sv = v;
 }
 
-static inline void SetScaleOf(ccSprite* s, float w, float h)
-{
-    s->sx = w;
-    s->sy = h;
-}
-
 static inline void SetScaleI(ccSprite* s, float w, int h)
 {
     s->sx = w;
@@ -48,23 +42,6 @@ static inline void SetPosFI(ccSprite* s, float x, int y)
 {
     s->dx = x;
     s->dy = y;
-}
-
-static inline void SetPosIF(ccSprite* s, int x, float y)
-{
-    s->dx = x;
-    s->dy = y;
-}
-
-static inline void SetPosII(ccSprite* s, int x, int y)
-{
-    s->dx = x;
-    s->dy = y;
-}
-
-static inline void SetLayerOf(ccSprite* s, ccLayer* l)
-{
-    s->layer = l;
 }
 
 static inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, float cx, float cy, float sx, float sy)
@@ -118,10 +95,10 @@ static inline void BlinkMark(ccScrollMark* m, float y)
     if (m->m_blinkFlag) {
         mk = m->m_setMask;
         if (mk) {
-            SetTexPosOf(mk, 0, 64, 1);
-            SetTexSizeOf(mk, 16, 16);
-            SetScaleOf(mk, 16.0f, 16.0f);
-            SetPosFF(mk, 240.0f, y);
+            mk->SetTexPos(0, 64, 1);
+            mk->SetTexelSize(16, 16);
+            mk->SetDrawSize(16.0f, 16.0f);
+            mk->SetDrawPos(240.0f, y);
             mk->MakePacket(0, 1);
         }
     }
@@ -213,21 +190,21 @@ void ccThBBSCtrl::Init(ccThToppageCtrl* tc)
 #pragma stale_hascall(0, 0, 1, 0, 1, 0, 1)
     SetFrameOf(m_lpLayer, 0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 0.85714287f);
     m_maskBbs = new ccMask(0x60, 0);
-    SetLayerOf(m_maskBbs, m_lpLayer);
+    m_maskBbs->SetDrawLayer(m_lpLayer);
     m_maskBbs->SetTex("xdttopen0", "TEX_xdtbbsp1", 1);
     for (i = 0; i < 18; i++) {
         m_ThreadPage.m_kanjiTbl[i] = new ccKanji;
-        SetLayerOf(m_ThreadPage.m_kanjiTbl[i], m_lpLayer);
+        m_ThreadPage.m_kanjiTbl[i]->SetDrawLayer(m_lpLayer);
     }
 
     for (i = 0; i < 7; i++) {
         m_MsgPage.m_kTitleTbl[i] = new ccKanji;
-        SetLayerOf(m_MsgPage.m_kTitleTbl[i], m_lpLayer);
+        m_MsgPage.m_kTitleTbl[i]->SetDrawLayer(m_lpLayer);
     }
 
     for (i = 0; i < 10; i++) {
         m_MsgPage.m_kMsgTbl[i] = new ccKanji;
-        SetLayerOf(m_MsgPage.m_kMsgTbl[i], m_lpLayer);
+        m_MsgPage.m_kMsgTbl[i]->SetDrawLayer(m_lpLayer);
         m_MsgPage.m_kMsgTbl[i]->SetPrim(0x20, 0);
     }
 
@@ -466,26 +443,26 @@ void ccThBBSCtrl::DrawWritingMsgPage()
 
     if (!start) {
         dateX = strlen(pmsg->m_msgList->title) * 8 + 54;
-        SetTexPosOf(m_maskBbs, 32, pmsg->m_msgList->dateindex << 4, 1);
-        SetTexSizeOf(m_maskBbs, 64, 16);
-        SetScaleOf(m_maskBbs, 64.0f, 16.0f);
-        SetPosIF(m_maskBbs, dateX, 216.0f);
+        m_maskBbs->SetTexPos(32, pmsg->m_msgList->dateindex << 4, 1);
+        m_maskBbs->SetTexelSize(64, 16);
+        m_maskBbs->SetDrawSize(64.0f, 16.0f);
+        m_maskBbs->SetDrawPos(dateX, 216.0f);
         m_maskBbs->MakePacket(0, 1);
     }
 
     m_MsgPage.m_sbLow.SetRange(0, pmsg->m_msgList->maxLines + 3);
     m_MsgPage.m_sbLow.SetPos(start);
-    SetTexPosOf(m_maskBbs, 16, 16, 1);
-    SetTexSizeOf(m_maskBbs, 8, 5);
+    m_maskBbs->SetTexPos(16, 16, 1);
+    m_maskBbs->SetTexelSize(8, 5);
     SetScaleI(m_maskBbs, 5.0f, m_MsgPage.m_sbLow.m_bLength);
-    SetPosFI(m_maskBbs, 472.0f, m_MsgPage.m_sbLow.m_bPos + 225);
+    m_maskBbs->SetDrawPos(472.0f, m_MsgPage.m_sbLow.m_bPos + 225);
     m_maskBbs->MakePacket(0, 1);
     nkanji = 0;
     for (line = start; line < last; line++, my += 18) {
         if (pmsg->m_sentenceTbl[line]) {
             kanjiTmp = m_MsgPage.m_kMsgTbl[nkanji];
             nkanji++;
-            SetPosFI(kanjiTmp, 40.0f, my);
+            kanjiTmp->SetDrawPos(40.0f, my);
             kanjiTmp->Disp(pmsg->m_sentenceTbl[line], -1, 1.0f, 1.0f);
         }
     }
@@ -493,7 +470,7 @@ void ccThBBSCtrl::DrawWritingMsgPage()
     if (lineIndex < pmsg->m_msgList->maxLines + 3 && pmsg->m_sentenceTbl[lineIndex]) {
         ccStrRangeCopy(strbuff, pmsg->m_sentenceTbl[lineIndex], 0, strCnt);
         kanjiTmp = m_MsgPage.m_kMsgTbl[nkanji];
-        SetPosFI(kanjiTmp, 40.0f, my);
+        kanjiTmp->SetDrawPos(40.0f, my);
         kanjiTmp->Disp(strbuff, -1, 1.0f, 1.0f);
     }
 
@@ -614,22 +591,22 @@ void ccThBBSCtrl::DrawThreadPage()
     SetSelColor(m_ThreadPage.m_kanjiTbl[m_ThreadPage.index - startLine]);
     for (i = startLine; i < maxLine; i++, y += 18) {
         if (m_ThreadTbl[i]->BbsCheck() == 1) {
-            SetTexPosOf(m_maskBbs, 0, 0, 1);
+            m_maskBbs->SetTexPos(0, 0, 1);
             m_maskBbs->SetSize(32, 16);
             SetPosFI(m_maskBbs, 50.0f, y);
             m_maskBbs->MakePacket(0, 1);
         }
 
         kanjiTmp = m_ThreadPage.m_kanjiTbl[i - startLine];
-        SetPosFI(kanjiTmp, 100.0f, y);
+        kanjiTmp->SetDrawPos(100.0f, y);
         kanjiTmp->Disp(m_ThreadTbl[i]->m_thList->title, -1, 1.0f, 1.0f);
         kanjiTmp->SetColor(7);
     }
 
     m_ThreadPage.m_sb.SetRange(0, m_thNum);
     m_ThreadPage.m_sb.SetPos(m_ThreadPage.startLine);
-    SetTexPosOf(m_maskBbs, 16, 16, 1);
-    SetTexSizeOf(m_maskBbs, 8, 5);
+    m_maskBbs->SetTexPos(16, 16, 1);
+    m_maskBbs->SetTexelSize(8, 5);
     SetScaleI(m_maskBbs, 5.0f, m_ThreadPage.m_sb.m_bLength);
     SetPosFI(m_maskBbs, 472.0f, m_ThreadPage.m_sb.m_bPos + 62);
     m_maskBbs->MakePacket(0, 1);
@@ -675,9 +652,9 @@ static inline void DrawLineMark(ccThBBSCtrl* c, int y)
 {
     int line = y;
 
-    SetTexPosOf(c->m_maskBbs, 0, 16, 1);
+    c->m_maskBbs->SetTexPos(0, 16, 1);
     c->m_maskBbs->SetSize(16, 16);
-    SetPosFI(c->m_maskBbs, 80.0f, line);
+    c->m_maskBbs->SetDrawPos(80.0f, line);
     c->m_maskBbs->MakePacket(0, 1);
 }
 
@@ -769,7 +746,7 @@ void ccThBBSCtrl::DrawMessagePage()
         y = 16 - (extraLines << 4);
         DrawLineMark(this, y + 65);
         if (!extraLines && pth->BbsCheck() == 1) {
-            SetTexPosOf(m_maskBbs, 0, 0, 1);
+            m_maskBbs->SetTexPos(0, 0, 1);
             m_maskBbs->SetSize(32, 16);
             SetPosFF(m_maskBbs, 48.0f, 65.0f);
             m_maskBbs->MakePacket(0, 1);
@@ -789,38 +766,38 @@ void ccThBBSCtrl::DrawMessagePage()
         pmsg = pth->m_msgTbl[startLine];
         kanjiTmp = m_MsgPage.m_kTitleTbl[thLine];
         thLine++;
-        SetPosFI(kanjiTmp, 112.0f, dateY);
+        kanjiTmp->SetDrawPos(112.0f, dateY);
         kanjiTmp->Disp(pmsg->m_msgList->title, -1, 1.0f, 1.0f);
         kanjiTmp->SetColor(7);
         if (BbsFlag(pth->m_logicalindex, pmsg->GetLogicalIndex()) == 1) {
-            SetTexPosOf(m_maskBbs, 0, 0, 1);
+            m_maskBbs->SetTexPos(0, 0, 1);
             m_maskBbs->SetSize(32, 16);
-            SetPosFI(m_maskBbs, 48.0f, dateY);
+            m_maskBbs->SetDrawPos(48.0f, dateY);
             m_maskBbs->MakePacket(0, 1);
         }
 
         if (startLine == pth->m_maxVisibles - 1) {
-            SetTexPosOf(m_maskBbs, 0, 48, 1);
+            m_maskBbs->SetTexPos(0, 48, 1);
             m_maskBbs->SetSize(16, 16);
-            SetPosFI(m_maskBbs, 80.0f, dateY);
+            m_maskBbs->SetDrawPos(80.0f, dateY);
             m_maskBbs->MakePacket(0, 1);
         }
         else {
-            SetTexPosOf(m_maskBbs, 0, 32, 1);
+            m_maskBbs->SetTexPos(0, 32, 1);
             m_maskBbs->SetSize(16, 16);
-            SetPosFI(m_maskBbs, 80.0f, dateY);
+            m_maskBbs->SetDrawPos(80.0f, dateY);
             m_maskBbs->MakePacket(0, 1);
         }
 
-        SetTexPosOf(m_maskBbs, 16, 32, 1);
+        m_maskBbs->SetTexPos(16, 32, 1);
         m_maskBbs->SetSize(16, 16);
-        SetPosFI(m_maskBbs, 96.0f, dateY);
+        m_maskBbs->SetDrawPos(96.0f, dateY);
         m_maskBbs->MakePacket(0, 1);
         dateX = strlen(pmsg->m_msgList->title) * 8 + 126;
-        SetTexPosOf(m_maskBbs, 32, pmsg->m_msgList->dateindex << 4, 1);
-        SetTexSizeOf(m_maskBbs, 64, 16);
-        SetScaleOf(m_maskBbs, 64.0f, 16.0f);
-        SetPosII(m_maskBbs, dateX, dateY);
+        m_maskBbs->SetTexPos(32, pmsg->m_msgList->dateindex << 4, 1);
+        m_maskBbs->SetTexelSize(64, 16);
+        m_maskBbs->SetDrawSize(64.0f, 16.0f);
+        m_maskBbs->SetDrawPos(dateX, dateY);
         m_maskBbs->MakePacket(0, 1);
     }
 
@@ -922,20 +899,20 @@ void ccThBBSCtrl::ShowMessage()
 
     m_MsgPage.m_sbLow.SetRange(0, pmsg->m_msgList->maxLines + 3);
     m_MsgPage.m_sbLow.SetPos(m_MsgPage.msgStart);
-    SetTexPosOf(m_maskBbs, 16, 16, 1);
-    SetTexSizeOf(m_maskBbs, 8, 5);
+    m_maskBbs->SetTexPos(16, 16, 1);
+    m_maskBbs->SetTexelSize(8, 5);
     SetScaleI(m_maskBbs, 5.0f, m_MsgPage.m_sbLow.m_bLength);
-    SetPosFI(m_maskBbs, 472.0f, m_MsgPage.m_sbLow.m_bPos + 225);
+    m_maskBbs->SetDrawPos(472.0f, m_MsgPage.m_sbLow.m_bPos + 225);
     m_maskBbs->MakePacket(0, 1);
     if (pmsg->m_msgList->maxLines + 3 - m_MsgPage.msgLast > 0) {
         BlinkMark(&m_scrollMark, 395.0f);
     }
 
     if (!m_MsgPage.msgStart) {
-        SetTexPosOf(m_maskBbs, 32, pmsg->m_msgList->dateindex << 4, 1);
-        SetTexSizeOf(m_maskBbs, 64, 16);
-        SetScaleOf(m_maskBbs, 64.0f, 16.0f);
-        SetPosIF(m_maskBbs, strlen(pmsg->m_msgList->title) * 8 + 54, 216.0f);
+        m_maskBbs->SetTexPos(32, pmsg->m_msgList->dateindex << 4, 1);
+        m_maskBbs->SetTexelSize(64, 16);
+        m_maskBbs->SetDrawSize(64.0f, 16.0f);
+        m_maskBbs->SetDrawPos(strlen(pmsg->m_msgList->title) * 8 + 54, 216.0f);
         m_maskBbs->MakePacket(0, 1);
     }
 
@@ -946,7 +923,7 @@ void ccThBBSCtrl::ShowMessage()
     for (; startLine < lastLine; startLine++) {
         if (pmsg->m_sentenceTbl[startLine]) {
             kanjiTmp = m_MsgPage.m_kMsgTbl[msgLine];
-            SetPosFI(kanjiTmp, 48.0f, my);
+            kanjiTmp->SetDrawPos(48.0f, my);
             kanjiTmp->Disp(pmsg->m_sentenceTbl[startLine], -1, 1.0f, 1.0f);
             msgLine++;
         }
@@ -1114,7 +1091,7 @@ void ccBBSMsgObj::_SetupTimeIdolMessage()
         strcpy(m_timeRankTime[rank], "Time:   ");
         strcpy(m_timeRankName[rank], "Player: ");
         strcat(m_timeRankTime[rank], (const char*)SaveOf()->timeIdolRankStr[rank][1]);
-        strcat(m_timeRankName[rank], (const char*)SaveOf()->timeIdolRankStr[rank][0]);
+        strcat(m_timeRankName[rank], (const char*)saveData->timeIdolRankStr[rank][0]);
         m_sentenceTbl[i] = m_timeRankTime[rank];
         m_sentenceTbl[(int)(i + 1)] = m_timeRankName[rank];
         i += 5;

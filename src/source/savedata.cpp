@@ -30,16 +30,6 @@ static char* STR_PARODY = " Parody Mode";
 
 #include "source/namemsg.h"
 
-static inline void SetLayer(ccSprite* s, ccLayer* l)
-{
-    s->layer = l;
-}
-
-static inline void SetColorOf(ccSprite* s, int n)
-{
-    s->SetColor(n);
-}
-
 static inline void DispStr(ccKanji* k, char* str)
 {
     k->Disp(str, -1, 1.0f, 1.0f);
@@ -103,19 +93,19 @@ void SaveData_control::SetData(ccStream* ccsc, ccLayer* TempLay)
 #pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1)
     SetFrameOf(0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 0.85714287f, infoLayer);
     CurLayer = new ccLayer(0x80, 0);
-    SetFrameOf(0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 1.0f, CurLayer);
+    CurLayer->view->SetFrame(0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 1.0f);
     menuWindow = new ccMenuWindow;
     menuWindow->SetPrim(0xC0, 0);
-    SetLayer(menuWindow, infoLayer);
-    SetLayer(mask, Layer);
+    menuWindow->SetDrawLayer(infoLayer);
+    mask->SetDrawLayer(Layer);
     mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
     mask->SetTexPos(13, 0, 1);
     mask->SetSize(14, 11);
-    SetLayer(info, Layer);
+    info->SetDrawLayer(Layer);
     info->SetTex("xddesk01", "TEX_xddcurs1", 1);
     info->SetTexPos(13, 0, 1);
     info->SetSize(14, 11);
-    SetLayer(icon, infoLayer);
+    icon->SetDrawLayer(infoLayer);
     icon->SetTex("xddesk01", "TEX_xddcurs1", 1);
     icon->SetTexPos(13, 0, 1);
     icon->SetSize(14, 11);
@@ -128,20 +118,20 @@ void SaveData_control::SetData(ccStream* ccsc, ccLayer* TempLay)
     Back[2].AnimateForward();
     kanji = new ccKanji[5];
     for (int m = 0; m < 5; m++) {
-        SetLayer(&kanji[m], infoLayer);
-        SetColorOf(&kanji[m], 7);
+        kanji[m].SetDrawLayer(infoLayer);
+        kanji[m].SetColor(7);
     }
 
     infokanji = new ccKanji[4];
     for (int m = 0; m < 4; m++) {
-        SetLayer(&infokanji[m], infoLayer);
-        SetColorOf(&infokanji[m], 7);
+        infokanji[m].SetDrawLayer(infoLayer);
+        infokanji[m].SetColor(7);
     }
 
     diakanji = new ccKanji[2];
     for (int m = 0; m < 2; m++) {
-        SetLayer(&diakanji[m], CurLayer);
-        SetColorOf(&diakanji[m], 7);
+        diakanji[m].SetDrawLayer(CurLayer);
+        diakanji[m].SetColor(7);
     }
 }
 
@@ -614,11 +604,6 @@ void SaveData_control::SlotStateData()
     }
 }
 
-static inline ccSaveDataInfo* InfoOf(ccSaveSys* s, int n)
-{
-    return &s->info[n];
-}
-
 void SaveData_control::Slot_control()
 {
     char* str;
@@ -675,7 +660,7 @@ void SaveData_control::Slot_control()
     if (pn == 4 || pn == 0x19) {
         ListMove();
         fn = listNO - 1;
-        infoState = InfoOf(saveSys, fn);
+        infoState = saveSys->GetInfo(fn);
         if (ParFlg) {
             if (SaveMode != 1) {
                 SetSavePar(infoState, fn);
@@ -740,7 +725,7 @@ void SaveData_control::SetSavePar(ccSaveDataInfo* infoState, int no)
         sprintf(Str_Par, "%s%s", STR_DATA, NO);
         sprintf(Str_Info, "%s%s%s", "Vol.", VOLNUM, STR_CLEAR);
         for (n = 0; n < 5; n++) {
-            SetColorOf(&kanji[n], 6);
+            kanji[n].SetColor(6);
         }
     }
     else if (infoState->parodyFlag) {
@@ -748,14 +733,14 @@ void SaveData_control::SetSavePar(ccSaveDataInfo* infoState, int no)
         sprintf(Str_Par, "%s%s", STR_DATA, NO);
         sprintf(Str_Info, "%s", STR_PARODY);
         for (n = 0; n < 5; n++) {
-            SetColorOf(&kanji[n], 18);
+            kanji[n].SetColor(18);
         }
     }
     else {
         dec2sjis(no + 1, NO, 2, 2);
         sprintf(Str_Par, "%s%s", STR_DATA, NO);
         for (n = 0; n < 5; n++) {
-            SetColorOf(&kanji[n], 7);
+            kanji[n].SetColor(7);
         }
     }
 
@@ -780,7 +765,7 @@ void SaveData_control::SetSavePar(ccSaveDataInfo* infoState, int no)
     }
     else {
         for (n = 0; n < 5; n++) {
-            SetColorOf(&kanji[n], 7);
+            kanji[n].SetColor(7);
         }
 
         kanji[2].SetPos(Mojipos.x, Mojipos.y + 16.0f);
@@ -931,7 +916,7 @@ void SaveData_control::InfoWindow(char* str, int pn)
             menuWindow->DispPageCursol(1);
             menuWindow->SendPacket();
             lw = menuWin->layer;
-            SetLayer(menuWin, infoLayer);
+            menuWin->SetDrawLayer(infoLayer);
             menuWin->Trans();
             menuWin->layer = lw;
         }

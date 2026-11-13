@@ -198,6 +198,15 @@ public:
         enemyKillArea[id][3] = c;
     }
     void SetFountain(int w);
+
+    int IsPartyMember(int n)
+    {
+        return partyMemberFlag & (1 << n);
+    }
+    ccItemList* GetItemList(int n)
+    {
+        return itemList[n];
+    }
 }; /* size 0x8530 */
 typedef char check_size_ccSaveData[sizeof(ccSaveData) == 0x8530 ? 1 : -1];
 

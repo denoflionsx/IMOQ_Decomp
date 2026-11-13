@@ -1766,11 +1766,6 @@ int ccSpcRegistryNum()
 
 extern ccLevelUpTbl LevelUpParamTbl[];
 
-inline int CheckPartyMemberFlag(ccSaveData* data, int member)
-{
-    return data->partyMemberFlag & (1 << member);
-}
-
 inline int CheckPartyMemberExp(ccSaveData* data, int member)
 {
     return data->partyMemberExp & (1 << member);
@@ -1788,7 +1783,7 @@ void ccSpcCheckLevelUp()
     }
 
     for (n = 1; n < 18; n++) {
-        if (CheckPartyMemberFlag(saveData, n) && CheckPartyMemberExp(saveData, n) && checkPartyMenberNum(n) == -1) {
+        if (saveData->IsPartyMember(n) && CheckPartyMemberExp(saveData, n) && checkPartyMenberNum(n) == -1) {
             p = &saveData->spcParam[n];
             tbl = &LevelUpParamTbl[p->base.id];
             elm = &p->elm;

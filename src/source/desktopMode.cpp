@@ -156,11 +156,6 @@ inline int FadeScreen(int t, int c0, int c1)
     return scFadeDef->EntryFade(t, c0, c1, 0.0f, 0.0f, 512.0f, 384.0f);
 }
 
-inline void SetEnableReset(ccGame* game, int enable)
-{
-    game->enableReset = enable;
-}
-
 void Desktop_control::ChooseMode()
 {
     int exitFlg;
@@ -169,7 +164,7 @@ void Desktop_control::ChooseMode()
 
     switch (App) {
     case 0:
-        SetEnableReset(game, 0);
+        game->enableReset = 0;
         ccSeOn(8);
         fn = FadeScreen(20, 0, 0x80000000);
         ccSoundFadeOut();
@@ -274,7 +269,7 @@ void Desktop_control::ChooseMode()
             DrawFlg = 0;
         }
 
-        SetEnableReset(game, 0);
+        game->enableReset = 0;
         ccSeOn(4);
         saveSys->StartReq(3);
         save->SetData(ccsc, kanjilayer);
@@ -282,7 +277,7 @@ void Desktop_control::ChooseMode()
             exitFlg = save->MainSaveData_control();
             if (exitFlg == -1) {
                 ccSeOn(7);
-                SetEnableReset(game, 1);
+                game->SetEnableResetFlag(1);
                 saveSys->EndReq();
                 break;
             }

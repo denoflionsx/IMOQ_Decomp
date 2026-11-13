@@ -122,9 +122,13 @@ public:
     ~ccFellow();
     void Initialize(char** mtbl);
     void Action();
-    virtual void Brains();
+    virtual void Brains()
+    {
+    }
     virtual void Move();
-    virtual void Privately();
+    virtual void Privately()
+    {
+    }
     virtual void Main();
     virtual int Attack(ccChar* tp, int);
     virtual void Influence();

@@ -32,12 +32,6 @@ void ccThToppageDelete(void* data)
     delete (ccThToppageCtrl*)data;
 }
 
-inline void SetBgColor(ccSystem* sys, unsigned int color)
-{
-    sys->bgColor = color;
-    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
-}
-
 void ccThToppage(void* data)
 {
     ccTscb* tsm;
@@ -49,7 +43,7 @@ void ccThToppage(void* data)
     tc = new ccThToppageCtrl;
     tsm->func = ccThToppageDelete;
     tsm->tmng = tc;
-    SetBgColor(ccSys, 0);
+    ccSys->SetClearColor(0);
     do {
         tsm->Breath(1);
         tc->Main();

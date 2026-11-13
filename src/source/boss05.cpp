@@ -1,6 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss05.cpp"
-#define CCCHAR_BOSS_PARAM
-
 #include "cchalt.h"
 #include "include_asm.h"
 #include "libvu0.h"
@@ -36,16 +34,6 @@
 #include "source/bosseff.h"
 
 static const float sAreaSize = 3000.0f;
-
-inline void CopyPosOf(float* d, ccChar* c)
-{
-    sceVu0CopyVector(d, c->pos);
-}
-
-inline void CopyDircOf(float* d, ccChar* c)
-{
-    sceVu0CopyVector(d, c->dirc);
-}
 
 class ccBoss05Brother;
 class ccTscb;
@@ -159,15 +147,6 @@ extern int compulsionGameOver;
 ccEffect* effSkillStart(ccChar* ch, int id, int p0, int p1);
 
 // For party member n
-inline void OpenBossMenu(ccMenuCtrl* m, int stream, int n)
-{
-    m->streamNum = stream;
-    m->streamFlag = 1 << n;
-    m->openReqNum = 0x104A;
-    m->mode = 0;
-    m->firstTime = 1;
-}
-
 // Event camera views vp from offset rotated by d
 inline void MagicCamera(float* vp, float* d, float* offset)
 {
@@ -191,16 +170,6 @@ inline void MagicCamera(float* vp, float* d, float* offset)
     cameraSetView(vp, 3);
 }
 
-inline short Param0Of(ccChar* c)
-{
-    return c->affectParam[0];
-}
-
-inline ccChar* PersonOf(ccChar* c)
-{
-    return c->affectPerson;
-}
-
 inline void SetTransparencyOf(ccChar* c, float t)
 {
     c->transparency = t;
@@ -210,11 +179,6 @@ inline void SetTransparencyOf(ccChar* c, float t)
 inline ccBossParam* BossParamOf(ccChar* c)
 {
     return (ccBossParam*)c->personality;
-}
-
-inline void SetForbid(short f, ccMenuCtrl* m)
-{
-    m->forbid = f;
 }
 
 static char* Boss05AnmTbl[25] = {
@@ -284,8 +248,8 @@ ccBoss05::ccBoss05()
     OffExit();
     OnDraw();
     OnCheatHP();
-    CopyPosOf(pos, (ccChar*)plw.pw);
-    CopyDircOf(dirc, (ccChar*)plw.pw);
+    ((ccChar*)plw.pw)->GetPos(pos);
+    ((ccChar*)plw.pw)->GetDirc(dirc);
     pos[1] -= 500.0f;
     OffBodyHit();
     sceVu0CopyVector(bodyHit.pos, pos);
@@ -453,7 +417,7 @@ int ccBoss05::ExecPatternIndex(int* patTbl, int index)
                 abs(ccRand());
                 chNum = 0;
                 for (i = 0; i < 3; i++) {
-                    ccChar* ch = ccPartyManager.memberChar[i];
+                    ccChar* ch = ccPartyManager.GetMemberChar(i);
 
                     if (ccCheckTarget(ch) && ch->condition.dead == 0) {
                         chTbl[chNum++] = ch;
@@ -568,8 +532,8 @@ void ccBoss05::Affect()
 // Like ccBoss::Main, plus the brothers' shared hold and PP
 void ccBoss05::Main()
 {
-    int i;
     ccChar* ch;
+    int i;
 
     if (!exit) {
         CalcRealEx(0);
@@ -601,14 +565,14 @@ void ccBoss05::Main()
         Action();
         if (lockPlayer) {
             for (i = 0; i < 3; i++) {
-                ch = ccPartyManager.memberChar[i];
+                ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch)) {
                     ch->EntryAffect(this, 5, 0x7FFF, 0, 0);
                 }
             }
 
             if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
-                SetForbid(1, ccMenu);
+                ccMenu->SetMenuForbid(1);
                 if (bReserveForbidChatExcept) {
                     ccMenu->forbidChatExcept = 1;
                 }
@@ -1159,6 +1123,8 @@ void ccBoss05::OnThinkMagic()
 
 void ccBoss05::OnThinkDataDrainAtk()
 {
+    int pn;
+
     switch (actProccess) {
     case 0:
         targetChar = SelectTarget(0, 999999.0f);
@@ -1171,7 +1137,8 @@ void ccBoss05::OnThinkDataDrainAtk()
         LockPlayer(0);
         m_brotherP->EraseCmndTarget();
         m_brotherM->EraseCmndTarget();
-        OpenBossMenu(ccMenu, 72, ccPartyManager.CheckMemberID(targetChar->base->id));
+        pn = ccPartyManager.CheckMemberID(targetChar->base->id);
+        ccMenu->RequestStreamMenu(72, 1 << pn);
         actProccess++;
         break;
     case 1:
@@ -1370,7 +1337,7 @@ void ccBoss05::OnThinkTalk()
 
         CalcTargetInfo();
         pn = ccPartyManager.CheckMemberID(targetChar->base->id);
-        OpenBossMenu(ccMenu, 71, pn);
+        ccMenu->RequestStreamMenu(71, 1 << pn);
         LockPlayer(0);
         m_brotherP->EraseCmndTarget();
         m_brotherM->EraseCmndTarget();
@@ -1621,7 +1588,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
 
     hp = br->HP;
     mhp = br->maxHP;
-    p0 = br->affectParam[0];
+    p0 = br->GetAffectParam(0);
     atype = AffectTypeOf(br);
     switch (msg) {
     case 0:
@@ -1642,7 +1609,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
                     BossParamOf(this)->PPcount = ((ccBossParam*)br->personality)->PPcount;
                 }
 
-                if (BossParamOf(br)->PPcount == 300) {
+                if (((ccBossParam*)br->personality)->PPcount == 300) {
                     ccBoss05Brother* p = m_brotherP;
 
                     if (br == p) {
@@ -1650,7 +1617,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
                     }
 
                     effProtect(p, 0, 2);
-                    BossParamOf(p)->PP = 0;
+                    ((ccBossParam*)p->personality)->PP = 0;
                     BossParamOf(p)->PPcount = 300;
                 }
 
@@ -1724,8 +1691,8 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
             BossParamOf(this)->PPcount = 0;
             BossParamOf(m_brotherP)->PP = -1;
             BossParamOf(m_brotherM)->PP = -1;
-            BossParamOf(m_brotherP)->PPcount = 0;
-            BossParamOf(m_brotherM)->PPcount = 0;
+            ((ccBossParam*)m_brotherP->personality)->PPcount = 0;
+            ((ccBossParam*)m_brotherM->personality)->PPcount = 0;
             m_brotherP->HP = shp;
             m_brotherM->HP = shp;
             m_brotherP->maxHP = shp;
@@ -1751,7 +1718,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
         break;
     }
     case 5:
-        if (SendMsgFlagOf(m_brotherP, msg) && SendMsgFlagOf(m_brotherM, msg)) {
+        if (SendMsgFlagOf(m_brotherP, msg) && m_brotherM->m_sendMsgFlag[msg]) {
             sceVu0FVECTOR vp;
             sceVu0FVECTOR cp;
 
@@ -1768,7 +1735,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
         }
         break;
     case 6:
-        if (SendMsgFlagOf(m_brotherP, msg) && SendMsgFlagOf(m_brotherM, msg)) {
+        if (SendMsgFlagOf(m_brotherP, msg) && m_brotherM->m_sendMsgFlag[msg]) {
             changeCamera(2);
             UnlockPlayer();
             m_brotherP->EntryCmndTarget();
@@ -1777,7 +1744,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
         }
         break;
     case 7:
-        if (SendMsgFlagOf(m_brotherP, msg) && SendMsgFlagOf(m_brotherM, msg)) {
+        if (SendMsgFlagOf(m_brotherP, msg) && m_brotherM->m_sendMsgFlag[msg]) {
             int tbl[4] = { 0xC8, 0xD4, 0xE8, 0x108 };
 
             if (ccCheckTarget(targetChar) && !targetChar->condition.dead) {
@@ -1789,7 +1756,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
         }
         break;
     case 2:
-        if (SendMsgFlagOf(m_brotherP, msg) && SendMsgFlagOf(m_brotherM, msg)) {
+        if (SendMsgFlagOf(m_brotherP, msg) && m_brotherM->m_sendMsgFlag[msg]) {
             UnlockPlayer();
             m_brotherP->EntryCmndTarget();
             m_brotherM->EntryCmndTarget();
@@ -1799,7 +1766,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
         }
         break;
     case 4:
-        if (SendMsgFlagOf(m_brotherP, msg) && SendMsgFlagOf(m_brotherM, msg)) {
+        if (SendMsgFlagOf(m_brotherP, msg) && m_brotherM->m_sendMsgFlag[msg]) {
             OnExit();
             m_brotherP->m_sendMsgFlag[msg] = 0;
             m_brotherM->m_sendMsgFlag[msg] = 0;
@@ -2478,8 +2445,8 @@ void ccBoss05Brother::Affect()
         }
 
         if (!checkPartyAnnihilation() && !compulsionGameOver) {
-            ccEntryFlyFontNew(2, Param0Of(this), pos, this, 1.0f, 1.0f);
-            ccHitMarkDisp(this, PersonOf(this));
+            ccEntryFlyFontNew(2, GetAffectParam(0), pos, this, 1.0f, 1.0f);
+            ccHitMarkDisp(this, GetAffectPerson());
         }
         break;
     case 5:

@@ -40,11 +40,6 @@ extern STPOS StartPos[5];
 
 typedef void (*ccNoteFunc)(ccAnmNote*);
 
-inline void* GetChunk(ccStream* s, char* name)
-{
-    return s->GetChunkAdrsF(name, 0);
-}
-
 inline ccNoteFunc& NoteFunc(ccAnm* a)
 {
     return a->funcNoteProcess;
@@ -216,7 +211,7 @@ void ccFellow::Initialize(char** mtbl)
     }
 
     motionTbl = mtbl;
-    anm->SetAnm((ccAnmChunk*)GetChunk(ccsc, motionTbl[actNum]), 0);
+    anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(motionTbl[actNum], 0), 0);
     NoteFunc(anm) = ccFellowCheckNote;
     objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
     if (((ccSpcParam*)personality)->job == 4) {
@@ -372,10 +367,6 @@ void ccFellow::Main()
     cycle++;
 }
 
-void ccFellow::Privately()
-{
-}
-
 void ccFellow::Move()
 {
     float spd;
@@ -411,39 +402,9 @@ void ccFellow::Move()
     nowSpeed = condition.speedValue * spd * (rate * speedRate);
 }
 
-static inline short HPOf(ccChar* character)
-{
-    return character->HP;
-}
-
-static inline short SPOf(ccChar* character)
-{
-    return character->SP;
-}
-
-static inline short Param0Of(ccChar* character)
-{
-    return character->affectParam[0];
-}
-
-static inline ccCondition* ConditionOf(ccChar* character)
-{
-    return &character->condition;
-}
-
-static inline short MaxHPOf(ccChar* character)
-{
-    return character->maxHP;
-}
-
 static inline short MaxSPOf(ccChar* character)
 {
     return character->maxSP;
-}
-
-static inline ccChar* PersonOf(ccChar* character)
-{
-    return character->affectPerson;
 }
 
 static inline short CharacterIDOf(ccChar* character)
@@ -463,10 +424,10 @@ void ccFellow::Influence()
     signed short hp;
     signed short sp;
 
-    hp = HPOf(this);
-    sp = SPOf(this);
-    cd = ConditionOf(this);
-    p0 = Param0Of(this);
+    hp = GetHP();
+    sp = GetSP();
+    cd = GetCondition();
+    p0 = GetAffectParam(0);
     switch (affectType) {
     case 1:
     case 3:
@@ -475,7 +436,7 @@ void ccFellow::Influence()
             break;
         }
 
-        ccHitMarkDisp(this, PersonOf(this));
+        ccHitMarkDisp(this, GetAffectPerson());
         hp -= p0;
         if (hp < 0) {
             hp = 0;
@@ -549,7 +510,7 @@ react:
             break;
         }
 
-        ccHitMarkDisp(this, PersonOf(this));
+        ccHitMarkDisp(this, GetAffectPerson());
         if (condition.dead) {
             break;
         }
@@ -571,11 +532,11 @@ react:
         }
 
         hp += p0;
-        if (hp > MaxHPOf(this)) {
-            hp = MaxHPOf(this);
+        if (hp > GetMaxHP()) {
+            hp = GetMaxHP();
         }
 
-        if (CharacterIDOf(affectPerson) != CharacterIDOf(this)) {
+        if (affectPerson->base->id != CharacterIDOf(this)) {
             ai->AffectMessages(affectType, affectPerson, hp);
         }
         break;
@@ -592,7 +553,7 @@ react:
 
         sp += p0;
         if (sp > MaxSPOf(this)) {
-            sp = MaxSPOf(this);
+            sp = maxSP;
         }
         break;
     case 20:
@@ -610,7 +571,7 @@ react:
         bodyHit.HitEnable();
         cnt = 0;
         cloak = 0.0f;
-        if (ccCheckTarget(affectPerson) && CharacterIDOf(affectPerson) != CharacterIDOf(this)) {
+        if (ccCheckTarget(affectPerson) && affectPerson->base->id != CharacterIDOf(this)) {
             ai->AffectMessages(affectType, affectPerson, 0);
         }
 
@@ -618,20 +579,20 @@ react:
         break;
     case 16:
     case 17:
-        if (ccCheckTarget(affectPerson) && CharacterIDOf(affectPerson) != CharacterIDOf(this)) {
+        if (ccCheckTarget(affectPerson) && affectPerson->base->id != CharacterIDOf(this)) {
             ai->AffectMessages(affectType, affectPerson, 0);
         }
         break;
     case 18:
-        if (ccCheckTarget(affectPerson) && CharacterIDOf(affectPerson) != CharacterIDOf(this)) {
+        if (ccCheckTarget(affectPerson) && affectPerson->base->id != CharacterIDOf(this)) {
             ai->AffectMessages(affectType, affectPerson, Param1Of(this));
         }
         break;
     case 14:
-        ai->Greeting(PersonOf(this), 0);
+        ai->Greeting(GetAffectPerson(), 0);
         break;
     case 15:
-        ai->Greeting(PersonOf(this), 1);
+        ai->Greeting(GetAffectPerson(), 1);
         break;
     case 13:
         effAfterDrain(this, 0);
@@ -646,8 +607,8 @@ react:
         cd->speed = 900;
         cd->speedValue = 0.5f;
         cd->curse = 5400;
-        if (hp > MaxHPOf(this) / 2) {
-            hp = MaxHPOf(this) / 2;
+        if (hp > GetMaxHP() / 2) {
+            hp = GetMaxHP() / 2;
         }
 
         if (sp > MaxSPOf(this) / 2) {
@@ -1122,7 +1083,7 @@ void ccFellow::Action()
     }
 
     if (actNumOld != actNum) {
-        anm->SetAnm((ccAnmChunk*)GetChunk(ccsc, motionTbl[actNum]), 0);
+        anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(motionTbl[actNum], 0), 0);
     }
 
     // frameSpd is 8.8 fixed point
@@ -1453,8 +1414,4 @@ counted:
     }
 
     return 1;
-}
-
-void ccFellow::Brains()
-{
 }

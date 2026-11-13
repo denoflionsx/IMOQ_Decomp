@@ -1,6 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss01.cpp"
-#define CCCHAR_BOSS_PARAM
-
 #include "include_asm.h"
 #include "cchalt.h"
 #include "libvu0.h"
@@ -32,11 +30,6 @@
 #include "source/areab0.h"
 #include "source/effect2.h"
 #include "source/bosseff.h"
-
-inline void CopyPosOf(float* d, ccChar* c)
-{
-    sceVu0CopyVector(d, c->pos);
-}
 
 inline void CopyDircOf(float* d, ccChar* c)
 {
@@ -210,7 +203,7 @@ ccBoss01::ccBoss01()
     OnDraw();
     OnBodyHit();
     OnCheatHP();
-    CopyPosOf(pos, (ccChar*)plw.pw);
+    ((ccChar*)plw.pw)->GetPos(pos);
     CopyDircOf(dirc, (ccChar*)plw.pw);
     pos[1] -= 500.0f;
     sceVu0CopyVector(bodyHit.pos, pos);
@@ -1140,7 +1133,9 @@ void ccBoss01::OnDataDrainAtk()
         actProccess++;
     case 1:
         if (count == 45) {
-            OpenDrainMenu(ccMenu, ccPartyManager.CheckMemberID(targetChar->base->id));
+            int pn = ccPartyManager.CheckMemberID(targetChar->base->id);
+
+            OpenDrainMenu(ccMenu, pn);
             actCount = 0;
             actProccess++;
         }

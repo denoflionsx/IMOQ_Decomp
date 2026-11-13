@@ -76,17 +76,6 @@ inline void* GetChunk(ccStream* s, char* name)
     return s->GetChunkAdrsF(name, 0);
 }
 
-inline void SetBgColor(ccSystem* sys, unsigned int color)
-{
-    sys->bgColor = color;
-    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
-}
-
-inline int FieldOf(ccGame* g)
-{
-    return g->field;
-}
-
 EVENTAREAB0::EVENTAREAB0()
 {
     int i;
@@ -213,7 +202,7 @@ EVENTAREAB0::EVENTAREAB0()
     b = 0x1E;
     fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(1500.0f, 12000.0f, 0.0f, 70.0f, fogcolor);
-    SetBgColor(ccSys, fogcolor);
+    ccSys->SetClearColor(fogcolor);
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
@@ -323,7 +312,7 @@ EVENTAREAB0::EVENTAREAB0()
         for (i = 0; i < 54; i++) {
             dmy = (ccDummyPosRotChunk*)GetChunk(ccs, dmyname[i % 18]);
             fly[i] = new FIREFLY2;
-            fly[i]->Init(ccs, bossFireFlyEff[FieldOf(game)]);
+            fly[i]->Init(ccs, bossFireFlyEff[game->GetField()]);
             fly[i]->SetBasePosition(dmy->pos);
         }
     }

@@ -2585,7 +2585,7 @@ int ccSaveData::CheckEventEntry(int num)
     int fn;
 
     ret = 0;
-    fn = game->field;
+    fn = game->GetField();
     if (fn && fn < 161 && num / 32 < 6) {
         ret = eventEntry[fn - 1][num / 32] & (1 << (num % 32));
         if (ret) {
@@ -2600,7 +2600,7 @@ void ccSaveData::ClearEventEntry(int num)
 {
     int fn;
 
-    fn = game->field;
+    fn = game->GetField();
     if (fn && fn < 161 && num / 32 < 6) {
         eventEntry[fn - 1][num / 32] &= ~(1 << (num % 32));
     }

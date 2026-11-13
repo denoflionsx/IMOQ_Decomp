@@ -2271,7 +2271,7 @@ void ccStream::Decode_Texture()
     index = ChunkIndexOf(this, readBuff->ReadU32());
     clutIndex = ChunkIndexOf(this, readBuff->ReadU32());
     if (version >= 0x92) {
-        bltIndex = ChunkIndexOf(this, readBuff->ReadU32());
+        bltIndex = &chunkIndex[(readBuff->ReadU32())];
     }
 
     s->desc.flag = readBuff->ReadU8();
@@ -2660,7 +2660,7 @@ void ccStream::DecodeF_Material()
     // 12 fractional bits; wraps as signed 16-bit
     s.u = static_cast<int>(4096.0f * s.uf);
     s.v = static_cast<int>(4096.0f * s.vf);
-    mma = static_cast<ccAnmModifyMat*>(SubstOf(this, myID));
+    mma = (ccAnmModifyMat*)SubstOf(this, myID);
     if (mma) {
         for (i = 0; i < mma->substNum; i++) {
             material = mma->substTbl[i];
@@ -2767,7 +2767,7 @@ void ccStream::DecodeF_Obj()
     ccEffObj* eff;
 
     readBuff->ReadStruct(s, sizeof(s));
-    coord = static_cast<ccCoord*>(SubstOf(this, s->myID));
+    coord = (ccCoord*)SubstOf(this, s->myID);
     if (coord) {
         s2->pos[0] = s->tx;
         s2->pos[1] = s->ty;
@@ -2835,15 +2835,15 @@ void ccStream::DecodeF_Obj()
 
 void ccStream::DecodeF_Camera()
 {
+    ccCam* cam;
+    unsigned int myID;
+    unsigned int flag;
     sceVu0FVECTOR pos;
     sceVu0FVECTOR rot;
-    unsigned int flag;
-    unsigned int myID;
-    ccCam* cam;
 
     myID = readBuff->ReadU32();
     flag = readBuff->ReadU32();
-    cam = anmIndex ? (ccCam*)anmIndex[myID].subst : 0;
+    cam = (ccCam*)SubstOf(this, myID);
     if (cam) {
         if (!(flag & 1)) {
             if (!(flag & 2)) {
@@ -2916,8 +2916,6 @@ void ccStream::DecodeF_Ambient()
 
 void ccStream::DecodeF_DistantLight()
 {
-    ccDistantLight* light;
-
     class S {
     public:
         unsigned int myID;
@@ -2926,9 +2924,11 @@ void ccStream::DecodeF_DistantLight()
         unsigned int color;
         float intensity;
     } s[1];
+    ccDistantLight* light;
+
     s->myID = readBuff->ReadU32();
     s->flag = readBuff->ReadU32();
-    light = anmIndex ? (ccDistantLight*)anmIndex[s->myID].subst : 0;
+    light = (ccDistantLight*)SubstOf(this, s->myID);
     if (light) {
         s->rot[0] = (3.1415927f * readBuff->ReadFloat()) / 180.0f;
         s->rot[1] = (3.1415927f * readBuff->ReadFloat()) / 180.0f;
@@ -2971,7 +2971,7 @@ void ccStream::DecodeF_DirectLight()
 
     s->myID = readBuff->ReadU32();
     s->flag = readBuff->ReadU32();
-    light = anmIndex ? (ccDirectLight*)anmIndex[s->myID].subst : 0;
+    light = (ccDirectLight*)SubstOf(this, s->myID);
     if (light) {
         s->trans[0] = readBuff->ReadFloat();
         s->trans[1] = readBuff->ReadFloat();
@@ -3030,7 +3030,7 @@ void ccStream::DecodeF_SpotLight()
 
     s->myID = readBuff->ReadU32();
     s->flag = readBuff->ReadU32();
-    light = anmIndex ? (ccSpotLight*)anmIndex[s->myID].subst : 0;
+    light = (ccSpotLight*)SubstOf(this, s->myID);
     if (light) {
         s->trans[0] = readBuff->ReadFloat();
         s->trans[1] = readBuff->ReadFloat();
@@ -3087,7 +3087,7 @@ void ccStream::DecodeF_OmniLight()
 
     s->myID = readBuff->ReadU32();
     s->flag = readBuff->ReadU32();
-    light = anmIndex ? (ccOmniLight*)anmIndex[s->myID].subst : 0;
+    light = (ccOmniLight*)SubstOf(this, s->myID);
     if (light) {
         s->trans[0] = readBuff->ReadFloat();
         s->trans[1] = readBuff->ReadFloat();
@@ -3156,7 +3156,7 @@ void ccStream::DecodeF_ModelVertex()
 
     myID = readBuff->ReadU32();
     mmatNum = readBuff->ReadU32();
-    coord = static_cast<ccCoord*>(SubstOf(this, myID));
+    coord = (ccCoord*)SubstOf(this, myID);
     if (!coord) {
         goto skip;
     }
@@ -3208,7 +3208,7 @@ void ccStream::DecodeF_ModelNormal()
 
     myID = readBuff->ReadU32();
     mmatNum = readBuff->ReadU32();
-    coord = static_cast<ccCoord*>(SubstOf(this, myID));
+    coord = (ccCoord*)SubstOf(this, myID);
     if (!coord) {
         goto skip;
     }

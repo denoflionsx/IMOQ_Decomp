@@ -1,6 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\kyviaCore.cpp"
 #define CCCHAR_ENEMY_PARAM
-#define CCCHAR_BOSS_PARAM
 
 #include "include_asm.h"
 #include "source/kyviaCore.h"
@@ -22,20 +21,9 @@
 #include "source/player.h"
 #include "source/common.h"
 
-inline void SetSyncPos(ccParticleGenerator* gp, float* p)
-{
-    gp->syncPosType = 0;
-    gp->syncPos = p;
-}
-
 inline void SetForbid(short f, ccMenuCtrl* m)
 {
     m->forbid = f;
-}
-
-inline void SetPP(ccBossParam* p, short pp)
-{
-    p->PP = pp;
 }
 
 inline short MaxHPOf(ccChar* c)
@@ -46,16 +34,6 @@ inline short MaxHPOf(ccChar* c)
 inline short Param0Of(ccChar* c)
 {
     return c->affectParam[0];
-}
-
-inline ccChar* PersonOf(ccChar* c)
-{
-    return c->affectPerson;
-}
-
-inline void CopyPosOf(float* d, ccChar* c)
-{
-    sceVu0CopyVector(d, c->pos);
 }
 
 class ccDummyPosChunk;
@@ -307,7 +285,7 @@ kyviaCore::kyviaCore()
 {
     InitData();
     OffDraw();
-    CopyPosOf(pos, (ccChar*)plw.pw);
+    ((ccChar*)plw.pw)->GetPos(pos);
     ZERO_VECTOR(dirc);
     clump = 0;
     bossCamSW = 0;
@@ -492,8 +470,8 @@ void kyviaCore::Action()
 
 void kyviaCore::Main()
 {
-    int i;
     ccChar* ch;
+    int i;
 
     if (!exit) {
         CalcReal(0);
@@ -503,7 +481,7 @@ void kyviaCore::Main()
         centerDirc = ccGetDirc(posP, centerPosP);
         if (lockPlayer) {
             for (i = 0; i < 3; i++) {
-                ch = ccPartyManager.memberChar[i];
+                ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch)) {
                     ch->EntryAffect(this, 5, 0x7FFF, 0, 0);
                 }
@@ -583,7 +561,7 @@ void kyviaCore::Affect()
         case 3:
             ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
             if (p0 >= 0) {
-                ccHitMarkDisp(this, PersonOf(this));
+                ccHitMarkDisp(this, GetAffectPerson());
                 if (cheatHP) {
                     hp -= p0 / 10;
                     if (hp < mhp / 2) {
@@ -633,7 +611,7 @@ void kyviaCore::Affect()
             break;
         case 21:
             maxHP = HP = mhp / 10;
-            SetPP((ccBossParam*)personality, -1);
+            ((ccBossParam*)personality)->SetPP(-1);
             ((ccBossParam*)personality)->PPcount = 0;
             break;
         case 5:
@@ -693,11 +671,11 @@ void kyviaCore::ActionStart()
         ZERO_VECTOR(OffSet);
         OffSet[2] = 250.0f;
         Aura = new ccParticleGenerator(&CoreGenerator[7], &CoreGeneratorForceField[3], 0, 0, 0);
-        SetSyncPos(Aura, pos);
+        Aura->SyncPos(pos);
         sceVu0CopyVector(Aura->offset, OffSet);
         startParticleGenerator(Aura);
         Aura2 = new ccParticleGenerator(&CoreGenerator[8], &CoreGeneratorForceField[3], 0, 0, 0);
-        SetSyncPos(Aura2, pos);
+        Aura2->SyncPos(pos);
         sceVu0CopyVector(Aura2->offset, OffSet);
         startParticleGenerator(Aura2);
     }
@@ -1024,7 +1002,7 @@ void kyviaCore::CharHoldON(float* Vec, int RangeX, int RangeY)
     int i;
 
     for (i = 0; i < 3; i++) {
-        ch = ccPartyManager.memberChar[i];
+        ch = ccPartyManager.GetMemberChar(i);
         if (ccCheckTarget(ch)) {
             sceVu0CopyVector(pos, ch->pos);
             X = fabs(pos[0] - Vec[0]);

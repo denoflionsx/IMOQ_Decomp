@@ -54,12 +54,6 @@ inline void* GetSubst(ccAnm* anm, char* name)
     return anm->GetSubstAdrsF(name, 0);
 }
 
-inline void SetBgColor(ccSystem* sys, unsigned int color)
-{
-    sys->bgColor = color;
-    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
-}
-
 inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, float cx, float cy, float sx, float sy)
 {
     l->view->SetFrame(x, y, w, h, cx, cy, sx, sy);
@@ -77,29 +71,6 @@ inline void SetTownFog(unsigned int color)
 
 #pragma stale_hascall(0, 1, 1, 1)
     cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, color);
-}
-
-inline void SetScale(ccSprite* s, float w, float h)
-{
-    s->sx = w;
-    s->sy = h;
-}
-
-inline void SetTexSize(ccSprite* s, int u, int v)
-{
-    s->su = u;
-    s->sv = v;
-}
-
-inline void SetRot(ccSprite* s, float r)
-{
-    s->rot = r;
-}
-
-inline void SetPosI(ccSprite* s, int x, int y)
-{
-    s->dx = x;
-    s->dy = y;
 }
 
 ROOTTOWN05::ROOTTOWN05()
@@ -135,7 +106,7 @@ ROOTTOWN05::ROOTTOWN05()
     b = 0xF0;
     fogcolor = r | (g << 8) | (b << 16);
     SetTownFog(fogcolor);
-    SetBgColor(ccSys, fogcolor);
+    ccSys->SetClearColor(fogcolor);
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
@@ -367,16 +338,16 @@ void ROOTTOWN05::DrawMap()
         }
     }
 
-    SetScale(map[0], 140.0f, 160.0f);
-    SetTexSize(map[0], 140, 160);
+    map[0]->SetDrawSize(140.0f, 160.0f);
+    map[0]->SetTexelSize(140, 160);
     map[0]->SetTexPos(0, cy + addy, 1);
     map[0]->SetPos(0.0f, 0.0f);
     map[0]->SetCenter(0.0f, 0.0f);
     map[0]->SetAlpha(128);
     map[0]->MakePacket(0, 1);
     map[2]->SetTexPos(0, 0, 1);
-    SetScale(map[2], 16.0f, 16.0f);
-    SetTexSize(map[2], 16, 16);
+    map[2]->SetDrawSize(16.0f, 16.0f);
+    map[2]->SetTexelSize(16, 16);
     map[2]->SetPos(87.0f + x, 92.0f + y - 14.0f);
     map[2]->rot = direc[2];
     map[2]->SetCenter(-8.0f, -10.0f);
@@ -388,9 +359,9 @@ void ROOTTOWN05::DrawMap()
     for (i = 0; i < sizeof(RT05ICONPOS) / sizeof(ICONPOS); i++) {
         if (cy + addy < RT05ICONPOS[i].y && RT05ICONPOS[i].y < cy + addy + 160) {
             map[1]->SetTexPos(0xA4, 0, 1);
-            SetTexSize(map[1], 54, 59);
+            map[1]->SetTexelSize(54, 59);
             map[0]->SetCenter(-27.0f, -29.0f);
-            SetScale(map[1], 54.0f, 59.0f);
+            map[1]->SetDrawSize(54.0f, 59.0f);
             if (RT05ICONPOS[i].x > mapw / 2) {
                 map[1]->SetPos(mapX + RT05ICONPOS[i].x, mapY + RT05ICONPOS[i].y - cy - addy - 59.0f);
                 RT05ICONPOS[i].tmpx = (int)(mapX + RT05ICONPOS[i].x);
@@ -424,8 +395,8 @@ void ROOTTOWN05::DrawMap()
             map[1]->MakePacket(0, 1);
             map[1]->ctrl &= ~0x20;
             map[1]->SetTexPos(RT05ICONPOS[i].u, RT05ICONPOS[i].v, 1);
-            SetScale(map[1], 25.0f, 24.0f);
-            SetTexSize(map[1], 25, 24);
+            map[1]->SetDrawSize(25.0f, 24.0f);
+            map[1]->SetTexelSize(25, 24);
             if (RT05ICONPOS[i].x > mapw / 2) {
                 map[1]->SetPos(15.0f + (mapX + RT05ICONPOS[i].x), 14.0f + (mapY + RT05ICONPOS[i].y - cy - addy - 59.0f));
                 RT05ICONPOS[i].tmpx2 = (int)(15.0f + (mapX + RT05ICONPOS[i].x));
@@ -462,9 +433,9 @@ void ROOTTOWN05::DrawMap()
         else {
             if (RT05ICONPOS[i].alpha != 0 && RT05ICONPOS[i].tmpx != -1) {
                 map[1]->SetTexPos(0xA4, 0, 1);
-                SetTexSize(map[1], 54, 59);
-                SetScale(map[1], 54.0f, 59.0f);
-                SetPosI(map[1], RT05ICONPOS[i].tmpx, RT05ICONPOS[i].tmpy);
+                map[1]->SetTexelSize(54, 59);
+                map[1]->SetDrawSize(54.0f, 59.0f);
+                map[1]->SetDrawPos(RT05ICONPOS[i].tmpx, RT05ICONPOS[i].tmpy);
                 map[1]->SetAlpha(RT05ICONPOS[i].alpha);
                 if (RT05ICONPOS[i].x > mapw / 2) {
                     map[1]->ctrl &= ~0x20;
@@ -476,9 +447,9 @@ void ROOTTOWN05::DrawMap()
                 map[1]->MakePacket(0, 1);
                 map[1]->ctrl &= ~0x20;
                 map[1]->SetTexPos(RT05ICONPOS[i].u, RT05ICONPOS[i].v, 1);
-                SetScale(map[1], 25.0f, 24.0f);
-                SetTexSize(map[1], 25, 24);
-                SetPosI(map[1], RT05ICONPOS[i].tmpx2, RT05ICONPOS[i].tmpy2);
+                map[1]->SetDrawSize(25.0f, 24.0f);
+                map[1]->SetTexelSize(25, 24);
+                map[1]->SetDrawPos(RT05ICONPOS[i].tmpx2, RT05ICONPOS[i].tmpy2);
                 map[1]->SetAlpha(RT05ICONPOS[i].alpha);
                 map[1]->MakePacket(0, 1);
                 RT05ICONPOS[i].alpha -= 4;
@@ -494,10 +465,10 @@ void ROOTTOWN05::DrawMap()
 
     coveralpha = 128;
     map[0]->SetTexPos(0x8C, 0, 1);
-    SetScale(map[0], 24.0f, 140.0f);
-    SetTexSize(map[0], 24, 140);
+    map[0]->SetDrawSize(24.0f, 140.0f);
+    map[0]->SetTexelSize(24, 140);
     map[0]->SetPos(71.0f, 12.0f);
-    SetRot(map[0], -1.5707964f);
+    map[0]->SetRotate(-1.5707964f);
     map[0]->SetCenter(-12.0f, -70.0f);
     if (cy + addy <= 9) {
         coveralpha = ((cy + addy) << 7) / 10;
@@ -506,10 +477,10 @@ void ROOTTOWN05::DrawMap()
     map[0]->SetAlpha(coveralpha);
     map[0]->MakePacketS(0, 1);
     map[0]->SetTexPos(0x8C, 0, 1);
-    SetScale(map[0], 24.0f, 140.0f);
-    SetTexSize(map[0], 24, 140);
+    map[0]->SetDrawSize(24.0f, 140.0f);
+    map[0]->SetTexelSize(24, 140);
     map[0]->SetPos(71.0f, 148.0f);
-    SetRot(map[0], 1.5707964f);
+    map[0]->SetRotate(1.5707964f);
     map[0]->SetCenter(-12.0f, -70.0f);
     coveralpha = 128;
     if (addy > 38) {

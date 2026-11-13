@@ -1,6 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss08_c.cpp"
-#define CCCHAR_BOSS_PARAM
-
 #include "include_asm.h"
 #include "libvu0.h"
 #include "stdlib.h"
@@ -147,21 +145,14 @@ public:
     void SetupRefrectLaserPos();
     void ResetRefrectLaserPos();
     void CalcLaserTurningPoints(ccChar** chTbl, int* ptNum);
+    ccBoss08KillerEye* GetKillerEyeTbl();
+    ccBoss08Eye* GetEyeTbl();
 }; /* size 0xa4f30 */
 #ifdef __MWERKS__
 typedef char check_size_ccBoss08_c[sizeof(ccBoss08_c) == 0xa4f30 ? 1 : -1];
 #endif
 
 extern int compulsionGameOver;
-
-inline void OpenMenuStream(ccMenuCtrl* m, int stream, int flag)
-{
-    m->streamNum = stream;
-    m->streamFlag = flag;
-    m->openReqNum = 0x104A;
-    m->mode = 0;
-    m->firstTime = 1;
-}
 
 int ccBossEffGenerateEyeCreate(float* pos);
 
@@ -171,21 +162,6 @@ extern ccParticleForceFieldParam g_energyChargeForceField[];
 
 void effResistantShield(ccChar* ch, int type, int t);
 int ccSkillCheckType(int id);
-
-inline short MaxHPOf(ccChar* c)
-{
-    return c->maxHP;
-}
-
-inline short Param0Of(ccChar* c)
-{
-    return c->affectParam[0];
-}
-
-inline ccChar* PersonOf(ccChar* c)
-{
-    return c->affectPerson;
-}
 
 // Returns tpos + (x, 0, z) rotated by d
 static inline void GetOffsetPos(float* out, float* tpos, float d, float x, float z)
@@ -300,22 +276,22 @@ void _RefrectLaserCB(ccChar* ch)
     eye->Order(23);
 }
 
-inline void CopyPosOf(float* d, ccChar* c)
-{
-    sceVu0CopyVector(d, c->pos);
-}
-
-inline void CopyDircOf(float* d, ccChar* c)
-{
-    sceVu0CopyVector(d, c->dirc);
-}
-
 ccBoss08_c* ccBoss08_c::cmn_thisPtr;
+
+inline ccBoss08Eye* ccBoss08_c::GetEyeTbl()
+{
+    return (ccBoss08Eye*)slaveCtrl[0];
+}
+
+inline ccBoss08KillerEye* ccBoss08_c::GetKillerEyeTbl()
+{
+    return m_killerEyeTbl;
+}
 
 ccBoss08_c::ccBoss08_c()
 {
-    int i;
     ccBoss08KillerEye* eye;
+    int i;
 
     SetBaseParam(ccGetBossParam(9), &param);
     actAnmTbl = boss08cAnmTbl;
@@ -323,8 +299,8 @@ ccBoss08_c::ccBoss08_c()
     OnDraw();
     OnBodyHit();
     OnCheatHP();
-    CopyPosOf(pos, (ccChar*)plw.pw);
-    CopyDircOf(dirc, (ccChar*)plw.pw);
+    ((ccChar*)plw.pw)->GetPos(pos);
+    ((ccChar*)plw.pw)->GetDirc(dirc);
     pos[1] -= 500.0f;
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = base->width;
@@ -356,7 +332,7 @@ ccBoss08_c::ccBoss08_c()
     bossBlur->Enable();
     bossBlur->SetAbgr(0x48808080);
     bossBlur->SetScale(1.01f);
-    eye = m_killerEyeTbl;
+    eye = GetKillerEyeTbl();
     for (i = 0; i < 3; i++) {
         eye->SetMaster(this, i);
         eye++;
@@ -367,7 +343,7 @@ ccBoss08_c::~ccBoss08_c()
 {
     ccBoss08Eye* eyeTbl;
 
-    eyeTbl = (ccBoss08Eye*)slaveCtrl[0];
+    eyeTbl = GetEyeTbl();
     delete anm;
     delete[] eyeTbl;
     delete anmw;
@@ -386,7 +362,7 @@ void ccBoss08_c::Affect()
     case 1:
     case 3:
         if (!CheckExit() && HP <= 0) {
-            OpenMenuStream(ccMenu, 0x56, 0);
+            ccMenu->RequestStreamMenu(0x56, 0);
             ccDeleteCmnd(this);
             OffDraw();
             OnExit();
@@ -483,8 +459,8 @@ int ccBoss08_c::ExecPatternIndex(int* _patTbl, int _index)
     int af;
     short an;
     int slave;
-    int i;
     ccBoss08KillerEye* eye;
+    int i;
 
     index = _index;
 retry:
@@ -521,7 +497,7 @@ retry:
         break;
     case 17:
         // No summon while a killer eye is alive
-        eye = m_killerEyeTbl;
+        eye = GetKillerEyeTbl();
         for (i = 0; i < 3; i++) {
             if (!eye[i].CheckExit()) {
                 goto retry;
@@ -596,8 +572,8 @@ int ccBoss08_c::IsValidArea(float* p)
 
 void ccBoss08_c::OnThinkNeutral()
 {
-    int i;
     ccBoss08KillerEye* eye;
+    int i;
 
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
@@ -621,7 +597,7 @@ void ccBoss08_c::OnThinkNeutral()
     }
     else if (m_stopTime == -3) {
         // Wait while a living killer eye is acting
-        eye = m_killerEyeTbl;
+        eye = GetKillerEyeTbl();
         for (i = 0; i < 3; i++) {
             if (!eye->CheckExit() && eye->CheckActNum()) {
                 return;
@@ -693,7 +669,7 @@ void ccBoss08_c::OnThinkDataDrain()
         EraseCmndTarget();
         OnPauseSlave();
         pn = ccPartyManager.CheckMemberID(targetChar->base->id);
-        OpenMenuStream(ccMenu, 0x65, 1 << pn);
+        ccMenu->RequestStreamMenu(0x65, 1 << pn);
         actProccess++;
         break;
     case 1:
@@ -889,7 +865,7 @@ void ccBoss08_c::OnThinkTeraLaser()
                 int i;
                 ccBoss08KillerEye* killer;
 
-                killer = m_killerEyeTbl;
+                killer = GetKillerEyeTbl();
                 for (i = 0; i < 3; i++) {
                     ccDeleteCmnd(&killer[i]);
                     killer[i].OnExit();
@@ -900,7 +876,7 @@ void ccBoss08_c::OnThinkTeraLaser()
                 int i;
                 ccBoss08KillerEye* killer;
 
-                killer = m_killerEyeTbl;
+                killer = GetKillerEyeTbl();
                 for (i = 0; i < 3; i++) {
                     SetTransparencyOf(&killer[i], t);
                 }
@@ -916,7 +892,7 @@ void ccBoss08_c::OnThinkTeraLaser()
             int i;
             ccBoss08KillerEye* killer;
 
-            killer = m_killerEyeTbl;
+            killer = GetKillerEyeTbl();
             for (i = 0; i < 3; i++) {
                 SetTransparencyOf(&killer[i], t);
             }
@@ -1140,7 +1116,7 @@ void ccBoss08_c::OnThinkTeraLaser()
             bossCam->SetFreeCamPosView(cp, vp);
         }
 
-        killer = m_killerEyeTbl;
+        killer = GetKillerEyeTbl();
         for (i = 0; i < 3; i++) {
             SetTransparencyOf(&killer[i], t);
         }
@@ -1329,7 +1305,7 @@ void ccBoss08_c::OnThinkLaser()
             int i;
             ccBoss08Eye* eye;
 
-            eye = (ccBoss08Eye*)slaveCtrl[0];
+            eye = GetEyeTbl();
             for (i = 0; i < 16; i++) {
                 t = eye[i].transparency - 0.016666668f;
                 if (t < 0.0f) {
@@ -1361,7 +1337,7 @@ void ccBoss08_c::OnThinkLaser()
             int i;
             ccBoss08Eye* eye;
 
-            eye = (ccBoss08Eye*)slaveCtrl[0];
+            eye = GetEyeTbl();
             for (i = 0; i < 16; i++) {
                 t = eye[i].transparency;
                 t += 0.016666668f;
@@ -1423,7 +1399,7 @@ void ccBoss08_c::OnThinkLaser()
             int i;
 
             for (i = 0; i < 3; i++) {
-                ch = ccPartyManager.memberChar[i];
+                ch = ccPartyManager.GetMemberChar(i);
                 if (ch && !ch->condition.dead) {
                     aliveNum++;
                 }
@@ -1434,7 +1410,7 @@ void ccBoss08_c::OnThinkLaser()
         memset(effTbl, 0, sizeof(m_effLaser));
         sceVu0CopyVector(sp, eyeCenter);
         for (i = 0; i < 3; i++) {
-            ch = ccPartyManager.memberChar[i];
+            ch = ccPartyManager.GetMemberChar(i);
             if (ch && !ch->condition.dead) {
                 for (k = 0; k < laserNum; k++) {
                     CalcLaserTurningPoints(tpCharTbl, &tpNum);
@@ -1486,8 +1462,8 @@ void ccBoss08_c::OnThinkLaser()
 void ccBoss08_c::ChangeAction(short n, short forbid, int af)
 {
     int chg;
-    int i;
     ccBoss08Eye* eye;
+    int i;
 
     chg = 0;
     switch (forbid) {
@@ -1514,7 +1490,7 @@ void ccBoss08_c::ChangeAction(short n, short forbid, int af)
         actNum = n;
         actProccess = 0;
         actCount = 0;
-        eye = (ccBoss08Eye*)slaveCtrl[0];
+        eye = GetEyeTbl();
         for (i = 0; i < 16; i++) {
             eye->Order(n);
             eye++;
@@ -1535,7 +1511,7 @@ void ccBoss08_c::Slave()
     int m;
     ccBoss08KillerEye* eye;
 
-    tbl = (ccBoss08Eye*)slaveCtrl[0];
+    tbl = GetEyeTbl();
     m = 16;
     while (m--) {
         tbl->targetDirc = targetDirc;
@@ -1615,7 +1591,7 @@ void ccBoss08_c::CalcTeraLaserPos()
     float p[4];
     float offset[4];
     float mat[4][4];
-    ccBoss08Eye* eye = (ccBoss08Eye*)slaveCtrl[0];
+    ccBoss08Eye* eye = GetEyeTbl();
     float RT[3] = { 1000.0f, 1500.0f, 2000.0f };
     float HD[4] = { 1000.0f, 750.0f, 500.0f, 250.0f };
     float rot;
@@ -1623,7 +1599,7 @@ void ccBoss08_c::CalcTeraLaserPos()
     sceVu0CopyVector(tpos, targetPos);
     ccTransPosW2P(tposP, tpos);
     rot = 0.0f;
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         ZERO_VECTOR(offset);
         sceVu0UnitMatrix(mat);
         offset[0] = RT[0];
@@ -1640,7 +1616,7 @@ void ccBoss08_c::CalcTeraLaserPos()
     }
 
     rot = 0.0f;
-    for (i = 3; i < 8; i++) {
+    for (int i = 3; i < 8; i++) {
         ZERO_VECTOR(offset);
         sceVu0UnitMatrix(mat);
         offset[0] = RT[1];
@@ -1684,13 +1660,13 @@ void ccBoss08_c::SetupRefrectLaserPos()
     float p[4];
     float offset[4];
     float mat[4][4];
-    ccBoss08Eye* eye = (ccBoss08Eye*)slaveCtrl[0];
+    ccBoss08Eye* eye = GetEyeTbl();
     float RT[3] = { 1000.0f, 1500.0f, 2000.0f };
     float HD[4] = { 1000.0f, 2000.0f, 1000.0f, 250.0f };
     float rot;
     float BR;
 
-    for (i = 0; i < 16; i++) {
+    for (int i = 0; i < 16; i++) {
         sceVu0CopyVector(eye[i].actPos, eye[i].pos);
     }
 
@@ -1706,7 +1682,7 @@ void ccBoss08_c::SetupRefrectLaserPos()
         rot += 6.2831855f;
     }
 
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         ZERO_VECTOR(offset);
         sceVu0UnitMatrix(mat);
         offset[0] = RT[0];
@@ -1728,7 +1704,7 @@ void ccBoss08_c::SetupRefrectLaserPos()
         rot += 6.2831855f;
     }
 
-    for (i = 3; i < 8; i++) {
+    for (int i = 3; i < 8; i++) {
         ZERO_VECTOR(offset);
         sceVu0UnitMatrix(mat);
         offset[0] = RT[1];
@@ -1772,10 +1748,10 @@ void ccBoss08_c::SetupRefrectLaserPos()
 // Retail bug: eye never advances, so only the first is reset
 void ccBoss08_c::ResetRefrectLaserPos()
 {
-    int i;
     ccBoss08Eye* eye;
+    int i;
 
-    eye = (ccBoss08Eye*)slaveCtrl[0];
+    eye = GetEyeTbl();
     for (i = 0; i < 16; i++) {
         sceVu0CopyVector(eye->pos, eye->actPos);
     }
@@ -1788,7 +1764,7 @@ void ccBoss08_c::CalcLaserTurningPoints(ccChar** chTbl, int* ptNum)
     int index;
     int indexTbl[16];
 
-    eye = (ccBoss08Eye*)slaveCtrl[0];
+    eye = GetEyeTbl();
     num = abs(ccRand()) % 3 + 3;
     *ptNum = num;
     memset(indexTbl, 0, sizeof(indexTbl));
@@ -1992,8 +1968,8 @@ ccBoss08KillerEye::ccBoss08KillerEye()
     SetBaseParam(ccGetBossParam(9), &param);
     actAnmTbl = boss08KillerEyeAnmTbl;
     OnExit();
-    CopyPosOf(pos, (ccChar*)plw.pw);
-    CopyDircOf(dirc, (ccChar*)plw.pw);
+    ((ccChar*)plw.pw)->GetPos(pos);
+    ((ccChar*)plw.pw)->GetDirc(dirc);
     pos[1] -= 500.0f;
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = base->width;
@@ -2036,8 +2012,8 @@ void ccBoss08KillerEye::Affect()
     ccBossParamData* p;
 
     hp = HP;
-    mhp = MaxHPOf(this);
-    p0 = Param0Of(this);
+    mhp = GetMaxHP();
+    p0 = GetAffectParam(0);
     if (affectType == 21 || (actForbid != 2 && !lockPlayer)) {
         p = ccGetBossParam(base->id);
         switch (affectType) {
@@ -2052,7 +2028,7 @@ void ccBoss08KillerEye::Affect()
                 break;
             }
 
-            ccHitMarkDisp(this, PersonOf(this));
+            ccHitMarkDisp(this, GetAffectPerson());
             if (cheatHP) {
                 hp -= (short)(p0 / 10);
                 if (hp < mhp / 2) {

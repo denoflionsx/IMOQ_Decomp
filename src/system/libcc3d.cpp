@@ -3415,7 +3415,8 @@ unsigned int ccModelDmaVertex_GetUseSize(unsigned int vertexNum)
 {
     unsigned int size;
 
-    size = (vertexNum * sizeof(ccModelDmaVertex) + 15) & ~15;
+    size = vertexNum * sizeof(ccModelDmaVertex);
+    size = (size + 15) & ~15;
     return size;
 }
 
@@ -3423,7 +3424,8 @@ unsigned int ccModelDmaNormal_GetUseSize(unsigned int vertexNum)
 {
     unsigned int size;
 
-    size = (vertexNum * 4 + 15) & ~15;
+    size = vertexNum * 4;
+    size = (size + 15) & ~15;
     return size;
 }
 
@@ -3431,7 +3433,8 @@ unsigned int ccModelDmaColor_GetUseSize(unsigned int vertexNum)
 {
     unsigned int size;
 
-    size = (vertexNum * sizeof(ccModelDmaColor) + 15) & ~15;
+    size = vertexNum * sizeof(ccModelDmaColor);
+    size = (size + 15) & ~15;
     return size;
 }
 
@@ -3439,7 +3442,8 @@ unsigned int ccModelDmaST_GetUseSize(unsigned int vertexNum)
 {
     unsigned int size;
 
-    size = (vertexNum * sizeof(ccModelDmaST) + 15) & ~15;
+    size = vertexNum * sizeof(ccModelDmaST);
+    size = (size + 15) & ~15;
     return size;
 }
 // Per-block VIF/GIF headers and MSCAL tags; Set* fill the REF tags

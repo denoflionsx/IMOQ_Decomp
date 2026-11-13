@@ -124,20 +124,10 @@ static void ccThPuccigusoDelete(void*);
 static void ccPuccigusoExit();
 static void ccPuccigusoCheckNote(ccAnmNote* note);
 
-inline void SetShadowAlpha(ccDrawEnv* e, float a)
-{
-    e->shadowAlpha = ((int)(256.0f * a) + 1) >> 1;
-}
-
 inline float* ccGetWorldPos(ccCoord* c)
 {
     c->UpdateLWMatrix();
     return c->lwMatrix[3];
-}
-
-inline void ResetShadowAlpha(ccDrawEnv* e, int a)
-{
-    e->shadowAlpha = a;
 }
 
 inline void SetPanelStatus(ccMenuCtrl* m, short st)
@@ -168,7 +158,7 @@ static void ccThPucciguso(ccTscb* tsm)
     tsm->name = "PUCCIGUSO";
     tsm->func = ccThPuccigusoDelete;
     tsm->tmng = 0;
-    num = tsm->param[0];
+    num = tsm->GetParamValue(0);
     pcgs = new ccPucciguso(num);
     cnt = 30;
     while (cnt--) {
@@ -844,15 +834,15 @@ void ccPucciguso::DrawPG()
 
         transparency = setTransparency * rate;
         if (near) {
-            SetShadowAlpha(ccDrawEnv::active, setTransparency);
+            (ccDrawEnv::active)->SetShadowAlpha(setTransparency);
         }
         else {
-            SetShadowAlpha(ccDrawEnv::active, transparency);
+            (ccDrawEnv::active)->SetShadowAlpha(transparency);
         }
     }
     else {
         transparency = setTransparency;
-        SetShadowAlpha(ccDrawEnv::active, setTransparency);
+        (ccDrawEnv::active)->SetShadowAlpha(setTransparency);
     }
 
     anmPG->localtp = transparency;
@@ -874,7 +864,7 @@ void ccPucciguso::DrawPG()
         }
     }
 
-    ResetShadowAlpha(ccDrawEnv::active, 0x80);
+    (ccDrawEnv::active)->ResetShadowAlpha(0x80);
     ccDrawEnv::active->ResetFogBlend();
     worldman->SetActiveLayer(0);
 }

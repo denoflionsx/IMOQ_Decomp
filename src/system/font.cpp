@@ -124,11 +124,11 @@ void fontSend(ccLayer* sl)
     if (fontTex) {
         fontSys->layer = sl;
         fontSys->SendPacket();
-        SetLayerOf(fontDef, fontLayer);
+        fontDef->SetDrawLayer(fontLayer);
         fontDef->SendPacket();
         scFadeSys->layer = sl;
         scFadeSys->SendPacket();
-        SetLayerOf(scFadeDef, fontLayer);
+        scFadeDef->SetDrawLayer(fontLayer);
         scFadeDef->SendPacket();
         vLineSend();
     }

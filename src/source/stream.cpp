@@ -729,7 +729,7 @@ static void ccLoadStreamOnMemReadTh(ccTscb* tsm)
     char* radrs;
     unsigned int rsize;
 
-    onm = (ccStreamLoadOnmTbl*)tsm->param[0];
+    onm = (ccStreamLoadOnmTbl*)tsm->GetParamValue(0);
     sdata = onm->sd;
     param = onm->param;
     if (sdata->gzip) {
@@ -783,7 +783,7 @@ static void ccLoadStreamOnMemGzipTh(ccTscb* tsm)
 {
     ccStreamLoadOnmTbl* onm;
 
-    onm = (ccStreamLoadOnmTbl*)tsm->param[0];
+    onm = (ccStreamLoadOnmTbl*)tsm->GetParamValue(0);
     tsm->mask |= 4;
     tsm->name = "StreamGzip";
     onm->ungzip->Decode(0);

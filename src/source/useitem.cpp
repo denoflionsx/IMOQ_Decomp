@@ -296,7 +296,7 @@ int ccCheckSkillUseful(int sid)
         sk = ccGetSkillParam(sid);
         if (sk->targetType & 3) {
             for (i = 0; i < 3; i++) {
-                cmnd = ccPartyManager.memberChar[i];
+                cmnd = ccPartyManager.GetMemberChar(i);
                 if (cmnd) {
                     if (sid != 0xB4 || (cmnd->condition.dead != 0 && cmnd->condition.dead != 5)) {
                         ret = 1;
@@ -349,11 +349,6 @@ int ccCheckSkillUseful(int sid)
     return ret;
 }
 
-inline int MaxHPOf(ccChar* c)
-{
-    return c->maxHP;
-}
-
 inline int MaxSPOf(ccChar* c)
 {
     return c->maxSP;
@@ -399,7 +394,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     int i;
 
                     effHeal(tp, 1);
-                    tp->EntryAffect(cp, 7, MaxHPOf(tp), 0, 0);
+                    tp->EntryAffect(cp, 7, tp->GetMaxHP(), 0, 0);
                     ccMenu->CloseMenuDisp();
                     for (i = 0; i < 10; i++) {
                         ccMenu->Disp();
@@ -791,7 +786,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     strcat(str, ".");
                 }
 
-                OpenInfoMsg(str, 0, 0);
+                ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
                 SetPanelStatus(ccMenu, 3);
                 SetBgStatus(ccMenu, 1);
                 while (!ccMsg->Check(0)) {
@@ -849,7 +844,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 }
 
                 for (i = 0; i < 3; i++) {
-                    ch = (ccSpcChar*)ccPartyManager.memberChar[i];
+                    ch = (ccSpcChar*)ccPartyManager.GetMemberChar(i);
                     if (ch) {
                         ch->noDeathFlag = 1;
                     }
@@ -993,7 +988,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
             case 0x2F: {
                 int i;
 
-                OpenInfoMsg(ccKanjiStrSeparate(epitaphStr0X[0], 0), 0, 0);
+                ccMsg->OpenInfo(ccKanjiStrSeparate(epitaphStr0X[0], 0), 0, 0, 0, -1, -1);
                 for (i = 0; i < 8; i++) {
                     ccMenu->Disp();
                     ccBreathThread(1);

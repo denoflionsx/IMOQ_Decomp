@@ -364,11 +364,6 @@ static inline ccCondition* ConditionOf(ccChar* p)
     return &p->condition;
 }
 
-static inline short MaxHPOf(ccChar* c)
-{
-    return c->maxHP;
-}
-
 static inline int LevelOf(ccChar* p)
 {
     return p->base->level;
@@ -577,7 +572,7 @@ int ccAI::Brains()
             ChangeMode(1, 0);
         }
     }
-    else if ((DeadOf(bp) == 4 || DeadOf(bp) == 5) && GhostOf(bp) != 0) {
+    else if ((bp->condition.dead == 4 || bp->condition.dead == 5) && GhostOf(bp) != 0) {
         if (mode != 6) {
             ChangeMode(6, 0);
         }
@@ -1031,7 +1026,7 @@ int ccAI::ActInDungeon()
     float dt;
 
     bp = (ccSpcChar*)bodyPtr;
-    cp = ConditionOf(bodyPtr);
+    cp = bodyPtr->GetCondition();
     sceVu0CopyVector(mp, bp->pos);
     ChatCommandExecute();
     if (cp->sleep || cp->hold || cp->paralysis) {
@@ -4292,11 +4287,6 @@ static inline short* SkillListOf(ccSaveData* s, int id)
     return s->skillList[id];
 }
 
-static inline ccItemList* ItemListOf(ccSaveData* s, int id)
-{
-    return s->itemList[id];
-}
-
 int ccAI::CheckSkillList(int skillID)
 {
     int i;
@@ -4491,7 +4481,7 @@ int ccAI::CheckHealParty(int flag)
         }
     }
 
-    il = ItemListOf(saveData, bodyPtr->base->id);
+    il = saveData->GetItemList(bodyPtr->base->id);
     for (i = 0; i < 40; i++) {
         if (CheckUsableItem(il[i].category << 16) && il[i].id != -1) {
             n = (il[i].category << 16) | il[i].id;
@@ -4622,7 +4612,7 @@ int ccAI::CheckItemList(int itemID)
 
     n = itemID & 0xFFFF;
     c = itemID >> 16;
-    il = ItemListOf(saveData, bodyPtr->base->id);
+    il = saveData->GetItemList(bodyPtr->base->id);
     for (i = 0; i < 40; i++) {
         if (c == il[i].category && n == il[i].id) {
             return il[i].num;
@@ -4642,7 +4632,7 @@ int ccAI::CheckItemList2(int itype)
     ccItemParam* ip;
     ccSkillParam* sp;
 
-    il = ItemListOf(saveData, bodyPtr->base->id);
+    il = saveData->GetItemList(bodyPtr->base->id);
     result = 0;
     for (i = 0; i < 40; i++) {
         m = il[i].category << 16;
@@ -4718,7 +4708,7 @@ int ccAI::ConsumeItemList(int itemID)
 
     n = itemID & 0xFFFF;
     c = itemID >> 16;
-    il = ItemListOf(saveData, bodyPtr->base->id);
+    il = saveData->GetItemList(bodyPtr->base->id);
     for (i = 0; i < 40; i++) {
         if (c != il[i].category || n != il[i].id) {
             continue;
@@ -4743,7 +4733,7 @@ int ccAI::SearchItemListBySkill(int n)
     int m;
     int result;
 
-    il = ItemListOf(saveData, bodyPtr->base->id);
+    il = saveData->GetItemList(bodyPtr->base->id);
     for (i = 0; i < 40; i++) {
         m = il[i].category << 16;
         if (CheckUsableItem(m) && il[i].id != -1 && il[i].num) {
@@ -4765,7 +4755,7 @@ int ccAI::SearchItemListByHeal(int n)
     int result;
 
     result = -1;
-    il = ItemListOf(saveData, bodyPtr->base->id);
+    il = saveData->GetItemList(bodyPtr->base->id);
     for (i = 0; i < 40; i++) {
         if (CheckUsableItem(il[i].category << 16) && il[i].id != -1 && il[i].num) {
             m = (il[i].category << 16) | il[i].id;
@@ -4824,7 +4814,7 @@ int ccAI::SearchItemListByBuff()
     int m;
     int s;
 
-    il = ItemListOf(saveData, bodyPtr->base->id);
+    il = saveData->GetItemList(bodyPtr->base->id);
     for (i = 0; i < 40; i++) {
         m = il[i].category << 16;
         if (CheckUsableItem(m) && il[i].id != -1 && il[i].num) {
@@ -4844,7 +4834,7 @@ int ccAI::SearchItemListByDebuff()
     int i;
     int m;
 
-    il = ItemListOf(saveData, bodyPtr->base->id);
+    il = saveData->GetItemList(bodyPtr->base->id);
     for (i = 0; i < 40; i++) {
         m = il[i].category << 16;
         if (CheckUsableItem(m) && il[i].id != -1 && il[i].num) {
@@ -4863,7 +4853,7 @@ int ccAI::SearchItemListByMagicAttack()
     int i;
     int m;
 
-    il = ItemListOf(saveData, bodyPtr->base->id);
+    il = saveData->GetItemList(bodyPtr->base->id);
     for (i = 0; i < 40; i++) {
         m = il[i].category << 16;
         if (CheckUsableItem(m) && il[i].id != -1 && il[i].num) {
@@ -4918,7 +4908,7 @@ int ccAI::UseSkill(int sid, ccChar* target)
         }
 
         // Skill 180 revives, so it may target the dead
-        else if (sid == 180 && DeadOf(target) != 0 && DeadOf(target) != 5) {
+        else if (sid == 180 && target->condition.dead != 0 && target->condition.dead != 5) {
             if (!(bp->base->type & 1) && (bp->base->type & 4)) {
                 result = ((ccFellow*)bodyPtr)->UseSkill(sid, target);
                 if (result == -1) {
@@ -4964,7 +4954,7 @@ int ccAI::UseItem(int iid, ccChar* target)
     bp = (ccSpcChar*)bodyPtr;
     cp = &bp->condition;
     if (!bp->condition.sleep && !cp->hold && !cp->paralysis && !cp->charm && !cp->confusion && CheckUsableItem(iid) && CheckItemList(iid) && ccCheckTarget(target)
-        && (DeadOf(target) <= 1 || (DeadOf(target) != 0 && ccGetItemParam(iid)->skillID == 180))) {
+        && (target->condition.dead <= 1 || (target->condition.dead != 0 && ccGetItemParam(iid)->skillID == 180))) {
         ccUseItemRequest(bodyPtr, target, iid, 0);
         ConsumeItemList(iid);
         if (chatCmd == 99) {
@@ -5793,7 +5783,7 @@ int ccAI::ReadSysMsg()
                     }
                     break;
                 case 22:
-                    if (bodyPtr->HP < MaxHPOf(bodyPtr) / 3 && !(CheckSkillMask() & 4)) {
+                    if (bodyPtr->HP < bodyPtr->GetMaxHP() / 3 && !(CheckSkillMask() & 4)) {
                         if (GhostOf((ccSpcChar*)bodyPtr) == 0) {
                             ChatMessageHealPlz();
                         }
@@ -6383,7 +6373,7 @@ int ccAI::ChatCommandExecute()
     }
 
     bp = (ccSpcChar*)bodyPtr;
-    cp = ConditionOf(bp);
+    cp = bp->GetCondition();
     if (bp->partyFlag != 1) {
         return 0;
     }
@@ -6843,9 +6833,9 @@ void ccAI::ChatMessageNeutral()
 
     bp = (ccSpcChar*)bodyPtr;
     if (!game->inBattle && bp->partyFlag == 1) {
-        if (bp->HP < MaxHPOf(bp) / 3 && !(CheckSkillMask() & 4)) {
+        if (bp->HP < bp->GetMaxHP() / 3 && !(CheckSkillMask() & 4)) {
             if (!SearchMsg(0x10000, sysMsg.id)) {
-                ccAISysMsgSendP(0x10016, -1, MsgID(this), MsgID(this), 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
+                ccAISysMsgSendP(0x10016, -1, sysMsg.id, MsgID(this), 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
             }
         }
         else if (bp->HP > bp->HP / 2 || (CheckSkillMask() & 4)) {
@@ -7129,7 +7119,7 @@ void ccAI::ChatMessageDamage(int dmg)
     max = bp->maxHP;
     if (bp->HP - dmg < max / 3 && !(CheckSkillMask() & 4)) {
         if (!SearchMsg(0x10000, sysMsg.id)) {
-            ccAISysMsgSendP(0x10016, -1, MsgID(this), MsgID(this), 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
+            ccAISysMsgSendP(0x10016, -1, sysMsg.id, MsgID(this), 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
         }
     }
     else if (bp->HP - dmg > bp->HP / 2 || (CheckSkillMask() & 4)) {
@@ -7290,23 +7280,23 @@ void ccAI::ChatMessageConditionModify(int sid)
         case 162:
             ChatMessage(poisonCurseMessages[MessageIndex()], 0, 0, 0);
             DeleteDelay(0x10012, sysMsg.id, sysMsg.id);
-            ccAISysMsgSendP(0x10012, -1, MsgID(this), MsgID(this), 0, 150, -1, bp);
+            ccAISysMsgSendP(0x10012, -1, sysMsg.id, MsgID(this), 0, 150, -1, bp);
             break;
         case 157:
         case 160:
             ChatMessage(paralysisSleepMessages[MessageIndex()], 0, 0, 0);
             DeleteDelay(0x10012, sysMsg.id, sysMsg.id);
-            ccAISysMsgSendP(0x10012, -1, MsgID(this), MsgID(this), 0, 150, -1, bp);
+            ccAISysMsgSendP(0x10012, -1, sysMsg.id, MsgID(this), 0, 150, -1, bp);
             break;
         case 159:
         case 161:
             ChatMessage(charmConfusionMessages[MessageIndex()], 0, 0, 0);
             DeleteDelay(0x10012, sysMsg.id, sysMsg.id);
-            ccAISysMsgSendP(0x10012, -1, MsgID(this), MsgID(this), 0, 150, -1, bp);
+            ccAISysMsgSendP(0x10012, -1, sysMsg.id, MsgID(this), 0, 150, -1, bp);
             break;
         default:
             DeleteDelay(0x10012, sysMsg.id, sysMsg.id);
-            ccAISysMsgSendP(0x10012, -1, MsgID(this), MsgID(this), 0, 150, -1, bp);
+            ccAISysMsgSendP(0x10012, -1, sysMsg.id, MsgID(this), 0, 150, -1, bp);
             break;
         }
     }
@@ -7539,7 +7529,7 @@ int ccAI::Reconnoiter()
     result = 0;
     tt = 0;
     bp = (ccSpcChar*)bodyPtr;
-    cp = ConditionOf(bp);
+    cp = bp->GetCondition();
     if (bp->partyFlag == 1) {
         if (ocarinaUseFlag) {
             tt = 0;
@@ -7940,7 +7930,7 @@ int ccAI::SelectAttackSkill(ccChar* tp)
     }
 
     if (sp->mSP < param->savingSP * MaxSPOf(bodyPtr) / 100) {
-        if (sp->mSP < param->savingSP * MaxSPOf(bodyPtr) / 400) {
+        if (sp->mSP < param->savingSP * bodyPtr->maxSP / 400) {
             goto item;
         }
 
@@ -8046,7 +8036,7 @@ int ccAI::SelectAttackSkill(ccChar* tp)
     }
 item:
     if (CheckSkillMask() & 2) {
-        il = ItemListOf(saveData, bodyPtr->base->id);
+        il = saveData->GetItemList(bodyPtr->base->id);
         for (i = 0; i < 40; i++) {
             if (CheckUsableItem(il[i].category << 16) && il[i].id != -1) {
                 sp->cItem = (il[i].category << 16) | il[i].id;

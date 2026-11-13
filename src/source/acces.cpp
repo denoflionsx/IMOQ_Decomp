@@ -33,19 +33,9 @@ inline void SetWallpaper(ccSaveData* s, int no)
     s->dtWallpaper = no;
 }
 
-inline void SetParam(ccTscb* t, int i, spointer v)
-{
-    t->param[i] = v;
-}
-
 inline char EventStatus(ccSaveData* s, int id)
 {
     return s->eventStatus[id];
-}
-
-inline void SetEnableReset(ccGame* g, int v)
-{
-    g->enableReset = v;
 }
 
 // FAKEMATCH: dead store
@@ -180,16 +170,6 @@ void Acces_control::ResetData()
     KillFlg = 0;
 }
 
-inline void SetLayer(ccSprite* s, ccLayer* l)
-{
-    s->layer = l;
-}
-
-inline void SetColorOf(ccSprite* s, int n)
-{
-    s->SetColor(n);
-}
-
 void Acces_control::SetData()
 {
     int m;
@@ -198,17 +178,17 @@ void Acces_control::SetData()
     mask = new ccMask(2, 0);
     scrmask = new ccMask(3, 0);
     for (m = 0; m < WallNumber + 2; m++) {
-        SetLayer(&kanji[m], layer);
-        SetColorOf(&kanji[m], 7);
+        kanji[m].SetDrawLayer(layer);
+        kanji[m].SetColor(7);
     }
 
     ScrLayer = new ccLayer(0x81, 0);
     SetViewFrame(ScrLayer, laysize.x, laysize.y, laysize.wid, laysize.hi, 1.0f);
-    SetLayer(mask, layer);
+    mask->SetDrawLayer(layer);
     mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
     mask->SetTexPos(13, 0, 1);
     mask->SetSize(14, 11);
-    SetLayer(scrmask, ScrLayer);
+    scrmask->SetDrawLayer(ScrLayer);
     scrmask->SetTex("xddesk01", "TEX_xddcurs1", 1);
 }
 
@@ -308,7 +288,7 @@ void Acces_control::WallList()
         if (ChangeFlg == 0) {
             pushflg = 0;
             pushcnt = 0;
-            SetEnableReset(game, 1);
+            game->SetEnableResetFlag(1);
         }
     }
 }

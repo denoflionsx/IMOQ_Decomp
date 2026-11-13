@@ -959,44 +959,15 @@ void ccMask::SendPacketS()
 }
 #pragma opt_common_subs reset
 
-static inline void SetLayerOf(ccSprite* s, ccLayer* l)
-{
-    s->layer = l;
-}
-
-static inline void SetTexSize(ccSprite* s, int u, int v)
-{
-    s->su = u;
-    s->sv = v;
-}
-
-static inline void SetScale(ccSprite* s, float w, float h)
-{
-    s->sx = w;
-    s->sy = h;
-}
-
 static inline void SetPosOf(ccSprite* s, float x, float y)
 {
     s->dx = x;
     s->dy = y;
 }
 
-static inline void SetCenterOf(ccSprite* s, float x, float y)
-{
-    s->cx = x;
-    s->cy = y;
-}
-
 static inline ulong ColorOf(ccSprite* s)
 {
     return (s->color[0][0] & 0xFF) | ((s->color[0][0] & 0xFF00000000) >> 24) | ((s->color[0][1] & 0xFF) << 16) | ((s->color[0][1] & 0xFF00000000) >> 8);
-}
-
-static inline void SetColorOf(ccSprite* s, ulong col)
-{
-    s->color[0][0] = (col & 0xFF) | ((col & 0xFF00) << 24);
-    s->color[0][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);
 }
 
 static inline void SetCtrl(ccSprite* s, int on, int bit)
@@ -1012,16 +983,16 @@ static inline void SetCtrl(ccSprite* s, int on, int bit)
 void ccMask::MakePacketS(int code, int t)
 {
     msp->CopyTex(this);
-    SetLayerOf(msp, layer);
+    msp->SetDrawLayer(layer);
     msp->SetTexPos(wu >> 4, wv >> 4, wi);
-    SetTexSize(msp, su, (int)sy);
-    SetScale(msp, sx, sy);
+    msp->SetTexelSize(su, (int)sy);
+    msp->SetDrawSize(sx, sy);
     SetPosOf(msp, dx, dy);
-    SetColorOf(msp, ColorOf(this));
+    msp->SetColor(ColorOf(this));
     msp->SetAlpha((color[0][1] >> 32) & 0xFF);
     msp->transp = transp;
     msp->rot = rot;
-    SetCenterOf(msp, cx, cy);
+    msp->SetCenter(cx, cy);
     SetCtrl(msp, ctrl & 0x10, 0x10);
     SetCtrl(msp, ctrl & 0x20, 0x20);
     SetCtrl(msp, ctrl & 0x40, 0x40);

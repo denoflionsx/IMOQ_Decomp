@@ -308,11 +308,6 @@ void ccSkillRequestParam(ccChar* cp, ccChar* tp, int id, int param)
     }
 }
 
-static inline short SPOf(ccChar* c)
-{
-    return c->SP;
-}
-
 static inline void SetSP(ccChar* c, short sp)
 {
     c->SP = sp;
@@ -348,7 +343,7 @@ ccSkill* _ccSkillRequest(ccChar* cp, ccChar* tp, int id, int type)
         }
 
         if (type == 0 && id > 1 && !(ccGetSkillParam(id)->type & 0x50000) && id != 178 && id != 179 && id != 180) {
-            SetSP(cp, SPOf(cp) - ccGetSkillParam(id)->cost);
+            cp->SP = cp->GetSP() - ccGetSkillParam(id)->cost;
         }
     }
 
@@ -982,11 +977,6 @@ inline int TypeOf(ccChar* c)
     return c->base->type;
 }
 
-inline ccChar* NextPc(ccChar* c)
-{
-    return c->cmndLink;
-}
-
 inline float DistXY(float* v, ccCharBaseParam* b)
 {
     return sqrtf(sceVu0InnerProduct(v, v)) - b->width;
@@ -1082,7 +1072,7 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
                 }
             }
 
-            cmnd = NextPc(cmnd);
+            cmnd = cmnd->GetCmndLink();
         }
     }
     else {
@@ -1176,7 +1166,7 @@ int ccSkillDamage(ccChar* attacker, float* tPos, int tType, ccSkillParam* skillP
                 }
             }
 
-            cmnd = NextPc(cmnd);
+            cmnd = cmnd->GetCmndLink();
         }
     }
     else {
@@ -1280,7 +1270,7 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
                 }
             }
 
-            cmnd = NextPc(cmnd);
+            cmnd = cmnd->GetCmndLink();
         }
     }
     else if (ccCheckTarget(target)) {
@@ -1388,7 +1378,7 @@ int ccSkillRecovery(ccChar* creator, ccChar* target, int id, int param)
                 }
             }
 
-            cmnd = NextPc(cmnd);
+            cmnd = cmnd->GetCmndLink();
         }
     }
     else {
@@ -1497,7 +1487,7 @@ int ccSkillRecovery(ccChar* creator, float* tPos, int id, int param)
                 }
             }
 
-            cmnd = NextPc(cmnd);
+            cmnd = cmnd->GetCmndLink();
         }
     }
 
@@ -1561,7 +1551,7 @@ int ccSkillHold(ccChar* attacker, ccChar* target, ccSkillParam* skillParam)
                 }
             }
 
-            cmnd = NextPc(cmnd);
+            cmnd = cmnd->GetCmndLink();
         }
     }
     else {
@@ -1627,7 +1617,7 @@ int ccSkillHold(ccChar* caster, float* tPos, int tType, ccSkillParam* skillParam
                 }
             }
 
-            cmnd = NextPc(cmnd);
+            cmnd = cmnd->GetCmndLink();
         }
     }
 
@@ -1697,7 +1687,7 @@ int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item
                 }
             }
 
-            cmnd = NextPc(cmnd);
+            cmnd = cmnd->GetCmndLink();
         }
     }
     else {
@@ -1767,7 +1757,7 @@ int ccSkillModifyCondition(ccChar* caster, float* tPos, int tType, int skillID, 
                 }
             }
 
-            cmnd = NextPc(cmnd);
+            cmnd = cmnd->GetCmndLink();
         }
     }
     else {
@@ -2149,7 +2139,7 @@ void ccSkill::ConditionModifySystem()
 
         if (ccCheckTarget(creator) && type == 0) {
             if ((creator->base->type & 5) && (skillType & 0x50000)) {
-                n = SPOf(creator) - ccGetSkillParam(ID)->cost;
+                n = creator->GetSP() - ccGetSkillParam(ID)->cost;
                 if (n < 0) {
                     n = 0;
                 }
@@ -2200,7 +2190,7 @@ void ccSkill::HealingSystem()
 
         if (creator && (type == 0 || type == 2)) {
             if (type == 0) {
-                n = SPOf(creator) - ccGetSkillParam(ID)->cost;
+                n = creator->GetSP() - ccGetSkillParam(ID)->cost;
                 if (n < 0) {
                     n = 0;
                 }
@@ -2378,7 +2368,7 @@ void ccSkill::RecoverySystem()
             }
 
             if (creator && (creator->base->type & 5) && type == 0) {
-                n = SPOf(creator) - ccGetSkillParam(ID)->cost;
+                n = creator->GetSP() - ccGetSkillParam(ID)->cost;
                 if (n < 0) {
                     n = 0;
                 }

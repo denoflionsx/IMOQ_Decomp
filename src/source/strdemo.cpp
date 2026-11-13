@@ -1305,6 +1305,7 @@ static void Func_str9000(ccTscb* tscb)
                 break;
             case 999: {
                 unsigned int tim = FrameEnd(ccs) - FrameNow(ccs);
+
                 fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
                 break;
             }
@@ -1727,7 +1728,7 @@ static void Func_str0250(ccTscb* tscb)
 
 static void Func_str0570(ccTscb* tscb)
 {
-    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStream* ccs = (ccStream*)tscb->GetParamValue(0);
 
     if (strEffLayer) {
         strEffLayer->view = ccs->defaultLayer->view;
@@ -2816,7 +2817,7 @@ static void Func_str0130(ccTscb* tscb)
 static void Func_str0610(ccTscb* tscb)
 {
     static char* fogObj0610[2] = { "OBJ_sfp7bac2", "" };
-    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStream* ccs = (ccStream*)tscb->GetParamValue(0);
 
     SetEffLayerView(ccs);
     ccs->drawEnv->SetFog(1000.0f, 7500.0f, 0.0f, 85.0f, 0x144870);

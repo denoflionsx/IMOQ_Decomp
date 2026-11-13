@@ -405,15 +405,10 @@ ccBoss::~ccBoss()
     ReleaseAfterImage();
 }
 
-inline void SetForbid(short f, ccMenuCtrl* m)
-{
-    m->forbid = f;
-}
-
 void ccBoss::Main()
 {
-    int i;
     ccChar* ch;
+    int i;
 
     if (!exit) {
         CalcReal(0);
@@ -438,14 +433,14 @@ void ccBoss::Main()
         Action();
         if (lockPlayer) {
             for (i = 0; i < 3; i++) {
-                ch = ccPartyManager.memberChar[i];
+                ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch)) {
                     ch->EntryAffect(this, 5, 0x7FFF, 0, 0);
                 }
             }
 
             if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
-                SetForbid(1, ccMenu);
+                ccMenu->SetMenuForbid(1);
                 if (bReserveForbidChatExcept) {
                     ccMenu->forbidChatExcept = 1;
                 }
@@ -506,26 +501,6 @@ void ccBoss::Move()
     }
 }
 
-inline void SetPP(ccBossParam* p, short pp)
-{
-    p->PP = pp;
-}
-
-inline short MaxHPOf(ccChar* c)
-{
-    return c->maxHP;
-}
-
-inline short Param0Of(ccChar* c)
-{
-    return c->affectParam[0];
-}
-
-inline ccChar* PersonOf(ccChar* c)
-{
-    return c->affectPerson;
-}
-
 void ccBoss::Affect()
 {
     signed short hp;
@@ -534,15 +509,15 @@ void ccBoss::Affect()
 
     if (affectType == 21 || (actForbid != 2 && !lockPlayer)) {
         hp = HP;
-        mhp = MaxHPOf(this);
-        p0 = Param0Of(this);
+        mhp = GetMaxHP();
+        p0 = GetAffectParam(0);
         switch (affectType) {
         case 1:
         case 3:
             if (!checkPartyAnnihilation() && !compulsionGameOver) {
                 ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
                 if (p0 >= 0) {
-                    ccHitMarkDisp(this, PersonOf(this));
+                    ccHitMarkDisp(this, GetAffectPerson());
                     if (cheatHP) {
                         hp -= p0 / 10;
                         if (hp < mhp / 2) {
@@ -583,7 +558,7 @@ void ccBoss::Affect()
             break;
         case 21:
             maxHP = HP = mhp / 10;
-            SetPP((ccBossParam*)personality, -1);
+            ((ccBossParam*)personality)->SetPP(-1);
             ((ccBossParam*)personality)->PPcount = 0;
             break;
         case 5:
@@ -723,7 +698,7 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
             ccChar* ch;
 
             for (i = 0; i < 3; i++) {
-                ch = ccPartyManager.memberChar[i];
+                ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch) && !ch->condition.dead) {
                     lastChar = ch;
                 }
@@ -735,7 +710,7 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
             ccChar* ch;
 
             for (i = 0; i < 3; i++) {
-                ch = ccPartyManager.memberChar[i];
+                ch = ccPartyManager.GetMemberChar(i);
                 if (ch != lastChar && ccCheckTarget(ch) && !ch->condition.dead) {
                     ccItemSkillRequest(this, ch, id, 0);
                 }
@@ -839,16 +814,6 @@ void ccBoss::PreDrawAnm()
     anm->SetMatrix_PosRotZYX(pos, dirc);
 }
 
-inline void SetShadowAlpha(ccDrawEnv* e, float a)
-{
-    e->shadowAlpha = ((int)(256.0f * a) + 1) >> 1;
-}
-
-inline void ResetShadowAlpha(ccDrawEnv* e, int a)
-{
-    e->shadowAlpha = a;
-}
-
 void ccBoss::Draw()
 {
     float rate;
@@ -936,15 +901,15 @@ void ccBoss::Draw()
 
         transparency = setTransparency * rate;
         if (near) {
-            SetShadowAlpha(ccDrawEnv::active, setTransparency);
+            (ccDrawEnv::active)->SetShadowAlpha(setTransparency);
         }
         else {
-            SetShadowAlpha(ccDrawEnv::active, transparency);
+            (ccDrawEnv::active)->SetShadowAlpha(transparency);
         }
     }
     else {
         transparency = setTransparency;
-        SetShadowAlpha(ccDrawEnv::active, setTransparency);
+        (ccDrawEnv::active)->SetShadowAlpha(setTransparency);
     }
 
     anm->localtp = transparency;
@@ -966,7 +931,7 @@ void ccBoss::Draw()
         }
     }
 
-    ResetShadowAlpha(ccDrawEnv::active, 0x80);
+    (ccDrawEnv::active)->ResetShadowAlpha(0x80);
     ccDrawEnv::active->ResetFogBlend();
     worldman->SetActiveLayer(0);
 }
@@ -1114,16 +1079,6 @@ void ccBoss::EntryCmndTarget()
     }
 }
 
-inline short HPOf(ccChar* c)
-{
-    return c->HP;
-}
-
-inline ccCondition* ConditionOf(ccChar* c)
-{
-    return &c->condition;
-}
-
 inline ccChar* PcRoot()
 {
     return cmndPcRoot;
@@ -1198,13 +1153,13 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
         maxChar = 0;
         minChar = 0;
         for (i = 0; i < pcnum; i++) {
-            if (HPOf(pc) <= 0) {
+            if (pc->GetHP() <= 0) {
                 pc = pc->cmndLink;
                 continue;
             }
 
             tba = &((ccSpcParam*)pc->personality)->real.battleAbility;
-            cd = ConditionOf(pc);
+            cd = pc->GetCondition();
             switch (targetType) {
             case 2:
                 if (maxV < pc->HP) {
@@ -1463,11 +1418,6 @@ void ccBoss::EndStageEffect(int& id, int rgba, int t)
     }
 }
 
-inline void SetFadeLayer(ccScFade* f, ccLayer* l)
-{
-    f->layer = l;
-}
-
 void ccBoss::InitStageEffect()
 {
     stageLayer = new ccLayer;
@@ -1475,7 +1425,7 @@ void ccBoss::InitStageEffect()
     stageLayer->Init(2, sysLayer.view);
     SetStageFrame(stageLayer);
     scStageFade->Init();
-    SetFadeLayer(scStageFade, stageLayer);
+    scStageFade->SetDrawLayer(stageLayer);
     useStageEff = 1;
     bStageEffFlag = 0;
     stageSW = 1;
@@ -1578,11 +1528,6 @@ ccSkillParam* ccGetBossSkillParam(int skillID)
     return &BossSkillTbl[skillID];
 }
 
-inline ccChar* MemberOf(int i)
-{
-    return ccPartyManager.memberChar[i];
-}
-
 inline float DistXY(float* v, ccCharBaseParam* b)
 {
     return sqrtf(sceVu0InnerProduct(v, v)) - b->width;
@@ -1625,7 +1570,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* sk
 
         sceVu0CopyVector(s->pos0, target->posP);
         for (i = 0; i < 3; i++) {
-            cmnd = MemberOf(i);
+            cmnd = ccPartyManager.GetMemberChar(i);
             if (ccCheckTarget(cmnd) && !cmnd->condition.dead) {
                 sceVu0CopyVector(s->pos1, cmnd->posP);
                 sceVu0SubVector(s->pos1, s->pos1, s->pos0);
@@ -1648,7 +1593,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* sk
         int i;
 
         for (i = 0; i < 3; i++) {
-            cmnd = MemberOf(i);
+            cmnd = ccPartyManager.GetMemberChar(i);
             if (ccCheckTarget(cmnd) && !cmnd->condition.dead) {
                 damage = attacker->CalcBattleDamage(cmnd, skillParam, 1.0f, -1);
                 cmnd->EntryAffect(attacker, 1, damage, 0, 0);
@@ -1702,7 +1647,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skill
         int i;
 
         for (i = 0; i < 3; i++) {
-            cmnd = MemberOf(i);
+            cmnd = ccPartyManager.GetMemberChar(i);
             if (ccCheckTarget(cmnd) && !cmnd->condition.dead) {
                 sceVu0CopyVector(s->pos1, cmnd->posP);
                 sceVu0SubVector(s->pos1, s->pos1, s->pos0);
@@ -1725,7 +1670,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skill
         int i;
 
         for (i = 0; i < 3; i++) {
-            cmnd = MemberOf(i);
+            cmnd = ccPartyManager.GetMemberChar(i);
             if (ccCheckTarget(cmnd) && !cmnd->condition.dead) {
                 damage = attacker->CalcBattleDamage(cmnd, skillParam, 1.0f, -1);
                 cmnd->EntryAffect(attacker, 1, damage, 0, 0);

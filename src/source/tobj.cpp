@@ -15,19 +15,9 @@
 #include "system/libccs2.h"
 #include "system/syshelper.h"
 
-inline void SetTp(ccCoord* c, float t)
-{
-    c->localtp = t;
-}
-
 inline void SetShadowPacket(ccDrawEnv* e, ccShadowPacket* p)
 {
     e->shadowPacket = p;
-}
-
-inline void SetShadowAlpha(ccDrawEnv* e, float a)
-{
-    e->shadowAlpha = ((int)(256.0f * a) + 1) >> 1;
 }
 
 // VU0 float to fixed point, 12 fraction bits
@@ -122,10 +112,10 @@ void TOBJ::Draw()
     }
 
     if (type == 0) {
-        SetTp(anm, 0.8f);
+        anm->SetLocalTp(0.8f);
     }
     else {
-        SetTp(anm, 1.0f);
+        anm->SetLocalTp(1.0f);
     }
 
     if (life > 100 && alpha < 1.0f) {
@@ -194,7 +184,7 @@ void TOBJ::Draw()
 
     if (clip == 0) {
         ccDrawEnv::active->shadowLength = 3.0f * pos[2];
-        SetShadowAlpha(ccDrawEnv::active, alpha);
+        (ccDrawEnv::active)->SetShadowAlpha(alpha);
         SetShadowPacket(ccDrawEnv::active, worldman->shadow2);
         anm->Draw();
         if (type == 4) {

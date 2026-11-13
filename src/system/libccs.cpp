@@ -213,11 +213,6 @@ public:
     void SetTransparency(float t);
 }; /* size 0x4 */
 
-inline void SetShadowAlpha(ccDrawEnv* e, float a)
-{
-    e->shadowAlpha = ((int)(256.0f * a) + 1) >> 1;
-}
-
 // Derived world transparency waits for the next recalculation
 inline void ccCoord::SetTransparency(float t)
 {
@@ -1696,7 +1691,7 @@ void ccStreamDrawLayerList::Draw()
                         ccDrawEnv::active->shadowPacket = onow->shadow;
                         ccDrawEnv::active->shadowLength = onow->shadow->length;
                         sceVu0CopyVector(ccDrawEnv::active->shadowVector, onow->shadow->dirc);
-                        SetShadowAlpha(ccDrawEnv::active, onow->shadow->alpha);
+                        (ccDrawEnv::active)->SetShadowAlpha(onow->shadow->alpha);
                     }
 
                     ((ccObj*)coord)->Draw(1.0f);
@@ -2253,16 +2248,10 @@ void ccStream::ResetScene()
     }
 }
 
-static inline void SetFontLocate(ccFont* f, float x, float y)
-{
-    f->dx = x * f->sx;
-    f->dy = y * f->sy;
-}
-
 void ccStream::PrtDebugStatus(int lx, int ly)
 {
     font->SetColor(7);
-    SetFontLocate(font, lx, ly);
+    font->SetLocate(lx, ly);
     if (state & 0x20) {
         font->MakePacketStr("  END(", 0);
     }

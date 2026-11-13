@@ -1,6 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\kyviaGomora.cpp"
 #define CCCHAR_ENEMY_PARAM
-#define CCCHAR_BOSS_PARAM
 
 #include "include_asm.h"
 #include "source/kyviaGomora.h"
@@ -27,22 +26,6 @@ extern ccParticleForceFieldParam GomoraGeneratorForceField[];
 extern ccParticleGeneratorParam GomoraAuraGenerator[];
 extern ccParticleForceFieldParam GomoraAuraGeneratorForceField[];
 
-inline void SetSyncPos(ccParticleGenerator* gp, float* p)
-{
-    gp->syncPosType = 0;
-    gp->syncPos = p;
-}
-
-inline void SetForbid(short f, ccMenuCtrl* m)
-{
-    m->forbid = f;
-}
-
-inline void SetPP(ccBossParam* p, short pp)
-{
-    p->PP = pp;
-}
-
 inline short MaxHPOf(ccChar* c)
 {
     return c->maxHP;
@@ -51,11 +34,6 @@ inline short MaxHPOf(ccChar* c)
 inline short Param0Of(ccChar* c)
 {
     return c->affectParam[0];
-}
-
-inline ccChar* PersonOf(ccChar* c)
-{
-    return c->affectPerson;
 }
 
 void effSkillStart(ccChar* ch, int sid, int a, int b);
@@ -469,7 +447,7 @@ void kyviaGomora::Affect()
         case 3:
             ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
             if (p0 >= 0) {
-                ccHitMarkDisp(this, PersonOf(this));
+                ccHitMarkDisp(this, GetAffectPerson());
                 if (cheatHP) {
                     hp -= p0 / 10;
                     if (hp < mhp / 2) {
@@ -508,7 +486,7 @@ void kyviaGomora::Affect()
             break;
         case 21:
             maxHP = HP = mhp / 10;
-            SetPP((ccBossParam*)personality, -1);
+            ((ccBossParam*)personality)->SetPP(-1);
             ((ccBossParam*)personality)->PPcount = 0;
             break;
         case 5:
@@ -773,8 +751,8 @@ void kyviaGomora::Action()
 
 void kyviaGomora::Main()
 {
-    int i;
     ccChar* ch;
+    int i;
 
     if (!exit) {
         CalcReal(0);
@@ -784,14 +762,14 @@ void kyviaGomora::Main()
         centerDirc = ccGetDirc(posP, centerPosP);
         if (lockPlayer) {
             for (i = 0; i < 3; i++) {
-                ch = ccPartyManager.memberChar[i];
+                ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch)) {
                     ch->EntryAffect(this, 5, 0x7FFF, 0, 0);
                 }
             }
 
             if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
-                SetForbid(1, ccMenu);
+                ccMenu->SetMenuForbid(1);
                 if (bReserveForbidChatExcept) {
                     ccMenu->forbidChatExcept = 1;
                 }
@@ -1076,20 +1054,20 @@ void kyviaGomora::TimeAuraCount()
     if (0.3 * AtkTime > AtkWait && AuraLv == 2) {
         MyAuraGp->ParticleKill();
         MyAuraGp = new ccParticleGenerator(&GomoraAuraGenerator[MyAttribute], &GomoraAuraGeneratorForceField[2], 0, 0, 0);
-        SetSyncPos(MyAuraGp, AuraPos);
+        MyAuraGp->SyncPos(AuraPos);
         startParticleGenerator(MyAuraGp);
         AuraLv++;
     }
     else if (0.5 * AtkTime > AtkWait && AuraLv == 1) {
         MyAuraGp->ParticleKill();
         MyAuraGp = new ccParticleGenerator(&GomoraAuraGenerator[MyAttribute], &GomoraAuraGeneratorForceField[1], 0, 0, 0);
-        SetSyncPos(MyAuraGp, AuraPos);
+        MyAuraGp->SyncPos(AuraPos);
         startParticleGenerator(MyAuraGp);
         AuraLv++;
     }
     else if (0.8 * AtkTime > AtkWait && AuraLv == 0) {
         MyAuraGp = new ccParticleGenerator(&GomoraAuraGenerator[MyAttribute], &GomoraAuraGeneratorForceField[0], 0, 0, 0);
-        SetSyncPos(MyAuraGp, AuraPos);
+        MyAuraGp->SyncPos(AuraPos);
         startParticleGenerator(MyAuraGp);
         AuraLv++;
     }

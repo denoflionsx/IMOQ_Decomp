@@ -65,6 +65,12 @@ public:
     void ChangeInfo(char* m0, char* m1, char* m2, char* m3, int grp, int msgnum);
     void ChangeEpitaph(char* m0, char* m1, char* m2);
     void DispInfo(char* m0, char* m1, char* m2, char* m3);
+
+    void SetDispPos(float x, float y)
+    {
+        dx = x;
+        dy = y;
+    }
 }; /* size 0x198 */
 typedef char check_size_ccMessage[sizeof(ccMessage) == 0x198 ? 1 : -1];
 

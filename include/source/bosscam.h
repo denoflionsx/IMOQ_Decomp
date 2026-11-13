@@ -62,6 +62,19 @@ public:
     ccBossCam(float* pos, float (*view)[4]);
     float CamZRotDeg2Dad(short memDircZ, short deg);
     ~ccBossCam();
+
+    float GetXrot()
+    {
+        return Xrot;
+    }
+    void SetInitLockFlag(unsigned char f)
+    {
+        InitLock = f;
+    }
+    void SetZrotControlFlag(unsigned char f)
+    {
+        ZrotControlFlg = f;
+    }
 }; /* size 0x140 */
 typedef char check_size_ccBossCam[sizeof(ccBossCam) == 0x140 ? 1 : -1];
 

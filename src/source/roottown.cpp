@@ -7,11 +7,6 @@
 #include "system/sprite.h"
 #include "system/syslayer.h"
 
-inline void DelLight(ccLight* light)
-{
-    cc3d->lightGrp.DelGrp(light);
-}
-
 ROOTTOWN::~ROOTTOWN()
 {
     int i;
@@ -25,7 +20,7 @@ ROOTTOWN::~ROOTTOWN()
     }
 
     for (i = lightNum - 1; i > 0; i--) {
-        DelLight(lightList[i]);
+        cc3d->DelLightGrp(lightList[i]);
     }
 
     delete lgtAnm;

@@ -73,7 +73,7 @@ EVENTAREA03::EVENTAREA03()
     b = 30;
     unsigned int fogcolor = r | (g << 8) | (b << 16);
     SetAreaFog(fogcolor);
-    SetBgColor(ccSys, fogcolor);
+    ccSys->SetClearColor(fogcolor);
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }

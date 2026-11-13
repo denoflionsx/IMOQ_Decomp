@@ -115,6 +115,22 @@ public:
         dx = x;
         dy = y;
     }
+    void SetRotate(float r)
+    {
+        rot = r;
+    }
+    void OnCtrl(int f)
+    {
+        ctrl |= f;
+    }
+    void OffCtrl(int f)
+    {
+        ctrl &= ~f;
+    }
+    void SetDrawLayer(ccLayer* l)
+    {
+        layer = l;
+    }
 }; /* size 0xd0 */
 typedef char check_size_ccSprite[sizeof(ccSprite) == 0xd0 ? 1 : -1];
 

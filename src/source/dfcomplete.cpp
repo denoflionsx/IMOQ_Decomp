@@ -35,11 +35,6 @@ void ccThDfComp(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-inline void SetSpriteColor(ccSprite* sp, int n)
-{
-    sp->SetColor(n);
-}
-
 int ccDfComp::Main()
 {
     int EndCou;
@@ -72,7 +67,7 @@ int ccDfComp::Main()
             }
         }
 
-        SetSpriteColor(m_dfInfo, 6);
+        m_dfInfo->SetColor(6);
         m_dfInfo->SetAlpha(m_n1);
         if (m_n0 < 15) {
             m_scale += 0.06f;

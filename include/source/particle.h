@@ -108,6 +108,16 @@ public:
     void Main();
     void* Generate();
     void ParticleDelete();
+
+    void SetDistSW(int sw)
+    {
+        distSW = sw;
+    }
+    void SyncPos(float* p)
+    {
+        syncPosType = 0;
+        syncPos = p;
+    }
 }; /* size 0x100 */
 typedef char check_size_ccParticleGenerator[sizeof(ccParticleGenerator) == 0x100 ? 1 : -1];
 

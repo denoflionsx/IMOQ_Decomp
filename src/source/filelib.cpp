@@ -751,12 +751,6 @@ static void ccFileListLoad(void* data)
     }
 }
 
-static inline void SetCharPos(ccFont* f, float x, float y)
-{
-    f->dx = x * f->sx;
-    f->dy = y * f->sy;
-}
-
 FILEDATA* searchFname(FILELIST* list)
 {
     FILEDATA* fdata;
@@ -812,7 +806,7 @@ FILEDATA* searchFname(FILELIST* list)
             ccBreathThread(1);
             font->SetType(0);
             font->SetColor(7);
-            SetCharPos(font, 8.0f, 12.0f);
+            font->SetLocate(8.0f, 12.0f);
             font->MakePacketStr((char*)"FILE NONE", 0);
         }
     }

@@ -1,6 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss08.cpp"
-#define CCCHAR_BOSS_PARAM
-
 #include "cchalt.h"
 #include "include_asm.h"
 #include "libvu0.h"
@@ -33,34 +31,9 @@
 #include "source/effect2.h"
 #include "source/bosseff.h"
 
-inline void CopyPosOf(float* d, ccChar* c)
-{
-    sceVu0CopyVector(d, c->pos);
-}
-
-inline void CopyDircOf(float* d, ccChar* c)
-{
-    sceVu0CopyVector(d, c->dirc);
-}
-
 inline short MaxHPOf(ccChar* c)
 {
     return c->maxHP;
-}
-
-inline short Param0Of(ccChar* c)
-{
-    return c->affectParam[0];
-}
-
-inline ccChar* PersonOf(ccChar* c)
-{
-    return c->affectPerson;
-}
-
-inline void SetForbid(short f, ccMenuCtrl* m)
-{
-    m->forbid = f;
 }
 
 inline void SetForbidChatExcept(short f, ccMenuCtrl* m)
@@ -208,6 +181,7 @@ public:
     }
 
     static ccBoss08* cmn_thisPtr;
+    ccBoss08Seed* GetSeedTbl();
 }; /* size 0x1732c0 */
 #ifdef __MWERKS__
 typedef char check_size_ccBoss08[sizeof(ccBoss08) == 0x1732c0 ? 1 : -1];
@@ -340,13 +314,13 @@ void ccThBoss08(ccTscb* tscb)
         tscb->Breath(1);
         bs->Main();
     } while (!bs->CheckExit());
-    SetForbid(0, ccMenu);
+    ccMenu->SetMenuForbid(0);
     SetForbidChatExcept(0, ccMenu);
     scFadeDef->EntryFlash(30, 0x80E0FFFF);
     delete bs;
     ccThBoss08b_Main(tscb);
-    SetForbid(0, ccMenu);
-    SetForbidChatExcept(0, ccMenu);
+    ccMenu->SetMenuForbid(0);
+    ccMenu->forbidChatExcept = 0;
     worldman->SetLastStage();
     ccThBoss08c_Main(tscb);
     tscb->param[0] = 1;
@@ -355,10 +329,15 @@ void ccThBoss08(ccTscb* tscb)
     }
 }
 
+inline ccBoss08Seed* ccBoss08::GetSeedTbl()
+{
+    return m_seedTbl;
+}
+
 ccBoss08::ccBoss08()
 {
-    int i;
     ccBoss08Seed* s;
+    int i;
 
     SetBaseParam(ccGetBossParam(7), &param);
     actAnmTbl = boss08AnmTbl;
@@ -366,8 +345,8 @@ ccBoss08::ccBoss08()
     OnDraw();
     OnBodyHit();
     OnCheatHP();
-    CopyPosOf(pos, (ccChar*)plw.pw);
-    CopyDircOf(dirc, (ccChar*)plw.pw);
+    ((ccChar*)plw.pw)->GetPos(pos);
+    ((ccChar*)plw.pw)->GetDirc(dirc);
     pos[1] -= 500.0f;
     pos[2] += 10.0f;
     sceVu0CopyVector(bodyHit.pos, pos);
@@ -395,7 +374,7 @@ ccBoss08::ccBoss08()
     m_entrySeedNum = 1;
     cmn_thisPtr = this;
     SetPatternMode(0);
-    s = m_seedTbl;
+    s = GetSeedTbl();
     for (i = 0; i < 8; i++) {
         s->SetMaster(this, i);
         s++;
@@ -438,13 +417,13 @@ void ccBoss08::Affect()
     if (actForbid != 2 && !lockPlayer) {
         hp = HP;
         mhp = MaxHPOf(this);
-        p0 = Param0Of(this);
+        p0 = GetAffectParam(0);
         switch (affectType) {
         case 1:
         case 3:
             if (!checkPartyAnnihilation() && !compulsionGameOver) {
                 ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
-                ccHitMarkDisp(this, PersonOf(this));
+                ccHitMarkDisp(this, GetAffectPerson());
                 hp -= p0;
                 if (hp <= 0) {
                     hp = 0;
@@ -1020,7 +999,7 @@ void ccBoss08::OnThinkFlash()
             ccBossEffFinalPhotonFlashCreate(pos);
             scFadeDef->EntryFlash3(30, 15, 15, 0x80E0FFFF);
             for (i = 0; i < 3; i++) {
-                ch = ccPartyManager.memberChar[i];
+                ch = ccPartyManager.GetMemberChar(i);
                 if (ch) {
                     sceVu0CopyVector(tposP, ch->posP);
                     if (ccGetDist(posP, tposP) < 500.0f) {
@@ -1380,14 +1359,14 @@ void ccBoss08Seed::Affect()
 
     if (affectType == 21 || (actForbid != 2 && !lockPlayer)) {
         hp = HP;
-        mhp = MaxHPOf(this);
-        p0 = Param0Of(this);
+        mhp = GetMaxHP();
+        p0 = GetAffectParam(0);
         switch (affectType) {
         case 1:
         case 3:
             ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
             if (p0 >= 0) {
-                ccHitMarkDisp(this, PersonOf(this));
+                ccHitMarkDisp(this, GetAffectPerson());
                 if (cheatHP) {
                     hp -= p0 / 10;
                     if (hp < mhp / 2) {
@@ -1431,8 +1410,8 @@ void ccBoss08Seed::Affect()
 
 void ccBoss08Seed::Main()
 {
-    int i;
     ccChar* ch;
+    int i;
 
     if (!exit) {
         CalcReal(0);
@@ -1442,14 +1421,14 @@ void ccBoss08Seed::Main()
         centerDirc = ccGetDirc(posP, centerPosP);
         if (lockPlayer) {
             for (i = 0; i < 3; i++) {
-                ch = ccPartyManager.memberChar[i];
+                ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch)) {
                     ch->EntryAffect(this, 5, 0, 0, 0);
                 }
             }
 
             if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
-                SetForbid(1, ccMenu);
+                ccMenu->SetMenuForbid(1);
                 if (bReserveForbidChatExcept) {
                     ccMenu->forbidChatExcept = 1;
                 }

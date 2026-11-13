@@ -89,7 +89,9 @@ public:
     void disp(ccPrimPart* ptop);
     void main();
     void start(float* p, int a, int l, float sc);
-    virtual void ctrl();
+    virtual void ctrl()
+    {
+    }
     /* 0x98: vtable pointer */
 }; /* size 0xa0 */
 typedef char check_size_ccPrimRadiate[sizeof(ccPrimRadiate) == 0xa0 ? 1 : -1];

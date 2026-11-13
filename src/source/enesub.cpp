@@ -220,23 +220,6 @@ static ulong cczEffGSprim[10] = {
 static ccPrimRadInfo boxRadInfo[1] = { { 4, 16 } };
 static ccPrimRadInfo wpRadInfo[1] = { { 5, 8 } };
 
-inline void AddLight(ccLight* l)
-{
-    cc3d->lightGrp.AddGrp(l);
-}
-
-inline void DelLight(ccLight* l)
-{
-    cc3d->lightGrp.DelGrp(l);
-}
-
-inline void SetCoordPos(ccCoord* c, float* pos)
-{
-    sceVu0UnitMatrix(c->matrix);
-    sceVu0TransMatrix(c->matrix, c->matrix, pos);
-    c->matCalcSW = 1;
-}
-
 // Packed 8-bit HSV: V low, H high
 unsigned int hsv2rgb(unsigned int col)
 {
@@ -818,15 +801,15 @@ void ccPrimRadiate::setColorRadiate(unsigned int col0, unsigned int col1)
 void ccPrimRadiate::setLight(float* lp)
 {
     ccTransPosFW2LW(lp, lp);
-    SetCoordPos(lgt, lp);
-    AddLight(lgt);
+    lgt->SetTransMatrix(lp);
+    cc3d->AddLightGrp(lgt);
     lgtFlag = 1;
 }
 
 void ccPrimRadiate::delLight()
 {
     if (lgtFlag) {
-        DelLight(lgt);
+        cc3d->DelLightGrp(lgt);
         lgtFlag = 0;
     }
 }
@@ -1150,10 +1133,6 @@ void ccPrimRadiate::main()
             disp(partC);
         }
     }
-}
-
-void ccPrimRadiate::ctrl()
-{
 }
 
 // Dust particle type from the ground attribute

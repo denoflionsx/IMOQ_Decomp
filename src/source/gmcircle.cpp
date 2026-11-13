@@ -473,7 +473,7 @@ inline void CountCircle(ccSaveData* sd)
 
 inline void CountFieldComplete(ccSaveData* sd)
 {
-    sd->circleCompleteFieldCount++;
+    ++sd->circleCompleteFieldCount;
     if (sd->circleCompleteFieldCount > 10000) {
         sd->circleCompleteFieldCount = 10000;
     }

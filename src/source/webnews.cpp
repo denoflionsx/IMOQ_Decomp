@@ -33,46 +33,14 @@ inline void SetViewFrameAx(ccLayer* l, float x, float y, float w, float h, float
 
 #include "source/webnews.h"
 
-inline void SetLayer(ccSprite* s, ccLayer* l)
-{
-    s->layer = l;
-}
-
-inline void ClearCtrl(ccSprite* s, int f)
-{
-    s->ctrl &= ~f;
-}
-
-inline void SetColorOf(ccSprite* s, int n)
-{
-    s->SetColor(n);
-}
-
 inline float Div(float a, float b)
 {
     return a / b;
 }
 
-inline void SetScale(ccSprite* s, float w, float h)
-{
-    s->sx = w;
-    s->sy = h;
-}
-
-inline void SetTexSize(ccSprite* s, int u, int v)
-{
-    s->su = u;
-    s->sv = v;
-}
-
 inline void SetNewsState(ccSaveData* s, int no, int state)
 {
     s->webnewsList[no] = state;
-}
-
-inline void SetParam(ccTscb* t, int i, spointer v)
-{
-    t->param[i] = v;
 }
 
 int Web_control::MainWebNews()
@@ -257,14 +225,14 @@ void Web_control::WebDataSet()
     }
 
     mask = new ccMask(20, 0);
-    SetLayer(mask, Layer);
+    mask->SetDrawLayer(Layer);
     mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
     mask->SetTexPos(0, 55, 1);
     mask->SetSize(9, 25);
     for (m = 0; m < htmlnumber; m++) {
-        SetLayer(&kanji[m], Layer);
-        SetColorOf(&kanji[m], 7);
-        ClearCtrl(&kanji[m], 0x10);
+        kanji[m].SetDrawLayer(Layer);
+        kanji[m].SetColor(7);
+        kanji[m].OffCtrl(0x10);
     }
 }
 
@@ -436,7 +404,7 @@ void Web_control::WriteList()
         kh = 16.5f * n;
         if (listNO == n + MinMax) {
             strcat(colortitle, Temphtml->title);
-            ClearCtrl(&kanji[n], 0x10);
+            kanji[n].OffCtrl(0x10);
             kanji[n].SetPos(44.0f, kh + 5.0f);
             kanji[n].Disp(colortitle, -1, 1.0f, 1.0f);
             csr = kh + 5.0f;
@@ -528,8 +496,8 @@ void Web_control::SetLength()
     }
 
     mask->SetTexPos(0, 23, 1);
-    SetTexSize(mask, 7, 7);
-    SetScale(mask, scrsize.wid, Len);
+    mask->SetTexelSize(7, 7);
+    mask->SetDrawSize(scrsize.wid, Len);
     x = laysize.wid - scrsize.wid - 1.0f;
     moveY = (Temp = scrsize.hi - Len) / (float)(htmlnumber - Numremit);
     if (listNO == htmlnumber - 1) {
@@ -590,8 +558,8 @@ void Web_control::SetWebLength()
     }
 
     WebScrmask->SetTexPos(0, 23, 1);
-    SetTexSize(WebScrmask, 7, 7);
-    SetScale(WebScrmask, scrweb.wid, Temp);
+    WebScrmask->SetTexelSize(7, 7);
+    WebScrmask->SetDrawSize(scrweb.wid, Temp);
     x = scrweb.x - 1.0f;
     moveY = (Html->hight - websize.hi) / MovePoint;
     Len = (scrweb.hi - Temp) / moveY;
@@ -631,15 +599,15 @@ int Web_control::setPage()
         WebScrmask = new ccMask(1, 0);
         tscb = ccStartThread((void (*)(void*))LoadHtml, 2, 0x800);
         tscb->param[0] = 0;
-        SetParam(tscb, 1, (spointer)Html->html);
-        SetLayer(WebScrmask, Layer);
+        tscb->SetParam(1, (spointer)Html->html);
+        WebScrmask->SetDrawLayer(Layer);
         WebScrmask->SetTex("xddesk01", "TEX_xddcurs1", 1);
         HtmlProccess++;
         break;
     case 1:
         if (tscb->param[0]) {
             ccDeleteThread(tscb);
-            SetLayer(WebMask, Layer);
+            WebMask->SetDrawLayer(Layer);
             WebMask->SetTex(Html->ccsName, Html->chunk, 1);
             HtmlProccess = 0;
             return 1;
@@ -686,8 +654,8 @@ void Web_control::DeleteWeb()
 void Web_control::PreviwWeb()
 {
     WebMask->SetTexPos(0, Hi, 1);
-    SetScale(WebMask, websize.wid - 23.0f, websize.hi);
-    SetTexSize(WebMask, websize.wid - 23.0f, websize.hi);
+    WebMask->SetDrawSize(websize.wid - 23.0f, websize.hi);
+    WebMask->SetTexelSize(websize.wid - 23.0f, websize.hi);
     WebMask->SetPos(0.0f, 0.0f);
     WebMask->MakePacket(0, 1);
 }

@@ -11,13 +11,6 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 
-inline void SetWorldPos(ccCoord* c, float* p)
-{
-    sceVu0UnitMatrix(c->matrix);
-    sceVu0TransMatrix(c->matrix, c->matrix, p);
-    c->matCalcSW = 1;
-}
-
 inline float FadeValue(float l)
 {
     float t;
@@ -269,12 +262,12 @@ void FOBJECT2::HitEnable()
 {
     if (clump || anm) {
         if (anm) {
-            SetWorldPos(anm, wp);
+            anm->SetTransMatrix(wp);
             anm->HitEnable();
             anm->SetHitMatrix();
         }
         else {
-            SetWorldPos(clump, wp);
+            clump->SetTransMatrix(wp);
             clump->SetHitMatrix(clump);
             clump->HitEnable();
         }

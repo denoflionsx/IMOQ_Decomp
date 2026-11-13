@@ -27,12 +27,6 @@ inline void* GetChunk(ccStream* s, char* name)
     return s->GetChunkAdrsF(name, 0);
 }
 
-inline void SetBgColor(ccSystem* sys, unsigned int color)
-{
-    sys->bgColor = color;
-    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
-}
-
 static STATIC_MODEL_INFO EA_MODELTABLE05[9] = {
     { 0, "MDL_se2_6_2f01", 0, 0, 100000.0f }, { 0, "MDL_se2_6_2f02", 0, 0, 100000.0f }, { 0, "MDL_se2_6_2f03", 0, 0, 100000.0f },
     { 0, "MDL_se2_6_2f04", 0, 0, 100000.0f }, { 0, "MDL_se2_6_2f05", 0, 0, 100000.0f }, { 0, "MDL_se2_6_2ob1", 0, 0, 100000.0f },
@@ -105,7 +99,7 @@ EVENTAREA05::EVENTAREA05()
     b = 0xC8;
     unsigned int fogcolor = r | (g << 8) | (b << 16);
     SetAreaFog(fogcolor);
-    SetBgColor(ccSys, fogcolor);
+    ccSys->SetClearColor(fogcolor);
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }

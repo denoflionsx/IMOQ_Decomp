@@ -24,16 +24,6 @@ inline void SetFarDown(ccOmniLight* l, float e, float e2)
     l->farDownEnd2 = e2;
 }
 
-inline void AddLight(ccLight* l)
-{
-    cc3d->lightGrp.AddGrp(l);
-}
-
-inline void DelLight(ccLight* l)
-{
-    cc3d->lightGrp.DelGrp(l);
-}
-
 class ccSymFire {
 public:
     /* 0x00 */ int status;
@@ -98,7 +88,7 @@ public:
         sceVu0UnitMatrix(l->matrix);
         sceVu0TransMatrix(l->matrix, l->matrix, effPos);
         l->matCalcSW = 1;
-        AddLight(lgt);
+        cc3d->AddLightGrp(lgt);
         lgtFlag = 1;
     }
 }; /* size 0x710 */
@@ -409,7 +399,7 @@ void ccGimSymbol::invokeEff()
 void ccGimSymbol::symDelLight()
 {
     if (lgtFlag) {
-        DelLight(lgt);
+        cc3d->DelLightGrp(lgt);
         lgtFlag = 0;
     }
 }

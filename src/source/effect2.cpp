@@ -1,7 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\effect2.cpp"
-#define CCCLUMP_DEFAULT_CTOR
 #define CCEFF_STREAM_CONSTRUCTOR
-#define CCCLUMP_STREAM_CTOR
 
 #pragma inline_depth(4)
 
@@ -79,12 +77,6 @@ inline float ElementSpeedX(ccEffectElement* eff)
 inline void SetElementPos(ccEffectElement* eff, float* pos)
 {
     sceVu0CopyVector(eff->m_pos, pos);
-}
-
-inline void SetSyncPos(ccParticleGenerator* gp, float* p)
-{
-    gp->syncPosType = 0;
-    gp->syncPos = p;
 }
 
 inline void SetGeneratorPos(ccParticleGenerator* gp, float* p)
@@ -1138,7 +1130,7 @@ void ccConvergenceElement::Main()
                     m_generateSEOne = 1;
                 }
 
-                elm = ConvergenceElementAt(elements, i);
+                elm = elements[i].elm;
                 elm->Main();
                 sceVu0CopyVector(sp, elm->m_sp);
                 sceVu0CopyVector(ep, elm->m_ep);
@@ -4133,7 +4125,7 @@ ccGoblinSummonsElement::ccGoblinSummonsElement(ccSkill* skillPtr, int level)
         ff = &effElementFFTbl[17];
         for (int i = 0; i < 8; i++) {
             gp = new ccParticleGenerator(gen, ff, 0, 0, 0);
-            SetSyncPos(gp, elements[i].pos);
+            gp->SyncPos(elements[i].pos);
             gp->pTexMod = 0x6D;
             startParticleGenerator(gp);
             gp->pauseFlag = 1;
@@ -4485,7 +4477,7 @@ void ccLightBallElement::Init(float* pos, short attr)
     gen = &effElementGeneratorTbl[12];
     ff = &effElementFFTbl[14];
     m_gpBall = new ccParticleGenerator(gen, ff, 0, 0, 0);
-    SetSyncPos(m_gpBall, m_pos);
+    m_gpBall->SyncPos(m_pos);
     DisableGeneratorDist(m_gpBall);
     m_gpBall->pTexMod = tex;
     startParticleGenerator(m_gpBall);
@@ -4529,12 +4521,12 @@ void ccDarkHandElement::Draw()
         m_speed[0] = m_speed[1] = m_speed[2] = 45.0f;
     }
     else if (cnt < LIFTUP) {
-        m_speed[0] = m_speed[1] = m_speed[2] = ElementSpeedX(this) - 1.1f;
-        offset[2] += ElementSpeedX(this);
+        m_speed[0] = m_speed[1] = m_speed[2] = m_speed[0] - 1.1f;
+        offset[2] += m_speed[0];
     }
     else if (cnt < STOP) {
         m_speed[0] = m_speed[1] = m_speed[2] = ElementSpeedX(this) * -0.5f;
-        offset[2] += ElementSpeedX(this);
+        offset[2] += m_speed[0];
     }
     else if (cnt < WAIT) {
         if (cnt == STOP) {
@@ -4544,7 +4536,7 @@ void ccDarkHandElement::Draw()
         m_speed[0] = m_speed[1] = m_speed[2] = -10.0f;
     }
     else {
-        offset[2] += ElementSpeedX(this);
+        offset[2] += m_speed[0];
     }
 
     hand->AnimateForward();
@@ -4588,7 +4580,7 @@ ccDarkBallElement::ccDarkBallElement()
     SetGeneratorPos(m_gpConv, m_pos);
     m_gpConv->distSW = 0;
     EnableGeneratorSync(m_gpConv);
-    SetSyncPos(m_gpConv, m_pos);
+    m_gpConv->SyncPos(m_pos);
     startParticleGenerator(m_gpConv);
     m_gpConv->pauseFlag = 1;
     int texTbl[3] = { 123, 120, 119 };
@@ -4598,7 +4590,7 @@ ccDarkBallElement::ccDarkBallElement()
     m_gpStar->distSW = 0;
     m_gpStar->pTexMod = texTbl[0];
     EnableGeneratorSync(m_gpStar);
-    SetSyncPos(m_gpStar, m_pos);
+    m_gpStar->SyncPos(m_pos);
     startParticleGenerator(m_gpStar);
     m_gpStar->pauseFlag = 1;
 }
@@ -4713,7 +4705,7 @@ ccStarElement::ccStarElement()
     ff = &effElementFFTbl[16];
     m_gpTail = new ccParticleGenerator(gen, ff, 0, 0, 0);
     SetGeneratorPos(m_gpTail, m_pos);
-    SetSyncPos(m_gpTail, m_pos);
+    m_gpTail->SyncPos(m_pos);
     startParticleGenerator(m_gpTail);
     m_gpTail->pauseFlag = 1;
 }
@@ -6526,7 +6518,7 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, float* scale)
         return 0;
     }
 
-    tch = ch->affectPerson;
+    tch = ch->GetAffectPerson();
     if (ccCheckTarget(tch) && tch->condition.dead != 0 && tch->condition.dead != 1) {
         return 0;
     }

@@ -5,11 +5,6 @@
 
 class ccChunkIndex;
 
-inline void SetFontPos(int x, int y)
-{
-    font->SetPos(x, y);
-}
-
 unsigned int ccSysMenuItem::resetEvent;
 
 void ccPrtChunkName(ccChunkIndex*)
@@ -30,7 +25,7 @@ int ccSysMenuItem::MenuFunc()
         break;
     }
 
-    SetFontPos(x, y);
+    font->SetPos(x, y);
     font->MakePacketStr(name, 0);
     return 0;
 }
@@ -49,7 +44,7 @@ int ccSysMenuItemOnOff::MenuFunc()
         break;
     }
 
-    SetFontPos(x, y);
+    font->SetPos(x, y);
     font->MakePacketStr(name, 0);
     font->MakePacketStr((char*)(sw ? ":ON" : ":OFF"), 0);
     if (event & 0x2020) {
@@ -73,7 +68,7 @@ int ccSysMenuItemPush::MenuFunc()
         break;
     }
 
-    SetFontPos(x, y);
+    font->SetPos(x, y);
     font->MakePacketStr(name, 0);
     if (event & 0x20) {
         if (func) {
@@ -100,7 +95,7 @@ int ccSysMenuItemSel::MenuFunc()
         break;
     }
 
-    SetFontPos(x, y);
+    font->SetPos(x, y);
     font->MakePacketStr(name, 0);
     if (swmes) {
         font->MakePacketStr(swmes[sw], 0);
@@ -190,9 +185,9 @@ int ccSysSubMenu::MenuFunc()
         break;
     }
 
-    SetFontPos(this->x, this->y);
+    font->SetPos(this->x, this->y);
     font->MakePacketStr(name, 0);
-    SetFontPos(this->x + 72, this->y);
+    font->SetPos(this->x + 72, this->y);
     font->MakePacketStr(">", 0);
     if (!flag) {
         if (event & 0x2020) {

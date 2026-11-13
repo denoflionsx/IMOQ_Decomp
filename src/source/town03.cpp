@@ -402,7 +402,7 @@ ROOTTOWN03::ROOTTOWN03()
     b = 20;
     fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(3000.0f, 15000.0f, 0.0f, 85.0f, fogcolor);
-    SetBgColor(ccSys, fogcolor);
+    ccSys->SetClearColor(fogcolor);
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
@@ -512,7 +512,7 @@ ROOTTOWN03::ROOTTOWN03()
     desc.pos[0].x = 0x380;
     desc.pos[0].y = 0;
     texChunk = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc);
-    obj = (ccObj*)GetSubst(waterAnm[0], "OBJ_sr3wat00");
+    obj = (ccObj*)waterAnm[0]->GetSubstAdrsF("OBJ_sr3wat00", 0);
     ChangeTexOf(obj, texChunk, 0);
 }
 
@@ -632,29 +632,6 @@ void ROOTTOWN03::DrawFloor()
     floorTexGrp->MakePacketLoadData(ccLayer::active);
 }
 
-inline void SetScale(ccSprite* s, float w, float h)
-{
-    s->sx = w;
-    s->sy = h;
-}
-
-inline void SetTexSize(ccSprite* s, int u, int v)
-{
-    s->su = u;
-    s->sv = v;
-}
-
-inline void SetRot(ccSprite* s, float r)
-{
-    s->rot = r;
-}
-
-inline void SetPosI(ccSprite* s, int x, int y)
-{
-    s->dx = x;
-    s->dy = y;
-}
-
 static inline void FadeInIcon(ICONPOS* p)
 {
     if (p->alpha != 128) {
@@ -722,16 +699,16 @@ void ROOTTOWN03::DrawMap()
         }
     }
 
-    SetScale(map[0], 140.0f, 160.0f);
-    SetTexSize(map[0], 140, 160);
+    map[0]->SetDrawSize(140.0f, 160.0f);
+    map[0]->SetTexelSize(140, 160);
     map[0]->SetTexPos(0, cy + addy, 1);
     map[0]->SetPos(0.0f, 0.0f);
     map[0]->SetCenter(0.0f, 0.0f);
     map[0]->SetAlpha(128);
     map[0]->MakePacket(0, 1);
     map[2]->SetTexPos(0, 0, 1);
-    SetScale(map[2], 16.0f, 16.0f);
-    SetTexSize(map[2], 16, 16);
+    map[2]->SetDrawSize(16.0f, 16.0f);
+    map[2]->SetTexelSize(16, 16);
     map[2]->SetPos(70.0f + x, 80.0f + y - 14.0f);
     map[2]->rot = direc[2];
     map[2]->SetCenter(-8.0f, -10.0f);
@@ -741,11 +718,11 @@ void ROOTTOWN03::DrawMap()
     for (i = 0; i < sizeof(RT03ICONPOS) / sizeof(ICONPOS); i++) {
         if (cy + addy < RT03ICONPOS[i].y) {
             map[1]->SetTexPos(0xA4, 0, 1);
-            SetTexSize(map[1], 54, 59);
+            map[1]->SetTexelSize(54, 59);
             map[0]->SetCenter(-27.0f, -29.0f);
-            SetScale(map[1], 54.0f, 59.0f);
+            map[1]->SetDrawSize(54.0f, 59.0f);
             if (i == 3) {
-                SetScale(map[1], 54.0f, 59.0f);
+                map[1]->SetDrawSize(54.0f, 59.0f);
                 map[1]->ctrl |= 0x20;
                 map[1]->ctrl |= 0x40;
             }
@@ -770,8 +747,8 @@ void ROOTTOWN03::DrawMap()
             map[1]->MakePacket(0, 1);
             map[1]->ctrl &= ~0x20;
             map[1]->SetTexPos(RT03ICONPOS[i].u, RT03ICONPOS[i].v, 1);
-            SetScale(map[1], 25.0f, 24.0f);
-            SetTexSize(map[1], 25, 24);
+            map[1]->SetDrawSize(25.0f, 24.0f);
+            map[1]->SetTexelSize(25, 24);
             map[1]->ctrl &= ~0x20;
             map[1]->ctrl &= ~0x40;
             if (RT03ICONPOS[i].x > mapw / 2) {
@@ -804,9 +781,9 @@ void ROOTTOWN03::DrawMap()
         else {
             if (RT03ICONPOS[i].alpha != 0 && RT03ICONPOS[i].tmpx != -1) {
                 map[1]->SetTexPos(0xA4, 0, 1);
-                SetTexSize(map[1], 54, 59);
-                SetScale(map[1], 54.0f, 59.0f);
-                SetPosI(map[1], RT03ICONPOS[i].tmpx, RT03ICONPOS[i].tmpy);
+                map[1]->SetTexelSize(54, 59);
+                map[1]->SetDrawSize(54.0f, 59.0f);
+                map[1]->SetDrawPos(RT03ICONPOS[i].tmpx, RT03ICONPOS[i].tmpy);
                 map[1]->SetAlpha(RT03ICONPOS[i].alpha);
                 if (RT03ICONPOS[i].x > mapw / 2) {
                     map[1]->ctrl &= ~0x20;
@@ -818,9 +795,9 @@ void ROOTTOWN03::DrawMap()
                 map[1]->MakePacket(0, 1);
                 map[1]->ctrl &= ~0x20;
                 map[1]->SetTexPos(RT03ICONPOS[i].u, RT03ICONPOS[i].v, 1);
-                SetScale(map[1], 25.0f, 24.0f);
-                SetTexSize(map[1], 25, 24);
-                SetPosI(map[1], RT03ICONPOS[i].tmpx2, RT03ICONPOS[i].tmpy2);
+                map[1]->SetDrawSize(25.0f, 24.0f);
+                map[1]->SetTexelSize(25, 24);
+                map[1]->SetDrawPos(RT03ICONPOS[i].tmpx2, RT03ICONPOS[i].tmpy2);
                 map[1]->SetAlpha(RT03ICONPOS[i].alpha);
                 map[1]->MakePacket(0, 1);
                 RT03ICONPOS[i].alpha -= 4;
@@ -836,10 +813,10 @@ void ROOTTOWN03::DrawMap()
 
     coveralpha = 128;
     map[0]->SetTexPos(0x8C, 0, 1);
-    SetScale(map[0], 24.0f, 140.0f);
-    SetTexSize(map[0], 24, 140);
+    map[0]->SetDrawSize(24.0f, 140.0f);
+    map[0]->SetTexelSize(24, 140);
     map[0]->SetPos(71.0f, 12.0f);
-    SetRot(map[0], -1.5707964f);
+    map[0]->SetRotate(-1.5707964f);
     map[0]->SetCenter(-12.0f, -70.0f);
     if (cy + addy <= 9) {
         coveralpha = ((cy + addy) << 7) / 10;
@@ -848,10 +825,10 @@ void ROOTTOWN03::DrawMap()
     map[0]->SetAlpha(coveralpha);
     map[0]->MakePacketS(0, 1);
     map[0]->SetTexPos(0x8C, 0, 1);
-    SetScale(map[0], 24.0f, 140.0f);
-    SetTexSize(map[0], 24, 140);
+    map[0]->SetDrawSize(24.0f, 140.0f);
+    map[0]->SetTexelSize(24, 140);
     map[0]->SetPos(71.0f, 148.0f);
-    SetRot(map[0], 1.5707964f);
+    map[0]->SetRotate(1.5707964f);
     map[0]->SetCenter(-12.0f, -70.0f);
     coveralpha = 128;
     if (addy > 38) {

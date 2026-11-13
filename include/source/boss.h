@@ -102,6 +102,11 @@ public:
     /* 0x60 */ signed short PP;
     /* 0x62 */ signed short PPcount;
     /* 0x64 */ signed short PPrestore;
+
+    void SetPP(short pp)
+    {
+        PP = pp;
+    }
 }; /* size 0x66 */
 typedef char check_size_ccBossParam[sizeof(ccBossParam) == 0x66 ? 1 : -1];
 

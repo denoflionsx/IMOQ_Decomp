@@ -19,39 +19,6 @@ static const ccEvMsgData errorData = {
     "#R\x83\x81\x83\x62\x83\x5A\x81\x5B\x83\x57\x83\x66\x81\x5B\x83\x5E\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB9\x82\xF1#W",
 };
 
-static inline void SetPosOf(ccSprite* s, int x, int y)
-{
-    s->dx = x;
-    s->dy = y;
-}
-
-static inline void SetColorOf(ccSprite* s, int n)
-{
-    s->SetColor(n);
-}
-
-static inline void SetScaleOf(ccSprite* s, float w, float h)
-{
-    s->sx = w;
-    s->sy = h;
-}
-
-static inline void SetUVSize(ccSprite* s, int u, int v)
-{
-    s->su = u;
-    s->sv = v;
-}
-
-static inline ccChar* MemberOf(int i)
-{
-    return ccPartyManager.memberChar[i];
-}
-
-static inline void SetLayer(ccSprite* s, ccLayer* l)
-{
-    s->layer = l;
-}
-
 static inline void SetKanjiKt(ccKanji* k, short kt)
 {
     k->kt = kt;
@@ -116,7 +83,7 @@ void ccMessage::Disp()
     line = 0;
     x = dx;
     y = dy;
-    SetLayer(window, layer);
+    window->SetDrawLayer(layer);
     switch (mode) {
     case 8:
         mode = 9;
@@ -813,7 +780,7 @@ ccChatMsg::ccChatMsg()
 
     window = new ccSprite;
     window->SetPrim(0x30, 0);
-    SetUVSize(window, 14, 16);
+    window->SetTexelSize(14, 16);
     window->SetTexPos(0, 0x150, 4);
     window->SetAlpha(0x60);
     for (i = 0; i < 4; i++) {
@@ -844,7 +811,7 @@ void ccChatMsg::Disp(int t)
     unsigned int df;
 
     sceVu0CopyVector(pos, FZeroVector);
-    SetLayer(window, layer);
+    window->SetDrawLayer(layer);
     df = 0;
     {
         int i;
@@ -880,7 +847,7 @@ void ccChatMsg::Disp(int t)
         for (i = 0; i < 4; i++) {
             col = 1;
             if (df & (col << i)) {
-                if (chatChar[i] == MemberOf(0)) {
+                if (chatChar[i] == ccPartyManager.GetMemberChar(0)) {
                     col = 0x12;
                 }
 
@@ -890,9 +857,9 @@ void ccChatMsg::Disp(int t)
                 }
 
                 DrawWindow(scope[i][0], scope[i][1], cn[i], col, a);
-                SetLayer(chat[i], layer);
-                SetPosOf(chat[i], scope[i][0], scope[i][1]);
-                SetColorOf(chat[i], 7);
+                chat[i]->SetDrawLayer(layer);
+                chat[i]->SetDrawPos(scope[i][0], scope[i][1]);
+                chat[i]->SetColor(7);
                 chat[i]->SetAlpha(a * 128 / 72);
                 chat[i]->Disp(data[i], -1, 1.0f, 1.0f);
             }
@@ -995,25 +962,25 @@ void ccChatMsg::DrawWindow(int h, int v, int n, int col, int a)
 {
     window->SetColor(col);
     window->SetAlpha(a);
-    SetScaleOf(window, 14.0f, 16.0f);
-    SetPosOf(window, h - 14, v - 8);
+    window->SetDrawSize(14.0f, 16.0f);
+    window->SetDrawPos(h - 14, v - 8);
     window->MakePacket(0, 1);
-    SetScaleOf(window, n, 16.0f);
-    SetPosOf(window, h, v - 8);
+    window->SetDrawSize(n, 16.0f);
+    window->SetDrawPos(h, v - 8);
     window->MakePacket(1, 1);
-    SetScaleOf(window, 14.0f, 16.0f);
-    SetPosOf(window, h + n, v - 8);
+    window->SetDrawSize(14.0f, 16.0f);
+    window->SetDrawPos(h + n, v - 8);
     window->MakePacket(2, 1);
-    SetScaleOf(window, 14.0f, 16.0f);
-    SetPosOf(window, h - 14, v + 8);
+    window->SetDrawSize(14.0f, 16.0f);
+    window->SetDrawPos(h - 14, v + 8);
     window->MakePacket(8, 1);
-    SetScaleOf(window, n, 16.0f);
-    SetPosOf(window, h, v + 8);
+    window->SetDrawSize(n, 16.0f);
+    window->SetDrawPos(h, v + 8);
     window->MakePacket(9, 1);
-    SetScaleOf(window, 14.0f, 16.0f);
-    SetPosOf(window, h + n, v + 8);
+    window->SetDrawSize(14.0f, 16.0f);
+    window->SetDrawPos(h + n, v + 8);
     window->MakePacket(10, 1);
-    SetScaleOf(window, 14.0f, 16.0f);
-    SetPosOf(window, h + n / 3, v + 24);
+    window->SetDrawSize(14.0f, 16.0f);
+    window->SetDrawPos(h + n / 3, v + 24);
     window->MakePacket(7, 1);
 }

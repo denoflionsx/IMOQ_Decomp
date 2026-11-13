@@ -1258,18 +1258,12 @@ void WORLD_MAN::RequestCCS(int f)
     }
 }
 
-inline void SetBgColor(ccSystem* sys, unsigned int color)
-{
-    sys->bgColor = color;
-    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
-}
-
 void WORLD_MAN::RoomSelect(int floor, int block)
 {
     unsigned int bgcol;
 
     bgcol = 0;
-    SetBgColor(ccSys, bgcol);
+    ccSys->SetClearColor(bgcol);
     dungeon[game->GetDungeon()]->ClearRoom();
     dungeon[game->GetDungeon()]->SetRoom(floor, block);
     dungeon[game->GetDungeon()]->RoomSelect(position, floor, block);

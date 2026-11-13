@@ -30,11 +30,6 @@ static char* STR_NOFLG_DETA = "No Data Flag\0";
 
 #include "source/namemsg.h"
 
-static inline void SetLayer(ccSprite* s, ccLayer* l)
-{
-    s->layer = l;
-}
-
 static inline void SetColorOf(ccSprite* s, int n)
 {
     s->SetColor(n);
@@ -237,16 +232,6 @@ int Data_Control::SlotStateData()
     return pn;
 }
 
-static inline ccSaveDataInfo* InfoOf(ccSaveSys* s, int n)
-{
-    return &s->info[n];
-}
-
-static inline ccSaveDataInfo* InfoPrevOf(ccSaveSys* s, int n)
-{
-    return &s->infoPrev[n];
-}
-
 int Data_Control::Data_Select()
 {
     int pn;
@@ -311,10 +296,10 @@ int Data_Control::Data_Select()
     if (pn == 1 || pn == 0x10) {
         m_DataNO = m_CurNo;
         if (m_PrevFlg) {
-            m_infoState = InfoPrevOf(saveSys, m_DataNO);
+            m_infoState = saveSys->GetInfoPrev(m_DataNO);
         }
         else {
-            m_infoState = InfoOf(saveSys, m_DataNO);
+            m_infoState = saveSys->GetInfo(m_DataNO);
         }
 
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
@@ -748,7 +733,7 @@ void Data_Control::Init()
     m_KanjiLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
     m_SlotProc = 0;
     m_Cur = new ccMask(10, 0);
-    SetLayer(m_Cur, m_KanjiLayer);
+    m_Cur->SetDrawLayer(m_KanjiLayer);
     switch (volumeNum) {
     case 1:
         m_Cur->SetTex("title1", "TEX_xgtcur00", 1);
@@ -780,30 +765,30 @@ void Data_Control::Init()
     m_KanjiPar = new ccKanji[4];
     m_MEMORYCARD = new ccKanji[2];
     for (n = 0; n < 2; n++) {
-        SetLayer(&m_MEMORYCARD[n], m_KanjiLayer);
-        SetColorOf(&m_MEMORYCARD[n], 7);
-        SetLayer(&m_KanjiSlot[n], m_KanjiLayer);
-        SetColorOf(&m_KanjiSlot[n], 7);
+        m_MEMORYCARD[n].SetDrawLayer(m_KanjiLayer);
+        m_MEMORYCARD[n].SetColor(7);
+        m_KanjiSlot[n].SetDrawLayer(m_KanjiLayer);
+        m_KanjiSlot[n].SetColor(7);
     }
 
     for (n = 0; n < 4; n++) {
-        SetLayer(&m_KanjiPar[n], m_KanjiLayer);
-        SetColorOf(&m_KanjiPar[n], 7);
+        m_KanjiPar[n].SetDrawLayer(m_KanjiLayer);
+        m_KanjiPar[n].SetColor(7);
     }
 
     for (n = 0; n < 2; n++) {
-        SetLayer(&m_KanjiDia[n], m_KanjiLayer);
-        SetColorOf(&m_KanjiDia[n], 7);
+        m_KanjiDia[n].SetDrawLayer(m_KanjiLayer);
+        m_KanjiDia[n].SetColor(7);
     }
 
     for (n = 0; n < 4; n++) {
-        SetLayer(&m_KanjiInfo[n], m_KanjiLayer);
-        SetColorOf(&m_KanjiInfo[n], 7);
+        m_KanjiInfo[n].SetDrawLayer(m_KanjiLayer);
+        m_KanjiInfo[n].SetColor(7);
     }
 
     for (n = 0; n < 12; n++) {
-        SetLayer(&m_KanjiData[n], m_KanjiLayer);
-        SetColorOf(&m_KanjiData[n], 7);
+        m_KanjiData[n].SetDrawLayer(m_KanjiLayer);
+        m_KanjiData[n].SetColor(7);
     }
 
     m_SelInitFlg = 1;
@@ -1023,7 +1008,7 @@ void BootMem_Control::Init()
 #pragma stale_hascall(0, 1, 0, 0, 0, 0, 1)
     SetFrameOf(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f, m_KanjiLayer);
     m_Cur = new ccMask(10, 0);
-    SetLayer(m_Cur, m_KanjiLayer);
+    m_Cur->SetDrawLayer(m_KanjiLayer);
     switch (volumeNum) {
     case 1:
         m_Cur->SetTex("title1", "TEX_xgtcur00", 1);
@@ -1045,13 +1030,13 @@ void BootMem_Control::Init()
     m_KanjiInfo = new ccKanji[5];
     m_KanjiDia = new ccKanji[2];
     for (n = 0; n < 5; n++) {
-        SetLayer(&m_KanjiInfo[n], m_KanjiLayer);
-        SetColorOf(&m_KanjiInfo[n], 7);
+        m_KanjiInfo[n].SetDrawLayer(m_KanjiLayer);
+        m_KanjiInfo[n].SetColor(7);
     }
 
     for (n = 0; n < 2; n++) {
-        SetLayer(&m_KanjiDia[n], m_KanjiLayer);
-        SetColorOf(&m_KanjiDia[n], 7);
+        m_KanjiDia[n].SetDrawLayer(m_KanjiLayer);
+        m_KanjiDia[n].SetColor(7);
     }
 
     m_DataAct = 0;

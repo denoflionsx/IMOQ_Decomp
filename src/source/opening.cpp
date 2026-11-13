@@ -59,29 +59,6 @@ inline ccCoord* GetObjCoord(ccAnm* a, char* name)
     return (ccCoord*)a->GetSubstAdrsF(name, 0);
 }
 
-inline void GetWorldPos(float* pos, ccCoord* c)
-{
-    c->UpdateLWMatrix();
-    sceVu0CopyVector(pos, c->lwMatrix[3]);
-}
-
-inline void SetCoordPos(ccCoord* c, float* pos)
-{
-    sceVu0UnitMatrix(c->matrix);
-    sceVu0TransMatrix(c->matrix, c->matrix, pos);
-    c->matCalcSW = 1;
-}
-
-inline void AddLight(ccLight* light)
-{
-    cc3d->lightGrp.AddGrp(light);
-}
-
-inline void DelLight(ccLight* light)
-{
-    cc3d->lightGrp.DelGrp(light);
-}
-
 inline void SetActiveView(const ccCam& cam)
 {
     ccLayer::active->view->SetView(cam, 0);
@@ -298,8 +275,8 @@ void ccOpening_Control::AllAnimate()
 
         for (n = 0; n < Max; n++) {
             m_A_APP_D[n].AnimateForward();
-            GetWorldPos(m_app_Dvec[n], m_APP_coord[n]);
-            SetCoordPos(&m_A_APP[n], m_app_Dvec[n]);
+            m_APP_coord[n]->GetWorldPos(m_app_Dvec[n]);
+            m_A_APP[n].SetTransMatrix(m_app_Dvec[n]);
         }
 
         if (m_DatAct == 0) {
@@ -324,8 +301,8 @@ void ccOpening_Control::AllAnimate()
 
         for (n = 0; n < Max; n++) {
             m_A_APP_D[n].AnimateForward();
-            GetWorldPos(m_app_Dvec[n], m_APP_coord[n]);
-            SetCoordPos(&m_A_APP[n], m_app_Dvec[n]);
+            m_APP_coord[n]->GetWorldPos(m_app_Dvec[n]);
+            m_A_APP[n].SetTransMatrix(m_app_Dvec[n]);
         }
 
         if (m_OptAct == 0) {
@@ -350,8 +327,8 @@ void ccOpening_Control::AllAnimate()
 
         for (n = 0; n < Max; n++) {
             m_A_APP_D[n].AnimateForward();
-            GetWorldPos(m_app_Dvec[n], m_APP_coord[n]);
-            SetCoordPos(&m_A_APP[n], m_app_Dvec[n]);
+            m_APP_coord[n]->GetWorldPos(m_app_Dvec[n]);
+            m_A_APP[n].SetTransMatrix(m_app_Dvec[n]);
         }
 
         if (m_NextAct == 0) {
@@ -384,7 +361,7 @@ void ccOpening_Control::AllAnimate()
     }
 
     for (n = 0; n < Max; n++) {
-        GetWorldPos(m_ico_Dvec[n], m_coord[n]);
+        m_coord[n]->GetWorldPos(m_ico_Dvec[n]);
         m_A_ICO[n].SetMatrix_PosRotXYZ(m_ico_Dvec[n], m_Rot_ICO);
     }
 }
@@ -787,9 +764,9 @@ void ccOpening_Control::Init()
     tepos[0] = -8500.0f;
     tepos[2] = 6500.0f;
     m_O_light = new ccOmniLight;
-    AddLight(m_O_light);
+    cc3d->AddLightGrp(m_O_light);
     ccSetColor(m_O_light->color, 0xFFFFFF, 1.0f);
-    SetCoordPos(m_O_light, tepos);
+    m_O_light->SetTransMatrix(tepos);
 }
 
 void ccOpening_Control::Delete()
@@ -842,7 +819,7 @@ void ccOpening_Control::Delete()
         delete m_APP_BootMem;
     }
 
-    DelLight(m_O_light);
+    cc3d->DelLightGrp(m_O_light);
     delete m_O_light;
 }
 
@@ -1450,7 +1427,7 @@ void ccOpening_Control::SetNeutral()
     m_A_BACK[0].SetAnm(m_ccsc, m_back[0], 0);
     m_A_BACK[3].SetAnm(m_ccsc, m_back[3], 0);
     for (n = 0; n < MaxNum; n++) {
-        SetCoordPos(&m_A_APP[n], Dummy);
+        m_A_APP[n].SetTransMatrix(Dummy);
         if (m_Nut_CurNo != n) {
             m_A_APP[n].SetAnm(m_ccsc, m_menu[n], 0);
         }
@@ -1467,8 +1444,8 @@ void ccOpening_Control::SetNeutral()
         m_A_ICO_D[n].SetAnm(m_ccsc, m_ico_D[n], 0);
         m_A_ICO_D[n].AnimateForward();
         m_coord[n] = GetObjCoord(&m_A_ICO_D[n], TestChar[n]);
-        GetWorldPos(m_ico_Dvec[n], m_coord[n]);
-        SetCoordPos(&m_A_ICO[n], m_ico_Dvec[n]);
+        m_coord[n]->GetWorldPos(m_ico_Dvec[n]);
+        m_A_ICO[n].SetTransMatrix(m_ico_Dvec[n]);
     }
 
     switch (m_NowVol) {
@@ -1703,16 +1680,16 @@ void ccOpening_Control::SetDataLoad()
         m_A_ICO_D[n].SetAnm(m_ccsc, m_ico_D[n], 0);
         m_A_ICO_D[n].AnimateForward();
         m_coord[n] = GetObjCoord(&m_A_ICO_D[n], TestChar[n]);
-        GetWorldPos(m_ico_Dvec[n], m_coord[n]);
-        SetCoordPos(&m_A_ICO[n], m_ico_Dvec[n]);
+        m_coord[n]->GetWorldPos(m_ico_Dvec[n]);
+        m_A_ICO[n].SetTransMatrix(m_ico_Dvec[n]);
     }
 
     for (n = 0; n < MaxNum; n++) {
         m_A_APP_D[n].SetAnm(m_ccsc, m_menu_D[n], 0);
         m_A_APP_D[n].AnimateForward();
         m_APP_coord[n] = GetObjCoord(&m_A_APP_D[n], TestChar2[n]);
-        GetWorldPos(m_app_Dvec[n], m_APP_coord[n]);
-        SetCoordPos(&m_A_APP[n], m_app_Dvec[n]);
+        m_APP_coord[n]->GetWorldPos(m_app_Dvec[n]);
+        m_A_APP[n].SetTransMatrix(m_app_Dvec[n]);
     }
 }
 
@@ -1894,16 +1871,16 @@ void ccOpening_Control::SetOption(int mode)
         m_A_ICO_D[n].SetAnm(m_ccsc, m_ico_D[n], 0);
         m_A_ICO_D[n].AnimateForward();
         m_coord[n] = GetObjCoord(&m_A_ICO_D[n], TestChar[n]);
-        GetWorldPos(m_ico_Dvec[n], m_coord[n]);
-        SetCoordPos(&m_A_ICO[n], m_ico_Dvec[n]);
+        m_coord[n]->GetWorldPos(m_ico_Dvec[n]);
+        m_A_ICO[n].SetTransMatrix(m_ico_Dvec[n]);
     }
 
     for (n = 0; n < MaxNum; n++) {
         m_A_APP_D[n].SetAnm(m_ccsc, m_menu_D[n], 0);
         m_A_APP_D[n].AnimateForward();
         m_APP_coord[n] = GetObjCoord(&m_A_APP_D[n], TestChar2[n]);
-        GetWorldPos(m_app_Dvec[n], m_APP_coord[n]);
-        SetCoordPos(&m_A_APP[n], m_app_Dvec[n]);
+        m_APP_coord[n]->GetWorldPos(m_app_Dvec[n]);
+        m_A_APP[n].SetTransMatrix(m_app_Dvec[n]);
     }
 }
 
@@ -2085,16 +2062,16 @@ void ccOpening_Control::SetNextData(int mode)
         m_A_ICO_D[n].SetAnm(m_ccsc, m_ico_D[n], 0);
         m_A_ICO_D[n].AnimateForward();
         m_coord[n] = GetObjCoord(&m_A_ICO_D[n], TestChar[n]);
-        GetWorldPos(m_ico_Dvec[n], m_coord[n]);
-        SetCoordPos(&m_A_ICO[n], m_ico_Dvec[n]);
+        m_coord[n]->GetWorldPos(m_ico_Dvec[n]);
+        m_A_ICO[n].SetTransMatrix(m_ico_Dvec[n]);
     }
 
     for (n = 0; n < MaxNum; n++) {
         m_A_APP_D[n].SetAnm(m_ccsc, m_menu_D[n], 0);
         m_A_APP_D[n].AnimateForward();
         m_APP_coord[n] = GetObjCoord(&m_A_APP_D[n], TestChar2[n]);
-        GetWorldPos(m_app_Dvec[n], m_APP_coord[n]);
-        SetCoordPos(&m_A_APP[n], m_app_Dvec[n]);
+        m_APP_coord[n]->GetWorldPos(m_app_Dvec[n]);
+        m_A_APP[n].SetTransMatrix(m_app_Dvec[n]);
     }
 }
 

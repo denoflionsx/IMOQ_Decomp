@@ -83,39 +83,9 @@ static inline int DeadStateOf(ccChar* p)
     return p->condition.dead;
 }
 
-static inline short HPOf(ccChar* character)
-{
-    return character->HP;
-}
-
-static inline short SPOf(ccChar* character)
-{
-    return character->SP;
-}
-
-static inline short Param0Of(ccChar* character)
-{
-    return character->affectParam[0];
-}
-
-static inline ccCondition* ConditionOf(ccChar* character)
-{
-    return &character->condition;
-}
-
-static inline short MaxHPOf(ccChar* character)
-{
-    return character->maxHP;
-}
-
 static inline short MaxSPOf(ccChar* character)
 {
     return character->maxSP;
-}
-
-static inline ccChar* PersonOf(ccChar* character)
-{
-    return character->affectPerson;
 }
 
 static inline ccSpcParam* SpcParamOf(ccChar* p)
@@ -155,7 +125,7 @@ void ccThPlayer(void* data)
     tsm->name = "PLAYER";
     tsm->func = ccThPlayerDelete;
     tsm->tmng = 0;
-    pw = (ccPlayer*)tsm->param[0];
+    pw = (ccPlayer*)tsm->GetParamValue(0);
     pgRideFlag = 0;
     pgR = 0;
     if (game->area == 0) {
@@ -1310,14 +1280,14 @@ static void Influence(ccChar* p)
 {
     ccPlayer* pw = (ccPlayer*)p;
     ccCondition* cd;
-    short hp = HPOf(p);
-    short sp = SPOf(p);
+    short hp = p->GetHP();
+    short sp = p->GetSP();
     short p0;
     sceVu0FVECTOR pos;
 
     sceVu0CopyVector(pos, p->pos);
-    cd = ConditionOf(p);
-    p0 = Param0Of(p);
+    cd = p->GetCondition();
+    p0 = p->GetAffectParam(0);
     if (AffectTypeOf(p)) {
         switch (p->affectType) {
         case 1:
@@ -1327,7 +1297,7 @@ static void Influence(ccChar* p)
                 break;
             }
 
-            ccHitMarkDisp(p, PersonOf(p));
+            ccHitMarkDisp(p, p->GetAffectPerson());
             pw->DamageActuate(p0);
             if (pw->partyFlag && pw->actNum != 14 && ccMenu) {
                 ccMenu->SetPanelBure(0, 10);
@@ -1342,7 +1312,7 @@ static void Influence(ccChar* p)
                 hp = 0;
             }
 
-            if (hp > 0 && AffectTypeOf(p) != 1) {
+            if (hp > 0 && p->affectType != 1) {
                 break;
             }
 
@@ -1352,7 +1322,7 @@ static void Influence(ccChar* p)
 
             if (hp > 0 || (hp == 0 && p->base->exp > 999)) {
 react:
-                if (pw->actNum < 7 && AffectTypeOf(p) == 1) {
+                if (pw->actNum < 7 && p->affectType == 1) {
                     pw->SetActNum((short)(((rand() >> 3) & 1) + 7));
                     pw->restraintSW = 1;
                     pw->stopFlag = 1;
@@ -1386,8 +1356,8 @@ react:
         case 4:
             ccEntryFlyFontNew(3, p0, pos, p);
             if (p0 != -1) {
-                ccHitMarkDisp(p, PersonOf(p));
-                if (!DeadStateOf(p)) {
+                ccHitMarkDisp(p, p->GetAffectPerson());
+                if (!p->condition.dead) {
                     sp -= p0;
                     if (sp < 0) {
                         sp = 0;
@@ -1404,8 +1374,8 @@ react:
             ccEntryFlyFontNew(20, p0, pos, p);
             if (p0 != -1) {
                 hp += p0;
-                if (hp > MaxHPOf(p)) {
-                    hp = MaxHPOf(p);
+                if (hp > p->GetMaxHP()) {
+                    hp = p->GetMaxHP();
                 }
             }
             break;
@@ -1419,12 +1389,12 @@ react:
             if (p0 != -1) {
                 sp += p0;
                 if (sp > MaxSPOf(p)) {
-                    sp = MaxSPOf(p);
+                    sp = p->maxSP;
                 }
             }
             break;
         case 20:
-            if (DeadStateOf(p) && DeadStateOf(p) != 5) {
+            if (DeadStateOf(p) && p->condition.dead != 5) {
                 if (pw->actNum == 9 || pw->actNum == 10) {
                     pw->SetActNum(2);
                 }
@@ -1439,8 +1409,8 @@ react:
             break;
         case 13:
             effAfterDrain(p, 0);
-            effDrainCtrl(PersonOf(p), p, 0, 5, 3);
-            effDrainCtrl(PersonOf(p), p, 1, 5, 3);
+            effDrainCtrl(p->GetAffectPerson(), p, 0, 5, 3);
+            effDrainCtrl(p->GetAffectPerson(), p, 1, 5, 3);
             cd->poison = 5400;
             cd->paralysis = 450;
             p->conditionNum = 1;
@@ -1450,12 +1420,12 @@ react:
             cd->speed = 900;
             cd->speedValue = 0.5f;
             cd->curse = 5400;
-            if (hp > MaxHPOf(p) / 2) {
-                hp = MaxHPOf(p) / 2;
+            if (hp > p->GetMaxHP() / 2) {
+                hp = p->GetMaxHP() / 2;
             }
 
             if (sp > MaxSPOf(p) / 2) {
-                sp = MaxSPOf(p) / 2;
+                sp = p->maxSP / 2;
             }
             break;
         }

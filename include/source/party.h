@@ -10,6 +10,10 @@ public:
     /* 0x0C */ int memberID[3];
     /* 0x18 */ int num;
 
+    ccChar* GetMemberChar(int n)
+    {
+        return memberChar[n];
+    }
     void InitParty();
     int AddMember(int spcID);
     void DelMember(int listNum);

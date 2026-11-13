@@ -131,11 +131,6 @@ static inline void FlipOff(ccGame* g)
     ccSleepNoSleepThread(1, 1);
 }
 
-static inline void SetFadeLayer(ccScFade* f, ccLayer* l)
-{
-    f->layer = l;
-}
-
 static inline void ClearBattle(ccGame* g)
 {
     g->inBattle = 0;
@@ -158,7 +153,7 @@ inline ccGame::ccGame()
 {
     layer = new ccLayer(0xFE, 0);
     fade = new ccScFade;
-    SetFadeLayer(fade, layer);
+    fade->SetDrawLayer(layer);
     Init();
 }
 
@@ -443,12 +438,6 @@ static void ccThMotherDelete(void* data)
 }
 
 // In character cells
-static inline void SetCharPos(ccFont* f, float x, float y)
-{
-    f->dx = x * f->sx;
-    f->dy = y * f->sy;
-}
-
 static inline int PadConnected(ccPad* p)
 {
     return p->status == 0 ? 0 : 1;
@@ -536,12 +525,12 @@ restart:
                     font = fontSys;
                     font->SetType(1);
                     font->SetAlpha(0x80);
-                    SetCharPos(font, 16.0f, 10.0f);
+                    font->SetLocate(16.0f, 10.0f);
                     font->SetColor(20);
                     font->MakePacketStr((char*)"P A U S E", 0);
                     font->SetType(0);
                     if (PadConnected(&ccSys->pad[0])) {
-                        SetCharPos(font, 18.0f, 16.0f);
+                        font->SetLocate(18.0f, 16.0f);
                         font->MakePacketStr((char*)"START button: Retun to game", 0);
                         font->SetColor(7);
                         if (ccSys->pad[0].push & 0x800) {
@@ -578,7 +567,7 @@ int ccLoadOverlay(int num, char* fn)
         ccBreathThread(1);
     }
 
-    ret = tsm->param[3];
+    ret = tsm->GetParamValue(3);
     ccDeleteThread(tsm);
     return ret;
 }
@@ -590,7 +579,7 @@ static void ccThLoadOverlay(ccTscb* tsm)
     int ret;
 
     num = tsm->param[0] - 1;
-    fn = (char*)tsm->param[1];
+    fn = (char*)tsm->GetParamValue(1);
     tsm->name = "Overlay";
     tsm->mask |= 4;
     while (!(ret = mwLoadOverlay(fn, overlay_tbl[num]))) {
@@ -610,7 +599,7 @@ static void ccSetupDemo()
     SetStatus(1, game);
     FlipOn(game);
     ccDeleteAllThread();
-    SetBgColor(ccSys, 0);
+    ccSys->SetClearColor(0);
     cc3d->Reset();
     ccBreathThread(2);
     rpc3called = 0;
@@ -635,7 +624,7 @@ static void ccSetupDesktop()
     SetStatus(2, game);
     FlipOn(game);
     ccDeleteAllThread();
-    SetBgColor(ccSys, 0);
+    ccSys->SetClearColor(0);
     cc3d->Reset();
     ccBreathThread(2);
     rpc3called = 0;
@@ -680,7 +669,7 @@ static void ccSetupToppage()
     SetStatus(3, game);
     FlipOn(game);
     ccDeleteAllThread();
-    SetBgColor(ccSys, 0);
+    ccSys->SetClearColor(0);
     cc3d->Reset();
     ccBreathThread(2);
     rpc3called = 0;
@@ -725,7 +714,7 @@ static void ccSetupNewGame()
     SetStatus(4, game);
     FlipOn(game);
     ccDeleteAllThread();
-    SetBgColor(ccSys, 0);
+    ccSys->SetClearColor(0);
     cc3d->Reset();
     ccBreathThread(2);
     rpc3called = 0;
@@ -776,7 +765,7 @@ static void ccSetupGameCtrl()
     SetStatus(5, game);
     FlipOn(game);
     ccDeleteAllThread();
-    SetBgColor(ccSys, 0);
+    ccSys->SetClearColor(0);
     game->fade->SendPacket();
     ccBreathThread(1);
     game->fade->SendPacket();

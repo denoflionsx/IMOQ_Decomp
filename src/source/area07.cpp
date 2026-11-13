@@ -17,22 +17,6 @@
 
 #include "source/area07.h"
 
-inline void* GetSubst(ccAnm* anm, char* name)
-{
-    return anm->GetSubstAdrsF(name, 0);
-}
-
-inline void* GetChunk(ccStream* s, char* name)
-{
-    return s->GetChunkAdrsF(name, 0);
-}
-
-inline void SetBgColor(ccSystem* sys, unsigned int color)
-{
-    sys->bgColor = color;
-    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
-}
-
 static STATIC_MODEL_INFO EA_MODELTABLE07[8] = {
     { 2, "MDL_se1_7ob1_1", 0, 0, 100000.0f }, { 2, "MDL_se1_7ob1_2", 0, 0, 100000.0f }, { 2, "MDL_se1_7ob1_3", 0, 0, 100000.0f },
     { 2, "MDL_se1_7ob1_4", 0, 0, 100000.0f }, { 3, "MDL_se1_7ob2_1", 0, 0, 100000.0f }, { 3, "MDL_se1_7ob2_2", 0, 0, 100000.0f },
@@ -168,7 +152,7 @@ void EVENTAREA07::ChangeBlock(int block)
         b = 0xDC;
         unsigned int fogcolor = r | (g << 8) | (b << 16);
         cc3d->SetFog(15000.0f, 35000.0f, 0.0f, 80.0f, fogcolor);
-        SetBgColor(ccSys, fogcolor);
+        ccSys->SetClearColor(fogcolor);
         for (i = 0; i < 50; i++) {
             modelArray[i] = 0;
         }
@@ -192,14 +176,14 @@ void EVENTAREA07::ChangeBlock(int block)
         }
 
         for (i = 0; i < sizeof(EA_BGNAME07) / sizeof(char*); i++) {
-            bg[i] = new ccClump((ccClumpChunk*)GetChunk(ccs, EA_BGNAME07[i]));
+            bg[i] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(EA_BGNAME07[i], 0));
             bg[i]->SetFogSw(0);
         }
 
         lgtAnm = new ccAnm;
         lgtAnm->SetLightEnv((ccAnmOption)1);
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se1_7bg1a", 0), 0);
-        GetSubst(lgtAnm, eventarea07Light[0].lightName);
+        lgtAnm->GetSubstAdrsF(eventarea07Light[0].lightName, 0);
         lgtAnm->AnimateForward();
         lightNum = 0;
         lgtAnm->GetAmbient(amb);
@@ -207,14 +191,14 @@ void EVENTAREA07::ChangeBlock(int block)
         for (i = 0; i < sizeof(eventarea07Light) / sizeof(LIGHT_INFO); i++) {
             switch (eventarea07Light[i].type) {
             case 0:
-                dist = (ccDistantLight*)GetSubst(lgtAnm, eventarea07Light[i].lightName);
+                dist = (ccDistantLight*)lgtAnm->GetSubstAdrsF(eventarea07Light[i].lightName, 0);
                 cc3d->lightGrp.AddGrp(dist);
                 worldman->SetLightDirection(dist);
                 lightList[lightNum] = dist;
                 lightNum++;
                 break;
             case 1:
-                omni = (ccOmniLight*)GetSubst(lgtAnm, eventarea07Light[i].lightName);
+                omni = (ccOmniLight*)lgtAnm->GetSubstAdrsF(eventarea07Light[i].lightName, 0);
                 cc3d->lightGrp.AddGrp(omni);
                 lightList[lightNum] = omni;
                 lightNum++;
@@ -271,7 +255,7 @@ void EVENTAREA07::ChangeBlock(int block)
         lgtAnm = new ccAnm;
         lgtAnm->SetLightEnv((ccAnmOption)1);
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se1_7bg2a", 0), 0);
-        GetSubst(lgtAnm, eventarea0702Light[0].lightName);
+        lgtAnm->GetSubstAdrsF(eventarea0702Light[0].lightName, 0);
         lgtAnm->AnimateForward();
         lightNum = 0;
         lgtAnm->GetAmbient(amb);
@@ -279,14 +263,14 @@ void EVENTAREA07::ChangeBlock(int block)
         for (i = 0; i < sizeof(eventarea0702Light) / sizeof(LIGHT_INFO); i++) {
             switch (eventarea0702Light[i].type) {
             case 0:
-                dist = (ccDistantLight*)GetSubst(lgtAnm, eventarea0702Light[i].lightName);
+                dist = (ccDistantLight*)lgtAnm->GetSubstAdrsF(eventarea0702Light[i].lightName, 0);
                 cc3d->lightGrp.AddGrp(dist);
                 worldman->SetLightDirection(dist);
                 lightList[lightNum] = dist;
                 lightNum++;
                 break;
             case 1:
-                omni = (ccOmniLight*)GetSubst(lgtAnm, eventarea0702Light[i].lightName);
+                omni = (ccOmniLight*)lgtAnm->GetSubstAdrsF(eventarea0702Light[i].lightName, 0);
                 cc3d->lightGrp.AddGrp(omni);
                 lightList[lightNum] = omni;
                 lightNum++;

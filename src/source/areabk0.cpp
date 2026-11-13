@@ -23,24 +23,6 @@ inline void* GetSubst(ccAnm* anm, char* name)
     return anm->GetSubstAdrsF(name, 0);
 }
 
-inline void* GetChunk(ccStream* s, char* name)
-{
-    return s->GetChunkAdrsF(name, 0);
-}
-
-inline void SetWorldPos(ccCoord* c, float* p)
-{
-    sceVu0UnitMatrix(c->matrix);
-    sceVu0TransMatrix(c->matrix, c->matrix, p);
-    c->matCalcSW = 1;
-}
-
-inline void SetBgColor(ccSystem* sys, unsigned int color)
-{
-    sys->bgColor = color;
-    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
-}
-
 STATIC_MODEL_INFO EA_MODELTABLEB8[1] = {
     { 1, "MDL_se1_6flo1", 0, 0, 100000.0f },
 };
@@ -170,7 +152,7 @@ EVENTAREAB8::EVENTAREAB8()
     }
 
     cc3d->SetFog(6000.0f, 20000.0f, 0.0f, 90.0f, 0);
-    SetBgColor(ccSys, 0);
+    ccSys->SetClearColor(0);
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
@@ -198,27 +180,27 @@ EVENTAREAB8::EVENTAREAB8()
         anmArray[0]->anm->SetHitMatrix();
     }
 
-    bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6bac1"));
+    bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_6bac1", 0));
     bg[0]->SetFogSw(0);
-    bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6clo1_1"));
+    bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_6clo1_1", 0));
     bg[1]->SetFogSw(0);
-    bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6clo1_2"));
+    bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_6clo1_2", 0));
     bg[2]->SetFogSw(0);
-    bg[3] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6moo1"));
+    bg[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_6moo1", 0));
     bg[3]->SetFogSw(0);
     discAnm = new ccAnm;
     switch (game->field) {
     case 9:
         discCnt = 2;
-        discAnm->SetAnm((ccAnmChunk*)GetChunk(ccs, "ANM_se2_4_1_c"), 0);
+        discAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se2_4_1_c", 0), 0);
         break;
     case 10:
         discCnt = 0;
-        discAnm->SetAnm((ccAnmChunk*)GetChunk(ccs, "ANM_se3_3_1_c"), 0);
+        discAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se3_3_1_c", 0), 0);
         break;
     case 11:
         discCnt = 0;
-        discAnm->SetAnm((ccAnmChunk*)GetChunk(ccs, "ANM_se4_4_1_c"), 0);
+        discAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se4_4_1_c", 0), 0);
         break;
     }
 
@@ -226,7 +208,7 @@ EVENTAREAB8::EVENTAREAB8()
     discAnm->AnimateForward();
     lgtAnm = new ccAnm;
     lgtAnm->SetLightEnv((ccAnmOption)1);
-    lgtAnm->SetAnm((ccAnmChunk*)GetChunk(ccs, "ANM_se1_6bg1a"), 0);
+    lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se1_6bg1a", 0), 0);
     GetSubst(lgtAnm, eventareaB8Light[0].lightName);
     lgtAnm->AnimateForward();
     lightNum = 0;
@@ -250,14 +232,14 @@ EVENTAREAB8::EVENTAREAB8()
         }
     }
 
-    bgTexGrp = (ccBltGrpChunk*)GetChunk(ccs, "BLT_bg");
-    objTexGrp = (ccBltGrpChunk*)GetChunk(ccs, "BLT_obj");
-    floorTexGrp = (ccBltGrpChunk*)GetChunk(ccs, "BLT_floor");
+    bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
+    objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
+    floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
     if (game->field != 12) {
-        dmy = (ccDummyPosRotChunk*)GetChunk(ccs, "DMY_marker01");
+        dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_marker01", 0);
     }
     else {
-        dmy = (ccDummyPosRotChunk*)GetChunk(ccs, "DMY_marker01");
+        dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_marker01", 0);
         sceVu0CopyVector(pos2, dmy->pos);
         pos2[0] = 82.0f;
         pos2[1] = -11122.0f;
@@ -272,20 +254,20 @@ EVENTAREAB8::EVENTAREAB8()
 
     switch (game->field) {
     case 9:
-        cam = (ccCam*)GetSubst(discAnm, "CAM_camera2_4");
-        coord = (ccCoord*)GetSubst(discAnm, "OBJ_dummy2_4");
+        cam = (ccCam*)discAnm->GetSubstAdrsF("CAM_camera2_4", 0);
+        coord = (ccCoord*)discAnm->GetSubstAdrsF("OBJ_dummy2_4", 0);
         if (game->GetFieldPrev() == game->GetField()) {
             discAnm->_AnimateFrame(0x1A300);
             discAnm->AnimateForward();
         }
         break;
     case 10:
-        cam = (ccCam*)GetSubst(discAnm, "CAM_camera3_3");
-        coord = (ccCoord*)GetSubst(discAnm, "OBJ_dummy3_3");
+        cam = (ccCam*)discAnm->GetSubstAdrsF("CAM_camera3_3", 0);
+        coord = (ccCoord*)discAnm->GetSubstAdrsF("OBJ_dummy3_3", 0);
         break;
     case 11:
-        cam = (ccCam*)GetSubst(discAnm, "CAM_camera4_4");
-        coord = (ccCoord*)GetSubst(discAnm, "OBJ_dummy4_4");
+        cam = (ccCam*)discAnm->GetSubstAdrsF("CAM_camera4_4", 0);
+        coord = (ccCoord*)discAnm->GetSubstAdrsF("OBJ_dummy4_4", 0);
         break;
     }
 
@@ -302,21 +284,21 @@ EVENTAREAB8::EVENTAREAB8()
     }
     else {
         worldman->SetStartPos(pos2);
-        body[0] = new ccClump((ccClumpChunk*)GetChunk(bodyccs, "CMP_hit01"));
-        body[1] = new ccClump((ccClumpChunk*)GetChunk(bodyccs, "CMP_hit02"));
-        body[2] = new ccClump((ccClumpChunk*)GetChunk(bodyccs, "CMP_hit03"));
+        body[0] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit01", 0));
+        body[1] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit02", 0));
+        body[2] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit03", 0));
         pos2[0] = -1587.0f;
         pos2[1] = -9111.0f;
         pos2[2] = 0.0f;
-        SetWorldPos(body[0], pos2);
+        body[0]->SetTransMatrix(pos2);
         pos2[0] = -2919.8f;
         pos2[1] = -6224.6f;
         pos2[2] = 0.0f;
-        SetWorldPos(body[1], pos2);
+        body[1]->SetTransMatrix(pos2);
         pos2[0] = -390.7f;
         pos2[1] = -3812.4f;
         pos2[2] = 0.0f;
-        SetWorldPos(body[2], pos2);
+        body[2]->SetTransMatrix(pos2);
         body[0]->HitDisable();
         body[1]->HitDisable();
         body[2]->HitDisable();
@@ -333,7 +315,7 @@ EVENTAREAB8::EVENTAREAB8()
 
     for (i = 0; i < 40; i++) {
         SetFloatRockParam(&rock[i]);
-        rock[i].rock = new ccClump((ccClumpChunk*)GetChunk(ccs, rockname[fieldrand(6)]));
+        rock[i].rock = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(rockname[fieldrand(6)], 0));
     }
 
     effccs = ccStream::GetCCSAdrs("town_z");
@@ -488,16 +470,16 @@ void EVENTAREAB8::Draw()
 
     switch (game->field) {
     case 9:
-        cam = (ccCam*)GetSubst(discAnm, "CAM_camera2_4");
-        coord = (ccCoord*)GetSubst(discAnm, "OBJ_dummy2_4");
+        cam = (ccCam*)discAnm->GetSubstAdrsF("CAM_camera2_4", 0);
+        coord = (ccCoord*)discAnm->GetSubstAdrsF("OBJ_dummy2_4", 0);
         break;
     case 10:
-        cam = (ccCam*)GetSubst(discAnm, "CAM_camera3_3");
-        coord = (ccCoord*)GetSubst(discAnm, "OBJ_dummy3_3");
+        cam = (ccCam*)discAnm->GetSubstAdrsF("CAM_camera3_3", 0);
+        coord = (ccCoord*)discAnm->GetSubstAdrsF("OBJ_dummy3_3", 0);
         break;
     case 11:
-        cam = (ccCam*)GetSubst(discAnm, "CAM_camera4_4");
-        coord = (ccCoord*)GetSubst(discAnm, "OBJ_dummy4_4");
+        cam = (ccCam*)discAnm->GetSubstAdrsF("CAM_camera4_4", 0);
+        coord = (ccCoord*)discAnm->GetSubstAdrsF("OBJ_dummy4_4", 0);
         break;
     }
 

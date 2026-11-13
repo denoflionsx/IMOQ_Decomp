@@ -93,11 +93,22 @@ public:
     // Virtuals in vtable order
     ccEnemy();
     unsigned char main();
-    virtual unsigned char freeze();
-    virtual void think();
-    virtual void action();
-    virtual void exclusive();
-    virtual void note(ccAnmNote* note);
+    virtual unsigned char freeze()
+    {
+        return freezeFlag != 0;
+    }
+    virtual void think()
+    {
+    }
+    virtual void action()
+    {
+    }
+    virtual void exclusive()
+    {
+    }
+    virtual void note(ccAnmNote* note)
+    {
+    }
     void initEnemy(ccEntry* ent);
     void defaultThink();
     unsigned char selectAttack();
