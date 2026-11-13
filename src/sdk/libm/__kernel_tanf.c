@@ -13,6 +13,9 @@
 
 extern float fabsf(float x);
 
+static const float one = 1.0f;
+static const float pio4 = 0x1.921fb4p-1f;
+static const float pio4lo = 0x1.4442dp-25f;
 static const float T[13] = {
     0x1.5555560000000p-2f,
     0x1.1111120000000p-3f,
@@ -31,8 +34,6 @@ static const float T[13] = {
 
 float __kernel_tanf(float x, float y, int iy)
 {
-    const float pio4 = 0x1.921fb4p-1f;
-    const float pio4lo = 0x1.4442dp-25f;
     float z, r, v, w, s;
     int ix, hx;
 
@@ -41,10 +42,10 @@ float __kernel_tanf(float x, float y, int iy)
     if (ix < 0x31800000) {
         if ((int)x == 0) {
             if ((ix | (iy + 1)) == 0) {
-                return 1.0f / fabsf(x);
+                return one / fabsf(x);
             }
 
-            return iy == 1 ? x : -1.0f / x;
+            return iy == 1 ? x : -one / x;
         }
     }
 

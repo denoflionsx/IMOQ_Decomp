@@ -11,8 +11,6 @@
 
 static const double huge = 0x1.7e43c8800759cp+996;
 
-extern const double D_00349D78;
-
 double floor(double x)
 {
     int i0, i1, j0;
@@ -22,7 +20,7 @@ double floor(double x)
     j0 = ((i0 >> 20) & 0x7FF) - 0x3FF;
     if (j0 < 20) {
         if (j0 < 0) {
-            if (x + D_00349D78 > 0.0) {
+            if (x + huge > 0.0) {
                 if (i0 >= 0) {
                     i0 = i1 = 0;
                 }
@@ -38,7 +36,7 @@ double floor(double x)
                 return x;
             }
 
-            if (x + D_00349D78 > 0.0) {
+            if (x + huge > 0.0) {
                 if (i0 < 0) {
                     i0 += 0x00100000 >> j0;
                 }
@@ -61,7 +59,7 @@ double floor(double x)
             return x;
         }
 
-        if (x + D_00349D78 > 0.0) {
+        if (x + huge > 0.0) {
             if (i0 < 0) {
                 if (j0 == 20) {
                     i0 += 1;
@@ -83,5 +81,3 @@ double floor(double x)
     INSERT_WORDS(x, i0, i1);
     return x;
 }
-
-const double D_00349D78 = 0x1.7e43c8800759cp+996;

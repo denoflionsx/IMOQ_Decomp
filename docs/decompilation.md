@@ -1859,12 +1859,15 @@ compiler-only functions match without fallbacks.
 profile, including subnormal normalization, signed overflow and
 underflow, and NaN/infinity propagation. Typed m2c uses integer bit patterns for
 the soft-double call ABI; the source restores the double signature and IEEE
-word macros. The two read-only constants retain their extracted symbol names,
-order, and exact hexadecimal values. Their definitions follow the function so
-GCC retains the retail relocatable memory loads rather than folding the values
-into `li.d` pseudos; the usual decimal spellings also parse one bit below retail
-in this compiler. The early underflow expression evaluates `x` before its
-constant. Compiler-only code and the owned read-only data match without fallbacks.
+word macros. The unit owns newlib's four private constants `two54`, `twom54`,
+`huge`, and `tiny`, followed by retail's two-entry constant pool. EE GCC keeps a
+double in memory only when it is not strictly inside `1.0e-300`..`1.0e300`, and
+the pinned 2.96 compiler parses those limits and the decimal spellings one bit
+below retail, so the exact `tiny` becomes a `li.d` immediate. The pinned 2.9
+compilers parse both correctly and emit retail's pool but not its instructions.
+The pool is therefore a labeled FAKEMATCH: two private constants declared ahead
+of the function and defined after it, which keeps retail's relocatable loads.
+The early underflow expression evaluates `x` before its constant. Compiler-only code and the owned read-only data match without fallbacks.
 
 `sdk/libipu/setD4_CHCR.c` restores IPU initialization and its private channel-control
 writer with EE GCC 2.9. Typed m2c recovers the command/poll sequence and FIFO
@@ -2076,7 +2079,7 @@ The `INSERT_WORDS` macro is shared with `floor` through `ieee_words.h`; both
 words are assigned before reading the union's double value. Exact hexadecimal
 coefficients preserve all six retail literal-pool entries. The newlib
 profile's assembler retains the software floating-point call delay slots.
-The complete kernel and its literal pool link from C. The following `init_jk`
+The complete kernel, its file-scope `one` and `C1`..`C6`, and its literal pool link from C. The following `init_jk`
 table belongs to `__kernel_rem_pio2` and links from that unit's rodata.
 
 `sdk/libgcc/dpmul.c` restores software double multiplication from typed m2c and
@@ -2245,8 +2248,8 @@ The complete function links from C without assembly fallbacks.
 Compiled read-only data owns 198 base-256 digits of 2/pi, 32 cancellation keys,
 and ten floats: 960 bytes ending at `0x00349AE0`. Retail ELF section symbols
 identify the following 56 bytes (`one` and `C1` through `C6`) as the next cosine
-object's static constants, distinct from its later literal pool. They remain
-assembly-owned by `sdk/libm/__kernel_cos_constants`, outside this unit's C data.
+object's static constants, distinct from its later literal pool. They link from
+`sdk/libm/__kernel_cos.c` as file-scope statics, outside this unit's C data.
 
 `sdk/libvu0/sceVu0ApplyMatrix.c` reconstructs all 42 VU0 library
 functions, starting from individually generated typed m2c. Interfaces
@@ -2975,9 +2978,8 @@ Compiled read-only data owns the 76-byte region beginning at `0x349C28`: three
 initial precision counts, alignment, eleven pi/2 chunks, and four scalar
 constants. The next object's alignment supplies the four-byte gap before
 `0x349C78`. Retail section and local symbols identify the following `one`,
-`pio4`, and `pio4lo` as tangent constants; they remain assembly-owned by
-`sdk/libm/__kernel_tanf_constants`, separate from this kernel and the tangent's
-compiled coefficient table.
+`pio4`, and `pio4lo` as tangent constants; they link from
+`sdk/libm/__kernel_tanf.c` as file-scope statics ahead of its coefficient table.
 
 `sdk/libmc/sceMcInit.c` reconstructs the complete memory-card RPC library from
 retail assembly, typed m2c, and the
