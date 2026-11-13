@@ -23,4 +23,19 @@ ccDamUprStr* ccEntryFlyFontNewLevelDown(int col, float*, ccChar* ch);
 ccDamUprStr* ccEntryFlyFontNew(int col, int num, float*, ccChar* ch, float sx = 1.0f, float sy = 1.0f);
 void ccEntryFlyFontNum(int col, int num, float* pos, float x, float y, int xofs);
 
+extern ccChar* cmndEneRoot;
+extern ccChar* cmndPcRoot;
+extern ccChar* cmndSortRoot;
+extern ccChar* cmndTarget;
+extern int cmndTargetFix;
+extern int compulsionGameOver;
+
+extern ccChar* cmndObjRoot;
+extern ccChar* cmndTargetPrev;
+extern int menuClrWait;
+
+void ccCtrlRecoveryReq();
+void ccInitFlyFont();
+void ccInitRecoveryReq();
+
 #endif

@@ -185,4 +185,7 @@ void ccSndGameOver();
 void ccSndGateHack(int sw);
 int ccWordsPlay(int code, ccChar* cp);
 
+void ccMesVoicePlay();
+void ccSeOnPCStep(ccChar* pc);
+
 #endif

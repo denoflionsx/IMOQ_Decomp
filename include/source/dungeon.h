@@ -255,4 +255,51 @@ public:
 }; /* size 0x10 */
 typedef char check_size_ROOM_INFO[sizeof(ROOM_INFO) == 0x10 ? 1 : -1];
 
+extern EDITDUNGEON EditDungeon[88];
+extern float dungeonFog[36];
+extern float dungeonFog_C1[36];
+extern float dungeonFog_C2[36];
+extern float dungeonFog_TEX[36];
+extern float dungeonFog_TEX_C1[36];
+extern float dungeonFog_TEX_C2[36];
+extern float dungeonFog_forest[36];
+extern float dungeonFog_hacked[36];
+extern float dungeonFog_hacked_C1[36];
+extern float dungeonFog_hacked_C2[36];
+extern float dungeonFog_hacked_TEX[36];
+extern float dungeonFog_hacked_TEX_C1[36];
+extern float dungeonFog_hacked_TEX_C2[36];
+extern char* levelstr[10];
+extern ROOM_INFO lroom_info4[23];
+extern ROOM_INFO lroom_info4_2[23];
+extern ROOM_INFO lroom_infoA[23];
+extern ROOM_INFO lroom_infoA_2[23];
+extern ROOM_INFO lroom_infoB[23];
+extern ROOM_INFO lroom_infoB_2[23];
+extern ROOM_INFO lroom_infoC[23];
+extern ROOM_INFO lroom_infoC_2[23];
+extern ROOM_INFO lroom_infoE0[23];
+extern ROOM_INFO lroom_infoE1[23];
+extern ROOM_INFO lroom_infoE2[23];
+extern ROOM_INFO lroom_infoE4[23];
+extern ROOM_INFO lroom_infoX[23];
+extern ROOM_INFO mroom_info4[23];
+extern ROOM_INFO mroom_infoA[23];
+extern ROOM_INFO mroom_infoB[23];
+extern ROOM_INFO mroom_infoC[23];
+extern ROOM_INFO mroom_infoE0[23];
+extern ROOM_INFO mroom_infoE1[23];
+extern ROOM_INFO mroom_infoE2[23];
+extern ROOM_INFO mroom_infoE4[23];
+extern ROOM_INFO mroom_infoX[23];
+extern ROOM_INFO sroom_info4[23];
+extern ROOM_INFO sroom_infoA[23];
+extern ROOM_INFO sroom_infoB[23];
+extern ROOM_INFO sroom_infoC[23];
+extern ROOM_INFO sroom_infoE0[23];
+extern ROOM_INFO sroom_infoE1[23];
+extern ROOM_INFO sroom_infoE2[23];
+extern ROOM_INFO sroom_infoE4[23];
+extern ROOM_INFO sroom_infoX[23];
+
 #endif

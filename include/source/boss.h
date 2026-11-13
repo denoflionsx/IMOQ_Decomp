@@ -411,4 +411,6 @@ int ccBossSkillDamage(ccBoss* attacker, float* tPos, int skillID);
 
 ccSkillParam* ccGetBossSkillParam(int skillID);
 
+void ccSetFileListBoss(int id);
+
 #endif

@@ -415,4 +415,21 @@ typedef char check_size_ccAISystem[sizeof(ccAISystem) == 0x334 ? 1 : -1];
 
 extern ccAISystem* ccAISys;
 
+extern int SelectAttackSkillResult;
+
+int ccAISysMsgSend(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime);
+int ccAISysMsgSendP(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, int param, void* ptr);
+int ccSkillDamageValue(ccChar* ch, ccChar* tg, int sid);
+
+ccChar* ccAISysMsgCheckEntryChar(int n);
+int ccAISysMsgEntry(ccAI* a, ccAIEntry* p);
+int ccAISysMsgReceiveTail(ccAIEntry* receiver, ccAISysMsg* message);
+int ccAISysMsgReceiveTop(ccAIEntry* receiver, ccAISysMsg* message);
+void ccAISysMsgWithdrawal(int id);
+void ccThAISystem(void* data);
+void ccThAISystemDelete(void*);
+char* getAttributeStr(int atype, int sw);
+
+int ccAISysMsgDeleteDelay(unsigned int name, unsigned short receiver, unsigned short priority);
+
 #endif

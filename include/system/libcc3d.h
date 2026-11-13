@@ -1053,4 +1053,7 @@ inline ccDistantLight::ccDistantLight()
     Init(0);
 }
 
+void ccModelDmaData_SetDmaTag(ccMmat* mmat, unsigned short type);
+void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2);
+
 #endif

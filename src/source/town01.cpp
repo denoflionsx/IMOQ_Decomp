@@ -23,10 +23,6 @@
 
 #include "source/town01.h"
 
-extern ccLayer* fontLayer;
-extern ccChunkIndex nullTexIndex;
-extern ccChunkIndex nullClutIndex;
-
 int waterUVModifi2(ccObj* obj, float* camPos, float clp);
 
 STATIC_MODEL_INFO RT_MODELTABLE00[32] = {

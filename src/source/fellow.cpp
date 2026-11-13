@@ -28,13 +28,8 @@
 class ccItemParam;
 
 ccFellow* nowFellowPtr;
-extern int SelectAttackSkillResult;
-extern ccSPC ccSpcManager;
-extern int gateHackingOutID;
 
 // Partial; see spc.cpp
-
-extern STPOS StartPos[5];
 
 typedef void (*ccNoteFunc)(ccAnmNote*);
 
@@ -63,17 +58,13 @@ inline void CopyVec(float* d, float* s)
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
-void effDrainCtrl(ccChar* tp, ccChar* ch, int a, int b, int c);
-void ccAISysMsgDeleteDelay(unsigned int name, unsigned short receiver, unsigned short priority);
-int ccSkillDamageValue(ccChar* ch, ccChar* tg, int sid);
+class ccEffect;
 int ccAISysMsgSendP(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time, int p,
                     void* data);
 int ccSkillCostCheck(ccChar* ch, int sid);
 int ccSkillRangeCheck(int sid, float range);
 int ccSkillCheckType(int id);
-void effSkillStart(ccChar* ch, int sid, int a, int b);
-void fellowsAffectFunc(ccChar* ch);
-void ccFellowCheckNote(ccAnmNote* note);
+ccEffect* effSkillStart(ccChar* ch, int sid, int a, int b);
 
 ccFellow::~ccFellow()
 {

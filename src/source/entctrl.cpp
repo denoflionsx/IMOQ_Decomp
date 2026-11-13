@@ -22,6 +22,7 @@
 #include "system/system.h"
 #include "system/thread.h"
 #include "source/evmng.h"
+#include "source/rtownnpc.h"
 
 ccEntryCtrl* g_entCtrl;
 
@@ -64,10 +65,6 @@ int ccRegisterEnemyNum = -1;
 int ccRegisterDrainNum = -1;
 int ccRegisterGimmickNum = -1;
 int ccRegisterNpcNum = -1;
-
-void ccInitRegisterEnemy();
-void ccInitRegisterGimmick();
-void ccInitRegisterNpc();
 
 int ccCheckActiveEnemy()
 {
@@ -542,8 +539,6 @@ void ccRegisterNpc(int lid)
 
     ccRegisterNpcTbl[ccRegisterNpcNum++] = lid;
 }
-
-void ccAddRtpcWeapon(int id);
 
 class ccEntryClutName {
 public:
@@ -1626,7 +1621,6 @@ void ccEntryCtrl::deleteAllNpc()
         lnpc = lnpcNext;
     }
 }
-void ccThEntryCtrlDelete(void* t);
 
 void ccThEntryCtrl(void* data)
 {
@@ -1757,7 +1751,6 @@ void ccThEntryCtrlDelete(void* t)
     }
 }
 #pragma pop
-void ccThDrainEnemyDelete(void* t);
 
 inline int ccLayerDrawable(ccLayer* layer)
 {

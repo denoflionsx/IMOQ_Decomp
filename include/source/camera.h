@@ -56,4 +56,12 @@ void ccThCameraDelete(void*);
 extern short camTypeLock;
 extern short camID;
 
+extern CAMERA bcam;
+extern int camCtrlType;
+extern short camResetFlag;
+extern int camRevLR;
+extern int camRevUD;
+extern CAMERA ecam;
+extern CAMERA tcam;
+
 #endif

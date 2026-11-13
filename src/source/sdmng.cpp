@@ -15,6 +15,8 @@
 #include "source/camera.h"
 #include "source/common.h"
 #include "system/font.h"
+#include "source/walltbl.h"
+#include "source/wavetbl.h"
 
 ccSaveSys* saveSys;
 ccSaveData* saveData;
@@ -24,13 +26,7 @@ class ccEvMsgData;
 extern ccEvMsgData** spcMsgTbl[];
 static char ccsNameList[18][32];
 static char spcNameList[17][24];
-extern int volumeNum;
 
-extern ccTradeList spcDefTradeList[][16];
-extern ccTradeList npcDefTradeList[][16];
-extern ccItemList tpcTradeList[][3][4];
-extern int ORIGINAL_WALL_1;
-extern int MAX_WAVE_NUM;
 extern char* timeIdolRankDefStr[10];
 extern ccItemList playerDefaultItemList[24];
 extern ccItemList playerDefaultImportantItemList[24];
@@ -50,12 +46,6 @@ extern short feTblB[];
 ccEquipmentParam* ccGetEquipParam(int, int);
 int ccGetItemIcon(int, int);
 ccEquipmentParam* ccGetEquipParam(int);
-int ccCheckSkillCount(ccEquipment*, int, ccSpcParam*);
-
-void ccAddSkill(short*, int);
-void ccDelSkill(short*, int);
-int ccGetEquipmentNum(ccEquipment*, int);
-void ccChangeEquipment(ccEquipment*, short*, int, int, ccSpcParam*);
 
 short f_limitTbl[20] = {
     5, 15, 26, 38, 51, 11, 21, 36, 52, 69, 9, 19, 30, 42, 55, 15, 25, 40, 56, 73,

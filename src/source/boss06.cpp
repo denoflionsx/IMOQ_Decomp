@@ -87,7 +87,6 @@ typedef char check_size_ccBoss06[sizeof(ccBoss06) == 0x293d0 ? 1 : -1];
 class ccDamUprStr;
 
 ccEffect* effSkillStart(ccChar* ch, int id, int p0, int p1);
-extern int compulsionGameOver;
 
 // Event camera views vp from offset rotated by d
 inline void MagicCamera(float* vp, float* d, float* offset)

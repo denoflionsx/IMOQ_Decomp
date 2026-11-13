@@ -20,4 +20,9 @@ int ccSkillCheckTypeAttribute(int type);
 int ccGetArmsEffectAttribute(int a);
 int ccCheckTargetConditionBySkill(ccChar* tp, int sid);
 
+int _ccSkillCheckType(int);
+void _ccSkillModifyCondition(ccChar*, ccChar*, int);
+void ccThSkill(void*);
+void ccThSkillDelete(void*);
+
 #endif

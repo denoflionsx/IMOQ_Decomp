@@ -44,11 +44,10 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "source/spc.h"
+#include "source/merchan.h"
 
 ccMenuCtrl* ccMenu;
-
-extern ccSprite* menuWin;
-extern ccSprite* fontTex;
 
 class ccStrParty {
 public:
@@ -108,24 +107,15 @@ public:
 typedef char check_size_ccHackMenu[sizeof(ccHackMenu) == 0xa0 ? 1 : -1];
 
 static ccMenuList menuList[89];
-extern ccChar* cmndSortRoot;
-extern ccChar* cmndPcRoot;
-extern ccChar* cmndEneRoot;
-extern ccChar* cmndObjRoot;
-extern int compulsionGameOver;
 extern ccEvMsgData* evMsgTblM1[];
 extern ccEvMsgData* evMsgTblM1p[];
-extern ccItemList tpcTradeList[][3][4];
 extern ccEvMsgData* breedTeachMsgTbl[];
 extern ccEvMsgData pgEvoMsg[2];
 extern ccEvMsgData* spcMsgPresent10[18];
 extern ccEvMsgData* spcMsgPresent11[18];
-extern signed short spcTradeRateTbl[][14];
-extern signed short npcTradeRateTbl[][14];
 extern char* tradeMenuStr;
 int ccGetItemIcon(ccItemList* il);
 extern char* presentMenuHelp[6];
-void ccSpcMessagePresentOtherFellow(ccChar* target);
 extern ccEvMsgData* breedTeachMsgTbl2[];
 extern ccEvMsgData* spcMsgPartyOut10[];
 extern ccEvMsgData* spcMsgPartyIn10[];
@@ -145,10 +135,7 @@ extern int* itemShopItemList[];
 extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* fountainMenuStr;
-extern short f_limitTbl[20];
 extern short* feTbl[10];
-void ccSpcConditionEffectOFF();
-void ccSpcConditionEffectON();
 extern char* breedingMenuStr;
 extern char* shopStr;
 extern char* serverStr;
@@ -228,11 +215,6 @@ extern char* vibrationMenuInfo[];
 extern char* dialogVoice;
 extern char* voiceMenuInfo[];
 extern char* strwinMenuInfo[];
-extern ccChar* cmndTarget;
-extern ccChar* cmndTargetPrev;
-extern float breederCamPos[][4];
-extern float breederCamView[][4];
-extern int cmndTargetFix;
 
 char* ccGetItemName(int category, int id);
 int ccGetItemPrice(int category, int id);
@@ -249,7 +231,6 @@ static void ccThPartyAdd(ccTscb* tsm);
 static void ccEquipChangeMenuSub(int n, ccCondition* con, ccCharParamElement* elm, short* skl, int ca, int id);
 static void ccThStrParty(ccTscb* tscb);
 static void ccThGtHackMenu(ccTscb* tsm);
-void ccSpcMessageOpenTreasureBox();
 static inline void SetSpeedValue(ccChar* c, float v)
 {
     c->condition.speedValue = v;
@@ -264,8 +245,6 @@ class ccEffect* effSkillStartEffect(ccChar* tp, int atr, int sw);
 class ccEffect* effAfterDrain(ccChar* target, int size);
 static char** ccCheckMenuFaceName(int n);
 static char** ccCheckMenuFaceNameParty(int n);
-int ccGetNowMaxColor(int n, int m);
-int ccGetParamColor(int n0, int n1);
 static void ccThStrPartyDelete(void* t);
 // Static: the main image has a function of the same name
 static void ccThControllerMenu(ccTscb* tsm);

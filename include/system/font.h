@@ -78,4 +78,7 @@ void fontOffFlip();
 void ccKanjiStrcat(char* s0, char* s1, int m);
 int sjis2dec(char* sj);
 
+extern ccLayer* fontLayer;
+extern ccSprite* fontTex;
+
 #endif

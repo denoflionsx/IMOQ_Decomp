@@ -19,6 +19,7 @@
 #include "source/menuwin.h"
 #include "source/effect.h"
 #include "source/sndlib.h"
+#include "source/particle.h"
 
 static inline spointer GetParam(ccTscb* t, int i)
 {
@@ -827,7 +828,6 @@ static void Func_str9001(ccTscb* tscb);
 static void Func_str9000(ccTscb* tscb);
 
 ccLayer* strEffLayer;
-extern int strEffectStopFlag;
 int eventMsg = -2;
 static sceVu0FVECTOR vecWork[8];
 static int vecWorkCnt;

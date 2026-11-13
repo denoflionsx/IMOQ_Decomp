@@ -335,4 +335,9 @@ void ccHitMarkDisp(ccChar* v, ccChar* p);
 int ccCheckConditionSkillSuccess(ccChar* t, int s);
 void ccSetLevelParam(ccSpcParam* p, int lvs);
 
+void ccClearParamElement(ccCharParamElement*);
+void ccMulAttribute(ccAttribute*, ccAttribute*, int);
+void ccMulBattleAbility(ccBattleAbility*, ccBattleAbility*, int);
+void ccStoreSpcConditionOne(ccChar*);
+
 #endif

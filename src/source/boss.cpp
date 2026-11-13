@@ -36,8 +36,6 @@
 // Declaring it in the header shifts other files' float order
 
 class ccDamUprStr;
-extern int compulsionGameOver;
-extern ccChar* cmndPcRoot;
 
 class ccBossEffCinemaFade;
 

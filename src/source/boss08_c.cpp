@@ -152,15 +152,12 @@ public:
 typedef char check_size_ccBoss08_c[sizeof(ccBoss08_c) == 0xa4f30 ? 1 : -1];
 #endif
 
-extern int compulsionGameOver;
-
 int ccBossEffGenerateEyeCreate(float* pos);
 
 void _RefrectLaserCB(ccChar* ch);
-extern ccParticleGeneratorParam g_energyChargeGenerator[];
-extern ccParticleForceFieldParam g_energyChargeForceField[];
 
-void effResistantShield(ccChar* ch, int type, int t);
+class ccEffectElement;
+ccEffectElement* effResistantShield(ccChar* ch, int type, int t);
 int ccSkillCheckType(int id);
 
 // Returns tpos + (x, 0, z) rotated by d

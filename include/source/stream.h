@@ -151,4 +151,6 @@ void ccRequestLoadStreamGateHack(int code, int nowArea, int afterArea);
 unsigned int ccGetStreamFrame();
 signed short ccGetStreamNum();
 
+ccStreamLoadPlay* ccStreamInit(int code);
+
 #endif

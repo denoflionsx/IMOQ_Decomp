@@ -42,6 +42,8 @@ public:
 }; /* size 0x50 */
 typedef char check_size_ccCam[sizeof(ccCam) == 0x50 ? 1 : -1];
 
+extern ccCam defaultCamera;
+
 class ccView {
 public:
     /* 0x00 */ ccView* next;

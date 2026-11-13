@@ -35,9 +35,6 @@ PLWORK plw;
 class ccDamUprStr;
 class ccEffect;
 
-extern STPOS StartPos[5];
-extern int gateHackingOutID;
-
 int ghoFlag;
 ccAnm* ghoCam;
 ccObj* ghoCamPosM;
@@ -48,19 +45,10 @@ int dneFlag;
 int pgRideFlag;
 float tsp = 3.1f;
 short DamActuTbl[3] = { 0x40, 0x80, 0xFF };
-extern ccSPC ccSpcManager;
-extern ccChar* cmndTarget;
 extern int pgR;
-extern int SelectAttackSkillResult;
 
-void ccThPlayerDelete(void*);
-void ccPlayerCheckNote(ccAnmNote* note);
 static void Influence(ccChar* p);
-int ccAISysMsgSend(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time);
-ccEffect* effDrainCtrl(ccChar* ap, ccChar* bp, int type, int time, int num);
 int ccSkillRangeCheck(int id, float dist);
-int ccSkillDamageValue(ccChar* cp, ccChar* tp, int sid);
-int ccAISysMsgSendP(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time, int p, void* data);
 
 int ccSkillCheckType(int id);
 ccEffect* effSkillStart(ccChar* cp, int id, int item, int sw);

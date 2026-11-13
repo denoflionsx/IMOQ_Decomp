@@ -102,4 +102,7 @@ int ccNaviSearchNearLandmark(float* pos);
 int ccNaviSearchNearLandmarkN(float* pos, int n);
 void SetPathFindingMap();
 
+extern int landMarkNum;
+extern ccLandmark* naviMapPtr;
+
 #endif

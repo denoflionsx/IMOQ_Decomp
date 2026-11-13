@@ -28,15 +28,9 @@ public:
 }; /* size 0x8 */
 typedef char check_size_camShockForce[sizeof(camShockForce) == 0x8 ? 1 : -1];
 
-extern STPOS StartPos[];
-
 static const float shakePowerTbl[3] = { 10.0f, 20.0f, 30.0f };
 static const unsigned short shakeCycleTbl[3] = { 8, 6, 4 };
 static const float camResetDist = 970.0f;
-
-extern CAMERA tcam;
-extern CAMERA bcam;
-extern CAMERA ecam;
 
 CAMERA* cameraList[4] = { &tcam, &tcam, &bcam, &ecam };
 int camCtrlType = 1;

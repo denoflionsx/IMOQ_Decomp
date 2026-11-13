@@ -11,9 +11,6 @@ ccTscb* tscbCtrl;
 static ccTscb* tscbEnd;
 int mainTid;
 
-void ccThControl(void*);
-void ccThEndProcess(void*);
-
 ccTscb::ccTscb(int s)
 {
     mask = 0;

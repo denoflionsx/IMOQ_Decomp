@@ -26,6 +26,7 @@
 #include "system/libhit.h"
 #include "source/player.h"
 #include "source/effect2.h"
+#include "source/effect.h"
 
 class ccLayer;
 class THUNDER_T;
@@ -130,10 +131,6 @@ public:
 typedef char check_size_ccEffectCtrl[sizeof(ccEffectCtrl) == 0x2C0 ? 1 : -1];
 
 // Owned by gcmn effect2
-extern int tableAbilityUpS1[7];
-extern int tableAbilityUpS2[7];
-extern int tableAbilityDownS1[7];
-extern int tableAbilityDownS2[7];
 
 // Static in retail; .sbss is still assembly
 static ccEffectCtrl* effc;
@@ -148,7 +145,6 @@ static unsigned int effectSerialNum;
 ccClutChunk* hitMarkStrClut;
 ccClutChunk* hitRingStrClut1;
 ccClutChunk* hitRingStrClut2;
-extern int strEffectStopFlag;
 static ccEffect effWork[500];
 static ccEffect2 effWork2[100];
 static ccEffect effStrWork[50];
@@ -161,8 +157,6 @@ ccParticleGenerator ccpgSmoke(0, 0, 0, 0, 0);
 ccParticleGenerator ccpgPawSmoke(0, 0, 0, 0, 0);
 ccParticleGenerator hitPhotonDummyG(0, 0, 0, 0, 0);
 ccParticleGenerator hitPhotonDummyStrG(0, 0, 0, 0, 0);
-
-extern ccParticleGeneratorParam particleGeneratorTbl[];
 
 static inline void ZeroVector(float* v)
 {
@@ -211,44 +205,21 @@ static inline ccEffect* AllocEffect(int e)
     return ep;
 }
 
-int checkEffAbilityColor(int ab);
 ccEffect* ccNewEffect(int e);
 ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level);
 void effSkillTornadeObjectPos(float* tpos, float* v, int atr, int level);
 void effSkillTornadeObjectPos(float* tpos, float* offset, float* v, int atr, int level);
 void effSkillTornadeThunderPos(float* tpos, int level);
 void effSkillTornadeThunderPos(float* tpos, float* offset, int level);
-ccEffect* effWoodFragment(float* p, float* d, float v, float r, int n, int c);
-ccEffect* effSkillExecRing(ccChar* tp, float* ofst, int atr, int flag);
-ccEffect* effSkillExecCircle(ccChar* tp, float* ofst, int atr, int flag);
-ccEffect* effSkillExecSummonsCircle(ccChar* tp, float* ofst, int atr, int flag);
-ccEffect* effDarkSmoke(float* p, float* r, float v, int n);
 ccEffect* effFlareRing(float* pos, int col);
-ccEffect* effHugeFlareRing(float* pos, int col);
-ccEffect* effStackRangeRing(float* pos, int range);
-ccEffect* effSBLockonMark(float* p);
-ccEffect* effSBStackNum(float* p);
-ccEffect* effTransferRing(ccChar* t, float offZ);
 ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, int atr);
 ccEffect* effUpheavalFlash(float* p, sceVu0FVECTOR r, float v, int n, int atr);
-ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr);
-ccEffect* effSummonsShockWave(float* p, int atr, int lvl);
-void effSkillTornadeObjPos(float* tpos, float* offset, float* v, int atr);
-void effSkillChargeObj(ccChar* tp, float r, int atr, int* sw, int wait);
-ccEffect* effDrain(ccChar* ap, ccChar* bp, int type, int num);
-void effSkillBreakSE(float* pos, int attr);
 int effCheckAttributeGuardEntry(ccChar* tp);
-int effDelAttributeGuardEntry(ccChar* tp);
-ccEffect* effSmokeRock(float* p, float* r, float v, int, int n, int c);
 ccEffect* effSmokeIce(float* p, float* r, float v, float s, int n);
 ccEffect* effSmokeSparks(float* p, float* r, float v, float s, int n);
 ccEffect* effSmokeLeaf(float* p, float* r, float v, float s, int n);
 ccEffect* effSmokeElectric(float* p, float* r, float v, float s, int n);
 ccEffect* effSmokeSmoke(float* p, float* r, float v, float s, int n);
-ccEffect* effRadiateSomething(float* p, float* r, float v, int atr, int n);
-ccEffect* effEggshellFragment(float* p, float* d, float v, float r, int n, int c);
-ccEffect* effPotFragment(float* p, float* d, float v, float r, int n, int c);
-ccEffect* effBoneFragment(float* p, float* d, float v, float r, int n, int c);
 int ccSkillCheckType(ccSkillParam* sp);
 ccEffect* effHeal(ccChar* target, int level);
 ccEffect* effSkillStart(ccChar* tp, ccSkillParam* skp, int item, int sw);
@@ -556,8 +527,6 @@ static inline void ccQuaternionAxis(float* v, float* q)
     sceVu0CopyVector(v, t);
 }
 
-void ccThEffectDelete(void*);
-
 void ccThEffect(void* data)
 {
     ccTscb* tsm;
@@ -584,8 +553,6 @@ void ccThEffectDelete(void*)
 
     ccEffectElementManager::m_instance = 0;
 }
-
-void ccThEffectStrDelete(void*);
 
 void ccThEffectStr(void* data)
 {

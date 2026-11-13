@@ -17,7 +17,6 @@
 
 #include "source/area03.h"
 
-extern signed short camID;
 extern ccEvMsgData kiteSelfTalk[];
 
 inline int GetGateMark(ccSaveData* sd, int server)

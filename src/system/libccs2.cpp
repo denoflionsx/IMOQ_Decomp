@@ -235,10 +235,9 @@ extern "C" void sceVu0MulVector(float v0[4], float v1[4], float v2[4]);
 void ccAnmCtrlFVec3_Set(float*, char*&, unsigned int, unsigned int);
 void ccAnmCtrlFVec3_Set(float (*)[4], char*&, unsigned int, unsigned int);
 
-void DecodeShadowModel(ccMmatChunk*, ccChunkIndex*, ccStreamReader*, ccVertexMinMum&);
+int DecodeShadowModel(ccMmatChunk*, ccChunkIndex*, ccStreamReader*, ccVertexMinMum&);
 
 ccStream* pcmTransStream;
-extern ulong alphaBlendTbl[];
 // The GS stores an 8-bit CLUT in blocks of 32 colours with the middle two groups of 8 swapped.
 static unsigned char clut256Tbl[256] = {
     0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17,
@@ -258,7 +257,6 @@ static unsigned char clut256Tbl[256] = {
     0xE0, 0xE1, 0xE2, 0xE3, 0xE4, 0xE5, 0xE6, 0xE7, 0xF0, 0xF1, 0xF2, 0xF3, 0xF4, 0xF5, 0xF6, 0xF7,
     0xE8, 0xE9, 0xEA, 0xEB, 0xEC, 0xED, 0xEE, 0xEF, 0xF8, 0xF9, 0xFA, 0xFB, 0xFC, 0xFD, 0xFE, 0xFF,
 };
-extern float col255to1Vector[4];
 
 void (*funcDefaultNoteProcess)(ccAnmNote*);
 

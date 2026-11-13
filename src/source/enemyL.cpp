@@ -869,7 +869,6 @@ void ccEnemyL::animScale()
     scale[1] = scale0[1] * scale1[1];
     scale[2] = scale0[2] * scale1[2];
 }
-extern ulong alphaBlendTbl[];
 
 inline void SetModelBlendType(ccModel* model, int type)
 {

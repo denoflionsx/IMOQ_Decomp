@@ -60,21 +60,12 @@ ccSpcChar* ccFellow15Start(int a, int b);
 ccSpcChar* ccFellow16Start(int a, int b);
 ccSpcChar* ccFellow17Start(int a, int b);
 
-void ccMakeName(char* header, char* name, char* file, int cmd);
 int ccSkillCheckType(int id);
-void ccThAISystem(void* data);
-void ccThSpcDelete(void* data);
-void ccSpcCheckLevelUp();
-void ccSpcShoutOperationName();
-void ccSpcSetOperation();
-void ccSpcConditionEffectON();
-void ccAddRequestFileListEquip(int spcID);
 extern char* chatActionStr;
 extern char* chatMenuStr;
 extern "C" void ClearCondition__6ccCharFP10ccSpcParam(ccChar* c, ccSpcParam* p);
 int ccAISysMsgSendP(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time, int p,
                     void* data);
-int ccAISysMsgSend(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time);
 
 ccSPC ccSpcManager;
 STPOS StartPos[5];
@@ -191,7 +182,6 @@ void ccSpcChar::SetActNumOld(int n)
 {
     actNumOld = n;
 }
-void ccMakeModelName(char* name, char* file, int cmd);
 
 static inline void SetWeaponOf(ccSpcParam* p, short w)
 {
@@ -709,7 +699,6 @@ void ccSpcChar::ConditionAdjustment()
         break;
     }
 }
-extern unsigned int hitResultCharType;
 
 inline float PlaneLength(float* p)
 {
@@ -1758,8 +1747,6 @@ int ccSpcRegistryNum()
 {
     return ccSpcManager.registryNum;
 }
-
-extern ccLevelUpTbl LevelUpParamTbl[];
 
 inline int CheckPartyMemberExp(ccSaveData* data, int member)
 {

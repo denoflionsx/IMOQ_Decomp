@@ -91,13 +91,9 @@ public:
 }; /* size 0x293b0 */
 typedef char check_size_ccBoss07[sizeof(ccBoss07) == 0x293b0 ? 1 : -1];
 
-extern ccMenuCtrl* ccMenu;
-extern ccScFade* scFadeDef;
-extern ccFont* font;
-extern WORLD_MAN* worldman;
-
 ccEffect* effSkillStart(ccChar* ch, int id, int p0, int p1);
-void effResistantShield(ccChar* ch, int type, int t);
+class ccEffectElement;
+ccEffectElement* effResistantShield(ccChar* ch, int type, int t);
 int ccSkillCheckType(int id);
 
 static char* boss0xAnmTbl[28] = {

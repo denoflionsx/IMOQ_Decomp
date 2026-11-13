@@ -18,12 +18,6 @@
 #include "source/common.h"
 #include "source/skill.h"
 
-extern ccChar* cmndPcRoot;
-extern ccParticleGeneratorParam GomoraGenerator[];
-extern ccParticleForceFieldParam GomoraGeneratorForceField[];
-extern ccParticleGeneratorParam GomoraAuraGenerator[];
-extern ccParticleForceFieldParam GomoraAuraGeneratorForceField[];
-
 inline short MaxHPOf(ccChar* c)
 {
     return c->maxHP;
@@ -34,7 +28,8 @@ inline short Param0Of(ccChar* c)
     return c->affectParam[0];
 }
 
-void effSkillStart(ccChar* ch, int sid, int a, int b);
+class ccEffect;
+ccEffect* effSkillStart(ccChar* ch, int sid, int a, int b);
 
 struct Vec4 {
     float v[4];

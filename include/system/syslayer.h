@@ -173,4 +173,6 @@ public:
     void MakePacket();
 }; /* size 0x1 */
 
+void* ccMakePacketDrawBuffTrans(unsigned int tbp0, unsigned int tbw, unsigned int tpsm, unsigned int texw, unsigned int texh, int* wpos, ccLayer* layer);
+
 #endif

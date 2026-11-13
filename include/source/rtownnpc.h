@@ -54,4 +54,7 @@ public:
     void returnRoute();
 }; /* size 0x2f0 */
 
+void ccAddRtpcWeapon(int id);
+ccChar* ccSetRtownPC(int npcId, int marker);
+
 #endif

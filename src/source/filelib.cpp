@@ -75,7 +75,8 @@ static ulong cateCDOfsTbl[20] = {
 };
 
 int ccLoadDispCheck();
-void ccLoadDispInit();
+class ccTscb;
+ccTscb* ccLoadDispInit();
 
 static int fileConflictCheck(ccFileList* check);
 static void ccFileListLoad(void* data);

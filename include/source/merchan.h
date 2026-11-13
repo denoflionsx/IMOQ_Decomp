@@ -30,4 +30,10 @@ public:
 }; /* size 0x210 */
 typedef char check_size_ccMerchan[sizeof(ccMerchan) == 0x210 ? 1 : -1];
 
+extern float breederCamPos[][4];
+extern float breederCamView[][4];
+
+void ccRegisterMerchant();
+ccEntryObj* ccSetMerchant(int flag);
+
 #endif

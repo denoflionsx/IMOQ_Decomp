@@ -37,8 +37,6 @@ extern char* ctrlMenuStrBtn;
 extern char* ctrlMenuStrCam;
 extern char* ctrlMenuStrMov;
 
-extern ccSprite* fontTex;
-
 void ccThControllerMenu(ccTscb* tscb);
 
 static inline void SetScreenOffset(ccSaveData* sd, int x, int y)

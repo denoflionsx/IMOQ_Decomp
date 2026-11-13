@@ -93,4 +93,7 @@ int ccCheckGtHackAnm();
 ccSpcChar* ccPlayerStart(int listNum, int cmd);
 int ccPlayerMenuCheck();
 
+void ccPlayerCheckNote(ccAnmNote* note);
+void ccThPlayerDelete(void*);
+
 #endif

@@ -40,4 +40,7 @@ public:
 typedef char check_size_ccFellow[sizeof(ccFellow) == 0x250 ? 1 : -1];
 #endif
 
+void ccFellowCheckNote(ccAnmNote* note);
+void fellowsAffectFunc(ccChar* ch);
+
 #endif

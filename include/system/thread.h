@@ -77,4 +77,7 @@ ccTscb* ccCheckThreadMoving(int tid);
 ccTscb* ccCheckThreadMovingName(char* n);
 void ccInitThread();
 
+void ccThControl(void*);
+void ccThEndProcess(void*);
+
 #endif

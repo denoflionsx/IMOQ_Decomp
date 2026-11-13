@@ -26,15 +26,6 @@
 #include "source/common.h"
 #include "source/bosseff.h"
 
-extern int compulsionGameOver;
-extern ccChar* cmndPcRoot;
-extern ccParticleGeneratorParam KyviaDmgGenerator[];
-extern ccParticleGeneratorParam KyviaGenerator[];
-extern ccParticleGeneratorParam MissileSmokeGenerator[];
-extern ccParticleForceFieldParam MissileSmokeForceField[];
-extern ccParticleForceFieldParam KyviaGeneratorForceField[];
-extern ccParticleForceFieldParam KyviaDmgGeneratorForceField[];
-
 static inline void SetCursolOff(short f, ccMenuCtrl* m)
 {
     m->cursolOff = f;

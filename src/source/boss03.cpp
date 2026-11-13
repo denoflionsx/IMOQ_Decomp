@@ -39,17 +39,10 @@ class ccLayer;
 class ccSubstSearchTbl;
 
 void ccEntryCmnd(ccChar* cmnd); // gamectrl.cpp
-int ccCheckParticleGenerator(ccParticleGenerator* gp);
-extern ccParticleGeneratorParam g_leafDeadGen;
-extern ccParticleForceFieldParam g_leafDeadFF;
-extern ccParticleGeneratorParam g_leafMarkerGen;
 int ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* sp);
 class ccDamUprStr;
 extern ccChar* cmndPcRoot; // gamectrl.cpp
 void ccEnemyEffDust(float* lpos, int num, float scale);
-extern ccParticleForceFieldParam g_leafMarkerFF[];
-extern ccParticleGeneratorParam g_energyChargeGenerator[];
-extern ccParticleForceFieldParam g_energyChargeForceField[];
 
 inline void SetTexMod(ccParticleGenerator* gp, signed short m)
 {
@@ -2482,7 +2475,7 @@ void ccBoss03Leaf::DeadEffect()
 
     ccSeOn3DNote(0x68, pos, 0x24);
     gen = &g_leafDeadGen;
-    ff = &g_leafDeadFF;
+    ff = g_leafDeadFF;
     gp = new ccParticleGenerator(gen, ff, 0, 0, 0);
     sceVu0CopyVector(gp->pos, pos);
     gp->pTexMod = 0x6C;
@@ -3033,7 +3026,7 @@ void ccLeafMark::InitAtOnce()
         ccParticleForceFieldParam* ff;
 
         m_bInitAtOnce = 1;
-        gp = &g_leafMarkerGen;
+        gp = g_leafMarkerGen;
         ff = g_leafMarkerFF;
         m_gpSmoke = new ccParticleGenerator(gp, ff++, ff, 0, 0);
         m_gpSmoke->SyncPos(m_pos);

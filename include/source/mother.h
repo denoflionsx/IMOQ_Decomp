@@ -131,4 +131,7 @@ void ccSetFileListFieldDel();
 void ccSetFileListDungeon();
 void ccSetFileListDungeonDel();
 
+void ccSetFileListCmn();
+void ccSetFileListGcmn();
+
 #endif

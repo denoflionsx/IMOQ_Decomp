@@ -166,4 +166,6 @@ int ccCheckDustColor(ccChar* tp);
 void lwmat2lmat(float (*lmat)[4], int type);
 void ccSetMat2Rot(float (*mat)[4], float* rot);
 
+unsigned int hsv2rgb(unsigned int hsv);
+
 #endif

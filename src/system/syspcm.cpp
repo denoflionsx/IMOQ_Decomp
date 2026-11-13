@@ -3,13 +3,12 @@
 #include "system/thread.h"
 #include "source/sndSYS.h"
 #include "eekernel.h"
+#include "system/libccs2.h"
 
 class ccStream;
-extern ccStream* pcmTransStream;
 
 static int pcmSetData;
 
-extern ccPcmSound sysPcmSound;
 ccPcmSound* ccPcmSound::active = &sysPcmSound;
 ccPcmSound sysPcmSound;
 int ccPcmSound::sbuff[16];

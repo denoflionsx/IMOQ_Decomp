@@ -40,44 +40,12 @@ public:
 
 static ccStoreCondition storeCondition[18];
 
-extern ccLevelUpTbl LevelUpParamTbl[];
-
-void ccSpcConditionEffectOFF();
-
-ccEnemyParamData* ccGetEnemyParam(int);
-void ccSetBeffToCondition(ccCondition*, ccBattleEffect*);
-ccEquipmentParam* ccGetEquipHeadParam(int);
-ccEquipmentParam* ccGetEquipBodyParam(int);
-ccEquipmentParam* ccGetEquipArmParam(int);
-ccEquipmentParam* ccGetEquipLegParam(int);
-ccEquipmentParam* ccGetEquipWeapon1Param(int);
-ccEquipmentParam* ccGetEquipWeapon2Param(int);
-ccEquipmentParam* ccGetEquipWeapon3Param(int);
-ccEquipmentParam* ccGetEquipWeapon4Param(int);
-ccEquipmentParam* ccGetEquipWeapon5Param(int);
-ccEquipmentParam* ccGetEquipWeapon6Param(int);
-
 class ccDamUprStr;
 short expCalcTbl[21] = { 1, 2, 3, 4, 6, 8, 13, 28, 40, 50, 60, 70, 80, 100, 130, 170, 220, 280, 350, 430, 520 };
-void ccMulBattleAbility(ccBattleAbility*, ccBattleAbility*, int);
-void ccMulAttribute(ccAttribute*, ccAttribute*, int);
 
 class ccEffect;
 
-unsigned char ccSpcConditionEffectSW();
-ccEquipmentParam* ccGetJobWeaponParam(int, int);
-void ccAddParamElement(ccCharParamElement*, ccCharParamElement*, int, int);
-
 class ccParticleGenerator;
-ccEffect* effDrainCtrl(ccChar*, ccChar*, int, int, int);
-
-void ccStoreSpcConditionOne(ccChar*);
-ccSkillParam* ccGetSkillParam(int);
-void ccClearParamElement(ccCharParamElement*);
-
-void ccAddBattleAbility(ccBattleAbility*, ccBattleAbility*, int, int);
-void ccAddAttribute(ccAttribute*, ccAttribute*, int, int);
-void ccAddTolerance(ccTolerance*, ccTolerance*, int, int);
 
 extern ccItemParam itemTblR[];
 extern ccItemParam itemTblD[];

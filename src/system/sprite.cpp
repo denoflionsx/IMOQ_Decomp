@@ -11,6 +11,7 @@
 #include "system/syslayer.h"
 #include "system/sysview.h"
 #include "system/system.h"
+#include "system/font.h"
 
 #pragma inline_depth(4)
 
@@ -37,9 +38,6 @@ public:
     /* 0x88 */ slong alpha1addr;
 }; /* size 0x90 */
 typedef char check_size_ccSpriteTex[sizeof(ccSpriteTex) == 0x90 ? 1 : -1];
-
-extern ulong alphaBlendTbl[];
-extern ccSprite* fontTex;
 
 static const ulong ccSpriteGIFtagTF[2] = { 0x60AB400000008000, 0x0000000000535316 };
 static const ulong ccSpriteGIFtagTRF[2] = { 0xA0AA400000000001, 0x0000005353535316 };

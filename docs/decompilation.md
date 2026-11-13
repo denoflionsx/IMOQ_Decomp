@@ -89,6 +89,14 @@ float temporary, was not needed and has no DWARF support.
    relocation targets, BSS addresses, and image hashes. Remove all fallbacks
    before marking the unit complete.
 
+Declare a class, variable or function once, in the header of the unit that defines
+it, and include headers at the top of the file. A `.cpp` keeps a declaration of its
+own only when the owner has no header or the type is not visible there. Per-unit
+copies of a class, guards that give units different views of one class, split-out
+headers and mid-file includes are not needed for matching: with the lists of
+[File names and stale memory](#file-names-and-stale-memory), what a unit sees does not
+change its code. `ccCam` under `LIBCC3D_IMPL` (`sysview.h`) is the one view left.
+
 Assembly includes must start in column one, as upstream mwccgap's parser requires.
 For fallback string pools, explicit `u8` symbol types retain byte padding and
 prevent ASCII words from becoming false pointer relocations. `char` emits

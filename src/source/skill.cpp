@@ -31,54 +31,29 @@
 #include "source/menuwin.h"
 #include "source/personal.h"
 
-ccEffectElement* ccSkillTornadeElementsGenerate(ccSkill* skillPtr, int level);
-ccEffectElement* ccFallElementGenerate(ccSkill* skillPtr, int atr, int level);
-ccEffectElement* ccConvergenceElementGenerate(ccSkill* skillPtr, int attr, int level);
-ccEffectElement* ccUpheavalElementGenerate(ccSkill* skillPtr, int level);
-ccEffectElement* ccSummonsElementGenerate(ccSkill* skillPtr, int attr, int level);
 ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level);
 short FallSystemLevelTbl[4] = { 1, 2, 3, 4 };
 short fsDelay[4] = { 0, 20, 17, 15 };
-extern ccParticleGeneratorParam particleGeneratorTbl[];
 
 int SkillEntryNum;
 ccSkill* nowSkillPtr;
 ccSkill* SkillEntryTop;
 ccSkill* SkillEntryTail;
 ccStream* xnote_ccs;
-extern ccChar* cmndPcRoot;
-extern ccChar* cmndEneRoot;
 
-void ccThSkill(void*);
-void ccThSkillDelete(void*);
-int ccSkillCheck(ccChar*);
 int ccSkillCostCheck(ccChar*, int);
 int ccSkillCostCheck(ccChar*, ccSkillParam*);
 int ccSkillAttributeCheck(int);
 int ccSkillAttributeCheck(ccSkillParam*);
-int ccSkillCostConsume(ccChar*, ccSkillParam*);
 int ccSkillRangeCheck(int, float);
 int ccSkillRangeCheck(ccSkillParam*, float);
-int ccSkillRecoveryCheck(int);
-void ccSkillRequest(ccChar*, ccChar*, int);
-void ccItemSkillCompel(ccChar*, ccChar*, int, int);
-void ccItemSkillRequest(ccChar*, ccChar*, int, int);
-void ccItemSkillRequestParam(ccChar*, ccChar*, int, int, int);
-void ccSkillRequestParam(ccChar*, ccChar*, int, int);
 ccSkill* _ccSkillRequest(ccChar*, ccChar*, int, int);
-int ccSkillEntryCheck(ccSkill*);
 void ccSkillCheckNote(ccAnmNote*);
-int ccSkillCheckTypeAttribute(int);
 int ccSkillCheckType(ccSkillParam*);
-int _ccSkillCheckType(int);
-int ccGetArmsEffectAttribute(int);
-int ccSkillDamage(ccChar*, ccChar*, ccSkill*);
 int ccSkillDamage(ccChar*, ccChar*, ccSkillParam*, int);
 int ccSkillDamage(ccChar*, ccChar*, short&, int);
 int ccSkillDamage(ccChar*, ccChar*, ccSkillParam*, short&, int);
-int ccSkillDamage(ccChar*, float*, int, int);
 int ccSkillDamage(ccChar*, float*, int, ccSkillParam*, int);
-int ccSkillDamage2(ccChar*, ccChar*, float*, int, short&, int);
 int ccSkillDamage2(ccChar*, ccChar*, float*, int, ccSkillParam*, short&, int);
 int ccSkillRecovery(ccChar*, ccChar*, int, int);
 int ccSkillRecovery(ccChar*, float*, int, int);
@@ -88,8 +63,6 @@ int ccSkillHold(ccChar*, float*, int, int);
 int ccSkillHold(ccChar*, float*, int, ccSkillParam*);
 int ccSkillModifyCondition(ccChar*, ccChar*, int, int, int);
 int ccSkillModifyCondition(ccChar*, float*, int, int, int, int);
-void _ccSkillModifyCondition(ccChar*, ccChar*, int);
-int ccCheckTargetConditionBySkill(ccChar*, int);
 ccEffect* effSkillStart(ccChar*, int, int, int);
 class ccDamUprStr;
 

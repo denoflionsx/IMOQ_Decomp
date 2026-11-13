@@ -165,4 +165,6 @@ public:
     char name[32];
 }; /* size 0x20 */
 
+extern ccStream* pcmTransStream;
+
 #endif

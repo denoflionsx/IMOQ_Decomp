@@ -78,25 +78,13 @@ public:
 ccParticle particles[2000];
 ccParticle particlesStr[150];
 void* particleCcsAdrs[245];
-extern ccParticleGeneratorParam particleGeneratorTbl[];
-extern ccParticleForceFieldParam particleForceFieldTbl[];
 
 // Sync 2: head height; 3: half height
-
-extern ccParticleEffectParam particleEffectTbl[];
-
-void ccParticleCtrlAddGenerator(ccParticleGenerator* gp);
-void ccParticleCtrlParticleCountUp();
-ccParticle* ccParticleCtrlGenerateParticle();
-ccParticle* ccParticleSetup(int t, float* pos, int life, int x, ccParticleGenerator* gp);
-extern ccLayer* effSBL;
 
 static inline float* PosOf(ccChar* c)
 {
     return c->pos;
 }
-
-int ccCheckParticleGenerator(ccParticleGenerator* gp);
 
 // File-local in retail; .sbss still assembly
 static ccParticleCtrl* particleSystem;
@@ -404,8 +392,6 @@ static const P_CCS particleCcsAnmTbl[245] = {
     { "particle", "CLT_x300" },
     { "particle", "CLT_x300c1" },
 };
-void ccThParticleDelete(void*);
-void ccThParticleStrDelete(void*);
 
 void ccThParticle(void* data)
 {
@@ -1317,8 +1303,6 @@ void ccParticleGenerator::ParticleDelete()
         killFlag = 3;
     }
 }
-
-extern ccParticleParam particleTbl[];
 
 static inline char ParticleStyle(int t)
 {

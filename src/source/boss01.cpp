@@ -110,8 +110,6 @@ public:
 typedef char check_size_ccBoss01[sizeof(ccBoss01) == 0x296b0 ? 1 : -1];
 #endif
 
-extern ccMenuCtrl* ccMenu;
-
 inline void OpenDrainMenu(ccMenuCtrl* m, int n)
 {
     m->streamNum = 20;
@@ -120,8 +118,6 @@ inline void OpenDrainMenu(ccMenuCtrl* m, int n)
     m->mode = 0;
     m->firstTime = 1;
 }
-extern ccScFade* scFadeDef;
-extern WORLD_MAN* worldman;
 
 int boss01NormalActTbl[23] = {
     2, 30, 4, 14, 4, 14, 2, 60, 3, 2, 30, 4, 1, 2, 60, 6, 1000, 2, 30, 16, 6, 500, -1,

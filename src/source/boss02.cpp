@@ -35,16 +35,6 @@ class ccDamUprStr;
 class ccEffectElement;
 int ccSkillCheckType(int id);
 ccEffectElement* effResistantShield(ccChar* ch, int type, int size);
-extern int compulsionGameOver;
-
-extern ccChar* cmndPcRoot;
-extern ccParticleGeneratorParam InisFieldGenerator[5];
-extern ccParticleForceFieldParam InisFieldForceField[];
-extern ccParticleGeneratorParam TornadoGenerator;
-extern ccParticleForceFieldParam TornadoForceField[3];
-extern ccParticleGeneratorParam BurstGenerator[5];
-extern ccParticleForceFieldParam BurstForceField[6];
-extern ccScFade* scFadeDef;
 
 static char* boss02AnmTbl[15] = { "ANM_ex21nut0", "ANM_ex21dmg0", "ANM_ex21dmg0", "ANM_ex21nut0", "ANM_ex21nut0", 0, 0, "ANM_ex21dmg0", 0, 0, 0, 0, "ANM_ex2xnut0", 0,
                                   "ANM_ex2xdea0" };

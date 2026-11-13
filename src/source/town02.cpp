@@ -23,10 +23,6 @@
 
 #include "source/town02.h"
 
-extern ccLayer* fontLayer;
-extern ccChunkIndex nullTexIndex;
-extern ccChunkIndex nullClutIndex;
-
 int waterUVModifi2(ccObj* obj, float* camPos, float clp);
 
 // Town map window origin on screen

@@ -54,9 +54,6 @@ public:
 typedef char check_size_AIRSHIP[sizeof(AIRSHIP) == 0xD0 ? 1 : -1];
 
 extern STATIC_MODEL_INFO RT_MODELTABLE03[34];
-extern ccLayer* fontLayer;
-extern ccChunkIndex nullTexIndex;
-extern ccChunkIndex nullClutIndex;
 int waterUVModifi2(ccObj* obj, float* camPos, float clp);
 
 extern "C" void ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(ccModel* m, ccTexChunk* t, ccTexChunk* c);

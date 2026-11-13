@@ -47,4 +47,6 @@ public:
 
 void ccPsmSoundPlayTh(ccTscb* tsm);
 
+extern ccPcmSound sysPcmSound;
+
 #endif

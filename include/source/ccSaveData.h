@@ -219,4 +219,11 @@ typedef char check_size_ccSaveData[sizeof(ccSaveData) == 0x8530 ? 1 : -1];
 
 extern ccSaveData* saveData;
 
+extern ccItemList tpcTradeList[][3][4];
+
+extern ccTradeList npcDefTradeList[][16];
+extern signed short npcTradeRateTbl[][14];
+extern ccTradeList spcDefTradeList[][16];
+extern signed short spcTradeRateTbl[][14];
+
 #endif

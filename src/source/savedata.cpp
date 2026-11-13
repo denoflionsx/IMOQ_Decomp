@@ -16,8 +16,6 @@
 #include "system/sysview.h"
 #include "system/system.h"
 
-extern ccSprite* menuWin;
-
 // NUL-separated lines; empty line ends
 static char* STR_YES = "YES\0";
 static char* STR_NO = "NO\0";

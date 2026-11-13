@@ -39,8 +39,6 @@ public:
     /* 0xB0 */ BuffTransShdSprite sp[1];
 } __attribute__((aligned(16))); /* size 0xb0 + 0x50 per copy */
 
-extern ulong alphaBlendTbl[];
-
 static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char tw, unsigned char th, unsigned int color, int alpha, unsigned int mask);
 
 class ccShadowPolyWork {

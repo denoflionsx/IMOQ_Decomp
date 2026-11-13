@@ -15,8 +15,6 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 
-extern signed short camID;
-
 #include "source/area02.h"
 
 inline void RemoveLight(ccLight* l)

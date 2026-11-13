@@ -30,9 +30,6 @@ extern char* trapDischargeStr;
 extern char* showMapInfo;
 extern char* installWarnStr;
 extern char* epitaphStr0X[];
-extern ccChar* cmndSortRoot;
-extern int compulsionGameOver;
-extern ccSprite* menuWin;
 
 // Each page holds up to three NUL-separated lines
 char* epitaphStr00[2] = {

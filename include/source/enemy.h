@@ -214,4 +214,6 @@ public:
 }; /* size 0x8 */
 typedef char check_size_ccEnemyDustCtrl[sizeof(ccEnemyDustCtrl) == 0x8 ? 1 : -1];
 
+void ccEnemyInfluence(ccChar* ch);
+
 #endif

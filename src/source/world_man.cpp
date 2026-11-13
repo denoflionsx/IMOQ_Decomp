@@ -42,11 +42,6 @@ struct FIELD_INFO {
 };
 extern EVENTAREACCS eventAreaCCS[20];
 extern FIELD_INFO FIELDINFO[11], FIELDINFO2[11];
-extern char* DungeonName[20];
-extern char* DungeonName2[20];
-extern char* TownCCS[5];
-extern char* TownDCCS[5];
-extern char* tobjName[5];
 
 // 0xFF keeps the rolled value; dungeonSize uses 0
 WORDPARAM word_a1[29] = {

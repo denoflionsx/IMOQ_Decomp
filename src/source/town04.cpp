@@ -23,8 +23,6 @@
 
 #include "source/town04.h"
 
-extern ccLayer* fontLayer;
-
 STATIC_MODEL_INFO RT_MODELTABLE04[16] = {
     { 1, "MDL_sr4flo1", 2, "DMY_sr4flo1pos", 100000.0f },     { 1, "MDL_sr4flo2", 2, "DMY_sr4flo2pos", 100000.0f },
     { 1, "MDL_sr4flo3", 2, "DMY_sr4flo3pos", 100000.0f },     { 2, "MDL_sr4obj1_1", 2, "DMY_sr4obj1_1pos", 100000.0f },

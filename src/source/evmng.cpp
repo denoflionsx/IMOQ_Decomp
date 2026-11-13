@@ -44,6 +44,10 @@
 #include "source/personal.h"
 #include "source/merchan.h"
 #include "source/rtownnpc.h"
+#include "source/spc.h"
+#include "source/book.h"
+#include "source/boss.h"
+#include "source/evmng.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
@@ -524,47 +528,25 @@ ccMessage* ccMsg;
 ccChatMsg* ccChat;
 ccEvent* eventMng;
 int gtHackFlag;
-extern ccChar* cmndTarget;
-extern int menuClrWait;
-extern int compulsionGameOver;
-extern int camCtrlType;
-extern int camRevLR;
-extern int camRevUD;
 extern ccEvMsgData** evMsgTbl[10];
 extern ccEvMsgData** evMsgTblp[10];
-extern short camResetFlag;
-extern int cmndTargetFix;
 extern char* getItemMenuStr;
 extern char* serverStr;
-extern char* bookWallPaperAdd;
-extern char* bookBgmAdd;
-extern char* bookMovieAdd;
-extern char* bookItemAddMsg;
 
 extern ccEvMsgData* evStrMsgTbl[];
 extern ccEvMsgData* evStrMsgTblp[];
-extern ccSprite* menuWin;
 
 void ccThStaffRoll(void*);
 static void ccThCameraExecute(ccTscb* tscb);
 static void ccThEvHold(ccTscb* tscb);
-void ccEventStream(int num, int mf);
 
-void ccRegisterMerchant();
-ccChar* ccSetRtownPC(int npcId, int marker);
-void ccClearGtHack();
-void ccEventFlagSet(int grp);
 static void eventSub(int grp);
-void ccSpcConditionEffectOFF();
-void ccSpcConditionEffectON();
-void ccSetFileListBoss(int id);
 static void ccRegisterRegularGimmick();
 static void ccRegisterDifficultyEnemy();
 static void ccRegisterRegularNpc();
 static void ccRegisterRandomNpc(int entNum);
 static void ccEntryRandomNpc();
 ccTscb* ccBossEntryStart(int bn);
-ccEntryObj* ccSetMerchant(int flag);
 void ccSetDog();
 unsigned char ccCheckActiveObject();
 int ccGetStreamDemoMsg();

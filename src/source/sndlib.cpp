@@ -121,13 +121,9 @@ extern VOICE_DATA* evVoiceDataVol3P[];
 extern VOICE_DATA* evVoiceDataVol4M[];
 extern VOICE_DATA* evVoiceDataVol4S[];
 extern VOICE_DATA* evVoiceDataVol4P[];
-void ccVoiceRequest(int id, int mesNum);
 
-void ccSeOn3DNote(int code, float* pos, char note);
-void ccSeOnPCStep(ccChar* pc);
 static int seHitAttr(int hitAttr);
 static void ccSndStreamBGM(int param);
-void ccMesVoicePlay();
 
 class VOICE_BANK {
 public:
@@ -158,7 +154,6 @@ static int bgmWavCmd;
 extern unsigned short hdSynPortVol[4];
 extern int sqStatus[3];
 
-void ccPortVolSet(int port, unsigned short vol);
 static int calcVel(float* pos, SETBL* se);
 static int calcPan(float* pos);
 

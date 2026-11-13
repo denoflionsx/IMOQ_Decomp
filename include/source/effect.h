@@ -76,4 +76,35 @@ int effGrowPG(ccChar* tp);
 ccEffect* effPhysicalSkillHitShockWave(float* p, int atr);
 ccEffect* effRadiateSomething(float* p, float* r, float v, int atr, int n);
 
+extern ccLayer* effSBL;
+extern int tableAbilityDownS1[7];
+extern int tableAbilityDownS2[7];
+extern int tableAbilityUpS1[7];
+extern int tableAbilityUpS2[7];
+
+void ccThEffectDelete(void*);
+void ccThEffectStrDelete(void*);
+int checkEffAbilityColor(int ab);
+ccEffect* effBoneFragment(float* p, float* d, float v, float r, int n, int c);
+ccEffect* effDarkSmoke(float* p, float* r, float v, int n);
+int effDelAttributeGuardEntry(ccChar* tp);
+ccEffect* effDrain(ccChar* ap, ccChar* bp, int type, int num);
+ccEffect* effEggshellFragment(float* p, float* d, float v, float r, int n, int c);
+ccEffect* effHugeFlareRing(float* pos, int col);
+ccEffect* effPotFragment(float* p, float* d, float v, float r, int n, int c);
+ccEffect* effSBLockonMark(float* p);
+ccEffect* effSBStackNum(float* p);
+void effSkillChargeObj(ccChar* tp, float r, int atr, int* sw, int wait);
+ccEffect* effSkillExecCircle(ccChar* tp, float* ofst, int atr, int flag);
+ccEffect* effSkillExecRing(ccChar* tp, float* ofst, int atr, int flag);
+ccEffect* effSkillExecSummonsCircle(ccChar* tp, float* ofst, int atr, int flag);
+void effSkillTornadeObjPos(float* tpos, float* offset, float* v, int atr);
+ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr);
+ccEffect* effStackRangeRing(float* pos, int range);
+ccEffect* effSummonsShockWave(float* p, int atr, int lvl);
+ccEffect* effTransferRing(ccChar* t, float offZ);
+ccEffect* effWoodFragment(float* p, float* d, float v, float r, int n, int c);
+
+ccEffect* effDrainCtrl(ccChar*, ccChar*, int, int, int);
+
 #endif

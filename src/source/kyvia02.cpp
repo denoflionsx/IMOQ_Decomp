@@ -24,14 +24,6 @@
 #include "source/common.h"
 #include "source/bosseff.h"
 
-extern int compulsionGameOver;
-extern ccParticleGeneratorParam KyviaDmgGenerator[];
-extern ccParticleForceFieldParam KyviaDmgGeneratorForceField[];
-extern ccParticleGeneratorParam KyviaGenerator[];
-extern ccParticleForceFieldParam KyviaGeneratorForceField[];
-extern ccParticleGeneratorParam MissileSmokeGenerator[];
-extern ccParticleForceFieldParam MissileSmokeForceField[];
-
 class ccAnm;
 class ccBufferSampling;
 class ccClump;

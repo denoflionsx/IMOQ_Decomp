@@ -32,9 +32,8 @@
 #include "math.h"
 #include "stdlib.h"
 #include "string.h"
+#include "source/spc.h"
 
-extern ccChar* cmndEneRoot;
-extern ccChar* cmndPcRoot;
 ccAISystem* ccAISys;
 float aiOpenDirc;
 int checkHealSkillOtherSPCFlag;
@@ -43,13 +42,9 @@ int ocarinaUseFlag;
 int SelectAttackSkillResult;
 int SkillDamageValueAttributeCritical;
 int SkillDamageValueAttributeGuard;
-extern int landMarkNum;
-extern ccLandmark* naviMapPtr;
-extern int partyStrategy;
 unsigned short fpAngleOffset[4] = { 0x0000, 0x5000, 0xB000, 0x8000 };
 float fpOkRange = 120.0f;
 float CFOFP = 2.5f;
-extern short spcBattleCondition;
 
 // Chat lines per character
 extern char* deadOtherFellowMessages[];
@@ -133,24 +128,12 @@ extern char* arriveThetaMessages[];
 
 int ccSkillCheckType(int id);
 int ccSkillCostCheck(ccChar* p, int sid);
-int ccAISysMsgDeleteDelay(unsigned int n, unsigned short s, unsigned short r);
-char* getAttributeStr(int atype, int sw);
-int ccAISysMsgEntry(ccAI* a, ccAIEntry* p);
-void ccAISysMsgWithdrawal(int id);
-void ccThAISystemDelete(void*);
-ccChar* ccAISysMsgCheckEntryChar(int n);
-int ccAISysMsgSend(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime);
-int ccAISysMsgSendP(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, int param, void* ptr);
 int ccSkillCheckType(ccSkillParam* param);
 // Member of ccChar that common.h hides from other units
 void disbandSpc(int spcID);
 ccEquipmentParam* ccGetEquipParam(int type, int id);
 int ccSkillAttributeCheck(int id);
-int ccSkillDamageValue(ccChar* p, ccChar* tp, int sid);
 int ccSkillRangeCheck(int sid, float range);
-int ccSpcRegistryNum();
-int ccAISysMsgReceiveTop(ccAIEntry* receiver, ccAISysMsg* message);
-int ccAISysMsgReceiveTail(ccAIEntry* receiver, ccAISysMsg* message);
 void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn);
 
 char* naviPointNameTable[8] = {

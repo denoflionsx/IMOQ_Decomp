@@ -5,8 +5,7 @@
 #include "system/syslayer.h"
 #include "system/sysview.h"
 #include "system/system.h"
-
-extern ccLayer* fontLayer;
+#include "system/font.h"
 
 static const ulong ccFadeGIFtag[2] = { 0x80A2400000000001, 0x51515151 };
 

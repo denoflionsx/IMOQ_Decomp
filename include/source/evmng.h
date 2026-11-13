@@ -16,4 +16,8 @@ void ccRegisterEventMng(int flag);
 void ccSetGtHack();
 int ccCheckGtHack();
 
+void ccClearGtHack();
+void ccEventFlagSet(int grp);
+void ccEventStream(int num, int mf);
+
 #endif

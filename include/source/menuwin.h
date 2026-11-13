@@ -114,4 +114,6 @@ public:
     void Draw(float x, float y, int a);
 }; /* size 0xc */
 
+extern ccSprite* menuWin;
+
 #endif

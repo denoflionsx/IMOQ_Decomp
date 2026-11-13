@@ -122,49 +122,8 @@ CINEMASKILLNAME_T _g_cinemaSkillName[72] = {
 };
 ccBossEffManager* _g_bossEffManager;
 ccBossCam* ccIBossEff::cmn_bossCam;
-extern int compulsionGameOver;
-extern ccParticleGeneratorParam MissileSmokeGenerator[];
-extern ccParticleGeneratorParam g_thunderGenerator;
-extern ccParticleForceFieldParam g_thunderForceField[];
-extern ccParticleGeneratorParam g_energyChargeGenerator[];
-extern ccParticleForceFieldParam g_energyChargeForceField[];
-extern ccParticleGeneratorParam g_energyOutGenerator;
-extern ccParticleForceFieldParam g_energyOutForceField[];
-extern ccParticleGeneratorParam g_transEffGen;
-extern ccParticleForceFieldParam g_transEffFF;
-extern ccParticleGeneratorParam MagicSquareGenerator[];
-extern ccParticleForceFieldParam MagicSquareForceField[];
-extern ccParticleGeneratorParam BossDeadGenerator[];
-extern ccParticleForceFieldParam BossDeadForceField[];
-extern ccParticleGeneratorParam g_rootDrainGen[];
-extern ccParticleForceFieldParam g_rootDrainFF[];
-extern ccParticleGeneratorParam g_eruptionGenerator;
-extern ccParticleForceFieldParam g_eruptionForceField[];
-extern ccParticleGeneratorParam g_phantomGen[];
-extern ccParticleForceFieldParam g_phantomFF[];
-extern ccParticleGeneratorParam g_transformGen[];
-extern ccParticleForceFieldParam g_transformFF[];
-int ccCheckParticleGenerator(ccParticleGenerator* gp);
-extern ccParticleGeneratorParam g_IceSmokeGenerator;
-extern ccParticleForceFieldParam g_IceSmokeForceField[];
-extern ccParticleGeneratorParam g_generateEyeGen[];
-extern ccParticleForceFieldParam g_generateEyeFF[];
-extern ccParticleGeneratorParam g_pollenGenerator[];
-extern ccParticleForceFieldParam g_pollenFF[];
-extern ccParticleForceFieldParam MissileSmokeForceField[];
-extern ccParticleGeneratorParam BurstSmokeGenerator[];
-extern ccParticleForceFieldParam BurstSmokeForceField[];
-int ccBossEffMagicSquareCreate(float* pos, int type);
-int ccBossEffExplodeCreate(float* pos);
-int ccBossEffExplode2Create(float* pos);
-int ccBossEffLightCreate(float* vec, int mode, int time, int delay);
-int ccBossEffAutoSamonRingCreate(float* pos, float* dirc, float* param, int type);
-int ccBossEffThunder3Create(float (*sp)[4], float (*ep)[4], float scale, int life, int sync, int col);
 int checkPartyAnnihilation();
 void ccEnemyEffDust(float*, int, float);
-ccEffectElement* effExplode3(float*, float*, float, int);
-int ccBossEffWaveShockCreate(float*, float*, float);
-void ccThBossEffectDelete(void*);
 
 inline ccBossEffFlush::ccBossEffFlush(float* pos, float ss, float es)
 {
@@ -260,8 +219,6 @@ inline ccBossEffWave::ccBossEffWave(float* pos, void (*func)(ccAnm*, float*))
     m_func = func;
     m_bEnabled = 1;
 }
-
-extern ulong alphaBlendTbl[];
 
 static inline void SetObjBlendType(ccObj* obj, int type)
 {
@@ -4320,13 +4277,13 @@ ccBossEffBrightMagicSquare::ccBossEffBrightMagicSquare(float* sp, float* dirc, f
         ff = g_energyOutForceField;
         height = dirc[3];
         if (height == 1.0f) {
-            foton->gp = new ccParticleGenerator(&g_energyOutGenerator, ++ff, ++ff, 0, 0);
+            foton->gp = new ccParticleGenerator(g_energyOutGenerator, ++ff, ++ff, 0, 0);
         }
         else if (height == 0.0f) {
-            foton->gp = new ccParticleGenerator(&g_energyOutGenerator, ++ff, 0, 0, 0);
+            foton->gp = new ccParticleGenerator(g_energyOutGenerator, ++ff, 0, 0, 0);
         }
         else {
-            foton->gp = new ccParticleGenerator(&g_energyOutGenerator, ff++, ff, 0, 0);
+            foton->gp = new ccParticleGenerator(g_energyOutGenerator, ff++, ff, 0, 0);
         }
 
         foton->gp->SyncPos(foton->pos);
@@ -7860,7 +7817,7 @@ int ccBossEffTransEffectCreate(float* pos)
     ccParticleGenerator* gp;
     ccParticleGenerator* gp2;
 
-    gp2 = new ccParticleGenerator(&g_transEffGen, &g_transEffFF, 0, 0, 0);
+    gp2 = new ccParticleGenerator(g_transEffGen, g_transEffFF, 0, 0, 0);
     if (gp2) {
         sceVu0CopyVector(gp2->pos, pos);
         startParticleGenerator(gp2);

@@ -30,8 +30,6 @@ class ccDamUprStr;
 class ccBufferSampling;
 class ccTscb;
 
-extern int compulsionGameOver;
-
 class ccBoss08Root : public ccBoss {
 public:
     /* 0x29350 */ int m_quakeTime;

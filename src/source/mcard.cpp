@@ -7,11 +7,11 @@
 #include "system/cdvd.h"
 #include "system/sysmem.h"
 #include "system/thread.h"
+#include "source/sdmng.h"
 
 class ccSaveSys;
 class ccSaveData;
 class ccSaveDataInfo;
-extern ccSaveSys* saveSys;
 
 ccMcard* ccMc;
 

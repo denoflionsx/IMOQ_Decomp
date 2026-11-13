@@ -66,15 +66,10 @@ static char ffMissStr[5] = "MISS";
 
 static int ccCheckTargetRange(ccChar* cmnd);
 static int Int2StrFF(char* str, int r, int k);
-int ccCalcTagPos(float (&pos)[4], int (&hv)[4], float* ofs);
-ccChar* ccCheckTargetTypeId(int type, int id);
 
 static void ccSortCmnd(ccChar* cmnd);
 static ccChar* ccSelectTarget(int f);
 static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim);
-void ccInitRecoveryReq();
-void ccCtrlRecoveryReq();
-void ccInitFlyFont();
 int ccLoadDispCheck();
 
 inline void ResetInBattle(ccGame* g)

@@ -1675,9 +1675,6 @@ void WORLD::SetRainEffect()
     }
 }
 
-extern ccChunkIndex nullTexIndex;
-extern ccChunkIndex nullClutIndex;
-
 inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
 {
     if (o->model) {
@@ -2652,8 +2649,6 @@ void WORLD::DrawSnow()
         }
     }
 }
-
-extern short camID;
 
 // Stores vf0: (0, 0, 0, 1)
 static inline void ClearVector(float* v)

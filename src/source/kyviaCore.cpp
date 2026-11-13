@@ -39,10 +39,8 @@ inline short Param0Of(ccChar* c)
 class ccDummyPosChunk;
 
 int ccSkillCheckType(int id);
-void effResistantShield(ccChar* ch, int type, int t);
-
-extern ccParticleGeneratorParam CoreGenerator[];
-extern ccParticleForceFieldParam CoreGeneratorForceField[];
+class ccEffectElement;
+ccEffectElement* effResistantShield(ccChar* ch, int type, int t);
 
 static char* kyviaCoreAnmTbl[18] = {
     "ANM_ex0cnut0", "ANM_ex0cdmg0", "ANM_ex0cdmg0", "ANM_ex0cmag0", "ANM_ex0cmag0", 0, 0, 0, 0,

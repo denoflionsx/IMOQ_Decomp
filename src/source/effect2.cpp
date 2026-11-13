@@ -6185,10 +6185,6 @@ ccThunderBoltElement::~ccThunderBoltElement()
     delete EffCmp;
     delete[] m_thunderTbl;
 }
-extern ccParticleGeneratorParam MissileSmokeGenerator[];
-extern ccParticleForceFieldParam MissileSmokeForceField[];
-extern ccParticleGeneratorParam BurstSmokeGenerator[];
-extern ccParticleForceFieldParam BurstSmokeForceField[];
 
 ccThunderBoltElement::ccThunderBoltElement(float* vec, int SetTime, float Ran, int num, ccEffThunderData* dat)
 {

@@ -28,8 +28,6 @@ class HIT_MODEL;
 ccStream* ccscRoot;
 
 extern void (*funcDefaultNoteProcess)(ccAnmNote*);
-extern float ccDefAmbientColor[4];
-extern ccCam defaultCamera;
 
 class ccDrawModelParam;
 

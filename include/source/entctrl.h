@@ -170,4 +170,10 @@ int ccAnalyzeEnemyList(int lsv, int ltp, int lrk);
 void ccRegisterGimmick(int lid);
 void ccThDrainEnemy(void* data);
 
+void ccInitRegisterEnemy();
+void ccInitRegisterGimmick();
+void ccInitRegisterNpc();
+void ccThDrainEnemyDelete(void* t);
+void ccThEntryCtrlDelete(void* t);
+
 #endif

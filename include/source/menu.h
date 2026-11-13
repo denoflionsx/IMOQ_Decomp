@@ -284,4 +284,7 @@ extern ccMenuCtrl* ccMenu;
 
 void ccOpenGameOverMenu();
 
+int ccGetNowMaxColor(int n, int m);
+int ccGetParamColor(int n0, int n1);
+
 #endif

@@ -12,8 +12,8 @@
 #include "system/syslayer.h"
 #include "source/menuwin.h"
 
+// sndlib's unsigned short[4], read as one word here
 extern unsigned int hdSynPortVol[];
-extern ccSprite* menuWin;
 
 // NUL-separated lines, empty line ends; STR_WARNING is Shift-JIS
 static char* STR_YES_J = "YES";

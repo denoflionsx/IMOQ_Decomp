@@ -40,9 +40,6 @@ typedef char check_size_HIT_SPHERE[sizeof(HIT_SPHERE) == 0x40 ? 1 : -1];
 
 // Scratchpad work vectors
 
-extern sceVu0FVECTOR FloatZeroVector;
-extern sceVu0FVECTOR FloatZeroPosition;
-
 sceVu0FVECTOR FloatZeroVector = { 0.0f, 0.0f, 0.0f, 0.0f };
 sceVu0FVECTOR FloatZeroPosition = { 0.0f, 0.0f, 0.0f, 1.0f };
 
@@ -62,15 +59,12 @@ HIT_RESULT hitResultNearest;
 HIT_LINE hitLine;
 HIT_SPHERE hitSphere;
 
-float _ccHitCheckLM(float* sp, float* ep, unsigned int mask, int maskType);
 static void prepareHitLine(HIT_LINE* line, float* sp, float* ep, unsigned int mask, ccModelHit* mhit);
 static void prepareHitSphere(HIT_SPHERE* q, float* cp, float radius, unsigned int mask, ccModelHit* mhit);
 static void setNearest();
 unsigned int checkHitResultAttlibute();
 float collisionLM(HIT_LINE* line, ccModelHit* mhit, int maskType);
 float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType);
-int ccHitResultGrouping();
-float ccModelHitCheckQ(float* offset, float* pos, float radius, unsigned int mask, int f);
 
 void initHitCheck1()
 {

@@ -30,8 +30,6 @@ public:
     /* 0x10 */ HIT_MODEL* data;
 };
 
-extern ulong alphaBlendTbl[];
-
 class ccShadowModel : public ccModel {
 public:
     /* 0x40 */ ccCoord* coord;
@@ -130,20 +128,6 @@ extern char D_C08[];
 extern char D_2078[];
 // VU0 bounding-box test entry point
 extern char D_F8[];
-
-int _ccCheckBoundingBoxEx(float vec[][4], ccView* view, float localScreen[][4], int func);
-
-void ccModelDmaTag_SetTag(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type);
-void ccModelDmaTag_SetVertex(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaVertex* vertexData);
-void ccModelDmaTag_SetNormal(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaNormal* normalData);
-void ccModelDmaTag_SetColor(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaColor* colorData);
-void ccModelDmaTag_SetST(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaST* stData);
-unsigned int ccModelDmaVertex_GetUseSize(unsigned int vertexNum);
-unsigned int ccModelDmaNormal_GetUseSize(unsigned int vertexNum);
-unsigned int ccModelDmaColor_GetUseSize(unsigned int vertexNum);
-unsigned int ccModelDmaST_GetUseSize(unsigned int vertexNum);
-void ccModelDmaData_SetDmaTag(ccMmat* mmat, unsigned short type);
-void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2);
 
 float lightVector[4] = { 0.0f, 0.0f, -1.0f, 0.0f };
 // VU1 ITOP for the two double-buffered triangle blocks

@@ -57,7 +57,6 @@ inline void ccStreamLoadPlay::DeleteStreams()
 
 extern ccLayer* strEffLayer;
 extern int eventMsg;
-extern int strEffectStopFlag;
 
 ccStreamLoadPlay* strPtr;
 static int streamEndFlag;
@@ -65,7 +64,6 @@ static int streamEndFlag;
 void ccInitStreamDemoThread();
 void ccEndStreamDemoThread();
 void ccSetStreamDemoThread(ccStream* s);
-ccStreamLoadPlay* ccStreamInit(int code);
 
 static signed short ccCheckReadBlock()
 {

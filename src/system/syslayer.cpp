@@ -183,8 +183,6 @@ public:
 }; /* size 0x130 */
 typedef char check_size_BuffTransPacket[sizeof(BuffTransPacket) == 0x130 ? 1 : -1];
 
-void* ccMakePacketDrawBuffTrans(unsigned int tbp0, unsigned int tbw, unsigned int tpsm, unsigned int texw, unsigned int texh, int* wpos, ccLayer* layer);
-
 unsigned char* ccDrawPacket::checkAdrs;
 int ccDrawPacket::checkSize;
 ccDrawPacketTag* ccDrawPacket::checkTag;
@@ -600,8 +598,6 @@ static void iFuncBuffSampling1(bsPacket1* pk1)
     *(ulong*)&pk1->bs1.tex0 = tbp | (0x64020000 | ((slong)2 << 32));
     *(ulong*)&pk1->bs2.frame1 = (tbp >> 5) | 0x80000;
 }
-
-extern const ulong alphaBlendTbl[9];
 
 #pragma inline_depth(3)
 void ccBufferSampling::MakePacket(ccLayer* layer)

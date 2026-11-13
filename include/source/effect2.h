@@ -1125,4 +1125,10 @@ public:
 typedef char check_size_ccIceUpheavalMngrElement[sizeof(ccIceUpheavalMngrElement) == 0xAF0 ? 1 : -1];
 #endif
 
+ccEffectElement* ccConvergenceElementGenerate(ccSkill* skillPtr, int attr, int level);
+ccEffectElement* ccFallElementGenerate(ccSkill* skillPtr, int atr, int level);
+ccEffectElement* ccSkillTornadeElementsGenerate(ccSkill* skillPtr, int level);
+ccEffectElement* ccSummonsElementGenerate(ccSkill* skillPtr, int attr, int level);
+ccEffectElement* ccUpheavalElementGenerate(ccSkill* skillPtr, int level);
+
 #endif

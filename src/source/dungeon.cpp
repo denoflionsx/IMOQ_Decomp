@@ -444,58 +444,6 @@ inline void SetUVOf(ccAnm* a, float u, float v, int n)
 }
 
 // Still assembly; byte arrays are placeholders
-extern ROOM_INFO lroom_info4[23];
-extern ROOM_INFO lroom_info4_2[23];
-extern ROOM_INFO lroom_infoA[23];
-extern ROOM_INFO lroom_infoA_2[23];
-extern ROOM_INFO lroom_infoB[23];
-extern ROOM_INFO lroom_infoB_2[23];
-extern ROOM_INFO lroom_infoC[23];
-extern ROOM_INFO lroom_infoC_2[23];
-extern ROOM_INFO lroom_infoE0[23];
-extern ROOM_INFO lroom_infoE1[23];
-extern ROOM_INFO lroom_infoE2[23];
-extern ROOM_INFO lroom_infoE4[23];
-extern ROOM_INFO lroom_infoX[23];
-extern ROOM_INFO mroom_info4[23];
-extern ROOM_INFO mroom_infoA[23];
-extern ROOM_INFO mroom_infoB[23];
-extern ROOM_INFO mroom_infoC[23];
-extern ROOM_INFO mroom_infoE0[23];
-extern ROOM_INFO mroom_infoE1[23];
-extern ROOM_INFO mroom_infoE2[23];
-extern ROOM_INFO mroom_infoE4[23];
-extern ROOM_INFO mroom_infoX[23];
-extern ROOM_INFO sroom_info4[23];
-extern ROOM_INFO sroom_infoA[23];
-extern ROOM_INFO sroom_infoB[23];
-extern ROOM_INFO sroom_infoC[23];
-extern ROOM_INFO sroom_infoE0[23];
-extern ROOM_INFO sroom_infoE1[23];
-extern ROOM_INFO sroom_infoE2[23];
-extern ROOM_INFO sroom_infoE4[23];
-extern ROOM_INFO sroom_infoX[23];
-
-extern char* DungeonName[20];
-extern char* DungeonName2[20];
-extern ccLayer* fontLayer;
-extern ccChunkIndex nullTexIndex;
-extern ccChunkIndex nullClutIndex;
-extern float dungeonFog[36];
-extern float dungeonFog_TEX[36];
-extern float dungeonFog_C1[36];
-extern float dungeonFog_C2[36];
-extern float dungeonFog_TEX_C1[36];
-extern float dungeonFog_TEX_C2[36];
-extern float dungeonFog_hacked[36];
-extern float dungeonFog_hacked_C1[36];
-extern float dungeonFog_hacked_C2[36];
-extern float dungeonFog_hacked_TEX[36];
-extern float dungeonFog_hacked_TEX_C1[36];
-extern float dungeonFog_hacked_TEX_C2[36];
-extern float dungeonFog_forest[36];
-extern EDITDUNGEON EditDungeon[88];
-extern char* levelstr[10];
 
 char* sroom_obj_infoA0[5] = { "ANM_sd1s0n00", "ANM_sd1s0n01", "ANM_sd1s0n30", "ANM_sd1s0n40", "ANM_sd1s0n60" };
 char* sroom_obj_infoA1[5] = { "ANM_sd1s1n00", "ANM_sd1s1n30", "ANM_sd1s1n50", "ANM_sd1s1n60", "ANM_sd1s1n80" };

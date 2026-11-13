@@ -24,7 +24,6 @@
 BOOK* book;
 
 extern ccSprite* menuWin; // menuwin.cpp
-extern ccItemList tpcTradeList[][3][4];
 extern ccSkillParam skillTbl[];
 extern char* cheatHpStr;
 
@@ -34,8 +33,6 @@ char* ccGetItemName(int category, int id);
 // Window width and left edge, in pixels
 #define BOOK_WIN_W(type) ((BookOfs[(type) * 3 + 1] + 2) * 14)
 #define BOOK_WIN_X(type) ((512 - BOOK_WIN_W(type)) / 2)
-
-extern int BookOfs[24];
 
 int book01CountLimit[6] = { 50, 150000, 100, 300000, 150, 450000 };
 int book02CountLimit[9] = { 400, 10, 15, 800, 20, 35, 1200, 30, 55 };

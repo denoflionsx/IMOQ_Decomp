@@ -187,8 +187,6 @@ public:
 typedef char check_size_ccBoss08[sizeof(ccBoss08) == 0x1732c0 ? 1 : -1];
 #endif
 
-extern ccMenuCtrl* ccMenu;
-
 inline void MagicCamPos(float* cp, float* tpos, float d)
 {
     float op[4];
@@ -270,9 +268,6 @@ inline void SwingCamera(float* cp, float r)
     sceVu0AddVector(cp, cpP, v);
     ccTransPosP2W(cp, cp);
 }
-extern ccScFade* scFadeDef;
-extern ccFont* font;
-extern WORLD_MAN* worldman;
 
 static char* boss08AnmTbl[22] = { "ANM_ex8nut1", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex8aatc0" };
 
@@ -282,17 +277,9 @@ static int boss08ActNormalTbl[15] = { 2, 60, 3, 15, 8, 2, 150, 14, 2, 150, 1, 15
 
 ccBoss08* ccBoss08::cmn_thisPtr;
 
-int ccCheckParticleGenerator(ccParticleGenerator* gp);
-ccEffectElement* effExplode3(float* pos, float* vec, float scale, int type);
 class ccDamUprStr;
-extern int compulsionGameOver;
 ccEffectElement* effResistantShield(ccChar* ch, int type, int t);
 int ccSkillCheckType(int id);
-void startParticleGenerator(ccParticleGenerator* gp);
-extern ccParticleGeneratorParam g_seedShotSmokeGen[];
-extern ccParticleForceFieldParam g_seedShotSmokeFF[];
-extern ccParticleGeneratorParam g_energyChargeGenerator[];
-extern ccParticleForceFieldParam g_energyChargeForceField[];
 void ccThBoss08b_Main(ccTscb* tscb);
 void ccThBoss08c_Main(ccTscb* tscb);
 

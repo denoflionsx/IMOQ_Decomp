@@ -21,8 +21,6 @@
 
 #include "source/town05.h"
 
-extern ccLayer* fontLayer;
-
 STATIC_MODEL_INFO RT_MODELTABLE05[7] = {
     { 1, "MDL_sr5flo1", 1, "DMY_sr5flo1pos", 100000.0f }, { 2, "MDL_sr5obj1", 1, "DMY_sr5obj1pos", 100000.0f }, { 2, "MDL_sr5obj2", 1, "DMY_sr5obj2pos", 100000.0f },
     { 2, "MDL_sr5obj3", 1, "DMY_sr5obj3pos", 100000.0f }, { 3, "MDL_sr5oba1", 1, "DMY_sr5oba1pos", 100000.0f }, { 3, "MDL_sr5oba2", 1, "DMY_sr5oba2pos", 100000.0f },

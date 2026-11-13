@@ -233,4 +233,11 @@ void ccThFieldDisp(void* data);
 void fieldSel();
 void dungeonSel();
 
+extern char* DungeonName[20];
+extern char* DungeonName2[20];
+
+extern char* TownCCS[5];
+extern char* TownDCCS[5];
+extern char* tobjName[5];
+
 #endif

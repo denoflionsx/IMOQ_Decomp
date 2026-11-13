@@ -26,15 +26,12 @@
 #include "source/skill.h"
 #include "source/sndlib.h"
 
-extern ccChar* cmndPcRoot;
-extern ccChar* cmndEneRoot;
-
 static ccEnemy* ccEnemyNoteChar;
 
 int ccSkillCheckType(int id);
-void effResistantShield(ccChar* ch, int type, int t);
+class ccEffectElement;
+ccEffectElement* effResistantShield(ccChar* ch, int type, int t);
 int ccSkillCostCheck(ccChar* ch, ccSkillParam* spp);
-void ccEnemyInfluence(ccChar* ch);
 int ccSkillRangeCheck(ccSkillParam* param, float dist);
 int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* param, int flag);
 ccEffect* effSkillStart(ccChar* tp, ccSkillParam* param, int item, int sw);
