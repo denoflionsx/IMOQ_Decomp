@@ -2317,7 +2317,7 @@ void WORLD_MAN::GO(int f)
     shadow2->SetAlpha(32);
     ccDrawEnv::active->SetShadowPacket(shadow);
     sceVu0CopyVector(ccDrawEnv::active->shadowVector, lightDirc);
-    // FAKEMATCH: dead calls make MWCC emit both headers' inline Draw() here, where retail has them
+    // FAKEMATCH: dead calls emit both inline Draw()s here
     if (0) {
         roottown->Draw();
         eventmap->Draw();

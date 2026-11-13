@@ -15,8 +15,8 @@ static const double twom54 = 5.55111512312578270212e-17;
 static const double huge = 0x1.7e43c8800759cp+996;
 static const double tiny = 0x1.56e1fc2f8f359p-997;
 
-// FAKEMATCH: retail loads its 1e-300 and 1e300 operands from a constant pool after the statics. The pinned compiler reads
-// the 1e-300 limit one ULP low and emits that operand as an immediate; these tentative definitions keep both in memory.
+// FAKEMATCH: tentative definitions keep both limits in memory after the statics;
+// the pinned compiler reads 1e-300 one ULP low and would emit an immediate.
 static const double D_00349DA0;
 static const double D_00349DA8;
 
