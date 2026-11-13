@@ -662,11 +662,6 @@ static inline void ChangeInfoInstant(ccMessage* message, char*& m0, char* m1, ch
     message->windowAlpha = 0;
 }
 
-static inline void SetFrameOf(ccLayer* layer, float x, float y, float w, float h, float cx, float cy, float sx, float sy)
-{
-    layer->view->SetFrame(x, y, w, h, cx, cy, sx, sy);
-}
-
 static inline void ClearOperateState(ccEvent* event)
 {
     event->operateSet = -1;
@@ -713,13 +708,6 @@ static inline void SetStrFlag(ccSaveData* data, int id)
 static inline void SetExternFlag(ccDtMenu* menu, int flag)
 {
     menu->externFlag = flag;
-}
-
-// FAKEMATCH: constant holder
-static inline void SetInfoFrame(ccLayer* layer)
-{
-#pragma stale_hascall(0, 0, 1, 0, 1, 0, 1)
-    SetFrameOf(layer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
 }
 
 inline ccCharBaseParam* ccChar::GetBaseParam()
@@ -939,16 +927,6 @@ static inline void SetPartyMemberFlag(ccSaveData* data, int member)
 static inline void SetPartyMemberCall(ccSaveData* data, int member)
 {
     data->partyMemberCall |= 1 << member;
-}
-
-static inline void SetPartyMemberCallStore(ccSaveData* data, int member)
-{
-    data->partyMemberCallStore |= 1 << member;
-}
-
-static inline void ClearPartyMemberCallStore(ccSaveData* data, int member)
-{
-    data->partyMemberCallStore &= ~(1 << member);
 }
 
 static inline void SetPartyMemberExp(ccSaveData* data, int member)
@@ -2544,7 +2522,8 @@ static inline void ShowInfo9(ccEvMsgData* sm, ccLayer*& msgLayer, int grp, ccEvM
         else {
             if (sm) {
                 msgLayer = new ccLayer(242, 0);
-                SetInfoFrame(msgLayer);
+#pragma stale_hascall(0, 0, 1, 0, 1, 0, 1)
+                msgLayer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
                 ccInitMenuWindow(msgLayer);
                 ccMsg = new ccMessage;
                 ccMsg->layer = msgLayer;
@@ -2759,7 +2738,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 else {
                     if (sm) {
                         msgLayer = new ccLayer(242, 0);
-                        SetFrameOf(msgLayer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
+                        msgLayer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
                         ccInitMenuWindow(msgLayer);
                         ccMsg = new ccMessage;
                         ccMsg->layer = msgLayer;
@@ -5162,7 +5141,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv >= 1) {
                 SetPartyMemberCall(saveData, eos->code);
                 if (saveData->partyMemberCall & 0x80000000) {
-                    SetPartyMemberCallStore(saveData, eos->code);
+                    saveData->partyMemberCallStore |= 1 << eos->code;
                 }
             }
             break;
@@ -5176,7 +5155,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     SetPartyMemberCall(saveData, eos->code);
                 }
                 else {
-                    SetPartyMemberCallStore(saveData, eos->code);
+                    saveData->partyMemberCallStore |= 1 << eos->code;
                 }
             }
             break;
@@ -5188,7 +5167,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv >= 1) {
                 ClearPartyMemberCall(saveData, eos->code);
                 if (saveData->partyMemberCall & 0x80000000) {
-                    ClearPartyMemberCallStore(saveData, eos->code);
+                    saveData->partyMemberCallStore &= ~(1 << eos->code);
                 }
             }
             break;
@@ -6451,7 +6430,7 @@ void ccEvent::DispInfo(char* str0, char* str1, char* str2)
 
     msgLayer = new ccLayer(242, 0);
 #pragma stale_hascall(0, 1, 0, 0, 0, 0, 0, 1)
-    SetFrameOf(msgLayer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
+    msgLayer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
     ccInitMenuWindow(msgLayer);
     ccMsg = new ccMessage;
     ccMsg->layer = msgLayer;
@@ -7684,7 +7663,7 @@ void ccEventStream(int num, int mf)
     if (sm != 0) {
         msgLayer = new ccLayer(242, 0);
 #pragma stale_hascall(0, 0, 0, 0, 0, 0, 1)
-        SetFrameOf(msgLayer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
+        msgLayer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
         ccInitMenuWindow(msgLayer);
         ccMsg = new ccMessage;
         ccMsg->layer = msgLayer;

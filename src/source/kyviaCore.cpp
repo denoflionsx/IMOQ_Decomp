@@ -308,11 +308,6 @@ kyviaCore::~kyviaCore()
     delete[] (kyviaGomora*)slaveCtrl[0];
 }
 
-static inline void StopMotion(ccBoss* boss, float rate)
-{
-    boss->SpdDown(0.0f, rate);
-}
-
 void kyviaCore::Action()
 {
     int KillFlg;
@@ -337,8 +332,8 @@ void kyviaCore::Action()
             ChangeAction(0, 0, 4);
         }
 
-#pragma stale_hascall(1)
-        StopMotion(this, 5.0f);
+#pragma stale_hascall(0, 1)
+        SpdDown(0.0f, 5.0f);
         break;
     case 3:
         CharHoldON(DiscPos, 5000, 5000);
@@ -353,8 +348,8 @@ void kyviaCore::Action()
                 ChangeAction(0, 1, 4);
             }
 
-#pragma stale_hascall(1)
-            StopMotion(this, 5.0f);
+#pragma stale_hascall(0, 1)
+            SpdDown(0.0f, 5.0f);
             break;
         }
         break;
@@ -402,7 +397,7 @@ void kyviaCore::Action()
             break;
         }
 
-        StopMotion(this, 5.0f);
+        SpdDown(0.0f, 5.0f);
         break;
     case 14:
         switch (actProccess) {

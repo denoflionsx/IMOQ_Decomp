@@ -41,12 +41,6 @@ int ccSkillRangeCheck(ccSkillParam* param, float dist);
 int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* param, int flag);
 ccEffect* effSkillStart(ccChar* tp, ccSkillParam* param, int item, int sw);
 
-static inline void RecoverHitSpeed(ccEnemy* enemy, float target)
-{
-#pragma stale_hascall(1)
-    ccSetDist(&enemy->hitSpd, target, 0.06f);
-}
-
 void ccEnemyInfluence(ccChar* p)
 {
     ccEnemy* ew = (ccEnemy*)p;
@@ -737,7 +731,8 @@ void ccEnemy::moveEnemy()
             }
         }
         else {
-            RecoverHitSpeed(this, 1.0f);
+#pragma stale_hascall(0, 1)
+            ccSetDist(&hitSpd, 1.0f, 0.06f);
         }
     }
 

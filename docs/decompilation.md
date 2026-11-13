@@ -1452,6 +1452,16 @@ two kinds alternate in link order (`system` needs the registers, `libcc3d` after
 must not have them), so one run in that order does not explain the split.
 `MWRECOMP_HELPER_ARGS_TRACE=1` prints the masks.
 
+The masks grow inside a unit too, so a function with double arithmetic ahead of the
+affected one would supply the state without a pragma, even if the link dropped it.
+Nothing found does: making each unit's inline helpers ordinary functions (310 tried)
+never reproduces a unit, and `water` and `world` need the state at their first
+function. Retail's compiler was not fresh at the start of a file either: the first
+function of `camera.cpp`, `particle.cpp`, `gamectrl.cpp` and `main.cpp` (a file of one
+function) carries the restore-sp record of a function compiled before it, and has
+none when the file is compiled alone. If a unit turns out to hold such a function,
+its pragma goes.
+
 ## Retail evidence
 
 The ELF contains DWARF 1, symbols, relocations, and `D:\usr\RpgUS\prog` paths.

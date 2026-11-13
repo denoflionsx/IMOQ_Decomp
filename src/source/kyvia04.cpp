@@ -40,12 +40,6 @@ static inline void SetForbid(short f, ccMenuCtrl* m)
     m->forbid = f;
 }
 
-static inline void StopBoss(ccBoss* boss)
-{
-#pragma stale_hascall(0, 1)
-    boss->SpdDown(0.0f, 5.0f);
-}
-
 static inline void SetCursolOff(short f, ccMenuCtrl* m)
 {
     m->cursolOff = f;
@@ -58,11 +52,6 @@ static inline void OpenBossMenu(ccMenuCtrl* m, int stream, int flag)
     m->openReqNum = 0x104A;
     m->mode = 0;
     m->firstTime = 1;
-}
-
-static inline void SetBossCamMode(ccBoss* b, int m)
-{
-    b->bossCam->SetMode(m, 0.0f, 0, 0);
 }
 
 static inline void SetDammyCam(kyviaCore* c, ccBossCam* cam)
@@ -502,14 +491,16 @@ void ccBossKyvia04::Action()
             }
         }
 
-        StopBoss(this);
+#pragma stale_hascall(0, 1)
+        SpdDown(0.0f, 5.0f);
         break;
     case 3:
         HandAtk();
         break;
     case 4:
         LightAtk();
-        StopBoss(this);
+#pragma stale_hascall(0, 1)
+        SpdDown(0.0f, 5.0f);
         break;
     case 5:
         MegidFlame();
@@ -1545,7 +1536,7 @@ int ccBossKyvia04::KyviaMagicalBallDamage(float* pos, int atkFlg)
     else if (atkFlg == 2) {
         KYVIATHIS->actProccess++;
         CORE_THIS->SetCoreState(7);
-        SetBossCamMode(KYVIATHIS, 4);
+        KYVIATHIS->bossCam->SetMode(4, 0.0f, 0, 0);
         return 1;
     }
 
@@ -2719,13 +2710,6 @@ void ccBossKyvia04::ThunderboltAtk()
     }
 }
 
-// FAKEMATCH: EntryFlash's default rectangle, zero first
-static inline void FullFlash(int t, int c, float x, float y)
-{
-#pragma stale_hascall(1)
-    scFadeDef->EntryFlash(t, c, x, y, 512.0f, 384.0f);
-}
-
 // Long flash, then the blast hits the party leader
 void ccBossKyvia04::BIGMegidFlame()
 {
@@ -2745,8 +2729,8 @@ void ccBossKyvia04::BIGMegidFlame()
     case 1:
         if (ccMenu->CheckMenuType() == -1) {
             actProccess++;
-#pragma stale_hascall(0, 0, 1)
-            FullFlash(50, 0x80FFFFFF, 0.0f, 0.0f);
+#pragma stale_hascall(0, 0, 1, 0, 1)
+            scFadeDef->EntryFlash(50, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             bossCam->SetMode(5, 0.0f, 0, 0);
             ClearVector(megidPos);
             ClearVector(megidView);

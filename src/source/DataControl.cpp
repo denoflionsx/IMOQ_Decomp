@@ -30,20 +30,10 @@ static char* STR_NOFLG_DETA = "No Data Flag\0";
 
 #include "source/namemsg.h"
 
-static inline void SetColorOf(ccSprite* s, int n)
-{
-    s->SetColor(n);
-}
-
 static inline void SetPosII(ccSprite* s, int x, int y)
 {
     s->dx = x;
     s->dy = y;
-}
-
-static inline void DispStr(ccKanji* k, char* str)
-{
-    k->Disp(str, -1, 1.0f, 1.0f);
 }
 
 void Data_Control::Main()
@@ -526,7 +516,7 @@ void Data_Control::InfoMessage(int pn, bool FLG)
                 break;
             }
 
-            DispStr(&m_KanjiInfo[n], ccKanjiStrSeparate(str, n));
+            m_KanjiInfo[n].Disp(ccKanjiStrSeparate(str, n), -1, 1.0f, 1.0f);
         }
     }
 
@@ -631,21 +621,21 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
             dec2sjis(no + 1, NO, 2, 2);
             sprintf(Str_Par, "%s%s  %s%s%s", STR_DATA, NO, "Vol.", VOLNUM, STR_CLEAR);
             for (n = 0; n < 4; n++) {
-                SetColorOf(&m_KanjiPar[n], 6);
+                m_KanjiPar[n].SetColor(6);
             }
         }
         else if (infoState->parodyFlag) {
             dec2sjis(no + 1, NO, 2, 2);
             sprintf(Str_Par, "%s%s\x81\x40\x81\x40%s", STR_DATA, NO, STR_PARODY);
             for (n = 0; n < 4; n++) {
-                SetColorOf(&m_KanjiPar[n], 18);
+                m_KanjiPar[n].SetColor(18);
             }
         }
         else {
             dec2sjis(no + 1, NO, 2, 2);
             sprintf(Str_Par, "%s%s", STR_DATA, NO);
             for (n = 0; n < 4; n++) {
-                SetColorOf(&m_KanjiPar[n], 7);
+                m_KanjiPar[n].SetColor(7);
             }
         }
     }
@@ -654,7 +644,7 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
         dec2sjis(no + 1, NO, 2, 2);
         sprintf(Str_Par, "%s%s  %s%s%s", STR_DATA, NO, "Vol.", VOLNUM, STR_CLEAR);
         for (n = 0; n < 4; n++) {
-            SetColorOf(&m_KanjiPar[n], 6);
+            m_KanjiPar[n].SetColor(6);
         }
     }
     else {
@@ -680,7 +670,7 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
     }
     else {
         for (n = 0; n < 4; n++) {
-            SetColorOf(&m_KanjiPar[n], 7);
+            m_KanjiPar[n].SetColor(7);
         }
 
         SetPosII(&m_KanjiPar[0], Par_X, Par_Y + m_hi);

@@ -611,11 +611,6 @@ void ccThEffectStrDelete(void*)
     delete effcStr;
 }
 
-static inline void SetLayerFrame(ccLayer* l, float sx, float sy)
-{
-    l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, sx, sy);
-}
-
 ccEffectCtrl::ccEffectCtrl(int sw)
 {
     int i;
@@ -691,7 +686,7 @@ ccEffectCtrl::ccEffectCtrl(int sw)
         }
 
         effSBL = new ccLayer(60, sysLayer.view);
-        SetLayerFrame(effSBL, 1.0f, 1.0f);
+        effSBL->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
     }
 
     ccpfSmoke1.param = &ccpffpSmoke1;

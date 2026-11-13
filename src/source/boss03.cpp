@@ -341,18 +341,6 @@ static inline void SetFrameTransparency(ccCoord* c, float t)
     }
 }
 
-static inline void WaveSpdDown(ccBoss03* b)
-{
-#pragma stale_hascall(0, 1)
-    b->SpdDown(0.0f, 5.0f);
-}
-
-static inline void DropSpdUp(ccBoss03* b)
-{
-#pragma stale_hascall(0, 1)
-    b->SpdUp(10.0f, 10.0f);
-}
-
 static inline void NotifyLeafExit(ccBoss03* m)
 {
     if (!m->CheckEpitaph()) {
@@ -1891,12 +1879,14 @@ void ccBoss03::OnThinkWave()
         break;
     }
 
-    WaveSpdDown(this);
+#pragma stale_hascall(0, 1)
+    SpdDown(0.0f, 5.0f);
 }
 
 void ccBoss03::OnThinkLeafDrop()
 {
-    DropSpdUp(this);
+#pragma stale_hascall(0, 1)
+    SpdUp(10.0f, 10.0f);
     m_bDropping = 1;
     ccSetDirc(&dirc[2], moveDirc, 0x100);
     if (stop || condition.hold) {

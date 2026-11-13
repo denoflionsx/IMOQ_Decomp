@@ -49,12 +49,6 @@ static LIGHT_INFO eventarea05Light[1] = {
     { 0, "LGT_se2_6lig1" },
 };
 
-inline void SetAreaFog(unsigned int color)
-{
-#pragma stale_hascall(0, 1)
-    cc3d->SetFog(9000.0f, 14000.0f, 0.0f, 70.0f, color);
-}
-
 EVENTAREA05::EVENTAREA05()
 {
     int i;
@@ -98,7 +92,8 @@ EVENTAREA05::EVENTAREA05()
     g = 0xB9;
     b = 0xC8;
     unsigned int fogcolor = r | (g << 8) | (b << 16);
-    SetAreaFog(fogcolor);
+#pragma stale_hascall(0, 1)
+    cc3d->SetFog(9000.0f, 14000.0f, 0.0f, 70.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;

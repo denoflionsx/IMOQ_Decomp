@@ -557,12 +557,6 @@ public:
     }
 }; /* size 0xC */
 
-static inline void SetSceneFog(ccStream* ccs)
-{
-#pragma stale_hascall(0, 1)
-    ccs->drawEnv->SetFog(200.0f, 7000.0f, 0x141E00);
-}
-
 static inline void DisableSceneFog(ccStream* ccs, char** names)
 {
     int i;
@@ -2439,7 +2433,8 @@ static void Func_str0090(ccTscb* tscb)
     fd = ectrl->fd;
     bs = ectrl->bs;
     br = ectrl->br;
-    SetSceneFog(ccs);
+#pragma stale_hascall(0, 1)
+    ccs->drawEnv->SetFog(200.0f, 7000.0f, 0x141E00);
     while (tscb->param[1] == 0 && (ccs->state & 0x40)) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
@@ -2612,7 +2607,8 @@ static void Func_str0110(ccTscb* tscb)
     fd = ectrl->fd;
     bs = ectrl->bs;
     br = ectrl->br;
-    SetSceneFog(ccs);
+#pragma stale_hascall(0, 1)
+    ccs->drawEnv->SetFog(200.0f, 7000.0f, 0x141E00);
     while (!tscb->param[1] && (ccs->state & 0x40)) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {

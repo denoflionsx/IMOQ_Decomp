@@ -37,18 +37,6 @@ static inline void StopMotion(ccBoss* boss, float rate)
     boss->SpdDown(0.0f, rate);
 }
 
-static inline void StopBoss(ccBoss* boss)
-{
-#pragma stale_hascall(0, 1)
-    boss->SpdDown(0.0f, 5.0f);
-}
-
-static inline void SetCamRotXLimit(ccBoss* b)
-{
-#pragma stale_hascall(1)
-    b->bossCam->SetRotXLimit(0.6f);
-}
-
 class ccAnm;
 class ccBufferSampling;
 class ccClump;
@@ -255,7 +243,8 @@ ccBossKyvia02::ccBossKyvia02(int kLv)
     InitBossCamera(450.0f, 1050.0f);
     CamRotX = 0.26f;
     bossCam->Xrot = CamRotX;
-    SetCamRotXLimit(this);
+#pragma stale_hascall(1)
+    bossCam->SetRotXLimit(0.6f);
     bossCam->SetZrotControlFlag(1);
     anmw = new ccAnm;
     anmw->SetAnm(ccsc, "ANM_ex0batc0", 0);
@@ -407,18 +396,21 @@ void ccBossKyvia02::Action()
             }
         }
 
-        StopBoss(this);
+#pragma stale_hascall(0, 1)
+        SpdDown(0.0f, 5.0f);
         break;
     case 3:
         HandAtk();
         break;
     case 4:
         LightAtk();
-        StopBoss(this);
+#pragma stale_hascall(0, 1)
+        SpdDown(0.0f, 5.0f);
         break;
     case 5:
         MegidFlame();
-        StopBoss(this);
+#pragma stale_hascall(0, 1)
+        SpdDown(0.0f, 5.0f);
         break;
     case 6:
         ThunderboltAtk();

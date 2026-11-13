@@ -392,48 +392,6 @@ inline void SetWorldPos(ccCoord* c, float* p)
     c->matCalcSW = 1;
 }
 
-// FAKEMATCH: arena
-inline void FlashIn()
-{
-
-    scFadeDef->EntryFlash2(30, 30, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
-}
-
-inline void HoldDist(ccGimEtc* g)
-{
-
-#pragma stale_hascall(0, 0, 1)
-    ccSetDist(&g->pos[2], 150.0f, 0.1f);
-}
-
-inline void FlashOut()
-{
-
-#pragma stale_hascall(0, 0, 1, 0, 1)
-    scFadeDef->EntryFlash(10, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
-}
-
-inline void DustRing(float* p)
-{
-
-#pragma stale_hascall(0, 1)
-    ccEnemyEffDustRing(p, 3.0f, 30.0f, 4, 35, 110);
-}
-
-inline void LowerWindow(ccGimEtc* g)
-{
-
-#pragma stale_hascall(0, 1)
-    ccSetDist(&g->windowOfs, 0.0f, 0.01f);
-}
-
-inline void RaiseWindow(ccGimEtc* g)
-{
-
-#pragma stale_hascall(0, 1)
-    ccSetDist(&g->windowOfs, 150.0f, 0.04f);
-}
-
 unsigned char ccGimEtc::ctrlFountain()
 {
     int i;
@@ -459,7 +417,7 @@ unsigned char ccGimEtc::ctrlFountain()
             ccSeOn(0xD9);
             break;
         case 10:
-            FlashIn();
+            scFadeDef->EntryFlash2(30, 30, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             break;
         case 60:
             actNum++;
@@ -521,7 +479,8 @@ unsigned char ccGimEtc::ctrlFountain()
             springDec = springCnt / 60.0f;
         }
 
-        HoldDist(this);
+#pragma stale_hascall(0, 0, 1)
+        ccSetDist(&pos[2], 150.0f, 0.1f);
         ccSetDirc(&dirc[2], plDirc, 0x80);
         if (CheckStruck()) {
             actNum++;
@@ -622,7 +581,8 @@ unsigned char ccGimEtc::ctrlFountain()
             ccSeOn(0xD7);
             break;
         case 90:
-            FlashOut();
+#pragma stale_hascall(0, 0, 1, 0, 1)
+            scFadeDef->EntryFlash(10, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             actNum++;
             actCnt = 0;
             break;
@@ -660,15 +620,18 @@ unsigned char ccGimEtc::ctrlFountain()
         expPos[0] += expSpd[0];
         expPos[1] += expSpd[1];
         expPos[2] = -50.0f;
-        DustRing(expPos);
+#pragma stale_hascall(0, 1)
+        ccEnemyEffDustRing(expPos, 3.0f, 30.0f, 4, 35, 110);
     }
 
     sceVu0CopyVector(vpos, pos);
     if (actNum < 3 || actNum > 10) {
-        LowerWindow(this);
+#pragma stale_hascall(0, 1)
+        ccSetDist(&windowOfs, 0.0f, 0.01f);
     }
     else {
-        RaiseWindow(this);
+#pragma stale_hascall(0, 1)
+        ccSetDist(&windowOfs, 150.0f, 0.04f);
     }
 
     vpos[2] += windowOfs;

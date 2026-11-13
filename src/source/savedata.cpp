@@ -31,11 +31,6 @@ static char* STR_PARODY = " Parody Mode";
 
 #include "source/namemsg.h"
 
-static inline void DispStr(ccKanji* k, char* str)
-{
-    k->Disp(str, -1, 1.0f, 1.0f);
-}
-
 static inline void SetFrameOf(float x, float y, float w, float h, float cx, float cy, float ax, float ay, ccLayer* l)
 {
     l->view->SetFrame(x, y, w, h, cx, cy, ax, ay);
@@ -896,7 +891,7 @@ void SaveData_control::InfoWindow(char* str, int pn)
                 break;
             }
 
-            DispStr(&infokanji[n], ccKanjiStrSeparate(str, n));
+            infokanji[n].Disp(ccKanjiStrSeparate(str, n), -1, 1.0f, 1.0f);
         }
     }
 

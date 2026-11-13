@@ -2049,11 +2049,6 @@ void ccBoss02::MagicSquare()
     }
 }
 
-inline void ResetBossCamera(ccBoss02* boss)
-{
-    boss->bossCam->SetMode(6, 0.0f, 0, 0);
-}
-
 int ccBoss02::MagicDamage(float*, int mode)
 {
     int flg;
@@ -2070,7 +2065,7 @@ int ccBoss02::MagicDamage(float*, int mode)
     if (THIS->Enyint == 60) {
         THIS->ChangeAction(0, 1, 4);
         THIS->UnlockPlayer();
-        ResetBossCamera(THIS);
+        THIS->bossCam->SetMode(6, 0.0f, 0, 0);
         flg = 1;
     }
     else {
@@ -2097,13 +2092,6 @@ void ccBoss02::EnemyAttack()
     }
 
     ChangeAction(5, 3, 4);
-}
-
-// FAKEMATCH: EntryFlash's default rectangle, zero first
-static inline void FlashRect(int time, int color, float x, float y, float h)
-{
-#pragma stale_hascall(1)
-    scFadeDef->EntryFlash(time, color, x, y, 512.0f, h);
 }
 
 void ccBoss02::AllAttack()
@@ -2156,8 +2144,8 @@ void ccBoss02::AllAttack()
         }
 
         if (actCount == 3) {
-#pragma stale_hascall(0, 0, 1)
-            FlashRect(30, 0x80FFFFFF, 0.0f, 0.0f, 384.0f);
+#pragma stale_hascall(0, 0, 1, 0, 1)
+            scFadeDef->EntryFlash(30, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
             EnyFlg = 0;
         }

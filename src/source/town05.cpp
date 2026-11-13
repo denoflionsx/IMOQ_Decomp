@@ -67,13 +67,6 @@ inline void SetMapFrame(ccLayer* l)
     l->view[0].SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
-inline void SetTownFog(unsigned int color)
-{
-
-#pragma stale_hascall(0, 1, 1, 1)
-    cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, color);
-}
-
 ROOTTOWN05::ROOTTOWN05()
 {
     int i;
@@ -106,7 +99,8 @@ ROOTTOWN05::ROOTTOWN05()
     g = 0xC0;
     b = 0xF0;
     fogcolor = r | (g << 8) | (b << 16);
-    SetTownFog(fogcolor);
+#pragma stale_hascall(0, 1, 1, 1)
+    cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;

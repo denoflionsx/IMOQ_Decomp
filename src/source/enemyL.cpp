@@ -784,16 +784,6 @@ void ccEnemyL::exclELW()
     }
 }
 
-inline void ApproachBreathHeight(float* height, float rate)
-{
-    ccSetDist(height, 300.0f, rate);
-}
-
-inline void ApproachGroundHeight(float* height, float rate)
-{
-    ccSetDist(height, 0.0f, rate);
-}
-
 void ccEnemyL::exclELD()
 {
     ccEnemyBrParam* bp;
@@ -801,12 +791,12 @@ void ccEnemyL::exclELD()
     if (dispSW) {
         if (actNum == 6 && atkNum == 4) {
             if (actCnt < 190) {
-#pragma stale_hascall(1)
-                ApproachBreathHeight(&yoffs, 0.04f);
+#pragma stale_hascall(0, 1)
+                ccSetDist(&yoffs, 300.0f, 0.04f);
             }
             else {
-#pragma stale_hascall(1)
-                ApproachGroundHeight(&yoffs, 0.1f);
+#pragma stale_hascall(0, 1)
+                ccSetDist(&yoffs, 0.0f, 0.1f);
             }
         }
         else {
@@ -905,11 +895,6 @@ inline void SetModelBlendType(ccModel* model, int type)
     }
 }
 
-inline void SetObjectBlendType(ccCoord* obj, int type)
-{
-    SetModelBlendType(((ccObj*)obj)->model, type);
-}
-
 inline int IsBlinkOn(int cnt, int blink)
 {
     return cnt % blink < blink / 2;
@@ -930,13 +915,13 @@ void ccEnemyL::animColor()
     llp = (ulong*)(lip + 1);
     switch (actNum) {
     default:
-        SetObjectBlendType(bobj0, 3);
-        SetObjectBlendType(bobj1, 3);
+        SetModelBlendType(((ccObj*)bobj0)->model, 3);
+        SetModelBlendType(((ccObj*)bobj1)->model, 3);
         break;
     case 8:
     case 9:
-        SetObjectBlendType(bobj0, 1);
-        SetObjectBlendType(bobj1, 1);
+        SetModelBlendType(((ccObj*)bobj0)->model, 1);
+        SetModelBlendType(((ccObj*)bobj1)->model, 1);
         break;
     case 6:
         if (actCnt == 0) {
@@ -945,13 +930,13 @@ void ccEnemyL::animColor()
 
         switch (attackType) {
         case 0:
-            SetObjectBlendType(bobj1, 1);
+            SetModelBlendType(((ccObj*)bobj1)->model, 1);
             break;
         case 1:
-            SetObjectBlendType(bobj1, 3);
+            SetModelBlendType(((ccObj*)bobj1)->model, 3);
             break;
         case 2:
-            SetObjectBlendType(bobj1, 2);
+            SetModelBlendType(((ccObj*)bobj1)->model, 2);
             break;
         case 3:
             *llp = ((ulong)0x40 << 32) | 0x61;

@@ -196,26 +196,6 @@ void ccEnemyF::think()
     defaultThink();
 }
 
-// FAKEMATCH: arena
-inline void FollowChase(ccEnemyF* e)
-{
-
-#pragma stale_hascall(0, 0, 1)
-    e->actFollow(e->targetDirc, 0.03f, e->maxSpd, 0.02f, 1.5f);
-}
-
-inline void FollowHome(ccEnemyF* e)
-{
-#pragma stale_hascall(0, 1, 1, 1)
-    e->actFollow(e->baseDirc, 0.01f, 0.6f * e->maxSpd, 0.06f, 0.0f);
-}
-
-inline void FollowWait(ccEnemyF* e)
-{
-#pragma stale_hascall(0, 0, 0, 1)
-    e->actFollow(e->targetDirc, 0.08f, 0.0f, 0.2f, 0.0f);
-}
-
 inline void FollowLunge(ccEnemyF* e)
 {
     // FAKEMATCH
@@ -224,12 +204,6 @@ inline void FollowLunge(ccEnemyF* e)
 
 #pragma stale_hascall(1, 0, 0, 1)
     e->actFollow(e->targetDirc, 0.125f, 40.0f, 0.1f, 0.0f);
-}
-
-inline void FollowTarget(ccEnemyF* e)
-{
-#pragma stale_hascall(0, 0, 1, 1)
-    e->actFollow(e->targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
 }
 
 void ccEnemyF::action()
@@ -266,7 +240,8 @@ void ccEnemyF::action()
         }
 
         if (targetFlag) {
-            FollowChase(this);
+#pragma stale_hascall(0, 0, 1)
+            actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
     case 1:
@@ -283,11 +258,13 @@ void ccEnemyF::action()
             anmNum = 7;
         }
 
-        FollowHome(this);
+#pragma stale_hascall(0, 1, 1, 1)
+        actFollow(baseDirc, 0.01f, 0.6f * maxSpd, 0.06f, 0.0f);
         break;
     case 5:
         if (targetFlag) {
-            FollowWait(this);
+#pragma stale_hascall(0, 0, 0, 1)
+            actFollow(targetDirc, 0.08f, 0.0f, 0.2f, 0.0f);
         }
         else {
             ccSetDist(&speed, 0.0f, 0.2f);
@@ -315,7 +292,8 @@ void ccEnemyF::action()
                 }
                 break;
             default:
-                FollowTarget(this);
+#pragma stale_hascall(0, 0, 1, 1)
+                actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 break;
             }
         }

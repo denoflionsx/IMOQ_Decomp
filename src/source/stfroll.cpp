@@ -327,11 +327,6 @@ static inline char* CcsName()
     return SR_CCS_NAME;
 }
 
-inline void SetFrameOf(float x, float y, float w, float h, float cx, float cy, float ax, float ay, ccLayer* l)
-{
-    l->SetFrame(x, y, w, h, cx, cy, ax, ay);
-}
-
 ccThStaffRollCtrl::ccThStaffRollCtrl()
 {
     int i;
@@ -343,7 +338,7 @@ ccThStaffRollCtrl::ccThStaffRollCtrl()
     srand(ccSys->count);
     lineTbl = m_lineTbl;
     m_layer = new ccLayer(0xC8, 0);
-    SetFrameOf(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f, m_layer);
+    m_layer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
     for (i = 0; i < 19; i++) {
         lineTbl->SetLayer(m_layer);
         lineTbl->m_setCtrl = this;

@@ -1346,12 +1346,6 @@ void ccBossEffLightningMissile::Spline()
     Pos[3] = 1.0f;
 }
 
-static inline void EnemyDust(float* p)
-{
-#pragma stale_hascall(0, 1)
-    ccEnemyEffDust(p, 10, 5.0f);
-}
-
 ccBossEffExplode::ccBossEffExplode(float* p)
 {
     ccStream* ccsc;
@@ -1378,7 +1372,8 @@ ccBossEffExplode::ccBossEffExplode(float* p)
     offset[2] += 50.0f;
     sceVu0CopyVector(gp2->pos, offset);
     startParticleGenerator(gp2);
-    EnemyDust(pos);
+#pragma stale_hascall(0, 1)
+    ccEnemyEffDust(pos, 10, 5.0f);
 }
 
 ccBossEffExplode::~ccBossEffExplode()
@@ -6973,11 +6968,6 @@ void ccBossEffLaserRain::Draw()
     }
 }
 
-static inline void SetExplodeScale(ccEffectElement* eff, float scale, float time)
-{
-    eff->SetScaleAnm(1.0f, scale, time);
-}
-
 void ccBossEffLaserRain::_LaserHit(LASER_T* p)
 {
     ccEffectElement* eff;
@@ -6986,8 +6976,8 @@ void ccBossEffLaserRain::_LaserHit(LASER_T* p)
 
     ClearVector(v);
     eff = effExplode3(p->ep, v, 1.0f, -1);
-#pragma stale_hascall(0, 1)
-    SetExplodeScale(eff, 4.0f, 15.0f);
+#pragma stale_hascall(0, 0, 1)
+    eff->SetScaleAnm(1.0f, 4.0f, 15.0f);
     if (m_actCount < 60) {
         ClearVector(r);
         r[1] = DEG2RAD(-0x4000);

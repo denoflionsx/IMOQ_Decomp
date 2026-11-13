@@ -127,19 +127,6 @@ EVENTAREA02::~EVENTAREA02()
     }
 }
 
-inline void SetBlock0Fog()
-{
-
-    cc3d->SetFog(250.0f, 7800.0f, 0.0f, 90.0f, 0x323232);
-}
-
-inline void SetBlock1Fog()
-{
-
-#pragma stale_hascall(1, 0, 1)
-    cc3d->SetFog(10000.0f, 15000.0f, 0.0f, 90.0f, 0x323232);
-}
-
 void EVENTAREA02::ChangeBlock(int block)
 {
     int i;
@@ -174,7 +161,7 @@ void EVENTAREA02::ChangeBlock(int block)
     delete revAnm;
     revAnm = 0;
     if (block == 0) {
-        SetBlock0Fog();
+        cc3d->SetFog(250.0f, 7800.0f, 0.0f, 90.0f, 0x323232);
         modelNum = 4;
         anmNum = 0;
         for (i = 0; i < modelNum; i++) {
@@ -228,7 +215,8 @@ void EVENTAREA02::ChangeBlock(int block)
         worldman->SetStartPos(dmy->pos);
     }
     else {
-        SetBlock1Fog();
+#pragma stale_hascall(1, 0, 1)
+        cc3d->SetFog(10000.0f, 15000.0f, 0.0f, 90.0f, 0x323232);
         modelNum = 7;
         anmNum = 1;
         for (i = 0; i < modelNum; i++) {

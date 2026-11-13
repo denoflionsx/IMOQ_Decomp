@@ -150,12 +150,6 @@ public:
 typedef char check_size_ccBoss08_b[sizeof(ccBoss08_b) == 0xFA5E0 ? 1 : -1];
 #endif
 
-static inline void StopBoss(ccBoss* boss)
-{
-#pragma stale_hascall(0, 1)
-    boss->SpdDown(0.0f, 5.0f);
-}
-
 static inline int CheckFadeOf(int id)
 {
     return scFadeDef->CheckFade(id);
@@ -1532,12 +1526,14 @@ void ccBoss08_b::OnThinkRandomDrive()
             ChangeAction(0, 1, 0);
         }
         else if (rnd < 0xF0) {
-            StopBoss(this);
+#pragma stale_hascall(0, 1)
+            SpdDown(0.0f, 5.0f);
             ChangeAction(4, 3, 4);
             actCount = 0;
         }
         else {
-            StopBoss(this);
+#pragma stale_hascall(0, 1)
+            SpdDown(0.0f, 5.0f);
             ChangeAction(5, 3, 4);
             actCount = 0;
         }
