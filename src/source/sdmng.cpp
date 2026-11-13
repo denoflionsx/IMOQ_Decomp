@@ -474,6 +474,7 @@ void ccSaveSys::MainProccess()
                     return;
                 }
             }
+
             memset(infoTemp, -1, sizeof(infoTemp));
             switch (proccess) {
             case 3:
@@ -613,6 +614,7 @@ void ccSaveSys::MainProccess()
                     unsigned char* sdc;
                     int im;
                     int i;
+
                     info = saveSys->GetInfo(fileNum);
                     sum0 = 0;
                     sdc = (unsigned char*)sd;
@@ -664,6 +666,7 @@ void ccSaveSys::MainProccess()
                     unsigned char* sdc;
                     int im;
                     int i;
+
                     info = saveSys->GetInfoPrev(fileNum);
                     sum0 = 0;
                     sdc = (unsigned char*)sd;
@@ -721,6 +724,7 @@ void ccSaveSys::MainProccess()
                 unsigned char* sdc;
                 int im;
                 int i;
+
                 proccess = 1;
                 if (game) {
                     game->gameCntStop = 1;
@@ -774,6 +778,7 @@ void ccSaveSys::MainProccess()
                 break;
             case 15: {
                 int mkdirres;
+
                 proccess = 1;
                 mkdirres = ccMc->MakeDir(port, 0);
                 if (mkdirres == 9 || mkdirres == 6) {
@@ -1700,6 +1705,7 @@ void ccSaveData::SetSpcItemTown()
             int dn;
             int vp;
             int vpn;
+
             il0 = itemList[i];
             il1 = spcDefaultItemList[i];
             spc = &spcParam[i];
@@ -1714,6 +1720,7 @@ void ccSaveData::SetSpcItemTown()
             if (mn - 20 > 0) {
                 for (dn = 0; mn - 20 > dn; dn++) {
                     int j;
+
                     vp = 9999999;
                     vpn = -1;
                     il = il0;
@@ -1721,6 +1728,7 @@ void ccSaveData::SetSpcItemTown()
                         if (il->category >= 0 && !(il->category == 10 && il->id >= 0 && il->id <= 5) && !(il->category == 10 && il->id >= 18 && il->id <= 23)
                             && !(il->category == 13 && il->id == 1) && !(i == 1 && il->category == 14 && il->id == 10)) {
                             int vpr;
+
                             vpr = ccGetItemPrice(il->category, il->id);
                             if (vp >= vpr) {
                                 vp = vpr;
@@ -1749,6 +1757,7 @@ void ccSaveData::SetSpcItemTown()
                 if (il1->category >= 0) {
                     int pr;
                     int n;
+
                     pr = 0;
                     n = GetItemNum(i, il1->category, il1->id);
                     if (n < il1->num) {
@@ -1774,6 +1783,7 @@ void ccSaveData::InitTradeItem()
         ccItemList* il;
         ccTradeList* tl;
         int j;
+
         il = spcTradeList[i - 1];
         tl = spcDefTradeList[i - 1];
         for (j = 0; j < 16; tl++, il++, j++) {
@@ -1785,6 +1795,7 @@ void ccSaveData::InitTradeItem()
         ccItemList* il;
         ccTradeList* tl;
         int j;
+
         il = npcTradeList[i];
         tl = npcDefTradeList[i];
         for (j = 0; j < 16; tl++, il++, j++) {
@@ -1794,6 +1805,7 @@ void ccSaveData::InitTradeItem()
 
     for (int i = 0; i < 24; i++) {
         int j;
+
         for (j = 0; j < 3; j++) {
             // Retail tests list 0 for all three
             if (tpcTradeList[i][0][0].category >= 0) {
@@ -1812,6 +1824,7 @@ void ccSaveData::SetTradeItemTown()
         ccItemList* il;
         ccTradeList* tl;
         int j;
+
         il = spcTradeList[i - 1];
         tl = spcDefTradeList[i - 1];
         for (j = 0; j < 16; tl++, il++, j++) {
@@ -1825,6 +1838,7 @@ void ccSaveData::SetTradeItemTown()
         ccItemList* il;
         ccTradeList* tl;
         int j;
+
         il = npcTradeList[i];
         tl = npcDefTradeList[i];
         for (j = 0; j < 15; tl++, il++, j++) {
@@ -1840,6 +1854,7 @@ void ccSaveData::SetTradeItemTown()
             short* fe;
             short* fe0;
             int j;
+
             ca = rand() % 10;
             id = 0;
             im = 0;
@@ -1928,6 +1943,7 @@ void ccSaveData::SetTradeItemTown()
                 if (im == 0) {
                     ccItemList* ilt;
                     int j;
+
                     im = 0;
                     ilt = npcTradeList[i];
                     for (j = 0; j < 15; ilt++, j++) {
@@ -2195,6 +2211,7 @@ void ccAddSkill(short* sl, int n)
 
     for (int i = 0; i < 20; i++) {
         int j;
+
         n = 304;
         ix = -1;
         for (j = 0; j < 20; j++) {
@@ -2265,6 +2282,7 @@ void ccSaveData::AddItem(int pid, int ca, int iid, int n)
 
         if (il1) {
             int in;
+
             il1->id = iid;
             il1->category = ca;
             in = il1->num + n;
@@ -2280,6 +2298,7 @@ void ccSaveData::AddItem(int pid, int ca, int iid, int n)
             ca = addItemCategoryTbl[c][0];
             for (int i = 0; i < 40; i++) {
                 int ix;
+
                 iid = addItemCategoryTbl[c][1];
                 ix = -1;
                 for (int j = 0; j < 40; j++) {
@@ -2437,6 +2456,7 @@ void ccSaveData::AddPlItem(int ca, int iid, int n)
         ca = addItemCategoryTbl[c][0];
         for (int i = 0; i < 99; i++) {
             int ix;
+
             iid = addItemCategoryTbl[c][1];
             ix = -1;
             for (int j = 0; j < 99; j++) {

@@ -691,6 +691,7 @@ void ccBoss08_b::PreDrawAnm()
         m_barriarAnmStatus = m_anmBarrier->AnimateForward();
         if (!m_barriarAnmStatus) {
             ccObj* obj = (ccObj*)anm->GetSubstAdrsF("OBJ_ex8body2", 0);
+
             SetFrameMatrix(m_anmBarrier, obj->lwMatrix);
             m_anmBarrier->localtp = setTransparency;
             m_anmBarrier->Draw();
@@ -702,6 +703,7 @@ void ccBoss08_b::PreDrawAnm()
 
     {
         ccObj* obj = (ccObj*)anm->GetSubstAdrsF("OBJ_ex8body2", 0);
+
         SetFrameMatrix(m_cmpBarrier, obj->lwMatrix);
         SetFrameTransparency(m_cmpBarrier, setTransparency);
         m_cmpBarrier->Draw(1.0f);

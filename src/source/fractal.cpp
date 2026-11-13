@@ -892,6 +892,7 @@ void FIREFLY2::Move()
         }
     }
 }
+
 void FIREFLY2::Draw()
 {
     int i;

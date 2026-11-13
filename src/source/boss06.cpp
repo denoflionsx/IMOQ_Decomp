@@ -284,6 +284,7 @@ ccBoss06::ccBoss06()
     SetBlendTypeAfterImage(0);
     SetPatternMode(0);
 }
+
 ccBoss06::~ccBoss06()
 {
     delete anm;
@@ -422,6 +423,7 @@ int ccBoss06::ExecPatternIndex(int* _patTbl, int _index)
 
     return index;
 }
+
 void ccBoss06::Main()
 {
     ccBoss::Main();
@@ -695,6 +697,7 @@ void ccBoss06::OnThinkChase()
 
     dirc[2] = moveDirc;
 }
+
 void ccBoss06::OnThinkSkill()
 {
     float vp[4];
@@ -760,6 +763,7 @@ void ccBoss06::OnThinkSkill()
         break;
     }
 }
+
 void ccBoss06::OnThinkEscape()
 {
     int cnt;
@@ -880,6 +884,7 @@ void ccBoss06::OnThinkTransfer()
 
     ccSetDirc(&dirc[2], targetDirc, 0x100);
 }
+
 void ccBoss06::OnThinkBackDash()
 {
     if (actCount++ == 0) {
@@ -948,6 +953,7 @@ void ccBoss06::OnThinkBackDash()
 
     dirc[2] = moveDirc;
 }
+
 void ccBoss06::OnThinkLightBall()
 {
     worldman->SetActiveLayer(3);
@@ -1114,6 +1120,7 @@ void ccBoss06::OnThinkLightBall()
 
     worldman->SetActiveLayer(0);
 }
+
 void ccBoss06::OnThinkWave()
 {
     unsigned int frameNow;
@@ -1178,6 +1185,7 @@ void ccBoss06::OnThinkWave()
         break;
     }
 }
+
 void ccBoss06::OnThinkCharm()
 {
     unsigned int col;
@@ -1260,6 +1268,7 @@ void ccBoss06::OnThinkCharm()
         break;
     }
 }
+
 void ccBoss06::OnThinkEyeLaser()
 {
     float eye[2][4];
@@ -1291,6 +1300,7 @@ void ccBoss06::OnThinkEyeLaser()
         break;
     }
 }
+
 void ccBoss06::OnThinkDead()
 {
     switch (actProccess) {
@@ -1398,6 +1408,7 @@ void ccBoss06::OnThinkEpitaphWave()
         break;
     }
 }
+
 void ccBoss06::OnThinkDataDrainAtk()
 {
     switch (actProccess) {
@@ -1428,6 +1439,7 @@ void ccBoss06::OnThinkDataDrainAtk()
         break;
     }
 }
+
 void ccBoss06::OnThinkMagic()
 {
     int cnt;

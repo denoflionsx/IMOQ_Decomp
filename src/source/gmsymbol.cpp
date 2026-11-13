@@ -27,6 +27,7 @@ inline void AddLight(ccLight* l)
 {
     cc3d->lightGrp.AddGrp(l);
 }
+
 inline void DelLight(ccLight* l)
 {
     cc3d->lightGrp.DelGrp(l);

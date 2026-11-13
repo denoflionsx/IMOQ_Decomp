@@ -802,6 +802,7 @@ void ccPlayer::AnimCtrl()
                 break;
             default: {
                 int mt = ccGetSkillParam(skillID)->type;
+
                 if (mt & 0x100) {
                     SetActNum(17);
                     goto activateSkill;
@@ -879,6 +880,7 @@ void ccPlayer::AnimCtrl()
                         float dist = DistanceToTarget(targetChar);
                         ccAI* a = ai;
                         bool inRange;
+
                         if (-1.0f == dist) {
                             inRange = a->distTg <= a->param->armsRange;
                         }

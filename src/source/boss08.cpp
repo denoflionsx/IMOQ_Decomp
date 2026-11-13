@@ -325,6 +325,7 @@ static void ccThBoss08Delete(void* bs)
 {
     delete (ccBoss08*)bs;
 }
+
 void ccThBoss08(ccTscb* tscb)
 {
     ccBoss08* bs;
@@ -352,6 +353,7 @@ void ccThBoss08(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
+
 ccBoss08::ccBoss08()
 {
     int i;
@@ -398,15 +400,18 @@ ccBoss08::ccBoss08()
         s++;
     }
 }
+
 ccBoss08::~ccBoss08()
 {
     delete anm;
 }
+
 void ccBoss08::Main()
 {
     ccBoss::Main();
     condition.hold = 0;
 }
+
 void ccBoss08::Slave()
 {
     ccBoss08Seed* s = m_seedTbl;
@@ -420,6 +425,7 @@ void ccBoss08::Slave()
         s++;
     }
 }
+
 void ccBoss08::Affect()
 {
     signed short hp;
@@ -494,6 +500,7 @@ void ccBoss08::Affect()
         }
     }
 }
+
 void ccBoss08::Think()
 {
     switch (actNum) {
@@ -533,6 +540,7 @@ void ccBoss08::Think()
         break;
     }
 }
+
 void ccBoss08::PreDrawAnm()
 {
     int blink;
@@ -610,6 +618,7 @@ void ccBoss08::PreDrawAnm()
     s[3] = 1.0f;
     anm->SetMatrix_PosRotZYXScale(p, dirc, s);
 }
+
 void ccBoss08::SendMessage(ccBoss08Seed* seedPtr, int msg)
 {
     ccBoss08Seed* s;
@@ -635,6 +644,7 @@ void ccBoss08::SendMessage(ccBoss08Seed* seedPtr, int msg)
         break;
     }
 }
+
 inline void ccBoss08::SetEntrySeedNum(int n)
 {
     m_entrySeedNum = n;
@@ -679,6 +689,7 @@ int ccBoss08::ExecPatternIndex(int* _patTbl, int _index)
 
     return index;
 }
+
 void ccBoss08::SetPatternMode(int mode)
 {
     int* tbl = 0;
@@ -693,6 +704,7 @@ void ccBoss08::SetPatternMode(int mode)
     m_patMode = mode;
     patIndex = ExecPatternIndex(tbl, 0);
 }
+
 void ccBoss08::OnMagicCamera(float* vp, float* d, float* offset, int id)
 {
     sceVu0FMATRIX mat;
@@ -722,6 +734,7 @@ void ccBoss08::OnMagicCamera(float* vp, float* d, float* offset, int id)
         bossCam->SetFreeCamPosView(cp, vp);
     }
 }
+
 void ccBoss08::OnThinkNeutral()
 {
     moveSpd = 0.0f;
@@ -750,15 +763,18 @@ void ccBoss08::OnThinkNeutral()
         ChangeNextPattern();
     }
 }
+
 void ccBoss08::ChangeNextPattern()
 {
     m_pauseCntDownFlag = 0;
     ccBoss::ChangeNextPattern();
 }
+
 void ccBoss08::OnThinkDmg()
 {
     ChangeAction(0, 0, 0);
 }
+
 static void _calcJumpPos(float* pos, ccJumpData* d)
 {
     float t;
@@ -784,6 +800,7 @@ static void _calcJumpPos(float* pos, ccJumpData* d)
     ccTransPosP2W(pos, pos);
     pos[3] = 1.0f;
 }
+
 void ccBoss08::WaveFuncCB(ccAnm* a, float* m)
 {
     float v[4];
@@ -799,6 +816,7 @@ void ccBoss08::WaveFuncCB(ccAnm* a, float* m)
         }
     }
 }
+
 void ccBoss08::OnThinkWave()
 {
     dirc[2] = moveDirc;
@@ -851,6 +869,7 @@ void ccBoss08::OnThinkWave()
         break;
     }
 }
+
 void ccBoss08::OnThinkEscape()
 {
     int cnt;
@@ -913,6 +932,7 @@ void ccBoss08::OnThinkEscape()
 
     dirc[2] = moveDirc;
 }
+
 void ccBoss08::OnThinkSeed()
 {
     ccParticleGenerator* gp;
@@ -944,6 +964,7 @@ void ccBoss08::OnThinkSeed()
         }
     }
 }
+
 void ccBoss08::OnThinkFlash()
 {
     sceVu0FVECTOR gp;
@@ -1021,6 +1042,7 @@ void ccBoss08::OnThinkFlash()
         break;
     }
 }
+
 void ccBoss08::OnThinkPollen()
 {
     sceVu0FVECTOR tpos;
@@ -1045,6 +1067,7 @@ void ccBoss08::OnThinkPollen()
         break;
     }
 }
+
 void ccBoss08::OnThinkBodyPress()
 {
     sceVu0FVECTOR tpos;
@@ -1095,6 +1118,7 @@ void ccBoss08::OnThinkBodyPress()
         break;
     }
 }
+
 static inline void DeleteFadeOf(int id)
 {
     scFadeDef->DeleteFade(id);
@@ -1273,6 +1297,7 @@ void ccBoss08::OnThinkMagic()
         break;
     }
 }
+
 void ccBoss08::_ChangeVibeType(int n)
 {
     m_vibeType = n;
@@ -1284,6 +1309,7 @@ void ccBoss08::_ChangeVibeType(int n)
         ChangeAction(3, 3, 4);
     }
 }
+
 void ccBoss08::_BeginBlink(int time, unsigned int color)
 {
     m_blinkCount = time;
@@ -1295,11 +1321,13 @@ void ccBoss08::_BeginBlink(int time, unsigned int color)
     m_blinkStatus = 1;
     m_blend = 0.0f;
 }
+
 void ccBoss08::_InitPress()
 {
     sceVu0CopyVector(m_prevPressPos, pos);
     m_splineTime = 0.0f;
 }
+
 ccBoss08Seed::ccBoss08Seed()
 {
     ENTRYAFTERIMAGE_T* eai;
@@ -1332,11 +1360,13 @@ ccBoss08Seed::ccBoss08Seed()
     eai->es[3] = 1.0f;
     eai->scaleTime = 30.0f;
 }
+
 ccBoss08Seed::~ccBoss08Seed()
 {
     delete anm;
     anm = 0;
 }
+
 void ccBoss08Seed::Affect()
 {
     signed short hp;
@@ -1395,6 +1425,7 @@ void ccBoss08Seed::Affect()
         }
     }
 }
+
 void ccBoss08Seed::Main()
 {
     int i;
@@ -1465,6 +1496,7 @@ void ccBoss08Seed::Main()
         condition.hold = 0;
     }
 }
+
 void ccBoss08Seed::PreDrawAnm()
 {
     sceVu0FVECTOR s;
@@ -1478,6 +1510,7 @@ void ccBoss08Seed::PreDrawAnm()
     anm->SetMatrix_PosRotZYXScale(p, dirc, s);
     anm->Draw();
 }
+
 void ccBoss08Seed::Think()
 {
     switch (actNum) {
@@ -1495,6 +1528,7 @@ void ccBoss08Seed::Think()
         break;
     }
 }
+
 void ccBoss08Seed::Order(int order)
 {
     ccBoss08* p = (ccBoss08*)master;
@@ -1546,6 +1580,7 @@ void ccBoss08Seed::Order(int order)
         break;
     }
 }
+
 void ccBoss08Seed::OnThinkFly()
 {
     int count;
@@ -1612,6 +1647,7 @@ void ccBoss08Seed::OnThinkFly()
     dirc[0] = DEG2RAD(m_rotSpeed[0] + RAD2DEG(dirc[0]));
     dirc[2] = DEG2RAD(m_rotSpeed[2] + RAD2DEG(dirc[2]));
 }
+
 void ccBoss08Seed::OnExit()
 {
     ccBoss::OnExit();
@@ -1625,6 +1661,7 @@ void ccBoss08Seed::OnExit()
 
     m_gpCharge = 0;
 }
+
 void ccBoss08Seed::OnThinkCountDown()
 {
     ccBoss08* boss = (ccBoss08*)master;
@@ -1665,6 +1702,7 @@ void ccBoss08Seed::OnThinkCountDown()
         }
     }
 }
+
 void ccBoss08Seed::OnThinkFire()
 {
     ccEffectElement* eff;
@@ -1699,6 +1737,7 @@ void ccBoss08Seed::OnThinkFire()
         break;
     }
 }
+
 void ccBoss08Seed::OnThinkDead()
 {
     float t;

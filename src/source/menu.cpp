@@ -257,6 +257,7 @@ static inline void SetSpeedValue(ccChar* c, float v)
 {
     c->condition.speedValue = v;
 }
+
 static inline void SetConditionNum(ccChar* c, int n)
 {
     c->conditionNum = n;
@@ -378,6 +379,7 @@ static inline void DispInfo2(char* m0, char* m1)
 {
     ccMsg->DispInfo(m0, m1, 0, 0);
 }
+
 static inline void ChangeInfo3(char* m0, char* m1, char* m2, int grp, int msgnum)
 {
     ccMsg->ChangeInfo(m0, m1, m2, 0, grp, msgnum);
@@ -558,6 +560,7 @@ static inline void SetLayer(ccSprite* s, ccLayer* l)
 {
     s->layer = l;
 }
+
 static inline void SetLayer(ccScFade* f, ccLayer* l)
 {
     f->layer = l;
@@ -567,6 +570,7 @@ static inline void SetAlphaBlendType(ccSprite* s, int t)
 {
     s->alphaBlendType = t;
 }
+
 static inline void SetUV(ccSprite* s, int u, int v)
 {
     s->su = u;
@@ -988,6 +992,7 @@ static void ccThMenuDelete(void* m)
     delete (ccMenuCtrl*)m;
     ccMenu = 0;
 }
+
 static void ccThMenuDeleteInstant(void* m)
 {
     ccMenuCtrl* mc;
@@ -1004,6 +1009,7 @@ static inline void SetChatTex(ccChatMsg* c, ccSprite* s)
 {
     c->window->CopyTex(s);
 }
+
 ccMenuCtrl::ccMenuCtrl()
 {
     for (int i = 0; i < 3; i++) {
@@ -1167,6 +1173,7 @@ ccMenuCtrl::ccMenuCtrl()
     ccMsg->layer = menuLayer;
     InitMenuList();
 }
+
 ccMenuCtrl::~ccMenuCtrl()
 {
     ccDamUprStr::ResetAll();
@@ -1204,6 +1211,7 @@ ccMenuCtrl::~ccMenuCtrl()
     delete menuWin;
     delete menuLayer;
 }
+
 void ccMenuCtrl::InitMenuList()
 {
     int i;
@@ -2704,6 +2712,7 @@ void ccMenuCtrl::Disp()
     menuNoiz->Draw();
     font = fontDef;
 }
+
 void ccMenuCtrl::SetPanelBure(int id, short bure)
 {
     if (id >= 0 && id < 3) {
@@ -2842,6 +2851,7 @@ void ccMenuCtrl::ExceptionDisp()
         break;
     }
 }
+
 static inline void GetCondition(ccChar* c, ccCondition*& out)
 {
     ccCondition* p;
@@ -3565,6 +3575,7 @@ void ccMenuCtrl::BeffDisp(float x, float y, ccBattleEffect* cono, ccBattleEffect
 
     settingKanji[5]->Extract(str);
 }
+
 void ccMenuCtrl::StillOff()
 {
     still = 0;
@@ -3581,6 +3592,7 @@ void ccMenuCtrl::StillOn()
     OnFlip(&ccSys->stillLayer);
     OnFlip(game->layer);
 }
+
 void ccMenuCtrl::OpenMenu(int t)
 {
     openReqNum = -1;
@@ -3624,6 +3636,7 @@ void ccMenuCtrl::OpenMenuNWD(int t)
     menuWindow->InitCursol(0);
     menuWindowPr->InitCursol(0);
 }
+
 void ccMenuCtrl::CloseMenu()
 {
     menuNext = -1;
@@ -3642,6 +3655,7 @@ void ccMenuCtrl::CloseMenu()
 
     firstTime = 0;
 }
+
 void ccMenuCtrl::CloseMenuDisp()
 {
     menuStatus = 3;
@@ -3689,6 +3703,7 @@ void ccMenuCtrl::ChangeMenu()
     menuWindow->InitCursol(1);
     menuWindowPr->InitCursol(1);
 }
+
 void ccMenuCtrl::ChangeMenu(int m)
 {
     menuNext = m;
@@ -3983,6 +3998,7 @@ int ccMenuCtrl::SelectXY(int x0, int x1, int y0, int y1, int lim, int xs, int ys
 
     return ret;
 }
+
 void ccMenuCtrl::SetMenuFace(int code)
 {
     int num;
@@ -4664,6 +4680,7 @@ void ccMenuCtrl::AddSpcItemSub(ccChar* spc, int ca, int id, int num)
 
     saveData->AddItem(sid, ca, id, num);
 }
+
 static inline void ApplyMenuChange(ccMenuCtrl* mc)
 {
     if (!mc->menuStatus) {
@@ -5132,6 +5149,7 @@ void ccMenuCtrl::SystemMenu()
         }
     }
 }
+
 static inline int PartyNum(ccParty* p)
 {
     return p->num;
@@ -6888,6 +6906,7 @@ void ccMenuCtrl::ItemMenu()
         break;
     }
 }
+
 static inline int ItemCode(int category, int id)
 {
     return (category << 16) + (id & 0xFFFF);
@@ -7415,6 +7434,7 @@ void ccMenuCtrl::ImportantItemMenu()
         break;
     }
 }
+
 void ccMenuCtrl::ImportantItemMenuDisp()
 {
     ccMenuList* ml;
@@ -7756,6 +7776,7 @@ void ccMenuCtrl::ThrowItemMenu()
         break;
     }
 }
+
 void ccMenuCtrl::ThrowItemMenuDisp()
 {
     ccMenuList* ml;
@@ -7784,6 +7805,7 @@ void ccMenuCtrl::ThrowItemMenuDisp()
         font->MakeNum(0, 2, waitCount);
     }
 }
+
 static inline float& WidthOf(ccCharBaseParam* base)
 {
     return base->width;
@@ -8195,6 +8217,7 @@ static inline void DrainRoll(int& erosion)
 
     erosion = r + erosion / 2;
 }
+
 static inline int HalfUp(int v)
 {
     return (v + 1) / 2;
@@ -9145,6 +9168,7 @@ void ccMenuCtrl::DataDrainMenu()
         break;
     }
 }
+
 void ccMenuCtrl::DataDrainSubMenu()
 {
     if (drainItemCnt) {
@@ -9856,6 +9880,7 @@ void ccMenuCtrl::StatusMenuDisp()
 
     menuWindow->DispSelectCursol(x, y, n1, ml->sy + ml->sx * 10, alpha, 3);
 }
+
 static inline void SetThreadParam(ccTscb* t, int n, int v)
 {
     t->param[n] = v;
@@ -10363,6 +10388,7 @@ void ccMenuCtrl::EquipmentMenu()
         SetMsgPos(ccMsg, 39.0f, 334.0f);
     }
 }
+
 void ccMenuCtrl::EquipmentMenuDisp()
 {
     ccMenuList* ml;
@@ -10973,6 +10999,7 @@ void ccMenuCtrl::EquipStatusMenu()
         break;
     }
 }
+
 void ccMenuCtrl::EquipStatusMenuDisp()
 {
     ccMenuList* ml;
@@ -11069,6 +11096,7 @@ void ccMenuCtrl::EquipStatusMenuDisp()
 
     menuWindow->DispSelectCursol(x, y, n0, ml->sy + ml->sx * 10, alpha, 3);
 }
+
 void ccMenuCtrl::PartyMenu()
 {
     ccMenuList* ml;
@@ -11382,6 +11410,7 @@ void ccMenuCtrl::PartyInMenu()
         break;
     }
 }
+
 void ccMenuCtrl::PartyInMenuDisp()
 {
     ccMenuList* ml;
@@ -11432,6 +11461,7 @@ void ccMenuCtrl::PartyInMenuDisp()
     y = 192;
     LevelDisp(x, y, faceNum, 1);
 }
+
 static void ccThPartyAdd(ccTscb* tscb)
 {
     int id;
@@ -11446,6 +11476,7 @@ static void ccThPartyAdd(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
+
 void ccMenuCtrl::PartyOutMenu()
 {
     ccMenuList* ml;
@@ -11591,6 +11622,7 @@ void ccMenuCtrl::PartyOutMenu()
         break;
     }
 }
+
 void ccMenuCtrl::PartyDisbandMenu()
 {
     ccMenuList* ml;
@@ -11747,6 +11779,7 @@ void ccMenuCtrl::GateoutMenu()
         break;
     }
 }
+
 void ccMenuCtrl::LogoutMenu()
 {
     ccMenuList* ml;
@@ -11861,6 +11894,7 @@ void ccMenuCtrl::ControllerMenu()
         break;
     }
 }
+
 static void ccThControllerMenu(ccTscb* tscb)
 {
     tscb->mask |= 2;
@@ -11871,6 +11905,7 @@ static void ccThControllerMenu(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
+
 void ccMenuCtrl::ControllerMenuDisp()
 {
     ccMenuList* ml = &menuList[menu];
@@ -12190,6 +12225,7 @@ void ccMenuCtrl::ControllerMenuDisp()
         break;
     }
 }
+
 void ccMenuCtrl::VibrationMenu()
 {
     ccMenuList* ml;
@@ -12238,6 +12274,7 @@ void ccMenuCtrl::VibrationMenu()
         break;
     }
 }
+
 void ccMenuCtrl::VibrationMenuDisp()
 {
     ccMenuList* ml;
@@ -12304,6 +12341,7 @@ void ccMenuCtrl::ScreenMenu()
         break;
     }
 }
+
 void ccMenuCtrl::ScreenMenuDisp()
 {
     ccMenuList* ml = &menuList[menu];
@@ -12474,6 +12512,7 @@ void ccMenuCtrl::SoundMenu()
         break;
     }
 }
+
 void ccMenuCtrl::SoundMenuDisp()
 {
     ccMenuList* ml;
@@ -12615,6 +12654,7 @@ void ccMenuCtrl::ResetMenu()
         break;
     }
 }
+
 void ccMenuCtrl::DataDrainDemoMenu()
 {
     ccMenuList* ml;
@@ -12664,6 +12704,7 @@ void ccMenuCtrl::DataDrainDemoMenu()
         break;
     }
 }
+
 void ccMenuCtrl::DataDrainDemoMenuDisp()
 {
     ccMenuList* ml;
@@ -12753,6 +12794,7 @@ void ccMenuCtrl::VoiceMenu()
         break;
     }
 }
+
 void ccMenuCtrl::VoiceMenuDisp()
 {
     ccMenuList* ml;
@@ -12790,6 +12832,7 @@ void ccMenuCtrl::VoiceMenuDisp()
         menuKanji->MakePacket(i, 1);
     }
 }
+
 void ccMenuCtrl::StrwinMenu()
 {
     ccMenuList* ml;
@@ -12837,6 +12880,7 @@ void ccMenuCtrl::StrwinMenu()
         break;
     }
 }
+
 void ccMenuCtrl::StrwinMenuDisp()
 {
     ccMenuList* ml;
@@ -13099,6 +13143,7 @@ void ccMenuCtrl::NpcMenu()
         break;
     }
 }
+
 void ccMenuCtrl::VenderMenu()
 {
     ccMenuList* ml;
@@ -13171,6 +13216,7 @@ void ccMenuCtrl::VenderMenu()
         break;
     }
 }
+
 void ccMenuCtrl::RecorderMenu()
 {
     ccMenuList* ml;
@@ -13242,6 +13288,7 @@ void ccMenuCtrl::RecorderMenu()
         break;
     }
 }
+
 void ccMenuCtrl::FairyshopMenu()
 {
     ccMenuList* ml;
@@ -14025,6 +14072,7 @@ void ccMenuCtrl::ItemStatusMenu()
         break;
     }
 }
+
 void ccMenuCtrl::ItemStatusMenuDisp()
 {
     int y;
@@ -14101,6 +14149,7 @@ void ccMenuCtrl::ItemBoxMenu()
         break;
     }
 }
+
 void ccMenuCtrl::TrapBoxMenu()
 {
     ccEntryParam* ent;
@@ -14343,6 +14392,7 @@ void ccMenuCtrl::ItemObjMenu()
         break;
     }
 }
+
 void ccMenuCtrl::TrapObjMenu()
 {
     ccEntryParam* ent;
@@ -14725,6 +14775,7 @@ void ccMenuCtrl::FountainMenu2()
         break;
     }
 }
+
 static inline char* PlName()
 {
     return saveData->plName;
@@ -17037,6 +17088,7 @@ void ccMenuCtrl::TradeSubMenu()
                 proccess = 40;
                 break;
             }
+
             if (drainItem[1] >= 0) {
                 saveData->DelItem(0, drainItem[1] >> 16, drainItem[1] & 0xFFFF, temp[1]);
             }
@@ -18482,6 +18534,7 @@ void ccMenuCtrl::SellMenu()
         break;
     }
 }
+
 void ccMenuCtrl::SellMenuDisp()
 {
     ccMenuList* ml;
@@ -18840,6 +18893,7 @@ void ccMenuCtrl::BuyMenu()
         break;
     }
 }
+
 void ccMenuCtrl::BuyMenuDisp()
 {
     ccMenuList* ml;
@@ -19748,6 +19802,7 @@ void ccMenuCtrl::ItemDepositMenu()
         break;
     }
 }
+
 void ccMenuCtrl::ItemDepositMenuDisp()
 {
     ccMenuList* ml;
@@ -20379,6 +20434,7 @@ void ccMenuCtrl::GateMenu()
     m.str[3] = ccKanjiStrSeparate(str, 2);
     ccMsg->DispMsg(&m, 0);
 }
+
 static inline int ServerOf(ccGame* g)
 {
     return g->server;
@@ -20868,6 +20924,7 @@ void ccMenuCtrl::GtNewMenu()
                 || fn == 96 || fn == 97 || fn == 98 || fn == 99 || fn == 118 || fn == 119) {
                 saveData->SetGateRecord(ServerOf(game), temp[0] * 1000000 + temp[1] * 1000 + temp[2]);
             }
+
             AddAreaCount(saveData);
             worldman->SetGenerateCode(temp[0], temp[1], temp[2]);
         }
@@ -20929,6 +20986,7 @@ static int ccGetGtNewColor(int w0, int w1, int w2, int x0, int x1, int x2, int n
 
     return col[i];
 }
+
 static inline void SetKanjiType(ccKanji* k, int t)
 {
     k->kt = t;
@@ -21935,6 +21993,7 @@ void ccMenuCtrl::GtRecordMenu()
         break;
     }
 }
+
 void ccMenuCtrl::GtRecordMenuDisp()
 {
     ccMenuList* ml;
@@ -22823,6 +22882,7 @@ void ccMenuCtrl::GtHackMenu()
     }
     }
 }
+
 static void ccThGtHackMenu(ccTscb* tscb)
 {
     tscb->mask |= 2;
@@ -23142,6 +23202,7 @@ void ccMenuCtrl::PartyInMenuT()
         break;
     }
 }
+
 void ccMenuCtrl::GateMenuT()
 {
     ccMenuList* ml;
@@ -23642,6 +23703,7 @@ void ccMenuCtrl::SkillMenuT()
         break;
     }
 }
+
 void ccMenuCtrl::TargetMenuT()
 {
     ccMenuList* ml;
@@ -23903,6 +23965,7 @@ void ccMenuCtrl::ItemBoxMenuT()
         break;
     }
 }
+
 void ccMenuCtrl::TransFieldMenu()
 {
     switch (proccess) {
@@ -23930,10 +23993,12 @@ void ccMenuCtrl::TransFieldMenu()
         break;
     }
 }
+
 void ccOpenGameOverMenu()
 {
     game->ChangeRequest(1, 7);
 }
+
 void ccMenuCtrl::AreaInfoMenu()
 {
     switch (proccess) {
@@ -24009,6 +24074,7 @@ static char** ccCheckMenuFaceName(int num)
 
     return &menuFaceCcsList[num * 2];
 }
+
 static char** ccCheckMenuFaceNameParty(int n)
 {
     int id;
@@ -24066,6 +24132,7 @@ int ccGetNowMaxColor(int n, int m)
 
     return col;
 }
+
 static void ccThStrPartyDelete(void* t)
 {
     ccStrParty* wk;
@@ -24079,6 +24146,7 @@ static void ccThStrPartyDelete(void* t)
 
     delete wk;
 }
+
 static inline spointer ThreadParam(ccTscb* tscb, int index)
 {
     return tscb->param[index];

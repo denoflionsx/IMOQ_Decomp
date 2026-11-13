@@ -443,17 +443,20 @@ void ccThParticle(void* data)
         pcp->Main();
     }
 }
+
 void ccThParticleDelete(void*)
 {
     delete particleSystem;
     particleSystem = 0;
 }
+
 void ccThParticleStrDelete(void*)
 {
     delete particleSystemStr;
     particleSystemStr = 0;
     particleThreadStrFlag = 0;
 }
+
 void ccParticleHitMark(float* pos)
 {
     ccParticleGenerator* gp = new ccParticleGenerator(&particleGeneratorTbl[1], 0, 0, 0, 0);
@@ -461,6 +464,7 @@ void ccParticleHitMark(float* pos)
     sceVu0CopyVector(gp->pos, pos);
     ccParticleCtrlAddGenerator(gp);
 }
+
 void ccParticleHeal(ccChar* cp, int)
 {
     ccParticleGenerator* gp = new ccParticleGenerator(&particleGeneratorTbl[2], 0, 0, 0, 0);
@@ -470,6 +474,7 @@ void ccParticleHeal(ccChar* cp, int)
     gp->syncPos = p;
     ccParticleCtrlAddGenerator(gp);
 }
+
 void ccParticleCritical(ccChar* target)
 {
     ccParticleGenerator* gp;
@@ -530,6 +535,7 @@ void ccParticleDying(ccChar* target)
         eff->layer = effSBL;
     }
 }
+
 void ccParticleNoDamage(ccChar* target)
 {
     ccParticleGenerator* gp;
@@ -617,6 +623,7 @@ void ccParticleAttributeGuard(ccChar* target, ccChar* attacker)
         }
     }
 }
+
 void ccParticleExplode(float* pos, float* speed, float scale, int type)
 {
     ccParticle* pp;
@@ -965,6 +972,7 @@ ccParticleGenerator::ccParticleGenerator(ccParticleGeneratorParam* p, ccParticle
     sn = generatorSerialNum++;
     pTexMod = -1;
 }
+
 ccParticleGenerator::~ccParticleGenerator()
 {
     int i;
@@ -975,6 +983,7 @@ ccParticleGenerator::~ccParticleGenerator()
         }
     }
 }
+
 void* ccParticleGenerator::Generate()
 {
     int n;
@@ -1222,6 +1231,7 @@ void* ccParticleGenerator::Generate()
     pp->strFlag = strFlag;
     return pp;
 }
+
 void ccParticleGenerator::Main()
 {
     int a;
@@ -1302,12 +1312,14 @@ void ccParticleGenerator::Main()
         gAge++;
     }
 }
+
 void ccParticleGenerator::ParticleKill()
 {
     if (ccCheckParticleGenerator(this)) {
         killFlag = 2;
     }
 }
+
 void ccParticleGenerator::ParticleDelete()
 {
     if (ccCheckParticleGenerator(this)) {
@@ -1321,6 +1333,7 @@ static inline char ParticleStyle(int t)
 {
     return particleTbl[t].style;
 }
+
 static inline char ParticleAnm(int t)
 {
     return particleTbl[t].anm;
@@ -2141,10 +2154,12 @@ ccParticleCtrl::ccParticleCtrl(int n)
 {
     InitParticleCtrl(n);
 }
+
 ccParticleCtrl::~ccParticleCtrl()
 {
     FreeParticleCtrl();
 }
+
 void ccParticleCtrl::InitParticleCtrl(int sw)
 {
     int i;
@@ -2717,6 +2732,7 @@ ccConditionEffect::~ccConditionEffect()
         ep->endFlag = 1;
     }
 }
+
 static inline int ConditionNumOf(ccChar* c)
 {
     return c->conditionNum;
@@ -2737,6 +2753,7 @@ void killConditionEffect(ccConditionEffect* ep)
         delete ep;
     }
 }
+
 void deleteConditionEffect(ccConditionEffect* ep)
 {
     if (ep) {
@@ -2744,6 +2761,7 @@ void deleteConditionEffect(ccConditionEffect* ep)
         delete ep;
     }
 }
+
 void startParticleEffect(ccChar* cp, int num)
 {
     int i;
@@ -2822,6 +2840,7 @@ void startParticleGenerator(ccParticleGenerator* gp)
 {
     ccParticleCtrlAddGenerator(gp);
 }
+
 ccParticle* ccParticleSetup(int t, float* p, int life, int pat, ccParticleGenerator* gp)
 {
     ccParticle* pp = ccParticleCtrlGenerateParticle();
@@ -2836,10 +2855,12 @@ ccParticle* ccParticleSetup(int t, float* p, int life, int pat, ccParticleGenera
 
     return pp;
 }
+
 void* ccParticleAdrs(int t)
 {
     return particleCcsAdrs[t];
 }
+
 void ccParticleCtrlAddGenerator(ccParticleGenerator* gp)
 {
     if (particleThreadStrFlag) {
@@ -2849,6 +2870,7 @@ void ccParticleCtrlAddGenerator(ccParticleGenerator* gp)
         particleSystem->AddGenerator(gp);
     }
 }
+
 void ccParticleCtrlParticleCountUp()
 {
     if (particleThreadStrFlag) {
@@ -2858,6 +2880,7 @@ void ccParticleCtrlParticleCountUp()
         particleSystem->pNum++;
     }
 }
+
 ccParticle* ccParticleCtrlGenerateParticle()
 {
     if (particleThreadStrFlag) {
@@ -2866,6 +2889,7 @@ ccParticle* ccParticleCtrlGenerateParticle()
 
     return particleSystem->GenerateParticle();
 }
+
 int ccCheckParticleGenerator(ccParticleGenerator* gp)
 {
     if (particleSystem && particleSystem->SearchGenerator(gp)) {

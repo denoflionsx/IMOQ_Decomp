@@ -2480,6 +2480,7 @@ void ccSkill::TornadoSystem()
         }
         else if (count == START) {
             int sndcode[4] = { 59, 59, 60, 61 };
+
             ccSeOn3D(sndcode[level - 1], tPos);
             effSkillTornadeRingsPos(tPos, param->type & 0xFC, level);
             if (creator != 0 && (type == 0 || type == 2)) {
@@ -2869,6 +2870,7 @@ void ccSkill::UpheavalSystem()
         sceVu0FVECTOR pp;
         sceVu0FVECTOR rr;
         short pillarDegTbl[16] = { 0, -32768, 16384, -16384, 24576, -8192, 8192, -24576, -16384, 16384, 0, -32768, 8192, -24576, 24576, -8192 };
+
         switch (param->type & 0xFC) {
         case 4:
             p = s % 4 + 29;

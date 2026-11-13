@@ -142,6 +142,7 @@ public:
             }
         }
     }
+
     ~ROOMLIGHT();
 }; /* size 0x40 */
 typedef char check_size_ROOMLIGHT[sizeof(ROOMLIGHT) == 0x40 ? 1 : -1];

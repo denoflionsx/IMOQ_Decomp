@@ -866,6 +866,7 @@ void ccEnemyL::exclELD()
         }
     }
 }
+
 void ccEnemyL::animScale()
 {
     sceVu0FVECTOR scale0;
@@ -1158,6 +1159,7 @@ void ccEnemyL::animTexture()
         break;
     }
 }
+
 inline void SetLightPosition(ccOmniLight* light, float* pos)
 {
     sceVu0UnitMatrix(light->matrix);

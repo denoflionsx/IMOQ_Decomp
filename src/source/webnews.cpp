@@ -41,6 +41,7 @@ inline void ClearCtrl(ccSprite* s, int f)
 {
     s->ctrl &= ~f;
 }
+
 inline void SetColorOf(ccSprite* s, int n)
 {
     s->SetColor(n);
@@ -56,6 +57,7 @@ inline void SetScale(ccSprite* s, float w, float h)
     s->sx = w;
     s->sy = h;
 }
+
 inline void SetTexSize(ccSprite* s, int u, int v)
 {
     s->su = u;

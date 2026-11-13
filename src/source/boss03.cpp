@@ -412,6 +412,7 @@ static void ccThBoss03Delete(void* bs)
 {
     delete (ccBoss03*)bs;
 }
+
 void ccThBoss03(ccTscb* tscb)
 {
     ccBoss03* bs;
@@ -430,6 +431,7 @@ void ccThBoss03(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
+
 ccBoss03::ccBoss03()
 {
     ccBoss03Leaf* slv;
@@ -522,12 +524,14 @@ ccBoss03::ccBoss03()
     SetPatternTbl(boss03EpitaphActTbl);
     m_bReserveLeafDrop = 1;
 }
+
 ccBoss03::~ccBoss03()
 {
     delete anm;
     delete m_anmw;
     delete[] (ccBoss03Leaf*)slaveCtrl[0];
 }
+
 void ccBoss03::CalcCamera()
 {
     sceVu0FVECTOR v;
@@ -734,6 +738,7 @@ void ccBoss03::SetupLaserShock()
 
     m_shockIdx = 0;
 }
+
 void ccBoss03::Main()
 {
     int i;
@@ -761,6 +766,7 @@ void ccBoss03::Main()
         leaf++;
     }
 }
+
 inline ccChar* PersonOf(ccChar* c)
 {
     return c->affectPerson;
@@ -838,13 +844,16 @@ void ccBoss03::Affect()
         }
     }
 }
+
 int ccBoss03::CheckEpitaph()
 {
     return m_bEpitaph;
 }
+
 void ccBoss03::Action()
 {
 }
+
 void ccBoss03::Think()
 {
     switch (actNum) {
@@ -919,6 +928,7 @@ void ccBoss03::Think()
         break;
     }
 }
+
 void ccBoss03::Slave()
 {
     int i;
@@ -940,6 +950,7 @@ void ccBoss03::Slave()
         }
     }
 }
+
 int ccBoss03::ExecPatternIndex(int* tbl, int _index)
 {
     int index;
@@ -1016,6 +1027,7 @@ int ccBoss03::ExecPatternIndex(int* tbl, int _index)
 
     return index;
 }
+
 void ccBoss03::ChangeAction(short n, short forbid, int af)
 {
     int chg;
@@ -1204,6 +1216,7 @@ int ccBoss03::_GetLeafIndex(ccSubstSearchTbl* tbl)
 
     return -1;
 }
+
 void ccBoss03::OnFireEnd()
 {
     ccBoss03Leaf* leaf = (ccBoss03Leaf*)slaveCtrl[0];
@@ -1230,6 +1243,7 @@ void ccBoss03::OnFireEnd()
 
     bossBlur->SetAbgr(0x48808080);
 }
+
 void ccBoss03::PreDrawAnm()
 {
     switch (actNum) {
@@ -1301,6 +1315,7 @@ void ccBoss03::PreDrawAnm()
         }
     }
 }
+
 void ccBoss03::OnExitLeaf()
 {
     int i;
@@ -1328,6 +1343,7 @@ void ccBoss03::OnExitLeaf()
     ChangeAction(26, 3, 4);
     m_bNoLeaf = 0;
 }
+
 void ccBoss03::OnThinkNeutral()
 {
     moveSpd = 0.0f;
@@ -1438,6 +1454,7 @@ void ccBoss03::OnThinkNeutral()
     m_bReserveLeafDrop = 1;
     ChangeAction(20, 3, 4);
 }
+
 void ccBoss03::OnThinkEpitaph()
 {
     actCount++;
@@ -1468,6 +1485,7 @@ void ccBoss03::OnThinkEpitaph()
         ChangeNextPattern();
     }
 }
+
 void ccBoss03::OnThinkDataDrain()
 {
     ccBoss03Leaf* leaf;
@@ -1483,6 +1501,7 @@ void ccBoss03::OnThinkDataDrain()
         leaf++;
     }
 }
+
 inline void FadeOutOf(ccAnimateObject* a, float s)
 {
     a->SetFade(s, 0.5f, 15.0f);
@@ -1540,6 +1559,7 @@ void ccBoss03::OnThinkChase()
         break;
     }
 }
+
 void ccBoss03::OnThinkEpitaphWave()
 {
     int aws;
@@ -1578,6 +1598,7 @@ void ccBoss03::OnThinkEpitaphWave()
 
     WaveSpdDown(this);
 }
+
 void ccBoss03::OnThinkDataDrainAtk()
 {
     int pn;
@@ -1608,6 +1629,7 @@ void ccBoss03::OnThinkDataDrainAtk()
         break;
     }
 }
+
 void ccBoss03::OnThinkNeedle()
 {
     sceVu0FVECTOR p;
@@ -1662,6 +1684,7 @@ void ccBoss03::OnThinkNeedle()
         break;
     }
 }
+
 void ccBoss03::OnThinkDie()
 {
     switch (actProccess) {
@@ -1687,6 +1710,7 @@ void ccBoss03::OnThinkDie()
         break;
     }
 }
+
 void ccBoss03::OnThinkReturn()
 {
     SpdUp(10.0f, 10.0f);
@@ -1706,6 +1730,7 @@ void ccBoss03::OnThinkReturn()
 
     ccSetDirc(&dirc[2], moveDirc, 0x100);
 }
+
 void ccBoss03::OnThinkStop()
 {
     moveSpd = 0.0f;
@@ -1726,6 +1751,7 @@ void ccBoss03::OnThinkStop()
         m_stopCounter = 0;
     }
 }
+
 void ccBoss03::OnThinkWander()
 {
     SpdUp(10.0f, 10.0f);
@@ -1773,6 +1799,7 @@ void ccBoss03::OnThinkWander()
 next:
     ChangeNextPattern();
 }
+
 void ccBoss03::OnThinkDash()
 {
     sceVu0FVECTOR tpP;
@@ -1813,6 +1840,7 @@ void ccBoss03::OnThinkDash()
         break;
     }
 }
+
 void ccBoss03::OnThinkEscape()
 {
     int cnt = actCount++;
@@ -1871,6 +1899,7 @@ void ccBoss03::OnThinkEscape()
 
     dirc[2] = moveDirc;
 }
+
 void ccBoss03::OnThinkWave()
 {
     int aws;
@@ -1911,6 +1940,7 @@ void ccBoss03::OnThinkWave()
 
     WaveSpdDown(this);
 }
+
 void ccBoss03::OnThinkLeafDrop()
 {
     DropSpdUp(this);
@@ -1973,6 +2003,7 @@ void ccBoss03::OnThinkLeafDrop()
         }
     }
 }
+
 void ccBoss03::OnThinkLeafCountDown()
 {
     if (m_actCnt++ >= 0) {
@@ -1991,6 +2022,7 @@ void ccBoss03::OnThinkLeafCountDown()
         m_actCnt = 0;
     }
 }
+
 void ccBoss03::OnThinkLeafGrow()
 {
     moveSpd = 0.0f;
@@ -2031,9 +2063,11 @@ void ccBoss03::OnThinkLeafGrow()
         ChangeAction(0, 3, 4);
     }
 }
+
 void ccBoss03::OnThinkDmg0()
 {
 }
+
 void ccBoss03::OnThinkDestroyLeaf()
 {
     int i;
@@ -2059,6 +2093,7 @@ void ccBoss03::OnThinkDestroyLeaf()
         }
     }
 }
+
 void ccBoss03::OnThinkLaser()
 {
     switch (actProccess) {
@@ -2165,6 +2200,7 @@ void ccBoss03::OnThinkLaser()
         }
     }
 }
+
 void ccBoss03::OnThinkRise()
 {
     switch (actProccess) {
@@ -2224,6 +2260,7 @@ void ccBoss03::OnThinkRise()
         break;
     }
 }
+
 void ccBoss03::OnThinkFall()
 {
     switch (actProccess) {
@@ -2328,6 +2365,7 @@ ccBoss03Leaf::ccBoss03Leaf()
 
     InitAfterImage(anm, 0x100);
 }
+
 ccBoss03Leaf::~ccBoss03Leaf()
 {
     delete anm;
@@ -2335,6 +2373,7 @@ ccBoss03Leaf::~ccBoss03Leaf()
     delete m_cmpShock;
     delete clump;
 }
+
 void ccBoss03Leaf::Move()
 {
     float spd;
@@ -2359,6 +2398,7 @@ void ccBoss03Leaf::Move()
         }
     }
 }
+
 void ccBoss03Leaf::Main()
 {
     if (!exit) {
@@ -2389,6 +2429,7 @@ void ccBoss03Leaf::Main()
         Slave();
     }
 }
+
 void ccBoss03Leaf::PreDrawAnm()
 {
     switch (actNum) {
@@ -2421,6 +2462,7 @@ void ccBoss03Leaf::PreDrawAnm()
         break;
     }
 }
+
 void ccBoss03Leaf::Affect()
 {
     signed short hp;
@@ -2464,6 +2506,7 @@ void ccBoss03Leaf::Affect()
         }
     }
 }
+
 void ccBoss03Leaf::Think()
 {
     switch (actNum) {
@@ -2500,6 +2543,7 @@ void ccBoss03Leaf::Think()
         break;
     }
 }
+
 void ccBoss03Leaf::DeadEffect()
 {
     ccParticleGenerator* gp;
@@ -2523,6 +2567,7 @@ void ccBoss03Leaf::DeadEffect()
     p[2] += 50.0f;
     ccBossEffAutoSamonRingCreate(p, dirc, param, 0xC3);
 }
+
 void ccBoss03Leaf::OnThinkDie()
 {
     switch (actProccess) {
@@ -2548,6 +2593,7 @@ void ccBoss03Leaf::OnThinkDie()
         break;
     }
 }
+
 void ccBoss03Leaf::Init()
 {
     sceVu0FVECTOR vec;
@@ -2573,6 +2619,7 @@ void ccBoss03Leaf::Init()
     m_bDrop = 1;
     m_bExplode = 0;
 }
+
 void ccBoss03Leaf::OnThinkDrop()
 {
     float d;
@@ -2621,6 +2668,7 @@ void ccBoss03Leaf::OnThinkDrop()
         ccEntryCmnd(this);
     }
 }
+
 void ccBoss03Leaf::OnThinkFire()
 {
     if (anmStatus) {
@@ -2628,6 +2676,7 @@ void ccBoss03Leaf::OnThinkFire()
         ((ccBoss03*)master)->OnFireEnd();
     }
 }
+
 void ccBoss03Leaf::OnThinkCountDown()
 {
     ccBoss03* boss = (ccBoss03*)master;
@@ -2726,12 +2775,14 @@ void ccBoss03Leaf::OnThinkCountDown()
     sceVu0CopyVector(m_leafMarker.m_scale, scale);
     m_leafMarker.Draw();
 }
+
 void ccBoss03Leaf::OnThinkDestroy()
 {
     if (anmStatus) {
         OnExit();
     }
 }
+
 void ccBoss03Leaf::OnExit()
 {
     exit = 1;
@@ -2739,6 +2790,7 @@ void ccBoss03Leaf::OnExit()
     ccDeleteCmnd(this);
     m_bPrepareExplode = 0;
 }
+
 void ccBoss03Leaf::PrepareExplode()
 {
     sceVu0UnitMatrix(m_matScale);
@@ -2752,6 +2804,7 @@ void ccBoss03Leaf::PrepareExplode()
     m_leafMarker.SetForbid(1);
     ClearCondition();
 }
+
 void ccBoss03Leaf::Order(int n)
 {
     orderNum = n;
@@ -2823,6 +2876,7 @@ void ccBoss03Leaf::Order(int n)
         break;
     }
 }
+
 void ccBoss03Leaf::ChangeAction(short act, short forbid, int af)
 {
     ccBoss::ChangeAction(act, forbid, af);
@@ -2832,6 +2886,7 @@ void ccBoss03Leaf::ChangeAction(short act, short forbid, int af)
 
     anmStatus = 0;
 }
+
 int ccBoss03Leaf::CheckBlink()
 {
     if (m_blinkInterval-- <= 0) {
@@ -2842,11 +2897,13 @@ int ccBoss03Leaf::CheckBlink()
 
     return 0;
 }
+
 void ccBoss03Leaf::SetBlinkTime(unsigned int t)
 {
     m_blinkInterval = t;
     m_blinkBaseTime = t;
 }
+
 ccBoss03LeafExplode::ccBoss03LeafExplode()
 {
     ccStream* ccs = ccStream::GetCCSAdrs("xeffect");
@@ -2854,11 +2911,13 @@ ccBoss03LeafExplode::ccBoss03LeafExplode()
     m_eff = new ccEffObj((ccEffChunk*)ccs->GetChunkAdrsF("EFF_ex31exp2", 0));
     m_exp = new ccObj((ccObjChunk*)ccs->GetChunkAdrsF("OBJ_ex31exp1", 0), 0, 0);
 }
+
 ccBoss03LeafExplode::~ccBoss03LeafExplode()
 {
     delete m_eff;
     delete m_exp;
 }
+
 void ccBoss03LeafExplode::Init()
 {
     m_stEff.alpha = m_stEff.baseAlpha = 0.8f;
@@ -2869,6 +2928,7 @@ void ccBoss03LeafExplode::Init()
     m_stExp = m_stEff;
     m_stExp.alpha = 1.0f;
 }
+
 static inline void SetFramePos(ccCoord* c, float* p)
 {
     sceVu0UnitMatrix(c->matrix);
@@ -2934,11 +2994,13 @@ int ccBoss03LeafExplode::Draw()
 
     return 1;
 }
+
 void ccBoss03LeafExplode::SetMatrix_PosRotZYX(float* _pos, float* _rot)
 {
     sceVu0CopyVector(pos, _pos);
     sceVu0CopyVector(dirc, _rot);
 }
+
 ccBoss03LaserShock::ccBoss03LaserShock()
 {
     m_ccs = ccStream::GetCCSAdrs("xeffect");
@@ -2947,10 +3009,12 @@ ccBoss03LaserShock::ccBoss03LaserShock()
     transparency = 1.0f;
     eff = new ccEffObj((ccEffChunk*)m_ccs->GetChunkAdrsF("EFF_ex31les2", 0));
 }
+
 ccBoss03LaserShock::~ccBoss03LaserShock()
 {
     delete eff;
 }
+
 void ccBoss03LaserShock::Init(ccObj* o, ccObj* l, int idx)
 {
     m_index = idx;
@@ -2961,10 +3025,12 @@ void ccBoss03LaserShock::Init(ccObj* o, ccObj* l, int idx)
     m_bDraw = 0;
     m_actCount = 0;
 }
+
 void ccBoss03LaserShock::SetDirc(float* d)
 {
     sceVu0CopyVector(dirc, d);
 }
+
 float ccBoss03LaserShock::Draw()
 {
     int ret = 0;
@@ -3014,12 +3080,14 @@ float ccBoss03LaserShock::Draw()
     m_bDraw = ret;
     return ret;
 }
+
 ccLeafMark::ccLeafMark()
 {
     m_gpSmoke = 0;
     m_gpSmoke2 = 0;
     m_bInitAtOnce = 0;
 }
+
 ccLeafMark::~ccLeafMark()
 {
     if (m_gpSmoke && ccCheckParticleGenerator(m_gpSmoke)) {
@@ -3032,9 +3100,11 @@ ccLeafMark::~ccLeafMark()
         m_gpSmoke2->ParticleKill();
     }
 }
+
 void ccLeafMark::Draw()
 {
 }
+
 void ccLeafMark::InitAtOnce()
 {
     if (!m_bInitAtOnce) {

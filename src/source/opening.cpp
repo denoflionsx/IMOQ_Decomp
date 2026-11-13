@@ -144,6 +144,7 @@ int ccOpening_Control::Main()
     m_Mask = 0;
     return 0;
 }
+
 int ccOpening_Control::LogoMain()
 {
     static const char openingFile[12] = "opening.pss";
@@ -197,6 +198,7 @@ int ccOpening_Control::LogoMain()
 
     return 0;
 }
+
 void ccOpening_Control::MOVEcount()
 {
     switch (m_MainAct) {
@@ -216,6 +218,7 @@ void ccOpening_Control::MOVEcount()
         m_StartMode = 5;
     }
 }
+
 void ccOpening_Control::AllAnimate()
 {
     int n;
@@ -384,6 +387,7 @@ void ccOpening_Control::AllAnimate()
         m_A_ICO[n].SetMatrix_PosRotXYZ(m_ico_Dvec[n], m_Rot_ICO);
     }
 }
+
 void ccOpening_Control::AllTransparency()
 {
     switch (m_MainAct) {
@@ -532,6 +536,7 @@ void ccOpening_Control::AllTransparency()
         break;
     }
 }
+
 void ccOpening_Control::AllDraw()
 {
     ccLayer::active = &sysLayer;
@@ -627,6 +632,7 @@ void ccOpening_Control::AllDraw()
         break;
     }
 }
+
 void ccOpening_Control::ChangeMainAct(int mode)
 {
     switch (m_NowVol) {
@@ -684,6 +690,7 @@ void ccOpening_Control::ChangeMainAct(int mode)
 
     m_FlashFlg = 1;
 }
+
 void ccOpening_Control::SetVolCcs()
 {
     ccStream* ccsc;
@@ -705,6 +712,7 @@ void ccOpening_Control::SetVolCcs()
 
     SetStream(ccsc);
 }
+
 static inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, float cx, float cy, float sx, float sy)
 {
     l->view->SetFrame(x, y, w, h, cx, cy, sx, sy);
@@ -794,6 +802,7 @@ void ccOpening_Control::Init()
     ccSetColor(m_O_light->color, 0xFFFFFF, 1.0f);
     SetCoordPos(m_O_light, tepos);
 }
+
 void ccOpening_Control::Delete()
 {
     if (m_A_APP) {
@@ -847,11 +856,13 @@ void ccOpening_Control::Delete()
     DelLight(m_O_light);
     delete m_O_light;
 }
+
 ccOpening_Control::ccOpening_Control()
 {
     m_NowVol = volumeNum;
     Init();
 }
+
 ccOpening_Control::~ccOpening_Control()
 {
     Delete();
@@ -993,6 +1004,7 @@ int ccOpening_Control::PlayBootMemCard()
 
     return 0;
 }
+
 void ccOpening_Control::PlayNeutral()
 {
     switch (m_NutAct) {
@@ -1009,6 +1021,7 @@ void ccOpening_Control::PlayNeutral()
         break;
     }
 }
+
 void ccOpening_Control::PlayNewGame()
 {
     if (m_Ne_SW) {
@@ -1017,6 +1030,7 @@ void ccOpening_Control::PlayNewGame()
         m_StartMode = 2;
     }
 }
+
 void ccOpening_Control::PlayParodyGame()
 {
     if (m_Ne_SW) {
@@ -1027,6 +1041,7 @@ void ccOpening_Control::PlayParodyGame()
 
     SetParodyFlag(saveData);
 }
+
 void ccOpening_Control::PlayDataLoad()
 {
     int sw;
@@ -1075,6 +1090,7 @@ void ccOpening_Control::PlayDataLoad()
         break;
     }
 }
+
 void ccOpening_Control::PlayOption()
 {
     switch (m_OptAct) {
@@ -1108,6 +1124,7 @@ void ccOpening_Control::PlayOption()
         break;
     }
 }
+
 void ccOpening_Control::PlayNextData()
 {
     int sw;
@@ -1157,6 +1174,7 @@ void ccOpening_Control::PlayNextData()
         break;
     }
 }
+
 void ccOpening_Control::MoveCurNut()
 {
     int SW = 0;
@@ -1188,6 +1206,7 @@ void ccOpening_Control::MoveCurNut()
         ccSeOn(2);
     }
 }
+
 void ccOpening_Control::SwitchCur(int cur)
 {
     switch (m_NowVol) {
@@ -1249,12 +1268,14 @@ void ccOpening_Control::SwitchCur(int cur)
         break;
     }
 }
+
 void ccOpening_Control::EndDataLoad()
 {
     m_Transparency = m_Transparency_ico = 1.0f;
     m_Mask |= 2;
     m_StartMode = 3;
 }
+
 void ccOpening_Control::SetStream(ccStream* ccs)
 {
     m_ccsc = ccs;
@@ -1262,6 +1283,7 @@ void ccOpening_Control::SetStream(ccStream* ccs)
     m_Camera->AnimateForward();
     SetActiveView(*m_Camera->cam);
 }
+
 void ccOpening_Control::SetBootMemCard()
 {
     sceVu0FVECTOR Pos;
@@ -1311,6 +1333,7 @@ void ccOpening_Control::SetBootMemCard()
         m_A_BOOT->AnimateForward();
     }
 }
+
 void ccOpening_Control::SetNeutral()
 {
     char* TestChar[5];
@@ -1500,6 +1523,7 @@ void ccOpening_Control::SetNeutral()
         break;
     }
 }
+
 void ccOpening_Control::SetNewGame()
 {
     m_MainAct = 5;
@@ -1512,6 +1536,7 @@ void ccOpening_Control::SetNewGame()
         break;
     }
 }
+
 void ccOpening_Control::SetDataLoad()
 {
     char* TestChar[5];
@@ -1701,6 +1726,7 @@ void ccOpening_Control::SetDataLoad()
         SetCoordPos(&m_A_APP[n], m_app_Dvec[n]);
     }
 }
+
 void ccOpening_Control::SetOption(int mode)
 {
     char* TestChar[5];
@@ -1891,6 +1917,7 @@ void ccOpening_Control::SetOption(int mode)
         SetCoordPos(&m_A_APP[n], m_app_Dvec[n]);
     }
 }
+
 void ccOpening_Control::SetNextData(int mode)
 {
     char* TestChar[5];
@@ -2081,6 +2108,7 @@ void ccOpening_Control::SetNextData(int mode)
         SetCoordPos(&m_A_APP[n], m_app_Dvec[n]);
     }
 }
+
 void ccOpening_Control::SetParodyGame()
 {
     m_MainAct = 13;

@@ -43,10 +43,12 @@ inline void SetKanjiLayer(ccSprite* k, ccLayer* l)
 {
     k->layer = l;
 }
+
 inline void SetKanjiKt(ccKanji* k, short kt)
 {
     k->kt = kt;
 }
+
 inline void SetKanjiTransp(ccSprite* k, float t)
 {
     k->transp = t;
@@ -168,6 +170,7 @@ public:
     {
         return m_pageNum;
     }
+
     /* 0x13A8 */ int m_exit;
     /* 0x13AC */ float m_scale;
     /* 0x13B0 */ float m_rot;
@@ -223,6 +226,7 @@ static inline char* PlName()
 {
     return saveData->plName;
 }
+
 static inline char* PlRealName()
 {
     return saveData->plRealName;

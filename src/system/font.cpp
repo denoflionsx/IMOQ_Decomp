@@ -108,6 +108,7 @@ void fontInit()
     scFadeDef = new ccScFade;
     vLineSysInit(64);
 }
+
 void fontSetup()
 {
     fontTex = new ccSprite;
@@ -116,6 +117,7 @@ void fontSetup()
     fontSys->CopyTex(fontTex);
     fontDef->CopyTex(fontTex);
 }
+
 void fontSend(ccLayer* sl)
 {
     if (fontTex) {
@@ -130,16 +132,19 @@ void fontSend(ccLayer* sl)
         vLineSend();
     }
 }
+
 void fontOnFlip()
 {
     FlipDown(&fontDef->flipFlag);
     FlipDown(&scFadeDef->flipFlag);
 }
+
 void fontOffFlip()
 {
     FlipUp(&fontDef->flipFlag);
     FlipUp(&scFadeDef->flipFlag);
 }
+
 void ccFont::SetType(int t)
 {
     switch (t) {
@@ -169,6 +174,7 @@ void ccFont::SetType(int t)
         break;
     }
 }
+
 void ccFont::MakeNum(int t, int clm, ulong num)
 {
     if (clm > 127) {
@@ -184,6 +190,7 @@ void ccFont::MakeNum(int t, int clm, ulong num)
 
     MakePacketStr(fontTempStr, 0);
 }
+
 void ccFont::MakeSignedNum(int clm, slong num)
 {
     if (clm > 126) {
@@ -193,6 +200,7 @@ void ccFont::MakeSignedNum(int clm, slong num)
     sdec2str(clm, num, fontTempStr, 0);
     MakePacketStr(fontTempStr, 0);
 }
+
 static void bits2str(int bit, int clm, ulong num, char* str)
 {
     ulong mask;
@@ -205,6 +213,7 @@ static void bits2str(int bit, int clm, ulong num, char* str)
         num >>= bit;
     }
 }
+
 static void dec2str(int clm, ulong num, char* str, int f)
 {
     int i;
@@ -225,6 +234,7 @@ static void dec2str(int clm, ulong num, char* str, int f)
         }
     }
 }
+
 static void sdec2str(int clm, slong num, char* str, int f)
 {
     int i;
@@ -260,6 +270,7 @@ static void sdec2str(int clm, slong num, char* str, int f)
         str[0] = s;
     }
 }
+
 void ccKanji::Init(int l, int m)
 {
     int stw;
@@ -287,12 +298,14 @@ void ccKanji::Init(int l, int m)
     biT->SetDataAdrs(texAdrs[texAdrsIndex]);
     ctrl |= 0x10;
 }
+
 ccKanji::~ccKanji()
 {
     ccFree(texAdrs[1]);
     ccFree(texAdrs[0]);
     delete bltGrp;
 }
+
 static unsigned short ccGetExtendedCode(unsigned short code)
 {
     switch (code) {
@@ -592,6 +605,7 @@ void ccKanji::Extract(char* str)
 
     ccSys->spadAdrs = (upointer)s;
 }
+
 void ccKanji::Disp(char* str, int c, float, float)
 {
     char strn[82];
@@ -902,6 +916,7 @@ void ccKanji::SetClm(int c, int u, int v, int wi)
     wv = v * sv * 16;
     this->wi = wi;
 }
+
 ccKanji* ccInitKanji(int m, int t)
 {
     int ln = (t == 0) ? 2 : 3;
@@ -912,6 +927,7 @@ ccKanji* ccInitKanji(int m, int t)
     k->kt = t;
     return k;
 }
+
 void ccKanjiStrcat(char* s0, char* s1, int m)
 {
     char* s2;
@@ -993,6 +1009,7 @@ void ccKanjiStrcat(char* s0, char* s1, int m)
     *s2 = 0;
     strcat(s0, str);
 }
+
 int ccKanjiStrlen(char* m)
 {
     int i;
@@ -1045,6 +1062,7 @@ int ccKanjiStrlen(char* m)
 
     return i;
 }
+
 int ccKanjiStrWidth(char* m, int kt)
 {
     int i;
@@ -1168,6 +1186,7 @@ int ccKanjiStrWidth(char* m, int kt)
 
     return i;
 }
+
 char* ccKanjiStrSeparate(char* m, int n)
 {
     int i;
@@ -1190,6 +1209,7 @@ char* ccKanjiStrSeparate(char* m, int n)
 
     return m;
 }
+
 char* dec2sjis(int num, char* sj, int clm, int ctrl)
 {
     char* ret = sj;

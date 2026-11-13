@@ -87,8 +87,10 @@ inline int ccParty::CheckAnnihilation()
     dead = 0;
     for (; i < 3; i++) {
         ccChar* c = memberChar[i];
+
         if (c) {
             int d = c->condition.dead;
+
             if (d != 0 && d != 5) {
                 dead++;
             }

@@ -777,6 +777,7 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
 
     ccSys->spadAdrs = (upointer)s;
 }
+
 void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, short tpsm, unsigned char tw, unsigned char th)
 {
     gss_Packet* pk;
@@ -821,6 +822,7 @@ void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, shor
     pk->test = 0x70000;
     pk->testa = 0x48;
 }
+
 static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char tw, unsigned char th, unsigned int flag, unsigned int mask)
 {
     tfb_Packet* pk;
@@ -1033,6 +1035,7 @@ void ccShadowPacket::TransShadowTex(int flag)
         pk->sp[i].uv1 = SCE_GS_SET_UV(w << 4, h << 4);
     }
 }
+
 void ccShadowPacket::FillShadowBuff(unsigned char alpha)
 {
     fsb_Packet* pk;

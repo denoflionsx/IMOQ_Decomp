@@ -381,6 +381,7 @@ void ccBoss07::OnMagicCamera(float* vp, float* d, float* offset, int id)
         bossCam->SetFreeCamPosView(cp, vp);
     }
 }
+
 void ccBoss07::SetDefMode(int d)
 {
     ccBossParamData* b;
@@ -584,6 +585,7 @@ void ccBoss07::OnThinkNeutral()
         ChangeNextPattern();
     }
 }
+
 void ccBoss07::OnThinkDrain()
 {
     cheatHP = 0;
@@ -963,6 +965,7 @@ void ccBoss07::OnThinkPhantom()
         break;
     }
 }
+
 void ccBoss07::OnThinkDataDrainAtk()
 {
     int pn;
@@ -995,6 +998,7 @@ void ccBoss07::OnThinkDataDrainAtk()
         break;
     }
 }
+
 void ccBoss07::OnThinkSpikeShot()
 {
     switch (actProccess) {
@@ -1223,6 +1227,7 @@ void ccBoss07::OnThinkChase()
         break;
     }
 }
+
 void ccBoss07::OnThinkEscape()
 {
     int cnt;
@@ -1285,6 +1290,7 @@ void ccBoss07::OnThinkEscape()
 
     dirc[2] = moveDirc;
 }
+
 void ccBoss07::OnThinkReturn()
 {
     moveSpd = 5.0f;
@@ -1308,6 +1314,7 @@ void ccBoss07::OnThinkReturn()
         break;
     }
 }
+
 void ccBoss07::OnThinkEpitaph()
 {
     ccSetDirc(&dirc[2], targetDirc, 0x100);
@@ -1337,6 +1344,7 @@ void ccBoss07::OnThinkEpitaph()
         ChangeNextPattern();
     }
 }
+
 void ccBoss07::OnThinkEpitaphWave()
 {
     float v[4];

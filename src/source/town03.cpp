@@ -34,6 +34,7 @@ public:
     {
         Init(texIndex, clutIndex, desc);
     }
+
     ~ccTexChunk();
     void Init(ccChunkIndex* texIndex, ccChunkIndex* clutIndex, ccTexChunkDesc* desc);
 }; /* size 0x48 */

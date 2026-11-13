@@ -451,6 +451,7 @@ ccChar* ccEntryRtownPC(ccEntry* ent)
 
     return rtpc;
 }
+
 inline char* RtpcWeapon(int id)
 {
     id -= 30;
@@ -655,6 +656,7 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
     destFunc = ccDestRtpc;
     sceVu0CopyVector(entParam.pos, pos);
 }
+
 static void changeTEX(ccEntry* ent, ccClump* clump)
 {
     ccStream* ccsc = ent->ccsc;
@@ -669,6 +671,7 @@ static void changeTEX(ccEntry* ent, ccClump* clump)
         clump->ChangeTex(clut, mater);
     }
 }
+
 static void ccDestRtpc(ccEntryObj* obj)
 {
     ccRtownPC* rtpc = (ccRtownPC*)obj;
@@ -685,6 +688,7 @@ static void ccDestRtpc(ccEntryObj* obj)
         delete rtpc->weaponL;
     }
 }
+
 void ccRtownPC::move()
 {
     float ds;
@@ -779,6 +783,7 @@ void ccRtownPC::move()
     posCnt++;
     navi.DispNaviRoute(1);
 }
+
 unsigned char ccRtownPC::main()
 {
     ccTransPosW2P(posP, pos);
@@ -825,6 +830,7 @@ unsigned char ccRtownPC::main()
 
     return 0;
 }
+
 int ccRtownPC::normalMode()
 {
     float farDist = 4400.0f;
@@ -1054,6 +1060,7 @@ int ccRtownPC::normalMode()
 
     return 0;
 }
+
 int ccRtownPC::eventMode()
 {
     float ds;
@@ -1212,6 +1219,7 @@ int ccRtownPC::eventMode()
     hitAttribute = checkHitResultAttlibute();
     return 0;
 }
+
 inline int WORLD_MAN::GetTownType()
 {
     return game->town;
@@ -1276,6 +1284,7 @@ void ccRtownPC::changeRoute(int f)
 
     navi.GetDestination(nextPos);
 }
+
 void ccRtownPC::returnRoute()
 {
     sceVu0FVECTOR pos2;
@@ -1311,6 +1320,7 @@ static void rtpcCheckNote(ccAnmNote* note)
         break;
     }
 }
+
 static void rTownNPCInfluence(ccChar* p)
 {
     ccRtownPC* rt = (ccRtownPC*)p;
@@ -1340,6 +1350,7 @@ static void rTownNPCInfluence(ccChar* p)
         break;
     }
 }
+
 void ccAddRtpcWeapon(int id)
 {
     if (id >= 30 && (id <= 137 || id >= 159)) {

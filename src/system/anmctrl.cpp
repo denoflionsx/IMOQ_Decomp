@@ -12,6 +12,7 @@ unsigned int ccAnmCtrlColor_GetSize(unsigned int flag)
 
     return 0;
 }
+
 void ccAnmCtrlColor_Init(char*& work, void* ctrl, unsigned int flag)
 {
     switch (flag) {
@@ -31,6 +32,7 @@ void ccAnmCtrlColor_Init(char*& work, void* ctrl, unsigned int flag)
     }
     }
 }
+
 void ccAnmCtrlColor_Set(float* val, char*& work, unsigned int time, unsigned int flag)
 {
     switch (flag) {
@@ -112,6 +114,7 @@ void* ccAnmCtrlColor_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
 
     return 0;
 }
+
 unsigned int ccAnmCtrlFloat_GetSize(unsigned int flag)
 {
     switch (flag) {
@@ -123,6 +126,7 @@ unsigned int ccAnmCtrlFloat_GetSize(unsigned int flag)
 
     return 0;
 }
+
 void ccAnmCtrlFloat_Init(char*& work, void* ctrl, unsigned int flag)
 {
     switch (flag) {
@@ -142,6 +146,7 @@ void ccAnmCtrlFloat_Init(char*& work, void* ctrl, unsigned int flag)
     }
     }
 }
+
 void ccAnmCtrlFloat_Set(float& val, char*& work, unsigned int time, unsigned int flag, float defval)
 {
     switch (flag) {
@@ -222,6 +227,7 @@ void* ccAnmCtrlFloat_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
 
     return 0;
 }
+
 unsigned int ccAnmCtrlFVec3_GetSize(unsigned int flag)
 {
     switch (flag) {
@@ -233,6 +239,7 @@ unsigned int ccAnmCtrlFVec3_GetSize(unsigned int flag)
 
     return 0;
 }
+
 void ccAnmCtrlFVec3_Init(char*& work, void* ctrl, unsigned int flag)
 {
     switch (flag) {
@@ -254,6 +261,7 @@ void ccAnmCtrlFVec3_Init(char*& work, void* ctrl, unsigned int flag)
     }
     }
 }
+
 void ccAnmCtrlFVec3_Set(float* vec, char*& work, unsigned int time, unsigned int flag)
 {
     switch (flag) {
@@ -337,6 +345,7 @@ void ccAnmCtrlFVec3_Set(float (*m1)[4], char*& work, unsigned int time, unsigned
     }
     }
 }
+
 void* ccAnmCtrlFVec3_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax)
 {
     unsigned int i;
@@ -396,6 +405,7 @@ void* ccAnmCtrlFVec3_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
 
     return 0;
 }
+
 unsigned int ccAnmCtrlRot_GetSize(unsigned int flag)
 {
     switch (flag) {
@@ -407,6 +417,7 @@ unsigned int ccAnmCtrlRot_GetSize(unsigned int flag)
 
     return 0;
 }
+
 void ccAnmCtrlRot_Init(char*& work, void* ctrl, unsigned int flag)
 {
     switch (flag) {

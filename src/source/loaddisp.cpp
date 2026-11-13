@@ -51,6 +51,7 @@ public:
         alpha = 0;
         loadDispFlag = 1;
     }
+
     ~ccLoadDisp();
     void setupInit();
     void townSetup();
@@ -75,6 +76,7 @@ inline void SetScale(ccSprite* s, float w, float h)
     s->sx = w;
     s->sy = h;
 }
+
 inline void SetTexSize(ccSprite* s, int u, int v)
 {
     s->su = u;
@@ -85,10 +87,12 @@ inline void SetLayer(ccSprite* s, ccLayer* l)
 {
     s->layer = l;
 }
+
 inline void SetKt(ccKanji* k, int kt)
 {
     k->kt = kt;
 }
+
 inline void SetColorOf(ccSprite* s, int n)
 {
     s->SetColor(n);

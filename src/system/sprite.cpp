@@ -776,6 +776,7 @@ end:
 ret:
     return;
 }
+
 void ccSprite::SetTag(ccSpriteTex* t)
 {
     *(u_long128*)&t->nextTag = 0;

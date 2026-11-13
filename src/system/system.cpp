@@ -58,6 +58,7 @@
 
 struct ccIntcEntry {
     int cause;
+
     int (*handler)(int);
 };
 

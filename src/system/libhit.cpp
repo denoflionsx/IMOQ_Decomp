@@ -553,6 +553,7 @@ float collisionLM(HIT_LINE* line, ccModelHit* mhit, int maskType)
                               && line->zmax >= poly->zmin)) {
                             continue;
                         }
+
                         ds = poly->d + sceVu0InnerProduct(poly->nv, line->sp);
                         de = poly->d + sceVu0InnerProduct(poly->nv, line->ep);
                         if (ds < 0.0f) {

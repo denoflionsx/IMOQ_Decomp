@@ -204,6 +204,7 @@ void ccDrawEnv::SetLightMatrix(float (*lightNormal)[4], float (*lightColor)[4], 
         sq zero, 0x20(lightColor)
         sq zero, 0x30(lightColor)
     }
+
     sceVu0CopyVector(lightColor[3], this->lightColor[3]);
     s->ptbl[0].value = 0x80;
     s->ptbl[1].value = 0x180;

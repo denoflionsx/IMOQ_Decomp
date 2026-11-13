@@ -959,6 +959,7 @@ int BOOK::CheckBookLimit(int idx, int val)
 
     return val;
 }
+
 static inline void SetLayer(ccSprite* s, ccLayer* l)
 {
     s->layer = l;
@@ -1063,6 +1064,7 @@ BOOK::BOOK(int t)
         break;
     }
 }
+
 static inline void SetWinPos(ccSprite* s, int x, int y)
 {
     s->dx = x;
@@ -1184,6 +1186,7 @@ void BOOK::Draw()
     bg->MakePacket(0, 1);
     bg->SendPacket();
 }
+
 void BOOK::CheckItemGet()
 {
     switch (type) {
@@ -1213,6 +1216,7 @@ void BOOK::CheckItemGet()
         break;
     }
 }
+
 void BOOK::PadControl()
 {
     switch (type) {
@@ -1246,6 +1250,7 @@ void BOOK::PadControl()
         exit = 1;
     }
 }
+
 static inline void RewardFlash(BOOK* b)
 {
     ccScFade* fd;
@@ -1331,6 +1336,7 @@ int BOOK::BookAddItem(BOOKITEM* item)
     saveData->hyItem++;
     return 1;
 }
+
 void BOOK::GetBook01Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
 {
     char s0[128];
@@ -1371,6 +1377,7 @@ void BOOK::GetBook01Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         }
     }
 }
+
 void BOOK::GetBook02Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
 {
     char s0[128];
@@ -1415,6 +1422,7 @@ void BOOK::GetBook02Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         }
     }
 }
+
 void BOOK::GetBook03Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
 {
     char s0[128];
@@ -1468,6 +1476,7 @@ void BOOK::GetBook03Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         }
     }
 }
+
 void BOOK::GetBook04Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
 {
     char s0[128];
@@ -1506,6 +1515,7 @@ void BOOK::GetBook04Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         }
     }
 }
+
 inline void BOOK::GetBook05Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
 {
     char str[128];
@@ -1525,6 +1535,7 @@ inline void BOOK::GetBook05Item(BOOKITEM* itemtbl, int value, int type, int sel,
         }
     }
 }
+
 void BOOK::GetBook06Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
 {
     char s0[128];
@@ -1569,6 +1580,7 @@ void BOOK::GetBook06Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         }
     }
 }
+
 void BOOK::GetBook07Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
 {
     char s0[128];
@@ -1613,6 +1625,7 @@ void BOOK::GetBook07Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         }
     }
 }
+
 void BOOK::GetBook08Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
 {
     char s0[128];
@@ -1858,6 +1871,7 @@ void BOOK::Disp01()
         }
     }
 }
+
 void BOOK::CheckItemGet01()
 {
     if (wait == 1 || wait == 0) {
@@ -1865,6 +1879,7 @@ void BOOK::CheckItemGet01()
         GetBookItem(Book11Item, checkValue[1], type, 1);
     }
 }
+
 void BOOK::PadControl01()
 {
     if (!wait) {
@@ -1889,6 +1904,7 @@ void BOOK::PadControl01()
         wait--;
     }
 }
+
 void BOOK::CheckItemGet02()
 {
     if (wait == 1) {
@@ -1897,6 +1913,7 @@ void BOOK::CheckItemGet02()
         GetBookItem(Book22Item, checkValue[2], type, 2);
     }
 }
+
 void BOOK::PadControl02()
 {
     if (!wait) {
@@ -1921,6 +1938,7 @@ void BOOK::PadControl02()
         wait--;
     }
 }
+
 void BOOK::CheckItemGet03()
 {
     if (!isSubWinOpen && wait == 1) {
@@ -1930,6 +1948,7 @@ void BOOK::CheckItemGet03()
         GetBookItem(Book33Item, checkValue[3], type, 3);
     }
 }
+
 static inline void ScrollTo(SCROLL_INFO* s, int target)
 {
     if (s->allIndex == target) {
@@ -1970,6 +1989,7 @@ static inline void ScrollTo(SCROLL_INFO* s, int target)
         }
     }
 }
+
 static inline int NextChar(CHARINFO* data, int n)
 {
     int i;
@@ -2072,6 +2092,7 @@ void BOOK::PadControl03()
         keyWait = 0;
     }
 }
+
 void BOOK::CheckItemGet04()
 {
     if (!isSubWinOpen && wait == 1) {
@@ -2079,6 +2100,7 @@ void BOOK::CheckItemGet04()
         GetBookItem(Book41Item, checkValue[1], type, 1);
     }
 }
+
 static inline int NextEnemy(ENEMYINFO* data, int n)
 {
     int i;
@@ -2267,12 +2289,14 @@ void BOOK::PadControl05()
         wait--;
     }
 }
+
 void BOOK::CheckItemGet05()
 {
     if (wait == 1) {
         GetBookItem(Book50Item, checkValue[0], type, 0);
     }
 }
+
 void BOOK::CheckItemGet06()
 {
     if (wait == 1) {
@@ -2281,6 +2305,7 @@ void BOOK::CheckItemGet06()
         GetBookItem(Book62Item, checkValue[2], type, 2);
     }
 }
+
 void BOOK::PadControl06()
 {
     if (!wait) {
@@ -2305,6 +2330,7 @@ void BOOK::PadControl06()
         wait--;
     }
 }
+
 void BOOK::CheckItemGet07()
 {
     if (wait == 1) {
@@ -2313,6 +2339,7 @@ void BOOK::CheckItemGet07()
         GetBookItem(Book72Item, checkValue[2], type, 2);
     }
 }
+
 void BOOK::CheckItemGet08()
 {
     if (wait == 1 && isSubWinOpen) {
@@ -2325,6 +2352,7 @@ void BOOK::CheckItemGet08()
         }
     }
 }
+
 void BOOK::PadControl07()
 {
     if (!wait) {
@@ -2349,6 +2377,7 @@ void BOOK::PadControl07()
         wait--;
     }
 }
+
 static inline int NextFood(int n)
 {
     int i;
@@ -2706,6 +2735,7 @@ void BOOK::Disp02()
         }
     }
 }
+
 static inline int CountChar(CHARINFO* data)
 {
     int i;
@@ -3814,6 +3844,7 @@ void BOOK::Disp07()
         }
     }
 }
+
 static inline int InuNum(ccSaveData* s, int n)
 {
     return s->inuCount[n];
@@ -4067,11 +4098,13 @@ void BOOK::Disp08()
         break;
     }
 }
+
 void ccThBookDelete(void*)
 {
     delete book;
     book = 0;
 }
+
 static inline int GetParam(ccTscb* t, int i)
 {
     return t->param[i];

@@ -206,6 +206,7 @@ public:
     {
         root = 0;
     }
+
     ~ccStreamDrawLayerList();
     void Draw();
     void SetTransparency(float t);
@@ -258,17 +259,21 @@ public:
 ccStreamReader::ccStreamReader()
 {
 }
+
 ccStreamReader::~ccStreamReader()
 {
 }
+
 void ccStreamReader::SetStreamBuffer(void* blockAdrs, int blockSize, short blockNum, short (*check)(), short flag)
 {
     OpenBuffer(blockAdrs, blockSize, blockNum);
 }
+
 void ccStreamReader::SetDataAdrs(void* dataAdrs)
 {
     OpenData(dataAdrs);
 }
+
 void ccStream::Init(ccStreamReader* _reader)
 {
     cpathIndex = 0;
@@ -334,11 +339,13 @@ void ccStream::Init(ccStreamReader* _reader)
     next = ccscRoot;
     ccscRoot = this;
 }
+
 ccStream::ccStream(ccStreamReader* reader)
 {
     Init(reader);
     dataTop = 0;
 }
+
 ccStream* ccStream::GetCCSAdrs(const char* name)
 {
     ccStream* ccs;
@@ -365,6 +372,7 @@ ccStream* ccStream::GetCCSAdrsNE(const char* name)
 
     return 0;
 }
+
 ccStream* ccStream::GetCCSAdrs(ccStream* check)
 {
     ccStream* ccs;
@@ -377,6 +385,7 @@ ccStream* ccStream::GetCCSAdrs(ccStream* check)
 
     return 0;
 }
+
 static inline int OwnsIndex(ccStream* ccs, ccChunkIndex* idx)
 {
     return idx >= ccs->chunkIndex && idx < &ccs->chunkIndex[ccs->chunkIndexNum] ? 1 : 0;
@@ -625,10 +634,12 @@ ccStream::~ccStream()
         }
     }
 }
+
 void ccStream::DelBboxChunk(ccBboxChunk* chunk)
 {
     ccFree(chunk);
 }
+
 void ccStream::DelModelChunk(ccModelChunk* modelChunk)
 {
     ccMmatChunk* mmatChunk;
@@ -647,36 +658,44 @@ void ccStream::DelModelChunk(ccModelChunk* modelChunk)
 
     ccFree(modelChunk);
 }
+
 void ccStream::DelClumpChunk(ccClumpChunk* chunk)
 {
     ccFree(chunk->parentTbl);
     ccFree(chunk);
 }
+
 void ccStream::DelPartChunk(ccPartChunk* chunk)
 {
     ccFree(chunk);
 }
+
 void ccStream::DelObjChunk(ccObjChunk* chunk)
 {
     ccFree(chunk);
 }
+
 void ccStream::DelEffChunk(ccEffChunk* chunk)
 {
     ccFree(chunk);
 }
+
 void ccStream::DelHitChunk(ccHitChunk* chunk)
 {
     ccFree(chunk->hitModel);
     ccFree(chunk);
 }
+
 void ccStream::DelMaterialChunk(ccMaterialChunk* chunk)
 {
     ccFree(chunk);
 }
+
 void ccStream::DelCamChunk(ccCamChunk* chunk)
 {
     ccFree(chunk);
 }
+
 void ccStream::DelLightChunk(void* chunk)
 {
     ccFree(chunk);
@@ -1535,6 +1554,7 @@ void ccStream::CompleteChunk()
     for (model = modelChunkRoot; model; model = model->next) {
     }
 }
+
 void ccStream::CompleteDecodeSetup()
 {
     CompleteIndexChunkAdrs();
@@ -1548,6 +1568,7 @@ void ccStream::CompleteDecodeSetup()
         lc->index->subst = ccCreateLight(lc);
     }
 }
+
 void ccAnmNote::DelAll()
 {
     ccAnmNote* now;
@@ -1595,6 +1616,7 @@ void ccStream::DeleteAnmIndex()
     ccFree(anmIndex);
     anmIndex = 0;
 }
+
 void ccStream::DelSceneObject()
 {
     ccLightChunk* lightChunk;
@@ -1641,6 +1663,7 @@ void ccStream::DelSceneObject()
     modifyMat = 0;
     dupFlag &= ~0xD;
 }
+
 ccStreamDrawLayerList::~ccStreamDrawLayerList()
 {
     ccStreamDrawLayer* now;
@@ -1653,6 +1676,7 @@ ccStreamDrawLayerList::~ccStreamDrawLayerList()
 
     root = 0;
 }
+
 void ccStreamDrawLayerList::Draw()
 {
     ccStreamDrawLayer* now;
@@ -1683,6 +1707,7 @@ void ccStreamDrawLayerList::Draw()
         }
     }
 }
+
 void ccStreamDrawLayerList::SetTransparency(float t)
 {
     ccStreamDrawLayer* now;
@@ -1705,6 +1730,7 @@ void ccStreamDrawLayerList::SetTransparency(float t)
         }
     }
 }
+
 ccShadowChunk::ccShadowChunk()
 {
     pri = buffx = buffy = buffw = buffh = zbuffx = zbuffy = 0;
@@ -1734,6 +1760,7 @@ static inline void AddModifyMatName(ccAnmModifyMatAll* mma, char (*name)[30])
 {
     mma->modifyMatTbl[mma->matNum++].name = name;
 }
+
 static inline void AddSubstMaterial(ccAnmModifyMatAll* mma, ccMaterial* material)
 {
     int m;
@@ -2072,6 +2099,7 @@ void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
     state |= 0x48;
     anmIndex = l_anmIndex;
 }
+
 static void ccStream_PlaySceneThread(ccTscb* tscb)
 {
     ccStream* ccsc;
@@ -2088,6 +2116,7 @@ static void ccStream_PlaySceneThread(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
+
 ccTscb* ccStream::PlayScene(unsigned int pri, void* func, unsigned int flag)
 {
     sceneTscb = ccStartThread((void (*)(void*))ccStream_PlaySceneThread, pri, 0x800);
@@ -2183,6 +2212,7 @@ end:
     DelSceneObject();
     state |= 0x20;
 }
+
 void ccStream::EndScene()
 {
     if (state & 0x80) {
@@ -2196,6 +2226,7 @@ void ccStream::EndScene()
 
     state &= ~8;
 }
+
 void ccStream::ResetScene()
 {
     ccAnmIndex* l_anmIndex;
@@ -2219,6 +2250,7 @@ void ccStream::ResetScene()
         }
     }
 }
+
 static inline void SetFontLocate(ccFont* f, float x, float y)
 {
     f->dx = x * f->sx;

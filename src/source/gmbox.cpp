@@ -37,6 +37,7 @@ inline void SetShadowAlpha(ccDrawEnv* e, float a)
 {
     e->shadowAlpha = ((int)(256.0f * a) + 1) >> 1;
 }
+
 inline void ResetShadowAlpha(ccDrawEnv* e, int a)
 {
     e->shadowAlpha = a;

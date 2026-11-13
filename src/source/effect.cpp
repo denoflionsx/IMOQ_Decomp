@@ -722,6 +722,7 @@ ccEffectCtrl::ccEffectCtrl(int sw)
         hitPhotonDummyG.ff[1] = new ccParticleForceField(&hitPhotonDummyF2);
     }
 }
+
 ccEffectCtrl::~ccEffectCtrl()
 {
     int i;
@@ -801,6 +802,7 @@ ccEffectCtrl::~ccEffectCtrl()
         effSBL = 0;
     }
 }
+
 void ccEffectCtrl::Main()
 {
     int i;
@@ -923,6 +925,7 @@ void ccEffect::InitEffect(int effectID, int sw)
         break;
     }
 }
+
 static inline ccCharBaseParam* BaseOf(ccChar* c)
 {
     return c->base;
@@ -1545,6 +1548,7 @@ void ccEffect::Main()
         int anmTime = 30;
         int fadeInTime = 5;
         int fadeOutTime = 25;
+
         float SXY_S[4][4] = {
             { 0.1f, 0.1f, 1.0f, 1.0f },
             { 0.1f, 0.1f, 1.0f, 1.0f },
@@ -3471,6 +3475,7 @@ end:
 
     ccSys->spadAdrs = (upointer)s;
 }
+
 void ccEffect::FadeIn(int fadeInTime, int tt)
 {
     int timeCnt = tt;
@@ -3568,6 +3573,7 @@ void ccEffect2::Main()
         endFlag = 1;
     }
 }
+
 ccEffect* effHitMark(float* pos)
 {
     ccParticleHitMark(pos);
@@ -3632,6 +3638,7 @@ ccEffect* effHitMarkStr(float* pos, float* rot, ccLayer* layerPtr)
 
     return eff;
 }
+
 ccEffect* effAttributeGuard(ccChar* target, ccChar* attacker)
 {
     ccEffect* eff;
@@ -3692,6 +3699,7 @@ ccEffect* effAttributeGuard(ccChar* target, ccChar* attacker)
 
     return eff;
 }
+
 ccEffect* effAttributeCritical(ccChar* target)
 {
     ccEffect* eff;
@@ -4048,6 +4056,7 @@ ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr)
 
     return eff1;
 }
+
 ccEffect* effSmokeRock(float* p, float* r, float v, int, int n, int c)
 {
     ccParticleGenerator* gp;
@@ -4106,6 +4115,7 @@ ccEffect* effSmokeRock(float* p, float* r, float v, int, int n, int c)
 
     return eff;
 }
+
 ccEffect* effLevelUp(ccChar* t)
 {
     ccEffect* eff;
@@ -4322,6 +4332,7 @@ int ccEffPawSmoke(ccChar* tp, float speed)
     sceVu0ApplyMatrix(s, m, s);
     return PawSmoke(p, s, 1.5f, 10, c, 0x400, 0x40);
 }
+
 ccEffect* effIceRock(float* p, float* r, float v, float s, int n)
 {
     ccEffect* eff;
@@ -4362,6 +4373,7 @@ ccEffect* effIceRock(float* p, float* r, float v, float s, int n)
 
     return eff;
 }
+
 int effOpenBox(float* pos)
 {
     ccParticleGenerator* gp = new ccParticleGenerator(&particleGeneratorTbl[94], 0, 0, 0, 0);
@@ -4491,6 +4503,7 @@ ccEffect* effProtect(ccChar* target, int sw, int size)
 
     return eff;
 }
+
 ccEffect* effVirusCrystal(float* pos)
 {
     ccEffect* eff;
@@ -4742,6 +4755,7 @@ int effCrushCorpse(float* p, int c)
 
     return 1;
 }
+
 ccEffect* effOpenTrapBox(float* p, int bc, int sc)
 {
     float pp[4];
@@ -4960,6 +4974,7 @@ int effMagicAttackSign(ccChar* tp, int atr)
     startParticleGenerator(gp);
     return 1;
 }
+
 ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, int atr)
 {
     ccEffect* eff;
@@ -5049,6 +5064,7 @@ ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, 
 
     return eff;
 }
+
 ccEffect* effUpheavalFlash(float* p, sceVu0FVECTOR r, float v, int n, int atr)
 {
     ccEffect* eff;
@@ -5112,6 +5128,7 @@ ccEffect* effUpheavalFlash(float* p, sceVu0FVECTOR r, float v, int n, int atr)
 
     return eff;
 }
+
 ccEffect* effSummonsRing(float* p, int atr, int lvl, int sw)
 {
     ccParticleGenerator* gp;
@@ -5169,6 +5186,7 @@ ccEffect* effSummonsRing(float* p, int atr, int lvl, int sw)
 
     return eff;
 }
+
 ccEffect* effSummonsElement(float* p, float ofs, float dd, int atr, int sp)
 {
     ccEffect* eff;
@@ -5219,6 +5237,7 @@ ccEffect* effSummonsElement(float* p, float ofs, float dd, int atr, int sp)
 
     return eff;
 }
+
 ccEffect* effSummonsShockWave(float* p, int atr, int lvl)
 {
     ccEffect* eff;
@@ -5300,6 +5319,7 @@ ccEffect* effSummonsShockWave(float* p, int atr, int lvl)
 
     return eff;
 }
+
 ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr)
 {
     ccEffect* eff;
@@ -5396,6 +5416,7 @@ ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr)
 
     return eff;
 }
+
 ccEffect* effPhysicalSkillHitShockWave(float* p, int atr)
 {
     ccEffect* eff;
@@ -5508,6 +5529,7 @@ ccEffect* effPhysicalSkillHitShockWave(float* p, int atr)
 
     return eff;
 }
+
 ccEffect* effSkillExecRing(ccChar* tp, float* ofst, int atr, int flag)
 {
     ccEffect* eff;
@@ -5551,6 +5573,7 @@ ccEffect* effSkillExecRing(ccChar* tp, float* ofst, int atr, int flag)
 
     return eff;
 }
+
 ccEffect* effSkillExecForceRing(ccChar* tp, int atr, int flag)
 {
     ccEffect* eff;
@@ -5593,6 +5616,7 @@ ccEffect* effSkillExecForceRing(ccChar* tp, int atr, int flag)
 
     return eff;
 }
+
 ccEffect* effSkillExecForceRing2(ccChar* tp, int atr, int flag)
 {
     ccEffect* eff;
@@ -5635,6 +5659,7 @@ ccEffect* effSkillExecForceRing2(ccChar* tp, int atr, int flag)
 
     return eff;
 }
+
 ccEffect* effSkillExecSummonsCircle(ccChar* tp, float* ofst, int atr, int flag)
 {
     ccEffect* eff;
@@ -5677,6 +5702,7 @@ ccEffect* effSkillExecSummonsCircle(ccChar* tp, float* ofst, int atr, int flag)
 
     return eff;
 }
+
 ccEffect* effSkillExecCircle(ccChar* tp, float* ofst, int atr, int flag)
 {
     ccEffect* eff;
@@ -5719,6 +5745,7 @@ ccEffect* effSkillExecCircle(ccChar* tp, float* ofst, int atr, int flag)
 
     return eff;
 }
+
 ccEffect* effSkillStart(ccChar* tp, int id, int item, int sw)
 {
     return effSkillStart(tp, ccGetSkillParam(id), item, sw);
@@ -5818,6 +5845,7 @@ ccEffect* effSkillStart(ccChar* tp, ccSkillParam* skp, int item, int sw)
 
     return eff;
 }
+
 ccEffect* effSkillStartEffect(ccChar* tp, int atr, int sw)
 {
     ccParticleGenerator* gp;
@@ -5899,6 +5927,7 @@ ccEffect* effSkillStartEffect(ccChar* tp, int atr, int sw)
 
     return eff;
 }
+
 ccEffect* effSkillTornadeRings(ccChar* tp, int atr, int level)
 {
     float tt[4];
@@ -6025,6 +6054,7 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
 
     return eff;
 }
+
 ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level)
 {
     ccEffect* eff;
@@ -6125,6 +6155,7 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level
 
     return eff;
 }
+
 void effSkillTornadeSmoke(float* tpos, float* offset, int atr, int)
 {
     ccParticleGenerator* gp;
@@ -6159,6 +6190,7 @@ void effSkillTornadeSmoke(float* tpos, float* offset, int atr, int)
     gp->pTexMod = c;
     startParticleGenerator(gp);
 }
+
 ccEffect* effDarkSmoke(float* p, float* r, float v, int n)
 {
     ccEffect* eff;
@@ -6198,6 +6230,7 @@ ccEffect* effDarkSmoke(float* p, float* r, float v, int n)
 
     return eff;
 }
+
 ccEffect* effRadiateSomething(float* p, float* r, float v, int atr, int n)
 {
     ccEffect* eff;
@@ -6282,6 +6315,7 @@ ccEffect* effRadiateSomething(float* p, float* r, float v, int atr, int n)
 
     return eff;
 }
+
 ccEffect* effRadiateSomething2(float* p, float* r, float v, int atr, int n)
 {
     ccEffect* eff;
@@ -6370,6 +6404,7 @@ ccEffect* effRadiateSomething2(float* p, float* r, float v, int atr, int n)
 
     return eff;
 }
+
 void effSkillTornadeObjectPos(float* tpos, float* v, int atr, int level)
 {
     ccEffect* eff;
@@ -6459,6 +6494,7 @@ void effSkillTornadeObjPos(float* tpos, float* offset, float* v, int atr)
         SetOffset(eff, offset);
     }
 }
+
 void effSkillTornadeThunderPos(float* tpos, int level)
 {
     ccEffect* eff;
@@ -6598,6 +6634,7 @@ void effSkillChargeObj(ccChar* tp, float r, int atr, int* sw, int wait)
         eff->param = atr;
     }
 }
+
 ccEffect* effSmokeIce(float* p, float* r, float v, float s, int n)
 {
     ccParticleGenerator* gp;
@@ -6686,6 +6723,7 @@ ccEffect* effSmokeSparks(float* p, float* r, float v, float s, int n)
 
     return eff;
 }
+
 ccEffect* effSmokeLeaf(float* p, float* r, float v, float s, int n)
 {
     ccParticleGenerator* gp;
@@ -6731,6 +6769,7 @@ ccEffect* effSmokeLeaf(float* p, float* r, float v, float s, int n)
 
     return eff;
 }
+
 ccEffect* effSmokeElectric(float* p, float* r, float v, float s, int n)
 {
     ccEffect* eff;
@@ -6769,6 +6808,7 @@ ccEffect* effSmokeElectric(float* p, float* r, float v, float s, int n)
 
     return eff;
 }
+
 ccEffect* effSmokeSmoke(float* p, float* r, float v, float s, int n)
 {
     ccParticleGenerator* gp;
@@ -6812,6 +6852,7 @@ ccEffect* effSmokeSmoke(float* p, float* r, float v, float s, int n)
 
     return eff;
 }
+
 ccEffect* effAbilityUp(ccChar* tp, int ab)
 {
     ccParticleGenerator* gp;
@@ -6846,6 +6887,7 @@ ccEffect* effAbilityUp(ccChar* tp, int ab)
 
     return eff;
 }
+
 ccEffect* effAbilityDown(ccChar* tp, int ab)
 {
     ccParticleGenerator* gp;
@@ -6875,6 +6917,7 @@ ccEffect* effAbilityDown(ccChar* tp, int ab)
 
     return eff;
 }
+
 int checkEffAbilityColor(int ab)
 {
     int col = 6;
@@ -6954,6 +6997,7 @@ ccEffect* effDrainCtrl(ccChar* ap, ccChar* bp, int type, int time, int num)
 
     return eff;
 }
+
 ccEffect* effDrain(ccChar* ap, ccChar* bp, int type, int num)
 {
     ccParticleGenerator* gp;
@@ -7029,6 +7073,7 @@ ccEffect* effDrain(ccChar* ap, ccChar* bp, int type, int num)
 
     return eff;
 }
+
 void effSkillBreakSE(float* pos, int attr)
 {
     int id = -1;
@@ -7159,6 +7204,7 @@ ccEffect* effTCDrillMissile(float* p, float* c, int size)
 
     return eff;
 }
+
 static inline ccEffect* effTransferRingStr(float* pos, float offZ, ccLayer* layerPtr)
 {
     ccEffect* eff;

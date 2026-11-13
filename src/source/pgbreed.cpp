@@ -403,6 +403,7 @@ void ccRegisterInu()
         break;
     }
 }
+
 ccChar* ccEntryChibiGuso(ccEntry* ent)
 {
     ccPGuso* inu;
@@ -527,6 +528,7 @@ ccPGuso::ccPGuso(ccEntry* ent)
     gpSub[4] = adultGusoParam[0].pure - grow.pure;
     destFunc = ccDestPGuso;
 }
+
 static void ccDestPGuso(ccEntryObj* obj)
 {
     ccPGuso* pg;
@@ -539,6 +541,7 @@ static void ccDestPGuso(ccEntryObj* obj)
         delete pg->clumpC;
     }
 }
+
 unsigned char ccPGuso::main()
 {
     ccAnm* anmNow;
@@ -747,6 +750,7 @@ unsigned char ccPGuso::main()
 
     return 0;
 }
+
 void ccPGuso::adultMain()
 {
     sceVu0CopyVector(bodyHit.pos, pos);
@@ -1046,6 +1050,7 @@ void ccPGuso::paramCalc()
     grow.foodNum = msgNum;
     *gSaveParam = grow;
 }
+
 void ccPGuso::evoAct()
 {
     switch (evolevel) {
@@ -1270,6 +1275,7 @@ void ccPGuso::evoActPon1()
 
     worldman->SetActiveLayer(0);
 }
+
 static inline void SetLocalTp(ccAnm* a, float tp)
 {
     a->localtp = tp;
@@ -1702,6 +1708,7 @@ void ccPGuso::evoActAdult()
         break;
     }
 }
+
 void ccPGuso::runAway()
 {
     float ds;
@@ -1726,6 +1733,7 @@ void ccPGuso::runAway()
 
     hitAttribute = checkHitResultAttlibute();
 }
+
 void ccPGuso::pgDead()
 {
     float p[4];
@@ -1807,6 +1815,7 @@ void ccPGuso::changeAnmPG(int anmNo, int level)
 
     anmNum = anmNo;
 }
+
 static void setDog(int id)
 {
     ccEntryParam ep;
@@ -2110,6 +2119,7 @@ static void dogAction2(ccChar* p)
         break;
     }
 }
+
 static void dogActionAdult(ccChar* p)
 {
     ccPGuso* inu;
@@ -2231,6 +2241,7 @@ static void dogActionAdult(ccChar* p)
         break;
     }
 }
+
 static void inuCheckNote(ccAnmNote* note)
 {
     switch (note->event) {
@@ -2245,6 +2256,7 @@ static void inuCheckNote(ccAnmNote* note)
         break;
     }
 }
+
 void ccPGuso::burpEff()
 {
     float p[4];
@@ -2291,6 +2303,7 @@ void ccPGuso::burpEff()
     sceVu0ApplyMatrix(s, m, s);
     effSmoke(p, s, burpSize, 5, 0x72, 0x200, 0x20);
 }
+
 void ccPGuso::evoEff()
 {
     float p[4];
@@ -2481,6 +2494,7 @@ int ccPgAdultCheck(int townNum, int pgType)
 
     return result - 0x91;
 }
+
 void ccPGuso::testDisp()
 {
 }

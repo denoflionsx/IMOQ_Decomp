@@ -1122,6 +1122,7 @@ void ccEvent::Init()
     enablePhase = -1;
     for (i = 0; i < 16; i++) {
         ccEvEntry* ent = &entry[i];
+
         ent->type = -1;
         ent->code = -1;
         ent->marker = -1;
@@ -1129,6 +1130,7 @@ void ccEvent::Init()
 
     for (i = 0; i < 16; i++) {
         ccEvEntryMc* ent = &entryMc[i];
+
         ent->type = -1;
         ent->code = -1;
         ent->marker = -1;
@@ -1136,12 +1138,14 @@ void ccEvent::Init()
 
     for (i = 0; i < 16; i++) {
         ccEvTarget* t = &target[i];
+
         t->type = -1;
         t->code = -1;
     }
 
     for (i = 0; i < 16; i++) {
         ccEvPos* ep = &evPos[i];
+
         ep->floor = -1;
         ep->block = -1;
         ep->posnum = -1;
@@ -1149,6 +1153,7 @@ void ccEvent::Init()
 
     for (i = 0; i < 16; i++) {
         ccEvPoint* ep = &evPoint[i];
+
         ep->floor = -1;
         ep->block = -1;
         ep->evnum = -1;
@@ -1156,6 +1161,7 @@ void ccEvent::Init()
 
     for (i = 0; i < 16; i++) {
         ccEvAreaCode* ea = &areaCode[i];
+
         ea->code = -1;
         ea->except = -1;
     }
@@ -1309,6 +1315,7 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
     switch (tag) {
     case 3: {
         ccEvPhase* eos = (ccEvPhase*)eot;
+
         eot = (signed short*)(eos + 1);
         currentOpen.phase.phase = eos->phase;
         currentOpen.phase.comp = eos->comp;
@@ -1316,6 +1323,7 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
     }
     case 4: {
         ccEvGstatus* eos = (ccEvGstatus*)eot;
+
         eot = (signed short*)(eos + 1);
         currentOpen.status.status = eos->status;
         if (eos->status != 5) {
@@ -1330,6 +1338,7 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
     }
     case 6: {
         ccEvScene* eos = (ccEvScene*)eot;
+
         eot = (signed short*)(eos + 1);
         currentOpen.scene.area = eos->area;
         currentOpen.scene.town = eos->town;
@@ -1341,6 +1350,7 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
     }
     case 7: {
         ccEvTown* eos = (ccEvTown*)eot;
+
         eot = (signed short*)(eos + 1);
         currentOpen.scene.area = 0;
         currentOpen.scene.town = eos->town;
@@ -1352,6 +1362,7 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
     }
     case 8: {
         ccEvField* eos = (ccEvField*)eot;
+
         eot = (signed short*)(eos + 1);
         currentOpen.scene.area = 1;
         currentOpen.scene.town = eos->town;
@@ -1363,6 +1374,7 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
     }
     case 9: {
         ccEvDungeon* eos = (ccEvDungeon*)eot;
+
         eot = (signed short*)(eos + 1);
         currentOpen.scene.area = 2;
         currentOpen.scene.town = eos->town;
@@ -1374,15 +1386,18 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
     }
     case 2: {
         ccEvFlagLocal* eos = (ccEvFlagLocal*)eot;
+
         eot = (signed short*)(eos + 1);
         currentOpen.flag.num = eos->num;
         break;
     }
     case 5: {
         ccEvPointNum* eos = (ccEvPointNum*)eot;
+
         eot = (signed short*)(eos + 1);
         for (int i = 0; i < 16; i++) {
             ccEvPoint* p = &evPoint[i];
+
             if (p->evnum == eos->num) {
                 currentOpen.scene.floor = p->floor;
                 currentOpen.scene.block = p->block;
@@ -1393,6 +1408,7 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
     }
     case 10: {
         ccEvOpenStatus* eos = (ccEvOpenStatus*)eot;
+
         eot = (signed short*)(eos + 1);
         currentOpen.openStatus.index = eos->index;
         currentOpen.openStatus.num = eos->num;
@@ -1402,6 +1418,7 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
     }
     case 11: {
         ccEvOpenStatus* eos = (ccEvOpenStatus*)eot;
+
         eot = (signed short*)(eos + 1);
         currentOpen.openStatus.index = eos->index;
         currentOpen.openStatus.num = eos->num;
@@ -1471,6 +1488,7 @@ int ccEvent::CheckCurrentOpen(int grp)
             && (sc->block < 0 || sc->block == game->GetBlock())) {
             onum1++;
         }
+
         if (onum0 != onum1) {
             return 0;
         }
@@ -1559,6 +1577,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         switch (tag) {
         case 1: {
             ccEvFlagGrp* eos = (ccEvFlagGrp*)eot;
+
             eot += sizeof(ccEvFlagGrp) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1570,6 +1589,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 2: {
             ccEvFlagLocal* eos = (ccEvFlagLocal*)eot;
+
             eot += sizeof(ccEvFlagLocal) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1581,6 +1601,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 3: {
             ccEvPhase* eos = (ccEvPhase*)eot;
+
             eot += sizeof(ccEvPhase) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1607,6 +1628,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 4: {
             ccEvGstatus* eos = (ccEvGstatus*)eot;
+
             eot += sizeof(ccEvGstatus) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1618,11 +1640,13 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 5: {
             ccEvPointNum* eos = (ccEvPointNum*)eot;
+
             eot += sizeof(ccEvPointNum) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
                 for (i = 0; i < 16; i++) {
                     ccEvPoint* p = EventPoint(this, i);
+
                     if (p->evnum == eos->num) {
                         if (p->floor == game->GetFloor() && p->block == game->GetBlock()) {
                             onum1++;
@@ -1635,6 +1659,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 6: {
             ccEvScene* eos = (ccEvScene*)eot;
+
             eot += sizeof(ccEvScene) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1647,6 +1672,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 7: {
             ccEvTown* eos = (ccEvTown*)eot;
+
             eot += sizeof(ccEvTown) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1658,6 +1684,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 8: {
             ccEvField* eos = (ccEvField*)eot;
+
             eot += sizeof(ccEvField) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1669,6 +1696,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 9: {
             ccEvDungeon* eos = (ccEvDungeon*)eot;
+
             eot += sizeof(ccEvDungeon) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1680,6 +1708,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 40: {
             ccEvRoom* eos = (ccEvRoom*)eot;
+
             eot += sizeof(ccEvRoom) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1691,6 +1720,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 10: {
             ccEvOpenStatus* eos = (ccEvOpenStatus*)eot;
+
             eot += sizeof(ccEvOpenStatus) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1717,6 +1747,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 11: {
             ccEvOpenStatus* eos = (ccEvOpenStatus*)eot;
+
             eot += sizeof(ccEvOpenStatus) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1729,6 +1760,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 12: {
             ccEvAreaCode* eos = (ccEvAreaCode*)eot;
+
             eot += sizeof(ccEvAreaCode) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1756,11 +1788,13 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 13: {
             ccEvTarget* eos = (ccEvTarget*)eot;
+
             eot += sizeof(ccEvTarget) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
                 if (operateSet == 9 && ccCheckTarget(operateTarget)) {
                     ccCharBaseParam* bp = operateTarget->GetBaseParam();
+
                     if ((bp->type & (1 << eos->type)) && bp->id == eos->code) {
                         onum1++;
                     }
@@ -1770,6 +1804,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 14: {
             ccEvOperate* eos = (ccEvOperate*)eot;
+
             eot += sizeof(ccEvOperate) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1798,6 +1833,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 15: {
             ccEvMarker* eos = (ccEvMarker*)eot;
+
             eot += sizeof(ccEvMarker) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1807,6 +1843,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 switch (game->GetArea()) {
                 case 0: {
                     ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[eos->marker]);
+
                     sceVu0CopyVector(pos, dmy->pos);
                     break;
                 }
@@ -1814,6 +1851,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 case 2:
                     for (int i = 0; i < 16; i++) {
                         ccEvPos* ep = EventPosition(this, i);
+
                         if (ep->posnum == eos->marker) {
                             sceVu0CopyVector(pos, ep->pos);
                             break;
@@ -1848,6 +1886,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 16: {
             ccEvSelect* eos = (ccEvSelect*)eot;
+
             eot += sizeof(ccEvSelect) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1859,6 +1898,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 17: {
             ccEvBbs* eos = (ccEvBbs*)eot;
+
             eot += sizeof(ccEvBbs) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1870,6 +1910,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 18: {
             ccEvMail* eos = (ccEvMail*)eot;
+
             eot += sizeof(ccEvMail) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1882,6 +1923,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 19: {
             ccEvMail* eos = (ccEvMail*)eot;
+
             eot += sizeof(ccEvMail) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1893,6 +1935,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 20: {
             ccEvMail* eos = (ccEvMail*)eot;
+
             eot += sizeof(ccEvMail) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1904,6 +1947,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 21: {
             ccEvMail* eos = (ccEvMail*)eot;
+
             eot += sizeof(ccEvMail) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1915,6 +1959,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 22: {
             ccEvNews* eos = (ccEvNews*)eot;
+
             eot += sizeof(ccEvNews) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1926,6 +1971,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 23: {
             ccEvMember* eos = (ccEvMember*)eot;
+
             eot += sizeof(ccEvMember) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1942,6 +1988,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 24: {
             ccEvMember* eos = (ccEvMember*)eot;
+
             eot += sizeof(ccEvMember) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1958,6 +2005,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 25: {
             ccEvMember* eos = (ccEvMember*)eot;
+
             eot += sizeof(ccEvMember) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1969,11 +2017,13 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 26: {
             ccEvMember* eos = (ccEvMember*)eot;
+
             eot += sizeof(ccEvMember) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
                 for (int i = 1; i < 3; i++) {
                     int id = PartyMemberIDOf(&ccPartyManager, i);
+
                     if (id != -1 && id != eos->code) {
                         onum1++;
                         break;
@@ -1984,6 +2034,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 27: {
             ccEvMember* eos = (ccEvMember*)eot;
+
             eot += sizeof(ccEvMember) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -1995,6 +2046,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 28: {
             ccEvTarget* eos = (ccEvTarget*)eot;
+
             eot += sizeof(ccEvTarget) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -2029,9 +2081,11 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
 
                 if (TargetTypeOf(eos) != 2 && TargetTypeOf(eos) != 7) {
                     int en = 0;
+
                     if (num) {
                         for (i = 0; i < num; i++) {
                             ccCharBaseParam* bp = lobj->GetBaseParam();
+
                             if ((bp->type & (1 << TargetTypeOf(eos))) && bp->id == eos->code) {
                                 en++;
                                 break;
@@ -2050,6 +2104,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 29: {
             ccEvTarget* eos = (ccEvTarget*)eot;
+
             eot += sizeof(ccEvTarget) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -2076,9 +2131,11 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
 
                 if (TargetTypeOf(eos) != 7) {
                     int en = 0;
+
                     if (num) {
                         for (i = 0; i < num; i++) {
                             ccCharBaseParam* bp = lobj->GetBaseParam();
+
                             if ((bp->type & (1 << TargetTypeOf(eos))) && bp->id == eos->code) {
                                 en++;
                                 break;
@@ -2105,6 +2162,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
 
                 if (!ret) {
                     ccEntryObj* lobj = g_entCtrl->gimHead;
+
                     for (i = 0; i < g_entCtrl->gimNum; i++) {
                         if (lobj->objFlag && (lobj->base->type & 0x100000) && lobj->cmndFlag != 1) {
                             ret++;
@@ -2141,6 +2199,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 33: {
             ccEvItem* eos = (ccEvItem*)eot;
+
             eot += sizeof(ccEvItem) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -2157,6 +2216,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
 
                     if (eos->code == 0 && ret == 0) {
                         char* imp = ImportantItemListOf(saveData);
+
                         if (eos->category == 15 && imp[eos->id] > 0) {
                             break;
                         }
@@ -2193,6 +2253,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
 
                     if (eos->code == 0 && ret == 0) {
                         char* imp = ImportantItemListOf(saveData);
+
                         if (eos->category == 15) {
                             if (imp[eos->id] > 0) {
                                 switch (eos->comp) {
@@ -2225,6 +2286,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 34: {
             ccEvOpenFriendship* eos = (ccEvOpenFriendship*)eot;
+
             eot += sizeof(ccEvOpenFriendship) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -2251,6 +2313,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 35: {
             ccEvInput* eos = (ccEvInput*)eot;
+
             eot += sizeof(ccEvInput) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -2262,12 +2325,14 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 36: {
             ccEvTarget* eos = (ccEvTarget*)eot;
+
             eot += sizeof(ccEvTarget) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
                 ccChar* ch = GetEnemy(eos->code);
                 if (ch) {
                     ccEnemyParam* ep = (ccEnemyParam*)ch->personality;
+
                     if (ep->PPcount) {
                         onum1++;
                     }
@@ -2277,6 +2342,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 37: {
             ccEvMember* eos = (ccEvMember*)eot;
+
             eot += sizeof(ccEvMember) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -2288,6 +2354,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 38: {
             ccEvMember* eos = (ccEvMember*)eot;
+
             eot += sizeof(ccEvMember) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -2299,6 +2366,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
         }
         case 39: {
             ccEvNumComp* eos = (ccEvNumComp*)eot;
+
             eot += sizeof(ccEvNumComp) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
@@ -2551,6 +2619,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         switch (tag) {
         case 0x1: {
             ccEvFlagGrp* eos = (ccEvFlagGrp*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 i = eos->grp;
@@ -2568,6 +2637,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x2: {
             ccEvFlagLocal* eos = (ccEvFlagLocal*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 if (eos->num >= 30) {
@@ -2586,6 +2656,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x3: {
             ccEvFlagLocal* eos = (ccEvFlagLocal*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 ClearEventFlag(saveData, grp, eos->num);
@@ -2600,6 +2671,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x5: {
             ccEvWait* eos = (ccEvWait*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 i = 0;
@@ -2611,9 +2683,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x6: {
             ccEvMessage* eos = (ccEvMessage*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccEvMsgData* sm;
+
                 sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
                 sm += eos->msg;
                 ccMsgData m;
@@ -2742,9 +2816,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x8: {
             ccEvMessage* eos = (ccEvMessage*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccEvMsgData* sm;
+
                 sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
                 sm += eos->msg;
                 ccLayer* msgLayer;
@@ -2754,9 +2830,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x9: {
             ccEvMessage* eos = (ccEvMessage*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccEvMsgData* sm;
+
                 sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
                 sm += eos->msg;
                 ccLayer* msgLayer;
@@ -2766,6 +2844,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0xa: {
             ccEvStream* eos = (ccEvStream*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (GameStatus(game) == 5) {
@@ -2813,6 +2892,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0xb: {
             ccEvEntry* eos = (ccEvEntry*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (AddEntry(eos) == -1) {
@@ -2823,6 +2903,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0xc: {
             ccEvEntryMc* eos = (ccEvEntryMc*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (AddEntryMc(eos) == -1) {
@@ -2833,6 +2914,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0xd: {
             ccEvTarget* eos = (ccEvTarget*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (eos->type == 2) {
@@ -2851,6 +2933,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 }
                 else if (eos->type == 6 || eos->type == 5) {
                     ccEntryObj* ch = GetEnemy(eos->code);
+
                     if (ch) {
                         g_entCtrl->deleteEnemy(ch);
                     }
@@ -2863,6 +2946,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0xe: {
             ccEvOperate* eos = (ccEvOperate*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 AddOperate(eos->num, eos->except, 0);
@@ -2871,6 +2955,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0xf: {
             ccEvOperate* eos = (ccEvOperate*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 DelOperate(eos->num, eos->except, 0);
@@ -2879,6 +2964,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0xa5: {
             ccEvOperate* eos = (ccEvOperate*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 AddOperate(eos->num, eos->except, 1);
@@ -2887,6 +2973,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0xa6: {
             ccEvOperate* eos = (ccEvOperate*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 DelOperate(eos->num, eos->except, 1);
@@ -2895,6 +2982,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x10: {
             ccEvTarget* eos = (ccEvTarget*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 AddTarget(eos);
@@ -2903,6 +2991,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x11: {
             ccEvTarget* eos = (ccEvTarget*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 DelTarget(eos);
@@ -2923,6 +3012,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x14: {
             ccEvAreaCode* eos = (ccEvAreaCode*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 AddAreaCode(eos);
@@ -2931,6 +3021,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x15: {
             ccEvAreaCode* eos = (ccEvAreaCode*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 DelAreaCode(eos);
@@ -2939,6 +3030,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x66: {
             ccEvDtList* eos = (ccEvDtList*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 if (!WallOn(saveData, eos->num)) {
@@ -2949,6 +3041,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x67: {
             ccEvDtList* eos = (ccEvDtList*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 if (!BgmOn(saveData, eos->num)) {
@@ -2959,6 +3052,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x68: {
             ccEvBbs* eos = (ccEvBbs*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (!BbsFlag(eos->thread, eos->msg)) {
@@ -2972,6 +3066,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x69: {
             ccEvBbs* eos = (ccEvBbs*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 SetBbsFlag(eos->thread, eos->msg, 0);
@@ -2980,6 +3075,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x6a: {
             ccEvBbs* eos = (ccEvBbs*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (!BbsFlag(eos->thread, eos->msg)) {
@@ -2993,6 +3089,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x6b: {
             ccEvMail* eos = (ccEvMail*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (!saveData->GetMailStatus(eos->msg)) {
@@ -3006,10 +3103,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x6c: {
             ccEvMail* eos = (ccEvMail*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (!saveData->GetMailStatus(eos->msg)) {
                     int vol = (grp / 50) / 2;
+
                     if (saveData->clearFlag <= vol) {
                         saveData->NewMail(eos->msg);
                     }
@@ -3017,6 +3116,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             }
             else if (lv > 0) {
                 int vol = (grp / 50) / 2;
+
                 if (saveData->clearFlag <= vol) {
                     saveData->ReadNewMail(eos->msg);
                 }
@@ -3025,6 +3125,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x6d: {
             ccEvMailMemSave* eos = (ccEvMailMemSave*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (!saveData->GetMailStatus(eos->msg) && (CheckPartyMemberSave(saveData, eos->code))) {
@@ -3038,6 +3139,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x6e: {
             ccEvMail* eos = (ccEvMail*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 saveData->SetMailStatus(eos->msg, 0);
@@ -3046,6 +3148,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x6f: {
             ccEvNews* eos = (ccEvNews*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 if (!NewsState(saveData, eos->news)) {
@@ -3056,6 +3159,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x70: {
             ccEvNews* eos = (ccEvNews*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 SetNewsState(saveData, eos->news, 0);
@@ -3064,6 +3168,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x16: {
             ccEvCamSetVpPos* eos = (ccEvCamSetVpPos*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 cam.vpCtrl = 0;
@@ -3079,6 +3184,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x17: {
             ccEvCamSetVpChar* eos = (ccEvCamSetVpChar*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 cam.vpCtrl = 0;
@@ -3112,6 +3218,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x18: {
             ccEvCamSetVpChar* eos = (ccEvCamSetVpChar*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 cam.vpCtrl = 1;
@@ -3148,6 +3255,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x19: {
             ccEvCamSetVpMarker* eos = (ccEvCamSetVpMarker*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 cam.vpCtrl = 0;
@@ -3155,6 +3263,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 switch (game->GetArea()) {
                 case 0: {
                     ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[eos->marker]);
+
                     sceVu0CopyVector(cam.vpTarget, dmy->pos);
                     break;
                 }
@@ -3162,6 +3271,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 case 2:
                     for (int i = 0; i < 16; i++) {
                         ccEvPos* ep = EventPosition(this, i);
+
                         if (ep->posnum == eos->marker) {
                             sceVu0CopyVector(cam.vpTarget, ep->pos);
                             break;
@@ -3178,6 +3288,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x1a: {
             ccEvCamSetVpPos* eos = (ccEvCamSetVpPos*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 cam.vpCtrl = 0;
@@ -3200,6 +3311,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x1b: {
             ccEvCamSetVpChar* eos = (ccEvCamSetVpChar*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 cam.vpCtrl = 0;
@@ -3240,6 +3352,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x1c: {
             ccEvCamSetVpMarker* eos = (ccEvCamSetVpMarker*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 cam.vpCtrl = 0;
@@ -3248,6 +3361,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 switch (game->GetArea()) {
                 case 0: {
                     ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[eos->marker]);
+
                     sceVu0CopyVector(pos, dmy->pos);
                     break;
                 }
@@ -3255,6 +3369,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 case 2:
                     for (int i = 0; i < 16; i++) {
                         ccEvPos* ep = EventPosition(this, i);
+
                         if (ep->posnum == eos->marker) {
                             sceVu0CopyVector(pos, ep->pos);
                             break;
@@ -3277,6 +3392,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x1d: {
             ccEvCamChgVpPos* eos = (ccEvCamChgVpPos*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 cam.vpCtrl = 0;
@@ -3292,6 +3408,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x1e: {
             ccEvCamChgVpChar* eos = (ccEvCamChgVpChar*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 cam.vpCtrl = 0;
@@ -3325,6 +3442,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x1f: {
             ccEvCamChgVpChar* eos = (ccEvCamChgVpChar*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 cam.vpCtrl = 1;
@@ -3340,6 +3458,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x20: {
             ccEvCamChgVpMarker* eos = (ccEvCamChgVpMarker*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 cam.vpCtrl = 0;
@@ -3347,6 +3466,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 switch (game->GetArea()) {
                 case 0: {
                     ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[eos->marker]);
+
                     sceVu0CopyVector(cam.vpTarget, dmy->pos);
                     break;
                 }
@@ -3354,6 +3474,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 case 2:
                     for (int i = 0; i < 16; i++) {
                         ccEvPos* ep = EventPosition(this, i);
+
                         if (ep->posnum == eos->marker) {
                             sceVu0CopyVector(cam.vpTarget, ep->pos);
                             break;
@@ -3370,6 +3491,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x21: {
             ccEvCamSetCp* eos = (ccEvCamSetCp*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 cam.cpCtrl = 2;
@@ -3385,6 +3507,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x22: {
             ccEvCamChgCp* eos = (ccEvCamChgCp*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 cam.cpCtrl = 2;
@@ -3400,6 +3523,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x23: {
             ccEvCamChgCp* eos = (ccEvCamChgCp*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 cam.cpCtrl = 3;
@@ -3426,6 +3550,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv > 1) {
                 ccEvMsgData* sm;
                 ccMsgData m;
+
                 sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
                 if (camCtrlType) {
                     sm += 55;
@@ -3474,6 +3599,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv > 1) {
                 ccEvMsgData* sm;
                 ccMsgData m;
+
                 sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
                 if (camCtrlType) {
                     sm += 56;
@@ -3522,6 +3648,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv > 1) {
                 ccEvMsgData* sm;
                 ccMsgData m;
+
                 sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
                 if (camCtrlType) {
                     sm += 57;
@@ -3562,6 +3689,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x30: {
             ccEvCamera* eos = (ccEvCamera*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 cam.vpCtrl = 1;
@@ -3605,6 +3733,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvCamz* lzp;
             sceVu0FVECTOR lvec;
             ccEvCamzSet* eos = (ccEvCamzSet*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 lzp = &cam.zcam[0];
@@ -3642,6 +3771,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvCamz* lzp;
             sceVu0FVECTOR lvec;
             ccEvCamzChg* eos = (ccEvCamzChg*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 lzp = &cam.zcam[0];
@@ -3680,6 +3810,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         case 0x2a: {
             ccEvCamz* lzp;
             ccEvCamzType* eos = (ccEvCamzType*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 lzp = &cam.zcam[0];
@@ -3693,6 +3824,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvCamz* lzp;
             sceVu0FVECTOR lvec;
             ccEvCamzInpSet* eos = (ccEvCamzInpSet*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (eos->num > 16) {
@@ -3717,6 +3849,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         case 0x2c: {
             ccEvCamz* lzp;
             ccEvCamzInpChg* eos = (ccEvCamzInpChg*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (eos->num > 16) {
@@ -3749,10 +3882,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccChar* ch = 0;
             ccEntryParam param;
             ccEvRadiator* eos = (ccEvRadiator*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (eos->type) {
                     int t = 1 << eos->type;
+
                     if (t & 4) {
                         ch = GetSpc(eos->code);
                     }
@@ -3804,11 +3939,13 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x2e: {
             ccEvBossSmoke* eos = (ccEvBossSmoke*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccEntryParam param;
                 ccEntryObj* lobj = g_entCtrl->gimHead;
                 int i;
+
                 for (i = 0; i < g_entCtrl->gimNum; i++) {
                     if (lobj->entParam.id == 19) {
                         goto found;
@@ -3839,6 +3976,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         case 0x2f: {
             if (lv > 1) {
                 ccEntryObj* lobj = g_entCtrl->gimHead;
+
                 for (int i = 0; i < g_entCtrl->gimNum; i++) {
                     if (lobj->entParam.id == 19) {
                         g_entCtrl->deleteGimmick(lobj);
@@ -3874,10 +4012,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x33: {
             ccEvPcAct* eos = (ccEvPcAct*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (eos->code == 29 || eos->code == 158) {
                     ccMerchan* ch = (ccMerchan*)GetNpc(eos->code);
+
                     if (ch) {
                         ch->actNum = eos->param;
                         ch->actProcess = 0;
@@ -3885,6 +4025,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 }
                 else {
                     ccRtownPC* ch = (ccRtownPC*)GetNpc(eos->code);
+
                     if (ch) {
                         ch->evActNum = eos->param;
                         ch->evActProcess = 0;
@@ -3895,10 +4036,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x34: {
             ccEvPcMovePos* eos = (ccEvPcMovePos*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (eos->code != 29 && eos->code != 158) {
                     ccRtownPC* ch = (ccRtownPC*)GetNpc(eos->code);
+
                     if (ch) {
                         ch->evActNum = -1;
                         ch->evActProcess = 0;
@@ -3915,10 +4058,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x35: {
             ccEvPcMoveRD* eos = (ccEvPcMoveRD*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (eos->code != 29 && eos->code != 158) {
                     ccRtownPC* ch = (ccRtownPC*)GetNpc(eos->code);
+
                     if (ch) {
                         ch->evActNum = -1;
                         ch->evActProcess = 0;
@@ -3936,10 +4081,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x36: {
             ccEvPcMoveMarker* eos = (ccEvPcMoveMarker*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (eos->code != 29 && eos->code != 158) {
                     ccRtownPC* ch = (ccRtownPC*)GetNpc(eos->code);
+
                     if (ch) {
                         ch->evActNum = -1;
                         ch->evActProcess = 0;
@@ -3947,6 +4094,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         switch (game->GetArea()) {
                         case 0: {
                             ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[eos->marker]);
+
                             sceVu0CopyVector(pos, dmy->pos);
                             break;
                         }
@@ -3954,6 +4102,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         case 2:
                             for (int i = 0; i < 16; i++) {
                                 ccEvPos* ep = EventPosition(this, i);
+
                                 if (ep->posnum == eos->marker) {
                                     sceVu0CopyVector(pos, ep->pos);
                                     break;
@@ -3971,10 +4120,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x37: {
             ccEvPcMoveChar* eos = (ccEvPcMoveChar*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (eos->code != 29 && eos->code != 158) {
                     ccRtownPC* ch = (ccRtownPC*)GetNpc(eos->code);
+
                     if (ch) {
                         ch->evActNum = -1;
                         ch->evActProcess = 0;
@@ -3992,6 +4143,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
                         if (tch) {
                             sceVu0FVECTOR post;
+
                             sceVu0CopyVector(post, tch->pos);
                             float rot = DEG2RAD(eos->rot);
                             float dist = 10.0f * eos->dist;
@@ -4006,9 +4158,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x3c: {
             ccEvPcAct* eos = (ccEvPcAct*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccSpcChar* ch = 0;
+
                 if (eos->code >= 0) {
                     for (i = 0; i < 5; i++) {
                         if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
@@ -4075,6 +4229,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 else if (eos->code == -3) {
                     for (int j = 0; j < 3; j++) {
                         int code = PartyMemberIDOf(&ccPartyManager, j);
+
                         if (code >= 0) {
                             for (i = 0; i < 5; i++) {
                                 if (code == RegistryIDOf(&ccSpcManager, i)) {
@@ -4134,6 +4289,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 }
                 else {
                     int code = PartyMemberIDOf(&ccPartyManager, -eos->code);
+
                     if (code >= 0) {
                         for (i = 0; i < 5; i++) {
                             if (code == RegistryIDOf(&ccSpcManager, i)) {
@@ -4195,9 +4351,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x3d: {
             ccEvPcMovePos* eos = (ccEvPcMovePos*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccSpcChar* ch;
+
                 if (eos->code >= 0) {
                     ch = GetSpc(eos->code);
                 }
@@ -4220,9 +4378,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0xa4: {
             ccEvPcMovePos* eos = (ccEvPcMovePos*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccSpcChar* ch;
+
                 if (eos->code >= 0) {
                     ch = GetSpc(eos->code);
                 }
@@ -4245,9 +4405,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x3e: {
             ccEvPcMoveRD* eos = (ccEvPcMoveRD*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccSpcChar* ch = 0;
+
                 for (i = 0; i < 5; i++) {
                     if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
                         ch = RegistryCharOf(&ccSpcManager, i);
@@ -4271,9 +4433,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x3f: {
             ccEvPcMoveMarker* eos = (ccEvPcMoveMarker*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccSpcChar* ch = 0;
+
                 for (i = 0; i < 5; i++) {
                     if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
                         ch = RegistryCharOf(&ccSpcManager, i);
@@ -4288,6 +4452,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     switch (game->GetArea()) {
                     case 0: {
                         ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[eos->marker]);
+
                         sceVu0CopyVector(pos, dmy->pos);
                         break;
                     }
@@ -4295,6 +4460,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     case 2:
                         for (int i = 0; i < 16; i++) {
                             ccEvPos* ep = EventPosition(this, i);
+
                             if (ep->posnum == eos->marker) {
                                 sceVu0CopyVector(pos, ep->pos);
                                 break;
@@ -4311,9 +4477,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x40: {
             ccEvPcMoveChar* eos = (ccEvPcMoveChar*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccSpcChar* ch = 0;
+
                 for (i = 0; i < 5; i++) {
                     if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
                         ch = RegistryCharOf(&ccSpcManager, i);
@@ -4338,6 +4506,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
                     if (tch) {
                         sceVu0FVECTOR post;
+
                         sceVu0CopyVector(post, tch->pos);
                         float rot = DEG2RAD(eos->rot);
                         float dist = 10.0f * eos->dist;
@@ -4351,6 +4520,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x41: {
             ccEvPcAct* eos = (ccEvPcAct*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (eos->code >= 0) {
@@ -4364,6 +4534,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 else if (eos->code == -3) {
                     for (int j = 0; j < 3; j++) {
                         int code = PartyMemberIDOf(&ccPartyManager, j);
+
                         if (code >= 0) {
                             for (i = 0; i < 5; i++) {
                                 if (code == RegistryIDOf(&ccSpcManager, i)) {
@@ -4376,6 +4547,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 }
                 else {
                     int code = PartyMemberIDOf(&ccPartyManager, -eos->code);
+
                     if (code >= 0) {
                         for (i = 0; i < 5; i++) {
                             if (code == RegistryIDOf(&ccSpcManager, i)) {
@@ -4390,12 +4562,14 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x42: {
             ccEvPcAct* eos = (ccEvPcAct*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (eos->code >= 0) {
                     for (i = 0; i < 5; i++) {
                         if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
                             ccSpcChar* ch = RegistryCharOf(&ccSpcManager, i);
+
                             if (ch) {
                                 if (eos->param) {
                                     ccEntryCmnd(ch);
@@ -4411,10 +4585,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 else if (eos->code == -3) {
                     for (int j = 0; j < 3; j++) {
                         int code = PartyMemberIDOf(&ccPartyManager, j);
+
                         if (code >= 0) {
                             for (i = 0; i < 5; i++) {
                                 if (code == RegistryIDOf(&ccSpcManager, i)) {
                                     ccSpcChar* ch = RegistryCharOf(&ccSpcManager, i);
+
                                     if (ch) {
                                         if (eos->param) {
                                             ccEntryCmnd(ch);
@@ -4431,10 +4607,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 }
                 else {
                     int code = PartyMemberIDOf(&ccPartyManager, -eos->code);
+
                     if (code >= 0) {
                         for (i = 0; i < 5; i++) {
                             if (code == RegistryIDOf(&ccSpcManager, i)) {
                                 ccSpcChar* ch = RegistryCharOf(&ccSpcManager, i);
+
                                 if (ch) {
                                     if (eos->param) {
                                         ccEntryCmnd(ch);
@@ -4453,13 +4631,16 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x38: {
             ccEvPcPos* eos = (ccEvPcPos*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccChar* ch = GetNpc(eos->code);
+
                 if (ch) {
                     switch (game->GetArea()) {
                     case 0: {
                         ccDummyPosRotChunk* dmy = (ccDummyPosRotChunk*)GetChunk(worldman->roottown->ccs, markerEvTbl[eos->marker]);
+
                         sceVu0CopyVector(ch->pos, dmy->pos);
                         sceVu0CopyVector(ch->dirc, dmy->rot);
                         break;
@@ -4468,6 +4649,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     case 2:
                         for (int i = 0; i < 16; i++) {
                             ccEvPos* ep = EventPosition(this, i);
+
                             if (ep->posnum == eos->marker) {
                                 sceVu0CopyVector(ch->pos, ep->pos);
                                 sceVu0FVECTOR rot;
@@ -4487,11 +4669,14 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x39: {
             ccEvPcPosDirect* eos = (ccEvPcPosDirect*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccChar* ch = GetNpc(eos->code);
+
                 if (ch) {
                     sceVu0FVECTOR pos;
+
                     pos[0] = 10.0f * eos->p0;
                     pos[1] = 10.0f * eos->p1;
                     pos[2] = 10.0f * eos->p2;
@@ -4503,11 +4688,14 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x3a: {
             ccEvPcRot* eos = (ccEvPcRot*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccChar* ch = GetNpc(eos->code);
+
                 if (ch) {
                     sceVu0FVECTOR rot;
+
                     rot[0] = 0.0f;
                     rot[1] = 0.0f;
                     rot[2] = DEG2RAD(eos->dirc);
@@ -4515,6 +4703,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     if (eos->chg) {
                         ccEntryObj* lo = (ccEntryObj*)ch;
                         int p = eos->chg == 1 ? 64 : eos->chg;
+
                         lo->grotDeg = eos->dirc;
                         lo->grotSpd = p;
                     }
@@ -4527,12 +4716,15 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x3b: {
             ccEvPcRotChar* eos = (ccEvPcRotChar*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccChar* ch = GetNpc(eos->code);
+
                 if (ch) {
                     ccChar* tch = 0;
                     int t = 1 << eos->typet;
+
                     if (t & 4) {
                         tch = GetSpc(eos->codet);
                     }
@@ -4547,6 +4739,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         sceVu0FVECTOR pos;
                         sceVu0FVECTOR post;
                         sceVu0FVECTOR rot;
+
                         sceVu0CopyVector(pos, ch->pos);
                         sceVu0CopyVector(post, tch->pos);
                         rot[0] = 0.0f;
@@ -4556,6 +4749,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         if (eos->chg) {
                             ccEntryObj* lo = (ccEntryObj*)ch;
                             int p = eos->chg == 1 ? 64 : eos->chg;
+
                             lo->grotDeg = RAD2DEG(rot[2]);
                             lo->grotSpd = p;
                         }
@@ -4569,9 +4763,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x43: {
             ccEvPcPos* eos = (ccEvPcPos*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccSpcChar* ch;
+
                 if (eos->code >= 0) {
                     ch = GetSpc(eos->code);
                 }
@@ -4583,6 +4779,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     switch (game->GetArea()) {
                     case 0: {
                         ccDummyPosRotChunk* dmy = (ccDummyPosRotChunk*)GetChunk(worldman->roottown->ccs, markerEvTbl[eos->marker]);
+
                         sceVu0CopyVector(ch->pos, dmy->pos);
                         ch->ai->SetDircZ(RAD2DEG(dmy->rot[2]));
                         break;
@@ -4592,6 +4789,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         if (eos->marker >= 0) {
                             for (int i = 0; i < 16; i++) {
                                 ccEvPos* ep = EventPosition(this, i);
+
                                 if (ep->posnum == eos->marker) {
                                     sceVu0CopyVector(ch->pos, ep->pos);
                                     ch->ai->SetDircZ(RAD2DEG(ep->dirc));
@@ -4601,6 +4799,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         }
                         else {
                             sceVu0FVECTOR tp;
+
                             sceVu0CopyVector(tp, ch->pos);
                             float td = ccGetDircPL(tp);
                             tp[0] = -200.0f * sinf(td);
@@ -4616,9 +4815,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x44: {
             ccEvPcPos* eos = (ccEvPcPos*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccSpcChar* ch = (ccSpcChar*)PartyMemberOf(&ccPartyManager, 1);
+
                 if (ch) {
                     if (eos->code == CharacterIDOf(ch)) {
                         ch = (ccSpcChar*)PartyMemberOf(&ccPartyManager, 2);
@@ -4636,6 +4837,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     switch (game->GetArea()) {
                     case 0: {
                         ccDummyPosRotChunk* dmy = (ccDummyPosRotChunk*)GetChunk(worldman->roottown->ccs, markerEvTbl[eos->marker]);
+
                         sceVu0CopyVector(ch->pos, dmy->pos);
                         ch->ai->SetDircZ(RAD2DEG(dmy->rot[2]));
                         break;
@@ -4644,6 +4846,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     case 2:
                         for (int i = 0; i < 16; i++) {
                             ccEvPos* ep = EventPosition(this, i);
+
                             if (ep->posnum == eos->marker) {
                                 sceVu0CopyVector(ch->pos, ep->pos);
                                 ch->ai->SetDircZ(RAD2DEG(ep->dirc));
@@ -4658,9 +4861,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x46: {
             ccEvPcPosDirect* eos = (ccEvPcPosDirect*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccSpcChar* ch;
+
                 if (eos->code >= 0) {
                     ch = GetSpc(eos->code);
                 }
@@ -4670,6 +4875,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
                 if (ch) {
                     sceVu0FVECTOR pos;
+
                     pos[0] = 10.0f * eos->p0;
                     pos[1] = 10.0f * eos->p1;
                     pos[2] = 10.0f * eos->p2;
@@ -4681,9 +4887,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x45: {
             ccEvPcPosDirect* eos = (ccEvPcPosDirect*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccSpcChar* ch = (ccSpcChar*)PartyMemberOf(&ccPartyManager, 1);
+
                 if (ch) {
                     if (eos->code == CharacterIDOf(ch)) {
                         ch = (ccSpcChar*)PartyMemberOf(&ccPartyManager, 2);
@@ -4699,6 +4907,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
                 if (ch) {
                     sceVu0FVECTOR pos;
+
                     pos[0] = 10.0f * eos->p0;
                     pos[1] = 10.0f * eos->p1;
                     pos[2] = 10.0f * eos->p2;
@@ -4710,9 +4919,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x47: {
             ccEvPcRot* eos = (ccEvPcRot*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccSpcChar* ch;
+
                 if (eos->code >= 0) {
                     ch = GetSpc(eos->code);
                 }
@@ -4740,9 +4951,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x48: {
             ccEvPcRotChar* eos = (ccEvPcRotChar*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccSpcChar* ch;
+
                 if (eos->code >= 0) {
                     ch = GetSpc(eos->code);
                 }
@@ -4753,6 +4966,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 if (ch) {
                     ccChar* tch = 0;
                     int t = 1 << eos->typet;
+
                     if (t & 4) {
                         tch = GetSpc(eos->codet);
                     }
@@ -4766,6 +4980,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     if (tch) {
                         sceVu0FVECTOR pos;
                         sceVu0FVECTOR post;
+
                         sceVu0CopyVector(pos, ch->pos);
                         sceVu0CopyVector(post, tch->pos);
                         float dirc = ccGetDirc(pos, post);
@@ -4789,9 +5004,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x49: {
             ccEvCondition* eos = (ccEvCondition*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccChar* ch = GetSpc(eos->code);
+
                 if (ch) {
                     ccItemSkillCompel(ch, ch, eos->skill, 0);
                 }
@@ -4800,12 +5017,15 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x4a: {
             ccEvPcPos* eos = (ccEvPcPos*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccChar* ch = GetEnemy(eos->code);
+
                 if (ch) {
                     for (int i = 0; i < 16; i++) {
                         ccEvPos* ep = EventPosition(this, i);
+
                         if (ep->posnum == eos->marker) {
                             sceVu0CopyVector(ch->pos, ep->pos);
                             sceVu0FVECTOR rot;
@@ -4823,10 +5043,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x4b: {
             ccEvAffect* eos = (ccEvAffect*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccChar* ch = 0;
                 int t = 1 << eos->type;
+
                 if (t & 4) {
                     ch = GetSpc(eos->code);
                 }
@@ -4845,10 +5067,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x4c: {
             ccEvAffect* eos = (ccEvAffect*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccChar* ch = 0;
                 int t = 1 << eos->type;
+
                 if (t & 4) {
                     ch = GetSpc(eos->code);
                 }
@@ -4867,6 +5091,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x4d: {
             ccEvMember* eos = (ccEvMember*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccPartyManager.AddMember(eos->code);
@@ -4878,6 +5103,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x4e: {
             ccEvMember* eos = (ccEvMember*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (eos->code >= 0) {
@@ -4906,6 +5132,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x4f: {
             ccEvMember* eos = (ccEvMember*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 SetPartyMemberFlag(saveData, eos->code);
@@ -4915,6 +5142,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x50: {
             ccEvMember* eos = (ccEvMember*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 if (lv > 1) {
@@ -4934,6 +5162,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x51: {
             ccEvMember* eos = (ccEvMember*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 SetPartyMemberCall(saveData, eos->code);
@@ -4945,6 +5174,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x52: {
             ccEvMember* eos = (ccEvMember*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 if (!(saveData->partyMemberCall & 0x80000000)) {
@@ -4958,6 +5188,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x53: {
             ccEvMember* eos = (ccEvMember*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 ClearPartyMemberCall(saveData, eos->code);
@@ -4984,6 +5215,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x56: {
             ccEvMember* eos = (ccEvMember*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 SetPartyMemberExp(saveData, eos->code);
@@ -4992,6 +5224,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x57: {
             ccEvMember* eos = (ccEvMember*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 ClearPartyMemberExp(saveData, eos->code);
@@ -5003,6 +5236,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 saveData->partyMemberSave = 0;
                 for (i = 0; i < 3; i++) {
                     int id = PartyMemberIDOf(&ccPartyManager, i);
+
                     if (id >= 0) {
                         saveData->partyMemberSave |= 1 << id;
                     }
@@ -5012,12 +5246,14 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x59: {
             ccEvAreaCodeAdd* eos = (ccEvAreaCodeAdd*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 EVENTAREA_INFO* info = worldman->GetEventAreaInfo(eos->code);
                 WORDPARAM* a = worldman->GetWordParamFromEvCode(eos->code, 0);
                 WORDPARAM* b = worldman->GetWordParamFromEvCode(eos->code, 1);
                 WORDPARAM* c = worldman->GetWordParamFromEvCode(eos->code, 2);
+
                 saveData->SetGateList(info->server, eos->code);
                 SetWordFlag(saveData, a->ID);
                 SetWordFlag(saveData, b->ID);
@@ -5027,12 +5263,14 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x5a: {
             ccEvAreaCodeAdd* eos = (ccEvAreaCodeAdd*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 EVENTAREA_INFO* info = worldman->GetEventAreaInfo(eos->code);
                 WORDPARAM* a = worldman->GetWordParamFromEvCode(eos->code, 0);
                 WORDPARAM* b = worldman->GetWordParamFromEvCode(eos->code, 1);
                 WORDPARAM* c = worldman->GetWordParamFromEvCode(eos->code, 2);
+
                 if (lv > 1) {
                     ccSeOn(74);
                     char str0[64];
@@ -5056,27 +5294,33 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x5b: {
             ccEvAreaCodeAdd* eos = (ccEvAreaCodeAdd*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 EVENTAREA_INFO* info = worldman->GetEventAreaInfo(eos->code);
+
                 SetGateMark(saveData, info->server, eos->code);
             }
             break;
         }
         case 0x5c: {
             ccEvAreaCodeAdd* eos = (ccEvAreaCodeAdd*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 EVENTAREA_INFO* info = worldman->GetEventAreaInfo(eos->code);
+
                 ClearGateMark(saveData, info->server, eos->code);
             }
             break;
         }
         case 0x5d: {
             ccEvAddItem* eos = (ccEvAddItem*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 ccChar* spc;
+
                 if (lv > 1 && eos->code != 0 && eos->category >= 0 && eos->category < 10 && (spc = GetSpc(eos->code))) {
                     ccMenu->AddSpcItem(spc, eos->category, eos->id, eos->num, 0);
                 }
@@ -5088,6 +5332,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x5e: {
             ccEvAddItem* eos = (ccEvAddItem*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 if (lv > 1) {
@@ -5108,6 +5353,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x5f: {
             ccEvAddItem* eos = (ccEvAddItem*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 saveData->DelItem(eos->code, eos->category, eos->id, eos->num);
@@ -5116,9 +5362,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x60: {
             ccEvAddGold* eos = (ccEvAddGold*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 ccSpcParam* ch = &saveData->spcParam[eos->code];
+
                 ch->base.gold += eos->num;
                 if (ch->base.gold > 9999999) {
                     ch->base.gold = 9999999;
@@ -5131,6 +5379,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0xa7: {
             ccEvDtItem* eos = (ccEvDtItem*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 if (lv > 1) {
@@ -5195,6 +5444,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x64: {
             ccEvScene* eos = (ccEvScene*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 game->ChangeScene(eos->area, eos->town, eos->field, eos->dungeon, eos->floor, eos->block);
@@ -5203,6 +5453,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x65: {
             ccEvChangeReq* eos = (ccEvChangeReq*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (eos->num == 5) {
@@ -5217,6 +5468,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x73: {
             ccEvNum* eos = (ccEvNum*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 if (eos->num) {
@@ -5230,6 +5482,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x71: {
             ccEvFrameRate* eos = (ccEvFrameRate*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccSys->SetFrameRate(eos->rate);
@@ -5238,6 +5491,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x72: {
             ccEvOverlay* eos = (ccEvOverlay*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 switch (eos->num) {
@@ -5259,6 +5513,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x74: {
             ccEvSetPoint* eos = (ccEvSetPoint*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 SetEventPoint(eos->floor, eos->block, eos->evnum);
@@ -5267,9 +5522,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x75: {
             ccEvSetPos* eos = (ccEvSetPos*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 sceVu0FVECTOR pos;
+
                 pos[0] = 10.0f * eos->pos[0];
                 pos[1] = 10.0f * eos->pos[1];
                 pos[2] = 10.0f * eos->pos[2];
@@ -5280,6 +5537,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x76: {
             ccEvAreaCodeAdd* eos = (ccEvAreaCodeAdd*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 switch (eos->code) {
@@ -5306,6 +5564,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     WORDPARAM* a = worldman->GetWordParamFromEvCode(eos->code, 0);
                     WORDPARAM* b = worldman->GetWordParamFromEvCode(eos->code, 1);
                     WORDPARAM* c = worldman->GetWordParamFromEvCode(eos->code, 2);
+
                     worldman->SimGenerateCode(a->ID, b->ID, c->ID);
                     break;
                 }
@@ -5353,11 +5612,13 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x7c: {
             ccEvVirus* eos = (ccEvVirus*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv < 2 && lv > 0) {
                 WORDPARAM* a = worldman->GetWordParamFromEvCode(eos->code, 0);
                 WORDPARAM* b = worldman->GetWordParamFromEvCode(eos->code, 1);
                 WORDPARAM* c = worldman->GetWordParamFromEvCode(eos->code, 2);
+
                 worldman->SimGenerateCode(a->ID, b->ID, c->ID);
                 EVENTAREA_INFO* info = worldman->GetEventAreaInfo(eos->code);
                 BreakProtect(saveData, eos->code);
@@ -5381,6 +5642,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x7d: {
             ccEvTown* eos = (ccEvTown*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 SetTownMoveFlag(saveData, eos->town);
@@ -5402,6 +5664,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x80: {
             ccEvRoomBan* eos = (ccEvRoomBan*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 saveData->SetAreaBan(eos->field, eos->dungeon, eos->floor, eos->block);
@@ -5410,6 +5673,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x81: {
             ccEvRoomBan* eos = (ccEvRoomBan*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 saveData->ClearAreaBan(eos->field, eos->dungeon, eos->floor, eos->block);
@@ -5418,6 +5682,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x82: {
             ccEvRoom* eos = (ccEvRoom*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 worldman->RoomSelect(eos->floor, eos->block);
@@ -5426,10 +5691,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x83: {
             ccEvPointNum* eos = (ccEvPointNum*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 for (int i = 0; i < 16; i++) {
                     ccEvPoint* p = &evPoint[i];
+
                     if (p->evnum == eos->num) {
                         worldman->RoomSelect(p->floor, p->block);
                         break;
@@ -5440,6 +5707,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x84: {
             ccEvTarget* eos = (ccEvTarget*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (!holdTscb) {
@@ -5463,11 +5731,13 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x87: {
             ccEvSpcCol* eos = (ccEvSpcCol*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 for (i = 0; i < 5; i++) {
                     if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
                         ccChar* ch = RegistryCharOf(&ccSpcManager, i);
+
                         if (ch) {
                             ret = (float)eos->rate;
                             SetAffectColor(ch, eos->r | ((eos->b << 16) | (eos->g << 8)), ret);
@@ -5480,11 +5750,13 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x88: {
             ccEvMember* eos = (ccEvMember*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 for (i = 0; i < 5; i++) {
                     if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
                         ccChar* ch = RegistryCharOf(&ccSpcManager, i);
+
                         if (ch) {
                             ch->affectColorFix = 0;
                             ch->affectColor = 0;
@@ -5498,11 +5770,13 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x89: {
             ccEvPiroCol* eos = (ccEvPiroCol*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccEvMsgData* sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
                 ccChar* ch = 0;
                 int cnt;
+
                 for (i = 0; i < 5; i++) {
                     if (RegistryIDOf(&ccSpcManager, i) == 8) {
                         ch = RegistryCharOf(&ccSpcManager, i);
@@ -5573,6 +5847,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         break;
                     case 9: {
                         int col;
+
                         switch (eos->code) {
                         case 0:
                             ccSeOn(74);
@@ -5695,6 +5970,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x8a: {
             ccEvExecStatus* eos = (ccEvExecStatus*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 SetEventStatus(saveData, eos->index, eos->num);
@@ -5703,24 +5979,29 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x8b: {
             ccEvExecStatus* eos = (ccEvExecStatus*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 int num = EventStatus(saveData, eos->index);
+
                 SetEventStatus(saveData, eos->index, num + eos->num);
             }
             break;
         }
         case 0x8c: {
             ccEvExecStatus* eos = (ccEvExecStatus*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 int num = EventStatus(saveData, eos->index);
+
                 SetEventStatus(saveData, eos->index, num - eos->num);
             }
             break;
         }
         case 0x8d: {
             ccEvAreaCodeAdd* eos = (ccEvAreaCodeAdd*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 BreakProtect(saveData, eos->code);
@@ -5729,9 +6010,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x8e: {
             ccEvTalkNum* eos = (ccEvTalkNum*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 int tn = eos->num;
+
                 if (eos->code == 1 && saveData->parodyFlag) {
                     tn = 0;
                 }
@@ -5748,9 +6031,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x90: {
             ccEvMarker2Pos* eos = (ccEvMarker2Pos*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccDummyPosRotChunk* dmy;
+
                 switch (game->GetArea()) {
                 case 0:
                     dmy = EventMarker(markerEvTbl[eos->marker]);
@@ -5765,6 +6050,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     break;
                 case 2: {
                     int dn = game->GetDungeon();
+
                     dmy = (ccDummyPosRotChunk*)GetChunk(worldman->dungeon[dn]->ccs, markerEvTbl[eos->marker]);
                     break;
                 }
@@ -5776,19 +6062,23 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x91: {
             ccEvFade* eos = (ccEvFade*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccScFade* fd = ccMenu->menuFade;
                 int fn = fd->EntryFade(eos->cnt, 0, eos->alpha << 24, 0.0f, 0.0f, 512.0f, 448.0f);
+
                 eventMng->fadeNum = fn;
             }
             break;
         }
         case 0x92: {
             ccEvFade* eos = (ccEvFade*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccScFade* fd = ccMenu->menuFade;
+
                 fd->ContinueFade(FadeNumOf(eventMng), eos->cnt, eos->alpha << 24);
             }
             break;
@@ -5833,6 +6123,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x95: {
             ccEvExecFriendship* eos = (ccEvExecFriendship*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 saveData->AddFriendship(eos->code, eos->num);
@@ -5841,6 +6132,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x96: {
             ccEvMenuReq* eos = (ccEvMenuReq*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 RequestMenu(ccMenu, eos->num, 1);
@@ -5892,6 +6184,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x9a: {
             ccEvNum* eos = (ccEvNum*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (eos->num) {
@@ -5905,6 +6198,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x9b: {
             ccEvTown* eos = (ccEvTown*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 saveData->lastTown = eos->town;
@@ -5915,6 +6209,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv > 1) {
                 NameEntry_Control* nameEntry = new NameEntry_Control;
                 int flg = 0;
+
                 while (!flg) {
                     ccBreathThread(1);
                     flg = nameEntry->Main();
@@ -5956,6 +6251,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0xa0: {
             ccEvSoundCtrl* snd = (ccEvSoundCtrl*)eot;
+
             eot = (signed short*)(snd + 1);
             if (lv > 1) {
                 ccSndEvRequest(snd->cmd, snd->param0, snd->param1, snd->param2);
@@ -5964,10 +6260,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0xa1: {
             ccEvTarget* eos = (ccEvTarget*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccChar* ch = 0;
                 int t = 1 << eos->type;
+
                 if (t & 4) {
                     ch = GetSpc(eos->code);
                 }
@@ -5986,10 +6284,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0xa2: {
             ccEvTarget* eos = (ccEvTarget*)eot;
+
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccChar* ch = 0;
                 int t = 1 << eos->type;
+
                 if (t & 4) {
                     ch = GetSpc(eos->code);
                 }
@@ -6039,6 +6339,7 @@ void ccEvent::MenuBan()
     ccStoreSpcCondition();
     for (i = 0; i < 3; i++) {
         ccSpcChar* ch = (ccSpcChar*)ccPartyManager.memberChar[i];
+
         if (ch) {
             spcMode[i] = ch->ai->manualSW;
             ch->ManualModeAI(1);
@@ -6049,6 +6350,7 @@ void ccEvent::MenuBan()
     ccSpcConditionEffectOFF();
     for (i = 0; i < 5; i++) {
         ccSpcChar* ch = ccSpcManager.registry[i].charPtr;
+
         if (ch) {
             ccDeleteCmnd(ch);
             ch->ClearCondition((ccSpcParam*)ch->personality);
@@ -6069,6 +6371,7 @@ void ccEvent::MenuClr()
     SetMapStatus(1, ccMenu);
     for (i = 0; i < 5; i++) {
         ccSpcChar* ch = ccSpcManager.registry[i].charPtr;
+
         if (ch) {
             if (ch->actNum != 14) {
                 ccEntryCmnd(ch);
@@ -6084,6 +6387,7 @@ void ccEvent::MenuClr()
 
     for (i = 0; i < 3; i++) {
         ccSpcChar* ch = (ccSpcChar*)ccPartyManager.memberChar[i];
+
         if (ch) {
             if (game->area == 0) {
                 if (spcMode[i]) {
@@ -6198,6 +6502,7 @@ ccSpcChar* ccEvent::GetSpc(int code)
     }
     else {
         int n = -code;
+
         code = ccPartyManager.memberID[n];
         if (code >= 0) {
             for (int i = 0; i < 5; i++) {
@@ -6266,6 +6571,7 @@ int ccEvent::AddTarget(ccEvTarget* e)
 
     for (int i = 0; i < 16; i++) {
         ccEvTarget* t = &target[i];
+
         if (t->type == e->type && t->code == e->code) {
             return -1;
         }
@@ -6273,6 +6579,7 @@ int ccEvent::AddTarget(ccEvTarget* e)
 
     for (int i = 0; i < 16; i++) {
         ccEvTarget* t = &target[i];
+
         if (t->type == -1) {
             t->type = e->type;
             t->code = e->code;
@@ -6347,6 +6654,7 @@ void ccEvent::AddAreaCode(ccEvAreaCode* e)
 {
     for (int i = 0; i < 16; i++) {
         ccEvAreaCode* ac = &areaCode[i];
+
         if (ac->code == e->code && ac->except == e->except) {
             return;
         }
@@ -6354,6 +6662,7 @@ void ccEvent::AddAreaCode(ccEvAreaCode* e)
 
     for (int i = 0; i < 16; i++) {
         ccEvAreaCode* ac = &areaCode[i];
+
         if (ac->code < 0) {
             ac->code = e->code;
             ac->except = e->except;
@@ -6609,6 +6918,7 @@ void ccEvent::CamCtrl()
     if (cam.vpCtrl == 1) {
         ccChar* ch = 0;
         int t = 1 << cam.charType;
+
         if (t & 4) {
             ch = GetSpc(cam.charID);
         }
@@ -6662,6 +6972,7 @@ void ccEvent::CamCtrl()
             cam.rot[0] += s->rot[0];
             {
                 float r = s->rot[0];
+
                 if (r > 1.5707964f) {
                     s->rot[0] = -(3.1415927f - r);
                 }
@@ -6673,6 +6984,7 @@ void ccEvent::CamCtrl()
             cam.rot[1] += s->rot[1];
             {
                 float r = s->rot[1];
+
                 if (r > 1.5707964f) {
                     s->rot[1] = -(3.1415927f - r);
                 }
@@ -6698,6 +7010,7 @@ void ccEvent::CamCtrl()
     case 5:
         if (camCtrlType) {
             short pow = 0;
+
             if (ccSys->pad[0].direct & 8) {
                 if (ccSys->pad[0].pow[9] > 10) {
                     pow += (ccSys->pad[0].pow[9] - 10) * 2 + 0x180;
@@ -6754,6 +7067,7 @@ void ccEvent::CamCtrl()
     case 6:
         if (camCtrlType) {
             short pow = 0;
+
             if (ccSys->pad[0].direct & 8) {
                 if (ccSys->pad[0].pow[9] > 10) {
                     pow += (ccSys->pad[0].pow[9] - 10) * 2 + 0x180;
@@ -6823,6 +7137,7 @@ void ccEvent::CamCtrl()
             cam.rot[0] = DEG2RAD(r);
             if (ccSys->pad[0].direct & saveData->assignPADcamIn) {
                 float pow = 30.0f;
+
                 if (ccSys->pad[0].pow[9] > 128) {
                     pow += 0.75f * (ccSys->pad[0].pow[9] - 128);
                 }
@@ -6835,6 +7150,7 @@ void ccEvent::CamCtrl()
 
             if (ccSys->pad[0].direct & saveData->assignPADcamOut) {
                 float pow = 30.0f;
+
                 if (ccSys->pad[0].pow[11] > 128) {
                     pow += 0.75f * (ccSys->pad[0].pow[11] - 128);
                 }
@@ -7154,14 +7470,17 @@ static void ccThEvHold(ccTscb* tscb)
         case 6: {
             ccEntryObj* lobj = g_entCtrl->enHead;
             int num = g_entCtrl->enNum;
+
             if (num) {
                 for (int i = 0; i < num; i++) {
                     ccCharBaseParam* bp = lobj->base;
+
                     if ((bp->type & (1 << cate)) && bp->id == id) {
                         lobj->EntryAffect(0, 5, 0, 0, 0);
                         if (id == 130) {
                             sceVu0FVECTOR pos0;
                             sceVu0FVECTOR pos1;
+
                             sceVu0CopyVector(pos0, plw.pw->pos);
                             sceVu0CopyVector(pos1, lobj->pos);
                             pos0[2] = ccGetDirc(pos1, pos0);
@@ -7179,8 +7498,10 @@ static void ccThEvHold(ccTscb* tscb)
         }
         case 7: {
             ccTscb* bossTscb = eventMng->bossTscb;
+
             if (id == BossEntry(eventMng) && bossTscb && GetParam(bossTscb, 0)) {
                 ccChar* ch = ccCheckTargetTypeId(1 << cate, id);
+
                 ch->EntryAffect(0, 5, 0, 0, 0);
             }
             break;
@@ -7214,6 +7535,7 @@ void ccEnableThEvent(int lv)
     case 0:
         for (;;) {
             int ph = eventMng->enablePhase;
+
             if (ph == 1 || ph < 0) {
                 break;
             }
@@ -7224,6 +7546,7 @@ void ccEnableThEvent(int lv)
     case 2:
         for (;;) {
             int ph = eventMng->enablePhase;
+
             if (ph == 3 || ph < 0) {
                 break;
             }
@@ -7381,11 +7704,13 @@ void ccEventStream(int num, int mf)
 
         if (sm != 0) {
             int msg = ccGetStreamDemoMsg();
+
             if (msg == -1) {
                 ccMsg->Close();
             }
             else if (msg != -2) {
                 ccEvMsgData* smn = &sm[msg];
+
                 if (saveData->strWinMode || (smn->emode & 0x800)) {
                     m.emode = 512;
                     m.str[0] = 0;
@@ -7430,6 +7755,7 @@ void ccThEvent(ccTscb* tscb)
         if (GameStatus(game) == 5 && !game->gameCntStop && eventMng->enablePhase >= 4) {
             for (int i = 1; i < 3; i++) {
                 int id = ccPartyManager.memberID[i];
+
                 if (id > 0) {
                     UpdatePartyTime(saveData, id);
                     if (saveData->partyTime[id - 1] % 7560 == 0) {
@@ -7469,6 +7795,7 @@ void ccThEvent(ccTscb* tscb)
 
         if (!saveData->parodyFlag) {
             int m = 1;
+
             if ((saveData->eventFlag[100] & 0x4000000000000000L) && !(saveData->eventFlag[101] & 0x4000000000000000L)) {
                 m = 0;
             }
@@ -7610,16 +7937,20 @@ void ccEntryEventMng()
 
     for (int i = 0; i < 16; i++) {
         ccEvEntry* ent = EventEntry(eventMng, i);
+
         if (ent->type != -1) {
             int t = 1 << ent->type;
+
             if (t & 7) {
                 for (int i = 0; i < 5; i++) {
                     if (ent->code == RegistryIDOf(&ccSpcManager, i)) {
                         ccSpcChar* ch = ccSpcManager.registry[i].charPtr;
+
                         if (ent->marker >= 0) {
                             switch (game->GetArea()) {
                             case 0: {
                                 ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[ent->marker]);
+
                                 sceVu0CopyVector(pos, dmy->pos);
                                 sceVu0CopyVector(rot, dmy->rot);
                                 break;
@@ -7627,6 +7958,7 @@ void ccEntryEventMng()
                             case 1:
                             case 2: {
                                 ccEvPos* ep = 0;
+
                                 for (int i = 0; i < 16; i++) {
                                     ep = EventPosition(eventMng, i);
                                     if (ep->posnum == ent->marker) {
@@ -7637,6 +7969,7 @@ void ccEntryEventMng()
 
                                 if (ep->floor >= 9999 && ep->block >= 9999) {
                                     sceVu0FVECTOR posP;
+
                                     sceVu0CopyVector(posP, plw.pw->pos);
                                     sceVu0AddVector(pos, pos, posP);
                                 }
@@ -7665,6 +7998,7 @@ void ccEntryEventMng()
             }
             else if (t & 0x60) {
                 ccEvPos* ep = 0;
+
                 for (int i = 0; i < 16; i++) {
                     ep = EventPosition(eventMng, i);
                     if (ep->posnum == ent->marker) {
@@ -7678,6 +8012,7 @@ void ccEntryEventMng()
                     sceVu0CopyVector(param.pos, ep->pos);
                     if (ep->floor >= 9999 && ep->block >= 9999) {
                         sceVu0FVECTOR posP;
+
                         sceVu0CopyVector(posP, plw.pw->pos);
                         sceVu0AddVector(param.pos, param.pos, posP);
                     }
@@ -7720,11 +8055,13 @@ void ccEntryEventMng()
             }
             else if (t & 0x80) {
                 ccTscb* tscb = ccBossEntryStart(ent->code);
+
                 eventMng->bossTscb = tscb;
                 SetBossEntry(eventMng, ent->code);
             }
             else if (t & 0x18) {
                 ccChar* ch;
+
                 if (t & 0x10) {
                     ch = ccSetMerchant(ent->code);
                 }
@@ -7737,6 +8074,7 @@ void ccEntryEventMng()
                         switch (game->GetArea()) {
                         case 0: {
                             ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[ent->marker]);
+
                             sceVu0CopyVector(pos, dmy->pos);
                             sceVu0CopyVector(rot, dmy->rot);
                             break;
@@ -7744,6 +8082,7 @@ void ccEntryEventMng()
                         case 1:
                         case 2: {
                             ccEvPos* ep = 0;
+
                             for (int i = 0; i < 16; i++) {
                                 ep = EventPosition(eventMng, i);
                                 if (ep->posnum == ent->marker) {
@@ -7754,6 +8093,7 @@ void ccEntryEventMng()
                             sceVu0CopyVector(pos, ep->pos);
                             if (ep->floor >= 9999 && ep->block >= 9999) {
                                 sceVu0FVECTOR posP;
+
                                 sceVu0CopyVector(posP, plw.pw->pos);
                                 sceVu0AddVector(pos, pos, posP);
                             }
@@ -7782,9 +8122,11 @@ void ccEntryEventMng()
 
     for (int i = 0; i < 16; i++) {
         ccEvEntryMc* ent = EventEntryMc(eventMng, i);
+
         if (ent->type != -1) {
             if (ent->type == 0 || ent->type == 1) {
                 ccEvPos* ep = 0;
+
                 for (int i = 0; i < 16; i++) {
                     ep = EventPosition(eventMng, i);
                     if (ep->posnum == ent->marker) {
@@ -7798,6 +8140,7 @@ void ccEntryEventMng()
                     sceVu0CopyVector(param.pos, ep->pos);
                     if (ep->floor >= 9999 && ep->block >= 9999) {
                         sceVu0FVECTOR posP;
+
                         sceVu0CopyVector(posP, plw.pw->pos);
                         sceVu0AddVector(param.pos, param.pos, posP);
                     }
@@ -7902,9 +8245,11 @@ void ccRegisterEventMng(int flag)
     default:
     case 0: {
         int de = 0;
+
         for (int i = 0; i < 16; i++) {
             ccEvEntry* ent = EventEntry(eventMng, i);
             int t = ent->type;
+
             if (t != -1 && (t & 0x40)) {
                 de = 1;
                 break;
@@ -7922,16 +8267,20 @@ void ccRegisterEventMng(int flag)
     ccRegisterRegularNpc();
     for (int i = 0; i < 16; i++) {
         ccEvEntry* ent = EventEntry(eventMng, i);
+
         if (ent->type != -1) {
             int t = 1 << ent->type;
+
             if (t & 7) {
                 int sn = ccSpcManager.EntrySpc(ent->code);
+
                 if (sn >= 0) {
                     ccSpcManager.registry[sn].bootParam = ent->param;
                 }
             }
             else if (t & 0x60) {
                 int lid = ent->code;
+
                 ccRegisterEnemyOne(lid);
             }
             else if (t & 0x80) {
@@ -7946,13 +8295,16 @@ void ccRegisterEventMng(int flag)
 
     for (int i = 0; i < 16; i++) {
         ccEvEntryMc* ent = EventEntryMc(eventMng, i);
+
         if (ent->type != -1) {
             if (ent->type == 0) {
                 int lid = ent->code;
+
                 ccRegisterEnemyOne(lid);
             }
             else if (ent->type == 1) {
                 int lid = ent->code;
+
                 ccRegisterGimmick(lid);
             }
         }
@@ -7981,6 +8333,7 @@ static void ccRegisterDifficultyEnemy()
             switch (lrk) {
             case 255: {
                 WORDPARAM* wp = worldman->wordparam;
+
                 lrk = (wp->areaLevel - 1) * 25 + 10 + wp->enemyOfs;
                 break;
             }
@@ -7992,6 +8345,7 @@ static void ccRegisterDifficultyEnemy()
 
             if (game->area == 2) {
                 int fl = game->floor + 1;
+
                 if (fl < 0) {
                     fl = 0;
                 }
@@ -8006,6 +8360,7 @@ static void ccRegisterDifficultyEnemy()
             lrk = (wp->areaLevel - 1) * 25 + 10 + wp->enemyOfs;
             if (game->area == 2) {
                 int fl = game->floor + 1;
+
                 if (fl < 0) {
                     fl = 0;
                 }
@@ -8173,12 +8528,14 @@ static void ccRegisterRandomNpc(int entNum)
         int m = 16 - entNum;
         if (m > 0) {
             char list[50];
+
             for (int i = 0; i < 50; i++) {
                 list[i] = 0;
             }
 
             for (int i = 0; i < m; i++) {
                 int id = ccRand() % 50;
+
                 if (id < 0) {
                     id = -id;
                 }

@@ -184,12 +184,14 @@ void ccThDtMenuDelete(void* p)
     delete (ccDtMenu*)p;
     dtMenu = 0;
 }
+
 void ccThDtMenuDeleteInstant(void* p)
 {
     if (((ccDtMenu*)p)->still) {
         ((ccDtMenu*)p)->StillOff();
     }
 }
+
 ccDtMenu::ccDtMenu()
 {
     int i;
@@ -248,6 +250,7 @@ ccDtMenu::ccDtMenu()
     ccMsg->layer = menuLayer;
     InitMenuList();
 }
+
 ccDtMenu::~ccDtMenu()
 {
     int i;
@@ -267,6 +270,7 @@ ccDtMenu::~ccDtMenu()
     delete menuWin;
     delete menuLayer;
 }
+
 void ccDtMenu::InitMenuList()
 {
     int i;
@@ -279,6 +283,7 @@ void ccDtMenu::InitMenuList()
         menuListDt[i].y = *menuListDt[i].data++;
     }
 }
+
 void ccDtMenu::Disp()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -393,6 +398,7 @@ void ccDtMenu::Disp()
     menuNoiz->Draw();
     font = fontDef;
 }
+
 void ccDtMenu::ExceptionDisp()
 {
     switch (menu) {
@@ -419,12 +425,14 @@ void ccDtMenu::ExceptionDisp()
         break;
     }
 }
+
 void ccDtMenu::StillOff()
 {
     still = 0;
     fontOnFlip();
     menuLayer->OnFlipExcept();
 }
+
 void ccDtMenu::OpenMenu(short n)
 {
     openReqNum = -1;
@@ -452,6 +460,7 @@ void ccDtMenu::OpenMenu(short n)
     menuWindow->InitCursol(0);
     externFlag = 0;
 }
+
 int ccDtMenu::CheckMenuType()
 {
     return menu != menuNext ? 12 : menu;
@@ -627,6 +636,7 @@ void ccThDtMenu(void* data)
         }
     }
 }
+
 void ccDtMenu::SystemMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -742,6 +752,7 @@ void ccDtMenu::SystemMenu()
         break;
     }
 }
+
 void ccDtMenu::ControllerMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -848,6 +859,7 @@ void ccDtMenu::ControllerMenu()
         break;
     }
 }
+
 void ccThControllerMenu(ccTscb* tscb)
 {
     tscb->mask |= 2;
@@ -858,6 +870,7 @@ void ccThControllerMenu(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
+
 void ccDtMenu::ControllerMenuDisp()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -1187,6 +1200,7 @@ void ccDtMenu::ControllerMenuDisp()
         break;
     }
 }
+
 void ccDtMenu::VibrationMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -1265,6 +1279,7 @@ void ccDtMenu::VibrationMenu()
         break;
     }
 }
+
 void ccDtMenu::VibrationMenuDisp()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -1358,6 +1373,7 @@ void ccDtMenu::ScreenMenu()
         break;
     }
 }
+
 void ccDtMenu::ScreenMenuDisp()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -2389,6 +2405,7 @@ void ccDtMenu::SaveMenuDisp()
         break;
     }
 }
+
 void ccDtMenu::VoiceMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -2462,6 +2479,7 @@ void ccDtMenu::VoiceMenu()
         break;
     }
 }
+
 void ccDtMenu::VoiceMenuDisp()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -2509,6 +2527,7 @@ void ccDtMenu::VoiceMenuDisp()
         menuKanji->MakePacket(i, 1);
     }
 }
+
 void ccDtMenu::StrwinMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -2582,6 +2601,7 @@ void ccDtMenu::StrwinMenu()
         break;
     }
 }
+
 void ccDtMenu::StrwinMenuDisp()
 {
     ccMenuList* ml = &menuListDt[menu];

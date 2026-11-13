@@ -183,6 +183,7 @@ inline void SetLayer(ccSprite* s, ccLayer* l)
 {
     s->layer = l;
 }
+
 inline void SetColorOf(ccSprite* s, int n)
 {
     s->SetColor(n);
@@ -464,15 +465,18 @@ inline void SetScale(ccSprite* s, float w, float h)
     s->sx = w;
     s->sy = h;
 }
+
 inline void SetTexSize(ccSprite* s, int u, int v)
 {
     s->su = u;
     s->sv = v;
 }
+
 inline float Div(float a, float b)
 {
     return a / b;
 }
+
 void Acces_control::SetLength()
 {
     float h;

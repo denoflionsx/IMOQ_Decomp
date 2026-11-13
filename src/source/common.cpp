@@ -402,6 +402,7 @@ void ccChar::CalcReal(int flag)
         ccEquipmentParam* eq;
         ccCharParamElement* elm;
         ccCharParamElement* real;
+
         b = (ccSpcParam*)personality;
         elm = &b->elm;
         real = &b->real;
@@ -430,6 +431,7 @@ void ccChar::CalcReal(int flag)
     else if (base->type & 0x60) {
         ccEnemyParamData* dt = ccGetEnemyParam(base->id);
         ccEnemyParam* b = (ccEnemyParam*)personality;
+
         b->real = dt->elm;
         maxHP = dt->maxHP;
         maxSP = dt->maxSP;
@@ -453,6 +455,7 @@ void ccChar::CalcReal(int flag)
         ccBossParamData* dt = ccGetBossParam(base->id);
         ccBossParam* b = (ccBossParam*)personality;
         int siz;
+
         b->real = dt->elm;
         if (!flag) {
             ConditionTimeCount();
@@ -499,16 +502,19 @@ void ccChar::ConditionTimeCount()
     t = base->type;
     if (t & 7) {
         ccSpcParam* b = (ccSpcParam*)personality;
+
         temp = &b->temp;
         time = &b->time;
     }
     else if (t & 0x60) {
         ccEnemyParam* b = (ccEnemyParam*)personality;
+
         temp = &b->temp;
         time = &b->time;
     }
     else if (t & 0x80) {
         ccBossParam* b = (ccBossParam*)personality;
+
         temp = &b->temp;
         time = &b->time;
     }
@@ -708,6 +714,7 @@ void ccChar::ConditionTimeCount()
     if (!condition.curse) {
         if (t & 7) {
             ccSpcChar* spc = (ccSpcChar*)this;
+
             if (spc->CheckSpRegeneSpeed()) {
                 if (game->inBattle) {
                     if (!(ccSys->count % 60)) {
@@ -842,10 +849,12 @@ void ccChar::ConditionBattleEffect()
     }
     else if (t & 0x60) {
         ccEnemyParamData* dt = ccGetEnemyParam(base->id);
+
         ccSetBeffToCondition(&condition, &dt->beff);
     }
     else if (t & 0x80) {
         ccBossParamData* dt = ccGetBossParam(base->id);
+
         ccSetBeffToCondition(&condition, &dt->beff);
     }
 }
@@ -1295,6 +1304,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
             && !((adef & 0x40) && (sk->type & 0x40) && tat->thunder >= tatElm->thunder) && !((adef & 0x80) && (sk->type & 0x80) && tat->dark >= tatElm->dark))) {
         adef = 0;
     }
+
     asodmg = 0;
     awadmg = 0;
     afidmg = 0;
@@ -1532,6 +1542,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     if (!ccCheckDrainEnemy(t->base->id)) {
                         ccEnemyParam* ep = EnemyParamOf(t);
                         ccEnemyParamData* epd = ccGetEnemyParam(t->base->id);
+
                         if (!ep->PPcount && ep->PP >= 0 && epd->maxPP >= 0 && !npd) {
                             if (!adef) {
                                 d0 = bbt->pAtk + sk->atk;
@@ -1578,6 +1589,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                 else if (charType & 0x80) {
                     ccBossParam* ep = BossParamOf(t);
                     ccBossParamData* epd = ccGetBossParam(t->base->id);
+
                     if (!ep->PPcount && ep->PP >= 0 && epd->maxPP >= 0) {
                         if (!ep->PPcount && ep->PP >= 0 && epd->maxPP >= 0 && !npd) {
                             if (!adef) {
@@ -1630,6 +1642,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
             if (h < 0 && !sk->cost && !(adef & 0xFD)) {
                 ccCondition* con = ConditionOf(this);
                 ccEnemy* en = (ccEnemy*)t;
+
                 if (con->critical && rand() % 100 <= con->critical) {
                     dmg += dmg;
                     ccParticleCritical(t);
@@ -1637,6 +1650,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
 
                 if (con->dying && !(charType & 0x80) && en->entParam.entRoot && rand() % 100 <= con->dying) {
                     int hp = t->HP * 3 / 4;
+
                     if (dmg < hp) {
                         dmg = hp;
                         ccParticleDying(t);
@@ -1645,6 +1659,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
 
                 if (con->drainHP && rand() % 100 <= con->drainHP) {
                     int dhp = (dmg + 1) / 2;
+
                     if (t->HP < dmg) {
                         dhp = (t->HP + 1) / 2;
                     }
@@ -1655,6 +1670,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
 
                 if (con->drainSP && rand() % 100 <= con->drainSP) {
                     int dsp = (dmg + 1) / 2;
+
                     if (t->HP < dmg) {
                         dsp = (t->HP + 1) / 2;
                     }
@@ -1907,6 +1923,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     if (!ccCheckDrainEnemy(t->base->id)) {
                         ccEnemyParam* ep = EnemyParamOf(t);
                         ccEnemyParamData* epd = ccGetEnemyParam(t->base->id);
+
                         if (!ep->PPcount && ep->PP >= 0 && epd->maxPP >= 0 && !npd) {
                             if (!adef) {
                                 d0 = bbt->mAtk + sk->atk;
@@ -1953,6 +1970,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                 else if (charType & 0x80) {
                     ccBossParam* ep = BossParamOf(t);
                     ccBossParamData* epd = ccGetBossParam(t->base->id);
+
                     if (!ep->PPcount && ep->PP >= 0 && epd->maxPP >= 0 && !npd) {
                         if (!adef) {
                             d0 = bbt->mAtk + sk->atk;
@@ -2101,16 +2119,19 @@ void ccChar::DispConditionEffect()
 
     if (base->type & 7) {
         ccSpcParam* spcP = (ccSpcParam*)personality;
+
         temp = &spcP->temp;
         time = &spcP->time;
     }
     else if (base->type & 0x60) {
         ccEnemyParam* enemyP = (ccEnemyParam*)personality;
+
         temp = &enemyP->temp;
         time = &enemyP->time;
     }
     else if (base->type & 0x80) {
         ccBossParam* enemyP = (ccBossParam*)personality;
+
         temp = &enemyP->temp;
         time = &enemyP->time;
     }
@@ -3110,6 +3131,7 @@ void ccExpDistributor(short lv)
                 int dlv;
                 int exp;
                 sceVu0FVECTOR pos;
+
                 dlv = lv - pc->base->level;
                 if (dlv < -10) {
                     dlv = -10;
@@ -3129,6 +3151,7 @@ void ccExpDistributor(short lv)
             if (sp->base.level < 99) {
                 int dlv;
                 int exp;
+
                 dlv = lv - sp->base.level;
                 if (dlv < -10) {
                     dlv = -10;

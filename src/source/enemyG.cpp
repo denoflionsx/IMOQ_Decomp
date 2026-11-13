@@ -138,6 +138,7 @@ ccChar* ccEntryEnemyG(ccEntry* ent)
     ew = new ccEnemyG(ent);
     return ew;
 }
+
 static void ccDestEnemyG(ccEntryObj* obj)
 {
     ccEnemyG* gw = (ccEnemyG*)obj;
@@ -150,6 +151,7 @@ static void ccDestEnemyG(ccEntryObj* obj)
         delete gw->dc;
     }
 }
+
 ccEnemyG::ccEnemyG(ccEntry* ent)
 {
     ccMaterialChunk* mater;
@@ -305,6 +307,7 @@ ccEnemyG::ccEnemyG(ccEntry* ent)
 
     destFunc = ccDestEnemyG;
 }
+
 unsigned char ccEnemyG::freeze()
 {
     if (freezeFlag) {
@@ -322,6 +325,7 @@ unsigned char ccEnemyG::freeze()
 
     return 0;
 }
+
 void ccEnemyG::think()
 {
     if (goldFlag) {
@@ -331,6 +335,7 @@ void ccEnemyG::think()
         defaultThink();
     }
 }
+
 void ccEnemyG::action()
 {
     switch (actNum) {
@@ -419,6 +424,7 @@ void ccEnemyG::action()
         }
     }
 }
+
 void ccEnemyG::moveEG()
 {
     int* ldircP;
@@ -492,6 +498,7 @@ void ccEnemyG::moveEG()
         break;
     }
 }
+
 void ccEnemyG::moveEGG()
 {
     int le;
@@ -1401,6 +1408,7 @@ void ccEnemyG::exclusive()
         }
     }
 }
+
 void ccEnemyG::note(ccAnmNote* note)
 {
     if (wc) {

@@ -318,10 +318,12 @@ ROOTTOWN02::ROOTTOWN02()
     obj = (ccObj*)GetSubst(waterAnm[0], "OBJ_sr2wat00");
     ChangeTexOf(obj, texChunk, 0);
 }
+
 static ccObj* GetWaterObj(ccAnm* a)
 {
     return (ccObj*)a->GetSubstAdrsF("OBJ_sr2wat00", 0);
 }
+
 ROOTTOWN02::~ROOTTOWN02()
 {
     int i;

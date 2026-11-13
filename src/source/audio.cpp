@@ -44,6 +44,7 @@ inline void SetLayer(ccSprite* s, ccLayer* l)
 {
     s->layer = l;
 }
+
 inline void SetColorOf(ccSprite* s, int n)
 {
     s->SetColor(n);
@@ -358,6 +359,7 @@ static inline int BgmOn(ccSaveData* sd, int no)
 {
     return *(no / 32 + sd->dtBgmList) & (1 << (no % 32));
 }
+
 static inline int StrOn(ccSaveData* sd, int no)
 {
     return *(no / 32 + sd->dtStrList) & (1 << (no % 32));
@@ -675,6 +677,7 @@ inline void BgmChange(WaveData* w, int old)
 {
     ccSndChangeData(w, old);
 }
+
 static void BgmRead(void* data)
 {
     ccTscb* tsm;

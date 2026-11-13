@@ -268,6 +268,7 @@ static void _ccFree(void* adrs)
     if ((upointer)now < ccHeap::useEnd) {
         ccHeapFree* free;
         unsigned int size;
+
         if (ccHeap::useEnd == (upointer)now + now->size) {
             ccHeap::useEnd = (upointer)before + before->size;
         }
@@ -292,6 +293,7 @@ static void _ccFree(void* adrs)
     else if (ccHeap::useEndB == (upointer)now) {
         ccHeapFree* free;
         unsigned int size;
+
         free = reinterpret_cast<ccHeapFree*>(reinterpret_cast<upointer>(before) + before->size);
         if (reinterpret_cast<upointer>(now) - reinterpret_cast<upointer>(free) >= 0x20) {
             free->list.Remove();

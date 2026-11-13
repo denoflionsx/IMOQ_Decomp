@@ -136,6 +136,7 @@ EVENTAREA01::EVENTAREA01()
 
     for (i = 0; i < 7; i++) {
         ccDummyPosChunk* dmyPos = (ccDummyPosChunk*)GetChunk(ccs, effPosName[i]);
+
         sceVu0CopyVector(effPos[i], dmyPos->pos);
     }
 }

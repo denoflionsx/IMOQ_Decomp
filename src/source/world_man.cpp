@@ -691,6 +691,7 @@ void MoveTexture(MOVETEX* tex, ccStream* ccs)
     mat->u = Ftoi12(tex->u) - mat->chunk->cropU;
     mat->v = Ftoi12(tex->v) - mat->chunk->cropV;
 }
+
 WORLD_MAN::WORLD_MAN()
 {
     int i;
@@ -723,6 +724,7 @@ WORLD_MAN::WORLD_MAN()
     memset(wordparam, 0, sizeof(WORDPARAM));
     transMode = 0;
 }
+
 void WORLD_MAN::Quit()
 {
     int i;
@@ -885,6 +887,7 @@ void WORLD_MAN::Quit()
         break;
     }
 }
+
 void WORLD_MAN::Init()
 {
     int err;
@@ -927,6 +930,7 @@ void WORLD_MAN::Init()
     randcnt = 0;
     SetDungeonTypeFromField();
 }
+
 static inline EVENTAREA_INFO* FindEventAreaInfo(int field)
 {
     for (unsigned int i = 0; i < sizeof(eventAreaInfo) / sizeof(EVENTAREA_INFO); i++) {
@@ -1118,6 +1122,7 @@ static inline EVENTAREACCS* FindEventAreaCCS(int code)
 
     return 0;
 }
+
 void WORLD_MAN::RequestCCS(int f)
 {
     EVENTAREA_INFO* info;
@@ -1269,6 +1274,7 @@ void WORLD_MAN::RoomSelect(int floor, int block)
     dungeon[game->GetDungeon()]->RoomSelect(position, floor, block);
     game->ChangeScene(-2, -2, -2, -2, floor, block);
 }
+
 void WORLD_MAN::Enter(float* pos)
 {
     EVENTAREA_INFO* info;
@@ -1415,6 +1421,7 @@ void WORLD_MAN::Enter(float* pos)
         break;
     }
 }
+
 void WORLD_MAN::GoField()
 {
     switch (flag) {
@@ -1436,6 +1443,7 @@ void WORLD_MAN::GoField()
         break;
     }
 }
+
 void WORLD_MAN::GetCenter(float* c)
 {
     sceVu0CopyVector(c, centerPos);
@@ -1480,6 +1488,7 @@ static void CopyWordParam(WORDPARAM* wp, WORDPARAM* wp2)
         wp->circleOfs = wp2->circleOfs;
     }
 }
+
 static inline int CheckWeather(int fieldType, int weather)
 {
     switch (fieldType) {
@@ -1626,6 +1635,7 @@ void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
     dungeonLevelNum = dungeonData[wordparam->dungeonSize].levelMax;
     dungeonRoomNum = dungeonData[wordparam->dungeonSize].roomMax;
 }
+
 void WORLD_MAN::SetGenerateCode(int w0, int w1, int w2)
 {
     SimGenerateCode(w0, w1, w2);
@@ -1641,6 +1651,7 @@ void WORLD_MAN::SetGenerateCode(int w0, int w1, int w2)
         }
     }
 }
+
 int WORLD_MAN::GetTime()
 {
     if (fieldtype == 4 || fieldtype == 7 || fieldtype == 8 || fieldtype == 9 || fieldtype == 10) {
@@ -1816,6 +1827,7 @@ void WORLD_MAN::DeleteEvent()
         break;
     }
 }
+
 void WORLD_MAN::SetDungeonTexClut()
 {
     int flag;
@@ -2024,6 +2036,7 @@ void WORLD_MAN::SetDungeonTexClut()
         break;
     }
 }
+
 void WORLD_MAN::GO(int f)
 {
     static int fogflag = 0;
@@ -2710,6 +2723,7 @@ void WORLD_MAN::SetCharPosition(float* p, float* f0, float* f1, float* f2)
         break;
     }
 }
+
 void WORLD_MAN::SetStartPos(float* pos)
 {
     switch (flag) {
@@ -2763,6 +2777,7 @@ void WORLD_MAN::EntryGimmick()
         break;
     }
 }
+
 void WORLD_MAN::SetActiveLayer(int layer)
 {
     switch (layer) {
@@ -2789,6 +2804,7 @@ void WORLD_MAN::SetActiveLayer(int layer)
         break;
     }
 }
+
 int WORLD_MAN::GetTownType()
 {
     return game->town;
@@ -3208,6 +3224,7 @@ WORDPARAM* WORLD_MAN::GetWordParamFromEvCode(int evcode, int part)
 
     return 0;
 }
+
 int WORLD_MAN::GetWordParamPart(int id)
 {
     WORDPARAM* res;
@@ -3578,6 +3595,7 @@ void WORLD_MAN::SetABC()
         }
     }
 }
+
 void WORLD_MAN::SetEventData()
 {
     EDITDUNGEON* now;
@@ -3633,6 +3651,7 @@ void WORLD_MAN::SetEventData()
         }
     }
 }
+
 int WORLD_MAN::ShowMap()
 {
     EVENTAREA_INFO* info;
@@ -3654,6 +3673,7 @@ int WORLD_MAN::ShowMap()
         return 1;
     }
 }
+
 void WORLD_MAN::ChangeMapMode()
 {
     switch (flag) {
@@ -3677,6 +3697,7 @@ void WORLD_MAN::ChangeMapMode()
         break;
     }
 }
+
 void WORLD_MAN::SetPrevRoom(float* pos)
 {
     prevBlock = game->block;
@@ -3714,6 +3735,7 @@ void WORLD_MAN::SetLastStage()
         break;
     }
 }
+
 EVENTAREA_INFO* ccGetEventAreaInfo(int num)
 {
     EVENTAREA_INFO* ret;
@@ -3789,6 +3811,7 @@ void ccThFieldDisp(void* data)
         }
     }
 }
+
 void fieldSel()
 {
 }

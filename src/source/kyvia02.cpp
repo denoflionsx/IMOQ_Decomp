@@ -243,6 +243,7 @@ static void ccThKyvia02Delete(void* bs)
 {
     delete (ccBossKyvia02*)bs;
 }
+
 void ccThKyvia02(ccTscb* tscb)
 {
     ccBossKyvia02* bs;
@@ -353,6 +354,7 @@ ccBossKyvia02::ccBossKyvia02(int kLv)
         DmgGp[n] = 0;
     }
 }
+
 ccBossKyvia02::~ccBossKyvia02()
 {
     if (clump) {
@@ -363,6 +365,7 @@ ccBossKyvia02::~ccBossKyvia02()
     delete anmw;
     delete[] (kyviaCore*)slaveCtrl[0];
 }
+
 void ccBossKyvia02::Action()
 {
     float dmyX;
@@ -563,6 +566,7 @@ void ccBossKyvia02::Action()
         break;
     }
 }
+
 void ccBossKyvia02::DeadKyviaVoice()
 {
     if (actCount == 30) {
@@ -685,6 +689,7 @@ void ccBossKyvia02::DeadKyviaCam()
         bossCam->SetFreeCamPosView(Atk_vec, LOffset);
     }
 }
+
 void ccBossKyvia02::Main()
 {
     int i;
@@ -758,6 +763,7 @@ void ccBossKyvia02::Main()
         Slave();
     }
 }
+
 void ccBossKyvia02::Think()
 {
     AFcou++;
@@ -828,6 +834,7 @@ void ccBossKyvia02::SwitchActionPattern()
         SlaveCore->kAtkFlg = 0;
     }
 }
+
 void ccBossKyvia02::SwitchDeadCheck()
 {
     if (SlaveCore->kAtkFlg == 2) {
@@ -1563,6 +1570,7 @@ void ccBossKyvia02::MegidFlame()
         break;
     }
 }
+
 void ccBossKyvia02::ThunderboltAtk()
 {
     int i;
@@ -2002,6 +2010,7 @@ unsigned char ccBossKyvia02::ThunderSound()
 
     return 0;
 }
+
 void ccBossKyvia02::Slave()
 {
     int i;
@@ -2018,6 +2027,7 @@ void ccBossKyvia02::Slave()
         }
     }
 }
+
 int ccBossKyvia02::EntrySlave(int sn, int on)
 {
     int ret;

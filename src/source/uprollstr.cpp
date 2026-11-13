@@ -84,6 +84,7 @@ inline float FontHeightF(ccSprite* f)
 {
     return f->sy;
 }
+
 void ccUprollStr::Draw()
 {
     int lnum;
@@ -349,10 +350,12 @@ static inline ccSpcParam* SpcParamOf(ccChar* c)
 {
     return (ccSpcParam*)c->personality;
 }
+
 static inline ccEnemyParam* EnemyParamOf(ccChar* c)
 {
     return (ccEnemyParam*)c->personality;
 }
+
 static inline ccBossParam* BossParamOf(ccChar* c)
 {
     return (ccBossParam*)c->personality;
@@ -530,16 +533,19 @@ int ccConditionIconNum(ccChar* cmnd)
     atr = 0;
     if (IsType(cmnd, 7)) {
         ccSpcParam* sprm = SpcParamOf(cmnd);
+
         bta = &sprm->temp.battleAbility;
         atr = &sprm->temp.attribute;
     }
     else if (IsType(cmnd, 0x60)) {
         ccEnemyParam* eprm = EnemyParamOf(cmnd);
+
         bta = &eprm->temp.battleAbility;
         atr = &eprm->temp.attribute;
     }
     else if (IsType(cmnd, 0x80)) {
         ccBossParam* bprm = BossParamOf(cmnd);
+
         bta = &bprm->temp.battleAbility;
         atr = &bprm->temp.attribute;
     }

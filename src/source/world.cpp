@@ -1123,6 +1123,7 @@ void WORLD::DrawLakeOnMiniMap(int subx, int suby, int* xpos, int* ypos)
         minimap->MakePacket(0, 1);
     }
 }
+
 void WORLD::DrawCircleOnMiniMap(int subx, int suby, int* xpos, int* ypos)
 {
     int i;
@@ -1192,6 +1193,7 @@ void WORLD::DrawCircleOnMiniMap(int subx, int suby, int* xpos, int* ypos)
         }
     }
 }
+
 void WORLD::DrawDungeonOnMiniMap(int subx, int suby, int* xpos, int* ypos)
 {
     int circleX;
@@ -1244,6 +1246,7 @@ void WORLD::DrawDungeonOnMiniMap(int subx, int suby, int* xpos, int* ypos)
         minimap->MakePacket(0, 1);
     }
 }
+
 void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float rate)
 {
     float pos[4];
@@ -2960,6 +2963,7 @@ void WORLD::Draw()
     worldman->SetActiveLayer(3);
     if (worldman->CheckLensFlare()) {
         float dist[6] = { 0.2f, 0.3f, 0.5f, 0.55f, 0.75f, 0.8f };
+
         char* dmynameP[7] = { "DMY_sfp7lig_1point", "DMY_sfp7lig_2point", "DMY_sfp7lig_3point", "DMY_sfp7lig_4point",
                               "DMY_sfp7lig_5point", "DMY_sfp7lig_6point", "DMY_sfp7lig_7point" };
         char* dmynameK[7] = { "DMY_sfklig_1point", "DMY_sfklig_2point", "DMY_sfklig_3point", "DMY_sfklig_4point",
@@ -3166,6 +3170,7 @@ float WORLD::GetHeight(float xpos, float ypos)
 
     return -1.0f;
 }
+
 void WORLD::SetFood()
 {
     int i;

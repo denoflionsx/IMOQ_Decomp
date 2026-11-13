@@ -1804,6 +1804,7 @@ void ccEnemyBreath::initBreath(ccEnemyBrInfo* bi)
         if (*bi->cltName) {
             ccStream* sc = bi->ccsc;
             ccEff* eff = bp->eff;
+
             eff->tex.clutChunk = (ccClutChunk*)sc->GetChunkAdrsF(bi->cltName, 0);
         }
 

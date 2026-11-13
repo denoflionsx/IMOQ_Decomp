@@ -487,6 +487,7 @@ void ccBoss02::Action()
         case 0:
             if (ccCheckTarget(targetChar)) {
                 int pn = ccPartyManager.CheckMemberID(targetChar->base->id);
+
                 OpenDrainMenu(ccMenu, pn);
                 actProccess = 1;
                 return;
@@ -2154,10 +2155,13 @@ void ccBoss02::AllAttack()
         break;
     case 2: {
         int range = SkAtk->targetRange;
+
         for (int i = 0; i < 3; i++) {
             ccChar* ch = ccPartyManager.memberChar[i];
+
             if (ccCheckTarget(ch)) {
                 sceVu0FVECTOR ppos;
+
                 sceVu0CopyVector(ppos, ch->pos);
                 if (!(range < ccGetDist(pos, ppos))) {
                     ch->EntryAffect(this, 5, -1, 0, 0);

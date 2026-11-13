@@ -477,6 +477,7 @@ int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
 
     return ret;
 }
+
 void ccInitRegisterGimmick()
 {
     ccEntry* ent;
@@ -628,6 +629,7 @@ void ccAddRequestFileListEntry()
         }
     }
 }
+
 ccEntryObj::ccEntryObj()
 {
     objFlag = 0;
@@ -649,6 +651,7 @@ ccEntryObj::ccEntryObj()
     anm2 = 0;
     destFunc = 0;
 }
+
 ccEntryObj::~ccEntryObj()
 {
     if (destFunc != 0) {
@@ -673,6 +676,7 @@ ccEntryObj::~ccEntryObj()
         delete clump;
     }
 }
+
 void ccEntryObj::routine()
 {
     class S {
@@ -763,6 +767,7 @@ void ccEntryObj::routine()
         break;
     }
 }
+
 void ccEntryObj::deleteCmnd(int flg)
 {
     if (!cmndFlag) {
@@ -770,6 +775,7 @@ void ccEntryObj::deleteCmnd(int flg)
         cmndFlag = flg != 0;
     }
 }
+
 void ccEntryCtrl::initEntryCCS()
 {
     ccEntry* ent;
@@ -816,6 +822,7 @@ void ccEntryCtrl::initEntryCCS()
         }
     }
 }
+
 void ccEntryCtrl::deleteEventEntry(ccEntryParam* ep)
 {
     switch (ep->entRoot) {
@@ -826,6 +833,7 @@ void ccEntryCtrl::deleteEventEntry(ccEntryParam* ep)
         break;
     }
 }
+
 void ccEntryCtrl::entryEnemyObject(ccEntryObj* obj)
 {
     int lid;
@@ -857,6 +865,7 @@ void ccEntryCtrl::entryEnemyObject(ccEntryObj* obj)
         ccSeOn3D(0xD7, ep.pos);
     }
 }
+
 inline int ccRandomRegisterEnemy()
 {
     int r;
@@ -930,6 +939,7 @@ void ccEntryCtrl::entryCircleObject(ccEntryObj* obj)
         entryObject(&ep, lnum);
     }
 }
+
 inline int ccCheckEntryEvent(ccEntryParam* ep)
 {
     unsigned char ret;
@@ -998,6 +1008,7 @@ unsigned char ccEntryCtrl::entryObjectCheck(ccEntryParam* ep, ccEntryObj* ret)
 
     return 0;
 }
+
 ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep, int objNum)
 {
     ccEntryObj* ret;
@@ -1095,6 +1106,7 @@ ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep, int objNum)
 
     return ret;
 }
+
 ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep)
 {
     ccEntry* entT;
@@ -1141,6 +1153,7 @@ ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep)
 
     return entryObject(ep, objNum);
 }
+
 void ccEntryCtrl::deleteAllObject()
 {
     deleteAllEnemy();
@@ -1148,6 +1161,7 @@ void ccEntryCtrl::deleteAllObject()
     deleteAllGimmick();
     deleteAllNpc();
 }
+
 void ccEntryCtrl::initObject(ccEntryObj* lobj)
 {
     ccEntryParam* ep;
@@ -1178,6 +1192,7 @@ void ccEntryCtrl::initObject(ccEntryObj* lobj)
         lobj->bodyHit.SetHitSW(0);
     }
 }
+
 void ccEntryCtrl::restoreEntry()
 {
     ccEntryList* el;
@@ -1217,6 +1232,7 @@ void ccEntryCtrl::restoreEntry()
         lobj = lobj->next;
     }
 }
+
 ccEntryObj* ccEntryCtrl::entryEnemy(ccEntryParam* param)
 {
     ccEntryObj* lenPre;
@@ -1243,6 +1259,7 @@ ccEntryObj* ccEntryCtrl::entryEnemy(ccEntryParam* param)
     enNum++;
     return lenNow;
 }
+
 void ccEntryCtrl::deleteEnemy(ccEntryObj* en)
 {
     ccEntryObj* lenPre;
@@ -1275,10 +1292,12 @@ void ccEntryCtrl::deleteEnemy(ccEntryObj* en)
     enNum--;
     delete en;
 }
+
 unsigned char ccEntryObj::main()
 {
     return 0;
 }
+
 void ccEntryCtrl::deleteAllEnemy()
 {
     ccEntryObj* len;
@@ -1294,6 +1313,7 @@ void ccEntryCtrl::deleteAllEnemy()
         len = lenNext;
     }
 }
+
 ccEntryObj* ccEntryCtrl::entryMagicCircle(ccEntryParam* param)
 {
     float lpos[4];
@@ -1323,6 +1343,7 @@ ccEntryObj* ccEntryCtrl::entryMagicCircle(ccEntryParam* param)
     mcNum++;
     return lmcNow;
 }
+
 void ccEntryCtrl::deleteMagicCircle(ccEntryObj* mc)
 {
     ccEntryObj* lmcPre;
@@ -1355,6 +1376,7 @@ void ccEntryCtrl::deleteMagicCircle(ccEntryObj* mc)
     mcNum--;
     delete mc;
 }
+
 void ccEntryCtrl::deleteAllMagicCircle()
 {
     ccEntryObj* lmc;
@@ -1370,6 +1392,7 @@ void ccEntryCtrl::deleteAllMagicCircle()
         lmc = lmcNext;
     }
 }
+
 ccEntryObj* ccEntryCtrl::entryGimmick(ccEntryParam* param)
 {
     ccEntryObj* lgimPre;
@@ -1396,6 +1419,7 @@ ccEntryObj* ccEntryCtrl::entryGimmick(ccEntryParam* param)
     gimNum++;
     return lgimNow;
 }
+
 void ccEntryCtrl::deleteGimmick(ccEntryObj* gim)
 {
     ccEntryObj* lgimPre;
@@ -1428,6 +1452,7 @@ void ccEntryCtrl::deleteGimmick(ccEntryObj* gim)
     gimNum--;
     delete gim;
 }
+
 void ccEntryCtrl::deleteAllGimmick()
 {
     ccEntryObj* lgim;
@@ -1443,6 +1468,7 @@ void ccEntryCtrl::deleteAllGimmick()
         lgim = lgimNext;
     }
 }
+
 ccEntryObj* ccEntryCtrl::entryNpc(ccEntryParam* param)
 {
     ccEntryObj* lnpcPre;
@@ -1469,6 +1495,7 @@ ccEntryObj* ccEntryCtrl::entryNpc(ccEntryParam* param)
     npcNum++;
     return lnpcNow;
 }
+
 void ccEntryCtrl::deleteNpc(ccEntryObj* npc)
 {
     ccEntryObj* lnpcPre;
@@ -1501,6 +1528,7 @@ void ccEntryCtrl::deleteNpc(ccEntryObj* npc)
     npcNum--;
     delete npc;
 }
+
 void ccEntryCtrl::deleteAllNpc()
 {
     ccEntryObj* lnpc;

@@ -704,6 +704,7 @@ int videoCallback(sceMpeg* mp, sceMpegCbDataStr* str, void* data)
     unsigned char* pd1;
     unsigned char* pd0Unc;
     unsigned char* pd1Unc;
+
     int d0, d1;
     int len;
 
@@ -729,6 +730,7 @@ int pcmCallback(sceMpeg* mp, sceMpegCbDataStr* str, void* data)
     int s1;
     unsigned char* pd0;
     unsigned char* pd1;
+
     int d0, d1;
     int len;
     int ret;
@@ -1040,6 +1042,7 @@ int viBufAddDMA(ViBuf* f)
     unsigned int d4chcr;
     int isNewData = 0;
     int consume;
+
     int read_start, read_n;
 
     WaitSema(f->sema);
@@ -1186,6 +1189,7 @@ int viBufModifyPts(ViBuf* f, TimeStamp* new_ts)
 
             if (IsPtsInRegion(ts->pos, new_ts->pos, new_ts->len, datasize)) {
                 int len = VB_MIN(new_ts->pos + new_ts->len - ts->pos, ts->len);
+
                 ts->pos = (ts->pos + len) % datasize;
                 ts->len -= len;
                 if (ts->len == 0) {
@@ -1233,6 +1237,7 @@ int viBufGetTs(ViBuf* f, TimeStamp* ts)
     wt = f->wt_ts;
     for (i = 0; i < tscount && !isEnd; i++) {
         int rd = (wt - tscount + f->n_ts + i) % f->n_ts;
+
         if (IsPtsInRegion(stop, f->ts[rd].pos, f->ts[rd].len, datasize)) {
             ts->pts = f->ts[rd].pts;
             ts->dts = f->ts[rd].dts;
