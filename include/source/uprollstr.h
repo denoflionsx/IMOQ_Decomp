@@ -77,11 +77,7 @@ public:
 
     static ccList2 root;
 
-    ccDamUprStr()
-    {
-        list.Insert(&root);
-        ch = 0;
-    }
+    ccDamUprStr();
 
     static void ResetAll();
     static void CtrlAll();

@@ -110,6 +110,7 @@ public:
     }
     void SetActiveLayer(int layer);
     void Enter(float* pos);
+    void Draw();
     void SetCenter(float x, float y);
     void AddCenter(float x, float y);
     void SleepDistantLight();

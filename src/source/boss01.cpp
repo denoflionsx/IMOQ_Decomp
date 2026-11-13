@@ -3,7 +3,7 @@
 #include "cchalt.h"
 #include "libvu0.h"
 #include "stdlib.h"
-#include "source/area.h"
+#include "source/eventarea.h"
 #include "source/boss.h"
 #include "source/bosscam.h"
 #include "source/calc.h"

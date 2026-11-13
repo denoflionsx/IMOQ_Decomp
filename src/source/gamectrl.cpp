@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\gamectrl.cpp"
+#pragma stale_helper_args(a0, a1)
 #include "include_asm.h"
 #include "math.h"
 #include "string.h"
@@ -1618,4 +1619,4 @@ ccDamUprStr* ccEntryFlyFontNew(int col, int num, float*, ccChar* ch, float sx, f
     return ccDamUprStr::AddStr(str, col, 3, ch, sx, sy);
 }
 
-ccList2 ccDamUprStr::root;
+#include "source/uprollstr.cpp"

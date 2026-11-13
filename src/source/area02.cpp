@@ -2,7 +2,7 @@
 #include "include_asm.h"
 #include "eetypes.h"
 #include "libvu0.h"
-#include "source/area.h"
+#include "source/eventarea.h"
 #include "source/camera.h"
 #include "source/event.h"
 #include "source/mother.h"

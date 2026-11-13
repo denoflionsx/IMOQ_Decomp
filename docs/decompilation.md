@@ -1023,7 +1023,7 @@ sub-window origin is spelled `BOOK_WIN_X(type) + 28` in `Disp03` and
 `ListY(type)` in `Disp04`. `Disp04`'s five-digit arm keeps a dead store
 (`FAKEMATCH`) for the bare compare.
 
-`source/fractal` uses `-inline auto,level=8`. Retail's `FIREFLY2` destructor
+`source/fractal` sets `#pragma inline_depth(8)`. Retail's `FIREFLY2` destructor
 contains nine copies of its recursive body before the remaining destructor call;
 the default depth produces two. Depth eight matches the reconstructed destructor
 and the other reconstructed functions in the unit without an explicit `inline`
@@ -1290,12 +1290,14 @@ links the tail through `LinkTag(tail, dtag0)`. The same effect makes MWCC unroll
 Retail calls `ccSetModelPacket` from `Draw`, so its definition sits under
 `#pragma auto_inline off`; `dont_inline` would also stop its own helper inlines.
 
-Retail places the modifier and light destructors at the end of shadow's text, and libcc3d's
-static initializer registers shadow's `__dt__14ccDistantLightFv`. Shadow defines them under
-`SHADOW_IMPL`, where `~ccLight` and `ccLightGrp::DelGrp` are inline; libcc3d keeps both out of
-line. The copies are unscheduled except `ccMorpher`'s, which a labeled `FAKEMATCH` pragma region
-reproduces. The vtables stay in the assembly data block. Exposing the destructor declarations
-to other units changes float ordering in `ccBoss06::OnThinkWave`.
+Retail places the modifier and light destructors at the end of shadow's text, the end of
+the unit: `libcc3d.cpp` includes `shadow.cpp`. All six are defined in their classes, and the
+unit inlines `~ccLight` and `ccLightGrp::DelGrp` into the light destructors by itself. Five
+are unscheduled because `libcc3d.h` defines their classes ahead of the unit's
+`#pragma optimization_level 4`; `ccMorpher`, defined in `libcc3d.cpp` after it, has a
+scheduled one. `ccCam`'s unscheduled destructor stands after `SetMatrix_PosTarget`, where
+no linked function needs it; it is still written out under a labeled pragma. The vtables
+stay in the assembly data block.
 
 `ccCam` has an empty destructor: libcc3d keeps its weak `__dt__5ccCamFv` copy.
 `ccStream::~ccStream` null-checks the camera both explicitly and inside `delete`, which
@@ -3800,8 +3802,11 @@ preserves retail's register allocation. Retail records only the converter's
 parameters; its source locals are inferred.
 
 `system/libccs2.cpp` reconstructs all 77 native bodies, and all of them are
-compiler-exact without assembly fallbacks. Its profile is `-O4,p -inline auto`,
-as in the matched `libccs` and `libcc3d` siblings. Their chunk layouts,
+compiler-exact without assembly fallbacks. It sets `#pragma optimization_level 4`
+after its includes, as the matched `libccs` and `libcc3d` siblings do: the project's
+flags apply to what the headers define ahead of it, so in-class functions of shared
+classes (`ccCam`'s and the lights' destructors) are unscheduled among libcc3d's
+scheduled code. Their chunk layouts,
 `ccCoord::SetTransparency`, model hit helpers, and animation-controller
 interfaces restore the shared structure. Stream data and small BSS remain
 assembly-owned; the C object owns its rodata and, in `.bss`, `SetAnm`'s static
@@ -3999,18 +4004,35 @@ no record for an implicit destructor. These rules place the remaining vtables:
 - `EVENTAREA` and `ROOTTOWN` define every virtual inline, as the DWARF's `eventarea.h` and
   `roottown.h` units record. `area` and `town01` then emit the vtables and the other
   virtuals in retail order, and `world_man` keeps the two `Draw` copies. Retail has those
-  after `WORLD_MAN::GO`; a labeled dead call there reproduces the position.
+  after `WORLD_MAN::GO`, where `WORLD_MAN::Draw` is defined: it calls both, `ccThFieldDisp`
+  inlines it, and the link drops its copy.
 - `effect2`: `ccEffectElement::Main` and `ccDrawElement::Draw` are pure (retail's slots are
   null), and `ccDrawElement` declares its destructor before `Main`, `ccFallElement` after.
+  `ccMoveElement::Main`, `ccLightBallElement::Draw` and `ccEnergyGrowElement::Main` are
+  `inline` definitions in `effect2.cpp`, the file retail's records name for them.
+- `entctrl`: `ccEntryObj::main` is inline and follows `deleteEnemy`, so the first function
+  that calls it stood there: `ccEntryCtrl::routineEnemy`, which `ccThEntryCtrl` inlines.
 - `bosseff` (still assembly): retail's layout implies that `ccBossEffDrain`, `ccBossEffSpikeRain` and
   `ccBossEffEruption` have implicit destructors and that `ccBossEffEruption::Draw` is inline. Retail emits the
   key-less `ccBossEffEruption` vtable between those of the stripped `ccBossEffSample` and
   `ccBossEffThunder`, so its first use was in code the linker stripped; nothing linked reproduces that order.
 - `libcc3d.vt` stays in assembly. Its seven vtables follow the order of `CheckRange` and
-  `Modify` in libcc3d's text, and the six destructors after shadow's text have no DWARF
-  record: they are implicit, and libcc3d and shadow were probably one translation unit.
+  `Modify` in libcc3d's text, and the six destructors after shadow's text, the end of the
+  unit, have no DWARF record.
 - `iostream.vt` stays in assembly: its vtables carry RTTI pointers, the first belongs to
   `mw/runtime`, and both units compile with RTTI off against assembly-owned records.
+
+The out-of-line copy of an inline function follows the first function whose code needs
+it: a call left as a call (a virtual one included), a `new` of a class whose members have
+destructors, or a local object. A global object's registration alone leaves its
+destructor to the end of the unit. A copy standing where no linked function needs it
+therefore marks a function the link dropped. `ccList2`'s destructor follows
+`ccUprollStr::Ctrl` because `ccDamUprStr`'s constructor is defined there: `AddStr` inlines
+it and the link drops its copy.
+
+Retail's records name the unit that compiled each function. `uprollstr.cpp` was compiled
+as part of `gamectrl.cpp` and `shadow.cpp` as part of `libcc3d.cpp`; each host includes
+the other file at its end.
 
 Main's initializer table links the nine units' `.ctor` pointers. The LCF aligns the start
 of small data, and so `_gp`, to 16 bytes after the last vtable.

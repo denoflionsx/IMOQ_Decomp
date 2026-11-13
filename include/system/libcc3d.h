@@ -40,11 +40,24 @@ class ccModelDmaColor;
 class ccModelDmaNormal;
 class ccModelDmaST;
 class ccModelDmaVertex;
-class ccModifier;
 class ccShadowPacket;
 class ccTexChunk;
 class ccView;
 class ccStream;
+
+class ccDrawModelParam;
+
+class ccModifier {
+public:
+    /* 0x00 */ ccModifier* next;
+    /* 0x04 */ ccModifier* back;
+    /* 0x08 */ unsigned short type;
+
+    virtual ~ccModifier()
+    {
+    }
+    virtual void Modify(ccDrawModelParam* param);
+}; /* size 0x10 */
 
 class ccCoord {
 public:
@@ -296,10 +309,9 @@ public:
     /* 0xD0 */ sceVu0FVECTOR dirc;
 
     ccDistantLight();
-#if defined(LIBCC3D_IMPL) || defined(SHADOW_IMPL)
-    // FAKEMATCH: visibility guard
-    ~ccDistantLight();
-#endif
+    ~ccDistantLight()
+    {
+    }
     void Init(ccLightChunk* c);
     void GetDirc(float* d);
 #ifdef LIBCC3D_IMPL
@@ -343,10 +355,9 @@ public:
         Init(c);
     }
 #endif
-#if defined(LIBCC3D_IMPL) || defined(SHADOW_IMPL)
-    // FAKEMATCH: visibility guard
-    ~ccOmniLight();
-#endif
+    ~ccOmniLight()
+    {
+    }
     void Init(ccLightChunk* c);
     int CheckRange(ccLightSetInfo* info, float* pos);
     void SetFar(float e, float e2);
@@ -356,7 +367,7 @@ public:
 typedef char check_size_ccOmniLight[sizeof(ccOmniLight) == 0xd0 ? 1 : -1];
 #endif
 
-#if defined(LIBCC3D_IMPL) || defined(LIBCCS_IMPL) || defined(SHADOW_IMPL)
+#if defined(LIBCC3D_IMPL) || defined(LIBCCS_IMPL)
 class ccLightChunk : public ccChunkBasis {
 public:
     /* 0x08 */ ccLightChunk* next;
@@ -382,7 +393,9 @@ public:
     /* 0x150 */ float fallOff;
     /* 0x154 */ float fallOff2;
 
-    ~ccDirectLight();
+    ~ccDirectLight()
+    {
+    }
     void Init(ccLightChunk* c);
     int CheckRange(ccLightSetInfo* info, float* pos);
 }; /* size 0x160 */
@@ -406,45 +419,12 @@ public:
     /* 0x154 */ float hotSpotTan;
     /* 0x158 */ float fallOffTan;
 
-    ~ccSpotLight();
+    ~ccSpotLight()
+    {
+    }
     void Init(ccLightChunk* c);
     int CheckRange(ccLightSetInfo* info, float* pos);
 }; /* size 0x160 */
-
-#ifdef SHADOW_IMPL
-// FAKEMATCH: shadow's inline copies
-inline void ccLightGrp::DelGrp(ccLight* light)
-{
-    if (!light->grpRoot || light->grpRoot != this) {
-        return;
-    }
-
-    if (light->next) {
-        light->next->before = light->before;
-    }
-    else {
-        end = light->before;
-    }
-
-    if (light->before) {
-        light->before->next = light->next;
-    }
-    else {
-        begin = light->next;
-    }
-
-    light->grpRoot = 0;
-    light->before = 0;
-    light->next = 0;
-}
-
-inline ccLight::~ccLight()
-{
-    if (grpRoot) {
-        grpRoot->DelGrp(this);
-    }
-}
-#endif
 
 extern float lightVector[4];
 #ifdef LIBCC3D_IMPL

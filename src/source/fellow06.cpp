@@ -1,5 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\fellow06.cpp"
-#include "source/spcchar.h"
+#include "source/fellow.h"
 #include "system/thread.h"
 
 class ccFellow06 : public ccFellow {

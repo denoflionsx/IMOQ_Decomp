@@ -18,7 +18,7 @@
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "source/world_man.h"
-#include "source/area.h"
+#include "source/eventarea.h"
 #include "source/player.h"
 #include "source/common.h"
 

@@ -103,42 +103,6 @@ public:
 }; /* size 0x200 */
 typedef char check_size_ccSpcChar[sizeof(ccSpcChar) == 0x200 ? 1 : -1];
 
-class ccFellow : public ccSpcChar {
-public:
-    /* 0x200 bit 0 */ unsigned char followSW : 1;
-    /* 0x200 bit 1 */ unsigned char targetFlag : 1;
-    /* 0x204 */ int dispWait;
-    /* 0x208 */ int atkDellay;
-    /* 0x20C */ float distTg;
-    /* 0x210 */ float dircTg;
-    /* 0x214 */ float hitZOffset;
-    /* 0x220 */ sceVu0FVECTOR diskOffset;
-    /* 0x230 */ float movePos[4];
-    /* 0x240 */ char** motionTbl;
-
-    ccFellow()
-    {
-    }
-    ~ccFellow();
-    void Initialize(char** mtbl);
-    void Action();
-    virtual void Brains()
-    {
-    }
-    virtual void Move();
-    virtual void Privately()
-    {
-    }
-    virtual void Main();
-    virtual int Attack(ccChar* tp, int);
-    virtual void Influence();
-    virtual void CheckNote(ccAnmNote* note);
-    virtual int UseSkill(int sid, ccChar* tp);
-}; /* size 0x250 */
-#ifdef __MWERKS__
-typedef char check_size_ccFellow[sizeof(ccFellow) == 0x250 ? 1 : -1];
-#endif
-
 class ccSPCRegistry {
 public:
     /* 0x00 */ int id; // Unsigned 16-bit character ID; -1 when unused

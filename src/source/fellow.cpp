@@ -19,7 +19,7 @@
 #include "source/effect.h"
 #include "source/party.h"
 #include "source/player.h"
-#include "source/spcchar.h"
+#include "source/fellow.h"
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
 #include "source/spc.h"

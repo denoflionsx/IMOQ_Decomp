@@ -1,6 +1,6 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\area.h"
-#ifndef AREA_H
-#define AREA_H
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\eventarea.h"
+#ifndef EVENTAREA_H
+#define EVENTAREA_H
 
 class STATICMODEL;
 class STATICOBJECT;

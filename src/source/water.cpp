@@ -7,6 +7,8 @@
 #include "system/sysview.h"
 #include "system/system.h"
 
+#pragma optimization_level 4
+
 void waterUVModifi(ccObj* obj)
 {
     struct S {

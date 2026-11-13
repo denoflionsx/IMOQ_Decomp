@@ -1,7 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\area05.cpp"
 #include "include_asm.h"
 #include "eetypes.h"
-#include "source/area.h"
+#include "source/eventarea.h"
 #include "source/snow.h"
 #include "source/sobj.h"
 #include "source/world_man.h"

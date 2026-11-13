@@ -218,7 +218,9 @@ public:
         ZERO_VECTOR(m_accel);
     }
     virtual void Main() = 0;
-    virtual ~ccEffectElement();
+    virtual ~ccEffectElement()
+    {
+    }
 }; /* size 0x190 */
 typedef char check_size_ccEffectElement[sizeof(ccEffectElement) == 0x190 ? 1 : -1];
 
@@ -288,9 +290,7 @@ public:
     }
     ~ccMoveElement();
 
-    void Main()
-    {
-    }
+    void Main();
 }; /* size 0x5A0 */
 #ifdef __MWERKS__
 typedef char check_size_ccMoveElement[sizeof(ccMoveElement) == 0x5A0 ? 1 : -1];
@@ -308,9 +308,7 @@ public:
     ~ccLightBallElement();
     void Init(float* pos, short attr);
 
-    void Draw()
-    {
-    }
+    void Draw();
 }; /* size 0x1A0 */
 #ifdef __MWERKS__
 typedef char check_size_ccLightBallElement[sizeof(ccLightBallElement) == 0x1A0 ? 1 : -1];
@@ -355,10 +353,7 @@ public:
     void Draw();
     void _Entry(int n);
 
-    void Main()
-    {
-        Draw();
-    }
+    void Main();
 }; /* size 0x250 */
 typedef char check_size_ccEnergyGrowElement[sizeof(ccEnergyGrowElement) == 0x250 ? 1 : -1];
 

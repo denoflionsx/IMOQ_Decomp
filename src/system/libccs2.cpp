@@ -23,6 +23,8 @@
 #include "system/system.h"
 #include "system/syspcm.h"
 
+#pragma optimization_level 4
+
 class CCSTRM_PCM {
 public:
     unsigned int myID;
@@ -386,18 +388,6 @@ public:
     }
 
     ~ccLayerChunkTbl();
-}; /* size 0x10 */
-
-class ccModifier {
-public:
-    /* 0x00 */ ccModifier* next;
-    /* 0x04 */ ccModifier* back;
-    /* 0x08 */ unsigned short type;
-
-    virtual ~ccModifier()
-    {
-    }
-    virtual void Modify(ccDrawModelParam* param);
 }; /* size 0x10 */
 
 class ccMorphTarget {

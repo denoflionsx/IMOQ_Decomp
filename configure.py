@@ -35,16 +35,7 @@ MWCC_UNITS = {
     'mw/': dict(version='3.0', flags='-O3,p -inline auto -sdatathreshold 0'),
     'mw/gcc_wrapper': dict(flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
     'msl/': dict(version='3.0', flags='-O4,p -inline auto'),
-    'source/desktop': dict(flags='-O2'),
-    'source/fractal': dict(flags='-O2,p -inline auto,level=8'),
     'source/mwUtils_PS2': dict(flags='-O2,p -inline auto -lang c++'),
-    'source/snow': dict(flags='-O2,p'),
-    'source/water': dict(flags='-O4,p -inline auto'),
-    'system/fade': dict(flags='-O2,p'),
-    'system/libcc3d': dict(flags='-O4,p -inline auto'),
-    'system/libccs': dict(flags='-O4,p -inline auto'),
-    'system/libccs2': dict(flags='-O4,p -inline auto'),
-    'system/shadow': dict(flags='-O4,p -inline auto'),
 }
 # EE GCC: Sony libraries use DTL-S13010; newlib and libgcc use 2.96 with the 991111 assembler.
 NEWLIB = dict(compiler='2.96', assembler='2.9-991111', flags='-O2 -G0 -g -fno-builtin')

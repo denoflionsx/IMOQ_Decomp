@@ -22,7 +22,7 @@
 #include "source/player.h"
 #include "source/roottown.h"
 #include "source/skillparam.h"
-#include "source/spcchar.h"
+#include "source/fellow.h"
 #include "source/world_man.h"
 #include "system/libccs.h"
 #include "system/libhit.h"

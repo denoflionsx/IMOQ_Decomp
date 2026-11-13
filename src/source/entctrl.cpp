@@ -1294,9 +1294,26 @@ void ccEntryCtrl::deleteEnemy(ccEntryObj* en)
     delete en;
 }
 
-unsigned char ccEntryObj::main()
+void ccEntryCtrl::routineEnemy()
 {
-    return 0;
+    ccEntryObj* obj;
+    ccEntryObj* next;
+    int i;
+    int num;
+
+    obj = enHead;
+    num = enNum;
+    for (i = 0; i < num; i++) {
+        next = obj->next;
+        if (obj->objFlag) {
+            obj->routine();
+            if (obj->main()) {
+                deleteEnemy(obj);
+            }
+        }
+
+        obj = next;
+    }
 }
 
 void ccEntryCtrl::deleteAllEnemy()
@@ -1378,6 +1395,28 @@ void ccEntryCtrl::deleteMagicCircle(ccEntryObj* mc)
     delete mc;
 }
 
+void ccEntryCtrl::routineMagicCircle()
+{
+    ccEntryObj* obj;
+    ccEntryObj* next;
+    int i;
+    int num;
+
+    obj = mcHead;
+    num = mcNum;
+    for (i = 0; i < num; i++) {
+        next = obj->next;
+        if (obj->objFlag) {
+            obj->routine();
+            if (obj->main()) {
+                deleteMagicCircle(obj);
+            }
+        }
+
+        obj = next;
+    }
+}
+
 void ccEntryCtrl::deleteAllMagicCircle()
 {
     ccEntryObj* lmc;
@@ -1452,6 +1491,28 @@ void ccEntryCtrl::deleteGimmick(ccEntryObj* gim)
 
     gimNum--;
     delete gim;
+}
+
+void ccEntryCtrl::routineGimmick()
+{
+    ccEntryObj* obj;
+    ccEntryObj* next;
+    int i;
+    int num;
+
+    obj = gimHead;
+    num = gimNum;
+    for (i = 0; i < num; i++) {
+        next = obj->next;
+        if (obj->objFlag) {
+            obj->routine();
+            if (obj->main()) {
+                deleteGimmick(obj);
+            }
+        }
+
+        obj = next;
+    }
 }
 
 void ccEntryCtrl::deleteAllGimmick()
@@ -1530,6 +1591,28 @@ void ccEntryCtrl::deleteNpc(ccEntryObj* npc)
     delete npc;
 }
 
+void ccEntryCtrl::routineNpc()
+{
+    ccEntryObj* obj;
+    ccEntryObj* next;
+    int i;
+    int num;
+
+    obj = npcHead;
+    num = npcNum;
+    for (i = 0; i < num; i++) {
+        next = obj->next;
+        if (obj->objFlag) {
+            obj->routine();
+            if (obj->main()) {
+                deleteNpc(obj);
+            }
+        }
+
+        obj = next;
+    }
+}
+
 void ccEntryCtrl::deleteAllNpc()
 {
     ccEntryObj* lnpc;
@@ -1546,94 +1629,6 @@ void ccEntryCtrl::deleteAllNpc()
     }
 }
 void ccThEntryCtrlDelete(void* t);
-
-inline void ccRoutineEnemy(ccEntryCtrl* entc)
-{
-    ccEntryObj* obj;
-    ccEntryObj* next;
-    int i;
-    int num;
-
-    obj = entc->enHead;
-    num = entc->enNum;
-    for (i = 0; i < num; i++) {
-        next = obj->next;
-        if (obj->objFlag) {
-            obj->routine();
-            if (obj->main()) {
-                entc->deleteEnemy(obj);
-            }
-        }
-
-        obj = next;
-    }
-}
-
-inline void ccRoutineMagicCircle(ccEntryCtrl* entc)
-{
-    ccEntryObj* obj;
-    ccEntryObj* next;
-    int i;
-    int num;
-
-    obj = entc->mcHead;
-    num = entc->mcNum;
-    for (i = 0; i < num; i++) {
-        next = obj->next;
-        if (obj->objFlag) {
-            obj->routine();
-            if (obj->main()) {
-                entc->deleteMagicCircle(obj);
-            }
-        }
-
-        obj = next;
-    }
-}
-
-inline void ccRoutineGimmick(ccEntryCtrl* entc)
-{
-    ccEntryObj* obj;
-    ccEntryObj* next;
-    int i;
-    int num;
-
-    obj = entc->gimHead;
-    num = entc->gimNum;
-    for (i = 0; i < num; i++) {
-        next = obj->next;
-        if (obj->objFlag) {
-            obj->routine();
-            if (obj->main()) {
-                entc->deleteGimmick(obj);
-            }
-        }
-
-        obj = next;
-    }
-}
-
-inline void ccRoutineNpc(ccEntryCtrl* entc)
-{
-    ccEntryObj* obj;
-    ccEntryObj* next;
-    int i;
-    int num;
-
-    obj = entc->npcHead;
-    num = entc->npcNum;
-    for (i = 0; i < num; i++) {
-        next = obj->next;
-        if (obj->objFlag) {
-            obj->routine();
-            if (obj->main()) {
-                entc->deleteNpc(obj);
-            }
-        }
-
-        obj = next;
-    }
-}
 
 void ccThEntryCtrl(void* data)
 {
@@ -1682,10 +1677,10 @@ void ccThEntryCtrl(void* data)
     ccEntryEventMng();
     while (1) {
         tsm->Breath(1);
-        ccRoutineEnemy(entc);
-        ccRoutineMagicCircle(entc);
-        ccRoutineGimmick(entc);
-        ccRoutineNpc(entc);
+        entc->routineEnemy();
+        entc->routineMagicCircle();
+        entc->routineGimmick();
+        entc->routineNpc();
     }
 }
 

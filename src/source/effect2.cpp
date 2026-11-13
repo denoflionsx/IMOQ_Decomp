@@ -227,10 +227,6 @@ ccEffectElementManager::~ccEffectElementManager()
     }
 }
 
-ccEffectElement::~ccEffectElement()
-{
-}
-
 void ccEffectElementManager::Main()
 {
     int m;
@@ -653,6 +649,10 @@ ccFallElement::~ccFallElement()
     }
 
     delete[] m_elements;
+}
+
+inline void ccMoveElement::Main()
+{
 }
 
 ccDrawElement::~ccDrawElement()
@@ -4455,6 +4455,10 @@ ccLightBallElement::~ccLightBallElement()
     }
 }
 
+inline void ccLightBallElement::Draw()
+{
+}
+
 void ccLightBallElement::Init(float* pos, short attr)
 {
     short tex;
@@ -5728,6 +5732,11 @@ void ccEnergyGrowElement::_Entry(int n)
             tbl++;
         }
     }
+}
+
+inline void ccEnergyGrowElement::Main()
+{
+    Draw();
 }
 
 ccBubbleElement::ccBubbleElement()

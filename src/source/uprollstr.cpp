@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\uprollstr.cpp"
-#pragma stale_helper_args(a0, a1)
 #include "include_asm.h"
 #include "libvu0.h"
 #include "source/camera.h"
@@ -182,6 +181,14 @@ void ccUprollStr::Ctrl()
 
         lineNum = displine;
     }
+}
+
+ccList2 ccDamUprStr::root;
+
+ccDamUprStr::ccDamUprStr()
+{
+    list.Insert(&root);
+    ch = 0;
 }
 
 void ccDamUprStr::ResetAll()

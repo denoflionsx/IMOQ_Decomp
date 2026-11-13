@@ -23,6 +23,8 @@
 #include "system/syslayer_ctor.h"
 #include "system/sysmem.h"
 
+#pragma optimization_level 4
+
 class _sceDmaTag;
 class ccBoneData;
 class ccModelDmaNormal;
@@ -89,18 +91,6 @@ public:
 }; /* size 0x110 */
 
 class ccDrawModelParam;
-
-class ccModifier {
-public:
-    /* 0x00 */ ccModifier* next;
-    /* 0x04 */ ccModifier* back;
-    /* 0x08 */ unsigned short type;
-
-    virtual ~ccModifier()
-    {
-    }
-    virtual void Modify(ccDrawModelParam* param);
-}; /* size 0x10 */
 
 class ccMorphTarget {
 public:

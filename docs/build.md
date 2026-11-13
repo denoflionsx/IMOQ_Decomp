@@ -49,6 +49,11 @@ few files that differ (`MWCC_UNITS`, `GCC_UNITS`):
 | `src/sdk/<Sony library>` | GCC 2.9-ee-991111-01 and assembler (DTL-S13010) | `-O2 -G0` |
 | `src/sdk/libc`, `libm`, `libgcc` | GCC 2.96 with the 2.9-ee-991111 assembler | `-O2 -G0 -g -fno-builtin` |
 
+Game units that optimize differently say so after their includes:
+`#pragma optimization_level 4` in `libcc3d`, `libccs`, `libccs2`, `shadow` and
+`water`, `#pragma inline_depth(8)` in `fractal`. What their headers define ahead
+of the pragma compiles at the project's level.
+
 Original assembly sources, `src/**/*.S`, use the `gas` segment type from
 `tools/splat_ext/`. The `GAS_VERSION` toolchain preprocesses them in assembler
 mode and assembles them. Their objects are normalized and linked

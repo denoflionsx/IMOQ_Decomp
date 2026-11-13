@@ -3,7 +3,7 @@
 #define AREA03_H
 
 #include "libvu0.h"
-#include "source/area.h"
+#include "source/eventarea.h"
 
 class EVENTAREA03 : public EVENTAREA {
 public:

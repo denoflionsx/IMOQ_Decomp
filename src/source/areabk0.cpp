@@ -1,7 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\areabk0.cpp"
 #include "include_asm.h"
 #include "eetypes.h"
-#include "source/area.h"
+#include "source/eventarea.h"
 #include "source/calc.h"
 #include "source/mother.h"
 #include "source/snow.h"

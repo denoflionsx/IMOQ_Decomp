@@ -2,7 +2,7 @@
 #ifndef AREAB0_H
 #define AREAB0_H
 
-#include "source/area.h"
+#include "source/eventarea.h"
 
 class FIREFLY2;
 

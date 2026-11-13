@@ -8027,7 +8027,3 @@ ccBossEffSpikeRain::~ccBossEffSpikeRain()
 ccBossEffEruption::~ccBossEffEruption()
 {
 }
-
-void ccBossEffEruption::Draw()
-{
-}

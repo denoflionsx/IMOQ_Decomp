@@ -35,7 +35,7 @@
 #include "system/syshelper.h"
 #include "system/fade.h"
 #include "source/gimmick.h"
-#include "source/area.h"
+#include "source/eventarea.h"
 #include "source/NameEntry.h"
 #include "source/effect.h"
 #include "source/skill.h"

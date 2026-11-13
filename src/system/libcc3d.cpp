@@ -26,6 +26,8 @@
 #include "system/system.h"
 #include "system/sysframe.h"
 
+#pragma optimization_level 4
+
 #pragma schedule on
 
 extern "C" void sceVu0CameraMatrix(sceVu0FMATRIX m, sceVu0FVECTOR p, sceVu0FVECTOR zd, sceVu0FVECTOR yd);
@@ -150,16 +152,6 @@ none:
     return 0;
 }
 
-class ccModifier {
-public:
-    /* 0x00 */ ccModifier* next;
-    /* 0x04 */ ccModifier* back;
-    /* 0x08 */ unsigned short type;
-
-    virtual ~ccModifier();
-    virtual void Modify(ccDrawModelParam* param);
-}; /* size 0x10 */
-
 class ccMorphTarget {
 public:
     /* 0x00 */ ccModel* targetModel;
@@ -171,7 +163,9 @@ public:
     /* 0x10 */ unsigned short targetNum;
     /* 0x14 */ ccMorphTarget targetTbl[16];
 
-    ~ccMorpher();
+    ~ccMorpher()
+    {
+    }
     void SetTarget(ccModel* model, float rate, int num);
     void SetTargetNum(int num);
     void Modify(ccDrawModelParam* param);
@@ -4552,3 +4546,5 @@ void ccModel::DrawBoneType(ccDrawModelParam* param)
 
     ccSys->spadAdrs = (upointer)s;
 }
+
+#include "system/shadow.cpp"

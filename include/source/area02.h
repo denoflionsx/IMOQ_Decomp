@@ -3,7 +3,7 @@
 #define AREA02_H
 
 #include "libvu0.h"
-#include "source/area.h"
+#include "source/eventarea.h"
 
 class ccEff;
 

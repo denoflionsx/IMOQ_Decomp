@@ -11,6 +11,8 @@
 #include "source/player.h"
 #include "source/world_man.h"
 
+#pragma inline_depth(8)
+
 inline ccEff::ccEff(ccStream* stream, const char* name, int n)
 {
     Init((ccEffChunk*)stream->GetChunkAdrsF(name, 0), n);

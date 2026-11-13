@@ -1024,7 +1024,9 @@ class ccBossEffEruption : public ccIBossEff {
 public:
     ccBossEffEruption(float* pos, short tex);
     virtual ~ccBossEffEruption();
-    virtual void Draw();
+    virtual void Draw()
+    {
+    }
 }; /* size 0x10 */
 typedef char check_size_ccBossEffEruption[sizeof(ccBossEffEruption) == 0x10 ? 1 : -1];
 

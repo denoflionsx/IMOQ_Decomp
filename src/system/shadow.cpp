@@ -1,6 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\shadow.cpp"
-#define SHADOW_IMPL
-
 #include "include_asm.h"
 #include "system/ringbuff.h"
 #include "system/shadow.h"
@@ -99,36 +97,6 @@ class ccModelDmaNormal;
 class ccModelDmaST;
 class ccModelDmaVertex;
 
-class ccMmatChunk : public ccChunkBasis {
-public:
-    /* 0x08 */ ccChunkIndex* materialIndex;
-    /* 0x0C */ unsigned int vertexNum;
-    /* 0x10 */ unsigned short dmaTagSize;
-    /* 0x14 */ _sceDmaTag* dmaTagData;
-    /* 0x18 */ ccModelDmaVertex* vertexData;
-    /* 0x1C */ ccModelDmaNormal* normalData;
-    /* 0x20 */ ccModelDmaColor* colorData;
-    /* 0x24 */ ccModelDmaST* stData;
-    /* 0x28 */ ccChunkIndex** boneData;
-    /* 0x2C */ unsigned int boneNum;
-    /* 0x30 */ ccBoneData* offsetTbl;
-    /* 0x34 */ unsigned int offsetNum;
-    /* 0x38 */ ccBoneData** bone2Id;
-    /* 0x3C */ unsigned short matrixNum;
-    /* 0x40 */ void* csBoneData;
-    /* 0x44 */ unsigned int csBoneSize;
-} __attribute__((aligned(16))); /* size 0x50 */
-
-class ccVertexMinMum {
-public:
-    /* 0x00 */ signed int minx;
-    /* 0x04 */ signed int maxx;
-    /* 0x08 */ signed int miny;
-    /* 0x0C */ signed int maxy;
-    /* 0x10 */ signed int minz;
-    /* 0x14 */ signed int maxz;
-}; /* size 0x18 */
-
 // Shadow-volume VIF blocks: normals, polygon batches, edge batches (24 max)
 
 // VU1 entry points for the polygon and edge batches
@@ -136,13 +104,6 @@ extern char D_2F78[];
 extern char D_3208[];
 
 void ccPrtChunkName(ccChunkIndex*);
-
-class ccShadowModel : public ccModel {
-public:
-    /* 0x40 */ ccCoord* coord;
-
-    void Draw(ccDrawModelParam* param);
-} __attribute__((aligned(16))); /* size 0x50 */
 
 // VU0 bounding-box test and VU1 shadow-volume entry points (absolute addresses)
 extern char D_0[];
@@ -169,30 +130,6 @@ static inline void SetUnitVector(float* v)
 }
 
 ccShadowPacket* ccShadowPacket::root;
-
-inline void* zzGetWork(ccDrawPacketCtrl* c, int size)
-{
-    return c->GetWork(size);
-}
-
-inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* tail)
-{
-    _sceDmaTag* t;
-
-    if (c->useGrp->dtag0) {
-        t = tail;
-        if ((1 << (t->id >> 4)) & 0x39) {
-            t = (_sceDmaTag*)((char*)t + (t->qwc + 1) * 16);
-        }
-
-        t->next = c->useGrp->dtag0;
-        c->useGrp->dtag0 = head;
-    }
-    else {
-        c->useGrp->dtag0 = head;
-        c->useGrp->dtag1 = tail;
-    }
-}
 
 inline void CopyIVector(int* dst, int* src)
 {
@@ -1303,62 +1240,3 @@ void ccShadowPacket::SetBuffer(int x, int y, int w, int h)
     buffTw = tw;
     buffTh = th;
 }
-
-// Local view of the modifiers; libcc3d's vtables use these destructors
-class ccModifier {
-public:
-    /* 0x00 */ ccModifier* next;
-    /* 0x04 */ ccModifier* back;
-    /* 0x08 */ unsigned short type;
-
-    virtual ~ccModifier();
-    virtual void Modify(ccDrawModelParam* param);
-}; /* size 0x10 */
-
-class ccMorphTarget {
-public:
-    /* 0x00 */ ccModel* targetModel;
-    /* 0x04 */ float rate;
-}; /* size 0x8 */
-
-class ccMorpher : public ccModifier {
-public:
-    /* 0x10 */ unsigned short targetNum;
-    /* 0x14 */ ccMorphTarget targetTbl[16];
-
-    ~ccMorpher();
-    void Modify(ccDrawModelParam* param);
-}; /* size 0x94 */
-
-// FAKEMATCH: unscheduled copy
-#pragma push
-#pragma schedule off
-#pragma inline_depth(4)
-ccModifier::~ccModifier()
-{
-}
-#pragma pop
-
-ccMorpher::~ccMorpher()
-{
-}
-
-#pragma push
-#pragma schedule off
-#pragma inline_depth(4)
-ccOmniLight::~ccOmniLight()
-{
-}
-
-ccSpotLight::~ccSpotLight()
-{
-}
-
-ccDirectLight::~ccDirectLight()
-{
-}
-
-ccDistantLight::~ccDistantLight()
-{
-}
-#pragma pop

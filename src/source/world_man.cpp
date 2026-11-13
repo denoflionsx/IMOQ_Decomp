@@ -14,7 +14,7 @@
 #endif
 #include "system/system.h"
 #include "system/thread.h"
-#include "source/area.h"
+#include "source/eventarea.h"
 #include "source/area01.h"
 #include "source/area02.h"
 #include "source/area03.h"
@@ -2325,10 +2325,28 @@ void WORLD_MAN::GO(int f)
     shadow2->SetAlpha(32);
     ccDrawEnv::active->SetShadowPacket(shadow);
     sceVu0CopyVector(ccDrawEnv::active->shadowVector, lightDirc);
-    // FAKEMATCH: dead calls emit both inline Draw()s here
-    if (0) {
+}
+
+void WORLD_MAN::Draw()
+{
+    switch (flag) {
+    case 0:
         roottown->Draw();
-        eventmap->Draw();
+        break;
+    case 1:
+        if (game->field == 0) {
+            world->Draw();
+        }
+        else if (eventAreaFlag == 1) {
+            eventmap->Draw();
+        }
+        else {
+            world->Draw();
+        }
+        break;
+    case 2:
+        dungeon[game->dungeon]->Draw();
+        break;
     }
 }
 
@@ -3785,25 +3803,7 @@ void ccThFieldDisp(void* data)
     tsm->Breath(1);
     while (1) {
         tsm->Breath(1);
-        switch (worldman->flag) {
-        case 0:
-            worldman->roottown->Draw();
-            break;
-        case 1:
-            if (game->field == 0) {
-                worldman->world->Draw();
-            }
-            else if (worldman->eventAreaFlag == 1) {
-                worldman->eventmap->Draw();
-            }
-            else {
-                worldman->world->Draw();
-            }
-            break;
-        case 2:
-            worldman->dungeon[game->dungeon]->Draw();
-            break;
-        }
+        worldman->Draw();
     }
 }
 

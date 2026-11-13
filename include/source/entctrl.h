@@ -59,7 +59,10 @@ public:
 
     ccEntryObj();
     ~ccEntryObj();
-    virtual unsigned char main();
+    virtual unsigned char main()
+    {
+        return 0;
+    }
     void routine();
     void deleteCmnd(int flg);
 }; /* size 0x1d0 */
@@ -124,12 +127,16 @@ public:
     ccEntryObj* entryMagicCircle(ccEntryParam* param);
     void deleteAllObject();
     void deleteEnemy(ccEntryObj* obj);
+    void routineEnemy();
     void deleteAllEnemy();
     void deleteMagicCircle(ccEntryObj* obj);
+    void routineMagicCircle();
     void deleteAllMagicCircle();
     void deleteGimmick(ccEntryObj* obj);
+    void routineGimmick();
     void deleteAllGimmick();
     void deleteNpc(ccEntryObj* obj);
+    void routineNpc();
     void deleteAllNpc();
 }; /* size 0x40 */
 typedef char check_size_ccEntryCtrl[sizeof(ccEntryCtrl) == 0x40 ? 1 : -1];
