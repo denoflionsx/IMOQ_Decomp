@@ -3008,14 +3008,6 @@ void ccClump::HitEnable()
     }
 }
 
-inline void ccModel::HitEnable(int type)
-{
-    if (hit) {
-        hit->HitEnable(0);
-        hit->type = type;
-    }
-}
-
 void ccClump::HitEnable(int type)
 {
     int i;
@@ -3043,15 +3035,6 @@ void ccClump::HitDisable()
             }
             break;
         }
-    }
-}
-
-inline void ccModel::SetHitMatrix(ccCoord* coord)
-{
-    if (hit) {
-        coord->UpdateLWMatrix();
-        sceVu0CopyMatrix(hit->rm, coord->lwMatrix);
-        sceVu0InversMatrix(hit->im, coord->lwMatrix);
     }
 }
 

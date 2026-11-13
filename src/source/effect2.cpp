@@ -10,6 +10,17 @@
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
+#include "source/world_man.h"
+#include "source/gamectrl.h"
+#include "source/player.h"
+#include "source/camera.h"
+#include "source/menu.h"
+#include "source/menuwin.h"
+#include "source/skillparam.h"
+#include "system/libhit.h"
+#include "system/fade.h"
+#include "system/system.h"
+#include "cchalt.h"
 
 inline int SkillDamage(ccSkill* sk)
 {
@@ -91,18 +102,6 @@ static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
     sceVu0CopyMatrix(c->matrix, m);
     c->matCalcSW = 1;
 }
-
-#include "source/world_man.h"
-#include "source/gamectrl.h"
-#include "source/player.h"
-#include "source/camera.h"
-#include "source/menu.h"
-#include "source/menuwin.h"
-#include "source/skillparam.h"
-#include "system/libhit.h"
-#include "system/fade.h"
-#include "system/system.h"
-#include "cchalt.h"
 
 static ccParticleGeneratorParam effElementGeneratorTbl[13] = {
     { 0, 2, 1, 0, 0, 1, 1, 30, 10.0f, 25, 44, 0, 0, 10.0f, 30.0f, 0.4f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },

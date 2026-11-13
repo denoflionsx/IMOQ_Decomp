@@ -6,6 +6,7 @@
 #include "libdma.h"
 #include "libgraph.h"
 #include "system/syslayer.h"
+#include "system/fade.h"
 
 class ccBltGrpChunk;
 class ccBltGrpTbl;
@@ -282,9 +283,6 @@ inline void* ccSpadAlloc(int size)
     ccSys->spadAdrs += size;
     return p;
 }
-
-// Keep last: ccScFade's default arguments take their evaluation order from the body above.
-#include "system/fade.h"
 
 inline ccSysMenuItem::ccSysMenuItem()
 {

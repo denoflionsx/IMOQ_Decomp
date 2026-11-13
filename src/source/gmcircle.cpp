@@ -485,7 +485,6 @@ inline void CountDungeonComplete(ccSaveData* sd)
     }
 }
 
-// Keep here: definition order sets literal order
 inline void ccMagicCircle::DrawCircle()
 {
     float rate;

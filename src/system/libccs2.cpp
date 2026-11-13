@@ -218,14 +218,6 @@ public:
     float rz;
 }; /* size 0x1C */
 
-inline void ccModel::HitEnable(int type)
-{
-    if (hit) {
-        hit->HitEnable(0);
-        hit->type = type;
-    }
-}
-
 inline ulong FogPrim(ulong prim, ulong sw)
 {
     return (prim & ~0x20) | ((sw & 0xFFFF) << 5);
@@ -3822,15 +3814,6 @@ void ccAnm::HitDisable()
             }
             break;
         }
-    }
-}
-
-inline void ccModel::SetHitMatrix(ccCoord* coord)
-{
-    if (hit) {
-        coord->UpdateLWMatrix();
-        sceVu0CopyMatrix(hit->rm, coord->lwMatrix);
-        sceVu0InversMatrix(hit->im, coord->lwMatrix);
     }
 }
 

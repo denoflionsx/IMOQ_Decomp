@@ -4,7 +4,6 @@
 #include "source/calc.h"
 #include "source/enemy.h"
 #include "source/enesub.h"
-#include "source/enethink.h"
 #include "source/event.h"
 #include "source/gamectrl.h"
 #include "source/mother.h"

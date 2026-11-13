@@ -2,7 +2,6 @@
 #include "include_asm.h"
 #include "math.h"
 #include "source/enesub.h"
-#include "source/enethink.h"
 #include "source/calc.h"
 #include "source/enemy.h"
 #include "system/libccs2.h"

@@ -3,7 +3,7 @@
 #define ENETABLE_H
 
 #include "source/boss.h"
-#include "source/enethink.h"
+#include "source/enemy.h"
 #include "source/entctrl.h"
 #include "source/skillparam.h"
 

@@ -999,6 +999,23 @@ inline ccModel::ccModel(ccModelChunk* chunk)
     Init(chunk, 0, 0);
 }
 
+inline void ccModel::HitEnable(int type)
+{
+    if (hit) {
+        hit->HitEnable(0);
+        hit->type = type;
+    }
+}
+
+inline void ccModel::SetHitMatrix(ccCoord* coord)
+{
+    if (hit) {
+        coord->UpdateLWMatrix();
+        sceVu0CopyMatrix(hit->rm, coord->lwMatrix);
+        sceVu0InversMatrix(hit->im, coord->lwMatrix);
+    }
+}
+
 inline void ccModel::SetHitMatrix(float m[4][4])
 {
     if (hit) {

@@ -5,7 +5,6 @@
 #include "source/effect.h"
 #include "source/enemy.h"
 #include "source/enesub.h"
-#include "source/enethink.h"
 #include "source/enetable.h"
 #include "source/entctrl.h"
 #include "source/event.h"

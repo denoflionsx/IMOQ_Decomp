@@ -23,6 +23,9 @@
 #include "source/effect.h"
 #include "source/sndlib.h"
 #include "system/libhit.h"
+#include "math.h"
+#include "system/system.h"
+#include "system/sysblt.h"
 
 extern "C" double fmod(double x, double y);
 
@@ -1343,7 +1346,6 @@ void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float 
         minimap->MakePacket(0, 1);
     }
 }
-#include "math.h"
 
 // FAKEMATCH: optimizer off
 #pragma global_optimizer off
@@ -1682,8 +1684,6 @@ inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
         o->model->ChangeTex(t, c);
     }
 }
-
-#include "system/system.h"
 
 inline void SetMapFrame(ccLayer* l)
 {
@@ -2047,8 +2047,6 @@ found:
     return 1;
 }
 #pragma opt_dead_assignments reset
-
-#include "system/sysblt.h"
 
 void WORLD::Generate()
 {
@@ -2655,8 +2653,6 @@ void WORLD::DrawSnow()
     }
 }
 
-#include "system/system.h"
-
 extern short camID;
 
 // Stores vf0: (0, 0, 0, 1)
@@ -2789,7 +2785,6 @@ void WORLD::DrawEffect()
         }
     }
 }
-
 
 void waterUVModifi(ccObj* obj);
 

@@ -19,6 +19,7 @@
 #include "system/sysview.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "source/webnews.h"
 
 inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
 {
@@ -29,8 +30,6 @@ inline void SetViewFrameAx(ccLayer* l, float x, float y, float w, float h, float
 {
     l->view->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, ax, ay);
 }
-
-#include "source/webnews.h"
 
 inline float Div(float a, float b)
 {
