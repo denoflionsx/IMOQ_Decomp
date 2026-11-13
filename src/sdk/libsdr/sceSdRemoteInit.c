@@ -7,16 +7,22 @@
 // EE argument slots are 8 bytes
 #define va_arg(ap, type) (*(type*)(((ap) += ((sizeof(type) + 7) & ~7)) - ((sizeof(type) + 7) & ~7)))
 
-extern sceSifClientData sceSd_gCd;
-extern sceSifDmaData transData __asm__("transData.6");
-extern upointer sbuff[16];
-extern sceSifEndFunc sceSd_gEnd_func;
-extern unsigned int _sce_sdr_transIntr0Hdr;
-extern unsigned int _sce_sdr_transIntr1Hdr;
-extern unsigned int _sce_sdr_spu2IntrHdr;
-extern unsigned int _sce_sdr_transIntr0Arg;
-extern unsigned int _sce_sdr_transIntr1Arg;
-extern unsigned int _sce_sdr_spu2IntrArg;
+// Unused here; retail reserves it up to sbuff's 64-byte alignment, so its exact size is unknown.
+static unsigned char stack[0x130];
+static upointer sbuff[16] __attribute__((aligned(64)));
+static sceSifClientData sceSd_gCd;
+
+sceSifEndFunc sceSd_gEnd_func = 0;
+// The callback words come from another library object, whose data starts 8-aligned.
+unsigned int _sce_sdr_gDMA0CB __attribute__((aligned(8))) = 0;
+unsigned int _sce_sdr_gDMA1CB = 0;
+unsigned int _sce_sdr_gIRQCB = 0;
+unsigned int _sce_sdr_transIntr0Hdr = 0;
+unsigned int _sce_sdr_transIntr1Hdr = 0;
+unsigned int _sce_sdr_spu2IntrHdr = 0;
+unsigned int _sce_sdr_transIntr0Arg = 0;
+unsigned int _sce_sdr_transIntr1Arg = 0;
+unsigned int _sce_sdr_spu2IntrArg = 0;
 
 int sceSdRemoteInit(void)
 {
@@ -44,6 +50,7 @@ int sceSdRemoteInit(void)
 
 int sceSdTransToIOP(void* buff, unsigned int sendAddr, unsigned int size, unsigned int isBlock)
 {
+    static sceSifDmaData transData;
     unsigned int id;
 
     if (!isBlock) {

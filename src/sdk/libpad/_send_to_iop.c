@@ -57,6 +57,7 @@ static PadSlot PadInfo[2][4];
 static PadCommand dma_iop_data[2][4] __attribute__((aligned(64)));
 static spointer buffer[32] __attribute__((aligned(64)));
 
+static char __ps2_libinfo__[16] = "PsIIlibpad  2410";
 static int isInit __attribute__((section(".data"))) = 0;
 static int isWarning = 1;
 

@@ -22,7 +22,7 @@ typedef struct {
     unsigned int gp;
 } LfExecData;
 
-extern const char D_002F77CC[4];
+extern char __ps2_klibinfo__[16];
 
 static char _senddata[512] __attribute__((aligned(64)));
 static sceSifClientData cd __attribute__((aligned(64)));
@@ -81,7 +81,7 @@ static int _lf_bind(void)
 
 static int _lf_version(void)
 {
-    const char* version = D_002F77CC;
+    const char* version = __ps2_klibinfo__ + 12;
     LfVersion* serverVersion = &_lfversion;
     int result = 0;
 

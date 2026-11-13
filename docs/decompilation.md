@@ -423,13 +423,12 @@ its low 32 bits in `__sFILE._offset`; the `__SOFF` flag tracks cache validity.
 `fflush` and `__swsetup` restore the scoped `CHECK_INIT` macro from
 [newlib 1.9's private stdio header](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdio/local.h).
 It binds an uninitialized stream to `_REENT` before testing `__sdidinit`.
-The shared reentrancy and locale globals remain assembly-backed dependencies:
-`impure_data` and `_impure_ptr` are grouped under `sdk/libc/impure`, following
-[newlib's impure.c](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/reent/impure.c),
-and `__mb_cur_max` is under `sdk/libc/locale_globals`, following
+`sdk/libc/impure.c` defines `impure_data` with newlib 1.9's `_REENT_INIT` and
+`_impure_ptr`, following
+[newlib's impure.c](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/reent/impure.c);
+`__mb_cur_max` is in `_setlocale_r.c`, following
 [newlib's locale.c](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/locale/locale.c).
-Keeping those data owners separate from `fflush` also allows the link adapter
-to remove its empty compiler data section.
+`sdk/libc/ctype.c` defines `_ctype_`.
 Buffer state is reset before invoking the write callback so callback buffering
 changes or a `longjmp` do not leave stale output state. This stdio software was
 developed by the University of California, Berkeley; its copyright notice and
@@ -1880,7 +1879,8 @@ uploads. The aligned quadword tables retain their bytes and mutable-data
 ownership; volatile table reads preserve the retail reload before every FIFO
 submission, including four reads of the flat non-intra matrix. A word/quadword
 union initializes those tables without unsupported 128-bit constant arithmetic.
-The adjacent kernel-library marker remains separately extracted assembly data.
+Its data opens with the `PsIIlibipu` marker; `sceResetttyinit` opens with the
+kernel library's `__ps2_klibinfo__`, which `_lf_bind` and `_sceFsIobSemaMK` read.
 An explicit YAML pad preserves the zero-filled `0x30` bytes before the syscall
 block. Both compiler-only functions match without fallbacks.
 
@@ -2054,12 +2054,12 @@ prologue scheduling. Retail reserves 16 more bytes of local frame; an unused
 taking `va_list*`, structured argument lists and offset indexing do not. The
 full-EABI structured argument-list variant from
 [GCC's header](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/ginclude/va-mips.h)
-changes the frame size but also adds stores absent from retail. Its text and
-rodata link from C; data and BSS remain assembly-owned.
-
-All writable state remains assembly, including the DMA descriptor's relocatable
-assembler-named reference and unresolved callback-stack allocation. YAML and
-the diagnostic literal also remain assembly.
+changes the frame size but also adds stores absent from retail. Text, rodata,
+data, and BSS link from C. The callback words follow `sceSd_gEnd_func` 8-aligned,
+the start of another library object's data. The DMA descriptor is
+`sceSdTransToIOP`'s function-local static, which GCC names `transData.6` as retail
+does. The unused `stack` keeps its retail place before the 64-aligned `sbuff`; its
+size is unknown beyond filling that gap.
 
 `sdk/libgraph/sceGsSetDefDispEnv.c` restores default display setup with EE GCC 2.9,
 following the [ICO reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libgraph/graph003.c).
@@ -2145,9 +2145,8 @@ the C object owns the `.rodata` string pool. `sceCdStRead` retains two labeled
 `FAKEMATCH` register bindings: `error` in `s0` and `saved_error` in `s7`. Its
 original lifetime form remains unresolved. `scePrintf` and `sceCdDelayThread`
 follow their owning units' void return and unsigned-short delay declarations.
-Stream state and the dummy mode remain assembly data. The current data span
-also contains the adjacent libpad marker at ROM `0x1FA938`; migrating the
-stream state must preserve that separate library boundary.
+`stm_status` and the static dummy mode link from C. The libpad marker at ROM
+`0x1FA938` opens `_send_to_iop`'s data, keeping the library boundary.
 
 `sdk/libm/__ieee754_asinf.c` reconstructs inverse sine from typed m2c and the
 [fdlibm float implementation](https://github.com/mirror/newlib-cygwin/blob/master/newlib/libm/math/ef_asin.c).
@@ -2503,8 +2502,8 @@ scope. The first uses a 64-byte boundary, consistent with the
 [reference DMA table](https://github.com/nathanialf/ico-pc/blob/main/sce/libmpeg/var.c).
 This alignment supplies the gap after the preceding stream table. Their data
 section ends before the following IPU library-info record, as the retail ELF
-section symbols establish; that record remains assembly-owned by
-`sdk/libipu/ipu_library_info`. The nine strings match all 323 emitted bytes; the
+section symbols establish; that record opens `setD4_CHCR`'s data. The nine
+strings match all 323 emitted bytes; the
 native span includes five additional alignment bytes. Compiled data owns both
 tables and the string pool; no assembly fallbacks remain.
 
@@ -3007,8 +3006,8 @@ integer-alias workaround. Its instructions still match retail.
 The source owns the library stamp at `0x2fa980`, its two state words,
 the four diagnostic strings, and the full BSS interval
 `0x37f700..0x380d00`. The stamp belongs to libmc, not to the preceding
-libpad data interval. The following `_ctype_` table at `0x34a708` remains
-assembly-owned under `sdk/libc/ctype`; it is not part of libmc.
+libpad data interval. The following `_ctype_` table at `0x34a708` belongs to
+`sdk/libc/ctype.c`, not to libmc.
 
 `sdk/libm/__kernel_rem_pio2.c` reconstructs the double large-argument pi/2
 reduction kernel from typed m2c and
@@ -3157,8 +3156,8 @@ Exact hexadecimal literals preserve the two logarithm coefficients that its
 decimal parser otherwise rounds one bit below retail. Both routines link from
 C, including their strings, coefficients, and switch table.
 The native rodata ends after the six-entry switch table at `0x34A868`.
-Retail section symbols place the following `"C"` string with `impure_data`;
-the YAML assigns that interval to the `sdk/libc/impure` unit.
+Retail section symbols place the following `"C"` string with `impure_data`:
+it is `_REENT_INIT`'s locale name, in `impure.c`'s rodata.
 
 ## Motion compensation and picture decoding
 
