@@ -31,4 +31,11 @@ typedef __SIZE_TYPE__ usize;
 typedef unsigned int u128 __attribute__((mode(TI), aligned(16)));
 #endif
 
+// Metrowerks assigns arrays of one type like structs
+#ifdef __MWERKS__
+#define ARRAY_ASSIGN(dst, src) ((dst) = (src))
+#else
+#define ARRAY_ASSIGN(dst, src) __builtin_memcpy((dst), (src), sizeof(dst))
+#endif
+
 #endif

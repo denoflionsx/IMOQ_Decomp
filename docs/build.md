@@ -203,7 +203,8 @@ They use retail's ABI, the EABI with 64-bit registers, so arguments travel in re
 compiler: `slong`/`ulong` for the EE's 64-bit `long`, `spointer`/`upointer` for an integer that holds an
 address, `ssize`/`usize` for object sizes, and `u128` (Sony's `u_long128`) for the 128-bit integer. For MWCC
 and EE GCC each is the type the code had before. Write them instead of `long`, of `int` for an address, and
-of an `L` suffix (`(slong)1 << n`). A 64-bit front end, such as
+of an `L` suffix (`(slong)1 << n`). `ARRAY_ASSIGN(dst, src)` is Metrowerks' assignment of one array to another
+and a `memcpy` for other compilers. A 64-bit front end, such as
 `clang --target=mips64el-unknown-elf -mabi=n64 -fsyntax-only`, reports the casts that still assume 32-bit pointers.
 
 `MODERN_BLOCKED` lists the units GCC rejects, by blocker. Their edges exist, so

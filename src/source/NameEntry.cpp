@@ -468,7 +468,7 @@ int NameEntry_Control::CheckSpace()
     char cbuf[3];
     char L_buf[38];
 
-    L_buf = KanjiCodeBlock[m_CurPos.Y];
+    ARRAY_ASSIGN(L_buf, KanjiCodeBlock[m_CurPos.Y]);
     cbuf[0] = L_buf[m_CurPos.X * 2];
     cbuf[1] = L_buf[m_CurPos.X * 2 + 1];
     cbuf[2] = 0;
@@ -1570,28 +1570,28 @@ void NameEntry_Control::SetBufBlock()
     switch (m_MainAct) {
     case 3:
         m_NO = m_CurPos.Y + (m_CurPos.X / 5) * 5 + (m_CurPos.X / 5);
-        m_Blockbuf[0] = HiraBlock[m_NO];
+        ARRAY_ASSIGN(m_Blockbuf[0], HiraBlock[m_NO]);
         if (m_CurAct == 0) {
             CutInBlock(m_Blockbuf[0], m_CurPos.X % 5);
         }
         break;
     case 5:
         m_NO = m_CurPos.Y + (m_CurPos.X / 5) * 5 + (m_CurPos.X / 5);
-        m_Blockbuf[0] = KanaBlock[m_NO];
+        ARRAY_ASSIGN(m_Blockbuf[0], KanaBlock[m_NO]);
         if (m_CurAct == 0) {
             CutInBlock(m_Blockbuf[0], m_CurPos.X % 5);
         }
         break;
     case 7:
         m_NO = m_CurPos.X / 5 + m_CurPos.Y * 3;
-        m_Blockbuf[0] = EigoBlock[m_NO];
+        ARRAY_ASSIGN(m_Blockbuf[0], EigoBlock[m_NO]);
         if (m_CurAct == 0) {
             CutInBlock(m_Blockbuf[0], m_CurPos.X % 5);
         }
         break;
     case 9:
         m_NO = m_CurPos.X / 5 + m_CurPos.Y * 3;
-        m_Blockbuf[0] = KigouBlock[m_NO];
+        ARRAY_ASSIGN(m_Blockbuf[0], KigouBlock[m_NO]);
         if (m_CurAct == 0) {
             CutInBlock(m_Blockbuf[0], m_CurPos.X % 5);
         }
@@ -1599,14 +1599,14 @@ void NameEntry_Control::SetBufBlock()
     case 11:
         if (m_KanjiFlg == 0) {
             m_NO = m_CurPos.Y + (m_CurPos.X / 5) * 5;
-            m_Blockbuf[0] = KanjiBlock[m_NO];
+            ARRAY_ASSIGN(m_Blockbuf[0], KanjiBlock[m_NO]);
             if (m_CurAct == 0) {
                 CutInBlock(m_Blockbuf[0], m_CurPos.X % 5);
             }
         }
         else {
             m_NO = m_CurPos.Y;
-            m_Blockbuf_L[0] = KanjiCodeBlock[m_NO];
+            ARRAY_ASSIGN(m_Blockbuf_L[0], KanjiCodeBlock[m_NO]);
             if (m_CurAct == 0) {
                 CutInBlock(m_Blockbuf_L[0], m_CurPos.X);
             }
@@ -1748,7 +1748,7 @@ void NameEntry_Control::Init()
     m_KanjiInfo->SetColor(18);
     m_KanjiInfo->ctrl &= ~0x10;
     m_Blockbuf = new char[1][14];
-    m_Blockbuf[0] = HiraBlock[m_NO];
+    ARRAY_ASSIGN(m_Blockbuf[0], HiraBlock[m_NO]);
     m_Blockbuf_L = new char[1][38];
     m_KanjiAct = 0;
     m_KanjiFlg = 0;

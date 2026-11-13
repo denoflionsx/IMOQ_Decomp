@@ -70,8 +70,7 @@ MODERN_BLOCKED = {
     'Metrowerks inline assembly': [
         'msl/iostream', 'mw/runtime', 'system/libcc3d', 'system/system',
     ],
-    'array assignment': ['source/NameEntry', 'source/boss02', 'system/shadow'],
-    'jump past an initializer': ['source/effect2'],
+    'part of system/libcc3d': ['system/shadow'],
     'GCC 2.9 `h` (HI register) constraint': [
         'sdk/libgcc/__divdi3', 'sdk/libgcc/__moddi3', 'sdk/libgcc/__muldi3', 'sdk/libgcc/__udivdi3', 'sdk/libgcc/__umoddi3',
     ],

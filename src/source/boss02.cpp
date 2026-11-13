@@ -2805,8 +2805,8 @@ void ccBoss02Slave::EnemyBurst()
 
 void ccBoss02Slave::GetPosRot(float (*Getpos)[4], float (*Getrot)[4])
 {
-    *Getpos = pos;
-    *Getrot = dirc;
+    ARRAY_ASSIGN(*Getpos, pos);
+    ARRAY_ASSIGN(*Getrot, dirc);
 }
 
 void ccBoss02Slave::GetMasterTarget()

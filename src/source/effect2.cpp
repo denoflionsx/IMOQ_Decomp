@@ -709,19 +709,21 @@ void ccFallElement::Main()
             elements++;
         }
 
-        int DAMAGE[4] = { 0, 10, 20, 30 };
-        if (m_attr != 0x8 && (count == DAMAGE[0] + 5 || count == DAMAGE[1] + 5 || count == DAMAGE[2] + 5 || count == DAMAGE[3] + 5)) {
-            if (ccSkillEntryCheck(m_skillPtr)) {
-                ccChar* creator;
-                float tPos[4];
-                int tType;
-                int ID;
+        {
+            int DAMAGE[4] = { 0, 10, 20, 30 };
+            if (m_attr != 0x8 && (count == DAMAGE[0] + 5 || count == DAMAGE[1] + 5 || count == DAMAGE[2] + 5 || count == DAMAGE[3] + 5)) {
+                if (ccSkillEntryCheck(m_skillPtr)) {
+                    ccChar* creator;
+                    float tPos[4];
+                    int tType;
+                    int ID;
 
-                creator = m_skillPtr->creator;
-                sceVu0CopyVector(tPos, m_skillPtr->tPos);
-                tType = m_skillPtr->tType;
-                ID = m_skillPtr->ID;
-                ccSkillDamage2(creator, m_skillPtr->target, tPos, tType, m_skillPtr->acFlag, ID);
+                    creator = m_skillPtr->creator;
+                    sceVu0CopyVector(tPos, m_skillPtr->tPos);
+                    tType = m_skillPtr->tType;
+                    ID = m_skillPtr->ID;
+                    ccSkillDamage2(creator, m_skillPtr->target, tPos, tType, m_skillPtr->acFlag, ID);
+                }
             }
         }
 
