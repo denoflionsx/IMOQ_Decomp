@@ -2383,6 +2383,7 @@ void ccPGuso::moveCam()
 {
     switch (grow.level) {
     case 0:
+#pragma stale_hascall(0, 1)
         ccSetDist(camView, pos[0], 0.1f);
         ccSetDist(&camView[1], pos[1], 0.1f);
         ccSetDist(&camView[2], 50.0f + pos[2], 0.1f);

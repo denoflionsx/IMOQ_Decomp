@@ -32,6 +32,8 @@
 #include "system/system.h"
 #include "system/thread.h"
 #include "source/areab0.h"
+// FAKEMATCH: stale memory as found
+#pragma stale_hascall reset
 #include "source/bosseff.h"
 
 static const float sPi = 3.1415927f;

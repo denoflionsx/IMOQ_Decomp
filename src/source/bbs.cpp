@@ -200,10 +200,6 @@ void ccThBBSCtrl::Init(ccThToppageCtrl* tc)
     m_MsgPage.m_sbLow.Init(225, 165, 10);
     m_lpLayer = new ccLayer(127, 0);
 
-    // FAKEMATCH
-    enum {
-        zzEq_0 = 1
-    };
     enum {
         zzEq_1 = 1
     };
@@ -216,6 +212,7 @@ void ccThBBSCtrl::Init(ccThToppageCtrl* tc)
     {
     }
 
+#pragma stale_hascall(0, 0, 1, 0, 1, 0, 1)
     SetFrameOf(m_lpLayer, 0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 0.85714287f);
     m_maskBbs = new ccMask(0x60, 0);
     SetLayerOf(m_maskBbs, m_lpLayer);

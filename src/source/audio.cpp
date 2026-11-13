@@ -38,6 +38,7 @@ inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h)
 
 inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
 {
+#pragma stale_hascall(0, 0, 1)
     l->view->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, ay);
 }
 
@@ -317,8 +318,6 @@ void Audio_control::ControlDataSet(ccLayer* TempLayer)
 {
     layer = TempLayer;
 
-    // FAKEMATCH
-    (void)0;
     SetViewFrame(layer, laysize.x, laysize.y, laysize.wid, laysize.hi, 0.85714287f);
     ClearFlg = saveData->clearFlag;
 }

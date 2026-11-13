@@ -620,9 +620,8 @@ void ccEnemyL::moveEL()
     switch (actNum) {
     case 0:
         if (targetFlag) {
-            // FAKEMATCH
-            int dummy;
 
+#pragma stale_hascall(0, 0, 1, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -634,13 +633,10 @@ void ccEnemyL::moveEL()
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
-        // FAKEMATCH
         if (0) {
         }
 
-        if (0) {
-        }
-
+#pragma stale_hascall(0, 1, 0, 1)
         actFollow(targetDirc, 0.02f, 0.5f * maxSpd, 0.03f, 1.0f);
         ccSetRad(&dirc[2], mdirc[2], 0.05f);
         break;
@@ -653,8 +649,7 @@ void ccEnemyL::moveEL()
         actEscape();
         break;
     case 4:
-        // FAKEMATCH
-        (void)0;
+#pragma stale_hascall(0, 0, 0, 1)
         actFollow(baseDirc, 0.03f, 0.6f * maxSpd, 0.3f, 1.0f);
         break;
     case 5:
@@ -667,17 +662,14 @@ void ccEnemyL::moveEL()
         break;
     case 6:
         if (targetFlag) {
-            // FAKEMATCH
-            int dummy;
 
+#pragma stale_hascall(1, 0, 0, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         break;
     case 7:
-        // FAKEMATCH
-        {
-        }
 
+#pragma stale_hascall(0, 1)
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
@@ -692,13 +684,11 @@ void ccEnemyL::moveEL2()
     switch (actNum) {
     case 0:
         if (targetFlag) {
-            // FAKEMATCH
-            if (0) {
-            }
 
             if (0) {
             }
 
+#pragma stale_hascall(0, 0, 1, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -707,30 +697,23 @@ void ccEnemyL::moveEL2()
         break;
     case 2:
         if (!(actCnt & 0xF)) {
-            // FAKEMATCH
-            int dummy;
 
             ccSetRadDisperse(&targetDirc, 0.7853982f);
         }
 
+#pragma stale_hascall(0, 1, 0, 1)
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
-
-        // FAKEMATCH
-        if (0) {
-        }
 
         if (0) {
         }
         break;
     case 3:
         if (targetFlag) {
-            // FAKEMATCH
-            if (0) {
-            }
 
             if (0) {
             }
 
+#pragma stale_hascall(0, 1)
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
@@ -738,24 +721,20 @@ void ccEnemyL::moveEL2()
         actEscape(1, 0.3f);
         break;
     case 4:
-        // FAKEMATCH
-        if (0) {
-        }
 
         if (0) {
         }
 
+#pragma stale_hascall(0, 0, 1)
         actFollow(baseDirc, 0.01f, 0.5f * maxSpd, 0.06f, 0.0f);
         break;
     case 5:
         if (targetFlag) {
-            // FAKEMATCH
-            if (0) {
-            }
 
             if (0) {
             }
 
+#pragma stale_hascall(0, 0, 0, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -769,6 +748,7 @@ void ccEnemyL::moveEL2()
             break;
         case 5:
         default:
+#pragma stale_hascall(0, 0, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
             break;
         }
@@ -840,9 +820,11 @@ void ccEnemyL::exclELD()
     if (dispSW) {
         if (actNum == 6 && atkNum == 4) {
             if (actCnt < 190) {
+#pragma stale_hascall(1)
                 ApproachBreathHeight(&yoffs, 0.04f);
             }
             else {
+#pragma stale_hascall(1)
                 ApproachGroundHeight(&yoffs, 0.1f);
             }
         }
@@ -1181,6 +1163,7 @@ inline void AddSceneLight(ccOmniLight* light)
 
 static inline void AddLightJitter(float* position)
 {
+#pragma stale_hascall(0, 0, 1)
     position[0] += ccRandF(30.0f, 10.0f);
     position[1] += ccRandF(30.0f, 10.0f);
     position[2] += ccRandF(10.0f, 5.0f);

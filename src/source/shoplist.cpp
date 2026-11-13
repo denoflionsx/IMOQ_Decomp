@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\shoplist.cpp"
+
 // Shop stock lists: the items each shop sells.
 
 static int itemShopItemList_01[24] = {

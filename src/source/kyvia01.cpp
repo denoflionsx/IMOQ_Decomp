@@ -38,6 +38,7 @@ static inline void SetForbid(short f, ccMenuCtrl* m)
 
 static inline void StopBoss(ccBoss* boss)
 {
+#pragma stale_hascall(0, 1)
     boss->SpdDown(0.0f, 5.0f);
 }
 
@@ -74,6 +75,7 @@ static inline void OpenBossMenu(ccMenuCtrl* m, int stream, int flag)
 
 static inline void SetCamRotXLimit(ccBoss* b)
 {
+#pragma stale_hascall(1)
     b->bossCam->SetRotXLimit(0.6f);
 }
 

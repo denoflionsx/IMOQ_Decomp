@@ -296,6 +296,7 @@ void ccGameOverNoise::StretchTV_Y()
     struct zzS1_2 {
         int a;
     };
+#pragma stale_hascall(0, 0, 0, 0, 1)
     view->SetFrame(0.0f, Cy, 512.0f, Ay, 256.0f, Ay / 2.0f, 1.0f, as);
 }
 

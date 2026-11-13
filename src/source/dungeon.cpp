@@ -6404,6 +6404,7 @@ DUNGEON::DUNGEON(int c)
     SetBgColor(ccSys, fog);
     cc3d->SetAmbient(amb);
     worldman->mapLayer = new ccLayer(50, 0);
+#pragma stale_hascall(1, 0, 0, 1, 0, 1)
     worldman->mapLayer->SetFrame(340.0f, 28.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
     map1 = new ccMask(50, 5);
     SetMaskLayer(map1, worldman->mapLayer);
@@ -8604,6 +8605,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             room[lvl][idx]->GetAmbient(ambient);
             AddLight(directLight);
             cc3d->SetAmbient(ambient);
+#pragma stale_hascall(0, 0, 0, 1)
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
             rotate[lvl][idx] = 0.0f;
             break;
@@ -8614,8 +8616,6 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
 
-            // FAKEMATCH
-            (void)0;
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv((ccAnmOption)1);
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_7sh2a", 0), 0);
@@ -8629,11 +8629,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
 
-            // FAKEMATCH
-            {
-                int dummy;
-            }
-
+#pragma stale_hascall(0, 1)
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv((ccAnmOption)1);
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se2_2_1a", 0), 0);
@@ -8643,6 +8639,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             room[lvl][idx]->GetAmbient(ambient);
             AddLight(directLight);
             cc3d->SetAmbient(ambient);
+#pragma stale_hascall(1)
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
             rotate[lvl][idx] = 0.0f;
             break;
@@ -8650,10 +8647,6 @@ void DUNGEON::SetRoom(int lvl, int idx)
             roomdata = FindEditRoom(edit, lvl, idx);
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
-
-            // FAKEMATCH
-            if (0) {
-            }
 
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv((ccAnmOption)1);
@@ -8672,8 +8665,6 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
 
-            // FAKEMATCH
-            (void)(0, 0);
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv((ccAnmOption)1);
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_3_1a", 0), 0);
@@ -8691,10 +8682,6 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
 
-            // FAKEMATCH
-            {
-            }
-
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv((ccAnmOption)1);
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se4_2_1a", 0), 0);
@@ -8704,6 +8691,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             room[lvl][idx]->GetAmbient(ambient);
             AddLight(directLight);
             cc3d->SetAmbient(ambient);
+#pragma stale_hascall(0, 0, 0, 1)
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
             rpos[0] = pos[lvl][idx][0];
             rpos[1] = pos[lvl][idx][1];
@@ -8723,11 +8711,10 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
 
-            // FAKEMATCH
-            (void)this;
             if (0) {
             }
 
+#pragma stale_hascall(0, 1)
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv((ccAnmOption)1);
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se4_6_1a", 0), 0);
@@ -8745,13 +8732,12 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
 
-            // FAKEMATCH
-            (void)(0, 0, 0, 0, 0, 0, 0);
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv((ccAnmOption)1);
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_5_2a", 0), 0);
             room[lvl][idx]->AnimateForward();
             room[lvl][idx]->GetAmbient(ambient);
+#pragma stale_hascall(0, 0, 0, 1)
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
             rotate[lvl][idx] = 0.0f;
             break;

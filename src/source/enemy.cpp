@@ -45,6 +45,7 @@ ccEffect* effSkillStart(ccChar* tp, ccSkillParam* param, int item, int sw);
 
 static inline void RecoverHitSpeed(ccEnemy* enemy, float target)
 {
+#pragma stale_hascall(1)
     ccSetDist(&enemy->hitSpd, target, 0.06f);
 }
 
@@ -889,6 +890,7 @@ void ccEnemy::dispEnemy()
 
     ccSys->spadAdrs = (upointer)s;
     if (ccs2Flag) {
+#pragma stale_hascall(0, 1)
         ltrans = ccGetCameraTransparency(pos, bParam->width, bParam->height, 7000.0f, 600.0f);
         anm2->localtp = ltrans * setTransparency;
     }
@@ -2042,6 +2044,7 @@ void ccEnemy::actEscape(int escType, float escReduce)
     switch (escType) {
     case 0:
     default:
+#pragma stale_hascall(0, 1)
         actMove(crisisDirc, crisisRate / 5.0f * escReduce, crisisDirc, 0.1f * escReduce, crisisSpeed, crisisRate / 10.0f * escReduce, escReduce);
         break;
     case 1:
@@ -2065,6 +2068,7 @@ void ccEnemy::actEscapeX()
     if (this->actCnt > 60) {
         if (this->selectAttack()) {
             setAct(6);
+#pragma stale_hascall(0, 0, 0, 1)
             actFollow(targetDirc, 0.3f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -2074,6 +2078,7 @@ void ccEnemy::actEscapeX()
         return;
     }
 
+#pragma stale_hascall(0, 1)
     crisisRaise = 1.1f + ccRandF(0.2f);
     crisisParam = 10.0f * crisisRate;
     crisisParam = crisisRaise * (crisisParam * crisisParam) / 100.0f;
@@ -2096,5 +2101,6 @@ void ccEnemy::actEscapeX()
     }
 
     crisisDirc = ccPiLimit(crisisDirc + lp);
+#pragma stale_hascall(0, 0, 1)
     actMove(crisisDirc, 0.2f, crisisDirc, 0.5f, crisisSpeed, crisisRate, 2.0f);
 }

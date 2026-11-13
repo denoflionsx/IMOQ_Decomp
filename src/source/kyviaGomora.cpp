@@ -21,8 +21,6 @@
 #include "source/common.h"
 #include "source/skill.h"
 
-static const float sSlowdownRate = 5.0f;
-
 extern ccChar* cmndPcRoot;
 extern ccParticleGeneratorParam GomoraGenerator[];
 extern ccParticleForceFieldParam GomoraGeneratorForceField[];
@@ -533,6 +531,7 @@ void kyviaGomora::Affect()
 static inline void ChangeActionAndSlow(ccBoss* boss, int action, int forbid, int anm)
 {
     boss->ChangeAction(action, forbid, anm);
+#pragma stale_hascall(0, 1)
     boss->SpdDown(0.0f, 5.0f);
 }
 
@@ -559,7 +558,8 @@ void kyviaGomora::Action()
             ChangeAction(0, 0, 4);
         }
 
-        SpdDown(0.0f, sSlowdownRate);
+#pragma stale_hascall(0, 1)
+        SpdDown(0.0f, 5.0f);
         break;
     case 2:
         switch (actProccess) {
@@ -574,7 +574,7 @@ void kyviaGomora::Action()
             ChangeAction(0, 0, 4);
         }
 
-        SpdDown(0.0f, sSlowdownRate);
+        SpdDown(0.0f, 5.0f);
         break;
     case 3:
         if (actProccess) {
@@ -703,7 +703,7 @@ void kyviaGomora::Action()
         }
         break;
     case 4:
-        SpdDown(0.0f, sSlowdownRate);
+        SpdDown(0.0f, 5.0f);
         dirc[1] -= 0.16f;
         if (dirc[1] > 3.1415927f) {
             dirc[1] -= 6.2831855f;

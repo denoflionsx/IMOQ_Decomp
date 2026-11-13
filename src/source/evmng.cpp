@@ -720,6 +720,7 @@ static inline void SetExternFlag(ccDtMenu* menu, int flag)
 // FAKEMATCH: constant holder
 static inline void SetInfoFrame(ccLayer* layer)
 {
+#pragma stale_hascall(0, 0, 1, 0, 1, 0, 1)
     SetFrameOf(layer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
 }
 
@@ -6456,6 +6457,7 @@ void ccEvent::DispInfo(char* str0, char* str1, char* str2)
     }
 
     msgLayer = new ccLayer(242, 0);
+#pragma stale_hascall(0, 1, 0, 0, 0, 0, 0, 1)
     SetFrameOf(msgLayer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
     ccInitMenuWindow(msgLayer);
     ccMsg = new ccMessage;
@@ -7688,6 +7690,7 @@ void ccEventStream(int num, int mf)
 
     if (sm != 0) {
         msgLayer = new ccLayer(242, 0);
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 1)
         SetFrameOf(msgLayer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
         ccInitMenuWindow(msgLayer);
         ccMsg = new ccMessage;

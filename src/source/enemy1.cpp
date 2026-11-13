@@ -324,6 +324,7 @@ void ccEnemy1::action()
         {
         }
 
+#pragma stale_hascall(0, 1, 0, 1)
         actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
@@ -396,6 +397,7 @@ void ccEnemy1::action()
         if (targetFlag) {
             typedef int zzT0_0;
             typedef int zzT0_1;
+#pragma stale_hascall(0, 0, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         break;

@@ -62,9 +62,11 @@ public:
     ~ccScFade();
     void Init();
     void SendPacket();
+#pragma stale_hascall(0, 0, 1)
     int EntryFlash(int t, int c0, float dx = 0.0f, float dy = 0.0f, float sx = 512.0f, float sy = 384.0f);
     int EntryFlash2(int t0, int t1, int c0, float dx = 0.0f, float dy = 0.0f, float sx = 512.0f, float sy = 384.0f);
     int EntryFlash3(int t0, int t1, int t2, int c0, float dx = 0.0f, float dy = 0.0f, float sx = 512.0f, float sy = 384.0f);
+#pragma stale_hascall(0, 0, 0, 1)
     int EntryFade(int t, int c0, int c1, float dx = 0.0f, float dy = 0.0f, float sx = 512.0f, float sy = 448.0f);
     void ContinueFade(int en, int t, int c1);
     int CheckFade(int pn);

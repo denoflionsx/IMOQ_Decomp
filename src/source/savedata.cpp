@@ -90,9 +90,6 @@ int SaveData_control::MainSaveData_control()
 
 void SaveData_control::SetData(ccStream* ccsc, ccLayer* TempLay)
 {
-    // FAKEMATCH
-    {
-    }
 
     {
     }
@@ -106,6 +103,7 @@ void SaveData_control::SetData(ccStream* ccsc, ccLayer* TempLay)
     Layer = TempLay;
     SetFrameOf(0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 1.0f, Layer);
     infoLayer = new ccLayer(0x81, 0);
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1)
     SetFrameOf(0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 0.85714287f, infoLayer);
     CurLayer = new ccLayer(0x80, 0);
     SetFrameOf(0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 1.0f, CurLayer);

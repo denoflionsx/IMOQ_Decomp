@@ -494,6 +494,7 @@ inline void ccMagicCircle::DrawCircle()
     int i;
     ccMcPart* pa;
 
+#pragma stale_hascall(0, 1, 0, 1)
     rate = ccGetCameraTransparency(pos, 0.0f, 0.0f, 7000.0f, 600.0f);
     rate *= setTransparency;
     anm->localtp = rate;

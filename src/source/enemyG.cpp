@@ -441,17 +441,12 @@ void ccEnemyG::moveEG()
             actFollow(targetDirc, 0.125f, 0.0f, 0.0f, 0.0f);
         }
         else {
-            // FAKEMATCH
-            if (0) {
-            }
 
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 2:
         if (!(actCnt & 0xF)) {
-            // FAKEMATCH
-            int dummy;
 
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
@@ -460,6 +455,7 @@ void ccEnemyG::moveEG()
         break;
     case 3:
         if (targetFlag) {
+#pragma stale_hascall(1, 0, 1)
             actFollow(targetDirc, 0.0625f, maxSpd, 0.03f, 1.0f);
         }
         break;
@@ -471,12 +467,11 @@ void ccEnemyG::moveEG()
         break;
     case 5:
         if (targetFlag) {
-            // FAKEMATCH
-            (void)0;
             (void)0;
             actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
         }
         else {
+#pragma stale_hascall(0, 1)
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
@@ -486,13 +481,12 @@ void ccEnemyG::moveEG()
         }
         break;
     case 7:
+#pragma stale_hascall(0, 1)
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
-        // FAKEMATCH
-        if (0) {
-        }
 
+#pragma stale_hascall(0, 1)
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 9:
@@ -506,13 +500,10 @@ void ccEnemyG::moveEGG()
     float ls;
     float dd;
 
-    // FAKEMATCH
-    if (0) {
-    }
-
     switch (actNum) {
     case 0:
         if (targetFlag) {
+#pragma stale_hascall(0, 0, 1, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -521,14 +512,10 @@ void ccEnemyG::moveEGG()
         break;
     case 2:
         if (!(actCnt & 0xF)) {
-            // FAKEMATCH
-            int dummy;
 
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
-        // FAKEMATCH
-        (void)0;
         (void)0;
         (void)0;
         switch (eneType) {
@@ -537,11 +524,8 @@ void ccEnemyG::moveEGG()
             actFollow(targetDirc, 0.02f, 0.5f * maxSpd, 0.03f, 0.8f);
             break;
         case 6:
+#pragma stale_hascall(0, 1, 0, 1)
             actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.03f, 0.6f);
-
-            // FAKEMATCH
-            if (0) {
-            }
 
             if (0) {
             }
@@ -550,6 +534,7 @@ void ccEnemyG::moveEGG()
         break;
     case 3:
         if (targetFlag) {
+#pragma stale_hascall(0, 1)
             actFollow(targetDirc, 0.0625f, maxSpd, 0.3f, 1.0f);
         }
         break;
@@ -579,8 +564,6 @@ void ccEnemyG::moveEGG()
 
             ls = 0.7f;
 
-            // FAKEMATCH
-            (void)0;
             (void)0;
             (void)0;
             break;
@@ -589,18 +572,16 @@ void ccEnemyG::moveEGG()
         actEscape(le, ls);
         break;
     case 4:
+#pragma stale_hascall(0, 1, 1)
         actFollow(baseDirc, 0.04f, 0.6f * maxSpd, 0.3f, 1.0f);
         break;
     case 5:
         if (targetFlag) {
-            // FAKEMATCH
-            int dummy;
 
             actFollow(targetDirc, 0.05f, 0.0f, 0.3f, 0.0f);
         }
         else {
-            // FAKEMATCH
-            (void)0;
+#pragma stale_hascall(0, 1)
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
@@ -610,9 +591,11 @@ void ccEnemyG::moveEGG()
         }
         break;
     case 7:
+#pragma stale_hascall(0, 1)
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
+#pragma stale_hascall(0, 1)
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 9:
@@ -1096,12 +1079,11 @@ void ccEnemyG::moveGold()
     switch (actNum) {
     case 0:
         if (targetFlag) {
-            // FAKEMATCH
-            int dummy;
 
             (void)0;
             (void)0;
             (void)0;
+#pragma stale_hascall(0, 1, 1)
             actFollow(targetDirc, 0.125f, 0.0f, 0.2f, 1.0f);
         }
         else {
@@ -1117,13 +1099,11 @@ void ccEnemyG::moveGold()
         break;
     case 3:
         if (targetFlag) {
-            // FAKEMATCH
-            {
-            }
 
             (void)0;
             (void)0;
             (void)0;
+#pragma stale_hascall(0, 0, 1)
             actFollow(targetDirc, 0.0625f, maxSpd, 0.03f, 1.0f);
         }
         break;
@@ -1171,16 +1151,12 @@ void ccEnemyG::moveGold()
         }
         break;
     case 4:
-        // FAKEMATCH
-        {
-        }
 
+#pragma stale_hascall(1, 0, 0, 1)
         actMove(baseDirc, 0.05f, mdirc[2], 0.2f, goldSpeed, goldAccel, 1.0f);
         break;
     case 5:
         if (targetFlag) {
-            // FAKEMATCH
-            (void)0;
             (void)0;
             actFollow(targetDirc, 0.125f, 0.0f, 0.05f, 1.0f);
         }
@@ -1207,6 +1183,7 @@ void ccEnemyG::moveGold()
         else {
             switch (goldVolume) {
             case 1:
+#pragma stale_hascall(0, 1)
                 ccSetDist(&speed, 0.0f, 0.5f);
                 break;
             case 2:

@@ -319,6 +319,7 @@ void ccBoss01::Action()
             ClearVector(moveVector);
             ccDeleteCmnd(this);
             m_effDead = this->BeginDeadEffect(2000.0f, 2000.0f);
+#pragma stale_hascall(0, 1)
             this->m_animateDead.SetFade(1.0f, 0.0f, 30.0f);
             actProccess++;
             break;
@@ -510,6 +511,7 @@ int ccBoss01::ExecPatternIndex(int* _patTbl, int _index)
     case 11:
     case 10:
         if (pattern == 9 || pattern == 10) {
+#pragma stale_hascall(1)
             targetChar = SelectTarget(*(&_patTbl[index++]), 999999.0f);
         }
 
@@ -680,6 +682,7 @@ void ccBoss01::OnThinkEpitaphWave()
 
 inline void FadeOutOf(ccAnimateObject* a, float s)
 {
+#pragma stale_hascall(0, 1)
     a->SetFade(s, 0.5f, 15.0f);
 }
 
@@ -900,6 +903,7 @@ void ccBoss01::OnThinkRandDrive()
                 actCount = 0;
             }
             else {
+#pragma stale_hascall(0, 1)
                 SpdDown(0.0f, 5.0f);
                 ChangeAction(5, 3, 4);
                 actCount = 0;
@@ -1116,6 +1120,7 @@ void ccBoss01::OnWaveAtk()
         break;
     }
 
+#pragma stale_hascall(0, 1)
     SpdDown(0.0f, 5.0f);
 }
 

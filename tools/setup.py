@@ -71,11 +71,12 @@ GCC_TOOLCHAINS = {
         'archive_hash': '99cb5db603cd985b50fc6851157020ad69489f2227309ccf825bd43ac7bc19dd',
     },
 }
-# MWRECOMP_EXT: debug records take file names from `#line`, `#pragma stale_hascall` is obeyed.
+# The extensions: debug records take file names from `#line`, `#pragma stale_hascall` is obeyed.
 RECOMP_URL = 'https://github.com/denoflionsx/mwccps2-recomp.git'
 RECOMP_COMMIT = '992488b0c1dffd7506d6dadd775cdf90229ca224'
 RECOMP_ROOT = 'tools/toolchain/mwccps2-recomp'
-RECOMP_EXTENSIONS = 'line_path,stale_hascall'
+# Stale hascall bytes read as clear unless a `#pragma stale_hascall` says otherwise.
+RECOMP_ENVIRONMENT = 'MWRECOMP_EXT=line_path,stale_hascall\nMWRECOMP_HASCALL=off\n'
 LINKER = 'tools/toolchain/mwldps2-2.4-001213/mwldps2.exe'
 LINKER_URL = 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-2.4-001213.tar.gz'
 LINKER_HASH = '9d161412e67bb96d3b0c6f75b89eb9ebc2b7601215cbd2565c6cb814c40e2737'
@@ -114,7 +115,9 @@ def compiler_matches(path, profile):
     if str(path) != profile.get('recomp'):
         return file_matches(path, profile['compiler_hash'])
     stamp = path.with_suffix('.stamp')
-    return stamp.is_file() and path.is_file() and stamp.read_text().split()[1:] == [hashlib.sha256(path.read_bytes()).hexdigest()]
+    settings = path.parent / 'mwrecomp.env'
+    return (stamp.is_file() and path.is_file() and stamp.read_text().split()[1:] == [hashlib.sha256(path.read_bytes()).hexdigest()]
+            and settings.is_file() and settings.read_text() == RECOMP_ENVIRONMENT)
 
 
 def build_recomp(profile):
@@ -139,7 +142,7 @@ def build_recomp(profile):
     environment = dict(os.environ, MWCC_ORIG=str(Path(profile['compiler']).parent.resolve()))
     subprocess.run([sys.executable, str(Path(source, 'tools/build.py')), '--ports', 'none', '-q', '--out', str(exe.parent.resolve())],
                    env=environment, check=True)
-    (exe.parent / 'mwrecomp.env').write_text(f'MWRECOMP_EXT={RECOMP_EXTENSIONS}\n')
+    (exe.parent / 'mwrecomp.env').write_text(RECOMP_ENVIRONMENT)
     stamp.write_text(f'{wanted} {hashlib.sha256(exe.read_bytes()).hexdigest()}\n')
 
 

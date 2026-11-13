@@ -1293,6 +1293,7 @@ void ccAnmChunk::ConvLCNum2ALCNum(ccStreamReader* readPtr, unsigned char*& dataP
 }
 #pragma inline_depth(smart)
 #include "system/anmctrl.cpp"
+
 static ccAnmIndexCntTbl ALCNumTbl[1024];
 
 // Converts index numbers, trims the chunk, links coordinates to parents

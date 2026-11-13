@@ -247,6 +247,7 @@ void ccEnemy2::moveE2()
     switch (actNum) {
     case 0:
         if (targetFlag) {
+#pragma stale_hascall(0, 0, 1, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -262,6 +263,7 @@ void ccEnemy2::moveE2()
             int a;
         };
         typedef int zzT4_1;
+#pragma stale_hascall(0, 0, 1, 1)
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
@@ -272,6 +274,7 @@ void ccEnemy2::moveE2()
             struct zzS3_0 {
                 int a;
             };
+#pragma stale_hascall(0, 1)
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
@@ -307,6 +310,7 @@ void ccEnemy2::moveE2()
             int a;
         };
         typedef int zzT2_2;
+#pragma stale_hascall(0, 1, 1)
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
@@ -368,6 +372,7 @@ void ccEnemy2::moveE2()
             struct zzS1_18 {
                 int a;
             };
+#pragma stale_hascall(1, 0, 0, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
         }
         else {

@@ -1364,9 +1364,6 @@ void WORLD::DrawMiniMap()
     static float r = 0.0f;
     static float alpharate = 0.7f;
 
-    // FAKEMATCH
-    typedef int KnobT;
-
     if (worldman->fieldMapMode != 2) {
         minimap->transp = worldman->GetMapAlpha();
         minimap2->transp = worldman->GetMapAlpha();
@@ -1699,6 +1696,7 @@ inline void SetBgColor(ccSystem* sys, unsigned int color)
 
 inline void SetMapFrame(ccLayer* l)
 {
+#pragma stale_hascall(0, 0, 0, 0, 1, 0, 1, 0, 1)
     l->view[0].SetFrame(340.0f, 28.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
@@ -1744,6 +1742,7 @@ void WORLD::Init()
     bgNum = worldman->GetBG();
     mountNum = KeyObjNum = dungeonNum = 0;
     flag = 0;
+#pragma stale_hascall(1)
     ofs_x = 0.0f;
     ofs_y = 0.0f;
     mapFlag = 0;

@@ -249,6 +249,7 @@ void ccEnemy4::moveE4()
             struct zzS6_1 {
                 int a;
             };
+#pragma stale_hascall(0, 0, 1, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -287,6 +288,7 @@ void ccEnemy4::moveE4()
         struct zzS5_8 {
             int a;
         };
+#pragma stale_hascall(0, 0, 1, 1)
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
@@ -295,6 +297,7 @@ void ccEnemy4::moveE4()
                 int a;
             };
             typedef int zzT4_1;
+#pragma stale_hascall(0, 1)
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
@@ -334,6 +337,7 @@ void ccEnemy4::moveE4()
         struct zzS3_6 {
             int a;
         };
+#pragma stale_hascall(0, 0, 1, 1)
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
@@ -347,11 +351,13 @@ void ccEnemy4::moveE4()
             struct zzS2_2 {
                 int a;
             };
+#pragma stale_hascall(0, 1, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
         }
         else {
             typedef int zzT1_0;
             typedef int zzT1_1;
+#pragma stale_hascall(0, 1)
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
@@ -363,6 +369,7 @@ void ccEnemy4::moveE4()
             struct zzS0_0 {
                 int a;
             };
+#pragma stale_hascall(0, 0, 0, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         break;

@@ -160,6 +160,7 @@ MailList_control::MailList_control()
     this->ResSen = 0;
     this->shiftRemit = 9;
     this->UpRemit = 4;
+#pragma stale_hascall(1)
     this->IconScale = 1.0f;
     this->IconSFlg = 1;
     this->NewMailNum = 0;
@@ -280,6 +281,7 @@ void MailList_control::SetBack(ccStream* ccsc, ccLayer* layer, ccMask* mask1)
     // Explicit this-> and the destructor's != 0 tests are intentional
     this->mask = mask1;
     this->kanjiLayer = layer;
+#pragma stale_hascall(1, 1)
     this->SetViewFrameAx(kanjiLayer, laysize.x, laysize.y, laysize.wid, laysize.hi, 1.0f, 0.85714287f);
     SetLayer(MailnumKanji, kanjiLayer);
     MailnumKanji->SetColor(7);
@@ -816,6 +818,7 @@ void MailList_control::ReplyMail(ccMailData* mail)
         preMode = 6;
         SetMailData(mail);
         alpha = 0;
+#pragma stale_hascall(1)
         SetViewFrame(resLayer, reLaysize.x, reLaysize.y, reLaysize.wid, reLaysize.hi, 0.85714287f);
     case 6:
         SubReplyMail(mail);
@@ -1591,12 +1594,11 @@ void MailList_control::CheckList(int CheckNo)
 
 int MailList_control::InfoWindow()
 {
-    // FAKEMATCH
-    int dummy;
 
     if (0) {
     }
 
+#pragma stale_hascall(1, 1, 1)
     SetViewFrame(resLayer, 160.0f, 50.0f, ressize.wid, ressize.hi, 0.85714287f);
     InfoKanji->SetPos(48.0f, 28.0f);
     InfoKanji->Disp(STR_NEWMAIL, -1, 1.0f, 1.0f);
@@ -1608,12 +1610,11 @@ int MailList_control::InfoWindow()
 
 void MailList_control::InfoWindowEnd()
 {
-    // FAKEMATCH
-    int dummy;
 
     if (0) {
     }
 
+#pragma stale_hascall(1, 1, 1)
     SetViewFrame(resLayer, 200.0f, 150.0f, ressize.wid, ressize.hi, 0.85714287f);
     InfoKanji->SetPos(72.0f, 30.0f);
     InfoKanji->Disp(STR_SEND_COMP, -1, 1.0f, 1.0f);

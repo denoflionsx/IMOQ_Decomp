@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\trapitemlist.cpp"
+
 // Packed item codes by area, floor and chest type
 
 static int areaItemList00[130] = {

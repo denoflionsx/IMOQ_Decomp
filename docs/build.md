@@ -29,6 +29,8 @@ that repository), builds it with clang and lld, and stamps the result; set
   The code no longer depends on where the checkout is.
 - `stale_hascall`: `#pragma stale_hascall` states what a constant's node found
   in reused memory, which decides the order constant arguments are loaded in.
+  Setup also sets `MWRECOMP_HASCALL=off`: such memory reads clear unless a pragma
+  says otherwise.
 
 See [decompilation.md](decompilation.md#file-names-and-stale-memory).
 

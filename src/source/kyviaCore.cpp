@@ -359,6 +359,7 @@ void kyviaCore::Action()
             ChangeAction(0, 0, 4);
         }
 
+#pragma stale_hascall(1)
         StopMotion(this, 5.0f);
         break;
     case 3:
@@ -374,6 +375,7 @@ void kyviaCore::Action()
                 ChangeAction(0, 1, 4);
             }
 
+#pragma stale_hascall(1)
             StopMotion(this, 5.0f);
             break;
         }

@@ -86,6 +86,7 @@ void ccSetFileListBoss(int bn)
 // FAKEMATCH: definition point
 inline void SetStageFrame(ccLayer* l)
 {
+#pragma stale_hascall(0, 1, 0, 1, 0, 1, 0, 1)
     l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
 }
 
@@ -612,8 +613,6 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
     _index = index;
     pattern = patTbl[index++];
 
-    // FAKEMATCH: unread
-    an = 0;
     af = 1;
     moveSpd = 0.0f;
     ClearVector(moveVector);

@@ -1,5 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\enelist.cpp"
 #include "source/entctrl.h"
+
 // Enemy lists: the enemy codes each area level can spawn, and the list table.
 
 static int enemyList00[130] = {

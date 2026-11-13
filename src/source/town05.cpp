@@ -67,9 +67,6 @@ inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, float cx,
 
 inline void SetMapFrame(ccLayer* l)
 {
-    // FAKEMATCH
-    if (0) {
-    }
 
     if (0) {
     }
@@ -78,17 +75,17 @@ inline void SetMapFrame(ccLayer* l)
     struct zzSw_0 {
         int a;
     };
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 1)
     l->view[0].SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
 inline void SetTownFog(unsigned int color)
 {
-    // FAKEMATCH
-    int dummy;
 
     (void)0;
     (void)0;
     (void)0;
+#pragma stale_hascall(0, 1, 1, 1)
     cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, color);
 }
 

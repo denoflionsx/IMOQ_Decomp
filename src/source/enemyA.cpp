@@ -406,6 +406,7 @@ void ccEnemyA::action()
         struct zzS3_1 {
             int a;
         };
+#pragma stale_hascall(0, 1)
         actFollow(baseDirc, 0.01f, 0.6f * maxSpd, 0.06f, 0.0f);
         break;
     case 5:
@@ -416,6 +417,7 @@ void ccEnemyA::action()
             struct zzS2_0 {
                 int a;
             };
+#pragma stale_hascall(0, 0, 0, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -440,6 +442,7 @@ void ccEnemyA::action()
             struct zzS1_1 {
                 int a;
             };
+#pragma stale_hascall(0, 0, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         break;
@@ -455,6 +458,7 @@ void ccEnemyA::action()
         enum {
             zzE0_0 = 1
         };
+#pragma stale_hascall(0, 1)
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:

@@ -44,6 +44,7 @@ static inline void SetForbid(short f, ccMenuCtrl* m)
 
 static inline void StopBoss(ccBoss* boss)
 {
+#pragma stale_hascall(0, 1)
     boss->SpdDown(0.0f, 5.0f);
 }
 
@@ -521,6 +522,7 @@ void ccBossKyvia04::Action()
             bossCam->QuakeCam(QuakeVector);
         }
 
+#pragma stale_hascall(0, 1)
         SpdDown(0.0f, 5.0f);
         break;
     case 2:
@@ -2779,6 +2781,7 @@ static inline ccChar* LeaderOf(ccParty* p)
 // FAKEMATCH: EntryFlash's default rectangle, zero first
 static inline void FullFlash(int t, int c, float x, float y)
 {
+#pragma stale_hascall(1)
     scFadeDef->EntryFlash(t, c, x, y, 512.0f, 384.0f);
 }
 
@@ -2801,6 +2804,7 @@ void ccBossKyvia04::BIGMegidFlame()
     case 1:
         if (ccMenu->CheckMenuType() == -1) {
             actProccess++;
+#pragma stale_hascall(0, 0, 1)
             FullFlash(50, 0x80FFFFFF, 0.0f, 0.0f);
             bossCam->SetMode(5, 0.0f, 0, 0);
             ClearVector(megidPos);

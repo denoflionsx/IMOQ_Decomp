@@ -588,8 +588,6 @@ void Data_Control::YesNoDialogue(int dialog, bool FLG)
 
 void Data_Control::WriteDataList()
 {
-    // FAKEMATCH
-    typedef int KnobT;
     int pn;
     int n;
 
@@ -1005,10 +1003,6 @@ void BootMem_Control::Init()
 {
     int n;
 
-    // FAKEMATCH
-    {
-    }
-
     enum KnobE {
         KNOB
     };
@@ -1026,6 +1020,7 @@ void BootMem_Control::Init()
     m_RepeatCount = 30;
     m_SlotProc = 0;
     m_KanjiLayer = new ccLayer(0x82, 0);
+#pragma stale_hascall(0, 1, 0, 0, 0, 0, 1)
     SetFrameOf(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f, m_KanjiLayer);
     m_Cur = new ccMask(10, 0);
     SetLayer(m_Cur, m_KanjiLayer);

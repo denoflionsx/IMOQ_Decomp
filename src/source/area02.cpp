@@ -140,9 +140,6 @@ EVENTAREA02::~EVENTAREA02()
 
 inline void SetBlock0Fog()
 {
-    // FAKEMATCH
-    if (0) {
-    }
 
     if (0) {
     }
@@ -152,10 +149,8 @@ inline void SetBlock0Fog()
 
 inline void SetBlock1Fog()
 {
-    // FAKEMATCH
-    {
-    }
 
+#pragma stale_hascall(1, 0, 1)
     cc3d->SetFog(10000.0f, 15000.0f, 0.0f, 90.0f, 0x323232);
 }
 

@@ -217,6 +217,7 @@ void ccEnemyK::action()
             enum {
                 zzE3_0 = 1
             };
+#pragma stale_hascall(1, 0, 1)
             actFollow(targetDirc, 0.1f, 0.5f * maxSpd, 0.06f, 1.0f);
             break;
         case 3:
@@ -234,6 +235,7 @@ void ccEnemyK::action()
                 int a;
             };
             typedef int zzT2_1;
+#pragma stale_hascall(0, 1, 1)
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
         }
         break;
@@ -317,6 +319,7 @@ void ccEnemyK::action()
                     struct zzS0_11 {
                         int a;
                     };
+#pragma stale_hascall(0, 0, 1, 1)
                     actFollow(targetDirc, 0.08f, 40.0f, 0.3f, 0.0f);
                 }
                 else {

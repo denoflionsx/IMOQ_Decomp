@@ -223,6 +223,7 @@ void ccEnemyE::action()
             struct zzS5_1 {
                 int a;
             };
+#pragma stale_hascall(0, 0, 1)
             actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.03f, 1.0f);
             break;
         case 1:
@@ -322,6 +323,7 @@ void ccEnemyE::action()
                     struct zzS1_3 {
                         int a;
                     };
+#pragma stale_hascall(1, 0, 0, 1)
                     actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
                 }
                 break;
@@ -334,6 +336,7 @@ void ccEnemyE::action()
                 };
                 typedef int zzT0_1;
                 typedef int zzT0_2;
+#pragma stale_hascall(0, 0, 1, 1)
                 actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 break;
             }

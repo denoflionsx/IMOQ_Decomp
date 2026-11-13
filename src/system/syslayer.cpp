@@ -537,6 +537,7 @@ inline ccView::ccView()
     fcy = 0.0f;
     zmin = 1.0f;
     zmax = 268435456.0f;
+#pragma stale_hascall(0, 0, 1)
     SetFrame(0.0f, 0.0f, 512.0f, 384.0f);
     next = root;
     root = this;

@@ -35,7 +35,6 @@
 #include "source/areab0.h"
 #include "source/bosseff.h"
 
-static const float sSlowdownRate = 5.0f;
 static const float sAreaSize = 3000.0f;
 
 inline void CopyPosOf(float* d, ccChar* c)
@@ -924,7 +923,8 @@ void ccBoss05::OnThinkDmg()
         ChangeAction(0, 1, 4);
     }
 
-    SpdDown(0.0f, sSlowdownRate);
+#pragma stale_hascall(0, 1)
+    SpdDown(0.0f, 5.0f);
 }
 
 // Brothers fade out while the boss curses the target

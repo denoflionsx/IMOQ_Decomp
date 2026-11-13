@@ -1389,6 +1389,7 @@ void ccBossEffLightningMissile::Spline()
 
 static inline void EnemyDust(float* p)
 {
+#pragma stale_hascall(0, 1)
     ccEnemyEffDust(p, 10, 5.0f);
 }
 
@@ -3355,6 +3356,7 @@ void ccBossEffCinemaFade::Init(CinemaDataSet* Data)
 
     this->m_layer = new ccLayer;
     m_layer->Init(241, sysLayer.view);
+#pragma stale_hascall(0, 1, 0, 0, 0, 0, 0, 1)
     m_layer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
     scfade = new ccScFade[2];
     for (i = 0; i < 2; i++) {
@@ -3428,10 +3430,9 @@ void ccBossEffCinemaFade::Draw()
     case 1:
         flg = 1;
 
-        // FAKEMATCH
-        (void)this;
         do {
         } while (0);
+#pragma stale_hascall(0, 0, 1)
         scfade[0].EntryFlash(flg, Color, 0.0f, CinemaData.TopY, 512.0f, CinemaHight);
         scfade[1].EntryFlash(flg, Color, 0.0f, CinemaData.BotY, 512.0f, CinemaHight);
         if (m_texTransparency < 1.0f) {
@@ -3449,9 +3450,6 @@ void ccBossEffCinemaFade::Draw()
         flg = 1;
         scfade[0].EntryFlash(flg, Color, 0.0f, tempDat.TopY, 512.0f, CinemaHight);
 
-        // FAKEMATCH
-        do {
-        } while (0);
         scfade[1].EntryFlash(flg, Color, 0.0f, tempDat.BotY, 512.0f, CinemaHight);
         break;
     case 3:
@@ -3475,10 +3473,6 @@ void ccBossEffCinemaFade::Draw()
         }
 
         tempDat.BotY = CinemaData.BotY - NowCinemaData.BotY;
-
-        // FAKEMATCH
-        {
-        }
 
         scfade[0].EntryFlash(1, Color, 0.0f, tempDat.TopY, 512.0f, CinemaHight);
         scfade[1].EntryFlash(1, Color, 0.0f, tempDat.BotY, 512.0f, CinemaHight);
@@ -3526,9 +3520,7 @@ void ccBossEffCinemaFade::Draw()
 
         tempDat.BotY = CinemaData.BotY + (CinemaHight + NowCinemaData.BotY);
 
-        // FAKEMATCH
-        do {
-        } while (0);
+#pragma stale_hascall(0, 0, 0, 1)
         scfade[0].EntryFlash(1, Color, 0.0f, tempDat.TopY, 512.0f, CinemaHight);
         scfade[1].EntryFlash(1, Color, 0.0f, tempDat.BotY, 512.0f, CinemaHight);
         if (!flg) {
@@ -3984,13 +3976,11 @@ void ccBossEffIceBreak::Draw()
 {
     switch (m_proccess) {
     case 0:
-        // FAKEMATCH
-        {
-        }
 
         {
         }
 
+#pragma stale_hascall(0, 0, 1, 0, 1)
         scFadeDef->EntryFlash(60, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
         m_count = 0;
         m_proccess++;
@@ -4014,12 +4004,10 @@ void ccBossEffIceBreak::Draw()
             sceVu0CopyVector(tpos, m_tPos);
             m_proccess++;
 
-            // FAKEMATCH
-            do {
-            } while (0);
             {
             }
 
+#pragma stale_hascall(0, 0, 1, 0, 1)
             scFadeDef->EntryFlash(30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             tpos[2] += 100.0f;
             ZeroVector(dirc);
@@ -6452,6 +6440,7 @@ void ccBossEffTeraLaser::Draw()
             vp[0] += 70.0f;
             vp[1] -= 2000.0f;
             ccTransPosP2W(vp, vp);
+#pragma stale_hascall(0, 0, 1, 0, 1)
             scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             m_actCount = 0;
             ++m_actProccess;
@@ -6520,6 +6509,7 @@ void ccBossEffTeraLaser::Draw()
             ccBossEffAutoSamonRingCreate(m_targetPos, d, param, 195);
             eff = effExplode3(m_targetPos, d, 0.0f, 0);
             if (eff) {
+#pragma stale_hascall(0, 1, 1)
                 eff->SetScaleAnm(0.0f, 4.0f, 15.0f);
             }
         }
@@ -6746,11 +6736,13 @@ void ccBossEffLaserRain2::Draw()
 
 static inline void SetHitScale(ccEffectElement* eff, float s, float e)
 {
+#pragma stale_hascall(1)
     eff->SetScaleAnm(s, e, 15.0f);
 }
 
 static inline void SetHitScale(ccEffectElement* eff, float scale)
 {
+#pragma stale_hascall(1)
     SetHitScale(eff, 1.0f, scale);
 }
 
@@ -7030,6 +7022,7 @@ void ccBossEffLaserRain::_LaserHit(LASER_T* p)
 
     ClearVector(v);
     eff = effExplode3(p->ep, v, 1.0f, -1);
+#pragma stale_hascall(0, 1)
     SetExplodeScale(eff, 4.0f, 15.0f);
     if (m_actCount < 60) {
         ClearVector(r);

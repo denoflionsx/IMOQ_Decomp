@@ -3613,6 +3613,7 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
         ccAnmCtrlFVec3_Set(s1->trans, work, time, ctrl1->flag.trans);
         ccAnmCtrlRot_Set(s1->rot, work, time, ctrl1->flag.rot);
         ccAnmCtrlColor_Set(&s1->color[0], work, time, ctrl1->flag.color);
+#pragma stale_hascall(1)
         ccAnmCtrlFloat_Set(s1->inten, work, time, ctrl1->flag.intensity, 1.0f);
         ccAnmCtrlFloat_Set(s1->fards, work, time, ctrl1->flag.farDownStart, 0.0f);
         ccAnmCtrlFloat_Set(s1->farde, work, time, ctrl1->flag.farDownEnd, 0.0f);
@@ -3639,6 +3640,7 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
         ccAnmCtrlFVec3_Set(s2->trans, work, time, ctrl2->flag.trans);
         ccAnmCtrlRot_Set(s2->rot, work, time, ctrl2->flag.rot);
         ccAnmCtrlColor_Set(s2->color, work, time, ctrl2->flag.color);
+#pragma stale_hascall(1)
         ccAnmCtrlFloat_Set(s2->inten, work, time, ctrl2->flag.intensity, 1.0f);
         ccAnmCtrlFloat_Set(s2->fards, work, time, ctrl2->flag.farDownStart, 0.0f);
         ccAnmCtrlFloat_Set(s2->farde, work, time, ctrl2->flag.farDownEnd, 0.0f);

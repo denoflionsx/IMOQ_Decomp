@@ -154,6 +154,7 @@ typedef char check_size_ccBoss08_b[sizeof(ccBoss08_b) == 0xFA5E0 ? 1 : -1];
 
 static inline void StopBoss(ccBoss* boss)
 {
+#pragma stale_hascall(0, 1)
     boss->SpdDown(0.0f, 5.0f);
 }
 

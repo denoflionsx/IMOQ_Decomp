@@ -361,6 +361,7 @@ void ccBoss02::Action()
         }
         break;
     case 3:
+#pragma stale_hascall(0, 1)
         SpdDown(0.0f, 5.0f);
         switch (actProccess) {
         case 0:
@@ -402,6 +403,7 @@ void ccBoss02::Action()
         SetCameraEyes();
         switch (actProccess) {
         case 0:
+#pragma stale_hascall(0, 1)
             SpdDown(0.0f, 5.0f);
             LockPlayer(0);
             break;
@@ -409,6 +411,7 @@ void ccBoss02::Action()
         break;
     case 5:
         SetCameraEyes();
+#pragma stale_hascall(0, 1)
         SpdDown(0.0f, 5.0f);
         switch (actProccess) {
         case 0:
@@ -520,6 +523,7 @@ void ccBoss02::Action()
         NO = -1;
         return;
     case 13:
+#pragma stale_hascall(0, 1)
         SpdDown(0.0f, 5.0f);
         switch (actProccess) {
         case 0:
@@ -1382,6 +1386,7 @@ void ccBoss02::Pattern06()
     }
 
     if (Enyint < 20) {
+#pragma stale_hascall(0, 1)
         SpdUp(150.0f, 50.0f);
         Enyint++;
         return;
@@ -2123,6 +2128,7 @@ void ccBoss02::EnemyAttack()
 // FAKEMATCH: EntryFlash's default rectangle, zero first
 static inline void FlashRect(int time, int color, float x, float y, float h)
 {
+#pragma stale_hascall(1)
     scFadeDef->EntryFlash(time, color, x, y, 512.0f, h);
 }
 
@@ -2176,6 +2182,7 @@ void ccBoss02::AllAttack()
         }
 
         if (actCount == 3) {
+#pragma stale_hascall(0, 0, 1)
             FlashRect(30, 0x80FFFFFF, 0.0f, 0.0f, 384.0f);
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
             EnyFlg = 0;

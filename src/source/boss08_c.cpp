@@ -1296,6 +1296,7 @@ void ccBoss08_c::OnThinkWander()
 // FAKEMATCH: EntryFlash's default rectangle, zero first
 static inline void FlashRows(int time, unsigned int color, float y, float h)
 {
+#pragma stale_hascall(1, 1)
     scFadeDef->EntryFlash(time, color, 0.0f, y, 512.0f, h);
 }
 
@@ -2168,8 +2169,6 @@ int ccBoss08KillerEye::ExecPatternIndex(int* _patTbl, int _index)
     index = _index;
     pattern = _patTbl[index++];
 
-    // FAKEMATCH: unread
-    an = 0;
     af = 1;
     moveSpd = 0.0f;
     ClearVector(moveVector);

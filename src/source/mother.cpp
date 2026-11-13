@@ -299,6 +299,7 @@ void ccGame::ChangeArea(int a, int n)
 
 static inline int FadeScreen(int t, int c0, int c1)
 {
+#pragma stale_hascall(0, 1, 1, 1)
     return game->fade->EntryFade(t, c0, c1, 0.0f, 0.0f, 512.0f, 384.0f);
 }
 
@@ -527,13 +528,10 @@ restart:
                 evTscb->mask &= ~2;
                 ccSleepThread(evTscb);
 
-                // FAKEMATCH
-                {
-                }
-
                 if (0) {
                 }
 
+#pragma stale_hascall(0, 0, 0, 0, 1, 1, 1)
                 fn = game->fade->EntryFade(1, 0, 0x58000000, 0.0f, 0.0f, 512.0f, 384.0f);
                 while (1) {
                     game->fade->SendPacket();

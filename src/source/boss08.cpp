@@ -1713,6 +1713,7 @@ void ccBoss08Seed::OnThinkFire()
 
     switch (actProccess) {
     case 0:
+#pragma stale_hascall(0, 1)
         m_effFlush = ccGetBossEffAdrs(ccBossEffFlushCreate(pos, 1000.0f, 0.0f));
         actProccess++;
         break;
@@ -1722,6 +1723,7 @@ void ccBoss08Seed::OnThinkFire()
             eff = effExplode3(pos, moveVector, 1.0f, 0);
             ccSeOn3D(35, pos);
             if (eff != 0) {
+#pragma stale_hascall(0, 0, 1)
                 eff->SetScaleAnm(1.0f, 4.0f, 15.0f);
             }
 

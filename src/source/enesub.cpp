@@ -810,6 +810,7 @@ void ccPrimRadiate::setColorRadiate(unsigned int col0, unsigned int col1)
     if (lgt) {
         lgt->farDownStart = 0.0f;
         lgt->SetFar(1000.0f, 1000000.0f);
+#pragma stale_hascall(1)
         lgt->SetColor(col0, 1.0f);
     }
 }
@@ -1635,10 +1636,6 @@ void ccEnemyBrPart::anim()
         eff->scaleX += bparam->param2[3];
         eff->scaleY += bparam->param2[3];
 
-        // FAKEMATCH
-        struct zzSw_0 {
-            int a;
-        };
         ccSetDist(&transparency, -0.5f, 0.02f);
         if (transparency < 0.01f) {
             transparency = 0.0f;

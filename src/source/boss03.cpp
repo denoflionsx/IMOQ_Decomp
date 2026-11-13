@@ -386,11 +386,13 @@ static inline void SetFrameTransparency(ccCoord* c, float t)
 
 static inline void WaveSpdDown(ccBoss03* b)
 {
+#pragma stale_hascall(0, 1)
     b->SpdDown(0.0f, 5.0f);
 }
 
 static inline void DropSpdUp(ccBoss03* b)
 {
+#pragma stale_hascall(0, 1)
     b->SpdUp(10.0f, 10.0f);
 }
 
@@ -988,6 +990,7 @@ int ccBoss03::ExecPatternIndex(int* tbl, int _index)
     case 11:
     case 10:
         if (pattern == 9 || pattern == 10) {
+#pragma stale_hascall(1)
             targetChar = SelectTarget(patTbl[index++], 999999.0f);
         }
 

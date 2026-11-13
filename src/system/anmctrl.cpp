@@ -40,6 +40,7 @@ void ccAnmCtrlColor_Set(float* val, char*& work, unsigned int time, unsigned int
     case 0:
         break;
     case 1: {
+#pragma stale_hascall(1)
         ccSetColor(val, ((ccAnmCtrlColorFixWork*)work)->val, 1.0f);
         work += sizeof(ccAnmCtrlColorFixWork);
         break;

@@ -49,6 +49,9 @@
 #include "system/system.h"
 #include "system/thread.h"
 
+// FAKEMATCH: stale memory as found
+#pragma stale_hascall reset
+
 ccMenuCtrl* ccMenu;
 
 extern ccSprite* menuWin;

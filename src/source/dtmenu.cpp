@@ -2487,6 +2487,7 @@ void ccDtMenu::VoiceMenuDisp()
     int w = ml->x;
     int i;
 
+#pragma stale_hascall(1)
     menuWindow->SetPos(200.0f, 248.0f);
     menuWindow->DispSquare(ml->x, ml->y, 0);
     menuKanji->SetClm(16, 0, 0, 1);
@@ -2609,6 +2610,7 @@ void ccDtMenu::StrwinMenuDisp()
     int w = ml->x;
     int i;
 
+#pragma stale_hascall(1)
     menuWindow->SetPos(200.0f, 248.0f);
     menuWindow->DispSquare(ml->x, ml->y, 0);
     menuKanji->SetClm(16, 0, 0, 1);

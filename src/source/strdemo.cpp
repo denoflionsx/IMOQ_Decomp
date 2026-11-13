@@ -559,6 +559,7 @@ public:
 
 static inline void SetSceneFog(ccStream* ccs)
 {
+#pragma stale_hascall(0, 1)
     ccs->drawEnv->SetFog(200.0f, 7000.0f, 0x141E00);
 }
 
@@ -1188,6 +1189,7 @@ static void Func_str9001sub(unsigned int eventExNoteParam, ccStrEffectCtrl* ectr
             ectrl->br->SetFlag(0);
             break;
         case 5:
+#pragma stale_hascall(0, 1)
             ectrl->bs->Enable(1.0f, 0.0f, 0x48808080);
             ectrl->bs->FadeIn(60);
             break;
@@ -1251,7 +1253,9 @@ static void Func_str9000(ccTscb* tscb)
 
     ccs = (ccStream*)GetParam(tscb, 0);
     view = ccs->defaultLayer->view;
+#pragma stale_hascall(1, 0, 0, 1, 1)
     view->ccView::SetFrame(0.0f, 30.0f, 512.0f, 324.0f, 256.0f, 162.0f, 1.0f, 324.0f / 384.0f);
+#pragma stale_hascall(0, 1)
     ccs->drawEnv->ccDrawEnv::SetFog(1500.0f, 12000.0f, 0.0f, 70.0f, 0x1E1E1E);
     ectrl = new ccStrEffectCtrl(ccs);
     rn = ectrl->rn;
@@ -1312,6 +1316,7 @@ static void Func_str9000(ccTscb* tscb)
     }
 
     tscb->Breath(1);
+#pragma stale_hascall(0, 0, 0, 0, 0, 1)
     view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
     delete ectrl;
     ccDeleteThread(tscb);
@@ -1338,6 +1343,7 @@ static void Func_str7100(ccTscb* tscb)
             case 5:
                 // Both arms equal
                 if (ccsnum == 2) {
+#pragma stale_hascall(0, 1)
                     bs->Enable(1.015f, 0.0f, 0x50808080);
                 }
                 else {
@@ -1512,6 +1518,7 @@ static void Func_str0300(ccTscb* tscb)
         while ((eventExNote = GetEventExNote(eventExNoteParam))) {
             switch (eventExNoteParam) {
             case 55:
+#pragma stale_hascall(0, 1)
                 bs->Enable(1.125f, 0.0f, 0x48808080);
                 break;
             case 75:
@@ -1781,6 +1788,7 @@ static void Func_str0570(ccTscb* tscb)
                     br->flag = 0;
                     break;
                 case 5:
+#pragma stale_hascall(0, 1)
                     bs->Enable(1.015f, 0.0f, 0x50808080);
                     break;
                 case 6:
@@ -2206,6 +2214,7 @@ static void Func_str0580(ccTscb* tscb)
                             br->flag = 0;
                             break;
                         case 5:
+#pragma stale_hascall(0, 1)
                             bs->Enable(1.0f, 0.0f, 0x4C808080);
                             bs->oy = 0.16f;
                             break;
@@ -2300,6 +2309,7 @@ static void Func_str0581(ccTscb* tscb)
         ccs->drawEnv->SetFog(str0581Fog[0], str0581Fog[1], 0);
         switch (ccs->frameNow) {
         case 1050:
+#pragma stale_hascall(0, 1)
             bs->Enable(1.005f, 0.0f, 0x58808080);
             break;
         case 1155:
@@ -2558,6 +2568,7 @@ static void Func_str0305(ccTscb* tscb)
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 5:
+#pragma stale_hascall(0, 1)
                 bs->Enable(1.001f, 0.0f, 0x40808080);
                 bs->FadeIn(20);
                 break;
@@ -2711,6 +2722,7 @@ static void Func_str0120(ccTscb* tscb)
                 bs->FadeIn(10);
                 break;
             case 5:
+#pragma stale_hascall(0, 1)
                 bs->Enable(1.04f, 0.0f, 0x66808080);
                 bs->execTime = 24;
                 bs->FadeIn(32);
@@ -2767,6 +2779,7 @@ static void Func_str0130(ccTscb* tscb)
 
     ccs = (ccStream*)GetParam(tscb, 0);
     view = ccs->defaultLayer[0].view;
+#pragma stale_hascall(0, 1, 0, 1)
     view->SetFrame(0.0f, 48.0f, 512.0f, 288.0f, 256.0f, 192.0f, 0.75f, 0.75f);
     ectrl = new ccStrEffectCtrl(ccs);
     rn = ectrl->rn;
@@ -2793,6 +2806,7 @@ static void Func_str0130(ccTscb* tscb)
     bs->flag = 0;
     bs->execTime = 0;
     bs->fadeTime = 0;
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1)
     view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
     tscb->Breath(1);
     delete ectrl;

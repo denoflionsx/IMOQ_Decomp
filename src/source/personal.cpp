@@ -5505,6 +5505,7 @@ int ccAI::CheckFrontObstacleF(float* goal)
 
     sceVu0CopyVector(sp, pp);
     dd = ww * sqrt(5.0);
+#pragma stale_hascall(0, 0, 0, 1)
     ep[2] = ::DEG2RAD(RAD2DEG(rt[2]) + RAD2DEG(atan2(2.0, 1.0)));
     ep[0] = dd * sinf(ep[2]);
     ep[1] = -1.0f * dd * cosf(ep[2]);
@@ -5594,9 +5595,11 @@ int ccAI::CheckFrontObstacleF(float* goal)
     }
     else if (tt[2] != 2) {
         if (tt[3] == 0 && tt[2] != 0) {
+#pragma stale_hascall(0, 0, 1)
             aiOpenDirc = ::DEG2RAD(RAD2DEG(rt[2]) + RAD2DEG(atan2(2.0, 1.0)));
         }
         else {
+#pragma stale_hascall(0, 0, 1)
             aiOpenDirc = ::DEG2RAD(RAD2DEG(rt[2]) - RAD2DEG(atan2(2.0, 1.0)));
         }
     }

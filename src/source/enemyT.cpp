@@ -173,6 +173,7 @@ void ccEnemyT::action()
             enum {
                 zzE3_0 = 1
             };
+#pragma stale_hascall(0, 1)
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
@@ -233,6 +234,7 @@ void ccEnemyT::action()
         struct zzS2_9 {
             int a;
         };
+#pragma stale_hascall(0, 1, 1, 1)
         actFollow(targetDirc, 0.1f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
@@ -295,6 +297,7 @@ void ccEnemyT::action()
             struct zzS1_12 {
                 int a;
             };
+#pragma stale_hascall(0, 1, 1)
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
         }
         break;

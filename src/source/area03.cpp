@@ -48,10 +48,9 @@ LIGHT_INFO eventarea03Light[1] = {
 
 inline void SetAreaFog(unsigned int color)
 {
-    // FAKEMATCH
-    int dummy;
 
     (void)0;
+#pragma stale_hascall(0, 0, 1)
     cc3d->SetFog(150.0f, 4000.0f, 0.0f, 80.0f, color);
 }
 

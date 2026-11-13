@@ -156,6 +156,7 @@ inline int FadeScreen(int t, int c0, int c1)
     float y;
 
     y = x = 0.0f;
+#pragma stale_hascall(1, 1)
     return scFadeDef->EntryFade(t, c0, c1, x, y, 512.0f, 384.0f);
 }
 
@@ -830,6 +831,7 @@ void ccPucciguso::DrawPG()
 
     if (transDist != 0) {
         if (game->area == 0) {
+#pragma stale_hascall(0, 1)
             rate = ccGetCameraTransparency(pos, base->width, base->height, 4000.0f, 400.0f, near);
         }
         else {
