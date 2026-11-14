@@ -716,12 +716,12 @@ void ccBoss04::OnThinkPrediction()
     }
     case 4:
         if (cnt == 0) {
+            ccChar* ch;
             int idTbl[4] = { 0xAB, 0xAA, 0xAD, 0xA9 };
             int i;
 
             for (i = 0; i < 3; i++) {
-                ccChar* ch = ccPartyManager.GetMemberChar(i);
-
+                ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch) && !ch->condition.dead) {
                     ccItemSkillCompel(this, ch, idTbl[m_predId], 0);
                 }
