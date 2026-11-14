@@ -149,7 +149,7 @@ public:
     void OnThinkNeutral();
     void ChangeNextPattern();
     void OnThinkDmg();
-    static void WaveFuncCB(ccAnm* a, float* m);
+    static void WaveFuncCB(ccAnm* anm, float* pos);
     void OnThinkWave();
     void OnThinkEscape();
     void OnThinkSeed();
@@ -794,18 +794,20 @@ static void _calcJumpPos(float* pos, ccJumpData* d)
     pos[3] = 1.0f;
 }
 
-void ccBoss08::WaveFuncCB(ccAnm* a, float* m)
+void ccBoss08::WaveFuncCB(ccAnm* anm, float* pos)
 {
+    ccBossCam* cam;
     float v[4];
 
-    if (a->frameNow == 8) {
-        ccBossSkillDamage(cmn_thisPtr, m, 27);
-        if (ccIBossEff::cmn_bossCam) {
+    if (anm->frameNow == 8) {
+        ccBossSkillDamage(cmn_thisPtr, pos, 27);
+        cam = ccIBossEff::cmn_bossCam;
+        if (cam) {
             v[0] = 35.0f;
             v[1] = 25.0f;
             v[2] = 50.0f;
             v[3] = 1.0f;
-            ccIBossEff::cmn_bossCam->QuakeCam(v);
+            cam->QuakeCam(v);
         }
     }
 }

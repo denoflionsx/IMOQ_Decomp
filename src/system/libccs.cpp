@@ -1568,7 +1568,6 @@ void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
     ccClump* clump;
     ccCoord* coord;
     ccMaterialChunk* matChunk;
-    int l_indexNum;
     ccEffObj* eff;
 
     l_chunkIndexNum = chunkIndexNum;
@@ -1841,6 +1840,7 @@ void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
         this->drawEnv->lightGrp.AddGrp((ccLight*)lightChunk->index->subst);
     }
 
+    int l_indexNum;
     l_indexNum = chunkIndexNum;
     for (i = 0; i < l_indexNum; i++) {
         if (l_anmIndex[i].ccstag == 0xE00 && (eff = (ccEffObj*)l_anmIndex[i].subst)) {

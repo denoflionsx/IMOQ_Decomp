@@ -446,7 +446,6 @@ void ccChar::ConditionTimeCount()
     ccCharParamElement* temp;
     ccCharParamElement* time;
     int t;
-    int sv;
 
     t = GetType();
     if (t & 7) {
@@ -629,6 +628,7 @@ void ccChar::ConditionTimeCount()
         condition.speedValue = 1.0f;
     }
 
+    int sv;
     if (condition.regeneHP) {
         condition.regeneHP--;
         if (!(condition.regeneHP % 60)) {

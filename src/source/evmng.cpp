@@ -5588,7 +5588,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 for (int i = 0; i < 16; i++) {
-                    ccEvPoint* p = &evPoint[i];
+                    ccEvPoint* p = EventPoint(this, i);
 
                     if (p->evnum == eos->num) {
                         worldman->RoomSelect(p->floor, p->block);

@@ -149,8 +149,12 @@ EVENTAREAB8::EVENTAREAB8()
         bodyccs = ccStream::GetCCSAdrs("se4_9");
     }
 
-    cc3d->SetFog(6000.0f, 20000.0f, 0.0f, 90.0f, 0);
-    ccSys->SetClearColor(0);
+    r = 0;
+    g = 0;
+    b = 0;
+    fogcolor = r | (g << 8) | (b << 16);
+    cc3d->SetFog(6000.0f, 20000.0f, 0.0f, 90.0f, fogcolor);
+    ccSys->SetClearColor(fogcolor);
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
     }
