@@ -542,9 +542,31 @@ void NameEntry_Control::NameSelSet()
     }
 }
 
-void NameEntry_Control::SelName()
+inline void FillName(char* name, int count)
 {
     int n;
+
+    for (n = 0; n < count; n++) {
+        name[n] = '_';
+    }
+
+    name[n] = 0;
+}
+
+inline void FillName(char* name, const char* str, int count)
+{
+    int n;
+
+    strcpy(name, str);
+    for (n = strlen(str); n < count; n++) {
+        name[n] = '_';
+    }
+
+    name[n] = 0;
+}
+
+void NameEntry_Control::SelName()
+{
     char* mname;
     char* cbuf;
 
@@ -632,28 +654,15 @@ void NameEntry_Control::SelName()
         switch (m_NameAct) {
         case 0:
             m_NameNum = 0;
-            for (n = 0; n < 7; n++) {
-                m_MyName[n] = '_';
-            }
-
-            m_MyName[n] = 0;
+            FillName(m_MyName, 7);
             return;
         case 1:
             m_NameNum = 0;
-            for (n = 0; n < 18; n++) {
-                m_SurName[n] = '_';
-            }
-
-            m_SurName[n] = 0;
+            FillName(m_SurName, 18);
             return;
         case 2:
             m_NameNum = 4;
-            strcpy(m_GameName, "Kite");
-            for (n = strlen("Kite"); n < 14; n++) {
-                m_GameName[n] = '_';
-            }
-
-            m_GameName[n] = 0;
+            FillName(m_GameName, "Kite", 14);
             break;
         }
     }
@@ -1675,17 +1684,6 @@ inline void SetFont(ccKanji* kanji, int type)
     kanji->kt = type;
 }
 
-inline void FillName(char* name, int count)
-{
-    int n;
-
-    for (n = 0; n < count; n++) {
-        name[n] = '_';
-    }
-
-    name[n] = 0;
-}
-
 void NameEntry_Control::Init()
 {
     int n;
@@ -1722,12 +1720,7 @@ void NameEntry_Control::Init()
     strcpy(m_TrueGameName, "\0");
     FillName(m_MyName, 7);
     FillName(m_SurName, 18);
-    strcpy(m_GameName, "Kite");
-    for (n = strlen("Kite"); n < 14; n++) {
-        m_GameName[n] = '_';
-    }
-
-    m_GameName[n] = 0;
+    FillName(m_GameName, "Kite", 14);
     m_NowMode = 2;
     m_NameNum = NameCount(this, m_SurName);
     m_KanjiLayer = new ccLayer(131, 0);

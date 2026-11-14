@@ -3574,11 +3574,7 @@ void ccBossEffMeteoSworm::Draw()
                 meteo->meteo.Draw();
                 if (i == n - 1) {
                     if (m_light) {
-                        ccOmniLight* light = m_light;
-
-                        sceVu0UnitMatrix(light->matrix);
-                        sceVu0TransMatrix(light->matrix, light->matrix, meteo->meteo.m_pos);
-                        light->matCalcSW = 1;
+                        m_light->SetTransMatrix(meteo->meteo.m_pos);
                     }
 
                     if (m_syncPos) {

@@ -610,8 +610,6 @@ void ccBoss01::OnThinkEpitaphNeutral()
 
 void ccBoss01::OnThinkEpitaphWave()
 {
-    unsigned int frameNow;
-
     int aws;
     float v[4];
 
@@ -622,12 +620,11 @@ void ccBoss01::OnThinkEpitaphWave()
         ccSeOn3D(0xDF, pos);
         break;
     case 1:
-        frameNow = anm->frameNow;
-        if (frameNow == 20) {
+        if (anm->frameNow == 20) {
             ccSeOn3D(0xE0, pos);
         }
-        else if (frameNow >= 29) {
-            if (frameNow == 29) {
+        else if (anm->frameNow >= 29) {
+            if (anm->frameNow == 29) {
                 scFadeDef->EntryFlash(15, 0x80E0FFFF);
                 ccBossEffWaveShockCreate(pos, dirc, 1.0f);
             }

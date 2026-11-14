@@ -2832,10 +2832,7 @@ accept:
                 goto clear;
             }
 
-            // Not a retail local; kept apart from cp
-            ccCondition* cd = &bodyPtr->condition;
-
-            if (bodyPtr->condition.confusion || cd->charm) {
+            if (bodyPtr->GetCondition()->confusion || bodyPtr->GetCondition()->charm) {
                 goto clear;
             }
             break;

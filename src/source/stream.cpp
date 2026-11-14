@@ -129,7 +129,6 @@ void ccStreamLoadPlay::WaitEnd()
     static signed short spdNum;
 
     static signed char init;
-    int f;
 
     while (!IsAllEnd()) {
         if (game->status == 7) {
@@ -163,13 +162,12 @@ void ccStreamLoadPlay::WaitEnd()
             goto cancel;
         }
         else {
-            f = ccsTbl[decodeNum].flag;
-            if (!(f & 0x80) && frameStart == 1) {
-                if ((~f & 0x40) && (ccSys->pad[0].push & saveData->assignPADcancel)) {
+            if (!(ccsTbl[decodeNum].flag & 0x80) && frameStart == 1) {
+                if ((~ccsTbl[decodeNum].flag & 0x40) && (ccSys->pad[0].push & saveData->assignPADcancel)) {
                     goto cancel;
                 }
 
-                if ((f & 0x40) && (ccSys->pad[0].push & 0x800)) {
+                if ((ccsTbl[decodeNum].flag & 0x40) && (ccSys->pad[0].push & 0x800)) {
                     goto cancel;
                 }
             }
