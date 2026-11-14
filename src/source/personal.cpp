@@ -4534,17 +4534,25 @@ int ccAI::SearchHealSkill(ccChar* tp)
 // Item ID high half is the category; 10-15 are field-usable
 int ccAI::CheckUsableItem(int itemID)
 {
-    switch (itemID >> 16) {
+    int c;
+    int result;
+
+    c = itemID >> 16;
+    switch (c) {
     case 10:
     case 11:
     case 12:
     case 13:
     case 14:
     case 15:
-        return 1;
+        result = 1;
+        break;
+    default:
+        result = 0;
+        break;
     }
 
-    return 0;
+    return result;
 }
 
 int ccAI::CheckItemList(int itemID)
@@ -4890,6 +4898,8 @@ cancel:
 // Returns 1 if the caller must follow up
 int ccAI::UseItem(int iid, ccChar* target)
 {
+    int i;
+    int c;
     int result;
     ccSpcChar* bp;
     ccCondition* cp;
@@ -4906,9 +4916,11 @@ int ccAI::UseItem(int iid, ccChar* target)
             chatCmdFlag = 0;
         }
 
-        switch (iid >> 16) {
+        c = iid >> 16;
+        switch (c) {
         case 10:
-            switch (iid & 0xFFFF) {
+            i = iid & 0xFFFF;
+            switch (i) {
             case 18:
             case 19:
             case 20:
@@ -8711,7 +8723,8 @@ int ccAI::HealSPC(ccChar* target, float rate)
         return 0;
     }
 
-    if (CheckHealHpSkill()) {
+    result = CheckHealHpSkill();
+    if (result) {
         if (!selfFlag && game->inBattle != 1) {
             op = (ccSpcChar*)CheckHealSkillOtherSPC(1);
             if (op && checkHealSkillOtherSPCFlag == -1 && ((rand() >> 3) & 1)) {
@@ -8873,16 +8886,23 @@ float ccAI::CheckEyeLineToTarget(ccChar* tp)
 
 char* getAttributeStr(int atype, int sw)
 {
-    if (atype < 2) {
-        atype = 0;
+    int i;
+    char* result;
+
+    i = atype;
+    if (i < 2) {
+        i = 0;
     }
-    else if (atype > 7) {
-        atype = 1;
+    else if (i > 7) {
+        i = 1;
     }
 
     if (sw) {
-        return attributeStrTbl2[atype];
+        result = attributeStrTbl2[i];
+    }
+    else {
+        result = attributeStrTbl[i];
     }
 
-    return attributeStrTbl[atype];
+    return result;
 }
