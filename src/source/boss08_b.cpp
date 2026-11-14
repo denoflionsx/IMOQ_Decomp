@@ -69,9 +69,6 @@ public:
         /* 0x164 */ float rot;
         /* 0x168 */ float rotFix;
         /* 0x170 */ sceVu0FVECTOR dirc;
-
-        BODYELEMENT_T();
-        ~BODYELEMENT_T();
     }; /* size 0x180 */
 
     class RDINFO_T {
@@ -282,14 +279,6 @@ ccBoss08_b::ccBoss08_b()
     for (int i = 0; i < 5; i++) {
         roots[i].SetMaster(this, i);
     }
-}
-
-ccBoss08_b::BODYELEMENT_T::~BODYELEMENT_T()
-{
-}
-
-ccBoss08_b::BODYELEMENT_T::BODYELEMENT_T()
-{
 }
 
 ccBoss08_b::~ccBoss08_b()

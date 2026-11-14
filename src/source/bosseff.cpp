@@ -3530,14 +3530,6 @@ ccBossEffMeteoSworm::ccBossEffMeteoSworm(float* sp, float* ep, int n, float radi
     ClearVector(m_camView);
 }
 
-ccBossEffMeteoSworm::METEO_T::~METEO_T()
-{
-}
-
-ccBossEffMeteoSworm::METEO_T::METEO_T()
-{
-}
-
 ccBossEffMeteoSworm::~ccBossEffMeteoSworm()
 {
     if (m_meteoNum < 2) {
@@ -4376,14 +4368,6 @@ ccBossEffRockTower::ccBossEffRockTower(float* pos, int num)
     m_bEnabled = 1;
 }
 
-ccBossEffRockTower::TOWER_T::~TOWER_T()
-{
-}
-
-ccBossEffRockTower::TOWER_T::TOWER_T()
-{
-}
-
 ccBossEffRockTower::~ccBossEffRockTower()
 {
     delete[] m_towerTbl;
@@ -4782,14 +4766,6 @@ ccBossEffSpikeRain::ccBossEffSpikeRain(ccChar* ch, ccChar* master, void (*funcCB
     }
 
     m_bEnabled = 1;
-}
-
-ccBossEffSpikeRain::SPIKE_T::~SPIKE_T()
-{
-}
-
-ccBossEffSpikeRain::SPIKE_T::SPIKE_T()
-{
 }
 
 void ccBossEffSpikeRain::Draw()

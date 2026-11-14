@@ -57,9 +57,6 @@ public:
         : what_(s)
     {
     }
-    virtual ~logic_error()
-    {
-    }
     virtual const char* what() const
     {
         return what_.data_.ptr_;
@@ -70,9 +67,6 @@ class length_error : public logic_error {
 public:
     explicit length_error(const char* s)
         : logic_error(s)
-    {
-    }
-    virtual ~length_error()
     {
     }
 }; /* size 0xC */

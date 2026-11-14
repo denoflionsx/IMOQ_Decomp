@@ -1063,9 +1063,6 @@ public:
         /* 0x10 */ ccBossEffMeteo2 meteo;
         /* 0xB0 */ char bSEOn;
         /* 0xB2 */ signed short pad;
-
-        METEO_T();
-        ~METEO_T();
     }; /* size 0xC0 */
 
     /* 0x10 */ sceVu0FVECTOR m_startPos;
@@ -1096,9 +1093,6 @@ public:
         /* 0xD0 */ float transparency;
         /* 0xD4 */ int interval;
         /* 0xD8 */ int status;
-
-        TOWER_T();
-        ~TOWER_T();
     }; /* size 0xE0 */
 
     /* 0x10 */ TOWER_T* m_towerTbl;
@@ -1126,9 +1120,6 @@ public:
         /* 0xD0 */ int status;
         /* 0xD4 */ int interval;
         /* 0xD8 */ float rot;
-
-        SPIKE_T();
-        ~SPIKE_T();
     }; /* size 0xE0 */
 
     /* 0x10 */ SPIKE_T m_spikeTbl[32];
