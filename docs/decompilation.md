@@ -3767,10 +3767,10 @@ accessor preserves argument evaluation before the synchronization setter.
 ### CCS chunk and animation decoding
 
 `system/libccs.cpp` links all 62 functions as source, without assembly fallbacks.
-`ccAnmCtrlRot_SetCtrl` quantizes each angle through a `volatile` stack short
-(`FAKEMATCH`). Retail stores and reloads the short at `sp`, but no plain, aggregate,
-parameter, or pragma form of it at `-O4,p` stays in memory, and snow's pointer idiom
-adds an address register. `CompleteChunkAdrs`
+`system/anmctrl.cpp`'s `ccAnmCtrlRot_SetCtrl` quantizes each angle through a
+`volatile` stack short (`FAKEMATCH`). Retail stores and reloads the short at `sp`,
+but no plain, aggregate, parameter, or pragma form of it at `-O4,p` stays in memory,
+and snow's pointer idiom adds an address register. `CompleteChunkAdrs`
 resolves the model's encoded material and bone index words into pointers.
 `ccModelChunk` has a `0x60`-byte header followed by `mmat[0]`, matching retail
 and the decoder TU's layout.
