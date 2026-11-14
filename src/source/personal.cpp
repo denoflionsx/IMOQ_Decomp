@@ -315,11 +315,6 @@ static inline int LevelOf(ccChar* p)
     return p->base->level;
 }
 
-static inline int LostHP(int maxHP, int hp)
-{
-    return maxHP - hp;
-}
-
 static inline int DeadOf(ccChar* p)
 {
     return p->condition.dead;
@@ -363,11 +358,6 @@ static inline void DeleteDelay(unsigned int n, int s, int r)
 }
 
 // HP below which it asks for healing
-static inline int HealLine(int maxHP, int id)
-{
-    return maxHP * spcAIParam[id].healRate / 100;
-}
-
 static inline float TargetGap(float* v, ccCharBaseParam* t)
 {
     return sqrtf(sceVu0InnerProduct(v, v)) - t->width;
@@ -3403,15 +3393,14 @@ int ccAI::CurePoisonSPC()
         op = (ccSpcChar*)CheckSkillOtherSPC(sid);
         if (op && (checkSkillOtherSPCFlag == -1 || ((rand() >> 3) & 1))) {
             nm2 = tp->CheckSysMsgID();
-            iid = checkSkillOtherSPCFlag;
-            if (iid != -1) {
+            if (checkSkillOtherSPCFlag != -1) {
                 nm2 |= 0x90000;
             }
             else {
                 nm2 |= 0x30000;
             }
 
-            ccAISysMsgSendP(nm2, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, iid, 0);
+            ccAISysMsgSendP(nm2, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, checkSkillOtherSPCFlag, 0);
             return 0;
         }
     }
@@ -4485,7 +4474,7 @@ int ccAI::SearchHealSkill(ccChar* tp)
     mhp = 0;
     n = m = -1;
     result = 0;
-    nhp = LostHP(tp->maxHP, tp->HP);
+    nhp = tp->GetMaxHP() - tp->GetHP();
     sl = SkillListOf(saveData, bodyPtr->base->id);
     for (i = 0; i < 20; i++) {
         if (sl[i] != -1) {
@@ -5008,7 +4997,8 @@ int ccAI::CheckNeedHealing(ccChar* tp, int flag)
         n = tp->maxHP;
     }
     else {
-        n = HealLine(tp->maxHP, bodyPtr->base->id);
+        n = bodyPtr->base->id;
+        n = tp->maxHP * spcAIParam[n].healRate / 100;
     }
 
     if (tp->HP < n) {
@@ -8742,7 +8732,7 @@ int ccAI::HealSPC(ccChar* target, float rate)
         return 1;
     }
 
-    iid = SearchItemListByHeal(LostHP(tp->maxHP, tp->HP));
+    iid = SearchItemListByHeal(tp->GetMaxHP() - tp->GetHP());
     if (iid == -1) {
         return 0;
     }
