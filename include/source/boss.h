@@ -82,6 +82,10 @@ public:
     {
         m_abgr = abgr;
     }
+    unsigned int GetAbgr()
+    {
+        return m_abgr;
+    }
     void SetScale(float scale)
     {
         m_scale = scale;

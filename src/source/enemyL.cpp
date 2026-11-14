@@ -1259,6 +1259,11 @@ inline void SetFarDown(ccOmniLight* l, float end = 1500.0f)
     l->farDownEnd2 = end * end;
 }
 
+inline void* GetChunk(ccStream* s, char* name)
+{
+    return s->GetChunkAdrsF(name, 0);
+}
+
 void ccEnemyL::initELG()
 {
     ccMaterialChunk* mater;
@@ -1277,7 +1282,7 @@ void ccEnemyL::initELG()
         clump->Duplicate(0x2008);
         stBuf0 = (ccModelDmaST*)DupMem(bobj0->model->mmat->stData, bobj0->model->mmat->vertexNum, sizeof(ccModelDmaST));
         if (elgType == 2) {
-            mater = (ccMaterialChunk*)ccsc->GetChunkAdrsF("MAT_clut2", 0);
+            mater = (ccMaterialChunk*)GetChunk(ccsc, "MAT_clut2");
             clut = (ccClutChunk*)ccsc->GetChunkAdrsF("CLT_elg1bodyc1", 0);
             clump->ChangeClut(clut, mater);
         }

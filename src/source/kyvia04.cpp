@@ -2769,7 +2769,7 @@ void ccBossKyvia04::BIGMegidFlame()
         }
         break;
     case 3:
-        abgr = bossBlur->m_abgr;
+        abgr = bossBlur->GetAbgr();
         if (abgr <= DefaultARGB && anmStatus) {
             bossBlur->SetScale(1.0f);
             bossBlur->SetAbgr(DefaultARGB);

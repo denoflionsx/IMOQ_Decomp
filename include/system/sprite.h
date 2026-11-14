@@ -131,6 +131,10 @@ public:
     {
         layer = l;
     }
+    ccLayer* GetDrawLayer()
+    {
+        return layer;
+    }
 }; /* size 0xd0 */
 typedef char check_size_ccSprite[sizeof(ccSprite) == 0xd0 ? 1 : -1];
 
