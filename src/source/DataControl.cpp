@@ -115,7 +115,7 @@ int Data_Control::Slot_Select()
         m_SelInitFlg = 0;
     }
 
-    pn = saveSys->result;
+    pn = saveSys->GetResult();
     if (m_CurNo == 0) {
         strcpy(colortitle[0], "#G");
         strcpy(colortitleMEMORY[0], "#G");
@@ -163,7 +163,7 @@ int Data_Control::SlotStateData()
 {
     int pn;
 
-    pn = saveSys->result;
+    pn = saveSys->GetResult();
     if (pn == 0) {
         m_SlotProc = 0;
         m_dialog = 0;
@@ -225,7 +225,7 @@ int Data_Control::Data_Select()
 {
     int pn;
 
-    pn = saveSys->result;
+    pn = saveSys->GetResult();
     if (pn == 0) {
         m_SlotProc = 0;
         m_dialog = 0;
@@ -331,7 +331,7 @@ void Data_Control::LoadData()
     int pn;
 
     m_Mask |= 0x10;
-    pn = saveSys->result;
+    pn = saveSys->GetResult();
     if (pn == 0) {
         m_SlotProc = 0;
         m_dialog = 0;
@@ -458,7 +458,7 @@ void Data_Control::TimeAlphaCurDraw(int x, int y, int Modeflg)
         m_Cur->SetSize(13, 10);
     }
     else {
-        pn = saveSys->result;
+        pn = saveSys->GetResult();
         if (pn & 0x8000) {
             TmpAlpha = 0x50;
         }
@@ -565,7 +565,7 @@ void Data_Control::WriteDataList()
     int pn;
     int n;
 
-    pn = saveSys->result;
+    pn = saveSys->GetResult();
     if ((pn & 0xFFF) != 5 && (pn & 0xFFF) != 6) {
         char StrNo[10] = "";
         char StrDataList[12][20] = { "" };
@@ -948,7 +948,7 @@ void BootMem_Control::BootCheck()
 {
     int pn;
 
-    pn = saveSys->result;
+    pn = saveSys->GetResult();
     if (pn == 1) {
         m_DataAct++;
     }

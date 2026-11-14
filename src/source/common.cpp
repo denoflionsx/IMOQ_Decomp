@@ -352,7 +352,7 @@ void ccChar::CalcReal(int flag)
         ccCharParamElement* elm;
         ccCharParamElement* real;
 
-        b = (ccSpcParam*)personality;
+        b = (ccSpcParam*)GetPersonality();
         elm = &b->elm;
         real = &b->real;
         tune = &b->tune;
@@ -379,7 +379,7 @@ void ccChar::CalcReal(int flag)
     }
     else if (base->type & 0x60) {
         ccEnemyParamData* dt = ccGetEnemyParam(base->id);
-        ccEnemyParam* b = (ccEnemyParam*)personality;
+        ccEnemyParam* b = (ccEnemyParam*)GetPersonality();
 
         b->real = dt->elm;
         maxHP = dt->maxHP;
@@ -402,7 +402,7 @@ void ccChar::CalcReal(int flag)
     }
     else if (base->type & 0x80) {
         ccBossParamData* dt = ccGetBossParam(base->id);
-        ccBossParam* b = (ccBossParam*)personality;
+        ccBossParam* b = (ccBossParam*)GetPersonality();
         int siz;
 
         b->real = dt->elm;
@@ -450,19 +450,19 @@ void ccChar::ConditionTimeCount()
 
     t = base->type;
     if (t & 7) {
-        ccSpcParam* b = (ccSpcParam*)personality;
+        ccSpcParam* b = (ccSpcParam*)GetPersonality();
 
         temp = &b->temp;
         time = &b->time;
     }
     else if (t & 0x60) {
-        ccEnemyParam* b = (ccEnemyParam*)personality;
+        ccEnemyParam* b = (ccEnemyParam*)GetPersonality();
 
         temp = &b->temp;
         time = &b->time;
     }
     else if (t & 0x80) {
-        ccBossParam* b = (ccBossParam*)personality;
+        ccBossParam* b = (ccBossParam*)GetPersonality();
 
         temp = &b->temp;
         time = &b->time;
@@ -868,7 +868,7 @@ void ccStoreSpcConditionOne(ccChar* ch)
     int i;
 
     con = storeCondition;
-    param = (ccSpcParam*)ch->personality;
+    param = (ccSpcParam*)ch->GetPersonality();
     i = ch->base->id;
     con[i].condition.dead = ch->condition.dead;
     con[i].condition.hold = ch->condition.hold;
@@ -905,7 +905,7 @@ void ccRestoreSpcCondition(ccChar* ch)
     if ((game->area != 1 || game->GetField() != 13 || saveData->eventStatus[39] != 1) && game->area != 0 && game->areaPrev != -1) {
         con = storeCondition;
         i = ch->base->id;
-        param = (ccSpcParam*)ch->personality;
+        param = (ccSpcParam*)ch->GetPersonality();
         ch->condition.dead = con[i].condition.dead;
         ch->condition.hold = con[i].condition.hold;
         ch->condition.drainHP = con[i].condition.drainHP;
@@ -2052,19 +2052,19 @@ void ccChar::DispConditionEffect()
     }
 
     if (base->type & 7) {
-        ccSpcParam* spcP = (ccSpcParam*)personality;
+        ccSpcParam* spcP = (ccSpcParam*)GetPersonality();
 
         temp = &spcP->temp;
         time = &spcP->time;
     }
     else if (base->type & 0x60) {
-        ccEnemyParam* enemyP = (ccEnemyParam*)personality;
+        ccEnemyParam* enemyP = (ccEnemyParam*)GetPersonality();
 
         temp = &enemyP->temp;
         time = &enemyP->time;
     }
     else if (base->type & 0x80) {
-        ccBossParam* enemyP = (ccBossParam*)personality;
+        ccBossParam* enemyP = (ccBossParam*)GetPersonality();
 
         temp = &enemyP->temp;
         time = &enemyP->time;

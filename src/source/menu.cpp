@@ -2960,17 +2960,17 @@ void ccMenuCtrl::ConditionIconDisp(ccChar* cmnd, float x, float y, int a)
     // Reusing n0 is intentional
     n0 = cmnd->base->type;
     if (n0 & 7) {
-        sprm = (ccSpcParam*)cmnd->personality;
+        sprm = (ccSpcParam*)cmnd->GetPersonality();
         bta = &sprm->temp.battleAbility;
         atr = &sprm->temp.attribute;
     }
     else if (n0 & 0x60) {
-        eprm = (ccEnemyParam*)cmnd->personality;
+        eprm = (ccEnemyParam*)cmnd->GetPersonality();
         bta = &eprm->temp.battleAbility;
         atr = &eprm->temp.attribute;
     }
     else if (n0 & 0x80) {
-        bprm = (ccBossParam*)cmnd->personality;
+        bprm = (ccBossParam*)cmnd->GetPersonality();
         bta = &bprm->temp.battleAbility;
         atr = &bprm->temp.attribute;
     }

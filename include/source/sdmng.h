@@ -38,6 +38,10 @@ public:
     {
         return fileNum;
     }
+    int GetResult()
+    {
+        return result;
+    }
     int GetProccess()
     {
         return proccess;

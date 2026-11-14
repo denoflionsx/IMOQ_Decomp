@@ -222,6 +222,10 @@ public:
     {
         return base;
     }
+    void* GetPersonality()
+    {
+        return personality;
+    }
     void ClearCondition();
     void ClearConditionEffect();
     void SetBaseParam(ccSpcParam* b);

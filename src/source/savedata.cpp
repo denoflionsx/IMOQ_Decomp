@@ -414,7 +414,7 @@ void SaveData_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
         mask->SetSize(13, 10);
     }
     else {
-        pn = saveSys->result;
+        pn = saveSys->GetResult();
         if (pn & 0x8000) {
             TmpAlpha = 0x50;
         }
@@ -515,7 +515,7 @@ void SaveData_control::SlotSelect()
         Slot = 0;
     }
 
-    pn = saveSys->result;
+    pn = saveSys->GetResult();
     str = saveSys->GetMessage(pn);
     if (str) {
         InfoWindow(str, pn);
@@ -527,7 +527,7 @@ void SaveData_control::SlotStateData()
     char* str;
     int pn;
 
-    pn = saveSys->result;
+    pn = saveSys->GetResult();
     if (pn == 0) {
         SaveMode = 1;
         dialog = 0;
@@ -598,7 +598,7 @@ void SaveData_control::Slot_control()
     char* str;
     int pn;
 
-    pn = saveSys->result;
+    pn = saveSys->GetResult();
     if (pn == 0) {
         SaveMode = 1;
         dialog = 0;
@@ -768,7 +768,7 @@ void SaveData_control::SaveData()
     char* str;
     int pn;
 
-    pn = saveSys->result;
+    pn = saveSys->GetResult();
     if (pn == 0) {
         SaveMode = 1;
         dialog = 0;

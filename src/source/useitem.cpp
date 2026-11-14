@@ -441,7 +441,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 }
             }
 
-            spc = (ccSpcParam*)tp->personality;
+            spc = (ccSpcParam*)tp->GetPersonality();
             bta = &spc->elm.battleAbility;
             atr = &spc->elm.attribute;
             sn = 0;
