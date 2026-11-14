@@ -105,8 +105,6 @@ float collisionLP(float* ls, float* le, float* pv1, float* pv2, float* pv3, floa
 void makeNormal(float* v1, float* v2, float* v3, float* nv);
 void normal2Angle(float* av, float* nv);
 
-extern sceVu0FVECTOR FloatZeroPosition;
-extern sceVu0FVECTOR FloatZeroVector;
 extern unsigned int hitResultCharType;
 
 float _ccHitCheckLM(float* sp, float* ep, unsigned int mask, int maskType);

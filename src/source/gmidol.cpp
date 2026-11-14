@@ -35,8 +35,6 @@ public:
 }; /* size 0x1f0 */
 typedef char check_size_ccGimIdol[sizeof(ccGimIdol) == 0x1f0 ? 1 : -1];
 
-// Global: seWavTbl's split data references idolAnimTbl + 0x10
-extern const char idolAnimTbl[7][3][30];
 const char idolAnimTbl[7][3][30] = {
     { "ANM_xgsanut0", "ANM_xgsadwn0", "ANM_xgsanut1" }, { "ANM_xgsfnut0", "ANM_xgsfdwn0", "ANM_xgsfnut1" }, { "ANM_xgswnut0", "ANM_xgswdwn0", "ANM_xgswnut1" },
     { "ANM_xgslnut0", "ANM_xgsldwn0", "ANM_xgslnut1" }, { "ANM_xgsenut0", "ANM_xgsedwn0", "ANM_xgsenut1" }, { "ANM_xgsdnut0", "ANM_xgsddwn0", "ANM_xgsdnut1" },

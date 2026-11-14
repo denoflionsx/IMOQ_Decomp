@@ -51,9 +51,6 @@ public:
 }; /* size 0x40 */
 typedef char check_size_RANDDRIVEINFO[sizeof(RANDDRIVEINFO) == 0x40 ? 1 : -1];
 
-extern int boss01NormalActTbl[23];
-extern int boss01SuperActTbl[40];
-extern int boss01EpitaphActTbl[25];
 
 class ccBoss01 : public ccBoss {
 public:
@@ -119,15 +116,15 @@ inline void OpenDrainMenu(ccMenuCtrl* m, int n)
     m->firstTime = 1;
 }
 
-int boss01NormalActTbl[23] = {
+static int boss01NormalActTbl[23] = {
     2, 30, 4, 14, 4, 14, 2, 60, 3, 2, 30, 4, 1, 2, 60, 6, 1000, 2, 30, 16, 6, 500, -1,
 };
 
-int boss01SuperActTbl[40] = {
+static int boss01SuperActTbl[40] = {
     2, 30, 15, 2, 60, 4, 14, 4, 14, 2, 60, 6, 500, 6, 1000, 2, 30, 16, 2, 120, 4, 1, 2, 30, 6, 1000, 2, 30, 16, 2, 30, 3, 2, 120, 4, 14, 3, 2, 100, -1,
 };
 
-int boss01EpitaphActTbl[25] = {
+static int boss01EpitaphActTbl[25] = {
     3, 2, 30, 11, 150, 2, 30, 7, 4, 1, 2, 30, 6, 1500, 3, 2, 30, 10, 3, 7, 4, 1, 2, 30, -1,
 };
 

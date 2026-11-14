@@ -269,7 +269,6 @@ extern float dungeonFog_hacked_C2[36];
 extern float dungeonFog_hacked_TEX[36];
 extern float dungeonFog_hacked_TEX_C1[36];
 extern float dungeonFog_hacked_TEX_C2[36];
-extern char* levelstr[10];
 extern ROOM_INFO lroom_info4[23];
 extern ROOM_INFO lroom_info4_2[23];
 extern ROOM_INFO lroom_infoA[23];

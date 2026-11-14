@@ -40,8 +40,8 @@ typedef char check_size_HIT_SPHERE[sizeof(HIT_SPHERE) == 0x40 ? 1 : -1];
 
 // Scratchpad work vectors
 
-sceVu0FVECTOR FloatZeroVector = { 0.0f, 0.0f, 0.0f, 0.0f };
-sceVu0FVECTOR FloatZeroPosition = { 0.0f, 0.0f, 0.0f, 1.0f };
+static sceVu0FVECTOR FloatZeroVector = { 0.0f, 0.0f, 0.0f, 0.0f };
+static sceVu0FVECTOR FloatZeroPosition = { 0.0f, 0.0f, 0.0f, 1.0f };
 
 int ccCharHitEntryNum;
 ccCharHit* ccCharHitTop;
