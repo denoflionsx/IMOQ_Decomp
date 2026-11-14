@@ -6,6 +6,7 @@
 #include "source/gmgate.h"
 #include "source/menuwin.h"
 #include "source/pgbreed.h"
+#include "source/strdemo.h"
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -542,7 +543,6 @@ static void ccRegisterRegularNpc();
 static void ccRegisterRandomNpc(int entNum);
 static void ccEntryRandomNpc();
 void ccSetDog();
-int ccGetStreamDemoMsg();
 
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {

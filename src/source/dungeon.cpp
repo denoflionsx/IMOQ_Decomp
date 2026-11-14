@@ -14,6 +14,7 @@
 #include "source/event.h"
 #include "source/player.h"
 #include "source/world_man.h"
+#include "source/water.h"
 #include "system/libccs2.h"
 #include "system/libcc3d.h"
 #include "system/system.h"
@@ -186,8 +187,6 @@ static inline void SetupRoomLightSecondary(ROOMLIGHT* roomlight, ccStream* strea
     sceVu0AddVector(roomlight->effPos2, roomlight->effPos2, p);
     roomlight->patNum2 = fieldrand(roomlight->eff2->patNum);
 }
-
-void waterUVModifi(ccObj* obj);
 
 static inline void ChangeObjectTexture(ccObj* obj, ccTexChunk* tex, ccTexChunk* check)
 {

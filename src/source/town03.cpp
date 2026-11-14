@@ -13,6 +13,7 @@
 #include "source/sobj.h"
 #include "source/sndlib.h"
 #include "source/world_man.h"
+#include "source/water.h"
 #include "system/font.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
@@ -55,7 +56,6 @@ public:
 typedef char check_size_AIRSHIP[sizeof(AIRSHIP) == 0xD0 ? 1 : -1];
 
 extern STATIC_MODEL_INFO RT_MODELTABLE03[34];
-int waterUVModifi2(ccObj* obj, float* camPos, float clp);
 
 static AIRSHIP* town03Ship;
 

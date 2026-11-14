@@ -10,6 +10,7 @@
 #include "source/player.h"
 #include "source/roottown.h"
 #include "source/sobj.h"
+#include "source/water.h"
 #include "source/world_man.h"
 #include "system/font.h"
 #include "system/libcc3d.h"
@@ -23,8 +24,6 @@
 
 #include "source/town01.h"
 #include "source/vector.h"
-
-int waterUVModifi2(ccObj* obj, float* camPos, float clp);
 
 STATIC_MODEL_INFO RT_MODELTABLE00[32] = {
     { 1, "MDL_floor_01", 1, "DMY_floor_01pos", 100000.0f },

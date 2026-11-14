@@ -2,6 +2,7 @@
 #include "include_asm.h"
 #include "source/evmng.h"
 #include "source/skill.h"
+#include "source/useitem.h"
 
 #include "libvu0.h"
 #include "math.h"
@@ -117,9 +118,6 @@ extern int* equipShopItemList[];
 extern int* magicShopItemList[];
 extern int* itemShopItemList[];
 
-int ccCheckItemUseful(int ca, int id);
-int ccCheckSkillUseful(int id);
-void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn);
 static void ccThEquipMenu(ccTscb* tscb);
 static void ccThPartyAdd(ccTscb* tsm);
 static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElement* real, short* sklist, int ca, int sid);

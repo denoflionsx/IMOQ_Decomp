@@ -10,6 +10,7 @@
 #include "source/roottown.h"
 #include "source/snow.h"
 #include "source/sobj.h"
+#include "source/water.h"
 #include "source/world_man.h"
 #include "system/font.h"
 #include "system/libcc3d.h"
@@ -23,8 +24,6 @@
 
 #include "source/town02.h"
 #include "source/vector.h"
-
-int waterUVModifi2(ccObj* obj, float* camPos, float clp);
 
 // Town map window origin on screen
 static const float mapX = 340.0f;

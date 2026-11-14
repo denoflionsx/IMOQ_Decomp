@@ -2,6 +2,7 @@
 #include "include_asm.h"
 #include "source/evmng.h"
 #include "source/skill.h"
+#include "source/useitem.h"
 
 // Auto-inlined wrappers also inline their helpers
 #pragma inline_depth(4)
@@ -34,8 +35,6 @@
 #include "string.h"
 #include "source/spc.h"
 #include "source/spcchat.h"
-
-void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn);
 
 // Unused; retail's link dropped it
 float PARTY_RANGE;

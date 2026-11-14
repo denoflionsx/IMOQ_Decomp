@@ -10,6 +10,7 @@
 #include "source/player.h"
 #include "source/snow.h"
 #include "source/tobj.h"
+#include "source/water.h"
 #include "source/world.h"
 #include "source/world_man.h"
 #include "system/font.h"
@@ -2787,8 +2788,6 @@ void WORLD::DrawEffect()
         }
     }
 }
-
-void waterUVModifi(ccObj* obj);
 
 void WORLD::Draw()
 {

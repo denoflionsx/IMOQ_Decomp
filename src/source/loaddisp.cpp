@@ -1,6 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\loaddisp.cpp"
 #include "include_asm.h"
 #include "string.h"
+#include "source/loaddisp.h"
 #include "source/mother.h"
 #include "source/sndlib.h"
 #include "source/stream.h"
@@ -79,9 +80,6 @@ inline void SetKt(ccKanji* k, int kt)
 #include "source/loaddisp_text.inc"
 
 static ccLoadDisp* ld;
-
-void ccLoadDispThDel(void*);
-void ccLoadDispTh(void* data);
 
 ccLoadDisp::~ccLoadDisp()
 {

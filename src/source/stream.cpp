@@ -5,6 +5,7 @@
 #include "source/desktop.h"
 #include "source/mother.h"
 #include "source/sndlib.h"
+#include "source/strdemo.h"
 #include "source/stream.h"
 #include "source/strtbl.h"
 #include "system/cdvd.h"
@@ -55,15 +56,8 @@ inline void ccStreamLoadPlay::DeleteStreams()
     }
 }
 
-extern ccLayer* strEffLayer;
-extern int eventMsg;
-
 ccStreamLoadPlay* strPtr;
 static int streamEndFlag;
-
-void ccInitStreamDemoThread();
-void ccEndStreamDemoThread();
-void ccSetStreamDemoThread(ccStream* s);
 
 static signed short ccCheckReadBlock()
 {

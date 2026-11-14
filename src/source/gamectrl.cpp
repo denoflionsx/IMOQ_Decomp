@@ -6,6 +6,7 @@
 #include "source/camera.h"
 #include "source/common.h"
 #include "source/gamectrl.h"
+#include "source/loaddisp.h"
 #include "source/mother.h"
 #include "source/party.h"
 #include "source/player.h"
@@ -67,7 +68,6 @@ static int Int2StrFF(char* str, int r, int k);
 static void ccSortCmnd(ccChar* cmnd);
 static ccChar* ccSelectTarget(int f);
 static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim);
-int ccLoadDispCheck();
 
 inline void ResetInBattle(ccGame* g)
 {

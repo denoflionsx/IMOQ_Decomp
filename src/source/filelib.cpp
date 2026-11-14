@@ -6,6 +6,7 @@
 #include "string.h"
 #include "source/datatbl.h"
 #include "source/filelib.h"
+#include "source/loaddisp.h"
 #include "system/cdvd.h"
 #include "system/font.h"
 #include "system/libccs.h"
@@ -55,10 +56,6 @@ static ccStream* ccsLoad[128];
 static ulong* ccsPtr2[128];
 static int existNum;
 static int existCheckFlag;
-
-int ccLoadDispCheck();
-class ccTscb;
-ccTscb* ccLoadDispInit();
 
 static int fileConflictCheck(ccFileList* check);
 static void ccFileListLoad(void* data);
