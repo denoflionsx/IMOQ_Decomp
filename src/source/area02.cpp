@@ -262,11 +262,6 @@ void EVENTAREA02::ChangeBlock(int block)
     }
 }
 
-inline void* GetChunk(ccStream* s, char* name)
-{
-    return s->GetChunkAdrsF(name, 0);
-}
-
 void EVENTAREA02::DrawLensFlare()
 {
     int i;

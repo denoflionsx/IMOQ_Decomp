@@ -92,16 +92,6 @@ LIGHT_INFO town00Light[6] = {
 static const float mapX = 340.0f;
 static const float mapY = 36.0f;
 
-inline void* GetSubst(ccAnm* anm, char* name)
-{
-    return anm->GetSubstAdrsF(name, 0);
-}
-
-inline void* GetChunk(ccStream* s, char* name)
-{
-    return s->GetChunkAdrsF(name, 0);
-}
-
 inline void SetMapFrame(ccLayer* l)
 {
 #pragma stale_hascall(1, 0, 0, 1, 0, 1, 0, 1)

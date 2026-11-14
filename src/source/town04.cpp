@@ -53,11 +53,6 @@ static inline int IconX(float x)
     return (int)(70.0f + (mapX + x));
 }
 
-inline void* GetSubst(ccAnm* anm, char* name)
-{
-    return anm->GetSubstAdrsF(name, 0);
-}
-
 inline void SetMapFrame(ccLayer* l)
 {
 #pragma stale_hascall(1, 0, 0, 0, 0, 0, 0, 1)

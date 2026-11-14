@@ -1766,11 +1766,6 @@ static inline spointer ThreadParam(void* data, int i)
     return ((ccTscb*)data)->param[i];
 }
 
-inline void* GetChunk(ccStream* s, char* name)
-{
-    return s->GetChunkAdrsF(name, 0);
-}
-
 static inline ccMaterialChunk* ClutMaterial(ccStream* s)
 {
     return (ccMaterialChunk*)s->GetChunkAdrsF("MAT_clut", 0);

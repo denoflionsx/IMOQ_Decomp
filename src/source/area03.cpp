@@ -25,11 +25,6 @@ inline int GetGateMark(ccSaveData* sd, int server)
     return sd->gateListMark[server][1];
 }
 
-inline void* GetSubst(ccAnm* anm, char* name)
-{
-    return anm->GetSubstAdrsF(name, 0);
-}
-
 STATIC_MODEL_INFO EA_MODELTABLE03[2] = {
     { 0, "MDL_se2_1fl1", 0, 0, 100000.0f },
     { 0, "MDL_se2_1ba1", 0, 0, 100000.0f },

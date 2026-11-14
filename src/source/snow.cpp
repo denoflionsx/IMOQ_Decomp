@@ -119,11 +119,6 @@ LENSFLARE::~LENSFLARE()
     }
 }
 
-inline void* GetChunk(ccStream* s, char* name)
-{
-    return s->GetChunkAdrsF(name, 0);
-}
-
 void LENSFLARE::Draw(ccStream* flare, char* target, int flag)
 {
     int i;

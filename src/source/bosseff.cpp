@@ -754,11 +754,6 @@ static inline void SetSyncRot(ccParticleGenerator* gp, float* rot)
     gp->syncRot = rot;
 }
 
-inline void* GetSubst(ccAnm* anm, char* name)
-{
-    return anm->GetSubstAdrsF(name, 0);
-}
-
 ccBossEffIceMissile::ccBossEffIceMissile(float (*vec)[4], int ModelFlg, int (*func)(float*, int), ccBossCam* Cam)
 {
     char* CMPSTR;

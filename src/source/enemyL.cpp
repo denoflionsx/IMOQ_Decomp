@@ -1263,11 +1263,6 @@ inline void SetFarDown(ccOmniLight* l, float end = 1500.0f)
     l->farDownEnd2 = end * end;
 }
 
-inline void* GetChunk(ccStream* s, char* name)
-{
-    return s->GetChunkAdrsF(name, 0);
-}
-
 void ccEnemyL::initELG()
 {
     ccMaterialChunk* mater;

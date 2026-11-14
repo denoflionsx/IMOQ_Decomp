@@ -165,4 +165,9 @@ public:
 
 extern ccStream* pcmTransStream;
 
+inline void* GetSubst(ccAnm* anm, char* name)
+{
+    return anm->GetSubstAdrsF(name, 0);
+}
+
 #endif

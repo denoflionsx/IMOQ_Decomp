@@ -16,11 +16,6 @@
 
 #include "source/areabk0.h"
 
-inline void* GetSubst(ccAnm* anm, char* name)
-{
-    return anm->GetSubstAdrsF(name, 0);
-}
-
 STATIC_MODEL_INFO EA_MODELTABLEB8[1] = {
     { 1, "MDL_se1_6flo1", 0, 0, 100000.0f },
 };

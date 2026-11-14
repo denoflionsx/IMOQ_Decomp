@@ -652,11 +652,6 @@ static inline ccSpcChar* RegistryCharOf(ccSPC* manager, int listNum)
     return manager->registry[listNum].charPtr;
 }
 
-static inline void* GetChunk(ccStream* stream, char* name)
-{
-    return stream->GetChunkAdrsF(name, 0);
-}
-
 static inline ccDummyPosRotChunk* EventMarker(char* name)
 {
     return (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);

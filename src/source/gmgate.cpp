@@ -22,11 +22,6 @@ static ccChgate* chgate;
 static void ccDestChaosGate(ccEntryObj* obj);
 static void chaosGateInfluence(ccChar* p);
 
-inline void* GetChunk(ccStream* s, char* name)
-{
-    return s->GetChunkAdrsF(name, 0);
-}
-
 void ccSetChaosGate()
 {
     ccEntryParam ep;

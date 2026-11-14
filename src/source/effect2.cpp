@@ -5433,10 +5433,6 @@ void ccDarkBatElement::Draw()
     }
 }
 
-inline void* GetSubst(ccAnm* anm, char* name)
-{
-    return anm->GetSubstAdrsF(name, 0);
-}
 // Recolours the four parts by attribute
 ccExplodeElement::ccExplodeElement(int attr)
 {

@@ -14,16 +14,6 @@
 
 #include "source/area05.h"
 
-inline void* GetSubst(ccAnm* anm, char* name)
-{
-    return anm->GetSubstAdrsF(name, 0);
-}
-
-inline void* GetChunk(ccStream* s, char* name)
-{
-    return s->GetChunkAdrsF(name, 0);
-}
-
 static STATIC_MODEL_INFO EA_MODELTABLE05[9] = {
     { 0, "MDL_se2_6_2f01", 0, 0, 100000.0f }, { 0, "MDL_se2_6_2f02", 0, 0, 100000.0f }, { 0, "MDL_se2_6_2f03", 0, 0, 100000.0f },
     { 0, "MDL_se2_6_2f04", 0, 0, 100000.0f }, { 0, "MDL_se2_6_2f05", 0, 0, 100000.0f }, { 0, "MDL_se2_6_2ob1", 0, 0, 100000.0f },

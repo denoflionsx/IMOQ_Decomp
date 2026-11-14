@@ -184,11 +184,6 @@ unsigned char ccEnemy::main()
 
 typedef void (*ccNoteFunc)(ccAnmNote*);
 
-inline void* GetChunk(ccStream* s, char* name)
-{
-    return s->GetChunkAdrsF(name, 0);
-}
-
 inline ccNoteFunc& NoteFunc(ccAnm* a)
 {
     return a->funcNoteProcess;

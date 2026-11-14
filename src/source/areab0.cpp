@@ -64,16 +64,6 @@ static char* bossFireFlyEff[9] = {
     "EFF_se4_7fir1",
 };
 
-inline void* GetSubst(ccAnm* anm, char* name)
-{
-    return anm->GetSubstAdrsF(name, 0);
-}
-
-inline void* GetChunk(ccStream* s, char* name)
-{
-    return s->GetChunkAdrsF(name, 0);
-}
-
 EVENTAREAB0::EVENTAREAB0()
 {
     int i;
