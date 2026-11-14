@@ -408,7 +408,10 @@ void ccSpcChar::ClearArmsEffect()
 
 void ccSpcChar::SetArmsEffectColor(int sid)
 {
-    _SetArmsEffectColor(ccSkillCheckTypeAttribute(ccGetSkillParam(sid)->type));
+    int c;
+
+    c = ccSkillCheckTypeAttribute(ccGetSkillParam(sid)->type);
+    _SetArmsEffectColor(c);
 }
 
 void ccSpcChar::_SetArmsEffectColor(int c)
@@ -1050,36 +1053,44 @@ void ccSPC::ChangeEquip(int category, int listNum, int newEquipID)
 
 void ccSPC::ChangeHelmet(int listNum, int newHelmetID)
 {
+    int oldHelmet;
     ccSPCRegistry* rp = &registry[listNum];
 
-    if (rp->equip.head != newHelmetID) {
+    oldHelmet = rp->equip.head;
+    if (oldHelmet != newHelmetID) {
         rp->equip.head = newHelmetID;
     }
 }
 
 void ccSPC::ChangeArmor(int listNum, int newArmorID)
 {
+    int oldArmor;
     ccSPCRegistry* rp = &registry[listNum];
 
-    if (rp->equip.body != newArmorID) {
+    oldArmor = rp->equip.body;
+    if (oldArmor != newArmorID) {
         rp->equip.body = newArmorID;
     }
 }
 
 void ccSPC::ChangeGlove(int listNum, int newGloveID)
 {
+    int oldGlove;
     ccSPCRegistry* rp = &registry[listNum];
 
-    if (rp->equip.arm != newGloveID) {
+    oldGlove = rp->equip.arm;
+    if (oldGlove != newGloveID) {
         rp->equip.arm = newGloveID;
     }
 }
 
 void ccSPC::ChangeBoots(int listNum, int newBootsID)
 {
+    int oldBoots;
     ccSPCRegistry* rp = &registry[listNum];
 
-    if (rp->equip.leg != newBootsID) {
+    oldBoots = rp->equip.leg;
+    if (oldBoots != newBootsID) {
         rp->equip.leg = newBootsID;
     }
 }

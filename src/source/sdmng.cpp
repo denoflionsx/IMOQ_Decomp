@@ -946,7 +946,10 @@ void ccSaveSys::NextProccess(int sel)
 
 char* ccSaveSys::GetMessage(int pn)
 {
-    return saveSysMsg[pn & 0xFFF];
+    char* str;
+
+    str = saveSysMsg[pn & 0xFFF];
+    return str;
 }
 
 ccSaveData::ccSaveData()

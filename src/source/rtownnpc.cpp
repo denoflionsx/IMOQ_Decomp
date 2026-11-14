@@ -1227,10 +1227,12 @@ int ccRtownPC::whatShop()
 void ccRtownPC::changeRoute(int changetype)
 {
     sceVu0FVECTOR pos2;
+    unsigned int randomize;
 
     navi.finishFlag = 1;
     do {
-        targetNum = markPos[ccRand() & 3];
+        randomize = ccRand() & 3;
+        targetNum = markPos[randomize];
     } while (targetNum == targetNumOld);
     targetNumStart = targetNumOld;
     targetNumOld = targetNum;
