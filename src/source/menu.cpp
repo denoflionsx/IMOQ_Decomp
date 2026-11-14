@@ -22138,7 +22138,6 @@ void ccHackMenu::Draw()
 
         crystalAnm->AnimateForward();
 
-        // FAKEMATCH: constant via local
         p2 = -1.5707964f;
         p2 = p2 * select + selectCnt * p2 / 10.0f;
         if (p2 > 3.1415927f) {

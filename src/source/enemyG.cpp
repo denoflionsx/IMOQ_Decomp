@@ -1281,7 +1281,6 @@ void ccEnemyG::actEscapeGold(float zoom)
         }
         break;
     default:
-        // FAKEMATCH: constant via local
         lp = 2.0f;
         lp = 10.0f * crisisRate * lp;
         lp = lp * lp / 400.0f;
@@ -1295,7 +1294,6 @@ void ccEnemyG::actEscapeGold(float zoom)
         crisisAccel = crisisRate / 10.0f;
         break;
     default:
-        // FAKEMATCH: constant via local
         lp = 2.0f;
         lp = 10.0f * crisisRate * lp;
         crisisAccel = lp * lp / 400.0f;
