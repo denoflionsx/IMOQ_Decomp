@@ -26,8 +26,7 @@ class ccModelDmaNormal;
 class HIT_MODEL;
 
 ccStream* ccscRoot;
-
-extern void (*funcDefaultNoteProcess)(ccAnmNote*);
+ccStream* pcmTransStream;
 
 class ccDrawModelParam;
 
@@ -88,6 +87,8 @@ void ccStreamReader::SetDataAdrs(void* dataAdrs)
 {
     OpenData(dataAdrs);
 }
+
+void (*funcDefaultNoteProcess)(ccAnmNote*);
 
 void ccStream::Init(ccStreamReader* _reader)
 {
