@@ -1372,7 +1372,6 @@ void ccBoss06::OnThinkMagic()
     float vp[4];
     float d[4];
     float offset[4];
-    int wt;
     float height;
 
     cnt = actCount++;
@@ -1409,28 +1408,31 @@ void ccBoss06::OnThinkMagic()
             actProccess++;
         }
         break;
-    case 2:
-        switch (m_skillID) {
-        case 0xE4:
-            wt = 90;
-            break;
-        case 0xDC:
-            wt = 120;
-            break;
-        case 0xCC:
-            wt = 150;
-            break;
-        case 0x104:
-            wt = 120;
-            break;
-        }
+    case 2: {
+        int wt;
 
-        if (cnt == wt) {
-            EndStageEffect(m_stageEff, 0x64000000, 15);
-            actCount = 0;
-            actProccess++;
-        }
+            switch (m_skillID) {
+            case 0xE4:
+                wt = 90;
+                break;
+            case 0xDC:
+                wt = 120;
+                break;
+            case 0xCC:
+                wt = 150;
+                break;
+            case 0x104:
+                wt = 120;
+                break;
+            }
+
+            if (cnt == wt) {
+                EndStageEffect(m_stageEff, 0x64000000, 15);
+                actCount = 0;
+                actProccess++;
+            }
         break;
+    }
     case 3:
         if (cnt == 15) {
             EntryCmndTarget();

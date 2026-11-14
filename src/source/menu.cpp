@@ -9163,10 +9163,10 @@ void ccMenuCtrl::StatusMenu()
 {
     ccMenuList* ml;
     int cf;
+    ccChar* cmnd;
     int y;
     int i;
     int pn;
-    ccChar* cmnd;
 
     ml = &menuList[menu];
     cf = 0;

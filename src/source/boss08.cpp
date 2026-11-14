@@ -617,12 +617,13 @@ void ccBoss08::SendMessage(ccBoss08Seed* seedPtr, int msg)
     ccBoss08Seed* s;
     sceVu0FVECTOR posP;
     sceVu0FVECTOR tposP;
+    float targetRange;
     int i;
 
     switch (msg) {
     case 0:
         s = m_seedTbl;
-        float targetRange = ccGetBossSkillParam(31)->targetRange;
+        targetRange = ccGetBossSkillParam(31)->targetRange;
         sceVu0CopyVector(posP, seedPtr->posP);
         for (i = 0; i < 8; i++) {
             if (s != seedPtr) {

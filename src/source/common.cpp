@@ -346,11 +346,11 @@ void ccChar::SetBaseParam(ccBossParamData* d, ccBossParam* b)
 void ccChar::CalcReal(int flag)
 {
     if (base->type & 7) {
-        ccCharParamElement* tune;
         ccSpcParam* b;
         ccEquipmentParam* eq;
         ccCharParamElement* elm;
         ccCharParamElement* real;
+        ccCharParamElement* tune;
 
         b = (ccSpcParam*)GetPersonality();
         elm = &b->elm;

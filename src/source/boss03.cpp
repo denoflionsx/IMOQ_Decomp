@@ -2604,6 +2604,7 @@ void ccBoss03Leaf::OnThinkFire()
 void ccBoss03Leaf::OnThinkCountDown()
 {
     ccBoss03* parent = (ccBoss03*)master;
+    char n;
     sceVu0FVECTOR p;
     sceVu0FVECTOR offset;
     int fp[4];
@@ -2615,8 +2616,7 @@ void ccBoss03Leaf::OnThinkCountDown()
             SetBlinkTime((unsigned int)(m_expCntr * 15 * 2) / 450);
             if (m_bBlink) {
                 // Unused
-                char n = 10 - (char)(m_expCntr * 10 / 450 / 2);
-
+                n = 10 - (char)(m_expCntr * 10 / 450 / 2);
                 if (n > 10) {
                     n = 10;
                 }
@@ -2778,8 +2778,8 @@ void ccBoss03Leaf::Order(int n)
         ChangeAction(23, 3, 4);
         break;
     case 29: {
-        sceVu0FVECTOR lpos;
         ccParticleForceFieldParam* ff;
+        sceVu0FVECTOR lpos;
 
         ff = g_energyChargeForceField;
         if (m_charge && ccCheckParticleGenerator(m_charge)) {
