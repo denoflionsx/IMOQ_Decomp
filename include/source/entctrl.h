@@ -180,4 +180,6 @@ unsigned char ccCheckActiveObject(int floor, int block);
 void ccAddRequestFileListEntry();
 void ccThEntryCtrl(void* data);
 
+unsigned char ccCheckNameExtObject(const char* name);
+
 #endif

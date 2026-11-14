@@ -10,6 +10,7 @@
 #include "source/mother.h"
 #include "source/gamectrl.h"
 #include "source/world_man.h"
+#include "source/party.h"
 #include "system/system.h"
 #include "system/syslayer.h"
 #include "system/thread.h"
@@ -123,8 +124,6 @@ CINEMASKILLNAME_T _g_cinemaSkillName[72] = {
     { "x21", 0, 0 },
     { "x04", "TEX_kbi_skl", 6 },
 };
-
-int checkPartyAnnihilation();
 
 static inline void SetObjBlendType(ccObj* obj, int type)
 {

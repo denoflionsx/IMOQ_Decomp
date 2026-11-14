@@ -1219,4 +1219,6 @@ int ccBossEffLightCreate(float* vec, int mode, int time, int delay);
 int ccBossEffThunder3Create(float (*sp)[4], float (*ep)[4], float scale, int life, int sync, int col);
 void ccThBossEffectDelete(void*);
 
+void ccBossEffGenerateEyeCreate(float* pos);
+
 #endif

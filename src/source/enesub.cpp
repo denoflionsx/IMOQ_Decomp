@@ -25,7 +25,6 @@
 
 class ccDummyPosRotChunk;
 
-int ccCheckNameExtObject(const char* name);
 class ccEff;
 
 class cczEffDlVert {
