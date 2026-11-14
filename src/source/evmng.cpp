@@ -48,6 +48,9 @@
 #include "source/book.h"
 #include "source/boss.h"
 #include "source/evmng.h"
+#include "source/evmsg.h"
+#include "source/evtbl.h"
+#include "source/menumsg.h"
 
 #ifdef __MWERKS__
 typedef char check_size_ccRtownPC[sizeof(ccRtownPC) == 0x2f0 ? 1 : -1];
@@ -524,8 +527,6 @@ extern ccEvTbl* eventTbl[10];
 
 extern ccEvMsgData** evMsgTbl[10];
 extern ccEvMsgData** evMsgTblp[10];
-extern char* getItemMenuStr;
-extern char* serverStr;
 
 extern ccEvMsgData* evStrMsgTbl[];
 extern ccEvMsgData* evStrMsgTblp[];
@@ -1023,28 +1024,6 @@ void ccEvent::ClearCurrentOpen()
 }
 
 #include "source/namemsg.h"
-
-extern ccEvTbl eventTblM1[];
-extern ccEvTbl eventTblS1[];
-extern ccEvTbl eventTblM2[];
-extern ccEvTbl eventTblS2[];
-extern ccEvTbl eventTblM3[];
-extern ccEvTbl eventTblS3[];
-extern ccEvTbl eventTblM4[];
-extern ccEvTbl eventTblS4[];
-extern ccEvTbl eventTblM[];
-extern ccEvMsgData* evMsgTblM1[];
-extern ccEvMsgData* evMsgTblS1[];
-extern ccEvMsgData* evMsgTblM2[];
-extern ccEvMsgData* evMsgTblS2[];
-extern ccEvMsgData* evMsgTblM3[];
-extern ccEvMsgData* evMsgTblS3[];
-extern ccEvMsgData* evMsgTblM4[];
-extern ccEvMsgData* evMsgTblS4[];
-extern ccEvMsgData* evMsgTblM1p[];
-extern ccEvMsgData* evMsgTblM2p[];
-extern ccEvMsgData* evMsgTblM3p[];
-extern ccEvMsgData* evMsgTblM4p[];
 
 static char* markerEvTbl[33] = {
     "DMY_gate",

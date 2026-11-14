@@ -33,88 +33,8 @@
 #include "stdlib.h"
 #include "string.h"
 #include "source/spc.h"
+#include "source/spcchat.h"
 
-// Chat lines per character
-extern char* deadOtherFellowMessages[];
-extern char* gotoWeaponShopMessages[];
-extern char* gotoMagicShopMessages[];
-extern char* gotoRecordShopMessages[];
-extern char* gotoGoodsShopMessages[];
-extern char* gotoFairyShopMessages[];
-extern char* gotoEtcMessages[];
-extern char* byebyeMessages[];
-extern char* thxBuffMessages[];
-extern char* thxResurrectMessages[];
-extern char* attributeGuardMessages[];
-extern char* attributeFollowMessages[];
-extern char* betterWeaponMessages[];
-extern char* worseWeaponMessages[];
-extern char* fellowIsHighLevelMessages[];
-extern char* resurrectPlzMessages[];
-extern char* chatCmdCureStartMessages[];
-extern char* chatCmdHealStartMessages[];
-extern char* chatCmdResurrectStartMessages[];
-extern char* chatCmdGhostDenyMessages[];
-extern char* quitPuccigusoMessages[];
-extern char* waitPlzMessages[];
-extern char* aLotOfEnemyMessages[];
-extern char* chatCmdAcceptMessages[][3];
-extern char* enteredFieldMessages[][3];
-extern char* victoryMessages[][3];
-extern char* changeEquipNotSkillMessages[];
-extern char* changeEquipNotEtcMessages[];
-extern char* thxHealMessages[];
-extern char* reencounterMessages[][3];
-extern char* chatCmdAssignAcceptMessages[];
-extern char* attributeCriticalMessages[];
-extern char* chatCmdNothingDenyMessages[];
-extern char* conditionRedMessages[];
-extern char* conditionModifyEnemyMessages[];
-extern char* chatCmdDisableOcarinaDenyMessages[];
-extern char* changeEquipOkMessages[];
-extern char* ghostConditionMessages[];
-extern char* chatCmdHealPlzAcceptMessages[];
-extern char* healPlzMessages[];
-extern char* levelDownMessages[];
-extern char* levelUpMessages[];
-extern char* chatCmdNoBattleModeDenyMessages[];
-extern char* chatCmdNoOcarinaDenyMessages[];
-extern char* shortOfSpMessages[];
-extern char* chatCmdSkillAcceptMessages[];
-extern char* treatmentPlzMessages[];
-extern char* chatCmdUseOcarinaMessages[];
-extern char* presentOtherFellowMessages[];
-extern char* openTrapBoxMessages[];
-extern char* gratsLevelUpMessages[];
-extern char* openTreasureBoxMessages[];
-extern char* walkingTalkMessages[][3];
-extern char* neutralMessages[][3];
-extern char* chatCmdStandbyAcceptMessages[];
-extern char* chatCmdUseAllAttackSkillAcceptMessages[][3];
-extern char* chatCmdUsePhysicalSkillAcceptMessages[];
-extern char* chatCmdUseMagicSkillAcceptMessages[];
-extern char* chatCmdNotUseSkillAcceptMessages[];
-extern char* chatCmdBuffAcceptMessages[];
-extern char* chatCmdDebuffAcceptMessages[];
-extern char* smallDamagedMessages[][3];
-extern char* damagedMessages[][3];
-extern char* fatalDamagedMessages[][3];
-extern char* poisonCurseMessages[];
-extern char* paralysisSleepMessages[];
-extern char* charmConfusionMessages[];
-extern char* attackFatalHitMessages[][3];
-extern char* attackSmallHitMessages[][3];
-extern char* attackHitMessages[][3];
-extern char* bullMessages[][3];
-extern char* dashForEnemyMessages[][3];
-extern char* timidMessages[][3];
-extern char* arriveDeltaMessages[];
-extern char* arriveLambdaMessages[];
-extern char* arriveSigmaMessages[];
-extern char* arriveOmegaMessages[];
-extern char* arriveThetaMessages[];
-
-// Member of ccChar that common.h hides from other units
 void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn);
 
 // Unused; retail's link dropped it

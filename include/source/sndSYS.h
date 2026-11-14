@@ -17,6 +17,7 @@ public:
 
 extern unsigned char rpc3called;
 extern unsigned char rpc4called;
+extern int sqStatus[3];
 
 int sewordCmd(int command, spointer data);
 int sewordCmd2(int command, void* dataAdrs, int dataSize);

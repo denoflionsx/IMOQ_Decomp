@@ -23,93 +23,16 @@
 #include "math.h"
 #include "string.h"
 #include "source/seWavTbl.h"
+#include "source/sndtbl.h"
 #include "source/town01.h"
+#include "source/voicetbl.h"
 
 extern SE_NT* spcSeTbl[];
 extern SE_NT* enemySeTbl[];
 extern SE_NT inuSeData[];
-extern VOICE_DATA voiceFoodTbl[];
-extern VOICE_DATA voiceFoodTblE[];
 static int looptest;
 // Unused; retail's link dropped it
 static char wordsname[2][64];
-
-extern VOICE_DATA aquaTbl[];
-extern VOICE_DATA aquaTblE[];
-extern VOICE_DATA boneTbl[];
-extern VOICE_DATA boneTblE[];
-extern VOICE_DATA chibigusoTbl[];
-extern VOICE_DATA chibigusoTblE[];
-extern VOICE_DATA fidhellVoiceTbl[];
-extern VOICE_DATA fidhellVoiceTblE[];
-extern VOICE_DATA fountainVoiceTbl[];
-extern VOICE_DATA fountainVoiceTblE[];
-extern VOICE_DATA gusoponTbl[];
-extern VOICE_DATA gusoponTblE[];
-extern VOICE_DATA inu0VoiceTbl[];
-extern VOICE_DATA inu0VoiceTblE[];
-extern VOICE_DATA inu1VoiceTbl[];
-extern VOICE_DATA inu1VoiceTblE[];
-extern VOICE_DATA inu2VoiceTbl[];
-extern VOICE_DATA inu2VoiceTblE[];
-extern VOICE_DATA inu3VoiceTbl[];
-extern VOICE_DATA inu3VoiceTblE[];
-extern VOICE_DATA ironTbl[];
-extern VOICE_DATA ironTblE[];
-extern VOICE_DATA kizokuTbl[];
-extern VOICE_DATA kizokuTblE[];
-extern VOICE_DATA milkTbl[];
-extern VOICE_DATA milkTblE[];
-extern VOICE_DATA partyInOutVoiceTbl[];
-extern VOICE_DATA partyInOutVoiceTblE[];
-extern VOICE_DATA poisonTbl[];
-extern VOICE_DATA poisonTblE[];
-extern VOICE_DATA presentVoiceTbl[];
-extern VOICE_DATA presentVoiceTblE[];
-extern VOICE_DATA rockerTbl[];
-extern VOICE_DATA rockerTblE[];
-extern VOICE_DATA spcTalkVoiceTbl[];
-extern VOICE_DATA spcTalkVoiceTblE[];
-extern VOICE_DATA suneTbl[];
-extern VOICE_DATA suneTblE[];
-extern VOICE_DATA woodTbl[];
-extern VOICE_DATA woodTblE[];
-extern VOICE_DATA voiceKiteTbl[];
-extern VOICE_DATA voiceKiteTblE[];
-extern VOICE_DATA voiceMiaTbl[];
-extern VOICE_DATA voiceMiaTblE[];
-extern VOICE_DATA voiceOrkaTbl[];
-extern VOICE_DATA voiceOrkaTblE[];
-extern VOICE_DATA voiceMerlawTbl[];
-extern VOICE_DATA voiceMerlawTblE[];
-extern VOICE_DATA voiceSunaTbl[];
-extern VOICE_DATA voiceSunaTblE[];
-extern VOICE_DATA voiceUsagiTbl[];
-extern VOICE_DATA voiceUsagiTblE[];
-extern VOICE_DATA voiceValTbl[];
-extern VOICE_DATA voiceValTblE[];
-extern VOICE_DATA voiceGettyouTbl[];
-extern VOICE_DATA voiceGettyouTblE[];
-extern VOICE_DATA voicePiroTbl[];
-extern VOICE_DATA voicePiroTblE[];
-extern VOICE_DATA voiceWaizTbl[];
-extern VOICE_DATA voiceWaizTblE[];
-extern VOICE_DATA voiceElkuTbl[];
-extern VOICE_DATA voiceElkuTblE[];
-extern VOICE_DATA voiceNatumeTbl[];
-extern VOICE_DATA voiceNatumeTblE[];
-extern VOICE_DATA voiceReichelTbl[];
-extern VOICE_DATA voiceReichelTblE[];
-extern VOICE_DATA voiceGaruTbl[];
-extern VOICE_DATA voiceGaruTblE[];
-extern VOICE_DATA voiceRyoukoTbl[];
-extern VOICE_DATA voiceRyoukoTblE[];
-extern VOICE_DATA voiceBlackTbl[];
-extern VOICE_DATA voiceBlackTblE[];
-extern VOICE_DATA voiceMistTbl[];
-extern VOICE_DATA voiceMistTblE[];
-extern VOICE_DATA voiceHerubaTbl[];
-extern VOICE_DATA voiceHerubaTblE[];
 
 extern VOICE_DATA* evVoiceDataVol1M[];
 extern VOICE_DATA* evVoiceDataVol1ME[];
@@ -141,15 +64,11 @@ static VOICE_BANK vBank __attribute__((aligned(64)));
 static VOICE_DATA* vdRequest;
 static int voiceFile;
 
-extern VOICE_DATA bgmWavTbl[];
-
 class ROOTTOWN01;
 
 extern sceCslCtx* msinCtxPtr;
-extern SETBL seData[];
 
 extern unsigned short hdSynPortVol[4];
-extern int sqStatus[3];
 
 static int calcVel(float* pos, SETBL* se);
 static int calcPan(float* pos);

@@ -24,12 +24,7 @@
 #include "system/thread.h"
 #include "source/book.h"
 #include "source/evmng.h"
-
-extern char* statusUpStr;
-extern char* trapDischargeStr;
-extern char* showMapInfo;
-extern char* installWarnStr;
-extern char* epitaphStr0X[];
+#include "source/menumsg.h"
 
 // Each page holds up to three NUL-separated lines
 char* epitaphStr00[2] = {

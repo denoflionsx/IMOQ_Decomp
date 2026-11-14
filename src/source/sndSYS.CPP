@@ -14,6 +14,8 @@
 #include "source/wavetbl.h"
 #include "source/world_man.h"
 #include "source/party.h"
+#include "source/snddtbl.h"
+#include "source/sndtbl.h"
 #include "system/cdvd.h"
 #include "system/thread.h"
 
@@ -73,28 +75,6 @@ public:
     /* 0x14 */ unsigned int spuAddr;
     /* 0x18 */ char fileName[40];
 }; /* size 0x40 */
-
-extern unsigned int commseTbl[];
-extern SQ_LOAD* sqDataField[];
-extern char* playTypeTbl[];
-extern SQ_LOAD sqDataDungeon[];
-extern char dungeonPlayType[];
-extern SQ_LOAD sqDataTown[];
-extern SQ_LOAD sqDataTitle[];
-extern SQ_LOAD sqDataDesktop[];
-extern SQ_LOAD sqDataToppage[];
-extern SQ_LOAD sqDataEvent[];
-extern char eventPlayType[];
-extern SQ_LOAD sqDataStream[];
-extern SQTBL* sqVolTblField[];
-extern SQTBL sqVolTblTown[4][3];
-extern SQTBL sqVolTblDungeon[6][3];
-extern SQTBL sqVolTblTitle[1][3];
-extern SQTBL sqVolTblDesktop[1][3];
-extern SQTBL sqVolTblToppage[1][3];
-extern SQTBL sqVolTblEvent[46][3];
-extern SQTBL sqVolTblStream[1][3];
-extern ccSndStrTbl strSndTbl[];
 
 extern int pgRideFlag;
 

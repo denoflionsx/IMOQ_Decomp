@@ -34,6 +34,7 @@
 #include "source/skill.h"
 #include "source/vector.h"
 #include "source/personal.h"
+#include "source/menumsg.h"
 
 inline void StopLattice(ccLattice* l)
 {
@@ -60,8 +61,6 @@ ccSpcChar* ccFellow15Start(int a, int b);
 ccSpcChar* ccFellow16Start(int a, int b);
 ccSpcChar* ccFellow17Start(int a, int b);
 
-extern char* chatActionStr;
-extern char* chatMenuStr;
 int ccAISysMsgSendP(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time, int p,
                     void* data);
 

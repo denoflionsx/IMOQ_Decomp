@@ -5,6 +5,7 @@
 #include "source/dtmenu.h"
 #include "source/event.h"
 #include "source/filelib.h"
+#include "source/menumsg.h"
 #include "source/menuwin.h"
 #include "source/message.h"
 #include "source/mother.h"
@@ -19,23 +20,6 @@
 #include "system/thread.h"
 
 ccDtMenu* dtMenu;
-
-extern ccSprite* menuWin; // source/menuwin.cpp
-extern char* voiceMenuInfo[];
-extern char* dialogVoice;
-extern char* strwinMenuInfo[];
-extern char* dialogOnOff;
-extern char* vibrationMenuInfo[];
-extern char* dialogDefault;
-extern char* clearFlagStr[];
-extern char* ctrlMenuStr;
-extern char* ctrlMenuHelp[];
-extern char* resetMenuInfo[];
-extern char* soundMenuStr;
-extern char* recordMenuStr;
-extern char* ctrlMenuStrBtn;
-extern char* ctrlMenuStrCam;
-extern char* ctrlMenuStrMov;
 
 void ccThControllerMenu(ccTscb* tscb);
 

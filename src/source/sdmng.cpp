@@ -18,25 +18,16 @@
 #include "source/walltbl.h"
 #include "source/wavetbl.h"
 #include "source/message.h"
+#include "source/fetbl.h"
+#include "source/menumsg.h"
+#include "source/msgtbl.h"
 
 extern ccSpcParamData charTbl[];
 class ccEvMsgData;
-extern ccEvMsgData** spcMsgTbl[];
 
-extern char* timeIdolRankDefStr[];
 extern ccItemList playerDefaultItemList[24];
 extern ccItemList playerDefaultImportantItemList[24];
 extern ccItemList spcDefaultItemList[18][10];
-extern short feTbl1[];
-extern short feTbl2[];
-extern short feTbl3[];
-extern short feTbl4[];
-extern short feTbl5[];
-extern short feTbl6[];
-extern short feTblH[];
-extern short feTblA[];
-extern short feTblG[];
-extern short feTblB[];
 
 short f_limitTbl[20] = {
     5, 15, 26, 38, 51, 11, 21, 36, 52, 69, 9, 19, 30, 42, 55, 15, 25, 40, 56, 73,

@@ -17,8 +17,7 @@
 
 #include "source/area03.h"
 #include "source/menuwin.h"
-
-extern ccEvMsgData kiteSelfTalk[];
+#include "source/msgtbl.h"
 
 inline int GetGateMark(ccSaveData* sd, int server)
 {

@@ -4,6 +4,7 @@
 #include "source/enetable.h"
 #include "source/entctrl.h"
 #include "source/menu.h"
+#include "source/menumsg.h"
 #include "source/message.h"
 #include "source/mother.h"
 #include "source/sdmng.h"
@@ -23,9 +24,7 @@
 #include "string.h"
 #include "system/font.h"
 
-extern ccSprite* menuWin; // menuwin.cpp
 extern ccSkillParam skillTbl[];
-extern char* cheatHpStr;
 
 // Window width and left edge, in pixels
 #define BOOK_WIN_W(type) ((BookOfs[(type) * 3 + 1] + 2) * 14)

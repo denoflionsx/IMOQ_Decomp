@@ -46,6 +46,10 @@
 #include "system/thread.h"
 #include "source/spc.h"
 #include "source/merchan.h"
+#include "source/evmsg.h"
+#include "source/fetbl.h"
+#include "source/menumsg.h"
+#include "source/msgtbl.h"
 
 class ccStrParty {
 public:
@@ -103,21 +107,6 @@ public:
 }; /* size 0xA0 */
 typedef char check_size_ccHackMenu[sizeof(ccHackMenu) == 0xa0 ? 1 : -1];
 
-extern ccEvMsgData* evMsgTblM1[];
-extern ccEvMsgData* evMsgTblM1p[];
-extern ccEvMsgData* breedTeachMsgTbl[];
-extern ccEvMsgData pgEvoMsg[];
-extern ccEvMsgData* spcMsgPresent10[];
-extern ccEvMsgData* spcMsgPresent11[];
-extern char* tradeMenuStr;
-extern char* presentMenuHelp[];
-extern ccEvMsgData* breedTeachMsgTbl2[];
-extern ccEvMsgData* spcMsgPartyOut10[];
-extern ccEvMsgData* spcMsgPartyIn10[];
-extern ccEvMsgData* spcMsgPartyIn11[];
-extern ccEvMsgData* spcMsgPartyIn20[];
-extern ccEvMsgData* spcMsgPartyIn21[];
-extern ccEvMsgData* spcMsgPartyOut11[];
 extern int* idolSubItemList[];
 extern int* idolItemList[];
 extern int* areaItemList[];
@@ -127,89 +116,6 @@ extern int* ItemBoxList[];
 extern int* equipShopItemList[];
 extern int* magicShopItemList[];
 extern int* itemShopItemList[];
-extern char* dialogOnOff;
-extern char* fountainNameStr;
-extern char* fountainMenuStr;
-extern short* feTbl[];
-extern char* breedingMenuStr;
-extern char* shopStr;
-extern char* serverStr;
-extern char* equipChangeStr[];
-extern char* recordMenuStr;
-extern char* chatMenuTag;
-extern char* gtMenuInfo;
-extern char* gtNewStr0;
-extern char* gtNewStr1[];
-extern char* gateWordListMsg[];
-extern char* gtListMenuWarn;
-extern char* gtNewInfo[];
-extern char* gtTownMenuHelp[];
-extern char* gtTownMenuWarn;
-extern char* gtTownMenuStr;
-extern char* chatMenuHelp[];
-extern char* targetMenuWarn;
-extern char* targetMenuDrainWarn;
-extern char* dataDrainWarn;
-extern char* helpStr[];
-extern char* kyviaStatusStr;
-extern char* newMailStr;
-extern char* cheatHpStr;
-extern char* dataDrainEvolutionStr[][4];
-extern char* targetMenuInfo;
-extern char* chatActionStr;
-extern char* itemMenuTag;
-extern char* buyMenuHelp[];
-extern char* puccigusoCallWarnStr;
-extern char* getItemMenuStr;
-extern char* itemDrawMenuHelp[];
-extern char* itemDepositMenuHelp[];
-extern char* sellMenuHelp[];
-extern char* skillMenuTag;
-extern char* breedingMenuHelp[];
-extern char* tradeMenuHelp[];
-extern char* tpcTalkStr;
-extern char* itemMenuHelp[];
-extern char* partyInMenuInfo[];
-extern char* statusMenuHelp[5][15];
-extern char* statusBeffStr[];
-extern char* equipMenuWarn[];
-extern char* impItemMenuTag;
-extern char* chatMenuWarn[];
-extern char* skillMenuHelp[];
-extern char* gateMenuHelp[];
-extern char* chatMenuStr;
-extern char* timeIdolMenuStr;
-extern char* timeIdolMenuHelp[];
-extern char* breederMenuStr;
-extern char* deadInfo;
-extern char* optionMenuHelp[];
-extern char* personalMenuHelp[];
-extern char* ctrlMenuStrMov;
-extern char* ctrlMenuStrCam;
-extern char* ctrlMenuStrBtn;
-extern char* ctrlMenuHelp[];
-extern char* ctrlMenuStr;
-extern char* soundMenuStr;
-extern char* partyOutMenuInfo[];
-extern char* resetMenuInfo[];
-extern char* gateoutMenuInfo;
-extern char* inBattleMenuWarn;
-extern char* partyMenuWarn[];
-extern char* partyMenuHelp[];
-extern char* statusClassStr;
-extern char* gtHackInfo;
-extern char* gtHackStr;
-extern char* statusMenuStr[];
-extern char* fountainMenuHelp[];
-extern char* getTrapMenuStr;
-extern char* getSkillMenuStr;
-extern char* dialogDefault;
-extern char* logoutMenuInfo;
-extern char* datadrainDemoMenuInfo[];
-extern char* vibrationMenuInfo[];
-extern char* dialogVoice;
-extern char* voiceMenuInfo[];
-extern char* strwinMenuInfo[];
 
 int ccCheckItemUseful(int ca, int id);
 int ccCheckSkillUseful(int id);
