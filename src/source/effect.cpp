@@ -4628,7 +4628,6 @@ static inline void StartTableGenerator(int n, float* pos)
     }
 }
 
-#pragma opt_propagation off
 int effCrushBarrel(float* p, int c)
 {
     float pp[4];
@@ -4743,7 +4742,6 @@ ccEffect* effOpenTrapBox(float* p, int bc, int sc)
 
     return eff;
 }
-#pragma opt_propagation reset
 
 ccEffect* effRemoveTrap(float* p, int t1, int t2)
 {

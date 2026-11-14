@@ -7364,7 +7364,6 @@ void ccBossEffPhantom::Draw()
     }
 }
 
-#pragma inline_depth(4)
 int ccBossEffEruptionCreate(float* pos, short tex, float, float)
 {
     ccBossEffEruption* eruption;
@@ -7372,7 +7371,6 @@ int ccBossEffEruptionCreate(float* pos, short tex, float, float)
     eruption = new ccBossEffEruption(pos, tex);
     return RegisterBossEff(eruption);
 }
-#pragma inline_depth(smart)
 
 int ccBossEffThunderCreate(float* pos)
 {
@@ -7659,7 +7657,6 @@ int ccBossEffLightBallShockCreate(float* pos)
 {
     return RegisterBossEff(new ccBossEffLightBallShock(pos));
 }
-#pragma inline_depth(4)
 
 int ccBossEffStarDustFlashCreate(float* pos, float* targetPos)
 {

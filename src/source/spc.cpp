@@ -1512,8 +1512,6 @@ inline ccStream* LoadBodyCcs(int spcID)
     return ccStream::GetCCSAdrs(ccGetCharParam((unsigned short)spcID)->base.ccsname);
 }
 
-#pragma push
-#pragma inline_depth(2)
 inline void LoadSpcEquipment(int spcID, int listNum)
 {
     ccSPCRegistry* rp;
@@ -1588,7 +1586,6 @@ ccChar* inviteSpc(int spcID)
 
     return sw;
 }
-#pragma pop
 
 void disbandSpc(int spcID)
 {
