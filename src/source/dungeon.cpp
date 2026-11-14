@@ -7368,7 +7368,7 @@ void DUNGEON::MakeRealMap()
                 }
             }
 
-            // FAKEMATCH: repeated read
+            // FAKEMATCH
             k = roomdata[i].dirc;
             k = roomdata[i].dirc;
             if (k & 1) {

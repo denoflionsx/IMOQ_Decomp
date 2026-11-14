@@ -20086,7 +20086,7 @@ void ccMenuCtrl::GateMenu()
     int i;
     int y;
 
-    // FAKEMATCH: extra variable
+    // FAKEMATCH
     int z;
     ccMsgData m;
     char* str;

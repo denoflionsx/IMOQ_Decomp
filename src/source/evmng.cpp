@@ -3697,7 +3697,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     }
                 }
                 else {
-                    // FAKEMATCH: redundant store
+                    // FAKEMATCH
                     ch = 0;
                 }
 

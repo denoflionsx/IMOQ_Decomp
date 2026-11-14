@@ -543,7 +543,7 @@ void ccAnmCtrlRot_Set(float (*m0)[4], char*& work, unsigned int time, unsigned i
 }
 
 // Quantize to a 16-bit angle
-// FAKEMATCH: volatile
+// FAKEMATCH
 static inline float AngleRad(float deg)
 {
     volatile signed short t;

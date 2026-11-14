@@ -928,7 +928,7 @@ int sceIoctl(int fd, int request, void* argp)
     int result;
     struct SemaParam sema;
 
-    // FAKEMATCH: dead initializer
+    // FAKEMATCH
     rc = 1;
     iob = get_iob(fd);
     _sceFsWaitS(5);

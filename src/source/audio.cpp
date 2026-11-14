@@ -124,7 +124,7 @@ int Audio_control::MainAudio_control()
 
         Wavelist();
     case 3:
-        // FAKEMATCH: dead copy
+        // FAKEMATCH
         TempAccesmode = Accesmode;
         break;
     case 6:

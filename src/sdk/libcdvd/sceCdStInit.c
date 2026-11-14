@@ -57,7 +57,7 @@ int sceCdStRead(unsigned int sectors, unsigned int* buf, unsigned int mode, unsi
     int done;
     int read_size;
 
-    // FAKEMATCH: pinned registers
+    // FAKEMATCH
     register unsigned int error __asm__("$16");
     int status;
     register unsigned int saved_error __asm__("$23");

@@ -30,7 +30,7 @@ inline void SetWallpaper(ccSaveData* s, int no)
     s->dtWallpaper = no;
 }
 
-// FAKEMATCH: dead store
+// FAKEMATCH
 inline void Idle()
 {
     int x;

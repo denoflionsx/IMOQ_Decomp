@@ -1050,7 +1050,7 @@ int ccBoss03::_GetLeafIndex(ccSubstSearchTbl* tbl)
         index = ((ccMaterial*)tbl->adrs)->chunk->index;
         break;
     case 0xB00:
-        // FAKEMATCH: dead store
+        // FAKEMATCH
         name = 0;
         break;
     case 0xE00:

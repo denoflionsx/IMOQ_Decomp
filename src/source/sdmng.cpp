@@ -901,7 +901,7 @@ void ccSaveSys::NextProccess(int sel)
     case 0x28:
     case 0x29:
         if (sel == 0) {
-            // FAKEMATCH: dead store
+            // FAKEMATCH
             sel = 0;
             return;
         }

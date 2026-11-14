@@ -74,7 +74,7 @@ void ccThCamera(void* data)
     camResetFlag = 0;
     camTypeLock = 0;
     for (i = 0; i < 8; i++) {
-        sfList[(int)i].power = -1; // FAKEMATCH: cast
+        sfList[(int)i].power = -1; // FAKEMATCH
         sfList[i].cycle = 0;
         sfList[i].time = 0;
         sfList[i].dirc = 0;

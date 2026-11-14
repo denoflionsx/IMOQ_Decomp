@@ -1139,7 +1139,7 @@ void WORLD::DrawLakeOnMiniMap(int subx, int suby, int* xpos, int* ypos)
         x = 160 - x;
         y = fobj2[water]->wp[1] / 300.0f;
         for (i = 0; i < 9; i++) {
-            // FAKEMATCH: cast
+            // FAKEMATCH
             minimap->SetDrawPos(x + (int)(subx - 80) - 9 + posofs[i * 2], y + suby - 9 + posofs[i * 2 + 1]);
             minimap->SetCenter(0.0f, 0.0f);
             minimap->MakePacket(0, 1);
@@ -1374,7 +1374,7 @@ void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float 
     }
 }
 
-// FAKEMATCH: optimizer off
+// FAKEMATCH
 #pragma global_optimizer off
 void WORLD::DrawMiniMap()
 {
@@ -2034,7 +2034,7 @@ static inline int CheckMountSquare(FIELD* f, int x, int y, int half)
 }
 
 // Up to 100 tries; even grid coordinates
-// FAKEMATCH: dead-assignment pragma
+// FAKEMATCH
 #pragma opt_dead_assignments on
 int WORLD::MakeHill(int size)
 {
@@ -2995,7 +2995,7 @@ void WORLD::SetCenter(float x, float y)
     field->mx = x / 600.0f;
     field->my = y / 600.0f;
 
-    // FAKEMATCH: never read
+    // FAKEMATCH
     addx = field->mx;
     addy = field->my;
     for (i = 0; i < 40; i++) {

@@ -2782,7 +2782,7 @@ void BOOK::Disp03()
         }
 
         for (i = 0; i < scrollInfo.pageIndexNum; i++) {
-            // FAKEMATCH: unused load
+            // FAKEMATCH
             ccKanji* m = msg[i];
             ccKanji*& k = msg[i];
             k->SetDrawPos(x, y);
@@ -3056,7 +3056,7 @@ void BOOK::Disp04()
     if (!isSubWinOpen) {
         y += 40;
         for (i = 1; i < scrollInfo.pageIndexNum + 1; i++) {
-            // FAKEMATCH: unused load
+            // FAKEMATCH
             ccKanji* m = msg[i];
             ccKanji*& k = msg[i];
             k->SetDrawPos(x, y);
@@ -3201,7 +3201,7 @@ void BOOK::Disp04()
 
         // Retail: empty five-digit case; value formatted twice
         if (sp > 9999) {
-            // FAKEMATCH: dead store
+            // FAKEMATCH
             num = sp;
         }
 

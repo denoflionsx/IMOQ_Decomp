@@ -3780,7 +3780,7 @@ ccEffect* effHugeFlareRing(float* pos, int col)
 
 ccEffect* effStackRangeRing(float* pos, int range)
 {
-    // FAKEMATCH: dead initializer
+    // FAKEMATCH
     ccEffect* eff = 0;
     int life = 9;
 

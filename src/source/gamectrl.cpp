@@ -670,7 +670,7 @@ static ccChar* ccSelectTarget(int f)
                             }
                         }
                         else if (fn & 0xE0) {
-                            // FAKEMATCH: redundant store
+                            // FAKEMATCH
                             cset = 1;
                         }
                         else if (fn && (!InBattle(game) || f < 2)) {

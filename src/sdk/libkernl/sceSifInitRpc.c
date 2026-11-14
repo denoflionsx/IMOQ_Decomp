@@ -447,7 +447,7 @@ static void _request_call(void* packet, void* data)
 
     q->end = sd;
 
-    // FAKEMATCH: store barrier
+    // FAKEMATCH
     __asm__ volatile("" : : : "memory");
     {
         upointer address = req->pktAddr;
@@ -486,7 +486,7 @@ int sceSifCallRpc(
     void* end_param
 )
 {
-    // FAKEMATCH: volatile view
+    // FAKEMATCH
     volatile sceSifClientData* vcd = cd;
     SifRpcTransferWire* pkt;
     struct SemaParam buf;
@@ -615,7 +615,7 @@ void sceSifRegisterRpc(sceSifServeData* sd, unsigned int sid, sceSifRpcFunc func
     sd->next = 0;
     sd->link = 0;
 
-    // FAKEMATCH: store barriers
+    // FAKEMATCH
     __asm__ volatile("" : : : "memory");
     sd->command = sid;
     __asm__ volatile("" : : : "memory");

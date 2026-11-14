@@ -562,7 +562,7 @@ float ccGetCameraTransparency(float* pos, float lw, float lh, float farDist, flo
     return 1.0f;
 }
 
-// FAKEMATCH: volatile
+// FAKEMATCH
 signed short RAD2DEG(float r)
 {
     volatile signed short result;
@@ -573,7 +573,7 @@ signed short RAD2DEG(float r)
     return result;
 }
 
-// FAKEMATCH: volatile
+// FAKEMATCH
 float DEG2RAD(short d)
 {
     volatile signed short t;

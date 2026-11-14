@@ -176,7 +176,7 @@ ccBoss06::ccBoss06()
 {
     SetBaseParam(ccGetBossParam(5), &param);
     {
-        // FAKEMATCH: local this
+        // FAKEMATCH
         ccBoss06* b = this;
 
         b->actAnmTbl = BOSS06AnmTbl;

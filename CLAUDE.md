@@ -10,7 +10,7 @@ This is a matching PS2 decompilation of USA SLUS_202.67. See
 - Keep untouched translation units as `asm`. Partially decompiled MWCC units may link C/C++ with `INCLUDE_ASM`/`INCLUDE_RODATA` fallbacks; EE GCC units have none, and every source file must be linked by its layout. Diff compiler-only objects so assembly fallbacks never count as recovered source; mark a unit complete only after removing its fallbacks.
 - Preserve names, types, scope, and declaration order supported by retail evidence. Keep unknown names until their purpose is established across callers and overlays.
 - Follow the code and comment style below; preserve matching when formatting.
-- Prefer a natural match. A construct that exists only to force one (a dead initializer or store, a self-assignment, a discarded read, arena padding and the like) is a FAKEMATCH: allowed once ideas for a more natural match are exhausted, and only with a `// FAKEMATCH` comment that says what the construct does. Investigate compiler state separately from source.
+- Prefer a natural match. A construct that exists only to force one (a dead initializer or store, a self-assignment, a discarded read, arena padding and the like) is a FAKEMATCH: allowed once ideas for a more natural match are exhausted, and only with a `// FAKEMATCH` comment on it, plus a few words when the trick is not evident. Investigate compiler state separately from source.
 - Keep tool binaries, game files, generated dumps, and MQCompiler_Decomp.zip out of Git.
 - `#pragma stale_hascall(...)` records where retail's compiler found a literal's `hascall` byte set; it is not a FAKEMATCH and needs no label. `#pragma stale_hascall reset` is one: it hands a unit back to whatever the memory holds.
 - `#pragma stale_helper_args(a0, a1)` on a unit's second line stands in for code that retail compiled ahead of the unit's first dependent function and the link dropped: a runtime-helper call that used both registers. It is a FAKEMATCH that names itself. Do not add it to another unit; remove a unit's once its own source sets the state (a function's temporaries ahead of `fptosi` or double arithmetic stay one register off until then).
@@ -78,8 +78,8 @@ foo_bar = func_83123456(
 
 Distinguish the helper-argument masks (`#pragma stale_helper_args`) from within-TU allocator state (`#pragma stale_hascall`); see [File names and stale memory](docs/decompilation.md#file-names-and-stale-memory).
 
-Label every provisional matching trick `// FAKEMATCH` and say in the comment
-what it does. A function that needs one may be linked and counted once
+Label every provisional matching trick `// FAKEMATCH`, adding a few words only
+when the trick is not evident. A function that needs one may be linked and counted once
 ideas for a more natural match are exhausted; replace the trick when its
 original form is recovered. Do not replace struct/class field access with
 pointer arithmetic.
