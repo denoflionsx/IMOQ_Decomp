@@ -1,8 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\webnews.cpp"
 #include "include_asm.h"
 #include "source/namemsg.h"
-// Vector constructors nest five deep
-#pragma inline_depth(5)
 #include "msl_vector.h"
 #include "string.h"
 #include "source/ccSaveData.h"

@@ -7429,7 +7429,6 @@ inline ccBossEffWaveShock::ccBossEffWaveShock(float* p, float s)
     RegisterBossEff(new ccBossEffEruption(pos, 158));
 }
 
-#pragma inline_depth(5)
 int ccBossEffWaveShockCreate(float* pos, float* dirc, float scale)
 {
     ccSeOn3DNote(36, pos, 60);
@@ -7437,7 +7436,6 @@ int ccBossEffWaveShockCreate(float* pos, float* dirc, float scale)
     ccSeOn3DNote(56, pos, 60);
     return RegisterBossEff(new ccBossEffWaveShock(pos, scale));
 }
-#pragma inline_depth(smart)
 
 int ccBossEffMagicSquareCreate(float* pos, int Mode)
 {
@@ -7580,7 +7578,6 @@ int ccBossEffMagicalBallCreate(float ren, float* pos, ccBossBlur* blur, int (*cb
     return RegisterBossEff(new ccBossEffMagicalBall(ren, pos, blur, cbFunc));
 }
 
-#pragma inline_depth(4)
 int ccBossEffDeadCreate(float* pos, float* ran, int time)
 {
     return RegisterBossEff(new ccBossEffDead(pos, ran, time));
@@ -7636,7 +7633,6 @@ inline ccBossEffLightBallShock::ccBossEffLightBallShock(float* pos)
     m_bEnabled = 1;
 }
 
-#pragma inline_depth(6)
 int ccBossEffLightBallShockCreate(float* pos)
 {
     return RegisterBossEff(new ccBossEffLightBallShock(pos));
@@ -7755,7 +7751,6 @@ int ccBossEffFlushCreate(float* pos, float ss, float es)
 {
     return RegisterBossEff(new ccBossEffFlush(pos, ss, es));
 }
-#pragma inline_depth(smart)
 
 ccIBossEff* ccBossEffLaserRainCreate2(float* tpos, float range, float (*posTbl)[4], int tblNum)
 {

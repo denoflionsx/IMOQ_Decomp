@@ -1,6 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\sndlib.cpp"
-// Inlined ccSqPlay must also expand ccPortVolSet
-#pragma inline_depth(4)
 #include "source/evWav1.h"
 #include "source/evWav2.h"
 #include "source/evWav3.h"

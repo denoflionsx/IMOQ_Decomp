@@ -458,7 +458,7 @@ The kernel argument area remains owned by the existing assembly BSS segment.
 
 `mwcc.py` runs the pinned compiler under Wibo. `configure.py`'s `MWCC_UNITS` gives
 the compiler version and flags by directory, then the files that differ;
-game code is MWCC 3.0.1 at `-O2,p -inline auto`.
+game code is MWCC 3.0.1 at `-O2,p -inline auto,level=8`.
 
 PaRappa's `macro.inc`, `labels.inc`, and `gte_macros.inc` are unchanged, with Splat
 macro regeneration disabled. MWCC 3.0.1 rejects GCC's global assembly syntax and
@@ -597,15 +597,13 @@ condition pointer is `cd`, as in retail DWARF. Omitting the fly-font call's
 unit-scale defaults preserves argument evaluation order.
 
 The `sysblt` packet builders compile inside the combined `system` TU at
-optimization level 4. Their inferred `inline_depth(3)` scopes expand both the
-`GetWork` wrapper and its allocator helper; restoring `smart` afterward preserves
-the following system functions. The recovered `ccLoadImageDL` is a 0x90-byte
-DMA/GIF transfer chain. Its front/after insertion helpers follow DMA tag IDs
-when finding the link field, rather than assuming every tag stores it directly.
+optimization level 4 and expand both the `GetWork` wrapper and its allocator
+helper. The recovered `ccLoadImageDL` is a 0x90-byte DMA/GIF transfer chain. Its
+front/after insertion helpers follow DMA tag IDs when finding the link field,
+rather than assuming every tag stores it directly.
 
-Enesub's weapon destructor uses an inferred `inline_depth(4)` scope to expand
-the derived destructor, base destructor, and light removal. Restoring `smart`
-afterward preserves `getNewCell`'s call to `initCell`.
+Enesub's weapon destructor expands the derived destructor, base destructor, and
+light removal.
 The inferred `insertCell` helper groups linking and lifetime interpolation.
 `interpolateCell` caches all four source positions before transforming them; MWCC
 eliminates the fixed-index array and preserves the retail locals and debug locations.
@@ -625,7 +623,7 @@ The hierarchy follows retail's records: `vector` derives privately from `__vecto
 which derives privately from `__vector_pod` and `compile_assert`, and `capacity_` is
 a `compressed_pair` over the empty allocator. The pair takes its size by value, as
 MSL's `call_traits` does; a `const&` parameter stores the literal 0. Its constructor
-nests five deep under a class constructor, hence `inline_depth(5)`.
+nests five deep under a class constructor.
 The list and mode displays use `ccKanji::Disp`'s defaults to preserve literal-copy order.
 
 NameEntry's `FillName`, `SetLayer`, `NameCount`, and `SetRealName` are inferred
@@ -949,15 +947,13 @@ ahead of its `#pragma optimization_level 4`, so they compile at `-O2` (`sysdl.h`
 This preserves alignment NOPs in the layer destructor and packet-group cleanup loops.
 The view destructor is parsed later, at `-O4`, and has different loop alignment.
 
-`-inline auto` does not inline a call inside an auto-inlined body. Like sprite,
-menuwin sets `#pragma inline_depth(4)`: `ccFacePanel`'s constructor expands
-`ccMenuWindow`'s constructor together with its `InitCursol(0)` call, which the
-out-of-line constructor still calls. Libhit sets it so that `_ccHitCheckQM`, inlined into
-`ccModelHitCheckQ` and `ccModelHitCheckQZ`, expands `setNearest`; depth 2 is not enough.
-
-Strdemo's inferred `inline_depth(4)` similarly expands its scene effect-controller
-constructor and nested noise, sampling, shade, and skill-name updates. Without
-that scope, the compiler emits wrapper calls absent from retail.
+The game compiles at inline depth 8 (`-inline auto,level=8`). At the default
+`smart` depth, calls inside auto-inlined bodies stay calls where retail expanded
+them: `ccFacePanel`'s constructor expands `ccMenuWindow`'s constructor together
+with its `InitCursol(0)` call, which the out-of-line constructor still calls;
+`_ccHitCheckQM`, inlined into `ccModelHitCheckQ` and `ccModelHitCheckQZ`, expands
+`setNearest`; strdemo's scene effect-controller constructor expands its noise,
+sampling, shade, and skill-name updates.
 
 At `-O2,p`, labels inside structured loops receive eight-byte alignment
 (`0x49ADC0`). A backward `goto` does not establish the same loop context;
@@ -1009,11 +1005,9 @@ sub-window origin is spelled `BOOK_WIN_X(type) + 28` in `Disp03` and
 `ListY(type)` in `Disp04`. `Disp04`'s five-digit arm keeps a dead store
 (`FAKEMATCH`) for the bare compare.
 
-`source/fractal` sets `#pragma inline_depth(8)`. Retail's `FIREFLY2` destructor
-contains nine copies of its recursive body before the remaining destructor call;
-the default depth produces two. Depth eight matches the reconstructed destructor
-and the other reconstructed functions in the unit without an explicit `inline`
-on its definition.
+Retail's `FIREFLY2` destructor contains nine copies of its recursive body before
+the remaining destructor call, as depth 8 produces (`smart` gives two), without an
+explicit `inline` on its definition.
 
 Initialized function-local `static int` and `static float` variables generate a
 one-byte `init$...` guard, even for constants. Reconstruct the initializer rather
@@ -1152,11 +1146,11 @@ function, and a unit that constructs it refers to the one vtable; without the de
 the unit emits a weak copy with the inline destructor, which the link drops (dungeon and
 `ccDistantLight::CheckRange`).
 
-`ccAnmChunk::ConvLCNum2ALCNum` inlines per-tag conversion helpers two levels deep, so it
-sits under `#pragma inline_depth(4)`. The end-of-animation `frame` is the function's only
-stack value. Retail spills it to the bottom of its 16-byte slot only when it is assigned
-from an inline that returns the copied word (`return *dp++ = Read()`). A direct chained
-assignment spills it to the top of the slot.
+`ccAnmChunk::ConvLCNum2ALCNum` inlines per-tag conversion helpers two levels deep.
+The end-of-animation `frame` is the function's only stack value. Retail spills it
+to the bottom of its 16-byte slot only when it is assigned from an inline that
+returns the copied word (`return *dp++ = Read()`). A direct chained assignment
+spills it to the top of the slot.
 
 `ccStream::InitScene` follows its DWARF scopes. One function-scope `coord` serves both
 clump loops; its live range across the draw-list allocations keeps it in a saved
@@ -4108,10 +4102,6 @@ argument order: `EntryFlash` needs its first `0.0f` and `512.0f` set,
 `SetScaleAnm(0.0f, 4.0f, 15.0f)` its `4.0f` and `15.0f`, and the random-length call
 none.
 
-The eruption, death-effect, and automatic-ring factories use scoped
-`inline_depth(4)` settings to expand their constructors.
-`ccBossEffWaveShockCreate` and `ccBossEffLightBallShockCreate` use depths 5 and 6
-for their nested effect construction.
 `ccEffSamonRing::SetEnyFlg` is an inferred setter; its name is ours. The recovered
 model selector and wave factory share the assembly-owned asset-name pool through
 relocatable literal symbols.
@@ -4119,8 +4109,7 @@ relocatable literal symbols.
 The inferred stream constructors take `const char*` asset names, consistent
 with `GetChunkAdrsF` and their inlined callers. Both laser-rain constructors
 and the final-photon and flush factories then reproduce retail argument setup.
-The adjacent factory region shares the `inline_depth(4)` scope. The transfer
-factory reuses `gp2` for its first and third generators.
+The transfer factory reuses `gp2` for its first and third generators.
 
 The light constructor uses an inferred position-only `ccCoord::SetMatrix_Pos`
 inline; its name is ours. Reflection-laser locals are declared near first use,
@@ -4390,13 +4379,12 @@ are ours; the member order does not matter.
 
 ### Effect element integration
 
-`source/effect2.cpp` links from C++ under `#pragma inline_depth(4)`, which
-lets element constructors expand the `ccDrawElement`, `ccEffectElement` and
-`ccAnimateObject` constructor chain. Arrays on the stack take ascending addresses
-in declaration order; the debug records list a block's locals in reverse and
-flatten nested blocks into the function's block. A mid-function C++ declaration,
-such as `ccThunderFallElement::Main`'s `DAMAGE` pool after its element loop, keeps
-both the retail copy position and the retail stack slot.
+`source/effect2.cpp`'s element constructors expand the `ccDrawElement`,
+`ccEffectElement` and `ccAnimateObject` constructor chain. Arrays on the stack
+take ascending addresses in declaration order; the debug records list a block's
+locals in reverse and flatten nested blocks into the function's block. A
+mid-function C++ declaration, such as `ccThunderFallElement::Main`'s `DAMAGE` pool
+after its element loop, keeps both the retail copy position and the retail stack slot.
 
 `effThunderShock` inlines `effExplode3` and `effSummonRingElement`, and the inlined
 `attrTbl` reuses `effExplode3`'s initializer pool. The two functions convert
@@ -4998,7 +4986,7 @@ low-numbered result node and gives retail's `i`/`ch`/`eos` coloring; party, save
 menu and AI stores go through small setters as their matched callers do. Retail
 records no `m0`-`m2` in cases 8 and 9, and its stack homes follow inline creation
 order, so their displays are inlines (`ShowInfo8`, and `ShowInfo9` one level deeper
-through a labeled `FAKEMATCH` wrapper) under `inline_depth(4)`. The ten flashes call
+through a labeled `FAKEMATCH` wrapper). The ten flashes call
 `EntryFlash` with its default rectangle, and message
 changes go through an inferred `ChangeMessage` forwarder. Case 9's frame call loads
 `x`, `w`, `cx`, `sx` first, as its list states.

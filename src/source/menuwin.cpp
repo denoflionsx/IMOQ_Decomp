@@ -8,8 +8,6 @@
 #include "system/system.h"
 #include "source/sndlib.h"
 
-#pragma inline_depth(4)
-
 #include "stdlib.h"
 #include "source/mother.h"
 

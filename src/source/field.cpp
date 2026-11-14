@@ -119,7 +119,6 @@ void FIELD::MakeField(int type)
     }
 }
 
-#pragma inline_depth(4)
 static inline void SetMeshVertex(FIELD* field, ccModelDmaVertex* v, ccModelDmaColor* c, float scale, int x, int y, float& max, float& min)
 {
     float h;
@@ -173,7 +172,6 @@ void FIELD::SetSmallMESH(int x, int y, ccModel* model)
     colorData = mat->colorData;
     SetMeshHeight(this, model, vertexData, colorData, x, y);
 }
-#pragma inline_depth(smart)
 
 // Intentional null store; keep the asm block as is
 void FIELD::SetObjectPosition2(unsigned int x, unsigned int y, int w, int h, ccClump* clump, int flatflag, float z)

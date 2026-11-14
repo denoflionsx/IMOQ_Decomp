@@ -10,8 +10,6 @@
 #include "source/player.h"
 #include "source/world_man.h"
 
-#pragma inline_depth(8)
-
 void NSPLINE::PreCalc()
 {
     int i;

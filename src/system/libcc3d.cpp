@@ -1,8 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\libcc3d.cpp"
 #define LIBCC3D_IMPL
 
-// Static initializer inlines three constructor levels
-#pragma inline_depth(3)
 #include "include_asm.h"
 #include "cchalt.h"
 #include "libvu0.h"

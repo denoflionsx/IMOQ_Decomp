@@ -30,7 +30,7 @@ PATCHER = 'tools/buildtools/elf_patcher.py'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -enum min -str readonly -Iinclude -Isrc'
 # Settings by source directory: "dir/" covers its units; a unit key overrides.
 # MWCC: game code is 3.0.1; runtime and MSL are 3.0. Retail has no debug records for the runtime or dtmenu.
-MWCC_DEFAULT = dict(version='3.0.1', flags='-O2,p -inline auto', prefix=True)
+MWCC_DEFAULT = dict(version='3.0.1', flags='-O2,p -inline auto,level=8', prefix=True)
 # Retail compiled the game against a precompiled header: the inline functions of the engine's headers have
 # code but no debug records, and every unit's compiler names start past the header's.
 PREFIX = 'include/prefix.pch'
@@ -41,8 +41,8 @@ MWCC_UNITS = {
     'mw/': dict(version='3.0', prefix=False, flags='-O3,p -inline on,deferred -sdatathreshold 0 -RTTI on -pragma "tailcall off" -sym off'),
     'mw/gcc_wrapper': dict(flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
     'msl/': dict(version='3.0', prefix=False, flags='-O4,p -inline auto,deferred -RTTI on'),
-    'source/dtmenu': dict(flags='-O2,p -inline auto -sym off'),
-    'source/mwUtils_PS2': dict(flags='-O2,p -inline auto -lang c++'),
+    'source/dtmenu': dict(flags='-O2,p -inline auto,level=8 -sym off'),
+    'source/mwUtils_PS2': dict(flags='-O2,p -inline auto,level=8 -lang c++'),
     # LIBCC3D_IMPL gives libcc3d another ccCam than the precompiled header holds.
     'system/libcc3d': dict(prefix=False),
 }

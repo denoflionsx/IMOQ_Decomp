@@ -977,7 +977,6 @@ static inline void ConvALCNum_Material(ccStreamReader* readPtr, unsigned char*& 
     }
 }
 
-#pragma inline_depth(4)
 // Local chunk numbers become animation slots; builds keyed controllers
 void ccAnmChunk::ConvLCNum2ALCNum(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned short version)
 {
@@ -1059,7 +1058,7 @@ void ccAnmChunk::ConvLCNum2ALCNum(ccStreamReader* readPtr, unsigned char*& dataP
         }
     } while (frame < 0xFFFFFF00);
 }
-#pragma inline_depth(smart)
+
 #include "system/anmctrl.cpp"
 
 static ccAnmIndexCntTbl ALCNumTbl[1024];

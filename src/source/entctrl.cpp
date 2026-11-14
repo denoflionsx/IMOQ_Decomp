@@ -384,8 +384,6 @@ inline void ccRegisterDrain(int did)
     ccRegisterDrainTbl[ccRegisterDrainNum++] = did;
 }
 
-#pragma push
-#pragma inline_depth(4)
 void ccRegisterEnemyOne(int lid)
 {
     int mid;
@@ -405,10 +403,7 @@ void ccRegisterEnemyOne(int lid)
 
     ccRegisterDrain(did);
 }
-#pragma pop
 
-#pragma push
-#pragma inline_depth(4)
 void ccRegisterEnemyList(int lsv, int ltp, int lrk)
 {
     int i;
@@ -432,7 +427,7 @@ void ccRegisterEnemyList(int lsv, int ltp, int lrk)
         }
     }
 }
-#pragma pop
+
 int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
 {
     int i;
@@ -1719,8 +1714,6 @@ inline void ccDeleteFieldGimmick(ccEntryCtrl* entc)
     }
 }
 
-#pragma push
-#pragma inline_depth(4)
 void ccThEntryCtrlDelete(void* t)
 {
     ccEntryCtrl* entc;
@@ -1753,7 +1746,6 @@ void ccThEntryCtrlDelete(void* t)
         delete entc;
     }
 }
-#pragma pop
 
 inline int ccLayerDrawable(ccLayer* layer)
 {
@@ -1788,8 +1780,6 @@ static inline void DrainChangeCLUT(ccEntry* ent, ccClump* clump)
     }
 }
 
-#pragma push
-#pragma inline_depth(4)
 // Data-drain cutscene display thread
 void ccThDrainEnemy(void* data)
 {
@@ -1910,7 +1900,7 @@ end:
         tsm->Breath(1);
     }
 }
-#pragma pop
+
 void ccThDrainEnemyDelete(void* t)
 {
     ccDispDrainEnemy* wk;

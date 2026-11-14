@@ -21,7 +21,6 @@
 extern const ulong alphaBlendTbl[];
 
 #pragma optimization_level 4
-#pragma inline_depth(4)
 
 // Unused; retail's link dropped them
 int __monum;

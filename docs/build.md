@@ -43,7 +43,7 @@ few files that differ (`MWCC_UNITS`, `GCC_UNITS`):
 
 | Directory | Compiler | Flags |
 | --- | --- | --- |
-| `src/source`, `src/system` | MWCC 3.0.1 | `-O2,p -inline auto -prefix build/prefix.mch` |
+| `src/source`, `src/system` | MWCC 3.0.1 | `-O2,p -inline auto,level=8 -prefix build/prefix.mch` |
 | `src/mw` | MWCC 3.0 | `-O3,p -inline on,deferred -sdatathreshold 0 -RTTI on -pragma "tailcall off" -sym off` |
 | `src/msl` | MWCC 3.0 | `-O4,p -inline auto,deferred -RTTI on` |
 | `src/sdk/<Sony library>` | GCC 2.9-ee-991111-01 and assembler (DTL-S13010) | `-O2 -G0` |
@@ -56,8 +56,7 @@ now, and the modern build includes the same file as text.
 
 Game units that optimize differently say so after their includes:
 `#pragma optimization_level 4` in `libcc3d`, `libccs`, `libccs2`, `shadow` and
-`water`, `#pragma inline_depth(8)` in `fractal`. What their headers define ahead
-of the pragma compiles at the project's level.
+`water`. What their headers define ahead of the pragma compiles at the project's level.
 
 Original assembly sources, `src/**/*.S`, use the `gas` segment type from
 `tools/splat_ext/`. The `GAS_VERSION` toolchain preprocesses them in assembler

@@ -1,6 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\effect2.cpp"
-#pragma inline_depth(4)
-
 #include "source/effect2.h"
 #include "source/particle.h"
 #include "source/sndlib.h"

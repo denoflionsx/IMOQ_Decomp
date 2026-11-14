@@ -61,7 +61,6 @@ static const unsigned short shakeCycleTbl[3] = { 8, 6, 4 };
 CAMERA* cameraList[4] = { &tcam, &tcam, &bcam, &ecam };
 
 #pragma opt_propagation off
-#pragma inline_depth(10)
 void ccThCamera(void* data)
 {
     int i;
@@ -95,7 +94,6 @@ void ccThCamera(void* data)
         cameraMain();
     }
 }
-#pragma inline_depth(reset)
 #pragma opt_propagation reset
 
 void ccThCameraDelete(void*)

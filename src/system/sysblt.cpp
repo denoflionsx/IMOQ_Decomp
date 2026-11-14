@@ -46,7 +46,6 @@ void ccBltData::MakePacketLoadDataSub(ccLayer* layer, int num, _sceDmaTag* tag)
     }
 }
 
-#pragma inline_depth(3)
 void ccBltData::MakePacketLoadDataSub(ccLayer* layer, sceDmaTag* tag)
 {
     ccLoadImageDL* dl;
@@ -91,7 +90,6 @@ void ccBltData::MakePacketLoadDataSub(ccLayer* layer, sceDmaTag* tag)
     }
 }
 
-#pragma inline_depth(smart)
 void ccBltData::LoadData()
 {
     sceGsLoadImage gsLdImage;
@@ -152,7 +150,6 @@ void ccBltGrp::AddBltInfo(ccBltData* blt)
     blt->next = 0;
 }
 
-#pragma inline_depth(3)
 void ccBltGrp::AddLoadImageDL(ccLayer* layer)
 {
     ccBltData* blt;
@@ -195,4 +192,3 @@ void ccBltGrp::AddLoadImageDL(ccLayer* layer)
         }
     }
 }
-#pragma inline_depth(smart)

@@ -216,9 +216,6 @@ static void VSyncCallBack()
     ExitHandler();
 }
 
-// Inlines the menu-item constructor chain
-#pragma inline_depth(4)
-
 void InitCCSys()
 {
     unsigned int* data;

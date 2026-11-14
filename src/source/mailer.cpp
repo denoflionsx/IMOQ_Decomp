@@ -1,7 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\mailer.cpp"
 #include "include_asm.h"
-// Vector constructors nest five deep
-#pragma inline_depth(5)
 #include "msl_vector.h"
 #include "string.h"
 #include "stdio.h"

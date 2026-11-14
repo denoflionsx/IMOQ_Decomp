@@ -6,9 +6,6 @@
 #include "system/libhit.h"
 #include "system/system.h"
 
-// Expands setNearest inside _ccHitCheckQM
-#pragma inline_depth(4)
-
 class HIT_LINE {
 public:
     /* 0x00 */ unsigned int mask;

@@ -1380,8 +1380,7 @@ void BOOK::GetBook08Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         }
     }
 }
-// GetBook05Item and its helpers inline three deep
-#pragma inline_depth(4)
+
 // Awards every reward step value has reached
 void BOOK::GetBookItem(BOOKITEM* itemtbl, int value, int type, int sel)
 {
@@ -1424,7 +1423,7 @@ void BOOK::GetBookItem(BOOKITEM* itemtbl, int value, int type, int sel)
         itemtbl++;
     }
 }
-#pragma inline_depth(smart)
+
 BOOKITEM Book10Item[22] = {
     { 10, 1, 0 },
     { 20, 1, 1 },
@@ -2750,9 +2749,6 @@ static inline int ListY(int type)
     return BookOfs[type * 3] + 50;
 }
 
-// For TradeComplete, which inlines CharComplete
-#pragma inline_depth(4)
-
 ccMsgData BookHelp30 = { 0x100, 0 };
 
 // Ryu Book III: characters, trade counts; sub-window lists items
@@ -2990,7 +2986,7 @@ void BOOK::Disp03()
         button->DispButton(0);
     }
 }
-#pragma inline_depth(smart)
+
 static inline int CountEnemy(ENEMYINFO* data)
 {
     int i;

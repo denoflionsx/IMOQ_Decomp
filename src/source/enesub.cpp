@@ -1878,7 +1878,6 @@ ccEnemyWeapon::ccEnemyWeapon(ccEnemyWpInfo* wi, ccEntryObj* op)
     wpRadiate = new ccEnemyWeaponRad(wpRadInfo, 0);
 }
 
-#pragma inline_depth(4)
 ccEnemyWeapon::~ccEnemyWeapon()
 {
     info = 0;
@@ -1897,7 +1896,6 @@ ccEnemyWeapon::~ccEnemyWeapon()
         wpRadiate = 0;
     }
 }
-#pragma inline_depth(smart)
 
 void ccEnemyWeapon::init(int stype)
 {

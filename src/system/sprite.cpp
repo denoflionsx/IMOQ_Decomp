@@ -16,8 +16,6 @@
 
 extern const ulong alphaBlendTbl[];
 
-#pragma inline_depth(4)
-
 class ccChunkIndex;
 class ccBltGrpChunk;
 

@@ -2392,7 +2392,6 @@ static inline void Wrap9(ccEvMsgData* sm, ccLayer*& msgLayer, int grp, ccEvMessa
     ShowInfo9(sm, msgLayer, grp, eos, i);
 }
 
-#pragma inline_depth(4)
 int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 {
     int i;
@@ -6119,7 +6118,6 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
     status = 0;
     return 0;
 }
-#pragma inline_depth(smart)
 
 void ccEvent::MenuBan()
 {

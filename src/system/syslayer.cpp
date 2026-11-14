@@ -410,7 +410,6 @@ void ccBufferReverce::Init()
 {
 }
 
-#pragma inline_depth(3)
 void ccBufferReverce::MakePacket()
 {
     struct packet_g0 {
@@ -468,7 +467,6 @@ void ccBufferReverce::MakePacket()
         AddPacketFront(&layer->packetCtrl, &pk->dtag0, &pk->dtag0);
     }
 }
-#pragma inline_depth(smart)
 
 ccBufferSampling::ccBufferSampling()
 {
@@ -587,7 +585,6 @@ static void iFuncBuffSampling1(bsPacket1* pk1)
     *(ulong*)&pk1->bs2.frame1 = (tbp >> 5) | 0x80000;
 }
 
-#pragma inline_depth(3)
 void ccBufferSampling::MakePacket(ccLayer* layer)
 {
     struct S {
@@ -862,7 +859,6 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
         }
     }
 }
-#pragma inline_depth(smart)
 
 #pragma dont_inline on
 void ccDLSortNode::StoreDLNode(ccDrawPacketCtrl* packetCtrl)

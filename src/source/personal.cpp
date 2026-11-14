@@ -5,9 +5,6 @@
 #include "source/useitem.h"
 #include "source/vector.h"
 
-// Auto-inlined wrappers also inline their helpers
-#pragma inline_depth(4)
-
 #include "source/personal.h"
 #include "source/boss.h"
 #include "source/calc.h"
