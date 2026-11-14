@@ -1944,13 +1944,13 @@ int ccAI::ManualControl()
 void ccAI::SetDircZ(unsigned short dd)
 {
     ccChar* p;
-    sceVu0FVECTOR d;
+    sceVu0FVECTOR dirc;
 
     p = bodyPtr;
-    sceVu0CopyVector(d, p->dirc);
+    sceVu0CopyVector(dirc, p->dirc);
     gDeg = dd;
-    d[2] = DEG2RAD(dd);
-    sceVu0CopyVector(p->dirc, d);
+    dirc[2] = DEG2RAD(dd);
+    sceVu0CopyVector(p->dirc, dirc);
 }
 
 unsigned short fpAngleOffset[4] = { 0x0000, 0x5000, 0xB000, 0x8000 };

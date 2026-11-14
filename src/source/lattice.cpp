@@ -205,7 +205,7 @@ void ccLattice::SendPacket()
         pack[5].ul64[1] = latticeGIFtag3[1];
         pack[5].ui32[0] |= num;
         sortZ /= 2.0f * num;
-        alp = ccLayer::active;
+        alp = ccLayer::GetActive();
         worldman->SetActiveLayer(3);
         AddSort(sortZ, pack);
         ccLayer::active = alp;
@@ -270,7 +270,7 @@ void ccLattice::Disp()
             packetTop = (ccQW*)ccMalloc(packetSize * 32);
         }
 
-        alp = ccLayer::active;
+        alp = ccLayer::GetActive();
         worldman->SetActiveLayer(3);
         y1 = 0;
         MakePacket(head, y1, y1 + 1, 1);

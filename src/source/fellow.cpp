@@ -358,9 +358,9 @@ void ccFellow::Main()
 
 void ccFellow::Move()
 {
-    float spd;
-    float d;
-    float rate;
+    float ff;
+    float sp;
+    float pow;
 
     ccTransPosW2P(posP, pos);
     if (condition.dead == 2 || condition.dead == 3) {
@@ -372,23 +372,23 @@ void ccFellow::Move()
             ccSkillRequest(this, 0, 0);
         }
 
-        rate = 1.0f;
+        pow = 1.0f;
     }
     else {
-        rate = 0.0f;
+        pow = 0.0f;
     }
 
-    d = dirc[2];
+    ff = dirc[2];
     if (runFlag == 0) {
-        spd = 3.0f;
+        sp = 3.0f;
     }
     else {
-        spd = speed;
+        sp = speed;
     }
 
-    movePos[0] = rate * speedRate * (condition.speedValue * spd * sinf(d));
-    movePos[1] = rate * speedRate * (condition.speedValue * -spd * cosf(d));
-    nowSpeed = condition.speedValue * spd * (rate * speedRate);
+    movePos[0] = pow * speedRate * (condition.speedValue * sp * sinf(ff));
+    movePos[1] = pow * speedRate * (condition.speedValue * -sp * cosf(ff));
+    nowSpeed = condition.speedValue * sp * (pow * speedRate);
 }
 
 static inline short MaxSPOf(ccChar* character)
@@ -628,7 +628,7 @@ react:
 void ccFellow::Action()
 {
     float rate;
-    float rate2;
+    float t;
     float alpha;
     float d;
     bool hit;
@@ -1013,15 +1013,15 @@ void ccFellow::Action()
     // Dead 5: revival fade-in
     if (condition.dead == 5) {
         if (cnt < 18) {
-            rate2 = 0.0f;
+            t = 0.0f;
             cnt++;
         }
         else if (cnt < 78) {
-            rate2 = cnt / 78.0f;
+            t = cnt / 78.0f;
             cnt++;
         }
         else if (cnt >= 78) {
-            rate2 = 1.0f;
+            t = 1.0f;
             restraintSW = 0;
             cnt = 0;
             ghostFlag = 0;
@@ -1029,7 +1029,7 @@ void ccFellow::Action()
             ClearArmsEffect();
         }
 
-        cloak = rate2;
+        cloak = t;
     }
 
     // Stand, walk, run switching
@@ -1130,18 +1130,18 @@ void ccFellow::Action()
     }
     case 13: {
         int start;
-        int fadeStart;
+        int startTime;
         int fadeEnd;
 
         alpha = 0.0f;
         if (worldman->warpFlag) {
             start = 0;
-            fadeStart = 20;
+            startTime = 20;
             fadeEnd = 40;
         }
         else {
             start = 30;
-            fadeStart = 50;
+            startTime = 50;
             fadeEnd = 70;
         }
 
@@ -1162,8 +1162,8 @@ void ccFellow::Action()
                 alpha = 1.0f;
             }
         }
-        else if (actCnt > fadeStart) {
-            alpha = (float)(actCnt - fadeStart) / (float)(fadeEnd - fadeStart);
+        else if (actCnt > startTime) {
+            alpha = (float)(actCnt - startTime) / (float)(fadeEnd - startTime);
             if (alpha > 1.0f) {
                 alpha = 1.0f;
             }
@@ -1173,7 +1173,7 @@ void ccFellow::Action()
             }
         }
 
-        if (actCnt < fadeStart) {
+        if (actCnt < startTime) {
             cloak = 0.0f;
         }
         else {
@@ -1288,35 +1288,35 @@ int ccFellow::UseSkill(int sid, ccChar* tp)
 // Normal attack, or an AI-chosen skill or item
 int ccFellow::Attack(ccChar* tp, int)
 {
-    int sid;
-    int item;
-    float d;
+    int result;
+    int itemUse;
+    float dist;
     bool hit;
 
-    sid = 1;
-    item = 0;
+    result = 1;
+    itemUse = 0;
     if (skillID > 1) {
         return 1;
     }
 
     if ((ai->firstTime || !(cycle % 180)) && !condition.confusion && !condition.charm && (CheckAction(6) || CheckAction(7))
         && (ai->CheckSkillMask() & 3)) {
-        sid = ai->SelectAttackSkill(tp);
-        if (sid < 0) {
-            sid = 1;
+        result = ai->SelectAttackSkill(tp);
+        if (result < 0) {
+            result = 1;
         }
         else {
-            if (sid == 2) {
-                item = 1;
+            if (result == 2) {
+                itemUse = 1;
             }
 
-            sid = SelectAttackSkillResult;
+            result = SelectAttackSkillResult;
         }
     }
 
     targetChar = tp;
-    d = DistanceToTarget(targetChar);
-    if (sid == 1) {
+    dist = DistanceToTarget(targetChar);
+    if (result == 1) {
         if (!CheckAction(3)) {
             return 0;
         }
@@ -1334,18 +1334,18 @@ int ccFellow::Attack(ccChar* tp, int)
         }
 
         if (moveFlag) {
-            if (!(d - nowSpeed < 30.0f)) {
+            if (!(dist - nowSpeed < 30.0f)) {
                 return -1;
             }
         }
         else {
             ccAI* a = ai;
 
-            if (-1.0f == d) {
+            if (-1.0f == dist) {
                 hit = a->distTg <= a->param->armsRange;
             }
             else {
-                hit = d <= a->param->armsRange;
+                hit = dist <= a->param->armsRange;
             }
 
             if (hit == 0) {
@@ -1353,12 +1353,12 @@ int ccFellow::Attack(ccChar* tp, int)
             }
         }
     }
-    else if (item) {
+    else if (itemUse) {
         if (!CheckAction(7)) {
             return 0;
         }
 
-        if (!ccSkillRangeCheck(ccGetItemParam(sid)->skillID, d)) {
+        if (!ccSkillRangeCheck(ccGetItemParam(result)->skillID, dist)) {
             return -1;
         }
 
@@ -1366,7 +1366,7 @@ int ccFellow::Attack(ccChar* tp, int)
             return 0;
         }
 
-        if (ai->UseItem(sid, tp) == 1 && ai->firstTime) {
+        if (ai->UseItem(result, tp) == 1 && ai->firstTime) {
             ai->firstTime = 0;
         }
 
@@ -1377,7 +1377,7 @@ int ccFellow::Attack(ccChar* tp, int)
             return 0;
         }
 
-        if (!ccSkillRangeCheck(sid, d)) {
+        if (!ccSkillRangeCheck(result, dist)) {
             return -1;
         }
 
@@ -1390,16 +1390,16 @@ int ccFellow::Attack(ccChar* tp, int)
         }
     }
 
-    ccSkillRequest(this, targetChar, sid);
+    ccSkillRequest(this, targetChar, result);
 counted:
     ai->atkTargetCnt++;
-    if (item) {
-        ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, targetChar, ccGetItemParam(sid)->skillID), targetChar);
+    if (itemUse) {
+        ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, targetChar, ccGetItemParam(result)->skillID), targetChar);
     }
-    else if (sid != 1) {
+    else if (result != 1) {
         ccChar* tg = targetChar;
 
-        ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, tg, sid), tg);
+        ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, tg, result), tg);
     }
 
     return 1;

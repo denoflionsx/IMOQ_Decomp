@@ -1201,7 +1201,7 @@ void ccBoss06::OnThinkCharm()
 
 void ccBoss06::OnThinkEyeLaser()
 {
-    float eye[2][4];
+    float eyePos[2][4];
     float tpos[4];
     ccCoord* r;
     ccCoord* l;
@@ -1212,10 +1212,10 @@ void ccBoss06::OnThinkEyeLaser()
         sceVu0CopyVector(tpos, targetPos);
         r = (ccCoord*)anm->GetSubstAdrsF("OBJ_dummy_r_eye", 0);
         l = (ccCoord*)anm->GetSubstAdrsF("OBJ_dummy_l_eye", 0);
-        r->GetWorldPos(eye[0]);
-        l->GetWorldPos(eye[1]);
-        id = ccBossEffLaserShotCreate(eye[0], tpos, 100.0f);
-        ccBossEffLaserShotCreate(eye[1], tpos, 100.0f);
+        r->GetWorldPos(eyePos[0]);
+        l->GetWorldPos(eyePos[1]);
+        id = ccBossEffLaserShotCreate(eyePos[0], tpos, 100.0f);
+        ccBossEffLaserShotCreate(eyePos[1], tpos, 100.0f);
         m_effLaser = ccGetBossEffAdrs(id);
         actProccess++;
         break;
@@ -1376,7 +1376,7 @@ void ccBoss06::OnThinkMagic()
     float d[4];
     float offset[4];
     int wt;
-    float h;
+    float height;
 
     cnt = actCount++;
     switch (actProccess) {
@@ -1392,9 +1392,9 @@ void ccBoss06::OnThinkMagic()
         m_stageEff = BeginStageEffect(0x64000000, 15, 15, 3000);
         LockPlayer(1);
         EraseCmndTarget();
-        h = 200.0f;
+        height = 200.0f;
         sceVu0CopyVector(vp, targetPos);
-        vp[2] = h;
+        vp[2] = height;
         ClearVector(d);
         d[2] = targetDirc;
         ClearVector(offset);

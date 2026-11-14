@@ -464,16 +464,16 @@ ccBoss03::~ccBoss03()
 
 void ccBoss03::CalcCamera()
 {
-    sceVu0FVECTOR v;
+    sceVu0FVECTOR vecPos;
     sceVu0FMATRIX m;
-    sceVu0FVECTOR neg;
+    sceVu0FVECTOR vec;
     sceVu0FVECTOR view;
-    sceVu0FVECTOR p;
-    sceVu0FVECTOR view2;
-    sceVu0FVECTOR off;
+    sceVu0FVECTOR cp;
+    sceVu0FVECTOR cv;
+    sceVu0FVECTOR offset;
     sceVu0FMATRIX m2;
     sceVu0FVECTOR view3;
-    sceVu0FVECTOR view4;
+    sceVu0FVECTOR vt;
     float rot;
 
     if (m_camID != 3) {
@@ -491,50 +491,50 @@ void ccBoss03::CalcCamera()
             rot += 6.2831855f;
         }
 
-        neg[0] = -pos[0];
-        neg[1] = -pos[1];
-        neg[2] = -pos[2];
-        neg[3] = 1.0f;
+        vec[0] = -pos[0];
+        vec[1] = -pos[1];
+        vec[2] = -pos[2];
+        vec[3] = 1.0f;
         sceVu0UnitMatrix(m);
-        sceVu0TransMatrix(m, m, neg);
+        sceVu0TransMatrix(m, m, vec);
         sceVu0RotMatrixY(m, m, 0.2617994f);
         sceVu0RotMatrixZ(m, m, rot);
         sceVu0TransMatrix(m, m, pos);
-        sceVu0CopyVector(v, pos);
+        sceVu0CopyVector(vecPos, pos);
         sceVu0CopyVector(view, pos);
-        v[0] += 1.0f;
-        v[1] += 1.0f;
-        v[2] += 1500.0f;
-        sceVu0ApplyMatrix(v, m, v);
-        cameraSetPos(v, 3);
+        vecPos[0] += 1.0f;
+        vecPos[1] += 1.0f;
+        vecPos[2] += 1500.0f;
+        sceVu0ApplyMatrix(vecPos, m, vecPos);
+        cameraSetPos(vecPos, 3);
         cameraSetView(view, 3);
         break;
     case 28:
-        ZERO_VECTOR(off);
+        ZERO_VECTOR(offset);
         sceVu0UnitMatrix(m2);
-        off[0] = 2000.0f;
+        offset[0] = 2000.0f;
         sceVu0RotMatrixZ(m2, m2, -1.5707964f);
         sceVu0RotMatrixZ(m2, m2, targetDirc);
-        sceVu0ApplyMatrix(off, m2, off);
-        sceVu0AddVector(p, pos, off);
-        p[2] = 100.0f;
-        sceVu0CopyVector(view2, pos);
-        cameraSetPos(p, 3);
-        cameraSetView(view2, 3);
+        sceVu0ApplyMatrix(offset, m2, offset);
+        sceVu0AddVector(cp, pos, offset);
+        cp[2] = 100.0f;
+        sceVu0CopyVector(cv, pos);
+        cameraSetPos(cp, 3);
+        cameraSetView(cv, 3);
         break;
     case 25:
         if (actProccess == 0) {
             dirc[2] = centerDirc;
             sceVu0UnitMatrix(m2);
             sceVu0RotMatrixZ(m2, m2, dirc[2]);
-            sceVu0CopyVector(v, pos);
-            v[0] += 0.1f;
-            v[1] -= 1000.0f;
-            v[2] = 50.0f;
-            sceVu0SubVector(v, v, pos);
-            sceVu0ApplyMatrix(v, m2, v);
-            sceVu0AddVector(v, v, pos);
-            cameraSetPos(v, 3);
+            sceVu0CopyVector(vecPos, pos);
+            vecPos[0] += 0.1f;
+            vecPos[1] -= 1000.0f;
+            vecPos[2] = 50.0f;
+            sceVu0SubVector(vecPos, vecPos, pos);
+            sceVu0ApplyMatrix(vecPos, m2, vecPos);
+            sceVu0AddVector(vecPos, vecPos, pos);
+            cameraSetPos(vecPos, 3);
             cameraSetView(pos, 3);
         }
         else if (actProccess == 2) {
@@ -543,21 +543,21 @@ void ccBoss03::CalcCamera()
             }
             else if (anm->frameNow == 135) {
                 sceVu0CopyVector(m_vecPrevLaser, pos);
-                sceVu0CopyVector(v, cmndPcRoot->pos);
-                pos[0] = v[0];
-                pos[1] = v[1];
+                sceVu0CopyVector(vecPos, cmndPcRoot->pos);
+                pos[0] = vecPos[0];
+                pos[1] = vecPos[1];
                 ccSetDirc(&dirc[2], centerDirc, 0x100);
                 m_camID = 3;
                 sceVu0UnitMatrix(m2);
                 sceVu0RotMatrixZ(m2, m2, dirc[2]);
-                sceVu0CopyVector(v, pos);
-                v[0] += 0.1f;
-                v[1] -= 1000.0f;
-                v[2] = 50.0f;
-                sceVu0SubVector(v, v, pos);
-                sceVu0ApplyMatrix(v, m2, v);
-                sceVu0AddVector(v, v, pos);
-                cameraSetPos(v, 3);
+                sceVu0CopyVector(vecPos, pos);
+                vecPos[0] += 0.1f;
+                vecPos[1] -= 1000.0f;
+                vecPos[2] = 50.0f;
+                sceVu0SubVector(vecPos, vecPos, pos);
+                sceVu0ApplyMatrix(vecPos, m2, vecPos);
+                sceVu0AddVector(vecPos, vecPos, pos);
+                cameraSetPos(vecPos, 3);
                 sceVu0CopyVector(view3, pos);
                 view3[2] = 10.0f;
                 cameraSetView(view3, 3);
@@ -579,10 +579,10 @@ void ccBoss03::CalcCamera()
                     r -= 6.2831855f;
                 }
 
-                sceVu0CopyVector(view4, pos);
-                view4[2] = 10.0f;
-                view4[2] += 100.0f * sinf(r);
-                cameraSetView(view4, 3);
+                sceVu0CopyVector(vt, pos);
+                vt[2] = 10.0f;
+                vt[2] += 100.0f * sinf(r);
+                cameraSetView(vt, 3);
             }
         }
         break;
@@ -704,8 +704,8 @@ inline void SetPPCount(ccBossParam* p, short n)
 
 void ccBoss03::Affect()
 {
-    signed short hp;
     signed short mhp;
+    signed short hp;
     signed short p0;
 
     mhp = GetMaxHP();
@@ -874,19 +874,19 @@ void ccBoss03::Slave()
 int ccBoss03::ExecPatternIndex(int* tbl, int _index)
 {
     int index;
-    int pattern;
+    int action;
+    ccChar* target;
     int id;
-    ccChar* cp;
 
     index = _index;
-    pattern = tbl[index++];
-    if (pattern == -1) {
+    action = tbl[index++];
+    if (action == -1) {
         _index = index = 1;
-        pattern = tbl[0];
+        action = tbl[0];
     }
 
-    patNum = pattern;
-    switch (pattern) {
+    patNum = action;
+    switch (action) {
     case 2: {
         int st = tbl[index++];
 
@@ -906,7 +906,7 @@ int ccBoss03::ExecPatternIndex(int* tbl, int _index)
     case 9:
     case 11:
     case 10:
-        if (pattern == 9 || pattern == 10) {
+        if (action == 9 || action == 10) {
 #pragma stale_hascall(1)
             targetChar = SelectTarget(patTbl[index++], 999999.0f);
         }
@@ -920,25 +920,25 @@ int ccBoss03::ExecPatternIndex(int* tbl, int _index)
         }
 
         CalcTargetInfo();
-        if (pattern == 10) {
+        if (action == 10) {
             int s[3] = { 0x9D, 0x9E, 0xA0 };
 
             id = s[abs(ccRand() % 3)];
-            cp = this;
+            target = this;
         }
         else {
             id = patTbl[index++];
 
             // Both arms equal
-            if (pattern == 9) {
-                cp = this;
+            if (action == 9) {
+                target = this;
             }
             else {
-                cp = this;
+                target = this;
             }
         }
 
-        ccItemSkillCompel(cp, targetChar, id, 1);
+        ccItemSkillCompel(target, targetChar, id, 1);
         ExecPattern(2, -2, 0, 0);
         break;
     default:
@@ -1047,9 +1047,9 @@ void ccBoss03::SetupLeafObjPtr()
 // Leaf names end in "af" or two digits; returns the leaf's slot
 int ccBoss03::_GetLeafIndex(ccSubstSearchTbl* tbl)
 {
-    int len;
-    char* p;
     char* name;
+    char* c;
+    int len;
     ccChunkIndex* index;
 
     switch (tbl->ccstag) {
@@ -1086,52 +1086,52 @@ int ccBoss03::_GetLeafIndex(ccSubstSearchTbl* tbl)
         return -1;
     }
 
-    p = name + (len - 2);
-    if (p[0] == 'a' && p[1] == 'f') {
+    c = name + (len - 2);
+    if (c[0] == 'a' && c[1] == 'f') {
         return 0;
     }
 
-    if (p[0] == '0' && p[1] == '1') {
+    if (c[0] == '0' && c[1] == '1') {
         return 1;
     }
 
-    if (p[0] == '0' && p[1] == '2') {
+    if (c[0] == '0' && c[1] == '2') {
         return 2;
     }
 
-    if (p[0] == '0' && p[1] == '3') {
+    if (c[0] == '0' && c[1] == '3') {
         return 3;
     }
 
-    if (p[0] == '0' && p[1] == '4') {
+    if (c[0] == '0' && c[1] == '4') {
         return 4;
     }
 
-    if (p[0] == '0' && p[1] == '5') {
+    if (c[0] == '0' && c[1] == '5') {
         return 5;
     }
 
-    if (p[0] == '0' && p[1] == '6') {
+    if (c[0] == '0' && c[1] == '6') {
         return 6;
     }
 
-    if (p[0] == '0' && p[1] == '7') {
+    if (c[0] == '0' && c[1] == '7') {
         return 7;
     }
 
-    if (p[0] == '0' && p[1] == '8') {
+    if (c[0] == '0' && c[1] == '8') {
         return 8;
     }
 
-    if (p[0] == '0' && p[1] == '9') {
+    if (c[0] == '0' && c[1] == '9') {
         return 9;
     }
 
-    if (p[0] == '1' && p[1] == '0') {
+    if (c[0] == '1' && c[1] == '0') {
         return 10;
     }
 
-    if (p[0] == '1' && p[1] == '1') {
+    if (c[0] == '1' && c[1] == '1') {
         return 11;
     }
 
@@ -1154,12 +1154,12 @@ void ccBoss03::OnFireEnd()
     m_bExplosion = 0;
     ChangeAction(28, 3, 4);
     {
-        ccSkillParam sp;
+        ccSkillParam newParam;
 
-        sp = *ccGetBossSkillParam(10);
+        newParam = *ccGetBossSkillParam(10);
 
-        sp.atk = m_explodeLeafNum * 300 / 7;
-        ccBossSkillDamage(this, targetPos, &sp);
+        newParam.atk = m_explodeLeafNum * 300 / 7;
+        ccBossSkillDamage(this, targetPos, &newParam);
     }
 
     bossBlur->SetAbgr(0x48808080);
@@ -1189,13 +1189,13 @@ void ccBoss03::PreDrawAnm()
 
             if (frame >= 100) {
                 int i;
-                int n = (frame - 100) / 15 * 2;
+                int cnt = (frame - 100) / 15 * 2;
 
-                if (n > 11) {
-                    n = 11;
+                if (cnt > 11) {
+                    cnt = 11;
                 }
 
-                for (i = 0; i < n + 1; i++) {
+                for (i = 0; i < cnt + 1; i++) {
                     shock->SetDirc(dirc);
                     shock->Draw();
                     shock++;
@@ -1555,23 +1555,23 @@ void ccBoss03::OnThinkDataDrainAtk()
 
 void ccBoss03::OnThinkNeedle()
 {
-    sceVu0FVECTOR p;
+    sceVu0FVECTOR npos;
     sceVu0FVECTOR v;
-    sceVu0FMATRIX m;
+    sceVu0FMATRIX mr;
     sceVu0FVECTOR np[3];
     sceVu0FVECTOR tpos;
 
-    sceVu0UnitMatrix(m);
-    p[0] = 0.0f;
-    p[1] = -465.0f;
-    p[2] = 200.0f;
-    p[3] = 1.0f;
-    sceVu0TransMatrix(m, m, p);
-    sceVu0RotMatrixZ(m, m, dirc[2]);
-    sceVu0TransMatrix(m, m, posP);
+    sceVu0UnitMatrix(mr);
+    npos[0] = 0.0f;
+    npos[1] = -465.0f;
+    npos[2] = 200.0f;
+    npos[3] = 1.0f;
+    sceVu0TransMatrix(mr, mr, npos);
+    sceVu0RotMatrixZ(mr, mr, dirc[2]);
+    sceVu0TransMatrix(mr, mr, posP);
     ZERO_VECTOR(v);
-    sceVu0ApplyMatrix(v, m, v);
-    ccTransPosP2W(p, v);
+    sceVu0ApplyMatrix(v, mr, v);
+    ccTransPosP2W(npos, v);
     switch (actProccess) {
     case 0:
         if (ccCheckTarget(targetChar) == 0) {
@@ -1591,14 +1591,14 @@ void ccBoss03::OnThinkNeedle()
             ZERO_VECTOR(np[2]);
             ZERO_VECTOR(np[1]);
             np[1][0] = 500.0f;
-            ccBossEffNeedleCreate(p, 0.0f, 50.0f, 0.3f, 0x80, 3, 15, 15);
+            ccBossEffNeedleCreate(npos, 0.0f, 50.0f, 0.3f, 0x80, 3, 15, 15);
             actProccess++;
             actCount = 0;
         }
         break;
     case 2:
         if (actCount++ == 2) {
-            ccBossSkillDamage(this, p, 11);
+            ccBossSkillDamage(this, npos, 11);
         }
 
         if (actCount >= 35) {
@@ -2061,11 +2061,11 @@ void ccBoss03::OnThinkLaser()
             SetupLaserShock();
             shock = m_laserShock;
             for (i = 0; i < 12; i++) {
-                sceVu0FVECTOR p;
+                sceVu0FVECTOR laserP;
 
-                shock->obj->GetWorldPos(p);
+                shock->obj->GetWorldPos(laserP);
                 shock++;
-                ccBossEffThunderCreate(p);
+                ccBossEffThunderCreate(laserP);
             }
 
             ccSeOn(0x44);
@@ -2389,12 +2389,12 @@ void ccBoss03Leaf::PreDrawAnm()
 
 void ccBoss03Leaf::Affect()
 {
-    signed short hp;
     signed short mhp;
+    signed short hp;
     signed short p0;
 
     if (!lockPlayer) {
-        mhp = maxHP;
+        mhp = GetMaxHP();
         hp = HP;
         p0 = GetAffectParam(0);
         switch (affectType) {
@@ -2603,12 +2603,12 @@ void ccBoss03Leaf::OnThinkFire()
 
 void ccBoss03Leaf::OnThinkCountDown()
 {
-    ccBoss03* boss = (ccBoss03*)master;
+    ccBoss03* parent = (ccBoss03*)master;
     sceVu0FVECTOR p;
     sceVu0FVECTOR offset;
     int fp[4];
     sceVu0FVECTOR mp;
-    sceVu0FVECTOR scale;
+    sceVu0FVECTOR s;
 
     if (!m_bPrepareExplode && actCount++ >= 0) {
         if (CheckBlink()) {
@@ -2658,19 +2658,19 @@ void ccBoss03Leaf::OnThinkCountDown()
         if (m_expCntr-- == 0) {
             m_expCntr = 0;
             PrepareExplode();
-            if (boss->CheckActNum() != 27) {
-                boss->m_fPrevRise = boss->pos[2];
-                if (boss->CheckActNum() == 4) {
-                    boss->m_bPrepareExplodeAll = 1;
+            if (parent->CheckActNum() != 27) {
+                parent->m_fPrevRise = parent->pos[2];
+                if (parent->CheckActNum() == 4) {
+                    parent->m_bPrepareExplodeAll = 1;
                 }
-                else if (boss->stop || boss->condition.hold) {
-                    boss->m_bPrepareExplodeAll = 1;
+                else if (parent->stop || parent->condition.hold) {
+                    parent->m_bPrepareExplodeAll = 1;
                 }
                 else {
-                    boss->m_bExplosion = 1;
-                    boss->moveSpd = 0.0f;
-                    boss->ChangeAction(27, 3, 4);
-                    boss->m_bPrepareExplodeAll = 0;
+                    parent->m_bExplosion = 1;
+                    parent->moveSpd = 0.0f;
+                    parent->ChangeAction(27, 3, 4);
+                    parent->m_bPrepareExplodeAll = 0;
                 }
             }
 
@@ -2690,13 +2690,13 @@ void ccBoss03Leaf::OnThinkCountDown()
     }
 
     ZERO_VECTOR(offset);
-    ZERO_VECTOR(scale);
+    ZERO_VECTOR(s);
     ZERO_VECTOR(mp);
     sceVu0CopyVector(mp, pos);
-    scale[0] = scale[1] = scale[2] = 3.0f;
+    s[0] = s[1] = s[2] = 3.0f;
     m_leafMarker.m_transparency = m_expAlpha / 100.0f;
     sceVu0CopyVector(m_leafMarker.m_pos, mp);
-    sceVu0CopyVector(m_leafMarker.m_scale, scale);
+    sceVu0CopyVector(m_leafMarker.m_scale, s);
     m_leafMarker.Draw();
 }
 
@@ -2778,7 +2778,7 @@ void ccBoss03Leaf::Order(int n)
         ChangeAction(23, 3, 4);
         break;
     case 29: {
-        sceVu0FVECTOR p;
+        sceVu0FVECTOR lpos;
         ccParticleForceFieldParam* ff;
 
         ff = g_energyChargeForceField;
@@ -2786,9 +2786,9 @@ void ccBoss03Leaf::Order(int n)
             m_charge->ParticleKill();
         }
 
-        m_objLeaf->GetWorldPos(p);
+        m_objLeaf->GetWorldPos(lpos);
         m_charge = new ccParticleGenerator(&g_energyChargeGenerator[1], ff, ff + 3, 0, 0);
-        sceVu0CopyVector(m_charge->pos, p);
+        sceVu0CopyVector(m_charge->pos, lpos);
         startParticleGenerator(m_charge);
         break;
     }
@@ -2950,26 +2950,26 @@ void ccBoss03LaserShock::SetDirc(float* d)
 
 float ccBoss03LaserShock::Draw()
 {
-    int ret = 0;
-    sceVu0FVECTOR p;
+    int bdraw = 0;
+    sceVu0FVECTOR sp;
     sceVu0FVECTOR v;
     sceVu0FVECTOR lp;
-    sceVu0FMATRIX m;
+    sceVu0FMATRIX mat;
     sceVu0FVECTOR spd;
     sceVu0FVECTOR rot;
 
-    obj->GetWorldPos(p);
+    obj->GetWorldPos(sp);
     leaf->GetWorldPos(lp);
-    sceVu0CopyVector(v, p);
+    sceVu0CopyVector(v, sp);
     v[2] -= 2000.0f;
-    sceVu0SubVector(v, v, p);
-    sceVu0RotMatrix(m, leaf->matrix, dirc);
-    sceVu0ApplyMatrix(v, m, v);
-    sceVu0AddVector(v, v, p);
-    if (ccHitCheckLM(p, v, 0x20000000) != -1.0f) {
+    sceVu0SubVector(v, v, sp);
+    sceVu0RotMatrix(mat, leaf->matrix, dirc);
+    sceVu0ApplyMatrix(v, mat, v);
+    sceVu0AddVector(v, v, sp);
+    if (ccHitCheckLM(sp, v, 0x20000000) != -1.0f) {
         transparency -= 0.01f;
         if (transparency < 0.0f) {
-            ret = 1;
+            bdraw = 1;
             transparency = 0.0f;
         }
 
@@ -2994,8 +2994,8 @@ float ccBoss03LaserShock::Draw()
         }
     }
 
-    m_bDraw = ret;
-    return ret;
+    m_bDraw = bdraw;
+    return bdraw;
 }
 
 ccLeafMark::ccLeafMark()

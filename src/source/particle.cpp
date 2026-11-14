@@ -2168,55 +2168,55 @@ void ccParticleCtrl::InitParticleCtrl(int sw)
 
 void ccParticleCtrl::FreeParticleCtrl()
 {
-    ccParticleGenerator* gp;
-    ccParticleGenerator* next;
     int i;
-    ccParticle* p;
+    ccParticle* p2;
+    ccParticleGenerator* gp;
+    ccParticleGenerator* gpNext;
 
-    for (gp = gTop; gp; gp = next) {
-        next = gp->next;
+    for (gp = gTop; gp; gp = gpNext) {
+        gpNext = gp->next;
         DelGenerator(gp);
         delete gp;
     }
 
-    for (p = pWork, i = 0; i < pMax; i++, p++) {
-        if (pWork[i].texID != -1 && p->pChar) {
-            switch (p->style) {
+    for (p2 = pWork, i = 0; i < pMax; i++, p2++) {
+        if (pWork[i].texID != -1 && p2->pChar) {
+            switch (p2->style) {
             case 0:
-                delete p->pChar;
+                delete p2->pChar;
                 break;
             case 1:
-                delete (ccClump*)p->pChar;
+                delete (ccClump*)p2->pChar;
                 break;
             case 2:
-                delete (ccAnm*)p->pChar;
+                delete (ccAnm*)p2->pChar;
                 break;
             }
 
-            p->pChar = 0;
+            p2->pChar = 0;
         }
     }
 }
 // Free particles have texID -1; search direction alternates
 ccParticle* ccParticleCtrl::GenerateParticle()
 {
-    ccParticle* p;
     int i;
+    ccParticle* p2;
 
     particleSearch = (unsigned short)(particleSearch ? 0 : 1);
     if (particleSearch) {
-        p = pWork;
-        for (i = 0; i < pMax; i++, p++) {
-            if (p->texID == -1) {
-                return p;
+        p2 = pWork;
+        for (i = 0; i < pMax; i++, p2++) {
+            if (p2->texID == -1) {
+                return p2;
             }
         }
     }
     else {
-        p = &pWork[pMax - 1];
-        for (i = pMax - 1; i > -1; i--, p--) {
-            if (p->texID == -1) {
-                return p;
+        p2 = &pWork[pMax - 1];
+        for (i = pMax - 1; i > -1; i--, p2--) {
+            if (p2->texID == -1) {
+                return p2;
             }
         }
     }
@@ -2229,8 +2229,8 @@ void ccParticleCtrl::DelGenerator(ccParticleGenerator* p)
 {
     ccParticleGenerator* gp;
 
-    gp = gTop;
-    if (gp) {
+    if (gTop) {
+        gp = gTop;
         if (gp == p) {
             gTop = gp->next;
             if (!gTop) {
@@ -2271,7 +2271,7 @@ void ccParticleCtrl::Main()
         }
     }
 
-    alp = ccLayer::active;
+    alp = ccLayer::GetActive();
     for (p2 = pWork, i = 0; i < pMax; i++, p2++) {
         if (p2->texID != -1) {
             if (p2->layer) {

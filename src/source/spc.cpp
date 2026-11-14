@@ -1584,11 +1584,11 @@ ccChar* inviteSpc(int spcID)
 
 void disbandSpc(int spcID)
 {
-    int n = ccSpcManager.CheckSpc(spcID);
+    int listNum = ccSpcManager.CheckSpc(spcID);
     ccSpcChar* pc;
 
-    ccSpcManager.registry[n].partyFlag = 0;
-    pc = ccSpcManager.registry[n].charPtr;
+    ccSpcManager.registry[listNum].partyFlag = 0;
+    pc = ccSpcManager.registry[listNum].charPtr;
     if (pc) {
         if (pc->recallFlag) {
             pc->partyFlag = 6;
@@ -1863,7 +1863,7 @@ void ccSpcMessagePresentOtherFellow(ccChar* target)
 {
     int i;
     int n;
-    ccSpcChar* pc;
+    ccSpcChar* tp;
     int id;
 
     if (getPartyMenberNum() < 3) {
@@ -1877,10 +1877,10 @@ void ccSpcMessagePresentOtherFellow(ccChar* target)
 
     for (i = 0; i < 3; i++) {
         if (i != 0 && i != n) {
-            pc = (ccSpcChar*)getPartyMenberChar(i);
+            tp = (ccSpcChar*)getPartyMenberChar(i);
             id = -1;
-            if (pc->ai) {
-                id = pc->ai->sysMsg.id;
+            if (tp->ai) {
+                id = tp->ai->sysMsg.id;
             }
 
             ccAISysMsgSendP(0x10011, -1, id, id, 0, 30, -1, target);

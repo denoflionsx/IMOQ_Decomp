@@ -99,7 +99,7 @@ void ccDeleteAllThread()
 
     tscb = tscbCtrl;
     for (;;) {
-        tscb = tscb->link;
+        tscb = tscb->GetLink();
         if (!tscb) {
             break;
         }
@@ -132,7 +132,7 @@ void ccSleepAllThread()
 
     tscb = tscbCtrl;
     for (;;) {
-        tscb = tscb->link;
+        tscb = tscb->GetLink();
         if (!tscb) {
             break;
         }
@@ -154,7 +154,7 @@ void ccSleepNoSleepThread(int mask, int compel)
 
     tscb = tscbCtrl;
     for (;;) {
-        tscb = tscb->link;
+        tscb = tscb->GetLink();
         if (!tscb) {
             break;
         }
@@ -185,7 +185,7 @@ void ccWakeAllThread()
 
     tscb = tscbCtrl;
     for (;;) {
-        tscb = tscb->link;
+        tscb = tscb->GetLink();
         if (!tscb) {
             break;
         }
@@ -202,7 +202,7 @@ void ccBreathThread(int cnt)
     ccTscb* tscb;
 
     tid = GetThreadId();
-    for (tscb = tscbCtrl; (tscb = tscb->link) != 0;) {
+    for (tscb = tscbCtrl; (tscb = tscb->GetLink()) != 0;) {
         if (tid == tscb->tid) {
             tscb->Breath(cnt);
             return;
@@ -219,7 +219,7 @@ ccTscb* ccCheckThreadMoving(int tid)
 
     ret = 0;
     if ((tscb = tscbCtrl) != 0) {
-        while ((tscb = tscb->link) != 0) {
+        while ((tscb = tscb->GetLink()) != 0) {
             if (tid == tscb->tid) {
                 ret = tscb;
                 break;
@@ -237,7 +237,7 @@ ccTscb* ccCheckThreadMovingName(char* n)
 
     ret = 0;
     if ((tscb = tscbCtrl) != 0) {
-        while ((tscb = tscb->link) != 0) {
+        while ((tscb = tscb->GetLink()) != 0) {
             if (strcmp(tscb->name, n) == 0) {
                 ret = tscb;
                 break;
@@ -268,7 +268,7 @@ void ccThControl(void*)
         tscb = prev;
         for (;;) {
             prev = tscb;
-            tscb = tscb->link;
+            tscb = tscb->GetLink();
             if (!tscb) {
                 break;
             }

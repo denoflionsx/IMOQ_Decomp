@@ -438,29 +438,29 @@ void ccBoss01::DrawCross()
     m_lattice->Disp();
 }
 
-int ccBoss01::ExecPatternIndex(int* _patTbl, int _index)
+int ccBoss01::ExecPatternIndex(int* patTbl, int _index)
 {
     int index;
-    int pattern;
-    int st;
+    int action;
+    int stopTime;
+    ccChar* target;
     int id;
-    ccChar* tp;
 
     index = _index;
-    pattern = _patTbl[index++];
-    if (pattern == -1) {
+    action = patTbl[index++];
+    if (action == -1) {
         index = 1;
         _index = index;
-        pattern = _patTbl[0];
+        action = patTbl[0];
     }
 
-    patNum = pattern;
-    switch (pattern) {
+    patNum = action;
+    switch (action) {
     case 2:
-        st = _patTbl[index++];
-        m_stopTime = st;
+        stopTime = patTbl[index++];
+        m_stopTime = stopTime;
         m_stopCounter = 0;
-        if (st == -1 && checkPartyAnnihilation() == 0) {
+        if (stopTime == -1 && checkPartyAnnihilation() == 0) {
             m_stopTime = 30;
             m_stopCounter = 0;
         }
@@ -492,9 +492,9 @@ int ccBoss01::ExecPatternIndex(int* _patTbl, int _index)
     case 9:
     case 11:
     case 10:
-        if (pattern == 9 || pattern == 10) {
+        if (action == 9 || action == 10) {
 #pragma stale_hascall(1)
-            targetChar = SelectTarget(*(&_patTbl[index++]), 999999.0f);
+            targetChar = SelectTarget(*(&patTbl[index++]), 999999.0f);
         }
 
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead != 0) {
@@ -506,22 +506,22 @@ int ccBoss01::ExecPatternIndex(int* _patTbl, int _index)
         }
 
         CalcTargetInfo();
-        if (pattern == 10) {
+        if (action == 10) {
             int s[3] = { 0x9D, 0x9E, 0xA0 };
 
             id = s[abs(ccRand() % 3)];
-            tp = targetChar;
+            target = targetChar;
         }
         else {
-            id = _patTbl[index++];
-            tp = pattern == 9 ? targetChar : this;
+            id = patTbl[index++];
+            target = action == 9 ? targetChar : this;
         }
 
-        ccItemSkillRequest(this, tp, id, 0);
+        ccItemSkillRequest(this, target, id, 0);
         ExecPattern(2, -2, 0, 0);
         break;
     default:
-        index = ccBoss::ExecPatternIndex(_patTbl, _index);
+        index = ccBoss::ExecPatternIndex(patTbl, _index);
         break;
     }
 
@@ -968,7 +968,7 @@ void ccBoss01::OnThinkWander()
 
 void ccBoss01::OnThinkDash()
 {
-    float v[4];
+    float tpP[4];
     float t;
 
     SpdUp(50.0f, 50.0f);
@@ -996,10 +996,10 @@ void ccBoss01::OnThinkDash()
             break;
         }
 
-        sceVu0CopyVector(v, dashPos);
-        ccTransPosW2P(v, v);
-        moveDirc = ccGetDirc(posP, v);
-        if (ccGetDist(posP, v) < 200.0f) {
+        sceVu0CopyVector(tpP, dashPos);
+        ccTransPosW2P(tpP, tpP);
+        moveDirc = ccGetDirc(posP, tpP);
+        if (ccGetDist(posP, tpP) < 200.0f) {
             actProccess++;
         }
 

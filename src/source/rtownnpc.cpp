@@ -1220,9 +1220,9 @@ int ccRtownPC::whatShop()
     return 1;
 }
 
-void ccRtownPC::changeRoute(int f)
+void ccRtownPC::changeRoute(int changetype)
 {
-    sceVu0FVECTOR lpos;
+    sceVu0FVECTOR pos2;
 
     navi.finishFlag = 1;
     do {
@@ -1230,9 +1230,9 @@ void ccRtownPC::changeRoute(int f)
     } while (targetNum == targetNumOld);
     targetNumStart = targetNumOld;
     targetNumOld = targetNum;
-    ccNaviGetLandmarkPos(lpos, targetNum);
-    navi.RouteSearchByMap(pos, lpos);
-    if (f) {
+    ccNaviGetLandmarkPos(pos2, targetNum);
+    navi.RouteSearchByMap(pos, pos2);
+    if (changetype) {
         navi.landmark++;
     }
 

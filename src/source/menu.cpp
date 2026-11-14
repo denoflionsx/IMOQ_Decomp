@@ -9562,13 +9562,13 @@ void ccMenuCtrl::StatusMenuDisp()
     int y;
     int n0;
     int n1;
+    ccChar* cmnd;
     ccSpcParam* b;
     ccEquipment* equip;
     ccEquipmentParam* eqp;
     int w;
     short sklist[40];
     short* sl;
-    ccChar* cmnd;
 
     ml = &menuList[menu];
     for (i = 0, y = 0; i < 3; i++) {
@@ -12255,7 +12255,7 @@ void ccMenuCtrl::ScreenMenu()
 void ccMenuCtrl::ScreenMenuDisp()
 {
     ccMenuList* ml = &menuList[menu];
-    int n;
+    int a;
     char* str;
     float x;
     float y;
@@ -12278,18 +12278,18 @@ void ccMenuCtrl::ScreenMenuDisp()
     font->MakePacketStr(str, 0);
     font->MakeSignedNum(3, ml->sy - 16);
     menuWindowA->SetColor(10);
-    n = waitCount;
-    if (n > 15) {
-        n = 30 - n;
+    a = waitCount;
+    if (a > 15) {
+        a = 30 - a;
     }
 
-    n = n * 128 / 15;
-    n += 16;
-    if (alpha < n) {
-        n = alpha;
+    a = a * 128 / 15;
+    a += 16;
+    if (alpha < a) {
+        a = alpha;
     }
 
-    menuWindowA->SetAlpha(n);
+    menuWindowA->SetAlpha(a);
     menuWindowA->SetTexPos(0x54, 0x81, 1);
     menuWindowA->SetTexelSize(1, 1);
     menuWindowA->SetCenter(0.0f, 0.0f);
@@ -19040,11 +19040,11 @@ void ccMenuCtrl::RecordMenu()
 {
     ccMenuList* ml = &menuList[menu];
     int key;
-    char* msg;
-    char* m0;
-    char* m1;
-    char* m2;
-    char* m3;
+    char* str;
+    char* str0;
+    char* str1;
+    char* str2;
+    char* str3;
     ccMsgData m;
 
     switch (proccess) {
@@ -19235,8 +19235,8 @@ void ccMenuCtrl::RecordMenu()
                 ml->y = 2;
                 ml->select = 1;
                 menuWindow->InitCursol(1);
-                msg = dialogDefault;
-                menuKanji->Extract(msg);
+                str = dialogDefault;
+                menuKanji->Extract(str);
             }
 
             if (waitCount == 0) {
@@ -19257,30 +19257,30 @@ void ccMenuCtrl::RecordMenu()
 
         ml->sx = result;
         if (waitCount == 0) {
-            msg = saveSys->GetMessage(result);
-            if (msg) {
+            str = saveSys->GetMessage(result);
+            if (str) {
                 if (result & 0x1B000) {
-                    m0 = ccKanjiStrSeparate(msg, 0);
-                    m1 = ccKanjiStrSeparate(msg, 1);
-                    m2 = ccKanjiStrSeparate(msg, 2);
-                    m3 = ccKanjiStrSeparate(msg, 3);
-                    if (!*m0) {
-                        m0 = 0;
+                    str0 = ccKanjiStrSeparate(str, 0);
+                    str1 = ccKanjiStrSeparate(str, 1);
+                    str2 = ccKanjiStrSeparate(str, 2);
+                    str3 = ccKanjiStrSeparate(str, 3);
+                    if (!*str0) {
+                        str0 = 0;
                     }
 
-                    if (!*m1) {
-                        m1 = 0;
+                    if (!*str1) {
+                        str1 = 0;
                     }
 
-                    if (!*m2) {
-                        m2 = 0;
+                    if (!*str2) {
+                        str2 = 0;
                     }
 
-                    if (!*m3) {
-                        m3 = 0;
+                    if (!*str3) {
+                        str3 = 0;
                     }
 
-                    ccMsg->DispInfo(m0, m1, m2, m3);
+                    ccMsg->DispInfo(str0, str1, str2, str3);
                     if (code) {
                         SetCursol(ccMsg, 1);
                     }
@@ -19291,9 +19291,9 @@ void ccMenuCtrl::RecordMenu()
                 else if (menuStatus) {
                     m.emode = 0x100;
                     m.str[0] = 0;
-                    m.str[1] = ccKanjiStrSeparate(msg, 0);
-                    m.str[2] = ccKanjiStrSeparate(msg, 1);
-                    m.str[3] = ccKanjiStrSeparate(msg, 2);
+                    m.str[1] = ccKanjiStrSeparate(str, 0);
+                    m.str[2] = ccKanjiStrSeparate(str, 1);
+                    m.str[3] = ccKanjiStrSeparate(str, 2);
                     ccMsg->DispMsg(&m, 0);
                 }
             }
@@ -22485,8 +22485,8 @@ void ccHackMenu::Draw()
 
             sn = select;
             alpha = fontAlpha - (fontAlpha >> 3);
-            sc = selectCnt;
-            if (sc) {
+            if (selectCnt) {
+                sc = selectCnt;
                 if (sc < 0) {
                     sc = -sc;
                 }

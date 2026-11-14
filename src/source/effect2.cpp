@@ -5179,14 +5179,14 @@ ccFireBallElement::~ccFireBallElement()
 
 void ccFireBallElement::Draw()
 {
-    int end;
+    int anmEnd;
     ccAnm* anm = m_anmBall;
 
-    end = anm->AnimateForward();
+    anmEnd = anm->AnimateForward();
     anm->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
     anm->localtp = m_transparency;
     anm->Draw();
-    if (end) {
+    if (anmEnd) {
         anm->SetAnm(anm->anmChunk, 0);
     }
 }
@@ -5421,14 +5421,14 @@ ccDarkBatElement::~ccDarkBatElement()
 
 void ccDarkBatElement::Draw()
 {
-    int end;
+    int anmEnd;
     ccAnm* anm = m_anmBat;
 
-    end = anm->AnimateForward();
+    anmEnd = anm->AnimateForward();
     anm->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
     anm->localtp = m_transparency;
     anm->Draw();
-    if (end) {
+    if (anmEnd) {
         anm->SetAnm(anm->anmChunk, 0);
     }
 }

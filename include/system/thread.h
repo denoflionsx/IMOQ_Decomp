@@ -40,6 +40,10 @@ public:
     {
         link = l;
     }
+    ccTscb* GetLink()
+    {
+        return link;
+    }
 
     void SetParam(int index, spointer value)
     {

@@ -788,9 +788,9 @@ void ccBoss04::OnThinkExecPrediction()
     float tp[4];
     float mat[4][4];
     float op[4];
-    float r;
+    float t;
     int cnt;
-    int done;
+    int bEnd;
 
     cnt = actCount++;
     switch (actProccess) {
@@ -807,13 +807,13 @@ void ccBoss04::OnThinkExecPrediction()
             LockPlayer(1);
             sceVu0CopyVector(vp, targetChar->pos);
             vp[2] += 200.0f;
-            r = targetDirc;
+            t = targetDirc;
             ZERO_VECTOR(op);
             op[0] = 2000.0f;
             op[2] = 50.0f;
             sceVu0UnitMatrix(mat);
             sceVu0RotMatrixZ(mat, mat, -1.5707964f);
-            sceVu0RotMatrixZ(mat, mat, r);
+            sceVu0RotMatrixZ(mat, mat, t);
             sceVu0ApplyMatrix(op, mat, op);
             ccTransPosW2P(tp, targetPos);
             sceVu0AddVector(cp, tp, op);
@@ -863,23 +863,23 @@ void ccBoss04::OnThinkExecPrediction()
         }
         break;
     case 2:
-        done = 0;
+        bEnd = 0;
         switch (m_predId) {
         case 0:
-            done = OnMeteoSworm();
+            bEnd = OnMeteoSworm();
             break;
         case 1:
-            done = OnIceBreak();
+            bEnd = OnIceBreak();
             break;
         case 2:
-            done = OnThunderStorm();
+            bEnd = OnThunderStorm();
             break;
         case 3:
-            done = OnGroundQuake();
+            bEnd = OnGroundQuake();
             break;
         }
 
-        if (done) {
+        if (bEnd) {
             actProccess++;
             if (m_stageEffId >= 0) {
                 EndStageEffect(m_stageEffId, 0x64000000, 15);
@@ -889,10 +889,10 @@ void ccBoss04::OnThinkExecPrediction()
         }
         break;
     case 3:
-        r = m_predInfo.transparency;
-        r += 0.06666667f;
-        if (r >= 1.0f) {
-            r = 1.0f;
+        t = m_predInfo.transparency;
+        t += 0.06666667f;
+        if (t >= 1.0f) {
+            t = 1.0f;
             if (m_predId != 3) {
                 changeCamera(2);
             }
@@ -906,8 +906,8 @@ void ccBoss04::OnThinkExecPrediction()
             ChangeNextPattern();
         }
 
-        setTransparency = transparency = r;
-        m_predInfo.transparency = r;
+        setTransparency = transparency = t;
+        m_predInfo.transparency = t;
         break;
     }
 }
@@ -915,9 +915,9 @@ void ccBoss04::OnThinkExecPrediction()
 int ccBoss04::OnMeteoSworm()
 {
     float cp[4];
-    float tp[4];
+    float ep[4];
     float cpos[4];
-    float cview[4];
+    float vp[4];
 
     if (actSubProccess) {
         cameraSetView(m_predInfo.camView, 3);
@@ -932,16 +932,16 @@ int ccBoss04::OnMeteoSworm()
 
         if (actSubCount >= 30) {
             CalcEffectCameraPos(targetPos, -1000.0f, cp);
-            sceVu0CopyVector(tp, targetPos);
+            sceVu0CopyVector(ep, targetPos);
             cp[2] = 3000.0f;
             OnMagicCamera((ccChar*)0);
             cameraGetPos(cpos, camID);
             cpos[2] += 100.0f;
-            cameraGetView(cview, camID);
-            cview[2] += 200.0f;
+            cameraGetView(vp, camID);
+            vp[2] += 200.0f;
             cameraSetPos(cpos, camID);
-            cameraSetView(cview, camID);
-            m_effMagic = ccGetBossEffAdrs(ccBossEffMeteoSwormCreate(cp, tp, 50, 500.0f, 50.0f, &m_predInfo.camView));
+            cameraSetView(vp, camID);
+            m_effMagic = ccGetBossEffAdrs(ccBossEffMeteoSwormCreate(cp, ep, 50, 500.0f, 50.0f, &m_predInfo.camView));
             actSubProccess++;
         }
         break;
@@ -966,8 +966,8 @@ int ccBoss04::OnIceBreak()
     float r[4];
     float t[4];
     float q[4];
-    float spd;
-    float rad;
+    float v;
+    float outR;
     int n;
     int life;
     int i;
@@ -999,8 +999,8 @@ int ccBoss04::OnIceBreak()
             ZERO_VECTOR(rot);
             rot[0] = 1.5707964f;
             rot[3] = 1.0f;
-            spd = 10.0f;
-            rad = 200.0f;
+            v = 10.0f;
+            outR = 200.0f;
             n = 8;
             life = 100;
             for (i = 0; i < 3; i++) {
@@ -1009,7 +1009,7 @@ int ccBoss04::OnIceBreak()
                 if (ccCheckTarget(ch) && !ch->condition.dead) {
                     sceVu0CopyVector(p, ch->pos);
                     p[2] = 1000.0f;
-                    m_effMagic = ccGetBossEffAdrs(ccBossEffForceGeneratorCreate(p, rot, spd, rad, rad, n, life, 8));
+                    m_effMagic = ccGetBossEffAdrs(ccBossEffForceGeneratorCreate(p, rot, v, outR, outR, n, life, 8));
                     ccSeOn3D(0xE2, pos);
                 }
             }
@@ -1134,21 +1134,21 @@ int ccBoss04::OnThunderStorm()
 
 int ccBoss04::OnGroundQuake()
 {
-    float t[4];
+    float tpos[4];
     float cp[4];
     float vp[4];
     float d[4];
     float offset[4];
-    float q[4];
+    float v[4];
     float tp[4];
     float mat[4][4];
     float op[4];
     float r;
 
-    sceVu0CopyVector(t, targetPos);
+    sceVu0CopyVector(tpos, targetPos);
     switch (actSubProccess) {
     case 0:
-        m_effMagic = ccGetBossEffAdrs(ccBossEffRockTowerCreate(t, 128));
+        m_effMagic = ccGetBossEffAdrs(ccBossEffRockTowerCreate(tpos, 128));
         OffDraw();
         sceVu0CopyVector(vp, targetPos);
         ZERO_VECTOR(d);
@@ -1173,10 +1173,10 @@ int ccBoss04::OnGroundQuake()
         actSubCount = 0;
         break;
     case 1:
-        ZERO_VECTOR(q);
-        q[1] = 35.0f;
-        q[0] = 35.0f;
-        bossCam->QuakeCam(q);
+        ZERO_VECTOR(v);
+        v[1] = 35.0f;
+        v[0] = 35.0f;
+        bossCam->QuakeCam(v);
         if (!m_effMagic->m_bEnabled) {
             OnDraw();
             ccBossSkillDamage(this, pos, 16);
@@ -1774,7 +1774,7 @@ void ccBoss04::OnThinkMagic()
     float d[4];
     float offset[4];
     int wt;
-    float h;
+    float height;
 
     cnt = actCount++;
     switch (actProccess) {
@@ -1790,9 +1790,9 @@ void ccBoss04::OnThinkMagic()
         m_stageEffId = BeginStageEffect(0x64000000, 15, 15, 3000);
         LockPlayer(1);
         EraseCmndTarget();
-        h = 200.0f;
+        height = 200.0f;
         sceVu0CopyVector(vp, targetPos);
-        vp[2] = h;
+        vp[2] = height;
         ClearVector(d);
         d[2] = targetDirc;
         ClearVector(offset);

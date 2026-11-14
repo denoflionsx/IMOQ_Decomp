@@ -596,12 +596,12 @@ void ccBoss08::SendMessage(ccBoss08Seed* seedPtr, int msg)
     switch (msg) {
     case 0:
         s = m_seedTbl;
-        float range = ccGetBossSkillParam(31)->targetRange;
+        float targetRange = ccGetBossSkillParam(31)->targetRange;
         sceVu0CopyVector(posP, seedPtr->posP);
         for (i = 0; i < 8; i++) {
             if (s != seedPtr) {
                 sceVu0CopyVector(tposP, s->posP);
-                if (ccGetDist(posP, tposP) <= range && !s->m_explodeFlag) {
+                if (ccGetDist(posP, tposP) <= targetRange && !s->m_explodeFlag) {
                     s->Order(5);
                 }
             }

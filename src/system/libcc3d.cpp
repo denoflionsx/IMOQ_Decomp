@@ -1374,10 +1374,10 @@ void ccSpotLight::Init(ccLightChunk* c)
     fallOff = 2000.0f;
 }
 
-int ccSpotLight::CheckRange(ccLightSetInfo* info, float* pos)
+int ccSpotLight::CheckRange(ccLightSetInfo* setInfo, float* checkPos)
 {
-    float fo;
-    float hs;
+    float fallOffR;
+    float hotSpotR;
 
     class S {
     public:
@@ -1406,7 +1406,7 @@ int ccSpotLight::CheckRange(ccLightSetInfo* info, float* pos)
         }
     }
 
-    sceVu0ApplyMatrix(s->v, invertMatrix, pos);
+    sceVu0ApplyMatrix(s->v, invertMatrix, checkPos);
     s->v[2] = -s->v[2];
     if (s->v[2] < 0.0f) {
         goto out;
@@ -1417,8 +1417,8 @@ int ccSpotLight::CheckRange(ccLightSetInfo* info, float* pos)
     }
 
     r = sqrtf(s->v[0] * s->v[0] + s->v[1] * s->v[1]);
-    fo = fallOffTan * s->v[2];
-    if (r > fo) {
+    fallOffR = fallOffTan * s->v[2];
+    if (r > fallOffR) {
         goto out;
     }
 
@@ -1429,17 +1429,17 @@ int ccSpotLight::CheckRange(ccLightSetInfo* info, float* pos)
         in = intensity;
     }
 
-    hs = hotSpotTan * s->v[2];
-    if (r > hs) {
-        in = in * (fo - r) / (fo - hs);
+    hotSpotR = hotSpotTan * s->v[2];
+    if (r > hotSpotR) {
+        in = in * (fallOffR - r) / (fallOffR - hotSpotR);
     }
 
     if (in <= 0.0078125f) {
         goto out;
     }
 
-    sceVu0ApplyMatrix(info->normal, lwMatrix, lightVector);
-    sceVu0ScaleVector(info->color, color, in);
+    sceVu0ApplyMatrix(setInfo->normal, lwMatrix, lightVector);
+    sceVu0ScaleVector(setInfo->color, color, in);
     ccSys->spadAdrs = (upointer)s;
     return 1;
 out:
