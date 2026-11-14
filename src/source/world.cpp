@@ -103,6 +103,8 @@ BG_INFO_TABLE BG_TBL_A2[4] = {
 };
 char* BaseMesh_A[1] = { "MDL_sfa5tur1" };
 char* SmallCoverMesh_A[7] = { "MDL_sfa5tur2", "MDL_sfa5tur3", "MDL_sfa5tur4", "MDL_sfa5tur5", "MDL_sfa5tur6", "MDL_sfa5tur7", "MDL_sfa5tur8" };
+// Unused, as are the other LargeCoverMesh tables; retail's link dropped their values
+char* LargeCoverMesh_A[2];
 char* BgMatName_A[4] = { "MAT_sfa7bac1", "MAT_sfa7bac2", "MAT_sfa7bac3", "MAT_sfa7bac4" };
 char* BgMatName_A2[4] = { "MAT_sfa9dat1_3", "MAT_sfa9dat2_3", "MAT_sfa9dat3_3", "MAT_sfa9dat4_3" };
 FOBJECT_INFO_TABLE EnterObjTBL_B[1] = { { 0, "CMP_sfb1tow1", 3, 2, 2, 2, 2 } };
@@ -142,6 +144,7 @@ BG_INFO_TABLE BG_TBL_B2[4] = {
 };
 char* BaseMesh_B[1] = { "MDL_sfb5tur1" };
 char* SmallCoverMesh_B[7] = { "MDL_sfb5tur2", "MDL_sfb5tur3", "MDL_sfb5tur4", "MDL_sfb5tur5", "MDL_sfb5tur6", "MDL_sfb5tur7", "MDL_sfb5tur8" };
+char* LargeCoverMesh_B[2];
 char* BgMatName_B[4] = { "MAT_sfb7bac1", "MAT_sfb7bac2", "MAT_sfb7bac3", "MAT_sfb7bac4" };
 char* BgMatName_B2[4] = { "MAT_sfb9dat1_3", "MAT_sfb9dat2_3", "MAT_sfb9dat3_3", "MAT_sfb9dat4_3" };
 FOBJECT_INFO_TABLE EnterObjTBL_C[1] = { { 0, "CMP_sfc1tow1", 3, 2, 3, 2, 2 } };
@@ -176,6 +179,7 @@ BG_INFO_TABLE BG_TBL_C2[4] = {
 };
 char* BaseMesh_C[1] = { "MDL_sfc5tur1" };
 char* SmallCoverMesh_C[7] = { "MDL_sfc5tur2", "MDL_sfc5tur3", "MDL_sfc5tur4", "MDL_sfc5tur5", "MDL_sfc5tur6", "MDL_sfc5tur7", "MDL_sfc5tur8" };
+char* LargeCoverMesh_C[2];
 char* BgMatName_C[4] = { "MAT_sfc7bac1", "MAT_sfc7bac2", "MAT_sfc7bac3", "MAT_sfc7bac4" };
 char* BgMatName_C2[4] = { "MAT_sfc9dat1_3", "MAT_sfc9dat2_3", "MAT_sfc9dat3_3", "MAT_sfc9dat4_3" };
 FOBJECT_INFO_TABLE EnterObjTBL_D[1] = { { 0, "CMP_sfd1sto1", 3, 2, 3, 2, 2 } };
@@ -214,6 +218,7 @@ BG_INFO_TABLE BG_TBL_D2[4] = {
 };
 char* BaseMesh_D[1] = { "MDL_sfd5tur1" };
 char* SmallCoverMesh_D[7] = { "MDL_sfd5tur2", "MDL_sfd5tur3", "MDL_sfd5tur4", "MDL_sfd5tur5", "MDL_sfd5tur6", "MDL_sfd5tur7", "MDL_sfd5tur8" };
+char* LargeCoverMesh_D[2];
 char* BgMatName_D[4] = { "MAT_sfd7bac1", "MAT_sfd7bac2", "MAT_sfd7bac3", "MAT_sfd7bac4" };
 char* BgMatName_D2[4] = { "MAT_sfd9dat1_3", "MAT_sfd9dat2_3", "MAT_sfd9dat3_3", "MAT_sfd9dat4_3" };
 FOBJECT_INFO_TABLE EnterObjTBL_G[1] = { { 0, "CMP_sfg1tow1", 3, 3, 4, 2, 2 } };
@@ -235,6 +240,7 @@ FOBJECT_INFO_TABLE BaseObjTBL_G[3] = {
 FOBJECT_INFO_TABLE TreeObjTBL_G[3] = { { 0, "CMP_sfg4tre1", 2, 1, 1, 0, 2 }, { 0, "CMP_sfg4tre2", 2, 1, 1, 0, 2 }, { 0, "CMP_sfg4tre3", 2, 1, 1, 0, 2 } };
 char* BaseMesh_G[1] = { "MDL_sfg5tur1" };
 char* SmallCoverMesh_G[7] = { "MDL_sfg5tur2", "MDL_sfg5tur3", "MDL_sfg5tur4", "MDL_sfg5tur5", "MDL_sfg5tur6", "MDL_sfg5tur7", "MDL_sfg5tur8" };
+char* LargeCoverMesh_G[2];
 char* BgMatName_G[8] = { "MAT_sfg7bac1", "MAT_sfg7bac2", "MAT_sfg7bac3", "MAT_sfg7bac4", "MAT_sfg7bac5", "MAT_sfg7bac6", "MAT_sfg7bac7", "MAT_sfg7bac8" };
 char* BgMatName_G2[8] = {
     "MAT_sfg9dat1_3",
@@ -281,6 +287,7 @@ FOBJECT_INFO_TABLE BaseObjTBL_H[3] = {
 FOBJECT_INFO_TABLE TreeObjTBL_H[3] = { { 0, "CMP_sfh4pil1", 2, 1, 1, 0, 8 }, { "ANM_sfh4pil2a", "CMP_sfh4pil2", 2, 1, 1, 2, 2 }, { 0, "CMP_sfh4pil3", 2, 1, 1, 0, 8 } };
 char* BaseMesh_H[1] = { "MDL_sfh5tur1" };
 char* SmallCoverMesh_H[7] = { "MDL_sfh5tur2", "MDL_sfh5tur3", "MDL_sfh5tur4", "MDL_sfh5tur5", "MDL_sfh5tur6", "MDL_sfh5tur7", "MDL_sfh5tur8" };
+char* LargeCoverMesh_H[2];
 char* BgMatName_H[6] = { "MAT_sfh7bac1", "MAT_sfh7bac2", "MAT_sfh7bac3", "MAT_sfh7bac4", "MAT_sfh7bac5", "MAT_sfh7bac6" };
 char* BgMatName_H2[6] = { "MAT_sfh9dat1_3", "MAT_sfh9dat2_3", "MAT_sfh9dat3_3", "MAT_sfh9dat4_3", "MAT_sfh9dat5_3", "MAT_sfh9dat6_3" };
 BG_INFO_TABLE BG_TBL_H[6] = {
@@ -338,6 +345,7 @@ BG_INFO_TABLE BG_TBL_I2[8] = {
 };
 char* BaseMesh_I[1] = { "MDL_sfi5tur1" };
 char* SmallCoverMesh_I[7] = { "MDL_sfi5tur2", "MDL_sfi5tur3", "MDL_sfi5tur4", "MDL_sfi5tur5", "MDL_sfi5tur6", "MDL_sfi5tur7", "MDL_sfi5tur8" };
+char* LargeCoverMesh_I[2];
 char* BgMatName_I[8] = { "MAT_sfi7bac1", "MAT_sfi7bac2", "MAT_sfi7bac3", "MAT_sfi7bac4", "MAT_sfi7bac5", "MAT_sfi7bac6", "MAT_sfi7bac7", "MAT_sfi7bac8" };
 char* BgMatName_I2[8] = {
     "MAT_sfi9dat1_3",
@@ -371,6 +379,7 @@ FOBJECT_INFO_TABLE BaseObjTBL_K[3] = {
 FOBJECT_INFO_TABLE TreeObjTBL_K[2] = { { "ANM_sfk4tre1a", "CMP_sfk4tre1", 2, 1, 1, 2, 2 }, { 0, "CMP_sfk4tre2", 2, 1, 1, 2, 2 } };
 char* BaseMesh_K[1] = { "MDL_sfk5tur1" };
 char* SmallCoverMesh_K[7] = { "MDL_sfk5tur2", "MDL_sfk5tur3", "MDL_sfk5tur4", "MDL_sfk5tur5", "MDL_sfk5tur6", "MDL_sfk5tur7", "MDL_sfk5tur8" };
+char* LargeCoverMesh_K[2];
 char* BgMatName_K[8] = { "MAT_sfk7bac1", "MAT_sfk7bac2", "MAT_sfk7bac3", "MAT_sfk7bac4", "MAT_sfk7bac5", "MAT_sfk7bac6", "MAT_sfk7bac7", "MAT_sfk7bac8" };
 char* BgMatName_K2[8] = {
     "MAT_sfk9dat1_3",
@@ -446,6 +455,7 @@ BG_INFO_TABLE BG_TBL_M2[8] = {
 };
 char* BaseMesh_M[1] = { "MDL_sfm5tur1" };
 char* SmallCoverMesh_M[7] = { "MDL_sfm5tur2", "MDL_sfm5tur3", "MDL_sfm5tur4", "MDL_sfm5tur5", "MDL_sfm5tur6", "MDL_sfm5tur7", "MDL_sfm5tur8" };
+char* LargeCoverMesh_M[2];
 char* BgMatName_M[8] = { "MAT_sfm7bac1", "MAT_sfm7bac2", "MAT_sfm7bac3", "MAT_sfm7bac4", "MAT_sfm7bac5", "MAT_sfm7bac6", "MAT_sfm7bac7", "MAT_sfm7bac8" };
 char* BgMatName_M2[8] = {
     "MAT_sfm9dat1_3",
@@ -481,6 +491,7 @@ FOBJECT_INFO_TABLE TreeObjTBL_P[3] = {
 };
 char* BaseMesh_P[1] = { "MDL_sfp5tur1" };
 char* SmallCoverMesh_P[7] = { "MDL_sfp5tur2", "MDL_sfp5tur3", "MDL_sfp5tur4", "MDL_sfp5tur5", "MDL_sfp5tur6", "MDL_sfp5tur7", "MDL_sfp5tur8" };
+char* LargeCoverMesh_P[2];
 char* BgMatName_P[8] = { "MAT_sfp7bac1", "MAT_sfp7bac2", "MAT_sfp7bac3", "MAT_sfp7bac4", "MAT_sfp7bac5", "MAT_sfp7bac6", "MAT_sfp7bac7", "MAT_sfp7bac8" };
 char* BgMatName_P2[8] = {
     "MAT_sfp9dat1_3",
@@ -512,7 +523,7 @@ BG_INFO_TABLE BG_TBL_P2[8] = {
     { "CMP_sfp9bac7", "CMP_sfp9dat7_1", "CMP_sfp9dat7_2", "CMP_sfp9dat7_3", "CMP_sfp9mou7", "LGT_sfp9lig_7", "ANM_sfp9bac7a", 2e+01f, 3e+01f, 28.0f, 2.5e+02f, 7.8e+03f, 1e+02f },
     { "CMP_sfp9bac8", "CMP_sfp9dat8_1", "CMP_sfp9dat8_2", "CMP_sfp9dat8_3", "CMP_sfp9mou8", "LGT_sfp9lig_8", "ANM_sfp9bac8a", 19.0f, 26.0f, 6.0f, 1e+02f, 7.8e+03f, 1e+02f },
 };
-static char* mapmsg[2] = { "Overall Map", "Default Map" };
+#include "source/mapmsg.h"
 char* fieldccs[11] = {
     "field_a",
     "field_b",
@@ -604,6 +615,8 @@ NAME_TABLE SmallMeshName[11] = {
     { SmallCoverMesh_M, 7 },
     { SmallCoverMesh_P, 7 },
 };
+// Unused; retail's link dropped its values
+NAME_TABLE LargeMeshName[11];
 NAME_TABLE BgMatName[11] = {
     { BgMatName_A, 4 },
     { BgMatName_B, 4 },
@@ -748,7 +761,9 @@ char* tobjAnm[5] = {
     "ANM_sft4s1a",
     "ANM_sft5sle0",
 };
-// Minimap icon rects and anchors per field type; type 4 (L) stripped
+// Minimap icon rects and anchors per field type. Field L's tables and every DUNGEON icon but FP's were
+// unused; retail's link dropped their values
+FIELDMAPICON FA_DUNGEON;
 FIELDMAPICON FA_KEYOBJECT[2] = {
     { 114, 12, 18, 18, 9, 9 },
     { 132, 12, 18, 18, 9, 9 },
@@ -772,6 +787,7 @@ FIELDMAPICON FA_TREEOBJECT[3] = {
     { 216, 0, 12, 12, 6, 6 },
     { 204, 0, 12, 12, 6, 6 },
 };
+FIELDMAPICON FB_DUNGEON;
 FIELDMAPICON FB_KEYOBJECT[2] = {
     { 114, 12, 18, 18, 9, 9 },
     { 132, 12, 18, 18, 9, 9 },
@@ -797,6 +813,7 @@ FIELDMAPICON FB_TREEOBJECT[5] = {
     { 228, 0, 12, 12, 6, 6 },
     { 240, 12, 12, 12, 6, 6 },
 };
+FIELDMAPICON FC_DUNGEON;
 FIELDMAPICON FC_KEYOBJECT[2] = {
     { 114, 12, 18, 18, 9, 9 },
     { 132, 12, 18, 18, 9, 9 },
@@ -820,6 +837,7 @@ FIELDMAPICON FC_TREEOBJECT[3] = {
     { 228, 0, 12, 12, 6, 6 },
     { 240, 0, 12, 12, 6, 6 },
 };
+FIELDMAPICON FD_DUNGEON;
 FIELDMAPICON FD_KEYOBJECT[2] = {
     { 114, 12, 18, 18, 9, 9 },
     { 132, 12, 18, 18, 9, 9 },
@@ -843,6 +861,7 @@ FIELDMAPICON FD_TREEOBJECT[3] = {
     { 228, 0, 12, 12, 6, 6 },
     { 240, 0, 12, 12, 6, 6 },
 };
+FIELDMAPICON FG_DUNGEON;
 FIELDMAPICON FG_KEYOBJECT[2] = {
     { 132, 12, 18, 18, 9, 9 },
     { 114, 12, 18, 18, 9, 9 },
@@ -866,6 +885,7 @@ FIELDMAPICON FG_TREEOBJECT[3] = {
     { 180, 0, 12, 12, 6, 6 },
     { 192, 0, 12, 12, 6, 6 },
 };
+FIELDMAPICON FH_DUNGEON;
 FIELDMAPICON FH_KEYOBJECT[2] = {
     { 114, 12, 18, 18, 9, 9 },
     { 132, 12, 18, 18, 9, 9 },
@@ -889,6 +909,7 @@ FIELDMAPICON FH_TREEOBJECT[3] = {
     { 192, 0, 12, 12, 6, 6 },
     { 204, 0, 12, 12, 6, 6 },
 };
+FIELDMAPICON FI_DUNGEON;
 FIELDMAPICON FI_KEYOBJECT[2] = {
     { 114, 12, 18, 18, 9, 9 },
     { 132, 12, 18, 18, 9, 9 },
@@ -912,6 +933,7 @@ FIELDMAPICON FI_TREEOBJECT[3] = {
     { 228, 0, 12, 12, 6, 6 },
     { 240, 0, 12, 12, 6, 6 },
 };
+FIELDMAPICON FK_DUNGEON;
 FIELDMAPICON FK_KEYOBJECT[2] = {
     { 114, 12, 18, 18, 9, 9 },
     { 132, 12, 18, 18, 9, 9 },
@@ -937,6 +959,12 @@ FIELDMAPICON FK_TREEOBJECT[3] = {
     { 228, 0, 12, 12, 6, 6 },
     { 240, 0, 12, 12, 6, 6 },
 };
+FIELDMAPICON FL_DUNGEON;
+FIELDMAPICON FL_KEYOBJECT[2];
+FIELDMAPICON FL_SUBOBJECT[7];
+FIELDMAPICON FL_BASEOBJECT[3];
+FIELDMAPICON FL_TREEOBJECT[3];
+FIELDMAPICON FM_DUNGEON;
 FIELDMAPICON FM_KEYOBJECT[2] = {
     { 114, 12, 18, 18, 9, 9 },
     { 132, 12, 18, 18, 9, 9 },
