@@ -1495,7 +1495,7 @@ void ccBoss08Seed::Think()
 
 void ccBoss08Seed::Order(int order)
 {
-    ccBoss08* p = (ccBoss08*)master;
+    ccBoss08* p = (ccBoss08*)GetMaster();
     sceVu0FVECTOR r;
     float v;
     ccParticleForceFieldParam* ff;
@@ -1628,7 +1628,7 @@ void ccBoss08Seed::OnExit()
 
 void ccBoss08Seed::OnThinkCountDown()
 {
-    ccBoss08* boss = (ccBoss08*)master;
+    ccBoss08* boss = (ccBoss08*)GetMaster();
     sceVu0FVECTOR p;
     sceVu0FVECTOR offset;
     int fp[4];

@@ -850,7 +850,7 @@ void ccBoss08_c::OnThinkTeraLaser()
                 int i;
                 ccBoss08Eye* eye;
 
-                eye = (ccBoss08Eye*)slaveCtrl[0];
+                eye = GetEyeTbl();
                 for (i = 0; i < 16; i++) {
                     eye->transparency = t;
                     eye->setTransparency = t;
@@ -901,7 +901,7 @@ void ccBoss08_c::OnThinkTeraLaser()
             int i;
             ccBoss08Eye* eye;
 
-            eye = (ccBoss08Eye*)slaveCtrl[0];
+            eye = GetEyeTbl();
             for (i = 0; i < 16; i++) {
                 t = eye->transparency;
                 t -= 0.033333335f;
@@ -938,7 +938,7 @@ void ccBoss08_c::OnThinkTeraLaser()
         ccBoss08Eye* eye;
         int count;
 
-        eye = (ccBoss08Eye*)slaveCtrl[0];
+        eye = GetEyeTbl();
         for (i = 0; i < 16; i++) {
             t = eye->GetSetTransparency();
             t += 0.033333335f;
@@ -1018,7 +1018,7 @@ void ccBoss08_c::OnThinkTeraLaser()
 
         count = actCount++;
         if (count == 30) {
-            eye = (ccBoss08Eye*)slaveCtrl[0];
+            eye = GetEyeTbl();
             for (i = 0; i < 16; i++) {
                 sceVu0CopyVector(posTbl[i], eye[i].pos);
             }
@@ -1145,7 +1145,7 @@ void ccBoss08_c::OnThinkTeraLaser()
             s[0] = 5.0f;
             s[2] = 1.5f;
             m_bossEff = ccBossEffTeraLaserCreate(p, dirc, s, targetPos, TeraLaserDamageCB);
-            eye = (ccBoss08Eye*)slaveCtrl[0];
+            eye = GetEyeTbl();
             for (i = 0; i < 16; i++) {
                 eye[i].OffDraw();
             }
@@ -1160,7 +1160,7 @@ void ccBoss08_c::OnThinkTeraLaser()
             int i;
             ccBoss08Eye* eye;
 
-            eye = (ccBoss08Eye*)slaveCtrl[0];
+            eye = GetEyeTbl();
             for (i = 0; i < 16; i++) {
                 eye[i].OnDraw();
             }

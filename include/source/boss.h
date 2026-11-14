@@ -347,6 +347,10 @@ public:
         master = m;
         slaveID = n;
     }
+    ccBoss* GetMaster()
+    {
+        return master;
+    }
     virtual void Order(int on)
     {
         orderNum = on;
