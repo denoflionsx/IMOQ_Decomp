@@ -8,6 +8,7 @@
 #include "system/syslayer.h"
 #include "system/fade.h"
 
+class ccBltGrp;
 class ccBltGrpChunk;
 class ccBltGrpTbl;
 class ccDrawPacketTag;
@@ -137,6 +138,25 @@ public:
     /* 0x12 */ signed short pad0;
 }; /* size 0x14 */
 typedef char check_size_ccFBTex[sizeof(ccFBTex) == 0x14 ? 1 : -1];
+
+class ccFBSwapTbl {
+public:
+    /* 0x00 */ ccFBSwapTbl* next;
+    /* 0x04 */ unsigned int num;
+    /* 0x08 */ ccFBTex* tbl[1];
+}; /* size 0xc */
+
+class ccBltGrpTex {
+public:
+    /* 0x00 */ char* ccsName;
+    /* 0x04 */ char* texName;
+}; /* size 0x8 */
+
+class ccBltGrpTbl {
+public:
+    /* 0x00 */ ccBltGrpTex* texTbl;
+    /* 0x04 */ ccBltGrp* bltGrp;
+}; /* size 0x8 */
 
 class ccFBPage {
 public:

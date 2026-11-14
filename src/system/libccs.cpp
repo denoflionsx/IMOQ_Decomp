@@ -30,46 +30,6 @@ ccStream* pcmTransStream;
 
 class ccDrawModelParam;
 
-class ccStreamDrawObj {
-public:
-    /* 0x00 */ ccStreamDrawObj* next;
-    /* 0x04 */ ccCoord* coord;
-    /* 0x08 */ ccStreamShadow* shadow;
-
-    ccStreamDrawObj(ccCoord* c, ccStreamShadow* s)
-    {
-        next = 0;
-        coord = c;
-        shadow = s;
-    }
-}; /* size 0xc */
-
-class ccStreamDrawLayer {
-public:
-    /* 0x00 */ ccStreamDrawLayer* next;
-    /* 0x04 */ ccLayer* layer;
-    /* 0x08 */ ccStreamDrawObj* root;
-
-    ccStreamDrawLayer(ccLayer* l)
-    {
-        next = 0;
-        layer = l;
-        root = 0;
-    }
-    ~ccStreamDrawLayer()
-    {
-        ccStreamDrawObj* nxt;
-        ccStreamDrawObj* now;
-
-        for (now = root; now; now = nxt) {
-            nxt = now->next;
-            delete now;
-        }
-
-        root = 0;
-    }
-}; /* size 0xc */
-
 ccStreamReader::ccStreamReader()
 {
 }

@@ -32,22 +32,6 @@ public:
     /* 0x10 */ HIT_MODEL* data;
 };
 
-class ccShadowModel : public ccModel {
-public:
-    /* 0x40 */ ccCoord* coord;
-
-    void Draw(ccDrawModelParam* param);
-    ccShadowModel(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
-        : ccModel(chunk, boneObjTbl, boneObjNum)
-    {
-    }
-    ccShadowModel(const ccShadowModel& orig)
-        : ccModel(orig)
-    {
-        coord = orig.coord;
-    }
-} __attribute__((aligned(16))); /* size 0x50 */
-
 // Null while unresolved
 static inline ccChunkBasis* GetChunk(ccChunkIndex* index)
 {

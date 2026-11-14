@@ -3,14 +3,14 @@
 #define SHADOW_H
 
 #include "libdma.h"
+#include "system/syshelper.h"
 #include "system/syslayer.h"
 #include "system/system.h"
 
 class ccView;
 
-class ccShadowChunk {
+class ccShadowChunk : public ccChunkBasis {
 public:
-    /* 0x00 */ char base[8]; // ccChunkBasis
     /* 0x08 */ signed short pri;
     /* 0x0A */ unsigned short buffx;
     /* 0x0C */ unsigned short buffy;

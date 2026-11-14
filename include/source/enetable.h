@@ -50,7 +50,6 @@ public:
 class ccGimmickTable {
 public:
     /* 0x00 */ ccGimmickParam param;
-    /* 0x24 */ int pad24;
     /* 0x28 */ ccEntry entry;
 }; /* size 0x70 */
 typedef char check_size_ccGimmickTable[sizeof(ccGimmickTable) == 0x70 ? 1 : -1];
@@ -58,7 +57,6 @@ typedef char check_size_ccGimmickTable[sizeof(ccGimmickTable) == 0x70 ? 1 : -1];
 class ccNpcTable {
 public:
     /* 0x00 */ ccNpcParam param;
-    /* 0x24 */ int pad24;
     /* 0x28 */ ccEntry entry;
 }; /* size 0x70 */
 typedef char check_size_ccNpcTable[sizeof(ccNpcTable) == 0x70 ? 1 : -1];

@@ -1539,6 +1539,11 @@ callers to avoid a mask, and with the real type `!f()` needs none while `f() == 
 one. Retail loading a call's argument before its receiver pointer means the call sat in
 an inline function that took the argument as a parameter.
 
+A hole in a recorded layout is alignment, not a member: `ccChunkName` (`char[30]`,
+aligned 8) puts `ccEntry::clut` at 0x20, `ccEntry` at 0x28 in the gimmick and NPC tables,
+and `ccBltGrpChunk` at size 0x38. A placeholder member for such a hole gets a record that
+retail lacks; the vtable pointer and unnamed bit-fields are the only members without one.
+
 A class that one unit uses can still belong to a header: the records place the empty
 `ccBossEffEruption::Draw()` in `bosseff.h` although only `bosseff.cpp` uses the class,
 so `bosseff.h` holds every boss-effect class. Declarations added to a shared header leave

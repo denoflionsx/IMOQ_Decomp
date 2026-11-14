@@ -547,6 +547,22 @@ public:
 }; /* size 0x40 */
 typedef char check_size_ccModel[sizeof(ccModel) == 0x40 ? 1 : -1];
 
+class ccShadowModel : public ccModel {
+public:
+    /* 0x40 */ ccCoord* coord;
+
+    void Draw(ccDrawModelParam* param);
+    ccShadowModel(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
+        : ccModel(chunk, boneObjTbl, boneObjNum)
+    {
+    }
+    ccShadowModel(const ccShadowModel& orig)
+        : ccModel(orig)
+    {
+        coord = orig.coord;
+    }
+} __attribute__((aligned(16))); /* size 0x50 */
+
 class ccObj : public ccCoord {
 public:
     /* 0x90 */ ccChunkIndex* index;
@@ -843,11 +859,10 @@ public:
 
 class ccBltGrpChunk : public ccChunkBasis {
 public:
-    /* 0x08 */ char name[30];
+    /* 0x08 */ ccChunkName name;
     /* 0x28 */ ccBltGrpTexList* texRoot;
     /* 0x2C */ ccBltGrpClutList* clutRoot;
     /* 0x30 */ ccBltGrpChunk* next;
-    /* 0x34 */ int unk34; // Unknown; needed for size 0x38
 
     static ccBltGrpChunk* root;
 
