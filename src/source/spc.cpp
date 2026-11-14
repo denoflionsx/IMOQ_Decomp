@@ -1013,9 +1013,11 @@ void ccSPC::DelWeaponCcs(int listNum, int weaponID)
 {
     if (weaponID >= 0) {
         ccSPCRegistry* rp = &registry[listNum];
+        ccEquipmentParam* ep;
 
         spcTempFileList.category = 7;
-        spcTempFileList.name = ccGetJobWeaponParam(ccGetCharParam(rp->id)->job, weaponID)->ccsname;
+        ep = ccGetJobWeaponParam(ccGetCharParam(rp->id)->job, weaponID);
+        spcTempFileList.name = ep->ccsname;
         ccFileListDeleteOne(&spcTempFileList);
     }
 }

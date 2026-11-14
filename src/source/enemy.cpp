@@ -1203,18 +1203,20 @@ void ccEnemy::affectSkill()
 
 void ccEnemy::clearSkillList()
 {
+    ccEnemySkill* lst;
     int i;
 
     for (i = 0; i < 6; i++) {
-        skillList[i].atkFlag = 0;
-        skillList[i].intFlag = 0;
-        skillList[i].rangeFlag = 0;
-        skillList[i].costFlag = 0;
-        skillList[i].atkId = -1;
-        skillList[i].skiId = -1;
-        skillList[i].percentage = 0.0f;
-        skillList[i].skiParam = 0;
-        skillList[i].skiTarget = 0;
+        lst = &skillList[i];
+        lst->atkFlag = 0;
+        lst->intFlag = 0;
+        lst->rangeFlag = 0;
+        lst->costFlag = 0;
+        lst->atkId = -1;
+        lst->skiId = -1;
+        lst->percentage = 0.0f;
+        lst->skiParam = 0;
+        lst->skiTarget = 0;
     }
 
     skillNum = 0;

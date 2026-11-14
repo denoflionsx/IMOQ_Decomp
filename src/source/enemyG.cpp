@@ -142,13 +142,17 @@ ccChar* ccEntryEnemyG(ccEntry* ent)
 static void ccDestEnemyG(ccEntryObj* obj)
 {
     ccEnemyG* gw = (ccEnemyG*)obj;
+    ccEnemyWeaponCtrl* wc;
+    ccEnemyDustCtrl* dc;
 
-    if (gw->wc) {
-        delete gw->wc;
+    wc = gw->wc;
+    if (wc) {
+        delete wc;
     }
 
-    if (gw->dc) {
-        delete gw->dc;
+    dc = gw->dc;
+    if (dc) {
+        delete dc;
     }
 }
 

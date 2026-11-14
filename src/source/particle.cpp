@@ -592,8 +592,11 @@ void ccParticleAttributeCritical(ccChar* target)
 
 void ccParticleAttributeGuard(ccChar* target, ccChar* attacker)
 {
+    ccEffect* eff;
+
     if (ccCheckTarget(target) && ccCheckTarget(attacker) && effCheckAttributeGuardEntry(target) == -1) {
-        if (effAttributeGuard(target, attacker)) {
+        eff = effAttributeGuard(target, attacker);
+        if (eff) {
             effAddAttributeGuardEntry(target);
         }
     }

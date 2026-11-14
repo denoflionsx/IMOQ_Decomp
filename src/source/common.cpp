@@ -2439,22 +2439,29 @@ int ccChar::CheckCharAttribute(int flag)
 
 void ccClearParamElement(ccCharParamElement* p)
 {
-    p->battleAbility.pAtk = 0;
-    p->battleAbility.pDef = 0;
-    p->battleAbility.pHit = 0;
-    p->battleAbility.pEva = 0;
-    p->battleAbility.mAtk = 0;
-    p->battleAbility.mDef = 0;
-    p->battleAbility.mHit = 0;
-    p->battleAbility.mEva = 0;
-    p->attribute.soil = 0;
-    p->attribute.water = 0;
-    p->attribute.fire = 0;
-    p->attribute.wind = 0;
-    p->attribute.thunder = 0;
-    p->attribute.dark = 0;
-    p->tolerance.spirit = 0;
-    p->tolerance.body = 0;
+    ccBattleAbility* bt;
+    ccAttribute* at;
+    ccTolerance* to;
+
+    bt = &p->battleAbility;
+    bt->pAtk = 0;
+    bt->pDef = 0;
+    bt->pHit = 0;
+    bt->pEva = 0;
+    bt->mAtk = 0;
+    bt->mDef = 0;
+    bt->mHit = 0;
+    bt->mEva = 0;
+    at = &p->attribute;
+    at->soil = 0;
+    at->water = 0;
+    at->fire = 0;
+    at->wind = 0;
+    at->thunder = 0;
+    at->dark = 0;
+    to = &p->tolerance;
+    to->spirit = 0;
+    to->body = 0;
 }
 
 void ccAddParamElement(ccCharParamElement* d, ccCharParamElement* s, int limMax, int limMin)

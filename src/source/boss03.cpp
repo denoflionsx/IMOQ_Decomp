@@ -1594,6 +1594,8 @@ void ccBoss03::OnThinkNeedle()
 
 void ccBoss03::OnThinkDie()
 {
+    int fadeEnd;
+
     switch (actProccess) {
     case 0:
         ccDeleteCmnd(this);
@@ -1611,7 +1613,8 @@ void ccBoss03::OnThinkDie()
         break;
     case 2:
         setTransparency = transparency = m_animateDead.m_transparency;
-        if (m_animateDead.AnimateFade()) {
+        fadeEnd = m_animateDead.AnimateFade();
+        if (fadeEnd) {
             OnExit();
         }
         break;
