@@ -2237,8 +2237,7 @@ void ccEffect::Main()
     case 146:
     case 147:
     case 148:
-    case 149:
-    {
+    case 149: {
         float zz;
         float DELAY = 10.0f;
         short FADE_TIME = lifeTime - (int)DELAY;
@@ -2325,8 +2324,7 @@ void ccEffect::Main()
     case 160:
     case 161:
     case 162:
-    case 163:
-    {
+    case 163: {
         float DELAY = 10.0f;
         short FADE_TIME = lifeTime - (int)DELAY;
 
@@ -2336,8 +2334,7 @@ void ccEffect::Main()
     case 15:
     case 16:
     case 17:
-    case 18:
-    {
+    case 18: {
         float zz;
         float DELAY = 10.0f;
         short FADE_TIME = lifeTime - (int)DELAY;
@@ -2736,8 +2733,7 @@ void ccEffect::Main()
     case 42:
     case 43:
     case 44:
-    case 45:
-    {
+    case 45: {
         float zz;
         float DELAY = 10.0f;
         short FADE_TIME = lifeTime - (int)DELAY;
@@ -2819,8 +2815,7 @@ void ccEffect::Main()
     case 46:
     case 47:
     case 48:
-    case 49:
-    {
+    case 49: {
         float zz;
         float DELAY = 10.0f;
         short FADE_TIME = lifeTime - (int)DELAY;
@@ -2939,8 +2934,7 @@ void ccEffect::Main()
     case 75:
     case 76:
     case 77:
-    case 78:
-    {
+    case 78: {
         float zz;
         float DELAY = 10.0f;
         short FADE_TIME = lifeTime - (int)DELAY;
