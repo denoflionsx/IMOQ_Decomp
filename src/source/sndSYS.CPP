@@ -73,6 +73,17 @@ public:
     /* 0x4 */ unsigned int spuAddr;
 }; /* size 0x8 */
 
+// Loaded bank for sndbase
+class CCSND_BANK {
+public:
+    /* 0x00 */ unsigned int hdAddr;
+    /* 0x04 */ unsigned int bdAddr;
+    /* 0x08 */ unsigned int bdSize;
+    /* 0x0C */ unsigned int bdOfs;
+    /* 0x10 */ unsigned int spuAddr;
+    /* 0x14 */ char bdName[44];
+}; /* size 0x40 */
+
 // Bank-load request for sndbase
 class CCSND_LOAD {
 public:
@@ -82,7 +93,7 @@ public:
     /* 0x0C */ unsigned int bdSize;
     /* 0x10 */ unsigned int sqSize;
     /* 0x14 */ unsigned int spuAddr;
-    /* 0x18 */ char name[0x28];
+    /* 0x18 */ char fileName[40];
 }; /* size 0x40 */
 
 extern unsigned int commseTbl[];
@@ -136,7 +147,7 @@ static unsigned int sbuff[16] __attribute__((aligned(64)));
 static unsigned int sbuff2[16] __attribute__((aligned(64)));
 static unsigned int sbuff3[16] __attribute__((aligned(64)));
 static unsigned int sbuff4[16] __attribute__((aligned(64)));
-static int gBank[16] __attribute__((aligned(64)));
+static CCSND_BANK gBank __attribute__((aligned(64)));
 static SND_STATUS mStatus __attribute__((aligned(64)));
 static CCSND_LOAD dataLoad __attribute__((aligned(64)));
 int sqStatus[3];
@@ -712,7 +723,7 @@ int ccSndCommSeLoad()
         return -1;
     }
 
-    strcpy(dataLoad.name, "\\DATA\\SNDDATA.BIN;1");
+    strcpy(dataLoad.fileName, "\\DATA\\SNDDATA.BIN;1");
     dataLoad.iopAddr = seHDaddrTop;
     dataLoad.ofs = data[0];
     dataLoad.hdSize = data[1];
@@ -730,10 +741,10 @@ int ccSndCommSeLoad()
 
     ccSnd->loadFlag = 0;
     ccSetCSL();
-    gBank[0] = dataLoad.iopAddr;
-    gBank[4] = 0x5010;
-    sndAddr.hdAddr = gBank[0];
-    sndAddr.spuAddr = gBank[4];
+    gBank.hdAddr = dataLoad.iopAddr;
+    gBank.spuAddr = 0x5010;
+    sndAddr.hdAddr = gBank.hdAddr;
+    sndAddr.spuAddr = gBank.spuAddr;
     ccSndCmd(0x9050, (spointer)&sndAddr);
     ccSndCmd(0xA0, 0x1040);
     ccSndCmd(0xB0, 0x100);
@@ -886,7 +897,7 @@ int ccSndSQLoad(int param)
         return -1;
     }
 
-    strcpy(dataLoad.name, "\\DATA\\SNDDATA.BIN;1");
+    strcpy(dataLoad.fileName, "\\DATA\\SNDDATA.BIN;1");
     dataLoad.iopAddr = sqHDaddrTop;
     dataLoad.ofs = sqData->ofs;
     dataLoad.hdSize = sqData->hdSize;
@@ -1314,7 +1325,7 @@ void ccSndChangeData(WaveData* wave, int oldNum)
         return;
     }
 
-    strcpy(dataLoad.name, "\\DATA\\SNDDATA.BIN;1");
+    strcpy(dataLoad.fileName, "\\DATA\\SNDDATA.BIN;1");
     dataLoad.iopAddr = sqHDaddrTop;
     dataLoad.ofs = sqData->ofs;
     dataLoad.hdSize = sqData->hdSize;

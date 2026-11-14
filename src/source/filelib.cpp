@@ -56,7 +56,7 @@ static FILELIST dbgList[128];
 static FILELIST* list3[128];
 static unsigned char exist[128];
 static ccStream* ccsLoad[128];
-static ccStream* ccsPtr2[128];
+static ulong* ccsPtr2[128];
 
 static char* categoryPathTbl[20] = {
     "cdrom0:\\DATA\\cmn.bin",  "cdrom0:\\DATA\\gcmn.bin",   "cdrom0:\\DATA\\demo.bin",    "cdrom0:\\DATA\\desktop.bin", "cdrom0:\\DATA\\toppage.bin",
@@ -611,7 +611,7 @@ static void ccFileListLoad(void* data)
         for (i = 0; i < existNum; i++) {
             while (1) {
                 if (ccsLoad[cmp]) {
-                    ccsPtr2[i] = ccsLoad[cmp];
+                    ccsPtr2[i] = (ulong*)ccsLoad[cmp];
                     cmp++;
                     break;
                 }
@@ -642,7 +642,7 @@ static void ccFileListLoad(void* data)
         for (j = 0; j < sceneFileListNumOld; j++) {
             if (dbgList[j].category == sceneFileList[i].category && strcmp(dbgList[j].name, sceneFileList[i].name) == 0) {
                 existFlag = 1;
-                ccsLoad[i] = ccsPtr2[cmp];
+                ccsLoad[i] = (ccStream*)ccsPtr2[cmp];
                 cmp++;
                 if (openNum) {
                     if (i == sceneFileListNum - 1 || sceneFileList[i].category == 19) {

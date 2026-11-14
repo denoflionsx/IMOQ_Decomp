@@ -200,8 +200,8 @@ void ccLoadDisp::townSetup()
     }
 
     towntype = worldman->GetTownType();
-    strcpy(dest1, townNameTbl[towntype][0]);
-    strcpy(dest2, townNameTbl[towntype][1]);
+    strcpy(dest1, townNameTbl[towntype * 3]);
+    strcpy(dest2, townNameTbl[towntype * 3 + 1]);
     x1 = 256.0f - ccKanjiStrWidth(dest1, 2) / 2.0f;
     y1 = 168.0f;
     x2 = 256.0f - ccKanjiStrWidth(dest2, 2) / 2.0f;
