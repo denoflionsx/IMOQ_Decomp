@@ -422,7 +422,8 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
         text_align = f'--text-align {image["text_align"][unit]} ' if unit in image['text_align'] else ''
         ctors = '--keep-ctors ' if '.ctor' in owned else ''
         sbss = '--strip-sbss ' if '.sbss' in retail_names[unit] else ''
-        variables['link_command'] = (f'&& $python -m tools.buildtools.elf_patcher {extern} {order}{literals}{ctors}{sbss}{text_align}--keep-symbols {keep} --globalize-names {refs_path} '
+        strip = '' if gcc else '--strip-data '
+        variables['link_command'] = (f'&& $python -m tools.buildtools.elf_patcher {extern} {order}{literals}{ctors}{sbss}{strip}{text_align}--keep-symbols {keep} --globalize-names {refs_path} '
             f'--keep-local-names {keep_local} {link_input} {link}')
         dependencies += [str(path) for path in sorted(sources - {src})]
         ninja.build(obj, rule, str(src), implicit=dependencies, implicit_outputs=[raw] + outputs, variables=variables)

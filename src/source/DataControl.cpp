@@ -13,20 +13,6 @@
 #include "system/sysview.h"
 #include "system/system.h"
 
-// NUL-separated lines; an empty line ends the message
-static char* STR_YES = "YES\0";
-static char* STR_NO = "NO\0";
-static char* STR_LV = "Lv. ";
-static char* STR_ALLTIME = "Time";
-static char* STR_NODETA = "Unused";
-static char* STR_MEMORYCARD = "MEMORY CARD\0";
-static char* STR_SLOT1 = "slot 1";
-static char* STR_SLOT2 = "slot 2";
-static char* STR_DATA = "Data";
-static char* STR_CLEAR = " Data Flag\0";
-static char* STR_PARODY = " Parody Mode";
-static char* STR_NOFLG_DETA = "No Data Flag\0";
-
 #include "source/namemsg.h"
 
 static inline void SetPosII(ccSprite* s, int x, int y)

@@ -266,7 +266,34 @@ def function_sections(elf):
             and isinstance(symbol['st_shndx'], int) and elf.get_section(symbol['st_shndx']).name == '.text'}
 
 
-def discard_unkept(data, keep, keep_ctors=False, strip_sbss=False):
+def unreferenced_local_data(elf, sections, drop, exported):
+    """File-local data that no kept section or assembly refers to; retail's linker stripped it."""
+    candidates, shared = set(), set()
+    for _, symbol in symbols(elf):
+        index = symbol['st_shndx']
+        if not isinstance(index, int) or symbol['st_info']['type'] == 'STT_SECTION' or sections[index].name not in ('.data', '.sdata', '.bss', '.sbss'):
+            continue
+        if symbol['st_info']['type'] == 'STT_OBJECT' and symbol['st_info']['bind'] == 'STB_LOCAL' and symbol.name not in exported:
+            candidates.add(index)
+        else:
+            shared.add(index)
+    candidates -= shared
+    gone = set()
+    while True:
+        used = set()
+        for section in sections:
+            source = section['sh_info']
+            if section['sh_type'] != 'SHT_REL' or source in drop or source in gone or not sections[source]['sh_flags'] & 2:
+                continue
+            symtab = elf.get_section(section['sh_link'])
+            used.update(symtab.get_symbol(r['r_info_sym'])['st_shndx'] for r in section.iter_relocations())
+        more = candidates - used - gone
+        if not more:
+            return gone
+        gone |= more
+
+
+def discard_unkept(data, keep, keep_ctors=False, strip_sbss=False, strip_data=False, exported=frozenset()):
     """Discard unowned definitions, their literals, and catalog entries."""
     elf = read_elf(data)
     sections = list(elf.iter_sections())
@@ -278,6 +305,8 @@ def discard_unkept(data, keep, keep_ctors=False, strip_sbss=False):
             continue
         if sections[index].name == '.vtables' or (strip_sbss and sections[index].name == '.sbss' and symbol['st_info']['bind'] != 'STB_LOCAL'):
             drop.add(index)
+    if strip_data:
+        drop |= unreferenced_local_data(elf, sections, drop, exported)
     if not drop:
         return
     drop = dropped_rodata(elf, drop)
@@ -429,6 +458,7 @@ def main():
     parser.add_argument('--order', type=Path, help='function order for units the layout places out of compiler order')
     parser.add_argument('--keep-ctors', action='store_true', help='retain the initializer pointer table explicitly selected by the layout')
     parser.add_argument('--strip-sbss', action='store_true', help="discard small-bss definitions that retail's copy of the unit does not name")
+    parser.add_argument('--strip-data', action='store_true', help='discard file-local data that no kept section refers to')
     parser.add_argument('--literals', type=Path, help='retail values of shared fallback literals')
     parser.add_argument('--data-literals', type=Path, help="retail values of literals in the unit's assembly-owned rodata")
     parser.add_argument('--text-align', type=int, help='retail text alignment that the assembled source does not record')
@@ -444,8 +474,10 @@ def main():
     if args.data_literals:
         data_literals = {name: bytes.fromhex(value) for name, value in
                          (line.split() for line in args.data_literals.read_text().splitlines())}
+    keep_local = set(args.keep_local_names.read_text().splitlines())
+    exported_data = set(args.globalize_names.read_text().splitlines()) - keep_local
     # Discard first, so only used literals need a binding.
-    discard_unkept(data, set(args.keep_symbols.read_text().split()), args.keep_ctors, args.strip_sbss)
+    discard_unkept(data, set(args.keep_symbols.read_text().split()), args.keep_ctors, args.strip_sbss, args.strip_data, exported_data)
     gone, bound_data = extern_sections(data, args.extern_section, data_literals)
     literals = {}
     if args.literals:
@@ -464,8 +496,6 @@ def main():
     empty = ['.text'] if text is not None and text['sh_size'] == 0 else []
     for section in [*gone, *empty, '.discard', *([] if args.keep_ctors else ['.ctor']), '.debug', '.line', '.mdebug', '.mdebug.eabi64']:
         arguments += ['--remove-section', section, '--remove-section', '.rel' + section]
-    keep_local = set(args.keep_local_names.read_text().splitlines())
-    exported_data = set(args.globalize_names.read_text().splitlines()) - keep_local
     arguments += [argument for name in local_symbols(data, exported_data, keep_local) for argument in ('--globalize-symbol', name)]
     objcopy(args.output, arguments)
 

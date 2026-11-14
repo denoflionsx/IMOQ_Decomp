@@ -480,8 +480,8 @@ Duplicate overlay definitions receive an image suffix; maps retain original name
 
 The link uses `-nodead`: MWLD 2.4 crashes when dead-stripping with retail functions
 as roots, and 3.0b38/3.0b52 reject the assembly objects' symbol sizes. Link copies
-omit unused functions, their private literals and catalogs, debug sections, and
-unselected `.ctor` entries. Explicit `.ctor` ownership retains the compiler's
+omit unused functions, their private literals and catalogs, unreferenced file-local
+data, debug sections, and unselected `.ctor` entries. Explicit `.ctor` ownership retains the compiler's
 initializer pointers and their relocations; GCMN selects its three entries in
 retail order. The LCF writes `_overlay_group_addresses` after the empty exception
 table and places `errno`, a common symbol that `sdk/libc/errno.c` defines, after the

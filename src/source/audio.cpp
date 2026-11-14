@@ -1,11 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\audio.cpp"
 #pragma stale_helper_args(a0, a1)
 #include "include_asm.h"
-static char* STR_STR_MODE = "Movie Mode";
-static char* STR_SND_MODE = "Sound Mode";
-// NUL-separated lines for ccKanjiStrSeparate
-static char* STR_STR_LOCK = "#YClear the game#W\0for #YVol.\0#W movies.\0Watch movies \0you've obtained.\0"
-                            "Change desktop \0music.\0???\0#YClear the game#W.\0Cannot be used in\0Parody Mode.\0";
 #include "source/namemsg.h"
 // Vector destructors nest three deep
 #pragma inline_depth(4)

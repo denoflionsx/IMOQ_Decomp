@@ -20,15 +20,6 @@
 
 #include "source/mailer.h"
 
-static char* STR_YES = "YES\0";
-static char* STR_NO = "NO\0";
-static char* STR_NORES = "Don't reply\0";
-static char* STR_SEND_COMP = "Reply sent.\0";
-static char* STR_SEL_REMAIL = "Choose reply e-mail.\0";
-static char* STR_SEND_MAIL = "Send e-mail?\0";
-static char* STR_NEWMAIL = "You have new mail.\0";
-static char* STR_MAIL = "You have \0 new mail.\0No new mail.\0 new mails.\0";
-
 #include "source/namemsg.h"
 
 static inline float GetTransparency(ccCoord* c)

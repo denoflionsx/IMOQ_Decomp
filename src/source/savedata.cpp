@@ -16,16 +16,6 @@
 #include "system/sysview.h"
 #include "system/system.h"
 
-// NUL-separated lines; empty line ends
-static char* STR_YES = "YES\0";
-static char* STR_NO = "NO\0";
-static char* STR_LV = "Lv. ";
-static char* STR_ALLTIME = "Time";
-static char* STR_NODETA = "Unused";
-static char* STR_DATA = "Data";
-static char* STR_CLEAR = " Data Flag\0";
-static char* STR_PARODY = " Parody Mode";
-
 #include "source/namemsg.h"
 
 static inline void SetFrameOf(float x, float y, float w, float h, float cx, float cy, float ax, float ay, ccLayer* l)
