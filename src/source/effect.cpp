@@ -4611,6 +4611,18 @@ ccEffect* effBoneFragment(float* p, float* d, float v, float r, int n, int c)
     return eff;
 }
 
+// Starts table generator n at pos
+static inline void StartTableGenerator(int n, float* pos)
+{
+    ccParticleGenerator* gp;
+
+    gp = new ccParticleGenerator(&particleGeneratorTbl[n], 0, 0, 0, 0);
+    if (gp) {
+        sceVu0CopyVector(gp->pos, pos);
+        startParticleGenerator(gp);
+    }
+}
+
 #pragma opt_propagation off
 int effCrushBarrel(float* p, int c)
 {
@@ -4619,18 +4631,13 @@ int effCrushBarrel(float* p, int c)
     int n = 15;
     float r = 50.0f;
     float v = 18.0f;
-    ccParticleGenerator* gp;
 
     sceVu0CopyVector(pp, p);
     pp[2] += r;
     ZeroVector(tt);
     tt[0] = DEG2RAD(-0x4000);
     effWoodFragment(p, tt, v, r, n, c);
-    gp = new ccParticleGenerator(&particleGeneratorTbl[110], 0, 0, 0, 0);
-    if (gp) {
-        sceVu0CopyVector(gp->pos, p);
-        startParticleGenerator(gp);
-    }
+    StartTableGenerator(110, p);
 
     return 1;
 }
@@ -4642,18 +4649,13 @@ int effCrushEgg(float* p, int c)
     int n = 15;
     float r = 50.0f;
     float v = 18.0f;
-    ccParticleGenerator* gp;
 
     sceVu0CopyVector(pp, p);
     pp[2] += r;
     ZeroVector(tt);
     tt[0] = DEG2RAD(-0x4000);
     effEggshellFragment(p, tt, v, r, n, c);
-    gp = new ccParticleGenerator(&particleGeneratorTbl[110], 0, 0, 0, 0);
-    if (gp) {
-        sceVu0CopyVector(gp->pos, p);
-        startParticleGenerator(gp);
-    }
+    StartTableGenerator(110, p);
 
     return 1;
 }
@@ -4665,18 +4667,13 @@ int effCrushPot(float* p, int c)
     int n = 15;
     float r = 50.0f;
     float v = 18.0f;
-    ccParticleGenerator* gp;
 
     sceVu0CopyVector(pp, p);
     pp[2] += r;
     ZeroVector(tt);
     tt[0] = DEG2RAD(-0x4000);
     effPotFragment(p, tt, v, r, n, c);
-    gp = new ccParticleGenerator(&particleGeneratorTbl[110], 0, 0, 0, 0);
-    if (gp) {
-        sceVu0CopyVector(gp->pos, p);
-        startParticleGenerator(gp);
-    }
+    StartTableGenerator(110, p);
 
     return 1;
 }
@@ -4688,18 +4685,13 @@ int effCrushCorpse(float* p, int c)
     int n = 15;
     float r = 50.0f;
     float v = 18.0f;
-    ccParticleGenerator* gp;
 
     sceVu0CopyVector(pp, p);
     pp[2] += r;
     ZeroVector(tt);
     tt[0] = DEG2RAD(-0x4000);
     effBoneFragment(p, tt, v, r, n, c);
-    gp = new ccParticleGenerator(&particleGeneratorTbl[110], 0, 0, 0, 0);
-    if (gp) {
-        sceVu0CopyVector(gp->pos, p);
-        startParticleGenerator(gp);
-    }
+    StartTableGenerator(110, p);
 
     return 1;
 }

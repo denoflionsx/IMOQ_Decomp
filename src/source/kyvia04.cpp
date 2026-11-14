@@ -1499,13 +1499,14 @@ void ccBossKyvia04::TogetherCharPos(float* Pos, int ExFlg)
 // Magic damage callback
 int ccBossKyvia04::KyviaMagicDamage(float* pos)
 {
+    int flg;
     ccChar* ch;
     int i;
 
     for (i = 0; i < 3; i++) {
         ch = ccPartyManager.GetMemberChar(i);
         if (ccCheckTarget(ch) && ch->HP > 0) {
-            ccBossSkillDamage(CORE_THIS, ch, 0x26);
+            flg = ccBossSkillDamage(CORE_THIS, ch, 0x26);
         }
     }
 

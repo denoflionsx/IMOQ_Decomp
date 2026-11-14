@@ -967,13 +967,14 @@ int ccBossKyvia03::CheckDmgSmokeEff()
 // Magic damage callback
 int ccBossKyvia03::KyviaMagicDamage(float* pos)
 {
+    int flg;
     ccChar* ch;
     int i;
 
     for (i = 0; i < 3; i++) {
         ch = ccPartyManager.GetMemberChar(i);
         if (ccCheckTarget(ch) && ch->HP > 0) {
-            ccBossSkillDamage(CORE_THIS, ch, 0x26);
+            flg = ccBossSkillDamage(CORE_THIS, ch, 0x26);
         }
     }
 

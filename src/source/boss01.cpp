@@ -249,10 +249,8 @@ void ccBoss01::Main()
     condition.hold = 0;
     DrawCross();
     if ((lockPlayer || m_bEraseTarget) && !CheckEpitaph()) {
-        short* pp = &((ccBossParam*)personality)->PPcount;
-
-        if (*pp > 0) {
-            (*pp)++;
+        if (((ccBossParam*)personality)->PPcount > 0) {
+            ((ccBossParam*)personality)->PPcount++;
         }
     }
 }

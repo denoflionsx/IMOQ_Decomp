@@ -2858,11 +2858,16 @@ void ccParticleCtrlParticleCountUp()
 
 ccParticle* ccParticleCtrlGenerateParticle()
 {
+    ccParticle* result;
+
     if (particleThreadStrFlag) {
-        return particleSystemStr->GenerateParticle();
+        result = particleSystemStr->GenerateParticle();
+    }
+    else {
+        result = particleSystem->GenerateParticle();
     }
 
-    return particleSystem->GenerateParticle();
+    return result;
 }
 
 int ccCheckParticleGenerator(ccParticleGenerator* gp)

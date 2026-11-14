@@ -311,7 +311,8 @@ int ccBoss06::ExecPatternIndex(int* _patTbl, int _index)
             int target = patTbl[index++];
 
             if (target < 0) {
-                abs(ccRand());
+                int n = abs(ccRand());
+
                 chNum = 0;
                 for (i = 0; i < 3; i++) {
                     ccChar* ch = ccPartyManager.GetMemberChar(i);
@@ -374,10 +375,8 @@ void ccBoss06::Main()
     ccBoss::Main();
     condition.hold = 0;
     if ((lockPlayer || m_bEraseTarget) && !CheckEpitaph()) {
-        short* pp = &((ccBossParam*)personality)->PPcount;
-
-        if (*pp > 0) {
-            (*pp)++;
+        if (((ccBossParam*)personality)->PPcount > 0) {
+            ((ccBossParam*)personality)->PPcount++;
         }
     }
 }
@@ -1063,7 +1062,6 @@ void ccBoss06::OnThinkLightBall()
 
 void ccBoss06::OnThinkWave()
 {
-    unsigned int frameNow;
     int aws;
     float p[4];
     float s[4];
@@ -1076,12 +1074,11 @@ void ccBoss06::OnThinkWave()
         actProccess++;
         break;
     case 1:
-        frameNow = anm->frameNow;
-        if (frameNow < 40) {
+        if (anm->frameNow < 40) {
             break;
         }
 
-        if (frameNow == 40) {
+        if (anm->frameNow == 40) {
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
             scFadeDef->EntryFlash(15, 0x00E0FFFF);
         }

@@ -412,7 +412,8 @@ int ccBoss05::ExecPatternIndex(int* patTbl, int index)
             int target = patTbl[index++];
 
             if (target < 0) {
-                abs(ccRand());
+                int n = abs(ccRand());
+
                 chNum = 0;
                 for (i = 0; i < 3; i++) {
                     ccChar* ch = ccPartyManager.GetMemberChar(i);
@@ -580,10 +581,8 @@ void ccBoss05::Main()
             }
 
             {
-                short* pp = &((ccBossParam*)personality)->PPcount;
-
-                if (*pp > 0) {
-                    (*pp)++;
+                if (((ccBossParam*)personality)->PPcount > 0) {
+                    ((ccBossParam*)personality)->PPcount++;
                 }
             }
         }
@@ -1370,10 +1369,8 @@ void ccBoss05::OnThinkWave()
 
     cnt = actCount++;
     {
-        short* pp = &((ccBossParam*)personality)->PPcount;
-
-        if (*pp > 0) {
-            (*pp)++;
+        if (((ccBossParam*)personality)->PPcount > 0) {
+            ((ccBossParam*)personality)->PPcount++;
         }
     }
 
@@ -1895,10 +1892,8 @@ void ccBoss05Brother::Main()
     ccBoss::Main();
     condition.hold = 0;
     if (m_parent->lockPlayer) {
-        short* pp = &((ccBossParam*)personality)->PPcount;
-
-        if (*pp > 0) {
-            (*pp)++;
+        if (((ccBossParam*)personality)->PPcount > 0) {
+            ((ccBossParam*)personality)->PPcount++;
         }
     }
 }

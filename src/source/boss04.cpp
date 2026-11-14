@@ -448,7 +448,8 @@ int ccBoss04::ExecPatternIndex(int* patTbl, int index)
             int target = patTbl[index++];
 
             if (target < 0) {
-                abs(ccRand());
+                int n = abs(ccRand());
+
                 chNum = 0;
                 for (i = 0; i < 3; i++) {
                     ccChar* ch = ccPartyManager.GetMemberChar(i);
@@ -916,6 +917,7 @@ void ccBoss04::OnThinkExecPrediction()
 
 int ccBoss04::OnMeteoSworm()
 {
+    int effId;
     float cp[4];
     float ep[4];
     float cpos[4];
@@ -928,7 +930,7 @@ int ccBoss04::OnMeteoSworm()
     switch (actSubProccess) {
     case 0:
         if (actSubCount++ == 0) {
-            ccBossEffMagicSquareCreate(pos, 2);
+            effId = ccBossEffMagicSquareCreate(pos, 2);
             OffDraw();
         }
 

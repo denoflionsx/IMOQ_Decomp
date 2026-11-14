@@ -1476,9 +1476,13 @@ void WORLD::DrawMiniMap()
 
 WORLD::WORLD()
 {
-    worldman->GetWordParamPtr(0, 0, worldman->A);
-    worldman->GetWordParamPtr(0, 1, worldman->B);
-    worldman->GetWordParamPtr(0, 2, worldman->C);
+    WORDPARAM* w0;
+    WORDPARAM* w1;
+    WORDPARAM* w2;
+
+    w0 = worldman->GetWordParamPtr(0, 0, worldman->A);
+    w1 = worldman->GetWordParamPtr(0, 1, worldman->B);
+    w2 = worldman->GetWordParamPtr(0, 2, worldman->C);
     isHacked = 2;
     snowfirst = 0;
 }

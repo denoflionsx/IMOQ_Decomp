@@ -1603,7 +1603,11 @@ locals was declared between those blocks: at its point of use in a `case` body, 
 object lacks, respell its definition: a C-style cast for `static_cast`, two assignments
 for one (`size = n * 4; size = (size + 15) & ~15;`), the call result held in the local
 (`T* p = new T(...)`, `int count = actCount++;`), named constants (`n0 = 214;`), or an
-accessor for a table load (`ccPartyManager.GetMemberChar(i)`). Fix storage before order:
+accessor for a table load (`ccPartyManager.GetMemberChar(i)`). A merged local that nothing
+reads held a call's result (`aws = anmw->AnimateForward();`, `flg = ccBossSkillDamage(...)`);
+any dead store gives the same record, so take the call whose type and meaning fit the
+name. A local we record and retail does not was an inline function's (the boss's seed
+loops, a generator start) or a member read at each use. Fix storage before order:
 reordering alone moves registers where the accessor is still missing. A local that retail
 records merged (`r2`) where ours keeps a register usually took its value from an inline
 function's return: `ccSpadAlloc` for scratchpad structures, `ccLayer::GetActive()`,

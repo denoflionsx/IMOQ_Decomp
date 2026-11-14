@@ -162,6 +162,32 @@ public:
     void _BeginBlink(int count, unsigned int color);
     void _InitPress();
 
+    void EntrySeedCmndTarget()
+    {
+        ccBoss08Seed* seed = m_seedTbl;
+        int i;
+
+        for (i = 0; i < 8; i++) {
+            if (!seed->CheckExit()) {
+                seed->EntryCmndTarget();
+            }
+
+            seed++;
+        }
+    }
+    void EraseSeedCmndTarget()
+    {
+        ccBoss08Seed* seed = m_seedTbl;
+        int i;
+
+        for (i = 0; i < 8; i++) {
+            if (!seed->CheckExit()) {
+                seed->EraseCmndTarget();
+            }
+
+            seed++;
+        }
+    }
     void ShotSeed(int num)
     {
         ccBoss08Seed* tbl = m_seedTbl;
@@ -945,7 +971,6 @@ void ccBoss08::OnThinkFlash()
     int i;
     ccChar* ch;
     sceVu0FVECTOR tposP;
-    ccBoss08Seed* seed;
 
     switch (actProccess) {
     case 0:
@@ -996,14 +1021,7 @@ void ccBoss08::OnThinkFlash()
             }
 
             EntryCmndTarget();
-            seed = m_seedTbl;
-            for (i = 0; i < 8; i++) {
-                if (!seed->CheckExit()) {
-                    seed->EntryCmndTarget();
-                }
-
-                seed++;
-            }
+            EntrySeedCmndTarget();
 
             _ChangeVibeType(0);
             ChangeAction(0, 1, 4);
@@ -1100,19 +1118,11 @@ void ccBoss08::OnThinkDie()
     sceVu0FVECTOR offset;
     int count;
     sceVu0FVECTOR cp;
-    ccBoss08Seed* seed;
 
     switch (actProccess) {
     case 0:
         EraseCmndTarget();
-        seed = m_seedTbl;
-        for (count = 0; count < 8; count++) {
-            if (!seed->CheckExit()) {
-                seed->EraseCmndTarget();
-            }
-
-            seed++;
-        }
+        EraseSeedCmndTarget();
 
         LockPlayer(0);
         m_bossEff = ccGetBossEffAdrs(ccBossEffDeadCreate(pos, 0, 0));
@@ -1173,7 +1183,6 @@ void ccBoss08::OnThinkMagic()
     sceVu0FVECTOR vp;
     sceVu0FVECTOR tposP;
     float d;
-    ccBoss08Seed* seed;
 
     count = actCount++;
     switch (actProccess) {
@@ -1186,14 +1195,7 @@ void ccBoss08::OnThinkMagic()
 
         CalcTargetInfo();
         EraseCmndTarget();
-        seed = m_seedTbl;
-        for (count = 0; count < 8; count++) {
-            if (!seed->CheckExit()) {
-                seed->EraseCmndTarget();
-            }
-
-            seed++;
-        }
+        EraseSeedCmndTarget();
 
         LockPlayer(1);
         ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
@@ -1249,14 +1251,7 @@ void ccBoss08::OnThinkMagic()
         if (count == 15) {
             UnlockPlayer();
             EntryCmndTarget();
-            seed = m_seedTbl;
-            for (count = 0; count < 8; count++) {
-                if (!seed->CheckExit()) {
-                    seed->EntryCmndTarget();
-                }
-
-                seed++;
-            }
+            EntrySeedCmndTarget();
 
             ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
             changeCamera(1);

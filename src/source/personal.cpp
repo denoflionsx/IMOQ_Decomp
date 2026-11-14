@@ -2922,7 +2922,6 @@ int ccAI::CureSPC(ccChar* target, int sid)
     int iid;
     ccSpcChar* tp;
     ccSpcChar* op;
-    int item; // Not a retail local
 
     if (selfFlag && target != bodyPtr) {
         return 0;
@@ -2989,8 +2988,7 @@ int ccAI::CureSPC(ccChar* target, int sid)
         op = (ccSpcChar*)CheckSkillOtherSPC(r);
         if (op && (checkSkillOtherSPCFlag == -1 || ((rand() >> 3) & 1))) {
             nm2 = tp->CheckSysMsgID();
-            item = checkSkillOtherSPCFlag;
-            if (item != -1) {
+            if (checkSkillOtherSPCFlag != -1) {
                 if (r == 178) {
                     nm2 |= 0x90000;
                 }
@@ -3007,7 +3005,7 @@ int ccAI::CureSPC(ccChar* target, int sid)
                 }
             }
 
-            ccAISysMsgSendP(nm2, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, item, 0);
+            ccAISysMsgSendP(nm2, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, checkSkillOtherSPCFlag, 0);
             return 0;
         }
     }
@@ -3038,7 +3036,6 @@ int ccAI::CureOtherSPC(int sid)
     ccSpcChar* op;
     ccSpcChar* tp;
     ccCondition* cd;
-    int item; // Not a retail local
 
     if (selfFlag) {
         return 0;
@@ -3088,8 +3085,7 @@ int ccAI::CureOtherSPC(int sid)
                                 op = (ccSpcChar*)CheckSkillOtherSPC(r);
                                 if (op && (checkSkillOtherSPCFlag == -1 || ((rand() >> 3) & 1))) {
                                     nm2 = tp->CheckSysMsgID();
-                                    item = checkSkillOtherSPCFlag;
-                                    if (item != -1) {
+                                    if (checkSkillOtherSPCFlag != -1) {
                                         if (r == 178) {
                                             nm2 |= 0x90000;
                                         }
@@ -3106,7 +3102,7 @@ int ccAI::CureOtherSPC(int sid)
                                         }
                                     }
 
-                                    ccAISysMsgSendP(nm2, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, item, 0);
+                                    ccAISysMsgSendP(nm2, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, checkSkillOtherSPCFlag, 0);
                                     continue;
                                 }
                             }
@@ -3145,7 +3141,6 @@ int ccAI::CureOnlyCharmConfusionOtherSPC()
     ccSpcChar* op;
     ccSpcChar* tp;
     ccCondition* cd;
-    int item; // Not a retail local
 
     if (selfFlag) {
         return 0;
@@ -3194,8 +3189,7 @@ int ccAI::CureOnlyCharmConfusionOtherSPC()
                                 op = (ccSpcChar*)CheckSkillOtherSPC(r);
                                 if (op && (checkSkillOtherSPCFlag == -1 || ((rand() >> 3) & 1))) {
                                     nm2 = tp->CheckSysMsgID();
-                                    item = checkSkillOtherSPCFlag;
-                                    if (item != -1) {
+                                    if (checkSkillOtherSPCFlag != -1) {
                                         if (r == 178) {
                                             nm2 |= 0x90000;
                                         }
@@ -3212,7 +3206,7 @@ int ccAI::CureOnlyCharmConfusionOtherSPC()
                                         }
                                     }
 
-                                    ccAISysMsgSendP(nm2, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, item, 0);
+                                    ccAISysMsgSendP(nm2, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, checkSkillOtherSPCFlag, 0);
                                     continue;
                                 }
                             }
@@ -3251,7 +3245,6 @@ int ccAI::CureOnlyParalysisSleepOtherSPC()
     ccSpcChar* op;
     ccSpcChar* tp;
     ccCondition* cd;
-    int item; // Not a retail local
 
     if (selfFlag) {
         return 0;
@@ -3300,8 +3293,7 @@ int ccAI::CureOnlyParalysisSleepOtherSPC()
                                 op = (ccSpcChar*)CheckSkillOtherSPC(r);
                                 if (op && (checkSkillOtherSPCFlag == -1 || ((rand() >> 3) & 1))) {
                                     nm2 = tp->CheckSysMsgID();
-                                    item = checkSkillOtherSPCFlag;
-                                    if (item != -1) {
+                                    if (checkSkillOtherSPCFlag != -1) {
                                         if (r == 178) {
                                             nm2 |= 0x90000;
                                         }
@@ -3318,7 +3310,7 @@ int ccAI::CureOnlyParalysisSleepOtherSPC()
                                         }
                                     }
 
-                                    ccAISysMsgSendP(nm2, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, item, 0);
+                                    ccAISysMsgSendP(nm2, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, checkSkillOtherSPCFlag, 0);
                                     continue;
                                 }
                             }
@@ -8602,7 +8594,6 @@ int ccAI::ResurrectSPC()
     ccSpcChar* op;
     ccSpcChar* tp;
     ccCondition* cd;
-    int item; // Not a retail local
 
     if (selfFlag) {
         return 0;
@@ -8634,15 +8625,14 @@ int ccAI::ResurrectSPC()
                             op = (ccSpcChar*)CheckSkillOtherSPC(180);
                             if (op && (checkSkillOtherSPCFlag == -1 || ((rand() >> 3) & 1))) {
                                 nm = tp->CheckSysMsgID();
-                                item = checkSkillOtherSPCFlag;
-                                if (item != -1) {
+                                if (checkSkillOtherSPCFlag != -1) {
                                     nm |= 0xB0000;
                                 }
                                 else {
                                     nm |= 0x50000;
                                 }
 
-                                ccAISysMsgSendP(nm, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, item, 0);
+                                ccAISysMsgSendP(nm, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, checkSkillOtherSPCFlag, 0);
                                 return 0;
                             }
                         }
@@ -8673,7 +8663,6 @@ int ccAI::HealSPC(ccChar* target, float rate)
     ccSpcChar* cp;
     ccSpcChar* op;
     ccCondition* cd;
-    int item; // Not a retail local
 
     mhp = 9999;
     tp = 0;
@@ -8736,15 +8725,14 @@ int ccAI::HealSPC(ccChar* target, float rate)
         op = (ccSpcChar*)CheckHealSkillOtherSPC(1);
         if (op && (checkHealSkillOtherSPCFlag == -1 || (rand() >> 3))) {
             nm = tp->CheckSysMsgID();
-            item = checkHealSkillOtherSPCFlag;
-            if (item != -1) {
+            if (checkHealSkillOtherSPCFlag != -1) {
                 nm |= 0x80000;
             }
             else {
                 nm |= 0x20000;
             }
 
-            ccAISysMsgSendP(nm, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, item, 0);
+            ccAISysMsgSendP(nm, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, checkHealSkillOtherSPCFlag, 0);
             return 0;
         }
     }
