@@ -1636,6 +1636,11 @@ ccEnemyBreath::~ccEnemyBreath()
     }
 }
 
+static inline void BindEffectClut(ccEff* effect, ccStream* stream, const char* name)
+{
+    effect->tex.clutChunk = static_cast<ccClutChunk*>(stream->GetChunkAdrsF(name, 0));
+}
+
 void ccEnemyBreath::initBreath(ccEnemyBrInfo* bi)
 {
     ccEnemyBrPart* bp0;
@@ -1656,10 +1661,7 @@ void ccEnemyBreath::initBreath(ccEnemyBrInfo* bi)
         bp->binfo = bi;
         bp->eff = new ccEff((ccEffChunk*)bi->ccsc->GetChunkAdrsF(bi->effName, 0), 0);
         if (*bi->cltName) {
-            ccStream* sc = bi->ccsc;
-            ccEff* eff = bp->eff;
-
-            eff->tex.clutChunk = (ccClutChunk*)sc->GetChunkAdrsF(bi->cltName, 0);
+            BindEffectClut(bp->eff, bi->ccsc, bi->cltName);
         }
 
         bp0->next = bp;

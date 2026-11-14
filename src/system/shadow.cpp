@@ -1162,25 +1162,13 @@ ccShadowPacketList* ccShadowPacket::GetPacketList(int alpha)
     return ptbl2;
 }
 
-#define SKIP_DATA(t)                                                                                                                                                     \
-    if ((1 << ((t)->id >> 4)) & 0x39) {                                                                                                                                  \
-        (t) = (sceDmaTag*)((char*)(t) + ((t)->qwc + 1) * 16);                                                                                                            \
-    }
-
 void ccShadowPacket::AddPacket(int alpha, void* tag1, void* tag2)
 {
     ccShadowPacketList* plist;
-    sceDmaTag* t1;
-    sceDmaTag* t2;
 
     plist = GetPacketList(alpha);
     if (plist->tage) {
-        t1 = plist->tage;
-        t2 = (sceDmaTag*)tag2;
-        SKIP_DATA(t1);
-        SKIP_DATA(t2);
-        t2->next = t1->next;
-        t1->next = (sceDmaTag*)tag1;
+        AddPacketAfter((sceDmaTag*)tag1, (sceDmaTag*)tag2, plist->tage);
         plist->tage = (sceDmaTag*)tag2;
     }
     else {

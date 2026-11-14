@@ -1325,11 +1325,8 @@ void ccStream::CompleteChunk()
     }
 }
 
-void ccStream::CompleteDecodeSetup()
+inline void ccStream::CompleteSubst()
 {
-    CompleteIndexChunkAdrs();
-    CompleteChunkAdrs();
-    CompleteChunk();
     for (ccMaterialChunk* mc = materialChunkRoot; mc; mc = mc->next) {
         mc->index->subst = new ccMaterial(mc);
     }
@@ -1337,6 +1334,14 @@ void ccStream::CompleteDecodeSetup()
     for (ccLightChunk* lc = lightChunkRoot; lc; lc = lc->next) {
         lc->index->subst = ccCreateLight(lc);
     }
+}
+
+void ccStream::CompleteDecodeSetup()
+{
+    CompleteIndexChunkAdrs();
+    CompleteChunkAdrs();
+    CompleteChunk();
+    CompleteSubst();
 }
 
 void ccAnmNote::DelAll()

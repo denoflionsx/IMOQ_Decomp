@@ -273,6 +273,7 @@ public:
     void CompleteIndexChunkAdrs();
     void CompleteChunkAdrs();
     void CompleteChunk();
+    void CompleteSubst();
     void CompleteDecodeSetup();
     void DecodeHeaderSection();
     void DecodeIndexSection();
