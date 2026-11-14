@@ -82,11 +82,6 @@ void* particleCcsAdrs[245];
 
 // Sync 2: head height; 3: half height
 
-static inline float* PosOf(ccChar* c)
-{
-    return c->pos;
-}
-
 static ccParticleCtrl* particleSystem;
 static ccParticleCtrl* particleSystemStr;
 static unsigned int generatorSerialNum;

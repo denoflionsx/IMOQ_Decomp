@@ -206,16 +206,6 @@ static ccFileList stfRollFileList[4] = {
     { 3, "stfroll4" },
 };
 
-static inline char* PlName()
-{
-    return saveData->plName;
-}
-
-static inline char* PlRealName()
-{
-    return saveData->plRealName;
-}
-
 static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, int bufferSize)
 {
     int writeIndex;

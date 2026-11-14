@@ -4211,11 +4211,6 @@ int ccAI::CheckTarget(ccChar* tp)
     return ccCheckTarget(tp);
 }
 
-static inline short* SkillListOf(ccSaveData* s, int id)
-{
-    return s->skillList[id];
-}
-
 int ccAI::CheckSkillList(int skillID)
 {
     int i;

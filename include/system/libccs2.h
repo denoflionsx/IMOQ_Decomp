@@ -170,4 +170,26 @@ inline void* GetSubst(ccAnm* anm, char* name)
     return anm->GetSubstAdrsF(name, 0);
 }
 
+inline void AddSubstMaterial(ccAnmModifyMatAll* mma, ccMaterial* material)
+{
+    int m;
+    int n;
+
+    for (m = 0; m < mma->modifyMatNum; m++) {
+        if (ccCmpChunkName(*mma->modifyMatTbl[m].name, material->chunk->index->name)) {
+            int num = mma->modifyMatTbl[m].substNum;
+            ccMaterial** tbl = mma->modifyMatTbl[m].substTbl;
+
+            for (n = 0; n < num; n++) {
+                if (tbl[n] == material) {
+                    return;
+                }
+            }
+
+            mma->modifyMatTbl[m].substTbl[mma->modifyMatTbl[m].substNum++] = material;
+            return;
+        }
+    }
+}
+
 #endif

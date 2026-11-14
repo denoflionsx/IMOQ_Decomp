@@ -130,11 +130,6 @@ inline float* ccGetWorldPos(ccCoord* c)
     return c->lwMatrix[3];
 }
 
-inline void SetPanelStatus(ccMenuCtrl* m, short st)
-{
-    m->panelStatus = st;
-}
-
 inline void SetNoteProcess(ccAnm* a, void (*func)(ccAnmNote*))
 {
     a->funcNoteProcess = func;

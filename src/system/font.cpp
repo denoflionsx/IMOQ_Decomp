@@ -18,16 +18,6 @@ static char fontTempStr[128];
 
 void vLineSend();
 
-// "#0" and "#1" in messages expand to these
-inline char* PlName()
-{
-    return saveData->plName;
-}
-
-inline char* PlRealName()
-{
-    return saveData->plRealName;
-}
 void vLineSysInit(int n);
 
 inline void FlipDown(int* f)

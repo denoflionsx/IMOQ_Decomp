@@ -399,4 +399,28 @@ inline ccCharBaseParam* BaseOf(ccChar* c)
     return c->base;
 }
 
+inline float* PosOf(ccChar* c)
+{
+    return c->pos;
+}
+
+inline void CopyDircOf(float* d, ccChar* c)
+{
+    sceVu0CopyVector(d, c->dirc);
+}
+
+inline void SetTransparencyOf(ccChar* c, float t)
+{
+    c->transparency = t;
+    c->setTransparency = t;
+}
+
+inline void GetCondition(ccChar* c, ccCondition*& out)
+{
+    ccCondition* p;
+
+    p = &c->condition;
+    out = p;
+}
+
 #endif

@@ -21,11 +21,6 @@
 #include "source/player.h"
 #include "source/common.h"
 
-inline void SetForbid(short f, ccMenuCtrl* m)
-{
-    m->forbid = f;
-}
-
 class ccDummyPosChunk;
 
 int ccSkillCheckType(int id);

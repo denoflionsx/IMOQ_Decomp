@@ -166,4 +166,19 @@ inline void DecFlip(ccLayer* l)
     }
 }
 
+inline void SetActiveView(const ccCam& cam)
+{
+    ccLayer::active->view->SetView(cam, 0);
+}
+
+inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, float cx, float cy, float sx, float sy)
+{
+    l->view->SetFrame(x, y, w, h, cx, cy, sx, sy);
+}
+
+inline void SetFrameOf(float x, float y, float w, float h, float cx, float cy, float ax, float ay, ccLayer* l)
+{
+    l->view->SetFrame(x, y, w, h, cx, cy, ax, ay);
+}
+
 #endif

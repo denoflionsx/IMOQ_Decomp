@@ -32,11 +32,6 @@ inline void SetWallpaper(ccSaveData* s, int no)
     s->dtWallpaper = no;
 }
 
-inline char EventStatus(ccSaveData* s, int id)
-{
-    return s->eventStatus[id];
-}
-
 // FAKEMATCH: dead store
 inline void Idle()
 {
@@ -220,11 +215,6 @@ void Acces_control::DelData()
         delete ScrLayer;
         ScrLayer = 0;
     }
-}
-
-static inline int WallOn(ccSaveData* sd, int no)
-{
-    return *(no / 32 + sd->dtWallpaperList) & (1 << (no % 32));
 }
 
 void Acces_control::AddWallList()

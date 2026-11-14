@@ -347,14 +347,6 @@ static inline int IsType(ccChar* c, int m)
     return r;
 }
 
-static inline void GetCondition(ccChar* c, ccCondition*& out)
-{
-    ccCondition* p;
-
-    p = &c->condition;
-    out = p;
-}
-
 static inline ccSpcParam* SpcParamOf(ccChar* c)
 {
     return (ccSpcParam*)c->personality;

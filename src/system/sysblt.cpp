@@ -6,6 +6,7 @@
 #include "system/sysframe.h"
 #include "system/syslayer.h"
 #include "system/system.h"
+#include "system/sysdl.h"
 
 inline void AddPacketAfter(sceDmaTag* tag, sceDmaTag* head, sceDmaTag* tail)
 {
@@ -19,25 +20,6 @@ inline void AddPacketAfter(sceDmaTag* tag, sceDmaTag* head, sceDmaTag* tail)
 
     tail->next = tag->next;
     tag->next = head;
-}
-
-inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* tail)
-{
-    _sceDmaTag* t;
-
-    if (c->useGrp->dtag0) {
-        t = tail;
-        if ((1 << (t->id >> 4)) & 0x39) {
-            t = (_sceDmaTag*)((char*)t + (t->qwc + 1) * 16);
-        }
-
-        t->next = c->useGrp->dtag0;
-        c->useGrp->dtag0 = head;
-    }
-    else {
-        c->useGrp->dtag0 = head;
-        c->useGrp->dtag1 = tail;
-    }
 }
 
 void ccBltData::Init(unsigned char type, unsigned char psm, unsigned short w, unsigned short h)

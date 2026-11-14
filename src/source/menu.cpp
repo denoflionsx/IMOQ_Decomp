@@ -578,11 +578,6 @@ static inline int CheckProtect(ccSaveData* s, int code)
     return s->protectArea[code / 32] & (1 << (code % 32));
 }
 
-static inline void BreakProtect(ccSaveData* s, int code)
-{
-    s->protectArea[code / 32] |= 1 << (code % 32);
-}
-
 static inline void AddFountainCount(ccSaveData* s, int n)
 {
     s->fountainCount[n]++;
@@ -670,25 +665,10 @@ static inline void AddTradeCount(int charType, int id)
     saveData->AddTradeCount(charType, id);
 }
 
-static inline void SetAlphaBlendType(ccSprite* s, int t)
-{
-    s->alphaBlendType = t;
-}
-
 static inline void SetScale(ccSprite* s, float x, float y)
 {
     s->sx = x;
     s->sy = y;
-}
-
-static inline int GetCamType(ccSaveData* sd)
-{
-    return sd->camType;
-}
-
-static inline void SetCamType(ccSaveData* sd, int t)
-{
-    sd->camType = t;
 }
 
 // Stock switches of a trader's three lists
@@ -765,11 +745,6 @@ static inline void SetTactics(ccSaveData* s, int t)
     s->tactics = t;
 }
 
-static inline void SetCursol(ccMessage* m, int c)
-{
-    m->cursol = c;
-}
-
 static inline ccSaveDataInfo* SaveInfo(ccSaveSys* ss, int n)
 {
     return &ss->info[n];
@@ -835,11 +810,6 @@ static inline ccItemList* SpcTradeRow(ccSaveData* s, int n)
 static inline char* ImpItemListOf(ccSaveData* s)
 {
     return s->impItemList;
-}
-
-static inline short* SkillListOf(ccSaveData* s, int id)
-{
-    return s->skillList[id];
 }
 
 static inline ccItemList* PlItemListOf(ccSaveData* s)
@@ -1180,11 +1150,6 @@ static inline ccBattleAbility* EnemyAbility(ccChar* c)
 static inline ccBattleAbility* BossAbility(ccChar* c)
 {
     return &((ccBossParam*)c->personality)->real.battleAbility;
-}
-
-static inline int InBattle(ccGame* g)
-{
-    return g->inBattle;
 }
 
 static inline void DrainAlpha4(ccMenuCtrl* m)
@@ -2756,14 +2721,6 @@ void ccMenuCtrl::ExceptionDisp()
         GtNewMenuDisp();
         break;
     }
-}
-
-static inline void GetCondition(ccChar* c, ccCondition*& out)
-{
-    ccCondition* p;
-
-    p = &c->condition;
-    out = p;
 }
 
 static const float sNormalSpeed = 1.0f;
@@ -14682,10 +14639,6 @@ void ccMenuCtrl::FountainMenu2()
     }
 }
 
-static inline char* PlName()
-{
-    return saveData->plName;
-}
 // Spirit's question; honesty upgrades the piece by ground affinity
 void ccMenuCtrl::FountainMenu3()
 {

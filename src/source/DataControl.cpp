@@ -673,11 +673,6 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
     }
 }
 
-static inline void SetFrameOf(float x, float y, float w, float h, float cx, float cy, float ax, float ay, ccLayer* l)
-{
-    l->view->SetFrame(x, y, w, h, cx, cy, ax, ay);
-}
-
 void Data_Control::Init()
 {
     int n;

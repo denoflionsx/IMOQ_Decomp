@@ -87,21 +87,6 @@ inline float InBattleDist(ccGame* g)
     return g->inBattleDist;
 }
 
-inline void SetPanelStatus(short st, ccMenuCtrl* m)
-{
-    m->panelStatus = st;
-}
-
-inline void SetMapStatus(short st, ccMenuCtrl* m)
-{
-    m->mapStatus = st;
-}
-
-inline void SetPlAttack(short f, ccMenuCtrl* m)
-{
-    m->plAttack = f;
-}
-
 inline char SaveMapMode(ccSaveData* s, int n)
 {
     return s->mapMode[n];
@@ -631,11 +616,6 @@ static void ccSortCmnd(ccChar* cmnd)
 inline ccSpcChar* SpcCharOf(ccChar* c)
 {
     return (ccSpcChar*)c;
-}
-
-inline int InBattle(ccGame* g)
-{
-    return g->inBattle;
 }
 
 // Enemies, then objects, then party. f adds the wider arc; 2 cycles

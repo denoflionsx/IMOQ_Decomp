@@ -58,11 +58,6 @@ inline ccCoord* GetObjCoord(ccAnm* a, char* name)
     return (ccCoord*)a->GetSubstAdrsF(name, 0);
 }
 
-inline void SetActiveView(const ccCam& cam)
-{
-    ccLayer::active->view->SetView(cam, 0);
-}
-
 int ccOpening_Control::Main()
 {
     switch (m_MainAct) {
@@ -688,11 +683,6 @@ void ccOpening_Control::SetVolCcs()
     }
 
     SetStream(ccsc);
-}
-
-static inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, float cx, float cy, float sx, float sy)
-{
-    l->view->SetFrame(x, y, w, h, cx, cy, sx, sy);
 }
 
 void ccOpening_Control::Init()

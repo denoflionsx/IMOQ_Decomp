@@ -151,4 +151,9 @@ public:
 typedef char check_size_ccMask[sizeof(ccMask) == 0xd8 ? 1 : -1];
 #endif
 
+inline void SetAlphaBlendType(ccSprite* s, int t)
+{
+    s->alphaBlendType = t;
+}
+
 #endif

@@ -18,11 +18,6 @@
 
 #include "source/namemsg.h"
 
-static inline void SetFrameOf(float x, float y, float w, float h, float cx, float cy, float ax, float ay, ccLayer* l)
-{
-    l->view->SetFrame(x, y, w, h, cx, cy, ax, ay);
-}
-
 int SaveData_control::MainSaveData_control()
 {
     switch (SaveMode) {

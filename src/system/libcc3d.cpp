@@ -21,6 +21,7 @@
 #include "system/sysframe.h"
 #include "system/thread.h"
 #include "source/vector.h"
+#include "system/sysdl.h"
 
 extern const ulong alphaBlendTbl[];
 
@@ -2465,25 +2466,6 @@ public:
     /* 0x1A4 */ float y3;
     /* 0x1A8 */ unsigned int vif3[2];
 }; /* size 0x1B0 */
-
-inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* tail)
-{
-    _sceDmaTag* t;
-
-    if (c->useGrp->dtag0) {
-        t = tail;
-        if ((1 << (t->id >> 4)) & 0x39) {
-            t = (_sceDmaTag*)((char*)t + (t->qwc + 1) * 16);
-        }
-
-        t->next = c->useGrp->dtag0;
-        c->useGrp->dtag0 = head;
-    }
-    else {
-        c->useGrp->dtag0 = head;
-        c->useGrp->dtag1 = tail;
-    }
-}
 
 inline void* zzGetWork(ccDrawPacketCtrl* c, int size)
 {

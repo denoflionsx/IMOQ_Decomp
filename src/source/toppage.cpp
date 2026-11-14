@@ -153,11 +153,6 @@ inline void ccThToppageCtrl::_SetCommand(int cmd)
     }
 }
 
-inline void SetActiveView(const ccCam& cam)
-{
-    ccLayer::active->view->SetView(cam, 0);
-}
-
 void ccThToppageCtrl::Main()
 {
     ccAnm* anm;

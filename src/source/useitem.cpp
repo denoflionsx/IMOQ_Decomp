@@ -356,11 +356,6 @@ inline void OpenInfoMsg(char* m0, char* m1, char* m2)
     ccMsg->OpenInfo(m0, m1, m2, 0, -1, -1);
 }
 
-inline void SetPanelStatus(ccMenuCtrl* m, short st)
-{
-    m->panelStatus = st;
-}
-
 inline void SetBgStatus(ccMenuCtrl* m, short st)
 {
     m->bgStatus = st;

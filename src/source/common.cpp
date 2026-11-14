@@ -2983,11 +2983,6 @@ inline void ReduceErosion(ccSaveData* data, int erosion)
     }
 }
 
-inline int CheckPartyMemberExp(ccSaveData* data, int member)
-{
-    return data->partyMemberExp & (1 << member);
-}
-
 inline void AddExperience(ccCharBaseParam* base, int exp)
 {
     exp += base->exp;

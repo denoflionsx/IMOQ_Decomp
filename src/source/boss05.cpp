@@ -169,12 +169,6 @@ inline void MagicCamera(float* vp, float* d, float* offset)
     cameraSetView(vp, 3);
 }
 
-inline void SetTransparencyOf(ccChar* c, float t)
-{
-    c->transparency = t;
-    c->setTransparency = t;
-}
-
 static char* Boss05AnmTbl[25] = {
     0, 0, 0, "ANM_ex51act1", 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex5xnut", "ANM_ex5xact", "ANM_ex5xdea0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };

@@ -43,11 +43,6 @@ static inline void SetPosFI(ccSprite* s, float x, int y)
     s->dy = y;
 }
 
-static inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, float cx, float cy, float sx, float sy)
-{
-    l->view->SetFrame(x, y, w, h, cx, cy, sx, sy);
-}
-
 static inline ulong SelCol(int n)
 {
     return ccSpriteColorTable[n];
@@ -60,11 +55,6 @@ static inline void SetSelColor(ccSprite* s)
 
     sp->color[0][0] = (col & 0xFF) | ((col & 0xFF00) << 24);
     sp->color[0][1] = (sp->color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);
-}
-
-static inline int BbsFlag(int th, int msg)
-{
-    return SaveOf()->bbsList[th][msg];
 }
 
 static inline void SetBbsFlag(int th, int msg, int v)

@@ -1535,27 +1535,6 @@ static inline void AddModifyMatName(ccAnmModifyMatAll* mma, char (*name)[30])
     mma->modifyMatTbl[mma->matNum++].name = name;
 }
 
-static inline void AddSubstMaterial(ccAnmModifyMatAll* mma, ccMaterial* material)
-{
-    int m;
-    int n;
-
-    for (m = 0; m < mma->modifyMatNum; m++) {
-        if (ccCmpChunkName(*mma->modifyMatTbl[m].name, material->chunk->index->name)) {
-            int num = mma->modifyMatTbl[m].substNum;
-            ccMaterial** tbl = mma->modifyMatTbl[m].substTbl;
-
-            for (n = 0; n < num; n++) {
-                if (tbl[n] == material) {
-                    return;
-                }
-            }
-
-            mma->modifyMatTbl[m].substTbl[mma->modifyMatTbl[m].substNum++] = material;
-            return;
-        }
-    }
-}
 // Builds scene objects, binds animation slots, sorts per-layer draw lists
 void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
 {

@@ -6,29 +6,11 @@
 #include "system/sysview.h"
 #include "system/system.h"
 #include "system/font.h"
+#include "system/sysdl.h"
 
 static const ulong ccFadeGIFtag[2] = { 0x80A2400000000001, 0x51515151 };
 ccScFade* scFadeSys;
 ccScFade* scFadeDef;
-
-inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* tail)
-{
-    _sceDmaTag* t;
-
-    if (c->useGrp->dtag0) {
-        t = tail;
-        if ((1 << (t->id >> 4)) & 0x39) {
-            t = (_sceDmaTag*)((char*)t + (t->qwc + 1) * 16);
-        }
-
-        t->next = c->useGrp->dtag0;
-        c->useGrp->dtag0 = head;
-    }
-    else {
-        c->useGrp->dtag0 = head;
-        c->useGrp->dtag1 = tail;
-    }
-}
 
 ccScFade::ccScFade()
 {

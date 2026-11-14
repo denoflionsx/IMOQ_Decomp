@@ -290,4 +290,29 @@ void ccOpenGameOverMenu();
 int ccGetNowMaxColor(int n, int m);
 int ccGetParamColor(int n0, int n1);
 
+inline void SetPlAttack(short f, ccMenuCtrl* m)
+{
+    m->plAttack = f;
+}
+
+inline void SetForbid(short f, ccMenuCtrl* m)
+{
+    m->forbid = f;
+}
+
+inline void SetPanelStatus(ccMenuCtrl* m, short st)
+{
+    m->panelStatus = st;
+}
+
+inline void SetPanelStatus(short st, ccMenuCtrl* m)
+{
+    m->panelStatus = st;
+}
+
+inline void SetMapStatus(short st, ccMenuCtrl* m)
+{
+    m->mapStatus = st;
+}
+
 #endif

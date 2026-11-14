@@ -138,11 +138,6 @@ static inline void SetEffClut(void* eff, ccClutChunk* clut)
     static_cast<ccEff*>(eff)->tex.clutChunk = clut;
 }
 
-static inline float* PosOf(ccChar* c)
-{
-    return c->pos;
-}
-
 static inline ccEff* TexOf(ccEffect* e)
 {
     return static_cast<ccEff*>(e->effPtr);

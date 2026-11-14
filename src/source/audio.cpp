@@ -312,11 +312,6 @@ void Audio_control::DelData()
     }
 }
 
-static inline int BgmOn(ccSaveData* sd, int no)
-{
-    return *(no / 32 + sd->dtBgmList) & (1 << (no % 32));
-}
-
 static inline int StrOn(ccSaveData* sd, int no)
 {
     return *(no / 32 + sd->dtStrList) & (1 << (no % 32));

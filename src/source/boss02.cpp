@@ -59,11 +59,6 @@ inline void CopyPosOf(float* d, ccChar* c)
     sceVu0CopyVector(d, c->pos);
 }
 
-inline void CopyDircOf(float* d, ccChar* c)
-{
-    sceVu0CopyVector(d, c->dirc);
-}
-
 static void ccThBoss02Delete(void* bs)
 {
     delete (ccBoss02*)bs;

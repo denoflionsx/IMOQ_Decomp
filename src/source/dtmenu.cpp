@@ -45,16 +45,6 @@ static inline void SetScreenOffset(ccSaveData* sd, int x, int y)
     sd->screenY = y;
 }
 
-static inline int GetCamType(ccSaveData* sd)
-{
-    return sd->camType;
-}
-
-static inline void SetCamType(ccSaveData* sd, int t)
-{
-    sd->camType = t;
-}
-
 static inline void SetThreadParam(ccTscb* t, int p)
 {
     t->param[0] = p;
@@ -71,16 +61,6 @@ static inline char* NextName(ccDtMenu* m, short*& d)
 
     d++;
     return l->element->str;
-}
-
-static inline void SetAlphaBlendType(ccSprite* s, int t)
-{
-    s->alphaBlendType = t;
-}
-
-static inline void SetCursol(ccMessage* m, int c)
-{
-    m->cursol = c;
 }
 
 static inline void SetDeleteFunc(ccTscb* t, void (*f)(void*), void* p)

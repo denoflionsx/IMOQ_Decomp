@@ -239,4 +239,60 @@ inline ccSaveData* SaveOf()
     return saveData;
 }
 
+// "#0" and "#1" in messages expand to these
+inline char* PlName()
+{
+    return saveData->plName;
+}
+
+inline char* PlRealName()
+{
+    return saveData->plRealName;
+}
+
+inline char EventStatus(ccSaveData* s, int id)
+{
+    return s->eventStatus[id];
+}
+
+inline int WallOn(ccSaveData* sd, int no)
+{
+    return *(no / 32 + sd->dtWallpaperList) & (1 << (no % 32));
+}
+
+inline int BgmOn(ccSaveData* sd, int no)
+{
+    return *(no / 32 + sd->dtBgmList) & (1 << (no % 32));
+}
+
+inline int BbsFlag(int th, int msg)
+{
+    return SaveOf()->bbsList[th][msg];
+}
+
+inline int CheckPartyMemberExp(ccSaveData* data, int member)
+{
+    return data->partyMemberExp & (1 << member);
+}
+
+inline int GetCamType(ccSaveData* sd)
+{
+    return sd->camType;
+}
+
+inline void SetCamType(ccSaveData* sd, int t)
+{
+    sd->camType = t;
+}
+
+inline void BreakProtect(ccSaveData* s, int code)
+{
+    s->protectArea[code / 32] |= 1 << (code % 32);
+}
+
+inline short* SkillListOf(ccSaveData* s, int id)
+{
+    return s->skillList[id];
+}
+
 #endif

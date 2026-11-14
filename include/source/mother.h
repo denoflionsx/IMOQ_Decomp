@@ -150,4 +150,9 @@ inline void SetPauseFlag(int sw, ccGame* g)
     g->pauseFlag = sw;
 }
 
+inline int InBattle(ccGame* g)
+{
+    return g->inBattle;
+}
+
 #endif

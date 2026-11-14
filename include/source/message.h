@@ -109,4 +109,9 @@ typedef char check_size_ccChatMsg[sizeof(ccChatMsg) == 0x1a0 ? 1 : -1];
 extern ccMessage* ccMsg;
 extern ccChatMsg* ccChat;
 
+inline void SetCursol(ccMessage* m, int c)
+{
+    m->cursol = c;
+}
+
 #endif

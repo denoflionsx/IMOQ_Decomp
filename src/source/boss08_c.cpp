@@ -179,12 +179,6 @@ static inline void GetOffsetPos(float* out, float* tpos, float d, float x, float
     ccTransPosP2W(out, out);
 }
 
-inline void SetTransparencyOf(ccChar* c, float t)
-{
-    c->transparency = t;
-    c->setTransparency = t;
-}
-
 // Sets cp 2.22 units from tpos along d
 inline void DriftPos(float* cp, float* tpos, float d)
 {

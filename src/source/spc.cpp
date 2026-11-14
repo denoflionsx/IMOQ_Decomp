@@ -1750,11 +1750,6 @@ int ccSpcRegistryNum()
     return ccSpcManager.registryNum;
 }
 
-inline int CheckPartyMemberExp(ccSaveData* data, int member)
-{
-    return data->partyMemberExp & (1 << member);
-}
-
 void ccSpcCheckLevelUp()
 {
     int n;

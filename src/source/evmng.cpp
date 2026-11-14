@@ -707,11 +707,6 @@ static inline void SetEnablePhase(ccEvent* event, int phase)
     event->enablePhase = phase;
 }
 
-inline void SetPlAttack(short f, ccMenuCtrl* m)
-{
-    m->plAttack = f;
-}
-
 static inline void SetDtForbid(ccDtMenu* menu, int f)
 {
     menu->forbid = f;
@@ -725,11 +720,6 @@ static inline void RequestDtMenu(ccDtMenu* menu, int request)
 static inline void SetRotSpeed(ccAI* ai, int sp)
 {
     ai->gRotSp = sp;
-}
-
-static inline void BreakProtect(ccSaveData* s, int code)
-{
-    s->protectArea[code / 32] |= 1 << (code % 32);
 }
 
 static inline void SetEventFlag(ccSaveData* data, int grp, int num)
@@ -754,24 +744,9 @@ static inline void RequestMenu(ccMenuCtrl* menu, int request, int mode)
     menu->firstTime = 1;
 }
 
-inline void SetForbid(short f, ccMenuCtrl* m)
-{
-    m->forbid = f;
-}
-
 inline void SetTargetForbid(short f, ccMenuCtrl* m)
 {
     m->targetForbid = f;
-}
-
-inline void SetPanelStatus(short st, ccMenuCtrl* m)
-{
-    m->panelStatus = st;
-}
-
-inline void SetMapStatus(short st, ccMenuCtrl* m)
-{
-    m->mapStatus = st;
 }
 
 static inline int GameStatus(ccGame* g)
@@ -782,11 +757,6 @@ static inline int GameStatus(ccGame* g)
 static inline int EventPhaseOf(ccEvent* event)
 {
     return event->enablePhase;
-}
-
-inline char EventStatus(ccSaveData* s, int id)
-{
-    return s->eventStatus[id];
 }
 
 static inline void SetEventStatus(ccSaveData* data, int index, int num)
@@ -944,21 +914,6 @@ static const signed char OPERATE_FIRST = 0;
 static const signed char OPERATE_END = 18;
 static const signed char OPERATE_SF_FIRST = 19;
 static const signed char OPERATE_SF_END = 29;
-
-static inline int WallOn(ccSaveData* sd, int no)
-{
-    return *(no / 32 + sd->dtWallpaperList) & (1 << (no % 32));
-}
-
-static inline int BgmOn(ccSaveData* sd, int no)
-{
-    return *(no / 32 + sd->dtBgmList) & (1 << (no % 32));
-}
-
-static inline int BbsFlag(int th, int msg)
-{
-    return SaveOf()->bbsList[th][msg];
-}
 
 static inline void SetBbsFlag(int th, int msg, int value)
 {
