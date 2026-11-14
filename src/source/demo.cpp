@@ -8,6 +8,7 @@
 #include "source/opening.h"
 #include "source/sndlib.h"
 #include "source/DataControl.h"
+#include "source/sdmng.h"
 #include "system/thread.h"
 
 static ccFileList DemoFileList[5] = {

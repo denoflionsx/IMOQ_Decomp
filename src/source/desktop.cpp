@@ -9,6 +9,11 @@
 #include "source/mailer.h"
 #include "source/savedata.h"
 #include "source/webnews.h"
+#include "source/htmltbl.h"
+#include "source/MediaTbl.h"
+#include "source/mailtbl.h"
+#include "source/menuwin.h"
+#include "source/wavetbl.h"
 #include "system/libccs.h"
 #include "system/thread.h"
 
