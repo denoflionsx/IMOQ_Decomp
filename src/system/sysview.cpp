@@ -129,8 +129,7 @@ void ccView::SetView(const ccCam& cam, float (*mat)[4])
     S* s;
     float proj;
 
-    s = (S*)ccSys->spadAdrs;
-    ccSys->spadAdrs += sizeof(S);
+    s = (S*)ccSpadAlloc(sizeof(S));
     if (mat) {
         sceVu0MulMatrix(s->m0, mat, (float(*)[4])cam.matrix);
     }

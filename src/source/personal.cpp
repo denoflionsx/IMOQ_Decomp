@@ -3903,12 +3903,14 @@ ccChar* ccAI::SearchTargetNear(int targetType, int forceFlag)
     ccChar* cmnd;
     ccChar* ret;
     ccCondition* cp;
+    float zOfst;
 
     s = (S*)ccSpadAlloc(sizeof(S));
     ret = 0;
     sceVu0CopyVector(s->posP0, bodyPtr->posP);
     sceVu0CopyVector(s->posW0, bodyPtr->pos);
-    s->posW0[2] += 0.8f * bodyPtr->base->height;
+    zOfst = 0.8f * bodyPtr->base->height;
+    s->posW0[2] += zOfst;
     s->distm = -1.0f;
     cp = bodyPtr->GetCondition();
     if (bodyPtr->condition.charm) {
@@ -3999,13 +4001,15 @@ int ccAI::CountTargetInArea(int targetType, float range)
     ccChar* cmnd;
     ccEntryObj* cmndE;
     ccCondition* cp;
+    float zOfst;
     int result;
 
     s = (S*)ccSpadAlloc(sizeof(S));
     result = 0;
     sceVu0CopyVector(s->posP0, bodyPtr->posP);
     sceVu0CopyVector(s->posW0, bodyPtr->pos);
-    s->posW0[2] += 0.8f * bodyPtr->base->height;
+    zOfst = 0.8f * bodyPtr->base->height;
+    s->posW0[2] += zOfst;
     cp = bodyPtr->GetCondition();
     if (bodyPtr->condition.charm) {
         if (targetType & 6) {
@@ -4113,12 +4117,14 @@ ccChar* ccAI::SearchDebuffUnusedEnemy(int sid)
     S* s;
     ccChar* cmnd;
     ccChar* ret;
+    float zOfst;
 
     s = (S*)ccSpadAlloc(sizeof(S));
     ret = 0;
     sceVu0CopyVector(s->posP0, bodyPtr->posP);
     sceVu0CopyVector(s->posW0, bodyPtr->pos);
-    s->posW0[2] += 0.8f * bodyPtr->base->height;
+    zOfst = 0.8f * bodyPtr->base->height;
+    s->posW0[2] += zOfst;
     s->distm = -1.0f;
     cmnd = cmndEneRoot;
     if (cmnd) {
@@ -4168,12 +4174,14 @@ ccChar* ccAI::SearchBuffUnusedFellow(int sid)
     S* s;
     ccChar* cmnd;
     ccChar* ret;
+    float zOfst;
 
     s = (S*)ccSpadAlloc(sizeof(S));
     ret = 0;
     sceVu0CopyVector(s->posP0, bodyPtr->posP);
     sceVu0CopyVector(s->posW0, bodyPtr->pos);
-    s->posW0[2] += 0.8f * bodyPtr->base->height;
+    zOfst = 0.8f * bodyPtr->base->height;
+    s->posW0[2] += zOfst;
     s->distm = -1.0f;
     cmnd = cmndPcRoot;
     if (cmnd) {

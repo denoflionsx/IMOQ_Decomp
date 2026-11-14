@@ -23,10 +23,8 @@ void ccAnmCtrlColor_Init(char*& work, void* ctrl, unsigned int flag)
         break;
     case 2: {
         ccAnmCtrlColorLinerWork* w = (ccAnmCtrlColorLinerWork*)work;
-        ccAnmCtrlColorLiner* liner = (ccAnmCtrlColorLiner*)ctrl;
-
-        w->val = liner->keyTbl[0].val;
-        w->key = &liner->keyTbl[1];
+        w->val = ((ccAnmCtrlColorLiner*)ctrl)->keyTbl[0].val;
+        w->key = &((ccAnmCtrlColorLiner*)ctrl)->keyTbl[1];
         w->fcnt = 0;
         work += sizeof(ccAnmCtrlColorLinerWork);
         break;
@@ -138,10 +136,8 @@ void ccAnmCtrlFloat_Init(char*& work, void* ctrl, unsigned int flag)
         break;
     case 2: {
         ccAnmCtrlFloatLinerWork* w = (ccAnmCtrlFloatLinerWork*)work;
-        ccAnmCtrlFloatLiner* liner = (ccAnmCtrlFloatLiner*)ctrl;
-
-        w->val = liner->keyTbl[0].val;
-        w->key = &liner->keyTbl[1];
+        w->val = ((ccAnmCtrlFloatLiner*)ctrl)->keyTbl[0].val;
+        w->key = &((ccAnmCtrlFloatLiner*)ctrl)->keyTbl[1];
         w->fcnt = 0;
         work += sizeof(ccAnmCtrlFloatLinerWork);
         break;
@@ -251,12 +247,10 @@ void ccAnmCtrlFVec3_Init(char*& work, void* ctrl, unsigned int flag)
         break;
     case 2: {
         ccAnmCtrlFVec3LinerWork* w = (ccAnmCtrlFVec3LinerWork*)work;
-        ccAnmCtrlFVec3Liner* liner = (ccAnmCtrlFVec3Liner*)ctrl;
-
-        w->x = liner->keyTbl[0].x;
-        w->y = liner->keyTbl[0].y;
-        w->z = liner->keyTbl[0].z;
-        w->key = &liner->keyTbl[1];
+        w->x = ((ccAnmCtrlFVec3Liner*)ctrl)->keyTbl[0].x;
+        w->y = ((ccAnmCtrlFVec3Liner*)ctrl)->keyTbl[0].y;
+        w->z = ((ccAnmCtrlFVec3Liner*)ctrl)->keyTbl[0].z;
+        w->key = &((ccAnmCtrlFVec3Liner*)ctrl)->keyTbl[1];
         w->fcnt = 0;
         work += sizeof(ccAnmCtrlFVec3LinerWork);
         break;

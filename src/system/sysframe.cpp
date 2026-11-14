@@ -69,35 +69,35 @@ static const signed char BlockTbl_16S[8][4] = {
 // In 256-byte blocks
 int ccGetTexBuffSizeSub(unsigned char psm, unsigned short w, unsigned short h)
 {
-    int s;
     int p;
+    int s;
 
     switch (psm) {
     default:
         ccHalt();
     case PSMCT32:
-        p = psmct32Tbl[((h - 1) & 31) / 8][((w - 1) & 63) / 8];
-        s = ((w + 63) / 64) * ((h + 31) / 32);
+        s = psmct32Tbl[((h - 1) & 31) / 8][((w - 1) & 63) / 8];
+        p = ((w + 63) / 64) * ((h + 31) / 32);
         break;
     case PSMCT16:
-        p = psmct16Tbl[((h - 1) & 63) / 8][((w - 1) & 63) / 16];
-        s = ((w + 63) / 64) * ((h + 63) / 64);
+        s = psmct16Tbl[((h - 1) & 63) / 8][((w - 1) & 63) / 16];
+        p = ((w + 63) / 64) * ((h + 63) / 64);
         break;
     case PSMCT16S:
-        p = psmct16sTbl[((h - 1) & 63) / 8][((w - 1) & 63) / 16];
-        s = ((w + 63) / 64) * ((h + 63) / 64);
+        s = psmct16sTbl[((h - 1) & 63) / 8][((w - 1) & 63) / 16];
+        p = ((w + 63) / 64) * ((h + 63) / 64);
         break;
     case PSMT8:
-        p = psmt8Tbl[((h - 1) & 63) / 16][((w - 1) & 127) / 16];
-        s = ((w + 127) / 128) * ((h + 63) / 64);
+        s = psmt8Tbl[((h - 1) & 63) / 16][((w - 1) & 127) / 16];
+        p = ((w + 127) / 128) * ((h + 63) / 64);
         break;
     case PSMT4:
-        p = psmt4Tbl[((h - 1) & 127) / 16][((w - 1) & 127) / 32];
-        s = ((w + 127) / 128) * ((h + 127) / 128);
+        s = psmt4Tbl[((h - 1) & 127) / 16][((w - 1) & 127) / 32];
+        p = ((w + 127) / 128) * ((h + 127) / 128);
         break;
     }
 
-    return p - 31 + s * 32;
+    return s - 31 + p * 32;
 }
 
 // In quadwords
