@@ -1,9 +1,5 @@
+#include "eeregs.h"
 #include "eetypes.h"
-
-#define VIF1_FBRST ((volatile unsigned int*)0x10003C10)
-#define VIF1_ERR ((volatile unsigned int*)0x10003C20)
-#define VIF1_FIFO ((volatile u_long128*)0x10005000)
-#define GIF_CTRL ((volatile unsigned int*)0x10003000)
 
 void sceGsResetPath(void)
 {

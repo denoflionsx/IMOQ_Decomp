@@ -20,6 +20,7 @@
 
 #include "cchalt.h"
 #include "eekernel.h"
+#include "eeregs.h"
 #include "libdev.h"
 #include "libdma.h"
 #include "libgraph.h"
@@ -36,19 +37,6 @@
 #include "system/system.h"
 #include "system/sysframe.h"
 #include "system/sysview.h"
-
-#define T0_COUNT ((volatile unsigned int*)0x10000000)
-#define T0_MODE ((volatile unsigned int*)0x10000010)
-#define D1_CHCR ((volatile unsigned int*)0x10009000)
-#define D1_MADR ((volatile unsigned int*)0x10009010)
-#define D1_QWC ((volatile unsigned int*)0x10009020)
-#define D1_TADR ((volatile unsigned int*)0x10009030)
-#define D_STAT ((volatile unsigned int*)0x1000E010)
-#define D_ENABLER ((volatile unsigned int*)0x1000F520)
-#define D_ENABLEW ((volatile unsigned int*)0x1000F590)
-#define GS_DISPFB1 ((volatile ulong*)0x12000070)
-#define GS_DISPLAY1 ((volatile ulong*)0x12000080)
-#define GS_CSR ((volatile ulong*)0x12001000)
 
 #define DmaAddr(a) ((upointer)(a) & 0x0FFFFFFF)
 #define ExitHandler() asm volatile("sync.l; ei")

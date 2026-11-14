@@ -1,26 +1,6 @@
 #include "libdev.h"
 #include "eetypes.h"
-
-#define VIF0_STAT ((volatile unsigned int*)0x10003800)
-#define VIF0_FBRST ((volatile unsigned int*)0x10003810)
-#define VIF0_ERR ((volatile unsigned int*)0x10003820)
-#define VIF0_MARK ((volatile unsigned int*)0x10003830)
-#define VIF0_CYCLE ((volatile unsigned int*)0x10003840)
-#define VIF0_MODE ((volatile unsigned int*)0x10003850)
-#define VIF0_NUM ((volatile unsigned int*)0x10003860)
-#define VIF0_MASK ((volatile unsigned int*)0x10003870)
-#define VIF0_CODE ((volatile unsigned int*)0x10003880)
-#define VIF0_ITOPS ((volatile unsigned int*)0x10003890)
-#define VIF0_ITOP ((volatile unsigned int*)0x100038D0)
-#define VIF0_R0 ((volatile unsigned int*)0x10003900)
-#define VIF0_R1 ((volatile unsigned int*)0x10003910)
-#define VIF0_R2 ((volatile unsigned int*)0x10003920)
-#define VIF0_R3 ((volatile unsigned int*)0x10003930)
-#define VIF0_C0 ((volatile unsigned int*)0x10003940)
-#define VIF0_C1 ((volatile unsigned int*)0x10003950)
-#define VIF0_C2 ((volatile unsigned int*)0x10003960)
-#define VIF0_C3 ((volatile unsigned int*)0x10003970)
-#define VIF0_FIFO ((volatile u_long128*)0x10004000)
+#include "eeregs.h"
 
 typedef struct {
     /* 0x00 */ unsigned int r[4];

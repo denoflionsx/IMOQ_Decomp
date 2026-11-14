@@ -1,4 +1,5 @@
 #include "eekernel.h"
+#include "eeregs.h"
 #include "newlib_stat.h"
 
 #define INTC_STAT ((volatile unsigned int*)0x1000F000)

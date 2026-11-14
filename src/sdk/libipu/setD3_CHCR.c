@@ -1,34 +1,22 @@
 #include "libipu.h"
 #include "eekernel.h"
-
-#define D_ENABLE_R ((volatile unsigned int*)0x1000F520)
-#define D_ENABLE_W ((volatile unsigned int*)0x1000F590)
-#define D3_CHCR ((volatile unsigned int*)0x1000B000)
-#define D3_MADR ((volatile unsigned int*)0x1000B010)
-#define D3_QWC ((volatile unsigned int*)0x1000B020)
-#define D4_CHCR ((volatile unsigned int*)0x1000B400)
-#define D4_MADR ((volatile unsigned int*)0x1000B410)
-#define D4_QWC ((volatile unsigned int*)0x1000B420)
-#define D4_TADR ((volatile unsigned int*)0x1000B430)
-#define IPU_CMD ((volatile unsigned int*)0x10002000)
-#define IPU_CTRL ((volatile unsigned int*)0x10002010)
-#define IPU_BP ((volatile unsigned int*)0x10002020)
+#include "eeregs.h"
 
 void setD3_CHCR(unsigned int value)
 {
     DIntr();
-    *D_ENABLE_W = *D_ENABLE_R | 0x10000;
+    *D_ENABLEW = *D_ENABLER | 0x10000;
     *D3_CHCR = value;
-    *D_ENABLE_W = *D_ENABLE_R & ~0x10000;
+    *D_ENABLEW = *D_ENABLER & ~0x10000;
     EIntr();
 }
 
 void setD4_CHCR(unsigned int value)
 {
     DIntr();
-    *D_ENABLE_W = *D_ENABLE_R | 0x10000;
+    *D_ENABLEW = *D_ENABLER | 0x10000;
     *D4_CHCR = value;
-    *D_ENABLE_W = *D_ENABLE_R & ~0x10000;
+    *D_ENABLEW = *D_ENABLER & ~0x10000;
     EIntr();
 }
 

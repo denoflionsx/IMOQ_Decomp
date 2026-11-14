@@ -1,9 +1,6 @@
+#include "eeregs.h"
 #include "libgraph_c.h"
 #include "stdio.h"
-
-#define D2_CHCR ((volatile unsigned int*)0x1000A000)
-#define D2_MADR ((volatile unsigned int*)0x1000A010)
-#define D2_QWC ((volatile unsigned int*)0x1000A020)
 
 int sceGsExecLoadImage(sceGsLoadImage* lp, u_long128* srcaddr)
 {

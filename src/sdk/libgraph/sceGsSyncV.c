@@ -1,6 +1,5 @@
+#include "eeregs.h"
 #include "libgraph_c.h"
-
-#define GS_CSR ((volatile u_long*)0x12001000)
 
 extern void VSync(void);
 extern slong VSync2(void);

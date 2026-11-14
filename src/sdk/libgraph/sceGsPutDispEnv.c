@@ -1,13 +1,7 @@
+#include "eeregs.h"
 #include "libgraph_c.h"
 
-#define GS_PMODE ((volatile u_long*)0x12000000)
-#define GS_SMODE2 ((volatile u_long*)0x12000020)
-#define GS_DISPFB1 ((volatile u_long*)0x12000070)
-#define GS_DISPLAY1 ((volatile u_long*)0x12000080)
-#define GS_DISPFB2 ((volatile u_long*)0x12000090)
-#define GS_DISPLAY2 ((volatile u_long*)0x120000A0)
 #define GS_BGCOLOR1 ((volatile u_long*)0x120000C0)
-#define GS_BGCOLOR ((volatile u_long*)0x120000E0)
 
 void sceGsPutDispEnv(sceGsDispEnv* env)
 {

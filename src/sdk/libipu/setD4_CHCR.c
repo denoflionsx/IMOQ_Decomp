@@ -1,12 +1,6 @@
 #include "eekernel.h"
+#include "eeregs.h"
 #include "eetypes.h"
-
-#define D_ENABLE_R ((volatile unsigned int*)0x1000F520)
-#define D_ENABLE_W ((volatile unsigned int*)0x1000F590)
-#define D4_CHCR ((volatile unsigned int*)0x1000B400)
-#define IPU_CMD ((volatile unsigned int*)0x10002000)
-#define IPU_CTRL ((volatile unsigned int*)0x10002010)
-#define IPU_FIFO ((volatile u_long128*)0x10007010)
 
 typedef union {
     unsigned int words[4];
@@ -31,9 +25,9 @@ volatile IpuQuadword vqval[2] = {
 static void setD4_CHCR(unsigned int value)
 {
     DIntr();
-    *D_ENABLE_W = *D_ENABLE_R | 0x10000;
+    *D_ENABLEW = *D_ENABLER | 0x10000;
     *D4_CHCR = value;
-    *D_ENABLE_W = *D_ENABLE_R & ~0x10000;
+    *D_ENABLEW = *D_ENABLER & ~0x10000;
     EIntr();
 }
 
@@ -48,16 +42,16 @@ void sceIpuInit(void)
     while ((int)*IPU_CTRL < 0) {
     }
 
-    *IPU_FIFO = iqval[0].value;
-    *IPU_FIFO = iqval[1].value;
-    *IPU_FIFO = iqval[2].value;
-    *IPU_FIFO = iqval[3].value;
+    *IPU_in_FIFO = iqval[0].value;
+    *IPU_in_FIFO = iqval[1].value;
+    *IPU_in_FIFO = iqval[2].value;
+    *IPU_in_FIFO = iqval[3].value;
 
     // Flat non-intra matrix: same quadword four times
-    *IPU_FIFO = iqval[4].value;
-    *IPU_FIFO = iqval[4].value;
-    *IPU_FIFO = iqval[4].value;
-    *IPU_FIFO = iqval[4].value;
+    *IPU_in_FIFO = iqval[4].value;
+    *IPU_in_FIFO = iqval[4].value;
+    *IPU_in_FIFO = iqval[4].value;
+    *IPU_in_FIFO = iqval[4].value;
     *IPU_CMD = 0x50000000;
     while ((int)*IPU_CTRL < 0) {
     }
@@ -66,8 +60,8 @@ void sceIpuInit(void)
     while ((int)*IPU_CTRL < 0) {
     }
 
-    *IPU_FIFO = vqval[0].value;
-    *IPU_FIFO = vqval[1].value;
+    *IPU_in_FIFO = vqval[0].value;
+    *IPU_in_FIFO = vqval[1].value;
     *IPU_CMD = 0x60000000;
     while ((int)*IPU_CTRL < 0) {
     }

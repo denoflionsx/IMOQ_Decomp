@@ -1,3 +1,4 @@
+#include "eeregs.h"
 #include "libdma.h"
 #include "stdio.h"
 
@@ -14,15 +15,6 @@ typedef struct {
     /* 0x10 */ unsigned int rbmsk;
 } sceDmaEnv; /* size 0x14 */
 
-#define D_CTRL ((volatile unsigned int*)0x1000E000)
-#define D_STAT ((volatile unsigned int*)0x1000E010)
-#define D_PCR ((volatile unsigned int*)0x1000E020)
-#define D_SQWC ((volatile unsigned int*)0x1000E030)
-#define D_RBSR ((volatile unsigned int*)0x1000E040)
-#define D_RBOR ((volatile unsigned int*)0x1000E050)
-#define D_STADR ((volatile unsigned int*)0x1000E060)
-#define D_ENABLE_R ((volatile unsigned int*)0x1000F520)
-#define D_ENABLE_W ((volatile unsigned int*)0x1000F590)
 #define BUS(d) ((volatile sceDmaChan*)(d))
 #define CHCR_WORD(d) (*(volatile unsigned int*)&(d)->chcr)
 
@@ -315,13 +307,13 @@ unsigned int sceDmaPause(sceDmaChan* d)
         tD_CHCR bits;
     } chcr;
 
-    if (*D_ENABLE_R == 0) {
-        *D_ENABLE_W = 0x1000;
+    if (*D_ENABLER == 0) {
+        *D_ENABLEW = 0x1000;
     }
 
     chcr.word = CHCR_WORD(d);
     CHCR_WORD(d) = chcr.word & 0xFFFFFEFF;
-    *D_ENABLE_W = 0;
+    *D_ENABLEW = 0;
     return chcr.word;
 }
 

@@ -1,4 +1,5 @@
 #include "eekernel.h"
+#include "eeregs.h"
 #include "libmpeg.h"
 
 // Partial decoder records
@@ -30,16 +31,6 @@ typedef struct {
     unsigned int addr;
 } StoreDma;
 
-#define IPU_CMD ((volatile unsigned int*)0x10002000)
-#define IPU_CTRL ((volatile int*)0x10002010)
-#define D3_CHCR ((volatile unsigned int*)0x1000B000)
-#define D3_MADR ((volatile unsigned int*)0x1000B010)
-#define D3_QWC ((volatile unsigned int*)0x1000B020)
-#define D4_CHCR ((volatile unsigned int*)0x1000B400)
-#define D4_MADR ((volatile unsigned int*)0x1000B410)
-#define D4_QWC ((volatile unsigned int*)0x1000B420)
-#define D_STAT ((volatile unsigned int*)0x1000E010)
-
 extern int AddDmacHandler2(int channel, int (*handler)(), int next, void* data);
 extern void _sendIpuCommand(MpegDecoder* decoder, unsigned int cmd);
 extern int _dispatchMpegCallback(sceMpeg* mp, sceMpegCbData* data);
@@ -54,7 +45,7 @@ static void _doCSC(MpegDecoder* decoder, unsigned int addr, int n)
 {
     sceMpegCbData buf;
 
-    while (*IPU_CTRL < 0) {
+    while ((int)*IPU_CTRL < 0) {
     }
 
     DIntr();
@@ -68,7 +59,7 @@ static void _doCSC(MpegDecoder* decoder, unsigned int addr, int n)
     while ((*D3_CHCR >> 8) & 1) {
     }
 
-    while (*IPU_CTRL < 0) {
+    while ((int)*IPU_CTRL < 0) {
     }
 }
 
@@ -116,7 +107,7 @@ static void _doCSC2(MpegDecoder* decoder, unsigned int addr, int n)
     data.addr = (addr + 0xFFC00) & 0x0FFFFFFF;
     data.error = 0;
     data.count = 0;
-    while (*IPU_CTRL < 0) {
+    while ((int)*IPU_CTRL < 0) {
     }
 
     id = AddDmacHandler2(3, _ch3dmaCSC, 0, &data);
@@ -137,7 +128,7 @@ static void _doCSC2(MpegDecoder* decoder, unsigned int addr, int n)
         _Error(decoder, "CSC handler error\n");
     }
 
-    while (*IPU_CTRL < 0) {
+    while ((int)*IPU_CTRL < 0) {
     }
 
     DisableDmac(3);
@@ -188,11 +179,11 @@ void _csc_storeRefImage(MpegDecoder* decoder, RefImage* image)
         *IPU_CTRL = 0x40000000;
     }
 
-    while (*IPU_CTRL < 0) {
+    while ((int)*IPU_CTRL < 0) {
     }
 
     _sendIpuCommand(decoder, 0);
-    while (*IPU_CTRL < 0) {
+    while ((int)*IPU_CTRL < 0) {
     }
 
     addr = image->addr & 0x0FFFFFFF;

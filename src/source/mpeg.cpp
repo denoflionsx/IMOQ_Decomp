@@ -12,6 +12,7 @@
 #include "sifdev.h"
 #include "sifrpc.h"
 #include "string.h"
+#include "eeregs.h"
 #include "source/ccSaveData.h"
 #include "source/sndlib.h"
 #include "system/cdvd.h"
@@ -20,23 +21,6 @@
 #include "system/sysview.h"
 #include "system/system.h"
 #include "system/thread.h"
-
-// EE registers (eeregs.h)
-#define D3_CHCR ((volatile unsigned int*)0x1000B000)
-#define D3_MADR ((volatile unsigned int*)0x1000B010)
-#define D3_QWC ((volatile unsigned int*)0x1000B020)
-#define D4_CHCR ((volatile unsigned int*)0x1000B400)
-#define D4_MADR ((volatile unsigned int*)0x1000B410)
-#define D4_QWC ((volatile unsigned int*)0x1000B420)
-#define D4_TADR ((volatile unsigned int*)0x1000B430)
-#define D_ENABLER ((volatile unsigned int*)0x1000F520)
-#define D_ENABLEW ((volatile unsigned int*)0x1000F590)
-#define IPU_CMD ((volatile unsigned int*)0x10002000)
-#define IPU_CTRL ((volatile unsigned int*)0x10002010)
-#define IPU_BP ((volatile unsigned int*)0x10002020)
-#define GS_CSR ((volatile ulong*)0x12001000)
-#define D_CTRL ((volatile unsigned int*)0x1000E000)
-#define D_STAT ((volatile unsigned int*)0x1000E010)
 
 #define DmaAddr(a) ((upointer)(a) & 0x0FFFFFFF)
 #define UncAddr(a) ((upointer)(a) | 0x20000000)

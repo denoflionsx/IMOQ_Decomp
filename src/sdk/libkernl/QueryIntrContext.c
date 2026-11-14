@@ -1,6 +1,5 @@
 #include "eekernel.h"
-
-#define T3_MODE ((volatile unsigned int*)0x10001810)
+#include "eeregs.h"
 
 typedef struct {
     int syscall;

@@ -1,13 +1,12 @@
 #include "libgraph_c.h"
 #include "eekernel.h"
+#include "eeregs.h"
 
 // Not in eekernel.h: that breaks the GCMN checksum
 extern void SetGsCrt(short inter, short omode, short ffmode);
 extern ulong GsPutIMR(ulong imr);
 
 static char __ps2_libinfo__[16] = "PsIIlibgraph2400";
-
-#define GS_CSR ((volatile ulong*)0x12001000)
 
 void sceGsResetGraph(short mode, short inter, short omode, short ffmode)
 {

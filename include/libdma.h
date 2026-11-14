@@ -2,6 +2,7 @@
 #ifndef LIBDMA_H
 #define LIBDMA_H
 
+#include "eeregs.h"
 #include "types.h"
 
 typedef struct _sceDmaTag {
@@ -11,19 +12,6 @@ typedef struct _sceDmaTag {
     /* 0x04 */ struct _sceDmaTag* next;
     /* 0x08 */ upointer p[2];
 } __attribute__((aligned(16))) sceDmaTag; /* size 0x10 */
-
-// Declared in eeregs.h in the SDK
-typedef struct {
-    unsigned DIR : 1;
-    unsigned p0 : 1;
-    unsigned MOD : 2;
-    unsigned ASP : 2;
-    unsigned TTE : 1;
-    unsigned TIE : 1;
-    unsigned STR : 1;
-    unsigned p1 : 7;
-    unsigned TAG : 16;
-} tD_CHCR; /* size 0x4 */
 
 typedef struct {
     /* 0x00 */ tD_CHCR chcr;

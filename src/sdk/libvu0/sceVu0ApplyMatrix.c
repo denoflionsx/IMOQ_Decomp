@@ -1,6 +1,7 @@
 #include "libvu0.h"
 #include "eetypes.h"
 #include "ieee_words.h"
+#include "eeregs.h"
 
 // Uses caller-saved VF4-VF12, ACC, Q and status flags
 #define VU_OP(op) __asm__ volatile(op)
@@ -9,11 +10,6 @@
 // The library uses t0 ($8) as scratch
 #define VU_SET_FLOAT(reg, value) __asm__ volatile("mfc1 $8,%0\n\tqmtc2 $8,$vf" #reg : : "f"(value) : "$8")
 #define VU_SET(reg, value) __asm__ volatile("qmtc2 %0,$vf" #reg : : "r"(value))
-
-#define VIF0_MARK ((volatile unsigned int*)0x10003830)
-#define VIF0_ERR ((volatile unsigned int*)0x10003820)
-#define VIF0_FBRST ((volatile unsigned int*)0x10003810)
-#define VIF0_FIFO ((volatile u_long128*)0x10004000)
 
 static float S5432[4] __attribute__((aligned(16))) = {
     0.0000026018869903055019676685333251953125f,

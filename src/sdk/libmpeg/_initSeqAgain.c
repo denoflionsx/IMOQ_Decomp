@@ -1,4 +1,5 @@
 #include "eekernel.h"
+#include "eeregs.h"
 #include "libmpeg.h"
 #include "stdio.h"
 
@@ -73,18 +74,6 @@ typedef struct {
     unsigned long long unused;
 } IpuDmaTag;
 
-#define D_ENABLE_R ((volatile unsigned int*)0x1000F520)
-#define D_ENABLE_W ((volatile unsigned int*)0x1000F590)
-#define D3_CHCR ((volatile unsigned int*)0x1000B000)
-#define D3_QWC ((volatile unsigned int*)0x1000B020)
-#define D4_CHCR ((volatile unsigned int*)0x1000B400)
-#define D4_MADR ((volatile unsigned int*)0x1000B410)
-#define D4_QWC ((volatile unsigned int*)0x1000B420)
-#define D4_TADR ((volatile unsigned int*)0x1000B430)
-#define D9_CHCR ((volatile unsigned int*)0x1000D400)
-#define D9_QWC ((volatile unsigned int*)0x1000D420)
-#define IPU_CMD ((volatile unsigned int*)0x10002000)
-#define IPU_CTRL ((volatile unsigned int*)0x10002010)
 static inline unsigned int _uncachedAddr(int addr)
 {
     return (addr & 0x0FFFFFFF) | 0x20000000;
@@ -175,11 +164,11 @@ void _clearEach(MpegDecoder* decoder)
     decoder->isTop32dirty = 1;
     decoder->sp_dcr = 0;
     DIntr();
-    *D_ENABLE_W = *D_ENABLE_R | 0x10000;
+    *D_ENABLEW = *D_ENABLER | 0x10000;
     *D3_CHCR = 0;
     *D4_CHCR = 0;
     *D9_CHCR = 0;
-    *D_ENABLE_W = *D_ENABLE_R & 0xFFFEFFFF;
+    *D_ENABLEW = *D_ENABLER & 0xFFFEFFFF;
     EIntr();
     *D3_QWC = 0;
     *D4_QWC = 0;

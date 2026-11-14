@@ -1,16 +1,7 @@
+#include "eeregs.h"
 #include "libgraph_c.h"
 #include "stdio.h"
 
-#define D1_CHCR ((volatile unsigned int*)0x10009000)
-#define D1_MADR ((volatile unsigned int*)0x10009010)
-#define D1_QWC ((volatile unsigned int*)0x10009020)
-#define D1_TADR ((volatile unsigned int*)0x10009030)
-#define D2_CHCR ((volatile unsigned int*)0x1000A000)
-#define D2_MADR ((volatile unsigned int*)0x1000A010)
-#define D2_QWC ((volatile unsigned int*)0x1000A020)
-#define D2_TADR ((volatile unsigned int*)0x1000A030)
-#define VIF1_STAT ((volatile unsigned int*)0x10003C00)
-#define GIF_STAT ((volatile unsigned int*)0x10003020)
 #define READ_VPU_STATUS(value) __asm__ volatile("cfc2 %0,$29" : "=r"(value))
 
 #define DUMP_PATH_STATUS() \
