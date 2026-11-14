@@ -86,13 +86,6 @@ LIGHT_INFO town02Light[6] = {
     { 1, "LGT_sr2omn05" },
 };
 
-inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
-{
-    if (o->model) {
-        o->model->ChangeTex(t, c);
-    }
-}
-
 ROOTTOWN02::ROOTTOWN02()
 {
     int i;

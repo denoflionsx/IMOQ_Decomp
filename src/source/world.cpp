@@ -1708,13 +1708,6 @@ void WORLD::SetRainEffect()
     }
 }
 
-inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
-{
-    if (o->model) {
-        o->model->ChangeTex(t, c);
-    }
-}
-
 inline void SetMapFrame(ccLayer* l)
 {
 #pragma stale_hascall(0, 0, 0, 1, 0, 1, 0, 1)

@@ -188,8 +188,6 @@ static inline void SetupRoomLightSecondary(ROOMLIGHT* roomlight, ccStream* strea
 }
 
 void waterUVModifi(ccObj* obj);
-extern "C" void ChangeClut__5ccEffFP11ccClutChunkP11ccClutChunk(ccEff* eff, ccClutChunk* clutChunk, ccClutChunk* check);
-extern "C" void HitDisable__5ccAnmFv(ccAnm* anm);
 
 unsigned char ccCheckActiveObject();
 unsigned char ccCheckActiveObject(int floor, int block);
@@ -8452,7 +8450,7 @@ void DUNGEON::ChangeClut(ccEff* eff, char* add)
         strcat(clutname, add);
         clutA = ClutChunkOf(ccs, clutlist);
         clutB = ClutChunkOf(ccs, clutname);
-        ChangeClut__5ccEffFP11ccClutChunkP11ccClutChunk(eff, clutB, clutA);
+        eff->ChangeClut(clutB, clutA);
         clutlist++;
     }
 }
@@ -9794,7 +9792,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
     p[0] = pos[level][here][0];
     p[1] = pos[level][here][1];
     worldman->SetPrevRoom(p);
-    HitDisable__5ccAnmFv(room[level][here]);
+    room[level][here]->HitDisable();
     DeleteRoom(level, here);
     worldman->specialRoom = -1;
     if (next == 15 && UpRoom[level] == here) {

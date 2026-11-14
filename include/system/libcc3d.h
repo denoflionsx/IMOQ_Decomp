@@ -1109,4 +1109,11 @@ inline void SetFrameTransparency(ccCoord* c, float t)
     }
 }
 
+inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
+{
+    if (o->model) {
+        o->model->ChangeTex(t, c);
+    }
+}
+
 #endif

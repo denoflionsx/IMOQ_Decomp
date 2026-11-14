@@ -57,8 +57,6 @@ typedef char check_size_AIRSHIP[sizeof(AIRSHIP) == 0xD0 ? 1 : -1];
 extern STATIC_MODEL_INFO RT_MODELTABLE03[34];
 int waterUVModifi2(ccObj* obj, float* camPos, float clp);
 
-extern "C" void ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(ccModel* m, ccTexChunk* t, ccTexChunk* c);
-
 static AIRSHIP* town03Ship;
 
 // Town map window origin on screen
@@ -307,13 +305,6 @@ LIGHT_INFO town03Light[12] = {
     { 0, "LGT_sr3lig1" }, { 1, "LGT_omni01" }, { 1, "LGT_omni02" }, { 1, "LGT_omni03" }, { 1, "LGT_omni04" }, { 1, "LGT_omni05" },
     { 1, "LGT_omni06" },  { 1, "LGT_omni07" }, { 1, "LGT_omni08" }, { 1, "LGT_omni09" }, { 1, "LGT_omni10" }, { 1, "LGT_omni11" },
 };
-
-inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
-{
-    if (o->model) {
-        ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(o->model, t, c);
-    }
-}
 
 inline void SetMapFrame(ccLayer* l)
 {

@@ -98,13 +98,6 @@ inline void SetMapFrame(ccLayer* l)
     l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
-inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
-{
-    if (o->model) {
-        o->model->ChangeTex(t, c);
-    }
-}
-
 ROOTTOWN01::ROOTTOWN01()
 {
     int i;

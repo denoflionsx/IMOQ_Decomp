@@ -63,7 +63,6 @@ ccSpcChar* ccFellow17Start(int a, int b);
 int ccSkillCheckType(int id);
 extern char* chatActionStr;
 extern char* chatMenuStr;
-extern "C" void ClearCondition__6ccCharFP10ccSpcParam(ccChar* c, ccSpcParam* p);
 int ccAISysMsgSendP(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time, int p,
                     void* data);
 
@@ -684,7 +683,7 @@ void ccSpcChar::ConditionAdjustment()
         HP = 0;
         SP = 0;
         bodyHit.HitDisable();
-        ClearCondition__6ccCharFP10ccSpcParam(this, (ccSpcParam*)personality);
+        ClearCondition((ccSpcParam*)personality);
         ClearConditionEffect();
         condition.dead = 4;
         ghostFlag = 1;
