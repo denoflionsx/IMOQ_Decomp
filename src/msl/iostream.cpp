@@ -155,7 +155,7 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
         throw length_error("vector::insert length error");
     }
 
-    newcap = capacity_;
+    newcap = capacity_.second();
     newsize = size_ + n;
     if (newsize <= newcap) {
         xp = &x;
@@ -209,7 +209,7 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
         }
 
         size_ = newsize;
-        capacity_ = newcap;
+        capacity_.second() = newcap;
     }
 }
 

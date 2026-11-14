@@ -7,20 +7,52 @@
 
 #include "stdio.h"
 
+namespace Metrowerks {
+template <bool> class compile_assert;
+template <> class compile_assert<true> { };
+
+// The empty T1 is a base, so it takes no space
+template <class T1, class T2> class compressed_pair_imp : private T1 {
+public:
+    /* 0x0 */ T2 second_;
+
+    compressed_pair_imp(T2 y)
+        : second_(y)
+    {
+    }
+    T2& second()
+    {
+        return second_;
+    }
+}; /* size 0x4 */
+
+template <class T1, class T2> class compressed_pair : private compressed_pair_imp<T1, T2> {
+public:
+    compressed_pair(T2 y)
+        : compressed_pair_imp<T1, T2>(y)
+    {
+    }
+    T2& second()
+    {
+        return compressed_pair_imp<T1, T2>::second();
+    }
+}; /* size 0x4 */
+}
+
 namespace std {
 template <class T> class allocator { };
 
 template <class T, class Allocator> class __vector_pod {
 public:
-    /* 0x0 */ unsigned int capacity_; // compressed_pair<Allocator, size_type>
+    /* 0x0 */ Metrowerks::compressed_pair<Allocator, unsigned int> capacity_;
     /* 0x4 */ unsigned int size_;
     /* 0x8 */ T* data_;
 
     __vector_pod()
+        : capacity_(0)
+        , size_(0)
+        , data_(0)
     {
-        capacity_ = 0;
-        size_ = 0;
-        data_ = 0;
     }
     ~__vector_pod()
     {
@@ -58,15 +90,23 @@ template <class T, class Allocator> T& __vector_pod<T, Allocator>::at(unsigned i
     return data_[n];
 }
 
-template <class T> class __vector_imp : public __vector_pod<unsigned int, allocator<unsigned int> > {
+template <class T>
+class __vector_imp : private __vector_pod<unsigned int, allocator<unsigned int> >, private Metrowerks::compile_assert<sizeof(T) == sizeof(unsigned int)> {
 public:
+    using __vector_pod<unsigned int, allocator<unsigned int> >::size_;
+    using __vector_pod<unsigned int, allocator<unsigned int> >::begin;
+    using __vector_pod<unsigned int, allocator<unsigned int> >::end;
+    using __vector_pod<unsigned int, allocator<unsigned int> >::operator[];
+    using __vector_pod<unsigned int, allocator<unsigned int> >::at;
+    using __vector_pod<unsigned int, allocator<unsigned int> >::insert;
+
     ~__vector_imp()
     {
     }
-};
+}; /* size 0xc */
 
 // Only four-byte POD and pointer elements
-template <class T> class vector : public __vector_imp<T> {
+template <class T> class vector : private __vector_imp<T> {
 public:
     using __vector_imp<T>::insert;
 
@@ -74,7 +114,7 @@ public:
     {
         unsigned int offset = position - begin();
 
-        __vector_pod<unsigned int, allocator<unsigned int> >::insert((unsigned int*)position, 1, (const unsigned int&)x);
+        __vector_imp<T>::insert((unsigned int*)position, 1, (const unsigned int&)x);
         return begin() + offset;
     }
     ~vector()
@@ -82,11 +122,11 @@ public:
     }
     T* begin()
     {
-        return (T*)__vector_pod<unsigned int, allocator<unsigned int> >::begin();
+        return (T*)__vector_imp<T>::begin();
     }
     T* end()
     {
-        return (T*)__vector_pod<unsigned int, allocator<unsigned int> >::end();
+        return (T*)__vector_imp<T>::end();
     }
     unsigned int size() const
     {
@@ -94,17 +134,17 @@ public:
     }
     T& operator[](unsigned int n)
     {
-        return reinterpret_cast<T&>(__vector_pod<unsigned int, allocator<unsigned int> >::operator[](n));
+        return reinterpret_cast<T&>(__vector_imp<T>::operator[](n));
     }
     T& at(unsigned int n)
     {
-        return (T&)__vector_pod<unsigned int, allocator<unsigned int> >::at(n);
+        return (T&)__vector_imp<T>::at(n);
     }
     void push_back(const T& x)
     {
-        this->insert(__vector_pod<unsigned int, allocator<unsigned int> >::end(), 1, (const unsigned int&)x);
+        this->insert(__vector_imp<T>::end(), 1, (const unsigned int&)x);
     }
-};
+}; /* size 0xc */
 }
 
 #endif

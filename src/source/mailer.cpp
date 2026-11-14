@@ -1,7 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\mailer.cpp"
 #include "include_asm.h"
-// Inlines all three vector destructor levels
-#pragma inline_depth(4)
+// Vector constructors nest five deep
+#pragma inline_depth(5)
 #include "msl_vector.h"
 #include "string.h"
 #include "stdio.h"

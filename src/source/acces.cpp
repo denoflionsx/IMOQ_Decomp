@@ -2,8 +2,8 @@
 #pragma stale_helper_args(a0, a1)
 #include "include_asm.h"
 #include "source/namemsg.h"
-// Vector destructors nest three deep
-#pragma inline_depth(4)
+// Vector constructors nest five deep
+#pragma inline_depth(5)
 #include "msl_vector.h"
 #include "string.h"
 #include "source/ccSaveData.h"

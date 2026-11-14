@@ -623,6 +623,11 @@ instead of a folded size, as in `ccLandHitCheck` and enesub's `ccSetMat2Rot`.
 The POD vector's reference-returning `begin()` is inferred from pointer-vector
 iteration. The pointer wrapper calls that accessor, and the base's `end()` uses
 its accessors, preserving the shared data-pointer address in audio's movie list.
+The hierarchy follows retail's records: `vector` derives privately from `__vector_imp`,
+which derives privately from `__vector_pod` and `compile_assert`, and `capacity_` is
+a `compressed_pair` over the empty allocator. The pair takes its size by value, as
+MSL's `call_traits` does; a `const&` parameter stores the literal 0. Its constructor
+nests five deep under a class constructor, hence `inline_depth(5)`.
 The list and mode displays use `ccKanji::Disp`'s defaults to preserve literal-copy order.
 
 NameEntry's `FillName`, `SetLayer`, `SetFont`, `NameCount`, and `SetRealName`
