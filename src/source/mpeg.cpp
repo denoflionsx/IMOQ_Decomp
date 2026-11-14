@@ -250,11 +250,6 @@ static char* defMainStack;
 static char* videoDecStack;
 ccTscb* wakeTesb;
 
-static inline void setThreadName(ccTscb* t, char* name)
-{
-    t->name = name;
-}
-
 StrFile infile;
 
 int isWithAudio = 1;
@@ -431,7 +426,8 @@ static void initAll(char* bsfilename)
 
     voBuf = (VoBuf*)ccMemalign(0x80, sizeof(VoBuf));
     voBufCreate(voBuf, 2);
-    setThreadName(wakeTesb = ccStartThread((void (*)(void*))WakeThread, 3, 0x800), "MPEG WAKE");
+    wakeTesb = ccStartThread(WakeThread, 3, 0x800);
+    wakeTesb->name = "MPEG WAKE";
     defMainStack = (char*)ccMalloc(0x4000);
     th_param.entry = (void (*)(void*))defMain;
     th_param.stack = defMainStack;

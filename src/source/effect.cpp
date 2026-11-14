@@ -558,9 +558,10 @@ void ccThEffectDelete(void*)
 
 void ccThEffectStr(void* data)
 {
-    ccTscb* tsm = (ccTscb*)data;
+    ccTscb* tsm;
 
     effcStr = new ccEffectCtrl(1);
+    tsm = (ccTscb*)data;
     tsm->name = "EFFECT(STR)";
     tsm->func = ccThEffectStrDelete;
     tsm->tmng = 0;

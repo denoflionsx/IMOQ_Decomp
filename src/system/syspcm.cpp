@@ -35,7 +35,7 @@ void ccPcmSound::Open()
     semaParam.initCount = 0;
     semaParam.maxCount = 0;
     pcmSema = CreateSema(&semaParam);
-    tscb = ccStartThread((void (*)(void*))ccPsmSoundPlayTh, thPri, 0x800);
+    tscb = ccStartThread(ccPsmSoundPlayTh, thPri, 0x800);
     tscb->name = "PCM";
     tscb->param[0] = (spointer)this;
     tscb->param[1] = 0;

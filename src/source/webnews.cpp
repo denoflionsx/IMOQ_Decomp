@@ -595,7 +595,7 @@ int Web_control::setPage()
     case 0:
         WebMask = new ccMask(1, 0);
         WebScrmask = new ccMask(1, 0);
-        tscb = ccStartThread((void (*)(void*))LoadHtml, 2, 0x800);
+        tscb = ccStartThread(LoadHtml, 2, 0x800);
         tscb->param[0] = 0;
         tscb->SetParam(1, (spointer)Html->html);
         WebScrmask->SetDrawLayer(Layer);
@@ -620,7 +620,7 @@ void Web_control::LoadHtml(ccTscb* tscb)
 {
     ccTscb* tsm;
 
-    tsm = tscb;
+    tsm = (ccTscb*)tscb;
     tsm->name = "PAGE LOAD";
     ccLoadFLAddOne((ccFileList*)tsm->param[1]);
     tsm->param[0] = 1;

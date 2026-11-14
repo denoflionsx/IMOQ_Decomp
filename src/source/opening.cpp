@@ -835,13 +835,13 @@ ccOpening_Control::~ccOpening_Control()
 
 void ccOpening_Control::PlayOpeningStream()
 {
-    int MaxFlame;
-    int fn;
-    int FlashFlg;
-    ccStream* ccs;
     ccTscb* tsmStrm;
+    int MaxFlame;
+    ccStream* ccs;
+    int FlashFlg;
+    int fn;
 
-    tsmStrm = ccStartThread((void (*)(void*))ccThExecuteStream, 0x21, 0x1000);
+    tsmStrm = ccStartThread(ccThExecuteStream, 0x21, 0x1000);
     switch (m_NowVol) {
     case 1:
         if (m_ParoFLG) {

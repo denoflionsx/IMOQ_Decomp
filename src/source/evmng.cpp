@@ -3070,7 +3070,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 cam.vpTarget[1] = 10.0f * eos->p1;
                 cam.vpTarget[2] = 10.0f * eos->p2;
                 if (!camTscb) {
-                    camTscb = ccStartThread((void (*)(void*))ccThCameraExecute, 33, 0x800);
+                    camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                 }
             }
             break;
@@ -3104,7 +3104,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 sceVu0CopyVector(cam.vpTarget, ch->pos);
                 cam.vpTarget[2] += 10.0f * eos->height;
                 if (!camTscb) {
-                    camTscb = ccStartThread((void (*)(void*))ccThCameraExecute, 33, 0x800);
+                    camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                 }
             }
             break;
@@ -3141,7 +3141,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 sceVu0CopyVector(cam.vpTarget, ch->pos);
                 cam.vpTarget[2] += 10.0f * eos->height;
                 if (!camTscb) {
-                    camTscb = ccStartThread((void (*)(void*))ccThCameraExecute, 33, 0x800);
+                    camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                 }
             }
             break;
@@ -3174,7 +3174,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 }
 
                 if (!camTscb) {
-                    camTscb = ccStartThread((void (*)(void*))ccThCameraExecute, 33, 0x800);
+                    camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                 }
             }
             break;
@@ -3197,7 +3197,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 sceVu0AddVector(cam.vpTarget, cam.vpTarget, pos);
                 cam.vpTarget[3] = 1.0f;
                 if (!camTscb) {
-                    camTscb = ccStartThread((void (*)(void*))ccThCameraExecute, 33, 0x800);
+                    camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                 }
             }
             break;
@@ -3238,7 +3238,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 sceVu0AddVector(cam.vpTarget, cam.vpTarget, pos);
                 cam.vpTarget[3] = 1.0f;
                 if (!camTscb) {
-                    camTscb = ccStartThread((void (*)(void*))ccThCameraExecute, 33, 0x800);
+                    camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                 }
             }
             break;
@@ -3278,7 +3278,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 sceVu0AddVector(cam.vpTarget, cam.vpTarget, pos);
                 cam.vpTarget[3] = 1.0f;
                 if (!camTscb) {
-                    camTscb = ccStartThread((void (*)(void*))ccThCameraExecute, 33, 0x800);
+                    camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                 }
             }
             break;
@@ -3294,7 +3294,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 cam.vpTarget[1] = 10.0f * eos->p1;
                 cam.vpTarget[2] = 10.0f * eos->p2;
                 if (!camTscb) {
-                    camTscb = ccStartThread((void (*)(void*))ccThCameraExecute, 33, 0x800);
+                    camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                 }
             }
             break;
@@ -3328,7 +3328,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 sceVu0CopyVector(cam.vpTarget, ch->pos);
                 cam.vpTarget[2] += 10.0f * eos->height;
                 if (!camTscb) {
-                    camTscb = ccStartThread((void (*)(void*))ccThCameraExecute, 33, 0x800);
+                    camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                 }
             }
             break;
@@ -3344,7 +3344,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 cam.charID = eos->code;
                 cam.height = 10.0f * eos->height;
                 if (!camTscb) {
-                    camTscb = ccStartThread((void (*)(void*))ccThCameraExecute, 33, 0x800);
+                    camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                 }
             }
             break;
@@ -3377,7 +3377,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 }
 
                 if (!camTscb) {
-                    camTscb = ccStartThread((void (*)(void*))ccThCameraExecute, 33, 0x800);
+                    camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                 }
             }
             break;
@@ -3393,7 +3393,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 cam.rotTarget[1] = eos->rot[1];
                 cam.distTarget = 10.0f * eos->dist;
                 if (!camTscb) {
-                    camTscb = ccStartThread((void (*)(void*))ccThCameraExecute, 33, 0x800);
+                    camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                 }
             }
             break;
@@ -3409,7 +3409,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 cam.rotTarget[1] = eos->rot[1];
                 cam.distTarget = 10.0f * eos->dist;
                 if (!camTscb) {
-                    camTscb = ccStartThread((void (*)(void*))ccThCameraExecute, 33, 0x800);
+                    camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                 }
             }
             break;
@@ -3425,7 +3425,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 cam.rotTarget[1] = eos->rot[1];
                 cam.distTarget = 10.0f * eos->dist;
                 if (!camTscb) {
-                    camTscb = ccStartThread((void (*)(void*))ccThCameraExecute, 33, 0x800);
+                    camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                 }
             }
             break;
@@ -3434,7 +3434,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv > 1) {
                 cam.cpCtrl = 4;
                 if (!camTscb) {
-                    camTscb = ccStartThread((void (*)(void*))ccThCameraExecute, 33, 0x800);
+                    camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                 }
             }
             break;
@@ -3466,7 +3466,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
                 cam.cpCtrl = 5;
                 if (!camTscb) {
-                    camTscb = ccStartThread((void (*)(void*))ccThCameraExecute, 33, 0x800);
+                    camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                 }
 
                 int i = 0;
@@ -3515,7 +3515,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
                 cam.cpCtrl = 6;
                 if (!camTscb) {
-                    camTscb = ccStartThread((void (*)(void*))ccThCameraExecute, 33, 0x800);
+                    camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                 }
 
                 int i = 0;
@@ -3566,7 +3566,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     if (ccSys->pad[0].push & (camCtrlType ? 2 : 4)) {
                         cam.cpCtrl = 7;
                         if (!camTscb) {
-                            camTscb = ccStartThread((void (*)(void*))ccThCameraExecute, 33, 0x800);
+                            camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                         }
                         break;
                     }
@@ -3617,7 +3617,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 cam.rotTarget[1] = eos->rot[1];
                 cam.distTarget = 10.0f * eos->dist;
                 if (!camTscb) {
-                    camTscb = ccStartThread((void (*)(void*))ccThCameraExecute, 33, 0x800);
+                    camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                 }
             }
             break;
@@ -3655,7 +3655,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 cam.cpCtrl = 8;
                 cam.cpRate = 0.0f;
                 if (!camTscb) {
-                    camTscb = ccStartThread((void (*)(void*))ccThCameraExecute, 33, 0x800);
+                    camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                 }
             }
             break;
@@ -3695,7 +3695,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 cam.cpCtrl = 8;
                 cam.vpRate = eos->cpRate;
                 if (!camTscb) {
-                    camTscb = ccStartThread((void (*)(void*))ccThCameraExecute, 33, 0x800);
+                    camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                 }
             }
             break;
@@ -3766,7 +3766,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 cam.cpCtrl = 9;
                 cam.vpRate = eos->cpRate;
                 if (!camTscb) {
-                    camTscb = ccStartThread((void (*)(void*))ccThCameraExecute, 33, 0x800);
+                    camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                 }
             }
             break;
@@ -5604,7 +5604,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (!holdTscb) {
-                    holdTscb = ccStartThread((void (*)(void*))ccThEvHold, 33, 0x800);
+                    holdTscb = ccStartThread(ccThEvHold, 33, 0x800);
                     if (holdTscb) {
                         holdTscb->SetParam(0, eos->type);
                         holdTscb->SetParam(1, eos->code);
@@ -7541,14 +7541,6 @@ void ccStartEventConvert()
     saveData->eventFlag[grp] |= 0x4000000000000000L;
 }
 
-static inline ccTscb* StartStreamThread(int num)
-{
-    ccTscb* t = ccStartThread((void (*)(void*))ccThExecuteStream, 33, 0x1000);
-
-    t->param[0] = num;
-    return t;
-}
-
 void ccEventStream(int num, int mf)
 {
     unsigned int bgcol;
@@ -7560,7 +7552,8 @@ void ccEventStream(int num, int mf)
 
     bgcol = ccSys->bgColor;
     SetBgColor(ccSys, 0);
-    tsmStrm = StartStreamThread(num);
+    tsmStrm = ccStartThread(ccThExecuteStream, 33, 0x1000);
+    tsmStrm->param[0] = num;
     while (!(ccs = ccGetStreamAdrs())) {
         ccBreathThread(1);
     }

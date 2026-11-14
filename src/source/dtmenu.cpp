@@ -723,7 +723,7 @@ void ccDtMenu::ControllerMenu()
         proccess++;
         break;
     case 1:
-        tscb = ccStartThread((void (*)(void*))ccThControllerMenu, 0x22, 0x800);
+        tscb = ccStartThread(ccThControllerMenu, 0x22, 0x800);
         SetThreadParam(tscb, 1);
         for (;;) {
             if (!tscb->param[0]) {

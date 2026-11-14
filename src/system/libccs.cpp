@@ -1890,7 +1890,7 @@ static void ccStream_PlaySceneThread(ccTscb* tscb)
 
 ccTscb* ccStream::PlayScene(unsigned int pri, void* func, unsigned int flag)
 {
-    sceneTscb = ccStartThread((void (*)(void*))ccStream_PlaySceneThread, pri, 0x800);
+    sceneTscb = ccStartThread(ccStream_PlaySceneThread, pri, 0x800);
     sceneTscb->param[0] = 0;
     sceneTscb->param[1] = (spointer)this;
     sceneTscb->param[2] = (spointer)func;

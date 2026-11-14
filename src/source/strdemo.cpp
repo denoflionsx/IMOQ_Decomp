@@ -2888,11 +2888,6 @@ static const demoFuncTbl StreamDemoFuncTbl[23] = {
     { "", 0 },
 };
 
-static inline void SetDemoThreadName(ccTscb* t, const demoFuncTbl* f)
-{
-    t->name = f->ccsName;
-}
-
 void ccSetStreamDemoThread(ccStream* ccs)
 {
     char ccsName[16];
@@ -2950,7 +2945,8 @@ void ccSetStreamDemoThread(ccStream* ccs)
     }
 
     if (funcTbl->func) {
-        SetDemoThreadName(eventExTscb = ccStartThread((void (*)(void*))funcTbl->func, 96, 2048), funcTbl);
+        eventExTscb = ccStartThread(funcTbl->func, 96, 2048);
+        eventExTscb->name = funcTbl->ccsName;
         eventExTscb->param[0] = (spointer)ccs;
         eventExTscb->param[1] = 0;
     }

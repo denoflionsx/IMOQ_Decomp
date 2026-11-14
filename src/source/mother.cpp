@@ -455,7 +455,7 @@ void ccThMother(void* data)
     saveSys = new ccSaveSys;
     saveData = new ccSaveData;
     eventMng = new ccEvent;
-    evTscb = ccStartThread((void (*)(void*))ccThEvent, 0x20, 0x1000);
+    evTscb = ccStartThread(ccThEvent, 0x20, 0x1000);
     tsm->Breath(1);
 restart:
     ccAllSoundOff();
@@ -547,7 +547,7 @@ int ccLoadOverlay(int num, char* fn)
     ccTscb* tsm;
     int ret;
 
-    tsm = ccStartThread((void (*)(void*))ccThLoadOverlay, 0x11, 0xC00);
+    tsm = ccStartThread(ccThLoadOverlay, 0x11, 0xC00);
     tsm->param[0] = num;
     tsm->param[1] = (spointer)fn;
     tsm->param[2] = 1;
@@ -837,7 +837,7 @@ static void ccSetupGameCtrl()
     }
 
     if (game->setupMode) {
-        tscb = ccStartThread((void (*)(void*))ccThExecuteStream, 0x41, 0x1000);
+        tscb = ccStartThread(ccThExecuteStream, 0x41, 0x1000);
         tscb->param[0] = 0x6B;
         ccBreathThread(1);
         while (!strPtr) {
@@ -865,7 +865,7 @@ static void ccSetupGameCtrl()
 
     SetEnableReset(1, game);
     initHitCheck();
-    ccStartThread((void (*)(void*))ccThGameCtrl, 0x21, 0x800);
+    ccStartThread(ccThGameCtrl, 0x21, 0x800);
     ccStartThread(ccThMenu, 0x22, 0x2000);
     ccBreathThread(1);
     ccStartThread(ccThEntryCtrl, 0x40, 0x1000);

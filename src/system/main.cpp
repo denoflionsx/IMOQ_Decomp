@@ -21,7 +21,7 @@ int main()
     ccSndInit();
     ccMcardInit();
     ccInitThread();
-    ccStartThread((void (*)(void*))ccPadThread, 100, 0x800);
+    ccStartThread(ccPadThread, 100, 0x800);
     ccStartThread(ccThMother, 2, 0x1000);
     mainTid = GetThreadId();
 

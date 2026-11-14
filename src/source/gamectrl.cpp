@@ -132,15 +132,6 @@ static inline int ActDisable(ccCondition* c)
     return c->sleep | c->paralysis | c->confusion | c->charm;
 }
 
-static inline ccTscb* StartThread(void (*func)(void*), int pri, int size)
-{
-    ccTscb* t;
-
-    t = ccStartThread(func, pri, size);
-    t->param[0] = 0;
-    return t;
-}
-
 void ccThGameCtrl(ccTscb* tsm)
 {
     int cmndNum;
@@ -215,7 +206,8 @@ void ccThGameCtrl(ccTscb* tsm)
                 ccSpcChar* ch;
                 int df;
 
-                tscbG = StartThread((void (*)(void*))ccThGameOver, 0x21, 0x800);
+                tscbG = ccStartThread(ccThGameOver, 0x21, 0x800);
+                tscbG->param[0] = 0;
                 SetStatus(6, game);
                 while (tscbG->param[0] <= 0) {
                     for (i = 0; i < 5; i++) {

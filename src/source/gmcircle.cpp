@@ -568,7 +568,7 @@ unsigned char ccMagicCircle::main()
             if (entParam.entRoot) {
                 CountCircle(saveData);
                 if (g_entCtrl->mcNum == 1) {
-                    ccStartThread((void (*)(void*))ccThDfComp, 0x21, 0x1000);
+                    ccStartThread(ccThDfComp, 0x21, 0x1000);
                     switch (game->GetArea()) {
                     case 1:
                         CountFieldComplete(saveData);

@@ -4470,7 +4470,7 @@ int ccMenuCtrl::AddSpcItem(ccChar* spc, int ca, int id, int num, int tf)
                 saveData->ChangeEquipment(sid, ca, id);
                 spc->CalcReal(1);
                 if (tf) {
-                    tscb = ccStartThread((void (*)(void*))ccThEquipMenu, 0x22, 0x800);
+                    tscb = ccStartThread(ccThEquipMenu, 0x22, 0x800);
                     tscb->SetParam(0, 1);
                     tscb->SetParam(1, ca);
                     tscb->SetParam(2, ccSpcManager.CheckSpc(sid));
@@ -8239,7 +8239,7 @@ void ccMenuCtrl::DataDrainMenu()
                 sn = 109;
             }
 
-            tsmStrm = ccStartThread((void (*)(void*))ccThExecuteStream, 0x41, 0x1000);
+            tsmStrm = ccStartThread(ccThExecuteStream, 0x41, 0x1000);
             tsmStrm->param[0] = sn;
             ccBreathThread(2);
             if (ccCheckTarget(cmndTarget)) {
@@ -9118,7 +9118,7 @@ void ccMenuCtrl::StreamMenu()
     bgcol = ccSys->bgColor;
     ccSys->SetClearColor(0);
     ccBreathThread(2);
-    tsmStrm = ccStartThread((void (*)(void*))ccThExecuteStream, 0x41, 0x800);
+    tsmStrm = ccStartThread(ccThExecuteStream, 0x41, 0x800);
     tsmStrm->param[0] = streamNum;
     ccBreathThread(2);
     while ((ccs = ccGetStreamAdrs()) == 0) {
@@ -9136,7 +9136,7 @@ void ccMenuCtrl::StreamMenu()
     ccBreathThread(2);
     tsmTarget = 0;
     if (streamFlag & 7) {
-        tsmTarget = ccStartThread((void (*)(void*))ccThStrParty, 0x41, 0x800);
+        tsmTarget = ccStartThread(ccThStrParty, 0x41, 0x800);
         tsmTarget->param[0] = 1;
         tsmTarget->param[1] = streamFlag;
         tsmTarget->param[2] = (spointer)ccs;
@@ -10158,7 +10158,7 @@ void ccMenuCtrl::EquipmentMenu()
                     saveData->AddItem(equipSpcNum, ca, sid, 1);
                     saveData->ChangeEquipment(equipSpcNum, ca, eid[ml->select]);
                     spc->CalcReal(1);
-                    tscb = ccStartThread((void (*)(void*))ccThEquipMenu, 0x22, 0x800);
+                    tscb = ccStartThread(ccThEquipMenu, 0x22, 0x800);
                     tscb->SetParam(0, 1);
                     tscb->param[1] = ca;
                     tscb->param[2] = ln;
@@ -11250,7 +11250,7 @@ void ccMenuCtrl::PartyInMenu()
 
             OpenInfo2(ccKanjiStrSeparate(partyInMenuInfo[1], 0), ccKanjiStrSeparate(partyInMenuInfo[1], 1));
             waitCount = 0;
-            tscb = ccStartThread((void (*)(void*))ccThPartyAdd, 0x22, 0x1000);
+            tscb = ccStartThread(ccThPartyAdd, 0x22, 0x1000);
             if (tscb) {
                 tscb->SetParam(0, 1);
                 tscb->SetParam(1, faceNum);
@@ -11742,7 +11742,7 @@ void ccMenuCtrl::ControllerMenu()
         proccess++;
         break;
     case 1:
-        tscb = ccStartThread((void (*)(void*))ccThControllerMenu, 0x22, 0x800);
+        tscb = ccStartThread(ccThControllerMenu, 0x22, 0x800);
         tscb->SetParam(0, 1);
         for (;;) {
             if (!tscb->param[0]) {
@@ -22631,7 +22631,7 @@ void ccMenuCtrl::GtHackMenu()
         break;
     case 2: {
         info = worldman->GetEventAreaInfo();
-        tscb = ccStartThread((void (*)(void*))ccThGtHackMenu, 0x22, 0x800);
+        tscb = ccStartThread(ccThGtHackMenu, 0x22, 0x800);
         SetThreadParam(tscb, 0, 1);
         fade = -1;
         waitCount = 0;
@@ -23063,7 +23063,7 @@ void ccMenuCtrl::PartyInMenuT()
             ml->x = 9;
             OpenInfo2(ccKanjiStrSeparate(partyInMenuInfo[1], 0), ccKanjiStrSeparate(partyInMenuInfo[1], 1));
             waitCount = 0;
-            tscb = ccStartThread((void (*)(void*))ccThPartyAdd, 0x22, 0x1000);
+            tscb = ccStartThread(ccThPartyAdd, 0x22, 0x1000);
             if (tscb) {
                 tscb->SetParam(0, 1);
                 tscb->SetParam(1, faceNum);

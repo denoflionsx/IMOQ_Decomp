@@ -69,6 +69,12 @@ extern ccTscb* tscbCtrl;
 extern int mainTid;
 
 ccTscb* ccStartThread(void (*func)(void*), int pri, int size);
+
+inline ccTscb* ccStartThread(void (*func)(ccTscb*), int pri, int size)
+{
+    return ccStartThread((void (*)(void*))func, pri, size);
+}
+
 void ccDeleteThread(ccTscb* tscb);
 void ccDeleteAllThread();
 void ccSleepThread(ccTscb* tscb);

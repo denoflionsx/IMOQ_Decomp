@@ -760,7 +760,7 @@ void ccStreamLoadPlay::ccLoadStreamOnMem(STREAMDATA* sd, int* param)
 
         onm->ungzip = new ccUngzip;
         onm->ungzip->SetBuffer(onm->rb0, onm->rb1);
-        tsm1 = ccStartThread((void (*)(void*))ccLoadStreamOnMemGzipTh, 0x11, 0x10000);
+        tsm1 = ccStartThread(ccLoadStreamOnMemGzipTh, 0x11, 0x10000);
         tsm1->param[0] = (spointer)onm;
         onm->ungzipTscb = tsm1;
     }
@@ -770,7 +770,7 @@ void ccStreamLoadPlay::ccLoadStreamOnMem(STREAMDATA* sd, int* param)
         onm->rb1->OpenBufferData(onm->buff, bsize, 0x8000U);
     }
 
-    tsm2 = ccStartThread((void (*)(void*))ccLoadStreamOnMemReadTh, 0x10, 0x1000);
+    tsm2 = ccStartThread(ccLoadStreamOnMemReadTh, 0x10, 0x1000);
     tsm2->param[0] = (spointer)onm;
     ccBreathThread(1);
     onm->ccs = new ccStream(onm->rb1);

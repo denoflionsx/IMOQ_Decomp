@@ -200,7 +200,7 @@ int ccSaveSys::CheckRightInfo(ccSaveDataInfo* inf)
 
 void ccSaveSys::StartReq(int op)
 {
-    tscb = ccStartThread((void (*)(void*))ccThSaveSys, 20, 0x1000);
+    tscb = ccStartThread(ccThSaveSys, 20, 0x1000);
     result = 4;
     proccess = 0;
     operate = op;
