@@ -19,13 +19,18 @@ static ccChgate* chgate;
 static void ccDestChaosGate(ccEntryObj* obj);
 static void chaosGateInfluence(ccChar* p);
 
+inline void* GetChunk(ccStream* s, char* name)
+{
+    return s->GetChunkAdrsF(name, 0);
+}
+
 void ccSetChaosGate()
 {
     ccEntryParam ep;
     float ldirc[4];
     ccDummyPosChunk* dmy;
 
-    dmy = (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF("DMY_gate", 0);
+    dmy = (ccDummyPosChunk*)GetChunk(worldman->roottown->ccs, "DMY_gate");
     ldirc[0] = 0.0f;
     ldirc[1] = 0.0f;
     ldirc[2] = DEG2RAD(-0x8000);

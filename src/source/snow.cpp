@@ -119,6 +119,11 @@ LENSFLARE::~LENSFLARE()
     }
 }
 
+inline void* GetChunk(ccStream* s, char* name)
+{
+    return s->GetChunkAdrsF(name, 0);
+}
+
 void LENSFLARE::Draw(ccStream* flare, char* target, int flag)
 {
     int i;
@@ -137,7 +142,7 @@ void LENSFLARE::Draw(ccStream* flare, char* target, int flag)
 
     cameraGetPos(cpos, camID);
     if (ccCheckCameraDeg(cpos, 0x3000) || !flag) {
-        dmy = (ccDummyPosChunk*)flare->GetChunkAdrsF(target, 0);
+        dmy = (ccDummyPosChunk*)GetChunk(flare, target);
         if (!flag) {
             if (!ccCheckCameraDeg(dmy->pos, 0x3000)) {
                 return;

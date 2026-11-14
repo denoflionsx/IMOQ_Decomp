@@ -262,6 +262,11 @@ void EVENTAREA02::ChangeBlock(int block)
     }
 }
 
+inline void* GetChunk(ccStream* s, char* name)
+{
+    return s->GetChunkAdrsF(name, 0);
+}
+
 void EVENTAREA02::DrawLensFlare()
 {
     int i;
@@ -274,7 +279,7 @@ void EVENTAREA02::DrawLensFlare()
     float targetPos[4];
     float dist[6] = { 0.2f, 0.3f, 0.5f, 0.55f, 0.75f, 0.8f };
 
-    dmy = (ccDummyPosChunk*)ccs->GetChunkAdrsF("DMY_se1_2lig1point", 0);
+    dmy = (ccDummyPosChunk*)GetChunk(ccs, "DMY_se1_2lig1point");
     for (i = 0; i < 6; i++) {
         sceVu0CopyVector(lpos, dmy->pos);
         cameraGetPos(cpos, camID);
