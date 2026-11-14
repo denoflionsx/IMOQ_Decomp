@@ -539,11 +539,6 @@ static inline void SetItemHelp(ccMsgData* m, int ca, int id)
     }
 }
 
-static inline int CharType(ccChar* c)
-{
-    return c->base->type;
-}
-
 static inline int CheckTradeCount(int charType, int id)
 {
     return saveData->CheckTradeCount(charType, id);
@@ -654,11 +649,6 @@ static inline ccSpcChar* RegistryCharacter(ccSPCRegistry* registry)
     return registry->charPtr;
 }
 
-static inline short CharID(ccChar* c)
-{
-    return c->base->id;
-}
-
 static inline ccCondition* ConditionOf(ccChar* c)
 {
     return &c->condition;
@@ -747,14 +737,6 @@ static inline void ExtractListNames(ccMenuCtrl* m)
 
     m->menuKanji->Extract(str);
     ccSys->spadAdrs = (upointer)str;
-}
-
-// Releases one flip hold
-static inline void OnFlip(ccLayer* l)
-{
-    if (--l->flipFlag < 0) {
-        l->flipFlag = 0;
-    }
 }
 
 static void ccThMenuDelete(void* m);
@@ -1444,7 +1426,7 @@ void ccMenuCtrl::Disp()
     }
 
     if (cmndt) {
-        n0 = CharType(cmndt);
+        n0 = TypeOf(cmndt);
         if (n0 & 0x0F001F1F) {
             ccKanjiStrcat(nameStr, helpStr[0], 16);
         }
@@ -1489,7 +1471,7 @@ void ccMenuCtrl::Disp()
             tbtElm = 0;
             tat = 0;
             tatElm = 0;
-            if (CharType(cmndt) & 0x60) {
+            if (TypeOf(cmndt) & 0x60) {
                 n0 = ccGetEnemyParam(cmndt->base->id)->Exdefense;
                 tbt = EnemyAbility(cmndt);
                 tbtElm = &ccGetEnemyParam(cmndt->base->id)->elm.battleAbility;
@@ -2054,7 +2036,7 @@ void ccMenuCtrl::Disp()
                     flash = panelFlashTbl[flash];
                 }
 
-                FacePanelDisp(i * 170, bure + 352, panelAlpha, i, CharID(cmnd), cmnd->GetHP(), cmnd->GetMaxHP(), SPOf(cmnd), MaxSPOf(cmnd), fcol, flash);
+                FacePanelDisp(i * 170, bure + 352, panelAlpha, i, CharacterIDOf(cmnd), cmnd->GetHP(), cmnd->GetMaxHP(), SPOf(cmnd), MaxSPOf(cmnd), fcol, flash);
                 ConditionIconDisp(cmnd, i * 170 + 12, bure + 320, panelAlpha);
             }
         }
@@ -3340,9 +3322,9 @@ void ccMenuCtrl::StillOn()
     still = 1;
     fontOffFlip();
     menuLayer->OffFlipExcept();
-    OnFlip(menuNoiz->noizLayer);
-    OnFlip(&ccSys->stillLayer);
-    OnFlip(game->layer);
+    DecFlip(menuNoiz->noizLayer);
+    DecFlip(&ccSys->stillLayer);
+    DecFlip(game->layer);
 }
 
 void ccMenuCtrl::OpenMenu(int t)
@@ -9435,7 +9417,7 @@ void ccMenuCtrl::StatusMenuDisp()
     itemIcon->SetAlpha(alpha);
     x = 39;
     y = 0;
-    FacePanelDisp(x, y, alpha, cnum, CharID(cmnd), cmnd->GetHP(), MaxHPOf(cmnd), SPOf(cmnd), MaxSPOf(cmnd), 0x80808080, 0);
+    FacePanelDisp(x, y, alpha, cnum, CharacterIDOf(cmnd), cmnd->GetHP(), MaxHPOf(cmnd), SPOf(cmnd), MaxSPOf(cmnd), 0x80808080, 0);
     n1 = 40;
     font->SetType(1);
     font->SetColor(7);
@@ -12953,7 +12935,7 @@ void ccMenuCtrl::VenderMenu()
                     StillOn();
                 }
 
-                ml->index = CharType(cmndTarget);
+                ml->index = TypeOf(cmndTarget);
                 ccChangeCmndTarget(0);
             }
 
@@ -15088,7 +15070,7 @@ void ccMenuCtrl::NorainuMenu()
             if (base->msg) {
                 cmndTarget->EntryAffect(plw.pw, 14, 0, 0, 0);
                 msg = (ccEvMsgData*)base->msg;
-                OpenEvMsg(msg, cmndTarget->base->name, ccCheckVoiceGrp(CharID(cmndTarget)), 0);
+                OpenEvMsg(msg, cmndTarget->base->name, ccCheckVoiceGrp(CharacterIDOf(cmndTarget)), 0);
             }
 
             ml->select = 0;
@@ -17914,7 +17896,7 @@ void ccMenuCtrl::PresentMenu()
                 price = 50000;
             }
             else {
-                price *= ccGetItemTradeRate(spcTradeRateTbl[CharID(cmndTargetPrev) - 1], itemNum >> 16, itemNum & 0xFFFF);
+                price *= ccGetItemTradeRate(spcTradeRateTbl[CharacterIDOf(cmndTargetPrev) - 1], itemNum >> 16, itemNum & 0xFFFF);
                 price /= 10;
             }
 
@@ -17951,7 +17933,7 @@ void ccMenuCtrl::PresentMenu()
                 voiceOfs = 4;
             }
 
-            saveData->AddFriendship(CharID(cmndTargetPrev), fs);
+            saveData->AddFriendship(CharacterIDOf(cmndTargetPrev), fs);
             OpenEvMsg(m, cmndTargetPrev->base->name, -32, voiceOfs + cmndTargetPrev->base->id * 5);
             proccess++;
         }

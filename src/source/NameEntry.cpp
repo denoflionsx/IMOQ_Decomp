@@ -1645,11 +1645,6 @@ inline void SetLayer(ccSprite* sprite, ccLayer* layer)
     sprite->layer = layer;
 }
 
-inline void SetFont(ccKanji* kanji, int type)
-{
-    kanji->kt = type;
-}
-
 void NameEntry_Control::Init()
 {
     int n;
@@ -1698,7 +1693,7 @@ void NameEntry_Control::Init()
     m_kanjiName = new ccKanji;
     SetLayer(m_kanjiName, m_KanjiLayer);
     m_kanjiName->SetColor(7);
-    SetFont(m_kanjiName, 3);
+    SetKanjiType(m_kanjiName, 3);
     m_EnterEnd = new ccKanji;
     SetLayer(m_EnterEnd, m_KanjiLayer);
     m_EnterEnd->SetColor(7);
@@ -1716,7 +1711,7 @@ void NameEntry_Control::Init()
     for (n = 0; n < 2; n++) {
         SetLayer(&m_RealName[n], m_KanjiLayer);
         m_RealName[n].SetColor(7);
-        SetFont(&m_RealName[n], 3);
+        SetKanjiType(&m_RealName[n], 3);
     }
 
     m_KanjiList = new ccKanji[6];
@@ -1724,7 +1719,7 @@ void NameEntry_Control::Init()
     for (n = 0; n < 6; n++) {
         SetLayer(&m_KanjiList[n], m_KanjiLayer);
         m_KanjiList[n].SetColor(7);
-        SetFont(&m_KanjiList[n], 3);
+        SetKanjiType(&m_KanjiList[n], 3);
     }
 
     m_RemitLine = 6;
@@ -1748,10 +1743,10 @@ void NameEntry_Control::Init()
     for (n = 0; n < 4; n++) {
         SetLayer(&m_Info[n], m_KanjiLayer);
         m_Info[n].SetColor(7);
-        SetFont(&m_Info[n], 2);
+        SetKanjiType(&m_Info[n], 2);
         SetLayer(&m_NameInfo[n], m_KanjiLayer);
         m_NameInfo[n].SetColor(7);
-        SetFont(&m_NameInfo[n], 2);
+        SetKanjiType(&m_NameInfo[n], 2);
     }
 
     m_List = new ccKanji[18];
@@ -1759,10 +1754,10 @@ void NameEntry_Control::Init()
     for (n = 0; n < 18; n++) {
         SetLayer(&m_List[n], m_KanjiLayer);
         m_List[n].SetColor(7);
-        SetFont(&m_List[n], 3);
+        SetKanjiType(&m_List[n], 3);
         SetLayer(&m_DamyList[n], m_KanjiLayer);
         m_DamyList[n].SetColor(7);
-        SetFont(&m_DamyList[n], 3);
+        SetKanjiType(&m_DamyList[n], 3);
     }
 
     m_NamePrev = new ccKanji[6];
@@ -1770,7 +1765,7 @@ void NameEntry_Control::Init()
         SetLayer(&m_NamePrev[n], m_KanjiLayer);
         m_NamePrev[n].SetColor(7);
         if (n > 2) {
-            SetFont(&m_NamePrev[n], 3);
+            SetKanjiType(&m_NamePrev[n], 3);
         }
     }
 

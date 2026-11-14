@@ -188,13 +188,6 @@ static inline void SetupRoomLightSecondary(ROOMLIGHT* roomlight, ccStream* strea
     roomlight->patNum2 = fieldrand(roomlight->eff2->patNum);
 }
 
-static inline void ChangeObjectTexture(ccObj* obj, ccTexChunk* tex, ccTexChunk* check)
-{
-    if (obj->model) {
-        obj->model->ChangeTex(tex, check);
-    }
-}
-
 static inline void PlayDoorSound(int type, float* pos)
 {
     switch (type) {
@@ -8891,7 +8884,7 @@ void DUNGEON::SetWater(int lvl, int idx)
         water[0]->SetFogSw(0);
         obj = (ccObj*)water[0]->GetSubstAdrsF(waterObjName[type], false);
         obj->Duplicate(0x2008);
-        ChangeObjectTexture(obj, texChunk, 0);
+        ChangeTexOf(obj, texChunk, 0);
         water[1] = new ccAnm;
         water[1]->SetAnm(AnmChunkOf(ccs, waterAnmName[type]), 0);
         water[1]->SetFogSw(0);

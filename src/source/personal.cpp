@@ -249,11 +249,6 @@ static inline unsigned char GhostOf(ccSpcChar* p)
     return p->ghostFlag;
 }
 
-static inline short CharID(ccChar* p)
-{
-    return p->base->id;
-}
-
 static inline ccChar* NextCmnd(ccChar* p)
 {
     return p->cmndLink;
@@ -507,7 +502,7 @@ int ccAI::ActInField()
                             }
 
                             if (goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag) {
-                                if ((n = bp->walkRunCnt) == checkPartyMenberNum(CharID(bp)) * 45 + 80) {
+                                if ((n = bp->walkRunCnt) == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
                                     DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
                                     n = sysMsg.id;
                                     ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
@@ -558,7 +553,7 @@ int ccAI::ActInField()
                         }
 
                         if (game->inBattle == 0 && goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag) {
-                            if ((n = bp->walkRunCnt) == checkPartyMenberNum(CharID(bp)) * 45 + 80) {
+                            if ((n = bp->walkRunCnt) == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
                                 DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
                                 n = sysMsg.id;
                                 ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
@@ -905,7 +900,7 @@ int ccAI::ActInDungeon()
                             CheckLeaderPath(this, bp);
                             FollowLeaderInDungeon(this);
                             if (goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag) {
-                                if ((n = bp->walkRunCnt) == checkPartyMenberNum(CharID(bp)) * 45 + 80) {
+                                if ((n = bp->walkRunCnt) == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
                                     DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
                                     n = sysMsg.id;
                                     ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bp);
@@ -943,7 +938,7 @@ int ccAI::ActInDungeon()
                         }
 
                         if (game->inBattle == 0 && goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag) {
-                            if ((n = bp->walkRunCnt) == checkPartyMenberNum(CharID(bp)) * 45 + 80) {
+                            if ((n = bp->walkRunCnt) == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
                                 DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
                                 n = sysMsg.id;
                                 ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bp);
@@ -2946,7 +2941,7 @@ int ccAI::CureOtherSPC(int sid)
     }
 
     for (i = 0; i < 3; i++) {
-        if (getPartyMenberID(i) != CharID(bodyPtr)) {
+        if (getPartyMenberID(i) != CharacterIDOf(bodyPtr)) {
             tp = (ccSpcChar*)getPartyMenberChar(i);
             if (tp && tp->partyFlag > 0) {
                 cd = &tp->condition;
@@ -3051,7 +3046,7 @@ int ccAI::CureOnlyCharmConfusionOtherSPC()
     }
 
     for (i = 0; i < 3; i++) {
-        if (getPartyMenberID(i) != CharID(bodyPtr)) {
+        if (getPartyMenberID(i) != CharacterIDOf(bodyPtr)) {
             tp = (ccSpcChar*)getPartyMenberChar(i);
             if (tp && tp->partyFlag > 0) {
                 cd = tp->GetCondition();
@@ -3155,7 +3150,7 @@ int ccAI::CureOnlyParalysisSleepOtherSPC()
     }
 
     for (i = 0; i < 3; i++) {
-        if (getPartyMenberID(i) != CharID(bodyPtr)) {
+        if (getPartyMenberID(i) != CharacterIDOf(bodyPtr)) {
             tp = (ccSpcChar*)getPartyMenberChar(i);
             if (tp && tp->partyFlag > 0) {
                 cd = tp->GetCondition();
@@ -8525,7 +8520,7 @@ int ccAI::ResurrectSPC()
     }
 
     for (i = 0; i < getPartyMenberNum(); i++) {
-        if (getPartyMenberID(i) != CharID(bodyPtr)) {
+        if (getPartyMenberID(i) != CharacterIDOf(bodyPtr)) {
             tp = (ccSpcChar*)getPartyMenberChar(i);
             if (tp) {
                 cd = &tp->condition;

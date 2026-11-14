@@ -325,17 +325,6 @@ ccPlayer::~ccPlayer()
     }
 }
 
-inline void SetCoordTransparency(ccCoord* coord, float t)
-{
-    coord->localtp = t;
-    if (coord->flag & 1) {
-        coord->flag |= 4;
-    }
-    else {
-        coord->worldtp = t;
-    }
-}
-
 void ccPlayer::Main()
 {
     sceVu0FVECTOR dc;
@@ -477,8 +466,8 @@ void ccPlayer::Main()
     }
 
     if (actNum == 24 || actNum == 23) {
-        SetCoordTransparency(objHandL, ghoCamArmsT);
-        SetCoordTransparency(objHandR, ghoCamArmsT);
+        SetFrameTransparency(objHandL, ghoCamArmsT);
+        SetFrameTransparency(objHandR, ghoCamArmsT);
     }
 
     if (dispSW) {
