@@ -1699,71 +1699,70 @@ int WORLD_MAN::CheckLensFlare()
     return 0;
 }
 
+// Field types by background count (FIELDINFO): 4, 8 and 6 backgrounds
+static inline int WeatherOf4BG(int bgnum)
+{
+    switch (bgnum) {
+    case 0:
+    case 1:
+    case 2:
+        return 0;
+    case 3:
+        return 1;
+    default:
+        return 0;
+    }
+}
+
+static inline int WeatherOf8BG(int bgnum)
+{
+    switch (bgnum) {
+    case 0:
+    case 1:
+    case 2:
+        return 0;
+    case 3:
+        return 1;
+    case 4:
+    case 5:
+        return 2;
+    case 6:
+    case 7:
+        return 3;
+    default:
+        return 0;
+    }
+}
+
+static inline int WeatherOf6BG(int bgnum)
+{
+    switch (bgnum) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+        return 4;
+    default:
+        return 5;
+    }
+}
+
 int WORLD_MAN::GetWeather()
 {
-    int res;
-
     switch (fieldtype) {
     case 0:
     case 1:
     case 2:
     case 3:
-        switch (bgnum) {
-        case 0:
-        case 1:
-        case 2:
-            res = 0;
-            break;
-        case 3:
-            res = 1;
-            break;
-        default:
-            res = 0;
-            break;
-        }
-
-        return res;
-        break;
+        return WeatherOf4BG(bgnum);
     case 4:
     case 7:
     case 8:
     case 9:
     case 10:
-        switch (bgnum) {
-        case 0:
-        case 1:
-        case 2:
-            res = 0;
-            break;
-        case 3:
-            res = 1;
-            break;
-        case 4:
-        case 5:
-            res = 2;
-            break;
-        case 6:
-        case 7:
-            res = 3;
-            break;
-        default:
-            res = 0;
-            break;
-        }
-
-        return res;
-        break;
+        return WeatherOf8BG(bgnum);
     default:
-        switch (bgnum) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-            return 4;
-        default:
-            return 5;
-        }
-        break;
+        return WeatherOf6BG(bgnum);
     }
 }
 

@@ -145,6 +145,12 @@ inline ccGame::ccGame()
     Init();
 }
 
+inline ccGame::~ccGame()
+{
+    delete fade;
+    delete layer;
+}
+
 void ccGame::Init()
 {
     status = 0;
@@ -411,15 +417,7 @@ void ccAddPlayTime()
 
 static void ccThMotherDelete(void* data)
 {
-    ccGame* g;
-
-    g = game;
-    if (g) {
-        delete g->fade;
-        delete g->layer;
-        delete g;
-    }
-
+    delete game;
     delete saveData;
     delete saveSys;
     delete eventMng;

@@ -1735,13 +1735,10 @@ void kyviaCore::EntryGomora()
 void kyviaCore::StartGomora()
 {
     kyviaGomora* slv;
-    kyviaGomora* now;
 
     slv = (kyviaGomora*)slaveCtrl[0];
     if (slv[NowGomoraNum].GetAttribute() != 4) {
-        now = &slv[NowGomoraNum];
-        now->timeFlg = 1;
-        now->state = 1;
+        slv[NowGomoraNum].Start();
     }
 }
 

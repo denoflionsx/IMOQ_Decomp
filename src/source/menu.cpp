@@ -3634,14 +3634,7 @@ void ccMenuCtrl::ChangeMenu(int m)
 // 88 means a menu change is pending
 int ccMenuCtrl::CheckMenuType()
 {
-    int n;
-
-    n = menu;
-    if (n != menuNext) {
-        n = 88;
-    }
-
-    return n;
+    return menu != menuNext ? 88 : menu;
 }
 // lim: bit 1 clamps row, bit 0 page; af restarts the help fade
 // Returns bit 0 = row moved, bit 1 = page moved

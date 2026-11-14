@@ -1006,15 +1006,13 @@ void ccLayer::AddAll(_sceDmaTag* tag)
 }
 #pragma inline_depth(smart)
 
-void ccLayer::OffFlipExcept()
+inline void ccLayer::OffFlipExcept(ccLayer** tbl, int num)
 {
-    ccLayer* tbl[1];
     ccLayer* now;
     ccLayer** p;
 
-    tbl[0] = this;
     for (now = root; now; now = now->next) {
-        for (p = tbl; p < tbl + 1; p++) {
+        for (p = tbl; p < tbl + num; p++) {
             if (now == *p) {
                 goto next;
             }
@@ -1027,15 +1025,21 @@ void ccLayer::OffFlipExcept()
     }
 }
 
-void ccLayer::OnFlipExcept()
+void ccLayer::OffFlipExcept()
 {
     ccLayer* tbl[1];
+
+    tbl[0] = this;
+    OffFlipExcept(tbl, 1);
+}
+
+inline void ccLayer::OnFlipExcept(ccLayer** tbl, int num)
+{
     ccLayer* now;
     ccLayer** p;
 
-    tbl[0] = this;
     for (now = root; now; now = now->next) {
-        for (p = tbl; p < tbl + 1; p++) {
+        for (p = tbl; p < tbl + num; p++) {
             if (now == *p) {
                 goto next;
             }
@@ -1046,6 +1050,14 @@ void ccLayer::OnFlipExcept()
         }
     next:;
     }
+}
+
+void ccLayer::OnFlipExcept()
+{
+    ccLayer* tbl[1];
+
+    tbl[0] = this;
+    OnFlipExcept(tbl, 1);
 }
 
 void ccLayer::Add()

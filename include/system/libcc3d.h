@@ -677,6 +677,7 @@ public:
     void SetBltData(ccClutChunkDesc* desc);
     void DelBltData();
     void SetBuffAdrs(short fx, short fy);
+    void SetBuffAdrs(short adrs);
 }; /* size 0x28 */
 typedef char check_size_ccClutChunk[sizeof(ccClutChunk) == 0x28 ? 1 : -1];
 

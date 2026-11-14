@@ -182,16 +182,18 @@ void ccClutChunk::DelBltData()
     flag &= ~3;
 }
 
-void ccClutChunk::SetBuffAdrs(short fx, short fy)
+inline void ccClutChunk::SetBuffAdrs(short adrs)
 {
-    short adrs;
-
-    adrs = ccGetBuffAdrs(cpsm, fx, fy);
     if (bltData) {
         bltData->SetBuffAdrs(adrs);
     }
 
     tex0.CBP = adrs;
+}
+
+void ccClutChunk::SetBuffAdrs(short fx, short fy)
+{
+    SetBuffAdrs(ccGetBuffAdrs(cpsm, fx, fy));
 }
 
 ccClutRoll::~ccClutRoll()

@@ -52,6 +52,8 @@ public:
     void Refresh();
     void OffFlipExcept();
     void OnFlipExcept();
+    static void OffFlipExcept(ccLayer** tbl, int num);
+    static void OnFlipExcept(ccLayer** tbl, int num);
     void Add();
     void Del();
     void MakePacketDrawBuffTrans(ccTexChunk* texChunk);

@@ -38,6 +38,7 @@ public:
     /* 0x84 */ ccScFade* fade;
 
     ccGame();
+    ~ccGame();
     void Init();
     void ChangeRequest(int num, int sf);
     void InitScene();

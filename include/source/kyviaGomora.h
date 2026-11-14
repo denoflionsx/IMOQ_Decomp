@@ -97,6 +97,11 @@ public:
     void GomoraInit(int kLv);
     int GetAttribute();
     int StartInit();
+    void Start()
+    {
+        timeFlg = 1;
+        state = 1;
+    }
     void SetGomoraState(int sta);
     int DepartureMove();
     void NextGList();

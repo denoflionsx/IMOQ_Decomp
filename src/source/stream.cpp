@@ -968,10 +968,8 @@ signed short ccGetStreamNum()
 
 ccStream* ccGetStreamAdrs()
 {
-    ccStream* s;
-
-    if (strPtr && streamEndFlag && (s = strPtr->ccsTbl[strPtr->decodeNum].adrs)) {
-        return s;
+    if (strPtr && streamEndFlag && strPtr->ccsTbl[strPtr->decodeNum].adrs) {
+        return strPtr->ccsTbl[strPtr->decodeNum].adrs;
     }
 
     return 0;
