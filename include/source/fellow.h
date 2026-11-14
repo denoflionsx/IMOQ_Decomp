@@ -22,6 +22,7 @@ public:
     }
     ~ccFellow();
     void Initialize(char** mtbl);
+    void SetTargetDirc();
     void Action();
     virtual void Brains()
     {

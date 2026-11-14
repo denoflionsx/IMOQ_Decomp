@@ -43,19 +43,6 @@ inline void CopyVec(float* d, float* s)
     sceVu0CopyVector(d, s);
 }
 
-#define FACE_TARGET()                                                                    \
-    {                                                                                    \
-        sceVu0FVECTOR tpos;                                                              \
-                                                                                         \
-        if (ccCheckTarget(targetChar) && targetChar != this) {                           \
-            sceVu0CopyVector(tpos, targetChar->posP);                                    \
-            dirc[2] = atan2f(tpos[0] - posP[0], -(tpos[1] - posP[1]));                   \
-            if (ai->manualSW == 1) {                                                     \
-                ai->SetDircZ(RAD2DEG(dirc[2]));                                          \
-            }                                                                            \
-        }                                                                                \
-    }
-
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 class ccEffect;
@@ -620,17 +607,22 @@ react:
     }
 }
 
+void ccFellow::SetTargetDirc()
+{
+    sceVu0FVECTOR tpos;
+
+    if (ccCheckTarget(targetChar) && targetChar != this) {
+        sceVu0CopyVector(tpos, targetChar->posP);
+        dirc[2] = atan2f(tpos[0] - posP[0], -(tpos[1] - posP[1]));
+        if (ai->manualSW == 1) {
+            ai->SetDircZ(RAD2DEG(dirc[2]));
+        }
+    }
+}
+
 // Skill and attack phases, idle reactions, death fades, animation
 void ccFellow::Action()
 {
-    float rate;
-    float t;
-    float alpha;
-    float d;
-    bool hit;
-    int type;
-    ccSkillParam* spp;
-
     if (skillID == 1 && targetChar && ccCheckTarget(targetChar)) {
         if (!condition.confusion && !condition.charm && !(targetChar->base->type & 0xE0)) {
             ccSkillRequest(this, 0, 0);
@@ -665,30 +657,27 @@ void ccFellow::Action()
                     moveFlag = 0;
                     stopFlag = 1;
                     runFlag = 0;
-                    FACE_TARGET();
+                    SetTargetDirc();
                     SetArmsEffectColor(skillID);
-                    {
-                        ccChar* tg = targetChar;
-
-                        ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, tg, 1), tg);
-                    }
+                    ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, targetChar, 1), targetChar);
                 }
                 break;
-            default:
-                spp = ccGetSkillParam(skillID);
-                if (spp->type & 0x100) {
+            default: {
+                int mt = ccGetSkillParam(skillID)->type;
+
+                if (mt & 0x100) {
                     SetActNum(17);
                 }
-                else if (spp->type & 0x200) {
+                else if (mt & 0x200) {
                     SetActNum(18);
                 }
-                else if (spp->type & 0x400) {
+                else if (mt & 0x400) {
                     SetActNum(19);
                 }
-                else if (spp->type & 0x800) {
+                else if (mt & 0x800) {
                     SetActNum(20);
                 }
-                else if (spp->type & 0x1000) {
+                else if (mt & 0x1000) {
                     SetActNum(21);
                 }
                 else {
@@ -705,19 +694,19 @@ void ccFellow::Action()
                 moveFlag = 0;
                 stopFlag = 1;
                 runFlag = 0;
-                FACE_TARGET();
+                SetTargetDirc();
                 effSkillStart(this, skillID, (skillStatus & 8) ? 1 : 0, 0);
                 SetArmsEffectColor(skillID);
                 StartArmsEffect(skillID);
                 if (!ai->manualSW && !condition.charm && !condition.confusion) {
-                    type = ccSkillCheckType(skillID);
-                    if (type == 0 || type == 1) {
-                        ccChar* tg = targetChar;
+                    int st = ccSkillCheckType(skillID);
 
-                        ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, tg, skillID), tg);
+                    if (st == 0 || st == 1) {
+                        ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, targetChar, skillID), targetChar);
                     }
                 }
                 break;
+            }
             }
         }
     }
@@ -736,19 +725,7 @@ void ccFellow::Action()
                         break;
                     }
 
-                    d = DistanceToTarget(targetChar);
-                    {
-                        ccAI* a = ai;
-
-                        if (-1.0f == d) {
-                            hit = a->distTg <= a->param->armsRange;
-                        }
-                        else {
-                            hit = d <= a->param->armsRange;
-                        }
-                    }
-
-                    if (!hit) {
+                    if (!ai->CheckArmsRange(DistanceToTarget(targetChar))) {
                         ccSkillRequest(this, 0, 0);
                         attack = 0;
                         break;
@@ -761,16 +738,12 @@ void ccFellow::Action()
                     restraintSW = 1;
                     trajectorySW = 1;
                     attack = 3;
-                    FACE_TARGET();
+                    SetTargetDirc();
                     if (moveFlag) {
                         moveFlag = 0;
                     }
 
-                    {
-                        ccChar* tg = targetChar;
-
-                        ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, tg, 1), tg);
-                    }
+                    ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, targetChar, 1), targetChar);
                 }
                 else if (actNum < 7) {
                     attack = 3;
@@ -789,19 +762,7 @@ void ccFellow::Action()
                         break;
                     }
 
-                    d = DistanceToTarget(targetChar);
-                    {
-                        ccAI* a = ai;
-
-                        if (-1.0f == d) {
-                            hit = a->distTg <= a->param->armsRange;
-                        }
-                        else {
-                            hit = d <= a->param->armsRange;
-                        }
-                    }
-
-                    if (!hit) {
+                    if (!ai->CheckArmsRange(DistanceToTarget(targetChar))) {
                         ccSkillRequest(this, 0, 0);
                         attack = 0;
                         break;
@@ -813,16 +774,12 @@ void ccFellow::Action()
                     restraintSW = 1;
                     trajectorySW = 1;
                     attack = 2;
-                    FACE_TARGET();
+                    SetTargetDirc();
                     if (moveFlag) {
                         moveFlag = 0;
                     }
 
-                    {
-                        ccChar* tg = targetChar;
-
-                        ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, tg, 1), tg);
-                    }
+                    ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, targetChar, 1), targetChar);
                 }
             }
             break;
@@ -955,21 +912,21 @@ void ccFellow::Action()
     if (condition.dead == 3 || condition.dead == 4) {
         switch (actNum) {
         case 10: {
-            int fadeEnd;
+            float t;
+            int FO_TIME = 50;
 
-            fadeEnd = 50;
-            if (cnt < fadeEnd) {
-                rate = (fadeEnd - cnt) / 50.0f;
+            if (cnt < FO_TIME) {
+                t = (FO_TIME - cnt) / 50.0f;
                 cnt++;
             }
-            else if (cnt >= fadeEnd) {
+            else if (cnt >= FO_TIME) {
                 anmFlag = 0;
                 SetActNum(2);
                 SetActNumOld(-1);
                 restraintSW = 1;
                 moveFlag = 0;
                 trajectorySW = 0;
-                rate = 0.0f;
+                t = 0.0f;
                 condition.dead = 4;
                 cnt = 0;
                 if (checkPartyAnnihilation()) {
@@ -977,7 +934,7 @@ void ccFellow::Action()
                 }
             }
 
-            cloak = rate;
+            cloak = t;
             break;
         }
         case 0:
@@ -985,19 +942,22 @@ void ccFellow::Action()
         case 5:
         case 6:
             if (condition.dead == 4 && !ghostFlag) {
-                if (cnt < 30) {
-                    rate = 0.5f * (cnt / 30.0f);
+                float t;
+                int FI_TIME = 30;
+
+                if (cnt < FI_TIME) {
+                    t = 0.5f * (cnt / 30.0f);
                     cnt++;
                 }
-                else if (cnt >= 30) {
-                    rate = 0.5f;
+                else if (cnt >= FI_TIME) {
+                    t = 0.5f;
                     restraintSW = 0;
                     cnt = 0;
                     ghostFlag = 1;
                     ClearArmsEffect();
                 }
 
-                cloak = rate;
+                cloak = t;
             }
             else {
                 cloak = 0.5f;
@@ -1008,15 +968,19 @@ void ccFellow::Action()
 
     // Dead 5: revival fade-in
     if (condition.dead == 5) {
-        if (cnt < 18) {
+        float t;
+        int FI_WAIT = 18;
+        int FI_TIME = 60;
+
+        if (cnt < FI_WAIT) {
             t = 0.0f;
             cnt++;
         }
-        else if (cnt < 78) {
+        else if (cnt < FI_WAIT + FI_TIME) {
             t = cnt / 78.0f;
             cnt++;
         }
-        else if (cnt >= 78) {
+        else if (cnt >= FI_WAIT + FI_TIME) {
             t = 1.0f;
             restraintSW = 0;
             cnt = 0;
@@ -1087,27 +1051,27 @@ void ccFellow::Action()
     // 12 transfers in, 13 out
     switch (actNum) {
     case 12: {
-        int start;
-        int fadeEnd;
+        int waitTime = 1;
+        int startTime = 21;
+        int endTime = 41;
+        int exitTime = 140;
+        float t = 0.0f;
 
-        start = 1;
-        fadeEnd = 41;
-        alpha = 0.0f;
-        if (actCnt == start) {
+        if (actCnt == waitTime) {
             effTransfer(this);
             bodyHit.HitDisable();
         }
-        else if (actCnt > 140) {
+        else if (actCnt > exitTime) {
             anmFlag = 1;
         }
-        else if (actCnt > 21) {
-            alpha = (fadeEnd - actCnt) / 20.0f;
-            if (alpha < 0.0f) {
-                alpha = 0.0f;
+        else if (actCnt > startTime) {
+            t = (endTime - actCnt) / 20.0f;
+            if (t < 0.0f) {
+                t = 0.0f;
             }
         }
 
-        if (actCnt < 22) {
+        if (actCnt <= startTime) {
             if (ghostFlag) {
                 cloak = 0.5f;
             }
@@ -1117,31 +1081,31 @@ void ccFellow::Action()
         }
         else {
             if (ghostFlag) {
-                alpha *= 0.5f;
+                t *= 0.5f;
             }
 
-            cloak = alpha;
+            cloak = t;
         }
         break;
     }
     case 13: {
-        int start;
+        int waitTime;
         int startTime;
-        int fadeEnd;
+        int endTime;
+        float t = 0.0f;
 
-        alpha = 0.0f;
         if (worldman->warpFlag) {
-            start = 0;
+            waitTime = 0;
             startTime = 20;
-            fadeEnd = 40;
+            endTime = 40;
         }
         else {
-            start = 30;
+            waitTime = 30;
             startTime = 50;
-            fadeEnd = 70;
+            endTime = 70;
         }
 
-        if (actCnt == start) {
+        if (actCnt == waitTime) {
             if (worldman->warpFlag) {
                 effWarpTransfer(this);
             }
@@ -1149,23 +1113,23 @@ void ccFellow::Action()
                 effTransfer(this);
             }
         }
-        else if (actCnt > fadeEnd) {
+        else if (actCnt > endTime) {
             anmFlag = 1;
             if (ghostFlag) {
-                alpha = 0.5f;
+                t = 0.5f;
             }
             else {
-                alpha = 1.0f;
+                t = 1.0f;
             }
         }
         else if (actCnt > startTime) {
-            alpha = (float)(actCnt - startTime) / (float)(fadeEnd - startTime);
-            if (alpha > 1.0f) {
-                alpha = 1.0f;
+            t = (float)(actCnt - startTime) / (endTime - startTime);
+            if (!(t <= 1.0f)) {
+                t = 1.0f;
             }
 
             if (ghostFlag) {
-                alpha *= 0.5f;
+                t *= 0.5f;
             }
         }
 
@@ -1173,7 +1137,7 @@ void ccFellow::Action()
             cloak = 0.0f;
         }
         else {
-            cloak = alpha;
+            cloak = t;
         }
         break;
     }
