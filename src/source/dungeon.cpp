@@ -26,6 +26,7 @@
 #include "cchalt.h"
 #include "math.h"
 #include "source/sdmng.h"
+#include "source/vector.h"
 
 class FOOT {
 public:
@@ -408,15 +409,6 @@ static inline int EventRoomType(EDITDUNGEON* edit, int floor, int block)
     }
 
     return 0;
-}
-
-// Float to fixed point, 12 fraction bits
-inline slong Ftoi12(float f)
-{
-    slong fixed_point;
-
-    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0" : "=r"(fixed_point) : "r"(f));
-    return fixed_point;
 }
 
 inline void SetUVOf(ccAnm* a, float u, float v, int n)

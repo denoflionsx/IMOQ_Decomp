@@ -30,6 +30,7 @@
 #include "source/town05.h"
 #include "source/world.h"
 #include "source/world_man.h"
+#include "source/vector.h"
 
 struct EVENTAREACCS {
     int code;
@@ -651,16 +652,6 @@ unsigned int fieldrand(unsigned int range)
     randcnt++;
     seed = (seed * 109 + 1021) % 0xFFFFFFFE;
     return seed % range;
-}
-
-// VU0 float to signed 12-bit fixed point
-inline slong Ftoi12(float f)
-{
-    slong fixed_point;
-
-    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0"
-                     : "=r"(fixed_point) : "r"(f));
-    return fixed_point;
 }
 
 void MoveTexture(MOVETEX* tex, ccStream* ccs)

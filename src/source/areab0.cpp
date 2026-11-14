@@ -15,6 +15,7 @@
 #include "system/system.h"
 
 #include "source/areab0.h"
+#include "source/vector.h"
 
 STATIC_MODEL_INFO EA_MODELTABLEB0[9] = {
     { 1, "MDL_se1_5fl0", 0, 0, 100000.0f },
@@ -328,16 +329,6 @@ EVENTAREAB0::~EVENTAREAB0()
     if (game->field == 8) {
         delete lastStage;
     }
-}
-
-// Fixed point, 12 fraction bits
-inline slong Ftoi12(float f)
-{
-    slong i;
-
-    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0"
-                     : "=r"(i) : "r"(f));
-    return i;
 }
 
 void EVENTAREAB0::DrawBG()

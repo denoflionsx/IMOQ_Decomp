@@ -22,6 +22,7 @@
 #include "system/system.h"
 
 #include "source/town01.h"
+#include "source/vector.h"
 
 int waterUVModifi2(ccObj* obj, float* camPos, float clp);
 
@@ -112,16 +113,6 @@ inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
     if (o->model) {
         o->model->ChangeTex(t, c);
     }
-}
-
-// VU0 float to fixed point, 12 fraction bits
-inline slong Ftoi12(float f)
-{
-    slong i;
-
-    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0"
-                     : "=r"(i) : "r"(f));
-    return i;
 }
 
 ROOTTOWN01::ROOTTOWN01()

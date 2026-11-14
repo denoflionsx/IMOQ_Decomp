@@ -13,20 +13,11 @@
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/syshelper.h"
+#include "source/vector.h"
 
 inline void SetShadowPacket(ccDrawEnv* e, ccShadowPacket* p)
 {
     e->shadowPacket = p;
-}
-
-// VU0 float to fixed point, 12 fraction bits
-inline slong Ftoi12(float f)
-{
-    slong fixed_point;
-
-    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0"
-                     : "=r"(fixed_point) : "r"(f));
-    return fixed_point;
 }
 
 TOBJ::TOBJ()

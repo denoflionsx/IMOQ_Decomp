@@ -22,6 +22,7 @@
 #include "system/system.h"
 
 #include "source/town02.h"
+#include "source/vector.h"
 
 int waterUVModifi2(ccObj* obj, float* camPos, float clp);
 
@@ -44,16 +45,6 @@ inline void SetMapFrame(ccLayer* l)
 {
 #pragma stale_hascall(1, 0, 0, 0, 0, 0, 0, 1)
     l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
-}
-
-// VU0 float to fixed point, 12 fraction bits
-inline slong Ftoi12(float f)
-{
-    slong fixed_point;
-
-    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0"
-                     : "=r"(fixed_point) : "r"(f));
-    return fixed_point;
 }
 
 STATIC_MODEL_INFO RT_MODELTABLE02[20] = {

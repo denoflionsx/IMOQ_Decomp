@@ -24,6 +24,7 @@
 #include "system/system.h"
 
 #include "source/town03.h"
+#include "source/vector.h"
 
 class AIRSHIP {
 public:
@@ -63,15 +64,6 @@ static AIRSHIP* town03Ship;
 // Town map window origin on screen
 static const float mapX = 340.0f;
 static const float mapY = 36.0f;
-
-// VU0 float to fixed point, 12 fraction bits
-inline slong Ftoi12(float f)
-{
-    slong fixed_point;
-
-    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0" : "=r"(fixed_point) : "r"(f));
-    return fixed_point;
-}
 
 AIRSHIP::AIRSHIP(ccStream* ccs)
 {
