@@ -93,6 +93,14 @@ public:
     /* 0x00 */ ulong pad00;
 }; /* size 0x8 */
 
+class sceGsFogcol {
+public:
+    /* 0x00 bit 0 */ ulong FCR : 8;
+    /* 0x00 bit 8 */ ulong FCG : 8;
+    /* 0x00 bit 16 */ ulong FCB : 8;
+    /* 0x00 bit 24 */ ulong pad24 : 40;
+}; /* size 0x8 */
+
 class tGS_PMODE {
 public:
     /* 0x00 bit 0 */ unsigned int EN1 : 1;

@@ -136,11 +136,11 @@ static inline void SetObjBlendType(ccObj* obj, int type)
     if (model) {
         *reinterpret_cast<ulong*>(&model->alpha) = alphaBlendTbl[type];
         if (type == 0) {
-            model->SetRenderState(S_ZWRITEENABLE, 1);
+            model->SetRenderState(CCRS_ZWRITEENABLE, 1);
             model->flag &= ~0x20;
         }
         else {
-            model->SetRenderState(S_ZWRITEENABLE, 0);
+            model->SetRenderState(CCRS_ZWRITEENABLE, 0);
             model->flag |= 0x20;
         }
     }
@@ -4640,7 +4640,7 @@ void ccBossEffFinalPhotonFlash::Draw()
         }
 
         eff->scaleX = eff->scaleY = m_scale;
-        eff->SetRenderState(S_ZENABLE, 0);
+        eff->SetRenderState(CCRS_ZENABLE, 0);
         eff->color = 0x80E0FFFF;
         eff->Draw(m_pos, 0);
         s = m_scale;
@@ -5782,7 +5782,7 @@ void ccBossEffFlush::Draw()
 
     eff = m_corona;
     eff->scaleX = eff->scaleY = m_scale;
-    eff->SetRenderState(S_ZENABLE, 0);
+    eff->SetRenderState(CCRS_ZENABLE, 0);
     eff->color = 0x80E0FFFF;
     eff->Draw(m_pos, 0);
     m_scale += (m_es - m_ss) / 10.0f;
@@ -7217,7 +7217,7 @@ void ccBossEffPhantom::Draw()
 
         eff = m_corona;
         eff->scaleX = eff->scaleY = m_scale;
-        eff->SetRenderState(S_ZENABLE, 0);
+        eff->SetRenderState(CCRS_ZENABLE, 0);
         eff->color = 0x80E0FFFF;
         eff->Draw(m_pos, 0);
         s = m_scale;

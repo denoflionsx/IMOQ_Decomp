@@ -876,7 +876,7 @@ inline void SetModelBlendType(ccModel* model, int type)
 {
     if (model) {
         *(ulong*)&model->alpha = alphaBlendTbl[type];
-        model->SetRenderState(S_ZWRITEENABLE, 0);
+        model->SetRenderState(CCRS_ZWRITEENABLE, 0);
         model->flag |= 0x20;
     }
 }

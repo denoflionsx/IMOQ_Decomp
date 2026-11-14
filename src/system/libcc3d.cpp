@@ -1810,11 +1810,11 @@ void ccModel::Init(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneO
     blendType = chunk->blendType;
     *(ulong*)&alpha = alphaBlendTbl[blendType];
     if (!blendType) {
-        SetRenderState(S_ZWRITEENABLE, 1);
+        SetRenderState(CCRS_ZWRITEENABLE, 1);
         flag &= ~0x20;
     }
     else {
-        SetRenderState(S_ZWRITEENABLE, 0);
+        SetRenderState(CCRS_ZWRITEENABLE, 0);
         flag |= 0x20;
     }
 
@@ -2006,10 +2006,10 @@ void ccModel::SetUseMaterialTbl()
 void ccModel::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 {
     switch (state) {
-    case S_ZENABLE:
+    case CCRS_ZENABLE:
         test = (test & ~0x10000) | (value << 16);
         break;
-    case S_ZWRITEENABLE:
+    case CCRS_ZWRITEENABLE:
         if (!value) {
             test = (test & ~0x300F) | 0x1001;
         }
@@ -2381,10 +2381,10 @@ void ccEff::ChangeClut(ccClutChunk* clutChunk, ccClutChunk* chunk)
 void ccEff::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 {
     switch (state) {
-    case S_ZENABLE:
+    case CCRS_ZENABLE:
         test = (test & ~0x10000) | ((slong)value << 16);
         break;
-    case S_ZWRITEENABLE:
+    case CCRS_ZWRITEENABLE:
         if (!value) {
             test = (test & ~0x300F) | 0x1001;
         }
@@ -2401,11 +2401,11 @@ void ccEff::SetBlendType(int type)
 {
     *(ulong*)&alpha = alphaBlendTbl[type];
     if (!type) {
-        SetRenderState(S_ZWRITEENABLE, 1);
+        SetRenderState(CCRS_ZWRITEENABLE, 1);
         flag &= ~0x20;
     }
     else {
-        SetRenderState(S_ZWRITEENABLE, 0);
+        SetRenderState(CCRS_ZWRITEENABLE, 0);
         flag |= 0x20;
     }
 }
@@ -2435,7 +2435,7 @@ public:
     /* 0x0A8 */ ulong alphaAdrs;
     /* 0x0B0 */ sceGsTest test;
     /* 0x0B8 */ ulong testAdrs;
-    /* 0x0C0 */ ulong texflush;
+    /* 0x0C0 */ sceGsTexflush texflush;
     /* 0x0C8 */ ulong texflushAdrs;
     /* 0x0D0 */ sceGsTex0 tex0;
     /* 0x0D8 */ ulong tex0Adrs;
@@ -2447,7 +2447,7 @@ public:
     /* 0x108 */ ulong clampAdrs;
     /* 0x110 */ sceGsRgbaq rgbaq;
     /* 0x118 */ ulong rgbaqAdrs;
-    /* 0x120 */ ulong fogcol;
+    /* 0x120 */ sceGsFogcol fogcol;
     /* 0x128 */ ulong fogcolAdrs;
     /* 0x130 */ sceGsZbuf zbuf;
     /* 0x138 */ ulong zbufAdrs;
@@ -2627,11 +2627,11 @@ void ccEff::Draw(unsigned short patNum)
                 dl->clampAdrs = 8;
             }
 
-            dl->texflush = 0;
+            *(ulong*)&dl->texflush = 0;
             dl->texflushAdrs = 0x3F;
             *(ulong*)&dl->rgbaq = (unsigned int)((color & 0xFFFFFF) | (t << 24)) | ((slong)0x3F800000 << 32);
             dl->rgbaqAdrs = 1;
-            dl->fogcol = ccDrawEnv::active->fogColor;
+            *(ulong*)&dl->fogcol = ccDrawEnv::active->fogColor;
             dl->fogcolAdrs = 0x3D;
             *(u_long128*)&dl->gtag1 = *(u_long128*)gif1Tbl;
             dl->vif1[0] = 0x05000001;

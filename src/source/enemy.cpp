@@ -1489,25 +1489,25 @@ unsigned char ccEnemy::checkSkillRange(ccChar* ch, float range)
     class S0 {
     public:
         float dist;
-        sceVu0FVECTOR pos;
-        sceVu0FVECTOR vec;
+        sceVu0FVECTOR pos0;
+        sceVu0FVECTOR pos1;
     };
     S0* s0;
     unsigned char ret;
 
     ret = 0;
     s0 = (S0*)ccSpadAlloc(sizeof(S0));
-    sceVu0CopyVector(s0->pos, posP);
+    sceVu0CopyVector(s0->pos0, posP);
     if (!ch->condition.dead) {
         if (ch == this) {
             ret = 1;
         }
         else {
-            sceVu0CopyVector(s0->vec, ch->posP);
-            sceVu0SubVector(s0->vec, s0->vec, s0->pos);
-            s0->vec[2] = 0.0f;
-            s0->vec[3] = 1.0f;
-            s0->dist = sqrtf(sceVu0InnerProduct(s0->vec, s0->vec));
+            sceVu0CopyVector(s0->pos1, ch->posP);
+            sceVu0SubVector(s0->pos1, s0->pos1, s0->pos0);
+            s0->pos1[2] = 0.0f;
+            s0->pos1[3] = 1.0f;
+            s0->dist = sqrtf(sceVu0InnerProduct(s0->pos1, s0->pos1));
             if (s0->dist < range) {
                 ret = 1;
             }
@@ -1687,17 +1687,17 @@ unsigned char ccEnemy::selectTarget(int lttype)
         float dist;
         signed short hp;
         signed short level;
-        signed short pAtk;
-        signed short pDef;
-        signed short mAtk;
-        signed short mDef;
+        signed short patk;
+        signed short pdef;
+        signed short matk;
+        signed short mdef;
     };
     class S0 {
     public:
-        sceVu0FVECTOR work;
-        sceVu0FVECTOR tpos;
-        sceVu0FVECTOR mpos;
-        S1 list[6];
+        sceVu0FVECTOR tp;
+        sceVu0FVECTOR ep;
+        sceVu0FVECTOR mp;
+        S1 s1[6];
     };
     S1* sw;
     S0* s0;
@@ -1760,12 +1760,12 @@ unsigned char ccEnemy::selectTarget(int lttype)
     }
 
     s0 = (S0*)ccSpadAlloc(sizeof(S0));
-    sceVu0CopyVector(s0->mpos, pos);
+    sceVu0CopyVector(s0->mp, pos);
     tt = cmndPcRoot;
     for (index = 0; index < pcnum; index++) {
-        sw = &s0->list[index];
-        sceVu0CopyVector(s0->tpos, tt->pos);
-        sw->dist = ccGetDist(s0->mpos, s0->tpos);
+        sw = &s0->s1[index];
+        sceVu0CopyVector(s0->ep, tt->pos);
+        sw->dist = ccGetDist(s0->mp, s0->ep);
         sw->hp = tt->HP;
         if (!tt->condition.dead && sw->dist < tParam->viewRange) {
             if (((ccEntryObj*)tt)->ccs2Flag && pcnum != 1) {
@@ -1774,10 +1774,10 @@ unsigned char ccEnemy::selectTarget(int lttype)
 
             sw->level = tt->base->level;
             tba = &((ccSpcParam*)tt->personality)->real.battleAbility;
-            sw->pAtk = tba->pAtk;
-            sw->pDef = tba->pDef;
-            sw->mAtk = tba->mAtk;
-            sw->mDef = tba->mDef;
+            sw->patk = tba->pAtk;
+            sw->pdef = tba->pDef;
+            sw->matk = tba->mAtk;
+            sw->mdef = tba->mDef;
         }
         else {
             sw->dist = 0.0f;
@@ -1790,7 +1790,7 @@ unsigned char ccEnemy::selectTarget(int lttype)
         fmin = tParam->viewRange;
         min_index = -1;
         for (index = 0; index < pcnum; index++) {
-            sw = &s0->list[index];
+            sw = &s0->s1[index];
             fart = sw->dist;
             if (fart && fart < fmin) {
                 fmin = fart;
@@ -1802,7 +1802,7 @@ unsigned char ccEnemy::selectTarget(int lttype)
         min = 0x7FFF;
         min_index = -1;
         for (index = 0; index < pcnum; index++) {
-            sw = &s0->list[index];
+            sw = &s0->s1[index];
             if (sw->dist) {
                 switch (lttype) {
                 case 0:

@@ -3688,7 +3688,7 @@ ccEffect* effAttributeCritical(ccChar* target)
         }
 
         SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(col1));
-        static_cast<ccEff*>(eff->effPtr)->SetRenderState(S_ZENABLE, 0);
+        static_cast<ccEff*>(eff->effPtr)->SetRenderState(CCRS_ZENABLE, 0);
         eff->layer = effSBL;
     }
 
@@ -4075,7 +4075,7 @@ ccEffect* effLevelUp(ccChar* t)
         eff->velocity = 10.0f;
         eff->temp[0].f = 0.0f;
         eff->temp[1].f = t->base->height + 20.0f;
-        static_cast<ccEff*>(eff->effPtr)->SetRenderState(S_ZENABLE, 0);
+        static_cast<ccEff*>(eff->effPtr)->SetRenderState(CCRS_ZENABLE, 0);
         eff->layer = effSBL;
     }
 
@@ -6942,7 +6942,7 @@ ccEffect* effDrainCtrl(ccChar* ap, ccChar* bp, int type, int time, int num)
         eff->lifeTime = 50;
         eff->velocity = 10.0f;
         eff->temp[0].f = 0.0f;
-        static_cast<ccEff*>(eff->effPtr)->SetRenderState(S_ZENABLE, 0);
+        static_cast<ccEff*>(eff->effPtr)->SetRenderState(CCRS_ZENABLE, 0);
         eff->layer = effSBL;
     }
 
@@ -7076,7 +7076,7 @@ ccEffect* effSBLockonMark(float* p)
     if (eff) {
         eff->lifeTime = 90;
         sceVu0CopyVector(eff->pos, p);
-        static_cast<ccEff*>(eff->effPtr)->SetRenderState(S_ZENABLE, 0);
+        static_cast<ccEff*>(eff->effPtr)->SetRenderState(CCRS_ZENABLE, 0);
         eff->layer = effSBL;
     }
 
@@ -7091,7 +7091,7 @@ ccEffect* effSBStackNum(float* p)
     if (eff) {
         eff->lifeTime = 60;
         sceVu0CopyVector(eff->pos, p);
-        static_cast<ccEff*>(eff->effPtr)->SetRenderState(S_ZENABLE, 0);
+        static_cast<ccEff*>(eff->effPtr)->SetRenderState(CCRS_ZENABLE, 0);
         eff->layer = effSBL;
     }
 

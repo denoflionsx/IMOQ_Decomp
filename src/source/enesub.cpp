@@ -685,8 +685,8 @@ void ccPrimRadiate::create()
     class S {
     public:
         float rot[4];
-        float crot[4];
-        float mat[4][4];
+        float vec[4];
+        float mat0[4][4];
     };
     S* s;
 
@@ -694,29 +694,29 @@ void ccPrimRadiate::create()
     sceVu0CopyVector(s->rot, rot);
     if (type & 1) {
         if (checkCameraType() == 1) {
-            cameraGetRot2(s->crot, camID);
+            cameraGetRot2(s->vec, camID);
         }
         else {
-            cameraGetRot(s->crot, camID);
+            cameraGetRot(s->vec, camID);
         }
 
-        s->rot[1] = -s->crot[0];
+        s->rot[1] = -s->vec[0];
         ccPiLimit(&s->rot[1]);
-        s->rot[2] = 1.5707964f + s->crot[2];
+        s->rot[2] = 1.5707964f + s->vec[2];
         ccPiLimit(&s->rot[2]);
         s->rot[3] = 0.0f;
     }
 
-    sceVu0UnitMatrix(s->mat);
-    sceVu0RotMatrixX(s->mat, s->mat, s->rot[0]);
-    sceVu0RotMatrixY(s->mat, s->mat, s->rot[1]);
-    sceVu0RotMatrixZ(s->mat, s->mat, s->rot[2]);
+    sceVu0UnitMatrix(s->mat0);
+    sceVu0RotMatrixX(s->mat0, s->mat0, s->rot[0]);
+    sceVu0RotMatrixY(s->mat0, s->mat0, s->rot[1]);
+    sceVu0RotMatrixZ(s->mat0, s->mat0, s->rot[2]);
     if (part) {
         if (type & 4) {
-            createPlate(s->mat);
+            createPlate(s->mat0);
         }
         else if (type & 8) {
-            createRing(s->mat);
+            createRing(s->mat0);
         }
     }
 
@@ -940,8 +940,14 @@ void ccPrimRadiate::disp(ccPrimPart* ptop)
 {
     class S {
     public:
-        cczQW v[4];
-        cczQW c[4];
+        cczQW v1;
+        cczQW v2;
+        cczQW v3;
+        cczQW v4;
+        cczQW c1;
+        cczQW c2;
+        cczQW c3;
+        cczQW c4;
         float tp[4];
     };
     S* s;
@@ -960,25 +966,25 @@ void ccPrimRadiate::disp(ccPrimPart* ptop)
         lv = &lc->vert[0];
         ccTransPosFW2LW(lv->pos, lv->pos);
         sceVu0CopyVector(s->tp, lv->pos);
-        sceVu0RotTransPers(s->v[0].i32, ccLayer::active->view->world_screen, s->tp, 0);
-        s->c[0].ul128 = ccRgbaq(lv->color);
+        sceVu0RotTransPers(s->v1.i32, ccLayer::active->view->world_screen, s->tp, 0);
+        s->c1.ul128 = ccRgbaq(lv->color);
         lv = &lc->vert[1];
         ccTransPosFW2LW(lv->pos, lv->pos);
         sceVu0CopyVector(s->tp, lv->pos);
-        sceVu0RotTransPers(s->v[1].i32, ccLayer::active->view->world_screen, s->tp, 0);
-        s->c[1].ul128 = ccRgbaq(lv->color);
+        sceVu0RotTransPers(s->v2.i32, ccLayer::active->view->world_screen, s->tp, 0);
+        s->c2.ul128 = ccRgbaq(lv->color);
         lv = &lc->vert[2];
         ccTransPosFW2LW(lv->pos, lv->pos);
         sceVu0CopyVector(s->tp, lv->pos);
-        sceVu0RotTransPers(s->v[2].i32, ccLayer::active->view->world_screen, s->tp, 0);
-        s->c[2].ul128 = ccRgbaq(lv->color);
+        sceVu0RotTransPers(s->v3.i32, ccLayer::active->view->world_screen, s->tp, 0);
+        s->c3.ul128 = ccRgbaq(lv->color);
         lv = &lc->vert[3];
         ccTransPosFW2LW(lv->pos, lv->pos);
         sceVu0CopyVector(s->tp, lv->pos);
-        sceVu0RotTransPers(s->v[3].i32, ccLayer::active->view->world_screen, s->tp, 0);
-        s->c[3].ul128 = ccRgbaq(lv->color);
-        packet.makePacket(s->v[0], s->c[0], s->v[1], s->c[1], 0);
-        packet.makePacket(s->v[2], s->c[2], s->v[3], s->c[3], 1);
+        sceVu0RotTransPers(s->v4.i32, ccLayer::active->view->world_screen, s->tp, 0);
+        s->c4.ul128 = ccRgbaq(lv->color);
+        packet.makePacket(s->v1, s->c1, s->v2, s->c2, 0);
+        packet.makePacket(s->v3, s->c3, s->v4, s->c4, 1);
     }
 
     ccSys->spadAdrs = (upointer)s;
@@ -1048,7 +1054,7 @@ void ccEnemyEffDust(float* lpos, int num, float scale, int life, int ptcl)
     class S {
     public:
         float pos[4];
-        float vec[4];
+        float spd[4];
         float mat[4][4];
     };
     S* s;
@@ -1065,11 +1071,11 @@ void ccEnemyEffDust(float* lpos, int num, float scale, int life, int ptcl)
         s->pos[1] += lpos[1];
         s->pos[2] += lpos[2];
         s->pos[3] = 1.0f;
-        ZERO_VECTOR(s->vec);
-        s->vec[0] = scale / 2.0f;
-        sceVu0ApplyMatrix(s->vec, s->mat, s->vec);
-        s->vec[2] += scale / 4.0f;
-        effSmoke(s->pos, s->vec, scale, life, ptcl, 0x200, 0x20);
+        ZERO_VECTOR(s->spd);
+        s->spd[0] = scale / 2.0f;
+        sceVu0ApplyMatrix(s->spd, s->mat, s->spd);
+        s->spd[2] += scale / 4.0f;
+        effSmoke(s->pos, s->spd, scale, life, ptcl, 0x200, 0x20);
     }
 
     ccSys->spadAdrs = (upointer)s;
@@ -1080,7 +1086,7 @@ void ccEnemyEffDustRing(float* lpos, float scale, float radius, int div, int lif
     class S {
     public:
         float pos[4];
-        float vec[4];
+        float spd[4];
         float mat[4][4];
     };
     S* s;
@@ -1104,11 +1110,11 @@ void ccEnemyEffDustRing(float* lpos, float scale, float radius, int div, int lif
         s->pos[1] += lpos[1];
         s->pos[2] += lpos[2];
         s->pos[3] = 1.0f;
-        ZERO_VECTOR(s->vec);
-        s->vec[0] = scale;
-        sceVu0ApplyMatrix(s->vec, s->mat, s->vec);
-        s->vec[2] += scale / 4.0f;
-        effSmoke(s->pos, s->vec, scale, life, ptcl, 0x200, 0x20);
+        ZERO_VECTOR(s->spd);
+        s->spd[0] = scale;
+        sceVu0ApplyMatrix(s->spd, s->mat, s->spd);
+        s->spd[2] += scale / 4.0f;
+        effSmoke(s->pos, s->spd, scale, life, ptcl, 0x200, 0x20);
         lrad += 6.2831855f / div;
         if (lrad > 3.1415927f) {
             lrad -= 6.2831855f;
@@ -1302,7 +1308,9 @@ void ccSetMat2Rot(float (*mat)[4], float* rot)
     struct S {
         sceVu0FMATRIX m;
         sceVu0FVECTOR t;
-        sceVu0FVECTOR pos;
+        float xd;
+        float yd;
+        float zd;
     };
     S* s;
 
@@ -1312,21 +1320,21 @@ void ccSetMat2Rot(float (*mat)[4], float* rot)
     s->t[1] = 1.0f;
     s->t[2] = 1.0f;
     sceVu0ApplyMatrix(s->t, s->m, s->t);
-    s->pos[0] = atan2f(s->t[2], s->t[1]);
-    sceVu0RotMatrixX(s->m, s->m, -s->pos[0]);
+    s->xd = atan2f(s->t[2], s->t[1]);
+    sceVu0RotMatrixX(s->m, s->m, -s->xd);
     __asm__ volatile("sq $0, 0x0(%0)" : : "r"(s->t));
     s->t[0] = 1.0f;
     sceVu0ApplyMatrix(s->t, s->m, s->t);
-    s->pos[1] = -atan2f(s->t[2], s->t[0]);
-    sceVu0RotMatrixY(s->m, s->m, -s->pos[1]);
+    s->yd = -atan2f(s->t[2], s->t[0]);
+    sceVu0RotMatrixY(s->m, s->m, -s->yd);
     __asm__ volatile("sq $0, 0x0(%0)" : : "r"(s->t));
     s->t[0] = 1.0f;
     sceVu0ApplyMatrix(s->t, s->m, s->t);
-    s->pos[2] = atan2f(s->t[1], s->t[0]);
-    sceVu0RotMatrixZ(s->m, s->m, -s->pos[2]);
-    rot[0] = s->pos[0];
-    rot[1] = s->pos[1];
-    rot[2] = s->pos[2];
+    s->zd = atan2f(s->t[1], s->t[0]);
+    sceVu0RotMatrixZ(s->m, s->m, -s->zd);
+    rot[0] = s->xd;
+    rot[1] = s->yd;
+    rot[2] = s->zd;
     rot[3] = 0.0f;
     ccSys->spadAdrs = (upointer)s;
 }
@@ -1495,8 +1503,8 @@ void ccEnemyBrPart::move()
 {
     class S {
     public:
-        float mat[4][4];
-        float vec[4];
+        float m[4][4];
+        float t[4];
         float pos[4];
     };
     float hrw;
@@ -1531,11 +1539,11 @@ void ccEnemyBrPart::move()
         velocity[0] = 0.0f;
     }
 
-    sceVu0UnitMatrix(s->mat);
-    sceVu0RotMatrix(s->mat, s->mat, mdirc);
-    sceVu0CopyVector(s->vec, velocity);
-    sceVu0ApplyMatrix(s->vec, s->mat, s->vec);
-    sceVu0AddVector(s->pos, eff->pos, s->vec);
+    sceVu0UnitMatrix(s->m);
+    sceVu0RotMatrix(s->m, s->m, mdirc);
+    sceVu0CopyVector(s->t, velocity);
+    sceVu0ApplyMatrix(s->t, s->m, s->t);
+    sceVu0AddVector(s->pos, eff->pos, s->t);
     actCnt++;
     if (!wallFlag) {
         if (ccHitCheckLM2(eff->pos, s->pos, 0x40000000) == -1.0f) {
@@ -1573,8 +1581,8 @@ void ccEnemyBrPart::move()
         explode();
     }
 
-    sceVu0SubVector(s->vec, s->pos, eff->pos);
-    mov2rot(s->vec, mdirc, mdirc);
+    sceVu0SubVector(s->t, s->pos, eff->pos);
+    mov2rot(s->t, mdirc, mdirc);
     sceVu0CopyVector(eff->pos, s->pos);
     ccSys->spadAdrs = (upointer)s;
     ccTransPosW2P(lpp, eff->pos);
@@ -1585,8 +1593,8 @@ void ccEnemyBrPart::explode()
 {
     class S {
     public:
-        float mat[4][4];
-        float vec[4];
+        float m[4][4];
+        float t[4];
         float pos[4];
         float spd[4];
     };
@@ -1599,10 +1607,10 @@ void ccEnemyBrPart::explode()
     s->pos[0] += ccRandF(50.0f);
     s->pos[1] += ccRandF(50.0f);
     s->pos[2] += ccRandF(50.0f);
-    sceVu0UnitMatrix(s->mat);
-    sceVu0RotMatrix(s->mat, s->mat, mdirc);
-    sceVu0CopyVector(s->vec, velocity);
-    sceVu0ApplyMatrix(s->spd, s->mat, s->vec);
+    sceVu0UnitMatrix(s->m);
+    sceVu0RotMatrix(s->m, s->m, mdirc);
+    sceVu0CopyVector(s->t, velocity);
+    sceVu0ApplyMatrix(s->spd, s->m, s->t);
     s->spd[0] *= 0.5f;
     s->spd[1] *= 0.5f;
     s->spd[2] *= 0.5f;

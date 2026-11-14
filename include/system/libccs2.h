@@ -19,12 +19,10 @@ class ccAnmNote;
 class ccCam;
 class ccStream;
 
-#pragma enumsalwaysint off
 enum ccAnmOption {
     LIGHT_ENV_LOCAL = 0,
     LIGHT_ENV_GLOBAL = 1,
 };
-#pragma enumsalwaysint reset
 
 class ccAnmChunk : public ccChunkBasis {
 public:

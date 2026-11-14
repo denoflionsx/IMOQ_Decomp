@@ -586,8 +586,8 @@ static void ccSortCmnd(ccChar* cmnd)
     public:
         float dist;
         float dirc;
-        sceVu0FVECTOR vec;
-        sceVu0FVECTOR plpos;
+        sceVu0FVECTOR pos;
+        sceVu0FVECTOR posPl;
     };
     ccPlayer* pl;
     S* s;
@@ -597,19 +597,19 @@ static void ccSortCmnd(ccChar* cmnd)
     pl = (ccPlayer*)ccPartyManager.GetMemberChar(0);
     if (pl) {
         s = (S*)ccSpadAlloc(sizeof(S));
-        sceVu0CopyVector(s->plpos, pl->posP);
+        sceVu0CopyVector(s->posPl, pl->posP);
         for (; cmnd; cmnd = cmnd->cmndLink) {
             if (cmnd == pl) {
                 continue;
             }
 
-            sceVu0CopyVector(s->vec, cmnd->posP);
-            s->vec[0] -= s->plpos[0];
-            s->vec[1] -= s->plpos[1];
-            s->vec[2] = 0.0f;
-            s->vec[3] = 1.0f;
-            s->dist = sqrtf(sceVu0InnerProduct(s->vec, s->vec));
-            s->dirc = atan2f(s->vec[1], s->vec[0]);
+            sceVu0CopyVector(s->pos, cmnd->posP);
+            s->pos[0] -= s->posPl[0];
+            s->pos[1] -= s->posPl[1];
+            s->pos[2] = 0.0f;
+            s->pos[3] = 1.0f;
+            s->dist = sqrtf(sceVu0InnerProduct(s->pos, s->pos));
+            s->dirc = atan2f(s->pos[1], s->pos[0]);
             SetCmndDist(cmnd, s->dist, s->dirc);
             if (s->dist <= 3000.0f) {
                 cmnds = cmndSortRoot;
@@ -1130,9 +1130,9 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
     class S {
     public:
         float dist;
-        float min;
-        sceVu0FVECTOR pos;
-        sceVu0FVECTOR vec;
+        float distm;
+        sceVu0FVECTOR pos0;
+        sceVu0FVECTOR pos1;
     };
     ccChar* ret;
     S* s;
@@ -1144,21 +1144,21 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
     s = (S*)ccSys->spadAdrs;
     ccSys->spadAdrs += sizeof(S);
     ret = 0;
-    sceVu0CopyVector(s->pos, ch->posP);
-    s->min = -1.0f;
+    sceVu0CopyVector(s->pos0, ch->posP);
+    s->distm = -1.0f;
     if (type & 1) {
         pl = (ccPlayer*)ccPartyManager.GetMemberChar(0);
         if (pl) {
             b = pl->base;
             if (ccCheckTargetTypeId(b->type, b->id) && (dcon == 6 || (dcon == 0 && pl->condition.dead == 0) || (dcon == 2 && pl->condition.dead == 2))) {
-                sceVu0CopyVector(s->vec, pl->posP);
-                sceVu0SubVector(s->vec, s->vec, s->pos);
-                s->vec[2] = 0.0f;
-                s->vec[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->vec, s->vec));
-                if (s->dist < lim && (s->min >= s->dist || s->min < 0.0f)) {
+                sceVu0CopyVector(s->pos1, pl->posP);
+                sceVu0SubVector(s->pos1, s->pos1, s->pos0);
+                s->pos1[2] = 0.0f;
+                s->pos1[3] = 1.0f;
+                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1));
+                if (s->dist < lim && (s->distm >= s->dist || s->distm < 0.0f)) {
                     ret = pl;
-                    s->min = s->dist;
+                    s->distm = s->dist;
                 }
             }
         }
@@ -1170,14 +1170,14 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
             for (; cmnd; cmnd = cmnd->cmndLink) {
                 b = cmnd->base;
                 if ((type & b->type) && cmnd != ch && (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2))) {
-                    sceVu0CopyVector(s->vec, cmnd->posP);
-                    sceVu0SubVector(s->vec, s->vec, s->pos);
-                    s->vec[2] = 0.0f;
-                    s->vec[3] = 1.0f;
-                    s->dist = sqrtf(sceVu0InnerProduct(s->vec, s->vec));
-                    if (s->dist < lim && (s->min >= s->dist || s->min < 0.0f)) {
+                    sceVu0CopyVector(s->pos1, cmnd->posP);
+                    sceVu0SubVector(s->pos1, s->pos1, s->pos0);
+                    s->pos1[2] = 0.0f;
+                    s->pos1[3] = 1.0f;
+                    s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1));
+                    if (s->dist < lim && (s->distm >= s->dist || s->distm < 0.0f)) {
                         ret = cmnd;
-                        s->min = s->dist;
+                        s->distm = s->dist;
                     }
                 }
             }
@@ -1188,14 +1188,14 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
         for (cmnd = cmndEneRoot; cmnd; cmnd = cmnd->cmndLink) {
             b = cmnd->base;
             if ((type & b->type) && cmnd != ch && (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2))) {
-                sceVu0CopyVector(s->vec, cmnd->posP);
-                sceVu0SubVector(s->vec, s->vec, s->pos);
-                s->vec[2] = 0.0f;
-                s->vec[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->vec, s->vec));
-                if (s->dist < lim && (s->min >= s->dist || s->min < 0.0f)) {
+                sceVu0CopyVector(s->pos1, cmnd->posP);
+                sceVu0SubVector(s->pos1, s->pos1, s->pos0);
+                s->pos1[2] = 0.0f;
+                s->pos1[3] = 1.0f;
+                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1));
+                if (s->dist < lim && (s->distm >= s->dist || s->distm < 0.0f)) {
                     ret = cmnd;
-                    s->min = s->dist;
+                    s->distm = s->dist;
                 }
             }
         }
@@ -1205,14 +1205,14 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
         for (cmnd = cmndObjRoot; cmnd; cmnd = cmnd->cmndLink) {
             b = cmnd->base;
             if ((type & b->type) && cmnd != ch && (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2))) {
-                sceVu0CopyVector(s->vec, cmnd->posP);
-                sceVu0SubVector(s->vec, s->vec, s->pos);
-                s->vec[2] = 0.0f;
-                s->vec[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->vec, s->vec));
-                if (s->dist < lim && (s->min >= s->dist || s->min < 0.0f)) {
+                sceVu0CopyVector(s->pos1, cmnd->posP);
+                sceVu0SubVector(s->pos1, s->pos1, s->pos0);
+                s->pos1[2] = 0.0f;
+                s->pos1[3] = 1.0f;
+                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1));
+                if (s->dist < lim && (s->distm >= s->dist || s->distm < 0.0f)) {
                     ret = cmnd;
-                    s->min = s->dist;
+                    s->distm = s->dist;
                 }
             }
         }
@@ -1235,8 +1235,8 @@ static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
     class S {
     public:
         float dist;
-        sceVu0FVECTOR pos;
-        sceVu0FVECTOR vec;
+        sceVu0FVECTOR pos0;
+        sceVu0FVECTOR pos1;
     };
     S* s;
     ccChar* cmnd;
@@ -1244,18 +1244,18 @@ static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
 
     s = (S*)ccSys->spadAdrs;
     ccSys->spadAdrs += sizeof(S);
-    sceVu0CopyVector(s->pos, ch->posP);
+    sceVu0CopyVector(s->pos0, ch->posP);
     if (type & 1) {
         cmnd = ccPartyManager.memberChar[0];
         if (cmnd) {
             b = cmnd->base;
             if (ccCheckTargetTypeId(b->type, b->id) && (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2))) {
-                sceVu0CopyVector(s->vec, cmnd->posP);
-                s->vec[0] -= s->pos[0];
-                s->vec[1] -= s->pos[1];
-                s->vec[2] = 0.0f;
-                s->vec[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->vec, s->vec));
+                sceVu0CopyVector(s->pos1, cmnd->posP);
+                s->pos1[0] -= s->pos0[0];
+                s->pos1[1] -= s->pos0[1];
+                s->pos1[2] = 0.0f;
+                s->pos1[3] = 1.0f;
+                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1));
                 if (lim < 0.0f || s->dist < lim) {
                     ccSys->spadAdrs = (upointer)s;
                     return 1;
@@ -1268,12 +1268,12 @@ static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
         for (cmnd = cmndPcRoot->cmndLink; cmnd; cmnd = cmnd->cmndLink) {
             b = cmnd->base;
             if ((type & b->type) && cmnd != ch && (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2))) {
-                sceVu0CopyVector(s->vec, cmnd->posP);
-                s->vec[0] -= s->pos[0];
-                s->vec[1] -= s->pos[1];
-                s->vec[2] = 0.0f;
-                s->vec[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->vec, s->vec));
+                sceVu0CopyVector(s->pos1, cmnd->posP);
+                s->pos1[0] -= s->pos0[0];
+                s->pos1[1] -= s->pos0[1];
+                s->pos1[2] = 0.0f;
+                s->pos1[3] = 1.0f;
+                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1));
                 if (lim < 0.0f || s->dist < lim) {
                     ccSys->spadAdrs = (upointer)s;
                     return 1;
@@ -1286,12 +1286,12 @@ static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
         for (cmnd = cmndEneRoot; cmnd; cmnd = cmnd->cmndLink) {
             b = cmnd->base;
             if ((type & b->type) && cmnd != ch && (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2))) {
-                sceVu0CopyVector(s->vec, cmnd->posP);
-                s->vec[0] -= s->pos[0];
-                s->vec[1] -= s->pos[1];
-                s->vec[2] = 0.0f;
-                s->vec[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->vec, s->vec));
+                sceVu0CopyVector(s->pos1, cmnd->posP);
+                s->pos1[0] -= s->pos0[0];
+                s->pos1[1] -= s->pos0[1];
+                s->pos1[2] = 0.0f;
+                s->pos1[3] = 1.0f;
+                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1));
                 if (lim < 0.0f || s->dist < lim) {
                     ccSys->spadAdrs = (upointer)s;
                     return 1;
@@ -1304,12 +1304,12 @@ static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
         for (cmnd = cmndObjRoot; cmnd; cmnd = cmnd->cmndLink) {
             b = cmnd->base;
             if ((type & b->type) && cmnd != ch && (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2))) {
-                sceVu0CopyVector(s->vec, cmnd->posP);
-                s->vec[0] -= s->pos[0];
-                s->vec[1] -= s->pos[1];
-                s->vec[2] = 0.0f;
-                s->vec[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->vec, s->vec));
+                sceVu0CopyVector(s->pos1, cmnd->posP);
+                s->pos1[0] -= s->pos0[0];
+                s->pos1[1] -= s->pos0[1];
+                s->pos1[2] = 0.0f;
+                s->pos1[3] = 1.0f;
+                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1));
                 if (lim < 0.0f || s->dist < lim) {
                     ccSys->spadAdrs = (upointer)s;
                     return 1;

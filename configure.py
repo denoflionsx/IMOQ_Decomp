@@ -27,7 +27,7 @@ TARGETS = {
 }
 WIBO = 'tools/toolchain/wibo'
 PATCHER = 'tools/buildtools/elf_patcher.py'
-BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude -Isrc'
+BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -enum min -str readonly -Iinclude -Isrc'
 # Settings by source directory: "dir/" covers its units; a unit key overrides.
 # MWCC: game code is 3.0.1; runtime and MSL are 3.0. Retail has no debug records for the runtime or dtmenu.
 MWCC_DEFAULT = dict(version='3.0.1', flags='-O2,p -inline auto', prefix=True)

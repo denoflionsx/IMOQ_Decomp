@@ -57,7 +57,7 @@ typedef union {
 typedef int (*sceMpegCallback)(sceMpeg* mp, sceMpegCbData* cbdata, void* anyData);
 
 typedef struct {
-    unsigned char c[64 * 4];
+    unsigned int pix[256];
 } sceIpuRGB32;
 
 #ifdef __cplusplus

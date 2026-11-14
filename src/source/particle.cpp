@@ -472,7 +472,7 @@ void ccParticleCritical(ccChar* target)
         eff->lifeTime = 50;
         eff->velocity = 10.0f;
         eff->temp[0].i = 0;
-        static_cast<ccEff*>(eff->effPtr)->SetRenderState(S_ZENABLE, 0);
+        static_cast<ccEff*>(eff->effPtr)->SetRenderState(CCRS_ZENABLE, 0);
         eff->layer = effSBL;
     }
 
@@ -508,7 +508,7 @@ void ccParticleDying(ccChar* target)
         eff->lifeTime = 50;
         eff->velocity = 10.0f;
         eff->temp[0].i = 0;
-        static_cast<ccEff*>(eff->effPtr)->SetRenderState(S_ZENABLE, 0);
+        static_cast<ccEff*>(eff->effPtr)->SetRenderState(CCRS_ZENABLE, 0);
         eff->layer = effSBL;
     }
 }
@@ -537,7 +537,7 @@ void ccParticleNoDamage(ccChar* target)
         eff->lifeTime = 50;
         eff->velocity = 10.0f;
         eff->temp[0].i = 0;
-        static_cast<ccEff*>(eff->effPtr)->SetRenderState(S_ZENABLE, 0);
+        static_cast<ccEff*>(eff->effPtr)->SetRenderState(CCRS_ZENABLE, 0);
         eff->layer = effSBL;
     }
 }

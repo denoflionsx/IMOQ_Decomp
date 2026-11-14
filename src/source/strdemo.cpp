@@ -1378,7 +1378,7 @@ static void Func_str0001(ccTscb* tscb)
     unsigned int eventExNoteParam;
     unsigned int tim;
 
-    obj->SetRenderState(S_ZWRITEENABLE, 0);
+    obj->SetRenderState(CCRS_ZWRITEENABLE, 0);
     DisableSceneFog(ccs, fogOffObj);
     ccs->drawEnv->SetFog(*fogt, fogt[1], 0);
     ectrl = new ccStrEffectCtrl(ccs);

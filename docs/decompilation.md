@@ -1099,10 +1099,10 @@ second NOP after each `bc2t` are written explicitly. MWCC drops the instruction
 after a `b` pseudo-op, so `_SetLWMatrix` uses `beq zero, zero`. A trailing NOP
 becomes the return's delay slot, so retail's final branch NOP needs a second one.
 
-libcc3d switches on `CC_RENDER_STATE_TYPE` as a byte (`andi 0xff`), so
-`renderstate.h` declares it under `#pragma enumsalwaysint off`. The render-state
-setters use case breaks and `default: return;`; the forwarding methods and
-`SetBlendType` inline them.
+libcc3d switches on `CC_RENDER_STATE_TYPE` as a byte (`andi 0xff`): every MWCC unit
+compiles with `-enum min`, and retail records all ten of its enums at their minimum size
+(`fmtflags` two bytes, the rest one). The render-state setters use case breaks and
+`default: return;`; the forwarding methods and `SetBlendType` inline them.
 
 A value-parameter inline gets its own virtual registers, so nesting one changes
 saved-register coloring. `ccModel::Draw` matches only when each material is passed to

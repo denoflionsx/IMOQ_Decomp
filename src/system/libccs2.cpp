@@ -4030,11 +4030,11 @@ static inline void SetModelBlendType(ccModel* model, int type)
 {
     *reinterpret_cast<ulong*>(&model->alpha) = alphaBlendTbl[type];
     if (type == 0) {
-        model->SetRenderState(S_ZWRITEENABLE, 1);
+        model->SetRenderState(CCRS_ZWRITEENABLE, 1);
         model->flag &= ~0x20;
     }
     else {
-        model->SetRenderState(S_ZWRITEENABLE, 0);
+        model->SetRenderState(CCRS_ZWRITEENABLE, 0);
         model->flag |= 0x20;
     }
 }

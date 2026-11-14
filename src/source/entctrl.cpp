@@ -677,8 +677,8 @@ void ccEntryObj::routine()
 {
     class S {
     public:
-        /* 0x00 */ float pos[4];
-        /* 0x10 */ float rad;
+        /* 0x00 */ sceVu0FVECTOR fv;
+        /* 0x10 */ float dirc;
     };
     float ltr;
     S* s;
@@ -696,22 +696,22 @@ void ccEntryObj::routine()
     }
 
     s = (S*)ccSpadAlloc(sizeof(S));
-    ccTransPosW2P(s->pos, pos);
-    s->pos[0] *= -1.0f;
-    s->pos[1] *= -1.0f;
-    s->pos[2] = 0.0f;
-    s->pos[3] = 1.0f;
-    plDist = sqrtf(sceVu0InnerProduct(s->pos, s->pos));
-    s->rad = 1.5707964f + atan2f(s->pos[1], s->pos[0]);
-    if (s->rad > 3.1415927f) {
-        s->rad -= 6.2831855f;
+    ccTransPosW2P(s->fv, pos);
+    s->fv[0] *= -1.0f;
+    s->fv[1] *= -1.0f;
+    s->fv[2] = 0.0f;
+    s->fv[3] = 1.0f;
+    plDist = sqrtf(sceVu0InnerProduct(s->fv, s->fv));
+    s->dirc = 1.5707964f + atan2f(s->fv[1], s->fv[0]);
+    if (s->dirc > 3.1415927f) {
+        s->dirc -= 6.2831855f;
     }
 
-    if (s->rad < -3.1415927f) {
-        s->rad += 6.2831855f;
+    if (s->dirc < -3.1415927f) {
+        s->dirc += 6.2831855f;
     }
 
-    plDirc = s->rad;
+    plDirc = s->dirc;
     ccSys->spadAdrs = (upointer)s;
     if (plDist > 7000.0f) {
         dispSW = 0;

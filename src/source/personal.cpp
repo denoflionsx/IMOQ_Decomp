@@ -4032,7 +4032,6 @@ int ccAI::CountTargetInArea(int targetType, float range)
     class S {
     public:
         float dist;
-        float distm;
         sceVu0FVECTOR posP0;
         sceVu0FVECTOR posP1;
         sceVu0FVECTOR posW0;
