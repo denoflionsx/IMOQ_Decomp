@@ -8,6 +8,7 @@
 #include "system/sysmem.h"
 #include "system/thread.h"
 #include "source/sdmng.h"
+#include "source/ccSaveData.h"
 
 class ccSaveSys;
 class ccSaveData;

@@ -4,6 +4,7 @@
 #include "source/sndlib.h"
 #include "source/sndSYS.h"
 #include "libsdr.h"
+#include "modmsin.h"
 #include "source/common.h"
 #include "source/skillparam.h"
 #include "source/strtbl.h"
@@ -144,16 +145,8 @@ extern VOICE_DATA bgmWavTbl[];
 
 class ROOTTOWN01;
 
-class sceMSInHsMsg {
-public:
-    unsigned char d[7];
-}; /* size 0x7 */
-
-class sceCslCtx;
 extern sceCslCtx* msinCtxPtr;
 extern SETBL seData[];
-extern "C" int sceMSIn_PutMsg(sceCslCtx* ctx, unsigned int port, unsigned int msg);
-extern "C" int sceMSIn_PutHsMsg(sceCslCtx* ctx, unsigned int port, sceMSInHsMsg* msg);
 
 extern unsigned short hdSynPortVol[4];
 extern int sqStatus[3];

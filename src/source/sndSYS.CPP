@@ -2,6 +2,7 @@
 #include "include_asm.h"
 #include "eekernel.h"
 #include "libsdr.h"
+#include "modmsin.h"
 #include "sifrpc.h"
 #include "string.h"
 #include "source/namemsg.h"
@@ -14,25 +15,6 @@
 #include "source/world_man.h"
 #include "system/cdvd.h"
 #include "system/thread.h"
-
-// From SDK csl.h and modmsin.h
-typedef struct {
-    int sema;
-    void* buff;
-} sceCslBuffCtx;
-
-typedef struct {
-    int buffNum;
-    sceCslBuffCtx* buffCtx;
-} sceCslBuffGrp;
-
-typedef struct {
-    int buffGrpNum;
-    sceCslBuffGrp* buffGrp;
-    void* conf;
-    void* callBack;
-    char** extmod;
-} sceCslCtx;
 
 typedef struct {
     unsigned char ch[16];
@@ -47,11 +29,6 @@ typedef struct {
     int delay;
     int feedback;
 } sceSdEffectAttr;
-
-extern "C" {
-int sceMSIn_Init(sceCslCtx* ctx);
-int sceMSIn_PutMsg(sceCslCtx* ctx, int port, unsigned int msg);
-}
 
 // A sceCslMidiStream plus a flag word
 typedef struct {

@@ -10,6 +10,7 @@
 #include "system/syshelper.h"
 #include "system/anmctrl.h"
 #include "system/libcc3d.h"
+#include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/libhit.h"
 #include "system/sysblt.h"
@@ -18,6 +19,7 @@
 #include "system/sysview.h"
 #include "system/system.h"
 #include "system/sysframe.h"
+#include "system/thread.h"
 
 extern const ulong alphaBlendTbl[];
 
