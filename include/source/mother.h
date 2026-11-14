@@ -76,6 +76,11 @@ public:
         return server;
     }
 
+    int GetAreaPrev()
+    {
+        return areaPrev;
+    }
+
     int GetFieldPrev()
     {
         return fieldPrev;

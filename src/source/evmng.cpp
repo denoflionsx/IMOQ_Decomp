@@ -759,11 +759,6 @@ static inline void ClearEventFlag(ccSaveData* data, int grp, int num)
     data->eventFlag[grp] &= ~((slong)1 << num);
 }
 
-static inline int AreaPrevOf(ccGame* g)
-{
-    return g->areaPrev;
-}
-
 static inline int FadeNumOf(ccEvent* event)
 {
     return event->fadeNum;
@@ -2741,7 +2736,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (game->status == 5) {
-                    if (game->GetArea() == AreaPrevOf(game)) {
+                    if (game->GetArea() == game->GetAreaPrev()) {
                         switch (game->GetArea()) {
                         case 0:
                             ccSetFileListTownDel();
@@ -2762,7 +2757,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
                 ccEventStream(eos->num, 1);
                 if (game->GetStatus() == 5) {
-                    if (game->GetArea() == AreaPrevOf(game)) {
+                    if (game->GetArea() == game->GetAreaPrev()) {
                         switch (game->GetArea()) {
                         case 0:
                             ccSetFileListTown();
