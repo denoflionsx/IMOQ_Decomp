@@ -54,17 +54,7 @@ public:
     /* 0x30 */ ccEntryObj* npcFoot;
 }; /* size 0x34 */
 
-ccEntryList g_entryList = { 0 };
 extern ccEnemyList ccEnemyListInfo[5][7];
-int ccRegisterEnemyRange = -1;
-int ccRegisterEnemyTbl[8];
-int ccRegisterDrainTbl[16];
-int ccRegisterGimmickTbl[45];
-int ccRegisterNpcTbl[16];
-int ccRegisterEnemyNum = -1;
-int ccRegisterDrainNum = -1;
-int ccRegisterGimmickNum = -1;
-int ccRegisterNpcNum = -1;
 
 int ccCheckActiveEnemy()
 {
@@ -336,6 +326,12 @@ void ccInitRegisterAll()
     ccInitRegisterNpc();
 }
 
+int ccRegisterEnemyRange = -1;
+int ccRegisterEnemyTbl[8];
+int ccRegisterEnemyNum = -1;
+int ccRegisterDrainTbl[16];
+int ccRegisterDrainNum = -1;
+
 void ccInitRegisterEnemy()
 {
     ccEntry* ent;
@@ -474,6 +470,9 @@ int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
     return ret;
 }
 
+int ccRegisterGimmickTbl[45];
+int ccRegisterGimmickNum = -1;
+
 void ccInitRegisterGimmick()
 {
     ccEntry* ent;
@@ -506,6 +505,9 @@ void ccRegisterGimmick(int lid)
 
     ccRegisterGimmickTbl[ccRegisterGimmickNum++] = lid;
 }
+
+int ccRegisterNpcTbl[16];
+int ccRegisterNpcNum = -1;
 
 void ccInitRegisterNpc()
 {
@@ -816,6 +818,8 @@ void ccEntryCtrl::initEntryCCS()
         }
     }
 }
+
+ccEntryList g_entryList = { 0 };
 
 void ccEntryCtrl::deleteEventEntry(ccEntryParam* ep)
 {

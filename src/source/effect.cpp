@@ -133,30 +133,7 @@ typedef char check_size_ccEffectCtrl[sizeof(ccEffectCtrl) == 0x2C0 ? 1 : -1];
 // Owned by gcmn effect2
 
 // Static in retail; .sbss is still assembly
-static ccEffectCtrl* effc;
-static ccClutChunk* WoodClt1;
-static ccClutChunk* WoodClt2;
-static ccAnmChunk* effTCDrillNut;
-static ccAnmChunk* effTCDrillAct;
-static ccStream* effTCDrillCcs;
-static ccEffectCtrl* effcStr;
-ccLayer* effSBL;
-static unsigned int effectSerialNum;
-ccClutChunk* hitMarkStrClut;
-ccClutChunk* hitRingStrClut1;
-ccClutChunk* hitRingStrClut2;
-static ccEffect effWork[500];
-static ccEffect2 effWork2[100];
-static ccEffect effStrWork[50];
-ccChar* effAttributeGuardEntry[20];
-ccParticleForceField ccpfSmoke1(0);
-ccParticleForceField ccpfSmoke2(0);
-ccParticleForceField ccpfSmoke3(0);
-ccParticleForceField ccpfSmoke4(0);
-ccParticleGenerator ccpgSmoke(0, 0, 0, 0, 0);
-ccParticleGenerator ccpgPawSmoke(0, 0, 0, 0, 0);
-ccParticleGenerator hitPhotonDummyG(0, 0, 0, 0, 0);
-ccParticleGenerator hitPhotonDummyStrG(0, 0, 0, 0, 0);
+int strEffectStopFlag;
 
 static inline void ZeroVector(float* v)
 {
@@ -188,6 +165,20 @@ static inline void SetTarget(ccEffect* e, ccChar* c)
     e->targetPtr = c;
     e->targetPtr->GetPos(e->posT);
 }
+
+static float oneVector[4] = { 1.0f, 1.0f, 1.0f, 0.0f };
+static ccEffectCtrl* effc;
+static ccEffect effWork[500];
+static ccEffect2 effWork2[100];
+static ccClutChunk* WoodClt1;
+static ccClutChunk* WoodClt2;
+static ccAnmChunk* effTCDrillNut;
+static ccAnmChunk* effTCDrillAct;
+static ccStream* effTCDrillCcs;
+static ccEffectCtrl* effcStr;
+static ccEffect effStrWork[50];
+ccLayer* effSBL;
+static unsigned int effectSerialNum;
 
 static inline ccEffect* AllocEffect(int e)
 {
@@ -224,7 +215,6 @@ int ccSkillCheckType(ccSkillParam* sp);
 ccEffect* effHeal(ccChar* target, int level);
 ccEffect* effSkillStart(ccChar* tp, ccSkillParam* skp, int item, int sw);
 
-static float oneVector[4] = { 1.0f, 1.0f, 1.0f, 0.0f };
 ccEffectTbl effectTbl[173] = {
     { "particle", "ANM_x300", 1 },
     { "particle", "CMP_x403", 0 },
@@ -450,8 +440,20 @@ int tableAbilityUpS4[7] = { 136, 5, 135, 137, 136, 138, 136 };
 int tableAbilityDownS1[7] = { 107, 0, 102, 104, 103, 105, 106 };
 int tableAbilityDownS2[7] = { 114, 110, 111, 112, 114, 113, 1 };
 int tableAbilityDownS3[7] = { 202, 198, 199, 43, 200, 201, 203 };
+ccClutChunk* hitMarkStrClut;
+ccClutChunk* hitRingStrClut1;
+ccClutChunk* hitRingStrClut2;
+ccChar* effAttributeGuardEntry[20];
+ccParticleForceField ccpfSmoke1(0);
+ccParticleForceField ccpfSmoke2(0);
+ccParticleForceField ccpfSmoke3(0);
+ccParticleForceField ccpfSmoke4(0);
+ccParticleGenerator ccpgSmoke(0, 0, 0, 0, 0);
+ccParticleGenerator ccpgPawSmoke(0, 0, 0, 0, 0);
 ccParticleForceFieldParam hitPhotonDummyF1 = { 1, 0, 1, 0, 0.0f, { -0.2f, 0.0f, 0.0f, 1.0f } };
 ccParticleForceFieldParam hitPhotonDummyF2 = { 1, 0, 6, 0, 0.0f, { 4.0f, 1.0f, 30.0f, 1.0f } };
+ccParticleGenerator hitPhotonDummyG(0, 0, 0, 0, 0);
+ccParticleGenerator hitPhotonDummyStrG(0, 0, 0, 0, 0);
 
 void ccSetQuaternion(float* q, float* v, float w)
 {

@@ -132,11 +132,6 @@ extern unsigned int mc03_SetParam[];
 extern unsigned int mc0_CheckBoundingBox[];
 
 float lightVector[4] = { 0.0f, 0.0f, -1.0f, 0.0f };
-// VU1 ITOP for the two double-buffered triangle blocks
-static int triOffsTbl[2] = { 0x276, 0xEC };
-
-ccCam defaultCamera;
-ccDistantLight defaultDistantLight;
 
 void ccClutChunk::Init(ccChunkIndex* index, ccClutChunkDesc* desc)
 {
@@ -534,6 +529,9 @@ ccAnmChunk::~ccAnmChunk()
     ccFree(indexTbl);
     ccFree(parentTbl);
 }
+
+ccCam defaultCamera;
+ccDistantLight defaultDistantLight;
 ccBltGrpChunk* ccBltGrpChunk::root;
 
 ccBltGrpChunk::~ccBltGrpChunk()
@@ -3257,6 +3255,10 @@ unsigned int ccModelDmaST_GetUseSize(unsigned int vertexNum)
     size = (size + 15) & ~15;
     return size;
 }
+
+// VU1 ITOP for the two double-buffered triangle blocks
+static int triOffsTbl[2] = { 0x276, 0xEC };
+
 // Per-block VIF/GIF headers and MSCAL tags; Set* fill the REF tags
 void ccModelDmaTag_SetTag(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type)
 {

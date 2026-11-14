@@ -85,13 +85,6 @@ static ccEnemyDustInfo eet1DustInfo[12] = {
     { 7, 8, 20, 1, 45, 90, 4.0f, 50.0f, { -170.0f, -250.0f, 0.0f, 1.0f } }, { 7, 8, 20, 1, 45, 90, 4.0f, 50.0f, { -170.0f, 150.0f, 0.0f, 1.0f } },
 };
 
-static char footObjTbl[4][30] = {
-    "OBJ_t0 l finger0",
-    "OBJ_t0 l toe0",
-    "OBJ_t0 r finger0",
-    "OBJ_t0 r toe0",
-};
-
 static void ccDestEnemyE(ccEntryObj* obj);
 
 ccChar* ccEntryEnemyE(ccEntry* ent)
@@ -348,6 +341,13 @@ inline ccObj* FindObj(const char* name, ccClump* c)
 {
     return (ccObj*)c->GetObjAdrsF(name, 0, 0);
 }
+
+static char footObjTbl[4][30] = {
+    "OBJ_t0 l finger0",
+    "OBJ_t0 l toe0",
+    "OBJ_t0 r finger0",
+    "OBJ_t0 r toe0",
+};
 
 void ccEnemyE::note(ccAnmNote* note)
 {

@@ -34,18 +34,6 @@
 #include "string.h"
 #include "source/spc.h"
 
-ccAISystem* ccAISys;
-float aiOpenDirc;
-int checkHealSkillOtherSPCFlag;
-int checkSkillOtherSPCFlag;
-int ocarinaUseFlag;
-int SelectAttackSkillResult;
-int SkillDamageValueAttributeCritical;
-int SkillDamageValueAttributeGuard;
-unsigned short fpAngleOffset[4] = { 0x0000, 0x5000, 0xB000, 0x8000 };
-float fpOkRange = 120.0f;
-float CFOFP = 2.5f;
-
 // Chat lines per character
 extern char* deadOtherFellowMessages[];
 extern char* gotoWeaponShopMessages[];
@@ -203,6 +191,15 @@ char* attributeStrTbl2[8] = {
     "Darkness",
     "Thunder",
 };
+
+ccAISystem* ccAISys;
+float aiOpenDirc;
+int checkHealSkillOtherSPCFlag;
+int checkSkillOtherSPCFlag;
+int ocarinaUseFlag;
+int SelectAttackSkillResult;
+int SkillDamageValueAttributeCritical;
+int SkillDamageValueAttributeGuard;
 
 static inline void SetMoveRun(ccAI* a, int f)
 {
@@ -1955,6 +1952,9 @@ void ccAI::SetDircZ(unsigned short dd)
     d[2] = DEG2RAD(dd);
     sceVu0CopyVector(p->dirc, d);
 }
+
+unsigned short fpAngleOffset[4] = { 0x0000, 0x5000, 0xB000, 0x8000 };
+float fpOkRange = 120.0f;
 
 void ccAI::FollowPlayer()
 {
@@ -5361,6 +5361,9 @@ int ccAI::CheckFrontObstacle(float d)
 
     return 0;
 }
+
+float CFOFP = 2.5f;
+
 // Returns 0 clear, 1/2 detour (aiOpenDirc), -1 boxed in
 int ccAI::CheckFrontObstacleF(float* goal)
 {

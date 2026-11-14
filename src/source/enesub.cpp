@@ -217,7 +217,6 @@ static ulong cczEffGSprim[10] = {
     0, 0,
 };
 static ccPrimRadInfo boxRadInfo[1] = { { 4, 16 } };
-static ccPrimRadInfo wpRadInfo[1] = { { 5, 8 } };
 
 // Packed 8-bit HSV: V low, H high
 unsigned int hsv2rgb(unsigned int col)
@@ -1939,6 +1938,8 @@ void ccEnemyWeaponRad::ctrl()
         break;
     }
 }
+
+static ccPrimRadInfo wpRadInfo[1] = { { 5, 8 } };
 
 ccEnemyWeapon::ccEnemyWeapon(ccEnemyWpInfo* wi, ccEntryObj* op)
 {

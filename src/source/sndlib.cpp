@@ -29,8 +29,7 @@ extern SE_NT inuSeData[];
 extern VOICE_DATA voiceFoodTbl[];
 extern VOICE_DATA voiceFoodTblE[];
 static int looptest;
-static VOICE_DATA* vdRequest;
-static int voiceFile;
+
 extern VOICE_DATA aquaTbl[];
 extern VOICE_DATA aquaTblE[];
 extern VOICE_DATA boneTbl[];
@@ -135,6 +134,9 @@ public:
 }; /* size 0x40 */
 
 static VOICE_BANK vBank __attribute__((aligned(64)));
+static VOICE_DATA* vdRequest;
+static int voiceFile;
+
 extern VOICE_DATA bgmWavTbl[];
 
 class ROOTTOWN01;
@@ -150,7 +152,6 @@ extern SETBL seData[];
 extern "C" int sceMSIn_PutMsg(sceCslCtx* ctx, unsigned int port, unsigned int msg);
 extern "C" int sceMSIn_PutHsMsg(sceCslCtx* ctx, unsigned int port, sceMSInHsMsg* msg);
 
-static int bgmWavCmd;
 extern unsigned short hdSynPortVol[4];
 extern int sqStatus[3];
 
@@ -1551,6 +1552,38 @@ void ccSndEvRequest(int cmd, int param1, int param2, int param3)
     }
 }
 
+int ccWordsPlay(int code, ccChar* cp)
+{
+    ccCharBaseParam* bp;
+
+    if (eventMng->puppetShow) {
+        return -1;
+    }
+
+    bp = cp->GetBaseParam();
+    if (!(bp->type & 5)) {
+        return -1;
+    }
+
+    if (code >= 304) {
+        return -1;
+    }
+
+    ccSnd->selWordsBuf[ccSnd->skillVoiceNum].charType = bp->id;
+    ccSnd->selWordsBuf[ccSnd->skillVoiceNum].skillID = code;
+    ccSnd->skillVoiceNum++;
+    if (ccSnd->skillVoiceNum > 3) {
+        ccSnd->skillVoiceNum = 3;
+    }
+
+    return 0;
+}
+
+static inline SELECTSE* SelWordsOf(ccSound* s, int n)
+{
+    return &s->selWordsBuf[n];
+}
+
 static VOICE_DATA* voiceData[18] = {
     voiceKiteTbl,
     voiceMiaTbl,
@@ -1636,43 +1669,6 @@ static char* spcVoiceDataE[19] = {
     "cdrom0:\\VOICE_E\\SPC17_E.BIN",
     0,
 };
-
-static int bgmParam[2][2] = {
-    { 2, 0x7FFF7FFF },
-    { 0, 0x7FFF7FFF },
-};
-
-int ccWordsPlay(int code, ccChar* cp)
-{
-    ccCharBaseParam* bp;
-
-    if (eventMng->puppetShow) {
-        return -1;
-    }
-
-    bp = cp->GetBaseParam();
-    if (!(bp->type & 5)) {
-        return -1;
-    }
-
-    if (code >= 304) {
-        return -1;
-    }
-
-    ccSnd->selWordsBuf[ccSnd->skillVoiceNum].charType = bp->id;
-    ccSnd->selWordsBuf[ccSnd->skillVoiceNum].skillID = code;
-    ccSnd->skillVoiceNum++;
-    if (ccSnd->skillVoiceNum > 3) {
-        ccSnd->skillVoiceNum = 3;
-    }
-
-    return 0;
-}
-
-static inline SELECTSE* SelWordsOf(ccSound* s, int n)
-{
-    return &s->selWordsBuf[n];
-}
 
 void skillVoicePlay()
 {
@@ -1805,6 +1801,8 @@ void skillVoicePlay()
     }
 }
 
+static int bgmWavCmd;
+
 void ccBgmPlay(int code)
 {
     if (ccSnd->bgmWavFlag != 1) {
@@ -1821,6 +1819,11 @@ void ccBgmStop()
         bgmWavCmd = 0x120;
     }
 }
+
+static int bgmParam[2][2] = {
+    { 2, 0x7FFF7FFF },
+    { 0, 0x7FFF7FFF },
+};
 
 void wavPlay()
 {
@@ -1852,52 +1855,6 @@ void wavPlay()
 
     ccSnd->bgmWavFlag = 0;
 }
-
-static char* evVoiceFile[20] = {
-    "cdrom0:\\VOICE\\PGUSO.BIN",
-    "cdrom0:\\VOICE\\FOUNTAIN.BIN",
-    "cdrom0:\\VOICE\\PARTY.BIN",
-    "cdrom0:\\VOICE\\SPCTALK.BIN",
-    "cdrom0:\\VOICE\\PRESENT.BIN",
-    "cdrom0:\\VOICE\\INU.BIN",
-    "cdrom0:\\VOICE\\EVVOL1.BIN",
-    "cdrom0:\\VOICE\\EVVOL1S.BIN",
-    "cdrom0:\\VOICE\\EVVOL1P.BIN",
-    "cdrom0:\\VOICE\\EVVOL2.BIN",
-    "cdrom0:\\VOICE\\EVVOL2S.BIN",
-    "cdrom0:\\VOICE\\EVVOL2P.BIN",
-    "cdrom0:\\VOICE\\EVVOL3.BIN",
-    "cdrom0:\\VOICE\\EVVOL3S.BIN",
-    "cdrom0:\\VOICE\\EVVOL3P.BIN",
-    "cdrom0:\\VOICE\\EVVOL4.BIN",
-    "cdrom0:\\VOICE\\EVVOL4S.BIN",
-    "cdrom0:\\VOICE\\EVVOL4P.BIN",
-    "cdrom0:\\VOICE\\FOOD.BIN",
-    "cdrom0:\\VOICE\\BOSSTALK.BIN",
-};
-
-static char* evVoiceFileE[20] = {
-    "cdrom0:\\VOICE_E\\PGUSO_E.BIN",
-    "cdrom0:\\VOICE_E\\FOUNT_E.BIN",
-    "cdrom0:\\VOICE_E\\PARTY_E.BIN",
-    "cdrom0:\\VOICE_E\\SPCTALKE.BIN",
-    "cdrom0:\\VOICE_E\\PRESENTE.BIN",
-    "cdrom0:\\VOICE_E\\INU_E.BIN",
-    "cdrom0:\\VOICE_E\\EVVOL1_E.BIN",
-    "cdrom0:\\VOICE_E\\EVVOL1SE.BIN",
-    "cdrom0:\\VOICE_E\\EVVOL1P.BIN",
-    "cdrom0:\\VOICE_E\\EVVOL2.BIN",
-    "cdrom0:\\VOICE_E\\EVVOL2S.BIN",
-    "cdrom0:\\VOICE_E\\EVVOL2P.BIN",
-    "cdrom0:\\VOICE_E\\EVVOL3.BIN",
-    "cdrom0:\\VOICE_E\\EVVOL3S.BIN",
-    "cdrom0:\\VOICE_E\\EVVOL3P.BIN",
-    "cdrom0:\\VOICE_E\\EVVOL4.BIN",
-    "cdrom0:\\VOICE_E\\EVVOL4S.BIN",
-    "cdrom0:\\VOICE_E\\EVVOL4P.BIN",
-    "cdrom0:\\VOICE_E\\FOOD_E.BIN",
-    "cdrom0:\\VOICE_E\\BOSSTALK.BIN",
-};
 
 void ccEvVoiceRequest(int evNum, int mesNum)
 {
@@ -2028,6 +1985,52 @@ void ccMesVoicePlay()
         }
     }
 }
+
+static char* evVoiceFile[20] = {
+    "cdrom0:\\VOICE\\PGUSO.BIN",
+    "cdrom0:\\VOICE\\FOUNTAIN.BIN",
+    "cdrom0:\\VOICE\\PARTY.BIN",
+    "cdrom0:\\VOICE\\SPCTALK.BIN",
+    "cdrom0:\\VOICE\\PRESENT.BIN",
+    "cdrom0:\\VOICE\\INU.BIN",
+    "cdrom0:\\VOICE\\EVVOL1.BIN",
+    "cdrom0:\\VOICE\\EVVOL1S.BIN",
+    "cdrom0:\\VOICE\\EVVOL1P.BIN",
+    "cdrom0:\\VOICE\\EVVOL2.BIN",
+    "cdrom0:\\VOICE\\EVVOL2S.BIN",
+    "cdrom0:\\VOICE\\EVVOL2P.BIN",
+    "cdrom0:\\VOICE\\EVVOL3.BIN",
+    "cdrom0:\\VOICE\\EVVOL3S.BIN",
+    "cdrom0:\\VOICE\\EVVOL3P.BIN",
+    "cdrom0:\\VOICE\\EVVOL4.BIN",
+    "cdrom0:\\VOICE\\EVVOL4S.BIN",
+    "cdrom0:\\VOICE\\EVVOL4P.BIN",
+    "cdrom0:\\VOICE\\FOOD.BIN",
+    "cdrom0:\\VOICE\\BOSSTALK.BIN",
+};
+
+static char* evVoiceFileE[20] = {
+    "cdrom0:\\VOICE_E\\PGUSO_E.BIN",
+    "cdrom0:\\VOICE_E\\FOUNT_E.BIN",
+    "cdrom0:\\VOICE_E\\PARTY_E.BIN",
+    "cdrom0:\\VOICE_E\\SPCTALKE.BIN",
+    "cdrom0:\\VOICE_E\\PRESENTE.BIN",
+    "cdrom0:\\VOICE_E\\INU_E.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL1_E.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL1SE.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL1P.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL2.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL2S.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL2P.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL3.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL3S.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL3P.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL4.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL4S.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL4P.BIN",
+    "cdrom0:\\VOICE_E\\FOOD_E.BIN",
+    "cdrom0:\\VOICE_E\\BOSSTALK.BIN",
+};
 
 void evVoicePlay()
 {

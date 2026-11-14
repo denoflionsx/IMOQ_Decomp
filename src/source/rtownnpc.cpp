@@ -308,6 +308,11 @@ static char** rtpcChatMesShop[6] = {
     rtpcChatTblRecord, rtpcChatTblGate,
 };
 
+static int rtpcChatNum;
+static int rtpcChatCnt[3];
+static char** chatMesRandTbl;
+static unsigned char talkFlagChatPC;
+
 static char** rtpcChatMes[4] = {
     rtpc1ChatTbl, rtpc2ChatTbl, rtpc3ChatTbl, rtpc4ChatTbl,
 };
@@ -344,10 +349,6 @@ static char merchanNum[5][5] = {
     { 48, 49, 46, 47, 50 },
 };
 
-static int rtpcChatNum;
-static int rtpcChatCnt[3];
-static char** chatMesRandTbl;
-static unsigned char talkFlagChatPC;
 static class ccRtownPC* rtpcPtr;
 
 ccChar* ccSetRtownPC(int npcId, int marker)

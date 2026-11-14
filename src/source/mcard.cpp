@@ -13,8 +13,6 @@ class ccSaveSys;
 class ccSaveData;
 class ccSaveDataInfo;
 
-ccMcard* ccMc;
-
 static const char* mcDirName[4] = {
     "/BASLUS-20267DOTHACK",
     "/BASLUS-00001DOTHACK",
@@ -71,6 +69,8 @@ static char* mcFname[14] = {
 };
 
 static sceMcTblGetDir dirTbl[24];
+
+ccMcard* ccMc;
 
 void ccMcardInit()
 {

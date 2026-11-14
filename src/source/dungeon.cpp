@@ -464,8 +464,6 @@ char* lroom_obj_infoA1[7] = { "ANM_sd1l1n00", "ANM_sd1l1n01", "ANM_sd1l1n30", "A
 char* lroom_obj_infoA2[7] = { "ANM_sd1l2n00", "ANM_sd1l2n01", "ANM_sd1l2n30", "ANM_sd1l2n31", "ANM_sd1l2n40", "ANM_sd1l2n50", "ANM_sd1l2n60" };
 char* lroom_obj_infoA3[6] = { "ANM_sd1l3n00", "ANM_sd1l3n01", "ANM_sd1l3n30", "ANM_sd1l3n40", "ANM_sd1l3n50", "ANM_sd1l3n60" };
 char* lroom_obj_infoA4[6] = { "ANM_sd1l4n00", "ANM_sd1l4n01", "ANM_sd1l4n30", "ANM_sd1l4n40", "ANM_sd1l4n50", "ANM_sd1l4n60" };
-char* lroom_obj_infoA5[1] = { "ANM_sd1l5n00" };
-char* lroom_obj_infoA6[1] = { "ANM_sd1l6n00" };
 char* lroom_obj_infoA0_2[7] = { "ANM_sd1l0n00", "ANM_sd1l0n20", "ANM_sd1l0n30", "ANM_sd1l0n31", "ANM_sd1l0n40", "ANM_sd1l0n50", "ANM_sd1l0n60" };
 char* lroom_obj_infoA1_2[10] = {
     "ANM_sd1l1n00",
@@ -517,6 +515,10 @@ char* lroom_obj_infoA4_2[10] = {
     "ANM_sd1l4n50",
     "ANM_sd1l4n60",
 };
+
+char* lroom_obj_infoA5[1] = { "ANM_sd1l5n00" };
+char* lroom_obj_infoA6[1] = { "ANM_sd1l6n00" };
+
 ROOM_INFO sroom_infoA[23] = {
     { sroom_obj_infoA0, 5, 1, 3.1415927f },
     { sroom_obj_infoA0, 5, 2, 0.0f },
@@ -636,8 +638,7 @@ char* lroom_obj_infoB1[7] = { "ANM_sd2l1n00", "ANM_sd2l1n01", "ANM_sd2l1n02", "A
 char* lroom_obj_infoB2[7] = { "ANM_sd2l2n00", "ANM_sd2l2n01", "ANM_sd2l2n02", "ANM_sd2l2n30", "ANM_sd2l2n31", "ANM_sd2l2n40", "ANM_sd2l2n50" };
 char* lroom_obj_infoB3[6] = { "ANM_sd2l3n00", "ANM_sd2l3n01", "ANM_sd2l3n02", "ANM_sd2l3n30", "ANM_sd2l3n40", "ANM_sd2l3n50" };
 char* lroom_obj_infoB4[6] = { "ANM_sd2l4n00", "ANM_sd2l4n01", "ANM_sd2l4n02", "ANM_sd2l4n30", "ANM_sd2l4n40", "ANM_sd2l4n50" };
-char* lroom_obj_infoB5[1] = { "ANM_sd2l5n00" };
-char* lroom_obj_infoB6[1] = { "ANM_sd2l6n00" };
+
 char* lroom_obj_infoB0_2[12] = {
     "ANM_sd2l0n00",
     "ANM_sd2l0n01",
@@ -707,6 +708,10 @@ char* lroom_obj_infoB4_2[10] = {
     "ANM_sd2l4n40",
     "ANM_sd2l4n50",
 };
+
+char* lroom_obj_infoB5[1] = { "ANM_sd2l5n00" };
+char* lroom_obj_infoB6[1] = { "ANM_sd2l6n00" };
+
 ROOM_INFO sroom_infoB[23] = {
     { sroom_obj_infoB0, 5, 1, 3.1415927f },
     { sroom_obj_infoB0, 5, 2, 0.0f },
@@ -826,8 +831,7 @@ char* lroom_obj_infoC1[7] = { "ANM_sd3l1n00", "ANM_sd3l1n01", "ANM_sd3l1n30", "A
 char* lroom_obj_infoC2[7] = { "ANM_sd3l2n00", "ANM_sd3l2n01", "ANM_sd3l2n30", "ANM_sd3l2n40", "ANM_sd3l2n41", "ANM_sd3l2n50", "ANM_sd3l2n60" };
 char* lroom_obj_infoC3[6] = { "ANM_sd3l3n00", "ANM_sd3l3n01", "ANM_sd3l3n30", "ANM_sd3l3n40", "ANM_sd3l3n50", "ANM_sd3l3n60" };
 char* lroom_obj_infoC4[6] = { "ANM_sd3l4n00", "ANM_sd3l4n01", "ANM_sd3l4n30", "ANM_sd3l4n40", "ANM_sd3l4n50", "ANM_sd3l4n60" };
-char* lroom_obj_infoC5[1] = { "ANM_sd3l5n00" };
-char* lroom_obj_infoC6[1] = { "ANM_sd3l6n00" };
+
 char* lroom_obj_infoC0_2[12] = {
     "ANM_sd3l0n00",
     "ANM_sd3l0n01",
@@ -894,6 +898,10 @@ char* lroom_obj_infoC4_2[10] = {
     "ANM_sd3l4n50",
     "ANM_sd3l4n60",
 };
+
+char* lroom_obj_infoC5[1] = { "ANM_sd3l5n00" };
+char* lroom_obj_infoC6[1] = { "ANM_sd3l6n00" };
+
 ROOM_INFO sroom_infoC[23] = {
     { sroom_obj_infoC0, 5, 1, 3.1415927f },
     { sroom_obj_infoC0, 5, 2, 0.0f },
@@ -1109,8 +1117,7 @@ char* lroom_obj_info41[7] = { "ANM_sd5l1n00", "ANM_sd5l1n01", "ANM_sd5l1n30", "A
 char* lroom_obj_info42[7] = { "ANM_sd5l2n00", "ANM_sd5l2n01", "ANM_sd5l2n30", "ANM_sd5l2n31", "ANM_sd5l2n40", "ANM_sd5l2n41", "ANM_sd5l2n70" };
 char* lroom_obj_info43[6] = { "ANM_sd5l3n00", "ANM_sd5l3n01", "ANM_sd5l3n30", "ANM_sd5l3n31", "ANM_sd5l3n40", "ANM_sd5l3n70" };
 char* lroom_obj_info44[6] = { "ANM_sd5l4n00", "ANM_sd5l4n01", "ANM_sd5l4n30", "ANM_sd5l4n31", "ANM_sd5l4n40", "ANM_sd5l4n70" };
-char* lroom_obj_info45[1] = { "ANM_sd5l5n00" };
-char* lroom_obj_info46[1] = { "ANM_sd5l6n00" };
+
 char* lroom_obj_info40_2[12] = {
     "ANM_sd5l0n00",
     "ANM_sd5l0n01",
@@ -1177,6 +1184,10 @@ char* lroom_obj_info44_2[10] = {
     "ANM_sd5l4n40",
     "ANM_sd5l4n70",
 };
+
+char* lroom_obj_info45[1] = { "ANM_sd5l5n00" };
+char* lroom_obj_info46[1] = { "ANM_sd5l6n00" };
+
 ROOM_INFO sroom_info4[23] = {
     { sroom_obj_info40, 5, 1, 3.1415927f },
     { sroom_obj_info40, 5, 2, 0.0f },

@@ -60,9 +60,6 @@ int cmndTargetFix;
 int cmndTargetPriNum;
 int compulsionGameOver;
 int menuClrWait;
-static ccRecoveryReq recoveryReq[16];
-static ccFlyFont flyFontCtrl[16];
-static char ffMissStr[5] = "MISS";
 
 static int ccCheckTargetRange(ccChar* cmnd);
 static int Int2StrFF(char* str, int r, int k);
@@ -1380,6 +1377,8 @@ int ccCalcTagPos(float (&pos)[4], int (&hv)[4], float* ofs)
     return ret;
 }
 
+static ccRecoveryReq recoveryReq[16];
+
 void ccInitRecoveryReq()
 {
     ccRecoveryReq* rr;
@@ -1426,6 +1425,8 @@ void ccCtrlRecoveryReq()
     }
 }
 
+static ccFlyFont flyFontCtrl[16];
+
 void ccInitFlyFont()
 {
     ccFlyFont* ff;
@@ -1435,6 +1436,8 @@ void ccInitFlyFont()
         ff->cnt = 0;
     }
 }
+
+static char ffMissStr[5] = "MISS";
 
 void ccEntryFlyFontNum(int col, int num, float* pos, float x, float y, int xofs)
 {

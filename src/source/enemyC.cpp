@@ -94,13 +94,6 @@ static ccEnemyDustInfo ecs1DustInfo[4] = {
     { 1, 6, 20, 1, 38, 40, 3.0f, 0.0f, { -200.0f, -300.0f, 0.0f, 1.0f } },
 };
 
-static float wheelPos[4][4] = {
-    { 200.0f, -300.0f, 0.0f, 1.0f },
-    { -200.0f, -300.0f, 0.0f, 1.0f },
-    { 130.0f, 200.0f, 0.0f, 1.0f },
-    { -130.0f, 200.0f, 0.0f, 1.0f },
-};
-
 static void ccDestEnemyC(ccEntryObj* obj);
 
 ccChar* ccEntryEnemyC(ccEntry* ent)
@@ -424,6 +417,13 @@ void ccEnemyC::moveECS()
         break;
     }
 }
+
+static float wheelPos[4][4] = {
+    { 200.0f, -300.0f, 0.0f, 1.0f },
+    { -200.0f, -300.0f, 0.0f, 1.0f },
+    { 130.0f, 200.0f, 0.0f, 1.0f },
+    { -130.0f, 200.0f, 0.0f, 1.0f },
+};
 
 void ccEnemyC::exclusive()
 {

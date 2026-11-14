@@ -1559,6 +1559,18 @@ with an object per needle, `ccBossEffSample`, `ccBossEffMeteo`, `ccBossEffPhoton
 ...); their functions are gone, and three labelled stand-ins keep the names they used
 first in place.
 
+A unit's file-level record lists its variables, vtables and address-taken functions in
+the order the compiler met them: a definition where it stands in the file, anything else
+where compiled code first uses it. An inline body counts where it is expanded and an
+unused static function where it is defined; an address in an initializer, a `sizeof` and
+a discarded branch do not count. The sequence therefore places every definition among
+the unit's functions (`lastRnd` ahead of `ccRandS`, a class's static members ahead of the
+unit's tables, `tpcMsgN` after `tpcMsgN_01`), and names the unit that defines a variable:
+`partyStrategy` is `party.cpp`'s and `strEffectStopFlag` `effect.cpp`'s. Each section
+keeps definition order, so definitions of different sections change places without
+moving data. An entry ahead of its first linked use marks code compiled there that the
+link dropped.
+
 Statements at the top of a constructor, or inside a block, that repeat a class's
 constructor are that constructor inlined: nine for `ENTRYAFTERIMAGE_T`, twenty-one for
 `ccAnimateObject`. Use the class's constructor and declare a local object in the block

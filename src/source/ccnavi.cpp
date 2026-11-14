@@ -28,14 +28,15 @@ extern signed short naviMarkTable[];
 extern ccLandmark* naviMapTownTable[];
 extern unsigned char** naviMainLinesOfTownTable[];
 
+unsigned char buf[65536];
+signed short buf2[65536];
+
 int bufFlag;
 int searchDepth;
 int landMarkNum;
 ccLandmark* naviMapPtr;
 unsigned char** naviMainLineTbl;
 int linkCheckFlag;
-unsigned char buf[65536];
-signed short buf2[65536];
 char linkCheckMatrix[128][128];
 unsigned char jctLink[64];
 unsigned char ccNaviNearestRoute[16];

@@ -5535,37 +5535,54 @@ ccEvMsgData* pcMsg35[48] = {
     pcMsg35_01,
 };
 
+// Town players' messages
 ccEvMsgData tpcMsg0_01[1] = {
     { 0x100, 0, "Do you want to trade?\0\0\0" },
 };
+
+ccEvMsgData* tpcMsg0[1] = { tpcMsg0_01 };
 
 ccEvMsgData tpcMsg1_01[1] = {
     { 0x100, 0, "Do you want to trade?\0\0\0" },
 };
 
+ccEvMsgData* tpcMsg1[1] = { tpcMsg1_01 };
+
 ccEvMsgData tpcMsg2_01[1] = {
     { 0x100, 0, "Do you want to trade?\0\0\0" },
 };
+
+ccEvMsgData* tpcMsg2[1] = { tpcMsg2_01 };
 
 ccEvMsgData tpcMsg3_01[1] = {
     { 0x100, 0, "Do you want to trade?\0\0\0" },
 };
 
+ccEvMsgData* tpcMsg3[1] = { tpcMsg3_01 };
+
 ccEvMsgData tpcMsg4_01[1] = {
     { 0x100, 0, "Do you want to trade?\0\0\0" },
 };
+
+ccEvMsgData* tpcMsg4[1] = { tpcMsg4_01 };
 
 ccEvMsgData tpcMsg5_01[1] = {
     { 0x100, 0, "Do you want to trade?\0\0\0" },
 };
 
+ccEvMsgData* tpcMsg5[1] = { tpcMsg5_01 };
+
 ccEvMsgData tpcMsg6_01[1] = {
     { 0x100, 0, "Do you want to trade?\0\0\0" },
 };
 
+ccEvMsgData* tpcMsg6[1] = { tpcMsg6_01 };
+
 ccEvMsgData tpcMsg7_01[1] = {
     { 0x100, 0, "Do you want to trade?\0\0\0" },
 };
+
+ccEvMsgData* tpcMsg7[1] = { tpcMsg7_01 };
 
 ccEvMsgData spcMsg1_01[2] = {
     { 0x100, 0, "There's never a dull moment\0with you.\0\0" },

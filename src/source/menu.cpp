@@ -47,8 +47,6 @@
 #include "source/spc.h"
 #include "source/merchan.h"
 
-ccMenuCtrl* ccMenu;
-
 class ccStrParty {
 public:
     /* 0x00 */ ccClump* cmp[3];
@@ -106,7 +104,6 @@ public:
 }; /* size 0xA0 */
 typedef char check_size_ccHackMenu[sizeof(ccHackMenu) == 0xa0 ? 1 : -1];
 
-static ccMenuList menuList[89];
 extern ccEvMsgData* evMsgTblM1[];
 extern ccEvMsgData* evMsgTblM1p[];
 extern ccEvMsgData* breedTeachMsgTbl[];
@@ -360,6 +357,151 @@ static inline void ChangeInfo2(char* m0, char* m1)
 {
     ccMsg->ChangeInfo(m0, m1, 0, 0, -1, -1);
 }
+
+static short defPersonalTownMenu[11] = { 7, 9, 8, 4, 5, 6, 7, 8, 63, 9, 11 };
+static short defPersonalFieldMenu[11] = { 7, 9, 8, 4, 5, 6, 7, 8, 63, 87, 10 };
+static short defPersonalDungeonMenu[10] = { 7, 9, 7, 4, 5, 6, 7, 8, 63, 87 };
+static short defOptionMenu[11] = { 7, 9, 8, 13, 14, 15, 16, 18, 19, 20, 17 };
+static short defPartyMenu[6] = { 7, 9, 3, 68, 69, 70 };
+static short defSkillMenu[11] = { 4, 16, 8, -1, -1, -1, -1, -1, -1, -1, -1 };
+static short defItemMenu[11] = { 4, 16, 8, -1, -1, -1, -1, -1, -1, -1, -1 };
+static short defSellMenu[11] = { 4, 18, 8, -1, -1, -1, -1, -1, -1, -1, -1 };
+static short defContMenu[7] = { 4, 6, 4, -1, -1, -1, -1 };
+static short defSpcMenu[6] = { 6, 9, 3, 47, 48, 50 };
+static short defPcMenu[5] = { 6, 9, 2, 47, 48 };
+static short defVenderMenu[6] = { 6, 9, 3, 47, 52, 51 };
+static short defRecorderMenu[5] = { 6, 9, 2, 47, 53 };
+static short defFairyshopMenu[6] = { 6, 9, 3, 47, 54, 55 };
+static short defBreederMenu[7] = { 6, 9, 4, 47, -1, -1, -1 };
+static short defGateMenu[8] = { 6, 9, 5, 57, 58, 59, 60, 61 };
+
+static short defNorainuMenu[4] = { 6, 9, 1, 47 };
+static short defOtonainuMenu[5] = { 6, 9, 2, 47, 48 };
+static short defInuMenu[5] = { 6, 9, 2, 47, 56 };
+static short defTargetMenu[3] = { 4, 9, 0 };
+static short defDialogMenu[5] = { 11, 6, 2, -1, -1 };
+static short defNothingMenu[3] = { 4, 0, 0 };
+static short defPersonalMenuT[11] = { 7, 9, 8, 4, 5, 6, 7, 8, 63, 76, 11 };
+static short defPartyMenuT[6] = { 7, 9, 3, 77, 69, 70 };
+static short defGateMenuT[8] = { 6, 9, 5, 57, 79, 59, 60, 61 };
+static short defPersonalMenuTS[11] = { 7, 9, 8, 81, 5, 6, 7, 8, 63, 87, 10 };
+static short defSkillMenuT[11] = { 4, 16, 8, -1, -1, -1, -1, -1, -1, -1, -1 };
+// Per menu: list name, window title, layout data
+static ccMenuElement menuElementData[89] = {
+    { 0, "PERSONAL", defPersonalTownMenu },
+    { 0, "PERSONAL", defPersonalFieldMenu },
+    { 0, "PERSONAL", defPersonalDungeonMenu },
+    { "Chat", "CHAT", defTargetMenu },
+    { "Skills", 0, defSkillMenu },
+    { "Items", 0, defItemMenu },
+    { "Key Items", 0, defItemMenu },
+    { "Discard Item", 0, defItemMenu },
+    { "Status", 0, defNothingMenu },
+    { "Party", "PARTY", defPartyMenu },
+    { "Gate Out", 0, defDialogMenu },
+    { "Log Out", 0, defDialogMenu },
+    { 0, "OPTION", defOptionMenu },
+    { "Controller", "CONTROLLER", defContMenu },
+    { "Vibrate", 0, defNothingMenu },
+    { "Adjust Screen", 0, defNothingMenu },
+    { "Sound", "SOUND", defNothingMenu },
+    { "Title Screen", 0, defDialogMenu },
+    { "Data Drain", 0, defNothingMenu },
+    { "Voiceover", 0, defNothingMenu },
+    { "Movie Text", 0, defNothingMenu },
+    { 0, 0, defSpcMenu },
+    { 0, 0, defPcMenu },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defVenderMenu },
+    { 0, 0, defRecorderMenu },
+    { 0, 0, defFairyshopMenu },
+    { 0, 0, defBreederMenu },
+    { 0, 0, defGateMenu },
+    { 0, 0, defDialogMenu },
+    { 0, 0, defItemMenu },
+    { 0, 0, defItemMenu },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defDialogMenu },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defDialogMenu },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defNorainuMenu },
+    { 0, 0, defOtonainuMenu },
+    { 0, 0, defInuMenu },
+    { "Talk", 0, defNothingMenu },
+    { "Trade", 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+    { "Gift", 0, defItemMenu },
+    { "Sell", 0, defSellMenu },
+    { "Buy", 0, defNothingMenu },
+    { "Save", 0, defNothingMenu },
+    { "Store Items", 0, defItemMenu },
+    { "Withdraw Items", 0, defItemMenu },
+    { "Give Food", "FOODS", defNothingMenu },
+    { "Random", 0, defNothingMenu },
+    { "New Keyword", 0, defNothingMenu },
+    { "Word List", 0, defNothingMenu },
+    { "Warp History", 0, defNothingMenu },
+    { "Other Servers", "SERVER", defTargetMenu },
+    { 0, 0, defNothingMenu },
+    { "Equipment", 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defTargetMenu },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+    { "Add", "PARTY", defTargetMenu },
+    { "Remove", "PARTY", defTargetMenu },
+    { "Disband", "PARTY", defDialogMenu },
+    { 0, "CHAT", defTargetMenu },
+    { 0, "CHAT", defSkillMenu },
+    { 0, "CHAT", defTargetMenu },
+    { 0, 0, defNothingMenu },
+    { 0, "PERSONAL", defPersonalMenuT },
+    { "Party", "PARTY", defPartyMenuT },
+    { "Add", "PARTY", defTargetMenu },
+    { 0, 0, defGateMenuT },
+    { "New Keyword", 0, defNothingMenu },
+    { 0, "PERSONAL", defPersonalMenuTS },
+    { "Skills", 0, defSkillMenuT },
+    { 0, 0, defTargetMenu },
+    { "Chat", "CHAT", defTargetMenu },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+    { "Area Information", 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+};
+// Side-effect ids per erosion band (erosion / 25); picked at random
+static int dataDrainErosionTbl[5][16] = {
+    { 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 23 },
+    { 0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 21, 22, 24 },
+    { 0, 7, 8, 9, 10, 11, 12, 14, 15, 16, 15, 20, 19, 21, 22, 25 },
+    { 0, 8, 12, 15, 19, 14, 15, 16, 17, 18, 19, 20, 21, 22, 26, 28 },
+    { 0, 14, 15, 16, 17, 18, 19, 20, 21, 22, 27, 27, 28, 28, 29, 30 },
+};
+// Gauge colours per erosion band (erosion / 17): two pulsing RGB pairs
+static int virusCol[6][4][3] = {
+    { { 0, 192, 255 }, { 0, 128, 255 }, { 0, 160, 255 }, { 0, 160, 255 } },
+    { { 0, 255, 32 }, { 0, 255, 128 }, { 0, 255, 64 }, { 0, 255, 96 } },
+    { { 96, 255, 0 }, { 0, 255, 64 }, { 32, 255, 32 }, { 32, 255, 32 } },
+    { { 255, 64, 0 }, { 96, 255, 0 }, { 160, 128, 0 }, { 128, 160, 0 } },
+    { { 255, 32, 0 }, { 255, 192, 0 }, { 255, 128, 0 }, { 255, 160, 0 } },
+    { { 255, 0, 0 }, { 255, 64, 0 }, { 255, 0, 0 }, { 255, 32, 0 } },
+};
+
+static ccFileList flGtHackMenu = { 5, "XDHHACK.CCS" };
+static ccFileList flContMenu = { 5, "XCONTROL.CCS" };
+
+ccMenuCtrl* ccMenu;
+
+static ccMenuList menuList[89];
 
 inline void ccMenuCtrl::BackMenu()
 {
@@ -768,144 +910,6 @@ static inline void OnFlip(ccLayer* l)
 static void ccThMenuDelete(void* m);
 static void ccThMenuDeleteInstant(void* m);
 
-static short defNorainuMenu[4] = { 6, 9, 1, 47 };
-static short defTargetMenu[3] = { 4, 9, 0 };
-static short defNothingMenu[3] = { 4, 0, 0 };
-
-static short defPersonalTownMenu[11] = { 7, 9, 8, 4, 5, 6, 7, 8, 63, 9, 11 };
-static short defPersonalFieldMenu[11] = { 7, 9, 8, 4, 5, 6, 7, 8, 63, 87, 10 };
-static short defPersonalDungeonMenu[10] = { 7, 9, 7, 4, 5, 6, 7, 8, 63, 87 };
-static short defOptionMenu[11] = { 7, 9, 8, 13, 14, 15, 16, 18, 19, 20, 17 };
-static short defPartyMenu[6] = { 7, 9, 3, 68, 69, 70 };
-static short defSkillMenu[11] = { 4, 16, 8, -1, -1, -1, -1, -1, -1, -1, -1 };
-static short defItemMenu[11] = { 4, 16, 8, -1, -1, -1, -1, -1, -1, -1, -1 };
-static short defSellMenu[11] = { 4, 18, 8, -1, -1, -1, -1, -1, -1, -1, -1 };
-static short defContMenu[7] = { 4, 6, 4, -1, -1, -1, -1 };
-static short defSpcMenu[6] = { 6, 9, 3, 47, 48, 50 };
-static short defPcMenu[5] = { 6, 9, 2, 47, 48 };
-static short defVenderMenu[6] = { 6, 9, 3, 47, 52, 51 };
-static short defRecorderMenu[5] = { 6, 9, 2, 47, 53 };
-static short defFairyshopMenu[6] = { 6, 9, 3, 47, 54, 55 };
-static short defBreederMenu[7] = { 6, 9, 4, 47, -1, -1, -1 };
-static short defGateMenu[8] = { 6, 9, 5, 57, 58, 59, 60, 61 };
-static short defOtonainuMenu[5] = { 6, 9, 2, 47, 48 };
-static short defInuMenu[5] = { 6, 9, 2, 47, 56 };
-static short defDialogMenu[5] = { 11, 6, 2, -1, -1 };
-static short defPersonalMenuT[11] = { 7, 9, 8, 4, 5, 6, 7, 8, 63, 76, 11 };
-static short defPartyMenuT[6] = { 7, 9, 3, 77, 69, 70 };
-static short defGateMenuT[8] = { 6, 9, 5, 57, 79, 59, 60, 61 };
-static short defPersonalMenuTS[11] = { 7, 9, 8, 81, 5, 6, 7, 8, 63, 87, 10 };
-static short defSkillMenuT[11] = { 4, 16, 8, -1, -1, -1, -1, -1, -1, -1, -1 };
-// Per menu: list name, window title, layout data
-static ccMenuElement menuElementData[89] = {
-    { 0, "PERSONAL", defPersonalTownMenu },
-    { 0, "PERSONAL", defPersonalFieldMenu },
-    { 0, "PERSONAL", defPersonalDungeonMenu },
-    { "Chat", "CHAT", defTargetMenu },
-    { "Skills", 0, defSkillMenu },
-    { "Items", 0, defItemMenu },
-    { "Key Items", 0, defItemMenu },
-    { "Discard Item", 0, defItemMenu },
-    { "Status", 0, defNothingMenu },
-    { "Party", "PARTY", defPartyMenu },
-    { "Gate Out", 0, defDialogMenu },
-    { "Log Out", 0, defDialogMenu },
-    { 0, "OPTION", defOptionMenu },
-    { "Controller", "CONTROLLER", defContMenu },
-    { "Vibrate", 0, defNothingMenu },
-    { "Adjust Screen", 0, defNothingMenu },
-    { "Sound", "SOUND", defNothingMenu },
-    { "Title Screen", 0, defDialogMenu },
-    { "Data Drain", 0, defNothingMenu },
-    { "Voiceover", 0, defNothingMenu },
-    { "Movie Text", 0, defNothingMenu },
-    { 0, 0, defSpcMenu },
-    { 0, 0, defPcMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defVenderMenu },
-    { 0, 0, defRecorderMenu },
-    { 0, 0, defFairyshopMenu },
-    { 0, 0, defBreederMenu },
-    { 0, 0, defGateMenu },
-    { 0, 0, defDialogMenu },
-    { 0, 0, defItemMenu },
-    { 0, 0, defItemMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defDialogMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defDialogMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNorainuMenu },
-    { 0, 0, defOtonainuMenu },
-    { 0, 0, defInuMenu },
-    { "Talk", 0, defNothingMenu },
-    { "Trade", 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { "Gift", 0, defItemMenu },
-    { "Sell", 0, defSellMenu },
-    { "Buy", 0, defNothingMenu },
-    { "Save", 0, defNothingMenu },
-    { "Store Items", 0, defItemMenu },
-    { "Withdraw Items", 0, defItemMenu },
-    { "Give Food", "FOODS", defNothingMenu },
-    { "Random", 0, defNothingMenu },
-    { "New Keyword", 0, defNothingMenu },
-    { "Word List", 0, defNothingMenu },
-    { "Warp History", 0, defNothingMenu },
-    { "Other Servers", "SERVER", defTargetMenu },
-    { 0, 0, defNothingMenu },
-    { "Equipment", 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defTargetMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { "Add", "PARTY", defTargetMenu },
-    { "Remove", "PARTY", defTargetMenu },
-    { "Disband", "PARTY", defDialogMenu },
-    { 0, "CHAT", defTargetMenu },
-    { 0, "CHAT", defSkillMenu },
-    { 0, "CHAT", defTargetMenu },
-    { 0, 0, defNothingMenu },
-    { 0, "PERSONAL", defPersonalMenuT },
-    { "Party", "PARTY", defPartyMenuT },
-    { "Add", "PARTY", defTargetMenu },
-    { 0, 0, defGateMenuT },
-    { "New Keyword", 0, defNothingMenu },
-    { 0, "PERSONAL", defPersonalMenuTS },
-    { "Skills", 0, defSkillMenuT },
-    { 0, 0, defTargetMenu },
-    { "Chat", "CHAT", defTargetMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { "Area Information", 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-};
-// Side-effect ids per erosion band (erosion / 25); picked at random
-static int dataDrainErosionTbl[5][16] = {
-    { 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 23 },
-    { 0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 21, 22, 24 },
-    { 0, 7, 8, 9, 10, 11, 12, 14, 15, 16, 15, 20, 19, 21, 22, 25 },
-    { 0, 8, 12, 15, 19, 14, 15, 16, 17, 18, 19, 20, 21, 22, 26, 28 },
-    { 0, 14, 15, 16, 17, 18, 19, 20, 21, 22, 27, 27, 28, 28, 29, 30 },
-};
-// Gauge colours per erosion band (erosion / 17): two pulsing RGB pairs
-static int virusCol[6][4][3] = {
-    { { 0, 192, 255 }, { 0, 128, 255 }, { 0, 160, 255 }, { 0, 160, 255 } },
-    { { 0, 255, 32 }, { 0, 255, 128 }, { 0, 255, 64 }, { 0, 255, 96 } },
-    { { 96, 255, 0 }, { 0, 255, 64 }, { 32, 255, 32 }, { 32, 255, 32 } },
-    { { 255, 64, 0 }, { 96, 255, 0 }, { 160, 128, 0 }, { 128, 160, 0 } },
-    { { 255, 32, 0 }, { 255, 192, 0 }, { 255, 128, 0 }, { 255, 160, 0 } },
-    { { 255, 0, 0 }, { 255, 64, 0 }, { 255, 0, 0 }, { 255, 32, 0 } },
-};
-
 static void ccThMenuDelete(void* m)
 {
     delete (ccMenuCtrl*)m;
@@ -921,9 +925,7 @@ static void ccThMenuDeleteInstant(void* m)
         mc->StillOff();
     }
 }
-static ccFileList flGtHackMenu = { 5, "XDHHACK.CCS" };
-static ccFileList flContMenu = { 5, "XCONTROL.CCS" };
-static int townChatAct[2] = { 9, 12 };
+
 static inline void SetChatTex(ccChatMsg* c, ccSprite* s)
 {
     c->window->CopyTex(s);
@@ -4356,10 +4358,7 @@ void ccMenuCtrl::SetPlItemList(int ca, ccItemList* itlist, int flag)
         }
     }
 }
-// Chat command per order; 8..11 (strategy page) double as tactics
-static int btInChatAct[12] = { 0, 16, 17, 18, 15, 13, 14, 19, 7, 8, 9, 10 };
-// Time-ranking prizes, first place first; category << 16 | ID
-static int timeIdolItem[5] = { 0x00000040, 0x00090042, 0x00080041, 0x00070042, 0x00060043 };
+
 // Returns 2: scroll used, 1: equipped. tf plays the equip change
 int ccMenuCtrl::AddSpcItem(ccChar* spc, int ca, int id, int num, int tf)
 {
@@ -5073,6 +5072,11 @@ static inline ccSpcParam* SpcParamOf(ccSpcChar* cmnd)
 {
     return (ccSpcParam*)cmnd->personality;
 }
+
+static int townChatAct[2] = { 9, 12 };
+
+// Chat command per order; 8..11 (strategy page) double as tactics
+static int btInChatAct[12] = { 0, 16, 17, 18, 15, 13, 14, 19, 7, 8, 9, 10 };
 
 // Party chat: greeting in town; orders and strategy in the field
 void ccMenuCtrl::ChatMenu()
@@ -14455,6 +14459,10 @@ void ccMenuCtrl::ItemIdolMenu()
         break;
     }
 }
+
+// Time-ranking prizes, first place first; category << 16 | ID
+static int timeIdolItem[5] = { 0x00000040, 0x00090042, 0x00080041, 0x00070042, 0x00060043 };
+
 // Dungeon clear time; prizes for a new ranking
 void ccMenuCtrl::TimeIdolMenu()
 {

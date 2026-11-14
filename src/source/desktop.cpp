@@ -7,9 +7,9 @@
 #include "system/libccs.h"
 #include "system/thread.h"
 
-static ccFileList desktopFileList[2] = { { 3, "xddesk01.CCS" }, { -1, 0 } };
-
 unsigned char DESKTOP_FLG;
+
+static ccFileList desktopFileList[2] = { { 3, "xddesk01.CCS" }, { -1, 0 } };
 
 void ccThDesktopDelete(void* data)
 {

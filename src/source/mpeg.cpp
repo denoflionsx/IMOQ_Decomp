@@ -236,8 +236,6 @@ static void changeInputVolume(unsigned int val);
 
 extern "C" void* _gp;
 
-int isWithAudio = 1;
-
 ReadBuf* readBuf;
 VideoDec* videoDec;
 AudioDec* audioDec;
@@ -256,19 +254,14 @@ static inline void setThreadName(ccTscb* t, char* name)
 {
     t->name = name;
 }
+
+StrFile infile;
+
+int isWithAudio = 1;
 int videoDecTh;
 int defMainTh;
 static signed char thEndFlag;
 static signed char retFlag;
-int isCountVblank;
-int vblankCount;
-int isFrameEnd;
-int oddeven;
-int handler_error;
-int isStrFileInit;
-
-StrFile infile;
-static char _0_buf[ZERO_BUFF_SIZE] __attribute__((aligned(64)));
 
 static inline void WaitVblankMode(ccSystem* s)
 {
@@ -530,6 +523,12 @@ static inline VoTag* voBufGetTag(VoBuf* f)
 {
     return voBufIsEmpty(f) ? 0 : f->tag + (f->write - f->count + f->size) % f->size;
 }
+
+int isCountVblank;
+int vblankCount;
+int isFrameEnd;
+int oddeven;
+int handler_error;
 
 void setImageTag(unsigned int* tags, void* image, int index, int image_w, int image_h)
 {
@@ -826,6 +825,8 @@ int readBufEndGet(ReadBuf* b, int size)
     b->count -= size_ok;
     return size_ok;
 }
+
+int isStrFileInit;
 
 int strFileOpen(StrFile* file, char* filename)
 {
@@ -1542,6 +1543,8 @@ static int cpy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, unsi
 
     return s0 + s1;
 }
+
+static char _0_buf[ZERO_BUFF_SIZE] __attribute__((aligned(64)));
 
 int audioDecCreate(AudioDec* ad, unsigned char* buff, int buffSize, int iopBuffSize)
 {

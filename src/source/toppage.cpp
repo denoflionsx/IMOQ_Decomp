@@ -19,9 +19,6 @@ static ccFileList toppageFileList[2] = {
     { -1, 0 },
 };
 
-static int g_TP_pushFlag;
-static int g_TP_pushCntr;
-
 void ccAddRequestFileListToppage()
 {
     ccAddFileList(toppageFileList);
@@ -286,6 +283,9 @@ void ccThToppageCtrl::_BBS()
         }
     }
 }
+
+static int g_TP_pushFlag;
+static int g_TP_pushCntr;
 
 unsigned char ccIsKeyRepeat(unsigned int key, unsigned int interval)
 {

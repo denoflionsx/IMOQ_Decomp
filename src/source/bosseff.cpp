@@ -48,6 +48,9 @@ static inline void ZeroVector(float* v)
     __asm__ volatile("sq $0, 0x0(%0)" : : "r"(v));
 }
 
+ccBossEffManager* _g_bossEffManager;
+ccBossCam* ccIBossEff::cmn_bossCam;
+
 CINEMASKILLNAME_T _g_cinemaSkillName[72] = {
     { 0, 0, 0 },
     { 0, 0, 0 },
@@ -122,8 +125,7 @@ CINEMASKILLNAME_T _g_cinemaSkillName[72] = {
     { "x21", 0, 0 },
     { "x04", "TEX_kbi_skl", 6 },
 };
-ccBossEffManager* _g_bossEffManager;
-ccBossCam* ccIBossEff::cmn_bossCam;
+
 int checkPartyAnnihilation();
 void ccEnemyEffDust(float*, int, float);
 

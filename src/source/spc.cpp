@@ -69,15 +69,13 @@ int ccAISysMsgSendP(int name, short sender, unsigned short receiver, unsigned sh
 
 ccSPC ccSpcManager;
 STPOS StartPos[5];
-// Small BSS is still assembly; layout unresolved
-int partyStrategy;
 unsigned char spcConditionEffectFlag;
 int spcMotherFlag;
 ccFileList spcTempFileList;
 int gateHackingOutID;
+short spcOpnCnt = 60;
 short spcCheckInBattleOld;
 short spcBattleCondition;
-short spcOpnCnt = 60;
 
 static ccSpcChar* (*ccSpcStart[18])(int, int) = {
     ccPlayerStart, ccFellow01Start, ccFellow02Start, ccFellow03Start,
@@ -98,8 +96,6 @@ char* GateHackOutCcsName[27] = {
     "7477cam", "7478cam", "7479cam", "7480cam",
     "7481cam", "7482cam", "7484cam",
 };
-
-unsigned short inviteOffsetTbl[5] = { 0x0000, 0x2000, 0xE000, 0x4000, 0xA000 };
 
 ccSpcChar::ccSpcChar()
 {
@@ -1520,6 +1516,8 @@ inline void LoadSpcEquipment(int spcID, int listNum)
     ccSpcManager.ChangeBoots(listNum, ccGetCharParam(rp->id)->equipment.leg);
     ccSpcManager.ChangeWeapon(listNum, ccGetCharParam(rp->id)->equipment.weapon);
 }
+
+unsigned short inviteOffsetTbl[5] = { 0x0000, 0x2000, 0xE000, 0x4000, 0xA000 };
 
 ccChar* inviteSpc(int spcID)
 {

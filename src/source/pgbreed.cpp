@@ -26,8 +26,6 @@
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
-static ccPGuso* pgPtr;
-
 static void ccDestPGuso(ccEntryObj* obj);
 static void dogAction(ccChar* p);
 static void dogAction2(ccChar* p);
@@ -191,6 +189,9 @@ static char* pgChatTbl[16] = {
     "I wanna eat Bloody Eggs oink!",
     "I wanna eat Golden Eggs oink!",
 };
+
+static ccPGuso* pgPtr;
+
 static ccFileList chibiFileList[4] = {
     { 11, "cdogboda.ccs" },
     { 11, "cdogbodb.ccs" },

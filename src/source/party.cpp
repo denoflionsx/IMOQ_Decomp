@@ -5,6 +5,7 @@
 #include "source/spcchar.h"
 
 ccParty ccPartyManager;
+int partyStrategy;
 
 void ccParty::InitParty()
 {

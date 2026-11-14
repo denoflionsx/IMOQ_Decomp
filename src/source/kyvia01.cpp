@@ -117,6 +117,8 @@ public:
 typedef char check_size_ccBossKyvia01[sizeof(ccBossKyvia01) == 0x296a0 ? 1 : -1];
 #endif
 
+kyviaCore* ccBossKyvia01::CORE_THIS;
+
 static char* Kyvia01AnmTbl[15] = {
     "ANM_ex01nut0", "ANM_ex01dmg0", "ANM_ex01dmg0", "ANM_ex01atc0", "ANM_ex01atc0", "ANM_ex01atc0", 0, 0, 0, 0, 0, 0, "ANM_ex01nut0", 0, "ANM_ex01dea0",
 };
@@ -144,7 +146,6 @@ void ccThKyvia01(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
-kyviaCore* ccBossKyvia01::CORE_THIS;
 
 ccBossKyvia01::ccBossKyvia01(int kLv)
 {

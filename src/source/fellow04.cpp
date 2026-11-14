@@ -7,13 +7,13 @@ public:
     ccFellow04(int listNum);
 }; /* size 0x250 */
 
+static ccFellow04* fw;
+
 static char* fellowAnimTbl[22] = {
     "ANM_chb2nut0", "ANM_chb2nut1", "ANM_chb2nut2", "ANM_chb2nut3", "ANM_chb2nut4", "ANM_chb2run0", "ANM_chb2wal0", "ANM_chb2dmg0",
     "ANM_chb2dmg1", "ANM_chb2dwn0", "ANM_chb2dwn0", "ANM_chb2nut2", "ANM_chb2nut2", "ANM_chb2nut2", "ANM_chb2nut2", "ANM_chb2atc0",
     "ANM_chb2atc1", "ANM_chb2mag0", "ANM_chb2mag1", "ANM_chb2ski2", "ANM_chb2ski3", "ANM_chb2ski4",
 };
-
-static ccFellow04* fw;
 
 void ccThFellow04Delete(void*);
 

@@ -164,11 +164,6 @@ int sqStFlag;
 int voiceStFlag;
 static int loopid;
 static int loopFlag;
-static int cmdOld;
-static int sifFlag;
-static int cmdNum;
-unsigned char rpc3called;
-unsigned char rpc4called;
 
 static void main_loop(spointer iopMSINBuffAddr);
 static int ccTransToIOP(void* iopAddr, void* eeAddr, int size);
@@ -1036,6 +1031,10 @@ void ccSndSysWait()
     }
 }
 
+static int cmdOld;
+static int sifFlag;
+static int cmdNum;
+
 void ccSoundRpc(void* data)
 {
     int i;
@@ -1434,6 +1433,8 @@ void ccSndChangeData(WaveData* wave, int oldNum)
     }
 }
 
+unsigned char rpc3called;
+
 int sewordCmd(int command, spointer data)
 {
     int rsize;
@@ -1456,6 +1457,8 @@ int sewordCmd(int command, spointer data)
     rpc3called = 0;
     return sbuff3[0];
 }
+
+unsigned char rpc4called;
 
 int sewordCmd2(int command, void* dataAdrs, int dataSize)
 {

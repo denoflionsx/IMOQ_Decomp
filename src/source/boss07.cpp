@@ -96,6 +96,8 @@ class ccEffectElement;
 ccEffectElement* effResistantShield(ccChar* ch, int type, int t);
 int ccSkillCheckType(int id);
 
+ccBoss07* ccBoss07::cmn_thisPtr;
+
 static char* boss0xAnmTbl[28] = {
     "ANM_ex71nut0", 0, 0, 0, "ANM_ex71atc0", 0, 0, 0, 0, 0, 0, 0, "ANM_ex7xnut0", "ANM_ex7xatc0", "ANM_ex7xdea0", 0, 0, 0, 0, 0, 0, "ANM_ex71in0", 0, 0, 0, 0, 0, 0,
 };
@@ -111,8 +113,6 @@ static int boss07SuperActTbl[35] = {
 static int boss07EpitaphActTbl[22] = {
     2, 120, 4, 2, 60, 1, 3, 2, 90, 19, 3, 2, 120, 10, -1, 3, 11, 151, 2, 120, 21, -1,
 };
-
-ccBoss07* ccBoss07::cmn_thisPtr;
 
 static void ccThBoss07Delete(void* bs)
 {

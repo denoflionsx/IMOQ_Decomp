@@ -328,6 +328,8 @@ static inline void NotifyLeafExit(ccBoss03* m)
     }
 }
 
+ccStream* ccBoss03Leaf::cmn_ccsc;
+
 static int boss03EpitaphActTbl[30] = {
     3, 2, 30, 10, 3, 2, 30, 4, 2, 30, 1, 2, 30, 3, 2, 30, 9, 3, 250, 6, 1500, 2, 30, 4, 2, 30, 1, 2, 30, -1,
 };
@@ -2242,7 +2244,6 @@ void ccBoss03::OnThinkFall()
 static char* Boss03SlaveAnmTbl[24] = {
     "ANM_ex31atc0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex31atc0", 0, 0, 0, 0,
 };
-ccStream* ccBoss03Leaf::cmn_ccsc;
 
 ccBoss03Leaf::ccBoss03Leaf()
 {

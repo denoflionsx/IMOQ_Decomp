@@ -524,8 +524,6 @@ public:
 
 extern ccEvTbl* eventTbl[10];
 
-ccEvent* eventMng;
-int gtHackFlag;
 extern ccEvMsgData** evMsgTbl[10];
 extern ccEvMsgData** evMsgTblp[10];
 extern char* getItemMenuStr;
@@ -1322,6 +1320,8 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
 
     return eot;
 }
+
+ccEvent* eventMng;
 
 int ccEvent::CheckCurrentOpen(int grp)
 {
@@ -8452,6 +8452,8 @@ static void ccRegisterRandomNpc(int entNum)
         }
     }
 }
+
+int gtHackFlag;
 
 void ccClearGtHack()
 {

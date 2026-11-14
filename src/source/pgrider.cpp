@@ -87,6 +87,10 @@ public:
 typedef char check_size_ccPucciguso[sizeof(ccPucciguso) == 0x1d0 ? 1 : -1];
 #endif
 
+static ccPucciguso* pcgs;
+int pgR;
+int pgDIN;
+
 ccCharBaseParam pcgsTbl = {
     "\x83v\x83`\x83O\x83\\\x82\xC9\x8F\xE6\x82\xC1\x82\xBD\x83J\x83"
     "C\x83g",
@@ -105,20 +109,16 @@ static char* puccigusoCharTbl[9] = {
     "cdogbod0", "cdogbod2", "cdogbod3", "cdogbod4", "cdogbod5", "cdogbod6", "cdogbod7", "cdogbod8", "cdogbod9",
 };
 
+static const char puccigusoAnimTbl[7][21] = {
+    "ANM_ctu1dgn0", "ANM_ctu1dgn1", "ANM_ctu1dgn0", "ANM_ctu1dgn1", "ANM_ctu1dgn0", "ANM_ctu1dgr0", "ANM_ctu1dgw0",
+};
+
 // Digit after "cdg" is set to the dog's color
 static char puccigusoAnimTblPG[7][21] = {
     "ANM_cdg0nut0", "ANM_cdg0nut1", "ANM_cdg0nut0", "ANM_cdg0nut1", "ANM_cdg0nut0", "ANM_cdg0run0", "ANM_cdg0wal0",
 };
 
 unsigned short puccigusoAngleTbl[5] = { 0x0000, 0x6000, 0xA000, 0x7000, 0x9000 };
-
-static const char puccigusoAnimTbl[7][21] = {
-    "ANM_ctu1dgn0", "ANM_ctu1dgn1", "ANM_ctu1dgn0", "ANM_ctu1dgn1", "ANM_ctu1dgn0", "ANM_ctu1dgr0", "ANM_ctu1dgw0",
-};
-
-static ccPucciguso* pcgs;
-int pgR;
-int pgDIN;
 
 static void ccThPuccigusoDelete(void*);
 static void ccPuccigusoExit();

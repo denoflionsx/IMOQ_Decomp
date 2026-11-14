@@ -77,12 +77,11 @@ const ulong alphaBlendTbl[9] = {
     0x44, 0x48, 0x42, 0x09, 0x09, 0x8000000064, 0x8000000068, 0x8000000062, 0x8000000064,
 };
 
-static INTCList IntcList[1] = { { 0, 0 } };
-
 ccSystem* ccSys;
 unsigned char dma1trans;
 unsigned int tick;
-static short interMode;
+
+static INTCList IntcList[1] = { { 0, 0 } };
 
 inline int ccGetFramePageNum(unsigned char psm, unsigned short w, int h)
 {
@@ -288,6 +287,8 @@ void InitCCSys()
     cc3d = new ccDrawEnv;
     ccDrawEnv::active = cc3d;
 }
+
+static short interMode;
 
 void ccSystem::Ctrl()
 {

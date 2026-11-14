@@ -38,11 +38,6 @@ public:
 }; /* size 0x40 */
 typedef char check_size_HIT_SPHERE[sizeof(HIT_SPHERE) == 0x40 ? 1 : -1];
 
-// Scratchpad work vectors
-
-static sceVu0FVECTOR FloatZeroVector = { 0.0f, 0.0f, 0.0f, 0.0f };
-static sceVu0FVECTOR FloatZeroPosition = { 0.0f, 0.0f, 0.0f, 1.0f };
-
 int ccCharHitEntryNum;
 ccCharHit* ccCharHitTop;
 ccCharHit* ccCharHitTail;
@@ -52,12 +47,17 @@ ccModelHit* ccModelHitTop;
 ccModelHit* ccModelHitTail;
 int hitResultNum;
 int hitResultPtr;
-unsigned int hitResultCharType;
 
 HIT_RESULT hitResult[32];
 HIT_RESULT hitResultNearest;
+unsigned int hitResultCharType;
 HIT_LINE hitLine;
 HIT_SPHERE hitSphere;
+
+// Scratchpad work vectors
+
+static sceVu0FVECTOR FloatZeroVector = { 0.0f, 0.0f, 0.0f, 0.0f };
+static sceVu0FVECTOR FloatZeroPosition = { 0.0f, 0.0f, 0.0f, 1.0f };
 
 static void prepareHitLine(HIT_LINE* line, float* sp, float* ep, unsigned int mask, ccModelHit* mhit);
 static void prepareHitSphere(HIT_SPHERE* q, float* cp, float radius, unsigned int mask, ccModelHit* mhit);

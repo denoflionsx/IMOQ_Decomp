@@ -6,10 +6,11 @@
 
 extern void* _gp;
 
-char* noname = "NO NAME";
 ccTscb* tscbCtrl;
 static ccTscb* tscbEnd;
 int mainTid;
+
+char* noname = "NO NAME";
 
 ccTscb::ccTscb(int s)
 {

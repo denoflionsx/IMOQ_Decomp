@@ -44,7 +44,7 @@ float ghoCamArmsT;
 int dneFlag;
 int pgRideFlag;
 float tsp = 3.1f;
-short DamActuTbl[3] = { 0x40, 0x80, 0xFF };
+
 extern int pgR;
 
 static void Influence(ccChar* p);
@@ -1909,6 +1909,8 @@ counted:
 
     return 1;
 }
+
+short DamActuTbl[3] = { 0x40, 0x80, 0xFF };
 
 void ccPlayer::DamageActuate(int dmg)
 {

@@ -36,6 +36,8 @@ class ccEffectElement;
 int ccSkillCheckType(int id);
 ccEffectElement* effResistantShield(ccChar* ch, int type, int size);
 
+ccBoss02* ccBoss02::THIS;
+
 static char* boss02AnmTbl[15] = { "ANM_ex21nut0", "ANM_ex21dmg0", "ANM_ex21dmg0", "ANM_ex21nut0", "ANM_ex21nut0", 0, 0, "ANM_ex21dmg0", 0, 0, 0, 0, "ANM_ex2xnut0", 0,
                                   "ANM_ex2xdea0" };
 
@@ -92,8 +94,6 @@ void ccThBoss02(ccTscb* tscb)
 }
 
 static const char boss02CcsName[] = "x21";
-
-ccBoss02* ccBoss02::THIS;
 
 ccBoss02::ccBoss02()
 {

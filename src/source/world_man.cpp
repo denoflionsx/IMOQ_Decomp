@@ -385,6 +385,8 @@ WORDPARAM word_c4[25] = {
     { "Knights", 301, 930, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
 };
 
+WORLD_MAN* worldman = new WORLD_MAN;
+
 // Indexed by dungeon size
 DUNGEON_INFO dungeonData[11] = {
     { 2, 5 }, { 2, 5 }, { 2, 7 }, { 3, 7 }, { 3, 9 }, { 4, 7 }, { 4, 9 }, { 4, 11 }, { 5, 7 }, { 5, 9 }, { 5, 11 },
@@ -641,8 +643,6 @@ char* tobjName[5] = {
 };
 
 unsigned int seed = 13;
-static int eventAreaInfoNum = sizeof(eventAreaInfo) / sizeof(EVENTAREA_INFO);
-WORLD_MAN* worldman = new WORLD_MAN;
 int randcnt;
 
 // Drives all field and dungeon generation
@@ -3737,6 +3737,8 @@ void WORLD_MAN::SetLastStage()
         break;
     }
 }
+
+static int eventAreaInfoNum = sizeof(eventAreaInfo) / sizeof(EVENTAREA_INFO);
 
 EVENTAREA_INFO* ccGetEventAreaInfo(int num)
 {

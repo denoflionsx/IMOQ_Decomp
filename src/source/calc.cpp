@@ -16,7 +16,6 @@
 
 static ulong mt[N];
 static int mti = N + 1;
-static unsigned short lastRnd;
 
 inline void sgenrand(ulong seed)
 {
@@ -113,6 +112,8 @@ float ccRandF(float sc, float abs)
 
     return ret;
 }
+
+static unsigned short lastRnd;
 
 signed short ccRandS()
 {

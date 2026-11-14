@@ -28,35 +28,36 @@ public:
 }; /* size 0x8 */
 typedef char check_size_camShockForce[sizeof(camShockForce) == 0x8 ? 1 : -1];
 
-static const float shakePowerTbl[3] = { 10.0f, 20.0f, 30.0f };
-static const unsigned short shakeCycleTbl[3] = { 8, 6, 4 };
 static const float camResetDist = 970.0f;
 
-CAMERA* cameraList[4] = { &tcam, &tcam, &bcam, &ecam };
-int camCtrlType = 1;
-int camRevLR = 1;
+CAMERA tcam;
+CAMERA bcam;
+CAMERA ecam;
 
 CAMERA* activeCamPtr;
 short memDircZ;
 short camResetFlag;
 short camTypeLock;
 short camID;
+int camCtrlType = 1;
+int camRevLR = 1;
 int camRevUD;
 int cameraControlType;
 int camDResetZ;
 int camDResetX;
 int camDResetD;
+camShockForce sfList[8];
 short vibrateCycle;
 float vibrateForce;
+sceVu0FVECTOR vibrateOffset;
+sceVu0FMATRIX vibrateMatrix;
 int vibrateRotate;
 short oscillator;
 
-CAMERA tcam;
-CAMERA bcam;
-CAMERA ecam;
-camShockForce sfList[8];
-sceVu0FVECTOR vibrateOffset;
-sceVu0FMATRIX vibrateMatrix;
+static const float shakePowerTbl[3] = { 10.0f, 20.0f, 30.0f };
+static const unsigned short shakeCycleTbl[3] = { 8, 6, 4 };
+
+CAMERA* cameraList[4] = { &tcam, &tcam, &bcam, &ecam };
 
 #pragma opt_propagation off
 #pragma inline_depth(10)

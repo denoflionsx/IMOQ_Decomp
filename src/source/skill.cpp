@@ -32,8 +32,6 @@
 #include "source/personal.h"
 
 ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level);
-short FallSystemLevelTbl[4] = { 1, 2, 3, 4 };
-short fsDelay[4] = { 0, 20, 17, 15 };
 
 int SkillEntryNum;
 ccSkill* nowSkillPtr;
@@ -2467,6 +2465,9 @@ void ccSkill::TornadoSystem()
         }
     }
 }
+
+short FallSystemLevelTbl[4] = { 1, 2, 3, 4 };
+short fsDelay[4] = { 0, 20, 17, 15 };
 
 void ccSkill::FallSystem()
 {

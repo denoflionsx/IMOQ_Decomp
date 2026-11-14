@@ -44,19 +44,9 @@ extern FILEDATA dungeonCCSTbl[];
 extern FILEDATA eventCCSTbl[];
 
 static int addFileCheck;
-static int directNum;
-int sceneFileListNum;
-int sceneFileListNumOld;
-static int existNum;
-static int existCheckFlag;
 
 static FILEDATA directCCSTbl[16];
-FILELIST sceneFileList[128];
-static FILELIST dbgList[128];
-static FILELIST* list3[128];
-static unsigned char exist[128];
-static ccStream* ccsLoad[128];
-static ulong* ccsPtr2[128];
+static int directNum;
 
 static char* categoryPathTbl[20] = {
     "cdrom0:\\DATA\\cmn.bin",  "cdrom0:\\DATA\\gcmn.bin",   "cdrom0:\\DATA\\demo.bin",    "cdrom0:\\DATA\\desktop.bin", "cdrom0:\\DATA\\toppage.bin",
@@ -73,6 +63,17 @@ static FILEDATA* categoryFDTbl[20] = {
 static ulong cateCDOfsTbl[20] = {
 #include "source/datatbl_offsets.inc"
 };
+
+int sceneFileListNum;
+int sceneFileListNumOld;
+FILELIST sceneFileList[128];
+static FILELIST dbgList[128];
+static FILELIST* list3[128];
+static unsigned char exist[128];
+static ccStream* ccsLoad[128];
+static ulong* ccsPtr2[128];
+static int existNum;
+static int existCheckFlag;
 
 int ccLoadDispCheck();
 class ccTscb;
