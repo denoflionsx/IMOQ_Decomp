@@ -480,8 +480,8 @@ Duplicate overlay definitions receive an image suffix; maps retain original name
 
 The link uses `-nodead`: MWLD 2.4 crashes when dead-stripping with retail functions
 as roots, and 3.0b38/3.0b52 reject the assembly objects' symbol sizes. Link copies
-omit unused functions, their private literals and catalogs, unreferenced file-local
-data, debug sections, and unselected `.ctor` entries. Explicit `.ctor` ownership retains the compiler's
+omit unused functions, their private literals and catalogs, data that retail's link
+stripped, debug sections, and unselected `.ctor` entries. Explicit `.ctor` ownership retains the compiler's
 initializer pointers and their relocations; GCMN selects its three entries in
 retail order. The LCF writes `_overlay_group_addresses` after the empty exception
 table and places `errno`, a common symbol that `sdk/libc/errno.c` defines, after the
@@ -1585,6 +1585,11 @@ marks code compiled there that the link dropped: `personal.cpp`'s `ccAI` accept-
 functions, which `ChatMessageChatCmdAccept` inlines, sit around `ChatMessageAccept`,
 and the out-of-line constructors of `ccGimRadiator` and `ccGimBoxRad` precede the
 parameter tables their only callers pass.
+
+An entry at address 0 is a definition the link stripped because nothing used it, and
+the link copy strips it again. A header's statics appear in every unit that includes the
+header (`namemsg.h`, `kyviaGomora.h`). A stripped definition keeps its retail name and
+type; when no unit's copy survives, its contents are unknown and it has no initializer.
 
 Statements at the top of a constructor, or inside a block, that repeat a class's
 constructor are that constructor inlined: nine for `ENTRYAFTERIMAGE_T`, twenty-one for

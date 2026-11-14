@@ -195,6 +195,11 @@ public:
 typedef char check_size_ccBossKyvia04[sizeof(ccBossKyvia04) == 0x29890 ? 1 : -1];
 
 signed short Skill_KYVIA_VARIOUS[7] = { 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1, 0xA2 };
+// Unused; retail's link dropped its values
+signed short Skill_KYVIA_DOWNER[12];
+
+#include "source/kyviaGomora.h"
+
 kyviaCore* ccBossKyvia04::CORE_THIS;
 ccBossKyvia04* ccBossKyvia04::KYVIATHIS;
 

@@ -266,14 +266,16 @@ def function_sections(elf):
             and isinstance(symbol['st_shndx'], int) and elf.get_section(symbol['st_shndx']).name == '.text'}
 
 
-def unreferenced_local_data(elf, sections, drop, exported):
-    """File-local data that no kept section or assembly refers to; retail's linker stripped it."""
+def unreferenced_data(elf, sections, drop, exported, retail):
+    """Data that retail's linker stripped: no kept section or assembly refers to it, and it is file-local or retail's
+    symbol table lacks it."""
     candidates, shared = set(), set()
     for _, symbol in symbols(elf):
         index = symbol['st_shndx']
         if not isinstance(index, int) or symbol['st_info']['type'] == 'STT_SECTION' or sections[index].name not in ('.data', '.sdata', '.bss', '.sbss'):
             continue
-        if symbol['st_info']['type'] == 'STT_OBJECT' and symbol['st_info']['bind'] == 'STB_LOCAL' and symbol.name not in exported:
+        stripped = symbol['st_info']['bind'] == 'STB_LOCAL' or (symbol['st_info']['bind'] == 'STB_GLOBAL' and symbol.name not in retail)
+        if symbol['st_info']['type'] == 'STT_OBJECT' and stripped and symbol.name not in exported:
             candidates.add(index)
         else:
             shared.add(index)
@@ -293,7 +295,7 @@ def unreferenced_local_data(elf, sections, drop, exported):
         gone |= more
 
 
-def discard_unkept(data, keep, keep_ctors=False, strip_sbss=False, strip_data=False, exported=frozenset()):
+def discard_unkept(data, keep, keep_ctors=False, strip_sbss=False, retail_data=None, exported=frozenset()):
     """Discard unowned definitions, their literals, and catalog entries."""
     elf = read_elf(data)
     sections = list(elf.iter_sections())
@@ -305,8 +307,8 @@ def discard_unkept(data, keep, keep_ctors=False, strip_sbss=False, strip_data=Fa
             continue
         if sections[index].name == '.vtables' or (strip_sbss and sections[index].name == '.sbss' and symbol['st_info']['bind'] != 'STB_LOCAL'):
             drop.add(index)
-    if strip_data:
-        drop |= unreferenced_local_data(elf, sections, drop, exported)
+    if retail_data is not None:
+        drop |= unreferenced_data(elf, sections, drop, exported, retail_data)
     if not drop:
         return
     drop = dropped_rodata(elf, drop)
@@ -458,7 +460,7 @@ def main():
     parser.add_argument('--order', type=Path, help='function order for units the layout places out of compiler order')
     parser.add_argument('--keep-ctors', action='store_true', help='retain the initializer pointer table explicitly selected by the layout')
     parser.add_argument('--strip-sbss', action='store_true', help="discard small-bss definitions that retail's copy of the unit does not name")
-    parser.add_argument('--strip-data', action='store_true', help='discard file-local data that no kept section refers to')
+    parser.add_argument('--strip-data', type=Path, help="discard unreferenced data that is file-local or absent from this list of retail's data symbols")
     parser.add_argument('--literals', type=Path, help='retail values of shared fallback literals')
     parser.add_argument('--data-literals', type=Path, help="retail values of literals in the unit's assembly-owned rodata")
     parser.add_argument('--text-align', type=int, help='retail text alignment that the assembled source does not record')
@@ -477,7 +479,8 @@ def main():
     keep_local = set(args.keep_local_names.read_text().splitlines())
     exported_data = set(args.globalize_names.read_text().splitlines()) - keep_local
     # Discard first, so only used literals need a binding.
-    discard_unkept(data, set(args.keep_symbols.read_text().split()), args.keep_ctors, args.strip_sbss, args.strip_data, exported_data)
+    retail_data = set(args.strip_data.read_text().splitlines()) if args.strip_data else None
+    discard_unkept(data, set(args.keep_symbols.read_text().split()), args.keep_ctors, args.strip_sbss, retail_data, exported_data)
     gone, bound_data = extern_sections(data, args.extern_section, data_literals)
     literals = {}
     if args.literals:

@@ -35,6 +35,8 @@ MWCC_DEFAULT = dict(version='3.0.1', flags='-O2,p -inline auto', prefix=True)
 # code but no debug records, and every unit's compiler names start past the header's.
 PREFIX = 'include/prefix.pch'
 PREFIX_OUT = 'build/prefix.mch'
+# Retail's data symbols: MWCC units drop external data the link stripped.
+RETAIL_DATA = 'build/retail_data.txt'
 MWCC_UNITS = {
     'mw/': dict(version='3.0', prefix=False, flags='-O3,p -inline on,deferred -sdatathreshold 0 -RTTI on -pragma "tailcall off" -sym off'),
     'mw/gcc_wrapper': dict(flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
@@ -422,7 +424,9 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
         text_align = f'--text-align {image["text_align"][unit]} ' if unit in image['text_align'] else ''
         ctors = '--keep-ctors ' if '.ctor' in owned else ''
         sbss = '--strip-sbss ' if '.sbss' in retail_names[unit] else ''
-        strip = '' if gcc else '--strip-data '
+        strip = '' if gcc else f'--strip-data {RETAIL_DATA} '
+        if not gcc:
+            dependencies.append(RETAIL_DATA)
         variables['link_command'] = (f'&& $python -m tools.buildtools.elf_patcher {extern} {order}{literals}{ctors}{sbss}{strip}{text_align}--keep-symbols {keep} --globalize-names {refs_path} '
             f'--keep-local-names {keep_local} {link_input} {link}')
         dependencies += [str(path) for path in sorted(sources - {src})]
@@ -610,6 +614,8 @@ def configure(noclean, objdiff, modern):
     Path('build').mkdir(exist_ok=True)
     subprocess.run([CROSS + 'objcopy', '-I', 'elf32-little', '-O', 'binary', '--only-section=main',
                     'iso/SLUS_202.67', 'iso/SLUS_202.67.rom'], check=True)
+    retail = read_elf(Path('iso/SLUS_202.67').read_bytes())
+    write_file(RETAIL_DATA, ''.join(sorted({symbol.name + '\n' for _, symbol in elf_symbols(retail) if symbol['st_info']['type'] == 'STT_OBJECT'})))
     units = []
     python = Path(sys.executable)
     if python.is_relative_to(Path.cwd()):

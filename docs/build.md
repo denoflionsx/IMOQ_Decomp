@@ -177,9 +177,10 @@ its source does not own and the data sections that its assembly still owns. It k
 functions of the unit's extracted assembly and, where the layout keeps an extracted
 `<unit>.vt` or `.sbss` piece beside the compiled one, the vtables and global small-bss
 definitions that piece names. Literals and type records used only by discarded
-definitions go with them, as retail's link dropped them; so does file-local data in
-MWCC units that nothing kept refers to, such as a header's unused statics. Small data
-and small bss get retail's four-byte minimum alignment. A file-local
+definitions go with them, as retail's link dropped them; so does data in MWCC units
+that nothing kept refers to and that is file-local, such as a header's unused statics,
+or absent from retail's symbol table (`build/retail_data.txt`). Small data and small
+bss get retail's four-byte minimum alignment. A file-local
 compiler literal that kept code uses must then bind to a retail literal: Configuration
 lists the `@`-named literals in the unit's assembly-owned rodata, with their retail
 bytes, in `build/<target>/keep/<unit>.data_literals.txt`. A compiled literal with exactly
