@@ -255,6 +255,10 @@ public:
     {
         return affectPerson;
     }
+    ccChar* GetTargetChar()
+    {
+        return targetChar;
+    }
     short GetAffectParam(int n)
     {
         return affectParam[n];

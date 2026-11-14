@@ -464,7 +464,7 @@ int ccAI::Brains()
         return -1;
     }
 
-    bp = (ccSpcChar*)bodyPtr;
+    bp = (ccSpcChar*)GetBodyPtr();
     if (!bp) {
         return -1;
     }

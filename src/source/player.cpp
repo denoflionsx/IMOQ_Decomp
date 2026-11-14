@@ -1229,8 +1229,7 @@ void ccPlayer::SetTargetDist()
     sceVu0FVECTOR ap;
     sceVu0FVECTOR bp;
 
-    tp = targetChar;
-
+    tp = GetTargetChar();
     if (ccCheckTarget(tp)) {
         if (!tp->condition.dead) {
             sceVu0CopyVector(ap, pos);
