@@ -327,6 +327,21 @@ STREAMDATA str9104TblE[4] = {
     { 0, 0x0, 0, 0, 0, 0 },
 };
 
+// Unused; retail's link dropped them
+STREAMDATA str3001TblE[3];
+STREAMDATA str3010TblE[4];
+STREAMDATA str3020TblE[4];
+STREAMDATA str3030TblE[4];
+STREAMDATA str3040TblE[4];
+STREAMDATA str3110TblE[3];
+STREAMDATA str3111TblE[3];
+STREAMDATA str3200TblE[3];
+STREAMDATA str3340TblE[3];
+STREAMDATA str3420TblE[3];
+STREAMDATA str3430TblE[3];
+STREAMDATA str3440TblE[3];
+STREAMDATA str3450TblE[3];
+
 STREAMDATA strdummyTblE[3] = {
     { "strdummy", 0x51e7800, 0, 0, 0, 0 },
     { "strdummy", 0x0, 3857, -1, 0, 40980 },

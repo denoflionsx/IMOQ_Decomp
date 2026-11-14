@@ -193,6 +193,9 @@ char* equipChangeStr[5] = {
     "Equipped        Leg Armor:      Available       Leg Armor:      ",
 };
 
+// Unused; retail's link dropped it
+char* equipMenuHelp[5];
+
 char* equipMenuWarn[2] = {
     "Cannot hold more than 40 different\0items.\0Unable to change equipment.",
     "Cannot hold more than 99 of this\0item.\0Unable to change equipment.",
@@ -412,6 +415,9 @@ char* gtHackStr = "Rotate          Add/Subtract    Execute         Cancel       
 char* gtTownMenuWarn = "No servers have been registered.";
 
 char* gtListMenuWarn = "No area codes are registered.";
+
+// Unused; retail's link dropped it
+char* addAreaCodeStr;
 
 char* deadInfo = "Cannot be used while dead.";
 

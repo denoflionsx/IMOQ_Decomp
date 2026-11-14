@@ -3,6 +3,9 @@
 // pages' lines (g_srDataTop and g_srDataHomePage in the DWARF) did not survive the link; their pointers are null.
 // tools/assets/assets.py regenerates this file.
 
+// Unused; retail's link dropped it
+ccSRData g_srDataTop[1];
+
 ccSRData g_srDataCharacterDesign[2] = {
     { 0, 6, "      Character Design" },
     { -2, 14, "Yoshiyuki Sadamoto " },
@@ -258,6 +261,9 @@ ccSRData g_srDataProjectName[1] = {
 ccSRData g_srDataTobeContinued[1] = {
     { -2, 17, "To be continued..." },
 };
+
+// Unused; retail's link dropped it
+ccSRData g_srDataHomePage[1];
 
 ccSRDataGrp g_srDataGrp[29] = {
     { 0, 1, "TEX_xdsbac00" },

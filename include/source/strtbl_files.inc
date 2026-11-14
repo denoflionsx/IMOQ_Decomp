@@ -460,6 +460,9 @@ STREAMDATA str9102Tbl[4] = {
     { 0, 0x0, 0, 0, 0, 0 },
 };
 
+// Unused; retail's link dropped it
+STREAMDATA str9103Tbl[3];
+
 STREAMDATA str9104Tbl[4] = {
     { "str9104", 0x14fc0800, 0, 1, 0, 0 },
     { "str9104e", 0x0, 1042435, 0, 16, 2169744 },
@@ -683,6 +686,9 @@ STREAMDATA str9824Tbl[4] = {
     { "str9824", 0x7a800, 823201, -1, 64, 3507512 },
     { 0, 0x0, 0, 0, 0, 0 },
 };
+
+// Unused; retail's link dropped it
+STREAMDATA str9901Tbl[3];
 
 STREAMDATA str9902Tbl[4] = {
     { "str9902", 0x18920000, 0, 2, 0, 0 },

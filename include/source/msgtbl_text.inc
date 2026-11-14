@@ -3539,6 +3539,11 @@ ccEvMsgData pcMsg22_24[1] = {
     { 0, 0, "There are items called \"Books\"\0that can permanently raise your\0status.\0" },
 };
 
+// Unused; retail's link dropped them
+ccEvMsgData pcMsg22_05[1];
+ccEvMsgData pcMsg22_15[1];
+ccEvMsgData pcMsg22_25[1];
+
 ccEvMsgData pcMsg22_06[1] = {
     { 0, 0, "I heard there's an item called\0Lady Killers.\0\0" },
 };
@@ -3676,6 +3681,11 @@ ccEvMsgData pcMsg23_14[1] = {
 ccEvMsgData pcMsg23_24[1] = {
     { 0, 0, "Hey, you know what \x83\xA9 means?\0I think it has something to do\0with the cosmos!!\0" },
 };
+
+// Unused; retail's link dropped them
+ccEvMsgData pcMsg23_05[1];
+ccEvMsgData pcMsg23_15[1];
+ccEvMsgData pcMsg23_25[1];
 
 ccEvMsgData pcMsg23_06[1] = {
     { 0, 0, "Hackers and rockers. Oh, they're \0both live and go for the drive!\0\0" },
@@ -5583,6 +5593,20 @@ ccEvMsgData tpcMsg7_01[1] = {
 };
 
 ccEvMsgData* tpcMsg7[1] = { tpcMsg7_01 };
+
+// Unused; retail's link dropped them
+ccEvMsgData tpcMsg8_01[1];
+ccEvMsgData* tpcMsg8[1] = { tpcMsg8_01 };
+ccEvMsgData tpcMsg9_01[1];
+ccEvMsgData* tpcMsg9[1] = { tpcMsg9_01 };
+ccEvMsgData tpcMsg10_01[1];
+ccEvMsgData* tpcMsg10[1] = { tpcMsg10_01 };
+ccEvMsgData tpcMsg11_01[1];
+ccEvMsgData* tpcMsg11[1] = { tpcMsg11_01 };
+ccEvMsgData tpcMsg12_01[1];
+ccEvMsgData* tpcMsg12[1] = { tpcMsg12_01 };
+ccEvMsgData tpcMsg13_01[1];
+ccEvMsgData* tpcMsg13[1] = { tpcMsg13_01 };
 
 ccEvMsgData spcMsg1_01[2] = {
     { 0x100, 0, "There's never a dull moment\0with you.\0\0" },
