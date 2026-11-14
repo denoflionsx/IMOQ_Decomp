@@ -12,6 +12,7 @@ public:
     /* 0x1DC */ int anmFlag;
 
     ccGimmick();
+    ~ccGimmick();
 }; /* size 0x1e0 */
 
 void ccGimmickAffect(ccChar* p);

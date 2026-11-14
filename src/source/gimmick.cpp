@@ -8,6 +8,10 @@ ccGimmick::ccGimmick()
     affectFunc = ccGimmickAffect;
 }
 
+ccGimmick::~ccGimmick()
+{
+}
+
 void ccGimmickAffect(ccChar* p)
 {
     ccGimmick* lgm;

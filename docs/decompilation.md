@@ -3940,6 +3940,10 @@ no record for an implicit destructor. These rules place the remaining vtables:
   `inline` definitions in `effect2.cpp`, the file retail's records name for them.
 - `entctrl`: `ccEntryObj::main` is inline and follows `deleteEnemy`, so the first function
   that calls it stood there: `ccEntryCtrl::routineEnemy`, which `ccThEntryCtrl` inlines.
+- `gimmick`: `ccGimmick` declares its destructor; `gimmick.cpp` defines it and the link
+  drops it. A derived constructor makes the compiler write a copy of an implicit or
+  in-class base destructor, which refers to the base vtable, and retail's records of the
+  eleven gimmick units have no entry for `__vt__9ccGimmick`.
 - `bosseff`: `ccBossEffDrain`, `ccBossEffSpikeRain` and `ccBossEffEruption` have implicit destructors, which
   the compiler writes at the end of the unit, so `Draw` is the key function of the first two and their vtables
   sit with their classes. `ccBossEffEruption::Draw` is inline: that class has no key function, and its vtable
