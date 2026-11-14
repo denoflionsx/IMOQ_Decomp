@@ -140,11 +140,6 @@ static inline void SetRefTag(sceDmaTag* t, void* data, unsigned int size)
     t->next = (sceDmaTag*)data;
 }
 
-static inline void SetUnitVector(float* v)
-{
-    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v));
-}
-
 ccShadowPacket* ccShadowPacket::root;
 
 inline void CopyIVector(int* dst, int* src)
@@ -599,7 +594,7 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
     sceVu0MulMatrix(s->m1, s->m1, s->m0);
     sceVu0ApplyMatrix(s->sv, s->m1, s->sv);
     if (shd->type == 3) {
-        SetUnitVector(s->sv);
+        ClearVector(s->sv);
     }
     else {
         sceVu0ScaleVector(s->sv, s->sv, ccDrawEnv::active->shadowLength);

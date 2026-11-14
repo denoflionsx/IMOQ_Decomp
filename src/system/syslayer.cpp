@@ -493,18 +493,13 @@ void ccBufferSampling::Init()
     psm = 0;
 }
 
-static inline void ClearViewVector(float* v)
-{
-    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v));
-}
-
 inline ccView::ccView()
 {
-    ClearViewVector(clipMin);
-    ClearViewVector(clipMax);
+    ClearVector(clipMin);
+    ClearVector(clipMax);
     clipMax[0] = clipMax[1] = 4095.0f;
-    ClearViewVector(bboxClipMin);
-    ClearViewVector(bboxClipMax);
+    ClearVector(bboxClipMin);
+    ClearVector(bboxClipMax);
     bboxClipMax[0] = bboxClipMax[1] = 4095.0f;
     bboxClipMin[3] = 32.0f;
     clipMin[3] = 32.0f;
