@@ -14,11 +14,7 @@
 #include "system/sprite.h"
 #include "system/system.h"
 
-static const ccEvMsgData errorData = {
-    0x100,
-    "#R\x82\x64\x82\x71\x82\x71\x82\x6E\x82\x71#W",
-    "#R\x83\x81\x83\x62\x83\x5A\x81\x5B\x83\x57\x83\x66\x81\x5B\x83\x5E\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB9\x82\xF1#W",
-};
+ccMessage* ccMsg;
 
 static inline void SetKanjiKt(ccKanji* k, short kt)
 {
@@ -473,6 +469,12 @@ void ccMessage::SetMsg(ccEvMsgData* m, char* n)
     cursol = 0;
 }
 
+static const ccEvMsgData errorData = {
+    0x100,
+    "#R\x82\x64\x82\x71\x82\x71\x82\x6E\x82\x71#W",
+    "#R\x83\x81\x83\x62\x83\x5A\x81\x5B\x83\x57\x83\x66\x81\x5B\x83\x5E\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB9\x82\xF1#W",
+};
+
 void ccMessage::Open(ccEvMsgData* m, char* n, int grp, int msgnum)
 {
     if (!m || !m->str) {
@@ -774,6 +776,8 @@ void ccMessage::DispInfo(char* m0, char* m1, char* m2, char* m3)
     dx = 39.0f;
     dy = 240.0f;
 }
+
+ccChatMsg* ccChat;
 
 ccChatMsg::ccChatMsg()
 {

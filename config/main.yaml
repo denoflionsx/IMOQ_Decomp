@@ -875,7 +875,8 @@ segments:
   - {start: 0x278880, type: .sbss, vram: 0x378a68, name: source/stream}
   - {start: 0x278880, type: .sbss, vram: 0x378a78, name: source/loaddisp}
   - {start: 0x278880, type: .sbss, vram: 0x378a7c, name: source/world_man}
-  - {start: 0x278880, type: .sbss, vram: 0x378a8c, name: source/evmng}
+  - {start: 0x278880, type: .sbss, vram: 0x378a8c, name: source/message}
+  - {start: 0x278880, type: .sbss, vram: 0x378a94, name: source/evmng}
   - {start: 0x278880, type: .sbss, vram: 0x378a9c, name: source/menuwin}
   - {start: 0x278880, type: .sbss, vram: 0x378aa0, name: source/particle}
   - {start: 0x278880, type: .sbss, vram: 0x378abc, name: source/effect}

@@ -524,8 +524,6 @@ public:
 
 extern ccEvTbl* eventTbl[10];
 
-ccMessage* ccMsg;
-ccChatMsg* ccChat;
 ccEvent* eventMng;
 int gtHackFlag;
 extern ccEvMsgData** evMsgTbl[10];
