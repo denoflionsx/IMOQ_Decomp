@@ -1607,7 +1607,12 @@ accessor for a table load (`ccPartyManager.GetMemberChar(i)`). A merged local th
 reads held a call's result (`aws = anmw->AnimateForward();`, `flg = ccBossSkillDamage(...)`);
 any dead store gives the same record, so take the call whose type and meaning fit the
 name. A local we record and retail does not was an inline function's (the boss's seed
-loops, a generator start) or a member read at each use. Fix storage before order:
+loops, a generator start) or a member read at each use. Most merged locals point to an
+accessor the class lacked (`GetPersonality()`, `GetType()`, `GetResult()`,
+`GetMemberID(n)`, `GetTransparency()`): add it beside the class's other accessors and
+keep each caller only where the object stays the same. Functions in a `.cpp` file that a
+unit includes (`system.cpp`, `libccs.cpp`, `gamectrl.cpp`, `libcc3d.cpp`) are compared
+under the including unit. Fix storage before order:
 reordering alone moves registers where the accessor is still missing. A local that retail
 records merged (`r2`) where ours keeps a register usually took its value from an inline
 function's return: `ccSpadAlloc` for scratchpad structures, `ccLayer::GetActive()`,

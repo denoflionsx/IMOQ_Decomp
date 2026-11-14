@@ -256,10 +256,10 @@ inline void PutLabelChar(ccMenuWindow* w, char c)
 // Row 0: str is a label; row 5: str is a width
 void ccMenuWindow::DispLine(int cn, int len, char* str)
 {
+    char code;
+    int w;
     float x = dx;
     float y = dy;
-    int w;
-    char code;
 
     switch (cn) {
     case 0:

@@ -764,9 +764,9 @@ static int seHitAttr(int hitAttr)
 
 void ccSeSetParamSPC(unsigned int param, ccChar* ch)
 {
+    ccCharBaseParam* bp = ch->GetBaseParam();
     SE_NT* setbl;
     sceVu0FVECTOR pos;
-    ccCharBaseParam* bp = ch->GetBaseParam();
 
     sceVu0CopyVector(pos, ch->pos);
     setbl = spcSeTbl[bp->id];

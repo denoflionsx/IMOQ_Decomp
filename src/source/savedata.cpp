@@ -765,8 +765,8 @@ void SaveData_control::SetSavePar(ccSaveDataInfo* infoState, int no)
 void SaveData_control::SaveData()
 {
     unsigned char LV[10] = "";
-    char* str;
     int pn;
+    char* str;
 
     pn = saveSys->GetResult();
     if (pn == 0) {
