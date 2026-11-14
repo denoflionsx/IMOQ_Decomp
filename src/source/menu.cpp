@@ -88,7 +88,6 @@ public:
         delete maskLayer;
         delete layer;
     }
-    // FAKEMATCH: load order
     void SetView(ccLayer* l)
     {
         ccAnm* a;
@@ -1198,7 +1197,6 @@ static inline int InBattle(ccGame* g)
     return g->inBattle;
 }
 
-// FAKEMATCH: alpha read first
 static inline void DrainAlpha4(ccMenuCtrl* m)
 {
     int a = m->drainAlpha;

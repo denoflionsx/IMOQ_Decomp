@@ -764,9 +764,8 @@ void ccBoss05::OnThinkDead()
         m_brotherP->Order(14);
         m_brotherM->Order(14);
 
-        // FAKEMATCH: load order
         d = centerDirc;
-        d = 1.5707964f + d;
+        d = d + 1.5707964f;
         if (d > 3.1415927f) {
             d -= 6.2831855f;
         }

@@ -982,14 +982,12 @@ inline void SetCmndLink(ccChar* c, ccChar* link)
 
 inline ccChar* NextCmnd(ccChar* c)
 {
-    // FAKEMATCH: local
     ccChar* next;
 
     next = c->cmndLink;
     return next;
 }
 
-// FAKEMATCH: per-list helper
 inline void ccUnlinkCmnd(ccChar*& root, ccChar*& last, ccChar* cmnd)
 {
     ccChar* cmndt;
