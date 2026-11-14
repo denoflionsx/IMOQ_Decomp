@@ -248,8 +248,8 @@ static u_long128* viBufTag;
 VoBuf* voBuf;
 static TimeStamp* timeStamp;
 static unsigned char* audioBuff;
-static void* defMainStack;
-static void* videoDecStack;
+static char* defMainStack;
+static char* videoDecStack;
 ccTscb* wakeTesb;
 
 static inline void setThreadName(ccTscb* t, char* name)
@@ -268,7 +268,7 @@ int handler_error;
 int isStrFileInit;
 
 StrFile infile;
-static unsigned char _0_buf[ZERO_BUFF_SIZE] __attribute__((aligned(64)));
+static char _0_buf[ZERO_BUFF_SIZE] __attribute__((aligned(64)));
 
 static inline void WaitVblankMode(ccSystem* s)
 {
@@ -439,7 +439,7 @@ static void initAll(char* bsfilename)
     voBuf = (VoBuf*)ccMemalign(0x80, sizeof(VoBuf));
     voBufCreate(voBuf, 2);
     setThreadName(wakeTesb = ccStartThread((void (*)(void*))WakeThread, 3, 0x800), "MPEG WAKE");
-    defMainStack = ccMalloc(0x4000);
+    defMainStack = (char*)ccMalloc(0x4000);
     th_param.entry = (void (*)(void*))defMain;
     th_param.stack = defMainStack;
     th_param.stackSize = 0x4000;
@@ -447,7 +447,7 @@ static void initAll(char* bsfilename)
     th_param.gpReg = &_gp;
     th_param.option = 0;
     defMainTh = CreateThread(&th_param);
-    videoDecStack = ccMalloc(0x4000);
+    videoDecStack = (char*)ccMalloc(0x4000);
     th_param.entry = (void (*)(void*))videoDecMain;
     th_param.stack = videoDecStack;
     th_param.stackSize = 0x4000;

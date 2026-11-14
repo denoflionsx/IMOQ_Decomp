@@ -33,6 +33,8 @@
 #include "source/effect2.h"
 #include "source/bosseff.h"
 
+extern ccParticleGeneratorParam g_leafDeadGen[];
+
 class ccBufferSampling;
 class ccLayer;
 
@@ -2474,7 +2476,7 @@ void ccBoss03Leaf::DeadEffect()
     sceVu0FVECTOR p;
 
     ccSeOn3DNote(0x68, pos, 0x24);
-    gen = &g_leafDeadGen;
+    gen = g_leafDeadGen;
     ff = g_leafDeadFF;
     gp = new ccParticleGenerator(gen, ff, 0, 0, 0);
     sceVu0CopyVector(gp->pos, pos);

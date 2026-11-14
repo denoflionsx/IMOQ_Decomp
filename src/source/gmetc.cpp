@@ -86,7 +86,7 @@ void ccPiLimit(float* rot);
 
 static void ccDestGimEtc(ccEntryObj* obj);
 
-static ccPrimRadInfo gimRadInfo = { 4, 0x20, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0 };
+static ccPrimRadInfo gimRadInfo[1] = { { 4, 0x20, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0 } };
 
 void ccGimRadiator::ctrl()
 {
@@ -185,7 +185,7 @@ ccGimEtc::ccGimEtc(ccEntry* ent)
             break;
         case 0:
             lspc = (ccSpcChar*)entParam.param[3];
-            gimRad = new ccGimRadiator(&gimRadInfo, lspc);
+            gimRad = new ccGimRadiator(gimRadInfo, lspc);
             setGimRadPos(lspc);
             break;
         }

@@ -74,7 +74,7 @@ public:
 }; /* size 0x8 */
 
 // Bank-load request for sndbase
-class SND_DATALOAD {
+class CCSND_LOAD {
 public:
     /* 0x00 */ unsigned int iopAddr;
     /* 0x04 */ unsigned int ofs;
@@ -132,13 +132,13 @@ static sceCslBuffGrp msinBfGrp[2];
 static sceCslBuffCtx msinBfCtx[1];
 sceCslCtx* msinCtxPtr;
 static char msinBf[0x100] __attribute__((aligned(64)));
-static int sbuff[16] __attribute__((aligned(64)));
-static int sbuff2[16] __attribute__((aligned(64)));
-static int sbuff3[16] __attribute__((aligned(64)));
-static int sbuff4[16] __attribute__((aligned(64)));
+static unsigned int sbuff[16] __attribute__((aligned(64)));
+static unsigned int sbuff2[16] __attribute__((aligned(64)));
+static unsigned int sbuff3[16] __attribute__((aligned(64)));
+static unsigned int sbuff4[16] __attribute__((aligned(64)));
 static int gBank[16] __attribute__((aligned(64)));
 static SND_STATUS mStatus __attribute__((aligned(64)));
-static SND_DATALOAD dataLoad __attribute__((aligned(64)));
+static CCSND_LOAD dataLoad __attribute__((aligned(64)));
 int sqStatus[3];
 SND_STATUS sSt __attribute__((aligned(16)));
 static int wait;

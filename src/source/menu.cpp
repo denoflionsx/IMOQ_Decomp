@@ -161,7 +161,7 @@ extern char* newMailStr;
 extern char* cheatHpStr;
 extern char* dataDrainEvolutionStr[][4];
 extern char* targetMenuInfo;
-extern char* chatActionStr[1];
+extern char* chatActionStr;
 extern char* itemMenuTag;
 extern char* buyMenuHelp[];
 extern char* puccigusoCallWarnStr;
@@ -5304,7 +5304,7 @@ void ccMenuCtrl::ChatMenu()
                     }
                 }
 
-                strcpy(str, ccKanjiStrSeparate(chatActionStr[0], 5));
+                strcpy(str, ccKanjiStrSeparate(chatActionStr, 5));
                 strcat(str, ccKanjiStrSeparate(chatMenuStr, ml->select));
                 ccChat->OpenChat(plw.pw, str);
                 CloseMenu();
@@ -5318,9 +5318,9 @@ void ccMenuCtrl::ChatMenu()
                         }
                     }
 
-                    strcpy(str, ccKanjiStrSeparate(chatActionStr[0], 5));
+                    strcpy(str, ccKanjiStrSeparate(chatActionStr, 5));
                     strcat(str, ccKanjiStrSeparate(chatMenuStr, ml->select + 8));
-                    strcat(str, ccKanjiStrSeparate(chatActionStr[0], 6));
+                    strcat(str, ccKanjiStrSeparate(chatActionStr, 6));
                     ccChat->OpenChat(plw.pw, str);
                     SetTactics(saveData, btInChatAct[ml->select + 8]);
                     CloseMenu();
@@ -5784,8 +5784,8 @@ void ccMenuCtrl::ChatMenu1()
                     }
                 }
 
-                strcat(str, ccKanjiStrSeparate(chatActionStr[0], 0));
-                strcat(str, ccKanjiStrSeparate(chatActionStr[0], 9));
+                strcat(str, ccKanjiStrSeparate(chatActionStr, 0));
+                strcat(str, ccKanjiStrSeparate(chatActionStr, 9));
                 ccChat->OpenChat(plw.pw, str);
                 CloseMenu();
                 break;
@@ -5807,8 +5807,8 @@ void ccMenuCtrl::ChatMenu1()
                     }
                 }
 
-                strcat(str, ccKanjiStrSeparate(chatActionStr[0], 0));
-                strcat(str, ccKanjiStrSeparate(chatActionStr[0], 7));
+                strcat(str, ccKanjiStrSeparate(chatActionStr, 0));
+                strcat(str, ccKanjiStrSeparate(chatActionStr, 7));
                 ccChat->OpenChat(plw.pw, str);
                 CloseMenu();
                 break;
@@ -5830,8 +5830,8 @@ void ccMenuCtrl::ChatMenu1()
                     }
                 }
 
-                strcat(str, ccKanjiStrSeparate(chatActionStr[0], 0));
-                strcat(str, ccKanjiStrSeparate(chatActionStr[0], 8));
+                strcat(str, ccKanjiStrSeparate(chatActionStr, 0));
+                strcat(str, ccKanjiStrSeparate(chatActionStr, 8));
                 ccChat->OpenChat(plw.pw, str);
                 CloseMenu();
                 break;
@@ -6235,32 +6235,32 @@ void ccMenuCtrl::ChatMenu3()
                 strcat(str, cmnd->base->name);
             }
 
-            strcat(str, ccKanjiStrSeparate(chatActionStr[0], 0));
+            strcat(str, ccKanjiStrSeparate(chatActionStr, 0));
             switch (chatAction) {
             case 11:
-                strcat(str, ccKanjiStrSeparate(chatActionStr[0], 1));
+                strcat(str, ccKanjiStrSeparate(chatActionStr, 1));
                 strcat(str, clist[ml->select]->base->name);
-                strcat(str, ccKanjiStrSeparate(chatActionStr[0], 10));
+                strcat(str, ccKanjiStrSeparate(chatActionStr, 10));
                 ccChat->OpenChat(plw.pw, str);
                 break;
             case 5:
                 if (clist[ml->select] != plw.pw) {
-                    strcat(str, ccKanjiStrSeparate(chatActionStr[0], 4));
+                    strcat(str, ccKanjiStrSeparate(chatActionStr, 4));
                     strcat(str, ccGetSkillParam(chatSkill)->name);
-                    strcat(str, ccKanjiStrSeparate(chatActionStr[0], 3));
+                    strcat(str, ccKanjiStrSeparate(chatActionStr, 3));
                     if (clist[ml->select] == cmnd) {
-                        strcat(str, ccKanjiStrSeparate(chatActionStr[0], 2));
+                        strcat(str, ccKanjiStrSeparate(chatActionStr, 2));
                     }
                     else {
                         strcat(str, clist[ml->select]->base->name);
                     }
 
-                    strcat(str, ccKanjiStrSeparate(chatActionStr[0], 10));
+                    strcat(str, ccKanjiStrSeparate(chatActionStr, 10));
                 }
                 else {
-                    strcat(str, ccKanjiStrSeparate(chatActionStr[0], 4));
+                    strcat(str, ccKanjiStrSeparate(chatActionStr, 4));
                     strcat(str, ccGetSkillParam(chatSkill)->name);
-                    strcat(str, ccKanjiStrSeparate(chatActionStr[0], 10));
+                    strcat(str, ccKanjiStrSeparate(chatActionStr, 10));
                 }
 
                 ccChat->OpenChat(plw.pw, str);

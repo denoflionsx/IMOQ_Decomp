@@ -247,7 +247,6 @@ extern ccParticleGeneratorParam g_eruptionGenerator;
 extern ccParticleForceFieldParam g_generateEyeFF[];
 extern ccParticleGeneratorParam g_generateEyeGen[];
 extern ccParticleForceFieldParam g_leafDeadFF[];
-extern ccParticleGeneratorParam g_leafDeadGen;
 extern ccParticleForceFieldParam g_leafMarkerFF[];
 extern ccParticleGeneratorParam g_leafMarkerGen[];
 extern ccParticleForceFieldParam g_phantomFF[];

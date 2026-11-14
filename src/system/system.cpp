@@ -53,7 +53,7 @@
 #define DmaAddr(a) ((upointer)(a) & 0x0FFFFFFF)
 #define ExitHandler() asm volatile("sync.l; ei")
 
-struct ccIntcEntry {
+struct INTCList {
     int cause;
 
     int (*handler)(int);
@@ -77,7 +77,7 @@ const ulong alphaBlendTbl[9] = {
     0x44, 0x48, 0x42, 0x09, 0x09, 0x8000000064, 0x8000000068, 0x8000000062, 0x8000000064,
 };
 
-static ccIntcEntry IntcList[1] = { { 0, 0 } };
+static INTCList IntcList[1] = { { 0, 0 } };
 
 ccSystem* ccSys;
 unsigned char dma1trans;
@@ -138,7 +138,7 @@ inline void ccFlipLayerAll()
 
 inline void ccAddIntcHandlers()
 {
-    ccIntcEntry* e;
+    INTCList* e;
 
     for (e = IntcList; e->cause; e++) {
         AddIntcHandler(e->cause, e->handler, -1);

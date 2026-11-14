@@ -41,7 +41,7 @@ char ehkzAnmTbl[11][30] = {
     "ANM_ehkzatc0", "ANM_ehkzatc1", "", "", "ANM_ehkzski0", "", "ANM_ehkznut0", "ANM_ehkzmov0", "ANM_ehkzdmg0", "ANM_ehkzdmg1", "ANM_ehkzdwn0",
 };
 
-static ccEnemyBrParam ehkBrParam = { 24, 48, 108, 0, { 50.0f, 0.0f, 0.0f, 2.5f }, { -0.03f, 0.0f, 0.0f, 0.08f }, { -0.04f, 0.0f, 0.0f, -0.08f } };
+static ccEnemyBrParam ehkBrParam[1] = { { 24, 48, 108, 0, { 50.0f, 0.0f, 0.0f, 2.5f }, { -0.03f, 0.0f, 0.0f, 0.08f }, { -0.04f, 0.0f, 0.0f, -0.08f } } };
 
 static ccEnemyBrInfo ehkBreathInfo[2] = {
     { 1, 204, 0, 0, "OBJ_neckr04", "EFF_ehk1fire", "" },
@@ -358,7 +358,7 @@ void ccEnemyH::exclEHK()
         }
 
         if (targetFlag && actNum == 6 && atkNum == 4) {
-            bp = &ehkBrParam;
+            bp = ehkBrParam;
             br[actCnt & 1]->setBreath(bp, this);
         }
     }
