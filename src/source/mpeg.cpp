@@ -258,8 +258,8 @@ static inline void setThreadName(ccTscb* t, char* name)
 }
 int videoDecTh;
 int defMainTh;
-static signed char thEndFlag __attribute__((aligned(4)));
-static signed char retFlag __attribute__((aligned(4)));
+static signed char thEndFlag;
+static signed char retFlag;
 int isCountVblank;
 int vblankCount;
 int isFrameEnd;

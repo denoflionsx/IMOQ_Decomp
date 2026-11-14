@@ -91,8 +91,8 @@ static ccParticleCtrl* particleSystem;
 static ccParticleCtrl* particleSystemStr;
 static unsigned int generatorSerialNum;
 static unsigned int particleSerialNum;
-static unsigned short particleThreadStrFlag __attribute__((aligned(4)));
-static unsigned short p2Num __attribute__((aligned(4)));
+static unsigned short particleThreadStrFlag;
+static unsigned short p2Num;
 int strEffectStopFlag;
 
 float DEG2RAD(short d);

@@ -37,19 +37,19 @@ int camCtrlType = 1;
 int camRevLR = 1;
 
 CAMERA* activeCamPtr;
-short memDircZ __attribute__((aligned(4)));
-short camResetFlag __attribute__((aligned(4)));
-short camTypeLock __attribute__((aligned(4)));
-short camID __attribute__((aligned(4)));
+short memDircZ;
+short camResetFlag;
+short camTypeLock;
+short camID;
 int camRevUD;
 int cameraControlType;
 int camDResetZ;
 int camDResetX;
 int camDResetD;
-short vibrateCycle __attribute__((aligned(4)));
+short vibrateCycle;
 float vibrateForce;
 int vibrateRotate;
-short oscillator __attribute__((aligned(4)));
+short oscillator;
 
 CAMERA tcam;
 CAMERA bcam;

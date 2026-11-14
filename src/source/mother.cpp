@@ -53,7 +53,7 @@ void initHitCheck(); // gcmn
 void ccGetStartPositions(int a, int b, int c); // gcmn
 void rebootSpcManager(); // gcmn
 
-unsigned char ResetOpFlg __attribute__((aligned(4)));
+unsigned char ResetOpFlg;
 void* overlay_loadaddr_1 = __overlay_info[1];
 void* overlay_loadaddr_2 = __overlay_info[2];
 void* overlay_tbl[2] = { __overlay_info[1], __overlay_info[2] };

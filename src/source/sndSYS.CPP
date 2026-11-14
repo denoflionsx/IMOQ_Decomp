@@ -156,8 +156,8 @@ static int loopFlag;
 static int cmdOld;
 static int sifFlag;
 static int cmdNum;
-unsigned char rpc3called __attribute__((aligned(4)));
-unsigned char rpc4called __attribute__((aligned(4)));
+unsigned char rpc3called;
+unsigned char rpc4called;
 
 static void main_loop(spointer iopMSINBuffAddr);
 static int ccTransToIOP(void* iopAddr, void* eeAddr, int size);

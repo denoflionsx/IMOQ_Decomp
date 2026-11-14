@@ -46,7 +46,7 @@ sceVu0FVECTOR FloatZeroPosition = { 0.0f, 0.0f, 0.0f, 1.0f };
 int ccCharHitEntryNum;
 ccCharHit* ccCharHitTop;
 ccCharHit* ccCharHitTail;
-short ccModelHitSerialNumber __attribute__((aligned(4)));
+short ccModelHitSerialNumber;
 int ccModelHitEntryNum;
 ccModelHit* ccModelHitTop;
 ccModelHit* ccModelHitTail;

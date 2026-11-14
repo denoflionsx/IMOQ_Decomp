@@ -3866,8 +3866,8 @@ fallbacks were left from before its functions compiled and are gone.
 
 Uninitialised data follows definition order: MWCC gives each object its own `.bss` or
 `.sbss` section (naturally aligned, 8-byte objects to 8, arrays of 16 bytes or more to 16)
-and the linker keeps them in order. Retail gives 1- and 2-byte objects 4-byte slots, which
-`__attribute__((aligned(4)))` reproduces, as in `camera.cpp`. Units define their `.bss`/`.sbss`
+and the linker keeps them in order. Retail gives 1- and 2-byte objects 4-byte slots; the
+adapter gives small data and small bss that minimum alignment. Units define their `.bss`/`.sbss`
 variables in DWARF address order where their `extern`s were, static class members
 (`ccBoss02::THIS`) before the class's first member function; this covers `particle`'s
 pools and 27 other units' pieces. `sndSYS` defines its small and large uninitialised data

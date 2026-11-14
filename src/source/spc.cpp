@@ -71,12 +71,12 @@ ccSPC ccSpcManager;
 STPOS StartPos[5];
 // Small BSS is still assembly; layout unresolved
 int partyStrategy;
-unsigned char spcConditionEffectFlag __attribute__((aligned(4)));
+unsigned char spcConditionEffectFlag;
 int spcMotherFlag;
 ccFileList spcTempFileList;
 int gateHackingOutID;
-short spcCheckInBattleOld __attribute__((aligned(4)));
-short spcBattleCondition __attribute__((aligned(4)));
+short spcCheckInBattleOld;
+short spcBattleCondition;
 short spcOpnCnt = 60;
 
 static ccSpcChar* (*ccSpcStart[18])(int, int) = {

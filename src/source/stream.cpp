@@ -128,7 +128,7 @@ void ccStreamLoadPlay::WaitEnd()
     static const signed short spdTbl[4] = { 0x100, 0x200, 0x300, 0x400 };
     static signed short spdNum;
 
-    static signed char init __attribute__((aligned(4)));
+    static signed char init;
     int f;
 
     while (!IsAllEnd()) {
