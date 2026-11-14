@@ -214,6 +214,10 @@ public:
     {
         return itemList[n];
     }
+    int GetDrainEvolution()
+    {
+        return drainEvolution;
+    }
 }; /* size 0x8530 */
 typedef char check_size_ccSaveData[sizeof(ccSaveData) == 0x8530 ? 1 : -1];
 

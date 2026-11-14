@@ -2399,8 +2399,8 @@ void ccMenuCtrl::Disp()
                         pos[2] = 0.9f * protectChar[i]->base->height;
                         ccCalcTagPos(pos2, hv, pos);
                         a = 128;
-                        d = protectChar[i]->cmndDist;
-                        if (d >= 400.0f) {
+                        if (protectChar[i]->cmndDist >= 400.0f) {
+                            d = protectChar[i]->cmndDist;
                             if (d >= 2200.0f) {
                                 a = 16;
                             }
@@ -4044,8 +4044,6 @@ void ccMenuCtrl::SetSkillList(int sid, int ca, short* sklist, int flag)
     short* sl;
     ccSkillParam* skp;
     int sn;
-    ccMenuList* ml;
-    int sel;
 
     sl = SkillListOf(saveData, sid);
     sn = 0;
@@ -4061,7 +4059,7 @@ void ccMenuCtrl::SetSkillList(int sid, int ca, short* sklist, int flag)
         }
 
         if (sn) {
-            de = saveData->drainEvolution;
+            de = saveData->GetDrainEvolution();
             sn = 0;
             sklist[sn] = 2;
             sn++;
@@ -4125,6 +4123,9 @@ void ccMenuCtrl::SetSkillList(int sid, int ca, short* sklist, int flag)
     }
 
     if (flag) {
+        ccMenuList* ml;
+        int sel;
+
         ml = &menuList[menu];
         ml->my = sn;
         if (ml->my <= 0) {
@@ -8977,7 +8978,7 @@ void ccMenuCtrl::DataDrainMenu()
 
             AddDrainCount(saveData);
             dc = saveData->drainCount;
-            de = saveData->drainEvolution;
+            de = saveData->GetDrainEvolution();
             dn = 0;
             if (dc >= 10 && de == 0) {
                 if (!saveData->parodyFlag) {

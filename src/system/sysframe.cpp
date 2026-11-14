@@ -69,8 +69,8 @@ static const signed char BlockTbl_16S[8][4] = {
 // In 256-byte blocks
 int ccGetTexBuffSizeSub(unsigned char psm, unsigned short w, unsigned short h)
 {
-    int p;
     int s;
+    int p;
 
     switch (psm) {
     default:
