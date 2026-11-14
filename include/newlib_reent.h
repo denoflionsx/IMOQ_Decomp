@@ -19,7 +19,13 @@
 #define __SOFF 0x1000
 
 struct __sFILE;
-struct _Bigint;
+typedef unsigned int __ULong;
+
+struct _Bigint {
+    struct _Bigint* _next;
+    int _k, _maxwds, _sign, _wds;
+    __ULong _x[1];
+}; /* size 0x18 */
 struct _reent;
 
 #define _ATEXIT_SIZE 32

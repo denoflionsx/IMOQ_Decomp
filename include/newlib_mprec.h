@@ -24,14 +24,8 @@
 #include "newlib_reent.h"
 #include "string.h"
 
-typedef unsigned int __ULong;
 typedef int __Long;
 typedef unsigned int __uint32_t;
-struct _Bigint {
-    struct _Bigint* _next;
-    int _k, _maxwds, _sign, _wds;
-    __ULong _x[1];
-}; /* size 0x18 */
 typedef struct _Bigint _Bigint;
 
 union double_union {
