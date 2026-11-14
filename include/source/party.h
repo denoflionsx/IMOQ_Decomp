@@ -18,6 +18,10 @@ public:
     {
         return memberID[n];
     }
+    int GetNum()
+    {
+        return num;
+    }
     void InitParty();
     int AddMember(int spcID);
     void DelMember(int listNum);

@@ -241,7 +241,7 @@ class ccEffect* effHeal(ccChar* target, int level);
 class ccEffect* effSkillStartEffect(ccChar* tp, int atr, int sw);
 class ccEffect* effAfterDrain(ccChar* target, int size);
 static char** ccCheckMenuFaceName(int n);
-static char** ccCheckMenuFaceNameParty(int n);
+static char** ccCheckMenuFaceNameParty(int num);
 static void ccThStrPartyDelete(void* t);
 // Static: the main image has a function of the same name
 static void ccThControllerMenu(ccTscb* tsm);
@@ -11018,7 +11018,7 @@ void ccMenuCtrl::PartyMenu()
             proccess = 10;
         }
         else {
-            pn = ccPartyManager.num;
+            pn = ccPartyManager.GetNum();
             if (pn < 2) {
                 reverseHead &= ~1;
                 reverseHead |= 6;
@@ -24013,11 +24013,11 @@ static char** ccCheckMenuFaceName(int num)
     return &menuFaceCcsList[num * 2];
 }
 
-static char** ccCheckMenuFaceNameParty(int n)
+static char** ccCheckMenuFaceNameParty(int num)
 {
     int id;
 
-    id = ccPartyManager.GetMemberID(n);
+    id = ccPartyManager.GetMemberID(num);
     if (id == -1) {
         return 0;
     }
@@ -24031,6 +24031,8 @@ static char** ccCheckMenuFaceNameParty(int n)
 // Colour of a stat against its base
 int ccGetParamColor(int n0, int n1)
 {
+    int col;
+
     if (n0 > 990) {
         n0 = 990;
     }
@@ -24040,14 +24042,16 @@ int ccGetParamColor(int n0, int n1)
     }
 
     if (n0 > n1) {
-        return 20;
+        col = 20;
+    }
+    else if (n0 < n1) {
+        col = 23;
+    }
+    else {
+        col = 7;
     }
 
-    if (n0 < n1) {
-        return 23;
-    }
-
-    return 7;
+    return col;
 }
 // Gauge colour by fill percentage
 int ccGetNowMaxColor(int n, int m)

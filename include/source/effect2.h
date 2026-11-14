@@ -107,6 +107,10 @@ public:
 
     ccSkill(int);
     ~ccSkill();
+    ccSkill* GetNext()
+    {
+        return next;
+    }
     int Main();
     void NoteEventAffect(unsigned int);
     void ConditionModifySystem();

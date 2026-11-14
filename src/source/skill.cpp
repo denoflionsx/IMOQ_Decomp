@@ -84,7 +84,7 @@ void ccThSkill(void* data)
         tsm->Breath(1);
         sp = SkillEntryTop;
         while (sp) {
-            np = sp->next;
+            np = sp->GetNext();
             if (sp->Main()) {
                 delete sp;
             }
@@ -96,12 +96,12 @@ void ccThSkill(void* data)
 
 void ccThSkillDelete(void*)
 {
-    ccSkill* np;
     ccSkill* sp;
+    ccSkill* np;
 
     sp = SkillEntryTop;
     while (sp) {
-        np = sp->next;
+        np = sp->GetNext();
         delete sp;
         sp = np;
     }
@@ -114,7 +114,7 @@ int ccSkillCheck(ccChar* cp)
 
     sp = SkillEntryTop;
     while (sp) {
-        np = sp->next;
+        np = sp->GetNext();
         if (sp->creator == cp && sp->ID && sp->endFlag == 0 && (cp->base->type & 0x0700000F)) {
             if (sp->unwired == 1 || (ccGetSkillParam(sp->ID)->type & 1) || ((ccGetSkillParam(sp->ID)->type & 2) && plw.pw->actNum == 17) || plw.pw->actNum == 18) {
                 return sp->ID;
@@ -304,7 +304,7 @@ ccSkill* _ccSkillRequest(ccChar* cp, ccChar* tp, int id, int type)
     if (type == 0 || type == 2) {
         sp = SkillEntryTop;
         while (sp) {
-            np = sp->next;
+            np = sp->GetNext();
             if (sp->creator == cp && sp->ID == 1) {
                 cp->skillStatus = 0;
                 sp->endFlag = 1;
