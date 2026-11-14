@@ -2,11 +2,6 @@
 #include "msl_vector.h"
 #include "string.h"
 
-#pragma inline_depth(4)
-#pragma wchar_type on
-
-#pragma exceptions on
-
 // Partial MSL exception types
 namespace std {
 template <class T> class _RefCountedPtr {

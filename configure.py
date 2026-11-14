@@ -40,7 +40,7 @@ RETAIL_DATA = 'build/retail_data.txt'
 MWCC_UNITS = {
     'mw/': dict(version='3.0', prefix=False, flags='-O3,p -inline on,deferred -sdatathreshold 0 -RTTI on -pragma "tailcall off" -sym off'),
     'mw/gcc_wrapper': dict(flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
-    'msl/': dict(version='3.0', prefix=False, flags='-O4,p -inline auto,deferred -RTTI on'),
+    'msl/': dict(version='3.0', prefix=False, flags='-O4,p -inline auto,deferred,level=8 -RTTI on -Cpp_exceptions on -wchar_t on'),
     'source/dtmenu': dict(flags='-O2,p -inline auto,level=8 -sym off'),
     'source/mwUtils_PS2': dict(flags='-O2,p -inline auto,level=8 -lang c++'),
     # LIBCC3D_IMPL gives libcc3d another ccCam than the precompiled header holds.

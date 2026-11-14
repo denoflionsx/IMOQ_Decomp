@@ -2477,13 +2477,15 @@ order. The exception declarations restore `_MSLstring` and its nested
 allocating the reference count throws. These are partial declarations of
 the methods used here, not a replacement public MSL implementation.
 
-With the labeled assembly below, optimization level 4 and `inline_depth(4)`
-reproduce all four methods with MWCC 3.0 (3.0.1 gives the same object), without assembly fallbacks.
+With the labeled assembly below, optimization level 4 and an inline depth of at
+least 4 reproduce all four methods with MWCC 3.0 (3.0.1 gives the same object),
+without assembly fallbacks.
 Insertion's reference-counted
 constructor's `try` covers the pointer test, and inline MSL-style `copy_backward`,
 `fill_n` and `copy` helpers give retail's loop shapes. `logic_error` and `length_error`
 leave their destructors to the compiler, as retail's records show; MWCC emits both after
-the instantiation, which gives retail's function order. Exception support is on for the unit.
+the instantiation, which gives retail's function order. The `msl` profile turns on
+exceptions and the built-in `wchar_t`.
 
 Two constructs are labelled `FAKEMATCH`. Retail compiles the zero-capacity default
 to `beqzl` with `li` in the slot; MWCC 3.0.1 gives `bnez` with a duplicated `sltu`, so an
