@@ -29,12 +29,13 @@ WIBO = 'tools/toolchain/wibo'
 PATCHER = 'tools/buildtools/elf_patcher.py'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude -Isrc'
 # Settings by source directory: "dir/" covers its units; a unit key overrides.
-# MWCC: game code is 3.0.1; runtime and MSL are 3.0.
+# MWCC: game code is 3.0.1; runtime and MSL are 3.0. Retail has no debug records for the runtime or dtmenu.
 MWCC_DEFAULT = dict(version='3.0.1', flags='-O2,p -inline auto')
 MWCC_UNITS = {
-    'mw/': dict(version='3.0', flags='-O3,p -inline on,deferred -sdatathreshold 0 -RTTI on -pragma "tailcall off"'),
+    'mw/': dict(version='3.0', flags='-O3,p -inline on,deferred -sdatathreshold 0 -RTTI on -pragma "tailcall off" -sym off'),
     'mw/gcc_wrapper': dict(flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
     'msl/': dict(version='3.0', flags='-O4,p -inline auto,deferred -RTTI on'),
+    'source/dtmenu': dict(flags='-O2,p -inline auto -sym off'),
     'source/mwUtils_PS2': dict(flags='-O2,p -inline auto -lang c++'),
 }
 # EE GCC: Sony libraries use DTL-S13010; newlib and libgcc use 2.96 with the 991111 assembler.
@@ -51,6 +52,8 @@ GCC_UNITS = {
     'sdk/libm/fabsf': dict(flags=NEWLIB['flags'] + ' -mcpu=r4000'),
     'sdk/libm/modff': dict(assembler='2.96', assembler_cpu='4000'),
 }
+# Retail labels that end a piece, defined where the next piece starts.
+END_LABELS = {'vu/mcVu0': 'ccInitDL_dsmE'}
 # Toolchain for `.S` units.
 GAS_VERSION = '2.9-dtls13010'
 # Retail's exception table is empty; compiled ones are not linked.
@@ -492,6 +495,8 @@ def target_layout(target, basename, entries, linked):
                      '_overlay_group_addresses = .;', 'WRITEW ADDR(.main);',
                      # MWLD needs the declaration before WRITEW; the overlay's section sets the value.
                      f'_{group}_segment_start = 0;', f'WRITEW _{group}_segment_start;', '__data_end = .;', '. = ALIGN(0x10);']
+        if entry.segment.name in END_LABELS:
+            body.append(f'{END_LABELS[entry.segment.name]} = .;')
         body.extend(f'{flat_name(obj)} ({section})' for section in selector.split())
         if ctor_entries and entry is ctor_entries[-1]:
             body.append(f'_{target}_static_init_end = .;' if overlay else '__static_init_end = .;')

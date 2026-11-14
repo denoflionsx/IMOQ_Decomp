@@ -226,4 +226,6 @@ on classes with virtual functions or padded bases hold only for Metrowerks' obje
 tools/bin/dtk dwarf dump iso/SLUS_202.67 --no-color -o build/dwarf.txt
 ```
 
-Use the dump to check declarations, sizes, and ownership.
+Use the dump to check declarations, sizes, and ownership. Retail has no records for the
+Metrowerks runtime, `dtmenu.cpp` or the Sony and newlib objects; the first two compile with
+`-sym off` so that ours have none either.

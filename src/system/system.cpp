@@ -61,8 +61,10 @@ struct ccIntcEntry {
     int (*handler)(int);
 };
 
-extern unsigned int ccInitDL_dsmS[];
-extern unsigned int ccInitDL_dsmE[];
+// VIF packets from assembly; the section keeps them out of small data
+extern unsigned int ccInitDL_dsmS __attribute__((section(".vudata")));
+extern unsigned int ccInitDL_dsmE __attribute__((section(".vudata")));
+extern unsigned int mcVu0_Top __attribute__((section(".vudata")));
 static void ccRefrashDL();
 
 float ccDefAmbientColor[4] = { 0.35f, 0.35f, 0.35f, 0.0f };
@@ -274,7 +276,7 @@ void InitCCSys()
 
     dma0 = sceDmaGetChan(0);
     dma0->chcr.TTE = 1;
-    sceDmaSend(dma0, ccInitDL_dsmE);
+    sceDmaSend(dma0, &mcVu0_Top);
     ccSys->sysPacket = new ccDrawPacket(0x300000);
     sysLayer.Init(0, 0);
     ccLayer::active = &sysLayer;
@@ -398,8 +400,8 @@ void ccSystem::RefrashDMA()
     sendTagDMA1 = dp;
     *(u_long128*)dp = 0;
     dp->id = 0x30;
-    dp->next = (sceDmaTag*)ccInitDL_dsmS;
-    dp->qwc = ((upointer)ccInitDL_dsmE - (upointer)ccInitDL_dsmS + 15) >> 4;
+    dp->next = (sceDmaTag*)&ccInitDL_dsmS;
+    dp->qwc = ((upointer)&ccInitDL_dsmE - (upointer)&ccInitDL_dsmS + 15) >> 4;
     dp++;
     rootTagDMA1 = dp;
     *(u_long128*)dp = 0;

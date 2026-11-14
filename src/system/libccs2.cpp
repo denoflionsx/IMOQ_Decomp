@@ -225,10 +225,10 @@ inline ulong FogPrim(ulong prim, ulong sw)
 
 extern "C" void sceVu0ITOF4Vector(float*, int*);
 // VU1 skinned-model entry points (absolute addresses)
-extern char D_20C8[];
-extern char D_2198[];
-extern char D_26F0[];
-extern char D_27D0[];
+extern unsigned int mc03b_DrawModel0[];
+extern unsigned int mc03b_DrawModel1[];
+extern unsigned int mc03m_DrawModel0[];
+extern unsigned int mc03m_DrawModel1[];
 
 extern "C" void sceVu0MulVector(float v0[4], float v1[4], float v2[4]);
 
@@ -837,7 +837,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         }
 
         vd32 = s->data;
-        s->calAdrs = (spointer)D_20C8 >> 3;
+        s->calAdrs = (spointer)mc03b_DrawModel0 >> 3;
         for (k = 0; k < s->transNum; k++) {
             s->tvnum = s->vnumTbl[k];
             s->tonum = s->onumTbl[k];
@@ -845,7 +845,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
             vd32 += s->tvnum + 13 + (s->tonum + 1 + ((s->tonum * 3 + 1) / 2 + 6 + s->tonum * 3));
             *d32++ = 0x11000000;
             *d32++ = 0x14000000 | s->calAdrs;
-            s->calAdrs = (spointer)D_2198 >> 3;
+            s->calAdrs = (spointer)mc03b_DrawModel1 >> 3;
         }
 
         while ((upointer)d32 & 15) {
@@ -981,7 +981,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
             }
         }
 
-        s->calAdrs = (spointer)D_26F0 >> 3;
+        s->calAdrs = (spointer)mc03m_DrawModel0 >> 3;
         vd32 = s->data;
         for (vcnt = s->vertexNum; vcnt > 0;) {
             k = vcnt > 82 ? 82 : vcnt;
@@ -990,7 +990,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
             vcnt -= k;
             *d32++ = 0x11000000;
             *d32++ = 0x14000000 | s->calAdrs;
-            s->calAdrs = (spointer)D_27D0 >> 3;
+            s->calAdrs = (spointer)mc03m_DrawModel1 >> 3;
         }
     }
 }

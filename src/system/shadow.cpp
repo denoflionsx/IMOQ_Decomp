@@ -98,14 +98,14 @@ class ccModelDmaVertex;
 // Shadow-volume VIF blocks: normals, polygon batches, edge batches (24 max)
 
 // VU1 entry points for the polygon and edge batches
-extern char D_2F78[];
-extern char D_3208[];
+extern unsigned int mc_DrawShadow2[];
+extern unsigned int mc_DrawShadow3[];
 
 void ccPrtChunkName(ccChunkIndex*);
 
 // VU0 bounding-box test and VU1 shadow-volume entry points (absolute addresses)
-extern char D_0[];
-extern char D_2E90[];
+extern unsigned int mc0_CheckBoundingBoxShadow[];
+extern unsigned int mc_DrawShadow1[];
 
 static inline void SetDmaTag(sceDmaTag* t, int id, int qwc)
 {
@@ -468,7 +468,7 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
 
             v2 = (sdpVif2*)pd;
             v2->vif[0] = 0x10000000;
-            v2->vif[1] = 0x14000000 | ((spointer)D_2F78 >> 3);
+            v2->vif[1] = 0x14000000 | ((spointer)mc_DrawShadow2 >> 3);
             v2->vif[2] = 0;
             v2->vif[3] = 0;
             v1 = (sdpVif1*)(v2 + 1);
@@ -511,7 +511,7 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
 
                 sv2 = (sdsVif2*)sd;
                 sv2->vif[0] = 0x10000000;
-                sv2->vif[1] = 0x14000000 | ((spointer)D_3208 >> 3);
+                sv2->vif[1] = 0x14000000 | ((spointer)mc_DrawShadow3 >> 3);
                 sv2->vif[2] = 0;
                 sv2->vif[3] = 0;
                 sv1 = (sdsVif1*)(sv2 + 1);
@@ -593,7 +593,7 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
     sceVu0CopyVector(s->bbox[0], bbox->vertex[0]);
     sceVu0CopyVector(s->bbox[1], bbox->vertex[1]);
     sceVu0ScaleVector(s->bbox[2], s->ln, ccDrawEnv::active->shadowLength);
-    bf = _ccCheckBoundingBoxEx(s->bbox, view, s->ls, (spointer)D_0 >> 3);
+    bf = _ccCheckBoundingBoxEx(s->bbox, view, s->ls, (spointer)mc0_CheckBoundingBoxShadow >> 3);
     if (bf) {
         sceVu0UnitMatrix(s->m0);
         s->m0[0][0] = s->m0[1][1] = s->m0[2][2] = vertexScale;
@@ -701,7 +701,7 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
             pk->d0.up.alpha0a = pk->d0.up.alpha1a = 0x43;
             sceVu0CopyVector(pk->d0.up.lightNormal, s->ln);
             sceVu0CopyVector(pk->d0.up.shadowVector, s->sv);
-            pk->d0.vifTag1[0] = 0x14000000 | ((spointer)D_2E90 >> 3);
+            pk->d0.vifTag1[0] = 0x14000000 | ((spointer)mc_DrawShadow1 >> 3);
             pk->d0.vifTag1[1] = 0;
             pk->d0.vifTag1[2] = 0;
             pk->d0.vifTag1[3] = 0;

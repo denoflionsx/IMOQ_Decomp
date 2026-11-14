@@ -496,9 +496,10 @@ Remaining addresses come from Splat, shared linker constants in
 `config/undefined_syms.txt`, and explicit per-image `*.imports.txt` files.
 Unknown references, address conflicts, and linker warnings fail.
 
-`main.imports.txt` defines `D_0`, the VU1 microprogram entry at address zero that
-`ccSetMatrixPacket` starts with MSCAL. It is a fixed VU memory address, so it stays out of
-`undefined_syms.txt`: Splat would otherwise symbolize every zero data word as `D_0`.
+`main.imports.txt` defines the 21 VU0 and VU1 microprogram entry points under the names
+retail's records give them (`mc_SetMatrix`, `mc0_CheckBoundingBox`, `mc_DrawEff`, ...);
+the sources declare them `extern unsigned int name[]`, as retail does. They are addresses
+in VU memory, not in the image, so they stay out of `undefined_syms.txt`.
 Main resolves overlay code and data through the joint link, without imports.
 
 GCMN has no fixed-address imports. The two former voice-table bindings to
@@ -1656,9 +1657,8 @@ inside the images (21 constants and VU addresses remain).
 
 Remaining work:
 
-- The VU1 entry points (`D_0` to `D_3208`) are addresses in VU memory from Splat.
-  Retail names them (`mc_SetMatrix`, `mc0_CheckBoundingBox`, ...); they move only
-  with the microprogram, which is linked as data.
+- The VU entry points (`mc_SetMatrix` to `mc_DrawShadow3`) are fixed addresses in VU
+  memory; they move only with the microprograms, which are linked as data.
 
 MWLD 2.4 is not established as the original linker version. `_gp`, overlay headers,
 initializer table starts, the empty exception table and the overlay address table are

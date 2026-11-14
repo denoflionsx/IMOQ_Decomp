@@ -115,19 +115,19 @@ public:
 }; /* size 0x170 */
 
 // VU1 microprogram entry points (absolute addresses)
-extern char D_130[];
-extern char D_170[];
-extern char D_A08[];
-extern char D_A40[];
-extern char D_110[];
-extern char D_0[];
-extern char D_318[];
-extern char D_7F0[];
-extern char D_AA0[];
-extern char D_C08[];
-extern char D_2078[];
+extern unsigned int mc01_Start00[];
+extern unsigned int mc01_Start01[];
+extern unsigned int mc02_Start00[];
+extern unsigned int mc02_Start01[];
+extern unsigned int mc_SetObjParam[];
+extern unsigned int mc_SetMatrix[];
+extern unsigned int mc_DrawTriFast[];
+extern unsigned int mc_DrawTriSFast[];
+extern unsigned int mc_DrawTriL[];
+extern unsigned int mc_DrawTriLC[];
+extern unsigned int mc03_SetParam[];
 // VU0 bounding-box test entry point
-extern char D_F8[];
+extern unsigned int mc0_CheckBoundingBox[];
 
 float lightVector[4] = { 0.0f, 0.0f, -1.0f, 0.0f };
 // VU1 ITOP for the two double-buffered triangle blocks
@@ -2433,7 +2433,7 @@ void ccEff::Draw(float* pos, unsigned short patNum)
     this->pos[2] = pos[2];
     Draw(patNum);
 }
-extern char D_2CA8[];
+extern unsigned int mc_DrawEff[];
 
 class ccEffPac0 {
 public:
@@ -2669,7 +2669,7 @@ void ccEff::Draw(unsigned short patNum)
             dl->y0 = dl->y1 = y0;
             dl->y2 = dl->y3 = y1;
             dl->vif3[0] = 0;
-            dl->vif3[1] = ((spointer)D_2CA8 >> 3) | 0x14000000;
+            dl->vif3[1] = ((spointer)mc_DrawEff >> 3) | 0x14000000;
         }
     }
 
@@ -3290,10 +3290,10 @@ void ccModelDmaTag_SetTag(_sceDmaTag* dp, unsigned int vertexNum, unsigned short
             dp->qwc = 0;
             dp->p[0] = triOffsTbl[cnt & 1] | 0x04000000;
             if (type & 1) {
-                dp->p[1] = ((spointer)(cnt == 0 ? D_A08 : D_A40) >> 3) | 0x14000000;
+                dp->p[1] = ((spointer)(cnt == 0 ? mc02_Start00 : mc02_Start01) >> 3) | 0x14000000;
             }
             else {
-                dp->p[1] = ((spointer)(cnt == 0 ? D_130 : D_170) >> 3) | 0x14000000;
+                dp->p[1] = ((spointer)(cnt == 0 ? mc01_Start00 : mc01_Start01) >> 3) | 0x14000000;
             }
 
             vertexNum -= 48;
@@ -3687,7 +3687,7 @@ static ccModel_MatrixPacket* ccSetMatrixPacket(ccDrawModelParam* param)
             param->prim |= 0x20;
         }
 
-        pk->d0.vtag1[0] = ((spointer)D_0 >> 3) | 0x14000000;
+        pk->d0.vtag1[0] = ((spointer)mc_SetMatrix >> 3) | 0x14000000;
         pk->d0.vtag1[1] = 0x03000000;
         pk->d0.vtag1[2] = 0x02000200;
         pk->d0.vtag1[3] = 0;
@@ -3785,7 +3785,7 @@ _sceDmaTag* ccSetMaterialPacket(ccDrawModelParam* param)
         pk->vtag0[8] = PrimTag(prim);
         pk->vtag0[9] = 0;
         pk->vtag0[10] = 0;
-        pk->vtag0[11] = ((spointer)D_110 >> 3) | 0x14000000;
+        pk->vtag0[11] = ((spointer)mc_SetObjParam >> 3) | 0x14000000;
     }
 
     return &pk->nextTag;
@@ -3907,7 +3907,7 @@ void ccModel::Draw(ccDrawModelParam* param)
         sceVu0MulMatrix(param->local_screen, param->view->world_screen, *param->local_world);
         bf = 2;
         if (bbox) {
-            bf = _ccCheckBoundingBoxEx((float(*)[4])bbox, param->view, param->local_screen, (spointer)D_F8 >> 3);
+            bf = _ccCheckBoundingBoxEx((float(*)[4])bbox, param->view, param->local_screen, (spointer)mc0_CheckBoundingBox >> 3);
             if (!bf) {
                 return;
             }
@@ -3927,10 +3927,10 @@ void ccModel::Draw(ccDrawModelParam* param)
 
         if (type & 7) {
             param->env->SetLightMatrix(param->lightNormal, param->lightColor, (*param->local_world)[3]);
-            param->microCode = (bf == 1) ? (spointer)D_AA0 >> 3 : (spointer)D_C08 >> 3;
+            param->microCode = (bf == 1) ? (spointer)mc_DrawTriL >> 3 : (spointer)mc_DrawTriLC >> 3;
         }
         else {
-            param->microCode = (bf == 1) ? (spointer)D_318 >> 3 : (spointer)D_7F0 >> 3;
+            param->microCode = (bf == 1) ? (spointer)mc_DrawTriFast >> 3 : (spointer)mc_DrawTriSFast >> 3;
         }
 
         param->alpha = *(ulong*)&alpha;
@@ -4073,7 +4073,7 @@ inline int ccModel::CheckBoundingBox(float lw[4][4])
 
     if (bbox) {
         sceVu0MulMatrix(m, ccLayer::active->view->world_screen, lw);
-        if (!_ccCheckBoundingBoxEx((float(*)[4])bbox, ccLayer::active->view, m, (spointer)D_F8 >> 3)) {
+        if (!_ccCheckBoundingBoxEx((float(*)[4])bbox, ccLayer::active->view, m, (spointer)mc0_CheckBoundingBox >> 3)) {
             return 0;
         }
 
@@ -4235,7 +4235,7 @@ void ccModel::DrawBoneType(ccDrawModelParam* param)
         dp += 4;
     }
 
-    dp->ul32[0] = ((spointer)D_2078 >> 3) | 0x14000000;
+    dp->ul32[0] = ((spointer)mc03_SetParam >> 3) | 0x14000000;
     dp->ul32[1] = 0;
     dp->ul32[2] = 0;
     dp->ul32[3] = 0x50000006;
