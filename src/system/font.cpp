@@ -994,7 +994,6 @@ void ccKanjiStrcat(char* s0, char* s1, int m)
 int ccKanjiStrlen(char* m)
 {
     int i;
-    unsigned int code;
 
     i = 0;
     for (;;) {
@@ -1003,10 +1002,14 @@ int ccKanjiStrlen(char* m)
         }
         else if (*m == '#') {
             if (m[1] == '0') {
-                i += ccKanjiStrlen(saveData->plName);
+                char* name = PlName();
+
+                i += ccKanjiStrlen(name);
             }
             else if (m[1] == '1') {
-                i += ccKanjiStrlen(saveData->plRealName);
+                char* name = PlRealName();
+
+                i += ccKanjiStrlen(name);
             }
 
             m += 2;
@@ -1029,7 +1032,8 @@ int ccKanjiStrlen(char* m)
             i++;
         }
         else {
-            code = ccGetExtendedCode(((unsigned char)m[0] << 8) | (unsigned char)m[1]);
+            unsigned int code = ccGetExtendedCode(((unsigned char)m[0] << 8) | (unsigned char)m[1]);
+
             if ((unsigned char)(code >> 8) == 0x25) {
                 m += 2;
                 i++;
@@ -1047,7 +1051,6 @@ int ccKanjiStrlen(char* m)
 int ccKanjiStrWidth(char* m, int kt)
 {
     int i;
-    unsigned int code;
 
     i = 0;
     for (;;) {
@@ -1056,10 +1059,14 @@ int ccKanjiStrWidth(char* m, int kt)
         }
         else if (*m == '#') {
             if (m[1] == '0') {
-                i += ccKanjiStrWidth(saveData->plName, kt);
+                char* name = PlName();
+
+                i += ccKanjiStrWidth(name, kt);
             }
             else if (m[1] == '1') {
-                i += ccKanjiStrWidth(saveData->plRealName, kt);
+                char* name = PlRealName();
+
+                i += ccKanjiStrWidth(name, kt);
             }
 
             m += 2;
@@ -1119,7 +1126,8 @@ int ccKanjiStrWidth(char* m, int kt)
             m++;
         }
         else {
-            code = ccGetExtendedCode(((unsigned char)m[0] << 8) | (unsigned char)m[1]);
+            unsigned int code = ccGetExtendedCode(((unsigned char)m[0] << 8) | (unsigned char)m[1]);
+
             if ((unsigned char)(code >> 8) == 0x25) {
                 if (kt == 1) {
                     i += 8;

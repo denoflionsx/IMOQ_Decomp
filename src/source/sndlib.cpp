@@ -671,11 +671,13 @@ void ccSeOnPCStep(ccChar* pc)
     int name;
     char note;
     sceVu0FVECTOR pos;
+    ccCharBaseParam* bp;
     int hitAttr;
 
     hitAttr = pc->GetHitAttribute();
     sceVu0CopyVector(pos, pc->pos);
-    name = pc->base->id;
+    bp = pc->base;
+    name = bp->id;
     code = seHitAttr(hitAttr);
     if (code == 202) {
         note = 67;
