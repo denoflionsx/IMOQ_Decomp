@@ -8,6 +8,7 @@
 #include "system/sysblt.h"
 #include "system/sysmem.h"
 #include "system/system.h"
+#include "system/oakdebug.h"
 
 ccLayer* fontLayer;
 ccFont* font;
@@ -15,10 +16,6 @@ ccFont* fontDef;
 ccFont* fontSys;
 ccSprite* fontTex;
 static char fontTempStr[128];
-
-void vLineSend();
-
-void vLineSysInit(int n);
 
 inline void FlipDown(int* f)
 {

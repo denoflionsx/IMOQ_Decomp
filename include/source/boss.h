@@ -424,4 +424,16 @@ void ccSetFileListBoss(int id);
 ccTscb* ccBossEntryStart(int bn);
 int ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skillParam);
 
+void ccThBoss01(ccTscb* tscb);
+void ccThBoss03(ccTscb* tscb);
+void ccThBoss04(ccTscb* tscb);
+void ccThBoss05(ccTscb* tscb);
+void ccThBoss06(ccTscb* tscb);
+void ccThBoss07(ccTscb* tscb);
+void ccThBoss08(ccTscb* tscb);
+void ccThKyvia01(ccTscb* tscb);
+void ccThKyvia02(ccTscb* tscb);
+void ccThKyvia03(ccTscb* tscb);
+void ccThKyvia04(ccTscb* tscb);
+
 #endif

@@ -2,10 +2,12 @@
 #include "cchalt.h"
 #include "include_asm.h"
 #include "source/common.h"
+#include "source/dog.h"
 #include "source/enesub.h"
 #include "source/gmgate.h"
 #include "source/menuwin.h"
 #include "source/pgbreed.h"
+#include "source/stfroll.h"
 #include "source/strdemo.h"
 #include "source/strmsg.h"
 #include <math.h>
@@ -530,7 +532,6 @@ extern ccEvTbl* eventTbl[10];
 extern ccEvMsgData** evMsgTbl[10];
 extern ccEvMsgData** evMsgTblp[10];
 
-void ccThStaffRoll(void*);
 static void ccThCameraExecute(ccTscb* tscb);
 static void ccThEvHold(ccTscb* tscb);
 
@@ -540,7 +541,6 @@ static void ccRegisterDifficultyEnemy();
 static void ccRegisterRegularNpc();
 static void ccRegisterRandomNpc(int entNum);
 static void ccEntryRandomNpc();
-void ccSetDog();
 
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {

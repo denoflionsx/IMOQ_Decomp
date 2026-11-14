@@ -8,6 +8,7 @@
 #include "system/libcc3d.h"
 #include "system/sysmem.h"
 #include "system/system.h"
+#include "system/sysdebug.h"
 
 class BuffTransShdGif00_Sprite {
 public:
@@ -119,8 +120,6 @@ class ccModelDmaVertex;
 // VU1 entry points for the polygon and edge batches
 extern unsigned int mc_DrawShadow2[];
 extern unsigned int mc_DrawShadow3[];
-
-void ccPrtChunkName(ccChunkIndex*);
 
 // VU0 bounding-box test and VU1 shadow-volume entry points (absolute addresses)
 extern unsigned int mc0_CheckBoundingBoxShadow[];

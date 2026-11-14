@@ -8,6 +8,7 @@
 #include "source/sdmng.h"
 #include "source/sndlib.h"
 #include "source/stream.h"
+#include "source/mpeg.h"
 #include "system/fade.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
@@ -22,7 +23,6 @@
 #include "source/vector.h"
 
 // Stores VU0's zero register
-int ccDecodeMpeg(char* name, unsigned int flag);
 
 static inline void SetParodyFlag(ccSaveData* data)
 {

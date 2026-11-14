@@ -3,6 +3,7 @@
 #include "include_asm.h"
 #include "libvu0.h"
 #include "source/calc.h"
+#include "source/fellow.h"
 #include "source/filelib.h"
 #include "source/gmgate.h"
 #include "system/libhit.h"
@@ -42,24 +43,6 @@ inline void StopLattice(ccLattice* l)
 }
 
 // First five floats: WORLD_MAN::SetCharPosition's in/out record
-
-ccSpcChar* ccFellow01Start(int a, int b);
-ccSpcChar* ccFellow02Start(int a, int b);
-ccSpcChar* ccFellow03Start(int a, int b);
-ccSpcChar* ccFellow04Start(int a, int b);
-ccSpcChar* ccFellow05Start(int a, int b);
-ccSpcChar* ccFellow06Start(int a, int b);
-ccSpcChar* ccFellow07Start(int a, int b);
-ccSpcChar* ccFellow08Start(int a, int b);
-ccSpcChar* ccFellow09Start(int a, int b);
-ccSpcChar* ccFellow10Start(int a, int b);
-ccSpcChar* ccFellow11Start(int a, int b);
-ccSpcChar* ccFellow12Start(int a, int b);
-ccSpcChar* ccFellow13Start(int a, int b);
-ccSpcChar* ccFellow14Start(int a, int b);
-ccSpcChar* ccFellow15Start(int a, int b);
-ccSpcChar* ccFellow16Start(int a, int b);
-ccSpcChar* ccFellow17Start(int a, int b);
 
 int ccAISysMsgSendP(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time, int p,
                     void* data);

@@ -6,6 +6,7 @@
 #include "source/dtmenu.h"
 #include "source/effect.h"
 #include "source/particle.h"
+#include "source/demo.h"
 
 // Not gp-relative in retail
 int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 1;
@@ -42,9 +43,6 @@ int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 
 
 // The LCF's table: main's address, then the overlays'
 extern void* _overlay_group_addresses[];
-
-void ccThDemo(void* data); // demo
-void ccAddRequestFileListDemo(); // demo
 
 unsigned char ResetOpFlg;
 void* overlay_loadaddr_1 = _overlay_group_addresses[1];

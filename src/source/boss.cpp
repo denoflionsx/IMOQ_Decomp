@@ -40,17 +40,6 @@ class ccBossEffCinemaFade;
 
 #include "source/skillparam.h"
 
-void ccThBoss01(ccTscb* tscb);
-void ccThBoss03(ccTscb* tscb);
-void ccThBoss04(ccTscb* tscb);
-void ccThBoss05(ccTscb* tscb);
-void ccThBoss06(ccTscb* tscb);
-void ccThBoss07(ccTscb* tscb);
-void ccThBoss08(ccTscb* tscb);
-void ccThKyvia01(ccTscb* tscb);
-void ccThKyvia02(ccTscb* tscb);
-void ccThKyvia03(ccTscb* tscb);
-void ccThKyvia04(ccTscb* tscb);
 static void bossAffectFunc(ccChar* ch);
 
 static const float sAreaSize = 3000.0f;

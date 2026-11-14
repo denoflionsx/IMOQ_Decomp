@@ -1,5 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\main.cpp"
 #include "system/sysmem.h"
+#include "system/syspad.h"
 #include "system/system.h"
 #include "system/thread.h"
 #include "source/mcard.h"
@@ -7,8 +8,6 @@
 #include "source/sndSYS.h"
 #include "system/cdvd.h"
 #include "mwUtils_PS2.h"
-
-void ccPadThread(ccTscb* tscb);
 
 int main()
 {
