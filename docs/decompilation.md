@@ -483,8 +483,9 @@ as roots, and 3.0b38/3.0b52 reject the assembly objects' symbol sizes. Link copi
 omit unused functions, their private literals and catalogs, debug sections, and
 unselected `.ctor` entries. Explicit `.ctor` ownership retains the compiler's
 initializer pointers and their relocations; GCMN selects its three entries in
-retail order. Main's static initializer table, the exception table, and
-`linker_data` remain assembly. The LCF aligns `__static_init` to the table's 16 bytes:
+retail order. The LCF writes `_overlay_group_addresses` after the empty exception
+table and places `errno`, a common symbol that `sdk/libc/errno.c` defines, after the
+last `.bss`; main ends on the 0x80 segment alignment. The LCF aligns `__static_init` to the table's 16 bytes:
 effect's compiled `.init` ends eight bytes short of it.
 
 `-mno-branch-relocs` avoids MWLD 2.4's one-instruction error on GNU `R_MIPS_PC16`
@@ -1640,8 +1641,8 @@ This does not establish runtime correctness.
 
 The LCF places every overlay with `ORIGIN = AFTER(main)` and the heap after all
 five images, which reproduces retail's empty `heap` section; `_end` belongs to it.
-`linker_data` is retail's `_overlay_group_addresses`: its second word, the overlay
-load address that `mother` reads, is bound to `_gcmn_segment_start`.
+The LCF writes retail's `_overlay_group_addresses` itself: main's address, then the
+overlays' (`_gcmn_segment_start`), which `mother` reads; `__data_end` follows it.
 
 Main is split without the overlays' symbols, so its assembly-owned vtables and
 small data for overlay units would hold overlay addresses as numbers.
@@ -1660,10 +1661,10 @@ Remaining work:
   with the microprogram, which is linked as data.
 
 MWLD 2.4 is not established as the original linker version. `_gp`, overlay headers,
-initializer table starts, and the empty exception table are layout-derived. The
-main initializer table and `linker_data` remain assembly. GCMN's table uses
-compiler-owned `.ctor` entries, with its start and end derived from the first
-and last selected entries; layout padding supplies the trailing zero words.
+initializer table starts, the empty exception table and the overlay address table are
+layout-derived. The initializer tables use compiler-owned `.ctor` entries, with each
+table's start and end derived from the first and last selected entries; layout padding
+supplies the trailing zero words.
 Keep unknown references fatal and check every image byte.
 
 The six `sdk/libkernl/_sceSDC` cache functions use EE GCC 2.9. Small inline wrappers

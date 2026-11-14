@@ -31,8 +31,8 @@ int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 
 #include "system/system.h"
 #include "system/thread.h"
 
-// Overlay load addresses follow the exception table
-extern void* __overlay_info[];
+// The LCF's table: main's address, then the overlays'
+extern void* _overlay_group_addresses[];
 
 void ccThToppage(void* data); // toppage
 void ccThDemo(void* data); // demo
@@ -54,9 +54,9 @@ void ccGetStartPositions(int a, int b, int c); // gcmn
 void rebootSpcManager(); // gcmn
 
 unsigned char ResetOpFlg;
-void* overlay_loadaddr_1 = __overlay_info[1];
-void* overlay_loadaddr_2 = __overlay_info[2];
-void* overlay_tbl[2] = { __overlay_info[1], __overlay_info[2] };
+void* overlay_loadaddr_1 = _overlay_group_addresses[1];
+void* overlay_loadaddr_2 = _overlay_group_addresses[2];
+void* overlay_tbl[2] = { _overlay_group_addresses[1], _overlay_group_addresses[2] };
 ccGame* game;
 
 static void ccThMotherDelete(void* data);

@@ -484,12 +484,20 @@ def target_layout(target, basename, entries, linked):
             # The initializer table is 16-byte aligned.
             body += [f'_{target}_init_start = .;'] if overlay else ['. = ALIGN(0x10);', '__static_init = .;']
         if target == 'main' and entry.section_order_type == '.sdata' and '.sdata' not in boundaries:
-            # Small data starts 16-aligned, 0x8000 below GP, after the empty exception table.
+            # Small data starts 16-aligned, 0x8000 below GP, after the empty exception table and the
+            # address of each overlay group: main's, then the one the overlays share.
             boundaries.add('.sdata')
-            body += ['. = ALIGN(0x10);', '_gp = . + 0x8000;', '__exception_table_start__ = .;', '__overlay_info = .;']
+            group = next(name for name in TARGETS if name != 'main')
+            body += ['. = ALIGN(0x10);', '_gp = . + 0x8000;', '__exception_table_start__ = .;', '__exception_table_end__ = .;',
+                     '_overlay_group_addresses = .;', 'WRITEW ADDR(.main);',
+                     # MWLD needs the declaration before WRITEW; the overlay's section sets the value.
+                     f'_{group}_segment_start = 0;', f'WRITEW _{group}_segment_start;', '__data_end = .;', '. = ALIGN(0x10);']
         body.extend(f'{flat_name(obj)} ({section})' for section in selector.split())
         if ctor_entries and entry is ctor_entries[-1]:
             body.append(f'_{target}_static_init_end = .;' if overlay else '__static_init_end = .;')
+    if not overlay:
+        # The segment alignment, which the overlays' load address follows.
+        body.append('. = ALIGN(0x80);')
     if overlay:
         for name in starts:
             if name not in boundaries:

@@ -723,7 +723,7 @@ segments:
   - {start: auto, type: o, name: src/source/spc.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x277a70, type: data, name: source/DataControl.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/DataControl.cpp, section: .vtables, linker_section_order: .vtables}
-  - [0x277af0, sdata, linker_data]
+  - {start: 0x277af0, type: sdata, name: linker_data, linker_entry: false}
   - [0x277b00, .sdata, system/system]
   - [0x277b18, .sdata, system/libcc3d]
   - [0x277b20, .sdata, system/ungzip]
@@ -1043,5 +1043,6 @@ segments:
   - {start: 0x278880, type: .bss, vram: 0x388060, name: source/particle}
   - {start: 0x278880, type: .bss, vram: 0x3e4a60, name: source/effect}
   - {start: 0x278880, type: .bss, vram: 0x3ff400, name: source/calc}
-  - {start: 0x278880, type: bss, vram: 0x400780, name: common}
+  - {start: 0x278880, type: o, vram: 0x400780, name: src/sdk/libc/errno.c, section: COMMON, linker_section_order: .bss}
+  - {start: 0x278880, type: bss, vram: 0x400780, name: common, linker_entry: false}
 - [0x278880]
