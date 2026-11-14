@@ -660,7 +660,8 @@ segments:
   - {start: auto, type: o, name: src/source/gmsymbol.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x276460, type: data, name: source/boss.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/boss.cpp, section: .vtables, linker_section_order: .vtables}
-  - {start: 0x276510, type: data, name: source/bosseff.vt, linker_section_order: .vtables}
+  - {start: 0x276510, type: data, name: source/bosseff.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/bosseff.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x2767a0, type: data, name: source/boss01.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/boss01.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x276840, type: data, name: source/boss02.vt, linker_section_order: .vtables, linker_entry: false}

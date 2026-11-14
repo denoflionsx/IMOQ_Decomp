@@ -1015,7 +1015,6 @@ public:
     /* 0x48 */ int m_count;
 
     ccBossEffDrain(float* pos);
-    virtual ~ccBossEffDrain();
     virtual void Draw();
 }; /* size 0x50 */
 typedef char check_size_ccBossEffDrain[sizeof(ccBossEffDrain) == 0x50 ? 1 : -1];
@@ -1023,7 +1022,6 @@ typedef char check_size_ccBossEffDrain[sizeof(ccBossEffDrain) == 0x50 ? 1 : -1];
 class ccBossEffEruption : public ccIBossEff {
 public:
     ccBossEffEruption(float* pos, short tex);
-    virtual ~ccBossEffEruption();
     virtual void Draw()
     {
     }
@@ -1143,7 +1141,6 @@ public:
     /* 0x1C4C */ int m_fallSEOne;
 
     ccBossEffSpikeRain(ccChar* ch, ccChar* master, void (*funcCB)(ccChar*, float*, int));
-    virtual ~ccBossEffSpikeRain();
     virtual void Draw();
 }; /* size 0x1C50 */
 typedef char check_size_ccBossEffSpikeRain[sizeof(ccBossEffSpikeRain) == 0x1C50 ? 1 : -1];

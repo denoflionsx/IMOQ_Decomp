@@ -1516,7 +1516,20 @@ A class that one unit uses can still belong to a header: the records place the e
 so `bosseff.h` holds every boss-effect class. Declarations added to a shared header leave
 the other units' code alone; inline function bodies do not, because later bodies' float
 constants read what they leave behind. Constructors that only `bosseff.cpp` calls are
-therefore `inline X::X()` definitions in that file.
+ordinary definitions next to their classes' other members.
+
+A string literal is emitted once per unit, where the first function that uses it is
+compiled, even when the link drops that function; a string stored in a local that is
+never read is emitted too. So a string that sits ahead of its first linked user marks a
+function that retail compiled there. In `bosseff` eight constructors are such functions
+(`ANM_xx11wave`, used by `ccBossEffWave`'s, sits between `ccBossEffRefrectionLaser`'s
+strings and `ccBossEffEnergyGrow2`'s): the `Create` functions at the end of the file
+inline them, and the link dropped the copies. Three more first users belong to classes
+that only retail's records still hold. The records of `bosseff.cpp` name fifteen types
+that no linked code uses (`ccBossEffThunder` with an effect object, `ccBossEffNeedleShot`
+with an object per needle, `ccBossEffSample`, `ccBossEffMeteo`, `ccBossEffPhotonShot`,
+...); their functions are gone, and three labelled stand-ins keep the names they used
+first in place.
 
 Statements at the top of a constructor, or inside a block, that repeat a class's
 constructor are that constructor inlined: nine for `ENTRYAFTERIMAGE_T`, twenty-one for
@@ -3851,10 +3864,11 @@ no record for an implicit destructor. These rules place the remaining vtables:
   `inline` definitions in `effect2.cpp`, the file retail's records name for them.
 - `entctrl`: `ccEntryObj::main` is inline and follows `deleteEnemy`, so the first function
   that calls it stood there: `ccEntryCtrl::routineEnemy`, which `ccThEntryCtrl` inlines.
-- `bosseff` (still assembly): retail's layout implies that `ccBossEffDrain`, `ccBossEffSpikeRain` and
-  `ccBossEffEruption` have implicit destructors and that `ccBossEffEruption::Draw` is inline. Retail emits the
-  key-less `ccBossEffEruption` vtable between those of the stripped `ccBossEffSample` and
-  `ccBossEffThunder`, so its first use was in code the linker stripped; nothing linked reproduces that order.
+- `bosseff`: `ccBossEffDrain`, `ccBossEffSpikeRain` and `ccBossEffEruption` have implicit destructors, which
+  the compiler writes at the end of the unit, so `Draw` is the key function of the first two and their vtables
+  sit with their classes. `ccBossEffEruption::Draw` is inline: that class has no key function, and its vtable
+  is emitted where it is first used, by its constructor, which retail compiled ahead of `ccEffSamonRing` and
+  the link dropped.
 - `libcc3d`: its seven vtables follow the order of `CheckRange` and `Modify` in libcc3d's
   text and link from C++. The six destructors after shadow's text, the end of the unit,
   have no DWARF record.
