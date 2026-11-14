@@ -1,11 +1,9 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\system.cpp"
 #pragma stale_helper_args(a0, a1)
 
-// Header inlines keep -O2; combined definitions use level 4
-#pragma sym off
 #include "system/libcc3d.h"
 #include "system/sysdl.h"
-#pragma sym on
+
 #pragma optimization_level 4
 #include "system/sysmem.cpp"
 #include "system/sysdebug.cpp"

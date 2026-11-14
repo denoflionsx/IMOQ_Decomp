@@ -29,6 +29,8 @@
 #include "source/effect2.h"
 #include "source/bosseff.h"
 
+extern const ulong alphaBlendTbl[];
+
 inline void ccCoord::SetMatrix_Pos(float* pos)
 {
     sceVu0UnitMatrix(matrix);

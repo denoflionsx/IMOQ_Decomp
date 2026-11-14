@@ -105,7 +105,7 @@ public:
 }; /* size 0x330 */
 typedef char check_size_ccPGuso[sizeof(ccPGuso) == 0x330 ? 1 : -1];
 
-extern FOOD_PARAM foodTbl[16];
+extern FOOD_PARAM foodTbl[];
 
 void ccRegisterInu();
 void ccSetChibiGuso();

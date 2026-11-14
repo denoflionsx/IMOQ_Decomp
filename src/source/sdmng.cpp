@@ -27,7 +27,7 @@ extern ccEvMsgData** spcMsgTbl[];
 static char ccsNameList[18][32];
 static char spcNameList[17][24];
 
-extern char* timeIdolRankDefStr[10];
+extern char* timeIdolRankDefStr[];
 extern ccItemList playerDefaultItemList[24];
 extern ccItemList playerDefaultImportantItemList[24];
 extern ccItemList spcDefaultItemList[18][10];

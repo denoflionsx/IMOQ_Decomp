@@ -78,7 +78,7 @@ char* ccGetItemComment(int category, int id);
 int ccGetItemTradeRate(short* tbl, int category, int id);
 int ccGetItemEditCode(int code);
 
-extern short f_limitTbl[20];
+extern short f_limitTbl[];
 
 void ccAddSkill(short*, int);
 int ccCheckSkillCount(ccEquipment*, int, ccSpcParam*);

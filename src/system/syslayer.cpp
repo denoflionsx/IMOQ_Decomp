@@ -8,6 +8,8 @@
 #include "stdlib.h"
 #include "source/menuwin.h"
 
+extern const ulong alphaBlendTbl[9];
+
 inline int Ftoi0(float f)
 {
     int i;

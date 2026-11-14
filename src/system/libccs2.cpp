@@ -18,6 +18,8 @@
 #include "system/system.h"
 #include "system/syspcm.h"
 
+extern const ulong alphaBlendTbl[];
+
 #pragma optimization_level 4
 
 class CCSTRM_PCM {

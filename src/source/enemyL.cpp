@@ -14,6 +14,8 @@
 #include "system/system.h"
 #include "source/common.h"
 
+extern const ulong alphaBlendTbl[];
+
 class ccEnemyL : public ccEnemy {
 public:
     /* 0x340 */ ccEnemyWeaponCtrl* wc;

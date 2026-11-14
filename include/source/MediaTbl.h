@@ -9,6 +9,6 @@ public:
     /* 0x8 */ int StrNum; // -1 ends the list
 }; /* size 0xc */
 
-extern StrData Stream[90];
+extern StrData Stream[];
 
 #endif

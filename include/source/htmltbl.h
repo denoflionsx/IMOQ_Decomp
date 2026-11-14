@@ -15,6 +15,6 @@ public:
     /* 0x18 */ int hight;
 }; /* size 0x1c */
 
-extern HtmlData HtmlTbl[70];
+extern HtmlData HtmlTbl[];
 
 #endif

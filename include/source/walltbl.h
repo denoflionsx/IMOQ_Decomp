@@ -18,6 +18,6 @@ extern int ORIGINAL_WALL_1;
 extern int ORIGINAL_WALL_2;
 extern int ORIGINAL_WALL_3;
 extern int MAX_WALL_NUM;
-extern WallData WallTbl[53];
+extern WallData WallTbl[];
 
 #endif

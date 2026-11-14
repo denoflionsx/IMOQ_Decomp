@@ -356,7 +356,6 @@ inline ccSysMenuItemSel::ccSysMenuItemSel()
     func = 0;
 }
 
-extern const ulong alphaBlendTbl[9];
 extern ccChunkIndex nullClutIndex;
 extern ccChunkIndex nullTexIndex;
 

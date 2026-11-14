@@ -13,6 +13,6 @@ public:
 }; /* size 0x18 */
 
 extern int MAX_WAVE_NUM;
-extern WaveData Wave[52];
+extern WaveData Wave[];
 
 #endif

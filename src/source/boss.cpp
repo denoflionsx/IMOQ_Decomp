@@ -41,7 +41,7 @@ class ccBossEffCinemaFade;
 
 #include "source/skillparam.h"
 
-extern ccSkillParam BossSkillTbl[61];
+extern ccSkillParam BossSkillTbl[];
 
 // Overload missing from the shared header
 

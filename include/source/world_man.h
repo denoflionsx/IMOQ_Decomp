@@ -233,8 +233,8 @@ void ccThFieldDisp(void* data);
 void fieldSel();
 void dungeonSel();
 
-extern char* DungeonName[20];
-extern char* DungeonName2[20];
+extern char* DungeonName[];
+extern char* DungeonName2[];
 
 extern char* TownCCS[5];
 extern char* TownDCCS[5];

@@ -34,7 +34,7 @@ public:
 char* ccGateHackOutCcsName();
 
 extern ccLevelUpTbl LevelUpParamTbl[];
-extern STPOS StartPos[5];
+extern STPOS StartPos[];
 extern int gateHackingOutID;
 
 void ccSpcConditionEffectOFF();
