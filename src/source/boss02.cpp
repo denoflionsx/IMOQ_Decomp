@@ -1867,6 +1867,26 @@ void ccBoss02::CharALLHold()
     }
 }
 
+void ccBoss02::CharRangeHold()
+{
+    int i;
+    int range;
+
+    range = SkAtk->targetRange;
+    for (i = 0; i < 3; i++) {
+        ccChar* ch = ccPartyManager.memberChar[i];
+
+        if (ccCheckTarget(ch)) {
+            sceVu0FVECTOR ppos;
+
+            sceVu0CopyVector(ppos, ch->pos);
+            if (!(range < ccGetDist(pos, ppos))) {
+                ch->EntryAffect(this, 5, -1, 0, 0);
+            }
+        }
+    }
+}
+
 void ccBoss02::LockTarget()
 {
     LockTargetFlg = 0;
@@ -2113,21 +2133,7 @@ void ccBoss02::AllAttack()
         }
         break;
     case 2: {
-        int range = SkAtk->targetRange;
-
-        for (int i = 0; i < 3; i++) {
-            ccChar* ch = ccPartyManager.memberChar[i];
-
-            if (ccCheckTarget(ch)) {
-                sceVu0FVECTOR ppos;
-
-                sceVu0CopyVector(ppos, ch->pos);
-                if (!(range < ccGetDist(pos, ppos))) {
-                    ch->EntryAffect(this, 5, -1, 0, 0);
-                }
-            }
-        }
-
+        CharRangeHold();
         actCount++;
         if (actCount < 51) {
             bossCam->QuakeCam(QuakeVector);

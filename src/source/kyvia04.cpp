@@ -1174,6 +1174,8 @@ void ccBossKyvia04::SwitchDeadCheck()
 // Next core at each core point; final form after the last floor
 void ccBossKyvia04::CheckDiscMove()
 {
+    int flg;
+
     ((ccChar*)plw.pw)->GetPos(DiscPos);
     if (StFlg == 1) {
         if (CheckCorePoint() == 1) {
@@ -1204,7 +1206,8 @@ void ccBossKyvia04::CheckDiscMove()
                 SwitchGateOFF(DiscLV);
             }
 
-            if (KyviaScene()) {
+            flg = KyviaScene();
+            if (flg) {
                 StFlg = 0;
                 WaitDiscCount = 0;
                 FightFlg = 1;

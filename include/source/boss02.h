@@ -118,6 +118,7 @@ public:
     void ParticularCount();
     void SetCameraEyes();
     void CharALLHold();
+    void CharRangeHold();
     void LockTarget();
     void UnLockTarget();
     void DmgCheckCount();
