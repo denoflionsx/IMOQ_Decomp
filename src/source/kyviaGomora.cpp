@@ -818,8 +818,8 @@ void kyviaGomora::Move()
     float hitVec[4];
 
     ccTransPosW2P(posP, pos);
-    spd = moveSpd;
-    if (0.0f != spd) {
+    if (moveSpd != 0.0f) {
+        spd = moveSpd;
         posP[0] += spd * sinf(moveDirc);
         posP[1] -= spd * cosf(moveDirc);
     }

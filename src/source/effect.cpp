@@ -4015,6 +4015,7 @@ ccEffect* effSmokeRock(float* p, float* r, float v, int, int n, int c)
     int i;
     int ts;
     int tf;
+    float x;
 
     for (i = 0; i < n; i++) {
         rn = rand() >> 3;
@@ -4033,7 +4034,8 @@ ccEffect* effSmokeRock(float* p, float* r, float v, int, int n, int c)
         if (eff) {
             eff->lifeTime = 90;
             sceVu0CopyVector(eff->pos, p);
-            sceVu0ScaleVector(eff->speed, a, v * ((100.0f - (rn >> 8) % 50) / 100.0f));
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            sceVu0ScaleVector(eff->speed, a, v * x);
             eff->velocity = v;
             eff->rotSpeed[0] = (rn >> 4) & 0xF000;
             eff->rotSpeed[2] = (rn >> 8) & 0xF000;
@@ -4289,6 +4291,7 @@ ccEffect* effIceRock(float* p, float* r, float v, float s, int n)
     float m[4][4];
     int rn;
     int i;
+    float x;
 
     scale[0] = scale[1] = scale[2] = s;
     scale[3] = 1.0f;
@@ -4310,7 +4313,8 @@ ccEffect* effIceRock(float* p, float* r, float v, float s, int n)
             eff->lifeTime = 90;
             sceVu0CopyVector(eff->pos, p);
             sceVu0CopyVector(eff->scale, scale);
-            sceVu0ScaleVector(eff->speed, a, v * ((100.0f - (rn >> 8) % 50) / 100.0f));
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            sceVu0ScaleVector(eff->speed, a, v * x);
             eff->speed[2] *= 0.6f;
             eff->velocity = v;
             eff->rotSpeed[0] = (rn >> 4) & 0xF00;
@@ -4978,7 +4982,8 @@ ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, 
                 static_cast<ccEff*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(p3));
             }
 
-            sceVu0ScaleVector(eff->speed, a, v * ((100.0f - (rn >> 8) % 50) / 100.0f));
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            sceVu0ScaleVector(eff->speed, a, v * x);
             eff->velocity = v;
             eff->rotSpeed[0] = (rn >> 4) & 0x3C0;
             eff->rotSpeed[2] = (rn >> 8) & 0x3C0;
@@ -5012,6 +5017,7 @@ ccEffect* effUpheavalFlash(float* p, sceVu0FVECTOR r, float v, int n, int atr)
     float m[4][4];
     int rn;
     int i;
+    float x;
     int p1;
     int p2 = -1;
     int p3 = -1;
@@ -5059,7 +5065,8 @@ ccEffect* effUpheavalFlash(float* p, sceVu0FVECTOR r, float v, int n, int atr)
                 static_cast<ccEff*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(p3));
             }
 
-            sceVu0ScaleVector(eff->speed, a, v * ((100.0f - (rn >> 8) % 50) / 100.0f));
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            sceVu0ScaleVector(eff->speed, a, v * x);
             eff->velocity = v;
             eff->rotSpeed[0] = (rn >> 4) & 0x3C0;
             eff->rotSpeed[2] = (rn >> 8) & 0x3C0;
@@ -5268,6 +5275,7 @@ ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr)
     int rn;
     int i;
     int t;
+    float x;
     int p1;
     int p2;
     ccEff* tex;
@@ -5326,7 +5334,8 @@ ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr)
                 static_cast<ccEff*>(eff->effPtr)->patNum = p2;
             }
 
-            sceVu0ScaleVector(eff->speed, a, v * ((100.0f - (rn >> 8) % 50) / 100.0f));
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            sceVu0ScaleVector(eff->speed, a, v * x);
             eff->velocity = v;
             eff->rotSpeed[0] = (rn >> 4) & 0x3C0;
             eff->rotSpeed[2] = (rn >> 8) & 0x3C0;
@@ -6143,6 +6152,7 @@ ccEffect* effDarkSmoke(float* p, float* r, float v, int n)
     float m[4][4];
     int rn;
     int i;
+    float x;
 
     for (i = 0; i < n; i++) {
         rn = rand() >> 3;
@@ -6161,7 +6171,8 @@ ccEffect* effDarkSmoke(float* p, float* r, float v, int n)
         if (eff) {
             eff->lifeTime = 60;
             sceVu0CopyVector(eff->pos, p);
-            sceVu0ScaleVector(eff->speed, a, v * ((100.0f - (rn >> 8) % 50) / 100.0f));
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            sceVu0ScaleVector(eff->speed, a, v * x);
             eff->velocity = v;
             eff->rotSpeed[0] = (rn >> 4) & 0xF000;
             eff->rotSpeed[2] = (rn >> 8) & 0xF000;
