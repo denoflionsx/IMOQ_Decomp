@@ -12,6 +12,7 @@
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
+#include "source/vector.h"
 
 class ccEnemyG : public ccEnemy {
 public:
@@ -181,7 +182,7 @@ ccEnemyG::ccEnemyG(ccEntry* ent)
     goldParam[0] = goldParam[1] = goldParam[2] = goldParam[3] = 0;
     goldDirc = goldRotate = goldSpeed = goldAccel = 0.0f;
     goldEscCnt = 0;
-    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(goldEscPos));
+    ZERO_VECTOR(goldEscPos);
     switch (eneId) {
     case 129:
         eneType = 0;

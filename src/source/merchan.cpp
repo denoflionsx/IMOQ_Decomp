@@ -16,6 +16,7 @@
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/syshelper.h"
+#include "source/vector.h"
 
 static char* merchan1AnmTbl[3] = { "ANM_ctr1nut0", "ANM_ctr1act0", "ANM_ctr1act2" };
 static char* merchan2AnmTbl[3] = { "ANM_ctr2nut0", "ANM_ctr2act0", "ANM_ctr2act2" };
@@ -484,7 +485,7 @@ int ccMerchan::sysopeAct()
             anm->frameSpd = 0x180;
             ccSeOn(0xD9);
             attr = 4;
-            __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(offs));
+            ZERO_VECTOR(offs);
             effSkillExecForceRing(this, attr, 1);
             effSkillExecForceRing2(this, attr, 1);
             effSkillTornadeRings(this, attr, 3);

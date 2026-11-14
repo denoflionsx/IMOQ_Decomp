@@ -16,6 +16,7 @@
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/syshelper.h"
+#include "source/vector.h"
 
 class ccDog : public ccGimmick {
 public:
@@ -429,7 +430,7 @@ void ccDog::effect()
         op = (ccObj*)clump->GetObjAdrsF("OBJ_t0 fl leg2", 0, 0);
         sceVu0CopyVector(p, pos);
         p[3] = 1.0f;
-        __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(s));
+        ZERO_VECTOR(s);
         s[1] = 0.1f * (0.075f * (-1.0f * speed) * (10 - rand() % 5));
         sceVu0ApplyMatrix(s, m, s);
         effSmoke(p, s, 3.0f, 10, c, 0x200, 0x20);

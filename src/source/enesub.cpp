@@ -21,8 +21,7 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 #include "source/skill.h"
-
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
+#include "source/vector.h"
 
 class ccDummyPosRotChunk;
 

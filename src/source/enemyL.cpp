@@ -13,6 +13,7 @@
 #include "system/sysmem.h"
 #include "system/system.h"
 #include "source/common.h"
+#include "source/vector.h"
 
 extern const ulong alphaBlendTbl[];
 
@@ -1129,7 +1130,7 @@ void ccEnemyL::setLight()
         sceVu0CopyVector(lvec, dirc);
         sceVu0UnitMatrix(lmat);
         sceVu0RotMatrix(lmat, lmat, lvec);
-        __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(lvec));
+        ZERO_VECTOR(lvec);
         switch (i) {
         case 0:
             lvec[0] = 180.0f;

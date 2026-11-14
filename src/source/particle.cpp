@@ -942,10 +942,10 @@ ccParticleGenerator::ccParticleGenerator(ccParticleGeneratorParam* p, ccParticle
     layer = 0;
     pStopFlag = 0;
     __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(rot) : "memory");
-    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(pos));
-    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(pos2));
-    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(offset));
-    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(offset2));
+    ZERO_VECTOR(pos);
+    ZERO_VECTOR(pos2);
+    ZERO_VECTOR(offset);
+    ZERO_VECTOR(offset2);
     killFlag = 0;
     endFlag = 0;
     sn = generatorSerialNum++;

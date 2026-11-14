@@ -26,8 +26,8 @@
 #include "system/libhit.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "source/vector.h"
 
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 #define PI 3.1415927f
 
 class ccPucciguso : public ccChar {

@@ -6,6 +6,7 @@
 #include "source/world_man.h"
 #include "system/libhit.h"
 #include "system/system.h"
+#include "source/vector.h"
 
 void initHitCheck()
 {
@@ -60,7 +61,7 @@ float ccLandHitCheck(float* pos, unsigned int mask)
                 }
 
                 sceVu0CopyVector(hitResultNearest.cp, sp->mesh);
-                __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(hitResultNearest.nv));
+                ZERO_VECTOR(hitResultNearest.nv);
                 hitResultNearest.nv[2] = 1.0f;
                 hitResultNearest.dist = 0.0f;
                 hitResultNearest.model = 0;

@@ -258,7 +258,7 @@ void ccDamUprStr::CtrlAll()
             }
 
             f = 0;
-            __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(vec2));
+            ZERO_VECTOR(vec2);
             vec2[2] = 160.0f;
             tpc = ccCalcTagPosChar(damupr->ch, ivec, vec2, 1);
             if (tpc == 1) {

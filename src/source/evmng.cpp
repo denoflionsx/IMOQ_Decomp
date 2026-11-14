@@ -49,8 +49,6 @@
 #include "source/boss.h"
 #include "source/evmng.h"
 
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
-
 #ifdef __MWERKS__
 typedef char check_size_ccRtownPC[sizeof(ccRtownPC) == 0x2f0 ? 1 : -1];
 #endif

@@ -9,6 +9,7 @@
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
+#include "source/vector.h"
 
 class ccGimIdol : public ccGimmick {
 public:
@@ -125,7 +126,7 @@ inline void IdolDust(ccGimIdol* g, float scale, float radius)
 {
     float p[4];
 
-    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(p));
+    ZERO_VECTOR(p);
     p[1] = 800.0f;
     p[2] = -530.0f;
     ccEnemyEffDustRing(g, p, scale, radius, 8, 0x1E, 0x84);

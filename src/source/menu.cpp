@@ -3998,7 +3998,7 @@ void ccMenuCtrl::SetFountainCamera()
 
     sceVu0CopyVector(s->pos, plw.pw->pos);
     s->pos[2] += 100.0f;
-    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(s->d));
+    ZERO_VECTOR(s->d);
     s->d[0] = 240.0f;
     dirc = atan2f(s->pos[1] - s->view[1], s->pos[0] - s->view[0]) - 0.20943952f;
     if (dirc < -3.1415927f) {

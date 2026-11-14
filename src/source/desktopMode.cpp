@@ -23,6 +23,7 @@
 #include "source/menuwin.h"
 #include "source/wavetbl.h"
 #include "system/fade.h"
+#include "source/vector.h"
 
 Desktop_control::Desktop_control()
 {
@@ -45,8 +46,8 @@ Desktop_control::Desktop_control()
     IconY = 0;
     fl = 0;
     TmpCou = 126;
-    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(IconPos[0]));
-    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(IconPos[1]));
+    ZERO_VECTOR(IconPos[0]);
+    ZERO_VECTOR(IconPos[1]);
 }
 
 Desktop_control::~Desktop_control()
@@ -513,7 +514,7 @@ void Desktop_control::NewIconDraw()
     int tc0;
     int tc1;
 
-    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(IconRot));
+    ZERO_VECTOR(IconRot);
     sceVu0UnitMatrix(IconMat);
     tp2 = 40;
     Tmpcolor = 0;

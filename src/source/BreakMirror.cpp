@@ -10,6 +10,7 @@
 #include "source/bosscam.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
+#include "source/vector.h"
 
 // Unused; retail's link dropped them
 ccParticleGeneratorParam MirrorGenerator;
@@ -106,8 +107,8 @@ void BreakMirror::SetData()
 
     SetPointFlg = 1;
     for (i = 0; i < 60; i++) {
-        __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(m_pos[i]));
-        __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(m_rot[i]));
+        ZERO_VECTOR(m_pos[i]);
+        ZERO_VECTOR(m_rot[i]);
     }
 
     for (i = 0; i < 60; i++) {
@@ -153,8 +154,8 @@ void BreakMirror::Mbreak()
     sceVu0FMATRIX Mat;
 
     sceVu0UnitMatrix(Mat);
-    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(pos));
-    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(tes));
+    ZERO_VECTOR(pos);
+    ZERO_VECTOR(tes);
     unsigned char Flg[60] = { 0 };
     unsigned char check;
     int i;
@@ -166,7 +167,7 @@ void BreakMirror::Mbreak()
     }
 
     for (i = 0; i < 60; i++) {
-        __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(m_pos[i]));
+        ZERO_VECTOR(m_pos[i]);
         VX[i] = VX[i] + AX * dt;
         VZ[i] = VZ[i] + AZ * dt;
         X[i] += VX[i] * dt;

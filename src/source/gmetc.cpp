@@ -18,8 +18,7 @@
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/system.h"
-
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
+#include "source/vector.h"
 
 class ccGimRadiator : public ccPrimRadiate {
 public:

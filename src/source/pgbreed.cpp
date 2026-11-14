@@ -23,8 +23,7 @@
 #include "system/libccs2.h"
 #include "system/font.h"
 #include "system/syshelper.h"
-
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
+#include "source/vector.h"
 
 static void ccDestPGuso(ccEntryObj* obj);
 static void dogAction(ccChar* p);

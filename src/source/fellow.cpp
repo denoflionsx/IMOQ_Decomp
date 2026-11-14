@@ -24,6 +24,7 @@
 #include "source/skill.h"
 #include "source/sndlib.h"
 #include "source/personal.h"
+#include "source/vector.h"
 
 class ccItemParam;
 
@@ -42,8 +43,6 @@ inline void CopyVec(float* d, float* s)
 {
     sceVu0CopyVector(d, s);
 }
-
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 class ccEffect;
 int ccAISysMsgSendP(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time, int p,

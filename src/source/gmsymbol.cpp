@@ -13,6 +13,7 @@
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/system.h"
+#include "source/vector.h"
 
 class ccEffChunk;
 
@@ -342,13 +343,13 @@ void ccGimSymbol::setFire(int ftype, int fnum)
                 fr->radCnt = 0.0f;
                 fr->anmFlag = 0;
                 fr->effAnmPat = 0;
-                __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(fr->eff->pos));
+                ZERO_VECTOR(fr->eff->pos);
                 fr->eff->color = 0;
                 fr->status = ftype;
                 sceVu0CopyVector(lpos, effPos);
                 sceVu0UnitMatrix(lmat);
                 sceVu0RotMatrixZ(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
-                __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(lvec));
+                ZERO_VECTOR(lvec);
                 lvec[0] += ccRandF(10.0f);
                 sceVu0ApplyMatrix(lvec, lmat, lvec);
                 sceVu0AddVector(lpos, lpos, lvec);
@@ -380,14 +381,14 @@ void ccGimSymbol::invokeEff()
     sceVu0RotMatrixX(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
     sceVu0RotMatrixY(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
     sceVu0RotMatrixZ(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
-    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(expSpd));
+    ZERO_VECTOR(expSpd);
     expSpd[0] = 10.0f;
     sceVu0ApplyMatrix(expSpd, lmat, expSpd);
     sceVu0CopyVector(expPos, effPos);
     expPos[0] += expSpd[0];
     expPos[1] += expSpd[1];
     expPos[2] += expSpd[2];
-    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(expSpd));
+    ZERO_VECTOR(expSpd);
     expSpd[0] = 1.0f;
     sceVu0ApplyMatrix(expSpd, lmat, expSpd);
     expSpd[2] += 2.0f;
@@ -539,14 +540,14 @@ unsigned char ccGimSymbol::objMain()
         sceVu0RotMatrixX(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
         sceVu0RotMatrixY(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
         sceVu0RotMatrixZ(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
-        __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(expSpd));
+        ZERO_VECTOR(expSpd);
         expSpd[0] = 10.0f;
         sceVu0ApplyMatrix(expSpd, lmat, expSpd);
         sceVu0CopyVector(expPos, effPos);
         expPos[0] += expSpd[0];
         expPos[1] += expSpd[1];
         expPos[2] += expSpd[2];
-        __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(expSpd));
+        ZERO_VECTOR(expSpd);
         expSpd[0] = 1.0f;
         sceVu0ApplyMatrix(expSpd, lmat, expSpd);
         expSpd[2] += 2.5f;

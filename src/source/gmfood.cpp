@@ -10,6 +10,7 @@
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
+#include "source/vector.h"
 
 class ccGimFood : public ccGimmick {
 public:
@@ -93,7 +94,7 @@ ccGimFood::ccGimFood(ccEntry* ent)
     initDirc = dirc[2];
     springCnt = springDec = springZoom = 0.0f;
     rollCnt = rollStab = rollDump = 0;
-    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(roll));
+    ZERO_VECTOR(roll);
     perceive = 0;
     InitBodyHit(this);
     lccsc = ent->ccsc;
