@@ -76,16 +76,6 @@ MODERN_COMPILERS = {
     '.c': 'mips-linux-gnu-gcc -std=gnu89',
     '.cpp': 'mips-linux-gnu-g++ -std=gnu++98 -fno-exceptions -fno-rtti -nostdinc++ -Wno-write-strings -Wno-multichar',
 }
-# Units a modern compiler rejects, by blocker; their edges exist, but `ninja modern` leaves them out.
-MODERN_BLOCKED = {
-    'Metrowerks inline assembly': [
-        'msl/iostream', 'mw/ExceptionHandlerTS', 'system/libcc3d', 'system/system',
-    ],
-    'GCC 2.9 `h` (HI register) constraint': [
-        'sdk/libgcc/__divdi3', 'sdk/libgcc/__moddi3', 'sdk/libgcc/__muldi3', 'sdk/libgcc/__udivdi3', 'sdk/libgcc/__umoddi3',
-    ],
-    'VU0 operands without `$` (ACC, Q, vf0, vi27)': ['sdk/libdev/sceDevVu0CheckBusy', 'sdk/libvu0/sceVu0ApplyMatrix'],
-}
 
 
 def unit_settings(table, unit, defaults=()):
@@ -437,9 +427,6 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
 def build_modern(ninja, sources):
     """Compile edges for the modern build of every linked C and C++ unit."""
     units = {str(src.relative_to('src').with_suffix('')): src for src in sources}
-    blocked = {unit for group in MODERN_BLOCKED.values() for unit in group}
-    if blocked - units.keys():
-        raise ValueError(f'MODERN_BLOCKED names unknown units: {sorted(blocked - units.keys())}')
     ninja.variable('modern_flags', MODERN_FLAGS)
     ninja.rule('modern_cc', '$compiler $modern_flags -MD -MF $out.d -c $in -o $out', description='MODERN $in', depfile='$out.d', deps='gcc')
     objects = []
@@ -449,12 +436,13 @@ def build_modern(ninja, sources):
         # The prefix header, as text, for the C++ units that MWCC compiles against it.
         prefixed = (src.suffix.lower() == '.cpp' and not unit_settings(GCC_UNITS, unit)
                     and unit_settings(MWCC_UNITS, unit, MWCC_DEFAULT)['prefix'])
+        # MSL throws and catches; MWCC accepts that with exceptions off, GCC needs them on.
+        exceptions = ' -fexceptions' if unit.startswith('msl/') else ''
         ninja.build(obj, 'modern_cc', str(src), implicit=['include/labels.inc', 'include/gte_macros.inc'],
-                    variables={'compiler': MODERN_COMPILERS[src.suffix.lower()] + (f' -include {PREFIX}' if prefixed else '')})
-        if unit not in blocked:
-            objects.append(obj)
+                    variables={'compiler': MODERN_COMPILERS[src.suffix.lower()] + exceptions + (f' -include {PREFIX}' if prefixed else '')})
+        objects.append(obj)
     ninja.build('modern', 'phony', objects)
-    print(f'Modern build: {len(objects)} of {len(units)} units in `ninja modern`.')
+    print(f'Modern build: {len(objects)} units in `ninja modern`.')
 
 
 def overlay_header(target, region):

@@ -219,10 +219,11 @@ of an `L` suffix (`(slong)1 << n`). `ARRAY_ASSIGN(dst, src)` is Metrowerks' assi
 and a `memcpy` for other compilers. A 64-bit front end, such as
 `clang --target=mips64el-unknown-elf -mabi=n64 -fsyntax-only`, reports the casts that still assume 32-bit pointers.
 
-`MODERN_BLOCKED` lists the units GCC rejects, by blocker. Their edges exist, so
-`ninja build/modern/src/system/thread.cpp.o` shows one unit's errors.
+Every unit compiles; `ninja build/modern/src/system/thread.cpp.o` builds one.
 
-Guard compiler-specific source with `#ifdef __MWERKS__` and keep the retail branch unchanged. Size assertions
+Guard compiler-specific source with `#ifdef __MWERKS__` and keep the retail branch unchanged: Metrowerks
+assembly gets a C or GCC-asm `#else`, and GCC 2's spellings (the `h` and `l` constraints, VU0's bare `ACC` and
+`Q`) sit under `__GNUC__ < 3`. Size assertions
 on classes with virtual functions or padded bases hold only for Metrowerks' object layout, so they carry that guard.
 
 ## Inspecting debug information

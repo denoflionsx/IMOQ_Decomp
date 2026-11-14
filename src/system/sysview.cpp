@@ -34,6 +34,7 @@ void ccView::GetScreenClip(int* pos)
 
 inline void ccApplyMatrixFTOI0(int* ivec, float (*m)[4], float* fvec)
 {
+#ifdef __MWERKS__
     asm {
         lqc2 vf8, 0(fvec)
         lqc2 vf4, 0x0(m)
@@ -47,6 +48,13 @@ inline void ccApplyMatrixFTOI0(int* ivec, float (*m)[4], float* fvec)
         vftoi0.xyzw vf9, vf9
         sqc2 vf9, 0(ivec)
     }
+#else
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        ivec[i] = (int)(m[0][i] * fvec[0] + m[1][i] * fvec[1] + m[2][i] * fvec[2] + m[3][i] * fvec[3]);
+    }
+#endif
 }
 
 void ccView::ApplyLayerScreenMatrix(int* ivec, float* fvec)

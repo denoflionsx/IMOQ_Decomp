@@ -810,6 +810,7 @@ void ccCoord::SetMatrix_PosRotZYX(float* pos, float* rot)
 // Rebuilds stale matrices root-down; VI1 stacks parents, VI2 marks the topmost stale
 void ccCoord::_SetLWMatrix()
 {
+#ifdef __MWERKS__
     asm {
         .set noreorder
         viaddi vi1, vi0, 1
@@ -883,6 +884,35 @@ void ccCoord::_SetLWMatrix()
         nop
         nop
     }
+#else
+    ccCoord* chain[255];
+    ccCoord* c;
+    int n;
+    int top;
+
+    // The chain to the root; top is the stale coord nearest the root, else this
+    n = 0;
+    top = 0;
+    for (c = this; c; c = c->parent) {
+        if (c->matCalcSW) {
+            top = n;
+        }
+
+        chain[n++] = c;
+    }
+
+    for (; top >= 0; top--) {
+        c = chain[top];
+        if (c->parent) {
+            sceVu0MulMatrix(c->lwMatrix, c->parent->lwMatrix, c->matrix);
+        }
+        else {
+            sceVu0CopyMatrix(c->lwMatrix, c->matrix);
+        }
+
+        c->matCalcSW = 0;
+    }
+#endif
 }
 // World transparency through the parent chain; refreshes stale links
 float ccCoord::_GetTransparency()
@@ -3769,6 +3799,7 @@ int _ccCheckBoundingBoxEx(float vec[][4], ccView* view, float localScreen[][4], 
     scissorMin = &view->bboxClipMin;
     clipMax = &view->clipMax;
     clipMin = &view->clipMin;
+#ifdef __MWERKS__
     asm {
         .set noreorder
     wait0:
@@ -3809,6 +3840,53 @@ int _ccCheckBoundingBoxEx(float vec[][4], ccView* view, float localScreen[][4], 
         vnop
         cfc2.ni res, vi1
     }
+#else
+    __asm__ volatile(
+        ".set push\n\t"
+        ".set noreorder\n"
+        "1:\n"
+        "nop\n\t"
+        "nop\n\t"
+        "nop\n\t"
+        "nop\n\t"
+        "nop\n\t"
+        "nop\n\t"
+        "bc2t 1b\n\t"
+        "nop\n\t"
+        "nop\n\t"
+        "ctc2.ni %1, $vi27\n\t"
+        "lqc2 $vf13, 0(%2)\n\t"
+        "lqc2 $vf14, 0(%3)\n\t"
+        "lqc2 $vf15, 0(%4)\n\t"
+        "lqc2 $vf16, 0(%5)\n\t"
+        "lqc2 $vf1, 0x0(%6)\n\t"
+        "lqc2 $vf2, 0x10(%6)\n\t"
+        "lqc2 $vf3, 0x20(%6)\n\t"
+        "lqc2 $vf4, 0x30(%6)\n\t"
+        "lqc2 $vf18, 0x0(%7)\n\t"
+        "lqc2 $vf19, 0x10(%7)\n\t"
+        "lqc2 $vf20, 0x20(%7)\n\t"
+        "vcallmsr $vi27\n\t"
+        "nop\n\t"
+        "nop\n\t"
+        "2:\n"
+        "nop\n\t"
+        "nop\n\t"
+        "nop\n\t"
+        "nop\n\t"
+        "nop\n\t"
+        "nop\n\t"
+        "bc2t 2b\n\t"
+        "nop\n\t"
+        "nop\n\t"
+        "vnop\n\t"
+        "cfc2.ni %0, $vi1\n\t"
+        ".set pop"
+        : "=r"(res)
+        : "r"(func), "r"(clipMin), "r"(clipMax), "r"(scissorMin), "r"(scissorMax), "r"(localScreen), "r"(vec)
+        : "memory"
+    );
+#endif
     return res;
 }
 // Steps past the tag's payload, if it has one

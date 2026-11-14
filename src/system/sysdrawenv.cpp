@@ -196,12 +196,19 @@ void ccDrawEnv::SetLightMatrix(float (*lightNormal)[4], float (*lightColor)[4], 
     s->lightNormalPtr = (float(*)[4][4])lightNormal;
     s->lightColorPtr = (float(*)[4][4])lightColor;
     sceVu0UnitMatrix(lightNormal);
+#ifdef __MWERKS__
     asm {
         sq zero, 0x00(lightColor)
         sq zero, 0x10(lightColor)
         sq zero, 0x20(lightColor)
         sq zero, 0x30(lightColor)
     }
+#else
+    *(u_long128*)lightColor[0] = 0;
+    *(u_long128*)lightColor[1] = 0;
+    *(u_long128*)lightColor[2] = 0;
+    *(u_long128*)lightColor[3] = 0;
+#endif
 
     sceVu0CopyVector(lightColor[3], this->lightColor[3]);
     s->ptbl[0].value = 0x80;

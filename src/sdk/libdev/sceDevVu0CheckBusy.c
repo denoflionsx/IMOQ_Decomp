@@ -162,7 +162,7 @@ int sceDevVu0Sync(void)
 void sceDevVu0Exec(unsigned short tpc)
 {
     WRITE_VI(27, tpc);
-    __asm__ volatile("vcallmsr vi27");
+    __asm__ volatile("vcallmsr $vi27");
 }
 
 unsigned short sceDevVu0GetTpc(void)
@@ -236,38 +236,38 @@ int sceDevVu0PutCnd(const Vu0Condition* cnd)
         return 0;
     }
 
-    __asm__ volatile("lqc2 vf0,0x0(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf1,0x10(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf2,0x20(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf3,0x30(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf4,0x40(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf5,0x50(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf6,0x60(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf7,0x70(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf8,0x80(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf9,0x90(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf10,0xA0(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf11,0xB0(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf12,0xC0(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf13,0xD0(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf14,0xE0(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf15,0xF0(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf16,0x100(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf17,0x110(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf18,0x120(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf19,0x130(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf20,0x140(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf21,0x150(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf22,0x160(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf23,0x170(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf24,0x180(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf25,0x190(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf26,0x1A0(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf27,0x1B0(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf28,0x1C0(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf29,0x1D0(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf30,0x1E0(%0)" : : "r"(vf) : "memory");
-    __asm__ volatile("lqc2 vf31,0x1F0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf0,0x0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf1,0x10(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf2,0x20(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf3,0x30(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf4,0x40(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf5,0x50(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf6,0x60(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf7,0x70(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf8,0x80(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf9,0x90(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf10,0xA0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf11,0xB0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf12,0xC0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf13,0xD0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf14,0xE0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf15,0xF0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf16,0x100(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf17,0x110(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf18,0x120(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf19,0x130(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf20,0x140(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf21,0x150(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf22,0x160(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf23,0x170(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf24,0x180(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf25,0x190(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf26,0x1A0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf27,0x1B0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf28,0x1C0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf29,0x1D0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf30,0x1E0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 $vf31,0x1F0(%0)" : : "r"(vf) : "memory");
     value = cnd->status;
     __asm__ volatile("ctc2 %0,$16" : : "r"(value));
     value = cnd->mac;

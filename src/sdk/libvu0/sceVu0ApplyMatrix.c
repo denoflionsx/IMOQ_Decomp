@@ -10,6 +10,14 @@
 // The library uses t0 ($8) as scratch
 #define VU_SET_FLOAT(reg, value) __asm__ volatile("mfc1 $8,%0\n\tqmtc2 $8,$vf" #reg : : "f"(value) : "$8")
 #define VU_SET(reg, value) __asm__ volatile("qmtc2 %0,$vf" #reg : : "r"(value))
+// The SDK's assembler names ACC and Q without `$`; current ones need it
+#if __GNUC__ < 3
+#define VU_ACC "ACC"
+#define VU_Q "Q"
+#else
+#define VU_ACC "$ACC"
+#define VU_Q "$Q"
+#endif
 
 static float S5432[4] __attribute__((aligned(16))) = {
     0.0000026018869903055019676685333251953125f,
@@ -43,9 +51,9 @@ void sceVu0ApplyMatrix(float v0[4], float m0[4][4], float v1[4])
     VU_LOAD(6, m0, 32);
     VU_LOAD(7, m0, 48);
     VU_LOAD(8, v1, 0);
-    VU_OP("vmulax.xyzw ACC,$vf4,$vf8x");
-    VU_OP("vmadday.xyzw ACC,$vf5,$vf8y");
-    VU_OP("vmaddaz.xyzw ACC,$vf6,$vf8z");
+    VU_OP("vmulax.xyzw " VU_ACC ",$vf4,$vf8x");
+    VU_OP("vmadday.xyzw " VU_ACC ",$vf5,$vf8y");
+    VU_OP("vmaddaz.xyzw " VU_ACC ",$vf6,$vf8z");
     VU_OP("vmaddw.xyzw $vf9,$vf7,$vf8w");
     VU_STORE(9, v0, 0);
 }
@@ -61,9 +69,9 @@ void sceVu0MulMatrix(float m0[4][4], float m1[4][4], float m2[4][4])
         "li $7,4\n"
         "0:\n"
         "lqc2 $vf8,0x0(%2)\n\t"
-        "vmulax.xyzw ACC,$vf4,$vf8x\n\t"
-        "vmadday.xyzw ACC,$vf5,$vf8y\n\t"
-        "vmaddaz.xyzw ACC,$vf6,$vf8z\n\t"
+        "vmulax.xyzw " VU_ACC ",$vf4,$vf8x\n\t"
+        "vmadday.xyzw " VU_ACC ",$vf5,$vf8y\n\t"
+        "vmaddaz.xyzw " VU_ACC ",$vf6,$vf8z\n\t"
         "vmaddw.xyzw $vf9,$vf7,$vf8w\n\t"
         "sqc2 $vf9,0x0(%0)\n\t"
         "addi $7,$7,-1\n\t"
@@ -78,7 +86,7 @@ void sceVu0OuterProduct(float v0[4], float v1[4], float v2[4])
 {
     VU_LOAD(4, v1, 0);
     VU_LOAD(5, v2, 0);
-    VU_OP("vopmula.xyz ACC,$vf4,$vf5");
+    VU_OP("vopmula.xyz " VU_ACC ",$vf4,$vf5");
     VU_OP("vopmsub.xyz $vf6,$vf5,$vf4");
     VU_OP("vsub.w $vf6,$vf6,$vf6");
     VU_STORE(6, v0, 0);
@@ -103,15 +111,15 @@ void sceVu0Normalize(float v0[4], float v1[4])
     VU_OP("vmul.xyz $vf5,$vf4,$vf4");
     VU_OP("vaddy.x $vf5,$vf5,$vf5y");
     VU_OP("vaddz.x $vf5,$vf5,$vf5z");
-    VU_OP("vsqrt Q,$vf5x");
+    VU_OP("vsqrt " VU_Q ",$vf5x");
     VU_OP("vwaitq");
-    VU_OP("vaddq.x $vf5,$vf0,Q");
+    VU_OP("vaddq.x $vf5,$vf0," VU_Q);
     VU_OP("vnop");
     VU_OP("vnop");
-    VU_OP("vdiv Q,$vf0w,$vf5x");
+    VU_OP("vdiv " VU_Q ",$vf0w,$vf5x");
     VU_OP("vsub.xyzw $vf6,$vf0,$vf0");
     VU_OP("vwaitq");
-    VU_OP("vmulq.xyz $vf6,$vf4,Q");
+    VU_OP("vmulq.xyz $vf6,$vf4," VU_Q);
     VU_STORE(6, v0, 0);
 }
 
@@ -162,8 +170,8 @@ void sceVu0InversMatrix(float m0[4][4], float m1[4][4])
         "qmtc2 $8,$vf6\n\t"
         "qmtc2 $9,$vf7\n\t"
         "qmtc2 $10,$vf8\n\t"
-        "vmulax.xyz ACC,$vf6,$vf5x\n\t"
-        "vmadday.xyz ACC,$vf7,$vf5y\n\t"
+        "vmulax.xyz " VU_ACC ",$vf6,$vf5x\n\t"
+        "vmadday.xyz " VU_ACC ",$vf7,$vf5y\n\t"
         "vmaddz.xyz $vf4,$vf8,$vf5z\n\t"
         "vsub.xyz $vf4,$vf9,$vf4\n\t"
         "sq $8,0x0(%0)\n\t"
@@ -178,9 +186,9 @@ void sceVu0DivVector(float v0[4], float v1[4], float q)
 {
     VU_LOAD(4, v1, 0);
     VU_SET_FLOAT(5, q);
-    VU_OP("vdiv Q,$vf0w,$vf5x");
+    VU_OP("vdiv " VU_Q ",$vf0w,$vf5x");
     VU_OP("vwaitq");
-    VU_OP("vmulq.xyzw $vf4,$vf4,Q");
+    VU_OP("vmulq.xyzw $vf4,$vf4," VU_Q);
     VU_STORE(4, v0, 0);
 }
 
@@ -188,9 +196,9 @@ void sceVu0DivVectorXYZ(float v0[4], float v1[4], float q)
 {
     VU_LOAD(4, v1, 0);
     VU_SET_FLOAT(5, q);
-    VU_OP("vdiv Q,$vf0w,$vf5x");
+    VU_OP("vdiv " VU_Q ",$vf0w,$vf5x");
     VU_OP("vwaitq");
-    VU_OP("vmulq.xyz $vf4,$vf4,Q");
+    VU_OP("vmulq.xyz $vf4,$vf4," VU_Q);
     VU_STORE(4, v0, 0);
 }
 
@@ -201,7 +209,7 @@ void sceVu0InterVector(float v0[4], float v1[4], float v2[4], float r)
     VU_SET_FLOAT(6, r);
     VU_OP("vaddw.x $vf7,$vf0,$vf0w");
     VU_OP("vsub.x $vf8,$vf7,$vf6");
-    VU_OP("vmulax.xyzw ACC,$vf4,$vf6x");
+    VU_OP("vmulax.xyzw " VU_ACC ",$vf4,$vf6x");
     VU_OP("vmaddx.xyzw $vf9,$vf5,$vf8x");
     VU_STORE(9, v0, 0);
 }
@@ -343,9 +351,9 @@ static void _sceVu0ecossin(void)
         "vaddx.xy $vf4,$vf5,$vf4x\n\t"
         "vmul.x $vf7,$vf4,$vf4\n\t"
         "vsubx.w $vf7,$vf0,$vf7x\n\t"
-        "vsqrt Q,$vf7w\n\t"
+        "vsqrt " VU_Q ",$vf7w\n\t"
         "vwaitq\n\t"
-        "vaddq.x $vf7,$vf0,Q\n\t"
+        "vaddq.x $vf7,$vf0," VU_Q "\n\t"
         "bne $7,$0,0f\n\t"
         "vaddx.x $vf4,$vf5,$vf7x\n\t"
         "b 1f\n"
@@ -389,9 +397,9 @@ void sceVu0RotMatrixZ(float m0[4][4], float m1[4][4], float angle)
         "li $7,4\n"
         "2:\n"
         "lqc2 $vf4,0x0(%1)\n\t"
-        "vmulax.xyzw ACC,$vf6,$vf4x\n\t"
-        "vmadday.xyzw ACC,$vf7,$vf4y\n\t"
-        "vmaddaz.xyzw ACC,$vf8,$vf4z\n\t"
+        "vmulax.xyzw " VU_ACC ",$vf6,$vf4x\n\t"
+        "vmadday.xyzw " VU_ACC ",$vf7,$vf4y\n\t"
+        "vmaddaz.xyzw " VU_ACC ",$vf8,$vf4z\n\t"
         "vmaddw.xyzw $vf5,$vf9,$vf4w\n\t"
         "sqc2 $vf5,0x0(%0)\n\t"
         "addi $7,$7,-1\n\t"
@@ -436,9 +444,9 @@ void sceVu0RotMatrixX(float m0[4][4], float m1[4][4], float angle)
         "li $7,4\n"
         "2:\n"
         "lqc2 $vf4,0x0(%1)\n\t"
-        "vmulax.xyzw ACC,$vf6,$vf4x\n\t"
-        "vmadday.xyzw ACC,$vf7,$vf4y\n\t"
-        "vmaddaz.xyzw ACC,$vf8,$vf4z\n\t"
+        "vmulax.xyzw " VU_ACC ",$vf6,$vf4x\n\t"
+        "vmadday.xyzw " VU_ACC ",$vf7,$vf4y\n\t"
+        "vmaddaz.xyzw " VU_ACC ",$vf8,$vf4z\n\t"
         "vmaddw.xyzw $vf5,$vf9,$vf4w\n\t"
         "sqc2 $vf5,0x0(%0)\n\t"
         "addi $7,$7,-1\n\t"
@@ -483,9 +491,9 @@ void sceVu0RotMatrixY(float m0[4][4], float m1[4][4], float angle)
         "li $7,4\n"
         "2:\n"
         "lqc2 $vf4,0x0(%1)\n\t"
-        "vmulax.xyzw ACC,$vf6,$vf4x\n\t"
-        "vmadday.xyzw ACC,$vf7,$vf4y\n\t"
-        "vmaddaz.xyzw ACC,$vf8,$vf4z\n\t"
+        "vmulax.xyzw " VU_ACC ",$vf6,$vf4x\n\t"
+        "vmadday.xyzw " VU_ACC ",$vf7,$vf4y\n\t"
+        "vmaddaz.xyzw " VU_ACC ",$vf8,$vf4z\n\t"
         "vmaddw.xyzw $vf5,$vf9,$vf4w\n\t"
         "sqc2 $vf5,0x0(%0)\n\t"
         "addi $7,$7,-1\n\t"
@@ -642,13 +650,13 @@ void sceVu0RotTransPersN(int v0[][4], float m0[4][4], float v1[][4], int n, int 
         "lqc2 $vf7,0x30(%1)\n"
         "0:\n"
         "lqc2 $vf8,0x0(%2)\n\t"
-        "vmulax.xyzw ACC,$vf4,$vf8x\n\t"
-        "vmadday.xyzw ACC,$vf5,$vf8y\n\t"
-        "vmaddaz.xyzw ACC,$vf6,$vf8z\n\t"
+        "vmulax.xyzw " VU_ACC ",$vf4,$vf8x\n\t"
+        "vmadday.xyzw " VU_ACC ",$vf5,$vf8y\n\t"
+        "vmaddaz.xyzw " VU_ACC ",$vf6,$vf8z\n\t"
         "vmaddw.xyzw $vf9,$vf7,$vf8w\n\t"
-        "vdiv Q,$vf0w,$vf9w\n\t"
+        "vdiv " VU_Q ",$vf0w,$vf9w\n\t"
         "vwaitq\n\t"
-        "vmulq.xyz $vf9,$vf9,Q\n\t"
+        "vmulq.xyz $vf9,$vf9," VU_Q "\n\t"
         "vftoi4.xyzw $vf10,$vf9\n\t"
         "beqz %4,1f\n\t"
         "vftoi0.zw $vf10,$vf9\n"
@@ -669,13 +677,13 @@ void sceVu0RotTransPers(int v0[4], float m0[4][4], float v1[4], int mode)
     VU_LOAD(6, m0, 32);
     VU_LOAD(7, m0, 48);
     VU_LOAD(8, v1, 0);
-    VU_OP("vmulax.xyzw ACC,$vf4,$vf8x");
-    VU_OP("vmadday.xyzw ACC,$vf5,$vf8y");
-    VU_OP("vmaddaz.xyzw ACC,$vf6,$vf8z");
+    VU_OP("vmulax.xyzw " VU_ACC ",$vf4,$vf8x");
+    VU_OP("vmadday.xyzw " VU_ACC ",$vf5,$vf8y");
+    VU_OP("vmaddaz.xyzw " VU_ACC ",$vf6,$vf8z");
     VU_OP("vmaddw.xyzw $vf9,$vf7,$vf8w");
-    VU_OP("vdiv Q,$vf0w,$vf9w");
+    VU_OP("vdiv " VU_Q ",$vf0w,$vf9w");
     VU_OP("vwaitq");
-    VU_OP("vmulq.xyz $vf9,$vf9,Q");
+    VU_OP("vmulq.xyz $vf9,$vf9," VU_Q);
     VU_OP("vftoi4.xyzw $vf10,$vf9");
     if (mode) {
         VU_OP("vftoi0.zw $vf10,$vf9");
@@ -700,7 +708,7 @@ void sceVu0InterVectorXYZ(float v0[4], float v1[4], float v2[4], float r)
     VU_OP("vmove.w $vf9,$vf4");
     VU_OP("vaddw.x $vf7,$vf0,$vf0w");
     VU_OP("vsub.x $vf8,$vf7,$vf6");
-    VU_OP("vmulax.xyz ACC,$vf4,$vf6x");
+    VU_OP("vmulax.xyz " VU_ACC ",$vf4,$vf6x");
     VU_OP("vmaddx.xyz $vf9,$vf5,$vf8x");
     VU_STORE(9, v0, 0);
 }
@@ -776,9 +784,9 @@ int sceVu0ClipAll(float minv[4], float maxv[4], float ms[4][4], float vm[][4], i
         "lqc2 $vf11,0x0(%1)\n\t"
         "lqc2 $vf12,0x0(%2)\n"
         "0:\n"
-        "vmulax.xyzw ACC,$vf4,$vf8x\n\t"
-        "vmadday.xyzw ACC,$vf5,$vf8y\n\t"
-        "vmaddaz.xyzw ACC,$vf6,$vf8z\n\t"
+        "vmulax.xyzw " VU_ACC ",$vf4,$vf8x\n\t"
+        "vmadday.xyzw " VU_ACC ",$vf5,$vf8y\n\t"
+        "vmaddaz.xyzw " VU_ACC ",$vf6,$vf8z\n\t"
         "vmaddw.xyzw $vf8,$vf7,$vf8w\n\t"
         "vmulw.xyz $vf11,$vf9,$vf8w\n\t"
         "vmulw.xyz $vf12,$vf10,$vf8w\n\t"

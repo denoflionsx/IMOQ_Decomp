@@ -55,10 +55,20 @@ typedef union {
     DItype ll;
 } DIunion;
 
+// GCC 2 names LO and HI as constraints; later compilers widen in C, as longlong.h does
+#if __GNUC__ < 3
 #define umul_ppmm(w1, w0, u, v) \
     __asm__("multu %2,%3" \
         : "=l"((USItype)(w0)), "=h"((USItype)(w1)) \
         : "d"((USItype)(u)), "d"((USItype)(v)))
+#else
+#define umul_ppmm(w1, w0, u, v)                             \
+    do {                                                    \
+        unsigned long long __x = (unsigned long long)(USItype)(u) * (USItype)(v); \
+        (w1) = (USItype)(__x >> 32);                        \
+        (w0) = (USItype)__x;                                \
+    } while (0)
+#endif
 
 #define __umulsidi3(u, v) \
     ({ \

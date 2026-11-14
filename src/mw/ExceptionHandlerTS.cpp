@@ -97,6 +97,7 @@ char* __SkipUnwindInfo(char* data)
 }
 
 // Restores the saved registers, then jumps to the handler
+#ifdef __MWERKS__
 asm void __TransferControl(ThrowContext* context, ExceptionInfo* info, char* address)
 {
     .set noreorder
@@ -126,8 +127,45 @@ asm void __TransferControl(ThrowContext* context, ExceptionInfo* info, char* add
     jr a2
     sub sp, sp, v0
 }
+#else
+// The arguments are still in a0-a2: nothing precedes the assembly
+void __TransferControl(ThrowContext* context, ExceptionInfo* info, char* address)
+{
+    __asm__ volatile(
+        ".set push\n\t"
+        ".set noreorder\n\t"
+        "lq $16, 0x120($4)\n\t"
+        "lq $17, 0x130($4)\n\t"
+        "lq $18, 0x140($4)\n\t"
+        "lq $19, 0x150($4)\n\t"
+        "lq $20, 0x160($4)\n\t"
+        "lq $21, 0x170($4)\n\t"
+        "lq $22, 0x180($4)\n\t"
+        "lq $23, 0x190($4)\n\t"
+        "lq $30, 0x200($4)\n\t"
+        "lwc1 $f20, 0x288($4)\n\t"
+        "lwc1 $f21, 0x28C($4)\n\t"
+        "lwc1 $f22, 0x290($4)\n\t"
+        "lwc1 $f23, 0x294($4)\n\t"
+        "lwc1 $f24, 0x298($4)\n\t"
+        "lwc1 $f25, 0x29C($4)\n\t"
+        "lwc1 $f26, 0x2A0($4)\n\t"
+        "lwc1 $f27, 0x2A4($4)\n\t"
+        "lwc1 $f28, 0x2A8($4)\n\t"
+        "lwc1 $f29, 0x2AC($4)\n\t"
+        "lwc1 $f30, 0x2B0($4)\n\t"
+        "lwc1 $f31, 0x2B4($4)\n\t"
+        "lw $29, 0x1C($4)\n\t"
+        "lw $2, 0x224($4)\n\t"
+        "jr $6\n\t"
+        "sub $29, $29, $2\n\t"
+        ".set pop"
+    );
+}
+#endif
 
 // Builds a ThrowContext on its frame; never returns
+#ifdef __MWERKS__
 asm void __throw(char* throwtype, void* location, void* dtor)
 {
     .set noreorder
@@ -163,3 +201,47 @@ asm void __throw(char* throwtype, void* location, void* dtor)
     jal __ThrowHandler
     paddub a0, sp, zero
 }
+#else
+// The arguments are still in a0-a2: nothing precedes the assembly
+void __throw(char* throwtype, void* location, void* dtor)
+{
+    __asm__ volatile(
+        ".set push\n\t"
+        ".set noreorder\n\t"
+        "paddub $2, $29, $0\n\t"
+        "addiu $29, $29, -0x2C0\n\t"
+        "sq $16, 0x120($29)\n\t"
+        "sq $17, 0x130($29)\n\t"
+        "sq $18, 0x140($29)\n\t"
+        "sq $19, 0x150($29)\n\t"
+        "sq $20, 0x160($29)\n\t"
+        "sq $21, 0x170($29)\n\t"
+        "sq $22, 0x180($29)\n\t"
+        "sq $23, 0x190($29)\n\t"
+        "sq $30, 0x200($29)\n\t"
+        "swc1 $f20, 0x288($29)\n\t"
+        "swc1 $f21, 0x28C($29)\n\t"
+        "swc1 $f22, 0x290($29)\n\t"
+        "swc1 $f23, 0x294($29)\n\t"
+        "swc1 $f24, 0x298($29)\n\t"
+        "swc1 $f25, 0x29C($29)\n\t"
+        "swc1 $f26, 0x2A0($29)\n\t"
+        "swc1 $f27, 0x2A4($29)\n\t"
+        "swc1 $f28, 0x2A8($29)\n\t"
+        "swc1 $f29, 0x2AC($29)\n\t"
+        "swc1 $f30, 0x2B0($29)\n\t"
+        "swc1 $f31, 0x2B4($29)\n\t"
+        "sw $2, 0x14($29)\n\t"
+        "sw $2, 0x1C($29)\n\t"
+        "sw $31, 0x10($29)\n\t"
+        "sw $4, 0x0($29)\n\t"
+        "sw $5, 0x4($29)\n\t"
+        "sw $6, 0x8($29)\n\t"
+        "jal %0\n\t"
+        "paddub $4, $29, $0\n\t"
+        ".set pop"
+        :
+        : "i"(__ThrowHandler)
+    );
+}
+#endif

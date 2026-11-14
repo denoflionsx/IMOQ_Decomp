@@ -178,6 +178,7 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
         pos = position - olddata;
 
         // FAKEMATCH: branch-likely
+#ifdef __MWERKS__
         asm {
             .set noreorder
             beqzl newcap, nonzero
@@ -185,11 +186,18 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
         nonzero:
             .set reorder
         }
+#else
+        if (newcap == 0) {
+            newcap = 1;
+        }
+#endif
         while (newsize > newcap) {
             newcap = newcap < 0x1FFFFFFF ? 2 * newcap : 0x3FFFFFFF;
 
             // FAKEMATCH: join nop
+#ifdef __MWERKS__
             asm { nop }
+#endif
         }
 
         data_ = (T*)::operator new(newcap * sizeof(T));
