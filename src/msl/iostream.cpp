@@ -1,4 +1,4 @@
-#include "include_asm.h"
+#include "msl_exception.h"
 #include "msl_vector.h"
 #include "string.h"
 
@@ -9,17 +9,6 @@
 
 // Partial MSL exception types
 namespace std {
-class exception {
-public:
-    exception()
-    {
-    }
-    virtual ~exception()
-    {
-    }
-    virtual const char* what() const;
-};
-
 template <class T> class _RefCountedPtr {
 public:
     /* 0x0 */ T* ptr_;
@@ -88,7 +77,24 @@ public:
     }
 }; /* size 0xC */
 
-// Partial MSL locale; empty id() forces a guard-only static initializer
+// Partial MSL ios_base
+class ios_base {
+public:
+    class failure : public exception {
+    public:
+        virtual const char* what() const;
+
+        /* 0x4 */ _MSLstring what_;
+    }; /* size 0xC */
+};
+
+// Not linked. It is the key function: retail's type records start with this class's, ahead of exception's
+const char* ios_base::failure::what() const
+{
+    return what_.data_.ptr_;
+}
+
+// Partial MSL locale; the empty id() leaves a static initializer that only sets its guard
 class locale {
 public:
     class id {
@@ -96,7 +102,9 @@ public:
         id()
         {
         }
-    };
+
+        /* 0x0 */ unsigned int id_;
+    }; /* size 0x4 */
 };
 
 template <class charT> class ctype {

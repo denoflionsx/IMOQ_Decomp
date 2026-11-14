@@ -32,9 +32,9 @@ BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude -Isrc'
 # MWCC: game code is 3.0.1; runtime and MSL are 3.0.
 MWCC_DEFAULT = dict(version='3.0.1', flags='-O2,p -inline auto')
 MWCC_UNITS = {
-    'mw/': dict(version='3.0', flags='-O3,p -inline auto -sdatathreshold 0'),
+    'mw/': dict(version='3.0', flags='-O3,p -inline on,deferred -sdatathreshold 0 -RTTI on -pragma "tailcall off"'),
     'mw/gcc_wrapper': dict(flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
-    'msl/': dict(version='3.0', flags='-O4,p -inline auto'),
+    'msl/': dict(version='3.0', flags='-O4,p -inline auto,deferred -RTTI on'),
     'source/mwUtils_PS2': dict(flags='-O2,p -inline auto -lang c++'),
 }
 # EE GCC: Sony libraries use DTL-S13010; newlib and libgcc use 2.96 with the 991111 assembler.
@@ -68,7 +68,7 @@ MODERN_COMPILERS = {
 # Units a modern compiler rejects, by blocker; their edges exist, but `ninja modern` leaves them out.
 MODERN_BLOCKED = {
     'Metrowerks inline assembly': [
-        'msl/iostream', 'mw/runtime', 'system/libcc3d', 'system/system',
+        'msl/iostream', 'mw/ExceptionHandlerTS', 'system/libcc3d', 'system/system',
     ],
     'part of system/libcc3d': ['system/shadow'],
     'GCC 2.9 `h` (HI register) constraint': [
@@ -305,7 +305,7 @@ def build_target(ninja, target, basename, entries):
                 text_align=text_align)
 
 
-def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units):
+def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
     """Compile edges for one image's units."""
     target, entries, linked, pieces = image['target'], image['entries'], image['linked'], image['pieces']
     names, refs_path = image['names'], image['refs_path']
@@ -368,7 +368,8 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units):
         text_entries = [entry.section_link for entry in entries
                         if str(entry.object_path) == link and entry.section_link.startswith('.text.')]
         # Fallbacks keep address-suffixed names.
-        keep_names = list(dict.fromkeys([names.get(function, function) for function in functions] + functions)) + sorted(owned_vtables[unit])
+        keep_names = (list(dict.fromkeys([names.get(function, function) for function in functions] + functions))
+                      + sorted(name for kept in retail_names[unit].values() for name in kept))
         write_file(keep, ''.join(name + '\n' for name in keep_names))
         keep_local = f'build/{target}/keep/{unit}.local.txt'
         if target == 'main':
@@ -408,7 +409,8 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units):
             order = f'--order {order_path} '
         text_align = f'--text-align {image["text_align"][unit]} ' if unit in image['text_align'] else ''
         ctors = '--keep-ctors ' if '.ctor' in owned else ''
-        variables['link_command'] = (f'&& $python -m tools.buildtools.elf_patcher {extern} {order}{literals}{ctors}{text_align}--keep-symbols {keep} --globalize-names {refs_path} '
+        sbss = '--strip-sbss ' if '.sbss' in retail_names[unit] else ''
+        variables['link_command'] = (f'&& $python -m tools.buildtools.elf_patcher {extern} {order}{literals}{ctors}{sbss}{text_align}--keep-symbols {keep} --globalize-names {refs_path} '
             f'--keep-local-names {keep_local} {link_input} {link}')
         dependencies += [str(path) for path in sorted(sources - {src})]
         ninja.build(obj, rule, str(src), implicit=dependencies, implicit_outputs=[raw] + outputs, variables=variables)
@@ -623,17 +625,18 @@ def configure(noclean, objdiff, modern):
             home['linked'][unit] = source_path(unit).suffix.lower().lstrip('.')
         # Overlay small data and vtables may sit in main's layout.
         owned_sections = {unit: set() for context in contexts for unit in context['linked']}
-        owned_vtables = {unit: set() for unit in owned_sections}
+        retail_names = {unit: {} for unit in owned_sections}
         for context in contexts:
             for piece in context['pieces']:
                 assembly_linked = (piece['path'] is not None
                                    and f"build/{piece['path']}.o" in context['link_objects'])
                 if piece['compiled'] or (piece['unit'] in context['linked'] and not assembly_linked):
                     owned_sections[piece['unit']].add(piece['section'])
-                # Source owns a vtable once its assembly copy leaves the link.
-                if (piece['unit'] in owned_vtables and piece['section'] == '.vtables' and piece['path'] is not None
+                # Source owns vtables and small bss once the assembly copy leaves the link; that copy names what retail kept.
+                if (piece['unit'] in retail_names and piece['section'] in ('.vtables', '.sbss') and piece['path'] is not None
                         and f"build/{piece['path']}.o" not in context['link_objects']):
-                    owned_vtables[piece['unit']].update(context['names'].get(name, name) for name in asm_labels(piece['path']))
+                    retail_names[piece['unit']].setdefault(piece['section'], set()).update(
+                        context['names'].get(name, name) for name in asm_labels(piece['path']))
         linked = {f'build/src/{unit}.{kind}.o' for context in contexts for unit, kind in context['linked'].items()}
         native = {str(entry.object_path) for context in contexts for entry in context['entries']
                   if entry.segment.type == 'hasm' and entry.object_path is not None and str(entry.object_path).startswith('build/src/')}
@@ -642,7 +645,7 @@ def configure(noclean, objdiff, modern):
             raise ValueError(f'source units and linked objects disagree: {sorted(actual ^ (linked | native))}')
         commands = []
         for context in contexts:
-            commands += build_units(ninja, context, owned_sections, owned_vtables, units)
+            commands += build_units(ninja, context, owned_sections, retail_names, units)
         build_link(ninja, [target_layout(c['target'], c['basename'], c['entries'], c['linked']) for c in contexts])
         if modern:
             build_modern(ninja, [Path(command['file']) for command in commands])

@@ -922,8 +922,8 @@ generated character bytes as unsigned before comparing ASCII format markers.
 The compiler reports **3.0.1**, runtime built **Jan 23 2002 19:54:36**; its checksum
 is pinned in `tools/setup.py`. Both it and retail contain
 `MW MIPS C Compiler (2.4.1.01)`, which identifies the backend, not the product version.
-Flags remain empirical. Retail library RTTI exists despite the game-class
-`-RTTI off` setting.
+Flags remain empirical. The game's classes have no type records (`-RTTI off`); the
+Metrowerks libraries' classes do (`-RTTI on` for `mw` and `msl`).
 
 `ccEnemy::moveEnemy` reuses `lf` for the line-collision result. The 21 retail
 local names, types, and locations agree.
@@ -2431,17 +2431,24 @@ retail's destructors use `move` and `sd` exactly as 3.0 and 3.0.1 do. No flag or
 optimization level tried with 2.4 brings the destructors closer than 11 lines.
 A different 3.0-family compiler build remains likely; the survey does not identify it.
 
-The unit's data stays assembly-owned, RTTI records included. Insertion's two literals,
-the length-error message and the throw's type list, bind to retail's `@5005` and `@5006`
-there by content (see the build notes). Compiled exception tables are discarded:
-retail's exception table and index are empty. The matched methods need only references
-to the assembly-owned vtables; unused compiler vtables are discarded.
+The unit owns its data. Like the runtime it compiles with type information and deferred
+code generation (`-RTTI on`, `-inline deferred`). Retail's rodata opens with
+`std::exception`'s type record (`@2915`), ahead of insertion's two literals (`@5005`,
+`@5006`); the records of `length_error` and `logic_error` follow them (`@5606` to
+`@5609`). A deferred unit creates the record of a class with a key function before it
+generates any code, and the records of the other classes after all of it. So a class of
+this unit that derives from `exception` has an out-of-line virtual: `ios_base::failure`,
+which retail's DWARF records with its `_MSLstring what_`. Its `what()` is defined here.
+Nothing in the link uses the class, so the function, its vtable and its record are
+discarded, as retail's link dropped them, and `exception`'s record stays where the
+class's base list asked for it. Compiled exception tables are discarded: retail's
+exception table and index are empty.
 
 The static initializer comes from the explicit `ctype<wchar_t>` instantiation, whose
 facet id has an empty inline constructor, so `__sinit_iostream.cpp` only sets the
 template guard. `wchar_type` gives the DWARF's `ctype<w>` mangling. Retail dead-stripped
-the unreferenced id (the DWARF records it, the symbol table does not), so the guard's
-`.sbss` stays assembly: the `-nodead` link would keep the compiled id ahead of it.
+the unreferenced id (the DWARF records it and its `id_`, the symbol table does not). The
+adapter discards it likewise: the unit's extracted `.sbss` does not name it.
 
 `sdk/libmpeg/_initSeqAgain.c` reconstructs all nineteen MPEG sequence, reset,
 error, and DMA helpers from typed m2c. The partial decoder records cover
@@ -3003,10 +3010,27 @@ including the initial precision table and eight pi/2 chunks. The next
 confirmed by retail local symbols; `sdk/libm/__kernel_sin` owns them ahead of
 its literal pool.
 
-`mw/runtime.cpp` reconstructs the Metrowerks array helpers, exception
-support, compact unwind actions, and frame restoration from typed m2c
-and retail ABI evidence. The array-construction guard and catch-type
-matcher agree with the
+The Metrowerks runtime is ten units under `src/mw`, in retail's link order:
+`arrcondes` (array construction and destruction), `delarrop`, `bad_alloc`, `newarrop`,
+`NMWException` (`std::terminate` and the catch-type matcher), `globdest` (the global
+destructor chain), `__initialize_cpp_rts`, `__DecodeNumber`, `ExceptionHandler` (table
+search and unwind actions) and `ExceptionHandlerTS` (frame restoration and the two
+assembly entry points). Retail's symbol table groups the library's local symbols by
+object, and Metrowerks' Win32 runtime of the same years splits these functions the same
+way; `arrcondes`, `delarrop`, `NMWException` and `globdest` are its file names, the
+others describe their contents. Each unit is in Metrowerks' source order, which is the
+reverse of retail's address order: the library was compiled with `-inline deferred`,
+which generates a unit's functions last-defined-first once the whole unit is parsed.
+Nothing has to be declared ahead or kept from inlining: `dthandler` precedes its use,
+the handler's static functions precede their callers, and `std::terminate` and the
+number decoders stay out of line because other units define them. Assembly functions
+are not deferred: they come out first, in source order. With the handler in a unit of
+its own, MWCC names `NextAction`'s jump table `@1008` as retail does; the three tables
+before it still differ (`@416`, `@458`, `@722` against `@408`, `@510`, `@748`), so its
+inline helpers are not yet the original's.
+
+The units are reconstructed from typed m2c and retail ABI evidence. The
+array-construction guard and catch-type matcher agree with the
 [Metrowerks runtime reconstruction in TP](https://github.com/zeldaret/tp/blob/main/libs/PowerPC_EABI_Support/Runtime/Src/NMWException.cp).
 That reference is CC0. The four array routines preserve the 16-byte
 allocation header and reverse destruction; the construction guard keeps
@@ -3020,15 +3044,15 @@ with PS2 integer widths and signed return-address adjustment.
 (`__ThrowHandler`).
 
 The selected profile is MWCC 3.0 (November 26, 2001), with
-`-O3,p -inline auto -sdatathreshold 0`,
-ordinary runtime call frames retained and small-data addressing disabled.
+`-O3,p -inline on,deferred -sdatathreshold 0 -RTTI on -pragma "tailcall off"`:
+level 3 schedules instructions and would also turn the one-call functions into jumps,
+which retail's library does not have; small-data addressing is disabled.
 The unmodified released compiler reproduces `__end__catch` and
 `__throw_catch_compare` directly; 3.0.1 differs in their delay slots.
 This supports the runtime profile without establishing the compiler for
 other units. `mw/gcc_wrapper` and `msl/iostream` compile to the same objects with
-3.0 and 3.0.1, so both library directories use 3.0. The preceding compiler context
-does not change runtime code or symbolic bindings. The compact-number decoders and
-`std::terminate` remain out of line. `__SetupFrameInfo` returns void;
+3.0 and 3.0.1, so both library directories use 3.0; `gcc_wrapper` is the game project's
+own file, ahead of `system` in the link, and keeps source order. `__SetupFrameInfo` returns void;
 treating its incidental final register value as a pointer changes
 call-argument scheduling. Catch offsets are 64-bit `long` on EE.
 The context models 32 full-width general registers and 32 floating-point
@@ -3039,10 +3063,22 @@ has no known purpose beyond the observed `lwc1`/`swc1` aggregate copy.
 The two assembly register-transfer entry points retain the same field offsets.
 
 Twenty-six routines match from C++, and the two `asm` bodies assemble
-byte-for-byte, so no code fallbacks remain. Retail BSS and the two
-`INCLUDE_RODATA` fallbacks (`lit196` and the `std::exception` RTTI record)
-remain assembly-backed; the terminate handler pointer and `what()` string
-are source-owned.
+byte-for-byte. The units own their data: the terminate handler pointer, the destructor
+chain, the four jump tables, and `std::exception`'s type record, name, vtable and
+`what()` string.
+
+`std::exception`'s destructor and `what()` are shared copies (retail binds them, and the
+vtable, as MWCC binds inline definitions), so the class defines them inline, in
+`msl_exception.h`. They sit between `operator delete[]` and `operator new[]`, at the end
+of a unit whose own code the link dropped; the link keeps the first definition of a
+shared symbol whatever becomes of the rest of its object. That unit is `bad_alloc.cpp`,
+a labelled stand-in: one function with a local `std::bad_alloc`. A derived class is what
+retail's names show: the record's name is `@196` and `what()`'s string `@204`, and the
+eight names between them are what MWCC uses for one derived class's inline destructor
+and `what()` (with `exception` alone the distance is four, with a `throw` it is four as
+well, because the destructors are then generated before the records). The adapter
+discards what only discarded definitions use, type records included, so the derived
+class leaves nothing in the link.
 
 `__ThrowHandler` retains the retail catch decoder's null-checked type-pointer
 copy. Its purpose remains unresolved.
@@ -3052,8 +3088,8 @@ function symbol or return instruction; the layout models them as padding
 rather than a one-NOP function. Exception-table start and end are distinct
 linker symbols even though the retail table is empty; relocation metadata
 identifies the start references explicitly.
-The runtime's RTTI record uses a distinct assembler-safe name so the
-exception vtable cannot bind to iostream's same-named private record.
+The runtime's and iostream's `std::exception` type records are file-local and
+separate, as in retail: the vtable uses the runtime's, iostream's base lists its own.
 The following `PsIIlibgraph2400` stamp belongs to `sceGsResetGraph`, as
 confirmed by its retail section symbols; it precedes that source's
 `gp` data, with the intervening alignment gap kept in the layout.
@@ -3844,7 +3880,8 @@ and `sdmng` defines `saveSys` and `saveData`. `sdmng`'s `.bss` holds its two sta
 `crt0.s` defines `_args` in a 128-aligned `.bss`, which places it 92 bytes after
 `__bss_start`, the end of `toppage`'s small data. `iostream`'s `.sbss` holds only the guard
 `__init__id__Q23std8ctype<w>`: retail has no storage for `ctype<wchar_t>::id`, which MWCC
-emits beside its guard, so that piece stays in assembly.
+emits beside its guard. Where a layout keeps a unit's extracted `.sbss` beside the compiled
+one, the adapter discards the global definitions that copy does not name.
 
 MWCC emits a class's vtable where its key function, the first virtual that is not defined
 inline, is defined, and the linked `.vtables` of a unit run in reverse order of emission.
@@ -3872,8 +3909,10 @@ no record for an implicit destructor. These rules place the remaining vtables:
 - `libcc3d`: its seven vtables follow the order of `CheckRange` and `Modify` in libcc3d's
   text and link from C++. The six destructors after shadow's text, the end of the unit,
   have no DWARF record.
-- `iostream.vt` stays in assembly: its vtables carry RTTI pointers, the first belongs to
-  `mw/runtime`, and both units compile with RTTI off against assembly-owned records.
+- The library vtables carry type-record pointers: `mw` and `msl` compile with `-RTTI on`.
+  `std::exception`'s is the runtime's (`bad_alloc.cpp`), `length_error`'s and
+  `logic_error`'s are iostream's; all three are shared copies of classes without a key
+  function.
 
 The out-of-line copy of an inline function follows the first function whose code needs
 it: a call left as a call (a virtual one included), a `new` of a class whose members have
@@ -3881,7 +3920,15 @@ destructors, or a local object. A global object's registration alone leaves its
 destructor to the end of the unit. A copy standing where no linked function needs it
 therefore marks a function the link dropped. `ccList2`'s destructor follows
 `ccUprollStr::Ctrl` because `ccDamUprStr`'s constructor is defined there: `AddStr` inlines
-it and the link drops its copy.
+it and the link drops its copy. Pending copies come out after the next function with C++
+linkage, last needed first; an `extern "C"` function does not release them.
+
+With `-inline deferred` (the Metrowerks libraries) a unit's functions are generated after
+the whole unit is parsed, last-defined-first; assembly functions are not deferred and come
+first. A copy then follows the function that needs it whatever its linkage. The type
+records of classes with a key function are created before any code, and the vtables, type
+records and inline virtuals of the other classes after all of it; without deferral every
+type record is created at the end of the unit.
 
 Retail's records name the unit that compiled each function. `uprollstr.cpp` was compiled
 as part of `gamectrl.cpp` and `shadow.cpp` as part of `libcc3d.cpp`; each host includes
@@ -3890,21 +3937,18 @@ the other file at its end.
 Main's initializer table links the nine units' `.ctor` pointers. The LCF aligns the start
 of small data, and so `_gp`, to 16 bytes after the last vtable.
 
-Four units keep literal fallbacks because retail created a literal earlier than any
-compiled use. MWCC numbers and places a literal when it generates code that uses it; an
-inline function that is never called creates none.
-- `bosseff`: retail numbers `"particle"` and `"EFF_x011"` (`lit1514`, `lit1515`) before
-  `ccEffSamonRing::SetModel`'s literals, and `"OBJ_ex31les0"` (`lit3866`) near
-  `ccBossEffStarDustFlash`, though their compiled first users come later. 65 of its 81
-  fallbacks remain: a placeholder holds its place only beside its neighbours, so a lone
-  `lit3866` does not, and removing any further one moves the pool.
-- `strdemo`: retail creates `""` (`lit2153`) while compiling `Func_str8000`, whose code
-  never references it; `StreamDemoFuncTbl` and the scripts' fog lists reuse it. Both
-  fallbacks are needed together.
-- `runtime`: `std::exception`'s vtable points at `lit196`'s RTTI record, so retail
-  compiled the class with RTTI. `-RTTI on` makes MWCC emit the record and name, but last
-  in the unit and with different code.
-- `menu`: two `"/"` literals (see the FAKEMATCH on `lit3233`); the `"WORD"` fallback is gone.
+No unit keeps a literal fallback. MWCC numbers and places a literal when it generates
+code that uses it, in a function the link then drops as well; an inline function that is
+never called creates none. Where retail has a literal ahead of every linked use, a
+dropped function used it first, and a labelled `static` stand-in holds its place:
+- `bosseff`: `"particle"` and `"EFF_x011"` (`@1514`, `@1515`) precede
+  `ccEffSamonRing::SetModel`'s literals, `"OBJ_ex31les0"` (`@3866`) sits near
+  `ccBossEffStarDustFlash`, and `"EFF_x000"` ahead of `ccBossEffBrightMagicSquare`.
+  Retail's records keep classes whose functions are gone (`ccBossEffThunder`,
+  `ccBossEffNeedleShot`), which names two of the three users.
+- `strdemo`: `""` (`@2153`) is created ahead of `Func_str8000`, whose code never uses it;
+  `StreamDemoFuncTbl` and the scripts' fog lists reuse it.
+- The runtime's `std::exception` record and name: see `bad_alloc.cpp` above.
 
 `source/sdmng.cpp` links all 78 native functions; `NextProccess` keeps its
 zero-selection branch pair with a labeled `FAKEMATCH` dead store. The

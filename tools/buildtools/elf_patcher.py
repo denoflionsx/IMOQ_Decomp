@@ -76,7 +76,7 @@ def align_small_data(data, minimum):
     """Apply retail small-data alignment to the link copy."""
     elf = read_elf(data)
     for index, section in enumerate(elf.iter_sections()):
-        if section.name == '.sdata' and section['sh_addralign'] < minimum:
+        if section.name in ('.sdata', '.sbss') and section['sh_addralign'] < minimum:
             offset = elf['e_shoff'] + index * elf['e_shentsize']
             struct.pack_into('<I', data, offset + 32, minimum)
 
@@ -140,8 +140,8 @@ def extern_sections(data, names, data_literals=None):
     return sorted(set(targets.values())), bound
 
 
-def dropped_rodata(elf, functions, keep):
-    """Literal sections used only by discarded inline functions."""
+def dropped_rodata(elf, dropped):
+    """Literal sections whose every user is discarded: a function, a vtable, or such a literal (type records)."""
     users = {}
     for section in elf.iter_sections():
         if section['sh_type'] != 'SHT_REL':
@@ -153,8 +153,13 @@ def dropped_rodata(elf, functions, keep):
         for relocation in section.iter_relocations():
             target = symtab.get_symbol(relocation['r_info_sym'])['st_shndx']
             if isinstance(target, int) and elf.get_section(target).name == '.rodata':
-                users.setdefault(target, set()).add(functions.get(section['sh_info']))
-    return {index for index, names in users.items() if None not in names and names.isdisjoint(keep)}
+                users.setdefault(target, set()).add(section['sh_info'])
+    gone = set(dropped)
+    while True:
+        more = {index for index, sources in users.items() if index not in gone and sources <= gone}
+        if not more:
+            return gone
+        gone |= more
 
 
 def bind_literals(data, literals):
@@ -261,7 +266,7 @@ def function_sections(elf):
             and isinstance(symbol['st_shndx'], int) and elf.get_section(symbol['st_shndx']).name == '.text'}
 
 
-def discard_unkept(data, keep, keep_ctors=False):
+def discard_unkept(data, keep, keep_ctors=False, strip_sbss=False):
     """Discard unowned definitions, their literals, and catalog entries."""
     elf = read_elf(data)
     sections = list(elf.iter_sections())
@@ -269,11 +274,13 @@ def discard_unkept(data, keep, keep_ctors=False):
     drop = {index for index, name in functions.items() if name not in keep}
     for _, symbol in symbols(elf):
         index = symbol['st_shndx']
-        if isinstance(index, int) and sections[index].name == '.vtables' and symbol['st_info']['type'] == 'STT_OBJECT' and symbol.name not in keep:
+        if not isinstance(index, int) or symbol['st_info']['type'] != 'STT_OBJECT' or symbol.name in keep:
+            continue
+        if sections[index].name == '.vtables' or (strip_sbss and sections[index].name == '.sbss' and symbol['st_info']['bind'] != 'STB_LOCAL'):
             drop.add(index)
     if not drop:
         return
-    drop |= dropped_rodata(elf, functions, keep)
+    drop = dropped_rodata(elf, drop)
     for section in sections:
         if section['sh_type'] == 'SHT_REL' and sections[section['sh_info']].name == '.mwcats':
             symtab = elf.get_section(section['sh_link'])
@@ -421,6 +428,7 @@ def main():
     parser.add_argument('--keep-symbols', type=Path, required=True)
     parser.add_argument('--order', type=Path, help='function order for units the layout places out of compiler order')
     parser.add_argument('--keep-ctors', action='store_true', help='retain the initializer pointer table explicitly selected by the layout')
+    parser.add_argument('--strip-sbss', action='store_true', help="discard small-bss definitions that retail's copy of the unit does not name")
     parser.add_argument('--literals', type=Path, help='retail values of shared fallback literals')
     parser.add_argument('--data-literals', type=Path, help="retail values of literals in the unit's assembly-owned rodata")
     parser.add_argument('--text-align', type=int, help='retail text alignment that the assembled source does not record')
@@ -437,7 +445,7 @@ def main():
         data_literals = {name: bytes.fromhex(value) for name, value in
                          (line.split() for line in args.data_literals.read_text().splitlines())}
     # Discard first, so only used literals need a binding.
-    discard_unkept(data, set(args.keep_symbols.read_text().split()), args.keep_ctors)
+    discard_unkept(data, set(args.keep_symbols.read_text().split()), args.keep_ctors, args.strip_sbss)
     gone, bound_data = extern_sections(data, args.extern_section, data_literals)
     literals = {}
     if args.literals:
