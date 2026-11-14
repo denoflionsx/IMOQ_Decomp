@@ -13,6 +13,7 @@
 #include "source/stream.h"
 #include "source/wavetbl.h"
 #include "source/world_man.h"
+#include "source/party.h"
 #include "system/cdvd.h"
 #include "system/thread.h"
 
@@ -95,17 +96,6 @@ extern SQTBL sqVolTblEvent[46][3];
 extern SQTBL sqVolTblStream[1][3];
 extern ccSndStrTbl strSndTbl[];
 
-void ccPortVolSet(int port, unsigned short vol);
-void ccSeOffLoop(int code, int id);
-void waterTest();
-void bgmChurch();
-void bgmBreed();
-void skillVoicePlay();
-void wavPlay();
-void evVoicePlay();
-void ccSndChangeOption();
-void ccSndGateHackCtrl();
-int checkPartyMenberNum(int n); // gcmn
 extern int pgRideFlag;
 
 static int seNum;

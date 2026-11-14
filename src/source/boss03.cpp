@@ -32,6 +32,7 @@
 #include "system/thread.h"
 #include "source/effect2.h"
 #include "source/bosseff.h"
+#include "source/enesub.h"
 
 extern ccParticleGeneratorParam g_leafDeadGen[];
 
@@ -40,11 +41,8 @@ class ccLayer;
 
 class ccSubstSearchTbl;
 
-void ccEntryCmnd(ccChar* cmnd); // gamectrl.cpp
-int ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* sp);
 class ccDamUprStr;
 extern ccChar* cmndPcRoot; // gamectrl.cpp
-void ccEnemyEffDust(float* lpos, int num, float scale);
 
 inline void SetTexMod(ccParticleGenerator* gp, signed short m)
 {

@@ -30,6 +30,7 @@
 #include "source/bosseff.h"
 #include "source/skillparam.h"
 #include "source/vector.h"
+#include "source/enesub.h"
 
 extern const ulong alphaBlendTbl[];
 
@@ -124,7 +125,6 @@ CINEMASKILLNAME_T _g_cinemaSkillName[72] = {
 };
 
 int checkPartyAnnihilation();
-void ccEnemyEffDust(float*, int, float);
 
 static inline void SetObjBlendType(ccObj* obj, int type)
 {

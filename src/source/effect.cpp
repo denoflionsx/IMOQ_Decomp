@@ -28,6 +28,7 @@
 #include "source/effect2.h"
 #include "source/effect.h"
 #include "source/vector.h"
+#include "source/skill.h"
 
 class ccLayer;
 class THUNDER_T;
@@ -183,25 +184,6 @@ static inline ccEffect* AllocEffect(int e)
 
     return ep;
 }
-
-ccEffect* ccNewEffect(int e);
-ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level);
-void effSkillTornadeObjectPos(float* tpos, float* v, int atr, int level);
-void effSkillTornadeObjectPos(float* tpos, float* offset, float* v, int atr, int level);
-void effSkillTornadeThunderPos(float* tpos, int level);
-void effSkillTornadeThunderPos(float* tpos, float* offset, int level);
-ccEffect* effFlareRing(float* pos, int col);
-ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, int atr);
-ccEffect* effUpheavalFlash(float* p, sceVu0FVECTOR r, float v, int n, int atr);
-int effCheckAttributeGuardEntry(ccChar* tp);
-ccEffect* effSmokeIce(float* p, float* r, float v, float s, int n);
-ccEffect* effSmokeSparks(float* p, float* r, float v, float s, int n);
-ccEffect* effSmokeLeaf(float* p, float* r, float v, float s, int n);
-ccEffect* effSmokeElectric(float* p, float* r, float v, float s, int n);
-ccEffect* effSmokeSmoke(float* p, float* r, float v, float s, int n);
-int ccSkillCheckType(ccSkillParam* sp);
-ccEffect* effHeal(ccChar* target, int level);
-ccEffect* effSkillStart(ccChar* tp, ccSkillParam* skp, int item, int sw);
 
 ccEffectTbl effectTbl[173] = {
     { "particle", "ANM_x300", 1 },

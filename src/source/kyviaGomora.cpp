@@ -16,10 +16,8 @@
 #include "source/player.h"
 #include "math.h"
 #include "source/common.h"
+#include "source/effect.h"
 #include "source/skill.h"
-
-class ccEffect;
-ccEffect* effSkillStart(ccChar* ch, int sid, int a, int b);
 
 struct Vec4 {
     float v[4];

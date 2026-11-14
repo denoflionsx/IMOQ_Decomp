@@ -26,15 +26,13 @@
 #include "source/boss.h"
 #include "source/common.h"
 #include "source/bosseff.h"
+#include "source/effect2.h"
 
 class ccBufferSampling;
 
 class ccBossEffCinemaFade;
 
 class ccDamUprStr;
-class ccEffectElement;
-int ccSkillCheckType(int id);
-ccEffectElement* effResistantShield(ccChar* ch, int type, int size);
 
 ccBoss02* ccBoss02::THIS;
 

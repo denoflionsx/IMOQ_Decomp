@@ -31,8 +31,6 @@
 #include "source/menuwin.h"
 #include "source/personal.h"
 
-ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level);
-
 int SkillEntryNum;
 ccSkill* nowSkillPtr;
 ccSkill* SkillEntryTop;
@@ -41,32 +39,7 @@ ccStream* xnote_ccs;
 // Unused; retail's link dropped it
 ccFileList skillTempFileList;
 
-int ccSkillCostCheck(ccChar*, int);
-int ccSkillCostCheck(ccChar*, ccSkillParam*);
-int ccSkillAttributeCheck(int);
-int ccSkillAttributeCheck(ccSkillParam*);
-int ccSkillRangeCheck(int, float);
-int ccSkillRangeCheck(ccSkillParam*, float);
-ccSkill* _ccSkillRequest(ccChar*, ccChar*, int, int);
-void ccSkillCheckNote(ccAnmNote*);
-int ccSkillCheckType(ccSkillParam*);
-int ccSkillDamage(ccChar*, ccChar*, ccSkillParam*, int);
-int ccSkillDamage(ccChar*, ccChar*, short&, int);
-int ccSkillDamage(ccChar*, ccChar*, ccSkillParam*, short&, int);
-int ccSkillDamage(ccChar*, float*, int, ccSkillParam*, int);
-int ccSkillDamage2(ccChar*, ccChar*, float*, int, ccSkillParam*, short&, int);
-int ccSkillRecovery(ccChar*, ccChar*, int, int);
-int ccSkillRecovery(ccChar*, float*, int, int);
-int ccSkillHold(ccChar*, ccChar*, int);
-int ccSkillHold(ccChar*, ccChar*, ccSkillParam*);
-int ccSkillHold(ccChar*, float*, int, int);
-int ccSkillHold(ccChar*, float*, int, ccSkillParam*);
-int ccSkillModifyCondition(ccChar*, ccChar*, int, int, int);
-int ccSkillModifyCondition(ccChar*, float*, int, int, int, int);
-ccEffect* effSkillStart(ccChar*, int, int, int);
 class ccDamUprStr;
-
-int ccSkillCheckType(int);
 
 void ccThSkill(void* data)
 {

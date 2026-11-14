@@ -27,7 +27,6 @@ extern char* timeIdolRankDefStr[];
 extern ccItemList playerDefaultItemList[24];
 extern ccItemList playerDefaultImportantItemList[24];
 extern ccItemList spcDefaultItemList[18][10];
-int ccGetItemPrice(int, int);
 extern short feTbl1[];
 extern short feTbl2[];
 extern short feTbl3[];
@@ -38,10 +37,6 @@ extern short feTblH[];
 extern short feTblA[];
 extern short feTblG[];
 extern short feTblB[];
-
-ccEquipmentParam* ccGetEquipParam(int, int);
-int ccGetItemIcon(int, int);
-ccEquipmentParam* ccGetEquipParam(int);
 
 short f_limitTbl[20] = {
     5, 15, 26, 38, 51, 11, 21, 36, 52, 69, 9, 19, 30, 42, 55, 15, 25, 40, 56, 73,

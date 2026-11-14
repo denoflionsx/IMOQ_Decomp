@@ -236,11 +236,6 @@ extern unsigned int mc03b_DrawModel1[];
 extern unsigned int mc03m_DrawModel0[];
 extern unsigned int mc03m_DrawModel1[];
 
-void ccAnmCtrlFVec3_Set(float*, char*&, unsigned int, unsigned int);
-void ccAnmCtrlFVec3_Set(float (*)[4], char*&, unsigned int, unsigned int);
-
-int DecodeShadowModel(ccMmatChunk*, ccChunkIndex*, ccStreamReader*, ccVertexMinMum&);
-
 extern void (*funcDefaultNoteProcess)(ccAnmNote*);
 
 void ccSetHitData(HIT_POLYGON* hit, float (*vt)[4], int, unsigned int attlibute)

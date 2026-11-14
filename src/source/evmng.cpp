@@ -540,9 +540,7 @@ static void ccRegisterDifficultyEnemy();
 static void ccRegisterRegularNpc();
 static void ccRegisterRandomNpc(int entNum);
 static void ccEntryRandomNpc();
-ccTscb* ccBossEntryStart(int bn);
 void ccSetDog();
-unsigned char ccCheckActiveObject();
 int ccGetStreamDemoMsg();
 
 inline void SetBgColor(ccSystem* sys, unsigned int color)

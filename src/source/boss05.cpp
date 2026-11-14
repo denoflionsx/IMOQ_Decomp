@@ -140,10 +140,7 @@ public:
 }; /* size 0x294E0 */
 typedef char check_size_ccBoss05Brother[sizeof(ccBoss05Brother) == 0x294E0 ? 1 : -1];
 
-ccEffectElement* effResistantShield(ccChar* ch, int type, int t);
-int ccSkillCheckType(int id);
 class ccDamUprStr;
-ccEffect* effSkillStart(ccChar* ch, int id, int p0, int p1);
 
 // For party member n
 // Event camera views vp from offset rotated by d

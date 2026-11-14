@@ -1140,4 +1140,6 @@ ccEffectElement* ccSkillTornadeElementsGenerate(ccSkill* skillPtr, int level);
 ccEffectElement* ccSummonsElementGenerate(ccSkill* skillPtr, int attr, int level);
 ccEffectElement* ccUpheavalElementGenerate(ccSkill* skillPtr, int level);
 
+ccEffectElement* effResistantShield(ccChar* ch, int type, int size);
+
 #endif

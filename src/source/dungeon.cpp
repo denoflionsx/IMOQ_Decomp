@@ -189,9 +189,6 @@ static inline void SetupRoomLightSecondary(ROOMLIGHT* roomlight, ccStream* strea
 
 void waterUVModifi(ccObj* obj);
 
-unsigned char ccCheckActiveObject();
-unsigned char ccCheckActiveObject(int floor, int block);
-
 static inline void ChangeObjectTexture(ccObj* obj, ccTexChunk* tex, ccTexChunk* check)
 {
     if (obj->model) {

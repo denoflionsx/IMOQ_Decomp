@@ -165,8 +165,6 @@ public:
 typedef char check_size_ccBoss04[sizeof(ccBoss04) == 0x29580 ? 1 : -1];
 #endif
 
-ccEffect* effSkillStart(ccChar* ch, int id, int p0, int p1);
-
 inline void OpenDrainMenu(ccMenuCtrl* m, int n)
 {
     m->streamNum = 68;

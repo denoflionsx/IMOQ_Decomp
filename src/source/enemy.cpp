@@ -23,18 +23,11 @@
 #include "system/libccs.h"
 #include "system/system.h"
 #include "source/common.h"
+#include "source/effect2.h"
 #include "source/skill.h"
 #include "source/sndlib.h"
 
 static ccEnemy* ccEnemyNoteChar;
-
-int ccSkillCheckType(int id);
-class ccEffectElement;
-ccEffectElement* effResistantShield(ccChar* ch, int type, int t);
-int ccSkillCostCheck(ccChar* ch, ccSkillParam* spp);
-int ccSkillRangeCheck(ccSkillParam* param, float dist);
-int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* param, int flag);
-ccEffect* effSkillStart(ccChar* tp, ccSkillParam* param, int item, int sw);
 
 void ccEnemyInfluence(ccChar* p)
 {

@@ -6,6 +6,7 @@
 #include "source/menu.h"
 #include "source/message.h"
 #include "source/mother.h"
+#include "source/sdmng.h"
 #include "source/skillparam.h"
 #include "source/sndlib.h"
 #include "source/spcchar.h"
@@ -25,9 +26,6 @@
 extern ccSprite* menuWin; // menuwin.cpp
 extern ccSkillParam skillTbl[];
 extern char* cheatHpStr;
-
-char* ccGetItemName(ccItemList* item);
-char* ccGetItemName(int category, int id);
 
 // Window width and left edge, in pixels
 #define BOOK_WIN_W(type) ((BookOfs[(type) * 3 + 1] + 2) * 14)

@@ -111,4 +111,6 @@ void ccRegisterInu();
 void ccSetChibiGuso();
 int ccPgAdultCheck(int townNum, int pgType);
 
+void ccAddRequestFileListInu();
+
 #endif

@@ -290,6 +290,8 @@ void ccOpenGameOverMenu();
 int ccGetNowMaxColor(int n, int m);
 int ccGetParamColor(int n0, int n1);
 
+void ccThMenu(void* data);
+
 inline void SetPlAttack(short f, ccMenuCtrl* m)
 {
     m->plAttack = f;

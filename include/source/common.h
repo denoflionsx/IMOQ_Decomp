@@ -364,6 +364,9 @@ void ccMulAttribute(ccAttribute*, ccAttribute*, int);
 void ccMulBattleAbility(ccBattleAbility*, ccBattleAbility*, int);
 void ccStoreSpcConditionOne(ccChar*);
 
+ccEquipmentParam* ccGetEquipParam(int type, int i);
+ccEquipmentParam* ccGetEquipParam(int i);
+
 inline short MaxHPOf(ccChar* c)
 {
     return c->maxHP;

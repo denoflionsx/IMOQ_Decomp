@@ -56,10 +56,6 @@ short daOAK;
 extern int pgR;
 
 static void Influence(ccChar* p);
-int ccSkillRangeCheck(int id, float dist);
-
-int ccSkillCheckType(int id);
-ccEffect* effSkillStart(ccChar* cp, int id, int item, int sw);
 
 static const char playerAnimTbl[26][21] = {
     "ANM_ctu1nut0", "ANM_ctu1nut1", "ANM_ctu1nut2", "ANM_ctu1nut3", "ANM_ctu1nut4", "ANM_ctu1run0", "ANM_ctu1wal0",  "ANM_ctu1dmg0", "ANM_ctu1dmg1",

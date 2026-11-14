@@ -55,4 +55,9 @@ void ccSpcSetOperation();
 void ccSpcShoutOperationName();
 void ccThSpcDelete(void* data);
 
+void ccGetStartPositions(int f1, int f2, int f3);
+void ccThSpc(void* data);
+void rebootSpcManager();
+void ccAddRequestFileListSpc();
+
 #endif

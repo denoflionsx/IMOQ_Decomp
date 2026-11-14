@@ -60,7 +60,6 @@ ccSpcChar* ccFellow15Start(int a, int b);
 ccSpcChar* ccFellow16Start(int a, int b);
 ccSpcChar* ccFellow17Start(int a, int b);
 
-int ccSkillCheckType(int id);
 extern char* chatActionStr;
 extern char* chatMenuStr;
 int ccAISysMsgSendP(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time, int p,
@@ -297,7 +296,6 @@ void ccSpcChar::DeleteWeaponCCS()
 {
     ccSpcManager.ChangeWeaponOldNewCcs(SpcListNum);
 }
-ccEquipmentParam* ccGetEquipParam(int type, int id);
 
 void ccSpcChar::ArmsEffect()
 {

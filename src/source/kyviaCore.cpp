@@ -20,12 +20,10 @@
 #include "source/eventarea.h"
 #include "source/player.h"
 #include "source/common.h"
+#include "source/effect2.h"
+#include "source/skill.h"
 
 class ccDummyPosChunk;
-
-int ccSkillCheckType(int id);
-class ccEffectElement;
-ccEffectElement* effResistantShield(ccChar* ch, int type, int t);
 
 static char* kyviaCoreAnmTbl[18] = {
     "ANM_ex0cnut0", "ANM_ex0cdmg0", "ANM_ex0cdmg0", "ANM_ex0cmag0", "ANM_ex0cmag0", 0, 0, 0, 0,

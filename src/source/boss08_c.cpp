@@ -25,6 +25,7 @@
 #include "system/libccs2.h"
 #include "source/common.h"
 #include "source/bosseff.h"
+#include "source/effect2.h"
 
 class ccDamUprStr;
 class ccBufferSampling;
@@ -155,10 +156,6 @@ typedef char check_size_ccBoss08_c[sizeof(ccBoss08_c) == 0xa4f30 ? 1 : -1];
 int ccBossEffGenerateEyeCreate(float* pos);
 
 void _RefrectLaserCB(ccChar* ch);
-
-class ccEffectElement;
-ccEffectElement* effResistantShield(ccChar* ch, int type, int t);
-int ccSkillCheckType(int id);
 
 // Returns tpos + (x, 0, z) rotated by d
 static inline void GetOffsetPos(float* out, float* tpos, float d, float x, float z)

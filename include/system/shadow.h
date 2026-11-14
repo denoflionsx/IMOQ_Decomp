@@ -7,6 +7,10 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 
+class ccMmatChunk;
+class ccStreamReader;
+class ccVertexMinMum;
+
 class ccView;
 
 class ccShadowChunk : public ccChunkBasis {
@@ -406,5 +410,7 @@ public:
     /* 0x150 */ shdTransDma4 d2;
 }; /* size 0x160 */
 typedef char check_size_shdTransPacket[sizeof(shdTransPacket) == 0x160 ? 1 : -1];
+
+int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* readBuff, ccVertexMinMum& vmm);
 
 #endif

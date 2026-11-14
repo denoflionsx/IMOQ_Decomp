@@ -38,4 +38,6 @@ void ccCtrlRecoveryReq();
 void ccInitFlyFont();
 void ccInitRecoveryReq();
 
+void ccThGameCtrl(ccTscb* tsm);
+
 #endif

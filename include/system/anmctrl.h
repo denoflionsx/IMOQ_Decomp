@@ -283,4 +283,7 @@ void ccAnmCtrlRot_Init(char*& work, void* ctrl, unsigned int flag);
 void* ccAnmCtrlRot_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax);
 void ccAnmCtrlRot_Set(float (*m0)[4], char*& work, unsigned int time, unsigned int flag);
 
+void ccAnmCtrlFVec3_Set(float* vec, char*& work, unsigned int time, unsigned int flag);
+void ccAnmCtrlFVec3_Set(float (*m1)[4], char*& work, unsigned int time, unsigned int flag);
+
 #endif

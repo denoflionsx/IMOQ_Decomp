@@ -175,4 +175,9 @@ void ccInitRegisterNpc();
 void ccThDrainEnemyDelete(void* t);
 void ccThEntryCtrlDelete(void* t);
 
+unsigned char ccCheckActiveObject();
+unsigned char ccCheckActiveObject(int floor, int block);
+void ccAddRequestFileListEntry();
+void ccThEntryCtrl(void* data);
+
 #endif

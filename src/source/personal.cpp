@@ -114,14 +114,7 @@ extern char* arriveSigmaMessages[];
 extern char* arriveOmegaMessages[];
 extern char* arriveThetaMessages[];
 
-int ccSkillCheckType(int id);
-int ccSkillCostCheck(ccChar* p, int sid);
-int ccSkillCheckType(ccSkillParam* param);
 // Member of ccChar that common.h hides from other units
-void disbandSpc(int spcID);
-ccEquipmentParam* ccGetEquipParam(int type, int id);
-int ccSkillAttributeCheck(int id);
-int ccSkillRangeCheck(int sid, float range);
 void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn);
 
 // Unused; retail's link dropped it

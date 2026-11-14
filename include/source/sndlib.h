@@ -188,6 +188,15 @@ int ccWordsPlay(int code, ccChar* cp);
 void ccMesVoicePlay();
 void ccSeOnPCStep(ccChar* pc);
 
+void ccSndChangeOption();
+void waterTest();
+void bgmChurch();
+void bgmBreed();
+void skillVoicePlay();
+void wavPlay();
+void evVoicePlay();
+void ccSndGateHackCtrl();
+
 inline int SeVolOf(ccSound* s)
 {
     return s->seVol;

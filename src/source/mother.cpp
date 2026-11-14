@@ -12,16 +12,25 @@ int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 
 
 #include "source/camera.h"
 #include "source/ccSaveData.h"
+#include "source/desktop.h"
+#include "source/entctrl.h"
 #include "source/event.h"
 #include "source/evmng.h"
 #include "source/filelib.h"
+#include "source/gamectrl.h"
+#include "source/hit.h"
+#include "source/menu.h"
 #include "source/mother.h"
 #include "source/party.h"
+#include "source/pgbreed.h"
 #include "source/sdmng.h"
+#include "source/skill.h"
 #include "source/sndlib.h"
 #include "source/sndSYS.h"
+#include "source/spc.h"
 #include "source/spcchar.h"
 #include "source/stream.h"
+#include "source/toppage.h"
 #include "source/wavetbl.h"
 #include "source/world_man.h"
 #include "system/fade.h"
@@ -34,24 +43,8 @@ int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 
 // The LCF's table: main's address, then the overlays'
 extern void* _overlay_group_addresses[];
 
-void ccThToppage(void* data); // toppage
 void ccThDemo(void* data); // demo
-void ccThDesktop(void* data); // desktop
-void ccThEntryCtrl(void* data); // gcmn
-void ccThGameCtrl(ccTscb* tsm); // gcmn
-void ccThMenu(void* data); // gcmn
-void ccThSkill(void* data); // gcmn
-void ccThSpc(void* data); // gcmn
 void ccAddRequestFileListDemo(); // demo
-void ccAddRequestFileListDesktop(); // desktop
-void ccAddRequestFileListToppage(); // toppage
-void ccAddRequestFileListEntry(); // gcmn
-void ccAddRequestFileListSpc(); // gcmn
-void ccAddRequestFileListInu(); // gcmn
-void ccStoreSpcCondition(); // gcmn
-void initHitCheck(); // gcmn
-void ccGetStartPositions(int a, int b, int c); // gcmn
-void rebootSpcManager(); // gcmn
 
 unsigned char ResetOpFlg;
 void* overlay_loadaddr_1 = _overlay_group_addresses[1];

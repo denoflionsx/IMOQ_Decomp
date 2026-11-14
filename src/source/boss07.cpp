@@ -26,6 +26,7 @@
 #include "source/areab0.h"
 #include "source/effect2.h"
 #include "source/bosseff.h"
+#include "source/effect.h"
 
 inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
 {
@@ -90,11 +91,6 @@ public:
     static ccBoss07* cmn_thisPtr;
 }; /* size 0x293b0 */
 typedef char check_size_ccBoss07[sizeof(ccBoss07) == 0x293b0 ? 1 : -1];
-
-ccEffect* effSkillStart(ccChar* ch, int id, int p0, int p1);
-class ccEffectElement;
-ccEffectElement* effResistantShield(ccChar* ch, int type, int t);
-int ccSkillCheckType(int id);
 
 ccBoss07* ccBoss07::cmn_thisPtr;
 

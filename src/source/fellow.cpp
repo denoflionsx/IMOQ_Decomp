@@ -47,10 +47,6 @@ inline void CopyVec(float* d, float* s)
 class ccEffect;
 int ccAISysMsgSendP(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time, int p,
                     void* data);
-int ccSkillCostCheck(ccChar* ch, int sid);
-int ccSkillRangeCheck(int sid, float range);
-int ccSkillCheckType(int id);
-ccEffect* effSkillStart(ccChar* ch, int sid, int a, int b);
 
 ccFellow::~ccFellow()
 {

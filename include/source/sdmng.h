@@ -2,6 +2,8 @@
 #ifndef SDMNG_H
 #define SDMNG_H
 
+class ccItemList;
+
 class ccEquipment;
 class ccSpcParam;
 
@@ -88,5 +90,12 @@ void ccAddSkill(short*, int);
 int ccCheckSkillCount(ccEquipment*, int, ccSpcParam*);
 void ccDelSkill(short*, int);
 int ccGetEquipmentNum(ccEquipment*, int);
+
+char* ccGetItemName(int category, int id);
+char* ccGetItemName(ccItemList* il);
+int ccGetItemIcon(int category, int id);
+int ccGetItemIcon(ccItemList* il);
+int ccGetItemPrice(int category, int id);
+int ccGetItemPrice(ccItemList* il);
 
 #endif

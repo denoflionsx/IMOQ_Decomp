@@ -305,4 +305,6 @@ void ccSetMat2Rot(float (*mat)[4], float* rot);
 
 unsigned int hsv2rgb(unsigned int hsv);
 
+void ccEnemyEffDust(float* lpos, int num, float scale);
+
 #endif
