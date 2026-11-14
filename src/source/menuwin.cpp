@@ -258,6 +258,7 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
     int w;
     float x = dx;
     float y = dy;
+    int cnt;
 
     switch (cn) {
     case 0:
@@ -266,7 +267,7 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
         dy -= 8.0f;
         MakePacket(26, 1);
         MakePacket(38, 1);
-        len = 0;
+        cnt = 0;
         if (str) {
             for (;;) {
                 if ((w = *str++) == 0) {
@@ -274,7 +275,7 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
                 }
 
                 PutLabelChar(this, w);
-                len++;
+                cnt++;
             }
         }
 

@@ -142,7 +142,6 @@ public:
         t->name = n;
     }
     void StartThreads();
-    void DeleteStreams();
 }; /* size 0x334 */
 typedef char check_size_ccStreamLoadPlay[sizeof(ccStreamLoadPlay) == 0x334 ? 1 : -1];
 

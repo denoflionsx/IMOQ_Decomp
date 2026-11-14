@@ -37,25 +37,6 @@ inline void ccStreamLoadPlay::SetBuffers()
     reader2.SetStreamBuffer(adrs2, 0x8000, 4, ccCheckReadBlock, 0);
 }
 
-inline void ccStreamLoadPlay::DeleteStreams()
-{
-    int i;
-
-    for (i = 0; i < ccsNum; i++) {
-        if (ccsTbl[i].type == -1) {
-            delete ccsTbl[i].adrs;
-        }
-    }
-
-    for (i = 0; i < onmNum; i++) {
-        if (onmTbl[i]) {
-            ccLoadStreamOnMemDelete(onmTbl[i]);
-            delete onmTbl[i];
-            onmTbl[i] = 0;
-        }
-    }
-}
-
 ccStreamLoadPlay* strPtr;
 static int streamEndFlag;
 
@@ -550,7 +531,20 @@ void ccStreamLoadPlay::RequestStrPlay(int param)
 
     ccLayer::active = saveLayer;
     ccDrawEnv::active = saveDrawEnv;
-    DeleteStreams();
+    for (i = 0; i < ccsNum; i++) {
+        if (ccsTbl[i].type == -1) {
+            delete ccsTbl[i].adrs;
+        }
+    }
+
+    for (i = 0; i < onmNum; i++) {
+        if (onmTbl[i]) {
+            ccLoadStreamOnMemDelete(onmTbl[i]);
+            delete onmTbl[i];
+            onmTbl[i] = 0;
+        }
+    }
+
     do {
         ccBreathThread(1);
     } while (!tsm0->param[1] || !tsm1->param[1]);
@@ -925,7 +919,20 @@ void ccStreamLoadPlay::RequestStrPlayGH(int nowArea, int afterArea)
 
     ccLayer::active = saveLayer;
     ccDrawEnv::active = saveDrawEnv;
-    DeleteStreams();
+    for (i = 0; i < ccsNum; i++) {
+        if (ccsTbl[i].type == -1) {
+            delete ccsTbl[i].adrs;
+        }
+    }
+
+    for (i = 0; i < onmNum; i++) {
+        if (onmTbl[i]) {
+            ccLoadStreamOnMemDelete(onmTbl[i]);
+            delete onmTbl[i];
+            onmTbl[i] = 0;
+        }
+    }
+
     do {
         ccBreathThread(1);
     } while (!tsm0->param[1] || !tsm1->param[1]);
