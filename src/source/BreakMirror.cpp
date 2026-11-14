@@ -7,6 +7,7 @@
 #include "source/boss02.h"
 #include "source/calc.h"
 #include "source/hit.h"
+#include "source/bosscam.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 

@@ -7,6 +7,7 @@
 #include "source/mother.h"
 #include "source/opening.h"
 #include "source/sndlib.h"
+#include "source/DataControl.h"
 #include "system/thread.h"
 
 static ccFileList DemoFileList[5] = {

@@ -22,6 +22,7 @@
 #include "math.h"
 #include "string.h"
 #include "source/seWavTbl.h"
+#include "source/town01.h"
 
 extern SE_NT* spcSeTbl[];
 extern SE_NT* enemySeTbl[];

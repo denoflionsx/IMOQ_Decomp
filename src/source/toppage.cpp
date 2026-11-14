@@ -6,6 +6,7 @@
 #include "source/mother.h"
 #include "source/sndlib.h"
 #include "source/toppage.h"
+#include "source/bbsmsg.h"
 #include "system/fade.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"

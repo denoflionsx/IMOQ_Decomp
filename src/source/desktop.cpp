@@ -4,6 +4,11 @@
 #include "source/filelib.h"
 #include "source/walltbl.h"
 #include "source/ccSaveData.h"
+#include "source/acces.h"
+#include "source/audio.h"
+#include "source/mailer.h"
+#include "source/savedata.h"
+#include "source/webnews.h"
 #include "system/libccs.h"
 #include "system/thread.h"
 

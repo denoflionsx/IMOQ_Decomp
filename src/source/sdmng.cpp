@@ -17,6 +17,7 @@
 #include "system/font.h"
 #include "source/walltbl.h"
 #include "source/wavetbl.h"
+#include "source/message.h"
 
 extern ccSpcParamData charTbl[];
 class ccEvMsgData;

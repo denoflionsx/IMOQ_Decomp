@@ -16,6 +16,7 @@
 #include "source/camera.h"
 
 #include "source/area03.h"
+#include "source/menuwin.h"
 
 extern ccEvMsgData kiteSelfTalk[];
 

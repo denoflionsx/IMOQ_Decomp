@@ -28,6 +28,7 @@
 #include "source/areabk0.h"
 #include "source/effect2.h"
 #include "source/bosseff.h"
+#include "source/skillparam.h"
 
 extern const ulong alphaBlendTbl[];
 
