@@ -83,50 +83,35 @@ static inline float EffectPatternTransparency(ccEff* eff, unsigned short frame)
     return eff->transparency * ((float)eff->pat[frame].transparency / 4096.0f);
 }
 
-class ROOMLIGHT {
-public:
-    /* 0x00 */ int patNum;
-    /* 0x04 */ int patNum2;
-    /* 0x10 */ sceVu0FVECTOR effPos;
-    /* 0x20 */ sceVu0FVECTOR effPos2;
-    /* 0x30 */ ccEff* eff;
-    /* 0x34 */ ccEff* eff2;
-    /* 0x38 */ ccOmniLight* light;
-    /* 0x3C */ int use;
+inline ROOMLIGHT::ROOMLIGHT()
+{
+    use = 0;
+    patNum = 0;
+    patNum2 = 0;
+    eff = 0;
+    eff2 = 0;
+    light = 0;
+}
 
-    ROOMLIGHT()
-    {
-        use = 0;
-        patNum = 0;
-        patNum2 = 0;
-        eff = 0;
-        eff2 = 0;
-        light = 0;
-    }
-
-    void Draw()
-    {
-        if (eff) {
-            eff->Draw(effPos, patNum);
-            if (eff2) {
-                eff2->Draw(effPos2, patNum2);
-                patNum2++;
-                if (patNum2 >= eff2->patNum) {
-                    patNum2 = 0;
-                }
-            }
-
-            light->intensity = EffectPatternTransparency(eff, patNum);
-            patNum++;
-            if (patNum >= eff->patNum) {
-                patNum = 0;
+inline void ROOMLIGHT::Draw()
+{
+    if (eff) {
+        eff->Draw(effPos, patNum);
+        if (eff2) {
+            eff2->Draw(effPos2, patNum2);
+            patNum2++;
+            if (patNum2 >= eff2->patNum) {
+                patNum2 = 0;
             }
         }
-    }
 
-    ~ROOMLIGHT();
-}; /* size 0x40 */
-typedef char check_size_ROOMLIGHT[sizeof(ROOMLIGHT) == 0x40 ? 1 : -1];
+        light->intensity = EffectPatternTransparency(eff, patNum);
+        patNum++;
+        if (patNum >= eff->patNum) {
+            patNum = 0;
+        }
+    }
+}
 
 static inline void SetWorldPos(ccCoord* c, float* p)
 {

@@ -16,7 +16,6 @@ class EDITDUNGEON;
 class FIREFLY;
 class GIMPOS;
 class LEAF;
-class ROOMLIGHT;
 class BLOCKOBJECT_INFO;
 class ccEff;
 class ccCoord;
@@ -103,6 +102,25 @@ public:
 typedef char check_size_EDITDUNGEON[sizeof(EDITDUNGEON) == 0x18 ? 1 : -1];
 
 EDITDUNGEON* GetEditDungeonPtr(int evNumber);
+
+class ROOMLIGHT {
+public:
+    /* 0x00 */ int patNum;
+    /* 0x04 */ int patNum2;
+    /* 0x10 */ sceVu0FVECTOR effPos;
+    /* 0x20 */ sceVu0FVECTOR effPos2;
+    /* 0x30 */ ccEff* eff;
+    /* 0x34 */ ccEff* eff2;
+    /* 0x38 */ ccOmniLight* light;
+    /* 0x3C */ int use;
+
+    ROOMLIGHT();
+
+    void Draw();
+
+    ~ROOMLIGHT();
+}; /* size 0x40 */
+typedef char check_size_ROOMLIGHT[sizeof(ROOMLIGHT) == 0x40 ? 1 : -1];
 
 class DUNGEON {
 public:

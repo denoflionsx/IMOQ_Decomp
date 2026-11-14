@@ -2,8 +2,8 @@
 #ifndef ROOTTOWN_H
 #define ROOTTOWN_H
 
-class STATICMODEL;
-class STATICOBJECT;
+#include "source/sobj.h"
+
 class ccAnm;
 class ccBltGrpChunk;
 class ccClump;

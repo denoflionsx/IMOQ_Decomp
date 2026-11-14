@@ -3,12 +3,11 @@
 #define WORLD_MAN_H
 
 #include "libvu0.h"
+#include "source/eventarea.h"
+#include "source/roottown.h"
+#include "source/world.h"
 
-class DUNGEON;
-class EVENTAREA;
-class ROOTTOWN;
 class WORDPARAM;
-class WORLD;
 class ccBufferSampling;
 class ccDistantLight;
 class ccLayer;

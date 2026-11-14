@@ -4,19 +4,14 @@
 
 #include "libvu0.h"
 #include "source/dungeon.h"
+#include "source/field.h"
+#include "source/fieldmesh.h"
+#include "source/fobject.h"
+#include "source/fractal.h"
+#include "source/snow.h"
+#include "source/tobj.h"
 
-class BIRD;
-class FCOVER;
-class FIELD;
-class FIELD_MESH;
-class FIREFLY;
-class FIREFLY2;
-class FOBJECT;
-class FOBJECT2;
 class FOBJECT_INFO_TABLE;
-class LENSFLARE;
-class SNOW;
-class TOBJ;
 class ccAnm;
 class ccBltGrpChunk;
 class ccClump;

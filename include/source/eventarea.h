@@ -2,8 +2,8 @@
 #ifndef EVENTAREA_H
 #define EVENTAREA_H
 
-class STATICMODEL;
-class STATICOBJECT;
+#include "source/sobj.h"
+
 class ccAnm;
 class ccBltGrpChunk;
 class ccClump;
