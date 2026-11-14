@@ -7777,10 +7777,7 @@ void DUNGEON::EntryBreakObject()
 {
     int i;
     ROOMDATA* roomdata;
-    int type4;
-    int type5;
-    int type6;
-    int type7;
+    int objType[4];
 
     if (type == 8 || type == 9) {
         return;
@@ -7802,39 +7799,39 @@ void DUNGEON::EntryBreakObject()
     switch (type) {
     case 0:
     case 4:
-        type4 = 8;
-        type5 = 10;
-        type6 = 7;
-        type7 = 12;
+        objType[0] = 8;
+        objType[1] = 10;
+        objType[2] = 7;
+        objType[3] = 12;
         break;
     case 1:
     case 5:
-        type4 = 8;
-        type5 = 9;
-        type6 = 7;
-        type7 = 12;
+        objType[0] = 8;
+        objType[1] = 9;
+        objType[2] = 7;
+        objType[3] = 12;
         break;
     case 2:
     case 6:
-        type4 = 10;
-        type5 = 9;
-        type6 = 11;
-        type7 = 12;
+        objType[0] = 10;
+        objType[1] = 9;
+        objType[2] = 11;
+        objType[3] = 12;
         break;
     case 3:
     case 7:
-        type4 = 13;
-        type5 = 14;
-        type6 = 11;
-        type7 = 12;
+        objType[0] = 13;
+        objType[1] = 14;
+        objType[2] = 11;
+        objType[3] = 12;
         break;
     }
 
     EntryBreakObjectMain("OBJ_0pr2*", 0);
-    EntryBreakObjectMain("OBJ_0pr4*", type4);
-    EntryBreakObjectMain("OBJ_0pr5*", type5);
-    EntryBreakObjectMain("OBJ_0pr6*", type6);
-    EntryBreakObjectMain("OBJ_0pr7*", type7);
+    EntryBreakObjectMain("OBJ_0pr4*", objType[0]);
+    EntryBreakObjectMain("OBJ_0pr5*", objType[1]);
+    EntryBreakObjectMain("OBJ_0pr6*", objType[2]);
+    EntryBreakObjectMain("OBJ_0pr7*", objType[3]);
 }
 
 static inline int ServerOf(ccGame* g)

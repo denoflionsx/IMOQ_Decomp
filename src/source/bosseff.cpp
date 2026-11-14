@@ -2062,11 +2062,7 @@ void ccBossEffLight::Draw()
             color = ((count >= 2) & 255) | ((count << 16) | (((count >= 2) & 255) << 8));
             light->SetColor(color, 1.0f);
             {
-                ccOmniLight* l = light;
-
-                sceVu0UnitMatrix(l->matrix);
-                sceVu0TransMatrix(l->matrix, l->matrix, Pos);
-                l->matCalcSW = 1;
+                light->SetTransMatrix(Pos);
             }
             break;
         case 1:
@@ -2090,11 +2086,7 @@ void ccBossEffLight::Draw()
             if (count % 3 == 0) {
                 light->SetColor(0x555555, 1.0f);
                 {
-                    ccOmniLight* l = light;
-
-                    sceVu0UnitMatrix(l->matrix);
-                    sceVu0TransMatrix(l->matrix, l->matrix, Pos);
-                    l->matCalcSW = 1;
+                    light->SetTransMatrix(Pos);
                 }
             }
             else {
@@ -2158,11 +2150,7 @@ void ccBossEffLight::Draw()
             color = count;
             light->SetColor(color, 1.0f);
             {
-                ccOmniLight* l = light;
-
-                sceVu0UnitMatrix(l->matrix);
-                sceVu0TransMatrix(l->matrix, l->matrix, Pos);
-                l->matCalcSW = 1;
+                light->SetTransMatrix(Pos);
             }
             break;
         }
