@@ -568,9 +568,8 @@ the only other float local.
 
 Boss03's wave functions emit their own animation-name string and
 `ExecPatternIndex` its skill-ID initializer, so the object carries neither
-rodata fallback. `ExecPatternIndex` is linked with its labeled identical-arm
-`FAKEMATCH`: retail keeps an empty pattern-9 branch whose original statement is
-unknown. `SetupLaserShock` declares its locals in the retail
+rodata fallback. `ExecPatternIndex` keeps retail's empty pattern-9 case.
+`SetupLaserShock` declares its locals in the retail
 debug-record order and reuses `li`: it first holds the frame index's parity, then
 the paired leaf index. That evaluates the parity test before the shock address,
 as retail does; a fresh conditional evaluates it afterward.
@@ -610,7 +609,6 @@ afterward preserves `getNewCell`'s call to `initCell`.
 The inferred `insertCell` helper groups linking and lifetime interpolation.
 `interpolateCell` caches all four source positions before transforming them; MWCC
 eliminates the fixed-index array and preserves the retail locals and debug locations.
-`ccEnemyBrPart::anim` keeps a labeled `FAKEMATCH` declaration.
 
 A member object with a user-declared destructor makes the enclosing constructor
 keep `this` in a stack slot and reload it for every access. Enesub's empty
@@ -649,8 +647,7 @@ pointer inside the inline call.
 `OnThinkTransfer` reuses its `t` opacity local across both fades and shares the
 radius assignment between `genR` and `outR`. Its unused afterimage setup remains
 because retail code and DWARF retain it.
-Boss04 keeps labeled `FAKEMATCH` declarations in `OnThinkDmg`, `OnThinkWave`,
-and `OnMeteoSworm`; no natural spelling for their float-argument order is known.
+Boss04's float-argument orders come from its `stale_hascall` lists.
 
 MWCC accepts assignment between fixed-size arrays. NameEntry's 38-byte character
 row copy uses this extension and emits an inline two-byte copy loop; `memcpy`
@@ -1543,7 +1540,12 @@ left over from matching units one at a time. When merging one, take the types fr
 records: a member recorded as returning `unsigned char` was declared `int` in some
 callers to avoid a mask, and with the real type `!f()` needs none while `f() == 0` gets
 one. Retail loading a call's argument before its receiver pointer means the call sat in
-an inline function that took the argument as a parameter.
+an inline function that took the argument as a parameter. A variable's record takes the
+type of the first declaration its unit sees: `extern const ulong alphaBlendTbl[];` in
+`system.h` would make `system.cpp` record its `[9]` definition as `[]`, so retail's
+`system.cpp` and `syslayer.cpp` never saw the unsized declaration the five other users
+spell. A caller's return type can matter too: `particle.cpp` needs `int RAD2DEG(float)`
+where `calc.h`'s `short` adds a sign extension.
 
 Retail's line table gives the source line of every instruction. When one line covers a
 loop, an auto-inlined callee and an assignment (`ccModelHitCheckQ`), it was one statement
