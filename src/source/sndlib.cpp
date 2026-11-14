@@ -672,7 +672,7 @@ void ccSeOnPCStep(ccChar* pc)
     sceVu0FVECTOR pos;
     int hitAttr;
 
-    hitAttr = pc->hitAttribute;
+    hitAttr = pc->GetHitAttribute();
     sceVu0CopyVector(pos, pc->pos);
     name = pc->base->id;
     code = seHitAttr(hitAttr);
@@ -809,7 +809,7 @@ void ccSeSetParamPC(unsigned int param, ccChar* ch, int ccstype)
     char note;
 
     if (param == 0) {
-        hitAttr = ch->hitAttribute;
+        hitAttr = ch->GetHitAttribute();
         sceVu0CopyVector(pos, ch->pos);
         code = seHitAttr(hitAttr);
         if (code == 202) {

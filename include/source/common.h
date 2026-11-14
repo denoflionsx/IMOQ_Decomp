@@ -289,6 +289,10 @@ public:
         ccChar* c = cmndLink;
         return c;
     }
+    int GetHitAttribute()
+    {
+        return hitAttribute;
+    }
 }; /* size 0xe0 */
 
 class ccCharHit {

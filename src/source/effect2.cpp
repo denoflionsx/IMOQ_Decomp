@@ -719,7 +719,7 @@ void ccFallElement::Main()
                     int tType;
                     int ID;
 
-                    creator = m_skillPtr->creator;
+                    creator = m_skillPtr->GetCreator();
                     sceVu0CopyVector(tPos, m_skillPtr->tPos);
                     tType = m_skillPtr->tType;
                     ID = m_skillPtr->ID;
@@ -904,7 +904,7 @@ void ccThunderFallElement::Main()
             int tType;
             int ID;
 
-            creator = m_skillPtr->creator;
+            creator = m_skillPtr->GetCreator();
             sceVu0CopyVector(tPos, m_skillPtr->tPos);
             tType = m_skillPtr->tType;
             ID = m_skillPtr->ID;

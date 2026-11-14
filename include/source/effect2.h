@@ -111,6 +111,10 @@ public:
     {
         return next;
     }
+    ccChar* GetCreator()
+    {
+        return creator;
+    }
     int Main();
     void NoteEventAffect(unsigned int);
     void ConditionModifySystem();

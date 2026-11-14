@@ -448,7 +448,7 @@ void ccChar::ConditionTimeCount()
     int t;
     int sv;
 
-    t = base->type;
+    t = GetType();
     if (t & 7) {
         ccSpcParam* b = (ccSpcParam*)GetPersonality();
 
@@ -762,7 +762,7 @@ void ccChar::ConditionBattleEffect()
     condition.critical = 0;
     condition.dying = 0;
     condition.invincible = 0;
-    t = base->type;
+    t = GetType();
     if (t & 7) {
         eq = &((ccSpcParam*)personality)->equipment;
         eqp = ccGetEquipHeadParam(eq->head);
@@ -937,9 +937,9 @@ void ccClearSpcCondition()
 {
     int i;
     int id;
-    int df;
     ccSpcChar* ch;
     ccCondition* con;
+    int df;
 
     ccSpcConditionEffectOFF();
     for (i = 0; i < 18; i++) {
