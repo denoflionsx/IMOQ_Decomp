@@ -2,13 +2,11 @@
 #ifndef ENEMY_H
 #define ENEMY_H
 
+#include "source/enesub.h"
 #include "source/entctrl.h"
+#include "source/skillparam.h"
 
 class ccAnmNote;
-class ccEnemyDust;
-class ccEnemySkillParam;
-class ccEnemyWeapon;
-class ccSkillParam;
 
 class ccEnemyThinkParam {
 public:
@@ -24,6 +22,17 @@ public:
     /* 0x24 */ int targetType;
 }; /* size 0x28 */
 typedef char check_size_ccEnemyThinkParam[sizeof(ccEnemyThinkParam) == 0x28 ? 1 : -1];
+
+class ccEnemySkillParam {
+public:
+    /* 0x00 */ ccSkillParam atc0;
+    /* 0x38 */ ccSkillParam atc1;
+    /* 0x70 */ int mag0;
+    /* 0x74 */ int mag1;
+    /* 0x78 */ ccSkillParam ski0;
+    /* 0xB0 */ ccSkillParam ski1;
+}; /* size 0xe8 */
+typedef char check_size_ccEnemySkillParam[sizeof(ccEnemySkillParam) == 0xe8 ? 1 : -1];
 
 class ccEnemyParam {
 public:

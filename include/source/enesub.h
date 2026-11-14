@@ -6,6 +6,10 @@
 #include "libvu0.h"
 
 class ccChar;
+class ccDummyPosRotChunk;
+class ccEff;
+class ccEnemyDustInfo;
+class ccEnemyWpInfo;
 class ccOmniLight;
 class ccPrimPart;
 class ccPrimRadInfo;
@@ -158,6 +162,133 @@ public:
     /* 0x18 */ unsigned int col1;
 }; /* size 0x1c */
 typedef char check_size_ccPrimRadInfo[sizeof(ccPrimRadInfo) == 0x1c ? 1 : -1];
+
+class ccPrimVert {
+public:
+    /* 0x00 bit 0 */ unsigned char calcFlag : 1;
+    /* 0x04 */ unsigned int color;
+    /* 0x10 */ sceVu0FVECTOR pos;
+    /* 0x20 */ int pos2[4];
+}; /* size 0x30 */
+
+class ccPrimPart {
+public:
+    /* 0x00 */ int life;
+    /* 0x04 */ float alpha;
+    /* 0x08 */ unsigned int col0;
+    /* 0x0C */ unsigned int col1;
+    /* 0x10 */ ccPrimVert vert[4];
+
+    void setColorPart(unsigned int c0, unsigned int c1);
+    void setAlphaPart(float a);
+}; /* size 0xd0 */
+
+class ccEnemyCell {
+public:
+    /* 0x00 bit 0 */ signed short insert : 1;
+    /* 0x02 */ signed short life;
+    /* 0x04 */ float alpha;
+    /* 0x08 */ ccEnemyCell* pre;
+    /* 0x0C */ ccEnemyCell* next;
+    /* 0x10 */ ccPrimVert vert[4];
+}; /* size 0xd0 */
+
+class ccEnemyWeapon {
+public:
+    /* 0x00 bit 0 */ int extObjFlag : 1;
+    /* 0x00 bit 1 */ int flashFlag : 1;
+    /* 0x00 bit 2 */ int flashType : 1;
+    /* 0x04 */ int type;
+    /* 0x08 */ int attr;
+    /* 0x0C */ signed short cellNum;
+    /* 0x0E */ signed short edgeNum;
+    /* 0x10 */ float edgeRate[4];
+    /* 0x20 */ ccEnemyCell* cell;
+    /* 0x24 */ ccEnemyCell* head;
+    /* 0x28 */ ccEnemyCell* tail;
+    /* 0x2C */ int cellActive;
+    /* 0x30 */ ccEnemyWpInfo* info;
+    /* 0x34 */ ccEntryObj* user;
+    /* 0x38 */ ccDummyPosRotChunk* dmyp;
+    /* 0x3C */ ccObj* objp;
+    /* 0x40 */ int flashLife;
+    /* 0x44 */ ccPrimRadiate* wpRadiate;
+    /* 0x48 */ ccPrimPacket packet;
+    /* 0x5C */ ccPrimPacket packetL;
+    /* 0x70 */ ccEnemyWeapon* next;
+
+    ccEnemyWeapon(ccEnemyWpInfo* wi, ccEntryObj* op);
+    ~ccEnemyWeapon();
+    void init(int stype);
+    void initCell(ccEnemyCell* c);
+    void initCellColorHSV(ccEnemyCell* c);
+    ccEnemyCell* getNewCell();
+    ccEnemyCell* insertCell(ccEnemyCell* lpre, ccEnemyCell* lnext, float t);
+    void makePacketCell(ccPrimVert* lv, int kick);
+    void getMatrix(float (*mat)[4]);
+    void interpolateCell();
+    void setEdgeRate();
+    void setCell();
+    void ctrlCell();
+    void dispCell();
+    void ctrlRadiate();
+    bool checkWeapon(int ev, int idx);
+}; /* size 0x74 */
+
+class ccEnemyDust {
+public:
+    /* 0x00 */ ccEnemyDustInfo* info;
+    /* 0x04 */ ccEntryObj* user;
+    /* 0x08 */ signed short frameNum;
+    /* 0x0C */ ccEnemyDust* next;
+
+    ccEnemyDust(ccEnemyDustInfo* di, ccEntryObj* op)
+    {
+        info = di;
+        user = op;
+        frameNum = 0;
+    }
+    ~ccEnemyDust()
+    {
+        info = 0;
+        user = 0;
+    }
+}; /* size 0x10 */
+
+class ccEnemyBrPart {
+public:
+    /* 0x00 bit 0 */ unsigned char landFlag : 1;
+    /* 0x00 bit 1 */ unsigned char wallFlag : 1;
+    /* 0x02 */ unsigned short life;
+    /* 0x04 */ unsigned short type;
+    /* 0x06 */ unsigned short actNum;
+    /* 0x08 */ unsigned short actCnt;
+    /* 0x0A */ unsigned short effAnmPat;
+    /* 0x0C */ float transparency;
+    /* 0x10 */ sceVu0FVECTOR mdirc;
+    /* 0x20 */ sceVu0FVECTOR velocity;
+    /* 0x30 */ int status;
+    /* 0x34 */ float rate;
+    /* 0x38 */ ccEff* eff;
+    /* 0x3C */ ccEnemyBrInfo* binfo;
+    /* 0x40 */ ccEnemyBrParam* bparam;
+    /* 0x44 */ ccEnemyBrPart* next;
+
+    void init(float (*lmat)[4], ccEnemyBrParam* pa);
+    void move();
+    void anim();
+    void explode();
+
+    bool decLife()
+    {
+        if (--life == 0) {
+            status = 0;
+            return true;
+        }
+
+        return false;
+    }
+}; /* size 0x48 */
 
 unsigned int ccFractionalHsv(unsigned int hsv, float rate, float alpha);
 void eneSplineB(float* dp, float* p0, float* p1, float* p2, float* p3, float t);

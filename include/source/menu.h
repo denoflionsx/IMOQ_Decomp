@@ -3,13 +3,12 @@
 #define MENU_H
 
 #include "source/common.h"
+#include "source/menuwin.h"
 
 class ccChar;
 class ccFont;
 class ccKanji;
 class ccLayer;
-class ccMenuWindow;
-class ccNoiz;
 class ccScFade;
 class ccSprite;
 class ccTscb;

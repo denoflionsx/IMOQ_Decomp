@@ -2,8 +2,9 @@
 #ifndef GAMEOVER_H
 #define GAMEOVER_H
 
+#include "source/menuwin.h"
+
 class ccLayer;
-class ccNoiz;
 class ccScFade;
 class ccTscb;
 class ccView;

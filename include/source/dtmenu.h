@@ -2,11 +2,11 @@
 #ifndef DTMENU_H
 #define DTMENU_H
 
+#include "source/menuwin.h"
+
 class ccFont;
 class ccKanji;
 class ccLayer;
-class ccMenuWindow;
-class ccNoiz;
 class ccScFade;
 class ccSprite;
 class ccTscb;

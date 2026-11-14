@@ -4,11 +4,11 @@
 
 #include "libvu0.h"
 #include "source/common.h"
+#include "source/lattice.h"
+#include "source/personal.h"
 
 class ccAnmNote;
-class ccAI;
 class ccDummyPosRotChunk;
-class ccLattice;
 class ccModel;
 class ccObj;
 class ccStream;

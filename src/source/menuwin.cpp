@@ -13,47 +13,6 @@
 #include "stdlib.h"
 #include "source/mother.h"
 
-// Mirrors the frame buffer
-
-// Horizontal wave, one offset per line band
-
-class ccRasterNoizeMenuSDM {
-public:
-    /* 0x000 */ ccRasterNoizeMenuSD noize[8];
-
-    ccRasterNoizeMenuSDM(ccLayer* layer)
-    {
-        int i;
-
-        for (i = 0; i < 8; i++) {
-            ccRasterNoizeMenuSD* n = &noize[i];
-
-            n->Init(layer);
-            n->moveY = 0;
-            n->offsY = 0;
-            n->posY = 0;
-        }
-    }
-
-    void SetTex(unsigned int fx, unsigned int fy)
-    {
-        int i;
-
-        for (i = 0; i < 8; i++) {
-            noize[i].SetTex(fx, fy);
-        }
-    }
-
-    void MakePacket()
-    {
-        int i;
-
-        for (i = 0; i < 8; i++) {
-            noize[i].MakePacket();
-        }
-    }
-}; /* size 0x300 */
-
 ccSprite* menuWin;
 
 static inline void SetScale(ccSprite* s, float w, float h)
