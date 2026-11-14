@@ -3625,8 +3625,7 @@ static ccModel_MatrixPacket* ccSetMatrixPacket(ccDrawModelParam* param)
 
     pk = (ccModel_MatrixPacket*)param->layer->packetCtrl.GetWork(sizeof(ccModel_MatrixPacket));
     if (pk) {
-        s = (S*)ccSys->spadAdrs;
-        ccSys->spadAdrs += sizeof(S);
+        s = (S*)ccSpadAlloc(sizeof(S));
         view = param->layer->view;
         env = param->env;
         *(u_long128*)&pk->d0.nextTag = 0;
@@ -4033,8 +4032,7 @@ void ccObj::Draw(float tp)
     }
 
     if (f) {
-        param = (ccDrawModelParam*)ccSys->spadAdrs;
-        ccSys->spadAdrs += sizeof(ccDrawModelParam);
+        param = (ccDrawModelParam*)ccSpadAlloc(sizeof(ccDrawModelParam));
         param->modifier = modifier;
         param->local_world = (float(*)[4][4])lwMatrix;
         param->layer = ccLayer::active;

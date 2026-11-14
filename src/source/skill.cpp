@@ -2184,7 +2184,7 @@ void ccSkill::RecoverySystem()
     affect = 0;
     if (ccCheckTarget(target) && (!target->condition.dead || ID == 180)) {
         if (count == 0 && ccCheckConditionSkillSuccess(target, ID)) {
-            cp = &target->condition;
+            cp = target->GetCondition();
             charType = target->base->type;
             if (charType & 0x60) {
                 baTemp = &((ccEnemyParam*)target->personality)->temp;
@@ -3077,7 +3077,7 @@ int ccCheckTargetConditionBySkill(ccChar* tp, int sid)
     ccAttribute* at;
     ccCondition* cd;
 
-    cd = &tp->condition;
+    cd = tp->GetCondition();
     if (tp->base->type & 0x60) {
         ba = &((ccEnemyParam*)tp->personality)->temp.battleAbility;
         at = &((ccEnemyParam*)tp->personality)->temp.attribute;

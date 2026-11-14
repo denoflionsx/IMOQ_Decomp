@@ -99,8 +99,7 @@ float ccLandHitCheck2(float* pos, float offsetZ, unsigned int mask)
     float result;
 
     result = 9900.0f;
-    sp = (SP*)ccSys->spadAdrs;
-    ccSys->spadAdrs += sizeof(SP);
+    sp = (SP*)ccSpadAlloc(sizeof(SP));
     ccTransPosW2M(sp->mp, pos);
     sceVu0CopyVector(sp->s, sp->mp);
     sceVu0CopyVector(sp->e, sp->s);

@@ -1141,8 +1141,7 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
     ccCharBaseParam* b;
     ccCondition* con;
 
-    s = (S*)ccSys->spadAdrs;
-    ccSys->spadAdrs += sizeof(S);
+    s = (S*)ccSpadAlloc(sizeof(S));
     ret = 0;
     sceVu0CopyVector(s->pos0, ch->posP);
     s->distm = -1.0f;
@@ -1242,8 +1241,7 @@ static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
     ccChar* cmnd;
     ccCharBaseParam* b;
 
-    s = (S*)ccSys->spadAdrs;
-    ccSys->spadAdrs += sizeof(S);
+    s = (S*)ccSpadAlloc(sizeof(S));
     sceVu0CopyVector(s->pos0, ch->posP);
     if (type & 1) {
         cmnd = ccPartyManager.memberChar[0];

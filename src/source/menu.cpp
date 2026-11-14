@@ -3940,8 +3940,7 @@ void ccMenuCtrl::SetMerchantCamera()
     };
     S* s;
 
-    s = (S*)ccSys->spadAdrs;
-    ccSys->spadAdrs += sizeof(S);
+    s = (S*)ccSpadAlloc(sizeof(S));
     changeCamera(3);
     if (cmndTarget->base->type & 0x08000000) {
         cameraSetView(breederCamView[game->server - 1], camID);

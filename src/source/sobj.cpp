@@ -206,8 +206,7 @@ void STATICMODEL::Draw()
     cameraGetPos(camPos, camID);
     sceVu0SubVector(lp, camPos, pos);
     l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
-    s = (S*)ccSys->spadAdrs;
-    ccSys->spadAdrs += sizeof(S);
+    s = (S*)ccSpadAlloc(sizeof(S));
     sceVu0UnitMatrix(s->local_world);
     sceVu0TransMatrix(s->local_world, s->local_world, pos);
     s->param.modifier = 0;
@@ -235,8 +234,7 @@ void STATICMODEL::DrawWithOutFog()
     ccTransPosW2P(lp, pos);
     l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
     if (l < clip || clip == 0.0f) {
-        s = (S*)ccSys->spadAdrs;
-        ccSys->spadAdrs += sizeof(S);
+        s = (S*)ccSpadAlloc(sizeof(S));
         sceVu0UnitMatrix(s->local_world);
         sceVu0TransMatrix(s->local_world, s->local_world, pos);
         s->param.modifier = 0;

@@ -1134,8 +1134,7 @@ void ccEnemyEffDustRing(ccChar* chr, float* opos, float scale, float radius, int
     };
     S* s;
 
-    s = (S*)ccSys->spadAdrs;
-    ccSys->spadAdrs += sizeof(S);
+    s = (S*)ccSpadAlloc(sizeof(S));
     sceVu0CopyVector(s->vec, chr->dirc);
     sceVu0UnitMatrix(s->mat);
     sceVu0RotMatrix(s->mat, s->mat, s->vec);

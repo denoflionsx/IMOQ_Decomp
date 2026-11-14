@@ -37,8 +37,7 @@ void ccTscb::GoThread(void (*func)(void*), int pri)
 {
     ThreadParam* t;
 
-    t = (ThreadParam*)ccSys->spadAdrs;
-    ccSys->spadAdrs += sizeof(ThreadParam);
+    t = (ThreadParam*)ccSpadAlloc(sizeof(ThreadParam));
     entry = func;
     priority = pri;
     t->entry = func;
