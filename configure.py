@@ -30,13 +30,19 @@ PATCHER = 'tools/buildtools/elf_patcher.py'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude -Isrc'
 # Settings by source directory: "dir/" covers its units; a unit key overrides.
 # MWCC: game code is 3.0.1; runtime and MSL are 3.0. Retail has no debug records for the runtime or dtmenu.
-MWCC_DEFAULT = dict(version='3.0.1', flags='-O2,p -inline auto')
+MWCC_DEFAULT = dict(version='3.0.1', flags='-O2,p -inline auto', prefix=True)
+# Retail compiled the game against a precompiled header: the inline functions of the engine's headers have
+# code but no debug records, and every unit's compiler names start past the header's.
+PREFIX = 'include/prefix.pch'
+PREFIX_OUT = 'build/prefix.mch'
 MWCC_UNITS = {
-    'mw/': dict(version='3.0', flags='-O3,p -inline on,deferred -sdatathreshold 0 -RTTI on -pragma "tailcall off" -sym off'),
+    'mw/': dict(version='3.0', prefix=False, flags='-O3,p -inline on,deferred -sdatathreshold 0 -RTTI on -pragma "tailcall off" -sym off'),
     'mw/gcc_wrapper': dict(flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
-    'msl/': dict(version='3.0', flags='-O4,p -inline auto,deferred -RTTI on'),
+    'msl/': dict(version='3.0', prefix=False, flags='-O4,p -inline auto,deferred -RTTI on'),
     'source/dtmenu': dict(flags='-O2,p -inline auto -sym off'),
     'source/mwUtils_PS2': dict(flags='-O2,p -inline auto -lang c++'),
+    # LIBCC3D_IMPL gives libcc3d another ccCam than the precompiled header holds.
+    'system/libcc3d': dict(prefix=False),
 }
 # EE GCC: Sony libraries use DTL-S13010; newlib and libgcc use 2.96 with the 991111 assembler.
 NEWLIB = dict(compiler='2.96', assembler='2.9-991111', flags='-O2 -G0 -g -fno-builtin')
@@ -73,7 +79,6 @@ MODERN_BLOCKED = {
     'Metrowerks inline assembly': [
         'msl/iostream', 'mw/ExceptionHandlerTS', 'system/libcc3d', 'system/system',
     ],
-    'part of system/libcc3d': ['system/shadow'],
     'GCC 2.9 `h` (HI register) constraint': [
         'sdk/libgcc/__divdi3', 'sdk/libgcc/__moddi3', 'sdk/libgcc/__muldi3', 'sdk/libgcc/__udivdi3', 'sdk/libgcc/__umoddi3',
     ],
@@ -360,7 +365,11 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
             mwcc = unit_settings(MWCC_UNITS, unit, MWCC_DEFAULT)
             profile = MWCC_TOOLCHAINS[mwcc['version']]
             compiler = profile.get('recomp', profile['compiler'])
-            variables.update(flags=mwcc['flags'], compiler=compiler,
+            flags = mwcc['flags']
+            if mwcc['prefix']:
+                flags += f' -prefix {PREFIX_OUT}'
+                dependencies.append(PREFIX_OUT)
+            variables.update(flags=flags, compiler=compiler,
                              names=' '.join('--symbol-names ' + str(path) for path in symbol_name_files(target)))
             dependencies += [compiler]
         owned = owned_sections[unit]
@@ -432,8 +441,11 @@ def build_modern(ninja, sources):
     for unit, src in units.items():
         obj = f'build/modern/{src}.o'
         # `INCLUDE_RODATA` assembles its fallbacks with these macros.
+        # The prefix header, as text, for the C++ units that MWCC compiles against it.
+        prefixed = (src.suffix.lower() == '.cpp' and not unit_settings(GCC_UNITS, unit)
+                    and unit_settings(MWCC_UNITS, unit, MWCC_DEFAULT)['prefix'])
         ninja.build(obj, 'modern_cc', str(src), implicit=['include/labels.inc', 'include/gte_macros.inc'],
-                    variables={'compiler': MODERN_COMPILERS[src.suffix.lower()]})
+                    variables={'compiler': MODERN_COMPILERS[src.suffix.lower()] + (f' -include {PREFIX}' if prefixed else '')})
         if unit not in blocked:
             objects.append(obj)
     ninja.build('modern', 'phony', objects)
@@ -611,6 +623,12 @@ def configure(noclean, objdiff, modern):
         compile_command = (f'$python -m tools.buildtools.mwcc --compiler $compiler --wibo {WIBO} '
                            f'$assembly $names --source $in --output $out --raw $raw -- {BASE_FLAGS} $flags $link_command')
         ninja.rule('mwcc', compile_command, description='MWCC $in', depfile='$out.d', deps='gcc')
+        ninja.rule('mwcc_pch', f'MWCIncludes=include {WIBO} $compiler {BASE_FLAGS} $flags -lang c++ -precompile $out $in',
+                   description='MWCC PCH $in')
+        profile = MWCC_TOOLCHAINS[MWCC_DEFAULT['version']]
+        prefix_compiler = profile.get('recomp', profile['compiler'])
+        ninja.build(PREFIX_OUT, 'mwcc_pch', PREFIX, implicit=[WIBO, prefix_compiler, *sorted(map(str, Path('include').rglob('*.h')))],
+                    variables={'compiler': prefix_compiler, 'flags': MWCC_DEFAULT['flags']})
         gcc_command = ('$python -m tools.buildtools.ee_gcc --compiler $gcc --cpp $gcc_cpp --assembler $gcc_as '
                        '--assembler-cpu $gcc_as_cpu --source $in --output $out --raw $raw -- $flags $link_command')
         ninja.rule('ee_gcc', gcc_command, description='EE GCC $in', depfile='$out.d', deps='gcc')

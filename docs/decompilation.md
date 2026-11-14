@@ -1464,6 +1464,32 @@ into its only caller, so either leaves this trace and nothing in the image; an `
 function that is only expanded leaves none. The debug records hold no entry for a
 function without code, so only its place and frame size are known.
 
+## The prefix header
+
+Retail compiled the game against a precompiled header that held the engine's headers.
+Three things show it:
+
+- No inline function of a `system/` header has a debug unit, although their copies are
+  linked (`ccKanji`'s constructor, `ccBltData`'s constructor and destructor, the light
+  destructors, `ccModifier::Modify`); the 48 inline functions with a unit are all from
+  `source/` headers (`boss.h`, `roottown.h`, `eventarea.h`, `enemy.h`, ...). MWCC writes
+  no debug unit for a function defined in a precompiled header and one for the same
+  function from an included header.
+- Every unit's compiler names start high: retail's pure table units begin at `@662` to
+  `@1018`, where a file that includes nothing begins at `@1`. A precompiled header hands
+  its name counter to the unit.
+- The engine's classes are complete in the records of nearly every unit (`ccBltData` in
+  105 units, `ccAnmCtrlWork` in 104), whatever the unit includes.
+
+The build precompiles `include/prefix.pch` with the game's settings and passes the result
+to every game unit with `-prefix`; the code of every unit is unchanged. The file holds
+`system/system.h` so far: table units then begin at `@42`, so the distance to retail's
+`@662` measures what the original held beyond it (the remaining engine headers and the
+unnamed types of the Sony headers they include). Adding a header is safe once it compiles
+after the ones before it; `anmctrl.h` does not yet. `libcc3d.cpp` stays out: it defines
+`LIBCC3D_IMPL` to see a `ccCam` without constructors, which no unit of the original could
+have seen, so that class is still wrong somewhere.
+
 ## Retail evidence
 
 The ELF contains DWARF 1, symbols, relocations, and `D:\usr\RpgUS\prog` paths.
@@ -2409,9 +2435,9 @@ With the labeled assembly below, optimization level 4 and `inline_depth(4)`
 reproduce all four methods with MWCC 3.0 (3.0.1 gives the same object), without assembly fallbacks.
 Insertion's reference-counted
 constructor's `try` covers the pointer test, and inline MSL-style `copy_backward`,
-`fill_n` and `copy` helpers give retail's loop shapes. `length_error`'s destructor is an
-inline virtual like `logic_error`'s; MWCC emits both after the explicit instantiation,
-which gives retail's function order. Exception support is on for the unit.
+`fill_n` and `copy` helpers give retail's loop shapes. `logic_error` and `length_error`
+leave their destructors to the compiler, as retail's records show; MWCC emits both after
+the instantiation, which gives retail's function order. Exception support is on for the unit.
 
 Two constructs are labelled `FAKEMATCH`. Retail compiles the zero-capacity default
 to `beqzl` with `li` in the slot; MWCC 3.0.1 gives `bnez` with a duplicated `sltu`, so an

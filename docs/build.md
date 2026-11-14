@@ -43,11 +43,16 @@ few files that differ (`MWCC_UNITS`, `GCC_UNITS`):
 
 | Directory | Compiler | Flags |
 | --- | --- | --- |
-| `src/source`, `src/system` | MWCC 3.0.1 | `-O2,p -inline auto` |
-| `src/mw` | MWCC 3.0 | `-O3,p -inline auto -sdatathreshold 0` |
-| `src/msl` | MWCC 3.0 | `-O4,p -inline auto` |
+| `src/source`, `src/system` | MWCC 3.0.1 | `-O2,p -inline auto -prefix build/prefix.mch` |
+| `src/mw` | MWCC 3.0 | `-O3,p -inline on,deferred -sdatathreshold 0 -RTTI on -pragma "tailcall off" -sym off` |
+| `src/msl` | MWCC 3.0 | `-O4,p -inline auto,deferred -RTTI on` |
 | `src/sdk/<Sony library>` | GCC 2.9-ee-991111-01 and assembler (DTL-S13010) | `-O2 -G0` |
 | `src/sdk/libc`, `libm`, `libgcc` | GCC 2.96 with the 2.9-ee-991111 assembler | `-O2 -G0 -g -fno-builtin` |
+
+The game's units compile against a precompiled header, as retail's did: the build
+precompiles `include/prefix.pch` to `build/prefix.mch` and passes it with `-prefix`
+(see [decompilation.md](decompilation.md#the-prefix-header)). `libcc3d` is left out for
+now, and the modern build includes the same file as text.
 
 Game units that optimize differently say so after their includes:
 `#pragma optimization_level 4` in `libcc3d`, `libccs`, `libccs2`, `shadow` and
