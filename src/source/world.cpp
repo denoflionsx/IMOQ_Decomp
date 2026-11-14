@@ -1419,9 +1419,11 @@ void WORLD::DrawMiniMap()
         suby = (int)y;
         subx = 80 - subx;
         xpos[0] = -80;
-        *(px = &xpos[1]) = 80;
+        px = &xpos[1];
+        *px = 80;
         ypos[0] = -80;
-        *(py = &ypos[1]) = 80;
+        py = &ypos[1];
+        *py = 80;
         if (xpos[0] - subx * 2 >= 0) {
             *px = -240;
         }
