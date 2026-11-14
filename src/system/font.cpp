@@ -1248,3 +1248,6 @@ int sjis2dec(char* sj)
     num += sj[1] - '0';
     return num;
 }
+
+// Unused; retail's link dropped it
+static char* a2sTbl;

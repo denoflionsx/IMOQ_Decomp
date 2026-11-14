@@ -2473,3 +2473,6 @@ int ccPgAdultCheck(int townNum, int pgType)
 void ccPGuso::testDisp()
 {
 }
+
+// Unused; retail's link dropped it
+static char* foodNameTbl[16];

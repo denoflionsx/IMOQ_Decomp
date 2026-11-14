@@ -941,6 +941,8 @@ static ccTscb* eventExTscb;
 static ccTscb* eventExTscb2;
 static ccAnmNote eventExNoteTbl[8];
 static unsigned int eventExNoteParamTbl[8];
+// Unused; retail's link dropped it
+static ccCoord* eventExNoteCoordTbl[8];
 static unsigned int eventExNum;
 int eventMsg = -2;
 // Unused; retail's link dropped them

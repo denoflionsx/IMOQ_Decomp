@@ -1902,6 +1902,10 @@ ccTscb* ccStream::PlayScene(unsigned int pri, void* func, unsigned int flag)
     sceneTscb->param[3] = flag;
     return sceneTscb;
 }
+
+// Unused; retail's link dropped them
+static int xx;
+int drawScene;
 // flag bits: 0 loop, 1 print status, 2 hold last frame
 void ccStream::PlaySceneMain(ccTscb* tscb, void* func, unsigned int flag)
 {

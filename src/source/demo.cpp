@@ -22,6 +22,9 @@ void ccAddRequestFileListDemo()
     ccAddFileListOne(DemoFileWINDOWList);
 }
 
+// Unused; retail's link dropped it
+ccMenuWindow* g_Windows;
+
 static void ccThDemoDelete(void* data)
 {
     ccOpening_Control* open;

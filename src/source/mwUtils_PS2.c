@@ -68,3 +68,20 @@ int mwLoadOverlay(char* pFilePath, void* pAddress)
 
     return result;
 }
+
+// Unused; retail's link dropped them
+static int mwHdlrID_VIF0;
+static int mwHdlrID_VIF1;
+static int mwHdlrState_VIF0;
+static int mwHdlrState_VIF1;
+
+static int mwHdlrID_DMAC_VIF0;
+static int mwHdlrID_DMAC_VIF1;
+static int mwHdlrID_DMAC_GIF;
+static int mwHdlrID_DMAC_FROM_IPU;
+static int mwHdlrID_DMAC_TO_IPU;
+static int mwHdlrID_DMAC_FROM_SPR;
+static int mwHdlrID_DMAC_TO_SPR;
+static int mwHdlrState_DMAC_VIF0;
+static int mwHdlrState_DMAC_VIF1;
+static int mwHdlrState_DMAC_GIF;

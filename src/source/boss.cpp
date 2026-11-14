@@ -1514,6 +1514,9 @@ ccIBossEff* ccBoss::BeginDeadEffect(float dist, float height)
     return ccGetBossEffAdrs(ccBossEffDeadCreate(pos, pos, 0));
 }
 
+// Unused; retail's link dropped it
+static char* drainBossAnmTbl[8];
+
 static void bossAffectFunc(ccChar* ch)
 {
     ((ccBoss*)ch)->Affect();

@@ -1433,6 +1433,9 @@ void ccPlayer::CollisionTest()
     }
 }
 
+// Unused; retail's link dropped it
+float gho[8];
+
 void ccPlayer::MapLoopAdjustPos()
 {
     worldman->AddCenter(movePos[0], movePos[1]);

@@ -872,6 +872,9 @@ void ccEnemyL::animScale()
     scale[2] = scale0[2] * scale1[2];
 }
 
+// Unused; retail's link dropped it
+static char dummyObjTbl[4][30];
+
 inline void SetModelBlendType(ccModel* model, int type)
 {
     if (model) {

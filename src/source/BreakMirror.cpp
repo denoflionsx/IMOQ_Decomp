@@ -11,6 +11,10 @@
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 
+// Unused; retail's link dropped them
+ccParticleGeneratorParam MirrorGenerator;
+ccParticleForceFieldParam MirrorForceField[1];
+
 void BreakMirror::MainMirror()
 {
     if (f == 0) {
