@@ -998,7 +998,13 @@ static const BossSkillNameTbl bossSkillNameTbl[6] = {
     { "xeffect", "TEX_detadrain", 0 }, { "x01", "TEX_kbi_skl", 2 }, { "x02", "TEX_kbi_skl", 2 },
     { "x03", "TEX_kbi_skl", 2 },       { "x04", "TEX_kbi_skl", 2 }, { "x51", "TEX_gol_skl", 1 },
 };
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit2153);
+
+// FAKEMATCH: a dropped function used the empty name first.
+static char* DroppedEmptyName()
+{
+    return "";
+}
+
 static void Func_str8000(ccTscb* tscb)
 {
     ccStream* ccs;
@@ -1470,7 +1476,6 @@ static void Func_str0150(ccTscb* tscb)
     }
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit4177);
 static void Func_str0300(ccTscb* tscb)
 {
     ccStream* ccs;
