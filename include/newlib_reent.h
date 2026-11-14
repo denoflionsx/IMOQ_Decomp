@@ -123,7 +123,12 @@ struct _reent {
         { { 0, 0, "", { 0, 0, 0, 0, 0, 0, 0, 0 }, 0, 1 } } \
     }
 
+#ifdef __cplusplus
+// In .data, not small data
+extern "C" struct _reent* _impure_ptr __attribute__((section(".data")));
+#else
 extern struct _reent* _impure_ptr;
+#endif
 
 #define _REENT _impure_ptr
 

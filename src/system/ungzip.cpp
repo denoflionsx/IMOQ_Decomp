@@ -3,6 +3,7 @@
 
 #include "include_asm.h"
 #include "cchalt.h"
+#include "stdio.h"
 #include "string.h"
 #include "system/ringbuff.h"
 #include "system/sysmem.h"
@@ -10,18 +11,6 @@
 
 typedef ccUngzip::huft huft;
 
-// Minimal newlib _reent for stderr
-struct __sFILE;
-struct _reent {
-    /* 0x0 */ int _errno;
-    /* 0x4 */ __sFILE* _stdin;
-    /* 0x8 */ __sFILE* _stdout;
-    /* 0xC */ __sFILE* _stderr;
-};
-// In .data, not small data
-extern "C" _reent* _impure_ptr __attribute__((section(".data")));
-extern "C" int fprintf(__sFILE* fp, const char* fmt, ...);
-#define stderr (_impure_ptr->_stderr)
 
 #define GZIP_MAGIC "\037\213"
 #define OLD_GZIP_MAGIC "\037\236"

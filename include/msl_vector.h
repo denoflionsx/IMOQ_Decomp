@@ -5,16 +5,7 @@
 
 #include "stdlib.h"
 
-struct __sFILE;
-// Minimal newlib _reent: standard streams only
-struct _reent {
-    int _errno;
-    __sFILE* _stdin;
-    __sFILE* _stdout;
-    __sFILE* _stderr;
-};
-extern "C" _reent* _impure_ptr __attribute__((section(".data")));
-extern "C" int fprintf(__sFILE* fp, const char* fmt, ...);
+#include "stdio.h"
 
 namespace std {
 template <class T> class allocator { };
