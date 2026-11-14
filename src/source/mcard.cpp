@@ -682,29 +682,29 @@ int ccMcard::CheckPort(int portNum, int slot)
                             ccBreathThread(1);
                         }
 
-                        total = result;
-                        if (total < 0) {
-                            switch (total) {
+                        totalC = result;
+                        if (totalC < 0) {
+                            switch (totalC) {
                             case -2:
                                 return 2;
                             }
 
-                            if (total < -10) {
+                            if (totalC < -10) {
                                 return 0;
                             }
                         }
 
-                        for (i = 0; i < total; i++) {
+                        for (i = 0; i < totalC; i++) {
                             totalA += (dirTbl[i].FileSizeByte + 0x3FF) >> 10;
                         }
 
-                        totalB = (total - 1) / 2;
-                        totalC = totalA + totalB + 2;
-                        if (totalC == 0x2AD) {
+                        totalB = (totalC - 1) / 2;
+                        total = totalA + totalB + 2;
+                        if (total == 0x2AD) {
                             return -1;
                         }
 
-                        if (info->free < 0x2AD - totalC) {
+                        if (info->free < 0x2AD - total) {
                             return 3;
                         }
 

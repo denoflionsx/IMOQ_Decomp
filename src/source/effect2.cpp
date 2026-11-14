@@ -5179,8 +5179,8 @@ ccFireBallElement::~ccFireBallElement()
 
 void ccFireBallElement::Draw()
 {
-    int anmEnd;
     ccAnm* anm = m_anmBall;
+    int anmEnd;
 
     anmEnd = anm->AnimateForward();
     anm->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
@@ -5421,8 +5421,8 @@ ccDarkBatElement::~ccDarkBatElement()
 
 void ccDarkBatElement::Draw()
 {
-    int anmEnd;
     ccAnm* anm = m_anmBat;
+    int anmEnd;
 
     anmEnd = anm->AnimateForward();
     anm->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);

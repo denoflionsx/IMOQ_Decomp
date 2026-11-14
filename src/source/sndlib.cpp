@@ -1272,13 +1272,13 @@ void bgmChurch()
         sceVu0CopyVector(pos2, activeCamPtr->pos);
         pos2[0] = 0.0f;
         pos2[2] = 0.0f;
-        dist = 3500.0f - ccGetDist(pos1, pos2);
-        if (dist < 0.0f) {
-            dist = 0.0f;
+        per = 3500.0f - ccGetDist(pos1, pos2);
+        if (per < 0.0f) {
+            per = 0.0f;
         }
 
-        per = dist / 35.0f;
-        vol = (unsigned int)(2.56f * per);
+        dist = per / 35.0f;
+        vol = (unsigned int)(2.56f * dist);
         volume = (vol * ccSnd->bgmVol) >> 8;
         if (hdSynPortVol[1] != volume) {
             ccPortVolSet(1, vol);

@@ -680,10 +680,10 @@ void ccEntryObj::routine()
         /* 0x00 */ sceVu0FVECTOR fv;
         /* 0x10 */ float dirc;
     };
-    float ltr;
-    S* s;
-    float trad;
     float grad[4];
+    float trad;
+    S* s;
+    float ltr;
 
     if (grotSpd != 0) {
         sceVu0CopyVector(grad, dirc);

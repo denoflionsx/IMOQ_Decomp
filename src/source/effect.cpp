@@ -760,6 +760,7 @@ void ccEffectCtrl::Main()
     int i;
     ccLayer* alp;
 
+    alp = ccLayer::GetActive(); // never restored
     worldman->SetActiveLayer(3);
     for (i = 0; i < 500; i++) {
         if (eff[i].status) {
@@ -7113,15 +7114,15 @@ ccEffect* effTCDrillMissile(float* p, float* c, int size)
 
     sceVu0SubVector(r, c, p);
     r[2] = atan2f(r[1], r[0]);
-    ds = RAD2DEG(r[2]);
+    dd = RAD2DEG(r[2]);
     size %= 3;
     for (i = 0; i < tcdMax; i++) {
         eff = effc->NewEffect(168, 0);
         if (eff) {
             ZeroVector(r);
-            dd = (i << 16) / tcdMax;
-            r[2] = DEG2RAD(ds + dd + 0x4000);
-            rd = DEG2RAD(ds + dd + 0x8000);
+            ds = (i << 16) / tcdMax;
+            r[2] = DEG2RAD(dd + ds + 0x4000);
+            rd = DEG2RAD(dd + ds + 0x8000);
             p[0] = tcdRadius[size] * cosf(rd);
             p[1] = tcdRadius[size] * sinf(rd);
             sceVu0AddVector(p, p, c);

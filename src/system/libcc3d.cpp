@@ -1376,9 +1376,6 @@ void ccSpotLight::Init(ccLightChunk* c)
 
 int ccSpotLight::CheckRange(ccLightSetInfo* setInfo, float* checkPos)
 {
-    float fallOffR;
-    float hotSpotR;
-
     class S {
     public:
         /* 0x00 */ sceVu0FVECTOR v;
@@ -1417,6 +1414,9 @@ int ccSpotLight::CheckRange(ccLightSetInfo* setInfo, float* checkPos)
     }
 
     r = sqrtf(s->v[0] * s->v[0] + s->v[1] * s->v[1]);
+
+    float fallOffR;
+
     fallOffR = fallOffTan * s->v[2];
     if (r > fallOffR) {
         goto out;
@@ -1428,6 +1428,8 @@ int ccSpotLight::CheckRange(ccLightSetInfo* setInfo, float* checkPos)
     else {
         in = intensity;
     }
+
+    float hotSpotR;
 
     hotSpotR = hotSpotTan * s->v[2];
     if (r > hotSpotR) {
@@ -3383,10 +3385,10 @@ void ccModelDmaTag_SetColor(_sceDmaTag* dp, unsigned int vertexNum, unsigned sho
         { 0x80808080, 0x80808080, 0x80808080, 0x80808080 },
         { 0x80808080, 0x80808080, 0x80808080, 0x80808080 },
     };
-    int sk2;
-    int sk1;
-    int num;
     int i;
+    int num;
+    int sk1;
+    int sk2;
 
     if (type & 1) {
         return;
@@ -3617,9 +3619,9 @@ static ccModel_MatrixPacket* ccSetMatrixPacket(ccDrawModelParam* param)
         /* 0x60 */ float m1[4][4];
     };
     ccModel_MatrixPacket* pk;
+    S* s;
     ccView* view;
     ccDrawEnv* env;
-    S* s;
     unsigned int fogCol;
     float fog;
 

@@ -4091,7 +4091,7 @@ static inline void BookMain(BOOK* b)
 // Book number in param[0]; param[1] reports progress to the item menu
 void ccThBook(void* data)
 {
-    unsigned int bgcol;
+    int bgcol;
     ccScFade* fd;
     int fn;
     ccTscb* tsm;

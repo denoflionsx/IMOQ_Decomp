@@ -1568,8 +1568,6 @@ void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
     ccClump* clump;
     ccCoord* coord;
     ccMaterialChunk* matChunk;
-    ccStreamDrawLayerList* layerList;
-    ccLightChunk* lightChunk;
     int l_indexNum;
     ccEffObj* eff;
 
@@ -1738,6 +1736,8 @@ void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
         ccHalt();
     }
 
+    ccStreamDrawLayerList* layerList;
+
     layerList = new ccStreamDrawLayerList;
     for (j = 0; j < l_chunkIndexNum; j++) {
         ccChunkIndex* index = &l_chunkIndexTbl[j];
@@ -1834,6 +1834,8 @@ void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
         cptr = new ccCam(0);
         cptr->SetMatrix_PosRotXYZ(pos, rot);
     }
+
+    ccLightChunk* lightChunk;
 
     for (lightChunk = lightChunkRoot; lightChunk; lightChunk = lightChunk->next) {
         this->drawEnv->lightGrp.AddGrp((ccLight*)lightChunk->index->subst);

@@ -595,9 +595,9 @@ void ccBoss03::SetupLaserShock()
     ccBoss03Leaf* leaf = (ccBoss03Leaf*)slaveCtrl[0];
     ccBoss03LaserShock* shock = m_laserShock;
     ccSubstSearchResult res;
-    int idx;
+    ccChunkIndex* idx;
     char* c;
-    ccChunkIndex* index;
+    int index;
     int len;
     int i;
     int li;
@@ -609,60 +609,60 @@ void ccBoss03::SetupLaserShock()
     anm->GetSubstAdrs("OBJ_ex31les*", &res);
     for (i = 0; i < res.num; i++) {
         obj = (ccObj*)res.tbl[i].adrs;
-        index = obj->index;
-        len = strlen(index->name);
-        c = index->name + (len - 2);
+        idx = obj->index;
+        len = strlen(idx->name);
+        c = idx->name + (len - 2);
 
         if (c[0] == '0' && c[1] == '0') {
-            idx = 0;
+            index = 0;
         }
         else if (c[0] == '0' && c[1] == '5') {
-            idx = 1;
+            index = 1;
         }
         else if (c[0] == '1' && c[1] == '0') {
-            idx = 2;
+            index = 2;
         }
         else if (c[0] == '1' && c[1] == '5') {
-            idx = 3;
+            index = 3;
         }
         else if (c[0] == '2' && c[1] == '0') {
-            idx = 4;
+            index = 4;
         }
         else if (c[0] == '2' && c[1] == '5') {
-            idx = 5;
+            index = 5;
         }
         else if (c[0] == '3' && c[1] == '0') {
-            idx = 6;
+            index = 6;
         }
         else if (c[0] == '3' && c[1] == '5') {
-            idx = 7;
+            index = 7;
         }
         else if (c[0] == '4' && c[1] == '0') {
-            idx = 8;
+            index = 8;
         }
         else if (c[0] == '4' && c[1] == '5') {
-            idx = 9;
+            index = 9;
         }
         else if (c[0] == '5' && c[1] == '0') {
-            idx = 10;
+            index = 10;
         }
         else if (c[0] == '5' && c[1] == '5') {
-            idx = 11;
+            index = 11;
         }
         else {
-            idx = -1;
+            index = -1;
         }
 
-        if (idx != -1) {
-            li = idx & 1;
+        if (index != -1) {
+            li = index & 1;
             if (li) {
-                li = idx - 1;
+                li = index - 1;
             }
             else {
-                li = idx + 1;
+                li = index + 1;
             }
 
-            shock[idx].Init(obj, leaf[li].m_objLeaf, idx);
+            shock[index].Init(obj, leaf[li].m_objLeaf, index);
         }
     }
 
@@ -2303,8 +2303,8 @@ void ccBoss03Leaf::Move()
     float spd;
 
     ccTransPosW2P(posP, pos);
-    spd = moveSpd;
-    if (spd != 0.0f) {
+    if (moveSpd != 0.0f) {
+        spd = moveSpd;
         posP[0] += spd * sinf(moveDirc);
         posP[1] -= spd * cosf(moveDirc);
     }

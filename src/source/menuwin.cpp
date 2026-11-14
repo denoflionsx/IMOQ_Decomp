@@ -53,24 +53,24 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
     int i;
 
     if (cursolSelNum == -2) {
-        int j;
+        int i;
 
-        for (j = 0; j < 6; j++) {
-            wingX[j] = x - 16.0f;
-            wingY[j] = y - 18.0f;
+        for (i = 0; i < 6; i++) {
+            wingX[i] = x - 16.0f;
+            wingY[i] = y - 18.0f;
         }
     }
 
     if (sn != cursolSelNum) {
         short sa;
-        int j;
+        int i;
 
         cursolSelNum = sn;
         sa = 0xFF;
-        for (j = 0; j < 12; j++) {
-            if (sa > cursolAlpha[j]) {
-                sa = cursolAlpha[j];
-                cursolIndex = j;
+        for (i = 0; i < 12; i++) {
+            if (sa > cursolAlpha[i]) {
+                sa = cursolAlpha[i];
+                cursolIndex = i;
             }
         }
 
@@ -93,25 +93,25 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
                 cursolAlpha[i] = 96;
             }
             else {
-                int d = (32 - cursolAlpha[i]) / 16;
+                int ca = (32 - cursolAlpha[i]) / 16;
 
-                d /= 3 - ccSys->GetFrameRate();
-                if (d >= 0) {
-                    d = -1;
+                ca /= 3 - ccSys->GetFrameRate();
+                if (ca >= 0) {
+                    ca = -1;
                 }
 
-                cursolAlpha[i] += d;
+                cursolAlpha[i] += ca;
             }
         }
         else {
-            int d = cursolAlpha[i] / 8;
+            int ca = cursolAlpha[i] / 8;
 
-            d /= 3 - ccSys->GetFrameRate();
-            if (d < 4) {
-                d = 4;
+            ca /= 3 - ccSys->GetFrameRate();
+            if (ca < 4) {
+                ca = 4;
             }
 
-            cursolAlpha[i] -= d;
+            cursolAlpha[i] -= ca;
             if (cursolAlpha[i] < 8) {
                 cursolAlpha[i] = 0;
                 continue;

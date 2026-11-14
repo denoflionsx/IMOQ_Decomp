@@ -788,11 +788,13 @@ void ccBoss04::OnThinkExecPrediction()
     float tp[4];
     float mat[4][4];
     float op[4];
-    float t;
     int cnt;
     int bEnd;
 
     cnt = actCount++;
+
+    float t;
+
     switch (actProccess) {
     case 0:
         if (cnt == 0) {

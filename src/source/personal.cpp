@@ -3941,9 +3941,9 @@ ccChar* ccAI::SearchTargetNear(int targetType, int forceFlag)
         sceVu0FVECTOR posW1;
         sceVu0FVECTOR posWS;
     };
-    ccChar* ret;
     S* s;
     ccChar* cmnd;
+    ccChar* ret;
     ccCondition* cp;
 
     s = (S*)ccSpadAlloc(sizeof(S));
@@ -4037,11 +4037,11 @@ int ccAI::CountTargetInArea(int targetType, float range)
         sceVu0FVECTOR posW1;
         sceVu0FVECTOR posWS;
     };
-    ccEntryObj* cmndE;
-    int result;
     S* s;
     ccChar* cmnd;
+    ccEntryObj* cmndE;
     ccCondition* cp;
+    int result;
 
     s = (S*)ccSpadAlloc(sizeof(S));
     result = 0;
@@ -4152,9 +4152,9 @@ ccChar* ccAI::SearchDebuffUnusedEnemy(int sid)
         sceVu0FVECTOR posW1;
         sceVu0FVECTOR posWS;
     };
-    ccChar* ret;
     S* s;
     ccChar* cmnd;
+    ccChar* ret;
 
     s = (S*)ccSpadAlloc(sizeof(S));
     ret = 0;
@@ -4207,9 +4207,9 @@ ccChar* ccAI::SearchBuffUnusedFellow(int sid)
         sceVu0FVECTOR posW1;
         sceVu0FVECTOR posWS;
     };
-    ccChar* ret;
     S* s;
     ccChar* cmnd;
+    ccChar* ret;
 
     s = (S*)ccSpadAlloc(sizeof(S));
     ret = 0;
@@ -4583,12 +4583,12 @@ int ccAI::CheckItemList(int itemID)
     int n;
     ccItemList* il;
 
-    n = itemID & 0xFFFF;
+    i = itemID & 0xFFFF;
     c = itemID >> 16;
     il = saveData->GetItemList(bodyPtr->base->id);
-    for (i = 0; i < 40; i++) {
-        if (c == il[i].category && n == il[i].id) {
-            return il[i].num;
+    for (n = 0; n < 40; n++) {
+        if (c == il[n].category && i == il[n].id) {
+            return il[n].num;
         }
     }
 
@@ -4679,21 +4679,21 @@ int ccAI::ConsumeItemList(int itemID)
     int n;
     ccItemList* il;
 
-    n = itemID & 0xFFFF;
+    i = itemID & 0xFFFF;
     c = itemID >> 16;
     il = saveData->GetItemList(bodyPtr->base->id);
-    for (i = 0; i < 40; i++) {
-        if (c != il[i].category || n != il[i].id) {
+    for (n = 0; n < 40; n++) {
+        if (c != il[n].category || i != il[n].id) {
             continue;
         }
 
-        if (--il[i].num <= 0) {
-            il[i].id = -1;
-            il[i].category = -1;
-            il[i].num = 0;
+        if (--il[n].num <= 0) {
+            il[n].id = -1;
+            il[n].category = -1;
+            il[n].num = 0;
         }
 
-        return il[i].num;
+        return il[n].num;
     }
 
     return -1;
@@ -6589,18 +6589,18 @@ void ccAI::ChatMessageAccept()
 
     bp = (ccSpcChar*)bodyPtr;
     if (bp->partyFlag == 1 && ((rand() >> 3) & 7)) {
-        n = (rand() >> 3) % 100;
-        if (n < 60) {
-            m = 0;
+        m = (rand() >> 3) % 100;
+        if (m < 60) {
+            n = 0;
         }
-        else if (n < 90) {
-            m = 1;
+        else if (m < 90) {
+            n = 1;
         }
         else {
-            m = 2;
+            n = 2;
         }
 
-        ChatMessage(chatCmdAcceptMessages[MessageIndex()][m], 0, 0, 0);
+        ChatMessage(chatCmdAcceptMessages[MessageIndex()][n], 0, 0, 0);
     }
 }
 
@@ -6756,18 +6756,18 @@ void ccAI::ChatMessageEnteredField()
 
     bp = (ccSpcChar*)bodyPtr;
     if (bp->partyFlag == 1 && ((rand() >> 3) & 7)) {
-        n = (rand() >> 3) % 100;
-        if (n < 60) {
-            m = 0;
+        m = (rand() >> 3) % 100;
+        if (m < 60) {
+            n = 0;
         }
-        else if (n < 90) {
-            m = 1;
+        else if (m < 90) {
+            n = 1;
         }
         else {
-            m = 2;
+            n = 2;
         }
 
-        ChatMessage(enteredFieldMessages[MessageIndex()][m], 0, 0, 0);
+        ChatMessage(enteredFieldMessages[MessageIndex()][n], 0, 0, 0);
     }
 }
 
@@ -6779,18 +6779,18 @@ void ccAI::ChatMessageVictory()
 
     bp = (ccSpcChar*)bodyPtr;
     if (bp->partyFlag == 1 && !((rand() >> 3) & 3)) {
-        n = (rand() >> 3) % 100;
-        if (n < 60) {
-            m = 0;
+        m = (rand() >> 3) % 100;
+        if (m < 60) {
+            n = 0;
         }
-        else if (n < 90) {
-            m = 1;
+        else if (m < 90) {
+            n = 1;
         }
         else {
-            m = 2;
+            n = 2;
         }
 
-        ChatMessage(victoryMessages[MessageIndex()][m], 0, 0, 0);
+        ChatMessage(victoryMessages[MessageIndex()][n], 0, 0, 0);
     }
 }
 // Idle chatter outside battle
@@ -6974,18 +6974,18 @@ void ccAI::ChatMessageReencounter()
 
     bp = (ccSpcChar*)bodyPtr;
     if (bp->partyFlag == 1) {
-        n = (rand() >> 3) % 100;
-        if (n < 60) {
-            m = 0;
+        m = (rand() >> 3) % 100;
+        if (m < 60) {
+            n = 0;
         }
-        else if (n < 90) {
-            m = 1;
+        else if (m < 90) {
+            n = 1;
         }
         else {
-            m = 2;
+            n = 2;
         }
 
-        ChatMessage(reencounterMessages[MessageIndex()][m], 0, 0, 0);
+        ChatMessage(reencounterMessages[MessageIndex()][n], 0, 0, 0);
     }
 }
 

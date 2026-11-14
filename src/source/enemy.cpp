@@ -1521,7 +1521,6 @@ unsigned char ccEnemy::checkSkillRange(ccChar* ch, float range)
 // Weakest enemy under half life, first eligible enemy, or least tolerant player
 ccChar* ccEnemy::selectSkillTarget(int sid, ccSkillParam* spp)
 {
-    ccTolerance* tot;
     float perMin;
     float per;
     ccChar* ret;
@@ -1532,6 +1531,8 @@ ccChar* ccEnemy::selectSkillTarget(int sid, ccSkillParam* spp)
     if (sid == -1) {
         return 0;
     }
+
+    ccTolerance* tot;
 
     if (spp->type & 0x40000) {
         for (cmnd = cmndEneRoot; cmnd; cmnd = cmnd->cmndLink) {
@@ -1699,13 +1700,13 @@ unsigned char ccEnemy::selectTarget(int lttype)
         sceVu0FVECTOR mp;
         S1 s1[6];
     };
-    S1* sw;
     S0* s0;
-    int index;
+    S1* sw;
+    ccChar* tt;
     ccBattleAbility* tba;
     ccCondition* tcon;
+    int index;
     int pcnum;
-    ccChar* tt;
     int min_index;
     int alivenum;
     float fmin;

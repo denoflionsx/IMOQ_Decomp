@@ -1600,7 +1600,10 @@ object lacks, respell its definition: a C-style cast for `static_cast`, two assi
 for one (`size = n * 4; size = (size + 15) & ~15;`), the call result held in the local
 (`T* p = new T(...)`, `int count = actCount++;`), named constants (`n0 = 214;`), or an
 accessor for a table load (`ccPartyManager.GetMemberChar(i)`). Fix storage before order:
-reordering alone moves registers where the accessor is still missing.
+reordering alone moves registers where the accessor is still missing. A local that retail
+records merged (`r2`) where ours keeps a register usually took its value from an inline
+function's return: `ccSpadAlloc` for scratchpad structures, `ccLayer::GetActive()`,
+`ccChar::GetCondition()` and `GetCmndLink()`, `ccTscb::GetLink()` for the thread list.
 
 A `static inline` helper that several units repeat is a class member written out per
 unit: `SetScale(sprite, x, y)` is `sprite->SetDrawSize(x, y)`. Call the member and delete

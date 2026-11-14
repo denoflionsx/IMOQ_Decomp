@@ -1264,7 +1264,6 @@ void ccStream::Decode_Clump()
 
 void ccStream::Decode_Particle()
 {
-    ccPartChunk* chunk;
     CCSTRM_PARTICLE s[1];
     ccChunkIndex* index;
     ccChunkIndex* parent;
@@ -1272,6 +1271,9 @@ void ccStream::Decode_Particle()
     readBuff->ReadStruct(s, sizeof(s));
     index = &chunkIndex[s->myID];
     parent = &chunkIndex[s->parentID];
+
+    ccPartChunk* chunk;
+
     if (!index->chunk || (spointer)index->chunk == 4) {
         chunk = (ccPartChunk*)ccMalloc(sizeof(ccPartChunk));
         chunk->next = partChunkRoot;

@@ -3073,9 +3073,9 @@ void ccSkill::SummonsSystem()
 
 int ccCheckTargetConditionBySkill(ccChar* tp, int sid)
 {
+    ccCondition* cd;
     ccBattleAbility* ba;
     ccAttribute* at;
-    ccCondition* cd;
 
     cd = tp->GetCondition();
     if (tp->base->type & 0x60) {

@@ -789,8 +789,8 @@ void ccBossKyvia04::Move()
     float spd;
 
     ccTransPosW2P(posP, pos);
-    spd = moveSpd;
-    if (spd != 0.0f) {
+    if (moveSpd != 0.0f) {
+        spd = moveSpd;
         posP[0] += spd * sinf(moveDirc);
         posP[1] -= spd * cosf(moveDirc);
     }

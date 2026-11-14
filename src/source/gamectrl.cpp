@@ -1134,9 +1134,9 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
         sceVu0FVECTOR pos0;
         sceVu0FVECTOR pos1;
     };
-    ccChar* ret;
     S* s;
     ccChar* cmnd;
+    ccChar* ret;
     ccPlayer* pl;
     ccCharBaseParam* b;
     ccCondition* con;
