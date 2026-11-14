@@ -5994,346 +5994,238 @@ ccEvMsgData** spcMsgTbl[18] = {
     spcMsg17,
 };
 
-ccEvMsgData spcMsgPartyIn10_1[1] = {
-    { 0x100, 0, "Right, let's go.\0\0\0" },
-};
+ccEvMsgData spcMsgPartyIn10_1 = { 0x100, 0, "Right, let's go.\0\0\0" };
 
-ccEvMsgData spcMsgPartyIn10_2[1] = {
-    { 0x100, 0, "Yo!\0Hang on, I'll be right there!\0\0" },
-};
+ccEvMsgData spcMsgPartyIn10_2 = { 0x100, 0, "Yo!\0Hang on, I'll be right there!\0\0" };
 
-ccEvMsgData spcMsgPartyIn10_3[1] = {
-    { 0x100, 0, "Oh all right... \0Keep your pants on!\0\0" },
-};
+ccEvMsgData spcMsgPartyIn10_3 = { 0x100, 0, "Oh all right... \0Keep your pants on!\0\0" };
 
-ccEvMsgData spcMsgPartyIn10_4[1] = {
-    { 0x100, 0, "Oh, it's you.\0Wait just a minute.\0\0" },
-};
+ccEvMsgData spcMsgPartyIn10_4 = { 0x100, 0, "Oh, it's you.\0Wait just a minute.\0\0" };
 
-ccEvMsgData spcMsgPartyIn10_5[1] = {
-    { 0x100, 0, "You want to play with me, huh?\0Great! I'll be right there!\0\0" },
-};
+ccEvMsgData spcMsgPartyIn10_5 = { 0x100, 0, "You want to play with me, huh?\0Great! I'll be right there!\0\0" };
 
-ccEvMsgData spcMsgPartyIn10_6[1] = {
-    { 0x100, 0, "Leave it to me.\0\0\0" },
-};
+ccEvMsgData spcMsgPartyIn10_6 = { 0x100, 0, "Leave it to me.\0\0\0" };
 
-ccEvMsgData spcMsgPartyIn10_7[1] = {
-    { 0x100, 0, "...I'm coming.\0\0\0" },
-};
+ccEvMsgData spcMsgPartyIn10_7 = { 0x100, 0, "...I'm coming.\0\0\0" };
 
-ccEvMsgData spcMsgPartyIn10_8[1] = {
-    { 0x100, 0, "Hark! He of fair eyes!\0Let us join in an adventure!\0\0" },
-};
+ccEvMsgData spcMsgPartyIn10_8 = { 0x100, 0, "Hark! He of fair eyes!\0Let us join in an adventure!\0\0" };
 
-ccEvMsgData spcMsgPartyIn10_9[1] = {
-    { 0x100, 0, "Why hello there.\0Give me just a moment.\0I'll be right there.\0" },
-};
+ccEvMsgData spcMsgPartyIn10_9 = { 0x100, 0, "Why hello there.\0Give me just a moment.\0I'll be right there.\0" };
 
-ccEvMsgData spcMsgPartyIn10_10[1] = {
-    { 0x100, 0, "Um... okay.\0\0\0" },
-};
+ccEvMsgData spcMsgPartyIn10_10 = { 0x100, 0, "Um... okay.\0\0\0" };
 
-ccEvMsgData spcMsgPartyIn10_11[1] = {
-    { 0x100, 0, "Thank you for choosing me!\0I will do my best!\0\0" },
-};
+ccEvMsgData spcMsgPartyIn10_11 = { 0x100, 0, "Thank you for choosing me!\0I will do my best!\0\0" };
 
-ccEvMsgData spcMsgPartyIn10_12[1] = {
-    { 0x100, 0, "Thanks for inviting me.\0Today I'll make a fortune!\0\0" },
-};
+ccEvMsgData spcMsgPartyIn10_12 = { 0x100, 0, "Thanks for inviting me.\0Today I'll make a fortune!\0\0" };
 
-ccEvMsgData spcMsgPartyIn10_13[1] = {
-    { 0x100, 0, "It's you.\0...I'm on my way.\0\0" },
-};
+ccEvMsgData spcMsgPartyIn10_13 = { 0x100, 0, "It's you.\0...I'm on my way.\0\0" };
 
-ccEvMsgData spcMsgPartyIn10_14[1] = {
-    { 0x100, 0, "Thank you so very much for\0inviting me today.\0\0" },
-};
+ccEvMsgData spcMsgPartyIn10_14 = { 0x100, 0, "Thank you so very much for\0inviting me today.\0\0" };
 
-ccEvMsgData spcMsgPartyIn10_15[1] = {
-    { 0x100, 0, "OK, here I come!\0\0\0" },
-};
+ccEvMsgData spcMsgPartyIn10_15 = { 0x100, 0, "OK, here I come!\0\0\0" };
 
-ccEvMsgData spcMsgPartyIn10_16[1] = {
-    { 0x100, 0, "All righty, I'm coming!\0\0\0" },
-};
+ccEvMsgData spcMsgPartyIn10_16 = { 0x100, 0, "All righty, I'm coming!\0\0\0" };
 
-ccEvMsgData spcMsgPartyIn10_17[1] = {
-    { 0x100, 0, "Let's have some fun.\0\0\0" },
-};
+ccEvMsgData spcMsgPartyIn10_17 = { 0x100, 0, "Let's have some fun.\0\0\0" };
 
 ccEvMsgData* spcMsgPartyIn10[18] = {
     0,
-    spcMsgPartyIn10_1,
-    spcMsgPartyIn10_2,
-    spcMsgPartyIn10_3,
-    spcMsgPartyIn10_4,
-    spcMsgPartyIn10_5,
-    spcMsgPartyIn10_6,
-    spcMsgPartyIn10_7,
-    spcMsgPartyIn10_8,
-    spcMsgPartyIn10_9,
-    spcMsgPartyIn10_10,
-    spcMsgPartyIn10_11,
-    spcMsgPartyIn10_12,
-    spcMsgPartyIn10_13,
-    spcMsgPartyIn10_14,
-    spcMsgPartyIn10_15,
-    spcMsgPartyIn10_16,
-    spcMsgPartyIn10_17,
+    &spcMsgPartyIn10_1,
+    &spcMsgPartyIn10_2,
+    &spcMsgPartyIn10_3,
+    &spcMsgPartyIn10_4,
+    &spcMsgPartyIn10_5,
+    &spcMsgPartyIn10_6,
+    &spcMsgPartyIn10_7,
+    &spcMsgPartyIn10_8,
+    &spcMsgPartyIn10_9,
+    &spcMsgPartyIn10_10,
+    &spcMsgPartyIn10_11,
+    &spcMsgPartyIn10_12,
+    &spcMsgPartyIn10_13,
+    &spcMsgPartyIn10_14,
+    &spcMsgPartyIn10_15,
+    &spcMsgPartyIn10_16,
+    &spcMsgPartyIn10_17,
 };
 
-ccEvMsgData spcMsgPartyIn11_1[1] = {
-    { 0x100, 0, "Light, rhet Z goh.\0\0\0" },
-};
+ccEvMsgData spcMsgPartyIn11_1 = { 0x100, 0, "Light, rhet Z goh.\0\0\0" };
 
 ccEvMsgData* spcMsgPartyIn11[18] = {
     0,
-    spcMsgPartyIn11_1,
-    spcMsgPartyIn10_2,
-    spcMsgPartyIn10_3,
-    spcMsgPartyIn10_4,
-    spcMsgPartyIn10_5,
-    spcMsgPartyIn10_6,
-    spcMsgPartyIn10_7,
-    spcMsgPartyIn10_8,
-    spcMsgPartyIn10_9,
-    spcMsgPartyIn10_10,
-    spcMsgPartyIn10_11,
-    spcMsgPartyIn10_12,
-    spcMsgPartyIn10_13,
-    spcMsgPartyIn10_14,
-    spcMsgPartyIn10_15,
-    spcMsgPartyIn10_16,
-    spcMsgPartyIn10_17,
+    &spcMsgPartyIn11_1,
+    &spcMsgPartyIn10_2,
+    &spcMsgPartyIn10_3,
+    &spcMsgPartyIn10_4,
+    &spcMsgPartyIn10_5,
+    &spcMsgPartyIn10_6,
+    &spcMsgPartyIn10_7,
+    &spcMsgPartyIn10_8,
+    &spcMsgPartyIn10_9,
+    &spcMsgPartyIn10_10,
+    &spcMsgPartyIn10_11,
+    &spcMsgPartyIn10_12,
+    &spcMsgPartyIn10_13,
+    &spcMsgPartyIn10_14,
+    &spcMsgPartyIn10_15,
+    &spcMsgPartyIn10_16,
+    &spcMsgPartyIn10_17,
 };
 
-ccEvMsgData spcMsgPartyIn20_1[1] = {
-    { 0x100, 0, "Oh?\0Changed your mind?\0\0" },
-};
+ccEvMsgData spcMsgPartyIn20_1 = { 0x100, 0, "Oh?\0Changed your mind?\0\0" };
 
-ccEvMsgData spcMsgPartyIn20_2[1] = {
-    { 0x100, 0, "I knew it, I knew it.\0You're lost without me, right?\0\0" },
-};
+ccEvMsgData spcMsgPartyIn20_2 = { 0x100, 0, "I knew it, I knew it.\0You're lost without me, right?\0\0" };
 
-ccEvMsgData spcMsgPartyIn20_3[1] = {
-    { 0x100, 0, "Hey, make up your damn mind,\0will ya?\0\0" },
-};
+ccEvMsgData spcMsgPartyIn20_3 = { 0x100, 0, "Hey, make up your damn mind,\0will ya?\0\0" };
 
-ccEvMsgData spcMsgPartyIn20_4[1] = {
-    { 0x100, 0, "What?\0Need me after all?\0\0" },
-};
+ccEvMsgData spcMsgPartyIn20_4 = { 0x100, 0, "What?\0Need me after all?\0\0" };
 
-ccEvMsgData spcMsgPartyIn20_5[1] = {
-    { 0x100, 0, "Yeah, yeah!\0I'm game any time!\0\0" },
-};
+ccEvMsgData spcMsgPartyIn20_5 = { 0x100, 0, "Yeah, yeah!\0I'm game any time!\0\0" };
 
-ccEvMsgData spcMsgPartyIn20_6[1] = {
-    { 0x100, 0, "Have you changed your mind?\0Well... I will not object.\0\0" },
-};
+ccEvMsgData spcMsgPartyIn20_6 = { 0x100, 0, "Have you changed your mind?\0Well... I will not object.\0\0" };
 
-ccEvMsgData spcMsgPartyIn20_7[1] = {
-    { 0x100, 0, "...Again?\0\0\0" },
-};
+ccEvMsgData spcMsgPartyIn20_7 = { 0x100, 0, "...Again?\0\0\0" };
 
-ccEvMsgData spcMsgPartyIn20_8[1] = {
-    { 0x100, 0, "So, you need me after all!\0Yes, of course!\0\0" },
-};
+ccEvMsgData spcMsgPartyIn20_8 = { 0x100, 0, "So, you need me after all!\0Yes, of course!\0\0" };
 
-ccEvMsgData spcMsgPartyIn20_9[1] = {
-    { 0x100, 0, "Change in plans?\0Be sure about your decisions.\0\0" },
-};
+ccEvMsgData spcMsgPartyIn20_9 = { 0x100, 0, "Change in plans?\0Be sure about your decisions.\0\0" };
 
-ccEvMsgData spcMsgPartyIn20_10[1] = {
-    { 0x100, 0, "Oh? We're going again?\0Well, I don't mind...\0\0" },
-};
+ccEvMsgData spcMsgPartyIn20_10 = { 0x100, 0, "Oh? We're going again?\0Well, I don't mind...\0\0" };
 
-ccEvMsgData spcMsgPartyIn20_11[1] = {
-    { 0x100, 0, "Yes! I understand!\0Let's do our best!\0\0" },
-};
+ccEvMsgData spcMsgPartyIn20_11 = { 0x100, 0, "Yes! I understand!\0Let's do our best!\0\0" };
 
-ccEvMsgData spcMsgPartyIn20_12[1] = {
-    { 0x100, 0, "Huh? Going again?\0Fine by me.\0\0" },
-};
+ccEvMsgData spcMsgPartyIn20_12 = { 0x100, 0, "Huh? Going again?\0Fine by me.\0\0" };
 
-ccEvMsgData spcMsgPartyIn20_13[1] = {
-    { 0x100, 0, "We're going again?\0...All right.\0\0" },
-};
+ccEvMsgData spcMsgPartyIn20_13 = { 0x100, 0, "We're going again?\0...All right.\0\0" };
 
-ccEvMsgData spcMsgPartyIn20_14[1] = {
-    { 0x100, 0, "Once again then?\0It would be my pleasure.\0\0" },
-};
+ccEvMsgData spcMsgPartyIn20_14 = { 0x100, 0, "Once again then?\0It would be my pleasure.\0\0" };
 
-ccEvMsgData spcMsgPartyIn20_15[1] = {
-    { 0x100, 0, "What?\0Scared to go without me, huh?\0\0" },
-};
+ccEvMsgData spcMsgPartyIn20_15 = { 0x100, 0, "What?\0Scared to go without me, huh?\0\0" };
 
-ccEvMsgData spcMsgPartyIn20_16[1] = {
-    { 0x100, 0, "Hm? Another adventure?\0Oh good. I wanted to play more.\0\0" },
-};
+ccEvMsgData spcMsgPartyIn20_16 = { 0x100, 0, "Hm? Another adventure?\0Oh good. I wanted to play more.\0\0" };
 
-ccEvMsgData spcMsgPartyIn20_17[1] = {
-    { 0x100, 0, "Oh?\0You still need me?\0\0" },
-};
+ccEvMsgData spcMsgPartyIn20_17 = { 0x100, 0, "Oh?\0You still need me?\0\0" };
 
 ccEvMsgData* spcMsgPartyIn20[18] = {
     0,
-    spcMsgPartyIn20_1,
-    spcMsgPartyIn20_2,
-    spcMsgPartyIn20_3,
-    spcMsgPartyIn20_4,
-    spcMsgPartyIn20_5,
-    spcMsgPartyIn20_6,
-    spcMsgPartyIn20_7,
-    spcMsgPartyIn20_8,
-    spcMsgPartyIn20_9,
-    spcMsgPartyIn20_10,
-    spcMsgPartyIn20_11,
-    spcMsgPartyIn20_12,
-    spcMsgPartyIn20_13,
-    spcMsgPartyIn20_14,
-    spcMsgPartyIn20_15,
-    spcMsgPartyIn20_16,
-    spcMsgPartyIn20_17,
+    &spcMsgPartyIn20_1,
+    &spcMsgPartyIn20_2,
+    &spcMsgPartyIn20_3,
+    &spcMsgPartyIn20_4,
+    &spcMsgPartyIn20_5,
+    &spcMsgPartyIn20_6,
+    &spcMsgPartyIn20_7,
+    &spcMsgPartyIn20_8,
+    &spcMsgPartyIn20_9,
+    &spcMsgPartyIn20_10,
+    &spcMsgPartyIn20_11,
+    &spcMsgPartyIn20_12,
+    &spcMsgPartyIn20_13,
+    &spcMsgPartyIn20_14,
+    &spcMsgPartyIn20_15,
+    &spcMsgPartyIn20_16,
+    &spcMsgPartyIn20_17,
 };
 
-ccEvMsgData spcMsgPartyIn21_1[1] = {
-    { 0x100, 0, "O?\0Chain ged Ure maind?\0" "0\0" },
-};
+ccEvMsgData spcMsgPartyIn21_1 = { 0x100, 0, "O?\0Chain ged Ure maind?\0" "0\0" };
 
 ccEvMsgData* spcMsgPartyIn21[18] = {
     0,
-    spcMsgPartyIn21_1,
-    spcMsgPartyIn20_2,
-    spcMsgPartyIn20_3,
-    spcMsgPartyIn20_4,
-    spcMsgPartyIn20_5,
-    spcMsgPartyIn20_6,
-    spcMsgPartyIn20_7,
-    spcMsgPartyIn20_8,
-    spcMsgPartyIn20_9,
-    spcMsgPartyIn20_10,
-    spcMsgPartyIn20_11,
-    spcMsgPartyIn20_12,
-    spcMsgPartyIn20_13,
-    spcMsgPartyIn20_14,
-    spcMsgPartyIn20_15,
-    spcMsgPartyIn20_16,
-    spcMsgPartyIn20_17,
+    &spcMsgPartyIn21_1,
+    &spcMsgPartyIn20_2,
+    &spcMsgPartyIn20_3,
+    &spcMsgPartyIn20_4,
+    &spcMsgPartyIn20_5,
+    &spcMsgPartyIn20_6,
+    &spcMsgPartyIn20_7,
+    &spcMsgPartyIn20_8,
+    &spcMsgPartyIn20_9,
+    &spcMsgPartyIn20_10,
+    &spcMsgPartyIn20_11,
+    &spcMsgPartyIn20_12,
+    &spcMsgPartyIn20_13,
+    &spcMsgPartyIn20_14,
+    &spcMsgPartyIn20_15,
+    &spcMsgPartyIn20_16,
+    &spcMsgPartyIn20_17,
 };
 
-ccEvMsgData spcMsgPartyOut10_1[1] = {
-    { 0x100, 0, "Today's been fun.\0Until next time... perhaps.\0\0" },
-};
+ccEvMsgData spcMsgPartyOut10_1 = { 0x100, 0, "Today's been fun.\0Until next time... perhaps.\0\0" };
 
-ccEvMsgData spcMsgPartyOut10_2[1] = {
-    { 0x100, 0, "Later!\0Don't be late for school!\0\0" },
-};
+ccEvMsgData spcMsgPartyOut10_2 = { 0x100, 0, "Later!\0Don't be late for school!\0\0" };
 
-ccEvMsgData spcMsgPartyOut10_3[1] = {
-    { 0x100, 0, "Later!\0Maybe I'll go with you again\0sometime.\0" },
-};
+ccEvMsgData spcMsgPartyOut10_3 = { 0x100, 0, "Later!\0Maybe I'll go with you again\0sometime.\0" };
 
-ccEvMsgData spcMsgPartyOut10_4[1] = {
-    { 0x100, 0, "Thanks for everything.\0See ya soon!\0\0" },
-};
+ccEvMsgData spcMsgPartyOut10_4 = { 0x100, 0, "Thanks for everything.\0See ya soon!\0\0" };
 
-ccEvMsgData spcMsgPartyOut10_5[1] = {
-    { 0x100, 0, "See ya!\0Let's do this again!\0\0" },
-};
+ccEvMsgData spcMsgPartyOut10_5 = { 0x100, 0, "See ya!\0Let's do this again!\0\0" };
 
-ccEvMsgData spcMsgPartyOut10_6[1] = {
-    { 0x100, 0, "Call me again if you need my help.\0Farewell!\0\0" },
-};
+ccEvMsgData spcMsgPartyOut10_6 = { 0x100, 0, "Call me again if you need my help.\0Farewell!\0\0" };
 
-ccEvMsgData spcMsgPartyOut10_7[1] = {
-    { 0x100, 0, "...Farewell.\0\0\0" },
-};
+ccEvMsgData spcMsgPartyOut10_7 = { 0x100, 0, "...Farewell.\0\0\0" };
 
-ccEvMsgData spcMsgPartyOut10_8[1] = {
-    { 0x100, 0, "A splendid adventure!\0Farewell, he of fair eyes!\0\0" },
-};
+ccEvMsgData spcMsgPartyOut10_8 = { 0x100, 0, "A splendid adventure!\0Farewell, he of fair eyes!\0\0" };
 
-ccEvMsgData spcMsgPartyOut10_9[1] = {
-    { 0x100, 0, "Quite a worthwhile adventure.\0Do invite me again.\0\0" },
-};
+ccEvMsgData spcMsgPartyOut10_9 = { 0x100, 0, "Quite a worthwhile adventure.\0Do invite me again.\0\0" };
 
-ccEvMsgData spcMsgPartyOut10_10[1] = {
-    { 0x100, 0, "Thanks for today.\0Okay then, bye...\0\0" },
-};
+ccEvMsgData spcMsgPartyOut10_10 = { 0x100, 0, "Thanks for today.\0Okay then, bye...\0\0" };
 
-ccEvMsgData spcMsgPartyOut10_11[1] = {
-    { 0x100, 0, "Thank you very much!\0Please invite me again!\0\0" },
-};
+ccEvMsgData spcMsgPartyOut10_11 = { 0x100, 0, "Thank you very much!\0Please invite me again!\0\0" };
 
-ccEvMsgData spcMsgPartyOut10_12[1] = {
-    { 0x100, 0, "Hmm, didn't make much money...\0Next time let's get rich!\0\0" },
-};
+ccEvMsgData spcMsgPartyOut10_12 = { 0x100, 0, "Hmm, didn't make much money...\0Next time let's get rich!\0\0" };
 
-ccEvMsgData spcMsgPartyOut10_13[1] = {
-    { 0x100, 0, "Hmph! Right then. Farewell.\0\0\0" },
-};
+ccEvMsgData spcMsgPartyOut10_13 = { 0x100, 0, "Hmph! Right then. Farewell.\0\0\0" };
 
-ccEvMsgData spcMsgPartyOut10_14[1] = {
-    { 0x100, 0, "Thank you for today.\0Take care.\0\0" },
-};
+ccEvMsgData spcMsgPartyOut10_14 = { 0x100, 0, "Thank you for today.\0Take care.\0\0" };
 
-ccEvMsgData spcMsgPartyOut10_15[1] = {
-    { 0x100, 0, "So long!\0Call me ASAP when you go again!\0\0" },
-};
+ccEvMsgData spcMsgPartyOut10_15 = { 0x100, 0, "So long!\0Call me ASAP when you go again!\0\0" };
 
-ccEvMsgData spcMsgPartyOut10_16[1] = {
-    { 0x100, 0, "Bye now. :)\0Today was lots of fun.\0\0" },
-};
+ccEvMsgData spcMsgPartyOut10_16 = { 0x100, 0, "Bye now. :)\0Today was lots of fun.\0\0" };
 
-ccEvMsgData spcMsgPartyOut10_17[1] = {
-    { 0x100, 0, "Well, see you soon.\0\0\0" },
-};
+ccEvMsgData spcMsgPartyOut10_17 = { 0x100, 0, "Well, see you soon.\0\0\0" };
 
 ccEvMsgData* spcMsgPartyOut10[18] = {
     0,
-    spcMsgPartyOut10_1,
-    spcMsgPartyOut10_2,
-    spcMsgPartyOut10_3,
-    spcMsgPartyOut10_4,
-    spcMsgPartyOut10_5,
-    spcMsgPartyOut10_6,
-    spcMsgPartyOut10_7,
-    spcMsgPartyOut10_8,
-    spcMsgPartyOut10_9,
-    spcMsgPartyOut10_10,
-    spcMsgPartyOut10_11,
-    spcMsgPartyOut10_12,
-    spcMsgPartyOut10_13,
-    spcMsgPartyOut10_14,
-    spcMsgPartyOut10_15,
-    spcMsgPartyOut10_16,
-    spcMsgPartyOut10_17,
+    &spcMsgPartyOut10_1,
+    &spcMsgPartyOut10_2,
+    &spcMsgPartyOut10_3,
+    &spcMsgPartyOut10_4,
+    &spcMsgPartyOut10_5,
+    &spcMsgPartyOut10_6,
+    &spcMsgPartyOut10_7,
+    &spcMsgPartyOut10_8,
+    &spcMsgPartyOut10_9,
+    &spcMsgPartyOut10_10,
+    &spcMsgPartyOut10_11,
+    &spcMsgPartyOut10_12,
+    &spcMsgPartyOut10_13,
+    &spcMsgPartyOut10_14,
+    &spcMsgPartyOut10_15,
+    &spcMsgPartyOut10_16,
+    &spcMsgPartyOut10_17,
 };
 
-ccEvMsgData spcMsgPartyOut11_1[1] = {
-    { 0x100, 0, "2 dates bee nn phun.\0An till next thyme... perhaps.\0\0" },
-};
+ccEvMsgData spcMsgPartyOut11_1 = { 0x100, 0, "2 dates bee nn phun.\0An till next thyme... perhaps.\0\0" };
 
 ccEvMsgData* spcMsgPartyOut11[18] = {
     0,
-    spcMsgPartyOut11_1,
-    spcMsgPartyOut10_2,
-    spcMsgPartyOut10_3,
-    spcMsgPartyOut10_4,
-    spcMsgPartyOut10_5,
-    spcMsgPartyOut10_6,
-    spcMsgPartyOut10_7,
-    spcMsgPartyOut10_8,
-    spcMsgPartyOut10_9,
-    spcMsgPartyOut10_10,
-    spcMsgPartyOut10_11,
-    spcMsgPartyOut10_12,
-    spcMsgPartyOut10_13,
-    spcMsgPartyOut10_14,
-    spcMsgPartyOut10_15,
-    spcMsgPartyOut10_16,
-    spcMsgPartyOut10_17,
+    &spcMsgPartyOut11_1,
+    &spcMsgPartyOut10_2,
+    &spcMsgPartyOut10_3,
+    &spcMsgPartyOut10_4,
+    &spcMsgPartyOut10_5,
+    &spcMsgPartyOut10_6,
+    &spcMsgPartyOut10_7,
+    &spcMsgPartyOut10_8,
+    &spcMsgPartyOut10_9,
+    &spcMsgPartyOut10_10,
+    &spcMsgPartyOut10_11,
+    &spcMsgPartyOut10_12,
+    &spcMsgPartyOut10_13,
+    &spcMsgPartyOut10_14,
+    &spcMsgPartyOut10_15,
+    &spcMsgPartyOut10_16,
+    &spcMsgPartyOut10_17,
 };
 
 ccEvMsgData spcMsgPresent10_1[5] = {
