@@ -1896,11 +1896,8 @@ void NameEntry_Control::InitCurXY(CUR_XY& xypos)
 
 void NameEntry_Control::ChangeACT()
 {
-    short act;
-
-    act = ReserveACT;
-    if (act != -1) {
-        m_MainAct = act;
+    if (ReserveACT != -1) {
+        m_MainAct = ReserveACT;
         ReserveACT = -1;
         m_ChangeFLg = 1;
         m_dat->ResetFlg = 0;
@@ -2310,27 +2307,7 @@ void NameEntry_Control::PlayKanji()
             SubSetKanji(1);
         }
 
-        switch (m_NowMode) {
-        case 0:
-            ReserveACT = 2;
-            break;
-        case 1:
-            ReserveACT = 4;
-            break;
-        case 2:
-            ReserveACT = 6;
-            break;
-        case 3:
-            ReserveACT = 8;
-            break;
-        case 4:
-            ReserveACT = 0xA;
-            break;
-        case 5:
-            break;
-        }
-
-        m_ALL_Lock = 1;
+        SetReserveACT();
     }
 }
 

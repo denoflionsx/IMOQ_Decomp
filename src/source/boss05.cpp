@@ -737,13 +737,8 @@ void ccBoss05::OnThinkNeutral()
 
 void ccBoss05::OnThinkDrain()
 {
-    int* tbl;
-
     ChangeAction(12, 3, 4);
-    tbl = boss05EpitaphActTbl;
-    SetPatternTbl(tbl);
-    m_patMode = 2;
-    patIndex = ExecPatternIndex(tbl, 0);
+    SetPatternMode(2);
 }
 
 // Boss-local posB
@@ -1654,9 +1649,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
                 break;
             }
 
-            SetPatternTbl((int*)boss05SuperActTbl);
-            m_patMode = 1;
-            patIndex = ExecPatternIndex(boss05SuperActTbl, 0);
+            SetPatternMode(1);
             break;
         case 7:
         case 9:

@@ -181,6 +181,8 @@ int videoDecIsFlushed(VideoDec* vd);
 void videoDecMain(VideoDec* vd);
 int audioDecCreate(AudioDec* ad, unsigned char* buff, int buffSize, int iopBuffSize);
 int audioDecDelete(AudioDec* ad);
+void audioDecPause(AudioDec* ad);
+void audioDecResume(AudioDec* ad);
 void audioDecStart(AudioDec* ad);
 void audioDecReset(AudioDec* ad);
 void audioDecBeginPut(AudioDec* ad, unsigned char** ptr0, int* len0, unsigned char** ptr1, int* len1);
@@ -199,6 +201,7 @@ int strFileRead(StrFile* file, void* buff, int size);
 int viBufReset(ViBuf* f);
 void viBufBeginPut(ViBuf* f, unsigned char** ptr0, int* len0, unsigned char** ptr1, int* len1);
 int viBufAddDMA(ViBuf* f);
+int viBufDelete(ViBuf* f);
 int viBufStopDMA(ViBuf* f);
 int viBufRestartDMA(ViBuf* f);
 int viBufModifyPts(ViBuf* f, TimeStamp* new_ts);
@@ -1164,6 +1167,16 @@ int viBufRestartDMA(ViBuf* f)
     return 1;
 }
 
+int viBufDelete(ViBuf* f)
+{
+    setD4_CHCR(5);
+    *D4_QWC = 0;
+    *D4_MADR = 0;
+    *D4_TADR = 0;
+    DeleteSema(f->sema);
+    return 1;
+}
+
 int viBufModifyPts(ViBuf* f, TimeStamp* new_ts)
 {
     TimeStamp* ts;
@@ -1346,11 +1359,7 @@ void videoDecReset(VideoDec* vd)
 
 int videoDecDelete(VideoDec* vd)
 {
-    setD4_CHCR(5);
-    *D4_QWC = 0;
-    *D4_MADR = 0;
-    *D4_TADR = 0;
-    DeleteSema(vd->vibuf.sema);
+    viBufDelete(&vd->vibuf);
     sceMpegDelete(&vd->mpeg);
     return 1;
 }
@@ -1577,19 +1586,29 @@ int audioDecDelete(AudioDec* ad)
     return 1;
 }
 
-void audioDecStart(AudioDec* ad)
+void audioDecPause(AudioDec* ad)
+{
+    ad->state = 3;
+    changeInputVolume(0);
+    ad->iopPausePos = (sceSdRemote(1, 0x80E0, 0, 2, 0, 0) & 0x00FFFFFF) - ad->iopBuff;
+    sceSdRemote(1, 0x80D0, 0, 0, ad->iopZero, 0x4000, ZERO_BUFF_SIZE);
+}
+
+void audioDecResume(AudioDec* ad)
 {
     changeInputVolume(0x7FFF);
     sceSdRemote(1, 0x80E0, 0, 0x13, ad->iopBuff, (ad->iopBuffSize / 1024) * 1024, ad->iopBuff + ad->iopPausePos);
     ad->state = 2;
 }
 
+void audioDecStart(AudioDec* ad)
+{
+    audioDecResume(ad);
+}
+
 void audioDecReset(AudioDec* ad)
 {
-    ad->state = 3;
-    changeInputVolume(0);
-    ad->iopPausePos = (sceSdRemote(1, 0x80E0, 0, 2, 0, 0) & 0x00FFFFFF) - ad->iopBuff;
-    sceSdRemote(1, 0x80D0, 0, 0, ad->iopZero, 0x4000, ZERO_BUFF_SIZE);
+    audioDecPause(ad);
     ad->state = 0;
     ad->hdrCount = 0;
     ad->put = 0;

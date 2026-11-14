@@ -1934,6 +1934,24 @@ void ccSetChibiGuso()
     }
 }
 // Chick commands; ignored during action 8 (evolving)
+static inline void SetDiscPos(ccPGuso* inu)
+{
+    float deg;
+    float d[4];
+
+    sceVu0CopyVector(inu->pos, inuPos[inu->discNum]);
+    sceVu0CopyVector(inu->bodyHit.pos, inu->pos);
+    SetPlayerPos(playerPos[inu->discNum]);
+    deg = ccGetDirc0(playerPos[inu->discNum], inuPos[inu->discNum]);
+    sceVu0CopyVector(d, plw.pw->dirc);
+    d[2] = deg;
+    sceVu0CopyVector(plw.pw->dirc, d);
+    deg = ccGetDirc0(inuPos[inu->discNum], playerPos[inu->discNum]);
+    sceVu0CopyVector(d, inu->dirc);
+    d[2] = deg;
+    sceVu0CopyVector(inu->dirc, d);
+}
+
 static void dogAction(ccChar* p)
 {
     ccPGuso* inu;
@@ -1987,22 +2005,7 @@ static void dogAction(ccChar* p)
             cameraSetView(inu->camView, camID);
             inu->camFlag = 1;
             inu->actNum = 4;
-            sceVu0CopyVector(inu->pos, inuPos[inu->discNum]);
-            sceVu0CopyVector(inu->bodyHit.pos, inu->pos);
-            SetPlayerPos(playerPos[inu->discNum]);
-            {
-                float deg;
-                float d[4];
-
-                deg = ccGetDirc0(playerPos[inu->discNum], inuPos[inu->discNum]);
-                sceVu0CopyVector(d, plw.pw->dirc);
-                d[2] = deg;
-                sceVu0CopyVector(plw.pw->dirc, d);
-                deg = ccGetDirc0(inuPos[inu->discNum], playerPos[inu->discNum]);
-                sceVu0CopyVector(d, inu->dirc);
-                d[2] = deg;
-                sceVu0CopyVector(inu->dirc, d);
-            }
+            SetDiscPos(inu);
         }
         else {
             changeCamera(1);
@@ -2200,22 +2203,7 @@ static void dogActionAdult(ccChar* p)
             cameraSetView(inu->camView, camID);
             inu->camFlag = 1;
             inu->actNum = 4;
-            sceVu0CopyVector(inu->pos, inuPos[inu->discNum]);
-            sceVu0CopyVector(inu->bodyHit.pos, inu->pos);
-            SetPlayerPos(playerPos[inu->discNum]);
-            {
-                float deg;
-                float d[4];
-
-                deg = ccGetDirc0(playerPos[inu->discNum], inuPos[inu->discNum]);
-                sceVu0CopyVector(d, plw.pw->dirc);
-                d[2] = deg;
-                sceVu0CopyVector(plw.pw->dirc, d);
-                deg = ccGetDirc0(inuPos[inu->discNum], playerPos[inu->discNum]);
-                sceVu0CopyVector(d, inu->dirc);
-                d[2] = deg;
-                sceVu0CopyVector(inu->dirc, d);
-            }
+            SetDiscPos(inu);
         }
         else {
             changeCamera(1);
