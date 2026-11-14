@@ -15916,15 +15916,16 @@ void ccMenuCtrl::BreedingMenuDisp()
     }
 
     if (exceptionDisp == 2) {
+        x = 257;
         y = (ml->select - ml->dy) * 20 + 54;
         menuWindowPr->SetColor(7);
         menuWindowPr->SetAlpha(alpha);
-        menuWindowPr->SetPos(257.0f, y - 16);
+        menuWindowPr->SetPos(x, y - 16);
         menuWindowPr->DispSquare(2, 1, 0);
-        menuWindowPr->DispSelectCursol(257.0f, y, 2, ml->select - ml->dy, alpha, 6);
+        menuWindowPr->DispSelectCursol(x, y, 2, ml->select - ml->dy, alpha, 6);
         font->SetColor(22);
         font->SetAlpha(alpha);
-        font->SetPos(277.0f, y);
+        font->SetPos(x + 20, y);
         font->MakeNum(0, 2, waitCount);
     }
 }

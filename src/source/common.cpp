@@ -632,8 +632,10 @@ void ccChar::ConditionTimeCount()
     if (condition.poison && ccMenu && ccMenu->CheckMenuType() == -1) {
         condition.poison--;
         if (!(condition.poison % 90)) {
+            ccSpcChar* spc = (ccSpcChar*)this;
+
             sv = 0;
-            if ((t & 7) && ((ccSpcChar*)this)->noDeathFlag) {
+            if ((t & 7) && spc->noDeathFlag) {
                 sv = -1;
             }
 

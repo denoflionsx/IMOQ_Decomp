@@ -3452,18 +3452,19 @@ void ccEffect2::InitEffect(int effectID)
 
 void ccEffect2::Main()
 {
-    ccThunderBoltElement* bep;
-
     if (endFlag == 1) {
         status = 0;
         switch (id) {
         case 0:
-        case 1:
+        case 1: {
+            ccThunderBoltElement* bep;
+
             bep = (ccThunderBoltElement*)effPtr;
             if (bep) {
                 delete bep;
             }
             break;
+        }
         }
 
         effPtr = 0;
@@ -3472,7 +3473,9 @@ void ccEffect2::Main()
 
     switch (id) {
     case 0:
-    case 1:
+    case 1: {
+        ccThunderBoltElement* bep;
+
         bep = (ccThunderBoltElement*)effPtr;
         if (!bep->EndFlg) {
             bep->Draw();
@@ -3483,6 +3486,7 @@ void ccEffect2::Main()
             effPtr = 0;
         }
         break;
+    }
     }
 
     cnt++;

@@ -1503,7 +1503,10 @@ static char* drainBossAnmTbl[8];
 
 static void bossAffectFunc(ccChar* ch)
 {
-    ((ccBoss*)ch)->Affect();
+    ccBoss* bs;
+
+    bs = (ccBoss*)ch;
+    bs->Affect();
 }
 
 ccSkillParam* ccGetBossSkillParam(int skillID)
