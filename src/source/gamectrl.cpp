@@ -947,7 +947,7 @@ void ccEntryCmnd(ccChar* cmnd)
     int ct;
 
     if (!ccCheckTarget(cmnd)) {
-        ct = cmnd->base->type;
+        ct = cmnd->GetType();
         if (ct & 7) {
             if (!cmndPcLast) {
                 cmndPcRoot = cmnd;
@@ -1027,7 +1027,7 @@ void ccDeleteCmnd(ccChar* cmnd)
     int ct;
 
     if (ccCheckTarget(cmnd)) {
-        ct = cmnd->base->type;
+        ct = cmnd->GetType();
         if (ct & 7) {
             ccUnlinkCmnd(cmndPcRoot, cmndPcLast, cmnd);
         }

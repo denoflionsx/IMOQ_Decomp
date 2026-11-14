@@ -6418,7 +6418,7 @@ void ccResistantShieldElement::Main()
 ccEffectElement* effResistantShield(ccChar* ch, int type, int size)
 {
     ccEffectElement* eff = 0;
-    int charType = ch->base->type;
+    int charType = ch->GetType();
     float scale[4];
 
     ClearVector(scale);

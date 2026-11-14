@@ -980,7 +980,7 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
 
     halfDmgFlag = skillParam->type & 0x8000;
     rType = skillParam->type & 0x2000;
-    tType = target->base->type;
+    tType = target->GetType();
     range = skillParam->targetRange;
     if (!(range <= 0.0f)) {
         if (rType) {
@@ -1295,7 +1295,7 @@ int ccSkillRecovery(ccChar* creator, ccChar* target, int id, int param)
     }
 
     skillParam = ccGetSkillParam(id);
-    tType = creator->base->type;
+    tType = creator->GetType();
     rType = skillParam->type & 0x2000;
     range = skillParam->targetRange;
     if (!(range <= 0.0f)) {
@@ -1404,7 +1404,7 @@ int ccSkillRecovery(ccChar* creator, float* tPos, int id, int param)
     }
 
     skillParam = ccGetSkillParam(id);
-    tType = creator->base->type;
+    tType = creator->GetType();
     rType = skillParam->type & 0x2000;
     range = skillParam->targetRange;
     if (!(range <= 0.0f)) {
@@ -1741,9 +1741,9 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
     ccCharParamElement* baTime;
     int charType;
 
-    cp = &target->condition;
+    cp = target->GetCondition();
     if (cp->dead == 0) {
-        charType = target->base->type;
+        charType = target->GetType();
         if ((charType & 0x60) != 0) {
             baTemp = &((ccEnemyParam*)target->personality)->temp;
             baTime = &((ccEnemyParam*)target->personality)->time;
@@ -2185,7 +2185,7 @@ void ccSkill::RecoverySystem()
     if (ccCheckTarget(target) && (!target->condition.dead || ID == 180)) {
         if (count == 0 && ccCheckConditionSkillSuccess(target, ID)) {
             cp = target->GetCondition();
-            charType = target->base->type;
+            charType = target->GetType();
             if (charType & 0x60) {
                 baTemp = &((ccEnemyParam*)target->personality)->temp;
                 baTime = &((ccEnemyParam*)target->personality)->time;

@@ -481,8 +481,8 @@ void SaveData_control::DispButton(int dx, int dy)
 
 void SaveData_control::SlotSelect()
 {
-    char* str;
     int pn;
+    char* str;
 
     if (SaveMode == 1) {
         TimeAlphaCurDraw(laysize.x - 2.0f, laysize.y + Slot * 36 + 14.0f, 0);
@@ -524,8 +524,8 @@ void SaveData_control::SlotSelect()
 
 void SaveData_control::SlotStateData()
 {
-    char* str;
     int pn;
+    char* str;
 
     pn = saveSys->GetResult();
     if (pn == 0) {
@@ -595,8 +595,8 @@ void SaveData_control::SlotStateData()
 
 void SaveData_control::Slot_control()
 {
-    char* str;
     int pn;
+    char* str;
 
     pn = saveSys->GetResult();
     if (pn == 0) {

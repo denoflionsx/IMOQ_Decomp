@@ -3168,7 +3168,7 @@ int ccCheckConditionSkillSuccess(ccChar* t, int s)
     }
 
     ret = 1;
-    charType = t->base->type;
+    charType = t->GetType();
     if (charType & 7) {
         tot = &((ccSpcParam*)t->personality)->real.tolerance;
     }
