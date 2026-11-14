@@ -11,6 +11,7 @@
 #include "source/mother.h"
 #include "source/party.h"
 #include "source/player.h"
+#include "source/vector.h"
 #include "system/libhit.h"
 #include "system/syslayer.h"
 #include "system/sysview.h"
@@ -814,7 +815,7 @@ void cameraShockAbsorber()
 
     os = oscillator;
     oscillator = os + (short)(0x10000 / vibrateCycle);
-    __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(vibrateOffset) : "memory");
+    ZeroVector(vibrateOffset);
     vibrateOffset[2] = vibrateForce * sinf(DEG2RAD(oscillator));
     if ((os >= 0 && oscillator < 0) || (os < 0 && oscillator >= 0)) {
         vibrateForce *= 0.2f;

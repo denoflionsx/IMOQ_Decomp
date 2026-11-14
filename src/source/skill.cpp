@@ -18,6 +18,7 @@
 #include "source/party.h"
 #include "source/sndlib.h"
 #include "source/effect.h"
+#include "source/vector.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/libcc3d.h"
@@ -420,7 +421,7 @@ ccSkill::ccSkill(int snum)
     tType = 0;
     cParam = 0;
     ZERO_VECTOR(cPos);
-    __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(cDirc));
+    ZeroVector(cDirc);
     cHeight = 200.0f;
     ZERO_VECTOR(tPos);
     creator = 0;
@@ -2648,7 +2649,7 @@ void ccSkill::ConvergenceSystem()
                 if (tempCnt == 0 && target != 0 && ccCheckTarget(target)) {
                     sceVu0CopyVector(tp, target->pos);
                     tp[2] += 0.5f * target->base->height;
-                    __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(sp));
+                    ZeroVector(sp);
                     sp[0] = DEG2RAD(-0x4000);
                     effRadiateSomething(tp, sp, 30.0f, param->type & 0xFC, maxFragmentTbl[level - 1]);
                     switch (param->type & 0xFC) {
@@ -2772,7 +2773,7 @@ void ccSkill::UpheavalSystem()
         }
 
         gp = new ccParticleGenerator(&particleGeneratorTbl[s1], 0, 0, 0, 0);
-        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pp));
+        ZeroVector(pp);
         pp[2] = 40.0f;
         sceVu0CopyVector(gp->offset, pp);
         sceVu0CopyVector(gp->pos, tPos);
@@ -2840,7 +2841,7 @@ void ccSkill::UpheavalSystem()
             pp[0] += r * cosf(d);
             pp[1] += r * sinf(d);
             sceVu0CopyVector(eff->offset, pp);
-            __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(rr));
+            ZeroVector(rr);
             rr[2] = DEG2RAD(RAD2DEG(d) + 0x7FFF + 0x4001);
             sceVu0CopyVector(eff->rot, rr);
             ((ccClump*)eff->effPtr)->SetFogSw(1);

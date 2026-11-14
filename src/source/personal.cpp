@@ -3,6 +3,7 @@
 #include "source/evmng.h"
 #include "source/skill.h"
 #include "source/useitem.h"
+#include "source/vector.h"
 
 // Auto-inlined wrappers also inline their helpers
 #pragma inline_depth(4)
@@ -5256,7 +5257,7 @@ int ccAI::CheckFrontObstacleF(float* goal)
     ww = CFOFP * bp->bodyHit.radius;
     sceVu0CopyVector(pp, bp->pos);
     sceVu0SubVector(sp, goal, pp);
-    __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(rt) : "memory");
+    ZeroVector(rt);
     d = RAD2DEG(atan2f(sp[1], sp[0]));
     d += 0x4000;
     rt[2] = ::DEG2RAD(d);

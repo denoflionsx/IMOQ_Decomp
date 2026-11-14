@@ -4,6 +4,7 @@
 #include "source/effect2.h"
 #include "source/particle.h"
 #include "source/sndlib.h"
+#include "source/vector.h"
 #include "stdlib.h"
 #include "math.h"
 #include "source/calc.h"
@@ -1735,7 +1736,7 @@ ccEffectElement* ccDarkUpheavalMngrElement::_Entry(int s)
     pp[1] += r * sinf(d);
     sceVu0CopyVector(elm->m_pos, pp);
     sceVu0CopyVector(elm->m_sp, pp);
-    __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(rr));
+    ZeroVector(rr);
     rr[2] = DEG2RAD(RAD2DEG(d) + 0x7FFF + 0x4001);
     sceVu0CopyVector(elm->m_dirc, rr);
     elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 1.0 + fabs(ccRandF(1.5f));
@@ -2344,7 +2345,7 @@ ccEffectElement* ccTreeUpheavalMngrElement::_EntryLevel4(int s)
         ccTransPosP2W(pp, pp);
         sceVu0CopyVector(eff->m_pos, pp);
         sceVu0CopyVector(eff->m_sp, pp);
-        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(rr));
+        ZeroVector(rr);
         rr[2] = DEG2RAD(RAD2DEG(d) + 0x7FFF + 0x4001);
         sceVu0CopyVector(eff->m_dirc, rr);
         if (ccEffectElementManager::GetInstance()->Entry(eff) == false) {
@@ -2521,7 +2522,7 @@ ccEffectElement* ccSoilUpheavalMngrElement::_Entry(int s)
         sceVu0CopyVector(eff->m_pos, pp);
         sceVu0CopyVector(eff->m_sp, pp);
         eff->m_scale[0] = eff->m_scale[1] = eff->m_scale[2] = sc;
-        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(rr));
+        ZeroVector(rr);
         rr[2] = DEG2RAD(RAD2DEG(d) + 0x7FFF + 0x4001);
         sceVu0CopyVector(eff->m_dirc, rr);
         if (ccEffectElementManager::GetInstance()->Entry(eff) == false) {

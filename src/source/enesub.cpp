@@ -1310,18 +1310,18 @@ void ccSetMat2Rot(float (*mat)[4], float* rot)
 
     s = (S*)ccSpadAlloc(sizeof(S));
     sceVu0CopyMatrix(s->m, mat);
-    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(s->t));
+    ZeroVector(s->t);
     s->t[1] = 1.0f;
     s->t[2] = 1.0f;
     sceVu0ApplyMatrix(s->t, s->m, s->t);
     s->xd = atan2f(s->t[2], s->t[1]);
     sceVu0RotMatrixX(s->m, s->m, -s->xd);
-    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(s->t));
+    ZeroVector(s->t);
     s->t[0] = 1.0f;
     sceVu0ApplyMatrix(s->t, s->m, s->t);
     s->yd = -atan2f(s->t[2], s->t[0]);
     sceVu0RotMatrixY(s->m, s->m, -s->yd);
-    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(s->t));
+    ZeroVector(s->t);
     s->t[0] = 1.0f;
     sceVu0ApplyMatrix(s->t, s->m, s->t);
     s->zd = atan2f(s->t[1], s->t[0]);

@@ -6,6 +6,7 @@
 #include "source/particle.h"
 #include "source/player.h"
 #include "source/camera.h"
+#include "source/vector.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
@@ -455,7 +456,7 @@ void ccParticleCritical(ccChar* target)
     ccEffect* eff;
     sceVu0FVECTOR pos;
 
-    __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+    ZeroVector(pos);
     pos[2] = 0.5f * target->base->height;
     gp = new ccParticleGenerator(&particleGeneratorTbl[59], 0, 0, 0, 0);
     gp->SyncPos(PosOf(target));
@@ -485,13 +486,13 @@ void ccParticleDying(ccChar* target)
     ccEffect* eff;
     sceVu0FVECTOR pos;
 
-    __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+    ZeroVector(pos);
     pos[2] = 15.0f + target->base->height;
     gp = new ccParticleGenerator(&particleGeneratorTbl[60], 0, 0, 0, 0);
     gp->SyncPos(PosOf(target));
     sceVu0CopyVector(gp->offset, pos);
     ccParticleCtrlAddGenerator(gp);
-    __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+    ZeroVector(pos);
     pos[2] = 0.5f * target->base->height;
     gp = new ccParticleGenerator(&particleGeneratorTbl[206], 0, 0, 0, 0);
     gp->SyncPos(PosOf(target));
@@ -516,7 +517,7 @@ void ccParticleNoDamage(ccChar* target)
     ccEffect* eff;
     sceVu0FVECTOR pos;
 
-    __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+    ZeroVector(pos);
     pos[2] = 15.0f + target->base->height;
     gp = new ccParticleGenerator(&particleGeneratorTbl[207], 0, 0, 0, 0);
     gp->SyncPos(PosOf(target));
@@ -573,7 +574,7 @@ void ccParticleAttributeCritical(ccChar* target)
         break;
     }
 
-    __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+    ZeroVector(pos);
     eff = effAttributeCritical(target);
     if (eff) {
         pos[2] = 0.5f * target->base->height;
@@ -936,7 +937,7 @@ ccParticleGenerator::ccParticleGenerator(ccParticleGeneratorParam* p, ccParticle
 
     layer = 0;
     pStopFlag = 0;
-    __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(rot) : "memory");
+    ZeroVector(rot);
     ZERO_VECTOR(pos);
     ZERO_VECTOR(pos2);
     ZERO_VECTOR(offset);
@@ -2347,7 +2348,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
     cond0:
         gp = new ccParticleGenerator(&particleGeneratorTbl[gp1], 0, 0, 0, 0);
         SetTexMod(gp, tx1);
-        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+        ZeroVector(pos);
         pos[2] += head;
         sceVu0CopyVector(gp->offset, pos);
         gp->SyncPos(PosOf(cp));
@@ -2359,7 +2360,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
         gene[0] = gp;
         gp = new ccParticleGenerator(&particleGeneratorTbl[0xC6], 0, 0, 0, 0);
         SetTexMod(gp, tx2);
-        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+        ZeroVector(pos);
         pos[2] += 0.5f * head;
         sceVu0CopyVector(gp->offset, pos);
         gp->SyncPos(PosOf(cp));
@@ -2375,7 +2376,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
         tx2 = 0x8F;
         gp = new ccParticleGenerator(&particleGeneratorTbl[0xC6], 0, 0, 0, 0);
         SetTexMod(gp, tx1);
-        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+        ZeroVector(pos);
         pos[2] += 0.5f * head;
         sceVu0CopyVector(gp->offset, pos);
         gp->SyncPos(PosOf(cp));
@@ -2387,7 +2388,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
         gene[0] = gp;
         gp = new ccParticleGenerator(&particleGeneratorTbl[0xC6], 0, 0, 0, 0);
         SetTexMod(gp, tx2);
-        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+        ZeroVector(pos);
         pos[2] += 0.5f * head;
         sceVu0CopyVector(gp->offset, pos);
         gp->SyncPos(PosOf(cp));
@@ -2420,7 +2421,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
     cond2:
         gp = new ccParticleGenerator(&particleGeneratorTbl[0xC8], 0, 0, 0, 0);
         SetTexMod(gp, tx1);
-        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+        ZeroVector(pos);
         pos[2] += head;
         sceVu0CopyVector(gp->offset, pos);
         gp->SyncPos(PosOf(cp));
@@ -2433,7 +2434,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
         for (i = 0; i < 3; i++) {
             gp = new ccParticleGenerator(&particleGeneratorTbl[gp2], 0, 0, 0, 0);
             SetTexMod(gp, tx1);
-            __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+            ZeroVector(pos);
             pos[2] += head;
             sceVu0CopyVector(gp->offset, pos);
             gp->SyncPos(PosOf(cp));
@@ -2447,7 +2448,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
 
         gp = new ccParticleGenerator(&particleGeneratorTbl[0xC6], 0, 0, 0, 0);
         SetTexMod(gp, tx2);
-        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+        ZeroVector(pos);
         pos[2] += 0.5f * head;
         sceVu0CopyVector(gp->offset, pos);
         gp->SyncPos(PosOf(cp));
@@ -2532,7 +2533,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
     cond13:
         gp = new ccParticleGenerator(&particleGeneratorTbl[gp1], 0, 0, 0, 0);
         SetTexMod(gp, tx1);
-        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+        ZeroVector(pos);
         pos[2] += 0.5f * head;
         sceVu0CopyVector(gp->offset, pos);
         gp->SyncPos(PosOf(cp));
@@ -2544,7 +2545,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
         gene[0] = gp;
         gp = new ccParticleGenerator(&particleGeneratorTbl[gp2], 0, 0, 0, 0);
         SetTexMod(gp, tx2);
-        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+        ZeroVector(pos);
         pos[2] += 0.5f * head;
         sceVu0CopyVector(gp->offset, pos);
         gp->SyncPos(PosOf(cp));
@@ -2563,7 +2564,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
     cond20:
         gp = new ccParticleGenerator(&particleGeneratorTbl[0xCD], 0, 0, 0, 0);
         SetTexMod(gp, tx1);
-        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+        ZeroVector(pos);
         pos[2] += head;
         sceVu0CopyVector(gp->offset, pos);
         gp->SyncPos(PosOf(cp));
@@ -2577,7 +2578,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
     case -1:
         for (i = 0; i < 2; i++) {
             gp = new ccParticleGenerator(&particleGeneratorTbl[0xD1], &particleForceFieldTbl[i + 0x69], &particleForceFieldTbl[i + 0x6B], 0, 0);
-            __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+            ZeroVector(pos);
             pos[2] += head;
             sceVu0CopyVector(gp->offset, pos);
             gp->SyncPos(PosOf(cp));
@@ -2590,7 +2591,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
         }
 
         gp = new ccParticleGenerator(&particleGeneratorTbl[0xD2], 0, 0, 0, 0);
-        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+        ZeroVector(pos);
         pos[2] += 50.0f + head;
         sceVu0CopyVector(gp->offset, pos);
         gp->SyncPos(PosOf(cp));
@@ -2607,7 +2608,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
             if (ep->geneNum[i] != -1) {
                 gp = new ccParticleGenerator(&particleGeneratorTbl[ep->geneNum[i]], 0, 0, 0, 0);
                 if (gp->gSyncFlag) {
-                    __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+                    ZeroVector(pos);
                     pos[2] = ep->offset[i];
                     if (ep->sync[i] == 2) {
                         pos[2] += head;
@@ -2750,7 +2751,7 @@ void startParticleEffect(ccChar* cp, int num)
         if (ep->geneNum[i] != -1) {
             gp = new ccParticleGenerator(&particleGeneratorTbl[ep->geneNum[i]], 0, 0, 0, 0);
             if (gp->gSyncFlag) {
-                __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+                ZeroVector(pos);
                 pos[2] = ep->offset[i];
                 if (ep->sync[i] == 2) {
                     pos[2] += head;

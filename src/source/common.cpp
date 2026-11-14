@@ -22,6 +22,7 @@
 #include "source/equiptbl.h"
 #include "source/itemtbl.h"
 #include "source/skilltbl.h"
+#include "source/vector.h"
 #include "system/libccs2.h"
 #include "system/libcc3d.h"
 #include "system/system.h"
@@ -3052,7 +3053,7 @@ void ccHitMarkDisp(ccChar* v, ccChar* p)
     sceVu0ScaleVector(pos, pos, v->base->width);
     sceVu0AddVector(pos, pos, a);
     effHitMark(pos);
-    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(rot));
+    ZeroVector(rot);
     v->hitFlip = (bool)(v->hitFlip ? 0 : 1);
     flip = v->hitFlip ? 0x1000 : -0x1000;
     rot[1] = DEG2RAD(flip);
