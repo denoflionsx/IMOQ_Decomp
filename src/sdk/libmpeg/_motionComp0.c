@@ -280,10 +280,12 @@ static int _motionComp0(MpegDecoder* dec, int mba, int inc, int mb_type, int mot
     dec->mbcont[dec->mbcont_index].intra = intra;
     if (dec->picture_structure == 3) {
         RefImage* p = dec->curFrame;
+
         dec->mbcont[dec->mbcont_index].dst = (void*)(p->addr + (col * p->mbHeight + row) * 0x180);
     }
     else {
         RefImage* p = dec->picture_structure == 2 ? dec->curBot : dec->curTop;
+
         dec->mbcont[dec->mbcont_index].dst = (void*)(p->addr + (col * p->mbHeight + row) * 0x180);
     }
 
@@ -1668,6 +1670,7 @@ int _mbAddressIncrement(MpegDecoder* dec)
             break;
         case 0: {
             int r = _peepBit(dec, 0xB);
+
             if ((dec->isMpeg2 != 0) && (r == 0xF)) {
                 _flushBuf(dec, 0xB);
                 cont = 1;
@@ -2578,6 +2581,7 @@ int _updateRefImage(MpegDecoder* dec, int second)
     else {
         if (second == 0) {
             RefImage* t;
+
             t = dec->forwFrame;
             dec->forwFrame = dec->backFrame;
             dec->backFrame = t;
@@ -2599,6 +2603,7 @@ int _updateRefImage(MpegDecoder* dec, int second)
         }
         else {
             RefImage* q = dec->picture_structure == 1 ? dec->backBot : dec->backTop;
+
             if (dec->picture_coding_type != 2 || (second != 0 && q->valid == 1) || (dec->forwTop->valid == 1 && dec->forwBot->valid == 1)) {
                 ret = 1;
             }
@@ -2652,6 +2657,7 @@ static int _isOutSizeOK(MpegDecoder* dec, RefImage* p)
 
     if (flag == 0) {
         char buf[0x100];
+
         sprintf(buf, "Too small buffer size for %dx%d picture\n", p->width, p->height);
         _Error(dec, buf);
     }
@@ -2730,6 +2736,7 @@ static void _markOutput(MpegDecoder* dec)
 {
     if (dec->outState != 2) {
         int v = dec->frame;
+
         dec->outState = 2;
         dec->frameBase = v;
     }

@@ -89,6 +89,7 @@ void __destroy_new_array(void* block, ConstructorDestructor dtor)
             size_t i, objects, objectsize;
             char* p;
             ArrayHeader* header = (ArrayHeader*)block - 1;
+
             objectsize = header->size;
             objects = header->count;
             p = (char*)block + objectsize * objects;

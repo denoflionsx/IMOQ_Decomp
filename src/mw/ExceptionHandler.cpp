@@ -711,6 +711,7 @@ static char* FindExceptionHandler(ThrowContext* context, ExceptionInfo* info, sl
             spec.specs = __DecodeSignedNumber(data, &spec.catchOffset);
             if (!IsSpecifiedType(context->type, spec.specs, &spec.count)) {
                 char* handler = iterator.info.action;
+
                 UnwindStack(context, info, handler);
                 CatchInfo* caught = (CatchInfo*)(context->frame + spec.catchOffset);
                 caught->object = context->object;
@@ -803,6 +804,7 @@ void __end__catch(CatchInfo* info)
 
     if (object) {
         ObjectCallback destructor = info->destructor;
+
         if (destructor) {
             destructor(object, -1);
         }

@@ -339,8 +339,10 @@ static void _sceFs_Rcv_Intr(void* packet, void* arg)
     switch (cmd) {
     case 2: {
         FsReadEnd* reply = (FsReadEnd*)((upointer)&_rcv_data_cmd.data.reply.extra.read | 0x20000000);
+
         if (reply->n0 > 0) {
             char* dst = reply->d0;
+
             for (i = 0; i < reply->n0; i++) {
                 dst[i] = reply->b0[i];
             }
@@ -348,6 +350,7 @@ static void _sceFs_Rcv_Intr(void* packet, void* arg)
 
         if (reply->n1 > 0) {
             char* dst = reply->d1;
+
             for (i = 0; i < reply->n1; i++) {
                 dst[i] = reply->b1[i];
             }
@@ -1219,6 +1222,7 @@ int sceFormat(const char* dev, const char* blockdev, unsigned char* arg, int arg
     else {
         for (i = 0; i < 0x400; i++) {
             char* d = g->blockdev;
+
             d[i] = blockdev[i];
             if (d[i] == 0) {
                 break;
@@ -1237,6 +1241,7 @@ int sceFormat(const char* dev, const char* blockdev, unsigned char* arg, int arg
 
     for (i = 0; i < arglen; i++) {
         char* d = g->arg;
+
         d[i] = arg[i];
     }
 
@@ -1585,6 +1590,7 @@ int sceRename(const char* oldname, const char* newname)
 
     for (i = 0; i < 0x400; i++) {
         char* d = g->newname;
+
         d[i] = newname[i];
         if (d[i] == 0) {
             break;
@@ -1706,6 +1712,7 @@ int sceMount(const char* fsname, const char* devname, int flag, unsigned char* a
 
     for (i = 0; i < 0x400; i++) {
         char* d = g->devname;
+
         d[i] = devname[i];
         if (d[i] == 0) {
             break;
@@ -1723,6 +1730,7 @@ int sceMount(const char* fsname, const char* devname, int flag, unsigned char* a
 
     for (i = 0; i < arglen; i++) {
         char* d = g->arg;
+
         d[i] = arg[i];
     }
 
@@ -1864,6 +1872,7 @@ int sceDevctl(const char* name, int cmd, const void* arg, unsigned int arglen, v
 
     for (i = 0; i < arglen; i++) {
         char* d = g->arg;
+
         d[i] = ((const char*)arg)[i];
     }
 
@@ -1926,6 +1935,7 @@ int sceSymlink(const char* existing, const char* newpath)
 
     for (i = 0; i < 0x400; i++) {
         char* d = g->newname;
+
         d[i] = newpath[i];
         if (d[i] == 0) {
             break;

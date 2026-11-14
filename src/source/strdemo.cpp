@@ -1012,7 +1012,7 @@ static inline void EmitSceneTransfer(ccAnmNote* note, int type, ccLayer* layer)
     }
 }
 
-// FAKEMATCH: stands in for a dropped function
+// FAKEMATCH: dropped-function stand-in
 static char* DroppedEmptyName()
 {
     return "";

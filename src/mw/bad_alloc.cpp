@@ -16,7 +16,7 @@ public:
 };
 }
 
-// FAKEMATCH: stands in for dropped runtime code
+// FAKEMATCH: dropped runtime stand-in
 static void DroppedBadAlloc()
 {
     std::bad_alloc e;

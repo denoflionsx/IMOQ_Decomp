@@ -707,6 +707,7 @@ void ccFallElement::Main()
 
         {
             int DAMAGE[4] = { 0, 10, 20, 30 };
+
             if (m_attr != 0x8 && (count == DAMAGE[0] + 5 || count == DAMAGE[1] + 5 || count == DAMAGE[2] + 5 || count == DAMAGE[3] + 5)) {
                 if (ccSkillEntryCheck(m_skillPtr)) {
                     ccChar* creator;

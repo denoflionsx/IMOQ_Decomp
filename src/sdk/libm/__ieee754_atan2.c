@@ -103,6 +103,7 @@ double __ieee754_atan2(double y, double x)
         return z;
     case 1: {
         unsigned int zh;
+
         GET_HIGH_WORD(zh, z);
         SET_HIGH_WORD(z, zh ^ 0x80000000);
         return z;

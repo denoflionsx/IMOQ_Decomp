@@ -85,6 +85,7 @@ int __ieee754_rem_pio2(double x, double* y)
         }
         else {
             unsigned int high;
+
             j = ix >> 20;
             y[0] = r - w;
             GET_HIGH_WORD(high, y[0]);

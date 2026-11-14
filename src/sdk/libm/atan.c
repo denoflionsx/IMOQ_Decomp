@@ -26,8 +26,10 @@ double atan(double x)
     ix = hx & 0x7fffffff;
     if (ix >= 0x44100000) {
         unsigned int low;
+
         do {
             ieee_double_shape_type u;
+
             u.value = x;
             low = u.parts.lsw;
         } while (0);

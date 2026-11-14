@@ -208,6 +208,7 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
                 T* first = olddata + pos;
                 T* last = olddata + size_;
                 T* d = data_ + pos + n;
+
                 while (first < last) {
                     *d++ = *first++;
                 }

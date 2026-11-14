@@ -27,6 +27,7 @@ void sceGsSetDefDispEnv(sceGsDispEnv* disp, short psm, short w, short h, short d
             // FAKEMATCH: read before mask
             s_long ddy = (s_long)(({
                 int e = dy + 0x32;
+
                 __asm__("" : "+r"(e));
                 e;
             }) & 0xFFF) << 12;
@@ -58,6 +59,7 @@ void sceGsSetDefDispEnv(sceGsDispEnv* disp, short psm, short w, short h, short d
             // FAKEMATCH: read before mask
             s_long ddy = (s_long)(({
                 int e = dy + 0x48;
+
                 __asm__("" : "+r"(e));
                 e;
             }) & 0xFFF) << 12;
