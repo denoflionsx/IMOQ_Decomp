@@ -885,7 +885,7 @@ static inline void ConvALCNum_Obj108(ccStreamReader* readPtr, unsigned char*& da
     *((unsigned int*&)dataPtr)++ = readPtr->ReadU32();
 }
 
-static inline void ConvALCNum_FsetObjCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned int frameMax)
+static void ConvALCNum_FsetObjCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned int frameMax)
 {
     ccAnmObjCtrl* ctrl;
     const unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32());
@@ -901,7 +901,7 @@ static inline void ConvALCNum_FsetObjCtrl(ccStreamReader* readPtr, unsigned char
     ctrl->tp = ccAnmCtrlFloat_SetCtrl(readPtr, dataPtr, flag >> 9, frameMax);
 }
 
-static inline void ConvALCNum_FsetDistantLight(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned int frameMax)
+static void ConvALCNum_FsetDistantLight(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned int frameMax)
 {
     ccAnmDistantLightCtrl* ctrl = new ccAnmDistantLightCtrl;
 
@@ -913,7 +913,7 @@ static inline void ConvALCNum_FsetDistantLight(ccStreamReader* readPtr, unsigned
     ctrl->intensity = ccAnmCtrlFloat_SetCtrl(readPtr, dataPtr, ctrl->flag.intensity, frameMax);
 }
 
-static inline void ConvALCNum_FsetDirectLight(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned int frameMax)
+static void ConvALCNum_FsetDirectLight(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned int frameMax)
 {
     ccAnmDirectLightCtrl* ctrl = new ccAnmDirectLightCtrl;
 
@@ -930,7 +930,7 @@ static inline void ConvALCNum_FsetDirectLight(ccStreamReader* readPtr, unsigned 
     ctrl->fallOff = ccAnmCtrlFloat_SetCtrl(readPtr, dataPtr, ctrl->flag.fallOff, frameMax);
 }
 
-static inline void ConvALCNum_FsetSpotLight(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned int frameMax)
+static void ConvALCNum_FsetSpotLight(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned int frameMax)
 {
     ccAnmSpotLightCtrl* ctrl = new ccAnmSpotLightCtrl;
 
@@ -947,7 +947,7 @@ static inline void ConvALCNum_FsetSpotLight(ccStreamReader* readPtr, unsigned ch
     ctrl->fallOff = ccAnmCtrlFloat_SetCtrl(readPtr, dataPtr, ctrl->flag.fallOff, frameMax);
 }
 
-static inline void ConvALCNum_FsetOmniLight(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned int frameMax)
+static void ConvALCNum_FsetOmniLight(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned int frameMax)
 {
     ccAnmOmniLightCtrl* ctrl = new ccAnmOmniLightCtrl;
 
