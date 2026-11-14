@@ -4160,7 +4160,7 @@ void ccModel::DrawBoneType(ccDrawModelParam* param)
 
     dp0 = dp;
     s = (S*)ccSpadAlloc(sizeof(S));
-    mat = mmat->material;
+    mat = mmat->GetMaterial();
     param->t = mat->transparency * param->transparency;
     sceVu0MulMatrix(s->localLight, param->lightNormal, *param->local_world);
     s->localLight[0][3] = s->localLight[1][3] = s->localLight[2][3] = 0.0f;
