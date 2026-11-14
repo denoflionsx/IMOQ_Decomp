@@ -9,35 +9,54 @@
 #include "system/sysmem.h"
 #include "system/system.h"
 
-// GS setup for drawing into the shadow buffer
+class BuffTransShdGif00_Sprite {
+public:
+    /* 0x00 */ sceGsClamp clamp;
+    /* 0x08 */ ulong clampa;
+    /* 0x10 */ sceGsUv uv0;
+    /* 0x18 */ ulong uv0a;
+    /* 0x20 */ sceGsXyz xyz0;
+    /* 0x28 */ ulong xyz0a;
+    /* 0x30 */ sceGsUv uv1;
+    /* 0x38 */ ulong uv1a;
+    /* 0x40 */ sceGsXyz xyz1;
+    /* 0x48 */ ulong xyz1a;
+}; /* size 0x50 */
 
-// Clears the shadow buffer to one alpha level
+class BuffTransShdGif00 {
+public:
+    /* 0x00 */ sceGsTexflush texflush;
+    /* 0x08 */ ulong texflusha;
+    /* 0x10 */ sceGsTexa texa;
+    /* 0x18 */ ulong texaa;
+    /* 0x20 */ sceGsTex0 tex0;
+    /* 0x28 */ ulong tex0a;
+    /* 0x30 */ sceGsTex1 tex1;
+    /* 0x38 */ ulong tex1a;
+    /* 0x40 */ sceGsTest test;
+    /* 0x48 */ ulong testa;
+    /* 0x50 */ sceGsClamp alpha;
+    /* 0x58 */ ulong alphaa;
+    /* 0x60 */ sceGsRgbaq rgbaq;
+    /* 0x68 */ ulong rgbaqa;
+    /* 0x70 */ sceGsZbuf zbuf;
+    /* 0x78 */ ulong zbufa;
+    /* 0x80 */ BuffTransShdGif00_Sprite sp[];
+}; /* size 0x80 */
+
+class BuffTransShdGif0 {
+public:
+    /* 0x00 */ sceGifTag f1Tag;
+    /* 0x10 */ BuffTransShdGif00 f1;
+}; /* size 0x90 */
 
 // Shadow buffer over the frame, once per blur copy
 class BuffTransShdPacket {
 public:
-    /* 0x00 */ ulong nextTag;
-    /* 0x08 */ unsigned int nextTagP[2];
+    /* 0x00 */ _sceDmaTag nextTag;
     /* 0x10 */ unsigned int vif0Tag[4];
-    /* 0x20 */ ulong f1Tag[2];
-    /* 0x30 */ ulong texflush;
-    /* 0x38 */ ulong texflusha;
-    /* 0x40 */ ulong texa;
-    /* 0x48 */ ulong texaa;
-    /* 0x50 */ ulong tex0;
-    /* 0x58 */ ulong tex0a;
-    /* 0x60 */ ulong tex1;
-    /* 0x68 */ ulong tex1a;
-    /* 0x70 */ ulong test;
-    /* 0x78 */ ulong testa;
-    /* 0x80 */ ulong alpha;
-    /* 0x88 */ ulong alphaa;
-    /* 0x90 */ ulong rgbaq;
-    /* 0x98 */ ulong rgbaqa;
-    /* 0xA0 */ ulong zbuf;
-    /* 0xA8 */ ulong zbufa;
-    /* 0xB0 */ BuffTransShdSprite sp[1];
-} __attribute__((aligned(16))); /* size 0xb0 + 0x50 per copy */
+    /* 0x20 */ BuffTransShdGif0 gif0;
+}; /* size 0xb0 */
 
 static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char tw, unsigned char th, unsigned int color, int alpha, unsigned int mask);
 
@@ -725,38 +744,38 @@ void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, shor
         return;
     }
 
-    pk->nextTag = 0x20000009;
+    *(ulong*)&pk->nextTag = 0x20000009;
     AddPacketFront(&layer->packetCtrl, (sceDmaTag*)pk, (sceDmaTag*)pk);
-    pk->nextTagP[0] = 0;
-    pk->nextTagP[1] = 0;
+    pk->nextTag.p[0] = 0;
+    pk->nextTag.p[1] = 0;
     pk->vif0Tag[0] = 0;
     pk->vif0Tag[1] = 0;
     pk->vif0Tag[2] = 0x13000000;
     pk->vif0Tag[3] = 0x51000008;
     h = 1 << th;
     tbw0 = (short)(1 << tw) < 64 ? 1 : (short)(1 << tw) / 64;
-    pk->g0Tag[1] = 0xEEEEEEEEEEEEEEEE;
-    pk->g0Tag[0] = 0x8007 | ((ulong)0x10000000 << 32);
+    ((ulong*)&pk->gif0.g0Tag)[1] = 0xEEEEEEEEEEEEEEEE;
+    ((ulong*)&pk->gif0.g0Tag)[0] = 0x8007 | ((ulong)0x10000000 << 32);
     if (type == 2 || type == 3) {
-        pk->frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24);
+        *(ulong*)&pk->gif0.g0.frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24);
     }
     else {
-        pk->frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24) | ((ulong)0xFF000000 << 32);
+        *(ulong*)&pk->gif0.g0.frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24) | ((ulong)0xFF000000 << 32);
     }
 
-    pk->framea = 0x4D;
-    pk->zbuf = (slong)(zbp0 / 32) | (0x30000000 | ((slong)1 << 32));
-    pk->zbufa = 0x4F;
-    pk->fba = 0;
-    pk->fbaa = 0x4B;
-    pk->xyoffset = (slong)(0x8000 - (short)(1 << tw) * 8) | ((slong)(0x8000 - h * 8) << 32);
-    pk->xyoffseta = 0x19;
-    pk->scissor = ((slong)((short)(1 << tw) - 1) << 16) | ((slong)(h - 1) << 48);
-    pk->scissora = 0x41;
-    pk->rgbaq = ((ulong)0x8000 << 16) | 0x10 | ((ulong)0x3F800000 << 32);
-    pk->rgbaqa = 1;
-    pk->test = 0x70000;
-    pk->testa = 0x48;
+    pk->gif0.g0.framea = 0x4D;
+    *(ulong*)&pk->gif0.g0.zbuf = (slong)(zbp0 / 32) | (0x30000000 | ((slong)1 << 32));
+    pk->gif0.g0.zbufa = 0x4F;
+    *(ulong*)&pk->gif0.g0.fba = 0;
+    pk->gif0.g0.fbaa = 0x4B;
+    *(ulong*)&pk->gif0.g0.xyoffset = (slong)(0x8000 - (short)(1 << tw) * 8) | ((slong)(0x8000 - h * 8) << 32);
+    pk->gif0.g0.xyoffseta = 0x19;
+    *(ulong*)&pk->gif0.g0.scissor = ((slong)((short)(1 << tw) - 1) << 16) | ((slong)(h - 1) << 48);
+    pk->gif0.g0.scissora = 0x41;
+    *(ulong*)&pk->gif0.g0.rgbaq = ((ulong)0x8000 << 16) | 0x10 | ((ulong)0x3F800000 << 32);
+    pk->gif0.g0.rgbaqa = 1;
+    *(ulong*)&pk->gif0.g0.test = 0x70000;
+    pk->gif0.g0.testa = 0x48;
 }
 
 static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char tw, unsigned char th, unsigned int flag, unsigned int mask)
@@ -770,15 +789,15 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
     short h;
     short tbw0;
 
-    pk = (tfb_Packet*)zzGetWork(&layer->packetCtrl, sizeof(tfb_Packet));
+    pk = (tfb_Packet*)zzGetWork(&layer->packetCtrl, sizeof(tfb_Packet) + sizeof(tfb_Gif01));
     if (!pk) {
         return;
     }
 
-    pk->nextTag = 0x20000011;
+    *(ulong*)&pk->nextTag = 0x20000011;
     AddPacketFront(&layer->packetCtrl, (sceDmaTag*)pk, (sceDmaTag*)pk);
-    pk->nextTagP[0] = 0;
-    pk->nextTagP[1] = 0;
+    pk->nextTag.p[0] = 0;
+    pk->nextTag.p[1] = 0;
     pk->vif0Tag[0] = 0;
     pk->vif0Tag[1] = 0;
     pk->vif0Tag[2] = 0x13000000;
@@ -797,38 +816,38 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
     layer->view->GetWindowPos(wpos);
     h = 1 << th;
     tbw0 = (short)(1 << tw) < 64 ? 1 : (short)(1 << tw) / 64;
-    pk->g0Tag[1] = 0xEEEEEEEEEEEEEEEE;
-    pk->g0Tag[0] = 0x800F | ((ulong)0x118B4000 << 32);
-    pk->frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24) | ((ulong)mask << 32);
-    pk->framea = 0x4D;
-    pk->zbuf = (slong)1 << 32;
-    pk->zbufa = 0x4F;
-    pk->fba = 0;
-    pk->fbaa = 0x4B;
-    pk->xyoffset = 0;
-    pk->xyoffseta = 0x19;
-    pk->tex1 = 0;
-    pk->tex1a = 0x15;
-    pk->clamp = 5;
-    pk->clampa = 9;
-    pk->rgbaq = 0x80808080 | ((ulong)0x3F800000 << 32);
-    pk->rgbaqa = 1;
-    pk->test = 0x30000;
-    pk->testa = 0x48;
-    pk->texflush = 0;
-    pk->texflusha = 0x3F;
-    pk->tex0 = ((slong)sbp0 | ((slong)sbw0 << 14) | ((slong)spsm << 20)) | (0x64000000 | ((slong)6 << 32));
-    pk->tex0a = 7;
-    pk->scissor = ((slong)((short)(1 << tw) - 1) << 16) | ((slong)(h - 1) << 48);
-    pk->scissora = 0x41;
-    pk->uv0 = wpos[0] | ((slong)wpos[1] << 16);
-    pk->uv0a = 3;
-    pk->xyz0 = 0;
-    pk->xyz0a = 0xD;
-    pk->uv1 = wpos[2] | ((slong)wpos[3] << 16);
-    pk->uv1a = 3;
-    pk->xyz1 = ((short)(1 << tw) << 4) | ((slong)(h << 4) << 16);
-    pk->xyz1a = 5;
+    ((ulong*)&pk->gif0.g0Tag)[1] = 0xEEEEEEEEEEEEEEEE;
+    ((ulong*)&pk->gif0.g0Tag)[0] = 0x800F | ((ulong)0x118B4000 << 32);
+    *(ulong*)&pk->gif0.g0.frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24) | ((ulong)mask << 32);
+    pk->gif0.g0.framea = 0x4D;
+    *(ulong*)&pk->gif0.g0.zbuf = (slong)1 << 32;
+    pk->gif0.g0.zbufa = 0x4F;
+    *(ulong*)&pk->gif0.g0.fba = 0;
+    pk->gif0.g0.fbaa = 0x4B;
+    *(ulong*)&pk->gif0.g0.xyoffset = 0;
+    pk->gif0.g0.xyoffseta = 0x19;
+    *(ulong*)&pk->gif0.g0.tex1 = 0;
+    pk->gif0.g0.tex1a = 0x15;
+    *(ulong*)&pk->gif0.g0.clamp = 5;
+    pk->gif0.g0.clampa = 9;
+    *(ulong*)&pk->gif0.g0.rgbaq = 0x80808080 | ((ulong)0x3F800000 << 32);
+    pk->gif0.g0.rgbaqa = 1;
+    *(ulong*)&pk->gif0.g0.test = 0x30000;
+    pk->gif0.g0.testa = 0x48;
+    *(ulong*)&pk->gif0.g1[0].texflush = 0;
+    pk->gif0.g1[0].texflusha = 0x3F;
+    *(ulong*)&pk->gif0.g1[0].tex0 = ((slong)sbp0 | ((slong)sbw0 << 14) | ((slong)spsm << 20)) | (0x64000000 | ((slong)6 << 32));
+    pk->gif0.g1[0].tex0a = 7;
+    *(ulong*)&pk->gif0.g1[0].scissor = ((slong)((short)(1 << tw) - 1) << 16) | ((slong)(h - 1) << 48);
+    pk->gif0.g1[0].scissora = 0x41;
+    *(ulong*)&pk->gif0.g1[0].uv0 = wpos[0] | ((slong)wpos[1] << 16);
+    pk->gif0.g1[0].uv0a = 3;
+    *(ulong*)&pk->gif0.g1[0].xyz0 = 0;
+    pk->gif0.g1[0].xyz0a = 0xD;
+    *(ulong*)&pk->gif0.g1[0].uv1 = wpos[2] | ((slong)wpos[3] << 16);
+    pk->gif0.g1[0].uv1a = 3;
+    *(ulong*)&pk->gif0.g1[0].xyz1 = ((short)(1 << tw) << 4) | ((slong)(h << 4) << 16);
+    pk->gif0.g1[0].xyz1a = 5;
 }
 
 static inline void SetFillTag(sceGifTag* tag, int alpha)
@@ -853,37 +872,37 @@ static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char 
         return;
     }
 
-    pk->nextTag = 0x2000000C;
+    *(ulong*)&pk->nextTag = 0x2000000C;
     AddPacketFront(&layer->packetCtrl, (sceDmaTag*)pk, (sceDmaTag*)pk);
-    pk->nextTagP[0] = 0;
-    pk->nextTagP[1] = 0;
+    pk->nextTag.p[0] = 0;
+    pk->nextTag.p[1] = 0;
     pk->vif0Tag[0] = 0;
     pk->vif0Tag[1] = 0;
     pk->vif0Tag[2] = 0x13000000;
     pk->vif0Tag[3] = 0x5100000B;
     h = 1 << th;
     tbw0 = (short)(1 << tw) < 64 ? 1 : (short)(1 << tw) >> 6;
-    SetFillTag(&pk->g0Tag, alpha);
-    pk->frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24) | ((ulong)mask << 32);
-    pk->framea = 0x4D;
-    pk->xyoffset = 0;
-    pk->xyoffseta = 0x19;
-    pk->fba = 0;
-    pk->fbaa = 0x4B;
-    pk->test = 0x30000;
-    pk->testa = 0x48;
-    pk->zbuf = (slong)1 << 32;
-    pk->zbufa = 0x4F;
-    pk->alpha = alpha == -1 ? 0 : alphaBlendTbl[alpha];
-    pk->alphaa = 0x43;
-    pk->rgbaq = color | ((ulong)0x3F800000 << 32);
-    pk->rgbaqa = 1;
-    pk->scissor = ((slong)((short)(1 << tw) - 1) << 16) | ((slong)(h - 1) << 48);
-    pk->scissora = 0x41;
-    pk->xyz0 = 0;
-    pk->xyz0a = 0xD;
-    pk->xyz1 = ((short)(1 << tw) << 4) | ((slong)(h << 4) << 16);
-    pk->xyz1a = 5;
+    SetFillTag(&pk->gif0.g0Tag, alpha);
+    *(ulong*)&pk->gif0.g0.frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24) | ((ulong)mask << 32);
+    pk->gif0.g0.framea = 0x4D;
+    *(ulong*)&pk->gif0.g0.xyoffset = 0;
+    pk->gif0.g0.xyoffseta = 0x19;
+    *(ulong*)&pk->gif0.g0.fba = 0;
+    pk->gif0.g0.fbaa = 0x4B;
+    *(ulong*)&pk->gif0.g0.test = 0x30000;
+    pk->gif0.g0.testa = 0x48;
+    *(ulong*)&pk->gif0.g0.zbuf = (slong)1 << 32;
+    pk->gif0.g0.zbufa = 0x4F;
+    *(ulong*)&pk->gif0.g0.alpha = alpha == -1 ? 0 : alphaBlendTbl[alpha];
+    pk->gif0.g0.alphaa = 0x43;
+    *(ulong*)&pk->gif0.g0.rgbaq = color | ((ulong)0x3F800000 << 32);
+    pk->gif0.g0.rgbaqa = 1;
+    *(ulong*)&pk->gif0.g0.scissor = ((slong)((short)(1 << tw) - 1) << 16) | ((slong)(h - 1) << 48);
+    pk->gif0.g0.scissora = 0x41;
+    *(ulong*)&pk->gif0.g0.xyz0 = 0;
+    pk->gif0.g0.xyz0a = 0xD;
+    *(ulong*)&pk->gif0.g0.xyz1 = ((short)(1 << tw) << 4) | ((slong)(h << 4) << 16);
+    pk->gif0.g0.xyz1a = 5;
 }
 
 void ccShadowPacket::TransShadowTex(int flag)
@@ -907,19 +926,19 @@ void ccShadowPacket::TransShadowTex(int flag)
 
     num = type < 2 ? multi : 1;
     ctrl = shift;
-    pk = (BuffTransShdPacket*)zzGetWork(&layer.packetCtrl, num * sizeof(BuffTransShdSprite) + 0xB0);
+    pk = (BuffTransShdPacket*)zzGetWork(&layer.packetCtrl, num * sizeof(BuffTransShdGif00_Sprite) + 0xB0);
     if (!pk) {
         return;
     }
 
-    pk->nextTag = (unsigned int)(((num * sizeof(BuffTransShdSprite) + 0xBF) >> 4) + 0x1FFFFFFF);
+    *(ulong*)&pk->nextTag = (unsigned int)(((num * sizeof(BuffTransShdGif00_Sprite) + 0xBF) >> 4) + 0x1FFFFFFF);
     AddPacketFront(&layer.packetCtrl, (sceDmaTag*)pk, (sceDmaTag*)pk);
-    pk->nextTagP[0] = 0;
-    pk->nextTagP[1] = 0;
+    pk->nextTag.p[0] = 0;
+    pk->nextTag.p[1] = 0;
     pk->vif0Tag[0] = 0;
     pk->vif0Tag[1] = 0;
     pk->vif0Tag[2] = 0x13000000;
-    pk->vif0Tag[3] = ((num * sizeof(BuffTransShdSprite) + 0x90) >> 4) | 0x51000000;
+    pk->vif0Tag[3] = ((num * sizeof(BuffTransShdGif00_Sprite) + 0x90) >> 4) | 0x51000000;
     w = 1 << buffTw;
     h = 1 << buffTh;
     tw = buffTw;
@@ -927,48 +946,48 @@ void ccShadowPacket::TransShadowTex(int flag)
     tbw0 = w < 64 ? 1 : w >> 6;
     tbp0 = buffAdrs;
     layer.view->GetScreenClip(spos);
-    pk->f1Tag[0] = ((num * sizeof(BuffTransShdSprite) + 0x80) >> 4) | (0x8000 | ((ulong)0x10AB4000 << 32));
-    pk->f1Tag[1] = 0xEEEEEEEEEEEEEEEE;
-    pk->texflusha = 0x3F;
-    pk->texaa = 0x3B;
-    pk->tex0a = 6;
-    pk->tex1a = 0x14;
-    pk->testa = 0x47;
-    pk->zbufa = 0x4E;
-    pk->alphaa = 0x42;
-    pk->rgbaqa = 1;
-    pk->texflush = 0;
-    pk->texa = SCE_GS_SET_TEXA(alpha, 1, 0);
+    ((ulong*)&pk->gif0.f1Tag)[0] = ((num * sizeof(BuffTransShdGif00_Sprite) + 0x80) >> 4) | (0x8000 | ((ulong)0x10AB4000 << 32));
+    ((ulong*)&pk->gif0.f1Tag)[1] = 0xEEEEEEEEEEEEEEEE;
+    pk->gif0.f1.texflusha = 0x3F;
+    pk->gif0.f1.texaa = 0x3B;
+    pk->gif0.f1.tex0a = 6;
+    pk->gif0.f1.tex1a = 0x14;
+    pk->gif0.f1.testa = 0x47;
+    pk->gif0.f1.zbufa = 0x4E;
+    pk->gif0.f1.alphaa = 0x42;
+    pk->gif0.f1.rgbaqa = 1;
+    *(ulong*)&pk->gif0.f1.texflush = 0;
+    *(ulong*)&pk->gif0.f1.texa = SCE_GS_SET_TEXA(alpha, 1, 0);
     if (type == 2 || type == 3) {
-        pk->tex0 = SCE_GS_SET_TEX0(tbp0, tbw0, 1, tw, th, 1, 0, 0, 0, 0, 0, 0);
-        pk->rgbaq = SCE_GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, 0x3F800000);
+        *(ulong*)&pk->gif0.f1.tex0 = SCE_GS_SET_TEX0(tbp0, tbw0, 1, tw, th, 1, 0, 0, 0, 0, 0, 0);
+        *(ulong*)&pk->gif0.f1.rgbaq = SCE_GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, 0x3F800000);
     }
     else if (!flag) {
-        pk->tex0 = SCE_GS_SET_TEX0(tbp0, tbw0, 1, tw, th, 1, 0, 0, 0, 0, 0, 0);
-        pk->rgbaq = SCE_GS_SET_RGBAQ(0, 0, 0, 0x80, 0x3F800000);
+        *(ulong*)&pk->gif0.f1.tex0 = SCE_GS_SET_TEX0(tbp0, tbw0, 1, tw, th, 1, 0, 0, 0, 0, 0, 0);
+        *(ulong*)&pk->gif0.f1.rgbaq = SCE_GS_SET_RGBAQ(0, 0, 0, 0x80, 0x3F800000);
     }
     else {
-        pk->tex0 = SCE_GS_SET_TEX0(tbp0, tbw0, 0, tw, th, 1, 0, 0, 0, 0, 0, 0);
-        pk->rgbaq = SCE_GS_SET_RGBAQ(0, 0, 0, alpha, 0x3F800000);
+        *(ulong*)&pk->gif0.f1.tex0 = SCE_GS_SET_TEX0(tbp0, tbw0, 0, tw, th, 1, 0, 0, 0, 0, 0, 0);
+        *(ulong*)&pk->gif0.f1.rgbaq = SCE_GS_SET_RGBAQ(0, 0, 0, alpha, 0x3F800000);
     }
 
-    pk->tex1 = SCE_GS_SET_TEX1(0, 0, 1, 0, 0, 0, 0);
-    pk->test = SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1);
-    pk->zbuf = SCE_GS_SET_ZBUF(0, 0, 1);
-    pk->alpha = alphaBlendTbl[0];
+    *(ulong*)&pk->gif0.f1.tex1 = SCE_GS_SET_TEX1(0, 0, 1, 0, 0, 0, 0);
+    *(ulong*)&pk->gif0.f1.test = SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1);
+    *(ulong*)&pk->gif0.f1.zbuf = SCE_GS_SET_ZBUF(0, 0, 1);
+    *(ulong*)&pk->gif0.f1.alpha = alphaBlendTbl[0];
     for (i = 0; i < num; i++) {
-        pk->sp[i].clampa = 8;
-        pk->sp[i].uv0a = 3;
-        pk->sp[i].xyz0a = 0xD;
-        pk->sp[i].uv1a = 3;
-        pk->sp[i].xyz1a = 5;
+        pk->gif0.f1.sp[i].clampa = 8;
+        pk->gif0.f1.sp[i].uv0a = 3;
+        pk->gif0.f1.sp[i].xyz0a = 0xD;
+        pk->gif0.f1.sp[i].uv1a = 3;
+        pk->gif0.f1.sp[i].xyz1a = 5;
         zurex = zureTbl[i + num * (num - 1) / 2][0] * ctrl >> 4;
         zurey = zureTbl[i + num * (num - 1) / 2][1] * ctrl >> 4;
-        pk->sp[i].clamp = SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0);
-        pk->sp[i].xyz0 = SCE_GS_SET_XYZ(spos[0] + zurex, spos[1] + zurex, 0);
-        pk->sp[i].xyz1 = SCE_GS_SET_XYZ(spos[2] + zurey, spos[3] + zurey, 0);
-        pk->sp[i].uv0 = SCE_GS_SET_UV(0, 0);
-        pk->sp[i].uv1 = SCE_GS_SET_UV(w << 4, h << 4);
+        *(ulong*)&pk->gif0.f1.sp[i].clamp = SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0);
+        *(ulong*)&pk->gif0.f1.sp[i].xyz0 = SCE_GS_SET_XYZ(spos[0] + zurex, spos[1] + zurex, 0);
+        *(ulong*)&pk->gif0.f1.sp[i].xyz1 = SCE_GS_SET_XYZ(spos[2] + zurey, spos[3] + zurey, 0);
+        *(ulong*)&pk->gif0.f1.sp[i].uv0 = SCE_GS_SET_UV(0, 0);
+        *(ulong*)&pk->gif0.f1.sp[i].uv1 = SCE_GS_SET_UV(w << 4, h << 4);
     }
 }
 
@@ -983,15 +1002,15 @@ void ccShadowPacket::FillShadowBuff(unsigned char alpha)
     int i;
     short tbw0;
 
-    pk = (fsb_Packet*)layer.packetCtrl.GetWork(sizeof(fsb_Packet));
+    pk = (fsb_Packet*)layer.packetCtrl.GetWork(sizeof(fsb_Packet) + sizeof(fsb_Gif00_Sprite));
     if (!pk) {
         return;
     }
 
-    pk->nextTag = 0x20000012;
+    *(ulong*)&pk->nextTag = 0x20000012;
     AddPacketFront(&layer.packetCtrl, (sceDmaTag*)pk, (sceDmaTag*)pk);
-    pk->nextTagP[0] = 0;
-    pk->nextTagP[1] = 0;
+    pk->nextTag.p[0] = 0;
+    pk->nextTag.p[1] = 0;
     pk->vif0Tag[0] = 0;
     pk->vif0Tag[1] = 0;
     pk->vif0Tag[2] = 0x13000000;
@@ -1002,41 +1021,41 @@ void ccShadowPacket::FillShadowBuff(unsigned char alpha)
     th = buffTh;
     tbw0 = w < 64 ? 1 : w >> 6;
     tbp0 = buffAdrs;
-    pk->f1Tag[1] = 0xEEEEEEEEEEEEEEEE;
-    pk->f1Tag[0] = 0x8010 | ((ulong)0x118B4000 << 32);
-    pk->framea = 0x4D;
-    pk->zbufa = 0x4F;
-    pk->xyoffseta = 0x19;
-    pk->fbaa = 0x4B;
-    pk->scissora = 0x41;
-    pk->texflusha = 0x3F;
-    pk->texaa = 0x3B;
-    pk->tex0a = 7;
-    pk->tex1a = 0x15;
-    pk->testa = 0x48;
-    pk->alphaa = 0x43;
-    pk->rgbaqa = 1;
-    pk->frame = SCE_GS_SET_FRAME(tbp0 >> 5, tbw0, 0, 0);
-    pk->zbuf = SCE_GS_SET_ZBUF(0, 0x30, 1);
-    pk->xyoffset = SCE_GS_SET_XYOFFSET(0, 0);
-    pk->fba = SCE_GS_SET_FBA(0);
-    pk->scissor = SCE_GS_SET_SCISSOR(0, w - 1, 0, h - 1);
-    pk->texflush = 0;
-    pk->texa = SCE_GS_SET_TEXA(alpha, 1, 0);
-    pk->tex0 = SCE_GS_SET_TEX0(tbp0, tbw0, 1, tw, th, 1, 0, 0, 0, 0, 0, 0);
-    pk->tex1 = SCE_GS_SET_TEX1(0, 0, 0, 0, 0, 0, 0);
-    pk->test = SCE_GS_SET_TEST(1, 5, alpha, 0, 0, 0, 1, 1);
-    pk->alpha = alphaBlendTbl[0];
-    pk->rgbaq = SCE_GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, 0x3F800000);
+    ((ulong*)&pk->gif0.f1Tag)[1] = 0xEEEEEEEEEEEEEEEE;
+    ((ulong*)&pk->gif0.f1Tag)[0] = 0x8010 | ((ulong)0x118B4000 << 32);
+    pk->gif0.f1.framea = 0x4D;
+    pk->gif0.f1.zbufa = 0x4F;
+    pk->gif0.f1.xyoffseta = 0x19;
+    pk->gif0.f1.fbaa = 0x4B;
+    pk->gif0.f1.scissora = 0x41;
+    pk->gif0.f1.texflusha = 0x3F;
+    pk->gif0.f1.texaa = 0x3B;
+    pk->gif0.f1.tex0a = 7;
+    pk->gif0.f1.tex1a = 0x15;
+    pk->gif0.f1.testa = 0x48;
+    pk->gif0.f1.alphaa = 0x43;
+    pk->gif0.f1.rgbaqa = 1;
+    *(ulong*)&pk->gif0.f1.frame = SCE_GS_SET_FRAME(tbp0 >> 5, tbw0, 0, 0);
+    *(ulong*)&pk->gif0.f1.zbuf = SCE_GS_SET_ZBUF(0, 0x30, 1);
+    *(ulong*)&pk->gif0.f1.xyoffset = SCE_GS_SET_XYOFFSET(0, 0);
+    *(ulong*)&pk->gif0.f1.fba = SCE_GS_SET_FBA(0);
+    *(ulong*)&pk->gif0.f1.scissor = SCE_GS_SET_SCISSOR(0, w - 1, 0, h - 1);
+    *(ulong*)&pk->gif0.f1.texflush = 0;
+    *(ulong*)&pk->gif0.f1.texa = SCE_GS_SET_TEXA(alpha, 1, 0);
+    *(ulong*)&pk->gif0.f1.tex0 = SCE_GS_SET_TEX0(tbp0, tbw0, 1, tw, th, 1, 0, 0, 0, 0, 0, 0);
+    *(ulong*)&pk->gif0.f1.tex1 = SCE_GS_SET_TEX1(0, 0, 0, 0, 0, 0, 0);
+    *(ulong*)&pk->gif0.f1.test = SCE_GS_SET_TEST(1, 5, alpha, 0, 0, 0, 1, 1);
+    *(ulong*)&pk->gif0.f1.alpha = alphaBlendTbl[0];
+    *(ulong*)&pk->gif0.f1.rgbaq = SCE_GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, 0x3F800000);
     for (i = 0; i < 1; i++) {
-        pk->sp[i].uv0a = 3;
-        pk->sp[i].xyz0a = 0xD;
-        pk->sp[i].uv1a = 3;
-        pk->sp[i].xyz1a = 5;
-        pk->sp[i].xyz0 = SCE_GS_SET_XYZ(0, 0, 0);
-        pk->sp[i].xyz1 = SCE_GS_SET_XYZ(w << 4, h << 4, 0);
-        pk->sp[i].uv0 = SCE_GS_SET_UV(0, 0);
-        pk->sp[i].uv1 = SCE_GS_SET_UV(w << 4, h << 4);
+        pk->gif0.f1.sp[i].uv0a = 3;
+        pk->gif0.f1.sp[i].xyz0a = 0xD;
+        pk->gif0.f1.sp[i].uv1a = 3;
+        pk->gif0.f1.sp[i].xyz1a = 5;
+        *(ulong*)&pk->gif0.f1.sp[i].xyz0 = SCE_GS_SET_XYZ(0, 0, 0);
+        *(ulong*)&pk->gif0.f1.sp[i].xyz1 = SCE_GS_SET_XYZ(w << 4, h << 4, 0);
+        *(ulong*)&pk->gif0.f1.sp[i].uv0 = SCE_GS_SET_UV(0, 0);
+        *(ulong*)&pk->gif0.f1.sp[i].uv1 = SCE_GS_SET_UV(w << 4, h << 4);
     }
 }
 

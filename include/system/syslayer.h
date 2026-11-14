@@ -107,24 +107,6 @@ public:
     void StoreDLNode(ccDrawPacketCtrl* packetCtrl);
 }; /* size 0x14 */
 
-class sceGsUv {
-public:
-    /* 0x00 bit 0 */ ulong U : 14;
-    /* 0x00 bit 14 */ ulong pad14 : 2;
-    /* 0x00 bit 16 */ ulong V : 14;
-    /* 0x00 bit 30 */ ulong pad30 : 34;
-}; /* size 0x8 */
-
-class sceGsTexa {
-public:
-    /* 0x00 bit 0 */ ulong TA0 : 8;
-    /* 0x00 bit 8 */ ulong pad08 : 7;
-    /* 0x00 bit 15 */ ulong AEM : 1;
-    /* 0x00 bit 16 */ ulong pad16 : 16;
-    /* 0x00 bit 32 */ ulong TA1 : 8;
-    /* 0x00 bit 40 */ ulong pad40 : 24;
-}; /* size 0x8 */
-
 class ccBufferSamplingBox {
 public:
     /* 0x00 */ sceGsUv uv;

@@ -81,154 +81,183 @@ public:
 }; /* size 0x160 */
 typedef char check_size_ccShadowPacket[sizeof(ccShadowPacket) == 0x160 ? 1 : -1];
 
+class gss_Gif00 {
+public:
+    /* 0x00 */ sceGsFrame frame;
+    /* 0x08 */ ulong framea;
+    /* 0x10 */ sceGsZbuf zbuf;
+    /* 0x18 */ ulong zbufa;
+    /* 0x20 */ sceGsFba fba;
+    /* 0x28 */ ulong fbaa;
+    /* 0x30 */ sceGsXyoffset xyoffset;
+    /* 0x38 */ ulong xyoffseta;
+    /* 0x40 */ sceGsTest test;
+    /* 0x48 */ ulong testa;
+    /* 0x50 */ sceGsRgbaq rgbaq;
+    /* 0x58 */ ulong rgbaqa;
+    /* 0x60 */ sceGsScissor scissor;
+    /* 0x68 */ ulong scissora;
+}; /* size 0x70 */
+
+class gss_Gif0 {
+public:
+    /* 0x00 */ sceGifTag g0Tag;
+    /* 0x10 */ gss_Gif00 g0;
+}; /* size 0x80 */
+
+// GS setup for drawing into the shadow buffer
 class gss_Packet {
 public:
-    /* 0x00 */ ulong nextTag;
-    /* 0x08 */ unsigned int nextTagP[2];
+    /* 0x00 */ _sceDmaTag nextTag;
     /* 0x10 */ unsigned int vif0Tag[4];
-    /* 0x20 */ ulong g0Tag[2];
-    /* 0x30 */ ulong frame;
-    /* 0x38 */ ulong framea;
-    /* 0x40 */ ulong zbuf;
-    /* 0x48 */ ulong zbufa;
-    /* 0x50 */ ulong fba;
-    /* 0x58 */ ulong fbaa;
-    /* 0x60 */ ulong xyoffset;
-    /* 0x68 */ ulong xyoffseta;
-    /* 0x70 */ ulong test;
-    /* 0x78 */ ulong testa;
-    /* 0x80 */ ulong rgbaq;
-    /* 0x88 */ ulong rgbaqa;
-    /* 0x90 */ ulong scissor;
-    /* 0x98 */ ulong scissora;
-} __attribute__((aligned(16))); /* size 0xa0 */
+    /* 0x20 */ gss_Gif0 gif0;
+}; /* size 0xa0 */
+
+class tfb_Gif00 {
+public:
+    /* 0x00 */ sceGsFrame frame;
+    /* 0x08 */ ulong framea;
+    /* 0x10 */ sceGsZbuf zbuf;
+    /* 0x18 */ ulong zbufa;
+    /* 0x20 */ sceGsFba fba;
+    /* 0x28 */ ulong fbaa;
+    /* 0x30 */ sceGsXyoffset xyoffset;
+    /* 0x38 */ ulong xyoffseta;
+    /* 0x40 */ sceGsTex1 tex1;
+    /* 0x48 */ ulong tex1a;
+    /* 0x50 */ sceGsClamp clamp;
+    /* 0x58 */ ulong clampa;
+    /* 0x60 */ sceGsTest test;
+    /* 0x68 */ ulong testa;
+    /* 0x70 */ sceGsRgbaq rgbaq;
+    /* 0x78 */ ulong rgbaqa;
+}; /* size 0x80 */
+
+class tfb_Gif01 {
+public:
+    /* 0x00 */ sceGsTexflush texflush;
+    /* 0x08 */ ulong texflusha;
+    /* 0x10 */ sceGsTex0 tex0;
+    /* 0x18 */ ulong tex0a;
+    /* 0x20 */ sceGsScissor scissor;
+    /* 0x28 */ ulong scissora;
+    /* 0x30 */ sceGsUv uv0;
+    /* 0x38 */ ulong uv0a;
+    /* 0x40 */ sceGsXyz xyz0;
+    /* 0x48 */ ulong xyz0a;
+    /* 0x50 */ sceGsUv uv1;
+    /* 0x58 */ ulong uv1a;
+    /* 0x60 */ sceGsXyz xyz1;
+    /* 0x68 */ ulong xyz1a;
+}; /* size 0x70 */
+
+class tfb_Gif0 {
+public:
+    /* 0x00 */ sceGifTag g0Tag;
+    /* 0x10 */ tfb_Gif00 g0;
+    /* 0x90 */ tfb_Gif01 g1[];
+}; /* size 0x90 */
 
 // Copies the frame buffer into the shadow buffer
 class tfb_Packet {
 public:
-    /* 0x00 */ ulong nextTag;
-    /* 0x08 */ unsigned int nextTagP[2];
+    /* 0x00 */ _sceDmaTag nextTag;
     /* 0x10 */ unsigned int vif0Tag[4];
-    /* 0x20 */ ulong g0Tag[2];
-    /* 0x30 */ ulong frame;
-    /* 0x38 */ ulong framea;
-    /* 0x40 */ ulong zbuf;
+    /* 0x20 */ tfb_Gif0 gif0;
+}; /* size 0xb0 */
+
+class ftb_00 {
+public:
+    /* 0x00 */ sceGsFrame frame;
+    /* 0x08 */ ulong framea;
+    /* 0x10 */ sceGsXyoffset xyoffset;
+    /* 0x18 */ ulong xyoffseta;
+    /* 0x20 */ sceGsFba fba;
+    /* 0x28 */ ulong fbaa;
+    /* 0x30 */ sceGsTest test;
+    /* 0x38 */ ulong testa;
+    /* 0x40 */ sceGsZbuf zbuf;
     /* 0x48 */ ulong zbufa;
-    /* 0x50 */ ulong fba;
-    /* 0x58 */ ulong fbaa;
-    /* 0x60 */ ulong xyoffset;
-    /* 0x68 */ ulong xyoffseta;
-    /* 0x70 */ ulong tex1;
-    /* 0x78 */ ulong tex1a;
-    /* 0x80 */ ulong clamp;
-    /* 0x88 */ ulong clampa;
-    /* 0x90 */ ulong test;
-    /* 0x98 */ ulong testa;
-    /* 0xA0 */ ulong rgbaq;
-    /* 0xA8 */ ulong rgbaqa;
-    /* 0xB0 */ ulong texflush;
-    /* 0xB8 */ ulong texflusha;
-    /* 0xC0 */ ulong tex0;
-    /* 0xC8 */ ulong tex0a;
-    /* 0xD0 */ ulong scissor;
-    /* 0xD8 */ ulong scissora;
-    /* 0xE0 */ ulong uv0;
-    /* 0xE8 */ ulong uv0a;
-    /* 0xF0 */ ulong xyz0;
-    /* 0xF8 */ ulong xyz0a;
-    /* 0x100 */ ulong uv1;
-    /* 0x108 */ ulong uv1a;
-    /* 0x110 */ ulong xyz1;
-    /* 0x118 */ ulong xyz1a;
-} __attribute__((aligned(16))); /* size 0x120 */
+    /* 0x50 */ sceGsAlpha alpha;
+    /* 0x58 */ ulong alphaa;
+    /* 0x60 */ sceGsRgbaq rgbaq;
+    /* 0x68 */ ulong rgbaqa;
+    /* 0x70 */ sceGsScissor scissor;
+    /* 0x78 */ ulong scissora;
+    /* 0x80 */ sceGsXyz xyz0;
+    /* 0x88 */ ulong xyz0a;
+    /* 0x90 */ sceGsXyz xyz1;
+    /* 0x98 */ ulong xyz1a;
+}; /* size 0xa0 */
+
+class ftb_0 {
+public:
+    /* 0x00 */ sceGifTag g0Tag;
+    /* 0x10 */ ftb_00 g0;
+}; /* size 0xb0 */
 
 // Fills the shadow buffer with a sprite
 class ftb_Packet {
 public:
-    /* 0x00 */ ulong nextTag;
-    /* 0x08 */ unsigned int nextTagP[2];
+    /* 0x00 */ _sceDmaTag nextTag;
     /* 0x10 */ unsigned int vif0Tag[4];
-    /* 0x20 */ sceGifTag g0Tag;
-    /* 0x30 */ ulong frame;
-    /* 0x38 */ ulong framea;
-    /* 0x40 */ ulong xyoffset;
-    /* 0x48 */ ulong xyoffseta;
-    /* 0x50 */ ulong fba;
-    /* 0x58 */ ulong fbaa;
-    /* 0x60 */ ulong test;
-    /* 0x68 */ ulong testa;
-    /* 0x70 */ ulong zbuf;
-    /* 0x78 */ ulong zbufa;
-    /* 0x80 */ ulong alpha;
-    /* 0x88 */ ulong alphaa;
-    /* 0x90 */ ulong rgbaq;
-    /* 0x98 */ ulong rgbaqa;
-    /* 0xA0 */ ulong scissor;
-    /* 0xA8 */ ulong scissora;
-    /* 0xB0 */ ulong xyz0;
-    /* 0xB8 */ ulong xyz0a;
-    /* 0xC0 */ ulong xyz1;
-    /* 0xC8 */ ulong xyz1a;
-} __attribute__((aligned(16))); /* size 0xd0 */
+    /* 0x20 */ ftb_0 gif0;
+}; /* size 0xd0 */
 
-class fsb_Sprite {
+class fsb_Gif00_Sprite {
 public:
-    /* 0x00 */ ulong uv0;
+    /* 0x00 */ sceGsUv uv0;
     /* 0x08 */ ulong uv0a;
-    /* 0x10 */ ulong xyz0;
+    /* 0x10 */ sceGsXyz xyz0;
     /* 0x18 */ ulong xyz0a;
-    /* 0x20 */ ulong uv1;
+    /* 0x20 */ sceGsUv uv1;
     /* 0x28 */ ulong uv1a;
-    /* 0x30 */ ulong xyz1;
+    /* 0x30 */ sceGsXyz xyz1;
     /* 0x38 */ ulong xyz1a;
 }; /* size 0x40 */
 
+class fsb_Gif00 {
+public:
+    /* 0x00 */ sceGsFrame frame;
+    /* 0x08 */ ulong framea;
+    /* 0x10 */ sceGsZbuf zbuf;
+    /* 0x18 */ ulong zbufa;
+    /* 0x20 */ sceGsXyoffset xyoffset;
+    /* 0x28 */ ulong xyoffseta;
+    /* 0x30 */ sceGsScissor scissor;
+    /* 0x38 */ ulong scissora;
+    /* 0x40 */ sceGsFba fba;
+    /* 0x48 */ ulong fbaa;
+    /* 0x50 */ sceGsTexflush texflush;
+    /* 0x58 */ ulong texflusha;
+    /* 0x60 */ sceGsTexa texa;
+    /* 0x68 */ ulong texaa;
+    /* 0x70 */ sceGsTex0 tex0;
+    /* 0x78 */ ulong tex0a;
+    /* 0x80 */ sceGsTex1 tex1;
+    /* 0x88 */ ulong tex1a;
+    /* 0x90 */ sceGsTest test;
+    /* 0x98 */ ulong testa;
+    /* 0xA0 */ sceGsClamp alpha;
+    /* 0xA8 */ ulong alphaa;
+    /* 0xB0 */ sceGsRgbaq rgbaq;
+    /* 0xB8 */ ulong rgbaqa;
+    /* 0xC0 */ fsb_Gif00_Sprite sp[];
+}; /* size 0xc0 */
+
+class fsb_Gif0 {
+public:
+    /* 0x00 */ sceGifTag f1Tag;
+    /* 0x10 */ fsb_Gif00 f1;
+}; /* size 0xd0 */
+
+// Clears the shadow buffer to one alpha level
 class fsb_Packet {
 public:
-    /* 0x00 */ ulong nextTag;
-    /* 0x08 */ unsigned int nextTagP[2];
+    /* 0x00 */ _sceDmaTag nextTag;
     /* 0x10 */ unsigned int vif0Tag[4];
-    /* 0x20 */ ulong f1Tag[2];
-    /* 0x30 */ ulong frame;
-    /* 0x38 */ ulong framea;
-    /* 0x40 */ ulong zbuf;
-    /* 0x48 */ ulong zbufa;
-    /* 0x50 */ ulong xyoffset;
-    /* 0x58 */ ulong xyoffseta;
-    /* 0x60 */ ulong scissor;
-    /* 0x68 */ ulong scissora;
-    /* 0x70 */ ulong fba;
-    /* 0x78 */ ulong fbaa;
-    /* 0x80 */ ulong texflush;
-    /* 0x88 */ ulong texflusha;
-    /* 0x90 */ ulong texa;
-    /* 0x98 */ ulong texaa;
-    /* 0xA0 */ ulong tex0;
-    /* 0xA8 */ ulong tex0a;
-    /* 0xB0 */ ulong tex1;
-    /* 0xB8 */ ulong tex1a;
-    /* 0xC0 */ ulong test;
-    /* 0xC8 */ ulong testa;
-    /* 0xD0 */ ulong alpha;
-    /* 0xD8 */ ulong alphaa;
-    /* 0xE0 */ ulong rgbaq;
-    /* 0xE8 */ ulong rgbaqa;
-    /* 0xF0 */ fsb_Sprite sp[1];
-} __attribute__((aligned(16))); /* size 0x130 */
-
-class BuffTransShdSprite {
-public:
-    /* 0x00 */ ulong clamp;
-    /* 0x08 */ ulong clampa;
-    /* 0x10 */ ulong uv0;
-    /* 0x18 */ ulong uv0a;
-    /* 0x20 */ ulong xyz0;
-    /* 0x28 */ ulong xyz0a;
-    /* 0x30 */ ulong uv1;
-    /* 0x38 */ ulong uv1a;
-    /* 0x40 */ ulong xyz1;
-    /* 0x48 */ ulong xyz1a;
-}; /* size 0x50 */
+    /* 0x20 */ fsb_Gif0 gif0;
+}; /* size 0xf0 */
 
 class ccShortVector3 {
 public:
