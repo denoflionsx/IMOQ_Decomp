@@ -8,6 +8,8 @@
 #include "system/font.h"
 
 static const ulong ccFadeGIFtag[2] = { 0x80A2400000000001, 0x51515151 };
+ccScFade* scFadeSys;
+ccScFade* scFadeDef;
 
 inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* tail)
 {

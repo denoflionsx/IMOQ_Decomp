@@ -354,7 +354,8 @@ segments:
   - [0x1fb290, .data, system/libhit]
   - [0x1fb2b0, .data, system/ungzip]
   - [0x1fb422, pad, pad_1FB422]
-  - [0x1fb430, .data, system/font]
+  - [0x1fb430, .data, system/sprite]
+  - [0x1fb4f0, .data, system/font]
   - [0x1fb6f0, .data, source/camera]
   - [0x1fb700, .data, source/filelib]
   - {start: 0x1fb840, type: data, name: source/datatbl, linker_entry: false}
@@ -863,6 +864,7 @@ segments:
   - {start: 0x278880, type: .sbss, vram: 0x37893c, name: system/cdvd}
   - {start: 0x278880, type: .sbss, vram: 0x378944, name: system/thread}
   - {start: 0x278880, type: .sbss, vram: 0x378950, name: system/font}
+  - {start: 0x278880, type: .sbss, vram: 0x378964, name: system/fade}
   - {start: 0x278880, type: .sbss, vram: 0x37896c, name: source/camera}
   - {start: 0x278880, type: .sbss, vram: 0x3789a4, name: source/filelib}
   - {start: 0x278880, type: .sbss, vram: 0x3789bc, name: source/mcard}
