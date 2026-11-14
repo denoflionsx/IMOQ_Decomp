@@ -83,4 +83,14 @@ typedef char check_size_ccScFade[sizeof(ccScFade) == 0x98 ? 1 : -1];
 extern ccScFade* scFadeSys;
 extern ccScFade* scFadeDef;
 
+inline void DeleteFadeOf(int id)
+{
+    scFadeDef->DeleteFade(id);
+}
+
+inline int CheckFadeOf(int id)
+{
+    return scFadeDef->CheckFade(id);
+}
+
 #endif

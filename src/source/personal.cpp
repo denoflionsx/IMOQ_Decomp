@@ -299,11 +299,6 @@ static inline char* CharName(ccChar* p)
     return p->base->name;
 }
 
-static inline int TypeOf(ccChar* c)
-{
-    return c->base->type;
-}
-
 static inline ccChar* TargetOf(ccChar* p)
 {
     return p->targetChar;

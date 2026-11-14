@@ -29,6 +29,7 @@
 #include "source/effect2.h"
 #include "source/bosseff.h"
 #include "source/skillparam.h"
+#include "source/vector.h"
 
 extern const ulong alphaBlendTbl[];
 
@@ -42,11 +43,6 @@ inline void ccCoord::SetMatrix_Pos(float* pos)
 static inline void BindEffectClut(ccEff* effect, ccStream* stream, const char* name)
 {
     effect->tex.clutChunk = static_cast<ccClutChunk*>(stream->GetChunkAdrsF(name, 0));
-}
-
-static inline void ZeroVector(float* v)
-{
-    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(v));
 }
 
 ccBossEffManager* _g_bossEffManager;
@@ -145,12 +141,6 @@ static inline void SetObjBlendType(ccObj* obj, int type)
             model->flag |= 0x20;
         }
     }
-}
-
-static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX mat)
-{
-    sceVu0CopyMatrix(c->matrix, mat);
-    c->matCalcSW = 1;
 }
 
 static inline void GetVelocityToward(float* velocity, float* pos, float* target, float speed)

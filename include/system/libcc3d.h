@@ -1084,4 +1084,29 @@ inline ccDistantLight::ccDistantLight()
 void ccModelDmaData_SetDmaTag(ccMmat* mmat, unsigned short type);
 void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2);
 
+inline void RemoveLight(ccLight* l)
+{
+    ccLight* p = l;
+
+    cc3d->lightGrp.DelGrp(p);
+}
+
+inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
+{
+    sceVu0CopyMatrix(c->matrix, m);
+    c->matCalcSW = 1;
+}
+
+// Derived frames defer the world value
+inline void SetFrameTransparency(ccCoord* c, float t)
+{
+    c->localtp = t;
+    if (c->flag & 1) {
+        c->flag |= 4;
+    }
+    else {
+        c->worldtp = t;
+    }
+}
+
 #endif

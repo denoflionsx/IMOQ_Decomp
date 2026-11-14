@@ -27,6 +27,7 @@
 #include "source/player.h"
 #include "source/effect2.h"
 #include "source/effect.h"
+#include "source/vector.h"
 
 class ccLayer;
 class THUNDER_T;
@@ -131,11 +132,6 @@ public:
 typedef char check_size_ccEffectCtrl[sizeof(ccEffectCtrl) == 0x2C0 ? 1 : -1];
 
 int strEffectStopFlag;
-
-static inline void ZeroVector(float* v)
-{
-    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(v));
-}
 
 static inline void SetEffClut(void* eff, ccClutChunk* clut)
 {
@@ -878,11 +874,6 @@ void ccEffect::InitEffect(int effectID, int sw)
         static_cast<ccClump*>(effPtr)->SetFogSw(0);
         break;
     }
-}
-
-static inline ccCharBaseParam* BaseOf(ccChar* c)
-{
-    return c->base;
 }
 
 static inline void SetShadowLength(ccDrawEnv* e, float l)

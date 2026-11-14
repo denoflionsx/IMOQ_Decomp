@@ -707,11 +707,6 @@ static inline void SetEnablePhase(ccEvent* event, int phase)
     event->enablePhase = phase;
 }
 
-inline void SetPauseFlag(int sw, ccGame* g)
-{
-    g->pauseFlag = sw;
-}
-
 inline void SetPlAttack(short f, ccMenuCtrl* m)
 {
     m->plAttack = f;
@@ -730,11 +725,6 @@ static inline void RequestDtMenu(ccDtMenu* menu, int request)
 static inline void SetRotSpeed(ccAI* ai, int sp)
 {
     ai->gRotSp = sp;
-}
-
-static inline short CharacterIDOf(ccChar* character)
-{
-    return character->base->id;
 }
 
 static inline void BreakProtect(ccSaveData* s, int code)
@@ -954,11 +944,6 @@ static const signed char OPERATE_FIRST = 0;
 static const signed char OPERATE_END = 18;
 static const signed char OPERATE_SF_FIRST = 19;
 static const signed char OPERATE_SF_END = 29;
-
-static inline ccSaveData* SaveOf()
-{
-    return saveData;
-}
 
 static inline int WallOn(ccSaveData* sd, int no)
 {

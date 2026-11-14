@@ -76,11 +76,6 @@ inline void SetBgColor(ccSystem* sys, unsigned int color)
     *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
 }
 
-static inline void SetStatus(int st, ccGame* g)
-{
-    g->status = st;
-}
-
 static inline void SetEnableReset(int f, ccGame* g)
 {
     g->enableReset = f;
@@ -95,13 +90,6 @@ static inline void FlipOn(ccGame* g)
 {
     fontOnFlip();
     g->layer->OnFlipExcept();
-}
-
-static inline void DecFlip(ccLayer* l)
-{
-    if (--l->flipFlag < 0) {
-        l->flipFlag = 0;
-    }
 }
 
 static inline void WakeFlipOn(ccGame* g)

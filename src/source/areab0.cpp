@@ -480,13 +480,6 @@ void EVENTAREAB0::Draw()
     }
 }
 
-inline void RemoveLight(ccLight* l)
-{
-    ccLight* p = l;
-
-    cc3d->lightGrp.DelGrp(p);
-}
-
 void EVENTAREAB0::NextStage()
 {
     int i;

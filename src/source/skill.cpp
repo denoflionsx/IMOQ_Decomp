@@ -948,11 +948,6 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, short& acFlag, int skillID)
     return ccSkillDamage(attacker, target, ccGetSkillParam(skillID), acFlag, skillID);
 }
 
-inline int TypeOf(ccChar* c)
-{
-    return c->base->type;
-}
-
 inline float DistXY(float* v, ccCharBaseParam* b)
 {
     return sqrtf(sceVu0InnerProduct(v, v)) - b->width;

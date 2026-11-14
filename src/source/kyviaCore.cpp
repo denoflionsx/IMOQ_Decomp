@@ -26,16 +26,6 @@ inline void SetForbid(short f, ccMenuCtrl* m)
     m->forbid = f;
 }
 
-inline short MaxHPOf(ccChar* c)
-{
-    return c->maxHP;
-}
-
-inline short Param0Of(ccChar* c)
-{
-    return c->affectParam[0];
-}
-
 class ccDummyPosChunk;
 
 int ccSkillCheckType(int id);

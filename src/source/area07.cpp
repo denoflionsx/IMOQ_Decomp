@@ -97,13 +97,6 @@ EVENTAREA07::~EVENTAREA07()
     delete lensflare;
 }
 
-inline void RemoveLight(ccLight* l)
-{
-    ccLight* p = l;
-
-    cc3d->lightGrp.DelGrp(p);
-}
-
 void EVENTAREA07::ChangeBlock(int block)
 {
     int i;

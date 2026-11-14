@@ -234,4 +234,9 @@ extern signed short npcTradeRateTbl[][14];
 extern ccTradeList spcDefTradeList[][16];
 extern signed short spcTradeRateTbl[][14];
 
+inline ccSaveData* SaveOf()
+{
+    return saveData;
+}
+
 #endif

@@ -1053,21 +1053,6 @@ void ccChar::LevelDown()
     }
 }
 
-static inline ccEnemyParam* EnemyParamOf(ccChar* c)
-{
-    return (ccEnemyParam*)c->personality;
-}
-
-static inline ccBossParam* BossParamOf(ccChar* c)
-{
-    return (ccBossParam*)c->personality;
-}
-
-inline int TypeOf(ccChar* c)
-{
-    return c->base->type;
-}
-
 int ccChar::CalcBattleDamage(ccChar* t, int s, float mag, int h)
 {
     return CalcBattleDamage(t, ccGetSkillParam(s), mag, h);

@@ -97,12 +97,6 @@ inline void DisableGeneratorDist(ccParticleGenerator* gp)
     gp->distSW = 0;
 }
 
-static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
-{
-    sceVu0CopyMatrix(c->matrix, m);
-    c->matCalcSW = 1;
-}
-
 // Attribute-coloured ring at a random offset
 static void ccElementShock(float* _pos, int attr)
 {

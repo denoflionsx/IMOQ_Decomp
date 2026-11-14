@@ -82,16 +82,6 @@ inline void OpenMenu(ccMenuCtrl* m, int n, int mode)
     m->firstTime = 1;
 }
 
-inline void SetPauseFlag(int sw, ccGame* g)
-{
-    g->pauseFlag = sw;
-}
-
-inline void SetStatus(int st, ccGame* g)
-{
-    g->status = st;
-}
-
 inline float InBattleDist(ccGame* g)
 {
     return g->inBattleDist;
@@ -646,11 +636,6 @@ inline ccSpcChar* SpcCharOf(ccChar* c)
 inline int InBattle(ccGame* g)
 {
     return g->inBattle;
-}
-
-inline int TypeOf(ccChar* c)
-{
-    return c->base->type;
 }
 
 // Enemies, then objects, then party. f adds the wider arc; 2 cycles

@@ -55,11 +55,6 @@ static inline void SetPlayerPos(float* p)
     sceVu0CopyVector(plw.pw->pos, p);
 }
 
-static inline ccSaveData* SaveOf()
-{
-    return saveData;
-}
-
 // Adults raised per pig
 static inline void AddInuCount(int id)
 {

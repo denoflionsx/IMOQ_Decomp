@@ -18,16 +18,6 @@
 #include "source/common.h"
 #include "source/skill.h"
 
-inline short MaxHPOf(ccChar* c)
-{
-    return c->maxHP;
-}
-
-inline short Param0Of(ccChar* c)
-{
-    return c->affectParam[0];
-}
-
 class ccEffect;
 ccEffect* effSkillStart(ccChar* ch, int sid, int a, int b);
 

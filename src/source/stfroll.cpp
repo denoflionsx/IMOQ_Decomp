@@ -39,11 +39,6 @@ public:
 typedef char check_size_LINKELEMENT_T[sizeof(LINKELEMENT_T) == 0x210 ? 1 : -1];
 #endif
 
-inline void SetKanjiKt(ccKanji* k, short kt)
-{
-    k->kt = kt;
-}
-
 inline void SetKanjiTransp(ccSprite* k, float t)
 {
     k->transp = t;

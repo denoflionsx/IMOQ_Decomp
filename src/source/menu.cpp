@@ -743,11 +743,6 @@ static inline void UseItemSelf(int item)
     ccUseItemRequest(plw.pw, plw.pw, item, 0);
 }
 
-static inline ccCharBaseParam* BaseOf(ccChar* c)
-{
-    return c->base;
-}
-
 static inline void SetDeleteFunc(ccTscb* t, void (*f)(void*), void* p)
 {
     t->func = f;
@@ -778,11 +773,6 @@ static inline void SetCursol(ccMessage* m, int c)
 static inline ccSaveDataInfo* SaveInfo(ccSaveSys* ss, int n)
 {
     return &ss->info[n];
-}
-
-static inline short MaxHPOf(ccChar* c)
-{
-    return c->maxHP;
 }
 
 static inline short MaxSPOf(ccChar* c)
@@ -20906,11 +20896,6 @@ static int ccGetGtNewColor(int w0, int w1, int w2, int x0, int x1, int x2, int n
     }
 
     return col[i];
-}
-
-static inline void SetKanjiType(ccKanji* k, int t)
-{
-    k->kt = t;
 }
 
 // Table markers are coloured by rank against the other two words

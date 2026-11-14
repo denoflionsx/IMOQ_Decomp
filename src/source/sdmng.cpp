@@ -988,16 +988,6 @@ static inline int MainVolOf(ccSound* s)
     return s->mainVol;
 }
 
-static inline int SeVolOf(ccSound* s)
-{
-    return s->seVol;
-}
-
-static inline int BgmVolOf(ccSound* s)
-{
-    return s->bgmVol;
-}
-
 static inline int OutputModeOf(ccSound* s)
 {
     return s->outputMode;

@@ -20,6 +20,7 @@
 #include "source/effect.h"
 #include "source/sndlib.h"
 #include "source/particle.h"
+#include "source/vector.h"
 
 static inline spointer GetParam(ccTscb* t, int i)
 {
@@ -1834,11 +1835,6 @@ int ccObjPart0580::Ctrl()
 }
 
 static const float rockScaleTbl[4] = { 0.2f, 0.4f, 1.0f, 1.0f };
-static inline void ZeroVector(float* v)
-{
-    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(v));
-}
-
 int ccObjPartCreate0580::Ctrl()
 {
     class S {

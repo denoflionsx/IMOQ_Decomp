@@ -100,13 +100,6 @@ static inline int OpenReqNum(ccDtMenu* m)
     return m->openReqNum;
 }
 
-static inline void DecFlip(ccLayer* l)
-{
-    if (--l->flipFlag < 0) {
-        l->flipFlag = 0;
-    }
-}
-
 // Layout: disp type, width, item count, then item pages
 static signed short defOptionMenu[10] = { 7, 9, 7, 2, 3, 4, 5, 10, 11, 6 };
 static signed short defTitleOptionMenu[9] = { 5, 9, 6, 2, 3, 4, 5, 10, 11 };

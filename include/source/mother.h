@@ -140,4 +140,14 @@ void ccSetFileListDungeonDel();
 void ccSetFileListCmn();
 void ccSetFileListGcmn();
 
+inline void SetStatus(int st, ccGame* g)
+{
+    g->status = st;
+}
+
+inline void SetPauseFlag(int sw, ccGame* g)
+{
+    g->pauseFlag = sw;
+}
+
 #endif

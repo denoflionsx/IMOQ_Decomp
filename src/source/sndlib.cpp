@@ -167,16 +167,6 @@ void ccSetMainVol(int vol)
     }
 }
 
-static inline int BgmVolOf(ccSound* s)
-{
-    return s->bgmVol;
-}
-
-static inline int SeVolOf(ccSound* s)
-{
-    return s->seVol;
-}
-
 void ccSetBgmVol(int vol)
 {
     int volume = vol;

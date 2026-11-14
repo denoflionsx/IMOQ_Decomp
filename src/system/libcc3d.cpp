@@ -20,6 +20,7 @@
 #include "system/system.h"
 #include "system/sysframe.h"
 #include "system/thread.h"
+#include "source/vector.h"
 
 extern const ulong alphaBlendTbl[];
 
@@ -2053,14 +2054,6 @@ inline float Itof0(int i)
 
     __asm__ volatile("qmtc2.ni %1, $vf1; vitof0.x $vf1, $vf1; qmfc2.ni %0, $vf1" : "=r"(f) : "r"(i));
     return f;
-}
-
-inline int Ftoi0(float f)
-{
-    int i;
-
-    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi0.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0" : "=r"(i) : "r"(f));
-    return i;
 }
 
 inline void* zzLayerGetWork(ccLayer* l, int size)

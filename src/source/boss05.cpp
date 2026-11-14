@@ -175,11 +175,6 @@ inline void SetTransparencyOf(ccChar* c, float t)
     c->setTransparency = t;
 }
 
-inline ccBossParam* BossParamOf(ccChar* c)
-{
-    return (ccBossParam*)c->personality;
-}
-
 static char* Boss05AnmTbl[25] = {
     0, 0, 0, "ANM_ex51act1", 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex5xnut", "ANM_ex5xact", "ANM_ex5xdea0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };

@@ -364,4 +364,39 @@ void ccMulAttribute(ccAttribute*, ccAttribute*, int);
 void ccMulBattleAbility(ccBattleAbility*, ccBattleAbility*, int);
 void ccStoreSpcConditionOne(ccChar*);
 
+inline short MaxHPOf(ccChar* c)
+{
+    return c->maxHP;
+}
+
+inline ccBossParam* BossParamOf(ccChar* c)
+{
+    return (ccBossParam*)c->personality;
+}
+
+inline int TypeOf(ccChar* c)
+{
+    return c->base->type;
+}
+
+inline short Param0Of(ccChar* c)
+{
+    return c->affectParam[0];
+}
+
+inline ccEnemyParam* EnemyParamOf(ccChar* c)
+{
+    return (ccEnemyParam*)c->personality;
+}
+
+inline short CharacterIDOf(ccChar* character)
+{
+    return character->base->id;
+}
+
+inline ccCharBaseParam* BaseOf(ccChar* c)
+{
+    return c->base;
+}
+
 #endif

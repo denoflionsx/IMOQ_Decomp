@@ -360,16 +360,6 @@ static inline ccSpcParam* SpcParamOf(ccChar* c)
     return (ccSpcParam*)c->personality;
 }
 
-static inline ccEnemyParam* EnemyParamOf(ccChar* c)
-{
-    return (ccEnemyParam*)c->personality;
-}
-
-static inline ccBossParam* BossParamOf(ccChar* c)
-{
-    return (ccBossParam*)c->personality;
-}
-
 static const float sNormalSpeed = 1.0f;
 
 static inline int IconNo(int i, ccCondition*& con, ccBattleAbility* bta, ccAttribute* atr)

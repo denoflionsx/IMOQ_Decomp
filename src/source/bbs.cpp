@@ -62,11 +62,6 @@ static inline void SetSelColor(ccSprite* s)
     sp->color[0][1] = (sp->color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);
 }
 
-static inline ccSaveData* SaveOf()
-{
-    return saveData;
-}
-
 static inline int BbsFlag(int th, int msg)
 {
     return SaveOf()->bbsList[th][msg];

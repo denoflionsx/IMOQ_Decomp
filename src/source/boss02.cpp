@@ -64,11 +64,6 @@ inline void CopyDircOf(float* d, ccChar* c)
     sceVu0CopyVector(d, c->dirc);
 }
 
-inline ccBossParam* BossParamOf(ccChar* c)
-{
-    return (ccBossParam*)c->personality;
-}
-
 static void ccThBoss02Delete(void* bs)
 {
     delete (ccBoss02*)bs;

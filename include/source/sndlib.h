@@ -188,4 +188,14 @@ int ccWordsPlay(int code, ccChar* cp);
 void ccMesVoicePlay();
 void ccSeOnPCStep(ccChar* pc);
 
+inline int SeVolOf(ccSound* s)
+{
+    return s->seVol;
+}
+
+inline int BgmVolOf(ccSound* s)
+{
+    return s->bgmVol;
+}
+
 #endif

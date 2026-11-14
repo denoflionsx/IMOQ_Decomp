@@ -378,11 +378,6 @@ static inline short MaxSPOf(ccChar* character)
     return character->maxSP;
 }
 
-static inline short CharacterIDOf(ccChar* character)
-{
-    return character->base->id;
-}
-
 static inline short Param1Of(ccChar* character)
 {
     return character->affectParam[1];

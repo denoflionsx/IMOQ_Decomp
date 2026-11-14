@@ -21,4 +21,17 @@ inline slong Ftoi12(float f)
     return fixed_point;
 }
 
+inline void ZeroVector(float* v)
+{
+    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(v));
+}
+
+inline int Ftoi0(float f)
+{
+    int i;
+
+    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi0.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0" : "=r"(i) : "r"(f));
+    return i;
+}
+
 #endif

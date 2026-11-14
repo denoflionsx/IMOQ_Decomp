@@ -159,4 +159,11 @@ public:
 
 void* ccMakePacketDrawBuffTrans(unsigned int tbp0, unsigned int tbw, unsigned int tpsm, unsigned int texw, unsigned int texh, int* wpos, ccLayer* layer);
 
+inline void DecFlip(ccLayer* l)
+{
+    if (--l->flipFlag < 0) {
+        l->flipFlag = 0;
+    }
+}
+
 #endif

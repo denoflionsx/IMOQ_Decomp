@@ -17,13 +17,6 @@
 
 #include "source/area02.h"
 
-inline void RemoveLight(ccLight* l)
-{
-    ccLight* p = l;
-
-    cc3d->lightGrp.DelGrp(p);
-}
-
 STATIC_MODEL_INFO EA_MODELTABLE02[4] = {
     { 1, "MDL_se1_2fl1_1", 0, 0, 100000.0f },
     { 2, "MDL_se1_2ob1_1", 0, 0, 100000.0f },

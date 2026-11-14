@@ -20,6 +20,7 @@
 #include "system/thread.h"
 #include "stdio.h"
 #include "string.h"
+#include "system/font.h"
 
 extern ccSprite* menuWin; // menuwin.cpp
 extern ccSkillParam skillTbl[];
@@ -1428,11 +1429,6 @@ void BOOK::GetBookItem(BOOKITEM* itemtbl, int value, int type, int sel)
     }
 }
 #pragma inline_depth(smart)
-static inline void SetKanjiType(ccKanji* k, int t)
-{
-    k->kt = t;
-}
-
 BOOKITEM Book10Item[22] = {
     { 10, 1, 0 },
     { 20, 1, 1 },

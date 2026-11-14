@@ -16,11 +16,6 @@
 
 ccMessage* ccMsg;
 
-static inline void SetKanjiKt(ccKanji* k, short kt)
-{
-    k->kt = kt;
-}
-
 static inline void CopyMessageString(ccMessage* message, int line, const char* source)
 {
     strcpy(message->msgStr[line], source);

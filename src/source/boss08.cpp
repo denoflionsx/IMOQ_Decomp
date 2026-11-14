@@ -31,11 +31,6 @@
 #include "source/effect2.h"
 #include "source/bosseff.h"
 
-inline short MaxHPOf(ccChar* c)
-{
-    return c->maxHP;
-}
-
 inline void SetForbidChatExcept(short f, ccMenuCtrl* m)
 {
     m->forbidChatExcept = f;
@@ -1107,11 +1102,6 @@ void ccBoss08::OnThinkBodyPress()
         m_splineTime += 0.03f;
         break;
     }
-}
-
-static inline void DeleteFadeOf(int id)
-{
-    scFadeDef->DeleteFade(id);
 }
 
 void ccBoss08::OnThinkDie()

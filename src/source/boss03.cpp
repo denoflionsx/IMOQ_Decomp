@@ -309,18 +309,6 @@ static inline int StopCount(signed short t)
     return t;
 }
 
-// Derived frames defer the world value
-static inline void SetFrameTransparency(ccCoord* c, float t)
-{
-    c->localtp = t;
-    if (c->flag & 1) {
-        c->flag |= 4;
-    }
-    else {
-        c->worldtp = t;
-    }
-}
-
 static inline void NotifyLeafExit(ccBoss03* m)
 {
     if (!m->CheckEpitaph()) {
@@ -2851,12 +2839,6 @@ void ccBoss03LeafExplode::Init()
     m_stEff.scale = 0.0f;
     m_stExp = m_stEff;
     m_stExp.alpha = 1.0f;
-}
-
-static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
-{
-    sceVu0CopyMatrix(c->matrix, m);
-    c->matCalcSW = 1;
 }
 
 int ccBoss03LeafExplode::Draw()

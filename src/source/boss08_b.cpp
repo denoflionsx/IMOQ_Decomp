@@ -144,16 +144,6 @@ public:
 typedef char check_size_ccBoss08_b[sizeof(ccBoss08_b) == 0xFA5E0 ? 1 : -1];
 #endif
 
-static inline int CheckFadeOf(int id)
-{
-    return scFadeDef->CheckFade(id);
-}
-
-static inline void DeleteFadeOf(int id)
-{
-    scFadeDef->DeleteFade(id);
-}
-
 static int boss08BNormalActTbl[21] = { 2, 60, 4, 1, 2, 90, 17, 2, 120, 16, 3, 18, 2, 150, 4, 1, 3, 14, 2, 150, -1 };
 
 static int boss08BSuperActTbl[18] = { 2, 60, 4, 1, 2, 90, 17, 3, 18, 2, 150, 4, 1, 3, 15, 2, 150, -1 };
@@ -292,16 +282,6 @@ ccBoss08_b::~ccBoss08_b()
     delete m_anmRootL;
     delete m_cmpBarrier;
     delete clump;
-}
-
-inline short MaxHPOf(ccChar* c)
-{
-    return c->maxHP;
-}
-
-inline short Param0Of(ccChar* c)
-{
-    return c->affectParam[0];
 }
 
 inline ccChar* PersonOf(ccChar* c)
@@ -607,24 +587,6 @@ int ccBoss08_b::ExecPatternIndex(int* _patTbl, int _index)
 void ccBoss08_b::ChangeAction(short n, short forbid, int af)
 {
     ccBoss::ChangeAction(n, forbid, af);
-}
-
-static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
-{
-    sceVu0CopyMatrix(c->matrix, m);
-    c->matCalcSW = 1;
-}
-
-// Derived frames defer the world value
-static inline void SetFrameTransparency(ccCoord* c, float t)
-{
-    c->localtp = t;
-    if (c->flag & 1) {
-        c->flag |= 4;
-    }
-    else {
-        c->worldtp = t;
-    }
 }
 
 void ccBoss08_b::PreDrawAnm()

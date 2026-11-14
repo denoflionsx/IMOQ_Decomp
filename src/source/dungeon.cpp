@@ -269,11 +269,6 @@ static inline void StoreGimmickPosition(DUNGEON* d, float* pos, float* dirc, int
     d->gimPos[i].type = type;
 }
 
-static inline void ZeroVector(float* v)
-{
-    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(v));
-}
-
 // Rotation of m about Z
 static inline void MatrixZDirection(float* dirc, float m[4][4])
 {

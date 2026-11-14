@@ -432,19 +432,9 @@ void ccEnemy::routineEnemy()
     }
 }
 
-static inline short MaxHPOf(ccChar* character)
-{
-    return character->maxHP;
-}
-
 static inline short MaxSPOf(ccChar* character)
 {
     return character->maxSP;
-}
-
-static inline short Param0Of(ccChar* character)
-{
-    return character->affectParam[0];
 }
 
 // Returns 1 for affect 13 (drain)
