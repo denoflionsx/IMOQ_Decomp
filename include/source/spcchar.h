@@ -151,6 +151,10 @@ public:
     {
         return registry[n].charPtr;
     }
+    int GetSpcID(int n)
+    {
+        return registry[n].id;
+    }
 }; /* size 0xe0 */
 typedef char check_size_ccSPC[sizeof(ccSPC) == 0xe0 ? 1 : -1];
 

@@ -1605,10 +1605,8 @@ void disbandSpc(int spcID)
 
 void expulsionSpc(int listNum)
 {
-    int partyCheck;
+    int partyCheck = ccPartyManager.CheckMemberID(ccSpcManager.GetSpcID(listNum));
 
-    partyCheck = ccSpcManager.registry[listNum].id;
-    partyCheck = ccPartyManager.CheckMemberID(partyCheck);
     if (partyCheck != -1) {
         ccPartyManager.DelMember(partyCheck);
     }
@@ -1623,7 +1621,7 @@ void ccAddRequestFileListSpc()
     char tempName[20];
 
     for (i = 0; i < 5; i++) {
-        spcID = ccSpcManager.registry[i].id;
+        spcID = ccSpcManager.GetSpcID(i);
         if (spcID != -1) {
             spcTempFileList.category = 9;
             spcTempFileList.name = ccGetCharParam((unsigned short)spcID)->base.ccsname;

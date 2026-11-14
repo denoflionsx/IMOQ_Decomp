@@ -1687,7 +1687,8 @@ move:
             break;
         case 99:
             if (--actTime <= 0) {
-                n = (rand() >> 3) % 6 + 5;
+                int n = (rand() >> 3) % 6 + 5;
+
                 if (bodyPtr->base->id == 1 && n == 7) {
                     actTime = 1;
                 }
@@ -1976,10 +1977,12 @@ void ccAI::FollowPlayer()
         if (CheckFrontObstacle(dirc[2])) {
             sceVu0FVECTOR s;
             sceVu0FVECTOR g;
+            int n;
 
             sceVu0CopyVector(s, bp->pos);
             sceVu0CopyVector(g, lp->pos);
-            if (navi.PathFindingInDungeon(s, g) > 0) {
+            n = navi.PathFindingInDungeon(s, g);
+            if (n > 0) {
                 return;
             }
 
@@ -2064,6 +2067,7 @@ void ccAI::FollowPlayer()
 // Backs away to about 260 units
 void ccAI::LeavePlayer()
 {
+    short angle;
     float dd;
     float dist;
     sceVu0FVECTOR tp;
@@ -2087,7 +2091,8 @@ void ccAI::LeavePlayer()
     sceVu0CopyVector(posP, bp->posP);
     sceVu0CopyVector(tp, lp->posP);
     sceVu0SubVector(pp, posP, tp);
-    dd = DEG2RAD(RAD2DEG(atan2f(pp[1], pp[0])) + 0x4000);
+    angle = RAD2DEG(atan2f(pp[1], pp[0]));
+    dd = DEG2RAD(angle + 0x4000);
     dist = distPl;
     if (bp->moveFlag) {
         if (dist < 200.0f) {
