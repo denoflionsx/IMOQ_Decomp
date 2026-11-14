@@ -1198,19 +1198,19 @@ void ccBoss06::OnThinkCharm()
 
 void ccBoss06::OnThinkEyeLaser()
 {
+    ccObj* eye0;
+    ccObj* eye1;
     float eyePos[2][4];
     float tpos[4];
-    ccCoord* r;
-    ccCoord* l;
     int id;
 
     switch (actProccess) {
     case 0:
         sceVu0CopyVector(tpos, targetPos);
-        r = (ccCoord*)anm->GetSubstAdrsF("OBJ_dummy_r_eye", 0);
-        l = (ccCoord*)anm->GetSubstAdrsF("OBJ_dummy_l_eye", 0);
-        r->GetWorldPos(eyePos[0]);
-        l->GetWorldPos(eyePos[1]);
+        eye0 = (ccObj*)anm->GetSubstAdrsF("OBJ_dummy_r_eye", 0);
+        eye1 = (ccObj*)anm->GetSubstAdrsF("OBJ_dummy_l_eye", 0);
+        eye0->GetWorldPos(eyePos[0]);
+        eye1->GetWorldPos(eyePos[1]);
         id = ccBossEffLaserShotCreate(eyePos[0], tpos, 100.0f);
         ccBossEffLaserShotCreate(eyePos[1], tpos, 100.0f);
         m_effLaser = ccGetBossEffAdrs(id);

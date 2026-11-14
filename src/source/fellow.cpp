@@ -1198,8 +1198,6 @@ void ccFellow::Action()
 // 0x8005 lands the attack; 1 and 2 are footsteps
 void ccFellow::CheckNote(ccAnmNote* note)
 {
-    bool hit;
-    float d;
     int dmg;
 
     switch (note->event) {
@@ -1210,18 +1208,7 @@ void ccFellow::CheckNote(ccAnmNote* note)
         break;
     case 0x8005:
         if (ccCheckTarget(targetChar) && !targetChar->condition.dead && targetChar->HP) {
-            ccAI* a;
-
-            d = DistanceToTarget(targetChar);
-            a = ai;
-            if (-1.0f == d) {
-                hit = a->distTg <= a->param->armsRange;
-            }
-            else {
-                hit = d <= a->param->armsRange;
-            }
-
-            if (hit) {
+            if (ai->CheckArmsRange(DistanceToTarget(targetChar))) {
                 dmg = CalcBattleDamage(targetChar, skillID, 1.0f, -1);
                 targetChar->EntryAffect(this, 1, dmg, skillID, 0);
                 if (ai && (targetChar->base->type & 0xE0)) {
@@ -1262,10 +1249,10 @@ void ccFellowCheckNote(ccAnmNote* note)
 
 int ccFellow::UseSkill(int sid, ccChar* tp)
 {
-    ccCondition* con;
+    ccCondition* cp;
 
-    con = &condition;
-    if (con->sleep || con->paralysis || con->charm || con->confusion) {
+    cp = GetCondition();
+    if (cp->sleep || cp->paralysis || cp->charm || cp->confusion) {
         return 0;
     }
 
@@ -1290,10 +1277,10 @@ int ccFellow::UseSkill(int sid, ccChar* tp)
 // Normal attack, or an AI-chosen skill or item
 int ccFellow::Attack(ccChar* tp, int)
 {
+    int a;
     int result;
     int itemUse;
     float dist;
-    bool hit;
 
     result = 1;
     itemUse = 0;
@@ -1341,16 +1328,8 @@ int ccFellow::Attack(ccChar* tp, int)
             }
         }
         else {
-            ccAI* a = ai;
-
-            if (-1.0f == dist) {
-                hit = a->distTg <= a->param->armsRange;
-            }
-            else {
-                hit = dist <= a->param->armsRange;
-            }
-
-            if (hit == 0) {
+            a = ai->CheckArmsRange(dist);
+            if (a == 0) {
                 return -1;
             }
         }

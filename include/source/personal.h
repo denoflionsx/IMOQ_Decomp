@@ -273,6 +273,19 @@ public:
     {
         levelOld = level;
     }
+    bool CheckArmsRange(float d)
+    {
+        bool hit;
+
+        if (-1.0f == d) {
+            hit = distTg <= param->armsRange;
+        }
+        else {
+            hit = d <= param->armsRange;
+        }
+
+        return hit;
+    }
 }; /* size 0x260 */
 typedef char check_size_ccAI[sizeof(ccAI) == 0x260 ? 1 : -1];
 

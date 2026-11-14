@@ -965,7 +965,6 @@ void ccMenuWindow::DispButton(int bn)
 void ccMenuWindow::DispTarget(int sn, int df)
 {
     float mx;
-    float w;
 
     if (!df) {
         SetTexPos(0, 96, 6);
@@ -976,12 +975,14 @@ void ccMenuWindow::DispTarget(int sn, int df)
         MakePacket(0, 1);
         mx = 130.0f;
         if (sn) {
+            float ssx;
+
             sx = 16.0f;
             sy = 24.0f;
             MakePacket(3, 1);
-            w = 8.0f * (sn - 1) - 10.0f;
-            if (w > 0.0f) {
-                sx = w;
+            ssx = 8.0f * (sn - 1) - 10.0f;
+            if (ssx > 0.0f) {
+                sx = ssx;
                 sy = 24.0f;
                 MakePacket(4, 1);
             }
@@ -989,7 +990,7 @@ void ccMenuWindow::DispTarget(int sn, int df)
             sx = 16.0f;
             sy = 24.0f;
             MakePacket(5, 1);
-            mx -= 32.0f + w;
+            mx -= 32.0f + ssx;
         }
 
         if (mx > 0.0f) {
@@ -1024,12 +1025,14 @@ void ccMenuWindow::DispTarget(int sn, int df)
         dy = y;
         mx = 100.0f;
         if (sn) {
-            w = 8.0f * (sn - 1) - 4.0f;
-            if (w > 0.0f) {
-                sx = w;
+            float ssx;
+
+            ssx = 8.0f * (sn - 1) - 4.0f;
+            if (ssx > 0.0f) {
+                sx = ssx;
                 sy = 24.0f;
                 MakePacket(4, 1);
-                mx -= w;
+                mx -= ssx;
             }
         }
 
@@ -1077,85 +1080,81 @@ void ccMenuWindow::DispPageCursol(int f)
     }
 
     if (!f) {
-        float w = 20.0f * pageCursolAlpha / 128.0f;
-        float h = 6.0f * pageCursolAlpha / 128.0f;
+        float cux = 20.0f * pageCursolAlpha / 128.0f;
+        float cuy = 6.0f * pageCursolAlpha / 128.0f;
 
         SetType(1);
         SetAlpha(pageCursolAlpha);
-        sx = w;
+        sx = cux;
         sy = 20.0f;
-        SetPos(dx - w / 2.0f, dy + h);
+        SetPos(dx - cux / 2.0f, dy + cuy);
         MakePacket(24, 1);
     }
     else {
-        int a;
-        float fa;
-        float w;
-        float h;
+        float xspd;
+        float yspd;
         float x;
         float y;
 
         SetType(0);
         SetAlpha(pageCursolAlpha);
-        a = pageCursolAlpha;
-        fa = a;
-        w = 1.0 + 0.2f * fa / 128.0f;
-        h = 1.0 + 0.1f * a / 128.0f;
+        xspd = 1.0 + 0.2f * pageCursolAlpha / 128.0f;
+        yspd = 1.0 + 0.1f * pageCursolAlpha / 128.0f;
         x = dx;
         y = dy;
         SetPos(x, y);
         SetCenter(-27.0f, -8.0f);
         sx = 9.0f;
         sy = 16.0f;
-        sx *= w;
-        sy *= h;
-        cx *= w;
-        cy *= h;
+        sx *= xspd;
+        sy *= yspd;
+        cx *= xspd;
+        cy *= yspd;
         MakePacket(26, 1);
         SetPos(x, y);
         SetCenter(-18.0f, -8.0f);
         sx = 9.0f;
         sy = 16.0f;
-        sx *= w;
-        sy *= h;
-        cx *= w;
-        cy *= h;
+        sx *= xspd;
+        sy *= yspd;
+        cx *= xspd;
+        cy *= yspd;
         MakePacket(22, 1);
         SetPos(x, y);
         SetCenter(-9.0f, -8.0f);
         sx = 9.0f;
         sy = 16.0f;
-        sx *= w;
-        sy *= h;
-        cx *= w;
-        cy *= h;
+        sx *= xspd;
+        sy *= yspd;
+        cx *= xspd;
+        cy *= yspd;
         MakePacket(0, 1);
         SetPos(x, y);
         SetCenter(0.0f, -8.0f);
         sx = 9.0f;
         sy = 16.0f;
-        sx *= w;
-        sy *= h;
-        cx *= w;
-        cy *= h;
+        sx *= xspd;
+        sy *= yspd;
+        cx *= xspd;
+        cy *= yspd;
         MakePacket(8, 1);
         SetPos(x, y);
         SetCenter(9.0f, -8.0f);
         sx = 9.0f;
         sy = 16.0f;
-        sx *= w;
-        sy *= h;
-        cx *= w;
-        cy *= h;
+        sx *= xspd;
+        sy *= yspd;
+        cx *= xspd;
+        cy *= yspd;
         MakePacket(19, 1);
         SetPos(x, y);
         SetCenter(18.0f, -8.0f);
         sx = 9.0f;
         sy = 16.0f;
-        sx *= w;
-        sy *= h;
-        cx *= w;
-        cy *= h;
+        sx *= xspd;
+        sy *= yspd;
+        cx *= xspd;
+        cy *= yspd;
         MakePacket(27, 1);
         cx = 0.0f;
         cy = 0.0f;

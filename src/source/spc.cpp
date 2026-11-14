@@ -1585,28 +1585,29 @@ ccChar* inviteSpc(int spcID)
 void disbandSpc(int spcID)
 {
     int listNum = ccSpcManager.CheckSpc(spcID);
-    ccSpcChar* pc;
+    ccSpcChar* sw;
 
     ccSpcManager.registry[listNum].partyFlag = 0;
-    pc = ccSpcManager.registry[listNum].charPtr;
-    if (pc) {
-        if (pc->recallFlag) {
-            pc->partyFlag = 6;
-            pc->recallFlag = 0;
+    sw = ccSpcManager.GetCharPtr(listNum);
+    if (sw) {
+        if (sw->recallFlag) {
+            sw->partyFlag = 6;
+            sw->recallFlag = 0;
         }
         else {
-            pc->partyFlag = 7;
+            sw->partyFlag = 7;
         }
     }
 }
 
 void expulsionSpc(int listNum)
 {
-    int id = ccSpcManager.registry[listNum].id;
-    int n = ccPartyManager.CheckMemberID(id);
+    int partyCheck;
 
-    if (n != -1) {
-        ccPartyManager.DelMember(n);
+    partyCheck = ccSpcManager.registry[listNum].id;
+    partyCheck = ccPartyManager.CheckMemberID(partyCheck);
+    if (partyCheck != -1) {
+        ccPartyManager.DelMember(partyCheck);
     }
 }
 
@@ -1787,7 +1788,7 @@ void ccSpcCheckLevelUp()
 
 void ccSpcShoutOperationName()
 {
-    char str[48];
+    char chatText[40];
 
     if (game->area && getPartyMenberNum() > 1) {
         switch (game->inBattle) {
@@ -1798,10 +1799,10 @@ void ccSpcShoutOperationName()
         case 1:
             if (!eventMng->puppetShow) {
                 if (spcOpnCnt == 20) {
-                    strcpy(str, ccKanjiStrSeparate(chatActionStr, 5));
-                    strcat(str, ccKanjiStrSeparate(chatMenuStr, saveData->tactics + 1));
-                    strcat(str, ccKanjiStrSeparate(chatActionStr, 6));
-                    ccChat->OpenChat(getPartyMenberChar(0), str);
+                    strcpy(chatText, ccKanjiStrSeparate(chatActionStr, 5));
+                    strcat(chatText, ccKanjiStrSeparate(chatMenuStr, saveData->tactics + 1));
+                    strcat(chatText, ccKanjiStrSeparate(chatActionStr, 6));
+                    ccChat->OpenChat(getPartyMenberChar(0), chatText);
                 }
 
                 if (spcOpnCnt > 0) {

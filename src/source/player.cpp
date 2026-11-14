@@ -828,18 +828,7 @@ void ccPlayer::AnimCtrl()
                 }
                 else if (attack == 4) {
                     if (actNum < 7) {
-                        float dist = DistanceToTarget(targetChar);
-                        ccAI* a = ai;
-                        bool inRange;
-
-                        if (-1.0f == dist) {
-                            inRange = a->distTg <= a->param->armsRange;
-                        }
-                        else {
-                            inRange = dist <= a->param->armsRange;
-                        }
-
-                        if (!inRange) {
+                        if (!ai->CheckArmsRange(DistanceToTarget(targetChar))) {
                             ccSkillRequest(this, 0, 0);
                             attack = 0;
                         }
@@ -1852,17 +1841,8 @@ int ccPlayer::Attack(ccChar* tp, int)
             }
         }
         else {
-            ccAI* a = ai;
-            unsigned char hit;
-
-            if (-1.0f == dist) {
-                hit = a->distTg <= a->param->armsRange;
-            }
-            else {
-                hit = dist <= a->param->armsRange;
-            }
-
-            if (hit == 0) {
+            n = ai->CheckArmsRange(dist);
+            if (n == 0) {
                 return -1;
             }
         }
