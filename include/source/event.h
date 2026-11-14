@@ -188,6 +188,10 @@ public:
     /* 0x7C4 */ float cloak[5];
 
     ccEvent();
+    int GetEnablePhase()
+    {
+        return enablePhase;
+    }
     void Init();
     void ClearCurrentOpen();
     int CheckCurrentOpen(int grp);

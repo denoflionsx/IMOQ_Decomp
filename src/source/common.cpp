@@ -945,7 +945,7 @@ void ccClearSpcCondition()
     for (i = 0; i < 18; i++) {
         id = ccSpcManager.CheckSpc(i);
         if (id >= 0) {
-            ch = ccSpcManager.registry[id].charPtr;
+            ch = ccSpcManager.GetCharPtr(id);
             if (ch) {
                 con = ch->GetCondition();
                 df = con->dead;

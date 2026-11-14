@@ -14,6 +14,10 @@ public:
     {
         return memberChar[n];
     }
+    int GetMemberID(int n)
+    {
+        return memberID[n];
+    }
     void InitParty();
     int AddMember(int spcID);
     void DelMember(int listNum);

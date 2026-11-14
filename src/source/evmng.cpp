@@ -1286,7 +1286,7 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
 
         eot = (signed short*)(eos + 1);
         for (int i = 0; i < 16; i++) {
-            ccEvPoint* p = &evPoint[i];
+            ccEvPoint* p = EventPoint(this, i);
 
             if (p->evnum == eos->num) {
                 currentOpen.scene.floor = p->floor;
@@ -1337,7 +1337,7 @@ int ccEvent::CheckCurrentOpen(int grp)
     onum1 = 0;
     if (currentOpen.phase.phase >= 0) {
         onum0++;
-        phase = eventMng->enablePhase;
+        phase = eventMng->GetEnablePhase();
         switch (currentOpen.phase.comp) {
         case 0:
             if (phase == currentOpen.phase.phase) {
@@ -6242,7 +6242,7 @@ void ccEvent::MenuBan()
 
     ccSpcConditionEffectOFF();
     for (i = 0; i < 5; i++) {
-        ccSpcChar* ch = ccSpcManager.registry[i].charPtr;
+        ccSpcChar* ch = ccSpcManager.GetCharPtr(i);
 
         if (ch) {
             ccDeleteCmnd(ch);
@@ -6263,7 +6263,7 @@ void ccEvent::MenuClr()
     SetPanelStatus(1, ccMenu);
     SetMapStatus(1, ccMenu);
     for (i = 0; i < 5; i++) {
-        ccSpcChar* ch = ccSpcManager.registry[i].charPtr;
+        ccSpcChar* ch = ccSpcManager.GetCharPtr(i);
 
         if (ch) {
             if (ch->actNum != 14) {
@@ -6740,7 +6740,7 @@ void ccEvent::SetEventPoint(int floor, int block, int evnum)
     ccEvPoint* ep;
 
     for (i = 0; i < 16; i++) {
-        ep = &evPoint[i];
+        ep = EventPoint(this, i);
         if (evPoint[i].evnum < 0) {
             ep->floor = floor;
             ep->block = block;
@@ -7429,7 +7429,7 @@ void ccEnableThEvent(int lv)
     switch (lv) {
     case 0:
         for (;;) {
-            int ph = eventMng->enablePhase;
+            int ph = eventMng->GetEnablePhase();
 
             if (ph == 1 || ph < 0) {
                 break;
@@ -7440,7 +7440,7 @@ void ccEnableThEvent(int lv)
         break;
     case 2:
         for (;;) {
-            int ph = eventMng->enablePhase;
+            int ph = eventMng->GetEnablePhase();
 
             if (ph == 3 || ph < 0) {
                 break;
@@ -7649,7 +7649,7 @@ void ccThEvent(ccTscb* tscb)
 
         if (game->GetStatus() == 5 && !game->gameCntStop && eventMng->enablePhase >= 4) {
             for (int i = 1; i < 3; i++) {
-                int id = ccPartyManager.memberID[i];
+                int id = ccPartyManager.GetMemberID(i);
 
                 if (id > 0) {
                     UpdatePartyTime(saveData, id);
@@ -7839,7 +7839,7 @@ void ccEntryEventMng()
             if (t & 7) {
                 for (int i = 0; i < 5; i++) {
                     if (ent->code == RegistryIDOf(&ccSpcManager, i)) {
-                        ccSpcChar* ch = ccSpcManager.registry[i].charPtr;
+                        ccSpcChar* ch = ccSpcManager.GetCharPtr(i);
 
                         if (ent->marker >= 0) {
                             switch (game->GetArea()) {

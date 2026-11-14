@@ -332,13 +332,18 @@ void ccBossEffManager::Init()
     }
 }
 
+inline ccIBossEff** BossEffectTable(ccBossEffManager* manager)
+{
+    return manager->m_effTbl;
+}
+
 void ccBossEffManager::Draw()
 {
     int i;
     ccIBossEff** tbl;
     ccIBossEff* eff;
 
-    tbl = m_effTbl;
+    tbl = BossEffectTable(this);
     worldman->SetActiveLayer(3);
     for (i = 0; i < 1024; i++) {
         eff = tbl[i];
@@ -362,7 +367,7 @@ void ccBossEffManager::OnCinemaMode(int skillID)
 {
     int mode;
 
-    mode = m_cinema->CineMode;
+    mode = m_cinema->GetCineMode();
     if (mode != 2 && mode != 3 && mode != 1 && !checkPartyAnnihilation() && !compulsionGameOver) {
         m_cinema->CinemaOn(skillID);
     }
@@ -372,7 +377,7 @@ void ccBossEffManager::OffCinemaMode()
 {
     int mode;
 
-    mode = m_cinema->CineMode;
+    mode = m_cinema->GetCineMode();
     if (mode != 4 && mode != 5 && mode != 0) {
         m_cinema->CinemaOff();
     }
@@ -392,7 +397,7 @@ void ccBossEffManager::DeleteAllEffects()
     int i;
     ccIBossEff** tbl;
 
-    tbl = m_effTbl;
+    tbl = BossEffectTable(this);
     for (i = 0; i < 1024; i++) {
         if (tbl[i]) {
             delete tbl[i];
@@ -413,11 +418,6 @@ unsigned char ccBossEffManager::IsEnabledEffect(ccIBossEff* eff)
     }
 
     return 0;
-}
-
-inline ccIBossEff** BossEffectTable(ccBossEffManager* manager)
-{
-    return manager->m_effTbl;
 }
 
 unsigned char ccBossEffManager::IsValidAdrs(ccIBossEff* eff)

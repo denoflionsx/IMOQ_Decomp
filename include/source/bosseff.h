@@ -138,6 +138,10 @@ public:
     void CinemaOn(int skillID);
     void CinemaOff();
     void Clear();
+    int GetCineMode()
+    {
+        return CineMode;
+    }
 }; /* size 0x60 */
 typedef char check_size_ccBossEffCinemaFade[sizeof(ccBossEffCinemaFade) == 0x60 ? 1 : -1];
 

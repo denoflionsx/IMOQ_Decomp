@@ -9813,7 +9813,7 @@ void ccMenuCtrl::EquipmentMenu()
     il = saveData->GetItemList(equipSpcNum);
     elv = 0;
     ln = ccSpcManager.CheckSpc(equipSpcNum);
-    spc = ccSpcManager.registry[ln].charPtr;
+    spc = ccSpcManager.GetCharPtr(ln);
     switch (SpcOf(saveData, equipSpcNum)->job) {
     case 0:
         caw = 0;
@@ -11506,7 +11506,7 @@ void ccMenuCtrl::PartyOutMenu()
     case 20:
         if (!menuStatus) {
             ml->x = 9;
-            id = ccPartyManager.memberID[ml->page];
+            id = ccPartyManager.GetMemberID(ml->page);
             if (saveData->talkNum[id] == 0) {
                 OpenEvMsg(spcMsgPartyOut10[id], ccGetCharParam(id)->base.name, -30, id * 3 + 2);
             }
@@ -24017,7 +24017,7 @@ static char** ccCheckMenuFaceNameParty(int n)
 {
     int id;
 
-    id = ccPartyManager.memberID[n];
+    id = ccPartyManager.GetMemberID(n);
     if (id == -1) {
         return 0;
     }
