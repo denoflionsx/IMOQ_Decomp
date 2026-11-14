@@ -1788,8 +1788,8 @@ ccChar* ccBoss02::RndTarget()
     int Retake;
     int num;
     int CharFlg;
-    int n;
     ccChar* pc;
+    int n;
 
     Retake = 0;
     num = 0;
@@ -1813,7 +1813,7 @@ retry:
                 break;
             }
 
-            pc = pc->cmndLink;
+            pc = pc->GetCmndLink();
         }
     }
 

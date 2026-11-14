@@ -1219,7 +1219,7 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
     }
 
     if (!ret) {
-        con = &ch->condition;
+        con = ch->GetCondition();
         if (con->charm || con->confusion) {
             ret = ch;
         }

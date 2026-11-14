@@ -947,7 +947,7 @@ void ccClearSpcCondition()
         if (id >= 0) {
             ch = ccSpcManager.registry[id].charPtr;
             if (ch) {
-                con = &ch->condition;
+                con = ch->GetCondition();
                 df = con->dead;
                 ch->ManualModeAI(1);
                 ch->ai->SetRemoteCmd(0);

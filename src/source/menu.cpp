@@ -9491,7 +9491,7 @@ void ccMenuCtrl::StatusMenu()
 
                     y = ml->sy - 8 + (ml->sx - 1) * 3;
                     i = 0;
-                    con = &cmnd->condition;
+                    con = cmnd->GetCondition();
                     if (con->drainHP) {
                         if (y == 0) {
                             str = statusBeffStr[0];
@@ -10233,7 +10233,7 @@ void ccMenuCtrl::EquipmentMenu()
 
                 y = ml->sy - 8 + (ml->sx - 1) * 3;
                 i = 0;
-                cono = &spc->condition;
+                cono = spc->GetCondition();
                 if (con.drainHP || cono->drainHP) {
                     if (y == i) {
                         strw = statusBeffStr[0];

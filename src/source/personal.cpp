@@ -2552,7 +2552,7 @@ void ccAI::RequestChatCmd(int cmd, ccChar* tp, int skillID)
 {
     ccCondition* cp;
 
-    cp = &bodyPtr->condition;
+    cp = bodyPtr->GetCondition();
     if (bodyPtr->condition.paralysis || cp->sleep || cp->confusion || cp->charm) {
         ChatMessageConditionMinus();
         return;
@@ -3189,7 +3189,7 @@ int ccAI::CureOnlyCharmConfusionOtherSPC()
         if (getPartyMenberID(i) != CharID(bodyPtr)) {
             tp = (ccSpcChar*)getPartyMenberChar(i);
             if (tp && tp->partyFlag > 0) {
-                cd = &tp->condition;
+                cd = tp->GetCondition();
                 if (tp->condition.dead == 0 || tp->condition.dead == 5) {
                     if (cd->charm) {
                         c = 159;
@@ -3295,7 +3295,7 @@ int ccAI::CureOnlyParalysisSleepOtherSPC()
         if (getPartyMenberID(i) != CharID(bodyPtr)) {
             tp = (ccSpcChar*)getPartyMenberChar(i);
             if (tp && tp->partyFlag > 0) {
-                cd = &tp->condition;
+                cd = tp->GetCondition();
                 if (tp->condition.dead == 0 || tp->condition.dead == 5) {
                     if (cd->paralysis) {
                         c = 157;
@@ -3408,7 +3408,7 @@ int ccAI::CurePoisonSPC()
         for (i = 0; i < 3; i++) {
             cp = (ccSpcChar*)getPartyMenberChar(i);
             if (cp && cp->partyFlag > 0) {
-                cd = &cp->condition;
+                cd = cp->GetCondition();
                 if ((cp->condition.dead == 0 || cp->condition.dead == 5) && cd->poison && !CheckSolution(0x30000, cp) && mhp > cp->HP) {
                     mhp = cp->HP;
                     tp = cp;
@@ -3479,7 +3479,7 @@ int ccAI::ChatCommandDeBuffPlz()
         return 0;
     }
 
-    cd = &bodyPtr->condition;
+    cd = bodyPtr->GetCondition();
     if (bodyPtr->condition.confusion || cd->sleep || cd->charm || cd->hold || cd->paralysis || cd->dead) {
         return 0;
     }
@@ -3583,7 +3583,7 @@ int ccAI::ChatCommandBuffPlz()
         return 0;
     }
 
-    cd = &bodyPtr->condition;
+    cd = bodyPtr->GetCondition();
     if (bodyPtr->condition.confusion || cd->sleep || cd->charm || cd->hold || cd->paralysis || cd->dead) {
         return 0;
     }
@@ -3953,7 +3953,7 @@ ccChar* ccAI::SearchTargetNear(int targetType, int forceFlag)
     sceVu0CopyVector(s->posW0, bodyPtr->pos);
     s->posW0[2] += 0.8f * bodyPtr->base->height;
     s->distm = -1.0f;
-    cp = &bodyPtr->condition;
+    cp = bodyPtr->GetCondition();
     if (bodyPtr->condition.charm) {
         if (targetType & 6) {
             targetType = 0xE0;
@@ -4050,7 +4050,7 @@ int ccAI::CountTargetInArea(int targetType, float range)
     sceVu0CopyVector(s->posP0, bodyPtr->posP);
     sceVu0CopyVector(s->posW0, bodyPtr->pos);
     s->posW0[2] += 0.8f * bodyPtr->base->height;
-    cp = &bodyPtr->condition;
+    cp = bodyPtr->GetCondition();
     if (bodyPtr->condition.charm) {
         if (targetType & 6) {
             targetType = 0xE0;
@@ -4394,7 +4394,7 @@ int ccAI::CheckHealParty(int flag)
     for (i = 0, m = 0; i < 3; i++) {
         pp = getPartyMenberChar(i);
         if (pp) {
-            cp = &pp->condition;
+            cp = pp->GetCondition();
             if (pp->condition.dead) {
                 m |= 1;
             }
@@ -4929,7 +4929,7 @@ int ccAI::UseItem(int iid, ccChar* target)
 
     result = 0;
     bp = (ccSpcChar*)bodyPtr;
-    cp = &bp->condition;
+    cp = bp->GetCondition();
     if (!bp->condition.sleep && !cp->hold && !cp->paralysis && !cp->charm && !cp->confusion && CheckUsableItem(iid) && CheckItemList(iid) && ccCheckTarget(target)
         && (target->condition.dead <= 1 || (target->condition.dead != 0 && ccGetItemParam(iid)->skillID == 180))) {
         ccUseItemRequest(bodyPtr, target, iid, 0);
@@ -5041,17 +5041,17 @@ int ccAI::CheckNeedHealing(ccChar* tp, int flag)
 // Returns status ID or 0; n: -1 physical, -2 magical, -3 all
 int ccAI::CheckConditionMinus(ccChar* p, int n)
 {
-    ccAttribute* ap;
-    ccBattleAbility* bp;
-    ccCondition* cp;
     int result;
+    ccCondition* cp;
+    ccBattleAbility* bp;
+    ccAttribute* ap;
 
     result = 0;
     if (!p) {
         p = bodyPtr;
     }
 
-    cp = &p->condition;
+    cp = p->GetCondition();
     if (p->condition.dead != 0 && p->condition.dead != 5) {
         return 0;
     }
@@ -8293,7 +8293,7 @@ ccChar* ccAI::CheckSkillOtherSPC(int sid)
         if (i != myID) {
             tp = (ccSpcChar*)getPartyMenberChar(i);
             if (tp) {
-                cd = &tp->condition;
+                cd = tp->GetCondition();
                 if ((tp->condition.dead == 0 || tp->condition.dead == 5) && !cd->hold && !cd->sleep && !cd->paralysis && !cd->charm && !cd->confusion && tp->ai->skillMask) {
                     switch (ccSkillCheckType(sid)) {
                     case 0:
@@ -8336,8 +8336,8 @@ ccChar* ccAI::CheckSkillOtherSPC(int sid)
 ccChar* ccAI::CheckHealSkillOtherSPC(int hp)
 {
     ccSpcChar* tp;
-    int i;
     ccCondition* cd;
+    int i;
     int myID;
 
     checkHealSkillOtherSPCFlag = -1;
@@ -8350,7 +8350,7 @@ ccChar* ccAI::CheckHealSkillOtherSPC(int hp)
         if (i != myID) {
             tp = (ccSpcChar*)getPartyMenberChar(i);
             if (tp) {
-                cd = &tp->condition;
+                cd = tp->GetCondition();
                 if (!tp->condition.dead && !cd->sleep && !cd->hold && !cd->paralysis && !cd->charm && !cd->confusion) {
                     if ((tp->ai->skillMask & 4) && !tp->ai->CheckHealingSchedule()) {
                         if (hp < tp->ai->CheckHealHpSkill()) {
@@ -8517,15 +8517,15 @@ int ccAI::SysMsgFromMeToMe(int n, ccChar* tp, int t, int p, ccChar* pp)
 
 int ccAI::ChatCommandHealPlz()
 {
-    ccCondition* cd;
     int result;
+    ccCondition* cd;
 
     result = 0;
     if (!(skillMask & 4)) {
         return result;
     }
 
-    cd = &bodyPtr->condition;
+    cd = bodyPtr->GetCondition();
     if (bodyPtr->condition.confusion || cd->sleep || cd->charm || cd->hold || cd->paralysis || cd->dead) {
         return 0;
     }
