@@ -30,6 +30,7 @@ public:
     void Init();
     void _ChangeMode(int mode);
     void _SetCommand(int cmd);
+    int _GetCommand();
     void Main();
     void _Enter();
     void _Normal();

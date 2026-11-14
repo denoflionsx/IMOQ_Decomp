@@ -494,6 +494,10 @@ public:
     void Init(class ccMmatChunk* chunk);
     void Copy(const ccMmat& orig);
     void Duplicate(unsigned int dup, unsigned short type);
+    ccMaterial* GetMaterial()
+    {
+        return material;
+    }
 } __attribute__((aligned(16))); /* size 0x40 */
 typedef char check_size_ccMmat[sizeof(ccMmat) == 0x40 ? 1 : -1];
 

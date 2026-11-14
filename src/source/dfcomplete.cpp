@@ -119,7 +119,7 @@ void ccDfComp::Init()
 
     m_n2 = 90;
     m_n0 = m_n2;
-    m_layer = ccMenu->menuLayer;
+    m_layer = ccMenu->GetMenuLayer();
     m_scale = 2.0f;
     m_Mode = game->GetArea();
     m_dfInfo = new ccSprite;

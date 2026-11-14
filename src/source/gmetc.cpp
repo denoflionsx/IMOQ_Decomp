@@ -295,7 +295,7 @@ unsigned char ccGimEtc::ctrlGimRadiator()
         break;
     }
 
-    lspc = (ccSpcChar*)gimRad->user;
+    lspc = (ccSpcChar*)gimRad->GetUser();
     if (lspc) {
         setGimRadPos(lspc);
         if (!(*(unsigned char*)lspc->ai & 1)) {

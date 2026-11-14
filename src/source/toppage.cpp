@@ -126,6 +126,11 @@ void ccThToppageCtrl::_ChangeMode(int mode)
     }
 }
 
+inline int ccThToppageCtrl::_GetCommand()
+{
+    return m_cmd;
+}
+
 // After the constructor so it is not inlined there
 inline void ccThToppageCtrl::_SetCommand(int cmd)
 {
@@ -203,7 +208,7 @@ void ccThToppageCtrl::_Normal()
     anm = m_anmNeutral;
     anm->AnimateForward();
     anm->Draw();
-    tsel = m_cmd;
+    tsel = _GetCommand();
     if (ccIsKeyRepeat(0x1000, 6)) {
         ccSeOn(6);
         tsel--;

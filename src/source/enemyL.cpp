@@ -1048,7 +1048,7 @@ void ccEnemyL::animTexture()
 
     lmod = bobj0->model;
     lmat = lmod->mmat;
-    lm = lmat->material;
+    lm = lmat->GetMaterial();
     surfaceDeg += 512;
     lf = lm->u;
     lf += 16.0f + 16.0f * (1.0f + sinf(DEG2RAD(surfaceDeg)));

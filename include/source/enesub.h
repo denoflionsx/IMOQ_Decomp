@@ -93,6 +93,10 @@ public:
     void disp(ccPrimPart* ptop);
     void main();
     void start(float* p, int a, int l, float sc);
+    ccChar* GetUser()
+    {
+        return user;
+    }
     virtual void ctrl()
     {
     }

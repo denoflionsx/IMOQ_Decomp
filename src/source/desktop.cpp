@@ -31,7 +31,7 @@ void ccAddRequestFileListDesktop()
 {
     int No;
 
-    No = saveData->dtWallpaper;
+    No = saveData->GetDtWallpaper();
     ccAddFileList(desktopFileList);
     ccAddFileListOne(WallTbl[No].Wall);
 }
