@@ -76,7 +76,11 @@ segments:
   - {start: auto, type: o, name: src/source/DataControl.cpp, section: .init, linker_section_order: .init}
   - {start: 0xef60, type: asm, name: source/opening.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
   - {start: auto, type: o, name: src/source/opening.cpp, section: .init, linker_section_order: .init}
-  - [0xf010, data, static_init]
+  - {start: 0xf010, type: data, name: static_init, linker_entry: false}
+  - {start: auto, type: o, name: src/source/demo.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/source/DataControl.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/source/opening.cpp, section: .ctor, linker_section_order: .init}
+  - {start: 0xf01c, type: pad, name: pad_F01C, linker_section_order: .init}
   - {start: 0xf080, type: .bss, vram: 0x40f880, name: source/demo}
   - {start: 0xf080, type: .bss, vram: 0x40f8a0, name: source/DataControl}
   - {start: 0xf080, type: .bss, vram: 0x40fb50, name: source/mpeg}

@@ -141,7 +141,23 @@ segments:
   - {start: auto, type: o, name: src/source/NameEntry.cpp, section: .init, linker_section_order: .init}
   - {start: 0x69710, type: asm, name: source/NameCodeTbl.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
   - {start: auto, type: o, name: src/source/NameCodeTbl.cpp, section: .init, linker_section_order: .init}
-  - [0x697c0, data, static_init]
+  - {start: 0x697c0, type: data, name: static_init, linker_entry: false}
+  - {start: auto, type: o, name: src/source/MediaTbl.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/source/desktop.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/source/desktopMode.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/source/acces.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/source/audio.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/source/mailer.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/source/webnews.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/source/savedata.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/source/htmltbl.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/source/mailtbl.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/source/mailtblp.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/source/walltbl.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/source/wavetbl.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/source/NameEntry.cpp, section: .ctor, linker_section_order: .init}
+  - {start: auto, type: o, name: src/source/NameCodeTbl.cpp, section: .ctor, linker_section_order: .init}
+  - {start: 0x697fc, type: pad, name: pad_697FC, linker_section_order: .init}
   - {start: 0x69800, type: .bss, vram: 0x46a000, name: source/acces}
   - {start: 0x69800, type: .bss, vram: 0x46a050, name: source/audio}
   - {start: 0x69800, type: .bss, vram: 0x46a140, name: source/mailer}
