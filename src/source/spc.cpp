@@ -1369,6 +1369,23 @@ void ccSPC::Wakeup()
     ccAISysMsgSend(0x1000E, -1, AIMsgIdOf(registry[0].charPtr), 0xFFFF, 0, 15);
 }
 
+void ccSPC::Sleep()
+{
+    int i;
+    ccSpcChar* pc;
+
+    for (i = 0; i < 5; i++) {
+        if (registry[i].id != -1) {
+            pc = registry[i].charPtr;
+            pc->moveFlag = 0;
+            pc->stopFlag = 1;
+            pc->runFlag = 0;
+            ccDeleteCmnd(pc);
+            ccSleepThread(pc->tptr);
+        }
+    }
+}
+
 inline int InBattle()
 {
     return game->inBattle;
@@ -1450,19 +1467,7 @@ void rebootSpcManager()
 
 void ccSpcSleep()
 {
-    ccSpcChar* pc;
-    int i;
-
-    for (i = 0; i < 5; i++) {
-        if (ccSpcManager.registry[i].id != -1) {
-            pc = ccSpcManager.registry[i].charPtr;
-            pc->moveFlag = 0;
-            pc->stopFlag = 1;
-            pc->runFlag = 0;
-            ccDeleteCmnd(pc);
-            ccSleepThread(pc->tptr);
-        }
-    }
+    ccSpcManager.Sleep();
 }
 
 void ccSpcWakeup()
@@ -1556,9 +1561,7 @@ ccChar* inviteSpc(int spcID)
                 sw->ai->ManualMode();
             }
 
-            ap->inviteFlag = 1;
-            ap->actType = 0x5F;
-            ap->arrivalChatCnt = -1;
+            ap->Invite();
         }
     }
     else {

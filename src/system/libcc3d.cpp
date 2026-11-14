@@ -1382,7 +1382,6 @@ int ccSpotLight::CheckRange(ccLightSetInfo* setInfo, float* checkPos)
     };
     S* s;
     float r;
-    float in;
 
     if (intensity <= 0.0078125f) {
         return 0;
@@ -1422,26 +1421,28 @@ int ccSpotLight::CheckRange(ccLightSetInfo* setInfo, float* checkPos)
         goto out;
     }
 
+    float v;
+
     if (farDownEnd != 0.0f && s->v[2] > farDownStart) {
-        in = intensity * (farDownEnd - s->v[2]) / (farDownEnd - farDownStart);
+        v = intensity * (farDownEnd - s->v[2]) / (farDownEnd - farDownStart);
     }
     else {
-        in = intensity;
+        v = intensity;
     }
 
     float hotSpotR;
 
     hotSpotR = hotSpotTan * s->v[2];
     if (r > hotSpotR) {
-        in = in * (fallOffR - r) / (fallOffR - hotSpotR);
+        v = v * (fallOffR - r) / (fallOffR - hotSpotR);
     }
 
-    if (in <= 0.0078125f) {
+    if (v <= 0.0078125f) {
         goto out;
     }
 
     sceVu0ApplyMatrix(setInfo->normal, lwMatrix, lightVector);
-    sceVu0ScaleVector(setInfo->color, color, in);
+    sceVu0ScaleVector(setInfo->color, color, v);
     ccSys->spadAdrs = (upointer)s;
     return 1;
 out:

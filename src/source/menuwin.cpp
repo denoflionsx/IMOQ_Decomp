@@ -608,15 +608,15 @@ void ccMenuWindow::DispSquareTag(int w, int h, int n, int m, int sn)
     sx = 14.0f;
     sy = 16.0f;
     if (h > 0) {
-        char s[] = { 8, 1, w, 9, -1 };
+        char mc[] = { 8, 1, w, 9, -1 };
 
-        DispLine(3, h, s);
+        DispLine(3, h, mc);
     }
 
     {
-        char s[] = { 4, 7, w, 5, -1 };
+        char bc[] = { 4, 7, w, 5, -1 };
 
-        DispLine(2, 0, s);
+        DispLine(2, 0, bc);
     }
 }
 

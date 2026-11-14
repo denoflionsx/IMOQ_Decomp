@@ -273,6 +273,12 @@ public:
     {
         levelOld = level;
     }
+    void Invite()
+    {
+        inviteFlag = 1;
+        actType = 0x5F;
+        arrivalChatCnt = -1;
+    }
     bool CheckArmsRange(float d)
     {
         bool hit;

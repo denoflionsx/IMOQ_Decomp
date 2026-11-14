@@ -280,11 +280,7 @@ void ccFellow::Main()
         recallFlag = 0;
         partyFlag = 1;
         SetActNum(13);
-        ccAI* a = ai;
-
-        a->inviteFlag = 1;
-        a->actType = 0x5F;
-        a->arrivalChatCnt = -1;
+        ai->Invite();
     }
 
     if (partyFlag == -2 && actNum == 14) {

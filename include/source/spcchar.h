@@ -146,6 +146,7 @@ public:
     void Reboot();
     void DeleteNoPartyMember();
     void Wakeup();
+    void Sleep();
     ccSpcChar* GetCharPtr(int n)
     {
         return registry[n].charPtr;
