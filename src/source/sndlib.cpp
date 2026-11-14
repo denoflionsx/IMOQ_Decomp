@@ -233,12 +233,10 @@ void ccSetOutputMode(int mode)
 
 void ccSndChangeOption()
 {
-    int area;
 
     if (ccSnd->changeBgmVol != 0) {
         if (game->status == 5) {
-            area = game->area;
-            switch (area) {
+            switch (game->area) {
             case 0:
                 if (ccSnd->stageParam == 3) {
                     if (ccSnd->free[0] == 0) {
@@ -767,7 +765,7 @@ void ccSeSetParamSPC(unsigned int param, ccChar* ch)
 {
     SE_NT* setbl;
     sceVu0FVECTOR pos;
-    ccCharBaseParam* bp = ch->base;
+    ccCharBaseParam* bp = ch->GetBaseParam();
 
     sceVu0CopyVector(pos, ch->pos);
     setbl = spcSeTbl[bp->id];
@@ -1652,7 +1650,7 @@ int ccWordsPlay(int code, ccChar* cp)
         return -1;
     }
 
-    bp = cp->base;
+    bp = cp->GetBaseParam();
     if (!(bp->type & 5)) {
         return -1;
     }

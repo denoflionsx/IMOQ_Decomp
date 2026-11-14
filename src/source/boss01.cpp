@@ -277,9 +277,7 @@ void ccBoss01::Affect()
     case 1:
     case 3:
         if (m_patMode == 0) {
-            short pp = GetPP();
-
-            if (pp >= GetMaxPP() >> 1) {
+            if (GetPP() >= GetMaxPP() >> 1) {
                 SetPatMode(1);
             }
         }
@@ -1209,7 +1207,7 @@ void ccBoss01::OnMagicAtk()
             num = 8;
             life = 100;
             for (i = 0; i < 3; i++) {
-                ch = ccPartyManager.memberChar[i];
+                ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch) && !ch->condition.dead) {
                     sceVu0CopyVector(tpos, ch->pos);
                     tpos[2] = 1000.0f;
@@ -1254,7 +1252,7 @@ void ccBoss01::OnMagicAtk()
 
             allDead = 1;
             for (i = 0; i < 3; i++) {
-                ch = ccPartyManager.memberChar[i];
+                ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch) && !ch->condition.dead) {
                     float tpos[4];
 

@@ -1096,7 +1096,7 @@ ccChar* ccCheckTargetTypeId(int type, int id)
 
     if (type & 7) {
         for (cmnd = cmndPcRoot; cmnd; cmnd = cmnd->cmndLink) {
-            ccCharBaseParam* base = cmnd->base;
+            ccCharBaseParam* base = cmnd->GetBaseParam();
 
             if ((type & base->type) && base->id == id) {
                 return cmnd;
@@ -1106,7 +1106,7 @@ ccChar* ccCheckTargetTypeId(int type, int id)
 
     if (type & 0xE0) {
         for (cmnd = cmndEneRoot; cmnd; cmnd = cmnd->cmndLink) {
-            ccCharBaseParam* base = cmnd->base;
+            ccCharBaseParam* base = cmnd->GetBaseParam();
 
             if ((type & base->type) && base->id == id) {
                 return cmnd;
@@ -1116,7 +1116,7 @@ ccChar* ccCheckTargetTypeId(int type, int id)
 
     if (type & ~0xE7) {
         for (cmnd = cmndObjRoot; cmnd; cmnd = cmnd->cmndLink) {
-            ccCharBaseParam* base = cmnd->base;
+            ccCharBaseParam* base = cmnd->GetBaseParam();
 
             if ((type & base->type) && base->id == id) {
                 return cmnd;

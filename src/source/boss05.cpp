@@ -1585,7 +1585,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
     short atype;
 
     hp = br->HP;
-    mhp = br->maxHP;
+    mhp = br->GetMaxHP();
     p0 = br->GetAffectParam(0);
     atype = AffectTypeOf(br);
     switch (msg) {

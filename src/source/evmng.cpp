@@ -6233,7 +6233,7 @@ void ccEvent::MenuBan()
     SetMapStatus(0, ccMenu);
     ccStoreSpcCondition();
     for (i = 0; i < 3; i++) {
-        ccSpcChar* ch = (ccSpcChar*)ccPartyManager.memberChar[i];
+        ccSpcChar* ch = (ccSpcChar*)ccPartyManager.GetMemberChar(i);
 
         if (ch) {
             spcMode[i] = ch->ai->manualSW;
@@ -6281,7 +6281,7 @@ void ccEvent::MenuClr()
     }
 
     for (i = 0; i < 3; i++) {
-        ccSpcChar* ch = (ccSpcChar*)ccPartyManager.memberChar[i];
+        ccSpcChar* ch = (ccSpcChar*)ccPartyManager.GetMemberChar(i);
 
         if (ch) {
             if (game->area == 0) {
@@ -7370,7 +7370,7 @@ static void ccThEvHold(ccTscb* tscb)
 
             if (num) {
                 for (int i = 0; i < num; i++) {
-                    ccCharBaseParam* bp = lobj->base;
+                    ccCharBaseParam* bp = lobj->GetBaseParam();
 
                     if ((bp->type & (1 << cate)) && bp->id == id) {
                         lobj->EntryAffect(0, 5, 0, 0, 0);

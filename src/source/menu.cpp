@@ -6459,7 +6459,7 @@ void ccMenuCtrl::SkillMenuDisp()
 
         y = 0;
         for (i = 1; i < 3; i++) {
-            cmnd = ccPartyManager.memberChar[i];
+            cmnd = ccPartyManager.GetMemberChar(i);
             if (cmnd) {
                 if (chatMember == y) {
                     break;
@@ -6842,7 +6842,7 @@ void ccMenuCtrl::ItemMenuDisp()
 
         y = 0;
         for (i = 0; i < 3; i++) {
-            cmnd = ccPartyManager.memberChar[i];
+            cmnd = ccPartyManager.GetMemberChar(i);
             if (cmnd) {
                 if (y == temp[0]) {
                     break;
@@ -9568,7 +9568,7 @@ void ccMenuCtrl::StatusMenuDisp()
 
     ml = &menuList[menu];
     for (i = 0, y = 0; i < 3; i++) {
-        cmnd = ccPartyManager.memberChar[i];
+        cmnd = ccPartyManager.GetMemberChar(i);
         if (cmnd) {
             if (y == ml->page) {
                 cnum = i;
@@ -11591,7 +11591,7 @@ void ccMenuCtrl::PartyDisbandMenu()
         else {
             cmnd = ccPartyManager.GetMemberChar(ml->index);
             if (cmnd) {
-                b = cmnd->base;
+                b = cmnd->GetBaseParam();
                 if (saveData->talkNum[b->id] == 0) {
                     OpenEvMsg(spcMsgPartyOut10[b->id], b->name, -30, b->id * 3 + 2);
                 }
@@ -12857,7 +12857,7 @@ void ccMenuCtrl::SpcMenu()
 
         ExtractListNames(this);
         if (firstTime) {
-            base = cmndTarget->base;
+            base = cmndTarget->GetBaseParam();
             if (base->msg) {
                 cmndTarget->EntryAffect(plw.pw, 14, 0, 0, 0);
                 msgp = (ccEvMsgData**)base->msg;
@@ -12932,7 +12932,7 @@ void ccMenuCtrl::PcMenu()
 
         ExtractListNames(this);
         tf = 0;
-        base = cmndTarget->base;
+        base = cmndTarget->GetBaseParam();
         if (firstTime) {
             if (base->msg) {
                 cmndTarget->EntryAffect(plw.pw, 14, 0, 0, 0);
@@ -13035,7 +13035,7 @@ void ccMenuCtrl::NpcMenu()
     switch (proccess) {
     case 0:
         if (ccCheckTarget(cmndTarget)) {
-            base = cmndTarget->base;
+            base = cmndTarget->GetBaseParam();
             if (base->msg) {
                 cmndTarget->EntryAffect(plw.pw, 15, 0, 0, 0);
                 msg = (ccEvMsgData*)base->msg;
@@ -13082,7 +13082,7 @@ void ccMenuCtrl::VenderMenu()
 
         ExtractListNames(this);
         if (firstTime) {
-            base = cmndTarget->base;
+            base = cmndTarget->GetBaseParam();
             if (base->msg) {
                 cmndTarget->EntryAffect(plw.pw, 14, 0, 0, 0);
                 msgp = (ccEvMsgData**)base->msg;
@@ -13155,7 +13155,7 @@ void ccMenuCtrl::RecorderMenu()
 
         ExtractListNames(this);
         if (firstTime) {
-            base = cmndTarget->base;
+            base = cmndTarget->GetBaseParam();
             if (base->msg) {
                 cmndTarget->EntryAffect(plw.pw, 14, 0, 0, 0);
                 msgp = (ccEvMsgData**)base->msg;
@@ -13227,7 +13227,7 @@ void ccMenuCtrl::FairyshopMenu()
 
         ExtractListNames(this);
         if (firstTime) {
-            base = cmndTarget->base;
+            base = cmndTarget->GetBaseParam();
             if (base->msg) {
                 cmndTarget->EntryAffect(plw.pw, 14, 0, 0, 0);
                 msgp = (ccEvMsgData**)base->msg;
@@ -13306,7 +13306,7 @@ void ccMenuCtrl::BreederMenu()
         ccKanjiStrcat(str, ccKanjiStrSeparate(breederMenuStr, 2), 16);
         menuKanji->Extract(str);
         if (firstTime) {
-            base = cmndTarget->base;
+            base = cmndTarget->GetBaseParam();
             if (base->msg) {
                 cmndTarget->EntryAffect(plw.pw, 14, 0, 0, 0);
                 msg = (ccEvMsgData**)base->msg;
@@ -15332,7 +15332,7 @@ void ccMenuCtrl::OtonainuMenu()
 
         ExtractListNames(this);
         if (firstTime) {
-            base = cmndTarget->base;
+            base = cmndTarget->GetBaseParam();
             if (base->msg) {
                 cmndTarget->EntryAffect(plw.pw, 14, 0, 0, 0);
                 msg = (ccEvMsgData*)base->msg;
@@ -15803,7 +15803,7 @@ void ccMenuCtrl::BreedingMenu()
             waitCount++;
             break;
         case 3:
-            base = pg->base;
+            base = pg->GetBaseParam();
             msg = (ccEvMsgData*)base->msg;
             msg += pg->msgNum;
             OpenEvMsg(msg, pg->base->name, ccCheckVoiceGrp(base->id), pg->msgNum);
@@ -16136,7 +16136,7 @@ void ccMenuCtrl::TalkMenu()
     switch (proccess) {
     case 0:
         if (ccCheckTarget(cmndTarget)) {
-            base = cmndTarget->base;
+            base = cmndTarget->GetBaseParam();
             if (base->msg) {
                 cmndTarget->EntryAffect(plw.pw, 15, 0, 0, 0);
                 msgp = (ccEvMsgData**)base->msg;

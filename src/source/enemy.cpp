@@ -492,7 +492,7 @@ unsigned char ccEnemy::affectEnemy()
         ccEntryFlyFontNew(2, afp, dpos, this, 1.0f, 1.0f);
         ccHitMarkDisp(this, GetAffectPerson());
         if (afp >= 0) {
-            afc = affectPerson;
+            afc = GetAffectPerson();
             if ((afc->base->type & 4) && !((ccSpcChar*)afc)->partyFlag) {
                 afp = 0;
             }

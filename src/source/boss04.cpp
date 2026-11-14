@@ -718,7 +718,7 @@ void ccBoss04::OnThinkPrediction()
             int i;
 
             for (i = 0; i < 3; i++) {
-                ccChar* ch = ccPartyManager.memberChar[i];
+                ccChar* ch = ccPartyManager.GetMemberChar(i);
 
                 if (ccCheckTarget(ch) && !ch->condition.dead) {
                     ccItemSkillCompel(this, ch, idTbl[m_predId], 0);
@@ -1004,7 +1004,7 @@ int ccBoss04::OnIceBreak()
             n = 8;
             life = 100;
             for (i = 0; i < 3; i++) {
-                ccChar* ch = ccPartyManager.memberChar[i];
+                ccChar* ch = ccPartyManager.GetMemberChar(i);
 
                 if (ccCheckTarget(ch) && !ch->condition.dead) {
                     sceVu0CopyVector(p, ch->pos);
@@ -1038,7 +1038,7 @@ int ccBoss04::OnIceBreak()
         if (!m_effMagic->m_bEnabled) {
             none = 1;
             for (int j = 0; j < 3; j++) {
-                ccChar* ch = ccPartyManager.memberChar[j];
+                ccChar* ch = ccPartyManager.GetMemberChar(j);
 
                 if (ccCheckTarget(ch)) {
                     sceVu0CopyVector(q, ch->pos);
