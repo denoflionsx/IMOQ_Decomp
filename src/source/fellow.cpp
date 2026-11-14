@@ -1273,6 +1273,7 @@ int ccFellow::UseSkill(int sid, ccChar* tp)
 // Normal attack, or an AI-chosen skill or item
 int ccFellow::Attack(ccChar* tp, int)
 {
+    int n;
     int a;
     int result;
     int itemUse;
@@ -1343,7 +1344,8 @@ int ccFellow::Attack(ccChar* tp, int)
             return 0;
         }
 
-        if (ai->UseItem(result, tp) == 1 && ai->firstTime) {
+        n = ai->UseItem(result, tp);
+        if (n == 1 && ai->firstTime) {
             ai->firstTime = 0;
         }
 
@@ -1374,9 +1376,7 @@ counted:
         ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, targetChar, ccGetItemParam(result)->skillID), targetChar);
     }
     else if (result != 1) {
-        ccChar* tg = targetChar;
-
-        ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, tg, result), tg);
+        ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, targetChar, result), targetChar);
     }
 
     return 1;

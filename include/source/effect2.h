@@ -117,6 +117,7 @@ public:
     }
     int Main();
     void NoteEventAffect(unsigned int);
+    void CheckNote(ccAnmNote* note);
     void ConditionModifySystem();
     void HealingSystem();
     void RecoverySystem();

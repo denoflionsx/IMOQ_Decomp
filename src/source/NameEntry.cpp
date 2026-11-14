@@ -2190,6 +2190,31 @@ void NameEntry_Control::PlayInfoMsg()
     }
 }
 
+inline void NameEntry_Control::SetReserveACT()
+{
+    switch (m_NowMode) {
+    case 0:
+        ReserveACT = 2;
+        break;
+    case 1:
+        ReserveACT = 4;
+        break;
+    case 2:
+        ReserveACT = 6;
+        break;
+    case 3:
+        ReserveACT = 8;
+        break;
+    case 4:
+        ReserveACT = 0xA;
+        break;
+    case 5:
+        break;
+    }
+
+    m_ALL_Lock = 1;
+}
+
 void NameEntry_Control::SetKana()
 {
     if (m_ALL_Lock != 0) {
@@ -2206,27 +2231,7 @@ void NameEntry_Control::SetKana()
 void NameEntry_Control::PlayKana()
 {
     if (m_NowMode != 1) {
-        switch (m_NowMode) {
-        case 0:
-            ReserveACT = 2;
-            break;
-        case 1:
-            ReserveACT = 4;
-            break;
-        case 2:
-            ReserveACT = 6;
-            break;
-        case 3:
-            ReserveACT = 8;
-            break;
-        case 4:
-            ReserveACT = 0xA;
-            break;
-        case 5:
-            break;
-        }
-
-        m_ALL_Lock = 1;
+        SetReserveACT();
     }
 }
 
@@ -2246,27 +2251,7 @@ void NameEntry_Control::SetHira()
 void NameEntry_Control::PlayHira()
 {
     if (m_NowMode != 0) {
-        switch (m_NowMode) {
-        case 0:
-            ReserveACT = 2;
-            break;
-        case 1:
-            ReserveACT = 4;
-            break;
-        case 2:
-            ReserveACT = 6;
-            break;
-        case 3:
-            ReserveACT = 8;
-            break;
-        case 4:
-            ReserveACT = 0xA;
-            break;
-        case 5:
-            break;
-        }
-
-        m_ALL_Lock = 1;
+        SetReserveACT();
     }
 }
 
@@ -2286,27 +2271,7 @@ void NameEntry_Control::SetEigo()
 void NameEntry_Control::PlayEigo()
 {
     if (m_NowMode != 2) {
-        switch (m_NowMode) {
-        case 0:
-            ReserveACT = 2;
-            break;
-        case 1:
-            ReserveACT = 4;
-            break;
-        case 2:
-            ReserveACT = 6;
-            break;
-        case 3:
-            ReserveACT = 8;
-            break;
-        case 4:
-            ReserveACT = 0xA;
-            break;
-        case 5:
-            break;
-        }
-
-        m_ALL_Lock = 1;
+        SetReserveACT();
     }
 }
 
@@ -2438,26 +2403,6 @@ void NameEntry_Control::SetKigou()
 void NameEntry_Control::PlayKigou()
 {
     if (m_NowMode != 3) {
-        switch (m_NowMode) {
-        case 0:
-            ReserveACT = 2;
-            break;
-        case 1:
-            ReserveACT = 4;
-            break;
-        case 2:
-            ReserveACT = 6;
-            break;
-        case 3:
-            ReserveACT = 8;
-            break;
-        case 4:
-            ReserveACT = 0xA;
-            break;
-        case 5:
-            break;
-        }
-
-        m_ALL_Lock = 1;
+        SetReserveACT();
     }
 }

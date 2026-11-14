@@ -792,27 +792,30 @@ static inline void SpcSeOn(ccChar* ch, unsigned int param)
     }
 }
 
-void ccSkillCheckNote(ccAnmNote* note)
+void ccSkill::CheckNote(ccAnmNote* note)
 {
-    ccSkill* sp;
     int atr;
 
-    sp = nowSkillPtr;
-    atr = ccGetSkillParam(sp->ID)->type & 0xFC;
+    atr = ccGetSkillParam(ID)->type & 0xFC;
     switch (note->event) {
     case 0x8002:
-        effPhysicalSkillHitShockWave(sp->tPos, atr);
+        effPhysicalSkillHitShockWave(tPos, atr);
         break;
     case 0x8003:
         break;
     case 0x8005:
-        sp->NoteEventAffect(note->param);
+        NoteEventAffect(note->param);
         break;
     case 1:
     case 2:
-        SpcSeOn(sp->creator, note->param);
+        SpcSeOn(creator, note->param);
         break;
     }
+}
+
+void ccSkillCheckNote(ccAnmNote* note)
+{
+    nowSkillPtr->CheckNote(note);
 }
 
 int ccSkillCheckTypeAttribute(int type)

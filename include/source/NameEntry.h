@@ -151,9 +151,10 @@ public:
     void PlayEigo();
     void SetKanji();
     void PlayKanji();
-    void SubSetKanji(int num);
+    void SubSetKanji(int mode);
     void SetKigou();
     void PlayKigou();
+    void SetReserveACT();
 }; /* size 0x268 */
 typedef char check_size_NameEntry_Control[sizeof(NameEntry_Control) == 0x268 ? 1 : -1];
 
