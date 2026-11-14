@@ -1793,10 +1793,22 @@ inline ccMmat::~ccMmat()
     }
 }
 
+inline void ccModel::SetBlendType(int type)
+{
+    *(ulong*)&alpha = alphaBlendTbl[type];
+    if (!type) {
+        SetRenderState(CCRS_ZWRITEENABLE, 1);
+        flag &= ~0x20;
+    }
+    else {
+        SetRenderState(CCRS_ZWRITEENABLE, 0);
+        flag |= 0x20;
+    }
+}
+
 void ccModel::Init(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
 {
     int i;
-    int blendType;
 
     index = chunk->index;
     vertexScale = chunk->vertexScale;
@@ -1812,17 +1824,7 @@ void ccModel::Init(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneO
     boneFlag = 0;
     flag = 0;
     test = 0x50000;
-    blendType = chunk->blendType;
-    *(ulong*)&alpha = alphaBlendTbl[blendType];
-    if (!blendType) {
-        SetRenderState(CCRS_ZWRITEENABLE, 1);
-        flag &= ~0x20;
-    }
-    else {
-        SetRenderState(CCRS_ZWRITEENABLE, 0);
-        flag |= 0x20;
-    }
-
+    SetBlendType(chunk->blendType);
     if (type & 6) {
         bbox = 0;
     }
@@ -2341,8 +2343,6 @@ void ccPart::Init(ccPartChunk* chunk)
 
 void ccEff::Init(ccEffChunk* chunk, int fogSw)
 {
-    ccTexChunk* t;
-
     index = chunk->index;
     pos[0] = 0.0f;
     pos[1] = 0.0f;
@@ -2362,15 +2362,7 @@ void ccEff::Init(ccEffChunk* chunk, int fogSw)
     y1 = chunk->y1;
     zoffs = chunk->zoffs;
     flag = chunk->flag;
-    tex.texChunk = t = (ccTexChunk*)chunk->texIndex->chunk;
-    if (t && t->clutIndex) {
-        tex.clutChunk = (ccClutChunk*)GetChunk(t->clutIndex);
-    }
-    else {
-        tex.clutChunk = 0;
-    }
-
-    tex.dupFlag = 0;
+    tex.Set((ccTexChunk*)chunk->texIndex->chunk);
     prim = ((fogSw & 0xFFFF) << 5) | 0x54;
     test = 0x50000;
     SetBlendType(chunk->flag & 7);

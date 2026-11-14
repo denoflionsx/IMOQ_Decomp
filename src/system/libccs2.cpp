@@ -4020,16 +4020,16 @@ void ccAnm::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
     }
 }
 
-static inline void SetModelBlendType(ccModel* model, int type)
+inline void ccModel::SetBlendType(int type)
 {
-    *reinterpret_cast<ulong*>(&model->alpha) = alphaBlendTbl[type];
-    if (type == 0) {
-        model->SetRenderState(CCRS_ZWRITEENABLE, 1);
-        model->flag &= ~0x20;
+    *(ulong*)&alpha = alphaBlendTbl[type];
+    if (!type) {
+        SetRenderState(CCRS_ZWRITEENABLE, 1);
+        flag &= ~0x20;
     }
     else {
-        model->SetRenderState(CCRS_ZWRITEENABLE, 0);
-        model->flag |= 0x20;
+        SetRenderState(CCRS_ZWRITEENABLE, 0);
+        flag |= 0x20;
     }
 }
 
@@ -4041,7 +4041,7 @@ void ccAnm::SetBlendType(unsigned char type)
         switch (anmIndex[i].ccstag) {
         case 0x100:
             if (((ccObj*)anmIndex[i].subst)->model) {
-                SetModelBlendType(((ccObj*)anmIndex[i].subst)->model, type);
+                ((ccObj*)anmIndex[i].subst)->model->SetBlendType(type);
             }
             break;
         case 0xE00:

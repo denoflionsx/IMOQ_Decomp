@@ -539,6 +539,7 @@ public:
     void SetUV(int u, int v, ccMaterialChunk* check, int mask);
     void SetUseMaterialTbl();
     void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
+    void SetBlendType(int type);
     void SetBoneObjTbl(ccCoord** boneObjTbl, unsigned int boneObjNum);
     int CheckBoundingBox(float lw[4][4]);
     void HitEnable(int type);
