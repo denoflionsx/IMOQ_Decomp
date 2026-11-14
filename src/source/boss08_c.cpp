@@ -2180,6 +2180,7 @@ void ccBoss08KillerEye::OnThinkNeutral()
     sceVu0FVECTOR rot;
     float dmin;
     float dmax;
+    ccBoss08_c* parent;
 
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
@@ -2211,7 +2212,8 @@ void ccBoss08KillerEye::OnThinkNeutral()
         }
     }
 
-    if (((ccBoss08_c*)master)->m_pauseSlaveFlag) {
+    parent = (ccBoss08_c*)master;
+    if (parent->m_pauseSlaveFlag) {
         return;
     }
 

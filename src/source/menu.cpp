@@ -9090,8 +9090,8 @@ void ccMenuCtrl::StreamMenu()
     int sfcol;
     int sfcnt;
     int bgcol;
-    ccStream* ccs;
     ccTscb* tsmStrm;
+    ccStream* ccs;
     ccTscb* tsmTarget;
 
     fn = -1;

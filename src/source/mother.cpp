@@ -434,9 +434,9 @@ static inline int PadConnected(ccPad* p)
 void ccThMother(void* data)
 {
     ccTscb* tsm;
+    ccTscb* evTscb;
     int fn;
     ccFont* fb;
-    ccTscb* evTscb;
 
     tsm = (ccTscb*)data;
     tsm->name = "MOTHER";

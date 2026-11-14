@@ -390,6 +390,7 @@ void ccStream::DecodeIndexSection()
     ccCpathIndex* l_cpathIndex;
     ccChunkIndex* l_chunkIndex;
     int i;
+    int n;
 
     l_cpathIndexNum = readBuff->ReadU32();
     l_chunkIndexNum = readBuff->ReadU32();
@@ -418,7 +419,8 @@ void ccStream::DecodeIndexSection()
         l_chunkIndex[i].anmIndex = 0;
         l_chunkIndex[i].ccstag = 0;
         readBuff->ReadStruct(l_chunkIndex[i].name, 30);
-        l_chunkIndex[i].path = l_cpathIndex[readBuff->ReadU16()].name;
+        n = readBuff->ReadU16();
+        l_chunkIndex[i].path = l_cpathIndex[n].name;
 
         // Zero-fills the whole 32-byte slot, past the 30-byte name
         for (j = 0; j < 32; j++) {

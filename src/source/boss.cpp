@@ -739,11 +739,12 @@ void ccBoss::ExecPattern(int pat, int p0, int p1, int p2)
 
 void ccBoss::ChangeNextPattern()
 {
-    int action;
     int* tbl;
+    int action;
 
     tbl = patTbl;
-    if (tbl[patIndex] == -1) {
+    action = tbl[patIndex];
+    if (action == -1) {
         patIndex = 0;
     }
 

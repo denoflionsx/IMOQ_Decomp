@@ -1633,11 +1633,12 @@ void CalcObjectVertexColor(float* amb, ccStream* ccs, ccObj* obj, ccDistantLight
 
 void WORLD::SetRainEffect()
 {
-    int j;
     int i;
+    int j;
 
     for (i = 0; i < 50; i++) {
-        switch (fieldrand(4000) / 1000) {
+        j = fieldrand(4000) / 1000;
+        switch (j) {
         case 0:
             if (worldman->GetWeather() == 2) {
                 rain[i].eff = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8rai1", 0), 1);

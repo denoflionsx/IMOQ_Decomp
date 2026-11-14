@@ -5351,7 +5351,7 @@ ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr)
             }
 
             if (atr == 0x20) {
-                tex = static_cast<ccEff*>(eff->effPtr);
+                tex = TexOf(eff);
                 tex->rotate = DEG2RAD((rand() >> 3) & 0xF800);
             }
 
@@ -6557,7 +6557,7 @@ void effSkillChargeObj(ccChar* tp, float r, int atr, int* sw, int wait)
         sceVu0AddVector(sp, sp, cp);
         sp[2] += 50.0f;
         if (atr & 0x20) {
-            tex = static_cast<ccEff*>(eff->effPtr);
+            tex = TexOf(eff);
             tex->rotate = DEG2RAD((rand() >> 3) & 0xF800);
         }
 

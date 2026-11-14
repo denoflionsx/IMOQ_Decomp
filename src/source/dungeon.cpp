@@ -7849,6 +7849,7 @@ void DUNGEON::MakeFloor()
     int k;
     int roomNum = 0;
     int result;
+    int d;
     int flag = 1;
 
     if (isEventArea) {
@@ -8015,7 +8016,8 @@ generated:
         while (flag) {
             for (i = 0; i < floorRoomNum; i++) {
                 result = foot[i]->CheckDirection(level, realmap);
-                if ((result == 1 || result == 2 || result == 4 || result == 8) && fieldrand(100) > 90) {
+                d = result;
+                if ((d == 1 || d == 2 || d == 4 || d == 8) && fieldrand(100) > 90) {
                     if (UpRoom[level] != i) {
                         DownRoom[level] = i;
                         flag = 0;

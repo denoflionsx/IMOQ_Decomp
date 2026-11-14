@@ -2514,7 +2514,8 @@ void ccBossEffMagicalBall::DrawPlasma()
     }
 
     Count++;
-    if (Count % 30 == 0) {
+    c = Count % 30;
+    if (c == 0) {
         CFLG = -CFLG;
     }
 

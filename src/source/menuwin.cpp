@@ -1327,9 +1327,11 @@ void ccNoiz::Draw()
         bsample->MakePacket(noizLayer);
     }
     else if (cntBsRem) {
-        int a = (cntBsRem * 80) / 6;
+        int col;
 
-        bsample->SetReflex(1.028f, 0.0f, (a << 24) | 0x808080);
+        col = (cntBsRem * 80) / 6;
+        col <<= 24;
+        bsample->SetReflex(1.028f, 0.0f, col | 0x808080);
         bsample->MakePacket(noizLayer);
         cntBsRem--;
     }
