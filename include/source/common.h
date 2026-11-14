@@ -271,6 +271,14 @@ public:
     {
         return SP;
     }
+    float GetTransparency()
+    {
+        return transparency;
+    }
+    float GetSetTransparency()
+    {
+        return setTransparency;
+    }
     void GetPos(float* p)
     {
         sceVu0CopyVector(p, pos);

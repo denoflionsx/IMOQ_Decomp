@@ -2094,7 +2094,7 @@ void ccBoss08Root::Think()
     case 14: {
         float t;
 
-        t = transparency;
+        t = GetTransparency();
         t -= 0.06666667f;
         if (t <= 0.0f) {
             t = 0.0f;

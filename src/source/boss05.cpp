@@ -2105,7 +2105,7 @@ void ccBoss05Brother::OnThinkTornade()
                 ccSeOnNote(0x39, 0x37);
             }
 
-            t = setTransparency;
+            t = GetSetTransparency();
             t -= 0.033333335f;
             if (t <= 0.0f) {
                 m_sendMsgFlag[5] = 1;
@@ -2130,7 +2130,7 @@ void ccBoss05Brother::OnThinkTornade()
                 ccSeOnNote(0x39, 0x37);
             }
 
-            t = setTransparency;
+            t = GetSetTransparency();
             t += 0.033333335f;
             if (t > 1.0f) {
                 t = 1.0f;

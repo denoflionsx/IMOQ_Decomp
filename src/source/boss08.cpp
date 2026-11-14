@@ -1596,7 +1596,7 @@ void ccBoss08Seed::OnThinkFly()
         }
     }
     else if (m_rangeOutFlag) {
-        t = transparency;
+        t = GetTransparency();
         t -= 0.06666667f;
         if (t <= 0.0f) {
             t = 0.0f;
@@ -1715,7 +1715,7 @@ void ccBoss08Seed::OnThinkDead()
         actProccess++;
         break;
     case 1:
-        t = transparency;
+        t = GetTransparency();
         t -= 0.033333335f;
         if (t < 0.0f) {
             t = 0.0f;

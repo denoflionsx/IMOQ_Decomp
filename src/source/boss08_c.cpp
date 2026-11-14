@@ -842,7 +842,7 @@ void ccBoss08_c::OnThinkTeraLaser()
     case 1: {
         float t;
 
-        t = transparency;
+        t = GetTransparency();
         t -= 0.033333335f;
         if (t <= 0.0f) {
             t = 0.0f;
@@ -940,7 +940,7 @@ void ccBoss08_c::OnThinkTeraLaser()
 
         eye = (ccBoss08Eye*)slaveCtrl[0];
         for (i = 0; i < 16; i++) {
-            t = eye->setTransparency;
+            t = eye->GetSetTransparency();
             t += 0.033333335f;
             if (!(t < 1.0f)) {
                 t = 1.0f;
@@ -1082,7 +1082,7 @@ void ccBoss08_c::OnThinkTeraLaser()
         int i;
         ccBoss08KillerEye* killer;
 
-        t = transparency;
+        t = GetTransparency();
         t += 0.033333335f;
         if (!(t < 1.0f)) {
             sceVu0FVECTOR cp;
