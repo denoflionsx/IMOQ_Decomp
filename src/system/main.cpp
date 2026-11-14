@@ -6,8 +6,7 @@
 #include "source/mother.h"
 #include "source/sndSYS.h"
 #include "system/cdvd.h"
-
-extern "C" void mwInit(void);
+#include "mwUtils_PS2.h"
 
 void ccPadThread(ccTscb* tscb);
 

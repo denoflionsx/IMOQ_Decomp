@@ -20,6 +20,7 @@ void sceVu0Normalize(float v0[4], float v1[4]);
 void sceVu0FTOI0Vector(int v0[4], float v1[4]);
 void sceVu0FTOI4Vector(int v0[4], float v1[4]);
 void sceVu0ITOF0Vector(float v0[4], int v1[4]);
+void sceVu0ITOF4Vector(float v0[4], int v1[4]);
 void sceVu0RotMatrixX(float m0[4][4], float m1[4][4], float rx);
 void sceVu0RotMatrixY(float m0[4][4], float m1[4][4], float ry);
 void sceVu0RotMatrixZ(float m0[4][4], float m1[4][4], float rz);
@@ -36,6 +37,7 @@ void sceVu0ApplyMatrix(float v0[4], float m0[4][4], float v1[4]);
 void sceVu0RotTransPers(int v0[4], float m0[4][4], float v1[4], int mode);
 void sceVu0NormalLightMatrix(float m[4][4], float l0[4], float l1[4], float l2[4]);
 void sceVu0LightColorMatrix(float m[4][4], float c0[4], float c1[4], float c2[4], float a[4]);
+void sceVu0CameraMatrix(float m[4][4], float p[4], float zd[4], float yd[4]);
 #ifdef __cplusplus
 }
 #endif

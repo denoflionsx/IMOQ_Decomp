@@ -27,8 +27,6 @@ extern const ulong alphaBlendTbl[];
 
 #pragma optimization_level 4
 
-extern "C" void sceVu0CameraMatrix(sceVu0FMATRIX m, sceVu0FVECTOR p, sceVu0FVECTOR zd, sceVu0FVECTOR yd);
-
 class ccModelHitChunk : public ccChunkBasis {
 public:
     /* 0x08 */ ccModelHitChunk* next;

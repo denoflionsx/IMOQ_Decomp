@@ -28,8 +28,6 @@
 #include "system/sysblt.h"
 #include "source/vector.h"
 
-extern "C" double fmod(double x, double y);
-
 class FIELDMAPICON {
 public:
     /* 0x00 */ int x;

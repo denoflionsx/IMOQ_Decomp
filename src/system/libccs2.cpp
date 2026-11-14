@@ -230,14 +230,11 @@ inline ulong FogPrim(ulong prim, ulong sw)
     return (prim & ~0x20) | ((sw & 0xFFFF) << 5);
 }
 
-extern "C" void sceVu0ITOF4Vector(float*, int*);
 // VU1 skinned-model entry points (absolute addresses)
 extern unsigned int mc03b_DrawModel0[];
 extern unsigned int mc03b_DrawModel1[];
 extern unsigned int mc03m_DrawModel0[];
 extern unsigned int mc03m_DrawModel1[];
-
-extern "C" void sceVu0MulVector(float v0[4], float v1[4], float v2[4]);
 
 void ccAnmCtrlFVec3_Set(float*, char*&, unsigned int, unsigned int);
 void ccAnmCtrlFVec3_Set(float (*)[4], char*&, unsigned int, unsigned int);
