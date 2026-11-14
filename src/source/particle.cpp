@@ -442,13 +442,11 @@ void ccParticleHitMark(float* pos)
     ccParticleCtrlAddGenerator(gp);
 }
 
-void ccParticleHeal(ccChar* cp, int)
+void ccParticleHeal(ccChar* target, int)
 {
     ccParticleGenerator* gp = new ccParticleGenerator(&particleGeneratorTbl[2], 0, 0, 0, 0);
-    float* p = cp->pos;
 
-    gp->syncPosType = 0;
-    gp->syncPos = p;
+    gp->SyncPos(PosOf(target));
     ccParticleCtrlAddGenerator(gp);
 }
 

@@ -6,6 +6,9 @@
 #include "system/libhit.h"
 #include "system/system.h"
 
+// Expands setNearest inside _ccHitCheckQM
+#pragma inline_depth(4)
+
 class HIT_LINE {
 public:
     /* 0x00 */ unsigned int mask;
@@ -860,6 +863,25 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
     return -1.0f;
 }
 
+static inline float _ccHitCheckQM(float* cp, float radius, unsigned int mask, int maskType)
+{
+    ccModelHit* mhit;
+
+    hitResultNum = 0;
+    for (mhit = ccModelHitTop; mhit; mhit = mhit->next) {
+        prepareHitSphere(&hitSphere, cp, radius, mask, mhit);
+        collisionQM(&hitSphere, mhit, maskType);
+    }
+
+    if (hitResultNum) {
+        setNearest();
+        sceVu0CopyVector(cp, hitResultNearest.cp);
+        return hitResultNearest.dist;
+    }
+
+    return -1.0f;
+}
+
 void makeNormal(float* v1, float* v2, float* v3, float* nv)
 {
     sceVu0FVECTOR a;
@@ -956,32 +978,18 @@ int ccHitResultGrouping()
     return result;
 }
 
-float ccModelHitCheckQ(float* offset, float* pos, float radius, unsigned int mask, int f)
+float ccModelHitCheckQ(float* offset, float* pos, float radius, unsigned int mask, int maskType)
 {
     SP* sp;
     int i;
     int j;
     int hitNum;
     float d;
-    ccModelHit* mhit;
 
     sp = (SP*)ccSpadAlloc(0x10);
     sceVu0CopyVector(sp->rv, pos);
     sp->rv[3] = 1.0f;
-    hitResultNum = 0;
-    for (mhit = ccModelHitTop; mhit; mhit = mhit->next) {
-        prepareHitSphere(&hitSphere, sp->rv, radius, mask, mhit);
-        collisionQM(&hitSphere, mhit, f);
-    }
-
-    if (hitResultNum) {
-        setNearest();
-        sceVu0CopyVector(sp->rv, hitResultNearest.cp);
-        d = hitResultNearest.dist;
-    }
-    else {
-        d = -1.0f;
-    }
+    d = _ccHitCheckQM(sp->rv, radius, mask, maskType);
 
     if (-1.0f != d) {
         ccHitResultGrouping();
@@ -1002,32 +1010,18 @@ float ccModelHitCheckQ(float* offset, float* pos, float radius, unsigned int mas
     return d;
 }
 
-float ccModelHitCheckQZ(float* offset, float* pos, float radius, unsigned int mask, int f)
+float ccModelHitCheckQZ(float* offset, float* pos, float radius, unsigned int mask, int maskType)
 {
     SP* sp;
     int i;
     int j;
     int hitNum;
     float d;
-    ccModelHit* mhit;
 
     sp = (SP*)ccSpadAlloc(0x10);
     sceVu0CopyVector(sp->rv, pos);
     sp->rv[3] = 1.0f;
-    hitResultNum = 0;
-    for (mhit = ccModelHitTop; mhit; mhit = mhit->next) {
-        prepareHitSphere(&hitSphere, sp->rv, radius, mask, mhit);
-        collisionQM(&hitSphere, mhit, f);
-    }
-
-    if (hitResultNum) {
-        setNearest();
-        sceVu0CopyVector(sp->rv, hitResultNearest.cp);
-        d = hitResultNearest.dist;
-    }
-    else {
-        d = -1.0f;
-    }
+    d = _ccHitCheckQM(sp->rv, radius, mask, maskType);
 
     if (-1.0f != d) {
         ccHitResultGrouping();

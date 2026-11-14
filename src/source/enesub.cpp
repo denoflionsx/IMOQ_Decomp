@@ -269,22 +269,23 @@ unsigned int ccFractionalRgba(unsigned int c0, unsigned int c1, float per)
     return ret;
 }
 
-// Scales saturation by (1.4 - rate); returns RGBA
-unsigned int ccFractionalHsv(unsigned int hsv, float rate, float alpha)
+// Scales saturation by (1.4 - per0); returns RGBA
+unsigned int ccFractionalHsv(unsigned int c0, float per0, float per1)
 {
     int h;
     int s;
     int v;
     int a;
     float af;
+    unsigned int hsv;
     unsigned int col;
 
-    v = hsv & 0xFF;
-    s = (hsv >> 8) & 0xFF;
-    h = (hsv >> 16) & 0xFF;
-    a = (hsv >> 24) & 0xFF;
+    v = c0 & 0xFF;
+    s = (c0 >> 8) & 0xFF;
+    h = (c0 >> 16) & 0xFF;
+    a = (c0 >> 24) & 0xFF;
     af = s;
-    af *= 1.4f - rate;
+    af *= 1.4f - per0;
     s = af;
     if (s < 0) {
         s = 0;
@@ -295,7 +296,7 @@ unsigned int ccFractionalHsv(unsigned int hsv, float rate, float alpha)
     }
 
     af = a;
-    af *= alpha;
+    af *= per1;
     a = af;
     if (a < 0) {
         a = 0;
@@ -305,7 +306,8 @@ unsigned int ccFractionalHsv(unsigned int hsv, float rate, float alpha)
         a = 255;
     }
 
-    col = hsv2rgb((h << 16) | (s << 8) | v);
+    hsv = (h << 16) | (s << 8) | v;
+    col = hsv2rgb(hsv);
     return (a << 24) | col;
 }
 
@@ -1964,21 +1966,27 @@ void ccEnemyWeapon::initCell(ccEnemyCell* lc)
     lc->pre = lc->next = 0;
 }
 
-void ccEnemyWeapon::initCellColorHSV(ccEnemyCell* c)
+void ccEnemyWeapon::initCellColorHSV(ccEnemyCell* lc)
 {
     ccPrimVert* lv;
     unsigned int hsv;
     int i;
+    float per0;
+    float per1;
+    float rate;
 
     hsv = attrHsvTable[attr] | 0x80000000;
     for (i = 0; i < edgeNum; i++) {
-        lv = &c->vert[i];
+        lv = &lc->vert[i];
         lv->calcFlag = 0;
         if (type & 1) {
             lv->color = attrRgbTable[attr];
         }
         else if (type & 2) {
-            lv->color = ccFractionalHsv(hsv, edgeRate[i], 0.7f * edgeRate[i]);
+            rate = edgeRate[i];
+            per0 = rate;
+            per1 = 0.7f * rate;
+            lv->color = ccFractionalHsv(hsv, per0, per1);
         }
     }
 }

@@ -57,7 +57,7 @@ extern HIT_RESULT hitResultNearest;
 void initHitCheck1();
 float ccHitCheckLM2(float* sp, float* ep, unsigned int mask);
 float ccHitCheckLM(float* sp, float* ep, unsigned int mask);
-float ccModelHitCheckQZ(float* mp, float* pos, float r, unsigned int mask, int f);
+float ccModelHitCheckQZ(float* offset, float* pos, float radius, unsigned int mask, int maskType);
 
 class ccAnmClumpList {
 public:
@@ -109,6 +109,6 @@ extern unsigned int hitResultCharType;
 
 float _ccHitCheckLM(float* sp, float* ep, unsigned int mask, int maskType);
 int ccHitResultGrouping();
-float ccModelHitCheckQ(float* offset, float* pos, float radius, unsigned int mask, int f);
+float ccModelHitCheckQ(float* offset, float* pos, float radius, unsigned int mask, int maskType);
 
 #endif

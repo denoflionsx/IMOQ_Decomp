@@ -949,7 +949,8 @@ The view destructor is parsed later, at `-O4`, and has different loop alignment.
 `-inline auto` does not inline a call inside an auto-inlined body. Like sprite,
 menuwin sets `#pragma inline_depth(4)`: `ccFacePanel`'s constructor expands
 `ccMenuWindow`'s constructor together with its `InitCursol(0)` call, which the
-out-of-line constructor still calls.
+out-of-line constructor still calls. Libhit sets it so that `_ccHitCheckQM`, inlined into
+`ccModelHitCheckQ` and `ccModelHitCheckQZ`, expands `setNearest`; depth 2 is not enough.
 
 Strdemo's inferred `inline_depth(4)` similarly expands its scene effect-controller
 constructor and nested noise, sampling, shade, and skill-name updates. Without
@@ -1538,6 +1539,11 @@ records: a member recorded as returning `unsigned char` was declared `int` in so
 callers to avoid a mask, and with the real type `!f()` needs none while `f() == 0` gets
 one. Retail loading a call's argument before its receiver pointer means the call sat in
 an inline function that took the argument as a parameter.
+
+Retail's line table gives the source line of every instruction. When one line covers a
+loop, an auto-inlined callee and an assignment (`ccModelHitCheckQ`), it was one statement
+that called an inline function, whose locals get no records. Two field copies on one line
+were one structure assignment (`m_tempCur = m_CurPos` in `SubSetKanji`).
 
 A hole in a recorded layout is alignment, not a member: `ccChunkName` (`char[30]`,
 aligned 8) puts `ccEntry::clut` at 0x20, `ccEntry` at 0x28 in the gimmick and NPC tables,

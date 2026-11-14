@@ -1458,7 +1458,7 @@ void ccOmniLight::Init(ccLightChunk* c)
     farDownStart = 0.0f;
 }
 
-int ccOmniLight::CheckRange(ccLightSetInfo* info, float* pos)
+int ccOmniLight::CheckRange(ccLightSetInfo* setInfo, float* checkPos)
 {
     class S {
     public:
@@ -1466,8 +1466,8 @@ int ccOmniLight::CheckRange(ccLightSetInfo* info, float* pos)
         /* 0x10 */ sceVu0FVECTOR sq;
     };
     S* s;
+    float v;
     float r;
-    float in;
 
     if (intensity <= 0.0078125f) {
         return 0;
@@ -1486,7 +1486,7 @@ int ccOmniLight::CheckRange(ccLightSetInfo* info, float* pos)
         }
     }
 
-    sceVu0SubVector(s->v, pos, lwMatrix[3]);
+    sceVu0SubVector(s->v, checkPos, lwMatrix[3]);
     sceVu0MulVector(s->sq, s->v, s->v);
     r = s->sq[0] + s->sq[1] + s->sq[2];
     if (farDownEnd != 0.0f) {
@@ -1496,21 +1496,21 @@ int ccOmniLight::CheckRange(ccLightSetInfo* info, float* pos)
 
         r = sqrtf(r);
         if (r > farDownStart) {
-            in = intensity * (farDownEnd - r) / (farDownEnd - farDownStart);
-            if (in <= 0.0078125f) {
+            v = intensity * (farDownEnd - r) / (farDownEnd - farDownStart);
+            if (v <= 0.0078125f) {
                 goto out;
             }
         }
         else {
-            in = intensity;
+            v = intensity;
         }
     }
     else {
-        in = intensity;
+        v = intensity;
     }
 
-    sceVu0Normalize(info->normal, s->v);
-    sceVu0ScaleVector(info->color, color, in);
+    sceVu0Normalize(setInfo->normal, s->v);
+    sceVu0ScaleVector(setInfo->color, color, v);
     ccSys->spadAdrs = (upointer)s;
     return 1;
 out:

@@ -223,9 +223,9 @@ int ccCheckItemUseful(int ca, int id);
 int ccCheckSkillUseful(int id);
 char* ccGetItemName(ccItemList* il);
 void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn);
-static void ccThEquipMenu(ccTscb* tsm);
+static void ccThEquipMenu(ccTscb* tscb);
 static void ccThPartyAdd(ccTscb* tsm);
-static void ccEquipChangeMenuSub(int n, ccCondition* con, ccCharParamElement* elm, short* skl, int ca, int id);
+static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElement* real, short* sklist, int ca, int sid);
 static void ccThStrParty(ccTscb* tscb);
 static void ccThGtHackMenu(ccTscb* tsm);
 static inline void SetSpeedValue(ccChar* c, float v)
@@ -10505,41 +10505,32 @@ void ccMenuCtrl::EquipmentMenuDisp()
     menuWindow->DispButton(12);
 }
 
-static void ccThEquipMenu(ccTscb* tsm)
+static void ccThEquipMenu(ccTscb* tscb)
 {
-    int ne;
-    int en;
-    int ca;
-
-    tsm->mask |= 2;
-    tsm->name = "EQUIP CHANGE";
-    ne = tsm->param[3];
-    en = tsm->param[2];
-    ca = tsm->param[1];
-    ccSpcManager.ChangeEquip(ca, en, ne);
-    tsm->param[0] = 0;
+    tscb->mask |= 2;
+    tscb->name = "EQUIP CHANGE";
+    ccSpcManager.ChangeEquip(tscb->GetParamValue(1), tscb->GetParamValue(2), tscb->GetParamValue(3));
+    tscb->param[0] = 0;
     for (;;) {
-        tsm->Breath(1);
+        tscb->Breath(1);
     }
 }
 // Equip preview; skl gets (skill, colour) pairs: kept, lost, gained
-static void ccEquipChangeMenuSub(int n, ccCondition* con, ccCharParamElement* elm, short* skl, int ca, int id)
+static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElement* real, short* sklist, int ca, int sid)
 {
-    ccSpcParam* b = SpcOf(saveData, n);
+    ccSpcParam* b = SpcOf(saveData, spcNum);
     ccEquipment eq = b->equipment;
-    short* sl = SkillListOf(saveData, n);
+    short* sl = SkillListOf(saveData, spcNum);
     short sln[20];
     int i;
     int sn;
-    ccEquipmentParam* eqp;
-    ccCharParamElement tune;
 
     for (i = 0; i < 20; i++) {
         sln[i] = sl[i];
-        skl[i * 2] = -1;
+        sklist[i * 2] = -1;
     }
 
-    ccChangeEquipment(&eq, sln, ca, id, b);
+    ccChangeEquipment(&eq, sln, ca, sid, b);
     sn = 0;
     {
         int i;
@@ -10547,11 +10538,11 @@ static void ccEquipChangeMenuSub(int n, ccCondition* con, ccCharParamElement* el
 
         for (i = 0; i < 20; i++) {
             if (sl[i] > 0) {
-                skl[sn * 2] = sl[i];
-                skl[sn * 2 + 1] = 23;
+                sklist[sn * 2] = sl[i];
+                sklist[sn * 2 + 1] = 23;
                 for (j = 0; j < 20; j++) {
                     if (sl[i] == sln[j]) {
-                        skl[sn * 2 + 1] = 7;
+                        sklist[sn * 2 + 1] = 7;
                         break;
                     }
                 }
@@ -10580,8 +10571,8 @@ static void ccEquipChangeMenuSub(int n, ccCondition* con, ccCharParamElement* el
                 }
 
                 if (!df) {
-                    skl[sn * 2] = sln[i];
-                    skl[sn * 2 + 1] = 20;
+                    sklist[sn * 2] = sln[i];
+                    sklist[sn * 2 + 1] = 20;
                     sn++;
                     if (sn >= 20) {
                         break;
@@ -10596,6 +10587,10 @@ static void ccEquipChangeMenuSub(int n, ccCondition* con, ccCharParamElement* el
     con->critical = 0;
     con->dying = 0;
     con->invincible = 0;
+
+    ccEquipmentParam* eqp;
+    ccCharParamElement tune;
+
     eqp = ccGetEquipHeadParam(eq.head);
     ccSetBeffToCondition(con, &eqp->beff);
     eqp = ccGetEquipBodyParam(eq.body);
@@ -10626,7 +10621,7 @@ static void ccEquipChangeMenuSub(int n, ccCondition* con, ccCharParamElement* el
     }
 
     ccSetBeffToCondition(con, &eqp->beff);
-    *elm = b->elm;
+    *real = b->elm;
     eqp = ccGetEquipHeadParam(eq.head);
     tune = eqp->elm;
     eqp = ccGetEquipBodyParam(eq.body);
@@ -10657,8 +10652,8 @@ static void ccEquipChangeMenuSub(int n, ccCondition* con, ccCharParamElement* el
     }
 
     ccAddParamElement(&tune, &eqp->elm, 999, -999);
-    ccAddParamElement(elm, &tune, 999, -999);
-    ccAddParamElement(elm, &b->temp, 999, -999);
+    ccAddParamElement(real, &tune, 999, -999);
+    ccAddParamElement(real, &b->temp, 999, -999);
 }
 // Equipment detail page
 void ccMenuCtrl::EquipStatusMenu()

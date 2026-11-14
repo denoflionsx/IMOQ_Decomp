@@ -2369,9 +2369,11 @@ void NameEntry_Control::PlayKanji()
     }
 }
 
-void NameEntry_Control::SubSetKanji(int num)
+void NameEntry_Control::SubSetKanji(int mode)
 {
-    switch (num) {
+    int num;
+
+    switch (mode) {
     case 0:
         m_ExKanjiLock = 0;
         m_KanjiFlg = 1;
@@ -2380,9 +2382,9 @@ void NameEntry_Control::SubSetKanji(int num)
         m_Max.Y = m_MaxLine - 1;
         m_Min.X = 0;
         m_Min.Y = 1;
-        m_tempCur.X = m_CurPos.X;
-        m_tempCur.Y = m_CurPos.Y;
-        m_CurPos.Y = m_KanjiCordNum[(m_CurPos.X % 5) + m_CurPos.Y * 5 + (m_CurPos.X / 5) * 25];
+        m_tempCur = m_CurPos;
+        num = (m_CurPos.X % 5) + m_CurPos.Y * 5 + (m_CurPos.X / 5) * 25;
+        m_CurPos.Y = m_KanjiCordNum[num];
         m_CurPos.X = 0;
         if (m_CurPos.Y == 0) {
             m_dat->Wid = 38;
@@ -2406,8 +2408,7 @@ void NameEntry_Control::SubSetKanji(int num)
         return;
     case 1:
         m_KanjiFlg = 0;
-        m_CurPos.X = m_tempCur.X;
-        m_CurPos.Y = m_tempCur.Y;
+        m_CurPos = m_tempCur;
         m_KanjiAct = 0;
         m_Max.X = 9;
         m_Max.Y = 4;

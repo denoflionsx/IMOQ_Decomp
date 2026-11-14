@@ -1248,9 +1248,11 @@ void ccFellow::CheckNote(ccAnmNote* note)
     }
 }
 
-void fellowsAffectFunc(ccChar* ch)
+void fellowsAffectFunc(ccChar* p)
 {
-    ((ccFellow*)ch)->Influence();
+    ccFellow* fw = (ccFellow*)p;
+
+    fw->Influence();
 }
 
 void ccFellowCheckNote(ccAnmNote* note)
