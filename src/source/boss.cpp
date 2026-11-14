@@ -21,6 +21,7 @@
 #include "source/skill.h"
 #include "source/sndlib.h"
 #include "source/world_man.h"
+#include "source/BossSkilltbl.h"
 #include "system/fade.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
@@ -33,15 +34,11 @@
 #include "source/boss02.h"
 #include "source/bosseff.h"
 
-// Declaring it in the header shifts other files' float order
-
 class ccDamUprStr;
 
 class ccBossEffCinemaFade;
 
 #include "source/skillparam.h"
-
-extern ccSkillParam BossSkillTbl[];
 
 void ccThBoss01(ccTscb* tscb);
 void ccThBoss03(ccTscb* tscb);

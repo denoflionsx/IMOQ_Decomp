@@ -1,7 +1,10 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\menu.cpp"
 #include "include_asm.h"
 #include "source/evmng.h"
+#include "source/itemlist.h"
+#include "source/shoplist.h"
 #include "source/skill.h"
+#include "source/trapitemlist.h"
 #include "source/useitem.h"
 
 #include "libvu0.h"
@@ -107,16 +110,6 @@ public:
     int Select();
 }; /* size 0xA0 */
 typedef char check_size_ccHackMenu[sizeof(ccHackMenu) == 0xa0 ? 1 : -1];
-
-extern int* idolSubItemList[];
-extern int* idolItemList[];
-extern int* areaItemList[];
-extern int* SukaItemBoxList[];
-extern int* DangerItemBoxList[];
-extern int* ItemBoxList[];
-extern int* equipShopItemList[];
-extern int* magicShopItemList[];
-extern int* itemShopItemList[];
 
 static void ccThEquipMenu(ccTscb* tscb);
 static void ccThPartyAdd(ccTscb* tsm);

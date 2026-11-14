@@ -6,6 +6,8 @@
 #include "source/gamectrl.h"
 #include "source/mother.h"
 #include "source/sndlib.h"
+#include "source/charitem.h"
+#include "source/chartbl.h"
 #include "system/system.h"
 #include "string.h"
 #include "stdlib.h"
@@ -22,12 +24,7 @@
 #include "source/menumsg.h"
 #include "source/msgtbl.h"
 
-extern ccSpcParamData charTbl[];
 class ccEvMsgData;
-
-extern ccItemList playerDefaultItemList[24];
-extern ccItemList playerDefaultImportantItemList[24];
-extern ccItemList spcDefaultItemList[18][10];
 
 short f_limitTbl[20] = {
     5, 15, 26, 38, 51, 11, 21, 36, 52, 69, 9, 19, 30, 42, 55, 15, 25, 40, 56, 73,

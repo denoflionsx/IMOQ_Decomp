@@ -15,6 +15,7 @@
 #include "source/player.h"
 #include "source/sndlib.h"
 #include "source/world_man.h"
+#include "source/enelist.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/syslayer.h"
@@ -53,8 +54,6 @@ public:
     /* 0x2C */ ccEntryObj* npcHead;
     /* 0x30 */ ccEntryObj* npcFoot;
 }; /* size 0x34 */
-
-extern ccEnemyList ccEnemyListInfo[5][7];
 
 int ccCheckActiveEnemy()
 {

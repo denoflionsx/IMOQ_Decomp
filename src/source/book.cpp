@@ -9,6 +9,7 @@
 #include "source/mother.h"
 #include "source/sdmng.h"
 #include "source/skillparam.h"
+#include "source/skilltbl.h"
 #include "source/sndlib.h"
 #include "source/spcchar.h"
 #include "source/stream.h"
@@ -23,8 +24,6 @@
 #include "stdio.h"
 #include "string.h"
 #include "system/font.h"
-
-extern ccSkillParam skillTbl[];
 
 // Window width and left edge, in pixels
 #define BOOK_WIN_W(type) ((BookOfs[(type) * 3 + 1] + 2) * 14)

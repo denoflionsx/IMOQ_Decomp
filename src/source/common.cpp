@@ -18,6 +18,10 @@
 #include "source/world_man.h"
 #include "source/camera.h"
 #include "source/menu.h"
+#include "source/bosstbl.h"
+#include "source/equiptbl.h"
+#include "source/itemtbl.h"
+#include "source/skilltbl.h"
 #include "system/libccs2.h"
 #include "system/libcc3d.h"
 #include "system/system.h"
@@ -48,25 +52,6 @@ int drainItemRate[11][3];
 class ccEffect;
 
 class ccParticleGenerator;
-
-extern ccItemParam itemTblR[];
-extern ccItemParam itemTblD[];
-extern ccItemParam itemTblU[];
-extern ccItemParam itemTblX[];
-extern ccItemParam itemTblT[];
-extern ccItemParam itemTblE[];
-extern ccSkillParam skillTbl[];
-extern ccBossParamData bossTbl[];
-extern ccEquipmentParam equipmentHeadTbl[];
-extern ccEquipmentParam equipmentBodyTbl[];
-extern ccEquipmentParam equipmentArmTbl[];
-extern ccEquipmentParam equipmentLegTbl[];
-extern ccEquipmentParam equipmentWeapon1Tbl[];
-extern ccEquipmentParam equipmentWeapon2Tbl[];
-extern ccEquipmentParam equipmentWeapon3Tbl[];
-extern ccEquipmentParam equipmentWeapon4Tbl[];
-extern ccEquipmentParam equipmentWeapon5Tbl[];
-extern ccEquipmentParam equipmentWeapon6Tbl[];
 
 ccChar::ccChar()
 {

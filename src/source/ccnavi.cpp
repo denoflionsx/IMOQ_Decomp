@@ -7,6 +7,7 @@
 #include "string.h"
 #include "source/ccnavi.h"
 #include "source/mother.h"
+#include "source/navitbl.h"
 #include "source/roottown.h"
 #include "source/vector.h"
 #include "source/world_man.h"
@@ -23,10 +24,6 @@ public:
     /* 0x04 */ float dist;
 }; /* size 0x8 */
 typedef char check_size_list[sizeof(list) == 0x8 ? 1 : -1];
-
-extern signed short naviMarkTable[];
-extern ccLandmark* naviMapTownTable[];
-extern unsigned char** naviMainLinesOfTownTable[];
 
 unsigned char buf[65536];
 signed short buf2[65536];

@@ -22,6 +22,7 @@
 #include "source/skillparam.h"
 #include "source/sndlib.h"
 #include "source/world_man.h"
+#include "source/efftblB.h"
 #include "system/fade.h"
 #include "system/font.h"
 #include "system/libcc3d.h"
@@ -34,15 +35,12 @@
 #include "source/bosseff.h"
 #include "source/enesub.h"
 
-extern ccParticleGeneratorParam g_leafDeadGen[];
-
 class ccBufferSampling;
 class ccLayer;
 
 class ccSubstSearchTbl;
 
 class ccDamUprStr;
-extern ccChar* cmndPcRoot; // gamectrl.cpp
 
 inline void SetTexMod(ccParticleGenerator* gp, signed short m)
 {

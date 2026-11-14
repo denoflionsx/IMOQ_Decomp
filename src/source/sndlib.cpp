@@ -1,6 +1,11 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\sndlib.cpp"
 // Inlined ccSqPlay must also expand ccPortVolSet
 #pragma inline_depth(4)
+#include "source/evWav1.h"
+#include "source/evWav2.h"
+#include "source/evWav3.h"
+#include "source/evWav4.h"
+#include "source/setbl.h"
 #include "source/sndlib.h"
 #include "source/sndSYS.h"
 #include "libsdr.h"
@@ -27,26 +32,9 @@
 #include "source/town01.h"
 #include "source/voicetbl.h"
 
-extern SE_NT* spcSeTbl[];
-extern SE_NT* enemySeTbl[];
-extern SE_NT inuSeData[];
 static int looptest;
 // Unused; retail's link dropped it
 static char wordsname[2][64];
-
-extern VOICE_DATA* evVoiceDataVol1M[];
-extern VOICE_DATA* evVoiceDataVol1ME[];
-extern VOICE_DATA* evVoiceDataVol1S[];
-extern VOICE_DATA* evVoiceDataVol1SE[];
-extern VOICE_DATA* evVoiceDataVol2M[];
-extern VOICE_DATA* evVoiceDataVol2S[];
-extern VOICE_DATA* evVoiceDataVol2P[];
-extern VOICE_DATA* evVoiceDataVol3M[];
-extern VOICE_DATA* evVoiceDataVol3S[];
-extern VOICE_DATA* evVoiceDataVol3P[];
-extern VOICE_DATA* evVoiceDataVol4M[];
-extern VOICE_DATA* evVoiceDataVol4S[];
-extern VOICE_DATA* evVoiceDataVol4P[];
 
 static int seHitAttr(int hitAttr);
 static void ccSndStreamBGM(int param);

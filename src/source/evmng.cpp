@@ -7,6 +7,7 @@
 #include "source/menuwin.h"
 #include "source/pgbreed.h"
 #include "source/strdemo.h"
+#include "source/strmsg.h"
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -528,9 +529,6 @@ extern ccEvTbl* eventTbl[10];
 
 extern ccEvMsgData** evMsgTbl[10];
 extern ccEvMsgData** evMsgTblp[10];
-
-extern ccEvMsgData* evStrMsgTbl[];
-extern ccEvMsgData* evStrMsgTblp[];
 
 void ccThStaffRoll(void*);
 static void ccThCameraExecute(ccTscb* tscb);
