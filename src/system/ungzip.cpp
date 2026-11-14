@@ -11,7 +11,6 @@
 
 typedef ccUngzip::huft huft;
 
-
 #define GZIP_MAGIC "\037\213"
 #define OLD_GZIP_MAGIC "\037\236"
 #define DEFLATED 8

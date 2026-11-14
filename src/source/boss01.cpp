@@ -51,7 +51,6 @@ public:
 }; /* size 0x40 */
 typedef char check_size_RANDDRIVEINFO[sizeof(RANDDRIVEINFO) == 0x40 ? 1 : -1];
 
-
 class ccBoss01 : public ccBoss {
 public:
     /* 0x29350 */ ccClump* m_clumpx;

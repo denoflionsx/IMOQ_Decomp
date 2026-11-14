@@ -78,7 +78,6 @@ public:
 }; /* size 0x270 */
 typedef char check_size_ccGimEtc[sizeof(ccGimEtc) == 0x270 ? 1 : -1];
 
-
 static void ccDestGimEtc(ccEntryObj* obj);
 
 ccGimRadiator::ccGimRadiator(ccPrimRadInfo* i, ccChar* u)
