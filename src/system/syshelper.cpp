@@ -8,8 +8,6 @@ float clipy = 240.0f;
 // Unused; retail's link dropped it
 float SinCosTbl[1025];
 
-#pragma auto_inline on
-
 // Compares 30 of 32 bytes; ignores the last two
 int ccCmpChunkName(const char* name1, const char* name2)
 {

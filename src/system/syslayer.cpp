@@ -315,7 +315,6 @@ void ccRasterNoize::SetNoize(int max)
     }
 }
 
-#pragma inline_depth(3)
 void ccRasterNoize::MakePacket()
 {
     struct packet_line0 {
@@ -408,7 +407,6 @@ void ccRasterNoize::MakePacket()
         ccMakePacketDrawBuffTrans(tbp0, 8, tpsm, 512, 32, wpos, layer);
     }
 }
-#pragma inline_depth(smart)
 
 ccBufferReverce::ccBufferReverce()
 {
@@ -928,7 +926,6 @@ void ccDLSort::Add(float z, _sceDmaTag* headTag, _sceDmaTag* tailTag)
     }
 }
 
-#pragma global_optimizer off
 void ccLayer::Init(short pri, ccView* view)
 {
     if (view) {
@@ -946,7 +943,6 @@ void ccLayer::Init(short pri, ccView* view)
     page = 1;
     Refresh();
 }
-#pragma global_optimizer reset
 
 ccLayer::~ccLayer()
 {
@@ -968,7 +964,6 @@ void ccLayer::Refresh()
     }
 }
 
-#pragma inline_depth(3)
 void ccLayer::AddAll(_sceDmaTag* tag)
 {
     ccLayer* now;
@@ -1004,7 +999,6 @@ void ccLayer::AddAll(_sceDmaTag* tag)
         }
     }
 }
-#pragma inline_depth(smart)
 
 inline void ccLayer::OffFlipExcept(ccLayer** tbl, int num)
 {
@@ -1099,7 +1093,6 @@ static void iFuncDrawBuffTrans(BuffTransPacket* pk)
     *(ulong*)&pk->d0.vif0.gif0.tex0 = (slong)FBuffAdrs(ccSys, 1) | 0x20000 | ((slong)ccSys->fbuffType << 20) | (0x64000000 | ((slong)2 << 32));
 }
 
-#pragma inline_depth(3)
 void* ccMakePacketDrawBuffTrans(unsigned int tbp0, unsigned int tbw, unsigned int tpsm, unsigned int texw, unsigned int texh, int* wpos, ccLayer* layer)
 {
     BuffTransPacket* pk;
@@ -1160,7 +1153,6 @@ void* ccMakePacketDrawBuffTrans(unsigned int tbp0, unsigned int tbw, unsigned in
 
     return pk;
 }
-#pragma inline_depth(smart)
 static inline ccClutChunk* ClutOf(ccChunkIndex* i)
 {
     if (i->chunk == 0 || i->chunk == (ccChunkBasis*)4) {
@@ -1186,7 +1178,6 @@ static inline ulong Tex0Of(ccTexChunk* tc)
     return *(ulong*)&tc->tex0;
 }
 
-#pragma inline_depth(3)
 void ccLayer::MakePacketDrawBuffTrans(ccTexChunk* texChunk)
 {
     BuffTransPacket* pk;
@@ -1249,4 +1240,3 @@ void ccLayer::MakePacketDrawBuffTrans(ccTexChunk* texChunk)
         pk->d0.vif0.gif0.xyz1a = 0x5;
     }
 }
-#pragma inline_depth(smart)

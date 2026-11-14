@@ -4,9 +4,6 @@
 #include "system/libcc3d.h"
 #include "system/system.h"
 
-// Header inlines keep -O2; definitions below use level 4
-#pragma optimization_level 4
-
 // Scratchpad work areas
 class S {
 public:
