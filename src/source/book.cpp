@@ -176,6 +176,13 @@ ccMsgData BookItemMsg8 = { 0x100, 0, { 0, "Ryu Book VIII will create an item.", 
 ccMsgData BookItemMsg80 = { 0x100, 0, { 0, "You have raised all types of", "Grunties." } };
 ccMsgData BookItemMsg81 = { 0x100, 0, { 0, "Over ", " Grunty Food obtained." } };
 ccMsgData BookItemMsg81_comp = { 0x100, 0, { 0, "You have obtained all Grunty Food", "varieties." } };
+// Unused; retail's link dropped them
+char* bookCountOverMsg0;
+char* bookCountOverMsg1;
+char* bookCountOverMsg2;
+char* bookCountOverMsg3;
+char* bookCountOverMsg4;
+char* bookCountOverMsg5;
 BOOKITEMDATA bookItemList[189] = {
     { 1, 1 },
     { 4, 1 },

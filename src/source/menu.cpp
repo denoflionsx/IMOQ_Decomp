@@ -378,6 +378,8 @@ static short defGateMenu[8] = { 6, 9, 5, 57, 58, 59, 60, 61 };
 static short defNorainuMenu[4] = { 6, 9, 1, 47 };
 static short defOtonainuMenu[5] = { 6, 9, 2, 47, 48 };
 static short defInuMenu[5] = { 6, 9, 2, 47, 56 };
+// Unused; retail's link dropped it
+static short defEquipMenu[8];
 static short defTargetMenu[3] = { 4, 9, 0 };
 static short defDialogMenu[5] = { 11, 6, 2, -1, -1 };
 static short defNothingMenu[3] = { 4, 0, 0 };

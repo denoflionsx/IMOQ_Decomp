@@ -87,6 +87,10 @@ static char* tvpcWeaponName[9] = {
     "cw2hpw09", "cw1hsw10", "cw1hst11", "cwdhkn08",
     "cwdhsw00",
 };
+// Unused; retail's link dropped them
+static char* rtpc1AnmTbl[3];
+static char* rtpc2AnmTbl[3];
+static char* rtpc3AnmTbl[3];
 
 static char* ctwitAnmTbl[3] = {
     "ANM_cwitnut4", "ANM_cwitwal0", "ANM_cwitrun0",

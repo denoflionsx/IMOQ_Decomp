@@ -38,6 +38,8 @@ ccSkill* nowSkillPtr;
 ccSkill* SkillEntryTop;
 ccSkill* SkillEntryTail;
 ccStream* xnote_ccs;
+// Unused; retail's link dropped it
+ccFileList skillTempFileList;
 
 int ccSkillCostCheck(ccChar*, int);
 int ccSkillCostCheck(ccChar*, ccSkillParam*);

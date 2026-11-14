@@ -101,6 +101,8 @@ ccBoss07* ccBoss07::cmn_thisPtr;
 static char* boss0xAnmTbl[28] = {
     "ANM_ex71nut0", 0, 0, 0, "ANM_ex71atc0", 0, 0, 0, 0, 0, 0, 0, "ANM_ex7xnut0", "ANM_ex7xatc0", "ANM_ex7xdea0", 0, 0, 0, 0, 0, 0, "ANM_ex71in0", 0, 0, 0, 0, 0, 0,
 };
+// Unused; retail's link dropped it
+static char* boss07ShieldClutTbl[3];
 
 static int boss07NormalActTbl[32] = {
     2, 90, 4, 1, 2, 150, 10, -1, 3, 17, 2, 90, 14, 2, 60, 4, 1, 3, 19, 2, 120, 10, -1, 2, 150, 4, 2, 60, 1, 3, 21, -1,

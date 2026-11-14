@@ -18,6 +18,7 @@
 #include "source/gamectrl.h"
 #include "source/effect2.h"
 #include "system/libhit.h"
+#include "source/filelib.h"
 
 class P_CCS {
 public:
@@ -347,6 +348,10 @@ static const P_CCS particleCcsAnmTbl[245] = {
     { "particle", "CLT_x300" },
     { "particle", "CLT_x300c1" },
 };
+// Unused; retail's link dropped them
+static ccFileList particleFileList[2];
+static ccFileList particleFileList2[2];
+static short conditionEffectTbl[5];
 
 float Polyhedron82Table[42][4] = {
     { 0.0f, 0.0f, -1.414214f, 1.0f },

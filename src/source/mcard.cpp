@@ -67,6 +67,8 @@ static char* mcFname[14] = {
     "BISLPS-00000HUCKER", "dhdata01", "dhdata02", "dhdata03", "dhdata04", "dhdata05", "dhdata06",
     "dhdata07",           "dhdata08", "dhdata09", "dhdata10", "dhdata11", "dhdata12", "dhdata13",
 };
+// Unused; retail's link dropped it
+static unsigned char rwbuff[1024];
 
 static sceMcTblGetDir dirTbl[24];
 

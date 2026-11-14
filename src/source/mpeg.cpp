@@ -256,6 +256,8 @@ ccTscb* wakeTesb;
 StrFile infile;
 
 int isWithAudio = 1;
+// Unused; retail's link dropped it
+char* DEC_VERSION;
 int videoDecTh;
 int defMainTh;
 static signed char thEndFlag;

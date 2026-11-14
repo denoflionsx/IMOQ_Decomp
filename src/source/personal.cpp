@@ -124,6 +124,8 @@ int ccSkillAttributeCheck(int id);
 int ccSkillRangeCheck(int sid, float range);
 void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn);
 
+// Unused; retail's link dropped it
+float PARTY_RANGE;
 char* naviPointNameTable[8] = {
     0,
     "DMY_gate",
@@ -193,6 +195,8 @@ char* attributeStrTbl2[8] = {
 };
 
 ccAISystem* ccAISys;
+// Unused; retail's link dropped it
+char aiMessageBuff[60];
 float aiOpenDirc;
 int checkHealSkillOtherSPCFlag;
 int checkSkillOtherSPCFlag;

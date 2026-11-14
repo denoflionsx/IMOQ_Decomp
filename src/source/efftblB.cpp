@@ -41,6 +41,9 @@ ccParticleForceFieldParam InisFieldForceField[4] = {
     { 1, 0, 11, 65458, 0.0f, { 1.0f, 1.0f, 1.0f, 1.0f } },
     { 1, 0, 6, 0, 0.0f, { 3.0f, 3.0f, 1.0f, 1.0f } },
 };
+// Unused; retail's link dropped them
+ccParticleGeneratorParam InisGenerator;
+ccParticleForceFieldParam InisForceField[2];
 
 ccParticleGeneratorParam TornadoGenerator = { 0, 1, 1, 1, 1, 0, 1, 40, 2.5e+02f, 60, 111, 16384, 0, 5.0f, 5e+01f, 0.5f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } };
 
@@ -245,6 +248,9 @@ ccParticleForceFieldParam g_energyOutForceField[3] = {
     { 1, 0, 6, 0, 0.0f, { 1e+01f, 0.1f, 5e+01f, 1.0f } },
     { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, 0.5f, 1.0f } },
 };
+// Unused; retail's link dropped them
+ccParticleGeneratorParam g_auraGenerator[3];
+ccParticleForceFieldParam g_auraFF[2];
 
 ccParticleGeneratorParam GomoraGenerator[7] = {
     { 2, 1, 1, 1, 1, 1, 1, 40, 1e+01f, 10, 162, 16384, 16384, 0.0f, 3.0f, 0.1f, 0.0f, 0.0f, -32768, 8192, 256, 256, { -1, -1, -1, -1 } },
@@ -381,6 +387,12 @@ ccParticleForceFieldParam KyviaGeneratorForceField[29] = {
     { 0, 0, 1, 0, 0.0f, { 0.0f, -10.5f, 0.0f, 1.0f } },
     { 0, 0, 9, 0, 0.0f, { 4.0f, 4.0f, 1e+01f, 1.0f } },
 };
+// Unused; retail's link dropped them
+ccParticleGeneratorParam KyviaTestGenerator[6];
+ccParticleGeneratorParam g_lightRainGenerator[1];
+ccParticleForceFieldParam g_lightRainFF[2];
+ccParticleGeneratorParam g_diffusionGen[1];
+ccParticleForceFieldParam g_diffusionFF[3];
 
 ccParticleGeneratorParam g_leafMarkerGen[1] = {
     { 0, 1, 0, 1, 0, 0, 0, -1, 1.5e+02f, 45, 102, 0, 16384, 6.0f, 15.0f, 0.5f, 0.3f, 0.3f, 0, 0, 384, 192, { -1, -1, -1, -1 } },
@@ -415,6 +427,9 @@ ccParticleGeneratorParam g_phantomGen[2] = {
 ccParticleForceFieldParam g_phantomFF[1] = {
     { 0, 0, 6, 0, 0.0f, { 8.0f, 1.5f, 15.0f, 1.0f } },
 };
+// Unused; retail's link dropped them
+ccParticleGeneratorParam g_phantomRadiaterGen[1];
+ccParticleForceFieldParam g_phantomRadiaterFF[1];
 
 ccParticleGeneratorParam g_seedShotSmokeGen[1] = {
     { 0, 1, 1, 1, 1, 0, 0, 60, 1.5e+02f, 50, 116, 0, 0, 12.0f, 6e+01f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },

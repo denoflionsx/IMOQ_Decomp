@@ -11,6 +11,8 @@ static ccTscb* tscbEnd;
 int mainTid;
 
 char* noname = "NO NAME";
+// Unused; retail's link dropped it
+char* errString;
 
 ccTscb::ccTscb(int s)
 {

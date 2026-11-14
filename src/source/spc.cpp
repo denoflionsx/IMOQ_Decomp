@@ -72,6 +72,8 @@ STPOS StartPos[5];
 unsigned char spcConditionEffectFlag;
 int spcMotherFlag;
 ccFileList spcTempFileList;
+// Unused; retail's link dropped it
+char spcTempCcsName[20];
 int gateHackingOutID;
 short spcOpnCnt = 60;
 short spcCheckInBattleOld;
@@ -85,6 +87,9 @@ static ccSpcChar* (*ccSpcStart[18])(int, int) = {
     ccFellow16Start, ccFellow17Start,
 };
 
+// Unused; retail's link dropped them
+ccFileList skillFileList[16];
+ccFileList equipFileList[41];
 ccFileList GateHackOutFileList = { 18, 0 };
 
 char* GateHackOutCcsName[27] = {

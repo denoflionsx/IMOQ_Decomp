@@ -402,6 +402,9 @@ ccEffectTbl effectStrTbl[4] = {
     { "particle", "CMP_x032", 0 },
     { 0, 0, 6 },
 };
+// Unused; retail's link dropped them
+static ccFileList effectFileList[12];
+static ccFileList effectFileList2[12];
 ccParticleForceFieldParam ccpffpSmoke1 = { 1, 0, 6, 0, 0.0f, { 0.5f, 20.0f, 900.0f, 1.0f } };
 ccParticleForceFieldParam ccpffpSmoke2 = { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.02f, 1.0f } };
 ccParticleForceFieldParam ccpffpSmoke3 = { 1, 0, 11, 0xFFD0, 0.0f, { 0.0f, 0.0f, 0.0f, 1.0f } };

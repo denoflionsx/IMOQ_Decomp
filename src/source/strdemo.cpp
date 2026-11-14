@@ -943,6 +943,15 @@ static ccAnmNote eventExNoteTbl[8];
 static unsigned int eventExNoteParamTbl[8];
 static unsigned int eventExNum;
 int eventMsg = -2;
+// Unused; retail's link dropped them
+static char* fogOffTown2[6];
+static char* fogOffTown2a[9];
+static char* fogOffTown3[6];
+static char* fogOffTown3a[9];
+static char* fogOffTown4[5];
+static char* fogOffTown4a[8];
+static char* fogOffTown5[3];
+static char* fogOffNetSlum[2];
 
 // Pops the newest queued note
 static inline ccAnmNote* GetEventExNote(unsigned int& param)
@@ -2655,6 +2664,8 @@ static const sceVu0FVECTOR hitRot0120a[3] = {
     { 0.0f, 30.0f, 0.0f, 0.0f },
     { 0.0f, 30.0f, 180.0f, 0.0f },
 };
+// Unused; retail's link dropped it
+static float hitRot0120b[5][4];
 static void Func_str0120(ccTscb* tscb)
 {
     ccStream* ccs;

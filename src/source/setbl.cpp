@@ -699,3 +699,5 @@ SE_NT inuSeData[6] = {
     { -1, 0, 0, 0 },
     { 78, 0, 0, 0 },
 };
+// Unused; retail's link dropped it
+SE_NT streamSeTbl[1];

@@ -169,6 +169,9 @@ static char* boss08RootAnmTblA[19] = {
 static char* boss08RootAnmTblB[19] = {
     "ANM_ex8nnut3", 0, 0, "ANM_ex8natc3", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
+// Unused; retail's link dropped them
+static char* boss08NeutralBarriar;
+static char* boss08WaveBarriar;
 
 static char* boss08DmgBarriar = "ANM_ex8bdmg0";
 

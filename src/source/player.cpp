@@ -31,6 +31,9 @@
 #include "source/personal.h"
 
 PLWORK plw;
+// Unused; retail's link dropped them
+float scp[4];
+float spp[4];
 
 class ccDamUprStr;
 class ccEffect;
@@ -43,7 +46,12 @@ ccObj* ghoCamPosV;
 float ghoCamArmsT;
 int dneFlag;
 int pgRideFlag;
+// Unused; retail's link dropped it
+float mapScale;
 float tsp = 3.1f;
+// Unused; retail's link dropped them
+float raOAK;
+short daOAK;
 
 extern int pgR;
 
@@ -58,6 +66,8 @@ static const char playerAnimTbl[26][21] = {
     "ANM_ctu1dwn0", "ANM_ctu1dwn0", "ANM_ctu1nut2", "ANM_ctu1nut2", "ANM_ctu1nut2", "ANM_ctu1nut2", "ANM_ctu1atc0",  "ANM_ctu1atc1", "ANM_ctu1mag0",
     "ANM_ctu1mag1", "ANM_ctu1ski2", "ANM_ctu1ski3", "ANM_ctu1ski4", "ANM_ctu1nut2", "ANM_ctu1nut2", "ANM_ctu1hac4b", "ANM_ctu1atc0",
 };
+// Unused; retail's link dropped it
+float ghc[3];
 
 static inline int AffectTypeOf(ccChar* p)
 {

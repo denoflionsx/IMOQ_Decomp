@@ -30,6 +30,8 @@ extern SE_NT inuSeData[];
 extern VOICE_DATA voiceFoodTbl[];
 extern VOICE_DATA voiceFoodTblE[];
 static int looptest;
+// Unused; retail's link dropped it
+static char wordsname[2][64];
 
 extern VOICE_DATA aquaTbl[];
 extern VOICE_DATA aquaTblE[];

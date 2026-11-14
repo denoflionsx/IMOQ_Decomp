@@ -7,6 +7,9 @@
 
 static upointer iop_buf;
 ccCdvd* ccCd;
+// Unused; retail's link dropped them
+static int err;
+static int cdsync;
 
 void ccCdInit()
 {

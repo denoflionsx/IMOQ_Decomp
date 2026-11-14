@@ -115,7 +115,12 @@ extern unsigned int mc03_SetParam[];
 // VU0 bounding-box test entry point
 extern unsigned int mc0_CheckBoundingBox[];
 
+// Unused; retail's link dropped them
+unsigned short objaref;
+float frontVector[4];
 float lightVector[4] = { 0.0f, 0.0f, -1.0f, 0.0f };
+// Unused; retail's link dropped it
+float cameraVector[4];
 
 void ccClutChunk::Init(ccChunkIndex* index, ccClutChunkDesc* desc)
 {
@@ -3237,6 +3242,8 @@ unsigned int ccModelDmaST_GetUseSize(unsigned int vertexNum)
     return size;
 }
 
+// Unused; retail's link dropped it
+static int ccVu1TripleBuffOffs[3];
 // VU1 ITOP for the two double-buffered triangle blocks
 static int triOffsTbl[2] = { 0x276, 0xEC };
 
