@@ -1,12 +1,8 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\sysmem.cpp"
 #include "system/sysmem.h"
 #include "cchalt.h"
-
-extern "C" {
-void* malloc(unsigned int size);
-int DIntr(void);
-int EIntr(void);
-}
+#include "eekernel.h"
+#include "stdlib.h"
 
 extern void* _end[];
 extern void* _stack_size[];
