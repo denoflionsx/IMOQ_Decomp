@@ -1483,10 +1483,10 @@ Three things show it:
 
 The build precompiles `include/prefix.pch` with the game's settings and passes the result
 to every game unit with `-prefix`; the code of every unit is unchanged. The file holds
-`system/system.h` so far: table units then begin at `@42`, so the distance to retail's
-`@662` measures what the original held beyond it (the remaining engine headers and the
-unnamed types of the Sony headers they include). Adding a header is safe once it compiles
-after the ones before it; `anmctrl.h` does not yet. `libcc3d.cpp` stays out: it defines
+the 24 engine headers, `anmctrl.h` last because it needs `libccs.h`'s chunk classes.
+Table units then begin at `@101`, so the distance to retail's `@662` measures what our
+headers still lack (unnamed types of the Sony headers, inline bodies, destructors
+defined in their classes). `libcc3d.cpp` stays out: it defines
 `LIBCC3D_IMPL` to see a `ccCam` without constructors, which no unit of the original could
 have seen, so that class is still wrong somewhere.
 
