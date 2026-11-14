@@ -190,8 +190,13 @@ public:
     int ReadSysMsg2();
     int ChatCommandExecute();
     int ChatMessageAttackTarget(ccChar* tp);
+    void ChatMessageStandbyAccept();
     int MessageIndex();
     void ChatMessageAccept();
+    void ChatMessageUseSkillAccept();
+    void ChatMessageNotUseSkillAccept();
+    void ChatMessageBuffAccept();
+    void ChatMessageDebuffAccept();
     void ChatMessageHealStart();
     void ChatMessageCureStart();
     void ChatMessageResurrectStart();

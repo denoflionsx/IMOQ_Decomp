@@ -259,40 +259,6 @@ static inline ccAISysMsg* SearchMsg(unsigned int n, unsigned short r)
     return ccAISys->SearchMessage(n, r);
 }
 
-static inline void SayLine(ccAI* a, char** table)
-{
-    ccSpcChar* bp;
-
-    bp = (ccSpcChar*)a->bodyPtr;
-    if (bp->partyFlag == 1) {
-        a->ChatMessage(table[a->MessageIndex()], 0, 0, 0);
-    }
-}
-
-static inline void SkillUseAccept(ccAI* a)
-{
-    ccSpcChar* bp;
-
-    bp = (ccSpcChar*)a->bodyPtr;
-    if (bp->partyFlag == 1) {
-        switch (a->chatCmd) {
-        case 0:
-            a->ChatMessage(chatCmdUseAllAttackSkillAcceptMessages[a->MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
-            break;
-        case 13:
-            if ((rand() >> 3) & 7) {
-                a->ChatMessage(chatCmdUsePhysicalSkillAcceptMessages[a->MessageIndex()], 0, 0, 0);
-            }
-            break;
-        case 14:
-            if ((rand() >> 3) & 7) {
-                a->ChatMessage(chatCmdUseMagicSkillAcceptMessages[a->MessageIndex()], 0, 0, 0);
-            }
-            break;
-        }
-    }
-}
-
 // True if alive and HP under rate percent
 static inline int HpUnderRate(ccAI* a, ccChar* tp, float rate)
 {
@@ -6568,6 +6534,16 @@ int ccAI::ChatMessageAttackTarget(ccChar* tp)
 
     return result;
 }
+void ccAI::ChatMessageStandbyAccept()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(chatCmdStandbyAcceptMessages[MessageIndex()], 0, 0, 0);
+    }
+}
+
 // Row in the per-character message tables
 int ccAI::MessageIndex()
 {
@@ -6601,6 +6577,60 @@ void ccAI::ChatMessageAccept()
         }
 
         ChatMessage(chatCmdAcceptMessages[MessageIndex()][n], 0, 0, 0);
+    }
+}
+
+void ccAI::ChatMessageUseSkillAccept()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        switch (chatCmd) {
+        case 0:
+            ChatMessage(chatCmdUseAllAttackSkillAcceptMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+            break;
+        case 13:
+            if ((rand() >> 3) & 7) {
+                ChatMessage(chatCmdUsePhysicalSkillAcceptMessages[MessageIndex()], 0, 0, 0);
+            }
+            break;
+        case 14:
+            if ((rand() >> 3) & 7) {
+                ChatMessage(chatCmdUseMagicSkillAcceptMessages[MessageIndex()], 0, 0, 0);
+            }
+            break;
+        }
+    }
+}
+
+void ccAI::ChatMessageNotUseSkillAccept()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(chatCmdNotUseSkillAcceptMessages[MessageIndex()], 0, 0, 0);
+    }
+}
+
+void ccAI::ChatMessageBuffAccept()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(chatCmdBuffAcceptMessages[MessageIndex()], 0, 0, 0);
+    }
+}
+
+void ccAI::ChatMessageDebuffAccept()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(chatCmdDebuffAcceptMessages[MessageIndex()], 0, 0, 0);
     }
 }
 
@@ -7020,21 +7050,21 @@ void ccAI::ChatMessageChatCmdAccept(int cmd)
     switch (cmd) {
     case 4:
     case 10:
-        SayLine(this, chatCmdStandbyAcceptMessages);
+        ChatMessageStandbyAccept();
         break;
     case 17:
-        SayLine(this, chatCmdDebuffAcceptMessages);
+        ChatMessageDebuffAccept();
         break;
     case 18:
-        SayLine(this, chatCmdBuffAcceptMessages);
+        ChatMessageBuffAccept();
         break;
     case 0:
     case 13:
     case 14:
-        SkillUseAccept(this);
+        ChatMessageUseSkillAccept();
         break;
     case 15:
-        SayLine(this, chatCmdNotUseSkillAcceptMessages);
+        ChatMessageNotUseSkillAccept();
         break;
     case 16:
         ChatMessageHealPlzAccept();

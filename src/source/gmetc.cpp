@@ -23,10 +23,7 @@
 
 class ccGimRadiator : public ccPrimRadiate {
 public:
-    ccGimRadiator(ccPrimRadInfo* i, ccChar* u)
-        : ccPrimRadiate(i, u)
-    {
-    }
+    ccGimRadiator(ccPrimRadInfo* i, ccChar* u);
     void ctrl();
 }; /* size 0xa0 */
 
@@ -85,6 +82,11 @@ typedef char check_size_ccGimEtc[sizeof(ccGimEtc) == 0x270 ? 1 : -1];
 void ccPiLimit(float* rot);
 
 static void ccDestGimEtc(ccEntryObj* obj);
+
+ccGimRadiator::ccGimRadiator(ccPrimRadInfo* i, ccChar* u)
+    : ccPrimRadiate(i, u)
+{
+}
 
 static ccPrimRadInfo gimRadInfo[1] = { { 4, 0x20, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0 } };
 

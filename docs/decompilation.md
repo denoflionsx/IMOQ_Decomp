@@ -1573,8 +1573,12 @@ the unit's functions (`lastRnd` ahead of `ccRandS`, a class's static members ahe
 unit's tables, `tpcMsgN` after `tpcMsgN_01`), and names the unit that defines a variable:
 `partyStrategy` is `party.cpp`'s and `strEffectStopFlag` `effect.cpp`'s. Each section
 keeps definition order, so definitions of different sections change places without
-moving data. An entry ahead of its first linked use marks code compiled there that the
-link dropped.
+moving data. Within a function the compiler meets references from the end of its code
+back, and a function-local static gets no entry. An entry ahead of its first linked use
+marks code compiled there that the link dropped: `personal.cpp`'s `ccAI` accept-line
+functions, which `ChatMessageChatCmdAccept` inlines, sit around `ChatMessageAccept`,
+and the out-of-line constructors of `ccGimRadiator` and `ccGimBoxRad` precede the
+parameter tables their only callers pass.
 
 Statements at the top of a constructor, or inside a block, that repeat a class's
 constructor are that constructor inlined: nine for `ENTRYAFTERIMAGE_T`, twenty-one for

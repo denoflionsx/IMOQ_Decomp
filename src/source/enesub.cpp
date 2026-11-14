@@ -52,10 +52,7 @@ public:
 
 class ccGimBoxRad : public ccPrimRadiate {
 public:
-    ccGimBoxRad(ccPrimRadInfo* info, ccChar* user)
-        : ccPrimRadiate(info, user)
-    {
-    }
+    ccGimBoxRad(ccPrimRadInfo* info, ccChar* user);
     void ctrl();
 };
 
@@ -89,7 +86,6 @@ static ulong cczEffGSprim[10] = {
     0x44, 0x42,
     0, 0,
 };
-static ccPrimRadInfo boxRadInfo[1] = { { 4, 16 } };
 
 // Packed 8-bit HSV: V low, H high
 unsigned int hsv2rgb(unsigned int col)
@@ -1718,9 +1714,19 @@ void ccEnemyBreath::setBreath(ccEnemyBrParam* pa, ccEntryObj* en)
     }
 }
 
+ccGimBoxRad::ccGimBoxRad(ccPrimRadInfo* info, ccChar* user)
+    : ccPrimRadiate(info, user)
+{
+}
+
+static ccPrimRadInfo boxRadInfo[1] = { { 4, 16 } };
+
 ccPrimRadiate* entryBoxRadiate(ccChar* user)
 {
-    return new ccGimBoxRad(boxRadInfo, user);
+    ccPrimRadiate* pp;
+
+    pp = new ccGimBoxRad(boxRadInfo, user);
+    return pp;
 }
 
 void ccGimBoxRad::ctrl()

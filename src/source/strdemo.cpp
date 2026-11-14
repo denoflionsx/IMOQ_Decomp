@@ -827,34 +827,17 @@ static void Func_str0610(ccTscb* tscb);
 static void Func_str9001(ccTscb* tscb);
 static void Func_str9000(ccTscb* tscb);
 
+static const float charHeightTbl[18] = { 160.0f, 190.0f, 190.0f, 190.0f, 185.0f, 220.0f, 180.0f, 180.0f, 210.0f,
+                                         190.0f, 150.0f, 170.0f, 170.0f, 175.0f, 170.0f, 165.0f, 160.0f, 210.0f };
 ccLayer* strEffLayer;
-int eventMsg = -2;
 static sceVu0FVECTOR vecWork[8];
 static int vecWorkCnt;
-static ccTscb* eventExTscb;
-static ccTscb* eventExTscb2;
-static ccAnmNote eventExNoteTbl[8];
-static unsigned int eventExNoteParamTbl[8];
-static unsigned int eventExNum;
 
 static inline void SetEffLayerView(ccStream* ccs)
 {
     if (strEffLayer) {
         strEffLayer->view = ccs->defaultLayer->view;
     }
-}
-
-// Pops the newest queued note
-static inline ccAnmNote* GetEventExNote(unsigned int& param)
-{
-    if (eventExNum) {
-        eventExNum--;
-        param = eventExNoteParamTbl[eventExNum];
-        return &eventExNoteTbl[eventExNum];
-    }
-
-    param = 0;
-    return 0;
 }
 
 class ccEffect;
@@ -949,6 +932,31 @@ int ccPartCreate::Ctrl()
     return 1;
 }
 
+static const BossSkillNameTbl bossSkillNameTbl[6] = {
+    { "xeffect", "TEX_detadrain", 0 }, { "x01", "TEX_kbi_skl", 2 }, { "x02", "TEX_kbi_skl", 2 },
+    { "x03", "TEX_kbi_skl", 2 },       { "x04", "TEX_kbi_skl", 2 }, { "x51", "TEX_gol_skl", 1 },
+};
+
+static ccTscb* eventExTscb;
+static ccTscb* eventExTscb2;
+static ccAnmNote eventExNoteTbl[8];
+static unsigned int eventExNoteParamTbl[8];
+static unsigned int eventExNum;
+int eventMsg = -2;
+
+// Pops the newest queued note
+static inline ccAnmNote* GetEventExNote(unsigned int& param)
+{
+    if (eventExNum) {
+        eventExNum--;
+        param = eventExNoteParamTbl[eventExNum];
+        return &eventExNoteTbl[eventExNum];
+    }
+
+    param = 0;
+    return 0;
+}
+
 static void ccSetStreamDemoNote(ccAnmNote* anmNote)
 {
     switch (anmNote->event) {
@@ -979,9 +987,6 @@ int ccGetStreamDemoMsg()
     return value;
 }
 
-static const float charHeightTbl[18] = { 160.0f, 190.0f, 190.0f, 190.0f, 185.0f, 220.0f, 180.0f, 180.0f, 210.0f,
-                                         190.0f, 150.0f, 170.0f, 170.0f, 175.0f, 170.0f, 165.0f, 160.0f, 210.0f };
-
 static inline void EmitSceneTransfer(ccAnmNote* note, int type, ccLayer* layer)
 {
     if (layer) {
@@ -994,10 +999,6 @@ static inline void EmitSceneTransfer(ccAnmNote* note, int type, ccLayer* layer)
         }
     }
 }
-static const BossSkillNameTbl bossSkillNameTbl[6] = {
-    { "xeffect", "TEX_detadrain", 0 }, { "x01", "TEX_kbi_skl", 2 }, { "x02", "TEX_kbi_skl", 2 },
-    { "x03", "TEX_kbi_skl", 2 },       { "x04", "TEX_kbi_skl", 2 }, { "x51", "TEX_gol_skl", 1 },
-};
 
 // FAKEMATCH: a dropped function used the empty name first.
 static char* DroppedEmptyName()
@@ -1806,22 +1807,6 @@ static void Func_str0570(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-static ccEffPartParam0580 p0580 = {
-    { 0.0f, 0.0f, 12.0f, 0.0f }, { 0.0f, 0.0f, -0.01f, 0.0f }, 6.0f, 6.0f, 0.5f, 0.5f, 1.0f, -0.05f, 360.0f, 100.0f, 0.0f, 0.0f, 1, 1, 0x80606060
-};
-static ccEffPartParam0580 p0580_1 = {
-    { 10.0f, 0.0f, 4.0f, 0.0f }, { 0.0f, 0.0f, -0.05f, 0.0f }, 2.0f, 2.0f, 0.1f, 0.1f, 1.0f, -0.05f, 360.0f, 70.0f, 0.0f, 0.0f, 3, 0, 0x80606060
-};
-static ccEffPartParam0580 p0580_2 = {
-    { 0.0f, 0.0f, 25.0f, 0.0f }, { 0.0f, 0.0f, -0.01f, 0.0f }, 6.0f, 6.0f, 0.5f, 0.5f, 1.0f, -0.04f, 360.0f, 800.0f, 0.0f, -100.0f, 5, 0, 0x80606060
-};
-static ccEffPartParam0580 p0580_4 = {
-    { 7.0f, -7.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, 2.0f, 1.0f, 0.1f, 0.1f, 1.0f, -0.01f, 360.0f, 300.0f, 0.0f, -100.0f, 20, 0, 0x40606060
-};
-static ccObjPartParam0580 p0580_3 = { 15.0f, -0.0f, 80.0f, 20.0f, -6.0f, 800.0f, 1.0f, 10.0f, 2.0f, 20.0f, { 12288, 8192, 1 } };
-static ccPartParam0580 p0580_0 = { &p0580_2, &p0580_3 };
-static float str0581Fog[2] = { 30000.0f, 50000.0f };
-
 int ccObjPart0580::Ctrl()
 {
     sceVu0AddVector(pos, pos, spd);
@@ -1978,6 +1963,21 @@ void ccEffPart0580::Create(ccStrPartGrp* grp, ccEffChunk* chunk, ccCoord* coord,
     }
 }
 
+static ccEffPartParam0580 p0580 = {
+    { 0.0f, 0.0f, 12.0f, 0.0f }, { 0.0f, 0.0f, -0.01f, 0.0f }, 6.0f, 6.0f, 0.5f, 0.5f, 1.0f, -0.05f, 360.0f, 100.0f, 0.0f, 0.0f, 1, 1, 0x80606060
+};
+static ccEffPartParam0580 p0580_1 = {
+    { 10.0f, 0.0f, 4.0f, 0.0f }, { 0.0f, 0.0f, -0.05f, 0.0f }, 2.0f, 2.0f, 0.1f, 0.1f, 1.0f, -0.05f, 360.0f, 70.0f, 0.0f, 0.0f, 3, 0, 0x80606060
+};
+static ccEffPartParam0580 p0580_2 = {
+    { 0.0f, 0.0f, 25.0f, 0.0f }, { 0.0f, 0.0f, -0.01f, 0.0f }, 6.0f, 6.0f, 0.5f, 0.5f, 1.0f, -0.04f, 360.0f, 800.0f, 0.0f, -100.0f, 5, 0, 0x80606060
+};
+static ccEffPartParam0580 p0580_4 = {
+    { 7.0f, -7.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, 2.0f, 1.0f, 0.1f, 0.1f, 1.0f, -0.01f, 360.0f, 300.0f, 0.0f, -100.0f, 20, 0, 0x40606060
+};
+static ccObjPartParam0580 p0580_3 = { 15.0f, -0.0f, 80.0f, 20.0f, -6.0f, 800.0f, 1.0f, 10.0f, 2.0f, 20.0f, { 12288, 8192, 1 } };
+static ccPartParam0580 p0580_0 = { &p0580_2, &p0580_3 };
+
 static const ccEventObjTbl eventObjTbl_0580[104] = {
     { 0, "EXT_t0", 2, &p0580_0 },
     { 500, "OBJ_pas_center01", 2, &p0580_0 },
@@ -2089,6 +2089,8 @@ static const ccEventObjTbl eventObjTbl_0581[6] = {
     { 0, "EXT_t0", 2, &p0580_0 },   { 602, "EXT_t0", 0, &p0580_1 },       { 603, "EXT_t0", 0, &p0580_1 },
     { 604, "EXT_t0", 0, &p0580_1 }, { 607, "OBJ_marker01", 0, &p0580_4 }, { 100000, 0, 0, 0 },
 };
+
+static float str0581Fog[2] = { 30000.0f, 50000.0f };
 
 static void Func_str0580(ccTscb* tscb)
 {

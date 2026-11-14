@@ -18,14 +18,9 @@
 #include "source/walltbl.h"
 #include "source/wavetbl.h"
 
-ccSaveSys* saveSys;
-ccSaveData* saveData;
-
 extern ccSpcParamData charTbl[];
 class ccEvMsgData;
 extern ccEvMsgData** spcMsgTbl[];
-static char ccsNameList[18][32];
-static char spcNameList[17][24];
 
 extern char* timeIdolRankDefStr[];
 extern ccItemList playerDefaultItemList[24];
@@ -125,6 +120,8 @@ static char* saveSysMsg[64] = {
     saveSysMsgNODIR_40, saveSysMsgNODIR_41, saveSysMsgNOFORMAT, saveSysMsgNODIR_10_LD,
     saveSysMsgNODIR_20_LD, saveSysMsgNODIR_30_LD, saveSysMsgNODIR_40_LD, saveSysMsgDATA_BRK,
 };
+
+ccSaveSys* saveSys;
 
 static void ccThSaveSys(ccTscb*);
 
@@ -1004,6 +1001,10 @@ static inline int OutputModeOf(ccSound* s)
 {
     return s->outputMode;
 }
+
+ccSaveData* saveData;
+static char ccsNameList[18][32];
+static char spcNameList[17][24];
 
 void ccSaveData::Init(int flag)
 {
