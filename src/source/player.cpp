@@ -610,7 +610,7 @@ int ccPlayer::ControlMove()
         }
 
         if (pow) {
-            // Not a retail local; maybe an inline helper's
+            // Not a retail local
             float dd;
 
             if (skillStatus) {

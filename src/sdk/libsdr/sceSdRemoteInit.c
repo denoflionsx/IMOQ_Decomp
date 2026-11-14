@@ -7,13 +7,13 @@
 // EE argument slots are 8 bytes
 #define va_arg(ap, type) (*(type*)(((ap) += ((sizeof(type) + 7) & ~7)) - ((sizeof(type) + 7) & ~7)))
 
-// Unused here; retail reserves it up to sbuff's 64-byte alignment, so its exact size is unknown.
+// Unused; pads to sbuff's 64-byte alignment, so its size is a guess
 static unsigned char stack[0x130];
 static upointer sbuff[16] __attribute__((aligned(64)));
 static sceSifClientData sceSd_gCd;
 
 sceSifEndFunc sceSd_gEnd_func = 0;
-// The callback words come from another library object, whose data starts 8-aligned.
+// From another library object, whose data is 8-aligned
 unsigned int _sce_sdr_gDMA0CB __attribute__((aligned(8))) = 0;
 unsigned int _sce_sdr_gDMA1CB = 0;
 unsigned int _sce_sdr_gIRQCB = 0;

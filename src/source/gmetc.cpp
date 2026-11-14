@@ -78,8 +78,6 @@ public:
 }; /* size 0x270 */
 typedef char check_size_ccGimEtc[sizeof(ccGimEtc) == 0x270 ? 1 : -1];
 
-// Local until the shared headers exist
-void ccPiLimit(float* rot);
 
 static void ccDestGimEtc(ccEntryObj* obj);
 

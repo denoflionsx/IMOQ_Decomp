@@ -146,7 +146,6 @@ static signed short* Gomora4_1[4] = { GomoList4_11, GomoList4_12, GomoList2_21, 
 static signed short* Gomora4_2[4] = { GomoList4_21, GomoList4_22, GomoList4_23, 0 };
 static signed short* Gomora4_3[4] = { GomoList2_21, GomoList2_22, GomoList2_23, 0 };
 static signed short* Gomora4_EX[3] = { GomoList4_EX_1, GomoList4_EX_2, 0 };
-// Small enough for .sdata
 static signed short** AllGomoraList_1[2] = { Gomora1, 0 };
 static signed short** AllGomoraList_2[3] = { Gomora2_1, Gomora2_2, 0 };
 static signed short** AllGomoraList_4[5] = { Gomora4_1, Gomora4_2, Gomora4_3, Gomora4_EX, 0 };

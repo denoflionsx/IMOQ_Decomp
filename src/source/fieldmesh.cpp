@@ -140,7 +140,7 @@ static inline void SetVertexColor(FIELD_MESH* m, ccModelDmaColor* c, int x, int 
     c->b = col[2];
 }
 
-// FAKEMATCH: reason unknown
+// FAKEMATCH
 #pragma opt_common_subs off
 void FIELD_MESH::SetMESH2(int x, int y, int, int)
 {

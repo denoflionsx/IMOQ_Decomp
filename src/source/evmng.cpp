@@ -987,7 +987,7 @@ static inline void SetBbsFlag(int th, int msg, int value)
     SaveOf()->bbsList[th][msg] = value;
 }
 
-// Pointer form of SetBbsFlag; intentional
+// Pointer form of SetBbsFlag
 static inline void MarkBbsFlag(int th, int msg, int value)
 {
     char* flag = &saveData->bbsList[th][msg];

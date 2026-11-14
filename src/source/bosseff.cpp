@@ -457,7 +457,7 @@ ccBossEffEruption::ccBossEffEruption(float* pos, short tex)
     startParticleGenerator(gp);
 }
 
-// FAKEMATCH: retail compiled ccBossEffThunder's functions here and the link dropped them; this keeps its two names first.
+// FAKEMATCH: stands in for ccBossEffThunder's dropped functions
 static ccEffObj* DroppedThunder()
 {
     ccStream* ccsc;
@@ -3132,7 +3132,6 @@ static inline void SetFadeLayer(ccScFade* fade, ccLayer* layer)
     fade->layer = layer;
 }
 
-// Explicit this-> is needed to match
 void ccBossEffCinemaFade::Init(CinemaDataSet* Data)
 {
     int i;
@@ -3457,7 +3456,7 @@ void ccBossEffNeedle::Draw()
     trans2 = t2;
 }
 
-// FAKEMATCH: a dropped function (ccBossEffNeedleShot's, by its records) used this name first.
+// FAKEMATCH: stands in for a dropped ccBossEffNeedleShot function
 static ccObj* DroppedNeedleShot()
 {
     return new ccObj(ccStream::GetCCSAdrs("xeffect"), "OBJ_ex31les0");
@@ -4117,7 +4116,7 @@ void ccBossEffThunderStorm::Draw()
     }
 }
 
-// FAKEMATCH: a dropped function used this name first.
+// FAKEMATCH: stands in for a dropped function
 static ccEff* DroppedCorona()
 {
     return new ccEff(ccStream::GetCCSAdrs("particle"), "EFF_x000", 1);
@@ -6212,7 +6211,6 @@ ccBossEffTeraLaser::~ccBossEffTeraLaser()
     delete m_energyGrow;
 }
 
-// Needed to match: &cp[0], this-> and prefix ++
 void ccBossEffTeraLaser::Draw()
 {
     ccClump* cmpLaser;

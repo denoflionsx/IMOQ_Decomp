@@ -103,7 +103,7 @@ BG_INFO_TABLE BG_TBL_A2[4] = {
 };
 char* BaseMesh_A[1] = { "MDL_sfa5tur1" };
 char* SmallCoverMesh_A[7] = { "MDL_sfa5tur2", "MDL_sfa5tur3", "MDL_sfa5tur4", "MDL_sfa5tur5", "MDL_sfa5tur6", "MDL_sfa5tur7", "MDL_sfa5tur8" };
-// Unused, as are the other LargeCoverMesh tables; retail's link dropped their values
+// Unused, like the other LargeCoverMesh tables; retail's link dropped them
 char* LargeCoverMesh_A[2];
 char* BgMatName_A[4] = { "MAT_sfa7bac1", "MAT_sfa7bac2", "MAT_sfa7bac3", "MAT_sfa7bac4" };
 char* BgMatName_A2[4] = { "MAT_sfa9dat1_3", "MAT_sfa9dat2_3", "MAT_sfa9dat3_3", "MAT_sfa9dat4_3" };
@@ -615,7 +615,7 @@ NAME_TABLE SmallMeshName[11] = {
     { SmallCoverMesh_M, 7 },
     { SmallCoverMesh_P, 7 },
 };
-// Unused; retail's link dropped its values
+// Unused; retail's link dropped it
 NAME_TABLE LargeMeshName[11];
 NAME_TABLE BgMatName[11] = {
     { BgMatName_A, 4 },
@@ -761,8 +761,7 @@ char* tobjAnm[5] = {
     "ANM_sft4s1a",
     "ANM_sft5sle0",
 };
-// Minimap icon rects and anchors per field type. Field L's tables and every DUNGEON icon but FP's were
-// unused; retail's link dropped their values
+// Minimap icon rects and anchors per field type; retail's link dropped field L's and the unused DUNGEON icons
 FIELDMAPICON FA_DUNGEON;
 FIELDMAPICON FA_KEYOBJECT[2] = {
     { 114, 12, 18, 18, 9, 9 },
@@ -1140,7 +1139,7 @@ void WORLD::DrawLakeOnMiniMap(int subx, int suby, int* xpos, int* ypos)
         x = 160 - x;
         y = fobj2[water]->wp[1] / 300.0f;
         for (i = 0; i < 9; i++) {
-            // Cast keeps 80 and 9 separate
+            // FAKEMATCH: cast
             minimap->SetDrawPos(x + (int)(subx - 80) - 9 + posofs[i * 2], y + suby - 9 + posofs[i * 2 + 1]);
             minimap->SetCenter(0.0f, 0.0f);
             minimap->MakePacket(0, 1);

@@ -23968,7 +23968,6 @@ static char* menuFaceCcsList[38] = {
     "xwin_f00", "TEX_xwin_f17",
     "xwin_f00", "TEX_xwin_f18",
 };
-// Static in retail
 static char* spcAnmTbl[18] = {
     "ANM_ctu1nut2",
     "ANM_cbu3nut2",

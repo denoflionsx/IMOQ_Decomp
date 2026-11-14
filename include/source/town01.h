@@ -7,7 +7,7 @@
 
 class ccObj;
 
-class ROOTTOWN01 : public ROOTTOWN {  // size 0x220
+class ROOTTOWN01 : public ROOTTOWN {
 public:
     /* 0x1B0 */ int clip[3];
     /* 0x1BC */ ccAnm* waterAnm[5];
@@ -24,7 +24,7 @@ public:
     void DrawObj(float* camPos);
     void DrawObj2(float* camPos);
     void DrawFloor(float* camPos);
-};
+}; /* size 0x220 */
 typedef char check_size_ROOTTOWN01[sizeof(ROOTTOWN01) == 0x220 ? 1 : -1];
 
 #endif

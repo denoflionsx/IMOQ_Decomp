@@ -582,7 +582,7 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
         alpha = 0x80;
     }
 
-    // Open-coded ccSpadAlloc; the inline changes register allocation
+    // ccSpadAlloc written out
     {
         int size = sizeof(Spad01);
 

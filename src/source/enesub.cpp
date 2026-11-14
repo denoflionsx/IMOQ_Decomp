@@ -27,7 +27,6 @@
 class ccDummyPosRotChunk;
 
 int ccCheckNameExtObject(const char* name);
-void ccPiLimit(float* rot);
 class ccEff;
 
 class cczEffDlVert {

@@ -87,7 +87,6 @@ static inline float* PosOf(ccChar* c)
     return c->pos;
 }
 
-// File-local in retail; .sbss still assembly
 static ccParticleCtrl* particleSystem;
 static ccParticleCtrl* particleSystemStr;
 static unsigned int generatorSerialNum;

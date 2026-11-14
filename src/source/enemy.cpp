@@ -749,7 +749,6 @@ void ccEnemy::animEnemy()
     signed short lact;
 
     if (anmNumOld != anmNum) {
-        // Cast is needed to match
         strcpy((char*)anmName1, anmTbl[anmNum]);
         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmName1, 0), 0);
         if (ccs2Flag) {
@@ -1960,7 +1959,7 @@ void ccEnemy::actEscape()
     actEscape(escType, escReduce);
 }
 
-// escType selects the damping; explicit this-> is needed to match
+// escType selects the damping
 void ccEnemy::actEscape(int escType, float escReduce)
 {
     float crisisDirc;
@@ -2018,7 +2017,7 @@ void ccEnemy::actEscape(int escType, float escReduce)
         break;
     }
 }
-// Escape for raceId 0; explicit this-> is needed to match
+// Escape for raceId 0
 void ccEnemy::actEscapeX()
 {
     float crisisDirc;

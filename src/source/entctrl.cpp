@@ -547,7 +547,6 @@ public:
     char name[30];
 };
 
-// Reference parameters (here and below) are needed to match
 static inline void ccGetNameBossCCS(char*& sp, char*& dp)
 {
     char* np;

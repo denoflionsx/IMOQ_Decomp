@@ -136,7 +136,6 @@ static inline void AddLight(ccLight* l)
     cc3d->lightGrp.AddGrp(l);
 }
 
-// 64-bit flag is needed to match
 static inline void OffPrim(ccEff* e, ulong f)
 {
     e->prim = e->prim & ~f;
@@ -427,8 +426,6 @@ inline void SetUVOf(ccAnm* a, float u, float v, int n)
 
     a->SetUV(iu, iv, 0, n);
 }
-
-// Still assembly; byte arrays are placeholders
 
 char* sroom_obj_infoA0[5] = { "ANM_sd1s0n00", "ANM_sd1s0n01", "ANM_sd1s0n30", "ANM_sd1s0n40", "ANM_sd1s0n60" };
 char* sroom_obj_infoA1[5] = { "ANM_sd1s1n00", "ANM_sd1s1n30", "ANM_sd1s1n50", "ANM_sd1s1n60", "ANM_sd1s1n80" };
@@ -1665,7 +1662,7 @@ public:
 }; /* size 0x8 */
 typedef char check_size_DUNGEON_ATTRB[sizeof(DUNGEON_ATTRB) == 0x8 ? 1 : -1];
 
-// No unit used the DUNGEON_ATTRB records, so retail's link dropped their values
+// Unused; retail's link dropped them
 DUNGEON_ATTRB D0001;
 ROOMDATA D0001_room[10] = {
     { 0, 0, 18, 26, 12, 0, 0, 0, 4, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 },
@@ -7161,7 +7158,7 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
     rpos[0] = blocksize * (roomdata->x + roomsize / 2);
     rpos[1] = blocksize * (roomdata->y + roomsize / 2);
 
-    // Never read; needed to match
+    // Never read
     rpos[2] = 0.0f;
     direc = roomdata->dirc;
     for (k = 0; k < num; k++) {
@@ -7852,7 +7849,7 @@ void DUNGEON::EntryBreakObjectMain(char* name, int gimID)
 
     room[level][idx]->GetSubstAdrs(name, &result);
 
-    // Never read; needed to match
+    // Never read
     rot[2] = rotate[level][idx];
     for (i = 0; i < result.num; i++) {
         coord = (ccCoord*)result.tbl[i].adrs;

@@ -1011,7 +1011,7 @@ static inline void EmitSceneTransfer(ccAnmNote* note, int type, ccLayer* layer)
     }
 }
 
-// FAKEMATCH: a dropped function used the empty name first.
+// FAKEMATCH: stands in for a dropped function
 static char* DroppedEmptyName()
 {
     return "";
@@ -1426,7 +1426,7 @@ static void Func_str0001(ccTscb* tscb)
             }
         }
 
-        // Written out on purpose instead of ectrl->Ctrl()
+        // ectrl->Ctrl() written out
         ectrl->bs->Ctrl();
         ectrl->fd->Ctrl();
         ectrl->rn->Ctrl();
@@ -1797,7 +1797,7 @@ static void Func_str0570(ccTscb* tscb)
             }
         }
 
-        // Written out on purpose instead of ectrl->Ctrl()
+        // ectrl->Ctrl() written out
         ectrl->bs->Ctrl();
         ectrl->fd->Ctrl();
         ectrl->rn->Ctrl();
@@ -2231,7 +2231,7 @@ static void Func_str0580(ccTscb* tscb)
         ccLayer::active = ccs->defaultLayer;
         part->Ctrl();
 
-        // Written out on purpose instead of ectrl->Ctrl()
+        // ectrl->Ctrl() written out
         ectrl->bs->Ctrl();
         ectrl->fd->Ctrl();
         ectrl->rn->Ctrl();
@@ -2391,7 +2391,7 @@ static void Func_str0581(ccTscb* tscb)
         ccLayer::active = ccs->defaultLayer;
         part->Ctrl();
 
-        // Written out on purpose instead of ectrl->Ctrl(); keep CtrlRn
+        // ectrl->Ctrl() written out; CtrlRn stays
         ectrl->bs->Ctrl();
         ectrl->fd->Ctrl();
         ectrl->CtrlRn();

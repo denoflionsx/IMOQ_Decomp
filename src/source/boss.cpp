@@ -43,8 +43,6 @@ class ccBossEffCinemaFade;
 
 extern ccSkillParam BossSkillTbl[];
 
-// Overload missing from the shared header
-
 void ccThBoss01(ccTscb* tscb);
 void ccThBoss03(ccTscb* tscb);
 void ccThBoss04(ccTscb* tscb);

@@ -2880,7 +2880,7 @@ void ccSkill::UpheavalSystem()
     }
 
     if ((level < 3 && count == TC1 + sc) || (level == 2 && count == TC2 + sc)) {
-        // Retail records dmg, but assigning the result here recolors the saved arguments
+        // Retail assigns the result to dmg
         ccSkillDamage2(creator, target, tPos, tType, acFlag, ID);
         ccSeOn3DNote(56, tPos, 67);
         if (checkCameraShakeRange(tPos)) {

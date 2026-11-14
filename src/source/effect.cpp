@@ -130,9 +130,6 @@ public:
 }; /* size 0x2C0 */
 typedef char check_size_ccEffectCtrl[sizeof(ccEffectCtrl) == 0x2C0 ? 1 : -1];
 
-// Owned by gcmn effect2
-
-// Static in retail; .sbss is still assembly
 int strEffectStopFlag;
 
 static inline void ZeroVector(float* v)

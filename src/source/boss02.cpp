@@ -273,7 +273,6 @@ inline void SetSlaveCamera(ccBoss02Slave* s, ccBossCam* c)
     s->bcamera = c;
 }
 
-// The five prefix increments are needed to match
 void ccBoss02::Action()
 {
     unsigned char check = 0;

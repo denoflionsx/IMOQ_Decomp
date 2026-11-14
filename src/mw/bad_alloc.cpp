@@ -16,7 +16,7 @@ public:
 };
 }
 
-// FAKEMATCH: stands in for the code of a runtime unit that the link dropped; it leaves std::exception's shared members
+// FAKEMATCH: stands in for dropped runtime code
 static void DroppedBadAlloc()
 {
     std::bad_alloc e;

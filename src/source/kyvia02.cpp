@@ -928,7 +928,6 @@ int ccBossKyvia02::CheckDmgSmokeEff()
     HpProccess++;
     return HpProccess;
 }
-// Magic damage callback
 int ccBossKyvia02::KyviaMagicDamage(float* pos)
 {
     int flg;
