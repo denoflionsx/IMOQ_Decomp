@@ -5,6 +5,8 @@
 
 float clipx = 320.0f;
 float clipy = 240.0f;
+// Unused; retail's link dropped it
+float SinCosTbl[1025];
 
 #pragma auto_inline on
 

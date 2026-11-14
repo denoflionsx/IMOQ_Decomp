@@ -7,11 +7,13 @@
 
 class ccStream;
 
-static int pcmSetData;
-
-ccPcmSound* ccPcmSound::active = &sysPcmSound;
 ccPcmSound sysPcmSound;
+ccPcmSound* ccPcmSound::active = &sysPcmSound;
+// Unused; retail's link dropped it
+unsigned char ccPcmSound::pcmFlag;
 int ccPcmSound::sbuff[16];
+
+static int pcmSetData;
 
 // Thread flags in tscb->param[1]
 enum {

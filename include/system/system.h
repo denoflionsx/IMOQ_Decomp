@@ -24,6 +24,8 @@ public:
     /* 0x10 */ signed short status;
 
     ccSysMenuItem();
+    static unsigned int activeCol;
+    static unsigned int normalCol;
     static unsigned int resetEvent;
     virtual int MenuFunc();
     /* 0x14: vtable pointer */

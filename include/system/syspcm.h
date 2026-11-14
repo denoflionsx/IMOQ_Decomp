@@ -46,6 +46,7 @@ public:
         return active;
     }
     static ccPcmSound* active;
+    static unsigned char pcmFlag;
     static int sbuff[16];
 }; /* size 0x1c */
 

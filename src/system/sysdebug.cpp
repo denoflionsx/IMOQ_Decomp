@@ -5,6 +5,9 @@
 
 class ccChunkIndex;
 
+// Unused; retail's link dropped them
+unsigned int ccSysMenuItem::activeCol;
+unsigned int ccSysMenuItem::normalCol;
 unsigned int ccSysMenuItem::resetEvent;
 
 void ccPrtChunkName(ccChunkIndex*)
