@@ -960,7 +960,8 @@ unsigned char ccEntryCtrl::entryObjectCheck(ccEntryParam* ep, ccEntryObj* ret)
     case 1:
         switch (ep->id) {
         case 15:
-            entryMagicCircle(ep);
+            // ret is a copy; the caller still returns 0
+            ret = entryMagicCircle(ep);
             return 1;
         case 20:
             if (saveData->CheckFountain(worldman->wordparam->ID)) {
