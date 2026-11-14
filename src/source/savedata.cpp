@@ -73,9 +73,6 @@ int SaveData_control::MainSaveData_control()
 
 void SaveData_control::SetData(ccStream* ccsc, ccLayer* TempLay)
 {
-    enum KnobE {
-        KNOB
-    };
     mask = new ccMask(10, 0);
     info = new ccMask(WID * HI, 0);
     icon = new ccMask(3, 0);

@@ -977,10 +977,6 @@ void BootMem_Control::Init()
 {
     int n;
 
-    enum KnobE {
-        KNOB
-    };
-
     m_CurXY.X = 0;
     m_CurXY.Y = 0;
     m_PrevFlg = 0;
