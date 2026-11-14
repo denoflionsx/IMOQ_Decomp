@@ -145,6 +145,7 @@ public:
     void ctrlBreath();
     void initBreath(ccEnemyBrInfo* bi);
     void setBreath(ccEnemyBrParam* pa, ccEntryObj* en);
+    void entryPart(ccEnemyBrParam* pa);
 }; /* size 0x10 */
 typedef char check_size_ccEnemyBreath[sizeof(ccEnemyBreath) == 0x10 ? 1 : -1];
 

@@ -138,6 +138,7 @@ public:
     void OnThinkDrain();
     void OnThinkPrediction();
     void OnThinkDrainAtk();
+    void CalcAroundPos(float* cp, float dirc, float x, float z);
     void OnThinkExecPrediction();
     int OnMeteoSworm();
     int OnIceBreak();
@@ -782,13 +783,28 @@ void ccBoss04::OnThinkDrainAtk()
     }
 }
 
+inline void ccBoss04::CalcAroundPos(float* cp, float dirc, float x, float z)
+{
+    sceVu0FVECTOR op;
+    sceVu0FMATRIX mat;
+    sceVu0FVECTOR tp;
+
+    ZERO_VECTOR(op);
+    op[0] = x;
+    op[2] = z;
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+    sceVu0RotMatrixZ(mat, mat, dirc);
+    sceVu0ApplyMatrix(op, mat, op);
+    ccTransPosW2P(tp, targetPos);
+    sceVu0AddVector(cp, tp, op);
+    ccTransPosP2W(cp, cp);
+}
+
 void ccBoss04::OnThinkExecPrediction()
 {
     float vp[4];
     float cp[4];
-    float tp[4];
-    float mat[4][4];
-    float op[4];
     int cnt;
     int bEnd;
 
@@ -811,16 +827,7 @@ void ccBoss04::OnThinkExecPrediction()
             sceVu0CopyVector(vp, targetChar->pos);
             vp[2] += 200.0f;
             t = targetDirc;
-            ZERO_VECTOR(op);
-            op[0] = 2000.0f;
-            op[2] = 50.0f;
-            sceVu0UnitMatrix(mat);
-            sceVu0RotMatrixZ(mat, mat, -1.5707964f);
-            sceVu0RotMatrixZ(mat, mat, t);
-            sceVu0ApplyMatrix(op, mat, op);
-            ccTransPosW2P(tp, targetPos);
-            sceVu0AddVector(cp, tp, op);
-            ccTransPosP2W(cp, cp);
+            CalcAroundPos(cp, t, 2000.0f, 50.0f);
             if (m_predId != 3) {
                 changeCamera(3);
                 cameraSetPos(cp, camID);
@@ -1138,21 +1145,19 @@ int ccBoss04::OnThunderStorm()
 
 int ccBoss04::OnGroundQuake()
 {
+    int id;
     float tpos[4];
     float cp[4];
     float vp[4];
     float d[4];
     float offset[4];
     float v[4];
-    float tp[4];
-    float mat[4][4];
-    float op[4];
-    float r;
 
     sceVu0CopyVector(tpos, targetPos);
     switch (actSubProccess) {
     case 0:
-        m_effMagic = ccGetBossEffAdrs(ccBossEffRockTowerCreate(tpos, 128));
+        id = ccBossEffRockTowerCreate(tpos, 128);
+        m_effMagic = ccGetBossEffAdrs(id);
         OffDraw();
         sceVu0CopyVector(vp, targetPos);
         ZERO_VECTOR(d);
@@ -1161,17 +1166,7 @@ int ccBoss04::OnGroundQuake()
         offset[0] = 1000.0f;
         offset[2] = 100.0f;
         vp[2] = 0.0f;
-        r = centerDirc;
-        ZERO_VECTOR(op);
-        op[0] = 1000.0f;
-        op[2] = 500.0f;
-        sceVu0UnitMatrix(mat);
-        sceVu0RotMatrixZ(mat, mat, -1.5707964f);
-        sceVu0RotMatrixZ(mat, mat, r);
-        sceVu0ApplyMatrix(op, mat, op);
-        ccTransPosW2P(tp, targetPos);
-        sceVu0AddVector(cp, tp, op);
-        ccTransPosP2W(cp, cp);
+        CalcAroundPos(cp, centerDirc, 1000.0f, 500.0f);
         bossCam->SetFreeCamPosView(cp, vp);
         actSubProccess++;
         actSubCount = 0;

@@ -1688,30 +1688,36 @@ void ccEnemyBreath::ctrlBreath()
     }
 }
 
-void ccEnemyBreath::setBreath(ccEnemyBrParam* pa, ccEntryObj* en)
+void ccEnemyBreath::entryPart(ccEnemyBrParam* pa)
 {
     static float lrate;
     static float lnum;
-    ccEnemy* len;
     ccEnemyBrPart* bp;
     int i;
+
+    for (i = 0, bp = bpart; i < 64; i++) {
+        if (bp->status == 0) {
+            bp->init(objMouth->lwMatrix, pa);
+            lnum = (pa->end - pa->start) / (pa->inter + 1);
+            lrate = breathNum;
+            lrate /= lnum;
+            bp->rate = lrate;
+            breathNum++;
+            break;
+        }
+
+        bp = bp->next;
+    }
+}
+
+void ccEnemyBreath::setBreath(ccEnemyBrParam* pa, ccEntryObj* en)
+{
+    ccEnemy* len;
 
     len = (ccEnemy*)en;
     if (len->dispSW && len->transparency >= 0.05f) {
         if (len->actCnt >= pa->start && len->actCnt <= pa->end && !(len->actCnt & pa->inter)) {
-            for (i = 0, bp = bpart; i < 64; i++) {
-                if (bp->status == 0) {
-                    bp->init(objMouth->lwMatrix, pa);
-                    lnum = (pa->end - pa->start) / (pa->inter + 1);
-                    lrate = breathNum;
-                    lrate /= lnum;
-                    bp->rate = lrate;
-                    breathNum++;
-                    break;
-                }
-
-                bp = bp->next;
-            }
+            entryPart(pa);
         }
     }
 }
