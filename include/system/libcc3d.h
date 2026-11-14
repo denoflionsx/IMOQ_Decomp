@@ -596,6 +596,13 @@ public:
     void Duplicate(unsigned int dup);
     void SetModel(ccModel* model);
     void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
+    void SetHitMatrix()
+    {
+        if (model) {
+            UpdateLWMatrix();
+            model->SetHitMatrix(this);
+        }
+    }
 }; /* size 0xb0 */
 typedef char check_size_ccObj[sizeof(ccObj) == 0xb0 ? 1 : -1];
 

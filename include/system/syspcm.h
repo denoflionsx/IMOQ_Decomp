@@ -41,6 +41,10 @@ public:
     void SetWriteBlock();
     void PlayThread(ccTscb* tsm);
 
+    static ccPcmSound* GetActive()
+    {
+        return active;
+    }
     static ccPcmSound* active;
     static int sbuff[16];
 }; /* size 0x1c */
