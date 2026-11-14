@@ -736,16 +736,8 @@ BOOK::BOOK(int t)
     win->SetType(1);
     buttonLayer = new ccLayer(0xF3, 0);
 
-    // FAKEMATCH: scoped values
-    {
-        ccLayer* layer = buttonLayer;
-        float x = 0.0f;
-        float width = 512.0f;
-        float centerX = 256.0f;
-        float scaleY = 0.85714287f;
-
-        layer->SetFrame(x, x, width, 384.0f, centerX, 192.0f, 1.0f, scaleY);
-    }
+#pragma stale_hascall(0, 0, 1, 0, 1, 0, 0, 1)
+    buttonLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
 
     button = new ccMenuWindow();
     button->SetPrim(0x100, 0);
@@ -4114,13 +4106,8 @@ void ccThBook(void* data)
     streamNum = tsm->param[0] + 112;
     fd = ccMenu->menuFade;
 
-    // FAKEMATCH: scoped values
-    {
-        float origin = 0.0f;
-        float height = 448.0f;
-
-        fn = fd->EntryFade(12, 0, 0x80000000, origin, origin, 512.0f, height);
-    }
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 1)
+    fn = fd->EntryFade(12, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
 
     while (fd->CheckFade(fn)) {
         ccBreathThread(1);
@@ -4170,13 +4157,7 @@ void ccThBook(void* data)
         ccBreathThread(1);
     }
 
-    // FAKEMATCH: scoped values
-    {
-        float height = 448.0f;
-        float origin = 0.0f;
-
-        fd->EntryFlash(12, 0x80608080, origin, origin, 512.0f, height);
-    }
+    fd->EntryFlash(12, 0x80608080, 0.0f, 0.0f, 512.0f, 448.0f);
 
     ccDeleteThread(tsmStrm);
     ccSys->SetClearColor(bgcol & 0xFFFFFF);
