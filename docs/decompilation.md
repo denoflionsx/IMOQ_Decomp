@@ -628,9 +628,10 @@ MSL's `call_traits` does; a `const&` parameter stores the literal 0. Its constru
 nests five deep under a class constructor, hence `inline_depth(5)`.
 The list and mode displays use `ccKanji::Disp`'s defaults to preserve literal-copy order.
 
-NameEntry's `FillName`, `SetLayer`, `SetFont`, `NameCount`, and `SetRealName`
-are inferred inline helpers. In `NameEntry_Control::Init`, the fill helper keeps
-its counter separate from the caller's; the setters evaluate their arguments
+NameEntry's `FillName`, `SetLayer`, `NameCount`, and `SetRealName` are inferred
+inline helpers; fonts go through font.h's `SetKanjiType`. In
+`NameEntry_Control::Init`, the fill helper keeps its counter separate from the
+caller's; the setters evaluate their arguments
 before loading fields. `NameCount` and `SetRealName` restore the repeated
 name-length calculation and real-name setter; their inline boundaries retain
 argument and result temporaries. The inferred `SetPosition` helpers in NameEntry
