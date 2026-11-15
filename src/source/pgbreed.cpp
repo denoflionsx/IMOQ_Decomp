@@ -1698,7 +1698,8 @@ void ccPGuso::runAway()
     dirc[2] = DEG2RAD(deg0);
     pos[0] += 12.0f * sinf(deg);
     pos[1] -= 12.0f * cosf(deg);
-    pos[2] += 20.0f * sinf(DEG2RAD(spdeg));
+    deg3 = DEG2RAD(spdeg);
+    pos[2] += 20.0f * sinf(deg3);
     spdeg += 0x40;
     if (spdeg > 0x8000) {
         spdeg = 0x8000;
