@@ -527,6 +527,8 @@ static int calcPan(float* pos)
     deg2 = RAD2DEG(deg);
     x = viewPos[0] - cpos[0];
     y = viewPos[1] - cpos[1];
+    // Unused
+    z = viewPos[2] - cpos[2];
     degCam = atan2f(y, x);
     degCam2 = RAD2DEG(degCam);
     cdeg = deg2 - degCam2;

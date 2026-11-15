@@ -2019,7 +2019,7 @@ void ccEnemy::actEscapeX()
     }
 
 #pragma stale_hascall(0, 1)
-    crisisRaise = 1.1f + ccRandF(0.2f);
+    crisisRaise = escapeParam = 1.1f + ccRandF(0.2f);
     crisisParam = 10.0f * crisisRate;
     crisisParam = crisisRaise * (crisisParam * crisisParam) / 100.0f;
     crisisSpeed = maxSpd + maxSpd * crisisParam;

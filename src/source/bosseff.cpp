@@ -1041,6 +1041,8 @@ void ccBossEffLightningMissile::Draw()
     float Spoint;
     float Tpoint;
 
+    // Unused
+    Spoint = 1.0f;
     Tpoint = 0.015f;
     ClearVector(PosP);
     ClearVector(TPosP);

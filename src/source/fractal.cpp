@@ -188,6 +188,8 @@ void FIREFLY::Init(ccStream* c, int l)
     float scale;
     float tp;
 
+    // Unused
+    scale = 0.6f;
     tp = 1.0f;
     hack = 1;
     ccs = c;
