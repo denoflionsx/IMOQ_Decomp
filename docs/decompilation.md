@@ -758,7 +758,8 @@ Retail records `selectTarget`'s `tt` in `r2`, as `NextPc` does; a direct link re
 records it in `s3`.
 A demoted node can also leave the graph a pass earlier, changing which saved
 register its neighbors get.
-Spill candidates are chosen by cost over degree. Each reference is weighted by its
+Spill candidates are chosen by cost over degree; on a tie the higher index is spilled.
+Each reference is weighted by its
 statement's lexical loop depth, so a `do { ... } while (0);` around a few statements
 raises their nodes' costs without emitting code. `ROOTTOWN03::DrawMap` needs its
 alpha-pointer temp to cost more than the loop counter, so the counter spills second;
@@ -1678,7 +1679,12 @@ under the including unit. Fix storage before order:
 reordering alone moves registers where the accessor is still missing. A local that retail
 records merged (`r2`) where ours keeps a register usually took its value from an inline
 function's return: `ccSpadAlloc` for scratchpad structures, `ccLayer::GetActive()`,
-`ccChar::GetCondition()` and `GetCmndLink()`, `ccTscb::GetLink()` for the thread list.
+`ccChar::GetCondition()` and `GetCmndLink()`, `ccTscb::GetLink()` for the thread list,
+`ccThStaffRollCtrl::LineTbl()` for the staff-roll lines. The reverse, a merged local in ours
+that retail keeps in a register, means our helper returns the value: retail wrote the local
+by reference (`IconX(px, x)` in the town `DrawMap`s, which also gives `px` the extra cost
+that breaks its spill tie with `py`) or in a separate step (`lip++; llp = (ulong*)lip;` in
+`ccEnemyL::animColor`, where `llp = (ulong*)(lip + 1)` lets the optimizer substitute `lip`).
 
 Locals that inline assembly reads are recorded in `r2` when they are operands of a
 GCC-style `__asm__` statement; an MWCC `asm {}` block that names them gives them registers,
