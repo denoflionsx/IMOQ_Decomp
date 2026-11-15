@@ -3498,8 +3498,8 @@ void ccModelDmaData_SetDmaTag(ccMmat* mmat, unsigned short type)
 // fog receives the GS fog coefficient, 0-255
 static void ccSetFogBlendColor(float& fog, unsigned int& fogCol, float zz, int flag)
 {
-    float nz;
     float fz;
+    float nz;
     float br;
     float fr;
     float tr;
@@ -3515,11 +3515,11 @@ static void ccSetFogBlendColor(float& fog, unsigned int& fogCol, float zz, int f
 
     nz = ccDrawEnv::active->fogNear;
     fz = ccDrawEnv::active->fogFar;
-    if (nz >= zz) {
+    if (ccDrawEnv::active->fogNear >= zz) {
         br = ccDrawEnv::active->blendRate;
         fr = ccDrawEnv::active->nearRate;
     }
-    else if (fz <= zz) {
+    else if (ccDrawEnv::active->fogFar <= zz) {
         br = 0.0f;
         fr = ccDrawEnv::active->farRate;
     }
