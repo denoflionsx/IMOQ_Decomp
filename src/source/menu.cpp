@@ -1690,7 +1690,6 @@ void ccMenuCtrl::Disp()
             char str[8];
             int mhp;
             int an;
-            int a;
 
             menuWindow->SetColor(7);
             menuWindow->SetAlpha(targetAlpha);
@@ -1795,15 +1794,15 @@ void ccMenuCtrl::Disp()
                 font->MakeNum(0, n1, cmndt->maxSP);
             }
             else if (cmndt->base->type & 0xE0) {
-                a = cmndt->CheckCharAttribute(0);
-                if (a >= 0) {
+                an = cmndt->CheckCharAttribute(0);
+                if (an >= 0) {
                     itemIcon->SetTexPos(0x38, 0x150, 4);
                     itemIcon->SetTexelSize(18, 20);
                     itemIcon->SetDrawSize(18.0f, 20.0f);
                     itemIcon->SetColor(7);
                     itemIcon->SetAlpha(targetAlpha);
                     itemIcon->SetPos(37.0f, 122.0f);
-                    itemIcon->MakePacket(a - 2, 1);
+                    itemIcon->MakePacket(an - 2, 1);
                 }
             }
 
@@ -1814,20 +1813,20 @@ void ccMenuCtrl::Disp()
                 if (((cmndt->base->type & 0x80) && ccGetBossParam(n0)->Exdefense) || ((cmndt->base->type & 0x60) && ccGetEnemyParam(n0)->Exdefense)) {
                     nameKanji->SetColor(23);
                     if (cursolAlpha < 4) {
-                        a = cursolAlpha * 32;
+                        an = cursolAlpha * 32;
                     }
                     else if (cursolAlpha > 23) {
-                        a = (31 - cursolAlpha) * 16;
+                        an = (31 - cursolAlpha) * 16;
                     }
                     else {
-                        a = 128;
+                        an = 128;
                     }
 
-                    if (targetAlpha < a) {
-                        a = targetAlpha;
+                    if (targetAlpha < an) {
+                        an = targetAlpha;
                     }
 
-                    nameKanji->SetAlpha(a);
+                    nameKanji->SetAlpha(an);
                     nameKanji->SetPos(145.0f, 122.0f);
                     nameKanji->MakePacket(5, 1);
                     if (exDefX) {
