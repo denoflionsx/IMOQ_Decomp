@@ -3684,7 +3684,6 @@ void ccBossEffMeteo2::Move()
     float spd[4];
     float pos[4];
 
-    v = 0.0f; // FAKEMATCH
     ccTransPosW2P(posP, m_pos);
     sceVu0AddVector(posP, posP, m_velocity);
     ccTransPosP2W(m_pos, posP);
@@ -3696,7 +3695,8 @@ void ccBossEffMeteo2::Move()
         ClearVector(r);
         ClearVector(spd);
         r[0] = DEG2RAD(-0x4000);
-        effSmokeRock(pos, r, 45.0f, 2, 1, -1);
+        v = 45.0f;
+        effSmokeRock(pos, r, v, 2, 1, -1);
         spd[2] = 10.0f;
         ccParticleExplode(pos, spd, 5.0f, 1);
         spd[2] = 15.0f;
