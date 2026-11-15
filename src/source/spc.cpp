@@ -757,7 +757,8 @@ int ccSpcChar::HitCheck(float* movePos)
         sceVu0CopyVector(bp, hp1);
         ap[2] += bodyHit.height;
         bp[2] += bodyHit.height;
-        if (ccHitCheckLM2(ap, bp, 0x40000001) != -1.0f) {
+        dd = ccHitCheckLM2(ap, bp, 0x40000001);
+        if (dd != -1.0f) {
             ZERO_VECTOR(movePos);
         }
         else {
@@ -772,11 +773,18 @@ int ccSpcChar::HitCheck(float* movePos)
         ap[2] += bodyHit.height;
         bp[2] += bodyHit.height;
         bp[3] = 1.0f;
-        if (ccHitCheckLM2(ap, bp, 0x40000001) != -1.0f) {
+        dd = ccHitCheckLM2(ap, bp, 0x40000001);
+        if (dd != -1.0f) {
             ZERO_VECTOR(movePos);
         }
 
-        spd = runFlag ? 8.0f : 1.0f;
+        if (runFlag) {
+            spd = 8.0f;
+        }
+        else {
+            spd = 1.0f;
+        }
+
         if (movePos[0] < spd && movePos[0] > -spd && movePos[1] < spd && movePos[1] > -spd) {
             result |= 2;
         }
@@ -786,7 +794,8 @@ int ccSpcChar::HitCheck(float* movePos)
         sceVu0CopyVector(bp, hp1);
         ap[2] += bodyHit.height;
         bp[2] += bodyHit.height;
-        if (ccHitCheckLM2(ap, bp, 0x40000001) != -1.0f) {
+        dd = ccHitCheckLM2(ap, bp, 0x40000001);
+        if (dd != -1.0f) {
             ZERO_VECTOR(movePos);
         }
     }
