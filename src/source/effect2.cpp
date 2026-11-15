@@ -645,6 +645,9 @@ void ccFallElement::Main()
     int allEnd;
     float speed[4];
 
+    // Unused
+    float velocity = m_velocity;
+
     switch (m_proccess) {
     case 0:
         allEnd = 1;
@@ -2159,6 +2162,8 @@ void ccTreeUpheavalMngrElement::Main()
 
 void ccTreeUpheavalMngrElement::_Level3()
 {
+    // Unused
+    int level = m_level;
     int count = m_count++;
     int s;
 
@@ -2428,6 +2433,8 @@ void ccSoilUpheavalMngrElement::Main()
 
 void ccSoilUpheavalMngrElement::_Level3()
 {
+    // Unused
+    int level = m_level;
     int count = m_count++;
     int s;
 
@@ -2777,6 +2784,9 @@ void ccWaterSummonsElement::Level4()
     float r[4];
     float v;
     int elmNum = m_elmNum;
+
+    // Unused
+    int level = m_level;
     int i;
 
     for (i = 0; i < elmNum; elements++, i++) {
