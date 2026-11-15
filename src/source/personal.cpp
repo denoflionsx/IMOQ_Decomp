@@ -3786,7 +3786,7 @@ ccChar* ccAI::SearchTarget(int targetType, int forceFlag)
             rp = SearchTargetNear(targetType, forceFlag);
             break;
         case 1:
-            rp = getPartyMenberChar(0)->targetChar;
+            rp = getPartyMenberChar(0)->GetTargetChar();
             if (ccCheckTarget(rp) && !rp->condition.dead) {
                 if (rp->GetBaseParam()->type & bodyPtr->GetBaseParam()->type) {
                     rp = 0;
