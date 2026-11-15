@@ -723,7 +723,7 @@ int ccSpcChar::HitCheck(float* movePos)
     }
 
     if (CheckControlMode()) {
-        msk = bodyHit.mask;
+        msk = bodyHit.GetMask();
         bodyHit.mask = -8;
     }
 

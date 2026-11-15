@@ -365,6 +365,11 @@ public:
     void HitEnable();
     void HitDisable();
     int CollisionDetection();
+
+    int GetMask()
+    {
+        return mask;
+    }
 }; /* size 0x50 */
 
 ccGimmickParam* ccGetGimmickParam(int i);
