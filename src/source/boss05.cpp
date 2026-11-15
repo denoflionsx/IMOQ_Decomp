@@ -1581,11 +1581,8 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
                 }
 
                 if (((ccBossParam*)br->personality)->PPcount == 300) {
-                    ccBoss05Brother* p = m_brotherP;
+                    ccBoss05Brother* p = br == m_brotherP ? m_brotherM : m_brotherP;
 
-                    if (br == p) {
-                        p = m_brotherM;
-                    }
 
                     effProtect(p, 0, 2);
                     ((ccBossParam*)p->personality)->PP = 0;
