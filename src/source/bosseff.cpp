@@ -446,7 +446,7 @@ ccBossEffEruption::ccBossEffEruption(float* pos, short tex)
     startParticleGenerator(gp);
 }
 
-// FAKEMATCH: dropped ccBossEffThunder stand-in
+// FAKEMATCH
 static ccEffObj* DroppedThunder()
 {
     ccStream* ccsc;
@@ -3440,7 +3440,7 @@ void ccBossEffNeedle::Draw()
     trans2 = t2;
 }
 
-// FAKEMATCH: dropped ccBossEffNeedleShot stand-in
+// FAKEMATCH
 static ccObj* DroppedNeedleShot()
 {
     return new ccObj(ccStream::GetCCSAdrs("xeffect"), "OBJ_ex31les0");
@@ -4100,7 +4100,7 @@ void ccBossEffThunderStorm::Draw()
     }
 }
 
-// FAKEMATCH: dropped-function stand-in
+// FAKEMATCH
 static ccEff* DroppedCorona()
 {
     return new ccEff(ccStream::GetCCSAdrs("particle"), "EFF_x000", 1);

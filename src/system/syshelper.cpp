@@ -15,6 +15,7 @@ int ccCmpChunkName(const char* name1, const char* name2)
         && *(const u64*)(name1 + 16) == *(const u64*)(name2 + 16) && ((*(const u64*)(name1 + 24) ^ *(const u64*)(name2 + 24)) & 0x0000FFFFFFFFFFFFull) == 0) {
         return 1;
     }
+
     return 0;
 }
 
