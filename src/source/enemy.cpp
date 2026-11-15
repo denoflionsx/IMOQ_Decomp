@@ -721,6 +721,7 @@ void ccEnemy::animEnemy()
     float lcr;
     signed short lact;
 
+    lspf = 0.0f; // FAKEMATCH
     if (anmNumOld != anmNum) {
         strcpy((char*)anmName1, anmTbl[anmNum]);
         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmName1, 0), 0);
@@ -1690,6 +1691,7 @@ unsigned char ccEnemy::selectTarget(int lttype)
     signed short min;
     signed short art;
 
+    fart = 0.0f; // FAKEMATCH
     tt = cmndPcRoot;
     pcnum = 0;
     alivenum = 0;
