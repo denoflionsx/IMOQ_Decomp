@@ -244,7 +244,8 @@ ROOTTOWN02::ROOTTOWN02()
     desc.mipmap = 0;
     desc.pos[0].x = 0x380;
     desc.pos[0].y = 0;
-    texChunk = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc);
+    texc = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc);
+    texChunk = texc;
     obj = (ccObj*)waterAnm[0]->GetSubstAdrsF("OBJ_sr2wat00", 0);
     ChangeTexOf(obj, texChunk, 0);
 }

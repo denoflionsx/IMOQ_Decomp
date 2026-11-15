@@ -11577,6 +11577,8 @@ void ccMenuCtrl::ControllerMenu()
             proccess++;
         }
         else if (i == saveData->assignPADok) {
+            char* str;
+
             ml->index = ml->select;
             SetCamType(saveData, ml->select);
             setCameraCtrlType(ml->select);

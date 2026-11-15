@@ -1991,7 +1991,8 @@ void WORLD::Init()
         desc.mipmap = 0;
         desc.pos[0].x = 0x380;
         desc.pos[0].y = 0;
-        texChunk = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc);
+        texc = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc);
+        texChunk = texc;
         ChangeTexOf(obj, texChunk, 0);
     }
     else {
@@ -2328,7 +2329,8 @@ found:
     desc.pos[0].x = 0x380;
     desc.pos[0].y = 0;
     if (!texChunk) {
-        texChunk = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc);
+        texc = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc);
+        texChunk = texc;
     }
 
     if (waterSurface2) {

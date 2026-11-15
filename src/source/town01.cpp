@@ -110,6 +110,7 @@ ROOTTOWN01::ROOTTOWN01()
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     unsigned int fogcolor;
+    ccTexChunk* texc;
 
     townCode = 0;
     worldman->mapLayer = new ccLayer(50, 0);
@@ -190,7 +191,8 @@ ROOTTOWN01::ROOTTOWN01()
     desc.mipmap = 0;
     desc.pos[0].x = 0x380;
     desc.pos[0].y = 0;
-    texChunk = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc);
+    texc = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc);
+    texChunk = texc;
     obj = (ccObj*)GetSubst(waterAnm[0], watername[0]);
     ChangeTexOf(obj, texChunk, 0);
     waterObj[0] = obj;
