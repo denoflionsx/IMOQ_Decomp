@@ -1171,7 +1171,7 @@ void bgmChurch()
         }
 
         dist = per / 35.0f;
-        vol = (unsigned int)(2.56f * dist);
+        vol = 2.56f * dist;
         volume = (vol * ccSnd->bgmVol) >> 8;
         if (hdSynPortVol[1] != volume) {
             ccPortVolSet(1, vol);
