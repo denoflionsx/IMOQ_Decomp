@@ -6902,11 +6902,6 @@ void ccMenuCtrl::ImportantItemMenu()
     int x;
     ccItemList* il;
     int useful;
-    int fn;
-    int rn;
-    int pn;
-    char* strT;
-    int in;
 
     ml = &menuList[menu];
     switch (proccess) {
@@ -7019,9 +7014,14 @@ void ccMenuCtrl::ImportantItemMenu()
         break;
     case 2:
         if (!menuStatus) {
+            ccItemList* il;
+            int in;
+            int fn;
+
             SetImportantItemList(ml->page, itlist, 1);
             il = &itlist[ml->select];
-            UseItemSelf((il->category << 16) | (il->id & 0xFFFF));
+            in = (il->category << 16) | (il->id & 0xFFFF);
+            UseItemSelf(in);
             if (il->category == 15 && il->id == 49) {
                 CloseMenu();
                 break;
@@ -7057,6 +7057,9 @@ void ccMenuCtrl::ImportantItemMenu()
         break;
     case 20:
         if (!menuStatus) {
+            int rn;
+            int pn;
+
             // Three grunty kinds, tried from a random start
             rn = rand() % 3;
             pn = -1;
@@ -7099,6 +7102,8 @@ void ccMenuCtrl::ImportantItemMenu()
         break;
     case 10:
         if (!menuStatus) {
+            char* strT;
+
             strT = ccKanjiStrSeparate(itemMenuHelp[waitCount], 1);
             if (strT[0] == 0) {
                 ccMsg->OpenInfo(ccKanjiStrSeparate(itemMenuHelp[waitCount], 0), 0, 0, 0, -1, -1);
@@ -12705,9 +12710,9 @@ void ccMenuCtrl::PcMenu()
 {
     ccMenuList* ml;
     int tf;
-    ccEvMsgData* msg;
-    ccEvMsgData** msgp;
     ccCharBaseParam* base;
+    ccEvMsgData** msgp;
+    ccEvMsgData* msg;
     int i;
 
     ml = &menuList[menu];
@@ -12787,7 +12792,9 @@ void ccMenuCtrl::PcMenu()
 
         proccess++;
         break;
-    case 1:
+    case 1: {
+        int i;
+
         Select(0, 0, 0);
         if (!ccCheckTarget(cmndTarget) || game->inBattle) {
             CloseMenu();
@@ -12813,6 +12820,7 @@ void ccMenuCtrl::PcMenu()
             ccMsg->Close();
         }
         break;
+    }
     }
 }
 
