@@ -2931,6 +2931,9 @@ void ccThunderSummonsElement::_Init()
     float epP[4];
     float mat[4][4];
 
+    // Unused
+    float rot = 0.0f;
+
     memset(m_smallThunderTbl, 0, sizeof(m_smallThunderTbl));
     thunder = m_thunderTbl;
     for (int i = 0; i < 6; i++) {
@@ -4841,6 +4844,9 @@ void ccDarkElement::Draw()
 ccThunderElement::ccThunderElement()
 {
     ccStream* ccscPtcl = ccStream::GetCCSAdrs("particle");
+
+    // Unused
+    CONNECTION_T* co = m_connection;
 
     m_bow = new ccClump(ccscPtcl, "CMP_x012");
     m_bow->SetFogSw(0);
