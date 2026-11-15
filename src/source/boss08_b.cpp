@@ -997,13 +997,12 @@ void ccBoss08_b::OnThinkBodyPress()
             float p2centerDirc;
             int half;
             sceVu0FVECTOR tposP;
-            int i;
 
             tbl = m_aiElements;
             half = 8;
             ccTransPosW2P(tposP, targetPos);
             p2centerDirc = ccGetDirc(tposP, centerPosP);
-            for (i = 0; i < half; i++) {
+            for (int i = 0; i < half; i++) {
                 d = p2centerDirc + 3.1415927f * i / half;
                 if (d > 3.1415927f) {
                     d -= 6.2831855f;
@@ -1017,7 +1016,7 @@ void ccBoss08_b::OnThinkBodyPress()
                 tbl++;
             }
 
-            for (i = half; i < 16; i++) {
+            for (int i = half; i < 16; i++) {
                 d = p2centerDirc - 3.1415927f * (i - half + 1) / half;
                 if (d < -3.1415927f) {
                     d += 6.2831855f;
@@ -1088,11 +1087,14 @@ void ccBoss08_b::OnThinkBodyPress()
     }
     case 3: {
         if (count <= 60) {
+            BODYELEMENT_T* elm;
+            int half;
             sceVu0FVECTOR tposP;
             sceVu0FVECTOR elmPosP;
-            BODYELEMENT_T* elm;
             int i;
 
+            // Unused
+            half = 8;
             ccTransPosW2P(tposP, targetPos);
             elm = m_aiElements;
             for (i = 0; i < 16; i++) {
