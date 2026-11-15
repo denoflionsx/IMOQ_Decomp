@@ -24,11 +24,6 @@
 
 static void BgmRead(void* data);
 
-inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h)
-{
-    l->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, 1.0f);
-}
-
 inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
 {
 #pragma stale_hascall(0, 0, 1)
@@ -263,7 +258,7 @@ void Audio_control::SetData()
     }
 
     ScrLayer = new ccLayer(0x81, 0);
-    SetViewFrame(ScrLayer, Tmpsize.x, Tmpsize.y, Tmpsize.wid, Tmpsize.hi);
+    ScrLayer->SetFrame(Tmpsize.x, Tmpsize.y, Tmpsize.wid, Tmpsize.hi);
     mask->SetDrawLayer(layer);
     mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
     scrmask->SetDrawLayer(ScrLayer);
