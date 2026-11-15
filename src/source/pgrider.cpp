@@ -500,9 +500,9 @@ int ccPucciguso::ControlMove()
 
         jd = RAD2DEG(PI + rr);
         cameraGetRot(tp, camID);
-        cd = ff = RAD2DEG(PI + tp[2]) - 0x8000;
+        cd = (float)(RAD2DEG(PI + tp[2]) - 0x8000);
         deg = cd - jd;
-        rr = DEG2RAD(deg);
+        ff = DEG2RAD(deg);
         if (!runFlag) {
             speedRate = pow / 140.0f;
             if (speedRate > 1.3f) {
@@ -516,8 +516,8 @@ int ccPucciguso::ControlMove()
         }
 
         nowSpeed = sp;
-        movePos[0] = sp * sinf(rr);
-        movePos[1] = -sp * cosf(rr);
+        movePos[0] = sp * sinf(ff);
+        movePos[1] = -sp * cosf(ff);
         moveSpeed[0] += 0.08f * (movePos[0] - moveSpeed[0]);
         moveSpeed[1] += 0.08f * (movePos[1] - moveSpeed[1]);
         movePos[0] = moveSpeed[0];
