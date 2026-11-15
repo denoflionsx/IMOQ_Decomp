@@ -41,6 +41,8 @@ int EigenVector(float* t, float* v0, float (*m)[4])
     return maxf < 1e-11f ? -1 : 1;
 }
 
+// Retail does not inline this
+#pragma dont_inline on
 // Orthonormal basis; ev and t are its first two columns
 void EigenVec2Mat(float (*smat)[4], float* ev, float* t)
 {
@@ -62,10 +64,8 @@ void EigenVec2Mat(float (*smat)[4], float* ev, float* t)
     smat[0][2] = mv2[0];
     smat[1][2] = mv2[1];
     smat[2][2] = mv2[2];
-
-    // FAKEMATCH: blocks inlining
-    (void)0;
 }
+#pragma dont_inline reset
 
 void m2a(float* a, float (*m)[4])
 {
