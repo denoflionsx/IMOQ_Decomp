@@ -504,6 +504,9 @@ void ccMenuWindow::DispSquareName(spointer w, int h)
 // Tab n of m is selected, sn cells wide
 void ccMenuWindow::DispSquareTag(int w, int h, int n, int m, int sn)
 {
+    // Unused
+    float x = dx;
+    float y = dy;
     char uc1[32];
     char uc2[32];
     int id1;
