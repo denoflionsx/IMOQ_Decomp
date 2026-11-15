@@ -412,11 +412,6 @@ void ccLoadResourceFL()
     }
 }
 
-static inline unsigned int BlockOf(ccRingBufferTh* r)
-{
-    return r->blockSize;
-}
-
 void FileReadTh(ccTscb* tsm)
 {
     ccRingBufferTh* rp;
@@ -440,7 +435,7 @@ void FileReadTh(ccTscb* tsm)
         rp = (ccRingBufferTh*)tsm->param[2];
         ccCd = (ccCdvd*)tsm->param[3];
         ccCd = (ccCdvd*)tsm->param[3];
-        blocksize = BlockOf(rp);
+        blocksize = rp->GetBlockSize();
         while (rest) {
             rsize = rp->CheckWriteBlock(&radrs);
             if (rsize) {

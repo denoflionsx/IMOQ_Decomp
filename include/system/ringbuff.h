@@ -51,6 +51,10 @@ public:
     unsigned int CheckReadBlock(char** radrs);
     void SetReadBlock(unsigned int rsize);
     void* GetReadPointer();
+    unsigned int GetBlockSize()
+    {
+        return blockSize;
+    }
     void SetReadPointer(void* adrs);
     unsigned char ReadU8();
     unsigned short ReadU16();
