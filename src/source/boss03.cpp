@@ -65,6 +65,7 @@ public:
         gp = m_gpSmoke2;
         gp->pauseFlag = sw;
     }
+
     void SetForbid(int sw)
     {
         if (m_bInitAtOnce) {

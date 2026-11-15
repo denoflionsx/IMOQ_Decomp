@@ -52,6 +52,7 @@ public:
         : what_(s)
     {
     }
+
     virtual const char* what() const
     {
         return what_.data_.ptr_;

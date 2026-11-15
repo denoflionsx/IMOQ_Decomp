@@ -40,6 +40,7 @@ public:
     {
         link = l;
     }
+
     ccTscb* GetLink()
     {
         return link;
@@ -58,6 +59,7 @@ public:
         SleepThread();
         mask &= ~0x20;
     }
+
     int GetParamValue(int index)
     {
         return param[index];

@@ -66,6 +66,7 @@ public:
             fr->status = 0;
         }
     }
+
     void mainFire(int sw)
     {
         for (int i = 0; i < 40; i++) {

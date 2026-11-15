@@ -222,10 +222,12 @@ public:
     {
         return base;
     }
+
     void* GetPersonality()
     {
         return personality;
     }
+
     int GetType()
     {
         return base->type;
@@ -255,72 +257,89 @@ public:
     {
         return affectPerson;
     }
+
     ccChar* GetTargetChar()
     {
         return targetChar;
     }
+
     short GetAffectParam(int n)
     {
         return affectParam[n];
     }
+
     short GetHP()
     {
         return HP;
     }
+
     short GetMaxHP()
     {
         return maxHP;
     }
+
     short GetSP()
     {
         return SP;
     }
+
     short GetAffectType()
     {
         return affectType;
     }
+
     short GetMaxSP()
     {
         return maxSP;
     }
+
     float GetTransparency()
     {
         return transparency;
     }
+
     float GetSetTransparency()
     {
         return setTransparency;
     }
+
     void GetPos(float* p)
     {
         sceVu0CopyVector(p, pos);
     }
+
     void GetDirc(float* d)
     {
         sceVu0CopyVector(d, dirc);
     }
+
     ccCondition* GetCondition()
     {
         ccCondition* c = &condition;
         return c;
     }
+
     ccChar* GetCmndLink()
     {
         ccChar* c = cmndLink;
         return c;
     }
+
     int GetHitAttribute()
     {
         return hitAttribute;
     }
+
     ccChar* GetCmndSort()
     {
         return cmndSort;
     }
+
     int GetConditionNum()
     {
         return conditionNum;
     }
+
     int GetSkillID()
     {
         return skillID;

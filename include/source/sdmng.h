@@ -36,22 +36,27 @@ public:
     {
         return port;
     }
+
     int GetFileNum()
     {
         return fileNum;
     }
+
     int GetResult()
     {
         return result;
     }
+
     int GetProccess()
     {
         return proccess;
     }
+
     ccSaveDataInfo* GetInfo(int n)
     {
         return &info[n];
     }
+
     ccSaveDataInfo* GetInfoPrev(int n)
     {
         return &infoPrev[n];

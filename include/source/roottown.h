@@ -42,27 +42,35 @@ public:
     virtual void Draw()
     {
     }
+
     virtual void DrawBG()
     {
     }
+
     virtual void DrawObj()
     {
     }
+
     virtual void DrawObj2()
     {
     }
+
     virtual void DrawFloor()
     {
     }
+
     virtual void DrawMap()
     {
     }
+
     virtual void DrawObj(float*)
     {
     }
+
     virtual void DrawObj2(float*)
     {
     }
+
     virtual void DrawFloor(float*)
     {
     }

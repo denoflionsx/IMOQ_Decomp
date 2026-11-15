@@ -113,6 +113,7 @@ public:
     {
         distSW = sw;
     }
+
     void SyncPos(float* p)
     {
         syncPosType = 0;

@@ -14,10 +14,12 @@ public:
     {
         return memberChar[n];
     }
+
     int GetMemberID(int n)
     {
         return memberID[n];
     }
+
     int GetNum()
     {
         return num;

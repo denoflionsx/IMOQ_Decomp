@@ -170,6 +170,7 @@ public:
             seed++;
         }
     }
+
     void EraseSeedCmndTarget()
     {
         ccBoss08Seed* seed = m_seedTbl;
@@ -183,6 +184,7 @@ public:
             seed++;
         }
     }
+
     void ShotSeed(int num)
     {
         ccBoss08Seed* tbl = m_seedTbl;

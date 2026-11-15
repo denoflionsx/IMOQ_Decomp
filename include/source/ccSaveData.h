@@ -182,14 +182,17 @@ public:
     {
         return mailList[number];
     }
+
     void SetMailStatus(int number, int status)
     {
         mailList[number] = status;
     }
+
     int GetMailOrder(int no) const
     {
         return mailOrderList[no];
     }
+
     void AddEnemyKill(int id)
     {
         enemyKillCount[id]++;
@@ -197,6 +200,7 @@ public:
             enemyKillCount[id] = 99;
         }
     }
+
     void SetEnemyKillArea(int id, int server, int a, int b, int c)
     {
         enemyKillArea[id][0] = server;
@@ -210,98 +214,122 @@ public:
     {
         return partyMemberFlag & (1 << n);
     }
+
     ccItemList* GetItemList(int n)
     {
         return itemList[n];
     }
+
     ccSpcParam* GetSpcParam(int n)
     {
         return &spcParam[n];
     }
+
     int GetDrainEvolution()
     {
         return drainEvolution;
     }
+
     int GetDtWallpaper()
     {
         return dtWallpaper;
     }
+
     GROWTH_PARAM* GetGrowth(int n)
     {
         return &growth[n];
     }
+
     int GetTimeIdolRank()
     {
         return timeIdolRank;
     }
+
     int GetDrainCount()
     {
         return drainCount;
     }
+
     int GetAreaCount()
     {
         return areaCount;
     }
+
     int GetErosion()
     {
         return erosion;
     }
+
     char* GetImpItemList()
     {
         return impItemList;
     }
+
     ccItemList* GetSpcTradeList(int n)
     {
         return spcTradeList[n];
     }
+
     int GetCircleCount()
     {
         return circleCount;
     }
+
     int GetItemBoxCount()
     {
         return itemBoxCount;
     }
+
     int GetFountainCount(int n)
     {
         return fountainCount[n];
     }
+
     int GetCrisis()
     {
         return crisis;
     }
+
     ccItemList* GetPlItemList()
     {
         return plItemList;
     }
+
     char GetMapMode(int n)
     {
         return mapMode[n];
     }
+
     int GetTalkNum(int id)
     {
         return talkNum[id];
     }
+
     int GetTactics()
     {
         return tactics;
     }
+
     int GetWebnewsList(int id)
     {
         return webnewsList[id];
     }
+
     ccItemList* GetNpcTradeList(int n)
     {
         return npcTradeList[n];
     }
+
     int GetInuCount(int n)
     {
         return inuCount[n];
     }
+
     short* GetEnemyKillArea(int n)
     {
         return enemyKillArea[n];
     }
+
     int GetPucciFoodCount(int n)
     {
         return pucciFoodCount[n];

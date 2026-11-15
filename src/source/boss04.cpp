@@ -53,6 +53,7 @@ public:
         ZERO_VECTOR(pos);
         ZERO_VECTOR(dirc);
     }
+
     ~PRED_TEXT()
     {
         delete layer;
@@ -90,6 +91,7 @@ public:
     {
         Init();
     }
+
     void Init()
     {
         ZERO_VECTOR(camPos);

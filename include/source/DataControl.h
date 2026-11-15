@@ -56,6 +56,7 @@ public:
         m_pri = 0;
         m_MEMORYCARD = 0;
     }
+
     ~Data_Control()
     {
     }

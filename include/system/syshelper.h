@@ -107,6 +107,7 @@ public:
         tbl = 0;
         Reset(0x40);
     }
+
     ~ccSubstSearchResult()
     {
         if (tbl) {

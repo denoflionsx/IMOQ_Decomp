@@ -230,30 +230,37 @@ public:
     {
         return &target[n];
     }
+
     ccEvEntry* GetEntry(int n)
     {
         return &entry[n];
     }
+
     ccEvEntryMc* GetEntryMc(int n)
     {
         return &entryMc[n];
     }
+
     ccEvAreaCode* GetAreaCode(int n)
     {
         return &areaCode[n];
     }
+
     ccEvPos* GetEvPos(int n)
     {
         return &evPos[n];
     }
+
     int GetBossEntry()
     {
         return bossEntry;
     }
+
     ccEvPoint* GetEvPoint(int index)
     {
         return &evPoint[index];
     }
+
     int GetFadeNum()
     {
         return fadeNum;

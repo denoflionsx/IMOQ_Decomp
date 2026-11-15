@@ -122,10 +122,12 @@ public:
     {
         return mainVol;
     }
+
     int GetOutputMode()
     {
         return outputMode;
     }
+
     SELECTSE* GetSelWordsBuf(int n)
     {
         return &selWordsBuf[n];

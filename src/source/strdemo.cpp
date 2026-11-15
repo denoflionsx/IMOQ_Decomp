@@ -58,6 +58,7 @@ public:
     ccRasterNoizeSD()
     {
     }
+
     void Init(ccLayer* layer)
     {
         ccRasterNoize::Init(layer);
@@ -65,6 +66,7 @@ public:
         offsY = 0;
         posY = 0;
     }
+
     int Ctrl()
     {
         SetNoize(20);
@@ -76,6 +78,7 @@ public:
 
         return 0;
     }
+
     void Setup(int py, int ph)
     {
         offsY = 0;
@@ -98,6 +101,7 @@ public:
             noize[i].Init(layer);
         }
     }
+
     void SetTex(unsigned int fx, unsigned int fy)
     {
         int i;
@@ -106,6 +110,7 @@ public:
             noize[i].SetTex(fx, fy);
         }
     }
+
     void Setup()
     {
         int i;
@@ -119,6 +124,7 @@ public:
             noize[i].Setup(py, ph);
         }
     }
+
     void Move()
     {
         int i;
@@ -134,6 +140,7 @@ public:
             }
         }
     }
+
     void MakePacket()
     {
         int i;
@@ -153,6 +160,7 @@ public:
     {
         flag = f;
     }
+
     ccRasterNoizeSDM_sc(ccStream* stream, ccLayer* layer)
     {
         Init(layer);
@@ -160,6 +168,7 @@ public:
         flag = 0;
         SetTex(896, 0);
     }
+
     void Ctrl()
     {
         if (flag) {
@@ -170,6 +179,7 @@ public:
             MakePacket();
         }
     }
+
     void Enable()
     {
         Setup();
@@ -188,12 +198,14 @@ public:
     {
         flag = f;
     }
+
     ccBufferReverce_sc(ccStream* stream, ccLayer* l_layer)
     {
         ccs = stream;
         layer = l_layer;
         flag = 0;
     }
+
     void Ctrl()
     {
         if (flag) {
@@ -218,10 +230,12 @@ public:
     {
         return layer;
     }
+
     void SetFlag(int f)
     {
         flag = f;
     }
+
     ccBufferSampling_sc(ccStream* stream, ccLayer* l_layer)
     {
         ccs = stream;
@@ -232,6 +246,7 @@ public:
         fadeAlpha0 = 0;
         fadeAlpha1 = 0;
     }
+
     void Ctrl()
     {
         int a;
@@ -275,6 +290,7 @@ public:
             break;
         }
     }
+
     void Enable(float scale, float r, unsigned int abgr)
     {
         SetReflex(scale, r, abgr);
@@ -284,6 +300,7 @@ public:
         fadeAlpha0 = 0;
         fadeAlpha1 = 0;
     }
+
     void FadeIn(int t)
     {
         int a = (signed char)(color >> 24);
@@ -309,6 +326,7 @@ public:
         flag = 0;
         fdpn = -1;
     }
+
     void Ctrl()
     {
         if (flag) {
@@ -316,6 +334,7 @@ public:
             SendPacket();
         }
     }
+
     void Clear()
     {
         if (fdpn != -1) {
@@ -325,6 +344,7 @@ public:
 
         flag = 0;
     }
+
     void Entry(unsigned int t, int c0, int c1)
     {
         float x;
@@ -361,6 +381,7 @@ public:
         flag = 0;
         alphaFadeTime = 0;
     }
+
     void Enable()
     {
         float ofs = -0.0041f;
@@ -379,6 +400,7 @@ public:
 
         flag = 2;
     }
+
     void Ctrl()
     {
         int i;
@@ -444,11 +466,13 @@ public:
             index = tbl->index;
         }
     }
+
     ~BossSkillName()
     {
         delete mask;
         delete layer;
     }
+
     void Ctrl()
     {
         if (mask) {
@@ -486,6 +510,7 @@ public:
         sd = new ccBufferShade_sc(ccs, layer);
         bsn = 0;
     }
+
     ~ccStrEffectCtrl()
     {
         delete bsn;
@@ -496,10 +521,12 @@ public:
         delete bs;
         delete layer;
     }
+
     void CtrlRn()
     {
         rn->Ctrl();
     }
+
     void Ctrl()
     {
         bs->Ctrl();
@@ -531,6 +558,7 @@ public:
     {
         Init(stream, table);
     }
+
     void Init(ccStream* stream, const ccEventObjTbl* table)
     {
         ccCoord* c;
@@ -550,6 +578,7 @@ public:
     {
         return coord;
     }
+
     void* GetObjParam()
     {
         return tbl->param;
@@ -579,6 +608,7 @@ public:
         back = this;
         next = this;
     }
+
     // Inserts after root
     void Link(ccPartList* root)
     {
@@ -640,6 +670,7 @@ public:
             delete (ccStrPart*)pt;
         }
     }
+
     void Ctrl()
     {
         ccPartList* pt;
@@ -791,6 +822,7 @@ public:
         pt->birthNum2 = param->create.birthNum2;
         pt->timeEnd = param->create.timeEnd;
     }
+
     virtual ~ccObjPartCreate0580()
     {
     }

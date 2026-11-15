@@ -68,6 +68,7 @@ public:
 
         return 0;
     }
+
     void SetSpring(float cnt, float zoom, float dec)
     {
         springCnt = cnt;

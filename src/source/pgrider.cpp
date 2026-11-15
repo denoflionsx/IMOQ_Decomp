@@ -78,6 +78,7 @@ public:
     {
         sceVu0CopyVector(pos, c->pos);
     }
+
     void SetDirc(ccChar* c)
     {
         sceVu0CopyVector(dirc, c->dirc);

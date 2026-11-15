@@ -111,6 +111,7 @@ public:
     {
         return next;
     }
+
     ccChar* GetCreator()
     {
         return creator;
@@ -130,6 +131,7 @@ public:
     {
         return ID;
     }
+
     ccChar* GetTarget()
     {
         return target;
@@ -263,6 +265,7 @@ public:
 
         return m_instance;
     }
+
     bool Entry(ccEffectElement* eff)
     {
         int no = -1;
@@ -528,11 +531,13 @@ public:
         m_scaleSpd = spd;
         m_scaleLimit = limit;
     }
+
     void SetFadeRamp(float limit, float spd)
     {
         m_fadeLimit = limit;
         m_fadeSpd = spd;
     }
+
     void FadeOut(float limit, float frames)
     {
         m_fadeLimit = limit;

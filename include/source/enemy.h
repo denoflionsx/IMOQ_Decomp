@@ -120,15 +120,19 @@ public:
     {
         return freezeFlag != 0;
     }
+
     virtual void think()
     {
     }
+
     virtual void action()
     {
     }
+
     virtual void exclusive()
     {
     }
+
     virtual void note(ccAnmNote* note)
     {
     }

@@ -137,6 +137,7 @@ public:
         ccsTbl[ccsNum].ofs = 0;
         ccsTbl[ccsNum].size = 0;
     }
+
     static void SetName(ccTscb* t, char* n)
     {
         t->name = n;

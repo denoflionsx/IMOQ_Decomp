@@ -59,6 +59,7 @@ public:
         : ccPrimRadiate(info, user)
     {
     }
+
     ~ccEnemyWeaponRad()
     {
     }

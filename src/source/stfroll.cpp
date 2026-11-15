@@ -77,22 +77,27 @@ public:
     {
         return m_viewBuffer;
     }
+
     char* StrBuild()
     {
         return m_strBuild;
     }
+
     char* StrStop()
     {
         return m_strStop;
     }
+
     char* StopFlgTbl()
     {
         return m_stopFlgTbl;
     }
+
     LINKELEMENT_T* LinkRoot()
     {
         return m_linkRoot;
     }
+
     float BackShadowAlpha()
     {
         return m_backShadowAlpha;
@@ -112,10 +117,12 @@ public:
         m_kanji->SetDrawLayer(l);
         m_setLayer = l;
     }
+
     void SetKt(short kt)
     {
         SetKanjiKt(m_kanji, kt);
     }
+
     unsigned char IsAllStop()
     {
         char* tbl = m_stopFlgTbl;

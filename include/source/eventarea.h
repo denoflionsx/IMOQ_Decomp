@@ -35,15 +35,19 @@ public:
     virtual void Draw()
     {
     }
+
     virtual void DrawBG()
     {
     }
+
     virtual void DrawObj()
     {
     }
+
     virtual void DrawObj2()
     {
     }
+
     virtual void DrawFloor()
     {
     }

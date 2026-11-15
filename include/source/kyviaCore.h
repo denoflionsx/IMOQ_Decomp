@@ -132,6 +132,7 @@ public:
     {
         kAtkFlg = f;
     }
+
     void SetDammyBossCam(ccBossCam* c)
     {
         DammyBossCam = c;

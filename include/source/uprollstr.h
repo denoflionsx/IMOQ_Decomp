@@ -52,6 +52,7 @@ public:
         before = this;
         next = this;
     }
+
     ~ccList2()
     {
         next->before = before;

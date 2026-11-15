@@ -62,14 +62,17 @@ public:
         color[0][0] = (col & 0xFF) | ((col & 0xFF00) << 24);
         color[0][1] = (color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);
     }
+
     void SetColor(int n)
     {
         SetColor(ccSpriteColorTable[n]);
     }
+
     void SetAlpha(int a)
     {
         color[0][1] = (color[0][1] & 0xFF) | ((ulong)a << 32);
     }
+
     void SetSize(int w, int h)
     {
         sx = w;
@@ -77,32 +80,38 @@ public:
         sy = h;
         sv = h;
     }
+
     void SetDrawSize(float w, float h)
     {
         sx = w;
         sy = h;
     }
+
     void SetTexelSize(int w, int h)
     {
         su = w;
         sv = h;
     }
+
     void SetDrawPos(int x, int y)
     {
         dx = x;
         dy = y;
     }
+
     void SetTexPos(int u, int v, int i)
     {
         wu = u << 4;
         wv = v << 4;
         wi = i;
     }
+
     void SetCenter(float x, float y)
     {
         cx = x;
         cy = y;
     }
+
     void Scale(float s)
     {
         sx *= s;
@@ -110,27 +119,33 @@ public:
         cx *= s;
         cy *= s;
     }
+
     void SetPos(float x, float y)
     {
         dx = x;
         dy = y;
     }
+
     void SetRotate(float r)
     {
         rot = r;
     }
+
     void OnCtrl(int f)
     {
         ctrl |= f;
     }
+
     void OffCtrl(int f)
     {
         ctrl &= ~f;
     }
+
     void SetDrawLayer(ccLayer* l)
     {
         layer = l;
     }
+
     ccLayer* GetDrawLayer()
     {
         return layer;

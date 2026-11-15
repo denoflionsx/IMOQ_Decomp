@@ -69,14 +69,17 @@ public:
     {
         zbuffAdrs = ccGetPageAdrs(type, x, y) << 5;
     }
+
     void SetShift(unsigned char value)
     {
         shift = value;
     }
+
     void SetAlpha(unsigned char value)
     {
         alpha = value;
     }
+
     void SetMulti(unsigned char value)
     {
         multi = value;

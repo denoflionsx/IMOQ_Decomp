@@ -39,12 +39,14 @@ public:
         nowFrame = 0;
         nowKey = 0;
     }
+
     ~NSPLINE()
     {
         if (path) {
             delete[] path;
         }
     }
+
     void SetKey(int index, float value)
     {
         if (index < keyNum) {
@@ -55,14 +57,17 @@ public:
             path[index].val = value;
         }
     }
+
     void SetKeyNum(int num)
     {
         keyNum = num;
     }
+
     void SetSize(int length)
     {
         size = length;
     }
+
     float GetValue(float step)
     {
         float t;

@@ -119,10 +119,12 @@ public:
     {
         return reskanji;
     }
+
     void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
     {
         l->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, ay);
     }
+
     void SetViewFrameAx(ccLayer* l, float x, float y, float w, float h, float ax, float ay)
     {
         l->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, ax, ay);

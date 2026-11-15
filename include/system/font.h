@@ -26,6 +26,7 @@ public:
         dx = x;
         dy = y;
     }
+
     void SetLocate(float x, float y)
     {
         dx = x * sx;
@@ -46,6 +47,7 @@ public:
     {
         Init(3, 16);
     }
+
     ccKanji(int l, int m)
     {
         Init(l, m);

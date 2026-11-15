@@ -273,12 +273,14 @@ public:
     {
         levelOld = level;
     }
+
     void Invite()
     {
         inviteFlag = 1;
         actType = 0x5F;
         arrivalChatCnt = -1;
     }
+
     bool CheckArmsRange(float d)
     {
         bool hit;
@@ -292,6 +294,7 @@ public:
 
         return hit;
     }
+
     ccChar* GetBodyPtr()
     {
         return bodyPtr;
@@ -322,6 +325,7 @@ public:
     {
         return time;
     }
+
     ccAISysMsg* NewMessage()
     {
         int i;
@@ -340,6 +344,7 @@ public:
 
         return 0;
     }
+
     ccAISysMsg* SearchQueued(int n)
     {
         int i;
@@ -352,6 +357,7 @@ public:
 
         return 0;
     }
+
     ccAISysMsg* SearchQueuedP(int n, int p, void* ptr)
     {
         int i;
@@ -364,6 +370,7 @@ public:
 
         return 0;
     }
+
     // n is the message class (name's high 16 bits)
     ccAISysMsg* SearchMessage(unsigned int n, unsigned short r)
     {
@@ -377,6 +384,7 @@ public:
 
         return 0;
     }
+
     void Deliver()
     {
         int i;
@@ -388,6 +396,7 @@ public:
             }
         }
     }
+
     ccAI* EntryAI(int n)
     {
         int i;
@@ -400,6 +409,7 @@ public:
 
         return 0;
     }
+
     int EntryIndex(int n)
     {
         int i;
@@ -412,6 +422,7 @@ public:
 
         return -1;
     }
+
     ccChar* CheckEntryChar(int n)
     {
         int i;
@@ -424,6 +435,7 @@ public:
 
         return 0;
     }
+
     void Withdrawal(int id)
     {
         int i;

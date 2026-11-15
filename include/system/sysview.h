@@ -27,10 +27,12 @@ public:
     {
         Init(0);
     }
+
     ccCam(ccCamChunk* chunk)
     {
         Init(chunk);
     }
+
     ~ccCam()
     {
     }

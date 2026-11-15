@@ -96,6 +96,7 @@ public:
         delete maskLayer;
         delete layer;
     }
+
     void SetView(ccLayer* l)
     {
         ccAnm* a;
@@ -13589,6 +13590,7 @@ void ccMenuCtrl::ReplaceItemMenu()
                     panelStatus = 3;
                 }
             }
+
             SetItemList(0, ml->page, itlist, 0);
             il = &itlist[ml->select];
             saveData->DelItem(0, il->category, il->id, 99);
@@ -13686,6 +13688,7 @@ void ccMenuCtrl::ReplaceItemMenu()
                     panelStatus = 3;
                 }
             }
+
             proccess++;
         }
         break;

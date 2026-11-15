@@ -210,6 +210,7 @@ public:
     {
         return level;
     }
+
     int GetDownRoom()
     {
         return DownRoom[level];

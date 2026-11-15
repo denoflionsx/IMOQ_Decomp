@@ -46,6 +46,7 @@ public:
         m_endRot = m_rot;
         m_endAbgr = m_abgr;
     }
+
     void SetLayer(ccLayer* l)
     {
         if (!l) {
@@ -55,6 +56,7 @@ public:
             m_setLayer = l;
         }
     }
+
     ~ccBossBlur()
     {
         delete m_defLayer;
@@ -66,6 +68,7 @@ public:
         m_enabled = 1;
         m_exit = 0;
     }
+
     // Fades out from the current parameters
     void Disable()
     {
@@ -74,22 +77,27 @@ public:
         m_endRot = m_rot;
         m_endAbgr = m_abgr;
     }
+
     void SetFunc(void (*func)(float*, float*, unsigned int*))
     {
         m_func = func;
     }
+
     void SetAbgr(unsigned int abgr)
     {
         m_abgr = abgr;
     }
+
     unsigned int GetAbgr()
     {
         return m_abgr;
     }
+
     void SetScale(float scale)
     {
         m_scale = scale;
     }
+
     void SetRot(float rot)
     {
         m_rot = rot;
@@ -304,46 +312,57 @@ public:
     {
         return epitaph;
     }
+
     virtual int CheckExit()
     {
         return exit;
     }
+
     virtual void OffExit()
     {
         exit = 0;
     }
+
     virtual void OnExit()
     {
         exit = 1;
     }
+
     virtual void OffDraw()
     {
         drawSW = 0;
     }
+
     virtual void OnDraw()
     {
         drawSW = 1;
     }
+
     virtual void OffBodyHit()
     {
         bodyHitSW = 0;
     }
+
     virtual void OnBodyHit()
     {
         bodyHitSW = 1;
     }
+
     virtual void OffCheatHP()
     {
         cheatHP = 0;
     }
+
     virtual void OnCheatHP()
     {
         cheatHP = 1;
     }
+
     virtual signed short GetPP()
     {
         return ((ccBossParam*)personality)->PP;
     }
+
     virtual signed short GetMaxPP()
     {
         return ccGetBossParam(base->id)->maxPP;
@@ -355,29 +374,36 @@ public:
         master = m;
         slaveID = n;
     }
+
     ccBoss* GetMaster()
     {
         return master;
     }
+
     void SetStopTime(int t)
     {
         m_stopTime = t;
         m_stopCounter = 0;
     }
+
     virtual void Order(int on)
     {
         orderNum = on;
     }
+
     virtual int CheckSlaveID()
     {
         return slaveID;
     }
+
     virtual void Action()
     {
     }
+
     virtual void Think()
     {
     }
+
     virtual void Slave()
     {
     }

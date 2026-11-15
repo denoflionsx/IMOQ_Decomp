@@ -6,9 +6,11 @@ public:
     bad_alloc()
     {
     }
+
     virtual ~bad_alloc()
     {
     }
+
     virtual const char* what() const
     {
         return "bad_alloc";

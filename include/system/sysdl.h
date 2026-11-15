@@ -23,6 +23,7 @@ public:
     ccDrawPacket()
     {
     }
+
     ccDrawPacket(int size)
     {
         Init(size);

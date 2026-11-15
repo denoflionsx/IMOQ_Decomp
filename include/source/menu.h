@@ -268,6 +268,7 @@ public:
     {
         forbid = f;
     }
+
     void RequestStreamMenu(int n, int flag)
     {
         streamNum = n;
@@ -276,6 +277,7 @@ public:
         mode = 0;
         firstTime = 1;
     }
+
     ccLayer* GetMenuLayer()
     {
         return menuLayer;

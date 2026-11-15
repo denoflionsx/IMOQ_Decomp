@@ -20,6 +20,7 @@ public:
         : second_(y)
     {
     }
+
     T2& second()
     {
         return second_;
@@ -32,6 +33,7 @@ public:
         : compressed_pair_imp<T1, T2>(y)
     {
     }
+
     T2& second()
     {
         return compressed_pair_imp<T1, T2>::second();
@@ -54,24 +56,29 @@ public:
         , data_(0)
     {
     }
+
     ~__vector_pod()
     {
         if (data_) {
             ::operator delete(data_);
         }
     }
+
     T*& begin()
     {
         return data_;
     }
+
     T* end()
     {
         return begin() + size();
     }
+
     unsigned int size() const
     {
         return size_;
     }
+
     T& operator[](unsigned int n)
     {
         return data_[n];
@@ -117,29 +124,36 @@ public:
         __vector_imp<T>::insert((unsigned int*)position, 1, (const unsigned int&)x);
         return begin() + offset;
     }
+
     ~vector()
     {
     }
+
     T* begin()
     {
         return (T*)__vector_imp<T>::begin();
     }
+
     T* end()
     {
         return (T*)__vector_imp<T>::end();
     }
+
     unsigned int size() const
     {
         return this->size_;
     }
+
     T& operator[](unsigned int n)
     {
         return reinterpret_cast<T&>(__vector_imp<T>::operator[](n));
     }
+
     T& at(unsigned int n)
     {
         return (T&)__vector_imp<T>::at(n);
     }
+
     void push_back(const T& x)
     {
         this->insert(__vector_imp<T>::end(), 1, (const unsigned int&)x);

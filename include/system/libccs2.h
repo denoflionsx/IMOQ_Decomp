@@ -112,6 +112,7 @@ public:
             return _AnimateForward(frameSpd);
         }
     }
+
     unsigned int GetAnmFrameMax()
     {
         return anmChunk->frameMax;

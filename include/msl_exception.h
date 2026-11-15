@@ -9,9 +9,11 @@ public:
     exception()
     {
     }
+
     virtual ~exception()
     {
     }
+
     virtual const char* what() const
     {
         return "exception";

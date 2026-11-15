@@ -99,6 +99,7 @@ public:
     ccRasterNoizeMenuSD()
     {
     }
+
     void Setup(int py, int ph)
     {
         offsY = 0;

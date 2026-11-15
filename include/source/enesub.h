@@ -41,6 +41,7 @@ public:
         packetSize = 0;
         packetTop = 0;
     }
+
     ~ccPrimPacket()
     {
     }
@@ -97,6 +98,7 @@ public:
     {
         return user;
     }
+
     virtual void ctrl()
     {
     }
@@ -254,6 +256,7 @@ public:
         user = op;
         frameNum = 0;
     }
+
     ~ccEnemyDust()
     {
         info = 0;

@@ -155,6 +155,7 @@ public:
     {
         return registry[n].charPtr;
     }
+
     int GetSpcID(int n)
     {
         return registry[n].id;

@@ -134,6 +134,7 @@ public:
         layer = l;
         root = 0;
     }
+
     ~ccStreamDrawLayer()
     {
         ccStreamDrawObj* nxt;

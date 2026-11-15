@@ -29,6 +29,7 @@ public:
     {
         return effsw;
     }
+
     void ChangeAnm(const char* name)
     {
         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), 0);

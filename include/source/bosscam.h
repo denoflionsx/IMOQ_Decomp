@@ -67,10 +67,12 @@ public:
     {
         return Xrot;
     }
+
     void SetInitLockFlag(unsigned char f)
     {
         InitLock = f;
     }
+
     void SetZrotControlFlag(unsigned char f)
     {
         ZrotControlFlg = f;

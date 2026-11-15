@@ -110,14 +110,17 @@ public:
     {
         return floorPrev;
     }
+
     int GetStatus()
     {
         return status;
     }
+
     void SetEnableResetFlag(int f)
     {
         enableReset = f;
     }
+
     float GetInBattleDist()
     {
         return inBattleDist;

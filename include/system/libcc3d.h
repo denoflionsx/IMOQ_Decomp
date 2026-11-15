@@ -93,15 +93,18 @@ public:
             _SetLWMatrix();
         }
     }
+
     void SetLocalTp(float tp)
     {
         localtp = tp;
     }
+
     void GetWorldPos(float* p)
     {
         UpdateLWMatrix();
         sceVu0CopyVector(p, lwMatrix[3]);
     }
+
     void SetTransMatrix(float* p)
     {
         sceVu0UnitMatrix(matrix);
@@ -243,14 +246,17 @@ public:
     {
         shadowAlpha = ((int)(256.0f * a) + 1) >> 1;
     }
+
     void ResetShadowAlpha(int a)
     {
         shadowAlpha = a;
     }
+
     void AddLightGrp(ccLight* l)
     {
         lightGrp.AddGrp(l);
     }
+
     void DelLightGrp(ccLight* l)
     {
         lightGrp.DelGrp(l);
@@ -316,6 +322,7 @@ public:
     {
         intensity = value;
     }
+
     float* GetColor()
     {
         return color;
@@ -336,11 +343,13 @@ public:
     {
         Init(chunk);
     }
+
     ccOmniLight(ccLightChunk* c)
         : ccLight(c, 0)
     {
         Init(c);
     }
+
     ~ccOmniLight()
     {
     }
@@ -526,6 +535,7 @@ public:
     {
         Init(chunk, boneObjTbl, boneObjNum);
     }
+
     ccModel(const ccModel& orig)
     {
         Copy(orig);
@@ -561,6 +571,7 @@ public:
         : ccModel(chunk, boneObjTbl, boneObjNum)
     {
     }
+
     ccShadowModel(const ccShadowModel& orig)
         : ccModel(orig)
     {
@@ -803,6 +814,7 @@ public:
         u = m.u;
         v = m.v;
     }
+
     ccMaterial(ccMaterialChunk* chunk)
     {
         Init(chunk);
@@ -843,6 +855,7 @@ public:
     {
         return prim;
     }
+
     void SetPrim(int value)
     {
         prim = value;
@@ -891,6 +904,7 @@ public:
         next = root;
         root = this;
     }
+
     int IsEmpty()
     {
         if (texRoot == 0 && clutRoot == 0) {
@@ -998,6 +1012,7 @@ public:
     {
         Init(chunk);
     }
+
     ccPart(ccPartChunk* chunk, ccCoordChunk* coord)
     {
         Init(chunk);

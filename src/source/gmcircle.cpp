@@ -61,6 +61,7 @@ public:
     {
         delete eff;
     }
+
     void Move()
     {
         if (status) {

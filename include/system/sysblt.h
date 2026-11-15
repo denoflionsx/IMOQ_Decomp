@@ -26,20 +26,24 @@ public:
     ccBltData()
     {
     }
+
     ccBltData(unsigned char type, unsigned char psm, unsigned short w, unsigned short h)
     {
         Init(type, psm, w, h);
     }
+
     ~ccBltData()
     {
         if (dupFlag) {
             ccFree(dataAdrs);
         }
     }
+
     void SetBuffAdrs(short adrs)
     {
         bitbltbuf.DBP = bitbltbuf.SBP = adrs;
     }
+
     // Skips data already in VRAM
     void MakePacketLoadData(ccLayer* layer, int num, _sceDmaTag* tag)
     {
@@ -47,6 +51,7 @@ public:
             MakePacketLoadDataSub(layer, num, tag);
         }
     }
+
     void MakePacketLoadData(ccLayer* layer, _sceDmaTag* tag)
     {
         if (~flag & 2) {
