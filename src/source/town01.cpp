@@ -693,8 +693,7 @@ void ROOTTOWN01::Draw()
     cpos[0] = cx;
     cpos[1] = cy;
     cpos[2] = 0.0f;
-    i = NearestWater(waterObj, pos, cpos);
-    ObjPos(waterObj[i], pos);
+    ObjPos(waterObj[NearestWater(waterObj, pos, cpos)], pos);
     worldman->SetActiveLayer(1);
     for (i = 0; i < sizeof(RT_OBJTABLE00) / sizeof(STATIC_OBJ_INFO); i++) {
         if (anmArray[i]->type == 0) {
