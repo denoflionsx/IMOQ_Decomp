@@ -79,8 +79,7 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
     }
 
     SetTexPos(96, 96, 3);
-    su = 16;
-    sv = 20;
+    SetTexelSize(16, 20);
     for (int i = 0; i < 12; i++) {
         if (!cursolAlpha[i]) {
             continue;
@@ -122,16 +121,13 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
 
         if (df & 2) {
             SetAlpha(cursolAlpha[i]);
-            sx = 16.0f;
-            sy = 20.0f;
+            SetDrawSize(16.0f, 20.0f);
             SetPos(cursolX[i], cursolY[i]);
             MakePacket(0, 1);
-            sx = cursolW[i];
-            sy = 20.0f;
+            SetDrawSize(cursolW[i], 20.0f);
             SetPos(16.0f + cursolX[i], cursolY[i]);
             MakePacket(1, 1);
-            sx = 16.0f;
-            sy = 20.0f;
+            SetDrawSize(16.0f, 20.0f);
             SetPos(16.0f + cursolX[i] + cursolW[i], cursolY[i]);
             MakePacket(2, 1);
         }
@@ -142,8 +138,7 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
 
         SetAlpha(a);
         SetType(2);
-        sx = 20.0f;
-        sy = 20.0f;
+        SetDrawSize(20.0f, 20.0f);
         ofs = cursolAlpha[cursolIndex];
         if (ofs > 96.0) {
             ofs /= 10.0f;
@@ -197,8 +192,7 @@ void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int 
         SetCenter(-7.0f, -8.0f);
         Scale(spd);
         MakePacket(26, 1);
-        cx = 0.0f;
-        cy = 0.0f;
+        SetCenter(0.0f, 0.0f);
     }
 }
 
@@ -206,32 +200,24 @@ void ccMenuWindow::SetType(int t)
 {
     switch (t) {
     case 0:
-        su = 9;
-        sv = 16;
-        sx = 9.0f;
-        sy = 16.0f;
+        SetTexelSize(9, 16);
+        SetDrawSize(9.0f, 16.0f);
         SetTexPos(0, 32, 28);
         break;
     case 2:
-        su = 16;
-        sv = 16;
-        sx = 16.0f;
-        sy = 16.0f;
+        SetTexelSize(16, 16);
+        SetDrawSize(16.0f, 16.0f);
         SetTexPos(0, 48, 16);
         break;
     case 3:
-        su = 24;
-        sv = 24;
-        sx = 24.0f;
-        sy = 24.0f;
+        SetTexelSize(24, 24);
+        SetDrawSize(24.0f, 24.0f);
         SetTexPos(128, 64, 2);
         break;
     case 1:
     default:
-        su = 14;
-        sv = 16;
-        sx = 14.0f;
-        sy = 16.0f;
+        SetTexelSize(14, 16);
+        SetDrawSize(14.0f, 16.0f);
         SetTexPos(0, 0, 18);
         break;
     }
@@ -281,13 +267,11 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
 
         MakePacket(38, 1);
         MakePacket(27, 1);
-        dx = x;
-        dy = y;
+        SetPos(x, y);
         SetType(1);
         break;
     case 5:
-        su = 14;
-        sv = 16;
+        SetTexelSize(14, 16);
         SetTexPos(176, 84, 4);
         SetScale(su, sv);
         MakePacket(1, 1);
@@ -320,18 +304,15 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
 
             if (code >= 110) {
                 SetTexPos(176, 68, 5);
-                su = 14;
-                sv = 16;
+                SetTexelSize(14, 16);
             }
             else if (code >= 100) {
                 SetTexPos(176, 48, 5);
-                su = 14;
-                sv = 20;
+                SetTexelSize(14, 20);
             }
             else {
                 SetTexPos(0, 0, 18);
-                su = 14;
-                sv = 16;
+                SetTexelSize(14, 16);
             }
 
             if (code == 'f' || code == 'p') {
@@ -492,8 +473,7 @@ void ccMenuWindow::DispSquare(int w, int h, char* str)
     }
 
     if (str) {
-        dx = x;
-        dy = y;
+        SetPos(x, y);
         DispLine(0, w, str);
     }
 }
@@ -517,8 +497,7 @@ void ccMenuWindow::DispSquareName(spointer w, int h)
         DispLine(2, 0, bc);
     }
 
-    dx = x;
-    dy = y;
+    SetPos(x, y);
     DispLine(5, 0, (char*)w);
 }
 
@@ -604,8 +583,7 @@ void ccMenuWindow::DispSquareTag(int w, int h, int n, int m, int sn)
     dy -= 20.0f;
     DispLine(6, 0, uc1);
     DispLine(6, 0, uc2);
-    sx = 14.0f;
-    sy = 16.0f;
+    SetDrawSize(14.0f, 16.0f);
     if (h > 0) {
         char mc[] = { 8, 1, w, 9, -1 };
 
@@ -625,8 +603,7 @@ void ccMenuWindow::DispSquareW2(int w0, int w1, int h, char* str)
     float y = dy;
 
     DispSquare(w0 + w1 + 1, h, str);
-    dx = x;
-    dy = y;
+    SetPos(x, y);
     {
         char uc[] = { 0, w0 + 1, 10, 0, w1 + 1, -1 };
 
@@ -652,8 +629,7 @@ void ccMenuWindow::DispSquareSB(int w, int h, int n0, int n1, int, char* str)
     float y = dy;
 
     DispSquare(w + 1, h, str);
-    dx = x;
-    dy = y;
+    SetPos(x, y);
     DispScrollBar(w + 1, h, n0, n1);
 }
 
@@ -663,64 +639,46 @@ void ccMenuWindow::DispScrollBar(int w, int h, int n, int m)
     float y = dy;
     float len;
 
-    su = 8;
-    sv = 16;
+    SetTexelSize(8, 16);
     SetTexPos(210, 0, 3);
     len = (h - 1) * 20;
     if (len < 0.0f) {
         len = 0.0f;
     }
 
-    sx = 8.0f;
-    sy = 12.0f;
-    dx = x;
-    dy = 8.0f + y;
+    SetDrawSize(8.0f, 12.0f);
+    SetPos(x, 8.0f + y);
     MakePacket(3, 1);
-    sx = 8.0f;
-    sy = len;
-    dx = x;
-    dy = 20.0f + y;
+    SetDrawSize(8.0f, len);
+    SetPos(x, 20.0f + y);
     MakePacket(4, 1);
-    sx = 8.0f;
-    sy = 12.0f;
-    dx = x;
-    dy = 20.0f + y + len;
+    SetDrawSize(8.0f, 12.0f);
+    SetPos(x, 20.0f + y + len);
     MakePacket(5, 1);
     if (h >= m) {
-        sx = 8.0f;
-        sy = 12.0f;
-        dx = x;
-        dy = 8.0f + y;
+        SetDrawSize(8.0f, 12.0f);
+        SetPos(x, 8.0f + y);
         MakePacket(0, 1);
-        sx = 8.0f;
-        sy = 0.5f + len;
-        dx = x;
-        dy = 20.0f + y;
+        SetDrawSize(8.0f, 0.5f + len);
+        SetPos(x, 20.0f + y);
         MakePacket(1, 1);
-        sx = 8.0f;
-        sy = 12.0f;
-        dx = x;
-        dy = 20.0f + y + len;
+        SetDrawSize(8.0f, 12.0f);
+        SetPos(x, 20.0f + y + len);
         MakePacket(2, 1);
     }
     else {
         y += n * len / m;
         len = h * len / m;
-        sx = 8.0f;
-        sy = 12.0f;
-        dx = x;
-        dy = 8.0f + y;
+        SetDrawSize(8.0f, 12.0f);
+        SetPos(x, 8.0f + y);
         MakePacket(0, 1);
-        sx = 8.0f;
-        sy = 0.5f + len;
+        SetDrawSize(8.0f, 0.5f + len);
         dx = x;
         y = 20.0f + y;
         dy = y;
         MakePacket(1, 1);
-        sx = 8.0f;
-        sy = 12.0f;
-        dx = x;
-        dy = y + len;
+        SetDrawSize(8.0f, 12.0f);
+        SetPos(x, y + len);
         MakePacket(2, 1);
     }
 }
@@ -737,17 +695,13 @@ void ccMenuWindow::DispSlideBar(int w, int now, int m)
     MakePacket(12, 1);
     SetScale(su, sv);
     MakePacket(13, 1);
-    dx = (x = 6.0f + x) - 5.0f + now * (su * w + 18) / m;
-    dy = 6.0f + y;
+    SetPos((x = 6.0f + x) - 5.0f + now * (su * w + 18) / m, 6.0f + y);
     MakePacket(29, 1);
     SetColor(22);
     SetTexPos(84, 128, 1);
-    sx = now * (su * w + 18) / m;
-    sy = 8.0f;
-    su = 8;
-    sv = 8;
-    dx = x;
-    dy = 4.0f + y;
+    SetDrawSize(now * (su * w + 18) / m, 8.0f);
+    SetTexelSize(8, 8);
+    SetPos(x, 4.0f + y);
     MakePacket(0, 1);
     SetColor(7);
     SetType(1);
@@ -761,21 +715,15 @@ void ccMenuWindow::DispLineH(int h)
 
     SetType(1);
     len = 14.0f * h;
-    sx = 14.0f;
-    sy = 16.0f;
-    dx = x;
-    dy = y;
+    SetDrawSize(14.0f, 16.0f);
+    SetPos(x, y);
     MakePacket(19, 1);
-    sx = len;
-    sy = 16.0f;
+    SetDrawSize(len, 16.0f);
     x = 14.0f + x;
-    dx = x;
-    dy = y;
+    SetPos(x, y);
     MakePacket(21, 1);
-    sx = 14.0f;
-    sy = 16.0f;
-    dx = x + len;
-    dy = y;
+    SetDrawSize(14.0f, 16.0f);
+    SetPos(x + len, y);
     MakePacket(20, 1);
 }
 
@@ -787,21 +735,16 @@ void ccMenuWindow::DispLineV(int v)
 
     SetType(1);
     len = v * 20;
-    sx = 14.0f;
-    sy = 16.0f;
-    dx = x;
-    dy = y;
+    SetDrawSize(14.0f, 16.0f);
+    SetPos(x, y);
     MakePacket(10, 1);
-    sx = 14.0f;
-    sy = len;
+    SetDrawSize(14.0f, len);
     dx = x;
     y = 16.0f + y;
     dy = y;
     MakePacket(22, 1);
-    sx = 14.0f;
-    sy = 16.0f;
-    dx = x;
-    dy = y + len;
+    SetDrawSize(14.0f, 16.0f);
+    SetPos(x, y + len);
     MakePacket(18, 1);
 }
 
@@ -957,8 +900,7 @@ void ccMenuWindow::DispButton(int bn)
         break;
     }
 
-    cx = 0.0f;
-    cy = 0.0f;
+    SetCenter(0.0f, 0.0f);
 }
 
 void ccMenuWindow::DispTarget(int sn, int df)
@@ -967,39 +909,32 @@ void ccMenuWindow::DispTarget(int sn, int df)
 
     if (!df) {
         SetTexPos(0, 96, 6);
-        su = 16;
-        sv = 24;
-        sx = 16.0f;
-        sy = 24.0f;
+        SetTexelSize(16, 24);
+        SetDrawSize(16.0f, 24.0f);
         MakePacket(0, 1);
         mx = 130.0f;
         if (sn) {
             float ssx;
 
-            sx = 16.0f;
-            sy = 24.0f;
+            SetDrawSize(16.0f, 24.0f);
             MakePacket(3, 1);
             ssx = 8.0f * (sn - 1) - 10.0f;
             if (ssx > 0.0f) {
-                sx = ssx;
-                sy = 24.0f;
+                SetDrawSize(ssx, 24.0f);
                 MakePacket(4, 1);
             }
 
-            sx = 16.0f;
-            sy = 24.0f;
+            SetDrawSize(16.0f, 24.0f);
             MakePacket(5, 1);
             mx -= 32.0f + ssx;
         }
 
         if (mx > 0.0f) {
-            sx = mx;
-            sy = 24.0f;
+            SetDrawSize(mx, 24.0f);
             MakePacket(1, 1);
         }
 
-        sx = 16.0f;
-        sy = 24.0f;
+        SetDrawSize(16.0f, 24.0f);
         MakePacket(2, 1);
     }
     else {
@@ -1007,48 +942,37 @@ void ccMenuWindow::DispTarget(int sn, int df)
         float y = dy;
 
         SetTexPos(64, 192, 2);
-        su = 90;
-        sv = 44;
-        sx = 90.0f;
-        sy = 44.0f;
-        dx = x;
-        dy = 44.0f + y;
+        SetTexelSize(90, 44);
+        SetDrawSize(90.0f, 44.0f);
+        SetPos(x, 44.0f + y);
         MakePacket(1, 1);
-        dx = x;
-        dy = y;
+        SetPos(x, y);
         MakePacket(0, 1);
         SetTexPos(0, 96, 6);
-        su = 16;
-        sv = 24;
-        dx = 90.0f + x - 40.0f;
-        dy = y;
+        SetTexelSize(16, 24);
+        SetPos(90.0f + x - 40.0f, y);
         mx = 100.0f;
         if (sn) {
             float ssx;
 
             ssx = 8.0f * (sn - 1) - 4.0f;
             if (ssx > 0.0f) {
-                sx = ssx;
-                sy = 24.0f;
+                SetDrawSize(ssx, 24.0f);
                 MakePacket(4, 1);
                 mx -= ssx;
             }
         }
 
-        sx = 16.0f;
-        sy = 24.0f;
+        SetDrawSize(16.0f, 24.0f);
         MakePacket(5, 1);
         if (mx > 0.0f) {
-            sx = mx;
-            sy = 24.0f;
+            SetDrawSize(mx, 24.0f);
             MakePacket(1, 1);
         }
 
         SetTexPos(40, 96, 1);
-        su = 8;
-        sv = 24;
-        sx = 8.0f;
-        sy = 24.0f;
+        SetTexelSize(8, 24);
+        SetDrawSize(8.0f, 24.0f);
         MakePacket(0, 1);
     }
 }
@@ -1084,8 +1008,7 @@ void ccMenuWindow::DispPageCursol(int f)
 
         SetType(1);
         SetAlpha(pageCursolAlpha);
-        sx = cux;
-        sy = 20.0f;
+        SetDrawSize(cux, 20.0f);
         SetPos(dx - cux / 2.0f, dy + cuy);
         MakePacket(24, 1);
     }
@@ -1103,8 +1026,7 @@ void ccMenuWindow::DispPageCursol(int f)
         y = dy;
         SetPos(x, y);
         SetCenter(-27.0f, -8.0f);
-        sx = 9.0f;
-        sy = 16.0f;
+        SetDrawSize(9.0f, 16.0f);
         sx *= xspd;
         sy *= yspd;
         cx *= xspd;
@@ -1112,8 +1034,7 @@ void ccMenuWindow::DispPageCursol(int f)
         MakePacket(26, 1);
         SetPos(x, y);
         SetCenter(-18.0f, -8.0f);
-        sx = 9.0f;
-        sy = 16.0f;
+        SetDrawSize(9.0f, 16.0f);
         sx *= xspd;
         sy *= yspd;
         cx *= xspd;
@@ -1121,8 +1042,7 @@ void ccMenuWindow::DispPageCursol(int f)
         MakePacket(22, 1);
         SetPos(x, y);
         SetCenter(-9.0f, -8.0f);
-        sx = 9.0f;
-        sy = 16.0f;
+        SetDrawSize(9.0f, 16.0f);
         sx *= xspd;
         sy *= yspd;
         cx *= xspd;
@@ -1130,8 +1050,7 @@ void ccMenuWindow::DispPageCursol(int f)
         MakePacket(0, 1);
         SetPos(x, y);
         SetCenter(0.0f, -8.0f);
-        sx = 9.0f;
-        sy = 16.0f;
+        SetDrawSize(9.0f, 16.0f);
         sx *= xspd;
         sy *= yspd;
         cx *= xspd;
@@ -1139,8 +1058,7 @@ void ccMenuWindow::DispPageCursol(int f)
         MakePacket(8, 1);
         SetPos(x, y);
         SetCenter(9.0f, -8.0f);
-        sx = 9.0f;
-        sy = 16.0f;
+        SetDrawSize(9.0f, 16.0f);
         sx *= xspd;
         sy *= yspd;
         cx *= xspd;
@@ -1148,15 +1066,13 @@ void ccMenuWindow::DispPageCursol(int f)
         MakePacket(19, 1);
         SetPos(x, y);
         SetCenter(18.0f, -8.0f);
-        sx = 9.0f;
-        sy = 16.0f;
+        SetDrawSize(9.0f, 16.0f);
         sx *= xspd;
         sy *= yspd;
         cx *= xspd;
         cy *= yspd;
         MakePacket(27, 1);
-        cx = 0.0f;
-        cy = 0.0f;
+        SetCenter(0.0f, 0.0f);
     }
 }
 
