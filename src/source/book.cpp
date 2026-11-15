@@ -2537,7 +2537,7 @@ void BOOK::Disp02()
         curY = y;
     }
 
-    num = saveData->circleCount;
+    num = saveData->GetCircleCount();
     checkValue[0] = CheckBookLimit(0, num);
     msg[1]->SetDrawPos(x, y);
     if (countOver) {
@@ -3471,7 +3471,7 @@ void BOOK::Disp06()
         curY = y;
     }
 
-    num = saveData->itemBoxCount;
+    num = saveData->GetItemBoxCount();
     checkValue[0] = CheckBookLimit(0, num);
     if (countOver) {
         msg[1]->SetColor(18);
@@ -3651,7 +3651,7 @@ void BOOK::Disp07()
         curY = y + 20;
     }
 
-    num = saveData->fountainCount[0];
+    num = saveData->GetFountainCount(0);
     checkValue[0] = CheckBookLimit(0, num);
     msg[1]->SetDrawPos(x, y + 20);
     if (countOver) {
@@ -3702,7 +3702,7 @@ void BOOK::Disp07()
         curY = y + 40;
     }
 
-    num = saveData->fountainCount[1];
+    num = saveData->GetFountainCount(1);
     checkValue[1] = CheckBookLimit(1, num);
     msg[3]->SetDrawPos(x, y + 40);
     if (countOver) {

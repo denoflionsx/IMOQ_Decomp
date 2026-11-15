@@ -222,6 +222,18 @@ public:
     {
         return dtWallpaper;
     }
+    int GetCircleCount()
+    {
+        return circleCount;
+    }
+    int GetItemBoxCount()
+    {
+        return itemBoxCount;
+    }
+    int GetFountainCount(int n)
+    {
+        return fountainCount[n];
+    }
 }; /* size 0x8530 */
 typedef char check_size_ccSaveData[sizeof(ccSaveData) == 0x8530 ? 1 : -1];
 
