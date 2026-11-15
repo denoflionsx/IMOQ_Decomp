@@ -299,7 +299,7 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
     void* dp;
     sdnVif0* nv0;
 
-    float (*nd)[4];
+    float(*nd)[4];
 
     mmat->vertexData = 0;
     mmat->normalData = 0;
@@ -428,7 +428,7 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
     nv0->vif[1] = 0;
     nv0->vif[2] = 0;
     nv0->vif[3] = (s->nNum << 16) | 0x6C000212;
-    nd = (float (*)[4])(nv0 + 1);
+    nd = (float(*)[4])(nv0 + 1);
     for (i = 0; i < s->nNum; i++) {
         ARRAY_ASSIGN(nd[i], s->nTbl[i]);
     }

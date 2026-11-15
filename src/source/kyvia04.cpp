@@ -974,13 +974,7 @@ void ccBossKyvia04::InitWallGpStart()
     sceVu0CopyVector(CoreAppGp[Num]->pos, Setpos);
     CoreAppGp[Num]->SetDistSW(0);
     startParticleGenerator(CoreAppGp[Num]);
-    CoreAppGp2[Num] = new ccParticleGenerator(
-        &KyviaGenerator[24],
-        &KyviaGeneratorForceField[20],
-        &KyviaGeneratorForceField[7],
-        &KyviaGeneratorForceField[17],
-        0
-    );
+    CoreAppGp2[Num] = new ccParticleGenerator(&KyviaGenerator[24], &KyviaGeneratorForceField[20], &KyviaGeneratorForceField[7], &KyviaGeneratorForceField[17], 0);
     sceVu0CopyVector(CoreAppGp2[Num]->pos, Setpos);
     CoreAppGp2[Num]->SetDistSW(0);
     startParticleGenerator(CoreAppGp2[Num]);
@@ -991,13 +985,7 @@ void ccBossKyvia04::InitWallGpStart()
     startParticleGenerator(WallGp[Num]);
     Offset[2] = 100.0f;
     sceVu0AddVector(Setpos, CoreAppearPos[3], Offset);
-    WallGp2[Num] = new ccParticleGenerator(
-        &KyviaGenerator[26],
-        &KyviaGeneratorForceField[20],
-        &KyviaGeneratorForceField[7],
-        &KyviaGeneratorForceField[9],
-        0
-    );
+    WallGp2[Num] = new ccParticleGenerator(&KyviaGenerator[26], &KyviaGeneratorForceField[20], &KyviaGeneratorForceField[7], &KyviaGeneratorForceField[9], 0);
     WallGp2[Num]->SetDistSW(0);
     sceVu0CopyVector(WallGp2[Num]->pos, Setpos);
     sceVu0AddVector(Setpos, WallPos2[Num], Offset);

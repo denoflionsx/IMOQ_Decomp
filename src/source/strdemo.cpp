@@ -2187,36 +2187,36 @@ static void Func_str0580(ccTscb* tscb)
                     fd->Entry(30, 0xFFFFFF, 0x80FFFFFF);
                     break;
                 default:
-                        switch (eventExNoteParam % 10) {
-                        case 1:
-                            rn->Enable();
-                            break;
-                        case 2:
-                            rn->flag = 0;
-                            break;
-                        case 3:
-                            br->flag = 1;
-                            break;
-                        case 4:
-                            br->flag = 0;
-                            break;
-                        case 5:
+                    switch (eventExNoteParam % 10) {
+                    case 1:
+                        rn->Enable();
+                        break;
+                    case 2:
+                        rn->flag = 0;
+                        break;
+                    case 3:
+                        br->flag = 1;
+                        break;
+                    case 4:
+                        br->flag = 0;
+                        break;
+                    case 5:
 #pragma stale_hascall(0, 1)
-                            bs->Enable(1.0f, 0.0f, 0x4C808080);
-                            bs->oy = 0.16f;
-                            break;
-                        case 6:
-                            bs->flag = 0;
-                            bs->execTime = 0;
-                            bs->fadeTime = 0;
-                            break;
-                        case 7:
-                            fd->Entry(1, 0xFFFFFF, 0x80FFFFFF);
-                            break;
-                        case 8:
-                            fd->Entry(1, 0x80FFFFFF, 0xFFFFFF);
-                            break;
-                        }
+                        bs->Enable(1.0f, 0.0f, 0x4C808080);
+                        bs->oy = 0.16f;
+                        break;
+                    case 6:
+                        bs->flag = 0;
+                        bs->execTime = 0;
+                        bs->fadeTime = 0;
+                        break;
+                    case 7:
+                        fd->Entry(1, 0xFFFFFF, 0x80FFFFFF);
+                        break;
+                    case 8:
+                        fd->Entry(1, 0x80FFFFFF, 0xFFFFFF);
+                        break;
+                    }
                     break;
                 }
             }

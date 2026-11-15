@@ -1458,8 +1458,8 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvScene) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (eos->area == game->GetArea() && eos->town == game->GetTown() && eos->field == game->GetField() && eos->dungeon == game->GetDungeon() && eos->floor == game->GetFloor()
-                    && eos->block == game->GetBlock()) {
+                if (eos->area == game->GetArea() && eos->town == game->GetTown() && eos->field == game->GetField() && eos->dungeon == game->GetDungeon()
+                    && eos->floor == game->GetFloor() && eos->block == game->GetBlock()) {
                     onum1++;
                 }
             }

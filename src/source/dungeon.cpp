@@ -9658,26 +9658,26 @@ void DUNGEON::RoomSelect(float* nxt, int floor, int block)
         ret = EventRoomType(edit, floor, block);
         switch (ret) {
         case 30:
-                worldman->specialRoom = 0;
-                room[floor][block]->SetTransMatrix(p);
-                room[floor][block]->AnimateForward();
-                coord = (ccCoord*)room[floor][block]->GetSubstAdrsF("OBJ_user_point", false);
-                coord->GetWorldPos(dmy);
-                sceVu0CopyVector(nxt, dmy);
-                return;
+            worldman->specialRoom = 0;
+            room[floor][block]->SetTransMatrix(p);
+            room[floor][block]->AnimateForward();
+            coord = (ccCoord*)room[floor][block]->GetSubstAdrsF("OBJ_user_point", false);
+            coord->GetWorldPos(dmy);
+            sceVu0CopyVector(nxt, dmy);
+            return;
         }
         break;
     case 77:
         ret = EventRoomType(edit, floor, block);
         switch (ret) {
         case 31:
-                worldman->specialRoom = 0;
-                room[floor][block]->SetTransMatrix(p);
-                room[floor][block]->AnimateForward();
-                coord = (ccCoord*)room[floor][block]->GetSubstAdrsF("OBJ_user_point", false);
-                coord->GetWorldPos(dmy);
-                sceVu0CopyVector(nxt, dmy);
-                return;
+            worldman->specialRoom = 0;
+            room[floor][block]->SetTransMatrix(p);
+            room[floor][block]->AnimateForward();
+            coord = (ccCoord*)room[floor][block]->GetSubstAdrsF("OBJ_user_point", false);
+            coord->GetWorldPos(dmy);
+            sceVu0CopyVector(nxt, dmy);
+            return;
         }
         break;
     }

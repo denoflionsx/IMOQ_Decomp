@@ -519,28 +519,28 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
         switch (ccsType) {
         case 39:
         case 40:
-                objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
-                objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
-                ccsWeapon = ccStream::GetCCSAdrs(TvpcWeapon(lep->id));
-                strcpy(weaponName, "MDL_");
-                strcat(weaponName, TvpcWeapon(lep->id));
-                strcat(weaponName, "l");
-                weaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
-                objHandL->SetModel(weaponL);
-                strcpy(weaponName, "MDL_");
-                strcat(weaponName, TvpcWeapon(lep->id));
-                strcat(weaponName, "r");
-                weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
-                objHandR->SetModel(weaponR);
+            objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
+            objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
+            ccsWeapon = ccStream::GetCCSAdrs(TvpcWeapon(lep->id));
+            strcpy(weaponName, "MDL_");
+            strcat(weaponName, TvpcWeapon(lep->id));
+            strcat(weaponName, "l");
+            weaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
+            objHandL->SetModel(weaponL);
+            strcpy(weaponName, "MDL_");
+            strcat(weaponName, TvpcWeapon(lep->id));
+            strcat(weaponName, "r");
+            weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
+            objHandR->SetModel(weaponR);
             break;
         default:
-                objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
-                objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
-                ccsWeapon = ccStream::GetCCSAdrs(TvpcWeapon(lep->id));
-                strcpy(weaponName, "MDL_");
-                strcat(weaponName, TvpcWeapon(lep->id));
-                weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
-                objHandR->SetModel(weaponR);
+            objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
+            objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
+            ccsWeapon = ccStream::GetCCSAdrs(TvpcWeapon(lep->id));
+            strcpy(weaponName, "MDL_");
+            strcat(weaponName, TvpcWeapon(lep->id));
+            weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
+            objHandR->SetModel(weaponR);
             break;
         }
     }

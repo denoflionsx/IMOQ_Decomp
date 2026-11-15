@@ -1809,24 +1809,24 @@ void ccBoss04::OnThinkMagic()
     case 2: {
         int wt;
 
-            switch (m_skillID) {
-            case 0xE3:
-                wt = 60;
-                break;
-            case 0xDB:
-            case 0xCB:
-                wt = 150;
-                break;
-            case 0x103:
-                wt = 90;
-                break;
-            }
+        switch (m_skillID) {
+        case 0xE3:
+            wt = 60;
+            break;
+        case 0xDB:
+        case 0xCB:
+            wt = 150;
+            break;
+        case 0x103:
+            wt = 90;
+            break;
+        }
 
-            if (cnt == wt) {
-                EndStageEffect(m_stageEffId, 0x64000000, 15);
-                actCount = 0;
-                actProccess++;
-            }
+        if (cnt == wt) {
+            EndStageEffect(m_stageEffId, 0x64000000, 15);
+            actCount = 0;
+            actProccess++;
+        }
         break;
     }
     case 3:

@@ -3678,14 +3678,14 @@ ccEffect* effHeal(ccChar* target, int level)
     eff = effc->NewEffect(130, 0);
     if (eff) {
         eff->lifeTime = 30;
-        eff->posPtr = (float (*)[4])target->pos;
+        eff->posPtr = (float(*)[4])target->pos;
     }
 
     eff = effc->NewEffect(-19, 0);
     if (eff) {
         eff->lifeTime = 30;
         eff->level = level;
-        eff->posPtr = (float (*)[4])target->pos;
+        eff->posPtr = (float(*)[4])target->pos;
         ccParticleHeal(target, 1);
         sceVu0CopyVector(p, target->pos);
         ccSeOn3D(0x4B, p);
@@ -4414,7 +4414,7 @@ ccEffect* effProtect(ccChar* target, int sw, int size)
         sceVu0CopyVector(eff->pos, target->pos);
         eff->targetPtr = target;
         sceVu0CopyVector(eff->posT, eff->targetPtr->pos);
-        eff->posPtr = (float (*)[4])target->pos;
+        eff->posPtr = (float(*)[4])target->pos;
         if (sw) {
             ccSeOn3D(0x50, eff->pos);
         }
@@ -5482,7 +5482,7 @@ ccEffect* effSkillExecRing(ccChar* tp, float* ofst, int atr, int flag)
         eff->lifeTime = 20;
         eff->param = flag;
         sceVu0CopyVector(eff->offset, ofst);
-        eff->posPtr = (float (*)[4])tp->pos;
+        eff->posPtr = (float(*)[4])tp->pos;
         if (p2) {
             static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
             static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(0xC5));
@@ -5525,7 +5525,7 @@ ccEffect* effSkillExecForceRing(ccChar* tp, int atr, int flag)
     if (eff) {
         eff->lifeTime = 30;
         eff->param = flag;
-        eff->posPtr = (float (*)[4])tp->pos;
+        eff->posPtr = (float(*)[4])tp->pos;
         if (p2) {
             static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
             static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(0xAF));
@@ -5568,7 +5568,7 @@ ccEffect* effSkillExecForceRing2(ccChar* tp, int atr, int flag)
     if (eff) {
         eff->lifeTime = 30;
         eff->param = flag;
-        eff->posPtr = (float (*)[4])tp->pos;
+        eff->posPtr = (float(*)[4])tp->pos;
         if (p2) {
             static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
             static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(0xA1));
@@ -5612,7 +5612,7 @@ ccEffect* effSkillExecSummonsCircle(ccChar* tp, float* ofst, int atr, int flag)
         eff->lifeTime = 25;
         eff->param = flag;
         sceVu0CopyVector(eff->offset, ofst);
-        eff->posPtr = (float (*)[4])tp->pos;
+        eff->posPtr = (float(*)[4])tp->pos;
         if (p2) {
             SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(p2));
         }
@@ -5655,7 +5655,7 @@ ccEffect* effSkillExecCircle(ccChar* tp, float* ofst, int atr, int flag)
         eff->lifeTime = 25;
         eff->param = flag;
         sceVu0CopyVector(eff->offset, ofst);
-        eff->posPtr = (float (*)[4])tp->pos;
+        eff->posPtr = (float(*)[4])tp->pos;
         if (p2) {
             SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(p2));
         }
@@ -7145,7 +7145,7 @@ static inline ccEffect* effTransferRingStr(float* pos, float offZ, ccLayer* laye
 
     if (eff) {
         eff->lifeTime = 40;
-        eff->posPtr = (float (*)[4])pos;
+        eff->posPtr = (float(*)[4])pos;
         eff->offset[2] = offZ;
         ClearVector(p);
         sceVu0CopyVector(eff->scale, p);

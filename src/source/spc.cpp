@@ -44,8 +44,7 @@ inline void StopLattice(ccLattice* l)
 
 // First five floats: WORLD_MAN::SetCharPosition's in/out record
 
-int ccAISysMsgSendP(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time, int p,
-                    void* data);
+int ccAISysMsgSendP(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time, int p, void* data);
 
 ccSPC ccSpcManager;
 STPOS StartPos[5];
@@ -1215,12 +1214,7 @@ void ccGetStartPositions(int f1, int f2, int f3)
     sp[1].type = f1;
     sp[2].type = f2;
     sp[3].type = f3;
-    worldman->SetCharPosition(
-        reinterpret_cast<float*>(&sp[0]),
-        reinterpret_cast<float*>(&sp[1]),
-        reinterpret_cast<float*>(&sp[2]),
-        reinterpret_cast<float*>(&sp[3])
-    );
+    worldman->SetCharPosition(reinterpret_cast<float*>(&sp[0]), reinterpret_cast<float*>(&sp[1]), reinterpret_cast<float*>(&sp[2]), reinterpret_cast<float*>(&sp[3]));
     sp[0].pos[0] = sp[0].xp;
     sp[0].pos[1] = sp[0].yp;
     sp[0].pos[2] = sp[0].zp;
@@ -1629,63 +1623,63 @@ void ccAddRequestFileListSpc()
         if (ccCheckGtHack()) {
             evn = game->field;
             switch (evn) {
-        case 0x13:
-            gateHackingOutID = 0;
-            break;
-        case 0x16:
-            gateHackingOutID = 1;
-            break;
-        case 0x17:
-            gateHackingOutID = 2;
-            break;
-        case 0x19:
-            gateHackingOutID = 3;
-            break;
-        case 0x1B:
-            gateHackingOutID = 4;
-            break;
-        case 0x10:
-            gateHackingOutID = 5;
-            break;
-        case 0x2C:
-            gateHackingOutID = 6;
-            break;
-        case 0x2D:
-            gateHackingOutID = 7;
-            break;
-        case 0x2E:
-            gateHackingOutID = 8;
-            break;
-        case 0x30:
-            gateHackingOutID = 9;
-            break;
-        case 0x32:
-            gateHackingOutID = 10;
-            break;
-        case 0x34:
-            gateHackingOutID = 11;
-            break;
-        case 0x42:
-            gateHackingOutID = 12;
-            break;
-        case 0x47:
-            gateHackingOutID = 13;
-            break;
-        case 0x49:
-            gateHackingOutID = 14;
-            break;
-        case 0x4A:
-            gateHackingOutID = 15;
-            break;
-        case 0x4C:
-            gateHackingOutID = 16;
-            break;
-        case 0x4D:
-            gateHackingOutID = 17;
-            break;
-        case 0x5B:
-            gateHackingOutID = 18;
-            break;
+            case 0x13:
+                gateHackingOutID = 0;
+                break;
+            case 0x16:
+                gateHackingOutID = 1;
+                break;
+            case 0x17:
+                gateHackingOutID = 2;
+                break;
+            case 0x19:
+                gateHackingOutID = 3;
+                break;
+            case 0x1B:
+                gateHackingOutID = 4;
+                break;
+            case 0x10:
+                gateHackingOutID = 5;
+                break;
+            case 0x2C:
+                gateHackingOutID = 6;
+                break;
+            case 0x2D:
+                gateHackingOutID = 7;
+                break;
+            case 0x2E:
+                gateHackingOutID = 8;
+                break;
+            case 0x30:
+                gateHackingOutID = 9;
+                break;
+            case 0x32:
+                gateHackingOutID = 10;
+                break;
+            case 0x34:
+                gateHackingOutID = 11;
+                break;
+            case 0x42:
+                gateHackingOutID = 12;
+                break;
+            case 0x47:
+                gateHackingOutID = 13;
+                break;
+            case 0x49:
+                gateHackingOutID = 14;
+                break;
+            case 0x4A:
+                gateHackingOutID = 15;
+                break;
+            case 0x4C:
+                gateHackingOutID = 16;
+                break;
+            case 0x4D:
+                gateHackingOutID = 17;
+                break;
+            case 0x5B:
+                gateHackingOutID = 18;
+                break;
             default:
                 gateHackingOutID = -1;
                 break;

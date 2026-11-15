@@ -877,8 +877,8 @@ int ccBoss03::ExecPatternIndex(int* tbl, int _index)
         m_stopTime = st;
         m_stopCounter = 0;
         ChangeAction(12, 3, 4);
-    }
         break;
+    }
     case 1:
         if (CheckEpitaph()) {
             ChangeAction(13, 3, 4);

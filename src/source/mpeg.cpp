@@ -550,23 +550,14 @@ void setImageTag(unsigned int* tags, void* image, int index, int image_w, int im
         xdir = 0;
         sceGifPkCnt(&packet, 0, 0, 0);
         sceGifPkOpenGifTag(&packet, *(u_long128*)giftag);
-        sceGifPkAddGsAD(
-            &packet,
-            0x50,
-            (ulong)0 | ((ulong)0 << 16) | ((ulong)0 << 24) | ((ulong)dbp << 32) | ((ulong)dbw << 48) | ((ulong)dpsm << 56)
-        );
+        sceGifPkAddGsAD(&packet, 0x50, (ulong)0 | ((ulong)0 << 16) | ((ulong)0 << 24) | ((ulong)dbp << 32) | ((ulong)dbw << 48) | ((ulong)dpsm << 56));
         sceGifPkAddGsAD(&packet, 0x52, (ulong)rrw | ((ulong)rrh << 32));
         sceGifPkCloseGifTag(&packet);
         for (i = 0; i < mbx; i++) {
             for (j = 0; j < mby; j++) {
                 sceGifPkCnt(&packet, 0, 0, 0);
                 sceGifPkOpenGifTag(&packet, *(u_long128*)giftag);
-                sceGifPkAddGsAD(
-                    &packet,
-                    0x51,
-                    (ulong)0 | ((ulong)0 << 16) | ((ulong)(16 * i + dsax) << 32) | ((ulong)(16 * j + dsay) << 48)
-                        | ((ulong)0 << 59)
-                );
+                sceGifPkAddGsAD(&packet, 0x51, (ulong)0 | ((ulong)0 << 16) | ((ulong)(16 * i + dsax) << 32) | ((ulong)(16 * j + dsay) << 48) | ((ulong)0 << 59));
                 sceGifPkAddGsAD(&packet, 0x53, (ulong)xdir);
                 sceGifPkCloseGifTag(&packet);
                 tag = (ulong*)sceGifPkReserve(&packet, 4);

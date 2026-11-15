@@ -1013,70 +1013,70 @@ void WORLD_MAN::SetDungeonTypeFromField()
                 }
                 else {
                     dungeonType[0] = 2;
-            }
-            break;
-        case 1:
-            if (info->flag == 3 || saveData->crisis) {
-                dungeonType[0] = 5;
-            }
-            else {
-                dungeonType[0] = 1;
-            }
-            break;
-        case 9:
-            if (info->flag == 3 || saveData->crisis) {
-                dungeonType[0] = 6;
-            }
-            else {
-                dungeonType[0] = 2;
-            }
-            break;
-        case 2:
-        case 3:
-        case 8:
-            if (info->flag == 3 || saveData->crisis) {
-                dungeonType[0] = 7;
-            }
-            else {
-                dungeonType[0] = 3;
-            }
-            break;
-        case 4:
-            if (info->flag == 3 || saveData->crisis) {
-                dungeonType[0] = 9;
-            }
-            else {
-                dungeonType[0] = 8;
-            }
+                }
+                break;
+            case 1:
+                if (info->flag == 3 || saveData->crisis) {
+                    dungeonType[0] = 5;
+                }
+                else {
+                    dungeonType[0] = 1;
+                }
+                break;
+            case 9:
+                if (info->flag == 3 || saveData->crisis) {
+                    dungeonType[0] = 6;
+                }
+                else {
+                    dungeonType[0] = 2;
+                }
+                break;
+            case 2:
+            case 3:
+            case 8:
+                if (info->flag == 3 || saveData->crisis) {
+                    dungeonType[0] = 7;
+                }
+                else {
+                    dungeonType[0] = 3;
+                }
+                break;
+            case 4:
+                if (info->flag == 3 || saveData->crisis) {
+                    dungeonType[0] = 9;
+                }
+                else {
+                    dungeonType[0] = 8;
+                }
 
-            if (info->flag == 3 || saveData->crisis) {
-                dungeonType[1] = 6;
-            }
-            else {
-                dungeonType[1] = 2;
-            }
-            break;
-        case 5:
-        case 6:
-            if (info->flag == 3 || saveData->crisis) {
-                dungeonType[0] = 5;
-            }
-            else {
-                dungeonType[0] = 1;
-            }
-            break;
-        case 7:
-        case 10:
-            if (info->flag == 3 || saveData->crisis) {
+                if (info->flag == 3 || saveData->crisis) {
+                    dungeonType[1] = 6;
+                }
+                else {
+                    dungeonType[1] = 2;
+                }
+                break;
+            case 5:
+            case 6:
+                if (info->flag == 3 || saveData->crisis) {
+                    dungeonType[0] = 5;
+                }
+                else {
+                    dungeonType[0] = 1;
+                }
+                break;
+            case 7:
+            case 10:
+                if (info->flag == 3 || saveData->crisis) {
+                    dungeonType[0] = 4;
+                }
+                else {
+                    dungeonType[0] = 0;
+                }
+                break;
+            default:
                 dungeonType[0] = 4;
-            }
-            else {
-                dungeonType[0] = 0;
-            }
-            break;
-        default:
-            dungeonType[0] = 4;
-            break;
+                break;
             }
             break;
         }
@@ -1335,14 +1335,7 @@ void WORLD_MAN::Enter(float* pos)
                 }
                 else {
                     dungeon[game->GetDungeon()]->level--;
-                    game->ChangeScene(
-                        2,
-                        -2,
-                        -2,
-                        -2,
-                        dungeon[game->GetDungeon()]->GetLevel(),
-                        dungeon[game->GetDungeon()]->GetDownRoom()
-                    );
+                    game->ChangeScene(2, -2, -2, -2, dungeon[game->GetDungeon()]->GetLevel(), dungeon[game->GetDungeon()]->GetDownRoom());
                 }
             }
             else if (n == -1) {
@@ -2087,7 +2080,7 @@ void WORLD_MAN::GO(int f)
             maxx = 24000.0f;
             maxy = 24000.0f;
             if (roottown == 0) {
-            switch (game->GetTown()) {
+                switch (game->GetTown()) {
                 case 0:
                     roottown = new ROOTTOWN01();
                     break;
@@ -2206,7 +2199,7 @@ void WORLD_MAN::GO(int f)
                 maxx = 48000.0f;
                 maxy = 48000.0f;
                 if (eventmap == 0) {
-            switch (eventAreaNumber) {
+                    switch (eventAreaNumber) {
                     case 1:
                     case 2:
                     case 3:

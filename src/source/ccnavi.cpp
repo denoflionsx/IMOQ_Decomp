@@ -382,8 +382,7 @@ found:
             k--;
         }
     }
-    else
-    {
+    else {
         while (goal != line[k]) {
             *rt++ = line[k];
             k++;

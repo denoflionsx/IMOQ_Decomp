@@ -1051,10 +1051,7 @@ void WORLD::DrawKeyObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, flo
             minimap->SetAlpha(64.0f * rate);
             circleX = MiniMapPos(79 - fobj2[i]->mx, xpos);
             circleY = MiniMapPos(fobj2[i]->my, ypos);
-            minimap->SetDrawPos(
-                circleX - subx - KeyIconTBL[fieldType][fobj2[i]->idx].ofsx,
-                circleY - suby - KeyIconTBL[fieldType][fobj2[i]->idx].ofsy
-            );
+            minimap->SetDrawPos(circleX - subx - KeyIconTBL[fieldType][fobj2[i]->idx].ofsx, circleY - suby - KeyIconTBL[fieldType][fobj2[i]->idx].ofsy);
             minimap->SetCenter(0.0f, 0.0f);
             minimap->MakePacket(0, 1);
         }
@@ -1064,10 +1061,7 @@ void WORLD::DrawKeyObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, flo
             minimap->SetAlpha(64.0f * rate);
             circleX = MiniMapPos(79 - fobj2[i]->mx, xpos);
             circleY = MiniMapPos(fobj2[i]->my, ypos);
-            minimap->SetDrawPos(
-                circleX - subx - SubIconTBL[fieldType][fobj2[i]->idx].ofsx,
-                circleY - suby - SubIconTBL[fieldType][fobj2[i]->idx].ofsy
-            );
+            minimap->SetDrawPos(circleX - subx - SubIconTBL[fieldType][fobj2[i]->idx].ofsx, circleY - suby - SubIconTBL[fieldType][fobj2[i]->idx].ofsy);
             minimap->SetCenter(0.0f, 0.0f);
             minimap->MakePacket(0, 1);
         }
@@ -1090,10 +1084,7 @@ void WORLD::DrawSubObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, flo
                     minimap->SetAlpha(64.0f * rate);
                     circleX = MiniMapPos(79 - fobj[i][j]->mx, xpos);
                     circleY = MiniMapPos(fobj[i][j]->my, ypos);
-                    minimap->SetDrawPos(
-                        circleX - subx - BaseIconTBL[fieldType][fobj[i][j]->idx].ofsx,
-                        circleY - suby - BaseIconTBL[fieldType][fobj[i][j]->idx].ofsy
-                    );
+                    minimap->SetDrawPos(circleX - subx - BaseIconTBL[fieldType][fobj[i][j]->idx].ofsx, circleY - suby - BaseIconTBL[fieldType][fobj[i][j]->idx].ofsy);
                     minimap->SetCenter(0.0f, 0.0f);
                     minimap->MakePacket(0, 1);
                 }
@@ -1104,10 +1095,7 @@ void WORLD::DrawSubObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, flo
                     minimap->SetAlpha(64.0f * rate);
                     circleX = MiniMapPos(79 - fobj[i][j]->mx, xpos);
                     circleY = MiniMapPos(fobj[i][j]->my, ypos);
-                    minimap->SetDrawPos(
-                        circleX - subx - TreeIconTBL[fieldType][fobj[i][j]->idx].ofsx,
-                        circleY - suby - TreeIconTBL[fieldType][fobj[i][j]->idx].ofsy
-                    );
+                    minimap->SetDrawPos(circleX - subx - TreeIconTBL[fieldType][fobj[i][j]->idx].ofsx, circleY - suby - TreeIconTBL[fieldType][fobj[i][j]->idx].ofsy);
                     minimap->SetCenter(0.0f, 0.0f);
                     minimap->MakePacket(0, 1);
                 }

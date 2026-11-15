@@ -82,7 +82,7 @@ public:
     /* 0x29584 */ float SubRot;
     /* 0x29590 */ sceVu0FVECTOR vecCenter;
     /* 0x295A0 */ sceVu0FVECTOR vecCenterP;
-    /* 0x295B0 */ float (* targetPOS)[4];
+    /* 0x295B0 */ float (*targetPOS)[4];
     /* 0x295B4 */ ccBossParam* bparam;
     /* 0x295B8 */ ccBossParamData* bdata;
     /* 0x295BC */ ccIBossEff* DeadEff;

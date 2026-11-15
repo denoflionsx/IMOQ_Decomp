@@ -45,8 +45,7 @@ inline void CopyVec(float* d, float* s)
 }
 
 class ccEffect;
-int ccAISysMsgSendP(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time, int p,
-                    void* data);
+int ccAISysMsgSendP(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time, int p, void* data);
 
 ccFellow::~ccFellow()
 {
@@ -1239,8 +1238,7 @@ int ccFellow::Attack(ccChar* tp, int)
         return 1;
     }
 
-    if ((ai->firstTime || !(cycle % 180)) && !condition.confusion && !condition.charm && (CheckAction(6) || CheckAction(7))
-        && (ai->CheckSkillMask() & 3)) {
+    if ((ai->firstTime || !(cycle % 180)) && !condition.confusion && !condition.charm && (CheckAction(6) || CheckAction(7)) && (ai->CheckSkillMask() & 3)) {
         result = ai->SelectAttackSkill(tp);
         if (result < 0) {
             result = 1;

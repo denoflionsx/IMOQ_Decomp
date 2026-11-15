@@ -5438,38 +5438,38 @@ void ccMenuCtrl::ChatMenu1()
         else if (i == saveData->assignPADok) {
             if (game->area == 0) {
                 if (ml->select == 0) {
-                {
-                    int chk;
+                    {
+                        int chk;
 
-                    chk = cmnd->CheckChangeEquip();
-                    if (pn >= 0) {
-                        chatEquipStatus[pn] = chk;
-                    }
+                        chk = cmnd->CheckChangeEquip();
+                        if (pn >= 0) {
+                            chatEquipStatus[pn] = chk;
+                        }
 
-                    if (chk == 7) {
-                        menuStatus = 3;
-                        waitCount = 1;
-                        proccess = 10;
-                        break;
-                    }
+                        if (chk == 7) {
+                            menuStatus = 3;
+                            waitCount = 1;
+                            proccess = 10;
+                            break;
+                        }
 
-                    if (chk) {
-                        menuStatus = 3;
-                        waitCount = 2;
-                        proccess = 10;
-                        break;
+                        if (chk) {
+                            menuStatus = 3;
+                            waitCount = 2;
+                            proccess = 10;
+                            break;
+                        }
                     }
-                }
                 }
             }
             else if (game->inBattle) {
                 if (ml->select == 0 || ml->select == 2 || ml->select == 3) {
-                        if (cmnd->condition.dead) {
-                            menuStatus = 3;
-                            waitCount = 0;
-                            proccess = 10;
-                            return;
-                        }
+                    if (cmnd->condition.dead) {
+                        menuStatus = 3;
+                        waitCount = 0;
+                        proccess = 10;
+                        return;
+                    }
                 }
                 else if (ml->select == 1) {
                     {
@@ -5498,12 +5498,12 @@ void ccMenuCtrl::ChatMenu1()
             }
             else {
                 if (ml->select == 0 || ml->select == 2) {
-                        if (cmnd->condition.dead) {
-                            menuStatus = 3;
-                            waitCount = 0;
-                            proccess = 10;
-                            return;
-                        }
+                    if (cmnd->condition.dead) {
+                        menuStatus = 3;
+                        waitCount = 0;
+                        proccess = 10;
+                        return;
+                    }
                 }
                 else if (ml->select == 1) {
                     {
@@ -13602,16 +13602,16 @@ void ccMenuCtrl::ReplaceItemMenu()
         }
         break;
     case 7:
-            if (waitCount++ > 8) {
-                if (mlPrev->prev == 67) {
-                    ChangeMenu(67);
+        if (waitCount++ > 8) {
+            if (mlPrev->prev == 67) {
+                ChangeMenu(67);
+            }
+            else {
+                CloseMenu();
+                if (mlPrev->prev == -1) {
+                    panelStatus = 3;
                 }
-                else {
-                    CloseMenu();
-                    if (mlPrev->prev == -1) {
-                        panelStatus = 3;
-                    }
-                }
+            }
             SetItemList(0, ml->page, itlist, 0);
             il = &itlist[ml->select];
             saveData->DelItem(0, il->category, il->id, 99);
@@ -13699,16 +13699,16 @@ void ccMenuCtrl::ReplaceItemMenu()
         }
         break;
     case 15:
-            if (waitCount++ > 8) {
-                if (mlPrev->prev == 67) {
-                    ChangeMenu(67);
+        if (waitCount++ > 8) {
+            if (mlPrev->prev == 67) {
+                ChangeMenu(67);
+            }
+            else {
+                CloseMenu();
+                if (mlPrev->prev == -1) {
+                    panelStatus = 3;
                 }
-                else {
-                    CloseMenu();
-                    if (mlPrev->prev == -1) {
-                        panelStatus = 3;
-                    }
-                }
+            }
             proccess++;
         }
         break;
@@ -14442,7 +14442,8 @@ void ccMenuCtrl::FountainMenu2()
     ml->my = 0;
     for (i = 0; i < 40; il++, i++) {
         ilist[i] = 0;
-        if (il->category == 6 || il->category == 7 || il->category == 8 || il->category == 9 || il->category == 0 || il->category == 1 || il->category == 2 || il->category == 3 || il->category == 4 || il->category == 5) {
+        if (il->category == 6 || il->category == 7 || il->category == 8 || il->category == 9 || il->category == 0 || il->category == 1 || il->category == 2
+            || il->category == 3 || il->category == 4 || il->category == 5) {
             ilist[ml->my] = il;
             ml->my++;
         }
@@ -14948,7 +14949,8 @@ void ccMenuCtrl::FountainMenuDisp2()
     font->SetType(1);
     font->SetColor(7);
     for (i = 0; i < 40; il++, i++) {
-        if (il->category == 6 || il->category == 7 || il->category == 8 || il->category == 9 || il->category == 0 || il->category == 1 || il->category == 2 || il->category == 3 || il->category == 4 || il->category == 5) {
+        if (il->category == 6 || il->category == 7 || il->category == 8 || il->category == 9 || il->category == 0 || il->category == 1 || il->category == 2
+            || il->category == 3 || il->category == 4 || il->category == 5) {
             if (ml->dy <= my) {
                 ccKanjiStrcat(str, ccGetItemName(il->category, il->id), 16);
                 if (dy == ml->select - ml->dy) {
@@ -16440,13 +16442,7 @@ void ccMenuCtrl::TradeSubMenu()
     case 0:
         ml->disp = 4;
         if (ml->index == 0) {
-            OpenInfo3(
-                ccKanjiStrSeparate(tradeMenuHelp[1], 0),
-                ccKanjiStrSeparate(tradeMenuHelp[1], 1),
-                ccKanjiStrSeparate(tradeMenuHelp[1], 2),
-                -1,
-                -1
-            );
+            OpenInfo3(ccKanjiStrSeparate(tradeMenuHelp[1], 0), ccKanjiStrSeparate(tradeMenuHelp[1], 1), ccKanjiStrSeparate(tradeMenuHelp[1], 2), -1, -1);
         }
 
         ml->my = 0;
@@ -16808,8 +16804,7 @@ void ccMenuCtrl::TradeSubMenu()
                 break;
             }
 
-            if (saveData->GetItemSlot(0) < 0 && in0 <= 0 && (in1 == 0 || in1 - temp[1] > 0) && (in2 == 0 || in2 - temp[2] > 0)
-                && (in3 == 0 || in3 - temp[3] > 0)) {
+            if (saveData->GetItemSlot(0) < 0 && in0 <= 0 && (in1 == 0 || in1 - temp[1] > 0) && (in2 == 0 || in2 - temp[2] > 0) && (in3 == 0 || in3 - temp[3] > 0)) {
                 ml->index = 0;
                 waitCount = 4;
                 proccess = 40;
