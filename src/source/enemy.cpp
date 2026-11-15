@@ -409,8 +409,11 @@ void ccEnemy::checkEnemy()
 
 void ccEnemy::routineEnemy()
 {
+    float lhp;
+    float lmh;
+
     CalcReal(0);
-    lifeRate = (float)HP / maxHP;
+    lifeRate = (lhp = HP) / (lmh = maxHP);
     maxSpd = mycon->speedValue * (tParam->maxSpd * hitSpd);
     if (atkDellay > 0) {
         atkDellay--;
