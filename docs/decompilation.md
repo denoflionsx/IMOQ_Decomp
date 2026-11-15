@@ -1555,7 +1555,14 @@ marks a value retail stored in a named local first (`dd = ccHitCheckLM2(...);` b
 `if (dd != -1.0f)`); such locals are often the ones only retail records. A float local
 eliminated this way is recorded at the frame size (`sp+0x120` in a 0x120-byte frame). A
 pointer or integer recorded in `r2` that ours keeps in a register was assigned from an
-inline accessor (`saveData->GetCircleCount()`, `GetTransparency()`).
+inline accessor (`saveData->GetCircleCount()`, `GetTransparency()`) or a conditional
+expression where ours has an if/else (`texp`, `mlist`).
+
+A retail-only local means retail assigned it and never read it: MWCC records no local
+that is only declared. When retail's record also references a global ours does not
+(`menuList`, `skillTbl`, `enemyTbl`), that dead read is the statement; a sibling that
+assigns the same names gives the rest (`boss03`'s HP prologue in `ccBoss07::Affect`).
+Such statements are kept under an `// Unused` comment.
 
 A hole in a recorded layout is alignment, not a member: `ccChunkName` (`char[30]`,
 aligned 8) puts `ccEntry::clut` at 0x20, `ccEntry` at 0x28 in the gimmick and NPC tables,
