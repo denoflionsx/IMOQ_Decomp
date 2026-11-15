@@ -855,19 +855,9 @@ static inline int OperateExceptOf(ccEvOperate* record)
     return record->except;
 }
 
-static inline int PartyNumOf(ccParty* party)
-{
-    return party->num;
-}
-
 static inline int CheckPartyMemberFlag(ccSaveData* data, int member)
 {
     return data->partyMemberFlag & (1 << member);
-}
-
-static inline char* ImportantItemListOf(ccSaveData* data)
-{
-    return data->impItemList;
 }
 
 inline ulong CheckEventFlag(ccSaveData* data, int grp, int num)
@@ -1745,7 +1735,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
                 if (eos->code == -1) {
-                    if (PartyNumOf(&ccPartyManager) >= 2) {
+                    if ((&ccPartyManager)->GetNum() >= 2) {
                         onum1++;
                     }
                 }
@@ -1762,7 +1752,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
                 if (eos->code == -1) {
-                    if (PartyNumOf(&ccPartyManager) < 2) {
+                    if ((&ccPartyManager)->GetNum() < 2) {
                         onum1++;
                     }
                 }
@@ -1778,7 +1768,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvMember) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (PartyNumOf(&ccPartyManager) == 2 && ccPartyManager.CheckMemberID(eos->code) != -1) {
+                if ((&ccPartyManager)->GetNum() == 2 && ccPartyManager.CheckMemberID(eos->code) != -1) {
                     onum1++;
                 }
             }
@@ -1984,7 +1974,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                     }
 
                     if (eos->code == 0 && ret == 0) {
-                        char* imp = ImportantItemListOf(saveData);
+                        char* imp = saveData->GetImpItemList();
 
                         if (eos->category == 15 && imp[eos->id] > 0) {
                             break;
@@ -2021,7 +2011,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                     }
 
                     if (eos->code == 0 && ret == 0) {
-                        char* imp = ImportantItemListOf(saveData);
+                        char* imp = saveData->GetImpItemList();
 
                         if (eos->category == 15) {
                             if (imp[eos->id] > 0) {

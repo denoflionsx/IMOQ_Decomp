@@ -275,6 +275,10 @@ public:
     {
         return SP;
     }
+    short GetAffectType()
+    {
+        return affectType;
+    }
     short GetMaxSP()
     {
         return maxSP;

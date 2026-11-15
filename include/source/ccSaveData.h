@@ -246,6 +246,10 @@ public:
     {
         return erosion;
     }
+    char* GetImpItemList()
+    {
+        return impItemList;
+    }
     ccItemList* GetSpcTradeList(int n)
     {
         return spcTradeList[n];

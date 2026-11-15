@@ -1544,11 +1544,6 @@ int ccBoss05::EntrySlave(int sn, int on)
     return ret;
 }
 
-static inline short AffectTypeOf(ccChar* c)
-{
-    return c->affectType;
-}
-
 static inline int SendMsgFlagOf(ccBoss05Brother* b, int m)
 {
     return b->m_sendMsgFlag[m];
@@ -1565,7 +1560,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
     hp = br->HP;
     mhp = br->GetMaxHP();
     p0 = br->GetAffectParam(0);
-    atype = AffectTypeOf(br);
+    atype = br->GetAffectType();
     switch (msg) {
     case 0:
         switch (atype) {

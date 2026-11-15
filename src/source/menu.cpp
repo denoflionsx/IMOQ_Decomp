@@ -640,11 +640,6 @@ static inline int GateMark(ccSaveData* s, int t, int n)
     return s->gateListMark[t][n / 32] & (1 << (n % 32));
 }
 
-static inline char* ImpItemListOf(ccSaveData* s)
-{
-    return s->impItemList;
-}
-
 static inline ccItemList* PlItemListOf(ccSaveData* s)
 {
     return s->plItemList;
@@ -3989,7 +3984,7 @@ void ccMenuCtrl::SetImportantItemList(int ca, ccItemList* itlist, int flag)
     ccMenuList* ml;
     int sel;
 
-    il = ImpItemListOf(saveData);
+    il = saveData->GetImpItemList();
     in = 0;
     for (i = 0; i < 291; i++) {
         itlist[i].category = -1;
@@ -4828,11 +4823,6 @@ void ccMenuCtrl::SystemMenu()
     }
 }
 
-static inline int PartyNum(ccParty* p)
-{
-    return p->num;
-}
-
 static inline ccSpcParam* SpcParamOf(ccSpcChar* cmnd)
 {
     return (ccSpcParam*)cmnd->personality;
@@ -4858,7 +4848,7 @@ void ccMenuCtrl::ChatMenu()
         cmndTargetFix = 1;
         ccChangeCmndTarget(cmnd);
         bgStatus = 1;
-        if ((ml->y = PartyNum(&ccPartyManager)) < 2) {
+        if ((ml->y = (&ccPartyManager)->GetNum()) < 2) {
             menuStatus = 3;
             ml->disp = 4;
             OpenInfo2(ccKanjiStrSeparate(partyMenuWarn[1], 0), ccKanjiStrSeparate(partyMenuWarn[1], 1));
@@ -4937,7 +4927,7 @@ void ccMenuCtrl::ChatMenu()
             ml->my = ml->y;
             break;
         case 1:
-            if (PartyNum(&ccPartyManager) < 3) {
+            if ((&ccPartyManager)->GetNum() < 3) {
                 ml->my = 1;
             }
             else {
@@ -5027,7 +5017,7 @@ void ccMenuCtrl::ChatMenu()
             }
             break;
         case 2:
-            if (PartyNum(&ccPartyManager) < 3) {
+            if ((&ccPartyManager)->GetNum() < 3) {
                 ml->my = 1;
             }
             else {
@@ -13190,7 +13180,7 @@ void ccMenuCtrl::GetItemMenu()
         break;
     case 3:
         if ((itemNum >> 16) == 15) {
-            imp = ImpItemListOf(saveData);
+            imp = saveData->GetImpItemList();
             if (imp[itemNum & 0xFFFF] >= 99) {
                 proccess = 10;
                 break;
@@ -15238,7 +15228,7 @@ void ccMenuCtrl::InuMenu()
                 ccPGuso* pg;
 
                 // Food is key items 26..41
-                imp = ImpItemListOf(saveData);
+                imp = saveData->GetImpItemList();
                 n = 0;
                 for (i = 26; i < 42; i++) {
                     if (imp[i] > 0) {
@@ -15409,7 +15399,7 @@ void ccMenuCtrl::BreedingMenu()
         }
         break;
     case 2:
-        imp = ImpItemListOf(saveData);
+        imp = saveData->GetImpItemList();
         my = 0;
         mn = 0;
         for (i = 26; i < 42; i++) {
@@ -15722,7 +15712,7 @@ void ccMenuCtrl::BreedingMenuDisp()
     }
 
     str[0] = 0;
-    imp = ImpItemListOf(saveData);
+    imp = saveData->GetImpItemList();
     my = 0;
     dy = 0;
     for (i = 26; i < 42; i++) {
