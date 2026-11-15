@@ -1094,8 +1094,8 @@ void ccEnemyG::moveGold()
     case 1:
         if (mycon->hold) {
             float lep;
-            float lcr;
             float ldg;
+            float lcr;
 
             lep = goldParam[3] / 100.0f;
             switch (goldVolume) {
@@ -1170,9 +1170,12 @@ void ccEnemyG::moveGold()
                 ccSetDist(&speed, 0.0f, 0.5f);
                 break;
             case 2:
-            default:
-                actEscapeGold(-0.8f);
+            default: {
+                float lep = -0.8f;
+
+                actEscapeGold(lep);
                 break;
+            }
             case 3:
             case 4: {
                 float lep;
