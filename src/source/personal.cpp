@@ -795,62 +795,6 @@ lost:
     return 0;
 }
 // Beacon route until near the leader, then follow
-static inline void FollowLeaderInDungeon(ccAI* ai)
-{
-    sceVu0FVECTOR a;
-
-    if (ai->navi.finishFlag) {
-        ai->FollowPlayer();
-    }
-    else {
-        ai->FollowBeacon();
-        if (ai->DistanceToTarget(getPartyMenberChar(0)) <= 150.0f) {
-            ai->navi.finishFlag = 1;
-        }
-        else if (ai->count % 90 == 0) {
-            sceVu0CopyVector(a, getPartyMenberChar(0)->pos);
-            if (ai->CheckGoalBeaconPos(a)) {
-                ai->navi.finishFlag = 1;
-            }
-        }
-    }
-}
-
-static inline void FollowBeaconToTarget(ccAI* ai)
-{
-    sceVu0FVECTOR a;
-
-    ai->FollowBeacon();
-    if (ai->DistanceToTarget(ai->targetPtr) <= 150.0f) {
-        ai->navi.finishFlag = 1;
-    }
-    else if (ai->count % 90 == 0) {
-        sceVu0CopyVector(a, ai->targetPtr->pos);
-        if (ai->CheckGoalBeaconPos(a)) {
-            ai->navi.finishFlag = 1;
-        }
-    }
-}
-
-static inline void CheckLeaderPath(ccAI* ai, ccSpcChar* bp)
-{
-    sceVu0FVECTOR g;
-    sceVu0FVECTOR s;
-
-    if (!ai->followSW && !(ai->DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) {
-        if (ai->CheckEyeLineToTarget(getPartyMenberChar(0))) {
-            sceVu0CopyVector(s, bp->pos);
-            sceVu0CopyVector(g, getPartyMenberChar(0)->pos);
-            if (ai->navi.PathFindingInDungeon(s, g)) {
-                ai->followSW = 1;
-            }
-        }
-        else {
-            ai->followSW = 1;
-        }
-    }
-}
-
 int ccAI::ActInDungeon()
 {
     ccChar* tt;
@@ -894,8 +838,40 @@ int ccAI::ActInDungeon()
                     switch (strategy) {
                     case 3:
                         if (game->inBattle == 0) {
-                            CheckLeaderPath(this, bp);
-                            FollowLeaderInDungeon(this);
+                            if (!followSW && !(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) {
+                                if (CheckEyeLineToTarget(getPartyMenberChar(0))) {
+                                    sceVu0FVECTOR s;
+                                    sceVu0FVECTOR g;
+
+                                    sceVu0CopyVector(s, bp->pos);
+                                    sceVu0CopyVector(g, getPartyMenberChar(0)->pos);
+                                    if (navi.PathFindingInDungeon(s, g)) {
+                                        followSW = 1;
+                                    }
+                                }
+                                else {
+                                    followSW = 1;
+                                }
+                            }
+
+                            if (navi.finishFlag) {
+                                FollowPlayer();
+                            }
+                            else {
+                                FollowBeacon();
+                                if (DistanceToTarget(getPartyMenberChar(0)) <= 150.0f) {
+                                    navi.finishFlag = 1;
+                                }
+                                else if (count % 90 == 0) {
+                                    sceVu0FVECTOR a;
+
+                                    sceVu0CopyVector(a, getPartyMenberChar(0)->pos);
+                                    if (CheckGoalBeaconPos(a)) {
+                                        navi.finishFlag = 1;
+                                    }
+                                }
+                            }
+
                             if (goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag) {
                                 if ((n = bp->walkRunCnt) == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
                                     DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
@@ -924,14 +900,61 @@ int ccAI::ActInDungeon()
                             }
 
                             if (followSW) {
-                                FollowLeaderInDungeon(this);
+                                if (navi.finishFlag) {
+                                    FollowPlayer();
+                                }
+                                else {
+                                    FollowBeacon();
+                                    if (DistanceToTarget(getPartyMenberChar(0)) <= 150.0f) {
+                                        navi.finishFlag = 1;
+                                    }
+                                    else if (count % 90 == 0) {
+                                        sceVu0FVECTOR a;
+
+                                        sceVu0CopyVector(a, getPartyMenberChar(0)->pos);
+                                        if (CheckGoalBeaconPos(a)) {
+                                            navi.finishFlag = 1;
+                                        }
+                                    }
+                                }
                             }
                         }
                         break;
                     default:
-                        CheckLeaderPath(this, bp);
+                        if (!followSW && !(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) {
+                            if (CheckEyeLineToTarget(getPartyMenberChar(0))) {
+                                sceVu0FVECTOR s;
+                                sceVu0FVECTOR g;
+
+                                sceVu0CopyVector(s, bp->pos);
+                                sceVu0CopyVector(g, getPartyMenberChar(0)->pos);
+                                if (navi.PathFindingInDungeon(s, g)) {
+                                    followSW = 1;
+                                }
+                            }
+                            else {
+                                followSW = 1;
+                            }
+                        }
+
                         if (followSW || goBackFlag) {
-                            FollowLeaderInDungeon(this);
+                            if (navi.finishFlag) {
+                                FollowPlayer();
+                            }
+                            else {
+                                FollowBeacon();
+                                if (DistanceToTarget(getPartyMenberChar(0)) <= 150.0f) {
+                                    navi.finishFlag = 1;
+                                }
+                                else if (count % 90 == 0) {
+                                    sceVu0FVECTOR a;
+
+                                    sceVu0CopyVector(a, getPartyMenberChar(0)->pos);
+                                    if (CheckGoalBeaconPos(a)) {
+                                        navi.finishFlag = 1;
+                                    }
+                                }
+                            }
                         }
 
                         if (game->inBattle == 0 && goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag) {
@@ -1111,7 +1134,18 @@ int ccAI::ActInDungeon()
             FollowTarget(targetPtr);
         }
         else {
-            FollowBeaconToTarget(this);
+            FollowBeacon();
+            if (DistanceToTarget(targetPtr) <= 150.0f) {
+                navi.finishFlag = 1;
+            }
+            else if (count % 90 == 0) {
+                sceVu0FVECTOR a;
+
+                sceVu0CopyVector(a, targetPtr->pos);
+                if (CheckGoalBeaconPos(a)) {
+                    navi.finishFlag = 1;
+                }
+            }
         }
         break;
     case 5:
