@@ -2990,6 +2990,7 @@ void ccThunderSummonsElement::_Init()
 void ccThunderSummonsElement::Main()
 {
     int allEnd = 1;
+    int shockOn;
 
     if (ccSkillEntryCheck(m_skillPtr)) {
         sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
@@ -2997,8 +2998,8 @@ void ccThunderSummonsElement::Main()
 
     switch (m_level) {
     case 3: {
-        THUNDER_T* tbl = m_thunderTbl;
         ccThunderElement* thunder;
+        THUNDER_T* tbl = m_thunderTbl;
         int i;
 
         for (i = 0; i < 6; tbl++, i++) {
@@ -3015,7 +3016,8 @@ void ccThunderSummonsElement::Main()
                         }
 
                         if (checkCameraShakeRange(thunder->m_ep)) {
-                            if (!m_shockSEOne) {
+                            shockOn = m_shockSEOne;
+                            if (!shockOn) {
                                 m_shockSEOne = 1;
                                 ccSeOn3DNote(0x38, m_tPos, 0x48);
                                 ccSeOn3D(0x23, m_tPos);
@@ -3048,8 +3050,8 @@ void ccThunderSummonsElement::Main()
         ccTransPosW2P(basePosP, m_basePos);
         switch (m_proccess) {
         case 0: {
-            THUNDER_T* tbl = m_thunderTbl;
             ccThunderElement* thunder;
+            THUNDER_T* tbl = m_thunderTbl;
             int count = m_count++;
 
             if (count < 60) {
@@ -3098,7 +3100,8 @@ void ccThunderSummonsElement::Main()
                                 }
 
                                 if (checkCameraShakeRange(thunder->m_ep)) {
-                                    if (!m_shockSEOne) {
+                                    shockOn = m_shockSEOne;
+                                    if (!shockOn) {
                                         m_shockSEOne = 1;
                                         ccSeOn3DNote(0x38, m_tPos, 0x48);
                                         ccSeOn3D(0x23, m_tPos);
