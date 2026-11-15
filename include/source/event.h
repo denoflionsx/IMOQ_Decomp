@@ -13,6 +13,10 @@ class ccEvTarget {
 public:
     /* 0x00 */ signed short type;
     /* 0x02 */ signed short code;
+    int GetType()
+    {
+        return type;
+    }
 }; /* size 0x4 */
 typedef char check_size_ccEvTarget[sizeof(ccEvTarget) == 0x4 ? 1 : -1];
 
@@ -241,6 +245,18 @@ public:
     ccEvPos* GetEvPos(int n)
     {
         return &evPos[n];
+    }
+    int GetBossEntry()
+    {
+        return bossEntry;
+    }
+    ccEvPoint* GetEvPoint(int index)
+    {
+        return &evPoint[index];
+    }
+    int GetFadeNum()
+    {
+        return fadeNum;
     }
 }; /* size 0x7e0 */
 typedef char check_size_ccEvent[sizeof(ccEvent) == 0x7e0 ? 1 : -1];

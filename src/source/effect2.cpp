@@ -51,11 +51,6 @@ inline void SetSpeedRamp(ccAnimateObject* object, float* start, float* end, floa
     object->m_accelFlag = 1;
 }
 
-inline ccChar* SkillTarget(ccSkill* skill)
-{
-    return skill->target;
-}
-
 inline int PatternCount(ccEff* eff)
 {
     return eff->patNum;
@@ -5962,7 +5957,7 @@ void ccTornadeElement::_Level4()
     ccChar* creator = 0;
 
     if (ccSkillEntryCheck(m_skillPtr)) {
-        target = SkillTarget(m_skillPtr);
+        target = m_skillPtr->GetTarget();
         creator = m_skillPtr->GetCreator();
     }
 

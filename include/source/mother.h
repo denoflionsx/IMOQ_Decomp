@@ -118,6 +118,10 @@ public:
     {
         enableReset = f;
     }
+    float GetInBattleDist()
+    {
+        return inBattleDist;
+    }
 }; /* size 0x88 */
 typedef char check_size_ccGame[sizeof(ccGame) == 0x88 ? 1 : -1];
 

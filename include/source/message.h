@@ -79,6 +79,10 @@ public:
     /* 0x00 */ int emode;
     /* 0x04 */ char* name;
     /* 0x08 */ char* str;
+    char* GetName()
+    {
+        return name;
+    }
 }; /* size 0xc */
 typedef char check_size_ccEvMsgData[sizeof(ccEvMsgData) == 0xc ? 1 : -1];
 

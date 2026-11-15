@@ -194,11 +194,6 @@ static inline int HpUnderRate(ccAI* a, ccChar* tp, float rate)
     return result;
 }
 
-static inline int SkillOf(ccChar* p)
-{
-    return p->skillID;
-}
-
 static inline ccDummyPosChunk* NaviPoint(char* name)
 {
     return (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
@@ -2756,7 +2751,7 @@ accept:
             }
             break;
         case 5: {
-            if (chatCmdSkill == SkillOf(bodyPtr) && bodyPtr->targetChar == targetPtrCCmd) {
+            if (chatCmdSkill == bodyPtr->GetSkillID() && bodyPtr->targetChar == targetPtrCCmd) {
                 goto clear;
             }
 

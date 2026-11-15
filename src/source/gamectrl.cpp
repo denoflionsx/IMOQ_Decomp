@@ -82,11 +82,6 @@ inline void OpenMenu(ccMenuCtrl* m, int n, int mode)
     m->firstTime = 1;
 }
 
-inline float InBattleDist(ccGame* g)
-{
-    return g->inBattleDist;
-}
-
 inline void SetSaveMapMode(ccSaveData* s, int n, char v)
 {
     s->mapMode[n] = v;
@@ -235,7 +230,7 @@ void ccThGameCtrl(ccTscb* tsm)
                 }
                 else {
                     for (i = 0; i < 3; i++) {
-                        if (ccPartyManager.memberChar[i] && ccCheckInAreaCmnd(ccPartyManager.memberChar[i], 0xE0, 6, InBattleDist(game))) {
+                        if (ccPartyManager.memberChar[i] && ccCheckInAreaCmnd(ccPartyManager.memberChar[i], 0xE0, 6, game->GetInBattleDist())) {
                             ib = 1;
                             break;
                         }
@@ -536,11 +531,6 @@ inline void SetCmndDist(ccChar* c, float dist, float dirc)
     c->cmndDirc = dirc;
 }
 
-inline ccChar* NextSortedCharacter(ccChar* cmnd)
-{
-    return cmnd->cmndSort;
-}
-
 // Sorted by distance from the leader; in range only
 static void ccSortCmnd(ccChar* cmnd)
 {
@@ -585,7 +575,7 @@ static void ccSortCmnd(ccChar* cmnd)
                 }
                 else {
                     while (1) {
-                        cmndn = NextSortedCharacter(cmnds);
+                        cmndn = cmnds->GetCmndSort();
                         if (!cmndn) {
                             cmnds->cmndSort = cmnd;
                             cmnd->cmndSort = 0;

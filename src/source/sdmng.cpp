@@ -969,16 +969,6 @@ ccSaveData::~ccSaveData()
 {
 }
 
-static inline int MainVolOf(ccSound* s)
-{
-    return s->mainVol;
-}
-
-static inline int OutputModeOf(ccSound* s)
-{
-    return s->outputMode;
-}
-
 ccSaveData* saveData;
 static char ccsNameList[18][32];
 static char spcNameList[17][24];
@@ -1041,10 +1031,10 @@ void ccSaveData::Init(int flag)
         voice = 1;
         screenX = 0;
         screenY = 0;
-        mainVol = MainVolOf(ccSnd);
+        mainVol = ccSnd->GetMainVol();
         seVol = SeVolOf(ccSnd);
         bgmVol = BgmVolOf(ccSnd);
-        output = OutputModeOf(ccSnd);
+        output = ccSnd->GetOutputMode();
         drainDemo = 1;
     }
 

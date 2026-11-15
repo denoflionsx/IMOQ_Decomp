@@ -313,6 +313,18 @@ public:
     {
         return hitAttribute;
     }
+    ccChar* GetCmndSort()
+    {
+        return cmndSort;
+    }
+    int GetConditionNum()
+    {
+        return conditionNum;
+    }
+    int GetSkillID()
+    {
+        return skillID;
+    }
 }; /* size 0xe0 */
 
 class ccCharHit {

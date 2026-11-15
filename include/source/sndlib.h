@@ -118,6 +118,18 @@ public:
     void bgmChange();
     void strSeInit(int code);
     void strSeEnd();
+    int GetMainVol()
+    {
+        return mainVol;
+    }
+    int GetOutputMode()
+    {
+        return outputMode;
+    }
+    SELECTSE* GetSelWordsBuf(int n)
+    {
+        return &selWordsBuf[n];
+    }
 }; /* size 0x150 */
 typedef char check_size_ccSound[sizeof(ccSound) == 0x150 ? 1 : -1];
 

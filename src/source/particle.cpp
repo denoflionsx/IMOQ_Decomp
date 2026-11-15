@@ -2709,16 +2709,11 @@ ccConditionEffect::~ccConditionEffect()
     }
 }
 
-static inline int ConditionNumOf(ccChar* c)
-{
-    return c->conditionNum;
-}
-
 ccConditionEffect* setConditionEffect(ccChar* cp)
 {
     ccConditionEffect* ep;
 
-    ep = new ccConditionEffect(cp, ConditionNumOf(cp));
+    ep = new ccConditionEffect(cp, cp->GetConditionNum());
     return ep;
 }
 

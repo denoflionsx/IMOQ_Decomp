@@ -1434,11 +1434,6 @@ int ccWordsPlay(int code, ccChar* cp)
     return 0;
 }
 
-static inline SELECTSE* SelWordsOf(ccSound* s, int n)
-{
-    return &s->selWordsBuf[n];
-}
-
 static VOICE_DATA* voiceData[18] = {
     voiceKiteTbl,
     voiceMiaTbl,
@@ -1547,7 +1542,7 @@ void skillVoicePlay()
         }
 
         if (playFlag) {
-            charType = SelWordsOf(ccSnd, selNum)->charType;
+            charType = ccSnd->GetSelWordsBuf(selNum)->charType;
             skillID = ccSnd->selWordsBuf[selNum].skillID;
             if (saveData->voice == 0) {
                 openfile = spcVoiceData[charType];

@@ -126,6 +126,14 @@ public:
     void ConvergenceSystem();
     void UpheavalSystem();
     void SummonsSystem();
+    int GetID()
+    {
+        return ID;
+    }
+    ccChar* GetTarget()
+    {
+        return target;
+    }
 }; /* size 0xB0 */
 typedef char check_size_ccSkill[sizeof(ccSkill) == 0xB0 ? 1 : -1];
 
