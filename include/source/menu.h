@@ -128,7 +128,7 @@ public:
     void CloseMenu();
     void CloseMenuDisp();
     void ChangeMenu();
-    void ChangeMenu(int arg0);
+    void ChangeMenu(int m);
     int CheckMenuType();
     int Select(int pn, int lim, int af);
     int SelectScr(int pn, int lim, int ofs);
