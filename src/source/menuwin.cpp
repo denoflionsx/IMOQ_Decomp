@@ -1218,26 +1218,9 @@ ccNoiz::~ccNoiz()
 
 void ccNoiz::SetNoizRn(int rn)
 {
-    int i;
-
     if (rn > 0) {
-        ccRasterNoizeMenuSDM* r;
-
         cntRn = rn;
-        r = raster;
-        for (i = 0; i < 8; i++) {
-            int y = rand() % 50;
-            int h;
-            ccRasterNoizeMenuSD* n;
-
-            y += i * 48;
-            h = rand() % 11 + 2;
-            n = &r->noize[i];
-            n->offsY = 0;
-            n->posY = y;
-            n->moveY = rand() % 32 - 16;
-            n->SetYH(y, h);
-        }
+        raster->Setup();
     }
     else if (rn == 0) {
         cntRn = 0;
@@ -1268,36 +1251,11 @@ void ccNoiz::SetNoizBr(int br)
 
 void ccNoiz::SetNoiz(int rn, int bs, int br)
 {
-    int i;
-
     if (rn || bs || br) {
         ccSeOn(0x5E);
     }
 
-    if (rn > 0) {
-        ccRasterNoizeMenuSDM* r;
-
-        cntRn = rn;
-        r = raster;
-        for (i = 0; i < 8; i++) {
-            ccRasterNoizeMenuSD* n;
-            int y;
-            int h;
-
-            y = rand() % 50;
-            y += i * 48;
-            h = rand() % 11 + 2;
-            n = &r->noize[i];
-            n->offsY = 0;
-            n->posY = y;
-            n->moveY = rand() % 32 - 16;
-            n->SetYH(y, h);
-        }
-    }
-    else if (rn == 0) {
-        cntRn = 0;
-    }
-
+    SetNoizRn(rn);
     SetNoizBs(bs);
     SetNoizBr(br);
 }

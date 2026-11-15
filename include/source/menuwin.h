@@ -3,6 +3,7 @@
 #define MENUWIN_H
 
 #include "system/sprite.h"
+#include "stdlib.h"
 
 class ccBufferReverce;
 class ccBufferSampling;
@@ -98,6 +99,13 @@ public:
     ccRasterNoizeMenuSD()
     {
     }
+    void Setup(int py, int ph)
+    {
+        offsY = 0;
+        posY = py;
+        moveY = rand() % 32 - 16;
+        SetYH(py, ph);
+    }
 }; /* size 0x60 */
 
 // Horizontal wave, one offset per line band
@@ -125,6 +133,20 @@ public:
 
         for (i = 0; i < 8; i++) {
             noize[i].SetTex(fx, fy);
+        }
+    }
+
+    void Setup()
+    {
+        int i;
+        int py;
+        int ph;
+
+        for (i = 0; i < 8; i++) {
+            py = rand() % 50;
+            py += i * 48;
+            ph = rand() % 11 + 2;
+            noize[i].Setup(py, ph);
         }
     }
 
