@@ -267,7 +267,8 @@ void ccGimEtc::setGimRadPos(ccSpcChar* lspc)
     sceVu0FVECTOR lpos;
     sceVu0FVECTOR ldirc;
 
-    sceVu0CopyMatrix(lmat, (float(*)[4])lspc->objHandR);
+    lhand = lspc->objHandR;
+    sceVu0CopyMatrix(lmat, lhand->lwMatrix);
     sceVu0CopyVector(gimRad->pos, lmat[3]);
     sceVu0CopyVector(lpos, lmat[3]);
     sceVu0CopyVector(pos, lpos);
