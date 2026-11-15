@@ -5160,9 +5160,9 @@ ccEffect* effSummonsShockWave(float* p, int atr, int lvl)
     int p1;
     int p2;
 
-    p1 = 0; // FAKEMATCH
     for (i = 0; i < 3; i++) {
-        eff = effc->NewEffect(0x40, 0);
+        p1 = 0x40;
+        eff = effc->NewEffect(p1, 0);
         if (eff) {
             eff->lifeTime = 20;
             switch (atr) {
