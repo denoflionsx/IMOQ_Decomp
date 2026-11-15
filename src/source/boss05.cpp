@@ -136,6 +136,11 @@ public:
     void Order(int on);
     void Affect();
     void OnExit();
+
+    int GetSendMsgFlag(int m)
+    {
+        return m_sendMsgFlag[m];
+    }
 }; /* size 0x294E0 */
 typedef char check_size_ccBoss05Brother[sizeof(ccBoss05Brother) == 0x294E0 ? 1 : -1];
 
@@ -1543,11 +1548,6 @@ int ccBoss05::EntrySlave(int sn, int on)
     return ret;
 }
 
-static inline int SendMsgFlagOf(ccBoss05Brother* b, int m)
-{
-    return b->m_sendMsgFlag[m];
-}
-
 // Shares damage, healing and state changes with the brothers
 void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
 {
@@ -1683,7 +1683,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
         break;
     }
     case 5:
-        if (SendMsgFlagOf(m_brotherP, msg) && m_brotherM->m_sendMsgFlag[msg]) {
+        if (m_brotherP->GetSendMsgFlag(msg) && m_brotherM->GetSendMsgFlag(msg)) {
             sceVu0FVECTOR vp;
             sceVu0FVECTOR cp;
 
@@ -1700,7 +1700,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
         }
         break;
     case 6:
-        if (SendMsgFlagOf(m_brotherP, msg) && m_brotherM->m_sendMsgFlag[msg]) {
+        if (m_brotherP->GetSendMsgFlag(msg) && m_brotherM->GetSendMsgFlag(msg)) {
             changeCamera(2);
             UnlockPlayer();
             m_brotherP->EntryCmndTarget();
@@ -1709,7 +1709,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
         }
         break;
     case 7:
-        if (SendMsgFlagOf(m_brotherP, msg) && m_brotherM->m_sendMsgFlag[msg]) {
+        if (m_brotherP->GetSendMsgFlag(msg) && m_brotherM->GetSendMsgFlag(msg)) {
             int tbl[4] = { 0xC8, 0xD4, 0xE8, 0x108 };
 
             if (ccCheckTarget(targetChar) && !targetChar->condition.dead) {
@@ -1721,7 +1721,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
         }
         break;
     case 2:
-        if (SendMsgFlagOf(m_brotherP, msg) && m_brotherM->m_sendMsgFlag[msg]) {
+        if (m_brotherP->GetSendMsgFlag(msg) && m_brotherM->GetSendMsgFlag(msg)) {
             UnlockPlayer();
             m_brotherP->EntryCmndTarget();
             m_brotherM->EntryCmndTarget();
@@ -1731,7 +1731,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
         }
         break;
     case 4:
-        if (SendMsgFlagOf(m_brotherP, msg) && m_brotherM->m_sendMsgFlag[msg]) {
+        if (m_brotherP->GetSendMsgFlag(msg) && m_brotherM->GetSendMsgFlag(msg)) {
             OnExit();
             m_brotherP->m_sendMsgFlag[msg] = 0;
             m_brotherM->m_sendMsgFlag[msg] = 0;
