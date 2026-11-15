@@ -20088,7 +20088,7 @@ void ccMenuCtrl::GateMenu()
     ccMsgData m;
     char* str;
 
-    ml = CurList(this);
+    ml = &menuList[menu];
     switch (proccess) {
     case 0:
         cmndTargetFix = 1;
