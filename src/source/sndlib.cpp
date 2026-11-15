@@ -1165,7 +1165,8 @@ void bgmChurch()
         sceVu0CopyVector(pos2, activeCamPtr->pos);
         pos2[0] = 0.0f;
         pos2[2] = 0.0f;
-        per = 3500.0f - ccGetDist(pos1, pos2);
+        xpos = ccGetDist(pos1, pos2);
+        per = 3500.0f - xpos;
         if (per < 0.0f) {
             per = 0.0f;
         }
