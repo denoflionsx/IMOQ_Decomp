@@ -180,6 +180,8 @@ public:
     void OnThinkDestroy();
     void OnExit();
     void PrepareExplode();
+    void StartCountDown();
+    void SetDropPos();
     void Order(int n);
     void ChangeAction(short act, short forbid, int af);
     int CheckBlink();
@@ -2503,41 +2505,53 @@ void ccBoss03Leaf::Init()
     m_bExplode = 0;
 }
 
+inline void ccBoss03Leaf::StartCountDown()
+{
+    SetBlinkTime(30);
+    m_expCntr = 450;
+    m_expAlpha = 0.0f;
+    m_expBaseAlpha = 0.0f;
+    m_expAlphaSpd = 100.0f / m_expCntr;
+    m_actCnt = 0;
+    m_bPrepareExplode = 0;
+    m_expScale = 1.0f;
+    m_expScaleSpd = 1.0f / m_expCntr;
+    SetBlinkTime(30);
+    ChangeAction(22, 3, 4);
+}
+
+// Odd slave IDs move 137.6 along the facing, even ones back
+inline void ccBoss03Leaf::SetDropPos()
+{
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR v;
+    float d;
+
+    ZERO_VECTOR(v);
+    if (CheckSlaveID() & 1) {
+        d = 137.6f;
+    }
+    else {
+        d = -137.6f;
+    }
+
+    v[0] = d * cosf(dirc[2]);
+    v[1] = d * sinf(dirc[2]);
+    ccTransPosW2P(p, pos);
+    sceVu0AddVector(p, p, v);
+    ccTransPosP2W(pos, p);
+    sceVu0CopyVector(posP, p);
+    sceVu0CopyVector(bodyHit.pos, pos);
+}
+
 void ccBoss03Leaf::OnThinkDrop()
 {
-    float d;
-    sceVu0FVECTOR dp;
-    sceVu0FVECTOR v;
     sceVu0FVECTOR p;
 
     if (anmStatus) {
-        SetBlinkTime(30);
-        m_expCntr = 450;
-        m_expAlpha = 0.0f;
-        m_expBaseAlpha = 0.0f;
-        m_expAlphaSpd = 100.0f / m_expCntr;
-        m_actCnt = 0;
-        m_bPrepareExplode = 0;
-        m_expScale = 1.0f;
-        m_expScaleSpd = 1.0f / m_expCntr;
-        SetBlinkTime(30);
-        ChangeAction(22, 3, 4);
-        ZERO_VECTOR(v);
-        if (CheckSlaveID() & 1) {
-            d = 137.6f;
-        }
-        else {
-            d = -137.6f;
-        }
-
-        v[0] = d * cosf(dirc[2]);
-        v[1] = d * sinf(dirc[2]);
-        ccTransPosW2P(p, pos);
-        sceVu0AddVector(p, p, v);
-        ccTransPosP2W(pos, p);
-        sceVu0CopyVector(posP, p);
-        sceVu0CopyVector(bodyHit.pos, pos);
-        sceVu0CopyVector(dp, pos);
+        StartCountDown();
+        SetDropPos();
+        sceVu0CopyVector(p, pos);
         if (CheckSlaveID() & 1) {
             anm->SetAnm(ccsc, "ANM_ex31lea1", 0);
         }
@@ -2545,7 +2559,7 @@ void ccBoss03Leaf::OnThinkDrop()
             anm->SetAnm(ccsc, "ANM_ex31lea0", 0);
         }
 
-        ccEnemyEffDust(dp, 30, 4.0f);
+        ccEnemyEffDust(p, 30, 4.0f);
         ccSeOn3DNote(0x38, pos, 0x48);
         m_leafMarker.SetForbid(0);
         ccEntryCmnd(this);
@@ -2702,17 +2716,7 @@ void ccBoss03Leaf::Order(int n)
         setTransparency = transparency = 1.0f;
         break;
     case 25:
-        SetBlinkTime(30);
-        m_expCntr = 450;
-        m_expAlpha = 0.0f;
-        m_expBaseAlpha = 0.0f;
-        m_expAlphaSpd = 100.0f / m_expCntr;
-        m_actCnt = 0;
-        m_bPrepareExplode = 0;
-        m_expScale = 1.0f;
-        m_expScaleSpd = 1.0f / m_expCntr;
-        SetBlinkTime(30);
-        ChangeAction(22, 3, 4);
+        StartCountDown();
         break;
     case 26:
         m_actCnt = 0;

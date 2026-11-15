@@ -1820,6 +1820,17 @@ void ccSpcSetOperation()
     }
 }
 
+static inline int MsgIDOf(ccSpcChar* pc)
+{
+    int id = -1;
+
+    if (pc->ai) {
+        id = pc->ai->sysMsg.id;
+    }
+
+    return id;
+}
+
 static inline int PlayerMsgID()
 {
     int id;
@@ -1845,10 +1856,10 @@ void ccSpcMessageOpenTreasureBox()
 
 void ccSpcMessagePresentOtherFellow(ccChar* target)
 {
+    ccSpcChar* tp;
     int i;
     int n;
-    ccSpcChar* tp;
-    int id;
+    int m;
 
     if (getPartyMenberNum() < 3) {
         return;
@@ -1862,12 +1873,8 @@ void ccSpcMessagePresentOtherFellow(ccChar* target)
     for (i = 0; i < 3; i++) {
         if (i != 0 && i != n) {
             tp = (ccSpcChar*)getPartyMenberChar(i);
-            id = -1;
-            if (tp->ai) {
-                id = tp->ai->sysMsg.id;
-            }
-
-            ccAISysMsgSendP(0x10011, -1, id, id, 0, 30, -1, target);
+            m = MsgIDOf(tp);
+            ccAISysMsgSendP(0x10011, -1, m, m, 0, 30, -1, target);
         }
     }
 }
