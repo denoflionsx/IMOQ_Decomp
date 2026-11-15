@@ -2380,8 +2380,8 @@ void ccPGuso::moveCam()
 // Which pig (0-2) the town's adult came from, or negative
 int ccPgAdultCheck(int townNum, int pgType)
 {
-    int result;
     GROWTH_PARAM* gp;
+    int result;
 
     result = -1;
     if (townNum == 0) {
