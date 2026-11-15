@@ -812,18 +812,19 @@ inline void ccBoss04::CalcAroundPos(float* cp, float dirc, float x, float z)
 
 void ccBoss04::OnThinkExecPrediction()
 {
+    int count;
     float vp[4];
     float cp[4];
     int cnt;
     int bEnd;
 
-    cnt = actCount++;
+    count = actCount++;
 
     float t;
 
     switch (actProccess) {
     case 0:
-        if (cnt == 0) {
+        if (count == 0) {
             targetChar = SelectTarget(0, 999999.0f);
             if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
                 ExecPattern(2, -1, 0, 0);
@@ -847,7 +848,7 @@ void ccBoss04::OnThinkExecPrediction()
                 bossCam->SetFreeCamPosView(cp, vp);
             }
         }
-        else if (cnt == 30) {
+        else if (count == 30) {
             anm->SetAnm(ccsc, "ANM_ex41act1", 0);
             actSubCount = 0;
             actCount = 0;
@@ -868,7 +869,8 @@ void ccBoss04::OnThinkExecPrediction()
             m_predInfo.transparency = 1.0f;
         }
         else {
-            switch (actSubCount++) {
+            cnt = actSubCount++;
+            switch (cnt) {
             case 0:
                 ccSeOn(0xE9);
                 break;
