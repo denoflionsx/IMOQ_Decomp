@@ -343,8 +343,7 @@ ccBoss::ccBoss()
     useStageEff = 0;
     bStageEffFlag = 0;
     bossBlur = &_g_bossEffManager->m_blur;
-    m_stopTime = 0;
-    m_stopCounter = 0;
+    SetStopTime(0);
     epitaph = 0;
     waitPatNum = -2;
     SetPatternTbl(0);
@@ -583,8 +582,7 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
             }
         }
 
-        m_stopTime = st;
-        m_stopCounter = 0;
+        SetStopTime(st);
         if (!CheckEpitaph()) {
             ChangeAction(0, 3, 4);
         }

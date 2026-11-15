@@ -276,8 +276,7 @@ int ccBoss06::ExecPatternIndex(int* _patTbl, int _index)
             st = 30;
         }
 
-        m_stopTime = st;
-        m_stopCounter = 0;
+        SetStopTime(st);
         if (CheckEpitaph()) {
             ChangeAction(12, 3, 1);
         }

@@ -385,8 +385,7 @@ ccBoss03::ccBoss03()
     m_laserCount = 0;
     memset(m_atkCount, 0, sizeof(m_atkCount));
     m_atkWait = abs(ccRand() & 0x1F);
-    m_stopTime = 0;
-    m_stopCounter = 0;
+    SetStopTime(0);
     m_dmgCount = 100;
     m_bReserveLeafDrop = 0;
     m_explodeLeafNum = 0;
@@ -1628,8 +1627,7 @@ void ccBoss03::OnThinkReturn()
         moveDirc = centerDirc;
     }
     else if (centerDist <= 100.0f) {
-        m_stopTime = 0;
-        m_stopCounter = 0;
+        SetStopTime(0);
         ChangeAction(22, 3, 4);
     }
 
@@ -1652,8 +1650,7 @@ void ccBoss03::OnThinkStop()
             ChangeAction(0, 3, 4);
         }
 
-        m_stopTime = 0;
-        m_stopCounter = 0;
+        SetStopTime(0);
     }
 }
 
@@ -1690,8 +1687,7 @@ void ccBoss03::OnThinkWander()
     if (actCount >= actProccess) {
         moveSpd = 0.0f;
         if (!CheckEpitaph()) {
-            m_stopTime = 0;
-            m_stopCounter = 0;
+            SetStopTime(0);
             ChangeAction(22, 3, 4);
             return;
         }

@@ -235,8 +235,7 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
             st = 30;
         }
 
-        m_stopTime = st;
-        m_stopCounter = 0;
+        SetStopTime(st);
         if (CheckEpitaph()) {
             ChangeAction(12, 3, 4);
         }
@@ -1022,8 +1021,7 @@ void ccBoss07::OnThinkWander()
     }
 
     if (!IsValidArea(posP)) {
-        m_stopTime = 30;
-        m_stopCounter = 0;
+        SetStopTime(30);
         ChangeAction(15, 3, 4);
     }
 
@@ -1279,8 +1277,7 @@ void ccBoss07::OnThinkReturn()
         break;
     case 1:
         if (actCount-- == 0) {
-            m_stopTime = 30;
-            m_stopCounter = 0;
+            SetStopTime(30);
             ChangeAction(15, 3, 4);
         }
         break;

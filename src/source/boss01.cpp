@@ -206,8 +206,7 @@ ccBoss01::ccBoss01()
     m_anmw = new ccAnm;
     m_lattice = new ccLattice(2, 7);
     ccEntryCmnd(this);
-    m_stopTime = 0;
-    m_stopCounter = 0;
+    SetStopTime(0);
     SetPatMode(0);
     InitAfterImage(anm, 50);
     InitBossEffect(64);
@@ -450,11 +449,9 @@ int ccBoss01::ExecPatternIndex(int* patTbl, int _index)
     switch (action) {
     case 2:
         stopTime = patTbl[index++];
-        m_stopTime = stopTime;
-        m_stopCounter = 0;
+        SetStopTime(stopTime);
         if (stopTime == -1 && checkPartyAnnihilation() == 0) {
-            m_stopTime = 30;
-            m_stopCounter = 0;
+            SetStopTime(30);
         }
 
         if (!CheckEpitaph()) {
