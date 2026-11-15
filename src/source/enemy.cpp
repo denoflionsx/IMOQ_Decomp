@@ -1162,8 +1162,7 @@ void ccEnemy::entryDrainEnemy()
     ep.type = 0;
     ep.id = lid;
     ch = g_entCtrl->entryObject(&ep, 1);
-    ch->transparency = 1.0f;
-    ch->setTransparency = 1.0f;
+    SetTransparencyOf(ch, 1.0f);
     fadeFlag = 0;
     lc = &ch->condition;
     lc->dead = 1;

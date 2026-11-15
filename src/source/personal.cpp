@@ -1797,8 +1797,7 @@ int ccAI::ManualControl()
             sp->actNumOld = -1;
         }
 
-        sp->transparency = 0.0f;
-        sp->setTransparency = 0.0f;
+        SetTransparencyOf(sp, 0.0f);
         sp->cloak = 0.0f;
         remoteCmd = 0;
         remoteFlag = 0;
@@ -1812,8 +1811,7 @@ int ccAI::ManualControl()
             }
         }
 
-        sp->transparency = 1.0f;
-        sp->setTransparency = 1.0f;
+        SetTransparencyOf(sp, 1.0f);
         sp->cloak = 1.0f;
         sp->dispSW = 1;
         remoteCmd = 0;

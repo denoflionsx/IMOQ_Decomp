@@ -850,8 +850,7 @@ void ccBoss08_c::OnThinkTeraLaser()
 
                 eye = GetEyeTbl();
                 for (i = 0; i < 16; i++) {
-                    eye->transparency = t;
-                    eye->setTransparency = t;
+                    SetTransparencyOf(eye, t);
                     eye++;
                 }
             }
@@ -907,8 +906,7 @@ void ccBoss08_c::OnThinkTeraLaser()
                     t = 0.0f;
                 }
 
-                eye->transparency = t;
-                eye->setTransparency = t;
+                SetTransparencyOf(eye, t);
                 eye++;
             }
         }
@@ -944,8 +942,7 @@ void ccBoss08_c::OnThinkTeraLaser()
                 t = 1.0f;
             }
 
-            eye->transparency = t;
-            eye->setTransparency = t;
+            SetTransparencyOf(eye, t);
             eye++;
         }
 

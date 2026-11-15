@@ -300,8 +300,7 @@ unsigned char ccGimBox::boxMain()
                 ep.id = 0;
                 ep.param[2] = 3;
                 ch = g_entCtrl->entryObject(&ep);
-                ch->transparency = 1.0f;
-                ch->setTransparency = 1.0f;
+                SetTransparencyOf(ch, 1.0f);
                 fadeFlag = 0;
                 deleteCmnd(1);
                 effRemoveTrap(pos, -1, -1);
@@ -418,8 +417,7 @@ unsigned char ccGimBox::objectMain()
                 }
 
                 ch = g_entCtrl->entryObject(&ep);
-                ch->transparency = 1.0f;
-                ch->setTransparency = 1.0f;
+                SetTransparencyOf(ch, 1.0f);
                 deleteCmnd(1);
                 effRemoveTrap(pos, -1, -1);
                 ccSeOn(0x68);
