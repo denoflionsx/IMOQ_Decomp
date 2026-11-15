@@ -6415,6 +6415,7 @@ void ccMenuCtrl::ItemMenu()
     ccItemList* il;
     int i;
     int useful;
+    int in;
     ccMsgData m;
     char* strT;
 
@@ -6513,7 +6514,8 @@ void ccMenuCtrl::ItemMenu()
                         saveData->DelItem(0, il->category, il->id, 1);
                     }
 
-                    UseItemSelf((il->category << 16) | (il->id & 0xFFFF));
+                    in = (il->category << 16) | (il->id & 0xFFFF);
+                    UseItemSelf(in);
                     if (il->category != 13 || il->id != 1) {
                         CloseMenu();
                     }
