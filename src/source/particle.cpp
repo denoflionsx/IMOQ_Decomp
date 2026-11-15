@@ -2712,7 +2712,7 @@ ccConditionEffect::~ccConditionEffect()
     }
 
     ep = (ccEffect*)eff;
-    if (ep && effSN == ep->sn) {
+    if (eff && effSN == ep->sn) {
         ep->endFlag = 1;
     }
 }
