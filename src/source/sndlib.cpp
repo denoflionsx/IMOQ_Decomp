@@ -566,7 +566,8 @@ void ccSeOnPCStep(ccChar* pc)
     ccCharBaseParam* bp;
     int hitAttr;
 
-    area = 0; // FAKEMATCH
+    // Unused
+    area = game->area;
     type = 0; // FAKEMATCH
     hitAttr = pc->GetHitAttribute();
     sceVu0CopyVector(pos, pc->pos);
