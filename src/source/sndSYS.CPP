@@ -1160,7 +1160,8 @@ int ccSndCmd3(int command, spointer data)
 
     while (1) {
         sifFlag = -1;
-        if (sceSifCheckStatRpc(&gCd2.rpcd) == 0) {
+        sifCheck = sceSifCheckStatRpc(&gCd2.rpcd);
+        if (sifCheck == 0) {
             sifFlag = 0;
             break;
         }
