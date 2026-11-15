@@ -6309,7 +6309,6 @@ void ccMenuCtrl::SkillMenuDisp()
         int x;
         int y;
 
-        x = 0; // FAKEMATCH
         kn = 0;
         ski = 0;
         settingKanji[0]->SetClm(16, 0, 0, 1);
@@ -6353,7 +6352,8 @@ void ccMenuCtrl::SkillMenuDisp()
                 y = (kn + ski * 8) * 20 + 112;
                 settingKanji[ski]->SetPos(53.0f, y);
                 settingKanji[ski]->MakePacket(kn, 1);
-                font->SetPos(221, y);
+                x = 221;
+                font->SetPos(x, y);
                 font->MakeNum(0, 3, ccGetSkillParam(sl[i])->cost);
                 kn++;
                 if (kn >= 8) {
@@ -7235,11 +7235,11 @@ void ccMenuCtrl::ImportantItemMenuDisp()
                 int x;
                 int y;
 
-                x = 0; // FAKEMATCH
                 y = (kn + ski * 8) * 20 + 112;
                 settingKanji[ski]->SetPos(67.0f, y);
                 settingKanji[ski]->MakePacket(kn, 1);
-                font->SetPos(235, y);
+                x = 235;
+                font->SetPos(x, y);
                 font->MakeNum(0, 2, il->num);
                 kn++;
                 if (kn >= 8) {
