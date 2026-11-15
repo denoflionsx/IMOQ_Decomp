@@ -550,6 +550,7 @@ void ccBossKyvia03::DeadKyviaVoice()
         ccSeOn3DNote(0xC0, pos, 72);
     }
 }
+
 // Two random orbit shots, then a slow rise
 void ccBossKyvia03::DeadKyviaCam()
 {
@@ -699,6 +700,7 @@ void ccBossKyvia03::Think()
         break;
     }
 }
+
 // Last stage: passes step 3 only below 70% HP
 void ccBossKyvia03::SwitchActionPattern()
 {
@@ -795,6 +797,7 @@ void ccBossKyvia03::SwitchDeadCheck()
         ChangeAction(14, 2, 4);
     }
 }
+
 // Core down: disc to the next stage, then a new core
 void ccBossKyvia03::CheckDiscMove()
 {
@@ -949,6 +952,7 @@ void ccBossKyvia03::CheckDiscMove()
         }
     }
 }
+
 // New smoke generator per SwitchHp of HP lost
 int ccBossKyvia03::CheckDmgSmokeEff()
 {
@@ -987,6 +991,7 @@ int ccBossKyvia03::CheckDmgSmokeEff()
     HpProccess++;
     return HpProccess;
 }
+
 int ccBossKyvia03::KyviaMagicDamage(float* pos)
 {
     int flg;
@@ -1002,6 +1007,7 @@ int ccBossKyvia03::KyviaMagicDamage(float* pos)
 
     return 1;
 }
+
 // Magical ball callback; n: 0/1 hit, 2 end, 3 shake
 int ccBossKyvia03::KyviaMagicalBallDamage(float* pos, int atkFlg)
 {
@@ -1025,6 +1031,7 @@ int ccBossKyvia03::KyviaMagicalBallDamage(float* pos, int atkFlg)
 
     return 0;
 }
+
 // Scatters the six beam points around the disc
 void ccBossKyvia03::SetBPos()
 {
@@ -1205,6 +1212,7 @@ void ccBossKyvia03::HandAtk()
         break;
     }
 }
+
 void ccBossKyvia03::LightAtk()
 {
     float vec[4];
@@ -1885,6 +1893,7 @@ void ccBossKyvia03::ThunderboltAtk()
         break;
     }
 }
+
 // Per-type strike schedule; the last lands at ThunderTime
 void ccBossKyvia03::ThunderDmg()
 {
@@ -2035,6 +2044,7 @@ void ccBossKyvia03::ThunderDmg()
         break;
     }
 }
+
 // Returns 1 when the sequence ends
 unsigned char ccBossKyvia03::ThunderSound()
 {

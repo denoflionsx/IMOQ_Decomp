@@ -367,6 +367,7 @@ int ccDtMenu::CheckMenuType()
 {
     return menu != menuNext ? 12 : menu;
 }
+
 // Flag bit 1: clamp instead of wrap
 void ccDtMenu::Select(int a, int flag)
 {
@@ -400,6 +401,7 @@ void ccDtMenu::Select(int a, int flag)
         }
     }
 }
+
 // Flag bit 0 clamps x, bit 1 clamps y, instead of wrapping
 void ccDtMenu::SelectXY(int xmin, int xmax, int ymin, int ymax, int flag, int dx, int dy)
 {
@@ -455,6 +457,7 @@ void ccDtMenu::SelectXY(int xmin, int xmax, int ymin, int ymax, int flag, int dx
         }
     }
 }
+
 // Switches pages once the old one has closed
 static inline void ChangeMenu(ccDtMenu* m)
 {
@@ -1231,6 +1234,7 @@ void ccDtMenu::VibrationMenuDisp()
         menuKanji->MakePacket(i, 1);
     }
 }
+
 // Display offset; the cursor is biased by (48, 16)
 void ccDtMenu::ScreenMenu()
 {
@@ -1370,6 +1374,7 @@ void ccDtMenu::ScreenMenuDisp()
     menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
 }
+
 // temp[0..2]: main, BGM, SE volume (0-32); temp[3]: output mode
 void ccDtMenu::SoundMenu()
 {
@@ -1465,6 +1470,7 @@ void ccDtMenu::SoundMenu()
         break;
     }
 }
+
 // Three volume bars, then mono/stereo
 void ccDtMenu::SoundMenuDisp()
 {
@@ -1566,6 +1572,7 @@ void ccDtMenu::SoundMenuDisp()
     menuKanji->SetPos(72.0f + (12.0f + x), 16.0f + y);
     menuKanji->MakePacket(5, 1);
 }
+
 // Two confirmations, then back to the title
 void ccDtMenu::ResetMenu()
 {
@@ -1694,6 +1701,7 @@ void ccDtMenu::ResetMenu()
         break;
     }
 }
+
 // Dims, waits for externFlag, then fades back in
 void ccDtMenu::FadeMenu()
 {
@@ -1730,6 +1738,7 @@ void ccDtMenu::FadeMenu()
         break;
     }
 }
+
 // Asks whether to save before leaving
 void ccDtMenu::SaveSelMenu()
 {
@@ -1820,6 +1829,7 @@ void ccDtMenu::SaveSelMenu()
     m1 = ccKanjiStrSeparate(str, 1);
     ccMsg->DispInfo(ccKanjiStrSeparate(str, 0), m1, m2, 0);
 }
+
 // Result bits 0x3000: wait for OK; 0x8000: yes/no prompt
 void ccDtMenu::SaveMenu()
 {
@@ -2167,6 +2177,7 @@ void ccDtMenu::SaveMenu()
         }
     }
 }
+
 // exceptionDisp 1: card slots; 2: file list
 void ccDtMenu::SaveMenuDisp()
 {

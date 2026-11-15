@@ -342,6 +342,7 @@ void ccAI::Imprint(int spcID)
 {
     param = &spcAIParam[spcID];
 }
+
 // Per-frame AI update; result unset unless alive or a ghost
 int ccAI::Brains()
 {
@@ -779,6 +780,7 @@ lost:
 
     return 0;
 }
+
 // Beacon route until near the leader, then follow
 int ccAI::ActInDungeon()
 {
@@ -1675,6 +1677,7 @@ move:
 
     return 0;
 }
+
 // Scripted remote command; remoteFlag set while running
 int ccAI::ManualControl()
 {
@@ -1977,6 +1980,7 @@ void ccAI::FollowPlayer()
         sceVu0CopyVector(bp->dirc, dirc);
     }
 }
+
 // Backs away to about 260 units
 void ccAI::LeavePlayer()
 {
@@ -2053,6 +2057,7 @@ void ccAI::LeavePlayer()
         break;
     }
 }
+
 // Detours: path finding in dungeons, open direction on fields
 void ccAI::FollowTarget(ccChar* target)
 {
@@ -2284,6 +2289,7 @@ int ccAI::TownNavigatorPos(float* start, float* goal)
 {
     return navi.RouteSearchByMap(start, goal);
 }
+
 // Returns remaining distance less body radius
 float ccAI::MoveP2P(float* p1, float* p2, int runFlag)
 {
@@ -2524,6 +2530,7 @@ void ccAI::RequestChatCmd(int cmd, ccChar* tp, int skillID)
     targetPtrCCmd = tp;
     chatCmdFlag = 6;
 }
+
 // Refuses with a line; acknowledge-only commands just close
 int ccAI::ChatCommandFulfilCheck()
 {
@@ -2681,6 +2688,7 @@ cancel:
     chatCmdFlag = 0;
     return 0;
 }
+
 // State machine; restores party strategy after battle
 void ccAI::ChatCommand()
 {
@@ -2827,6 +2835,7 @@ clear:
         battleFlag = 0;
     }
 }
+
 // Returns 1 if it acts itself; sid 0 means any curable
 int ccAI::CureSPC(ccChar* target, int sid)
 {
@@ -2939,6 +2948,7 @@ int ccAI::CureSPC(ccChar* target, int sid)
 
     return 1;
 }
+
 // Any curable condition when sid is 0
 int ccAI::CureOtherSPC(int sid)
 {
@@ -3044,6 +3054,7 @@ int ccAI::CureOtherSPC(int sid)
 
     return 0;
 }
+
 // Returns 1 if it acts itself
 int ccAI::CureOnlyCharmConfusionOtherSPC()
 {
@@ -3252,6 +3263,7 @@ int ccAI::CureOnlyParalysisSleepOtherSPC()
 
     return 0;
 }
+
 // Lowest-HP poisoned member; returns 1 if it acts itself
 int ccAI::CurePoisonSPC()
 {
@@ -3332,6 +3344,7 @@ int ccAI::CurePoisonSPC()
 
     return 1;
 }
+
 // Table: -1 ability group, -2 attribute group; returns 1 if scheduled
 int ccAI::ChatCommandDeBuffPlz()
 {
@@ -3434,6 +3447,7 @@ int ccAI::ChatCommandDeBuffPlz()
 
     return 0;
 }
+
 // Also closes the command on success
 int ccAI::ChatCommandBuffPlz()
 {
@@ -3550,6 +3564,7 @@ void ccAI::ChatMessage(char* message, char* temp, char* arg1, char* arg2)
         chatRequest = 1;
     }
 }
+
 // Escapes: #0 player, #1 name (player if null), #a/#b args
 void ccAI::ChatMessageModify(char* message, char* name, char* arg1, char* arg2)
 {
@@ -3669,6 +3684,7 @@ void ccAI::ChatMessageSender()
         arrivalChatCnt--;
     }
 }
+
 // Thanks the caster, or remarks on a status
 void ccAI::AffectMessages(int words, ccChar* pp, int sid)
 {
@@ -3689,6 +3705,7 @@ void ccAI::AffectMessages(int words, ccChar* pp, int sid)
         break;
     }
 }
+
 // On fields, breaks off if too far from the leader
 void ccAI::AttackTarget(ccChar* target)
 {
@@ -3800,6 +3817,7 @@ ccChar* ccAI::SearchTarget(int targetType, int forceFlag)
 
     return rp;
 }
+
 // Field bosses always count; forceFlag ignores caution range
 ccChar* ccAI::SearchTargetNear(int targetType, int forceFlag)
 {
@@ -3899,6 +3917,7 @@ ccChar* ccAI::SearchTargetNear(int targetType, int forceFlag)
     ccSys->spadAdrs = (upointer)s;
     return ret;
 }
+
 // Charm swaps sides; confusion targets everyone
 int ccAI::CountTargetInArea(int targetType, float range)
 {
@@ -3993,6 +4012,7 @@ int ccAI::CountTargetInArea(int targetType, float range)
     ccSys->spadAdrs = (upointer)s;
     return result;
 }
+
 // Tells the party; returns -1 on level loss, 1 on gain
 int ccAI::levelCheck()
 {
@@ -4015,6 +4035,7 @@ int ccAI::levelCheck()
     levelOld = bp->base->level;
     return result;
 }
+
 // Nearest living enemy in caution range without sid
 ccChar* ccAI::SearchDebuffUnusedEnemy(int sid)
 {
@@ -4072,6 +4093,7 @@ ccChar* ccAI::SearchDebuffUnusedEnemy(int sid)
     ccSys->spadAdrs = (upointer)s;
     return ret;
 }
+
 // Nearest living ally in caution range without sid
 ccChar* ccAI::SearchBuffUnusedFellow(int sid)
 {
@@ -4149,6 +4171,7 @@ int ccAI::CheckSkillList(int skillID)
 
     return 0;
 }
+
 // Counts known stype skills whose targets match ttype
 int ccAI::CheckSkillList2(int stype, int ttype)
 {
@@ -4166,6 +4189,7 @@ int ccAI::CheckSkillList2(int stype, int ttype)
 
     return result;
 }
+
 // Skips skills 178-180
 int ccAI::CheckBuffSkillListNum()
 {
@@ -4208,6 +4232,7 @@ int ccAI::CheckDebuffSkillListNum()
 
     return result;
 }
+
 // Most HP its own skills can heal now
 int ccAI::CheckHealHpSkill()
 {
@@ -4246,6 +4271,7 @@ int ccAI::CheckHealHpSkill()
 
     return result;
 }
+
 // Need bits: 1 revive, 2 heal, 4/8 cures
 // Returns 2 all, 1 some, 0 none, -1 no SP, -2 no need
 int ccAI::CheckHealParty(int flag)
@@ -4372,6 +4398,7 @@ int ccAI::CheckHealParty(int flag)
 
     return result;
 }
+
 // Cheapest heal covering the missing HP, else the strongest
 int ccAI::SearchHealSkill(ccChar* tp)
 {
@@ -4435,6 +4462,7 @@ int ccAI::SearchHealSkill(ccChar* tp)
 
     return result;
 }
+
 // Item ID high half is the category; 10-15 are field-usable
 int ccAI::CheckUsableItem(int itemID)
 {
@@ -4477,6 +4505,7 @@ int ccAI::CheckItemList(int itemID)
 
     return 0;
 }
+
 // Kinds: 0 revive, 2 heal, 4/5 cures, 6 buff, 7 debuff, 8 attack
 int ccAI::CheckItemList2(int itype)
 {
@@ -4554,6 +4583,7 @@ int ccAI::CheckItemList2(int itype)
 
     return result;
 }
+
 // Returns the count left, -1 if none
 int ccAI::ConsumeItemList(int itemID)
 {
@@ -4581,6 +4611,7 @@ int ccAI::ConsumeItemList(int itemID)
 
     return -1;
 }
+
 // Returns an item casting skill n, or -1
 int ccAI::SearchItemListBySkill(int n)
 {
@@ -4602,6 +4633,7 @@ int ccAI::SearchItemListBySkill(int n)
 
     return -1;
 }
+
 // Sized for n missing HP; falls back to the last healing item
 int ccAI::SearchItemListByHeal(int n)
 {
@@ -4733,6 +4765,7 @@ int ccAI::StopNormalAttack()
 
     return result;
 }
+
 // Returns -1 if unable or out of range, 1 once started
 int ccAI::UseSkill(int sid, ccChar* target)
 {
@@ -4799,6 +4832,7 @@ cancel:
 
     return result;
 }
+
 // Returns 1 if the caller must follow up
 int ccAI::UseItem(int iid, ccChar* target)
 {
@@ -4863,6 +4897,7 @@ int ccAI::UseItem(int iid, ccChar* target)
 
     return result;
 }
+
 // Unless f, announces the change to its own queue
 void ccAI::ChangeMode(int n, int f)
 {
@@ -4891,6 +4926,7 @@ void ccAI::ChangeMode(int n, int f)
         battleFlag = -1;
     }
 }
+
 // Below full HP, or below healRate percent in battle
 int ccAI::CheckNeedHealing(ccChar* tp, int flag)
 {
@@ -4922,6 +4958,7 @@ int ccAI::CheckNeedHealing(ccChar* tp, int flag)
 
     return result;
 }
+
 // Returns status ID or 0; n: -1 physical, -2 magical, -3 all
 int ccAI::CheckConditionMinus(ccChar* p, int n)
 {
@@ -5213,6 +5250,7 @@ int ccAI::CheckConditionMinus(ccChar* p, int n)
 
     return result;
 }
+
 // Heading d; -999 means current facing
 int ccAI::CheckFrontObstacle(float d)
 {
@@ -5494,6 +5532,7 @@ void ccAI::SysMsgWithdrawal()
 {
     ccAISysMsgWithdrawal(sysMsg.id);
 }
+
 // Returns the last skill or item result
 int ccAI::ReadSysMsg()
 {
@@ -5804,6 +5843,7 @@ int ccAI::ReadSysMsg()
 
     return result;
 }
+
 // Drains the queue without acting
 int ccAI::ReadSysMsg2()
 {
@@ -5858,6 +5898,7 @@ ccAISystem::ccAISystem()
         entry[i] = 0;
     }
 }
+
 // Returns the ID, or -1 when full
 int ccAISystem::AddEntry(ccAI* a, ccAIEntry* p)
 {
@@ -5893,6 +5934,7 @@ retry:
     entryNum++;
     return entry[i]->id;
 }
+
 // Receiver 0xFFFF broadcasts; -1 if not due or sender gone
 int ccAISystem::SendMessage(ccAISysMsg* m)
 {
@@ -5952,6 +5994,7 @@ int ccAISystem::SendMessage(ccAISysMsg* m)
     m->state = 0;
     return result;
 }
+
 // Searches the last t ticks; -1 searches all
 ccAISysMsg* ccAISystem::SearchHistoryMessage(unsigned int n, int t)
 {
@@ -5993,6 +6036,7 @@ ccAISysMsg* ccAISystem::SearchHistoryMessage(unsigned int n, int t)
 
     return 0;
 }
+
 // Also matches p, and ptr if given
 ccAISysMsg* ccAISystem::SearchHistoryMessageP(unsigned int n, int p, int t, void* ptr)
 {
@@ -6034,6 +6078,7 @@ ccAISysMsg* ccAISystem::SearchHistoryMessageP(unsigned int n, int p, int t, void
 
     return 0;
 }
+
 // Sums damage reports (0x10008) on p in the last t ticks
 int ccAISystem::CalcEstimateDamage(ccChar* p, int t)
 {
@@ -6077,6 +6122,7 @@ int ccAISystem::CalcEstimateDamage(ccChar* p, int t)
 
     return result;
 }
+
 // Retail does not inline this
 #pragma dont_inline on
 // Sender or receiver 0xFFFF matches any
@@ -6121,6 +6167,7 @@ void ccThAISystemDelete(void*)
 {
     delete ccAISys;
 }
+
 // Pushes to the front; drops the oldest when full
 int ccAISysMsgReceiveTop(ccAIEntry* receiver, ccAISysMsg* message)
 {
@@ -6225,6 +6272,7 @@ int ccAISysMsgDeleteDelay(unsigned int n, unsigned short s, unsigned short r)
 {
     return ccAISys->DeleteDelayMessage(n, s, r);
 }
+
 // Returns 0 when normal behaviour continues
 int ccAI::ChatCommandExecute()
 {
@@ -6391,6 +6439,7 @@ int ccAI::ChatCommandExecute()
 
     return 1;
 }
+
 // Returns the kind of line, 0 for none
 int ccAI::ChatMessageAttackTarget(ccChar* tp)
 {
@@ -6456,6 +6505,7 @@ int ccAI::ChatMessageAttackTarget(ccChar* tp)
 
     return result;
 }
+
 void ccAI::ChatMessageStandbyAccept()
 {
     ccSpcChar* bp;
@@ -6745,6 +6795,7 @@ void ccAI::ChatMessageVictory()
         ChatMessage(victoryMessages[MessageIndex()][n], 0, 0, 0);
     }
 }
+
 // Idle chatter outside battle
 void ccAI::ChatMessageNeutral()
 {
@@ -7008,6 +7059,7 @@ void ccAI::ChatMessageChatCmdAccept(int cmd)
         break;
     }
 }
+
 // Every third hit; low HP queues note 0x10016, light hits cancel it
 void ccAI::ChatMessageDamage(int dmg)
 {
@@ -7054,6 +7106,7 @@ void ccAI::ChatMessageDamage(int dmg)
         DeleteDelay(0x10016, sysMsg.id, sysMsg.id);
     }
 }
+
 // Every third hit dealt
 void ccAI::ChatMessageAttack(ccChar* tp, int dmg, int sid)
 {
@@ -7196,6 +7249,7 @@ void ccAI::ChatMessageAssignAccept()
         ChatMessage(chatCmdAssignAcceptMessages[MessageIndex()], 0, 0, 0);
     }
 }
+
 // Restarts the delayed 0x10012 note to itself
 void ccAI::ChatMessageConditionModify(int sid)
 {
@@ -7446,6 +7500,7 @@ found:;
         ChatMessage(walkingTalkMessages[MessageIndex()][(rand() >> 3) % 3], CharName(getPartyMenberChar(tt)), 0, 0);
     }
 }
+
 // Picks the target; returns 1 if the mode changed
 int ccAI::Reconnoiter()
 {
@@ -7634,6 +7689,7 @@ void ccAI::ChangeStrategyCMD(int n)
     strategyCMD = n;
     strategy = n;
 }
+
 // The leader keeps the commanded strategy
 void ccAI::ChangeStrategy(int n)
 {
@@ -7646,6 +7702,7 @@ int ccAI::CheckTargetConditionBySkill(ccChar* tp, int sid)
 {
     return ccCheckTargetConditionBySkill(tp, sid);
 }
+
 // By skill or item, on the nearest enemy without sid
 int ccAI::DebuffForUnusedEnemy(int sid)
 {
@@ -8069,6 +8126,7 @@ int ccAI::CheckSkillMask()
 {
     return skillMask;
 }
+
 // Damage estimate scaled by job fit; flags weak/guarded attribute
 int ccSkillDamageValue(ccChar* cp, ccChar* tp, int sid)
 {
@@ -8217,6 +8275,7 @@ int ccSkillDamageValue(ccChar* cp, ccChar* tp, int sid)
 
     return dmg;
 }
+
 // Another member who can use sid, by skill or item
 ccChar* ccAI::CheckSkillOtherSPC(int sid)
 {
@@ -8275,6 +8334,7 @@ ccChar* ccAI::CheckSkillOtherSPC(int sid)
 
     return 0;
 }
+
 // Another member who can heal hp, by skill or item
 ccChar* ccAI::CheckHealSkillOtherSPC(int hp)
 {
@@ -8312,6 +8372,7 @@ ccChar* ccAI::CheckHealSkillOtherSPC(int hp)
 
     return 0;
 }
+
 // With n 0, also type-0x40 enemies with no spawner
 ccChar* ccAI::CheckBossEntry(int n)
 {
@@ -8340,6 +8401,7 @@ ccChar* ccAI::CheckBossEntry(int n)
 
     return result;
 }
+
 // True if request n about tp is queued or recent
 int ccAI::CheckSolution(int n, ccChar* tp)
 {
@@ -8385,6 +8447,7 @@ int ccAI::CheckSolution(int n, ccChar* tp)
 
     return 0;
 }
+
 // Class of the first queued heal, cure or revive request
 int ccAI::CheckHealingSchedule()
 {
@@ -8509,6 +8572,7 @@ int ccAI::ChatCommandHealPlz()
 
     return result;
 }
+
 // Returns 1 if it acts itself
 int ccAI::ResurrectSPC()
 {
@@ -8576,6 +8640,7 @@ int ccAI::ResurrectSPC()
 
     return 0;
 }
+
 // Null target: lowest HP under rate percent; 1 if it acts itself
 int ccAI::HealSPC(ccChar* target, float rate)
 {
@@ -8670,6 +8735,7 @@ int ccAI::HealSPC(ccChar* target, float rate)
 
     return 1;
 }
+
 // Out of battle; returns 1 if a recovery started
 int ccAI::HealPlzNormalMode()
 {
@@ -8748,6 +8814,7 @@ int ccAI::HealPlzBattleMode()
 
     return 0;
 }
+
 // True when p is off the last beacon's cell
 int ccAI::CheckGoalBeaconPos(float* p)
 {

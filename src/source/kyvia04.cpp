@@ -689,6 +689,7 @@ void ccBossKyvia04::DeadKyviaVoice()
         ccSeOn3DNote(0xC0, pos, 72);
     }
 }
+
 // Two random orbit shots, then a slow rise
 void ccBossKyvia04::DeadKyviaCam()
 {
@@ -733,6 +734,7 @@ void ccBossKyvia04::DeadKyviaCam()
         bossCam->SetFreeCamPosView(Atk_vec, LOffset);
     }
 }
+
 // Bursts around the body at fixed frames
 void ccBossKyvia04::DeadKyviaRipus()
 {
@@ -1016,6 +1018,7 @@ void ccBossKyvia04::DeadCheck()
         LiveFlg = 0;
     }
 }
+
 // Final form: core flags first, then cycles five attacks
 void ccBossKyvia04::KyviaSwitchActionPattern()
 {
@@ -1161,6 +1164,7 @@ void ccBossKyvia04::SwitchDeadCheck()
         SlaveCore->kDmgFlg = 0;
     }
 }
+
 // Next core at each core point; final form after the last floor
 void ccBossKyvia04::CheckDiscMove()
 {
@@ -1224,6 +1228,7 @@ void ccBossKyvia04::CheckDiscMove()
         }
     }
 }
+
 // Final-form intro; returns 1 when done
 int ccBossKyvia04::KyviaScene()
 {
@@ -1308,6 +1313,7 @@ int ccBossKyvia04::KyviaScene()
 
     return 0;
 }
+
 // New smoke generator per SwitchHp of HP lost
 int ccBossKyvia04::CheckDmgSmokeEff()
 {
@@ -1346,6 +1352,7 @@ int ccBossKyvia04::CheckDmgSmokeEff()
     HpProccess++;
     return HpProccess;
 }
+
 // Falls back to the first living party member
 ccChar* ccBossKyvia04::KyviaRndTarget()
 {
@@ -1453,6 +1460,7 @@ void ccBossKyvia04::SwitchGateOFF(int gateNum)
         break;
     }
 }
+
 // Moves each party member to a random point around Pos
 void ccBossKyvia04::TogetherCharPos(float* Pos, int ExFlg)
 {
@@ -1489,6 +1497,7 @@ void ccBossKyvia04::TogetherCharPos(float* Pos, int ExFlg)
         }
     }
 }
+
 int ccBossKyvia04::KyviaMagicDamage(float* pos)
 {
     int flg;
@@ -1504,6 +1513,7 @@ int ccBossKyvia04::KyviaMagicDamage(float* pos)
 
     return 1;
 }
+
 // Magical ball callback; n: 0/1 hit, 2 end
 int ccBossKyvia04::KyviaMagicalBallDamage(float* pos, int atkFlg)
 {
@@ -1759,6 +1769,7 @@ void ccBossKyvia04::HandAtk()
         break;
     }
 }
+
 void ccBossKyvia04::LightAtk()
 {
     float vec[4];
@@ -2752,6 +2763,7 @@ void ccBossKyvia04::BIGMegidFlame()
         break;
     }
 }
+
 // Hell's Gate: at the core point; on a target in final form
 void ccBossKyvia04::HellE_Atk()
 {
@@ -2909,6 +2921,7 @@ void ccBossKyvia04::Skill_Atk()
         break;
     }
 }
+
 // Per-type strike schedule; the last lands at ThunderTime
 void ccBossKyvia04::ThunderDmg()
 {
@@ -3008,6 +3021,7 @@ void ccBossKyvia04::ThunderDmg()
         break;
     }
 }
+
 // Returns 1 when the sequence ends
 unsigned char ccBossKyvia04::ThunderSound()
 {

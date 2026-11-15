@@ -1139,6 +1139,7 @@ void ccFellow::Action()
         atkDellay--;
     }
 }
+
 // 0x8005 lands the attack; 1 and 2 are footsteps
 void ccFellow::CheckNote(ccAnmNote* note)
 {

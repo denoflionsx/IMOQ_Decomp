@@ -135,6 +135,7 @@ ccStream* ccStream::GetCCSAdrs(const char* name)
     ccHalt();
     return 0;
 }
+
 // A missing stream is not fatal
 ccStream* ccStream::GetCCSAdrsNE(const char* name)
 {
@@ -166,6 +167,7 @@ static inline int OwnsIndex(ccStream* ccs, ccChunkIndex* idx)
 {
     return idx >= ccs->chunkIndex && idx < &ccs->chunkIndex[ccs->chunkIndexNum] ? 1 : 0;
 }
+
 // Unbinds other streams' references first; index 0 is the stream
 ccStream::~ccStream()
 {
@@ -476,6 +478,7 @@ void ccStream::DelLightChunk(void* chunk)
 {
     ccFree(chunk);
 }
+
 // Retail halts on a 'CCSF' first word
 void ccStream::DecodeSetup()
 {
@@ -519,6 +522,7 @@ void ccStream::DecodeSetup()
 
     DecodeSetupSection();
 }
+
 // '#' paths are external references and never match
 void ccStream::GetChunkAdrs(const char* name, ccChunkSearchResult* result)
 {
@@ -536,6 +540,7 @@ void ccStream::GetChunkAdrs(const char* name, ccChunkSearchResult* result)
         }
     }
 }
+
 // Halts on a missing chunk unless f is set
 ccChunkBasis* ccStream::GetChunkAdrsF(const char* name, int f)
 {
@@ -559,6 +564,7 @@ ccChunkBasis* ccStream::GetChunkAdrsF(const char* name, int f)
 
     return 0;
 }
+
 // During a scene, substitutes come from its animation index
 void* ccStream::GetSubstAdrsF(const char* name, int f)
 {
@@ -592,6 +598,7 @@ void* ccStream::GetSubstAdrsF(const char* name, int f)
 
     return 0;
 }
+
 // Local chunk number to animation slot; adds new ones
 static inline unsigned int GetObjectALCNum(ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned int lcnum)
 {
@@ -1118,6 +1125,7 @@ void ccStream::MakeAnimeIndex(ccAnmChunk* anmChunk)
     next:;
     }
 }
+
 // Resolves external references (chunk == 4) by path, both ways
 void ccStream::CompleteIndexChunkAdrs()
 {
@@ -1172,6 +1180,7 @@ void ccStream::CompleteIndexChunkAdrs()
     resolved:;
     }
 }
+
 // Unresolved links are (index << 2) | 1
 static inline void ResolveIndex(ccStream* ccs, unsigned int& index)
 {
@@ -1209,6 +1218,7 @@ void ccStream::CompleteChunkAdrs()
         }
     }
 }
+
 // Null while missing or still external (4)
 static inline ccChunkBasis* LoadedChunk(ccChunkIndex* index)
 {
@@ -1353,6 +1363,7 @@ void ccAnmNote::DelAll()
         delete now;
     }
 }
+
 // Flag bit 0: the index owns its scene object
 void ccStream::DeleteAnmIndex()
 {
@@ -1511,6 +1522,7 @@ ccShadowChunk::ccShadowChunk()
     shift = 0;
     length = 1000.0f;
 }
+
 // matNum entries, 16 substitutes each
 static inline ccAnmModifyMatAll* NewModifyMatAll(unsigned int matNum)
 {

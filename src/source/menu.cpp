@@ -125,6 +125,7 @@ static inline void SetConditionNum(ccChar* c, int n)
 {
     c->conditionNum = n;
 }
+
 class ccEffect* effHeal(ccChar* target, int level);
 class ccEffect* effSkillStartEffect(ccChar* tp, int atr, int sw);
 class ccEffect* effAfterDrain(ccChar* target, int size);
@@ -905,6 +906,7 @@ void ccMenuCtrl::InitMenuList()
         menuList[i].y = *menuList[i].data++;
     }
 }
+
 // Added to a hit party panel as its flash fades
 static const unsigned int panelFlashTbl[5] = { 0x2A2A2A, 0x3F3F3F, 0x545454, 0x696969, 0x7F7F7F };
 // All corners take corner 0's alpha, as retail does
@@ -2392,6 +2394,7 @@ void ccMenuCtrl::SetPanelBure(int id, short bure)
 
     panelFlash[id] = 4;
 }
+
 // Menus with their own display routine
 void ccMenuCtrl::ExceptionDisp()
 {
@@ -2731,6 +2734,7 @@ void ccMenuCtrl::ConditionIconDisp(ccChar* cmnd, float x, float y, int a)
         }
     }
 }
+
 // Column count, minimum two
 static inline int Digits(int v)
 {
@@ -2918,6 +2922,7 @@ void ccMenuCtrl::LevelDisp(float x, float y, int cnum, int wf)
     settingKanji[0]->SetPos(56.0f + x, y);
     settingKanji[0]->MakePacket(4, 1);
 }
+
 // Tinted against the second set when given
 void ccMenuCtrl::ParameterDisp(float x, float y, ccBattleAbility* btr, ccBattleAbility* bto, ccAttribute* atr, ccAttribute* ato, ccTolerance* tor, ccTolerance* too)
 {
@@ -3037,6 +3042,7 @@ void ccMenuCtrl::ParameterDisp(float x, float y, ccBattleAbility* btr, ccBattleA
     font->ccSprite::SetPos(x, 51.0f + yb);
     font->MakeSignedNum(3, tor->body / 10);
 }
+
 // sklist: (skill, colour) pairs; eight per column
 void ccMenuCtrl::SkillDisp(float x, float y, short* sklist)
 {
@@ -3084,6 +3090,7 @@ void ccMenuCtrl::SkillDisp(float x, float y, short* sklist)
         settingKanji[ski]->Extract(str);
     }
 }
+
 // Either condition may be null
 void ccMenuCtrl::BeffDisp(float x, float y, ccCondition* cono, ccCondition* con)
 {
@@ -3114,6 +3121,7 @@ void ccMenuCtrl::BeffDisp(float x, float y, ccCondition* cono, ccCondition* con)
 
     BeffDisp(x, y, befop, befp);
 }
+
 // Old-only effects draw as lost, new-only as gained
 void ccMenuCtrl::BeffDisp(float x, float y, ccBattleEffect* cono, ccBattleEffect* con)
 {
@@ -3245,6 +3253,7 @@ void ccMenuCtrl::StillOff()
     fontOnFlip();
     menuLayer->OnFlipExcept();
 }
+
 // Freezes the scene behind the menu
 void ccMenuCtrl::StillOn()
 {
@@ -3279,6 +3288,7 @@ void ccMenuCtrl::OpenMenu(int t)
     menuWindow->InitCursol(0);
     menuWindowPr->InitCursol(0);
 }
+
 // OpenMenu without the window animation
 void ccMenuCtrl::OpenMenuNWD(int t)
 {
@@ -3336,6 +3346,7 @@ void ccMenuCtrl::CloseMenuDisp()
         ccBreathThread(1);
     }
 }
+
 // Opens the selected entry; closes if the event forbids it
 void ccMenuCtrl::ChangeMenu()
 {
@@ -3378,11 +3389,13 @@ void ccMenuCtrl::ChangeMenu(int m)
     menuWindow->InitCursol(1);
     menuWindowPr->InitCursol(1);
 }
+
 // 88 means a menu change is pending
 int ccMenuCtrl::CheckMenuType()
 {
     return menu != menuNext ? 88 : menu;
 }
+
 // lim: bit 1 clamps row, bit 0 page; af restarts the help fade
 // Returns bit 0 = row moved, bit 1 = page moved
 int ccMenuCtrl::Select(int pn, int lim, int af)
@@ -3494,6 +3507,7 @@ int ccMenuCtrl::Select(int pn, int lim, int af)
 
     return ret;
 }
+
 // Scrolling Select; ofs keeps rows above the cursor visible
 int ccMenuCtrl::SelectScr(int pn, int lim, int ofs)
 {
@@ -3589,6 +3603,7 @@ int ccMenuCtrl::SelectScr(int pn, int lim, int ofs)
 
     return ret;
 }
+
 // lim: bit 0 clamps x, bit 1 clamps y
 // Returns bit 0 = vertical move, bit 1 = horizontal move
 int ccMenuCtrl::SelectXY(int x0, int x1, int y0, int y1, int lim, int xs, int ys)
@@ -3668,6 +3683,7 @@ void ccMenuCtrl::SetMenuFace(int code)
         }
     }
 }
+
 // Breeders use a fixed camera per server
 void ccMenuCtrl::SetMerchantCamera()
 {
@@ -3719,6 +3735,7 @@ void ccMenuCtrl::SetMerchantCamera()
 
     ccSys->spadAdrs = (upointer)s;
 }
+
 // 240 behind the player, turned 12 degrees aside
 void ccMenuCtrl::SetFountainCamera()
 {
@@ -3762,6 +3779,7 @@ void ccMenuCtrl::SetFountainCamera()
     cameraSetRot(s->d, camID);
     ccSys->spadAdrs = (upointer)s;
 }
+
 // Protect marker pn on c for 60 frames
 void ccMenuCtrl::SetProtect(int pn, ccChar* c)
 {
@@ -3778,6 +3796,7 @@ void ccMenuCtrl::SetProtect(int pn, ccChar* c)
         }
     }
 }
+
 // ca: 0 physical, 1 magic, 2 recovery, 3 buff, 4 debuff, 5 data drain
 void ccMenuCtrl::SetSkillList(int sid, int ca, short* sklist, int flag)
 {
@@ -3889,6 +3908,7 @@ void ccMenuCtrl::SetSkillList(int sid, int ca, short* sklist, int flag)
         }
     }
 }
+
 // ca selects usable items, one equipment category, or all equipment
 void ccMenuCtrl::SetItemList(int sid, int ca, ccItemList* itlist, int flag)
 {
@@ -3955,6 +3975,7 @@ void ccMenuCtrl::SetItemList(int sid, int ca, ccItemList* itlist, int flag)
         }
     }
 }
+
 // Key items are category 15, numbered by slot
 void ccMenuCtrl::SetImportantItemList(int ca, ccItemList* itlist, int flag)
 {
@@ -4032,6 +4053,7 @@ void ccMenuCtrl::SetImportantItemList(int ca, ccItemList* itlist, int flag)
         }
     }
 }
+
 // SetItemList for the shared storage
 void ccMenuCtrl::SetPlItemList(int ca, ccItemList* itlist, int flag)
 {
@@ -4248,6 +4270,7 @@ int ccMenuCtrl::AddSpcItem(ccChar* spc, int ca, int id, int num, int tf)
 
     return ret;
 }
+
 // Overflow sells at half price: surplus over 99, or the cheapest stack
 void ccMenuCtrl::AddSpcItemSub(ccChar* spc, int ca, int id, int num)
 {
@@ -5133,6 +5156,7 @@ void ccMenuCtrl::ChatMenu()
         ccMsg->DispMsg(&m, 0);
     }
 }
+
 // Pages: skill orders, tactics, members
 void ccMenuCtrl::ChatMenuDisp()
 {
@@ -5268,6 +5292,7 @@ void ccMenuCtrl::ChatMenuDisp()
         break;
     }
 }
+
 // Orders for the chosen party member
 void ccMenuCtrl::ChatMenu1()
 {
@@ -5677,6 +5702,7 @@ void ccMenuCtrl::ChatMenu1()
         break;
     }
 }
+
 // Picks the skill a member is ordered to use
 void ccMenuCtrl::ChatMenu2()
 {
@@ -5811,6 +5837,7 @@ void ccMenuCtrl::ChatMenu2()
         break;
     }
 }
+
 // Picks the order's target; area skills fill subTarget
 void ccMenuCtrl::ChatMenu3()
 {
@@ -6182,6 +6209,7 @@ void ccMenuCtrl::SkillMenu()
         break;
     }
 }
+
 // Unusable skills are greyed and flagged in reverseHead
 void ccMenuCtrl::SkillMenuDisp()
 {
@@ -6341,6 +6369,7 @@ void ccMenuCtrl::SkillMenuDisp()
         }
     }
 }
+
 // Sprite Ocarina (13, 1) leaves the dungeon after a confirmation
 void ccMenuCtrl::ItemMenu()
 {
@@ -6856,6 +6885,7 @@ void ccMenuCtrl::ItemMenuDisp()
         }
     }
 }
+
 // Grunty Flute is (15, 49); books are (15, 273..280)
 void ccMenuCtrl::ImportantItemMenu()
 {
@@ -7222,6 +7252,7 @@ void ccMenuCtrl::ImportantItemMenuDisp()
         }
     }
 }
+
 // Discards items
 void ccMenuCtrl::ThrowItemMenu()
 {
@@ -8814,6 +8845,7 @@ void ccMenuCtrl::DataDrainSubMenu()
         CloseMenu();
     }
 }
+
 // streamFlag bits 0..2 add the party actors
 void ccMenuCtrl::StreamMenu()
 {
@@ -8896,6 +8928,7 @@ void ccMenuCtrl::StreamMenu()
     cmndTargetFix = 0;
     firstTime = 0;
 }
+
 // L1/R1 switch the member
 void ccMenuCtrl::StatusMenu()
 {
@@ -9282,6 +9315,7 @@ void ccMenuCtrl::StatusMenu()
         break;
     }
 }
+
 // ml->page is the party member
 void ccMenuCtrl::StatusMenuDisp()
 {
@@ -9520,6 +9554,7 @@ static inline void SetThreadParam(ccTscb* t, int n, int v)
 {
     t->param[n] = v;
 }
+
 // Member equipSpcNum; slots are tabs; changes play through ccThEquipMenu
 void ccMenuCtrl::EquipmentMenu()
 {
@@ -10246,6 +10281,7 @@ static void ccThEquipMenu(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
+
 // Equip preview; skl gets (skill, colour) pairs: kept, lost, gained
 static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElement* real, short* sklist, int ca, int sid)
 {
@@ -10386,6 +10422,7 @@ static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElemen
     ccAddParamElement(real, &tune, 999, -999);
     ccAddParamElement(real, &b->temp, 999, -999);
 }
+
 // Equipment detail page
 void ccMenuCtrl::EquipStatusMenu()
 {
@@ -10792,6 +10829,7 @@ void ccMenuCtrl::PartyMenu()
         ccMsg->DispMsg(&m, 0);
     }
 }
+
 // Refused if unreachable by mail or no free slot; joins through ccThPartyAdd
 void ccMenuCtrl::PartyInMenu()
 {
@@ -11347,6 +11385,7 @@ void ccMenuCtrl::PartyDisbandMenu()
         break;
     }
 }
+
 // Return to town; refused in battle
 void ccMenuCtrl::GateoutMenu()
 {
@@ -11456,6 +11495,7 @@ void ccMenuCtrl::LogoutMenu()
         break;
     }
 }
+
 // Picks the camera control type; the diagram loads on its own thread
 void ccMenuCtrl::ControllerMenu()
 {
@@ -11952,6 +11992,7 @@ void ccMenuCtrl::VibrationMenuDisp()
         menuKanji->MakePacket(i, 1);
     }
 }
+
 // sx/sy hold the screen offset biased by (48, 16)
 void ccMenuCtrl::ScreenMenu()
 {
@@ -12071,6 +12112,7 @@ void ccMenuCtrl::ScreenMenuDisp()
     menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
 }
+
 // Volumes: 0..32 in temp[], 0..256 saved; temp[3] is output 0..1
 void ccMenuCtrl::SoundMenu()
 {
@@ -12228,6 +12270,7 @@ void ccMenuCtrl::SoundMenuDisp()
     menuKanji->SetPos(72.0f + (12.0f + n0), 16.0f + n1);
     menuKanji->MakePacket(5, 1);
 }
+
 // Returns to the title after two confirmations
 void ccMenuCtrl::ResetMenu()
 {
@@ -12568,6 +12611,7 @@ void ccMenuCtrl::StrwinMenuDisp()
         menuKanji->MakePacket(i, 1);
     }
 }
+
 // Player-character talk; the first also opens their trade record
 void ccMenuCtrl::SpcMenu()
 {
@@ -12642,6 +12686,7 @@ void ccMenuCtrl::SpcMenu()
         break;
     }
 }
+
 // Town PCs: IDs 66..79 trade, 30..65 only chat
 void ccMenuCtrl::PcMenu()
 {
@@ -12757,6 +12802,7 @@ void ccMenuCtrl::PcMenu()
         break;
     }
 }
+
 // Closes on talk end, lost target, or battle
 void ccMenuCtrl::NpcMenu()
 {
@@ -13010,6 +13056,7 @@ void ccMenuCtrl::FairyshopMenu()
         break;
     }
 }
+
 // Grunty breeder: trade or one of three lessons
 void ccMenuCtrl::BreederMenu()
 {
@@ -13117,6 +13164,7 @@ void ccMenuCtrl::BreederMenu()
         break;
     }
 }
+
 // A full stack loses the item; no free slot offers a swap
 void ccMenuCtrl::GetItemMenu()
 {
@@ -13327,6 +13375,7 @@ void ccMenuCtrl::GetItemMenu()
         break;
     }
 }
+
 // item < 0 rolls from the table that type selects
 int ccMenuCtrl::AreaItem(int in, int ltype)
 {
@@ -13381,6 +13430,7 @@ int ccMenuCtrl::AreaItem(int in, int ltype)
 
     return in;
 }
+
 // Bag full: discard a stack to take the item in trapNum
 void ccMenuCtrl::ReplaceItemMenu()
 {
@@ -13641,6 +13691,7 @@ void ccMenuCtrl::ReplaceItemMenu()
         break;
     }
 }
+
 // temp[0] picks the party member; Triangle opens equipment details
 void ccMenuCtrl::ItemStatusMenu()
 {
@@ -13753,6 +13804,7 @@ void ccMenuCtrl::ItemStatusMenuDisp()
     nameKanji->SetPos(112.0f, 33.0f);
     nameKanji->MakePacket(fn + 2, 1);
 }
+
 // trapNum set, or 1 in 8, rolls from the danger list
 void ccMenuCtrl::ItemBoxMenu()
 {
@@ -13886,6 +13938,7 @@ void ccMenuCtrl::TrapBoxMenu()
         break;
     }
 }
+
 // Reports the skill effect the symbol grants
 void ccMenuCtrl::SymbolMenu()
 {
@@ -13940,6 +13993,7 @@ void ccMenuCtrl::SymbolMenu()
         break;
     }
 }
+
 // Collects the target's virus core
 void ccMenuCtrl::VirusMenu()
 {
@@ -13980,6 +14034,7 @@ void ccMenuCtrl::VirusMenu()
         break;
     }
 }
+
 // Breaks the object; 1 in 3 yields an area item
 void ccMenuCtrl::ItemObjMenu()
 {
@@ -14144,6 +14199,7 @@ void ccMenuCtrl::TrapObjMenu()
         break;
     }
 }
+
 // Three items, shown by the data drain sub menu
 void ccMenuCtrl::ItemIdolMenu()
 {
@@ -14309,6 +14365,7 @@ void ccMenuCtrl::TimeIdolMenu()
         break;
     }
 }
+
 // Asks whether to throw an item in
 void ccMenuCtrl::FountainMenu()
 {
@@ -14355,6 +14412,7 @@ void ccMenuCtrl::FountainMenu()
         break;
     }
 }
+
 // Picks the equipment to throw in
 void ccMenuCtrl::FountainMenu2()
 {
@@ -14844,6 +14902,7 @@ void ccMenuCtrl::FountainMenu3()
         SetFountainCamera();
     }
 }
+
 // The spring only accepts equipment
 void ccMenuCtrl::FountainMenuDisp2()
 {
@@ -14902,6 +14961,7 @@ void ccMenuCtrl::FountainMenuDisp2()
 
     menuKanji->Extract(str);
 }
+
 // Spirit's name tag; area level 4+ uses the second name set
 void ccMenuCtrl::FountainMenuDisp3()
 {
@@ -14928,6 +14988,7 @@ void ccMenuCtrl::FountainMenuDisp3()
     settingKanji[0]->SetPos(60.0f, 101.0f);
     settingKanji[0]->MakePacket(0, 1);
 }
+
 // Grunty food: item 0xF0000 | (object ID + 4)
 void ccMenuCtrl::FoodMenu()
 {
@@ -15114,6 +15175,7 @@ void ccMenuCtrl::OtonainuMenu()
         break;
     }
 }
+
 // Raised grunty: talk, or feed if food is carried
 void ccMenuCtrl::InuMenu()
 {
@@ -15318,6 +15380,7 @@ void ccMenuCtrl::InuMenuDisp()
     font->SetPos(434.0f, 152.0f);
     font->MakeSignedNum(3, g->pure);
 }
+
 // Feeds the grunty; evolving may give a Grunty Flute
 void ccMenuCtrl::BreedingMenu()
 {
@@ -15649,6 +15712,7 @@ void ccMenuCtrl::BreedingMenu()
         break;
     }
 }
+
 // Preview: green where a parameter rises, red where it falls
 void ccMenuCtrl::BreedingMenuDisp()
 {
@@ -15850,6 +15914,7 @@ void ccMenuCtrl::BreedingMenuDisp()
         font->MakeNum(0, 2, waitCount);
     }
 }
+
 // Opens the chosen line; traders describe an offer instead
 void ccMenuCtrl::TalkMenu()
 {
@@ -16021,6 +16086,7 @@ void ccMenuCtrl::TalkMenu()
         break;
     }
 }
+
 // Saved trade lists, except town traders 66..79: three fixed deals
 void ccMenuCtrl::TradeMenu()
 {
@@ -17574,6 +17640,7 @@ void ccMenuCtrl::TradeMenuDisp()
         }
     }
 }
+
 // The gift's trade value sets the friendship gained and the reply
 void ccMenuCtrl::PresentMenu()
 {
@@ -17929,6 +17996,7 @@ void ccMenuCtrl::PresentMenu()
         break;
     }
 }
+
 // ThrowItemMenuDisp, labelled for giving
 void ccMenuCtrl::PresentMenuDisp()
 {
@@ -17958,6 +18026,7 @@ void ccMenuCtrl::PresentMenuDisp()
         font->MakeNum(0, 2, waitCount);
     }
 }
+
 // Sells at half price
 void ccMenuCtrl::SellMenu()
 {
@@ -18237,6 +18306,7 @@ void ccMenuCtrl::SellMenuDisp()
         font->MakeNum(0, 2, il->num);
     }
 }
+
 // Shop kind comes from the previous menu
 void ccMenuCtrl::BuyMenu()
 {
@@ -18751,6 +18821,7 @@ void ccMenuCtrl::BuyMenuDisp()
         font->MakeNum(0, 2, saveData->GetItemNum(0, il[ml->select] >> 16, il[ml->select] & 0xFFFF));
     }
 }
+
 // Saving; card work runs in saveSys and reports through result
 void ccMenuCtrl::RecordMenu()
 {
@@ -19016,6 +19087,7 @@ void ccMenuCtrl::RecordMenu()
         }
     }
 }
+
 // exceptionDisp: 1 lists card slots, 2 lists files
 void ccMenuCtrl::RecordMenuDisp()
 {
@@ -19170,6 +19242,7 @@ void ccMenuCtrl::RecordMenuDisp()
         break;
     }
 }
+
 // Stack cap 99; rows that cannot be deposited set reverseHead bits
 void ccMenuCtrl::ItemDepositMenu()
 {
@@ -19495,6 +19568,7 @@ void ccMenuCtrl::ItemDepositMenuDisp()
         font->MakeNum(0, 2, il->num);
     }
 }
+
 // Withdraws from storage; same limits as depositing
 void ccMenuCtrl::ItemDrawMenu()
 {
@@ -19771,6 +19845,7 @@ void ccMenuCtrl::ItemDrawMenu()
         break;
     }
 }
+
 // Two columns of eight; reverseHead bits dim items that cannot be carried
 void ccMenuCtrl::ItemDrawMenuDisp()
 {
@@ -19991,6 +20066,7 @@ void ccMenuCtrl::ItemDrawMenuDisp()
         font->MakeNum(0, 2, saveData->GetItemNum(0, il->category, il->id));
     }
 }
+
 // Chaos Gate; greys out entries with nothing to show
 void ccMenuCtrl::GateMenu()
 {
@@ -20279,6 +20355,7 @@ void ccMenuCtrl::GtRandomMenu()
         break;
     }
 }
+
 // Address from one learned word per list; protected areas hack first
 void ccMenuCtrl::GtNewMenu()
 {
@@ -20595,6 +20672,7 @@ void ccMenuCtrl::GtNewMenu()
         break;
     }
 }
+
 // Colour of word n by how many other chosen words exceed it
 static int ccGetGtNewColor(int w0, int w1, int w2, int x0, int x1, int x2, int n)
 {
@@ -21165,6 +21243,7 @@ void ccMenuCtrl::GtNewMenuDisp()
         }
     }
 }
+
 // Gate from the order list; protected areas hack first
 void ccMenuCtrl::GtListMenu()
 {
@@ -21361,6 +21440,7 @@ void ccMenuCtrl::GtListMenu()
         break;
     }
 }
+
 // Marks gates already opened
 void ccMenuCtrl::GtListMenuDisp()
 {
@@ -21700,6 +21780,7 @@ void ccMenuCtrl::GtRecordMenuDisp()
         }
     }
 }
+
 // Travel to another root town
 void ccMenuCtrl::GtTownMenu()
 {
@@ -21874,6 +21955,7 @@ void ccMenuCtrl::GtTownMenu()
         break;
     }
 }
+
 // Marks towns with an unread gate word
 void ccMenuCtrl::GtTownMenuDisp()
 {
@@ -22025,6 +22107,7 @@ ccHackMenu::ccHackMenu(ccStream* c)
     hackMask->SetTexelSize(56, 48);
     hackMask->SetDrawSize(56.0f, 50.0f);
 }
+
 // Crystals show as unused, set, or beyond the protect count
 void ccHackMenu::Draw()
 {
@@ -22226,6 +22309,7 @@ void ccHackMenu::Draw()
         hackMask->SendPacket();
     }
 }
+
 // Returns the pressed button; confirm needs every count to match
 int ccHackMenu::Select()
 {
@@ -22305,6 +22389,7 @@ int ccHackMenu::Select()
 
     return ret;
 }
+
 // GtHackMenu: a cleared gate uses the virus cores and breaks the protect
 static inline void SetSetupMode(ccGame* g, int mode)
 {
@@ -22540,6 +22625,7 @@ static void ccThGtHackMenu(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
+
 // Button legend only
 void ccMenuCtrl::GtHackMenuDisp()
 {
@@ -22582,6 +22668,7 @@ void ccMenuCtrl::GtHackMenuDisp()
     menuWindow->SetPos(400.0f, 402.0f);
     menuWindow->MakePacket(16, 1);
 }
+
 // Tutorial: only the seventh entry is accepted
 void ccMenuCtrl::PersonalMenuT()
 {
@@ -22637,6 +22724,7 @@ void ccMenuCtrl::PersonalMenuT()
         break;
     }
 }
+
 // Tutorial: only the first entry is accepted
 void ccMenuCtrl::PartyMenuT()
 {
@@ -22680,6 +22768,7 @@ void ccMenuCtrl::PartyMenuT()
         break;
     }
 }
+
 // Tutorial: invites the first companion
 void ccMenuCtrl::PartyInMenuT()
 {
@@ -22927,6 +23016,7 @@ void ccMenuCtrl::GateMenuT()
         break;
     }
 }
+
 // Tutorial: only the first word of each list is accepted
 void ccMenuCtrl::GtNewMenuT()
 {
@@ -23242,6 +23332,7 @@ void ccMenuCtrl::GtNewMenuT()
         break;
     }
 }
+
 // Tutorial skill lesson: only the first entry is accepted
 void ccMenuCtrl::PersonalMenuTS()
 {
@@ -23295,6 +23386,7 @@ void ccMenuCtrl::PersonalMenuTS()
         break;
     }
 }
+
 // Tutorial: only the third page's first skill is accepted
 void ccMenuCtrl::SkillMenuT()
 {
@@ -23417,6 +23509,7 @@ void ccMenuCtrl::TargetMenuT()
         break;
     }
 }
+
 // Tutorial: order "First Aid!" from the party commands
 void ccMenuCtrl::ChatMenuT()
 {
@@ -23550,6 +23643,7 @@ void ccMenuCtrl::ChatMenuT()
         break;
     }
 }
+
 // Tutorial treasure box
 void ccMenuCtrl::ItemBoxMenuT()
 {
@@ -23665,6 +23759,7 @@ void ccMenuCtrl::AreaInfoMenu()
         break;
     }
 }
+
 // Stream and clump name per character; row 18 is the alternate player
 static char* menuFaceCcsList[38] = {
     "xwin_f00", "TEX_xwin_f00",
@@ -23737,6 +23832,7 @@ static char** ccCheckMenuFaceNameParty(int num)
 
     return &menuFaceCcsList[id * 2];
 }
+
 // Colour of a stat against its base
 int ccGetParamColor(int n0, int n1)
 {
@@ -23762,6 +23858,7 @@ int ccGetParamColor(int n0, int n1)
 
     return col;
 }
+
 // Gauge colour by fill percentage
 int ccGetNowMaxColor(int n, int m)
 {

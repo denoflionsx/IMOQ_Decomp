@@ -227,6 +227,7 @@ static void ccThBoss08cDelete(void* bs)
 {
     delete (ccBoss08_c*)bs;
 }
+
 // Runs the third form; freed by the delete callback
 void ccThBoss08c_Main(ccTscb* tscb)
 {
@@ -242,6 +243,7 @@ void ccThBoss08c_Main(ccTscb* tscb)
         bs_c->Main();
     } while (!bs_c->CheckExit());
 }
+
 // Rings the hit eye with summoning circles and flashes it
 void _RefrectLaserCB(ccChar* ch)
 {
@@ -678,6 +680,7 @@ void ccBoss08_c::OnThinkDataDrain()
         break;
     }
 }
+
 // Summons the killer eyes while the camera circles
 void ccBoss08_c::OnThinkEntryEye()
 {
@@ -801,6 +804,7 @@ void ccBoss08_c::OnThinkWave()
         break;
     }
 }
+
 // Fades out, then sweeps the laser while the eyes rain fire
 void ccBoss08_c::OnThinkTeraLaser()
 {
@@ -1514,6 +1518,7 @@ void ccBoss08_c::Slave()
         eye++;
     }
 }
+
 // Creates sixteen eyes at random points on a shell around the boss
 void ccBoss08_c::SetupSlave()
 {
@@ -1744,6 +1749,7 @@ void ccBoss08_c::ResetRefrectLaserPos()
         sceVu0CopyVector(eye->pos, eye->actPos);
     }
 }
+
 // Picks three to five distinct eyes as bounce points
 void ccBoss08_c::CalcLaserTurningPoints(ccChar** chTbl, int* ptNum)
 {
@@ -1927,6 +1933,7 @@ void ccBoss08Eye::Order(int cmd)
         break;
     }
 }
+
 // Follows the boss's eye point plus this eye's drift
 void ccBoss08Eye::CalcMasterCoord()
 {
@@ -2053,6 +2060,7 @@ void ccBoss08KillerEye::Affect()
         }
     }
 }
+
 // Spawns at the boss's eye, aimed at its party member
 void ccBoss08KillerEye::Generate()
 {

@@ -633,6 +633,7 @@ void ccParticleExplode(float* pos, float* speed, float scale, int type)
         pp->scale[0] = pp->scale[1] = scale;
     }
 }
+
 // Returns 1 when a decelerating particle stops
 int ccParticleForceField::Calc(void* p)
 {
@@ -856,6 +857,7 @@ int ccParticleForceField::Calc(void* p)
 
     return 0;
 }
+
 // Explicit f1-f4 override the table's force fields
 ccParticleGenerator::ccParticleGenerator(ccParticleGeneratorParam* p, ccParticleForceFieldParam* f1, ccParticleForceFieldParam* f2, ccParticleForceFieldParam* f3,
                                          ccParticleForceFieldParam* f4)
@@ -2198,6 +2200,7 @@ void ccParticleCtrl::FreeParticleCtrl()
         }
     }
 }
+
 // Free particles have texID -1; search direction alternates
 ccParticle* ccParticleCtrl::GenerateParticle()
 {
@@ -2684,6 +2687,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
         break;
     }
 }
+
 // Fade out if now is 0, remove at once if -1
 ccConditionEffect::~ccConditionEffect()
 {

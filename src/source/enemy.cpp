@@ -1992,6 +1992,7 @@ void ccEnemy::actEscape(int escType, float escReduce)
         break;
     }
 }
+
 // Escape for raceId 0
 void ccEnemy::actEscapeX()
 {

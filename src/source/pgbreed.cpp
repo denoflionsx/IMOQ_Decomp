@@ -213,6 +213,7 @@ void ccAddRequestFileListInu()
         break;
     }
 }
+
 // NPC data for this town's pigs
 void ccRegisterInu()
 {
@@ -389,6 +390,7 @@ ccChar* ccEntryChibiGuso(ccEntry* ent)
     inu = new ccPGuso(ent);
     return inu;
 }
+
 // Adults (0x91-0x99) start idle; chicks wander between markers
 ccPGuso::ccPGuso(ccEntry* ent)
 {
@@ -750,6 +752,7 @@ void ccPGuso::adultMain()
     Draw();
     worldman->SetActiveLayer(0);
 }
+
 // At a marker: rest, or skip ahead 1-3
 void ccPGuso::move()
 {
@@ -839,6 +842,7 @@ void ccPGuso::move()
 
     posCnt++;
 }
+
 // Applies a meal: evolve, pick adult form, or name next food
 void ccPGuso::paramCalc()
 {
@@ -1043,6 +1047,7 @@ void ccPGuso::evoAct()
         break;
     }
 }
+
 // Chick to young pig
 void ccPGuso::evoActChibi2()
 {
@@ -1089,6 +1094,7 @@ void ccPGuso::evoActChibi2()
         break;
     }
 }
+
 // Chick to middle form; camera circles, bodies cross-fade
 void ccPGuso::evoActPon1()
 {
@@ -1421,6 +1427,7 @@ void ccPGuso::evoActPon2()
         worldman->SetActiveLayer(0);
     }
 }
+
 // Adult reveal; then stays, or runs off and vanishes
 void ccPGuso::evoActAdult()
 {
@@ -1724,6 +1731,7 @@ void ccPGuso::pgDead()
     sceVu0ApplyMatrix(s, m, s);
     effSmoke(p, s, 10.0f, 30, 1, 0x200, 0x20);
 }
+
 // Loads the adult body; records it in the save
 void ccPGuso::adultSetup()
 {
@@ -1767,6 +1775,7 @@ void ccPGuso::adultSetup()
     *gSaveParam = grow;
     AddInuCount(localID);
 }
+
 // Level 0-1 chick, 2-3 young pig, 4 adult
 void ccPGuso::changeAnmPG(int anmNo, int level)
 {
@@ -1835,6 +1844,7 @@ static void setDog(int id)
 
     g_entCtrl->entryObject(&ep);
 }
+
 // Young pigs, plus the adult unless it went missing
 void ccSetChibiGuso()
 {
@@ -1921,6 +1931,7 @@ void ccSetChibiGuso()
         break;
     }
 }
+
 // Chick commands; ignored during action 8 (evolving)
 static inline void SetDiscPos(ccPGuso* inu)
 {
@@ -2017,6 +2028,7 @@ static void dogAction(ccChar* p)
         break;
     }
 }
+
 // Adult answers its owner with a random line
 static void dogAction2(ccChar* p)
 {
@@ -2308,6 +2320,7 @@ void ccPGuso::evoEff()
     sceVu0ApplyMatrix(s, m, s);
     effSmoke(p, s, 4.0f, 10, 0x6D, 0x200, 0x20);
 }
+
 // Dust behind the running adult
 void ccPGuso::effect()
 {

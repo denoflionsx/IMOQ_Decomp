@@ -2343,6 +2343,7 @@ found:
         obj->Duplicate(0x2000);
     }
 }
+
 // Truncated to the 16-bit texture offset
 inline unsigned short Ftoi12UV(float f)
 {

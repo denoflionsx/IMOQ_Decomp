@@ -518,6 +518,7 @@ void ccBossKyvia01::DeadKyviaVoice()
         ccSeOn3DNote(0xC0, pos, 72);
     }
 }
+
 // Two random orbit shots, then a slow rise
 void ccBossKyvia01::DeadKyviaCam()
 {
@@ -663,6 +664,7 @@ void ccBossKyvia01::Think()
         break;
     }
 }
+
 // Cycles three attacks when the core asks
 void ccBossKyvia01::SwitchActionPattern()
 {
@@ -713,6 +715,7 @@ void ccBossKyvia01::SwitchDeadCheck()
         ChangeAction(14, 2, 4);
     }
 }
+
 // Core down: disc to the next stage, then a new core
 void ccBossKyvia01::CheckDiscMove()
 {
@@ -827,6 +830,7 @@ void ccBossKyvia01::CheckDiscMove()
         }
     }
 }
+
 // New smoke generator per SwitchHp of HP lost
 int ccBossKyvia01::CheckDmgSmokeEff()
 {
@@ -857,6 +861,7 @@ int ccBossKyvia01::CheckDmgSmokeEff()
     HpProccess++;
     return HpProccess;
 }
+
 int ccBossKyvia01::KyviaMagicDamage(float* pos)
 {
     int flg;
@@ -872,6 +877,7 @@ int ccBossKyvia01::KyviaMagicDamage(float* pos)
 
     return 1;
 }
+
 // Scatters the six beam points around the disc
 void ccBossKyvia01::SetBPos()
 {
@@ -900,6 +906,7 @@ void ccBossKyvia01::SetBPos()
     LPoint[4][2] += 100.0 + fabs(ccRandF(550.0f));
     LPoint[5][2] += 100.0 + fabs(ccRandF(400.0f));
 }
+
 // Hit lands on frame 48
 void ccBossKyvia01::HandAtk()
 {
@@ -1037,6 +1044,7 @@ void ccBossKyvia01::HandAtk()
         break;
     }
 }
+
 void ccBossKyvia01::LightAtk()
 {
     float vec[4];

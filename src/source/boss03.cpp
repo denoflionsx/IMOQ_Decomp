@@ -573,6 +573,7 @@ void ccBoss03::CalcCamera()
         break;
     }
 }
+
 // Pairs each shock frame, named by angle, with its leaf
 void ccBoss03::SetupLaserShock()
 {

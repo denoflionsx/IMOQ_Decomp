@@ -520,6 +520,7 @@ static void SetCharInfo(CHARINFO* charinfo)
         charinfo++;
     }
 }
+
 // Four digits, leading zeros blanked
 static void itoa(char* s0, int num)
 {
@@ -568,6 +569,7 @@ static void itoa(char* s0, int num)
     i++;
     s0[i] = 0;
 }
+
 // Up to four digits, no leading zeros
 static void itoa_ns(char* s0, int num)
 {
@@ -604,6 +606,7 @@ static void itoa_ns(char* s0, int num)
     i++;
     s0[i] = 0;
 }
+
 // Always inlined; defined here to place their format literals
 void SetTimeStr3(char* s, int hour, int min, int sec)
 {
@@ -2152,6 +2155,7 @@ void BOOK::PadControl04()
         keyWait = 0;
     }
 }
+
 // Party characters only (first 17)
 static inline int NextFriend(CHARINFO* data, int n)
 {
@@ -2500,6 +2504,7 @@ void BOOK::PadControl08()
         break;
     }
 }
+
 // Ryu Book II: magic portal counts
 void BOOK::Disp02()
 {
@@ -3280,6 +3285,7 @@ void BOOK::Disp04()
         button->DispButton(0);
     }
 }
+
 // Ryu Book V: gifts given to each party member
 void BOOK::Disp05()
 {
@@ -3430,6 +3436,7 @@ void BOOK::Disp05()
     win->SetDrawPos(BOOK_WIN_X(type) + 34, BookOfs[type * 3] + 70);
     win->DispLineH(13);
 }
+
 // Ryu Book VI: treasure, object and idol counts
 void BOOK::Disp06()
 {
@@ -3608,6 +3615,7 @@ void BOOK::Disp06()
         }
     }
 }
+
 // Ryu Book VII: fountain visits and symbols
 void BOOK::Disp07()
 {

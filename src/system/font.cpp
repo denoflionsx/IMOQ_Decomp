@@ -30,6 +30,7 @@ inline void FlipUp(int* f)
         *f = 126;
     }
 }
+
 static void bits2str(int bit, int clm, ulong num, char* str);
 static void dec2str(int clm, ulong num, char* str, int f);
 static void sdec2str(int clm, slong num, char* str, int f);

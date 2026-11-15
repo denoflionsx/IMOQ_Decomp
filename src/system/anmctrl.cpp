@@ -78,6 +78,7 @@ void ccAnmCtrlColor_Set(float* val, char*& work, unsigned int time, unsigned int
         break;
     }
 }
+
 // Keys are absolute; rest keys repeat the neighboring color
 void* ccAnmCtrlColor_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax)
 {
@@ -206,6 +207,7 @@ void ccAnmCtrlFloat_Set(float& val, char*& work, unsigned int time, unsigned int
         break;
     }
 }
+
 // Keys become deltas in 24.8 frames, rest-padded at both ends
 void* ccAnmCtrlFloat_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax)
 {
@@ -343,6 +345,7 @@ void ccAnmCtrlFVec3_Set(float* vec, char*& work, unsigned int time, unsigned int
         break;
     }
 }
+
 // Matrix overloads: the vector becomes a diagonal scale
 static inline void ccAnmCtrlFVec3Fix_Set(float (*m1)[4], ccAnmCtrlFVec3Fix* fix)
 {
@@ -495,6 +498,7 @@ void ccAnmCtrlRot_Init(char*& work, void* ctrl, unsigned int flag)
         break;
     }
 }
+
 // Keys are axis-angle steps accumulated into the work matrix
 static inline void ccAnmCtrlRotFix_Set(float (*m0)[4], ccAnmCtrlRotFixWork* w)
 {

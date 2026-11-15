@@ -300,6 +300,7 @@ void ccTexChunk::DelBltData()
     bltData = 0;
     flag &= ~3;
 }
+
 // One buffer address per mip level
 void ccTexChunk::SetBuffAdrs(short* buffAdrs)
 {
@@ -550,6 +551,7 @@ ccBltGrpChunk::~ccBltGrpChunk()
         }
     }
 }
+
 // Creates the group on first use
 ccBltGrpChunk* ccBltGrpChunk::SearchChunk(ccChunkIndex* index)
 {
@@ -805,6 +807,7 @@ void ccCoord::SetMatrix_PosRotZYX(float* pos, float* rot)
     matCalcSW = 1;
     ccSys->spadAdrs = (upointer)s;
 }
+
 // Rebuilds stale matrices root-down; VI1 stacks parents, VI2 marks the topmost stale
 void ccCoord::_SetLWMatrix()
 {
@@ -912,6 +915,7 @@ void ccCoord::_SetLWMatrix()
     }
 #endif
 }
+
 // World transparency through the parent chain; refreshes stale links
 float ccCoord::_GetTransparency()
 {
@@ -1058,6 +1062,7 @@ void ccCam::SetMatrix_PosTarget(float* pos, float* view)
     sceVu0CameraMatrix(matrix, pos, s->v0, s->v1);
     ccSys->spadAdrs = (upointer)s;
 }
+
 // FAKEMATCH: unscheduled copy
 #pragma schedule off
 ccCam::~ccCam()
@@ -1096,6 +1101,7 @@ ccLight* ccCreateLight(ccLightChunk* chunk)
 
     return 0;
 }
+
 // col: RGB, or HSV if the top byte is set
 void ccSetColor(float* vec, unsigned int col, float rate)
 {
@@ -1216,6 +1222,7 @@ ccLight::~ccLight()
         grpRoot->DelGrp(this);
     }
 }
+
 // Null prev inserts at the head
 void ccLightGrp::AddNext(ccLight* l1, ccLight* l2)
 {
@@ -1247,6 +1254,7 @@ void ccLightGrp::AddNext(ccLight* l1, ccLight* l2)
         end = l2;
     }
 }
+
 // Goes after lights of equal or higher priority
 void ccLightGrp::AddGrp(ccLight* light)
 {
@@ -1647,6 +1655,7 @@ void ccMmat::Copy(const ccMmat& orig)
     csBoneSize = orig.csBoneSize;
     dupFlag = 0;
 }
+
 // New buffer's tail quadword is cleared first
 inline ccModelDmaVertex* ccModelDmaVertex_Duplicate(ccModelDmaVertex* src, unsigned int num)
 {
@@ -1796,6 +1805,7 @@ void ccMmat::Duplicate(unsigned int dup, unsigned short type)
         }
     }
 }
+
 // dupFlag marks the buffers this copy owns
 inline ccMmat::~ccMmat()
 {
@@ -2750,6 +2760,7 @@ int ccEffObj::CheckAnimate()
 {
     return (pat == 0xFFFF) ? 0 : 1;
 }
+
 // chunk is shared; coord is per instance
 inline ccObj::ccObj(ccCoordChunk* coord, ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
 {
@@ -3040,6 +3051,7 @@ void ccClump::SetHitMatrix(float lwMatrix[4][4])
         }
     }
 }
+
 // With result: collects every match and returns null
 ccCoord* ccClump::GetObjAdrsF(const char* name, int f, ccSubstSearchResult* result)
 {
@@ -3200,6 +3212,7 @@ void ccClump::SetTransparency(float t)
         }
     }
 }
+
 // Bytes of DMA tags; 48 vertices per block
 unsigned int ccModelDmaTag_GetUseSize(unsigned int vertexNum, unsigned short type)
 {
@@ -3303,6 +3316,7 @@ void ccModelDmaTag_SetTag(_sceDmaTag* dp, unsigned int vertexNum, unsigned short
     dp->p[0] = 0;
     dp->p[1] = 0x01000404;
 }
+
 // Positions unpack as V3-16
 void ccModelDmaTag_SetVertex(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaVertex* vertexData)
 {
@@ -3329,6 +3343,7 @@ void ccModelDmaTag_SetVertex(_sceDmaTag* dp, unsigned int vertexNum, unsigned sh
         } while ((int)vertexNum > 0);
     }
 }
+
 // Unlit-color models mask the fourth component with STMASK
 void ccModelDmaTag_SetNormal(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaNormal* normalData)
 {
@@ -3376,6 +3391,7 @@ void ccModelDmaTag_SetNormal(_sceDmaTag* dp, unsigned int vertexNum, unsigned sh
         } while ((int)vertexNum > 0);
     }
 }
+
 // Without vertex colors, reuses a default 48-color block
 void ccModelDmaTag_SetColor(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaColor* colorData)
 {
@@ -3438,6 +3454,7 @@ void ccModelDmaTag_SetColor(_sceDmaTag* dp, unsigned int vertexNum, unsigned sho
         }
     }
 }
+
 // Texture coordinates unpack as V2-16
 void ccModelDmaTag_SetST(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaST* stData)
 {
@@ -3477,6 +3494,7 @@ void ccModelDmaData_SetDmaTag(ccMmat* mmat, unsigned short type)
     ccModelDmaTag_SetColor(mmat->dmaTagData, mmat->vertexNum, type, mmat->colorData);
     ccModelDmaTag_SetST(mmat->dmaTagData, mmat->vertexNum, type, mmat->stData);
 }
+
 // fog receives the GS fog coefficient, 0-255
 static void ccSetFogBlendColor(float& fog, unsigned int& fogCol, float zz, int flag)
 {
@@ -3784,6 +3802,7 @@ _sceDmaTag* ccSetMaterialPacket(ccDrawModelParam* param)
 
     return &pk->nextTag;
 }
+
 // func is the VU0 microprogram address; VI1 returns visibility
 int _ccCheckBoundingBoxEx(float vec[][4], ccView* view, float localScreen[][4], int func)
 {
@@ -3887,6 +3906,7 @@ int _ccCheckBoundingBoxEx(float vec[][4], ccView* view, float localScreen[][4], 
 #endif
     return res;
 }
+
 // Steps past the tag's payload, if it has one
 inline void LinkTag(_sceDmaTag* t, _sceDmaTag* next)
 {
@@ -3908,6 +3928,7 @@ inline void AddPacketFront(ccLayer* layer, _sceDmaTag* head, _sceDmaTag* tail)
         layer->packetCtrl.useGrp->dtag1 = tail;
     }
 }
+
 // Queues texture and CLUT uploads ahead of tag
 static inline void LoadMaterial(ccMaterial* mat, ccLayer* layer, _sceDmaTag* tag)
 {

@@ -1137,6 +1137,7 @@ void* ccMakePacketDrawBuffTrans(unsigned int tbp0, unsigned int tbw, unsigned in
 
     return pk;
 }
+
 static inline ccClutChunk* ClutOf(ccChunkIndex* i)
 {
     if (i->chunk == 0 || i->chunk == (ccChunkBasis*)4) {
