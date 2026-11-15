@@ -303,7 +303,7 @@ void ccDamUprStr::DrawAll()
     ccDamUprStr* damupr;
 
     for (nowl = root.next; nowl != &root; nowl = nowl->next) {
-        damupr = (ccDamUprStr*)nowl;
+        damupr = DamUprOf(nowl);
         damupr->uproll.Draw();
     }
 }
