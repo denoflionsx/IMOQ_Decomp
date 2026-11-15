@@ -558,6 +558,18 @@ public:
         Init(stream, table);
     }
 
+    // Uninitialized for a null name, as retail leaves it
+    ccCoord* FindCoord(const ccEventObjTbl* table)
+    {
+        ccCoord* c;
+
+        if (table->name) {
+            c = (ccCoord*)ccs->GetSubstAdrsF(table->name, 1);
+        }
+
+        return c;
+    }
+
     void Init(ccStream* stream, const ccEventObjTbl* table)
     {
         ccCoord* c;
@@ -916,10 +928,9 @@ static inline void EmitSceneHit(ccAnmNote* note, const float* angles, ccLayer* l
 ccCoord* ccEventObj::SetObj(unsigned int eventNum)
 {
     const ccEventObjTbl* l_tbl;
-    ccCoord* c;
 
     l_tbl = tbl;
-    if (l_tbl->eventNum < eventNum) {
+    if (tbl->eventNum < eventNum) {
         do {
             l_tbl++;
             if (eventNum == l_tbl->eventNum) {
@@ -939,12 +950,7 @@ ccCoord* ccEventObj::SetObj(unsigned int eventNum)
     return 0;
 
 found:
-    // Retail leaves it uninitialized for a null name
-    if (l_tbl->name) {
-        c = (ccCoord*)ccs->GetSubstAdrsF(l_tbl->name, 1);
-    }
-
-    coord = c;
+    coord = FindCoord(l_tbl);
     tbl = l_tbl;
     return coord;
 }
