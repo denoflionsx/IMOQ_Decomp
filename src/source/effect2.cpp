@@ -2220,14 +2220,16 @@ void ccTreeUpheavalMngrElement::_Level4()
     float dirc[4];
     float t;
     int cnt;
-    const int LIFTUP = 0;
-    const int STOP = 1;
-    const int WAIT = 2;
+
+    // Unused
+    int LIFTUP = 14;
+    int STOP = 17;
+    int WAIT = 27;
 
     sceVu0CopyVector(pos, animate->m_pos);
     sceVu0CopyVector(dirc, animate->m_dirc);
     sceVu0CopyVector(scale, animate->m_scale);
-    t = animate->m_transparency;
+    t = animate->GetTransparency();
     bigTree->SetMatrix_PosRotZYXScale(pos, dirc, scale);
     bigTree->SetTransparency(t);
     bigTree->Draw();
@@ -2237,7 +2239,7 @@ void ccTreeUpheavalMngrElement::_Level4()
     roots->localtp = t;
     roots->Draw();
     switch (m_proccess) {
-    case LIFTUP: {
+    case 0: {
         float spP[4];
         int moveEnd;
         int fadeEnd;
@@ -2273,20 +2275,27 @@ void ccTreeUpheavalMngrElement::_Level4()
         }
         break;
     }
-    case STOP: {
+    case 1: {
+        // Unused
+        int level = m_level;
         int count = m_count++;
+        int s;
 
         if (count == 0x23 || count == 0x25 || count == 0x27 || count == 0x29) {
-            _EntryLevel4((count - 0x23) / 2 + 1);
+            s = (count - 0x23) / 2 + 1;
+            _EntryLevel4(s);
         }
         else if (count == 0x37 || count == 0x39 || count == 0x3B || count == 0x3D) {
-            _EntryLevel4((count - 0x37) / 2 + 5);
+            s = (count - 0x37) / 2 + 5;
+            _EntryLevel4(s);
         }
         else if (count == 0x4B || count == 0x4D || count == 0x4F || count == 0x51) {
-            _EntryLevel4((count - 0x4B) / 2 + 9);
+            s = (count - 0x4B) / 2 + 9;
+            _EntryLevel4(s);
         }
         else if (count == 0x5F || count == 0x61 || count == 0x63 || count == 0x65) {
-            _EntryLevel4((count - 0x5F) / 2 + 13);
+            s = (count - 0x5F) / 2 + 13;
+            _EntryLevel4(s);
         }
 
         if (count == 0x31 || count == 0x45 || count == 0x59 || count == 0x6D) {
@@ -2307,7 +2316,7 @@ void ccTreeUpheavalMngrElement::_Level4()
         }
         break;
     }
-    case WAIT: {
+    case 2: {
         int fadeEnd = animate->AnimateFade();
         int scaleEnd = animate->AnimateScale();
 
@@ -2470,19 +2479,26 @@ void ccSoilUpheavalMngrElement::_Level3()
 
 void ccSoilUpheavalMngrElement::_Level4()
 {
+    // Unused
+    int level = m_level;
     int count = m_count++;
+    int s;
 
     if (count == 0x23 || count == 0x25 || count == 0x27 || count == 0x29) {
-        _Entry((count - 0x23) / 2 + 1);
+        s = (count - 0x23) / 2 + 1;
+        _Entry(s);
     }
     else if (count == 0x37 || count == 0x39 || count == 0x3B || count == 0x3D) {
-        _Entry((count - 0x37) / 2 + 5);
+        s = (count - 0x37) / 2 + 5;
+        _Entry(s);
     }
     else if (count == 0x4B || count == 0x4D || count == 0x4F || count == 0x51) {
-        _Entry((count - 0x4B) / 2 + 9);
+        s = (count - 0x4B) / 2 + 9;
+        _Entry(s);
     }
     else if (count == 0x5F || count == 0x61 || count == 0x63 || count == 0x65) {
-        _Entry((count - 0x5F) / 2 + 13);
+        s = (count - 0x5F) / 2 + 13;
+        _Entry(s);
     }
 
     if (count == 0x31 || count == 0x45 || count == 0x59 || count == 0x6D) {
