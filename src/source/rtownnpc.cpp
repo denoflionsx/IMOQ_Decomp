@@ -615,16 +615,23 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
     sceVu0CopyVector(entParam.pos, pos);
 }
 
+static inline ccMaterialChunk* TexMaterial(ccStream* s)
+{
+    return (ccMaterialChunk*)s->GetChunkAdrsF("MAT_tex", 0);
+}
+
 static void changeTEX(ccEntry* ent, ccClump* clump)
 {
-    ccStream* ccsc = ent->ccsc;
-    char* cp = ent->clut;
+    ccStream* ccsc;
     ccMaterialChunk* mater;
     ccTexChunk* clut;
+    char* cp;
 
+    ccsc = ent->ccsc;
+    cp = ent->clut;
     if (*cp) {
-        mater = (ccMaterialChunk*)ccsc->GetChunkAdrsF("MAT_tex", 0);
-        clut = (ccTexChunk*)ccsc->GetChunkAdrsF(cp, 0);
+        mater = TexMaterial(ccsc);
+        clut = (ccTexChunk*)GetChunk(ccsc, cp);
         clump->Duplicate(0x2000);
         clump->ChangeTex(clut, mater);
     }

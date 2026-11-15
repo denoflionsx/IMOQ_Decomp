@@ -301,18 +301,23 @@ unsigned char ccCheckNameExtObject(const char* name)
     return 0;
 }
 
+static inline ccMaterialChunk* ClutMaterial(ccStream* s)
+{
+    return (ccMaterialChunk*)s->GetChunkAdrsF("MAT_clut", 0);
+}
+
 void ccEntryChangeCLUT(ccEntry* ent, ccClump* clump)
 {
     ccStream* ccsc;
+    ccMaterialChunk* mater;
     ccClutChunk* clut;
     char* cp;
-    ccMaterialChunk* mater;
 
     ccsc = ent->ccsc;
     cp = ent->clut;
     if (*cp) {
-        mater = (ccMaterialChunk*)ccsc->GetChunkAdrsF("MAT_clut", 0);
-        clut = (ccClutChunk*)ccsc->GetChunkAdrsF(cp, 0);
+        mater = ClutMaterial(ccsc);
+        clut = (ccClutChunk*)GetChunk(ccsc, cp);
         clump->Duplicate(0x2000);
         clump->ChangeClut(clut, mater);
     }
@@ -1755,29 +1760,6 @@ static inline spointer ThreadParam(void* data, int i)
     return ((ccTscb*)data)->param[i];
 }
 
-static inline ccMaterialChunk* ClutMaterial(ccStream* s)
-{
-    return (ccMaterialChunk*)s->GetChunkAdrsF("MAT_clut", 0);
-}
-
-// FAKEMATCH: ccEntryChangeCLUT copy
-static inline void DrainChangeCLUT(ccEntry* ent, ccClump* clump)
-{
-    ccStream* ccsc;
-    ccClutChunk* clut;
-    char* cp;
-    ccMaterialChunk* mater;
-
-    ccsc = ent->ccsc;
-    cp = ent->clut;
-    if (*cp) {
-        mater = ClutMaterial(ccsc);
-        clut = (ccClutChunk*)ccsc->GetChunkAdrsF(cp, 0);
-        clump->Duplicate(0x2000);
-        clump->ChangeClut(clut, mater);
-    }
-}
-
 // Data-drain cutscene display thread
 void ccThDrainEnemy(void* data)
 {
@@ -1825,7 +1807,7 @@ void ccThDrainEnemy(void* data)
     entd = &enemyTbl[did].entry;
     ccsd = entd->ccsc;
     wk->cmp1 = new ccClump((ccClumpChunk*)ccs1->GetChunkAdrsF("CMP_trall", 0));
-    DrainChangeCLUT(ent1, wk->cmp1);
+    ccEntryChangeCLUT(ent1, wk->cmp1);
     wk->anm1 = new ccAnm;
     wk->anm1->ApplyClump(wk->cmp1, ccs1);
     wk->anm1->SetAnm((ccAnmChunk*)GetChunk(ccs1, ent1->anm[6]), 0);
