@@ -755,11 +755,6 @@ static inline void SetNewsState(ccSaveData* data, int id, int state)
     data->webnewsList[id] = state;
 }
 
-static inline int NewsState(ccSaveData* data, int id)
-{
-    return data->webnewsList[id];
-}
-
 static inline int CheckPartyMemberCall(ccSaveData* data, int member)
 {
     return data->partyMemberCall & (1 << member);
@@ -1722,7 +1717,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvNews) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (NewsState(saveData, eos->news) == 3) {
+                if (saveData->GetWebnewsList(eos->news) == 3) {
                     onum1++;
                 }
             }
@@ -2910,7 +2905,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
-                if (!NewsState(saveData, eos->news)) {
+                if (!saveData->GetWebnewsList(eos->news)) {
                     saveData->webnewsList[eos->news] = 1;
                 }
             }

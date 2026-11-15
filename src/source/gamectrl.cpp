@@ -87,11 +87,6 @@ inline float InBattleDist(ccGame* g)
     return g->inBattleDist;
 }
 
-inline char SaveMapMode(ccSaveData* s, int n)
-{
-    return s->mapMode[n];
-}
-
 inline void SetSaveMapMode(ccSaveData* s, int n, char v)
 {
     s->mapMode[n] = v;
@@ -122,9 +117,9 @@ void ccThGameCtrl(ccTscb* tsm)
     tsm->name = "GAME CTRL";
     ccInitFlyFont();
     ccInitRecoveryReq();
-    worldman->townMapMode = SaveMapMode(saveData, 0);
-    worldman->fieldMapMode = SaveMapMode(saveData, 1);
-    worldman->dungeonMapMode = SaveMapMode(saveData, 2);
+    worldman->townMapMode = saveData->GetMapMode(0);
+    worldman->fieldMapMode = saveData->GetMapMode(1);
+    worldman->dungeonMapMode = saveData->GetMapMode(2);
     cmndPcRoot = 0;
     cmndPcLast = 0;
     cmndEneRoot = 0;

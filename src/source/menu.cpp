@@ -567,11 +567,6 @@ static inline int GateRecord(ccSaveData* s, int server, int n)
 }
 
 // Which set of lines the character uses
-static inline int TalkNumOf(ccSaveData* s, int id)
-{
-    return s->talkNum[id];
-}
-
 static inline void SetGold(ccChar* c, int gold)
 {
     if (gold > 9999999) {
@@ -596,11 +591,6 @@ static inline void SetInstantFunc(ccTscb* t, void (*f)(void*), void* p)
 {
     t->funcI = f;
     t->tmngI = p;
-}
-
-static inline int TacticsOf(ccSaveData* s)
-{
-    return s->tactics;
 }
 
 static inline void SetTactics(ccSaveData* s, int t)
@@ -638,11 +628,6 @@ static inline char* CharName(ccChar* c)
 static inline int GateMark(ccSaveData* s, int t, int n)
 {
     return s->gateListMark[t][n / 32] & (1 << (n % 32));
-}
-
-static inline ccItemList* PlItemListOf(ccSaveData* s)
-{
-    return s->plItemList;
 }
 
 // Six field attributes per server
@@ -4062,7 +4047,7 @@ void ccMenuCtrl::SetPlItemList(int ca, ccItemList* itlist, int flag)
     ccMenuList* ml;
     int sel;
 
-    il = PlItemListOf(saveData);
+    il = saveData->GetPlItemList();
     in = 0;
     ca = caTbl[ca];
     for (i = 0; i < 99; i++) {
@@ -5245,7 +5230,7 @@ void ccMenuCtrl::ChatMenuDisp()
                 if (reverseHead & (1 << i)) {
                     settingKanji[y]->SetColor(0);
                 }
-                else if (btInChatAct[i] == TacticsOf(saveData)) {
+                else if (btInChatAct[i] == saveData->GetTactics()) {
                     settingKanji[y]->SetColor(6);
                 }
                 else {
@@ -6643,7 +6628,7 @@ void ccMenuCtrl::ItemMenuDisp()
             int i;
 
             ins = 0;
-            il = PlItemListOf(saveData);
+            il = saveData->GetPlItemList();
             for (i = 0; i < 99; il++, i++) {
                 if (il->category >= 0 && il->id >= 0 && il->num > 0) {
                     ++ins;
@@ -15998,7 +15983,7 @@ void ccMenuCtrl::TalkMenu()
 
                         tn = 1;
                         if (talkLoopCnt < 3) {
-                            tn = talkNum + (TalkNumOf(saveData, 0) + 1) * 3;
+                            tn = talkNum + (saveData->GetTalkNum(0) + 1) * 3;
                             talkLoopCnt++;
                             talkNum++;
                             if (talkNum > 2) {
@@ -18593,7 +18578,7 @@ void ccMenuCtrl::BuyMenuDisp()
             int i;
 
             ins = 0;
-            il1 = PlItemListOf(saveData);
+            il1 = saveData->GetPlItemList();
             for (i = 0; i < 99; il1++, i++) {
                 if (il1->category >= 0 && il1->id >= 0 && il1->num > 0) {
                     ins++;
@@ -19837,7 +19822,7 @@ void ccMenuCtrl::ItemDrawMenuDisp()
         int i;
 
         ins = 0;
-        il = PlItemListOf(saveData);
+        il = saveData->GetPlItemList();
         for (i = 0; i < 99; il++, i++) {
             if (il->category >= 0 && il->id >= 0 && il->num > 0) {
                 ins++;

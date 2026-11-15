@@ -266,6 +266,46 @@ public:
     {
         return fountainCount[n];
     }
+    int GetCrisis()
+    {
+        return crisis;
+    }
+    ccItemList* GetPlItemList()
+    {
+        return plItemList;
+    }
+    char GetMapMode(int n)
+    {
+        return mapMode[n];
+    }
+    int GetTalkNum(int id)
+    {
+        return talkNum[id];
+    }
+    int GetTactics()
+    {
+        return tactics;
+    }
+    int GetWebnewsList(int id)
+    {
+        return webnewsList[id];
+    }
+    ccItemList* GetNpcTradeList(int n)
+    {
+        return npcTradeList[n];
+    }
+    int GetInuCount(int n)
+    {
+        return inuCount[n];
+    }
+    short* GetEnemyKillArea(int n)
+    {
+        return enemyKillArea[n];
+    }
+    int GetPucciFoodCount(int n)
+    {
+        return pucciFoodCount[n];
+    }
 }; /* size 0x8530 */
 typedef char check_size_ccSaveData[sizeof(ccSaveData) == 0x8530 ? 1 : -1];
 

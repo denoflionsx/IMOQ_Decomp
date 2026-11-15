@@ -389,11 +389,6 @@ static inline int IsNpcEntered(ccEntryCtrl* ctrl, int id)
     return 0;
 }
 
-static inline ccItemList* NpcTradeList(ccSaveData* s, int n)
-{
-    return s->npcTradeList[n];
-}
-
 static inline void ClearItem(ccItemList* item)
 {
     item->id = -1;
@@ -469,7 +464,7 @@ static void SetCharInfo(CHARINFO* charinfo)
             charinfo->tradeNum = 9999;
         }
 
-        list = NpcTradeList(saveData, i);
+        list = saveData->GetNpcTradeList(i);
         iln = 0;
         for (j = 0; j < 16; j++) {
             ClearItem(&charinfo->item[j]);
@@ -2999,11 +2994,6 @@ static inline int CountEnemy(ENEMYINFO* data)
     return n;
 }
 
-static inline short* KillArea(ccSaveData* s, int n)
-{
-    return s->enemyKillArea[n];
-}
-
 static inline int EnemyComplete(ENEMYINFO* data)
 {
     int i;
@@ -3266,7 +3256,7 @@ void BOOK::Disp04()
         BookHelp40.str[1] = bookEnemyEncountMsg0;
         {
             WORDPARAM* wordparam;
-            short* id = KillArea(saveData, now);
+            short* id = saveData->GetEnemyKillArea(now);
 
             strcpy(s0, "#B");
             strcat(s0, bookServer[id[0]]);
@@ -3793,16 +3783,6 @@ void BOOK::Disp07()
     }
 }
 
-static inline int InuNum(ccSaveData* s, int n)
-{
-    return s->inuCount[n];
-}
-
-static inline int FoodNum(ccSaveData* s, int n)
-{
-    return s->pucciFoodCount[n];
-}
-
 // Grunty food gimmick IDs start at 26
 static inline int FoodCount(ccSaveData* s, int id)
 {
@@ -3815,7 +3795,7 @@ static inline int InuComplete()
     int i;
 
     for (i = 0; i < 9; i++) {
-        if (!InuNum(saveData, i)) {
+        if (!saveData->GetInuCount(i)) {
             return 0;
         }
     }
@@ -3828,7 +3808,7 @@ static inline int FoodComplete()
     int i;
 
     for (i = 0; i < 16; i++) {
-        if (!FoodNum(saveData, i)) {
+        if (!saveData->GetPucciFoodCount(i)) {
             return 0;
         }
     }
@@ -4026,7 +4006,7 @@ void BOOK::Disp08()
                 }
             }
             else {
-                sprintf(s0, "%d%s", FoodNum(saveData, now), bookPuchiFoodNum);
+                sprintf(s0, "%d%s", saveData->GetPucciFoodCount(now), bookPuchiFoodNum);
                 strcpy(s0, gimmickTbl[now + 22].param.base.name);
                 strcat(s0, bookPuchiFood);
                 BookHelp82.str[1] = s0;

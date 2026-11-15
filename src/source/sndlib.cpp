@@ -798,11 +798,6 @@ void ccSoundFadeOut()
     ccSqFade(2, 0, 8, 3);
 }
 
-static inline int GetCrisis(ccSaveData* sd)
-{
-    return sd->crisis;
-}
-
 void ccSndBgmCtrl()
 {
     switch (ccSnd->sqLoadParam) {
@@ -811,12 +806,12 @@ void ccSndBgmCtrl()
         case 0:
             ccSnd->stageParam = 1;
             ccSnd->waterFlag = 0;
-            if (GetCrisis(saveData) == 1) {
+            if (saveData->GetCrisis() == 1) {
                 ccSqPlay(2);
             }
             break;
         case 2:
-            if (GetCrisis(saveData) == 1) {
+            if (saveData->GetCrisis() == 1) {
                 ccSqPlay(2);
             }
             break;
