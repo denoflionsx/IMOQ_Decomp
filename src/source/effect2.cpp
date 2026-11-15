@@ -51,11 +51,6 @@ inline void SetSpeedRamp(ccAnimateObject* object, float* start, float* end, floa
     object->m_accelFlag = 1;
 }
 
-inline int PatternCount(ccEff* eff)
-{
-    return eff->patNum;
-}
-
 inline float ElementSpeedX(ccEffectElement* eff)
 {
     return eff->m_speed[0];
@@ -5751,7 +5746,7 @@ void ccBubbleElement::Draw()
     eff->scaleY = m_scale[1];
     eff->Draw(m_pos, m_pat);
     m_pat++;
-    if (m_pat >= PatternCount(eff)) {
+    if (m_pat >= eff->GetPatNum()) {
         m_pat = 0;
     }
 

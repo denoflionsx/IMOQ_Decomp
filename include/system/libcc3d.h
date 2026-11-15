@@ -855,6 +855,10 @@ public:
     }
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
     void SetBlendType(int type);
+    int GetPatNum()
+    {
+        return patNum;
+    }
 }; /* size 0x70 */
 typedef char check_size_ccEff[sizeof(ccEff) == 0x70 ? 1 : -1];
 

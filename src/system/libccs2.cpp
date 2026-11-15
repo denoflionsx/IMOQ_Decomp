@@ -338,11 +338,6 @@ static inline u_long128* TextureDataOf(ccTexChunk* chunk, int j)
     return chunk->bltData ? chunk->bltData[j].dataAdrs : 0;
 }
 
-static inline ccChunkIndex* ChunkIndexOf(ccStream* stream, unsigned int id)
-{
-    return &stream->chunkIndex[id];
-}
-
 static inline void* SubstOf(ccStream* stream, unsigned int id)
 {
     return stream->anmIndex ? stream->anmIndex[id].subst : 0;
@@ -553,7 +548,7 @@ void ccStream::Decode_FBPage()
     int i;
 
     readBuff->ReadStruct(s0, sizeof(s0));
-    ChunkIndexOf(this, s0->myID)->ccstag = 0x1200;
+    GetChunkIndex(s0->myID)->ccstag = 0x1200;
     for (i = 0; i < s0->infoNum; i++) {
         readBuff->ReadStruct(s1, sizeof(s1));
     }
@@ -564,7 +559,7 @@ void ccStream::Decode_FBRect()
     CCSTRM_FB_RECT s0[1];
 
     readBuff->ReadStruct(s0, sizeof(s0));
-    ChunkIndexOf(this, s0->myID)->ccstag = 0x1100;
+    GetChunkIndex(s0->myID)->ccstag = 0x1100;
 }
 
 void ccStream::Decode_BltGrp()
@@ -574,7 +569,7 @@ void ccStream::Decode_BltGrp()
     ccChunkIndex* index;
 
     readBuff->ReadStruct(s0, sizeof(s0));
-    index = ChunkIndexOf(this, s0->myID);
+    index = GetChunkIndex(s0->myID);
     index->ccstag = 0x1000;
     index->chunk = 0;
     for (i = 0; i < s0->texNum; i++) {
@@ -590,8 +585,8 @@ void ccStream::Decode_Bbox()
     ccChunkIndex* model;
 
     readBuff->ReadStruct(s, sizeof(s));
-    index = ChunkIndexOf(this, s->myID);
-    model = ChunkIndexOf(this, s->modelID);
+    index = GetChunkIndex(s->myID);
+    model = GetChunkIndex(s->modelID);
     if (!index->chunk || index->chunk == (ccChunkBasis*)4) {
         chunk = (ccBboxChunk*)ccMalloc(sizeof(ccBboxChunk));
         index->chunk = chunk;
@@ -1095,7 +1090,7 @@ void ccStream::Decode_Model()
     int c;
     ccChunkIndex* index;
 
-    index = ChunkIndexOf(this, readBuff->ReadU32());
+    index = GetChunkIndex(readBuff->ReadU32());
     vertexScale = readBuff->ReadFloat();
     mtype = readBuff->ReadU16();
     mmatNum = readBuff->ReadU16();
@@ -1205,7 +1200,7 @@ void ccStream::Decode_Anime()
     unsigned int* data;
     ccChunkIndex* index;
 
-    index = ChunkIndexOf(this, readBuff->ReadU32());
+    index = GetChunkIndex(readBuff->ReadU32());
     frameMax = readBuff->ReadU32();
     size = readBuff->ReadU32();
     chunk = (ccAnmChunk*)ccMalloc(sizeof(ccAnmChunk) + size * 4);
@@ -1234,7 +1229,7 @@ void ccStream::Decode_Clump()
     int i;
     ccChunkIndex* index;
 
-    index = ChunkIndexOf(this, readBuff->ReadU32());
+    index = GetChunkIndex(readBuff->ReadU32());
     objNum = readBuff->ReadU16();
     readBuff->ReadPadding(4);
     chunk = (ccClumpChunk*)ccMalloc(sizeof(ccClumpChunk) + objNum * sizeof(ccChunkIndex*));
@@ -1267,8 +1262,8 @@ void ccStream::Decode_Particle()
     ccChunkIndex* parent;
 
     readBuff->ReadStruct(s, sizeof(s));
-    index = ChunkIndexOf(this, s->myID);
-    parent = ChunkIndexOf(this, s->parentID);
+    index = GetChunkIndex(s->myID);
+    parent = GetChunkIndex(s->parentID);
 
     ccPartChunk* chunk;
 
@@ -1345,7 +1340,7 @@ void ccStream::Decode_Morpher()
     ccChunkIndex* index;
     ccChunkIndex* model;
 
-    index = ChunkIndexOf(this, readBuff->ReadU32());
+    index = GetChunkIndex(readBuff->ReadU32());
     model = OptionalChunkIndexOf(this, readBuff->ReadU32());
     chunk = (ccMorpherChunk*)ccMalloc(sizeof(ccMorpherChunk));
     index->ccstag = 0x1900;
@@ -1470,7 +1465,7 @@ void ccStream::Decode_Obj2()
     ccChunkIndex* layerIndex;
     ccChunkIndex* slayerIndex;
 
-    index = ChunkIndexOf(this, readBuff->ReadU32());
+    index = GetChunkIndex(readBuff->ReadU32());
     succession = readBuff->ReadU32();
     modifierIndex = OptionalChunkIndexOf(this, readBuff->ReadU32());
     layerIndex = OptionalChunkIndexOf(this, readBuff->ReadU32());
@@ -1522,9 +1517,9 @@ void ccStream::Decode_Obj()
     ccChunkIndex* parentIndex;
     ccChunkIndex* objectIndex;
 
-    index = ChunkIndexOf(this, readBuff->ReadU32());
-    parentIndex = ChunkIndexOf(this, readBuff->ReadU32());
-    objectIndex = ChunkIndexOf(this, readBuff->ReadU32());
+    index = GetChunkIndex(readBuff->ReadU32());
+    parentIndex = GetChunkIndex(readBuff->ReadU32());
+    objectIndex = GetChunkIndex(readBuff->ReadU32());
     shadowIndex = 0;
     if (version >= 0x96) {
         shadowIndex = OptionalChunkIndexOf(this, readBuff->ReadU32());
@@ -1570,9 +1565,9 @@ void ccStream::Decode_ExtObj()
     ccChunkIndex* parentIndex;
     ccChunkIndex* objectIndex;
 
-    index = ChunkIndexOf(this, readBuff->ReadU32());
-    parentIndex = ChunkIndexOf(this, readBuff->ReadU32());
-    objectIndex = ChunkIndexOf(this, readBuff->ReadU32());
+    index = GetChunkIndex(readBuff->ReadU32());
+    parentIndex = GetChunkIndex(readBuff->ReadU32());
+    objectIndex = GetChunkIndex(readBuff->ReadU32());
     succession = 0;
     modifierIndex = 0;
     layerIndex = 0;
@@ -1615,8 +1610,8 @@ void ccStream::Decode_Eff()
     ccChunkIndex* texIndex;
 
     readBuff->ReadStruct(s, sizeof(s));
-    index = ChunkIndexOf(this, s->myID);
-    texIndex = ChunkIndexOf(this, s->texID);
+    index = GetChunkIndex(s->myID);
+    texIndex = GetChunkIndex(s->texID);
     succession = 0;
     layerIndex = 0;
     if (index->ccstag == 0x2000) {
@@ -1676,8 +1671,8 @@ void ccStream::Decode_Hit()
     ccChunkIndex* index;
     ccChunkIndex* modelIndex;
     readBuff->ReadStruct(s, sizeof(s));
-    index = ChunkIndexOf(this, s->myID);
-    modelIndex = ChunkIndexOf(this, s->parentID);
+    index = GetChunkIndex(s->myID);
+    modelIndex = GetChunkIndex(s->parentID);
     if (s->hmatNum) {
         chunk = static_cast<ccHitChunk*>(ccMalloc(sizeof(ccHitChunk)));
         chunk->next = hitChunkRoot;
@@ -1777,8 +1772,8 @@ void ccStream::Decode_Material()
     ccChunkIndex* index;
     ccChunkIndex* tex;
 
-    index = ChunkIndexOf(this, readBuff->ReadU32());
-    tex = ChunkIndexOf(this, readBuff->ReadU32());
+    index = GetChunkIndex(readBuff->ReadU32());
+    tex = GetChunkIndex(readBuff->ReadU32());
     transparency = readBuff->ReadFloat();
     cropU = readBuff->ReadU16();
     cropV = readBuff->ReadU16();
@@ -1801,7 +1796,7 @@ void ccStream::Decode_Camera()
     ccChunkIndex* index;
     ccCamChunk* chunk;
 
-    index = ChunkIndexOf(this, readBuff->ReadU32());
+    index = GetChunkIndex(readBuff->ReadU32());
     chunk = (ccCamChunk*)ccMalloc(sizeof(ccCamChunk));
     chunk->next = camChunkRoot;
     camChunkRoot = chunk;
@@ -1816,7 +1811,7 @@ void ccStream::Decode_Light()
     ccLightChunk* chunk;
     ccChunkIndex* index;
 
-    index = ChunkIndexOf(this, readBuff->ReadU32());
+    index = GetChunkIndex(readBuff->ReadU32());
     type = readBuff->ReadS16();
     readBuff->ReadPadding(4);
     chunk = (ccLightChunk*)ccMalloc(sizeof(ccLightChunk));
@@ -1835,7 +1830,7 @@ void ccStream::Decode_DummyPos()
     ccDummyPosChunk* chunk;
 
     readBuff->ReadStruct(s, sizeof(s));
-    index = ChunkIndexOf(this, s->myID);
+    index = GetChunkIndex(s->myID);
     if (!index->chunk || (spointer)index->chunk == 4) {
         chunk = (ccDummyPosChunk*)ccMalloc(sizeof(ccDummyPosChunk));
         chunk->next = dummyPointChunkRoot;
@@ -1857,7 +1852,7 @@ void ccStream::Decode_DummyPosRot()
     ccDummyPosRotChunk* chunk;
 
     readBuff->ReadStruct(s, sizeof(s));
-    index = ChunkIndexOf(this, s->myID);
+    index = GetChunkIndex(s->myID);
     if (!index->chunk || (spointer)index->chunk == 4) {
         chunk = (ccDummyPosRotChunk*)ccMalloc(sizeof(ccDummyPosRotChunk));
         chunk->next = dummyPosRotChunkRoot;
@@ -1918,7 +1913,7 @@ void ccStream::Decode_Clut()
     bltIndex = 0;
     s->desc.pos.y = 0;
     s->desc.pos.x = 0;
-    index = ChunkIndexOf(this, readBuff->ReadU32());
+    index = GetChunkIndex(readBuff->ReadU32());
     if (version >= 0x92) {
         bltIndex = &chunkIndex[readBuff->ReadU32()];
     }
@@ -2026,8 +2021,8 @@ void ccStream::Decode_Texture()
     ccChunkIndex* clutIndex;
     ccTexChunk* chunk;
     bltIndex = 0;
-    index = ChunkIndexOf(this, readBuff->ReadU32());
-    clutIndex = ChunkIndexOf(this, readBuff->ReadU32());
+    index = GetChunkIndex(readBuff->ReadU32());
+    clutIndex = GetChunkIndex(readBuff->ReadU32());
     if (version >= 0x92) {
         bltIndex = &chunkIndex[(readBuff->ReadU32())];
     }

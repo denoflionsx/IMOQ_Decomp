@@ -1670,17 +1670,12 @@ static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skill
     return result;
 }
 
-inline int IsEraseTarget(ccBoss* b)
-{
-    return b->m_bEraseTarget;
-}
-
 int ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skillParam)
 {
     int result;
     int bEraseCmnd;
 
-    bEraseCmnd = IsEraseTarget(attacker);
+    bEraseCmnd = attacker->IsEraseTarget();
     attacker->EntryCmndTarget();
     result = _ccBossSkillDamage(attacker, tPos, skillParam);
     if (bEraseCmnd) {
@@ -1695,7 +1690,7 @@ static inline int ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillPar
     int result;
     int bEraseCmnd;
 
-    bEraseCmnd = IsEraseTarget(attacker);
+    bEraseCmnd = attacker->IsEraseTarget();
     attacker->EntryCmndTarget();
     result = _ccBossSkillDamage(attacker, target, skillParam);
     if (bEraseCmnd) {

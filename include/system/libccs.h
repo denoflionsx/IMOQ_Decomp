@@ -331,6 +331,10 @@ public:
     void DecodeF_Note(unsigned int);
     void DecodeF_ModelVertex();
     void DecodeF_ModelNormal();
+    ccChunkIndex* GetChunkIndex(unsigned int id)
+    {
+        return &chunkIndex[id];
+    }
 }; /* size 0x190 */
 typedef char check_size_ccStream[sizeof(ccStream) == 0x190 ? 1 : -1];
 

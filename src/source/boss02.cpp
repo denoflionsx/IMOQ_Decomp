@@ -246,11 +246,6 @@ inline void SetSlaveTarget(ccBoss02Slave* s, float* p)
     sceVu0CopyVector(s->TargetPOS, p);
 }
 
-inline int SlaveEndFlg(ccBoss02Slave* s)
-{
-    return s->EndFlg;
-}
-
 static inline int RandDir()
 {
     return ccRand() % 4;
@@ -429,8 +424,8 @@ void ccBoss02::Action()
         case 6: {
             slv = (ccBoss02Slave*)slaveCtrl[0];
             for (int i = 0; i < 3; i++) {
-                if (SlaveEndFlg(slv)) {
-                    if (i == 2 && SlaveEndFlg(slv) == 1) {
+                if (slv->GetEndFlg()) {
+                    if (i == 2 && slv->GetEndFlg() == 1) {
                         check = 1;
                     }
 

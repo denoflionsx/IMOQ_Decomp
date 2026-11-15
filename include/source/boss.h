@@ -418,6 +418,10 @@ public:
     void CalcEffectCameraPos(float* tpos, float d, float* p);
     void OffBossCamera();
     ccIBossEff* BeginDeadEffect(float dist, float height);
+    int IsEraseTarget()
+    {
+        return m_bEraseTarget;
+    }
 }; /* size 0x29350 */
 #ifdef __MWERKS__
 typedef char check_size_ccBoss[sizeof(ccBoss) == 0x29350 ? 1 : -1];

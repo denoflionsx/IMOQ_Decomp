@@ -1680,7 +1680,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
                 if (eos->code == -1) {
-                    if ((&ccPartyManager)->GetNum() >= 2) {
+                    if (ccPartyManager.GetNum() >= 2) {
                         onum1++;
                     }
                 }
@@ -1697,7 +1697,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
                 if (eos->code == -1) {
-                    if ((&ccPartyManager)->GetNum() < 2) {
+                    if (ccPartyManager.GetNum() < 2) {
                         onum1++;
                     }
                 }
@@ -1713,7 +1713,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvMember) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if ((&ccPartyManager)->GetNum() == 2 && ccPartyManager.CheckMemberID(eos->code) != -1) {
+                if (ccPartyManager.GetNum() == 2 && ccPartyManager.CheckMemberID(eos->code) != -1) {
                     onum1++;
                 }
             }

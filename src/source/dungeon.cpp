@@ -7064,11 +7064,6 @@ void DUNGEON::SetAllGim(int idx)
     }
 }
 
-static inline int RoomIndexOf(ROOMDATA* r)
-{
-    return r->index;
-}
-
 void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
 {
     int k;
@@ -7093,7 +7088,7 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
         return;
     }
 
-    idx = RoomIndexOf(roomdata);
+    idx = roomdata->GetIndex();
     if (idx >= 15) {
         // Deliberate trap
         CC_HALT()

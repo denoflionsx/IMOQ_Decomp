@@ -115,6 +115,10 @@ public:
     /* 0x20 */ ccStream* body;
     /* 0x24 */ ccStream* weapon;
     /* 0x28 */ ccStream* weaponNew;
+    ccSpcChar* GetCharPtr()
+    {
+        return charPtr;
+    }
 }; /* size 0x2c */
 typedef char check_size_ccSPCRegistry[sizeof(ccSPCRegistry) == 0x2c ? 1 : -1];
 

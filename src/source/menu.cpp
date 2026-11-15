@@ -603,11 +603,6 @@ static inline char* NameOf(ccChar* c)
     return c->base->name;
 }
 
-static inline ccSpcChar* RegistryCharacter(ccSPCRegistry* registry)
-{
-    return registry->charPtr;
-}
-
 // Reachable by mail
 static inline int CanCall(ccSaveData* s, int id)
 {
@@ -4833,7 +4828,7 @@ void ccMenuCtrl::ChatMenu()
         cmndTargetFix = 1;
         ccChangeCmndTarget(cmnd);
         bgStatus = 1;
-        if ((ml->y = (&ccPartyManager)->GetNum()) < 2) {
+        if ((ml->y = ccPartyManager.GetNum()) < 2) {
             menuStatus = 3;
             ml->disp = 4;
             OpenInfo2(ccKanjiStrSeparate(partyMenuWarn[1], 0), ccKanjiStrSeparate(partyMenuWarn[1], 1));
@@ -4912,7 +4907,7 @@ void ccMenuCtrl::ChatMenu()
             ml->my = ml->y;
             break;
         case 1:
-            if ((&ccPartyManager)->GetNum() < 3) {
+            if (ccPartyManager.GetNum() < 3) {
                 ml->my = 1;
             }
             else {
@@ -5002,7 +4997,7 @@ void ccMenuCtrl::ChatMenu()
             }
             break;
         case 2:
-            if ((&ccPartyManager)->GetNum() < 3) {
+            if (ccPartyManager.GetNum() < 3) {
                 ml->my = 1;
             }
             else {
@@ -10048,7 +10043,7 @@ void ccMenuCtrl::EquipmentMenuDisp()
     il = saveData->GetItemList(equipSpcNum);
     elv = 0;
     ln = ccSpcManager.CheckSpc(equipSpcNum);
-    spc = RegistryCharacter(&ccSpcManager.registry[ln]);
+    spc = ccSpcManager.registry[ln].GetCharPtr();
     b = saveData->GetSpcParam(equipSpcNum);
     switch (b->job) {
     case 0:

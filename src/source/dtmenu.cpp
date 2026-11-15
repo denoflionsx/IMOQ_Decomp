@@ -59,11 +59,6 @@ static inline void SetInstantFunc(ccTscb* t, void (*f)(void*), void* p)
     t->tmngI = p;
 }
 
-static inline int OpenReqNum(ccDtMenu* m)
-{
-    return m->openReqNum;
-}
-
 // Layout: disp type, width, item count, then item pages
 static signed short defOptionMenu[10] = { 7, 9, 7, 2, 3, 4, 5, 10, 11, 6 };
 static signed short defTitleOptionMenu[9] = { 5, 9, 6, 2, 3, 4, 5, 10, 11 };
@@ -487,7 +482,7 @@ void ccThDtMenu(void* data)
     while (1) {
         tscb->Breath(1);
         if (dtMenu->openReqNum >= 0) {
-            dtMenu->OpenMenu(OpenReqNum(dtMenu));
+            dtMenu->OpenMenu(dtMenu->GetOpenReqNum());
         }
 
         ChangeMenu(dtMenu);

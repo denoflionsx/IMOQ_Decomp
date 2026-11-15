@@ -74,6 +74,10 @@ public:
     /* 0x40 */ int next2;
     /* 0x44 */ int next3;
     /* 0x48 */ int itemID;
+    int GetIndex()
+    {
+        return index;
+    }
 }; /* size 0x4c */
 typedef char check_size_ROOMDATA[sizeof(ROOMDATA) == 0x4c ? 1 : -1];
 

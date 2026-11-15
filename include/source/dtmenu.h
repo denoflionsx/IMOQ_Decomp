@@ -97,6 +97,10 @@ public:
     void SaveMenuDisp();
     void VoiceMenuDisp();
     void StrwinMenuDisp();
+    int GetOpenReqNum()
+    {
+        return openReqNum;
+    }
 }; /* size 0x234 */
 typedef char check_size_ccDtMenu[sizeof(ccDtMenu) == 0x234 ? 1 : -1];
 
