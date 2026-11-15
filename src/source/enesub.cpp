@@ -1515,7 +1515,8 @@ void ccEnemyBrPart::move()
             lrad = 1.5707964f * rate;
             lrad -= 0.7853982f;
             ccPiLimit(&lrad);
-            velocity[0] *= cosf(lrad);
+            lrate = cosf(lrad);
+            velocity[0] *= lrate;
         }
 
         velocity[0] += velocity[0] * bparam->param1[0];
@@ -1540,7 +1541,8 @@ void ccEnemyBrPart::move()
     sceVu0AddVector(s->pos, eff->pos, s->t);
     actCnt++;
     if (!wallFlag) {
-        if (ccHitCheckLM2(eff->pos, s->pos, 0x40000000) == -1.0f) {
+        hrw = ccHitCheckLM2(eff->pos, s->pos, 0x40000000);
+        if (hrw == -1.0f) {
             wallFlag = 0;
         }
         else {
@@ -1611,7 +1613,8 @@ void ccEnemyBrPart::explode()
     lrad = 1.5707964f * rate;
     lrad -= 0.7853982f;
     ccPiLimit(&lrad);
-    effSmoke(s->pos, s->spd, eff->scaleX * cosf(lrad), 8, binfo->effType, 0x200, 0x20);
+    lrate = cosf(lrad);
+    effSmoke(s->pos, s->spd, eff->scaleX * lrate, 8, binfo->effType, 0x200, 0x20);
     ccSys->spadAdrs = (upointer)s;
 }
 
