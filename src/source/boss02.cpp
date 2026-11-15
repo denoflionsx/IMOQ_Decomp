@@ -2471,7 +2471,7 @@ ccBoss02Slave::ccBoss02Slave()
     Transparency = 1.0f;
     setP = this;
     n = 10;
-    SetBaseParam(ccGetBossParam(n), &setP->param);
+    SetBaseParam(ccGetBossParam(n), &param);
     OffDraw();
     CMPSTR = "x21";
     ccsc = ccStream::GetCCSAdrs(CMPSTR);
