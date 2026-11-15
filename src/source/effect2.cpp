@@ -4424,7 +4424,7 @@ void ccMagicCircleElement::Draw()
     }
 
     if (m_fadeSpd != 0.0f) {
-        float t = m_transparency;
+        float t = GetTransparency();
 
         t += m_fadeSpd;
         if (m_fadeSpd > 0.0f) {

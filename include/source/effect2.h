@@ -192,6 +192,10 @@ public:
     int AnimateScale();
     int AnimateSpeed();
     int AnimatePos();
+    float GetTransparency() const
+    {
+        return m_transparency;
+    }
 }; /* size 0x130 */
 typedef char check_size_ccAnimateObject[sizeof(ccAnimateObject) == 0x130 ? 1 : -1];
 
