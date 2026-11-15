@@ -347,11 +347,13 @@ void ccThBBSCtrl::DrawWritingMsgPage()
     char strbuff[128];
     char* sentence;
 
-    y = x = copySize = 0; // FAKEMATCH
+    copySize = 0; // FAKEMATCH
     my = 216;
     pmsg = m_WriteMsgPage.msgObj;
     m_MsgPage.m_Anm.Draw();
-    m_WriteMsgPage.kNewMsg.SetDrawPos(100, 100);
+    x = 100;
+    y = 100;
+    m_WriteMsgPage.kNewMsg.SetDrawPos(x, y);
     m_WriteMsgPage.kNewMsg.Disp("\x90\x56\x8B\x4B\x93\xFC\x97\xCD\x89\xE6\x96\xCA", -1, 1.0f, 1.0f);
     frameCnt = m_WriteMsgPage.frameCnt;
     strCnt = m_WriteMsgPage.strCnt;
@@ -605,7 +607,7 @@ void ccThBBSCtrl::DrawMessagePage()
     ccKanji* kanjiTmp;
     int thLine;
 
-    vly = vlx = ty = tx = mx = i = 0; // FAKEMATCH
+    vly = vlx = ty = tx = i = 0; // FAKEMATCH
     m_MsgPage.m_Anm.Draw();
     dateY = 81;
     pth = m_ThreadTbl[m_ThreadPage.index];
@@ -718,7 +720,8 @@ void ccThBBSCtrl::DrawMessagePage()
         dateX = strlen(pmsg->m_msgList->title) * 8 + 126;
         m_maskBbs->SetTexPos(32, pmsg->m_msgList->dateindex << 4, 1);
         m_maskBbs->SetTexelSize(64, 16);
-        m_maskBbs->SetDrawSize(64.0f, 16.0f);
+        mx = 64.0f;
+        m_maskBbs->SetDrawSize(mx, 16.0f);
         m_maskBbs->SetDrawPos(dateX, dateY);
         m_maskBbs->MakePacket(0, 1);
     }
