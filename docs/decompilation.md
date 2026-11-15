@@ -1662,6 +1662,21 @@ records merged (`r2`) where ours keeps a register usually took its value from an
 function's return: `ccSpadAlloc` for scratchpad structures, `ccLayer::GetActive()`,
 `ccChar::GetCondition()` and `GetCmndLink()`, `ccTscb::GetLink()` for the thread list.
 
+Locals that inline assembly reads are recorded in `r2` when they are operands of a
+GCC-style `__asm__` statement; an MWCC `asm {}` block that names them gives them registers,
+with the same code. Retail used the statement, written as `ccMorpher::Modify` writes it
+(one string, `;` separators, `$` registers): `_ccCheckBoundingBoxEx`, and
+`ccCoord::_SetLWMatrix`, which passes `this` as an operand its template never names.
+`(int)` casts on a parameter at every compare stand for a signed local copy of it:
+`ccModelDmaTag_Set*` count `num = vertexNum` down and clamp each block into `n`, so `num`
+merges with the parameter (`r2`) and the forwarded clamp leaves no record.
+
+Type records compare local classes by member name too (`ccSetColor`'s scratch `S` holds
+`ivec` and `fvec`). MSL saw newlib 1.8's `_reent`, with a 32-bit `_rand_next` first and
+0x2EC bytes, so its directory compiles with `-DNEWLIB_1_8`. A type that only our unit
+records came from a static helper's out-of-line copy where retail's helper was `inline`
+(`ccAnmCtrlRotLiner_Init`).
+
 A `static inline` helper that several units repeat is a class member written out per
 unit: `SetScale(sprite, x, y)` is `sprite->SetDrawSize(x, y)`. Call the member and delete
 the helper wherever the object is unchanged. A value-first helper (`SetForbid(1, menu)`)
