@@ -836,17 +836,16 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             }
             case 2: {
-                int i;
                 int cnt;
 
                 ccSeOn(0x61);
-                for (i = 0; i < 7; i++) {
+                for (cnt = 0; cnt < 7; cnt++) {
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
 
                 OpenInfoMsg(showMapInfo, 0, 0);
-                for (i = 0; i < 7; i++) {
+                for (cnt = 0; cnt < 7; cnt++) {
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
@@ -1007,16 +1006,14 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
             case 0x3C:
             case 0x3D:
             case 0x45: {
-                int i;
-
                 OpenInfoMsg(ccKanjiStrSeparate(installWarnStr, 0), ccKanjiStrSeparate(installWarnStr, 1), ccKanjiStrSeparate(installWarnStr, 2));
-                for (i = 0; i < 8; i++) {
+                for (int i = 0; i < 8; i++) {
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
 
                 ccSeOnNote(0xC4, 0x34);
-                for (i = 0; i < 8; i++) {
+                for (int i = 0; i < 8; i++) {
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
