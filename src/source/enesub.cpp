@@ -1899,6 +1899,7 @@ ccEnemyWeapon::~ccEnemyWeapon()
 
 void ccEnemyWeapon::init(int stype)
 {
+    ccEnemyCell* lc;
     int i;
 
     attr = stype;
@@ -1906,7 +1907,8 @@ void ccEnemyWeapon::init(int stype)
     flashType = 0;
     flashLife = 0;
     for (i = 0; i < cellNum; i++) {
-        initCell(&cell[i]);
+        lc = &cell[i];
+        initCell(lc);
     }
 
     cellActive = 0;
