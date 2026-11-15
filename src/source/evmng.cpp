@@ -8075,14 +8075,14 @@ void ccRegisterEventMng(int flag)
         ccEvEntryMc* ent = EventEntryMc(eventMng, i);
 
         if (ent->type != -1) {
-            if (ent->type == 0) {
-                int lid = ent->code;
+            int lid;
 
+            if (ent->type == 0) {
+                lid = ent->code;
                 ccRegisterEnemyOne(lid);
             }
             else if (ent->type == 1) {
-                int lid = ent->code;
-
+                lid = ent->code;
                 ccRegisterGimmick(lid);
             }
         }

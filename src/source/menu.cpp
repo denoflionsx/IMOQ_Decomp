@@ -10459,7 +10459,6 @@ void ccMenuCtrl::EquipStatusMenu()
     ccEquipmentParam* e;
     ccSkillParam* spm;
     int y;
-    ccBattleEffect* con;
 
     ml = &menuList[menu];
     i = 0;
@@ -10634,6 +10633,9 @@ void ccMenuCtrl::EquipStatusMenu()
                     }
                 }
                 else if (ml->sy < 6) {
+                    ccEquipmentParam* e;
+                    ccBattleEffect* con;
+
                     // Effects are packed: count active ones up to the cursor
                     y = ml->sy - 3 + (ml->sx - 1) * 3;
                     i = 0;
