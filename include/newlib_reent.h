@@ -103,12 +103,18 @@ struct _reent {
     /* 0x54 */ char* _cvtbuf;
     /* 0x58 */ union {
         struct {
+#ifdef NEWLIB_1_8
+            unsigned int _rand_next;
+#else
             unsigned int _unused_rand;
+#endif
             char* _strtok_last;
             char _asctime_buf[26];
             struct tm _localtime_buf;
             int _gamma_signgam;
+#ifndef NEWLIB_1_8
             /* 0x50 */ unsigned long long _rand_next;
+#endif
         } _reent;
         struct {
             unsigned char* _nextf[_N_LISTS];
@@ -120,7 +126,7 @@ struct _reent {
     /* 0x1D4 */ void (**_sig_func)(int);
     /* 0x1D8 */ struct _glue __sglue;
     /* 0x1E4 */ struct __sFILE __sf[3];
-}; /* size 0x2F0 */
+}; /* size 0x2F0, 0x2EC in newlib 1.8 */
 
 // The standard streams point into the structure itself; rand's seed starts at 1.
 #define _REENT_INIT(var) \
