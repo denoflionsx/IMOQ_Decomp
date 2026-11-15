@@ -385,6 +385,7 @@ void ccBossKyvia04::Action()
 {
     float dmyX;
     int Note;
+    int HPcount;
 
     dmyX = 0.0f;
     switch (actNum) {
@@ -582,7 +583,8 @@ void ccBossKyvia04::Action()
                 actCount = 0;
             }
             else {
-                SlaveCore->HP += 20;
+                HPcount = SlaveCore->HP + 20;
+                SlaveCore->HP = HPcount;
             }
 
             HP = SlaveCore->HP;
