@@ -955,13 +955,11 @@ void ccBoss01::OnThinkWander()
 void ccBoss01::OnThinkDash()
 {
     float tpP[4];
-    float t;
 
     SpdUp(50.0f, 50.0f);
     switch (actProccess) {
     case 0:
-        t = transparency;
-        m_animate.SetFade(t, 0.5f, 15.0f);
+        m_animate.SetFade(GetTransparency(), 0.5f, 15.0f);
         EraseCmndTarget();
         if (ccMenu) {
             ccMenu->cursolOff = 1;

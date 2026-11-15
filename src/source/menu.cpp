@@ -12056,7 +12056,6 @@ void ccMenuCtrl::ScreenMenuDisp()
 {
     ccMenuList* ml = &menuList[menu];
     int a;
-    char* str;
     float x;
     float y;
 
@@ -12070,12 +12069,10 @@ void ccMenuCtrl::ScreenMenuDisp()
     font->ctrl |= 0x10;
     font->SetAlpha(alpha);
     font->SetPos(216.0f, 204.0f);
-    str = "X :";
-    font->MakePacketStr(str, 0);
+    font->MakePacketStr((char*)"X :", 0);
     font->MakeSignedNum(3, ml->sx / 3 - 16);
     font->SetPos(216.0f, 224.0f);
-    str = "Y :";
-    font->MakePacketStr(str, 0);
+    font->MakePacketStr((char*)"Y :", 0);
     font->MakeSignedNum(3, ml->sy - 16);
     menuWindowA->SetColor(10);
     a = waitCount;

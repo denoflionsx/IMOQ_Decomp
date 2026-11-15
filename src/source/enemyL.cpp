@@ -1403,6 +1403,16 @@ void ccEnemyL::moveELG()
     }
 }
 
+static inline void DrawScaledELG(ccEnemyL* e)
+{
+    sceVu0FVECTOR drawPos;
+
+    sceVu0CopyVector(drawPos, e->pos);
+    drawPos[2] += e->scaleOfs;
+    e->anm->SetMatrix_PosRotZYXScale(drawPos, e->dirc, e->scale);
+    e->Draw();
+}
+
 void ccEnemyL::dispELG()
 {
     if (plDist > 7000.0f) {
@@ -1417,15 +1427,9 @@ void ccEnemyL::dispELG()
         Draw();
         break;
     case 1:
-    case 2: {
-        sceVu0FVECTOR drawPos;
-
-        sceVu0CopyVector(drawPos, pos);
-        drawPos[2] += scaleOfs;
-        anm->SetMatrix_PosRotZYXScale(drawPos, dirc, scale);
-        Draw();
+    case 2:
+        DrawScaledELG(this);
         break;
-    }
     case 3:
         anm->SetMatrix_PosRotZYX(pos, dirc);
         Draw();

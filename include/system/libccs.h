@@ -160,6 +160,8 @@ public:
     ~ccStreamDrawLayerList();
     void Draw();
     void SetTransparency(float t);
+    void OffFlip();
+    void OnFlip();
 }; /* size 0x4 */
 
 class ccStreamShadow : public ccShadowPacket {
@@ -269,6 +271,8 @@ public:
     void DelLightChunk(void* chunk);
     void GetChunkAdrs(const char* name, ccChunkSearchResult* result);
     void PlaySceneMain(ccTscb* tscb, void* func, unsigned int flag);
+    void NoteProcess();
+    void DrawScene();
     void ResetScene();
     void CompleteIndexChunkAdrs();
     void CompleteChunkAdrs();

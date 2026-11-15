@@ -611,6 +611,11 @@ found:
     return i;
 }
 
+static inline unsigned int CopyU32(ccStreamReader* readPtr, unsigned char*& dataPtr)
+{
+    return *((unsigned int*&)dataPtr)++ = readPtr->ReadU32();
+}
+
 // Flag word: each clear bit means a value follows
 static void ConvALCNum_Obj(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
 {
@@ -618,7 +623,7 @@ static void ConvALCNum_Obj(ccStreamReader* readPtr, unsigned char*& dataPtr, ccA
     unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32());
 
     *((unsigned int*&)dataPtr)++ = alc;
-    *((unsigned int*&)dataPtr)++ = flag = readPtr->ReadU32();
+    flag = CopyU32(readPtr, dataPtr);
     if (!(flag & 0x2)) {
         *((float*&)dataPtr)++ = readPtr->ReadFloat();
     }
@@ -671,7 +676,7 @@ static void ConvALCNum_Camera(ccStreamReader* readPtr, unsigned char*& dataPtr, 
     unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32());
 
     *((unsigned int*&)dataPtr)++ = alc;
-    *((unsigned int*&)dataPtr)++ = flag = readPtr->ReadU32();
+    flag = CopyU32(readPtr, dataPtr);
     if (!(flag & 0x2)) {
         *((float*&)dataPtr)++ = readPtr->ReadFloat();
     }
@@ -715,9 +720,9 @@ static void ConvALCNum_ModelVertex(ccStreamReader* readPtr, unsigned char*& data
     unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32());
 
     *((unsigned int*&)dataPtr)++ = alc;
-    *((unsigned int*&)dataPtr)++ = n = readPtr->ReadU32();
+    n = CopyU32(readPtr, dataPtr);
     for (i = 0; i < n; i++) {
-        *((unsigned int*&)dataPtr)++ = m = readPtr->ReadU32();
+        m = CopyU32(readPtr, dataPtr);
         for (j = 0; j < m; j++) {
             *((unsigned short*&)dataPtr)++ = readPtr->ReadU16();
             *((unsigned short*&)dataPtr)++ = readPtr->ReadU16();
@@ -755,11 +760,6 @@ static void ConvALCNum_FsetMatCtrl(ccStreamReader* readPtr, unsigned char*& data
 
         delete ctrl;
     }
-}
-
-static inline unsigned int CopyU32(ccStreamReader* readPtr, unsigned char*& dataPtr)
-{
-    return *((unsigned int*&)dataPtr)++ = readPtr->ReadU32();
 }
 
 // Header is tag, padding, size word; returns the tag
@@ -800,9 +800,9 @@ static inline void ConvALCNum_ModelNormal(ccStreamReader* readPtr, unsigned char
     unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32());
 
     *((unsigned int*&)dataPtr)++ = alc;
-    *((unsigned int*&)dataPtr)++ = n = readPtr->ReadU32();
+    n = CopyU32(readPtr, dataPtr);
     for (i = 0; i < n; i++) {
-        *((unsigned int*&)dataPtr)++ = m = readPtr->ReadU32();
+        m = CopyU32(readPtr, dataPtr);
         for (j = 0; j < m; j++) {
             *((unsigned int*&)dataPtr)++ = readPtr->ReadU32();
         }
@@ -815,7 +815,7 @@ static inline void ConvALCNum_DistantLight(ccStreamReader* readPtr, unsigned cha
     *((unsigned int*&)dataPtr)++ = GetObjectALCNum(tbl, num, readPtr->ReadU32());
     unsigned int flag;
 
-    *((unsigned int*&)dataPtr)++ = flag = readPtr->ReadU32();
+    flag = CopyU32(readPtr, dataPtr);
     *((float*&)dataPtr)++ = readPtr->ReadFloat();
     *((float*&)dataPtr)++ = readPtr->ReadFloat();
     *((float*&)dataPtr)++ = readPtr->ReadFloat();
@@ -967,7 +967,7 @@ static inline void ConvALCNum_Material(ccStreamReader* readPtr, unsigned char*& 
     *((unsigned int*&)dataPtr)++ = GetObjectALCNum(tbl, num, readPtr->ReadU32());
     unsigned int flag;
 
-    *((unsigned int*&)dataPtr)++ = flag = readPtr->ReadU32();
+    flag = CopyU32(readPtr, dataPtr);
     if (!(flag & 1)) {
         *((float*&)dataPtr)++ = readPtr->ReadFloat();
     }
@@ -1884,6 +1884,61 @@ ccTscb* ccStream::PlayScene(unsigned int pri, void* func, unsigned int flag)
 // Unused; retail's link dropped them
 static int xx;
 int drawScene;
+inline void ccStreamDrawLayerList::OffFlip()
+{
+    ccLayer* l;
+    ccStreamDrawLayer* dl;
+
+    for (dl = root; dl; dl = dl->next) {
+        l = dl->layer;
+        if (++l->flipFlag > 126) {
+            l->flipFlag = 126;
+        }
+    }
+}
+
+inline void ccStreamDrawLayerList::OnFlip()
+{
+    ccLayer* l;
+    ccStreamDrawLayer* dl;
+
+    for (dl = root; dl; dl = dl->next) {
+        l = dl->layer;
+        if (--l->flipFlag < 0) {
+            l->flipFlag = 0;
+        }
+    }
+}
+
+inline void ccStream::NoteProcess()
+{
+    if (funcNoteProcess) {
+        for (ccAnmNote* note = noteRoot; note; note = note->next) {
+            funcNoteProcess(note);
+        }
+    }
+}
+
+inline void ccStream::DrawScene()
+{
+    ccLayer* layer;
+    ccDrawEnv* env;
+
+    env = ccDrawEnv::active;
+    layer = ccLayer::active;
+    ccDrawEnv::active = drawEnv;
+    ccLayer::active = defaultLayer;
+    cptr->SetMatrix_PosRotXYZDebug(camPos, camRot, debugCam.mat);
+    defaultLayer->view->SetView(*cptr, 0);
+    sceVu0CopyVector(drawEnv->lightColor[3], ambient);
+    if (drawLayerList) {
+        drawLayerList->Draw();
+    }
+
+    ccLayer::active = layer;
+    ccDrawEnv::active = env;
+}
+
 // flag bits: 0 loop, 1 print status, 2 hold last frame
 void ccStream::PlaySceneMain(ccTscb* tscb, void* func, unsigned int flag)
 {
@@ -1894,25 +1949,10 @@ void ccStream::PlaySceneMain(ccTscb* tscb, void* func, unsigned int flag)
     do {
     top:
         if (!(state & 0x10)) {
-            ccStreamDrawLayer* dl;
-
             // Hide layers while the frame decodes
-            for (dl = drawLayerList->root; dl; dl = dl->next) {
-                ccLayer* l = dl->layer;
-
-                if (++l->flipFlag > 126) {
-                    l->flipFlag = 126;
-                }
-            }
-
+            drawLayerList->OffFlip();
             DecodeFrameSection();
-            for (ccStreamDrawLayer* dl2 = drawLayerList->root; dl2; dl2 = dl2->next) {
-                ccLayer* l = dl2->layer;
-
-                if (--l->flipFlag < 0) {
-                    l->flipFlag = 0;
-                }
-            }
+            drawLayerList->OnFlip();
         }
 
         tscb->Breath(1);
@@ -1925,29 +1965,8 @@ void ccStream::PlaySceneMain(ccTscb* tscb, void* func, unsigned int flag)
             ((void (*)(ccStream*))func)(this);
         }
 
-        if (funcNoteProcess) {
-            for (ccAnmNote* note = noteRoot; note; note = note->next) {
-                funcNoteProcess(note);
-            }
-        }
-
-        {
-            ccDrawEnv* env = ccDrawEnv::active;
-            ccLayer* layer = ccLayer::active;
-
-            ccDrawEnv::active = drawEnv;
-            ccLayer::active = defaultLayer;
-            cptr->SetMatrix_PosRotXYZDebug(camPos, camRot, debugCam.mat);
-            defaultLayer->view->SetView(*cptr, 0);
-            sceVu0CopyVector(drawEnv->lightColor[3], ambient);
-            if (drawLayerList) {
-                drawLayerList->Draw();
-            }
-
-            ccLayer::active = layer;
-            ccDrawEnv::active = env;
-        }
-
+        NoteProcess();
+        DrawScene();
         if (flag & 2) {
             PrtDebugStatus(0, 26);
         }

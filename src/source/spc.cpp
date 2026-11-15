@@ -1820,28 +1820,27 @@ void ccSpcSetOperation()
     }
 }
 
-void ccSpcMessageOpenTrapBox()
+static inline int PlayerMsgID()
 {
+    int id;
     ccSpcChar* pc = (ccSpcChar*)plw.pw;
-    int id = -1;
 
+    id = -1;
     if (pc->ai) {
         id = pc->ai->sysMsg.id;
     }
 
-    ccAISysMsgSend(0x1000F, -1, id, 0xFFFF, 0, 30);
+    return id;
+}
+
+void ccSpcMessageOpenTrapBox()
+{
+    ccAISysMsgSend(0x1000F, -1, PlayerMsgID(), 0xFFFF, 0, 30);
 }
 
 void ccSpcMessageOpenTreasureBox()
 {
-    ccSpcChar* pc = (ccSpcChar*)plw.pw;
-    int id = -1;
-
-    if (pc->ai) {
-        id = pc->ai->sysMsg.id;
-    }
-
-    ccAISysMsgSend(0x10010, -1, id, 0xFFFF, 0, 30);
+    ccAISysMsgSend(0x10010, -1, PlayerMsgID(), 0xFFFF, 0, 30);
 }
 
 void ccSpcMessagePresentOtherFellow(ccChar* target)
