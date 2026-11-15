@@ -2160,11 +2160,14 @@ void ccTreeUpheavalMngrElement::Main()
 void ccTreeUpheavalMngrElement::_Level3()
 {
     int count = m_count++;
+    int s;
 
     if (count == 0x23 || count == 0x25 || count == 0x27 || count == 0x29) {
         ccEffectElement* elm;
 
-        elm = _EntryLevel4((count - 0x23) / 2 + 1);
+        s = (count - 0x23) / 2 + 1;
+
+        elm = _EntryLevel4(s);
         if (elm) {
             elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 3.0f;
         }
@@ -2172,7 +2175,9 @@ void ccTreeUpheavalMngrElement::_Level3()
     else if (count == 0x37 || count == 0x39 || count == 0x3B || count == 0x3D) {
         ccEffectElement* elm;
 
-        elm = _EntryLevel4((count - 0x37) / 2 + 5);
+        s = (count - 0x37) / 2 + 5;
+
+        elm = _EntryLevel4(s);
         if (elm) {
             elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 3.0f;
         }
@@ -2180,7 +2185,9 @@ void ccTreeUpheavalMngrElement::_Level3()
     else if (count == 0x4B || count == 0x4D || count == 0x4F || count == 0x51) {
         ccEffectElement* elm;
 
-        elm = _EntryLevel4((count - 0x4B) / 2 + 9);
+        s = (count - 0x4B) / 2 + 9;
+
+        elm = _EntryLevel4(s);
         if (elm) {
             elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 3.0f;
         }
@@ -2410,11 +2417,14 @@ void ccSoilUpheavalMngrElement::Main()
 void ccSoilUpheavalMngrElement::_Level3()
 {
     int count = m_count++;
+    int s;
 
     if (count == 0x23 || count == 0x25 || count == 0x27 || count == 0x29) {
         ccEffectElement* elm;
 
-        elm = _Entry((count - 0x23) / 2 + 1);
+        s = (count - 0x23) / 2 + 1;
+
+        elm = _Entry(s);
         if (elm) {
             elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 2.0f;
         }
@@ -2422,7 +2432,9 @@ void ccSoilUpheavalMngrElement::_Level3()
     else if (count == 0x37 || count == 0x39 || count == 0x3B || count == 0x3D) {
         ccEffectElement* elm;
 
-        elm = _Entry((count - 0x37) / 2 + 5);
+        s = (count - 0x37) / 2 + 5;
+
+        elm = _Entry(s);
         if (elm) {
             elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 2.0f;
         }
@@ -2430,7 +2442,9 @@ void ccSoilUpheavalMngrElement::_Level3()
     else if (count == 0x4B || count == 0x4D || count == 0x4F || count == 0x51) {
         ccEffectElement* elm;
 
-        elm = _Entry((count - 0x4B) / 2 + 9);
+        s = (count - 0x4B) / 2 + 9;
+
+        elm = _Entry(s);
         if (elm) {
             elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 2.0f;
         }
@@ -5112,6 +5126,7 @@ void ccRingElement::SetModel(int Mode)
 ccRingElement::ccRingElement(float* VP, float* VR, float* VS, int Mode)
 {
     ccClutChunk* tempChunk;
+    ccClutChunk* old;
 
     EnyFlg = 0;
     Flg = 0;
@@ -5125,7 +5140,8 @@ ccRingElement::ccRingElement(float* VP, float* VR, float* VS, int Mode)
     if (CLUTSTR) {
         EffCmp->Duplicate(0x2000);
         tempChunk = (ccClutChunk*)Effccsc->GetChunkAdrsF(CLUTSTR, 0);
-        EffCmp->ChangeClut(tempChunk, (ccClutChunk*)Effccsc->GetChunkAdrsF(CLUT, 0));
+        old = (ccClutChunk*)Effccsc->GetChunkAdrsF(CLUT, 0);
+        EffCmp->ChangeClut(tempChunk, old);
     }
 
     sceVu0CopyVector(Pos, VP);
