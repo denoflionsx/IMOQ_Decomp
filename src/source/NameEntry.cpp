@@ -143,9 +143,10 @@ void NameEntry_Control::MoveCur()
 
 void NameEntry_Control::NormalMoveCur()
 {
-    unsigned char PushFlg;
     unsigned char MenuFlg;
+    unsigned char PushFlg;
 
+    MenuFlg = 0; // FAKEMATCH
     PushFlg = 0;
     if (CurRepeat(0x1000)) {
         m_CurPos.Y--;

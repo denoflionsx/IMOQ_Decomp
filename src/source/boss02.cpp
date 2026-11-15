@@ -852,6 +852,7 @@ void ccBoss02::ActionDecision()
 {
     int CharFlg;
 
+    CharFlg = 0; // FAKEMATCH
     ExSpinBackFlg = 0;
     if (EPITAPH_FLG == 0) {
         if (bparam->PPcount == 0 && 0.2 * bdata->maxPP >= bparam->PP) {
@@ -1238,6 +1239,7 @@ void ccBoss02::Pattern02()
     float dd;
     int SwitchFlg;
 
+    SwitchFlg = 0; // FAKEMATCH
     if (PFlg) {
         pDist = targetDist;
         PFlg = 0;
@@ -2265,6 +2267,7 @@ void ccBoss02::ThunderAttack()
     float Rot2;
     int n;
 
+    Rot2 = 0.0f; // FAKEMATCH
     sceVu0UnitMatrix(Mat);
     ClearVector(Vec[0]);
     ClearVector(Vec[1]);
@@ -2341,6 +2344,7 @@ void ccBoss02::BlazeAttack()
     float Rot2;
     int n;
 
+    Rot2 = 0.0f; // FAKEMATCH
     sceVu0UnitMatrix(Mat);
     ClearVector(Vec[0]);
     ClearVector(Vec[1]);
@@ -2547,6 +2551,7 @@ void ccBoss02Slave::SetStartPosition()
     float ObjRot;
     float Yrot;
 
+    ObjRot = 0.0f; // FAKEMATCH
     cameraGetRot(CamRot, camID);
     Yrot = 3.1415927f + CamRot[2];
     if (!(Yrot <= 3.1415927f)) {

@@ -1191,6 +1191,7 @@ void ccConvergenceElement::Main()
         int allCrash;
         int allClash = 1;
 
+        allCrash = 0; // FAKEMATCH
         switch (m_proccess) {
         case 0: {
             int i;
@@ -1714,6 +1715,7 @@ ccEffectElement* ccDarkUpheavalMngrElement::_Entry(int s)
     int sc;
     short pillarDegTbl[16] = { 0, -0x8000, 0x4000, -0x4000, 0x6000, -0x2000, 0x2000, -0x6000, -0x4000, 0x4000, 0, -0x8000, 0x2000, -0x6000, 0x6000, -0x2000 };
 
+    sc = 0; // FAKEMATCH
     elm = new ccDarkHandElement;
     elm->m_life = 80;
     if (s < 5) {
@@ -3364,6 +3366,7 @@ void ccDarkSummonsElement::Main()
         int count = m_count++;
         float nposP[4];
 
+        deleteNum = 0; // FAKEMATCH
         if (count < 150 && !(count & 0xF)) {
             EntryBall(1);
         }
@@ -6170,6 +6173,7 @@ void effThunderShock(float* pos, int type)
     ccParticleGenerator* gp;
     ccEffectElement* eff;
 
+    ringTex = 0; // FAKEMATCH
     if (type < 0 || type > 2) {
         type = 0;
     }

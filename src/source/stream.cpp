@@ -208,6 +208,9 @@ void ccStreamLoadPlay::ReadThread(ccTscb* tsm)
     char* radrs;
     unsigned int rsize;
 
+    filesize = 0; // FAKEMATCH
+    loopNum = 0; // FAKEMATCH
+    readBuff = 0; // FAKEMATCH
     while (readNum < ccsNum) {
         tsm->mask = tsm->mask & ~4U;
         if (ccsTbl[readNum].flag & 1) {
@@ -300,6 +303,7 @@ void ccStreamLoadPlay::GzipDecodeThread(ccTscb* tsm)
     int rnum;
     int rest;
 
+    rest = 0; // FAKEMATCH
     rnum = 0;
     ungzip.SetBuffer(&reader2, &reader);
     while (rnum < ccsNum) {

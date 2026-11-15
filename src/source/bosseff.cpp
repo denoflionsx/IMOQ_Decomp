@@ -983,9 +983,10 @@ ccBossEffLightningMissile::~ccBossEffLightningMissile()
 
 ccBossEffLightningMissile::ccBossEffLightningMissile(float (*vec)[4], int ModelFlg, int (*func)(float*, int), ccBossCam* Cam)
 {
-    char* ANMSTR;
     char* CMPSTR;
+    char* ANMSTR;
 
+    ANMSTR = 0; // FAKEMATCH
     t = 0.0f;
     EnyFlg = 0;
     Enyint = 0;
@@ -1228,6 +1229,7 @@ ccBossEffBlazeMissile::ccBossEffBlazeMissile(float (*vec)[4], int ModelFlg, int 
 {
     char* CMPSTR;
 
+    CMPSTR = 0; // FAKEMATCH
     t = 0.0f;
     EnyFlg = 0;
     Enyint = 0;
@@ -1457,6 +1459,7 @@ ccBossEffMeteoriteMissile::ccBossEffMeteoriteMissile(float (*POS)[4], float rang
     float rndRange;
     float Xrot;
 
+    CMPSTR = 0; // FAKEMATCH
     t = 0;
     EnyFlg = 0;
     Enyint = 0;
@@ -1571,6 +1574,9 @@ void ccBossEffMeteoriteMissile::Draw()
     int v;
     sceVu0FVECTOR dmy;
 
+    Spoint = 0.0f; // FAKEMATCH
+    Tpoint = 0.0f; // FAKEMATCH
+    killgp3 = 0; // FAKEMATCH
     ClearVector(PosP);
     ClearVector(TPosP);
     ClearVector(tempRot);
@@ -2188,6 +2194,7 @@ void ccBossEffMagicalBall::InitData(float ran, float* Setpos, ccBossBlur* pblur,
     char* ClutStr = "CLT_x007c1";
     int n;
 
+    CmpStr = 0; // FAKEMATCH
     EffCmp = 0;
     EffAnm = 0;
     PlaEff = 0;
@@ -3674,6 +3681,7 @@ void ccBossEffMeteo2::Move()
     float spd[4];
     float pos[4];
 
+    v = 0.0f; // FAKEMATCH
     ccTransPosW2P(posP, m_pos);
     sceVu0AddVector(posP, posP, m_velocity);
     ccTransPosP2W(m_pos, posP);
@@ -7115,6 +7123,7 @@ void ccBossEffPhantom::Draw()
     ccBossCam* cam;
     sceVu0FVECTOR camView;
 
+    vR = 0.0f; // FAKEMATCH
     tbl = m_elements;
     radius = m_radius;
     tblNum = 8;

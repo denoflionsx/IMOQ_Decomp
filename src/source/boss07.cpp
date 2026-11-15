@@ -198,6 +198,7 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
     ccChar* target;
     int id;
 
+    an = 0; // FAKEMATCH
     index = _index;
     pattern = _patTbl[index++];
 

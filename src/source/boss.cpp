@@ -795,6 +795,8 @@ void ccBoss::Draw()
     sceVu0FVECTOR amb;
     sceVu0FVECTOR ambs;
 
+    conCol = 0; // FAKEMATCH
+    limit = 0.0f; // FAKEMATCH
     worldman->SetActiveLayer(5);
     if (condition.dead != 0) {
         if (condition.dead == 4) {

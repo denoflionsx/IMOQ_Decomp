@@ -720,6 +720,8 @@ void MailList_control::PreviewMail(ccMailData* mail)
     ccMailData* damymail;
     int check;
 
+    breakRemit = 0; // FAKEMATCH
+    damymail = 0; // FAKEMATCH
     switch (preMode) {
     case 5:
         SetMailData(mail);
@@ -843,6 +845,10 @@ void MailList_control::SubReplyMail(ccMailData* Mail)
     int breakRemit;
     int Resflg;
 
+    breakRemit = 0; // FAKEMATCH
+    n = 0; // FAKEMATCH
+    point = 0; // FAKEMATCH
+    remitpos = 0; // FAKEMATCH
     Resflg = -1;
     switch (ResubMode) {
     case 8:
@@ -1182,6 +1188,7 @@ void MailList_control::PreviewRes(ccReMailData* mail, int flg)
     int remitpos;
     int breakRemit;
 
+    remitpos = 0; // FAKEMATCH
     breakRemit = 0;
     switch (PreResMode) {
     case 16:

@@ -346,6 +346,9 @@ void ccThBBSCtrl::DrawWritingMsgPage()
     char strbuff[128];
     char* sentence;
 
+    copySize = 0; // FAKEMATCH
+    x = 0; // FAKEMATCH
+    y = 0; // FAKEMATCH
     my = 216;
     pmsg = m_WriteMsgPage.msgObj;
     m_MsgPage.m_Anm.Draw();
@@ -603,6 +606,12 @@ void ccThBBSCtrl::DrawMessagePage()
     ccKanji* kanjiTmp;
     int thLine;
 
+    i = 0; // FAKEMATCH
+    mx = 0; // FAKEMATCH
+    tx = 0; // FAKEMATCH
+    ty = 0; // FAKEMATCH
+    vlx = 0; // FAKEMATCH
+    vly = 0; // FAKEMATCH
     m_MsgPage.m_Anm.Draw();
     dateY = 81;
     pth = m_ThreadTbl[m_ThreadPage.index];

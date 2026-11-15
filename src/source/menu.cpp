@@ -14916,6 +14916,9 @@ void ccMenuCtrl::FountainMenuDisp2()
     int x;
     int y;
 
+    il0 = 0; // FAKEMATCH
+    x = 0; // FAKEMATCH
+    y = 0; // FAKEMATCH
     ml = &menuList[menu];
 #pragma stale_hascall(1)
     menuWindow->SetPos(39.0f, 96.0f);

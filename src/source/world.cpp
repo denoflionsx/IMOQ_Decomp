@@ -3248,6 +3248,8 @@ void WORLD::SetSpecialObj()
     float in1[4];
     ccEntryParam param;
 
+    idx = 0; // FAKEMATCH
+    k = 0; // FAKEMATCH
     worldman->GetDungeonMarkerPoint(in0, in1);
     ccEntryParamClear(&param);
     sceVu0CopyVector(param.pos, in0);
@@ -3735,6 +3737,7 @@ void WORLD::SetLake(FOBJECT_TABLE* tbl)
     int idx;
     FOBJECT_INFO_TABLE* ptr;
 
+    cnt = 0; // FAKEMATCH
     ptr = tbl->p;
     idx = fieldrand(tbl->num);
     ptr += idx;

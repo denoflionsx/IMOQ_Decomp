@@ -4240,6 +4240,7 @@ int ccAI::CheckHealHpSkill()
     int result;
     short* sl;
 
+    j = 0; // FAKEMATCH
     result = 0;
     sl = SkillListOf(saveData, bodyPtr->base->id);
     for (i = 0; i < 20; i++) {

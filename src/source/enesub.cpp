@@ -1352,6 +1352,9 @@ static void mov2rot(float* mov, float* rot, float*)
     float yd;
     float zd;
 
+    xx0 = 0.0f; // FAKEMATCH
+    yy0 = 0.0f; // FAKEMATCH
+    zz0 = 0.0f; // FAKEMATCH
     ZERO_VECTOR(lrot);
     lrot[2] = 1.5707964f;
     sceVu0UnitMatrix(lmat);
@@ -2139,6 +2142,8 @@ void ccEnemyWeapon::makePacketCell(ccPrimVert* lv0, int k)
     ccPrimVert* lv2;
     unsigned int kick;
 
+    kick = 0; // FAKEMATCH
+    lv1 = 0; // FAKEMATCH
     s = (S*)ccSpadAlloc(sizeof(S));
     lv2 = lv0 + 1;
     if (lv0->calcFlag) {
@@ -2347,6 +2352,7 @@ void ccEnemyWeapon::dispCell()
     int c_edge;
     int kick;
 
+    lc = 0; // FAKEMATCH
     if (head != tail) {
         pnum = 0;
         for (i = 0; i < cellNum; i++) {

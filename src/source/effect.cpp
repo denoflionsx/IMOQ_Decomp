@@ -4467,6 +4467,7 @@ ccEffect* effWoodFragment(float* p, float* d, float v, float r, int n, int c)
     int i;
     float x;
 
+    x = 0.0f; // FAKEMATCH
     for (i = 0; i < n; i++) {
         rn = rand() >> 3;
         a[0] = 0.0f;
@@ -4498,6 +4499,7 @@ ccEffect* effEggshellFragment(float* p, float* d, float v, float r, int n, int c
     int i;
     float x;
 
+    x = 0.0f; // FAKEMATCH
     for (i = 0; i < n; i++) {
         rn = rand() >> 3;
         a[0] = 0.0f;
@@ -4529,6 +4531,7 @@ ccEffect* effPotFragment(float* p, float* d, float v, float r, int n, int c)
     int i;
     float x;
 
+    x = 0.0f; // FAKEMATCH
     for (i = 0; i < n; i++) {
         rn = rand() >> 3;
         a[0] = 0.0f;
@@ -4560,6 +4563,7 @@ ccEffect* effBoneFragment(float* p, float* d, float v, float r, int n, int c)
     int i;
     float x;
 
+    x = 0.0f; // FAKEMATCH
     for (i = 0; i < n; i++) {
         rn = rand() >> 3;
         a[0] = 0.0f;
@@ -5156,6 +5160,7 @@ ccEffect* effSummonsShockWave(float* p, int atr, int lvl)
     int p1;
     int p2;
 
+    p1 = 0; // FAKEMATCH
     for (i = 0; i < 3; i++) {
         eff = effc->NewEffect(0x40, 0);
         if (eff) {

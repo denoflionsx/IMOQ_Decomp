@@ -459,6 +459,7 @@ int ccBoss08_c::ExecPatternIndex(int* _patTbl, int _index)
     ccBoss08KillerEye* eye;
     int i;
 
+    an = 0; // FAKEMATCH
     index = _index;
 retry:
     pattern = _patTbl[index++];
@@ -1570,6 +1571,7 @@ void ccBoss08_c::EntryKiller(int n)
     int alivedNum;
     int i;
 
+    alivedNum = 0; // FAKEMATCH
     eye = m_killerEyeTbl;
     for (i = 0; i < 3; i++) {
         if (eye->CheckExit()) {
@@ -2144,6 +2146,7 @@ int ccBoss08KillerEye::ExecPatternIndex(int* _patTbl, int _index)
     int af;
     short an;
 
+    an = 0; // FAKEMATCH
     index = _index;
     pattern = _patTbl[index++];
 

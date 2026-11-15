@@ -796,6 +796,7 @@ void ccPucciguso::DrawPG()
     sceVu0FVECTOR amb;
     sceVu0FVECTOR ambs;
 
+    conCol = 0; // FAKEMATCH
     limit = cloak;
     worldman->SetActiveLayer(5);
     if (affectColorRate) {

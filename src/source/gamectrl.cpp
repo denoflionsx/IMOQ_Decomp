@@ -286,6 +286,7 @@ void ccThGameCtrl(ccTscb* tsm)
                 int i;
                 int fn;
 
+                an = 0; // FAKEMATCH
                 powOld = pow;
                 pow = ccSys->pad[0].powL;
                 if (!cmndTargetFix) {

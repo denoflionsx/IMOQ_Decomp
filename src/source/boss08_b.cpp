@@ -535,6 +535,7 @@ int ccBoss08_b::ExecPatternIndex(int* _patTbl, int _index)
     int af;
     short an;
 
+    an = 0; // FAKEMATCH
     index = _index;
     pattern = _patTbl[index++];
 

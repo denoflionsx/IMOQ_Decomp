@@ -224,6 +224,7 @@ int ccCharHit::CollisionDetection()
     ccCharHit* pp;
     sceVu0FVECTOR tp;
 
+    cnt = 0; // FAKEMATCH
     result = 0;
     sceVu0CopyVector(offset, FloatZeroVector);
     hitResultCharType = 0;

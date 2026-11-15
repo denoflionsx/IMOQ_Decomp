@@ -580,6 +580,8 @@ void Desktop_control::DrawBack()
     int n;
     ccKanji* temp;
 
+    f = 0; // FAKEMATCH
+    temp = 0; // FAKEMATCH
     SetView(Back->cam);
     ScrBack->Draw();
     if (acces->PhantomFlg) {
