@@ -3398,7 +3398,6 @@ void WORLD::SetMagicCircle()
     float pos[16][4];
     float dist;
 
-    h = 0; // FAKEMATCH
     cNum = 0;
     circleNum = 12;
     for (i = 0; i < 16; i++) {
@@ -3421,7 +3420,8 @@ void WORLD::SetMagicCircle()
 
     for (i = 0; i < circleNum; i++) {
         do {
-            w = fieldrand(16);
+            h = 16;
+            w = fieldrand(h);
         } while (circle[w] == 1);
         circle[w] = 1;
     }
