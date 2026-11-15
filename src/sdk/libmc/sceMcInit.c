@@ -448,20 +448,14 @@ int sceMcSync(int mode, int* cmd, int* result)
     }
 
     r = sceSifCheckStatRpc(&mcClientID.rpcd);
-    if (mode != 0) {
-        goto L050;
+    if (mode == 0 && r != 0) {
+        while (sceSifCheckStatRpc(&mcClientID.rpcd) != 0) {
+            mcDelayThread(0x3C);
+        }
+
+        r = 0;
     }
 
-    if (r == 0) {
-        goto L050;
-    }
-
-    while (sceSifCheckStatRpc(&mcClientID.rpcd) != 0) {
-        mcDelayThread(0x3C);
-    }
-
-    r = 0;
-L050:
     r = (r == 0);
     if (cmd != 0) {
         *cmd = mcRunCmdNo;

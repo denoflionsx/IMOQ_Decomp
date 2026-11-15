@@ -441,29 +441,29 @@ void sceMpegResetDefaultPtsGap(sceMpeg* mp)
     p->ptsGap = 0;
 }
 
-void sceMpegSetImageBuff(sceMpeg* arg0, void* arg1)
+void sceMpegSetImageBuff(sceMpeg* mp, void* buff)
 {
-    ((MpegDecoder*)arg0->sys)->imageBuff = (upointer)arg1;
+    ((MpegDecoder*)mp->sys)->imageBuff = (upointer)buff;
 }
 
-int sceMpegDispWidth(sceMpeg* arg0)
+int sceMpegDispWidth(sceMpeg* mp)
 {
-    return ((MpegDecoder*)arg0->sys)->dispWidth;
+    return ((MpegDecoder*)mp->sys)->dispWidth;
 }
 
-int sceMpegDispHeight(sceMpeg* arg0)
+int sceMpegDispHeight(sceMpeg* mp)
 {
-    return ((MpegDecoder*)arg0->sys)->dispHeight;
+    return ((MpegDecoder*)mp->sys)->dispHeight;
 }
 
-int* sceMpegDispCenterOffX(sceMpeg* arg0)
+int* sceMpegDispCenterOffX(sceMpeg* mp)
 {
-    return ((MpegDecoder*)arg0->sys)->centerOffX;
+    return ((MpegDecoder*)mp->sys)->centerOffX;
 }
 
-int* sceMpegDispCenterOffY(sceMpeg* arg0)
+int* sceMpegDispCenterOffY(sceMpeg* mp)
 {
-    return ((MpegDecoder*)arg0->sys)->centerOffX;
+    return ((MpegDecoder*)mp->sys)->centerOffX;
 }
 
 int sceSetBrokenLink(sceMpeg* mp, int pending)

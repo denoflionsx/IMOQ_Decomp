@@ -7569,7 +7569,7 @@ void ccMenuCtrl::TargetMenu()
                     }
                 }
 
-                goto targets_ready;
+                goto targetsReady;
             }
             else if (il->category == 10 && il->id >= 18) {
                 int i;
@@ -7583,7 +7583,7 @@ void ccMenuCtrl::TargetMenu()
                     }
                 }
 
-                goto targets_ready;
+                goto targetsReady;
             }
             else {
                 sid = ipm->skillID;
@@ -7660,7 +7660,7 @@ void ccMenuCtrl::TargetMenu()
                 cmnd = cmnd->cmndSort;
             }
         }
-    targets_ready:
+    targetsReady:
         ml->my = cnum;
         if (ml->my < 8) {
             ml->y = ml->my;
@@ -7790,13 +7790,13 @@ void ccMenuCtrl::TargetMenu()
                 ccChangeCmndTarget(0);
                 drainStatus = 3;
                 BackMenu();
-                goto target_return;
+                goto targetReturn;
             }
             else if (i == saveData->assignPADok) {
                 drainStatus = 3;
             }
             else {
-            target_return:
+            targetReturn:
                 return;
             }
         }

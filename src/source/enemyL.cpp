@@ -1327,7 +1327,7 @@ void ccEnemyL::initELG()
     maxSP = 999;
 }
 
-// FAKEMATCH: the speed locals are not retail locals
+// FAKEMATCH: not retail locals
 void ccEnemyL::moveELG()
 {
     switch (actNum) {
