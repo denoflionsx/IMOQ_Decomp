@@ -123,33 +123,6 @@ public:
     void ThunderDmg();
     unsigned char ThunderSound();
     int EntrySlave(int sn, int on);
-
-    // Follows the disc from behind
-    void DiscCamera()
-    {
-        float offPos[4];
-        float offSet2[4];
-        float offSet[4];
-        float offMat[4][4];
-
-        if (DiscExFlg) {
-            bossCam->SetMode(5, 0.0f, 0, 0);
-            DiscExFlg = 0;
-        }
-
-        sceVu0CopyVector(offPos, DiscPos);
-        ClearVector(offSet);
-        ClearVector(offSet2);
-        sceVu0UnitMatrix(offMat);
-        offSet[1] = 1500.0f;
-        offSet[2] = 500.0f;
-        offSet2[2] = 150.0f;
-        sceVu0RotMatrixZ(offMat, offMat, ccGetDirc(offPos, pos));
-        sceVu0ApplyMatrix(offSet, offMat, offSet);
-        sceVu0AddVector(offSet, offSet, offPos);
-        sceVu0AddVector(offSet2, offSet2, offPos);
-        bossCam->SetFreeCamPosView(offSet, offSet2);
-    }
 }; /* size 0x29730 */
 #ifdef __MWERKS__
 typedef char check_size_ccBossKyvia02[sizeof(ccBossKyvia02) == 0x29730 ? 1 : -1];
@@ -789,13 +762,14 @@ void ccBossKyvia02::SwitchDeadCheck()
 // Core down: disc to the next stage, then a new core
 void ccBossKyvia02::CheckDiscMove()
 {
+    int flg;
     float tempDiscPos[4];
-    unsigned int nowFrame;
 
     coord->GetWorldPos(tempDiscPos);
     sceVu0AddVector(DiscPos, tempDiscPos, pos);
     if (StFlg == 1) {
-        if (!((EVENTAREAB8*)worldman->eventmap)->IsMove()) {
+        flg = ((EVENTAREAB8*)worldman->eventmap)->IsMove();
+        if (!flg) {
             if (WaitDiscCount == 0) {
                 bossBlur->Enable();
                 bossBlur->SetScale(1.05f);
@@ -836,8 +810,33 @@ void ccBossKyvia02::CheckDiscMove()
             }
         }
         else {
-            DiscCamera();
+            float offMat[4][4];
+            float offSet[4];
+            float offSet2[4];
+            float offPos[4];
+            float rotZZ;
+
+            if (DiscExFlg) {
+                bossCam->SetMode(5, 0.0f, 0, 0);
+                DiscExFlg = 0;
+            }
+
+            sceVu0CopyVector(offPos, DiscPos);
+            ClearVector(offSet);
+            ClearVector(offSet2);
+            sceVu0UnitMatrix(offMat);
+            offSet[1] = 1500.0f;
+            offSet[2] = 500.0f;
+            offSet2[2] = 150.0f;
+            rotZZ = ccGetDirc(offPos, pos);
+            sceVu0RotMatrixZ(offMat, offMat, rotZZ);
+            sceVu0ApplyMatrix(offSet, offMat, offSet);
+            sceVu0AddVector(offSet, offSet, offPos);
+            sceVu0AddVector(offSet2, offSet2, offPos);
+            bossCam->SetFreeCamPosView(offSet, offSet2);
             if (actNum == 0) {
+                unsigned int nowFrame;
+
                 nowFrame = anm->frameNow;
                 if (nowFrame == 20 || nowFrame == 60) {
                     ccSeOn3D(0xE8, DiscPos);
@@ -856,9 +855,33 @@ void ccBossKyvia02::CheckDiscMove()
                 bossBlur->SetAbgr(ExARGB);
                 LockPlayer(0);
                 break;
-            case 20:
-                DiscCamera();
+            case 20: {
+                float offMat[4][4];
+                float offSet[4];
+                float offSet2[4];
+                float offPos[4];
+                float rotZZ;
+
+                if (DiscExFlg) {
+                    bossCam->SetMode(5, 0.0f, 0, 0);
+                    DiscExFlg = 0;
+                }
+
+                sceVu0CopyVector(offPos, DiscPos);
+                ClearVector(offSet);
+                ClearVector(offSet2);
+                sceVu0UnitMatrix(offMat);
+                offSet[1] = 1500.0f;
+                offSet[2] = 500.0f;
+                offSet2[2] = 150.0f;
+                rotZZ = ccGetDirc(offPos, pos);
+                sceVu0RotMatrixZ(offMat, offMat, rotZZ);
+                sceVu0ApplyMatrix(offSet, offMat, offSet);
+                sceVu0AddVector(offSet, offSet, offPos);
+                sceVu0AddVector(offSet2, offSet2, offPos);
+                bossCam->SetFreeCamPosView(offSet, offSet2);
                 break;
+            }
             case 40:
                 bossBlur->SetAbgr(0x50808080);
                 break;

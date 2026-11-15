@@ -716,17 +716,19 @@ void ccBossKyvia01::SwitchDeadCheck()
 // Core down: disc to the next stage, then a new core
 void ccBossKyvia01::CheckDiscMove()
 {
+    int flg;
     float tempDiscPos[4];
     float offMat[4][4];
     float offSet[4];
     float offSet2[4];
     float offPos[4];
-    unsigned int nowFrame;
+    float rotZZ;
 
     coord->GetWorldPos(tempDiscPos);
     sceVu0AddVector(DiscPos, tempDiscPos, pos);
     if (StFlg == 1) {
-        if (!((EVENTAREAB8*)worldman->eventmap)->IsMove()) {
+        flg = ((EVENTAREAB8*)worldman->eventmap)->IsMove();
+        if (!flg) {
             if (WaitDiscCount == 0) {
                 bossBlur->Enable();
                 bossBlur->SetScale(1.05f);
@@ -777,12 +779,15 @@ void ccBossKyvia01::CheckDiscMove()
             offSet[1] = 1500.0f;
             offSet[2] = 500.0f;
             offSet2[2] = 150.0f;
-            sceVu0RotMatrixZ(offMat, offMat, ccGetDirc(offPos, pos));
+            rotZZ = ccGetDirc(offPos, pos);
+            sceVu0RotMatrixZ(offMat, offMat, rotZZ);
             sceVu0ApplyMatrix(offSet, offMat, offSet);
             sceVu0AddVector(offSet, offSet, offPos);
             sceVu0AddVector(offSet2, offSet2, offPos);
             bossCam->SetFreeCamPosView(offSet, offSet2);
             if (actNum == 0) {
+                unsigned int nowFrame;
+
                 nowFrame = anm->frameNow;
                 if (nowFrame == 20 || nowFrame == 60) {
                     ccSeOn3D(0xE8, pos);
