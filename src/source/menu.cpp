@@ -11581,20 +11581,19 @@ static void ccThControllerMenu(ccTscb* tscb)
 void ccMenuCtrl::ControllerMenuDisp()
 {
     ccMenuList* ml = &menuList[menu];
+    int sn;
     float x;
     float y;
     int i;
-    char* str;
-    int sn;
 
+    sn = 0; // FAKEMATCH
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
 #pragma stale_hascall(1)
     x = 39.0f;
     y = 56.0f;
     menuWindow->SetPos(x, y);
-    str = ml->element->strT;
-    menuWindow->DispSquare(ml->x, ml->y, str);
+    menuWindow->DispSquare(ml->x, ml->y, TitleOf(ml));
     menuKanji->SetClm(16, 0, 0, 1);
     y += 16.0f;
     for (i = 0; i < ml->y; i++) {

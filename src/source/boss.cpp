@@ -557,6 +557,7 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
     int af;
     short an;
 
+    an = 0; // FAKEMATCH
     _index = index;
     pattern = patTbl[index++];
 
@@ -572,14 +573,10 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
     switch (pattern) {
     case 2: {
         int st;
-        int bAnm;
 
         st = patTbl[index++];
-        if (st == -1) {
-            bAnm = checkPartyAnnihilation();
-            if (!bAnm) {
-                st = 30;
-            }
+        if (st == -1 && checkPartyAnnihilation() == 0) {
+            st = 30;
         }
 
         SetStopTime(st);
@@ -660,31 +657,24 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
     }
     case 12: {
         int id;
+        int bAnm;
+        ccChar* ch;
         ccChar* lastChar;
 
+        bAnm = 0; // FAKEMATCH
         id = patTbl[index++];
         lastChar = 0;
-        {
-            int i;
-            ccChar* ch;
-
-            for (i = 0; i < 3; i++) {
-                ch = ccPartyManager.GetMemberChar(i);
-                if (ccCheckTarget(ch) && !ch->condition.dead) {
-                    lastChar = ch;
-                }
+        for (int i = 0; i < 3; i++) {
+            ch = ccPartyManager.GetMemberChar(i);
+            if (ccCheckTarget(ch) && !ch->condition.dead) {
+                lastChar = ch;
             }
         }
 
-        {
-            int i;
-            ccChar* ch;
-
-            for (i = 0; i < 3; i++) {
-                ch = ccPartyManager.GetMemberChar(i);
-                if (ch != lastChar && ccCheckTarget(ch) && !ch->condition.dead) {
-                    ccItemSkillRequest(this, ch, id, 0);
-                }
+        for (int i = 0; i < 3; i++) {
+            ch = ccPartyManager.GetMemberChar(i);
+            if (ch != lastChar && ccCheckTarget(ch) && !ch->condition.dead) {
+                ccItemSkillRequest(this, ch, id, 0);
             }
         }
 

@@ -146,7 +146,7 @@ void NameEntry_Control::NormalMoveCur()
     unsigned char MenuFlg;
     unsigned char PushFlg;
 
-    MenuFlg = 0; // FAKEMATCH
+    MenuFlg = 0;
     PushFlg = 0;
     if (CurRepeat(0x1000)) {
         m_CurPos.Y--;
@@ -899,15 +899,18 @@ void NameEntry_Control::KanjiDraw()
     pointX = 0;
     pointY = 0;
     NameFlg = 0;
+    MenuFlg = 0;
     EntEndFlg = 0;
     MsgFlg = 0;
     AffName = 0;
-    DmyMain = m_MainAct;
-    switch (DmyMain) {
+    switch (m_MainAct) {
     case 12:
     case 14:
     case 16:
         DmyMain = m_TempMainAct;
+        break;
+    default:
+        DmyMain = m_MainAct;
         break;
     }
 
