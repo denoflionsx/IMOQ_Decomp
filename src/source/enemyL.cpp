@@ -1327,35 +1327,26 @@ void ccEnemyL::initELG()
     maxSP = 999;
 }
 
-// FAKEMATCH: not retail locals
 void ccEnemyL::moveELG()
 {
     switch (actNum) {
     case 0:
         if (targetFlag) {
-            float stopSpeed = 0.0f;
-            float turnRate = 0.02f;
-            float deceleration = 0.3f;
-
-            actFollow(targetDirc, turnRate, stopSpeed, deceleration, stopSpeed);
+            actFollow(targetDirc, 0.02f, 0.0f, 0.3f, 0.0f);
         }
         else {
-            float deceleration = 0.3f;
-
-            ccSetDist(&speed, 0.0f, deceleration);
+#pragma stale_hascall(0, 1)
+            ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
-    case 2: {
+    case 2:
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 0.7853982f);
         }
 
-        float targetSpeed = 0.5f * maxSpd;
-        float reduction = 1.0f;
-
-        actFollow(targetDirc, 0.01f, targetSpeed, 0.06f, reduction);
+#pragma stale_hascall(0, 1, 0, 1)
+        actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
-    }
     case 3:
         if (targetFlag) {
             actFollow(targetDirc, 0.02f, maxSpd, 0.02f, 1.5f);
@@ -1364,36 +1355,23 @@ void ccEnemyL::moveELG()
     case 1:
         actEscape(1, 0.3f);
         break;
-    case 4: {
-        float turnRate = 0.02f;
-        float reduction = 0.0f;
-        float targetSpeed = 0.5f * maxSpd;
-
-        actFollow(baseDirc, turnRate, targetSpeed, 0.06f, reduction);
+    case 4:
+#pragma stale_hascall(1, 0, 0, 1)
+        actFollow(baseDirc, 0.02f, 0.5f * maxSpd, 0.06f, 0.0f);
         break;
-    }
     case 5:
         if (targetFlag) {
-            float stopSpeed = 0.0f;
-            float deceleration = 0.3f;
-            float turnRate = 0.02f;
-
-            actFollow(targetDirc, turnRate, stopSpeed, deceleration, stopSpeed);
+#pragma stale_hascall(0, 0, 1)
+            actFollow(targetDirc, 0.02f, 0.0f, 0.3f, 0.0f);
         }
         else {
-            float deceleration = 0.3f;
-
-            ccSetDist(&speed, 0.0f, deceleration);
+#pragma stale_hascall(0, 1)
+            ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
-    case 6: {
-        float stopSpeed = 0.0f;
-        float turnRate = 0.04f;
-        float deceleration = 0.3f;
-
-        actFollow(targetDirc, turnRate, stopSpeed, deceleration, stopSpeed);
+    case 6:
+        actFollow(targetDirc, 0.04f, 0.0f, 0.3f, 0.0f);
         break;
-    }
     case 7:
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
