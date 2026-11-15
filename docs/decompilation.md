@@ -1579,6 +1579,17 @@ that is only declared. When retail's record also references a global ours does n
 assigns the same names gives the rest (`boss03`'s HP prologue in `ccBoss07::Affect`).
 Such statements are kept under an `// Unused` comment.
 
+Compare the whole retail and compiled local lists, not just the differing entries. The
+list is reverse creation order, so it fixes each block's declaration order; a location
+that stays with its list position while the names trade places means the source named
+the roles the other way round (`count`/`cnt` in `ccBoss04::OnThinkExecPrediction`,
+`thunder`/`tbl` in `ccThunderSummonsElement::Main`). Two retail records of one name in
+one block are loop-scoped `for (int i ...)` declarations. A float local retail records
+at the frame size where ours holds a register was read in place by some uses: the spline
+tangents read `localVal[i]` while the coefficients use `r0`, and `ccSetFogBlendColor`
+tests `fogNear`/`fogFar` on the draw environment. A sibling overload that matches is
+usually the spelling to copy (`ccSpadAlloc`, `GetBaseParam()`).
+
 A hole in a recorded layout is alignment, not a member: `ccChunkName` (`char[30]`,
 aligned 8) puts `ccEntry::clut` at 0x20, `ccEntry` at 0x28 in the gimmick and NPC tables,
 and `ccBltGrpChunk` at size 0x38. A placeholder member for such a hole gets a record that
