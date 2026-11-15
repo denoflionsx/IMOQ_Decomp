@@ -2940,7 +2940,7 @@ float ccBoss03LaserShock::Draw()
         eff->UpdateLWMatrix();
         eff->eff.Draw(eff->lwMatrix[3], 0);
         if (m_actCount++ == 5 && m_index % 3 == 0) {
-            float scale = 45.0f;
+            float scale = 45.0f; // FAKEMATCH: not a retail local
 
             ZERO_VECTOR(rot);
             ZERO_VECTOR(spd);

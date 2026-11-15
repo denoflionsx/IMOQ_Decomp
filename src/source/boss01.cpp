@@ -925,7 +925,7 @@ void ccBoss01::OnThinkWander()
 
     switch (actProccess) {
     case 0:
-        float pi = 3.1415927f;
+        float pi = 3.1415927f; // FAKEMATCH: not a retail local
 
         moveDirc = pi + targetDirc;
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead != 0) {
