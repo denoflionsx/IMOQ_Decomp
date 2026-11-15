@@ -1231,7 +1231,6 @@ ccBossEffBlazeMissile::ccBossEffBlazeMissile(float (*vec)[4], int ModelFlg, int 
 {
     char* CMPSTR;
 
-    CMPSTR = 0; // FAKEMATCH
     t = 0.0f;
     EnyFlg = 0;
     Enyint = 0;
@@ -1249,7 +1248,8 @@ ccBossEffBlazeMissile::ccBossEffBlazeMissile(float (*vec)[4], int ModelFlg, int 
     sceVu0CopyVector(Vec3, vec[2]);
     sceVu0CopyVector(Vec4, vec[3]);
     bossCam = Cam;
-    Effccsc = ccStream::GetCCSAdrs("particle");
+    CMPSTR = "particle";
+    Effccsc = ccStream::GetCCSAdrs(CMPSTR);
     EffAnm = new ccAnm;
     EffAnm->SetAnm(Effccsc, "ANM_x300", 0);
     m_bEnabled = 1;
@@ -1461,7 +1461,6 @@ ccBossEffMeteoriteMissile::ccBossEffMeteoriteMissile(float (*POS)[4], float rang
     float rndRange;
     float Xrot;
 
-    CMPSTR = 0; // FAKEMATCH
     t = 0;
     EnyFlg = 0;
     Enyint = 0;
@@ -1517,7 +1516,8 @@ ccBossEffMeteoriteMissile::ccBossEffMeteoriteMissile(float (*POS)[4], float rang
         Time[no] = 0.0f;
     }
 
-    Effccsc = ccStream::GetCCSAdrs("particle");
+    CMPSTR = "particle";
+    Effccsc = ccStream::GetCCSAdrs(CMPSTR);
     EffAnm = new ccAnm[INnum];
     for (no = 0; no < INnum; no++) {
         EffAnm[no].SetAnm(Effccsc, "ANM_x300", 0);
