@@ -1704,7 +1704,8 @@ two pointers in their own registers.
 
 ## Shiftability
 
-The images match at retail addresses; the complete program is not yet shiftable.
+The images match at retail addresses and relink consistently when shifted; behaviour
+after a shift is untested on hardware.
 The retail ELF keeps MWLD's relocation records for all five images (`.relmain`,
 `.relgcmn.prg`, and so on). They say which words and instruction fields are
 addresses, and of which symbol; MWLD omits only the references to symbols that
@@ -1723,9 +1724,12 @@ small data for overlay units would hold overlay addresses as numbers.
 word that retail does not relocate takes `MIPS_NONE` instead: short strings,
 colors, and TLB entries can read as addresses.
 
-On head `b00b72cb`, padding main or GCMN by 0x100 and relinking moves every one of the
-125,833 retail relocation sites with its target, and MWLD receives no fixed address
-inside the images (21 constants and VU addresses remain).
+Padding main by 0x100 ahead of `system/main.cpp` and relinking moves every one of
+retail's 113,230 EE relocation sites with its target in all five images: words, jumps,
+GP-relative offsets and HI16/LO16 pairs (each low half paired with the `lui` that
+writes its base register, not by record order). The ten VU microcode branch records
+stay put, as they should. MWLD receives no fixed address inside the images; the 21 VU
+entry points are the remaining constants.
 
 Remaining work:
 
