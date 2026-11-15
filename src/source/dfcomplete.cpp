@@ -58,7 +58,8 @@ int ccDfComp::Main()
             m_n1 = (m_n0 - 5) * 96 / 10;
         }
 
-        xo = xs = 0.0f;
+        xs = 0.0f;
+        xo = 0.0f;
         if (m_n0 > EndCou) {
             xs = 0.5f;
             for (i = 0; i < m_n0 - EndCou; i++) {
