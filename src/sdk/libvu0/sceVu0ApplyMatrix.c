@@ -19,7 +19,14 @@
 #define VU_Q "$Q"
 #endif
 
-static float S5432[4] __attribute__((aligned(16))) = {
+// Only inline assembly reaches these; a current GCC would drop them
+#if __GNUC__ < 3
+#define ASM_USED
+#else
+#define ASM_USED __attribute__((used))
+#endif
+
+static float S5432[4] ASM_USED __attribute__((aligned(16))) = {
     0.0000026018869903055019676685333251953125f,
     -0.000198074136278592050075531005859375f,
     0.00833302550017833709716796875f,
@@ -329,7 +336,7 @@ void sceVu0UnitMatrix(float m[4][4])
 }
 
 // In: VF6.x angle, $7 cosine sign. Out: VF4.xy sine/cosine; clears VF5
-static void _sceVu0ecossin(void)
+static void ASM_USED _sceVu0ecossin(void)
 {
     __asm__ volatile(
         "la $8,S5432\n\t"

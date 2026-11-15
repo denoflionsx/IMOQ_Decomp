@@ -206,9 +206,13 @@ python configure.py --modern
 ninja modern
 ```
 
-Each linked C and C++ unit compiles to `build/modern/<source>.o` for the R5900; see `MODERN_FLAGS` and
-`MODERN_COMPILERS` in `configure.py`. The matching build is unchanged, and nothing links these objects yet.
-They use retail's ABI, the EABI with 64-bit registers, so arguments travel in retail's registers.
+Each linked C and C++ unit compiles to `build/modern/<source>.o` for the R5900, and the assembly and data
+units go through the current assembler; see `MODERN_FLAGS` and `MODERN_COMPILERS` in `configure.py`. The objects
+use retail's ABI, the EABI with 64-bit registers, so arguments travel in retail's registers. GNU ld links them
+into `build/modern/IMOQ.elf` with `build/modern/link.ld`: main at retail's address and the four overlays in an
+`OVERLAY` after it, each behind the header `mwLoadOverlay` reads. `src/modern/runtime.c` gives GCC's double
+helpers over the game's own libgcc (`dpadd`, `dpcmp`, ...) and stubs the C++ runtime: static destructors never
+run and a throw halts. The ELF is untested on hardware. The matching build is unchanged.
 
 `include/types.h` names the types whose retail meaning a current compiler does not share and selects each by
 compiler: `slong`/`ulong` for the EE's 64-bit `long`, `spointer`/`upointer` for an integer that holds an
@@ -218,7 +222,8 @@ of an `L` suffix (`(slong)1 << n`). `ARRAY_ASSIGN(dst, src)` is Metrowerks' assi
 and a `memcpy` for other compilers. A 64-bit front end, such as
 `clang --target=mips64el-unknown-elf -mabi=n64 -fsyntax-only`, reports the casts that still assume 32-bit pointers.
 
-Every unit compiles; `ninja build/modern/src/system/thread.cpp.o` builds one.
+Every unit compiles and the link resolves every symbol; `ninja build/modern/src/system/thread.cpp.o` builds one
+unit.
 
 Guard compiler-specific source with `#ifdef __MWERKS__` and keep the retail branch unchanged: Metrowerks
 assembly gets a C or GCC-asm `#else`, and GCC 2's spellings (the `h` and `l` constraints, VU0's bare `ACC` and

@@ -76,6 +76,8 @@ MODERN_COMPILERS = {
     '.c': 'mips-linux-gnu-gcc -std=gnu89',
     '.cpp': 'mips-linux-gnu-g++ -std=gnu++98 -fno-exceptions -fno-rtti -nostdinc++ -Wno-write-strings -Wno-multichar',
 }
+MODERN_ASSEMBLER = 'mips-linux-gnu-as -EL -march=r5900 -mabi=eabi -mgp64 -G0 -Iinclude'
+MODERN_LINKER = 'mips-linux-gnu-ld -EL --no-warn-mismatch -nostdlib'
 
 
 def unit_settings(table, unit, defaults=()):
@@ -424,12 +426,56 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
     return commands
 
 
+def modern_layout(by_target):
+    """GNU ld script for the modern link: main at retail's address, the overlays sharing a load address after it."""
+    imports = [line.strip() for line in config_path('main', '.imports.txt').read_text().splitlines() if '=' in line]
+    shared = [re.sub(r'\s*//.*$', '', line).strip() for line in Path('config/undefined_syms.txt').read_text().splitlines() if '=' in line]
+    text, data, bss = '.text .text.*', '.rodata .rodata.* .data .data.* .sdata .sdata.* .vutext .vudata', '.sbss .sbss.* .bss .bss.* COMMON'
+    init = '.init_array .init_array.* .ctors .ctors.*'
+
+    def place(objects, sections, keep=False):
+        return [f'KEEP("{obj}"({sections}))' if keep else f'"{obj}"({sections})' for obj in objects]
+
+    main = by_target['main']
+    body = place(main, text)
+    for obj in main:
+        body += place([obj], data)
+        body += [f'{label} = .;' for piece, label in END_LABELS.items() if obj.endswith(f'/{piece}.s.o')]
+    # As in the matching layout: initializer table, exception table, overlay address table, then bss.
+    body += ['. = ALIGN(0x10);', '__static_init = .;', *place(main, init, True), '__static_init_end = .;', '. = ALIGN(0x10);',
+             '_gp = . + 0x8000;', '__exception_table_start__ = .;', '__exception_table_end__ = .;',
+             '_overlay_group_addresses = .;', 'LONG(ADDR(.main));', 'LONG(0);', '__data_end = .;', *place(main, bss), '. = ALIGN(0x80);']
+    lines = ['ENTRY(ENTRYPOINT)', *shared, *imports,
+             # crt0 names the heap top with Metrowerks mangling.
+             'heapTop__6ccHeap = _ZN6ccHeap7heapTopE;', 'SECTIONS', '{', '\t. = 0x100000;', '\t.main :', '\t{',
+             *(f'\t\t{line}' for line in body), '\t}', '\tOVERLAY :', '\t{']
+    for number, target in enumerate((name for name in TARGETS if name != 'main'), 1):
+        objects = by_target.get(target, [])
+        region = ' '.join(f'BYTE(0x{value:02X});' for value in f'{target}.prg'.encode('ascii').ljust(32, b'\0'))
+        # The header mwLoadOverlay reads: magic, id, address, text/data/bss sizes, initializer bounds, region.
+        header = [f'LONG(0x336F574D); LONG({number}); LONG(ADDR(.{target}));',
+                  *(f'LONG(_{target}_{name});' for name in ('text_size', 'data_size', 'bss_size', 'init_start', 'init_end')), region]
+        body = [*header, f'_{target}_text_start = .;', *place(objects, text), '. = ALIGN(0x80);', f'_{target}_data_start = .;',
+                *place(objects, data), '. = ALIGN(0x10);', f'_{target}_init_start = .;', *place(objects, init, True),
+                f'_{target}_init_end = .;', '. = ALIGN(0x80);', f'_{target}_bss_start = .;', *place(objects, bss), '. = ALIGN(0x80);',
+                f'_{target}_text_size = _{target}_data_start - _{target}_text_start;',
+                f'_{target}_data_size = _{target}_bss_start - _{target}_data_start;', f'_{target}_bss_size = . - _{target}_bss_start;']
+        lines += [f'\t\t.{target}', '\t\t{', *(f'\t\t\t{line}' for line in body), '\t\t}']
+    # Exceptions halt in the modern runtime, so there is nothing to unwind.
+    lines += ['\t}', '\t_end = .;', '\t/DISCARD/ : { *(.comment) *(.pdr) *(.mdebug*) *(.gnu.attributes) *(.MIPS.abiflags) *(.reginfo) '
+              '*(.note*) *(.eh_frame) *(.gcc_except_table*) }', '}']
+    return '\n'.join(lines) + '\n'
+
+
 def build_modern(ninja, sources):
-    """Compile edges for the modern build of every linked C and C++ unit."""
+    """The modern build: every linked unit with a current GCC and binutils, linked into build/modern/IMOQ.elf."""
     units = {str(src.relative_to('src').with_suffix('')): src for src in sources}
     ninja.variable('modern_flags', MODERN_FLAGS)
     ninja.rule('modern_cc', '$compiler $modern_flags -MD -MF $out.d -c $in -o $out', description='MODERN $in', depfile='$out.d', deps='gcc')
-    objects = []
+    ninja.rule('modern_as', f'{MODERN_ASSEMBLER} -o $out $in', description='MODERN AS $in')
+    ninja.rule('modern_cpp_as', '$compiler $modern_flags -x assembler-with-cpp -c $in -o $out', description='MODERN AS $in')
+    ninja.rule('modern_ld', f'{MODERN_LINKER} -T $script -Map $map -o $out $in', description='MODERN LD $out')
+    built = {}
     for unit, src in units.items():
         obj = f'build/modern/{src}.o'
         # `INCLUDE_RODATA` assembles its fallbacks with these macros.
@@ -440,9 +486,31 @@ def build_modern(ninja, sources):
         exceptions = ' -fexceptions' if unit.startswith('msl/') else ''
         ninja.build(obj, 'modern_cc', str(src), implicit=['include/labels.inc', 'include/gte_macros.inc'],
                     variables={'compiler': MODERN_COMPILERS[src.suffix.lower()] + exceptions + (f' -include {PREFIX}' if prefixed else '')})
-        objects.append(obj)
-    ninja.build('modern', 'phony', objects)
-    print(f'Modern build: {len(objects)} units in `ninja modern`.')
+        built[unit] = obj
+    runtime = 'build/modern/src/modern/runtime.c.o'
+    ninja.build(runtime, 'modern_cc', 'src/modern/runtime.c', variables={'compiler': MODERN_COMPILERS['.c']})
+    by_target = {}
+    for entry in json.loads(Path('build/link.json').read_text())['objects']:
+        rel = Path(entry['path']).relative_to('build')
+        unit = str(rel.relative_to('src').with_suffix('').with_suffix('')) if rel.parts[0] == 'src' else None
+        obj = built.get(unit)
+        if obj is None:
+            # Assembly and data units go through the modern assembler.
+            source = rel.with_suffix('')
+            obj = f'build/modern/{rel}'
+            if source.suffix == '.S':
+                ninja.build(obj, 'modern_cpp_as', str(source), variables={'compiler': MODERN_COMPILERS['.c']})
+            else:
+                ninja.build(obj, 'modern_as', str(source), implicit=['include/macro.inc', 'include/labels.inc'])
+        by_target.setdefault(entry['target'], []).append(obj)
+    by_target['main'].append(runtime)
+    write_file('build/modern/link.ld', modern_layout(by_target))
+    objects = [obj for target in TARGETS for obj in by_target.get(target, [])]
+    elf = 'build/modern/IMOQ.elf'
+    ninja.build(elf, 'modern_ld', objects, implicit=['build/modern/link.ld', 'config/undefined_syms.txt', str(config_path('main', '.imports.txt'))],
+                implicit_outputs=['build/modern/IMOQ.map'], variables={'script': 'build/modern/link.ld', 'map': 'build/modern/IMOQ.map'})
+    ninja.build('modern', 'phony', [*built.values(), elf])
+    print(f'Modern build: {len(built)} units and the link in `ninja modern`.')
 
 
 def overlay_header(target, region):
