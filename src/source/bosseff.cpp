@@ -1576,8 +1576,9 @@ void ccBossEffMeteoriteMissile::Draw()
     int v;
     sceVu0FVECTOR dmy;
 
-    Spoint = 0.0f; // FAKEMATCH
-    Tpoint = 0.0f; // FAKEMATCH
+    // Unused
+    Spoint = 1.0f;
+    Tpoint = 0.015f;
     killgp3 = 0; // FAKEMATCH
     ClearVector(PosP);
     ClearVector(TPosP);
