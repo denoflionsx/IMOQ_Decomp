@@ -303,7 +303,6 @@ void ccStreamLoadPlay::GzipDecodeThread(ccTscb* tsm)
     int rnum;
     int rest;
 
-    rest = 0; // FAKEMATCH
     rnum = 0;
     ungzip.SetBuffer(&reader2, &reader);
     while (rnum < ccsNum) {
@@ -321,7 +320,8 @@ void ccStreamLoadPlay::GzipDecodeThread(ccTscb* tsm)
             tsm->Breath(1);
         }
 
-        ungzip.Decode(fileSize[rnum]);
+        rest = fileSize[rnum];
+        ungzip.Decode(rest);
         rnum++;
     }
 
