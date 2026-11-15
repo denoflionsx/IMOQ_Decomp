@@ -478,7 +478,7 @@ static void ccAnmCtrlRotFix_Init(ccAnmCtrlRotFixWork* w, ccAnmCtrlRotFix* fix)
     sceVu0RotMatrix(w->mat, w->mat, rot);
 }
 
-static void ccAnmCtrlRotLiner_Init(ccAnmCtrlRotLinerWork* w, ccAnmCtrlRotLiner* liner)
+static inline void ccAnmCtrlRotLiner_Init(ccAnmCtrlRotLinerWork* w, ccAnmCtrlRotLiner* liner)
 {
     sceVu0CopyMatrix(w->mat, liner->mat);
     w->key = liner->keyTbl;
