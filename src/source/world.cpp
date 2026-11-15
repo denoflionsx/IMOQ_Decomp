@@ -2115,14 +2115,16 @@ void WORLD::Generate()
     }
 
     while (large) {
-        size = fieldrand(10) + 20;
+        cnt = fieldrand(10);
+        size = cnt + 20;
         if (MakeHill(size) == 1) {
             large--;
         }
     }
 
     while (small) {
-        size = fieldrand(10) + 10;
+        cnt = fieldrand(10);
+        size = cnt + 10;
         if (MakeHill(size) == 1) {
             small--;
         }
