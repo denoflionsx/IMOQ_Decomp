@@ -28,6 +28,8 @@
 #include "source/effect2.h"
 #include "source/bosseff.h"
 
+static const float sPi = 3.1415927f;
+
 inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
 {
     b->m_func = f;
@@ -925,9 +927,7 @@ void ccBoss01::OnThinkWander()
 
     switch (actProccess) {
     case 0:
-        float pi = 3.1415927f; // FAKEMATCH: not a retail local
-
-        moveDirc = pi + targetDirc;
+        moveDirc = sPi + targetDirc;
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead != 0) {
             targetChar = SelectTarget(0, 999999.0f);
             if (!ccCheckTarget(targetChar) || targetChar->condition.dead != 0) {
