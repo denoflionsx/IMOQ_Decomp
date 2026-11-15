@@ -504,7 +504,8 @@ void EVENTAREAB8::Draw()
     move = 1;
     switch (game->field) {
     case 9:
-        if (discAnm->AnimateForward() == 1) {
+        flg = discAnm->AnimateForward();
+        if (flg == 1) {
             move = 0;
         }
         break;
@@ -527,7 +528,8 @@ void EVENTAREAB8::Draw()
             }
             break;
         case 2:
-            if (discAnm->AnimateForward() == 1) {
+            flg = discAnm->AnimateForward();
+            if (flg == 1) {
                 move = 0;
             }
             break;
@@ -560,7 +562,8 @@ void EVENTAREAB8::Draw()
             }
             break;
         case 3:
-            if (discAnm->AnimateForward() == 1) {
+            flg = discAnm->AnimateForward();
+            if (flg == 1) {
                 move = 0;
             }
             break;
