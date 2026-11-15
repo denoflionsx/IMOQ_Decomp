@@ -1841,7 +1841,7 @@ void ccEnemy::actMove(float targetMd, float paramMd, float targetDd, float param
 
     if (paramReduce) {
         rad0 = mdirc[2];
-        rad1 = rad0;
+        rad1 = mdirc[2];
         if (paramMd < 0.0f) {
             ccSetRad(&rad1, targetMd, -0.3f);
         }
