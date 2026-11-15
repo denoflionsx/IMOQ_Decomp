@@ -3250,8 +3250,7 @@ void WORLD::SetSpecialObj()
     float in1[4];
     ccEntryParam param;
 
-    idx = 0; // FAKEMATCH
-    k = 0; // FAKEMATCH
+    k = idx = 0; // FAKEMATCH
     worldman->GetDungeonMarkerPoint(in0, in1);
     ccEntryParamClear(&param);
     sceVu0CopyVector(param.pos, in0);

@@ -534,8 +534,7 @@ void ccBoss05::Main()
     int x;
     int y;
 
-    x = 0; // FAKEMATCH
-    y = 0; // FAKEMATCH
+    y = x = 0; // FAKEMATCH
     if (!exit) {
         CalcRealEx(0);
         CalcTargetInfo();

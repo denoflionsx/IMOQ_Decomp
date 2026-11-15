@@ -845,10 +845,7 @@ void MailList_control::SubReplyMail(ccMailData* Mail)
     int breakRemit;
     int Resflg;
 
-    breakRemit = 0; // FAKEMATCH
-    n = 0; // FAKEMATCH
-    point = 0; // FAKEMATCH
-    remitpos = 0; // FAKEMATCH
+    remitpos = point = n = breakRemit = 0; // FAKEMATCH
     Resflg = -1;
     switch (ResubMode) {
     case 8:

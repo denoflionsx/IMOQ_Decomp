@@ -2334,12 +2334,8 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
     ccParticleForceFieldParam* ffp2;
     ccParticleForceFieldParam* ffp3;
 
-    ffp0 = 0; // FAKEMATCH
-    ffp1 = 0; // FAKEMATCH
-    ffp2 = 0; // FAKEMATCH
-    ffp3 = 0; // FAKEMATCH
-    tx3 = 0; // FAKEMATCH
-    tx4 = 0; // FAKEMATCH
+    ffp3 = ffp2 = ffp1 = ffp0 = 0; // FAKEMATCH
+    tx4 = tx3 = 0; // FAKEMATCH
     tx2 = tx1 = -1;
     now = num;
     for (i = 0; i < 5; i++) {

@@ -208,8 +208,7 @@ void ccStreamLoadPlay::ReadThread(ccTscb* tsm)
     char* radrs;
     unsigned int rsize;
 
-    filesize = 0; // FAKEMATCH
-    loopNum = 0; // FAKEMATCH
+    loopNum = filesize = 0; // FAKEMATCH
     readBuff = 0; // FAKEMATCH
     while (readNum < ccsNum) {
         tsm->mask = tsm->mask & ~4U;

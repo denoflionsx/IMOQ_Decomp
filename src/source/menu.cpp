@@ -6250,8 +6250,7 @@ void ccMenuCtrl::SkillMenuDisp()
     char str[177];
     int my;
 
-    n0 = 0; // FAKEMATCH
-    my = 0; // FAKEMATCH
+    my = n0 = 0; // FAKEMATCH
     menuWindow->SetType(1);
     if (exceptionDisp == 1) {
         menuWindow->SetColor(7);
@@ -7142,8 +7141,7 @@ void ccMenuCtrl::ImportantItemMenuDisp()
     int rh;
     int useful;
 
-    n0 = 0; // FAKEMATCH
-    my = 0; // FAKEMATCH
+    my = n0 = 0; // FAKEMATCH
     ml = &menuList[menu];
     menuWindow->SetAlpha(alpha);
     menuWindow->SetType(1);
@@ -14934,8 +14932,7 @@ void ccMenuCtrl::FountainMenuDisp2()
     int y;
 
     il0 = 0; // FAKEMATCH
-    x = 0; // FAKEMATCH
-    y = 0; // FAKEMATCH
+    y = x = 0; // FAKEMATCH
     ml = &menuList[menu];
 #pragma stale_hascall(1)
     menuWindow->SetPos(39.0f, 96.0f);

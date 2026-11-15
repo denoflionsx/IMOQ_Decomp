@@ -693,8 +693,7 @@ void ccSaveSys::MainProccess()
                 int im;
                 int i;
 
-                im = 0; // FAKEMATCH
-                sum1 = 0; // FAKEMATCH
+                sum1 = im = 0; // FAKEMATCH
                 proccess = 1;
                 if (game) {
                     game->gameCntStop = 1;
