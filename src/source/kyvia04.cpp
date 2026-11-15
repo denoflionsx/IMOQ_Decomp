@@ -1358,16 +1358,18 @@ ccChar* ccBossKyvia04::KyviaRndTarget()
     ccChar* target;
     int Retake;
     int num;
-    int n;
+    int CharFlg;
     ccChar* pc;
+    int n;
 
     Retake = 0;
     num = 0;
-    for (pc = cmndPcRoot; pc; pc = pc->cmndLink) {
+    for (pc = cmndPcRoot; pc; pc = pc->GetCmndLink()) {
         num++;
     }
 retake:
-    target = SelectTarget(abs(ccRand() % 15), 999999.0f);
+    CharFlg = abs(ccRand() % 15);
+    target = SelectTarget(CharFlg, 999999.0f);
     if (Retake > 0 && !target) {
         Retake--;
         ccInitRand();
@@ -1375,7 +1377,7 @@ retake:
     }
 
     if ((Retake <= 0 && !target) || !target->HP) {
-        for (pc = cmndPcRoot, n = 0; n < num; pc = pc->cmndLink, n++) {
+        for (pc = cmndPcRoot, n = 0; n < num; pc = pc->GetCmndLink(), n++) {
             if (pc->HP > 0) {
                 target = pc;
                 break;
