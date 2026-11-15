@@ -1984,14 +1984,14 @@ void ccBoss08_b::SetupRoot()
 // Revives the first exited root; returns its index or -1
 int ccBoss08_b::EntryRoot()
 {
+    ccBoss08Root* roots;
     int index;
     int i;
-    ccBoss08Root* tbl;
 
-    tbl = m_rootTbl;
+    roots = GetRootTbl();
     index = -1;
     for (i = 0; i < 5; i++) {
-        if (tbl[i].CheckExit()) {
+        if (roots[i].CheckExit()) {
             index = i;
             break;
         }
@@ -2001,7 +2001,7 @@ int ccBoss08_b::EntryRoot()
         return -1;
     }
 
-    tbl[index].Order(3);
+    roots[index].Order(3);
     return index;
 }
 
