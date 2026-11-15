@@ -3231,20 +3231,20 @@ static inline float SignOf(float v, float d)
 // timeMode 0: around the target; else random near m_pos
 void ccDarkSummonsElement::CalcSplinePoint(BALL_T* ball)
 {
+    ccTransPosP2W(ball->cpP, ball->cpP);
+    ccTransPosW2P(ball->spP, ball->cpP);
+    float radTbl[3] = { 0.0f, 2.0943952f, -2.0943952f };
     int index;
     float r;
     float o;
 
-    ccTransPosP2W(ball->cpP, ball->cpP);
-    ccTransPosW2P(ball->spP, ball->cpP);
-    float radTbl[3] = { 0.0f, 2.0943952f, -2.0943952f };
     index = abs(ccRand()) % 3;
     switch (ball->timeMode) {
     case 0:
         ccTransPosW2P(ball->cpP, m_tPos);
         o = radTbl[index];
         ball->cpP[0] += 300.0f * cosf(o);
-        ball->cpP[1] += 300.0f * sinf(o);
+        ball->cpP[1] += 300.0f * sinf(radTbl[index]);
         break;
     default:
         ccTransPosW2P(ball->cpP, m_pos);
@@ -4099,6 +4099,7 @@ ccGoblinSummonsElement::ccGoblinSummonsElement(ccSkill* skillPtr, int level)
     float basePos[4];
     float basePosP[4];
     int levelCount[4] = { 0, 0, 8, 16 };
+    float dirc[4];
 
     sceVu0CopyVector(tpos, skillPtr->tPos);
     ccTransPosW2P(tposP, tpos);
@@ -4116,8 +4117,6 @@ ccGoblinSummonsElement::ccGoblinSummonsElement(ccSkill* skillPtr, int level)
     m_level = level;
     sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
     for (int i = 0; i < levelCount[m_level - 1]; i++) {
-        float dirc[4];
-
         dirc[1] = ccRandF(3.1415927f);
         dirc[2] = ccRandF(3.1415927f);
         effSummonRingElement(m_pos, dirc, 0xA6);
@@ -4127,15 +4126,14 @@ ccGoblinSummonsElement::ccGoblinSummonsElement(ccSkill* skillPtr, int level)
     m_elements = 0;
     switch (level) {
     case 3: {
-        STAR_T* star;
-        ccStarElement* elm;
         float offset[4];
         float sp[4];
         float spP[4];
         float ep[4];
         float epP[4];
         float mat[4][4];
-        float d;
+        ccStarElement* elm;
+        STAR_T* star;
 
         m_starTbl = new STAR_T[8];
         star = m_starTbl;
@@ -4153,7 +4151,8 @@ ccGoblinSummonsElement::ccGoblinSummonsElement(ccSkill* skillPtr, int level)
             sceVu0CopyVector(epP, spP);
             epP[2] += 1000.0f;
             if (ccHitCheckLM2(spP, epP, 0x20000000) == -1.0f) {
-                d = ccRandF(3.1415927f);
+                float d = ccRandF(3.1415927f);
+
                 sceVu0CopyVector(epP, spP);
                 epP[2] = tposP[2] + ccRandF(200.0f);
             }
