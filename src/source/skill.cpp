@@ -939,6 +939,7 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
     int tType;
     ccChar* cmnd;
     S* s;
+
     s = (S*)ccSpadAlloc(sizeof(S));
     result = 0;
     hitRate = -1;
@@ -1138,6 +1139,7 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
     int rType;
     ccChar* cmnd;
     S* s;
+
     s = (S*)ccSpadAlloc(sizeof(S));
     result = 0;
     hitRate = -1;
