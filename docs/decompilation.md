@@ -1672,7 +1672,10 @@ with the same code. Retail used the statement, written as `ccMorpher::Modify` wr
 merges with the parameter (`r2`) and the forwarded clamp leaves no record. A merged record
 also comes from a test that reads the source rather than the copy: `if (eff && ...)` after
 `ep = (ccEffect*)eff`, `if (i % 8 == 0)` ahead of `n1 = i % 8`, `CheckUsableItem(m = ...)`,
-`&param` where the code has an alias `setP = this`.
+`&param` where the code has an alias `setP = this`. A merged local that only retail records
+and that shares a callee's parameter name held that argument (`s = ...; _Entry(s);`). A list
+walk recorded merged is `GetCmndLink()`; with it the declarations often take the reverse of
+our order, and only the two together keep the code.
 
 Type records compare local classes by member name too (`ccSetColor`'s scratch `S` holds
 `ivec` and `fvec`). MSL saw newlib 1.8's `_reent`, with a 32-bit `_rand_next` first and
