@@ -1583,7 +1583,8 @@ int ccBoss08_b::_DrawElement()
         switch (tbl->status) {
         case 1:
             ccTransPosW2P(spP, tbl->sp);
-            t = ccGetDist(spP, elmP) / 1000.0f;
+            dist = ccGetDist(spP, elmP);
+            t = dist / 1000.0f;
             if (!(t < 1.0f)) {
                 t = 1.0f;
                 tbl->status++;
@@ -1594,7 +1595,8 @@ int ccBoss08_b::_DrawElement()
             break;
         case 2:
             ccTransPosW2P(epP, tbl->ep);
-            t = 1.0f - ccGetDist(tposP, elmP) / 1000.0f;
+            dist = ccGetDist(tposP, elmP);
+            t = 1.0f - dist / 1000.0f;
             if (t <= 0.0f) {
                 t = 0.0f;
                 tbl->status = 0;
