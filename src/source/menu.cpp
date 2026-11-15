@@ -6249,6 +6249,8 @@ void ccMenuCtrl::SkillMenuDisp()
     char str[177];
     int my;
 
+    n0 = 0; // FAKEMATCH
+    my = 0; // FAKEMATCH
     menuWindow->SetType(1);
     if (exceptionDisp == 1) {
         menuWindow->SetColor(7);
@@ -6306,6 +6308,7 @@ void ccMenuCtrl::SkillMenuDisp()
         int x;
         int y;
 
+        x = 0; // FAKEMATCH
         kn = 0;
         ski = 0;
         settingKanji[0]->SetClm(16, 0, 0, 1);
@@ -7138,6 +7141,8 @@ void ccMenuCtrl::ImportantItemMenuDisp()
     int rh;
     int useful;
 
+    n0 = 0; // FAKEMATCH
+    my = 0; // FAKEMATCH
     ml = &menuList[menu];
     menuWindow->SetAlpha(alpha);
     menuWindow->SetType(1);
@@ -7229,6 +7234,7 @@ void ccMenuCtrl::ImportantItemMenuDisp()
                 int x;
                 int y;
 
+                x = 0; // FAKEMATCH
                 y = (kn + ski * 8) * 20 + 112;
                 settingKanji[ski]->SetPos(67.0f, y);
                 settingKanji[ski]->MakePacket(kn, 1);

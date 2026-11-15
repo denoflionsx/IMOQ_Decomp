@@ -1196,6 +1196,7 @@ void ccSPC::SetParty()
     int j;
     int n;
 
+    n = 0; // FAKEMATCH
     for (i = 0; i < 3; i++) {
         if (ccPartyManager.memberID[i] != -1) {
             for (j = 0; j < 5; j++) {
