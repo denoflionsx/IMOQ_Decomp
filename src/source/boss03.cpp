@@ -2917,23 +2917,23 @@ void ccBoss03LaserShock::SetDirc(float* d)
 
 float ccBoss03LaserShock::Draw()
 {
-    int bdraw = 0;
     sceVu0FVECTOR sp;
-    sceVu0FVECTOR v;
+    sceVu0FVECTOR ep;
     sceVu0FVECTOR lp;
+    int bdraw = 0;
     sceVu0FMATRIX mat;
     sceVu0FVECTOR spd;
     sceVu0FVECTOR rot;
 
     obj->GetWorldPos(sp);
     leaf->GetWorldPos(lp);
-    sceVu0CopyVector(v, sp);
-    v[2] -= 2000.0f;
-    sceVu0SubVector(v, v, sp);
+    sceVu0CopyVector(ep, sp);
+    ep[2] -= 2000.0f;
+    sceVu0SubVector(ep, ep, sp);
     sceVu0RotMatrix(mat, leaf->matrix, dirc);
-    sceVu0ApplyMatrix(v, mat, v);
-    sceVu0AddVector(v, v, sp);
-    if (ccHitCheckLM(sp, v, 0x20000000) != -1.0f) {
+    sceVu0ApplyMatrix(ep, mat, ep);
+    sceVu0AddVector(ep, ep, sp);
+    if (ccHitCheckLM(sp, ep, 0x20000000) != -1.0f) {
         transparency -= 0.01f;
         if (transparency < 0.0f) {
             bdraw = 1;
@@ -2942,21 +2942,21 @@ float ccBoss03LaserShock::Draw()
 
         eff->eff.transparency = transparency;
         eff->eff.scaleX = eff->eff.scaleY = 6.0f;
-        eff->SetTransMatrix(v);
+        eff->SetTransMatrix(ep);
         eff->UpdateLWMatrix();
         eff->eff.Draw(eff->lwMatrix[3], 0);
         if (m_actCount++ == 5 && m_index % 3 == 0) {
-            float scale = 45.0f; // FAKEMATCH: not a retail local
+            float v = 45.0f;
 
             ZERO_VECTOR(rot);
             ZERO_VECTOR(spd);
             spd[2] = 10.0f;
-            ccParticleExplode(v, spd, 5.0f, 1);
+            ccParticleExplode(ep, spd, 5.0f, 1);
             spd[2] = 15.0f;
-            ccParticleExplode(v, spd, 5.0f, 1);
+            ccParticleExplode(ep, spd, 5.0f, 1);
             rot[0] = DEG2RAD(-0x4000);
             rot[2] = ccRandF(3.1415927f);
-            effSmokeRock(v, rot, scale, 2, 2, -1);
+            effSmokeRock(ep, rot, v, 2, 2, -1);
             m_actCount = 0;
         }
     }
