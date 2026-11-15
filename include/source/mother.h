@@ -116,6 +116,11 @@ public:
         return status;
     }
 
+    int GetGameCnt(int n)
+    {
+        return gameCnt[n];
+    }
+
     void SetEnableResetFlag(int f)
     {
         enableReset = f;

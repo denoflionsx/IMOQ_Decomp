@@ -14252,14 +14252,14 @@ static int timeIdolItem[5] = { 0x00000040, 0x00090042, 0x00080041, 0x00070042, 0
 // Dungeon clear time; prizes for a new ranking
 void ccMenuCtrl::TimeIdolMenu()
 {
-    int r;
     int t;
-    int ro;
+    int th;
     int tm;
     int ts;
-    int th;
     char strT[20];
     char strTemp[33];
+    int ro;
+    int r;
     int i;
     char str[3][64];
     ccMsgData m;
@@ -14288,7 +14288,7 @@ void ccMenuCtrl::TimeIdolMenu()
         }
         break;
     case 2:
-        t = game->gameCnt[2];
+        t = game->GetGameCnt(2);
         th = t / 216000;
         if (th > 99) {
             th = 99;
