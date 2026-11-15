@@ -353,13 +353,14 @@ ps2sdk implementation reserves 56 bytes and marks that size as uncertain.
 This reconstruction keeps the retail allocation and derives its uncached alias
 from the linked object.
 
-`sdk/libkernl/setup` keeps the early-kernel patch payload `osdsrc` in assembly data.
-It is copied to the fixed kernel execution address `0x80074000`; its embedded
-kernel addresses remain unresolved bindings within that separate image. The
-host syscall table and library marker are owned by C, with the `kCopy` handler
-stored as a linked function pointer. The syscall gates retain file scope; the
-link adapter preserves local functions whose names collide with another SDK
-copy instead of exporting them. Compiler-only objects retain their native scope.
+`sdk/libkernl/setup` owns the early-kernel patch image `osdsrc` as a byte array.
+It is copied to the fixed kernel execution address `0x80074000`; the kernel
+addresses inside it belong to that separate image. The host syscall table is
+owned by C, with the `kCopy` handler stored as a linked function pointer. The
+`PsIIlibsdr` marker after it opens libsdr's data section, so `sceSdRemoteInit.c`
+owns it. The syscall gates retain file scope; the link adapter preserves local
+functions whose names collide with another SDK copy instead of exporting them.
+Compiler-only objects retain their native scope.
 `PatchIsNeeded` preserves and restores the OSD configuration around its
 version-field probe. The four-byte `ConfigParam` layout follows
 [ps2sdk's OSD configuration header](https://github.com/ps2dev/ps2sdk/blob/d41ea62946e53d9a0c8788bb9eb8c8faf488b559/ee/kernel/include/osd_config.h),
@@ -1807,10 +1808,10 @@ fallbacks.
 
 `sdk/libkernl/_kTLBException.s` preserves native TLB/debug exception entry and return.
 It defines its own BSS, as the retail section symbol at `0x37DD80` records: a 4 KiB handler
-stack below `hstack` and the saved-context slots. `SetTLBHandler.c` defines the handler
-pointers, the three TLB entry tables, and `TLBInfo`; the kernel patch images `srcfile`,
-`eenull`, `tlbsrc`, and `osdsrc` stay extracted, since each is a program linked at its own
-kernel address and embedded as an array.
+stack below `hstack` and the saved-context slots. `SetTLBHandler.c` defines `tlbsrc`,
+the handler pointers, the three TLB entry tables, and `TLBInfo`. The kernel patch images
+`srcfile`, `eenull`, `tlbsrc`, and `osdsrc` are static byte arrays in their C files, as in
+retail's symbol table; each is a program linked at its own kernel address.
 The shared save macro uses `k0` to reach the linked `hstack` context without
 using the interrupted stack; the reserved `k0`/`k1` slots remain unsaved.
 Local continuation labels replace function-plus-offset references when entering
@@ -1901,14 +1902,12 @@ ordinary wrappers preserve the previous EIE state and the syscall result.
 The four private setup/copy gates retain their actual register-bound ABI,
 and the host `SysEntry` table owns a relocatable pointer to its private `kCopy`.
 
-The alarm patch payloads remain in `sdk/libkernl/alarm_payload` assembly data:
-`srcfile` is copied to kernel address `0x80076000`, and `eenull` to `0x82000`.
-Their embedded kernel references remain separate-image bindings, without C
-progress credit. Explicit byte types prevent payload instruction words from
-being misread as pointers to game objects (including a false `particles`
-relocation). `InitAlarm` preserves the retail Timer 3 mode-bit `0x100` check,
-cache flushes, and dynamic syscall-handler installation. All 14 compiler-only
-functions match without fallbacks.
+`QueryIntrContext.c` owns the alarm patch images as byte arrays: `srcfile` is
+copied to kernel address `0x80076000`, and `eenull` to `0x82000`. Their kernel
+addresses belong to those separate images, so the arrays carry no relocations.
+`InitAlarm` preserves the retail Timer 3 mode-bit `0x100` check, cache flushes,
+and dynamic syscall-handler installation. All 14 compiler-only functions match
+without fallbacks.
 
 `sdk/libgcc/dpdiv.c` restores libgcc's inline `_fpdiv_parts` API and NaN accessor
 with EE GCC 2.96. The typed m2c flow agrees with fp-bit's classification,

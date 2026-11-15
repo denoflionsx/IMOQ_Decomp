@@ -12,7 +12,8 @@ static unsigned char stack[0x130];
 static upointer sbuff[16] __attribute__((aligned(64)));
 static sceSifClientData sceSd_gCd;
 
-sceSifEndFunc sceSd_gEnd_func = 0;
+static char __ps2_libinfo__[16] = "PsIIlibsdr  2400";
+static sceSifEndFunc sceSd_gEnd_func = 0;
 // From another library object, whose data is 8-aligned
 unsigned int _sce_sdr_gDMA0CB __attribute__((aligned(8))) = 0;
 unsigned int _sce_sdr_gDMA1CB = 0;
