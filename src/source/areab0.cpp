@@ -294,7 +294,11 @@ EVENTAREAB0::EVENTAREAB0()
     dmy->pos[3] = dmy->rot[2];
     worldman->SetStartPos(dmy->pos);
     {
-        char* dmyname[18] = { "DMY_marker01", "DMY_marker02", "DMY_marker03", "DMY_marker04", "DMY_marker05", "DMY_marker06", "DMY_marker07", "DMY_marker08", "DMY_marker09", "DMY_marker10", "DMY_marker11", "DMY_marker12", "DMY_marker13", "DMY_marker14", "DMY_marker15", "DMY_marker16", "DMY_marker17", "DMY_marker18" };
+        char* dmyname[18] = {
+            "DMY_marker01", "DMY_marker02", "DMY_marker03", "DMY_marker04", "DMY_marker05", "DMY_marker06",
+            "DMY_marker07", "DMY_marker08", "DMY_marker09", "DMY_marker10", "DMY_marker11", "DMY_marker12",
+            "DMY_marker13", "DMY_marker14", "DMY_marker15", "DMY_marker16", "DMY_marker17", "DMY_marker18",
+        };
 
         for (i = 0; i < 54; i++) {
             dmy = (ccDummyPosRotChunk*)GetChunk(ccs, dmyname[i % 18]);

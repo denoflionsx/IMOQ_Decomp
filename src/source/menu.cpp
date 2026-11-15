@@ -14668,7 +14668,13 @@ void ccMenuCtrl::FountainMenu3()
                 proccess++;
             }
             else {
-                ChangeInfo3(ccKanjiStrSeparate(fountainMenuHelp[talkNum + 3 + waitCount], 0), ccKanjiStrSeparate(fountainMenuHelp[talkNum + 3 + waitCount], 1), 0, -20, talkNum + 3 + waitCount);
+                ChangeInfo3(
+                    ccKanjiStrSeparate(fountainMenuHelp[talkNum + 3 + waitCount], 0),
+                    ccKanjiStrSeparate(fountainMenuHelp[talkNum + 3 + waitCount], 1),
+                    0,
+                    -20,
+                    talkNum + 3 + waitCount
+                );
             }
         }
         break;
@@ -14723,7 +14729,13 @@ void ccMenuCtrl::FountainMenu3()
         break;
     case 9:
         if (ccMsg->Check(0)) {
-            ChangeInfo3(ccKanjiStrSeparate(fountainMenuHelp[talkNum + 7 + waitCount], 0), ccKanjiStrSeparate(fountainMenuHelp[talkNum + 7 + waitCount], 1), 0, -20, talkNum + 7 + waitCount);
+            ChangeInfo3(
+                ccKanjiStrSeparate(fountainMenuHelp[talkNum + 7 + waitCount], 0),
+                ccKanjiStrSeparate(fountainMenuHelp[talkNum + 7 + waitCount], 1),
+                0,
+                -20,
+                talkNum + 7 + waitCount
+            );
             if (waitCount++ > 1) {
                 proccess++;
             }

@@ -5957,7 +5957,13 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
     }
 
     if (level >= 2) {
-        gp = new ccParticleGenerator(&particleGeneratorTbl[level + 191], &skillTornadeSmokePFF1[level - 1], &skillTornadeSmokePFF2[level - 1], &skillTornadeSmokePFF3[level - 1], 0);
+        gp = new ccParticleGenerator(
+            &particleGeneratorTbl[level + 191],
+            &skillTornadeSmokePFF1[level - 1],
+            &skillTornadeSmokePFF2[level - 1],
+            &skillTornadeSmokePFF3[level - 1],
+            0
+        );
         sceVu0CopyVector(p, tpos);
         sceVu0CopyVector(gp->pos, p);
         gp->pTexMod = c.tx;
