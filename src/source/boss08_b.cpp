@@ -284,11 +284,6 @@ ccBoss08_b::~ccBoss08_b()
     delete clump;
 }
 
-inline ccChar* PersonOf(ccChar* c)
-{
-    return c->affectPerson;
-}
-
 void ccBoss08_b::Main()
 {
     ccChar* ch;
@@ -409,7 +404,7 @@ void ccBoss08_b::Affect()
                 break;
             }
 
-            ccHitMarkDisp(this, PersonOf(this));
+            ccHitMarkDisp(this, GetAffectPerson());
             hp -= p0;
             if (hp > 0) {
                 if (!m_patMode && hp <= mhp / 2) {

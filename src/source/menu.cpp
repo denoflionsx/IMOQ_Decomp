@@ -623,11 +623,6 @@ static inline void SetTactics(ccSaveData* s, int t)
     s->tactics = t;
 }
 
-static inline ccSaveDataInfo* SaveInfo(ccSaveSys* ss, int n)
-{
-    return &ss->info[n];
-}
-
 static inline short MaxSPOf(ccChar* c)
 {
     return c->maxSP;
@@ -19144,7 +19139,7 @@ void ccMenuCtrl::RecordMenuDisp()
                 menuWindow->DispSelectCursol(n0, i * 20 + 80, ml->x, ml->page, alpha, 3);
             }
 
-            info = SaveInfo(saveSys, i);
+            info = saveSys->GetInfo(i);
             if (info->clearFlag >= volumeNum) {
                 menuKanji->SetColor(6);
                 settingKanji[sk]->SetColor(6);

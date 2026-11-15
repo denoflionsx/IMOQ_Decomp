@@ -860,11 +860,6 @@ static inline int OperateExceptOf(ccEvOperate* record)
     return record->except;
 }
 
-static inline int PartyMemberIDOf(ccParty* party, int n)
-{
-    return party->memberID[n];
-}
-
 static inline int PartyNumOf(ccParty* party)
 {
     return party->num;
@@ -1811,7 +1806,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
                 for (int i = 1; i < 3; i++) {
-                    int id = PartyMemberIDOf(&ccPartyManager, i);
+                    int id = ccPartyManager.GetMemberID(i);
 
                     if (id != -1 && id != eos->code) {
                         onum1++;
@@ -2708,7 +2703,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv > 1) {
                 if (eos->type == 2) {
                     for (i = 0; i < 3; i++) {
-                        if (eos->code == PartyMemberIDOf(&ccPartyManager, i)) {
+                        if (eos->code == ccPartyManager.GetMemberID(i)) {
                             ccPartyManager.DelMember(i);
                             break;
                         }
@@ -4017,7 +4012,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 }
                 else if (eos->code == -3) {
                     for (int j = 0; j < 3; j++) {
-                        int code = PartyMemberIDOf(&ccPartyManager, j);
+                        int code = ccPartyManager.GetMemberID(j);
 
                         if (code >= 0) {
                             for (i = 0; i < 5; i++) {
@@ -4077,7 +4072,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     }
                 }
                 else {
-                    int code = PartyMemberIDOf(&ccPartyManager, -eos->code);
+                    int code = ccPartyManager.GetMemberID(-eos->code);
 
                     if (code >= 0) {
                         for (i = 0; i < 5; i++) {
@@ -4322,7 +4317,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 }
                 else if (eos->code == -3) {
                     for (int j = 0; j < 3; j++) {
-                        int code = PartyMemberIDOf(&ccPartyManager, j);
+                        int code = ccPartyManager.GetMemberID(j);
 
                         if (code >= 0) {
                             for (i = 0; i < 5; i++) {
@@ -4335,7 +4330,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     }
                 }
                 else {
-                    int code = PartyMemberIDOf(&ccPartyManager, -eos->code);
+                    int code = ccPartyManager.GetMemberID(-eos->code);
 
                     if (code >= 0) {
                         for (i = 0; i < 5; i++) {
@@ -4373,7 +4368,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 }
                 else if (eos->code == -3) {
                     for (int j = 0; j < 3; j++) {
-                        int code = PartyMemberIDOf(&ccPartyManager, j);
+                        int code = ccPartyManager.GetMemberID(j);
 
                         if (code >= 0) {
                             for (i = 0; i < 5; i++) {
@@ -4395,7 +4390,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     }
                 }
                 else {
-                    int code = PartyMemberIDOf(&ccPartyManager, -eos->code);
+                    int code = ccPartyManager.GetMemberID(-eos->code);
 
                     if (code >= 0) {
                         for (i = 0; i < 5; i++) {
@@ -5024,7 +5019,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv > 1) {
                 saveData->partyMemberSave = 0;
                 for (i = 0; i < 3; i++) {
-                    int id = PartyMemberIDOf(&ccPartyManager, i);
+                    int id = ccPartyManager.GetMemberID(i);
 
                     if (id >= 0) {
                         saveData->partyMemberSave |= 1 << id;

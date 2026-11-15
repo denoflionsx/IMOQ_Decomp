@@ -43,13 +43,6 @@ static inline void OpenChat(ccChar* c, char* msg)
     ccChat->OpenChat(c, msg);
 }
 
-// In character cells
-static inline void SetFontLocate(ccFont* f, float x, float y)
-{
-    f->dx = x * f->sx;
-    f->dy = y * f->sy;
-}
-
 static inline void SetPlayerPos(float* p)
 {
     sceVu0CopyVector(plw.pw->pos, p);
@@ -1171,7 +1164,7 @@ void ccPGuso::evoActPon1()
         sceVu0CopyVector(camPos, pos1);
         font->SetType(0);
         font->SetColor(7);
-        SetFontLocate(font, 4.0f, 13.0f);
+        font->SetLocate(4.0f, 13.0f);
         font->MakePacketStr((char*)"DEG  :", 0);
         font->MakeNum(4, 4, deg);
         evocnt++;

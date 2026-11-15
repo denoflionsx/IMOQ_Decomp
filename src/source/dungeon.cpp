@@ -115,13 +115,6 @@ inline void ROOMLIGHT::Draw()
     }
 }
 
-static inline void SetWorldPos(ccCoord* c, float* p)
-{
-    sceVu0UnitMatrix(c->matrix);
-    sceVu0TransMatrix(c->matrix, c->matrix, p);
-    c->matCalcSW = 1;
-}
-
 static inline void SetFarDownStart(ccOmniLight* l, float s)
 {
     l->farDownStart = s;
@@ -8684,7 +8677,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[2] = 0.0f;
             tree = new ccAnm;
             tree->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se4_2lea", 0), 0);
-            SetWorldPos(tree, rpos);
+            tree->SetTransMatrix(rpos);
             tree->AnimateForward();
             for (i = 0; i < 20; i++) {
                 leaf[i] = new LEAF(spccs, rpos);
@@ -9851,7 +9844,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
             p[1] = pos[level][next][1];
             room[level][next] = new ccAnm;
             room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_4_1a", 0), 0);
-            SetWorldPos(room[level][next], p);
+            room[level][next]->SetTransMatrix(p);
             room[level][next]->AnimateForward();
             coord = (ccCoord*)room[level][next]->GetSubstAdrsF("OBJ_user_point", false);
             coord->GetWorldPos(dmy);
@@ -9877,7 +9870,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
             p[1] = pos[level][next][1];
             room[level][next] = new ccAnm;
             room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se2_2_1a", 0), 0);
-            SetWorldPos(room[level][next], p);
+            room[level][next]->SetTransMatrix(p);
             room[level][next]->AnimateForward();
             coord = (ccCoord*)room[level][next]->GetSubstAdrsF("OBJ_user_point", false);
             coord->GetWorldPos(dmy);
@@ -9903,7 +9896,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
             p[1] = pos[level][next][1];
             room[level][next] = new ccAnm;
             room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_1_1a", 0), 0);
-            SetWorldPos(room[level][next], p);
+            room[level][next]->SetTransMatrix(p);
             room[level][next]->AnimateForward();
             coord = (ccCoord*)room[level][next]->GetSubstAdrsF("OBJ_user_point", false);
             coord->GetWorldPos(dmy);
@@ -9929,7 +9922,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
             p[1] = pos[level][next][1];
             room[level][next] = new ccAnm;
             room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_3_1a", 0), 0);
-            SetWorldPos(room[level][next], p);
+            room[level][next]->SetTransMatrix(p);
             room[level][next]->AnimateForward();
             coord = (ccCoord*)room[level][next]->GetSubstAdrsF("OBJ_user_point", false);
             coord->GetWorldPos(dmy);

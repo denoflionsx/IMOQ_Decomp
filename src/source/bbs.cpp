@@ -12,13 +12,6 @@
 #include "system/sysview.h"
 #include "system/system.h"
 
-static inline void SetTexPosOf(ccSprite* s, int u, int v, int i)
-{
-    s->wu = u << 4;
-    s->wv = v << 4;
-    s->wi = i;
-}
-
 static inline void SetTexSizeOf(ccSprite* s, int u, int v)
 {
     s->su = u;
@@ -673,7 +666,7 @@ void ccThBBSCtrl::DrawMessagePage()
 
     m_MsgPage.m_sbHigh.SetRange(0, pth->m_maxVisibles + 1);
     m_MsgPage.m_sbHigh.SetPos(sbPos);
-    SetTexPosOf(m_maskBbs, 16, 16, 1);
+    m_maskBbs->SetTexPos(16, 16, 1);
     SetTexSizeOf(m_maskBbs, 8, 5);
     SetScaleI(m_maskBbs, 5.0f, m_MsgPage.m_sbHigh.m_bLength);
     SetPosFI(m_maskBbs, 472.0f, m_MsgPage.m_sbHigh.m_bPos + 62);
