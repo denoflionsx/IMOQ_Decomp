@@ -851,7 +851,7 @@ public:
     public:
         /* 0x00 */ sceVu0FVECTOR pos;
         /* 0x10 */ float transparency;
-        /* 0x14 */ int coStatus;
+        /* 0x14 */ int status;
     }; /* size 0x20 */
 
     /* 0x10 */ CONNECTION_T m_connection[16];

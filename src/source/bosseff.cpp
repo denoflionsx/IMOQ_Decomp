@@ -5794,7 +5794,7 @@ ccBossEffRefrectionLaser::ccBossEffRefrectionLaser(float* sp, float* ep, ccChar*
             t = 0.0f;
         }
 
-        co->coStatus = 0;
+        co->status = 0;
     }
 
     ccStream* ccscEff = ccStream::GetCCSAdrs("xeffect");
@@ -5833,7 +5833,7 @@ void ccBossEffRefrectionLaser::Draw()
     co = m_connection;
     laserBlue = m_laserBlue;
     laserWhite = m_laserWhite;
-    if (co->coStatus == 0) {
+    if (co->status == 0) {
         ccTransPosW2P(spP, co->pos);
         ccTransPosW2P(npP, (co + 1)->pos);
         sceVu0UnitMatrix(mat);
@@ -5857,7 +5857,7 @@ void ccBossEffRefrectionLaser::Draw()
     }
 
     for (int i = 0; i < 15; co++, i++) {
-        if ((co + 1)->coStatus == 0) {
+        if ((co + 1)->status == 0) {
             ccTransPosW2P(spP, co->pos);
             ccTransPosW2P(npP, (co + 1)->pos);
             s = ccGetDist3D(spP, npP) / 2000.0f;
@@ -5884,10 +5884,10 @@ void ccBossEffRefrectionLaser::Draw()
 
         ccTransPosW2P(npP, m_refPoints[m_refIndex]);
         for (int i = 0; i < 16; co++, i++) {
-            if (co->coStatus == 0) {
+            if (co->status == 0) {
                 ccTransPosW2P(spP, co->pos);
                 if (ccGetDist3D(spP, npP) <= m_spd) {
-                    co->coStatus = 1;
+                    co->status = 1;
                     if (i == 0) {
                         sceVu0FVECTOR spd;
                         sceVu0FVECTOR offset;
@@ -5924,7 +5924,7 @@ void ccBossEffRefrectionLaser::Draw()
             OffEnabled();
         }
     }
-    else if (co->coStatus == 0) {
+    else if (co->status == 0) {
         ccTransPosW2P(spP, co->pos);
         ccTransPosW2P(npP, m_refPoints[m_refIndex]);
         if (ccGetDist3D(spP, npP) <= m_spd) {
@@ -5948,7 +5948,7 @@ void ccBossEffRefrectionLaser::Draw()
         sceVu0FVECTOR velocity;
 
         GetVelocityToward(velocity, co->pos, points[m_refIndex], m_spd);
-        if (co->coStatus == 0) {
+        if (co->status == 0) {
             ccTransPosW2P(spP, co->pos);
             sceVu0AddVector(spP, spP, velocity);
             ccTransPosP2W(co->pos, spP);
