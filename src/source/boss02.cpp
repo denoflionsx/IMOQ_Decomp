@@ -81,8 +81,6 @@ void ccThBoss02(ccTscb* tscb)
     }
 }
 
-static const char boss02CcsName[] = "x21";
-
 ccBoss02::ccBoss02()
 {
     int i;
@@ -156,7 +154,7 @@ ccBoss02::ccBoss02()
     bodyHit.height = base->height;
     bodyHit.type = base->type;
     bodyHit.SetHitSW(1);
-    ccsc = ccStream::GetCCSAdrs(boss02CcsName);
+    ccsc = ccStream::GetCCSAdrs("x21");
     anm = new ccAnm;
     anm->SetAnm(ccsc, "ANM_ex21nut0", 0);
     ChangeAction(0, 0, 4);
@@ -2470,7 +2468,7 @@ ccBoss02Slave::ccBoss02Slave()
     n = 10;
     SetBaseParam(ccGetBossParam(n), &setP->param);
     OffDraw();
-    CMPSTR = const_cast<char*>(boss02CcsName);
+    CMPSTR = "x21";
     ccsc = ccStream::GetCCSAdrs(CMPSTR);
     anm = new ccAnm;
     anm->SetAnm(ccsc, "ANM_ex21mon1", 0);
