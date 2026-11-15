@@ -7176,9 +7176,9 @@ void ccEffect::MainStr()
     ccAnm* anm = 0;
     ccEff* tex = 0;
     ccClump* clump = 0;
-    float NO_DISP_FC;
-    float RANGE_T;
-    float DISP_FC;
+    float NO_DISP_FC = 7000.0f;
+    float RANGE_T = 2000.0f;
+    float DISP_FC = 5000.0f;
 
     if (id >= 0) {
         switch (effectStrTbl[id].type) {
