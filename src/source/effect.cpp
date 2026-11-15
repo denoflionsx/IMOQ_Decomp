@@ -4439,9 +4439,9 @@ ccEffect* effVirusCrystal(float* pos)
     return eff;
 }
 
-static inline void InitFragment(ccEffect* eff, float* p, float* a, float v, float r, int rn, int c)
+static inline void InitFragment(ccEffect* eff, float* p, float* a, float speed, float v, float r, int rn, int c)
 {
-    sceVu0ScaleVector(eff->speed, a, v * ((100.0f - (rn >> 8) % 50) / 100.0f));
+    sceVu0ScaleVector(eff->speed, a, speed);
     eff->velocity = v;
     eff->rotSpeed[0] = (rn >> 4) & 0x3C00;
     eff->rotSpeed[2] = (rn >> 8) & 0x3C00;
@@ -4467,7 +4467,6 @@ ccEffect* effWoodFragment(float* p, float* d, float v, float r, int n, int c)
     int i;
     float x;
 
-    x = 0.0f; // FAKEMATCH
     for (i = 0; i < n; i++) {
         rn = rand() >> 3;
         a[0] = 0.0f;
@@ -4483,7 +4482,8 @@ ccEffect* effWoodFragment(float* p, float* d, float v, float r, int n, int c)
         sceVu0ApplyMatrix(a, m, a);
         eff = effc->NewEffect((rn & 0xF) % 3 + 0x19, 0);
         if (eff) {
-            InitFragment(eff, p, a, v, r, rn, c);
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            InitFragment(eff, p, a, v * x, v, r, rn, c);
         }
     }
 
@@ -4499,7 +4499,6 @@ ccEffect* effEggshellFragment(float* p, float* d, float v, float r, int n, int c
     int i;
     float x;
 
-    x = 0.0f; // FAKEMATCH
     for (i = 0; i < n; i++) {
         rn = rand() >> 3;
         a[0] = 0.0f;
@@ -4515,7 +4514,8 @@ ccEffect* effEggshellFragment(float* p, float* d, float v, float r, int n, int c
         sceVu0ApplyMatrix(a, m, a);
         eff = effc->NewEffect((rn & 0xF) % 3 + 0x8a, 0);
         if (eff) {
-            InitFragment(eff, p, a, v, r, rn, c);
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            InitFragment(eff, p, a, v * x, v, r, rn, c);
         }
     }
 
@@ -4531,7 +4531,6 @@ ccEffect* effPotFragment(float* p, float* d, float v, float r, int n, int c)
     int i;
     float x;
 
-    x = 0.0f; // FAKEMATCH
     for (i = 0; i < n; i++) {
         rn = rand() >> 3;
         a[0] = 0.0f;
@@ -4547,7 +4546,8 @@ ccEffect* effPotFragment(float* p, float* d, float v, float r, int n, int c)
         sceVu0ApplyMatrix(a, m, a);
         eff = effc->NewEffect((rn & 0xF) % 3 + 0x8e, 0);
         if (eff) {
-            InitFragment(eff, p, a, v, r, rn, c);
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            InitFragment(eff, p, a, v * x, v, r, rn, c);
         }
     }
 
@@ -4563,7 +4563,6 @@ ccEffect* effBoneFragment(float* p, float* d, float v, float r, int n, int c)
     int i;
     float x;
 
-    x = 0.0f; // FAKEMATCH
     for (i = 0; i < n; i++) {
         rn = rand() >> 3;
         a[0] = 0.0f;
@@ -4579,7 +4578,8 @@ ccEffect* effBoneFragment(float* p, float* d, float v, float r, int n, int c)
         sceVu0ApplyMatrix(a, m, a);
         eff = effc->NewEffect((rn & 0xF) % 3 + 0x92, 0);
         if (eff) {
-            InitFragment(eff, p, a, v, r, rn, c);
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            InitFragment(eff, p, a, v * x, v, r, rn, c);
         }
     }
 
