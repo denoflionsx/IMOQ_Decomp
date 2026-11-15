@@ -2443,7 +2443,9 @@ short fsDelay[4] = { 0, 20, 17, 15 };
 void ccSkill::FallSystem()
 {
     int TC1;
+    int LAG;
     int TC2;
+    int TC3;
     sceVu0FVECTOR p;
     int n;
     float f;
@@ -2453,7 +2455,10 @@ void ccSkill::FallSystem()
     int i;
 
     TC1 = 20;
-    TC2 = 21;
+    // Unused
+    LAG = 1;
+    TC2 = TC1 + LAG;
+    TC3 = TC2 + LAG;
     if (count == 0) {
         if (ccCheckTarget(target)) {
             effMagicAttackSign(target, param->type & 0xFC);
@@ -2507,12 +2512,12 @@ void ccSkill::FallSystem()
                     }
 
                     r = r - 0.8f * r * (n % 101) / 100.0f;
-                    rr = DEG2RAD((n & 0x3F00) - 0x1000);
-                    p[2] = r * sinf(rr);
-                    r *= cosf(rr);
-                    rr = DEG2RAD((n << 8) & 0xFF00);
-                    p[0] = r * sinf(rr);
-                    p[1] = -r * cosf(rr);
+                    f = DEG2RAD((n & 0x3F00) - 0x1000);
+                    p[2] = r * sinf(f);
+                    rr = r * cosf(f);
+                    f = DEG2RAD((n << 8) & 0xFF00);
+                    p[0] = rr * sinf(f);
+                    p[1] = -rr * cosf(f);
                     p[3] = 1.0f;
                     p[2] += 500.0f + (zz + target->base->height);
                     if (!(p[2] < 900.0f) && ((worldman->GetFieldType() == 4 && game->dungeon == 0) || game->area == 2)) {
