@@ -542,12 +542,6 @@ static void ccRegisterRegularNpc();
 static void ccRegisterRandomNpc(int entNum);
 static void ccEntryRandomNpc();
 
-inline void SetBgColor(ccSystem* sys, unsigned int color)
-{
-    sys->bgColor = color;
-    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
-}
-
 static inline char* MessageNameOf(ccEvMsgData* msg)
 {
     return msg->name;
@@ -7452,7 +7446,7 @@ void ccEventStream(int num, int mf)
     ccMsgData m;
 
     bgcol = ccSys->bgColor;
-    SetBgColor(ccSys, 0);
+    ccSys->SetClearColor(0);
     tsmStrm = ccStartThread(ccThExecuteStream, 33, 0x1000);
     tsmStrm->param[0] = num;
     while (!(ccs = ccGetStreamAdrs())) {

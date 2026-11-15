@@ -496,12 +496,6 @@ static inline GROWTH_PARAM* GrowthOf(ccSaveData* s, int town)
     return &s->growth[town];
 }
 
-static inline void SetBgColor(ccSystem* sys, unsigned int color)
-{
-    sys->bgColor = color;
-    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
-}
-
 static inline int CanInvite(int id)
 {
     int ret = 0;
@@ -22452,7 +22446,7 @@ void ccMenuCtrl::GtHackMenu()
         menuNoiz->SetNoiz(0, 0, 0);
         StillOff();
         bgcol = ccSys->bgColor;
-        SetBgColor(ccSys, 0);
+        ccSys->SetClearColor(0);
         ccBreathThread(2);
         menuFade->DeleteFade(fade);
         for (;;) {

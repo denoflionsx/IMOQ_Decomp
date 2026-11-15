@@ -61,12 +61,6 @@ static void ccSetFileListDemo();
 static void ccSetFileListDesktop();
 static void ccSetFileListToppage();
 
-inline void SetBgColor(ccSystem* sys, unsigned int color)
-{
-    sys->bgColor = color;
-    *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
-}
-
 static inline void SetEnableReset(int f, ccGame* g)
 {
     g->enableReset = f;
@@ -439,7 +433,7 @@ restart:
     SetStatus(0, game);
     FlipOn(game);
     ccDeleteAllThread();
-    SetBgColor(ccSys, 0);
+    ccSys->SetClearColor(0);
     cc3d->Reset();
     tsm->Breath(2);
     font = fontDef;
