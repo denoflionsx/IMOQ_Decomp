@@ -1,6 +1,6 @@
 #line 2 "include/source/snddtbl_tables.inc"
-// Sound bank tables: where each bank lies in DATA/SNDDATA.BIN and the sizes of its header, sequence slots,
-// and body, with each entry's play type. tools/assets/assets.py regenerates this file from disc/.
+// Sound banks in DATA/SNDDATA.BIN: offset, header, sequence and body sizes, play type.
+// Generated from disc/ by tools/assets/assets.py.
 
 unsigned int commseTbl[3] = { 0x0, 25184, 1221984 };
 

@@ -1,6 +1,5 @@
 #line 2 "include/source/seWavTbl.inc"
-// Voice line tables: byte offset and size of each line in its VOICE or VOICE_E bank; {0, 0} is no line.
-// tools/assets/assets.py regenerates this file from disc/.
+// Voice lines: offset and size in VOICE or VOICE_E; {0, 0} is none. Generated from disc/ by tools/assets/assets.py.
 
 VOICE_DATA voiceKiteTbl[173] = {
     { 0x0, 52224 },
