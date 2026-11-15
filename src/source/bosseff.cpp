@@ -2569,7 +2569,7 @@ void ccBossEffMagicalBall::Spline(float* pos, float* p1, float* p2, float* p3, f
     float T2;
 
     T2 = time * time;
-    T3 = time * T2;
+    T3 = time * time * time;
     b1 = -0.5f * T3 + T2 - 0.5f * time;
     b2 = 1.0f + (1.5f * T3 + -2.5f * T2);
     b3 = 0.5f * time + (-1.5f * T3 + 2.0f * T2);
@@ -2955,7 +2955,7 @@ void HellSpecialExpress::Spline(float* pos, float* p1, float* p2, float* p3, flo
     float T2;
 
     T2 = time * time;
-    T3 = time * T2;
+    T3 = time * time * time;
     b1 = -0.5f * T3 + T2 - 0.5f * time;
     b2 = 1.0f + (1.5f * T3 + -2.5f * T2);
     b3 = 0.5f * time + (-1.5f * T3 + 2.0f * T2);
@@ -5240,7 +5240,13 @@ void ccBossEffStarDustFlash::_Concentrate(STAR_T* star)
         sceVu0ApplyMatrix(offset, mat, offset);
         sceVu0AddVector(posP, posP, offset);
         ccTransPosP2W(star->p, posP);
-        t = star->dist3D <= 0.0f ? 0.0f : dist3D / star->dist3D;
+        if (star->dist3D <= 0.0f) {
+            t = 0.0f;
+        }
+        else {
+            t = dist3D / star->dist3D;
+        }
+
         if (t < 0.0f) {
             t = 0.0f;
         }
