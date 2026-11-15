@@ -634,7 +634,8 @@ static void ccLoadStreamOnMemReadTh(ccTscb* tsm)
             }
 
             rsize = MinU(rsize, rest);
-            ccCd->ReadSt((rsize + 0x7FF) >> 11, radrs);
+            sect = (rsize + 0x7FF) >> 11;
+            ccCd->ReadSt(sect, radrs);
             rp->SetWriteBlock(rsize);
             rest -= rsize;
         }
