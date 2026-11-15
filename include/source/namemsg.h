@@ -3,7 +3,7 @@
 #ifndef NAMEMSG_H
 #define NAMEMSG_H
 
-// NUL-separated lines; an empty line ends the message. STR_WARNING is Shift-JIS
+// NUL-separated lines, empty line ends; STR_WARNING is Shift-JIS
 static char* STR_YES = "YES\0";
 static char* STR_NO = "NO\0";
 static char* STR_YES_J = "YES";

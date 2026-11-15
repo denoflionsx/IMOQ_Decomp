@@ -1,6 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\itemlist.cpp"
 
-// Item and equipment code lists drawn from by area, shop, and reward tables.
+// Item and equipment codes for area, shop and reward tables
 
 static int ItemBoxList00[130] = {
     720896, 720897, 720932, 720933, 720896, 720897, 720934, 720935, 720896, 720897, 720936, 720937, 720896, 720897,

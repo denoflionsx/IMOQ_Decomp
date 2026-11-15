@@ -114,7 +114,7 @@ class ccModelDmaNormal;
 class ccModelDmaST;
 class ccModelDmaVertex;
 
-// Shadow-volume VIF blocks: normals, polygon batches, edge batches (24 max)
+// Shadow-volume VIF blocks: normals, polygon and edge batches (24 max)
 
 // VU1 entry points for the polygon and edge batches
 extern unsigned int mc_DrawShadow2[];

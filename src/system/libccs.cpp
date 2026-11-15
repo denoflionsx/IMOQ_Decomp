@@ -1069,7 +1069,7 @@ void ccAnmChunk::ConvLCNum2ALCNum(ccStreamReader* readPtr, unsigned char*& dataP
 
 static ccAnmIndexCntTbl ALCNumTbl[1024];
 
-// Converts index numbers, trims the chunk, links coordinates to parents
+// Converts indices, trims the chunk, links coordinates to parents
 void ccStream::MakeAnimeIndex(ccAnmChunk* anmChunk)
 {
     ccAnmIndexCntTbl* tbl;
@@ -1286,7 +1286,7 @@ void ccStream::CompleteChunk()
         }
     }
 
-    // Clump shadow models become their parent's shadow, leaving the clump
+    // Clump shadow models move to their parent's shadow
     for (ccs = ccscRoot; ccs; ccs = ccs->next) {
         if (ccs->shadowChunkFlag) {
             for (clumpChunk = ccs->clumpChunkRoot; clumpChunk; clumpChunk = clumpChunk->next) {

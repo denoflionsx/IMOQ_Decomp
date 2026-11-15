@@ -1,4 +1,4 @@
-// Modern build only: GCC runtime entry points over the game's libgcc
+// Modern build only: GCC runtime names over the game's libgcc
 
 extern double dpadd(double a, double b);
 extern double dpsub(double a, double b);
@@ -139,7 +139,7 @@ void __cxa_guard_abort(long long* guard)
 {
 }
 
-// MSL can throw (length_error); the game never makes it. A throw halts.
+// MSL can throw length_error, the game never does; a throw halts
 void* __cxa_allocate_exception(unsigned int size)
 {
     __builtin_trap();

@@ -1164,7 +1164,7 @@ void ccBossKyvia04::SwitchDeadCheck()
     }
 }
 
-// Next core at each core point; final form after the last floor
+// Next core at each core point; final form after the last
 void ccBossKyvia04::CheckDiscMove()
 {
     int flg;

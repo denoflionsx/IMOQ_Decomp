@@ -20,7 +20,7 @@ public:
     /* 0x10 */ sceVu0FVECTOR matrix[4];
 
 #ifdef LIBCC3D_IMPL
-    // libcc3d never constructs its defaultCamera and defines the destructor
+    // libcc3d defines the destructor and never constructs defaultCamera
     ~ccCam();
 #else
     ccCam()

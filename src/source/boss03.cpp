@@ -1029,7 +1029,7 @@ void ccBoss03::SetupLeafObjPtr()
     }
 }
 
-// Leaf names end in "af" or two digits; returns the leaf's slot
+// Leaf names end in "af" or two digits; returns its slot
 int ccBoss03::_GetLeafIndex(ccSubstSearchTbl* tbl)
 {
     char* name;

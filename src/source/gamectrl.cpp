@@ -603,7 +603,7 @@ inline ccSpcChar* SpcCharOf(ccChar* c)
     return (ccSpcChar*)c;
 }
 
-// Enemies, then objects, then party. f adds the wider arc; 2 cycles
+// Enemies, objects, then party; f widens the arc; 2 cycles
 static ccChar* ccSelectTarget(int f)
 {
     ccCondition* con;

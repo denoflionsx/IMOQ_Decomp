@@ -10,7 +10,7 @@
 // The library uses t0 ($8) as scratch
 #define VU_SET_FLOAT(reg, value) __asm__ volatile("mfc1 $8,%0\n\tqmtc2 $8,$vf" #reg : : "f"(value) : "$8")
 #define VU_SET(reg, value) __asm__ volatile("qmtc2 %0,$vf" #reg : : "r"(value))
-// The SDK's assembler names ACC and Q without `$`; current ones need it
+// The SDK assembler takes ACC and Q without `$`; current ones need it
 #if __GNUC__ < 3
 #define VU_ACC "ACC"
 #define VU_Q "Q"
@@ -19,7 +19,7 @@
 #define VU_Q "$Q"
 #endif
 
-// Only inline assembly reaches these; a current GCC would drop them
+// Reached only from inline assembly; current GCC would drop them
 #if __GNUC__ < 3
 #define ASM_USED
 #else
@@ -65,7 +65,7 @@ void sceVu0ApplyMatrix(float v0[4], float m0[4][4], float v1[4])
     VU_STORE(9, v0, 0);
 }
 
-// Whole-routine assembly keeps the library's registers and trapping addi
+// Whole-routine assembly: the library's registers and trapping addi
 void sceVu0MulMatrix(float m0[4][4], float m1[4][4], float m2[4][4])
 {
     __asm__ volatile(

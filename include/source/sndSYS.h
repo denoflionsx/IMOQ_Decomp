@@ -4,7 +4,7 @@
 
 #include "types.h"
 
-// Offset in DATA/SNDDATA.BIN, then part sizes; empty slots are 0
+// DATA/SNDDATA.BIN offset, then part sizes; 0 = empty
 class SQ_LOAD {
 public:
     /* 0x00 */ int ofs;

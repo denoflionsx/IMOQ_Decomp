@@ -1,7 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\setbl.cpp"
 #include "source/sndlib.h"
 
-// Effect codes, notes and velocities per party member and enemy category
+// Effect codes, notes, velocities per member and enemy category
 
 static SE_NT spc0SeData[13] = {
     { 21, 0, 0, 0 },

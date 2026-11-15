@@ -105,7 +105,7 @@ ccChunkIndex* ccGetExternalCCSIndex(const ccChunkIndex* index)
     return index->path[0] == '#' ? index->chunk->index : (ccChunkIndex*)index;
 }
 
-// EXT names match external indices; others resolve the reference first
+// EXT names match external indices; others resolve first
 ccChunkIndex* ccMatchIndex(const ccSearchChunkName& match, const ccChunkIndex* index)
 {
     int f;

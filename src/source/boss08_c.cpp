@@ -1527,7 +1527,7 @@ void ccBoss08_c::Slave()
     }
 }
 
-// Creates sixteen eyes at random points on a shell around the boss
+// Sixteen eyes at random points on a shell around the boss
 void ccBoss08_c::SetupSlave()
 {
     ccBoss08Eye* eye;

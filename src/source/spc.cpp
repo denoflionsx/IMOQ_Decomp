@@ -41,7 +41,7 @@ inline void StopLattice(ccLattice* l)
     l->cFlag = 1;
 }
 
-// First five floats: WORLD_MAN::SetCharPosition's in/out record
+// First five floats: SetCharPosition's in/out record
 
 int ccAISysMsgSendP(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time, int p, void* data);
 

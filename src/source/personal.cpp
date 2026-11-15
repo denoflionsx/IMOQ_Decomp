@@ -7058,7 +7058,7 @@ void ccAI::ChatMessageChatCmdAccept(int cmd)
     }
 }
 
-// Every third hit; low HP queues note 0x10016, light hits cancel it
+// Every third hit; low HP queues note 0x10016, light hits cancel
 void ccAI::ChatMessageDamage(int dmg)
 {
     ccSpcChar* bp;
@@ -8125,7 +8125,7 @@ int ccAI::CheckSkillMask()
     return skillMask;
 }
 
-// Damage estimate scaled by job fit; flags weak/guarded attribute
+// Damage estimate by job fit; flags weak/guarded attributes
 int ccSkillDamageValue(ccChar* cp, ccChar* tp, int sid)
 {
     int dmg;
@@ -8639,7 +8639,7 @@ int ccAI::ResurrectSPC()
     return 0;
 }
 
-// Null target: lowest HP under rate percent; 1 if it acts itself
+// Null target: lowest HP under rate%; 1 if it acts itself
 int ccAI::HealSPC(ccChar* target, float rate)
 {
     int i;

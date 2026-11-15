@@ -15,7 +15,7 @@ typedef struct {
     void* data;
     char name[1024];
 } McNameReq; /* size 0x414 */
-// Get-info reuses size, offset and headLen as format/free/type flags
+// Get-info reuses size, offset, headLen as format/free/type
 typedef struct {
     int fd;
     int port;

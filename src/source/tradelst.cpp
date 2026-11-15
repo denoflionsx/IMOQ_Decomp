@@ -1,7 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\tradelst.cpp"
 #include "source/ccSaveData.h"
 
-// Trade lists: the items characters offer and accept in trades.
+// Items characters offer and accept in trades
 
 short spcTradeRateTbl[17][14] = {
     { 10, 10, 13, 7, 10, 9, 10, 13, 7, 13, 7, 7, 7, 7 },

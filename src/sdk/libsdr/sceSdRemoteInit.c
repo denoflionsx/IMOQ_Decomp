@@ -7,7 +7,7 @@
 // EE argument slots are 8 bytes
 #define va_arg(ap, type) (*(type*)(((ap) += ((sizeof(type) + 7) & ~7)) - ((sizeof(type) + 7) & ~7)))
 
-// Unused; pads to sbuff's 64-byte alignment, so its size is a guess
+// Unused padding to sbuff's 64-byte alignment; size is a guess
 static unsigned char stack[0x130];
 static upointer sbuff[16] __attribute__((aligned(64)));
 static sceSifClientData sceSd_gCd;

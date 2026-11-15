@@ -891,7 +891,7 @@ void ccFellow::Action()
         }
     }
 
-    // Dead 3/4: fade out; the dead linger as half-transparent ghosts
+    // Dead 3/4 fade out, then linger half-transparent
     if (condition.dead == 3 || condition.dead == 4) {
         switch (actNum) {
         case 10: {

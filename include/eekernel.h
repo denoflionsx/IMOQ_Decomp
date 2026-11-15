@@ -14,7 +14,7 @@ struct SemaParam {
 struct ThreadParam {
     /* 0x00 */ int status;
 #ifdef __MWERKS__
-    // The function-pointer spelling changes MWCC's code for ccMenuCtrl::InuMenu.
+    // A function-pointer type changes ccMenuCtrl::InuMenu's code
     /* 0x04 */ void* entry;
 #else
     /* 0x04 */ void (*entry)(void*);

@@ -321,7 +321,7 @@ void _getAllRefs(MpegDecoder* dec, int x, int y, int mbflags, int motion_type, i
             }
         }
         else {
-            // Here fld picks references: 0 previous frame, 1 this frame's first field
+            // fld picks references: 0 previous frame, 1 this frame's first field
             int bottom;
 
             fields[0][0] = dec->forwTop;
@@ -539,7 +539,7 @@ static void _doMC(MpegDecoder* dec, int idx)
     }
 }
 
-// Hand-written MMI kernels. Source rows cross a macroblock after rows0
+// Hand-written MMI kernels; source rows cross a macroblock after rows0
 // Luma skips chroma bytes; chroma does Cb and Cr separately
 void _rix_000(MCRefDesc* desc)
 {

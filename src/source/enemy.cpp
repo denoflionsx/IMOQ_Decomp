@@ -1495,7 +1495,7 @@ unsigned char ccEnemy::checkSkillRange(ccChar* ch, float range)
     return ret;
 }
 
-// Weakest enemy under half life, first eligible enemy, or least tolerant player
+// Weakest enemy under half life, first eligible, or least tolerant player
 ccChar* ccEnemy::selectSkillTarget(int sid, ccSkillParam* spp)
 {
     ccChar* cmnd;
@@ -1551,7 +1551,7 @@ ccChar* ccEnemy::selectSkillTarget(int sid, ccSkillParam* spp)
     return ret;
 }
 
-// Charm/confusion force the basic attack; interrupt skills go first
+// Charm/confusion force the basic attack; interrupts first
 unsigned char ccEnemy::selectAttack()
 {
     ccEnemySkill* lst;

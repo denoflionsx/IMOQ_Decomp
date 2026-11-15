@@ -5,7 +5,7 @@
 #include "string.h"
 #include "types.h"
 
-// Negative sema means no-wait; result points to caller's reply storage
+// Negative sema: no wait; result points to the caller's reply
 #define FS_HEADER                                                                                                                                                        \
     int sema;                                                                                                                                                            \
     void* result;                                                                                                                                                        \

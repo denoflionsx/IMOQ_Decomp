@@ -1031,7 +1031,7 @@ void ccDtMenu::ControllerMenuDisp()
         break;
     }
 
-    // Button arrows for the camera type; ctrl 0x40 and 0x20 flip them
+    // Camera-type button arrows; ctrl 0x40/0x20 flip them
     menuWindow->SetType(1);
     switch (saveData->camType) {
     case 0:

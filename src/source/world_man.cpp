@@ -1493,7 +1493,7 @@ static inline int CheckWeather(int fieldType, int weather)
     return weather;
 }
 
-// Keywords seed the rolls; keyword parameters, then event areas, override them
+// Keywords seed the rolls; keyword parameters, then event areas override
 void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
 {
     int i;

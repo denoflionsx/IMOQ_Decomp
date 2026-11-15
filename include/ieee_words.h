@@ -84,7 +84,7 @@ typedef union {
         (d) = sl_u.value; \
     } while (0)
 
-// Newlib variant for EE floats: no infinities, NaNs or denormals
+// EE floats: no infinities, NaNs or denormals
 #define FLT_UWORD_IS_FINITE(x) 1
 #define FLT_UWORD_IS_NAN(x) 0
 #define FLT_UWORD_IS_ZERO(x) ((x) < 0x00800000)

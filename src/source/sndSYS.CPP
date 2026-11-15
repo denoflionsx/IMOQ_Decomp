@@ -81,7 +81,7 @@ static int seNum;
 static int sifDmaFalse;
 static int sifRpcFalse;
 static int cmdBuff[16];
-// Sent to sndbase through SIF, like the other 64-aligned buffers here
+// Sent to sndbase over SIF, like the other 64-aligned buffers
 CCSND_ADD sndAddr __attribute__((aligned(64)));
 ccSound* ccSnd;
 static sceCslCtx msinCtx;

@@ -1,5 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\efftblB.cpp"
-// Particle generator and force-field parameters for effect set B.
+// Effect set B particle generators and force fields
 
 #include "libvu0.h"
 #include "source/particle.h"

@@ -962,7 +962,7 @@ static inline void DrainAlpha4(ccMenuCtrl* m)
     SetAlpha4(a, m->menuDrain);
 }
 
-// Draws the menu and HUD (minimap, gauges, party panels) each frame
+// Menu and HUD (minimap, gauges, party panels), every frame
 void ccMenuCtrl::Disp()
 {
     ccMenuList* ml;
@@ -7505,7 +7505,7 @@ static inline float& WidthOf(ccCharBaseParam* base)
 }
 
 #pragma opt_lifetimes on
-// Target for the previous menu's skill or item; area skills fill subTarget
+// Target of the previous menu's skill or item; area skills fill subTarget
 void ccMenuCtrl::TargetMenu()
 {
     ccMenuList* ml;
@@ -7916,7 +7916,7 @@ static inline int HalfUp(int v)
     return (v + 1) / 2;
 }
 
-// Drains the target, rolls erosion side effects, evolves the bracelet
+// Drains the target, rolls erosion effects, evolves the bracelet
 void ccMenuCtrl::DataDrainMenu()
 {
     ccMenuList* ml;
@@ -10841,7 +10841,7 @@ void ccMenuCtrl::PartyMenu()
     }
 }
 
-// Refused if unreachable by mail or no free slot; joins through ccThPartyAdd
+// Refused if unreachable or no free slot; joins via ccThPartyAdd
 void ccMenuCtrl::PartyInMenu()
 {
     ccMenuList* ml;
@@ -11509,7 +11509,7 @@ void ccMenuCtrl::LogoutMenu()
     }
 }
 
-// Picks the camera control type; the diagram loads on its own thread
+// Camera control type; the diagram loads on its own thread
 void ccMenuCtrl::ControllerMenu()
 {
     ccMenuList* ml;
@@ -12624,7 +12624,7 @@ void ccMenuCtrl::StrwinMenuDisp()
     }
 }
 
-// Player-character talk; the first also opens their trade record
+// Player-character talk; the first opens their trade record
 void ccMenuCtrl::SpcMenu()
 {
     ccMenuList* ml;
@@ -16114,7 +16114,7 @@ void ccMenuCtrl::TalkMenu()
     }
 }
 
-// Saved trade lists, except town traders 66..79: three fixed deals
+// Saved trade lists; town traders 66..79 have three fixed deals
 void ccMenuCtrl::TradeMenu()
 {
     ccMenuList* ml;
@@ -19875,7 +19875,7 @@ void ccMenuCtrl::ItemDrawMenu()
     }
 }
 
-// Two columns of eight; reverseHead bits dim items that cannot be carried
+// Two columns of eight; reverseHead bits dim uncarriable items
 void ccMenuCtrl::ItemDrawMenuDisp()
 {
     ccMenuList* ml;
@@ -20188,7 +20188,7 @@ void ccMenuCtrl::GateMenu()
     ccMsg->DispMsg(&m, 0);
 }
 
-// Random learned words until the address is unused; protected areas hack first
+// Random learned words until unused; protected areas hack first
 void ccMenuCtrl::GtRandomMenu()
 {
     ccMenuList* ml;
@@ -20742,7 +20742,7 @@ static int ccGetGtNewColor(int w0, int w1, int w2, int x0, int x1, int x2, int n
     return col[i];
 }
 
-// Table markers are coloured by rank against the other two words
+// Markers coloured by rank against the other two words
 void ccMenuCtrl::GtNewMenuDisp()
 {
     ccMenuList* ml;
@@ -23794,7 +23794,7 @@ void ccMenuCtrl::AreaInfoMenu()
     }
 }
 
-// Stream and clump name per character; row 18 is the alternate player
+// Stream and clump names per character; row 18: alternate player
 static char* menuFaceCcsList[38] = {
     "xwin_f00", "TEX_xwin_f00",
     "xwin_f00", "TEX_xwin_f01",

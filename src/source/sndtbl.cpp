@@ -1,7 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\sndtbl.cpp"
 #include "source/sndlib.h"
 
-// Effect programs, sequence ports and volumes, streamed BGM pairs
+// Effect programs, sequence ports, volumes, streamed BGM pairs
 
 SETBL seData[237] = {
     { 0, 0, 0, 62, 127, 127, 256 },

@@ -636,7 +636,7 @@ void kyviaCore::StartInit()
     ConeVoiceCou = 0;
 }
 
-// Battle start: both auras, inactive one paused; sets the damage threshold
+// Battle start: both auras, inactive paused; sets the damage threshold
 void kyviaCore::ActionStart()
 {
     float OffSet[4];
@@ -895,7 +895,7 @@ void kyviaCore::Think()
     condition.hold = 0;
 }
 
-// Speeds off and fades out, then returns with the other attribute
+// Leaves, fades, returns with the other attribute
 void kyviaCore::ThinkESCAPE()
 {
     switch (ThinkProccess) {

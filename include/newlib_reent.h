@@ -128,7 +128,7 @@ struct _reent {
     /* 0x1E4 */ struct __sFILE __sf[3];
 }; /* size 0x2F0, 0x2EC in newlib 1.8 */
 
-// The standard streams point into the structure itself; rand's seed starts at 1.
+// Standard streams point into the structure; rand's seed starts at 1
 #define _REENT_INIT(var) \
     { \
         0, &var.__sf[0], &var.__sf[1], &var.__sf[2], 0, "", 0, "C", 0, 0, 0, 0, 0, 0, 0, 0, \

@@ -289,7 +289,7 @@ ccBoss05::~ccBoss05()
     delete[] (ccBoss05Brother*)slaveCtrl[0];
 }
 
-// When PPcount expires, PP refills and the brothers are protected
+// PPcount expired: PP refills, brothers protected
 void ccBoss05::CalcRealEx(int flag)
 {
     ccBossParamData* dt;
@@ -1226,7 +1226,7 @@ void ccBoss05::OnThinkTornade()
     }
 }
 
-// A brother charges a random skill; fires when the start effect ends
+// A brother charges a random skill, fired when the start effect ends
 void ccBoss05::OnThinkSkill()
 {
     ccSetDirc(&dirc[2], targetDirc, 0x100);

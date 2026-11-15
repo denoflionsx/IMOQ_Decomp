@@ -807,7 +807,7 @@ void ccCoord::SetMatrix_PosRotZYX(float* pos, float* rot)
     ccSys->spadAdrs = (upointer)s;
 }
 
-// Rebuilds stale matrices root-down; VI1 stacks parents, VI2 marks the topmost stale
+// Rebuilds stale matrices root-down; VI1 stacks parents, VI2 marks the top stale one
 void ccCoord::_SetLWMatrix()
 {
 #ifdef __MWERKS__
@@ -888,7 +888,7 @@ void ccCoord::_SetLWMatrix()
     int n;
     int top;
 
-    // The chain to the root; top is the stale coord nearest the root, else this
+    // Chain to the root; top: stale coord nearest the root, else this
     n = 0;
     top = 0;
     for (c = this; c; c = c->parent) {
@@ -913,7 +913,7 @@ void ccCoord::_SetLWMatrix()
 #endif
 }
 
-// World transparency through the parent chain; refreshes stale links
+// World transparency along the parent chain; refreshes stale links
 float ccCoord::_GetTransparency()
 {
     class S {
@@ -3582,7 +3582,7 @@ static inline void InitModelPacket(ccModel_ModelD0* d0, ccModel_ModelD1* d1, _sc
 
 // ccModel::Draw calls this out of line
 #pragma auto_inline off
-// Builds tags on first use; queues a CALL with texture offsets
+// Tags built on first use; queues a CALL with texture offsets
 _sceDmaTag* ccSetModelPacket(ccDrawModelParam* param)
 {
     ccModel_ModelPacket* pk;

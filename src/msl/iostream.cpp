@@ -78,13 +78,13 @@ public:
     }; /* size 0xC */
 };
 
-// Unlinked key function: retail's type records start with this class's
+// Unlinked key function; retail's type records start here
 const char* ios_base::failure::what() const
 {
     return what_.data_.ptr_;
 }
 
-// Partial MSL locale; the empty id() leaves a guard-only static initializer
+// Partial MSL locale; empty id() leaves a guard-only initializer
 class locale {
 public:
     class id {
