@@ -1498,10 +1498,10 @@ unsigned char ccEnemy::checkSkillRange(ccChar* ch, float range)
 // Weakest enemy under half life, first eligible enemy, or least tolerant player
 ccChar* ccEnemy::selectSkillTarget(int sid, ccSkillParam* spp)
 {
-    float perMin;
-    float per;
-    ccChar* ret;
     ccChar* cmnd;
+    ccChar* ret;
+    float per;
+    float perMin;
 
     ret = 0;
     perMin = -1.0f;
@@ -1512,7 +1512,7 @@ ccChar* ccEnemy::selectSkillTarget(int sid, ccSkillParam* spp)
     ccTolerance* tot;
 
     if (spp->type & 0x40000) {
-        for (cmnd = cmndEneRoot; cmnd; cmnd = cmnd->cmndLink) {
+        for (cmnd = cmndEneRoot; cmnd; cmnd = cmnd->GetCmndLink()) {
             if (checkSkillRange(cmnd, spp->triggerRange)) {
                 per = ((ccEnemy*)cmnd)->lifeRate;
                 if (per < 0.5f && (perMin > per || perMin == -1.0f)) {
@@ -1523,14 +1523,14 @@ ccChar* ccEnemy::selectSkillTarget(int sid, ccSkillParam* spp)
         }
     }
     else if (spp->type & 0x10000) {
-        for (cmnd = cmndEneRoot; cmnd; cmnd = cmnd->cmndLink) {
+        for (cmnd = cmndEneRoot; cmnd; cmnd = cmnd->GetCmndLink()) {
             if (checkSkillRange(cmnd, spp->triggerRange) && !ccCheckTargetConditionBySkill(cmnd, sid)) {
                 return cmnd;
             }
         }
     }
     else if (spp->type & 0x20000) {
-        for (cmnd = cmndPcRoot; cmnd; cmnd = cmnd->cmndLink) {
+        for (cmnd = cmndPcRoot; cmnd; cmnd = cmnd->GetCmndLink()) {
             if (checkSkillRange(cmnd, spp->triggerRange) && !ccCheckTargetConditionBySkill(cmnd, sid) && ccCheckConditionSkillSuccess(cmnd, sid)) {
                 if (((ccEntryObj*)cmnd)->ccs2Flag) {
                     per = 2000.0f;
