@@ -147,6 +147,11 @@ class ccEvOperate {
 public:
     signed short num;
     signed short except;
+
+    int GetExcept()
+    {
+        return except;
+    }
 };
 
 class ccEvRoom {
@@ -797,11 +802,6 @@ static inline int FriendshipOf(ccSaveData* data, int id)
 
     d = &data->spcParam[id];
     return d->friendship;
-}
-
-static inline int OperateExceptOf(ccEvOperate* record)
-{
-    return record->except;
 }
 
 static inline int CheckPartyMemberFlag(ccSaveData* data, int member)
@@ -1511,7 +1511,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvOperate) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (!OperateExceptOf(eos)) {
+                if (!eos->GetExcept()) {
                     if (eos->num == -1) {
                         if (!(operate & (1 << operateSet))) {
                             onum1++;
@@ -1521,7 +1521,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                         onum1++;
                     }
                 }
-                else if (OperateExceptOf(eos) == 1) {
+                else if (eos->GetExcept() == 1) {
                     if (eos->num == -1) {
                         if (operate & (1 << operateSet)) {
                             onum1++;
