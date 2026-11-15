@@ -15921,14 +15921,14 @@ void ccMenuCtrl::BreedingMenuDisp()
 // Opens the chosen line; traders describe an offer instead
 void ccMenuCtrl::TalkMenu()
 {
+    ccCharBaseParam* base;
     ccEvMsgData** msgp;
+    ccEvMsgData* msg;
     int tf;
     int i;
+    ccItemList* il;
     char str[3][62];
     char strN[33];
-    ccEvMsgData* msg;
-    ccCharBaseParam* base;
-    ccItemList* il;
     int ln;
     int mn;
 
@@ -15963,8 +15963,6 @@ void ccMenuCtrl::TalkMenu()
                         }
 
                         if (talkNum >= 0) {
-                            ccMsgData m;
-
                             talkTradeFlag = 0;
                             il = tpcTradeList[base->id - 66][talkNum];
                             ln = 0;
@@ -16022,6 +16020,8 @@ void ccMenuCtrl::TalkMenu()
                                 strcat(str[ln], ccGetItemName(il[3].category, il[3].id));
                                 strcat(str[ln], "#W.");
                             }
+
+                            ccMsgData m;
 
                             m.emode = 0;
                             m.str[0] = 0;
