@@ -100,7 +100,8 @@ void a2m(float (*m)[4], float* a)
     float c;
 
     sceVu0UnitMatrix(m);
-    sceVu0ScaleVector(s, a, sinf(a[3]));
+    c = sinf(a[3]);
+    sceVu0ScaleVector(s, a, c);
     c = cosf(a[3]);
     for (i = 0; i < 3; i++) {
         sceVu0ScaleVector(xyz[i], a, a[i]);
