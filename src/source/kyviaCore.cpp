@@ -1582,12 +1582,17 @@ int kyviaCore::EntrySlave(int sn, int on)
     return ret;
 }
 
+inline kyviaGomora* kyviaCore::GetGomoraTbl()
+{
+    return (kyviaGomora*)slaveCtrl[0];
+}
+
 void kyviaCore::StepGomoraList()
 {
-    int i;
     kyviaGomora* slv;
+    int i;
 
-    slv = (kyviaGomora*)slaveCtrl[0];
+    slv = GetGomoraTbl();
     for (i = 0; i < 5; i++) {
         slv->NextGList();
         slv++;

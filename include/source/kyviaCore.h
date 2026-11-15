@@ -10,6 +10,7 @@ class ccAnm;
 class ccBossCam;
 class ccClump;
 class ccParticleGenerator;
+class kyviaGomora;
 
 class kyviaCore : public ccBoss {
 public:
@@ -118,6 +119,7 @@ public:
     void SetEnterPos(float* Setpos);
     void SetSpPoint();
     int EntrySlave(int sn, int on);
+    kyviaGomora* GetGomoraTbl();
     void StepGomoraList();
     void StepAllGomoraList();
     int KillGomora();
