@@ -31,13 +31,11 @@
     \label:
 .endm
 
-
 # A label referenced by a jumptable.
 .macro jlabel label, visibility=local
     .\visibility \label
     \label:
 .endm
-
 
 # A data symbol.
 .macro dlabel label, visibility=global
@@ -50,7 +48,6 @@
 .macro enddlabel label
     .size \label, . - \label
 .endm
-
 
 # Label to signal the symbol haven't been matched yet.
 .macro nonmatching label, size=1

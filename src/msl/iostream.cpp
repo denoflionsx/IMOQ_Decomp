@@ -77,7 +77,7 @@ public:
     }; /* size 0xC */
 };
 
-// Not linked. It is the key function: retail's type records start with this class's, ahead of exception's
+// Unlinked key function: retail's type records start with this class's
 const char* ios_base::failure::what() const
 {
     return what_.data_.ptr_;

@@ -29,10 +29,9 @@ WIBO = 'tools/toolchain/wibo'
 PATCHER = 'tools/buildtools/elf_patcher.py'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -enum min -str readonly -Iinclude -Isrc'
 # Settings by source directory: "dir/" covers its units; a unit key overrides.
-# MWCC: game code is 3.0.1; runtime and MSL are 3.0. Retail has no debug records for the runtime or dtmenu.
+# MWCC 3.0.1 for the game, 3.0 for the runtime and MSL; `-sym off` where retail has no debug records.
 MWCC_DEFAULT = dict(version='3.0.1', flags='-O2,p -inline auto,level=8', prefix=True)
-# Retail compiled the game against a precompiled header: the inline functions of the engine's headers have
-# code but no debug records, and every unit's compiler names start past the header's.
+# Retail precompiled the engine headers: their inlines have no debug records, unit names start past them.
 PREFIX = 'include/prefix.pch'
 PREFIX_OUT = 'build/prefix.mch'
 # Retail's data symbols: MWCC units drop external data the link stripped.
@@ -67,9 +66,8 @@ GAS_VERSION = '2.9-dtls13010'
 # Retail's exception table is empty; compiled ones are not linked.
 DATA_SECTIONS = {'.data', '.rodata', '.sdata', '.sbss', '.bss', '.init', '.vtables', '.exception', '.exceptix'}
 AS_FLAGS = '-EL -march=r5900 -mabi=o64 -G0 -no-pad-sections -mno-pdr -mno-branch-relocs -Iinclude'
-# `--modern` / `ninja modern`: non-matching R5900 objects from a current GCC, in build/modern.
-# EABI with 64-bit registers is retail's ABI; `long` is 32-bit there (see include/types.h).
-# The game halts with null stores and puns types freely.
+# `ninja modern`: non-matching current-GCC build in build/modern, retail's EABI (64-bit registers, 32-bit long).
+# The game halts with null stores and puns types, hence the -f flags.
 MODERN_FLAGS = ('-EL -march=r5900 -mabi=eabi -mgp64 -mlong32 -mhard-float -msingle-float -mno-abicalls -fno-pic -G0 -O2 '
                 '-ffreestanding -fno-strict-aliasing -fno-delete-null-pointer-checks -fwrapv -nostdinc -Iinclude -Isrc')
 MODERN_COMPILERS = {
@@ -726,7 +724,7 @@ def configure(noclean, objdiff, modern):
                                    and f"build/{piece['path']}.o" in context['link_objects'])
                 if piece['compiled'] or (piece['unit'] in context['linked'] and not assembly_linked):
                     owned_sections[piece['unit']].add(piece['section'])
-                # Source owns vtables and small bss once the assembly copy leaves the link; that copy names what retail kept.
+                # Unlinked assembly copies of vtables and .sbss name what retail kept.
                 if (piece['unit'] in retail_names and piece['section'] in ('.vtables', '.sbss') and piece['path'] is not None
                         and f"build/{piece['path']}.o" not in context['link_objects']):
                     retail_names[piece['unit']].setdefault(piece['section'], set()).update(

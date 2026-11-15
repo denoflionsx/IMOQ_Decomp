@@ -494,7 +494,7 @@ def main():
     arguments += [argument for local, retail in sorted(bound_data.items()) for argument in ('--redefine-sym', f'{local}={retail}')]
     if args.text_align:
         arguments += ['--set-section-alignment', f'.text={args.text_align}']
-    # GCC marks even an empty .text with gcc2_compiled.; the linker cannot place a section without contents.
+    # GCC labels even an empty .text (gcc2_compiled.); the linker cannot place an empty section.
     text = read_elf(data).get_section_by_name('.text')
     empty = ['.text'] if text is not None and text['sh_size'] == 0 else []
     for section in [*gone, *empty, '.discard', *([] if args.keep_ctors else ['.ctor']), '.debug', '.line', '.mdebug', '.mdebug.eabi64']:

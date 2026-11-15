@@ -562,7 +562,7 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
         float offset[4];
         float mat[4][4];
 
-        // FAKEMATCH: dead initializer
+        // Unused
         float drad = 6.2831855f / m_elmNum;
         float rad = 0.0f;
         float tan;

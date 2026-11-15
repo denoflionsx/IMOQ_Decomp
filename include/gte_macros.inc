@@ -93,7 +93,6 @@
     cop2op 0x16, 0x2E
 .endm
 
-
 ## Instructions which take an argument
 # gbg: arg is 5 bit wide
 # sf : arg is 1 bit wide
@@ -126,7 +125,6 @@
 .macro gpl sf
     cop2op 0x1A, 0x3E, sf = \sf
 .endm
-
 
 ## Convenience macros
 

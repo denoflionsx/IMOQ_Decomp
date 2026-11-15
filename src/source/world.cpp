@@ -761,7 +761,7 @@ char* tobjAnm[5] = {
     "ANM_sft4s1a",
     "ANM_sft5sle0",
 };
-// Minimap icon rects and anchors per field type; retail's link dropped field L's and the unused DUNGEON icons
+// Minimap icon rects and anchors per field type (field L's and DUNGEON's unlinked)
 FIELDMAPICON FA_DUNGEON;
 FIELDMAPICON FA_KEYOBJECT[2] = {
     { 114, 12, 18, 18, 9, 9 },
@@ -2987,7 +2987,7 @@ void WORLD::SetCenter(float x, float y)
     field->mx = x / 600.0f;
     field->my = y / 600.0f;
 
-    // FAKEMATCH
+    // Unused
     addx = field->mx;
     addy = field->my;
     for (i = 0; i < 40; i++) {
