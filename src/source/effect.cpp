@@ -3951,7 +3951,8 @@ ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr)
         z0 = pp[2];
         sceVu0AddVector(pp, pp, p);
         pp[3] = 1.0f;
-        z1 = ccLandHitCheck2(pp, -1.0f * (500.0f + pp[2]), 0x20000000);
+        z2 = -1.0f * (500.0f + pp[2]);
+        z1 = ccLandHitCheck2(pp, z2, 0x20000000);
         if (z1 == 9900.0f) {
             eff1->temp[0].f = z0;
         }
