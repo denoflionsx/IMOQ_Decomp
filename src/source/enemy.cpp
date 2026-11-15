@@ -1156,6 +1156,9 @@ void ccEnemy::entryDrainEnemy()
     short dc;
 
     lid = ccGetDrainId(eneId);
+
+    // Unused
+    ent = &enemyTbl[lid].entry;
     ccEntryParamCopy(&ep, &entParam);
     sceVu0CopyVector(ep.pos, pos);
     sceVu0CopyVector(ep.dirc, dirc);

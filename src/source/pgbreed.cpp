@@ -1819,6 +1819,9 @@ static void setDog(int id)
     ep.entRoot = -1;
     ep.param[0] = 0;
     townNum = game->town;
+
+    // Unused
+    gp = saveData->GetGrowth(townNum);
     if (id > 0x99) {
         markPos = markPosTbl[(townNum - 1) * 2];
         dmy = (ccDummyPosRotChunk*)GetMarker(markPos[0]);
