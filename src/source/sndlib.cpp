@@ -281,9 +281,9 @@ void ccSeOn(int code)
 {
     SETBL* se = &seData[code];
 
-    if (sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0xC0) & 0xFF) | ((se->progNo & 0x7F) << 8)) == 0) {
-        sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0x90) & 0xFF) | ((se->note & 0x7F) << 8) | ((se->velocity & 0x7F) << 16));
-    }
+    sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0xC0) & 0xFF) | ((se->progNo & 0x7F) << 8)) == 0
+        ? sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0x90) & 0xFF) | ((se->note & 0x7F) << 8) | ((se->velocity & 0x7F) << 16))
+        : 0;
 }
 
 void ccSeOnNote(int code, char note)
@@ -299,9 +299,9 @@ void ccSeOnNote(int code, char note)
     }
 
     se = &seData[code];
-    if (sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0xC0) & 0xFF) | ((se->progNo & 0x7F) << 8)) == 0) {
-        sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0x90) & 0xFF) | ((note & 0x7F) << 8) | ((se->velocity & 0x7F) << 16));
-    }
+    sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0xC0) & 0xFF) | ((se->progNo & 0x7F) << 8)) == 0
+        ? sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0x90) & 0xFF) | ((note & 0x7F) << 8) | ((se->velocity & 0x7F) << 16))
+        : 0;
 }
 
 void ccSeOn3D(int code, float* pos)
@@ -1378,40 +1378,6 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
     }
 }
 
-// FAKEMATCH: ccSeOn copies
-static inline void SeOnEv(int code)
-{
-    SETBL* se = &seData[code];
-
-    if (sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0xC0) & 0xFF) | ((se->progNo & 0x7F) << 8)) == 0) {
-        sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0x90) & 0xFF) | ((se->note & 0x7F) << 8) | ((se->velocity & 0x7F) << 16));
-    }
-    else {
-        code = 0;
-    }
-}
-
-static inline void SeOnNoteEv(int code, char note)
-{
-    SETBL* se;
-
-    if (note < 0) {
-        note = 0;
-    }
-
-    if (note > 127) {
-        note = 127;
-    }
-
-    se = &seData[code];
-    if (sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0xC0) & 0xFF) | ((se->progNo & 0x7F) << 8)) == 0) {
-        sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0x90) & 0xFF) | ((note & 0x7F) << 8) | ((se->velocity & 0x7F) << 16));
-    }
-    else {
-        code = 0;
-    }
-}
-
 void ccSndEvRequest(int cmd, int param1, int param2, int param3)
 {
     switch (cmd) {
@@ -1427,10 +1393,10 @@ void ccSndEvRequest(int cmd, int param1, int param2, int param3)
         break;
     case 4:
         if (param2 == -1) {
-            SeOnEv(param1);
+            ccSeOn(param1);
         }
         else {
-            SeOnNoteEv(param1, param2);
+            ccSeOnNote(param1, param2);
         }
         break;
     case 7:
