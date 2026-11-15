@@ -1675,7 +1675,9 @@ also comes from a test that reads the source rather than the copy: `if (eff && .
 `&param` where the code has an alias `setP = this`. A merged local that only retail records
 and that shares a callee's parameter name held that argument (`s = ...; _Entry(s);`). A list
 walk recorded merged is `GetCmndLink()`; with it the declarations often take the reverse of
-our order, and only the two together keep the code.
+our order, and only the two together keep the code. The same holds where a dead store gave
+such a local its record: when the local shares a same-typed callee parameter's name, the
+argument stored in it (`x = 221; font->SetPos(x, y);`) gives the record with identical code.
 
 Type records compare local classes by member name too (`ccSetColor`'s scratch `S` holds
 `ivec` and `fvec`). MSL saw newlib 1.8's `_reent`, with a 32-bit `_rand_next` first and
