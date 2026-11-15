@@ -425,11 +425,6 @@ void ccEnemy::routineEnemy()
     }
 }
 
-static inline short MaxSPOf(ccChar* character)
-{
-    return character->maxSP;
-}
-
 // Returns 1 for affect 13 (drain)
 unsigned char ccEnemy::affectEnemy()
 {
@@ -449,7 +444,7 @@ unsigned char ccEnemy::affectEnemy()
     nhp = HP;
     mhp = MaxHPOf(this);
     nsp = SP;
-    msp = MaxSPOf(this);
+    msp = this->GetMaxSP();
     afp = Param0Of(this);
     switch (affectType) {
     case 13:

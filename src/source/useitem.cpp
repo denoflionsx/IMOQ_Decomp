@@ -341,11 +341,6 @@ int ccCheckSkillUseful(int sid)
     return ret;
 }
 
-inline int MaxSPOf(ccChar* c)
-{
-    return c->maxSP;
-}
-
 inline void OpenInfoMsg(char* m0, char* m1, char* m2)
 {
     ccMsg->OpenInfo(m0, m1, m2, 0, -1, -1);
@@ -388,11 +383,11 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                         ccBreathThread(1);
                     }
 
-                    tp->EntryAffect(cp, 8, MaxSPOf(tp), 0, 0);
+                    tp->EntryAffect(cp, 8, tp->GetMaxSP(), 0, 0);
                     break;
                 }
                 case 20:
-                    tp->EntryAffect(cp, 8, MaxSPOf(tp), 0, 0);
+                    tp->EntryAffect(cp, 8, tp->GetMaxSP(), 0, 0);
                     effHeal(tp, 1);
                     break;
                 case 19:

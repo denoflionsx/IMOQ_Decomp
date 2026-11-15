@@ -368,11 +368,6 @@ void ccFellow::Move()
     nowSpeed = condition.speedValue * sp * (pow * speedRate);
 }
 
-static inline short MaxSPOf(ccChar* character)
-{
-    return character->maxSP;
-}
-
 static inline short Param1Of(ccChar* character)
 {
     return character->affectParam[1];
@@ -513,7 +508,7 @@ react:
         }
 
         sp += p0;
-        if (sp > MaxSPOf(this)) {
+        if (sp > this->GetMaxSP()) {
             sp = maxSP;
         }
         break;
@@ -572,8 +567,8 @@ react:
             hp = GetMaxHP() / 2;
         }
 
-        if (sp > MaxSPOf(this) / 2) {
-            sp = MaxSPOf(this) / 2;
+        if (sp > this->GetMaxSP() / 2) {
+            sp = this->GetMaxSP() / 2;
         }
         break;
     case 0:

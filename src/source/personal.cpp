@@ -7769,11 +7769,6 @@ static inline int UsableSkillNum(ccAI* ai, int stype)
     return result;
 }
 
-static inline int MaxSPOf(ccChar* character)
-{
-    return character->maxSP;
-}
-
 // Returns 1 skill, 2 item, -1 none; choice in SelectAttackSkillResult
 int ccAI::SelectAttackSkill(ccChar* tp)
 {
@@ -7862,12 +7857,12 @@ int ccAI::SelectAttackSkill(ccChar* tp)
         goto out;
     }
 
-    if (sp->mSP < param->savingSP * MaxSPOf(bodyPtr) / 100) {
+    if (sp->mSP < param->savingSP * bodyPtr->GetMaxSP() / 100) {
         if (sp->mSP < param->savingSP * bodyPtr->maxSP / 400) {
             goto item;
         }
 
-        sp->limSP = MaxSPOf(bodyPtr) * param->savingSP / 400;
+        sp->limSP = bodyPtr->GetMaxSP() * param->savingSP / 400;
     }
     else {
         sp->limSP = sp->mSP;

@@ -608,11 +608,6 @@ static inline void SetTactics(ccSaveData* s, int t)
     s->tactics = t;
 }
 
-static inline short MaxSPOf(ccChar* c)
-{
-    return c->maxSP;
-}
-
 static inline char* NameOf(ccChar* c)
 {
     return c->base->name;
@@ -1793,7 +1788,7 @@ void ccMenuCtrl::Disp()
                 menuWindow->MakePacket(1, 1);
                 menuWindow->SetTexPos(0x54, 0x80, 1);
                 menuWindow->SetTexelSize(8, 8);
-                n1 = cmndt->GetSP() * 56 / MaxSPOf(cmndt);
+                n1 = cmndt->GetSP() * 56 / cmndt->GetMaxSP();
                 menuWindow->SetDrawSize(n1, 8.0f);
                 menuWindow->SetPos(85.0f, 146.0f);
                 menuWindow->SetColor((ulong)0x80805030);
@@ -1995,7 +1990,7 @@ void ccMenuCtrl::Disp()
                     flash = panelFlashTbl[flash];
                 }
 
-                FacePanelDisp(i * 170, bure + 352, panelAlpha, i, CharacterIDOf(cmnd), cmnd->GetHP(), cmnd->GetMaxHP(), cmnd->GetSP(), MaxSPOf(cmnd), fcol, flash);
+                FacePanelDisp(i * 170, bure + 352, panelAlpha, i, CharacterIDOf(cmnd), cmnd->GetHP(), cmnd->GetMaxHP(), cmnd->GetSP(), cmnd->GetMaxSP(), fcol, flash);
                 ConditionIconDisp(cmnd, i * 170 + 12, bure + 320, panelAlpha);
             }
         }
@@ -9372,7 +9367,7 @@ void ccMenuCtrl::StatusMenuDisp()
     itemIcon->SetAlpha(alpha);
     x = 39;
     y = 0;
-    FacePanelDisp(x, y, alpha, cnum, CharacterIDOf(cmnd), cmnd->GetHP(), MaxHPOf(cmnd), cmnd->GetSP(), MaxSPOf(cmnd), 0x80808080, 0);
+    FacePanelDisp(x, y, alpha, cnum, CharacterIDOf(cmnd), cmnd->GetHP(), MaxHPOf(cmnd), cmnd->GetSP(), cmnd->GetMaxSP(), 0x80808080, 0);
     n1 = 40;
     font->SetType(1);
     font->SetColor(7);

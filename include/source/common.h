@@ -275,6 +275,10 @@ public:
     {
         return SP;
     }
+    short GetMaxSP()
+    {
+        return maxSP;
+    }
     float GetTransparency()
     {
         return transparency;

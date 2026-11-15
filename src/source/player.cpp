@@ -75,11 +75,6 @@ static inline int DeadStateOf(ccChar* p)
     return p->condition.dead;
 }
 
-static inline short MaxSPOf(ccChar* character)
-{
-    return character->maxSP;
-}
-
 static inline ccSpcParam* SpcParamOf(ccChar* p)
 {
     return static_cast<ccSpcParam*>(p->personality);
@@ -1352,7 +1347,7 @@ react:
             ccEntryFlyFontNew(5, p0, pos, p);
             if (p0 != -1) {
                 sp += p0;
-                if (sp > MaxSPOf(p)) {
+                if (sp > p->GetMaxSP()) {
                     sp = p->maxSP;
                 }
             }
@@ -1388,7 +1383,7 @@ react:
                 hp = p->GetMaxHP() / 2;
             }
 
-            if (sp > MaxSPOf(p) / 2) {
+            if (sp > p->GetMaxSP() / 2) {
                 sp = p->maxSP / 2;
             }
             break;
