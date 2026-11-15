@@ -3030,25 +3030,17 @@ float WORLD::GetHeight(float xpos, float ypos)
     float yofs;
     int mx;
     int my;
-    float r;
-    float x1;
-    float y1;
-    float z1;
-    float x2;
-    float y2;
-    float z2;
-    float x3;
-    float y3;
-    float z3;
 
-    mx = xpos / 600.0f;
-    my = ypos / 600.0f;
+    x = xpos;
+    y = ypos;
+    mx = x / 600.0f;
+    my = y / 600.0f;
     if (field->check3[mx / 2][my / 2] == 1) {
         return -500.0f;
     }
 
-    xofs = fmod(xpos, 600.0);
-    yofs = fmod(ypos, 600.0);
+    xofs = fmod(x, 600.0);
+    yofs = fmod(y, 600.0);
     float v[6][4] = {
         { 0.0f, 600.0f, 0.0f, 1.0f },
         { 0.0f, 0.0f, 0.0f, 1.0f },
@@ -3061,6 +3053,16 @@ float WORLD::GetHeight(float xpos, float ypos)
     float le[4];
     float ln[4];
     float n[4];
+    float r;
+    float x1;
+    float y1;
+    float z1;
+    float x2;
+    float y2;
+    float z2;
+    float x3;
+    float y3;
+    float z3;
 
     v[0][2] = field->GetHeight(mx, my + 1);
     v[1][2] = field->GetHeight(mx, my);
@@ -3397,6 +3399,7 @@ void WORLD::SetMagicCircle()
     float pos[16][4];
     float dist;
 
+    h = 0; // FAKEMATCH
     cNum = 0;
     circleNum = 12;
     for (i = 0; i < 16; i++) {
@@ -3419,9 +3422,9 @@ void WORLD::SetMagicCircle()
 
     for (i = 0; i < circleNum; i++) {
         do {
-            k = fieldrand(16);
-        } while (circle[k] == 1);
-        circle[k] = 1;
+            w = fieldrand(16);
+        } while (circle[w] == 1);
+        circle[w] = 1;
     }
 
     if (game->field != 0) {
@@ -3434,11 +3437,11 @@ void WORLD::SetMagicCircle()
         for (i = 0; i < 40; i += 10) {
             do {
                 cnt = 0;
-                w = fieldrand(10);
-                h = fieldrand(10);
-                if (field->check[i + w][j + h] == 0) {
+                k = fieldrand(10);
+                l = fieldrand(10);
+                if (field->check[i + k][j + l] == 0) {
                     ccEntryParamClear(&param);
-                    field->CalcWorldMeshPosition(param.pos, i + w, j + h);
+                    field->CalcWorldMeshPosition(param.pos, i + k, j + l);
                     param.pos[2] = GetHeight(param.pos[0], param.pos[1]);
                     dist = ccGetDist(worldman->fieldStartPos, param.pos);
                     for (m = 0; m < cNum; m++) {
