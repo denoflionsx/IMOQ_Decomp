@@ -18608,14 +18608,6 @@ void ccMenuCtrl::BuyMenuDisp()
     ccMenuList* ml;
     ccMenuList* mlPrev;
     int i;
-    int* il;
-    char str[177];
-    int y;
-    char* strI;
-    int n0;
-    int n1;
-    int x;
-    int df;
 
     ml = &menuList[menu];
     mlPrev = &menuList[ml->prev];
@@ -18639,26 +18631,33 @@ void ccMenuCtrl::BuyMenuDisp()
         font->MakeNum(0, 2, in);
         font->MakePacketStr((char*)"/", 0);
         font->MakeNum(0, 2, 40);
-    }
+        {
+            int ins;
+            int i;
 
-    {
-        int ins;
-        ccItemList* il1;
-        int i;
-
-        ins = 0;
-        il1 = PlItemListOf(saveData);
-        for (i = 0; i < 99; il1++, i++) {
-            if (il1->category >= 0 && il1->id >= 0 && il1->num > 0) {
-                ins++;
+            ins = 0;
+            il1 = PlItemListOf(saveData);
+            for (i = 0; i < 99; il1++, i++) {
+                if (il1->category >= 0 && il1->id >= 0 && il1->num > 0) {
+                    ins++;
+                }
             }
-        }
 
-        font->SetPos(159, 56);
-        font->MakeNum(0, 2, ins);
-        font->MakePacketStr((char*)"/", 0);
-        font->MakeNum(0, 2, 99);
+            font->SetPos(159, 56);
+            font->MakeNum(0, 2, ins);
+            font->MakePacketStr((char*)"/", 0);
+            font->MakeNum(0, 2, 99);
+        }
     }
+
+    int* il;
+    char str[177];
+    int y;
+    char* strI;
+    int n0;
+    int n1;
+    int x;
+    int df;
 
     if (mlPrev->index & 0x100) {
         il = equipShopItemList[game->server];
