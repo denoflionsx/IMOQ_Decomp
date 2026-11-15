@@ -1055,16 +1055,15 @@ int ccSkillDamage(ccChar* attacker, float* tPos, int tType, ccSkillParam* skillP
         sceVu0FVECTOR pos0;
         sceVu0FVECTOR pos1;
     };
-    short damage;
-    float range;
-    int halfDmgFlag;
-    int result;
-    int rType;
-    ccChar* cmnd;
     S* s;
+    ccChar* cmnd;
+    int rType;
+    int result;
+    int halfDmgFlag;
+    float range;
+    short damage;
 
-    s = (S*)ccSys->spadAdrs;
-    ccSys->spadAdrs += sizeof(S);
+    s = (S*)ccSpadAlloc(sizeof(S));
     result = 0;
     if (!ccCheckTarget(attacker) || (attacker->condition.dead != 0 && attacker->condition.dead != 1)) {
         ccSys->spadAdrs = (upointer)s;
@@ -1099,7 +1098,7 @@ int ccSkillDamage(ccChar* attacker, float* tPos, int tType, ccSkillParam* skillP
                 sceVu0SubVector(s->pos1, s->pos1, s->pos0);
                 s->pos1[2] = 0.0f;
                 s->pos1[3] = 1.0f;
-                s->dist = DistXY(s->pos1, cmnd->base);
+                s->dist = DistXY(s->pos1, cmnd->GetBaseParam());
                 if (s->dist <= range) {
                     damage = attacker->CalcBattleDamage(cmnd, skillParam, halfDmgFlag ? 0.5f : 1.0f, -1);
                     cmnd->EntryAffect(attacker, 1, damage, sid, 0);
@@ -1650,14 +1649,13 @@ int ccSkillModifyCondition(ccChar* caster, float* tPos, int tType, int skillID, 
         sceVu0FVECTOR pos0;
         sceVu0FVECTOR pos1;
     };
-    float range;
+    S* s;
+    ccChar* cmnd;
     int result;
     int eType;
-    ccChar* cmnd;
-    S* s;
+    float range;
 
-    s = (S*)ccSys->spadAdrs;
-    ccSys->spadAdrs += sizeof(S);
+    s = (S*)ccSpadAlloc(sizeof(S));
     result = 0;
     range = ccGetSkillParam(skillID)->targetRange;
     eType = item == 2 ? 1 : 0;
@@ -1680,7 +1678,7 @@ int ccSkillModifyCondition(ccChar* caster, float* tPos, int tType, int skillID, 
                 sceVu0SubVector(s->pos1, s->pos1, s->pos0);
                 s->pos1[2] = 0.0f;
                 s->pos1[3] = 1.0f;
-                s->dist = DistXY(s->pos1, cmnd->base);
+                s->dist = DistXY(s->pos1, cmnd->GetBaseParam());
                 if (s->dist <= range) {
                     if (successFlag || (item == 1 && (skillID == 156 || skillID == 162)) || ccCheckConditionSkillSuccess(cmnd, skillID)) {
                         _ccSkillModifyCondition(caster, cmnd, skillID);
