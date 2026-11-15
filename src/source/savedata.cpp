@@ -429,6 +429,7 @@ void SaveData_control::DispButton(int dx, int dy)
     int bn;
     float sp0;
     float sp1;
+    int cc;
     float x;
     float y;
 
@@ -448,7 +449,8 @@ void SaveData_control::DispButton(int dx, int dy)
     }
 
     bn = 16.0f + 112.0f * spd / sp0;
-    spd = 128.0f - bn;
+    cc = bn;
+    spd = 128.0f - cc;
     spd /= 600.0f;
     spd += 0.9f;
     spd = spd * 0.9;
