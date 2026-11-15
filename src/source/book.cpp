@@ -4060,11 +4060,11 @@ static inline void BookMain(BOOK* b)
 // Book number in param[0]; param[1] reports progress to the item menu
 void ccThBook(void* data)
 {
-    int bgcol;
-    ccScFade* fd;
-    int fn;
     ccTscb* tsm;
     int streamNum;
+    ccScFade* fd;
+    int fn;
+    int bgcol;
     ccTscb* tsmStrm;
     ccStream* ccs;
 
@@ -4074,7 +4074,7 @@ void ccThBook(void* data)
     tsm->tmng = 0;
     tsm->Breath(1);
     streamNum = tsm->param[0] + 112;
-    fd = ccMenu->menuFade;
+    fd = ccMenu->GetMenuFade();
 
 #pragma stale_hascall(0, 0, 0, 0, 0, 0, 1)
     fn = fd->EntryFade(12, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
@@ -4089,7 +4089,7 @@ void ccThBook(void* data)
     ccSys->SetClearColor(0);
     ccBreathThread(2);
     fd->DeleteFade(fn);
-    tsmStrm = ccStartThread((void (*)(void*))ccThExecuteStream, 0x41, 0x800);
+    tsmStrm = ccStartThread(ccThExecuteStream, 0x41, 0x800);
     tsmStrm->param[0] = streamNum;
     ccBreathThread(2);
     while ((ccs = ccGetStreamAdrs()) == 0) {
@@ -4112,8 +4112,10 @@ void ccThBook(void* data)
             "CLT_x800bac1c6",
             "CLT_x800bac1c7",
         };
+        ccClutChunk* clut;
         ccStream* ccsc = ccStream::GetCCSAdrs("str8800e");
-        ccClutChunk* clut = (ccClutChunk*)ccsc->GetChunkAdrsF(clutname[tsm->param[0]], 0);
+
+        clut = (ccClutChunk*)ccsc->GetChunkAdrsF(clutname[tsm->param[0]], 0);
         ccMaterial* mat = (ccMaterial*)ccsc->GetSubstAdrsF("MAT_clut", 0);
 
         mat->tex.clutChunk = clut;

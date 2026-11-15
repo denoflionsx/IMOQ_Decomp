@@ -282,6 +282,11 @@ public:
     {
         return menuLayer;
     }
+
+    ccScFade* GetMenuFade()
+    {
+        return menuFade;
+    }
 }; /* size 0x240 */
 typedef char check_size_ccMenuCtrl[sizeof(ccMenuCtrl) == 0x240 ? 1 : -1];
 
