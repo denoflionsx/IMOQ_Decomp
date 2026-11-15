@@ -37,9 +37,9 @@ static const float mapX = 340.0f;
 static const float mapY = 36.0f;
 
 // Player marker x, in screen pixels
-static inline int IconX(float x)
+static inline void IconX(int& px, float x)
 {
-    return (int)(87.0f + (mapX + x));
+    px = (int)(87.0f + (mapX + x));
 }
 
 inline void SetMapFrame(ccLayer* l)
@@ -329,7 +329,7 @@ void ROOTTOWN05::DrawMap()
     map[2]->SetCenter(-8.0f, -10.0f);
     map[2]->SetAlpha(alpha);
     map[2]->MakePacketS(0, 1);
-    px = IconX(x);
+    IconX(px, x);
     py = (int)(128.0f + y - 14.0f);
     map[1]->SetCenter(0.0f, 0.0f);
     for (i = 0; i < sizeof(RT05ICONPOS) / sizeof(ICONPOS); i++) {
