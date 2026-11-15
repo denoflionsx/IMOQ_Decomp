@@ -117,6 +117,11 @@ public:
     {
         return anmChunk->frameMax;
     }
+
+    unsigned int GetAnmFrameNow()
+    {
+        return frameNow;
+    }
 }; /* size 0x110 */
 typedef char check_size_ccAnm[sizeof(ccAnm) == 0x110 ? 1 : -1];
 

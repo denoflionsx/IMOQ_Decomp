@@ -840,7 +840,7 @@ void ccBossKyvia02::CheckDiscMove()
             if (actNum == 0) {
                 unsigned int nowFrame;
 
-                nowFrame = anm->frameNow;
+                nowFrame = anm->GetAnmFrameNow();
                 if (nowFrame == 20 || nowFrame == 60) {
                     ccSeOn3D(0xE8, DiscPos);
                 }
