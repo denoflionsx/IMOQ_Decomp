@@ -441,7 +441,7 @@ void ccBufferReverce::MakePacket()
     packet_p0* pk;
     int pos[4];
 
-    layer = ccLayer::GetActive();
+    layer = ccLayer::active;
     pk = (packet_p0*)layer->packetCtrl.GetWork(sizeof(packet_p0));
     if (pk) {
         *(u_long128*)&pk->dtag0 = 0;
