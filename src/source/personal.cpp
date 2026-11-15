@@ -4519,8 +4519,7 @@ int ccAI::CheckItemList2(int itype)
     il = saveData->GetItemList(bodyPtr->base->id);
     result = 0;
     for (i = 0; i < 40; i++) {
-        m = il[i].category << 16;
-        if (CheckUsableItem(m) && il[i].id != -1) {
+        if (CheckUsableItem(m = il[i].category << 16) && il[i].id != -1) {
             ip = ccGetItemParam(m | il[i].id);
             sid = ip->skillID;
             if (sid != -1) {
