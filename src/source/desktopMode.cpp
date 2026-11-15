@@ -580,7 +580,6 @@ void Desktop_control::DrawBack()
     int n;
     ccKanji* temp;
 
-    f = 0; // FAKEMATCH
     temp = 0; // FAKEMATCH
     SetView(Back->cam);
     ScrBack->Draw();
@@ -595,7 +594,8 @@ void Desktop_control::DrawBack()
             view = Back[n].AnimateForward();
             Back[n].Draw();
             if (view) {
-                Back[n].SetAnm(ccsc, BackAnm[n], 0);
+                f = 0;
+                Back[n].SetAnm(ccsc, BackAnm[n], f);
             }
         }
 
