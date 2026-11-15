@@ -1,8 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\charitem.cpp"
 #include "source/ccSaveData.h"
 
-// Characters' item lists.
-
 ccItemList playerDefaultItemList[24] = {
     { 0, 10, 5 },
     { 3, 10, 5 },

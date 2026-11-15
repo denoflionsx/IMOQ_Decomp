@@ -7252,7 +7252,6 @@ void ccMenuCtrl::ImportantItemMenuDisp()
     }
 }
 
-// Discards items
 void ccMenuCtrl::ThrowItemMenu()
 {
     ccMenuList* ml;

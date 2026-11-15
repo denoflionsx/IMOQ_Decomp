@@ -146,7 +146,6 @@ void BreakMirror::SetData()
     f = 1;
 }
 
-// FAKEMATCH: dead store
 void BreakMirror::Mbreak()
 {
     sceVu0FVECTOR pos;
@@ -230,7 +229,7 @@ void BreakMirror::Mbreak()
     for (i = 0; i < 60; i++) {
         check = Flg[i];
         if (check) {
-            check = 0;
+            check = 0; // FAKEMATCH
             break;
         }
 

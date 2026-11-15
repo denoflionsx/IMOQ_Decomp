@@ -32,11 +32,11 @@ LIGHT_INFO town05Light[20] = {
     { 1, "LGT_omni14" },    { 1, "LGT_omni15" }, { 1, "LGT_omni16" }, { 1, "LGT_omni17" }, { 1, "LGT_omni18" }, { 1, "LGT_omni19" },
 };
 
-// Map window screen origin
+// Town map window origin on screen
 static const float mapX = 340.0f;
 static const float mapY = 36.0f;
 
-// Player marker x in screen pixels
+// Player marker x, in screen pixels
 static inline int IconX(float x)
 {
     return (int)(87.0f + (mapX + x));

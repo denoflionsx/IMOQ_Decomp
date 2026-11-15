@@ -2,8 +2,6 @@
 #include "source/common.h"
 #include "source/spc.h"
 
-// Level-up parameters.
-
 ccLevelUpTbl LevelUpParamTbl[18] = {
     { 18, 3, { 5, 4, 13, 13, 4, 4, 6, 6 }, { 2, 2, 2, 2, 2, 2 }, { 10, 10 } },
     { 20, 3, { 6, 6, 11, 11, 3, 3, 6, 6 }, { 0, 3, 0, 0, 0, 0 }, { 1, 10 } },
