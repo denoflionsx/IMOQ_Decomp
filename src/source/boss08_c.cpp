@@ -1292,8 +1292,8 @@ void ccBoss08_c::OnThinkLaser()
     case 1:
         if (count <= 60) {
             float t;
-            int i;
             ccBoss08Eye* eye;
+            int i;
 
             eye = GetEyeTbl();
             for (i = 0; i < 16; i++) {
@@ -1325,8 +1325,8 @@ void ccBoss08_c::OnThinkLaser()
     case 2:
         if (count <= 60) {
             float t;
-            int i;
             ccBoss08Eye* eye;
+            int i;
 
             eye = GetEyeTbl();
             for (i = 0; i < 16; i++) {
@@ -1370,19 +1370,20 @@ void ccBoss08_c::OnThinkLaser()
         }
         break;
     case 5: {
+        ccBossBlur* blur;
         int tpNum;
         ccChar* tpCharTbl[16];
         sceVu0FVECTOR sp;
         sceVu0FVECTOR ep;
         sceVu0FVECTOR eyeCenter;
         int id;
+        ccChar* ch;
         ccIBossEff** effTbl;
         int aliveNum;
         int laserNum;
-        int i;
-        int k;
-        ccChar* ch;
 
+        // Unused
+        blur = &_g_bossEffManager->m_blur;
         tpNum = 0;
         sceVu0ApplyMatrix(eyeCenter, anm->lwMatrix, dmyEye->pos);
         effTbl = m_effLaser;
@@ -1401,6 +1402,10 @@ void ccBoss08_c::OnThinkLaser()
         laserNum = 16 / aliveNum;
         memset(effTbl, 0, sizeof(m_effLaser));
         sceVu0CopyVector(sp, eyeCenter);
+
+        int i;
+        int k;
+
         for (i = 0; i < 3; i++) {
             ch = ccPartyManager.GetMemberChar(i);
             if (ch && !ch->condition.dead) {
