@@ -6640,24 +6640,6 @@ void ccEvent::SetEventPoint(int floor, int block, int evnum)
     }
 }
 
-static inline void DivideCameraVector(float* v, float rate)
-{
-    v[0] /= rate;
-    v[1] /= rate;
-    v[2] /= rate;
-}
-
-static inline void SetWrappedCameraDelta(float& delta, float r)
-{
-    delta = r;
-    if (r > 3.1415927f) {
-        delta = -(6.2831855f - r);
-    }
-    else if (r < -3.1415927f) {
-        delta = 6.2831855f + r;
-    }
-}
-
 // FAKEMATCH: GetEnemy copy, volatile read
 static inline ccEntryObj* CamGetEnemy(int code)
 {
@@ -6726,8 +6708,13 @@ void ccEvent::CamCtrl()
     }
 
     if (cam.vpRate) {
+        float r;
+
         sceVu0SubVector(s->view, cam.vpTarget, cam.vp);
-        DivideCameraVector(s->view, cam.vpRate);
+        r = cam.vpRate;
+        s->view[0] /= r;
+        s->view[1] /= r;
+        s->view[2] /= r;
         sceVu0AddVector(cam.vp, cam.vp, s->view);
         cam.vp[3] = 1.0f;
         cam.vpRate -= 1.0f;
@@ -6750,32 +6737,42 @@ void ccEvent::CamCtrl()
         break;
     case 2:
         if (cam.cpRate) {
-            SetWrappedCameraDelta(s->rot[0], DEG2RAD(cam.rotTarget[0]) - cam.rot[0]);
-            SetWrappedCameraDelta(s->rot[1], DEG2RAD(cam.rotTarget[1]) - cam.rot[1]);
-            s->rot[2] = cam.distTarget - cam.dist;
-            DivideCameraVector(s->rot, cam.cpRate);
-            cam.rot[0] += s->rot[0];
-            {
-                float r = s->rot[0];
+            s->rot[0] = DEG2RAD(cam.rotTarget[0]) - cam.rot[0];
+            if (s->rot[0] > 3.1415927f) {
+                s->rot[0] = -(6.2831855f - s->rot[0]);
+            }
+            else if (s->rot[0] < -3.1415927f) {
+                s->rot[0] = 6.2831855f + s->rot[0];
+            }
 
-                if (r > 1.5707964f) {
-                    s->rot[0] = -(3.1415927f - r);
-                }
-                else if (r < 1.5707964f) {
-                    s->rot[0] = 3.1415927f + r;
-                }
+            s->rot[1] = DEG2RAD(cam.rotTarget[1]) - cam.rot[1];
+            if (s->rot[1] > 3.1415927f) {
+                s->rot[1] = -(6.2831855f - s->rot[1]);
+            }
+            else if (s->rot[1] < -3.1415927f) {
+                s->rot[1] = 6.2831855f + s->rot[1];
+            }
+
+            s->rot[2] = cam.distTarget - cam.dist;
+            float r = cam.cpRate;
+
+            s->rot[0] /= r;
+            s->rot[1] /= r;
+            s->rot[2] /= r;
+            cam.rot[0] += s->rot[0];
+            if (s->rot[0] > 1.5707964f) {
+                s->rot[0] = -(3.1415927f - s->rot[0]);
+            }
+            else if (s->rot[0] < 1.5707964f) {
+                s->rot[0] = 3.1415927f + s->rot[0];
             }
 
             cam.rot[1] += s->rot[1];
-            {
-                float r = s->rot[1];
-
-                if (r > 1.5707964f) {
-                    s->rot[1] = -(3.1415927f - r);
-                }
-                else if (r < 1.5707964f) {
-                    s->rot[1] = 3.1415927f + r;
-                }
+            if (s->rot[1] > 1.5707964f) {
+                s->rot[1] = -(3.1415927f - s->rot[1]);
+            }
+            else if (s->rot[1] < 1.5707964f) {
+                s->rot[1] = 3.1415927f + s->rot[1];
             }
 
             cam.dist += s->rot[2];
