@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\uprollstr.cpp"
-#include "include_asm.h"
 #include "libvu0.h"
 #include "source/camera.h"
 #include "source/common.h"

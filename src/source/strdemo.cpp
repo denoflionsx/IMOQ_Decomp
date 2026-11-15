@@ -1,6 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\strdemo.cpp"
 #include "cchalt.h"
-#include "include_asm.h"
 #include "system/thread.h"
 #include "system/libccs2.h"
 #include "system/libccs.h"

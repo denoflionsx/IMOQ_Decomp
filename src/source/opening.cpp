@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\opening.cpp"
-#include "include_asm.h"
 #include "source/DataControl.h"
 #include "source/ccSaveData.h"
 #include "source/dtmenu.h"

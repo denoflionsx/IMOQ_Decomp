@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\kyviaGomora.cpp"
-#include "include_asm.h"
 #include "source/kyviaGomora.h"
 #include "source/kyviaCore.h"
 #include "source/calc.h"

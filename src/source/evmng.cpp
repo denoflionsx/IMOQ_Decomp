@@ -1,6 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\evmng.cpp"
 #include "cchalt.h"
-#include "include_asm.h"
 #include "source/common.h"
 #include "source/dog.h"
 #include "source/enesub.h"

@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss06.cpp"
-#include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
 #include "stdlib.h"

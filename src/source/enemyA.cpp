@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyA.cpp"
-#include "include_asm.h"
 #include "source/calc.h"
 #include "source/enemy.h"
 #include "system/libccs2.h"

@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\menu.cpp"
-#include "include_asm.h"
 #include "source/evmng.h"
 #include "source/itemlist.h"
 #include "source/shoplist.h"

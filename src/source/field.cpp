@@ -1,7 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\field.cpp"
 #pragma stale_helper_args(a0, a1)
 #include "cchalt.h"
-#include "include_asm.h"
 #include "libvu0.h"
 #include "source/field.h"
 #include "source/world_man.h"

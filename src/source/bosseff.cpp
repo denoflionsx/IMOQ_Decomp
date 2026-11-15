@@ -1,7 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\bosseff.cpp"
 #pragma stale_helper_args(a0, a1)
 
-#include "include_asm.h"
 #include "math.h"
 #include "source/boss.h"
 #include "source/bosscam.h"

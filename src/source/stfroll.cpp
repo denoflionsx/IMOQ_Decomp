@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\stfroll.cpp"
-#include "include_asm.h"
 #include "stdlib.h"
 #include "source/calc.h"
 #include "string.h"

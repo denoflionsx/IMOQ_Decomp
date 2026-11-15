@@ -1,6 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\sdmng.cpp"
 #pragma stale_helper_args(a0, a1)
-#include "include_asm.h"
 #include "source/sdmng.h"
 #include "source/ccSaveData.h"
 #include "source/gamectrl.h"

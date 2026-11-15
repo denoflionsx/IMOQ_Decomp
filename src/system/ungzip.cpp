@@ -1,7 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\ungzip.cpp"
 // Adapted from gzip 1.2.4; inflate by Mark Adler (public domain).
 
-#include "include_asm.h"
 #include "cchalt.h"
 #include "stdio.h"
 #include "string.h"

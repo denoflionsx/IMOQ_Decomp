@@ -1,6 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyE.cpp"
 #include "libvu0.h"
-#include "include_asm.h"
 #include "source/calc.h"
 #include "source/enemy.h"
 #include "source/enesub.h"

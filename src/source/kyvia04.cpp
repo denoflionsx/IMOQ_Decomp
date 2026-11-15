@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\kyvia04.cpp"
-#include "include_asm.h"
 #include "libvu0.h"
 #include "source/areabk0.h"
 #include "source/boss.h"

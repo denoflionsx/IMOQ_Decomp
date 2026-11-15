@@ -1,7 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\libcc3d.cpp"
 #define LIBCC3D_IMPL
 
-#include "include_asm.h"
 #include "cchalt.h"
 #include "libvu0.h"
 #include "math.h"

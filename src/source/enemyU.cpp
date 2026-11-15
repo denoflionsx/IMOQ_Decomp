@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyU.cpp"
-#include "include_asm.h"
 #include "math.h"
 #include "source/enesub.h"
 #include "source/calc.h"

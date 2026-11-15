@@ -1,7 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\tobj.cpp"
 #pragma stale_helper_args(a0, a1)
 #include "include_asm.h"
-#include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
 #include "source/calc.h"

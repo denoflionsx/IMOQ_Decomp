@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\player.cpp"
-#include "include_asm.h"
 #include "source/player.h"
 #include "source/party.h"
 #include "source/skill.h"

@@ -2,7 +2,6 @@
 #include "math.h"
 #include "stdlib.h"
 #include "string.h"
-#include "include_asm.h"
 #include "source/calc.h"
 #include "source/ccSaveData.h"
 #include "source/effect.h"

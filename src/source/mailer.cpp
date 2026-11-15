@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\mailer.cpp"
-#include "include_asm.h"
 #include "msl_vector.h"
 #include "string.h"
 #include "stdio.h"

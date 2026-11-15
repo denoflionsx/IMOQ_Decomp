@@ -1,7 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\kyviaCore.cpp"
 #pragma stale_helper_args(a0, a1)
 
-#include "include_asm.h"
 #include "source/kyviaCore.h"
 #include "source/kyviaGomora.h"
 #include "source/calc.h"

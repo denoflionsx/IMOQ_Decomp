@@ -1,6 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\gamectrl.cpp"
 #pragma stale_helper_args(a0, a1)
-#include "include_asm.h"
 #include "math.h"
 #include "string.h"
 #include "source/camera.h"

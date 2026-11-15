@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\mother.cpp"
-#include "include_asm.h"
 #include "mwUtils_PS2.h"
 #include "source/namemsg.h"
 #include "source/calc.h"

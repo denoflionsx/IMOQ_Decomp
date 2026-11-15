@@ -1,6 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\fellow.cpp"
 #pragma stale_helper_args(a0, a1)
-#include "include_asm.h"
 #include "math.h"
 #include "stdlib.h"
 #include "system/libccs.h"

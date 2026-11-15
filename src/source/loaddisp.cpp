@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\loaddisp.cpp"
-#include "include_asm.h"
 #include "string.h"
 #include "source/loaddisp.h"
 #include "source/mother.h"

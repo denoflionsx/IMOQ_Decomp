@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\webnews.cpp"
-#include "include_asm.h"
 #include "source/namemsg.h"
 #include "msl_vector.h"
 #include "string.h"

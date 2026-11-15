@@ -1,6 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\effect.cpp"
 #include "cchalt.h"
-#include "include_asm.h"
 #include "libvu0.h"
 #include "source/common.h"
 #include "math.h"

@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\particle.cpp"
-#include "include_asm.h"
 #include "math.h"
 #include "stdlib.h"
 #include "source/common.h"

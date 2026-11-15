@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\mpeg.cpp"
-#include "include_asm.h"
 #include "eekernel.h"
 #include "eetypes.h"
 #include "libcdvd.h"

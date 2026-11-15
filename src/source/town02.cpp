@@ -1,6 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\town02.cpp"
 #pragma stale_helper_args(a0, a1)
-#include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
 #include "source/camera.h"

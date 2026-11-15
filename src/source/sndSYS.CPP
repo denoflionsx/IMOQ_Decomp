@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\sndSYS.CPP"
-#include "include_asm.h"
 #include "eekernel.h"
 #include "libsdr.h"
 #include "modmsin.h"

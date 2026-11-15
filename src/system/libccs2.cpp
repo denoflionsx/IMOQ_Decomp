@@ -1,6 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\libccs2.cpp"
 
-#include "include_asm.h"
 #include "cchalt.h"
 #include "math.h"
 #include "system/syshelper.h"

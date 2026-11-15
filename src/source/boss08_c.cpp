@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss08_c.cpp"
-#include "include_asm.h"
 #include "libvu0.h"
 #include "stdlib.h"
 #include "string.h"

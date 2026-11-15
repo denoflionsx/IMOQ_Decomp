@@ -476,7 +476,6 @@ def build_modern(ninja, sources):
     built = {}
     for unit, src in units.items():
         obj = f'build/modern/{src}.o'
-        # `INCLUDE_RODATA` assembles its fallbacks with these macros.
         # The prefix header, as text, for the C++ units that MWCC compiles against it.
         prefixed = (src.suffix.lower() == '.cpp' and not unit_settings(GCC_UNITS, unit)
                     and unit_settings(MWCC_UNITS, unit, MWCC_DEFAULT)['prefix'])

@@ -1,7 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\libccs.cpp"
 
 #include "cchalt.h"
-#include "include_asm.h"
 #include "libvu0.h"
 #include "string.h"
 #include "system/syshelper.h"

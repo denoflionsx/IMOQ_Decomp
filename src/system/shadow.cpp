@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\shadow.cpp"
-#include "include_asm.h"
 #include "system/ringbuff.h"
 #include "system/shadow.h"
 #include "system/syslayer.h"
