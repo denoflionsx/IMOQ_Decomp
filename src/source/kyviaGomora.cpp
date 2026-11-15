@@ -1081,7 +1081,8 @@ void kyviaGomora::CheckCountAtkTime()
                 MyAuraGp = new ccParticleGenerator(&GomoraAuraGenerator[5], &GomoraAuraGeneratorForceField[0], 0, 0, 0);
                 sceVu0CopyVector(MyAuraGp->pos, AuraPos);
                 startParticleGenerator(MyAuraGp);
-                ccItemSkillRequest(this, targetChar, GetRndSkill(1), 0);
+                id = GetRndSkill(1);
+                ccItemSkillRequest(this, targetChar, id, 0);
                 ChangeAction(4, 0, 4);
                 MyAuraGp = 0;
                 break;
@@ -1094,7 +1095,8 @@ void kyviaGomora::CheckCountAtkTime()
                 MyAuraGp = new ccParticleGenerator(&GomoraAuraGenerator[6], &GomoraAuraGeneratorForceField[0], 0, 0, 0);
                 sceVu0CopyVector(MyAuraGp->pos, AuraPos);
                 startParticleGenerator(MyAuraGp);
-                ccItemSkillRequest(this, targetChar, GetRndSkill(2), 0);
+                id = GetRndSkill(2);
+                ccItemSkillRequest(this, targetChar, id, 0);
                 ChangeAction(4, 0, 4);
                 MyAuraGp = 0;
                 break;
