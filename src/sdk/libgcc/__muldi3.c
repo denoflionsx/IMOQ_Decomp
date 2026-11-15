@@ -55,7 +55,7 @@ typedef union {
     DItype ll;
 } DIunion;
 
-// GCC 2 names LO and HI as constraints; later compilers widen in C, as longlong.h does
+// GCC 2 has LO/HI constraints; later compilers widen in C like longlong.h
 #if __GNUC__ < 3
 #define umul_ppmm(w1, w0, u, v) \
     __asm__("multu %2,%3" \

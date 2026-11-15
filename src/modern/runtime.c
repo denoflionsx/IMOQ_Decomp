@@ -1,4 +1,4 @@
-// Modern build only: the GCC runtime entry points its objects call, over the game's own libgcc.
+// Modern build only: GCC runtime entry points over the game's libgcc
 
 extern double dpadd(double a, double b);
 extern double dpsub(double a, double b);

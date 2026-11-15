@@ -83,7 +83,7 @@ const char* ios_base::failure::what() const
     return what_.data_.ptr_;
 }
 
-// Partial MSL locale; the empty id() leaves a static initializer that only sets its guard
+// Partial MSL locale; the empty id() leaves a guard-only static initializer
 class locale {
 public:
     class id {
