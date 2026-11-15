@@ -15352,9 +15352,16 @@ void ccMenuCtrl::InuMenu()
 // This town's grunty status panel
 void ccMenuCtrl::InuMenuDisp()
 {
+    ccMenuList* ml;
     int i;
+    int x;
+    int y;
     GROWTH_PARAM* g;
 
+    // Unused
+    ml = &menuList[menu];
+    x = ml->x * 14 + 87;
+    y = (ml->select - ml->dy) * 20 + 112;
     menuWindow->SetPos(336.0f, 36.0f);
     menuWindow->DispSquare(9, 6, "STATUS");
     settingKanji[0]->SetColor(7);
@@ -17083,6 +17090,8 @@ void ccMenuCtrl::TradeMenuDisp()
     short ts[16];
     ccItemList* tsil;
 
+    // Unused
+    ml = &menuList[menu];
     font->SetType(1);
     font->ctrl |= 0x10;
     font->SetColor(7);
