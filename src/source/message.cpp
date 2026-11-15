@@ -426,8 +426,7 @@ void ccMessage::SetMsg(ccEvMsgData* m, char* n)
         sf[0] = ccKanjiStrlen(name);
         strClm[0] = -1;
         if (sf[0] < 73) {
-            strcpy(msgStr[0], name);
-            msg.str[0] = msgStr[0];
+            CopyMessageString(this, 0, name);
         }
         else {
             sf[0] = 0;
@@ -446,8 +445,7 @@ void ccMessage::SetMsg(ccEvMsgData* m, char* n)
             sf[i] = ccKanjiStrlen(str);
             strClm[i] = clm;
             if (sf[i] < 73) {
-                strcpy(msgStr[i], str);
-                msg.str[i] = msgStr[i];
+                CopyMessageString(this, i, str);
             }
             else {
                 sf[i] = 0;
@@ -675,7 +673,6 @@ void ccMessage::DispMsg(ccEvMsgData* m, char* n)
 void ccMessage::SetInfo(char** mc)
 {
     int i;
-    char* source;
 
     data = 0;
     msg.emode = 0;
@@ -684,9 +681,7 @@ void ccMessage::SetInfo(char** mc)
     for (i = 0; i < 4; i++) {
         if (mc[i]) {
             sf[i] = ccKanjiStrlen(mc[i]);
-            source = mc[i];
-            strcpy(msgStr[i], source);
-            msg.str[i] = msgStr[i];
+            CopyMessageString(this, i, mc[i]);
             ln = i + 1;
         }
         else {
