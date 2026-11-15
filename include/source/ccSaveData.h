@@ -214,6 +214,10 @@ public:
     {
         return itemList[n];
     }
+    ccSpcParam* GetSpcParam(int n)
+    {
+        return &spcParam[n];
+    }
     int GetDrainEvolution()
     {
         return drainEvolution;

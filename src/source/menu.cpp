@@ -509,11 +509,6 @@ static inline int CanInvite(int id)
     return ret;
 }
 
-static inline ccSpcParam* SpcOf(ccSaveData* s, int id)
-{
-    return &s->spcParam[id];
-}
-
 static inline void SetItemHelp(ccMsgData* m, int ca, int id)
 {
     char* str;
@@ -1444,7 +1439,7 @@ void ccMenuCtrl::Disp()
     }
 
     if (game->area == 0) {
-        ccKanjiStrcat(nameStr, SpcOf(saveData, faceNum)->base.name, 16);
+        ccKanjiStrcat(nameStr, saveData->GetSpcParam(faceNum)->base.name, 16);
     }
     else {
         char* strDef;
@@ -2815,7 +2810,7 @@ void ccMenuCtrl::FacePanelDisp(float x, float y, int a, int cnum, int id, int hp
     menuWindow->SetAlpha(a);
     menuWindowPr->SetColor((ulong)(unsigned int)(fcol2 + 0x80808080));
     menuWindowPr->SetAlpha(a);
-    n0 = ccKanjiStrlen(SpcOf(saveData, id)->base.name);
+    n0 = ccKanjiStrlen(saveData->GetSpcParam(id)->base.name);
     nameKanjiPr->SetColor(7);
     nameKanjiPr->SetAlpha(a);
     nameKanjiPr->SetPos(50.0f + x, 6.0f + y);
@@ -9611,7 +9606,7 @@ void ccMenuCtrl::EquipmentMenu()
     elv = 0;
     ln = ccSpcManager.CheckSpc(equipSpcNum);
     spc = ccSpcManager.GetCharPtr(ln);
-    switch (SpcOf(saveData, equipSpcNum)->job) {
+    switch (saveData->GetSpcParam(equipSpcNum)->job) {
     case 0:
         caw = 0;
         elv = 2;
@@ -10109,7 +10104,7 @@ void ccMenuCtrl::EquipmentMenuDisp()
     elv = 0;
     ln = ccSpcManager.CheckSpc(equipSpcNum);
     spc = RegistryCharacter(&ccSpcManager.registry[ln]);
-    b = SpcOf(saveData, equipSpcNum);
+    b = saveData->GetSpcParam(equipSpcNum);
     switch (b->job) {
     case 0:
         caw = 0;
@@ -10314,7 +10309,7 @@ static void ccThEquipMenu(ccTscb* tscb)
 // Equip preview; skl gets (skill, colour) pairs: kept, lost, gained
 static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElement* real, short* sklist, int ca, int sid)
 {
-    ccSpcParam* b = SpcOf(saveData, spcNum);
+    ccSpcParam* b = saveData->GetSpcParam(spcNum);
     ccEquipment eq = b->equipment;
     short* sl = SkillListOf(saveData, spcNum);
     short sln[20];
@@ -10954,7 +10949,7 @@ void ccMenuCtrl::PartyInMenu()
         ml->select = 0;
         SetKanji(menuKanji, dialogDefault);
         strcpy(str, ccKanjiStrSeparate(partyInMenuInfo[0], 0));
-        strcat(str, SpcOf(saveData, faceNum)->base.name);
+        strcat(str, saveData->GetSpcParam(faceNum)->base.name);
         strcat(str, ccKanjiStrSeparate(partyInMenuInfo[0], 1));
         ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
         menuWindow->InitCursol(1);
@@ -11128,7 +11123,7 @@ void ccMenuCtrl::PartyInMenuDisp()
                     break;
                 }
 
-                ccKanjiStrcat(str, SpcOf(saveData, i)->base.name, 16);
+                ccKanjiStrcat(str, saveData->GetSpcParam(i)->base.name, 16);
             }
 
             y++;
@@ -22816,7 +22811,7 @@ void ccMenuCtrl::PartyInMenuT()
         reverseHead = 2;
         SetKanji(menuKanji, dialogDefault);
         strcpy(str, ccKanjiStrSeparate(partyInMenuInfo[0], 0));
-        strcat(str, SpcOf(saveData, faceNum)->base.name);
+        strcat(str, saveData->GetSpcParam(faceNum)->base.name);
         strcat(str, ccKanjiStrSeparate(partyInMenuInfo[0], 1));
         ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
         menuWindow->InitCursol(1);

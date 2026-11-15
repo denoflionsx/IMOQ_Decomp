@@ -1672,7 +1672,7 @@ void ccSaveData::SetSpcItemTown()
 
             il0 = itemList[i];
             il1 = spcDefaultItemList[i];
-            spc = &spcParam[i];
+            spc = GetSpcParam(i);
             mn = 0;
             il = il0;
             for (j = 0; j < 40; il++, j++) {
