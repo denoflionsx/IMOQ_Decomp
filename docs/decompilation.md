@@ -803,6 +803,13 @@ after the declared locals. Retail DWARF records the register of the first range 
 DWARF puts a loop bound in a saved register, that local was not used earlier in the
 function (`SetScreenModeMain`'s `tailAdrs`).
 
+A local recorded as `r2` (a float: the frame-size stack slot) that our code never reads is a
+dead retail store. An unused declaration gets no record, and neither does a single assignment
+the optimizer forwards into its uses. A dead store before a live one is usually deleted first
+and leaves the record alone. Where no sibling shows the statement, the source writes
+`name = 0; // FAKEMATCH` after the scope's declarations. A `0.0f` store changed code in five
+functions where a sibling's value did not.
+
 A chained store can preserve the local's register: `_AnimateForward` uses
 `frameNow = (fdec >>= 8)`. Separate assignments put the shifted value in a
 temporary instead.
