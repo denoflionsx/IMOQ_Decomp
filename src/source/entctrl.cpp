@@ -770,8 +770,7 @@ void ccEntryCtrl::initEntryCCS()
     ccEntry* ent;
     int i;
 
-    // FAKEMATCH
-    char ccsName[30] __attribute__((aligned(8)));
+    ccChunkName ccsName;
 
     for (i = 0; i < 0x12F; i++) {
         ent = &enemyTbl[i].entry;
@@ -783,8 +782,7 @@ void ccEntryCtrl::initEntryCCS()
             ccFileList bossFileList = { 13, "EUGX.CCS" };
             ctype = enemyTbl[i].param.base.type;
             if (ctype == 0x40) {
-                // FAKEMATCH
-                char ccsName[30] __attribute__((aligned(8)));
+                ccChunkName ccsName;
 
                 bossFileList.category = ent->fileList.category;
                 ccGetNameBossCCS(ent->fileList.name, bossFileList.name);
@@ -1796,8 +1794,7 @@ void ccThDrainEnemy(void* data)
     int did;
     ccDispDrainEnemy* wk;
 
-    // FAKEMATCH
-    char cname[30] __attribute__((aligned(4)));
+    ccChunkName cname;
     ccStream* strmccs;
 
     tsm = (ccTscb*)data;
