@@ -196,9 +196,8 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
     int af;
     short an;
     int st;
-    ccChar* chTbl[3];
-    int chNum;
-    int i;
+    ccChar* target;
+    int id;
 
     index = _index;
     pattern = _patTbl[index++];
@@ -259,11 +258,14 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
 
             if (target < 0) {
                 int n = abs(ccRand());
+                ccChar* ch;
+                ccChar* chTbl[3];
+                int chNum;
+                int i;
 
                 chNum = 0;
                 for (i = 0; i < 3; i++) {
-                    ccChar* ch = ccPartyManager.GetMemberChar(i);
-
+                    ch = ccPartyManager.GetMemberChar(i);
                     if (ccCheckTarget(ch) && ch->condition.dead == 0) {
                         chTbl[chNum++] = ch;
                     }
@@ -297,9 +299,15 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
             ChangeAction(22, 3, 4);
         }
         else {
-            int id = patTbl[index++];
+            id = patTbl[index++];
+            if (pattern == 9) {
+                target = targetChar;
+            }
+            else {
+                target = this;
+            }
 
-            ccItemSkillRequest(this, pattern == 9 ? targetChar : this, id, 1);
+            ccItemSkillRequest(this, target, id, 1);
             ExecPattern(2, -2, 0, 0);
         }
         break;
