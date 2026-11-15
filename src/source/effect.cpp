@@ -6161,6 +6161,7 @@ ccEffect* effRadiateSomething(float* p, float* r, float v, int atr, int n)
     int tex;
     int pat = 0;
     int clt = 0;
+    float x;
     float sc;
 
     switch (atr & 0xFC) {
@@ -6215,8 +6216,10 @@ ccEffect* effRadiateSomething(float* p, float* r, float v, int atr, int n)
             eff->lifeTime = 25;
             sceVu0CopyVector(eff->pos, p);
             eff->texAnmPat = pat;
-            sceVu0ScaleVector(eff->scale, oneVector, sc * ((100.0f - (rn >> 8) % 50) / 100.0f));
-            sceVu0ScaleVector(eff->speed, a, v * ((100.0f - (rn >> 8) % 50) / 100.0f));
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            sceVu0ScaleVector(eff->scale, oneVector, sc * x);
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            sceVu0ScaleVector(eff->speed, a, v * x);
             eff->velocity = v;
             eff->rotSpeed[0] = (rn >> 4) & 0xF000;
             eff->rotSpeed[2] = (rn >> 8) & 0xF000;
@@ -6246,6 +6249,7 @@ ccEffect* effRadiateSomething2(float* p, float* r, float v, int atr, int n)
     int tex;
     int pat = 0;
     int clt = 0;
+    float x;
     float sc;
 
     switch (atr & 0xFC) {
@@ -6304,8 +6308,10 @@ ccEffect* effRadiateSomething2(float* p, float* r, float v, int atr, int n)
             eff->lifeTime = 25;
             sceVu0CopyVector(eff->pos, p);
             eff->texAnmPat = pat;
-            sceVu0ScaleVector(eff->scale, oneVector, sc * ((100.0f - (rn >> 8) % 50) / 100.0f));
-            sceVu0ScaleVector(eff->speed, a, v * ((100.0f - (rn >> 8) % 50) / 100.0f));
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            sceVu0ScaleVector(eff->scale, oneVector, sc * x);
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            sceVu0ScaleVector(eff->speed, a, v * x);
             eff->velocity = v;
             eff->rotSpeed[0] = (rn >> 4) & 0xF000;
             eff->rotSpeed[2] = (rn >> 8) & 0xF000;
