@@ -1582,6 +1582,17 @@ inline void ccTex::Change(ccTexChunk* t)
     }
 }
 
+inline void ccTex::MakePacketLoadData(ccLayer* layer, _sceDmaTag* tag)
+{
+    if (texChunk && texChunk->bltData) {
+        texChunk->bltData->MakePacketLoadData(layer, texChunk->mipmap + 1, tag);
+    }
+
+    if (clutChunk && clutChunk->bltData) {
+        clutChunk->bltData->MakePacketLoadData(layer, tag);
+    }
+}
+
 void ccMaterial::Init(ccMaterialChunk* chunk)
 {
     if (chunk) {
@@ -2558,13 +2569,7 @@ void ccEff::Draw(unsigned short patNum)
             dl->nextTag2.qwc = 0x19;
             dl->nextTag2.p[0] = 0x05000000;
             dl->nextTag2.p[1] = 0x01000404;
-            if (tex.texChunk && tex.texChunk->bltData) {
-                tex.texChunk->bltData->MakePacketLoadData(layer, tex.texChunk->mipmap + 1, &dl->nextTag1);
-            }
-
-            if (tex.clutChunk && tex.clutChunk->bltData) {
-                tex.clutChunk->bltData->MakePacketLoadData(layer, &dl->nextTag1);
-            }
+            tex.MakePacketLoadData(layer, &dl->nextTag1);
 
             if (t < 0x1000 || (flag & 0x20) || (tex.texChunk ? tex.texChunk->flag & 8 : 0)) {
                 layer->sort.Add(s->m0[3][2] / s->m0[3][3], &dl->nextTag1, &dl->nextTag2);
@@ -3876,16 +3881,9 @@ inline void AddPacketFront(ccLayer* layer, _sceDmaTag* head, _sceDmaTag* tail)
     }
 }
 
-// Queues texture and CLUT uploads ahead of tag
 static inline void LoadMaterial(ccMaterial* mat, ccLayer* layer, _sceDmaTag* tag)
 {
-    if (mat->tex.texChunk && mat->tex.texChunk->bltData) {
-        mat->tex.texChunk->bltData->MakePacketLoadData(layer, mat->tex.texChunk->mipmap + 1, tag);
-    }
-
-    if (mat->tex.clutChunk && mat->tex.clutChunk->bltData) {
-        mat->tex.clutChunk->bltData->MakePacketLoadData(layer, tag);
-    }
+    mat->tex.MakePacketLoadData(layer, tag);
 }
 
 static inline void LoadUseMaterials(ccModel* model, ccLayer* layer, _sceDmaTag* tag)

@@ -795,6 +795,8 @@ public:
     void Set(ccTexChunk* t);
     // Keeps the old CLUT if the texture has none
     void Change(ccTexChunk* t);
+    // Queues the texture and CLUT uploads ahead of tag
+    void MakePacketLoadData(ccLayer* layer, _sceDmaTag* tag);
 }; /* size 0xc */
 typedef char check_size_ccTex[sizeof(ccTex) == 0xc ? 1 : -1];
 
