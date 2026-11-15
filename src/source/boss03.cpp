@@ -451,57 +451,56 @@ ccBoss03::~ccBoss03()
 void ccBoss03::CalcCamera()
 {
     sceVu0FVECTOR vecPos;
-    sceVu0FMATRIX m;
+    sceVu0FMATRIX mat;
     sceVu0FVECTOR vec;
-    sceVu0FVECTOR view;
-    sceVu0FVECTOR cp;
-    sceVu0FVECTOR cv;
-    sceVu0FVECTOR offset;
-    sceVu0FMATRIX m2;
-    sceVu0FVECTOR view3;
-    sceVu0FVECTOR vt;
-    float rot;
+    float rad;
+    sceVu0FVECTOR vecView;
 
     if (m_camID != 3) {
         return;
     }
 
-    rot = 5.759587f + dirc[2];
+    rad = 5.759587f + dirc[2];
     switch (actNum) {
     case 27:
-        if (!(rot <= 3.1415927f)) {
-            rot -= 6.2831855f;
+        if (!(rad <= 3.1415927f)) {
+            rad -= 6.2831855f;
         }
 
-        if (rot < -3.1415927f) {
-            rot += 6.2831855f;
+        if (rad < -3.1415927f) {
+            rad += 6.2831855f;
         }
 
         vec[0] = -pos[0];
         vec[1] = -pos[1];
         vec[2] = -pos[2];
         vec[3] = 1.0f;
-        sceVu0UnitMatrix(m);
-        sceVu0TransMatrix(m, m, vec);
-        sceVu0RotMatrixY(m, m, 0.2617994f);
-        sceVu0RotMatrixZ(m, m, rot);
-        sceVu0TransMatrix(m, m, pos);
+        sceVu0UnitMatrix(mat);
+        sceVu0TransMatrix(mat, mat, vec);
+        sceVu0RotMatrixY(mat, mat, 0.2617994f);
+        sceVu0RotMatrixZ(mat, mat, rad);
+        sceVu0TransMatrix(mat, mat, pos);
         sceVu0CopyVector(vecPos, pos);
-        sceVu0CopyVector(view, pos);
+        sceVu0CopyVector(vecView, pos);
         vecPos[0] += 1.0f;
         vecPos[1] += 1.0f;
         vecPos[2] += 1500.0f;
-        sceVu0ApplyMatrix(vecPos, m, vecPos);
+        sceVu0ApplyMatrix(vecPos, mat, vecPos);
         cameraSetPos(vecPos, 3);
-        cameraSetView(view, 3);
+        cameraSetView(vecView, 3);
         break;
-    case 28:
+    case 28: {
+        sceVu0FVECTOR cp;
+        sceVu0FVECTOR cv;
+        sceVu0FVECTOR offset;
+        sceVu0FMATRIX mat;
+
         ZERO_VECTOR(offset);
-        sceVu0UnitMatrix(m2);
+        sceVu0UnitMatrix(mat);
         offset[0] = 2000.0f;
-        sceVu0RotMatrixZ(m2, m2, -1.5707964f);
-        sceVu0RotMatrixZ(m2, m2, targetDirc);
-        sceVu0ApplyMatrix(offset, m2, offset);
+        sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+        sceVu0RotMatrixZ(mat, mat, targetDirc);
+        sceVu0ApplyMatrix(offset, mat, offset);
         sceVu0AddVector(cp, pos, offset);
         cp[2] = 100.0f;
         sceVu0CopyVector(cv, pos);
@@ -511,14 +510,14 @@ void ccBoss03::CalcCamera()
     case 25:
         if (actProccess == 0) {
             dirc[2] = centerDirc;
-            sceVu0UnitMatrix(m2);
-            sceVu0RotMatrixZ(m2, m2, dirc[2]);
+            sceVu0UnitMatrix(mat);
+            sceVu0RotMatrixZ(mat, mat, dirc[2]);
             sceVu0CopyVector(vecPos, pos);
             vecPos[0] += 0.1f;
             vecPos[1] -= 1000.0f;
             vecPos[2] = 50.0f;
             sceVu0SubVector(vecPos, vecPos, pos);
-            sceVu0ApplyMatrix(vecPos, m2, vecPos);
+            sceVu0ApplyMatrix(vecPos, mat, vecPos);
             sceVu0AddVector(vecPos, vecPos, pos);
             cameraSetPos(vecPos, 3);
             cameraSetView(pos, 3);
@@ -528,50 +527,57 @@ void ccBoss03::CalcCamera()
                 actCount = 0;
             }
             else if (anm->frameNow == 135) {
+                ccChar* pc;
+                sceVu0FVECTOR vecView;
+
                 sceVu0CopyVector(m_vecPrevLaser, pos);
-                sceVu0CopyVector(vecPos, cmndPcRoot->pos);
+                pc = cmndPcRoot;
+                sceVu0CopyVector(vecPos, pc->pos);
                 pos[0] = vecPos[0];
                 pos[1] = vecPos[1];
                 ccSetDirc(&dirc[2], centerDirc, 0x100);
                 m_camID = 3;
-                sceVu0UnitMatrix(m2);
-                sceVu0RotMatrixZ(m2, m2, dirc[2]);
+                sceVu0UnitMatrix(mat);
+                sceVu0RotMatrixZ(mat, mat, dirc[2]);
                 sceVu0CopyVector(vecPos, pos);
                 vecPos[0] += 0.1f;
                 vecPos[1] -= 1000.0f;
                 vecPos[2] = 50.0f;
                 sceVu0SubVector(vecPos, vecPos, pos);
-                sceVu0ApplyMatrix(vecPos, m2, vecPos);
+                sceVu0ApplyMatrix(vecPos, mat, vecPos);
                 sceVu0AddVector(vecPos, vecPos, pos);
                 cameraSetPos(vecPos, 3);
-                sceVu0CopyVector(view3, pos);
-                view3[2] = 10.0f;
-                cameraSetView(view3, 3);
+                sceVu0CopyVector(vecView, pos);
+                vecView[2] = 10.0f;
+                cameraSetView(vecView, 3);
                 m_camCount = 0;
                 m_laserFlash = scFadeDef->EntryFlash3(80, 80, 20, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             }
 
-            ccRand();
+            int r = ccRand();
+
             if (anm->frameNow >= 150) {
-                float r;
+                float dr;
+                sceVu0FVECTOR vt;
 
                 m_camCount++;
-                r = ccRandF();
-                if (r < -3.1415927f) {
-                    r += 6.2831855f;
+                dr = ccRandF();
+                if (dr < -3.1415927f) {
+                    dr += 6.2831855f;
                 }
 
-                if (!(r <= 3.1415927f)) {
-                    r -= 6.2831855f;
+                if (!(dr <= 3.1415927f)) {
+                    dr -= 6.2831855f;
                 }
 
                 sceVu0CopyVector(vt, pos);
                 vt[2] = 10.0f;
-                vt[2] += 100.0f * sinf(r);
+                vt[2] += 100.0f * sinf(dr);
                 cameraSetView(vt, 3);
             }
         }
         break;
+    }
     }
 }
 
@@ -1538,9 +1544,11 @@ void ccBoss03::OnThinkDataDrainAtk()
 void ccBoss03::OnThinkNeedle()
 {
     sceVu0FVECTOR npos;
-    sceVu0FVECTOR v;
+    sceVu0FVECTOR nposP;
     sceVu0FMATRIX mr;
-    sceVu0FVECTOR np[3];
+    sceVu0FVECTOR ep;
+    sceVu0FVECTOR epr;
+    sceVu0FVECTOR pr;
     sceVu0FVECTOR tpos;
 
     sceVu0UnitMatrix(mr);
@@ -1551,9 +1559,9 @@ void ccBoss03::OnThinkNeedle()
     sceVu0TransMatrix(mr, mr, npos);
     sceVu0RotMatrixZ(mr, mr, dirc[2]);
     sceVu0TransMatrix(mr, mr, posP);
-    ZERO_VECTOR(v);
-    sceVu0ApplyMatrix(v, mr, v);
-    ccTransPosP2W(npos, v);
+    ZERO_VECTOR(nposP);
+    sceVu0ApplyMatrix(nposP, mr, nposP);
+    ccTransPosP2W(npos, nposP);
     switch (actProccess) {
     case 0:
         if (ccCheckTarget(targetChar) == 0) {
@@ -1569,10 +1577,10 @@ void ccBoss03::OnThinkNeedle()
     case 1:
         if (actCount++ > 20) {
             sceVu0CopyVector(tpos, targetPos);
-            sceVu0CopyVector(np[0], tpos);
-            ZERO_VECTOR(np[2]);
-            ZERO_VECTOR(np[1]);
-            np[1][0] = 500.0f;
+            sceVu0CopyVector(ep, tpos);
+            ZERO_VECTOR(pr);
+            ZERO_VECTOR(epr);
+            epr[0] = 500.0f;
             ccBossEffNeedleCreate(npos, 0.0f, 50.0f, 0.3f, 0x80, 3, 15, 15);
             actProccess++;
             actCount = 0;
