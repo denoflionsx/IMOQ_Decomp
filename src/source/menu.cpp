@@ -19165,12 +19165,12 @@ void ccMenuCtrl::RecordMenuDisp()
         // Eight file names per settingKanji
         sk = 0;
         for (i = 0; i < 12; i++) {
-            n1 = i % 8;
-            if (n1 == 0) {
+            if (i % 8 == 0) {
                 str[0] = 0;
                 settingKanji[sk]->SetClm(16, 0, 0, 1);
             }
 
+            n1 = i % 8;
             if (ml->page == i) {
                 menuWindow->DispSelectCursol(n0, i * 20 + 80, ml->x, ml->page, alpha, 3);
             }
