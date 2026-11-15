@@ -13180,13 +13180,16 @@ void ccMenuCtrl::BreederMenu()
 void ccMenuCtrl::GetItemMenu()
 {
     ccMenuList* ml;
-    int prev;
+    ccMenuList* mlPrev;
+    ccItemList* il;
     char str[2][51];
     char* imp;
     int num;
 
+    il = 0; // FAKEMATCH
     ml = &menuList[menu];
-    prev = ml->prev;
+    // Unused
+    mlPrev = &menuList[ml->prev];
     switch (proccess) {
     case 0:
         ml->disp = 4;
@@ -13244,7 +13247,7 @@ void ccMenuCtrl::GetItemMenu()
         proccess++;
         break;
     case 4:
-        if (prev == 67) {
+        if (ml->prev == 67) {
             if (waitCount++ > 6) {
                 BackMenu();
             }
@@ -13304,7 +13307,7 @@ void ccMenuCtrl::GetItemMenu()
         }
         break;
     case 15:
-        if (prev == 67) {
+        if (ml->prev == 67) {
             if (waitCount++ > 6) {
                 BackMenu();
             }
@@ -13368,7 +13371,7 @@ void ccMenuCtrl::GetItemMenu()
         }
         break;
     case 25:
-        if (prev == 67) {
+        if (ml->prev == 67) {
             if (waitCount++ > 6) {
                 BackMenu();
             }
