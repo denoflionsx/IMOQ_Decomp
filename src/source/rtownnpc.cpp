@@ -658,6 +658,7 @@ void ccRtownPC::move()
 {
     float ds;
     float deg;
+    float pcdist;
     unsigned short deg0;
     unsigned short deg1;
     char* words;
@@ -729,7 +730,8 @@ void ccRtownPC::move()
     pos[2] = ccLandHitCheck(tp, 0x20000002);
     hitAttribute = checkHitResultAttlibute();
     if (posCnt == 60) {
-        if (ccGetDist3D(pos, oldPos) > 100.0f) {
+        pcdist = ccGetDist3D(pos, oldPos);
+        if (pcdist > 100.0f) {
             posCnt = 0;
             changeRouteCnt = 0;
             changeRouteFlag = 0;
