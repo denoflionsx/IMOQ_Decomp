@@ -1189,9 +1189,7 @@ void ccBoss08_c::OnThinkSlaveAttack()
 {
     ccBoss08KillerEye* eye;
     int bFind;
-    int i;
     int slaveType;
-    int id;
 
     bFind = 0;
     slaveType = GetAttackSlave();
@@ -1212,15 +1210,18 @@ void ccBoss08_c::OnThinkSlaveAttack()
         if (slaveType == -1) {
             int types[3] = { 45, 47, 46 };
 
-            id = abs(ccRand() % 3);
-            slaveType = types[id];
+            slaveType = types[abs(ccRand() % 3)];
         }
 
-        for (i = 0; i < 3; i++) {
-            if (!eye->CheckExit() && eye->base->id == slaveType) {
-                eye->Attack();
-                bFind = 1;
-                break;
+        for (int i = 0; i < 3; i++) {
+            if (!eye->CheckExit()) {
+                int id = eye->base->id;
+
+                if (id == slaveType) {
+                    eye->Attack();
+                    bFind = 1;
+                    break;
+                }
             }
 
             eye++;
