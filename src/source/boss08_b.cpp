@@ -1557,6 +1557,8 @@ int ccBoss08_b::_DrawElement()
     int count;
     sceVu0FVECTOR v;
 
+    // Unused
+    eai = &m_eai;
     tbl = m_elementTbl;
     bDraw = 0;
     sceVu0CopyVector(tpos, targetPos);
