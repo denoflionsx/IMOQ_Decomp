@@ -747,7 +747,7 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
 void Audio_control::WriteList()
 {
     int counter;
-    int n = 0;
+    int n = counter = 0;
     char colortitle[34] = "";
     char colorfrom[20] = "";
     int csr;
