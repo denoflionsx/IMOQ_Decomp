@@ -1353,9 +1353,9 @@ static void mov2rot(float* mov, float* rot, float*)
     float yd;
     float zd;
 
-    xx0 = 0.0f; // FAKEMATCH
-    yy0 = 0.0f; // FAKEMATCH
-    zz0 = 0.0f; // FAKEMATCH
+    xx0 = mov[0];
+    yy0 = mov[1];
+    zz0 = mov[2];
     ZERO_VECTOR(lrot);
     lrot[2] = 1.5707964f;
     sceVu0UnitMatrix(lmat);
