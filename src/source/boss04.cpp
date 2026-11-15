@@ -931,9 +931,9 @@ void ccBoss04::OnThinkExecPrediction()
 int ccBoss04::OnMeteoSworm()
 {
     int effId;
-    float cp[4];
+    float sp[4];
     float ep[4];
-    float cpos[4];
+    float cp[4];
     float vp[4];
 
     if (actSubProccess) {
@@ -948,17 +948,18 @@ int ccBoss04::OnMeteoSworm()
         }
 
         if (actSubCount >= 30) {
-            CalcEffectCameraPos(targetPos, -1000.0f, cp);
+            CalcEffectCameraPos(targetPos, -1000.0f, sp);
             sceVu0CopyVector(ep, targetPos);
-            cp[2] = 3000.0f;
+            sp[2] = 3000.0f;
             OnMagicCamera((ccChar*)0);
-            cameraGetPos(cpos, camID);
-            cpos[2] += 100.0f;
+            cameraGetPos(cp, camID);
+            cp[2] += 100.0f;
             cameraGetView(vp, camID);
             vp[2] += 200.0f;
-            cameraSetPos(cpos, camID);
+            cameraSetPos(cp, camID);
             cameraSetView(vp, camID);
-            m_effMagic = ccGetBossEffAdrs(ccBossEffMeteoSwormCreate(cp, ep, 50, 500.0f, 50.0f, &m_predInfo.camView));
+            effId = ccBossEffMeteoSwormCreate(sp, ep, 50, 500.0f, 50.0f, &m_predInfo.camView);
+            m_effMagic = ccGetBossEffAdrs(effId);
             actSubProccess++;
         }
         break;
@@ -977,20 +978,6 @@ int ccBoss04::OnMeteoSworm()
 
 int ccBoss04::OnIceBreak()
 {
-    float rot[4];
-    float p[4];
-    float d[4];
-    float r[4];
-    float t[4];
-    float q[4];
-    float v;
-    float outR;
-    int n;
-    int life;
-    int i;
-    int none;
-    ccLayer* l;
-
     switch (actSubProccess) {
     case 0:
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
@@ -1011,22 +998,34 @@ int ccBoss04::OnIceBreak()
         break;
     case 1:
         if (actSubCount++ == 30) {
-            sceVu0CopyVector(p, targetPos);
-            p[2] = 1000.0f;
-            ZERO_VECTOR(rot);
-            rot[0] = 1.5707964f;
-            rot[3] = 1.0f;
+            float d[4];
+            float tpos[4];
+            float v;
+            float genR;
+            float outR;
+            int num;
+            int life;
+            int id;
+            int i;
+            ccChar* ch;
+
+            sceVu0CopyVector(tpos, targetPos);
+            tpos[2] = 1000.0f;
+            ZERO_VECTOR(d);
+            d[0] = 1.5707964f;
+            d[3] = 1.0f;
             v = 10.0f;
+            genR = 200.0f;
             outR = 200.0f;
-            n = 8;
+            num = 8;
             life = 100;
             for (i = 0; i < 3; i++) {
-                ccChar* ch = ccPartyManager.GetMemberChar(i);
-
+                ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch) && !ch->condition.dead) {
-                    sceVu0CopyVector(p, ch->pos);
-                    p[2] = 1000.0f;
-                    m_effMagic = ccGetBossEffAdrs(ccBossEffForceGeneratorCreate(p, rot, v, outR, outR, n, life, 8));
+                    sceVu0CopyVector(tpos, ch->pos);
+                    tpos[2] = 1000.0f;
+                    id = ccBossEffForceGeneratorCreate(tpos, d, v, genR, outR, num, life, 8);
+                    m_effMagic = ccGetBossEffAdrs(id);
                     ccSeOn3D(0xE2, pos);
                 }
             }
@@ -1040,37 +1039,51 @@ int ccBoss04::OnIceBreak()
         }
 
         if (!m_effMagic->m_bEnabled) {
-            sceVu0CopyVector(t, targetPos);
-            ZERO_VECTOR(d);
-            d[2] = targetDirc;
-            r[0] = 0.0f;
-            r[1] = 0.33333334f;
-            r[2] = 10.0f;
-            m_effMagic = ccGetBossEffAdrs(ccBossEffAutoSamonRingCreate(t, d, r, 35));
+            float tdirc[4];
+            float param[4];
+            float tpos[4];
+            int id;
+
+            sceVu0CopyVector(tpos, targetPos);
+            ZERO_VECTOR(tdirc);
+            tdirc[2] = targetDirc;
+            param[0] = 0.0f;
+            param[1] = 0.33333334f;
+            param[2] = 10.0f;
+            id = ccBossEffAutoSamonRingCreate(tpos, tdirc, param, 35);
+            m_effMagic = ccGetBossEffAdrs(id);
             actSubCount = 0;
             actSubProccess++;
         }
         break;
     case 3:
         if (!m_effMagic->m_bEnabled) {
-            none = 1;
-            for (int j = 0; j < 3; j++) {
-                ccChar* ch = ccPartyManager.GetMemberChar(j);
+            int id;
+            ccChar* ch;
+            int allDead;
+            int i;
 
+            allDead = 1;
+            for (i = 0; i < 3; i++) {
+                ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch)) {
-                    sceVu0CopyVector(q, ch->pos);
-                    m_effMagic = ccGetBossEffAdrs(ccBossEffIceBreakCreate(q, 2.0f));
-                    none = 0;
+                    float tpos[4];
+
+                    sceVu0CopyVector(tpos, ch->pos);
+                    id = ccBossEffIceBreakCreate(tpos, 2.0f);
+                    m_effMagic = ccGetBossEffAdrs(id);
+                    allDead = 0;
                 }
             }
 
-            if (none) {
-                m_effMagic = ccGetBossEffAdrs(ccBossEffIceBreakCreate(targetPos, 2.0f));
+            if (allDead) {
+                id = ccBossEffIceBreakCreate(targetPos, 2.0f);
+                m_effMagic = ccGetBossEffAdrs(id);
             }
 
-            l = new ccLayer(1, sysLayer.view);
-            l->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
-            m_predInfo.revLayer = l;
+            ccLayer* revLayer = new ccLayer(1, sysLayer.view);
+            revLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+            m_predInfo.revLayer = revLayer;
             m_br = new ccBufferReverce;
             OffDraw();
             ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
