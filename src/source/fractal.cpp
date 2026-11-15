@@ -15,10 +15,10 @@ void NSPLINE::PreCalc()
     int i;
     int step;
     float* localVal;
-    float r2;
-    float r3;
     float r0;
     float r1;
+    float r2;
+    float r3;
 
     step = size / (keyNum - 1);
     localVal = new float[keyNum + 2];
@@ -54,17 +54,17 @@ void NSPLINE::PreCalc()
         r0 = localVal[i];
         r1 = localVal[i + 1];
         if (i == 0) {
-            r2 = r1 - r0;
+            r2 = localVal[i + 1] - localVal[i];
         }
         else {
-            r2 = (path[i].framespan * (r0 - localVal[i - 1]) + path[i - 1].framespan * (r1 - r0)) / (path[i - 1].framespan + path[i].framespan);
+            r2 = (path[i].framespan * (localVal[i] - localVal[i - 1]) + path[i - 1].framespan * (localVal[i + 1] - localVal[i])) / (path[i - 1].framespan + path[i].framespan);
         }
 
         if (i == keyNum - 1) {
-            r3 = localVal[i + 2] - r1;
+            r3 = localVal[i + 2] - localVal[i + 1];
         }
         else {
-            r3 = (path[i].framespan * (localVal[i + 2] - r1) + path[i + 1].framespan * (r1 - r0)) / (path[i].framespan + path[i + 1].framespan);
+            r3 = (path[i].framespan * (localVal[i + 2] - localVal[i + 1]) + path[i + 1].framespan * (localVal[i + 1] - localVal[i])) / (path[i].framespan + path[i + 1].framespan);
         }
 
         path[i].a = 2.0f * r0 - 2.0f * r1 + r2 + r3;
@@ -444,10 +444,10 @@ void FRACTAL2::InitNaturalSpline(tagNSPLINEDATA* data)
     int i;
     int step;
     float* localVal;
-    float r2;
-    float r3;
     float r0;
     float r1;
+    float r2;
+    float r3;
 
     step = size / (keyNum - 1);
     localVal = new float[keyNum + 2];
@@ -483,17 +483,17 @@ void FRACTAL2::InitNaturalSpline(tagNSPLINEDATA* data)
         r0 = localVal[i];
         r1 = localVal[i + 1];
         if (i == 0) {
-            r2 = r1 - r0;
+            r2 = localVal[i + 1] - localVal[i];
         }
         else {
-            r2 = (data[i].framespan * (r0 - localVal[i - 1]) + data[i - 1].framespan * (r1 - r0)) / (data[i - 1].framespan + data[i].framespan);
+            r2 = (data[i].framespan * (localVal[i] - localVal[i - 1]) + data[i - 1].framespan * (localVal[i + 1] - localVal[i])) / (data[i - 1].framespan + data[i].framespan);
         }
 
         if (i == keyNum - 1) {
-            r3 = localVal[i + 2] - r1;
+            r3 = localVal[i + 2] - localVal[i + 1];
         }
         else {
-            r3 = (data[i].framespan * (localVal[i + 2] - r1) + data[i + 1].framespan * (r1 - r0)) / (data[i].framespan + data[i + 1].framespan);
+            r3 = (data[i].framespan * (localVal[i + 2] - localVal[i + 1]) + data[i + 1].framespan * (localVal[i + 1] - localVal[i])) / (data[i].framespan + data[i + 1].framespan);
         }
 
         data[i].a = 2.0f * r0 - 2.0f * r1 + r2 + r3;
