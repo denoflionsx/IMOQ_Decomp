@@ -1688,7 +1688,8 @@ void ccBoss02::SkillAttack()
         sceVu0UnitMatrix(CamMat);
         cameraGetPos(CamPos, 2);
         cameraGetView(CamView, 2);
-        sceVu0RotMatrixZ(CamMat, CamMat, ccGetDirc(targetPos, pos));
+        Z = ccGetDirc(targetPos, pos);
+        sceVu0RotMatrixZ(CamMat, CamMat, Z);
         bossCam->SetMode(5, 0.0f, 0, 0);
         ZoomVec[1] += 800.0f;
         ZoomVec[2] += 50.0f;
@@ -1990,7 +1991,8 @@ void ccBoss02::MagicSquare()
             sceVu0UnitMatrix(CamMat);
             cameraGetPos(CamPos, 2);
             cameraGetView(CamView, 2);
-            sceVu0RotMatrixZ(CamMat, CamMat, ccGetDirc(targetPos, pos));
+            Z = ccGetDirc(targetPos, pos);
+        sceVu0RotMatrixZ(CamMat, CamMat, Z);
             ZoomVec[1] += 700.0f;
             ZoomVec[2] += 50.0f;
             sceVu0ApplyMatrix(tempPos, CamMat, ZoomVec);
