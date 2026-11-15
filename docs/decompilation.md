@@ -807,8 +807,9 @@ A local recorded as `r2` (a float: the frame-size stack slot) that our code neve
 dead retail store. An unused declaration gets no record, and neither does a single assignment
 the optimizer forwards into its uses. A dead store before a live one is usually deleted first
 and leaves the record alone. Where no sibling shows the statement, the source writes
-`name = 0; // FAKEMATCH` after the scope's declarations. A `0.0f` store changed code in five
-functions where a sibling's value did not.
+`name = 0; // FAKEMATCH` after the scope's declarations, one chained store per type for several.
+A `0.0f` store changed code in five functions where a sibling's value did not. Check siblings
+first: the statement is often a copy of one there, or a value the caller passes to an inline.
 
 A chained store can preserve the local's register: `_AnimateForward` uses
 `frameNow = (fdec >>= 8)`. Separate assignments put the shifted value in a
