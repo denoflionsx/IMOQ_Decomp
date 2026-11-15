@@ -181,6 +181,10 @@ public:
     virtual ~ccBossAfterImageManager();
     ccBossAfterImageEx* EntryAfterImageAnm(ccAnm* a, ENTRYAFTERIMAGE_T* eai, float* p, float* d);
     void Release();
+    int GetMaxAfterImgs()
+    {
+        return maxAfterImgs;
+    }
 
     void Draw()
     {
@@ -354,6 +358,11 @@ public:
     ccBoss* GetMaster()
     {
         return master;
+    }
+    void SetStopTime(int t)
+    {
+        m_stopTime = t;
+        m_stopCounter = 0;
     }
     virtual void Order(int on)
     {

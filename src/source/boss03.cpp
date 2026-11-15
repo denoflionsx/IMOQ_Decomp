@@ -653,11 +653,19 @@ void ccBoss03::SetupLaserShock()
     m_shockIdx = 0;
 }
 
+static inline void ReleaseLeafHold(ccBoss03* b)
+{
+    ccBoss03Leaf* leaf = (ccBoss03Leaf*)b->slaveCtrl[0];
+    int i;
+
+    for (i = 0; i < 12; i++) {
+        leaf->condition.hold = 0;
+        leaf++;
+    }
+}
+
 void ccBoss03::Main()
 {
-    int i;
-    ccBoss03Leaf* leaf;
-
     switch (actNum) {
     case 0:
     case 12:
@@ -674,11 +682,7 @@ void ccBoss03::Main()
     ccBoss::Main();
     CalcCamera();
     condition.hold = 0;
-    leaf = (ccBoss03Leaf*)slaveCtrl[0];
-    for (i = 0; i < 12; i++) {
-        leaf->condition.hold = 0;
-        leaf++;
-    }
+    ReleaseLeafHold(this);
 }
 
 inline void SetPPCount(ccBossParam* p, short n)
@@ -871,14 +875,10 @@ int ccBoss03::ExecPatternIndex(int* tbl, int _index)
 
     patNum = action;
     switch (action) {
-    case 2: {
-        int st = tbl[index++];
-
-        m_stopTime = st;
-        m_stopCounter = 0;
+    case 2:
+        SetStopTime(tbl[index++]);
         ChangeAction(12, 3, 4);
         break;
-    }
     case 1:
         if (CheckEpitaph()) {
             ChangeAction(13, 3, 4);
@@ -973,9 +973,7 @@ void ccBoss03::ChangeAction(short n, short forbid, int af)
             }
             else if (actNum == 12) {
                 if (m_bUseAfterImage) {
-                    int max = m_aiMngr.maxAfterImgs;
-
-                    InitAfterImage(anm, max);
+                    InitAfterImage(anm, m_aiMngr.GetMaxAfterImgs());
                 }
             }
             else {
@@ -1138,11 +1136,14 @@ void ccBoss03::OnFireEnd()
     m_bExplosion = 0;
     ChangeAction(28, 3, 4);
     {
+        ccSkillParam* srcParam;
         ccSkillParam newParam;
+        int expNum;
 
-        newParam = *ccGetBossSkillParam(10);
-
-        newParam.atk = m_explodeLeafNum * 300 / 7;
+        srcParam = ccGetBossSkillParam(10);
+        newParam = *srcParam;
+        expNum = m_explodeLeafNum;
+        newParam.atk = expNum * 300 / 7;
         ccBossSkillDamage(this, targetPos, &newParam);
     }
 
@@ -1169,11 +1170,10 @@ void ccBoss03::PreDrawAnm()
 
         if (actProccess == 2) {
             ccBoss03LaserShock* shock = m_laserShock;
-            unsigned int frame = anm->frameNow;
 
-            if (frame >= 100) {
+            if (anm->frameNow >= 100) {
                 int i;
-                int cnt = (frame - 100) / 15 * 2;
+                int cnt = (anm->frameNow - 100) / 15 * 2;
 
                 if (cnt > 11) {
                     cnt = 11;
@@ -1195,10 +1195,11 @@ void ccBoss03::PreDrawAnm()
 
     if (!CheckEpitaph() && actNum != 26) {
         ccBoss03Leaf* leaf;
-        int i;
 
         leaf = (ccBoss03Leaf*)slaveCtrl[0];
         if (leaf->m_objLeaf) {
+            int i;
+
             for (i = 0; i < 12; i++) {
                 if (leaf->m_bDrop) {
                     SetFrameTransparency(leaf->m_objLeaf, 0.0f);
@@ -1210,6 +1211,8 @@ void ccBoss03::PreDrawAnm()
 
         leaf = (ccBoss03Leaf*)slaveCtrl[0];
         if (leaf->m_objLight) {
+            int i;
+
             for (i = 0; i < 12; i++) {
                 if (leaf->m_bDrop) {
                     SetFrameTransparency(leaf->m_objLight, 0.0f);
@@ -1247,6 +1250,24 @@ void ccBoss03::OnExitLeaf()
 
     ChangeAction(26, 3, 4);
     m_bNoLeaf = 0;
+}
+
+static inline int CountDroppedLeaves(ccBoss03* b)
+{
+    ccBoss03Leaf* leaf;
+    int i;
+    int cnt;
+
+    leaf = (ccBoss03Leaf*)b->slaveCtrl[0];
+    for (i = 0, cnt = 0; i < 12; i++) {
+        if (leaf->m_bDrop) {
+            cnt++;
+        }
+
+        leaf++;
+    }
+
+    return cnt;
 }
 
 void ccBoss03::OnThinkNeutral()
@@ -1292,20 +1313,7 @@ void ccBoss03::OnThinkNeutral()
     }
 
     if (m_breserveLaser) {
-        int cnt;
-        int i;
-        ccBoss03Leaf* leaf;
-
-        leaf = (ccBoss03Leaf*)slaveCtrl[0];
-        for (i = 0, cnt = 0; i < 12; i++) {
-            if (leaf->m_bDrop) {
-                cnt++;
-            }
-
-            leaf++;
-        }
-
-        if (cnt == 0) {
+        if (CountDroppedLeaves(this) == 0) {
             if (m_bHighDrive && m_laserCount > 0) {
                 ChangeAction(5, 3, 4);
                 m_laserCount = 0;
@@ -1326,20 +1334,7 @@ void ccBoss03::OnThinkNeutral()
     }
 
     if (m_bReserveLeafDrop) {
-        int cnt;
-        int i;
-        ccBoss03Leaf* leaf;
-
-        leaf = (ccBoss03Leaf*)slaveCtrl[0];
-        for (i = 0, cnt = 0; i < 12; i++) {
-            if (leaf->m_bDrop) {
-                cnt++;
-            }
-
-            leaf++;
-        }
-
-        if (cnt == 12) {
+        if (CountDroppedLeaves(this) == 12) {
             if (GetPP() > GetMaxPP() >> 2) {
                 m_breserveLaser = 1;
             }
@@ -1916,20 +1911,24 @@ void ccBoss03::OnThinkLeafDrop()
     }
 }
 
+static inline void OrderDroppedLeaves(ccBoss03* b, int order)
+{
+    ccBoss03Leaf* leaf = (ccBoss03Leaf*)b->slaveCtrl[0];
+    int i;
+
+    for (i = 0; i < 12; i++) {
+        if (leaf->m_bDrop && !leaf->CheckExit()) {
+            leaf->Order(order);
+        }
+
+        leaf++;
+    }
+}
+
 void ccBoss03::OnThinkLeafCountDown()
 {
     if (m_actCnt++ >= 0) {
-        int i;
-        ccBoss03Leaf* leaf = (ccBoss03Leaf*)slaveCtrl[0];
-
-        for (i = 0; i < 12; i++) {
-            if (leaf->m_bDrop && !leaf->CheckExit()) {
-                leaf->Order(25);
-            }
-
-            leaf++;
-        }
-
+        OrderDroppedLeaves(this, 25);
         ChangeAction(0, 3, 4);
         m_actCnt = 0;
     }
@@ -1988,20 +1987,7 @@ void ccBoss03::OnThinkDestroyLeaf()
     ZERO_VECTOR(moveVector);
     if (!anm->frameNow && actCount++ == 0) {
         for (i = 0; i < 12; i++) {
-            ccBoss03Leaf* leaf = (ccBoss03Leaf*)slaveCtrl[0];
-            int j;
-
-            for (j = 0; j < slaveNum[0]; j++) {
-                if (!leaf->m_bDrop) {
-                    leaf->m_actCnt = 0;
-                    leaf->OffExit();
-                    leaf->Order(28);
-                    leaf->CheckSlaveID();
-                    break;
-                }
-
-                leaf++;
-            }
+            EntryLeaf(28);
         }
     }
 }
@@ -2039,17 +2025,18 @@ void ccBoss03::OnThinkLaser()
         break;
     case 1:
         if (actCount++ == 0) {
+            ccAnmChunk* ach;
             ccBoss03LaserShock* shock;
+            sceVu0FVECTOR laserP;
             int i;
 
-            anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(actAnmTbl[actNum], 0), 0);
+            ach = (ccAnmChunk*)ccsc->GetChunkAdrsF(actAnmTbl[actNum], 0);
+            anm->SetAnm(ach, 0);
             anm->AnimateForward();
             SetupLeafObjPtr();
             SetupLaserShock();
             shock = m_laserShock;
             for (i = 0; i < 12; i++) {
-                sceVu0FVECTOR laserP;
-
                 shock->obj->GetWorldPos(laserP);
                 shock++;
                 ccBossEffThunderCreate(laserP);
@@ -2192,27 +2179,16 @@ void ccBoss03::OnThinkFall()
         }
         break;
     case 2: {
-        int cnt;
-        int i;
-        ccBoss03Leaf* p;
         ccBoss03Leaf* leaf;
+        int i;
 
         changeCamera(1);
         m_camID = 1;
         UnlockPlayer();
         EntryCmndTarget();
         pos[2] = 0.0f;
-        leaf = (ccBoss03Leaf*)slaveCtrl[0];
-        p = leaf;
-        for (i = 0, cnt = 0; i < 12; i++) {
-            if (p->m_bDrop) {
-                cnt++;
-            }
-
-            p++;
-        }
-
-        if (cnt == 12) {
+        if (CountDroppedLeaves(this) == 12) {
+            leaf = (ccBoss03Leaf*)slaveCtrl[0];
             for (i = 0; i < 12; i++) {
                 leaf[i].m_bDrop = 0;
             }
