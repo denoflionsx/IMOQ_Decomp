@@ -1283,6 +1283,9 @@ void ccRtownPC::returnRoute()
 
 static void rtpcCheckNote(ccAnmNote* note)
 {
+    ccCharBaseParam* bp;
+
+    bp = 0; // FAKEMATCH
     switch (note->event) {
     case 1:
     case 2:

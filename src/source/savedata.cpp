@@ -903,7 +903,9 @@ void SaveData_control::ResWindow()
 {
     int X;
     int Y;
+    int na;
 
+    na = 0; // FAKEMATCH
     X = 0;
     info->SetSize(8, 8);
     Y = 0;

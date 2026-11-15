@@ -1629,11 +1629,15 @@ void ccSummonsSystemElement::Main()
 // Starts on the floor below the target, if any
 ccDarkUpheavalMngrElement::ccDarkUpheavalMngrElement(ccSkill* skillPtr, int level)
 {
+    int attr;
+    ccEffectElement* elm;
     float tpos[4];
     float tposP[4];
     float ep[4];
     float epP[4];
 
+    attr = 0; // FAKEMATCH
+    elm = 0; // FAKEMATCH
     m_skillPtr = skillPtr;
     m_level = level;
     m_target = skillPtr->target;
@@ -5185,9 +5189,11 @@ void ccRingElement::SetModel(int Mode)
 
 ccRingElement::ccRingElement(float* VP, float* VR, float* VS, int Mode)
 {
+    int ClutFlg;
     ccClutChunk* tempChunk;
     ccClutChunk* old;
 
+    ClutFlg = 0; // FAKEMATCH
     EnyFlg = 0;
     Flg = 0;
     Transparency = 1.0f;

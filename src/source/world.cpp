@@ -3492,6 +3492,7 @@ void WORLD::SetCover()
 {
     int i;
     int j;
+    int err;
     FCOVER* fc;
     float xpos;
     float ypos;
@@ -3500,6 +3501,7 @@ void WORLD::SetCover()
     int t;
     float z;
 
+    err = 0; // FAKEMATCH
     for (i = 0; i < 40; i++) {
         for (j = 0; j < 40; j++) {
             if (field->check2[i][j] != 1 && field->check3[i][j] == 0) {

@@ -415,9 +415,11 @@ int ccBoss04::ExecPatternIndex(int* patTbl, int index)
     int _index;
     int pattern;
     int af;
+    short an;
     ccChar* target;
     int id;
 
+    an = 0; // FAKEMATCH
     _index = index;
     pattern = patTbl[index++];
 
@@ -931,12 +933,14 @@ void ccBoss04::OnThinkExecPrediction()
 
 int ccBoss04::OnMeteoSworm()
 {
+    float t;
     int effId;
     float sp[4];
     float ep[4];
     float cp[4];
     float vp[4];
 
+    t = 0.0f; // FAKEMATCH
     if (actSubProccess) {
         cameraSetView(m_predInfo.camView, 3);
     }

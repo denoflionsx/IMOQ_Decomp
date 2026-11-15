@@ -172,6 +172,9 @@ int ccOpening_Control::LogoMain()
 
 void ccOpening_Control::MOVEcount()
 {
+    int time;
+
+    time = 0; // FAKEMATCH
     switch (m_MainAct) {
     case 14:
     case 3:

@@ -396,8 +396,10 @@ void ccThParticle(void* data)
 {
     ccTscb* tsm = (ccTscb*)data;
     ccParticleCtrl* pcp;
+    int num;
     int strFlag;
 
+    num = 0; // FAKEMATCH
     strFlag = tsm->GetParamValue(0);
     pcp = new ccParticleCtrl(strFlag);
     if (strFlag) {

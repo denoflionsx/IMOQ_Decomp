@@ -1503,11 +1503,13 @@ void ccBoss08_b::_EntryElement()
     sceVu0FVECTOR ep;
     sceVu0FVECTOR v;
     int i;
+    int n;
     BODYELEMENT_T* tbl;
     sceVu0FVECTOR offset;
     sceVu0FMATRIX mat;
     float d;
 
+    n = 0; // FAKEMATCH
     tbl = m_elementTbl;
     d = ccRandF(3.1415927f);
     ccTransPosW2P(tposP, targetPos);

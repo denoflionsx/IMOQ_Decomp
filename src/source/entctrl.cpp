@@ -1330,8 +1330,12 @@ ccEntryObj* ccEntryCtrl::entryMagicCircle(ccEntryParam* param)
     ccEntryObj* lmcPre;
     ccEntryObj* lmcNow;
     ccEntry* entT;
+    int gimId;
+    ccEntryParam* ep;
     float lpos[4];
 
+    gimId = 0; // FAKEMATCH
+    ep = 0; // FAKEMATCH
     entT = &gimmickTbl[15].entry;
     sceVu0CopyVector(lpos, param->pos);
     lpos[2] = ccLandHitCheck(lpos, 0x20000002);

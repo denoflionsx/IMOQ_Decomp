@@ -1469,8 +1469,10 @@ void ccBossKyvia04::TogetherCharPos(float* Pos, int ExFlg)
     float TempPos[4];
     float Mat[4][4];
     float rot;
+    unsigned char OnFlg;
     int i;
 
+    OnFlg = 0; // FAKEMATCH
     for (i = 0; i < 3; i++) {
         ch = ccPartyManager.GetMemberChar(i);
         if (ccCheckTarget(ch)) {

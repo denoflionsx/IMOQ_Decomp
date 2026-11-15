@@ -100,7 +100,9 @@ void ccThPlayer(void* data)
 {
     ccTscb* tsm;
     ccPlayer* pw;
+    int cmd;
 
+    cmd = 0; // FAKEMATCH
     tsm = (ccTscb*)data;
 
     tsm->name = "PLAYER";

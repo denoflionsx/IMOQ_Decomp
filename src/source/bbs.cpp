@@ -56,6 +56,7 @@ static int ccStrRangeCopy(char* pDst, const char* pSrc, int nbegin, int nsize)
     int nstart;
     int nlast;
 
+    i = 0; // FAKEMATCH
     nstart = nbegin * 2;
     nlast = nstart + nsize * 2;
     buffindex = 0;

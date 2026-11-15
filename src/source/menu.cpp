@@ -2926,9 +2926,11 @@ void ccMenuCtrl::LevelDisp(float x, float y, int cnum, int wf)
 void ccMenuCtrl::ParameterDisp(float x, float y, ccBattleAbility* btr, ccBattleAbility* bto, ccAttribute* atr, ccAttribute* ato, ccTolerance* tor, ccTolerance* too)
 {
     int i;
+    float xb;
     float yb;
     char str[177];
 
+    xb = 0.0f; // FAKEMATCH
     if (!bto) {
         bto = btr;
     }
@@ -10287,9 +10289,11 @@ static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElemen
     ccEquipment eq = b->equipment;
     short* sl = SkillListOf(saveData, spcNum);
     short sln[20];
+    int ix;
     int i;
     int sn;
 
+    ix = 0; // FAKEMATCH
     for (i = 0; i < 20; i++) {
         sln[i] = sl[i];
         sklist[i * 2] = -1;
@@ -10675,10 +10679,12 @@ void ccMenuCtrl::EquipStatusMenuDisp()
     int x;
     int y;
     int n0;
+    int n1;
     ccEquipmentParam* eqp;
     short sklist[40];
     short* sl;
 
+    n1 = 0; // FAKEMATCH
     ml = &menuList[menu];
     i = 0;
     menuWindow->SetColor(7);
@@ -11084,11 +11090,13 @@ void ccMenuCtrl::PartyInMenuDisp()
     ccMenuList* ml;
     char str[177];
     int i;
+    int cnum;
     int x;
     int y;
     char** strT;
     ccSpcParam* spc;
 
+    cnum = 0; // FAKEMATCH
     ml = &menuList[menu];
     str[0] = 0;
     y = 0;
@@ -22327,7 +22335,9 @@ int ccHackMenu::Select()
     int ret;
     EVENTAREA_INFO* info;
     int num0;
+    int num1;
 
+    num1 = 0; // FAKEMATCH
     ret = 0;
     if (!eventMng->CheckOperate(15, 0)) {
         return 0;
@@ -23458,12 +23468,14 @@ void ccMenuCtrl::SkillMenuT()
 void ccMenuCtrl::TargetMenuT()
 {
     ccMenuList* ml;
+    ccMenuList* mlPrev;
     char str[177];
     ccChar* cmnd;
     ccChar* cmndList[8];
     ccEvMsgData* em;
     int i;
 
+    mlPrev = 0; // FAKEMATCH
     ml = &menuList[menu];
     str[0] = 0;
     if (saveData->parodyFlag) {

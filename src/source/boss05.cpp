@@ -351,6 +351,9 @@ void ccBoss05::TransPosB2W(float* o, float* i)
 
 void ccBoss05::PreDrawAnm()
 {
+    int act;
+
+    act = 0; // FAKEMATCH
     anmStatus = anm->AnimateForward();
     anm->SetMatrix_PosRotZYX(pos, dirc);
 }
@@ -528,7 +531,11 @@ void ccBoss05::Main()
 {
     ccChar* ch;
     int i;
+    int x;
+    int y;
 
+    x = 0; // FAKEMATCH
+    y = 0; // FAKEMATCH
     if (!exit) {
         CalcRealEx(0);
         CalcTargetInfo();
@@ -2360,6 +2367,9 @@ void ccBoss05Brother::Order(int on)
 // Reports hits to the boss, except holds (13) in the epitaph
 void ccBoss05Brother::Affect()
 {
+    ccBoss05* p;
+
+    p = 0; // FAKEMATCH
     if (affectType == 13) {
         if (!CheckEpitaph()) {
             m_sendMsgFlag[0] = 1;

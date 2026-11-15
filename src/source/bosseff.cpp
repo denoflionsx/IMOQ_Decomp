@@ -4564,6 +4564,7 @@ void ccBossEffTransform::EntryLay(int n)
     LAY_T* lay;
     int i;
 
+    index = 0; // FAKEMATCH
     lay = m_layTbl;
     for (i = 0; i < 8; lay++, i++) {
         if (n <= 0) {

@@ -220,7 +220,11 @@ void ccKanji::Init(int l, int m)
 {
     int stw;
     int sth;
+    int scw;
+    int sch;
 
+    scw = 0; // FAKEMATCH
+    sch = 0; // FAKEMATCH
     SetPrim(m, 0);
     kt = 0;
     CopyTex(fontTex);
