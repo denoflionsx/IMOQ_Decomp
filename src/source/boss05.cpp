@@ -445,6 +445,7 @@ int ccBoss05::ExecPatternIndex(int* patTbl, int index)
         if (pattern == 10) {
             int s[3] = { 0x9D, 0x9E, 0xA0 };
 
+            // Random sound; its play call is compiled out
             s[abs(ccRand() % 3)];
             ChangeAction(20, 3, 4);
         }
