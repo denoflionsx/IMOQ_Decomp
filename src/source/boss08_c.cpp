@@ -143,6 +143,11 @@ public:
         return m_slvAtkMode;
     }
 
+    int GetAttackSlave() const
+    {
+        return m_attackSlave;
+    }
+
     void OnThinkWander();
     void OnThinkLaser();
     void SetupSlave();
@@ -1189,7 +1194,7 @@ void ccBoss08_c::OnThinkSlaveAttack()
     int id;
 
     bFind = 0;
-    slaveType = m_attackSlave;
+    slaveType = GetAttackSlave();
     switch (actProccess) {
     case 0:
         OnPauseSlave();
