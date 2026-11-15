@@ -192,6 +192,11 @@ public:
     {
         return m_lineBuffer;
     }
+
+    ccThStaffRollLine* LineTbl()
+    {
+        return m_lineTbl;
+    }
 }; /* size 0x13e4 */
 typedef char check_size_ccThStaffRollCtrl[sizeof(ccThStaffRollCtrl) == 0x13e4 ? 1 : -1];
 
@@ -326,7 +331,7 @@ ccThStaffRollCtrl::ccThStaffRollCtrl()
     ccSRDataGrp* grp;
 
     srand(ccSys->count);
-    lineTbl = m_lineTbl;
+    lineTbl = LineTbl();
     m_layer = new ccLayer(0xC8, 0);
     m_layer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
     for (i = 0; i < 19; i++) {
