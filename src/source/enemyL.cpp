@@ -902,7 +902,8 @@ void ccEnemyL::animColor()
 
     // llp: the 64-bit GS ALPHA value after dupFlag
     lip = (unsigned int*)&lmod->dupFlag;
-    llp = (ulong*)(lip + 1);
+    lip++;
+    llp = (ulong*)lip;
     switch (actNum) {
     default:
         SetModelBlendType(((ccObj*)bobj0)->model, 3);
