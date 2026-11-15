@@ -350,8 +350,7 @@ void ccThBBSCtrl::DrawWritingMsgPage()
     my = 216;
     pmsg = m_WriteMsgPage.msgObj;
     m_MsgPage.m_Anm.Draw();
-    m_WriteMsgPage.kNewMsg.dx = 100.0f;
-    m_WriteMsgPage.kNewMsg.dy = 100.0f;
+    m_WriteMsgPage.kNewMsg.SetDrawPos(100, 100);
     m_WriteMsgPage.kNewMsg.Disp("\x90\x56\x8B\x4B\x93\xFC\x97\xCD\x89\xE6\x96\xCA", -1, 1.0f, 1.0f);
     frameCnt = m_WriteMsgPage.frameCnt;
     strCnt = m_WriteMsgPage.strCnt;
@@ -374,14 +373,16 @@ void ccThBBSCtrl::DrawWritingMsgPage()
 
     if (!start) {
         dateX = strlen(pmsg->m_msgList->title) * 8 + 54;
+        dateY = 216;
         m_maskBbs->SetTexPos(32, pmsg->m_msgList->dateindex << 4, 1);
         m_maskBbs->SetTexelSize(64, 16);
         m_maskBbs->SetDrawSize(64.0f, 16.0f);
-        m_maskBbs->SetDrawPos(dateX, 216.0f);
+        m_maskBbs->SetDrawPos(dateX, dateY);
         m_maskBbs->MakePacket(0, 1);
     }
 
-    m_MsgPage.m_sbLow.SetRange(0, pmsg->m_msgList->maxLines + 3);
+    rmax = pmsg->m_msgList->maxLines + 3;
+    m_MsgPage.m_sbLow.SetRange(0, rmax);
     m_MsgPage.m_sbLow.SetPos(start);
     m_maskBbs->SetTexPos(16, 16, 1);
     m_maskBbs->SetTexelSize(8, 5);
@@ -391,18 +392,21 @@ void ccThBBSCtrl::DrawWritingMsgPage()
     nkanji = 0;
     for (line = start; line < last; line++, my += 18) {
         if (pmsg->m_sentenceTbl[line]) {
-            kanjiTmp = m_MsgPage.m_kMsgTbl[nkanji];
-            nkanji++;
+            kanjiTmp = m_MsgPage.m_kMsgTbl[nkanji++];
             kanjiTmp->SetDrawPos(40.0f, my);
             kanjiTmp->Disp(pmsg->m_sentenceTbl[line], -1, 1.0f, 1.0f);
         }
     }
 
-    if (lineIndex < pmsg->m_msgList->maxLines + 3 && pmsg->m_sentenceTbl[lineIndex]) {
-        ccStrRangeCopy(strbuff, pmsg->m_sentenceTbl[lineIndex], 0, strCnt);
-        kanjiTmp = m_MsgPage.m_kMsgTbl[nkanji];
-        kanjiTmp->SetDrawPos(40.0f, my);
-        kanjiTmp->Disp(strbuff, -1, 1.0f, 1.0f);
+    maxline = pmsg->m_msgList->maxLines + 3;
+    if (lineIndex < maxline) {
+        sentence = pmsg->m_sentenceTbl[lineIndex];
+        if (sentence) {
+            ccStrRangeCopy(strbuff, sentence, 0, strCnt);
+            kanjiTmp = m_MsgPage.m_kMsgTbl[nkanji];
+            kanjiTmp->SetDrawPos(40.0f, my);
+            kanjiTmp->Disp(strbuff, -1, 1.0f, 1.0f);
+        }
     }
 
     frameCnt++;
@@ -797,6 +801,8 @@ void ccThBBSCtrl::ShowMessage()
     int my;
     ccKanji* kanjiTmp;
     int startLine;
+    int rmin;
+    int rmax;
 
     pth = m_ThreadTbl[m_ThreadPage.index];
     pmsg = pth->m_msgTbl[m_MsgPage.index];
@@ -813,7 +819,9 @@ void ccThBBSCtrl::ShowMessage()
         m_MsgPage.msgLast = pmsg->m_msgList->maxLines + 3;
     }
 
-    m_MsgPage.m_sbLow.SetRange(0, pmsg->m_msgList->maxLines + 3);
+    rmin = 0;
+    rmax = pmsg->m_msgList->maxLines + 3;
+    m_MsgPage.m_sbLow.SetRange(rmin, rmax);
     m_MsgPage.m_sbLow.SetPos(m_MsgPage.msgStart);
     m_maskBbs->SetTexPos(16, 16, 1);
     m_maskBbs->SetTexelSize(8, 5);
