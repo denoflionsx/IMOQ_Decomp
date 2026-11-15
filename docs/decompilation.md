@@ -1448,6 +1448,12 @@ tried) never reproduces one. The pragma therefore stands in for source that is n
 reconstructed. Treat it as a FAKEMATCH and remove it when the unit's own code sets the
 state.
 
+Retail's file-level records keep what dropped functions referenced. `audio` and `system`
+list `_impure_ptr` (newlib's `stdout`/`stderr`), and `boss02`, `kyvia03` and `town05` list
+`font`, `ccSys` or `camID`, which none of their linked functions use. Dropped debug
+output, such as an `fprintf` of a double expression, would explain both the reference
+and the two-register helper call. Its text is unknown, so the pragma stays.
+
 Retail's units did hold functions that the link dropped. The restore-sp record of a
 function that never returns repeats the frame size of the function compiled
 immediately before it, and is absent after a frameless one; functions are compiled in
