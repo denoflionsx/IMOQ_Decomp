@@ -6250,7 +6250,7 @@ void ccMenuCtrl::SkillMenuDisp()
     char str[177];
     int my;
 
-    my = n0 = 0; // FAKEMATCH
+    n0 = 0; // FAKEMATCH
     menuWindow->SetType(1);
     if (exceptionDisp == 1) {
         menuWindow->SetColor(7);
@@ -6287,7 +6287,8 @@ void ccMenuCtrl::SkillMenuDisp()
         menuKanji->SetClm(16, 0, 0, 1);
         x = (ml->page + 2) * 14 + 39;
         menuKanji->SetPos(x, 84.0f);
-        menuKanji->MakePacket(0, 1);
+        my = 0;
+        menuKanji->MakePacket(my, 1);
         menuKanji->Extract(ccKanjiStrSeparate(skillMenuTag, ml->page));
     }
 
@@ -7141,7 +7142,7 @@ void ccMenuCtrl::ImportantItemMenuDisp()
     int rh;
     int useful;
 
-    my = n0 = 0; // FAKEMATCH
+    n0 = 0; // FAKEMATCH
     ml = &menuList[menu];
     menuWindow->SetAlpha(alpha);
     menuWindow->SetType(1);
@@ -7168,7 +7169,8 @@ void ccMenuCtrl::ImportantItemMenuDisp()
         menuKanji->SetAlpha(kanjiAlpha);
         x = (ml->page + 2) * 14 + 39;
         menuKanji->SetPos(x, 84.0f);
-        menuKanji->MakePacket(0, 1);
+        my = 0;
+        menuKanji->MakePacket(my, 1);
         menuKanji->Extract(ccKanjiStrSeparate(impItemMenuTag, ml->page));
     }
 
@@ -10689,11 +10691,11 @@ void ccMenuCtrl::EquipStatusMenuDisp()
     short sklist[40];
     short* sl;
 
-    n1 = 0; // FAKEMATCH
     ml = &menuList[menu];
     i = 0;
     menuWindow->SetColor(7);
-    menuWindow->SetAlpha(alpha);
+    n1 = alpha;
+    menuWindow->SetAlpha(n1);
     menuWindow->SetPos(39.0f, 58.0f);
     menuWindow->DispSquare(29, 12, 0);
     menuWindow->SetPos(214.0f, 70.0f);
@@ -11101,7 +11103,6 @@ void ccMenuCtrl::PartyInMenuDisp()
     char** strT;
     ccSpcParam* spc;
 
-    cnum = 0; // FAKEMATCH
     ml = &menuList[menu];
     str[0] = 0;
     y = 0;
@@ -11128,7 +11129,8 @@ void ccMenuCtrl::PartyInMenuDisp()
     font->SetType(2);
     font->SetColor(22);
     font->SetAlpha(alpha);
-    spc = ccGetCharParam(faceNum);
+    cnum = faceNum;
+    spc = ccGetCharParam(cnum);
     x = 220;
     y = 96;
     FacePanelDisp(x, y, alpha, 3, faceNum, spc->maxHP, spc->maxHP, spc->maxSP, spc->maxSP, 0x80808080, 0);
@@ -11599,7 +11601,6 @@ void ccMenuCtrl::ControllerMenuDisp()
     float y;
     int i;
 
-    sn = 0; // FAKEMATCH
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
 #pragma stale_hascall(1)
@@ -11611,7 +11612,8 @@ void ccMenuCtrl::ControllerMenuDisp()
     y += 16.0f;
     for (i = 0; i < ml->y; i++) {
         if (ml->select == i) {
-            menuWindow->DispSelectCursol(x, y + i * 20, ml->x, ml->select, alpha, 3);
+            sn = ml->select;
+            menuWindow->DispSelectCursol(x, y + i * 20, ml->x, sn, alpha, 3);
         }
 
         // ml->index is the current layout
@@ -14932,12 +14934,13 @@ void ccMenuCtrl::FountainMenuDisp2()
     int y;
 
     il0 = 0; // FAKEMATCH
-    y = x = 0; // FAKEMATCH
+    x = 0; // FAKEMATCH
     ml = &menuList[menu];
 #pragma stale_hascall(1)
     menuWindow->SetPos(39.0f, 96.0f);
     if (ml->my > ml->y) {
-        menuWindow->DispSquareSB(11, ml->y, ml->dy, ml->my, 0, TitleOf(ml));
+        y = ml->y;
+        menuWindow->DispSquareSB(11, y, ml->dy, ml->my, 0, TitleOf(ml));
     }
     else {
         menuWindow->DispSquare(11, ml->y, TitleOf(ml));
