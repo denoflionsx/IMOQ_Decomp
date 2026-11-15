@@ -2379,7 +2379,7 @@ int ccPgAdultCheck(int townNum, int pgType)
         return result;
     }
 
-    gp = &SaveOf()->growth[townNum];
+    gp = SaveOf()->GetGrowth(townNum);
     switch (townNum) {
     case 1:
         if (gp->type[pgType]) {

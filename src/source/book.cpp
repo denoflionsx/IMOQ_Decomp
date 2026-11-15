@@ -1683,9 +1683,9 @@ void BOOK::Disp01()
 {
     int x;
     int y;
+    int num;
     int hour;
     int min;
-    int num;
     int sec;
     char s0[128];
     char s1[128];
@@ -1709,7 +1709,7 @@ void BOOK::Disp01()
     title->Disp(bookTitle1);
     x = BOOK_WIN_X(type) + 28;
     y = BookOfs[type * 3] + 50;
-    num = saveData->areaCount;
+    num = saveData->GetAreaCount();
     checkValue[0] = CheckBookLimit(0, num);
     msg[1]->SetDrawPos(x, y);
     if (sel == 0) {

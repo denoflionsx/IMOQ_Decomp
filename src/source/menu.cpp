@@ -491,11 +491,6 @@ static inline void AddItemObjCount(ccSaveData* s)
     }
 }
 
-static inline GROWTH_PARAM* GrowthOf(ccSaveData* s, int town)
-{
-    return &s->growth[town];
-}
-
 static inline int CanInvite(int id)
 {
     int ret = 0;
@@ -8768,7 +8763,7 @@ void ccMenuCtrl::DataDrainMenu()
         char* str;
 
         AddDrainCount(saveData);
-        dc = saveData->drainCount;
+        dc = saveData->GetDrainCount();
         de = saveData->GetDrainEvolution();
         dn = 0;
         if (dc >= 10 && de == 0) {
@@ -14305,7 +14300,7 @@ void ccMenuCtrl::TimeIdolMenu()
         strcat(strT, ":");
         dec2sjis(ts, strTemp, 2, 2);
         strcat(strT, strTemp);
-        ro = saveData->timeIdolRank;
+        ro = saveData->GetTimeIdolRank();
         if (ro < 0) {
             ro = 5;
         }
@@ -15361,7 +15356,7 @@ void ccMenuCtrl::InuMenuDisp()
         settingKanji[0]->MakePacket(i, 1);
     }
 
-    g = GrowthOf(saveData, game->town);
+    g = saveData->GetGrowth(game->town);
     font->SetType(1);
     font->SetColor(7);
     font->SetAlpha(alpha);
@@ -15797,7 +15792,7 @@ void ccMenuCtrl::BreedingMenuDisp()
         settingKanji[0]->MakePacket(i, 1);
     }
 
-    g = GrowthOf(saveData, game->server);
+    g = saveData->GetGrowth(game->server);
     if (exceptionDisp == 2) {
         f = &foodTbl[impi - 26];
         if (f->size < 0) {

@@ -226,6 +226,22 @@ public:
     {
         return dtWallpaper;
     }
+    GROWTH_PARAM* GetGrowth(int n)
+    {
+        return &growth[n];
+    }
+    int GetTimeIdolRank()
+    {
+        return timeIdolRank;
+    }
+    int GetDrainCount()
+    {
+        return drainCount;
+    }
+    int GetAreaCount()
+    {
+        return areaCount;
+    }
     int GetCircleCount()
     {
         return circleCount;
