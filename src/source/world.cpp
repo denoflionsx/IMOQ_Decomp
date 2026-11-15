@@ -90,16 +90,16 @@ FOBJECT_INFO_TABLE TreeObjTBL_A[3] = {
     { "ANM_sfa4tre3a", "CMP_sfa4tre3", 2, 1, 1, 0, 2 },
 };
 BG_INFO_TABLE BG_TBL_A[4] = {
-    { 0, "CMP_sfa7bac1", "CMP_sfa7clo1_1", "CMP_sfa7clo1_2", "CMP_sfa7mou1", "LGT_sfa7lig_1", "ANM_sfa7bac1a", 0.0f, 0.0f, 0.0f, 3.5e+03f, 7.5e+03f, 1e+02f },
-    { 0, "CMP_sfa7bac2", "CMP_sfa7clo2_1", "CMP_sfa7clo2_2", "CMP_sfa7mou2", "LGT_sfa7lig_2", "ANM_sfa7bac2a", 1e+01f, 15.0f, 5.0f, 5e+02f, 6.5e+03f, 9e+01f },
-    { 0, "CMP_sfa7bac3", "CMP_sfa7clo3_1", "CMP_sfa7clo3_2", "CMP_sfa7mou3", "LGT_sfa7lig_3", "ANM_sfa7bac3a", 0.0f, 15.0f, 1e+01f, 3e+03f, 6e+03f, 9e+01f },
-    { 0, "CMP_sfa7bac4", "CMP_sfa7clo4_1", "CMP_sfa7clo4_2", "CMP_sfa7mou4", "LGT_sfa7lig_4", "ANM_sfa7bac4a", 0.0f, 1e+01f, 2e+01f, 2e+03f, 6e+03f, 9e+01f },
+    { 0, "CMP_sfa7bac1", "CMP_sfa7clo1_1", "CMP_sfa7clo1_2", "CMP_sfa7mou1", "LGT_sfa7lig_1", "ANM_sfa7bac1a", 0.0f, 0.0f, 0.0f, 3500.0f, 7500.0f, 100.0f },
+    { 0, "CMP_sfa7bac2", "CMP_sfa7clo2_1", "CMP_sfa7clo2_2", "CMP_sfa7mou2", "LGT_sfa7lig_2", "ANM_sfa7bac2a", 10.0f, 15.0f, 5.0f, 500.0f, 6500.0f, 90.0f },
+    { 0, "CMP_sfa7bac3", "CMP_sfa7clo3_1", "CMP_sfa7clo3_2", "CMP_sfa7mou3", "LGT_sfa7lig_3", "ANM_sfa7bac3a", 0.0f, 15.0f, 10.0f, 3000.0f, 6000.0f, 90.0f },
+    { 0, "CMP_sfa7bac4", "CMP_sfa7clo4_1", "CMP_sfa7clo4_2", "CMP_sfa7mou4", "LGT_sfa7lig_4", "ANM_sfa7bac4a", 0.0f, 10.0f, 20.0f, 2000.0f, 6000.0f, 90.0f },
 };
 BG_INFO_TABLE BG_TBL_A2[4] = {
-    { "CMP_sfa9bac1", "CMP_sfa9dat1_1", "CMP_sfa9dat1_2", "CMP_sfa9dat1_3", "CMP_sfa9mou1", "LGT_sfa9lig_1", "ANM_sfa9bac1a", 0.0f, 1e+01f, 15.0f, 3.5e+03f, 6.5e+03f, 85.0f },
-    { "CMP_sfa9bac2", "CMP_sfa9dat2_1", "CMP_sfa9dat2_2", "CMP_sfa9dat2_3", "CMP_sfa9mou2", "LGT_sfa9lig_2", "ANM_sfa9bac2a", 1e+01f, 18.0f, 18.0f, 5e+02f, 5.5e+03f, 9e+01f },
-    { "CMP_sfa9bac3", "CMP_sfa9dat3_1", "CMP_sfa9dat3_2", "CMP_sfa9dat3_3", "CMP_sfa9mou3", "LGT_sfa9lig_3", "ANM_sfa9bac3a", 0.0f, 17.0f, 17.0f, 3e+03f, 6e+03f, 9e+01f },
-    { "CMP_sfa9bac4", "CMP_sfa9dat4_1", "CMP_sfa9dat4_2", "CMP_sfa9dat4_3", "CMP_sfa9mou4", "LGT_sfa9lig_4", "ANM_sfa9bac4a", 0.0f, 1e+01f, 2e+01f, 2e+03f, 6e+03f, 9e+01f },
+    { "CMP_sfa9bac1", "CMP_sfa9dat1_1", "CMP_sfa9dat1_2", "CMP_sfa9dat1_3", "CMP_sfa9mou1", "LGT_sfa9lig_1", "ANM_sfa9bac1a", 0.0f, 10.0f, 15.0f, 3500.0f, 6500.0f, 85.0f },
+    { "CMP_sfa9bac2", "CMP_sfa9dat2_1", "CMP_sfa9dat2_2", "CMP_sfa9dat2_3", "CMP_sfa9mou2", "LGT_sfa9lig_2", "ANM_sfa9bac2a", 10.0f, 18.0f, 18.0f, 500.0f, 5500.0f, 90.0f },
+    { "CMP_sfa9bac3", "CMP_sfa9dat3_1", "CMP_sfa9dat3_2", "CMP_sfa9dat3_3", "CMP_sfa9mou3", "LGT_sfa9lig_3", "ANM_sfa9bac3a", 0.0f, 17.0f, 17.0f, 3000.0f, 6000.0f, 90.0f },
+    { "CMP_sfa9bac4", "CMP_sfa9dat4_1", "CMP_sfa9dat4_2", "CMP_sfa9dat4_3", "CMP_sfa9mou4", "LGT_sfa9lig_4", "ANM_sfa9bac4a", 0.0f, 10.0f, 20.0f, 2000.0f, 6000.0f, 90.0f },
 };
 char* BaseMesh_A[1] = { "MDL_sfa5tur1" };
 char* SmallCoverMesh_A[7] = { "MDL_sfa5tur2", "MDL_sfa5tur3", "MDL_sfa5tur4", "MDL_sfa5tur5", "MDL_sfa5tur6", "MDL_sfa5tur7", "MDL_sfa5tur8" };
@@ -131,16 +131,16 @@ FOBJECT_INFO_TABLE TreeObjTBL_B[5] = {
     { 0, "CMP_sfb4war1", 2, 1, 1, 2, 2 },
 };
 BG_INFO_TABLE BG_TBL_B[4] = {
-    { 0, "CMP_sfb7bac1", "CMP_sfb7clo1_1", "CMP_sfb7clo1_2", "CMP_sfb7mou1", "LGT_sfb7lig_1", "ANM_sfb7bac1a", 35.0f, 2e+01f, 5.0f, 0.0f, 7.5e+03f, 1e+02f },
-    { 0, "CMP_sfb7bac2", "CMP_sfb7clo2_1", "CMP_sfb7clo2_2", "CMP_sfb7mou2", "LGT_sfb7lig_2", "ANM_sfb7bac2a", 5e+01f, 18.0f, 2e+01f, 4.7e+03f, 8.5e+03f, 1e+02f },
-    { 0, "CMP_sfb7bac3", "CMP_sfb7clo3_1", "CMP_sfb7clo3_2", "CMP_sfb7mou3", "LGT_sfb7lig_3", "ANM_sfb7bac3a", 15.0f, 7.0f, 9.0f, 3e+03f, 6e+03f, 1e+02f },
-    { 0, "CMP_sfb7bac4", "CMP_sfb7clo4_1", "CMP_sfb7clo4_2", "CMP_sfb7mou4", "LGT_sfb7lig_4", "ANM_sfb7bac4a", 45.0f, 1e+01f, 2e+01f, 1e+03f, 6.5e+03f, 9e+01f },
+    { 0, "CMP_sfb7bac1", "CMP_sfb7clo1_1", "CMP_sfb7clo1_2", "CMP_sfb7mou1", "LGT_sfb7lig_1", "ANM_sfb7bac1a", 35.0f, 20.0f, 5.0f, 0.0f, 7500.0f, 100.0f },
+    { 0, "CMP_sfb7bac2", "CMP_sfb7clo2_1", "CMP_sfb7clo2_2", "CMP_sfb7mou2", "LGT_sfb7lig_2", "ANM_sfb7bac2a", 50.0f, 18.0f, 20.0f, 4700.0f, 8500.0f, 100.0f },
+    { 0, "CMP_sfb7bac3", "CMP_sfb7clo3_1", "CMP_sfb7clo3_2", "CMP_sfb7mou3", "LGT_sfb7lig_3", "ANM_sfb7bac3a", 15.0f, 7.0f, 9.0f, 3000.0f, 6000.0f, 100.0f },
+    { 0, "CMP_sfb7bac4", "CMP_sfb7clo4_1", "CMP_sfb7clo4_2", "CMP_sfb7mou4", "LGT_sfb7lig_4", "ANM_sfb7bac4a", 45.0f, 10.0f, 20.0f, 1000.0f, 6500.0f, 90.0f },
 };
 BG_INFO_TABLE BG_TBL_B2[4] = {
-    { "CMP_sfb9bac1", "CMP_sfb9dat1_1", "CMP_sfb9dat1_2", "CMP_sfb9dat1_3", "CMP_sfb9mou1", "LGT_sfb7lig_1", "ANM_sfb9bac1a", 35.0f, 25.0f, 15.0f, 1e+03f, 6.5e+03f, 1e+02f },
-    { "CMP_sfb9bac2", "CMP_sfb9dat2_1", "CMP_sfb9dat2_2", "CMP_sfb9dat2_3", "CMP_sfb9mou2", "LGT_sfb7lig_2", "ANM_sfb9bac2a", 45.0f, 2e+01f, 25.0f, 5e+02f, 5.5e+03f, 9e+01f },
-    { "CMP_sfb9bac3", "CMP_sfb9dat3_1", "CMP_sfb9dat3_2", "CMP_sfb9dat3_3", "CMP_sfb9mou3", "LGT_sfb7lig_3", "ANM_sfb9bac3a", 3e+01f, 15.0f, 1e+01f, 2.5e+03f, 6e+03f, 1e+02f },
-    { "CMP_sfb9bac4", "CMP_sfb9dat4_1", "CMP_sfb9dat4_2", "CMP_sfb9dat4_3", "CMP_sfb9mou4", "LGT_sfb7lig_4", "ANM_sfb9bac4a", 4e+01f, 1e+01f, 1e+01f, 3e+02f, 5.5e+03f, 1e+02f },
+    { "CMP_sfb9bac1", "CMP_sfb9dat1_1", "CMP_sfb9dat1_2", "CMP_sfb9dat1_3", "CMP_sfb9mou1", "LGT_sfb7lig_1", "ANM_sfb9bac1a", 35.0f, 25.0f, 15.0f, 1000.0f, 6500.0f, 100.0f },
+    { "CMP_sfb9bac2", "CMP_sfb9dat2_1", "CMP_sfb9dat2_2", "CMP_sfb9dat2_3", "CMP_sfb9mou2", "LGT_sfb7lig_2", "ANM_sfb9bac2a", 45.0f, 20.0f, 25.0f, 500.0f, 5500.0f, 90.0f },
+    { "CMP_sfb9bac3", "CMP_sfb9dat3_1", "CMP_sfb9dat3_2", "CMP_sfb9dat3_3", "CMP_sfb9mou3", "LGT_sfb7lig_3", "ANM_sfb9bac3a", 30.0f, 15.0f, 10.0f, 2500.0f, 6000.0f, 100.0f },
+    { "CMP_sfb9bac4", "CMP_sfb9dat4_1", "CMP_sfb9dat4_2", "CMP_sfb9dat4_3", "CMP_sfb9mou4", "LGT_sfb7lig_4", "ANM_sfb9bac4a", 40.0f, 10.0f, 10.0f, 300.0f, 5500.0f, 100.0f },
 };
 char* BaseMesh_B[1] = { "MDL_sfb5tur1" };
 char* SmallCoverMesh_B[7] = { "MDL_sfb5tur2", "MDL_sfb5tur3", "MDL_sfb5tur4", "MDL_sfb5tur5", "MDL_sfb5tur6", "MDL_sfb5tur7", "MDL_sfb5tur8" };
@@ -166,16 +166,16 @@ FOBJECT_INFO_TABLE BaseObjTBL_C[3] = {
 };
 FOBJECT_INFO_TABLE TreeObjTBL_C[3] = { { 0, "CMP_sfc4cac1", 2, 1, 1, 2, 2 }, { "ANM_sfc4cac2a", "CMP_sfc4cac2", 2, 1, 1, 2, 2 }, { 0, "CMP_sfc4cac3", 2, 2, 1, 2, 2 } };
 BG_INFO_TABLE BG_TBL_C[4] = {
-    { 0, "CMP_sfc7bac1", "CMP_sfc7clo1_1", "CMP_sfc7clo1_2", "CMP_sfc7mou1", "LGT_sfc7lig_1", "ANM_sfc7bac1a", 155.0f, 1.6e+02f, 1.4e+02f, 1.05e+03f, 3e+03f, 8e+01f },
-    { 0, "CMP_sfc7bac2", "CMP_sfc7clo2_1", "CMP_sfc7clo2_2", "CMP_sfc7mou2", "LGT_sfc7lig_2", "ANM_sfc7bac2a", 7e+01f, 2e+01f, 2e+01f, 2.5e+02f, 5e+03f, 8e+01f },
-    { 0, "CMP_sfc7bac3", "CMP_sfc7clo3_1", "CMP_sfc7clo3_2", "CMP_sfc7mou3", "LGT_sfc7lig_3", "ANM_sfc7bac3a", 3e+01f, 22.0f, 8.0f, 6.5e+02f, 6e+03f, 8e+01f },
-    { 0, "CMP_sfc7bac4", "CMP_sfc7clo4_1", "CMP_sfc7clo4_2", "CMP_sfc7mou4", "LGT_sfc7lig_4", "ANM_sfc7bac4a", 0.0f, 1e+01f, 8.0f, 1.2e+03f, 5.5e+03f, 9e+01f },
+    { 0, "CMP_sfc7bac1", "CMP_sfc7clo1_1", "CMP_sfc7clo1_2", "CMP_sfc7mou1", "LGT_sfc7lig_1", "ANM_sfc7bac1a", 155.0f, 160.0f, 140.0f, 1050.0f, 3000.0f, 80.0f },
+    { 0, "CMP_sfc7bac2", "CMP_sfc7clo2_1", "CMP_sfc7clo2_2", "CMP_sfc7mou2", "LGT_sfc7lig_2", "ANM_sfc7bac2a", 70.0f, 20.0f, 20.0f, 250.0f, 5000.0f, 80.0f },
+    { 0, "CMP_sfc7bac3", "CMP_sfc7clo3_1", "CMP_sfc7clo3_2", "CMP_sfc7mou3", "LGT_sfc7lig_3", "ANM_sfc7bac3a", 30.0f, 22.0f, 8.0f, 650.0f, 6000.0f, 80.0f },
+    { 0, "CMP_sfc7bac4", "CMP_sfc7clo4_1", "CMP_sfc7clo4_2", "CMP_sfc7mou4", "LGT_sfc7lig_4", "ANM_sfc7bac4a", 0.0f, 10.0f, 8.0f, 1200.0f, 5500.0f, 90.0f },
 };
 BG_INFO_TABLE BG_TBL_C2[4] = {
-    { "CMP_sfc9bac1", "CMP_sfc9dat1_1", "CMP_sfc9dat1_2", "CMP_sfc9dat1_3", "CMP_sfc9mou1", "LGT_sfc9lig_1", "ANM_sfc9bac1a", 5e+01f, 7e+01f, 75.0f, 1e+03f, 5.5e+03f, 85.0f },
-    { "CMP_sfc9bac2", "CMP_sfc9dat2_1", "CMP_sfc9dat2_2", "CMP_sfc9dat2_3", "CMP_sfc9mou2", "LGT_sfc9lig_2", "ANM_sfc9bac2a", 6e+01f, 15.0f, 2e+01f, 1.25e+03f, 6e+03f, 9e+01f },
-    { "CMP_sfc9bac3", "CMP_sfc9dat3_1", "CMP_sfc9dat3_2", "CMP_sfc9dat3_3", "CMP_sfc9mou3", "LGT_sfc9lig_3", "ANM_sfc9bac3a", 5.0f, 0.0f, 25.0f, 1.05e+03f, 6.5e+03f, 9e+01f },
-    { "CMP_sfc9bac4", "CMP_sfc9dat4_1", "CMP_sfc9dat4_2", "CMP_sfc9dat4_3", "CMP_sfc9mou4", "LGT_sfc9lig_4", "ANM_sfc9bac4a", 26.0f, 33.0f, 39.0f, 1.5e+03f, 7e+03f, 8e+01f },
+    { "CMP_sfc9bac1", "CMP_sfc9dat1_1", "CMP_sfc9dat1_2", "CMP_sfc9dat1_3", "CMP_sfc9mou1", "LGT_sfc9lig_1", "ANM_sfc9bac1a", 50.0f, 70.0f, 75.0f, 1000.0f, 5500.0f, 85.0f },
+    { "CMP_sfc9bac2", "CMP_sfc9dat2_1", "CMP_sfc9dat2_2", "CMP_sfc9dat2_3", "CMP_sfc9mou2", "LGT_sfc9lig_2", "ANM_sfc9bac2a", 60.0f, 15.0f, 20.0f, 1250.0f, 6000.0f, 90.0f },
+    { "CMP_sfc9bac3", "CMP_sfc9dat3_1", "CMP_sfc9dat3_2", "CMP_sfc9dat3_3", "CMP_sfc9mou3", "LGT_sfc9lig_3", "ANM_sfc9bac3a", 5.0f, 0.0f, 25.0f, 1050.0f, 6500.0f, 90.0f },
+    { "CMP_sfc9bac4", "CMP_sfc9dat4_1", "CMP_sfc9dat4_2", "CMP_sfc9dat4_3", "CMP_sfc9mou4", "LGT_sfc9lig_4", "ANM_sfc9bac4a", 26.0f, 33.0f, 39.0f, 1500.0f, 7000.0f, 80.0f },
 };
 char* BaseMesh_C[1] = { "MDL_sfc5tur1" };
 char* SmallCoverMesh_C[7] = { "MDL_sfc5tur2", "MDL_sfc5tur3", "MDL_sfc5tur4", "MDL_sfc5tur5", "MDL_sfc5tur6", "MDL_sfc5tur7", "MDL_sfc5tur8" };
@@ -205,16 +205,16 @@ FOBJECT_INFO_TABLE TreeObjTBL_D[3] = {
     { "ANM_sfd4tre3a", "CMP_sfd4tre3", 2, 1, 1, 0, 2 },
 };
 BG_INFO_TABLE BG_TBL_D[4] = {
-    { 0, "CMP_sfd7bac1", "CMP_sfd7clo1_1", "CMP_sfd7clo1_2", "CMP_sfd7mou1", "LGT_sfd7lig_1", "ANM_sfd7bac1a", 135.0f, 95.0f, 65.0f, 2.05e+03f, 4e+03f, 5e+01f },
-    { 0, "CMP_sfd7bac2", "CMP_sfd7clo2_1", "CMP_sfd7clo2_2", "CMP_sfd7mou2", "LGT_sfd7lig_2", "ANM_sfd7bac2a", 8e+01f, 63.0f, 139.0f, 2.5e+02f, 5.8e+03f, 6e+01f },
-    { 0, "CMP_sfd7bac3", "CMP_sfd7clo3_1", "CMP_sfd7clo3_2", "CMP_sfd7mou3", "LGT_sfd7lig_3", "ANM_sfd7bac3a", 82.0f, 75.0f, 9e+01f, 3.25e+03f, 7e+03f, 9e+01f },
-    { 0, "CMP_sfd7bac4", "CMP_sfd7clo4_1", "CMP_sfd7clo4_2", "CMP_sfd7mou4", "LGT_sfd7lig_4", "ANM_sfd7bac4a", 136.0f, 158.0f, 166.0f, 2e+02f, 7.5e+03f, 7e+01f },
+    { 0, "CMP_sfd7bac1", "CMP_sfd7clo1_1", "CMP_sfd7clo1_2", "CMP_sfd7mou1", "LGT_sfd7lig_1", "ANM_sfd7bac1a", 135.0f, 95.0f, 65.0f, 2050.0f, 4000.0f, 50.0f },
+    { 0, "CMP_sfd7bac2", "CMP_sfd7clo2_1", "CMP_sfd7clo2_2", "CMP_sfd7mou2", "LGT_sfd7lig_2", "ANM_sfd7bac2a", 80.0f, 63.0f, 139.0f, 250.0f, 5800.0f, 60.0f },
+    { 0, "CMP_sfd7bac3", "CMP_sfd7clo3_1", "CMP_sfd7clo3_2", "CMP_sfd7mou3", "LGT_sfd7lig_3", "ANM_sfd7bac3a", 82.0f, 75.0f, 90.0f, 3250.0f, 7000.0f, 90.0f },
+    { 0, "CMP_sfd7bac4", "CMP_sfd7clo4_1", "CMP_sfd7clo4_2", "CMP_sfd7mou4", "LGT_sfd7lig_4", "ANM_sfd7bac4a", 136.0f, 158.0f, 166.0f, 200.0f, 7500.0f, 70.0f },
 };
 BG_INFO_TABLE BG_TBL_D2[4] = {
-    { "CMP_sfd9bac1", "CMP_sfd9dat1_1", "CMP_sfd9dat1_2", "CMP_sfd9dat1_3", "CMP_sfd9mou1", "LGT_sfd9lig_1", "ANM_sfd9bac1a", 0.0f, 5e+01f, 4e+01f, 1.05e+03f, 4e+03f, 5e+01f },
-    { "CMP_sfd9bac2", "CMP_sfd9dat2_1", "CMP_sfd9dat2_2", "CMP_sfd9dat2_3", "CMP_sfd9mou2", "LGT_sfd9lig_2", "ANM_sfd9bac2a", 1e+02f, 6e+01f, 1e+02f, 5e+02f, 4e+03f, 75.0f },
-    { "CMP_sfd9bac3", "CMP_sfd9dat3_1", "CMP_sfd9dat3_2", "CMP_sfd9dat3_3", "CMP_sfd9mou3", "LGT_sfd9lig_3", "ANM_sfd9bac3a", 24.0f, 17.0f, 25.0f, 7.5e+02f, 6.5e+03f, 83.0f },
-    { "CMP_sfd9bac4", "CMP_sfd9dat4_1", "CMP_sfd9dat4_2", "CMP_sfd9dat4_3", "CMP_sfd9mou4", "LGT_sfd9lig_4", "ANM_sfd9bac4a", 45.0f, 55.0f, 55.0f, 2e+02f, 5.5e+03f, 8e+01f },
+    { "CMP_sfd9bac1", "CMP_sfd9dat1_1", "CMP_sfd9dat1_2", "CMP_sfd9dat1_3", "CMP_sfd9mou1", "LGT_sfd9lig_1", "ANM_sfd9bac1a", 0.0f, 50.0f, 40.0f, 1050.0f, 4000.0f, 50.0f },
+    { "CMP_sfd9bac2", "CMP_sfd9dat2_1", "CMP_sfd9dat2_2", "CMP_sfd9dat2_3", "CMP_sfd9mou2", "LGT_sfd9lig_2", "ANM_sfd9bac2a", 100.0f, 60.0f, 100.0f, 500.0f, 4000.0f, 75.0f },
+    { "CMP_sfd9bac3", "CMP_sfd9dat3_1", "CMP_sfd9dat3_2", "CMP_sfd9dat3_3", "CMP_sfd9mou3", "LGT_sfd9lig_3", "ANM_sfd9bac3a", 24.0f, 17.0f, 25.0f, 750.0f, 6500.0f, 83.0f },
+    { "CMP_sfd9bac4", "CMP_sfd9dat4_1", "CMP_sfd9dat4_2", "CMP_sfd9dat4_3", "CMP_sfd9mou4", "LGT_sfd9lig_4", "ANM_sfd9bac4a", 45.0f, 55.0f, 55.0f, 200.0f, 5500.0f, 80.0f },
 };
 char* BaseMesh_D[1] = { "MDL_sfd5tur1" };
 char* SmallCoverMesh_D[7] = { "MDL_sfd5tur2", "MDL_sfd5tur3", "MDL_sfd5tur4", "MDL_sfd5tur5", "MDL_sfd5tur6", "MDL_sfd5tur7", "MDL_sfd5tur8" };
@@ -253,20 +253,20 @@ char* BgMatName_G2[8] = {
     "MAT_sfg9dat8_3",
 };
 BG_INFO_TABLE BG_TBL_G[6] = {
-    { "sfg7bac1", "CMP_sfg7bac1", "CMP_sfg7clo1_1", "CMP_sfg7clo1_2", "CMP_sfg7mou1", "LGT_sfg7lig_1", "ANM_sfg7bac1a", 255.0f, 255.0f, 245.0f, 2.2e+03f, 7.8e+03f, 7e+01f },
-    { "sfg7bac2", "CMP_sfg7bac2", "CMP_sfg7clo2_1", "CMP_sfg7clo2_2", "CMP_sfg7mou2", "LGT_sfg7lig_2", "ANM_sfg7bac2a", 8e+01f, 4e+01f, 7e+01f, 2e+02f, 3.8e+03f, 7e+01f },
-    { "sfg7bac3", "CMP_sfg7bac3", "CMP_sfg7clo3_1", "CMP_sfg7clo3_2", "CMP_sfg7mou3", "LGT_sfg7lig_3", "ANM_sfg7bac3a", 25.0f, 2e+01f, 35.0f, 2e+02f, 5.8e+03f, 9e+01f },
-    { "sfg7bac4", "CMP_sfg7bac4", "CMP_sfg7clo4_1", "CMP_sfg7clo4_2", "CMP_sfg7mou4", "LGT_sfg7lig_4", "ANM_sfg7bac4a", 85.0f, 9e+01f, 9e+01f, 2e+02f, 5.8e+03f, 7e+01f },
-    { "sfg7bac5", "CMP_sfg7bac5", "CMP_sfg7clo5_1", "CMP_sfg7clo5_2", "CMP_sfg7mou5", "LGT_sfg7lig_5", "ANM_sfg7bac5a", 52.0f, 56.0f, 55.0f, 4e+02f, 7e+03f, 9e+01f },
-    { "sfg7bac6", "CMP_sfg7bac6", "CMP_sfg7clo6_1", "CMP_sfg7clo6_2", "CMP_sfg7mou6", "LGT_sfg7lig_6", "ANM_sfg7bac6a", 25.0f, 39.0f, 37.0f, 1e+03f, 7e+03f, 9e+01f },
+    { "sfg7bac1", "CMP_sfg7bac1", "CMP_sfg7clo1_1", "CMP_sfg7clo1_2", "CMP_sfg7mou1", "LGT_sfg7lig_1", "ANM_sfg7bac1a", 255.0f, 255.0f, 245.0f, 2200.0f, 7800.0f, 70.0f },
+    { "sfg7bac2", "CMP_sfg7bac2", "CMP_sfg7clo2_1", "CMP_sfg7clo2_2", "CMP_sfg7mou2", "LGT_sfg7lig_2", "ANM_sfg7bac2a", 80.0f, 40.0f, 70.0f, 200.0f, 3800.0f, 70.0f },
+    { "sfg7bac3", "CMP_sfg7bac3", "CMP_sfg7clo3_1", "CMP_sfg7clo3_2", "CMP_sfg7mou3", "LGT_sfg7lig_3", "ANM_sfg7bac3a", 25.0f, 20.0f, 35.0f, 200.0f, 5800.0f, 90.0f },
+    { "sfg7bac4", "CMP_sfg7bac4", "CMP_sfg7clo4_1", "CMP_sfg7clo4_2", "CMP_sfg7mou4", "LGT_sfg7lig_4", "ANM_sfg7bac4a", 85.0f, 90.0f, 90.0f, 200.0f, 5800.0f, 70.0f },
+    { "sfg7bac5", "CMP_sfg7bac5", "CMP_sfg7clo5_1", "CMP_sfg7clo5_2", "CMP_sfg7mou5", "LGT_sfg7lig_5", "ANM_sfg7bac5a", 52.0f, 56.0f, 55.0f, 400.0f, 7000.0f, 90.0f },
+    { "sfg7bac6", "CMP_sfg7bac6", "CMP_sfg7clo6_1", "CMP_sfg7clo6_2", "CMP_sfg7mou6", "LGT_sfg7lig_6", "ANM_sfg7bac6a", 25.0f, 39.0f, 37.0f, 1000.0f, 7000.0f, 90.0f },
 };
 BG_INFO_TABLE BG_TBL_G2[6] = {
-    { "CMP_sfg9bac1", "CMP_sfg9dat1_1", "CMP_sfg9dat1_2", "CMP_sfg9dat1_3", "CMP_sfg9mou1", "LGT_sfg9lig_1", "ANM_sfg9bac1a", 125.0f, 2e+02f, 225.0f, 2.2e+03f, 7.8e+03f, 9e+01f },
-    { "CMP_sfg9bac2", "CMP_sfg9dat2_1", "CMP_sfg9dat2_2", "CMP_sfg9dat2_3", "CMP_sfg9mou2", "LGT_sfg9lig_2", "ANM_sfg9bac2a", 9e+01f, 55.0f, 75.0f, 1e+03f, 8e+03f, 85.0f },
-    { "CMP_sfg9bac3", "CMP_sfg9dat3_1", "CMP_sfg9dat3_2", "CMP_sfg9dat3_3", "CMP_sfg9mou3", "LGT_sfg9lig_3", "ANM_sfg9bac3a", 3e+01f, 25.0f, 4e+01f, 2e+02f, 5.8e+03f, 9e+01f },
-    { "CMP_sfg9bac4", "CMP_sfg9dat4_1", "CMP_sfg9dat4_2", "CMP_sfg9dat4_3", "CMP_sfg9mou4", "LGT_sfg9lig_4", "ANM_sfg9bac4a", 105.0f, 1e+02f, 9e+01f, 2e+02f, 5.8e+03f, 7e+01f },
-    { "CMP_sfg9bac5", "CMP_sfg9dat5_1", "CMP_sfg9dat5_2", "CMP_sfg9dat5_3", "CMP_sfg9mou5", "LGT_sfg9lig_5", "ANM_sfg9bac5a", 5e+01f, 53.0f, 5e+01f, 3e+02f, 6e+03f, 9e+01f },
-    { "CMP_sfg9bac6", "CMP_sfg9dat6_1", "CMP_sfg9dat6_2", "CMP_sfg9dat6_3", "CMP_sfg9mou6", "LGT_sfg9lig_6", "ANM_sfg9bac6a", 2e+01f, 4e+01f, 35.0f, 1e+03f, 7e+03f, 9e+01f },
+    { "CMP_sfg9bac1", "CMP_sfg9dat1_1", "CMP_sfg9dat1_2", "CMP_sfg9dat1_3", "CMP_sfg9mou1", "LGT_sfg9lig_1", "ANM_sfg9bac1a", 125.0f, 200.0f, 225.0f, 2200.0f, 7800.0f, 90.0f },
+    { "CMP_sfg9bac2", "CMP_sfg9dat2_1", "CMP_sfg9dat2_2", "CMP_sfg9dat2_3", "CMP_sfg9mou2", "LGT_sfg9lig_2", "ANM_sfg9bac2a", 90.0f, 55.0f, 75.0f, 1000.0f, 8000.0f, 85.0f },
+    { "CMP_sfg9bac3", "CMP_sfg9dat3_1", "CMP_sfg9dat3_2", "CMP_sfg9dat3_3", "CMP_sfg9mou3", "LGT_sfg9lig_3", "ANM_sfg9bac3a", 30.0f, 25.0f, 40.0f, 200.0f, 5800.0f, 90.0f },
+    { "CMP_sfg9bac4", "CMP_sfg9dat4_1", "CMP_sfg9dat4_2", "CMP_sfg9dat4_3", "CMP_sfg9mou4", "LGT_sfg9lig_4", "ANM_sfg9bac4a", 105.0f, 100.0f, 90.0f, 200.0f, 5800.0f, 70.0f },
+    { "CMP_sfg9bac5", "CMP_sfg9dat5_1", "CMP_sfg9dat5_2", "CMP_sfg9dat5_3", "CMP_sfg9mou5", "LGT_sfg9lig_5", "ANM_sfg9bac5a", 50.0f, 53.0f, 50.0f, 300.0f, 6000.0f, 90.0f },
+    { "CMP_sfg9bac6", "CMP_sfg9dat6_1", "CMP_sfg9dat6_2", "CMP_sfg9dat6_3", "CMP_sfg9mou6", "LGT_sfg9lig_6", "ANM_sfg9bac6a", 20.0f, 40.0f, 35.0f, 1000.0f, 7000.0f, 90.0f },
 };
 FOBJECT_INFO_TABLE EnterObjTBL_H[1] = { { 0, "CMP_sfh1tow1", 3, 3, 3, 2, 2 } };
 FOBJECT_INFO_TABLE KeyObjTBL_H[2] = { { "ANM_sfh2mam1a", "CMP_sfh2mam1", 0, 2, 2, 0, 8 }, { 0, "CMP_sfh2mam2", 0, 2, 2, 0, 8 } };
@@ -291,20 +291,20 @@ char* LargeCoverMesh_H[2];
 char* BgMatName_H[6] = { "MAT_sfh7bac1", "MAT_sfh7bac2", "MAT_sfh7bac3", "MAT_sfh7bac4", "MAT_sfh7bac5", "MAT_sfh7bac6" };
 char* BgMatName_H2[6] = { "MAT_sfh9dat1_3", "MAT_sfh9dat2_3", "MAT_sfh9dat3_3", "MAT_sfh9dat4_3", "MAT_sfh9dat5_3", "MAT_sfh9dat6_3" };
 BG_INFO_TABLE BG_TBL_H[6] = {
-    { "sfh7bac1", "CMP_sfh7bac1", "CMP_sfh7clo1_1", "CMP_sfh7clo1_2", "CMP_sfh7mou1", "LGT_sfh7lig_1", "ANM_sfh7bac1a", 1.6e+02f, 205.0f, 218.0f, 2.5e+02f, 7.8e+03f, 9e+01f },
-    { "sfh7bac2", "CMP_sfh7bac2", "CMP_sfh7clo2_1", "CMP_sfh7clo2_2", "CMP_sfh7mou2", "LGT_sfh7lig_2", "ANM_sfh7bac2a", 2.1e+02f, 1.5e+02f, 101.0f, 2.5e+02f, 9.8e+03f, 9e+01f },
-    { "sfh7bac3", "CMP_sfh7bac3", "CMP_sfh7clo3_1", "CMP_sfh7clo3_2", "CMP_sfh7mou3", "LGT_sfh7lig_3", "ANM_sfh7bac3a", 26.0f, 6e+01f, 7e+01f, 2.4e+03f, 6.8e+03f, 7e+01f },
-    { "sfh7bac4", "CMP_sfh7bac4", "CMP_sfh7clo4_1", "CMP_sfh7clo4_2", "CMP_sfh7mou4", "LGT_sfh7lig_4", "ANM_sfh7bac4a", 86.0f, 105.0f, 102.0f, 3e+02f, 2.8e+03f, 7e+01f },
-    { "sfh7bac5", "CMP_sfh7bac5", "CMP_sfh7clo5_1", "CMP_sfh7clo5_2", "CMP_sfh7mou5", "LGT_sfh7lig_5", "ANM_sfh7bac5a", 35.0f, 67.0f, 75.0f, 2.5e+02f, 3e+03f, 75.0f },
-    { "sfh7bac6", "CMP_sfh7bac6", "CMP_sfh7clo6_1", "CMP_sfh7clo6_2", "CMP_sfh7mou6", "LGT_sfh7lig_6", "ANM_sfh7bac6a", 3e+01f, 45.0f, 5e+01f, 2.5e+02f, 2.8e+03f, 9e+01f },
+    { "sfh7bac1", "CMP_sfh7bac1", "CMP_sfh7clo1_1", "CMP_sfh7clo1_2", "CMP_sfh7mou1", "LGT_sfh7lig_1", "ANM_sfh7bac1a", 160.0f, 205.0f, 218.0f, 250.0f, 7800.0f, 90.0f },
+    { "sfh7bac2", "CMP_sfh7bac2", "CMP_sfh7clo2_1", "CMP_sfh7clo2_2", "CMP_sfh7mou2", "LGT_sfh7lig_2", "ANM_sfh7bac2a", 210.0f, 150.0f, 101.0f, 250.0f, 9800.0f, 90.0f },
+    { "sfh7bac3", "CMP_sfh7bac3", "CMP_sfh7clo3_1", "CMP_sfh7clo3_2", "CMP_sfh7mou3", "LGT_sfh7lig_3", "ANM_sfh7bac3a", 26.0f, 60.0f, 70.0f, 2400.0f, 6800.0f, 70.0f },
+    { "sfh7bac4", "CMP_sfh7bac4", "CMP_sfh7clo4_1", "CMP_sfh7clo4_2", "CMP_sfh7mou4", "LGT_sfh7lig_4", "ANM_sfh7bac4a", 86.0f, 105.0f, 102.0f, 300.0f, 2800.0f, 70.0f },
+    { "sfh7bac5", "CMP_sfh7bac5", "CMP_sfh7clo5_1", "CMP_sfh7clo5_2", "CMP_sfh7mou5", "LGT_sfh7lig_5", "ANM_sfh7bac5a", 35.0f, 67.0f, 75.0f, 250.0f, 3000.0f, 75.0f },
+    { "sfh7bac6", "CMP_sfh7bac6", "CMP_sfh7clo6_1", "CMP_sfh7clo6_2", "CMP_sfh7mou6", "LGT_sfh7lig_6", "ANM_sfh7bac6a", 30.0f, 45.0f, 50.0f, 250.0f, 2800.0f, 90.0f },
 };
 BG_INFO_TABLE BG_TBL_H2[6] = {
-    { "CMP_sfh9bac1", "CMP_sfh9dat1_1", "CMP_sfh9dat1_2", "CMP_sfh9dat1_3", "CMP_sfh9mou1", "LGT_sfh9lig_1", "ANM_sfh9bac1a", 1.6e+02f, 2e+02f, 215.0f, 2.5e+02f, 7.8e+03f, 9e+01f },
-    { "CMP_sfh9bac2", "CMP_sfh9dat2_1", "CMP_sfh9dat2_2", "CMP_sfh9dat2_3", "CMP_sfh9mou2", "LGT_sfh9lig_2", "ANM_sfh9bac2a", 2.2e+02f, 135.0f, 61.0f, 2.5e+02f, 9.8e+03f, 9e+01f },
-    { "CMP_sfh9bac3", "CMP_sfh9dat3_1", "CMP_sfh9dat3_2", "CMP_sfh9dat3_3", "CMP_sfh9mou3", "LGT_sfh9lig_3", "ANM_sfh9bac3a", 3e+01f, 6e+01f, 65.0f, 3e+02f, 2.8e+03f, 7e+01f },
-    { "CMP_sfh9bac4", "CMP_sfh9dat4_1", "CMP_sfh9dat4_2", "CMP_sfh9dat4_3", "CMP_sfh9mou4", "LGT_sfh9lig_4", "ANM_sfh9bac4a", 1e+02f, 1.2e+02f, 126.0f, 3e+02f, 6.8e+03f, 7e+01f },
-    { "CMP_sfh9bac5", "CMP_sfh9dat5_1", "CMP_sfh9dat5_2", "CMP_sfh9dat5_3", "CMP_sfh9mou5", "LGT_sfh9lig_5", "ANM_sfh9bac5a", 35.0f, 7e+01f, 8e+01f, 1.25e+03f, 3.8e+03f, 9e+01f },
-    { "CMP_sfh9bac6", "CMP_sfh9dat6_1", "CMP_sfh9dat6_2", "CMP_sfh9dat6_3", "CMP_sfh9mou6", "LGT_sfh9lig_6", "ANM_sfh9bac6a", 3e+01f, 47.0f, 5e+01f, 2.5e+02f, 2.8e+03f, 9e+01f },
+    { "CMP_sfh9bac1", "CMP_sfh9dat1_1", "CMP_sfh9dat1_2", "CMP_sfh9dat1_3", "CMP_sfh9mou1", "LGT_sfh9lig_1", "ANM_sfh9bac1a", 160.0f, 200.0f, 215.0f, 250.0f, 7800.0f, 90.0f },
+    { "CMP_sfh9bac2", "CMP_sfh9dat2_1", "CMP_sfh9dat2_2", "CMP_sfh9dat2_3", "CMP_sfh9mou2", "LGT_sfh9lig_2", "ANM_sfh9bac2a", 220.0f, 135.0f, 61.0f, 250.0f, 9800.0f, 90.0f },
+    { "CMP_sfh9bac3", "CMP_sfh9dat3_1", "CMP_sfh9dat3_2", "CMP_sfh9dat3_3", "CMP_sfh9mou3", "LGT_sfh9lig_3", "ANM_sfh9bac3a", 30.0f, 60.0f, 65.0f, 300.0f, 2800.0f, 70.0f },
+    { "CMP_sfh9bac4", "CMP_sfh9dat4_1", "CMP_sfh9dat4_2", "CMP_sfh9dat4_3", "CMP_sfh9mou4", "LGT_sfh9lig_4", "ANM_sfh9bac4a", 100.0f, 120.0f, 126.0f, 300.0f, 6800.0f, 70.0f },
+    { "CMP_sfh9bac5", "CMP_sfh9dat5_1", "CMP_sfh9dat5_2", "CMP_sfh9dat5_3", "CMP_sfh9mou5", "LGT_sfh9lig_5", "ANM_sfh9bac5a", 35.0f, 70.0f, 80.0f, 1250.0f, 3800.0f, 90.0f },
+    { "CMP_sfh9bac6", "CMP_sfh9dat6_1", "CMP_sfh9dat6_2", "CMP_sfh9dat6_3", "CMP_sfh9mou6", "LGT_sfh9lig_6", "ANM_sfh9bac6a", 30.0f, 47.0f, 50.0f, 250.0f, 2800.0f, 90.0f },
 };
 FOBJECT_INFO_TABLE EnterObjTBL_I[1] = { { "ANM_sfi1tow1a", "CMP_sfi1tow1", 3, 3, 3, 2, 2 } };
 FOBJECT_INFO_TABLE KeyObjTBL_I[2] = { { "ANM_sfi2tow1a", "CMP_sfi2tow1", 0, 3, 1, 2, 8 }, { "ANM_sfi2tow2a", "CMP_sfi2tow2", 0, 3, 1, 2, 8 } };
@@ -324,24 +324,24 @@ FOBJECT_INFO_TABLE BaseObjTBL_I[6] = {
 };
 FOBJECT_INFO_TABLE TreeObjTBL_I[3] = { { 0, "CMP_sfi4tre1", 2, 1, 1, 0, 2 }, { 0, "CMP_sfi4tre2", 2, 1, 1, 0, 2 }, { 0, "CMP_sfi4tre3", 2, 1, 1, 0, 2 } };
 BG_INFO_TABLE BG_TBL_I[8] = {
-    { 0, "CMP_sfi7bac1", "CMP_sfi7clo1_1", "CMP_sfi7clo1_2", "CMP_sfi7mou1", "LGT_sfi7lig_1", "ANM_sfi7bac1a", 8e+01f, 75.0f, 85.0f, 1.25e+03f, 7.2e+03f, 8e+01f },
-    { 0, "CMP_sfi7bac2", "CMP_sfi7clo2_1", "CMP_sfi7clo2_2", "CMP_sfi7mou2", "LGT_sfi7lig_2", "ANM_sfi7bac2a", 2e+01f, 15.0f, 4e+01f, 1.25e+03f, 7e+03f, 6e+01f },
-    { 0, "CMP_sfi7bac3", "CMP_sfi7clo3_1", "CMP_sfi7clo3_2", "CMP_sfi7mou3", "LGT_sfi7lig_3", "ANM_sfi7bac3a", 1e+01f, 5.0f, 3e+01f, 5e+02f, 6.5e+03f, 6e+01f },
-    { 0, "CMP_sfi7bac4", "CMP_sfi7clo4_1", "CMP_sfi7clo4_2", "CMP_sfi7mou4", "LGT_sfi7lig_4", "ANM_sfi7bac4a", 0.0f, 1e+01f, 55.0f, 2.5e+02f, 6.5e+03f, 7e+01f },
-    { 0, "CMP_sfi7bac5", "CMP_sfi7clo5_1", "CMP_sfi7clo5_2", "CMP_sfi7mou5", "LGT_sfi7lig_5", "ANM_sfi7bac5a", 2e+01f, 25.0f, 35.0f, 2.5e+02f, 4.5e+03f, 7e+01f },
-    { 0, "CMP_sfi7bac6", "CMP_sfi7clo6_1", "CMP_sfi7clo6_2", "CMP_sfi7mou6", "LGT_sfi7lig_6", "ANM_sfi7bac6a", 5.0f, 5.0f, 45.0f, 2e+02f, 6.5e+03f, 85.0f },
-    { 0, "CMP_sfi7bac7", "CMP_sfi7clo7_1", "CMP_sfi7clo7_2", "CMP_sfi7mou7", "LGT_sfi7lig_7", "ANM_sfi7bac7a", 18.0f, 13.0f, 18.0f, 4e+02f, 7.5e+03f, 9e+01f },
-    { 0, "CMP_sfi7bac8", "CMP_sfi7clo8_1", "CMP_sfi7clo8_2", "CMP_sfi7mou8", "LGT_sfi7lig_8", "ANM_sfi7bac8a", 15.0f, 1e+01f, 2e+01f, 5e+02f, 6.5e+03f, 75.0f },
+    { 0, "CMP_sfi7bac1", "CMP_sfi7clo1_1", "CMP_sfi7clo1_2", "CMP_sfi7mou1", "LGT_sfi7lig_1", "ANM_sfi7bac1a", 80.0f, 75.0f, 85.0f, 1250.0f, 7200.0f, 80.0f },
+    { 0, "CMP_sfi7bac2", "CMP_sfi7clo2_1", "CMP_sfi7clo2_2", "CMP_sfi7mou2", "LGT_sfi7lig_2", "ANM_sfi7bac2a", 20.0f, 15.0f, 40.0f, 1250.0f, 7000.0f, 60.0f },
+    { 0, "CMP_sfi7bac3", "CMP_sfi7clo3_1", "CMP_sfi7clo3_2", "CMP_sfi7mou3", "LGT_sfi7lig_3", "ANM_sfi7bac3a", 10.0f, 5.0f, 30.0f, 500.0f, 6500.0f, 60.0f },
+    { 0, "CMP_sfi7bac4", "CMP_sfi7clo4_1", "CMP_sfi7clo4_2", "CMP_sfi7mou4", "LGT_sfi7lig_4", "ANM_sfi7bac4a", 0.0f, 10.0f, 55.0f, 250.0f, 6500.0f, 70.0f },
+    { 0, "CMP_sfi7bac5", "CMP_sfi7clo5_1", "CMP_sfi7clo5_2", "CMP_sfi7mou5", "LGT_sfi7lig_5", "ANM_sfi7bac5a", 20.0f, 25.0f, 35.0f, 250.0f, 4500.0f, 70.0f },
+    { 0, "CMP_sfi7bac6", "CMP_sfi7clo6_1", "CMP_sfi7clo6_2", "CMP_sfi7mou6", "LGT_sfi7lig_6", "ANM_sfi7bac6a", 5.0f, 5.0f, 45.0f, 200.0f, 6500.0f, 85.0f },
+    { 0, "CMP_sfi7bac7", "CMP_sfi7clo7_1", "CMP_sfi7clo7_2", "CMP_sfi7mou7", "LGT_sfi7lig_7", "ANM_sfi7bac7a", 18.0f, 13.0f, 18.0f, 400.0f, 7500.0f, 90.0f },
+    { 0, "CMP_sfi7bac8", "CMP_sfi7clo8_1", "CMP_sfi7clo8_2", "CMP_sfi7mou8", "LGT_sfi7lig_8", "ANM_sfi7bac8a", 15.0f, 10.0f, 20.0f, 500.0f, 6500.0f, 75.0f },
 };
 BG_INFO_TABLE BG_TBL_I2[8] = {
-    { "CMP_sfi9bac1", "CMP_sfi9dat1_1", "CMP_sfi9dat1_2", "CMP_sfi9dat1_3", "CMP_sfi9mou1", "LGT_sfi9lig_1", "ANM_sfi9bac1a", 17.0f, 11.0f, 13.0f, 1.25e+03f, 5.5e+03f, 85.0f },
-    { "CMP_sfi9bac2", "CMP_sfi9dat2_1", "CMP_sfi9dat2_2", "CMP_sfi9dat2_3", "CMP_sfi9mou2", "LGT_sfi9lig_2", "ANM_sfi9bac2a", 17.0f, 1e+01f, 17.0f, 1.5e+02f, 6.1e+03f, 9e+01f },
-    { "CMP_sfi9bac3", "CMP_sfi9dat3_1", "CMP_sfi9dat3_2", "CMP_sfi9dat3_3", "CMP_sfi9mou3", "LGT_sfi9lig_3", "ANM_sfi9bac3a", 5.0f, 5.0f, 2e+01f, 1.35e+03f, 7.5e+03f, 9e+01f },
-    { "CMP_sfi9bac4", "CMP_sfi9dat4_1", "CMP_sfi9dat4_2", "CMP_sfi9dat4_3", "CMP_sfi9mou4", "LGT_sfi9lig_4", "ANM_sfi9bac4a", 0.0f, 5.0f, 15.0f, 1.3e+03f, 6.9e+03f, 85.0f },
-    { "CMP_sfi9bac5", "CMP_sfi9dat5_1", "CMP_sfi9dat5_2", "CMP_sfi9dat5_3", "CMP_sfi9mou5", "LGT_sfi9lig_5", "ANM_sfi9bac5a", 2e+01f, 0.0f, 15.0f, 1.25e+03f, 7.5e+03f, 7e+01f },
-    { "CMP_sfi9bac6", "CMP_sfi9dat6_1", "CMP_sfi9dat6_2", "CMP_sfi9dat6_3", "CMP_sfi9mou6", "LGT_sfi9lig_6", "ANM_sfi9bac6a", 7.0f, 16.0f, 27.0f, 4e+02f, 6.5e+03f, 85.0f },
-    { "CMP_sfi9bac7", "CMP_sfi9dat7_1", "CMP_sfi9dat7_2", "CMP_sfi9dat7_3", "CMP_sfi9mou7", "LGT_sfi9lig_7", "ANM_sfi9bac7a", 1e+01f, 0.0f, 7.0f, 1.2e+03f, 6.5e+03f, 8e+01f },
-    { "CMP_sfi9bac8", "CMP_sfi9dat8_1", "CMP_sfi9dat8_2", "CMP_sfi9dat8_3", "CMP_sfi9mou8", "LGT_sfi9lig_8", "ANM_sfi9bac8a", 8.0f, 0.0f, 8.0f, 4e+02f, 6.5e+03f, 85.0f },
+    { "CMP_sfi9bac1", "CMP_sfi9dat1_1", "CMP_sfi9dat1_2", "CMP_sfi9dat1_3", "CMP_sfi9mou1", "LGT_sfi9lig_1", "ANM_sfi9bac1a", 17.0f, 11.0f, 13.0f, 1250.0f, 5500.0f, 85.0f },
+    { "CMP_sfi9bac2", "CMP_sfi9dat2_1", "CMP_sfi9dat2_2", "CMP_sfi9dat2_3", "CMP_sfi9mou2", "LGT_sfi9lig_2", "ANM_sfi9bac2a", 17.0f, 10.0f, 17.0f, 150.0f, 6100.0f, 90.0f },
+    { "CMP_sfi9bac3", "CMP_sfi9dat3_1", "CMP_sfi9dat3_2", "CMP_sfi9dat3_3", "CMP_sfi9mou3", "LGT_sfi9lig_3", "ANM_sfi9bac3a", 5.0f, 5.0f, 20.0f, 1350.0f, 7500.0f, 90.0f },
+    { "CMP_sfi9bac4", "CMP_sfi9dat4_1", "CMP_sfi9dat4_2", "CMP_sfi9dat4_3", "CMP_sfi9mou4", "LGT_sfi9lig_4", "ANM_sfi9bac4a", 0.0f, 5.0f, 15.0f, 1300.0f, 6900.0f, 85.0f },
+    { "CMP_sfi9bac5", "CMP_sfi9dat5_1", "CMP_sfi9dat5_2", "CMP_sfi9dat5_3", "CMP_sfi9mou5", "LGT_sfi9lig_5", "ANM_sfi9bac5a", 20.0f, 0.0f, 15.0f, 1250.0f, 7500.0f, 70.0f },
+    { "CMP_sfi9bac6", "CMP_sfi9dat6_1", "CMP_sfi9dat6_2", "CMP_sfi9dat6_3", "CMP_sfi9mou6", "LGT_sfi9lig_6", "ANM_sfi9bac6a", 7.0f, 16.0f, 27.0f, 400.0f, 6500.0f, 85.0f },
+    { "CMP_sfi9bac7", "CMP_sfi9dat7_1", "CMP_sfi9dat7_2", "CMP_sfi9dat7_3", "CMP_sfi9mou7", "LGT_sfi9lig_7", "ANM_sfi9bac7a", 10.0f, 0.0f, 7.0f, 1200.0f, 6500.0f, 80.0f },
+    { "CMP_sfi9bac8", "CMP_sfi9dat8_1", "CMP_sfi9dat8_2", "CMP_sfi9dat8_3", "CMP_sfi9mou8", "LGT_sfi9lig_8", "ANM_sfi9bac8a", 8.0f, 0.0f, 8.0f, 400.0f, 6500.0f, 85.0f },
 };
 char* BaseMesh_I[1] = { "MDL_sfi5tur1" };
 char* SmallCoverMesh_I[7] = { "MDL_sfi5tur2", "MDL_sfi5tur3", "MDL_sfi5tur4", "MDL_sfi5tur5", "MDL_sfi5tur6", "MDL_sfi5tur7", "MDL_sfi5tur8" };
@@ -392,24 +392,24 @@ char* BgMatName_K2[8] = {
     "MAT_sfk9dat8_3",
 };
 BG_INFO_TABLE BG_TBL_K[8] = {
-    { 0, "CMP_sfk7bac1", "CMP_sfk7clo1_1", "CMP_sfk7clo1_2", "CMP_sfk7mou1", "LGT_sfk7lig_1", "ANM_sfk7bac1a", 255.0f, 215.0f, 165.0f, 2.05e+03f, 1.05e+04f, 9e+01f },
-    { 0, "CMP_sfk7bac2", "CMP_sfk7clo2_1", "CMP_sfk7clo2_2", "CMP_sfk7mou2", "LGT_sfk7lig_2", "ANM_sfk7bac2a", 255.0f, 2.4e+02f, 8e+01f, 3e+02f, 8.5e+03f, 7e+01f },
-    { 0, "CMP_sfk7bac3", "CMP_sfk7clo3_1", "CMP_sfk7clo3_2", "CMP_sfk7mou3", "LGT_sfk7lig_3", "ANM_sfk7bac3a", 45.0f, 3e+01f, 15.0f, 2e+02f, 8.5e+03f, 7e+01f },
-    { 0, "CMP_sfk7bac4", "CMP_sfk7clo4_1", "CMP_sfk7clo4_2", "CMP_sfk7mou4", "LGT_sfk7lig_4", "ANM_sfk7bac4a", 95.0f, 7e+01f, 5e+01f, 3e+02f, 7.5e+03f, 7e+01f },
-    { 0, "CMP_sfk7bac5", "CMP_sfk7clo5_1", "CMP_sfk7clo5_2", "CMP_sfk7mou5", "LGT_sfk7lig_5", "ANM_sfk7bac5a", 1e+01f, 1e+01f, 25.0f, 1.1e+03f, 5.5e+03f, 7e+01f },
-    { 0, "CMP_sfk7bac6", "CMP_sfk7clo6_1", "CMP_sfk7clo6_2", "CMP_sfk7mou6", "LGT_sfk7lig_6", "ANM_sfk7bac6a", 32.0f, 35.0f, 4e+01f, 2e+02f, 4.8e+03f, 85.0f },
-    { 0, "CMP_sfk7bac7", "CMP_sfk7clo7_1", "CMP_sfk7clo7_2", "CMP_sfk7mou7", "LGT_sfk7lig_7", "ANM_sfk7bac7a", 18.0f, 17.0f, 16.0f, 1.1e+03f, 4.5e+03f, 7e+01f },
-    { 0, "CMP_sfk7bac8", "CMP_sfk7clo8_1", "CMP_sfk7clo8_2", "CMP_sfk7mou8", "LGT_sfk7lig_8", "ANM_sfk7bac8a", 19.0f, 17.0f, 14.0f, 9e+02f, 5e+03f, 8e+01f },
+    { 0, "CMP_sfk7bac1", "CMP_sfk7clo1_1", "CMP_sfk7clo1_2", "CMP_sfk7mou1", "LGT_sfk7lig_1", "ANM_sfk7bac1a", 255.0f, 215.0f, 165.0f, 2050.0f, 10500.0f, 90.0f },
+    { 0, "CMP_sfk7bac2", "CMP_sfk7clo2_1", "CMP_sfk7clo2_2", "CMP_sfk7mou2", "LGT_sfk7lig_2", "ANM_sfk7bac2a", 255.0f, 240.0f, 80.0f, 300.0f, 8500.0f, 70.0f },
+    { 0, "CMP_sfk7bac3", "CMP_sfk7clo3_1", "CMP_sfk7clo3_2", "CMP_sfk7mou3", "LGT_sfk7lig_3", "ANM_sfk7bac3a", 45.0f, 30.0f, 15.0f, 200.0f, 8500.0f, 70.0f },
+    { 0, "CMP_sfk7bac4", "CMP_sfk7clo4_1", "CMP_sfk7clo4_2", "CMP_sfk7mou4", "LGT_sfk7lig_4", "ANM_sfk7bac4a", 95.0f, 70.0f, 50.0f, 300.0f, 7500.0f, 70.0f },
+    { 0, "CMP_sfk7bac5", "CMP_sfk7clo5_1", "CMP_sfk7clo5_2", "CMP_sfk7mou5", "LGT_sfk7lig_5", "ANM_sfk7bac5a", 10.0f, 10.0f, 25.0f, 1100.0f, 5500.0f, 70.0f },
+    { 0, "CMP_sfk7bac6", "CMP_sfk7clo6_1", "CMP_sfk7clo6_2", "CMP_sfk7mou6", "LGT_sfk7lig_6", "ANM_sfk7bac6a", 32.0f, 35.0f, 40.0f, 200.0f, 4800.0f, 85.0f },
+    { 0, "CMP_sfk7bac7", "CMP_sfk7clo7_1", "CMP_sfk7clo7_2", "CMP_sfk7mou7", "LGT_sfk7lig_7", "ANM_sfk7bac7a", 18.0f, 17.0f, 16.0f, 1100.0f, 4500.0f, 70.0f },
+    { 0, "CMP_sfk7bac8", "CMP_sfk7clo8_1", "CMP_sfk7clo8_2", "CMP_sfk7mou8", "LGT_sfk7lig_8", "ANM_sfk7bac8a", 19.0f, 17.0f, 14.0f, 900.0f, 5000.0f, 80.0f },
 };
 BG_INFO_TABLE BG_TBL_K2[8] = {
-    { "CMP_sfk9bac1", "CMP_sfk9dat1_1", "CMP_sfk9dat1_2", "CMP_sfk9dat1_3", "CMP_sfk9mou1", "LGT_sfk9lig_1", "ANM_sfk9bac1a", 34.0f, 28.0f, 26.0f, 3.5e+02f, 5.5e+03f, 85.0f },
-    { "CMP_sfk9bac2", "CMP_sfk9dat2_1", "CMP_sfk9dat2_2", "CMP_sfk9dat2_3", "CMP_sfk9mou2", "LGT_sfk9lig_2", "ANM_sfk9bac2a", 255.0f, 2.4e+02f, 8e+01f, 3e+02f, 8.5e+03f, 7e+01f },
-    { "CMP_sfk9bac3", "CMP_sfk9dat3_1", "CMP_sfk9dat3_2", "CMP_sfk9dat3_3", "CMP_sfk9mou3", "LGT_sfk9lig_3", "ANM_sfk9bac3a", 25.0f, 8.0f, 0.0f, 1.2e+03f, 7.5e+03f, 7e+01f },
-    { "CMP_sfk9bac4", "CMP_sfk9dat4_1", "CMP_sfk9dat4_2", "CMP_sfk9dat4_3", "CMP_sfk9mou4", "LGT_sfk9lig_4", "ANM_sfk9bac4a", 34.0f, 26.0f, 21.0f, 7e+02f, 6.5e+03f, 9e+01f },
-    { "CMP_sfk9bac5", "CMP_sfk9dat5_1", "CMP_sfk9dat5_2", "CMP_sfk9dat5_3", "CMP_sfk9mou5", "LGT_sfk9lig_5", "ANM_sfk9bac5a", 21.0f, 5.0f, 31.0f, 1e+02f, 7.5e+03f, 75.0f },
-    { "CMP_sfk9bac6", "CMP_sfk9dat6_1", "CMP_sfk9dat6_2", "CMP_sfk9dat6_3", "CMP_sfk9mou6", "LGT_sfk9lig_6", "ANM_sfk9bac6a", 53.0f, 4e+01f, 45.0f, 2e+02f, 3e+03f, 6e+01f },
-    { "CMP_sfk9bac7", "CMP_sfk9dat7_1", "CMP_sfk9dat7_2", "CMP_sfk9dat7_3", "CMP_sfk9mou7", "LGT_sfk9lig_7", "ANM_sfk9bac7a", 27.0f, 16.0f, 8.0f, 6e+02f, 6.5e+03f, 7e+01f },
-    { "CMP_sfk9bac8", "CMP_sfk9dat8_1", "CMP_sfk9dat8_2", "CMP_sfk9dat8_3", "CMP_sfk9mou8", "LGT_sfk9lig_8", "ANM_sfk9bac8a", 3e+01f, 13.0f, 1e+01f, 1.5e+03f, 7e+03f, 65.0f },
+    { "CMP_sfk9bac1", "CMP_sfk9dat1_1", "CMP_sfk9dat1_2", "CMP_sfk9dat1_3", "CMP_sfk9mou1", "LGT_sfk9lig_1", "ANM_sfk9bac1a", 34.0f, 28.0f, 26.0f, 350.0f, 5500.0f, 85.0f },
+    { "CMP_sfk9bac2", "CMP_sfk9dat2_1", "CMP_sfk9dat2_2", "CMP_sfk9dat2_3", "CMP_sfk9mou2", "LGT_sfk9lig_2", "ANM_sfk9bac2a", 255.0f, 240.0f, 80.0f, 300.0f, 8500.0f, 70.0f },
+    { "CMP_sfk9bac3", "CMP_sfk9dat3_1", "CMP_sfk9dat3_2", "CMP_sfk9dat3_3", "CMP_sfk9mou3", "LGT_sfk9lig_3", "ANM_sfk9bac3a", 25.0f, 8.0f, 0.0f, 1200.0f, 7500.0f, 70.0f },
+    { "CMP_sfk9bac4", "CMP_sfk9dat4_1", "CMP_sfk9dat4_2", "CMP_sfk9dat4_3", "CMP_sfk9mou4", "LGT_sfk9lig_4", "ANM_sfk9bac4a", 34.0f, 26.0f, 21.0f, 700.0f, 6500.0f, 90.0f },
+    { "CMP_sfk9bac5", "CMP_sfk9dat5_1", "CMP_sfk9dat5_2", "CMP_sfk9dat5_3", "CMP_sfk9mou5", "LGT_sfk9lig_5", "ANM_sfk9bac5a", 21.0f, 5.0f, 31.0f, 100.0f, 7500.0f, 75.0f },
+    { "CMP_sfk9bac6", "CMP_sfk9dat6_1", "CMP_sfk9dat6_2", "CMP_sfk9dat6_3", "CMP_sfk9mou6", "LGT_sfk9lig_6", "ANM_sfk9bac6a", 53.0f, 40.0f, 45.0f, 200.0f, 3000.0f, 60.0f },
+    { "CMP_sfk9bac7", "CMP_sfk9dat7_1", "CMP_sfk9dat7_2", "CMP_sfk9dat7_3", "CMP_sfk9mou7", "LGT_sfk9lig_7", "ANM_sfk9bac7a", 27.0f, 16.0f, 8.0f, 600.0f, 6500.0f, 70.0f },
+    { "CMP_sfk9bac8", "CMP_sfk9dat8_1", "CMP_sfk9dat8_2", "CMP_sfk9dat8_3", "CMP_sfk9mou8", "LGT_sfk9lig_8", "ANM_sfk9bac8a", 30.0f, 13.0f, 10.0f, 1500.0f, 7000.0f, 65.0f },
 };
 FOBJECT_INFO_TABLE EnterObjTBL_M[1] = { { 0, "CMP_sfm1sto1", 3, 2, 2, 2, 2 } };
 FOBJECT_INFO_TABLE KeyObjTBL_M[2] = { { "ANM_sfm2mus1a", "CMP_sfm2mus1", 0, 2, 2, 2, 2 }, { "ANM_sfm2mus2a", "CMP_sfm2mus2", 0, 2, 2, 2, 2 } };
@@ -434,24 +434,24 @@ FOBJECT_INFO_TABLE TreeObjTBL_M[3] = {
     { "ANM_sfm4tre3a", "CMP_sfm4tre3", 2, 1, 1, 2, 8 },
 };
 BG_INFO_TABLE BG_TBL_M[8] = {
-    { 0, "CMP_sfm7bac1", "CMP_sfm7clo1_1", "CMP_sfm7clo1_2", "CMP_sfm7mou1", "LGT_sfm7lig_1", "ANM_sfm7bac1a", 1e+01f, 6e+01f, 9e+01f, 3.3e+03f, 8.5e+03f, 85.0f },
-    { 0, "CMP_sfm7bac2", "CMP_sfm7clo2_1", "CMP_sfm7clo2_2", "CMP_sfm7mou2", "LGT_sfm7lig_2", "ANM_sfm7bac2a", 0.0f, 6e+01f, 4e+01f, 5e+02f, 8.5e+03f, 7e+01f },
-    { 0, "CMP_sfm7bac3", "CMP_sfm7clo3_1", "CMP_sfm7clo3_2", "CMP_sfm7mou3", "LGT_sfm7lig_3", "ANM_sfm7bac3a", 0.0f, 19.0f, 3e+01f, 3e+02f, 6.5e+03f, 8e+01f },
-    { 0, "CMP_sfm7bac4", "CMP_sfm7clo4_1", "CMP_sfm7clo4_2", "CMP_sfm7mou4", "LGT_sfm7lig_4", "ANM_sfm7bac4a", 22.0f, 44.0f, 62.0f, 8e+02f, 7.5e+03f, 69.0f },
-    { 0, "CMP_sfm7bac5", "CMP_sfm7clo5_1", "CMP_sfm7clo5_2", "CMP_sfm7mou5", "LGT_sfm7lig_5", "ANM_sfm7bac5a", 0.0f, 2e+01f, 5e+01f, 2e+02f, 4.1e+03f, 7e+01f },
-    { 0, "CMP_sfm7bac6", "CMP_sfm7clo6_1", "CMP_sfm7clo6_2", "CMP_sfm7mou6", "LGT_sfm7lig_6", "ANM_sfm7bac6a", 0.0f, 1e+01f, 2e+01f, 2e+03f, 7.5e+03f, 6e+01f },
-    { 0, "CMP_sfm7bac7", "CMP_sfm7clo7_1", "CMP_sfm7clo7_2", "CMP_sfm7mou7", "LGT_sfm7lig_7", "ANM_sfm7bac7a", 0.0f, 1e+01f, 15.0f, 1e+03f, 8e+03f, 9e+01f },
-    { 0, "CMP_sfm7bac8", "CMP_sfm7clo8_1", "CMP_sfm7clo8_2", "CMP_sfm7mou8", "LGT_sfm7lig_8", "ANM_sfm7bac8a", 0.0f, 13.0f, 18.0f, 1.5e+03f, 7.5e+03f, 8e+01f },
+    { 0, "CMP_sfm7bac1", "CMP_sfm7clo1_1", "CMP_sfm7clo1_2", "CMP_sfm7mou1", "LGT_sfm7lig_1", "ANM_sfm7bac1a", 10.0f, 60.0f, 90.0f, 3300.0f, 8500.0f, 85.0f },
+    { 0, "CMP_sfm7bac2", "CMP_sfm7clo2_1", "CMP_sfm7clo2_2", "CMP_sfm7mou2", "LGT_sfm7lig_2", "ANM_sfm7bac2a", 0.0f, 60.0f, 40.0f, 500.0f, 8500.0f, 70.0f },
+    { 0, "CMP_sfm7bac3", "CMP_sfm7clo3_1", "CMP_sfm7clo3_2", "CMP_sfm7mou3", "LGT_sfm7lig_3", "ANM_sfm7bac3a", 0.0f, 19.0f, 30.0f, 300.0f, 6500.0f, 80.0f },
+    { 0, "CMP_sfm7bac4", "CMP_sfm7clo4_1", "CMP_sfm7clo4_2", "CMP_sfm7mou4", "LGT_sfm7lig_4", "ANM_sfm7bac4a", 22.0f, 44.0f, 62.0f, 800.0f, 7500.0f, 69.0f },
+    { 0, "CMP_sfm7bac5", "CMP_sfm7clo5_1", "CMP_sfm7clo5_2", "CMP_sfm7mou5", "LGT_sfm7lig_5", "ANM_sfm7bac5a", 0.0f, 20.0f, 50.0f, 200.0f, 4100.0f, 70.0f },
+    { 0, "CMP_sfm7bac6", "CMP_sfm7clo6_1", "CMP_sfm7clo6_2", "CMP_sfm7mou6", "LGT_sfm7lig_6", "ANM_sfm7bac6a", 0.0f, 10.0f, 20.0f, 2000.0f, 7500.0f, 60.0f },
+    { 0, "CMP_sfm7bac7", "CMP_sfm7clo7_1", "CMP_sfm7clo7_2", "CMP_sfm7mou7", "LGT_sfm7lig_7", "ANM_sfm7bac7a", 0.0f, 10.0f, 15.0f, 1000.0f, 8000.0f, 90.0f },
+    { 0, "CMP_sfm7bac8", "CMP_sfm7clo8_1", "CMP_sfm7clo8_2", "CMP_sfm7mou8", "LGT_sfm7lig_8", "ANM_sfm7bac8a", 0.0f, 13.0f, 18.0f, 1500.0f, 7500.0f, 80.0f },
 };
 BG_INFO_TABLE BG_TBL_M2[8] = {
-    { "CMP_sfm9bac1", "CMP_sfm9dat1_1", "CMP_sfm9dat1_2", "CMP_sfm9dat1_3", "CMP_sfm9mou1", "LGT_sfm9lig_1", "ANM_sfm9bac1a", 1e+01f, 45.0f, 7e+01f, 3.3e+03f, 8.5e+03f, 85.0f },
-    { "CMP_sfm9bac2", "CMP_sfm9dat2_1", "CMP_sfm9dat2_2", "CMP_sfm9dat2_3", "CMP_sfm9mou2", "LGT_sfm9lig_2", "ANM_sfm9bac2a", 1e+01f, 2e+01f, 15.0f, 5e+02f, 6.8e+03f, 8e+01f },
-    { "CMP_sfm9bac3", "CMP_sfm9dat3_1", "CMP_sfm9dat3_2", "CMP_sfm9dat3_3", "CMP_sfm9mou3", "LGT_sfm9lig_3", "ANM_sfm9bac3a", 0.0f, 1e+01f, 2e+01f, 1.3e+03f, 6.5e+03f, 8e+01f },
-    { "CMP_sfm9bac4", "CMP_sfm9dat4_1", "CMP_sfm9dat4_2", "CMP_sfm9dat4_3", "CMP_sfm9mou4", "LGT_sfm9lig_4", "ANM_sfm9bac4a", 0.0f, 25.0f, 27.0f, 7e+02f, 6.8e+03f, 81.0f },
-    { "CMP_sfm9bac5", "CMP_sfm9dat5_1", "CMP_sfm9dat5_2", "CMP_sfm9dat5_3", "CMP_sfm9mou5", "LGT_sfm9lig_5", "ANM_sfm9bac5a", 0.0f, 1e+01f, 23.0f, 9e+02f, 6e+03f, 8e+01f },
-    { "CMP_sfm9bac6", "CMP_sfm9dat6_1", "CMP_sfm9dat6_2", "CMP_sfm9dat6_3", "CMP_sfm9mou6", "LGT_sfm9lig_6", "ANM_sfm9bac6a", 0.0f, 1e+01f, 2e+01f, 1e+03f, 7.5e+03f, 8e+01f },
-    { "CMP_sfm9bac7", "CMP_sfm9dat7_1", "CMP_sfm9dat7_2", "CMP_sfm9dat7_3", "CMP_sfm9mou7", "LGT_sfm9lig_7", "ANM_sfm9bac7a", 1.0f, 1.0f, 4.0f, 1.3e+03f, 6e+03f, 7e+01f },
-    { "CMP_sfm9bac8", "CMP_sfm9dat8_1", "CMP_sfm9dat8_2", "CMP_sfm9dat8_3", "CMP_sfm9mou8", "LGT_sfm9lig_8", "ANM_sfm9bac8a", 0.0f, 5.0f, 15.0f, 1e+03f, 7.5e+03f, 6e+01f },
+    { "CMP_sfm9bac1", "CMP_sfm9dat1_1", "CMP_sfm9dat1_2", "CMP_sfm9dat1_3", "CMP_sfm9mou1", "LGT_sfm9lig_1", "ANM_sfm9bac1a", 10.0f, 45.0f, 70.0f, 3300.0f, 8500.0f, 85.0f },
+    { "CMP_sfm9bac2", "CMP_sfm9dat2_1", "CMP_sfm9dat2_2", "CMP_sfm9dat2_3", "CMP_sfm9mou2", "LGT_sfm9lig_2", "ANM_sfm9bac2a", 10.0f, 20.0f, 15.0f, 500.0f, 6800.0f, 80.0f },
+    { "CMP_sfm9bac3", "CMP_sfm9dat3_1", "CMP_sfm9dat3_2", "CMP_sfm9dat3_3", "CMP_sfm9mou3", "LGT_sfm9lig_3", "ANM_sfm9bac3a", 0.0f, 10.0f, 20.0f, 1300.0f, 6500.0f, 80.0f },
+    { "CMP_sfm9bac4", "CMP_sfm9dat4_1", "CMP_sfm9dat4_2", "CMP_sfm9dat4_3", "CMP_sfm9mou4", "LGT_sfm9lig_4", "ANM_sfm9bac4a", 0.0f, 25.0f, 27.0f, 700.0f, 6800.0f, 81.0f },
+    { "CMP_sfm9bac5", "CMP_sfm9dat5_1", "CMP_sfm9dat5_2", "CMP_sfm9dat5_3", "CMP_sfm9mou5", "LGT_sfm9lig_5", "ANM_sfm9bac5a", 0.0f, 10.0f, 23.0f, 900.0f, 6000.0f, 80.0f },
+    { "CMP_sfm9bac6", "CMP_sfm9dat6_1", "CMP_sfm9dat6_2", "CMP_sfm9dat6_3", "CMP_sfm9mou6", "LGT_sfm9lig_6", "ANM_sfm9bac6a", 0.0f, 10.0f, 20.0f, 1000.0f, 7500.0f, 80.0f },
+    { "CMP_sfm9bac7", "CMP_sfm9dat7_1", "CMP_sfm9dat7_2", "CMP_sfm9dat7_3", "CMP_sfm9mou7", "LGT_sfm9lig_7", "ANM_sfm9bac7a", 1.0f, 1.0f, 4.0f, 1300.0f, 6000.0f, 70.0f },
+    { "CMP_sfm9bac8", "CMP_sfm9dat8_1", "CMP_sfm9dat8_2", "CMP_sfm9dat8_3", "CMP_sfm9mou8", "LGT_sfm9lig_8", "ANM_sfm9bac8a", 0.0f, 5.0f, 15.0f, 1000.0f, 7500.0f, 60.0f },
 };
 char* BaseMesh_M[1] = { "MDL_sfm5tur1" };
 char* SmallCoverMesh_M[7] = { "MDL_sfm5tur2", "MDL_sfm5tur3", "MDL_sfm5tur4", "MDL_sfm5tur5", "MDL_sfm5tur6", "MDL_sfm5tur7", "MDL_sfm5tur8" };
@@ -504,24 +504,24 @@ char* BgMatName_P2[8] = {
     "MAT_sfp9dat8_3",
 };
 BG_INFO_TABLE BG_TBL_P[8] = {
-    { 0, "CMP_sfp7bac1", "CMP_sfp7clo1_1", "CMP_sfp7clo1_2", "CMP_sfp7mou1", "LGT_sfp7lig_1", "ANM_sfp7bac1a", 126.0f, 125.0f, 1.1e+02f, 1e+03f, 8.8e+03f, 9e+01f },
-    { 0, "CMP_sfp7bac2", "CMP_sfp7clo2_1", "CMP_sfp7clo2_2", "CMP_sfp7mou2", "LGT_sfp7lig_2", "ANM_sfp7bac2a", 54.0f, 62.0f, 37.0f, 2.5e+02f, 7.8e+03f, 85.0f },
-    { 0, "CMP_sfp7bac3", "CMP_sfp7clo3_1", "CMP_sfp7clo3_2", "CMP_sfp7mou3", "LGT_sfp7lig_3", "ANM_sfp7bac3a", 19.0f, 32.0f, 4e+01f, 1.5e+02f, 6.8e+03f, 9e+01f },
-    { 0, "CMP_sfp7bac4", "CMP_sfp7clo4_1", "CMP_sfp7clo4_2", "CMP_sfp7mou4", "LGT_sfp7lig_4", "ANM_sfp7bac4a", 66.0f, 89.0f, 68.0f, 2e+02f, 7.7e+03f, 84.0f },
-    { 0, "CMP_sfp7bac5", "CMP_sfp7clo5_1", "CMP_sfp7clo5_2", "CMP_sfp7mou5", "LGT_sfp7lig_5", "ANM_sfp7bac5a", 25.0f, 33.0f, 34.0f, 2e+02f, 8e+03f, 95.0f },
-    { 0, "CMP_sfp7bac6", "CMP_sfp7clo6_1", "CMP_sfp7clo6_2", "CMP_sfp7mou6", "LGT_sfp7lig_6", "ANM_sfp7bac6a", 29.0f, 44.0f, 42.0f, 1e+02f, 8.8e+03f, 95.0f },
-    { 0, "CMP_sfp7bac7", "CMP_sfp7clo7_1", "CMP_sfp7clo7_2", "CMP_sfp7mou7", "LGT_sfp7lig_7", "ANM_sfp7bac7a", 2e+01f, 3e+01f, 28.0f, 2.5e+02f, 7.8e+03f, 1e+02f },
-    { 0, "CMP_sfp7bac8", "CMP_sfp7clo8_1", "CMP_sfp7clo8_2", "CMP_sfp7mou8", "LGT_sfp7lig_8", "ANM_sfp7bac8a", 19.0f, 26.0f, 6.0f, 1e+02f, 7.8e+03f, 1e+02f },
+    { 0, "CMP_sfp7bac1", "CMP_sfp7clo1_1", "CMP_sfp7clo1_2", "CMP_sfp7mou1", "LGT_sfp7lig_1", "ANM_sfp7bac1a", 126.0f, 125.0f, 110.0f, 1000.0f, 8800.0f, 90.0f },
+    { 0, "CMP_sfp7bac2", "CMP_sfp7clo2_1", "CMP_sfp7clo2_2", "CMP_sfp7mou2", "LGT_sfp7lig_2", "ANM_sfp7bac2a", 54.0f, 62.0f, 37.0f, 250.0f, 7800.0f, 85.0f },
+    { 0, "CMP_sfp7bac3", "CMP_sfp7clo3_1", "CMP_sfp7clo3_2", "CMP_sfp7mou3", "LGT_sfp7lig_3", "ANM_sfp7bac3a", 19.0f, 32.0f, 40.0f, 150.0f, 6800.0f, 90.0f },
+    { 0, "CMP_sfp7bac4", "CMP_sfp7clo4_1", "CMP_sfp7clo4_2", "CMP_sfp7mou4", "LGT_sfp7lig_4", "ANM_sfp7bac4a", 66.0f, 89.0f, 68.0f, 200.0f, 7700.0f, 84.0f },
+    { 0, "CMP_sfp7bac5", "CMP_sfp7clo5_1", "CMP_sfp7clo5_2", "CMP_sfp7mou5", "LGT_sfp7lig_5", "ANM_sfp7bac5a", 25.0f, 33.0f, 34.0f, 200.0f, 8000.0f, 95.0f },
+    { 0, "CMP_sfp7bac6", "CMP_sfp7clo6_1", "CMP_sfp7clo6_2", "CMP_sfp7mou6", "LGT_sfp7lig_6", "ANM_sfp7bac6a", 29.0f, 44.0f, 42.0f, 100.0f, 8800.0f, 95.0f },
+    { 0, "CMP_sfp7bac7", "CMP_sfp7clo7_1", "CMP_sfp7clo7_2", "CMP_sfp7mou7", "LGT_sfp7lig_7", "ANM_sfp7bac7a", 20.0f, 30.0f, 28.0f, 250.0f, 7800.0f, 100.0f },
+    { 0, "CMP_sfp7bac8", "CMP_sfp7clo8_1", "CMP_sfp7clo8_2", "CMP_sfp7mou8", "LGT_sfp7lig_8", "ANM_sfp7bac8a", 19.0f, 26.0f, 6.0f, 100.0f, 7800.0f, 100.0f },
 };
 BG_INFO_TABLE BG_TBL_P2[8] = {
-    { "CMP_sfp9bac1", "CMP_sfp9dat1_1", "CMP_sfp9dat1_2", "CMP_sfp9dat1_3", "CMP_sfp9mou1", "LGT_sfp9lig_1", "ANM_sfp9bac1a", 116.0f, 115.0f, 9e+01f, 1e+03f, 7e+03f, 92.0f },
-    { "CMP_sfp9bac2", "CMP_sfp9dat2_1", "CMP_sfp9dat2_2", "CMP_sfp9dat2_3", "CMP_sfp9mou2", "LGT_sfp9lig_2", "ANM_sfp9bac2a", 54.0f, 62.0f, 37.0f, 2.5e+02f, 7.8e+03f, 85.0f },
-    { "CMP_sfp9bac3", "CMP_sfp9dat3_1", "CMP_sfp9dat3_2", "CMP_sfp9dat3_3", "CMP_sfp9mou3", "LGT_sfp9lig_3", "ANM_sfp9bac3a", 15.0f, 28.0f, 36.0f, 1.5e+02f, 6.8e+03f, 9e+01f },
-    { "CMP_sfp9bac4", "CMP_sfp9dat4_1", "CMP_sfp9dat4_2", "CMP_sfp9dat4_3", "CMP_sfp9mou4", "LGT_sfp9lig_4", "ANM_sfp9bac4a", 66.0f, 89.0f, 68.0f, 2e+02f, 7.7e+03f, 84.0f },
-    { "CMP_sfp9bac5", "CMP_sfp9dat5_1", "CMP_sfp9dat5_2", "CMP_sfp9dat5_3", "CMP_sfp9mou5", "LGT_sfp9lig_5", "ANM_sfp9bac5a", 25.0f, 33.0f, 34.0f, 2e+02f, 8e+03f, 95.0f },
-    { "CMP_sfp9bac6", "CMP_sfp9dat6_1", "CMP_sfp9dat6_2", "CMP_sfp9dat6_3", "CMP_sfp9mou6", "LGT_sfp9lig_6", "ANM_sfp9bac6a", 29.0f, 44.0f, 42.0f, 1e+02f, 8.8e+03f, 95.0f },
-    { "CMP_sfp9bac7", "CMP_sfp9dat7_1", "CMP_sfp9dat7_2", "CMP_sfp9dat7_3", "CMP_sfp9mou7", "LGT_sfp9lig_7", "ANM_sfp9bac7a", 2e+01f, 3e+01f, 28.0f, 2.5e+02f, 7.8e+03f, 1e+02f },
-    { "CMP_sfp9bac8", "CMP_sfp9dat8_1", "CMP_sfp9dat8_2", "CMP_sfp9dat8_3", "CMP_sfp9mou8", "LGT_sfp9lig_8", "ANM_sfp9bac8a", 19.0f, 26.0f, 6.0f, 1e+02f, 7.8e+03f, 1e+02f },
+    { "CMP_sfp9bac1", "CMP_sfp9dat1_1", "CMP_sfp9dat1_2", "CMP_sfp9dat1_3", "CMP_sfp9mou1", "LGT_sfp9lig_1", "ANM_sfp9bac1a", 116.0f, 115.0f, 90.0f, 1000.0f, 7000.0f, 92.0f },
+    { "CMP_sfp9bac2", "CMP_sfp9dat2_1", "CMP_sfp9dat2_2", "CMP_sfp9dat2_3", "CMP_sfp9mou2", "LGT_sfp9lig_2", "ANM_sfp9bac2a", 54.0f, 62.0f, 37.0f, 250.0f, 7800.0f, 85.0f },
+    { "CMP_sfp9bac3", "CMP_sfp9dat3_1", "CMP_sfp9dat3_2", "CMP_sfp9dat3_3", "CMP_sfp9mou3", "LGT_sfp9lig_3", "ANM_sfp9bac3a", 15.0f, 28.0f, 36.0f, 150.0f, 6800.0f, 90.0f },
+    { "CMP_sfp9bac4", "CMP_sfp9dat4_1", "CMP_sfp9dat4_2", "CMP_sfp9dat4_3", "CMP_sfp9mou4", "LGT_sfp9lig_4", "ANM_sfp9bac4a", 66.0f, 89.0f, 68.0f, 200.0f, 7700.0f, 84.0f },
+    { "CMP_sfp9bac5", "CMP_sfp9dat5_1", "CMP_sfp9dat5_2", "CMP_sfp9dat5_3", "CMP_sfp9mou5", "LGT_sfp9lig_5", "ANM_sfp9bac5a", 25.0f, 33.0f, 34.0f, 200.0f, 8000.0f, 95.0f },
+    { "CMP_sfp9bac6", "CMP_sfp9dat6_1", "CMP_sfp9dat6_2", "CMP_sfp9dat6_3", "CMP_sfp9mou6", "LGT_sfp9lig_6", "ANM_sfp9bac6a", 29.0f, 44.0f, 42.0f, 100.0f, 8800.0f, 95.0f },
+    { "CMP_sfp9bac7", "CMP_sfp9dat7_1", "CMP_sfp9dat7_2", "CMP_sfp9dat7_3", "CMP_sfp9mou7", "LGT_sfp9lig_7", "ANM_sfp9bac7a", 20.0f, 30.0f, 28.0f, 250.0f, 7800.0f, 100.0f },
+    { "CMP_sfp9bac8", "CMP_sfp9dat8_1", "CMP_sfp9dat8_2", "CMP_sfp9dat8_3", "CMP_sfp9mou8", "LGT_sfp9lig_8", "ANM_sfp9bac8a", 19.0f, 26.0f, 6.0f, 100.0f, 7800.0f, 100.0f },
 };
 #include "source/mapmsg.h"
 char* fieldccs[11] = {
