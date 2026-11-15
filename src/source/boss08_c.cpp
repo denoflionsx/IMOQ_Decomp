@@ -84,6 +84,11 @@ public:
     void OnThinkTeraLaser();
     void OnThinkLaser();
     void CalcMasterCoord();
+
+    float GetTransparency() const
+    {
+        return transparency;
+    }
 }; /* size 0x293a0 */
 #ifdef __MWERKS__
 typedef char check_size_ccBoss08Eye[sizeof(ccBoss08Eye) == 0x293a0 ? 1 : -1];
@@ -1286,7 +1291,8 @@ void ccBoss08_c::OnThinkLaser()
 
             eye = GetEyeTbl();
             for (i = 0; i < 16; i++) {
-                t = eye[i].transparency - 0.016666668f;
+                t = eye[i].GetTransparency();
+                t -= 0.016666668f;
                 if (t < 0.0f) {
                     t = 0.0f;
                 }
@@ -1318,7 +1324,7 @@ void ccBoss08_c::OnThinkLaser()
 
             eye = GetEyeTbl();
             for (i = 0; i < 16; i++) {
-                t = eye[i].transparency;
+                t = eye[i].GetTransparency();
                 t += 0.016666668f;
                 if (t > 1.0f) {
                     t = 1.0f;
@@ -2444,7 +2450,8 @@ void ccBoss08KillerEye::OnThinkDead()
         actProccess++;
         break;
     case 1:
-        t = transparency - 0.016666668f;
+        t = GetTransparency();
+        t -= 0.016666668f;
         if (t <= 0.0f) {
             t = 0.0f;
         }
