@@ -1548,6 +1548,15 @@ loop, an auto-inlined callee and an assignment (`ccModelHitCheckQ`), it was one 
 that called an inline function, whose locals get no records. Two field copies on one line
 were one structure assignment (`m_tempCur = m_CurPos` in `SubSetKanji`).
 
+An inlined body takes the call's line, so a retail row that starts inside one of our calls
+marks statements retail wrote in place (the vector divisions in `CamCtrl`, the disc camera
+in the kyvia `CheckDiscMove`s). A row that starts at a call, or at the compare after one,
+marks a value retail stored in a named local first (`dd = ccHitCheckLM2(...);` before
+`if (dd != -1.0f)`); such locals are often the ones only retail records. A float local
+eliminated this way is recorded at the frame size (`sp+0x120` in a 0x120-byte frame). A
+pointer or integer recorded in `r2` that ours keeps in a register was assigned from an
+inline accessor (`saveData->GetCircleCount()`, `GetTransparency()`).
+
 A hole in a recorded layout is alignment, not a member: `ccChunkName` (`char[30]`,
 aligned 8) puts `ccEntry::clut` at 0x20, `ccEntry` at 0x28 in the gimmick and NPC tables,
 and `ccBltGrpChunk` at size 0x38. A placeholder member for such a hole gets a record that
