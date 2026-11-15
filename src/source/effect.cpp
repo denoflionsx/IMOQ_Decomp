@@ -7176,6 +7176,8 @@ void ccEffect::MainStr()
     ccAnm* anm = 0;
     ccEff* tex = 0;
     ccClump* clump = 0;
+
+    // Unused
     float NO_DISP_FC = 7000.0f;
     float RANGE_T = 2000.0f;
     float DISP_FC = 5000.0f;

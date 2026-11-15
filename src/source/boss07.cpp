@@ -397,6 +397,7 @@ void ccBoss07::Affect()
     short mhp;
     short affectType;
 
+    // Unused
     mhp = GetMaxHP();
     hp = HP;
     p0 = GetAffectParam(0);
