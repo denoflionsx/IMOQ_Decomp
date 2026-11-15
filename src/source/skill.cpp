@@ -276,6 +276,7 @@ ccSkill* _ccSkillRequest(ccChar* cp, ccChar* tp, int id, int type)
     ccBattleAbility* tbt;
     ccBattleAbility* tbtElm;
 
+    ii = 0; // FAKEMATCH
     if (type == 0 || type == 2) {
         sp = SkillEntryTop;
         while (sp) {
@@ -353,20 +354,20 @@ ccSkill* _ccSkillRequest(ccChar* cp, ccChar* tp, int id, int type)
         if (id != 1 && !(sp->skillType & 0x70000) && (type == 0 || type == 2) && (cp->base->type & 5) && ccCheckTarget(tp)) {
             if (tp->base->type & 0xE0) {
                 if (tp->base->type & 0x60) {
-                    tbtElm = &((ccEnemyParam*)tp->personality)->real.battleAbility;
-                    tbt = &ccGetEnemyParam(tp->base->id)->elm.battleAbility;
+                    tbt = &EnemyParamOf(tp)->real.battleAbility;
+                    tbtElm = &ccGetEnemyParam(tp->base->id)->elm.battleAbility;
                     adef = ccGetEnemyParam(tp->base->id)->Exdefense;
                 }
                 else if (tp->base->type & 0x80) {
-                    tbtElm = &((ccBossParam*)tp->personality)->real.battleAbility;
-                    tbt = &ccGetBossParam(tp->base->id)->elm.battleAbility;
+                    tbt = &BossParamOf(tp)->real.battleAbility;
+                    tbtElm = &ccGetBossParam(tp->base->id)->elm.battleAbility;
                     adef = ccGetBossParam(tp->base->id)->Exdefense;
                 }
                 else {
                     goto end;
                 }
 
-                if ((!(adef & 1) || !(sp->skillType & 1) || tbtElm->pDef < tbt->pDef) && (!(adef & 2) || !(sp->skillType & 2) || tbtElm->mDef < tbt->mDef)) {
+                if ((!(adef & 1) || !(sp->skillType & 1) || tbt->pDef < tbtElm->pDef) && (!(adef & 2) || !(sp->skillType & 2) || tbt->mDef < tbtElm->mDef)) {
                     atr = ccSkillAttributeCheck(ccGetSkillParam(id));
                     if (atr != -1 && atr == tp->CheckCharAttribute(1) && (rand() >> 3) % 100 < 50) {
                         sp->acFlag = 1;
