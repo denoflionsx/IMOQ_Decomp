@@ -646,6 +646,7 @@ static CatchInfo* FindMostRecentException(ThrowContext* context, ExceptionInfo* 
     }
 
     int offset;
+
     __DecodeSignedNumber(iterator.info.action + 1, &offset);
     CatchInfo* caught = (CatchInfo*)(iterator.context.frame + offset);
     context->type = caught->type;

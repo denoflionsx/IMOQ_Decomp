@@ -618,6 +618,7 @@ void ccChar::ConditionTimeCount()
     }
 
     int sv;
+
     if (condition.regeneHP) {
         condition.regeneHP--;
         if (!(condition.regeneHP % 60)) {
@@ -986,6 +987,7 @@ void ccChar::LevelDown()
     ccBattleAbility ba;
     ccAttribute atr;
     ccTolerance tol;
+
     if (base->level <= 0) {
         base->level = 1;
         return;

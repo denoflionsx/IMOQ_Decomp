@@ -1699,6 +1699,7 @@ void ccSaveData::SetSpcItemTown()
 
                     il = (ccItemList*)saveData->itemList[i] + vpn;
                     int pr;
+
                     pr = spc->base.gold + il->num * vp / 2;
                     if (pr > 9999999) {
                         pr = 9999999;

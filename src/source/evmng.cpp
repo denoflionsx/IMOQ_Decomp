@@ -1543,6 +1543,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 sceVu0FVECTOR pos;
                 sceVu0FVECTOR posP;
                 sceVu0FVECTOR posPl;
+
                 switch (game->GetArea()) {
                 case 0: {
                     ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[eos->marker]);
@@ -2397,6 +2398,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 int dmt;
                 int dmr;
                 ccLayer* msgLayer;
+
                 if (sm) {
                     m.emode = sm->emode;
                     m.str[0] = 0;
@@ -2527,6 +2529,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
                 sm += eos->msg;
                 ccLayer* msgLayer;
+
                 ShowInfo8(sm, msgLayer, grp, eos, i);
             }
             break;
@@ -2541,6 +2544,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
                 sm += eos->msg;
                 ccLayer* msgLayer;
+
                 Wrap9(sm, msgLayer, grp, eos, i);
             }
             break;
@@ -2997,6 +3001,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 cam.vpCtrl = 0;
                 cam.vpRate = 0.0f;
                 sceVu0FVECTOR pos;
+
                 pos[0] = 10.0f * eos->p0;
                 pos[1] = 10.0f * eos->p1;
                 pos[2] = 10.0f * eos->p2;
@@ -3061,6 +3066,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 cam.vpCtrl = 0;
                 cam.vpRate = 0.0f;
                 sceVu0FVECTOR pos;
+
                 switch (game->GetArea()) {
                 case 0: {
                     ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[eos->marker]);
@@ -3749,6 +3755,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         ch->evActNum = -1;
                         ch->evActProcess = 0;
                         sceVu0FVECTOR pos;
+
                         pos[0] = 10.0f * eos->p0;
                         pos[1] = 10.0f * eos->p1;
                         pos[2] = 10.0f * eos->p2;
@@ -3771,6 +3778,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         ch->evActNum = -1;
                         ch->evActProcess = 0;
                         sceVu0FVECTOR pos;
+
                         sceVu0CopyVector(pos, ch->pos);
                         float rot = DEG2RAD(eos->rot);
                         float dist = 10.0f * eos->dist;
@@ -3794,6 +3802,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         ch->evActNum = -1;
                         ch->evActProcess = 0;
                         sceVu0FVECTOR pos;
+
                         switch (game->GetArea()) {
                         case 0: {
                             ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[eos->marker]);
@@ -4070,6 +4079,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     ch->ManualModeAI(1);
                     ch->ai->SetRemoteCmd(1);
                     sceVu0FVECTOR pos;
+
                     pos[0] = 10.0f * eos->p0;
                     pos[1] = 10.0f * eos->p1;
                     pos[2] = 10.0f * eos->p2;
@@ -4097,6 +4107,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     ch->ManualModeAI(1);
                     ch->ai->SetRemoteCmd(2);
                     sceVu0FVECTOR pos;
+
                     pos[0] = 10.0f * eos->p0;
                     pos[1] = 10.0f * eos->p1;
                     pos[2] = 10.0f * eos->p2;
@@ -4124,6 +4135,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     ch->ManualModeAI(1);
                     ch->ai->SetRemoteCmd(1);
                     sceVu0FVECTOR pos;
+
                     sceVu0CopyVector(pos, ch->pos);
                     float rot = DEG2RAD(eos->rot);
                     float dist = 10.0f * eos->dist;
@@ -4152,6 +4164,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     ch->ManualModeAI(1);
                     ch->ai->SetRemoteCmd(1);
                     sceVu0FVECTOR pos;
+
                     switch (game->GetArea()) {
                     case 0: {
                         ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[eos->marker]);
@@ -4356,6 +4369,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                             if (ep->posnum == eos->marker) {
                                 sceVu0CopyVector(ch->pos, ep->pos);
                                 sceVu0FVECTOR rot;
+
                                 rot[0] = 0.0f;
                                 rot[1] = 0.0f;
                                 rot[2] = ep->dirc;
@@ -4732,6 +4746,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         if (ep->posnum == eos->marker) {
                             sceVu0CopyVector(ch->pos, ep->pos);
                             sceVu0FVECTOR rot;
+
                             rot[0] = 0.0f;
                             rot[1] = 0.0f;
                             rot[2] = ep->dirc;
@@ -4851,6 +4866,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 if (lv > 1) {
                     ccSeOn(74);
                     char str0[64];
+
                     strcpy(str0, "#Y");
                     char* str1 = ccKanjiStrSeparate(getItemMenuStr, 0);
                     strcat(str0, saveData->spcParam[eos->code].base.name);
@@ -4977,6 +4993,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 if (lv > 1) {
                     ccSeOn(74);
                     char str0[64];
+
                     strcpy(str0, "#B");
                     strcat(str0, ccKanjiStrSeparate(serverStr, info->server));
                     strcat(str0, " ");
@@ -5089,6 +5106,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     ccSeOn(74);
                     char str0[64];
                     char str1[8];
+
                     str0[0] = 0;
                     switch (eos->type) {
                     case 0:
@@ -5306,6 +5324,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv > 1) {
                 ccSeOn(228);
                 sceVu0FVECTOR pos;
+
                 sceVu0CopyVector(pos, cmndTarget->pos);
                 effRemoveTrap(pos, -1, -1);
                 ccBreathThread(20);
@@ -7465,6 +7484,7 @@ void ccThEvent(ccTscb* tscb)
 
         eventMng->actEvent = -1;
         int grp;
+
         if (volumeNum == 1) {
             for (grp = 0; grp < 50; grp++) {
                 eventSub(grp);
@@ -7701,6 +7721,7 @@ void ccEntryEventMng()
                 }
 
                 ccEntryParam param;
+
                 ccEntryParamClear(&param);
                 if (ep->posnum == ent->marker) {
                     sceVu0CopyVector(param.pos, ep->pos);
@@ -7829,6 +7850,7 @@ void ccEntryEventMng()
                 }
 
                 ccEntryParam param;
+
                 ccEntryParamClear(&param);
                 if (ep->posnum == ent->marker) {
                     sceVu0CopyVector(param.pos, ep->pos);

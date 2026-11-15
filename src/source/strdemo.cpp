@@ -1298,6 +1298,7 @@ static void Func_str9000(ccTscb* tscb)
     ectrl->bsn = new BossSkillName(bossSkillNameTbl);
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
+
     while (GetParam(tscb, 1) == 0) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
@@ -1774,6 +1775,7 @@ static void Func_str0570(ccTscb* tscb)
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
     unsigned int tim;
+
     while (!GetParam(tscb, 1) && (ccs->state & 0x40)) {
         if (ccs->frameNow == 1455) {
             fd->Entry(10, 0x80FFFFFF, 0xFFFFFF);
@@ -2177,6 +2179,7 @@ static void Func_str0580(ccTscb* tscb)
     ccBufferShade_sc* sd = ectrl->sd;
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
+
     while (!tscb->param[1] && (ccs->state & 0x40)) {
         switch (ccs->frameNow) {
         case 1500:
@@ -2822,6 +2825,7 @@ static void Func_str0130(ccTscb* tscb)
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
     unsigned int tim;
+
     while (!tscb->param[1] && (ccs->state & 0x40)) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
@@ -2860,6 +2864,7 @@ static void Func_str0610(ccTscb* tscb)
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
     unsigned int tim;
+
     while (!tscb->param[1] && (ccs->state & 0x40)) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {

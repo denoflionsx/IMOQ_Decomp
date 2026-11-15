@@ -803,6 +803,7 @@ ccMenuCtrl::ccMenuCtrl()
     menuFade = new ccScFade;
     menuFade->SetDrawLayer(menuLayer);
     char** str;
+
     for (int i = 0; i < 3; i++) {
         menuFace[i] = new ccSprite;
         menuFace[i]->SetPrim(2, 0);
@@ -22104,6 +22105,7 @@ ccHackMenu::ccHackMenu(ccStream* c)
     crystalAnm->SetFogSw(0);
     ccSubstSearchResult resultOn;
     int s;
+
     crystalAnm->GetSubstAdrs("OBJ_xdhon*", &resultOn);
     for (i = 0; i < 32; i++) {
         ((ccObj*)resultOn.tbl[i].adrs)->dispSW = 0;

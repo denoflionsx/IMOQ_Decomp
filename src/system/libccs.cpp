@@ -1835,6 +1835,7 @@ void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
     }
 
     int l_indexNum;
+
     l_indexNum = chunkIndexNum;
     for (i = 0; i < l_indexNum; i++) {
         if (l_anmIndex[i].ccstag == 0xE00 && (eff = (ccEffObj*)l_anmIndex[i].subst)) {

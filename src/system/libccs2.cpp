@@ -653,6 +653,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         unsigned int ofsNum;
         unsigned short* d16;
         short ocnt;
+
         s->sc = model->vertexScale / 256.0f;
         size = mmat->vertexNum + 13 + (mmat->offsetNum + 1 + ((mmat->offsetNum * 3 + 1) / 2 + 6 + mmat->offsetNum * 3));
         size += ((mmat->offsetNum * 3 + 1 + mmat->vertexNum * 3) / 248 + 1) * 20;
@@ -850,6 +851,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         int i;
         int k;
         int vcnt;
+
         s->vertexNum = mmat->vertexNum;
         s->sc = model->vertexScale / 256.0f;
         size = 1;
@@ -1669,6 +1671,7 @@ void ccStream::Decode_Hit()
     int i;
     ccChunkIndex* index;
     ccChunkIndex* modelIndex;
+
     readBuff->ReadStruct(s, sizeof(s));
     index = GetChunkIndex(s->myID);
     modelIndex = GetChunkIndex(s->parentID);
@@ -2019,6 +2022,7 @@ void ccStream::Decode_Texture()
     ccChunkIndex* index;
     ccChunkIndex* clutIndex;
     ccTexChunk* chunk;
+
     bltIndex = 0;
     index = GetChunkIndex(readBuff->ReadU32());
     clutIndex = GetChunkIndex(readBuff->ReadU32());
@@ -2434,6 +2438,7 @@ void ccStream::DecodeF_Morpher()
     ccMorpher* morpher;
     int num;
     ccModel* targetModel;
+
     readBuff->ReadStruct(&s->f, sizeof(s->f));
     tnum = s->f.targetNum;
     morpher = (ccMorpher*)SubstOf(this, s->f.myID);
@@ -3851,6 +3856,7 @@ int ccAnm::_AnimateFrame(unsigned int frame)
 
     void (*funcSave)(ccAnmNote*);
     ccAnmCtrlWork* now;
+
     if (!anmIndex) {
         return 0;
     }

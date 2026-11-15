@@ -783,6 +783,7 @@ void ccPlayer::AnimCtrl()
                     SetArmsEffectColor(skillID);
                     StartArmsEffect(skillID);
                     int st;
+
                     if (!ai->manualSW && !condition.charm && !condition.confusion && ((st = ccSkillCheckType(skillID)) == 0 || st == 1)) {
                         ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, targetChar, skillID), targetChar);
                     }

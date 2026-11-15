@@ -770,6 +770,7 @@ ccBossEffIceMissile::ccBossEffIceMissile(float (*vec)[4], int ModelFlg, int (*fu
     ccClutChunk* clut;
     ccObj* obj;
     int i;
+
     if (NO == 1) {
         EffAnm2 = new ccAnm;
         EffAnm2->SetAnm(Effccsc, "ANM_x305", 0);
@@ -894,6 +895,7 @@ void ccBossEffIceMissile::Draw()
 
             startParticleGenerator(gp);
             ccParticleGenerator* gp2;
+
             gp2 = new ccParticleGenerator(&BurstSmokeGenerator[0], &BurstSmokeForceField[0], 0, 0, 0);
             sceVu0CopyVector(offset, Pos);
             offset[2] += 50.0f;
@@ -904,6 +906,7 @@ void ccBossEffIceMissile::Draw()
 
             startParticleGenerator(gp2);
             ccParticleGenerator* gp3;
+
             gp3 = new ccParticleGenerator(&BurstSmokeGenerator[5], &BurstSmokeForceField[4], &BurstSmokeForceField[0], &BurstSmokeForceField[9], 0);
             offset[2] += 150.0f;
             sceVu0CopyVector(gp3->pos, offset);
@@ -1076,6 +1079,7 @@ void ccBossEffLightningMissile::Draw()
         if (NO == 1) {
             ccBossEffWaveShockCreate(Pos, tempRot, 1.0f);
             ccParticleGenerator* gp;
+
             gp = new ccParticleGenerator(&BurstSmokeGenerator[1], &BurstSmokeForceField[1], 0, 0, 0);
             sceVu0CopyVector(gp->pos, Pos);
             sceVu0CopyVector(gp->offset, offset);
@@ -1085,6 +1089,7 @@ void ccBossEffLightningMissile::Draw()
 
             startParticleGenerator(gp);
             ccParticleGenerator* gp2;
+
             gp2 = new ccParticleGenerator(&BurstSmokeGenerator[6], &BurstSmokeForceField[5], 0, 0, 0);
             sceVu0CopyVector(gp2->pos, Pos);
             sceVu0CopyVector(offset, Pos);
@@ -1095,6 +1100,7 @@ void ccBossEffLightningMissile::Draw()
 
             startParticleGenerator(gp2);
             ccParticleGenerator* gp3;
+
             gp3 = new ccParticleGenerator(&BurstSmokeGenerator[13], &BurstSmokeForceField[9], 0, 0, 0);
             sceVu0CopyVector(gp3->pos, Pos);
             if (gp3) {
@@ -3834,6 +3840,7 @@ ccBossEffThunder2::ccBossEffThunder2(float* pos, float scale, int type)
     char* cltStr[2] = { "CLT_x012", "CLT_x012c1" };
     ccClutChunk* clt = static_cast<ccClutChunk*>(ccscPtcl->GetChunkAdrsF(cltStr[type], 0));
     int i;
+
     for (i = 0; i < 10; co++, i++) {
         thunder = new ccEff(ccscPtcl, "EFF_x011", 1);
         thunder->tex.clutChunk = static_cast<ccClutChunk*>(ccscPtcl->GetChunkAdrsF("CLT_x011c2", 0));
