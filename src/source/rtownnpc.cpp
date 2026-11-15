@@ -792,6 +792,7 @@ unsigned char ccRtownPC::main()
 int ccRtownPC::normalMode()
 {
     float farDist = 4400.0f;
+    float ds;
     sceVu0FVECTOR pos2;
     char** chatTbl;
 
@@ -811,7 +812,7 @@ int ccRtownPC::normalMode()
         return 1;
     case 1:
         if (eventMng->entryNpcNum < 10) {
-            float ds = VecLength(posP);
+            ds = VecLength(posP);
 
             if (ds < farDist && ds > 4200.0f) {
                 if (dist >= ds) {
@@ -848,7 +849,7 @@ int ccRtownPC::normalMode()
             actProcess++;
             break;
         case 1: {
-            float ds = VecLength(posP);
+            ds = VecLength(posP);
 
             dist = ds;
             if (ds > farDist) {
@@ -951,7 +952,7 @@ int ccRtownPC::normalMode()
                 break;
             case 2:
                 if (eventMng->entryNpcNum < 10) {
-                    float ds = VecLength(posP);
+                    ds = VecLength(posP);
 
                     if (ds < farDist && ds > 4200.0f) {
                         if (dist >= ds) {
@@ -1021,6 +1022,8 @@ int ccRtownPC::normalMode()
 
 int ccRtownPC::eventMode()
 {
+    // Unused
+    float farDist = 4400.0f;
     float ds;
     float deg;
     unsigned short deg0;
