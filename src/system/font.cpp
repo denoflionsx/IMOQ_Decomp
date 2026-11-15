@@ -886,8 +886,15 @@ void ccKanji::SetClm(int c, int u, int v, int wi)
 
 ccKanji* ccInitKanji(int m, int t)
 {
-    int ln = (t == 0) ? 2 : 3;
+    int ln;
     ccKanji* k;
+
+    if (t == 0) {
+        ln = 2;
+    }
+    else {
+        ln = 3;
+    }
 
     k = new ccKanji(ln, m);
 
