@@ -242,6 +242,14 @@ public:
     {
         return areaCount;
     }
+    int GetErosion()
+    {
+        return erosion;
+    }
+    ccItemList* GetSpcTradeList(int n)
+    {
+        return spcTradeList[n];
+    }
     int GetCircleCount()
     {
         return circleCount;

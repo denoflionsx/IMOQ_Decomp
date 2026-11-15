@@ -8267,7 +8267,7 @@ void ccMenuCtrl::DataDrainMenu()
         int exp;
         int rnd;
 
-        ero = saveData->erosion;
+        ero = saveData->GetErosion();
         ml->index = dataDrainErosionTbl[ero / 25][rand() % 16];
         ml->page = 0;
         param = (ccSpcParam*)plw.pw->personality;
@@ -17095,7 +17095,7 @@ void ccMenuCtrl::TradeMenuDisp()
 
             base = cmndTargetPrev->base;
             if (base->type & 4) {
-                tsil = saveData->spcTradeList[base->id - 1];
+                tsil = saveData->GetSpcTradeList(base->id - 1);
             }
             else if (base->type & 0x02000018) {
                 if (base->id >= 66 && base->id < 80) {
