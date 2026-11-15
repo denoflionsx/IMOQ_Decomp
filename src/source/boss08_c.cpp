@@ -1522,6 +1522,7 @@ void ccBoss08_c::SetupSlave()
     sceVu0FMATRIX mat;
     sceVu0FVECTOR offset;
     float dircY;
+    float len;
 
     ccTransPosW2P(posP, pos);
     eye = new ccBoss08Eye[16];
@@ -1533,7 +1534,8 @@ void ccBoss08_c::SetupSlave()
         eye->Order(0);
         sceVu0UnitMatrix(mat);
         ZERO_VECTOR(offset);
-        offset[0] = fabs(ccRandF(1000.0f)) + 2000.0;
+        len = ccRandF(1000.0f);
+        offset[0] = fabs(len) + 2000.0;
         dircY = ccRandF(3.1415927f);
         if (dircY < 0.5235988f) {
             dircY = 0.5235988f;
