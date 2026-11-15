@@ -1712,8 +1712,9 @@ char* ccGateHackOutCcsName()
 
 void ccAddRequestFileListEquip(int spcID)
 {
-    int w = ccGetCharParam(spcID)->equipment.weapon;
-    ccEquipmentParam* ep = ccGetJobWeaponParam(ccGetCharParam(spcID)->job, w);
+    ccEquipment* param = &ccGetCharParam(spcID)->equipment;
+    int id = param->weapon;
+    ccEquipmentParam* ep = ccGetJobWeaponParam(ccGetCharParam(spcID)->job, id);
 
     spcTempFileList.category = 7;
     if ((spcTempFileList.name = ep->ccsname) != 0) {
