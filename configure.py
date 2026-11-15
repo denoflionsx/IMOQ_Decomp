@@ -524,7 +524,7 @@ def target_layout(target, basename, entries, linked):
     memory = (f'{region} (RWX) : ORIGIN = 0x{segment.vram_start:X}, LENGTH = 0' if target == 'main' else
               f'{region} (RWXO) : ORIGIN = AFTER(main), LENGTH = 0 > {basename}')
     section = [f'\t.{target} :', '\t{', *(f'\t\t{line}' for line in body), f'\t}} > {region}']
-    fixed = ['config/undefined_syms.txt', f'build/undefined_funcs_auto_{target}.txt', f'build/undefined_syms_auto_{target}.txt']
+    fixed = ['config/undefined_syms.txt']
     imports = config_path(target, '.imports.txt')
     if imports.exists():
         fixed.append(str(imports))

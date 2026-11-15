@@ -492,8 +492,9 @@ effect's compiled `.init` ends eight bytes short of it.
 addends; `-mno-pdr` disables procedure descriptors. `mwld.py` removes GNU-only metadata
 and empty sections, and stages flat filenames for the LCF. Aliases come from the
 symbol-name TSVs and apply only to unresolved references visible from that image.
-Remaining addresses come from Splat, shared linker constants in
-`config/undefined_syms.txt`, and explicit per-image `*.imports.txt` files.
+The only fixed addresses are the shared linker constant in `config/undefined_syms.txt`
+(`_stack_size`) and the explicit per-image `*.imports.txt` files; Splat's
+`undefined_*_auto` lists are not link inputs.
 Unknown references, address conflicts, and linker warnings fail.
 
 `main.imports.txt` defines the 21 VU0 and VU1 microprogram entry points under the names
