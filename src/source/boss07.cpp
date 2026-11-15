@@ -392,8 +392,14 @@ void ccBoss07::Main()
 
 void ccBoss07::Affect()
 {
+    short p0;
+    short hp;
+    short mhp;
     short affectType;
 
+    mhp = GetMaxHP();
+    hp = HP;
+    p0 = GetAffectParam(0);
     if (lockPlayer) {
         return;
     }
@@ -416,7 +422,7 @@ void ccBoss07::Affect()
         break;
     }
 
-    affectType = this->affectType;
+    affectType = GetAffectType();
     if (CheckEpitaph()) {
         return;
     }
