@@ -2226,7 +2226,7 @@ void ccAI::FollowBeacon()
     sceVu0FVECTOR tp;
     float dd;
     ccDummyPosChunk* dp;
-    int n; // Not a retail local
+    int n; // FAKEMATCH: not a retail local
 
     bp = (ccSpcChar*)bodyPtr;
     sceVu0CopyVector(mp, bp->pos);
@@ -5913,7 +5913,7 @@ int ccAISystem::SendMessage(ccAISysMsg* m)
 {
     int i;
     int result;
-    int sender; // Not a retail local
+    int sender; // FAKEMATCH: not a retail local
 
     result = 0;
     sender = m->sender;

@@ -44,7 +44,7 @@ int mwBload(char* pFilePath, void* pAddress)
 }
 
 // PRG header: +0x14 BSS size, +0x18/+0x1C initializer bounds
-// FIXME: hdr is not a retail local
+// FAKEMATCH: hdr is not a retail local
 int mwLoadOverlay(char* pFilePath, void* pAddress)
 {
     int size;

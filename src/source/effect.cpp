@@ -4582,7 +4582,6 @@ ccEffect* effBoneFragment(float* p, float* d, float v, float r, int n, int c)
     return eff;
 }
 
-// Starts table generator n at pos
 static inline void StartTableGenerator(int n, float* pos)
 {
     ccParticleGenerator* gp;
