@@ -1006,12 +1006,7 @@ void NameEntry_Control::KanjiDraw()
         NameFlg = 1;
         EntEndFlg = 1;
         MsgFlg = 1;
-        if (ReserveACT == -1) {
-            mlist = m_List;
-        }
-        else {
-            mlist = m_DamyList;
-        }
+        mlist = ReserveACT == -1 ? m_List : m_DamyList;
 
         for (n = 0; n < 18; n++) {
             pointY = n / 3;
