@@ -84,6 +84,7 @@ public:
     {
         multi = value;
     }
+
     static ccShadowPacket* root;
 }; /* size 0x160 */
 typedef char check_size_ccShadowPacket[sizeof(ccShadowPacket) == 0x160 ? 1 : -1];

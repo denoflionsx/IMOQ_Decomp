@@ -58,6 +58,7 @@ public:
             MakePacketLoadDataSub(layer, tag);
         }
     }
+
     void Init(unsigned char type, unsigned char psm, unsigned short w, unsigned short h);
     void MakePacketLoadDataSub(ccLayer* layer, int num, _sceDmaTag* tag);
     void MakePacketLoadDataSub(ccLayer* layer, _sceDmaTag* tag);

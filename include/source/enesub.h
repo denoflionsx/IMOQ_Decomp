@@ -45,6 +45,7 @@ public:
     ~ccPrimPacket()
     {
     }
+
     bool open(int pnum);
     void makePacket(cczQW v1, cczQW c1, cczQW v2, cczQW c2, int k);
     void sendPacket(int sw);

@@ -52,6 +52,7 @@ public:
     {
         Init(l, m);
     }
+
     ~ccKanji();
     void Init(int l, int m);
     void Disp(char* str, int c = -1, float sx = 1.0f, float sy = 1.0f);

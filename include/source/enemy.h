@@ -136,6 +136,7 @@ public:
     virtual void note(ccAnmNote* note)
     {
     }
+
     void initEnemy(ccEntry* ent);
     void defaultThink();
     unsigned char selectAttack();

@@ -59,6 +59,7 @@ public:
 
         return 0;
     }
+
     void DelGenerator(ccParticleGenerator* gp);
     void AddGenerator(ccParticleGenerator* gp)
     {

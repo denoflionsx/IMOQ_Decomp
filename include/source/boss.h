@@ -62,6 +62,7 @@ public:
         delete m_defLayer;
         delete m_bs;
     }
+
     void Main();
     void Enable()
     {
@@ -167,6 +168,7 @@ public:
     {
         m_mngr = m;
     }
+
     void Init(ccAnm* l_anm, float* p, float* d, ENTRYAFTERIMAGE_T* eai, unsigned int sw);
     void Release();
     int Draw();
@@ -298,6 +300,7 @@ public:
     {
         return actNum;
     }
+
     virtual void DrawParts(ccAnm* pa, int cf);
     virtual void DrawPartsClump(ccClump* pa);
     virtual void ExecPattern(int pat, int p0, int p1, int p2);
@@ -307,6 +310,7 @@ public:
         patTbl = tbl;
         patIndex = 0;
     }
+
     virtual void ChangeNextPattern();
     virtual int CheckEpitaph()
     {
@@ -367,6 +371,7 @@ public:
     {
         return ccGetBossParam(base->id)->maxPP;
     }
+
     virtual void SpdUp(float ms, float rate);
     virtual void SpdDown(float ms, float rate);
     virtual void SetMaster(ccBoss* m, int n)

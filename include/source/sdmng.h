@@ -61,6 +61,7 @@ public:
     {
         return &infoPrev[n];
     }
+
     void InitInfo();
     int CheckRightInfo(ccSaveDataInfo* inf);
     void BootCheckProccess();

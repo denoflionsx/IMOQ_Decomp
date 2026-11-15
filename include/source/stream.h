@@ -102,6 +102,7 @@ public:
             ccFree(adrs2);
         }
     }
+
     void WaitEnd();
     void ResetPause();
     ccStream* CheckPause();
@@ -119,6 +120,7 @@ public:
     {
         return readNum == ccsNum && decodeNum == ccsNum ? 1 : 0;
     }
+
     void SetBuffers();
     void AddStream(STREAMDATA* d)
     {
@@ -142,6 +144,7 @@ public:
     {
         t->name = n;
     }
+
     void StartThreads();
 }; /* size 0x334 */
 typedef char check_size_ccStreamLoadPlay[sizeof(ccStreamLoadPlay) == 0x334 ? 1 : -1];

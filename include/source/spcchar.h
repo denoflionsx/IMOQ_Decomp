@@ -131,6 +131,7 @@ public:
     {
         Initialise();
     }
+
     ~ccSPC();
     void Initialise();
     int CheckSpc(int spcID);

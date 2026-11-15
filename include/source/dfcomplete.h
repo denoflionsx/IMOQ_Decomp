@@ -24,6 +24,7 @@ public:
     {
         Clear();
     }
+
     int Main();
     void Clear();
     void Init();

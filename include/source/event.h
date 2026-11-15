@@ -196,6 +196,7 @@ public:
     {
         return enablePhase;
     }
+
     void Init();
     void ClearCurrentOpen();
     int CheckCurrentOpen(int grp);

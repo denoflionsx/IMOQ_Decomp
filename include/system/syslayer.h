@@ -61,6 +61,7 @@ public:
     {
         return active;
     }
+
     static void AddAll(_sceDmaTag* tag);
     static ccLayer* root;
     static ccLayer* active;

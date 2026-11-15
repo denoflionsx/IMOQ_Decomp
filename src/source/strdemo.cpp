@@ -572,6 +572,7 @@ public:
 
         coord = c;
     }
+
     ccCoord* SetObj(unsigned int eventNum);
     ccCoord* GetCoord()
     {
@@ -752,6 +753,7 @@ public:
     virtual ~ccObjPart0580()
     {
     }
+
     virtual int Ctrl();
 }; /* size 0x120 */
 typedef char check_size_ccObjPart0580[sizeof(ccObjPart0580) == 0x120 ? 1 : -1];
@@ -785,10 +787,12 @@ public:
         yscaleSpd = 0.0f;
         trSpd = 0.0f;
     }
+
     static void Create(ccStrPartGrp* grp, ccEffChunk* chunk, ccCoord* coord, ccEffPartParam0580* param);
     virtual ~ccEffPart0580()
     {
     }
+
     virtual int Ctrl();
 }; /* size 0xD0 */
 typedef char check_size_ccEffPart0580[sizeof(ccEffPart0580) == 0xD0 ? 1 : -1];
@@ -825,6 +829,7 @@ public:
     virtual ~ccObjPartCreate0580()
     {
     }
+
     virtual int Ctrl();
 }; /* size 0x44 */
 typedef char check_size_ccObjPartCreate0580[sizeof(ccObjPartCreate0580) == 0x44 ? 1 : -1];

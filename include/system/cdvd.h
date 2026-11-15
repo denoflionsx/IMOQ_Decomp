@@ -21,6 +21,7 @@ public:
     {
         cdMode.spindlctrl = spindl;
     }
+
     int Read2(unsigned int lsn, unsigned int sectSize, void* buf);
     int ReadSt(unsigned int sectSize, void* buf);
     void StStart(unsigned int lsn);

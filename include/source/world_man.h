@@ -107,6 +107,7 @@ public:
     {
         return lastRoom;
     }
+
     void SetActiveLayer(int layer);
     void Enter(float* pos);
     void Draw();

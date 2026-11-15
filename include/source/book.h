@@ -97,6 +97,7 @@ public:
 
         delete title;
     }
+
     int CheckBookLimit(int idx, int val);
     void Draw();
     void CheckItemGet();

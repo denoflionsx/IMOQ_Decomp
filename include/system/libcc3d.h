@@ -57,6 +57,7 @@ public:
     virtual ~ccModifier()
     {
     }
+
     virtual void Modify(ccDrawModelParam* param);
 }; /* size 0x10 */
 
@@ -124,6 +125,7 @@ public:
     ccClump()
     {
     }
+
     ccClump(ccClumpChunk* chunk);
     ccClump(ccStream* ccsc, const char* name);
     ~ccClump();
@@ -236,6 +238,7 @@ public:
     {
         shadowPacket = packet;
     }
+
     void SetFogBlend(float rate, unsigned int color);
     void ResetFogBlend();
     void SetFog(float fogNear, float fogFar, float fogMin, float fogMax, unsigned int color);
@@ -309,6 +312,7 @@ public:
     ~ccDistantLight()
     {
     }
+
     void Init(ccLightChunk* c);
     void GetDirc(float* d);
     ccDistantLight(ccLightChunk* c)
@@ -316,6 +320,7 @@ public:
     {
         Init(c);
     }
+
     int CheckRange(ccLightSetInfo* info, float* pos);
     void CalcDirc();
     void SetIntensity(float value)
@@ -353,6 +358,7 @@ public:
     ~ccOmniLight()
     {
     }
+
     void Init(ccLightChunk* c);
     int CheckRange(ccLightSetInfo* info, float* pos);
     void SetFar(float e, float e2);
@@ -389,6 +395,7 @@ public:
     ~ccDirectLight()
     {
     }
+
     void Init(ccLightChunk* c);
     int CheckRange(ccLightSetInfo* info, float* pos);
 }; /* size 0x160 */
@@ -415,6 +422,7 @@ public:
     ~ccSpotLight()
     {
     }
+
     void Init(ccLightChunk* c);
     int CheckRange(ccLightSetInfo* info, float* pos);
 }; /* size 0x160 */
@@ -499,6 +507,7 @@ public:
     ccMmat()
     {
     }
+
     ~ccMmat();
     void Init(class ccMmatChunk* chunk);
     void Copy(const ccMmat& orig);
@@ -540,6 +549,7 @@ public:
     {
         Copy(orig);
     }
+
     ~ccModel();
     void Init(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
     void Copy(const ccModel& orig);
@@ -601,11 +611,13 @@ public:
     ccObj()
     {
     }
+
     ccObj(ccStream* ccsc, const char* name);
     ccObj(ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
     {
         Init(chunk, boneObjTbl, boneObjNum);
     }
+
     ccObj(ccCoordChunk* coord, ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
     ccObj(ccObj& orig);
     void SetBoneObjTbl(ccCoord** boneObjTbl, unsigned int boneObjNum);
@@ -688,6 +700,7 @@ public:
     {
         Init(index, desc);
     }
+
     ~ccClutChunk();
     void AddBltGrp(ccChunkIndex* index);
     void SetBltData(ccClutChunkDesc* desc);
@@ -736,6 +749,7 @@ public:
     {
         Init(index, clutIndex, desc);
     }
+
     ~ccTexChunk();
     void AddBltGrp(ccChunkIndex* index);
     void SetBltData(ccTexChunkDesc* desc);
@@ -849,6 +863,7 @@ public:
     {
         Init(chunk, n);
     }
+
     ccEff(class ccStream* stream, const char* name, int n);
     void Init(ccEffChunk* chunk, int n);
     int GetPrim()
@@ -860,12 +875,14 @@ public:
     {
         prim = value;
     }
+
     void Draw(float* pos, unsigned short frame);
     void Draw(unsigned short frame);
     void SetRenderState(CC_RENDER_STATE_TYPE type, int value);
     ccEff()
     {
     }
+
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
     void SetBlendType(int type);
     int GetPatNum()
@@ -913,6 +930,7 @@ public:
 
         return 0;
     }
+
     ~ccBltGrpChunk();
     static ccBltGrpChunk* SearchChunk(ccChunkIndex* index);
     void AddChunk(class ccTexChunk* chunk);
@@ -992,6 +1010,7 @@ public:
     {
         Init(chunk);
     }
+
     ccEffObj(ccEffChunk* chunk, ccCoordChunk* coord);
     void Init(ccEffChunk* chunk);
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* chunk);
@@ -1018,6 +1037,7 @@ public:
         Init(chunk);
         index = coord->index;
     }
+
     void Init(ccPartChunk* chunk);
 }; /* size 0xa0 */
 
@@ -1031,6 +1051,7 @@ public:
         type = 1;
         targetNum = 0;
     }
+
     void SetTarget(ccModel* model, float rate, int num);
     void SetTargetNum(int num);
     void Modify(ccDrawModelParam* param);

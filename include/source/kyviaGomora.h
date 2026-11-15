@@ -102,6 +102,7 @@ public:
         timeFlg = 1;
         state = 1;
     }
+
     void SetGomoraState(int sta);
     int DepartureMove();
     void NextGList();

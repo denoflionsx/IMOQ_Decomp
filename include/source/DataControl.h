@@ -60,6 +60,7 @@ public:
     ~Data_Control()
     {
     }
+
     virtual void Main();
     virtual void Init();
     virtual void Delete();

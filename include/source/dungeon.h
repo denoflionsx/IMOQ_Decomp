@@ -215,6 +215,7 @@ public:
     {
         return DownRoom[level];
     }
+
     void CloseDoor2(int, int);
     void CloseDoor(int lvl, int idx);
     void OpenDoor(int lvl, int idx);

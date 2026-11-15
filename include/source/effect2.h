@@ -116,6 +116,7 @@ public:
     {
         return creator;
     }
+
     int Main();
     void NoteEventAffect(unsigned int);
     void CheckNote(ccAnmNote* note);
@@ -191,11 +192,13 @@ public:
         m_endFade = 0.0f;
         m_fadeAccel = 0.0f;
     }
+
     void SetFade(float s, float e, float t);
     void SetScale(float s)
     {
         m_scale[0] = m_scale[1] = m_scale[2] = s;
     }
+
     void SetScaleAnm(float s, float e, float t);
     void SetScaleAnm(float* s, float* e, float t);
     int AnimateFade();
@@ -239,6 +242,7 @@ public:
         m_skillPtr = 0;
         ZERO_VECTOR(m_accel);
     }
+
     virtual void Main() = 0;
     virtual ~ccEffectElement()
     {
@@ -293,6 +297,7 @@ public:
     ccDrawElement()
     {
     }
+
     ~ccDrawElement();
     void Main();
     virtual void Draw() = 0;
@@ -311,6 +316,7 @@ public:
             m_drawElmTbl[i] = 0;
         }
     }
+
     ~ccMoveElement();
 
     void Main();
@@ -328,6 +334,7 @@ public:
     {
         m_gpBall = 0;
     }
+
     ~ccLightBallElement();
     void Init(float* pos, short attr);
 
@@ -549,6 +556,7 @@ public:
             m_fadeSpd = limit / -frames;
         }
     }
+
     ~ccMagicCircleElement();
     void Draw();
 }; /* size 0x1B0 */
@@ -934,6 +942,7 @@ public:
     {
         Draw();
     }
+
     ~ccThunderBoltElement();
     void UnitPoint();
     void SetBreakPoint();

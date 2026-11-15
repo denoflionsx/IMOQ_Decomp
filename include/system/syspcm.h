@@ -31,6 +31,7 @@ public:
         pcmSema = -1;
         tscb = 0;
     }
+
     ~ccPcmSound();
     void Open();
     void StartPlay();
@@ -45,6 +46,7 @@ public:
     {
         return active;
     }
+
     static ccPcmSound* active;
     static unsigned char pcmFlag;
     static int sbuff[16];

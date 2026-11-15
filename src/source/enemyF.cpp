@@ -16,6 +16,7 @@ public:
     {
         ccSetDist(&yoffs, offset, rate);
     }
+
     void note(ccAnmNote* note);
 }; /* size 0x350 */
 #ifdef __MWERKS__

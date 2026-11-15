@@ -67,6 +67,7 @@ public:
             main();
         }
     }
+
     void fade();
     void main();
 }; /* size 0x70 */
@@ -92,6 +93,7 @@ public:
             partFlag = 0;
         }
     }
+
     void InitPart();
     void MovePart()
     {
@@ -101,6 +103,7 @@ public:
             mcpart[i].Move();
         }
     }
+
     void DrawCircle();
     void setPart(int ptype, float (*lmat)[4], int num);
     void createPart();

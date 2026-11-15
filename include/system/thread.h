@@ -34,6 +34,7 @@ public:
         DeleteThread(tid);
         ccFree(stack);
     }
+
     void GoThread(void (*func)(void*), int pri);
 
     void SetLink(ccTscb* l)

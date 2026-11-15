@@ -232,6 +232,7 @@ public:
     {
         return base->type;
     }
+
     void ClearCondition();
     void ClearConditionEffect();
     void SetBaseParam(ccSpcParam* b);

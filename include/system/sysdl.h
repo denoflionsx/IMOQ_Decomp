@@ -28,6 +28,7 @@ public:
     {
         Init(size);
     }
+
     void Init(int size);
     static void UnifyFreeWorkAll();
     ccDrawPacketTag* GetFreeWork(int size, ccDrawPacketTag*& grpRoot);

@@ -72,6 +72,7 @@ public:
             SetPause(sw);
         }
     }
+
     void Draw();
     void InitAtOnce();
 }; /* size 0x140 */

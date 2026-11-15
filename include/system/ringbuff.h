@@ -55,6 +55,7 @@ public:
     {
         return blockSize;
     }
+
     void SetReadPointer(void* adrs);
     unsigned char ReadU8();
     unsigned short ReadU16();

@@ -24,6 +24,7 @@ public:
         m_actProccess = 0;
         m_actCount = 0;
     }
+
     virtual void Draw() = 0;
     virtual ~ccIBossEff()
     {
@@ -183,6 +184,7 @@ public:
         m_maxScale = param[2];
         m_bEnabled = 1;
     }
+
     virtual ~ccBossEffAutoSamonRing();
     virtual void Draw();
 }; /* size 0x20 */
@@ -1051,6 +1053,7 @@ public:
     ccBossEffMeteo2()
     {
     }
+
     virtual ~ccBossEffMeteo2();
     virtual void Draw();
     void Move();

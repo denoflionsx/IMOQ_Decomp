@@ -50,6 +50,7 @@ public:
     {
         delete ship[0];
     }
+
     void Move();
 }; /* size 0xD0 */
 typedef char check_size_AIRSHIP[sizeof(AIRSHIP) == 0xD0 ? 1 : -1];

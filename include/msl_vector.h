@@ -83,6 +83,7 @@ public:
     {
         return data_[n];
     }
+
     T& at(unsigned int n);
     void insert(T* position, unsigned int n, const T& x);
 }; /* size 0xc */

@@ -106,6 +106,7 @@ public:
         c = a->cam;
         l->view->SetView(*c, 0);
     }
+
     void Draw();
     int Select();
 }; /* size 0xA0 */

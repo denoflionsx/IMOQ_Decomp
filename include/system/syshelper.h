@@ -114,6 +114,7 @@ public:
             delete[] tbl;
         }
     }
+
     void Reset(unsigned short tSize);
     void SetTbl(void* data, unsigned short ccstag);
 }; /* size 0x8 */

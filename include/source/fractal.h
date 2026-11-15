@@ -90,6 +90,7 @@ public:
         t3 = t2 * t;
         return path[nowKey].d + (t3 * path[nowKey].a + t2 * path[nowKey].b + t * path[nowKey].c);
     }
+
     void PreCalc();
 }; /* size 0x18 */
 typedef char check_size_NSPLINE[sizeof(NSPLINE) == 0x18 ? 1 : -1];

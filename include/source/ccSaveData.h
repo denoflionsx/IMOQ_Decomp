@@ -208,6 +208,7 @@ public:
         enemyKillArea[id][2] = b;
         enemyKillArea[id][3] = c;
     }
+
     void SetFountain(int w);
 
     int IsPartyMember(int n)

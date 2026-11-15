@@ -63,6 +63,7 @@ public:
     {
         return 0;
     }
+
     void routine();
     void deleteCmnd(int flg);
 }; /* size 0x1d0 */
@@ -111,6 +112,7 @@ public:
         npcNum = 0;
         npcHead = npcFoot = 0;
     }
+
     ccEntryObj* entryObject(ccEntryParam* ep, int objNum);
     ccEntryObj* entryObject(ccEntryParam* ep);
     void deleteEventEntry(ccEntryParam* ep);
