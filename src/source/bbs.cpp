@@ -12,42 +12,16 @@
 #include "system/sysview.h"
 #include "system/system.h"
 
-static inline void SetTexSizeOf(ccSprite* s, int u, int v)
-{
-    s->su = u;
-    s->sv = v;
-}
-
 static inline void SetScaleI(ccSprite* s, float w, int h)
 {
     s->sx = w;
     s->sy = h;
 }
 
-static inline void SetPosFF(ccSprite* s, float x, float y)
-{
-    s->dx = x;
-    s->dy = y;
-}
-
 static inline void SetPosFI(ccSprite* s, float x, int y)
 {
     s->dx = x;
     s->dy = y;
-}
-
-static inline ulong SelCol(int n)
-{
-    return ccSpriteColorTable[n];
-}
-
-static inline void SetSelColor(ccSprite* s)
-{
-    ccSprite* sp = s;
-    ulong col = SelCol(4);
-
-    sp->color[0][0] = (col & 0xFF) | ((col & 0xFF00) << 24);
-    sp->color[0][1] = (sp->color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);
 }
 
 static inline void SetBbsFlag(int th, int msg, int v)
@@ -545,7 +519,7 @@ void ccThBBSCtrl::DrawThreadPage()
         maxLine = m_thNum;
     }
 
-    SetSelColor(m_ThreadPage.m_kanjiTbl[m_ThreadPage.index - startLine]);
+    m_ThreadPage.m_kanjiTbl[m_ThreadPage.index - startLine]->SetColor(4);
     for (i = startLine; i < maxLine; i++, y += 18) {
         if (m_ThreadTbl[i]->BbsCheck() == 1) {
             m_maskBbs->SetTexPos(0, 0, 1);
@@ -605,16 +579,6 @@ void ccThBBSCtrl::InitMessagePage()
     m_iDrawState = 1;
 }
 
-static inline void DrawLineMark(ccThBBSCtrl* c, int y)
-{
-    int line = y;
-
-    c->m_maskBbs->SetTexPos(0, 16, 1);
-    c->m_maskBbs->SetSize(16, 16);
-    c->m_maskBbs->SetDrawPos(80.0f, line);
-    c->m_maskBbs->MakePacket(0, 1);
-}
-
 void ccThBBSCtrl::DrawMessagePage()
 {
     int i;
@@ -640,18 +604,12 @@ void ccThBBSCtrl::DrawMessagePage()
     dateY = 81;
     pth = m_ThreadTbl[m_ThreadPage.index];
     if (!pth->m_maxVisibles) {
-        m_MsgPage.m_kNoMsg.dx = 151.0f;
-        m_MsgPage.m_kNoMsg.dy = 100.0f;
+        m_MsgPage.m_kNoMsg.SetDrawPos(151, 100);
         m_MsgPage.m_kNoMsg
             .Disp("\x83\x81\x83\x62\x83\x5A\x81\x5B\x83\x57\x82\xCD\x88\xEA\x82\xC2\x82\xE0\x82\xA0\x82\xE8\x82\xDC\x82\xB9\x82\xF1\x81\x42", -1, 1.0f, 1.0f);
         if ((ccSys->pad[0].push & saveData->assignPADcancel) && dtMenu->CheckMenuType() == -1) {
             ccSeOn(7);
-            m_MsgPage.thStart = 0;
-            m_MsgPage.thExtra = 0;
-            m_MsgPage.index = 0;
-            m_MsgPage.iDrawState = 0;
-            m_MsgPage.msgStart = 0;
-            m_MsgPage.msgLast = 0;
+            m_MsgPage.msgLast = m_MsgPage.msgStart = m_MsgPage.iDrawState = m_MsgPage.index = m_MsgPage.thExtra = m_MsgPage.thStart = 0;
             InitThreadPage();
             return;
         }
@@ -667,7 +625,7 @@ void ccThBBSCtrl::DrawMessagePage()
     m_MsgPage.m_sbHigh.SetRange(0, pth->m_maxVisibles + 1);
     m_MsgPage.m_sbHigh.SetPos(sbPos);
     m_maskBbs->SetTexPos(16, 16, 1);
-    SetTexSizeOf(m_maskBbs, 8, 5);
+    m_maskBbs->SetTexelSize(8, 5);
     SetScaleI(m_maskBbs, 5.0f, m_MsgPage.m_sbHigh.m_bLength);
     SetPosFI(m_maskBbs, 472.0f, m_MsgPage.m_sbHigh.m_bPos + 62);
     m_maskBbs->MakePacket(0, 1);
@@ -678,8 +636,7 @@ void ccThBBSCtrl::DrawMessagePage()
     }
 
     if (m_MsgPage.index >= extraLines + (startLine + 6)) {
-        startLine = m_MsgPage.index - 6 - extraLines;
-        extraLines++;
+        startLine = m_MsgPage.index - 6 - extraLines++;
         if (extraLines > 1) {
             extraLines = 1;
             startLine++;
@@ -694,18 +651,21 @@ void ccThBBSCtrl::DrawMessagePage()
     }
 
     if (!extraLines) {
-        m_MsgPage.m_kThread.dx = 80.0f;
-        m_MsgPage.m_kThread.dy = 65.0f;
+        m_MsgPage.m_kThread.SetDrawPos(80, 65);
         m_MsgPage.m_kThread.Disp(pth->m_thList->title, -1, 1.0f, 1.0f);
     }
 
     if (extraLines == 0 || extraLines == 1) {
         y = 16 - (extraLines << 4);
-        DrawLineMark(this, y + 65);
+        my = y + 65;
+        m_maskBbs->SetTexPos(0, 16, 1);
+        m_maskBbs->SetSize(16, 16);
+        m_maskBbs->SetDrawPos(80.0f, my);
+        m_maskBbs->MakePacket(0, 1);
         if (!extraLines && pth->BbsCheck() == 1) {
             m_maskBbs->SetTexPos(0, 0, 1);
             m_maskBbs->SetSize(32, 16);
-            SetPosFF(m_maskBbs, 48.0f, 65.0f);
+            m_maskBbs->SetPos(48.0f, 65.0f);
             m_maskBbs->MakePacket(0, 1);
         }
     }
@@ -718,11 +678,10 @@ void ccThBBSCtrl::DrawMessagePage()
     }
 
     kanjiTmp = m_MsgPage.m_kTitleTbl[m_MsgPage.index - startLine];
-    SetSelColor(kanjiTmp);
+    kanjiTmp->SetColor(4);
     for (thLine = 0; startLine < maxLine; startLine++, dateY += 16) {
         pmsg = pth->m_msgTbl[startLine];
-        kanjiTmp = m_MsgPage.m_kTitleTbl[thLine];
-        thLine++;
+        kanjiTmp = m_MsgPage.m_kTitleTbl[thLine++];
         kanjiTmp->SetDrawPos(112.0f, dateY);
         kanjiTmp->Disp(pmsg->m_msgList->title, -1, 1.0f, 1.0f);
         kanjiTmp->SetColor(7);
