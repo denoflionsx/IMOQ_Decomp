@@ -2267,7 +2267,6 @@ void ccBoss02::ThunderAttack()
     float Rot2;
     int n;
 
-    Rot2 = 0.0f; // FAKEMATCH
     sceVu0UnitMatrix(Mat);
     ClearVector(Vec[0]);
     ClearVector(Vec[1]);
@@ -2322,6 +2321,8 @@ void ccBoss02::ThunderAttack()
 
         sceVu0RotMatrixZ(Mat, Mat, Rot);
         sceVu0ApplyMatrix(Vec[1], Mat, Vec[1]);
+        // Unused
+        Rot2 = -3.1415927f;
         sceVu0ApplyMatrix(Vec[2], Mat, Vec[2]);
         sceVu0AddVector(Vec[1], Vec[1], pos);
         sceVu0AddVector(Vec[2], Vec[2], Vec[3]);
@@ -2344,7 +2345,6 @@ void ccBoss02::BlazeAttack()
     float Rot2;
     int n;
 
-    Rot2 = 0.0f; // FAKEMATCH
     sceVu0UnitMatrix(Mat);
     ClearVector(Vec[0]);
     ClearVector(Vec[1]);
@@ -2399,6 +2399,8 @@ void ccBoss02::BlazeAttack()
 
         sceVu0RotMatrixZ(Mat, Mat, Rot);
         sceVu0ApplyMatrix(Vec[1], Mat, Vec[1]);
+        // Unused
+        Rot2 = -3.1415927f;
         sceVu0ApplyMatrix(Vec[2], Mat, Vec[2]);
         sceVu0AddVector(Vec[1], Vec[1], pos);
         sceVu0AddVector(Vec[2], Vec[2], Vec[3]);

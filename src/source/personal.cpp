@@ -4240,10 +4240,11 @@ int ccAI::CheckHealHpSkill()
     int result;
     short* sl;
 
-    j = 0; // FAKEMATCH
     result = 0;
     sl = SkillListOf(saveData, bodyPtr->base->id);
     for (i = 0; i < 20; i++) {
+        // Unused
+        j = sl[i];
         sid = SkillAt(sl, i);
         if (sid != -1 && ((unsigned int)(sid - 150) <= 4 || sid == 155) && ccSkillCostCheck(bodyPtr, sid)) {
             switch (sid) {

@@ -23485,8 +23485,9 @@ void ccMenuCtrl::TargetMenuT()
     ccEvMsgData* em;
     int i;
 
-    mlPrev = 0; // FAKEMATCH
     ml = &menuList[menu];
+    // Unused
+    mlPrev = &menuList[ml->prev];
     str[0] = 0;
     if (saveData->parodyFlag) {
         em = evMsgTblM1p[3];
