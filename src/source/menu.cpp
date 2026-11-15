@@ -566,11 +566,6 @@ static inline int GateRecord(ccSaveData* s, int server, int n)
     return s->gateRecord[server][n];
 }
 
-static inline short SPOf(ccChar* c)
-{
-    return c->SP;
-}
-
 // Which set of lines the character uses
 static inline int TalkNumOf(ccSaveData* s, int id)
 {
@@ -628,11 +623,6 @@ static inline ccSpcChar* RegistryCharacter(ccSPCRegistry* registry)
     return registry->charPtr;
 }
 
-static inline ccCondition* ConditionOf(ccChar* c)
-{
-    return &c->condition;
-}
-
 // Reachable by mail
 static inline int CanCall(ccSaveData* s, int id)
 {
@@ -653,16 +643,6 @@ static inline char* CharName(ccChar* c)
 static inline int GateMark(ccSaveData* s, int t, int n)
 {
     return s->gateListMark[t][n / 32] & (1 << (n % 32));
-}
-
-static inline ccItemList* ItemListOf(ccSaveData* s, int id)
-{
-    return s->itemList[id];
-}
-
-static inline ccItemList* SpcTradeRow(ccSaveData* s, int n)
-{
-    return s->spcTradeList[n];
 }
 
 static inline char* ImpItemListOf(ccSaveData* s)
@@ -1813,7 +1793,7 @@ void ccMenuCtrl::Disp()
                 menuWindow->MakePacket(1, 1);
                 menuWindow->SetTexPos(0x54, 0x80, 1);
                 menuWindow->SetTexelSize(8, 8);
-                n1 = SPOf(cmndt) * 56 / MaxSPOf(cmndt);
+                n1 = cmndt->GetSP() * 56 / MaxSPOf(cmndt);
                 menuWindow->SetDrawSize(n1, 8.0f);
                 menuWindow->SetPos(85.0f, 146.0f);
                 menuWindow->SetColor((ulong)0x80805030);
@@ -2015,7 +1995,7 @@ void ccMenuCtrl::Disp()
                     flash = panelFlashTbl[flash];
                 }
 
-                FacePanelDisp(i * 170, bure + 352, panelAlpha, i, CharacterIDOf(cmnd), cmnd->GetHP(), cmnd->GetMaxHP(), SPOf(cmnd), MaxSPOf(cmnd), fcol, flash);
+                FacePanelDisp(i * 170, bure + 352, panelAlpha, i, CharacterIDOf(cmnd), cmnd->GetHP(), cmnd->GetMaxHP(), cmnd->GetSP(), MaxSPOf(cmnd), fcol, flash);
                 ConditionIconDisp(cmnd, i * 170 + 12, bure + 320, panelAlpha);
             }
         }
@@ -6662,7 +6642,7 @@ void ccMenuCtrl::ItemMenuDisp()
         int i;
 
         in = 0;
-        il = ItemListOf(saveData, cmnd->base->id);
+        il = saveData->GetItemList(cmnd->base->id);
         for (i = 0; i < 40; il++, i++) {
             if (il->category >= 0 && il->id >= 0 && il->num > 0) {
                 in++;
@@ -9392,7 +9372,7 @@ void ccMenuCtrl::StatusMenuDisp()
     itemIcon->SetAlpha(alpha);
     x = 39;
     y = 0;
-    FacePanelDisp(x, y, alpha, cnum, CharacterIDOf(cmnd), cmnd->GetHP(), MaxHPOf(cmnd), SPOf(cmnd), MaxSPOf(cmnd), 0x80808080, 0);
+    FacePanelDisp(x, y, alpha, cnum, CharacterIDOf(cmnd), cmnd->GetHP(), MaxHPOf(cmnd), cmnd->GetSP(), MaxSPOf(cmnd), 0x80808080, 0);
     n1 = 40;
     font->SetType(1);
     font->SetColor(7);
@@ -10095,7 +10075,7 @@ void ccMenuCtrl::EquipmentMenuDisp()
     int my;
 
     ml = &menuList[menu];
-    il = ItemListOf(saveData, equipSpcNum);
+    il = saveData->GetItemList(equipSpcNum);
     elv = 0;
     ln = ccSpcManager.CheckSpc(equipSpcNum);
     spc = RegistryCharacter(&ccSpcManager.registry[ln]);
@@ -10252,7 +10232,7 @@ void ccMenuCtrl::EquipmentMenuDisp()
     SkillDisp(220.0f, 30.0f, (short*)sklist);
     x = 220;
     y = 196;
-    BeffDisp(x, y, ConditionOf(spc), &con);
+    BeffDisp(x, y, spc->GetCondition(), &con);
     ParameterDisp(40.0f, 270.0f, &real.battleAbility, &b->real.battleAbility, &real.attribute, &b->real.attribute, &real.tolerance, &b->real.tolerance);
     if (ml->index == 2) {
         if (ml->sx > 0 && ml->sy < 8) {
@@ -14420,7 +14400,7 @@ void ccMenuCtrl::FountainMenu2()
     ccMsgData m;
 
     ml = &menuList[menu];
-    il = ItemListOf(saveData, 0);
+    il = saveData->GetItemList(0);
     ml->my = 0;
     for (i = 0; i < 40; il++, i++) {
         ilist[i] = 0;
@@ -16097,7 +16077,7 @@ void ccMenuCtrl::TradeMenu()
     isn = 0;
     tsn = 0;
     tf = 0;
-    isil = ItemListOf(saveData, 0);
+    isil = saveData->GetItemList(0);
     il = isil;
     for (i = 0; i < 40; il++, i++) {
         is[i] = -1;
@@ -16113,7 +16093,7 @@ void ccMenuCtrl::TradeMenu()
     else {
         base = BaseOf(cmndTargetPrev);
         if (base->type & 4) {
-            tsil = SpcTradeRow(saveData, base->id - 1);
+            tsil = saveData->GetSpcTradeList(base->id - 1);
         }
         else if (base->type & 0x02000018) {
             if (base->id >= 66 && base->id < 80) {
@@ -16375,7 +16355,7 @@ void ccMenuCtrl::TradeSubMenu()
 
         base = BaseOf(cmndTargetPrev);
         if (base->type & 4) {
-            tsil = SpcTradeRow(saveData, base->id - 1);
+            tsil = saveData->GetSpcTradeList(base->id - 1);
         }
         else if (base->type & 0x02000018) {
             if (base->id >= 66 && base->id < 80) {
@@ -18612,7 +18592,7 @@ void ccMenuCtrl::BuyMenuDisp()
         int i;
 
         in = 0;
-        il1 = ItemListOf(saveData, 0);
+        il1 = saveData->GetItemList(0);
         for (i = 0; i < 40; il1++, i++) {
             if (il1->category >= 0 && il1->id >= 0 && il1->num > 0) {
                 in++;
@@ -19853,7 +19833,7 @@ void ccMenuCtrl::ItemDrawMenuDisp()
         int i;
 
         in = 0;
-        il = ItemListOf(saveData, 0);
+        il = saveData->GetItemList(0);
         for (i = 0; i < 40; il++, i++) {
             if (il->category >= 0 && il->id >= 0 && il->num > 0) {
                 in = in + 1;

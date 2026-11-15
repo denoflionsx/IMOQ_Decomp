@@ -59,11 +59,6 @@ public:
     /* 0x08 */ int prevRoom;
 }; /* size 0xC */
 
-static inline int DungeonOf(ccGame* g)
-{
-    return g->dungeon;
-}
-
 static inline void SetCoordMatrix(ccCoord* c, float (*m)[4])
 {
     sceVu0CopyMatrix(c->matrix, m);
@@ -7663,7 +7658,7 @@ void DUNGEON::SetMagicCircle()
         param.floor = gimPos[i].floor;
         param.block = gimPos[i].room;
         param.entRoot = -1;
-        param.areaNum = DungeonOf(game);
+        param.areaNum = game->GetDungeon();
         g_entCtrl->entryObject(&param);
     }
 
@@ -7683,7 +7678,7 @@ void DUNGEON::SetMagicCircle()
                 param.floor = edit->gimname[i].floor;
                 param.block = edit->gimname[i].index;
                 param.entRoot = -1;
-                param.areaNum = DungeonOf(game);
+                param.areaNum = game->GetDungeon();
                 param.param[0] = gimIdx;
                 gimIdx++;
                 g_entCtrl->entryObject(&param);
@@ -7706,7 +7701,7 @@ void DUNGEON::SetMagicCircle()
             param.floor = gimPos[i].floor;
             param.block = gimPos[i].room;
             param.entRoot = -1;
-            param.areaNum = DungeonOf(game);
+            param.areaNum = game->GetDungeon();
             param.land = 0;
             g_entCtrl->entryObject(&param);
         }
@@ -7725,7 +7720,7 @@ void DUNGEON::SetMagicCircle()
             param.floor = gimPos[i].floor;
             param.block = gimPos[i].room;
             param.entRoot = -1;
-            param.areaNum = DungeonOf(game);
+            param.areaNum = game->GetDungeon();
             param.land = 0;
             g_entCtrl->entryObject(&param);
         }
@@ -7744,7 +7739,7 @@ void DUNGEON::SetMagicCircle()
             param.floor = gimPos[i].floor;
             param.block = gimPos[i].room;
             param.entRoot = -1;
-            param.areaNum = DungeonOf(game);
+            param.areaNum = game->GetDungeon();
             param.land = 0;
             g_entCtrl->entryObject(&param);
         }
@@ -7763,7 +7758,7 @@ void DUNGEON::SetMagicCircle()
             param.floor = gimPos[i].floor;
             param.block = gimPos[i].room;
             param.entRoot = -1;
-            param.areaNum = DungeonOf(game);
+            param.areaNum = game->GetDungeon();
             param.land = 0;
             g_entCtrl->entryObject(&param);
         }
@@ -7899,11 +7894,6 @@ void DUNGEON::EntryBreakObject()
     EntryBreakObjectMain("OBJ_0pr5*", objType[1]);
     EntryBreakObjectMain("OBJ_0pr6*", objType[2]);
     EntryBreakObjectMain("OBJ_0pr7*", objType[3]);
-}
-
-static inline int ServerOf(ccGame* g)
-{
-    return g->server;
 }
 
 void DUNGEON::MakeFloor()
@@ -8163,7 +8153,7 @@ generated:
         }
 
         if (foot[i]->size == 2) {
-            if (volumeNum == 1 && (ServerOf(game) == 0 || ServerOf(game) == 1)) {
+            if (volumeNum == 1 && (game->GetServer() == 0 || game->GetServer() == 1)) {
                 switch (type) {
                 case 0:
                     MakeRoom(i, foot[i], lroom_infoA, 23);

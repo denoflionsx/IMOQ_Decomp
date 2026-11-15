@@ -389,11 +389,6 @@ static inline int IsNpcEntered(ccEntryCtrl* ctrl, int id)
     return 0;
 }
 
-static inline ccItemList* SpcTradeList(ccSaveData* s, int n)
-{
-    return s->spcTradeList[n];
-}
-
 static inline ccItemList* NpcTradeList(ccSaveData* s, int n)
 {
     return s->npcTradeList[n];
@@ -437,7 +432,7 @@ static void SetCharInfo(CHARINFO* charinfo)
             strcpy(charinfo->name, hiddenName);
         }
 
-        list = SpcTradeList(saveData, i - 1);
+        list = saveData->GetSpcTradeList(i - 1);
         iln = 0;
         for (j = 0; j < 16; j++) {
             ClearItem(&charinfo->item[j]);

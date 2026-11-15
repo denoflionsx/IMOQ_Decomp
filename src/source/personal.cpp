@@ -209,16 +209,6 @@ static inline char* CharName(ccChar* p)
     return p->base->name;
 }
 
-static inline ccChar* TargetOf(ccChar* p)
-{
-    return p->targetChar;
-}
-
-static inline ccCondition* ConditionOf(ccChar* p)
-{
-    return &p->condition;
-}
-
 static inline int LevelOf(ccChar* p)
 {
     return p->base->level;
@@ -457,7 +447,7 @@ int ccAI::ActInField()
     float dt;
 
     bp = (ccSpcChar*)bodyPtr;
-    cp = ConditionOf(bp);
+    cp = bp->GetCondition();
     sceVu0CopyVector(mp, bp->pos);
     ChatCommandExecute();
     if (cp->sleep || cp->hold || cp->paralysis) {
@@ -657,7 +647,7 @@ int ccAI::ActInField()
                     }
                 }
                 else if (strategy == 1) {
-                    tt = TargetOf(getPartyMenberChar(0));
+                    tt = (getPartyMenberChar(0))->GetTargetChar();
                     if (ccCheckTarget(tt) && (tt->base->type & 0xE0) && tt->condition.dead < 2 && targetPtr != tt && bp->CheckAction(0)) {
                         bp->targetChar = 0;
                         targetPtr = 0;
@@ -1051,7 +1041,7 @@ int ccAI::ActInDungeon()
                     }
                 }
                 else if (strategy == 1) {
-                    tt = TargetOf(getPartyMenberChar(0));
+                    tt = (getPartyMenberChar(0))->GetTargetChar();
                     if (ccCheckTarget(tt) && (tt->base->type & 0xE0) && tt->condition.dead < 2 && targetPtr != tt && bp->CheckAction(0)) {
                         bp->targetChar = 0;
                         targetPtr = 0;
@@ -6289,7 +6279,7 @@ int ccAI::ChatCommandExecute()
         break;
     case 2:
     case 8:
-        tp = TargetOf(getPartyMenberChar(0));
+        tp = (getPartyMenberChar(0))->GetTargetChar();
         if (ccCheckTarget(tp) && (TypeOf(tp) & 0xE0) && tp->condition.dead <= 1 && targetPtr != tp) {
             if (bp->skillID == 1) {
                 StopNormalAttack();
@@ -7489,7 +7479,7 @@ int ccAI::Reconnoiter()
             }
             else {
                 if (strategy == 1) {
-                    tt = TargetOf(getPartyMenberChar(0));
+                    tt = (getPartyMenberChar(0))->GetTargetChar();
                     if (!ccCheckTarget(tt) || (tt->base->type & 0x0700000F) || (tt->condition.dead != 0 && tt->condition.dead != 1)) {
                         tt = SearchTarget(0xE0, 0);
                     }

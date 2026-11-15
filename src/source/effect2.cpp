@@ -51,11 +51,6 @@ inline void SetSpeedRamp(ccAnimateObject* object, float* start, float* end, floa
     object->m_accelFlag = 1;
 }
 
-inline ccChar* SkillCreator(ccSkill* skill)
-{
-    return skill->creator;
-}
-
 inline ccChar* SkillTarget(ccSkill* skill)
 {
     return skill->target;
@@ -5968,7 +5963,7 @@ void ccTornadeElement::_Level4()
 
     if (ccSkillEntryCheck(m_skillPtr)) {
         target = SkillTarget(m_skillPtr);
-        creator = SkillCreator(m_skillPtr);
+        creator = m_skillPtr->GetCreator();
     }
 
     sceVu0CopyVector(tPos, m_tPos);

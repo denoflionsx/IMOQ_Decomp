@@ -745,11 +745,6 @@ static inline int GameStatus(ccGame* g)
     return g->status;
 }
 
-static inline int EventPhaseOf(ccEvent* event)
-{
-    return event->enablePhase;
-}
-
 static inline void SetEventStatus(ccSaveData* data, int index, int num)
 {
     data->eventStatus[index] = num;
@@ -870,11 +865,6 @@ static inline int CheckPartyMemberFlag(ccSaveData* data, int member)
     return data->partyMemberFlag & (1 << member);
 }
 
-static inline ccItemList* ItemListOf(ccSaveData* data, int id)
-{
-    return data->itemList[id];
-}
-
 static inline char* ImportantItemListOf(ccSaveData* data)
 {
     return data->impItemList;
@@ -883,11 +873,6 @@ static inline char* ImportantItemListOf(ccSaveData* data)
 inline ulong CheckEventFlag(ccSaveData* data, int grp, int num)
 {
     return data->eventFlag[grp] & ((slong)1 << num);
-}
-
-static inline int GetParam(ccTscb* t, int i)
-{
-    return t->param[i];
 }
 
 static inline int BossEntry(ccEvent* e)
@@ -1389,7 +1374,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvPhase) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                i = EventPhaseOf(eventMng);
+                i = eventMng->GetEnablePhase();
                 switch (eos->comp) {
                 case 0:
                     if (i == eos->phase) {
@@ -1856,7 +1841,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                     break;
                 case 7:
                     if (bossEntry == eos->code) {
-                        if (bossTscb && GetParam(bossTscb, 0) == 0) {
+                        if (bossTscb && bossTscb->GetParamValue(0) == 0) {
                             onum1++;
                         }
                     }
@@ -1906,7 +1891,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                     break;
                 case 7:
                     if (bossEntry == eos->code) {
-                        if (bossTscb && GetParam(bossTscb, 0) != 0) {
+                        if (bossTscb && bossTscb->GetParamValue(0) != 0) {
                             onum1++;
                         }
                     }
@@ -1990,7 +1975,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 ccItemList* il;
                 int ret = 0;
                 if (static_cast<int>(eos->num) == 0 && (eos->comp == 2 || eos->comp == 0)) {
-                    il = ItemListOf(saveData, eos->code);
+                    il = saveData->GetItemList(eos->code);
                     for (i = 0; i < 40; il++, i++) {
                         if (il->category == eos->category && il->id == eos->id) {
                             ret++;
@@ -2011,7 +1996,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                     }
                 }
                 else {
-                    il = ItemListOf(saveData, eos->code);
+                    il = saveData->GetItemList(eos->code);
                     for (i = 0; i < 40; il++, i++) {
                         if (il->category == eos->category && il->id == eos->id) {
                             switch (eos->comp) {
