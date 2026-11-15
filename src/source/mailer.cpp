@@ -720,7 +720,6 @@ void MailList_control::PreviewMail(ccMailData* mail)
     ccMailData* damymail;
     int check;
 
-    breakRemit = 0; // FAKEMATCH
     damymail = 0; // FAKEMATCH
     switch (preMode) {
     case 5:
@@ -728,7 +727,8 @@ void MailList_control::PreviewMail(ccMailData* mail)
         preMode = 6;
     case 6:
         MoveLine(PrePos, mail->line);
-        SetLength(PrePos, PrePos, mail);
+        breakRemit = PrePos;
+        SetLength(PrePos, breakRemit, mail);
         WriteMail(PrePos, mail);
         if ((ccSys->pad[0].push & saveData->assignPADcancel) && dtMenu->CheckMenuType() == -1) {
             preMode = 7;
@@ -845,7 +845,7 @@ void MailList_control::SubReplyMail(ccMailData* Mail)
     int breakRemit;
     int Resflg;
 
-    remitpos = point = n = breakRemit = 0; // FAKEMATCH
+    remitpos = point = n = 0; // FAKEMATCH
     Resflg = -1;
     switch (ResubMode) {
     case 8:
@@ -868,7 +868,8 @@ void MailList_control::SubReplyMail(ccMailData* Mail)
             preMode = 7;
         }
 
-        SetLength(RePos, RePos, Mail);
+        breakRemit = RePos;
+        SetLength(RePos, breakRemit, Mail);
         WriteMail(RePos, Mail);
         if (ResubMode == 8 && (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel)) && dtMenu->CheckMenuType() == -1 && Resflg != 2) {
             ccSeOn(4);
