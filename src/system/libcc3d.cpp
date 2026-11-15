@@ -3813,94 +3813,46 @@ int _ccCheckBoundingBoxEx(float vec[][4], ccView* view, float localScreen[][4], 
     scissorMin = &view->bboxClipMin;
     clipMax = &view->clipMax;
     clipMin = &view->clipMin;
-#ifdef __MWERKS__
-    asm {
-        .set noreorder
-    wait0:
-        nop
-        nop
-        nop
-        nop
-        nop
-        nop
-        bc2t wait0
-        nop
-        nop
-        ctc2.ni func, vi27
-        lqc2 vf13, 0(clipMin)
-        lqc2 vf14, 0(clipMax)
-        lqc2 vf15, 0(scissorMin)
-        lqc2 vf16, 0(scissorMax)
-        lqc2 vf1, 0x0(localScreen)
-        lqc2 vf2, 0x10(localScreen)
-        lqc2 vf3, 0x20(localScreen)
-        lqc2 vf4, 0x30(localScreen)
-        lqc2 vf18, 0x0(vec)
-        lqc2 vf19, 0x10(vec)
-        lqc2 vf20, 0x20(vec)
-        vcallmsr vi27
-        nop
-        nop
-    wait1:
-        nop
-        nop
-        nop
-        nop
-        nop
-        nop
-        bc2t wait1
-        nop
-        nop
-        vnop
-        cfc2.ni res, vi1
-    }
-#else
     __asm__ volatile(
-        ".set push\n\t"
-        ".set noreorder\n"
-        "1:\n"
-        "nop\n\t"
-        "nop\n\t"
-        "nop\n\t"
-        "nop\n\t"
-        "nop\n\t"
-        "nop\n\t"
-        "bc2t 1b\n\t"
-        "nop\n\t"
-        "nop\n\t"
-        "ctc2.ni %1, $vi27\n\t"
-        "lqc2 $vf13, 0(%2)\n\t"
-        "lqc2 $vf14, 0(%3)\n\t"
-        "lqc2 $vf15, 0(%4)\n\t"
-        "lqc2 $vf16, 0(%5)\n\t"
-        "lqc2 $vf1, 0x0(%6)\n\t"
-        "lqc2 $vf2, 0x10(%6)\n\t"
-        "lqc2 $vf3, 0x20(%6)\n\t"
-        "lqc2 $vf4, 0x30(%6)\n\t"
-        "lqc2 $vf18, 0x0(%7)\n\t"
-        "lqc2 $vf19, 0x10(%7)\n\t"
-        "lqc2 $vf20, 0x20(%7)\n\t"
-        "vcallmsr $vi27\n\t"
-        "nop\n\t"
-        "nop\n\t"
-        "2:\n"
-        "nop\n\t"
-        "nop\n\t"
-        "nop\n\t"
-        "nop\n\t"
-        "nop\n\t"
-        "nop\n\t"
-        "bc2t 2b\n\t"
-        "nop\n\t"
-        "nop\n\t"
-        "vnop\n\t"
-        "cfc2.ni %0, $vi1\n\t"
-        ".set pop"
+        ".set noreorder; \
+        wait0: nop; \
+        nop; \
+        nop; \
+        nop; \
+        nop; \
+        nop; \
+        bc2t wait0; \
+        nop; \
+        nop; \
+        ctc2.ni %1, $vi27; \
+        lqc2 $vf13, 0(%2); \
+        lqc2 $vf14, 0(%3); \
+        lqc2 $vf15, 0(%4); \
+        lqc2 $vf16, 0(%5); \
+        lqc2 $vf1, 0x0(%6); \
+        lqc2 $vf2, 0x10(%6); \
+        lqc2 $vf3, 0x20(%6); \
+        lqc2 $vf4, 0x30(%6); \
+        lqc2 $vf18, 0x0(%7); \
+        lqc2 $vf19, 0x10(%7); \
+        lqc2 $vf20, 0x20(%7); \
+        vcallmsr $vi27; \
+        nop; \
+        nop; \
+        wait1: nop; \
+        nop; \
+        nop; \
+        nop; \
+        nop; \
+        nop; \
+        bc2t wait1; \
+        nop; \
+        nop; \
+        vnop; \
+        cfc2.ni %0, $vi1"
         : "=r"(res)
         : "r"(func), "r"(clipMin), "r"(clipMax), "r"(scissorMin), "r"(scissorMax), "r"(localScreen), "r"(vec)
-        : "memory"
     );
-#endif
     return res;
 }
 
