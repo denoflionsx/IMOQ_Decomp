@@ -3177,12 +3177,9 @@ void ccBossEffCinemaFade::Draw()
         n = m_name;
         n->transp = m_texTransparency;
         n->SetTexPos(0, m_cinemaName->nameIndex * 20, 1);
-        n->sx = 256.0f;
-        n->sy = 20.0f;
-        n->su = 256;
-        n->sv = 20;
-        n->dx = 128.0f;
-        n->dy = 10.0f;
+        n->SetDrawSize(256.0f, 20.0f);
+        n->SetTexelSize(256, 20);
+        n->SetPos(128.0f, 10.0f);
         n->MakePacket(0, 1);
         n->SendPacket();
     }

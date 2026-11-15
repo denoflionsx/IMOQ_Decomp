@@ -642,10 +642,8 @@ void ccThStaffRollCtrl::_Fix()
         maskBG = m_maskBG;
         maskBG->transp = m_bgTransparency;
         maskBG->SetTexPos(0, 0, 1);
-        maskBG->sx = 512.0f;
-        maskBG->sy = 384.0f;
-        maskBG->su = 512;
-        maskBG->sv = 512;
+        maskBG->SetDrawSize(512.0f, 384.0f);
+        maskBG->SetTexelSize(512, 512);
         maskBG->SetPos(-256.0f, -192.0f);
         maskBG->MakePacket(0, 1);
         maskBG->SendPacket();
@@ -731,10 +729,8 @@ void ccThStaffRollCtrl::_End()
     maskBG = m_maskBG;
     maskBG->transp = m_bgTransparency;
     maskBG->SetTexPos(0, 0, 1);
-    maskBG->sx = 512.0f;
-    maskBG->sy = 384.0f;
-    maskBG->su = 512;
-    maskBG->sv = 512;
+    maskBG->SetDrawSize(512.0f, 384.0f);
+    maskBG->SetTexelSize(512, 512);
     maskBG->SetPos(-256.0f, -192.0f);
     maskBG->MakePacket(0, 1);
     maskBG->SendPacket();
@@ -773,20 +769,14 @@ void ccThStaffRollCtrl::_BGOnly()
     maskBG->transp = m_bgTransparency;
     maskBG->SetTexPos(0, 0, 1);
     if (m_pageIndex == PageNum() - 1) {
-        maskBG->su = 512;
-        maskBG->sv = 20;
-        maskBG->dx = -256.0f;
-        maskBG->dy = -7.0f;
-        maskBG->sx = 512.0f;
-        maskBG->sy = 20.0f;
+        maskBG->SetTexelSize(512, 20);
+        maskBG->SetPos(-256.0f, -7.0f);
+        maskBG->SetDrawSize(512.0f, 20.0f);
     }
     else {
-        maskBG->su = 512;
-        maskBG->sv = 512;
-        maskBG->dx = -256.0f;
-        maskBG->dy = -192.0f;
-        maskBG->sx = 512.0f;
-        maskBG->sy = 384.0f;
+        maskBG->SetTexelSize(512, 512);
+        maskBG->SetPos(-256.0f, -192.0f);
+        maskBG->SetDrawSize(512.0f, 384.0f);
     }
 
     maskBG->MakePacket(0, 1);
