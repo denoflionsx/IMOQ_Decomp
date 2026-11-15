@@ -117,8 +117,9 @@ void ccGimRadiator::ctrl()
         param[1] += 0.0314159282f;
         ccPiLimit(&param[0]);
         ccPiLimit(&param[1]);
-        col0 = ccFractionalHsv(0x4080FFFF, 0.5f, 1.0f);
-        col1 = ccFractionalHsv(0x4080FFFF, 0.0f, 0.0f);
+        hsv = 0x4080FFFF;
+        col0 = ccFractionalHsv(hsv, 0.5f, 1.0f);
+        col1 = ccFractionalHsv(hsv, 0.0f, 0.0f);
         setColorRadiate(col0, col1);
         break;
     case 2:
