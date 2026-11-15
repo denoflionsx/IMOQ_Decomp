@@ -1669,7 +1669,10 @@ with the same code. Retail used the statement, written as `ccMorpher::Modify` wr
 `ccCoord::_SetLWMatrix`, which passes `this` as an operand its template never names.
 `(int)` casts on a parameter at every compare stand for a signed local copy of it:
 `ccModelDmaTag_Set*` count `num = vertexNum` down and clamp each block into `n`, so `num`
-merges with the parameter (`r2`) and the forwarded clamp leaves no record.
+merges with the parameter (`r2`) and the forwarded clamp leaves no record. A merged record
+also comes from a test that reads the source rather than the copy: `if (eff && ...)` after
+`ep = (ccEffect*)eff`, `if (i % 8 == 0)` ahead of `n1 = i % 8`, `CheckUsableItem(m = ...)`,
+`&param` where the code has an alias `setP = this`.
 
 Type records compare local classes by member name too (`ccSetColor`'s scratch `S` holds
 `ivec` and `fvec`). MSL saw newlib 1.8's `_reent`, with a 32-bit `_rand_next` first and
