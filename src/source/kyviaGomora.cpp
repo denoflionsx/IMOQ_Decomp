@@ -1028,9 +1028,9 @@ void kyviaGomora::TimeAuraCount()
 // Attribute: 0 ripple skill, 1/2 random item skill, 3 charge
 void kyviaGomora::CheckCountAtkTime()
 {
-    int num;
-    ccChar* pc;
     int id;
+    ccChar* pc;
+    int num;
 
     sceVu0CopyVector(AuraPos, pos);
     AuraPos[2] += 230.0f;
@@ -1049,7 +1049,7 @@ void kyviaGomora::CheckCountAtkTime()
             }
 
             num = 0;
-            for (pc = cmndPcRoot; pc; pc = pc->cmndLink) {
+            for (pc = cmndPcRoot; pc; pc = pc->GetCmndLink()) {
                 num++;
             }
 
