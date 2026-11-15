@@ -2299,12 +2299,7 @@ found:
     }
 
     tex = (ccTexChunk*)ccs->GetChunkAdrsF(fieldminimap[fieldType], 0);
-    if (tex->bltData) {
-        texp = (unsigned char*)tex->bltData->dataAdrs;
-    }
-    else {
-        texp = 0;
-    }
+    texp = tex->bltData ? (unsigned char*)tex->bltData->dataAdrs : 0;
 
     for (j = 0; j < 80; j++) {
         k = 79;
