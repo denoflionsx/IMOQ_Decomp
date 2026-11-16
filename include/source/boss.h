@@ -152,7 +152,7 @@ public:
 }; /* size 0x50 */
 typedef char check_size_ENTRYAFTERIMAGE_T[sizeof(ENTRYAFTERIMAGE_T) == 0x50 ? 1 : -1];
 
-// The name is ours; retail's records give both callback members one type
+// The typedef name is ours
 typedef void (*ccPreDrawCB)(ccAnm*);
 
 class ccBossAfterImageEx : public ccCoord {
