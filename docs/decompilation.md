@@ -1523,8 +1523,19 @@ other unit that builds a `ccLayer` emits (their records then list `delGrpNum` an
 `delGrpTbl`). Its header inlines have no debug units either, so it had a precompiled
 header of its own: `include/prefix_libcc3d.pch` is the shared one under `LIBCC3D_IMPL`.
 
+Array type entries record how an array was spelled. A typedef's array is one entry wherever
+the typedef is used, every array declarator outside the prefix makes an entry of its own,
+and equal declarators inside the prefix share one. Retail's units put most vectors,
+matrices and chunk names on the entries of `sceVu0FVECTOR`, `sceVu0FMATRIX`,
+`sceVu0IVECTOR` and `ccChunkName`, so a member, local or parameter that our record gives
+its own entry was spelled with the typedef: `float pos[4]` is `sceVu0FVECTOR pos`,
+`float (*p)[4]` is `sceVu0FVECTOR* p`, a matrix parameter `sceVu0FMATRIX m`, and
+`ccCalcTagPos` takes `sceVu0FVECTOR&`. The spellings change no code. A retail entry with a
+single user is a declarator (boss02's `sceVu0FVECTOR Vec[4]`, libhit's `float
+FloatZeroVector[4]`).
+
 The prefix also decides the order of a unit's unnamed type entries (array types and the
-like), which is all that separates 45 file-level units from retail's. The entries come
+like), which is all that separates 116 file-level units from retail's. The entries come
 out in a fixed cyclic order, and the starting point moves with the compiler's memory state
 before the unit: padding the prefix with dummy unnamed types rotates it, and 125 of them
 make `evWav1.cpp`'s whole file-level unit identical. No single amount fixes more than three
