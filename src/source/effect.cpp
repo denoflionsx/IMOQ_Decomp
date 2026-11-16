@@ -4671,14 +4671,13 @@ int effCrushCorpse(float* p, int c)
 
 ccEffect* effOpenTrapBox(float* p, int bc, int sc)
 {
+    ccEffect* eff;
     float pp[4];
     float tt[4];
     int n = 15;
     int m;
     float r = 50.0f;
     float v = 18.0f;
-    ccEffect* eff;
-    ccParticleGenerator* gp;
 
     eff = effc->NewEffect(-5, 0);
     if (eff) {
@@ -4700,12 +4699,7 @@ ccEffect* effOpenTrapBox(float* p, int bc, int sc)
             effWoodFragment(p, tt, v, r, n, bc);
         }
 
-        gp = new ccParticleGenerator(&particleGeneratorTbl[sc + 110], 0, 0, 0, 0);
-        if (gp) {
-            sceVu0CopyVector(gp->pos, p);
-            startParticleGenerator(gp);
-        }
-
+        StartTableGenerator(sc + 110, p);
         ccSeOn3D(0x27, p);
     }
 
