@@ -9258,6 +9258,11 @@ void DUNGEON::SetObject(int lvl, int idx)
     }
 }
 
+static inline unsigned char CheckActiveDoor(int lvl, int idx)
+{
+    return ccCheckActiveObject(lvl, idx);
+}
+
 void DUNGEON::SetDoor(int lvl, int idx)
 {
     int i;
@@ -9342,7 +9347,7 @@ void DUNGEON::SetDoor(int lvl, int idx)
         sceVu0TransMatrix(m, m, p);
         sceVu0CopyMatrix(door[i]->matrix, m);
         door[i]->matCalcSW = 1;
-        flag = ccCheckActiveObject(lvl, idx);
+        flag = CheckActiveDoor(lvl, idx);
         if (flag == 1) {
             doorFlag = 1;
             for (j = 0; j < door[i]->anmChunk->frameMax; j++) {
@@ -9412,8 +9417,20 @@ void DUNGEON::SetDoor(int lvl, int idx)
             }
 
             minA = 0;
-            minA = (gDist[minA] < gDist[1]) ? minA : 1;
-            minB = (gDist[2] < gDist[3]) ? 2 : 3;
+            if (gDist[0] < gDist[1]) {
+                minA = 0;
+            }
+            else {
+                minA = 1;
+            }
+
+            if (gDist[2] < gDist[3]) {
+                minB = 2;
+            }
+            else {
+                minB = 3;
+            }
+
             coord = (ccCoord*)result.tbl[(gDist[minA] < gDist[minB]) ? minA : minB].adrs;
             p[0] = pos[lvl][idx][0];
             p[1] = pos[lvl][idx][1];
