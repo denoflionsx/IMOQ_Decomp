@@ -1,6 +1,6 @@
 #line 2 "include/source/strtbl_files.inc"
 // Cutscene streams: offset in STRCMN.BIN (type 0) or STR<type>.BIN, then
-// each gzip member's offset and sizes; other volumes' tables point past it
+// each gzip member's offset and sizes; other volumes point past it
 
 STREAMDATA strTitle1_1Tbl[3] = {
     { "title1", 0x0, 0, 1, 1, 0 },

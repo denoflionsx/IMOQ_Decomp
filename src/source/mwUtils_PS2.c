@@ -56,7 +56,7 @@ typedef struct {
     /* 0x20 */ unsigned char name[32];
 } mwOverlayHeader; /* size 0x40 */
 
-// Clears the BSS after the loaded image and runs the overlay's static constructors
+// Clears the BSS after the image and runs the overlay's constructors
 static void mwStartOverlay(void** ppAddress, int size)
 {
     mwOverlayHeader* hdr;

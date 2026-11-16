@@ -18,7 +18,7 @@ public:
     {
     }
 
-    // FAKEMATCH: the link dropped these; bodies unknown
+    // FAKEMATCH: bodies unknown
     virtual ~basic_streambuf()
     {
     }

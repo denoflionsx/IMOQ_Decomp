@@ -1,5 +1,5 @@
 #line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\vector"
-// The MSL library build's vector; pointer and four-byte elements share __vector_pod<unsigned int>
+// Partial MSL vector; pointer and 4-byte elements share one __vector_pod
 #ifndef MSL_LIB_VECTOR
 #define MSL_LIB_VECTOR
 

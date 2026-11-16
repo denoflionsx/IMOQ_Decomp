@@ -1,4 +1,4 @@
-// Retail links insert and logic_error's members; the rest is rebuilt from its debug records
+// Retail links only insert and logic_error; the rest is from its records
 #include "msl/iostream"
 #include "msl/fstream"
 
@@ -111,7 +111,7 @@ __locale_imp::__locale_imp()
 }
 
 #ifndef __MWERKS__
-// Defined by MSL units the retail link dropped; only the modern link needs them
+// MSL's other units define these; only the modern link needs them
 locale::locale()
     : imp_(0)
 {

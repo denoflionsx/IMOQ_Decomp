@@ -79,7 +79,7 @@ public:
     {
     }
 
-    // FAKEMATCH: the link dropped these; bodies unknown
+    // FAKEMATCH: bodies unknown
     virtual ~codecvt()
     {
     }
@@ -147,7 +147,7 @@ public:
     {
     }
 
-    // FAKEMATCH: the link dropped these; bodies unknown
+    // FAKEMATCH: bodies unknown
     virtual ~ctype()
     {
     }
