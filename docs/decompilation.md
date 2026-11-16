@@ -2690,14 +2690,26 @@ The unit owns its data. Like the runtime it compiles with type information and d
 code generation (`-RTTI on`, `-inline deferred`). Retail's rodata opens with
 `std::exception`'s type record (`@2915`), ahead of insertion's two literals (`@5005`,
 `@5006`); the records of `length_error` and `logic_error` follow them (`@5606` to
-`@5609`). A deferred unit creates the record of a class with a key function before it
-generates any code, and the records of the other classes after all of it. So a class of
-this unit that derives from `exception` has an out-of-line virtual: `ios_base::failure`,
-which retail's DWARF records with its `_MSLstring what_`. Its `what()` is defined here.
-Nothing in the link uses the class, so the function, its vtable and its record are
-discarded, as retail's link dropped them, and `exception`'s record stays where the
-class's base list asked for it. Compiled exception tables are discarded: retail's
-exception table and index are empty.
+`@5609`). `ios_base::clear` throws `failure` and so creates `exception`'s record before
+`__locale_imp`'s `push_back` instantiates insertion. A `failure::what()` defined out of
+line would emit `failure`'s vtable at parse time, ahead of every function's references.
+Compiled exception tables are discarded: retail's exception table and index are empty.
+
+The rest of the unit is MSL's iostream, rebuilt from the records: the streams, file
+buffers, classic facets and the `__nInit`/`__wInit` counters, in headers named after
+MSL's at the library install's path. Retail's link kept none of it. The eight streams are
+defined under `suppress_init_code`, which every MWCC build supports. `__sinit` stays the
+facet id's guard. The record meets the definitions where they stand, then each function
+from the end of its code back. `basic_filebuf`'s constructor is out of line: inlined, it
+meets `filebuf`'s vtable before `stdin`. `basic_istream` declares `gcount_` before its
+virtuals, which puts the vptr after it and `basic_ios` at 0x18. The first twenty entries
+follow retail's order. The constructors with a virtual base meet their vtables only after
+every other function, so the stream vtables come after the locale group, not before
+`clear`. Nine type entries are still missing: `sentry`, `CharArray`, `pair`, the two
+`range_map` entries, `ctype<char>`, three `ios_base` enums and some `char[4]`/`char[12]`
+locals. They need MSL functions the unit compiled whose bodies are unknown. The
+`streambuf`, `codecvt` and `ctype` virtuals are labelled stand-ins. The modern build
+defines `locale`'s members and the facet ids that MSL's other units hold.
 
 The static initializer comes from the explicit `ctype<wchar_t>` instantiation, whose
 facet id has an empty inline constructor, so `__sinit_iostream.cpp` only sets the
