@@ -1059,7 +1059,7 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
 
         tt = pc;
         pcnum = 0;
-        for (; tt; tt = tt->cmndLink) {
+        for (; tt; tt = tt->GetCmndLink()) {
             pcnum++;
         }
     }
@@ -1085,7 +1085,7 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
 
         dist0 = 1.17549435e-38f;
         ret = 0;
-        for (; pc; pc = pc->cmndLink) {
+        for (; pc; pc = pc->GetCmndLink()) {
             ccCondition* cd = &pc->condition;
 
             if (!cd->dead) {
@@ -1110,7 +1110,6 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
         ccBattleAbility* tba;
         ccCondition* cd;
         int i;
-        ccChar* ret;
 
         minV = 0x7FFF;
         maxV = -0x8000;
@@ -1118,7 +1117,7 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
         minChar = 0;
         for (i = 0; i < pcnum; i++) {
             if (pc->GetHP() <= 0) {
-                pc = pc->cmndLink;
+                pc = pc->GetCmndLink();
                 continue;
             }
 
@@ -1270,8 +1269,10 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
             }
             }
 
-            pc = pc->cmndLink;
+            pc = pc->GetCmndLink();
         }
+
+        ccChar* ret;
 
         ret = 0;
         if (minChar) {
