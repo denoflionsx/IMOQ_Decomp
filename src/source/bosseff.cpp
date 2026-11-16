@@ -659,6 +659,7 @@ ccEffSamonRing::ccEffSamonRing(float* VP, float* VR, float* VS, int Mode)
     ccClutChunk* tempChunk;
     ccClutChunk* old;
 
+    ClutFlg = 0; // FAKEMATCH
     EnyFlg = 0;
     Flg = 0;
     Transparency = 1.0f;
@@ -669,8 +670,8 @@ ccEffSamonRing::ccEffSamonRing(float* VP, float* VR, float* VS, int Mode)
     EffCmp = new ccClump(Effccsc, CMPSTR);
     if (CLUTSTR) {
         EffCmp->Duplicate(0x2000);
-        tempChunk = static_cast<ccClutChunk*>(Effccsc->GetChunkAdrsF(CLUTSTR, 0));
-        old = static_cast<ccClutChunk*>(Effccsc->GetChunkAdrsF(CLUT, 0));
+        tempChunk = (ccClutChunk*)GetChunk(Effccsc, CLUTSTR);
+        old = (ccClutChunk*)GetChunk(Effccsc, CLUT);
         EffCmp->ChangeClut(tempChunk, old);
     }
 
