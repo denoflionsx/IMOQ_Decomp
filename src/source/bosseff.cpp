@@ -5095,9 +5095,8 @@ void ccBossEffStarDustFlash::_Generate()
     int n;
     STAR_T* tbl;
     ccEff* eff;
+    float v;
     float s;
-    sceVu0FVECTOR p0;
-    sceVu0FVECTOR p1;
 
     allEnd = 1;
     allUp = 1;
@@ -5110,7 +5109,8 @@ void ccBossEffStarDustFlash::_Generate()
 
     if (m_energyUp >= m_tblNum / 3) {
         if (m_actCount++ < 60) {
-            m_cp[2] += (3000.0f - m_cp[2]) / 60.0f;
+            v = (3000.0f - m_cp[2]) / 60.0f;
+            m_cp[2] += v;
         }
     }
 
@@ -5137,8 +5137,13 @@ void ccBossEffStarDustFlash::_Generate()
             break;
         case 2:
             break;
-        case 3:
-            tbl->p[2] += (3000.0f - (tbl->p[2] - tbl->bp[2])) / 60.0f;
+        case 3: {
+            float v;
+            sceVu0FVECTOR p0;
+            sceVu0FVECTOR p1;
+
+            v = (3000.0f - (tbl->p[2] - tbl->bp[2])) / 60.0f;
+            tbl->p[2] += v;
             if (tbl->interval-- < 0) {
                 tbl->interval = (i >> 2) * 5;
                 tbl->status++;
@@ -5147,6 +5152,7 @@ void ccBossEffStarDustFlash::_Generate()
                 tbl->dist3D = ccGetDist3D(p0, p1);
             }
             break;
+        }
         case 4:
             break;
         case 5:
