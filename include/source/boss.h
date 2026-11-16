@@ -149,6 +149,9 @@ public:
 }; /* size 0x50 */
 typedef char check_size_ENTRYAFTERIMAGE_T[sizeof(ENTRYAFTERIMAGE_T) == 0x50 ? 1 : -1];
 
+// The name is ours; retail's records give both callback members one type
+typedef void (*ccPreDrawCB)(ccAnm*);
+
 class ccBossAfterImageEx : public ccCoord {
 public:
     /* 0x90 */ ccBossAfterImageManager* m_mngr;
@@ -159,7 +162,7 @@ public:
     /* 0x1E0 */ ENTRYAFTERIMAGE_T m_eai;
     /* 0x230 */ int m_bDrawing;
     /* 0x240 */ sceVu0FMATRIX dbg_mat;
-    /* 0x280 */ void (*m_preDrawCB)(ccAnm*);
+    /* 0x280 */ ccPreDrawCB m_preDrawCB;
 
     ccBossAfterImageEx();
     ~ccBossAfterImageEx();
@@ -185,7 +188,7 @@ public:
     /* 0x29028 */ int blendType;
     /* 0x29030 */ sceVu0FVECTOR m_shadowVector;
     /* 0x29040 */ float m_shadowLength;
-    /* 0x29044 */ void (*m_setPreDrawCB)(ccAnm*);
+    /* 0x29044 */ ccPreDrawCB m_setPreDrawCB;
 
     ccBossAfterImageManager();
     virtual ~ccBossAfterImageManager();
