@@ -27,6 +27,11 @@ public:
     /* 0x0C */ unsigned int gzip;
     /* 0x10 */ int ofs;
     /* 0x14 */ int size;
+
+    int GetType()
+    {
+        return type;
+    }
 }; /* size 0x18 */
 typedef char check_size_ccStreamLoadTbl[sizeof(ccStreamLoadTbl) == 0x18 ? 1 : -1];
 

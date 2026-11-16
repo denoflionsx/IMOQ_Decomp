@@ -328,11 +328,12 @@ void ccStreamLoadPlay::DecodeThread(ccTscb* tsm)
 {
     int i;
     int onmem;
-    int t;
+    ccTscb* t;
     unsigned int sceneFlag;
     char name[32];
     ccStream* ccsadrs;
 
+    t = 0; // FAKEMATCH
     tsm->mask |= 0x10;
     onmem = 0;
     sceneFlag = 0;
@@ -411,13 +412,12 @@ void ccStreamLoadPlay::DecodeThread(ccTscb* tsm)
         ccEndStreamDemoThread();
     clean:
         for (i = 0; i <= decodeNum; i++) {
-            t = ccsTbl[i].type;
-            if (!t) {
+            if (!ccsTbl[i].GetType()) {
                 delete ccsTbl[i].adrs;
                 ccsTbl[i].type = -3;
             }
-            else if (t > 0) {
-                ccsTbl[i].type = t - 1;
+            else if (ccsTbl[i].GetType() > 0) {
+                ccsTbl[i].type = ccsTbl[i].GetType() - 1;
             }
         }
 
