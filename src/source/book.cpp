@@ -4115,7 +4115,7 @@ void ccThBook(void* data)
         ccClutChunk* clut;
         ccStream* ccsc = ccStream::GetCCSAdrs("str8800e");
 
-        clut = (ccClutChunk*)ccsc->GetChunkAdrsF(clutname[tsm->param[0]], 0);
+        clut = (ccClutChunk*)GetChunk(ccsc, clutname[tsm->param[0]]);
         ccMaterial* mat = (ccMaterial*)ccsc->GetSubstAdrsF("MAT_clut", 0);
 
         mat->tex.clutChunk = clut;
