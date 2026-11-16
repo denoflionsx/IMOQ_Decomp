@@ -1521,10 +1521,11 @@ to every game unit with `-prefix`; the code of every unit is unchanged. The file
 the 24 engine headers, `anmctrl.h` last because it needs `libccs.h`'s chunk classes.
 Table units then begin at `@101`, so the distance to retail's `@662` measures what our
 headers still lack (unnamed types of the Sony headers, inline bodies, destructors
-defined in their classes). `libcc3d.cpp` stays out: retail's libcc3d saw other headers.
-Its `ccCam` has no constructors, and it emits no copy of `ccDrawPacketCtrl`'s inline
-destructor, which every other unit that builds a `ccLayer` emits (its records then list
-`delGrpNum` and `delGrpTbl`). `LIBCC3D_IMPL` gives libcc3d both.
+defined in their classes). Retail's libcc3d saw other headers: its `ccCam` has no
+constructors, and it emits no copy of `ccDrawPacketCtrl`'s inline destructor, which every
+other unit that builds a `ccLayer` emits (their records then list `delGrpNum` and
+`delGrpTbl`). Its header inlines have no debug units either, so it had a precompiled
+header of its own: `include/prefix_libcc3d.pch` is the shared one under `LIBCC3D_IMPL`.
 
 The prefix also decides the order of a unit's unnamed type entries (array types and the
 like), which is all that separates 45 file-level units from retail's. The entries come

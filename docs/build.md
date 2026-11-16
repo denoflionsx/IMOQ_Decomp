@@ -52,11 +52,11 @@ few files that differ (`MWCC_UNITS`, `GCC_UNITS`):
 
 The game's units compile against a precompiled header, as retail's did: the build
 precompiles `include/prefix.pch` to `build/prefix.mch` and passes it with `-prefix`
-(see [decompilation.md](decompilation.md#the-prefix-header)). `libcc3d` is left out for
-now, and the modern build includes the same file as text.
+(see [decompilation.md](decompilation.md#the-prefix-header)). `libcc3d` has its own,
+`include/prefix_libcc3d.pch`. The modern build includes the same files as text.
 
 Game units that optimize differently say so after their includes:
-`#pragma optimization_level 4` in `libcc3d`, `libccs`, `libccs2`, `shadow` and
+`#pragma optimization_level 4` in `libcc3d`, `libccs`, `libccs2`, `system` and
 `water`. What their headers define ahead of the pragma compiles at the project's level.
 
 Original assembly sources, `src/**/*.S`, use the `gas` segment type from

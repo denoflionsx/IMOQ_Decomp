@@ -28,23 +28,22 @@ TARGETS = {
 WIBO = 'tools/toolchain/wibo'
 PATCHER = 'tools/buildtools/elf_patcher.py'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -enum min -str readonly -Iinclude -Isrc'
-# Settings by source directory: "dir/" covers its units; a unit key overrides.
-# MWCC 3.0.1 for the game, 3.0 for the runtime and MSL; `-sym off` where retail has no debug records.
-MWCC_DEFAULT = dict(version='3.0.1', flags='-O2,p -inline auto,level=8', prefix=True)
 # Retail precompiled the engine headers: their inlines have no debug records, unit names start past them.
 PREFIX = 'include/prefix.pch'
-PREFIX_OUT = 'build/prefix.mch'
+# Settings by source directory: "dir/" covers its units; a unit key overrides.
+# MWCC 3.0.1 for the game, 3.0 for the runtime and MSL; `-sym off` where retail has no debug records.
+MWCC_DEFAULT = dict(version='3.0.1', flags='-O2,p -inline auto,level=8', prefix=PREFIX)
 # Retail's data symbols: MWCC units drop external data the link stripped.
 RETAIL_DATA = 'build/retail_data.txt'
 MWCC_UNITS = {
-    'mw/': dict(version='3.0', prefix=False, flags='-O3,p -inline on,deferred -sdatathreshold 0 -RTTI on -pragma "tailcall off" -sym off'),
+    'mw/': dict(version='3.0', prefix=None, flags='-O3,p -inline on,deferred -sdatathreshold 0 -RTTI on -pragma "tailcall off" -sym off'),
     'mw/gcc_wrapper': dict(flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
     # Metrowerks built MSL against newlib 1.8's headers.
-    'msl/': dict(version='3.0', prefix=False, flags='-O4,p -inline auto,deferred,level=8 -RTTI on -Cpp_exceptions on -wchar_t on -DNEWLIB_1_8'),
+    'msl/': dict(version='3.0', prefix=None, flags='-O4,p -inline auto,deferred,level=8 -RTTI on -Cpp_exceptions on -wchar_t on -DNEWLIB_1_8'),
     'source/dtmenu': dict(flags='-O2,p -inline auto,level=8 -sym off'),
     'source/mwUtils_PS2': dict(flags='-O2,p -inline auto,level=8 -lang c++'),
-    # LIBCC3D_IMPL gives libcc3d another ccCam than the precompiled header holds.
-    'system/libcc3d': dict(prefix=False),
+    # libcc3d's own view of the engine headers (LIBCC3D_IMPL).
+    'system/libcc3d': dict(prefix='include/prefix_libcc3d.pch'),
 }
 # EE GCC: Sony libraries use DTL-S13010; newlib and libgcc use 2.96 with the 991111 assembler.
 NEWLIB = dict(compiler='2.96', assembler='2.9-991111', flags='-O2 -G0 -g -fno-builtin')
@@ -117,6 +116,10 @@ def source_path(unit):
     parent = Path('src', unit).parent
     return next((p for p in parent.glob(Path(unit).name + '.*')
                  if p.suffix.lower() in ('.c', '.cpp', '.s')), None)
+
+
+def prefix_output(prefix):
+    return f'build/{Path(prefix).stem}.mch'
 
 
 def symbol_name_files(target):
@@ -360,8 +363,8 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
             compiler = profile.get('recomp', profile['compiler'])
             flags = mwcc['flags']
             if mwcc['prefix']:
-                flags += f' -prefix {PREFIX_OUT}'
-                dependencies.append(PREFIX_OUT)
+                flags += f' -prefix {prefix_output(mwcc["prefix"])}'
+                dependencies.append(prefix_output(mwcc['prefix']))
             variables.update(flags=flags, compiler=compiler,
                              names=' '.join('--symbol-names ' + str(path) for path in symbol_name_files(target)))
             dependencies += [compiler]
@@ -475,12 +478,12 @@ def build_modern(ninja, sources):
     for unit, src in units.items():
         obj = f'build/modern/{src}.o'
         # The prefix header, as text, for the C++ units that MWCC compiles against it.
-        prefixed = (src.suffix.lower() == '.cpp' and not unit_settings(GCC_UNITS, unit)
-                    and unit_settings(MWCC_UNITS, unit, MWCC_DEFAULT)['prefix'])
+        prefix = (src.suffix.lower() == '.cpp' and not unit_settings(GCC_UNITS, unit)
+                  and unit_settings(MWCC_UNITS, unit, MWCC_DEFAULT)['prefix'])
         # MSL throws and catches; MWCC accepts that with exceptions off, GCC needs them on.
         exceptions = ' -fexceptions' if unit.startswith('msl/') else ''
         ninja.build(obj, 'modern_cc', str(src), implicit=['include/labels.inc', 'include/gte_macros.inc'],
-                    variables={'compiler': MODERN_COMPILERS[src.suffix.lower()] + exceptions + (f' -include {PREFIX}' if prefixed else '')})
+                    variables={'compiler': MODERN_COMPILERS[src.suffix.lower()] + exceptions + (f' -include {prefix}' if prefix else '')})
         built[unit] = obj
     runtime = 'build/modern/src/modern/runtime.c.o'
     ninja.build(runtime, 'modern_cc', 'src/modern/runtime.c', variables={'compiler': MODERN_COMPILERS['.c']})
@@ -684,8 +687,10 @@ def configure(noclean, objdiff, modern):
                    description='MWCC PCH $in')
         profile = MWCC_TOOLCHAINS[MWCC_DEFAULT['version']]
         prefix_compiler = profile.get('recomp', profile['compiler'])
-        ninja.build(PREFIX_OUT, 'mwcc_pch', PREFIX, implicit=[WIBO, prefix_compiler, *sorted(map(str, Path('include').rglob('*.h')))],
-                    variables={'compiler': prefix_compiler, 'flags': MWCC_DEFAULT['flags']})
+        prefixes = {settings['prefix'] for settings in (MWCC_DEFAULT, *MWCC_UNITS.values()) if settings.get('prefix')}
+        for prefix in sorted(prefixes):
+            ninja.build(prefix_output(prefix), 'mwcc_pch', prefix, implicit=[WIBO, prefix_compiler, PREFIX, *sorted(map(str, Path('include').rglob('*.h')))],
+                        variables={'compiler': prefix_compiler, 'flags': MWCC_DEFAULT['flags']})
         gcc_command = ('$python -m tools.buildtools.ee_gcc --compiler $gcc --cpp $gcc_cpp --assembler $gcc_as '
                        '--assembler-cpu $gcc_as_cpu --source $in --output $out --raw $raw -- $flags $link_command')
         ninja.rule('ee_gcc', gcc_command, description='EE GCC $in', depfile='$out.d', deps='gcc')
