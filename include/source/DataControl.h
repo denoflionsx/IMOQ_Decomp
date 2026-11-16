@@ -51,16 +51,8 @@ public:
     /* 0x84 */ ccSaveDataInfo* m_infoState;
     /* 0x88: vtable pointer */
 
-    Data_Control()
-    {
-        m_pri = 0;
-        m_MEMORYCARD = 0;
-    }
-
-    ~Data_Control()
-    {
-    }
-
+    Data_Control();
+    ~Data_Control();
     virtual void Main();
     virtual void Init();
     virtual void Delete();

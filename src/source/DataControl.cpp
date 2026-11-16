@@ -674,6 +674,16 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
     }
 }
 
+Data_Control::Data_Control()
+{
+    m_pri = 0;
+    m_MEMORYCARD = 0;
+}
+
+Data_Control::~Data_Control()
+{
+}
+
 void Data_Control::Init()
 {
     int n;
