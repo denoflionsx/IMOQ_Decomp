@@ -73,7 +73,7 @@ int mwLoadOverlay(char* pFilePath, void* pAddress)
             memset(pAddress, 0, result);
         }
 
-        __initialize_cpp_rts((void (**)(void))hdr->_static_init, (void (**)(void))hdr->_static_init_end, 0, 0);
+        __initialize_cpp_rts((StaticInitializer*)hdr->_static_init, (StaticInitializer*)hdr->_static_init_end, 0, 0);
         result = 1;
     }
 

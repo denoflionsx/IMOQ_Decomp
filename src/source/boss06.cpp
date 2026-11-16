@@ -28,7 +28,7 @@
 #include "source/effect2.h"
 #include "source/bosseff.h"
 
-inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
+inline void SetBlurFunc(ccBossBlur* b, ccBossBlurFunc f)
 {
     b->m_func = f;
 }
@@ -52,7 +52,7 @@ public:
     /* 0x293A0 */ int m_bLaserEnd;
     /* 0x293B0 */ sceVu0FVECTOR m_transferPos;
     /* 0x293C0 */ float m_ballSpeed;
-    /* 0x293C4 */ void (*m_orgBlurParamFunc)(float*, float*, unsigned int*);
+    /* 0x293C4 */ ccBossBlurFunc m_orgBlurParamFunc;
 
     ccBoss06();
     ~ccBoss06();

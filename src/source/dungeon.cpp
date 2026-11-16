@@ -10713,7 +10713,7 @@ void DUNGEON::Draw()
     sceVu0FVECTOR p2 = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR p3 = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR n = { 0.0f, 0.0f, -1.0f, 1.0f };
-    int pos2d[4];
+    sceVu0IVECTOR pos2d;
     sceVu0FVECTOR postmp;
     int here;
     ccTexChunk* tex;

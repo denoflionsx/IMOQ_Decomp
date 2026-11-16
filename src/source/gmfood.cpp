@@ -33,7 +33,7 @@ public:
 }; /* size 0x240 */
 typedef char check_size_ccGimFood[sizeof(ccGimFood) == 0x240 ? 1 : -1];
 
-const char foodAnimTbl[16][1][30] = {
+const ccChunkName foodAnimTbl[16][1] = {
     "ANM_xgfood00a", "ANM_xgfood01a", "ANM_xgfood02a", "ANM_xgfood03a", "ANM_xgfood04a", "ANM_xgfood05a", "ANM_xgfood06a", "ANM_xgfood07a",
     "ANM_xgfood08a", "ANM_xgfood09a", "ANM_xgfood0aa", "ANM_xgfood0ba", "ANM_xgfood0ca", "ANM_xgfood0da", "ANM_xgfood0ea", "ANM_xgfood0fa",
 };

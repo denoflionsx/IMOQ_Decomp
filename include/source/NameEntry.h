@@ -2,6 +2,7 @@
 #ifndef SOURCE_NAMEENTRY_H
 #define SOURCE_NAMEENTRY_H
 
+#include "source/NameCodeTbl.h"
 #include "source/cur_xy.h"
 
 class ccLayer;
@@ -10,23 +11,26 @@ class ExtCutInData;
 class ccMenuWindow;
 class ccFacePanel;
 
+// The typedef name is ours
+typedef char NameBuf[20];
+
 class NameEntry_Control {
 public:
     /* 0x000 */ short m_NowMode;
     /* 0x002 */ short m_TmpNowMode;
     /* 0x004 */ int m_NO;
-    /* 0x008 */ char (*m_Blockbuf)[14];
-    /* 0x00C */ char (*m_Blockbuf_L)[38];
-    /* 0x010 */ char m_MyName[20];
-    /* 0x024 */ char m_SurName[20];
-    /* 0x038 */ char m_GameName[20];
-    /* 0x04C */ char m_TempName[20];
-    /* 0x060 */ char m_TrueName[20];
-    /* 0x074 */ char m_TrueSurName[20];
-    /* 0x088 */ char m_TrueGameName[20];
-    /* 0x09C */ char m_EntryName[38];
-    /* 0x0C2 */ char m_EntrySurName[38];
-    /* 0x0E8 */ char m_EntryGameName[38];
+    /* 0x008 */ NameBlock* m_Blockbuf;
+    /* 0x00C */ NameBlockL* m_Blockbuf_L;
+    /* 0x010 */ NameBuf m_MyName;
+    /* 0x024 */ NameBuf m_SurName;
+    /* 0x038 */ NameBuf m_GameName;
+    /* 0x04C */ NameBuf m_TempName;
+    /* 0x060 */ NameBuf m_TrueName;
+    /* 0x074 */ NameBuf m_TrueSurName;
+    /* 0x088 */ NameBuf m_TrueGameName;
+    /* 0x09C */ NameBlockL m_EntryName;
+    /* 0x0C2 */ NameBlockL m_EntrySurName;
+    /* 0x0E8 */ NameBlockL m_EntryGameName;
     /* 0x10E */ short m_NameNum;
     /* 0x110 */ short m_Pushflg;
     /* 0x112 */ short m_Pushcnt;
@@ -121,7 +125,7 @@ public:
     void KanjiDraw();
     void DrawCur();
     void JudgmentProcess();
-    int CheckName(char (*TmpName)[20], int NameAct);
+    int CheckName(NameBuf* TmpName, int NameAct);
     void SetBufBlock();
     void CutInBlock(char* cblk, int point);
     NameEntry_Control();

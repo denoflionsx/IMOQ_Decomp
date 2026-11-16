@@ -3,12 +3,16 @@
 #ifndef NAMECODETBL_H
 #define NAMECODETBL_H
 
-extern char HiraBlock[][14];
-extern char KanaBlock[][14];
-extern char KigouBlock[][14];
-extern char KanjiBlock[][14];
-extern char KanjiCodeBlock[][38];
-extern char KanjiList[][14];
-extern char EigoBlock[][14];
+// The typedef names are ours
+typedef char NameBlock[14];
+typedef char NameBlockL[38];
+
+extern NameBlock HiraBlock[];
+extern NameBlock KanaBlock[];
+extern NameBlock KigouBlock[];
+extern NameBlock KanjiBlock[];
+extern NameBlockL KanjiCodeBlock[];
+extern NameBlock KanjiList[];
+extern NameBlock EigoBlock[];
 
 #endif

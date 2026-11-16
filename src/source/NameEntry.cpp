@@ -437,7 +437,7 @@ int NameEntry_Control::CheckSpace()
 {
     int res;
     char cbuf[3];
-    char L_buf[38];
+    NameBlockL L_buf;
 
     ARRAY_ASSIGN(L_buf, KanjiCodeBlock[m_CurPos.Y]);
     cbuf[0] = L_buf[m_CurPos.X * 2];
@@ -885,7 +885,7 @@ void NameEntry_Control::KanjiDraw()
     int pointX;
     int pointY;
     char TempList[80];
-    char EntEndList[38];
+    NameBlockL EntEndList;
     unsigned char NameFlg;
     unsigned char MenuFlg;
     unsigned char EntEndFlg;
@@ -1354,7 +1354,7 @@ inline int NameCount(NameEntry_Control* entry, char* name)
 void NameEntry_Control::JudgmentProcess()
 {
     int ErrFlg;
-    char TempName[20];
+    NameBuf TempName;
     int num;
 
     ErrFlg = 0;
@@ -1482,7 +1482,7 @@ void NameEntry_Control::JudgmentProcess()
     }
 }
 
-int NameEntry_Control::CheckName(char (*TmpName)[20], int NameAct)
+int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
 {
     char* List[21] = {
         "mia",
@@ -1509,8 +1509,8 @@ int NameEntry_Control::CheckName(char (*TmpName)[20], int NameAct)
     };
     int n;
     int i;
-    char name[20];
-    char J_buf[20];
+    NameBuf name;
+    NameBuf J_buf;
 
     strcpy(J_buf, *TmpName);
     strlwr(J_buf);
@@ -1600,8 +1600,8 @@ void NameEntry_Control::CutInBlock(char* cblk, int point)
     char cbuf[3];
     char set[3] = "";
     char* torken;
-    char dummy[38];
-    char bufBlock[38];
+    NameBlockL dummy;
+    NameBlockL bufBlock;
 
     strcpy(set, "#G");
     strcpy(dummy, cblk);
@@ -1704,9 +1704,9 @@ void NameEntry_Control::Init()
     SetLayer(m_KanjiInfo, m_KanjiLayer);
     m_KanjiInfo->SetColor(18);
     m_KanjiInfo->ctrl &= ~0x10;
-    m_Blockbuf = new char[1][14];
+    m_Blockbuf = new NameBlock[1];
     ARRAY_ASSIGN(m_Blockbuf[0], HiraBlock[m_NO]);
-    m_Blockbuf_L = new char[1][38];
+    m_Blockbuf_L = new NameBlockL[1];
     m_KanjiAct = 0;
     m_KanjiFlg = 0;
     SearchPoint();

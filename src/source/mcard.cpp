@@ -62,7 +62,7 @@ static sceVu0FVECTOR lightcol[3] = {
     { 0.14f, 0.14f, 0.38f, 0.0f },
 };
 
-static float ambient[4] = { 0.5f, 0.5f, 0.5f, 0.0f };
+static sceVu0FVECTOR ambient = { 0.5f, 0.5f, 0.5f, 0.0f };
 
 static char* mcFname[14] = {
     "BISLPS-00000HUCKER", "dhdata01", "dhdata02", "dhdata03", "dhdata04", "dhdata05", "dhdata06",

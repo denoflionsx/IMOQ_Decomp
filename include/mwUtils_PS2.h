@@ -12,13 +12,16 @@ typedef struct ExceptionTableIndex {
     /* 0x8 */ char* exception_table;
 } ExceptionTableIndex; /* size 0xc */
 
+// The typedef name is ours
+typedef void (*StaticInitializer)(void);
+
 // Linker symbols for the main program
-extern void (*__static_init[])(void);
-extern void (*__static_init_end[])(void);
+extern StaticInitializer __static_init[];
+extern StaticInitializer __static_init_end[];
 extern ExceptionTableIndex __exception_table_start__[];
 extern ExceptionTableIndex __exception_table_end__[];
 
-void __initialize_cpp_rts(void (**si_start)(void), void (**si_end)(void), ExceptionTableIndex* et_start, ExceptionTableIndex* et_end);
+void __initialize_cpp_rts(StaticInitializer* si_start, StaticInitializer* si_end, ExceptionTableIndex* et_start, ExceptionTableIndex* et_end);
 
 void mwInit(void);
 int mwBload(char* pFilePath, void* pAddress);

@@ -790,7 +790,7 @@ static inline void SetSyncRot(ccParticleGenerator* gp, float* rot)
     gp->syncRot = rot;
 }
 
-ccBossEffIceMissile::ccBossEffIceMissile(sceVu0FVECTOR* vec, int ModelFlg, int (*func)(float*, int), ccBossCam* Cam)
+ccBossEffIceMissile::ccBossEffIceMissile(sceVu0FVECTOR* vec, int ModelFlg, ccBossEffMissileCB func, ccBossCam* Cam)
 {
     char* CMPSTR;
 
@@ -1032,7 +1032,7 @@ ccBossEffLightningMissile::~ccBossEffLightningMissile()
     }
 }
 
-ccBossEffLightningMissile::ccBossEffLightningMissile(sceVu0FVECTOR* vec, int ModelFlg, int (*func)(float*, int), ccBossCam* Cam)
+ccBossEffLightningMissile::ccBossEffLightningMissile(sceVu0FVECTOR* vec, int ModelFlg, ccBossEffMissileCB func, ccBossCam* Cam)
 {
     char* CMPSTR;
     char* ANMSTR;
@@ -1281,7 +1281,7 @@ ccBossEffBlazeMissile::~ccBossEffBlazeMissile()
     }
 }
 
-ccBossEffBlazeMissile::ccBossEffBlazeMissile(sceVu0FVECTOR* vec, int ModelFlg, int (*func)(float*, int), ccBossCam* Cam)
+ccBossEffBlazeMissile::ccBossEffBlazeMissile(sceVu0FVECTOR* vec, int ModelFlg, ccBossEffMissileCB func, ccBossCam* Cam)
 {
     char* CMPSTR;
 
@@ -1506,7 +1506,7 @@ ccBossEffMeteoriteMissile::~ccBossEffMeteoriteMissile()
     delete[] Enyint;
 }
 
-ccBossEffMeteoriteMissile::ccBossEffMeteoriteMissile(sceVu0FVECTOR* POS, float range, int IN, int OUT, int (*func)(float*), ccBossCam* Cam)
+ccBossEffMeteoriteMissile::ccBossEffMeteoriteMissile(sceVu0FVECTOR* POS, float range, int IN, int OUT, ccBossEffMeteoriteCB func, ccBossCam* Cam)
     : FF(0)
 {
     char* CMPSTR;
@@ -2207,7 +2207,7 @@ void ccBossEffLight::Draw()
     }
 }
 
-ccBossEffMagicalBall::ccBossEffMagicalBall(float ren, float* pos, ccBossBlur* blur, int (*cbFunc)(float*, int))
+ccBossEffMagicalBall::ccBossEffMagicalBall(float ren, float* pos, ccBossBlur* blur, ccBossEffMissileCB cbFunc)
 {
     m_bEnabled = 1;
     InitData(ren, pos, blur, cbFunc);
@@ -2243,7 +2243,7 @@ ccBossEffMagicalBall::~ccBossEffMagicalBall()
     delete[] Mode;
 }
 
-void ccBossEffMagicalBall::InitData(float ran, float* Setpos, ccBossBlur* pblur, int (*func)(float*, int))
+void ccBossEffMagicalBall::InitData(float ran, float* Setpos, ccBossBlur* pblur, ccBossEffMissileCB func)
 {
     char* AnmStr = "ANM_ex31exp3";
     char* CmpStr;
@@ -3394,7 +3394,7 @@ public:
     /* 0x50 */ sceVu0FVECTOR Vec4;
     /* 0x60 */ ccParticleGenerator* Pgp;
     /* 0x64 */ float t;
-    /* 0x68 */ int (*m_cbFunc)(float*);
+    /* 0x68 */ ccBossEffMeteoCB m_cbFunc;
     /* 0x6C */ ccClump* m_mdl;
 
     ~ccBossEffMeteo();
@@ -3711,7 +3711,7 @@ ccBossEffMeteo2::~ccBossEffMeteo2()
     delete m_cmpLight;
 }
 
-void ccBossEffMeteo2::Init(float* sp, float* ep, float v, int (*cbFunc)(float*), float accel)
+void ccBossEffMeteo2::Init(float* sp, float* ep, float v, ccBossEffMeteoCB cbFunc, float accel)
 {
     float tan;
     float targetDirc;
@@ -4875,7 +4875,7 @@ void ccBossEffAuraGenerator::Draw()
     sceVu0CopyVector(m_gp->pos, m_targetChar->pos);
 }
 
-ccBossEffSpikeRain::ccBossEffSpikeRain(ccChar* ch, ccChar* master, void (*funcCB)(ccChar*, float*, int))
+ccBossEffSpikeRain::ccBossEffSpikeRain(ccChar* ch, ccChar* master, ccBossEffSpikeRainCB funcCB)
 {
     int i;
     SPIKE_T* tbl;
@@ -6082,7 +6082,7 @@ void ccBossEffFlush::Draw()
     }
 }
 
-ccBossEffRefrectionLaser::ccBossEffRefrectionLaser(float* sp, float* ep, ccChar** refChar, int tpNum, void (*func)(ccChar*))
+ccBossEffRefrectionLaser::ccBossEffRefrectionLaser(float* sp, float* ep, ccChar** refChar, int tpNum, ccBossEffRefrectionLaserCB func)
 {
     m_refNum = tpNum + 2;
     m_refIndex = 1;
@@ -6358,7 +6358,7 @@ void ccBossEffEnergySprash::Draw()
     sceVu0CopyVector(m_elmTbl->pos, m_genPos);
 }
 
-ccBossEffWave::ccBossEffWave(float* pos, void (*func)(ccAnm*, float*))
+ccBossEffWave::ccBossEffWave(float* pos, ccBossEffWaveCB func)
 {
     ccStream* ccsc;
 
@@ -6564,7 +6564,7 @@ void ccBossEffDrain::Draw()
     }
 }
 
-ccBossEffTeraLaser::ccBossEffTeraLaser(float* pos, float* dirc, float* scale, float* tpos, int (*funcCB)(float*))
+ccBossEffTeraLaser::ccBossEffTeraLaser(float* pos, float* dirc, float* scale, float* tpos, ccBossEffTeraLaserCB funcCB)
 {
     ccStream* ccsc;
     sceVu0FVECTOR posP;
@@ -7814,28 +7814,28 @@ int ccBossEffSamonRingCreate(float* pos, float* rot, float* scale, int mode)
     return RegisterBossEff(p);
 }
 
-int ccBossEffIceMissileCreate(sceVu0FVECTOR* Bdata, int flg, int (*cbFunc)(float*, int), ccBossCam* Cam)
+int ccBossEffIceMissileCreate(sceVu0FVECTOR* Bdata, int flg, ccBossEffMissileCB cbFunc, ccBossCam* Cam)
 {
     ccBossEffIceMissile* p = new ccBossEffIceMissile(Bdata, flg, cbFunc, Cam);
 
     return RegisterBossEff(p);
 }
 
-int ccBossEffLightningMissileCreate(sceVu0FVECTOR* Bdata, int flg, int (*cbFunc)(float*, int), ccBossCam* Cam)
+int ccBossEffLightningMissileCreate(sceVu0FVECTOR* Bdata, int flg, ccBossEffMissileCB cbFunc, ccBossCam* Cam)
 {
     ccBossEffLightningMissile* p = new ccBossEffLightningMissile(Bdata, flg, cbFunc, Cam);
 
     return RegisterBossEff(p);
 }
 
-int ccBossEffBlazeMissileCreate(sceVu0FVECTOR* Bdata, int flg, int (*cbFunc)(float*, int), ccBossCam* Cam)
+int ccBossEffBlazeMissileCreate(sceVu0FVECTOR* Bdata, int flg, ccBossEffMissileCB cbFunc, ccBossCam* Cam)
 {
     ccBossEffBlazeMissile* p = new ccBossEffBlazeMissile(Bdata, flg, cbFunc, Cam);
 
     return RegisterBossEff(p);
 }
 
-int ccBossEffMeteoriteMissileCreate(sceVu0FVECTOR* Bdata, float ren, int IN, int OUT, int (*cbFunc)(float*), ccBossCam* Cam)
+int ccBossEffMeteoriteMissileCreate(sceVu0FVECTOR* Bdata, float ren, int IN, int OUT, ccBossEffMeteoriteCB cbFunc, ccBossCam* Cam)
 {
     ccBossEffMeteoriteMissile* p = new ccBossEffMeteoriteMissile(Bdata, ren, IN, OUT, cbFunc, Cam);
 
@@ -8012,7 +8012,7 @@ int ccBossEffLightCreate(float* vec, int mode, int time, int delay)
     return RegisterBossEff(new ccBossEffLight(vec, mode, time, delay));
 }
 
-int ccBossEffMagicalBallCreate(float ren, float* pos, ccBossBlur* blur, int (*cbFunc)(float*, int))
+int ccBossEffMagicalBallCreate(float ren, float* pos, ccBossBlur* blur, ccBossEffMissileCB cbFunc)
 {
     return RegisterBossEff(new ccBossEffMagicalBall(ren, pos, blur, cbFunc));
 }
@@ -8042,7 +8042,7 @@ int ccBossEffFinalPhotonFlashCreate(float* pos)
     return RegisterBossEff(new ccBossEffFinalPhotonFlash(pos));
 }
 
-int ccBossEffSpikeRainCreate(ccChar* ch, ccChar* master, void (*funcCB)(ccChar*, float*, int))
+int ccBossEffSpikeRainCreate(ccChar* ch, ccChar* master, ccBossEffSpikeRainCB funcCB)
 {
     return RegisterBossEff((ccIBossEff*)new ccBossEffSpikeRain(ch, master, funcCB));
 }
@@ -8155,7 +8155,7 @@ int ccBossEffExplode2Create(float* pos)
     return -1;
 }
 
-int ccBossEffRefrectionLaserCreate(float* sp, float* ep, ccChar** tp, int tpNum, void (*func)(ccChar*))
+int ccBossEffRefrectionLaserCreate(float* sp, float* ep, ccChar** tp, int tpNum, ccBossEffRefrectionLaserCB func)
 {
     return RegisterBossEff(new ccBossEffRefrectionLaser(sp, ep, tp, tpNum, func));
 }
@@ -8193,7 +8193,7 @@ int ccBossEffPhantomCreate(float* pos, float dirc)
     return RegisterBossEff(new ccBossEffPhantom(pos, dirc));
 }
 
-int ccBossEffWaveCreate(float* pos, void (*func)(ccAnm*, float*))
+int ccBossEffWaveCreate(float* pos, ccBossEffWaveCB func)
 {
     ccBossEffWave* n;
 
@@ -8215,7 +8215,7 @@ ccIBossEff* ccBossEffLaserRainCreate2(float* tpos, float range, sceVu0FVECTOR* p
     return eff;
 }
 
-ccIBossEff* ccBossEffTeraLaserCreate(float* pos, float* dirc, float* scale, float* tpos, int (*func)(float*))
+ccIBossEff* ccBossEffTeraLaserCreate(float* pos, float* dirc, float* scale, float* tpos, ccBossEffTeraLaserCB func)
 {
     ccIBossEff* eff;
 

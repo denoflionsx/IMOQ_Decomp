@@ -805,7 +805,7 @@ ccChatMsg::~ccChatMsg()
 
 void ccChatMsg::Disp(int t)
 {
-    int hv[4];
+    sceVu0IVECTOR hv;
     sceVu0FVECTOR pos;
     unsigned int df;
 

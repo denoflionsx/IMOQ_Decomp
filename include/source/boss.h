@@ -16,6 +16,9 @@ class ccIBossEff;
 class ccLayer;
 class ccScFade;
 
+// The typedef name is ours
+typedef void (*ccBossBlurFunc)(float*, float*, unsigned int*);
+
 class ccBossBlur {
 public:
     /* 0x00 */ ccLayer* m_defLayer;
@@ -29,7 +32,7 @@ public:
     /* 0x20 */ unsigned int m_endAbgr;
     /* 0x24 */ int m_enabled;
     /* 0x28 */ int m_exit;
-    /* 0x2C */ void (*m_func)(float*, float*, unsigned int*);
+    /* 0x2C */ ccBossBlurFunc m_func;
 
     ccBossBlur()
     {
@@ -79,7 +82,7 @@ public:
         m_endAbgr = m_abgr;
     }
 
-    void SetFunc(void (*func)(float*, float*, unsigned int*))
+    void SetFunc(ccBossBlurFunc func)
     {
         m_func = func;
     }

@@ -2,16 +2,19 @@
 #ifndef LIBMC_H
 #define LIBMC_H
 
+typedef int _iconVu0IVECTOR[4];
+typedef float _iconVu0FVECTOR[4];
+
 typedef struct {
     unsigned char Head[4];
     unsigned short Reserv1;
     unsigned short OffsLF;
     unsigned int Reserv2;
     unsigned int TransRate;
-    int BgColor[4][4];
-    float LightDir[3][4];
-    float LightColor[3][4];
-    float Ambient[4];
+    _iconVu0IVECTOR BgColor[4];
+    _iconVu0FVECTOR LightDir[3];
+    _iconVu0FVECTOR LightColor[3];
+    _iconVu0FVECTOR Ambient;
     unsigned char TitleName[68];
     unsigned char FnameView[64];
     unsigned char FnameCopy[64];

@@ -1624,7 +1624,7 @@ void ccBoss08Seed::OnThinkCountDown()
     ccBoss08* boss = (ccBoss08*)GetMaster();
     sceVu0FVECTOR p;
     sceVu0FVECTOR offset;
-    int fp[4];
+    sceVu0IVECTOR fp;
 
     ZERO_VECTOR(offset);
     sceVu0CopyVector(p, pos);

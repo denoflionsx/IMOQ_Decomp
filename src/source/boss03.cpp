@@ -2606,7 +2606,7 @@ void ccBoss03Leaf::OnThinkCountDown()
     char n;
     sceVu0FVECTOR p;
     sceVu0FVECTOR offset;
-    int fp[4];
+    sceVu0IVECTOR fp;
     sceVu0FVECTOR mp;
     sceVu0FVECTOR s;
 
