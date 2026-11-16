@@ -1311,8 +1311,8 @@ void ccMenuCtrl::Disp()
             int r;
             int g;
             int b;
-            ulong col1;
             ulong col0;
+            ulong col1;
 
             menuDrain->SetTexPos(0, 0, 2);
             menuDrain->SetDrawSize(40.0f, 72.0f);
@@ -1913,6 +1913,8 @@ void ccMenuCtrl::Disp()
         }
     }
 
+    int a;
+
     if (panelAlpha > 0) {
         int alertSE;
         int fcol;
@@ -2372,8 +2374,6 @@ void ccMenuCtrl::Disp()
         }
         else if (pgRideFlag || (!menuStatus && CheckMenuType() == -1 && !forbid && !eventMng->status)) {
             if (!(ccSys->count & 0x3F) && !(rand() & 3)) {
-                int a;
-
                 a = rand() % 9 + 4;
                 menuNoiz->SetNoiz(a, a, a);
             }
@@ -8127,10 +8127,6 @@ void ccMenuCtrl::DataDrainMenu()
             sn = 0;
             while (cmnd) {
                 if (cmnd != cmndTarget && cmnd->condition.dead == 0) {
-                    ccSkillParam* spm;
-                    float pos[4];
-                    float dist;
-
                     if (cmnd->base->type & 0x60) {
                         ccEnemyParam* ep = (ccEnemyParam*)cmnd->personality;
 
@@ -8147,6 +8143,10 @@ void ccMenuCtrl::DataDrainMenu()
                             continue;
                         }
                     }
+
+                    ccSkillParam* spm;
+                    float pos[4];
+                    float dist;
 
                     spm = ccGetSkillParam(itemNum);
                     sceVu0CopyVector(pos, cmnd->posP);
@@ -8746,9 +8746,9 @@ void ccMenuCtrl::DataDrainMenu()
         }
         break;
     case 20: {
-        int dn;
         int dc;
         int de;
+        int dn;
         char* str;
 
         AddDrainCount(saveData);
