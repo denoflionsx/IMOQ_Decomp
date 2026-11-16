@@ -7131,14 +7131,13 @@ void ccEvent::CamzInpMain(ccEvCamz* lzp)
     case 5:
         lnum--;
         if (lnum < 0) {
-            float* p1 = lzp->inpPos[1];
-            float* p2 = lzp->inpPos[2];
+            lnum = 0;
 
-            sceVu0SubVector(s->p0, p1, p2);
-            sceVu0AddVector(s->p0, s->p0, p1);
-            sceVu0CopyVector(s->p1, lzp->inpPos[0]);
-            sceVu0CopyVector(s->p2, p1);
-            sceVu0CopyVector(s->p3, p2);
+            sceVu0SubVector(s->p0, lzp->inpPos[lnum + 1], lzp->inpPos[lnum + 2]);
+            sceVu0AddVector(s->p0, s->p0, lzp->inpPos[lnum + 1]);
+            sceVu0CopyVector(s->p1, lzp->inpPos[lnum]);
+            sceVu0CopyVector(s->p2, lzp->inpPos[lnum + 1]);
+            sceVu0CopyVector(s->p3, lzp->inpPos[lnum + 2]);
         }
         else if (lnum > lzp->inpNum - 4) {
             i = 1.0f + lnum;
