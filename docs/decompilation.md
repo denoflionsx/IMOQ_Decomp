@@ -2686,8 +2686,9 @@ retail's destructors use `move` and `sd` exactly as 3.0 and 3.0.1 do. No flag or
 optimization level tried with 2.4 brings the destructors closer than 11 lines.
 A different 3.0-family compiler build remains likely; the survey does not identify it.
 
-The unit owns its data. Like the runtime it compiles with type information and deferred
-code generation (`-RTTI on`, `-inline deferred`). Retail's rodata opens with
+The unit owns its data. It compiles with type information (`-RTTI on`) but, unlike the
+runtime, not deferred: deferred, `__nInit`, `__wInit` and `Init` meet their records last
+first, and retail's record has them in source order. Retail's rodata opens with
 `std::exception`'s type record (`@2915`), ahead of insertion's two literals (`@5005`,
 `@5006`); the records of `length_error` and `logic_error` follow them (`@5606` to
 `@5609`). `ios_base::clear` throws `failure` and so creates `exception`'s record before
@@ -2705,11 +2706,14 @@ meets `filebuf`'s vtable before `stdin`. `basic_istream` declares `gcount_` befo
 virtuals, which puts the vptr after it and `basic_ios` at 0x18. The first twenty entries
 follow retail's order. The constructors with a virtual base meet their vtables only after
 every other function, so the stream vtables come after the locale group, not before
-`clear`. A function's local types reach the unit's list only when its address is used, as
-`sentry`'s out-of-line constructor does; an unnamed parameter records nothing. Still
-missing: `ctype<char>`, `openmode`, `seekdir`, one `allocator`, `char[4]`/`char[12]`
-locals and the complete `range_map` entries. They need MSL functions whose bodies are
-unknown. The `streambuf`, `codecvt` and `ctype` virtuals are labelled stand-ins. The
+`clear`. Retail meets each type record beside its vtable; every 3.0-family build here
+batches them after the functions. A function's local types reach the unit's list only
+when its address is used, as `sentry`'s out-of-line constructor does; an unnamed
+parameter records nothing. `__vector_deleter` clears and frees out of class, as SOCOM 1's
+MSL records place them; `clear`'s pointer arithmetic completes the `range_map` entries.
+`basic_string` allocates its `CharArray` through a rebound allocator, retail's fifth
+`allocator`. Still missing: `ctype<char>`, `openmode`, `seekdir` and the
+`char[4]`/`char[12]` locals. They need MSL functions whose bodies are unknown. The `streambuf`, `codecvt` and `ctype` virtuals are labelled stand-ins. The
 modern build defines `locale`'s members and the facet ids that MSL's other units hold.
 
 The static initializer comes from the explicit `ctype<wchar_t>` instantiation, whose

@@ -39,7 +39,7 @@ MWCC_UNITS = {
     'mw/': dict(version='3.0', prefix=None, flags='-O3,p -inline on,deferred -sdatathreshold 0 -RTTI on -pragma "tailcall off" -sym off'),
     'mw/gcc_wrapper': dict(flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
     # Metrowerks built MSL against newlib 1.8's headers.
-    'msl/': dict(version='3.0', prefix=None, flags='-O4,p -inline auto,deferred,level=8 -RTTI on -Cpp_exceptions on -wchar_t on -DNEWLIB_1_8'),
+    'msl/': dict(version='3.0', prefix=None, flags='-O4,p -inline auto,level=8 -RTTI on -Cpp_exceptions on -wchar_t on -DNEWLIB_1_8'),
     'source/dtmenu': dict(flags='-O2,p -inline auto,level=8 -sym off'),
     'source/mwUtils_PS2': dict(flags='-O2,p -inline auto,level=8 -lang c++'),
     # libcc3d's own view of the engine headers (LIBCC3D_IMPL).

@@ -38,7 +38,7 @@ public:
         alloc_.m_ = a;
     }
 
-    /* 0x0 */ _EmptyMemberOpt<Allocator, CharArray*> alloc_;
+    /* 0x0 */ _EmptyMemberOpt<typename Allocator::template rebind<CharArray>::other, CharArray*> alloc_;
 }; /* size 0x4 */
 }
 

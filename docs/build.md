@@ -42,7 +42,7 @@ few files that differ (`MWCC_UNITS`, `GCC_UNITS`):
 | --- | --- | --- |
 | `src/source`, `src/system` | MWCC 3.0.1 | `-O2,p -inline auto,level=8 -prefix build/prefix.mch` |
 | `src/mw` | MWCC 3.0 | `-O3,p -inline on,deferred -sdatathreshold 0 -RTTI on -pragma "tailcall off" -sym off` |
-| `src/msl` | MWCC 3.0 | `-O4,p -inline auto,deferred,level=8 -RTTI on -Cpp_exceptions on -wchar_t on` |
+| `src/msl` | MWCC 3.0 | `-O4,p -inline auto,level=8 -RTTI on -Cpp_exceptions on -wchar_t on` |
 | `src/sdk/<Sony library>` | GCC 2.9-ee-991111-01 and assembler (DTL-S13010) | `-O2 -G0` |
 | `src/sdk/libc`, `libm`, `libgcc` | GCC 2.96 with the 2.9-ee-991111 assembler | `-O2 -G0 -g -fno-builtin` |
 

@@ -41,7 +41,12 @@ public:
 }
 
 namespace std {
-template <class T> class allocator { };
+template <class T> class allocator {
+public:
+    template <class U> struct rebind {
+        typedef allocator<U> other;
+    };
+};
 
 template <class InputIterator, class OutputIterator> inline OutputIterator copy(InputIterator first, InputIterator last, OutputIterator result)
 {
@@ -207,13 +212,29 @@ public:
     {
     }
 
-    ~__vector_deleter()
-    {
-        if (data_) {
-            ::operator delete(data_);
-        }
-    }
+    void clear();
+    ~__vector_deleter();
 }; /* size 0xc */
+
+template <class T, class Allocator> void __vector_deleter<T, Allocator>::clear()
+{
+    T* first = data_;
+    T* last = data_ + size_;
+
+    while (first < last) {
+        (--last)->~T();
+    }
+
+    size_ = 0;
+}
+
+template <class T, class Allocator> __vector_deleter<T, Allocator>::~__vector_deleter()
+{
+    clear();
+    if (data_) {
+        ::operator delete(data_);
+    }
+}
 
 template <class T> struct __is_ptr {
     enum { value = 0 };
