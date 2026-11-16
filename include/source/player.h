@@ -80,6 +80,8 @@ public:
 typedef char check_size_PLWORK[sizeof(PLWORK) == 0x30 ? 1 : -1];
 
 extern PLWORK plw;
+extern sceVu0FVECTOR scp;
+extern sceVu0FVECTOR spp;
 extern int dneFlag;
 extern int pgRideFlag;
 

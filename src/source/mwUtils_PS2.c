@@ -43,25 +43,37 @@ int mwBload(char* pFilePath, void* pAddress)
     return size;
 }
 
-// PRG header: +0x14 BSS size, +0x18/+0x1C initializer bounds
+typedef struct {
+    /* 0x00 */ unsigned char identifier[3];
+    /* 0x03 */ unsigned char version;
+    /* 0x04 */ unsigned int id;
+    /* 0x08 */ unsigned int address;
+    /* 0x0C */ unsigned int sz_text;
+    /* 0x10 */ unsigned int sz_data;
+    /* 0x14 */ unsigned int sz_bss;
+    /* 0x18 */ unsigned int _static_init;
+    /* 0x1C */ unsigned int _static_init_end;
+    /* 0x20 */ unsigned char name[32];
+} mwOverlayHeader; /* size 0x40 */
+
 int mwLoadOverlay(char* pFilePath, void* pAddress)
 {
     int size;
     int result;
-    int* hdr; // FAKEMATCH: extra local
+    mwOverlayHeader* hdr; // FAKEMATCH: extra local
 
     result = 0;
     size = mwBload(pFilePath, pAddress);
     if (size > 0) {
-        hdr = (int*)pAddress;
-        result = hdr[5];
+        hdr = (mwOverlayHeader*)pAddress;
+        result = hdr->sz_bss;
         FlushCache(2);
         if (result) {
             pAddress = (char*)pAddress + size;
             memset(pAddress, 0, result);
         }
 
-        __initialize_cpp_rts((void (**)(void))hdr[6], (void (**)(void))hdr[7], 0, 0);
+        __initialize_cpp_rts((void (**)(void))hdr->_static_init, (void (**)(void))hdr->_static_init_end, 0, 0);
         result = 1;
     }
 
@@ -73,6 +85,27 @@ static int mwHdlrID_VIF0;
 static int mwHdlrID_VIF1;
 static int mwHdlrState_VIF0;
 static int mwHdlrState_VIF1;
+
+typedef struct {
+    /* 0x00 bit 0 */ unsigned int MARK : 16;
+    /* 0x00 bit 16 */ unsigned int p0 : 16;
+} tVIF_MARK; /* size 0x4 */
+
+// FAKEMATCH
+int mwDbgVifHandler(int ca)
+{
+    tVIF_MARK mark;
+
+    *(unsigned int*)&mark = *(volatile unsigned int*)0x10003C30;
+    mwHdlrState_VIF1 = mark.MARK;
+    return 0;
+}
+
+// FAKEMATCH
+static void DroppedDbgVif(void)
+{
+    mwHdlrID_VIF1 = AddIntcHandler(5, mwDbgVifHandler, 0);
+}
 
 static int mwHdlrID_DMAC_VIF0;
 static int mwHdlrID_DMAC_VIF1;

@@ -1010,3 +1010,10 @@ void ccTransPosW2CZW(float* np, float* bp, float dist)
     sceVu0AddVector(np, tp, activeCamPtr->pos);
     np[3] = 1.0f;
 }
+
+// FAKEMATCH
+static void DroppedCamPos(float* p)
+{
+    sceVu0CopyVector(scp, p);
+    sceVu0CopyVector(spp, p);
+}

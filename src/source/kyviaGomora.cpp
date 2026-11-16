@@ -31,6 +31,26 @@ static char* kyviaGomoraAnmTbl[15] = {
     "ANM_ex0gnut0", "ANM_ex0gdmg0", "ANM_ex0gdmg0", "ANM_ex0gatc0", "ANM_ex0gmag0", 0, 0, 0, 0, 0, 0, "ANM_ex0gnut0", 0, 0, "ANM_ex0gmag0",
 };
 
+static void ccThkyviaGomoraDelete(void* bs)
+{
+    delete (kyviaGomora*)bs;
+}
+
+// Unlinked; retail's records name only its delete callback.
+void ccThkyviaGomora(ccTscb* tscb)
+{
+    kyviaGomora* bs;
+
+    bs = new kyviaGomora;
+    tscb->func = ccThkyviaGomoraDelete;
+    tscb->tmng = bs;
+    tscb->param[1] = (spointer)bs;
+    do {
+        tscb->Breath(1);
+        bs->Main();
+    } while (!bs->CheckExit());
+}
+
 void kyviaGomora::InitData()
 {
     ripusNUM = 0;
