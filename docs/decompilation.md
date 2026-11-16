@@ -1728,12 +1728,19 @@ A sibling class's accessor is often the missing one (`kyviaCore::GetGomoraTbl()`
 `effOpenTrapBox`). A parameter type that needs a conversion gives its argument a temporary,
 so the caller's copy merges: `ccAISystem::SearchQueued(unsigned int)`, typed like its sibling
 `SearchHistoryMessage`, gives `CheckSolution`'s `nm`/`nm2` their records.
+A record in the register of a value derived from the local names that value: SetIDOL's `id`
+is the edit ID's number part, written back by `ItemCodeFromEditID(roomdata->itemID, id)`.
+A merged `flag` holding an extern call's result came through an inline (SetDoor's
+`CheckActiveDoor`); ccSoilSummonsElement's `speed` uses the file's `ElementSpeedX`.
 
 Retail records no locals or parameters of an inline, so a block of locals only ours records
 was usually an inline's body. Its arguments evaluate right to left; when retail evaluates in
 statement order, the values were computed inside the inline, whose locals may need reverse
-declaration to take retail's registers (`ccPGuso::JudgeGrowth`, `SoilBurst`). A `?:` into a
-local merges it (`tmp = x < 0 ? (short)-x : x`); an if/else keeps its record.
+declaration to take retail's registers (`ccPGuso::JudgeGrowth`, `SoilBurst`). Locals that
+only feed one call's arguments belong to a helper: ccPuccigusoExit's zero offsets are the
+locals of a by-reference `FadeScreen(fd, ...)`, whose `stale_hascall` list moves into its body.
+A `?:` into a local merges it (`tmp = x < 0 ? (short)-x : x`); an if/else keeps its record:
+SetDoor's `minA = 0;` ahead of an if/else that stores 0 again gives retail's empty then-arm.
 A local tested in a condition (`(data = material)`) keeps its own register, while a copy made
 inside the block (`if (material) { data = material; ...`) merges as in `ccMmat::Duplicate`.
 Literal arguments retail recorded through locals were assigned in the argument list
