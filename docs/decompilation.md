@@ -1705,6 +1705,11 @@ that owns it (`ccDrawPacket`'s in `sysdl.cpp`, `ccShadowPacket::root` where its 
 begin). A gap in retail's line table is where dropped code sat, and a labelled stand-in
 there restores the references it met.
 
+One retail row over several statements is an inlined call: its parameters and locals get
+no record in the caller, while an ordinary helper still records their types where it is
+defined. `mwLoadOverlay`'s header pointer is such a local, and its helper advances the
+caller's address through a pointer, which keeps retail's register copy.
+
 An entry at address 0 is a definition the link stripped because nothing used it, and
 the link copy strips it again. A header's statics appear in every unit that includes the
 header (`namemsg.h`, `kyviaGomora.h`). A stripped definition keeps its retail name and
@@ -5048,9 +5053,9 @@ references retain the retail relocations to GCMN's BSS owner, including in the
 remaining event-manager fallbacks. The target predicate uses the shared
 `gamectrl.h` declaration with its recovered unsigned-byte return type.
 
-`CamzInpMain` keeps the first interval's neighbouring input-point addresses
-across vector calls. The cache names are inferred from the typed pseudocode;
-DWARF records the enclosing interpolation locals but not these pointer caches.
+`CamzInpMain` clamps the first interval's index to 0 and indexes from it like
+the other intervals; the shared input-point addresses are compiler temporaries,
+which DWARF does not record.
 The operation-mask helpers select between signed-byte range bounds before
 promoting to their recorded `int` locals. Those constant declarations and names
 are inferred from the native narrowing; the constants emit no data storage.
