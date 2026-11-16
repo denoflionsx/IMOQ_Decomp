@@ -1437,7 +1437,7 @@ set, `0` clear, `_` as found. Here `5.0f` is loaded before `0.0f`. A list ahead 
 declaration covers its default arguments (`EntryFlash` in `fade.h`); the literals of
 functions defined inside a class are created when the class ends, so their list
 stands there. Each list was found by recording every literal's byte in the matching
-build and reducing to the ones the unit's object needs (303 lists in 74 files).
+build and reducing to the ones the unit's object needs (310 lists in 75 files).
 `MWRECOMP_HASCALL_TRACE=1` in the compiler's environment prints each literal's byte.
 
 `on`, `off` and `reset` set what every node finds from there on; `reset` means as
