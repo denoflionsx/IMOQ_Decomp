@@ -895,7 +895,7 @@ static inline void SendIf(ccSprite* p)
 }
 
 // Preserves the packet reloads
-#pragma opt_common_subs off
+#pragma optimization_level 1
 void ccMask::SendPacketS()
 {
     SendIf(msp);
@@ -905,7 +905,7 @@ void ccMask::SendPacketS()
 
     SendPacket();
 }
-#pragma opt_common_subs reset
+#pragma optimization_level reset
 
 static inline void SetPosOf(ccSprite* s, float x, float y)
 {

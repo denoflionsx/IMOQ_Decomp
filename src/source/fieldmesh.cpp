@@ -146,7 +146,7 @@ static inline void SetVertexColor(FIELD_MESH* m, ccModelDmaColor* c, int x, int 
 }
 
 // FAKEMATCH
-#pragma opt_common_subs off
+#pragma optimization_level 1
 void FIELD_MESH::SetMESH2(int x, int y, int, int)
 {
     ccMmat* mat;
@@ -213,7 +213,7 @@ void FIELD_MESH::SetMESH2(int x, int y, int, int)
     model->bbox->vertex[1][2] = maxz;
 }
 
-#pragma opt_common_subs reset
+#pragma optimization_level reset
 
 static inline void PlaceMesh(FIELD_MESH* m, int x, int y, float dx, float dy)
 {
