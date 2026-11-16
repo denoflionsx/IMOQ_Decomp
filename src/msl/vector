@@ -1,0 +1,122 @@
+#line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\vector"
+// The MSL library build's vector; the class is the game's
+#ifndef MSL_LIB_VECTOR
+#define MSL_LIB_VECTOR
+
+#include "msl_vector.h"
+
+namespace std {
+template <class InputIterator, class OutputIterator> inline OutputIterator copy(InputIterator first, InputIterator last, OutputIterator result)
+{
+    for (; first < last; ++first, ++result) {
+        *result = *first;
+    }
+
+    return result;
+}
+
+template <class BidirectionalIterator1, class BidirectionalIterator2>
+inline BidirectionalIterator2 copy_backward(BidirectionalIterator1 first, BidirectionalIterator1 last, BidirectionalIterator2 result)
+{
+    while (last > first) {
+        *--result = *--last;
+    }
+
+    return result;
+}
+
+template <class OutputIterator, class Size, class T> inline OutputIterator fill_n(OutputIterator first, Size n, const T& value)
+{
+    for (; n > 0; --n, ++first) {
+        *first = value;
+    }
+
+    return first;
+}
+
+template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* position, unsigned int n, const T& x)
+{
+    unsigned int newcap;
+    unsigned int newsize;
+    T* olddata;
+    unsigned int pos;
+    const T* xp;
+    unsigned int t1;
+
+    if (n == 0) {
+        return;
+    }
+
+    if (n > 0x3FFFFFFF || size_ > 0x3FFFFFFF - n) {
+        throw length_error("vector::insert length error");
+    }
+
+    newcap = capacity_.second();
+    newsize = size_ + n;
+    if (newsize <= newcap) {
+        xp = &x;
+        t1 = end() - position;
+
+        // May alias an element being shifted
+        if (end() - (t1 - n) <= xp && xp < end()) {
+            xp += n;
+        }
+
+        if (t1) {
+            copy_backward(position, end(), end() + n);
+        }
+
+        fill_n(position, n, *xp);
+        size_ += n;
+    }
+    else {
+        olddata = data_;
+        pos = position - olddata;
+
+        // FAKEMATCH
+#ifdef __MWERKS__
+        asm {
+            .set noreorder
+            beqzl newcap, nonzero
+            addiu newcap, zero, 1
+        nonzero:
+            .set reorder
+        }
+#else
+        if (newcap == 0) {
+            newcap = 1;
+        }
+#endif
+        while (newsize > newcap) {
+            newcap = newcap < 0x1FFFFFFF ? 2 * newcap : 0x3FFFFFFF;
+
+            // FAKEMATCH
+#ifdef __MWERKS__
+            asm { nop }
+#endif
+        }
+
+        data_ = (T*)::operator new(newcap * sizeof(T));
+        fill_n(data_ + pos, n, x);
+        if (olddata) {
+            copy(olddata, olddata + pos, data_);
+            {
+                T* first = olddata + pos;
+                T* last = olddata + size_;
+                T* d = data_ + pos + n;
+
+                while (first < last) {
+                    *d++ = *first++;
+                }
+            }
+
+            ::operator delete(olddata);
+        }
+
+        size_ = newsize;
+        capacity_.second() = newcap;
+    }
+}
+}
+
+#endif

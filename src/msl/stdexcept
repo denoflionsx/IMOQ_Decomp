@@ -1,0 +1,74 @@
+#line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\stdexcept"
+// Partial MSL stdexcept, as the library build saw it
+#ifndef MSL_LIB_STDEXCEPT
+#define MSL_LIB_STDEXCEPT
+
+#include "msl_exception.h"
+#include "string.h"
+
+namespace std {
+template <class T> class _RefCountedPtr {
+public:
+    /* 0x0 */ T* ptr_;
+    /* 0x4 */ int* refCount_;
+
+    explicit _RefCountedPtr(T* p)
+        : ptr_(p)
+        , refCount_(0)
+    {
+        try {
+            if (ptr_) {
+                refCount_ = new int(1);
+            }
+        }
+        catch (...) {
+            delete[] ptr_;
+            throw;
+        }
+    }
+
+    ~_RefCountedPtr()
+    {
+        if (refCount_ && --*refCount_ == 0) {
+            delete[] ptr_;
+            delete refCount_;
+        }
+    }
+}; /* size 0x8 */
+
+class _MSLstring {
+public:
+    /* 0x0 */ _RefCountedPtr<char> data_;
+
+    explicit _MSLstring(const char* s)
+        : data_(new char[strlen(s) + 1])
+    {
+        strcpy(data_.ptr_, s);
+    }
+}; /* size 0x8 */
+
+class logic_error : public exception {
+public:
+    /* 0x4 */ _MSLstring what_;
+
+    explicit logic_error(const char* s)
+        : what_(s)
+    {
+    }
+
+    virtual const char* what() const
+    {
+        return what_.data_.ptr_;
+    }
+}; /* size 0xC */
+
+class length_error : public logic_error {
+public:
+    explicit length_error(const char* s)
+        : logic_error(s)
+    {
+    }
+}; /* size 0xC */
+}
+
+#endif
