@@ -1706,7 +1706,9 @@ accessor for a table load (`ccPartyManager.GetMemberChar(i)`). A merged local th
 reads held a call's result (`aws = anmw->AnimateForward();`, `flg = ccBossSkillDamage(...)`);
 any dead store gives the same record, so take the call whose type and meaning fit the
 name. A local we record and retail does not was an inline function's (the boss's seed
-loops, a generator start) or a member read at each use. Most merged locals point to an
+loops, a generator start) or a member read at each use, through an `int` accessor where the
+member is narrower (`ccStreamLoadTbl::GetType()` in `DecodeThread`: a bare `short` read is
+sign-extended again at its second test). Most merged locals point to an
 accessor the class lacked (`GetPersonality()`, `GetType()`, `GetResult()`,
 `GetMemberID(n)`, `GetTransparency()`): add it beside the class's other accessors and
 keep each caller only where the object stays the same. Functions in a `.cpp` file that a
