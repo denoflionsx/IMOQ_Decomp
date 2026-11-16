@@ -1950,19 +1950,23 @@ void ccModel::Copy(const ccModel& orig)
     hit = 0;
 }
 
+static inline void DuplicateBbox(ccModel* model, ccBbox* b)
+{
+    model->bbox = new ccBbox;
+    *model->bbox = *b;
+    if (model->dupFlag & 0x20) {
+        delete b;
+    }
+
+    model->dupFlag |= 0x20;
+}
+
 void ccModel::Duplicate(unsigned int dup)
 {
-    ccBbox* b;
     int i;
 
-    if ((dup & 0x20) && (b = bbox)) {
-        bbox = new ccBbox;
-        *bbox = *b;
-        if (dupFlag & 0x20) {
-            delete b;
-        }
-
-        dupFlag |= 0x20;
+    if ((dup & 0x20) && bbox) {
+        DuplicateBbox(this, bbox);
     }
 
     for (i = 0; i < mmatNum; i++) {
