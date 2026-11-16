@@ -6681,6 +6681,7 @@ void ccMenuCtrl::ItemMenuDisp()
     char str[177];
     int my;
 
+    n0 = 0; // FAKEMATCH
     if (exceptionDisp == 1) {
         menuWindow->SetColor(7);
         menuKanji->SetColor(7);
@@ -6722,7 +6723,8 @@ void ccMenuCtrl::ItemMenuDisp()
         menuKanji->SetClm(16, 0, 0, 1);
         x = (ml->page + 2) * 14 + 39;
         menuKanji->SetPos(x, 84.0f);
-        menuKanji->MakePacket(0, 1);
+        my = 0;
+        menuKanji->MakePacket(my, 1);
         menuKanji->Extract(ccKanjiStrSeparate(itemMenuTag, ml->page));
     }
 
@@ -6787,7 +6789,7 @@ void ccMenuCtrl::ItemMenuDisp()
                             ccChar* cmnd;
                             float pos[4];
 
-                            for (cmnd = cmndSortRoot; cmnd; cmnd = cmnd->cmndSort) {
+                            for (cmnd = cmndSortRoot; cmnd; cmnd = cmnd->GetCmndSort()) {
                                 if (cmnd->cmndDist <= 7000.0f && (cmnd->base->type & 0x28000)) {
                                     sceVu0CopyVector(pos, cmnd->pos);
                                     if (ccCheckCameraDeg(pos, 0x1400)) {
@@ -6863,12 +6865,14 @@ void ccMenuCtrl::ItemMenuDisp()
                 settingKanji[ski]->SetPos(67.0f, y);
                 settingKanji[ski]->MakePacket(kn, 1);
                 if (menu == 51) {
-                    font->SetPos(187, y);
+                    x = 187;
+                    font->SetPos(x, y);
                     font->MakeNum(0, 7, ccGetItemPrice(il->category, il->id) / 2);
                     font->MakePacketStr((char*)"GP", 0);
                 }
                 else {
-                    font->SetPos(235, y);
+                    x = 235;
+                    font->SetPos(x, y);
                     font->MakeNum(0, 2, il->num);
                 }
 
@@ -19900,18 +19904,6 @@ void ccMenuCtrl::ItemDrawMenu()
 void ccMenuCtrl::ItemDrawMenuDisp()
 {
     ccMenuList* ml;
-    ccItemList itlist[99];
-    int kn;
-    int ski;
-    char str[177];
-    int i;
-    ccItemList* il;
-    int x;
-    int y;
-    int df;
-    int n1;
-    int n0;
-    int my;
 
     ml = &menuList[menu];
     font->SetType(1);
@@ -19934,27 +19926,36 @@ void ccMenuCtrl::ItemDrawMenuDisp()
         font->MakeNum(0, 2, in);
         font->MakePacketStr((char*)"/", 0);
         font->MakeNum(0, 2, 40);
-    }
+        {
+            int ins;
+            int i;
 
-    {
-        int ins;
-        ccItemList* il;
-        int i;
-
-        ins = 0;
-        il = saveData->GetPlItemList();
-        for (i = 0; i < 99; il++, i++) {
-            if (il->category >= 0 && il->id >= 0 && il->num > 0) {
-                ins++;
+            ins = 0;
+            il = saveData->GetPlItemList();
+            for (i = 0; i < 99; il++, i++) {
+                if (il->category >= 0 && il->id >= 0 && il->num > 0) {
+                    ins++;
+                }
             }
-        }
 
-        font->SetPos(159, 56);
-        font->MakeNum(0, 2, ins);
-        font->MakePacketStr((char*)"/", 0);
-        font->MakeNum(0, 2, 99);
+            font->SetPos(159, 56);
+            font->MakeNum(0, 2, ins);
+            font->MakePacketStr((char*)"/", 0);
+            font->MakeNum(0, 2, 99);
+        }
     }
 
+    int n0;
+    int n1;
+    int x;
+    int df;
+    ccItemList itlist[99];
+    int kn;
+    int ski;
+    char str[177];
+    int my;
+
+    n0 = 0; // FAKEMATCH
     if (exceptionDisp == 1) {
         menuWindow->SetColor(7);
         menuKanji->SetColor(7);
@@ -19996,7 +19997,8 @@ void ccMenuCtrl::ItemDrawMenuDisp()
         menuKanji->SetClm(16, 0, 0, 1);
         x = (ml->page + 2) * 14 + 39;
         menuKanji->SetPos(x, 84.0f);
-        menuKanji->MakePacket(0, 1);
+        my = 0;
+        menuKanji->MakePacket(my, 1);
         menuKanji->Extract(ccKanjiStrSeparate(itemMenuTag, ml->page));
     }
 
@@ -20013,6 +20015,11 @@ void ccMenuCtrl::ItemDrawMenuDisp()
     menuWindow->DispSelectCursol(39.0f, (ml->select - ml->dy) * 20 + 112, n1, ml->select + (ml->page << 8), alpha, df);
     SetPlItemList(ml->page, itlist, 0);
     if (kanjiAlpha > 0) {
+        int i;
+        ccItemList* il;
+        int x;
+        int y;
+
         kn = 0;
         ski = 0;
         settingKanji[0]->SetClm(16, 0, 0, 1);
@@ -20054,7 +20061,8 @@ void ccMenuCtrl::ItemDrawMenuDisp()
                 itemIcon->MakePacket(ccGetItemIcon(il->category, il->id), 1);
                 settingKanji[ski]->SetPos(67.0f, y);
                 settingKanji[ski]->MakePacket(kn, 1);
-                font->SetPos(235, y);
+                x = 235;
+                font->SetPos(x, y);
                 font->MakeNum(0, 2, il->num);
                 kn++;
                 if (kn >= 8) {
@@ -22682,6 +22690,10 @@ static void ccThGtHackMenu(ccTscb* tscb)
 // Button legend only
 void ccMenuCtrl::GtHackMenuDisp()
 {
+    float x;
+    float y;
+
+    y = x = 0.0f; // FAKEMATCH
     menuKanji->kt = 0;
     menuKanji->Extract(gtHackStr);
     menuKanji->SetClm(12, 0, 0, 1);
