@@ -9735,11 +9735,19 @@ static inline void MapBlockBy(float y, float x, float size)
     j = (int)(y / size);
 }
 
-static inline void GetMapInfo(DUNGEON* d, int y, int x, unsigned char& here, unsigned char& next, unsigned char& dir)
+static inline unsigned char MapHere(DUNGEON* d, int y, int x)
 {
-    here = d->realmap[d->level][x][y].here;
-    next = d->realmap[d->level][x][y].next;
-    dir = d->realmap[d->level][x][y].d;
+    return d->realmap[d->level][x][y].here;
+}
+
+static inline unsigned char MapNext(DUNGEON* d, int y, int x)
+{
+    return d->realmap[d->level][x][y].next;
+}
+
+static inline unsigned char MapDir(DUNGEON* d, int y, int x)
+{
+    return d->realmap[d->level][x][y].d;
 }
 
 int DUNGEON::GotoNextRoom(float* nxt, float* now)
@@ -9757,7 +9765,9 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
     ccDummyPosRotChunk* dmyPosRot;
 
     MapBlockBy(30000.0f + -1.0f * now[1], 30000.0f + now[0], blocksize);
-    GetMapInfo(this, (int)(now[1] / blocksize), (int)(now[0] / blocksize), here, next, direc);
+    here = MapHere(this, (int)(now[1] / blocksize), (int)(now[0] / blocksize));
+    next = MapNext(this, (int)(now[1] / blocksize), (int)(now[0] / blocksize));
+    direc = MapDir(this, (int)(now[1] / blocksize), (int)(now[0] / blocksize));
     p[0] = pos[level][here][0];
     p[1] = pos[level][here][1];
     worldman->SetPrevRoom(p);
