@@ -947,7 +947,7 @@ static inline void SetEffLayerView(ccStream* ccs)
 
 class ccEffect;
 
-static inline ccStream* GetSceneStream(const char* name)
+static ccStream* GetSceneStream(const char* name)
 {
     ccStream* stream;
     char ccsName[16];

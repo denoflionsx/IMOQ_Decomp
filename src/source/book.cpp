@@ -1211,7 +1211,7 @@ void BOOK::GetBook04Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
     }
 }
 
-inline void BOOK::GetBook05Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
+void BOOK::GetBook05Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
 {
     char str[128];
     char tmp[128];
