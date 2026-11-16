@@ -1729,7 +1729,8 @@ void ccMmat::Duplicate(unsigned int dup, unsigned short type)
     __int128* dp1;
     int i;
 
-    if ((dup & 0x2000) && (data = material)) {
+    if ((dup & 0x2000) && material) {
+        data = material;
         material = new ccMaterial(*(ccMaterial*)data);
         if (dupFlag & 0x2000) {
             delete (ccMaterial*)data;
