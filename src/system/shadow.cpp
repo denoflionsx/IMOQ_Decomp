@@ -82,7 +82,7 @@ public:
     /* 0x70 */ sceVu0FVECTOR v3;
     /* 0x80 */ sceVu0FVECTOR n;
     /* 0x90 */ sceVu0FVECTOR n1;
-    /* 0xA0 */ float (*nTbl)[4];
+    /* 0xA0 */ sceVu0FVECTOR* nTbl;
     /* 0xB0 */ sceVu0IVECTOR iv1;
     /* 0xC0 */ sceVu0IVECTOR iv2;
     /* 0xD0 */ sceVu0IVECTOR iv3;
@@ -298,7 +298,7 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
     void* dp;
     sdnVif0* nv0;
 
-    float(*nd)[4];
+    sceVu0FVECTOR* nd;
 
     mmat->vertexData = 0;
     mmat->normalData = 0;

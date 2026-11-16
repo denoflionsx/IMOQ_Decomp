@@ -800,7 +800,7 @@ static int ccCheckTargetRange(ccChar* cmnd)
         if (checkCameraType() != 1) {
             float rd;
             float dirc;
-            float dircPl[4];
+            sceVu0FVECTOR dircPl;
             float ds;
 
             rd = 300.0f;
@@ -846,7 +846,7 @@ static int ccCheckTargetRange(ccChar* cmnd)
         else {
             float rd;
             float dirc;
-            float dircPl[4];
+            sceVu0FVECTOR dircPl;
             float ds;
 
             rd = 500.0f;
@@ -1296,7 +1296,7 @@ int ccCalcTagPosChar(ccChar* cmnd, int (&hv)[4], float* ofs, int fl)
 {
     class S {
     public:
-        float pos[4];
+        sceVu0FVECTOR pos;
         int hv[4];
     };
     S* s;

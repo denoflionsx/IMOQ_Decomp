@@ -2798,7 +2798,7 @@ void ccBoss02Slave::EnemyBurst()
     ccSeOn3DNote(66, pos, 45);
 }
 
-void ccBoss02Slave::GetPosRot(float (*Getpos)[4], float (*Getrot)[4])
+void ccBoss02Slave::GetPosRot(sceVu0FVECTOR* Getpos, sceVu0FVECTOR* Getrot)
 {
     ARRAY_ASSIGN(*Getpos, pos);
     ARRAY_ASSIGN(*Getrot, dirc);

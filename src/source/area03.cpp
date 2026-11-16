@@ -38,11 +38,11 @@ EVENTAREA03::EVENTAREA03()
     int r;
     int g;
     int b;
-    float amb[4];
+    sceVu0FVECTOR amb;
     ccDistantLight* dist;
     ccOmniLight* omni;
-    float pos[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
-    float rot[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
 
     cnt = 0;
     flag = GetGateMark(saveData, game->server) & 0x800;
@@ -101,7 +101,7 @@ EVENTAREA03::EVENTAREA03()
     bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
     objTexGrp = 0;
     floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
-    float tpos[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR tpos = { 0.0f, 0.0f, 0.0f, 1.0f };
     worldman->SetStartPos(tpos);
 }
 
@@ -111,8 +111,8 @@ EVENTAREA03::~EVENTAREA03()
 
 void EVENTAREA03::DrawBG()
 {
-    float pos[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
-    float rot[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
 
     pos[0] = 0.0f;
     pos[1] = 0.0f;
@@ -148,13 +148,13 @@ void EVENTAREA03::DrawFloor()
 void EVENTAREA03::Draw()
 {
     int i;
-    float dirc[4];
-    float area03CamViewStart[4] = { 1322.0f, -1128.0f, 1014.0f, 0.0f };
-    float area03CamPosStart[4] = { 1678.0f, -1433.0f, 1188.0f, 0.0f };
-    float area03CamViewEnd[4] = { -210.0f, 167.0f, 36.0f, 0.0f };
-    float area03CamPosEnd[4] = { 162.0f, -133.0f, 178.0f, 0.0f };
-    float view[4];
-    float pos[4];
+    sceVu0FVECTOR dirc;
+    sceVu0FVECTOR area03CamViewStart = { 1322.0f, -1128.0f, 1014.0f, 0.0f };
+    sceVu0FVECTOR area03CamPosStart = { 1678.0f, -1433.0f, 1188.0f, 0.0f };
+    sceVu0FVECTOR area03CamViewEnd = { -210.0f, 167.0f, 36.0f, 0.0f };
+    sceVu0FVECTOR area03CamPosEnd = { 162.0f, -133.0f, 178.0f, 0.0f };
+    sceVu0FVECTOR view;
+    sceVu0FVECTOR pos;
     float time;
 
     if (!flag) {

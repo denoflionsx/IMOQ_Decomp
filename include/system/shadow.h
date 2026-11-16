@@ -344,11 +344,11 @@ public:
 
 class Spad01 {
 public:
-    /* 0x000 */ float cs[4][4];
-    /* 0x040 */ float lc[4][4];
-    /* 0x080 */ float ls[4][4];
-    /* 0x0C0 */ float m0[4][4];
-    /* 0x100 */ float m1[4][4];
+    /* 0x000 */ sceVu0FMATRIX cs;
+    /* 0x040 */ sceVu0FMATRIX lc;
+    /* 0x080 */ sceVu0FMATRIX ls;
+    /* 0x0C0 */ sceVu0FMATRIX m0;
+    /* 0x100 */ sceVu0FMATRIX m1;
     /* 0x140 */ float ln[4];
     /* 0x150 */ float bbox[3][4];
     /* 0x180 */ float sv[4];
@@ -374,7 +374,7 @@ public:
     /* 0x20 */ float clipZ[4];
     /* 0x30 */ float clipMin[4];
     /* 0x40 */ float clipMax[4];
-    /* 0x50 */ float local_screen[4][4];
+    /* 0x50 */ sceVu0FMATRIX local_screen;
     /* 0x90 */ ulong gtag0[2];
     /* 0xA0 */ ulong gtag1[2];
     /* 0xB0 */ ulong color0;

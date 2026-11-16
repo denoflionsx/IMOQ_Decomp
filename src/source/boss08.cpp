@@ -793,7 +793,7 @@ static void _calcJumpPos(float* pos, ccJumpData* d)
 void ccBoss08::WaveFuncCB(ccAnm* anm, float* pos)
 {
     ccBossCam* cam;
-    float v[4];
+    sceVu0FVECTOR v;
 
     if (anm->frameNow == 8) {
         ccBossSkillDamage(cmn_thisPtr, pos, 27);

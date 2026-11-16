@@ -192,7 +192,7 @@ int kyviaGomora::StartInit()
     int CharFlg;
     int flg;
     int n;
-    float DmyPos[4];
+    sceVu0FVECTOR DmyPos;
 
     CharFlg = 0; // FAKEMATCH
     GomoraList = MasterList[NowListNum];
@@ -302,8 +302,8 @@ int kyviaGomora::StartInit()
     sceVu0AddVector(DmyPos, pos, DmyPos);
     InitAfterImage(anm, 40);
     if (KyviaExFlg) {
-        float mat[4][4];
-        float OffSetPos[4];
+        sceVu0FMATRIX mat;
+        sceVu0FVECTOR OffSetPos;
         float Z;
 
         Z = ccRandF(1.5f);
@@ -318,7 +318,7 @@ int kyviaGomora::StartInit()
         sceVu0CopyVector(DiscPos, pos);
     }
     else {
-        float mat[4][4];
+        sceVu0FMATRIX mat;
         float Zrot;
         ccParticleGenerator* gp;
 
@@ -472,8 +472,8 @@ static inline void ChangeActionAndSlow(ccBoss* boss, int action, int forbid, int
 void kyviaGomora::Action()
 {
     ccParticleGenerator* gp;
-    float OffSet[4];
-    float DeadVec[4];
+    sceVu0FVECTOR OffSet;
+    sceVu0FVECTOR DeadVec;
 
     switch (actNum) {
     case 0:
@@ -778,7 +778,7 @@ void kyviaGomora::Main()
 void kyviaGomora::Move()
 {
     float spd;
-    float hitVec[4];
+    sceVu0FVECTOR hitVec;
 
     ccTransPosW2P(posP, pos);
     if (moveSpd != 0.0f) {
@@ -1299,11 +1299,11 @@ void kyviaGomora::MoveSpline(float* point1, float* point2, float* point3, float*
 // Random point near DiscPos, then one of four offset patterns
 void kyviaGomora::SetSpPoint()
 {
-    float InitPos[4];
-    float NewPos[4];
-    float SetP[4];
-    float RndVector[4];
-    float InitMat[4][4];
+    sceVu0FVECTOR InitPos;
+    sceVu0FVECTOR NewPos;
+    sceVu0FVECTOR SetP;
+    sceVu0FVECTOR RndVector;
+    sceVu0FMATRIX InitMat;
     int Xmove;
     int Ymove;
     int Xmove2;
@@ -1499,7 +1499,7 @@ void kyviaGomora::SetSpPoint()
 // Attack path from the current position to AtkTarPos
 void kyviaGomora::SetAtkPoint()
 {
-    float RndVec[4];
+    sceVu0FVECTOR RndVec;
 
     ZERO_VECTOR(RndVec);
     sceVu0CopyVector(AtkVec1, pos);
@@ -1524,7 +1524,7 @@ void kyviaGomora::SetDiscPos(float* POS)
     sceVu0CopyVector(DiscPos, POS);
 }
 
-void kyviaGomora::SetMasterPos(float (*POS)[4])
+void kyviaGomora::SetMasterPos(sceVu0FVECTOR* POS)
 {
     CorePos = POS;
     sceVu0CopyVector(pos, *CorePos);

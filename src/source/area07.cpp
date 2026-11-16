@@ -55,7 +55,7 @@ LIGHT_INFO eventarea0702Light[3] = {
 EVENTAREA07::EVENTAREA07()
 {
     int i;
-    float rot[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
 
     anmFlag = 0;
     ccs = ccStream::GetCCSAdrs("se1_7_1");
@@ -105,7 +105,7 @@ void EVENTAREA07::ChangeBlock(int block)
     int b;
     ccDistantLight* dist;
     ccOmniLight* omni;
-    float amb[4];
+    sceVu0FVECTOR amb;
     ccDummyPosRotChunk* dmy;
 
     blk = block;
@@ -281,7 +281,7 @@ void EVENTAREA07::ChangeBlock(int block)
 void EVENTAREA07::DrawBG()
 {
     int i;
-    float rot[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
 
     i = fieldrand(25);
     if (dirc) {

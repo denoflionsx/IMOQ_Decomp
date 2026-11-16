@@ -158,7 +158,7 @@ public:
     /* 0x1D0 */ sceVu0FVECTOR m_scale;
     /* 0x1E0 */ ENTRYAFTERIMAGE_T m_eai;
     /* 0x230 */ int m_bDrawing;
-    /* 0x240 */ sceVu0FVECTOR dbg_mat[4];
+    /* 0x240 */ sceVu0FMATRIX dbg_mat;
     /* 0x280 */ void (*m_preDrawCB)(ccAnm*);
 
     ccBossAfterImageEx();

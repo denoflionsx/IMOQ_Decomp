@@ -667,7 +667,7 @@ void ccBoss07::OnThinkSacrifice()
 void ccBoss07::OnThinkWave()
 {
     unsigned int frameNow;
-    float v[4];
+    sceVu0FVECTOR v;
     int aws;
 
     switch (actProccess) {
@@ -729,8 +729,8 @@ inline void MagicCamPos(float* cp, float* tpos, float d)
 void ccBoss07::OnThinkSkill()
 {
     int cnt;
-    float vp[4];
-    float cp[4];
+    sceVu0FVECTOR vp;
+    sceVu0FVECTOR cp;
 
     cnt = actCount++;
     ccSetDirc(&dirc[2], targetDirc, 0x100);
@@ -836,8 +836,8 @@ void ccBoss07::OnThinkDashCenter()
 void ccBoss07::OnThinkMagic()
 {
     int cnt;
-    float vp[4];
-    float cp[4];
+    sceVu0FVECTOR vp;
+    sceVu0FVECTOR cp;
 
     cnt = actCount++;
     switch (actProccess) {
@@ -884,7 +884,7 @@ void ccBoss07::OnThinkMagic()
         }
 
         if (bossCam && cnt >= 100 && cnt <= 160) {
-            float v[4];
+            sceVu0FVECTOR v;
 
             v[0] = 35.0f;
             v[1] = 35.0f;
@@ -1097,7 +1097,7 @@ void ccBoss07::OnThinkTransfer()
         break;
     case 3:
         if (actProccess != 0) {
-            float v[4];
+            sceVu0FVECTOR v;
 
             v[0] = 35.0f;
             v[1] = 15.0f;
@@ -1114,8 +1114,8 @@ void ccBoss07::OnThinkTransfer()
         }
 
         if (anmStatus) {
-            float offset[4];
-            float mat[4][4];
+            sceVu0FVECTOR offset;
+            sceVu0FMATRIX mat;
 
             ZERO_VECTOR(offset);
             offset[0] = ccRandF(2000.0f);
@@ -1136,7 +1136,7 @@ void ccBoss07::OnThinkTransfer()
         }
 
         if (actCount > 45 && actProccess != 0) {
-            float v[4];
+            sceVu0FVECTOR v;
 
             v[0] = 35.0f;
             v[1] = 15.0f;
@@ -1332,7 +1332,7 @@ void ccBoss07::OnThinkEpitaph()
 
 void ccBoss07::OnThinkEpitaphWave()
 {
-    float v[4];
+    sceVu0FVECTOR v;
     int aws;
 
     switch (actProccess) {

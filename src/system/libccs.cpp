@@ -1821,8 +1821,8 @@ void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
 
     drawLayerList = layerList;
     if (!cptr) {
-        float pos[4] = { 0.0f, 0.0f, -100.0f, 1.0f };
-        float rot[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+        sceVu0FVECTOR pos = { 0.0f, 0.0f, -100.0f, 1.0f };
+        sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 0.0f };
 
         cptr = new ccCam(0);
         cptr->SetMatrix_PosRotXYZ(pos, rot);

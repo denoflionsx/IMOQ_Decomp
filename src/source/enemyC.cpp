@@ -427,8 +427,8 @@ static float wheelPos[4][4] = {
 
 void ccEnemyC::exclusive()
 {
-    float lpos[4];
-    float lmat[4][4];
+    sceVu0FVECTOR lpos;
+    sceVu0FMATRIX lmat;
     int i;
 
     if (wc) {

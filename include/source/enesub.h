@@ -20,7 +20,7 @@ public:
         /* 0x00 */ ulong ul64[2];
         /* 0x00 */ unsigned int ui32[4];
         /* 0x00 */ int i32[4];
-        /* 0x00 */ float fv[4];
+        /* 0x00 */ sceVu0FVECTOR fv;
     };
 }; /* size 0x10 */
 typedef char check_size_cczQW[sizeof(cczQW) == 0x10 ? 1 : -1];

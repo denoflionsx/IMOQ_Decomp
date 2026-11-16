@@ -211,8 +211,8 @@ void ccDamUprStr::CtrlAll()
     ccList2* nowl;
     ccList2* nextl;
     ccDamUprStr* damupr;
-    float vec[4];
-    float vec2[4];
+    sceVu0FVECTOR vec;
+    sceVu0FVECTOR vec2;
     int ivec[4];
     unsigned int chtype;
     int f;

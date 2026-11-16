@@ -1111,7 +1111,7 @@ void WORLD::DrawSubObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, flo
 
 void WORLD::DrawLakeOnMiniMap(int subx, int suby, int* xpos, int* ypos)
 {
-    float pos[4];
+    sceVu0FVECTOR pos;
     int x;
     int y;
     int i;
@@ -1155,7 +1155,7 @@ void WORLD::DrawCircleOnMiniMap(int subx, int suby, int* xpos, int* ypos)
     int circleX;
     int circleY;
     int posofs[18] = { 0, 0, -160, 0, 160, 0, 0, -160, 0, 160, -160, -160, 160, -160, -160, 160, 160, 160 };
-    float pos[4];
+    sceVu0FVECTOR pos;
     ccEntryObj* temp;
 
     minimap->SetTexPos(80, 0, 1);
@@ -1221,7 +1221,7 @@ void WORLD::DrawDungeonOnMiniMap(int subx, int suby, int* xpos, int* ypos)
 {
     int circleX;
     int circleY;
-    float pos[4];
+    sceVu0FVECTOR pos;
     int x;
     int y;
     int i;
@@ -1272,7 +1272,7 @@ void WORLD::DrawDungeonOnMiniMap(int subx, int suby, int* xpos, int* ypos)
 
 void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float rate)
 {
-    float pos[4];
+    sceVu0FVECTOR pos;
     float x;
     float y;
 
@@ -1608,9 +1608,9 @@ void WORLD::Quit()
 void CalcObjectVertexColor(float* amb, ccStream* ccs, ccObj* obj, ccDistantLight* light)
 {
     int i;
-    float n[4];
-    float color[4];
-    float direc[4];
+    sceVu0FVECTOR n;
+    sceVu0FVECTOR color;
+    sceVu0FVECTOR direc;
     ccModel* model;
     ccMmat* mmat;
     ccModelDmaColor* colorData;
@@ -1859,7 +1859,7 @@ void WORLD::Init()
         BG[5]->SetFogSw(0);
     }
 
-    float ambient[4];
+    sceVu0FVECTOR ambient;
     ccDistantLight* light;
     ccTexChunk* texc;
 
@@ -2495,7 +2495,7 @@ void WORLD::DrawMesh()
     int y;
     int k;
     int l;
-    float lp[4];
+    sceVu0FVECTOR lp;
 
     for (i = 0; i < KeyObjNum; i++) {
         if (fobj2[i]->type == 6) {
@@ -3005,8 +3005,8 @@ void WORLD::SetCenter(float x, float y)
 void WORLD::AddCenter(float x, float y)
 {
     int skip;
-    float ls[4] = { 0.0f, 0.0f, 2000.0f, 0.0f };
-    float le[4] = { 0.0f, 0.0f, -100.0f, 0.0f };
+    sceVu0FVECTOR ls = { 0.0f, 0.0f, 2000.0f, 0.0f };
+    sceVu0FVECTOR le = { 0.0f, 0.0f, -100.0f, 0.0f };
 
     skip = 0;
     ofs_x += x;
@@ -3056,10 +3056,10 @@ float WORLD::GetHeight(float xpos, float ypos)
         { 600.0f, 600.0f, 0.0f, 1.0f },
         { 0.0f, 0.0f, 0.0f, 1.0f },
     };
-    float ls[4];
-    float le[4];
-    float ln[4];
-    float n[4];
+    sceVu0FVECTOR ls;
+    sceVu0FVECTOR le;
+    sceVu0FVECTOR ln;
+    sceVu0FVECTOR n;
     float r;
     float x1;
     float y1;
@@ -3135,7 +3135,7 @@ void WORLD::SetFood()
     int k;
     ccSubstSearchResult result;
     ccCoord* coord;
-    float pos[4];
+    sceVu0FVECTOR pos;
     ccEntryParam param;
     int foodNum;
     int foodIndex[3];
@@ -3252,9 +3252,9 @@ void WORLD::SetSpecialObj()
     int idx;
     ccSubstSearchResult result;
     ccCoord* coord;
-    float pos[4];
-    float in0[4];
-    float in1[4];
+    sceVu0FVECTOR pos;
+    sceVu0FVECTOR in0;
+    sceVu0FVECTOR in1;
     ccEntryParam param;
 
     k = idx = 0; // FAKEMATCH
@@ -3557,7 +3557,7 @@ void WORLD::SetDungeonEnter(int index, FOBJECT_TABLE* tbl)
     int i;
     int x;
     int y;
-    float dpos[4];
+    sceVu0FVECTOR dpos;
     float dist;
 
     for (i = 0; i < 1; i++) {
@@ -3604,8 +3604,8 @@ void WORLD::SetDungeonEnter(int index, FOBJECT_TABLE* tbl)
         worldman->dungeonPos[i][0] = fp->wp[0];
         worldman->dungeonPos[i][1] = fp->wp[1];
         worldman->dungeonPos[i][2] = 0.0f;
-        float in0[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
-        float in1[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+        sceVu0FVECTOR in0 = { 0.0f, 0.0f, 0.0f, 0.0f };
+        sceVu0FVECTOR in1 = { 0.0f, 0.0f, 0.0f, 0.0f };
         ccDummyPosRotChunk* dmy;
 
         dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_inpoint0", 0);

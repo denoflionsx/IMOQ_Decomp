@@ -59,13 +59,13 @@ static void ccDestGimBox(ccEntryObj* obj)
 ccGimBox::ccGimBox(ccEntry* ent)
 {
     ccEntryParam* lep;
-    float lposp[4];
+    sceVu0FVECTOR lposp;
     ccCharBaseParam* bParam;
     ccStream* lccsc;
     ccClump* lclump;
     ccAnm* lanm;
-    char cmpName[30];
-    char anmName[30];
+    ccChunkName cmpName;
+    ccChunkName anmName;
     ccCondition* mycon;
 
     lep = ent->ep;
@@ -198,7 +198,7 @@ ccGimBox::ccGimBox(ccEntry* ent)
 void ccGimBox::breakObject()
 {
     ccCharBaseParam* bParam;
-    float lpos[4];
+    sceVu0FVECTOR lpos;
 
     sceVu0CopyVector(lpos, pos);
     bParam = base;
@@ -241,7 +241,7 @@ void ccGimBox::invokeTrap()
     ccChar* ltg;
     int smokeCol;
     ccCharBaseParam* bParam;
-    float lpos[4];
+    sceVu0FVECTOR lpos;
 
     ccSpcMessageOpenTrapBox();
     ltg = GetAffectPerson();
@@ -472,7 +472,7 @@ unsigned char ccGimBox::objectMain()
 
 unsigned char ccGimBox::virusMain()
 {
-    float effPos[4];
+    sceVu0FVECTOR effPos;
 
     if (affectFlag) {
         affectFlag = 0;

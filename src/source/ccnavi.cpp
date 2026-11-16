@@ -95,7 +95,7 @@ int ccNaviSearchNearLandmark(float* pos)
     int result;
     float d;
     float dist;
-    float tp[4];
+    sceVu0FVECTOR tp;
 
     result = -1;
     dist = 10000.0f;
@@ -124,7 +124,7 @@ int ccNaviSearchNearLandmarkN(float* pos, int n)
     int k;
     int result;
     float d;
-    float tp[4];
+    sceVu0FVECTOR tp;
     list* lp;
 
     lp = (list*)ccMalloc(n * sizeof(list));
@@ -203,9 +203,9 @@ int ccNavi::RouteSearchByMap(float* start, float* goal)
     int glp;
     int result;
     unsigned char* temp;
-    float sp[4];
-    float gp[4];
-    float tp[4];
+    sceVu0FVECTOR sp;
+    sceVu0FVECTOR gp;
+    sceVu0FVECTOR tp;
     int i;
     int nn;
 
@@ -588,7 +588,7 @@ float ccNavi::CheckDistMainLine(int ml, int sjct, int gjct)
     int j;
     unsigned char* m;
     float dn;
-    float tp[4];
+    sceVu0FVECTOR tp;
 
     dn = 0.0f;
     if (sjct == gjct) {
@@ -735,8 +735,8 @@ void ccNavi::SetDungeonMapInfo()
 
 int ccNavi::PathFindingInDungeon(float* s, float* g)
 {
-    float s2[4];
-    float g2[4];
+    sceVu0FVECTOR s2;
+    sceVu0FVECTOR g2;
 
     worldman->Get2DPos(s, s2);
     worldman->Get2DPos(g, g2);
@@ -1144,7 +1144,7 @@ int ccNavi::LinkNum(short* bp, int x, int y)
 
 void ccNavi::CheckBeaconPos(float* p, int n)
 {
-    float b[4];
+    sceVu0FVECTOR b;
 
     *(u_long128*)b = 0;
     b[0] = beacon.pos[route[n]].x;

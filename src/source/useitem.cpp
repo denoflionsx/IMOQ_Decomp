@@ -279,7 +279,7 @@ int ccCheckSkillUseful(int sid)
     ccSkillParam* sk;
     ccChar* cmnd;
     int i;
-    float pos[4];
+    sceVu0FVECTOR pos;
 
     ret = 0;
     if (sid > 0) {
@@ -353,7 +353,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
     int id;
     char str[52];
     char strNum[34];
-    float pos[4];
+    sceVu0FVECTOR pos;
 
     if (itemID >= 0) {
         if (cp == plw.pw) {

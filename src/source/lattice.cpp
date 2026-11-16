@@ -91,7 +91,7 @@ void ccLattice::MakePacket(int x, int a, int b, int k)
         ccQW v1;
         ccQW v2;
         ccQW c;
-        float tp[4];
+        sceVu0FVECTOR tp;
     };
     S* s;
     int ptr;

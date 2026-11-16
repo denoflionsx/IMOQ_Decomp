@@ -48,7 +48,7 @@ public:
     /* 0xF6 */ signed short grotSpd;
     /* 0x100 */ ccEntryParam entParam;
     /* 0x160 */ ccCharHit bodyHit;
-    /* 0x1B0 */ char (*anmTbl)[30];
+    /* 0x1B0 */ ccChunkName* anmTbl;
     /* 0x1B4 */ ccStream* ccsc2;
     /* 0x1B8 */ ccClump* clump2;
     /* 0x1BC */ ccAnm* anm2;
@@ -76,7 +76,7 @@ public:
     /* 0x0C */ ccEntryParam* ep;
     /* 0x10 */ ccStream* ccsc;
     /* 0x14 */ ccStream* ccsc2;
-    /* 0x18 */ char (*anm)[30];
+    /* 0x18 */ ccChunkName* anm;
     /* 0x20 */ ccChunkName clut;
     /* 0x40 */ ccFileList fileList;
 }; /* size 0x48 */

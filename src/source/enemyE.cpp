@@ -352,7 +352,7 @@ void ccEnemyE::note(ccAnmNote* note)
 {
     ccObj* lobj;
     ccEnemyDustInfo* linf;
-    float lpos[4];
+    sceVu0FVECTOR lpos;
     int i;
 
     if (wc) {

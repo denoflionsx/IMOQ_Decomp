@@ -719,11 +719,11 @@ void ccBossKyvia01::SwitchDeadCheck()
 void ccBossKyvia01::CheckDiscMove()
 {
     int flg;
-    float tempDiscPos[4];
-    float offMat[4][4];
-    float offSet[4];
-    float offSet2[4];
-    float offPos[4];
+    sceVu0FVECTOR tempDiscPos;
+    sceVu0FMATRIX offMat;
+    sceVu0FVECTOR offSet;
+    sceVu0FVECTOR offSet2;
+    sceVu0FVECTOR offPos;
     float rotZZ;
 
     coord->GetWorldPos(tempDiscPos);
@@ -1046,7 +1046,7 @@ void ccBossKyvia01::HandAtk()
 
 void ccBossKyvia01::LightAtk()
 {
-    float vec[4];
+    sceVu0FVECTOR vec;
     ccChar* ch;
     int charNum;
     int Rnd;
@@ -1275,7 +1275,7 @@ void ccBossKyvia01::LightAtk()
 
 void ccBossKyvia01::MegidFlame()
 {
-    float vec[4];
+    sceVu0FVECTOR vec;
 
     switch (actProccess) {
     case 0:

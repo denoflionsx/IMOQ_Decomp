@@ -641,10 +641,10 @@ int ccParticleForceField::Calc(void* p)
 {
     ccParticle* p2;
     ccParticleGenerator* gp;
-    float tt[4];
-    float nv[4];
-    float qq[4];
-    float mm[4][4];
+    sceVu0FVECTOR tt;
+    sceVu0FVECTOR nv;
+    sceVu0FVECTOR qq;
+    sceVu0FMATRIX mm;
     float f1;
     float f2;
     signed short ss;
@@ -2786,7 +2786,7 @@ inline void SetSyncPos2(ccParticleGenerator* gp, float* p)
     gp->syncPos2 = p;
 }
 
-void startParticleEffect2(float (*s)[4], float (*e)[4], int num, int* sw)
+void startParticleEffect2(sceVu0FVECTOR* s, sceVu0FVECTOR* e, int num, int* sw)
 {
     int i;
     ccParticleGenerator* gp;

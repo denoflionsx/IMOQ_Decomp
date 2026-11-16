@@ -150,9 +150,9 @@ void ccMcPart::fade()
 
 void ccMcPart::main()
 {
-    float lvec[4];
-    float lpos[4];
-    float lmat[4][4];
+    sceVu0FVECTOR lvec;
+    sceVu0FVECTOR lpos;
+    sceVu0FMATRIX lmat;
     signed short deg;
 
     ccTransPosFW2LW(eff->pos, eff->pos);
@@ -350,7 +350,7 @@ inline void ccMcPart::Create(ccStream*& s)
     eff = new ccEff((ccEffChunk*)s->GetChunkAdrsF("EFF_xmagpat1", 0), 0);
 }
 
-void ccMagicCircle::setPart(int ptype, float (*lmat)[4], int num)
+void ccMagicCircle::setPart(int ptype, sceVu0FVECTOR* lmat, int num)
 {
     ccMcPart* pa;
     int i;
@@ -383,7 +383,7 @@ void ccMagicCircle::setPart(int ptype, float (*lmat)[4], int num)
 
 void ccMagicCircle::createPart()
 {
-    float lmat[4][4];
+    sceVu0FMATRIX lmat;
 
     sceVu0UnitMatrix(lmat);
     lmat[3][0] = pos[0];
@@ -440,7 +440,7 @@ void ccMagicCircle::InitPart()
 ccMagicCircle::ccMagicCircle(ccEntry* ent)
 {
     ccEntryParam* lep;
-    float lposp[4];
+    sceVu0FVECTOR lposp;
 
     lep = ent->ep;
     ccEntryParamCopy(&entParam, lep);

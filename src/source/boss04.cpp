@@ -582,7 +582,7 @@ void ccBoss04::OnThinkDmg()
 
 void ccBoss04::OnThinkWave()
 {
-    float v[4];
+    sceVu0FVECTOR v;
     int aws;
 
     switch (actProccess) {
@@ -666,8 +666,8 @@ void ccBoss04::OnThinkPrediction()
     switch (actProccess) {
     case 0:
         if (cnt == 0) {
-            float cp[4];
-            float vp[4];
+            sceVu0FVECTOR cp;
+            sceVu0FVECTOR vp;
 
             targetChar = SelectTarget(0, 999999.0f);
             if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
@@ -711,9 +711,9 @@ void ccBoss04::OnThinkPrediction()
             ccChar* ch = SelectTarget(0, 999999.0f);
 
             if (ccCheckTarget(ch) && !ch->condition.dead) {
-                float vp[4];
-                float d[4];
-                float offset[4];
+                sceVu0FVECTOR vp;
+                sceVu0FVECTOR d;
+                sceVu0FVECTOR offset;
 
                 targetChar = ch;
                 CalcTargetInfo();
@@ -822,8 +822,8 @@ inline void ccBoss04::CalcAroundPos(float* cp, float dirc, float x, float z)
 void ccBoss04::OnThinkExecPrediction()
 {
     int count;
-    float vp[4];
-    float cp[4];
+    sceVu0FVECTOR vp;
+    sceVu0FVECTOR cp;
     int cnt;
     int bEnd;
 
@@ -946,10 +946,10 @@ int ccBoss04::OnMeteoSworm()
 {
     float t;
     int effId;
-    float sp[4];
-    float ep[4];
-    float cp[4];
-    float vp[4];
+    sceVu0FVECTOR sp;
+    sceVu0FVECTOR ep;
+    sceVu0FVECTOR cp;
+    sceVu0FVECTOR vp;
 
     t = 0.0f; // FAKEMATCH
     if (actSubProccess) {
@@ -1014,8 +1014,8 @@ int ccBoss04::OnIceBreak()
         break;
     case 1:
         if (actSubCount++ == 30) {
-            float d[4];
-            float tpos[4];
+            sceVu0FVECTOR d;
+            sceVu0FVECTOR tpos;
             float v;
             float genR;
             float outR;
@@ -1055,9 +1055,9 @@ int ccBoss04::OnIceBreak()
         }
 
         if (!m_effMagic->m_bEnabled) {
-            float tdirc[4];
-            float param[4];
-            float tpos[4];
+            sceVu0FVECTOR tdirc;
+            sceVu0FVECTOR param;
+            sceVu0FVECTOR tpos;
             int id;
 
             sceVu0CopyVector(tpos, targetPos);
@@ -1083,7 +1083,7 @@ int ccBoss04::OnIceBreak()
             for (i = 0; i < 3; i++) {
                 ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch)) {
-                    float tpos[4];
+                    sceVu0FVECTOR tpos;
 
                     sceVu0CopyVector(tpos, ch->pos);
                     id = ccBossEffIceBreakCreate(tpos, 2.0f);
@@ -1136,10 +1136,10 @@ int ccBoss04::OnIceBreak()
 int ccBoss04::OnThunderStorm()
 {
     int id;
-    float tpos[4];
-    float vp[4];
-    float d[4];
-    float offset[4];
+    sceVu0FVECTOR tpos;
+    sceVu0FVECTOR vp;
+    sceVu0FVECTOR d;
+    sceVu0FVECTOR offset;
 
     sceVu0CopyVector(tpos, targetPos);
     switch (actSubProccess) {
@@ -1181,12 +1181,12 @@ int ccBoss04::OnThunderStorm()
 int ccBoss04::OnGroundQuake()
 {
     int id;
-    float tpos[4];
-    float cp[4];
-    float vp[4];
-    float d[4];
-    float offset[4];
-    float v[4];
+    sceVu0FVECTOR tpos;
+    sceVu0FVECTOR cp;
+    sceVu0FVECTOR vp;
+    sceVu0FVECTOR d;
+    sceVu0FVECTOR offset;
+    sceVu0FVECTOR v;
 
     sceVu0CopyVector(tpos, targetPos);
     switch (actSubProccess) {
@@ -1224,9 +1224,9 @@ int ccBoss04::OnGroundQuake()
 
 void ccBoss04::OnMagicCamera(ccChar* tp)
 {
-    float cpos[4];
-    float tpos[4];
-    float vp[4];
+    sceVu0FVECTOR cpos;
+    sceVu0FVECTOR tpos;
+    sceVu0FVECTOR vp;
 
     if (!tp) {
         tp = targetChar;
@@ -1299,7 +1299,7 @@ void ccBoss04::OnThinkBackDash()
         EraseCmndTarget();
         SpdUp(150.0f, 150.0f);
         if (!IsValidArea(posP)) {
-            float cr[4];
+            sceVu0FVECTOR cr;
 
             cameraGetRot(cr, camID);
             moveDirc = 3.1415927f + cr[2];
@@ -1317,8 +1317,8 @@ void ccBoss04::OnThinkBackDash()
         }
 
         if (actCount % 10 == 0) {
-            float cr[4];
-            float v[4];
+            sceVu0FVECTOR cr;
+            sceVu0FVECTOR v;
 
             cameraGetRot(cr, camID);
             if (actProccess) {
@@ -1499,8 +1499,8 @@ void ccBoss04::OnThinkTransfer()
         break;
     }
     case 2: {
-        float offset[4];
-        float mat[4][4];
+        sceVu0FVECTOR offset;
+        sceVu0FMATRIX mat;
 
         ZERO_VECTOR(offset);
         sceVu0UnitMatrix(mat);
@@ -1517,7 +1517,7 @@ void ccBoss04::OnThinkTransfer()
         int num;
         int life;
         int type;
-        float d[4];
+        sceVu0FVECTOR d;
 
         ZERO_VECTOR(d);
         d[0] = 1.5707964f;
@@ -1534,7 +1534,7 @@ void ccBoss04::OnThinkTransfer()
     }
     case 4: {
         float rot;
-        float p[4];
+        sceVu0FVECTOR p;
 
         t = m_transparency;
         t += 0.016666668f;
@@ -1622,7 +1622,7 @@ void ccBoss04::OnThinkEpitaph()
 
 void ccBoss04::OnThinkEpitaphWave()
 {
-    float v[4];
+    sceVu0FVECTOR v;
     int aws;
 
     switch (actProccess) {
@@ -1673,7 +1673,7 @@ void ccBoss04::OnThinkEpitaphWave()
 
 void ccBoss04::OnThinkDashCenter()
 {
-    float tpP[4];
+    sceVu0FVECTOR tpP;
 
     SpdUp(50.0f, 50.0f);
     switch (actProccess) {
@@ -1738,9 +1738,9 @@ void ccBoss04::OnThinkDead()
 
 void ccBoss04::OnThinkSkill()
 {
-    float vp[4];
-    float d[4];
-    float offset[4];
+    sceVu0FVECTOR vp;
+    sceVu0FVECTOR d;
+    sceVu0FVECTOR offset;
     float height;
 
     ccSetDirc(&dirc[2], targetDirc, 0x100);
@@ -1804,9 +1804,9 @@ void ccBoss04::OnThinkSkill()
 void ccBoss04::OnThinkMagic()
 {
     int cnt;
-    float vp[4];
-    float d[4];
-    float offset[4];
+    sceVu0FVECTOR vp;
+    sceVu0FVECTOR d;
+    sceVu0FVECTOR offset;
     float height;
 
     cnt = actCount++;

@@ -6,7 +6,7 @@
 // Rotation axis of m; -1 if degenerate
 int EigenVector(float* t, float* v0, float (*m)[4])
 {
-    float me[4][4];
+    sceVu0FMATRIX me;
     float v1[4];
     float nv[4];
     int i;
@@ -69,10 +69,10 @@ void EigenVec2Mat(float (*smat)[4], float* ev, float* t)
 
 void m2a(float* a, float (*m)[4])
 {
-    float r1[4][4];
-    float eig[4][4];
-    float ieig[4][4];
-    float xrot[4][4];
+    sceVu0FMATRIX r1;
+    sceVu0FMATRIX eig;
+    sceVu0FMATRIX ieig;
+    sceVu0FMATRIX xrot;
     float vt[4];
 
     if (EigenVector(a, vt, m) < 0) {

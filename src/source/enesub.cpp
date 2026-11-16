@@ -95,7 +95,7 @@ static double DroppedDouble(double a, double b)
 unsigned int hsv2rgb(unsigned int col)
 {
     int ivec[4];
-    float fvec[4];
+    sceVu0FVECTOR fvec;
     float p1;
     float p2;
     float p3;
@@ -341,12 +341,12 @@ void eneSplineH(float* dp, float* p0, float* p1, float* p2, float* p3, float t, 
 {
     float t2;
     float t3;
-    float m0[4];
-    float m1[4];
-    float b0[4];
-    float b1[4];
-    float b2[4];
-    float b3[4];
+    sceVu0FVECTOR m0;
+    sceVu0FVECTOR m1;
+    sceVu0FVECTOR b0;
+    sceVu0FVECTOR b1;
+    sceVu0FVECTOR b2;
+    sceVu0FVECTOR b3;
     float lf;
 
     t2 = t * t;
@@ -686,9 +686,9 @@ void ccPrimRadiate::create()
 {
     class S {
     public:
-        float rot[4];
-        float vec[4];
-        float mat0[4][4];
+        sceVu0FVECTOR rot;
+        sceVu0FVECTOR vec;
+        sceVu0FMATRIX mat0;
     };
     S* s;
 
@@ -725,13 +725,13 @@ void ccPrimRadiate::create()
     ccSys->spadAdrs = (upointer)s;
 }
 
-void ccPrimRadiate::createPlate(float (*mat0)[4])
+void ccPrimRadiate::createPlate(sceVu0FVECTOR* mat0)
 {
     ccPrimPart* lc;
-    float vec[4];
-    float mat1[4][4];
-    float bmat0[4][4];
-    float bmat[4][4];
+    sceVu0FVECTOR vec;
+    sceVu0FMATRIX mat1;
+    sceVu0FMATRIX bmat0;
+    sceVu0FMATRIX bmat;
     float ang;
     float yoffs;
     float zoffs;
@@ -846,13 +846,13 @@ void ccPrimRadiate::createPlate(float (*mat0)[4])
     }
 }
 
-void ccPrimRadiate::createRing(float (*mat0)[4])
+void ccPrimRadiate::createRing(sceVu0FVECTOR* mat0)
 {
     ccPrimPart* lc;
-    float vec[4];
-    float mat1[4][4];
-    float bmat[4][4];
-    float bmat0[4][4];
+    sceVu0FVECTOR vec;
+    sceVu0FMATRIX mat1;
+    sceVu0FMATRIX bmat;
+    sceVu0FMATRIX bmat0;
     float ang;
     float zoffs;
     float coffs;
@@ -950,7 +950,7 @@ void ccPrimRadiate::disp(ccPrimPart* ptop)
         cczQW c2;
         cczQW c3;
         cczQW c4;
-        float tp[4];
+        sceVu0FVECTOR tp;
     };
     S* s;
     ccPrimPart* lc;
@@ -1014,7 +1014,7 @@ int ccCheckDustColor(ccChar* tp)
 {
     int c;
     int ha;
-    float p[4];
+    sceVu0FVECTOR p;
 
     sceVu0CopyVector(p, tp->pos);
     ccLandHitCheck(p, 0x20000000);
@@ -1055,9 +1055,9 @@ void ccEnemyEffDust(float* lpos, int num, float scale, int life, int ptcl)
 {
     class S {
     public:
-        float pos[4];
-        float spd[4];
-        float mat[4][4];
+        sceVu0FVECTOR pos;
+        sceVu0FVECTOR spd;
+        sceVu0FMATRIX mat;
     };
     S* s;
     int i;
@@ -1087,9 +1087,9 @@ void ccEnemyEffDustRing(float* lpos, float scale, float radius, int div, int lif
 {
     class S {
     public:
-        float pos[4];
-        float spd[4];
-        float mat[4][4];
+        sceVu0FVECTOR pos;
+        sceVu0FVECTOR spd;
+        sceVu0FMATRIX mat;
     };
     S* s;
     float lrad;
@@ -1130,9 +1130,9 @@ void ccEnemyEffDustRing(ccChar* chr, float* opos, float scale, float radius, int
 {
     class S {
     public:
-        float pos[4];
-        float vec[4];
-        float mat[4][4];
+        sceVu0FVECTOR pos;
+        sceVu0FVECTOR vec;
+        sceVu0FMATRIX mat;
     };
     S* s;
 
@@ -1194,9 +1194,9 @@ void ccEnemyDustCtrl::ctrl(ccEntryObj* lobj, int note)
 {
     class S {
     public:
-        float pos[4];
-        float vec[4];
-        float mat[4][4];
+        sceVu0FVECTOR pos;
+        sceVu0FVECTOR vec;
+        sceVu0FMATRIX mat;
     };
     ccEnemy* ene;
     ccEnemyDust* ldp;
@@ -1282,11 +1282,11 @@ float ccPiLimit(float rot)
     return rot;
 }
 
-void lwmat2lmat(float (*lmat)[4], int type)
+void lwmat2lmat(sceVu0FVECTOR* lmat, int type)
 {
-    float ltrans[4];
-    float lrot[4];
-    float umat[4][4];
+    sceVu0FVECTOR ltrans;
+    sceVu0FVECTOR lrot;
+    sceVu0FMATRIX umat;
 
     sceVu0CopyVector(ltrans, lmat[3]);
     switch (type) {
@@ -1304,7 +1304,7 @@ void lwmat2lmat(float (*lmat)[4], int type)
     }
 }
 
-void ccSetMat2Rot(float (*mat)[4], float* rot)
+void ccSetMat2Rot(sceVu0FVECTOR* mat, float* rot)
 {
     struct S {
         sceVu0FMATRIX m;
@@ -1342,9 +1342,9 @@ void ccSetMat2Rot(float (*mat)[4], float* rot)
 
 static void mov2rot(float* mov, float* rot, float*)
 {
-    float lmat[4][4];
-    float lvec[4];
-    float lrot[4];
+    sceVu0FMATRIX lmat;
+    sceVu0FVECTOR lvec;
+    sceVu0FVECTOR lrot;
     float xx0;
     float yy0;
     float zz0;
@@ -1440,9 +1440,9 @@ inline void ccSetBreathAxis(float (*lmat)[4], int axis)
     lmat[3][0] = 0.0f;
 }
 
-void ccEnemyBrPart::init(float (*lmat)[4], ccEnemyBrParam* pa)
+void ccEnemyBrPart::init(sceVu0FVECTOR* lmat, ccEnemyBrParam* pa)
 {
-    float lpos[4];
+    sceVu0FVECTOR lpos;
 
     status = 1;
     actNum = 1;
@@ -1507,16 +1507,16 @@ void ccEnemyBrPart::move()
 {
     class S {
     public:
-        float m[4][4];
+        sceVu0FMATRIX m;
         float t[4];
-        float pos[4];
+        sceVu0FVECTOR pos;
     };
     float hrw;
     float hrf;
     S* s;
     float lrad;
     float lrate;
-    float lpp[4];
+    sceVu0FVECTOR lpp;
 
     s = (S*)ccSpadAlloc(sizeof(S));
     switch (actNum) {
@@ -1599,10 +1599,10 @@ void ccEnemyBrPart::explode()
 {
     class S {
     public:
-        float m[4][4];
+        sceVu0FMATRIX m;
         float t[4];
-        float pos[4];
-        float spd[4];
+        sceVu0FVECTOR pos;
+        sceVu0FVECTOR spd;
     };
     S* s;
     float lrad;
@@ -1931,8 +1931,8 @@ void ccEnemyWeapon::init(int stype)
 // Edge position along the blade's longest axis, 0 to 1
 void ccEnemyWeapon::setEdgeRate()
 {
-    float lv0[4];
-    float lv1[4];
+    sceVu0FVECTOR lv0;
+    sceVu0FVECTOR lv1;
     float xl;
     float yl;
     float zl;
@@ -2141,7 +2141,7 @@ void ccEnemyWeapon::makePacketCell(ccPrimVert* lv0, int k)
         cczQW v2;
         cczQW c1;
         cczQW c2;
-        float tp[4];
+        sceVu0FVECTOR tp;
     };
     S* s;
     ccPrimVert* lv1;
@@ -2229,8 +2229,8 @@ void ccEnemyWeapon::setCell()
 {
     ccEnemyCell* lc;
     ccPrimVert* lv;
-    float lpos[4];
-    float lmat[4][4];
+    sceVu0FVECTOR lpos;
+    sceVu0FMATRIX lmat;
     int i;
     ccPrimVert* lv0;
     ccPrimVert* lv1;
@@ -2414,8 +2414,8 @@ void ccEnemyWeapon::ctrlRadiate()
 {
     ccEnemyCell llc;
     ccPrimVert* lv;
-    float lpos[4];
-    float lmat[4][4];
+    sceVu0FVECTOR lpos;
+    sceVu0FMATRIX lmat;
     int i;
     ccPrimVert* lv0;
     ccPrimVert* lv1;

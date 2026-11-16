@@ -37,7 +37,7 @@ public:
     /* 0x10 */ sceVu0FVECTOR pos;
     /* 0x20 */ sceVu0FVECTOR rot;
     /* 0x30 */ float clip;
-    /* 0x40 */ sceVu0FVECTOR local_world[4];
+    /* 0x40 */ sceVu0FMATRIX local_world;
     /* 0x80 */ ccDrawModelParam param;
 
     STATICMODEL(ccStream* ccs, STATIC_MODEL_INFO* info);

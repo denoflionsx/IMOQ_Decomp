@@ -697,10 +697,10 @@ int ccSpcChar::HitCheck(float* movePos)
     int msk;
     float dd;
     float spd;
-    float ap[4];
-    float bp[4];
-    float hp1[4];
-    float hp2[4];
+    sceVu0FVECTOR ap;
+    sceVu0FVECTOR bp;
+    sceVu0FVECTOR hp1;
+    sceVu0FVECTOR hp2;
 
     result = 0;
     sceVu0CopyVector(hp1, movePos);

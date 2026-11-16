@@ -35,11 +35,11 @@ EVENTAREA01::EVENTAREA01()
     int r;
     int g;
     int b;
-    float amb[4];
+    sceVu0FVECTOR amb;
     ccDistantLight* dist;
     ccOmniLight* omni;
-    float pos[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
-    float rot[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
 
     ccs = ccStream::GetCCSAdrs("se1_1");
     r = 30;
@@ -134,8 +134,8 @@ EVENTAREA01::~EVENTAREA01()
 
 void EVENTAREA01::DrawBG()
 {
-    float pos[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
-    float rot[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
 
     pos[0] = 0.0f;
     pos[1] = 0.0f;

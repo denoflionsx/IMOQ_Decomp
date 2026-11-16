@@ -765,7 +765,7 @@ void ccBossKyvia02::SwitchDeadCheck()
 void ccBossKyvia02::CheckDiscMove()
 {
     int flg;
-    float tempDiscPos[4];
+    sceVu0FVECTOR tempDiscPos;
 
     coord->GetWorldPos(tempDiscPos);
     sceVu0AddVector(DiscPos, tempDiscPos, pos);
@@ -812,10 +812,10 @@ void ccBossKyvia02::CheckDiscMove()
             }
         }
         else {
-            float offMat[4][4];
-            float offSet[4];
-            float offSet2[4];
-            float offPos[4];
+            sceVu0FMATRIX offMat;
+            sceVu0FVECTOR offSet;
+            sceVu0FVECTOR offSet2;
+            sceVu0FVECTOR offPos;
             float rotZZ;
 
             if (DiscExFlg) {
@@ -858,10 +858,10 @@ void ccBossKyvia02::CheckDiscMove()
                 LockPlayer(0);
                 break;
             case 20: {
-                float offMat[4][4];
-                float offSet[4];
-                float offSet2[4];
-                float offPos[4];
+                sceVu0FMATRIX offMat;
+                sceVu0FVECTOR offSet;
+                sceVu0FVECTOR offSet2;
+                sceVu0FVECTOR offPos;
                 float rotZZ;
 
                 if (DiscExFlg) {
@@ -1150,7 +1150,7 @@ void ccBossKyvia02::HandAtk()
 
 void ccBossKyvia02::LightAtk()
 {
-    float vec[4];
+    sceVu0FVECTOR vec;
     ccChar* ch;
     int charNum;
     int Rnd;
@@ -1382,7 +1382,7 @@ void ccBossKyvia02::LightAtk()
 
 void ccBossKyvia02::MegidFlame()
 {
-    float vec[4];
+    sceVu0FVECTOR vec;
 
     switch (actProccess) {
     case 0:
@@ -1574,9 +1574,9 @@ void ccBossKyvia02::ThunderboltAtk()
         break;
     case 1:
         if (SlaveCore->CoreState == 6) {
-            float Lpos[4];
-            float Lrot[4];
-            float mat[4][4];
+            sceVu0FVECTOR Lpos;
+            sceVu0FVECTOR Lrot;
+            sceVu0FMATRIX mat;
 
             sceVu0UnitMatrix(mat);
             ClearVector(Lpos);
@@ -1605,11 +1605,11 @@ void ccBossKyvia02::ThunderboltAtk()
         }
         break;
     case 50: {
-        float Ltemp[4];
-        float Ltempview[4];
-        float Lpos[4];
-        float Lrot[4];
-        float mat[4][4];
+        sceVu0FVECTOR Ltemp;
+        sceVu0FVECTOR Ltempview;
+        sceVu0FVECTOR Lpos;
+        sceVu0FVECTOR Lrot;
+        sceVu0FMATRIX mat;
 
         cameraGetPos(Ltemp, camID);
         sceVu0UnitMatrix(mat);
@@ -1626,7 +1626,7 @@ void ccBossKyvia02::ThunderboltAtk()
         bossCam->SetFreeCamPosView(Ltemp, Ltempview);
         if (ThunderSound()) {
             ccBossEffThunderbolt* bolt;
-            float boltvec[4];
+            sceVu0FVECTOR boltvec;
             int bossNo;
 
             actProccess = 3;
@@ -1642,8 +1642,8 @@ void ccBossKyvia02::ThunderboltAtk()
     }
     case 2: {
         ccBossEffThunderbolt* bolt;
-        float boltvec[4];
-        float boltpos[4];
+        sceVu0FVECTOR boltvec;
+        sceVu0FVECTOR boltpos;
         int bossNo;
         unsigned char t_flg;
         ccChar* ch;

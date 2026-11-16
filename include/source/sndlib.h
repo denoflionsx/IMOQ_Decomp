@@ -94,7 +94,7 @@ public:
     /* 0x104 */ char playtype;
     /* 0x105 */ char stageParam;
     /* 0x108 */ int free[4];
-    /* 0x120 */ float freeVec[4] __attribute__((aligned(16))); // sceVu0FVECTOR
+    /* 0x120 */ sceVu0FVECTOR freeVec; // sceVu0FVECTOR
     /* 0x130 */ unsigned char rpcCmd;
     /* 0x131 */ unsigned char rpcCmd3;
     /* 0x132 */ unsigned char waterFlag;

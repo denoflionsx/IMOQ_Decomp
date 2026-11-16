@@ -60,8 +60,8 @@ EVENTAREA02::EVENTAREA02()
     int r;
     int g;
     int b;
-    float pos[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
-    float rot[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     unsigned int fogcolor;
     ccDummyPosRotChunk* dmy;
 
@@ -119,7 +119,7 @@ void EVENTAREA02::ChangeBlock(int block)
     int i;
     ccDistantLight* dist;
     ccOmniLight* omni;
-    float amb[4];
+    sceVu0FVECTOR amb;
 
     blk = block;
     for (i = 0; i < 50; i++) {
@@ -257,13 +257,13 @@ void EVENTAREA02::ChangeBlock(int block)
 void EVENTAREA02::DrawLensFlare()
 {
     int i;
-    float cpos[4];
-    float crot[4];
-    float lpos[4];
+    sceVu0FVECTOR cpos;
+    sceVu0FVECTOR crot;
+    sceVu0FVECTOR lpos;
     ccDummyPosChunk* dmy;
-    float m[4][4];
-    float viewPos[4];
-    float targetPos[4];
+    sceVu0FMATRIX m;
+    sceVu0FVECTOR viewPos;
+    sceVu0FVECTOR targetPos;
     float dist[6] = { 0.2f, 0.3f, 0.5f, 0.55f, 0.75f, 0.8f };
 
     dmy = (ccDummyPosChunk*)GetChunk(ccs, "DMY_se1_2lig1point");
@@ -302,8 +302,8 @@ void EVENTAREA02::DrawLensFlare()
 void EVENTAREA02::DrawBG()
 {
     int i;
-    float pos[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
-    float rot[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
 
     pos[0] = 0.0f;
     pos[1] = 0.0f;
@@ -399,8 +399,8 @@ void EVENTAREA02::Draw()
     DrawObj2();
     worldman->SetActiveLayer(2);
     DrawObj();
-    float rot[4] = { 0.0f, 3.14f, -3.14f, 0.0f };
-    float pos[4] = { 0.0f, 5400.0f, 0.0f, 0.0f };
+    sceVu0FVECTOR rot = { 0.0f, 3.14f, -3.14f, 0.0f };
+    sceVu0FVECTOR pos = { 0.0f, 5400.0f, 0.0f, 0.0f };
     if (revAnm) {
         revAnm->AnimateForward();
         revAnm->SetMatrix_PosRotZYX(pos, rot);

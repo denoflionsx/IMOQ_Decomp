@@ -409,8 +409,8 @@ void ccBoss01::PreDrawAnm()
 
 void ccBoss01::DrawCross()
 {
-    float posW01[4];
-    float posW02[4];
+    sceVu0FVECTOR posW01;
+    sceVu0FVECTOR posW02;
 
     if (actNum == 3) {
         if (actProccess == 0) {
@@ -603,7 +603,7 @@ void ccBoss01::OnThinkEpitaphNeutral()
 void ccBoss01::OnThinkEpitaphWave()
 {
     int aws;
-    float v[4];
+    sceVu0FVECTOR v;
 
     switch (actProccess) {
     case 0:
@@ -766,8 +766,8 @@ void ccBoss01::OnThinkEscape()
 void ccBoss01::OnThinkRandDrive()
 {
     float next;
-    float mat[4][4];
-    float offset[4];
+    sceVu0FMATRIX mat;
+    sceVu0FVECTOR offset;
 
     if (centerDist > 1000.0f) {
         ClearVector(moveVector);
@@ -953,7 +953,7 @@ void ccBoss01::OnThinkWander()
 
 void ccBoss01::OnThinkDash()
 {
-    float tpP[4];
+    sceVu0FVECTOR tpP;
 
     SpdUp(50.0f, 50.0f);
     switch (actProccess) {
@@ -1032,7 +1032,7 @@ void ccBoss01::OnCrossAtk()
 
 void ccBoss01::OnWaveAtk()
 {
-    float v[4];
+    sceVu0FVECTOR v;
 
     int aws;
 
@@ -1165,8 +1165,8 @@ void ccBoss01::OnMagicAtk()
         break;
     case 1:
         if (actCount++ == 30) {
-            float d[4];
-            float tpos[4];
+            sceVu0FVECTOR d;
+            sceVu0FVECTOR tpos;
             float v;
             float genR;
             float outR;
@@ -1206,9 +1206,9 @@ void ccBoss01::OnMagicAtk()
         }
 
         if (!m_effForce->m_bEnabled) {
-            float tdirc[4];
-            float param[4];
-            float tpos[4];
+            sceVu0FVECTOR tdirc;
+            sceVu0FVECTOR param;
+            sceVu0FVECTOR tpos;
             int id;
 
             sceVu0CopyVector(tpos, targetPos);
@@ -1234,7 +1234,7 @@ void ccBoss01::OnMagicAtk()
             for (i = 0; i < 3; i++) {
                 ch = ccPartyManager.GetMemberChar(i);
                 if (ccCheckTarget(ch) && !ch->condition.dead) {
-                    float tpos[4];
+                    sceVu0FVECTOR tpos;
 
                     sceVu0CopyVector(tpos, ch->pos);
                     id = ccBossEffIceBreakCreate(tpos, 2.0f);

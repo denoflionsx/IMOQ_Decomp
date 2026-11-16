@@ -396,7 +396,7 @@ void ccMerchan::breederAct()
 
 int ccMerchan::sysopeAct()
 {
-    float offs[4];
+    sceVu0FVECTOR offs;
     int attr;
 
     switch (actNum) {

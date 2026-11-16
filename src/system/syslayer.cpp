@@ -590,9 +590,9 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
     struct S {
         int wpos[4];
         float spos[4];
-        float m0[4][4];
+        sceVu0FMATRIX m0;
         float v0[4];
-        float v1[4];
+        sceVu0FVECTOR v1;
         float v2[4];
         float v3[4];
         int i0[4];

@@ -69,7 +69,7 @@ public:
     /* 0x29540 */ sceVu0FVECTOR DpVec3;
     /* 0x29550 */ sceVu0FVECTOR DpVec4;
     /* 0x29560 */ sceVu0FVECTOR OffSet;
-    /* 0x29570 */ float (*CorePos)[4];
+    /* 0x29570 */ sceVu0FVECTOR* CorePos;
     /* 0x29580 */ sceVu0FVECTOR DiscPos;
     /* 0x29590 */ sceVu0FVECTOR HitOffSet;
     /* 0x295A0 */ sceVu0FVECTOR QuakeVector;

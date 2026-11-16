@@ -359,7 +359,7 @@ void ccBoss08_b::Slave()
 {
     ccBoss08Root* roots;
     int i;
-    float v[4];
+    sceVu0FVECTOR v;
 
     roots = m_rootTbl;
     for (i = 0; i < 5; roots++, i++) {

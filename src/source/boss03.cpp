@@ -153,10 +153,10 @@ public:
     /* 0x296C8 */ float m_expScale;
     /* 0x296CC */ float m_expScaleSpd;
     /* 0x296D0 */ sceVu0FVECTOR m_vecRot;
-    /* 0x296E0 */ sceVu0FVECTOR m_matDrop[4];
-    /* 0x29720 */ sceVu0FVECTOR m_matLeaf[4];
-    /* 0x29760 */ sceVu0FVECTOR m_matScale[4];
-    /* 0x297A0 */ sceVu0FVECTOR m_matExp[4];
+    /* 0x296E0 */ sceVu0FMATRIX m_matDrop;
+    /* 0x29720 */ sceVu0FMATRIX m_matLeaf;
+    /* 0x29760 */ sceVu0FMATRIX m_matScale;
+    /* 0x297A0 */ sceVu0FMATRIX m_matExp;
     /* 0x297E0 */ int m_bPrepareExplode;
     /* 0x297E4 */ int m_bDrop;
     /* 0x297E8 */ int m_blinkInterval;

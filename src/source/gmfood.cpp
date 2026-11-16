@@ -70,7 +70,7 @@ static void ccDestGimFood(ccEntryObj* obj)
 ccGimFood::ccGimFood(ccEntry* ent)
 {
     ccEntryParam* lep;
-    float lposp[4];
+    sceVu0FVECTOR lposp;
     ccCharBaseParam* bParam;
     ccStream* lccsc;
     ccClump* lclump;

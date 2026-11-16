@@ -17,7 +17,7 @@ public:
     /* 0x04 */ ccCam* next;
     /* 0x08 */ ccObj* parent;
     /* 0x0C */ float viewRange;
-    /* 0x10 */ sceVu0FVECTOR matrix[4];
+    /* 0x10 */ sceVu0FMATRIX matrix;
 
 #ifndef LIBCC3D_IMPL
     // Not in libcc3d's view: it never constructs defaultCamera
@@ -48,13 +48,13 @@ extern ccCam defaultCamera;
 class ccView {
 public:
     /* 0x00 */ ccView* next;
-    /* 0x10 */ sceVu0FVECTOR fview[4];
-    /* 0x50 */ sceVu0FVECTOR world_view[4];
-    /* 0x90 */ sceVu0FVECTOR view_screen[4];
-    /* 0xD0 */ sceVu0FVECTOR world_screen[4];
-    /* 0x110 */ sceVu0FVECTOR world_clip[4];
-    /* 0x150 */ sceVu0FVECTOR clip_screen[4];
-    /* 0x190 */ sceVu0FVECTOR layer_screen[4];
+    /* 0x10 */ sceVu0FMATRIX fview;
+    /* 0x50 */ sceVu0FMATRIX world_view;
+    /* 0x90 */ sceVu0FMATRIX view_screen;
+    /* 0xD0 */ sceVu0FMATRIX world_screen;
+    /* 0x110 */ sceVu0FMATRIX world_clip;
+    /* 0x150 */ sceVu0FMATRIX clip_screen;
+    /* 0x190 */ sceVu0FMATRIX layer_screen;
     /* 0x1D0 */ sceVu0FVECTOR bboxClipMin;
     /* 0x1E0 */ sceVu0FVECTOR bboxClipMax;
     /* 0x1F0 */ sceVu0FVECTOR clipMin;

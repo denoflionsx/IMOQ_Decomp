@@ -43,7 +43,7 @@ void ccEnemyCheckNote(ccAnmNote* note)
 {
     ccEnemy* ene;
     int ctg;
-    float lpos[4];
+    sceVu0FVECTOR lpos;
 
     ene = ccEnemyNoteChar;
     ctg = ccEntryRaceTbl[ene->race].seCategory;
@@ -185,7 +185,7 @@ inline ccNoteFunc& NoteFunc(ccAnm* a)
 void ccEnemy::initEnemyCCS(ccEntry* ent)
 {
     int bid;
-    char anmName[30];
+    ccChunkName anmName;
     ccEnemyParamData* dt;
 
     anmTbl = ent->anm;
@@ -224,8 +224,8 @@ void ccEnemy::initEnemyCCS(ccEntry* ent)
 void ccEnemy::initEnemy(ccEntry* ent)
 {
     ccEntryParam* lep;
-    float lpos[4];
-    float lposP[4];
+    sceVu0FVECTOR lpos;
+    sceVu0FVECTOR lposP;
 
     lep = ent->ep;
     ccEntryParamCopy(&entParam, lep);
@@ -354,8 +354,8 @@ inline unsigned char ccEnemy::checkSkillTarget(ccChar* t)
 // Updates base and target direction and distance
 void ccEnemy::checkEnemy()
 {
-    float mp[4];
-    float tp[4];
+    sceVu0FVECTOR mp;
+    sceVu0FVECTOR tp;
     ccChar* ltg;
     ccCharBaseParam* lbp;
 
@@ -436,7 +436,7 @@ unsigned char ccEnemy::affectEnemy()
     signed short nsp;
     signed short msp;
     signed short afp;
-    float dpos[4];
+    sceVu0FVECTOR dpos;
     ccChar* afc;
     signed short lsid;
     int lexd;
@@ -554,9 +554,9 @@ void ccEnemy::moveEnemy()
     float ff;
     float ss;
     float mm;
-    float mvec[4];
-    float lpos[4];
-    float lposP[4];
+    sceVu0FVECTOR mvec;
+    sceVu0FVECTOR lpos;
+    sceVu0FVECTOR lposP;
     int result;
     int retry;
 
@@ -611,9 +611,9 @@ void ccEnemy::moveEnemy()
     }
 
     {
-        float hp1[4];
-        float ap[4];
-        float bp[4];
+        sceVu0FVECTOR hp1;
+        sceVu0FVECTOR ap;
+        sceVu0FVECTOR bp;
         float lf;
 
         sceVu0CopyVector(hp1, lpos);
@@ -717,8 +717,8 @@ void ccEnemy::moveEnemy()
 // Animation speed in 1/256 frame units
 void ccEnemy::animEnemy()
 {
-    char anmName1[30];
-    char anmName2[30];
+    ccChunkName anmName1;
+    ccChunkName anmName2;
     float lspf;
     unsigned short lspd;
     float lcr;
@@ -796,13 +796,13 @@ void ccEnemy::dispEnemy()
 {
     class S {
     public:
-        float m1[4][4];
-        float v1[4];
-        float r1[4];
-        float p1[4];
+        sceVu0FMATRIX m1;
+        sceVu0FVECTOR v1;
+        sceVu0FVECTOR r1;
+        sceVu0FVECTOR p1;
     };
-    float lofs[4];
-    float lmat[4][4];
+    sceVu0FVECTOR lofs;
+    sceVu0FMATRIX lmat;
     S* s;
     float ltrans;
 

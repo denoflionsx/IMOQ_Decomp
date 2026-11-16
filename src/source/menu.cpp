@@ -72,7 +72,7 @@ public:
     /* 0x18 */ int selectCnt;
     /* 0x1C */ int selectOld;
     /* 0x20 */ int setNum[4];
-    /* 0x30 */ float mat[4][4] __attribute__((aligned(16)));
+    /* 0x30 */ sceVu0FMATRIX mat;
     /* 0x70 */ ccStream* ccs;
     /* 0x74 */ ccLayer* layer;
     /* 0x78 */ ccLayer* maskLayer;
@@ -1494,7 +1494,7 @@ void ccMenuCtrl::Disp()
         if (cmndt == cmndTarget || cmndt == dummyTarget) {
             n0 = cmndt->base->type;
             if ((n0 & 0x0FBFDFFF) && !cursolOff) {
-                float pos[4];
+                sceVu0FVECTOR pos;
                 int hv[4];
                 float spd;
 
@@ -1991,9 +1991,9 @@ void ccMenuCtrl::Disp()
         int ela;
         ccChar* cslist[12];
         int hvE[4];
-        float posE[4];
+        sceVu0FVECTOR posE;
         int tpc;
-        float pos[4];
+        sceVu0FVECTOR pos;
         int a;
 
         font = flyFont;
@@ -2112,7 +2112,7 @@ void ccMenuCtrl::Disp()
                     }
                     else {
                         if (tpc == 0) {
-                            float posP[4];
+                            sceVu0FVECTOR posP;
                             float rot;
 
                             sceVu0CopyVector(posP, plw.pw->posP);
@@ -2157,8 +2157,8 @@ void ccMenuCtrl::Disp()
             if (!forbid) {
                 if (ccCheckTarget(protectChar[i]) && protectChar[i]->condition.dead == 0) {
                     int hv[4];
-                    float pos[4];
-                    float pos2[4];
+                    sceVu0FVECTOR pos;
+                    sceVu0FVECTOR pos2;
 
                     sceVu0CopyVector(pos, FZeroVector);
                     pos[2] = 160.0f;
@@ -5848,12 +5848,12 @@ void ccMenuCtrl::ChatMenu3()
     ccChar* cmnd;
     ccChar* cmndc;
     ccChar* clist[16];
-    float pos[4];
+    sceVu0FVECTOR pos;
     ccCondition* con;
     ccSkillParam* spm;
     ccChar* cmndt;
-    float pos0[4];
-    float pos1[4];
+    sceVu0FVECTOR pos0;
+    sceVu0FVECTOR pos1;
     float dist;
     char* strc;
     ccMsgData m;
@@ -6784,7 +6784,7 @@ void ccMenuCtrl::ItemMenuDisp()
                         if (il->category == 13 && il->id == 0) {
                             // Needs a target in view and in range
                             ccChar* cmnd;
-                            float pos[4];
+                            sceVu0FVECTOR pos;
 
                             for (cmnd = cmndSortRoot; cmnd; cmnd = cmnd->GetCmndSort()) {
                                 if (cmnd->cmndDist <= 7000.0f && (cmnd->base->type & 0x28000)) {
@@ -7704,7 +7704,7 @@ void ccMenuCtrl::TargetMenu()
             ccChangeCmndTarget(cmndList[ml->select]);
             if ((spm && (spm->type & 0x6000)) || sid == 3 || sid == 5) {
                 ccChar* cmndt;
-                float pos0[4];
+                sceVu0FVECTOR pos0;
                 int i;
 
                 cmndt = (spm->type & 0x2000) ? plw.pw : cmndTarget;
@@ -7742,7 +7742,7 @@ void ccMenuCtrl::TargetMenu()
                             }
                         }
 
-                        float pos1[4];
+                        sceVu0FVECTOR pos1;
                         float dist;
 
                         sceVu0CopyVector(pos1, cmnd->posP);
@@ -8117,7 +8117,7 @@ void ccMenuCtrl::DataDrainMenu()
 
         if (itemNum == 3 || itemNum == 5) {
             ccChar* cmnd;
-            float pos0[4];
+            sceVu0FVECTOR pos0;
 
             cmnd = cmndEneRoot;
             sceVu0CopyVector(pos0, cmndTarget->posP);
@@ -8142,7 +8142,7 @@ void ccMenuCtrl::DataDrainMenu()
                     }
 
                     ccSkillParam* spm;
-                    float pos[4];
+                    sceVu0FVECTOR pos;
                     float dist;
 
                     spm = ccGetSkillParam(itemNum);
@@ -8249,7 +8249,7 @@ void ccMenuCtrl::DataDrainMenu()
         ccSpcParam* param;
         ccBattleAbility* baTemp;
         ccBattleAbility* baTime;
-        float pos[4];
+        sceVu0FVECTOR pos;
         int exp;
         int rnd;
 
@@ -8718,7 +8718,7 @@ void ccMenuCtrl::DataDrainMenu()
         if (waitCount == 30) {
             menuNoiz->SetNoiz(3, 3, 3);
             if (ml->page) {
-                float pos[4];
+                sceVu0FVECTOR pos;
 
                 plw.pw->LevelDown();
                 sceVu0CopyVector(pos, plw.pw->pos);
@@ -22203,7 +22203,7 @@ void ccHackMenu::Draw()
     if (crystal) {
         float p2;
         ccObj* obj;
-        float m[4][4];
+        sceVu0FMATRIX m;
         int s;
         int i;
         int ix;

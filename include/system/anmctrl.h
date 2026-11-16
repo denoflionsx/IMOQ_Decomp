@@ -126,7 +126,7 @@ public:
 
 class ccAnmCtrlRotFixWork {
 public:
-    /* 0x00 */ float mat[4][4] __attribute__((aligned(16)));
+    /* 0x00 */ sceVu0FMATRIX mat;
 }; /* size 0x40 */
 
 class ccAnmCtrlRotLinerKey {
@@ -138,7 +138,7 @@ public:
 class ccAnmCtrlRotLiner {
 public:
     /* 0x00 */ unsigned int keyNum;
-    /* 0x10 */ float mat[4][4] __attribute__((aligned(16)));
+    /* 0x10 */ sceVu0FMATRIX mat;
     /* 0x50 */ ccAnmCtrlRotLinerKey keyTbl[0];
 }; /* size 0x50 */
 

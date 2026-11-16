@@ -236,7 +236,7 @@ extern unsigned int mc03m_DrawModel1[];
 
 extern void (*funcDefaultNoteProcess)(ccAnmNote*);
 
-void ccSetHitData(HIT_POLYGON* hit, float (*vt)[4], int, unsigned int attlibute)
+void ccSetHitData(HIT_POLYGON* hit, sceVu0FVECTOR* vt, int, unsigned int attlibute)
 {
     sceVu0FVECTOR t;
     unsigned short d;

@@ -67,17 +67,17 @@ public:
     /* 0x010 */ ulong gtag0[2];
     /* 0x020 */ ulong gtagData[1][2];
     /* 0x030 */ unsigned int vtag0[4];
-    /* 0x040 */ float localScreen[4][4];
-    /* 0x080 */ float lightColor[4][4];
-    /* 0x0C0 */ float localLight[4][4];
-    /* 0x100 */ float clipMin[4];
-    /* 0x110 */ float clipMax[4];
+    /* 0x040 */ sceVu0FMATRIX localScreen;
+    /* 0x080 */ sceVu0FMATRIX lightColor;
+    /* 0x0C0 */ sceVu0FMATRIX localLight;
+    /* 0x100 */ sceVu0FVECTOR clipMin;
+    /* 0x110 */ sceVu0FVECTOR clipMax;
     /* 0x120 */ float fogMin;
     /* 0x124 */ float fogMax;
     /* 0x128 */ float fogB;
     /* 0x12C */ float fogA;
-    /* 0x130 */ float scissorMin[4];
-    /* 0x140 */ float scissorMax[4];
+    /* 0x130 */ sceVu0FVECTOR scissorMin;
+    /* 0x140 */ sceVu0FVECTOR scissorMax;
     /* 0x150 */ unsigned int vtag1[4];
 }; /* size 0x160 */
 
@@ -969,7 +969,7 @@ void ccCam::Init(ccCamChunk* chunk)
     sceVu0UnitMatrix(matrix);
 }
 
-void ccCam::SetMatrix_PosRotXYZDebug(float* pos, float* rot, float (*debugMat)[4])
+void ccCam::SetMatrix_PosRotXYZDebug(float* pos, float* rot, sceVu0FVECTOR* debugMat)
 {
     class S {
     public:
@@ -2476,12 +2476,12 @@ public:
     /* 0x000 */ _sceDmaTag nextTag1;
     /* 0x010 */ _sceDmaTag nextTag2;
     /* 0x020 */ unsigned int vif0[4];
-    /* 0x030 */ float matrix[4][4];
+    /* 0x030 */ sceVu0FMATRIX matrix;
     /* 0x070 */ float scaleX;
     /* 0x074 */ float scaleY;
     /* 0x078 */ float rotsin;
     /* 0x07C */ float rotcos;
-    /* 0x080 */ float fogInfo[4];
+    /* 0x080 */ sceVu0FVECTOR fogInfo;
     /* 0x090 */ sceGifTag gtag0;
     /* 0x0A0 */ sceGsAlpha alpha;
     /* 0x0A8 */ ulong alphaAdrs;
@@ -3646,10 +3646,10 @@ static ccModel_MatrixPacket* ccSetMatrixPacket(ccDrawModelParam* param)
 {
     class S {
     public:
-        /* 0x00 */ float vec[4];
-        /* 0x10 */ float clip[4];
-        /* 0x20 */ float m0[4][4];
-        /* 0x60 */ float m1[4][4];
+        /* 0x00 */ sceVu0FVECTOR vec;
+        /* 0x10 */ sceVu0FVECTOR clip;
+        /* 0x20 */ sceVu0FMATRIX m0;
+        /* 0x60 */ sceVu0FMATRIX m1;
     };
     ccModel_MatrixPacket* pk;
     S* s;
@@ -3816,10 +3816,10 @@ _sceDmaTag* ccSetMaterialPacket(ccDrawModelParam* param)
 // func is the VU0 microprogram address; VI1 returns visibility
 int _ccCheckBoundingBoxEx(float vec[][4], ccView* view, float localScreen[][4], int func)
 {
-    float(*clipMin)[4];
-    float(*clipMax)[4];
-    float(*scissorMin)[4];
-    float(*scissorMax)[4];
+    sceVu0FVECTOR* clipMin;
+    sceVu0FVECTOR* clipMax;
+    sceVu0FVECTOR* scissorMin;
+    sceVu0FVECTOR* scissorMax;
     int res;
 
     scissorMax = &view->bboxClipMax;
@@ -4139,7 +4139,7 @@ static inline float ccAbs(float x)
 // General 4x4 inverse: Gauss-Jordan with partial pivoting
 void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2)
 {
-    float m1[4][4];
+    sceVu0FMATRIX m1;
     unsigned int r;
     unsigned int c;
     unsigned int cc;

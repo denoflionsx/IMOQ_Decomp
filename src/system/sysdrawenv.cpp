@@ -29,8 +29,8 @@ typedef char check_size_PriorityTbl[sizeof(PriorityTbl) == 0x4 ? 1 : -1];
 class SetLightMatrixWork {
 public:
     /* 0x00 */ ccLightSetInfo lightInfo;
-    /* 0x30 */ float (*lightNormalPtr)[4][4];
-    /* 0x34 */ float (*lightColorPtr)[4][4];
+    /* 0x30 */ sceVu0FMATRIX* lightNormalPtr;
+    /* 0x34 */ sceVu0FMATRIX* lightColorPtr;
     /* 0x38 */ PriorityTbl ptbl[3];
 }; /* size 0x50 */
 typedef char check_size_SetLightMatrixWork[sizeof(SetLightMatrixWork) == 0x50 ? 1 : -1];

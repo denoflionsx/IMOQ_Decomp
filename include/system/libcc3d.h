@@ -63,8 +63,8 @@ public:
 
 class ccCoord {
 public:
-    /* 0x00 */ sceVu0FVECTOR lwMatrix[4];
-    /* 0x40 */ sceVu0FVECTOR matrix[4];
+    /* 0x00 */ sceVu0FMATRIX lwMatrix;
+    /* 0x40 */ sceVu0FMATRIX matrix;
     /* 0x80 */ ccCoord* parent;
     /* 0x84 */ float worldtp;
     /* 0x88 */ float localtp;
@@ -162,12 +162,12 @@ typedef char check_size_ccLightGrp[sizeof(ccLightGrp) == 0x8 ? 1 : -1];
 
 class ccDrawModelParam {
 public:
-    /* 0x00 */ sceVu0FVECTOR local_screen[4];
-    /* 0x40 */ sceVu0FVECTOR m0[4];
+    /* 0x00 */ sceVu0FMATRIX local_screen;
+    /* 0x40 */ sceVu0FMATRIX m0;
     /* 0x80 */ sceVu0FVECTOR center;
-    /* 0x90 */ float (*local_world)[4][4];
-    /* 0xA0 */ sceVu0FVECTOR lightNormal[4];
-    /* 0xE0 */ sceVu0FVECTOR lightColor[4];
+    /* 0x90 */ sceVu0FMATRIX* local_world;
+    /* 0xA0 */ sceVu0FMATRIX lightNormal;
+    /* 0xE0 */ sceVu0FMATRIX lightColor;
     /* 0x120 */ float transparency;
     /* 0x124 */ float t;
     /* 0x128 */ ulong prim;
@@ -202,8 +202,8 @@ typedef char check_size_ccDrawModelParam[sizeof(ccDrawModelParam) == 0x1a0 ? 1 :
 
 class ccDrawEnv {
 public:
-    /* 0x00 */ sceVu0FVECTOR lightColor[4];
-    /* 0x40 */ sceVu0FVECTOR lightNormal[4];
+    /* 0x00 */ sceVu0FMATRIX lightColor;
+    /* 0x40 */ sceVu0FMATRIX lightNormal;
     /* 0x80 */ ccLightGrp lightGrp;
     /* 0x88 */ ccLightGrp* localLightGrp;
     /* 0x8C */ ccShadowPacket* shadowPacket;

@@ -252,7 +252,7 @@ void STATICMODEL::DrawWithOutFog()
 
 void STATICMODEL::SetPos(float* p)
 {
-    float hm[4][4];
+    sceVu0FMATRIX hm;
 
     sceVu0CopyVector(pos, p);
     if (model->hit) {

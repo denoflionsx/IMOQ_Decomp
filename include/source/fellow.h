@@ -14,7 +14,7 @@ public:
     /* 0x210 */ float dircTg;
     /* 0x214 */ float hitZOffset;
     /* 0x220 */ sceVu0FVECTOR diskOffset;
-    /* 0x230 */ float movePos[4];
+    /* 0x230 */ sceVu0FVECTOR movePos;
     /* 0x240 */ char** motionTbl;
 
     ccFellow()

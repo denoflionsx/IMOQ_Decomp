@@ -92,8 +92,8 @@ void TOBJ::Draw()
 {
     ccSubstSearchResult result;
     ccCoord* coord;
-    float dogPos[4];
-    float dogRot[4];
+    sceVu0FVECTOR dogPos;
+    sceVu0FVECTOR dogRot;
 
     if (sleep) {
         return;
@@ -194,10 +194,10 @@ void TOBJ::Move()
 {
     ccMaterial* mat;
     int tmp;
-    float add[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
-    float lp[4];
+    sceVu0FVECTOR add = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR lp;
     float h;
-    float tp[4];
+    sceVu0FVECTOR tp;
     static float u = 0.0f;
     static float v = 0.0f;
 
@@ -353,9 +353,9 @@ void BIRD::Move()
 {
     int x;
     int y;
-    float add[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
-    float rot2[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
-    float lp[4];
+    sceVu0FVECTOR add = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR rot2 = { 0.0f, 0.0f, 0.0f, 0.0f };
+    sceVu0FVECTOR lp;
 
     x = 20.0f * sinf(rot);
     y = -20.0f * cosf(rot);

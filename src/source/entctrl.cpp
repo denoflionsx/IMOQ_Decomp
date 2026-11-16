@@ -271,7 +271,7 @@ void ccClearConditionAllEnemy()
 
 void ccGetNameBossAnm(char* sp, char* dp)
 {
-    char cname[30];
+    ccChunkName cname;
     char* cp;
 
     strcpy(cname, sp);
@@ -282,7 +282,7 @@ void ccGetNameBossAnm(char* sp, char* dp)
 
 unsigned char ccCheckNameExtObject(const char* name)
 {
-    char cname[30];
+    ccChunkName cname;
     char* cp;
 
     strcpy(cname, name);
@@ -677,7 +677,7 @@ void ccEntryObj::routine()
         /* 0x00 */ sceVu0FVECTOR fv;
         /* 0x10 */ float dirc;
     };
-    float grad[4];
+    sceVu0FVECTOR grad;
     float trad;
     S* s;
     float ltr;
@@ -1006,14 +1006,14 @@ unsigned char ccEntryCtrl::entryObjectCheck(ccEntryParam* ep, ccEntryObj* ret)
 ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep, int objNum)
 {
     ccEntryObj* ret;
-    float lpos[4];
-    float ldirc[4];
+    sceVu0FVECTOR lpos;
+    sceVu0FVECTOR ldirc;
     int i;
     float czd;
     float ezd;
     float rzd;
-    float epos[4];
-    float lmat[4][4];
+    sceVu0FVECTOR epos;
+    sceVu0FMATRIX lmat;
     ccEntry* entT;
     int lid;
 
@@ -1159,8 +1159,8 @@ void ccEntryCtrl::deleteAllObject()
 void ccEntryCtrl::initObject(ccEntryObj* lobj)
 {
     ccEntryParam* ep;
-    float lpos[4];
-    float lposp[4];
+    sceVu0FVECTOR lpos;
+    sceVu0FVECTOR lposp;
 
     if (lobj->entParam.area == area && lobj->entParam.areaNum == areaNum && lobj->entParam.floor == floor && lobj->entParam.block == block) {
         lobj->objFlag = 1;
@@ -1332,7 +1332,7 @@ ccEntryObj* ccEntryCtrl::entryMagicCircle(ccEntryParam* param)
     ccEntry* entT;
     int gimId;
     ccEntryParam* ep;
-    float lpos[4];
+    sceVu0FVECTOR lpos;
 
     // Unused
     gimId = param->id;
@@ -1774,8 +1774,8 @@ void ccThDrainEnemy(void* data)
     ccStream* ccs1;
     ccStream* ccs2;
     ccStream* ccsd;
-    float pos[4];
-    float dirc[4];
+    sceVu0FVECTOR pos;
+    sceVu0FVECTOR dirc;
     int id;
     int did;
     ccDispDrainEnemy* wk;

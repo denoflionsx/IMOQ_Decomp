@@ -247,7 +247,7 @@ static void ccDestGimSymbol(ccEntryObj* obj)
 ccGimSymbol::ccGimSymbol(ccEntry* ent)
 {
     ccEntryParam* lep;
-    float lposp[4];
+    sceVu0FVECTOR lposp;
     ccCharBaseParam* bParam;
     ccStream* lccsc;
     ccClump* lclump;
@@ -330,9 +330,9 @@ void ccGimSymbol::setFire(int ftype, int fnum)
     ccSymFire* fr;
     int i;
     int j;
-    float lmat[4][4];
-    float lvec[4];
-    float lpos[4];
+    sceVu0FMATRIX lmat;
+    sceVu0FVECTOR lvec;
+    sceVu0FVECTOR lpos;
 
     for (j = 0; j < fnum; j++) {
         for (i = 0; i < 40; i++) {
@@ -374,9 +374,9 @@ void ccGimSymbol::advanceFire()
 
 void ccGimSymbol::invokeEff()
 {
-    float expPos[4];
-    float expSpd[4];
-    float lmat[4][4];
+    sceVu0FVECTOR expPos;
+    sceVu0FVECTOR expSpd;
+    sceVu0FMATRIX lmat;
 
     sceVu0UnitMatrix(lmat);
     sceVu0RotMatrixX(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
@@ -499,9 +499,9 @@ unsigned char ccGimSymbol::symMain()
 
 unsigned char ccGimSymbol::objMain()
 {
-    float expPos[4];
-    float expSpd[4];
-    float lmat[4][4];
+    sceVu0FVECTOR expPos;
+    sceVu0FVECTOR expSpd;
+    sceVu0FMATRIX lmat;
 
     symAddLight();
     switch (actNum) {

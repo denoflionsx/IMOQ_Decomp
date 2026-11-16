@@ -1567,11 +1567,11 @@ static char* boss08EyeAnmTbl[15] = { "ANM_ex8nut6", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 // Rings of 3, 5 and 8 eyes around the target
 void ccBoss08_c::CalcTeraLaserPos()
 {
-    float tpos[4];
-    float tposP[4];
-    float p[4];
-    float offset[4];
-    float mat[4][4];
+    sceVu0FVECTOR tpos;
+    sceVu0FVECTOR tposP;
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR offset;
+    sceVu0FMATRIX mat;
     ccBoss08Eye* eye = GetEyeTbl();
     float RT[3] = { 1000.0f, 1500.0f, 2000.0f };
     float HD[4] = { 1000.0f, 750.0f, 500.0f, 250.0f };
@@ -1636,11 +1636,11 @@ void ccBoss08_c::CalcTeraLaserPos()
 // Rings of 3, 5 and 8 facing away; actPos keeps old positions
 void ccBoss08_c::SetupRefrectLaserPos()
 {
-    float tpos[4];
-    float tposP[4];
-    float p[4];
-    float offset[4];
-    float mat[4][4];
+    sceVu0FVECTOR tpos;
+    sceVu0FVECTOR tposP;
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR offset;
+    sceVu0FMATRIX mat;
     ccBoss08Eye* eye = GetEyeTbl();
     float RT[3] = { 1000.0f, 1500.0f, 2000.0f };
     float HD[4] = { 1000.0f, 2000.0f, 1000.0f, 250.0f };
@@ -2282,7 +2282,7 @@ void ccBoss08KillerEye::OnThinkGenerate()
             float oddsTbl[3] = { -1.0f, 0.0f, 1.0f };
             float d;
             float odds;
-            float r[4];
+            sceVu0FVECTOR r;
 
             odds = oddsTbl[slaveID % 3];
             d = dirc[2] - 1.5707964f + 0.7853982f * odds;

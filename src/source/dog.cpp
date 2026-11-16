@@ -316,7 +316,7 @@ void ccDog::move()
         }
     }
 
-    float tp[4];
+    sceVu0FVECTOR tp;
 
     ccTransPosW2M(tp, pos);
     pos[2] = ccLandHitCheck(tp, 0x20000002);
@@ -418,9 +418,9 @@ void ccDog::effect()
 {
     int c;
     ccObj* op;
-    float p[4];
-    float s[4];
-    float m[4][4];
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR s;
+    sceVu0FMATRIX m;
 
     if (transparency > 0.05f && actNum == 3) {
         c = 1;

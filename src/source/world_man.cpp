@@ -3605,7 +3605,7 @@ void WORLD_MAN::SetEventData()
 {
     EDITDUNGEON* now;
     ROOMDATA* roomdata;
-    float dmy[4];
+    sceVu0FVECTOR dmy;
     float dirc;
     int i;
 

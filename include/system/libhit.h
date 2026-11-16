@@ -36,8 +36,8 @@ public:
     /* 0x04 */ ccModelHit* next;
     /* 0x08 */ int type;
     /* 0x0C */ HIT_MODEL* data;
-    /* 0x10 */ sceVu0FVECTOR rm[4];
-    /* 0x50 */ sceVu0FVECTOR im[4];
+    /* 0x10 */ sceVu0FMATRIX rm;
+    /* 0x50 */ sceVu0FMATRIX im;
     /* 0x90 */ unsigned int hitObjMask;
     /* 0x94 */ signed short sn;
     /* 0x96 */ signed short age;

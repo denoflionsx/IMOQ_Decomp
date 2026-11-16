@@ -234,7 +234,7 @@ void ccSetViewScreenClipMatrix(
 {
     float gsx;
     float gsy;
-    float mt[4][4];
+    sceVu0FMATRIX mt;
 
     gsx = nearz * clipx / scrz;
     gsy = nearz * clipy / scrz;

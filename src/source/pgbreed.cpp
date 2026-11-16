@@ -668,8 +668,8 @@ unsigned char ccPGuso::main()
             anmB->SetMatrix_PosRotZYXScale(pos, dirc, scale);
             anmB->NoteProcess();
             if (hitAttribute & 0x40000) {
-                float amb[4];
-                float ambs[4];
+                sceVu0FVECTOR amb;
+                sceVu0FVECTOR ambs;
 
                 ccDrawEnv::active->GetAmbient(amb);
                 ambs[0] = amb[0];
@@ -701,8 +701,8 @@ unsigned char ccPGuso::main()
             anmC->AnimateForward();
             anmC->SetMatrix_PosRotZYXScale(pos, dirc, scale);
             if (hitAttribute & 0x40000) {
-                float amb[4];
-                float ambs[4];
+                sceVu0FVECTOR amb;
+                sceVu0FVECTOR ambs;
 
                 ccDrawEnv::active->GetAmbient(amb);
                 ambs[0] = amb[0];
@@ -762,7 +762,7 @@ void ccPGuso::move()
     float deg;
     unsigned short deg0;
     unsigned short deg1;
-    float tp[4];
+    sceVu0FVECTOR tp;
 
     ds = ccGetDist3D(pos, nextPos);
     deg = ccGetDirc(pos, nextPos);
@@ -1117,10 +1117,10 @@ void ccPGuso::evoActChibi2()
 // Chick to middle form; camera circles, bodies cross-fade
 void ccPGuso::evoActPon1()
 {
-    float pos1[4];
+    sceVu0FVECTOR pos1;
     short deg;
-    float amb[4];
-    float ambs[4];
+    sceVu0FVECTOR amb;
+    sceVu0FVECTOR ambs;
 
     switch (evonum) {
     case 0:
@@ -1283,8 +1283,8 @@ void ccPGuso::evoActPon1()
 void ccPGuso::evoActPon2()
 {
     ccAnm* anmNow;
-    float amb[4];
-    float ambs[4];
+    sceVu0FVECTOR amb;
+    sceVu0FVECTOR ambs;
 
     switch (evonum) {
     case 0:
@@ -1737,9 +1737,9 @@ void ccPGuso::runAway()
 
 void ccPGuso::pgDead()
 {
-    float p[4];
-    float s[4];
-    float m[4][4];
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR s;
+    sceVu0FMATRIX m;
 
     sceVu0UnitMatrix(m);
     sceVu0RotMatrixZ(m, m, dirc[2]);
@@ -1826,7 +1826,7 @@ static void setDog(int id)
     char** markPos;
     GROWTH_PARAM* gp;
     int townNum;
-    float deg[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR deg = { 0.0f, 0.0f, 0.0f, 1.0f };
     int inuID;
 
     ccEntryParamClear(&ep);
@@ -2256,10 +2256,10 @@ static void inuCheckNote(ccAnmNote* note)
 
 void ccPGuso::burpEff()
 {
-    float p[4];
-    float s[4];
-    float offset[4];
-    float m[4][4];
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR s;
+    sceVu0FVECTOR offset;
+    sceVu0FMATRIX m;
     float burpSize;
 
     sceVu0UnitMatrix(m);
@@ -2303,10 +2303,10 @@ void ccPGuso::burpEff()
 
 void ccPGuso::evoEff()
 {
-    float p[4];
-    float s[4];
-    float offset[4];
-    float m[4][4];
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR s;
+    sceVu0FVECTOR offset;
+    sceVu0FMATRIX m;
 
     sceVu0UnitMatrix(m);
     sceVu0RotMatrixZ(m, m, dirc[2]);
@@ -2348,10 +2348,10 @@ void ccPGuso::evoEff()
 void ccPGuso::effect()
 {
     ccObj* op;
-    float p[4];
-    float s[4];
-    float offset[4];
-    float m[4][4];
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR s;
+    sceVu0FVECTOR offset;
+    sceVu0FMATRIX m;
 
     if (transparency > 0.05f && grow.level >= 4 && evonum == 6) {
         speed = 10.0f;

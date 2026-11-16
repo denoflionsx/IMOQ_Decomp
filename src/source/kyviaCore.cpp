@@ -634,8 +634,8 @@ void kyviaCore::Affect()
 // Random angle around DiscPos; starts the aura
 void kyviaCore::StartInit()
 {
-    float InitPos[4];
-    float InitMat[4][4];
+    sceVu0FVECTOR InitPos;
+    sceVu0FMATRIX InitMat;
     ccParticleGenerator* gp;
 
     sceVu0UnitMatrix(InitMat);
@@ -664,7 +664,7 @@ void kyviaCore::StartInit()
 // Battle start: both auras, inactive paused; sets the damage threshold
 void kyviaCore::ActionStart()
 {
-    float OffSet[4];
+    sceVu0FVECTOR OffSet;
 
     ccEntryCmnd(this);
     if (!Aura) {
@@ -773,8 +773,8 @@ void kyviaCore::ActionStart_K()
 // Final form at DMY_marker01; converts every slave
 void kyviaCore::KyviaExModeOn()
 {
-    float OffSetPos[4];
-    float dummypos[4];
+    sceVu0FVECTOR OffSetPos;
+    sceVu0FVECTOR dummypos;
     ccDummyPosChunk* dmy;
     int i;
     kyviaGomora* slv;
@@ -998,7 +998,7 @@ void kyviaCore::CharHoldON(float* Vec, int RangeX, int RangeY)
     ccChar* ch;
     float X;
     float Y;
-    float pos[4];
+    sceVu0FVECTOR pos;
     int i;
 
     for (i = 0; i < 3; i++) {
@@ -1457,10 +1457,10 @@ void kyviaCore::SwitchActionPattern()
 // Catmull-Rom through the four points at time
 void kyviaCore::MoveSpline(float* point1, float* point2, float* point3, float* point4)
 {
-    float bVec[4];
+    sceVu0FVECTOR bVec;
     float T2;
     float T3;
-    float mat[4][4];
+    sceVu0FMATRIX mat;
 
     T2 = time * time;
     T3 = T2 * time;
@@ -1485,10 +1485,10 @@ void kyviaCore::SetEnterPos(float* Setpos)
 // Random target near DiscPos, then one of three offset patterns
 void kyviaCore::SetSpPoint()
 {
-    float InitPos[4];
-    float NewPos[4];
-    float SetP[4];
-    float InitMat[4][4];
+    sceVu0FVECTOR InitPos;
+    sceVu0FVECTOR NewPos;
+    sceVu0FVECTOR SetP;
+    sceVu0FMATRIX InitMat;
 
     sceVu0UnitMatrix(InitMat);
     ZERO_VECTOR(InitPos);

@@ -650,9 +650,9 @@ void ccBoss06::OnThinkChase()
 
 void ccBoss06::OnThinkSkill()
 {
-    float vp[4];
-    float d[4];
-    float offset[4];
+    sceVu0FVECTOR vp;
+    sceVu0FVECTOR d;
+    sceVu0FVECTOR offset;
     float height;
 
     ccSetDirc(&dirc[2], targetDirc, 0x100);
@@ -841,7 +841,7 @@ void ccBoss06::OnThinkBackDash()
         EraseCmndTarget();
         SpdUp(150.0f, 150.0f);
         if (!IsValidArea(posP)) {
-            float cr[4];
+            sceVu0FVECTOR cr;
 
             cameraGetRot(cr, camID);
             moveDirc = 3.1415927f + cr[2];
@@ -863,8 +863,8 @@ void ccBoss06::OnThinkBackDash()
         }
 
         if (actCount % 10 == 0) {
-            float cr[4];
-            float v[4];
+            sceVu0FVECTOR cr;
+            sceVu0FVECTOR v;
 
             cameraGetRot(cr, camID);
             if (actProccess) {
@@ -916,9 +916,9 @@ void ccBoss06::OnThinkLightBall()
     switch (actProccess) {
     case 0: {
         ccOmniLight* light;
-        float vp[4];
-        float d[4];
-        float offset[4];
+        sceVu0FVECTOR vp;
+        sceVu0FVECTOR d;
+        sceVu0FVECTOR offset;
 
         m_ballSpeed = 100.0f;
         anmBallCharge->SetAnm(ccsc, "ANM_ex61efc0", 0);
@@ -952,9 +952,9 @@ void ccBoss06::OnThinkLightBall()
     case 1:
         if (anm->frameNow >= 20) {
             int acs;
-            float p[4];
-            float mat[4][4];
-            float offset[4];
+            sceVu0FVECTOR p;
+            sceVu0FMATRIX mat;
+            sceVu0FVECTOR offset;
             float rotZ;
 
             acs = anmBallCharge->AnimateForward();
@@ -990,9 +990,9 @@ void ccBoss06::OnThinkLightBall()
         }
         break;
     case 2: {
-        float v[4];
-        float p[4];
-        float mat[4][4];
+        sceVu0FVECTOR v;
+        sceVu0FVECTOR p;
+        sceVu0FMATRIX mat;
         float tan;
 
         tan = atan2f(550.0f, targetDist);
@@ -1018,9 +1018,9 @@ void ccBoss06::OnThinkLightBall()
         anmBall->SetMatrix_PosRotZYX(m_ballPos, dirc);
         anmBall->Draw();
         if (anm->frameNow == 140) {
-            float vp[4];
-            float d[4];
-            float offset[4];
+            sceVu0FVECTOR vp;
+            sceVu0FVECTOR d;
+            sceVu0FVECTOR offset;
 
             sceVu0CopyVector(vp, targetPos);
             sceVu0CopyVector(d, dirc);
@@ -1069,9 +1069,9 @@ void ccBoss06::OnThinkLightBall()
 void ccBoss06::OnThinkWave()
 {
     int aws;
-    float p[4];
-    float s[4];
-    float v[4];
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR s;
+    sceVu0FVECTOR v;
 
     switch (actProccess) {
     case 0:
@@ -1140,9 +1140,9 @@ void ccBoss06::OnThinkCharm()
         ccChar* ch;
         int bAlived = 0;
         int i;
-        float d[4];
-        float offset[4];
-        float vp[4];
+        sceVu0FVECTOR d;
+        sceVu0FVECTOR offset;
+        sceVu0FVECTOR vp;
 
         for (i = 0; i < 3; i++) {
             ch = ccPartyManager.GetMemberChar(i);
@@ -1207,7 +1207,7 @@ void ccBoss06::OnThinkEyeLaser()
     ccObj* eye0;
     ccObj* eye1;
     float eyePos[2][4];
-    float tpos[4];
+    sceVu0FVECTOR tpos;
     int id;
 
     switch (actProccess) {
@@ -1294,7 +1294,7 @@ void ccBoss06::OnThinkEpitaph()
 void ccBoss06::OnThinkEpitaphWave()
 {
     int aws;
-    float v[4];
+    sceVu0FVECTOR v;
 
     switch (actProccess) {
     case 0:
@@ -1375,9 +1375,9 @@ void ccBoss06::OnThinkDataDrainAtk()
 void ccBoss06::OnThinkMagic()
 {
     int cnt;
-    float vp[4];
-    float d[4];
-    float offset[4];
+    sceVu0FVECTOR vp;
+    sceVu0FVECTOR d;
+    sceVu0FVECTOR offset;
     float height;
 
     cnt = actCount++;

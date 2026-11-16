@@ -25,7 +25,7 @@ static void chaosGateInfluence(ccChar* p);
 void ccSetChaosGate()
 {
     ccEntryParam ep;
-    float ldirc[4];
+    sceVu0FVECTOR ldirc;
     ccDummyPosChunk* dmy;
 
     dmy = (ccDummyPosChunk*)GetChunk(worldman->roottown->ccs, "DMY_gate");

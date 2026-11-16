@@ -119,16 +119,16 @@ EVENTAREAB8::EVENTAREAB8()
     int r;
     int g;
     int b;
-    float amb[4];
+    sceVu0FVECTOR amb;
     ccDistantLight* dist;
     ccOmniLight* omni;
-    float pos[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
-    float rot[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     unsigned int fogcolor;
     ccDummyPosRotChunk* dmy;
-    float pos2[4];
+    sceVu0FVECTOR pos2;
     ccCoord* coord;
-    float diff[4];
+    sceVu0FVECTOR diff;
 
     for (j = 0; j < 10; ++j) {
         for (i = 0; i < 10; ++i) {
@@ -323,7 +323,7 @@ EVENTAREAB8::EVENTAREAB8()
     }
 
     if (game->field != 12) {
-        float diff[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+        sceVu0FVECTOR diff = { 0.0f, 0.0f, 0.0f, 0.0f };
 
         worldman->SetTransCenter(pos);
         worldman->SetTransDiff(diff);
@@ -354,8 +354,8 @@ EVENTAREAB8::~EVENTAREAB8()
 
 void EVENTAREAB8::DrawBG()
 {
-    float pos[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
-    float rot[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
 
     pos[0] = 0.0f;
     pos[1] = 0.0f;
@@ -457,7 +457,7 @@ void EVENTAREAB8::HitEnable(int num)
 
 void EVENTAREAB8::Draw()
 {
-    float pos[4];
+    sceVu0FVECTOR pos;
     ccCoord* coord;
     int flg;
     static int rockflg = 1;
@@ -590,7 +590,7 @@ void EVENTAREAB8::DrawRock()
 {
     int i;
     float t;
-    float r[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR r = { 0.0f, 0.0f, 0.0f, 1.0f };
 
     for (i = 0; i < 40; i++) {
         if (rock[i].cnt != 40) {

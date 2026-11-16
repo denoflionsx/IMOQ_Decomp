@@ -33,7 +33,7 @@ public:
     /* 0x250 */ sceVu0FVECTOR posCam;
     /* 0x260 */ sceVu0FVECTOR posEye;
     /* 0x270 */ sceVu0FVECTOR angle;
-    /* 0x280 */ float (*posTarget)[4];
+    /* 0x280 */ sceVu0FVECTOR* posTarget;
     /* 0x290 */ sceVu0FVECTOR movePos;
     /* 0x2A0 */ sceVu0FVECTOR startPos;
     /* 0x2B0 */ sceVu0FVECTOR goalPos;

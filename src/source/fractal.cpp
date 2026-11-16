@@ -262,8 +262,8 @@ void FIREFLY::Move()
     float l;
     float x;
     float y;
-    float lp[4];
-    float vec[4];
+    sceVu0FVECTOR lp;
+    sceVu0FVECTOR vec;
 
     if (t < 1.0f) {
         t += 0.1f;
@@ -646,8 +646,8 @@ void FIREFLY2::SetBasePosition(float* b)
 void FIREFLY2::SetBasePosition2(float* b)
 {
     int r;
-    float camDirc[4];
-    float m[4][4];
+    sceVu0FVECTOR camDirc;
+    sceVu0FMATRIX m;
 
     sceVu0CopyVector(base, b);
     if (type == 0) {
@@ -738,8 +738,8 @@ void FIREFLY2::Move()
     float l;
     float x;
     float y;
-    float lp[4];
-    float iVec[4];
+    sceVu0FVECTOR lp;
+    sceVu0FVECTOR iVec;
 
     cameraGetPos(lp, camID);
     l = ccGetDist(lp, pos[0]);
@@ -899,8 +899,8 @@ void FIREFLY2::Move()
 void FIREFLY2::Draw()
 {
     int i;
-    float lp[4];
-    float wp[4];
+    sceVu0FVECTOR lp;
+    sceVu0FVECTOR wp;
     float x;
     float y;
     float l;

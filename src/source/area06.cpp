@@ -49,10 +49,10 @@ static LIGHT_INFO eventarea06Light[1] = {
 EVENTAREA06::EVENTAREA06()
 {
     int i;
-    float amb[4];
+    sceVu0FVECTOR amb;
     ccDistantLight* dist;
     ccOmniLight* omni;
-    float rot[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     ccDummyPosRotChunk* dmy;
     int r;
     int g;
@@ -169,7 +169,7 @@ EVENTAREA06::~EVENTAREA06()
 void EVENTAREA06::DrawBG()
 {
     int i;
-    float rot[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
 
     for (i = 0; i < sizeof(EA_moveTex06) / sizeof(MOVETEX); i++) {
         MoveTexture(&EA_moveTex06[i], ccs);

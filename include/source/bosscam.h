@@ -21,9 +21,9 @@ public:
     /* 0x060 */ sceVu0FVECTOR TempCamRot;
     /* 0x070 */ sceVu0FVECTOR NewPos;
     /* 0x080 */ sceVu0FVECTOR OldPos;
-    /* 0x090 */ float (*PView)[4];
-    /* 0x094 */ float (*PPos)[4];
-    /* 0x098 */ float (*TempPPos)[4];
+    /* 0x090 */ sceVu0FVECTOR* PView;
+    /* 0x094 */ sceVu0FVECTOR* PPos;
+    /* 0x098 */ sceVu0FVECTOR* TempPPos;
     /* 0x0A0 */ sceVu0FVECTOR transfer;
     /* 0x0B0 */ sceVu0FVECTOR MoveTransfer;
     /* 0x0C0 */ sceVu0FVECTOR Quakevector;
@@ -48,7 +48,7 @@ public:
     /* 0x128 */ char ExLock;
     /* 0x129 */ unsigned char ZrotControlFlg;
     /* 0x12C */ ccChar* tempChar;
-    /* 0x130 */ float (*test)[4];
+    /* 0x130 */ sceVu0FVECTOR* test;
 
     void CamMain();
     void QuakeCam(float* vec);

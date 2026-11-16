@@ -38,9 +38,9 @@ class ccBossEffThunderbolt : public ccIBossEff {
 public:
     /* 0x10 */ sceVu0FVECTOR CenterPos;
     /* 0x20 */ sceVu0FVECTOR TopPos;
-    /* 0x30 */ float (*Spot)[4];
-    /* 0x34 */ float (*Pos)[4];
-    /* 0x38 */ float (*Scale)[4];
+    /* 0x30 */ sceVu0FVECTOR* Spot;
+    /* 0x34 */ sceVu0FVECTOR* Pos;
+    /* 0x38 */ sceVu0FVECTOR* Scale;
     /* 0x3C */ int TopRange;
     /* 0x40 */ int BottomRange;
     /* 0x44 */ int Thunder_Mode;
@@ -354,8 +354,8 @@ public:
     /* 0x10 */ sceVu0FVECTOR m_pos;
     /* 0x20 */ sceVu0FVECTOR m_sp;
     /* 0x30 */ sceVu0FVECTOR m_ep;
-    /* 0x40 */ float (*m_spSync)[4];
-    /* 0x44 */ float (*m_epSync)[4];
+    /* 0x40 */ sceVu0FVECTOR* m_spSync;
+    /* 0x44 */ sceVu0FVECTOR* m_epSync;
     /* 0x48 */ float m_transparency;
     /* 0x4C */ float m_scale;
     /* 0x50 */ int m_anmIndex;
@@ -451,12 +451,12 @@ public:
     /* 0x64 */ unsigned int ABGR;
     /* 0x68 */ int DePoint;
     /* 0x6C */ float DeScale;
-    /* 0x70 */ float (*SBpoint1)[4];
-    /* 0x74 */ float (*SBpoint2)[4];
-    /* 0x78 */ float (*SBpoint3)[4];
-    /* 0x7C */ float (*RndSBpoint1)[4];
-    /* 0x80 */ float (*RndSBpoint2)[4];
-    /* 0x84 */ float (*RndSBpoint3)[4];
+    /* 0x70 */ sceVu0FVECTOR* SBpoint1;
+    /* 0x74 */ sceVu0FVECTOR* SBpoint2;
+    /* 0x78 */ sceVu0FVECTOR* SBpoint3;
+    /* 0x7C */ sceVu0FVECTOR* RndSBpoint1;
+    /* 0x80 */ sceVu0FVECTOR* RndSBpoint2;
+    /* 0x84 */ sceVu0FVECTOR* RndSBpoint3;
     /* 0x88 */ float* time;
     /* 0x8C */ int* Mode;
     /* 0x90 */ float ScalePoint;
@@ -470,8 +470,8 @@ public:
     /* 0xB0 */ int BlurDelay;
     /* 0xB4 */ ccParticleGenerator** Plasma_gp;
     /* 0xB8 */ ccParticleGenerator** Plasma_gp2;
-    /* 0xBC */ float (*PlaPos)[4];
-    /* 0xC0 */ float (*PlaPos2)[4];
+    /* 0xBC */ sceVu0FVECTOR* PlaPos;
+    /* 0xC0 */ sceVu0FVECTOR* PlaPos2;
 
     ccBossEffMagicalBall(float ren, float* pos, ccBossBlur* blur, int (*cbFunc)(float*, int));
     void InitData(float ren, float* pos, ccBossBlur* blur, int (*cbFunc)(float*, int));
@@ -489,11 +489,11 @@ public:
     /* 0x20 */ sceVu0FVECTOR Rot;
     /* 0x30 */ sceVu0FVECTOR Scale;
     /* 0x40 */ sceVu0FVECTOR offset;
-    /* 0x50 */ float (*Start)[4];
-    /* 0x54 */ float (*Pos2)[4];
-    /* 0x58 */ float (*Pos3)[4];
-    /* 0x5C */ float (*End)[4];
-    /* 0x60 */ float (*NowPos)[4];
+    /* 0x50 */ sceVu0FVECTOR* Start;
+    /* 0x54 */ sceVu0FVECTOR* Pos2;
+    /* 0x58 */ sceVu0FVECTOR* Pos3;
+    /* 0x5C */ sceVu0FVECTOR* End;
+    /* 0x60 */ sceVu0FVECTOR* NowPos;
     /* 0x70 */ sceVu0FVECTOR VecCenter;
     /* 0x80 */ float Renge;
     /* 0x84 */ int INnum;
@@ -862,7 +862,7 @@ public:
     /* 0x220 */ ccAnm* m_anmHead;
     /* 0x224 */ ccClump* m_cmpHead;
     /* 0x230 */ sceVu0FVECTOR m_pos;
-    /* 0x240 */ float (*m_refPoints)[4];
+    /* 0x240 */ sceVu0FVECTOR* m_refPoints;
     /* 0x244 */ int m_refNum;
     /* 0x248 */ int m_refIndex;
     /* 0x24C */ float m_spd;
@@ -1075,7 +1075,7 @@ public:
     /* 0x10 */ sceVu0FVECTOR m_startPos;
     /* 0x20 */ sceVu0FVECTOR m_endPos;
     /* 0x30 */ ccOmniLight* m_light;
-    /* 0x34 */ float (*m_syncPos)[4];
+    /* 0x34 */ sceVu0FVECTOR* m_syncPos;
     /* 0x40 */ sceVu0FVECTOR m_camPos;
     /* 0x50 */ sceVu0FVECTOR m_camView;
     /* 0x60 */ int m_camStatus;

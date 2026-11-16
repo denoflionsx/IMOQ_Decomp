@@ -54,8 +54,8 @@ public:
     /* 0x84 */ float transparency;
     /* 0x88 */ ccChar* targetPtr;
     /* 0x8C */ void* effPtr;
-    /* 0x90 */ float (*posPtr)[4];
-    /* 0x94 */ float (*rotPtr)[4];
+    /* 0x90 */ sceVu0FVECTOR* posPtr;
+    /* 0x94 */ sceVu0FVECTOR* rotPtr;
     /* 0x98 */ ccEffect* linkPtr;
     /* 0x9C */ ccLayer* layer;
     /* 0xA0 */ FreeTemp temp[4];
@@ -226,8 +226,8 @@ public:
     /* 0x154 */ int m_status[4];
     /* 0x164 */ int m_interval;
     /* 0x170 */ sceVu0FVECTOR m_accel;
-    /* 0x180 */ float (*m_syncPos)[4];
-    /* 0x184 */ float (*m_syncDirc)[4];
+    /* 0x180 */ sceVu0FVECTOR* m_syncPos;
+    /* 0x184 */ sceVu0FVECTOR* m_syncDirc;
 
     ccEffectElement()
     {
@@ -916,8 +916,8 @@ public:
     /* 0x190 */ THUNDER_T* m_thunderTbl;
     /* 0x1A0 */ sceVu0FVECTOR CenterPos;
     /* 0x1B0 */ sceVu0FVECTOR TopPos;
-    /* 0x1C0 */ float (*Pos)[4];
-    /* 0x1C4 */ float (*Scale)[4];
+    /* 0x1C0 */ sceVu0FVECTOR* Pos;
+    /* 0x1C4 */ sceVu0FVECTOR* Scale;
     /* 0x1C8 */ float TopRange;
     /* 0x1CC */ float BottomRange;
     /* 0x1D0 */ int Thunder_Mode;

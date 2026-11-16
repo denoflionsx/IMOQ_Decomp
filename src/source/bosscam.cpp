@@ -12,18 +12,18 @@
 
 void ccBossCam::CamMain()
 {
-    float tempPos[4];
-    float TtempPos[4];
-    float rot[4];
-    float Temprot[4];
-    float n[4];
-    float Mat[4][4];
+    sceVu0FVECTOR tempPos;
+    sceVu0FVECTOR TtempPos;
+    sceVu0FVECTOR rot;
+    sceVu0FVECTOR Temprot;
+    sceVu0FVECTOR n;
+    sceVu0FMATRIX Mat;
     float TempXrot;
     float TempZrot;
     float Renp;
     float ren;
-    float Qpos[4];
-    float Qview[4];
+    sceVu0FVECTOR Qpos;
+    sceVu0FVECTOR Qview;
 
     if (lock != 1) {
         ZERO_VECTOR(rot);
@@ -115,9 +115,9 @@ void ccBossCam::SetRotXLimit(float rot)
 
 void ccBossCam::GetPosViewDirc(float* SetRot)
 {
-    float PosP[4];
-    float TPosP[4];
-    float Rot[4];
+    sceVu0FVECTOR PosP;
+    sceVu0FVECTOR TPosP;
+    sceVu0FVECTOR Rot;
 
     ZERO_VECTOR(PosP);
     ZERO_VECTOR(TPosP);
@@ -353,7 +353,7 @@ void ccBossCam::SetTransfer()
     float Len;
     float HiLen;
     int tr;
-    float temp[4];
+    sceVu0FVECTOR temp;
     int TempRan;
 
     switch (ResetFlg) {
@@ -435,10 +435,10 @@ int ccBossCam::CheckMoveCamera()
     return FLG;
 }
 
-ccBossCam::ccBossCam(float* pos, float (*view)[4])
+ccBossCam::ccBossCam(float* pos, sceVu0FVECTOR* view)
 {
-    float tempPos[4];
-    float Mat[4][4];
+    sceVu0FVECTOR tempPos;
+    sceVu0FMATRIX Mat;
 
     ZERO_VECTOR(tempPos);
     sceVu0UnitMatrix(Mat);

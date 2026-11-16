@@ -47,7 +47,7 @@ class ccVertexMinMum;
 
 class CCS_DEBUG_CAM {
 public:
-    /* 0x00 */ float mat[4][4] __attribute__((aligned(16)));
+    /* 0x00 */ sceVu0FMATRIX mat;
     /* 0x40 */ float spd;
 }; /* size 0x50 */
 

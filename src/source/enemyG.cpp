@@ -1318,7 +1318,7 @@ void ccEnemyG::exclusive()
     }
 
     if (goldFlag && anmNum == 7) {
-        float lpos[4];
+        sceVu0FVECTOR lpos;
         float spdper;
         float lsc;
         int lbr;

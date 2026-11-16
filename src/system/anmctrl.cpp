@@ -377,7 +377,7 @@ static inline void ccAnmCtrlFVec3Liner_Set(float (*m1)[4], ccAnmCtrlFVec3LinerWo
     m1[2][2] = w->z + key->z * t;
 }
 
-void ccAnmCtrlFVec3_Set(float (*m1)[4], char*& work, unsigned int time, unsigned int flag)
+void ccAnmCtrlFVec3_Set(sceVu0FVECTOR* m1, char*& work, unsigned int time, unsigned int flag)
 {
     sceVu0UnitMatrix(m1);
     switch (flag) {
@@ -531,7 +531,7 @@ static inline void ccAnmCtrlRotLiner_Set(float (*m0)[4], ccAnmCtrlRotLinerWork* 
     sceVu0MulMatrix(m0, m0, w->mat);
 }
 
-void ccAnmCtrlRot_Set(float (*m0)[4], char*& work, unsigned int time, unsigned int flag)
+void ccAnmCtrlRot_Set(sceVu0FVECTOR* m0, char*& work, unsigned int time, unsigned int flag)
 {
     sceVu0UnitMatrix(m0);
     switch (flag) {
