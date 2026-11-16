@@ -121,7 +121,6 @@ public:
         return readNum == ccsNum && decodeNum == ccsNum ? 1 : 0;
     }
 
-    void SetBuffers();
     void AddStream(STREAMDATA* d)
     {
         ccsTbl[ccsNum].adrs = 0;

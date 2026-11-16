@@ -28,15 +28,6 @@ static void ccLoadStreamOnMemReadTh(ccTscb* tsm);
 static void ccLoadStreamOnMemGzipTh(ccTscb* tsm);
 static void ccLoadStreamOnMemDelete(ccStreamLoadOnmTbl* onm);
 
-inline void ccStreamLoadPlay::SetBuffers()
-{
-    flag = 1;
-    adrs = ccMemalignB(0x80, 0x20000);
-    adrs2 = ccMemalignB(0x80, 0x20000);
-    reader.SetStreamBuffer(adrs, 0x8000, 4, ccCheckReadBlock, 0);
-    reader2.SetStreamBuffer(adrs2, 0x8000, 4, ccCheckReadBlock, 0);
-}
-
 ccStreamLoadPlay* strPtr;
 static int streamEndFlag;
 
@@ -491,7 +482,11 @@ void ccStreamLoadPlay::RequestStrPlay(int param)
     ccDrawEnv* saveDrawEnv;
 
     skip = param;
-    SetBuffers();
+    flag = 1;
+    adrs = ccMemalignB(0x80, 0x20000);
+    adrs2 = ccMemalignB(0x80, 0x20000);
+    reader.SetStreamBuffer(adrs, 0x8000, 4, ccCheckReadBlock, 0);
+    reader2.SetStreamBuffer(adrs2, 0x8000, 4, ccCheckReadBlock, 0);
     searchPreLoad();
     strtbl = sd + 1;
     while (strtbl->name) {
@@ -861,7 +856,11 @@ void ccStreamLoadPlay::RequestStrPlayGH(int nowArea, int afterArea)
     ccLayer* saveLayer;
     ccDrawEnv* saveDrawEnv;
 
-    SetBuffers();
+    flag = 1;
+    adrs = ccMemalignB(0x80, 0x20000);
+    adrs2 = ccMemalignB(0x80, 0x20000);
+    reader.SetStreamBuffer(adrs, 0x8000, 4, ccCheckReadBlock, 0);
+    reader2.SetStreamBuffer(adrs2, 0x8000, 4, ccCheckReadBlock, 0);
     if (nowArea < 0) {
         nowArea = 0;
     }
