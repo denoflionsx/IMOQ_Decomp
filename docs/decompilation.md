@@ -1273,16 +1273,18 @@ checks it keeps `eq` in `$a3` and the parameter pointer in `$t0`. Reading the
 personality member directly swaps those registers.
 
 `TargetMenu` follows its records (function-level `i` and `tr`, `pos1` and `dist` after the
-drain checks, `m` after the area block, and a block-scoped counter in each use path) and
-compiles under `opt_lifetimes`, which colors `cmnd`'s scan webs after `sid` and `cnum`.
+drain checks, `m` after the area block, and a block-scoped counter in each use path).
+Stepping the in-view search with `GetCmndSort()` and clearing `tr` with `tt` in case 1 give
+retail's `cmnd` and `tr` records and make its old `opt_lifetimes` region unnecessary.
 Its item-only scans jump to `targets_ready`, skipping the skill scan, and cancel
 uses the existing return block. The inferred `WidthOf` accessor returns a reference:
 the base pointer is evaluated before either comparison's float loads, but the
 field itself is read in the caller. A value result reverses the load order.
 Compiler-only and placeholder bodies match, with `StreamMenu` adjusted as above.
-`FacePanelDisp` counts each gauge's digit columns through the inferred `Digits` inline
-and compiles under `opt_lifetimes`: retail records `n0` in `r2`, and its two inline
-result webs are then colored after the shifted alpha temporary. Open-coded chains swap
+`FacePanelDisp` counts each gauge's digit columns through the inferred `Digits` inline,
+takes the name length through `NameLength`, and compiles under `opt_lifetimes`: retail
+records `n0` in `r2`, and its two inline result webs are then colored after the shifted
+alpha temporary. Open-coded chains swap
 those two saved registers. `ConditionIconDisp` shares uprollstr's `GetCondition` and
 `IconNo` inlines with `ccConditionIconNum`, including the `sNormalSpeed` constant
 `IconNo` compares against, and holds the type mask in `n0` before the icon loop. That
@@ -1515,6 +1517,14 @@ defined in their classes). `libcc3d.cpp` stays out: it defines
 `LIBCC3D_IMPL` to see a `ccCam` without constructors, which no unit of the original could
 have seen, so that class is still wrong somewhere.
 
+The prefix also decides the order of a unit's unnamed type entries (array types and the
+like), which is all that separates 45 file-level units from retail's. The entries come
+out in a fixed cyclic order, and the starting point moves with the compiler's memory state
+before the unit: padding the prefix with dummy unnamed types rotates it, and 125 of them
+make `evWav1.cpp`'s whole file-level unit identical. No single amount fixes more than three
+of the 40 table units, though, so each unit's own headers move it as well, and only the
+original header text gives retail's order everywhere.
+
 ## Retail evidence
 
 The ELF contains DWARF 1, symbols, relocations, and `D:\usr\RpgUS\prog` paths.
@@ -1584,7 +1594,8 @@ before `EquipmentMenu`'s job switch); such locals are often the ones only retail
 float local eliminated this way is recorded at the frame size (`sp+0x120` in a 0x120-byte
 frame). A pointer or integer recorded in `r2` that ours keeps in a register was assigned
 from an inline accessor (`saveData->GetCircleCount()`, `GetTransparency()`, a `GetGold`
-beside `menu.cpp`'s `SetGold`) or a conditional expression where ours has an if/else
+beside `menu.cpp`'s `SetGold`, `libccs.h`'s `GetChunk` for chunk lookups, a `NameLength`
+beside `Digits`) or a conditional expression where ours has an if/else
 (`texp`, `mlist`). The reverse also holds: when a copy and the local it copies share a
 register, an if/else gives the record to the copy where a `?:` merges it (`sid` in
 `EquipmentMenu`).
