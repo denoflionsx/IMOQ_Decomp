@@ -1576,13 +1576,18 @@ were one structure assignment (`m_tempCur = m_CurPos` in `SubSetKanji`).
 
 An inlined body takes the call's line, so a retail row that starts inside one of our calls
 marks statements retail wrote in place (the vector divisions in `CamCtrl`, the disc camera
-in the kyvia `CheckDiscMove`s). A row that starts at a call, or at the compare after one,
-marks a value retail stored in a named local first (`dd = ccHitCheckLM2(...);` before
-`if (dd != -1.0f)`); such locals are often the ones only retail records. A float local
-eliminated this way is recorded at the frame size (`sp+0x120` in a 0x120-byte frame). A
-pointer or integer recorded in `r2` that ours keeps in a register was assigned from an
-inline accessor (`saveData->GetCircleCount()`, `GetTransparency()`) or a conditional
-expression where ours has an if/else (`texp`, `mlist`).
+in the kyvia `CheckDiscMove`s, the list unlinking in `ccDeleteCmnd`, whose own `cmndt` then
+carries the record, and the buffer setup in both stream requests). A row that starts at a
+call, or at the compare after one, marks a value retail stored in a named local first
+(`dd = ccHitCheckLM2(...);` before `if (dd != -1.0f)`, `b = saveData->GetSpcParam(...)`
+before `EquipmentMenu`'s job switch); such locals are often the ones only retail records. A
+float local eliminated this way is recorded at the frame size (`sp+0x120` in a 0x120-byte
+frame). A pointer or integer recorded in `r2` that ours keeps in a register was assigned
+from an inline accessor (`saveData->GetCircleCount()`, `GetTransparency()`, a `GetGold`
+beside `menu.cpp`'s `SetGold`) or a conditional expression where ours has an if/else
+(`texp`, `mlist`). The reverse also holds: when a copy and the local it copies share a
+register, an if/else gives the record to the copy where a `?:` merges it (`sid` in
+`EquipmentMenu`).
 
 A retail-only local means retail assigned it and never read it: MWCC records no local
 that is only declared. When retail's record also references a global ours does not
@@ -1594,8 +1599,15 @@ Compare the whole retail and compiled local lists, not just the differing entrie
 list is reverse creation order, so it fixes each block's declaration order; a location
 that stays with its list position while the names trade places means the source named
 the roles the other way round (`count`/`cnt` in `ccBoss04::OnThinkExecPrediction`,
-`thunder`/`tbl` in `ccThunderSummonsElement::Main`). Two retail records of one name in
-one block are loop-scoped `for (int i ...)` declarations. A float local retail records
+`thunder`/`tbl` in `ccThunderSummonsElement::Main`, `Z`/`Zrot` in `kyviaGomora::StartInit`).
+Retail's records keep all of a function's locals in one block, so nesting shows only in
+the order: a name recorded twice was declared in a second scope (a nested block or a
+loop-scoped `for (int i ...)`, which may shadow a function-level one, as `v` does in
+`ccBossEffStarDustFlash::_Generate`), and locals created after a block's own were
+declared after that block, mid-function or straight after a `case` label
+(`ItemDrawMenuDisp` in `ItemMenuDisp`'s layout, `BuyMenu`'s case-1 `i`). A float named
+for one step (`v = (3000.0f - z) / 60.0f; z += v;`) keeps a frame-size record though the
+optimizer forwards it. A float local retail records
 at the frame size where ours holds a register was read in place by some uses: the spline
 tangents read `localVal[i]` while the coefficients use `r0`, and `ccSetFogBlendColor`
 tests `fogNear`/`fogFar` on the draw environment. A sibling overload that matches is
