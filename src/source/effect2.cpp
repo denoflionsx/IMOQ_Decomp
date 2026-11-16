@@ -3648,7 +3648,10 @@ void ccSoilSummonsElement::Main()
     float posP[4];
     float epP[4];
     float mat[4][4];
-    int allEnd = 1;
+    // fadeEnd and scaleEnd are unused
+    int fadeEnd = 1;
+    int scaleEnd;
+    int allEnd = scaleEnd = 1;
     int i;
     float speed;
     float radY;
@@ -3674,7 +3677,7 @@ void ccSoilSummonsElement::Main()
                 ccTransPosW2P(epP, elm->m_ep);
                 radY = atan2f(posP[2] - epP[2], ccGetDist(posP, epP));
                 radZ = ccGetDirc(posP, epP);
-                speed = elm->m_speed[0];
+                speed = ElementSpeedX(elm);
                 ClearVector(offset);
                 offset[0] = speed;
                 sceVu0UnitMatrix(mat);
