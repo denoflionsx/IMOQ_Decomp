@@ -65,12 +65,12 @@ GAS_VERSION = '2.9-dtls13010'
 DATA_SECTIONS = {'.data', '.rodata', '.sdata', '.sbss', '.bss', '.init', '.vtables', '.exception', '.exceptix'}
 AS_FLAGS = '-EL -march=r5900 -mabi=o64 -G0 -no-pad-sections -mno-pdr -mno-branch-relocs -Iinclude'
 # `ninja modern`: non-matching current-GCC build in build/modern, retail's EABI (64-bit registers, 32-bit long).
-# The game halts with null stores and puns types, hence the -f flags.
+# The game halts with null stores, puns types and declares a static extern first, hence the -f flags.
 MODERN_FLAGS = ('-EL -march=r5900 -mabi=eabi -mgp64 -mlong32 -mhard-float -msingle-float -mno-abicalls -fno-pic -G0 -O2 '
                 '-ffreestanding -fno-strict-aliasing -fno-delete-null-pointer-checks -fwrapv -nostdinc -Iinclude -Isrc')
 MODERN_COMPILERS = {
     '.c': 'mips-linux-gnu-gcc -std=gnu89',
-    '.cpp': 'mips-linux-gnu-g++ -std=gnu++98 -fno-exceptions -fno-rtti -nostdinc++ -Wno-write-strings -Wno-multichar',
+    '.cpp': 'mips-linux-gnu-g++ -std=gnu++98 -fno-exceptions -fno-rtti -fpermissive -nostdinc++ -Wno-write-strings -Wno-multichar',
 }
 MODERN_ASSEMBLER = 'mips-linux-gnu-as -EL -march=r5900 -mabi=eabi -mgp64 -G0 -Iinclude'
 MODERN_LINKER = 'mips-linux-gnu-ld -EL --no-warn-mismatch -nostdlib'

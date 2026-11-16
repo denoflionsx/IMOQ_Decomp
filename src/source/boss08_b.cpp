@@ -138,6 +138,15 @@ public:
     void SetupRoot();
     int EntryRoot();
     ccBoss08Root* GetRootTbl();
+
+    void HitBarrier()
+    {
+        extern const char* boss08DmgBarriar;
+
+        m_anmBarrier->SetAnm(ccsc, (char*)boss08DmgBarriar, 0);
+        m_flashBarrierFlag = 1;
+        ccSeOn3D(99, pos);
+    }
 }; /* size 0xFA5E0 */
 #ifdef __MWERKS__
 typedef char check_size_ccBoss08_b[sizeof(ccBoss08_b) == 0xFA5E0 ? 1 : -1];
@@ -159,10 +168,10 @@ static char* boss08RootAnmTblB[19] = {
     "ANM_ex8nnut3", 0, 0, "ANM_ex8natc3", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 // Unused; retail's link dropped them
-static char* boss08NeutralBarriar;
-static char* boss08WaveBarriar;
+static const char* boss08NeutralBarriar;
+static const char* boss08WaveBarriar;
 
-static char* boss08DmgBarriar = "ANM_ex8bdmg0";
+static const char* boss08DmgBarriar = "ANM_ex8bdmg0";
 
 // Slow scale and rotation wobble, fixed color
 static void boss08BBlurParamCB(float* s, float* r, unsigned int* abgr)
@@ -393,9 +402,7 @@ void ccBoss08_b::Affect()
                     break;
                 }
 
-                m_anmBarrier->SetAnm(ccsc, (char*)boss08DmgBarriar, 0);
-                m_flashBarrierFlag = 1;
-                ccSeOn3D(99, pos);
+                HitBarrier();
                 break;
             }
 
