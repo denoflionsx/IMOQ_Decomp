@@ -1709,6 +1709,9 @@ An entry at address 0 is a definition the link stripped because nothing used it,
 the link copy strips it again. A header's statics appear in every unit that includes the
 header (`namemsg.h`, `kyviaGomora.h`). A stripped definition keeps its retail name and
 type; when no unit's copy survives, its contents are unknown and it has no initializer.
+A name listed twice, `static` and then external, is two objects: a local `extern` compiled
+before the static definition stays external, as `boss08_b`'s in-class `HitBarrier` is,
+and the functions that inline it meet that entry.
 
 Statements at the top of a constructor, or inside a block, that repeat a class's
 constructor are that constructor inlined: nine for `ENTRYAFTERIMAGE_T`, twenty-one for
