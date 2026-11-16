@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\audio.cpp"
-#pragma stale_helper_args(a0, a1)
 #include "source/namemsg.h"
 #include "msl_vector.h"
 #include "string.h"
@@ -22,6 +21,12 @@
 #include "source/audio.h"
 
 static void BgmRead(void* data);
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
 {
@@ -828,4 +833,10 @@ void Audio_control::ListMove(int& listNO, int& MinMax, int& Number)
     if (SW == 2 && MinMax > 0 && listNO - UpRemit < MinMax) {
         MinMax--;
     }
+}
+
+// FAKEMATCH
+static WaveData* DroppedWaveAt(Audio_control* ac, int n)
+{
+    return ac->WaveList.at(n);
 }
