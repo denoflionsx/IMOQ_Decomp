@@ -1,0 +1,31 @@
+#line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\ostream"
+// Partial MSL ostream
+#ifndef MSL_LIB_OSTREAM
+#define MSL_LIB_OSTREAM
+
+#include "msl/streambuf"
+
+namespace std {
+template <class charT, class traits> class basic_ostream : virtual public basic_ios<charT, traits> {
+public:
+    class sentry {
+    public:
+        /* 0x0 */ bool ok_;
+        /* 0x1 */ bool uncaught_exception_;
+        /* 0x4 */ basic_ostream& os_;
+    };
+
+    explicit basic_ostream(basic_streambuf<charT, traits>* sb);
+
+    virtual ~basic_ostream()
+    {
+    }
+};
+
+template <class charT, class traits>
+basic_ostream<charT, traits>::basic_ostream(basic_streambuf<charT, traits>* sb)
+{
+}
+}
+
+#endif

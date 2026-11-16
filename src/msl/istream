@@ -1,0 +1,27 @@
+#line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\istream"
+// Partial MSL istream
+#ifndef MSL_LIB_ISTREAM
+#define MSL_LIB_ISTREAM
+
+#include "msl/streambuf"
+
+namespace std {
+template <class charT, class traits = char_traits<charT> > class basic_istream : virtual public basic_ios<charT, traits> {
+    /* 0x08 */ long gcount_;
+
+public:
+    explicit basic_istream(basic_streambuf<charT, traits>* sb);
+
+    virtual ~basic_istream()
+    {
+    }
+};
+
+template <class charT, class traits>
+basic_istream<charT, traits>::basic_istream(basic_streambuf<charT, traits>* sb)
+    : gcount_(0)
+{
+}
+}
+
+#endif

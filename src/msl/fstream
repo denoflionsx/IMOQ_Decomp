@@ -1,0 +1,42 @@
+#line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\fstream"
+// Partial MSL fstream
+#ifndef MSL_LIB_FSTREAM
+#define MSL_LIB_FSTREAM
+
+#include "stdio.h"
+#include "msl/streambuf"
+
+namespace std {
+template <class charT, class traits = char_traits<charT> > class basic_filebuf : public basic_streambuf<charT, traits> {
+public:
+    explicit basic_filebuf(__sFILE* file);
+
+    virtual ~basic_filebuf()
+    {
+    }
+
+    /* 0x24 */ __sFILE* file_;
+    /* 0x28 */ int state_;
+    /* 0x2C */ const codecvt<charT, char, int>* a_codecvt_;
+    /* 0x30 */ charT input_buffer_[16];
+    bool overflow_called_last_;
+    bool always_noconv_;
+    bool buffered_;
+};
+
+template <class charT, class traits>
+basic_filebuf<charT, traits>::basic_filebuf(__sFILE* file)
+    : file_(file)
+    , state_(0)
+    , a_codecvt_(0)
+    , overflow_called_last_(false)
+    , always_noconv_(false)
+    , buffered_(false)
+{
+}
+
+typedef basic_filebuf<char> filebuf;
+typedef basic_filebuf<wchar_t> wfilebuf;
+}
+
+#endif

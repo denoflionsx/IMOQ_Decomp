@@ -1,0 +1,35 @@
+#line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\string"
+// Partial MSL string, as the library build saw it
+#ifndef MSL_LIB_STRING
+#define MSL_LIB_STRING
+
+#include "msl/vector"
+
+namespace std {
+template <class charT> struct char_traits { };
+
+template <class T1, class T2> struct pair {
+    /* 0x0 */ T1 first;
+    /* 0x4 */ T2 second;
+}; /* size 0x8 */
+
+template <class Allocator, class T> class _EmptyMemberOpt : public Allocator {
+public:
+    /* 0x0 */ T m_;
+}; /* size 0x4 */
+
+template <class charT, class traits = char_traits<charT>, class Allocator = allocator<charT> > class basic_string {
+public:
+    class CharArray {
+    public:
+        /* 0x0 */ unsigned int size_;
+        /* 0x4 */ _EmptyMemberOpt<Allocator, unsigned int> alloc_;
+        /* 0x8 */ unsigned int refcount_;
+        /* 0xC */ charT* data_;
+    }; /* size 0x10 */
+
+    /* 0x0 */ _EmptyMemberOpt<Allocator, CharArray*> alloc_;
+}; /* size 0x4 */
+}
+
+#endif

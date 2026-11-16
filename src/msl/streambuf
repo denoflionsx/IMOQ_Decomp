@@ -1,0 +1,101 @@
+#line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\streambuf"
+// Partial MSL streambuf
+#ifndef MSL_LIB_STREAMBUF
+#define MSL_LIB_STREAMBUF
+
+#include "msl/ios"
+
+namespace std {
+template <class charT, class traits = char_traits<charT> > class basic_streambuf {
+public:
+    basic_streambuf()
+        : gbeg_(0)
+        , gnext_(0)
+        , gend_(0)
+        , pbeg_(0)
+        , pnext_(0)
+        , pend_(0)
+    {
+    }
+
+    // FAKEMATCH: the link dropped these; bodies unknown
+    virtual ~basic_streambuf()
+    {
+    }
+
+    virtual void imbue(const locale&)
+    {
+    }
+
+    virtual basic_streambuf* setbuf(charT*, long)
+    {
+        return this;
+    }
+
+    virtual fpos<int> seekoff(long, ios_base::seekdir, ios_base::openmode)
+    {
+        fpos<int> p;
+
+        p.offset_ = -1;
+        return p;
+    }
+
+    virtual fpos<int> seekpos(fpos<int>, ios_base::openmode)
+    {
+        fpos<int> p;
+
+        p.offset_ = -1;
+        return p;
+    }
+
+    virtual int sync()
+    {
+        return 0;
+    }
+
+    virtual long showmanyc()
+    {
+        return 0;
+    }
+
+    virtual long xsgetn(charT*, long)
+    {
+        return 0;
+    }
+
+    virtual int underflow()
+    {
+        return -1;
+    }
+
+    virtual int uflow()
+    {
+        return -1;
+    }
+
+    virtual int pbackfail(int)
+    {
+        return -1;
+    }
+
+    virtual long xsputn(const charT*, long)
+    {
+        return 0;
+    }
+
+    virtual int overflow(int)
+    {
+        return -1;
+    }
+
+    /* 0x04 */ charT* gbeg_;
+    /* 0x08 */ charT* gnext_;
+    /* 0x0C */ charT* gend_;
+    /* 0x10 */ charT* pbeg_;
+    /* 0x14 */ charT* pnext_;
+    /* 0x18 */ charT* pend_;
+    /* 0x1C */ locale loc_;
+}; /* size 0x24 */
+}
+
+#endif

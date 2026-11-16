@@ -1,0 +1,102 @@
+#line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\ios"
+// Partial MSL ios
+#ifndef MSL_LIB_IOS
+#define MSL_LIB_IOS
+
+#include "msl/locale"
+
+namespace std {
+class ios_base {
+public:
+    class failure : public exception {
+    public:
+        explicit failure(const char* msg)
+            : what_(msg)
+        {
+        }
+
+        virtual const char* what() const
+        {
+            return what_.data_.ptr_;
+        }
+
+        /* 0x4 */ _MSLstring what_;
+    }; /* size 0xC */
+
+    enum fmtflags {
+        boolalpha = 1,
+        dec = 2,
+        fixed = 4,
+        hex = 8,
+        internal = 16,
+        left = 32,
+        oct = 64,
+        right = 128,
+        scientific = 256,
+        showbase = 512,
+        showpoint = 1024,
+        showpos = 2048,
+        skipws = 4096,
+        unitbuf = 8192,
+        uppercase = 16384,
+        adjustfield = left | right | internal,
+        basefield = dec | oct | hex,
+        floatfield = scientific | fixed
+    };
+
+    enum iostate { goodbit = 0, badbit = 1, eofbit = 2, failbit = 4 };
+    enum openmode { app = 1, ate = 2, binary = 4, in = 8, out = 16, trunc = 32 };
+    enum seekdir { beg = 1, cur = 2, end = 4 };
+    enum event { erase_event, imbue_event, copyfmt_event };
+
+    typedef void (*event_callback)(event, ios_base&, int index);
+
+    class Init {
+    public:
+        Init();
+    };
+
+    virtual ~ios_base()
+    {
+    }
+
+    void clear(iostate state);
+
+    /* 0x04 */ pair<event_callback, int>* cb_vec_;
+    /* 0x08 */ unsigned int cb_siz_;
+    /* 0x0C */ unsigned int cb_cap_;
+    /* 0x10 */ long* iarray_;
+    /* 0x14 */ unsigned int isize_;
+    /* 0x18 */ void** parray_;
+    /* 0x1C */ unsigned int psize_;
+    /* 0x20 */ locale* loc_;
+    /* 0x24 */ void* rdbuf_;
+    /* 0x28 */ long precision_;
+    /* 0x30 */ long width_;
+    /* 0x38 */ fmtflags fmtflags_;
+    /* 0x3A */ iostate iostate_;
+    /* 0x3B */ iostate exceptions_;
+
+    static int index_;
+}; /* size 0x40 */
+
+template <class stateT> class fpos {
+public:
+    /* 0x0 */ long offset_;
+    /* 0x8 */ stateT st_;
+}; /* size 0x10 */
+
+template <class charT, class traits = char_traits<charT> > class basic_ostream;
+
+template <class charT, class traits = char_traits<charT> > class basic_ios : public ios_base {
+public:
+    virtual ~basic_ios()
+    {
+    }
+
+    /* 0x40 */ basic_ostream<charT, traits>* tiestr_;
+    /* 0x44 */ charT fill_;
+}; /* size 0x48 */
+}
+
+#endif

@@ -1,45 +1,112 @@
-#include "msl/stdexcept"
-#include "msl/vector"
+// Retail links insert and logic_error's members; the rest is rebuilt from its debug records
+#include "msl/iostream"
+#include "msl/fstream"
 
-namespace std {
-// Partial MSL ios_base
-class ios_base {
-public:
-    class failure : public exception {
-    public:
-        virtual const char* what() const;
-
-        /* 0x4 */ _MSLstring what_;
-    }; /* size 0xC */
-};
-
-// Unlinked key function; retail's type records start here
-const char* ios_base::failure::what() const
+inline void* operator new(unsigned int, void* p)
 {
-    return what_.data_.ptr_;
+    return p;
 }
 
-// Partial MSL locale; empty id() leaves a guard-only initializer
-class locale {
-public:
-    class id {
-    public:
-        id()
-        {
-        }
+namespace std {
+int ios_base::index_;
+int __nInit::ninit_cnt_s;
+int __wInit::winit_cnt_s;
 
-        /* 0x0 */ unsigned int id_;
-    }; /* size 0x4 */
-};
+// The streams are built in place by __nInit and __wInit
+#pragma suppress_init_code on
+istream cin(0);
+ostream cout(0);
+ostream clog(0);
+ostream cerr(0);
+wistream wcin(0);
+wostream wcout(0);
+wostream wclog(0);
+wostream wcerr(0);
+#pragma suppress_init_code off
 
-template <class charT> class ctype {
-public:
-    static locale::id id;
-};
+__nInit::__nInit()
+{
+    if (ninit_cnt_s++ == 0) {
+        static filebuf fin(_impure_ptr->_stdin);
+        static filebuf fout(_impure_ptr->_stdout);
+        static filebuf ferr(_impure_ptr->_stderr);
 
+        new (&cin) istream(&fin);
+        new (&cout) ostream(&fout);
+        new (&clog) ostream(&ferr);
+        new (&cerr) ostream(&ferr);
+    }
+}
+
+__nInit::~__nInit()
+{
+    --ninit_cnt_s;
+}
+
+__wInit::__wInit()
+{
+    if (winit_cnt_s++ == 0) {
+        static wfilebuf wfin(_impure_ptr->_stdin);
+        static wfilebuf wfout(_impure_ptr->_stdout);
+        static wfilebuf wferr(_impure_ptr->_stderr);
+
+        new (&wcin) wistream(&wfin);
+        new (&wcout) wostream(&wfout);
+        new (&wclog) wostream(&wferr);
+        new (&wcerr) wostream(&wferr);
+    }
+}
+
+__wInit::~__wInit()
+{
+    --winit_cnt_s;
+}
+
+ios_base::Init::Init()
+{
+    static __nInit n;
+    static __wInit w;
+}
+
+void ios_base::clear(iostate state)
+{
+    iostate_ = state;
+    if (iostate_ & exceptions_) {
+        throw failure("ios_base::clear");
+    }
+}
+
+// The empty id() leaves __sinit only this member's guard
 template <class charT> locale::id ctype<charT>::id;
 
 template class ctype<wchar_t>;
 
-template class __vector_pod<unsigned int, allocator<unsigned int> >;
+// The classic locale's facets
+__locale_imp::__locale_imp()
+{
+    install(new ctype<char>, ctype<char>::id);
+    install(new ctype<wchar_t>, ctype<wchar_t>::id);
+    install(new codecvt<char, char, int>, codecvt<char, char, int>::id);
+    install(new codecvt<wchar_t, char, int>, codecvt<wchar_t, char, int>::id);
+}
+
+#ifndef __MWERKS__
+// Defined by MSL units the retail link dropped; only the modern link needs them
+locale::locale()
+    : imp_(0)
+{
+}
+
+locale::~locale()
+{
+}
+
+unsigned int locale::id::id_count_s;
+locale::id ctype<char>::id;
+template <class internT, class externT, class stateT> locale::id codecvt<internT, externT, stateT>::id;
+
+ctype<char>::ctype(const mask*, bool, unsigned int)
+{
+}
+#endif
 }

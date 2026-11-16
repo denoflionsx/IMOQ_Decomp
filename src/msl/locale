@@ -1,0 +1,235 @@
+#line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\locale"
+// Partial MSL locale and the classic facets
+#ifndef MSL_LIB_LOCALE
+#define MSL_LIB_LOCALE
+
+#include "msl/stdexcept"
+#include "msl/string"
+
+namespace std {
+class __locale_imp;
+
+class locale {
+public:
+    class facet {
+    public:
+        explicit facet(unsigned int refs = 0)
+            : ref_(refs)
+        {
+        }
+
+        virtual ~facet()
+        {
+        }
+
+        /* 0x4 */ unsigned int ref_;
+    }; /* size 0x8 */
+
+    class id {
+    public:
+        id()
+        {
+        }
+
+        // Numbered on first use
+        operator unsigned int()
+        {
+            if (id_ == 0) {
+                id_ = ++id_count_s;
+            }
+
+            return id_;
+        }
+
+        /* 0x0 */ unsigned int id_;
+
+        static unsigned int id_count_s;
+    }; /* size 0x4 */
+
+    locale();
+    ~locale();
+
+    /* 0x0 */ _RefCountedPtr<__locale_imp> imp_;
+}; /* size 0x8 */
+
+class __locale_imp {
+public:
+    __locale_imp();
+
+    void install(locale::facet* f, locale::id& i)
+    {
+        if (i) {
+            facets_.push_back(f);
+        }
+    }
+
+    /* 0x0 */ vector<locale::facet*> facets_;
+    /* 0xC */ basic_string<char> name_;
+}; /* size 0x10 */
+
+class codecvt_base {
+public:
+    enum result { ok, partial, error, noconv };
+};
+
+template <class internT, class externT, class stateT> class codecvt : public locale::facet, public codecvt_base {
+public:
+    explicit codecvt(unsigned int refs = 0)
+        : locale::facet(refs)
+    {
+    }
+
+    // FAKEMATCH: the link dropped these; bodies unknown
+    virtual ~codecvt()
+    {
+    }
+
+    virtual result do_out(stateT&, const internT*, const internT*, const internT*&, externT*, externT*, externT*&) const
+    {
+        return noconv;
+    }
+
+    virtual result do_in(stateT&, const externT*, const externT*, const externT*&, internT*, internT*, internT*&) const
+    {
+        return noconv;
+    }
+
+    virtual result do_unshift(stateT&, externT*, externT*, externT*&) const
+    {
+        return noconv;
+    }
+
+    virtual int do_encoding() const
+    {
+        return 1;
+    }
+
+    virtual bool do_always_noconv() const
+    {
+        return true;
+    }
+
+    virtual int do_length(stateT&, const externT*, const externT*, unsigned int) const
+    {
+        return 0;
+    }
+
+    virtual int do_max_length() const
+    {
+        return 1;
+    }
+
+    static locale::id id;
+}; /* size 0x8 */
+
+class ctype_base {
+public:
+    typedef unsigned char mask;
+};
+
+template <class charT, class T> class range_map {
+public:
+    class entry {
+    public:
+        /* 0x0 */ charT x1_;
+        /* 0x2 */ charT x2_;
+        /* 0x4 */ T m_;
+        T b_;
+    };
+
+    /* 0x0 */ vector<entry> table_;
+}; /* size 0xc */
+
+template <class charT> class ctype : public locale::facet, public ctype_base {
+public:
+    explicit ctype(unsigned int refs = 0)
+        : locale::facet(refs)
+    {
+    }
+
+    // FAKEMATCH: the link dropped these; bodies unknown
+    virtual ~ctype()
+    {
+    }
+
+    virtual bool do_is(mask, charT) const
+    {
+        return false;
+    }
+
+    virtual const charT* do_is(const charT*, const charT* high, mask*) const
+    {
+        return high;
+    }
+
+    virtual const charT* do_scan_is(mask, const charT*, const charT* high) const
+    {
+        return high;
+    }
+
+    virtual const charT* do_scan_not(mask, const charT*, const charT* high) const
+    {
+        return high;
+    }
+
+    virtual charT do_toupper(charT c) const
+    {
+        return c;
+    }
+
+    virtual const charT* do_toupper(charT*, const charT* high) const
+    {
+        return high;
+    }
+
+    virtual charT do_tolower(charT c) const
+    {
+        return c;
+    }
+
+    virtual const charT* do_tolower(charT*, const charT* high) const
+    {
+        return high;
+    }
+
+    virtual charT do_widen(char c) const
+    {
+        return c;
+    }
+
+    virtual const char* do_widen(const char*, const char* high, charT*) const
+    {
+        return high;
+    }
+
+    virtual char do_narrow(charT c, char) const
+    {
+        return c;
+    }
+
+    virtual const charT* do_narrow(const charT*, const charT* high, char, char*) const
+    {
+        return high;
+    }
+
+    static locale::id id;
+
+    /* 0x08 */ range_map<charT, ctype_base::mask> __table_;
+    /* 0x14 */ range_map<charT, charT> __lower_map_;
+    /* 0x20 */ range_map<charT, charT> __upper_map_;
+}; /* size 0x2c */
+
+template <> class ctype<char> : public locale::facet, public ctype_base {
+public:
+    explicit ctype(const mask* tab = 0, bool del = false, unsigned int refs = 0);
+
+    static locale::id id;
+
+    /* 0x08 */ const mask* __table_;
+    /* 0x0C */ const unsigned char* __lower_map_;
+    /* 0x10 */ const unsigned char* __upper_map_;
+    /* 0x14 */ bool __owns_;
+}; /* size 0x18 */
+}
+
+#endif
