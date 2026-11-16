@@ -495,8 +495,8 @@ effect's compiled `.init` ends eight bytes short of it.
 
 `-mno-branch-relocs` avoids MWLD 2.4's one-instruction error on GNU `R_MIPS_PC16`
 addends; `-mno-pdr` disables procedure descriptors. `mwld.py` removes GNU-only metadata
-and empty sections, and stages flat filenames for the LCF. Aliases come from the
-symbol-name TSVs and apply only to unresolved references visible from that image.
+and empty sections, and stages flat filenames for the LCF. Every reference resolves
+by its retail name; the link takes no aliases.
 The only fixed address is the shared linker constant in `config/undefined_syms.txt`
 (`_stack_size`); Splat's `undefined_*_auto` lists are not link inputs.
 Unknown references, address conflicts, and linker warnings fail.

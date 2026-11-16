@@ -11,7 +11,7 @@ from collections import Counter
 from pathlib import Path
 
 from tools.setup import LINKER_HASH, file_matches
-from .elf_patcher import CROSS, objcopy, read_elf, read_symbol_names, rename_symbols, symbols
+from .elf_patcher import CROSS, objcopy, read_elf, rename_symbols, symbols
 
 OVERLAY_SUFFIX = '$overlay$'
 GNU_ONLY = ('.reginfo', '.MIPS.abiflags', '.gnu.attributes')
@@ -53,14 +53,9 @@ def read_fixed(path):
 
 def stage(manifest, directory):
     objects = manifest['objects']
-    aliases, fixed, multidefs = {}, {}, {}
+    fixed, multidefs = {}, {}
     for target, info in manifest['targets'].items():
-        names = read_symbol_names(map(Path, info['names']))
-        aliases[target] = names.copy()
-        for safe, real in names.items():
-            aliases[target].setdefault(real, safe)
-        names = set(info['multidefs'])
-        multidefs[target] = names | {safe for safe, real in aliases[target].items() if real in names}
+        multidefs[target] = set(info['multidefs'])
         for path in info['fixed']:
             for name, value in read_fixed(Path(path)).items():
                 fixed.setdefault(name, set()).add(value)
@@ -80,22 +75,13 @@ def stage(manifest, directory):
     defined = set().union(*visible.values())
     counts = Counter(name for target, names in visible.items() if target != 'main' for name in names)
     shared = {name for name, count in counts.items() if count > 1}
-    # Aliases resolve within the overlay and main.
-    visible = {target: defined if target == 'main' else names | visible['main'] for target, names in visible.items()}
     unresolved = set()
     for obj in objects:
-        names, scope = aliases[obj['target']], visible[obj['target']]
         exports, undefined = tables[obj['name']]
-        missing = undefined - scope
-        renames = {name: names[name] for name in missing if names.get(name) in scope}
-        unresolved.update(missing - renames.keys() - defined)
-        path = directory / obj['name']
-        # Separate steps: objcopy rejects several renames to one target.
-        rename_symbols(path, renames)
+        unresolved.update(undefined - defined)
         # Else MWLD binds duplicate inline names to the first overlay.
         if obj['target'] != 'main':
-            current = {renames.get(name, name) for name in exports | undefined}
-            rename_symbols(path, {name: f'{name}{OVERLAY_SUFFIX}{obj["target"]}' for name in current & shared})
+            rename_symbols(directory / obj['name'], {name: f'{name}{OVERLAY_SUFFIX}{obj["target"]}' for name in (exports | undefined) & shared})
     fixed = {name: values for name, values in fixed.items() if name in unresolved}
     conflicts = {name: values for name, values in fixed.items() if len(values) > 1}
     if conflicts:

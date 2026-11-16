@@ -589,7 +589,7 @@ def target_layout(target, basename, entries, linked):
     memory = (f'{region} (RWX) : ORIGIN = 0x{segment.vram_start:X}, LENGTH = 0' if target == 'main' else
               f'{region} (RWXO) : ORIGIN = AFTER(main), LENGTH = 0 > {basename}')
     section = [f'\t.{target} :', '\t{', *(f'\t\t{line}' for line in body), f'\t}} > {region}']
-    info = dict(basename=basename, section=region, names=list(map(str, symbol_name_files(target))), fixed=['config/undefined_syms.txt'])
+    info = dict(basename=basename, section=region, fixed=['config/undefined_syms.txt'])
     code = {f'build/src/{unit}.{kind}.o' for unit, kind in linked.items()}
     return dict(target=target, memory=memory, section=section, objects=objects, info=info, code=code)
 
@@ -635,7 +635,7 @@ def build_link(ninja, layouts):
     infos = targets.values()
     main = targets['main']
     outputs = [f'build/{info["basename"]}.{suffix}' for info in infos for suffix in ('rom', 'map')]
-    extra = sorted({path for info in infos for path in [*info['names'], *info['fixed']]})
+    extra = sorted({path for info in infos for path in info['fixed']})
     tools = [LINKER, WIBO, CROSS + 'objcopy', 'tools/buildtools/mwld.py', 'tools/setup.py', PATCHER, 'build/link.json']
     ninja.build(f'build/{main["basename"]}.elf', 'mwld', 'build/link.lcf', implicit=list(objects) + extra + tools,
                 implicit_outputs=outputs + [f'build/{main["basename"]}.xMAP'])
