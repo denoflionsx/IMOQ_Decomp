@@ -19,10 +19,10 @@ DTL-S13010 SDK's 2.9-ee-991111-01 with its Linux loader/runtime, and the earlier
 parappa2 ships it, to the DTL-S13010 package, whose loader runs it.
 
 MWCC 3.0.1 runs as [mwccps2-recomp](https://github.com/denoflionsx/mwccps2-recomp)'s
-extension build: the pinned exe with three additions merged in, and otherwise the
+extension build: the pinned exe with its additions merged in, and otherwise the
 original's code. Setup clones the recomp at `RECOMP_COMMIT` (you need access to
 that repository), builds it with clang and lld, and stamps the result; set
-`MWCCPS2_RECOMP` to a checkout to build from that instead. The additions
+`MWCCPS2_RECOMP` to a checkout to build from that instead. The build enables two
 (`RECOMP_ENVIRONMENT`):
 
 - `line_path`: the path in a file's first line, `#line 2 "<path>"`, is the file's
@@ -32,10 +32,6 @@ that repository), builds it with clang and lld, and stamps the result; set
   in reused memory, which decides the order constant arguments are loaded in.
   Setup also sets `MWRECOMP_HASCALL=off`: such memory reads clear unless a pragma
   says otherwise.
-- `stale_helper_args`: `#pragma stale_helper_args(a0, a1)` on a unit's second line
-  states which argument registers earlier runtime-helper calls of the compiler run
-  had used, which decides the registers of temporaries ahead of such calls. Each
-  unit compiles alone; no file is compiled ahead of it.
 
 See [decompilation.md](decompilation.md#file-names-and-stale-memory).
 

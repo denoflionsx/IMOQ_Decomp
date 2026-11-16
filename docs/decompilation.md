@@ -897,7 +897,7 @@ declaration position no longer matters. In `ccConditionEffect`'s constructor, pa
 texture locals through a value-parameter inline (`SetTexMod`) instead of testing them
 inline restored retail's saved-register rotation.
 
-Particle has no `#pragma stale_helper_args`, like libcc3d. With `a0` and `a1` set,
+Particle, like libcc3d, has no `DroppedDouble` stand-in. With `a0` and `a1` set,
 temporaries ahead of `fptosi` calls avoid `a1`: `ccParticleForceField::Calc`'s jump table
 base, `Generate`'s cached `param`, and `Main`'s `killFlag`/`gLife` each move one
 register higher than retail.
@@ -1040,10 +1040,9 @@ than declaring the compiler's flag in C++.
 
 Stock 3.0.1 never clears the argument-register masks it emits runtime-helper calls
 with (`0x53CA50` general, `0x53CA54` floating): the loop at `0x4A5390` that should
-has no body. They grow across functions and across the files of one run, so a
-preceding file that adds doubles changes `EigenVector`'s instructions. The sources
-state that with `#pragma stale_helper_args`
-(see [File names and stale memory](#file-names-and-stale-memory)).
+has no body. They grow across functions and across the files of one run. Each unit is
+compiled alone, and the units that need them set get them from double arithmetic the
+link dropped (see [File names and stale memory](#file-names-and-stale-memory)).
 
 Float-node entropy is separate. The parser's literal cases (`0x4694B0`) leave byte +5 of
 a node, its `hascall` flag, unset, and call lowering loads an argument whose flag is
@@ -1443,39 +1442,36 @@ A name for a constant argument does not record anything retail had: `boss05` and
 `kyviaGomora` passed `sSlowdownRate`, and `boss04` named the screen size, where
 lists now stand ahead of the literals.
 
-Every list is still needed: at `46567760`, deleting any one of the unit-local lists, or
-any unit's `stale_helper_args` line, changes that unit's code. They go only when the
-source around them reproduces the memory the compiler reused.
+Every list is still needed: at `46567760`, deleting any one of the unit-local lists
+changes that unit's code. They go only when the source around them reproduces the
+memory the compiler reused.
 
-**`#pragma stale_helper_args(a0, a1)`** on a unit's second line states what the
-compiler's helper-argument masks held when retail compiled the file. MWCC emits each
-runtime-helper call (float to int, double arithmetic) with the argument registers of
-every helper call compiled before it, because it never clears them; values computed
-ahead of such a call stay out of those
-registers. A file that adds two doubles leaves `a0` and `a1`. 58 functions in 38 units
-depend on that. 32 units match only with both set from the start and carry the
-pragma. Six match only without (`evmng`, `mailer`, `menu`, `webnews`, `particle`,
-`libcc3d`): in menu the two keep `ccMenuCtrl::TradeMenuDisp`'s font pointer out of
-`a0` next to its `(int)x` conversions, and in evmng the first `fptosi` in
-`ccEvent::Execute` would move every temporary of the executor two registers up. The
-two kinds alternate in link order (`system` needs the registers, `libcc3d` after it
-must not have them), so one run in that order does not explain the split.
-`MWRECOMP_HELPER_ARGS_TRACE=1` prints the masks.
+**Runtime-helper registers.** MWCC emits each runtime-helper call (float to int, double
+arithmetic) with the argument registers of every helper call compiled before it in the
+unit, because it never clears them; values computed ahead of such a call stay out of
+those registers. Adding two doubles leaves `a0` and `a1`. 58 functions in 32 units match
+only with both set ahead of the first of them, and no linked function sets them, so
+retail compiled double arithmetic there that the link dropped. Each of those units has a
+labelled stand-in ahead of its first dependent function, which the link drops in turn:
 
-The masks grow inside a unit too, so a function with double arithmetic ahead of the
-affected one supplies the state without a pragma, even if the link dropped it. No
-linked function does in these 32 units (none has a two-argument helper call ahead of
-its first dependent function, 15 have none at all, and `water` and `world` depend from
-their first function), and making each unit's inline helpers ordinary functions (310
-tried) never reproduces one. The pragma therefore stands in for source that is not
-reconstructed. Treat it as a FAKEMATCH and remove it when the unit's own code sets the
-state.
+```cpp
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
+```
 
-Retail's file-level records keep what dropped functions referenced. `audio` and `system`
-list `_impure_ptr` (newlib's `stdout`/`stderr`), and `boss02`, `kyvia03` and `town05` list
-`font`, `ccSys` or `camID`, which none of their linked functions use. Dropped debug
-output, such as an `fprintf` of a double expression, would explain both the reference
-and the two-register helper call. Its text is unknown, so the pragma stays.
+Six units match only with the registers clear (`evmng`, `mailer`, `menu`, `webnews`,
+`particle`, `libcc3d`): in menu they keep `ccMenuCtrl::TradeMenuDisp`'s font pointer out
+of `a0` next to its `(int)x` conversions.
+
+Retail's file-level records keep what dropped functions referenced, and stand-ins where
+those records sit restore them. `kyviaCore` had a thread whose delete callback,
+`ccThkyviaCoreDelete`, the records name; `audio` called `std::vector::at`, whose
+`fprintf(stderr, ...)` records `_impure_ptr` and newlib's types; `boss02` set a font
+colour (`ccSpriteColorTable`, then `font`), `kyvia03` read `ccSys` (the whole `ccSystem`
+type tree) and `town05` `camID`. Their text is ours.
 
 Retail's units did hold functions that the link dropped. The restore-sp record of a
 function that never returns repeats the frame size of the function compiled

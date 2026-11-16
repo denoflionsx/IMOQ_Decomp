@@ -71,13 +71,12 @@ GCC_TOOLCHAINS = {
         'archive_hash': '99cb5db603cd985b50fc6851157020ad69489f2227309ccf825bd43ac7bc19dd',
     },
 }
-# The extensions: debug records take file names from `#line`; `#pragma stale_hascall` and
-# `#pragma stale_helper_args` are obeyed.
+# The extensions: debug records take file names from `#line`; `#pragma stale_hascall` is obeyed.
 RECOMP_URL = 'https://github.com/denoflionsx/mwccps2-recomp.git'
 RECOMP_COMMIT = 'ec7042c4bdc5d481eb6f1e1e2c95e2c08e5102cf'
 RECOMP_ROOT = 'tools/toolchain/mwccps2-recomp'
 # Stale hascall bytes read as clear unless a `#pragma stale_hascall` says otherwise.
-RECOMP_ENVIRONMENT = 'MWRECOMP_EXT=line_path,stale_hascall,stale_helper_args\nMWRECOMP_HASCALL=off\n'
+RECOMP_ENVIRONMENT = 'MWRECOMP_EXT=line_path,stale_hascall\nMWRECOMP_HASCALL=off\n'
 LINKER = 'tools/toolchain/mwldps2-2.4-001213/mwldps2.exe'
 LINKER_URL = 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-2.4-001213.tar.gz'
 LINKER_HASH = '9d161412e67bb96d3b0c6f75b89eb9ebc2b7601215cbd2565c6cb814c40e2737'

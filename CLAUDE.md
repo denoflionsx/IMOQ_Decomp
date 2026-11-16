@@ -13,7 +13,7 @@ This is a matching PS2 decompilation of USA SLUS_202.67. See
 - Prefer a natural match. A construct that exists only to force one (a dead initializer or store, a self-assignment, a discarded read, arena padding and the like) is a FAKEMATCH: allowed once ideas for a more natural match are exhausted, and only with a `// FAKEMATCH` comment on it, plus a few words when the trick is not evident. Investigate compiler state separately from source.
 - Keep tool binaries, game files, generated dumps, and MQCompiler_Decomp.zip out of Git.
 - `#pragma stale_hascall(...)` records where retail's compiler found a literal's `hascall` byte set; it is not a FAKEMATCH and needs no label. `#pragma stale_hascall reset` is one: it hands a unit back to whatever the memory holds.
-- `#pragma stale_helper_args(a0, a1)` on a unit's second line stands in for code that retail compiled ahead of the unit's first dependent function and the link dropped: a runtime-helper call that used both registers. It is a FAKEMATCH that names itself. Do not add it to another unit; remove a unit's once its own source sets the state (a function's temporaries ahead of `fptosi` or double arithmetic stay one register off until then).
+- A `Dropped*` function labelled `// FAKEMATCH` stands in for code retail compiled and the link dropped: double arithmetic that leaves the runtime-helper registers set (`DroppedDouble`), or references that retail's records keep. Replace it when the unit's own source does the same.
 - Start every file MWCC 3.0.1 opens (`src/source`, `src/system`, headers and C includes under `include`) with its name, `#line 2 "<path>"`; see [File names and stale memory](docs/decompilation.md#file-names-and-stale-memory).
 - Prefer the standard tools installed by `tools/setup.py` over new project scripts.
 - Use the pinned, unmodified mwccgap for partial units. Keep compiler-only comparisons separate from assembly fallbacks, and inspect the placeholder compilation when compiler state changes.
@@ -75,7 +75,7 @@ foo_bar = func_83123456(
    must match before crediting source progress.
 5. Check that the new code is actually linked.
 
-Distinguish the helper-argument masks (`#pragma stale_helper_args`) from within-TU allocator state (`#pragma stale_hascall`); see [File names and stale memory](docs/decompilation.md#file-names-and-stale-memory).
+Distinguish runtime-helper registers (`DroppedDouble` stand-ins) from literal `hascall` state (`#pragma stale_hascall`); see [File names and stale memory](docs/decompilation.md#file-names-and-stale-memory).
 
 Label every provisional matching trick `// FAKEMATCH`, adding a few words only
 when the trick is not evident. A function that needs one may be linked and counted once
