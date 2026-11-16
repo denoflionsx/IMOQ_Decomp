@@ -843,6 +843,57 @@ void ccPGuso::move()
 }
 
 // Applies a meal: evolve, pick adult form, or name next food
+// Each growth value on target within 7 either way
+inline void ccPGuso::JudgeGrowth(GROWTH_PARAM* gp, short* judge)
+{
+    short pure;
+    short iq;
+    short cruel;
+    short crooked;
+    short smell;
+
+    smell = gp->smell - grow.smell;
+    crooked = gp->crooked - grow.crooked;
+    cruel = gp->cruel - grow.cruel;
+    iq = gp->iq - grow.iq;
+    pure = gp->pure - grow.pure;
+
+    if (smell >= -7 && smell < 8) {
+        judge[0] = 1;
+    }
+    else {
+        judge[0] = 0;
+    }
+
+    if (crooked >= -7 && crooked < 8) {
+        judge[1] = 1;
+    }
+    else {
+        judge[1] = 0;
+    }
+
+    if (cruel >= -7 && cruel < 8) {
+        judge[2] = 1;
+    }
+    else {
+        judge[2] = 0;
+    }
+
+    if (iq >= -7 && iq < 8) {
+        judge[3] = 1;
+    }
+    else {
+        judge[3] = 0;
+    }
+
+    if (pure >= -7 && pure < 8) {
+        judge[4] = 1;
+    }
+    else {
+        judge[4] = 0;
+    }
+}
+
 void ccPGuso::paramCalc()
 {
     FOOD_PARAM* fp;
@@ -924,50 +975,7 @@ void ccPGuso::paramCalc()
         }
     }
     else if (grow.size >= pgSize[3]) {
-        {
-            short smell = gp->smell - grow.smell;
-            short crooked = gp->crooked - grow.crooked;
-            short cruel = gp->cruel - grow.cruel;
-            short iq = gp->iq - grow.iq;
-            short pure = gp->pure - grow.pure;
-
-            // On target within 7 either way
-            if (smell >= -7 && smell < 8) {
-                judge[0] = 1;
-            }
-            else {
-                judge[0] = 0;
-            }
-
-            if (crooked >= -7 && crooked < 8) {
-                judge[1] = 1;
-            }
-            else {
-                judge[1] = 0;
-            }
-
-            if (cruel >= -7 && cruel < 8) {
-                judge[2] = 1;
-            }
-            else {
-                judge[2] = 0;
-            }
-
-            if (iq >= -7 && iq < 8) {
-                judge[3] = 1;
-            }
-            else {
-                judge[3] = 0;
-            }
-
-            if (pure >= -7 && pure < 8) {
-                judge[4] = 1;
-            }
-            else {
-                judge[4] = 0;
-            }
-        }
-
+        JudgeGrowth(gp, judge);
         judge[5] = 0;
         for (i = 0; i < 5; i++) {
             judge[5] += judge[i];
@@ -1005,10 +1013,22 @@ void ccPGuso::paramCalc()
     food[2] = gp->cruel - grow.cruel;
     food[3] = gp->iq - grow.iq;
     food[4] = gp->pure - grow.pure;
-    tmp = food[0] < 0 ? (short)-food[0] : food[0];
+    if (food[0] < 0) {
+        tmp = -food[0];
+    }
+    else {
+        tmp = food[0];
+    }
+
     needFood = 0;
     for (i = 0; i < 4; i++) {
-        tmp2 = food[i + 1] < 0 ? (short)-food[i + 1] : food[i + 1];
+        if (food[i + 1] < 0) {
+            tmp2 = -food[i + 1];
+        }
+        else {
+            tmp2 = food[i + 1];
+        }
+
         if (tmp < tmp2) {
             tmp = tmp2;
             needFood = i + 1;
