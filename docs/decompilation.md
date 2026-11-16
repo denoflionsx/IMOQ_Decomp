@@ -2705,11 +2705,12 @@ meets `filebuf`'s vtable before `stdin`. `basic_istream` declares `gcount_` befo
 virtuals, which puts the vptr after it and `basic_ios` at 0x18. The first twenty entries
 follow retail's order. The constructors with a virtual base meet their vtables only after
 every other function, so the stream vtables come after the locale group, not before
-`clear`. Nine type entries are still missing: `sentry`, `CharArray`, `pair`, the two
-`range_map` entries, `ctype<char>`, three `ios_base` enums and some `char[4]`/`char[12]`
-locals. They need MSL functions the unit compiled whose bodies are unknown. The
-`streambuf`, `codecvt` and `ctype` virtuals are labelled stand-ins. The modern build
-defines `locale`'s members and the facet ids that MSL's other units hold.
+`clear`. A function's local types reach the unit's list only when its address is used, as
+`sentry`'s out-of-line constructor does; an unnamed parameter records nothing. Still
+missing: `ctype<char>`, `openmode`, `seekdir`, one `allocator`, `char[4]`/`char[12]`
+locals and the complete `range_map` entries. They need MSL functions whose bodies are
+unknown. The `streambuf`, `codecvt` and `ctype` virtuals are labelled stand-ins. The
+modern build defines `locale`'s members and the facet ids that MSL's other units hold.
 
 The static initializer comes from the explicit `ctype<wchar_t>` instantiation, whose
 facet id has an empty inline constructor, so `__sinit_iostream.cpp` only sets the
