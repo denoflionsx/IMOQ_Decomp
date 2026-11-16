@@ -542,7 +542,7 @@ int ccBoss08_b::ExecPatternIndex(int* _patTbl, int _index)
     int af;
     short an;
 
-    an = 0; // FAKEMATCH
+    an = 0; // UNUSED: for DWARF
     index = _index;
     pattern = _patTbl[index++];
 
@@ -1518,7 +1518,7 @@ void ccBoss08_b::_EntryElement()
     sceVu0FMATRIX mat;
     float d;
 
-    n = 0; // FAKEMATCH
+    n = 0; // UNUSED: for DWARF
     tbl = m_elementTbl;
     d = ccRandF(3.1415927f);
     ccTransPosW2P(tposP, targetPos);

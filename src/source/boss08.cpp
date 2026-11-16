@@ -645,7 +645,7 @@ int ccBoss08::ExecPatternIndex(int* _patTbl, int _index)
     int af;
     short an;
 
-    an = 0; // FAKEMATCH
+    an = 0; // UNUSED: for DWARF
     index = _index;
     pattern = _patTbl[index++];
 

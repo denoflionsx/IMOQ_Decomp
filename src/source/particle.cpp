@@ -400,7 +400,7 @@ void ccThParticle(void* data)
     int num;
     int strFlag;
 
-    num = 0; // FAKEMATCH
+    num = 0; // UNUSED: for DWARF
     strFlag = tsm->GetParamValue(0);
     pcp = new ccParticleCtrl(strFlag);
     if (strFlag) {
@@ -2334,8 +2334,8 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
     ccParticleForceFieldParam* ffp2;
     ccParticleForceFieldParam* ffp3;
 
-    ffp3 = ffp2 = ffp1 = ffp0 = 0; // FAKEMATCH
-    tx4 = tx3 = 0; // FAKEMATCH
+    ffp3 = ffp2 = ffp1 = ffp0 = 0; // UNUSED: for DWARF
+    tx4 = tx3 = 0; // UNUSED: for DWARF
     tx2 = tx1 = -1;
     now = num;
     for (i = 0; i < 5; i++) {

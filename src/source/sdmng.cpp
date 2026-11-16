@@ -592,7 +592,7 @@ void ccSaveSys::MainProccess()
                     int im;
                     int i;
 
-                    im = 0; // FAKEMATCH
+                    im = 0; // UNUSED: for DWARF
                     info = saveSys->GetInfo(fileNum);
                     sum0 = 0;
                     sdc = (unsigned char*)sd;
@@ -645,7 +645,7 @@ void ccSaveSys::MainProccess()
                     int im;
                     int i;
 
-                    im = 0; // FAKEMATCH
+                    im = 0; // UNUSED: for DWARF
                     info = saveSys->GetInfoPrev(fileNum);
                     sum0 = 0;
                     sdc = (unsigned char*)sd;
@@ -704,7 +704,7 @@ void ccSaveSys::MainProccess()
                 int im;
                 int i;
 
-                sum1 = im = 0; // FAKEMATCH
+                sum1 = im = 0; // UNUSED: for DWARF
                 proccess = 1;
                 if (game) {
                     game->gameCntStop = 1;

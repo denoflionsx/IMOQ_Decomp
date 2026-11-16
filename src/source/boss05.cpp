@@ -353,7 +353,7 @@ void ccBoss05::PreDrawAnm()
 {
     int act;
 
-    act = 0; // FAKEMATCH
+    act = 0; // UNUSED: for DWARF
     anmStatus = anm->AnimateForward();
     anm->SetMatrix_PosRotZYX(pos, dirc);
 }
@@ -367,7 +367,7 @@ int ccBoss05::ExecPatternIndex(int* patTbl, int index)
     ccChar* target;
     int id;
 
-    an = 0; // FAKEMATCH
+    an = 0; // UNUSED: for DWARF
     _index = index;
     pattern = patTbl[index++];
 
@@ -535,7 +535,7 @@ void ccBoss05::Main()
     int x;
     int y;
 
-    y = x = 0; // FAKEMATCH
+    y = x = 0; // UNUSED: for DWARF
     if (!exit) {
         CalcRealEx(0);
         CalcTargetInfo();
@@ -2368,7 +2368,7 @@ void ccBoss05Brother::Affect()
 {
     ccBoss05* p;
 
-    p = 0; // FAKEMATCH
+    p = 0; // UNUSED: for DWARF
     if (affectType == 13) {
         if (!CheckEpitaph()) {
             m_sendMsgFlag[0] = 1;

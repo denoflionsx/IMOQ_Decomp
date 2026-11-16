@@ -102,7 +102,7 @@ void ccThPlayer(void* data)
     ccPlayer* pw;
     int cmd;
 
-    cmd = 0; // FAKEMATCH
+    cmd = 0; // UNUSED: for DWARF
     tsm = (ccTscb*)data;
 
     tsm->name = "PLAYER";

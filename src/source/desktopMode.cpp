@@ -580,7 +580,7 @@ void Desktop_control::DrawBack()
     int n;
     ccKanji* temp;
 
-    temp = 0; // FAKEMATCH
+    temp = 0; // UNUSED: for DWARF
     SetView(Back->cam);
     ScrBack->Draw();
     if (acces->PhantomFlg) {

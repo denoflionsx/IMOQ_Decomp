@@ -863,7 +863,7 @@ void ccBoss02::ActionDecision()
 {
     int CharFlg;
 
-    CharFlg = 0; // FAKEMATCH
+    CharFlg = 0; // UNUSED: for DWARF
     ExSpinBackFlg = 0;
     if (EPITAPH_FLG == 0) {
         if (bparam->PPcount == 0 && 0.2 * bdata->maxPP >= bparam->PP) {
@@ -1250,7 +1250,7 @@ void ccBoss02::Pattern02()
     float dd;
     int SwitchFlg;
 
-    SwitchFlg = 0; // FAKEMATCH
+    SwitchFlg = 0; // UNUSED: for DWARF
     if (PFlg) {
         pDist = targetDist;
         PFlg = 0;
@@ -2564,7 +2564,7 @@ void ccBoss02Slave::SetStartPosition()
     float ObjRot;
     float Yrot;
 
-    ObjRot = 0.0f; // FAKEMATCH
+    ObjRot = 0.0f; // UNUSED: for DWARF
     cameraGetRot(CamRot, camID);
     Yrot = 3.1415927f + CamRot[2];
     if (!(Yrot <= 3.1415927f)) {

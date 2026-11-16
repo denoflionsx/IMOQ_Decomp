@@ -2154,8 +2154,8 @@ void ccEnemyWeapon::makePacketCell(ccPrimVert* lv0, int k)
     ccPrimVert* lv2;
     unsigned int kick;
 
-    kick = 0; // FAKEMATCH
-    lv1 = 0; // FAKEMATCH
+    kick = 0; // UNUSED: for DWARF
+    lv1 = 0; // UNUSED: for DWARF
     s = (S*)ccSpadAlloc(sizeof(S));
     lv2 = lv0 + 1;
     if (lv0->calcFlag) {
@@ -2364,7 +2364,7 @@ void ccEnemyWeapon::dispCell()
     int c_edge;
     int kick;
 
-    lc = 0; // FAKEMATCH
+    lc = 0; // UNUSED: for DWARF
     if (head != tail) {
         pnum = 0;
         for (i = 0; i < cellNum; i++) {

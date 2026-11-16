@@ -56,7 +56,7 @@ static int ccStrRangeCopy(char* pDst, const char* pSrc, int nbegin, int nsize)
     int nstart;
     int nlast;
 
-    i = 0; // FAKEMATCH
+    i = 0; // UNUSED: for DWARF
     nstart = nbegin * 2;
     nlast = nstart + nsize * 2;
     buffindex = 0;
@@ -347,7 +347,7 @@ void ccThBBSCtrl::DrawWritingMsgPage()
     char strbuff[128];
     char* sentence;
 
-    copySize = 0; // FAKEMATCH
+    copySize = 0; // UNUSED: for DWARF
     my = 216;
     pmsg = m_WriteMsgPage.msgObj;
     m_MsgPage.m_Anm.Draw();
@@ -607,7 +607,7 @@ void ccThBBSCtrl::DrawMessagePage()
     ccKanji* kanjiTmp;
     int thLine;
 
-    vly = vlx = ty = tx = i = 0; // FAKEMATCH
+    vly = vlx = ty = tx = i = 0; // UNUSED: for DWARF
     m_MsgPage.m_Anm.Draw();
     dateY = 81;
     pth = m_ThreadTbl[m_ThreadPage.index];

@@ -1202,7 +1202,7 @@ void ccSPC::SetParty()
     int j;
     int n;
 
-    n = 0; // FAKEMATCH
+    n = 0; // UNUSED: for DWARF
     for (i = 0; i < 3; i++) {
         if (ccPartyManager.memberID[i] != -1) {
             for (j = 0; j < 5; j++) {

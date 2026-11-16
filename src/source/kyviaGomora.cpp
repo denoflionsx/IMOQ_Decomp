@@ -214,7 +214,7 @@ int kyviaGomora::StartInit()
     int n;
     sceVu0FVECTOR DmyPos;
 
-    CharFlg = 0; // FAKEMATCH
+    CharFlg = 0; // UNUSED: for DWARF
     GomoraList = MasterList[NowListNum];
     MyAttribute = GomoraList[slaveID];
     switch (MyAttribute) {

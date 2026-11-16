@@ -567,7 +567,7 @@ void ccSeOnPCStep(ccChar* pc)
 
     // Unused
     area = game->area;
-    type = 0; // FAKEMATCH
+    type = 0; // UNUSED: for DWARF
     hitAttr = pc->GetHitAttribute();
     sceVu0CopyVector(pos, pc->pos);
     bp = pc->base;

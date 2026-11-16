@@ -806,7 +806,7 @@ void ccPucciguso::DrawPG()
     sceVu0FVECTOR amb;
     sceVu0FVECTOR ambs;
 
-    conCol = 0; // FAKEMATCH
+    conCol = 0; // UNUSED: for DWARF
     limit = cloak;
     worldman->SetActiveLayer(5);
     if (affectColorRate) {

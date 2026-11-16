@@ -1457,7 +1457,7 @@ void ccPGuso::evoActAdult()
     unsigned short deg1;
     unsigned short deg2;
 
-    deg2 = 0; // FAKEMATCH
+    deg2 = 0; // UNUSED: for DWARF
     switch (evonum) {
     case 0:
         if (grow.level < 2) {

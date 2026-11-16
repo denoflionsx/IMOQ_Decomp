@@ -3257,7 +3257,7 @@ void WORLD::SetSpecialObj()
     sceVu0FVECTOR in1;
     ccEntryParam param;
 
-    k = idx = 0; // FAKEMATCH
+    k = idx = 0; // UNUSED: for DWARF
     worldman->GetDungeonMarkerPoint(in0, in1);
     ccEntryParamClear(&param);
     sceVu0CopyVector(param.pos, in0);
@@ -3507,7 +3507,7 @@ void WORLD::SetCover()
     int t;
     float z;
 
-    err = 0; // FAKEMATCH
+    err = 0; // UNUSED: for DWARF
     for (i = 0; i < 40; i++) {
         for (j = 0; j < 40; j++) {
             if (field->check2[i][j] != 1 && field->check3[i][j] == 0) {
@@ -3748,7 +3748,7 @@ void WORLD::SetLake(FOBJECT_TABLE* tbl)
     int idx;
     FOBJECT_INFO_TABLE* ptr;
 
-    cnt = 0; // FAKEMATCH
+    cnt = 0; // UNUSED: for DWARF
     ptr = tbl->p;
     idx = fieldrand(tbl->num);
     ptr += idx;

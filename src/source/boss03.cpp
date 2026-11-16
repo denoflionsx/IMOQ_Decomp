@@ -1866,7 +1866,7 @@ void ccBoss03::OnThinkLeafDrop()
 {
     int proccess;
 
-    proccess = 0; // FAKEMATCH
+    proccess = 0; // UNUSED: for DWARF
 #pragma stale_hascall(0, 1)
     SpdUp(10.0f, 10.0f);
     m_bDropping = 1;
@@ -1897,7 +1897,7 @@ void ccBoss03::OnThinkLeafDrop()
         int num;
         int ln;
 
-        ln = 0; // FAKEMATCH
+        ln = 0; // UNUSED: for DWARF
         m_actCnt = 0;
         if ((num = EntryLeaf(24)) == -1) {
             m_actCnt = 0;

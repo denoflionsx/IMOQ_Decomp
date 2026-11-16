@@ -1116,7 +1116,7 @@ int ccSndCmd3(int command, spointer data)
     int test;
     int waitCnt;
 
-    mode = 0; // FAKEMATCH
+    mode = 0; // UNUSED: for DWARF
     rsize = 0;
     waitCnt = 0;
     if (ccSnd->loadFlag) {
@@ -1415,7 +1415,7 @@ int sewordCmd2(int command, void* dataAdrs, int dataSize)
     int sifCheck;
     int waitCnt;
 
-    waitCnt = 0; // FAKEMATCH
+    waitCnt = 0; // UNUSED: for DWARF
     if (rpc4called) {
         return sbuff4[0];
     }

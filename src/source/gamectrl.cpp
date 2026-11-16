@@ -291,7 +291,7 @@ void ccThGameCtrl(ccTscb* tsm)
                 int i;
                 int fn;
 
-                an = 0; // FAKEMATCH
+                an = 0; // UNUSED: for DWARF
                 powOld = pow;
                 pow = ccSys->pad[0].powL;
                 if (!cmndTargetFix) {

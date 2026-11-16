@@ -2947,7 +2947,7 @@ void ccMenuCtrl::ParameterDisp(float x, float y, ccBattleAbility* btr, ccBattleA
     float yb;
     char str[177];
 
-    xb = 0.0f; // FAKEMATCH
+    xb = 0.0f; // UNUSED: for DWARF
     if (!bto) {
         bto = btr;
     }
@@ -6254,7 +6254,7 @@ void ccMenuCtrl::SkillMenuDisp()
     char str[177];
     int my;
 
-    n0 = 0; // FAKEMATCH
+    n0 = 0; // UNUSED: for DWARF
     menuWindow->SetType(1);
     if (exceptionDisp == 1) {
         menuWindow->SetColor(7);
@@ -6684,7 +6684,7 @@ void ccMenuCtrl::ItemMenuDisp()
     char str[177];
     int my;
 
-    n0 = 0; // FAKEMATCH
+    n0 = 0; // UNUSED: for DWARF
     if (exceptionDisp == 1) {
         menuWindow->SetColor(7);
         menuKanji->SetColor(7);
@@ -7155,7 +7155,7 @@ void ccMenuCtrl::ImportantItemMenuDisp()
     int rh;
     int useful;
 
-    n0 = 0; // FAKEMATCH
+    n0 = 0; // UNUSED: for DWARF
     ml = &menuList[menu];
     menuWindow->SetAlpha(alpha);
     menuWindow->SetType(1);
@@ -10328,7 +10328,7 @@ static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElemen
     int i;
     int sn;
 
-    ix = 0; // FAKEMATCH
+    ix = 0; // UNUSED: for DWARF
     for (i = 0; i < 20; i++) {
         sln[i] = sl[i];
         sklist[i * 2] = -1;
@@ -13218,7 +13218,7 @@ void ccMenuCtrl::GetItemMenu()
     char* imp;
     int num;
 
-    il = 0; // FAKEMATCH
+    il = 0; // UNUSED: for DWARF
     ml = &menuList[menu];
     // Unused
     mlPrev = &menuList[ml->prev];
@@ -14976,8 +14976,8 @@ void ccMenuCtrl::FountainMenuDisp2()
     int x;
     int y;
 
-    il0 = 0; // FAKEMATCH
-    x = 0; // FAKEMATCH
+    il0 = 0; // UNUSED: for DWARF
+    x = 0; // UNUSED: for DWARF
     ml = &menuList[menu];
 #pragma stale_hascall(1)
     menuWindow->SetPos(39.0f, 96.0f);
@@ -19978,7 +19978,7 @@ void ccMenuCtrl::ItemDrawMenuDisp()
     char str[177];
     int my;
 
-    n0 = 0; // FAKEMATCH
+    n0 = 0; // UNUSED: for DWARF
     if (exceptionDisp == 1) {
         menuWindow->SetColor(7);
         menuKanji->SetColor(7);
@@ -22401,7 +22401,7 @@ int ccHackMenu::Select()
     int num0;
     int num1;
 
-    num1 = 0; // FAKEMATCH
+    num1 = 0; // UNUSED: for DWARF
     ret = 0;
     if (!eventMng->CheckOperate(15, 0)) {
         return 0;
@@ -22717,7 +22717,7 @@ void ccMenuCtrl::GtHackMenuDisp()
     float x;
     float y;
 
-    y = x = 0.0f; // FAKEMATCH
+    y = x = 0.0f; // UNUSED: for DWARF
     menuKanji->kt = 0;
     menuKanji->Extract(gtHackStr);
     menuKanji->SetClm(12, 0, 0, 1);

@@ -715,7 +715,7 @@ ccEffSamonRing::ccEffSamonRing(float* VP, float* VR, float* VS, int Mode)
     ccClutChunk* tempChunk;
     ccClutChunk* old;
 
-    ClutFlg = 0; // FAKEMATCH
+    ClutFlg = 0; // UNUSED: for DWARF
     EnyFlg = 0;
     Flg = 0;
     Transparency = 1.0f;
@@ -1046,7 +1046,7 @@ ccBossEffLightningMissile::ccBossEffLightningMissile(sceVu0FVECTOR* vec, int Mod
     char* CMPSTR;
     char* ANMSTR;
 
-    ANMSTR = 0; // FAKEMATCH
+    ANMSTR = 0; // UNUSED: for DWARF
     t = 0.0f;
     EnyFlg = 0;
     Enyint = 0;
@@ -1642,7 +1642,7 @@ void ccBossEffMeteoriteMissile::Draw()
     // Unused
     Spoint = 1.0f;
     Tpoint = 0.015f;
-    killgp3 = 0; // FAKEMATCH
+    killgp3 = 0; // UNUSED: for DWARF
     ClearVector(PosP);
     ClearVector(TPosP);
     ClearVector(tempRot);
@@ -2260,7 +2260,7 @@ void ccBossEffMagicalBall::InitData(float ran, float* Setpos, ccBossBlur* pblur,
     char* ClutStr = "CLT_x007c1";
     int n;
 
-    CmpStr = 0; // FAKEMATCH
+    CmpStr = 0; // UNUSED: for DWARF
     EffCmp = 0;
     EffAnm = 0;
     PlaEff = 0;
@@ -4749,7 +4749,7 @@ void ccBossEffTransform::EntryLay(int n)
     LAY_T* lay;
     int i;
 
-    index = 0; // FAKEMATCH
+    index = 0; // UNUSED: for DWARF
     lay = m_layTbl;
     for (i = 0; i < 8; lay++, i++) {
         if (n <= 0) {
@@ -7549,7 +7549,7 @@ void ccBossEffPhantom::Draw()
     ccBossCam* cam;
     sceVu0FVECTOR camView;
 
-    vR = 0.0f; // FAKEMATCH
+    vR = 0.0f; // UNUSED: for DWARF
     tbl = m_elements;
     radius = m_radius;
     tblNum = 8;

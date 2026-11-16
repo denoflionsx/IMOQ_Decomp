@@ -1192,7 +1192,7 @@ void ccConvergenceElement::Main()
         int allCrash;
         int allClash = 1;
 
-        allCrash = 0; // FAKEMATCH
+        allCrash = 0; // UNUSED: for DWARF
         switch (m_proccess) {
         case 0: {
             int i;
@@ -1637,8 +1637,8 @@ ccDarkUpheavalMngrElement::ccDarkUpheavalMngrElement(ccSkill* skillPtr, int leve
     sceVu0FVECTOR ep;
     sceVu0FVECTOR epP;
 
-    attr = 0; // FAKEMATCH
-    elm = 0; // FAKEMATCH
+    attr = 0; // UNUSED: for DWARF
+    elm = 0; // UNUSED: for DWARF
     m_skillPtr = skillPtr;
     m_level = level;
     m_target = skillPtr->target;
@@ -1725,7 +1725,7 @@ ccEffectElement* ccDarkUpheavalMngrElement::_Entry(int s)
     int sc;
     short pillarDegTbl[16] = { 0, -0x8000, 0x4000, -0x4000, 0x6000, -0x2000, 0x2000, -0x6000, -0x4000, 0x4000, 0, -0x8000, 0x2000, -0x6000, 0x6000, -0x2000 };
 
-    sc = 0; // FAKEMATCH
+    sc = 0; // UNUSED: for DWARF
     elm = new ccDarkHandElement;
     elm->m_life = 80;
     if (s < 5) {
@@ -3380,7 +3380,7 @@ void ccDarkSummonsElement::Main()
         int count = m_count++;
         sceVu0FVECTOR nposP;
 
-        deleteNum = 0; // FAKEMATCH
+        deleteNum = 0; // UNUSED: for DWARF
         if (count < 150 && !(count & 0xF)) {
             EntryBall(1);
         }
@@ -5227,7 +5227,7 @@ ccRingElement::ccRingElement(float* VP, float* VR, float* VS, int Mode)
     ccClutChunk* tempChunk;
     ccClutChunk* old;
 
-    ClutFlg = 0; // FAKEMATCH
+    ClutFlg = 0; // UNUSED: for DWARF
     EnyFlg = 0;
     Flg = 0;
     Transparency = 1.0f;
@@ -6242,7 +6242,7 @@ void effThunderShock(float* pos, int type)
     ccParticleGenerator* gp;
     ccEffectElement* eff;
 
-    ringTex = 0; // FAKEMATCH
+    ringTex = 0; // UNUSED: for DWARF
     if (type < 0 || type > 2) {
         type = 0;
     }

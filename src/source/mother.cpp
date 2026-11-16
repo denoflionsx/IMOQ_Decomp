@@ -518,7 +518,7 @@ int ccLoadOverlay(int num, char* fn)
     ccTscb* tsm;
     int ret;
 
-    i = 0; // FAKEMATCH
+    i = 0; // UNUSED: for DWARF
     tsm = ccStartThread(ccThLoadOverlay, 0x11, 0xC00);
     tsm->param[0] = num;
     tsm->param[1] = (spointer)fn;

@@ -223,7 +223,7 @@ void ccKanji::Init(int l, int m)
     int scw;
     int sch;
 
-    sch = scw = 0; // FAKEMATCH
+    sch = scw = 0; // UNUSED: for DWARF
     SetPrim(m, 0);
     kt = 0;
     CopyTex(fontTex);

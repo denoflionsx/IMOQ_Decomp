@@ -11,6 +11,7 @@ This is a matching PS2 decompilation of USA SLUS_202.67. See
 - Preserve names, types, scope, and declaration order supported by retail evidence. Keep unknown names until their purpose is established across callers and overlays.
 - Follow the code and comment style below; preserve matching when formatting.
 - Prefer a natural match. A construct that exists only to force one (a dead initializer or store, a self-assignment, a discarded read, arena padding and the like) is a FAKEMATCH: allowed once ideas for a more natural match are exhausted, and only with a `// FAKEMATCH` comment on it, plus a few words when the trick is not evident. Investigate compiler state separately from source.
+- A dead store that only keeps a local retail's debug records list (value unknown, same code without it) is commented `// UNUSED: for DWARF` instead.
 - Keep tool binaries, game files, generated dumps, and MQCompiler_Decomp.zip out of Git.
 - `#pragma stale_hascall(...)` records where retail's compiler found a literal's `hascall` byte set; it is not a FAKEMATCH and needs no label. `#pragma stale_hascall reset` is one: it hands a unit back to whatever the memory holds.
 - A `Dropped*` function labelled `// FAKEMATCH` stands in for code retail compiled and the link dropped: double arithmetic that leaves the runtime-helper registers set (`DroppedDouble`), or references that retail's records keep. Replace it when the unit's own source does the same.

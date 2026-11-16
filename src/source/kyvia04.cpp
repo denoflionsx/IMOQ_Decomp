@@ -1480,7 +1480,7 @@ void ccBossKyvia04::TogetherCharPos(float* Pos, int ExFlg)
     unsigned char OnFlg;
     int i;
 
-    OnFlg = 0; // FAKEMATCH
+    OnFlg = 0; // UNUSED: for DWARF
     for (i = 0; i < 3; i++) {
         ch = ccPartyManager.GetMemberChar(i);
         if (ccCheckTarget(ch)) {

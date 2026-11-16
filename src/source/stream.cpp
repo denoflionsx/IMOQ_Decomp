@@ -199,8 +199,8 @@ void ccStreamLoadPlay::ReadThread(ccTscb* tsm)
     char* radrs;
     unsigned int rsize;
 
-    loopNum = filesize = 0; // FAKEMATCH
-    readBuff = 0; // FAKEMATCH
+    loopNum = filesize = 0; // UNUSED: for DWARF
+    readBuff = 0; // UNUSED: for DWARF
     while (readNum < ccsNum) {
         tsm->mask = tsm->mask & ~4U;
         if (ccsTbl[readNum].flag & 1) {
@@ -333,7 +333,7 @@ void ccStreamLoadPlay::DecodeThread(ccTscb* tsm)
     char name[32];
     ccStream* ccsadrs;
 
-    t = 0; // FAKEMATCH
+    t = 0; // UNUSED: for DWARF
     tsm->mask |= 0x10;
     onmem = 0;
     sceneFlag = 0;

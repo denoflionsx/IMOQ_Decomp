@@ -427,7 +427,7 @@ int ccBoss04::ExecPatternIndex(int* patTbl, int index)
     ccChar* target;
     int id;
 
-    an = 0; // FAKEMATCH
+    an = 0; // UNUSED: for DWARF
     _index = index;
     pattern = patTbl[index++];
 
@@ -957,7 +957,7 @@ int ccBoss04::OnMeteoSworm()
     sceVu0FVECTOR cp;
     sceVu0FVECTOR vp;
 
-    t = 0.0f; // FAKEMATCH
+    t = 0.0f; // UNUSED: for DWARF
     if (actSubProccess) {
         cameraSetView(m_predInfo.camView, 3);
     }

@@ -276,7 +276,7 @@ ccSkill* _ccSkillRequest(ccChar* cp, ccChar* tp, int id, int type)
     ccBattleAbility* tbt;
     ccBattleAbility* tbtElm;
 
-    ii = 0; // FAKEMATCH
+    ii = 0; // UNUSED: for DWARF
     if (type == 0 || type == 2) {
         sp = SkillEntryTop;
         while (sp) {

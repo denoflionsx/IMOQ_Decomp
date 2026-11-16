@@ -5748,7 +5748,7 @@ FOOT::FOOT(int level, MAP_INFO (*RealMap)[80][80])
     float blocksize;
     int s;
 
-    exit = 0; // FAKEMATCH
+    exit = 0; // UNUSED: for DWARF
     blocksize = 750.0f;
     x = y = 40;
     roomNumber = 0;
@@ -5828,7 +5828,7 @@ FOOT::FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, MAP_INF
     int exit;
     float blocksize;
 
-    exit = 0; // FAKEMATCH
+    exit = 0; // UNUSED: for DWARF
     blocksize = 750.0f;
     x = xpos;
     y = ypos;
@@ -9478,7 +9478,7 @@ void DUNGEON::OpenDoor(int lvl, int idx)
     char* doorname[1] = { "OBJ_0pae0_*" };
     EDITDUNGEON* now;
 
-    flag = 0; // FAKEMATCH
+    flag = 0; // UNUSED: for DWARF
     lockNum = 0;
     lockOff = 0;
     doorAnm = 0;
@@ -10549,7 +10549,7 @@ void DUNGEON::DrawEff()
     int i;
     int flag;
 
-    flag = 0; // FAKEMATCH
+    flag = 0; // UNUSED: for DWARF
     for (i = 0; i < 60; i++) {
         if (fire[i]) {
             fire[i]->Move();

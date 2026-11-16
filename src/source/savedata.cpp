@@ -910,7 +910,7 @@ void SaveData_control::ResWindow()
     int Y;
     int na;
 
-    na = 0; // FAKEMATCH
+    na = 0; // UNUSED: for DWARF
     X = 0;
     info->SetSize(8, 8);
     Y = 0;

@@ -174,7 +174,7 @@ void ccOpening_Control::MOVEcount()
 {
     int time;
 
-    time = 0; // FAKEMATCH
+    time = 0; // UNUSED: for DWARF
     switch (m_MainAct) {
     case 14:
     case 3:

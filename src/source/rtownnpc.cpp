@@ -1285,7 +1285,7 @@ static void rtpcCheckNote(ccAnmNote* note)
 {
     ccCharBaseParam* bp;
 
-    bp = 0; // FAKEMATCH
+    bp = 0; // UNUSED: for DWARF
     switch (note->event) {
     case 1:
     case 2:

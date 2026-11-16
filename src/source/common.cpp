@@ -155,8 +155,8 @@ int ccChar::Draw()
     sceVu0FVECTOR amb;
     sceVu0FVECTOR ambs;
 
-    conCol = 0; // FAKEMATCH
-    limit = 0.0f; // FAKEMATCH
+    conCol = 0; // UNUSED: for DWARF
+    limit = 0.0f; // UNUSED: for DWARF
     result = 0;
     worldman->SetActiveLayer(5);
     if (condition.dead != 0 && condition.dead != 1) {

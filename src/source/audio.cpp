@@ -697,7 +697,7 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
     StrData* strList;
     StrData** theIterator;
 
-    counter = BookLockFlg = 0; // FAKEMATCH
+    counter = BookLockFlg = 0; // UNUSED: for DWARF
     strcpy(colortitle, "#G");
     strcpy(colorfrom, "#G");
     for (theIterator = StrList.begin() + MinMax; theIterator != StrList.end(); theIterator++) {

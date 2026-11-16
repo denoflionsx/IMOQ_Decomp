@@ -567,7 +567,7 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
     int af;
     short an;
 
-    an = 0; // FAKEMATCH
+    an = 0; // UNUSED: for DWARF
     _index = index;
     pattern = patTbl[index++];
 
@@ -671,7 +671,7 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
         ccChar* ch;
         ccChar* lastChar;
 
-        bAnm = 0; // FAKEMATCH
+        bAnm = 0; // UNUSED: for DWARF
         id = patTbl[index++];
         lastChar = 0;
         for (int i = 0; i < 3; i++) {
@@ -795,8 +795,8 @@ void ccBoss::Draw()
     sceVu0FVECTOR amb;
     sceVu0FVECTOR ambs;
 
-    conCol = 0; // FAKEMATCH
-    limit = 0.0f; // FAKEMATCH
+    conCol = 0; // UNUSED: for DWARF
+    limit = 0.0f; // UNUSED: for DWARF
     worldman->SetActiveLayer(5);
     if (condition.dead != 0) {
         if (condition.dead == 4) {
@@ -1123,7 +1123,7 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
         ccCondition* cd;
         int i;
 
-        tt = pc; // FAKEMATCH
+        tt = pc; // UNUSED: for DWARF
         minV = 0x7FFF;
         maxV = -0x8000;
         maxChar = 0;
