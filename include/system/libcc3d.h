@@ -1174,13 +1174,13 @@ inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
 #ifdef LIBCC3D_IMPL
 class ccModel_ModelD0 {
 public:
-    /* 0x00 */ _sceDmaTag callTag;
+    /* 0x00 */ sceDmaTag callTag;
     /* 0x10 */ unsigned int vif0[8];
 }; /* size 0x30 */
 
 class ccModel_ModelD1 {
 public:
-    /* 0x00 */ _sceDmaTag nextTag;
+    /* 0x00 */ sceDmaTag nextTag;
 }; /* size 0x10 */
 
 class ccModel_ModelPacket {
@@ -1191,7 +1191,7 @@ public:
 
 class ccModel_MaterialPacket {
 public:
-    /* 0x00 */ _sceDmaTag nextTag;
+    /* 0x00 */ sceDmaTag nextTag;
     /* 0x10 */ ulong gtag0[2];
     /* 0x20 */ ulong gtagData[8][2];
     /* 0xA0 */ unsigned int vtag0[12];
@@ -1199,7 +1199,7 @@ public:
 
 class ccModel_MatrixD0 {
 public:
-    /* 0x000 */ _sceDmaTag nextTag;
+    /* 0x000 */ sceDmaTag nextTag;
     /* 0x010 */ ulong gtag0[2];
     /* 0x020 */ ulong gtagData[1][2];
     /* 0x030 */ unsigned int vtag0[4];
@@ -1219,7 +1219,7 @@ public:
 
 class ccModel_MatrixD1 {
 public:
-    /* 0x00 */ _sceDmaTag nextTag;
+    /* 0x00 */ sceDmaTag nextTag;
 }; /* size 0x10 */
 
 class ccModel_MatrixPacket {
@@ -1230,8 +1230,8 @@ public:
 
 class ccEffPac0 {
 public:
-    /* 0x000 */ _sceDmaTag nextTag1;
-    /* 0x010 */ _sceDmaTag nextTag2;
+    /* 0x000 */ sceDmaTag nextTag1;
+    /* 0x010 */ sceDmaTag nextTag2;
     /* 0x020 */ unsigned int vif0[4];
     /* 0x030 */ sceVu0FMATRIX matrix;
     /* 0x070 */ float scaleX;

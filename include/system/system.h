@@ -220,7 +220,7 @@ public:
     /* 0x1C0 */ _sceDmaTag* sendTagDMAOld;
     /* 0x1C4 */ _sceDmaTag* sendTagDMA1;
     /* 0x1C8 */ _sceDmaTag* rootTagDMA1;
-    /* 0x1D0 */ _sceDmaTag rootTagBuff[2][4];
+    /* 0x1D0 */ sceDmaTag rootTagBuff[2][4];
     /* 0x250 */ unsigned char stillFlag;
     /* 0x251 */ unsigned char pMeterSW;
     /* 0x252 */ unsigned char memStatusSW;

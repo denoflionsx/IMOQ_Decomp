@@ -1,6 +1,6 @@
+#include "eekernel.h"
 #include "deci2.h"
 #include "ee_stdarg.h"
-#include "eekernel.h"
 #include "types.h"
 
 typedef void (*PutcharFn)(int c);
@@ -422,7 +422,7 @@ void kprintf(char* fmt, ...)
     va_end(va);
 }
 
-void scePrintf(char* fmt, ...)
+void scePrintf(const char* fmt, ...)
 {
     va_list va;
     PutcharFn save = _putchar;

@@ -1,6 +1,6 @@
+#include "eekernel.h"
 #include "libmpeg.h"
 #include "libipu.h"
-#include "eekernel.h"
 #include "stdio.h"
 
 typedef struct {

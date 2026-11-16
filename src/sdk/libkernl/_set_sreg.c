@@ -1,4 +1,7 @@
+#include "types.h"
 #include "eekernel.h"
+#include "sif.h"
+#include "sifcmd.h"
 #include "sifrpc.h"
 #include "eetypes.h"
 
@@ -21,20 +24,13 @@ typedef struct {
     /* 0x10 */ void* newaddr;
 } SifCmdChangeAddrData; /* size 0x14 */
 
-typedef void (*SifCmdHandler)(void* packet, void* data);
-
-typedef struct {
-    /* 0x00 */ SifCmdHandler func;
-    /* 0x04 */ void* data;
-} SifCmdHandlerData; /* size 0x8 */
-
 typedef struct {
     /* 0x00 */ void* pktbuf;
     /* 0x04 */ void* cbuf;
     /* 0x08 */ void* iopbuf;
-    /* 0x0C */ SifCmdHandlerData* sys_cmd_handlers;
+    /* 0x0C */ sceSifCmdData* sys_cmd_handlers;
     /* 0x10 */ int nr_sys_handlers;
-    /* 0x14 */ SifCmdHandlerData* usr_cmd_handlers;
+    /* 0x14 */ sceSifCmdData* usr_cmd_handlers;
     /* 0x18 */ int nr_usr_handlers;
     /* 0x1C */ unsigned int* sregs;
 } SifCmdData; /* size 0x20 */
@@ -51,7 +47,7 @@ static unsigned char _send_buffer[64] __attribute__((section(".bss")));
 static SifCmdChangeAddrData _csdata __attribute__((section(".bss")));
 static int sif0_handleid __attribute__((section(".bss")));
 static SifCmdData _data_table __attribute__((section(".bss")));
-static SifCmdHandlerData _sys_buffer[32] __attribute__((section(".bss"), aligned(64)));
+static sceSifCmdData _sys_buffer[32] __attribute__((section(".bss"), aligned(64)));
 static unsigned int soft_reg[32] __attribute__((section(".bss")));
 
 static void _set_sreg(SifCmdSRegData* packet, SifCmdData* cmd);
@@ -61,15 +57,14 @@ unsigned int sceSifSetSreg(int index, unsigned int value);
 SifCmdData* sceSifGetDataTable(void);
 void sceSifInitCmd(void);
 void sceSifExitCmd(void);
-SifCmdHandlerData* sceSifSetCmdBuffer(SifCmdHandlerData* buffer, int count);
-SifCmdHandlerData* sceSifSetSysCmdBuffer(SifCmdHandlerData* buffer, int count);
-void sceSifAddCmdHandler(int cid, SifCmdHandler handler, void* data);
-void sceSifRemoveCmdHandler(int cid);
+sceSifCmdData* sceSifSetCmdBuffer(sceSifCmdData* buffer, int count);
+sceSifCmdData* sceSifSetSysCmdBuffer(sceSifCmdData* buffer, int count);
+void sceSifAddCmdHandler(unsigned int cid, sceSifCmdHandler handler, void* data);
+void sceSifRemoveCmdHandler(unsigned int cid);
 static unsigned int _sceSifSendCmd(int cid, int mode, void* packet, int packet_size, void* src, void* dest, int size);
-unsigned int sceSifSendCmd(int cid, void* packet, int packet_size, void* src, void* dest, int size);
-unsigned int isceSifSendCmd(int cid, void* packet, int packet_size, void* src, void* dest, int size);
+unsigned int sceSifSendCmd(unsigned int cid, void* packet, int packet_size, void* src, void* dest, int size);
+unsigned int isceSifSendCmd(unsigned int cid, void* packet, int packet_size, void* src, void* dest, int size);
 static int _sceSifCmdIntrHdlr(int channel);
-void sceSifWriteBackDCache(void* ptr, int size);
 void sceSifSetDChain(void);
 // Declared int: retail calls it as if undeclared
 int isceSifSetDChain(void);
@@ -130,9 +125,9 @@ void sceSifInitCmd(void)
         soft_reg[i] = 0;
     }
 
-    _sys_buffer[0].func = (SifCmdHandler)_change_addr;
+    _sys_buffer[0].func = (sceSifCmdHandler)_change_addr;
     _sys_buffer[0].data = &_data_table;
-    _sys_buffer[1].func = (SifCmdHandler)_set_sreg;
+    _sys_buffer[1].func = (sceSifCmdHandler)_set_sreg;
     _sys_buffer[1].data = &_data_table;
     EIntr();
     FlushCache(0);
@@ -171,18 +166,18 @@ void sceSifExitCmd(void)
     _cmd_init_check = 0;
 }
 
-SifCmdHandlerData* sceSifSetCmdBuffer(SifCmdHandlerData* buffer, int count)
+sceSifCmdData* sceSifSetCmdBuffer(sceSifCmdData* buffer, int count)
 {
-    SifCmdHandlerData* old = _data_table.usr_cmd_handlers;
+    sceSifCmdData* old = _data_table.usr_cmd_handlers;
 
     _data_table.usr_cmd_handlers = buffer;
     _data_table.nr_usr_handlers = count;
     return old;
 }
 
-SifCmdHandlerData* sceSifSetSysCmdBuffer(SifCmdHandlerData* buffer, int count)
+sceSifCmdData* sceSifSetSysCmdBuffer(sceSifCmdData* buffer, int count)
 {
-    SifCmdHandlerData* old = _data_table.sys_cmd_handlers;
+    sceSifCmdData* old = _data_table.sys_cmd_handlers;
 
     _data_table.sys_cmd_handlers = buffer;
     _data_table.nr_sys_handlers = count;
@@ -190,9 +185,9 @@ SifCmdHandlerData* sceSifSetSysCmdBuffer(SifCmdHandlerData* buffer, int count)
 }
 
 // Indexing by cid * 8 drops the system-command bit
-void sceSifAddCmdHandler(int cid, SifCmdHandler handler, void* data)
+void sceSifAddCmdHandler(unsigned int cid, sceSifCmdHandler handler, void* data)
 {
-    if (cid < 0) {
+    if (cid & SIF_CMDI_SYSTEM) {
         _data_table.sys_cmd_handlers[cid].func = handler;
         _data_table.sys_cmd_handlers[cid].data = data;
     }
@@ -202,9 +197,9 @@ void sceSifAddCmdHandler(int cid, SifCmdHandler handler, void* data)
     }
 }
 
-void sceSifRemoveCmdHandler(int cid)
+void sceSifRemoveCmdHandler(unsigned int cid)
 {
-    if (cid < 0) {
+    if (cid & SIF_CMDI_SYSTEM) {
         _data_table.sys_cmd_handlers[cid].func = 0;
     }
     else {
@@ -256,12 +251,12 @@ static unsigned int _sceSifSendCmd(int cid, int mode, void* packet, int packet_s
     return sceSifSetDma(dmat, count);
 }
 
-unsigned int sceSifSendCmd(int cid, void* packet, int packet_size, void* src, void* dest, int size)
+unsigned int sceSifSendCmd(unsigned int cid, void* packet, int packet_size, void* src, void* dest, int size)
 {
     return _sceSifSendCmd(cid, 0, packet, packet_size, src, dest, size);
 }
 
-unsigned int isceSifSendCmd(int cid, void* packet, int packet_size, void* src, void* dest, int size)
+unsigned int isceSifSendCmd(unsigned int cid, void* packet, int packet_size, void* src, void* dest, int size)
 {
     return _sceSifSendCmd(cid, 1, packet, packet_size, src, dest, size);
 }
@@ -272,7 +267,7 @@ static int _sceSifCmdIntrHdlr(int channel)
     SifCmdData* cmd = &_data_table;
     volatile SifCmdHeader* header;
     u_long128* src;
-    SifCmdHandler func;
+    sceSifCmdHandler func;
     int n;
     int i;
 
@@ -319,7 +314,7 @@ static int _sceSifCmdIntrHdlr(int channel)
 
 // CACHE 0x18 writes back one 64-byte line
 // Must stay the unit's last function: noreorder stays on
-void sceSifWriteBackDCache(void* ptr, int size)
+void sceSifWriteBackDCache(const void* ptr, int size)
 {
     __asm__ volatile(
         ".set noreorder\n\t"

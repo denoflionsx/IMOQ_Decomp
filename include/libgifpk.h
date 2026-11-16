@@ -1,31 +1,79 @@
 #line 2 "include/libgifpk.h"
-#ifndef LIBGIFPK_H
-#define LIBGIFPK_H
+/* SCE CONFIDENTIAL
+ "PlayStation 2" Programmer Tool Runtime Library Release 2.5
+ */
+/* 
+ *                      Emotion Engine Library
+ *                          Version 0.01
+ *                           Shift-JIS
+ *
+ *      Copyright (C) 1998-1999 Sony Computer Entertainment Inc.
+ *                        All Rights Reserved.
+ *
+ *                        libpkt - libgifpk.h
+ *                        gif packet support
+ *
+ *       Version        Date            Design      Log
+ *  --------------------------------------------------------------------
+ *       0.01           Mar,26,1999     shibuya
+ */
 
-#include "eetypes.h"
+#ifndef __libgifpk__
+#define __libgifpk__
 
-typedef struct {
-    unsigned int* pCurrent;
-    u_long128* pBase;
-    u_long128* pDmaTag;
-    ulong* pGifTag;
-} sceGifPacket; /* size 0x10 */
+#include <eekernel.h>
+#include <eestruct.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void sceGifPkInit(sceGifPacket* pPacket, u_long128* pBase);
-void sceGifPkReset(sceGifPacket* pPacket);
-void sceGifPkCnt(sceGifPacket* pPacket, unsigned int opt1, unsigned int opt2, unsigned int flag);
-void sceGifPkRef(sceGifPacket* pPacket, u_long128* pRef, unsigned int size, unsigned int opt1, unsigned int opt2, unsigned int flag);
-void sceGifPkEnd(sceGifPacket* pPacket, unsigned int opt1, unsigned int opt2, unsigned int flag);
-unsigned int* sceGifPkTerminate(sceGifPacket* pPacket);
-void sceGifPkOpenGifTag(sceGifPacket* pPacket, u_long128 gifTag);
-void sceGifPkCloseGifTag(sceGifPacket* pPacket);
-void sceGifPkAddGsAD(sceGifPacket* pPacket, unsigned int addr, ulong data);
-unsigned int* sceGifPkReserve(sceGifPacket* pPacket, unsigned int count);
+
+typedef struct{
+  u_int *pCurrent;
+  u_long128 *pBase;
+  u_long128 *pDmaTag;
+  u_long *pGifTag;
+}sceGifPacket;
+
+
+void sceGifPkInit(sceGifPacket *pPacket, u_long128 *pBase);
+
+void sceGifPkReset(sceGifPacket *pPacket);
+u_long128 *sceGifPkTerminate(sceGifPacket *pPacket);
+
+u_int sceGifPkSize(sceGifPacket *pPacket);
+
+void sceGifPkCnt(sceGifPacket *pPacket, u_int opt1, u_int opt2, u_int flag);
+void sceGifPkRet(sceGifPacket *pPacket, u_int opt1, u_int opt2, u_int flag);
+void sceGifPkEnd(sceGifPacket *pPacket, u_int opt1, u_int opt2, u_int flag);
+
+void sceGifPkNext(sceGifPacket *pPacket, u_long128 *pNext, u_int opt1, u_int opt2, u_int flag);
+void sceGifPkCall(sceGifPacket *pPacket, u_long128 *pCall, u_int opt1, u_int opt2, u_int flag);
+
+void sceGifPkRefe(sceGifPacket *pPacket, u_long128 *pRef, u_int size, u_int opt1, u_int opt2, u_int flag);
+void sceGifPkRef(sceGifPacket *pPacket, u_long128 *pRef, u_int size, u_int opt1, u_int opt2, u_int flag);
+void sceGifPkRefs(sceGifPacket *pPacket, u_long128 *pRef, u_int size, u_int opt1, u_int opt2, u_int flag);
+
+u_int *sceGifPkReserve(sceGifPacket *pPacket, u_int count);
+
+void sceGifPkOpenGifTag(sceGifPacket *pPacket, u_long128 gifTag);
+void sceGifPkCloseGifTag(sceGifPacket *pPacket);
+
+void sceGifPkAddGsData(sceGifPacket *pPacket, u_long data);
+void sceGifPkAddGsDataN(sceGifPacket *pPacket, u_long *pData, u_int count);
+
+void sceGifPkAddGsPacked(sceGifPacket* pPacket, u_long128 data);
+void sceGifPkAddGsPackedN(sceGifPacket* pPacket, u_long128* pData, u_int count);
+
+void sceGifPkAddGsAD(sceGifPacket *pPacket, u_int addr, u_long data);
+
+void sceGifPkRefLoadImage(sceGifPacket *pPacket, u_short bp, u_char psm, u_short bw, u_long128 *image, u_int size, u_int x, u_int y, u_int w, u_int h);
+
+
+void sceGifPkDump(sceGifPacket *pPacket);
+
 #ifdef __cplusplus
 }
 #endif
 
-#endif
+#endif /* __libgifpk__ */

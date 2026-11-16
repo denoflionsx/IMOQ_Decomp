@@ -1,6 +1,6 @@
+#include "eekernel.h"
 #include "libcdvd.h"
 #include "sifrpc.h"
-#include "eekernel.h"
 
 // Shared callback state
 #define CD_SHARED(value) (*(volatile int*)&(value))

@@ -1,15 +1,5 @@
+#include "eetypes.h"
 #include "libdev.h"
-
-typedef struct {
-    /* 0x000 */ float vf[32][4] __attribute__((aligned(16)));
-    /* 0x200 */ unsigned int status;
-    /* 0x204 */ unsigned int mac;
-    /* 0x208 */ unsigned int clip;
-    /* 0x20C */ unsigned int r;
-    /* 0x210 */ unsigned int i;
-    /* 0x214 */ unsigned int q;
-    /* 0x218 */ unsigned short vi[16];
-} Vu0Condition; /* size 0x240 */
 
 #define READ_VI(reg) read_vi##reg()
 #define WRITE_VI(reg, value) write_vi##reg(value)
@@ -170,7 +160,7 @@ unsigned short sceDevVu0GetTpc(void)
     return READ_VI(26);
 }
 
-int sceDevVu0GetCnd(Vu0Condition* cnd)
+int sceDevVu0GetCnd(sceDevVu0Cnd* cnd)
 {
     unsigned int value;
 
@@ -184,7 +174,7 @@ int sceDevVu0GetCnd(Vu0Condition* cnd)
     __asm__("cfc2 %0,$17" : "=r"(value));
     cnd->mac = value;
     __asm__("cfc2 %0,$18" : "=r"(value));
-    cnd->clip = value;
+    cnd->clipping = value;
     __asm__("cfc2 %0,$20" : "=r"(value));
     cnd->r = value;
     __asm__("cfc2 %0,$21" : "=r"(value));
@@ -226,11 +216,11 @@ int sceDevVu0GetCnd(Vu0Condition* cnd)
     return 1;
 }
 
-int sceDevVu0PutCnd(const Vu0Condition* cnd)
+int sceDevVu0PutCnd(sceDevVu0Cnd* cnd)
 {
     unsigned int value;
 
-    const float (*vf)[4] = cnd->vf;
+    const float (*vf)[4] = (const float (*)[4])cnd->vf;
 
     if (sceDevVu0CheckBusy()) {
         return 0;
@@ -272,7 +262,7 @@ int sceDevVu0PutCnd(const Vu0Condition* cnd)
     __asm__ volatile("ctc2 %0,$16" : : "r"(value));
     value = cnd->mac;
     __asm__ volatile("ctc2 %0,$17" : : "r"(value));
-    value = cnd->clip;
+    value = cnd->clipping;
     __asm__ volatile("ctc2 %0,$18" : : "r"(value));
     value = cnd->r;
     __asm__ volatile("ctc2 %0,$20" : : "r"(value));

@@ -1,3 +1,4 @@
+#include "types.h"
 #include "libgifpk.h"
 
 void sceGifPkCloseGifTag(sceGifPacket* pPacket)

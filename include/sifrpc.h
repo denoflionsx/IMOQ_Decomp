@@ -1,101 +1,118 @@
 #line 2 "include/sifrpc.h"
-#ifndef SIFRPC_H
-#define SIFRPC_H
+/* SCE CONFIDENTIAL
+ "PlayStation 2" Programmer Tool Runtime Library Release 2.5
+ */
+/*
+ *                      Emotion Engine Library
+ *                          Version 0.1.0
+ *                           Shift-JIS
+ *
+ *      Copyright (C) 1998-1999 Sony Computer Entertainment Inc.
+ *                        All Rights Reserved.
+ *
+ *                         sifrpc.h
+ *                         develop library
+ *
+ *       Version        Date            Design      Log
+ *  --------------------------------------------------------------------
+ *       0.1.0
+ */
 
-#include "types.h"
+#ifndef _SIFRPC_H_DEFS
+#define _SIFRPC_H_DEFS
 
-#ifdef __cplusplus
+#if defined(_LANGUAGE_C_PLUS_PLUS)||defined(__cplusplus)||defined(c_plusplus)
 extern "C" {
 #endif
 
-void sceSifInitRpc(unsigned int mode);
-int sceSifRebootIop(const char* img);
-int sceSifSyncIop(void);
-int sceSifInitIopHeap(void);
-void* sceSifAllocIopHeap(unsigned int size);
-int sceSifLoadModule(const char* filename, int args, const char* argp);
-int sceFsReset(void);
-
-int sceSifFreeIopHeap(void* addr);
-
-typedef struct {
-    upointer data;
-    upointer addr;
-    unsigned int size;
-    unsigned int mode;
-} sceSifDmaData;
-
-unsigned int sceSifSetDma(sceSifDmaData* sdd, int len);
-
 typedef struct _sif_rpc_data {
-    void* paddr;
-    unsigned int pid;
-    int tid;
-    unsigned int mode;
+	void		*paddr;	/* packet address */
+	unsigned int	pid;	/* packet id */
+	int		tid;	/* thread id */
+	unsigned int	mode;	/* call mode */
 } sceSifRpcData;
 
-typedef void (*sceSifEndFunc)(void*);
+typedef void (* sceSifEndFunc)(void *);
 
 typedef struct _sif_client_data {
-    struct _sif_rpc_data rpcd;
-    unsigned int command;
-    void* buff;
-    void* cbuff;
-    sceSifEndFunc func;
-    void* para;
-    struct _sif_serve_data* serve;
+	struct _sif_rpc_data	rpcd;
+	unsigned int	command;
+	void		*buff;
+	void		*cbuff;
+	sceSifEndFunc	func;
+	void		*para;
+	struct _sif_serve_data		*serve;
 } sceSifClientData;
 
 typedef struct _sif_receive_data {
-    sceSifRpcData rpcd;
-    void* src;
-    void* dest;
-    int size;
+	struct _sif_rpc_data	rpcd;
+	void		*src;
+	void		*dest;
+	int		size;
 } sceSifReceiveData;
-typedef void* (*sceSifRpcFunc)(unsigned int, void*, int);
-typedef struct _sif_serve_data {
-    unsigned int command;
-    sceSifRpcFunc func;
-    void* buff;
-    int size;
-    sceSifRpcFunc cfunc;
-    void* cbuff;
-    int csize;
-    sceSifClientData* client;
-    void* paddr;
-    unsigned int fno;
-    void* receive;
-    int rsize;
-    int rmode;
-    unsigned int rid;
-    struct _sif_serve_data* link;
-    struct _sif_serve_data* next;
-    struct _sif_queue_data* base;
-} sceSifServeData;
-typedef struct _sif_queue_data {
-    int key;
-    int active;
-    sceSifServeData* link;
-    sceSifServeData* start;
-    sceSifServeData* end;
-    struct _sif_queue_data* next;
-} sceSifQueueData;
 
-int sceSifBindRpc(sceSifClientData* cd, unsigned int request, unsigned int mode);
-int sceSifCallRpc(sceSifClientData* cd, unsigned int fno, unsigned int mode, void* send, int ssize, void* receive, int rsize, sceSifEndFunc end_func, void* end_para);
-int sceSifCheckStatRpc(sceSifRpcData* cd);
-int sceSifDmaStat(unsigned int id);
-void sceSifExitRpc(void);
-int sceSifGetOtherData(sceSifReceiveData*, void*, void*, int, unsigned int);
-void sceSifSetRpcQueue(sceSifQueueData*, int);
-void sceSifRegisterRpc(sceSifServeData*, unsigned int, sceSifRpcFunc, void*, sceSifRpcFunc, void*, sceSifQueueData*);
-sceSifServeData* sceSifRemoveRpc(sceSifServeData*, sceSifQueueData*);
-sceSifQueueData* sceSifRemoveRpcQueue(sceSifQueueData*);
-sceSifServeData* sceSifGetNextRequest(sceSifQueueData*);
-void sceSifExecRequest(sceSifServeData*);
-void sceSifRpcLoop(sceSifQueueData*);
-#ifdef __cplusplus
+typedef void * (* sceSifRpcFunc)(unsigned int,void *,int);
+
+typedef struct _sif_serve_data {
+	unsigned int    command;
+	sceSifRpcFunc	func;
+	void            *buff;
+	int		size;	
+	sceSifRpcFunc	cfunc;
+	void            *cbuff;
+	int		csize;	
+	sceSifClientData *client;
+	void		*paddr;
+	unsigned int	fno;
+	void		*receive;
+	int		rsize;
+	int		rmode;
+	unsigned int	rid;
+	struct _sif_serve_data	*link;
+	struct _sif_serve_data	*next;
+	struct _sif_queue_data	*base;
+} sceSifServeData;
+
+typedef struct _sif_queue_data {
+	int             key;
+	int             active;
+	struct _sif_serve_data	*link;
+	struct _sif_serve_data	*start;
+	struct _sif_serve_data	*end;
+	struct _sif_queue_data	*next;  
+}sceSifQueueData; 
+
+/* call & bind mode */
+#define SIF_RPCM_NOWAIT		0x01	/* not wait for end of function */
+#define SIF_RPCM_NOWBDC		0x02	/* no write back d-cache .ee only */
+
+/* error no */
+#define SIF_RPCE_GETP	1	/* fail to get packet data */
+#define SIF_RPCE_SENDP	2	/* fail to send dma packet */
+#define SIF_RPCE_CSEMA	3	/* fail to get sema */
+
+/* functions */
+void sceSifInitRpc(unsigned int mode);
+
+int sceSifBindRpc(sceSifClientData *, unsigned int, unsigned int);
+int sceSifCallRpc(sceSifClientData *, unsigned int, unsigned int,void *,int, void *,int, sceSifEndFunc, void *);
+
+int sceSifCheckStatRpc(sceSifRpcData *);
+
+void sceSifSetRpcQueue( sceSifQueueData *, int);
+sceSifServeData * sceSifGetNextRequest(sceSifQueueData *);
+void sceSifExecRequest(sceSifServeData *);
+void sceSifRegisterRpc(sceSifServeData *, unsigned int,sceSifRpcFunc,void *,sceSifRpcFunc,void *,sceSifQueueData *);
+void sceSifRpcLoop(sceSifQueueData *);
+int sceSifGetOtherData(sceSifReceiveData *,void *,void *,int size, unsigned int mode);
+sceSifServeData * sceSifRemoveRpc(sceSifServeData *,sceSifQueueData *);
+sceSifQueueData * sceSifRemoveRpcQueue(sceSifQueueData *);
+
+
+#if defined(_LANGUAGE_C_PLUS_PLUS)||defined(__cplusplus)||defined(c_plusplus)
 }
 #endif
 
-#endif
+#endif /* _SIFRPC_H_DEFS */
+
+/* End of File */

@@ -92,7 +92,6 @@ upointer _alalcAlloc(MpegDecoder*, MpegHeap*, unsigned int, unsigned int);
 int DIntr(void);
 int EIntr(void);
 void FlushCache(int);
-int sceIpuSync(int, int);
 void _initSeqAgain(MpegDecoder*);
 void _lastFrame(MpegDecoder*);
 void _clearOnce(MpegDecoder*);

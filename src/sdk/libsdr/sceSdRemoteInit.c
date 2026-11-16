@@ -1,3 +1,4 @@
+#include "sif.h"
 #include "eekernel.h"
 #include "sifrpc.h"
 #include "stdio.h"

@@ -1,6 +1,7 @@
+#include "types.h"
 #include "libgifpk.h"
 
-unsigned int* sceGifPkTerminate(sceGifPacket* pPacket)
+u_long128* sceGifPkTerminate(sceGifPacket* pPacket)
 {
     unsigned int* pCurrent = pPacket->pCurrent;
     u_long128* pDmaTag = pPacket->pDmaTag;

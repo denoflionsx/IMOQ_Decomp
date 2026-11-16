@@ -1,6 +1,7 @@
+#include "types.h"
+#include "eekernel.h"
 #include "libcdvd.h"
 #include "sifrpc.h"
-#include "eekernel.h"
 
 typedef struct {
     /* 0x00 */ unsigned int lbn;

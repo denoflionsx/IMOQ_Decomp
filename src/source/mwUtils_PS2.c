@@ -1,7 +1,8 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\mwUtils_PS2.c"
 #include "mwUtils_PS2.h"
-#include "sifdev.h"
 #include "eekernel.h"
+#include "eeregs.h"
+#include "sifdev.h"
 #include "string.h"
 
 void mwInit(void)
@@ -93,11 +94,6 @@ static int mwHdlrID_VIF0;
 static int mwHdlrID_VIF1;
 static int mwHdlrState_VIF0;
 static int mwHdlrState_VIF1;
-
-typedef struct {
-    /* 0x00 bit 0 */ unsigned int MARK : 16;
-    /* 0x00 bit 16 */ unsigned int p0 : 16;
-} tVIF_MARK; /* size 0x4 */
 
 // FAKEMATCH
 int mwDbgVifHandler(int ca)

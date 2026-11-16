@@ -36,7 +36,7 @@ public:
 // GS setup for drawing into the shadow buffer
 class gss_Packet {
 public:
-    /* 0x00 */ _sceDmaTag nextTag;
+    /* 0x00 */ sceDmaTag nextTag;
     /* 0x10 */ unsigned int vif0Tag[4];
     /* 0x20 */ gss_Gif0 gif0;
 }; /* size 0xa0 */
@@ -89,7 +89,7 @@ public:
 // Copies the frame buffer into the shadow buffer
 class tfb_Packet {
 public:
-    /* 0x00 */ _sceDmaTag nextTag;
+    /* 0x00 */ sceDmaTag nextTag;
     /* 0x10 */ unsigned int vif0Tag[4];
     /* 0x20 */ tfb_Gif0 gif0;
 }; /* size 0xb0 */
@@ -127,7 +127,7 @@ public:
 // Fills the shadow buffer with a sprite
 class ftb_Packet {
 public:
-    /* 0x00 */ _sceDmaTag nextTag;
+    /* 0x00 */ sceDmaTag nextTag;
     /* 0x10 */ unsigned int vif0Tag[4];
     /* 0x20 */ ftb_0 gif0;
 }; /* size 0xd0 */
@@ -182,7 +182,7 @@ public:
 // Clears the shadow buffer to one alpha level
 class fsb_Packet {
 public:
-    /* 0x00 */ _sceDmaTag nextTag;
+    /* 0x00 */ sceDmaTag nextTag;
     /* 0x10 */ unsigned int vif0Tag[4];
     /* 0x20 */ fsb_Gif0 gif0;
 }; /* size 0xf0 */
@@ -379,7 +379,7 @@ public:
 // Shadow buffer over the frame, once per blur copy
 class BuffTransShdPacket {
 public:
-    /* 0x00 */ _sceDmaTag nextTag;
+    /* 0x00 */ sceDmaTag nextTag;
     /* 0x10 */ unsigned int vif0Tag[4];
     /* 0x20 */ BuffTransShdGif0 gif0;
 }; /* size 0xb0 */

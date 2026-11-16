@@ -1,3 +1,4 @@
+#include "sif.h"
 #include "sifrpc.h"
 #include "types.h"
 

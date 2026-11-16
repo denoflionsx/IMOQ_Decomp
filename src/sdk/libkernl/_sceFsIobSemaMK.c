@@ -1,5 +1,5 @@
-#include "ee_stdarg.h"
 #include "eekernel.h"
+#include "ee_stdarg.h"
 #include "sifdev.h"
 #include "sifrpc.h"
 #include "string.h"
@@ -423,7 +423,7 @@ static void _sceFsSigSema(void)
     SignalSema(_fs_semid);
 }
 
-FsPowerCallback scePowerOffHandler(FsPowerCallback handler, void* arg)
+int* scePowerOffHandler(FsPowerCallback handler, void* arg)
 {
     FsPowerData* data = &_sif_FsPoff_Data;
     FsPowerCallback previous;
@@ -819,7 +819,7 @@ int sceRead(int fd, void* buf, int nbyte)
     return result;
 }
 
-int sceWrite(int fd, void* buf, int nbyte)
+int sceWrite(int fd, const void* buf, int nbyte)
 {
     FsWriteReq* g = &_send_data.wr;
     FsIob* iob;
@@ -1010,7 +1010,7 @@ int sceIoctl(int fd, int request, void* argp)
     return result;
 }
 
-int sceIoctl2(int fd, int request, void* argp, unsigned int arglen, void* bufp, unsigned int buflen)
+int sceIoctl2(int fd, int request, const void* argp, unsigned int arglen, void* bufp, unsigned int buflen)
 {
     FsIoctlReq* g = &_send_data.ioctl;
     FsIob* iob;
@@ -1190,7 +1190,7 @@ int sceRmdir(const char* name)
     return _sceCallCode(name, 8);
 }
 
-int sceFormat(const char* dev, const char* blockdev, unsigned char* arg, int arglen)
+int sceFormat(const char* dev, const char* blockdev, void* arg, int arglen)
 {
     FsFormatReq* g = &_send_data.format;
     int uv;
@@ -1242,7 +1242,7 @@ int sceFormat(const char* dev, const char* blockdev, unsigned char* arg, int arg
     for (i = 0; i < arglen; i++) {
         char* d = g->arg;
 
-        d[i] = arg[i];
+        d[i] = ((unsigned char*)arg)[i];
     }
 
     g->arglen = arglen;
@@ -1403,7 +1403,7 @@ int sceDclose(int fd)
     return 0;
 }
 
-int sceDread(int fd, void* dbuf)
+int sceDread(int fd, struct sce_dirent* dbuf)
 {
     FsDreadReq* g = &_send_data.dread;
     FsIob* obj;
@@ -1454,7 +1454,7 @@ int sceDread(int fd, void* dbuf)
     return result;
 }
 
-int sceGetstat(const char* name, void* stat)
+int sceGetstat(const char* name, struct sce_stat* stat)
 {
     FsGetstatReq* g = &_send_data.st;
     int uv;
@@ -1507,7 +1507,7 @@ int sceGetstat(const char* name, void* stat)
     return result;
 }
 
-int sceChstat(const char* name, void* stat, int mask)
+int sceChstat(const char* name, struct sce_stat* stat, unsigned int mask)
 {
     FsChstatReq* g = &_send_data.chstat;
     int uv;
@@ -1684,7 +1684,7 @@ int sceSync(const char* name, int flag)
     return result;
 }
 
-int sceMount(const char* fsname, const char* devname, int flag, unsigned char* arg, int arglen)
+int sceMount(const char* fsname, const char* devname, int flag, void* arg, int arglen)
 {
     FsMountReq* g = &_send_data.mount;
     int uv;
@@ -1731,7 +1731,7 @@ int sceMount(const char* fsname, const char* devname, int flag, unsigned char* a
     for (i = 0; i < arglen; i++) {
         char* d = g->arg;
 
-        d[i] = arg[i];
+        d[i] = ((unsigned char*)arg)[i];
     }
 
     g->arglen = arglen;
@@ -1767,7 +1767,7 @@ int sceUmount(const char* name)
     return _sceCallCode(name, 0x15);
 }
 
-long long sceLseek64(int fd, long long offset, int whence)
+slong sceLseek64(int fd, slong offset, int whence)
 {
     FsSeek64Req* g = &_send_data.seek64;
     FsIob* iob;
@@ -1971,7 +1971,7 @@ int sceSymlink(const char* existing, const char* newpath)
     return result;
 }
 
-int sceReadlink(const char* name, void* buf, unsigned int len)
+int sceReadlink(const char* name, char* buf, unsigned int len)
 {
     FsReadlinkReq* g = &_send_data.rl;
     int uv;

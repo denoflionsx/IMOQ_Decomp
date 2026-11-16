@@ -13,7 +13,7 @@ public:
         /* 0x00 */ u_long128 ul128;
         /* 0x00 */ ulong ul64[2];
         /* 0x00 */ unsigned int ul32[4];
-        /* 0x00 */ _sceDmaTag dmaTag;
+        /* 0x00 */ sceDmaTag dmaTag;
         /* 0x00 */ sceGifTag gifTag;
     };
 }; /* size 0x10 */
@@ -37,7 +37,7 @@ typedef char check_size_ccScFadeElement[sizeof(ccScFadeElement) == 0x24 ? 1 : -1
 
 class ccScFadeTexDL {
 public:
-    /* 0x00 */ _sceDmaTag nextTag;
+    /* 0x00 */ sceDmaTag nextTag;
     /* 0x10 */ sceGifTag giftag;
     /* 0x20 */ sceGsTest test;
     /* 0x28 */ slong testaddr;

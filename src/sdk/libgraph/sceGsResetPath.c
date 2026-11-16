@@ -1,5 +1,5 @@
-#include "eeregs.h"
 #include "eetypes.h"
+#include "eeregs.h"
 
 void sceGsResetPath(void)
 {

@@ -1,3 +1,4 @@
+#include "types.h"
 #include "eekernel.h"
 #include "eeregs.h"
 #include "libmpeg.h"

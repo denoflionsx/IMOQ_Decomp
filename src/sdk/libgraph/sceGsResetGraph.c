@@ -1,5 +1,5 @@
-#include "libgraph_c.h"
 #include "eekernel.h"
+#include "libgraph_c.h"
 #include "eeregs.h"
 
 // Not in eekernel.h: that breaks the GCMN checksum

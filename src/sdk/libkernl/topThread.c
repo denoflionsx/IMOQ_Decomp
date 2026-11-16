@@ -12,7 +12,6 @@ typedef struct {
     /* 0x008 */ TopRequest requests[512];
 } TopArgs; /* size 0x408 */
 
-extern char _gp[];
 
 static int topId __attribute__((section(".data"))) = 0;
 static int topSema __attribute__((section(".bss")));
@@ -77,7 +76,7 @@ int InitThread(void)
     thread.entry = topThread;
     thread.stack = stack;
     thread.stackSize = 1024;
-    thread.gpReg = _gp;
+    thread.gpReg = &_gp;
     thread.initPriority = 0;
     topId = CreateThread(&thread);
     if (topId < 0) {

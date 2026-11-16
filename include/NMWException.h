@@ -2,6 +2,8 @@
 #ifndef NMWEXCEPTION_H
 #define NMWEXCEPTION_H
 
+#include "types.h"
+
 #include "MWCPlusLib.h"
 
 typedef struct GlobalDestructorChain {

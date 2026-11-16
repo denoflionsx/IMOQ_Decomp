@@ -1,3 +1,4 @@
+#include "types.h"
 #include "libgifpk.h"
 
 void sceGifPkOpenGifTag(sceGifPacket* pPacket, u_long128 gifTag)

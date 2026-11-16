@@ -20,7 +20,7 @@ class ccBltGrpChunk;
 
 class ccSpriteTex {
 public:
-    /* 0x00 */ _sceDmaTag nextTag;
+    /* 0x00 */ sceDmaTag nextTag;
     /* 0x10 */ sceGifTag giftag;
     /* 0x20 */ sceGsTest test;
     /* 0x28 */ slong testaddr;

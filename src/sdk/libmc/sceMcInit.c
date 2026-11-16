@@ -772,7 +772,7 @@ done:
     return r;
 }
 
-int sceMcSetFileInfo(int port, int slot, const char* name, void* src, int flags)
+int sceMcSetFileInfo(int port, int slot, const char* name, const char* src, unsigned int flags)
 {
     sceSifClientData* dev;
     int r;

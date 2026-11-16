@@ -17,7 +17,6 @@ int __sce_eh_sema_id = 0;
 void** _SyscallEntry = 0;
 
 extern void InitAlarm(void);
-extern void InitThread(void);
 extern void InitExecPS2(void);
 extern void InitTLBFunctions(void);
 

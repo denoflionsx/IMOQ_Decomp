@@ -1,3 +1,4 @@
+#include "types.h"
 #include "eekernel.h"
 #include "libcdvd.h"
 #include "sifrpc.h"
@@ -26,7 +27,6 @@ typedef struct {
     unsigned char buf2[64];
 } CdReadEnd; /* size 0x90 */
 
-extern char _gp[];
 extern int _sceCd_ncmdrdata[24];
 extern unsigned char _sceCd_ncmdsdata[4096];
 extern unsigned char _sceCd_rd_intr_data[144];
@@ -83,14 +83,12 @@ void sceSifWriteBackDCache(void*, int);
 void scePrintf(const char*, ...);
 static void CB_DelayTh(int, unsigned short, void*);
 void sceCdDelayThread(unsigned short);
-CdCallback sceCdCallback(CdCallback);
 void _sceCd_cd_callback(void*);
 void _Cdvd_cbLoop(void*);
 int sceCdInitEeCB(int, void*, int);
 void _sceCd_cd_read_intr(void*);
 static void cmd_sem_init(void);
 static void cdvd_exit(void);
-CdPowerCallback sceCdPOffCallback(CdPowerCallback, void*);
 static void _sceCd_Poff_Intr(void*, void*);
 static int PowerOffCB(void);
 int _sceCd_ncmd_prechk(int);
@@ -121,7 +119,7 @@ void sceCdDelayThread(unsigned short ticks)
     DeleteSema(r);
 }
 
-CdCallback sceCdCallback(CdCallback func)
+int* sceCdCallback(CdCallback func)
 {
     CdCallback ret;
 
@@ -191,7 +189,7 @@ int sceCdInitEeCB(int priority, void* stack, int stackSize)
         my_thid = GetThreadId();
         ReferThreadStatus(my_thid, &my_th_info);
         cb_tp.stackSize = stackSize;
-        cb_tp.gpReg = _gp;
+        cb_tp.gpReg = &_gp;
         cb_tp.entry = _Cdvd_cbLoop;
         cb_tp.stack = stack;
         cb_tp.initPriority = priority;
@@ -263,7 +261,7 @@ static void cdvd_exit(void)
     EIntr();
 }
 
-CdPowerCallback sceCdPOffCallback(CdPowerCallback func, void* arg)
+int* sceCdPOffCallback(CdPowerCallback func, void* arg)
 {
     CdPowerCallback ret;
 

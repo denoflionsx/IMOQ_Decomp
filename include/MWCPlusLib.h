@@ -2,6 +2,8 @@
 #ifndef MWCPLUSLIB_H
 #define MWCPLUSLIB_H
 
+#include "types.h"
+
 #include "eetypes.h"
 
 typedef usize size_t;

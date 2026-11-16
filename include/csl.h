@@ -1,23 +1,38 @@
 #line 2 "include/csl.h"
-#ifndef CSL_H
-#define CSL_H
+/* SCE CONFIDENTIAL
+ "PlayStation 2" Programmer Tool Runtime Library Release 2.5
+ */
+/*
+ * Emotion Engine / I/O Processor Common Header
+ *
+ * Copyright (C) 1998-2001 Sony Computer Entertainment Inc.
+ * All Rights Reserved.
+ *
+ * csl.h
+ *	Component Sound Library
+ */
+#ifndef _csl_h_
+#define _csl_h_
+typedef struct {
+    int  	sema;	
+    void	*buff;
+} sceCslBuffCtx;
 
 typedef struct {
-    /* 0x00 */ int sema;
-    /* 0x04 */ void* buff;
-} sceCslBuffCtx; /* size 0x8 */
+	int				buffNum;
+	sceCslBuffCtx	*buffCtx;
+} sceCslBuffGrp;
 
 typedef struct {
-    /* 0x00 */ int buffNum;
-    /* 0x04 */ sceCslBuffCtx* buffCtx;
-} sceCslBuffGrp; /* size 0x8 */
+	int			buffGrpNum;	/* バッファグループ数　　　　　：必須 */
+	sceCslBuffGrp*		buffGrp;	/* バッファグループへのポインタ：必須 */
+	void*			conf;		/* モジュール設定構造体　　　　：任意 */
+	void*			callBack;	/* コールバック関数　　　　　　：任意 */
+	char**			extmod;		/* 外部モジュールのエントリ　　：任意 */
+} sceCslCtx;
 
-typedef struct {
-    /* 0x00 */ int buffGrpNum;
-    /* 0x04 */ sceCslBuffGrp* buffGrp;
-    /* 0x08 */ void* conf;
-    /* 0x0C */ void* callBack;
-    /* 0x10 */ char** extmod;
-} sceCslCtx; /* size 0x14 */
+#define sceCslNoError	0
+#define sceCslError	(-1)
+#define sceCslWarning	1
 
-#endif
+#endif /* !_csl_h_ */

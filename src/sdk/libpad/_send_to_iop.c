@@ -1,3 +1,4 @@
+#include "sif.h"
 #include "eekernel.h"
 #include "libpad.h"
 #include "sifrpc.h"
@@ -202,7 +203,7 @@ int scePadEnd(void)
     return val;
 }
 
-int scePadPortOpen(int port, int slot, void* addr)
+int scePadPortOpen(int port, int slot, u_long128* addr)
 {
     int i;
     PadDmaFrame* p;

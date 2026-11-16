@@ -1,13 +1,13 @@
+#include "types.h"
+#include "eekernel.h"
 #include "libcdvd.h"
 #include "sifrpc.h"
-#include "eekernel.h"
 
 extern int _sceCd_scmdrdata[];
 extern sceSifClientData _sceCd_cd_scmd;
 extern int _sceCd_scmd_semid;
 extern int _sceCd_scmd_prechk(int command);
 extern int SCE_CD_debug;
-extern int scePrintf(const char* fmt, ...);
 
 int sceCdStatus(void)
 {

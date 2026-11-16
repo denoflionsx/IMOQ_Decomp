@@ -34,7 +34,7 @@ public:
 
 class cczEffDl {
 public:
-    /* 0x00 */ _sceDmaTag nextTag;
+    /* 0x00 */ sceDmaTag nextTag;
     /* 0x10 */ sceGifTag giftag1;
     /* 0x20 */ sceGsTest test1;
     /* 0x28 */ slong test1addr;

@@ -1,3 +1,4 @@
+#include "types.h"
 #include "libgifpk.h"
 
 void sceGifPkRef(sceGifPacket* pPacket, u_long128* pRef, unsigned int size, unsigned int opt1, unsigned int opt2, unsigned int flag)

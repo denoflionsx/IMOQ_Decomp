@@ -1,3 +1,4 @@
+#include "types.h"
 #include "eekernel.h"
 #include "string.h"
 #include "libmpeg.h"
@@ -116,8 +117,6 @@ int _decPicture(MpegDecoder*);
 void _outputFrame(MpegDecoder*, int, int);
 void _lastFrame(MpegDecoder*);
 int sceMpegClearRefBuff(sceMpeg*);
-void sceMpegAddBs(sceMpeg*, void*, int);
-int sceMpegGetPictureRAW8(sceMpeg*, void*, int);
 int sceMpegGetPictureRAW8xy(sceMpeg*, void*, int, int);
 void sceMpegSetDecodeMode(sceMpeg*, int, int, int);
 void sceMpegGetDecodeMode(sceMpeg*, int*, int*, int*);
@@ -247,7 +246,7 @@ int sceMpegDelete(sceMpeg* mp)
     return 1;
 }
 
-void sceMpegAddBs(sceMpeg* mp, void* data, int size)
+int sceMpegAddBs(sceMpeg* mp, u_long128* data, int size)
 {
     _sendDataToIPU(mp->sys, data, (size + 0x13) / 16 * 16);
 }
@@ -265,7 +264,7 @@ int sceMpegGetPicture(sceMpeg* mp, sceIpuRGB32* rgb32, int mbcount)
     return _getpic(mp);
 }
 
-int sceMpegGetPictureRAW8(sceMpeg* mp, void* buff, int size)
+int sceMpegGetPictureRAW8(sceMpeg* mp, sceIpuRAW8* buff, int size)
 {
     MpegDecoder* p;
 

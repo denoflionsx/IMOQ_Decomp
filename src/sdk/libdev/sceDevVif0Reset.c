@@ -1,22 +1,6 @@
-#include "libdev.h"
 #include "eetypes.h"
+#include "libdev.h"
 #include "eeregs.h"
-
-typedef struct {
-    /* 0x00 */ unsigned int r[4];
-    /* 0x10 */ unsigned int c[4];
-    /* 0x20 */ unsigned int mask;
-    /* 0x24 */ unsigned int code;
-    /* 0x28 */ unsigned int stat;
-    /* 0x2C */ unsigned short itop;
-    /* 0x2E */ unsigned short itops;
-    /* 0x30 */ unsigned short mark;
-    /* 0x32 */ unsigned short num;
-    /* 0x34 */ unsigned char err;
-    /* 0x35 */ unsigned char cl;
-    /* 0x36 */ unsigned char wl;
-    /* 0x37 */ unsigned char mode;
-} Vif0Condition; /* size 0x38 */
 
 int sceDevVif0Sync(void);
 
@@ -58,7 +42,7 @@ int sceDevVif0Continue(void)
     return 1;
 }
 
-int sceDevVif0PutErr(int mii, int me0, int me1)
+u_int sceDevVif0PutErr(int mii, int me0, int me1)
 {
     int result = mii | (me0 << 1) | (me1 << 2);
 
@@ -66,7 +50,7 @@ int sceDevVif0PutErr(int mii, int me0, int me1)
     return result;
 }
 
-int sceDevVif0GetErr(void)
+u_int sceDevVif0GetErr(void)
 {
     return *VIF0_ERR;
 }
@@ -90,7 +74,7 @@ int sceDevVif0Sync(void)
     return status & 0x3000 ? 3 : 4;
 }
 
-int sceDevVif0GetCnd(Vif0Condition* cnd)
+int sceDevVif0GetCnd(sceDevVif0Cnd* cnd)
 {
     unsigned int cycle = *VIF0_CYCLE;
 
@@ -98,14 +82,14 @@ int sceDevVif0GetCnd(Vif0Condition* cnd)
         return 0;
     }
 
-    cnd->r[0] = *VIF0_R0;
-    cnd->r[1] = *VIF0_R1;
-    cnd->r[2] = *VIF0_R2;
-    cnd->r[3] = *VIF0_R3;
-    cnd->c[0] = *VIF0_C0;
-    cnd->c[1] = *VIF0_C1;
-    cnd->c[2] = *VIF0_C2;
-    cnd->c[3] = *VIF0_C3;
+    cnd->row[0] = *VIF0_R0;
+    cnd->row[1] = *VIF0_R1;
+    cnd->row[2] = *VIF0_R2;
+    cnd->row[3] = *VIF0_R3;
+    cnd->col[0] = *VIF0_C0;
+    cnd->col[1] = *VIF0_C1;
+    cnd->col[2] = *VIF0_C2;
+    cnd->col[3] = *VIF0_C3;
     cnd->mask = *VIF0_MASK;
     cnd->code = *VIF0_CODE;
     cnd->stat = *VIF0_STAT;
@@ -113,14 +97,14 @@ int sceDevVif0GetCnd(Vif0Condition* cnd)
     cnd->itops = *VIF0_ITOPS;
     cnd->mark = *VIF0_MARK;
     cnd->num = *VIF0_NUM;
-    cnd->err = *VIF0_ERR;
+    cnd->error = *VIF0_ERR;
     cnd->cl = cycle;
     cnd->wl = cycle >> 8;
-    cnd->mode = *VIF0_MODE;
+    cnd->cmod = *VIF0_MODE;
     return 1;
 }
 
-int sceDevVif0PutFifo(const u_long128* src, int qwc)
+int sceDevVif0PutFifo(u_long128* src, int qwc)
 {
     int written = 0;
 

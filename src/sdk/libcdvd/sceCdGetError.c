@@ -1,6 +1,7 @@
+#include "types.h"
+#include "eekernel.h"
 #include "libcdvd.h"
 #include "sifrpc.h"
-#include "eekernel.h"
 
 extern int _sceCd_scmdrdata[];
 extern sceSifClientData _sceCd_cd_scmd;

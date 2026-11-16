@@ -1525,18 +1525,21 @@ Three things show it:
   105 units, `ccAnmCtrlWork` in 104), whatever the unit includes.
 
 The build precompiles `include/prefix.pch` with the game's settings and passes the result
-to every game unit with `-prefix`; the code of every unit is unchanged. The file holds
-the 24 engine headers, `anmctrl.h` last because it needs `libccs.h`'s chunk classes.
-Table units then begin at `@101`, so the distance to retail's `@662` measures what our
-headers still lack (unnamed types of the Sony headers, inline bodies, destructors
-defined in their classes). The Sony headers are most of it: retail links SDK 2.4.3
-(`PsIIlibkernl2430`), and [KH1's copies of its EE headers](https://github.com/ethteck/kh1/tree/master/include/sdk)
-use 635 names in one file where ours use 8. Every name rises by 630 with all of them in
-the prefix, a little past retail in some units, so retail's prefix held most of them.
-They leave every game unit's code as it is once by-value DMA tags are `sceDmaTag`: the
-SDK aligns that typedef, not `struct _sceDmaTag`. All five images still match; the
-records change only in `ThreadParam::entry` (KH1's copy has a function pointer, retail
-`void*`), and three more units get their type entries in retail's order. Retail's libcc3d saw other headers: its `ccCam` has no
+to every game unit with `-prefix`. The file holds Sony's EE headers ahead of the 24 engine
+headers, `anmctrl.h` last because it needs `libccs.h`'s chunk classes. The Sony headers
+are SDK 2.4.3's (retail links `PsIIlibkernl2430`), from
+[KH1's copies](https://github.com/ethteck/kh1/tree/master/include/sdk), with these edits:
+MWCC's 128-bit types in `eetypes.h`, 64-bit integers spelled `u_long` and `slong` (from
+`types.h`, so the modern build's 32-bit `long` keeps their layout), `ThreadParam::entry`
+as retail records it (`void*`), `libvu0.h` without KH1's `f32` and static-helper
+declaration, and no `isceSifSetDChain` prototype in `sif.h` (retail's library calls it
+undeclared). `libgp.h` is left out: the
+game never links libgp, and it alone would add 449 names. Table units then begin at
+`@317`, against retail's `@662` to `@1018`; the engine headers still lack about 345 names
+(inline bodies, destructors defined in their classes). By-value DMA tags are `sceDmaTag`,
+since the SDK aligns that typedef, not `struct _sceDmaTag`. The EE GCC library units take
+the SDK's prototypes; the SIF command unit keeps its own packet structs, whose signed
+function code its interrupt handler's registers need. Retail's libcc3d saw other headers: its `ccCam` has no
 constructors, and it emits no copy of `ccDrawPacketCtrl`'s inline destructor, which every
 other unit that builds a `ccLayer` emits (their records then list `delGrpNum` and
 `delGrpTbl`). Its header inlines have no debug units either, so it had a precompiled

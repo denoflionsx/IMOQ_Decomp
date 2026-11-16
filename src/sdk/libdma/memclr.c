@@ -2,19 +2,6 @@
 #include "libdma.h"
 #include "stdio.h"
 
-typedef struct {
-    /* 0x00 */ unsigned char sts;
-    /* 0x01 */ unsigned char std;
-    /* 0x02 */ unsigned char mfd;
-    /* 0x03 */ unsigned char rcycle;
-    /* 0x04 */ unsigned short express;
-    /* 0x06 */ unsigned short notify;
-    /* 0x08 */ unsigned short sqwc;
-    /* 0x0A */ unsigned short tqwc;
-    /* 0x0C */ void* rbadr;
-    /* 0x10 */ unsigned int rbmsk;
-} sceDmaEnv; /* size 0x14 */
-
 #define BUS(d) ((volatile sceDmaChan*)(d))
 #define CHCR_WORD(d) (*(volatile unsigned int*)&(d)->chcr)
 
@@ -23,8 +10,6 @@ extern int sceDmaDebugMode;
 extern sceDmaEnv sceDmaCurrentEnv;
 static void memclr(void*, int);
 int sceDmaDebug(int);
-int sceDmaPutEnv(sceDmaEnv*);
-sceDmaEnv* sceDmaGetEnv(sceDmaEnv*);
 void* sceDmaPutStallAddr(void*);
 void sceDmaSendN(sceDmaChan*, void*, int);
 void sceDmaSendI(sceDmaChan*, void*, int);

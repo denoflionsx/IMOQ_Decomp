@@ -2,58 +2,12 @@
 #ifndef LIBGRAPH_C_H
 #define LIBGRAPH_C_H
 
+#include "types.h"
+
 #include "eetypes.h"
+#include "eeregs.h"
 
 // For C SDK calls; unused bitfields stay opaque
-typedef struct {
-    /* 0x00 bit 0 */ unsigned int EN1 : 1;
-    /* 0x00 bit 1 */ unsigned int EN2 : 1;
-    /* 0x00 bit 2 */ unsigned int CRTMD : 3;
-    /* 0x00 bit 5 */ unsigned int MMOD : 1;
-    /* 0x00 bit 6 */ unsigned int AMOD : 1;
-    /* 0x00 bit 7 */ unsigned int SLBG : 1;
-    /* 0x00 bit 8 */ unsigned int ALP : 8;
-    /* 0x00 bit 16 */ unsigned int p0 : 16;
-    /* 0x04 */ unsigned int p1;
-} tGS_PMODE; /* size 0x8 */
-
-typedef struct {
-    /* 0x00 bit 0 */ unsigned int INT : 1;
-    /* 0x00 bit 1 */ unsigned int FFMD : 1;
-    /* 0x00 bit 2 */ unsigned int DPMS : 2;
-    /* 0x00 bit 4 */ unsigned int p0 : 28;
-    /* 0x04 */ unsigned int p1;
-} tGS_SMODE2; /* size 0x8 */
-
-typedef struct {
-    /* 0x00 bit 0 */ unsigned int FBP : 9;
-    /* 0x00 bit 9 */ unsigned int FBW : 6;
-    /* 0x00 bit 15 */ unsigned int PSM : 5;
-    /* 0x00 bit 20 */ unsigned int p0 : 12;
-    /* 0x04 bit 0 */ unsigned int DBX : 11;
-    /* 0x04 bit 11 */ unsigned int DBY : 11;
-    /* 0x04 bit 22 */ unsigned int p1 : 10;
-} tGS_DISPFB2; /* size 0x8 */
-
-typedef struct {
-    /* 0x00 bit 0 */ unsigned int DX : 12;
-    /* 0x00 bit 12 */ unsigned int DY : 11;
-    /* 0x00 bit 23 */ unsigned int MAGH : 4;
-    /* 0x00 bit 27 */ unsigned int MAGV : 2;
-    /* 0x00 bit 29 */ unsigned int p0 : 3;
-    /* 0x04 bit 0 */ unsigned int DW : 12;
-    /* 0x04 bit 12 */ unsigned int DH : 11;
-    /* 0x04 bit 23 */ unsigned int p1 : 9;
-} tGS_DISPLAY2; /* size 0x8 */
-
-typedef struct {
-    /* 0x00 bit 0 */ unsigned int R : 8;
-    /* 0x00 bit 8 */ unsigned int G : 8;
-    /* 0x00 bit 16 */ unsigned int B : 8;
-    /* 0x00 bit 24 */ unsigned int p0 : 8;
-    /* 0x04 */ unsigned int p1;
-} tGS_BGCOLOR; /* size 0x8 */
-
 typedef struct {
     /* 0x00 */ tGS_PMODE pmode;
     /* 0x08 */ tGS_SMODE2 smode2;

@@ -166,7 +166,7 @@ void* SetTLBHandler(void* handler)
     return handler;
 }
 
-void* SetDebugHandler(int cause, void* handler)
+void* SetDebugHandler(int cause, void (*handler)(u_int, u_int, u_int, u_int, u_int, u_long128*))
 {
     void* old;
 

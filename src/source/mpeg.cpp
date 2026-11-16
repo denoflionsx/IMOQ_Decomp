@@ -1314,7 +1314,7 @@ int videoDecCreate(VideoDec* vd, unsigned char* mpegWork, int mpegWorkSize, u_lo
 
 int videoDecSetStream(VideoDec* vd, int strType, int ch, int (*cb)(sceMpeg*, sceMpegCbData*, void*), void* data)
 {
-    sceMpegAddStrCallback(&vd->mpeg, (unsigned char)strType, ch, cb, data);
+    sceMpegAddStrCallback(&vd->mpeg, (sceMpegStrType)strType, ch, cb, data);
     return 1;
 }
 

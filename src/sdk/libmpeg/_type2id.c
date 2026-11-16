@@ -1,3 +1,4 @@
+#include "types.h"
 #include "libmpeg.h"
 #include "mpeg_sysbit.h"
 
@@ -239,7 +240,7 @@ int sceMpegDemuxPss(sceMpeg* mp, unsigned char* buf, int size)
     return sceMpegDemuxPssRing(mp, buf, size, 0, -1);
 }
 
-sceMpegCallback sceMpegAddStrCallback(sceMpeg* mp, int type, int ch, sceMpegCallback func, void* data)
+sceMpegCallback sceMpegAddStrCallback(sceMpeg* mp, sceMpegStrType type, int ch, sceMpegCallback func, void* data)
 {
     sceMpegCallback ret = 0;
     MpegDecoder* p = mp->sys;

@@ -1,5 +1,5 @@
-#include "libipu.h"
 #include "eekernel.h"
+#include "libipu.h"
 #include "eeregs.h"
 
 void setD3_CHCR(unsigned int value)
@@ -71,7 +71,7 @@ void sceIpuRestartDMA(sceIpuDmaEnv* env)
     }
 }
 
-int sceIpuSync(int mode, int timeout)
+int sceIpuSync(int mode, u_short timeout)
 {
     unsigned int result = 0;
 

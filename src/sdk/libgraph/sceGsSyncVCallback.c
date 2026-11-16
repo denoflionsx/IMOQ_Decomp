@@ -1,5 +1,5 @@
-#include "libgraph_c.h"
 #include "eekernel.h"
+#include "libgraph_c.h"
 
 int (*sceGsSyncVCallback(int (*func)(int)))(int)
 {

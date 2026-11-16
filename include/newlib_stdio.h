@@ -6,6 +6,8 @@
 #ifndef NEWLIB_STDIO_H
 #define NEWLIB_STDIO_H
 
+#include "types.h"
+
 #include "newlib_reent.h"
 
 void __sinit(struct _reent* ptr);

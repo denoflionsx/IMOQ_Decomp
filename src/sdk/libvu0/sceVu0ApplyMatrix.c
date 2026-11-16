@@ -1,5 +1,5 @@
-#include "libvu0.h"
 #include "eetypes.h"
+#include "libvu0.h"
 #include "ieee_words.h"
 #include "eeregs.h"
 

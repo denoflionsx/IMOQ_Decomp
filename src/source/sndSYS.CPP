@@ -24,16 +24,6 @@ typedef struct {
     unsigned char ch[16];
 } sceHSynChStat;
 
-// From SDK libsdr.h
-typedef struct {
-    int core;
-    int mode;
-    short depth_L;
-    short depth_R;
-    int delay;
-    int feedback;
-} sceSdEffectAttr;
-
 // A sceCslMidiStream plus a flag word
 typedef struct {
     unsigned int buffsize;
