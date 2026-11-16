@@ -2500,3 +2500,9 @@ void ccPGuso::testDisp()
 
 // Unused; retail's link dropped it
 static char* foodNameTbl[16];
+
+// FAKEMATCH
+static int DroppedSysCount()
+{
+    return ccSys->count;
+}

@@ -756,3 +756,15 @@ int ccMcard::CheckPort(int portNum, int slot)
 void ccMcard::errorCheck(int, int)
 {
 }
+
+// FAKEMATCH
+static void DroppedDebugDisp(int* out)
+{
+    char buf[64];
+
+    font->SetColor(7);
+    font->SetType(0);
+    font->MakePacketStr(buf, 0);
+    out[0] = ccSys->count;
+    out[1] = saveData->crisis;
+}

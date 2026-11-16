@@ -528,3 +528,9 @@ static void breederInfluence(ccChar* p)
         break;
     }
 }
+
+// FAKEMATCH
+static void DroppedDebugDisp()
+{
+    font->SetType(0);
+}

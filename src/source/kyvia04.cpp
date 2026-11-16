@@ -886,6 +886,12 @@ void ccBossKyvia04::Main()
     }
 }
 
+// FAKEMATCH
+static int DroppedSysCount()
+{
+    return ccSys->count;
+}
+
 void ccBossKyvia04::Think()
 {
     if (WallGpFlg) {

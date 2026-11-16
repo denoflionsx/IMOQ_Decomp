@@ -183,3 +183,14 @@ void ccGetChgatePosDirc(float* p, float* d)
     sceVu0CopyVector(p, chgate->pos);
     sceVu0CopyVector(d, chgate->dirc);
 }
+
+// FAKEMATCH
+static int DroppedDebugDisp()
+{
+    int n;
+
+    n = ccSys->count;
+    font->SetColor(7);
+    font->SetType(0);
+    return n;
+}

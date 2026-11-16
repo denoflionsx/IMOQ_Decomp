@@ -13,6 +13,8 @@
 #include "source/wavetbl.h"
 #include "source/world_man.h"
 #include "source/party.h"
+#include "source/camera.h"
+#include "source/player.h"
 #include "source/snddtbl.h"
 #include "source/sndtbl.h"
 #include "system/cdvd.h"
@@ -1470,4 +1472,14 @@ void ccSndGetStatus()
     ccSndCmd3(0x80C0, 0);
     mStatus = *(SND_STATUS*)sbuff2;
     sSt = mStatus;
+}
+
+// FAKEMATCH
+static void DroppedDebugDisp(int* out)
+{
+    font->SetColor(7);
+    out[0] = plw.skill;
+    out[1] = activeCamPtr != 0;
+    font->SetType(0);
+    out[2] = ccSys->count;
 }

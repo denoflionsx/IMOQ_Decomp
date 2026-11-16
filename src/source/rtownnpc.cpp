@@ -1353,3 +1353,10 @@ void ccAddRtpcWeapon(int id)
         }
     }
 }
+
+// FAKEMATCH
+static void DroppedDebugDisp()
+{
+    font->SetColor(7);
+    font->SetType(0);
+}
