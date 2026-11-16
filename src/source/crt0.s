@@ -9,12 +9,12 @@
 .equ SYSCALL_SETUP_HEAP, 0x3D
 .equ SYSCALL_EXIT_THREAD, 0x23
 
-glabel func_00100000
     nop
-endlabel func_00100000
 .balign 8
 
 glabel ENTRYPOINT
+.global _start
+_start:
     lui $v0, %hi(heapTop__6ccHeap)
     lui $v1, %hi(_end)
     addiu $v0, $v0, %lo(heapTop__6ccHeap)
