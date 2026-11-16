@@ -24084,3 +24084,16 @@ static void ccThStrParty(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
+
+// FAKEMATCH
+static void DroppedText(char* text)
+{
+    struct S {
+        char str[177];
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    strcpy(s->str, text);
+    ccSys->spadAdrs = (upointer)s;
+}

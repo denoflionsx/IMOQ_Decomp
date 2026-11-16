@@ -2624,3 +2624,19 @@ void ccEnemyWeaponCtrl::note(ccEntryObj* lobj, ccAnmNote* note)
         break;
     }
 }
+
+// FAKEMATCH
+static void DroppedApply(float* p)
+{
+    struct S {
+        sceVu0FVECTOR pos;
+        sceVu0FVECTOR vec;
+        sceVu0FMATRIX mat;
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    sceVu0ApplyMatrix(s->vec, s->mat, s->pos);
+    sceVu0CopyVector(p, s->vec);
+    ccSys->spadAdrs = (upointer)s;
+}

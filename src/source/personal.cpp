@@ -8859,3 +8859,45 @@ static int DroppedEnemyHP(ccEnemy* e)
 {
     return e->HP;
 }
+
+// FAKEMATCH
+static void DroppedDist(float* p0, float* p1, float* out)
+{
+    struct S {
+        float dist;
+        float distm;
+        sceVu0FVECTOR posP0;
+        sceVu0FVECTOR posP1;
+        sceVu0FVECTOR posW0;
+        sceVu0FVECTOR posW1;
+        sceVu0FVECTOR posWS;
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    sceVu0SubVector(s->posWS, p1, p0);
+    s->dist = sceVu0InnerProduct(s->posWS, s->posWS);
+    *out = s->dist;
+    ccSys->spadAdrs = (upointer)s;
+}
+
+// FAKEMATCH
+static void DroppedDist2(float* p0, float* p1, float* out)
+{
+    struct S {
+        float dist;
+        float distm;
+        sceVu0FVECTOR posP0;
+        sceVu0FVECTOR posP1;
+        sceVu0FVECTOR posW0;
+        sceVu0FVECTOR posW1;
+        sceVu0FVECTOR posWS;
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    sceVu0SubVector(s->posWS, p1, p0);
+    s->dist = sceVu0InnerProduct(s->posWS, s->posWS);
+    *out = s->dist;
+    ccSys->spadAdrs = (upointer)s;
+}

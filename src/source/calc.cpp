@@ -583,3 +583,16 @@ float DEG2RAD(short d)
     result = 3.1415927f * t / 32768.0f;
     return result;
 }
+
+// FAKEMATCH
+static void DroppedCopy(float* p)
+{
+    struct S {
+        sceVu0FVECTOR fv;
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    sceVu0CopyVector(s->fv, p);
+    ccSys->spadAdrs = (upointer)s;
+}

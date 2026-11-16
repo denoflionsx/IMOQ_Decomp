@@ -4056,3 +4056,16 @@ void ccAnm::SetUV(int u, int v, ccMaterialChunk* check, int mask)
         }
     }
 }
+
+// FAKEMATCH
+static void DroppedBones(ccBoneData* bd)
+{
+    struct S {
+        ccBoneData sv[10];
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    s->sv[0] = *bd;
+    ccSys->spadAdrs = (upointer)s;
+}
