@@ -1535,15 +1535,23 @@ its own entry was spelled with the typedef: `float pos[4]` is `sceVu0FVECTOR pos
 `float (*p)[4]` is `sceVu0FVECTOR* p`, a matrix parameter `sceVu0FMATRIX m`, and
 `ccCalcTagPos` takes `sceVu0FVECTOR&`. The spellings change no code. A retail entry with a
 single user is a declarator (boss02's `sceVu0FVECTOR Vec[4]`, libhit's `float
-FloatZeroVector[4]`).
+FloatZeroVector[4]`). Function types follow the same rule: members and parameters that
+share one entry were declared with one typedef (`ccBossBlurFunc`, the bosseff callback
+families, `StaticInitializer`).
 
-The prefix also decides the order of a unit's unnamed type entries (array types and the
-like), which is all that separates 116 file-level units from retail's. The entries come
-out in a fixed cyclic order, and the starting point moves with the compiler's memory state
-before the unit: padding the prefix with dummy unnamed types rotates it, and 125 of them
-make `evWav1.cpp`'s whole file-level unit identical. No single amount fixes more than three
-of the 40 table units, though, so each unit's own headers move it as well, and only the
-original header text gives retail's order everywhere.
+A retail entry that nothing refers to belongs to a function the link dropped. Only a local
+whose address is used records its array type. A helper retail compiled as an ordinary
+function leaves its locals' types even when the compiler inlined every call and the link
+dropped the copy: `BOOK::GetBook05Item` and strdemo's `GetSceneStream` are plain functions
+for that reason.
+
+Type entries come out in the order of MWCC's type table (`0x500cd0`): 1,024 buckets keyed by
+the type object's address, `(address >> 2) & 0x3FF`, with new entries put first in their
+bucket. A unit's order therefore follows where each type sits in the compiler's heap modulo
+4 KB. Prefix types are built when the unit first uses them, and every declaration ahead of a
+type moves it (each debug entry alone takes 0x4D0 bytes). Identifier lengths and paths
+change nothing. The `@anonN` names of unnamed types follow the same order. Only the original
+headers' exact declarations reproduce retail's order.
 
 ## Retail evidence
 
