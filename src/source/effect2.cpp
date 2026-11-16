@@ -5009,6 +5009,28 @@ void ccIceElement::Draw()
     m_cmpIce->Draw();
 }
 
+class ccAutoRingElement : public ccDrawElement {
+public:
+    /* 0x190 */ ccRingElement* m_ring;
+    /* 0x194 */ float m_scaleSpd;
+
+    ~ccAutoRingElement();
+    void Draw();
+}; /* size 0x1A0 */
+
+// FAKEMATCH
+ccAutoRingElement::~ccAutoRingElement()
+{
+}
+
+// FAKEMATCH
+void ccAutoRingElement::Draw()
+{
+    if (m_ring) {
+        m_ring->Scale[0] += m_scaleSpd;
+    }
+}
+
 ccRingElement::~ccRingElement()
 {
     delete EffCmp;
@@ -5888,6 +5910,23 @@ ccEffectElement* ccFallElementGenerate(ccSkill* skillPtr, int atr, int level)
     }
 
     return eff;
+}
+
+class ccTornadeObjectCtrlElement : public ccEffectElement {
+public:
+    /* 0x190 */ ccEffectElement* m_element;
+    /* 0x194 */ signed short m_rotSpeed[4];
+    /* 0x19C */ float m_radius;
+
+    void Main();
+}; /* size 0x1A0 */
+
+// FAKEMATCH
+void ccTornadeObjectCtrlElement::Main()
+{
+    if (m_element) {
+        m_element->m_count += m_rotSpeed[0];
+    }
 }
 
 // Three offsets, 120 degrees apart
