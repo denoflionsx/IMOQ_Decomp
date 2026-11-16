@@ -16,101 +16,6 @@ inline int ScaleY(ccLayer* layer, float y)
     return Ftoi0(layer->view->layer_screen[1][1] * y) >> 4;
 }
 
-// Depth-sorted display list node; a binary tree on z
-
-// Horizontal wave distortion; one offset per line band
-
-// Full-screen framebuffer blend
-
-class ccBufferSamplingPacket0 {
-public:
-    /* 0x00 */ sceDmaTag nextTag;
-    /* 0x10 */ sceGifTag giftag;
-    /* 0x20 */ sceGsTexflush texflush;
-    /* 0x28 */ slong texflushaddr;
-    /* 0x30 */ sceGsTex0 tex0;
-    /* 0x38 */ slong tex0addr;
-    /* 0x40 */ sceGsTex1 tex1;
-    /* 0x48 */ slong tex1addr;
-    /* 0x50 */ sceGsClamp clamp1;
-    /* 0x58 */ slong clamp1addr;
-    /* 0x60 */ sceGsAlpha alpha1;
-    /* 0x68 */ slong alpha1addr;
-    /* 0x70 */ sceGsPabe pabe;
-    /* 0x78 */ slong pabeaddr;
-    /* 0x80 */ sceGsTexa texa;
-    /* 0x88 */ slong texaaddr;
-    /* 0x90 */ sceGsRgbaq rgbaq;
-    /* 0x98 */ slong rgbaqaddr;
-    /* 0xA0 */ sceGsFba fba1;
-    /* 0xA8 */ slong fba1addr;
-    /* 0xB0 */ sceGsZbuf zbuf;
-    /* 0xB8 */ ulong zbufaddr;
-    /* 0xC0 */ sceGsTest test;
-    /* 0xC8 */ slong testaddr;
-    /* 0xD0 */ ccBufferSamplingBox box[4];
-}; /* size 0x150 */
-
-class ccBufferSamplingPacket1 {
-public:
-    /* 0x00 */ sceDmaTag nextTag;
-    /* 0x10 */ sceGifTag giftag;
-    /* 0x20 */ sceGsPabe pabe;
-    /* 0x28 */ slong pabeaddr;
-    /* 0x30 */ sceGsFba fba1;
-    /* 0x38 */ slong fba1addr;
-    /* 0x40 */ sceGsTexa texa;
-    /* 0x48 */ slong texaaddr;
-    /* 0x50 */ sceGsTexflush texflush;
-    /* 0x58 */ slong texflushaddr;
-    /* 0x60 */ sceGsTex0 tex0;
-    /* 0x68 */ slong tex0addr;
-    /* 0x70 */ sceGsTex1 tex1;
-    /* 0x78 */ slong tex1addr;
-    /* 0x80 */ sceGsClamp clamp1;
-    /* 0x88 */ slong clamp1addr;
-    /* 0x90 */ sceGsTest test;
-    /* 0x98 */ slong testaddr;
-    /* 0xA0 */ sceGsRgbaq rgbaq;
-    /* 0xA8 */ slong rgbaqaddr;
-    /* 0xB0 */ sceGsXyoffset xyoffs;
-    /* 0xB8 */ slong xyoffsaddr;
-    /* 0xC0 */ sceGsScissor scissor;
-    /* 0xC8 */ slong scissoraddr;
-    /* 0xD0 */ sceGsZbuf zbuf;
-    /* 0xD8 */ ulong zbufaddr;
-    /* 0xE0 */ sceGsFrame frame1;
-    /* 0xE8 */ slong frame1addr;
-    /* 0xF0 */ ccBufferSamplingBox box[4];
-}; /* size 0x170 */
-
-class ccBufferSamplingPacket2 {
-public:
-    /* 0x00 */ sceDmaTag nextTag;
-    /* 0x10 */ sceGifTag giftag;
-    /* 0x20 */ sceGsFba fba1;
-    /* 0x28 */ slong fba1addr;
-    /* 0x30 */ sceGsTexflush texflush;
-    /* 0x38 */ slong texflushaddr;
-    /* 0x40 */ sceGsTex0 tex0;
-    /* 0x48 */ slong tex0addr;
-    /* 0x50 */ sceGsTex1 tex1;
-    /* 0x58 */ slong tex1addr;
-    /* 0x60 */ sceGsClamp clamp1;
-    /* 0x68 */ slong clamp1addr;
-    /* 0x70 */ sceGsAlpha alpha1;
-    /* 0x78 */ slong alpha1addr;
-    /* 0x80 */ sceGsTest test;
-    /* 0x88 */ slong testaddr;
-    /* 0x90 */ sceGsRgbaq rgbaq;
-    /* 0x98 */ slong rgbaqaddr;
-    /* 0xA0 */ sceGsZbuf zbuf;
-    /* 0xA8 */ ulong zbufaddr;
-    /* 0xB0 */ sceGsFrame frame1;
-    /* 0xB8 */ slong frame1addr;
-    /* 0xC0 */ ccBufferSamplingBox box[4];
-}; /* size 0x140 */
-
 class bsPacket0 {
 public:
     /* 0x000 */ ccDmaFuncTag df;
@@ -338,7 +243,7 @@ void ccRasterNoize::MakePacket()
         packet_line0 line[0];
     };
     struct packet_v0 {
-        ulong gtag0[2];
+        ccGifTag gtag0;
         packet_g0 g0;
     };
     struct packet_p0 {
@@ -427,7 +332,7 @@ void ccBufferReverce::MakePacket()
         ulong xyz1Adrs;
     };
     struct packet_v0 {
-        ulong gtag0[2];
+        ccGifTag gtag0;
         packet_g0 g0;
     };
     struct packet_d0 {

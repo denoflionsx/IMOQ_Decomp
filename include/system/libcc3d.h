@@ -2,6 +2,7 @@
 #ifndef LIBCC3D_H
 #define LIBCC3D_H
 
+#include "libdma.h"
 #include "libgraph.h"
 #include "libvu0.h"
 #include "system/libhit.h"
@@ -1162,5 +1163,113 @@ inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
         o->model->ChangeTex(t, c);
     }
 }
+
+#ifdef LIBCC3D_IMPL
+class ccModel_ModelD0 {
+public:
+    /* 0x00 */ _sceDmaTag callTag;
+    /* 0x10 */ unsigned int vif0[8];
+}; /* size 0x30 */
+
+class ccModel_ModelD1 {
+public:
+    /* 0x00 */ _sceDmaTag nextTag;
+}; /* size 0x10 */
+
+class ccModel_ModelPacket {
+public:
+    /* 0x00 */ ccModel_ModelD0 d0;
+    /* 0x30 */ ccModel_ModelD1 d1;
+}; /* size 0x40 */
+
+class ccModel_MaterialPacket {
+public:
+    /* 0x00 */ _sceDmaTag nextTag;
+    /* 0x10 */ ulong gtag0[2];
+    /* 0x20 */ ulong gtagData[8][2];
+    /* 0xA0 */ unsigned int vtag0[12];
+}; /* size 0xd0 */
+
+class ccModel_MatrixD0 {
+public:
+    /* 0x000 */ _sceDmaTag nextTag;
+    /* 0x010 */ ulong gtag0[2];
+    /* 0x020 */ ulong gtagData[1][2];
+    /* 0x030 */ unsigned int vtag0[4];
+    /* 0x040 */ sceVu0FMATRIX localScreen;
+    /* 0x080 */ sceVu0FMATRIX lightColor;
+    /* 0x0C0 */ sceVu0FMATRIX localLight;
+    /* 0x100 */ sceVu0FVECTOR clipMin;
+    /* 0x110 */ sceVu0FVECTOR clipMax;
+    /* 0x120 */ float fogMin;
+    /* 0x124 */ float fogMax;
+    /* 0x128 */ float fogB;
+    /* 0x12C */ float fogA;
+    /* 0x130 */ sceVu0FVECTOR scissorMin;
+    /* 0x140 */ sceVu0FVECTOR scissorMax;
+    /* 0x150 */ unsigned int vtag1[4];
+}; /* size 0x160 */
+
+class ccModel_MatrixD1 {
+public:
+    /* 0x00 */ _sceDmaTag nextTag;
+}; /* size 0x10 */
+
+class ccModel_MatrixPacket {
+public:
+    /* 0x000 */ ccModel_MatrixD0 d0;
+    /* 0x160 */ ccModel_MatrixD1 d1;
+}; /* size 0x170 */
+
+class ccEffPac0 {
+public:
+    /* 0x000 */ _sceDmaTag nextTag1;
+    /* 0x010 */ _sceDmaTag nextTag2;
+    /* 0x020 */ unsigned int vif0[4];
+    /* 0x030 */ sceVu0FMATRIX matrix;
+    /* 0x070 */ float scaleX;
+    /* 0x074 */ float scaleY;
+    /* 0x078 */ float rotsin;
+    /* 0x07C */ float rotcos;
+    /* 0x080 */ sceVu0FVECTOR fogInfo;
+    /* 0x090 */ sceGifTag gtag0;
+    /* 0x0A0 */ sceGsAlpha alpha;
+    /* 0x0A8 */ ulong alphaAdrs;
+    /* 0x0B0 */ sceGsTest test;
+    /* 0x0B8 */ ulong testAdrs;
+    /* 0x0C0 */ sceGsTexflush texflush;
+    /* 0x0C8 */ ulong texflushAdrs;
+    /* 0x0D0 */ sceGsTex0 tex0;
+    /* 0x0D8 */ ulong tex0Adrs;
+    /* 0x0E0 */ sceGsTex1 tex1;
+    /* 0x0E8 */ ulong tex1Adrs;
+    /* 0x0F0 */ sceGsMiptbp1 miptbp1;
+    /* 0x0F8 */ ulong miptbp1Adrs;
+    /* 0x100 */ sceGsClamp clamp;
+    /* 0x108 */ ulong clampAdrs;
+    /* 0x110 */ sceGsRgbaq rgbaq;
+    /* 0x118 */ ulong rgbaqAdrs;
+    /* 0x120 */ sceGsFogcol fogcol;
+    /* 0x128 */ ulong fogcolAdrs;
+    /* 0x130 */ sceGsZbuf zbuf;
+    /* 0x138 */ ulong zbufAdrs;
+    /* 0x140 */ sceGifTag gtag1;
+    /* 0x150 */ unsigned int vif1[8];
+    /* 0x170 */ unsigned int uv0;
+    /* 0x174 */ unsigned int uv1;
+    /* 0x178 */ unsigned int uv2;
+    /* 0x17C */ unsigned int uv3;
+    /* 0x180 */ unsigned int vif2[2];
+    /* 0x188 */ float x0;
+    /* 0x18C */ float y0;
+    /* 0x190 */ float x1;
+    /* 0x194 */ float y1;
+    /* 0x198 */ float x2;
+    /* 0x19C */ float y2;
+    /* 0x1A0 */ float x3;
+    /* 0x1A4 */ float y3;
+    /* 0x1A8 */ unsigned int vif3[2];
+}; /* size 0x1B0 */
+#endif
 
 #endif
