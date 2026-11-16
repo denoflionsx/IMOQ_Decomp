@@ -568,7 +568,12 @@ static inline int GateRecord(ccSaveData* s, int server, int n)
     return s->gateRecord[server][n];
 }
 
-// Which set of lines the character uses
+static inline int GetGold(ccChar* c)
+{
+    return c->base->gold;
+}
+
+// Capped to the seven digits the gold display shows
 static inline void SetGold(ccChar* c, int gold)
 {
     if (gold > 9999999) {
@@ -7546,6 +7551,7 @@ void ccMenuCtrl::TargetMenu()
     case 1:
         str[0] = 0;
         tt = 0;
+        tr = 0.0f;
         spm = 0;
         ipm = 0;
         sid = -1;
@@ -7565,7 +7571,7 @@ void ccMenuCtrl::TargetMenu()
             if (il->category == 13 && il->id == 0) {
                 sceVu0FVECTOR pos;
 
-                for (cmnd = cmndSortRoot; cmnd; cmnd = cmnd->cmndSort) {
+                for (cmnd = cmndSortRoot; cmnd; cmnd = cmnd->GetCmndSort()) {
                     if (cnum >= 8) {
                         break;
                     }
@@ -7642,7 +7648,8 @@ void ccMenuCtrl::TargetMenu()
 
                 if (cmnd->cmndDist <= tr + WidthOf(cmnd->base) && (tt & cmnd->base->type) && !(cmnd->base->type & 3) && cmnd->condition.dead == 0) {
                     sceVu0CopyVector(pos, cmnd->pos);
-                    if (ccCheckCameraDeg(pos, 0x1400)) {
+                    i = ccCheckCameraDeg(pos, 0x1400);
+                    if (i) {
                         if ((sid == 2 || sid == 3 || sid == 4 || sid == 5)) {
                             if (cmnd->base->type & 0x60) {
                                 ccEnemyParam* ep = (ccEnemyParam*)cmnd->personality;
@@ -7709,12 +7716,7 @@ void ccMenuCtrl::TargetMenu()
                 float pos0[4];
                 int i;
 
-                if (spm->type & 0x2000) {
-                    cmndt = plw.pw;
-                }
-                else {
-                    cmndt = cmndTarget;
-                }
+                cmndt = (spm->type & 0x2000) ? plw.pw : cmndTarget;
 
                 sceVu0CopyVector(pos0, cmndt->posP);
                 if (cmndTarget->base->type & 6) {
@@ -9584,21 +9586,18 @@ void ccMenuCtrl::EquipmentMenu()
     int elv;
     int ln;
     ccSpcChar* spc;
+    ccSpcParam* b;
+    int id;
+    ccEquipmentParam* eqp;
     int cf;
-    char* strw;
-    ccCondition con;
-    ccCharParamElement real;
-    short sklist[20][2];
-    int sid;
-    char* str;
-    ccMsgData m;
 
     ml = &menuList[menu];
     il = saveData->GetItemList(equipSpcNum);
     elv = 0;
     ln = ccSpcManager.CheckSpc(equipSpcNum);
     spc = ccSpcManager.GetCharPtr(ln);
-    switch (saveData->GetSpcParam(equipSpcNum)->job) {
+    b = saveData->GetSpcParam(equipSpcNum);
+    switch (b->job) {
     case 0:
         caw = 0;
         elv = 2;
@@ -9632,12 +9631,13 @@ void ccMenuCtrl::EquipmentMenu()
         ca = ml->page + 5;
     }
 
-    sid = saveData->GetEquipmentNum(equipSpcNum, ca);
+    id = saveData->GetEquipmentNum(equipSpcNum, ca);
     ml->my = 0;
     for (i = 0; i < 40; i++) {
         eid[i] = -1;
-        if (il->category == ca) {
-            if (il->id != sid && ccGetEquipParam(ca, il->id)->level <= elv) {
+        if (il->category == ca && il->id != id) {
+            eqp = ccGetEquipParam(ca, il->id);
+            if (eqp->level <= elv) {
                 eid[ml->my] = il->id;
                 ml->my++;
             }
@@ -9697,18 +9697,21 @@ void ccMenuCtrl::EquipmentMenu()
         }
 
         if (i != ml->page) {
+            ccEquipmentParam* eqp;
+
             ml->select = -1;
             ml->index = 0;
             ml->sx = 0;
             ml->sy = 0;
             ml->dy = 0;
-            sid = saveData->GetEquipmentNum(equipSpcNum, ca);
+            id = saveData->GetEquipmentNum(equipSpcNum, ca);
             ml->my = 0;
             il = saveData->GetItemList(equipSpcNum);
             for (i = 0; i < 40; i++) {
                 eid[i] = -1;
-                if (il->category == ca) {
-                    if (il->id != sid && ccGetEquipParam(ca, il->id)->level <= elv) {
+                if (il->category == ca && il->id != id) {
+                    eqp = ccGetEquipParam(ca, il->id);
+                    if (eqp->level <= elv) {
                         eid[ml->my] = il->id;
                         ml->my++;
                     }
@@ -9925,12 +9928,12 @@ void ccMenuCtrl::EquipmentMenu()
         else if (ccSys->pad[0].push & saveData->assignPADok) {
             if (ml->index == 1 && eid[ml->select] >= 0) {
                 ccSeOn(18);
-                if (saveData->GetItemNum(equipSpcNum, ca, sid) >= 99) {
+                if (saveData->GetItemNum(equipSpcNum, ca, id) >= 99) {
                     menuStatus = 3;
                     waitCount = 1;
                     proccess = 10;
                 }
-                else if (saveData->GetItemSlot(equipSpcNum) < 0 && saveData->GetItemNum(equipSpcNum, ca, sid) <= 0
+                else if (saveData->GetItemSlot(equipSpcNum) < 0 && saveData->GetItemNum(equipSpcNum, ca, id) <= 0
                          && saveData->GetItemNum(equipSpcNum, ca, eid[ml->select]) >= 2) {
                     menuStatus = 3;
                     waitCount = 0;
@@ -9938,7 +9941,7 @@ void ccMenuCtrl::EquipmentMenu()
                 }
                 else {
                     saveData->DelItem(equipSpcNum, ca, eid[ml->select], 1);
-                    saveData->AddItem(equipSpcNum, ca, sid, 1);
+                    saveData->AddItem(equipSpcNum, ca, id, 1);
                     saveData->ChangeEquipment(equipSpcNum, ca, eid[ml->select]);
                     spc->CalcReal(1);
                     tscb = ccStartThread(ccThEquipMenu, 0x22, 0x800);
@@ -9949,7 +9952,7 @@ void ccMenuCtrl::EquipmentMenu()
                     ml->index = 0;
                     ml->select = -1;
                     ml->dy = 0;
-                    sid = saveData->GetEquipmentNum(equipSpcNum, ca);
+                    id = saveData->GetEquipmentNum(equipSpcNum, ca);
                     cf++;
                     proccess++;
                 }
@@ -9957,7 +9960,7 @@ void ccMenuCtrl::EquipmentMenu()
         }
         else if (ccSys->pad[0].push & 0x10) {
             if (ml->index == 0) {
-                itemNum = (ca << 16) | sid;
+                itemNum = (ca << 16) | id;
                 goto info;
             }
 
@@ -9982,6 +9985,8 @@ void ccMenuCtrl::EquipmentMenu()
         }
     case 10:
         if (menuStatus == 0) {
+            char* strw;
+
             exceptionDisp = 0;
             strw = equipMenuWarn[waitCount];
             OpenInfo3(ccKanjiStrSeparate(strw, 0), ccKanjiStrSeparate(strw, 1), ccKanjiStrSeparate(strw, 2), -1, -1);
@@ -9999,15 +10004,28 @@ void ccMenuCtrl::EquipmentMenu()
     }
 
     if (cf) {
-        sid = ml->select < 0 ? sid : eid[ml->select];
+        ccCondition con;
+        ccCharParamElement real;
+        short sklist[20][2];
+        int sid;
+        char* str;
+
+        if (ml->select < 0) {
+            sid = id;
+        }
+        else {
+            sid = eid[ml->select];
+        }
         ccEquipChangeMenuSub(equipSpcNum, &con, &real, (short*)sklist, ca, sid);
         str = statusMenuHelp[ml->sx][ml->sy];
         if (ml->sx > 0 && ml->sy < 11) {
             if (ml->sy < 8) {
-                int id = sklist[ml->sy + (ml->sx - 1) * 8][0];
+                ccSkillParam* spm;
 
+                id = sklist[ml->sy + (ml->sx - 1) * 8][0];
                 if (id >= 0) {
-                    str = ccGetSkillParam(id)->str;
+                    spm = ccGetSkillParam(id);
+                    str = spm->str;
                 }
             }
             else if (ml->sy < 11) {
@@ -10057,6 +10075,8 @@ void ccMenuCtrl::EquipmentMenu()
         else if (ml->index < 2) {
             str = statusMenuHelp[4][ml->index];
         }
+
+        ccMsgData m;
 
         m.emode = 0x100;
         m.str[0] = 0;
@@ -18368,12 +18388,6 @@ void ccMenuCtrl::BuyMenu()
     ccMenuList* mlPrev;
     ccMsgData m;
     int* il;
-    int i;
-    int mn;
-    char str[65];
-    char strN[33];
-    int gold;
-    char* strw;
 
     ml = &menuList[menu];
     mlPrev = &menuList[ml->prev];
@@ -18424,6 +18438,8 @@ void ccMenuCtrl::BuyMenu()
 
         proccess++;
     case 1:
+        int i;
+
         SelectScr(0, 0, 0);
         il = &il[ml->select];
         if (ccSys->pad[0].push & 0x10) {
@@ -18461,11 +18477,13 @@ void ccMenuCtrl::BuyMenu()
 
         m.emode = 0x100;
         if (*il >= 0) {
-            strw = ccGetItemComment(*il >> 16, *il & 0xFFFF);
+            char* str;
+
+            str = ccGetItemComment(*il >> 16, *il & 0xFFFF);
             m.str[0] = ccGetItemName(*il >> 16, *il & 0xFFFF);
-            m.str[1] = ccKanjiStrSeparate(strw, 0);
-            m.str[2] = ccKanjiStrSeparate(strw, 1);
-            m.str[3] = ccKanjiStrSeparate(strw, 2);
+            m.str[1] = ccKanjiStrSeparate(str, 0);
+            m.str[2] = ccKanjiStrSeparate(str, 1);
+            m.str[3] = ccKanjiStrSeparate(str, 2);
         }
         else {
             m.str[0] = 0;
@@ -18477,6 +18495,11 @@ void ccMenuCtrl::BuyMenu()
         ccMsg->DispMsg(&m, 0);
         break;
     case 2:
+        int mn;
+        char str[65];
+        char strN[33];
+        int gold;
+
         il = &il[ml->select];
         mn = 99 - saveData->GetItemNum(0, *il >> 16, *il & 0xFFFF);
         if (mn > 0) {
@@ -18539,7 +18562,7 @@ void ccMenuCtrl::BuyMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             menuStatus = 3;
-            gold = plw.pw->base->gold;
+            gold = GetGold(plw.pw);
             if (gold < waitCount * ccGetItemPrice(*il >> 16, *il & 0xFFFF)) {
                 temp[0] = 2;
                 proccess = 10;
@@ -18642,6 +18665,8 @@ void ccMenuCtrl::BuyMenu()
                 ccMsg->OpenInfo(ccKanjiStrSeparate(buyMenuHelp[temp[0]], 0), 0, 0, 0, -1, -1);
             }
             else {
+                char* strw;
+
                 strw = buyMenuHelp[temp[0]];
                 OpenInfo3(ccKanjiStrSeparate(strw, 0), ccKanjiStrSeparate(strw, 1), ccKanjiStrSeparate(strw, 2), -1, -1);
             }
