@@ -1689,6 +1689,17 @@ that retail keeps in a register, means our helper returns the value: retail wrot
 by reference (`IconX(px, x)` in the town `DrawMap`s, which also gives `px` the extra cost
 that breaks its spill tie with `py`) or in a separate step (`lip++; llp = (ulong*)lip;` in
 `ccEnemyL::animColor`, where `llp = (ulong*)(lip + 1)` lets the optimizer substitute `lip`).
+A sibling class's accessor is often the missing one (`kyviaCore::GetGomoraTbl()` after
+`ccBoss08_c::GetEyeTbl()`), as is a helper the file already has (`StartTableGenerator` in
+`effOpenTrapBox`). A parameter type that needs a conversion gives its argument a temporary,
+so the caller's copy merges: `ccAISystem::SearchQueued(unsigned int)`, typed like its sibling
+`SearchHistoryMessage`, gives `CheckSolution`'s `nm`/`nm2` their records.
+
+Retail records no locals or parameters of an inline, so a block of locals only ours records
+was usually an inline's body. Its arguments evaluate right to left; when retail evaluates in
+statement order, the values were computed inside the inline, whose locals may need reverse
+declaration to take retail's registers (`ccPGuso::JudgeGrowth`, `SoilBurst`). A `?:` into a
+local merges it (`tmp = x < 0 ? (short)-x : x`); an if/else keeps its record.
 
 Locals that inline assembly reads are recorded in `r2` when they are operands of a
 GCC-style `__asm__` statement; an MWCC `asm {}` block that names them gives them registers,
