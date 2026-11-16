@@ -24,13 +24,6 @@ extern const ulong alphaBlendTbl[];
 
 #pragma optimization_level 4
 
-class ccModelHitChunk : public ccChunkBasis {
-public:
-    /* 0x08 */ ccModelHitChunk* next;
-    /* 0x0C */ int unk0C;
-    /* 0x10 */ HIT_MODEL* data;
-};
-
 // Null while unresolved
 static inline ccChunkBasis* GetChunk(ccChunkIndex* index)
 {
@@ -1888,7 +1881,7 @@ void ccModel::Init(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneO
 
     if (chunk->hitIndex) {
         hit = new ccModelHit;
-        hit->data = ((ccModelHitChunk*)chunk->hitIndex->chunk)->data;
+        hit->data = ((ccHitChunk*)chunk->hitIndex->chunk)->hitModel;
     }
     else {
         hit = 0;
