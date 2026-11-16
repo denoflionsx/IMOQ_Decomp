@@ -395,6 +395,38 @@ static inline void ClearItem(ccItemList* item)
     item->num = -1;
 }
 
+static void SetEnemyInfo(ENEMYINFO* enemyinfo)
+{
+    int i;
+    ENEMYINFO* info;
+
+    info = enemyinfo;
+    for (i = 0; i < 303; i++) {
+        strcpy(info->name, enemyTbl[i].param.base.name);
+        info->killCnt = saveData->enemyKillCount[i];
+        if (!info->killCnt) {
+            strcpy(info->name, hiddenName);
+        }
+
+        info++;
+    }
+}
+
+static int IsSpcOnline(int id)
+{
+    return ccSpcManager.CheckSpc(id);
+}
+
+static int IsNpcOnline(int id)
+{
+    return IsNpcEntered(g_entCtrl, id);
+}
+
+static ccItemList* GetTpcTradeList(int i)
+{
+    return tpcTradeList[i][0];
+}
+
 // 17 party characters, 36 NPCs, 14 traders
 static void SetCharInfo(CHARINFO* charinfo)
 {
@@ -418,7 +450,7 @@ static void SetCharInfo(CHARINFO* charinfo)
             charinfo->tradeNum = 9999;
         }
 
-        charinfo->isOnline = ccSpcManager.CheckSpc(i);
+        charinfo->isOnline = IsSpcOnline(i);
         charinfo->isFriend = saveData->partyMemberFlag & (1 << i);
         if (charinfo->isFriend == 0 || charinfo->isFriend == -1) {
             charinfo->tradeNum = 0;
@@ -448,7 +480,7 @@ static void SetCharInfo(CHARINFO* charinfo)
         npc = ccGetNpcParam(i + 30);
         strcpy(charinfo->name, npc->base.name);
         charinfo->tradeNum = saveData->CheckTradeCount(8, i + 30);
-        charinfo->isOnline = IsNpcEntered(g_entCtrl, i + 30);
+        charinfo->isOnline = IsNpcOnline(i + 30);
         charinfo->isFriend = charinfo->tradeNum;
         if (charinfo->isFriend == 0) {
             charinfo->isFriend = 1;
@@ -485,9 +517,9 @@ static void SetCharInfo(CHARINFO* charinfo)
         npc = ccGetNpcParam(i + 66);
         strcpy(charinfo->name, npc->base.name);
         charinfo->tradeNum = saveData->CheckTradeCount(8, i + 66);
-        charinfo->isOnline = IsNpcEntered(g_entCtrl, i + 66);
+        charinfo->isOnline = IsNpcOnline(i + 66);
         charinfo->isFriend = charinfo->tradeNum;
-        list = tpcTradeList[i][0];
+        list = GetTpcTradeList(i);
         if (charinfo->isFriend == 0) {
             charinfo->isFriend = 1;
         }
@@ -618,6 +650,41 @@ void SetTimeStr(char* s, int hour, int min, int sec)
 }
 
 // Clamps val to the volume's limit; sets countOver
+static void RewardFlash(BOOK* b)
+{
+    ccScFade* fd;
+    int j;
+    int i;
+
+    fd = ccMenu->menuFade;
+    ccSeOn(0x5E);
+    for (j = 0; j < 2; j++) {
+        fd->EntryFlash(5, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 448.0f);
+        for (i = 0; i < 5; i++) {
+            b->Draw();
+            ccBreathThread(1);
+        }
+    }
+}
+
+static void OpenMsg(char* m0, char* m1, char* m2)
+{
+    ccMsg->OpenInfo(m0, m1, m2, 0, -1, -1);
+}
+
+static void WaitMsg(BOOK* b)
+{
+    ccMsg->SetDispPos(39.0f, 430.0f);
+    b->msgDispFlag = 1;
+    while (!ccMsg->Check(0)) {
+        b->Draw();
+        ccBreathThread(1);
+    }
+
+    ccMsg->Close();
+    b->msgDispFlag = 0;
+}
+
 int BOOK::CheckBookLimit(int idx, int val)
 {
     int vol;
@@ -683,23 +750,6 @@ int BOOK::CheckBookLimit(int idx, int val)
     }
 
     return val;
-}
-
-static inline void SetEnemyInfo(ENEMYINFO* enemyinfo)
-{
-    int i;
-    ENEMYINFO* info;
-
-    info = enemyinfo;
-    for (i = 0; i < 303; i++) {
-        strcpy(info->name, enemyTbl[i].param.base.name);
-        info->killCnt = saveData->enemyKillCount[i];
-        if (!info->killCnt) {
-            strcpy(info->name, hiddenName);
-        }
-
-        info++;
-    }
 }
 
 BOOK::BOOK(int t)
@@ -782,6 +832,12 @@ int BookOfs[24] = {
     80, 18, 7,
     80, 12, 4,
 };
+
+// FAKEMATCH
+static int DroppedCount()
+{
+    return ccSys->count;
+}
 
 void BOOK::Draw()
 {
@@ -949,41 +1005,6 @@ void BOOK::PadControl()
     if (!isSubWinOpen && !cancelFlag && !wait && (ccSys->pad[0].push & saveData->assignPADcancel)) {
         exit = 1;
     }
-}
-
-static inline void RewardFlash(BOOK* b)
-{
-    ccScFade* fd;
-    int j;
-    int i;
-
-    fd = ccMenu->menuFade;
-    ccSeOn(0x5E);
-    for (j = 0; j < 2; j++) {
-        fd->EntryFlash(5, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 448.0f);
-        for (i = 0; i < 5; i++) {
-            b->Draw();
-            ccBreathThread(1);
-        }
-    }
-}
-
-static inline void OpenMsg(char* m0, char* m1, char* m2)
-{
-    ccMsg->OpenInfo(m0, m1, m2, 0, -1, -1);
-}
-
-static inline void WaitMsg(BOOK* b)
-{
-    ccMsg->SetDispPos(39.0f, 430.0f);
-    b->msgDispFlag = 1;
-    while (!ccMsg->Check(0)) {
-        b->Draw();
-        ccBreathThread(1);
-    }
-
-    ccMsg->Close();
-    b->msgDispFlag = 0;
 }
 
 // Unlocks the next desktop reward and announces it
