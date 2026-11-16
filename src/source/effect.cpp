@@ -1625,8 +1625,8 @@ void ccEffect::Main()
     }
     case 130: {
         float SZ_S = 1.0f;
-        float SZ_E = 2.3f;
-        float SZ_M = 10.0f;
+        float SZ_E = 10.0f;
+        float SZ_M = 2.3f;
         float SXY_S = 0.2f;
         float SXY_M = 1.2f;
         float SXY_E = 4.0f;
@@ -1636,10 +1636,10 @@ void ccEffect::Main()
         int sxyOutTime = 10;
 
         if (cnt < lifeTime - sxyOutTime) {
-            scale[2] = SZ_S + cnt * ((SZ_E - SZ_S) / (lifeTime - sxyOutTime));
+            scale[2] = SZ_S + cnt * ((SZ_M - SZ_S) / (lifeTime - sxyOutTime));
         }
         else {
-            scale[2] = SZ_E - ((SZ_E / sxyOutTime) * (sxyOutTime - (lifeTime - cnt)));
+            scale[2] = SZ_M - ((SZ_M / sxyOutTime) * (sxyOutTime - (lifeTime - cnt)));
         }
 
         if (cnt < sxyInTime) {
