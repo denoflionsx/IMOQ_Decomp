@@ -813,11 +813,9 @@ void ccRequestLoadStreamGateHack(int code, int nowArea, int afterArea)
     strPtr = 0;
 }
 
-static inline STREAMDATA* GetAfterArea(int area)
+static inline STREAMDATA* GetAfterArea(int area, ccGateHackOut*& outTbl, int& offset)
 {
     STREAMDATA* tbl;
-    ccGateHackOut* outTbl;
-    int offset;
 
     if (!saveData->voice) {
         tbl = str7000TblAfter;
@@ -852,6 +850,8 @@ void ccStreamLoadPlay::RequestStrPlayGH(int nowArea, int afterArea)
     STREAMDATA* nowtown;
     STREAMDATA* afterEventArea;
     STREAMDATA* data;
+    int offset;
+    ccGateHackOut* outTbl;
     ccTscb* tsm01;
     ccLayer* saveLayer;
     ccDrawEnv* saveDrawEnv;
@@ -893,7 +893,7 @@ void ccStreamLoadPlay::RequestStrPlayGH(int nowArea, int afterArea)
     ccsPreRead[1] = *nowtown;
     strPtr->gateHackTown = 1;
     AddStream(nowtown + 1);
-    afterEventArea = GetAfterArea(afterArea);
+    afterEventArea = GetAfterArea(afterArea, outTbl, offset);
     ccsPreRead[2] = *afterEventArea;
     ccsPreRead[3].name = 0;
     tsm01 = ccCheckThreadMoving(GetThreadId());
