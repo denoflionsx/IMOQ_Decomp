@@ -3736,7 +3736,7 @@ _sceDmaTag* ccSetMaterialPacket(ccDrawModelParam* param)
         pk->gtag0[1] = 0xE;
         pk->gtagData[0][0] = 0;
         pk->gtagData[0][1] = 0x3F;
-        texChunk = param->material->tex.texChunk;
+        texChunk = param->material->tex.GetTexChunk();
         if (param->type & 0x400) {
             texChunk = 0;
         }
@@ -3897,6 +3897,11 @@ static inline void LoadUseMaterials(ccModel* model, ccLayer* layer, _sceDmaTag* 
     }
 }
 
+static inline int CheckBBox(ccBbox* bbox, ccDrawModelParam* param)
+{
+    return _ccCheckBoundingBoxEx((float(*)[4])bbox, param->view, param->local_screen, (spointer)mc0_CheckBoundingBox >> 3);
+}
+
 void ccModel::Draw(ccDrawModelParam* param)
 {
     int bf;
@@ -3917,7 +3922,7 @@ void ccModel::Draw(ccDrawModelParam* param)
         sceVu0MulMatrix(param->local_screen, param->view->world_screen, *param->local_world);
         bf = 2;
         if (bbox) {
-            bf = _ccCheckBoundingBoxEx((float(*)[4])bbox, param->view, param->local_screen, (spointer)mc0_CheckBoundingBox >> 3);
+            bf = CheckBBox(bbox, param);
             if (!bf) {
                 return;
             }

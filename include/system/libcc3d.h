@@ -791,6 +791,11 @@ public:
     /* 0x4 */ ccClutChunk* clutChunk;
     /* 0x8 */ unsigned int dupFlag;
 
+    ccTexChunk* GetTexChunk()
+    {
+        return texChunk;
+    }
+
     // Sets texture and its CLUT
     void Set(ccTexChunk* t);
     // Keeps the old CLUT if the texture has none
