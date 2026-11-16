@@ -930,52 +930,78 @@ inline void SetCmndLink(ccChar* c, ccChar* link)
     c->cmndLink = link;
 }
 
-inline ccChar* NextCmnd(ccChar* c)
-{
-    ccChar* next;
-
-    next = c->cmndLink;
-    return next;
-}
-
-inline void ccUnlinkCmnd(ccChar*& root, ccChar*& last, ccChar* cmnd)
-{
-    ccChar* cmndt;
-
-    cmndt = root;
-    if (cmndt == cmnd) {
-        if (!(root = cmnd->cmndLink)) {
-            root = 0;
-            last = 0;
-        }
-    }
-    else {
-        for (; cmndt; cmndt = cmndt->cmndLink) {
-            if (cmndt->cmndLink == cmnd) {
-                SetCmndLink(cmndt, cmnd->cmndLink);
-                if (!NextCmnd(cmndt)) {
-                    last = cmndt;
-                }
-                break;
-            }
-        }
-    }
-}
-
 void ccDeleteCmnd(ccChar* cmnd)
 {
+    ccChar* cmndt;
     int ct;
 
     if (ccCheckTarget(cmnd)) {
         ct = cmnd->GetType();
         if (ct & 7) {
-            ccUnlinkCmnd(cmndPcRoot, cmndPcLast, cmnd);
+            if ((cmndt = cmndPcRoot) == cmnd) {
+                if (!(cmndPcRoot = cmnd->cmndLink)) {
+                    cmndPcRoot = 0;
+                    cmndPcLast = 0;
+                }
+            }
+            else {
+                while (cmndt) {
+                    if (cmndt->cmndLink == cmnd) {
+                        SetCmndLink(cmndt, cmnd->cmndLink);
+                        if (!cmndt->GetCmndLink()) {
+                            cmndPcLast = cmndt;
+                        }
+
+                        break;
+                    }
+
+                    cmndt = cmndt->cmndLink;
+                }
+            }
         }
         else if (ct & 0xE0) {
-            ccUnlinkCmnd(cmndEneRoot, cmndEneLast, cmnd);
+            if ((cmndt = cmndEneRoot) == cmnd) {
+                if (!(cmndEneRoot = cmnd->cmndLink)) {
+                    cmndEneRoot = 0;
+                    cmndEneLast = 0;
+                }
+            }
+            else {
+                while (cmndt) {
+                    if (cmndt->cmndLink == cmnd) {
+                        SetCmndLink(cmndt, cmnd->cmndLink);
+                        if (!cmndt->GetCmndLink()) {
+                            cmndEneLast = cmndt;
+                        }
+
+                        break;
+                    }
+
+                    cmndt = cmndt->cmndLink;
+                }
+            }
         }
         else {
-            ccUnlinkCmnd(cmndObjRoot, cmndObjLast, cmnd);
+            if ((cmndt = cmndObjRoot) == cmnd) {
+                if (!(cmndObjRoot = cmnd->cmndLink)) {
+                    cmndObjRoot = 0;
+                    cmndObjLast = 0;
+                }
+            }
+            else {
+                while (cmndt) {
+                    if (cmndt->cmndLink == cmnd) {
+                        SetCmndLink(cmndt, cmnd->cmndLink);
+                        if (!cmndt->GetCmndLink()) {
+                            cmndObjLast = cmndt;
+                        }
+
+                        break;
+                    }
+
+                    cmndt = cmndt->cmndLink;
+                }
+            }
         }
 
         if (cmnd == cmndTarget) {
