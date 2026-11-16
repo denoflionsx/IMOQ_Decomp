@@ -36,12 +36,12 @@ template <class OutputIterator, class Size, class T> inline OutputIterator fill_
 
 template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* position, unsigned int n, const T& x)
 {
-    unsigned int newcap;
-    unsigned int newsize;
-    T* olddata;
-    unsigned int pos;
-    const T* xp;
     unsigned int t1;
+    const T* xp;
+    unsigned int pos;
+    T* olddata;
+    unsigned int newsize;
+    unsigned int newcap;
 
     if (n == 0) {
         return;
