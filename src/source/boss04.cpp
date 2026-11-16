@@ -658,6 +658,12 @@ inline void PredictionCamPos(float* cp, float* p, float d)
     ccTransPosP2W(cp, cp);
 }
 
+// FAKEMATCH
+static unsigned char DroppedBossEffValid(ccIBossEff* eff)
+{
+    return IsBossEffValid(eff);
+}
+
 void ccBoss04::OnThinkPrediction()
 {
     int cnt;

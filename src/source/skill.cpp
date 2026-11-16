@@ -3237,3 +3237,10 @@ int ccCheckTargetConditionBySkill(ccChar* tp, int sid)
 
     return 0;
 }
+
+// FAKEMATCH
+static void DroppedTypes(ccBattleEffect* be, ccEquipmentParam* ep)
+{
+    be->drainHP = 0;
+    ep->name = 0;
+}

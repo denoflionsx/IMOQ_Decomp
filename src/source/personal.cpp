@@ -8853,3 +8853,9 @@ char* getAttributeStr(int atype, int sw)
 
     return result;
 }
+
+// FAKEMATCH
+static int DroppedEnemyHP(ccEnemy* e)
+{
+    return e->HP;
+}

@@ -47,6 +47,12 @@ void ccStreamReader::SetDataAdrs(void* dataAdrs)
     OpenData(dataAdrs);
 }
 
+// FAKEMATCH
+static int DroppedSysCount()
+{
+    return ccSys->count;
+}
+
 void (*funcDefaultNoteProcess)(ccAnmNote*);
 
 void ccStream::Init(ccStreamReader* _reader)
@@ -2040,6 +2046,27 @@ void ccStream::ResetScene()
     }
 }
 
+static void ccStream_DebugPlaySceneThread(ccTscb* tscb)
+{
+    ccStream* ccsc;
+
+    ccsc = (ccStream*)tscb->param[1];
+    tscb->name = ccsc->ccsName;
+    ccsc->PlaySceneMain(tscb, 0, 2);
+    ccDeleteThread(tscb);
+    for (;;) {
+        tscb->Breath(1);
+    }
+}
+
+// FAKEMATCH
+static ccTscb* DroppedDebugPlayScene(ccStream* ccsc, unsigned int pri)
+{
+    ccsc->sceneTscb = ccStartThread(ccStream_DebugPlaySceneThread, pri, 0x800);
+    ccsc->sceneTscb->param[1] = (spointer)ccsc;
+    return ccsc->sceneTscb;
+}
+
 void ccStream::PrtDebugStatus(int lx, int ly)
 {
     font->SetColor(7);
@@ -2057,4 +2084,23 @@ void ccStream::PrtDebugStatus(int lx, int ly)
     font->MakeNum(0, 4, frameNow);
     font->MakePacketStr(")", 0);
     font->MakePacketStr(ccsName, 0);
+}
+
+// FAKEMATCH
+static void DroppedTypes(ccUngzip* uz, ccSubstSearchResult* result)
+{
+    struct S {
+        sceVu0FVECTOR v0;
+        sceVu0FVECTOR v1;
+        sceVu0FMATRIX m0;
+        sceVu0FMATRIX m1;
+    };
+    S s;
+    char buf[256];
+
+    uz->crc = 0;
+    result->num = 0;
+    sceVu0MulMatrix(s.m0, s.m1, s.m0);
+    sceVu0ApplyMatrix(s.v0, s.m0, s.v1);
+    font->MakePacketStr(buf, 0);
 }

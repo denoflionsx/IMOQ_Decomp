@@ -18,6 +18,8 @@
 #include "source/mother.h"
 #include "source/party.h"
 #include "source/player.h"
+#include "source/spcchar.h"
+#include "source/ccSaveData.h"
 #include "source/skill.h"
 #include "source/sndlib.h"
 #include "source/world_man.h"
@@ -51,6 +53,14 @@ static ccFileList bossFileList[16] = {
     { 14, "X01.CCS" }, { 14, "X02.CCS" }, { 14, "X03.CCS" }, { 14, "X04.CCS" },
 };
 static ccFileList bossEffect = { 14, "XEFFECT.CCS" };
+
+// FAKEMATCH
+static void DroppedParty(int* out)
+{
+    out[0] = ccPartyManager.GetMemberChar(0) != 0;
+    out[1] = saveData->crisis;
+    out[2] = ccSpcManager.registryNum;
+}
 
 static void (*bossFunc[16])(ccTscb*) = {
     ccThBoss01, ccThBoss02, ccThBoss03, ccThBoss04, ccThBoss05, ccThBoss06, ccThBoss07, ccThBoss08,
@@ -1494,6 +1504,37 @@ ccIBossEff* ccBoss::BeginDeadEffect(float dist, float height)
 
 // Unused; retail's link dropped it
 static char* drainBossAnmTbl[8];
+
+class ccDispDrainBoss {
+public:
+    /* 0x00 */ int eflag;
+    /* 0x04 */ ccClump* cmp;
+    /* 0x08 */ ccAnm* anm;
+    /* 0x0C */ ccClump* cmpd;
+    /* 0x10 */ ccAnm* anmd;
+}; /* size 0x14 */
+
+static void ccThDrainBossDelete(void* p)
+{
+    delete (ccDispDrainBoss*)p;
+}
+
+// FAKEMATCH
+static void DroppedDrainBossThread(ccTscb* tscb)
+{
+    ccDispDrainBoss* d;
+
+    d = new ccDispDrainBoss;
+    tscb->func = ccThDrainBossDelete;
+    tscb->tmng = d;
+    for (;;) {
+        tscb->Breath(1);
+        if (d->cmp) {
+            ccLayer::active = &sysLayer;
+            d->cmp->Draw();
+        }
+    }
+}
 
 static void bossAffectFunc(ccChar* ch)
 {

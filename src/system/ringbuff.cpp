@@ -424,3 +424,14 @@ void ccRingBufferTh::ReadPadding(int val)
         rbptr = (char*)(((upointer)rbptr + (val - 1)) & ~(val - 1));
     }
 }
+
+// FAKEMATCH
+static int DroppedCreateSema()
+{
+    SemaParam sp;
+
+    sp.currentCount = 1;
+    sp.maxCount = 1;
+    sp.initCount = 0;
+    return CreateSema(&sp);
+}
