@@ -5918,8 +5918,14 @@ public:
     /* 0x194 */ signed short m_rotSpeed[4];
     /* 0x19C */ float m_radius;
 
+    ~ccTornadeObjectCtrlElement();
     void Main();
 }; /* size 0x1A0 */
+
+// FAKEMATCH
+ccTornadeObjectCtrlElement::~ccTornadeObjectCtrlElement()
+{
+}
 
 // FAKEMATCH
 void ccTornadeObjectCtrlElement::Main()
