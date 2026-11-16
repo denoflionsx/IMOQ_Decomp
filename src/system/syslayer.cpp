@@ -748,11 +748,11 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
     }
 }
 
-#pragma dont_inline on
 ccDLSortNode* ccDLSort::buffTop;
 ccDLSortNode* ccDLSort::buffNow;
 ccDLSortNode* ccDLSort::buffEnd;
 
+#pragma dont_inline on
 void ccDLSortNode::StoreDLNode(ccDrawPacketCtrl* packetCtrl)
 {
     if (front) {
