@@ -47,6 +47,11 @@ public:
     void HitEnable(int t);
     void HitDisable();
     void MultiplexEntryCheck();
+
+    ccModelHit* GetNext()
+    {
+        return next;
+    }
 }; /* size 0xa0 */
 typedef char check_size_ccModelHit[sizeof(ccModelHit) == 0xa0 ? 1 : -1];
 

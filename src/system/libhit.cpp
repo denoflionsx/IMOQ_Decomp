@@ -375,7 +375,7 @@ float _ccHitCheckLM(float* sp, float* ep, unsigned int mask, int maskType)
     ccModelHit* mhit;
 
     hitResultNum = 0;
-    for (mhit = ccModelHitTop; mhit; mhit = mhit->next) {
+    for (mhit = ccModelHitTop; mhit; mhit = mhit->GetNext()) {
         prepareHitLine(&hitLine, sp, ep, mask, mhit);
         collisionLM(&hitLine, mhit, maskType);
         if (mhit == ccModelHitTail) {
