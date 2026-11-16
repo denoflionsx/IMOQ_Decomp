@@ -54,10 +54,42 @@ unsigned int hitResultCharType;
 HIT_LINE hitLine;
 HIT_SPHERE hitSphere;
 
-// Scratchpad work vectors
-
 static float FloatZeroVector[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
 static float FloatZeroPosition[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+
+class ccSysMenuItemSelect : public ccSysMenuItem {
+public:
+    /* 0x18 */ unsigned char sel;
+    /* 0x19 */ unsigned char selMax;
+    /* 0x1C */ char** selName;
+    /* 0x20 */ int* value;
+
+    ccSysMenuItemSelect();
+    int MenuFunc();
+}; /* size 0x24 */
+
+// FAKEMATCH
+int ccSysMenuItemSelect::MenuFunc()
+{
+    if (ccSys->pad[0].push & 0x2000) {
+        if (++sel >= selMax) {
+            sel = 0;
+        }
+
+        *value = sel;
+    }
+
+    font->SetColor(status ? 2 : 7);
+    font->SetPos(x, y);
+    font->MakePacketStr(selName[sel], 0);
+    return 0;
+}
+
+// FAKEMATCH
+static void DroppedTypes(ccDma* d)
+{
+    d->ul32[0] = 0;
+}
 
 static void prepareHitLine(HIT_LINE* line, float* sp, float* ep, unsigned int mask, ccModelHit* mhit);
 static void prepareHitSphere(HIT_SPHERE* q, float* cp, float radius, unsigned int mask, ccModelHit* mhit);
@@ -508,6 +540,11 @@ unsigned int checkHitResultAttlibute()
 
 float collisionLM(HIT_LINE* line, ccModelHit* mhit, int maskType)
 {
+    struct SP {
+        sceVu0FVECTOR rv;
+        sceVu0FVECTOR op;
+        sceVu0FVECTOR tv;
+    };
     SP* sp;
     HIT_MODEL* model;
     HIT_OBJECT* obj;
@@ -523,7 +560,7 @@ float collisionLM(HIT_LINE* line, ccModelHit* mhit, int maskType)
 
     hitCnt = 0;
     distMin = 999999.0f;
-    sp = (SP*)ccSpadAlloc(0x30);
+    sp = (SP*)ccSpadAlloc(sizeof(SP));
     model = mhit->data;
     if (line->xmin <= model->xmax && line->xmax >= model->xmin && line->ymin <= model->ymax && line->ymax >= model->ymin && line->zmin <= model->zmax && line->zmax >= model->zmin) {
         obj = (HIT_OBJECT*)(model + 1);
@@ -638,6 +675,13 @@ float collisionLM(HIT_LINE* line, ccModelHit* mhit, int maskType)
 
 float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
 {
+    struct SP {
+        sceVu0FVECTOR rv;
+        sceVu0FVECTOR op;
+        sceVu0FVECTOR tv;
+        sceVu0FVECTOR qv;
+        sceVu0FVECTOR hp;
+    };
     SP* sp;
     HIT_MODEL* model;
     HIT_OBJECT* obj;
@@ -656,7 +700,7 @@ float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType)
 
     hitCnt = 0;
     distMin = 999999.0f;
-    sp = (SP*)ccSpadAlloc(0x50);
+    sp = (SP*)ccSpadAlloc(sizeof(SP));
     model = mhit->data;
     if (q->xmin <= model->xmax && q->xmax >= model->xmin && q->ymin <= model->ymax && q->ymax >= model->ymin && q->zmin <= model->zmax && q->zmax >= model->zmin) {
         obj = (HIT_OBJECT*)(model + 1);
@@ -911,6 +955,9 @@ void normal2Angle(float* av, float* nv)
 
 int ccHitResultGrouping()
 {
+    struct SP {
+        sceVu0FVECTOR t;
+    };
     SP* sp;
     int i;
     int j;
@@ -921,7 +968,7 @@ int ccHitResultGrouping()
     sceVu0FVECTOR tp;
 
     result = 0;
-    sp = (SP*)ccSpadAlloc(0x10);
+    sp = (SP*)ccSpadAlloc(sizeof(SP));
     hitNum = hitResultNum;
     if (hitNum) {
         if (hitNum == 1) {
@@ -978,16 +1025,19 @@ int ccHitResultGrouping()
 
 float ccModelHitCheckQ(float* offset, float* pos, float radius, unsigned int mask, int maskType)
 {
+    struct SP {
+        sceVu0FVECTOR t;
+    };
     SP* sp;
     int i;
     int j;
     int hitNum;
     float d;
 
-    sp = (SP*)ccSpadAlloc(0x10);
-    sceVu0CopyVector(sp->rv, pos);
-    sp->rv[3] = 1.0f;
-    d = _ccHitCheckQM(sp->rv, radius, mask, maskType);
+    sp = (SP*)ccSpadAlloc(sizeof(SP));
+    sceVu0CopyVector(sp->t, pos);
+    sp->t[3] = 1.0f;
+    d = _ccHitCheckQM(sp->t, radius, mask, maskType);
 
     if (-1.0f != d) {
         ccHitResultGrouping();
@@ -995,9 +1045,9 @@ float ccModelHitCheckQ(float* offset, float* pos, float radius, unsigned int mas
         hitNum = hitNum < 32 ? hitNum : 32;
         for (i = 0, j = 0; i < hitNum; i++) {
             if (hitResult[i].temp != -1) {
-                sceVu0ScaleVector(sp->rv, hitResult[i].nv, radius - hitResult[i].dist);
-                sp->rv[2] = 0.0f;
-                sceVu0AddVector(offset, offset, sp->rv);
+                sceVu0ScaleVector(sp->t, hitResult[i].nv, radius - hitResult[i].dist);
+                sp->t[2] = 0.0f;
+                sceVu0AddVector(offset, offset, sp->t);
                 j++;
             }
         }
@@ -1010,16 +1060,19 @@ float ccModelHitCheckQ(float* offset, float* pos, float radius, unsigned int mas
 
 float ccModelHitCheckQZ(float* offset, float* pos, float radius, unsigned int mask, int maskType)
 {
+    struct SP {
+        sceVu0FVECTOR t;
+    };
     SP* sp;
     int i;
     int j;
     int hitNum;
     float d;
 
-    sp = (SP*)ccSpadAlloc(0x10);
-    sceVu0CopyVector(sp->rv, pos);
-    sp->rv[3] = 1.0f;
-    d = _ccHitCheckQM(sp->rv, radius, mask, maskType);
+    sp = (SP*)ccSpadAlloc(sizeof(SP));
+    sceVu0CopyVector(sp->t, pos);
+    sp->t[3] = 1.0f;
+    d = _ccHitCheckQM(sp->t, radius, mask, maskType);
 
     if (-1.0f != d) {
         ccHitResultGrouping();
@@ -1027,8 +1080,8 @@ float ccModelHitCheckQZ(float* offset, float* pos, float radius, unsigned int ma
         hitNum = hitNum < 32 ? hitNum : 32;
         for (i = 0, j = 0; i < hitNum; i++) {
             if (hitResult[i].temp != -1) {
-                sceVu0ScaleVector(sp->rv, hitResult[i].nv, radius - hitResult[i].dist);
-                sceVu0AddVector(offset, offset, sp->rv);
+                sceVu0ScaleVector(sp->t, hitResult[i].nv, radius - hitResult[i].dist);
+                sceVu0AddVector(offset, offset, sp->t);
                 j++;
             }
         }

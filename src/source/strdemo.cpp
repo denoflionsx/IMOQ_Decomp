@@ -14,6 +14,7 @@
 #include "stdlib.h"
 #include "string.h"
 #include "source/menuwin.h"
+#include "source/message.h"
 #include "source/effect.h"
 #include "source/sndlib.h"
 #include "source/particle.h"
@@ -887,6 +888,55 @@ static const float charHeightTbl[18] = { 160.0f, 190.0f, 190.0f, 190.0f, 185.0f,
 ccLayer* strEffLayer;
 static sceVu0FVECTOR vecWork[8];
 static int vecWorkCnt;
+
+class ccStrMsgLine {
+public:
+    /* 0x00 */ ccKanji* kanji;
+    /* 0x04 */ int state;
+    /* 0x08 */ int mesNum;
+    /* 0x0C */ char mes[41];
+    /* 0x38 */ int xpos;
+    /* 0x3C */ int ypos;
+
+    ccStrMsgLine()
+    {
+        kanji = 0;
+    }
+
+    ~ccStrMsgLine()
+    {
+        delete kanji;
+    }
+}; /* size 0x40 */
+
+class ccStrMsg {
+public:
+    /* 0x000 */ ccStrMsgLine ml[10];
+    /* 0x280 */ float alpha;
+    /* 0x284 */ float alphaAdd;
+    /* 0x288 */ float alphaEnd;
+    /* 0x28C */ int lineNum;
+    /* 0x290 */ int fontDx;
+    /* 0x294 */ int fontDy;
+}; /* size 0x298 */
+
+class ccStrMsgEasy {
+public:
+    /* 0x00 */ ccStrMsg* msg[2];
+    /* 0x08 */ ccEvMsgData* msgTbl;
+    /* 0x0C */ ccLayer* msgLayer;
+    /* 0x10 */ signed short msgCnt;
+    /* 0x12 */ signed short msgf;
+    /* 0x14 */ int color;
+}; /* size 0x18 */
+
+// FAKEMATCH
+static void DroppedStrMsg(ccStrMsgEasy* e)
+{
+    e->msgLayer = &sysLayer;
+    e->msg[0] = new ccStrMsg;
+    e->color = ccSpriteColorTable[7];
+}
 
 static inline void SetEffLayerView(ccStream* ccs)
 {

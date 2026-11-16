@@ -96,16 +96,6 @@ public:
 }; /* size 0x20 */
 typedef char check_size_HIT_OBJECT[sizeof(HIT_OBJECT) == 0x20 ? 1 : -1];
 
-class SP {
-public:
-    /* 0x00 */ sceVu0FVECTOR rv;
-    /* 0x10 */ sceVu0FVECTOR op;
-    /* 0x20 */ sceVu0FVECTOR tv;
-    /* 0x30 */ sceVu0FVECTOR qv;
-    /* 0x40 */ sceVu0FVECTOR hp;
-}; /* size 0x50 */
-typedef char check_size_SP[sizeof(SP) == 0x50 ? 1 : -1];
-
 float collisionLP(float* ls, float* le, float* pv1, float* pv2, float* pv3, float* pn);
 void makeNormal(float* v1, float* v2, float* v3, float* nv);
 void normal2Angle(float* av, float* nv);
