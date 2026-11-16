@@ -189,9 +189,12 @@ int kyviaGomora::GetAttribute()
 // Set up by attribute; starts at the core or a departure path
 int kyviaGomora::StartInit()
 {
+    int CharFlg;
+    int flg;
     int n;
     float DmyPos[4];
 
+    CharFlg = 0; // FAKEMATCH
     GomoraList = MasterList[NowListNum];
     MyAttribute = GomoraList[slaveID];
     switch (MyAttribute) {
@@ -301,12 +304,12 @@ int kyviaGomora::StartInit()
     if (KyviaExFlg) {
         float mat[4][4];
         float OffSetPos[4];
-        float Zrot;
+        float Z;
 
-        Zrot = ccRandF(1.5f);
+        Z = ccRandF(1.5f);
         sceVu0UnitMatrix(mat);
         ZERO_VECTOR(OffSetPos);
-        sceVu0RotMatrixZ(mat, mat, Zrot);
+        sceVu0RotMatrixZ(mat, mat, Z);
         OffSetPos[1] = 50.0 + fabs(ccRandF(100.0f));
         OffSetPos[0] = 0.0f;
         sceVu0ApplyMatrix(OffSetPos, mat, OffSetPos);
@@ -315,19 +318,20 @@ int kyviaGomora::StartInit()
         sceVu0CopyVector(DiscPos, pos);
     }
     else {
-        float Z;
         float mat[4][4];
+        float Zrot;
         ccParticleGenerator* gp;
 
-        if (abs(ccRand() % 2)) {
+        flg = abs(ccRand() % 2);
+        if (flg) {
             n = -n;
         }
 
-        Z = ccRandF(1.5f);
+        Zrot = ccRandF(1.5f);
         sceVu0UnitMatrix(mat);
         sceVu0CopyVector(DpVec1, *CorePos);
         ZERO_VECTOR(Departure);
-        sceVu0RotMatrixZ(mat, mat, Z);
+        sceVu0RotMatrixZ(mat, mat, Zrot);
         Departure[2] = 50.0 + fabs(ccRandF(100.0f));
         Departure[0] = 0.0f;
         sceVu0ApplyMatrix(DpVec2, mat, Departure);
