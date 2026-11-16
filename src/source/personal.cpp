@@ -486,7 +486,7 @@ int ccAI::ActInField()
                             if (goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag) {
                                 if ((n = bp->walkRunCnt) == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
                                     DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
-                                    n = sysMsg.id;
+                                    n = MsgID(this);
                                     ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
                                 }
                             }
@@ -495,11 +495,7 @@ int ccAI::ActInField()
                             if (goBackFlag != 1 && !CheckBossEntry(0) && game->area == 1 && !(distPl <= 3500.0f)) {
                                 SetFollowBack(this, 1);
                                 DeleteDelay(0x10013, sysMsg.id, sysMsg.id);
-                                {
-                                    int id = sysMsg.id;
-
-                                    ccAISysMsgSendP(0x10013, -1, id, id, 0, 40, -1, bodyPtr);
-                                }
+                                ccAISysMsgSendP(0x10013, -1, MsgID(this), MsgID(this), 0, 40, -1, bodyPtr);
                             }
 
                             if (followSW && !goBackFlag) {
@@ -537,7 +533,7 @@ int ccAI::ActInField()
                         if (game->inBattle == 0 && goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag) {
                             if ((n = bp->walkRunCnt) == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
                                 DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
-                                n = sysMsg.id;
+                                n = MsgID(this);
                                 ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
                             }
                         }
@@ -580,11 +576,7 @@ int ccAI::ActInField()
                                 if (goBackFlag != 1 && !CheckBossEntry(0) && game->area == 1 && !(distPl <= 3500.0f)) {
                                     SetFollowBack(this, 1);
                                     DeleteDelay(0x10013, sysMsg.id, sysMsg.id);
-                                    {
-                                        int id = sysMsg.id;
-
-                                        ccAISysMsgSendP(0x10013, -1, id, id, 0, 40, -1, bodyPtr);
-                                    }
+                                    ccAISysMsgSendP(0x10013, -1, MsgID(this), MsgID(this), 0, 40, -1, bodyPtr);
                                 }
 
                                 if (followSW && !goBackFlag) {
@@ -710,11 +702,7 @@ lost:
 
                 if (targetPtr->base->type & 0xE0) {
                     ChangeMode(3, 0);
-                    {
-                        int id = sysMsg.id;
-
-                        ccAISysMsgSendP(0x10008, -1, id, id, 0, 0, ccSkillDamageValue(bp, targetPtr, chatCmdSkill), targetPtr);
-                    }
+                    ccAISysMsgSendP(0x10008, -1, MsgID(this), MsgID(this), 0, 0, ccSkillDamageValue(bp, targetPtr, chatCmdSkill), targetPtr);
                 }
                 else {
                     ChangeMode(3, 0);
@@ -861,7 +849,7 @@ int ccAI::ActInDungeon()
                             if (goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag) {
                                 if ((n = bp->walkRunCnt) == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
                                     DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
-                                    n = sysMsg.id;
+                                    n = MsgID(this);
                                     ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bp);
                                 }
                             }
@@ -946,7 +934,7 @@ int ccAI::ActInDungeon()
                         if (game->inBattle == 0 && goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag) {
                             if ((n = bp->walkRunCnt) == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
                                 DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
-                                n = sysMsg.id;
+                                n = MsgID(this);
                                 ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bp);
                             }
                         }
@@ -1093,11 +1081,7 @@ int ccAI::ActInDungeon()
 
                 if (targetPtr->base->type & 0xE0) {
                     ChangeMode(3, 0);
-                    {
-                        int id = sysMsg.id;
-
-                        ccAISysMsgSendP(0x10008, -1, id, id, 0, 0, ccSkillDamageValue(bp, targetPtr, chatCmdSkill), targetPtr);
-                    }
+                    ccAISysMsgSendP(0x10008, -1, MsgID(this), MsgID(this), 0, 0, ccSkillDamageValue(bp, targetPtr, chatCmdSkill), targetPtr);
                 }
                 else {
                     ChangeMode(3, 0);
