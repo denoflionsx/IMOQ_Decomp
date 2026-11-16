@@ -4291,4 +4291,115 @@ void ccModel::DrawBoneType(ccDrawModelParam* param)
     ccSys->spadAdrs = (upointer)s;
 }
 
+// FAKEMATCH
+static void DroppedSpad0()
+{
+    class S {
+    public:
+        sceVu0IVECTOR iv;
+        sceVu0FVECTOR fv;
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    s->iv[0] = 0;
+    ccSys->spadAdrs = (upointer)s;
+}
+
+// FAKEMATCH
+static void DroppedSpad1()
+{
+    class S {
+    public:
+        sceVu0FMATRIX m1;
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    s->m1[0][0] = 0.0f;
+    ccSys->spadAdrs = (upointer)s;
+}
+
+// FAKEMATCH
+static void DroppedSpad2()
+{
+    class S {
+    public:
+        sceVu0FVECTOR v0;
+        sceVu0FMATRIX m0;
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    s->v0[0] = 0.0f;
+    ccSys->spadAdrs = (upointer)s;
+}
+
+// FAKEMATCH
+static void DroppedSpad3()
+{
+    class S {
+    public:
+        sceVu0FVECTOR fvt;
+        sceVu0FVECTOR fv;
+        sceVu0FVECTOR fv2;
+        sceVu0IVECTOR iv;
+        signed short objid;
+        unsigned short flag;
+        float fpow;
+        float sv;
+        float svr;
+        sceVu0FMATRIX m0;
+        sceVu0FMATRIX m1;
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    s->fvt[0] = 0.0f;
+    ccSys->spadAdrs = (upointer)s;
+}
+
+// FAKEMATCH
+static void DroppedSpad4()
+{
+    class S {
+    public:
+        sceVu0FVECTOR v0;
+        sceVu0FVECTOR v1;
+        sceVu0FMATRIX m0;
+        sceVu0FMATRIX m1;
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    s->v0[0] = 0.0f;
+    ccSys->spadAdrs = (upointer)s;
+}
+
+// FAKEMATCH
+static void DroppedSpad5()
+{
+    class S {
+    public:
+        sceVu0FVECTOR v0;
+        sceVu0FVECTOR v1;
+        sceVu0FMATRIX m0;
+        sceVu0FMATRIX m1;
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    s->v0[0] = 0.0f;
+    ccSys->spadAdrs = (upointer)s;
+}
+
+// FAKEMATCH
+static ccChunkBasis* DroppedChunkSearch(ccStream* ccs, const char* name)
+{
+    ccChunkSearchResult res;
+
+    ccs->GetChunkAdrs(name, &res);
+    return res.num ? res.tbl->adrs : 0;
+}
+
 #include "system/shadow.cpp"
