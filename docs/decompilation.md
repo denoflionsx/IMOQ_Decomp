@@ -762,7 +762,11 @@ from CSE and other optimizer temporaries, through inline-call results and declar
 keeps its lowest member's index. An inline accessor (`selectTarget`'s `NextPc`
 or `ccSelectTarget`'s `InBattle`/`TypeOf`) moves the value down that order.
 Retail records `selectTarget`'s `tt` in `r2`, as `NextPc` does; a direct link read
-records it in `s3`.
+records it in `s3`. The same holds for `SetTimeIdolRank`'s `GetTimeIdolRank`, `ccDLSort::Add`'s
+`GetBack`/`GetFront`, `_ccHitCheckLM`'s `ccModelHit::GetNext` and `ccSetMaterialPacket`'s
+`ccTex::GetTexChunk`. A one-line inline whose argument is a plain variable is substituted and
+adds no temporary. An inline that writes the variable through a reference keeps its record
+while still blocking the scheduler, as `ccSetupGameCtrl`'s `FadeScreen(fn, ...)` does.
 A demoted node can also leave the graph a pass earlier, changing which saved
 register its neighbors get.
 Spill candidates are chosen by cost over degree; on a tie the higher index is spilled.
