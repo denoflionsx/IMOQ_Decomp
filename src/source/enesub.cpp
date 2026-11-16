@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\enesub.cpp"
-#pragma stale_helper_args(a0, a1)
 #include "libdma.h"
 #include "libvu0.h"
 #include "math.h"
@@ -85,6 +84,12 @@ static ulong cczEffGSprim[10] = {
     0x44, 0x42,
     0, 0,
 };
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 // Packed 8-bit HSV: V low, H high
 unsigned int hsv2rgb(unsigned int col)

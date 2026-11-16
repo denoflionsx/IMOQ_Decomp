@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\BreakMirror.cpp"
-#pragma stale_helper_args(a0, a1)
 #include "libvu0.h"
 #include "math.h"
 #include "stdlib.h"
@@ -15,6 +14,12 @@
 // Unused; retail's link dropped them
 ccParticleGeneratorParam MirrorGenerator;
 ccParticleForceFieldParam MirrorForceField[1];
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 void BreakMirror::MainMirror()
 {

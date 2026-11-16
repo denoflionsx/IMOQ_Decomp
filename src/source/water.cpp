@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\water.cpp"
-#pragma stale_helper_args(a0, a1)
 #include "libvu0.h"
 #include "math.h"
 #include "system/libcc3d.h"
@@ -8,6 +7,12 @@
 #include "system/system.h"
 
 #pragma optimization_level 4
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 void waterUVModifi(ccObj* obj)
 {

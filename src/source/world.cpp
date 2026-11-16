@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\world.cpp"
-#pragma stale_helper_args(a0, a1)
 #include "source/calc.h"
 #include "source/entctrl.h"
 #include "source/field.h"
@@ -1027,6 +1026,12 @@ char* field_c_etcObj[3] = {
     "CMP_sfc4roc2_a00",
     "CMP_sfc4roc3_00",
 };
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 // Field cell to minimap pixel, across both map halves
 static inline int MiniMapPos(int m, int* pos)

@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\acces.cpp"
-#pragma stale_helper_args(a0, a1)
 #include "source/namemsg.h"
 #include "msl_vector.h"
 #include "string.h"
@@ -18,6 +17,12 @@
 #include "system/system.h"
 #include "system/thread.h"
 #include "source/acces.h"
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
 {

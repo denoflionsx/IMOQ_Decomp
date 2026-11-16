@@ -1,11 +1,16 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\field.cpp"
-#pragma stale_helper_args(a0, a1)
 #include "cchalt.h"
 #include "libvu0.h"
 #include "source/field.h"
 #include "source/world_man.h"
 #include "system/libcc3d.h"
 #include "system/sysmem.h"
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 FIELD::FIELD()
 {

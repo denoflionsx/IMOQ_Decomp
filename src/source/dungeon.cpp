@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\dungeon.cpp"
-#pragma stale_helper_args(a0, a1)
 
 #include "source/dungeon.h"
 #include "source/ccSaveData.h"
@@ -58,6 +57,12 @@ public:
     /* 0x04 */ int roomNum;
     /* 0x08 */ int prevRoom;
 }; /* size 0xC */
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 static inline void SetCoordMatrix(ccCoord* c, float (*m)[4])
 {

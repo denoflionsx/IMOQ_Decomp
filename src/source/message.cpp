@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\message.cpp"
-#pragma stale_helper_args(a0, a1)
 #include "libvu0.h"
 #include "string.h"
 #include "source/ccSaveData.h"
@@ -14,6 +13,12 @@
 #include "system/system.h"
 
 ccMessage* ccMsg;
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 static inline void CopyMessageString(ccMessage* message, int line, const char* source)
 {

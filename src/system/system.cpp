@@ -1,10 +1,15 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\system.cpp"
-#pragma stale_helper_args(a0, a1)
 
 #include "system/libcc3d.h"
 #include "system/sysdl.h"
 
 #pragma optimization_level 4
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
+
 #include "system/sysmem.cpp"
 #include "system/sysdebug.cpp"
 #include "system/syshelper.cpp"

@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\sdmng.cpp"
-#pragma stale_helper_args(a0, a1)
 #include "source/sdmng.h"
 #include "source/ccSaveData.h"
 #include "source/gamectrl.h"
@@ -107,6 +106,12 @@ static char* saveSysMsg[64] = {
 ccSaveSys* saveSys;
 
 static void ccThSaveSys(ccTscb*);
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 static void ccThSaveSys(ccTscb* tscb)
 {

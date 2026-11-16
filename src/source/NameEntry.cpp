@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\NameEntry.cpp"
-#pragma stale_helper_args(a0, a1)
 #include "source/NameEntry.h"
 #include "source/NameCodeTbl.h"
 #include "string.h"
@@ -15,6 +14,12 @@
 extern unsigned int hdSynPortVol[];
 
 #include "source/namemsg.h"
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 int NameEntry_Control::Main()
 {

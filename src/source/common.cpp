@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\common.cpp"
-#pragma stale_helper_args(a0, a1)
 
 #include "stdlib.h"
 #include "math.h"
@@ -52,6 +51,12 @@ int drainItemRate[11][3];
 class ccEffect;
 
 class ccParticleGenerator;
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 ccChar::ccChar()
 {

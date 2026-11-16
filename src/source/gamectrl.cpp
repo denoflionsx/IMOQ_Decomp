@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\gamectrl.cpp"
-#pragma stale_helper_args(a0, a1)
 #include "math.h"
 #include "string.h"
 #include "source/camera.h"
@@ -67,6 +66,12 @@ static int Int2StrFF(char* str, int r, int k);
 static void ccSortCmnd(ccChar* cmnd);
 static ccChar* ccSelectTarget(int f);
 static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim);
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 inline void ResetInBattle(ccGame* g)
 {

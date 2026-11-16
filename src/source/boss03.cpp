@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss03.cpp"
-#pragma stale_helper_args(a0, a1)
 
 #include "libvu0.h"
 #include "math.h"
@@ -40,6 +39,12 @@ class ccLayer;
 class ccSubstSearchTbl;
 
 class ccDamUprStr;
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 inline void SetTexMod(ccParticleGenerator* gp, signed short m)
 {

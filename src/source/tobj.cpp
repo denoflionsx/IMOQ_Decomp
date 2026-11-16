@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\tobj.cpp"
-#pragma stale_helper_args(a0, a1)
 #include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
@@ -13,6 +12,12 @@
 #include "system/libccs2.h"
 #include "system/syshelper.h"
 #include "source/vector.h"
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 inline void SetShadowPacket(ccDrawEnv* e, ccShadowPacket* p)
 {

@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\pgrider.cpp"
-#pragma stale_helper_args(a0, a1)
 #include "libvu0.h"
 #include "math.h"
 #include "stdlib.h"
@@ -123,6 +122,12 @@ unsigned short puccigusoAngleTbl[5] = { 0x0000, 0x6000, 0xA000, 0x7000, 0x9000 }
 static void ccThPuccigusoDelete(void*);
 static void ccPuccigusoExit();
 static void ccPuccigusoCheckNote(ccAnmNote* note);
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 inline float* ccGetWorldPos(ccCoord* c)
 {

@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\fieldmesh.cpp"
-#pragma stale_helper_args(a0, a1)
 #include "libvu0.h"
 #include "math.h"
 #include "source/field.h"
@@ -9,6 +8,12 @@
 #include "system/libccs.h"
 #include "system/syslayer.h"
 #include "system/system.h"
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 FIELD_MESH::FIELD_MESH()
 {

@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\fellow.cpp"
-#pragma stale_helper_args(a0, a1)
 #include "math.h"
 #include "stdlib.h"
 #include "system/libccs.h"
@@ -32,6 +31,12 @@ ccFellow* nowFellowPtr;
 // Partial; see spc.cpp
 
 typedef void (*ccNoteFunc)(ccAnmNote*);
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 inline ccNoteFunc& NoteFunc(ccAnm* a)
 {

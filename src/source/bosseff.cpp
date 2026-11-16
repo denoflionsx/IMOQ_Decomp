@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\bosseff.cpp"
-#pragma stale_helper_args(a0, a1)
 
 #include "math.h"
 #include "source/boss.h"
@@ -33,6 +32,12 @@
 #include "source/enesub.h"
 
 extern const ulong alphaBlendTbl[];
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 inline void ccCoord::SetMatrix_Pos(float* pos)
 {

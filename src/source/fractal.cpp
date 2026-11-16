@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\fractal.cpp"
-#pragma stale_helper_args(a0, a1)
 #include "math.h"
 #include "string.h"
 #include "system/libcc3d.h"
@@ -9,6 +8,12 @@
 #include "source/fractal.h"
 #include "source/player.h"
 #include "source/world_man.h"
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 void NSPLINE::PreCalc()
 {

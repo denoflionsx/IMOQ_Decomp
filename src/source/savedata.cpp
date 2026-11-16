@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\savedata.cpp"
-#pragma stale_helper_args(a0, a1)
 #include "stdio.h"
 #include "string.h"
 #include "source/savedata.h"
@@ -16,6 +15,12 @@
 #include "system/system.h"
 
 #include "source/namemsg.h"
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 int SaveData_control::MainSaveData_control()
 {

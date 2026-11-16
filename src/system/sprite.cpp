@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\sprite.cpp"
-#pragma stale_helper_args(a0, a1)
 #include "cchalt.h"
 #include "libvu0.h"
 #include "system/fade.h"
@@ -57,6 +56,12 @@ ulong ccSpriteColorTable[24] = {
     0x80606060, 0x80805030, 0x80383880, 0x80804080,
     0x80488048, 0x80808048, 0x80488080, 0x80105080,
 };
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 ccSprite::ccSprite()
 {
