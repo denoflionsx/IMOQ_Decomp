@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\kyviaCore.cpp"
-#pragma stale_helper_args(a0, a1)
 
 #include "source/kyviaCore.h"
 #include "source/kyviaGomora.h"
@@ -28,6 +27,32 @@ static char* kyviaCoreAnmTbl[18] = {
     "ANM_ex0cnut0", "ANM_ex0cdmg0", "ANM_ex0cdmg0", "ANM_ex0cmag0", "ANM_ex0cmag0", 0, 0, 0, 0,
     0, 0, 0, "ANM_ex0cnut0", 0, "ANM_ex0cdwn0", 0, "ANM_ex0cnut0", "ANM_ex0cnut0",
 };
+
+static void ccThkyviaCoreDelete(void* bs)
+{
+    delete (kyviaCore*)bs;
+}
+
+// Unlinked; retail's records name only its delete callback.
+void ccThkyviaCore(ccTscb* tscb)
+{
+    kyviaCore* bs;
+
+    bs = new kyviaCore;
+    tscb->func = ccThkyviaCoreDelete;
+    tscb->tmng = bs;
+    tscb->param[1] = (spointer)bs;
+    do {
+        tscb->Breath(1);
+        bs->Main();
+    } while (!bs->CheckExit());
+}
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 void kyviaCore::InitData()
 {
