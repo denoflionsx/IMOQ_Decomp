@@ -1,6 +1,5 @@
 #line 2 "include/source/datatbl_files.inc"
-// DATA.BIN files per category: name, offset, packed and unpacked size; an empty entry ends each.
-// Generated from disc/ by tools/assets/assets.py.
+// DATA.BIN files per category: name, offset, packed and unpacked size
 
 FILEDATA cmnCCSTbl[7] = {
     { "FRAMEBUF.CCS", 0x0, 181, 380 },

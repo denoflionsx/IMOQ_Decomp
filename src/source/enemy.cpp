@@ -1498,7 +1498,7 @@ unsigned char ccEnemy::checkSkillRange(ccChar* ch, float range)
     return ret;
 }
 
-// Weakest enemy under half life, first eligible, or least tolerant player
+// Weakest enemy under half life, first eligible, or least tolerant PC
 ccChar* ccEnemy::selectSkillTarget(int sid, ccSkillParam* spp)
 {
     ccChar* cmnd;

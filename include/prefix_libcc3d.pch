@@ -1,4 +1,4 @@
 #line 2 "include/prefix_libcc3d.pch"
-// libcc3d's precompiled header: the engine headers with its own view of them.
+// libcc3d's precompiled header: the engine headers, libcc3d's view
 #define LIBCC3D_IMPL
 #include "prefix.pch"

@@ -1158,7 +1158,7 @@ void kyviaCore::JudgmentDmgAnm()
     }
 }
 
-// Slave phase ends after Dmgtime frames (kAtkFlg 2) or DmgWait damage (1)
+// Slave phase: Dmgtime frames (kAtkFlg 2) or DmgWait damage (1)
 void kyviaCore::CheckCountAtkTime()
 {
     int KillFlg;
@@ -1242,7 +1242,7 @@ void kyviaCore::CheckCountGomora()
     }
 }
 
-// Slave phase ends after Dmgtime frames (kAtkFlg 2) or DmgWait damage (1)
+// Slave phase: Dmgtime frames (kAtkFlg 2) or DmgWait damage (1)
 void kyviaCore::CheckCountAtkTimeEX()
 {
     int KillFlg;

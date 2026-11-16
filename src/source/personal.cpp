@@ -45,7 +45,6 @@ char* naviPointNameTable[8] = {
     "DMY_merchant5",
     "DMY_merchant6",
 };
-// job, cautionRange, territory, armsRange, attackRange, stopRange, noTurnRange, healRate, mercy, savingSP
 ccAIParam spcAIParam[18] = {
     { 0, 2000.0f, 1500.0f, 180.0f, 150.0f, 30.0f, 100.0f, 50, 1, 0, 0 },
     { 1, 2000.0f, 1000.0f, 200.0f, 100.0f, 80.0f, 100.0f, 40, 0, 0, 0 },

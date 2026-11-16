@@ -1,5 +1,5 @@
 #line 2 "include/source/seWavTbl.inc"
-// Voice lines: offset and size in VOICE or VOICE_E; {0, 0} is none. Generated from disc/ by tools/assets/assets.py.
+// Voice lines: offset and size in VOICE or VOICE_E; {0, 0} is none
 
 VOICE_DATA voiceKiteTbl[173] = {
     { 0x0, 52224 },

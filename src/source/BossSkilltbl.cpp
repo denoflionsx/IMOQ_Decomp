@@ -2,7 +2,6 @@
 #include "source/common.h"
 #include "source/skillparam.h"
 
-// Name, effect file, attack, hit, attributes, condition, ranges, target, cost, type, level, damage rate, text
 ccSkillParam BossSkillTbl[61] = {
     { "\203X\203P\203C\203X\217\\\216\232\211\313\215U\214\202", 0, 250, 990, { 0, 0, 0, 0, 0, 0 }, 0, 0.0f, 0.0f, 0, 0, 1, 0, 100, "" },
     { "\203X\203P\203C\203X\224g\215U\214\202", 0, 200, 990, { 0, 0, 0, 0, 0, 0 }, 0, 0.0f, 900.0f, 0, 0, 1, 0, 100, "" },

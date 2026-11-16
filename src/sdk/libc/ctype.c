@@ -5,7 +5,7 @@
 
 #include "ctype.h"
 
-// Entry 0 is EOF (macros index _ctype_ + 1); chars above 127 have no class
+// Entry 0 is EOF (macros index _ctype_ + 1); chars > 127 have no class
 const char _ctype_[1 + 256] = {
     0,
     _C, _C, _C, _C, _C, _C, _C, _C,

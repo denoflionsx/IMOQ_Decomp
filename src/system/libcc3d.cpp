@@ -745,7 +745,7 @@ void ccCoord::SetMatrix_PosRotZYX(float* pos, float* rot)
     ccSys->spadAdrs = (upointer)s;
 }
 
-// Rebuilds stale matrices root-down; VI1 stacks parents, VI2 marks the top stale one
+// Rebuilds stale matrices root-down; VI1 stacks parents, VI2 the top
 void ccCoord::_SetLWMatrix()
 {
 #ifdef __MWERKS__

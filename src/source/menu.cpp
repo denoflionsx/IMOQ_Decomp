@@ -7517,7 +7517,7 @@ static inline float& WidthOf(ccCharBaseParam* base)
     return base->width;
 }
 
-// Target of the previous menu's skill or item; area skills fill subTarget
+// Target of the last menu's skill or item; area skills fill subTarget
 void ccMenuCtrl::TargetMenu()
 {
     ccMenuList* ml;

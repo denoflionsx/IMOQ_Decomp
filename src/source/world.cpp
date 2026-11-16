@@ -760,7 +760,7 @@ char* tobjAnm[5] = {
     "ANM_sft4s1a",
     "ANM_sft5sle0",
 };
-// Minimap icon rects and anchors per field type (field L's and DUNGEON's unlinked)
+// Minimap icon rects and anchors per field type (L, DUNGEON unlinked)
 FIELDMAPICON FA_DUNGEON;
 FIELDMAPICON FA_KEYOBJECT[2] = {
     { 114, 12, 18, 18, 9, 9 },

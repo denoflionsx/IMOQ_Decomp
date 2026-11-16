@@ -11,8 +11,8 @@ typedef unsigned int u32;
 typedef signed long long s64;
 typedef unsigned long long u64;
 
-// Retail sizes a current compiler does not share: 64-bit long, address-sized ints,
-// object sizes, and the 16-byte-aligned 128-bit int.
+// Retail sizes a current compiler lacks: 64-bit long, address-sized ints,
+// object sizes, the 16-byte-aligned 128-bit int
 #if defined(__MWERKS__) || __GNUC__ < 3
 typedef long slong;
 typedef unsigned long ulong;

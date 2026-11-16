@@ -1551,7 +1551,7 @@ static inline void AddModifyMatName(ccAnmModifyMatAll* mma, char (*name)[30])
     mma->modifyMatTbl[mma->matNum++].name = name;
 }
 
-// Builds scene objects, binds animation slots, sorts per-layer draw lists
+// Builds scene objects, binds animation slots, sorts layer draw lists
 void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
 {
     int i;

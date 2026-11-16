@@ -64,7 +64,7 @@ typedef union {
 #define __ll_lowpart(t) ((USItype)(t) % __ll_B)
 #define __ll_highpart(t) ((USItype)(t) / __ll_B)
 
-// GCC 2 has LO/HI constraints; later compilers widen in C like longlong.h
+// GCC 2 has LO/HI constraints; later GCCs widen in C (longlong.h)
 #if __GNUC__ < 3
 #define umul_ppmm(w1, w0, u, v) __asm__("multu %2,%3" : "=l"((USItype)(w0)), "=h"((USItype)(w1)) : "d"((USItype)(u)), "d"((USItype)(v)))
 #else

@@ -73,7 +73,7 @@ static unsigned int attrRgbTable[8] = {
 static unsigned int attrHsvTable[8] = {
     0x0080FFFF, 0x0080FFFF, 0x001CFFFF, 0x0098FFFF, 0x0008FFFF, 0x0055FFFF, 0x002AFFFF, 0x00D5FFFF,
 };
-// GIF tags (RGBAQ, XYZ2 pairs) for alpha-blended Gouraud strips and lines
+// GIF tags (RGBAQ, XYZ2 pairs): alpha-blended Gouraud strips, lines
 static ulong cczGsPrimPoly[2] = { 0x4026400000008000, 0x5151 };
 static ulong cczGsPrimLine[2] = { 0x4024C00000008000, 0x5151 };
 // GIF tag and A+D writes: TEST_1, ZBUF_1, ALPHA_1.

@@ -10,7 +10,7 @@
 typedef char ccChunkName[30] __attribute__((aligned(8)));
 #define CHUNKNAME_ALIGN
 #else
-// GCC rejects arrays of a 30-byte type aligned to 8, so members take the alignment
+// GCC rejects arrays of an aligned 30-byte type; members align instead
 typedef char ccChunkName[30];
 #define CHUNKNAME_ALIGN __attribute__((aligned(8)))
 #endif
