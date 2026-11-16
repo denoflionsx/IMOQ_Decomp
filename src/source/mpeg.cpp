@@ -1775,3 +1775,17 @@ static void changeInputVolume(unsigned int val)
 {
     ccSetInputVol(val);
 }
+
+typedef union {
+    u_long128 q;
+    ulong l[2];
+    unsigned int i[4];
+    unsigned short s[8];
+    unsigned char c[16];
+} QWORD;
+
+// FAKEMATCH
+static void DroppedQword(QWORD* w)
+{
+    w->i[0] = 0;
+}

@@ -930,3 +930,16 @@ void FIREFLY2::Draw()
         }
     }
 }
+
+class FRACTAL {
+public:
+    /* 0x0000 */ float xy[33][33];
+    /* 0x1104 */ float K[3];
+}; /* size 0x1110 */
+
+// FAKEMATCH
+static void DroppedFractal(FRACTAL* f, float h)
+{
+    f->xy[0][0] = h;
+    f->K[0] = h;
+}

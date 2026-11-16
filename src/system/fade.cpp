@@ -349,3 +349,17 @@ void ccScFade::SetTag(ccScFadeTexDL* t)
     t->fba1addr = 0x4A;
     *(ulong*)&t->fba1 = 0;
 }
+
+class ccScFadeZbufDL {
+public:
+    /* 0x00 */ sceDmaTag nextTag;
+    /* 0x10 */ sceGifTag giftag;
+    /* 0x20 */ sceGsZbuf zbuf;
+    /* 0x28 */ slong zbufaddr;
+}; /* size 0x30 */
+
+// FAKEMATCH
+static void DroppedZbuf(ccScFadeZbufDL* z)
+{
+    z->zbufaddr = 0x4E;
+}

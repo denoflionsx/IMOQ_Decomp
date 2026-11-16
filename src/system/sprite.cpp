@@ -946,3 +946,17 @@ void ccMask::MakePacketS(int code, int t)
     SetCtrl(msp, ctrl & 0x40, 0x40);
     msp->MakePacket(code, t);
 }
+
+class ccSpriteZbuf {
+public:
+    /* 0x00 */ sceDmaTag nextTag;
+    /* 0x10 */ sceGifTag giftag;
+    /* 0x20 */ sceGsZbuf zbuf;
+    /* 0x28 */ slong zbufaddr;
+}; /* size 0x30 */
+
+// FAKEMATCH
+static void DroppedZbuf(ccSpriteZbuf* z)
+{
+    z->zbufaddr = 0x4E;
+}
