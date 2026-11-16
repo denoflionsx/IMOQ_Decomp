@@ -1111,8 +1111,8 @@ void ccEffect::Main()
         break;
     }
     case 172: {
-        float sc;
         int fadeOutTime = 6;
+        float sc;
 
         sc = temp[0].f - temp[1].f;
         sc *= 0.3f;
@@ -1868,6 +1868,8 @@ void ccEffect::Main()
         int fadeOutTime = 10;
         int startTime = 15;
         int animTime = startTime + 5;
+        // Unused
+        int countTime = animTime + 10;
 
         if (cnt < startTime) {
             tex->scaleX = tex->scaleY = (2.0f * (16.0f * (startTime - cnt))) / startTime;
@@ -1896,9 +1898,9 @@ void ccEffect::Main()
     }
     case 168: {
         const float TC_DRILL_RADIUS = 53.5f;
+        ccParticleGenerator* gp;
         float pp[4];
         float sp[4];
-        ccParticleGenerator* gp;
 
         switch (flags) {
         case 0:
@@ -2021,6 +2023,7 @@ void ccEffect::Main()
             }
             break;
         case 7: {
+            ccParticleGenerator* gp;
             float op[4];
             float r;
             float d;
@@ -2418,9 +2421,9 @@ void ccEffect::Main()
     case 0:
         if (flags) {
             if (!(temp[0].f < pos[2])) {
+                ccParticleGenerator* gp;
                 float tp[4];
                 float rp[4];
-                ccParticleGenerator* gp;
                 int sr = -1;
                 int rc;
 
@@ -2480,8 +2483,8 @@ void ccEffect::Main()
     case -14:
         if (cnt == 20) {
             float tp[4];
-            ccParticleGenerator* gp;
             ccEffect2* eff2;
+            ccParticleGenerator* gp;
             ccThunderBoltElement* bep;
 
             pos[2] = temp[0].f;
@@ -2511,8 +2514,8 @@ void ccEffect::Main()
             endFlag = 1;
         }
         else {
-            float pp[4];
             ccParticleGenerator* gp;
+            float pp[4];
 
             if (cnt == 0) {
                 ZeroVector(pp);
@@ -2552,11 +2555,11 @@ void ccEffect::Main()
         }
         break;
     case 3: {
-        int zoomTime = 10;
+        int fadeInTime = 10;
         int fadeOutTime = 5;
 
-        if (cnt == zoomTime) {
-            speed[2] = (20.0f - offset[2]) / (lifeTime - zoomTime - fadeOutTime);
+        if (cnt == fadeInTime) {
+            speed[2] = (20.0f - offset[2]) / (lifeTime - fadeInTime - fadeOutTime);
         }
 
         if (cnt < lifeTime - fadeOutTime) {
@@ -2567,8 +2570,8 @@ void ccEffect::Main()
         break;
     }
     case 4: {
-        float pp[4];
         ccParticleGenerator* gp;
+        float pp[4];
 
         if (cnt == 0) {
             effTransferRing(targetPtr, temp[0].f);
@@ -2591,8 +2594,8 @@ void ccEffect::Main()
     }
     case -25:
         if (cnt == 0) {
-            float pp[4];
             ccParticleGenerator* gp;
+            float pp[4];
 
             ZeroVector(pp);
             pp[2] = temp[0].f;
@@ -2605,11 +2608,11 @@ void ccEffect::Main()
     case -1:
     case -2:
     case -3: {
+        float pp[4];
         int pgt1[3] = { 95, 99, 103 };
         int pgt2[3] = { 97, 101, 105 };
         int pgt3[3] = { 96, 100, 104 };
         int pgt4[3] = { 98, 102, 106 };
-        float pp[4];
         ccParticleGenerator* gp;
 
         if (!(ccCheckTarget(targetPtr) & 0xFF)) {
@@ -2694,8 +2697,8 @@ void ccEffect::Main()
         }
         break;
     case -7: {
-        float pos[4];
         ccParticleGenerator* gp;
+        float pos[4];
 
         switch (cnt) {
         case 12:
@@ -3211,11 +3214,10 @@ void ccEffect::Main()
             endFlag = 1;
         }
         else {
-            float p[4];
             ccParticleGenerator* gp;
-            int t = cnt - 30;
+            float p[4];
 
-            if (t % 45 == 0) {
+            if ((cnt - 30) % 45 == 0) {
                 gp = new ccParticleGenerator(&particleGeneratorTbl[212], 0, 0, 0, 0);
                 gp->SyncPos(PosOf(targetPtr));
                 gp->pTexMod = tableAbilityUpS1[checkEffAbilityColor(param)];
@@ -3228,7 +3230,7 @@ void ccEffect::Main()
                 gp->pTexMod = tableAbilityUpS2[checkEffAbilityColor(param)];
                 startParticleGenerator(gp);
             }
-            else if (t % 45 == 20) {
+            else if ((cnt - 30) % 45 == 20) {
                 gp = new ccParticleGenerator(&particleGeneratorTbl[214], 0, 0, 0, 0);
                 gp->SyncPos(PosOf(targetPtr));
                 gp->pTexMod = tableAbilityUpS3[checkEffAbilityColor(param)];
@@ -3241,8 +3243,8 @@ void ccEffect::Main()
             endFlag = 1;
         }
         else if ((cnt - 30) % 30 == 0) {
-            float p[4];
             ccParticleGenerator* gp;
+            float p[4];
 
             gp = new ccParticleGenerator(&particleGeneratorTbl[220], 0, 0, 0, 0);
             gp->SyncPos(PosOf(targetPtr));
@@ -3323,6 +3325,10 @@ void ccEffect::Main()
         break;
     }
     case -26: {
+        ccEffect* ep;
+        // Unused
+        int fadeInTime = 8;
+        int fadeOutTime = 10;
         int startTime = 0;
         int animTime = startTime + 20;
         int countTime = animTime + 10;
@@ -3342,7 +3348,8 @@ void ccEffect::Main()
         }
 
         if (cnt > countTime && (cnt - countTime - 1) % 5 == 4) {
-            ((ccEffect*)temp[0].i)->texAnmPat++;
+            ep = (ccEffect*)temp[0].i;
+            ep->texAnmPat++;
             flags++;
             if (flags < 8) {
                 ccSeOn3D(0x67, pos);
