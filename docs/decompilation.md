@@ -1466,12 +1466,15 @@ Six units match only with the registers clear (`evmng`, `mailer`, `menu`, `webne
 `particle`, `libcc3d`): in menu they keep `ccMenuCtrl::TradeMenuDisp`'s font pointer out
 of `a0` next to its `(int)x` conversions.
 
-Retail's file-level records keep what dropped functions referenced, and stand-ins where
-those records sit restore them. `kyviaCore` had a thread whose delete callback,
-`ccThkyviaCoreDelete`, the records name; `audio` called `std::vector::at`, whose
-`fprintf(stderr, ...)` records `_impure_ptr` and newlib's types; `boss02` set a font
-colour (`ccSpriteColorTable`, then `font`), `kyvia03` read `ccSys` (the whole `ccSystem`
-type tree) and `town05` `camID`. Their text is ours.
+Retail's file-level records keep what dropped functions referenced and the types they
+used, so stand-ins where those records sit restore them. Names the records give are kept
+(`ccThkyviaCoreDelete`, `ccThDrainBossDelete`, `ccStream_DebugPlaySceneThread`), and a
+class only one unit's records hold is defined in that unit from its record
+(`ccDispDrainBoss`, `ccSpriteZbuf`, `FRACTAL`, `QWORD`); the rest is ours and labelled.
+Within a function the references are met from the end back: `font->SetColor(n)` records
+`ccSpriteColorTable` before `font`, and a later `font->SetType(0)` puts `font` first.
+`audio` called `std::vector::at`, whose `fprintf(stderr, ...)` records `_impure_ptr` and
+newlib's types. A local that is only stored to records nothing; pass it to a call.
 
 Retail's units did hold functions that the link dropped. The restore-sp record of a
 function that never returns repeats the frame size of the function compiled
