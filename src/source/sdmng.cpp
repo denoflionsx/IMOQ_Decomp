@@ -322,6 +322,12 @@ void ccSaveSys::BootCheckProccess()
     }
 }
 
+// FAKEMATCH
+static int DroppedVolume()
+{
+    return volumeNum;
+}
+
 void ccSaveSys::MainProccess()
 {
     int chk;

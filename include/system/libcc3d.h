@@ -566,7 +566,7 @@ public:
     void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
     void SetBlendType(int type);
     void SetBoneObjTbl(ccCoord** boneObjTbl, unsigned int boneObjNum);
-    int CheckBoundingBox(float lw[4][4]);
+    int CheckBoundingBox(sceVu0FMATRIX lw);
     void HitEnable(int type);
     void SetHitMatrix(ccCoord* coord);
     void SetHitMatrix(float m[4][4]);

@@ -217,6 +217,12 @@ static ccFileList stfRollFileList[4] = {
     { 3, "stfroll4" },
 };
 
+// FAKEMATCH
+static int DroppedVolume()
+{
+    return volumeNum;
+}
+
 static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, int bufferSize)
 {
     int writeIndex;

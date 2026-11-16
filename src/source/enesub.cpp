@@ -159,6 +159,12 @@ unsigned int hsv2rgb(unsigned int col)
     return dcol;
 }
 
+// FAKEMATCH
+static int DroppedBG()
+{
+    return worldman->GetBG();
+}
+
 // Retail bug: green and blue clamps write r
 unsigned int ccFractionalRgba(unsigned int c0, unsigned int c1, float per)
 {

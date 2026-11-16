@@ -665,6 +665,15 @@ void ccOpening_Control::ChangeMainAct(int mode)
     m_FlashFlg = 1;
 }
 
+// FAKEMATCH
+static int DroppedOpening()
+{
+    int n;
+
+    n = volumeNum;
+    return n + ccSys->count;
+}
+
 void ccOpening_Control::SetVolCcs()
 {
     ccStream* ccsc;

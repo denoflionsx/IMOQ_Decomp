@@ -3408,6 +3408,12 @@ void ccMenuCtrl::ChangeMenu(int m)
     menuWindowPr->InitCursol(1);
 }
 
+// FAKEMATCH
+static int DroppedTargetFix()
+{
+    return cmndTargetFix;
+}
+
 // 88 means a menu change is pending
 int ccMenuCtrl::CheckMenuType()
 {

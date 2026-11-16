@@ -1036,6 +1036,12 @@ static const BossSkillNameTbl bossSkillNameTbl[6] = {
     { "x03", "TEX_kbi_skl", 2 },       { "x04", "TEX_kbi_skl", 2 }, { "x51", "TEX_gol_skl", 1 },
 };
 
+// FAKEMATCH
+static ccLayer* DroppedLayer()
+{
+    return ccLayer::active;
+}
+
 static ccTscb* eventExTscb;
 static ccTscb* eventExTscb2;
 static ccAnmNote eventExNoteTbl[8];

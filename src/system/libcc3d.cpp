@@ -2414,7 +2414,7 @@ void ccEff::Draw(float* pos, unsigned short patNum)
     Draw(patNum);
 }
 
-int ccModel::CheckBoundingBox(float lw[4][4])
+int ccModel::CheckBoundingBox(sceVu0FMATRIX lw)
 {
     sceVu0FMATRIX m;
 

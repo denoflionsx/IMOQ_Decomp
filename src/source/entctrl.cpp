@@ -183,6 +183,12 @@ void ccEntryParamCopy(ccEntryParam* dst, ccEntryParam* src)
     memcpy(dst, src, sizeof(ccEntryParam));
 }
 
+// FAKEMATCH
+static int DroppedGameArea()
+{
+    return game->GetArea();
+}
+
 int ccCheckMiddleBoss(int lid)
 {
     ccCharBaseParam* bp;

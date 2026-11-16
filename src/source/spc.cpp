@@ -152,6 +152,12 @@ ccSpcChar::~ccSpcChar()
     }
 }
 
+// FAKEMATCH
+static int DroppedPlayer()
+{
+    return plw.pw != 0;
+}
+
 void ccSpcChar::SetActNum(int n)
 {
     actNum = n;

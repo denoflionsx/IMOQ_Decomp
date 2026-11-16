@@ -91,6 +91,12 @@ void ccThGameOver(ccTscb* tscb)
     ccOpenGameOverMenu();
 }
 
+// FAKEMATCH
+static int DroppedCount()
+{
+    return ccSys->count;
+}
+
 unsigned char ccGameOverNoise::Main()
 {
     if (MainSW) {

@@ -727,6 +727,12 @@ int ccSkill::Main()
     return endFlag;
 }
 
+// FAKEMATCH
+static int DroppedGameArea()
+{
+    return game->GetArea();
+}
+
 void ccSkill::NoteEventAffect(unsigned int a)
 {
     short p1;

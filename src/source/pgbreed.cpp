@@ -1796,6 +1796,12 @@ void ccPGuso::adultSetup()
     AddInuCount(localID);
 }
 
+// FAKEMATCH
+static int DroppedPlayer()
+{
+    return plw.pw != 0;
+}
+
 // Level 0-1 chick, 2-3 young pig, 4 adult
 void ccPGuso::changeAnmPG(int anmNo, int level)
 {

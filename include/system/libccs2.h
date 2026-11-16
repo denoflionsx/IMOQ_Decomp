@@ -169,6 +169,175 @@ public:
     char name[32];
 }; /* size 0x20 */
 
+class CCSTRM_PCM {
+public:
+    unsigned int myID;
+    unsigned char type;
+    unsigned char bitNum;
+    unsigned char trackType;
+    unsigned int dataNum;
+    unsigned int dataSize;
+}; /* size 0x10 */
+
+class CCSTRM_FSET_PCM {
+public:
+    unsigned int myID;
+    unsigned short dataNum;
+    unsigned int dataSize;
+}; /* size 0xC */
+
+class CCSTRM_EFF {
+public:
+    unsigned int myID;
+    unsigned int texID;
+    unsigned short flag;
+    signed short zoffs;
+    unsigned char aref;
+    unsigned char pad0;
+    unsigned short patNum;
+    float x0;
+    float y0;
+    float x1;
+    float y1;
+    unsigned short w;
+    unsigned short h;
+};
+
+class CCSTRM_HIT {
+public:
+    unsigned int myID;
+    unsigned int parentID;
+    unsigned short hmatNum;
+    signed short pad0;
+    unsigned int totalVertexNum;
+};
+
+class CCSTRM_FSET_OBJ {
+public:
+    unsigned int myID;
+    unsigned int flag;
+    float tx;
+    float ty;
+    float tz;
+    float rx;
+    float ry;
+    float rz;
+    float sx;
+    float sy;
+    float sz;
+    float transparency;
+    unsigned int dispSW;
+};
+
+class CCSTRM_BBOX {
+public:
+    unsigned int myID;
+    unsigned int modelID;
+    float minX;
+    float minY;
+    float minZ;
+    float maxX;
+    float maxY;
+    float maxZ;
+}; /* size 0x20 */
+
+class CCSTRM_SHADOW {
+public:
+    unsigned int myID;
+    unsigned short buffx;
+    unsigned short buffy;
+    unsigned short buffw;
+    unsigned short buffh;
+    unsigned short zbuffx;
+    unsigned short zbuffy;
+    unsigned char multi;
+    unsigned char shift;
+    unsigned short pad0;
+    float length;
+}; /* size 0x18 */
+
+class CCSTRM_FSET_MORPHER {
+public:
+    unsigned int myID;
+    unsigned short targetNum;
+    unsigned short pad0;
+}; /* size 0x8 */
+
+class CCSTRM_FSET_MORPHER_TBL {
+public:
+    unsigned int targetID;
+    float blendRate;
+}; /* size 0x8 */
+
+class CCSTRM_FSET_SHADOW {
+public:
+    unsigned int myID;
+    float rx;
+    float ry;
+    float rz;
+    float transparency;
+}; /* size 0x14 */
+
+class CCSTRM_FB_PAGE {
+public:
+    unsigned int myID;
+    unsigned int infoNum;
+}; /* size 0x8 */
+
+class CCSTRM_FB_PAGE_INFO {
+public:
+    unsigned char px;
+    unsigned char py;
+    unsigned char pw;
+    unsigned char ph;
+    unsigned char type;
+    unsigned char pad0[3];
+}; /* size 0x8 */
+
+class CCSTRM_FB_RECT {
+public:
+    unsigned int myID;
+    unsigned char type;
+    unsigned char pad0[3];
+    unsigned short fx;
+    unsigned short fy;
+    unsigned short w;
+    unsigned short h;
+}; /* size 0x10 */
+
+class CCSTRM_BLT_GRP {
+public:
+    unsigned int myID;
+    unsigned int texNum;
+}; /* size 0x8 */
+
+class CCSTRM_PARTICLE {
+public:
+    unsigned int myID;
+    unsigned int parentID;
+    unsigned short type;
+    short pad0;
+}; /* size 0xC */
+
+class CCSTRM_DUMMY_POS {
+public:
+    unsigned int myID;
+    float x;
+    float y;
+    float z;
+}; /* size 0x10 */
+
+class CCSTRM_DUMMY_POSROT {
+public:
+    unsigned int myID;
+    float tx;
+    float ty;
+    float tz;
+    float rx;
+    float ry;
+    float rz;
+}; /* size 0x1C */
+
 extern ccStream* pcmTransStream;
 
 inline void* GetSubst(ccAnm* anm, char* name)

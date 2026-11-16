@@ -653,6 +653,12 @@ unsigned int fieldrand(unsigned int range)
     return seed % range;
 }
 
+// FAKEMATCH
+static int DroppedCount()
+{
+    return ccSys->count;
+}
+
 void MoveTexture(MOVETEX* tex, ccStream* ccs)
 {
     ccMaterial* mat;
