@@ -890,14 +890,14 @@ void ccDLSort::Add(float z, _sceDmaTag* headTag, _sceDmaTag* tailTag)
         for (nxt = root; nxt;) {
             now = nxt;
             if (z > nxt->z) {
-                nxt = nxt->back;
+                nxt = nxt->GetBack();
                 if (nxt == 0) {
                     now->back = node;
                     return;
                 }
             }
             else {
-                nxt = nxt->front;
+                nxt = nxt->GetFront();
                 if (nxt == 0) {
                     now->front = node;
                     return;

@@ -108,6 +108,16 @@ public:
     /* 0x10 */ _sceDmaTag* tailTag;
 
     void StoreDLNode(ccDrawPacketCtrl* packetCtrl);
+
+    ccDLSortNode* GetFront()
+    {
+        return front;
+    }
+
+    ccDLSortNode* GetBack()
+    {
+        return back;
+    }
 }; /* size 0x14 */
 
 class ccBufferSamplingBox {
