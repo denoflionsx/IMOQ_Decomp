@@ -458,6 +458,7 @@ ccAnmChunk::~ccAnmChunk()
     ccFree(parentTbl);
 }
 
+ccMaterial defaultMaterial;
 ccCam defaultCamera;
 ccDistantLight defaultDistantLight;
 ccBltGrpChunk* ccBltGrpChunk::root;
@@ -2413,6 +2414,34 @@ void ccEff::Draw(float* pos, unsigned short patNum)
     Draw(patNum);
 }
 
+int ccModel::CheckBoundingBox(float lw[4][4])
+{
+    sceVu0FMATRIX m;
+
+    if (bbox) {
+        sceVu0MulMatrix(m, ccLayer::active->view->world_screen, lw);
+        if (!_ccCheckBoundingBoxEx((sceVu0FVECTOR*)bbox, ccLayer::active->view, m, (spointer)mc0_CheckBoundingBox >> 3)) {
+            return 0;
+        }
+
+        return 1;
+    }
+
+    return 1;
+}
+
+class ccNoize : public ccModifier {
+public:
+    /* 0x10 */ float scale;
+
+    ~ccNoize();
+}; /* size 0x14 */
+
+// FAKEMATCH
+ccNoize::~ccNoize()
+{
+}
+
 extern unsigned int mc_DrawEff[];
 
 inline void* zzGetWork(ccDrawPacketCtrl* c, int size)
@@ -3981,22 +4010,6 @@ void ccObj::Draw(float tp)
 
         ccSys->spadAdrs = (upointer)param;
     }
-}
-
-inline int ccModel::CheckBoundingBox(float lw[4][4])
-{
-    sceVu0FMATRIX m;
-
-    if (bbox) {
-        sceVu0MulMatrix(m, ccLayer::active->view->world_screen, lw);
-        if (!_ccCheckBoundingBoxEx((sceVu0FVECTOR*)bbox, ccLayer::active->view, m, (spointer)mc0_CheckBoundingBox >> 3)) {
-            return 0;
-        }
-
-        return 1;
-    }
-
-    return 1;
 }
 
 int ccObj::CheckBoundingBox()

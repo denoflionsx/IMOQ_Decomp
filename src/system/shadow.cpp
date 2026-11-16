@@ -465,8 +465,6 @@ static inline void SetRefTag(sceDmaTag* t, void* data, unsigned int size)
     t->next = (sceDmaTag*)data;
 }
 
-ccShadowPacket* ccShadowPacket::root;
-
 inline void CopyIVector(int* dst, int* src)
 {
     dst[0] = src[0];
@@ -1051,6 +1049,8 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
 
     ccSys->spadAdrs = (upointer)s;
 }
+
+ccShadowPacket* ccShadowPacket::root;
 
 void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, short tpsm, unsigned char tw, unsigned char th)
 {

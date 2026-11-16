@@ -825,6 +825,11 @@ public:
     /* 0x16 */ unsigned short v;
 
     void Init(ccMaterialChunk* chunk);
+
+    ccMaterial()
+    {
+    }
+
     // Copy shares chunks; owns nothing
     ccMaterial(const ccMaterial& m)
     {
