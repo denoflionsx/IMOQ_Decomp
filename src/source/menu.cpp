@@ -969,6 +969,12 @@ static inline void DrainAlpha4(ccMenuCtrl* m)
 }
 
 // Menu and HUD (minimap, gauges, party panels), every frame
+// Random noise level, 4 to 13
+static inline int NoizRand()
+{
+    return rand() % 10 + 4;
+}
+
 void ccMenuCtrl::Disp()
 {
     ccMenuList* ml;
@@ -2373,8 +2379,8 @@ void ccMenuCtrl::Disp()
             if (!(ccSys->count & 0xF)) {
                 int r;
 
-                r = rand() % 10 + 4;
-                menuNoiz->SetNoiz(r, 255, rand() % 10 + 4);
+                r = NoizRand();
+                menuNoiz->SetNoiz(r, 255, NoizRand());
             }
         }
         else if (pgRideFlag || (!menuStatus && CheckMenuType() == -1 && !forbid && !eventMng->status)) {
