@@ -1053,12 +1053,23 @@ void ccCam::SetMatrix_PosTarget(float* pos, float* view)
     ccSys->spadAdrs = (upointer)s;
 }
 
-// FAKEMATCH: unscheduled copy
-#pragma schedule off
-ccCam::~ccCam()
+class ccDebugCam {
+public:
+    /* 0x00 */ ccCam cam;
+    /* 0x50 */ sceVu0FMATRIX matrix;
+    /* 0x90 */ unsigned char flag;
+    /* 0x91 */ unsigned char type;
+    /* 0x94 */ float spd;
+}; /* size 0xa0 */
+
+// FAKEMATCH
+static void DroppedDebugCam(ccDebugCam* debugCam)
 {
+    ccCam cams[2];
+
+    debugCam->flag = 0;
 }
-#pragma schedule on
+
 // vmm is 12-bit fixed point
 void ccBbox_SetBox(ccBbox* bbox, ccVertexMinMum* vmm, float scale)
 {

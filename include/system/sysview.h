@@ -19,10 +19,8 @@ public:
     /* 0x0C */ float viewRange;
     /* 0x10 */ sceVu0FVECTOR matrix[4];
 
-#ifdef LIBCC3D_IMPL
-    // libcc3d defines the destructor and never constructs defaultCamera
-    ~ccCam();
-#else
+#ifndef LIBCC3D_IMPL
+    // Not in libcc3d's view: it never constructs defaultCamera
     ccCam()
     {
         Init(0);
@@ -33,10 +31,11 @@ public:
         Init(chunk);
     }
 
+#endif
     ~ccCam()
     {
     }
-#endif
+
     void Init(ccCamChunk* chunk);
     void SetMatrix_PosRotXYZDebug(float* pos, float* rot, float (*debugMat)[4]);
     void SetMatrix_PosRotXYZ(float* pos, float* rot);
