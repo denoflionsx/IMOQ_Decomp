@@ -258,10 +258,10 @@ void ccGame::ChangeArea(int a, int n)
     }
 }
 
-static inline int FadeScreen(int t, int c0, int c1)
+static inline void FadeScreen(int& fn, int t, int c0, int c1)
 {
 #pragma stale_hascall(0, 1, 1, 1)
-    return game->fade->EntryFade(t, c0, c1, 0.0f, 0.0f, 512.0f, 384.0f);
+    fn = game->fade->EntryFade(t, c0, c1, 0.0f, 0.0f, 512.0f, 384.0f);
 }
 
 int ccGame::CheckSceneReplace()
@@ -709,7 +709,7 @@ static void ccSetupGameCtrl()
 
     game->enableReset = 0;
     ccStoreSpcCondition();
-    fn = FadeScreen(10, 0, 0x80000000);
+    FadeScreen(fn, 10, 0, 0x80000000);
     while (game->fade->CheckFade(fn)) {
         game->fade->SendPacket();
         ccBreathThread(1);
