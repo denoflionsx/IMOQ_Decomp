@@ -56,24 +56,32 @@ typedef struct {
     /* 0x20 */ unsigned char name[32];
 } mwOverlayHeader; /* size 0x40 */
 
+// Clears the BSS after the loaded image and runs the overlay's static constructors
+static void mwStartOverlay(void** ppAddress, int size)
+{
+    mwOverlayHeader* hdr;
+    int bss;
+
+    hdr = (mwOverlayHeader*)*ppAddress;
+    bss = hdr->sz_bss;
+    FlushCache(2);
+    if (bss) {
+        *ppAddress = (char*)*ppAddress + size;
+        memset(*ppAddress, 0, bss);
+    }
+
+    __initialize_cpp_rts((StaticInitializer*)hdr->_static_init, (StaticInitializer*)hdr->_static_init_end, 0, 0);
+}
+
 int mwLoadOverlay(char* pFilePath, void* pAddress)
 {
     int size;
     int result;
-    mwOverlayHeader* hdr; // FAKEMATCH: extra local
 
     result = 0;
     size = mwBload(pFilePath, pAddress);
     if (size > 0) {
-        hdr = (mwOverlayHeader*)pAddress;
-        result = hdr->sz_bss;
-        FlushCache(2);
-        if (result) {
-            pAddress = (char*)pAddress + size;
-            memset(pAddress, 0, result);
-        }
-
-        __initialize_cpp_rts((StaticInitializer*)hdr->_static_init, (StaticInitializer*)hdr->_static_init_end, 0, 0);
+        mwStartOverlay(&pAddress, size);
         result = 1;
     }
 
