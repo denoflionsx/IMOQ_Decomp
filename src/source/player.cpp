@@ -591,7 +591,7 @@ int ccPlayer::ControlMove()
         }
 
         if (pow) {
-            // FAKEMATCH: not a retail local
+            // FAKEMATCH: extra local
             float dd;
 
             if (skillStatus) {

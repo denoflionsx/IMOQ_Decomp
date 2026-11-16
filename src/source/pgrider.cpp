@@ -238,7 +238,7 @@ static void ccPuccigusoExit()
             camTypeLock = 1;
             ccDeleteCmnd(pcgs);
             pcgs->bodyHit.HitDisable();
-            // FAKEMATCH: not retail locals
+            // FAKEMATCH: extra locals
             y = x = 0.0f;
 #pragma stale_hascall(0, 0, 0, 1, 1)
             fd = scFadeDef->EntryFade(10, 0, 0x80000000, x, y, 512.0f, 384.0f);

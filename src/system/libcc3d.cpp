@@ -2551,7 +2551,7 @@ void ccEff::Draw(unsigned short patNum)
     sceVu0TransMatrix(s->m0, s->m0, pos);
     sceVu0MulMatrix(s->m0, view->world_screen, s->m0);
 
-    // FAKEMATCH: shared limit local
+    // FAKEMATCH: shared local
     lim = view->bboxClipMin[3];
     if (!(s->m0[3][3] < lim) && (lim = view->bboxClipMax[3], s->m0[3][3] <= lim)) {
         dl = (ccEffPac0*)zzGetWork(&layer->packetCtrl, sizeof(ccEffPac0));

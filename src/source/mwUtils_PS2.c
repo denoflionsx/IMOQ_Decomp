@@ -48,7 +48,7 @@ int mwLoadOverlay(char* pFilePath, void* pAddress)
 {
     int size;
     int result;
-    int* hdr; // FAKEMATCH: not a retail local
+    int* hdr; // FAKEMATCH: extra local
 
     result = 0;
     size = mwBload(pFilePath, pAddress);

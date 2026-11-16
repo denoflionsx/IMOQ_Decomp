@@ -5920,7 +5920,7 @@ int ccAISystem::SendMessage(ccAISysMsg* m)
 {
     int i;
     int result;
-    int sender; // FAKEMATCH: not a retail local
+    int sender; // FAKEMATCH: extra local
 
     result = 0;
     sender = m->sender;

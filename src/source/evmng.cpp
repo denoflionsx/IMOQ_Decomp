@@ -564,7 +564,7 @@ static inline void ChangeMessage(ccMessage* message, ccMsgData* m, char* name, i
     message->Change(m, name, grp, msgnum);
 }
 
-// FAKEMATCH: m0 by reference
+// FAKEMATCH
 static inline void ChangeInfoInstant(ccMessage* message, char*& m0, char* m1, char* m2, int grp, int msgnum)
 {
     message->ChangeInfo(m0, m1, m2, 0, grp, msgnum);
@@ -2198,7 +2198,7 @@ static inline void ShowInfo8(ccEvMsgData* sm, ccLayer*& msgLayer, int grp, ccEvM
     }
 }
 
-// FAKEMATCH: do-while
+// FAKEMATCH
 static inline void ShowInfo9(ccEvMsgData* sm, ccLayer*& msgLayer, int grp, ccEvMessage* eos, int& i)
 {
     char* m0 = ccKanjiStrSeparate(sm->str, 0);
@@ -2295,7 +2295,7 @@ static inline void ShowInfo9(ccEvMsgData* sm, ccLayer*& msgLayer, int grp, ccEvM
     } while (0);
 }
 
-// FAKEMATCH: extra inline level
+// FAKEMATCH
 static inline void Wrap9(ccEvMsgData* sm, ccLayer*& msgLayer, int grp, ccEvMessage* eos, int& i)
 {
     ShowInfo9(sm, msgLayer, grp, eos, i);
@@ -6578,7 +6578,7 @@ void ccEvent::SetEventPoint(int floor, int block, int evnum)
     }
 }
 
-// FAKEMATCH: GetEnemy copy, volatile read
+// FAKEMATCH: GetEnemy copy
 static inline ccEntryObj* CamGetEnemy(int code)
 {
     ccEntryObj* ch;
