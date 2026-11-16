@@ -5602,6 +5602,12 @@ void DUNGEON::GetBanRoom(BLOCKOBJECT_INFO* info)
     info->lvl = -1;
 }
 
+// FAKEMATCH
+static int DroppedBG()
+{
+    return worldman->GetBG();
+}
+
 static int CheckBossEffect()
 {
     switch (game->field) {
