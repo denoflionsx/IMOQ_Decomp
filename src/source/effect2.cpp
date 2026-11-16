@@ -5314,6 +5314,22 @@ ccSoilUpheavalElement::ccSoilUpheavalElement(int type)
     SetFade(0.0f, 1.0f, 8.0f);
 }
 
+// Fragments, dust and flash as the rock breaks out, and the summoning ring
+static inline void SoilBurst(ccSoilUpheavalElement* e)
+{
+    float r[4];
+
+    ClearVector(r);
+    r[0] = DEG2RAD(-0x4000);
+    r[2] = ccRandF(3.1415927f);
+    effUpheavalFragment(e->m_pos, r, 40.0f, 2, 0);
+    effRadiateSomething2(e->m_pos, r, 45.0f, e->m_attr, 4);
+    ClearVector(r);
+    r[0] = DEG2RAD(-0x4000);
+    effUpheavalFlash(e->m_pos, r, 40.0f, 6, 0);
+    effSummonRingElement(e->m_sp, e->m_dirc, 0xCA);
+}
+
 void ccSoilUpheavalElement::Draw()
 {
     ccClump* rock = &m_rock;
@@ -5361,17 +5377,7 @@ void ccSoilUpheavalElement::Draw()
             AnimateFade();
         }
         else {
-            float r[4];
-
-            ClearVector(r);
-            r[0] = DEG2RAD(-0x4000);
-            r[2] = ccRandF(3.1415927f);
-            effUpheavalFragment(m_pos, r, 40.0f, 2, 0);
-            effRadiateSomething2(m_pos, r, 45.0f, m_attr, 4);
-            ClearVector(r);
-            r[0] = DEG2RAD(-0x4000);
-            effUpheavalFlash(m_pos, r, 40.0f, 6, 0);
-            effSummonRingElement(m_sp, m_dirc, 0xCA);
+            SoilBurst(this);
             SetFade(1.0f, 0.0f, 10.0f);
             m_proccess++;
         }
