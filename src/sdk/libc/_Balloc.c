@@ -27,7 +27,6 @@ _Bigint* Balloc(struct _reent* ptr, int k)
     _Bigint* rv;
 
     if (ptr->_freelist == 0) {
-
         ptr->_freelist = (struct _Bigint**)_calloc_r(ptr, sizeof(struct _Bigint*), _Kmax + 1);
         if (ptr->_freelist == 0) {
             return 0;
@@ -64,7 +63,8 @@ void Bfree(struct _reent* ptr, _Bigint* v)
 _Bigint* multadd(struct _reent* ptr, _Bigint* b, int m, int a)
 {
     int i, wds;
-    __ULong *x, y;
+    __ULong* x;
+    __ULong y;
     __ULong xi, z;
     _Bigint* b1;
 
@@ -227,7 +227,13 @@ _Bigint* mult(struct _reent* ptr, _Bigint* a, _Bigint* b)
     _Bigint* c;
     int k, wa, wb, wc;
     __ULong carry, y, z;
-    __ULong *x, *xa, *xae, *xb, *xbe, *xc, *xc0;
+    __ULong* x;
+    __ULong* xa;
+    __ULong* xae;
+    __ULong* xb;
+    __ULong* xbe;
+    __ULong* xc;
+    __ULong* xc0;
     __ULong z2;
 
     if (a->_wds < b->_wds) {
@@ -294,7 +300,9 @@ _Bigint* mult(struct _reent* ptr, _Bigint* a, _Bigint* b)
 
 _Bigint* pow5mult(struct _reent* ptr, _Bigint* b, int k)
 {
-    _Bigint *b1, *p5, *p51;
+    _Bigint* b1;
+    _Bigint* p5;
+    _Bigint* p51;
     int i;
 
     static _CONST int p05[3] = { 5, 25, 125 };
@@ -308,7 +316,6 @@ _Bigint* pow5mult(struct _reent* ptr, _Bigint* b, int k)
     }
 
     if (!(p5 = ptr->_p5s)) {
-
         p5 = ptr->_p5s = i2b(ptr, 625);
         p5->_next = 0;
     }
@@ -339,7 +346,10 @@ _Bigint* lshift(struct _reent* ptr, _Bigint* b, int k)
 {
     int i, k1, n, n1;
     _Bigint* b1;
-    __ULong *x, *x1, *xe, z;
+    __ULong* x;
+    __ULong* x1;
+    __ULong* xe;
+    __ULong z;
 
     n = k >> 5;
     k1 = b->_k;
@@ -380,7 +390,10 @@ _Bigint* lshift(struct _reent* ptr, _Bigint* b, int k)
 
 int cmp(_Bigint* a, _Bigint* b)
 {
-    __ULong *xa, *xa0, *xb, *xb0;
+    __ULong* xa;
+    __ULong* xa0;
+    __ULong* xb;
+    __ULong* xb0;
     int i, j;
 
     i = a->_wds;
@@ -411,7 +424,11 @@ _Bigint* diff(struct _reent* ptr, _Bigint* a, _Bigint* b)
     _Bigint* c;
     int i, wa, wb;
     __Long borrow, y;
-    __ULong *xa, *xae, *xb, *xbe, *xc;
+    __ULong* xa;
+    __ULong* xae;
+    __ULong* xb;
+    __ULong* xbe;
+    __ULong* xc;
     __Long z;
 
     i = cmp(a, b);
@@ -499,7 +516,11 @@ double ulp(double _x)
 
 double b2d(_Bigint* a, int* e)
 {
-    __ULong *xa, *xa0, w, y, z;
+    __ULong* xa;
+    __ULong* xa0;
+    __ULong w;
+    __ULong y;
+    __ULong z;
     int k;
     union double_union d;
 #define d0 word0(d)
@@ -539,7 +560,9 @@ _Bigint* d2b(struct _reent* ptr, double _d, int* e, int* bits)
     union double_union d;
     _Bigint* b;
     int de, i, k;
-    __ULong *x, y, z;
+    __ULong* x;
+    __ULong y;
+    __ULong z;
 
     d.d = _d;
 #define d0 word0(d)

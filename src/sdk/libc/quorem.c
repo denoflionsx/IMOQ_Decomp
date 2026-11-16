@@ -36,7 +36,10 @@ static int quorem(_Bigint* b, _Bigint* S)
     int n;
     __Long borrow, y;
     __ULong carry, q, ys;
-    __ULong *bx, *bxe, *sx, *sxe;
+    __ULong* bx;
+    __ULong* bxe;
+    __ULong* sx;
+    __ULong* sxe;
     __Long z;
     __ULong si, zs;
 
@@ -119,9 +122,15 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
     __Long L;
     int denorm;
     __ULong x;
-    _Bigint *b, *b1, *delta, *mlo, *mhi, *S;
+    _Bigint* b;
+    _Bigint* b1;
+    _Bigint* delta;
+    _Bigint* mlo;
+    _Bigint* mhi;
+    _Bigint* S;
     double ds;
-    char *s, *s0;
+    char* s;
+    char* s0;
 
     d.d = _d;
     if (ptr->_result) {

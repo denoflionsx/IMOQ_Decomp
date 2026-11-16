@@ -671,7 +671,9 @@ extern char* _dtoa_r(struct _reent*, double, int, int, int*, int*, char**);
 static char* cvt(struct _reent* data, double value, int ndigits, int flags, char* sign, int* decpt, int ch, int* length)
 {
     int mode, dsgn;
-    char *digits, *bp, *rve;
+    char* digits;
+    char* bp;
+    char* rve;
     union double_union tmp;
 
     if (ch == 'f') {
@@ -722,7 +724,8 @@ static char* cvt(struct _reent* data, double value, int ndigits, int flags, char
 
 static int exponent(char* p0, int exp, int fmtch)
 {
-    char *p, *t;
+    char* p;
+    char* t;
     char expbuf[MAXEXP];
 
     p = p0;

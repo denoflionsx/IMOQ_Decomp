@@ -125,7 +125,6 @@ void ccSetOutputMode(int mode)
 
 void ccSndChangeOption()
 {
-
     if (ccSnd->changeBgmVol != 0) {
         if (game->status == 5) {
             switch (game->area) {

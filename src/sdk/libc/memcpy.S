@@ -115,8 +115,7 @@ $L13:
 	addu	$6,$6,-1
 	addu	$5,$5,1
 	sb	$2,0($3)
-	/* Retail revision: this tail-loop instruction precedes the branch in reorder mode, */
-	/* so the assembler leaves a nop in the delay slot. */
+	/* Before the branch in retail's revision, so the delay slot keeps a nop */
 	addu	$3,$3,1
 	bne	$6,$4,$L13
 
