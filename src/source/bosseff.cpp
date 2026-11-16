@@ -264,6 +264,15 @@ void ccBossBlur::Main()
     }
 }
 
+// FAKEMATCH
+static int DroppedLayerField()
+{
+    ccView* view;
+
+    view = sysLayer.view;
+    return view != 0 && game->field != 0;
+}
+
 void ccThBossEffectDelete(void* data)
 {
     delete (ccBossEffManager*)data;
@@ -4227,6 +4236,59 @@ void ccBossEffThunderStorm::Draw()
     }
 }
 
+class ccBossEffRoringFoton : public ccIBossEff {
+public:
+    class FOTON_T {
+    public:
+        /* 0x00 */ sceVu0FVECTOR pos;
+        /* 0x10 */ sceVu0FVECTOR dirc;
+        /* 0x20 */ unsigned short pat;
+        /* 0x22 */ unsigned short patNum;
+        /* 0x24 */ ccEff* foton;
+        /* 0x28 */ ccParticleGenerator* gp;
+    }; /* size 0x30 */
+
+    /* 0x10 */ sceVu0FVECTOR m_pos;
+    /* 0x20 */ sceVu0FVECTOR m_spd;
+    /* 0x30 */ sceVu0FVECTOR m_rot;
+    /* 0x40 */ sceVu0FMATRIX m_mat;
+    /* 0x80 */ float m_radius;
+    /* 0x84 */ int m_actCount;
+    /* 0x88 */ int m_tblNum;
+    /* 0x8C */ FOTON_T* m_foton;
+
+    ccBossEffRoringFoton(float* pos, int num);
+    ~ccBossEffRoringFoton();
+    void Draw();
+}; /* size 0x90 */
+
+// FAKEMATCH
+ccBossEffRoringFoton::ccBossEffRoringFoton(float* pos, int num)
+{
+    ccParticleForceFieldParam* ff;
+    int i;
+
+    m_tblNum = num;
+    m_foton = new FOTON_T[num];
+    sceVu0CopyVector(m_pos, pos);
+    for (i = 0; i < num; i++) {
+        ff = g_energyOutForceField;
+        m_foton[i].gp = new ccParticleGenerator(g_energyOutGenerator, ff, 0, 0, 0);
+    }
+}
+
+// FAKEMATCH
+ccBossEffRoringFoton::~ccBossEffRoringFoton()
+{
+    delete[] m_foton;
+}
+
+// FAKEMATCH
+void ccBossEffRoringFoton::Draw()
+{
+    sceVu0AddVector(m_rot, m_rot, m_spd);
+}
+
 // FAKEMATCH
 static ccEff* DroppedCorona()
 {
@@ -4312,43 +4374,6 @@ ccBossEffBrightMagicSquare::ccBossEffBrightMagicSquare(float* sp, float* dirc, f
     }
 
     m_bEnabled = 1;
-}
-
-class ccBossEffRoringFoton : public ccIBossEff {
-public:
-    class FOTON_T {
-    public:
-        /* 0x00 */ sceVu0FVECTOR pos;
-        /* 0x10 */ sceVu0FVECTOR dirc;
-        /* 0x20 */ unsigned short pat;
-        /* 0x22 */ unsigned short patNum;
-        /* 0x24 */ ccEff* foton;
-        /* 0x28 */ ccParticleGenerator* gp;
-    }; /* size 0x30 */
-
-    /* 0x10 */ sceVu0FVECTOR m_pos;
-    /* 0x20 */ sceVu0FVECTOR m_spd;
-    /* 0x30 */ sceVu0FVECTOR m_rot;
-    /* 0x40 */ sceVu0FMATRIX m_mat;
-    /* 0x80 */ float m_radius;
-    /* 0x84 */ int m_actCount;
-    /* 0x88 */ int m_tblNum;
-    /* 0x8C */ FOTON_T* m_foton;
-
-    ~ccBossEffRoringFoton();
-    void Draw();
-}; /* size 0x90 */
-
-// FAKEMATCH
-ccBossEffRoringFoton::~ccBossEffRoringFoton()
-{
-    delete[] m_foton;
-}
-
-// FAKEMATCH
-void ccBossEffRoringFoton::Draw()
-{
-    sceVu0AddVector(m_rot, m_rot, m_spd);
 }
 
 ccBossEffBrightMagicSquare::~ccBossEffBrightMagicSquare()
