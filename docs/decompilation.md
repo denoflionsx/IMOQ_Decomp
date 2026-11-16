@@ -1700,6 +1700,13 @@ was usually an inline's body. Its arguments evaluate right to left; when retail 
 statement order, the values were computed inside the inline, whose locals may need reverse
 declaration to take retail's registers (`ccPGuso::JudgeGrowth`, `SoilBurst`). A `?:` into a
 local merges it (`tmp = x < 0 ? (short)-x : x`); an if/else keeps its record.
+A local tested in a condition (`(data = material)`) keeps its own register, while a copy made
+inside the block (`if (material) { data = material; ...`) merges as in `ccMmat::Duplicate`.
+Literal arguments retail recorded through locals were assigned in the argument list
+(`ccBossEffNeedleCreate(npos, 0.0f, v = 50.0f, vr = 0.3f, ...)`); assigning them first
+loads those literals ahead of the call's own. The four `const float` locals of
+`ccEffect::Main` load from the literal pool as retail does but get no record, where retail
+has one; a plain `float` gets the record and loads with `lui`, so they are still open.
 
 Locals that inline assembly reads are recorded in `r2` when they are operands of a
 GCC-style `__asm__` statement; an MWCC `asm {}` block that names them gives them registers,
