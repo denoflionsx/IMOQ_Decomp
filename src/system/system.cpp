@@ -58,9 +58,6 @@ extern unsigned int ccInitDL_dsmE __attribute__((section(".vudata")));
 extern unsigned int mcVu0_Top __attribute__((section(".vudata")));
 static void ccRefrashDL();
 
-float ccDefAmbientColor[4] = { 0.35f, 0.35f, 0.35f, 0.0f };
-float ccDefLightColor[4] = { 0.65f, 0.65f, 0.65f, 0.0f };
-float ccDefBlackColor[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
 sceVu0FVECTOR col255to1Vector = { 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f };
 sceVu0FVECTOR FZeroVector = { 0.0f, 0.0f, 0.0f, 0.0f };
 sceVu0FVECTOR FZeroPosition = { 0.0f, 0.0f, 0.0f, 1.0f };
@@ -125,16 +122,6 @@ inline void ccFlipLayerAll()
         if (!l->flipFlag) {
             l->page = (l->page + 1) & 1;
         }
-    }
-}
-
-inline void ccAddIntcHandlers()
-{
-    INTCList* e;
-
-    for (e = IntcList; e->cause; e++) {
-        AddIntcHandler(e->cause, e->handler, -1);
-        EnableIntc(e->cause);
     }
 }
 
@@ -220,6 +207,21 @@ static void VSyncCallBack()
     ExitHandler();
 }
 
+static void ccAddIntcHandlers()
+{
+    INTCList* e;
+
+    for (e = IntcList; e->cause; e++) {
+        AddIntcHandler(e->cause, e->handler, -1);
+        EnableIntc(e->cause);
+    }
+}
+
+static void ccAddDmacHandlers()
+{
+    AddDmacHandler(1, (int (*)(int))DmacVIF1, 0);
+}
+
 void InitCCSys()
 {
     unsigned int* data;
@@ -250,7 +252,7 @@ void InitCCSys()
     }
 
     ccFree(data);
-    AddDmacHandler(1, (int (*)(int))DmacVIF1, 0);
+    ccAddDmacHandlers();
     ccAddIntcHandlers();
     ccSys = new ccSystem;
     ccSys->Init();

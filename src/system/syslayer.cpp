@@ -83,23 +83,6 @@ public:
 }; /* size 0x130 */
 typedef char check_size_BuffTransPacket[sizeof(BuffTransPacket) == 0x130 ? 1 : -1];
 
-unsigned char* ccDrawPacket::checkAdrs;
-int ccDrawPacket::checkSize;
-ccDrawPacketTag* ccDrawPacket::checkTag;
-ccDrawPacketTag** ccDrawPacket::checkRoot;
-unsigned short ccDrawPacket::delGrpNum;
-ccView* ccView::root;
-ccDrawEnv* cc3d;
-ccDrawEnv* ccDrawEnv::active;
-ccDLSortNode* ccDLSort::buffTop;
-ccDLSortNode* ccDLSort::buffNow;
-ccDLSortNode* ccDLSort::buffEnd;
-ccLayer* ccLayer::root;
-ccLayer* ccLayer::active;
-
-ccDrawPacketTag* ccDrawPacket::delGrpTbl[64];
-ccLayer sysLayer;
-
 inline void* GetLayerWork(ccLayer* layer, unsigned int size0, unsigned int size1)
 {
     ccDrawPacketTag*& grpRoot = layer->packetCtrl.useGrp->grpRoot;
@@ -766,6 +749,10 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
 }
 
 #pragma dont_inline on
+ccDLSortNode* ccDLSort::buffTop;
+ccDLSortNode* ccDLSort::buffNow;
+ccDLSortNode* ccDLSort::buffEnd;
+
 void ccDLSortNode::StoreDLNode(ccDrawPacketCtrl* packetCtrl)
 {
     if (front) {
@@ -814,6 +801,11 @@ void ccDLSort::Add(float z, _sceDmaTag* headTag, _sceDmaTag* tailTag)
         return;
     }
 }
+
+ccLayer* ccLayer::root;
+ccLayer* ccLayer::active;
+
+ccLayer sysLayer;
 
 void ccLayer::Init(short pri, ccView* view)
 {

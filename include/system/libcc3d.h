@@ -336,6 +336,8 @@ public:
 }; /* size 0xe0 */
 typedef char check_size_ccDistantLight[sizeof(ccDistantLight) == 0xe0 ? 1 : -1];
 
+extern ccDistantLight defaultDistantLight;
+
 class ccOmniLight : public ccLight {
 public:
     /* 0xB0 */ sceVu0FVECTOR color;

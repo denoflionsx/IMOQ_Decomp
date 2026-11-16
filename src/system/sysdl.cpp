@@ -2,6 +2,12 @@
 #include "system/sysdl.h"
 
 ccDrawPacket* ccDrawPacket::root;
+unsigned char* ccDrawPacket::checkAdrs;
+int ccDrawPacket::checkSize;
+ccDrawPacketTag* ccDrawPacket::checkTag;
+ccDrawPacketTag** ccDrawPacket::checkRoot;
+ccDrawPacketTag* ccDrawPacket::delGrpTbl[64];
+unsigned short ccDrawPacket::delGrpNum;
 
 void ccDrawPacket::Init(int size)
 {

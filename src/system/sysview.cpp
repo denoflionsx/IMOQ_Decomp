@@ -5,6 +5,8 @@
 #include "system/sysview.h"
 #include "system/system.h"
 
+ccView* ccView::root;
+
 void ccView::GetWindowPos(int* pos)
 {
     pos[0] = scissor.SCAX0 << 4;

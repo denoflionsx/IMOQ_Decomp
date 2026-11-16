@@ -280,9 +280,9 @@ typedef char check_size_ccSystem[sizeof(ccSystem) == 0xe40 ? 1 : -1];
 #endif
 
 extern ccSystem* ccSys;
-extern float ccDefAmbientColor[4];
-extern float ccDefLightColor[4];
-extern float ccDefBlackColor[4];
+extern sceVu0FVECTOR ccDefAmbientColor;
+extern sceVu0FVECTOR ccDefLightColor;
+extern sceVu0FVECTOR ccDefBlackColor;
 extern float col255to1Vector[4];
 extern float FZeroVector[4];
 extern float FZeroPosition[4];

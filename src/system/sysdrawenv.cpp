@@ -35,6 +35,12 @@ public:
 }; /* size 0x50 */
 typedef char check_size_SetLightMatrixWork[sizeof(SetLightMatrixWork) == 0x50 ? 1 : -1];
 
+sceVu0FVECTOR ccDefAmbientColor = { 0.35f, 0.35f, 0.35f, 0.0f };
+sceVu0FVECTOR ccDefLightColor = { 0.65f, 0.65f, 0.65f, 0.0f };
+sceVu0FVECTOR ccDefBlackColor = { 0.0f, 0.0f, 0.0f, 0.0f };
+ccDrawEnv* cc3d;
+ccDrawEnv* ccDrawEnv::active;
+
 ccDrawEnv::ccDrawEnv()
 {
     lightGrp.begin = 0;
@@ -56,6 +62,12 @@ void ccDrawEnv::Reset()
     sceVu0CopyVector(shadowVector, lightVector);
     shadowLength = 1000.0f;
     shadowAlpha = 0x80;
+}
+
+// FAKEMATCH
+static ccDistantLight* DroppedDefaultLight()
+{
+    return &defaultDistantLight;
 }
 
 void ccDrawEnv::SetMipmap(int k, int l)
