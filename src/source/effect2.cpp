@@ -130,6 +130,7 @@ static void ccElementShock(float* _pos, int attr)
         effSummonRingElement(pos, dirc, ringTex);
     }
 }
+
 ccEffectElementManager* ccEffectElementManager::m_instance;
 
 static ccParticleGeneratorParam effElementGeneratorTbl[13] = {

@@ -2713,7 +2713,6 @@ void ccMenuCtrl::ConditionIconDisp(ccChar* cmnd, float x, float y, int a)
     bta = 0;
     atr = 0;
 
-    // Reusing n0 is intentional
     n0 = cmnd->base->type;
     if (n0 & 7) {
         sprm = (ccSpcParam*)cmnd->GetPersonality();
@@ -7901,6 +7900,7 @@ void ccMenuCtrl::TargetMenu()
         break;
     }
 }
+
 static inline void DrainRoll(int& erosion)
 {
     int r = rand() % 100;
@@ -22053,6 +22053,7 @@ void ccMenuCtrl::GtTownMenuDisp()
         }
     }
 }
+
 static char* hackCrystalOn[16] = {
     "OBJ_xdhon05",
     "OBJ_xdhon06",

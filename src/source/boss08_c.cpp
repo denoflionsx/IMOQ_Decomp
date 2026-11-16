@@ -1561,6 +1561,7 @@ void ccBoss08_c::EntryKiller(int n)
         eye++;
     }
 }
+
 static char* boss08EyeAnmTbl[15] = { "ANM_ex8nut6", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 
 // Rings of 3, 5 and 8 eyes around the target
@@ -1942,6 +1943,7 @@ void ccBoss08Eye::CalcMasterCoord()
     sceVu0AddVector(posP, mposP, m_posB);
     ccTransPosP2W(pos, posP);
 }
+
 static int boss08KillerEyeActTbl[4] = { 2, 240, 17, -1 };
 static int boss08DownnerEyeActTbl[4] = { 2, 480, 17, -1 };
 static int boss08RipsEyeActTbl[4] = { 2, 960, 17, -1 };

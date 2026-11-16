@@ -2219,6 +2219,7 @@ void ccBoss03::OnThinkFall()
     }
     }
 }
+
 static char* Boss03SlaveAnmTbl[24] = {
     "ANM_ex31atc0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex31atc0", 0, 0, 0, 0,
 };

@@ -172,7 +172,6 @@ void FIELD::SetSmallMESH(int x, int y, ccModel* model)
     SetMeshHeight(this, model, vertexData, colorData, x, y);
 }
 
-// Intentional null store; keep the asm block as is
 void FIELD::SetObjectPosition2(unsigned int x, unsigned int y, int w, int h, ccClump* clump, int flatflag, float z)
 {
     int i;

@@ -2460,6 +2460,7 @@ void ccEff::Draw(float* pos, unsigned short patNum)
     this->pos[2] = pos[2];
     Draw(patNum);
 }
+
 extern unsigned int mc_DrawEff[];
 
 class ccEffPac0 {

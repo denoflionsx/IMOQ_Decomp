@@ -142,7 +142,6 @@ inline void ccResetViewFrameAll()
     }
 }
 
-// The shared ret exit is intentional
 static void DmacVIF1()
 {
     unsigned int dStat;
