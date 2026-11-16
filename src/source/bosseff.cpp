@@ -1207,7 +1207,7 @@ void ccBossEffExplode::Draw()
         transparency = 0.0f;
     }
 
-    // Retail bug: dirc is used before it is set
+    // Retail bug: dirc is read before it is set
     cmpDome->SetMatrix_PosRotZYXScale(pos, dirc, scale);
     cmpDome->SetTransparency(transparency);
     cmpDome->Draw();

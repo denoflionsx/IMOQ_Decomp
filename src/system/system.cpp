@@ -47,7 +47,7 @@ struct INTCList {
     int (*handler)(int);
 };
 
-// VIF packets from assembly, kept out of small data
+// ccInitDL.dsm's DMA data, kept out of small data
 extern unsigned int ccInitDL_dsmS __attribute__((section(".vudata")));
 extern unsigned int ccInitDL_dsmE __attribute__((section(".vudata")));
 extern unsigned int mcVu0_Top __attribute__((section(".vudata")));

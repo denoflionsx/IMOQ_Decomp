@@ -120,7 +120,7 @@ class ccModelDmaVertex;
 extern unsigned int mc_DrawShadow2[];
 extern unsigned int mc_DrawShadow3[];
 
-// VU0 bounding-box test and VU1 shadow-volume entry points (absolute addresses)
+// VU0 bounding-box and VU1 shadow entry points, from ccInitDL.dsm
 extern unsigned int mc0_CheckBoundingBoxShadow[];
 extern unsigned int mc_DrawShadow1[];
 

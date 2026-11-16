@@ -99,7 +99,7 @@ public:
     /* 0x160 */ ccModel_MatrixD1 d1;
 }; /* size 0x170 */
 
-// VU1 microprogram entry points (absolute addresses)
+// VU1 entry points, from ccInitDL.dsm
 extern unsigned int mc01_Start00[];
 extern unsigned int mc01_Start01[];
 extern unsigned int mc02_Start00[];

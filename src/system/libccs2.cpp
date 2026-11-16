@@ -228,7 +228,7 @@ inline ulong FogPrim(ulong prim, ulong sw)
     return (prim & ~0x20) | ((sw & 0xFFFF) << 5);
 }
 
-// VU1 skinned-model entry points (absolute addresses)
+// VU1 skinned-model entry points, from ccInitDL.dsm
 extern unsigned int mc03b_DrawModel0[];
 extern unsigned int mc03b_DrawModel1[];
 extern unsigned int mc03m_DrawModel0[];

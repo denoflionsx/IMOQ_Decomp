@@ -916,7 +916,7 @@ void ccMenuCtrl::InitMenuList()
 
 // Added to a hit party panel as its flash fades
 static const unsigned int panelFlashTbl[5] = { 0x2A2A2A, 0x3F3F3F, 0x545454, 0x696969, 0x7F7F7F };
-// All corners take corner 0's alpha, as retail does
+// Every corner takes corner 0's alpha
 static inline void SetColor4(ulong c0, ulong c1, ulong c2, ulong c3, ccSprite* s)
 {
     s->color[0][0] = (c0 & 0xFF) | ((c0 & 0xFF00) << 24);
@@ -10001,6 +10001,7 @@ void ccMenuCtrl::EquipmentMenu()
         else {
             sid = eid[ml->select];
         }
+
         ccEquipChangeMenuSub(equipSpcNum, &con, &real, (short*)sklist, ca, sid);
         str = statusMenuHelp[ml->sx][ml->sy];
         if (ml->sx > 0 && ml->sy < 11) {

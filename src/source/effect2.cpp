@@ -5315,7 +5315,7 @@ ccSoilUpheavalElement::ccSoilUpheavalElement(int type)
     SetFade(0.0f, 1.0f, 8.0f);
 }
 
-// Fragments, dust and flash as the rock breaks out, and the summoning ring
+// Rock breakout (fragments, dust, flash) and the summoning ring
 static inline void SoilBurst(ccSoilUpheavalElement* e)
 {
     float r[4];
