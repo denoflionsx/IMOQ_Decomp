@@ -1,7 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\town05.cpp"
-#pragma stale_helper_args(a0, a1)
 #include "libvu0.h"
 #include "math.h"
+#include "source/camera.h"
 #include "source/ccSaveData.h"
 #include "source/dungeon.h"
 #include "source/player.h"
@@ -35,6 +35,12 @@ LIGHT_INFO town05Light[20] = {
 // Town map window origin on screen
 static const float mapX = 340.0f;
 static const float mapY = 36.0f;
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 // Player marker x, in screen pixels
 static inline void IconX(int& px, float x)
@@ -166,6 +172,12 @@ ROOTTOWN05::~ROOTTOWN05()
     for (i = 0; i < 6; i++) {
         delete LensFlare[i];
     }
+}
+
+// FAKEMATCH
+static short DroppedCamID()
+{
+    return camID;
 }
 
 void ROOTTOWN05::DrawBG()
