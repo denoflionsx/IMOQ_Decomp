@@ -349,8 +349,8 @@ void ccRasterNoize::MakePacket()
     unsigned int size1;
     unsigned int sizel0;
     packet_p0* pk0;
-    int wpos[4];
-    int spos[4];
+    sceVu0IVECTOR wpos;
+    sceVu0IVECTOR spos;
     int w;
     int i;
 
@@ -439,7 +439,7 @@ void ccBufferReverce::MakePacket()
     };
     ccLayer* layer;
     packet_p0* pk;
-    int pos[4];
+    sceVu0IVECTOR pos;
 
     layer = ccLayer::active;
     pk = (packet_p0*)layer->packetCtrl.GetWork(sizeof(packet_p0));
@@ -588,14 +588,14 @@ static void iFuncBuffSampling1(bsPacket1* pk1)
 void ccBufferSampling::MakePacket(ccLayer* layer)
 {
     struct S {
-        int wpos[4];
-        float spos[4];
+        sceVu0IVECTOR wpos;
+        sceVu0FVECTOR spos;
         sceVu0FMATRIX m0;
-        float v0[4];
+        sceVu0FVECTOR v0;
         sceVu0FVECTOR v1;
-        float v2[4];
-        float v3[4];
-        int i0[4];
+        sceVu0FVECTOR v2;
+        sceVu0FVECTOR v3;
+        sceVu0IVECTOR i0;
     };
     ccView* view;
 

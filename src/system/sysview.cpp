@@ -23,7 +23,7 @@ void ccView::GetScreenClip(float* pos)
 
 void ccView::GetScreenClip(int* pos)
 {
-    float vec[4];
+    sceVu0FVECTOR vec;
 
     vec[0] = bboxClipMin[0];
     vec[1] = bboxClipMin[1];
@@ -127,7 +127,7 @@ void ccView::SetLayerCenter(float _fcx, float _fcy)
     SetLayerScreen(this);
 }
 
-void ccView::SetView(const ccCam& cam, float (*mat)[4])
+void ccView::SetView(const ccCam& cam, sceVu0FMATRIX mat)
 {
     struct S {
         sceVu0FMATRIX m0;

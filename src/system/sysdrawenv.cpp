@@ -96,7 +96,7 @@ void ccDrawEnv::SetAmbient(float* ambient)
 
 void ccDrawEnv::SetAmbient(unsigned int amb)
 {
-    float ambient[4];
+    sceVu0FVECTOR ambient;
 
     ccSetColor(ambient, amb, 1.0f);
     SetAmbient(ambient);
@@ -187,7 +187,7 @@ inline void AddLight(SetLightMatrixWork* s, ccLight* light, float* checkPos)
 }
 
 #pragma global_optimizer off
-void ccDrawEnv::SetLightMatrix(float (*lightNormal)[4], float (*lightColor)[4], float* checkPos)
+void ccDrawEnv::SetLightMatrix(sceVu0FMATRIX lightNormal, sceVu0FMATRIX lightColor, float* checkPos)
 {
     ccLight* light;
     SetLightMatrixWork* s;

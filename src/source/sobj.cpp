@@ -119,8 +119,8 @@ STATICOBJECT::~STATICOBJECT()
 
 void STATICOBJECT::Draw()
 {
-    float lp[4];
-    float camPos[4];
+    sceVu0FVECTOR lp;
+    sceVu0FVECTOR camPos;
     float l;
 
     cameraGetPos(camPos, camID);
@@ -198,8 +198,8 @@ void STATICMODEL::Draw()
         sceVu0FMATRIX local_world;
         ccDrawModelParam param;
     };
-    float lp[4];
-    float camPos[4];
+    sceVu0FVECTOR lp;
+    sceVu0FVECTOR camPos;
     float l;
     S* s;
 
@@ -227,7 +227,7 @@ void STATICMODEL::DrawWithOutFog()
         sceVu0FMATRIX local_world;
         ccDrawModelParam param;
     };
-    float lp[4];
+    sceVu0FVECTOR lp;
     float l;
     S* s;
 

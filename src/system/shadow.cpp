@@ -88,7 +88,7 @@ public:
     /* 0xD0 */ sceVu0IVECTOR iv3;
     /* 0xE0 */ sceVu0IVECTOR in;
     /* 0xF0 */ sceVu0IVECTOR in1;
-    /* 0x100 */ int (*inTbl)[4];
+    /* 0x100 */ sceVu0IVECTOR* inTbl;
     /* 0x104 */ ccShadowPolyWork* pTbl;
     /* 0x108 */ ccShadowVertWork* vTbl;
     /* 0x10C */ ccShadowWork* wTbl;
@@ -774,8 +774,8 @@ void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, shor
 static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char tw, unsigned char th, unsigned int flag, unsigned int mask)
 {
     tfb_Packet* pk;
-    int wpos[4];
-    int spos[4];
+    sceVu0IVECTOR wpos;
+    sceVu0IVECTOR spos;
     short sbp0;
     short spsm;
     short sbw0;
@@ -911,7 +911,7 @@ void ccShadowPacket::TransShadowTex(int flag)
     short th;
     short tbp0;
     short tbw0;
-    int spos[4];
+    sceVu0IVECTOR spos;
     int i;
     int zurex;
     int zurey;

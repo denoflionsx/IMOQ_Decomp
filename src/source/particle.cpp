@@ -94,7 +94,7 @@ float DEG2RAD(short d);
 int RAD2DEG(float r);
 int ccCheckCameraDeg(float* pos, short pdeg);
 
-static float oneVector[4] = { 1.0f, 1.0f, 1.0f, 0.0f };
+static sceVu0FVECTOR oneVector = { 1.0f, 1.0f, 1.0f, 0.0f };
 
 static const P_CCS particleCcsAnmTbl[245] = {
     { "particle", "EFF_x000" },

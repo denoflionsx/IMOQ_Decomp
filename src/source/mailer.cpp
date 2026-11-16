@@ -340,7 +340,7 @@ unsigned char MailList_control::CurRepeat(unsigned int key)
 
 void MailList_control::SetPhot()
 {
-    float pos[4];
+    sceVu0FVECTOR pos;
     ccMailData* tempmail;
 
     tempmail = maillist.at(mailNO);
@@ -370,7 +370,7 @@ void MailList_control::SetPhot()
 
 void MailList_control::SetResPhot()
 {
-    float pos[4];
+    sceVu0FVECTOR pos;
     ccMailData* tempmail;
 
     tempmail = maillist.at(mailNO);

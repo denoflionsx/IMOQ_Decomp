@@ -725,7 +725,7 @@ void ccNavi::DispNaviRoute(int)
 
 void ccNavi::SetDungeonMapInfo()
 {
-    int mm[4];
+    sceVu0IVECTOR mm;
 
     worldman->Get2DMapInfo(mm);
     mapX = mm[0];
@@ -1226,7 +1226,7 @@ void SetPathFindingMap()
     int x;
     int y;
     unsigned char* t;
-    int mm[4];
+    sceVu0IVECTOR mm;
 
     if (game->GetArea() == 2) {
         worldman->Get2DMapInfo(mm);

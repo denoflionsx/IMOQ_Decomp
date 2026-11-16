@@ -4,11 +4,11 @@
 #include "math.h"
 
 // Rotation axis of m; -1 if degenerate
-int EigenVector(float* t, float* v0, float (*m)[4])
+int EigenVector(float* t, float* v0, sceVu0FMATRIX m)
 {
     sceVu0FMATRIX me;
-    float v1[4];
-    float nv[4];
+    sceVu0FVECTOR v1;
+    sceVu0FVECTOR nv;
     int i;
     int j;
     int maxcol;
@@ -42,11 +42,11 @@ int EigenVector(float* t, float* v0, float (*m)[4])
 }
 
 // Orthonormal basis; ev and t are its first two columns
-void EigenVec2Mat(float (*smat)[4], float* ev, float* t)
+void EigenVec2Mat(sceVu0FMATRIX smat, float* ev, float* t)
 {
-    float mv0[4];
-    float mv1[4];
-    float mv2[4];
+    sceVu0FVECTOR mv0;
+    sceVu0FVECTOR mv1;
+    sceVu0FVECTOR mv2;
     int i;
 
     sceVu0UnitMatrix(smat);
@@ -67,13 +67,13 @@ void EigenVec2Mat(float (*smat)[4], float* ev, float* t)
     }
 }
 
-void m2a(float* a, float (*m)[4])
+void m2a(float* a, sceVu0FMATRIX m)
 {
     sceVu0FMATRIX r1;
     sceVu0FMATRIX eig;
     sceVu0FMATRIX ieig;
     sceVu0FMATRIX xrot;
-    float vt[4];
+    sceVu0FVECTOR vt;
 
     if (EigenVector(a, vt, m) < 0) {
         a[0] = 0.0f;
@@ -91,10 +91,10 @@ void m2a(float* a, float (*m)[4])
 }
 
 // Axis-angle to matrix (Rodrigues)
-void a2m(float (*m)[4], float* a)
+void a2m(sceVu0FMATRIX m, float* a)
 {
     float xyz[3][4];
-    float s[4];
+    sceVu0FVECTOR s;
     int i;
     int j;
     float c;

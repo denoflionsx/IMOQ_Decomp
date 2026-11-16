@@ -115,7 +115,7 @@ void FOBJECT::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, 
 void FOBJECT::Draw(float*)
 {
     float len;
-    float lp[4];
+    sceVu0FVECTOR lp;
 
     ccTransPosW2P(lp, wp);
     ccTransPosP2W(pos, lp);
@@ -204,7 +204,7 @@ void FOBJECT2::Draw()
     float x;
     float y;
     float l;
-    float tmp[4];
+    sceVu0FVECTOR tmp;
     S* s;
 
     sceVu0CopyVector(tmp, wp);
@@ -327,7 +327,7 @@ void FCOVER::Draw(float* p)
         ccDrawModelParam param;
         float t;
     };
-    float lp[4];
+    sceVu0FVECTOR lp;
     float l;
     S* s;
 

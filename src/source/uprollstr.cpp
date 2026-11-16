@@ -213,7 +213,7 @@ void ccDamUprStr::CtrlAll()
     ccDamUprStr* damupr;
     sceVu0FVECTOR vec;
     sceVu0FVECTOR vec2;
-    int ivec[4];
+    sceVu0IVECTOR ivec;
     unsigned int chtype;
     int f;
     int tpc;

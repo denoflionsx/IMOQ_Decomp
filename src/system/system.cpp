@@ -61,9 +61,9 @@ static void ccRefrashDL();
 float ccDefAmbientColor[4] = { 0.35f, 0.35f, 0.35f, 0.0f };
 float ccDefLightColor[4] = { 0.65f, 0.65f, 0.65f, 0.0f };
 float ccDefBlackColor[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
-float col255to1Vector[4] = { 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f };
-float FZeroVector[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
-float FZeroPosition[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+sceVu0FVECTOR col255to1Vector = { 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f };
+sceVu0FVECTOR FZeroVector = { 0.0f, 0.0f, 0.0f, 0.0f };
+sceVu0FVECTOR FZeroPosition = { 0.0f, 0.0f, 0.0f, 1.0f };
 ccChunkIndex nullTexIndex = { 0, "NULL", 0x300 };
 ccChunkIndex nullClutIndex = { 0, "NULL", 0x400 };
 const ulong alphaBlendTbl[9] = {

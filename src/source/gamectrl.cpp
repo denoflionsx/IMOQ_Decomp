@@ -1292,12 +1292,12 @@ static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
 }
 
 // Returns 1 on screen; with fl, 2 outside the inner margin
-int ccCalcTagPosChar(ccChar* cmnd, int (&hv)[4], float* ofs, int fl)
+int ccCalcTagPosChar(ccChar* cmnd, sceVu0IVECTOR& hv, float* ofs, int fl)
 {
     class S {
     public:
         sceVu0FVECTOR pos;
-        int hv[4];
+        sceVu0IVECTOR hv;
     };
     S* s;
     int ret;
@@ -1326,7 +1326,7 @@ int ccCalcTagPosChar(ccChar* cmnd, int (&hv)[4], float* ofs, int fl)
 }
 
 // Tag screen position; returns 0 behind the camera
-int ccCalcTagPos(float (&pos)[4], int (&hv)[4], float* ofs)
+int ccCalcTagPos(sceVu0FVECTOR& pos, sceVu0IVECTOR& hv, float* ofs)
 {
     int ret;
 
@@ -1448,7 +1448,7 @@ void ccCtrlFlyFont(int t)
 {
     class S {
     public:
-        int hv[4];
+        sceVu0IVECTOR hv;
     };
     S* s;
     ccFlyFont* ff;

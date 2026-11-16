@@ -218,9 +218,9 @@ void ccSubstSearchResult::SetTbl(void* data, unsigned short ccstag)
 }
 
 void ccSetViewScreenClipMatrix(
-    float (*m)[4],
-    float (*mc)[4],
-    float (*mcs)[4],
+    sceVu0FMATRIX m,
+    sceVu0FMATRIX mc,
+    sceVu0FMATRIX mcs,
     float scrz,
     float ax,
     float ay,

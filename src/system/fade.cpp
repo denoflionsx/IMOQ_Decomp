@@ -50,10 +50,10 @@ void ccScFade::SendPacket()
         ccDma v02;
         ccDma v03;
         ccDma v04;
-        float dv[4];
-        float sv[4];
-        int dvi[4];
-        int svi[4];
+        sceVu0FVECTOR dv;
+        sceVu0FVECTOR sv;
+        sceVu0IVECTOR dvi;
+        sceVu0IVECTOR svi;
         slong r;
         slong g;
         slong b;

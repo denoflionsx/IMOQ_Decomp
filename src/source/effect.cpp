@@ -154,7 +154,7 @@ static inline void SetTarget(ccEffect* e, ccChar* c)
     e->targetPtr->GetPos(e->posT);
 }
 
-static float oneVector[4] = { 1.0f, 1.0f, 1.0f, 0.0f };
+static sceVu0FVECTOR oneVector = { 1.0f, 1.0f, 1.0f, 0.0f };
 static ccEffectCtrl* effc;
 static ccEffect effWork[500];
 static ccEffect2 effWork2[100];

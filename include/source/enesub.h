@@ -177,7 +177,7 @@ public:
     /* 0x00 bit 0 */ unsigned char calcFlag : 1;
     /* 0x04 */ unsigned int color;
     /* 0x10 */ sceVu0FVECTOR pos;
-    /* 0x20 */ int pos2[4];
+    /* 0x20 */ sceVu0IVECTOR pos2;
 }; /* size 0x30 */
 
 class ccPrimPart {

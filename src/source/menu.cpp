@@ -1495,7 +1495,7 @@ void ccMenuCtrl::Disp()
             n0 = cmndt->base->type;
             if ((n0 & 0x0FBFDFFF) && !cursolOff) {
                 sceVu0FVECTOR pos;
-                int hv[4];
+                sceVu0IVECTOR hv;
                 float spd;
 
                 if (n0 & 0xE0) {
@@ -1990,7 +1990,7 @@ void ccMenuCtrl::Disp()
     if (!compulsionGameOver) {
         int ela;
         ccChar* cslist[12];
-        int hvE[4];
+        sceVu0IVECTOR hvE;
         sceVu0FVECTOR posE;
         int tpc;
         sceVu0FVECTOR pos;
@@ -2156,7 +2156,7 @@ void ccMenuCtrl::Disp()
             protectCnt[i]--;
             if (!forbid) {
                 if (ccCheckTarget(protectChar[i]) && protectChar[i]->condition.dead == 0) {
-                    int hv[4];
+                    sceVu0IVECTOR hv;
                     sceVu0FVECTOR pos;
                     sceVu0FVECTOR pos2;
 

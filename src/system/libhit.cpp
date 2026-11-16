@@ -56,8 +56,8 @@ HIT_SPHERE hitSphere;
 
 // Scratchpad work vectors
 
-static sceVu0FVECTOR FloatZeroVector = { 0.0f, 0.0f, 0.0f, 0.0f };
-static sceVu0FVECTOR FloatZeroPosition = { 0.0f, 0.0f, 0.0f, 1.0f };
+static float FloatZeroVector[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+static float FloatZeroPosition[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
 
 static void prepareHitLine(HIT_LINE* line, float* sp, float* ep, unsigned int mask, ccModelHit* mhit);
 static void prepareHitSphere(HIT_SPHERE* q, float* cp, float radius, unsigned int mask, ccModelHit* mhit);

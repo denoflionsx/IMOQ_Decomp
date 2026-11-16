@@ -31,8 +31,8 @@
 
 PLWORK plw;
 // Unused; retail's link dropped them
-float scp[4];
-float spp[4];
+sceVu0FVECTOR scp;
+sceVu0FVECTOR spp;
 
 class ccDamUprStr;
 class ccEffect;

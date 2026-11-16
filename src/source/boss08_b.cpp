@@ -45,7 +45,7 @@ public:
 
     void PreDrawAnm()
     {
-        float s[4] = { 1.5f, 1.5f, 1.5f, 1.0f };
+        sceVu0FVECTOR s = { 1.5f, 1.5f, 1.5f, 1.0f };
 
         anmStatus = anm->AnimateForward();
         anm->SetMatrix_PosRotZYXScale(pos, dirc, s);

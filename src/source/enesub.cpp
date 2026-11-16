@@ -94,7 +94,7 @@ static double DroppedDouble(double a, double b)
 // Packed 8-bit HSV: V low, H high
 unsigned int hsv2rgb(unsigned int col)
 {
-    int ivec[4];
+    sceVu0IVECTOR ivec;
     sceVu0FVECTOR fvec;
     float p1;
     float p2;
@@ -1508,7 +1508,7 @@ void ccEnemyBrPart::move()
     class S {
     public:
         sceVu0FMATRIX m;
-        float t[4];
+        sceVu0FVECTOR t;
         sceVu0FVECTOR pos;
     };
     float hrw;
@@ -1600,7 +1600,7 @@ void ccEnemyBrPart::explode()
     class S {
     public:
         sceVu0FMATRIX m;
-        float t[4];
+        sceVu0FVECTOR t;
         sceVu0FVECTOR pos;
         sceVu0FVECTOR spd;
     };

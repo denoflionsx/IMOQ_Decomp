@@ -2194,7 +2194,7 @@ void ccBoss02::AllAttack()
 void ccBoss02::IceAttack()
 {
     sceVu0FMATRIX Mat;
-    sceVu0FMATRIX Vec;
+    sceVu0FVECTOR Vec[4];
     float Y;
     float Z;
     float Rot;
@@ -2271,7 +2271,7 @@ void ccBoss02::IceAttack()
 void ccBoss02::ThunderAttack()
 {
     sceVu0FMATRIX Mat;
-    sceVu0FMATRIX Vec;
+    sceVu0FVECTOR Vec[4];
     float Y;
     float Z;
     float Rot;
@@ -2349,7 +2349,7 @@ void ccBoss02::ThunderAttack()
 void ccBoss02::BlazeAttack()
 {
     sceVu0FMATRIX Mat;
-    sceVu0FMATRIX Vec;
+    sceVu0FVECTOR Vec[4];
     float Y;
     float Z;
     float Rot;

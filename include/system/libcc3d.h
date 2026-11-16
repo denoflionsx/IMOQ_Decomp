@@ -144,7 +144,7 @@ public:
     void SetParent();
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
     void HitEnable(int type);
-    void SetHitMatrix(float m[4][4]);
+    void SetHitMatrix(sceVu0FMATRIX m);
     void SetShadowSw(int sw);
 }; /* size 0xa0 */
 typedef char check_size_ccClump[sizeof(ccClump) == 0xa0 ? 1 : -1];
@@ -650,7 +650,7 @@ void ccModelDmaTag_SetVertex(_sceDmaTag* dp, unsigned int vertexNum, unsigned sh
 void ccModelDmaTag_SetNormal(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaNormal* normalData);
 void ccModelDmaTag_SetColor(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaColor* colorData);
 void ccModelDmaTag_SetST(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaST* stData);
-int _ccCheckBoundingBoxEx(float vec[][4], ccView* view, float localScreen[][4], int func);
+int _ccCheckBoundingBoxEx(sceVu0FVECTOR* vec, ccView* view, sceVu0FMATRIX localScreen, int func);
 
 // VRAM pixel position
 class ccBuffPos {

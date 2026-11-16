@@ -224,10 +224,10 @@ public:
     /* 0xB4 */ ccAnmNote* noteRoot;
     /* 0xB8 */ ccStreamReader* reader;
     /* 0xC0 */ CCS_DEBUG_CAM debugCam;
-    /* 0x110 */ float camRot[4] __attribute__((aligned(16)));
-    /* 0x120 */ float camPos[4] __attribute__((aligned(16)));
+    /* 0x110 */ sceVu0FVECTOR camRot;
+    /* 0x120 */ sceVu0FVECTOR camPos;
     /* 0x130 */ ccCam* cptr;
-    /* 0x140 */ float ambient[4] __attribute__((aligned(16)));
+    /* 0x140 */ sceVu0FVECTOR ambient;
     /* 0x150 */ ccStreamShadow* defaultShadow;
     /* 0x154 */ ccLayer* defaultLayer;
     /* 0x158 */ ccDrawEnv* drawEnv;

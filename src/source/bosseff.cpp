@@ -3773,9 +3773,9 @@ void ccBossEffIceBreak::Draw()
         break;
     case 2:
         if (m_count++ >= 60) {
-            float tpos[4];
-            float r[4];
-            float dirc[4];
+            sceVu0FVECTOR tpos;
+            sceVu0FVECTOR r;
+            sceVu0FVECTOR dirc;
             int i;
 
             sceVu0CopyVector(tpos, m_tPos);
@@ -3804,9 +3804,9 @@ void ccBossEffIceBreak::Draw()
     switch (m_proccess) {
     case 1:
     case 2: {
-        float pos[4];
+        sceVu0FVECTOR pos;
         sceVu0FVECTOR scale;
-        float dirc[4];
+        sceVu0FVECTOR dirc;
 
         ZeroVector(dirc);
         scale[0] = scale[1] = scale[2] = m_scale;
@@ -4020,7 +4020,7 @@ ccBossEffThunderStorm::ccBossEffThunderStorm(float* sp, float radius, int num)
 {
     THUNDER_T* tbl;
     int i;
-    float pos[4];
+    sceVu0FVECTOR pos;
     sceVu0FVECTOR offset;
     sceVu0FMATRIX mat;
 
@@ -4620,8 +4620,8 @@ void ccBossEffFinalPhotonFlash::Draw()
 {
     ccEff* eff;
     float s;
-    float dirc[4];
-    float param[4];
+    sceVu0FVECTOR dirc;
+    sceVu0FVECTOR param;
 
     switch (m_actProccess) {
     case 0:

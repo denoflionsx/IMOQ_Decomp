@@ -2639,7 +2639,7 @@ void ccStream::DecodeF_Camera()
 void ccStream::DecodeF_Ambient()
 {
     struct S {
-        int ivec[4];
+        sceVu0IVECTOR ivec;
         sceVu0FVECTOR fvec;
         unsigned int rgb;
     };

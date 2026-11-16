@@ -109,10 +109,10 @@ extern unsigned int mc0_CheckBoundingBox[];
 
 // Unused; retail's link dropped them
 unsigned short objaref;
-float frontVector[4];
-float lightVector[4] = { 0.0f, 0.0f, -1.0f, 0.0f };
+sceVu0FVECTOR frontVector;
+sceVu0FVECTOR lightVector = { 0.0f, 0.0f, -1.0f, 0.0f };
 // Unused; retail's link dropped it
-float cameraVector[4];
+sceVu0FVECTOR cameraVector;
 
 void ccClutChunk::Init(ccChunkIndex* index, ccClutChunkDesc* desc)
 {
@@ -1109,7 +1109,7 @@ void ccSetColor(float* vec, unsigned int col, float rate)
     if (!(col >> 24)) {
         class S {
         public:
-            int ivec[4];
+            sceVu0IVECTOR ivec;
             sceVu0FVECTOR fvec;
         };
         S* s;
@@ -3049,7 +3049,7 @@ void ccClump::SetHitMatrix(ccCoord* coord)
     }
 }
 
-void ccClump::SetHitMatrix(float lwMatrix[4][4])
+void ccClump::SetHitMatrix(sceVu0FMATRIX lwMatrix)
 {
     int i;
 
@@ -3814,7 +3814,7 @@ _sceDmaTag* ccSetMaterialPacket(ccDrawModelParam* param)
 }
 
 // func is the VU0 microprogram address; VI1 returns visibility
-int _ccCheckBoundingBoxEx(float vec[][4], ccView* view, float localScreen[][4], int func)
+int _ccCheckBoundingBoxEx(sceVu0FVECTOR* vec, ccView* view, sceVu0FMATRIX localScreen, int func)
 {
     sceVu0FVECTOR* clipMin;
     sceVu0FVECTOR* clipMax;
@@ -3907,7 +3907,7 @@ static inline void LoadUseMaterials(ccModel* model, ccLayer* layer, _sceDmaTag* 
 
 static inline int CheckBBox(ccBbox* bbox, ccDrawModelParam* param)
 {
-    return _ccCheckBoundingBoxEx((float(*)[4])bbox, param->view, param->local_screen, (spointer)mc0_CheckBoundingBox >> 3);
+    return _ccCheckBoundingBoxEx((sceVu0FVECTOR*)bbox, param->view, param->local_screen, (spointer)mc0_CheckBoundingBox >> 3);
 }
 
 void ccModel::Draw(ccDrawModelParam* param)
@@ -4095,7 +4095,7 @@ inline int ccModel::CheckBoundingBox(float lw[4][4])
 
     if (bbox) {
         sceVu0MulMatrix(m, ccLayer::active->view->world_screen, lw);
-        if (!_ccCheckBoundingBoxEx((float(*)[4])bbox, ccLayer::active->view, m, (spointer)mc0_CheckBoundingBox >> 3)) {
+        if (!_ccCheckBoundingBoxEx((sceVu0FVECTOR*)bbox, ccLayer::active->view, m, (spointer)mc0_CheckBoundingBox >> 3)) {
             return 0;
         }
 

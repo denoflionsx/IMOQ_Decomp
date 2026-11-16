@@ -750,7 +750,7 @@ void ccOpening_Control::Init()
 
     ZERO_VECTOR(m_Rot_ICO);
     ZERO_VECTOR(testPOS);
-    float amb[4] = { 0.4f, 0.4f, 0.4f, 1.0f };
+    sceVu0FVECTOR amb = { 0.4f, 0.4f, 0.4f, 1.0f };
     ZERO_VECTOR(tepos);
     tepos[0] = -8500.0f;
     tepos[2] = 6500.0f;
