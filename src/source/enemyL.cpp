@@ -66,59 +66,59 @@ public:
 typedef char check_size_ccEnemyL[sizeof(ccEnemyL) == 0x3b0 ? 1 : -1];
 #endif
 
-char elx1AnmTbl[11][30] = {
+ccChunkName elx1AnmTbl[11] = {
     "ANM_elx1atc0", "", "", "", "", "", "ANM_elx1nut0", "ANM_elx1mov0", "ANM_elx1dmg0", "ANM_elx1dmg1", "ANM_elx1dwn0",
 };
 
-char ell1AnmTbl[11][30] = {
+ccChunkName ell1AnmTbl[11] = {
     "ANM_ell1atc0", "ANM_ell1atc1", "", "", "ANM_ell1ski0", "", "ANM_ell1nut0", "ANM_ell1mov0", "ANM_ell1dmg0", "ANM_ell1dmg1", "ANM_ell1dwn0",
 };
 
-char elw1AnmTbl[11][30] = {
+ccChunkName elw1AnmTbl[11] = {
     "ANM_elw1atc0", "ANM_elw1atc1", "ANM_elw1mag0", "ANM_elw1mag0", "ANM_elw1ski0", "", "ANM_elw1nut0", "ANM_elw1mov0", "ANM_elw1dmg0", "ANM_elw1dmg1", "ANM_elw1dwn0",
 };
 
-char elwaAnmTbl[11][30] = {
+ccChunkName elwaAnmTbl[11] = {
     "ANM_elwaatc0", "ANM_elwaatc1", "ANM_elwamag0", "ANM_elwamag0", "ANM_elwaski0", "", "ANM_elwanut0", "ANM_elwamov0", "ANM_elwadmg0", "ANM_elwadmg1", "ANM_elwadwn0",
 };
 
-char eldfAnmTbl[11][30] = {
+ccChunkName eldfAnmTbl[11] = {
     "ANM_eldfatc0", "", "ANM_eldfmag0", "ANM_eldfmag0", "ANM_eldfski0", "ANM_eldfski1", "ANM_eldfnut0", "ANM_eldfmov0", "ANM_eldfdmg0", "ANM_eldfdmg1", "ANM_eldfdwn0",
 };
 
-char eldaAnmTbl[11][30] = {
+ccChunkName eldaAnmTbl[11] = {
     "ANM_eldaatc0", "", "ANM_eldamag0", "ANM_eldamag0", "ANM_eldaski0", "ANM_eldaski1", "ANM_eldanut0", "ANM_eldamov0", "ANM_eldadmg0", "ANM_eldadmg1", "ANM_eldadwn0",
 };
 
-char eldwAnmTbl[11][30] = {
+ccChunkName eldwAnmTbl[11] = {
     "ANM_eldwatc0", "", "ANM_eldwmag0", "ANM_eldwmag0", "ANM_eldwski0", "ANM_eldwski1", "ANM_eldwnut0", "ANM_eldwmov0", "ANM_eldwdmg0", "ANM_eldwdmg1", "ANM_eldwdwn0",
 };
 
-char eldeAnmTbl[11][30] = {
+ccChunkName eldeAnmTbl[11] = {
     "ANM_eldeatc0", "", "ANM_eldemag0", "ANM_eldemag0", "ANM_eldeski0", "ANM_eldeski1", "ANM_eldenut0", "ANM_eldemov0", "ANM_eldedmg0", "ANM_eldedmg1", "ANM_eldedwn0",
 };
 
-char eldlAnmTbl[11][30] = {
+ccChunkName eldlAnmTbl[11] = {
     "ANM_eldlatc0", "", "ANM_eldlmag0", "ANM_eldlmag0", "ANM_eldlski0", "ANM_eldlski1", "ANM_eldlnut0", "ANM_eldlmov0", "ANM_eldldmg0", "ANM_eldldmg1", "ANM_eldldwn0",
 };
 
-char elddAnmTbl[11][30] = {
+ccChunkName elddAnmTbl[11] = {
     "ANM_elddatc0", "", "ANM_elddmag0", "ANM_elddmag0", "ANM_elddski0", "ANM_elddski1", "ANM_elddnut0", "ANM_elddmov0", "ANM_eldddmg0", "ANM_eldddmg1", "ANM_eldddwn0",
 };
 
-char eldzAnmTbl[11][30] = {
+ccChunkName eldzAnmTbl[11] = {
     "ANM_eldzatc0", "", "ANM_eldzmag0", "ANM_eldzmag0", "ANM_eldzski0", "ANM_eldzski1", "ANM_eldznut0", "ANM_eldzmov0", "ANM_eldzdmg0", "ANM_eldzdmg1", "ANM_eldzdwn0",
 };
 
-char elgxAnmTbl[11][30] = {
+ccChunkName elgxAnmTbl[11] = {
     "ANM_elgxatc0", "", "ANM_elgxmag0", "ANM_elgxmag0", "", "", "ANM_elgxnut0", "ANM_elgxnut0", "ANM_elgxdmg0", "ANM_elgxdmg1", "ANM_elgxdwn0",
 };
 
-char elg1AnmTbl[11][30] = {
+ccChunkName elg1AnmTbl[11] = {
     "ANM_elg1atc0", "", "ANM_elg1mag0", "ANM_elg1mag0", "", "", "ANM_elg1nut0", "ANM_elg1nut0", "ANM_elg1dmg0", "ANM_elg1dmg0", "ANM_elg1dwn0",
 };
 
-char elgaAnmTbl[11][30] = {
+ccChunkName elgaAnmTbl[11] = {
     "ANM_elgaatc0", "", "ANM_elgamag0", "ANM_elgamag0", "", "", "ANM_elganut0", "ANM_elganut0", "ANM_elgadmg0", "ANM_elgadmg0", "ANM_elgadwn0",
 };
 
@@ -874,7 +874,7 @@ void ccEnemyL::animScale()
 }
 
 // Unused; retail's link dropped it
-static char dummyObjTbl[4][30];
+static ccChunkName dummyObjTbl[4];
 
 inline void SetModelBlendType(ccModel* model, int type)
 {

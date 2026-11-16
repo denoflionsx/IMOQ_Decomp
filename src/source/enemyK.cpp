@@ -18,19 +18,19 @@ public:
 typedef char check_size_ccEnemyK[sizeof(ccEnemyK) == 0x350 ? 1 : -1];
 #endif
 
-char ekx1AnmTbl[11][30] = {
+ccChunkName ekx1AnmTbl[11] = {
     "ANM_ekx1atc0", "", "", "", "", "", "ANM_ekx1nut0", "ANM_ekx1nut0", "ANM_ekx1dmg0", "ANM_ekx1dmg0", "ANM_ekx1dwn0",
 };
 
-char ekd1AnmTbl[11][30] = {
+ccChunkName ekd1AnmTbl[11] = {
     "ANM_ekd1atc0", "ANM_ekd1atc1", "", "", "", "", "ANM_ekd1nut0", "ANM_ekd1mov0", "ANM_ekd1dmg0", "ANM_ekd1dmg1", "ANM_ekd1dwn0",
 };
 
-char eks1AnmTbl[11][30] = {
+ccChunkName eks1AnmTbl[11] = {
     "ANM_eks1atc0", "ANM_eks1atc1", "", "", "ANM_eks1ski0", "", "ANM_eks1nut0", "ANM_eks1nut0", "ANM_eks1dmg0", "ANM_eks1dmg1", "ANM_eks1dwn0",
 };
 
-char eka1AnmTbl[11][30] = {
+ccChunkName eka1AnmTbl[11] = {
     "ANM_eka1atc0", "ANM_eka1atc1", "", "", "ANM_eka1ski0", "", "ANM_eka1nut0", "ANM_eka1mov0", "ANM_eka1dmg0", "ANM_eka1dmg1", "ANM_eka1dwn0",
 };
 

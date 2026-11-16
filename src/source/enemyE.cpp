@@ -21,19 +21,19 @@ public:
 typedef char check_size_ccEnemyE[sizeof(ccEnemyE) == 0x350 ? 1 : -1];
 #endif
 
-char eex1AnmTbl[11][30] = {
+ccChunkName eex1AnmTbl[11] = {
     "ANM_eex1atc0", "", "", "", "", "", "ANM_eex1nut0", "ANM_eex1mov0", "ANM_eex1dmg0", "ANM_eex1dmg1", "ANM_eex1dwn0",
 };
 
-char eer1AnmTbl[11][30] = {
+ccChunkName eer1AnmTbl[11] = {
     "ANM_eer1atc0", "ANM_eer1atc1", "ANM_eer1mag0", "ANM_eer1mag0", "", "", "ANM_eer1nut0", "ANM_eer1nut0", "ANM_eer1dmg0", "ANM_eer1dmg1", "ANM_eer1dwn0",
 };
 
-char eee1AnmTbl[11][30] = {
+ccChunkName eee1AnmTbl[11] = {
     "ANM_eee1atc0", "ANM_eee1atc1", "ANM_eee1mag0", "ANM_eee1mag0", "", "", "ANM_eee1nut0", "ANM_eee1mov0", "ANM_eee1dmg0", "ANM_eee1dmg1", "ANM_eee1dwn0",
 };
 
-char eet1AnmTbl[11][30] = {
+ccChunkName eet1AnmTbl[11] = {
     "ANM_eet1atc0", "ANM_eet1atc1", "ANM_eet1mag0", "ANM_eet1mag0", "", "", "ANM_eet1nut0", "ANM_eet1mov0", "ANM_eet1dmg0", "ANM_eet1dmg1", "ANM_eet1dwn0",
 };
 
@@ -341,7 +341,7 @@ inline ccObj* FindObj(const char* name, ccClump* c)
     return (ccObj*)c->GetObjAdrsF(name, 0, 0);
 }
 
-static char footObjTbl[4][30] = {
+static ccChunkName footObjTbl[4] = {
     "OBJ_t0 l finger0",
     "OBJ_t0 l toe0",
     "OBJ_t0 r finger0",

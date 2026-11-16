@@ -20,23 +20,23 @@ public:
 typedef char check_size_ccEnemyD[sizeof(ccEnemyD) == 0x350 ? 1 : -1];
 #endif
 
-char edx1AnmTbl[11][30] = {
+ccChunkName edx1AnmTbl[11] = {
     "ANM_edx1atc0", "", "", "", "", "", "ANM_edx1nut0", "ANM_edx1nut0", "ANM_edx1dmg0", "ANM_edx1dmg0", "ANM_edx1dwn0",
 };
 
-char edi1AnmTbl[11][30] = {
+ccChunkName edi1AnmTbl[11] = {
     "ANM_edi1atc0", "ANM_edi1atc1", "ANM_edi1mag0", "ANM_edi1mag0", "", "", "ANM_edi1nut0", "ANM_edi1mov0", "ANM_edi1dmg0", "ANM_edi1dmg1", "ANM_edi1dwn0",
 };
 
-char edd1AnmTbl[11][30] = {
+ccChunkName edd1AnmTbl[11] = {
     "ANM_edd1atc0", "ANM_edd1atc1", "ANM_edd1mag0", "ANM_edd1mag0", "", "", "ANM_edd1nut0", "ANM_edd1mov0", "ANM_edd1dmg0", "ANM_edd1dmg1", "ANM_edd1dwn0",
 };
 
-char edv1AnmTbl[11][30] = {
+ccChunkName edv1AnmTbl[11] = {
     "ANM_edv1atc0", "ANM_edv1atc1", "ANM_edv1mag0", "ANM_edv1mag0", "ANM_edv1ski0", "", "ANM_edv1nut0", "ANM_edv1mov0", "ANM_edv1dmg0", "ANM_edv1dmg1", "ANM_edv1dwn0",
 };
 
-char ede1AnmTbl[11][30] = {
+ccChunkName ede1AnmTbl[11] = {
     "ANM_ede1atc0", "", "ANM_ede1mag0", "ANM_ede1mag0", "", "", "ANM_ede1nut0", "ANM_ede1mov0", "ANM_ede1dmg0", "ANM_ede1dmg1", "ANM_ede1dwn0",
 };
 

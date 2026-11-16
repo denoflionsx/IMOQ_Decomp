@@ -19,19 +19,19 @@ public:
 typedef char check_size_ccEnemyS[sizeof(ccEnemyS) == 0x350 ? 1 : -1];
 #endif
 
-char esx1AnmTbl[11][30] = {
+ccChunkName esx1AnmTbl[11] = {
     "ANM_esx1atc0", "", "", "", "", "", "ANM_esx1nut0", "ANM_esx1mov0", "ANM_esx1dmg0", "ANM_esx1dmg0", "ANM_esx1dwn0",
 };
 
-char esf1AnmTbl[11][30] = {
+ccChunkName esf1AnmTbl[11] = {
     "ANM_esf1atc0", "ANM_esf1atc1", "", "", "ANM_esf1ski0", "", "ANM_esf1nut0", "ANM_esf1mov0", "ANM_esf1dmg0", "ANM_esf1dmg1", "ANM_esf1dwn0",
 };
 
-char ess1AnmTbl[11][30] = {
+ccChunkName ess1AnmTbl[11] = {
     "ANM_ess1atc0", "ANM_ess1atc1", "ANM_ess1mag0", "ANM_ess1mag0", "", "", "ANM_ess1nut0", "ANM_ess1mov0", "ANM_ess1dmg0", "ANM_ess1dmg1", "ANM_ess1dwn0",
 };
 
-char est1AnmTbl[11][30] = {
+ccChunkName est1AnmTbl[11] = {
     "ANM_est1atc0", "ANM_est1atc1", "ANM_est1mag0", "ANM_est1mag0", "", "", "ANM_est1nut0", "ANM_est1mov0", "ANM_est1dmg0", "ANM_est1dmg1", "ANM_est1dwn0",
 };
 

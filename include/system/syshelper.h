@@ -6,7 +6,14 @@
 
 #include "types.h"
 
+#ifdef __MWERKS__
 typedef char ccChunkName[30] __attribute__((aligned(8)));
+#define CHUNKNAME_ALIGN
+#else
+// GCC rejects arrays of a 30-byte type aligned to 8, so members take the alignment
+typedef char ccChunkName[30];
+#define CHUNKNAME_ALIGN __attribute__((aligned(8)))
+#endif
 
 class ccAnmIndex;
 class ccChunkIndex;
@@ -21,7 +28,7 @@ public:
 class ccChunkIndex {
 public:
     /* 0x00 */ char* path;
-    /* 0x08 */ ccChunkName name;
+    /* 0x08 */ ccChunkName name CHUNKNAME_ALIGN;
     /* 0x26 */ unsigned short ccstag;
     /* 0x28 */ void* subst;
     /* 0x2C */ ccChunkBasis* chunk;
@@ -70,7 +77,7 @@ public:
 
 class ccSearchChunkName {
 public:
-    /* 0x00 */ ccChunkName name;
+    /* 0x00 */ ccChunkName name CHUNKNAME_ALIGN;
     /* 0x1E */ unsigned char flag; // Name has a ? or * wildcard
 }; /* sizeof = 0x20 */
 

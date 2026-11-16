@@ -913,7 +913,7 @@ public:
 
 class ccBltGrpChunk : public ccChunkBasis {
 public:
-    /* 0x08 */ ccChunkName name;
+    /* 0x08 */ ccChunkName name CHUNKNAME_ALIGN;
     /* 0x28 */ ccBltGrpTexList* texRoot;
     /* 0x2C */ ccBltGrpClutList* clutRoot;
     /* 0x30 */ ccBltGrpChunk* next;

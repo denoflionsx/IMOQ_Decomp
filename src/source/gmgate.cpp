@@ -15,8 +15,8 @@
 #include "system/syshelper.h"
 
 // Unused; retail's link dropped them
-static char chaosgateAnimTbl1[1][30];
-static char chaosgateAnimTbl2[3][30];
+static ccChunkName chaosgateAnimTbl1[1];
+static ccChunkName chaosgateAnimTbl2[3];
 static ccChgate* chgate;
 
 static void ccDestChaosGate(ccEntryObj* obj);

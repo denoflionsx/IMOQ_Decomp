@@ -21,36 +21,36 @@ typedef char check_size_ccEnemy1[sizeof(ccEnemy1) == 0x350 ? 1 : -1];
 #endif
 
 #pragma align(8)
-char e1x1AnmTbl[11][30] = {
+ccChunkName e1x1AnmTbl[11] = {
     "ANM_e1x1atc0", "ANM_e1x1atc1", "", "", "", "", "ANM_e1x1nut0", "ANM_e1x1mov0", "ANM_e1x1dmg0", "ANM_e1x1dmg1", "ANM_e1x1dwn0",
 };
 
-char e1f1AnmTbl[11][30] = {
+ccChunkName e1f1AnmTbl[11] = {
     "ANM_e1f1atc0", "ANM_e1f1atc1", "", "", "", "", "ANM_e1f1nut0", "ANM_e1f1mov0", "ANM_e1f1dmg0", "ANM_e1f1dmg1", "ANM_e1f1dwn0",
 };
 
-char e1faAnmTbl[11][30] = {
+ccChunkName e1faAnmTbl[11] = {
     "ANM_e1faatc0", "ANM_e1faatc1", "", "", "ANM_e1faski0", "", "ANM_e1fanut0", "ANM_e1famov0", "ANM_e1fadmg0", "ANM_e1fadmg1", "ANM_e1fadwn0",
 };
 
-char e1s1AnmTbl[11][30] = {
+ccChunkName e1s1AnmTbl[11] = {
     "ANM_e1s1atc0", "ANM_e1s1atc1", "ANM_e1s1mag0", "ANM_e1s1mag0", "ANM_e1s1ski0", "ANM_e1s1ski1",
     "ANM_e1s1nut0", "ANM_e1s1mov0", "ANM_e1s1dmg0", "ANM_e1s1dmg1", "ANM_e1s1dwn0",
 };
 
-char e1k1AnmTbl[11][30] = {
+ccChunkName e1k1AnmTbl[11] = {
     "ANM_e1k1atc0", "ANM_e1k1atc1", "", "", "ANM_e1k1ski0", "", "ANM_e1k1nut0", "ANM_e1k1mov0", "ANM_e1k1dmg0", "ANM_e1k1dmg1", "ANM_e1k1dwn0",
 };
 
-char e1kaAnmTbl[11][30] = {
+ccChunkName e1kaAnmTbl[11] = {
     "ANM_e1kaatc0", "ANM_e1kaatc1", "ANM_e1kamag0", "ANM_e1kamag0", "ANM_e1kaski1", "", "ANM_e1kanut0", "ANM_e1kamov0", "ANM_e1kadmg0", "ANM_e1kadmg1", "ANM_e1kadwn0",
 };
 
-char e1z1AnmTbl[11][30] = {
+ccChunkName e1z1AnmTbl[11] = {
     "ANM_e1z1atc0", "ANM_e1z1atc1", "ANM_e1z1mag0", "ANM_e1z1mag0", "", "", "ANM_e1z1nut0", "ANM_e1z1mov0", "ANM_e1z1dmg0", "ANM_e1z1dmg1", "ANM_e1z1dwn0",
 };
 
-char e1h1AnmTbl[11][30] = {
+ccChunkName e1h1AnmTbl[11] = {
     "ANM_e1h1atc0", "ANM_e1h1atc1", "", "", "ANM_e1h1ski0", "", "ANM_e1h1nut0", "ANM_e1h1mov0", "ANM_e1h1dmg0", "ANM_e1h1dmg1", "ANM_e1h1dwn0",
 };
 #pragma align

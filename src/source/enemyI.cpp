@@ -18,11 +18,11 @@ public:
 typedef char check_size_ccEnemyI[sizeof(ccEnemyI) == 0x350 ? 1 : -1];
 #endif
 
-char eix1AnmTbl[11][30] = {
+ccChunkName eix1AnmTbl[11] = {
     "ANM_eix1atc0", "", "", "", "", "", "ANM_eix1nut0", "ANM_eix1mov0", "ANM_eix1dmg0", "ANM_eix1dmg0", "ANM_eix1dwn0",
 };
 
-char eii1AnmTbl[11][30] = {
+ccChunkName eii1AnmTbl[11] = {
     "ANM_eii1atc0", "", "ANM_eii1mag0", "ANM_eii1mag0", "", "", "ANM_eii1nut0", "ANM_eii1mov0", "ANM_eii1dmg0", "ANM_eii1dmg1", "ANM_eii1dwn0",
 };
 

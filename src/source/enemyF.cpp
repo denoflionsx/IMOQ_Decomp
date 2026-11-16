@@ -24,23 +24,23 @@ typedef char check_size_ccEnemyF[sizeof(ccEnemyF) == 0x350 ? 1 : -1];
 #endif
 
 #pragma align(8)
-char efx1AnmTbl[11][30] = {
+ccChunkName efx1AnmTbl[11] = {
     "ANM_efx1atc0", "", "", "", "", "", "ANM_efx1nut0", "ANM_efx1nut0", "ANM_efx1dmg0", "ANM_efx1dmg0", "ANM_efx1dwn0",
 };
 
-char eff1AnmTbl[11][30] = {
+ccChunkName eff1AnmTbl[11] = {
     "ANM_eff1atc0", "", "ANM_eff1mag0", "ANM_eff1mag0", "", "", "ANM_eff1nut0", "ANM_eff1nut0", "ANM_eff1dmg0", "ANM_eff1dmg0", "ANM_eff1dwn0",
 };
 
-char efm1AnmTbl[11][30] = {
+ccChunkName efm1AnmTbl[11] = {
     "ANM_efm1atc0", "ANM_efm1atc1", "ANM_efm1mag0", "ANM_efm1mag0", "", "", "ANM_efm1nut0", "ANM_efm1nut0", "ANM_efm1dmg0", "ANM_efm1dmg0", "ANM_efm1dwn0",
 };
 
-char efs1AnmTbl[11][30] = {
+ccChunkName efs1AnmTbl[11] = {
     "ANM_efs1atc0", "ANM_efs1atc1", "ANM_efs1mag0", "ANM_efs1mag0", "", "", "ANM_efs1nut0", "ANM_efs1nut0", "ANM_efs1dmg0", "ANM_efs1dmg0", "ANM_efs1dwn0",
 };
 
-char efe1AnmTbl[11][30] = {
+ccChunkName efe1AnmTbl[11] = {
     "ANM_efe1atc0", "ANM_efe1atc1", "ANM_efe1mag0", "ANM_efe1mag0", "", "", "ANM_efe1nut0", "ANM_efe1mov0", "ANM_efe1dmg0", "ANM_efe1dmg1", "ANM_efe1dwn0",
 };
 #pragma align

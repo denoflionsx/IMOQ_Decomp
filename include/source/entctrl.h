@@ -77,7 +77,7 @@ public:
     /* 0x10 */ ccStream* ccsc;
     /* 0x14 */ ccStream* ccsc2;
     /* 0x18 */ ccChunkName* anm;
-    /* 0x20 */ ccChunkName clut;
+    /* 0x20 */ ccChunkName clut CHUNKNAME_ALIGN;
     /* 0x40 */ ccFileList fileList;
 }; /* size 0x48 */
 typedef char check_size_ccEntry[sizeof(ccEntry) == 0x48 ? 1 : -1];

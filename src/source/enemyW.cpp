@@ -19,19 +19,19 @@ public:
 typedef char check_size_ccEnemyW[sizeof(ccEnemyW) == 0x350 ? 1 : -1];
 #endif
 
-char ewx1AnmTbl[11][30] = {
+ccChunkName ewx1AnmTbl[11] = {
     "ANM_ewx1atc0", "", "", "", "", "", "ANM_ewx1nut0", "ANM_ewx1nut0", "ANM_ewx1dmg0", "ANM_ewx1dmg0", "ANM_ewx1dwn0",
 };
 
-char eww1AnmTbl[11][30] = {
+ccChunkName eww1AnmTbl[11] = {
     "ANM_eww1atc0", "", "ANM_eww1mag0", "ANM_eww1mag0", "", "", "ANM_eww1nut0", "ANM_eww1nut0", "ANM_eww1dmg0", "ANM_eww1dmg0", "ANM_eww1dwn0",
 };
 
-char ewp1AnmTbl[11][30] = {
+ccChunkName ewp1AnmTbl[11] = {
     "ANM_ewp1atc0", "ANM_ewp1atc1", "ANM_ewp1mag0", "ANM_ewp1mag0", "ANM_ewp1ski0", "", "ANM_ewp1nut0", "ANM_ewp1mov0", "ANM_ewp1dmg0", "ANM_ewp1dmg1", "ANM_ewp1dwn0",
 };
 
-char ewi1AnmTbl[11][30] = {
+ccChunkName ewi1AnmTbl[11] = {
     "ANM_ewi1atc0", "ANM_ewi1atc1", "ANM_ewi1mag0", "ANM_ewi1mag0", "", "", "ANM_ewi1nut0", "ANM_ewi1mov0", "ANM_ewi1dmg0", "ANM_ewi1dmg1", "ANM_ewi1dwn0",
 };
 

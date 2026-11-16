@@ -33,7 +33,7 @@ typedef char check_size_ccGimBox[sizeof(ccGimBox) == 0x1f0 ? 1 : -1];
 #endif
 
 #pragma align(8)
-const char tboxAnimTbl[4][30] = { "ANM_xgbbox00", "ANM_xgbbox01", "ANM_xgbbox02", "ANM_xgbbox03" };
+const ccChunkName tboxAnimTbl[4] = { "ANM_xgbbox00", "ANM_xgbbox01", "ANM_xgbbox02", "ANM_xgbbox03" };
 #pragma align
 
 static void ccDestGimBox(ccEntryObj* obj);

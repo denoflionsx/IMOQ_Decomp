@@ -20,20 +20,20 @@ public:
 typedef char check_size_ccEnemy2[sizeof(ccEnemy2) == 0x350 ? 1 : -1];
 #endif
 
-char e2x1AnmTbl[11][30] = {
+ccChunkName e2x1AnmTbl[11] = {
     "ANM_e2x1atc0", "ANM_e2x1atc1", "", "", "", "", "ANM_e2x1nut0", "ANM_e2x1mov0", "ANM_e2x1dmg0", "ANM_e2x1dmg1", "ANM_e2x1dwn0",
 };
 
-char e2k1AnmTbl[11][30] = {
+ccChunkName e2k1AnmTbl[11] = {
     "ANM_e2k1atc0", "ANM_e2k1atc1", "ANM_e2k1mag0", "ANM_e2k1mag0", "ANM_e2k1ski0", "ANM_e2k1ski1",
     "ANM_e2k1nut0", "ANM_e2k1mov0", "ANM_e2k1dmg0", "ANM_e2k1dmg1", "ANM_e2k1dwn0",
 };
 
-char e2p1AnmTbl[11][30] = {
+ccChunkName e2p1AnmTbl[11] = {
     "ANM_e2p1atc0", "ANM_e2p1atc1", "ANM_e2p1mag0", "ANM_e2p1mag0", "ANM_e2p1ski0", "", "ANM_e2p1nut0", "ANM_e2p1mov0", "ANM_e2p1dmg0", "ANM_e2p1dmg1", "ANM_e2p1dwn0",
 };
 
-char e2v1AnmTbl[11][30] = {
+ccChunkName e2v1AnmTbl[11] = {
     "ANM_e2v1atc0", "ANM_e2v1atc1", "ANM_e2v1mag0", "ANM_e2v1mag0", "ANM_e2v1ski0", "ANM_e2v1ski1",
     "ANM_e2v1nut0", "ANM_e2v1mov0", "ANM_e2v1dmg0", "ANM_e2v1dmg1", "ANM_e2v1dwn0",
 };

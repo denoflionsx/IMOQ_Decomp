@@ -50,31 +50,31 @@ typedef char check_size_ccEnemyG[sizeof(ccEnemyG) == 0x380 ? 1 : -1];
 static const float sPi = 3.1415927f;
 
 #pragma align(8)
-char egx1AnmTbl[12][30] = {
+ccChunkName egx1AnmTbl[12] = {
     "ANM_egx1atc0", "ANM_egx1atc1", "", "", "", "", "ANM_egx1nut0", "ANM_egx1mov0", "ANM_egx1dmg0", "ANM_egx1dmg1", "ANM_egx1dwn0", "ANM_egx1nut1",
 };
 
-char egn1AnmTbl[12][30] = {
+ccChunkName egn1AnmTbl[12] = {
     "ANM_egn1atc0", "ANM_egn1atc1", "ANM_egn1mag0", "ANM_egn1mag0", "", "", "ANM_egn1nut0", "ANM_egn1mov0", "ANM_egn1dmg0", "ANM_egn1dmg1", "ANM_egn1dwn0", "ANM_egn1nut1",
 };
 
-char egf1AnmTbl[12][30] = {
+ccChunkName egf1AnmTbl[12] = {
     "ANM_egf1atc0", "ANM_egf1atc1", "ANM_egf1mag0", "ANM_egf1mag0", "", "", "ANM_egf1nut0", "ANM_egf1mov0", "ANM_egf1dmg0", "ANM_egf1dmg1", "ANM_egf1dwn0", "ANM_egf1nut1",
 };
 
-char egk1AnmTbl[12][30] = {
+ccChunkName egk1AnmTbl[12] = {
     "ANM_egk1atc0", "ANM_egk1atc1", "ANM_egk1mag0", "ANM_egk1mag0", "", "", "ANM_egk1nut0", "ANM_egk1mov0", "ANM_egk1dmg0", "ANM_egk1dmg1", "ANM_egk1dwn0", "ANM_egk1nut1",
 };
 
-char egmfAnmTbl[12][30] = {
+ccChunkName egmfAnmTbl[12] = {
     "ANM_egmfatc0", "ANM_egmfatc1", "ANM_egmfmag0", "ANM_egmfmag0", "", "", "ANM_egmfnut0", "ANM_egmfmov0", "ANM_egmfdmg0", "ANM_egmfdmg1", "ANM_egmfdwn0", "ANM_egmfnut1",
 };
 
-char ego1AnmTbl[12][30] = {
+ccChunkName ego1AnmTbl[12] = {
     "ANM_ego1atc0", "ANM_ego1atc1", "", "", "", "", "ANM_ego1nut0", "ANM_ego1mov0", "ANM_ego1dmg0", "ANM_ego1dmg1", "ANM_ego1dwn0", "",
 };
 
-char egg1AnmTbl[12][30] = {
+ccChunkName egg1AnmTbl[12] = {
     "ANM_egg1atc0", "ANM_egg1atc1", "", "", "ANM_egg1ski0", "", "ANM_egg1nut0", "ANM_egg1mov0", "ANM_egg1dmg0", "ANM_egg1dmg1", "ANM_egg1dwn0", "",
 };
 #pragma align

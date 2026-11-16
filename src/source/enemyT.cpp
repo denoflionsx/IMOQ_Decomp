@@ -19,11 +19,11 @@ typedef char check_size_ccEnemyT[sizeof(ccEnemyT) == 0x350 ? 1 : -1];
 #endif
 
 #pragma align(8)
-char etx1AnmTbl[13][30] = {
+ccChunkName etx1AnmTbl[13] = {
     "ANM_etx1atc0", "", "", "", "", "", "ANM_etx1nut0", "ANM_etx1nut0", "ANM_etx1dmg0", "ANM_etx1dmg0", "ANM_etx1dwn0", "", "",
 };
 
-char etn1AnmTbl[13][30] = {
+ccChunkName etn1AnmTbl[13] = {
     "ANM_etn1atc0", "", "ANM_etn1mag0", "ANM_etn1mag0", "", "", "ANM_etn1nut0", "ANM_etn1mov0", "ANM_etn1dmg0", "ANM_etn1dmg0", "ANM_etn1dwn0", "ANM_etn1nut1",
     "ANM_etn1nut2",
 };

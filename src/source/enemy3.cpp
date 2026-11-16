@@ -17,15 +17,15 @@ public:
 typedef char check_size_ccEnemy3[sizeof(ccEnemy3) == 0x350 ? 1 : -1];
 #endif
 
-char e3x1AnmTbl[11][30] = {
+ccChunkName e3x1AnmTbl[11] = {
     "ANM_e3x1atc0", "", "", "", "", "", "ANM_e3x1nut0", "ANM_e3x1mov0", "ANM_e3x1dmg0", "ANM_e3x1dmg0", "ANM_e3x1dwn0",
 };
 
-char e3s1AnmTbl[11][30] = {
+ccChunkName e3s1AnmTbl[11] = {
     "ANM_e3s1atc0", "ANM_e3s1atc1", "ANM_e3s1mag0", "ANM_e3s1mag0", "", "", "ANM_e3s1nut0", "ANM_e3s1mov0", "ANM_e3s1dmg0", "ANM_e3s1dmg1", "ANM_e3s1dwn0",
 };
 
-char e3m1AnmTbl[11][30] = {
+ccChunkName e3m1AnmTbl[11] = {
     "ANM_e3m1atc0", "ANM_e3m1atc1", "ANM_e3m1mag0", "ANM_e3m1mag0", "", "", "ANM_e3m1nut0", "ANM_e3m1mov0", "ANM_e3m1dmg0", "ANM_e3m1dmg1", "ANM_e3m1dwn0",
 };
 
