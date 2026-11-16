@@ -461,6 +461,29 @@ public:
 }; /* size 0x60 */
 typedef char check_size_sceGsLoadImage[sizeof(sceGsLoadImage) == 0x60 ? 1 : -1];
 
+class sceGsFinish {
+public:
+    /* 0x00 */ ulong pad00;
+}; /* size 0x8 */
+typedef char check_size_sceGsFinish[sizeof(sceGsFinish) == 0x8 ? 1 : -1];
+
+class sceGsStoreImage {
+public:
+    /* 0x00 */ unsigned int vifcode[4];
+    /* 0x10 */ sceGifTag giftag;
+    /* 0x20 */ sceGsBitbltbuf bitbltbuf;
+    /* 0x28 */ slong bitbltbufaddr;
+    /* 0x30 */ sceGsTrxpos trxpos;
+    /* 0x38 */ slong trxposaddr;
+    /* 0x40 */ sceGsTrxreg trxreg;
+    /* 0x48 */ slong trxregaddr;
+    /* 0x50 */ sceGsFinish finish;
+    /* 0x58 */ slong finishaddr;
+    /* 0x60 */ sceGsTrxdir trxdir;
+    /* 0x68 */ slong trxdiraddr;
+}; /* size 0x70 */
+typedef char check_size_sceGsStoreImage[sizeof(sceGsStoreImage) == 0x70 ? 1 : -1];
+
 class sceGsPabe {
 public:
     /* 0x00 bit 0 */ ulong PABE : 1;
