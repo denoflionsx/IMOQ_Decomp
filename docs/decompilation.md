@@ -1520,7 +1520,9 @@ to every game unit with `-prefix`; the code of every unit is unchanged. The file
 the 24 engine headers, `anmctrl.h` last because it needs `libccs.h`'s chunk classes.
 Table units then begin at `@101`, so the distance to retail's `@662` measures what our
 headers still lack (unnamed types of the Sony headers, inline bodies, destructors
-defined in their classes). Retail's libcc3d saw other headers: its `ccCam` has no
+defined in their classes). The Sony headers are most of it: retail links SDK 2.4.3
+(`PsIIlibkernl2430`), and [KH1's copies of its EE headers](https://github.com/ethteck/kh1/tree/master/include/sdk)
+use 635 names in one file where ours use 8. Retail's libcc3d saw other headers: its `ccCam` has no
 constructors, and it emits no copy of `ccDrawPacketCtrl`'s inline destructor, which every
 other unit that builds a `ccLayer` emits (their records then list `delGrpNum` and
 `delGrpTbl`). Its header inlines have no debug units either, so it had a precompiled
