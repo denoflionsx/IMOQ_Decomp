@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss02.cpp"
-#pragma stale_helper_args(a0, a1)
 #include "source/boss02.h"
 #include "source/BreakMirror.h"
 #include "system/libcc3d.h"
@@ -50,6 +49,12 @@ int EPITAPH_Pattern[53] = { 5,   1, 25, 27, 20, 0,  26, 5,  3, 2,  3, 16, 5, 4, 
 short Skill_VARIOUS_INIS[7] = { 156, 157, 158, 159, 160, 161, 162 };
 
 short Skill_DOWNER_INIS[12] = { 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174 };
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 inline void CopyPosOf(float* d, ccChar* c)
 {
@@ -718,6 +723,12 @@ void ccBoss02::Affect()
             break;
         }
     }
+}
+
+// FAKEMATCH
+static void DroppedFontColor()
+{
+    font->SetColor(7);
 }
 
 void ccBoss02::Think()
