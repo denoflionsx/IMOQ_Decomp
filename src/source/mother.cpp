@@ -514,9 +514,11 @@ restart:
 
 int ccLoadOverlay(int num, char* fn)
 {
+    int i;
     ccTscb* tsm;
     int ret;
 
+    i = 0; // FAKEMATCH
     tsm = ccStartThread(ccThLoadOverlay, 0x11, 0xC00);
     tsm->param[0] = num;
     tsm->param[1] = (spointer)fn;
