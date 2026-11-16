@@ -317,13 +317,13 @@ static inline int ItemCodeFromGimmickFlag(int flag)
     return ccGetItemEditCode((type << 24) | (c0 << 16) | (c1 << 8) | num);
 }
 
-static inline int ItemCodeFromEditID(int id)
+// Edit ID: type in the high half, number below; num receives the number
+static inline int ItemCodeFromEditID(int id, int& num)
 {
     int c0;
     int c1;
     int c2;
     int type;
-    int num;
 
     type = id >> 16;
     num = id - (type << 16);
@@ -7446,9 +7446,8 @@ void DUNGEON::SetIDOL()
             param.entRoot = 0;
             param.param[0] = gimIdx;
             roomdata = FindEditRoom(edit, gimPos[i].floor, gimPos[i].room);
-            id = roomdata->itemID;
-            if (id) {
-                param.param[1] = ItemCodeFromEditID(id);
+            if (roomdata->itemID) {
+                param.param[1] = ItemCodeFromEditID(roomdata->itemID, id);
             }
 
             gimIdx++;
