@@ -1528,7 +1528,9 @@ defined in their classes). The Sony headers are most of it: retail links SDK 2.4
 use 635 names in one file where ours use 8. Every name rises by 630 with all of them in
 the prefix, a little past retail in some units, so retail's prefix held most of them.
 They leave every game unit's code as it is once by-value DMA tags are `sceDmaTag`: the
-SDK aligns that typedef, not `struct _sceDmaTag`. Retail's libcc3d saw other headers: its `ccCam` has no
+SDK aligns that typedef, not `struct _sceDmaTag`. All five images still match; the
+records change only in `ThreadParam::entry` (KH1's copy has a function pointer, retail
+`void*`), and three more units get their type entries in retail's order. Retail's libcc3d saw other headers: its `ccCam` has no
 constructors, and it emits no copy of `ccDrawPacketCtrl`'s inline destructor, which every
 other unit that builds a `ccLayer` emits (their records then list `delGrpNum` and
 `delGrpTbl`). Its header inlines have no debug units either, so it had a precompiled
