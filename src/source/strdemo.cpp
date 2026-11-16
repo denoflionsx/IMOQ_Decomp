@@ -659,6 +659,14 @@ public:
 
     virtual ~ccPartCreate();
     virtual int Ctrl();
+
+    // Advances the fixed-point birth counters; returns how many to create
+    int Birth()
+    {
+        birthCnt1 = birthNum1 + (birthCnt1 & 0xFFF);
+        birthCnt2 = birthNum2 + (birthCnt2 & 0xFFF);
+        return (birthCnt1 >> 12) + StrRand(birthCnt2 >> 12);
+    }
 }; /* size 0x30 */
 typedef char check_size_ccPartCreate[sizeof(ccPartCreate) == 0x30 ? 1 : -1];
 
@@ -1894,9 +1902,7 @@ int ccObjPartCreate0580::Ctrl()
     int rnum;
 
     if (coord && param) {
-        birthCnt1 = birthNum1 + (birthCnt1 & 0xFFF);
-        birthCnt2 = birthNum2 + (birthCnt2 & 0xFFF);
-        num = (birthCnt1 >> 12) + StrRand(birthCnt2 >> 12);
+        num = Birth();
         for (i = 0; i < num; i++) {
             s = (S*)ccSpadAlloc(sizeof(S));
             op = new ccObjPart0580;
