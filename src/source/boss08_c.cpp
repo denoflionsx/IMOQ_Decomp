@@ -813,6 +813,17 @@ void ccBoss08_c::OnThinkWave()
 }
 
 // Fades out, then sweeps the laser while the eyes rain fire
+static inline void SetKillerTransparency(ccBoss08_c* b, float t)
+{
+    ccBoss08KillerEye* killer;
+    int i;
+
+    killer = b->GetKillerEyeTbl();
+    for (i = 0; i < 3; i++) {
+        SetTransparencyOf(&killer[i], t);
+    }
+}
+
 void ccBoss08_c::OnThinkTeraLaser()
 {
     switch (actProccess) {
@@ -846,25 +857,22 @@ void ccBoss08_c::OnThinkTeraLaser()
     }
     case 1: {
         float t;
+        ccBoss08Eye* eye;
+        int i;
 
         t = GetTransparency();
         t -= 0.033333335f;
         if (t <= 0.0f) {
             t = 0.0f;
-            {
-                int i;
-                ccBoss08Eye* eye;
-
-                eye = GetEyeTbl();
-                for (i = 0; i < 16; i++) {
-                    SetTransparencyOf(eye, t);
-                    eye++;
-                }
+            eye = GetEyeTbl();
+            for (i = 0; i < 16; i++) {
+                SetTransparencyOf(eye, t);
+                eye++;
             }
 
             {
-                int i;
                 ccBoss08KillerEye* killer;
+                int i;
 
                 killer = GetKillerEyeTbl();
                 for (i = 0; i < 3; i++) {
@@ -873,37 +881,18 @@ void ccBoss08_c::OnThinkTeraLaser()
                 }
             }
 
-            {
-                int i;
-                ccBoss08KillerEye* killer;
-
-                killer = GetKillerEyeTbl();
-                for (i = 0; i < 3; i++) {
-                    SetTransparencyOf(&killer[i], t);
-                }
-            }
-
+            SetKillerTransparency(this, t);
             transparency = t;
             setTransparency = t;
             actProccess++;
             break;
         }
 
-        {
-            int i;
-            ccBoss08KillerEye* killer;
-
-            killer = GetKillerEyeTbl();
-            for (i = 0; i < 3; i++) {
-                SetTransparencyOf(&killer[i], t);
-            }
-        }
-
+        SetKillerTransparency(this, t);
         transparency = t;
         setTransparency = t;
         {
             int i;
-            ccBoss08Eye* eye;
 
             eye = GetEyeTbl();
             for (i = 0; i < 16; i++) {
@@ -937,9 +926,8 @@ void ccBoss08_c::OnThinkTeraLaser()
     }
     case 3: {
         float t;
-        int i;
         ccBoss08Eye* eye;
-        int count;
+        int i;
 
         eye = GetEyeTbl();
         for (i = 0; i < 16; i++) {
@@ -953,8 +941,7 @@ void ccBoss08_c::OnThinkTeraLaser()
             eye++;
         }
 
-        count = actCount++;
-        if (count == 30) {
+        if (actCount++ == 30) {
             ZERO_VECTOR(actDirc);
             actCount = 0;
             actProccess++;
@@ -968,7 +955,6 @@ void ccBoss08_c::OnThinkTeraLaser()
         sceVu0FVECTOR offset;
         sceVu0FMATRIX m;
         sceVu0FVECTOR targetPosP;
-        int count;
 
         actDirc[2] += 0.044879895f;
         if (actDirc[2] > 3.1415927f) {
@@ -994,8 +980,7 @@ void ccBoss08_c::OnThinkTeraLaser()
             sceVu0CopyVector(bossCam->CamView, vp);
         }
 
-        count = actCount++;
-        if (count == 90) {
+        if (actCount++ == 90) {
             sceVu0FVECTOR cp;
             sceVu0FVECTOR vp;
             sceVu0FVECTOR rot;
@@ -1014,8 +999,8 @@ void ccBoss08_c::OnThinkTeraLaser()
     }
     case 5: {
         sceVu0FVECTOR posTbl[16];
-        int i;
         ccBoss08Eye* eye;
+        int i;
         int count;
 
         count = actCount++;
@@ -1041,10 +1026,8 @@ void ccBoss08_c::OnThinkTeraLaser()
         sceVu0FVECTOR vpP;
         sceVu0FVECTOR offset;
         sceVu0FMATRIX mat;
-        int count;
 
-        count = actCount++;
-        if (count >= 15) {
+        if (actCount++ >= 15) {
             sceVu0CopyVector(cp, bossCam->CamPos);
             sceVu0AddVector(cp, cp, m_camSpeed);
             if (bossCam->ResetFlg == 5) {
@@ -1081,8 +1064,6 @@ void ccBoss08_c::OnThinkTeraLaser()
     }
     case 7: {
         float t;
-        int i;
-        ccBoss08KillerEye* killer;
 
         t = GetTransparency();
         t += 0.033333335f;
@@ -1115,21 +1096,17 @@ void ccBoss08_c::OnThinkTeraLaser()
             bossCam->SetFreeCamPosView(cp, vp);
         }
 
-        killer = GetKillerEyeTbl();
-        for (i = 0; i < 3; i++) {
-            SetTransparencyOf(&killer[i], t);
-        }
-
+        SetKillerTransparency(this, t);
         transparency = t;
         setTransparency = t;
         break;
     }
     case 8: {
+        int count;
         sceVu0FVECTOR p;
         sceVu0FVECTOR s;
-        int i;
         ccBoss08Eye* eye;
-        int count;
+        int i;
 
         count = actCount++;
         ZERO_VECTOR(dirc);
@@ -1159,8 +1136,8 @@ void ccBoss08_c::OnThinkTeraLaser()
     }
     case 9:
         if (m_bossEff && !m_bossEff->m_bEnabled) {
-            int i;
             ccBoss08Eye* eye;
+            int i;
 
             eye = GetEyeTbl();
             for (i = 0; i < 16; i++) {
