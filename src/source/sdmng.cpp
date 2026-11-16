@@ -2751,7 +2751,7 @@ void ccSaveData::SetTimeIdolRank(int r, char* n, char* t)
         return;
     }
 
-    ro = timeIdolRank;
+    ro = GetTimeIdolRank();
     if (r != ro) {
         if (ro < 0) {
             ro = 4;
