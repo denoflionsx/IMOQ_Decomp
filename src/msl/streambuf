@@ -23,16 +23,16 @@ public:
     {
     }
 
-    virtual void imbue(const locale&)
+    virtual void imbue(const locale& loc)
     {
     }
 
-    virtual basic_streambuf* setbuf(charT*, long)
+    virtual basic_streambuf* setbuf(charT* s, long n)
     {
         return this;
     }
 
-    virtual fpos<int> seekoff(long, ios_base::seekdir, ios_base::openmode)
+    virtual fpos<int> seekoff(long off, ios_base::seekdir way, ios_base::openmode which)
     {
         fpos<int> p;
 
@@ -40,7 +40,7 @@ public:
         return p;
     }
 
-    virtual fpos<int> seekpos(fpos<int>, ios_base::openmode)
+    virtual fpos<int> seekpos(fpos<int> sp, ios_base::openmode which)
     {
         fpos<int> p;
 
@@ -58,7 +58,7 @@ public:
         return 0;
     }
 
-    virtual long xsgetn(charT*, long)
+    virtual long xsgetn(charT* s, long n)
     {
         return 0;
     }
@@ -73,17 +73,17 @@ public:
         return -1;
     }
 
-    virtual int pbackfail(int)
+    virtual int pbackfail(int c)
     {
         return -1;
     }
 
-    virtual long xsputn(const charT*, long)
+    virtual long xsputn(const charT* s, long n)
     {
         return 0;
     }
 
-    virtual int overflow(int)
+    virtual int overflow(int c)
     {
         return -1;
     }

@@ -28,6 +28,16 @@ public:
         /* 0xC */ charT* data_;
     }; /* size 0x10 */
 
+    basic_string(const charT* s)
+    {
+        CharArray* a = new CharArray;
+
+        a->size_ = 0;
+        a->refcount_ = 1;
+        a->data_ = (charT*)s;
+        alloc_.m_ = a;
+    }
+
     /* 0x0 */ _EmptyMemberOpt<Allocator, CharArray*> alloc_;
 }; /* size 0x4 */
 }

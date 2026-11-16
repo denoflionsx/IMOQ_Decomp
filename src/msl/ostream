@@ -10,6 +10,8 @@ template <class charT, class traits> class basic_ostream : virtual public basic_
 public:
     class sentry {
     public:
+        explicit sentry(basic_ostream& os);
+
         /* 0x0 */ bool ok_;
         /* 0x1 */ bool uncaught_exception_;
         /* 0x4 */ basic_ostream& os_;
@@ -20,11 +22,32 @@ public:
     virtual ~basic_ostream()
     {
     }
+
+    basic_ostream& flush();
 };
 
 template <class charT, class traits>
 basic_ostream<charT, traits>::basic_ostream(basic_streambuf<charT, traits>* sb)
 {
+}
+
+template <class charT, class traits>
+basic_ostream<charT, traits>::sentry::sentry(basic_ostream& os)
+    : ok_(true)
+    , uncaught_exception_(false)
+    , os_(os)
+{
+}
+
+template <class charT, class traits> basic_ostream<charT, traits>& basic_ostream<charT, traits>::flush()
+{
+    sentry s(*this);
+
+    if (s.ok_) {
+        this->clear(this->iostate_);
+    }
+
+    return *this;
 }
 }
 

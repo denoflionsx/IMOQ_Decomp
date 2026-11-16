@@ -40,7 +40,11 @@ __nInit::__nInit()
 
 __nInit::~__nInit()
 {
-    --ninit_cnt_s;
+    if (--ninit_cnt_s == 0) {
+        cout.flush();
+        cerr.flush();
+        clog.flush();
+    }
 }
 
 __wInit::__wInit()
@@ -59,13 +63,26 @@ __wInit::__wInit()
 
 __wInit::~__wInit()
 {
-    --winit_cnt_s;
+    if (--winit_cnt_s == 0) {
+        wcout.flush();
+        wcerr.flush();
+        wclog.flush();
+    }
 }
 
 ios_base::Init::Init()
 {
     static __nInit n;
     static __wInit w;
+}
+
+void ios_base::__call_callbacks(event ev)
+{
+    unsigned int i;
+
+    for (i = cb_siz_; i > 0; i--) {
+        cb_vec_[i - 1].first(ev, *this, cb_vec_[i - 1].second);
+    }
 }
 
 void ios_base::clear(iostate state)
@@ -83,8 +100,11 @@ template class ctype<wchar_t>;
 
 // The classic locale's facets
 __locale_imp::__locale_imp()
+    : name_("C")
 {
-    install(new ctype<char>, ctype<char>::id);
+    ctype<char>* ct = new ctype<char>;
+
+    install(ct, ctype<char>::id);
     install(new ctype<wchar_t>, ctype<wchar_t>::id);
     install(new codecvt<char, char, int>, codecvt<char, char, int>::id);
     install(new codecvt<wchar_t, char, int>, codecvt<wchar_t, char, int>::id);

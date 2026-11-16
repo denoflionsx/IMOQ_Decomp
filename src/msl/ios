@@ -61,6 +61,7 @@ public:
     }
 
     void clear(iostate state);
+    void __call_callbacks(event ev);
 
     /* 0x04 */ pair<event_callback, int>* cb_vec_;
     /* 0x08 */ unsigned int cb_siz_;
