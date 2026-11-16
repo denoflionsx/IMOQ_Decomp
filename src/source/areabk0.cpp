@@ -201,7 +201,7 @@ EVENTAREAB8::EVENTAREAB8()
     move = 1;
     discAnm->AnimateForward();
     lgtAnm = new ccAnm;
-    lgtAnm->SetLightEnv((ccAnmOption)1);
+    lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
     lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se1_6bg1a", 0), 0);
     GetSubst(lgtAnm, eventareaB8Light[0].lightName);
     lgtAnm->AnimateForward();

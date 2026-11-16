@@ -217,7 +217,7 @@ inline void PRED_TEXT::Set(int id)
     float r;
 
     anmText.SetAnm(ccStream::GetCCSAdrs("x41"), anmName[id], 0);
-    anmText.SetRenderState((CC_RENDER_STATE_TYPE)0, 0);
+    anmText.SetRenderState(CCRS_ZENABLE, 0);
     cameraGetPos(cpos, camID);
     cpos[3] = 1.0f;
     cameraGetRot(crot, camID);

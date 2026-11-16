@@ -104,7 +104,7 @@ LENSFLARE::LENSFLARE(ccStream* ccs)
     eff[4] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sflenz_6", 0), 1);
     eff[5] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sflenz_1", 0), 1);
     for (i = 0; i < 6; i++) {
-        eff[i]->SetRenderState((CC_RENDER_STATE_TYPE)0, 0);
+        eff[i]->SetRenderState(CCRS_ZENABLE, 0);
         eff[i]->prim = eff[i]->prim & ~0x20U;
     }
 }
@@ -505,7 +505,7 @@ void CLOUD::Init(ccStream* ccs, int t)
         break;
     }
 
-    eff->SetRenderState((CC_RENDER_STATE_TYPE)0, 0);
+    eff->SetRenderState(CCRS_ZENABLE, 0);
     eff->prim = eff->prim & ~0x20U;
     SetPos();
 }

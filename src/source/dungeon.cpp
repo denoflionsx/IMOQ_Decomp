@@ -8549,7 +8549,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
             rpos[2] = 0.0f;
-            room[lvl][idx]->SetLightEnv((ccAnmOption)1);
+            room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
             if (worldman->eventAreaNumber == 23) {
                 room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_3_1a", 0), 0);
                 room[lvl][idx]->AnimateForward();
@@ -8573,7 +8573,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
             rpos[2] = 0.0f;
-            room[lvl][idx]->SetLightEnv((ccAnmOption)1);
+            room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_4_1a", 0), 0);
             room[lvl][idx]->AnimateForward();
             directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se1_3lig1", false);
@@ -8593,7 +8593,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[1] = (roomdata->y + 4) * blocksize;
 
             rpos[2] = 0.0f;
-            room[lvl][idx]->SetLightEnv((ccAnmOption)1);
+            room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_7sh2a", 0), 0);
             room[lvl][idx]->AnimateForward();
             room[lvl][idx]->GetAmbient(ambient);
@@ -8607,7 +8607,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
 
 #pragma stale_hascall(0, 1)
             rpos[2] = 0.0f;
-            room[lvl][idx]->SetLightEnv((ccAnmOption)1);
+            room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se2_2_1a", 0), 0);
             room[lvl][idx]->AnimateForward();
             directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se2_2lig1", false);
@@ -8625,7 +8625,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[1] = (roomdata->y + 4) * blocksize;
 
             rpos[2] = 0.0f;
-            room[lvl][idx]->SetLightEnv((ccAnmOption)1);
+            room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_1_1a", 0), 0);
             room[lvl][idx]->AnimateForward();
             directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se3_1lig1", false);
@@ -8642,7 +8642,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[1] = (roomdata->y + 4) * blocksize;
 
             rpos[2] = 0.0f;
-            room[lvl][idx]->SetLightEnv((ccAnmOption)1);
+            room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_3_1a", 0), 0);
             room[lvl][idx]->AnimateForward();
             directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se3_3lig1", false);
@@ -8659,7 +8659,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[1] = (roomdata->y + 4) * blocksize;
 
             rpos[2] = 0.0f;
-            room[lvl][idx]->SetLightEnv((ccAnmOption)1);
+            room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se4_2_1a", 0), 0);
             room[lvl][idx]->AnimateForward();
             directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se4_2lig1", false);
@@ -8689,7 +8689,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
 
 #pragma stale_hascall(0, 1)
             rpos[2] = 0.0f;
-            room[lvl][idx]->SetLightEnv((ccAnmOption)1);
+            room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se4_6_1a", 0), 0);
             room[lvl][idx]->AnimateForward();
             directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se4_6lig1", false);
@@ -8706,7 +8706,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[1] = (roomdata->y + 4) * blocksize;
 
             rpos[2] = 0.0f;
-            room[lvl][idx]->SetLightEnv((ccAnmOption)1);
+            room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_5_2a", 0), 0);
             room[lvl][idx]->AnimateForward();
             room[lvl][idx]->GetAmbient(ambient);

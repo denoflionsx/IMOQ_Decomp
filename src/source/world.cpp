@@ -1873,7 +1873,7 @@ void WORLD::Init()
 
     ccSys->SetClearColor(fogcolor & 0xFFFFFF);
     lgtAnm = new ccAnm;
-    lgtAnm->SetLightEnv((ccAnmOption)1);
+    lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
     if (isHacked == 2) {
         lgtAnm->SetAnm((ccAnmChunk*)bgccs->GetChunkAdrsF(BGTBL[fieldType].p[bgNum].anmname, 0), 0);
         lgtAnm->AnimateForward();

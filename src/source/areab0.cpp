@@ -209,7 +209,7 @@ EVENTAREAB0::EVENTAREAB0()
     }
 
     lgtAnm = new ccAnm;
-    lgtAnm->SetLightEnv((ccAnmOption)1);
+    lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
     switch (game->field) {
     case 1:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se1_5bac1a", 0), 0);

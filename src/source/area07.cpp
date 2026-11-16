@@ -171,7 +171,7 @@ void EVENTAREA07::ChangeBlock(int block)
         }
 
         lgtAnm = new ccAnm;
-        lgtAnm->SetLightEnv((ccAnmOption)1);
+        lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se1_7bg1a", 0), 0);
         lgtAnm->GetSubstAdrsF(eventarea07Light[0].lightName, 0);
         lgtAnm->AnimateForward();
@@ -243,7 +243,7 @@ void EVENTAREA07::ChangeBlock(int block)
         }
 
         lgtAnm = new ccAnm;
-        lgtAnm->SetLightEnv((ccAnmOption)1);
+        lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se1_7bg2a", 0), 0);
         lgtAnm->GetSubstAdrsF(eventarea0702Light[0].lightName, 0);
         lgtAnm->AnimateForward();

@@ -184,7 +184,7 @@ ROOTTOWN02::ROOTTOWN02()
     map[2]->layer = fontLayer;
     map[2]->SetTex("xallow0", "TEX_xallow0", 1);
     lgtAnm = new ccAnm;
-    lgtAnm->SetLightEnv((ccAnmOption)1);
+    lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
     lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sr2bac1a", 0), 0);
     GetSubst(lgtAnm, town02Light[0].lightName);
     lgtAnm->AnimateForward();

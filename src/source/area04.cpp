@@ -111,7 +111,7 @@ EVENTAREA04::EVENTAREA04()
     bg[3]->SetFogSw(1);
     bg[4]->SetFogSw(1);
     lgtAnm = new ccAnm;
-    lgtAnm->SetLightEnv((ccAnmOption)1);
+    lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
     lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se2_6a", 0), 0);
     GetSubst(lgtAnm, eventarea04Light[0].lightName);
     lgtAnm->AnimateForward();

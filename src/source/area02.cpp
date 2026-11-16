@@ -99,7 +99,7 @@ EVENTAREA02::EVENTAREA02()
     LensFlare[4] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_6", 0), 1);
     LensFlare[5] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_1", 0), 1);
     for (i = 0; i < 6; i++) {
-        LensFlare[i]->SetRenderState((CC_RENDER_STATE_TYPE)0, 0);
+        LensFlare[i]->SetRenderState(CCRS_ZENABLE, 0);
         LensFlare[i]->prim = LensFlare[i]->prim & ~0x20U;
     }
 }
@@ -168,7 +168,7 @@ void EVENTAREA02::ChangeBlock(int block)
         bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_2cl2_1", 0));
         bg[0]->SetFogSw(0);
         lgtAnm = new ccAnm;
-        lgtAnm->SetLightEnv((ccAnmOption)1);
+        lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se1_2bac1a", 0), 0);
         lgtAnm->GetSubstAdrsF(eventarea02Light[0].lightName, 0);
         lgtAnm->AnimateForward();
@@ -217,7 +217,7 @@ void EVENTAREA02::ChangeBlock(int block)
         bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_2bg1_2", 0));
         bg[0]->SetFogSw(0);
         lgtAnm = new ccAnm;
-        lgtAnm->SetLightEnv((ccAnmOption)1);
+        lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se1_2bac2a", 0), 0);
         lgtAnm->GetSubstAdrsF(eventarea0202Light[0].lightName, 0);
         lgtAnm->AnimateForward();

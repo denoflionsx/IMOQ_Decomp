@@ -109,7 +109,7 @@ EVENTAREA05::EVENTAREA05()
     }
 
     lgtAnm = new ccAnm;
-    lgtAnm->SetLightEnv((ccAnmOption)1);
+    lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
     lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se2_6a", 0), 0);
     GetSubst(lgtAnm, eventarea05Light[0].lightName);
     lgtAnm->AnimateForward();

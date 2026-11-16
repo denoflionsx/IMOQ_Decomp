@@ -221,7 +221,7 @@ ROOTTOWN01::ROOTTOWN01()
     map[2]->layer = worldman->mapLayer;
     map[2]->SetTex("xallow0", "TEX_xallow0", 1);
     lgtAnm = new ccAnm;
-    lgtAnm->SetLightEnv((ccAnmOption)1);
+    lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
     lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sr1town1a", 0), 0);
     GetSubst(lgtAnm, town00Light[0].lightName);
     lgtAnm->AnimateForward();
