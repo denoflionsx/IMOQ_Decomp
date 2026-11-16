@@ -497,18 +497,21 @@ effect's compiled `.init` ends eight bytes short of it.
 addends; `-mno-pdr` disables procedure descriptors. `mwld.py` removes GNU-only metadata
 and empty sections, and stages flat filenames for the LCF. Aliases come from the
 symbol-name TSVs and apply only to unresolved references visible from that image.
-The only fixed addresses are the shared linker constant in `config/undefined_syms.txt`
-(`_stack_size`) and the explicit per-image `*.imports.txt` files; Splat's
-`undefined_*_auto` lists are not link inputs.
+The only fixed address is the shared linker constant in `config/undefined_syms.txt`
+(`_stack_size`); Splat's `undefined_*_auto` lists are not link inputs.
 Unknown references, address conflicts, and linker warnings fail.
 
-`main.imports.txt` defines the 21 VU0 and VU1 microprogram entry points under the names
-retail's records give them (`mc_SetMatrix`, `mc0_CheckBoundingBox`, `mc_DrawEff`, ...);
-the sources declare them `extern unsigned int name[]`, as retail does. They are addresses
-in VU memory, not in the image, so they stay out of `undefined_syms.txt`.
+`src/system/ccInitDL.dsm` is the VU microcode: the VU1 programs and their `BASE`/`OFFSET`
+setup (`ccInitDL_dsmS` to `ccInitDL_dsmE`, at the head of every frame's DMA chain), then the
+VU0 programs (`mcVu0_Top`, DMAed at startup). `ee-dvp-as` rebuilds retail's bytes and its
+`.vif.N`, `.vu.N`, `.dma.N` and `_$label` symbols from one `MPG 0, *` block, which the
+assembler splits into 256-instruction chunks. Its labels define the 21 VU entry points EE
+code references (`mc_SetMatrix`, `mc0_CheckBoundingBox`, `mc_DrawEff`, ...), which the
+sources declare `extern unsigned int name[]`, as retail does. Retail's ten
+`R_MIPS_DVP_U15_S3` records are `IADDIU VI14, VI00, label` loads of the clip routines.
 Main resolves overlay code and data through the joint link, without imports.
 
-GCMN has no fixed-address imports. The two former voice-table bindings to
+The two former GCMN voice-table bindings to
 private fellow14 and areab0 literals were false pointer detections: the words
 are voice-file offsets, as the `VOICE_DATA` fields and sound consumers show.
 The source-owned integer tables retain those offsets without relocations.
@@ -1850,14 +1853,9 @@ colors, and TLB entries can read as addresses.
 Padding main by 0x100 ahead of `system/main.cpp` and relinking moves every one of
 retail's 113,230 EE relocation sites with its target in all five images: words, jumps,
 GP-relative offsets and HI16/LO16 pairs (each low half paired with the `lui` that
-writes its base register, not by record order). The ten VU microcode branch records
-stay put, as they should. MWLD receives no fixed address inside the images; the 21 VU
-entry points are the remaining constants.
-
-Remaining work:
-
-- The VU entry points (`mc_SetMatrix` to `mc_DrawShadow3`) are fixed addresses in VU
-  memory; they move only with the microprograms, which are linked as data.
+writes its base register, not by record order). Retail's ten VU-address records stay
+put, as they should: VU addresses come from `ccInitDL.dsm`, not the image layout.
+MWLD receives no fixed address.
 
 MWLD 2.4 is not established as the original linker version. `_gp`, overlay headers,
 initializer table starts, the empty exception table and the overlay address table are
@@ -3941,8 +3939,8 @@ delay-slot receiver loads restored before interpreting m2c output.
 The bodies cover versioned chunks, forward/reverse frame scanning, sparse seeks,
 PCM uploads, collision polygons, shared materials, and bone/parent binding.
 The skinned-model decoder constructs VIF/GIF packets in batches constrained by
-VU memory. Its VU1 microprogram entry points link as absolute addresses (`D_20C8`,
-`D_2198`, `D_26F0`, `D_27D0`), as libcc3d's do; they are not main-memory pointers.
+VU memory. Its VU1 entry points (`mc03b_DrawModel0` to `mc03m_DrawModel1`) are VU
+addresses from `ccInitDL.dsm`, as libcc3d's are; they are not main-memory pointers.
 The match depends on grouping each packet-size sum as retail evaluates it.
 
 EnemyD's `moveED`, `moveEDD` and `exclusive` differ from plain source only in float

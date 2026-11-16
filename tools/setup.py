@@ -81,6 +81,8 @@ RECOMP_ENVIRONMENT = 'MWRECOMP_EXT=line_path,stale_hascall,stale_helper_args\nMW
 LINKER = 'tools/toolchain/mwldps2-2.4-001213/mwldps2.exe'
 LINKER_URL = 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-2.4-001213.tar.gz'
 LINKER_HASH = '9d161412e67bb96d3b0c6f75b89eb9ebc2b7601215cbd2565c6cb814c40e2737'
+# The SDK's VU assembler, as parappa2 ships it; it runs on the DTL-S13010 package's loader.
+DVP_ASSEMBLER = 'tools/toolchain/ee-gcc2.9-dtls13010/bin/ee-dvp-as'
 DIFF_URL = 'https://raw.githubusercontent.com/simonlindholm/asm-differ/0dd09af8f8008f1f880327cf0aca3b26d2562ea2/'
 DTK_URL = 'https://raw.githubusercontent.com/encounter/decomp-toolkit/v1.8.4/'
 FILES = [
@@ -104,6 +106,10 @@ FILES = [
      '10b8b1f21fba9ffe4294ecf21dc67d14a41473d9ec3ebf0bb60a6d50955d3873'),
     ('tools/diff/LICENSE', DIFF_URL + 'LICENSE',
      '88d9b4eb60579c191ec391ca04c16130572d7eedc4a86daa58bf28c6e14c9bcd'),
+    (DVP_ASSEMBLER, REFERENCE + 'tools/toolchain/ee-gcc29/bin/ee-dvp-as',
+     '56207e4adb2723fbad10d5c55d1787a842b90deb590d0eb3c204118a2d167ecd'),
+    (DVP_ASSEMBLER + '.bin', REFERENCE + 'tools/toolchain/ee-gcc29/bin/ee-dvp-as.bin',
+     '86bb0735236f462f218e3a97476d35e048d61afb79ba5006db0b2edfefdc0df9'),
 ]
 
 
@@ -202,7 +208,7 @@ def main():
             print(f'Downloading {name}...')
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(download(url, expected))
-        if path.name in ('wibo', 'objdiff-cli', 'dtk'):
+        if path.name in ('wibo', 'objdiff-cli', 'dtk', 'ee-dvp-as', 'ee-dvp-as.bin'):
             path.chmod(0o755)
     with tarfile.open('tools/bin/mwccgap.tar.gz') as archive:
         members = []

@@ -303,8 +303,7 @@ segments:
   - [0xc2c30, cpp, source/effect]
   - [0xd9620, cpp, source/calc]
   - [0xdabfc, pad, pad_DABFC]
-  - [0xdac80, databin, vu/_vif_0]
-  - [0xde790, databin, vu/mcVu0] # mcVu0_Top: the VIF0 packet after the display list, which ends at ccInitDL_dsmE
+  - [0xdac80, vutext, system/ccInitDL]
   - [0xdea80, databin, vu/kf14x16]
   - [0x13cb80, databin, vu/kf20x20]
   - [0x1e4b00, databin, vu/kfa20x20]

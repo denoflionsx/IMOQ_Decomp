@@ -28,13 +28,12 @@ This is a matching PS2 decompilation of USA SLUS_202.67. See
 - `config/main.*`: main layouts, symbols, and checksum.
 - `config/<overlay>/<overlay>.*`: the same files for `gcmn`, `demo`, `desktop`, and `toppage`.
 - `config/iso.sha1`, `config/undefined_syms.txt`: shared input checksums and symbols.
-- `config/<overlay>/<overlay>.imports.txt`: remaining explicit address imports; prefer linked ownership.
 - `src/`, `include/`: reconstructed source and declarations. `src/source` and `src/system` hold the game, `src/mw` and `src/msl` the Metrowerks runtime and MSL, and `src/sdk/<library>` the Sony libraries, newlib (`libc`, `libm`), and `libgcc`.
 - `configure.py`: compilers and flags by source directory (`MWCC_UNITS`, `GCC_UNITS`), then the few files that differ. Prefer a directory setting to a per-file one.
 - `iso/`: locally extracted retail files; ignored by Git.
 - `asm/`, `assets/`, `build/`, `obj/`: generated files; ignored by Git.
 - `tools/setup.py`: pinned tool downloads.
-- `tools/buildtools/`: the Metrowerks compiler and linker wrappers and the ELF adapter.
+- `tools/buildtools/`: the compiler, VU assembler and linker wrappers and the ELF adapter.
 
 ## Code style
 

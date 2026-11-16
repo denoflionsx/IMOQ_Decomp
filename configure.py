@@ -19,7 +19,7 @@ from splat.scripts import split
 from splat.util import symbols
 from tools.buildtools.elf_patcher import CROSS, read_elf, read_symbol_names, restore_names, symbols as elf_symbols
 from tools.buildtools.mwcc import source_lines
-from tools.setup import GCC_TOOLCHAINS, LINKER, MWCC_TOOLCHAINS
+from tools.setup import DVP_ASSEMBLER, GCC_TOOLCHAINS, LINKER, MWCC_TOOLCHAINS
 
 TARGETS = {
     'main': 'SLUS_202.67', 'gcmn': 'GCMN.PRG', 'demo': 'DEMO.PRG',
@@ -60,8 +60,6 @@ GCC_UNITS = {
     'sdk/libm/fabsf': dict(flags=NEWLIB['flags'] + ' -mcpu=r4000'),
     'sdk/libm/modff': dict(assembler='2.96', assembler_cpu='4000'),
 }
-# Retail labels that end a piece, defined where the next piece starts.
-END_LABELS = {'vu/mcVu0': 'ccInitDL_dsmE'}
 # Toolchain for `.S` units.
 GAS_VERSION = '2.9-dtls13010'
 # Retail's exception table is empty; compiled ones are not linked.
@@ -266,7 +264,9 @@ def build_target(ninja, target, basename, entries):
         if section in ('.data', '.bss', '.sdata', '.sbss') and source_path(unit) is not None:
             split_data_assembly(seg, target)
         obj = Path('build', str(path) + '.o')
-        if str(obj) in link_objects:
+        if str(obj) in link_objects and kind == 'vutext':
+            ninja.build(str(obj), 'dvp_as', str(path), implicit=[DVP_ASSEMBLER, 'tools/buildtools/dvp_as.py'])
+        elif str(obj) in link_objects:
             alignment = seg.align or (min(16, seg.vram_start & -seg.vram_start) if seg.vram_start else 1)
             align = ' '.join(f'--align-section={s}:{alignment if s == section else 1}'
                              for s in ('.text', '.data', '.rodata', '.init', '.vtables', '.sdata', '.sbss', '.bss'))
@@ -427,7 +427,6 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
 
 def modern_layout(by_target):
     """GNU ld script for the modern link: main at retail's address, the overlays sharing a load address after it."""
-    imports = [line.strip() for line in config_path('main', '.imports.txt').read_text().splitlines() if '=' in line]
     shared = [re.sub(r'\s*//.*$', '', line).strip() for line in Path('config/undefined_syms.txt').read_text().splitlines() if '=' in line]
     text, data, bss = '.text .text.*', '.rodata .rodata.* .data .data.* .sdata .sdata.* .vutext .vudata', '.sbss .sbss.* .bss .bss.* COMMON'
     init = '.init_array .init_array.* .ctors .ctors.*'
@@ -436,15 +435,12 @@ def modern_layout(by_target):
         return [f'KEEP("{obj}"({sections}))' if keep else f'"{obj}"({sections})' for obj in objects]
 
     main = by_target['main']
-    body = place(main, text)
-    for obj in main:
-        body += place([obj], data)
-        body += [f'{label} = .;' for piece, label in END_LABELS.items() if obj.endswith(f'/{piece}.s.o')]
+    body = place(main, text) + place(main, data)
     # As in the matching layout: initializer table, exception table, overlay address table, then bss.
     body += ['. = ALIGN(0x10);', '__static_init = .;', *place(main, init, True), '__static_init_end = .;', '. = ALIGN(0x10);',
              '_gp = . + 0x8000;', '__exception_table_start__ = .;', '__exception_table_end__ = .;',
              '_overlay_group_addresses = .;', 'LONG(ADDR(.main));', 'LONG(0);', '__data_end = .;', *place(main, bss), '. = ALIGN(0x80);']
-    lines = ['ENTRY(ENTRYPOINT)', *shared, *imports,
+    lines = ['ENTRY(ENTRYPOINT)', *shared,
              # crt0 names the heap top with Metrowerks mangling.
              'heapTop__6ccHeap = _ZN6ccHeap7heapTopE;', 'SECTIONS', '{', '\t. = 0x100000;', '\t.main :', '\t{',
              *(f'\t\t{line}' for line in body), '\t}', '\tOVERLAY :', '\t{']
@@ -472,6 +468,7 @@ def build_modern(ninja, sources):
     ninja.variable('modern_flags', MODERN_FLAGS)
     ninja.rule('modern_cc', '$compiler $modern_flags -MD -MF $out.d -c $in -o $out', description='MODERN $in', depfile='$out.d', deps='gcc')
     ninja.rule('modern_as', f'{MODERN_ASSEMBLER} -o $out $in', description='MODERN AS $in')
+    ninja.rule('modern_strip', 'mips-linux-gnu-strip -N dummy-symbol-name -o $out $in', description='MODERN STRIP $in')
     ninja.rule('modern_cpp_as', '$compiler $modern_flags -x assembler-with-cpp -c $in -o $out', description='MODERN AS $in')
     ninja.rule('modern_ld', f'{MODERN_LINKER} -T $script -Map $map -o $out $in', description='MODERN LD $out')
     built = {}
@@ -492,7 +489,11 @@ def build_modern(ninja, sources):
         rel = Path(entry['path']).relative_to('build')
         unit = str(rel.relative_to('src').with_suffix('').with_suffix('')) if rel.parts[0] == 'src' else None
         obj = built.get(unit)
-        if obj is None:
+        if obj is None and rel.suffixes[-2:] == ['.dsm', '.o']:
+            # VU microcode: ee-dvp-as's object, its symbols rewritten locals first as ld requires.
+            obj = f'build/modern/{rel}'
+            ninja.build(obj, 'modern_strip', entry['path'])
+        elif obj is None:
             # Assembly and data units go through the modern assembler.
             source = rel.with_suffix('')
             obj = f'build/modern/{rel}'
@@ -505,7 +506,7 @@ def build_modern(ninja, sources):
     write_file('build/modern/link.ld', modern_layout(by_target))
     objects = [obj for target in TARGETS for obj in by_target.get(target, [])]
     elf = 'build/modern/IMOQ.elf'
-    ninja.build(elf, 'modern_ld', objects, implicit=['build/modern/link.ld', 'config/undefined_syms.txt', str(config_path('main', '.imports.txt'))],
+    ninja.build(elf, 'modern_ld', objects, implicit=['build/modern/link.ld', 'config/undefined_syms.txt'],
                 implicit_outputs=['build/modern/IMOQ.map'], variables={'script': 'build/modern/link.ld', 'map': 'build/modern/IMOQ.map'})
     ninja.build('modern', 'phony', [*built.values(), elf])
     print(f'Modern build: {len(built)} units and the link in `ninja modern`.')
@@ -566,8 +567,6 @@ def target_layout(target, basename, entries, linked):
                      '_overlay_group_addresses = .;', 'WRITEW ADDR(.main);',
                      # MWLD needs the declaration before WRITEW; the overlay's section sets the value.
                      f'_{group}_segment_start = 0;', f'WRITEW _{group}_segment_start;', '__data_end = .;', '. = ALIGN(0x10);']
-        if entry.segment.name in END_LABELS:
-            body.append(f'{END_LABELS[entry.segment.name]} = .;')
         body.extend(f'{flat_name(obj)} ({section})' for section in selector.split())
         if ctor_entries and entry is ctor_entries[-1]:
             body.append(f'_{target}_static_init_end = .;' if overlay else '__static_init_end = .;')
@@ -590,11 +589,7 @@ def target_layout(target, basename, entries, linked):
     memory = (f'{region} (RWX) : ORIGIN = 0x{segment.vram_start:X}, LENGTH = 0' if target == 'main' else
               f'{region} (RWXO) : ORIGIN = AFTER(main), LENGTH = 0 > {basename}')
     section = [f'\t.{target} :', '\t{', *(f'\t\t{line}' for line in body), f'\t}} > {region}']
-    fixed = ['config/undefined_syms.txt']
-    imports = config_path(target, '.imports.txt')
-    if imports.exists():
-        fixed.append(str(imports))
-    info = dict(basename=basename, section=region, names=list(map(str, symbol_name_files(target))), fixed=fixed)
+    info = dict(basename=basename, section=region, names=list(map(str, symbol_name_files(target))), fixed=['config/undefined_syms.txt'])
     code = {f'build/src/{unit}.{kind}.o' for unit, kind in linked.items()}
     return dict(target=target, memory=memory, section=section, objects=objects, info=info, code=code)
 
@@ -681,6 +676,7 @@ def configure(noclean, objdiff, modern):
         ninja.variable('python', shlex.quote(str(python)))
         ninja.variable('asflags', AS_FLAGS)
         ninja.rule('ee_as', '${cross}as $asflags $align -o $out $in', description='AS $in')
+        ninja.rule('dvp_as', f'$python -m tools.buildtools.dvp_as --assembler {DVP_ASSEMBLER} $in $out', description='DVP AS $in')
         compile_command = (f'$python -m tools.buildtools.mwcc --compiler $compiler --wibo {WIBO} '
                            f'$assembly $names --source $in --output $out --raw $raw -- {BASE_FLAGS} $flags $link_command')
         ninja.rule('mwcc', compile_command, description='MWCC $in', depfile='$out.d', deps='gcc')
@@ -731,7 +727,7 @@ def configure(noclean, objdiff, modern):
                         context['names'].get(name, name) for name in asm_labels(piece['path']))
         linked = {f'build/src/{unit}.{kind}.o' for context in contexts for unit, kind in context['linked'].items()}
         native = {str(entry.object_path) for context in contexts for entry in context['entries']
-                  if entry.segment.type == 'hasm' and entry.object_path is not None and str(entry.object_path).startswith('build/src/')}
+                  if entry.segment.type in ('hasm', 'vutext') and entry.object_path is not None and str(entry.object_path).startswith('build/src/')}
         actual = {path for context in contexts for path in context['link_objects'] if path.startswith('build/src/')}
         if actual != linked | native:
             raise ValueError(f'source units and linked objects disagree: {sorted(actual ^ (linked | native))}')

@@ -15,7 +15,8 @@ python tools/setup.py
 Setup verifies installed downloads and preserves unchanged extracted files.
 It installs MWCC 3.0 / 3.0.1 and three EE GCC toolchains: 2.96-ee-001003-1, the
 DTL-S13010 SDK's 2.9-ee-991111-01 with its Linux loader/runtime, and the earlier
-2.9-ee-991111 release for its assembler.
+2.9-ee-991111 release for its assembler. It adds the SDK's VU assembler, `ee-dvp-as`, as
+parappa2 ships it, to the DTL-S13010 package, whose loader runs it.
 
 MWCC 3.0.1 runs as [mwccps2-recomp](https://github.com/denoflionsx/mwccps2-recomp)'s
 extension build: the pinned exe with three additions merged in, and otherwise the
@@ -64,6 +65,12 @@ mode and assembles them. Their objects are normalized and linked
 like complete GCC units; a segment's `align` sets text alignment the source
 does not record. Reconstructed native `.s` units remain `hasm`, assembled by
 GNU `as` without progress credit.
+
+VU microcode, `src/**/*.dsm`, uses the `vutext` segment type. `tools/buildtools/dvp_as.py`
+assembles it with `ee-dvp-as`, applies the VU-address relocations that neither MWLD 2.4
+nor current binutils knows, and drops the empty `.vudata` and `.vubss`. The modern link
+takes that object through `strip -N dummy-symbol-name`, as parappa2's does, which puts
+the assembler's late local symbols first.
 
 Under WSL, keep the checkout on the Linux filesystem for faster linking and
 reliable file watching. Windows mounts such as `/mnt/c` may not deliver change events.
