@@ -2741,6 +2741,11 @@ void ccMenuCtrl::ConditionIconDisp(ccChar* cmnd, float x, float y, int a)
     }
 }
 
+static inline int NameLength(int id)
+{
+    return ccKanjiStrlen(saveData->GetSpcParam(id)->base.name);
+}
+
 // Column count, minimum two
 static inline int Digits(int v)
 {
@@ -2765,7 +2770,7 @@ void ccMenuCtrl::FacePanelDisp(float x, float y, int a, int cnum, int id, int hp
     menuWindow->SetAlpha(a);
     menuWindowPr->SetColor((ulong)(unsigned int)(fcol2 + 0x80808080));
     menuWindowPr->SetAlpha(a);
-    n0 = ccKanjiStrlen(saveData->GetSpcParam(id)->base.name);
+    n0 = NameLength(id);
     nameKanjiPr->SetColor(7);
     nameKanjiPr->SetAlpha(a);
     nameKanjiPr->SetPos(50.0f + x, 6.0f + y);
@@ -4282,14 +4287,9 @@ int ccMenuCtrl::AddSpcItem(ccChar* spc, int ca, int id, int num, int tf)
 // Overflow sells at half price: surplus over 99, or the cheapest stack
 void ccMenuCtrl::AddSpcItemSub(ccChar* spc, int ca, int id, int num)
 {
-    int i;
-    int pr;
-    int vpn;
     int sid;
+    int pr;
     int in;
-    int vpr;
-    int* gold;
-    int old;
 
     sid = spc->base->id;
     pr = ccGetItemPrice(ca, id);
@@ -4297,26 +4297,20 @@ void ccMenuCtrl::AddSpcItemSub(ccChar* spc, int ca, int id, int num)
     if (in && in + num > 99) {
         if (!game->area) {
             in = in + num - 99;
-            old = spc->base->gold;
-            gold = &spc->base->gold;
-            vpr = pr * in / 2;
-            pr = vpr + old;
-
-            // Retail clamps twice
+            pr = GetGold(spc) + pr * in / 2;
             if (pr > 9999999) {
                 pr = 9999999;
             }
 
-            if (pr > 9999999) {
-                pr = 9999999;
-            }
-
-            *gold = pr;
+            SetGold(spc, pr);
         }
     }
     else if (saveData->GetItemSlot(sid) < 0 && saveData->GetItemNum(sid, ca, id) <= 0) {
         ccItemList* il = saveData->GetItemList(sid);
         int vp = 9999999;
+        int vpn;
+        int i;
+        int vpr;
 
         vp = pr;
         if (spc->base->id == 1 && ca == 14 && id == 10) {
@@ -4346,19 +4340,12 @@ void ccMenuCtrl::AddSpcItemSub(ccChar* spc, int ca, int id, int num)
         }
 
         if (!game->area) {
-            gold = &spc->base->gold;
-            old = *gold;
-            vpr = vp * vpn / 2;
-            pr = vpr + old;
+            pr = GetGold(spc) + vp * vpn / 2;
             if (pr > 9999999) {
                 pr = 9999999;
             }
 
-            if (pr > 9999999) {
-                pr = 9999999;
-            }
-
-            *gold = pr;
+            SetGold(spc, pr);
         }
     }
 
@@ -7519,7 +7506,6 @@ static inline float& WidthOf(ccCharBaseParam* base)
     return base->width;
 }
 
-#pragma opt_lifetimes on
 // Target of the previous menu's skill or item; area skills fill subTarget
 void ccMenuCtrl::TargetMenu()
 {
@@ -7915,7 +7901,6 @@ void ccMenuCtrl::TargetMenu()
         break;
     }
 }
-#pragma opt_lifetimes reset
 static inline void DrainRoll(int& erosion)
 {
     int r = rand() % 100;
