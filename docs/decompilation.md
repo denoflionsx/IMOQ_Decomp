@@ -1695,6 +1695,16 @@ functions, which `ChatMessageChatCmdAccept` inlines, sit around `ChatMessageAcce
 and the out-of-line constructors of `ccGimRadiator` and `ccGimBoxRad` precede the
 parameter tables their only callers pass.
 
+The order also tells ordinary helpers from inline ones: an ordinary function that every
+caller inlines still meets its references where it is defined, so `ccModel::CheckBoundingBox`
+sits ahead of `ccEff::Draw`, `Data_Control`'s constructor and destructor after `SetLoadPar`,
+and `InitCCSys`'s handler installers after `VSyncCallBack`. A constructor or destructor
+meets its class's vtable, a destructor its own before its base's (met base first, as
+`ccNoize`'s are). A static member is defined at the start of its class's code in the file
+that owns it (`ccDrawPacket`'s in `sysdl.cpp`, `ccShadowPacket::root` where its methods
+begin). A gap in retail's line table is where dropped code sat, and a labelled stand-in
+there restores the references it met.
+
 An entry at address 0 is a definition the link stripped because nothing used it, and
 the link copy strips it again. A header's statics appear in every unit that includes the
 header (`namemsg.h`, `kyviaGomora.h`). A stripped definition keeps its retail name and
