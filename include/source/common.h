@@ -233,6 +233,11 @@ public:
         return base->type;
     }
 
+    float GetCmndDist()
+    {
+        return cmndDist;
+    }
+
     void ClearCondition();
     void ClearConditionEffect();
     void SetBaseParam(ccSpcParam* b);

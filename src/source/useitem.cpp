@@ -280,8 +280,6 @@ int ccCheckSkillUseful(int sid)
     ccChar* cmnd;
     int i;
     float pos[4];
-    float dist;
-    int type;
 
     ret = 0;
     if (sid > 0) {
@@ -300,16 +298,14 @@ int ccCheckSkillUseful(int sid)
         else {
             cmnd = cmndSortRoot;
             while (cmnd) {
-                type = cmnd->base->type;
-                if (sk->targetType & type) {
-                    dist = cmnd->cmndDist;
-                    if (dist <= sk->triggerRange + cmnd->base->width) {
+                if (sk->targetType & cmnd->GetType()) {
+                    if (cmnd->GetCmndDist() <= sk->triggerRange + cmnd->base->width) {
                         if (cmnd->condition.dead == 0) {
                             sceVu0CopyVector(pos, cmnd->pos);
                             if (ccCheckCameraDeg(pos, 0x1400)) {
                                 if (sid == 2 || sid == 3 || sid == 4 || sid == 5) {
                                     if (cmnd->base->type & 0x60) {
-                                        ccBossParam* ep = (ccBossParam*)cmnd->personality;
+                                        ccEnemyParam* ep = (ccEnemyParam*)cmnd->personality;
 
                                         if (ep->PPcount == 0) {
                                             cmnd = cmnd->cmndSort;
@@ -317,7 +313,7 @@ int ccCheckSkillUseful(int sid)
                                         }
                                     }
                                     else if (cmnd->base->type & 0x80) {
-                                        ccEnemyParam* ep = (ccEnemyParam*)cmnd->personality;
+                                        ccBossParam* ep = (ccBossParam*)cmnd->personality;
 
                                         if (ep->PPcount == 0) {
                                             cmnd = cmnd->cmndSort;
