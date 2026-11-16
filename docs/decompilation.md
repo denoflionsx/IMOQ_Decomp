@@ -1444,7 +1444,10 @@ lists now stand ahead of the literals.
 
 Every list is still needed: at `46567760`, deleting any one of the unit-local lists
 changes that unit's code. They go only when the source around them reproduces the
-memory the compiler reused.
+memory the compiler reused. Without any list, bytes read as found leave 183 functions
+in 80 units different, cleared bytes 180, and found bytes with all SDK 2.4.3 headers in
+the prefix 184: retail's bytes come from memory a one-file compile never holds, not from
+the headers.
 
 **Runtime-helper registers.** MWCC emits each runtime-helper call (float to int, double
 arithmetic) with the argument registers of every helper call compiled before it in the
@@ -1522,7 +1525,10 @@ Table units then begin at `@101`, so the distance to retail's `@662` measures wh
 headers still lack (unnamed types of the Sony headers, inline bodies, destructors
 defined in their classes). The Sony headers are most of it: retail links SDK 2.4.3
 (`PsIIlibkernl2430`), and [KH1's copies of its EE headers](https://github.com/ethteck/kh1/tree/master/include/sdk)
-use 635 names in one file where ours use 8. Retail's libcc3d saw other headers: its `ccCam` has no
+use 635 names in one file where ours use 8. Every name rises by 630 with all of them in
+the prefix, a little past retail in some units, so retail's prefix held most of them.
+They leave every game unit's code as it is once by-value DMA tags are `sceDmaTag`: the
+SDK aligns that typedef, not `struct _sceDmaTag`. Retail's libcc3d saw other headers: its `ccCam` has no
 constructors, and it emits no copy of `ccDrawPacketCtrl`'s inline destructor, which every
 other unit that builds a `ccLayer` emits (their records then list `delGrpNum` and
 `delGrpTbl`). Its header inlines have no debug units either, so it had a precompiled
