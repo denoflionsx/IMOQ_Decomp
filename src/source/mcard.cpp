@@ -43,20 +43,20 @@ static const char* iconName[12] = {
     "icon40.ico", "icon41.ico", "icon42.ico",
 };
 
-static int bgcolor[4][4] = {
+static sceVu0IVECTOR bgcolor[4] = {
     { 0x80, 0, 0, 0 },
     { 0, 0x80, 0, 0 },
     { 0, 0, 0x80, 0 },
     { 0x80, 0x80, 0x80, 0 },
 };
 
-static float lightdir[3][4] = {
+static sceVu0FVECTOR lightdir[3] = {
     { 0.5f, 0.5f, 0.5f, 0.0f },
     { 0.0f, -0.4f, -0.1f, 0.0f },
     { -0.5f, -0.5f, 0.5f, 0.0f },
 };
 
-static float lightcol[3][4] = {
+static sceVu0FVECTOR lightcol[3] = {
     { 0.48f, 0.48f, 0.03f, 0.0f },
     { 0.5f, 0.33f, 0.2f, 0.0f },
     { 0.14f, 0.14f, 0.38f, 0.0f },

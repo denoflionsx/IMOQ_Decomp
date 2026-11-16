@@ -26,13 +26,13 @@ static char* sysopeAnmTbl[3] = { "ANM_ctr1nut0", "ANM_ctr1act0", "ANM_ctr1act2" 
 static char* quizmanAnmTbl[3] = { "ANM_ctr2nut0", "ANM_ctr2act0", "ANM_ctr2act2" };
 static char** merchanAnmPtr[4] = { merchan1AnmTbl, merchan2AnmTbl, merchan3AnmTbl, merchan4AnmTbl };
 
-float breederCamPos[4][4] = {
+sceVu0FVECTOR breederCamPos[4] = {
     { -2031.13f, -5310.77f, 195.58f, 1.0f },
     { -3274.86f, -3477.22f, 227.6f, 1.0f },
     { -95.21f, -7404.06f, -145.67f, 1.0f },
     { 1132.04f, -2664.61f, 193.2f, 1.0f },
 };
-float breederCamView[4][4] = {
+sceVu0FVECTOR breederCamView[4] = {
     { -2202.21f, -5772.92f, 111.04f, 1.0f },
     { -3761.74f, -3430.21f, 123.95f, 1.0f },
     { -151.72f, -7895.55f, -218.04f, 1.0f },

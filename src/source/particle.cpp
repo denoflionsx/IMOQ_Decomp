@@ -348,7 +348,7 @@ static ccFileList particleFileList[2];
 static ccFileList particleFileList2[2];
 static short conditionEffectTbl[5];
 
-float Polyhedron82Table[42][4] = {
+sceVu0FVECTOR Polyhedron82Table[42] = {
     { 0.0f, 0.0f, -1.414214f, 1.0f },
     { 1.023325f, -0.74348f, -0.632457f, 1.0f },
     { -0.390867f, -1.202987f, -0.632457f, 1.0f },

@@ -2762,7 +2762,7 @@ static const sceVu0FVECTOR hitRot0120a[3] = {
     { 0.0f, 30.0f, 180.0f, 0.0f },
 };
 // Unused; retail's link dropped it
-static float hitRot0120b[5][4];
+static sceVu0FVECTOR hitRot0120b[5];
 static void Func_str0120(ccTscb* tscb)
 {
     ccStream* ccs;

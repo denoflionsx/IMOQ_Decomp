@@ -93,7 +93,7 @@ void m2a(float* a, sceVu0FMATRIX m)
 // Axis-angle to matrix (Rodrigues)
 void a2m(sceVu0FMATRIX m, float* a)
 {
-    float xyz[3][4];
+    sceVu0FVECTOR xyz[3];
     sceVu0FVECTOR s;
     int i;
     int j;

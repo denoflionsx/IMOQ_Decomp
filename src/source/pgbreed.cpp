@@ -133,25 +133,25 @@ static char needFoodTbl2[5][4] = {
     { 1, 9, 10, 15 },
     { 9, 10, 11, 14 },
 };
-static float camPosDef[4][4] = {
+static sceVu0FVECTOR camPosDef[4] = {
     { -2006.958f, -5058.859f, 152.4267f, 1.0f },
     { -2981.531f, -3324.147f, 179.4688f, 1.0f },
     { 97.25f, -7202.98f, -154.41f, 1.0f },
     { 1095.294f, -3130.975f, 156.6264f, 1.0f },
 };
-static float camViewDef[4][4] = {
+static sceVu0FVECTOR camViewDef[4] = {
     { -2110.715f, -5543.461f, 86.13396f, 1.0f },
     { -3466.502f, -3421.387f, 106.3407f, 1.0f },
     { 47.26f, -7683.18f, -284.44f, 1.0f },
     { 846.3719f, -2705.281f, 74.02788f, 1.0f },
 };
-static float inuPos[4][4] = {
+static sceVu0FVECTOR inuPos[4] = {
     { -2021.7f, -5459.25f, 0.0f, 1.0f },
     { -3536.7f, -3600.25f, 2.0f, 1.0f },
     { 93.3f, -7669.33f, -337.99f, 1.0f },
     { 848.56f, -2826.16f, 20.0f, 1.0f },
 };
-static float playerPos[4][4] = {
+static sceVu0FVECTOR playerPos[4] = {
     { -2088.34f, -5257.87f, 0.0f, 1.0f },
     { -3486.2f, -3325.04f, 2.0f, 1.0f },
     { -10.38f, -7470.14f, -337.99f, 1.0f },

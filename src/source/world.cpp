@@ -3048,7 +3048,7 @@ float WORLD::GetHeight(float xpos, float ypos)
 
     xofs = fmod(x, 600.0);
     yofs = fmod(y, 600.0);
-    float v[6][4] = {
+    sceVu0FVECTOR v[6] = {
         { 0.0f, 600.0f, 0.0f, 1.0f },
         { 0.0f, 0.0f, 0.0f, 1.0f },
         { 600.0f, 600.0f, 0.0f, 1.0f },
@@ -3402,7 +3402,7 @@ void WORLD::SetMagicCircle()
     int cNum;
     int circle[16];
     int circleNum;
-    float pos[16][4];
+    sceVu0FVECTOR pos[16];
     float dist;
 
     cNum = 0;

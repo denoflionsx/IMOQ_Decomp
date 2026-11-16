@@ -17,7 +17,7 @@ typedef char check_size_ccQW[sizeof(ccQW) == 0x10 ? 1 : -1];
 class ccLatticeVertex {
 public:
     /* 0x00 */ sceVu0FVECTOR pos[3];
-    /* 0x30 */ int pos2[3][4];
+    /* 0x30 */ sceVu0IVECTOR pos2[3];
     /* 0x60 */ signed short calcFlag[3];
     /* 0x66 */ signed short cnt;
 }; /* size 0x70 */

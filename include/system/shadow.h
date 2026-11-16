@@ -350,7 +350,7 @@ public:
     /* 0x0C0 */ sceVu0FMATRIX m0;
     /* 0x100 */ sceVu0FMATRIX m1;
     /* 0x140 */ float ln[4];
-    /* 0x150 */ float bbox[3][4];
+    /* 0x150 */ sceVu0FVECTOR bbox[3];
     /* 0x180 */ float sv[4];
     /* 0x190 */ float n[4];
     /* 0x1A0 */ float clipXY[4];

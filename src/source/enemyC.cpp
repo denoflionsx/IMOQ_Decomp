@@ -418,7 +418,7 @@ void ccEnemyC::moveECS()
     }
 }
 
-static float wheelPos[4][4] = {
+static sceVu0FVECTOR wheelPos[4] = {
     { 200.0f, -300.0f, 0.0f, 1.0f },
     { -200.0f, -300.0f, 0.0f, 1.0f },
     { 130.0f, 200.0f, 0.0f, 1.0f },

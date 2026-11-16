@@ -1206,7 +1206,7 @@ void ccBoss06::OnThinkEyeLaser()
 {
     ccObj* eye0;
     ccObj* eye1;
-    float eyePos[2][4];
+    sceVu0FVECTOR eyePos[2];
     sceVu0FVECTOR tpos;
     int id;
 
