@@ -95,7 +95,8 @@ own only when the owner has no header or the type is not visible there. Per-unit
 copies of a class, guards that give units different views of one class, split-out
 headers and mid-file includes are not needed for matching: with the lists of
 [File names and stale memory](#file-names-and-stale-memory), what a unit sees does not
-change its code. `ccCam` under `LIBCC3D_IMPL` (`sysview.h`) is the one view left.
+change its code. `LIBCC3D_IMPL` keeps libcc3d's view for its records: a `ccCam` without
+constructors (`sysview.h`) and no inline `ccDrawPacketCtrl` destructor (`sysdl.h`).
 
 Assembly includes must start in column one, as upstream mwccgap's parser requires.
 For fallback string pools, explicit `u8` symbol types retain byte padding and
@@ -1520,9 +1521,10 @@ to every game unit with `-prefix`; the code of every unit is unchanged. The file
 the 24 engine headers, `anmctrl.h` last because it needs `libccs.h`'s chunk classes.
 Table units then begin at `@101`, so the distance to retail's `@662` measures what our
 headers still lack (unnamed types of the Sony headers, inline bodies, destructors
-defined in their classes). `libcc3d.cpp` stays out: it defines
-`LIBCC3D_IMPL` to see a `ccCam` without constructors, which no unit of the original could
-have seen, so that class is still wrong somewhere.
+defined in their classes). `libcc3d.cpp` stays out: retail's libcc3d saw other headers.
+Its `ccCam` has no constructors, and it emits no copy of `ccDrawPacketCtrl`'s inline
+destructor, which every other unit that builds a `ccLayer` emits (its records then list
+`delGrpNum` and `delGrpTbl`). `LIBCC3D_IMPL` gives libcc3d both.
 
 The prefix also decides the order of a unit's unnamed type entries (array types and the
 like), which is all that separates 45 file-level units from retail's. The entries come

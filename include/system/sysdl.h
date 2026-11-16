@@ -70,6 +70,8 @@ public:
     /* 0x10 */ sceDmaTag dmaTag2;
 }; /* size 0x20 */
 
+// Retail's libcc3d emits no copy of this
+#ifndef LIBCC3D_IMPL
 inline ccDrawPacketCtrl::~ccDrawPacketCtrl()
 {
     ccDrawPacketTag* tag;
@@ -90,6 +92,7 @@ inline ccDrawPacketCtrl::~ccDrawPacketCtrl()
         ccDrawPacket::delGrpNum++;
     }
 }
+#endif
 
 inline void FlipPacketGroups(ccDrawPacketCtrl* ctrl)
 {
