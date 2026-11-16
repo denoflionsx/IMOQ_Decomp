@@ -1048,21 +1048,21 @@ inline ccChar* PcRoot()
     return cmndPcRoot;
 }
 
+static inline void PcCount(ccChar* tt, int& n)
+{
+    n = 0;
+    for (; tt; tt = tt->GetCmndLink()) {
+        n++;
+    }
+}
+
 ccChar* ccBoss::SelectTarget(int targetType, float radius)
 {
     int pcnum;
     ccChar* pc;
 
     pc = PcRoot();
-    {
-        ccChar* tt;
-
-        tt = pc;
-        pcnum = 0;
-        for (; tt; tt = tt->GetCmndLink()) {
-            pcnum++;
-        }
-    }
+    PcCount(pc, pcnum);
 
     if (pcnum == 1) {
         ccCondition* tcon = &pc->condition;
@@ -1079,13 +1079,14 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
     }
 
     if (targetType == 1) {
+        ccChar* pc;
         ccChar* ret;
         float dist0;
         float dist1;
 
         dist0 = 1.17549435e-38f;
         ret = 0;
-        for (; pc; pc = pc->GetCmndLink()) {
+        for (pc = PcRoot(); pc; pc = pc->GetCmndLink()) {
             ccCondition* cd = &pc->condition;
 
             if (!cd->dead) {
@@ -1103,6 +1104,7 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
         return ret;
     }
     else {
+        ccChar* tt;
         ccChar* minChar;
         ccChar* maxChar;
         signed short minV;
@@ -1111,6 +1113,7 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
         ccCondition* cd;
         int i;
 
+        tt = pc; // FAKEMATCH
         minV = 0x7FFF;
         maxV = -0x8000;
         maxChar = 0;
