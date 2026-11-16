@@ -1550,6 +1550,8 @@ void ccBoss03::OnThinkNeedle()
     sceVu0FVECTOR epr;
     sceVu0FVECTOR pr;
     sceVu0FVECTOR tpos;
+    float v;
+    float vr;
 
     sceVu0UnitMatrix(mr);
     npos[0] = 0.0f;
@@ -1581,7 +1583,7 @@ void ccBoss03::OnThinkNeedle()
             ZERO_VECTOR(pr);
             ZERO_VECTOR(epr);
             epr[0] = 500.0f;
-            ccBossEffNeedleCreate(npos, 0.0f, 50.0f, 0.3f, 0x80, 3, 15, 15);
+            ccBossEffNeedleCreate(npos, 0.0f, v = 50.0f, vr = 0.3f, 0x80, 3, 15, 15);
             actProccess++;
             actCount = 0;
         }
