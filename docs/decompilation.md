@@ -972,6 +972,12 @@ ahead of its `#pragma optimization_level 4`, so they compile at `-O2` (`sysdl.h`
 This preserves alignment NOPs in the layer destructor and packet-group cleanup loops.
 The view destructor is parsed later, at `-O4`, and has different loop alignment.
 
+Four functions compile at `#pragma optimization_level 1`, which runs no
+common-subexpression pass: `ccNavi::CheckBeaconPos`, `CheckBeaconPos2D`,
+`FIELD_MESH::SetMESH2` and `ccMask::SendPacketS`. No level reproduces the other
+optimizer regions (`global_optimizer off`, `opt_lifetimes on`, `opt_propagation off`),
+so those keep their switch.
+
 The game compiles at inline depth 8 (`-inline auto,level=8`). At the default
 `smart` depth, calls inside auto-inlined bodies stay calls where retail expanded
 them: `ccFacePanel`'s constructor expands `ccMenuWindow`'s constructor together
