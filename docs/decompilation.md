@@ -1657,7 +1657,9 @@ that only retail's records still hold. The records of `bosseff.cpp` name fifteen
 that no linked code uses (`ccBossEffThunder` with an effect object, `ccBossEffNeedleShot`
 with an object per needle, `ccBossEffSample`, `ccBossEffMeteo`, `ccBossEffPhotonShot`,
 ...); their functions are gone, and three labelled stand-ins keep the names they used
-first in place.
+first in place. libcc3d's `~ccCam` is an inline whose copy retail places after the camera
+methods; only code that takes its address emits it there, so a labelled stand-in with a
+camera array does, its used `ccDebugCam*` parameter writing that retail type's record.
 
 A unit's file-level record lists its variables, vtables and address-taken functions in
 the order the compiler met them: a definition where it stands in the file, anything else
