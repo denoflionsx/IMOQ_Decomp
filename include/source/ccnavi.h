@@ -92,6 +92,11 @@ public:
     int LinkNum(short* bp, int x, int y);
     void CheckBeaconPos(float* p, int n);
     void CheckBeaconPos2D(float* p, int n);
+
+    int GetName()
+    {
+        return name;
+    }
 }; /* size 0x70 */
 typedef char check_size_ccNavi[sizeof(ccNavi) == 0x70 ? 1 : -1];
 

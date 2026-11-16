@@ -2197,7 +2197,6 @@ void ccAI::FollowBeacon()
     sceVu0FVECTOR tp;
     float dd;
     ccDummyPosChunk* dp;
-    int n; // FAKEMATCH: not a retail local
 
     bp = (ccSpcChar*)bodyPtr;
     sceVu0CopyVector(mp, bp->pos);
@@ -2211,9 +2210,8 @@ void ccAI::FollowBeacon()
         if (navi.step <= navi.landmark) {
             navi.finishFlag = 1;
             lastMarker = navi.name;
-            n = navi.name;
-            if (n) {
-                dp = NaviPoint(naviPointNameTable[n]);
+            if (navi.GetName()) {
+                dp = NaviPoint(naviPointNameTable[navi.GetName()]);
                 SetTargetPosDirc(dp->pos);
             }
 
