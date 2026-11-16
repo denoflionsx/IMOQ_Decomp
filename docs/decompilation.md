@@ -219,6 +219,10 @@ ordering of its sign-mask construction and word load.
 Their `do` scopes affect GCC's instruction ordering. The profile's `-g` also reaches
 the assembler, which then retains the final move before the return instead
 of moving it into the delay slot.
+`scalbn` compiled from fdlibm's own source gives retail's code and its two pooled
+copies of `tiny` and `huge`, but this GCC 2.96 build reads `1.0e-300` and `1.0e+300`
+one ulp low (every short spelling does). Seventeen-digit or hex literals give the right
+bits but a third pooled copy, so the labeled source writes the copies out.
 
 The soft-float parts layout in `libgcc_fp.h` follows the [libgcc fp-bit interface](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/config/fp-bit.c#L312).
 Retail `__make_dp`, `__pack_d`, and `fptodp` confirm the classification, sign,
