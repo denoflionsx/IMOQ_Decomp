@@ -345,7 +345,7 @@ public:
         return 0;
     }
 
-    ccAISysMsg* SearchQueued(int n)
+    ccAISysMsg* SearchQueued(unsigned int n)
     {
         int i;
 
