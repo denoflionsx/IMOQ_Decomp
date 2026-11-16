@@ -4134,8 +4134,9 @@ ccBossEffBrightMagicSquare::ccBossEffBrightMagicSquare(float* sp, float* dirc, f
     float height;
     ccParticleForceFieldParam* ff;
 
-    foton = new FOTON_T[num];
-    m_tblNum = num;
+    n = num;
+    foton = new FOTON_T[n];
+    m_tblNum = n;
     m_tbl = foton;
     m_type = type - 3;
     m_velocity = velocity;
@@ -4155,6 +4156,8 @@ ccBossEffBrightMagicSquare::ccBossEffBrightMagicSquare(float* sp, float* dirc, f
 
     ccscPtcl = ccStream::GetCCSAdrs("particle");
     cltFoton = static_cast<ccClutChunk*>(ccscPtcl->GetChunkAdrsF(cltChar, 0));
+    // Unused
+    height = dirc[3];
     for (i = 0; i < num; foton++, i++) {
         eff = new ccEff(ccscPtcl, "EFF_x000", 1);
         eff->tex.clutChunk = cltFoton;
@@ -4178,11 +4181,10 @@ ccBossEffBrightMagicSquare::ccBossEffBrightMagicSquare(float* sp, float* dirc, f
         foton->enabled = 0;
         sceVu0CopyVector(foton->cpos, sp);
         ff = g_energyOutForceField;
-        height = dirc[3];
-        if (height == 1.0f) {
+        if (dirc[3] == 1.0f) {
             foton->gp = new ccParticleGenerator(g_energyOutGenerator, ++ff, ++ff, 0, 0);
         }
-        else if (height == 0.0f) {
+        else if (dirc[3] == 0.0f) {
             foton->gp = new ccParticleGenerator(g_energyOutGenerator, ++ff, 0, 0, 0);
         }
         else {
