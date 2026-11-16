@@ -2045,7 +2045,9 @@ int WORLD::MakeHill(int size)
         if (!CheckMountSquare(field, x / 2 * 2 / 2, y / 2 * 2 / 2, size / 2)) {
             goto found;
         }
-    } while (++cnt != 100);
+
+        cnt++;
+    } while (cnt != 100);
     delete fractal;
     return 0;
 found:
