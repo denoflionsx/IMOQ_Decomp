@@ -140,6 +140,16 @@ inline int FadeScreen(int t, int c0, int c1)
     return scFadeDef->EntryFade(t, c0, c1, 0.0f, 0.0f, 512.0f, 384.0f);
 }
 
+static inline void FadeScreen(int& fd, int t, int c0, int c1)
+{
+    float x;
+    float y;
+
+    y = x = 0.0f;
+#pragma stale_hascall(1, 1)
+    fd = scFadeDef->EntryFade(t, c0, c1, x, y, 512.0f, 384.0f);
+}
+
 static void ccThPucciguso(ccTscb* tsm)
 {
     int num;
@@ -227,8 +237,6 @@ static void ccPuccigusoExit()
     sceVu0FVECTOR t;
     int fd;
     ccFileList pcgsFileList;
-    float x;
-    float y;
 
     if (pgDIN == 0) {
         if (game->area != 1) {
@@ -238,10 +246,7 @@ static void ccPuccigusoExit()
             camTypeLock = 1;
             ccDeleteCmnd(pcgs);
             pcgs->bodyHit.HitDisable();
-            // FAKEMATCH: extra locals
-            y = x = 0.0f;
-#pragma stale_hascall(0, 0, 0, 1, 1)
-            fd = scFadeDef->EntryFade(10, 0, 0x80000000, x, y, 512.0f, 384.0f);
+            FadeScreen(fd, 10, 0, 0x80000000);
             while (scFadeDef->CheckFade(fd)) {
                 pcgs->Main();
                 ccBreathThread(1);
