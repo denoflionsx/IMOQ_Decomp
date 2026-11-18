@@ -20,6 +20,18 @@ public:
     {
     }
 
+    T1& first()
+    {
+        return *this;
+    }
+    const T1& first() const
+    {
+        return *this;
+    }
+    const T2& second() const
+    {
+        return second_;
+    }
     T2& second()
     {
         return second_;
@@ -33,6 +45,18 @@ public:
     {
     }
 
+    T1& first()
+    {
+        return compressed_pair_imp<T1, T2>::first();
+    }
+    const T1& first() const
+    {
+        return compressed_pair_imp<T1, T2>::first();
+    }
+    const T2& second() const
+    {
+        return compressed_pair_imp<T1, T2>::second();
+    }
     T2& second()
     {
         return compressed_pair_imp<T1, T2>::second();
@@ -46,7 +70,22 @@ public:
     template <class U> struct rebind {
         typedef allocator<U> other;
     };
+    T* allocate(unsigned int count, const void* hint = 0);
+    void deallocate(T* pointer, unsigned int count);
+    unsigned int max_size() const;
 };
+template <class T> inline T* allocator<T>::allocate(unsigned int count, const void*)
+{
+    return static_cast<T*>(::operator new(count * sizeof(T)));
+}
+template <class T> inline void allocator<T>::deallocate(T* pointer, unsigned int)
+{
+    ::operator delete(static_cast<void*>(pointer));
+}
+template <class T> inline unsigned int allocator<T>::max_size() const
+{
+    return ~0U / sizeof(T);
+}
 
 // Partial MSL copy dispatch
 template <class InputIterator, class OutputIterator> struct __msl_copy {
@@ -99,19 +138,19 @@ public:
 
     ~__vector_pod()
     {
-        if (data_) {
-            ::operator delete(data_);
+        if (data()) {
+            alloc().deallocate(data(), cap());
         }
     }
 
-    T*& begin()
+    T* begin()
     {
-        return data_;
+        return data();
     }
 
     T* end()
     {
-        return begin() + size();
+        return data() + size_;
     }
 
     unsigned int size() const
@@ -119,48 +158,69 @@ public:
         return size_;
     }
 
+    T*& data()
+    {
+        return data_;
+    }
+    T* const& data() const
+    {
+        return data_;
+    }
+    Allocator& alloc()
+    {
+        return capacity_.first();
+    }
+    const Allocator& alloc() const
+    {
+        return capacity_.first();
+    }
+    unsigned int& cap()
+    {
+        return capacity_.second();
+    }
+    const unsigned int& cap() const
+    {
+        return capacity_.second();
+    }
+    unsigned int max_size() const
+    {
+        return alloc().max_size();
+    }
+    unsigned int capacity() const
+    {
+        return cap();
+    }
+
     void insert(T* position, unsigned int n, const T& x);
 }; /* size 0xc */
 
 template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* position, unsigned int n, const T& x)
 {
-    unsigned int t1;
-    const T* xp;
-    unsigned int pos;
-    T* olddata;
-    unsigned int newsize;
-    unsigned int newcap;
-
     if (n == 0) {
         return;
     }
-
-    if (n > 0x3FFFFFFF || size_ > 0x3FFFFFFF - n) {
+    const unsigned int m = max_size();
+    if (n > m || size_ > m - n) {
         throw length_error("vector::insert length error");
     }
-
-    newcap = capacity_.second();
-    if (size_ + n <= newcap) {
-        xp = &x;
-        t1 = end() - position;
-
-        // May alias an element being shifted
-        if (end() - (t1 - n) <= xp && xp < end()) {
+    if (size_ + n <= capacity()) {
+        T* e = end();
+        unsigned int t1 = static_cast<unsigned int>(e - position);
+        const T* xp = &x;
+        if (e - (t1 - n) <= xp && xp < e) {
             xp += n;
         }
-
-        if (t1) {
-            copy_backward(position, end(), end() + n);
+        if (t1 > 0) {
+            copy_backward(position, e, e + n);
         }
-
         fill_n(position, n, *xp);
         size_ += n;
     }
     else {
-        newsize = size_ + n;
-        olddata = data_;
-        pos = position - olddata;
-
+        unsigned int pos = static_cast<unsigned int>(position - begin());
+        T* olddata = data();
+        unsigned int newsize = size_ + n;
+        unsigned int newcap = cap();
         // FAKEMATCH
 #ifdef __MWERKS__
         asm {
@@ -176,24 +236,21 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
         }
 #endif
         while (newsize > newcap) {
-            newcap = newcap < 0x1FFFFFFF ? 2 * newcap : 0x3FFFFFFF;
-
+            newcap = newcap < m / 2 ? 2 * newcap : m;
             // FAKEMATCH
 #ifdef __MWERKS__
             asm { nop }
 #endif
         }
-
-        data_ = (T*)::operator new(newcap * sizeof(T));
-        fill_n(data_ + pos, n, x);
-        if (olddata) {
-            copy(olddata, olddata + pos, data_);
-            copy(olddata + pos, olddata + size_, data_ + pos + n);
-            ::operator delete(olddata);
+        data() = alloc().allocate(newcap);
+        fill_n(data() + pos, n, x);
+        if (olddata != 0) {
+            copy(olddata, olddata + pos, data());
+            copy(olddata + pos, olddata + size_, data() + pos + n);
+            alloc().deallocate(olddata, cap());
         }
-
         size_ = newsize;
-        capacity_.second() = newcap;
+        cap() = newcap;
     }
 }
 

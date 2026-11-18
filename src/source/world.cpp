@@ -2042,8 +2042,8 @@ int WORLD::MakeHill(int size)
     int cnt;
 
     cnt = 0;
-    fractal = new FRACTAL2(size);
-    fractal->Generate();
+    FRACTAL2* terrain = new FRACTAL2(size); // FAKEMATCH: keeps allocation and assignment as separate statements
+    (fractal = terrain)->Generate();
     do {
         x = fieldrand(80 - size);
         y = fieldrand(80 - size);

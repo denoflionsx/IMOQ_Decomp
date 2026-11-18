@@ -85,25 +85,25 @@ void* ccAnmCtrlColor_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
     unsigned int i;
     void* fix;
     unsigned int time;
+    unsigned int val;
     unsigned int tf;
     ccAnmCtrlColorLiner* liner;
     ccAnmCtrlColorLinerKey* key;
-    unsigned int num;
-    unsigned int val;
 
     switch (flag & 7) {
     case 1:
         fix = dataPtr;
-        *((unsigned int*&)dataPtr)++ = readPtr->ReadU32();
+        *((unsigned int*&)dataPtr)++ = val = readPtr->ReadU32();
         return fix;
     case 2: {
+        ccAnmCtrlColorLiner inputHeader;
         ccAnmCtrlColorLiner outputHeader;
 
-        num = readPtr->ReadU32();
+        inputHeader.keyNum = readPtr->ReadU32();
         time = readPtr->ReadU32() << 8;
         val = readPtr->ReadU32();
         tf = time ? 1 : 0;
-        outputHeader.keyNum = num + tf;
+        outputHeader.keyNum = inputHeader.keyNum + tf;
         liner = (ccAnmCtrlColorLiner*)ccMalloc((outputHeader.keyNum + 1) * sizeof(ccAnmCtrlColorLinerKey) + sizeof(unsigned int));
         key = liner->keyTbl;
         liner->keyTbl[0].time = 0;
@@ -115,7 +115,7 @@ void* ccAnmCtrlColor_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
             key++;
         }
 
-        for (i = 1; i < num; i++) {
+        for (i = 1; i < inputHeader.keyNum; i++) {
             time += key->time = (readPtr->ReadU32() << 8) - time;
             key->val = val = readPtr->ReadU32();
             key++;
@@ -222,7 +222,7 @@ void* ccAnmCtrlFloat_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
     switch (flag & 7) {
     case 1:
         fix = dataPtr;
-        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+        *((float*&)dataPtr)++ = val = readPtr->ReadFloat();
         return fix;
     case 2: {
         ccAnmCtrlFloatLiner inputHeader;

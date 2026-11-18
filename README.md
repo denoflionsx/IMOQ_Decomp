@@ -22,14 +22,16 @@ Code progress includes libraries and excludes assembly fallbacks; it does not me
 
 The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
 All 4,396 function units have their original paths and PC ranges. Decomp-toolkit
-renders 4,355 identically. Comparing the DWARF attributes directly finds seven
+renders 4,361 identically. Comparing the DWARF attributes directly finds seven
 additional stack-restore differences and one global-reference ordering difference.
-In total, 4,347 function records match after resolving references.
+In total, 4,353 function records match after resolving references.
 
 All 23,104 compiler-generated literal objects have their retail addresses and sizes.
 All 7,917 file-scope variables have their retail names, types, linkage and storage.
-Their order matches in 213 of 215 files. Of 213 game and engine files, 201 contain
-the retail type signatures with the correct multiplicities. Eight emit the full
+Their order matches in 213 of 215 files. All 26,184 named class, struct, union and
+enum definitions in the 213 game and engine files match, including their member
+types and layouts. Of those files, 202 contain the retail type signatures with
+the correct multiplicities. Eight emit the full
 sequence in retail order, and seven also reproduce the references between entries.
 All row addresses agree in 2,153 of 4,397 line tables. Six tables match byte
 for byte, covering startup, the four linked CodeWarrior bridge functions and

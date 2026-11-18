@@ -1276,10 +1276,12 @@ void ccStream::CompleteChunk()
         for (i = 0; i < clumpChunk->objNum; i++) {
             objIndex = clumpChunk->objIndexTbl[i];
             if (objIndex->ccstag == 0x100) {
-                model = (ccModelChunk*)LoadedChunk(((ccObjChunk*)objIndex->chunk)->modelIndex);
-                if (model && (model->type & 6)) {
-                    model->objIndexTbl = clumpChunk->objIndexTbl;
-                    model->objIndexNum = clumpChunk->objNum;
+                ccChunkBasis* chunk = LoadedChunk(((ccObjChunk*)objIndex->chunk)->modelIndex);
+                if (chunk) {
+                    if (static_cast<ccModelChunk*>(chunk)->type & 6) {
+                        static_cast<ccModelChunk*>(chunk)->objIndexTbl = clumpChunk->objIndexTbl;
+                        static_cast<ccModelChunk*>(chunk)->objIndexNum = clumpChunk->objNum;
+                    }
                 }
             }
 

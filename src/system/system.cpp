@@ -489,15 +489,6 @@ void ccSystem::SetScreenMode(unsigned short w, unsigned short h, unsigned int hf
     vblankMode = 0;
 }
 
-inline int ReserveBuff(int& tail, int size)
-{
-    int top;
-
-    top = tail;
-    tail += size;
-    return top;
-}
-
 // Halts if pages are allocated or VRAM overflows
 inline void SetFreeTop(ccFrameBuffer* fb, int adrs)
 {
@@ -543,14 +534,19 @@ void ccSystem::SetScreenModeMain()
     }
 
     screenAspect = 4.0f / 3.0f * screenH / screenW;
-    adrs = ccGetFramePageNum(fbuffType, screenW, screenH) * 32;
+    ccFBTex buffer;
+    buffer.size = ccGetFramePageNum(fbuffType, screenW, screenH) * 32;
     fbuffAdrs[0] = 0;
-    fbuffAdrs[1] = adrs;
-    adrs = ccGetFramePageNum(fbuffType, screenW, fh) * 64;
-    zbuffAdrs = ReserveBuff(adrs, zbuffSw ? ccGetFramePageNum(fbuffType, screenW, fh) * 32 : 0);
-    sbuffAdrs = ReserveBuff(adrs, sbuffSw ? ccGetFramePageNum(sbuffType, screenW, fh) * 32 : 0);
-    buffEndAdrs = adrs;
-    SetFreeTop(&frameBuffer, adrs);
+    fbuffAdrs[1] = adrs = buffer.size; // FAKEMATCH: retains the first framebuffer address in the cursor
+    buffer.adrs = ccGetFramePageNum(fbuffType, screenW, fh) * 64;
+    buffer.size = zbuffSw ? ccGetFramePageNum(fbuffType, screenW, fh) * 32 : 0;
+    zbuffAdrs = buffer.adrs;
+    buffer.adrs += buffer.size;
+    buffer.size = sbuffSw ? ccGetFramePageNum(sbuffType, screenW, fh) * 32 : 0;
+    sbuffAdrs = buffer.adrs;
+    buffer.adrs += buffer.size;
+    buffEndAdrs = buffer.adrs;
+    SetFreeTop(&frameBuffer, buffer.adrs);
     if (changeScreen_h <= 256) {
         sceGsResetGraph(0, interMode = 0, 2, 1);
     }

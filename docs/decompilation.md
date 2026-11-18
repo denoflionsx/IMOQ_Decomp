@@ -1547,7 +1547,7 @@ covers applying the menu change. An ordinary helper recovers the thread's
 `ccThSaveSys` has no restore-SP attribute in retail. Compiling the existing
 dropped double helper after the thread preserves that omission and the helper
 register state required by later code. The seven remaining differences are
-separate from the 41 functions with different rendered locals. All 7,917 file-scope
+separate from the 35 functions with different rendered locals. All 7,917 file-scope
 variables have their retail names, linkage, types and storage locations, including
 stripped locations. Their order agrees in 213 of 215 files. The exceptions are
 `fellow.cpp` and MSL's `iostream.cpp`.
@@ -1560,6 +1560,18 @@ and its callers preserve both by updating `checkTag` before `checkRoot`.
 `RECT` or the reply window's saved rectangle. MWCC splits the selected width
 and height into scalars. Its debug record retains `X`, `Y` and an unread
 `na`. The initializer value for `na` is unknown.
+
+The color and float animation controllers store the fixed value through their
+recorded `val` local. The color controller reads the input key count into the
+linear header before calculating the output count, as the float controller
+does. Both functions now reproduce their complete native attributes.
+
+`ccStream::CompleteChunk` checks the loaded chunk before testing its model type.
+The two tests have distinct retail line entries. In `ccSystem::SetScreenModeMain`,
+the Z and shadow buffers each have separate line entries for their base address
+and the following increment. A `ccFBTex` address and size reproduce both pairs.
+The temporary descriptor and the assignment of the first framebuffer address
+to `adrs` are inferred.
 
 MWCC replaces some local records and fixed arrays with their scalar fields.
 `ccStream::DecodeF_Note` reads three words of one frame note before allocation.
@@ -1655,7 +1667,15 @@ For `spcchat`, `LvUpPar` and `fetbl`, the bucket offsets that would reproduce
 each unit's retail order have no common value. The original source command-line
 paths also leave those three type sequences unchanged.
 
-Of the 213 linked game and engine file units, 201 have the retail multiset of
+The original January 23, 2002 MWCC 3.0.1 executable produced three distinct
+type orders in three fresh Windows 11 processes compiling the same `world.cpp`.
+They used the same working directory, flags and serialized prefix. All 2,064
+symbols stayed in the same order. All 1,742 allocated sections, relocation
+targets, 41 line tables and 207 named type definitions agreed. The order of
+the file's type records changed, along with references to those records in
+40 function units. Three runs under Wine 8 reproduced one order.
+
+Of the 213 linked game and engine file units, 202 have the retail multiset of
 type signatures, including multiplicities. Named types compare by tag and name,
 arrays by bounds and element type, and anonymous types by structure. The ordered
 graph check also compares the member records and their reference targets. Eight units emit
@@ -1676,15 +1696,16 @@ selection and assignment in one source statement. The original helper names
 are unknown. The save manager also has an unreferenced `ccSaveDataInfo[12]`.
 Initializing the twelve temporary slots to `-1` through a file-local helper
 reproduces it. The helper boundary is provisional because only one fill survives.
-Eleven of the twelve remaining membership discrepancies include unreferenced retail array
-types. In `world.cpp`, the missing `FRACTAL2` type belongs to `WORLD::MakeHill`'s
-missing `fractal` local.
+All eleven remaining membership discrepancies include unreferenced retail array
+types. In `WORLD::MakeHill`, retaining the allocation result until the call to
+`Generate` recovers the `fractal` local and its `FRACTAL2` definition. Allocation
+and generation have separate retail line entries. The intermediate pointer is
+provisional. The function reproduces all 660 bytes and all 21 line addresses.
 
 Comparing named aggregate and enum definitions independently of emission order
-gives 26,183 matching occurrences across the 213 files. The comparison follows
-recursive type references and retains member order, names, access, offsets,
-bit fields and qualifiers. Retail has 26,184 occurrences. Its additional
-definition is `FRACTAL2` in `world.cpp`.
+gives 26,184 matching occurrences in each build across the 213 files. The
+comparison follows recursive type references and retains member order, names,
+access, offsets, bit fields and qualifiers.
 
 ## Retail evidence
 
@@ -2922,14 +2943,14 @@ destructors, `ios_base::clear`, locale construction and stream constructors
 record their vtable references earlier. Retail interleaves the type information
 with those vtables. A small virtual-base template example makes the pinned
 compiler record RTTI earlier, so the order depends on the class definitions and uses.
-Inside vector insertion, computing `newsize` on the growth path gives its retail
-`r2` location. Both forward ranges call `copy` through an inline MSL copy
-implementation. This recovers the two retail call rows at offsets 696 and 740
-and removes the three loop temporaries from the caller's debug record. The
-remaining local difference is `olddata`, in `r20` here and `r2` in retail.
-Another MSL build retains the static copy symbol. Its precise PS2 template
-parameters remain unknown.
-[MSL copy in The Sims](https://github.com/simdecomp/sims1_mac_decomp/blob/b68997d401450d0684f3e34b42668fd9214a778f/asm/code/Slots.s#L1767).
+The vector keeps its allocator and capacity in a compressed pair. On growth,
+insertion records the old position and data pointer, allocates through the
+stored allocator, copies both ranges and releases the old allocation with its
+old capacity. This puts `olddata` and `newsize` in their recorded register
+`r2`. All 872 instruction bytes, relocation targets and native function
+attributes now agree with the shipped MSL member. The reconstructed insertion
+still uses its two marked branch idioms. It emits 31 line rows, with 28 of the
+30 retail row addresses present.
 
 The static initializer comes from the explicit `ctype<wchar_t>` instantiation, whose
 facet id has an empty inline constructor, so `__sinit_iostream.cpp` only sets the
