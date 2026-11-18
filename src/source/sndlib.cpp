@@ -1533,8 +1533,7 @@ void skillVoicePlay()
     VOICE_DATA* vdata;
     int skillNum;
     unsigned char skillType;
-    short charType;
-    short skillID;
+    SELECTSE choice;
 
     if (ccSnd->skillVoiceNum) {
         for (i = 0; i < 4; i++) {
@@ -1546,40 +1545,39 @@ void skillVoicePlay()
         }
 
         if (playFlag) {
-            charType = ccSnd->GetSelWordsBuf(selNum)->charType;
-            skillID = ccSnd->selWordsBuf[selNum].skillID;
+            choice = *ccSnd->GetSelWordsBuf(selNum);
             if (saveData->voice == 0) {
-                openfile = spcVoiceData[charType];
+                openfile = spcVoiceData[choice.charType];
             }
             else {
-                openfile = spcVoiceDataE[charType];
+                openfile = spcVoiceDataE[choice.charType];
             }
 
             if (openfile) {
                 strcpy(vBank.fName, openfile);
                 if (saveData->voice == 0) {
-                    vdata = voiceData[charType];
+                    vdata = voiceData[choice.charType];
                 }
                 else {
-                    vdata = voiceDataE[charType];
+                    vdata = voiceDataE[choice.charType];
                 }
 
-                if (ccGetSkillParam(skillID)->type & 1) {
+                if (ccGetSkillParam(choice.skillID)->type & 1) {
                     skillType = 0;
                 }
                 else {
                     skillType = 1;
                 }
 
-                switch (charType) {
+                switch (choice.charType) {
                 case 0:
                 case 7:
                 case 11:
                     if (!skillType) {
-                        skillNum = skillID - 6;
+                        skillNum = choice.skillID - 6;
                     }
                     else {
-                        skillNum = skillID - 123;
+                        skillNum = choice.skillID - 123;
                     }
                     break;
                 case 1:
@@ -1588,37 +1586,37 @@ void skillVoicePlay()
                 case 6:
                 case 12:
                     if (!skillType) {
-                        skillNum = skillID - 33;
+                        skillNum = choice.skillID - 33;
                     }
                     else {
-                        skillNum = skillID - 123;
+                        skillNum = choice.skillID - 123;
                     }
                     break;
                 case 5:
                 case 13:
                     if (!skillType) {
-                        skillNum = skillID - 123;
+                        skillNum = choice.skillID - 123;
                     }
                     else {
-                        skillNum = skillID - 123;
+                        skillNum = choice.skillID - 123;
                     }
                     break;
                 case 8:
                 case 14:
                     if (!skillType) {
-                        skillNum = skillID - 96;
+                        skillNum = choice.skillID - 96;
                     }
                     else {
-                        skillNum = skillID - 123;
+                        skillNum = choice.skillID - 123;
                     }
                     break;
                 case 4:
                 case 15:
                     if (!skillType) {
-                        skillNum = skillID - 60;
+                        skillNum = choice.skillID - 60;
                     }
                     else {
-                        skillNum = skillID - 114;
+                        skillNum = choice.skillID - 114;
                     }
                     break;
                 case 9:
@@ -1629,11 +1627,11 @@ void skillVoicePlay()
                         skillNum = 0;
                     }
                     else {
-                        skillNum = skillID - 150;
+                        skillNum = choice.skillID - 150;
                     }
                     break;
                 default:
-                    skillNum = skillID - 6;
+                    skillNum = choice.skillID - 6;
                     break;
                 }
 

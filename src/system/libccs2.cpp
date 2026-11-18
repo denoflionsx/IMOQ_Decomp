@@ -2697,18 +2697,20 @@ void ccStream::DecodeF_OmniLight()
 void ccStream::DecodeF_Note(unsigned int time)
 {
     ccAnmNote* note;
-    unsigned int index;
-    unsigned int event;
-    unsigned int param;
+    struct FrameNote {
+        unsigned int index;
+        unsigned int event;
+        unsigned int param;
+    } frame;
 
-    index = readBuff->ReadU32();
-    event = readBuff->ReadU32();
-    param = readBuff->ReadU32();
+    frame.index = readBuff->ReadU32();
+    frame.event = readBuff->ReadU32();
+    frame.param = readBuff->ReadU32();
     note = new ccAnmNote;
-    note->event = event;
-    note->param = param;
-    note->coord = anmIndex ? (ccCoord*)anmIndex[index].subst : 0;
-    note->ccstag = anmIndex ? anmIndex[index].ccstag : 0;
+    note->event = frame.event;
+    note->param = frame.param;
+    note->coord = anmIndex ? (ccCoord*)anmIndex[frame.index].subst : 0;
+    note->ccstag = anmIndex ? anmIndex[frame.index].ccstag : 0;
     note->time = time;
     if (anm) {
         note->next = anm->noteRoot;

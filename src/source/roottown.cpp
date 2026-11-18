@@ -14,7 +14,6 @@ ROOTTOWN::~ROOTTOWN()
     for (i = 0; i < 50; i++) {
         delete modelArray[i];
     }
-
     for (i = 0; i < 15; i++) {
         delete anmArray[i];
     }
@@ -24,12 +23,14 @@ ROOTTOWN::~ROOTTOWN()
     }
 
     delete lgtAnm;
+
     delete bg;
     for (i = 0; i < 3; i++) {
         delete cbg[i];
     }
 
     delete worldman->mapLayer;
+
     delete map[0];
     delete map[1];
     delete map[2];

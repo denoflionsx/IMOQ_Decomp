@@ -1543,7 +1543,7 @@ covers applying the menu change. An ordinary helper recovers the thread's
 `ccThSaveSys` has no restore-SP attribute in retail. Compiling the existing
 dropped double helper after the thread preserves that omission and the helper
 register state required by later code. The seven remaining differences are
-separate from the 49 functions with different rendered locals. All 7,917 file-scope
+separate from the 43 functions with different rendered locals. All 7,917 file-scope
 variables have their retail names, linkage, types and storage locations, including
 stripped locations. Their order agrees in 213 of 215 files. The exceptions are
 `fellow.cpp` and MSL's `iostream.cpp`.
@@ -1551,9 +1551,22 @@ Attribute `0x230` lists each function's references to those variables in order.
 Register scheduling can preserve the instructions for two independent stores
 while reversing their source order changes this list. The draw-packet allocator
 and its callers preserve both by updating `checkTag` before `checkRoot`.
+
+MWCC replaces some local records and fixed arrays with their scalar fields.
+`ccStream::DecodeF_Note` reads three words of one frame note before allocation.
+`WORLD_MAN::SimGenerateCode` looks up three words before copying them into a
+separate sort array. `skillVoicePlay` reads one two-short `SELECTSE` queue entry,
+and `ccKanji::Disp` reads a pair of colors. Using the records and arrays preserves
+the instructions and each function's retail local list. The vector animation
+decoder likewise reads a count header and a three-float value. The material
+controller reads a packed flag word, stores all 32 bits and uses the same word
+to select the U and V animation controllers. The float and color decoders still
+differ in the debug locations of their values.
+
 All 4,612 compilation units and 4,397 line tables appear in retail order. Each
-line table starts at its retail PC. The startup table and four CodeWarrior bridge
-tables match byte for byte. The other 4,392 reflect the reconstructed source layout.
+line table starts at its retail PC. Startup, four CodeWarrior bridge functions
+and `ROOTTOWN::GetHeight` reproduce their complete retail tables. The other
+4,391 reflect the reconstructed source layout.
 
 ## The prefix header
 
@@ -2030,7 +2043,7 @@ retail symbol slots. The check also covered 66 linker boundary symbols, the over
 headers and 17 address fields that have no retail relocation. Every changed byte
 outside the inserted padding was accounted for. Relinking the same objects checked
 26,386 DWARF PC bounds, 7,029 storage addresses, 991 stripped locations at zero,
-137,892 line rows and all 4,519 catalog entries.
+137,890 line rows and all 4,519 catalog entries.
 
 MWLD 2.4 is not established as the original linker version. `_gp`, overlay headers,
 initializer table starts, the empty exception table and the overlay address table are

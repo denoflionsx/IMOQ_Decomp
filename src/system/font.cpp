@@ -659,8 +659,8 @@ void ccKanji::Disp(char* str, int c, float, float)
         int afi;
         char ch;
         int alpha;
-        ulong col0;
-        ulong col1;
+        // Preserve the packed color across text color commands
+        ulong col[2];
 
         dxo = 0.0f; // UNUSED: for DWARF
         if (kt == 0 || kt == 1) {
@@ -680,8 +680,8 @@ void ccKanji::Disp(char* str, int c, float, float)
         f = 0;
         aflp = 0;
         afi = 0;
-        col0 = color[0][0];
-        col1 = color[0][1];
+        col[0] = color[0][0];
+        col[1] = color[0][1];
         ch = 0;
         for (;;) {
             if (*str == 0 || cn >= c) {
@@ -837,8 +837,8 @@ void ccKanji::Disp(char* str, int c, float, float)
                 alpha = (color[0][1] >> 32) & 0xFF;
                 switch (ch) {
                 case 'W':
-                    color[0][0] = col0;
-                    color[0][1] = col1;
+                    color[0][0] = col[0];
+                    color[0][1] = col[1];
                     break;
                 case 'R':
                     SetColor(18);
@@ -859,8 +859,8 @@ void ccKanji::Disp(char* str, int c, float, float)
             }
         }
 
-        color[0][0] = col0;
-        color[0][1] = col1;
+        color[0][0] = col[0];
+        color[0][1] = col[1];
         SendPacket();
     }
 }

@@ -1506,6 +1506,7 @@ void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
     int j;
     int root;
     WORDPARAM* paramsort[3];
+    WORDPARAM* words[3];
     WORDPARAM* tmp;
     WORDPARAM tmpparam[3];
     EVENTAREA_INFO* areaInfo;
@@ -1513,18 +1514,17 @@ void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
     A = w0;
     B = w1;
     C = w2;
-    WORDPARAM* pa = GetWordParamPtr(0, 0, w0);
-    WORDPARAM* pb = GetWordParamPtr(0, 1, w1);
-    WORDPARAM* pc = GetWordParamPtr(0, 2, w2);
-    root = w0 * 1000000 + w1 * 1000 + w2;
-    seed = root;
+    words[0] = GetWordParamPtr(0, 0, w0);
+    words[1] = GetWordParamPtr(0, 1, w1);
+    words[2] = GetWordParamPtr(0, 2, w2);
+    seed = root = w0 * 1000000 + w1 * 1000 + w2;
     fieldSeed = fieldrand(0xFFFFFFFE);
     dungeonSeed[0] = fieldrand(0xFFFFFFFE);
     dungeonSeed[1] = fieldrand(0xFFFFFFFE);
     dungeonSeed[2] = fieldrand(0xFFFFFFFE);
-    paramsort[0] = pa;
-    paramsort[1] = pb;
-    paramsort[2] = pc;
+    paramsort[0] = words[0];
+    paramsort[1] = words[1];
+    paramsort[2] = words[2];
     for (i = 1; i < 3; i++) {
         for (j = i - 1; j >= 0; j--) {
             if (paramsort[j]->pri > paramsort[j + 1]->pri) {

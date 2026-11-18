@@ -750,13 +750,17 @@ static void ConvALCNum_FsetMatCtrl(ccStreamReader* readPtr, unsigned char*& data
 {
     ccAnmMatCtrl* ctrl;
     const unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32());
-    const unsigned int flag = readPtr->ReadU32();
+    union {
+        unsigned int value;
+        ccAnmMatCtrlFlag packed;
+    } input;
+    input.value = readPtr->ReadU32();
 
     ctrl = new ccAnmMatCtrl;
     ctrl->ccstag = 0x202;
-    *(unsigned int*)&ctrl->flag = flag;
-    ctrl->upos = ccAnmCtrlFloat_SetCtrl(readPtr, dataPtr, flag, frameMax);
-    ctrl->vpos = ccAnmCtrlFloat_SetCtrl(readPtr, dataPtr, flag >> 3, frameMax);
+    ctrl->flag = input.packed;
+    ctrl->upos = ccAnmCtrlFloat_SetCtrl(readPtr, dataPtr, input.value, frameMax);
+    ctrl->vpos = ccAnmCtrlFloat_SetCtrl(readPtr, dataPtr, input.value >> 3, frameMax);
     if (tbl[alc].ctrl == 0) {
         tbl[alc].ctrl = ctrl;
     }
