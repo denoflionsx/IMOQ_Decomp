@@ -35,7 +35,7 @@ static int Copy(void* dst, const void* src, unsigned int size);
 static int kCopy(void* dst, const void* src, unsigned int size);
 static void* GetEntryAddress(int syscall);
 static void setup(int syscall, void* handler);
-int _SetTLBEntry(unsigned int index, unsigned int mask, unsigned int hi, unsigned int lo0, unsigned int lo1);
+static int _SetTLBEntry(unsigned int index, unsigned int mask, unsigned int hi, unsigned int lo0, unsigned int lo1);
 static int InitTLB32MB(void);
 
 // Separately linked kernel program, copied to 0x80075000
@@ -292,7 +292,7 @@ int iPutTLBEntry(unsigned int mask, unsigned int hi, unsigned int lo0, unsigned 
     return result;
 }
 
-int _SetTLBEntry(unsigned int index, unsigned int mask, unsigned int hi, unsigned int lo0, unsigned int lo1)
+static int _SetTLBEntry(unsigned int index, unsigned int mask, unsigned int hi, unsigned int lo0, unsigned int lo1)
 {
     register int result __asm__("$2");
     register unsigned int arg0 __asm__("$4") = index;

@@ -1,5 +1,7 @@
 #include "mpeg_sysbit.h"
 
+static void _sysbitFlush(SysBit* bit, int n);
+
 void _sysbitInit(SysBit* bit, unsigned char* start, unsigned char* ring_start, int ring_size)
 {
     bit->start = start;
@@ -18,7 +20,7 @@ int _sysbitNext(SysBit* bit, int n)
     return (int)(bit->buffer >> (64 - n));
 }
 
-void _sysbitFlush(SysBit* bit, int n)
+static void _sysbitFlush(SysBit* bit, int n)
 {
     bit->buffer <<= n;
     bit->bits -= n;

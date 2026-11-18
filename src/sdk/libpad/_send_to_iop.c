@@ -63,20 +63,20 @@ static int isInit __attribute__((section(".data"))) = 0;
 static int isWarning = 1;
 
 static int _send_to_iop(int, int);
-int scePadInit2(int);
+static int scePadInit2(int);
 static PadDmaFrame* scePadGetDmaStr(int, int);
 int scePadGetFrameCount(int, int);
 void scePadStateIntToStr(int, char*);
-int scePadSetReqState(int, int, int);
+static int scePadSetReqState(int, int, int);
 void scePadReqIntToStr(int, char*);
 int scePadInfoComb(int, int, int, int);
-int scePadGetButtonMask(int, int);
-int scePadSetButtonInfo(int, int, int);
+static int scePadGetButtonMask(int, int);
+static int scePadSetButtonInfo(int, int, int);
 int scePadExitPressMode(int, int);
-int scePadSetVrefParam(int, int, const unsigned char*);
-int scePadGetPortMax(void);
+static int scePadSetVrefParam(int, int, const unsigned char*);
+static int scePadGetPortMax(void);
 int scePadGetSlotMax(int);
-int scePadGetModVersion(void);
+static int scePadGetModVersion(void);
 
 static int _send_to_iop(int port, int slot)
 {
@@ -160,7 +160,7 @@ int scePadInit(int mode)
     return scePadInit2(mode);
 }
 
-int scePadInit2(int mode)
+static int scePadInit2(int mode)
 {
     int ret;
     int i;
@@ -341,7 +341,7 @@ void scePadStateIntToStr(int state, char* str)
     }
 }
 
-int scePadSetReqState(int port, int slot, int state)
+static int scePadSetReqState(int port, int slot, int state)
 {
     if (PadInfo[port][slot].opened == 0) {
         return 0;
@@ -580,7 +580,7 @@ int scePadSetActAlign(int port, int slot, const unsigned char* act)
     return val;
 }
 
-int scePadGetButtonMask(int port, int slot)
+static int scePadGetButtonMask(int port, int slot)
 {
     PadDmaFrame* p;
 
@@ -604,7 +604,7 @@ int scePadGetButtonMask(int port, int slot)
     return (long long)p->buttonMask[0] + ((long long)p->buttonMask[1] << 8) + ((long long)p->buttonMask[2] << 16) + ((long long)p->buttonMask[3] << 24);
 }
 
-int scePadSetButtonInfo(int port, int slot, int mask)
+static int scePadSetButtonInfo(int port, int slot, int mask)
 {
     int ret;
 
@@ -652,7 +652,7 @@ int scePadExitPressMode(int port, int slot)
     return scePadSetButtonInfo(port, slot, 0);
 }
 
-int scePadSetVrefParam(int port, int slot, const unsigned char* param)
+static int scePadSetVrefParam(int port, int slot, const unsigned char* param)
 {
     int ret;
 
@@ -673,7 +673,7 @@ int scePadSetVrefParam(int port, int slot, const unsigned char* param)
     return ret;
 }
 
-int scePadGetPortMax(void)
+static int scePadGetPortMax(void)
 {
     int ret;
 
@@ -700,7 +700,7 @@ int scePadGetSlotMax(int port)
     return buffer[3];
 }
 
-int scePadGetModVersion(void)
+static int scePadGetModVersion(void)
 {
     int ret;
 

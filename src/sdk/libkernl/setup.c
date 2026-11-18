@@ -144,7 +144,7 @@ static SysEntry SysExecPS2Entry[3] = {
 static void setup(int syscall, void* handler);
 static int Copy(void* dst, const void* src, unsigned int size);
 static void* GetEntryAddress(int syscall);
-int PatchIsNeeded(void);
+static int PatchIsNeeded(void);
 void InitExecPS2(void);
 
 static void setup(int syscall, void* handler)
@@ -189,7 +189,7 @@ static void* GetEntryAddress(int syscall)
     return result;
 }
 
-int PatchIsNeeded(void)
+static int PatchIsNeeded(void)
 {
     ConfigParam old_config;
     ConfigParam config;

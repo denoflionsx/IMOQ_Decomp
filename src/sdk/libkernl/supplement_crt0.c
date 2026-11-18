@@ -20,7 +20,7 @@ extern void InitAlarm(void);
 extern void InitExecPS2(void);
 extern void InitTLBFunctions(void);
 
-void supplement_crt0(void)
+static void supplement_crt0(void)
 {
     struct SemaParam sema;
     struct SemaParam eh_sema;
@@ -42,7 +42,7 @@ static unsigned int* kFindAddress(unsigned int value)
     return address;
 }
 
-unsigned int* FindAddress(KernelSearch handler)
+static unsigned int* FindAddress(KernelSearch handler)
 {
     register unsigned int* result __asm__("$2");
     register KernelSearch arg __asm__("$4") = handler;
@@ -51,7 +51,7 @@ unsigned int* FindAddress(KernelSearch handler)
     return result;
 }
 
-void** GetSystemCallTableEntry(void)
+static void** GetSystemCallTableEntry(void)
 {
     setup(SysEntry.syscall, SysEntry.handler);
     return (void**)(FindAddress(kFindAddress) - 0x83);

@@ -1268,21 +1268,20 @@ void MailList_control::ResWindow(RECT* SetSize, int Sety)
 {
     int X;
     int Y;
-    int na;
-    float hi;
-    float wid;
+    int na = 0; // UNUSED: for DWARF
+    RECT size;
 
     resmask->SetSize(8, 8);
     if (SetSize == 0) {
-        hi = ressize.hi;
-        wid = ressize.wid;
+        size.hi = ressize.hi;
+        size.wid = ressize.wid;
     }
     else {
-        hi = SetSize->hi;
-        wid = SetSize->wid;
+        size.hi = SetSize->hi;
+        size.wid = SetSize->wid;
     }
 
-    for (X = 0; X <= wid; X += 8) {
+    for (X = 0; X <= size.wid; X += 8) {
         if (X > 7) {
             resmask->SetTexPos(8, 31, 1);
         }
@@ -1290,7 +1289,7 @@ void MailList_control::ResWindow(RECT* SetSize, int Sety)
             resmask->SetTexPos(0, 31, 1);
         }
 
-        if (!(X < wid - 8.0f)) {
+        if (!(X < size.wid - 8.0f)) {
             resmask->SetTexPos(16, 31, 1);
         }
 
@@ -1298,8 +1297,8 @@ void MailList_control::ResWindow(RECT* SetSize, int Sety)
         resmask->MakePacket(0, 1);
     }
 
-    for (Y = 8; Y < hi - 8.0f; Y += 8) {
-        for (X = 0; X <= wid; X += 8) {
+    for (Y = 8; Y < size.hi - 8.0f; Y += 8) {
+        for (X = 0; X <= size.wid; X += 8) {
             if (X == 0) {
                 resmask->SetTexPos(0, 39, 1);
             }
@@ -1307,7 +1306,7 @@ void MailList_control::ResWindow(RECT* SetSize, int Sety)
                 resmask->SetTexPos(8, 39, 1);
             }
 
-            if (!(X < wid - 8.0f)) {
+            if (!(X < size.wid - 8.0f)) {
                 resmask->SetTexPos(16, 39, 1);
             }
 
@@ -1316,7 +1315,7 @@ void MailList_control::ResWindow(RECT* SetSize, int Sety)
         }
     }
 
-    for (X = 0; X <= wid; X += 8) {
+    for (X = 0; X <= size.wid; X += 8) {
         if (X > 7) {
             resmask->SetTexPos(8, 47, 1);
         }
@@ -1324,11 +1323,11 @@ void MailList_control::ResWindow(RECT* SetSize, int Sety)
             resmask->SetTexPos(0, 47, 1);
         }
 
-        if (!(X < wid - 8.0f)) {
+        if (!(X < size.wid - 8.0f)) {
             resmask->SetTexPos(16, 47, 1);
         }
 
-        resmask->SetPos(X, BottomRowY(hi, Sety));
+        resmask->SetPos(X, BottomRowY(size.hi, Sety));
         resmask->MakePacket(0, 1);
     }
 }

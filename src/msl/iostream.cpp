@@ -1,6 +1,7 @@
 #line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Src\\iostream.cpp"
 #include "msl/iostream"
 #include "msl/fstream"
+#include "msl/memory"
 
 inline void* operator new(unsigned int, void* p)
 {
@@ -44,6 +45,10 @@ __nInit::~__nInit()
         cout.flush();
         cerr.flush();
         clog.flush();
+        __destroy(&cin);
+        __destroy(&cout);
+        __destroy(&cerr);
+        __destroy(&clog);
     }
 }
 
@@ -67,6 +72,10 @@ __wInit::~__wInit()
         wcout.flush();
         wcerr.flush();
         wclog.flush();
+        __destroy(&wcin);
+        __destroy(&wcout);
+        __destroy(&wcerr);
+        __destroy(&wclog);
     }
 }
 

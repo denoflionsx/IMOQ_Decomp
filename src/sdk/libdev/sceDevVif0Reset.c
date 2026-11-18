@@ -2,7 +2,7 @@
 #include "libdev.h"
 #include "eeregs.h"
 
-int sceDevVif0Sync(void);
+static int sceDevVif0Sync(void);
 
 void sceDevVif0Reset(void)
 {
@@ -55,7 +55,7 @@ u_int sceDevVif0GetErr(void)
     return *VIF0_ERR;
 }
 
-int sceDevVif0Sync(void)
+static int sceDevVif0Sync(void)
 {
     unsigned int status = *VIF0_STAT;
 

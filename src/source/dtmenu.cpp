@@ -20,7 +20,7 @@
 
 ccDtMenu* dtMenu;
 
-void ccThControllerMenu(ccTscb* tscb);
+static void ccThControllerMenu(ccTscb* tscb);
 
 static inline void SetScreenOffset(ccSaveData* sd, int x, int y)
 {
@@ -78,13 +78,13 @@ static ccMenuElement dtMenuElementData[13] = {
     { "Movie Text", 0, defNothingMenu },
     { 0, 0, defNothingMenu },
 };
-void ccThDtMenuDelete(void* p)
+static void ccThDtMenuDelete(void* p)
 {
     delete (ccDtMenu*)p;
     dtMenu = 0;
 }
 
-void ccThDtMenuDeleteInstant(void* p)
+static void ccThDtMenuDeleteInstant(void* p)
 {
     if (((ccDtMenu*)p)->still) {
         ((ccDtMenu*)p)->StillOff();
@@ -764,7 +764,7 @@ void ccDtMenu::ControllerMenu()
     }
 }
 
-void ccThControllerMenu(ccTscb* tscb)
+static void ccThControllerMenu(ccTscb* tscb)
 {
     tscb->mask |= 2;
     tscb->name = "CONTROLLER LOAD";

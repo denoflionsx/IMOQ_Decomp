@@ -42,11 +42,11 @@ VI_ACCESS(27)
 VI_ACCESS(28)
 VI_ACCESS(29)
 
-int sceDevVu0Sync(void);
+static int sceDevVu0Sync(void);
 unsigned short sceDevVu0GetTpc(void);
 void sceDevVu0Exec(unsigned short tpc);
 
-int sceDevVu0CheckBusy(void)
+static int sceDevVu0CheckBusy(void)
 {
     return (READ_VI(29) & 15) == 1;
 }
@@ -130,7 +130,7 @@ int sceDevVu0GetTBit(void)
     return (READ_VI(28) >> 3) & 1;
 }
 
-int sceDevVu0Sync(void)
+static int sceDevVu0Sync(void)
 {
     unsigned int status = READ_VI(29);
 

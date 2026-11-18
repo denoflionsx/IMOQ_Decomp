@@ -93,9 +93,6 @@ template <class charT, class traits> class basic_streambuf;
 
 template <class charT, class traits = char_traits<charT> > class basic_ios : public ios_base {
 public:
-    virtual ~basic_ios()
-    {
-    }
 
     void init(basic_streambuf<charT, traits>* sb);
 

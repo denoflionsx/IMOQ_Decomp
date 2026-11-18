@@ -1547,7 +1547,7 @@ covers applying the menu change. An ordinary helper recovers the thread's
 `ccThSaveSys` has no restore-SP attribute in retail. Compiling the existing
 dropped double helper after the thread preserves that omission and the helper
 register state required by later code. The seven remaining differences are
-separate from the 42 functions with different rendered locals. All 7,917 file-scope
+separate from the 41 functions with different rendered locals. All 7,917 file-scope
 variables have their retail names, linkage, types and storage locations, including
 stripped locations. Their order agrees in 213 of 215 files. The exceptions are
 `fellow.cpp` and MSL's `iostream.cpp`.
@@ -1555,6 +1555,11 @@ Attribute `0x230` lists each function's references to those variables in order.
 Register scheduling can preserve the instructions for two independent stores
 while reversing their source order changes this list. The draw-packet allocator
 and its callers preserve both by updating `checkTag` before `checkRoot`.
+
+`MailList_control::ResWindow` takes its tile dimensions from the supplied
+`RECT` or the reply window's saved rectangle. MWCC splits the selected width
+and height into scalars. Its debug record retains `X`, `Y` and an unread
+`na`. The initializer value for `na` is unknown.
 
 MWCC replaces some local records and fixed arrays with their scalar fields.
 `ccStream::DecodeF_Note` reads three words of one frame note before allocation.
@@ -2070,6 +2075,12 @@ address fixups for each semaphore load in SDK order. The assembler schedules
 the loads into the same branch delay slots. The compiled sections and relocation
 sequences agree with the corresponding objects in the Sony SDK archive. All
 35,752 main relocations and all four overlay sequences now match retail order.
+
+Nineteen SDK helpers have file-local linkage both in the game and in the
+corresponding Sony archive members. They include the controller RPC helpers,
+kernel initialization routines and VIF, VU and IPU register helpers. Three
+desktop menu callbacks are also file-local. Their addresses, sizes and
+relocation targets agree across the five linked images.
 
 The file directories hold a 32-byte inline filename and three integers per entry.
 Voice directories hold pairs of offsets and sizes. Declaring those tables
@@ -2868,6 +2879,13 @@ first, and retail's record has them in source order. Retail's rodata opens with
 line would emit `failure`'s vtable at parse time, ahead of every function's references.
 Compiled exception tables are discarded: retail's exception table and index are empty.
 
+The narrow and wide initialization destructors flush the three output streams
+and explicitly destroy all four streams when the last initializer goes away.
+The base stream classes inherit a virtual destructor. Leaving their destructors
+implicit preserves the period compiler's order for creating class metadata.
+Both 224-byte initializer destructors and their relocations match the
+corresponding functions in the CodeWarrior 3.01 library archive.
+
 The rest of the unit is MSL's iostream, rebuilt from the records: the streams, file
 buffers, classic facets and the `__nInit`/`__wInit` counters, in headers named after
 MSL's at the library install's path. Retail's link kept none of it. The eight streams are
@@ -2890,9 +2908,9 @@ The narrow and wide file-buffer specializations contribute `ios_base::openmode`,
 `ctype<char>` specialization also has its recorded base and members.
 These complete the five previously missing type signatures. The surviving four
 functions still occupy their original 1,232 bytes. The reconstructed file-buffer
-virtuals cover unbuffered character I/O and stateful conversion. Their complete
-original implementations remain unknown because retail discarded them. Related
-MSL implementations corroborate the seek, read and unshift operations.
+virtuals cover unbuffered character I/O and stateful conversion. The game
+discarded these functions. The period CodeWarrior archive retains them, and
+related MSL implementations also show the seek, read and unshift operations.
 [PS2 file-buffer seek](https://github.com/Dorgengoa/RGDecomp/blob/main/src/main/libc/FilebufSeekoff_104750.c),
 [PS2 file-buffer read](https://github.com/Dorgengoa/RGDecomp/blob/main/src/main/libc/FilebufReadChar_105fe0.c),
 [MSL unshift](https://github.com/ThemeParkWorldDecomp/tpw-decomp/blob/6b920ac65382a7285522adea2dfde9b5597c6b7d/src/game/MslSupport.cpp).

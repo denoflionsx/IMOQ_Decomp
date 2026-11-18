@@ -22,9 +22,9 @@ Code progress includes libraries and excludes assembly fallbacks; it does not me
 
 The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
 All 4,396 function units have their original paths and PC ranges. Decomp-toolkit
-renders 4,354 identically. Comparing the DWARF attributes directly finds seven
+renders 4,355 identically. Comparing the DWARF attributes directly finds seven
 additional stack-restore differences and one global-reference ordering difference.
-In total, 4,346 function records match after resolving references.
+In total, 4,347 function records match after resolving references.
 
 All 23,104 compiler-generated literal objects have their retail addresses and sizes.
 All 7,917 file-scope variables have their retail names, types, linkage and storage.

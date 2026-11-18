@@ -2,7 +2,7 @@
 #include "libipu.h"
 #include "eeregs.h"
 
-void setD3_CHCR(unsigned int value)
+static void setD3_CHCR(unsigned int value)
 {
     DIntr();
     *D_ENABLEW = *D_ENABLER | 0x10000;
@@ -11,7 +11,7 @@ void setD3_CHCR(unsigned int value)
     EIntr();
 }
 
-void setD4_CHCR(unsigned int value)
+static void setD4_CHCR(unsigned int value)
 {
     DIntr();
     *D_ENABLEW = *D_ENABLER | 0x10000;

@@ -1,0 +1,13 @@
+#line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\memory"
+// Partial MSL memory
+#ifndef MSL_LIB_MEMORY
+#define MSL_LIB_MEMORY
+
+namespace std {
+template <class T> inline void __destroy(T* pointer)
+{
+    pointer->~T();
+}
+}
+
+#endif

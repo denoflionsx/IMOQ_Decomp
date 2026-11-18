@@ -19,9 +19,6 @@ public:
 
     explicit basic_ostream(basic_streambuf<charT, traits>* sb);
 
-    virtual ~basic_ostream()
-    {
-    }
 
     basic_ostream& flush();
 };

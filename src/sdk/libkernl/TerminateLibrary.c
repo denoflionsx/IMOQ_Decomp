@@ -5,7 +5,7 @@ extern void _LoadExecPS2(const char* filename, int argc, char* argv[]);
 extern void _Exit(int status);
 extern void _ExecOSD(int argc, char* argv[]);
 
-void TerminateLibrary(void)
+static void TerminateLibrary(void)
 {
     InitTLB();
 }
