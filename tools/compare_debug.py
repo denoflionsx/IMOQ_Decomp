@@ -59,7 +59,13 @@ def normalized_filename(filename):
     return re.sub('/+', '/', filename.replace('\\', '/'))
 
 
-def raw_units(info, line_section, type_directories):
+def select_files(files, directories):
+    if not directories:
+        return files
+    return {filename: entries for filename, entries in files.items() if set(filename.split('/')[:-1]).intersection(directories)}
+
+
+def raw_units(info, line_section, type_directories=()):
     files = {}
     functions = {}
     unit_order = []
@@ -77,11 +83,9 @@ def raw_units(info, line_section, type_directories):
                 raise ValueError(f'{filename}: invalid line table length {size} at {offset:#x}')
             line_tables.append((offset, key, line_section[offset:offset + size]))
         if unit.attribute(ATTRIBUTE_LOW_PC) is None and unit.integer(ATTRIBUTE_LANGUAGE) in (1, 2, 4):
-            directories = filename.split('/')[:-1]
-            if not type_directories or any(directory in directories for directory in type_directories):
-                if filename in files:
-                    raise ValueError(f'ambiguous file compilation unit: {filename}')
-                files[filename] = entries
+            if filename in files:
+                raise ValueError(f'ambiguous file compilation unit: {filename}')
+            files[filename] = entries
         for entry in entries:
             if entry.tag not in (TAG_GLOBAL_FUNCTION, TAG_LOCAL_FUNCTION):
                 continue
@@ -91,7 +95,7 @@ def raw_units(info, line_section, type_directories):
             if key in functions:
                 raise ValueError(f'ambiguous function compilation unit: {key}')
             functions[key] = (unit, entries, entry)
-    return files, functions, unit_order, {key: data for _, key, data in sorted(line_tables)}
+    return select_files(files, type_directories), functions, unit_order, {key: data for _, key, data in sorted(line_tables)}
 
 
 def report_raw_comparison(label, expected, actual, list_differences):
@@ -114,8 +118,8 @@ def report_raw_comparison(label, expected, actual, list_differences):
 def compare_details(reference_sections, build_sections, type_directories, list_differences, rendered_changes):
     reference_info = DwarfInfo(reference_sections['.debug'])
     build_info = DwarfInfo(build_sections['.debug'])
-    reference_files, reference_functions, reference_order, reference_lines = raw_units(reference_info, reference_sections.get('.line'), type_directories)
-    build_files, build_functions, build_order, build_lines = raw_units(build_info, build_sections.get('.line'), type_directories)
+    reference_files, reference_functions, reference_order, reference_lines = raw_units(reference_info, reference_sections.get('.line'))
+    build_files, build_functions, build_order, build_lines = raw_units(build_info, build_sections.get('.line'))
     complete = True
     for label, expected, actual in [('Compilation units', reference_order, build_order), ('Line tables', list(reference_lines), list(build_lines))]:
         matched = sum(left == right for left, right in zip(expected, actual))
@@ -124,6 +128,15 @@ def compare_details(reference_sections, build_sections, type_directories, list_d
             complete = False
     if any(report_raw_comparison('Line tables (bytes)', reference_lines, build_lines, list_differences)):
         complete = False
+    expected = {filename: reference_info.variable_sequence(entries) for filename, entries in reference_files.items()}
+    actual = {filename: build_info.variable_sequence(entries) for filename, entries in build_files.items()}
+    print(f'File-scope variables: {sum(map(len, expected.values()))} in retail, {sum(map(len, actual.values()))} in build')
+    for label, comparison in [('membership', Counter), ('order', tuple)]:
+        if any(report_raw_comparison(f'Files (variable {label})', {key: comparison(items) for key, items in expected.items()},
+                                     {key: comparison(items) for key, items in actual.items()}, list_differences)):
+            complete = False
+    reference_files = select_files(reference_files, type_directories)
+    build_files = select_files(build_files, type_directories)
     for label, comparison in [('Types (structural multiset)', lambda info, entries: Counter(info.type_sequence(entries))),
                               ('Types (structural sequence)', lambda info, entries: info.type_sequence(entries)),
                               ('Files (ordered graph)', lambda info, entries: ordered_graph(entries))]:

@@ -51,12 +51,15 @@ def main():
     if args.source.suffix.lower() == '.cpp':
         flags += ['-lang', 'c++']
 
+    dependencies = set()
+
     def compile_file(source):
         with tempfile.TemporaryDirectory(dir=args.raw.parent) as temporary:
             # Wibo 1.2.0 needs relative paths when the checkout path has spaces.
             directory = Path(temporary).relative_to(Path.cwd())
             source = source.resolve().relative_to(Path.cwd())
-            run_mwcc([args.wibo, args.compiler, *flags, '-o', str(directory), str(source)])
+            dependencies.update(run_mwcc([args.wibo, args.compiler, *flags, '-MD', '-o', str(directory), str(source)],
+                                         directory / (source.stem + '.d')))
             data = (directory / (source.stem + '.o')).read_bytes()
         if args.asm_output:
             args.asm_output.with_suffix('.raw.o').write_bytes(data)
@@ -67,7 +70,6 @@ def main():
             args.output.write_bytes(diagnostic)
         return data
 
-    dependencies = set()
     if args.asm_output:
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'mwccgap'))
         from mwccgap import mwccgap

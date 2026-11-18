@@ -22,12 +22,14 @@ Code progress includes libraries and excludes assembly fallbacks; it does not me
 
 The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
 All 4,396 function units have their original paths and PC ranges. Decomp-toolkit
-renders 4,347 identically. Comparing the DWARF attributes directly finds eight
+renders 4,347 identically. Comparing the DWARF attributes directly finds seven
 additional stack-restore differences and one global-reference ordering difference.
-In total, 4,338 function records match after resolving references.
+In total, 4,339 function records match after resolving references.
 
-Of 213 game and engine files, 198 contain the retail type signatures with the
-correct multiplicities and six also emit them in retail order. Five complete line
+All 7,917 file-scope variables have their retail names, types, linkage and storage.
+Their order matches in 213 of 215 files. Of 213 game and engine files, 199 contain
+the retail type signatures with the correct multiplicities and six also emit
+them in retail order. Five complete line
 tables match byte for byte, covering startup and the four linked CodeWarrior
 bridge functions. Run `python tools/compare_debug.py --detail --list` for the
 remaining differences in `.debug` and `.line`.

@@ -4362,8 +4362,8 @@ void ccMenuCtrl::AddSpcItemSub(ccChar* spc, int ca, int id, int num)
 
     saveData->AddItem(sid, ca, id, num);
 }
-
-static inline void ApplyMenuChange(ccMenuCtrl* mc)
+// FAKEMATCH: cursor reset mode parameter is provisional
+static void ApplyMenuChange(ccMenuCtrl* mc, int cursor_reset_mode)
 {
     if (!mc->menuStatus) {
         mc->menu = mc->menuNext;
@@ -4380,8 +4380,8 @@ static inline void ApplyMenuChange(ccMenuCtrl* mc)
         }
     }
 
-    mc->menuWindow->InitCursol(1);
-    mc->menuWindowPr->InitCursol(1);
+    mc->menuWindow->InitCursol(cursor_reset_mode);
+    mc->menuWindowPr->InitCursol(cursor_reset_mode);
 }
 
 // Owns ccMenu; opens requested menus and draws each frame
@@ -4415,7 +4415,7 @@ void ccThMenu(void* data)
 
         n = ccMenu->CheckMenuType();
         if (n == 88) {
-            ApplyMenuChange(ccMenu);
+            ApplyMenuChange(ccMenu, 1);
         }
 
         switch (ccMenu->CheckMenuType()) {

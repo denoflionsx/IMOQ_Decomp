@@ -197,13 +197,19 @@ class DwarfInfo:
     def type_sequence(self, entries):
         return [self.type_signature(entry.offset) for entry in entries if entry.tag in TYPE_TAGS]
 
+    def variable_signature(self, entry):
+        return (entry.tag, entry.name(), entry.value(ATTRIBUTE_MANGLED_NAME), entry.value(ATTRIBUTE_LOCATION),
+                self.attribute_type_signature(entry.attributes, ()))
+
+    def variable_sequence(self, entries):
+        return tuple(self.variable_signature(entry) for entry in entries if entry.tag in (TAG_GLOBAL_VARIABLE, TAG_LOCAL_VARIABLE))
+
     def global_references(self, attribute):
         """Resolve the ordered Metrowerks list of file-scope variable records."""
         if attribute is None:
             return None
         targets = (self.entries_by_offset[offset] for (offset,) in struct.iter_unpack('<I', attribute.value))
-        return tuple((target.tag, target.name(), target.value(ATTRIBUTE_MANGLED_NAME), target.value(ATTRIBUTE_LOCATION),
-                      self.attribute_type_signature(target.attributes, ())) for target in targets)
+        return tuple(self.variable_signature(target) for target in targets)
 
     def function_records(self, unit, entries):
         """Preserve attribute order, values and forms independently of linked debug offsets."""

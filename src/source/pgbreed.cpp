@@ -842,9 +842,17 @@ void ccPGuso::move()
     posCnt++;
 }
 
-// Applies a meal: evolve, pick adult form, or name next food
-// Each growth value on target within 7 either way
-inline void ccPGuso::JudgeGrowth(GROWTH_PARAM* gp, short* judge)
+static inline void JudgeGrowthTrait(short difference, short& result)
+{
+    if (difference >= -7 && difference < 8) {
+        result = 1;
+    }
+    else {
+        result = 0;
+    }
+}
+
+void ccPGuso::JudgeGrowth(GROWTH_PARAM* gp, short (&judge)[6])
 {
     short pure;
     short iq;
@@ -858,42 +866,18 @@ inline void ccPGuso::JudgeGrowth(GROWTH_PARAM* gp, short* judge)
     iq = gp->iq - grow.iq;
     pure = gp->pure - grow.pure;
 
-    if (smell >= -7 && smell < 8) {
-        judge[0] = 1;
-    }
-    else {
-        judge[0] = 0;
-    }
+    JudgeGrowthTrait(smell, judge[0]);
 
-    if (crooked >= -7 && crooked < 8) {
-        judge[1] = 1;
-    }
-    else {
-        judge[1] = 0;
-    }
+    JudgeGrowthTrait(crooked, judge[1]);
 
-    if (cruel >= -7 && cruel < 8) {
-        judge[2] = 1;
-    }
-    else {
-        judge[2] = 0;
-    }
+    JudgeGrowthTrait(cruel, judge[2]);
 
-    if (iq >= -7 && iq < 8) {
-        judge[3] = 1;
-    }
-    else {
-        judge[3] = 0;
-    }
+    JudgeGrowthTrait(iq, judge[3]);
 
-    if (pure >= -7 && pure < 8) {
-        judge[4] = 1;
-    }
-    else {
-        judge[4] = 0;
-    }
+    JudgeGrowthTrait(pure, judge[4]);
 }
 
+// Apply the meal and select the next growth stage or food.
 void ccPGuso::paramCalc()
 {
     FOOD_PARAM* fp;

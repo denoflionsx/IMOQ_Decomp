@@ -2386,7 +2386,7 @@ cplens = 0x002FB300; // size:0x3E
 cplext = 0x002FB340; // size:0x3E
 cpdist = 0x002FB380; // can_reference:False size:0x3C
 cpdext = 0x002FB3C0; // size:0x3C
-mask_bits = 0x002FB400; // size:0x22
+mask_bits = 0x002FB400; // type:u16 size:0x22
 ccSpriteColorTable = 0x002FB430; // size:0xC0
 englishFontOfsL = 0x002FB4F0; // size:0x100
 englishFontOfsS = 0x002FB5F0; // size:0x100
@@ -8070,8 +8070,6 @@ __vt__15BootMem_Control = 0x00377A70; // size:0x14
 __vt__20NextDataLoad_Control = 0x00377A90; // size:0x14
 __vt__16DataLoad_Control = 0x00377AB0; // size:0x14
 __vt__12Data_Control = 0x00377AD0; // size:0x14
-__exception_table_start__ = 0x00377AF0; // rom:0x277AF0
-__exception_table_end__ = 0x00377AF0; //
 __data_end = 0x00377AF8; //
 clipx = 0x00377B00; // size:0x4
 clipy = 0x00377B04; // size:0x4
@@ -9326,11 +9324,6 @@ lit1133_3FF2F0 = 0x003FF2F0; // size:0xC
 hitPhotonDummyStrG = 0x003FF300; // size:0x100
 mt = 0x003FF400; // size:0x1380
 errno = 0x00400780; // size:0x4
-
-// GCMN-owned player and party/SPC work, referenced by main code.
-plw = 0x007302E0; // size:0x30
-ccPartyManager = 0x00730310; // size:0x1C
-ccSpcManager = 0x00730340; // size:0xE0
 
 // Decrementing retry counters are integer constants, not linked addresses.
 D_FFFFF = 0x000FFFFF; // ignore:true

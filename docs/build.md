@@ -95,7 +95,9 @@ ninja
 Configuration verifies inputs, extracts the ELF's main load image, and runs Splat.
 It cleans generated artifacts by default; `--noclean` and `--objdiff` preserve them.
 Reconfigure after changing layouts, compiler flags, the source-file inventory, or
-assembly includes. Ordinary source and header edits only need Ninja.
+assembly includes. For ordinary source and header edits, run Ninja. MWCC records
+the headers it actually reads, including the text-table `.inc` files and the
+extensionless MSL headers.
 
 MWLD links main and all overlays together using `build/link.lcf` and `link.json`.
 It derives overlay headers from linked boundaries; extracted retail headers are
@@ -271,8 +273,10 @@ The detailed comparison reads the DWARF 1 records directly. It checks compilatio
 unit order and the order and bytes of every line table. For each function it
 compares the attribute forms, values and order, resolving sibling offsets, type
 signatures and references to file-scope variables. The report also breaks out
-stack-restore expressions and ordered global references. The directory filters
-apply to the file-level type comparisons. Add `--list` to see which units differ.
+stack-restore expressions and ordered global references. Across all C/C++ files
+it compares variable names, linkage, types and storage, including the order
+in which each file records those variables. The directory filters apply to
+the file-level type comparisons. Add `--list` to see which units differ.
 
 For the complete retail dump, use [decomp-toolkit](https://github.com/encounter/decomp-toolkit).
 

@@ -149,6 +149,17 @@ order. Explicit function selectors handle remaining emission-order differences,
 including weak inline bodies. These overrides remain provisional until the
 source emits retail order.
 
+Fifty text boundaries mark the end of the preceding function for Splat. MWLD
+aligns the next input section. Growing `mwLoadOverlay` from 168 to 176 bytes in
+a trial build consumed the eight-byte gap and preserved the addresses of the
+following code and the end of the image. The same alignment rule separates the
+17 halfwords of ungzip's `mask_bits` from the next unit's data.
+
+Main's disassembler needs the addresses of three GCMN symbols referenced by
+main and of the empty exception-table aliases. Its separate symbol list gives
+Splat those addresses. The native and modern links resolve the GCMN symbols
+from their owners and derive the exception bounds from their sections.
+
 The LCF writes the 64-byte `MWo3` headers from `OVERLAYID`, `ADDR`, and linked
 boundaries. Text size excludes the header and includes padding; data includes
 rodata, initializer code, and the initializer pointer table. Data, BSS, and image
@@ -459,7 +470,12 @@ through the kernel setup syscalls, initializes the runtime, and enters `main`.
 Its `_exit` stub discards the status and calls `Exit(0)`; `_root` exits the thread.
 The native source keeps its actual instructions and alignment, including the
 reserved leading label. It receives no C/C++ matched-source progress credit.
-The kernel argument area remains owned by the existing assembly BSS segment.
+The assembler defines `_root` and `_args` as local, unsized labels. Defining
+`_args` after the text gives the retail order of all eleven startup relocations.
+Its 128-aligned BSS section occupies 324 bytes. The following object's alignment
+accounts for the twelve bytes before the heap free table. The argument count,
+sixteen pointers and 256 bytes of strings also agree with the
+[EE startup argument block](https://github.com/ps2dev/ps2sdk/blob/master/ee/startup/include/startup.h).
 
 ## Metrowerks compatibility
 
@@ -1519,12 +1535,18 @@ function without code, so only its place and frame size are known.
 The camera thread, `Func_str8000` and the stream playback thread recover their
 stack-restore expressions when the compiler first emits `SetSysView`,
 `GetSceneStream` and `ccStream::NoteProcess`, respectively. The linker drops
-those out-of-line bodies. Their calls, where present, still inline.
+those out-of-line bodies. Their calls, where present, still inline. Passing
+the target layer to `SetSysView` keeps `sysLayer` at its retail position in the
+file's variable records. In the menu thread a single retail source-line entry
+covers applying the menu change. An ordinary helper recovers the thread's
+0x30 restore expression. Its cursor-reset mode parameter is provisional.
 `ccThSaveSys` has no restore-SP attribute in retail. Compiling the existing
 dropped double helper after the thread preserves that omission and the helper
-register state required by later code. The eight remaining differences are
+register state required by later code. The seven remaining differences are
 separate from the 49 functions with different rendered locals. All 7,917 file-scope
-variable-location records have their retail addresses, including the stripped ones.
+variables have their retail names, linkage, types and storage locations, including
+stripped locations. Their order agrees in 213 of 215 files. The exceptions are
+`fellow.cpp` and MSL's `iostream.cpp`.
 Attribute `0x230` lists each function's references to those variables in order.
 Register scheduling can preserve the instructions for two independent stores
 while reversing their source order changes this list. The draw-packet allocator
@@ -1602,16 +1624,23 @@ unnamed types follow the same order. The spelling of an include can move later
 allocations even when `#line` supplies the same debug filename. Using basename
 includes with project search paths changed 171 of 213 ordered file graphs in an
 isolated build. The same five units still reproduced the complete retail graph.
+For `spcchat`, `LvUpPar` and `fetbl`, the bucket offsets that would reproduce
+each unit's retail order have no common value. The original source command-line
+paths also leave those three type sequences unchanged.
 
-Of the 213 linked game and engine file units, 198 have the retail multiset of
+Of the 213 linked game and engine file units, 199 have the retail multiset of
 type signatures, including multiplicities. Named types compare by tag and name,
 arrays by bounds and element type, and anonymous types by structure. The ordered
 graph check also compares the member records and their reference targets. Six units emit the
 signatures in retail order. The five that reproduce the ordered records and
 type-reference targets are `oakdebug`, `evWav2`, `evWav4`, `skilltbl`, and `charitem`.
 `evWav3` has the ordered signatures but refers to distinct, equal-shaped array
-entries. `charitem.cpp` gets its declarations through its own header. Fourteen of
-the fifteen remaining membership discrepancies include unreferenced retail array
+entries. `charitem.cpp` gets its declarations through its own header. In
+`pgbreed.cpp`, `paramCalc` passes its six-element result array to an ordinary
+`JudgeGrowth` method by reference. The compiler inlines the five trait comparisons
+and the method, and the discarded out-of-line method accounts for the third
+retail `short[6]` record. The original helper spelling is unknown. Thirteen of
+the fourteen remaining membership discrepancies include unreferenced retail array
 types. In `world.cpp`, the missing `FRACTAL2` type belongs to `WORLD::MakeHill`'s
 missing `fractal` local.
 

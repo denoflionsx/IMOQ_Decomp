@@ -1,0 +1,8 @@
+// Start and end coincide in the empty exception table.
+__exception_table_start__ = 0x00377AF0; // rom:0x277AF0
+__exception_table_end__ = 0x00377AF0; // type:label
+
+// GCMN-owned player and party/SPC work, referenced by main code.
+plw = 0x007302E0; // size:0x30 absolute:True
+ccPartyManager = 0x00730310; // size:0x1C absolute:True
+ccSpcManager = 0x00730340; // size:0xE0 absolute:True

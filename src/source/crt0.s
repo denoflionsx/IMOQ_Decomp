@@ -7,14 +7,14 @@
 .equ SYSCALL_SETUP_HEAP, 0x3D
 .equ SYSCALL_EXIT_THREAD, 0x23
 
-# SetupThread supplies argc followed by the argv pointers in this block.
-.bss
-.balign 128
-.global _args
-.type _args, @object
-_args:
-    .space 0x150
-.size _args, . - _args
+# SetupThread writes the argument count, pointers and string data to _args.
+.equ MAX_ARGS, 16
+.equ MAX_ARGLEN, 256
+
+.extern _fbss
+.extern _end
+.extern _gp
+.extern _stack_size
 
 .text
 .balign 16
@@ -23,7 +23,7 @@ _args:
 .extern _InitSys
 .extern FlushCache
 
-.type ENTRYPOINT, @function
+# Process entry and exit services.
 .extern main
 .extern Exit
 
@@ -103,20 +103,26 @@ _start:
 
     j Exit
     or a0, v0, zero
-.size ENTRYPOINT, . - ENTRYPOINT
 
 # _exit discards its argument and exits with status zero.
+
 .balign 8
 .global _exit
-.type _exit, @function
+
 _exit:
     j Exit
     or a0, zero, zero
-.size _exit, . - _exit
 
-.global _root
-.type _root, @function
+# The kernel enters this callback when the initial thread returns.
+.balign 8
+
 _root:
     addiu v1, zero, SYSCALL_EXIT_THREAD
     syscall
-.size _root, . - _root
+
+.bss
+.balign 128
+_args:
+    .space 4
+    .space MAX_ARGS * 4
+    .space MAX_ARGLEN

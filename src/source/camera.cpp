@@ -60,9 +60,9 @@ static const unsigned short shakeCycleTbl[3] = { 8, 6, 4 };
 
 CAMERA* cameraList[4] = { &tcam, &tcam, &bcam, &ecam };
 
-static void SetSysView(ccCam* c)
+static void SetSysView(ccLayer* layer, ccCam* c)
 {
-    sysLayer.view->SetView(*c, 0);
+    layer->view->SetView(*c, 0);
 }
 
 #pragma opt_propagation off
@@ -347,7 +347,7 @@ void cameraSet()
     }
 
     activeCamPtr->cptr->SetMatrix_PosTarget(cp, vp);
-    SetSysView(activeCamPtr->cptr);
+    SetSysView(&sysLayer, activeCamPtr->cptr);
     ccLayer::active = &sysLayer;
 }
 

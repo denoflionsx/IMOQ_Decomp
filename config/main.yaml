@@ -15,7 +15,7 @@ options:
   extensions_path: tools/splat_ext
   build_path: build
   ld_script_path: build/SLUS_202.67.ld
-  symbol_addrs_path: [config/main.symbol_addrs.txt, config/undefined_syms.txt]
+  symbol_addrs_path: [config/main.symbol_addrs.txt, config/main.disasm_addrs.txt, config/undefined_syms.txt]
   reloc_addrs_path: config/main.reloc_addrs.txt
   undefined_funcs_auto_path: build/undefined_funcs_auto_main.txt
   undefined_syms_auto_path: build/undefined_syms_auto_main.txt
@@ -56,11 +56,11 @@ segments:
   - [0x0, hasm, source/crt0]
   - [0xd0, c, mw/gcc_wrapper]
   - [0x180, c, source/mwUtils_PS2]
-  - [0x368, pad, pad_368]
+  - {start: 0x368, type: pad, linker_entry: false}
   - [0x370, cpp, system/system]
   - {start: auto, type: o, name: src/system/system.cpp, section: .text.CheckRange__7ccLightFP14ccLightSetInfoPf, linker_section_order: .text}
   - {start: auto, type: o, name: src/system/system.cpp, section: .text.SetLightMatrix__9ccDrawEnvFPA4_fPA4_fPf, linker_section_order: .text}
-  - [0xb624, pad, pad_b624]
+  - {start: 0xb624, type: pad, linker_entry: false}
   - [0xb630, cpp, mw/arrcondes]
   - [0xb9c0, cpp, mw/delarrop]
   - [0xb9e0, cpp, mw/bad_alloc]
@@ -267,20 +267,20 @@ segments:
   - [0x49990, cpp, system/libccs2]
   - [0x52ec0, cpp, system/libhit]
   - [0x55c60, cpp, system/ringbuff]
-  - [0x56ac8, pad, pad_56AC8]
+  - {start: 0x56ac8, type: pad, linker_entry: false}
   - [0x56ad0, cpp, system/ungzip]
   - [0x59620, cpp, system/cdvd]
-  - [0x59cb8, pad, pad_59CB8]
+  - {start: 0x59cb8, type: pad, linker_entry: false}
   - [0x59cc0, cpp, system/thread]
-  - [0x5a77c, pad, pad_5A77C]
+  - {start: 0x5a77c, type: pad, linker_entry: false}
   - [0x5a780, cpp, system/main]
-  - [0x5a838, pad, pad_5A838]
+  - {start: 0x5a838, type: pad, linker_entry: false}
   - [0x5a840, cpp, system/oakdebug]
-  - [0x5a858, pad, pad_5A858]
+  - {start: 0x5a858, type: pad, linker_entry: false}
   - [0x5a860, cpp, system/sprite]
   - [0x5c900, cpp, system/font]
   - [0x5faa0, cpp, system/fade]
-  - [0x6060c, pad, pad_6060C]
+  - {start: 0x6060c, type: pad, linker_entry: false}
   - [0x60610, cpp, source/camera]
   - [0x63440, cpp, source/filelib]
   - [0x65630, cpp, source/mcard]
@@ -289,12 +289,12 @@ segments:
   - [0x715e0, cpp, source/sdmng]
   - [0x794b0, cpp, source/sndlib]
   - [0x80e40, cpp, source/sndSYS]
-  - [0x8414c, pad, pad_8414C]
+  - {start: 0x8414c, type: pad, linker_entry: false}
   - [0x84150, cpp, source/strdemo]
   - [0x97d70, cpp, source/stream]
-  - [0x9abf4, pad, pad_9ABF4]
+  - {start: 0x9abf4, type: pad, linker_entry: false}
   - [0x9ac00, cpp, source/loaddisp]
-  - [0x9c454, pad, pad_9C454]
+  - {start: 0x9c454, type: pad, linker_entry: false}
   - [0x9c460, cpp, source/world_man]
   - [0xa4580, cpp, source/message]
   - [0xa6c70, cpp, source/evmng]
@@ -351,7 +351,6 @@ segments:
   - [0x1fb190, .data, system/libccs2]
   - [0x1fb290, .data, system/libhit]
   - [0x1fb2b0, .data, system/ungzip]
-  - [0x1fb422, pad, pad_1FB422]
   - [0x1fb430, .data, system/sprite]
   - [0x1fb4f0, .data, system/font]
   - [0x1fb6f0, .data, source/camera]
