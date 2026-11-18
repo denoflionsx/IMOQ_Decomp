@@ -36,9 +36,8 @@ for byte, covering startup, the four linked CodeWarrior bridge functions and
 Run `python tools/compare_debug.py --detail --list` for the
 remaining differences in `.debug` and `.line`.
 
-The five linked relocation tables contain all 125,833 retail sites and relocation
-types. All four overlays reproduce their complete order. In main, 23 of 35,752
-entries appear in a different position, all in the SDK's CD/DVD code.
+The five linked relocation tables reproduce all 125,833 retail entries in their
+original order, including each site's address and relocation type.
 All 125,789 sites with defined retail targets reference the same section and
 symbol base address. A 64 KiB layout shift passes every site, including the ten VU
 relocations. Moving SDK data independently also resolves all eight tested addresses

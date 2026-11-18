@@ -5,7 +5,7 @@
 
 extern int _sceCd_scmdrdata[];
 extern sceSifClientData _sceCd_cd_scmd;
-extern int _sceCd_scmd_semid;
+extern volatile int _sceCd_scmd_semid;
 extern int _sceCd_scmd_prechk(int command);
 
 int sceCdGetError(void)

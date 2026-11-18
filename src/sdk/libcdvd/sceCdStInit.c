@@ -17,7 +17,7 @@ extern int SCE_CD_debug;
 extern unsigned char _sceCd_ncmdsdata[0x1000];
 extern int _sceCd_ncmdrdata[];
 extern sceSifClientData _sceCd_cd_ncmd;
-extern int _sceCd_ncmd_semid;
+extern volatile int _sceCd_ncmd_semid;
 
 int _sceCd_ncmd_prechk(int command);
 void scePrintf(const char* format, ...);

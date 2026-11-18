@@ -2059,9 +2059,19 @@ outside the inserted padding was accounted for. Relinking the same objects check
 The order of relocations also records where MWCC encountered initialized data.
 For example, `bossFunc` follows `ccSetFileListBoss`, and `StreamDemoFuncTbl`
 precedes `ccInitStreamDemoThread`. These positions let the compiler emit the
-table references on the correct side of the neighboring functions. All four
-overlays have their full retail sequence. Main's remaining 23 positions are in
-the SDK CD/DVD objects.
+table references on the correct side of the neighboring functions. The CD/DVD
+library shares three semaphore IDs between command handlers, an interrupt
+callback and a worker thread. Declaring the IDs volatile makes EE GCC emit the
+address fixups for each semaphore load in SDK order. The assembler schedules
+the loads into the same branch delay slots. The compiled sections and relocation
+sequences agree with the corresponding objects in the Sony SDK archive. All
+35,752 main relocations and all four overlay sequences now match retail order.
+
+The file directories hold a 32-byte inline filename and three integers per entry.
+Voice directories hold pairs of offsets and sizes. Declaring those tables
+pointer-free in Splat, and declaring the fountain equipment lists as signed
+shorts, removes 279 inferred pointers from the disassembly. The ten pointers in
+the fountain list directory still resolve to their respective lists.
 
 MWLD 2.4 is not established as the original linker version. `_gp`, overlay headers,
 initializer table starts, the empty exception table and the overlay address table are

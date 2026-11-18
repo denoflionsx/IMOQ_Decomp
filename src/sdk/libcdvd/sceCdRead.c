@@ -21,7 +21,7 @@ extern int _sceCd_ee_read_mode;
 extern int SCE_CD_debug;
 extern volatile int sceCdCbfunc_num;
 extern volatile int _sceCd_c_cb_sem;
-extern int _sceCd_ncmd_semid;
+extern volatile int _sceCd_ncmd_semid;
 extern sceSifClientData _sceCd_cd_ncmd;
 
 int sceCdNcmdDiskReady(void);
