@@ -19,13 +19,13 @@
 
 unsigned char DESKTOP_FLG;
 
-static ccFileList desktopFileList[2] = { { 3, "xddesk01.CCS" }, { -1, 0 } };
-
 void ccThDesktopDelete(void* data)
 {
     delete (Desktop_control*)data;
     DESKTOP_FLG = 0;
 }
+
+static ccFileList desktopFileList[2] = { { 3, "xddesk01.CCS" }, { -1, 0 } };
 
 void ccAddRequestFileListDesktop()
 {

@@ -21,11 +21,11 @@ public:
 
     EVENTAREA04();
     ~EVENTAREA04();
+    void Draw();
     void DrawBG();
     void DrawObj();
     void DrawObj2();
     void DrawFloor();
-    void Draw();
 }; /* size 0x260 */
 typedef char check_size_EVENTAREA04[sizeof(EVENTAREA04) == 0x260 ? 1 : -1];
 

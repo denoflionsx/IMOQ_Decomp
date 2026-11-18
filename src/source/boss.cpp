@@ -62,16 +62,16 @@ static void DroppedParty(int* out)
     out[2] = ccSpcManager.registryNum;
 }
 
-static void (*bossFunc[16])(ccTscb*) = {
-    ccThBoss01, ccThBoss02, ccThBoss03, ccThBoss04, ccThBoss05, ccThBoss06, ccThBoss07, ccThBoss08,
-    0,          0,          0,          0,          ccThKyvia01, ccThKyvia02, ccThKyvia03, ccThKyvia04,
-};
-
 void ccSetFileListBoss(int bn)
 {
     ccAddFileListOne(&bossFileList[bn]);
     ccAddFileListOne(&bossEffect);
 }
+
+static void (*bossFunc[16])(ccTscb*) = {
+    ccThBoss01, ccThBoss02, ccThBoss03, ccThBoss04, ccThBoss05, ccThBoss06, ccThBoss07, ccThBoss08,
+    0,          0,          0,          0,          ccThKyvia01, ccThKyvia02, ccThKyvia03, ccThKyvia04,
+};
 
 ccTscb* ccBossEntryStart(int bn)
 {

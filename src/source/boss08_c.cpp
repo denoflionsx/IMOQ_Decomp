@@ -39,12 +39,12 @@ public:
     /* 0x293B0 */ unsigned short m_rotSpeed[4];
 
     ccBoss08KillerEye();
-    ~ccBoss08KillerEye();
-    void Main();
     void Affect();
     void Think();
-    void ChangeNextPattern();
     int ExecPatternIndex(int* _patTbl, int _index);
+    void ChangeNextPattern();
+    void Main();
+    ~ccBoss08KillerEye();
     void Generate();
     void Attack();
     void OnThinkNeutral();
@@ -73,12 +73,12 @@ public:
     /* 0x29398 */ float m_colorBlend;
 
     ccBoss08Eye();
-    ~ccBoss08Eye();
-    void Main();
-    void Move();
-    void PreDrawAnm();
     void Think();
+    void PreDrawAnm();
+    void Move();
     void Order(int cmd);
+    void Main();
+    ~ccBoss08Eye();
     void OnThinkNeutral();
     void OnThinkTeraLaser();
     void OnThinkLaser();
@@ -114,16 +114,16 @@ public:
     static ccBoss08_c* cmn_thisPtr;
 
     ccBoss08_c();
-    ~ccBoss08_c();
     void Affect();
-    void OnExit();
-    void Main();
-    void PreDrawAnm();
     void Think();
+    void Slave();
+    void ChangeAction(short n, short forbid, int af);
+    void PreDrawAnm();
+    void OnExit();
     int IsValidArea(float* _posP);
     int ExecPatternIndex(int* _patTbl, int _index);
-    void ChangeAction(short n, short forbid, int af);
-    void Slave();
+    void Main();
+    ~ccBoss08_c();
     static int TeraLaserDamageCB(float* p);
     void SetPatternMode(int m);
     void OnMagicCamera(float* vp, float* d, float* offset, int id);

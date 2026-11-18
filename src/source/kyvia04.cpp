@@ -148,11 +148,11 @@ public:
     static ccBossKyvia04* KYVIATHIS;
 
     ccBossKyvia04(int kLv);
-    ~ccBossKyvia04();
+    void Move();
     void Action();
     void DeadKyviaVoice();
     void DeadKyviaCam();
-    void Move();
+    void Think();
     void DeadCheck();
     void InitWallGpStart();
     void KyviaSwitchActionPattern();
@@ -167,8 +167,8 @@ public:
     void BIGMegidFlame();
     void DeadKyviaRipus();
     void SwitchGateOFF(int n);
+    void Slave();
     void Main();
-    void Think();
     void SwitchActionPattern();
     void SwitchDeadCheck();
     void CheckDiscMove();
@@ -178,7 +178,7 @@ public:
     void HandAtk();
     void LightAtk();
     void MegidFlame();
-    void Slave();
+    ~ccBossKyvia04();
     void ThunderboltAtk();
     void ThunderDmg();
     unsigned char ThunderSound();

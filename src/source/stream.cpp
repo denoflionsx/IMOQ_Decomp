@@ -576,11 +576,7 @@ void ccStreamLoadPlay::searchPreLoad()
 
 static inline unsigned int MinU(unsigned int a, unsigned int b)
 {
-    if (a < b) {
-        return a;
-    }
-
-    return b;
+    return a < b ? a : b;
 }
 
 static void ccLoadStreamOnMemReadTh(ccTscb* tsm)
@@ -588,10 +584,10 @@ static void ccLoadStreamOnMemReadTh(ccTscb* tsm)
     ccStreamLoadOnmTbl* onm;
     STREAMDATA* sdata;
     int* param;
+    ccRingBufferTh* rp;
     unsigned int sect;
     unsigned int lsn;
     unsigned int rest;
-    ccRingBufferTh* rp;
     unsigned int blocksize;
     char* radrs;
     unsigned int rsize;
@@ -599,16 +595,11 @@ static void ccLoadStreamOnMemReadTh(ccTscb* tsm)
     onm = (ccStreamLoadOnmTbl*)tsm->GetParamValue(0);
     sdata = onm->sd;
     param = onm->param;
-    if (sdata->gzip) {
-        rp = onm->rb0;
-    }
-    else {
-        rp = onm->rb1;
-    }
+    rp = sdata->gzip ? onm->rb0 : onm->rb1;
 
     tsm->mask |= 4;
     tsm->name = "StreamRead";
-    blocksize = rp->blockSize;
+    blocksize = rp->GetBlockSize();
     if (!saveData->parodyFlag) {
         if (!saveData->voice) {
             lsn = ccCd->fpStream[strPtr->sd->type].lsn + (*param + 0x7FF) / 0x800;

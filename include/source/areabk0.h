@@ -41,6 +41,7 @@ public:
 
     EVENTAREAB8();
     ~EVENTAREAB8();
+    void Draw();
     void DrawBG();
     void DrawObj();
     void DrawObj2();
@@ -49,7 +50,6 @@ public:
     int IsMove();
     void HitDisable(int num);
     void HitEnable(int num);
-    void Draw();
     void DrawRock();
 }; /* size 0xcc0 */
 typedef char check_size_EVENTAREAB8[sizeof(EVENTAREAB8) == 0xcc0 ? 1 : -1];

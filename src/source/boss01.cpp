@@ -72,15 +72,15 @@ public:
     /* 0x29670 */ RANDDRIVEINFO m_rdInfo;
 
     ccBoss01();
-    ~ccBoss01();
-    void Main();
-    void Affect();
+    void PreDrawAnm();
     void Action();
     void Think();
-    void PreDrawAnm();
-    void DrawCross();
-    int ExecPatternIndex(int* _patTbl, int _index);
+    void Affect();
     int IsValidArea(float* p);
+    int ExecPatternIndex(int* _patTbl, int _index);
+    void DrawCross();
+    void Main();
+    ~ccBoss01();
     void OnThinkNeutral();
     void OnThinkDamage();
     void OnThinkEpitaphNeutral();

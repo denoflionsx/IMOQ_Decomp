@@ -55,14 +55,14 @@ public:
     /* 0x293C4 */ ccBossBlurFunc m_orgBlurParamFunc;
 
     ccBoss06();
-    ~ccBoss06();
-    void SetPatternMode(int m);
-    int ExecPatternIndex(int* _patTbl, int _index);
-    void Main();
     void Action();
+    void SetPatternMode(int m);
     void Think();
     void Affect();
     void ChangeAction(short act, short anm, int flag);
+    int ExecPatternIndex(int* _patTbl, int _index);
+    void Main();
+    ~ccBoss06();
     void OnThinkNeutral();
     void OnThinkDamage();
     void OnThinkChase();

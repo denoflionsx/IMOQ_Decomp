@@ -833,6 +833,83 @@ static inline void MarkBbsFlag(int th, int msg, int value)
     *flag = value;
 }
 
+#include "source/namemsg.h"
+
+static char* markerEvTbl[33] = {
+    "DMY_gate",
+    "DMY_marker_ev01",
+    "DMY_marker_ev02",
+    "DMY_marker_ev03",
+    "DMY_marker_ev04",
+    "DMY_marker_ev05",
+    "DMY_marker_ev06",
+    "DMY_marker_ev07",
+    "DMY_marker_ev08",
+    "DMY_marker_ev09",
+    "DMY_marker_ev10",
+    "DMY_marker_ev11",
+    "DMY_marker_ev12",
+    "DMY_marker_ev13",
+    "DMY_marker_ev14",
+    "DMY_marker_ev15",
+    "DMY_marker_ev16",
+    "DMY_marker_ev17",
+    "DMY_marker_ev18",
+    "DMY_marker_ev19",
+    "DMY_marker_ev20",
+    "DMY_marker_ev21",
+    "DMY_marker_ev22",
+    "DMY_marker_ev23",
+    "DMY_marker_ev24",
+    "DMY_marker_ev25",
+    "DMY_marker_ev26",
+    "DMY_marker_ev27",
+    "DMY_marker_ev28",
+    "DMY_marker_ev29",
+    "DMY_marker_ev30",
+    "DMY_marker71",
+    "DMY_marker30",
+};
+
+ccEvTbl* eventTbl[10] = {
+    eventTblM1,
+    eventTblS1,
+    eventTblM2,
+    eventTblS2,
+    eventTblM3,
+    eventTblS3,
+    eventTblM4,
+    eventTblS4,
+    eventTblM,
+    eventTblM + 50,
+};
+
+ccEvMsgData** evMsgTbl[10] = {
+    evMsgTblM1,
+    evMsgTblS1,
+    evMsgTblM2,
+    evMsgTblS2,
+    evMsgTblM3,
+    evMsgTblS3,
+    evMsgTblM4,
+    evMsgTblS4,
+    0,
+    0,
+};
+
+ccEvMsgData** evMsgTblp[10] = {
+    evMsgTblM1p,
+    evMsgTblS1,
+    evMsgTblM2p,
+    evMsgTblS2,
+    evMsgTblM3p,
+    evMsgTblS3,
+    evMsgTblM4p,
+    evMsgTblS4,
+    0,
+    0,
+};
+
 ccEvent::ccEvent()
 {
     Init();
@@ -928,83 +1005,6 @@ void ccEvent::ClearCurrentOpen()
     currentOpen.openStatus.comp = -1;
     currentOpen.openStatusRangeFlag = 0;
 }
-
-#include "source/namemsg.h"
-
-static char* markerEvTbl[33] = {
-    "DMY_gate",
-    "DMY_marker_ev01",
-    "DMY_marker_ev02",
-    "DMY_marker_ev03",
-    "DMY_marker_ev04",
-    "DMY_marker_ev05",
-    "DMY_marker_ev06",
-    "DMY_marker_ev07",
-    "DMY_marker_ev08",
-    "DMY_marker_ev09",
-    "DMY_marker_ev10",
-    "DMY_marker_ev11",
-    "DMY_marker_ev12",
-    "DMY_marker_ev13",
-    "DMY_marker_ev14",
-    "DMY_marker_ev15",
-    "DMY_marker_ev16",
-    "DMY_marker_ev17",
-    "DMY_marker_ev18",
-    "DMY_marker_ev19",
-    "DMY_marker_ev20",
-    "DMY_marker_ev21",
-    "DMY_marker_ev22",
-    "DMY_marker_ev23",
-    "DMY_marker_ev24",
-    "DMY_marker_ev25",
-    "DMY_marker_ev26",
-    "DMY_marker_ev27",
-    "DMY_marker_ev28",
-    "DMY_marker_ev29",
-    "DMY_marker_ev30",
-    "DMY_marker71",
-    "DMY_marker30",
-};
-
-ccEvTbl* eventTbl[10] = {
-    eventTblM1,
-    eventTblS1,
-    eventTblM2,
-    eventTblS2,
-    eventTblM3,
-    eventTblS3,
-    eventTblM4,
-    eventTblS4,
-    eventTblM,
-    eventTblM + 50,
-};
-
-ccEvMsgData** evMsgTbl[10] = {
-    evMsgTblM1,
-    evMsgTblS1,
-    evMsgTblM2,
-    evMsgTblS2,
-    evMsgTblM3,
-    evMsgTblS3,
-    evMsgTblM4,
-    evMsgTblS4,
-    0,
-    0,
-};
-
-ccEvMsgData** evMsgTblp[10] = {
-    evMsgTblM1p,
-    evMsgTblS1,
-    evMsgTblM2p,
-    evMsgTblS2,
-    evMsgTblM3p,
-    evMsgTblS3,
-    evMsgTblM4p,
-    evMsgTblS4,
-    0,
-    0,
-};
 
 signed short* ccEvent::SetCurrentOpen(signed short* tbl)
 {

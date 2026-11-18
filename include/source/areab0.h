@@ -17,12 +17,12 @@ public:
 
     EVENTAREAB0();
     ~EVENTAREAB0();
+    void Draw();
     void DrawBG();
     void DrawObj();
     void DrawObj2();
     void DrawFloor();
     void SwitchLayer();
-    void Draw();
     void NextStage();
 }; /* size 0x2b8 */
 typedef char check_size_EVENTAREAB0[sizeof(EVENTAREAB0) == 0x2b8 ? 1 : -1];

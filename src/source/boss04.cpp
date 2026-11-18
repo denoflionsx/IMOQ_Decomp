@@ -129,10 +129,10 @@ public:
     /* 0x29570 */ int m_patMode;
 
     ccBoss04();
-    ~ccBoss04();
-    void Affect();
     void Think();
     int ExecPatternIndex(int* patTbl, int index);
+    void Affect();
+    ~ccBoss04();
     void OnThinkNeutral();
     void OnThinkDmg();
     void OnThinkWave();

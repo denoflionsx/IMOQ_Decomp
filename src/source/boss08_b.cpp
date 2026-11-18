@@ -34,8 +34,6 @@ public:
     /* 0x29350 */ int m_quakeTime;
 
     ccBoss08Root();
-    ~ccBoss08Root();
-    void Order(int order);
     void Think();
 
     float GetTransparency() const
@@ -50,6 +48,9 @@ public:
         anmStatus = anm->AnimateForward();
         anm->SetMatrix_PosRotZYXScale(pos, dirc, s);
     }
+
+    void Order(int order);
+    ~ccBoss08Root();
 }; /* size 0x29360 */
 typedef char check_size_ccBoss08Root[sizeof(ccBoss08Root) == 0x29360 ? 1 : -1];
 
@@ -108,17 +109,17 @@ public:
     /* 0xFA5C0 */ RDINFO_T m_rdInfo;
 
     ccBoss08_b();
-    ~ccBoss08_b();
-    void Main();
-    void Slave();
     void Affect();
     void Think();
-    void ChangeNextPattern();
-    void SetPatternMode(int m);
-    int ExecPatternIndex(int* _patTbl, int _index);
-    void ChangeAction(short n, short forbid, int af);
     void PreDrawAnm();
     int IsValidArea(float* _posP);
+    void ChangeAction(short n, short forbid, int af);
+    void Slave();
+    void SetPatternMode(int m);
+    int ExecPatternIndex(int* _patTbl, int _index);
+    void ChangeNextPattern();
+    void Main();
+    ~ccBoss08_b();
     void OnMagicCamera(float* vp, float* d, float* offset, int id);
     void OnThinkNeutral();
     void OnThinkDmg();
@@ -156,6 +157,21 @@ static int boss08BNormalActTbl[21] = { 2, 60, 4, 1, 2, 90, 17, 2, 120, 16, 3, 18
 
 static int boss08BSuperActTbl[18] = { 2, 60, 4, 1, 2, 90, 17, 3, 18, 2, 150, 4, 1, 3, 15, 2, 150, -1 };
 
+// Slow scale and rotation wobble, fixed color
+static void boss08BBlurParamCB(float* s, float* r, unsigned int* abgr)
+{
+    static float blurRad = 0.0f;
+
+    blurRad += 0.10471976f;
+    if (blurRad > 3.1415927f) {
+        blurRad -= 6.2831855f;
+    }
+
+    *s = 1.0f + 0.01f * sinf(blurRad);
+    *r = 3.1415927f * (sinf(blurRad) / 1800.0f);
+    *abgr = 0x48808080;
+}
+
 static char* boss08bAnmTbl[24] = {
     "ANM_ex8nut2", 0, "ANM_ex8bdmg0", "ANM_ex8act3", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
@@ -172,21 +188,6 @@ static const char* boss08NeutralBarriar;
 static const char* boss08WaveBarriar;
 
 static const char* boss08DmgBarriar = "ANM_ex8bdmg0";
-
-// Slow scale and rotation wobble, fixed color
-static void boss08BBlurParamCB(float* s, float* r, unsigned int* abgr)
-{
-    static float blurRad = 0.0f;
-
-    blurRad += 0.10471976f;
-    if (blurRad > 3.1415927f) {
-        blurRad -= 6.2831855f;
-    }
-
-    *s = 1.0f + 0.01f * sinf(blurRad);
-    *r = 3.1415927f * (sinf(blurRad) / 1800.0f);
-    *abgr = 0x48808080;
-}
 
 static void ccThBoss08bDelete(void* bs)
 {

@@ -171,12 +171,12 @@ public:
     static ccStream* cmn_ccsc;
 
     ccBoss03Leaf();
-    ~ccBoss03Leaf();
-    void Move();
-    void Main();
     void PreDrawAnm();
-    void Affect();
-    void Think();
+    void Main();
+    void OnExit();
+    void ChangeAction(short act, short forbid, int af);
+    void Move();
+    ~ccBoss03Leaf();
     void DeadEffect();
     void OnThinkDie();
     void Init();
@@ -184,12 +184,12 @@ public:
     void OnThinkFire();
     void OnThinkCountDown();
     void OnThinkDestroy();
-    void OnExit();
+    void Think();
     void PrepareExplode();
     void StartCountDown();
     void SetDropPos();
     void Order(int n);
-    void ChangeAction(short act, short forbid, int af);
+    void Affect();
     int CheckBlink();
     void SetBlinkTime(unsigned int t);
     // Fades from t to zero over the animation
@@ -243,21 +243,21 @@ public:
     /* 0x52A50 */ sceVu0FVECTOR m_vecPrevDirc;
 
     ccBoss03();
-    ~ccBoss03();
+    void ChangeAction(short n, short forbid, int af);
     void CalcCamera();
     void SetupLaserShock();
-    void Main();
-    void Affect();
-    int CheckEpitaph();
     void Action();
     void Think();
     void Slave();
+    void PreDrawAnm();
+    int CheckEpitaph();
     int ExecPatternIndex(int* tbl, int _index);
-    void ChangeAction(short n, short forbid, int af);
+    void Affect();
+    void Main();
     void SetupLeafObjPtr();
     int _GetLeafIndex(ccSubstSearchTbl* tbl);
     void OnFireEnd();
-    void PreDrawAnm();
+    ~ccBoss03();
     void OnExitLeaf();
     void OnThinkNeutral();
     void OnThinkEpitaph();

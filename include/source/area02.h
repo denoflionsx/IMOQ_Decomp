@@ -18,11 +18,11 @@ public:
     ~EVENTAREA02();
     void ChangeBlock(int block);
     void DrawLensFlare();
+    void Draw();
     void DrawBG();
     void DrawObj();
     void DrawObj2();
     void DrawFloor();
-    void Draw();
 }; /* size 0x1e8 */
 typedef char check_size_EVENTAREA02[sizeof(EVENTAREA02) == 0x1e8 ? 1 : -1];
 

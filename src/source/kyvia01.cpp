@@ -94,12 +94,12 @@ public:
     static kyviaCore* CORE_THIS;
 
     ccBossKyvia01(int kLv);
-    ~ccBossKyvia01();
     void Action();
+    void Think();
     void DeadKyviaVoice();
     void DeadKyviaCam();
+    void Slave();
     void Main();
-    void Think();
     void SwitchActionPattern();
     void SwitchDeadCheck();
     void CheckDiscMove();
@@ -109,7 +109,7 @@ public:
     void HandAtk();
     void LightAtk();
     void MegidFlame();
-    void Slave();
+    ~ccBossKyvia01();
     int EntrySlave(int sn, int on);
 }; /* size 0x296a0 */
 #ifdef __MWERKS__

@@ -62,15 +62,15 @@ public:
     /* 0x293A0 */ unsigned int m_blendColor;
 
     ccBoss07();
-    ~ccBoss07();
     int ExecPatternIndex(int* _patTbl, int _index);
+    void Think();
     void SetPatternMode(int m);
     void OnMagicCamera(float* vp, float* d, float* offset, int id);
     void SetDefMode(int d);
+    void PreDrawAnm();
     void Main();
     void Affect();
-    void PreDrawAnm();
-    void Think();
+    ~ccBoss07();
     void OnThinkNeutral();
     void OnThinkDrain();
     void OnThinkDead();

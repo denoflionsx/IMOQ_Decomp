@@ -78,8 +78,6 @@ static ccMenuElement dtMenuElementData[13] = {
     { "Movie Text", 0, defNothingMenu },
     { 0, 0, defNothingMenu },
 };
-static ccFileList flContMenu = { 5, "XCONTROL.CCS" };
-
 void ccThDtMenuDelete(void* p)
 {
     delete (ccDtMenu*)p;
@@ -92,6 +90,8 @@ void ccThDtMenuDeleteInstant(void* p)
         ((ccDtMenu*)p)->StillOff();
     }
 }
+
+static ccFileList flContMenu = { 5, "XCONTROL.CCS" };
 
 ccDtMenu::ccDtMenu()
 {

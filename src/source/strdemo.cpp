@@ -2966,19 +2966,6 @@ static void Func_str0610(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-void ccInitStreamDemoThread()
-{
-    eventExTscb = 0;
-}
-
-void ccEndStreamDemoThread()
-{
-    if (eventExTscb) {
-        eventExTscb->param[1] = 1;
-        eventExTscb = 0;
-    }
-}
-
 static const demoFuncTbl StreamDemoFuncTbl[23] = {
     { "str7100", Func_str7100 },
     { "str8000", Func_str8000 },
@@ -3004,6 +2991,19 @@ static const demoFuncTbl StreamDemoFuncTbl[23] = {
     { "str9102", Func_str8000 },
     { "", 0 },
 };
+
+void ccInitStreamDemoThread()
+{
+    eventExTscb = 0;
+}
+
+void ccEndStreamDemoThread()
+{
+    if (eventExTscb) {
+        eventExTscb->param[1] = 1;
+        eventExTscb = 0;
+    }
+}
 
 void ccSetStreamDemoThread(ccStream* ccs)
 {

@@ -102,12 +102,12 @@ public:
     static kyviaCore* CORE_THIS;
 
     ccBossKyvia02(int kLv);
-    ~ccBossKyvia02();
     void Action();
+    void Think();
     void DeadKyviaVoice();
     void DeadKyviaCam();
+    void Slave();
     void Main();
-    void Think();
     void SwitchActionPattern();
     void SwitchDeadCheck();
     void CheckDiscMove();
@@ -117,7 +117,7 @@ public:
     void HandAtk();
     void LightAtk();
     void MegidFlame();
-    void Slave();
+    ~ccBossKyvia02();
     void ThunderboltAtk();
     void ThunderDmg();
     unsigned char ThunderSound();

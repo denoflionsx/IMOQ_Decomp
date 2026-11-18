@@ -60,18 +60,18 @@ public:
     /* 0x29408 */ int m_patMode;
 
     ccBoss05();
-    ~ccBoss05();
+    void Think();
     void CalcRealEx(int flag);
     void TransPosB2W(float* o, float* i);
-    void PreDrawAnm();
-    int ExecPatternIndex(int* patTbl, int index);
+    void ChangeAction(short act, short forbid, int af);
+    void Slave();
     void SetPatternMode(int m);
     int IsValidArea(float* _posP);
-    void Affect();
+    int ExecPatternIndex(int* patTbl, int index);
+    void PreDrawAnm();
     void Main();
     void Move();
-    void ChangeAction(short act, short forbid, int af);
-    void Think();
+    void Affect();
     void OnThinkNeutral();
     void OnThinkDrain();
     void OnThinkDead();
@@ -89,7 +89,7 @@ public:
     void OnThinkChase();
     void OnThinkEpitaph();
     void OnThinkEpitaphWave();
-    void Slave();
+    ~ccBoss05();
     int EntrySlave(int sn, int on);
     void SendMessage(ccBoss05Brother* br, int msg);
 }; /* size 0x29410 */
@@ -122,20 +122,20 @@ public:
     /* 0x294D4 */ int m_bTransInvOffset;
 
     ccBoss05Brother();
-    ~ccBoss05Brother();
-    void Init(ccBoss05* _master, float* offset, int id);
     void Move();
-    void Main();
+    void Init(ccBoss05* _master, float* offset, int id);
+    void Affect();
     void Think();
+    void OnExit();
     void OnThinkNeutral();
     void OnThinkEpitaph();
     void OnThinkEpitaphWave();
     void OnThinkTornade();
     void OnThinkWave();
     void OnThinkDead();
+    void Main();
     void Order(int on);
-    void Affect();
-    void OnExit();
+    ~ccBoss05Brother();
 
     int GetSendMsgFlag(int m)
     {

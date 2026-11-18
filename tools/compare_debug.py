@@ -30,6 +30,52 @@ def debug_sections(path):
     return sections
 
 
+def relocation_tables(path):
+    tables = {}
+    with path.open('rb') as file:
+        elf = ELFFile(file)
+        sections = list(elf.iter_sections())
+        symbols = {}
+        for section in sections:
+            if section['sh_type'] != 'SHT_REL':
+                continue
+            name = sections[section['sh_info']].name
+            if name in tables:
+                raise ValueError(f'{path}: duplicate relocation table for {name}')
+            table_index = section['sh_link']
+            if table_index not in symbols:
+                targets = []
+                for symbol in sections[table_index].iter_symbols():
+                    index = symbol['st_shndx']
+                    owner = sections[index].name if isinstance(index, int) else index
+                    targets.append(None if index == 'SHN_UNDEF' else (owner, symbol['st_value']))
+                symbols[table_index] = targets
+            targets = symbols[table_index]
+            tables[name] = [(rel['r_offset'], rel['r_info_type'], targets[rel['r_info_sym']]) for rel in section.iter_relocations()]
+    return tables
+
+
+def compare_relocations(reference_path, build_path):
+    reference, build = (relocation_tables(path) for path in (reference_path, build_path))
+    complete = reference.keys() == build.keys()
+    for name in sorted(reference.keys() | build.keys()):
+        retail = reference.get(name, [])
+        rebuilt = build.get(name, [])
+        sites = [row[:2] for row in retail]
+        built_sites = [row[:2] for row in rebuilt]
+        shared = sum((Counter(sites) & Counter(built_sites)).values())
+        ordered = sum(a == b for a, b in zip(sites, built_sites))
+        # Retail leaves some VU symbols undefined. Their binding can only be checked in the rebuilt link.
+        defined = Counter(row for row in retail if row[2] is not None)
+        matched_targets = sum((defined & Counter(rebuilt)).values())
+        target_count = sum(defined.values())
+        print(f'Relocations ({name}): {shared}/{len(retail)} sites and kinds, {ordered} in retail position, '
+              f'{matched_targets}/{target_count} defined target bases, {len(rebuilt)} in build')
+        if sites != built_sites or matched_targets != target_count:
+            complete = False
+    return complete
+
+
 UNIT_HEADER = re.compile(r'^/\*\n    Compile unit: ([^\n]+)\n    Producer: ([^\n]+)\n    Language: ([^\n]+)\n'
                          r'(?:    Code range: (0x[0-9A-Fa-f]+) -> (0x[0-9A-Fa-f]+)\n)?\*/$', re.M)
 
@@ -194,7 +240,7 @@ def main():
     parser.add_argument('reference', type=Path, nargs='?', default=Path('iso/SLUS_202.67'))
     parser.add_argument('build', type=Path, nargs='?', default=Path('build/SLUS_202.67.elf'))
     parser.add_argument('--list', action='store_true', help='list differing compilation units with their code ranges')
-    parser.add_argument('--detail', action='store_true', help='compare link order, line tables, type graphs and function attributes')
+    parser.add_argument('--detail', action='store_true', help='compare relocations, link order, line tables, type graphs and function attributes')
     parser.add_argument('--type-dir', action='append', default=[], metavar='DIRECTORY',
                         help='select a filename directory component for type checks (repeatable; requires --detail)')
     args = parser.parse_args()
@@ -231,8 +277,9 @@ def main():
                     location = f' {start}..{end}' if start else ''
                     print(f'  {status}  {filename}{location}')
     if args.detail:
+        relocations_complete = compare_relocations(args.reference, args.build)
         details_complete = compare_details(reference, build, args.type_dir, args.list, rendered_changes)
-        complete = complete and details_complete
+        complete = complete and relocations_complete and details_complete
     return 0 if complete else 1
 
 

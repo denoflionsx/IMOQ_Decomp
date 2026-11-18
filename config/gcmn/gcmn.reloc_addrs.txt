@@ -200,3 +200,5 @@ rom:0x2F7B60 reloc:MIPS_NONE symbol:none
 // Numbers that read as _stack_size in enesub's data.
 rom:0x1D5120 reloc:MIPS_NONE symbol:none
 rom:0x1D5130 reloc:MIPS_NONE symbol:none
+// Numeric EOP flag in the low word of latticeGIFtag3.
+rom:0x251190 reloc:MIPS_NONE symbol:none

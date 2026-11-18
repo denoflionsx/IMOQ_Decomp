@@ -81,14 +81,14 @@ public:
     /* 0x293C8 */ int m_explodeFlag;
 
     ccBoss08Seed();
-    ~ccBoss08Seed();
+    void OnExit();
     void Affect();
-    void Main();
-    void PreDrawAnm();
     void Think();
     void Order(int on);
+    void PreDrawAnm();
+    void Main();
     void OnThinkFly();
-    void OnExit();
+    ~ccBoss08Seed();
     void OnThinkCountDown();
     void OnThinkFire();
     void OnThinkDead();
@@ -129,19 +129,19 @@ public:
     /* 0x1732B4 */ int m_entrySeedNum;
 
     ccBoss08();
-    ~ccBoss08();
-    void Main();
-    void Slave();
     void Affect();
     void Think();
     void PreDrawAnm();
-    void SendMessage(ccBoss08Seed* seed, int msg);
+    void Slave();
     int ExecPatternIndex(int* _patTbl, int _index);
+    void ChangeNextPattern();
+    void SendMessage(ccBoss08Seed* seed, int msg);
+    void Main();
     void SetPatternMode(int m);
     void SetEntrySeedNum(int n);
     void OnMagicCamera(float* vp, float* d, float* offset, int id);
     void OnThinkNeutral();
-    void ChangeNextPattern();
+    ~ccBoss08();
     void OnThinkDmg();
     static void WaveFuncCB(ccAnm* anm, float* pos);
     void OnThinkWave();

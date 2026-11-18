@@ -104,12 +104,12 @@ public:
     static ccBossKyvia03* KYVIATHIS;
 
     ccBossKyvia03(int kLv);
-    ~ccBossKyvia03();
     void Action();
+    void Think();
     void DeadKyviaVoice();
     void DeadKyviaCam();
+    void Slave();
     void Main();
-    void Think();
     void SwitchActionPattern();
     void SwitchDeadCheck();
     void CheckDiscMove();
@@ -119,7 +119,7 @@ public:
     void HandAtk();
     void LightAtk();
     void MegidFlame();
-    void Slave();
+    ~ccBossKyvia03();
     void ThunderboltAtk();
     void ThunderDmg();
     unsigned char ThunderSound();

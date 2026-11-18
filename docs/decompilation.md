@@ -1543,7 +1543,7 @@ covers applying the menu change. An ordinary helper recovers the thread's
 `ccThSaveSys` has no restore-SP attribute in retail. Compiling the existing
 dropped double helper after the thread preserves that omission and the helper
 register state required by later code. The seven remaining differences are
-separate from the 43 functions with different rendered locals. All 7,917 file-scope
+separate from the 42 functions with different rendered locals. All 7,917 file-scope
 variables have their retail names, linkage, types and storage locations, including
 stripped locations. Their order agrees in 213 of 215 files. The exceptions are
 `fellow.cpp` and MSL's `iostream.cpp`.
@@ -1562,6 +1562,11 @@ decoder likewise reads a count header and a three-float value. The material
 controller reads a packed flag word, stores all 32 bits and uses the same word
 to select the U and V animation controllers. The float and color decoders still
 differ in the debug locations of their values.
+
+The on-memory stream reader selects its ring buffer with the gzip flag, gets
+the block size from that buffer and clips each read to the remaining length.
+Writing both selections as conditional expressions preserves the full local
+record, including the ring-buffer pointer's position and register.
 
 All 4,612 compilation units and 4,397 line tables appear in retail order. Each
 line table starts at its retail PC. Startup, four CodeWarrior bridge functions
@@ -1665,6 +1670,12 @@ reproduces it. The helper boundary is provisional because only one fill survives
 Eleven of the twelve remaining membership discrepancies include unreferenced retail array
 types. In `world.cpp`, the missing `FRACTAL2` type belongs to `WORLD::MakeHill`'s
 missing `fractal` local.
+
+Comparing named aggregate and enum definitions independently of emission order
+gives 26,183 matching occurrences across the 213 files. The comparison follows
+recursive type references and retains member order, names, access, offsets,
+bit fields and qualifiers. Retail has 26,184 occurrences. Its additional
+definition is `FRACTAL2` in `world.cpp`.
 
 ## Retail evidence
 
@@ -2044,6 +2055,13 @@ headers and 17 address fields that have no retail relocation. Every changed byte
 outside the inserted padding was accounted for. Relinking the same objects checked
 26,386 DWARF PC bounds, 7,029 storage addresses, 991 stripped locations at zero,
 137,890 line rows and all 4,519 catalog entries.
+
+The order of relocations also records where MWCC encountered initialized data.
+For example, `bossFunc` follows `ccSetFileListBoss`, and `StreamDemoFuncTbl`
+precedes `ccInitStreamDemoThread`. These positions let the compiler emit the
+table references on the correct side of the neighboring functions. All four
+overlays have their full retail sequence. Main's remaining 23 positions are in
+the SDK CD/DVD objects.
 
 MWLD 2.4 is not established as the original linker version. `_gp`, overlay headers,
 initializer table starts, the empty exception table and the overlay address table are
@@ -4314,6 +4332,9 @@ one, the adapter discards the global definitions that copy does not name.
 
 MWCC emits a class's vtable where its key function, the first virtual that is not defined
 inline, is defined, and the linked `.vtables` of a unit run in reverse order of emission.
+Within a derived vtable, MWCC emits the relocations for the class's overrides
+in reverse declaration order. The inherited slots keep their ABI offsets. This
+recovers the declaration order of overrides in 86 area, boss and effect classes.
 A class with no key function gets a weak vtable where generated code first uses it, and its
 inline virtuals and implicit destructors follow the unit's text, last referenced first.
 Retail's DWARF lists each unit's vtables in emission order, stripped ones included, and has
@@ -4330,6 +4351,8 @@ no record for an implicit destructor. These rules place the remaining vtables:
   retail order and accounts for the absence of a destructor debug unit.
   `ccMoveElement::Main`, `ccLightBallElement::Draw` and `ccEnergyGrowElement::Main` are
   `inline` definitions in `effect2.cpp`, the file retail's records name for them.
+  `ccMoveElement` also declares `Main` inline before its destructor. The destructor
+  then remains the key function, placing the move and draw vtables at their retail addresses.
 - `entctrl`: `ccEntryObj::main` is inline and follows `deleteEnemy`, so the first function
   that calls it stood there: `ccEntryCtrl::routineEnemy`, which `ccThEntryCtrl` inlines.
 - `gimmick`: `ccGimmick` declares its destructor; `gimmick.cpp` defines it and the link

@@ -23879,31 +23879,6 @@ static char* menuFaceCcsList[38] = {
     "xwin_f00", "TEX_xwin_f17",
     "xwin_f00", "TEX_xwin_f18",
 };
-static char* spcAnmTbl[18] = {
-    "ANM_ctu1nut2",
-    "ANM_cbu3nut2",
-    "ANM_cbu4nut2",
-    "ANM_cbu2nut2",
-    "ANM_chb2nut2",
-    "ANM_cla1nut2",
-    "ANM_cbu1nut2",
-    "ANM_ctu3nut2",
-    "ANM_cha1nut2",
-    "ANM_cwm3nut2",
-    "ANM_cwm1nut2",
-    "ANM_ctu2nut2",
-    "ANM_cbu5nut2",
-    "ANM_cla2nut2",
-    "ANM_cha2nut2",
-    "ANM_chb1nut2",
-    "ANM_cwm4nut2",
-    "ANM_cwm2nut2",
-};
-static char* spcDmyTbl[3] = {
-    "OBJ_dmy_spc0",
-    "OBJ_dmy_spc1",
-    "OBJ_dmy_spc2",
-};
 // Character 0 uses row 18 until the player colour is chosen
 static char** ccCheckMenuFaceName(int num)
 {
@@ -23977,6 +23952,32 @@ int ccGetNowMaxColor(int n, int m)
 
     return col;
 }
+
+static char* spcAnmTbl[18] = {
+    "ANM_ctu1nut2",
+    "ANM_cbu3nut2",
+    "ANM_cbu4nut2",
+    "ANM_cbu2nut2",
+    "ANM_chb2nut2",
+    "ANM_cla1nut2",
+    "ANM_cbu1nut2",
+    "ANM_ctu3nut2",
+    "ANM_cha1nut2",
+    "ANM_cwm3nut2",
+    "ANM_cwm1nut2",
+    "ANM_ctu2nut2",
+    "ANM_cbu5nut2",
+    "ANM_cla2nut2",
+    "ANM_cha2nut2",
+    "ANM_chb1nut2",
+    "ANM_cwm4nut2",
+    "ANM_cwm2nut2",
+};
+static char* spcDmyTbl[3] = {
+    "OBJ_dmy_spc0",
+    "OBJ_dmy_spc1",
+    "OBJ_dmy_spc2",
+};
 
 static void ccThStrPartyDelete(void* t)
 {
