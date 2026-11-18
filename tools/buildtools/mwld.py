@@ -15,7 +15,7 @@ from .elf_patcher import CROSS, objcopy, read_elf, rename_symbols, symbols
 
 OVERLAY_SUFFIX = '$overlay$'
 GNU_ONLY = ('.reginfo', '.MIPS.abiflags', '.gnu.attributes')
-PLACED = ('.text', '.data', '.rodata', '.sdata', '.sbss', '.bss', '.init')
+PLACED = ('.text', '.data', '.rodata', '.sdata', '.sbss', '.bss', '.init', '.vudata')
 
 
 def read_symbols(path):
@@ -173,7 +173,8 @@ def main():
     basename = manifest['targets']['main']['basename']
     elf, xmap = basename + '.elf', basename + '.xMAP'
     command = [str(Path(args.wibo).resolve()), str(Path(args.linker).resolve()), '-nostdlib', '-main', 'ENTRYPOINT',
-               '-nodead', '-g', '-map', '-o', elf, 'link.lcf', *(obj['name'] for obj in manifest['objects'])]
+               '-nodead', '-g', '-map', '-o', elf, 'link.lcf',
+               *manifest.get('input_order', (obj['name'] for obj in manifest['objects']))]
     result = subprocess.run(command, cwd=directory, env=os.environ | {'MWCIncludes': '.'}, capture_output=True, text=True)
     messages = result.stdout + result.stderr
     if messages:

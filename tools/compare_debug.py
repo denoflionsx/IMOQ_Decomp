@@ -1,13 +1,14 @@
 """Compare the linked DWARF 1 sections, Metrowerks catalogs and DTK's rendered records."""
 import argparse
 import re
+import struct
 import subprocess
 from collections import Counter
 from pathlib import Path
 
 from elftools.elf.elffile import ELFFile
 
-from dwarf1 import (ATTRIBUTE_HIGH_PC, ATTRIBUTE_LANGUAGE, ATTRIBUTE_LOW_PC, ATTRIBUTE_RESTORE_SP,
+from dwarf1 import (ATTRIBUTE_HIGH_PC, ATTRIBUTE_LANGUAGE, ATTRIBUTE_LOW_PC, ATTRIBUTE_RESTORE_SP, ATTRIBUTE_STMT_LIST,
                     DwarfInfo, TAG_GLOBAL_FUNCTION, TAG_LOCAL_FUNCTION, ordered_graph)
 
 
@@ -58,11 +59,23 @@ def normalized_filename(filename):
     return re.sub('/+', '/', filename.replace('\\', '/'))
 
 
-def raw_units(info, type_directories):
+def raw_units(info, line_section, type_directories):
     files = {}
     frames = {}
+    unit_order = []
+    line_tables = []
     for unit, entries in info.compilation_units():
         filename = normalized_filename(unit.name())
+        key = (filename, unit.integer(ATTRIBUTE_LOW_PC), unit.integer(ATTRIBUTE_HIGH_PC))
+        unit_order.append(key)
+        if line_section is not None and unit.attribute(ATTRIBUTE_STMT_LIST) is not None:
+            offset = unit.integer(ATTRIBUTE_STMT_LIST)
+            if offset + 8 > len(line_section):
+                raise ValueError(f'{filename}: invalid line table offset {offset:#x}')
+            size, = struct.unpack_from('<I', line_section, offset)
+            if size < 8 or (size - 8) % 10 or offset + size > len(line_section):
+                raise ValueError(f'{filename}: invalid line table length {size} at {offset:#x}')
+            line_tables.append((offset, key, line_section[offset:offset + size]))
         if unit.attribute(ATTRIBUTE_LOW_PC) is None and unit.integer(ATTRIBUTE_LANGUAGE) in (1, 2, 4):
             directories = filename.split('/')[:-1]
             if not type_directories or any(directory in directories for directory in type_directories):
@@ -79,7 +92,7 @@ def raw_units(info, type_directories):
                 raise ValueError(f'ambiguous function compilation unit: {key}')
             attribute = entry.attribute(ATTRIBUTE_RESTORE_SP)
             frames[key] = None if attribute is None else (attribute.form, attribute.value)
-    return files, frames
+    return files, frames, unit_order, {key: data for _, key, data in sorted(line_tables)}
 
 
 def report_raw_comparison(label, expected, actual, list_differences):
@@ -102,9 +115,16 @@ def report_raw_comparison(label, expected, actual, list_differences):
 def compare_details(reference_sections, build_sections, type_directories, list_differences, rendered_changes):
     reference_info = DwarfInfo(reference_sections['.debug'])
     build_info = DwarfInfo(build_sections['.debug'])
-    reference_files, reference_frames = raw_units(reference_info, type_directories)
-    build_files, build_frames = raw_units(build_info, type_directories)
+    reference_files, reference_frames, reference_order, reference_lines = raw_units(reference_info, reference_sections.get('.line'), type_directories)
+    build_files, build_frames, build_order, build_lines = raw_units(build_info, build_sections.get('.line'), type_directories)
     complete = True
+    for label, expected, actual in [('Compilation units', reference_order, build_order), ('Line tables', list(reference_lines), list(build_lines))]:
+        matched = sum(left == right for left, right in zip(expected, actual))
+        print(f'{label} (link order): {matched}/{len(expected)} in retail position, {len(actual)} in build')
+        if expected != actual:
+            complete = False
+    if any(report_raw_comparison('Line tables (bytes)', reference_lines, build_lines, list_differences)):
+        complete = False
     for label, comparison in [('Types (structural multiset)', lambda info, entries: Counter(info.type_sequence(entries))),
                               ('Types (structural sequence)', lambda info, entries: info.type_sequence(entries)),
                               ('Files (ordered graph)', lambda info, entries: ordered_graph(entries))]:
@@ -123,7 +143,7 @@ def main():
     parser.add_argument('reference', type=Path, nargs='?', default=Path('iso/SLUS_202.67'))
     parser.add_argument('build', type=Path, nargs='?', default=Path('build/SLUS_202.67.elf'))
     parser.add_argument('--list', action='store_true', help='list differing compilation units with their code ranges')
-    parser.add_argument('--detail', action='store_true', help='compare raw DWARF type graphs and function restore-SP attributes')
+    parser.add_argument('--detail', action='store_true', help='compare link order, line tables, type graphs and function restore-SP attributes')
     parser.add_argument('--type-dir', action='append', default=[], metavar='DIRECTORY',
                         help='select a filename directory component for type checks (repeatable; requires --detail)')
     args = parser.parse_args()

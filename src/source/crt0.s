@@ -38,9 +38,9 @@ ENTRYPOINT:
 _start:
     # Clear BSS a quadword at a time. _end is the linker's heap origin.
 
-    lui v0, %hi(heapTop__6ccHeap)
+    lui v0, %hi(_fbss)
     lui v1, %hi(_end)
-    addiu v0, v0, %lo(heapTop__6ccHeap)
+    addiu v0, v0, %lo(_fbss)
     addiu v1, v1, %lo(_end)
 .Lclear_bss:
     sq zero, 0(v0)

@@ -73,11 +73,11 @@ R5900 assembler from the pinned 3.0.1 archive. Its original input path, 50 line
 table rows and compilation unit are reproduced by the assembler. Other native
 `.s` units use GNU `as`. The progress report excludes native assembly.
 
-VU microcode, `src/**/*.dsm`, uses the `vutext` segment type. `tools/buildtools/dvp_as.py`
-assembles it with `ee-dvp-as`, applies the VU-address relocations that neither MWLD 2.4
-nor current binutils knows, and drops the empty `.vudata` and `.vubss`. The modern link
-takes that object through `strip -N dummy-symbol-name`, as parappa2's does, which puts
-the assembler's late local symbols first.
+The SDK's `ee-dvp-as` assembles the VU microcode in `src/system/ccInitDL.dsm`.
+MWLD applies its ten VU-address relocations and retains them in `.relmain`.
+The six font bitmaps also occupy `.vutext`, each with an unsized exported label
+and an empty `.vubss`. For the modern GNU link, `tools/buildtools/modern_vu.py`
+resolves the VU immediates and lets GNU objcopy reorder the local symbols.
 
 Under WSL, keep the checkout on the Linux filesystem for faster linking and
 reliable file watching. Windows mounts such as `/mnt/c` may not deliver change events.
@@ -102,6 +102,9 @@ It derives overlay headers from linked boundaries; extracted retail headers are
 references. Outputs are `build/SLUS_202.67.{elf,xMAP}` and a `.rom` and `.map` per
 image. All five checksums must report `OK`. MWLD also relocates the retained
 DWARF 1 records, source line tables, and per-image function catalogs into the ELF.
+Configuration derives the linker's object order from the input order within each
+section. Overlay objects retain their code-image ownership when main holds their
+small data. This order controls the linked debug records and relocation tables.
 
 The ELF has empty overlay sections, as in retail; the `.rom` files contain the
 matching load images. GNU-style `.map` files provide ROM offsets for the diff tools.
@@ -264,9 +267,10 @@ python tools/compare_debug.py --list
 python tools/compare_debug.py --detail --type-dir source --type-dir system
 ```
 
-The detailed comparison reads the DWARF 1 records directly. It checks stack-restore
-expressions and compares type membership, order and reference targets for the
-selected directories. Add `--list` to see which units differ.
+The detailed comparison reads the DWARF 1 records directly. It checks compilation
+unit order, line table order and bytes, and stack-restore expressions. It also
+compares type membership, order and reference targets for the selected directories.
+Add `--list` to see which units differ.
 
 For the complete retail dump, use [decomp-toolkit](https://github.com/encounter/decomp-toolkit).
 

@@ -662,6 +662,7 @@ void ccKanji::Disp(char* str, int c, float, float)
         ulong col0;
         ulong col1;
 
+        dxo = 0.0f; // UNUSED: for DWARF
         if (kt == 0 || kt == 1) {
             u = 8;
             v = 16;

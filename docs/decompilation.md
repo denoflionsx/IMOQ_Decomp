@@ -282,11 +282,12 @@ call's result through a local. `libgraph_c.h` preserves the named double-buffer
 members and SDK record sizes, with named fields as needed and opaque unused registers;
 the detailed C++ bitfields remain in `libgraph.h`. `sceGsPutDispEnv` returns `void`.
 
-`mw/gcc_wrapper` uses MWCC's C frontend with `-O3,p`, which enables the retail
-delay-slot scheduling. Its unsigned conversion and comparison adapters follow
-the [CodeWarrior bridge in recvx-decomp](https://github.com/AshfordFamily/recvx-decomp/blob/23bc6cb06c1b0e1093eeba0abca566dadec69a64/src/ps2/veronica/prog/gcc_wrapper.c),
-with the MIT notice retained. `dpcmp` uses an ordinary `int` declaration; replacing
-the explicit calls with C double comparisons changes the generated tests.
+`mw/gcc_wrapper` uses MWCC 3.0.1 in C++ mode with C linkage and `-O3,p`.
+Its nine unsigned-conversion and comparison definitions follow the MIT-licensed
+CodeWarrior bridge. MWLD retains four. Their instruction offsets, line numbers
+and columns match retail, including the gaps occupied by the five dropped functions.
+Each comparison tests the integer result of `dpcmp`.
+[CodeWarrior bridge in recvx-decomp](https://github.com/AshfordFamily/recvx-decomp/blob/23bc6cb06c1b0e1093eeba0abca566dadec69a64/src/ps2/veronica/prog/gcc_wrapper.c).
 
 `sceGsSetHalfOffset` uses the named scissor and XY-offset
 fields in the C SDK view. Its coordinates use 16 subpixels per pixel, with an
@@ -453,7 +454,7 @@ buffer while preserving the stream's inline `_ubuf`.
 ## Native startup assembly
 
 `source/crt0` is a handwritten bootstrap, maintained as `src/source/crt0.s` with
-Splat's `hasm` type. It clears BSS through linked symbols, sets GP and the stack
+Splat's `hasm` type. It clears BSS from `_fbss` through `_end`, sets GP and the stack
 through the kernel setup syscalls, initializes the runtime, and enters `main`.
 Its `_exit` stub discards the status and calls `Exit(0)`; `_root` exits the thread.
 The native source keeps its actual instructions and alignment, including the
@@ -1515,14 +1516,15 @@ into its only caller, so either leaves this trace and nothing in the image; an `
 function that is only expanded leaves none. The debug records hold no entry for a
 function without code, so only its place and frame size are known.
 
-Comparing the linked vendor stack-restore expressions finds twelve differences.
-The eleven functions above and `ccThSaveSys` differ in that attribute. All other
-saved-register expressions in those records match. These twelve are separate
-from the 49 functions with different rendered locals. All 7,917 file-scope
+The eleven functions above still differ in their stack-restore expressions.
+`ccThSaveSys` has no restore-SP attribute in retail. Compiling the existing
+dropped double helper after the thread preserves that omission and the helper
+register state required by later code. The eleven remaining differences are
+separate from the 49 functions with different rendered locals. All 7,917 file-scope
 variable-location records have their retail addresses, including the stripped ones.
-The 4,397 line tables start at their retail PCs. Only the startup assembly's
-complete line table is byte-identical. The C/C++ line numbers still describe
-the current reconstructed source layout.
+All 4,612 compilation units and 4,397 line tables appear in retail order. Each
+line table starts at its retail PC. The startup table and four CodeWarrior bridge
+tables match byte for byte. The other 4,392 reflect the reconstructed source layout.
 
 ## The prefix header
 
@@ -1588,9 +1590,11 @@ Type entries come out in the order of MWCC's type table (`0x500cd0`): 1,024 buck
 the type object's address, `(address >> 2) & 0x3FF`, with new entries put first in their
 bucket. A unit's order therefore follows where each type sits in the compiler's heap modulo
 4 KB. Prefix types are built when the unit first uses them, and every declaration ahead of a
-type moves it (each debug entry alone takes 0x4D0 bytes). Identifier lengths and paths
-change nothing. The `@anonN` names of unnamed types follow the same order. Only the original
-headers' exact declarations reproduce retail's order.
+type moves it (each debug entry alone takes 0x4D0 bytes). The `@anonN` names of
+unnamed types follow the same order. The spelling of an include can move later
+allocations even when `#line` supplies the same debug filename. Using basename
+includes with project search paths changed 171 of 213 ordered file graphs in an
+isolated build. The same five units still reproduced the complete retail graph.
 
 Of the 213 linked game and engine file units, 198 have the retail multiset of
 type signatures, including multiplicities. Named types compare by tag and name,
@@ -1950,6 +1954,10 @@ The LCF places every overlay with `ORIGIN = AFTER(main)` and the heap after all
 five images, which reproduces retail's empty `heap` section; `_end` belongs to it.
 The LCF writes retail's `_overlay_group_addresses` itself: main's address, then the
 overlays' (`_gcmn_segment_start`), which `mother` reads; `__data_end` follows it.
+Main's `_fbss` starts its small BSS at a 128-byte boundary. Growing the final
+small-data input by four bytes and exchanging the first two heap variables in a
+trial link kept the startup clear at `_fbss`. The symbol `__bss_start` follows
+small BSS, before the argument block's alignment.
 
 Main is split without the overlays' symbols, so its assembly-owned vtables and
 small data for overlay units would hold overlay addresses as numbers.
@@ -1965,11 +1973,11 @@ that writes its base register. The ten VU addresses from `ccInitDL.dsm` stayed f
 A second check inserted 64 KiB directly after `_root` and compared all five
 rebuilt images against all 125,833 relocation entries in the retail ELF. All
 entries passed, including ten VU address records and 44 references with undefined
-retail symbol slots. The check also covered 47 linker boundary symbols, the overlay
+retail symbol slots. The check also covered 66 linker boundary symbols, the overlay
 headers and 17 address fields that have no retail relocation. Every changed byte
 outside the inserted padding was accounted for. Relinking the same objects checked
 26,386 DWARF PC bounds, 7,029 storage addresses, 991 stripped locations at zero,
-137,898 line rows and all 4,519 catalog entries.
+137,899 line rows and all 4,519 catalog entries.
 
 MWLD 2.4 is not established as the original linker version. `_gp`, overlay headers,
 initializer table starts, the empty exception table and the overlay address table are
@@ -2783,8 +2791,12 @@ MSL implementations corroborate the seek, read and unshift operations.
 [MSL unshift](https://github.com/ThemeParkWorldDecomp/tpw-decomp/blob/6b920ac65382a7285522adea2dfde9b5597c6b7d/src/game/MslSupport.cpp).
 
 The file unit contains the same 63 file-scope symbols as retail. The outstanding
-RTTI difference is their order. Both pinned compilers batch the type records
-after the functions. Retail interleaves them with the corresponding vtables.
+RTTI difference is their order. With these headers both pinned compilers record
+the type information during end-of-file class processing. The file-buffer
+destructors, `ios_base::clear`, locale construction and stream constructors
+record their vtable references earlier. Retail interleaves the type information
+with those vtables. A small virtual-base template example makes the pinned
+compiler record RTTI earlier, so the order depends on the class definitions and uses.
 Inside vector insertion, computing `newsize` on the growth path gives its retail
 `r2` location. The remaining local differences in this function are `olddata`
 and the three temporaries from the forward-copy loop.

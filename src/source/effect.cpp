@@ -492,6 +492,11 @@ static inline void ccQuaternionArc(float* q, float* a, float* b)
     }
 }
 
+static inline float ccQuaternionAngle(float* q)
+{
+    return 2.0f * acosf(q[3]);
+}
+
 static inline void ccQuaternionAxis(float* v, float* q)
 {
     float t[4];
@@ -1094,8 +1099,8 @@ void ccEffect::Main()
         float zoomRate2 = 0.03f;
         int fadeOutTime = 10;
 
-        sc = cnt;
-        sceVu0ScaleVector(scale, oneVector, 1.0f + sc * (zoomRate - zoomRate2 * sc));
+        sc = 0.0f; // UNUSED: for DWARF
+        sceVu0ScaleVector(scale, oneVector, 1.0f + static_cast<float>(cnt) * (zoomRate - zoomRate2 * static_cast<float>(cnt)));
         FadeOut(fadeOutTime, lifeTime);
         break;
     }
@@ -1105,8 +1110,8 @@ void ccEffect::Main()
         float zoomRate2 = 0.03f;
         int fadeOutTime = 10;
 
-        sc = cnt;
-        sceVu0ScaleVector(scale, oneVector, 1.0f + sc * (zoomRate - zoomRate2 * sc));
+        sc = 0.0f; // UNUSED: for DWARF
+        sceVu0ScaleVector(scale, oneVector, 1.0f + static_cast<float>(cnt) * (zoomRate - zoomRate2 * static_cast<float>(cnt)));
         FadeOut(fadeOutTime, lifeTime);
         break;
     }
@@ -1144,6 +1149,7 @@ void ccEffect::Main()
         sceVu0FMATRIX mm;
         int atr;
 
+        t = 0.0f; // UNUSED: for DWARF
         if (cnt == 0) {
             offset[3] = -500.0f;
             speed[0] = 45.0f;
@@ -1290,7 +1296,9 @@ void ccEffect::Main()
         int fadeOutTime = 10;
         float sxy_lim;
         float sz_lim;
+        float t;
 
+        t = 0.0f; // UNUSED: for DWARF
         sxy_lim = SXY_S + (level * (SXY_E - SXY_S)) / 5.0f;
         sz_lim = SZ_S + (level * (SZ_E - SZ_S)) / 5.0f;
         scale[0] = SXY_S + cnt * ((SXY_E - SXY_S) / lifeTime);
@@ -1697,17 +1705,18 @@ void ccEffect::Main()
             short os0;
             short os1;
             int vibrateCycle = 5;
+            float vibrateOffset;
 
             os0 = temp[0].s[0];
             temp[0].i += 0x10000 / vibrateCycle;
             os1 = temp[0].s[0];
-            pos[2] -= velocity * sinf(DEG2RAD(os1));
+            vibrateOffset = velocity * sinf(DEG2RAD(os1));
+            pos[2] -= vibrateOffset;
             if ((os0 >= 0 && os1 < 0) || (os0 < 0 && os1 >= 0)) {
                 velocity *= 0.7f;
             }
 
-            const float vibrateOffset = 0.5f;
-            if (velocity < vibrateOffset) {
+            if (velocity < 0.5f) {
                 velocity = 0.0f;
             }
         }
@@ -1744,17 +1753,18 @@ void ccEffect::Main()
             short os0;
             short os1;
             int vibrateCycle = 5;
+            float vibrateOffset;
 
             os0 = temp[0].s[0];
             temp[0].i += 0x10000 / vibrateCycle;
             os1 = temp[0].s[0];
-            pos[2] -= velocity * sinf(DEG2RAD(os1));
+            vibrateOffset = velocity * sinf(DEG2RAD(os1));
+            pos[2] -= vibrateOffset;
             if ((os0 >= 0 && os1 < 0) || (os0 < 0 && os1 >= 0)) {
                 velocity *= 0.7f;
             }
 
-            const float vibrateOffset = 0.5f;
-            if (velocity < vibrateOffset) {
+            if (velocity < 0.5f) {
                 velocity = 0.0f;
             }
         }
@@ -1789,17 +1799,18 @@ void ccEffect::Main()
             short os0;
             short os1;
             int vibrateCycle = 5;
+            float vibrateOffset;
 
             os0 = temp[0].s[0];
             temp[0].i += 0x10000 / vibrateCycle;
             os1 = temp[0].s[0];
-            pos[2] -= velocity * sinf(DEG2RAD(os1));
+            vibrateOffset = velocity * sinf(DEG2RAD(os1));
+            pos[2] -= vibrateOffset;
             if ((os0 >= 0 && os1 < 0) || (os0 < 0 && os1 >= 0)) {
                 velocity *= 0.7f;
             }
 
-            const float vibrateOffset = 0.5f;
-            if (velocity < vibrateOffset) {
+            if (velocity < 0.5f) {
                 velocity = 0.0f;
             }
         }
@@ -1843,7 +1854,7 @@ void ccEffect::Main()
                 else {
                     sceVu0Normalize(v, v);
                     ccQuaternionArc(q, v, rot);
-                    deg = 2.0f * acosf(q[3]);
+                    deg = ccQuaternionAngle(q);
                     ccQuaternionAxis(v, q);
                     dd = RAD2DEG(deg);
                     if (temp[0].s[0] < dd) {
@@ -1897,7 +1908,7 @@ void ccEffect::Main()
         break;
     }
     case 168: {
-        const float TC_DRILL_RADIUS = 53.5f;
+        float TC_DRILL_RADIUS = 53.5f; // UNUSED: for DWARF
         ccParticleGenerator* gp;
         sceVu0FVECTOR pp;
         sceVu0FVECTOR sp;
@@ -1912,7 +1923,7 @@ void ccEffect::Main()
                 ClearVector(sp);
                 sp[0] = DEG2RAD(-0x4000);
                 sceVu0CopyVector(pp, pos);
-                pp[2] = (offset[3] - TC_DRILL_RADIUS) - 30.0f;
+                pp[2] = (offset[3] - 53.5f) - 30.0f;
                 effSmmonsFragment(pp, sp, 40.0f, 3, 4);
                 sceVu0CopyVector(pp, pos);
                 pp[2] += 150.0f;
@@ -1980,7 +1991,7 @@ void ccEffect::Main()
                     pos[2] = rd;
                 }
 
-                pos[2] += TC_DRILL_RADIUS;
+                pos[2] += 53.5f;
                 rot[2] = DEG2RAD(param + 0x8000);
                 if (temp[2].i == 0 && cnt % 25 == 1) {
                     ccSeOn3D(0x64, pos);

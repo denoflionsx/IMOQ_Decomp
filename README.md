@@ -20,11 +20,15 @@ The build uses Splat, Ninja, MWCC, EE GCC, mwccgap, and MWLD, with objdiff and a
 
 Code progress includes libraries and excludes assembly fallbacks; it does not measure data reconstruction. Initializer code is verified separately and excluded from these totals.
 
-The ELF contains all 4,396 retail function debug units with the original paths and
-PC ranges. Decomp-toolkit renders 4,347 identically. The startup assembly's DWARF
-and line table match byte for byte. The full `.debug` and `.line` sections still
-differ. Run `python tools/compare_debug.py --list` after building for the affected
-units. A 64 KiB shift passes all 125,833 retail relocation sites across the five images.
+The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
+All 4,396 function units have their original paths and PC ranges. Decomp-toolkit
+renders 4,347 identically. Five complete line tables match byte for byte, covering
+startup and the four linked CodeWarrior bridge functions. The full `.debug` and
+`.line` sections still differ. Run `python tools/compare_debug.py --detail --list`
+for the affected units.
+
+The five linked relocation tables contain all 125,833 retail sites and relocation
+types. A 64 KiB layout shift passes every site, including the ten VU relocations.
 
 Hand-written assembly is excluded from both columns. That is 6,708 bytes of main's code: the game's native assembly (crt0, the kernel syscall gates in `RFU000_FullReset`, and the TLB and debug exception entries; 3,212 bytes) and newlib's R5900 `mem*` and `str*` routines, linked from their original assembly sources (3,496 bytes). objdiff's own report counts them: it gives main 883,124 of 886,336 bytes, with only the native assembly unmatched.
 

@@ -269,7 +269,7 @@ def build_target(ninja, target, basename, entries):
             split_data_assembly(seg, target)
         obj = Path('build', str(path) + '.o')
         if str(obj) in link_objects and kind == 'vutext':
-            ninja.build(str(obj), 'dvp_as', str(path), implicit=[DVP_ASSEMBLER, 'tools/buildtools/dvp_as.py'])
+            ninja.build(str(obj), 'dvp_as', str(path), implicit=[DVP_ASSEMBLER])
         elif kind == 'hasm' and unit == 'source/crt0':
             ninja.build(str(obj), 'mw_as', str(path), implicit=[WIBO, MW_ASSEMBLER, 'tools/buildtools/mw_as.py'])
         elif str(obj) in link_objects:
@@ -455,10 +455,9 @@ def modern_layout(by_target):
     # As in the matching layout: initializer table, exception table, overlay address table, then bss.
     body += ['. = ALIGN(0x10);', '__static_init = .;', *place(main, init), '__static_init_end = .;', '. = ALIGN(0x10);',
              '_gp = . + 0x8000;', '__exception_table_start__ = .;', '__exception_table_end__ = .;',
-             '_overlay_group_addresses = .;', 'LONG(ADDR(.main));', 'LONG(0);', '__data_end = .;', *place(main, bss), '. = ALIGN(0x80);']
-    lines = ['ENTRY(ENTRYPOINT)', *shared,
-             # crt0 names the heap top with Metrowerks mangling.
-             'heapTop__6ccHeap = _ZN6ccHeap7heapTopE;', 'SECTIONS', '{', '\t. = 0x100000;', '\t.main :', '\t{',
+             '_overlay_group_addresses = .;', 'LONG(ADDR(.main));', 'LONG(0);', '__data_end = .;',
+             '. = ALIGN(0x80);', '_fbss = .;', *place(main, bss), '. = ALIGN(0x80);']
+    lines = ['ENTRY(ENTRYPOINT)', *shared, 'SECTIONS', '{', '\t. = 0x100000;', '\t.main :', '\t{',
              *(f'\t\t{line}' for line in body), '\t}', '\tOVERLAY :', '\t{']
     for number, target in enumerate((name for name in TARGETS if name != 'main'), 1):
         objects = by_target.get(target, [])
@@ -484,7 +483,7 @@ def build_modern(ninja, sources):
     ninja.variable('modern_flags', MODERN_FLAGS)
     ninja.rule('modern_cc', '$compiler $modern_flags -MD -MF $out.d -c $in -o $out', description='MODERN $in', depfile='$out.d', deps='gcc')
     ninja.rule('modern_as', f'{MODERN_ASSEMBLER} -o $out $in', description='MODERN AS $in')
-    ninja.rule('modern_strip', 'mips-linux-gnu-strip -N dummy-symbol-name -o $out $in', description='MODERN STRIP $in')
+    ninja.rule('modern_vu', '$python -m tools.buildtools.modern_vu $in $out', description='MODERN VU OBJECT $in')
     ninja.rule('modern_mwas_object', 'llvm-objcopy -R .debug -R .line $in $out', description='MODERN MW AS OBJECT $in')
     ninja.rule('modern_cpp_as', '$compiler $modern_flags -x assembler-with-cpp -c $in -o $out', description='MODERN AS $in')
     ninja.rule('modern_ld', f'{MODERN_LINKER} --gc-sections -T $script -Map $map -o $out $in', description='MODERN LD $out')
@@ -511,9 +510,9 @@ def build_modern(ninja, sources):
             obj = f'build/modern/{rel}'
             ninja.build(obj, 'modern_mwas_object', entry['path'])
         elif obj is None and rel.suffixes[-2:] == ['.dsm', '.o']:
-            # VU microcode: ee-dvp-as's object, its symbols rewritten locals first as ld requires.
+            # Current GNU ld lacks the PS2 VU address relocation.
             obj = f'build/modern/{rel}'
-            ninja.build(obj, 'modern_strip', entry['path'])
+            ninja.build(obj, 'modern_vu', entry['path'], implicit=['tools/buildtools/modern_vu.py'])
         elif obj is None:
             # Assembly and data units go through the modern assembler.
             source = rel.with_suffix('')
@@ -534,7 +533,7 @@ def build_modern(ninja, sources):
 
 
 def overlay_header(target, region):
-    fields = [f'_{target}_{name}' for name in ('text_size', 'data_size', 'bss_size', 'init_start', 'init_end')]
+    fields = [f'_{target}_{name}' for name in ('text_size', 'data_size', 'bss_size', 'static_init', 'static_init_end')]
     # MWLD needs declarations before WRITEW.
     body = [f'_{target}_segment_start = .;'] + [f'{field} = 0;' for field in fields]
     body += [f'WRITEW {value};' for value in ('0x336F574D', f'OVERLAYID(.{target})', f'ADDR(.{target})', *fields)]
@@ -548,6 +547,8 @@ def target_layout(target, basename, entries, linked):
     region = f'{target}.prg' if overlay else 'main'
     body = overlay_header(target, region) if overlay else []
     objects, seen, boundaries = [], set(), set()
+    vu_objects = []
+    section_inputs = {}
     starts = {'data_start': DATA_SECTIONS, 'bss_start': {'.sbss', '.bss'}}
     ctor_entries = [entry for entry in entries if entry.section_link == '.ctor']
     has_init = any(entry.segment.name == 'static_init' for entry in entries)
@@ -556,7 +557,8 @@ def target_layout(target, basename, entries, linked):
     has_init = has_init or bool(ctor_entries)
     for entry in entries:
         if entry.segment.type == 'pad':
-            body.append(f'. = . + 0x{entry.segment.size:X};')
+            if entry.segment.has_linker_entry:
+                body.append(f'. = . + 0x{entry.segment.size:X};')
             continue
         obj = str(entry.object_path)
         selector = entry.section_link
@@ -566,8 +568,12 @@ def target_layout(target, basename, entries, linked):
         if (obj, selector) in seen:
             continue
         seen.add((obj, selector))
+        if selector in ('.text', '.vutext', '.rodata', '.data', '.sdata', '.sbss', '.bss', '.vtables'):
+            section_inputs.setdefault(selector, []).append(obj)
         if obj not in objects:
             objects.append(obj)
+        if selector == '.vutext':
+            vu_objects.append(flat_name(obj))
         if entry.section_order_type in ('.rodata', '.init') and entry.section_order_type not in boundaries:
             body.append('. = ALIGN(0x80);')
             boundaries.add(entry.section_order_type)
@@ -576,9 +582,19 @@ def target_layout(target, basename, entries, linked):
                 if name not in boundaries and entry.section_order_type in sections:
                     body += ['. = ALIGN(0x80);', f'_{target}_{name} = .;']
                     boundaries.add(name)
+        elif entry.section_order_type == '.data' and '.data' not in boundaries:
+            body.extend(f'{name} (.vudata)' for name in vu_objects)
+            body.append('__data_start = .;')
+            boundaries.add('.data')
+        elif entry.section_order_type == '.sbss' and '.sbss' not in boundaries:
+            body += ['. = ALIGN(0x80);', '_fbss = .;']
+            boundaries.add('.sbss')
+        elif entry.section_order_type == '.bss' and '.bss' not in boundaries:
+            body.append('__bss_start = .;')
+            boundaries.add('.bss')
         if entry.segment.name == 'static_init' or (ctor_entries and entry is ctor_entries[0]):
             # The initializer table is 16-byte aligned.
-            body += [f'_{target}_init_start = .;'] if overlay else ['. = ALIGN(0x10);', '__static_init = .;']
+            body += [f'_{target}_static_init = .;'] if overlay else ['. = ALIGN(0x10);', '__static_init = .;']
         if target == 'main' and entry.section_order_type == '.sdata' and '.sdata' not in boundaries:
             # Small data starts 16-aligned, 0x8000 below GP, after the empty exception table and the
             # address of each overlay group: main's, then the one the overlays share.
@@ -594,17 +610,18 @@ def target_layout(target, basename, entries, linked):
     if not overlay:
         # The segment alignment, which the overlays' load address follows.
         body.append('. = ALIGN(0x80);')
-    if overlay:
+        body.extend(f'{name} (.vubss)' for name in vu_objects)
+        body += ['__bss_end = .;', '__bss_size = __bss_end - __bss_start;', '__data_size = __data_end - __data_start;']
+    else:
         for name in starts:
             if name not in boundaries:
                 body += ['. = ALIGN(0x80);', f'_{target}_{name} = .;']
-        body += ['. = ALIGN(0x80);', f'_{target}_text_size = _{target}_data_start - _{target}_text_start;',
-                 f'_{target}_data_size = _{target}_bss_start - _{target}_data_start;',
-                 f'_{target}_bss_size = . - _{target}_bss_start;']
-        if has_init:
-            body.append(f'_{target}_init_end = _{target}_static_init_end;')
-        else:
-            body += [f'_{target}_init_start = _{target}_bss_start;', f'_{target}_init_end = _{target}_bss_start;']
+        body += ['. = ALIGN(0x80);', f'_{target}_segment_end = .;', f'_{target}_bss_end = .;',
+                 f'_{target}_data_end = _{target}_bss_start;', f'_{target}_text_end = _{target}_data_start;']
+        for name in ('text', 'data', 'bss'):
+            body.append(f'_{target}_{name}_size = _{target}_{name}_end - _{target}_{name}_start;')
+        if not has_init:
+            body += [f'_{target}_static_init = _{target}_bss_start;', f'_{target}_static_init_end = _{target}_bss_start;']
     segment = entries[0].segment.get_most_parent()
     # Overlays load where main ends.
     memory = (f'{region} (RWX) : ORIGIN = 0x{segment.vram_start:X}, LENGTH = 0' if target == 'main' else
@@ -612,7 +629,7 @@ def target_layout(target, basename, entries, linked):
     section = [f'\t.{target} :', '\t{', *(f'\t\t{line}' for line in body), f'\t}} > {region}']
     info = dict(basename=basename, section=region, fixed=['config/undefined_syms.txt'])
     code = {f'build/src/{unit}.{kind}.o' for unit, kind in linked.items()}
-    return dict(target=target, memory=memory, section=section, objects=objects, info=info, code=code)
+    return dict(target=target, memory=memory, section=section, objects=objects, section_inputs=section_inputs, info=info, code=code)
 
 
 def flat_name(path):
@@ -622,6 +639,40 @@ def flat_name(path):
     if len(name) > 63:
         name = 'h' + hashlib.sha1(name.encode()).hexdigest()[:8] + '.' + name[-53:]
     return name
+
+
+def linker_input_order(layouts, objects):
+    """Merge the project order preserved by each input section, including overlay data placed in main."""
+    chains = [chain for layout in layouts for chain in layout['section_inputs'].values()]
+    # These objects share no ordinary section. The CU order places LvUpPar first in GCMN,
+    # and the VU relocations put ccInitDL between ungzip and cdvd in main.
+    chains += [['build/src/source/LvUpPar.cpp.o', 'build/src/source/dfcomplete.cpp.o'],
+               ['build/src/system/ungzip.cpp.o', 'build/src/system/ccInitDL.dsm.o', 'build/src/system/cdvd.cpp.o']]
+    predecessors = {path: set() for path in objects}
+    for chain in chains:
+        previous = {}
+        for path in chain:
+            if path in objects:
+                target = objects[path]['target']
+                if target in previous:
+                    predecessors[path].add(previous[target])
+                previous[target] = path
+
+    # Use layout order to break ties between independent inputs in the same image.
+    done = set()
+    names = []
+    for layout in layouts:
+        pending = {path: predecessors[path] for path, obj in objects.items() if obj['target'] == layout['target']}
+        while pending:
+            for path, dependencies in pending.items():
+                if dependencies <= done:
+                    break
+            else:
+                raise ValueError(f'Conflicting input order in {layout["target"]}: {pending}')
+            done.add(path)
+            names.append(objects[path]['name'])
+            del pending[path]
+    return names
 
 
 def build_link(ninja, layouts):
@@ -651,7 +702,7 @@ def build_link(ninja, layouts):
                 multidefs[section].add(symbol.name)
     for info in targets.values():
         info['multidefs'] = sorted(multidefs[info['section']])
-    manifest = dict(objects=list(objects.values()), targets=targets)
+    manifest = dict(objects=list(objects.values()), targets=targets, input_order=linker_input_order(layouts, objects))
     write_file('build/link.json', json.dumps(manifest, indent=1) + '\n')
     infos = targets.values()
     main = targets['main']
@@ -698,7 +749,7 @@ def configure(noclean, objdiff, modern):
         ninja.variable('asflags', AS_FLAGS)
         ninja.rule('ee_as', '${cross}as $asflags $align -o $out $in', description='AS $in')
         ninja.rule('mw_as', f'$python -m tools.buildtools.mw_as {WIBO} {MW_ASSEMBLER} $in $out', description='MW AS $in')
-        ninja.rule('dvp_as', f'$python -m tools.buildtools.dvp_as --assembler {DVP_ASSEMBLER} $in $out', description='DVP AS $in')
+        ninja.rule('dvp_as', f'{DVP_ASSEMBLER} -o $out $in', description='DVP AS $in')
         compile_command = (f'$python -m tools.buildtools.mwcc --compiler $compiler --wibo {WIBO} '
                            f'$assembly $names --source $in --output $out --raw $raw -- {BASE_FLAGS} $flags $link_command')
         ninja.rule('mwcc', compile_command, description='MWCC $in', depfile='$out.d', deps='gcc')

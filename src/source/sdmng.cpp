@@ -107,12 +107,6 @@ ccSaveSys* saveSys;
 
 static void ccThSaveSys(ccTscb*);
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
-
 static void ccThSaveSys(ccTscb* tscb)
 {
     tscb->name = "SAVE SYS";
@@ -120,6 +114,12 @@ static void ccThSaveSys(ccTscb* tscb)
         tscb->Breath(1);
         saveSys->MainProccess();
     }
+}
+
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
 }
 
 ccSaveSys::ccSaveSys()

@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Assemble VU microcode with ee-dvp-as into an object MWLD 2.4 and current binutils read."""
+"""Convert a native ee-dvp-as object for a GNU linker without PS2 VU relocations."""
 import argparse
 import struct
 import subprocess
 from pathlib import Path
 
-from .elf_patcher import CROSS, read_elf
+from .elf_patcher import read_elf
 
 R_MIPS_DVP_U15_S3 = 123
 
 
 def resolve_vu_addresses(data):
-    """Apply `IADDIU VIxx, VI00, label` relocations, which neither linker knows; the values are VU addresses."""
+    """Resolve IADDIU immediates in VU address space, independent of their EE load address."""
     data = bytearray(data)
     elf = read_elf(bytes(data))
     for section in elf.iter_sections():
@@ -32,14 +32,12 @@ def resolve_vu_addresses(data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--assembler', required=True)
-    parser.add_argument('source')
+    parser.add_argument('source', type=Path)
     parser.add_argument('output', type=Path)
     args = parser.parse_args()
-    subprocess.run([args.assembler, '-o', str(args.output), args.source], check=True)
-    args.output.write_bytes(resolve_vu_addresses(args.output.read_bytes()))
-    # MWLD wants every section placed, and the empty data sections have no place.
-    subprocess.run([CROSS + 'objcopy', '--remove-relocations=.vutext', '-R', '.vudata', '-R', '.vubss', str(args.output)], check=True)
+    args.output.write_bytes(resolve_vu_addresses(args.source.read_bytes()))
+    # GNU ld requires local symbols to precede globals in the symbol table.
+    subprocess.run(['mips-linux-gnu-objcopy', str(args.output)], check=True)
 
 
 if __name__ == '__main__':
