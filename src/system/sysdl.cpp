@@ -149,8 +149,8 @@ sceDmaTag* ccDrawPacket::SearchFreeWork(int size, ccDrawPacketTag*& grpRoot, int
             else {
                 checkAdrs = cadrs2;
                 checkSize = csize2 - sizeof(ccDrawPacketTag);
-                checkRoot = &grpRoot;
                 checkTag = tag;
+                checkRoot = &grpRoot;
                 if (csize1 != sizeof(ccDrawPacketTag)) {
                     ((ccDrawPacketTag*)cadrs1)->size = csize1;
                     ((ccDrawPacketTag*)cadrs1)->grpRootPtr = 0;
@@ -205,8 +205,8 @@ inline void* GetWorkSub(int size, ccDrawPacketTag*& grpRoot, int csize)
         else {
             ccDrawPacket::checkAdrs = next;
             ccDrawPacket::checkSize = csize - sizeof(ccDrawPacketTag);
-            ccDrawPacket::checkRoot = &grpRoot;
             ccDrawPacket::checkTag = tag;
+            ccDrawPacket::checkRoot = &grpRoot;
         }
 
         return tag + 1;

@@ -1516,12 +1516,19 @@ into its only caller, so either leaves this trace and nothing in the image; an `
 function that is only expanded leaves none. The debug records hold no entry for a
 function without code, so only its place and frame size are known.
 
-The eleven functions above still differ in their stack-restore expressions.
+The camera thread, `Func_str8000` and the stream playback thread recover their
+stack-restore expressions when the compiler first emits `SetSysView`,
+`GetSceneStream` and `ccStream::NoteProcess`, respectively. The linker drops
+those out-of-line bodies. Their calls, where present, still inline.
 `ccThSaveSys` has no restore-SP attribute in retail. Compiling the existing
 dropped double helper after the thread preserves that omission and the helper
-register state required by later code. The eleven remaining differences are
+register state required by later code. The eight remaining differences are
 separate from the 49 functions with different rendered locals. All 7,917 file-scope
 variable-location records have their retail addresses, including the stripped ones.
+Attribute `0x230` lists each function's references to those variables in order.
+Register scheduling can preserve the instructions for two independent stores
+while reversing their source order changes this list. The draw-packet allocator
+and its callers preserve both by updating `checkTag` before `checkRoot`.
 All 4,612 compilation units and 4,397 line tables appear in retail order. Each
 line table starts at its retail PC. The startup table and four CodeWarrior bridge
 tables match byte for byte. The other 4,392 reflect the reconstructed source layout.
@@ -1959,6 +1966,14 @@ small-data input by four bytes and exchanging the first two heap variables in a
 trial link kept the startup clear at `_fbss`. The symbol `__bss_start` follows
 small BSS, before the argument block's alignment.
 
+Three SDK object boundaries also affect relocation targets. The kernel syscall
+assembly owns the 16-byte library marker, the MPEG decoder references the
+default quantization matrices externally, and the sound RPC client references a
+separate callback-data object. The local section-symbol order places the matrices
+beside the default MPEG callbacks. In a trial link, the marker grew by 16 bytes,
+the matrices exchanged places and two sound interrupt variables exchanged
+places. The three unchanged consumer objects resolved all eight moved addresses.
+
 Main is split without the overlays' symbols, so its assembly-owned vtables and
 small data for overlay units would hold overlay addresses as numbers.
 `main.reloc_addrs.txt` reproduces those retail `R_MIPS_32` records by name. A
@@ -1977,7 +1992,7 @@ retail symbol slots. The check also covered 66 linker boundary symbols, the over
 headers and 17 address fields that have no retail relocation. Every changed byte
 outside the inserted padding was accounted for. Relinking the same objects checked
 26,386 DWARF PC bounds, 7,029 storage addresses, 991 stripped locations at zero,
-137,899 line rows and all 4,519 catalog entries.
+137,892 line rows and all 4,519 catalog entries.
 
 MWLD 2.4 is not established as the original linker version. `_gp`, overlay headers,
 initializer table starts, the empty exception table and the overlay address table are
@@ -2176,8 +2191,8 @@ uploads. The aligned quadword tables retain their bytes and mutable-data
 ownership; volatile table reads preserve the retail reload before every FIFO
 submission, including four reads of the flat non-intra matrix. A word/quadword
 union initializes those tables without unsupported 128-bit constant arithmetic.
-Its data opens with the `PsIIlibipu` marker; `sceResetttyinit` opens with the
-kernel library's `__ps2_klibinfo__`, which `_lf_bind` and `_sceFsIobSemaMK` read.
+Its data opens with the `PsIIlibipu` marker. The kernel syscall object exports
+`__ps2_klibinfo__`, which `_lf_bind` and `_sceFsIobSemaMK` read.
 An explicit YAML pad preserves the zero-filled `0x30` bytes before the syscall
 block. Both compiler-only functions match without fallbacks.
 
@@ -2798,8 +2813,13 @@ record their vtable references earlier. Retail interleaves the type information
 with those vtables. A small virtual-base template example makes the pinned
 compiler record RTTI earlier, so the order depends on the class definitions and uses.
 Inside vector insertion, computing `newsize` on the growth path gives its retail
-`r2` location. The remaining local differences in this function are `olddata`
-and the three temporaries from the forward-copy loop.
+`r2` location. Both forward ranges call `copy` through an inline MSL copy
+implementation. This recovers the two retail call rows at offsets 696 and 740
+and removes the three loop temporaries from the caller's debug record. The
+remaining local difference is `olddata`, in `r20` here and `r2` in retail.
+Another MSL build retains the static copy symbol. Its precise PS2 template
+parameters remain unknown.
+[MSL copy in The Sims](https://github.com/simdecomp/sims1_mac_decomp/blob/b68997d401450d0684f3e34b42668fd9214a778f/asm/code/Slots.s#L1767).
 
 The static initializer comes from the explicit `ctype<wchar_t>` instantiation, whose
 facet id has an empty inline constructor, so `__sinit_iostream.cpp` only sets the

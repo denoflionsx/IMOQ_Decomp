@@ -347,6 +347,8 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
         report['metadata'].update(complete=not has_assembly, source_path=str(src))
         report['base_path'] = obj
         dependencies = image['source_dependencies'].copy()
+        if unit == 'msl/iostream':
+            dependencies.extend(str(header) for header in sorted(src.parent.iterdir()) if header.is_file() and not header.suffix)
         variables = {'raw': raw}
         if gcc:
             if src.suffix not in ('.c', '.S'):

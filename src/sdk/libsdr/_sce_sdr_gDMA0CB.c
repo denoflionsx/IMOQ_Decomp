@@ -1,0 +1,9 @@
+unsigned int _sce_sdr_gDMA0CB __attribute__((aligned(8))) = 0;
+unsigned int _sce_sdr_gDMA1CB = 0;
+unsigned int _sce_sdr_gIRQCB = 0;
+unsigned int _sce_sdr_transIntr0Hdr = 0;
+unsigned int _sce_sdr_transIntr1Hdr = 0;
+unsigned int _sce_sdr_spu2IntrHdr = 0;
+unsigned int _sce_sdr_transIntr0Arg = 0;
+unsigned int _sce_sdr_transIntr1Arg = 0;
+unsigned int _sce_sdr_spu2IntrArg = 0;

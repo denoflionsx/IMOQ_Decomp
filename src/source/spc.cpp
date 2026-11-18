@@ -1800,7 +1800,7 @@ void ccSpcShoutOperationName()
             if (!eventMng->puppetShow) {
                 if (spcOpnCnt == 20) {
                     strcpy(chatText, ccKanjiStrSeparate(chatActionStr, 5));
-                    strcat(chatText, ccKanjiStrSeparate(chatMenuStr, saveData->tactics + 1));
+                    strcat(chatText, ccKanjiStrSeparate(chatMenuStr, saveData->GetTactics() + 1));
                     strcat(chatText, ccKanjiStrSeparate(chatActionStr, 6));
                     ccChat->OpenChat(getPartyMenberChar(0), chatText);
                 }

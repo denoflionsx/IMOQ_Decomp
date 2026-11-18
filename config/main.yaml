@@ -319,9 +319,10 @@ segments:
   - [0x1f7520, .data, sdk/libvu0/sceVu0ApplyMatrix]
   - [0x1f7550, .data, sdk/libmpeg/_motionComp0]
   - [0x1f75f8, .data, sdk/libmpeg/_type2id]
-  - [0x1f76c0, .data, sdk/libmpeg/_initSeqAgain]
+  - [0x1f76c0, .data, sdk/libmpeg/_defStopDMA]
   - [0x1f7740, .data, sdk/libipu/setD4_CHCR]
-  - [0x1f77c0, .data, sdk/libkernl/sceResetttyinit]
+  - {start: 0x1f77c0, type: o, name: src/sdk/libkernl/RFU000_FullReset.s, section: .data, linker_section_order: .data}
+  - [0x1f77d0, .data, sdk/libkernl/sceResetttyinit]
   - [0x1f77d8, .data, sdk/libkernl/QueryIntrContext]
   - [0x1f7f80, .data, sdk/libkernl/topThread]
   - [0x1f7f88, .data, sdk/libkernl/kputchar]
@@ -334,6 +335,7 @@ segments:
   - [0x1f8688, .data, sdk/libkernl/supplement_crt0]
   - [0x1f86a0, .data, sdk/libkernl/setup]
   - [0x1f8e60, .data, sdk/libsdr/sceSdRemoteInit]
+  - {start: 0x1f8e78, type: o, name: src/sdk/libsdr/_sce_sdr_gDMA0CB.c, section: .data, linker_section_order: .data}
   - [0x1f8ec0, .data, sdk/libcdvd/CB_DelayTh]
   - [0x1fa930, .data, sdk/libcdvd/sceCdStInit]
   - [0x1fa938, .data, sdk/libpad/_send_to_iop]

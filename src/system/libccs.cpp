@@ -1872,6 +1872,15 @@ void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
     anmIndex = l_anmIndex;
 }
 
+void ccStream::NoteProcess()
+{
+    if (funcNoteProcess) {
+        for (ccAnmNote* note = noteRoot; note; note = note->next) {
+            funcNoteProcess(note);
+        }
+    }
+}
+
 static void ccStream_PlaySceneThread(ccTscb* tscb)
 {
     ccStream* ccsc;
@@ -1924,15 +1933,6 @@ inline void ccStreamDrawLayerList::OnFlip()
         l = dl->layer;
         if (--l->flipFlag < 0) {
             l->flipFlag = 0;
-        }
-    }
-}
-
-inline void ccStream::NoteProcess()
-{
-    if (funcNoteProcess) {
-        for (ccAnmNote* note = noteRoot; note; note = note->next) {
-            funcNoteProcess(note);
         }
     }
 }

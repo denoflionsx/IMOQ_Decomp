@@ -113,16 +113,6 @@ void _pictureSpatialScalableExtension(MpegDecoder*);
 void _pictureTemporalScalableExtension(MpegDecoder*);
 extern unsigned char _defIQM[64], _defNIQM[64];
 
-unsigned char _defIQM[64] __attribute__((aligned(64))) = {
-    8,  16, 16, 19, 16, 19, 22, 22, 22, 22, 22, 22, 26, 24, 26, 27, 27, 27, 26, 26, 26, 26, 27, 27, 27, 29, 29, 29, 34, 34, 34, 29,
-    29, 29, 27, 27, 29, 29, 32, 32, 34, 34, 37, 38, 37, 35, 35, 34, 35, 38, 38, 40, 40, 40, 48, 48, 46, 46, 56, 56, 58, 69, 69, 83,
-};
-
-unsigned char _defNIQM[64] __attribute__((aligned(8))) = {
-    16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
-    16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
-};
-
 void _initSeqAgain(MpegDecoder* decoder)
 {
     decoder->isMpeg2 = 0;

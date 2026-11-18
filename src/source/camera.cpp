@@ -60,6 +60,11 @@ static const unsigned short shakeCycleTbl[3] = { 8, 6, 4 };
 
 CAMERA* cameraList[4] = { &tcam, &tcam, &bcam, &ecam };
 
+static void SetSysView(ccCam* c)
+{
+    sysLayer.view->SetView(*c, 0);
+}
+
 #pragma opt_propagation off
 void ccThCamera(void* data)
 {
@@ -296,11 +301,6 @@ void setCameraCtrlType(int n)
 int checkCameraCtrlType()
 {
     return cameraControlType;
-}
-
-static inline void SetSysView(ccCam* c)
-{
-    sysLayer.view->SetView(*c, 0);
 }
 
 void cameraSet()

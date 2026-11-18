@@ -8,7 +8,7 @@ from pathlib import Path
 
 from elftools.elf.elffile import ELFFile
 
-from dwarf1 import (ATTRIBUTE_HIGH_PC, ATTRIBUTE_LANGUAGE, ATTRIBUTE_LOW_PC, ATTRIBUTE_RESTORE_SP, ATTRIBUTE_STMT_LIST,
+from dwarf1 import (ATTRIBUTE_GLOBAL_REFERENCES, ATTRIBUTE_HIGH_PC, ATTRIBUTE_LANGUAGE, ATTRIBUTE_LOW_PC, ATTRIBUTE_RESTORE_SP, ATTRIBUTE_STMT_LIST,
                     DwarfInfo, TAG_GLOBAL_FUNCTION, TAG_LOCAL_FUNCTION, ordered_graph)
 
 
@@ -61,7 +61,7 @@ def normalized_filename(filename):
 
 def raw_units(info, line_section, type_directories):
     files = {}
-    frames = {}
+    functions = {}
     unit_order = []
     line_tables = []
     for unit, entries in info.compilation_units():
@@ -88,11 +88,10 @@ def raw_units(info, line_section, type_directories):
             if entry.attribute(ATTRIBUTE_LOW_PC) is None or entry.attribute(ATTRIBUTE_HIGH_PC) is None:
                 continue
             key = (filename, entry.integer(ATTRIBUTE_LOW_PC), entry.integer(ATTRIBUTE_HIGH_PC))
-            if key in frames:
+            if key in functions:
                 raise ValueError(f'ambiguous function compilation unit: {key}')
-            attribute = entry.attribute(ATTRIBUTE_RESTORE_SP)
-            frames[key] = None if attribute is None else (attribute.form, attribute.value)
-    return files, frames, unit_order, {key: data for _, key, data in sorted(line_tables)}
+            functions[key] = (unit, entries, entry)
+    return files, functions, unit_order, {key: data for _, key, data in sorted(line_tables)}
 
 
 def report_raw_comparison(label, expected, actual, list_differences):
@@ -115,8 +114,8 @@ def report_raw_comparison(label, expected, actual, list_differences):
 def compare_details(reference_sections, build_sections, type_directories, list_differences, rendered_changes):
     reference_info = DwarfInfo(reference_sections['.debug'])
     build_info = DwarfInfo(build_sections['.debug'])
-    reference_files, reference_frames, reference_order, reference_lines = raw_units(reference_info, reference_sections.get('.line'), type_directories)
-    build_files, build_frames, build_order, build_lines = raw_units(build_info, build_sections.get('.line'), type_directories)
+    reference_files, reference_functions, reference_order, reference_lines = raw_units(reference_info, reference_sections.get('.line'), type_directories)
+    build_files, build_functions, build_order, build_lines = raw_units(build_info, build_sections.get('.line'), type_directories)
     complete = True
     for label, expected, actual in [('Compilation units', reference_order, build_order), ('Line tables', list(reference_lines), list(build_lines))]:
         matched = sum(left == right for left, right in zip(expected, actual))
@@ -133,9 +132,17 @@ def compare_details(reference_sections, build_sections, type_directories, list_d
         differences = report_raw_comparison(label, expected, actual, list_differences)
         if any(differences):
             complete = False
-    changed, missing, extra = report_raw_comparison('Functions (restore-SP)', reference_frames, build_frames, list_differences)
-    print(f'Restore-SP differences also rendered by DTK: {len(changed & rendered_changes)}/{len(changed)}')
-    return complete and not (changed or missing or extra)
+    for label, comparison in [('attributes', lambda info, unit, entries, function: info.function_records(unit, entries)),
+                              ('global references', lambda info, unit, entries, function: info.global_references(function.attribute(ATTRIBUTE_GLOBAL_REFERENCES))),
+                              ('restore-SP', lambda info, unit, entries, function: function.attribute(ATTRIBUTE_RESTORE_SP))]:
+        expected = {key: comparison(reference_info, *record) for key, record in reference_functions.items()}
+        actual = {key: comparison(build_info, *record) for key, record in build_functions.items()}
+        changed, missing, extra = report_raw_comparison(f'Functions ({label})', expected, actual, list_differences)
+        if label == 'restore-SP':
+            print(f'Restore-SP differences also rendered by DTK: {len(changed & rendered_changes)}/{len(changed)}')
+        if changed or missing or extra:
+            complete = False
+    return complete
 
 
 def main():
@@ -143,7 +150,7 @@ def main():
     parser.add_argument('reference', type=Path, nargs='?', default=Path('iso/SLUS_202.67'))
     parser.add_argument('build', type=Path, nargs='?', default=Path('build/SLUS_202.67.elf'))
     parser.add_argument('--list', action='store_true', help='list differing compilation units with their code ranges')
-    parser.add_argument('--detail', action='store_true', help='compare link order, line tables, type graphs and function restore-SP attributes')
+    parser.add_argument('--detail', action='store_true', help='compare link order, line tables, type graphs and function attributes')
     parser.add_argument('--type-dir', action='append', default=[], metavar='DIRECTORY',
                         help='select a filename directory component for type checks (repeatable; requires --detail)')
     args = parser.parse_args()

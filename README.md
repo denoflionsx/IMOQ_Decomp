@@ -22,13 +22,21 @@ Code progress includes libraries and excludes assembly fallbacks; it does not me
 
 The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
 All 4,396 function units have their original paths and PC ranges. Decomp-toolkit
-renders 4,347 identically. Five complete line tables match byte for byte, covering
-startup and the four linked CodeWarrior bridge functions. The full `.debug` and
-`.line` sections still differ. Run `python tools/compare_debug.py --detail --list`
-for the affected units.
+renders 4,347 identically. Comparing the DWARF attributes directly finds eight
+additional stack-restore differences and one global-reference ordering difference.
+In total, 4,338 function records match after resolving references.
+
+Of 213 game and engine files, 198 contain the retail type signatures with the
+correct multiplicities and six also emit them in retail order. Five complete line
+tables match byte for byte, covering startup and the four linked CodeWarrior
+bridge functions. Run `python tools/compare_debug.py --detail --list` for the
+remaining differences in `.debug` and `.line`.
 
 The five linked relocation tables contain all 125,833 retail sites and relocation
-types. A 64 KiB layout shift passes every site, including the ten VU relocations.
+types. All 125,789 sites with defined retail targets reference the same section and
+symbol base address. A 64 KiB layout shift passes every site, including the ten VU
+relocations. Moving SDK data independently also resolves all eight tested addresses
+from the original consumer objects.
 
 Hand-written assembly is excluded from both columns. That is 6,708 bytes of main's code: the game's native assembly (crt0, the kernel syscall gates in `RFU000_FullReset`, and the TLB and debug exception entries; 3,212 bytes) and newlib's R5900 `mem*` and `str*` routines, linked from their original assembly sources (3,496 bytes). objdiff's own report counts them: it gives main 883,124 of 886,336 bytes, with only the native assembly unmatched.
 

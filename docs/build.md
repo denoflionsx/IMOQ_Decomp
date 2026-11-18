@@ -268,9 +268,11 @@ python tools/compare_debug.py --detail --type-dir source --type-dir system
 ```
 
 The detailed comparison reads the DWARF 1 records directly. It checks compilation
-unit order, line table order and bytes, and stack-restore expressions. It also
-compares type membership, order and reference targets for the selected directories.
-Add `--list` to see which units differ.
+unit order and the order and bytes of every line table. For each function it
+compares the attribute forms, values and order, resolving sibling offsets, type
+signatures and references to file-scope variables. The report also breaks out
+stack-restore expressions and ordered global references. The directory filters
+apply to the file-level type comparisons. Add `--list` to see which units differ.
 
 For the complete retail dump, use [decomp-toolkit](https://github.com/encounter/decomp-toolkit).
 

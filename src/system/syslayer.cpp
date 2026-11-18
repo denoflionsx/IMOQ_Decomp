@@ -117,8 +117,8 @@ inline void* GetLayerWork(ccLayer* layer, unsigned int size0, unsigned int size1
         else {
             ccDrawPacket::checkAdrs = next;
             ccDrawPacket::checkSize = csize - sizeof(ccDrawPacketTag);
-            ccDrawPacket::checkRoot = &grpRoot;
             ccDrawPacket::checkTag = tag;
+            ccDrawPacket::checkRoot = &grpRoot;
         }
 
         return tag + 1;

@@ -947,24 +947,6 @@ static inline void SetEffLayerView(ccStream* ccs)
 
 class ccEffect;
 
-static ccStream* GetSceneStream(const char* name)
-{
-    ccStream* stream;
-    char ccsName[16];
-    int len;
-
-    stream = ccStream::GetCCSAdrsNE(name);
-    if (!stream) {
-        len = strlen(name);
-        strcpy(ccsName, name);
-        ccsName[len] = 'p';
-        ccsName[len + 1] = 0;
-        stream = ccStream::GetCCSAdrs(ccsName);
-    }
-
-    return stream;
-}
-
 static inline void EmitSceneHit(ccAnmNote* note, const float* angles, ccLayer* layer)
 {
     sceVu0FVECTOR rot;
@@ -1120,6 +1102,24 @@ static inline void EmitSceneTransfer(ccAnmNote* note, int type, ccLayer* layer)
 static char* DroppedEmptyName()
 {
     return "";
+}
+
+static ccStream* GetSceneStream(const char* name)
+{
+    ccStream* stream;
+    char ccsName[16];
+    int len;
+
+    stream = ccStream::GetCCSAdrsNE(name);
+    if (!stream) {
+        len = strlen(name);
+        strcpy(ccsName, name);
+        ccsName[len] = 'p';
+        ccsName[len + 1] = 0;
+        stream = ccStream::GetCCSAdrs(ccsName);
+    }
+
+    return stream;
 }
 
 static void Func_str8000(ccTscb* tscb)

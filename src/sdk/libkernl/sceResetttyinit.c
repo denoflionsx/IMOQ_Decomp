@@ -4,7 +4,6 @@
 
 #define INTC_STAT ((volatile unsigned int*)0x1000F000)
 
-char __ps2_klibinfo__[16] = "PsIIlibkernl2430";
 static int ttyinit __attribute__((section(".data"))) = 0;
 extern char _end;
 

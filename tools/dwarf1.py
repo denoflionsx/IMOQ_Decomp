@@ -31,7 +31,9 @@ ATTRIBUTE_STMT_LIST = 0x10
 ATTRIBUTE_LOW_PC = 0x11
 ATTRIBUTE_HIGH_PC = 0x12
 ATTRIBUTE_LANGUAGE = 0x13
+ATTRIBUTE_MANGLED_NAME = 0x200
 ATTRIBUTE_RESTORE_SP = 0x201
+ATTRIBUTE_GLOBAL_REFERENCES = 0x230
 
 
 FORM_SIZES = {1: 4, 2: 4, 5: 2, 6: 4, 7: 8}
@@ -194,6 +196,34 @@ class DwarfInfo:
 
     def type_sequence(self, entries):
         return [self.type_signature(entry.offset) for entry in entries if entry.tag in TYPE_TAGS]
+
+    def global_references(self, attribute):
+        """Resolve the ordered Metrowerks list of file-scope variable records."""
+        if attribute is None:
+            return None
+        targets = (self.entries_by_offset[offset] for (offset,) in struct.iter_unpack('<I', attribute.value))
+        return tuple((target.tag, target.name(), target.value(ATTRIBUTE_MANGLED_NAME), target.value(ATTRIBUTE_LOCATION),
+                      self.attribute_type_signature(target.attributes, ())) for target in targets)
+
+    def function_records(self, unit, entries):
+        """Preserve attribute order, values and forms independently of linked debug offsets."""
+        result = []
+        for entry in entries:
+            attributes = []
+            for attribute in entry.attributes:
+                number, value = attribute.number, attribute.value
+                if number == ATTRIBUTE_SIBLING:
+                    value = int.from_bytes(value, 'little') - unit.offset
+                elif number in (ATTRIBUTE_USER_TYPE, ATTRIBUTE_MODIFIED_USER_TYPE):
+                    value = (value[:-4], self.type_signature(int.from_bytes(value[-4:], 'little')))
+                elif number == ATTRIBUTE_GLOBAL_REFERENCES:
+                    value = self.global_references(attribute)
+                elif number == ATTRIBUTE_STMT_LIST:
+                    # The caller compares the referenced line table separately.
+                    value = None
+                attributes.append((number, attribute.form, value))
+            result.append((entry.tag, tuple(attributes)))
+        return result
 
 
 def ordered_graph(entries):

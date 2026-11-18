@@ -15,16 +15,13 @@ static sceSifClientData sceSd_gCd;
 
 static char __ps2_libinfo__[16] = "PsIIlibsdr  2400";
 static sceSifEndFunc sceSd_gEnd_func = 0;
-// From another library object, whose data is 8-aligned
-unsigned int _sce_sdr_gDMA0CB __attribute__((aligned(8))) = 0;
-unsigned int _sce_sdr_gDMA1CB = 0;
-unsigned int _sce_sdr_gIRQCB = 0;
-unsigned int _sce_sdr_transIntr0Hdr = 0;
-unsigned int _sce_sdr_transIntr1Hdr = 0;
-unsigned int _sce_sdr_spu2IntrHdr = 0;
-unsigned int _sce_sdr_transIntr0Arg = 0;
-unsigned int _sce_sdr_transIntr1Arg = 0;
-unsigned int _sce_sdr_spu2IntrArg = 0;
+
+extern unsigned int _sce_sdr_transIntr0Hdr;
+extern unsigned int _sce_sdr_transIntr1Hdr;
+extern unsigned int _sce_sdr_spu2IntrHdr;
+extern unsigned int _sce_sdr_transIntr0Arg;
+extern unsigned int _sce_sdr_transIntr1Arg;
+extern unsigned int _sce_sdr_spu2IntrArg;
 
 int sceSdRemoteInit(void)
 {

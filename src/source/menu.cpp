@@ -4842,7 +4842,12 @@ static int townChatAct[2] = { 9, 12 };
 // Chat command per order; 8..11 (strategy page) double as tactics
 static int btInChatAct[12] = { 0, 16, 17, 18, 15, 13, 14, 19, 7, 8, 9, 10 };
 
-// Party chat: greeting in town; orders and strategy in the field
+static inline void OpenChat(ccChar* c, char* m)
+{
+    ccChat->OpenChat(c, m);
+}
+
+// Town chat handles greetings. Field chat handles orders and strategy.
 void ccMenuCtrl::ChatMenu()
 {
     ccMenuList* ml;
@@ -4982,7 +4987,7 @@ void ccMenuCtrl::ChatMenu()
                     }
                 }
 
-                ccChat->OpenChat(plw.pw, ccKanjiStrSeparate(chatMenuStr, ml->select + 16));
+                OpenChat(plw.pw, ccKanjiStrSeparate(chatMenuStr, ml->select + 16));
                 CloseMenu();
                 break;
             case 1:
@@ -5074,7 +5079,7 @@ void ccMenuCtrl::ChatMenu()
 
                 strcpy(str, ccKanjiStrSeparate(chatActionStr, 5));
                 strcat(str, ccKanjiStrSeparate(chatMenuStr, ml->select));
-                ccChat->OpenChat(plw.pw, str);
+                OpenChat(plw.pw, str);
                 CloseMenu();
                 break;
             case 1:
@@ -5089,7 +5094,7 @@ void ccMenuCtrl::ChatMenu()
                     strcpy(str, ccKanjiStrSeparate(chatActionStr, 5));
                     strcat(str, ccKanjiStrSeparate(chatMenuStr, ml->select + 8));
                     strcat(str, ccKanjiStrSeparate(chatActionStr, 6));
-                    ccChat->OpenChat(plw.pw, str);
+                    OpenChat(plw.pw, str);
                     SetTactics(saveData, btInChatAct[ml->select + 8]);
                     CloseMenu();
                 }
@@ -5554,7 +5559,7 @@ void ccMenuCtrl::ChatMenu1()
 
                 strcat(str, ccKanjiStrSeparate(chatActionStr, 0));
                 strcat(str, ccKanjiStrSeparate(chatActionStr, 9));
-                ccChat->OpenChat(plw.pw, str);
+                OpenChat(plw.pw, str);
                 CloseMenu();
                 break;
             }
@@ -5577,7 +5582,7 @@ void ccMenuCtrl::ChatMenu1()
 
                 strcat(str, ccKanjiStrSeparate(chatActionStr, 0));
                 strcat(str, ccKanjiStrSeparate(chatActionStr, 7));
-                ccChat->OpenChat(plw.pw, str);
+                OpenChat(plw.pw, str);
                 CloseMenu();
                 break;
             }
@@ -5600,7 +5605,7 @@ void ccMenuCtrl::ChatMenu1()
 
                 strcat(str, ccKanjiStrSeparate(chatActionStr, 0));
                 strcat(str, ccKanjiStrSeparate(chatActionStr, 8));
-                ccChat->OpenChat(plw.pw, str);
+                OpenChat(plw.pw, str);
                 CloseMenu();
                 break;
             }
@@ -6011,7 +6016,7 @@ void ccMenuCtrl::ChatMenu3()
                 strcat(str, ccKanjiStrSeparate(chatActionStr, 1));
                 strcat(str, clist[ml->select]->base->name);
                 strcat(str, ccKanjiStrSeparate(chatActionStr, 10));
-                ccChat->OpenChat(plw.pw, str);
+                OpenChat(plw.pw, str);
                 break;
             case 5:
                 if (clist[ml->select] != plw.pw) {
@@ -6033,7 +6038,7 @@ void ccMenuCtrl::ChatMenu3()
                     strcat(str, ccKanjiStrSeparate(chatActionStr, 10));
                 }
 
-                ccChat->OpenChat(plw.pw, str);
+                OpenChat(plw.pw, str);
                 break;
             }
 
