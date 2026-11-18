@@ -6166,7 +6166,7 @@ ccEvMsgData* spcMsgPartyIn20[18] = {
     &spcMsgPartyIn20_17,
 };
 
-ccEvMsgData spcMsgPartyIn21_1 = { 0x100, 0, "O?\0Chain ged Ure maind?\0" "0\0" };
+ccEvMsgData spcMsgPartyIn21_1 = { 0x100, 0, "O?\0Chain ged Ure maind?\0" "0" };
 
 ccEvMsgData* spcMsgPartyIn21[18] = {
     0,
@@ -6714,7 +6714,7 @@ ccEvMsgData kusoMilkMsg[17] = {
 ccEvMsgData kusoRockerMsg[17] = {
     { 0, 0, "Baby!\0What do you need?\0\0" },
     { 0x1, 0, "Thank you, baby!\0Thanks to you, I've gotten\0all big, baby!\0" },
-    { 0x1, 0, "Even though I'm just a kid from\0the slums... you were kind, baby!\0Please take this, baby!\0" },
+    { 0x1, 0, "Even though I'm just a kid from\0the slums... you were kind, baby!\0Please take this, baby!\0\0" },
     { 0x1, 0, "Use that in the field and call\0me anytime, baby!\0\0" },
     { 0, 0, "On Saturday night, once I get\0started, you can't stop me, baby!\0\0" },
     { 0x1, 0, "Although I've gotten all big...\0baby, there's no need for two\0Rocker Grunties, baby!\0" },

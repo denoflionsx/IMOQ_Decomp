@@ -26,6 +26,7 @@ renders 4,354 identically. Comparing the DWARF attributes directly finds seven
 additional stack-restore differences and one global-reference ordering difference.
 In total, 4,346 function records match after resolving references.
 
+All 23,104 compiler-generated literal objects have their retail addresses and sizes.
 All 7,917 file-scope variables have their retail names, types, linkage and storage.
 Their order matches in 213 of 215 files. Of 213 game and engine files, 201 contain
 the retail type signatures with the correct multiplicities. Eight emit the full

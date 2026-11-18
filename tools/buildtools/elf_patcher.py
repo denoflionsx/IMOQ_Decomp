@@ -81,8 +81,8 @@ def align_small_data(data, minimum):
             struct.pack_into('<I', data, offset + 32, minimum)
 
 
-def local_symbols(data, exported_data, keep_local):
-    """Export requested definitions; keep ambiguous file-local names."""
+def local_symbols(data, assembly_references):
+    """Find file-local definitions referenced by linked assembly."""
     names = []
     elf = read_elf(data)
     for _, symbol in symbols(elf):
@@ -91,7 +91,7 @@ def local_symbols(data, exported_data, keep_local):
         if isinstance(symbol['st_shndx'], int) and elf.get_section(symbol['st_shndx']).name == '.discard':
             continue
         kind, name = symbol['st_info']['type'], symbol.name
-        if (kind == 'STT_FUNC' and name not in keep_local) or (kind == 'STT_OBJECT' and name in exported_data and not name.startswith('@')):
+        if kind in ('STT_FUNC', 'STT_OBJECT') and name in assembly_references and not name.startswith('@'):
             names.append(name)
     return names
 
@@ -528,10 +528,10 @@ def main():
         data_literals = {name: bytes.fromhex(value) for name, value in
                          (line.split() for line in args.data_literals.read_text().splitlines())}
     keep_local = set(args.keep_local_names.read_text().splitlines())
-    exported_data = set(args.globalize_names.read_text().splitlines()) - keep_local
+    assembly_references = set(args.globalize_names.read_text().splitlines()) - keep_local
     # Discard first, so only used literals need a binding.
     retail_data = set(args.strip_data.read_text().splitlines()) if args.strip_data else None
-    discard_unkept(data, set(args.keep_symbols.read_text().split()), args.keep_ctors, args.strip_sbss, retail_data, exported_data)
+    discard_unkept(data, set(args.keep_symbols.read_text().split()), args.keep_ctors, args.strip_sbss, retail_data, assembly_references)
     gone, bound_data = extern_sections(data, args.extern_section, data_literals)
     literals = {}
     if args.literals:
@@ -552,7 +552,7 @@ def main():
     args.output.write_bytes(data)
     for section in removed:
         arguments += ['--remove-section', section, '--remove-section', '.rel' + section]
-    arguments += [argument for name in local_symbols(data, exported_data, keep_local) for argument in ('--globalize-symbol', name)]
+    arguments += [argument for name in local_symbols(data, assembly_references) for argument in ('--globalize-symbol', name)]
     objcopy(args.output, arguments)
 
 

@@ -501,6 +501,10 @@ discarded. Unused inline copies and unowned vtables are removed; retained calls
 resolve to their owner. GNU objcopy demotes binding 13, so copying and renaming restore it.
 Duplicate overlay definitions receive an image suffix; maps retain original names.
 
+The link copy preserves compiler-local functions unless linked assembly refers to
+them by name. This restores the retail binding of 331 function symbols across the
+five images.
+
 The link uses `-nodead`: MWLD 2.4 crashes when dead-stripping with retail functions
 as roots, and 3.0b38/3.0b52 reject the assembly objects' symbol sizes. Link copies
 omit unused functions with their private literals, catalogs, debug and line sections.
@@ -2072,6 +2076,15 @@ Voice directories hold pairs of offsets and sizes. Declaring those tables
 pointer-free in Splat, and declaring the fountain equipment lists as signed
 shorts, removes 279 inferred pointers from the disassembly. The ten pointers in
 the fountain list directory still resolve to their respective lists.
+
+The retail symbol sizes distinguish the end of a string literal from alignment
+between literals. Item and equipment help contains three NUL-terminated lines,
+including empty ones. Mail and bulletin-board bodies explicitly terminate the
+last counted line. Short labels such as `YES` use the implicit C terminator.
+The menu reads three lines from item and equipment help, and the mail reader
+advances through the counted lines with `strchr`. Restoring those boundaries
+places all 23,104 compiler-generated literal objects at their retail addresses
+with their retail sizes.
 
 MWLD 2.4 is not established as the original linker version. `_gp`, overlay headers,
 initializer table starts, the empty exception table and the overlay address table are
