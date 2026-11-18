@@ -1,7 +1,8 @@
 # .hack//Infection
 
 Matching decompilation of the USA PlayStation 2 release, **SLUS_202.67**.
-The build reconstructs the main image and four overlays.
+The build links the main image and four overlays in one MWLD invocation. All five
+load images and their Metrowerks function catalogs match the USA release byte for byte.
 
 - [Build instructions](docs/build.md)
 - [Decompilation notes](docs/decompilation.md)
@@ -18,6 +19,12 @@ The build uses Splat, Ninja, MWCC, EE GCC, mwccgap, and MWLD, with objdiff and a
 | **Total** | **2,945,984** | **2,945,984** | **100%** |
 
 Code progress includes libraries and excludes assembly fallbacks; it does not measure data reconstruction. Initializer code is verified separately and excluded from these totals.
+
+The ELF contains all 4,396 retail function debug units with the original paths and
+PC ranges. Decomp-toolkit renders 4,347 identically. The startup assembly's DWARF
+and line table match byte for byte. The full `.debug` and `.line` sections still
+differ. Run `python tools/compare_debug.py --list` after building for the affected
+units. A 64 KiB shift passes all 125,833 retail relocation sites across the five images.
 
 Hand-written assembly is excluded from both columns. That is 6,708 bytes of main's code: the game's native assembly (crt0, the kernel syscall gates in `RFU000_FullReset`, and the TLB and debug exception entries; 3,212 bytes) and newlib's R5900 `mem*` and `str*` routines, linked from their original assembly sources (3,496 bytes). objdiff's own report counts them: it gives main 883,124 of 886,336 bytes, with only the native assembly unmatched.
 

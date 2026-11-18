@@ -486,8 +486,11 @@ Duplicate overlay definitions receive an image suffix; maps retain original name
 
 The link uses `-nodead`: MWLD 2.4 crashes when dead-stripping with retail functions
 as roots, and 3.0b38/3.0b52 reject the assembly objects' symbol sizes. Link copies
-omit unused functions, their private literals and catalogs, data that retail's link
-stripped, debug sections, and unselected `.ctor` entries. Explicit `.ctor` ownership retains the compiler's
+omit unused functions with their private literals, catalogs, debug and line sections.
+MWLD links the surviving DWARF and line tables with `-g`. The adapter preserves the
+native catalog section's link to its code section across GNU objcopy. File-level
+declarations for stripped data retain the compiler's location expression with
+address zero. Unselected `.ctor` entries are discarded. Explicit `.ctor` ownership retains the compiler's
 initializer pointers and their relocations; GCMN selects its three entries in
 retail order. The LCF writes `_overlay_group_addresses` after the empty exception
 table and places `errno`, a common symbol that `sdk/libc/errno.c` defines, after the
@@ -1383,9 +1386,9 @@ MWCC folds a run of consecutive equality tests in an `||` chain into one unsigne
 `ccEff::Draw` reserves its packet through an inferred `zzGetWork` inline, as fade and
 shadow do; `dl` coalesces into the inline's result, giving retail's saved-register order
 and its `r2` record. Texture and CLUT uploads use `MakePacketLoadData`, and the locals
-follow the DWARF order. Its depth-clip compare loads `bboxClipMin[3]` before
-`s->m0[3][3]` and keeps the depth in `$f0` only when one float local holds both bounds
-in turn; that local is not in the DWARF and is labelled `FAKEMATCH`.
+follow the DWARF order. Inline getters for the two depth bounds preserve the load
+of `bboxClipMin[3]` ahead of `s->m0[3][3]`, keep the depth in `$f0` and reproduce
+the complete retail local record.
 
 MWCC treats an inline-asm `ldl`/`ldr` destination as an input. A register that such an
 instruction reads before any visible definition stays live from function entry, so no
@@ -1412,13 +1415,18 @@ things in the sources depend on it.
 Game sources and headers (`source`, `system`) carry the path retail's debug records
 hold for their folder. Other headers and C includes carry their path in this
 repository (`include/libgraph.h`): retail has no record of where they were. The
-directive keeps line numbers as they are, names the file in debug records, and keeps
-the real path out of the compiler's heap, so neither the records nor the code depend
-on the checkout. Compiler messages still name the real file. A new file needs the
+directive keeps line numbers as they are and names the file in debug records.
+The compiler also allocates its working-directory path. Rebuilding the same
+prefix from two checkout paths produced different PCHs and reordered type
+records despite identical code. Both the prefix and ordinary compilation now run
+from a fixed-length temporary working-directory name with links into the checkout.
+Two independent builds in different directories produced byte-identical complete
+ELFs. Compiler messages still identify the source. A new file needs the
 line too; without it the unit's code can change with the checkout path again.
-`src/mw` and `src/msl` (MWCC 3.0, which has no extension) and `src/sdk` (EE GCC) have
-none: the unmodified compiler's own handling of a path on a main file's first line
-moves code (24 units did when tried).
+`mw/gcc_wrapper.c` and `msl/iostream.cpp` also use the 3.0.1 extension. Their
+first lines give the CodeWarrior and MSL installation paths in retail. Other
+Metrowerks runtime sources use stock 3.0 and the SDK uses EE GCC. An earlier
+trial of main-file path directives with the unmodified compiler changed code in 24 units.
 
 **`#pragma stale_hascall`** states what a numeric literal's node found in reused
 memory. MWCC never sets a float constant's `hascall` byte, and loads a constant
@@ -1507,6 +1515,15 @@ into its only caller, so either leaves this trace and nothing in the image; an `
 function that is only expanded leaves none. The debug records hold no entry for a
 function without code, so only its place and frame size are known.
 
+Comparing the linked vendor stack-restore expressions finds twelve differences.
+The eleven functions above and `ccThSaveSys` differ in that attribute. All other
+saved-register expressions in those records match. These twelve are separate
+from the 49 functions with different rendered locals. All 7,917 file-scope
+variable-location records have their retail addresses, including the stripped ones.
+The 4,397 line tables start at their retail PCs. Only the startup assembly's
+complete line table is byte-identical. The C/C++ line numbers still describe
+the current reconstructed source layout.
+
 ## The prefix header
 
 Retail compiled the game against a precompiled header that held the engine's headers.
@@ -1534,9 +1551,12 @@ MWCC's 128-bit types in `eetypes.h`, 64-bit integers spelled `u_long` and `slong
 as retail records it (`void*`), `libvu0.h` without KH1's `f32` and static-helper
 declaration, and no `isceSifSetDChain` prototype in `sif.h` (retail's library calls it
 undeclared). `libgp.h` is left out: the
-game never links libgp, and it alone would add 449 names. Table units then begin at
-`@317`, against retail's `@662` to `@1018`; the engine headers still lack about 345 names
-(inline bodies, destructors defined in their classes). By-value DMA tags are `sceDmaTag`,
+game never links libgp, and it alone would add 449 names. `libmc.h` enters through
+`source/mcard.h`. Putting it in the prefix merges the three independent
+`char[64]` filename types and the two matrix types in `sceMcIconSys` that retail
+keeps separate. Current table units can begin at `@314`, against retail's
+`@662` to `@1018`. Missing declarations and inline definitions in the engine headers
+still affect the compiler's name counter. By-value DMA tags are `sceDmaTag`,
 since the SDK aligns that typedef, not `struct _sceDmaTag`. The EE GCC library units take
 the SDK's prototypes; the SIF command unit keeps its own packet structs, whose signed
 function code its interrupt handler's registers need. Retail's libcc3d saw other headers: its `ccCam` has no
@@ -1572,6 +1592,18 @@ type moves it (each debug entry alone takes 0x4D0 bytes). Identifier lengths and
 change nothing. The `@anonN` names of unnamed types follow the same order. Only the original
 headers' exact declarations reproduce retail's order.
 
+Of the 213 linked game and engine file units, 198 have the retail multiset of
+type signatures, including multiplicities. Named types compare by tag and name,
+arrays by bounds and element type, and anonymous types by structure. The ordered
+graph check also compares the member records and their reference targets. Six units emit the
+signatures in retail order. The five that reproduce the ordered records and
+type-reference targets are `oakdebug`, `evWav2`, `evWav4`, `skilltbl`, and `charitem`.
+`evWav3` has the ordered signatures but refers to distinct, equal-shaped array
+entries. `charitem.cpp` gets its declarations through its own header. Fourteen of
+the fifteen remaining membership discrepancies include unreferenced retail array
+types. In `world.cpp`, the missing `FRACTAL2` type belongs to `WORLD::MakeHill`'s
+missing `fractal` local.
+
 ## Retail evidence
 
 The ELF contains DWARF 1, symbols, relocations, and `D:\usr\RpgUS\prog` paths.
@@ -1601,13 +1633,12 @@ in-class body its labels (an `if` two or three, a loop five) whether or not the 
 is used. Named types, prototypes, typedefs and bodies without control flow use none; a
 compiled function uses four and more.
 
-No unit agrees yet. Table units, which make no names of their own, start at `@1` in ours
-and at `@663` (`spcchat`) to `@1019` (`mailtbl`) in retail. System units start 630 to
-660 higher than ours and most game units 930 to 1,000: every retail unit read common
-headers worth about 650 names, and the game headers added about 300, where all of our
-`system` and `source` headers together make 333. Inside a unit the difference steps
-wherever the two sources create different temporaries between two literals (54 times in
-`menu`). A unit has the original's shape only when its numbers equal retail's.
+Before the prefix was reconstructed, table units began at `@1` against retail's
+`@663` in `spcchat` and `@1019` in `mailtbl`. System units began 630 to 660 names
+higher in retail and most game units began 930 to 1,000 higher. This gave the
+initial estimate of about 650 names from common headers and 300 from game headers.
+The current prefix accounts for part of that gap. Within a unit the difference
+changes wherever the two sources create different temporaries between two literals.
 
 The debug records name ten headers that own functions (`eventarea.h`, `roottown.h`,
 `fellow.h`, `entctrl.h`, `enemy.h`, `enesub.h`, `boss.h`, `bosseff.h`, `effect2.h`,
@@ -1926,12 +1957,19 @@ small data for overlay units would hold overlay addresses as numbers.
 word that retail does not relocate takes `MIPS_NONE` instead: short strings,
 colors, and TLB entries can read as addresses.
 
-Padding main by 0x100 ahead of `system/main.cpp` and relinking moves every one of
-retail's 113,230 EE relocation sites with its target in all five images: words, jumps,
-GP-relative offsets and HI16/LO16 pairs (each low half paired with the `lui` that
-writes its base register, not by record order). Retail's ten VU-address records stay
-put, as they should: VU addresses come from `ccInitDL.dsm`, not the image layout.
-MWLD receives no fixed address.
+An earlier check padded main by 0x100 ahead of `system/main.cpp` and verified
+113,230 EE relocation sites across the five images. It covered words, jumps,
+GP-relative offsets and HI16/LO16 pairs by pairing each low half with the `lui`
+that writes its base register. The ten VU addresses from `ccInitDL.dsm` stayed fixed.
+
+A second check inserted 64 KiB directly after `_root` and compared all five
+rebuilt images against all 125,833 relocation entries in the retail ELF. All
+entries passed, including ten VU address records and 44 references with undefined
+retail symbol slots. The check also covered 47 linker boundary symbols, the overlay
+headers and 17 address fields that have no retail relocation. Every changed byte
+outside the inserted padding was accounted for. Relinking the same objects checked
+26,386 DWARF PC bounds, 7,029 storage addresses, 991 stripped locations at zero,
+137,898 line rows and all 4,519 catalog entries.
 
 MWLD 2.4 is not established as the original linker version. `_gp`, overlay headers,
 initializer table starts, the empty exception table and the overlay address table are
@@ -2731,9 +2769,25 @@ when its address is used, as `sentry`'s out-of-line constructor does; an unnamed
 parameter records nothing. `__vector_deleter` clears and frees out of class, as SOCOM 1's
 MSL records place them; `clear`'s pointer arithmetic completes the `range_map` entries.
 `basic_string` allocates its `CharArray` through a rebound allocator, retail's fifth
-`allocator`. Still missing: `ctype<char>`, `openmode`, `seekdir` and the
-`char[4]`/`char[12]` locals. They need MSL functions whose bodies are unknown. The `streambuf`, `codecvt` and `ctype` virtuals are labelled stand-ins. The
-modern build defines `locale`'s members and the facet ids that MSL's other units hold.
+`allocator`. Stream initialization obtains the fill character from the locale facet.
+The narrow and wide file-buffer specializations contribute `ios_base::openmode`,
+`ios_base::seekdir`, six `char[12]` entries and two `char[4]` entries. The
+`ctype<char>` specialization also has its recorded base and members.
+These complete the five previously missing type signatures. The surviving four
+functions still occupy their original 1,232 bytes. The reconstructed file-buffer
+virtuals cover unbuffered character I/O and stateful conversion. Their complete
+original implementations remain unknown because retail discarded them. Related
+MSL implementations corroborate the seek, read and unshift operations.
+[PS2 file-buffer seek](https://github.com/Dorgengoa/RGDecomp/blob/main/src/main/libc/FilebufSeekoff_104750.c),
+[PS2 file-buffer read](https://github.com/Dorgengoa/RGDecomp/blob/main/src/main/libc/FilebufReadChar_105fe0.c),
+[MSL unshift](https://github.com/ThemeParkWorldDecomp/tpw-decomp/blob/6b920ac65382a7285522adea2dfde9b5597c6b7d/src/game/MslSupport.cpp).
+
+The file unit contains the same 63 file-scope symbols as retail. The outstanding
+RTTI difference is their order. Both pinned compilers batch the type records
+after the functions. Retail interleaves them with the corresponding vtables.
+Inside vector insertion, computing `newsize` on the growth path gives its retail
+`r2` location. The remaining local differences in this function are `olddata`
+and the three temporaries from the forward-copy loop.
 
 The static initializer comes from the explicit `ctype<wchar_t>` instantiation, whose
 facet id has an empty inline constructor, so `__sinit_iostream.cpp` only sets the
@@ -3341,8 +3395,9 @@ which retail's library does not have; small-data addressing is disabled.
 The unmodified released compiler reproduces `__end__catch` and
 `__throw_catch_compare` directly; 3.0.1 differs in their delay slots.
 This supports the runtime profile without establishing the compiler for
-other units. `mw/gcc_wrapper` and `msl/iostream` compile to the same objects with
-3.0 and 3.0.1, so both library directories use 3.0; `gcc_wrapper` is the game project's
+other units. `mw/gcc_wrapper` and `msl/iostream` compile their surviving
+functions identically with 3.0 and 3.0.1. They use 3.0.1 to emit the recorded
+main-file paths. `gcc_wrapper` is the game project's
 own file, ahead of `system` in the link, and keeps source order. `__SetupFrameInfo` returns void;
 treating its incidental final register value as a pointer changes
 call-argument scheduling. Catch offsets are 64-bit `long` on EE.
@@ -4187,7 +4242,9 @@ no record for an implicit destructor. These rules place the remaining vtables:
   after `WORLD_MAN::GO`, where `WORLD_MAN::Draw` is defined: it calls both, `ccThFieldDisp`
   inlines it, and the link drops its copy.
 - `effect2`: `ccEffectElement::Main` and `ccDrawElement::Draw` are pure (retail's slots are
-  null), and `ccDrawElement` declares its destructor before `Main`, `ccFallElement` after.
+  null). `ccDrawElement` has an implicit destructor and declares `Main` inline, with the
+  body in its original source position. This emits the base and derived vtables in
+  retail order and accounts for the absence of a destructor debug unit.
   `ccMoveElement::Main`, `ccLightBallElement::Draw` and `ccEnergyGrowElement::Main` are
   `inline` definitions in `effect2.cpp`, the file retail's records name for them.
 - `entctrl`: `ccEntryObj::main` is inline and follows `deleteEnemy`, so the first function

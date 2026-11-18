@@ -1,3 +1,4 @@
+#line 2 "C:\\CodeWarrior\\PS2 Support\\gcc_wrapper.c"
 // Adapted from recvx-decomp. Copyright (c) 2024-2026 AshfordFamily.
 // MIT license: licenses/recvx-MIT.txt.
 

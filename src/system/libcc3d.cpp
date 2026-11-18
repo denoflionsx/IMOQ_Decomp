@@ -2060,18 +2060,23 @@ inline void* zzLayerGetWork(ccLayer* l, int size)
     return l->packetCtrl.GetWork(size);
 }
 
-// Switches to a fresh vertex buffer once; returns the source
-static inline ccModelDmaVertex* SetupVertex(ccDrawModelParam* param, ccModelDmaVertex*& v1, int& ok)
+static inline ccModelDmaVertex* VertexDataOf(ccDrawModelParam* param)
+{
+    return param->vertexData;
+}
+
+// Switches to a fresh vertex buffer once
+static inline int SetupVertex(ccDrawModelParam* param, ccModelDmaVertex*& v0, ccModelDmaVertex*& v1)
 {
     unsigned int size;
-    ccModelDmaVertex* v0;
+    int ok;
 
     if (!(param->rwflag & 1)) {
         size = (param->vertexNum * sizeof(ccModelDmaVertex) + 15) & ~15;
         v1 = (ccModelDmaVertex*)zzLayerGetWork(param->layer, size);
         if (v1) {
             ((u_long128*)v1)[(size >> 4) - 1] = 0;
-            v0 = param->vertexData;
+            v0 = VertexDataOf(param);
             param->rwflag |= 1;
             param->vertexData = v1;
             param->dmaTagData = 0;
@@ -2082,12 +2087,12 @@ static inline ccModelDmaVertex* SetupVertex(ccDrawModelParam* param, ccModelDmaV
         }
     }
     else {
-        v1 = param->vertexData;
+        v1 = VertexDataOf(param);
         ok = 1;
         v0 = v1;
     }
 
-    return v0;
+    return ok;
 }
 
 void ccMorpher::Modify(ccDrawModelParam* param)
@@ -2107,14 +2112,12 @@ void ccMorpher::Modify(ccDrawModelParam* param)
     ccMorphTarget* tbl;
     int num;
     int vnum;
-    int ok;
 
     if (!targetNum) {
         return;
     }
 
-    v0 = SetupVertex(param, v1, ok);
-    if (!ok) {
+    if (!SetupVertex(param, v0, v1)) {
         return;
     }
 
@@ -2449,6 +2452,16 @@ inline void* zzGetWork(ccDrawPacketCtrl* c, int size)
     return c->GetWork(size);
 }
 
+static inline float ClipMinDepth(ccView* view)
+{
+    return view->bboxClipMin[3];
+}
+
+static inline float ClipMaxDepth(ccView* view)
+{
+    return view->bboxClipMax[3];
+}
+
 // Camera-facing sprite via the VU1 effect microprogram
 void ccEff::Draw(unsigned short patNum)
 {
@@ -2463,7 +2476,6 @@ void ccEff::Draw(unsigned short patNum)
     ccLayer* layer;
     ccView* view;
     ccEffPac0* dl;
-    float lim;
 
     t = Ftoi0(transparency * (int)pat[patNum].transparency) >> 5;
     if (t < 0) {
@@ -2489,9 +2501,7 @@ void ccEff::Draw(unsigned short patNum)
     sceVu0TransMatrix(s->m0, s->m0, pos);
     sceVu0MulMatrix(s->m0, view->world_screen, s->m0);
 
-    // FAKEMATCH: shared local
-    lim = view->bboxClipMin[3];
-    if (!(s->m0[3][3] < lim) && (lim = view->bboxClipMax[3], s->m0[3][3] <= lim)) {
+    if (!(s->m0[3][3] < ClipMinDepth(view)) && s->m0[3][3] <= ClipMaxDepth(view)) {
         dl = (ccEffPac0*)zzGetWork(&layer->packetCtrl, sizeof(ccEffPac0));
         if (dl) {
             *(u_long128*)&dl->nextTag1 = 0;
@@ -3970,10 +3980,6 @@ void ccModel::Draw(ccDrawModelParam* param)
     }
 }
 
-void ccModifier::Modify(ccDrawModelParam* param)
-{
-}
-
 void ccObj::Draw(float tp)
 {
     unsigned int f;
@@ -4108,8 +4114,8 @@ void ccModel::DrawBoneType(ccDrawModelParam* param)
     ccDma* dp;
     S* s;
     int i;
-    ccDma* dp0;
     ccMaterial* mat;
+    ccDma* dp0;
     float fog;
     unsigned int fogCol;
     ulong test1;
@@ -4124,8 +4130,8 @@ void ccModel::DrawBoneType(ccDrawModelParam* param)
 
     dp0 = dp;
     s = (S*)ccSpadAlloc(sizeof(S));
-    mat = mmat->GetMaterial();
-    param->t = mat->transparency * param->transparency;
+    mat = mmat->material; // UNUSED: for DWARF
+    param->t = mmat->material->transparency * param->transparency;
     sceVu0MulMatrix(s->localLight, param->lightNormal, *param->local_world);
     s->localLight[0][3] = s->localLight[1][3] = s->localLight[2][3] = 0.0f;
     s->localLight[3][0] = s->localLight[3][1] = s->localLight[3][2] = 0.0f;

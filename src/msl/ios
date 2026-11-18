@@ -60,6 +60,7 @@ public:
     {
     }
 
+    void init(void* sb);
     void clear(iostate state);
     void __call_callbacks(event ev);
 
@@ -88,12 +89,15 @@ public:
 }; /* size 0x10 */
 
 template <class charT, class traits = char_traits<charT> > class basic_ostream;
+template <class charT, class traits> class basic_streambuf;
 
 template <class charT, class traits = char_traits<charT> > class basic_ios : public ios_base {
 public:
     virtual ~basic_ios()
     {
     }
+
+    void init(basic_streambuf<charT, traits>* sb);
 
     /* 0x40 */ basic_ostream<charT, traits>* tiestr_;
     /* 0x44 */ charT fill_;

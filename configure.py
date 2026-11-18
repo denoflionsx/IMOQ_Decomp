@@ -19,7 +19,7 @@ from splat.scripts import split
 from splat.util import symbols
 from tools.buildtools.elf_patcher import CROSS, read_elf, read_symbol_names, restore_names, symbols as elf_symbols
 from tools.buildtools.mwcc import source_lines
-from tools.setup import DVP_ASSEMBLER, GCC_TOOLCHAINS, LINKER, MWCC_TOOLCHAINS
+from tools.setup import DVP_ASSEMBLER, GCC_TOOLCHAINS, LINKER, MW_ASSEMBLER, MWCC_TOOLCHAINS
 
 TARGETS = {
     'main': 'SLUS_202.67', 'gcmn': 'GCMN.PRG', 'demo': 'DEMO.PRG',
@@ -37,9 +37,10 @@ MWCC_DEFAULT = dict(version='3.0.1', flags='-O2,p -inline auto,level=8', prefix=
 RETAIL_DATA = 'build/retail_data.txt'
 MWCC_UNITS = {
     'mw/': dict(version='3.0', prefix=None, flags='-O3,p -inline on,deferred -sdatathreshold 0 -RTTI on -pragma "tailcall off" -sym off'),
-    'mw/gcc_wrapper': dict(flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
+    'mw/gcc_wrapper': dict(version='3.0.1', flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
     # Metrowerks built MSL against newlib 1.8's headers.
     'msl/': dict(version='3.0', prefix=None, flags='-O4,p -inline auto,level=8 -RTTI on -Cpp_exceptions on -wchar_t on -DNEWLIB_1_8'),
+    'msl/iostream': dict(version='3.0.1'),
     'source/dtmenu': dict(flags='-O2,p -inline auto,level=8 -sym off'),
     'source/mwUtils_PS2': dict(flags='-O2,p -inline auto,level=8 -lang c++'),
     # libcc3d's own view of the engine headers (LIBCC3D_IMPL).
@@ -269,6 +270,8 @@ def build_target(ninja, target, basename, entries):
         obj = Path('build', str(path) + '.o')
         if str(obj) in link_objects and kind == 'vutext':
             ninja.build(str(obj), 'dvp_as', str(path), implicit=[DVP_ASSEMBLER, 'tools/buildtools/dvp_as.py'])
+        elif kind == 'hasm' and unit == 'source/crt0':
+            ninja.build(str(obj), 'mw_as', str(path), implicit=[WIBO, MW_ASSEMBLER, 'tools/buildtools/mw_as.py'])
         elif str(obj) in link_objects:
             alignment = seg.align or (min(16, seg.vram_start & -seg.vram_start) if seg.vram_start else 1)
             align = ' '.join(f'--align-section={s}:{alignment if s == section else 1}'
@@ -299,7 +302,7 @@ def build_target(ninja, target, basename, entries):
     safe_names = declared_symbols(target)
     duplicate_names = {re.sub(r'_[0-9A-F]{6,8}$', '', n) for n in safe_names if re.search(r'_[0-9A-F]{6,8}$', n)} & safe_names
     source_dependencies = sorted({WIBO, CROSS + 'as', CROSS + 'objcopy',
-                                  'tools/buildtools/mwcc.py', 'tools/setup.py', PATCHER,
+                                  'tools/buildtools/mwcc.py', 'tools/buildtools/mwcc_run.py', 'tools/setup.py', PATCHER,
                                   *map(str, symbol_name_files(target)),
                                   *map(str, Path('include').rglob('*.h')),
                                   *map(str, Path('tools/mwccgap/mwccgap').glob('*.py'))})
@@ -433,14 +436,24 @@ def modern_layout(by_target):
     shared = [re.sub(r'\s*//.*$', '', line).strip() for line in Path('config/undefined_syms.txt').read_text().splitlines() if '=' in line]
     text, data, bss = '.text .text.*', '.rodata .rodata.* .data .data.* .sdata .sdata.* .vutext .vudata', '.sbss .sbss.* .bss .bss.* COMMON'
     init = '.init_array .init_array.* .ctors .ctors.*'
+    iostream = 'build/modern/src/msl/iostream.cpp.o'
 
-    def place(objects, sections, keep=False):
-        return [f'KEEP("{obj}"({sections}))' if keep else f'"{obj}"({sections})' for obj in objects]
+    def place(objects, sections):
+        entries = []
+        for obj in objects:
+            entry = f'"{obj}"({sections})'
+            if obj == iostream:
+                # MWCC suppresses stream initialization. GCC emits a startup routine for it.
+                if sections != init:
+                    entries.append(entry)
+            else:
+                entries.append(f'KEEP({entry})')
+        return entries
 
     main = by_target['main']
     body = place(main, text) + place(main, data)
     # As in the matching layout: initializer table, exception table, overlay address table, then bss.
-    body += ['. = ALIGN(0x10);', '__static_init = .;', *place(main, init, True), '__static_init_end = .;', '. = ALIGN(0x10);',
+    body += ['. = ALIGN(0x10);', '__static_init = .;', *place(main, init), '__static_init_end = .;', '. = ALIGN(0x10);',
              '_gp = . + 0x8000;', '__exception_table_start__ = .;', '__exception_table_end__ = .;',
              '_overlay_group_addresses = .;', 'LONG(ADDR(.main));', 'LONG(0);', '__data_end = .;', *place(main, bss), '. = ALIGN(0x80);']
     lines = ['ENTRY(ENTRYPOINT)', *shared,
@@ -454,13 +467,13 @@ def modern_layout(by_target):
         header = [f'LONG(0x336F574D); LONG({number}); LONG(ADDR(.{target}));',
                   *(f'LONG(_{target}_{name});' for name in ('text_size', 'data_size', 'bss_size', 'init_start', 'init_end')), region]
         body = [*header, f'_{target}_text_start = .;', *place(objects, text), '. = ALIGN(0x80);', f'_{target}_data_start = .;',
-                *place(objects, data), '. = ALIGN(0x10);', f'_{target}_init_start = .;', *place(objects, init, True),
+                *place(objects, data), '. = ALIGN(0x10);', f'_{target}_init_start = .;', *place(objects, init),
                 f'_{target}_init_end = .;', '. = ALIGN(0x80);', f'_{target}_bss_start = .;', *place(objects, bss), '. = ALIGN(0x80);',
                 f'_{target}_text_size = _{target}_data_start - _{target}_text_start;',
                 f'_{target}_data_size = _{target}_bss_start - _{target}_data_start;', f'_{target}_bss_size = . - _{target}_bss_start;']
         lines += [f'\t\t.{target}', '\t\t{', *(f'\t\t\t{line}' for line in body), '\t\t}']
     # Exceptions halt in the modern runtime, so there is nothing to unwind.
-    lines += ['\t}', '\t_end = .;', '\t/DISCARD/ : { *(.comment) *(.pdr) *(.mdebug*) *(.gnu.attributes) *(.MIPS.abiflags) *(.reginfo) '
+    lines += ['\t}', '\t_end = .;', f'\t/DISCARD/ : {{ "{iostream}"({init}) *(.comment) *(.pdr) *(.mdebug*) *(.gnu.attributes) *(.MIPS.abiflags) *(.reginfo) '
               '*(.note*) *(.eh_frame) *(.gcc_except_table*) }', '}']
     return '\n'.join(lines) + '\n'
 
@@ -472,18 +485,19 @@ def build_modern(ninja, sources):
     ninja.rule('modern_cc', '$compiler $modern_flags -MD -MF $out.d -c $in -o $out', description='MODERN $in', depfile='$out.d', deps='gcc')
     ninja.rule('modern_as', f'{MODERN_ASSEMBLER} -o $out $in', description='MODERN AS $in')
     ninja.rule('modern_strip', 'mips-linux-gnu-strip -N dummy-symbol-name -o $out $in', description='MODERN STRIP $in')
+    ninja.rule('modern_mwas_object', 'llvm-objcopy -R .debug -R .line $in $out', description='MODERN MW AS OBJECT $in')
     ninja.rule('modern_cpp_as', '$compiler $modern_flags -x assembler-with-cpp -c $in -o $out', description='MODERN AS $in')
-    ninja.rule('modern_ld', f'{MODERN_LINKER} -T $script -Map $map -o $out $in', description='MODERN LD $out')
+    ninja.rule('modern_ld', f'{MODERN_LINKER} --gc-sections -T $script -Map $map -o $out $in', description='MODERN LD $out')
     built = {}
     for unit, src in units.items():
         obj = f'build/modern/{src}.o'
         # The prefix header, as text, for the C++ units that MWCC compiles against it.
         prefix = (src.suffix.lower() == '.cpp' and not unit_settings(GCC_UNITS, unit)
                   and unit_settings(MWCC_UNITS, unit, MWCC_DEFAULT)['prefix'])
-        # MSL throws and catches; MWCC accepts that with exceptions off, GCC needs them on.
-        exceptions = ' -fexceptions' if unit.startswith('msl/') else ''
+        # GCC needs exceptions for MSL and separate sections to discard the unused stream functions.
+        extra_flags = ' -fexceptions -ffunction-sections -fdata-sections' if unit.startswith('msl/') else ''
         ninja.build(obj, 'modern_cc', str(src), implicit=['include/labels.inc', 'include/gte_macros.inc'],
-                    variables={'compiler': MODERN_COMPILERS[src.suffix.lower()] + exceptions + (f' -include {prefix}' if prefix else '')})
+                    variables={'compiler': MODERN_COMPILERS[src.suffix.lower()] + extra_flags + (f' -include {prefix}' if prefix else '')})
         built[unit] = obj
     runtime = 'build/modern/src/modern/runtime.c.o'
     ninja.build(runtime, 'modern_cc', 'src/modern/runtime.c', variables={'compiler': MODERN_COMPILERS['.c']})
@@ -492,7 +506,11 @@ def build_modern(ninja, sources):
         rel = Path(entry['path']).relative_to('build')
         unit = str(rel.relative_to('src').with_suffix('').with_suffix('')) if rel.parts[0] == 'src' else None
         obj = built.get(unit)
-        if obj is None and rel.suffixes[-2:] == ['.dsm', '.o']:
+        if unit == 'source/crt0':
+            # GNU ld rejects the original assembler's vendor debug sections.
+            obj = f'build/modern/{rel}'
+            ninja.build(obj, 'modern_mwas_object', entry['path'])
+        elif obj is None and rel.suffixes[-2:] == ['.dsm', '.o']:
             # VU microcode: ee-dvp-as's object, its symbols rewritten locals first as ld requires.
             obj = f'build/modern/{rel}'
             ninja.build(obj, 'modern_strip', entry['path'])
@@ -679,18 +697,21 @@ def configure(noclean, objdiff, modern):
         ninja.variable('python', shlex.quote(str(python)))
         ninja.variable('asflags', AS_FLAGS)
         ninja.rule('ee_as', '${cross}as $asflags $align -o $out $in', description='AS $in')
+        ninja.rule('mw_as', f'$python -m tools.buildtools.mw_as {WIBO} {MW_ASSEMBLER} $in $out', description='MW AS $in')
         ninja.rule('dvp_as', f'$python -m tools.buildtools.dvp_as --assembler {DVP_ASSEMBLER} $in $out', description='DVP AS $in')
         compile_command = (f'$python -m tools.buildtools.mwcc --compiler $compiler --wibo {WIBO} '
                            f'$assembly $names --source $in --output $out --raw $raw -- {BASE_FLAGS} $flags $link_command')
         ninja.rule('mwcc', compile_command, description='MWCC $in', depfile='$out.d', deps='gcc')
-        ninja.rule('mwcc_pch', f'MWCIncludes=include {WIBO} $compiler {BASE_FLAGS} $flags -lang c++ -precompile $out $in',
+        ninja.rule('mwcc_pch', f'$python -m tools.buildtools.mwcc_run {WIBO} $compiler {BASE_FLAGS} $flags -lang c++ -precompile $out $in',
                    description='MWCC PCH $in')
         profile = MWCC_TOOLCHAINS[MWCC_DEFAULT['version']]
         prefix_compiler = profile.get('recomp', profile['compiler'])
         prefixes = {settings['prefix'] for settings in (MWCC_DEFAULT, *MWCC_UNITS.values()) if settings.get('prefix')}
         for prefix in sorted(prefixes):
-            ninja.build(prefix_output(prefix), 'mwcc_pch', prefix, implicit=[WIBO, prefix_compiler, PREFIX, *sorted(map(str, Path('include').rglob('*.h')))],
-                        variables={'compiler': prefix_compiler, 'flags': MWCC_DEFAULT['flags']})
+            # Retail has catalogs for ordinary functions, including source-header inlines, but none for prefix inlines.
+            ninja.build(prefix_output(prefix), 'mwcc_pch', prefix, implicit=[WIBO, prefix_compiler, 'tools/buildtools/mwcc_run.py',
+                                                                            PREFIX, *sorted(map(str, Path('include').rglob('*.h')))],
+                        variables={'compiler': prefix_compiler, 'flags': MWCC_DEFAULT['flags'] + ' -pragma "cats off"'})
         gcc_command = ('$python -m tools.buildtools.ee_gcc --compiler $gcc --cpp $gcc_cpp --assembler $gcc_as '
                        '--assembler-cpu $gcc_as_cpu --source $in --output $out --raw $raw -- $flags $link_command')
         ninja.rule('ee_gcc', gcc_command, description='EE GCC $in', depfile='$out.d', deps='gcc')

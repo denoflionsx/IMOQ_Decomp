@@ -52,6 +52,8 @@ public:
     /* 0x0 */ _RefCountedPtr<__locale_imp> imp_;
 }; /* size 0x8 */
 
+template <class Facet> const Facet& use_facet(const locale& loc);
+
 class __locale_imp {
 public:
     __locale_imp();
@@ -147,6 +149,11 @@ public:
     {
     }
 
+    charT widen(char c) const
+    {
+        return do_widen(c);
+    }
+
     // FAKEMATCH: bodies unknown
     virtual ~ctype()
     {
@@ -222,6 +229,29 @@ public:
 template <> class ctype<char> : public locale::facet, public ctype_base {
 public:
     explicit ctype(const mask* tab = 0, bool del = false, unsigned int refs = 0);
+
+    char widen(char c) const
+    {
+        return do_widen(c);
+    }
+
+    virtual ~ctype();
+    virtual char do_toupper(char c) const;
+    virtual const char* do_toupper(char* low, const char* high) const;
+    virtual char do_tolower(char c) const;
+    virtual const char* do_tolower(char* low, const char* high) const;
+
+    virtual char do_widen(char c) const
+    {
+        return c;
+    }
+    virtual const char* do_widen(const char* low, const char* high, char* to) const;
+
+    virtual char do_narrow(char c, char) const
+    {
+        return c;
+    }
+    virtual const char* do_narrow(const char* low, const char* high, char, char* to) const;
 
     static locale::id id;
 

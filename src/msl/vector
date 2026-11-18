@@ -132,8 +132,7 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
     }
 
     newcap = capacity_.second();
-    newsize = size_ + n;
-    if (newsize <= newcap) {
+    if (size_ + n <= newcap) {
         xp = &x;
         t1 = end() - position;
 
@@ -150,6 +149,7 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
         size_ += n;
     }
     else {
+        newsize = size_ + n;
         olddata = data_;
         pos = position - olddata;
 

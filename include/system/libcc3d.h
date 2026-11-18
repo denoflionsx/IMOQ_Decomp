@@ -59,7 +59,9 @@ public:
     {
     }
 
-    virtual void Modify(ccDrawModelParam* param);
+    virtual void Modify(ccDrawModelParam* param)
+    {
+    }
 }; /* size 0x10 */
 
 class ccCoord {

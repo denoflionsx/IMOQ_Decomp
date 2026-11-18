@@ -29,6 +29,7 @@ public:
 template <class charT, class traits>
 basic_ostream<charT, traits>::basic_ostream(basic_streambuf<charT, traits>* sb)
 {
+    this->init(sb);
 }
 
 template <class charT, class traits>

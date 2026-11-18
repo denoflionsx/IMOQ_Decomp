@@ -625,10 +625,6 @@ inline void ccMoveElement::Main()
 {
 }
 
-ccDrawElement::~ccDrawElement()
-{
-}
-
 // Elements fall, then shock; damage on four beats
 void ccFallElement::Main()
 {

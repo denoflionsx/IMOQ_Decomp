@@ -1,0 +1,169 @@
+"""Compare the linked DWARF 1 sections, Metrowerks catalogs and DTK's rendered records."""
+import argparse
+import re
+import subprocess
+from collections import Counter
+from pathlib import Path
+
+from elftools.elf.elffile import ELFFile
+
+from dwarf1 import (ATTRIBUTE_HIGH_PC, ATTRIBUTE_LANGUAGE, ATTRIBUTE_LOW_PC, ATTRIBUTE_RESTORE_SP,
+                    DwarfInfo, TAG_GLOBAL_FUNCTION, TAG_LOCAL_FUNCTION, ordered_graph)
+
+
+def debug_sections(path):
+    sections = {}
+    with path.open('rb') as file:
+        elf = ELFFile(file)
+        for section in elf.iter_sections():
+            if section.name == '.mwcats':
+                name = '.mwcats ' + elf.get_section(section['sh_link']).name
+            elif section.name in ('.debug', '.line'):
+                name = section.name
+            else:
+                continue
+            if name in sections:
+                raise ValueError(f'{path}: duplicate linked section {name}')
+            sections[name] = section.data()
+    return sections
+
+
+UNIT_HEADER = re.compile(r'^/\*\n    Compile unit: ([^\n]+)\n    Producer: ([^\n]+)\n    Language: ([^\n]+)\n'
+                         r'(?:    Code range: (0x[0-9A-Fa-f]+) -> (0x[0-9A-Fa-f]+)\n)?\*/$', re.M)
+
+
+def rendered_units(path):
+    dump = subprocess.check_output(['tools/bin/dtk', 'dwarf', 'dump', '--no-color', str(path)], text=True)
+    headers = list(UNIT_HEADER.finditer(dump))
+    if not headers:
+        raise ValueError(f'{path}: DTK reported no compilation units')
+    units = {'Functions': {}, 'Assembly': {}, 'Files': {}}
+    for index, header in enumerate(headers):
+        filename, producer, language, start, end = header.groups()
+        if language == 'MwAsm':
+            group = units['Assembly']
+        elif start:
+            group = units['Functions']
+        else:
+            group = units['Files']
+        key = (filename, start, end)
+        if key in group:
+            raise ValueError(f'{path}: ambiguous compilation unit {key}')
+        limit = headers[index + 1].start() if index + 1 < len(headers) else len(dump)
+        group[key] = (producer, language, dump[header.end():limit].strip())
+    return units
+
+
+def normalized_filename(filename):
+    return re.sub('/+', '/', filename.replace('\\', '/'))
+
+
+def raw_units(info, type_directories):
+    files = {}
+    frames = {}
+    for unit, entries in info.compilation_units():
+        filename = normalized_filename(unit.name())
+        if unit.attribute(ATTRIBUTE_LOW_PC) is None and unit.integer(ATTRIBUTE_LANGUAGE) in (1, 2, 4):
+            directories = filename.split('/')[:-1]
+            if not type_directories or any(directory in directories for directory in type_directories):
+                if filename in files:
+                    raise ValueError(f'ambiguous file compilation unit: {filename}')
+                files[filename] = entries
+        for entry in entries:
+            if entry.tag not in (TAG_GLOBAL_FUNCTION, TAG_LOCAL_FUNCTION):
+                continue
+            if entry.attribute(ATTRIBUTE_LOW_PC) is None or entry.attribute(ATTRIBUTE_HIGH_PC) is None:
+                continue
+            key = (filename, entry.integer(ATTRIBUTE_LOW_PC), entry.integer(ATTRIBUTE_HIGH_PC))
+            if key in frames:
+                raise ValueError(f'ambiguous function compilation unit: {key}')
+            attribute = entry.attribute(ATTRIBUTE_RESTORE_SP)
+            frames[key] = None if attribute is None else (attribute.form, attribute.value)
+    return files, frames
+
+
+def report_raw_comparison(label, expected, actual, list_differences):
+    changed = {key for key in expected.keys() & actual.keys() if expected[key] != actual[key]}
+    missing = expected.keys() - actual.keys()
+    extra = actual.keys() - expected.keys()
+    matched = len(expected) - len(changed) - len(missing)
+    print(f'{label}: {matched}/{len(expected)} identical, {len(changed)} different, '
+          f'{len(missing)} missing, {len(extra)} extra')
+    if list_differences:
+        for status, keys in [('different', changed), ('missing', missing), ('extra', extra)]:
+            for key in sorted(keys):
+                if isinstance(key, tuple):
+                    filename, start, end = key
+                    key = f'{filename} {start:#x}..{end:#x}'
+                print(f'  {status}  {key}')
+    return changed, missing, extra
+
+
+def compare_details(reference_sections, build_sections, type_directories, list_differences, rendered_changes):
+    reference_info = DwarfInfo(reference_sections['.debug'])
+    build_info = DwarfInfo(build_sections['.debug'])
+    reference_files, reference_frames = raw_units(reference_info, type_directories)
+    build_files, build_frames = raw_units(build_info, type_directories)
+    complete = True
+    for label, comparison in [('Types (structural multiset)', lambda info, entries: Counter(info.type_sequence(entries))),
+                              ('Types (structural sequence)', lambda info, entries: info.type_sequence(entries)),
+                              ('Files (ordered graph)', lambda info, entries: ordered_graph(entries))]:
+        expected = {filename: comparison(reference_info, entries) for filename, entries in reference_files.items()}
+        actual = {filename: comparison(build_info, entries) for filename, entries in build_files.items()}
+        differences = report_raw_comparison(label, expected, actual, list_differences)
+        if any(differences):
+            complete = False
+    changed, missing, extra = report_raw_comparison('Functions (restore-SP)', reference_frames, build_frames, list_differences)
+    print(f'Restore-SP differences also rendered by DTK: {len(changed & rendered_changes)}/{len(changed)}')
+    return complete and not (changed or missing or extra)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('reference', type=Path, nargs='?', default=Path('iso/SLUS_202.67'))
+    parser.add_argument('build', type=Path, nargs='?', default=Path('build/SLUS_202.67.elf'))
+    parser.add_argument('--list', action='store_true', help='list differing compilation units with their code ranges')
+    parser.add_argument('--detail', action='store_true', help='compare raw DWARF type graphs and function restore-SP attributes')
+    parser.add_argument('--type-dir', action='append', default=[], metavar='DIRECTORY',
+                        help='select a filename directory component for type checks (repeatable; requires --detail)')
+    args = parser.parse_args()
+    if args.type_dir and not args.detail:
+        parser.error('--type-dir requires --detail')
+    reference, build = (debug_sections(p) for p in (args.reference, args.build))
+    for name in sorted(reference.keys() | build.keys()):
+        if name not in build:
+            status = 'missing'
+        elif name not in reference:
+            status = 'extra'
+        else:
+            status = 'identical' if reference[name] == build[name] else 'different'
+        print(f'{name:<22} {status}')
+    complete = reference == build and {'.debug', '.line'} <= build.keys()
+    retail_units, built_units = (rendered_units(p) for p in (args.reference, args.build))
+    rendered_changes = set()
+    for group, expected in retail_units.items():
+        actual = built_units[group]
+        changed = {k for k in expected.keys() & actual.keys() if expected[k] != actual[k]}
+        if group == 'Functions':
+            rendered_changes = {(normalized_filename(filename), int(start, 16), int(end, 16))
+                                for filename, start, end in changed}
+        missing = expected.keys() - actual.keys()
+        extra = actual.keys() - expected.keys()
+        matched = len(expected) - len(changed) - len(missing)
+        if changed or missing or extra:
+            complete = False
+        print(f'{group} (DTK): {matched}/{len(expected)} identical, {len(changed)} different, '
+              f'{len(missing)} missing, {len(extra)} extra')
+        if args.list:
+            for status, keys in [('different', changed), ('missing', missing), ('extra', extra)]:
+                for filename, start, end in sorted(keys):
+                    location = f' {start}..{end}' if start else ''
+                    print(f'  {status}  {filename}{location}')
+    if args.detail:
+        details_complete = compare_details(reference, build, args.type_dir, args.list, rendered_changes)
+        complete = complete and details_complete
+    return 0 if complete else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

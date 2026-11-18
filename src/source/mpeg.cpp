@@ -28,7 +28,6 @@
 #define VIBUF_ELM_SIZE 0x800
 #define AU_HDR_SIZE (sizeof(SpuStreamHeader) + sizeof(SpuStreamBody))
 #define ZERO_BUFF_SIZE 0x800
-#define ExitHandler() asm volatile("sync.l; ei")
 
 class ReadBuf {
 public:

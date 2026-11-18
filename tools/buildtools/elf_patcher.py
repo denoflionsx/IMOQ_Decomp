@@ -312,6 +312,15 @@ def discard_unkept(data, keep, keep_ctors=False, strip_sbss=False, retail_data=N
     if not drop:
         return
     drop = dropped_rodata(elf, drop)
+    # MWCC names the section symbols for each function's DWARF and line table after the function.
+    stripped_functions = {name for index, name in functions.items() if index in drop}
+    for _, symbol in symbols(elf):
+        index = symbol['st_shndx']
+        if symbol['st_info']['type'] == 'STT_SECTION' and isinstance(index, int):
+            if sections[index].name in ('.debug', '.line') and symbol.name.partition('_')[2] in stripped_functions:
+                drop.add(index)
+                # BFD recognizes SHT_MIPS_DEBUG only under its original names.
+                struct.pack_into('<I', data, elf['e_shoff'] + index * elf['e_shentsize'] + 4, 1)
     for section in sections:
         if section['sh_type'] == 'SHT_REL' and sections[section['sh_info']].name == '.mwcats':
             symtab = elf.get_section(section['sh_link'])
@@ -332,6 +341,35 @@ def discard_unkept(data, keep, keep_ctors=False, strip_sbss=False, retail_data=N
                 raise ValueError(f'cannot discard referenced file-local function: {symbol.name}')
             make_undefined(data, offset)
     rename_sections(data, {index: '.rel.discard' if sections[index]['sh_type'] == 'SHT_REL' else '.discard' for index in drop})
+
+
+def discard_debug_references(data, removed):
+    """A variable whose storage the link drops retains its declaration at address zero."""
+    elf = read_elf(data)
+    sections = list(elf.iter_sections())
+    removed_indices = {index for index, section in enumerate(sections) if section.name in removed}
+    if not removed_indices:
+        return
+    for index, section in enumerate(sections):
+        if section.name != '.rel.debug':
+            continue
+        table = sections[section['sh_link']]
+        source = sections[section['sh_info']]
+        start = section['sh_offset']
+        entry_size = section['sh_entsize']
+        write = start
+        for position, relocation in enumerate(section.iter_relocations()):
+            target = table.get_symbol(relocation['r_info_sym'])['st_shndx']
+            if target in removed_indices:
+                if relocation['r_info_type'] != 2:
+                    raise ValueError('expected R_MIPS_32 in DWARF')
+                struct.pack_into('<I', data, source['sh_offset'] + relocation['r_offset'], 0)
+            else:
+                read = start + position * entry_size
+                if write != read:
+                    data[write:write + entry_size] = data[read:read + entry_size]
+                write += entry_size
+        struct.pack_into('<I', data, elf['e_shoff'] + index * elf['e_shentsize'] + 20, write - start)
 
 
 def reorder_functions(data, order):
@@ -375,24 +413,37 @@ def reorder_functions(data, order):
     struct.pack_into('<H', data, 0x32, new_index[elf['e_shstrndx']])
 
 
-def restore_multidef(data, names):
-    """Restore binding 13, which objcopy demotes to local."""
-    for offset, symbol in symbols(read_elf(data)):
+def restore_link_metadata(data, names):
+    """Restore multidef bindings and the code section each Metrowerks catalog describes."""
+    elf = read_elf(data)
+    for offset, symbol in symbols(elf):
         if symbol.name in names and symbol['st_shndx'] != 'SHN_UNDEF' and symbol['st_info']['type'] != 'STT_SECTION':
             data[offset + 12] = (STB_MULTIDEF << 4) | (data[offset + 12] & 0xF)
+    # Objcopy clears sh_link on this vendor section. Its relocated function identifies the owner.
+    for section in elf.iter_sections():
+        if section.name != '.rel.mwcats':
+            continue
+        table = elf.get_section(section['sh_link'])
+        owners = {table.get_symbol(rel['r_info_sym'])['st_shndx'] for rel in section.iter_relocations()}
+        owner = next(iter(owners), None)
+        if len(owners) != 1 or not isinstance(owner, int):
+            raise ValueError('Metrowerks catalog requires one defining section')
+        offset = elf['e_shoff'] + section['sh_info'] * elf['e_shentsize']
+        struct.pack_into('<I', data, offset + 24, owner)
 
 
 def objcopy(path, arguments, renames=None, multidefs=()):
     """Run objcopy, keeping Metrowerks duplicate-definition bindings."""
-    names = {symbol.name for _, symbol in symbols(read_elf(path.read_bytes()))
+    elf = read_elf(path.read_bytes())
+    names = {symbol.name for _, symbol in symbols(elf)
              if symbol['st_shndx'] != 'SHN_UNDEF'
              and (symbol['st_info']['bind'] == 'STB_LOPROC' or symbol.name in multidefs)}
     if renames:
         names = {renames.get(name, name) for name in names}
     subprocess.run([CROSS + 'objcopy', *arguments, str(path)], check=True)
-    if names:
+    if names or elf.get_section_by_name('.mwcats') is not None:
         data = bytearray(path.read_bytes())
-        restore_multidef(data, names)
+        restore_link_metadata(data, names)
         path.write_bytes(data)
 
 
@@ -489,7 +540,6 @@ def main():
     bound = bind_literals(data, literals) if literals else set()
     bound |= bind_placeholders(data)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_bytes(data)
     arguments = [argument for name in sorted(bound) for argument in ('--localize-symbol', name)]
     arguments += [argument for local, retail in sorted(bound_data.items()) for argument in ('--redefine-sym', f'{local}={retail}')]
     if args.text_align:
@@ -497,7 +547,10 @@ def main():
     # GCC labels even an empty .text (gcc2_compiled.); the linker cannot place an empty section.
     text = read_elf(data).get_section_by_name('.text')
     empty = ['.text'] if text is not None and text['sh_size'] == 0 else []
-    for section in [*gone, *empty, '.discard', *([] if args.keep_ctors else ['.ctor']), '.debug', '.line', '.mdebug', '.mdebug.eabi64']:
+    removed = [*gone, *empty, '.discard', *([] if args.keep_ctors else ['.ctor']), '.mdebug', '.mdebug.eabi64']
+    discard_debug_references(data, removed)
+    args.output.write_bytes(data)
+    for section in removed:
         arguments += ['--remove-section', section, '--remove-section', '.rel' + section]
     arguments += [argument for name in local_symbols(data, exported_data, keep_local) for argument in ('--globalize-symbol', name)]
     objcopy(args.output, arguments)

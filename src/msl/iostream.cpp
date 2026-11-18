@@ -1,4 +1,4 @@
-// Retail links only insert and logic_error; the rest is from its records
+#line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Src\\iostream.cpp"
 #include "msl/iostream"
 #include "msl/fstream"
 
@@ -110,23 +110,13 @@ __locale_imp::__locale_imp()
     install(new codecvt<wchar_t, char, int>, codecvt<wchar_t, char, int>::id);
 }
 
-#ifndef __MWERKS__
-// MSL's other units define these; only the modern link needs them
-locale::locale()
-    : imp_(0)
+template <class charT, class traits>
+void basic_ios<charT, traits>::init(basic_streambuf<charT, traits>* sb)
 {
+    ios_base::init(sb);
+    tiestr_ = 0;
+    const ctype<charT>& ctype_facet = use_facet<ctype<charT> >(*this->loc_);
+    fill_ = ctype_facet.widen(' ');
 }
 
-locale::~locale()
-{
-}
-
-unsigned int locale::id::id_count_s;
-locale::id ctype<char>::id;
-template <class internT, class externT, class stateT> locale::id codecvt<internT, externT, stateT>::id;
-
-ctype<char>::ctype(const mask*, bool, unsigned int)
-{
-}
-#endif
 }

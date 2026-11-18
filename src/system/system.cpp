@@ -44,7 +44,6 @@ static double DroppedDouble(double a, double b)
 #include "system/sysview.h"
 
 #define DmaAddr(a) ((upointer)(a) & 0x0FFFFFFF)
-#define ExitHandler() asm volatile("sync.l; ei")
 
 struct INTCList {
     int cause;

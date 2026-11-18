@@ -3,7 +3,6 @@
 import argparse
 import re
 import struct
-import subprocess
 import sys
 import tempfile
 from io import StringIO
@@ -11,6 +10,7 @@ from pathlib import Path
 
 from tools.setup import MWCC_TOOLCHAINS, compiler_matches
 from .elf_patcher import CROSS, bind_local_data_names, fix, make_undefined, objcopy, read_elf, read_symbol_names, rename_sections, restore_alignment, symbols
+from .mwcc_run import run as run_mwcc
 
 
 def source_lines(path, dependencies):
@@ -56,8 +56,7 @@ def main():
             # Wibo 1.2.0 needs relative paths when the checkout path has spaces.
             directory = Path(temporary).relative_to(Path.cwd())
             source = source.resolve().relative_to(Path.cwd())
-            subprocess.run([args.wibo, args.compiler, *flags, '-o', str(directory), str(source)],
-                           env={'MWCIncludes': 'include'}, check=True)
+            run_mwcc([args.wibo, args.compiler, *flags, '-o', str(directory), str(source)])
             data = (directory / (source.stem + '.o')).read_bytes()
         if args.asm_output:
             args.asm_output.with_suffix('.raw.o').write_bytes(data)

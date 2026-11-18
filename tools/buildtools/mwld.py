@@ -173,7 +173,7 @@ def main():
     basename = manifest['targets']['main']['basename']
     elf, xmap = basename + '.elf', basename + '.xMAP'
     command = [str(Path(args.wibo).resolve()), str(Path(args.linker).resolve()), '-nostdlib', '-main', 'ENTRYPOINT',
-               '-nodead', '-map', '-o', elf, 'link.lcf', *(obj['name'] for obj in manifest['objects'])]
+               '-nodead', '-g', '-map', '-o', elf, 'link.lcf', *(obj['name'] for obj in manifest['objects'])]
     result = subprocess.run(command, cwd=directory, env=os.environ | {'MWCIncludes': '.'}, capture_output=True, text=True)
     messages = result.stdout + result.stderr
     if messages:

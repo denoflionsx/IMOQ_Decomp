@@ -1,7 +1,7 @@
 # Building
 
-Use Linux x86-64 or WSL and Python 3.12+. Setup installs the pinned toolchain and
-analysis tools. asm-differ also needs GNU MIPS objdump 2.42 or newer:
+Use Linux x86-64 or WSL and Python 3.12+. The pinned PS2 binutils binaries
+require glibc 2.38 or newer. asm-differ also needs GNU MIPS objdump 2.42 or newer.
 
 ```sh
 git submodule update --init --recursive
@@ -21,8 +21,9 @@ parappa2 ships it, to the DTL-S13010 package, whose loader runs it.
 MWCC 3.0.1 runs as [mwccps2-recomp](https://github.com/denoflionsx/mwccps2-recomp)'s
 extension build: the pinned exe with its additions merged in, and otherwise the
 original's code. Setup clones the recomp at `RECOMP_COMMIT` (you need access to
-that repository), builds it with clang and lld, and stamps the result; set
-`MWCCPS2_RECOMP` to a checkout to build from that instead. The build enables two
+that repository), builds it with clang and lld, and stamps the result. LLVM 23.1.5
+produced a working wrapper. One build with LLVM 14 exited before printing compiler
+help. Set `MWCCPS2_RECOMP` to build from an existing checkout. The build enables two
 (`RECOMP_ENVIRONMENT`):
 
 - `line_path`: the path in a file's first line, `#line 2 "<path>"`, is the file's
@@ -41,15 +42,23 @@ few files that differ (`MWCC_UNITS`, `GCC_UNITS`):
 | Directory | Compiler | Flags |
 | --- | --- | --- |
 | `src/source`, `src/system` | MWCC 3.0.1 | `-O2,p -inline auto,level=8 -prefix build/prefix.mch` |
-| `src/mw` | MWCC 3.0 | `-O3,p -inline on,deferred -sdatathreshold 0 -RTTI on -pragma "tailcall off" -sym off` |
-| `src/msl` | MWCC 3.0 | `-O4,p -inline auto,level=8 -RTTI on -Cpp_exceptions on -wchar_t on` |
+| `src/mw` except `gcc_wrapper.c` | MWCC 3.0 | `-O3,p -inline on,deferred -sdatathreshold 0 -RTTI on -pragma "tailcall off" -sym off` |
+| `src/mw/gcc_wrapper.c` | MWCC 3.0.1 | `-O3,p -inline auto -sdatathreshold 0 -lang c++` |
+| `src/msl/iostream.cpp` | MWCC 3.0.1 | `-O4,p -inline auto,level=8 -RTTI on -Cpp_exceptions on -wchar_t on` |
 | `src/sdk/<Sony library>` | GCC 2.9-ee-991111-01 and assembler (DTL-S13010) | `-O2 -G0` |
 | `src/sdk/libc`, `libm`, `libgcc` | GCC 2.96 with the 2.9-ee-991111 assembler | `-O2 -G0 -g -fno-builtin` |
 
 The game's units compile against a precompiled header, as retail's did: the build
 precompiles `include/prefix.pch` to `build/prefix.mch` and passes it with `-prefix`
 (see [decompilation.md](decompilation.md#the-prefix-header)). `libcc3d` has its own,
-`include/prefix_libcc3d.pch`. The modern build includes the same files as text.
+`include/prefix_libcc3d.pch`. Pass `-pragma "cats off"` when compiling the prefix.
+Retail's catalogs contain source-header inlines and omit prefix-header inlines.
+The modern build includes the same files as text.
+
+MWCC runs in a temporary directory under `/tmp` with links to the project's
+sources, headers, tools and output directory. The temporary name has a fixed
+length. This keeps compiler heap allocation and DWARF type order reproducible
+when the checkout path changes.
 
 Game units that optimize differently say so after their includes:
 `#pragma optimization_level 4` in `libcc3d`, `libccs`, `libccs2`, `system` and
@@ -59,8 +68,10 @@ Original assembly sources, `src/**/*.S`, use the `gas` segment type from
 `tools/splat_ext/`. The `GAS_VERSION` toolchain preprocesses them in assembler
 mode and assembles them. Their objects are normalized and linked
 like complete GCC units; a segment's `align` sets text alignment the source
-does not record. Reconstructed native `.s` units remain `hasm`, assembled by
-GNU `as` without progress credit.
+does not record. The native startup unit `src/source/crt0.s` uses the Metrowerks
+R5900 assembler from the pinned 3.0.1 archive. Its original input path, 50 line
+table rows and compilation unit are reproduced by the assembler. Other native
+`.s` units use GNU `as`. The progress report excludes native assembly.
 
 VU microcode, `src/**/*.dsm`, uses the `vutext` segment type. `tools/buildtools/dvp_as.py`
 assembles it with `ee-dvp-as`, applies the VU-address relocations that neither MWLD 2.4
@@ -89,7 +100,8 @@ assembly includes. Ordinary source and header edits only need Ninja.
 MWLD links main and all overlays together using `build/link.lcf` and `link.json`.
 It derives overlay headers from linked boundaries; extracted retail headers are
 references. Outputs are `build/SLUS_202.67.{elf,xMAP}` and a `.rom` and `.map` per
-image. All five checksums must report `OK`.
+image. All five checksums must report `OK`. MWLD also relocates the retained
+DWARF 1 records, source line tables, and per-image function catalogs into the ELF.
 
 The ELF has empty overlay sections, as in retail; the `.rom` files contain the
 matching load images. GNU-style `.map` files provide ROM offsets for the diff tools.
@@ -188,7 +200,9 @@ lists the `@`-named literals in the unit's assembly-owned rodata, with their ret
 bytes, in `build/<target>/keep/<unit>.data_literals.txt`. A compiled literal with exactly
 one byte-identical entry becomes a reference to it; any other remains an error. Compiled
 exception tables (`.exception`, `.exceptix`) are always discarded, because retail's
-exception table and index are empty.
+exception table and index are empty. When a function is discarded, its private
+debug unit, line table and catalog go with it. File-level declarations survive.
+Variables whose storage was discarded have address zero, as they do in retail.
 
 Only MWCC units can hold assembly fallbacks (`INCLUDE_ASM`, `INCLUDE_RODATA`), through
 the pinned, unmodified mwccgap; the raw compiler and placeholder objects remain
@@ -210,12 +224,16 @@ ninja modern
 ```
 
 Each linked C and C++ unit compiles to `build/modern/<source>.o` for the R5900, and the assembly and data
-units go through the current assembler; see `MODERN_FLAGS` and `MODERN_COMPILERS` in `configure.py`. The objects
+units go through the current assembler, except for `crt0.s` and the VU programs.
+`llvm-objcopy` removes the two vendor debug sections from the modern startup object
+so GNU ld can read it. See `MODERN_FLAGS` and `MODERN_COMPILERS` in `configure.py`. The objects
 use retail's ABI, the EABI with 64-bit registers, so arguments travel in retail's registers. GNU ld links them
 into `build/modern/IMOQ.elf` with `build/modern/link.ld`: main at retail's address and the four overlays in an
 `OVERLAY` after it, each behind the header `mwLoadOverlay` reads. `src/modern/runtime.c` gives GCC's double
 helpers over the game's own libgcc (`dpadd`, `dpcmp`, ...) and stubs the C++ runtime: static destructors never
-run and a throw halts. The ELF is untested on hardware. The matching build is unchanged.
+run and a throw halts. GNU ld retains the overlay entry points and their data.
+For iostream it collects unused functions and suppresses GCC's stream initializer
+to mirror the Metrowerks build. The ELF is untested on hardware.
 
 `include/types.h` names the types whose retail meaning a current compiler does not share and selects each by
 compiler: `slong`/`ulong` for the EE's 64-bit `long`, `spointer`/`upointer` for an integer that holds an
@@ -235,12 +253,27 @@ on classes with virtual functions or padded bases hold only for Metrowerks' obje
 
 ## Inspecting debug information
 
-[decomp-toolkit](https://github.com/encounter/decomp-toolkit) reads the retail DWARF:
+Run the comparison from the repository root after linking. It compares the raw
+`.debug`, `.line` and five `.mwcats` sections, then uses decomp-toolkit to compare
+the rendered compilation units by original path and PC range. `--list` prints
+each differing unit. Exit status 1 means a section or a rendered unit differs.
+
+```sh
+python tools/compare_debug.py
+python tools/compare_debug.py --list
+python tools/compare_debug.py --detail --type-dir source --type-dir system
+```
+
+The detailed comparison reads the DWARF 1 records directly. It checks stack-restore
+expressions and compares type membership, order and reference targets for the
+selected directories. Add `--list` to see which units differ.
+
+For the complete retail dump, use [decomp-toolkit](https://github.com/encounter/decomp-toolkit).
 
 ```sh
 tools/bin/dtk dwarf dump iso/SLUS_202.67 --no-color -o build/dwarf.txt
 ```
 
-Use the dump to check declarations, sizes, and ownership. Retail has no records for the
-Metrowerks runtime, `dtmenu.cpp` or the Sony and newlib objects; the first two compile with
-`-sym off` so that ours have none either.
+Use the dump to check declarations, sizes, and ownership. The game project's
+`gcc_wrapper.c` has a debug unit. The Metrowerks runtime library and
+`dtmenu.cpp` compile with `-sym off`. Sony and newlib have no DWARF 1 units in retail.

@@ -1,10 +1,16 @@
 #line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\fstream"
-// Partial MSL fstream
+// Partial MSL fstream: the discarded virtuals recover unbuffered character I/O
 #ifndef MSL_LIB_FSTREAM
 #define MSL_LIB_FSTREAM
 
 #include "stdio.h"
 #include "msl/streambuf"
+
+extern "C" int fseek(__sFILE* file, long offset, int whence);
+extern "C" long ftell(__sFILE* file);
+extern "C" int fputc(int c, __sFILE* file);
+extern "C" int fgetc(__sFILE* file);
+extern "C" int ungetc(int c, __sFILE* file);
 
 namespace std {
 template <class charT, class traits = char_traits<charT> > class basic_filebuf : public basic_streambuf<charT, traits> {
@@ -13,6 +19,248 @@ public:
 
     virtual ~basic_filebuf()
     {
+    }
+
+    virtual fpos<int> seekoff(long off, ios_base::seekdir way, ios_base::openmode which)
+    {
+        fpos<int> position;
+        int whence;
+        int encoding;
+
+        position.offset_ = -1;
+        position.st_ = 0;
+        if (file_ == 0) {
+            return position;
+        }
+        if (this->pnext_ > this->pbeg_ && this->overflow(-1) == -1) {
+            return position;
+        }
+        if ((off != 0 || way != ios_base::cur) && overflow_called_last_ && a_codecvt_->do_encoding() < 0) {
+            char buffer[4];
+            codecvt_base::result result = codecvt_base::partial;
+
+            while (result == codecvt_base::partial) {
+                char* next = buffer;
+                int previous_state = state_;
+
+                result = a_codecvt_->do_unshift(state_, buffer, buffer + sizeof(buffer), next);
+                if (result == codecvt_base::error || (result == codecvt_base::partial && next == buffer && state_ == previous_state)) {
+                    return position;
+                }
+                if (result == codecvt_base::ok || result == codecvt_base::partial) {
+                    for (const char* character = buffer; character < next; character++) {
+                        if (fputc(static_cast<unsigned char>(*character), file_) == -1) {
+                            return position;
+                        }
+                    }
+                }
+            }
+        }
+        encoding = always_noconv_ ? static_cast<int>(sizeof(charT)) : a_codecvt_->do_encoding();
+        switch (way) {
+        case ios_base::beg:
+            whence = SEEK_SET;
+            break;
+        case ios_base::cur:
+            whence = SEEK_CUR;
+            if ((which & ios_base::in) && this->gnext_) {
+                off -= this->gend_ - this->gnext_;
+            }
+            break;
+        case ios_base::end:
+            whence = SEEK_END;
+            break;
+        default:
+            return position;
+        }
+        if (off != 0 && encoding <= 0) {
+            return position;
+        }
+        if (fseek(file_, off * encoding, whence) != 0) {
+            return position;
+        }
+        this->gbeg_ = 0;
+        this->gnext_ = 0;
+        this->gend_ = 0;
+        this->pbeg_ = 0;
+        this->pnext_ = 0;
+        this->pend_ = 0;
+        overflow_called_last_ = false;
+        position.offset_ = ftell(file_);
+        return position;
+    }
+
+    virtual int underflow()
+    {
+        char buffer[12];
+        charT character;
+        const char* from_next;
+        charT* to_next;
+        unsigned int count;
+        unsigned int index;
+        int encoding;
+        codecvt_base::result result;
+
+        if (file_ == 0) {
+            return -1;
+        }
+        if (this->gnext_ < this->gend_) {
+            return sizeof(charT) == 1 ? static_cast<unsigned char>(*this->gnext_) : *this->gnext_;
+        }
+        if (this->pnext_ > this->pbeg_ && overflow(-1) == -1) {
+            return -1;
+        }
+        encoding = a_codecvt_->do_encoding();
+        count = always_noconv_ ? sizeof(charT) : (encoding > 0 ? encoding : 1);
+        if (count > sizeof(buffer)) {
+            return -1;
+        }
+        for (index = 0; index < count; index++) {
+            int c = fgetc(file_);
+
+            if (c == -1) {
+                return -1;
+            }
+            buffer[index] = c;
+        }
+        from_next = buffer;
+        if (always_noconv_) {
+            memcpy(&character, buffer, sizeof(charT));
+            from_next = buffer + sizeof(charT);
+        }
+        else {
+            for (;;) {
+                to_next = &character;
+                result = a_codecvt_->do_in(state_, from_next, buffer + count, from_next, &character, &character + 1, to_next);
+                if (result == codecvt_base::error) {
+                    return -1;
+                }
+                if (result == codecvt_base::noconv) {
+                    if (count < sizeof(charT)) {
+                        return -1;
+                    }
+                    memcpy(&character, buffer, sizeof(charT));
+                    from_next = buffer + sizeof(charT);
+                    break;
+                }
+                if (to_next != &character) {
+                    break;
+                }
+                if ((result != codecvt_base::partial && result != codecvt_base::ok) || count == sizeof(buffer)) {
+                    return -1;
+                }
+                int c = fgetc(file_);
+                if (c == -1) {
+                    return -1;
+                }
+                buffer[count++] = c;
+            }
+        }
+        while (buffer + count > from_next) {
+            if (ungetc(static_cast<unsigned char>(buffer[--count]), file_) == -1) {
+                return -1;
+            }
+        }
+        input_buffer_[0] = character;
+        this->gbeg_ = input_buffer_;
+        this->gnext_ = input_buffer_;
+        this->gend_ = input_buffer_ + 1;
+        overflow_called_last_ = false;
+        return sizeof(charT) == 1 ? static_cast<unsigned char>(character) : character;
+    }
+
+    virtual int uflow()
+    {
+        int c = underflow();
+
+        if (c != -1) {
+            this->gnext_++;
+        }
+        return c;
+    }
+
+    virtual int pbackfail(int c)
+    {
+        char buffer[12];
+        charT character = static_cast<charT>(c);
+        const charT* from_next;
+        char* to_next;
+        unsigned int count;
+        codecvt_base::result result;
+
+        if (file_ == 0) {
+            return -1;
+        }
+        if (this->gnext_ > this->gbeg_ && (c == -1 || this->gnext_[-1] == character)) {
+            this->gnext_--;
+            return c == -1 ? 0 : c;
+        }
+        if (c == -1) {
+            return -1;
+        }
+        from_next = &character;
+        to_next = buffer;
+        result = a_codecvt_->do_out(state_, &character, &character + 1, from_next, buffer, buffer + sizeof(buffer), to_next);
+        if (result == codecvt_base::error || result == codecvt_base::partial) {
+            return -1;
+        }
+        if (result == codecvt_base::noconv) {
+            count = sizeof(charT);
+            memcpy(buffer, &character, count);
+        }
+        else {
+            if (from_next != &character + 1) {
+                return -1;
+            }
+            count = to_next - buffer;
+        }
+        while (count > 0) {
+            if (ungetc(static_cast<unsigned char>(buffer[--count]), file_) == -1) {
+                return -1;
+            }
+        }
+        return c;
+    }
+
+    virtual int overflow(int c)
+    {
+        char buffer[12];
+        charT character = static_cast<charT>(c);
+        const charT* from_next = &character;
+        char* to_next;
+        codecvt_base::result result;
+
+        if (file_ == 0) {
+            return -1;
+        }
+        if (c == -1) {
+            return 0;
+        }
+        do {
+            const charT* previous = from_next;
+            int previous_state = state_;
+
+            to_next = buffer;
+            result = a_codecvt_->do_out(state_, from_next, &character + 1, from_next, buffer, buffer + sizeof(buffer), to_next);
+            if (result == codecvt_base::error) {
+                return -1;
+            }
+            if (result == codecvt_base::noconv) {
+                memcpy(buffer, &character, sizeof(charT));
+                to_next = buffer + sizeof(charT);
+                from_next = &character + 1;
+            }
+            if (from_next == previous && state_ == previous_state) {
+                return -1;
+            }
+            for (const char* next = buffer; next < to_next; next++) {
+                if (fputc(static_cast<unsigned char>(*next), file_) == -1) {
+                    return -1;
+                }
+            }
+        } while (from_next != &character + 1);
+        overflow_called_last_ = true;
+        return c;
     }
 
     /* 0x24 */ __sFILE* file_;
@@ -28,9 +276,9 @@ template <class charT, class traits>
 basic_filebuf<charT, traits>::basic_filebuf(__sFILE* file)
     : file_(file)
     , state_(0)
-    , a_codecvt_(0)
+    , a_codecvt_(&use_facet<codecvt<charT, char, int> >(this->loc_))
     , overflow_called_last_(false)
-    , always_noconv_(false)
+    , always_noconv_(a_codecvt_->do_always_noconv())
     , buffered_(false)
 {
 }

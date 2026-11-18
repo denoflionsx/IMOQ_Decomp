@@ -1,5 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\charitem.cpp"
-#include "source/ccSaveData.h"
+#include "source/charitem.h"
 
 ccItemList playerDefaultItemList[24] = {
     { 0, 10, 5 },

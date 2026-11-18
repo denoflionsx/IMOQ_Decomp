@@ -71,6 +71,8 @@ GCC_TOOLCHAINS = {
         'archive_hash': '99cb5db603cd985b50fc6851157020ad69489f2227309ccf825bd43ac7bc19dd',
     },
 }
+MW_ASSEMBLER = str(Path(MWCC_TOOLCHAINS['3.0.1']['compiler']).with_name('asm_r5900_elf.exe'))
+MW_ASSEMBLER_HASH = '0553857c9391ba6f550c846869d1b7491c5c13c72e12812d75d59fe54d4316fb'
 # The extensions: debug records take file names from `#line`; `#pragma stale_hascall` is obeyed.
 RECOMP_URL = 'https://github.com/denoflionsx/mwccps2-recomp.git'
 RECOMP_COMMIT = 'ec7042c4bdc5d481eb6f1e1e2c95e2c08e5102cf'
@@ -174,6 +176,8 @@ def main():
         raise SystemExit('Run from the repository root.')
     packages = [(profile['compiler'], profile['url'], profile['archive_hash'], profile['compiler_hash'], f'MWCC {version}')
                 for version, profile in MWCC_TOOLCHAINS.items()]
+    package = MWCC_TOOLCHAINS['3.0.1']
+    packages.append((MW_ASSEMBLER, package['url'], package['archive_hash'], MW_ASSEMBLER_HASH, 'MW R5900 assembler'))
     packages.append(
         (LINKER, LINKER_URL,
          '0ebe09436b4163c3a109b0431517281501d2de1bd5a0b049d33057710a943e3e', LINKER_HASH, 'MWLD 2.4')

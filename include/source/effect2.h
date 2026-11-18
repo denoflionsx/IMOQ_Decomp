@@ -298,8 +298,7 @@ public:
     {
     }
 
-    ~ccDrawElement();
-    void Main();
+    inline void Main();
     virtual void Draw() = 0;
 }; /* size 0x190 */
 typedef char check_size_ccDrawElement[sizeof(ccDrawElement) == 0x190 ? 1 : -1];
