@@ -1628,19 +1628,28 @@ For `spcchat`, `LvUpPar` and `fetbl`, the bucket offsets that would reproduce
 each unit's retail order have no common value. The original source command-line
 paths also leave those three type sequences unchanged.
 
-Of the 213 linked game and engine file units, 199 have the retail multiset of
+Of the 213 linked game and engine file units, 201 have the retail multiset of
 type signatures, including multiplicities. Named types compare by tag and name,
 arrays by bounds and element type, and anonymous types by structure. The ordered
-graph check also compares the member records and their reference targets. Six units emit the
-signatures in retail order. The five that reproduce the ordered records and
-type-reference targets are `oakdebug`, `evWav2`, `evWav4`, `skilltbl`, and `charitem`.
+graph check also compares the member records and their reference targets. Eight units emit
+the signatures in retail order. Seven reproduce the ordered records and their
+type-reference targets. These are `oakdebug`, `evWav2`, `evWav4`, `skilltbl`,
+`charitem`, `BossSkilltbl` and `mailtblp`.
 `evWav3` has the ordered signatures but refers to distinct, equal-shaped array
-entries. `charitem.cpp` gets its declarations through its own header. In
+entries. `charitem.cpp` and `BossSkilltbl.cpp` get their declarations through
+their own headers. The reply and message tables in `mailtblp` infer their
+294 and 326 entries from their initializers. In
 `pgbreed.cpp`, `paramCalc` passes its six-element result array to an ordinary
 `JudgeGrowth` method by reference. The compiler inlines the five trait comparisons
 and the method, and the discarded out-of-line method accounts for the third
-retail `short[6]` record. The original helper spelling is unknown. Thirteen of
-the fourteen remaining membership discrepancies include unreferenced retail array
+retail `short[6]` record. In `boss07`, two callers select from the same three
+skill IDs. A file-local helper taking a reference to the three-element array
+reproduces the missing `int[3]` record. Retail's line table covers the entire
+selection and assignment in one source statement. The original helper names
+are unknown. The save manager also has an unreferenced `ccSaveDataInfo[12]`.
+Initializing the twelve temporary slots to `-1` through a file-local helper
+reproduces it. The helper boundary is provisional because only one fill survives.
+Eleven of the twelve remaining membership discrepancies include unreferenced retail array
 types. In `world.cpp`, the missing `FRACTAL2` type belongs to `WORLD::MakeHill`'s
 missing `fractal` local.
 

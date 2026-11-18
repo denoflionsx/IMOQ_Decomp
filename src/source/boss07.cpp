@@ -27,6 +27,11 @@
 #include "source/bosseff.h"
 #include "source/effect.h"
 
+static int SelectRandomSkill(const int (&choices)[3])
+{
+    return choices[abs(ccRand() % 3)];
+}
+
 inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
 {
     b->m_func = f;
@@ -295,8 +300,8 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
         if (pattern == 10) {
             int s[3] = { 0x9D, 0x9E, 0xA0 };
 
-            // Random sound; its play call is compiled out
-            s[abs(ccRand() % 3)];
+            // The unused choice still advances the random sequence.
+            SelectRandomSkill(s);
             ChangeAction(22, 3, 4);
         }
         else {
@@ -759,7 +764,7 @@ void ccBoss07::OnThinkSkill()
         if (cnt == 60) {
             int s[3] = { 0x9D, 0x9E, 0xA0 };
 
-            m_skillID = s[abs(ccRand() % 3)];
+            m_skillID = SelectRandomSkill(s);
             m_effStart = effSkillStart(this, m_skillID, 0, 0);
         }
 

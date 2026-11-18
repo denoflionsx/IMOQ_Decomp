@@ -27,11 +27,12 @@ additional stack-restore differences and one global-reference ordering differenc
 In total, 4,339 function records match after resolving references.
 
 All 7,917 file-scope variables have their retail names, types, linkage and storage.
-Their order matches in 213 of 215 files. Of 213 game and engine files, 199 contain
-the retail type signatures with the correct multiplicities and six also emit
-them in retail order. Five complete line
-tables match byte for byte, covering startup and the four linked CodeWarrior
-bridge functions. Run `python tools/compare_debug.py --detail --list` for the
+Their order matches in 213 of 215 files. Of 213 game and engine files, 201 contain
+the retail type signatures with the correct multiplicities. Eight emit the full
+sequence in retail order, and seven also reproduce the references between entries.
+All row addresses agree in 2,153 of 4,397 line tables. Five tables match byte
+for byte, covering startup and the four linked CodeWarrior bridge functions.
+Run `python tools/compare_debug.py --detail --list` for the
 remaining differences in `.debug` and `.line`.
 
 The five linked relocation tables contain all 125,833 retail sites and relocation

@@ -328,6 +328,12 @@ static int DroppedVolume()
     return volumeNum;
 }
 
+// FAKEMATCH: the original helper using the twelve-entry buffer is unknown.
+static void ClearSaveInfo(ccSaveDataInfo (&buffer)[12])
+{
+    memset(buffer, -1, sizeof(buffer));
+}
+
 void ccSaveSys::MainProccess()
 {
     int chk;
@@ -452,7 +458,7 @@ void ccSaveSys::MainProccess()
                 }
             }
 
-            memset(infoTemp, -1, sizeof(infoTemp));
+            ClearSaveInfo(infoTemp);
             switch (proccess) {
             case 3:
                 proccess = 1;

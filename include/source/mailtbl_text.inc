@@ -2,7 +2,7 @@
 // Replies and mail; a body is a line count and its lines
 // A mail offers up to two replies, copied at start-up
 
-ccReMailData ReMail[294] = {
+ccReMailData ReMail[] = {
     { 0, "Thanks", "#0", 2, "\0Thank you. It's good to know." },
     { 0, "There's no need.", "#0", 3, "\0There's no need for you to risk\0yourself. I can do it myself." },
     { 0, "OK", "#0", 2, "\0Let's play again sometime." },
@@ -299,7 +299,7 @@ ccReMailData ReMail[294] = {
     { 0, "...", "#0", 3, "\0I don't think it's a \"bit\". :-)\0" },
 };
 
-ccMailData MailTbl[326] = {
+ccMailData MailTbl[] = {
     { 0, 0, 0, "Power of the Bracelet", "Mia", 1, 11, "\0Data Drain is not the only power\0your bracelet holds. Do you want\0to know?\0\0You do, don't you?\0\0#B\x83\xA2 Boundless Corrupted Fort Walls\0\0I'll be waiting at this area, so\0come alone.", { 0 }, { 0 } },
     { 1, 0, 0, "Keyword System", "CC Corporation", 23, 97, "\0The Keyword System is the\0generation of an area by\0combining words in the 3 parts.\0\0Each word has a #Yfactor#W which is\0required to generate an area.\0Keeping that in mind will allow\0you to generate an area you \0want to create.\0\0In brief, push the X button in\0the town, near the Chaos Gate.\0\0When you choose New Keyword, in\0the menu, it will open the Word\0Entry Screen.\0\0On top of the screen is the Plate\0to enter the words, which you \0choose from the bottom left.\0\0You should keep in mind the\0#YArea Status Window#W on the\0right.\0\0The 9 factors necessary to\0generate an area are listed here,\0but only the significant ones\0will be explained.\0\0#YField Type:\0It decides the main theme of\0the field such as grassland or\0desert. Each theme is dependent\0on an element, which in turn\0decides the items and monsters\0in the area.\0\0#YArea Level:\0Indicates the difficulty of the\0area. The higher it is, the\0stronger the monsters and more\0valuable the items will be.\0\0#YMonsters:\0Changes the monsters designated\0by the area level to stronger\0(or weaker) monsters. If used\0wisely, you can generate areas\0with a high difficulty, but with\0weaker monsters.\0\0#YItems:\0Changes the items designated\0by the area level to higher\0(or lower) items. If used\0wisely, you can generate areas\0with a low difficulty, but with\0better items.\0\0#YJewels#W will be displayed next\0to the factor, when words are\0selected.\0\0If displayed by \"Field Type,\" then\0the word has a field type factor.\0\0However, the exact field type is\0unknown.\0\0Finally an explanation about word\0priority. When selecting words,\0there are times when different\0colored jewels will be in the\0Area Status Window.\0\0This indicates that separate words\0are designating the same factor.\0There is a hidden parameter in\0words which set priority, so in\0cases like these, words with the\0higher priority will be chosen.\0\0Words with the higher priority\0have a #Yred jewel#W. Then yellow\0and finally blue.\0\0Depending on the combination, the\0selected effect may be erased, and\0the area may not be what you had\0planned on.\0\0Always check all of the priority\0in the Area Status Window.\0\0", { 0 }, { 0 } },
     { 2, 0, 0, "Ple%%:*(", "Au]$", 19, 8, "\0To t@e ^%%* w*! +ol%%s /;e book.\0+<6it%% is lo$in! f>r m|.\0\0T+/&e i, ^o time.\0Ple}se. Hel? 3e.\0\0#B\x83\xA2 Hidden Forbidden Holy Ground", { 0 }, { 0 } },

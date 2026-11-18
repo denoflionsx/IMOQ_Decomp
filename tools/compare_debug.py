@@ -3,7 +3,8 @@ import argparse
 import re
 import struct
 import subprocess
-from collections import Counter
+from bisect import bisect_left
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from elftools.elf.elffile import ELFFile
@@ -115,6 +116,28 @@ def report_raw_comparison(label, expected, actual, list_differences):
     return changed, missing, extra
 
 
+def ordered_type_count(reference, build):
+    """Length of the longest common subsequence, including repeated signatures."""
+    positions = defaultdict(list)
+    for index, signature in enumerate(build):
+        positions[signature].append(index)
+    ends = []
+    for signature in reference:
+        # Use one occurrence of this retail entry per subsequence.
+        for index in reversed(positions.get(signature, ())):
+            length = bisect_left(ends, index)
+            if length == len(ends):
+                ends.append(index)
+            else:
+                ends[length] = index
+    return len(ends)
+
+
+def line_row_addresses(table):
+    start, = struct.unpack_from('<I', table, 4)
+    return tuple(start + offset for _, _, offset in struct.iter_unpack('<IHI', table[8:]))
+
+
 def compare_details(reference_sections, build_sections, type_directories, list_differences, rendered_changes):
     reference_info = DwarfInfo(reference_sections['.debug'])
     build_info = DwarfInfo(build_sections['.debug'])
@@ -128,6 +151,9 @@ def compare_details(reference_sections, build_sections, type_directories, list_d
             complete = False
     if any(report_raw_comparison('Line tables (bytes)', reference_lines, build_lines, list_differences)):
         complete = False
+    if any(report_raw_comparison('Line tables (row PCs)', {key: line_row_addresses(table) for key, table in reference_lines.items()},
+                                 {key: line_row_addresses(table) for key, table in build_lines.items()}, list_differences)):
+        complete = False
     expected = {filename: reference_info.variable_sequence(entries) for filename, entries in reference_files.items()}
     actual = {filename: build_info.variable_sequence(entries) for filename, entries in build_files.items()}
     print(f'File-scope variables: {sum(map(len, expected.values()))} in retail, {sum(map(len, actual.values()))} in build')
@@ -137,11 +163,16 @@ def compare_details(reference_sections, build_sections, type_directories, list_d
             complete = False
     reference_files = select_files(reference_files, type_directories)
     build_files = select_files(build_files, type_directories)
-    for label, comparison in [('Types (structural multiset)', lambda info, entries: Counter(info.type_sequence(entries))),
-                              ('Types (structural sequence)', lambda info, entries: info.type_sequence(entries)),
-                              ('Files (ordered graph)', lambda info, entries: ordered_graph(entries))]:
-        expected = {filename: comparison(reference_info, entries) for filename, entries in reference_files.items()}
-        actual = {filename: comparison(build_info, entries) for filename, entries in build_files.items()}
+    expected_types = {filename: reference_info.type_sequence(entries) for filename, entries in reference_files.items()}
+    actual_types = {filename: build_info.type_sequence(entries) for filename, entries in build_files.items()}
+    matched_types = sum(ordered_type_count(sequence, actual_types.get(filename, ())) for filename, sequence in expected_types.items())
+    print(f'Type entries (longest common subsequence per file): {matched_types}/{sum(map(len, expected_types.values()))} in retail order')
+    for label, expected, actual in [
+            ('Types (structural multiset)', {key: Counter(items) for key, items in expected_types.items()},
+             {key: Counter(items) for key, items in actual_types.items()}),
+            ('Types (structural sequence)', expected_types, actual_types),
+            ('Files (ordered graph)', {key: ordered_graph(entries) for key, entries in reference_files.items()},
+             {key: ordered_graph(entries) for key, entries in build_files.items()})]:
         differences = report_raw_comparison(label, expected, actual, list_differences)
         if any(differences):
             complete = False

@@ -1,8 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\BossSkilltbl.cpp"
-#include "source/common.h"
-#include "source/skillparam.h"
+#include "source/BossSkilltbl.h"
 
-ccSkillParam BossSkillTbl[61] = {
+ccSkillParam BossSkillTbl[] = {
     { "\203X\203P\203C\203X\217\\\216\232\211\313\215U\214\202", 0, 250, 990, { 0, 0, 0, 0, 0, 0 }, 0, 0.0f, 0.0f, 0, 0, 1, 0, 100, "" },
     { "\203X\203P\203C\203X\224g\215U\214\202", 0, 200, 990, { 0, 0, 0, 0, 0, 0 }, 0, 0.0f, 900.0f, 0, 0, 1, 0, 100, "" },
     { "\203X\203P\203C\203X\225X\226\202\226@", 0, 100, 990, { 0, 50, 0, 0, 0, 0 }, 0, 0.0f, -100.0f, 0, 0, 2, 0, 100, "" },

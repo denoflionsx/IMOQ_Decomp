@@ -1,9 +1,9 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\setbl.cpp"
-#include "source/sndlib.h"
+#include "source/setbl.h"
 
 // Effect codes, notes, velocities per member and enemy category
 
-static SE_NT spc0SeData[13] = {
+static SE_NT spc0SeData[] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -19,7 +19,7 @@ static SE_NT spc0SeData[13] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc1SeData[13] = {
+static SE_NT spc1SeData[] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -35,7 +35,7 @@ static SE_NT spc1SeData[13] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc2SeData[13] = {
+static SE_NT spc2SeData[] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -51,7 +51,7 @@ static SE_NT spc2SeData[13] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc3SeData[13] = {
+static SE_NT spc3SeData[] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -67,7 +67,7 @@ static SE_NT spc3SeData[13] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc4SeData[13] = {
+static SE_NT spc4SeData[] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -83,7 +83,7 @@ static SE_NT spc4SeData[13] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc5SeData[13] = {
+static SE_NT spc5SeData[] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -99,7 +99,7 @@ static SE_NT spc5SeData[13] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc6SeData[13] = {
+static SE_NT spc6SeData[] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -115,7 +115,7 @@ static SE_NT spc6SeData[13] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc7SeData[13] = {
+static SE_NT spc7SeData[] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -131,7 +131,7 @@ static SE_NT spc7SeData[13] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc8SeData[13] = {
+static SE_NT spc8SeData[] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -147,7 +147,7 @@ static SE_NT spc8SeData[13] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc9SeData[13] = {
+static SE_NT spc9SeData[] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -163,7 +163,7 @@ static SE_NT spc9SeData[13] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc10SeData[13] = {
+static SE_NT spc10SeData[] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -179,7 +179,7 @@ static SE_NT spc10SeData[13] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc11SeData[13] = {
+static SE_NT spc11SeData[] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -195,7 +195,7 @@ static SE_NT spc11SeData[13] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc12SeData[13] = {
+static SE_NT spc12SeData[] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -211,7 +211,7 @@ static SE_NT spc12SeData[13] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc13SeData[13] = {
+static SE_NT spc13SeData[] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -227,7 +227,7 @@ static SE_NT spc13SeData[13] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc14SeData[13] = {
+static SE_NT spc14SeData[] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -243,7 +243,7 @@ static SE_NT spc14SeData[13] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc15SeData[13] = {
+static SE_NT spc15SeData[] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -259,7 +259,7 @@ static SE_NT spc15SeData[13] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc16SeData[13] = {
+static SE_NT spc16SeData[] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -275,7 +275,7 @@ static SE_NT spc16SeData[13] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc17SeData[13] = {
+static SE_NT spc17SeData[] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -291,13 +291,13 @@ static SE_NT spc17SeData[13] = {
     { -1, -1, -1, 0 },
 };
 
-SE_NT* spcSeTbl[19] = {
+SE_NT* spcSeTbl[] = {
     spc0SeData, spc1SeData, spc2SeData, spc3SeData, spc4SeData, spc5SeData, spc6SeData, spc7SeData, spc8SeData,
     spc9SeData, spc10SeData, spc11SeData, spc12SeData, spc13SeData, spc14SeData, spc15SeData, spc16SeData,
     spc17SeData, 0,
 };
 
-static SE_NT cateGob[20] = {
+static SE_NT cateGob[] = {
     { -1, 0, 0, 0 },
     { 204, 0, 0, 0 },
     { 171, 0, 0, 0 },
@@ -320,7 +320,7 @@ static SE_NT cateGob[20] = {
     { 203, 0, 0, 0 },
 };
 
-static SE_NT cateWarrior[14] = {
+static SE_NT cateWarrior[] = {
     { -1, 0, 0, 0 },
     { 204, 0, 0, 0 },
     { 171, 0, 0, 0 },
@@ -337,7 +337,7 @@ static SE_NT cateWarrior[14] = {
     { 188, 0, 0, 0 },
 };
 
-static SE_NT cateLizard[25] = {
+static SE_NT cateLizard[] = {
     { -1, 0, 0, 0 },
     { 206, 0, 0, 0 },
     { 170, 0, 0, 0 },
@@ -365,7 +365,7 @@ static SE_NT cateLizard[25] = {
     { 31, 0, 0, 0 },
 };
 
-static SE_NT cateUndead[22] = {
+static SE_NT cateUndead[] = {
     { -1, 0, 0, 0 },
     { 204, 0, 0, 0 },
     { 170, 0, 0, 0 },
@@ -390,7 +390,7 @@ static SE_NT cateUndead[22] = {
     { 169, 52, 0, 0 },
 };
 
-static SE_NT cateGolem[21] = {
+static SE_NT cateGolem[] = {
     { 199, 0, 0, 0 },
     { 206, 0, 0, 0 },
     { 170, 0, 0, 0 },
@@ -414,7 +414,7 @@ static SE_NT cateGolem[21] = {
     { 36, 57, 0, 0 },
 };
 
-static SE_NT cateMagic[13] = {
+static SE_NT cateMagic[] = {
     { -1, 0, 0, 0 },
     { 204, 0, 0, 0 },
     { 170, 0, 0, 0 },
@@ -430,7 +430,7 @@ static SE_NT cateMagic[13] = {
     { 169, 0, 0, 0 },
 };
 
-static SE_NT cateDemon[13] = {
+static SE_NT cateDemon[] = {
     { 172, 0, 0, 0 },
     { 204, 0, 0, 0 },
     { 170, 0, 0, 0 },
@@ -446,7 +446,7 @@ static SE_NT cateDemon[13] = {
     { 206, 0, 0, 0 },
 };
 
-static SE_NT catePlant[16] = {
+static SE_NT catePlant[] = {
     { 199, 0, 0, 0 },
     { 206, 0, 0, 0 },
     { 170, 0, 0, 0 },
@@ -465,7 +465,7 @@ static SE_NT catePlant[16] = {
     { 176, 0, 0, 0 },
 };
 
-static SE_NT cateGhost[16] = {
+static SE_NT cateGhost[] = {
     { -1, 0, 0, 0 },
     { 204, 0, 0, 0 },
     { 170, 0, 0, 0 },
@@ -484,7 +484,7 @@ static SE_NT cateGhost[16] = {
     { 169, 72, 0, 0 },
 };
 
-static SE_NT cateCrust[14] = {
+static SE_NT cateCrust[] = {
     { 166, 64, 0, 0 },
     { 204, 0, 0, 0 },
     { 170, 0, 0, 0 },
@@ -501,7 +501,7 @@ static SE_NT cateCrust[14] = {
     { 36, 0, 0, 0 },
 };
 
-static SE_NT cateDog[15] = {
+static SE_NT cateDog[] = {
     { -1, 0, 0, 0 },
     { 204, 0, 0, 0 },
     { 170, 0, 0, 0 },
@@ -519,7 +519,7 @@ static SE_NT cateDog[15] = {
     { 184, 64, 0, 0 },
 };
 
-static SE_NT cateFish[17] = {
+static SE_NT cateFish[] = {
     { -1, 0, 0, 0 },
     { 204, 0, 0, 0 },
     { 170, 0, 0, 0 },
@@ -539,7 +539,7 @@ static SE_NT cateFish[17] = {
     { 175, 52, 0, 0 },
 };
 
-static SE_NT cateInsect[19] = {
+static SE_NT cateInsect[] = {
     { -1, 0, 0, 0 },
     { 204, 0, 0, 0 },
     { 170, 0, 0, 0 },
@@ -561,7 +561,7 @@ static SE_NT cateInsect[19] = {
     { 59, 56, 0, 0 },
 };
 
-static SE_NT cateKnife[18] = {
+static SE_NT cateKnife[] = {
     { -1, 0, 0, 0 },
     { 204, 0, 0, 0 },
     { 171, 0, 0, 0 },
@@ -582,7 +582,7 @@ static SE_NT cateKnife[18] = {
     { 169, 64, 0, 0 },
 };
 
-static SE_NT cateEarth[19] = {
+static SE_NT cateEarth[] = {
     { -1, 0, 0, 0 },
     { 204, 0, 0, 0 },
     { 31, 0, 0, 0 },
@@ -604,7 +604,7 @@ static SE_NT cateEarth[19] = {
     { 59, 55, 0, 0 },
 };
 
-static SE_NT cateBird[15] = {
+static SE_NT cateBird[] = {
     { -1, 0, 0, 0 },
     { 204, 0, 0, 0 },
     { 170, 0, 0, 0 },
@@ -622,7 +622,7 @@ static SE_NT cateBird[15] = {
     { 172, 69, 0, 0 },
 };
 
-static SE_NT cateSpace[19] = {
+static SE_NT cateSpace[] = {
     { -1, 0, 0, 0 },
     { 204, 0, 0, 0 },
     { 170, 0, 0, 0 },
@@ -644,7 +644,7 @@ static SE_NT cateSpace[19] = {
     { 188, 0, 0, 0 },
 };
 
-static SE_NT cateEtc1[17] = {
+static SE_NT cateEtc1[] = {
     { -1, 0, 0, 0 },
     { 204, 0, 0, 0 },
     { 170, 0, 0, 0 },
@@ -664,7 +664,7 @@ static SE_NT cateEtc1[17] = {
     { 180, 72, 0, 0 },
 };
 
-static SE_NT cateEtc2[19] = {
+static SE_NT cateEtc2[] = {
     { 166, 64, 0, 0 },
     { 204, 0, 0, 0 },
     { 170, 0, 0, 0 },
@@ -686,12 +686,12 @@ static SE_NT cateEtc2[19] = {
     { 173, 55, 0, 0 },
 };
 
-SE_NT* enemySeTbl[19] = {
+SE_NT* enemySeTbl[] = {
     cateWarrior, cateMagic, cateGob, cateLizard, cateUndead, cateGolem, cateDemon, catePlant, cateGhost, cateCrust,
     cateDog, cateFish, cateInsect, cateKnife, cateEarth, cateBird, cateSpace, cateEtc1, cateEtc2,
 };
 
-SE_NT inuSeData[6] = {
+SE_NT inuSeData[] = {
     { 53, 0, 0, 0 },
     { 53, 0, 0, 0 },
     { -1, 0, 0, 0 },

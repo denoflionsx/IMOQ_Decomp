@@ -1,7 +1,7 @@
 #line 2 "include/source/equiptbl_text.inc"
 // Equipment by slot, weapons by class
 
-ccEquipmentParam equipmentHeadTbl[69] = {
+ccEquipmentParam equipmentHeadTbl[] = {
     { "Bandana", 0, -1, { { 0, 0, 0, 0, 0, 20, 0, 60 }, { 10, 10, 10, 10, 10, 10 }, { 40, 0 } }, { 0, 0, 0, 0, 0 }, 'H000', 1, { 150, -1, -1 }, 400, "Lv. 1: Light head armor.\0\0\x81\xA2 button: view status of armor." },
     { "Steel Cap", 0, -1, { { 0, 0, 0, 0, 0, 30, 0, 70 }, { 10, 10, 10, 10, 10, 10 }, { 50, 0 } }, { 0, 0, 0, 0, 0 }, 'H001', 1, { 150, -1, -1 }, 800, "Lv. 6: Light head armor.\0\0\x81\xA2 button: view status of armor." },
     { "Cougar Bandana", 0, -1, { { 0, 0, 0, 0, 0, 30, 0, 80 }, { 10, 10, 10, 10, 10, 10 }, { 60, 0 } }, { 0, 0, 0, 0, 0 }, 'H002', 1, { 153, -1, -1 }, 1200, "Lv. 11: Light head armor.\0\0\x81\xA2 button: view status of armor." },
@@ -73,7 +73,7 @@ ccEquipmentParam equipmentHeadTbl[69] = {
     { "Cats Hat", 0, -1, { { -50, 40, 0, 0, 50, 50, 120, 110 }, { 20, 20, 20, 20, 20, 20 }, { 90, 90 } }, { 0, 0, 0, 0, 0 }, 'H068', 2, { 151, 180, -1 }, 6100, "Lv. 73#Y Rare#W: Head armor.\0%B%C: Wavemaster\0\x81\xA2 button: view status of armor." },
 };
 
-ccEquipmentParam equipmentBodyTbl[68] = {
+ccEquipmentParam equipmentBodyTbl[] = {
     { "Leather Coat", 0, -1, { { 0, 0, 0, 0, 0, 20, 0, 60 }, { 10, 10, 10, 10, 10, 10 }, { 40, 0 } }, { 0, 0, 0, 0, 0 }, 'A000', 1, { 201, -1, -1 }, 400, "Lv. 1: Light body armor.\0\0\x81\xA2 button: view status of armor." },
     { "Noble Cloak", 0, -1, { { 0, 0, 0, 0, 0, 30, 0, 70 }, { 10, 10, 10, 10, 10, 10 }, { 50, 0 } }, { 0, 0, 0, 0, 0 }, 'A001', 1, { 217, -1, -1 }, 800, "Lv. 6: Light body armor.\0\0\x81\xA2 button: view status of armor." },
     { "Hiking Gear", 0, -1, { { 0, 0, 0, 0, 0, 30, 0, 80 }, { 10, 10, 10, 10, 10, 10 }, { 60, 0 } }, { 0, 0, 0, 0, 0 }, 'A002', 1, { 201, -1, -1 }, 1200, "Lv. 11: Light body armor.\0\0\x81\xA2 button: view status of armor." },
@@ -144,7 +144,7 @@ ccEquipmentParam equipmentBodyTbl[68] = {
     { "Cats Mail", 0, -1, { { -50, 40, 0, 0, 50, 50, 120, 110 }, { 20, 20, 20, 20, 20, 20 }, { 90, 90 } }, { 0, 0, 0, 0, 0 }, 'A067', 2, { 164, 165, -1 }, 6100, "Lv. 73#Y Rare#W: Body armor.\0%B%C: Wavemaster\0\x81\xA2 button: view status of armor." },
 };
 
-ccEquipmentParam equipmentArmTbl[67] = {
+ccEquipmentParam equipmentArmTbl[] = {
     { "Wrist Band", 0, -1, { { 0, 0, 0, 0, 0, 20, 0, 60 }, { 10, 10, 10, 10, 10, 10 }, { 40, 0 } }, { 0, 0, 0, 0, 0 }, 'G000', 1, { 241, -1, -1 }, 400, "Lv. 1: Light hand armor.\0\0\x81\xA2 button: view status of armor." },
     { "Silver Bracer", 0, -1, { { 0, 0, 0, 0, 0, 30, 0, 70 }, { 10, 10, 10, 10, 10, 10 }, { 50, 0 } }, { 0, 0, 0, 0, 0 }, 'G001', 1, { 261, -1, -1 }, 800, "Lv. 6: Light hand armor.\0\0\x81\xA2 button: view status of armor." },
     { "Fossil Bracer", 0, -1, { { 0, 0, 0, 0, 0, 30, 0, 80 }, { 10, 10, 10, 10, 10, 10 }, { 60, 0 } }, { 0, 0, 0, 0, 0 }, 'G002', 1, { 197, -1, -1 }, 1200, "Lv. 11: Light hand armor.\0\0\x81\xA2 button: view status of armor." },
@@ -214,7 +214,7 @@ ccEquipmentParam equipmentArmTbl[67] = {
     { "Cats Gloves", 0, -1, { { 0, 0, 0, 0, 0, 0, 0, 250 }, { 20, 20, 20, 20, 20, 20 }, { 90, 90 } }, { 0, 0, 0, 0, 0 }, 'G066', 2, { 178, 179, -1 }, 6100, "Lv. 73#Y Rare#W: Hand armor.\0%B%C: Wavemaster\0\x81\xA2 button: view status of armor." },
 };
 
-ccEquipmentParam equipmentLegTbl[68] = {
+ccEquipmentParam equipmentLegTbl[] = {
     { "Sandals", 0, -1, { { 0, 0, 0, 0, 0, 20, 0, 60 }, { 10, 10, 10, 10, 10, 10 }, { 40, 0 } }, { 0, 0, 0, 0, 0 }, 'B000', 1, { -1, -1, -1 }, 400, "Lv. 1: Light leg armor.\0\0\x81\xA2 button: view status of armor." },
     { "Leg Mail", 0, -1, { { 0, 0, 0, 0, 0, 30, 0, 70 }, { 10, 10, 10, 10, 10, 10 }, { 50, 0 } }, { 0, 0, 0, 0, 0 }, 'B001', 1, { -1, -1, -1 }, 800, "Lv. 6: Light leg armor.\0\0\x81\xA2 button: view status of armor." },
     { "Ceramic Anklet", 0, -1, { { 0, 0, 0, 0, 0, 30, 0, 80 }, { 10, 10, 10, 10, 10, 10 }, { 60, 0 } }, { 0, 0, 0, 0, 0 }, 'B002', 1, { 169, -1, -1 }, 1200, "Lv. 11: Light leg armor.\0\0\x81\xA2 button: view status of armor." },
@@ -285,7 +285,7 @@ ccEquipmentParam equipmentLegTbl[68] = {
     { "Cats Boots", 0, -1, { { 0, 50, 10, 90, 0, 40, 0, 70 }, { 20, 20, 20, 20, 20, 20 }, { 90, 90 } }, { 0, 0, 0, 0, 0 }, 'B067', 2, { 165, 177, -1 }, 6100, "Lv. 73#Y Rare#W: Leg armor.\0%B%C: Wavemaster\0\x81\xA2 button: view status of armor." },
 };
 
-ccEquipmentParam equipmentWeapon1Tbl[82] = {
+ccEquipmentParam equipmentWeapon1Tbl[] = {
     { "Amateur Blades", "cwdhsw02", -1, { { 20, 0, 10, 0, 10, 0, 10, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0 } }, { 0, 0, 0, 0, 0 }, '1000', 0, { 6, -1, -1 }, 400, "Lv. 1: Weapon for Twin Blade.\0\0\x81\xA2 button: view status of weapon." },
     { "Steel Blades", "cwdhsw00", -1, { { 30, 0, 20, 0, 10, 0, 20, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0 } }, { 0, 0, 0, 0, 0 }, '1001', 0, { 7, -1, -1 }, 600, "Lv. 1: Weapon for Twin Blade.\0\0\x81\xA2 button: view status of weapon." },
     { "Phantom Blades", "cwdhkn01_1", -1, { { 40, 0, 30, 0, 20, 0, 20, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0 } }, { 0, 0, 0, 0, 0 }, '1002', 0, { 8, -1, -1 }, 800, "Lv. 2: Weapon for Twin Blade.\0\0\x81\xA2 button: view status of weapon." },
@@ -370,7 +370,7 @@ ccEquipmentParam equipmentWeapon1Tbl[82] = {
     { "\x91o\x8C\x95\x81" "E\x8B\x95\x96\xB3\x82\xC6\x90\xE2\x96]", "cwdhsw01_6", 0, { { -500, 0, 300, 0, -500, 0, 300, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0 } }, { 0, 0, 0, 0, 0 }, '1081', 0, { 6, 159, 157 }, 24000, "Lv. 86#YRare#W: Weapon for Twin Blade.\0Attack and magic are negative.\0\x81\xA2 button: view status of weapon." },
 };
 
-ccEquipmentParam equipmentWeapon2Tbl[77] = {
+ccEquipmentParam equipmentWeapon2Tbl[] = {
     { "Basic Sword\0\0\0\0", "cw1hsw00", -1, { { 20, 0, 10, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0 } }, { 0, 0, 0, 0, 0 }, '2000', 0, { 33, -1, -1 }, 300, "Lv. 1: Weapon for Blademaster.\0\0\x81\xA2 button: view status of weapon." },
     { "Brave Sword", "cw1hsw02", -1, { { 40, 0, 20, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0 } }, { 0, 0, 0, 0, 0 }, '2001', 0, { 34, -1, -1 }, 500, "Lv. 1: Weapon for Blademaster.\0\0\x81\xA2 button: view status of weapon." },
     { "Rondo", "cw1hsw00_1", -1, { { 50, 0, 30, 0, 0, 0, 0, 0 }, { 50, 0, 0, -50, 0, 0 }, { 0, 0 } }, { 0, 0, 0, 0, 0 }, '2002', 0, { 35, 186, -1 }, 700, "Lv. 2: Weapon for Blademaster.\0\0\x81\xA2 button: view status of weapon." },
@@ -450,7 +450,7 @@ ccEquipmentParam equipmentWeapon2Tbl[77] = {
     { "\x94p\x8C\x95\x81" "E\x83K\x83\x89\x83N\x83^", "cw1hsw00", 0, { { -500, 0, 300, 0, -500, 0, 300, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0 } }, { 0, 0, 0, 0, 0 }, '2076', 0, { 34, -1, -1 }, 22800, "Lv. 84#YRare#W: Weapon for Blademaster.\0Attack and magic are negative.\0\x81\xA2 button: view status of weapon." },
 };
 
-ccEquipmentParam equipmentWeapon3Tbl[97] = {
+ccEquipmentParam equipmentWeapon3Tbl[] = {
     { "Adventurer", "cw2hsw00", -1, { { 30, 0, 10, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0 } }, { 0, 0, 0, 0, 0 }, '3000', 0, { 60, -1, -1 }, 400, "Lv. 1: Weapon for Heavy Blade.\0\0\x81\xA2 button: view status of weapon." },
     { "Kikuichimonji", "cw2hkt00", -1, { { 50, 0, 20, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0 } }, { 0, 0, 0, 0, 0 }, '3001', 0, { 61, -1, -1 }, 600, "Lv. 1: Weapon for Heavy Blade.\0\0\x81\xA2 button: view status of weapon." },
     { "Earth Sword", "cw2hsw00_1", -1, { { 70, 0, 20, 0, 0, 0, 0, 0 }, { 50, 0, 0, -50, 0, 0 }, { 0, 0 } }, { 0, 0, 0, 0, 0 }, '3002', 0, { 62, -1, -1 }, 800, "Lv. 2: Weapon for Heavy Blade.\0\0\x81\xA2 button: view status of weapon." },
@@ -550,7 +550,7 @@ ccEquipmentParam equipmentWeapon3Tbl[97] = {
     { "\x94\x8E\x88\xA4\x82\xCC\x91\xE5\x8C\x95", "cw2hsw03", 0, { { -500, 0, 300, 0, -500, 0, 300, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0 } }, { 0, 0, 0, 0, 0 }, '3096', 0, { 61, -1, -1 }, 23800, "Lv. 88#YRare#W: Weapon for Heavy Blade.\0Attack and magic are negative.\0\x81\xA2 button: view status of weapon." },
 };
 
-ccEquipmentParam equipmentWeapon4Tbl[75] = {
+ccEquipmentParam equipmentWeapon4Tbl[] = {
     { "Hatchet", "cw2hax00", -1, { { 30, 0, 10, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0 } }, { 0, 0, 0, 0, 0 }, '4000', 0, { 96, -1, -1 }, 400, "Lv. 1: Weapon for Heavy Axeman.\0\0\x81\xA2 button: view status of weapon." },
     { "Short Swing", "cw2hax01", -1, { { 40, 0, 10, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0 } }, { 0, 0, 0, 0, 0 }, '4001', 0, { 97, -1, -1 }, 600, "Lv. 1: Weapon for Heavy Axeman.\0\0\x81\xA2 button: view status of weapon." },
     { "Battle Axe", "cw2hax00_1", -1, { { 50, 0, 10, 0, 0, 0, 0, 0 }, { 50, 0, 0, -50, 0, 0 }, { 0, 0 } }, { 0, 0, 0, 0, 0 }, '4002', 0, { 96, -1, -1 }, 800, "Lv. 2: Weapon for Heavy Axeman.\0\0\x81\xA2 button: view status of weapon." },
@@ -628,7 +628,7 @@ ccEquipmentParam equipmentWeapon4Tbl[75] = {
     { "\x82\xD2\x82\xEB\x82\xB5\x96\x9C\x8D\xCE\x81I", "cw2hax01", 0, { { -500, 0, 300, 0, -500, 0, 300, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0 } }, { 0, 0, 0, 0, 0 }, '4074', 0, { 97, -1, -1 }, 23200, "Lv. 92#YRare#W: Weapon for Heavy Axeman.\0Attack and magic are negative.\0\x81\xA2 button: view status of weapon." },
 };
 
-ccEquipmentParam equipmentWeapon5Tbl[74] = {
+ccEquipmentParam equipmentWeapon5Tbl[] = {
     { "Bronze Spear", "cw2hpw00", -1, { { 30, 0, 10, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0 } }, { 0, 0, 0, 0, 0 }, '5000', 0, { 123, -1, -1 }, 400, "Lv. 1: Weapon for Long Arm.\0\0\x81\xA2 button: view status of weapon." },
     { "Iron Spear", "cw2hpw01", -1, { { 40, 0, 20, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0 } }, { 0, 0, 0, 0, 0 }, '5001', 0, { 124, -1, -1 }, 500, "Lv. 1: Weapon for Long Arm.\0\0\x81\xA2 button: view status of weapon." },
     { "Relief Lance", "cw2hpw02", -1, { { 80, 0, 30, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0 } }, { 0, 0, 0, 0, 0 }, '5002', 0, { 125, -1, -1 }, 700, "Lv. 2: Weapon for Long Arm.\0\0\x81\xA2 button: view status of weapon." },
@@ -705,7 +705,7 @@ ccEquipmentParam equipmentWeapon5Tbl[74] = {
     { "\x96\xB3\x8C\x8C\x8Av\x96\xBD\x82\xCC\x91\x84", "cw2hpw03", 0, { { -500, 0, 300, 0, -500, 0, 300, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0 } }, { 0, 0, 0, 0, 0 }, '5073', 0, { 124, -1, -1 }, 23400, "Lv. 84#YRare#W: Weapon for Long Arm.\0Attack and magic are negative.\0\x81\xA2 button: view status of weapon." },
 };
 
-ccEquipmentParam equipmentWeapon6Tbl[76] = {
+ccEquipmentParam equipmentWeapon6Tbl[] = {
     { "Cypress Wand", "cw1hst00_2", -1, { { 0, 0, 0, 0, 10, 0, 10, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0 } }, { 0, 0, 0, 0, 0 }, '6000', 0, { 209, -1, -1 }, 200, "Lv. 1: Weapon for Wavemaster.\0\0\x81\xA2 button: view status of weapon." },
     { "Iron Rod", "cw1hst02_1", -1, { { 0, 0, 0, 0, 20, 0, 20, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0 } }, { 0, 0, 0, 0, 0 }, '6001', 0, { 197, -1, -1 }, 400, "Lv. 1: Weapon for Wavemaster.\0\0\x81\xA2 button: view status of weapon." },
     { "Earth Wand", "cw1hst00_1", -1, { { 0, 0, 0, 0, 40, 0, 30, 0 }, { 50, 0, 0, -50, 0, 0 }, { 0, 0 } }, { 0, 0, 0, 0, 0 }, '6002', 0, { 193, -1, -1 }, 600, "Lv. 2: Weapon for Wavemaster.\0\0\x81\xA2 button: view status of weapon." },
