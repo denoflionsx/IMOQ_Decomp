@@ -185,6 +185,14 @@ def line_row_addresses(table):
     return tuple(start + offset for _, _, offset in struct.iter_unpack('<IHI', table[8:]))
 
 
+def relative_line_rows(table):
+    """Keep the base PC and every row, allowing a single source-line offset."""
+    start, = struct.unpack_from('<I', table, 4)
+    rows = list(struct.iter_unpack('<IHI', table[8:]))
+    first = next((line for line, _, _ in rows if line), 0)
+    return start, tuple((line - first if line else None, column, offset) for line, column, offset in rows)
+
+
 def compare_named_definitions(reference_info, reference_files, build_info, build_files, list_differences):
     matched = changed = missing = extra = total = identities = equal_identities = 0
     for filename in sorted(reference_files.keys() | build_files.keys()):
@@ -285,9 +293,11 @@ def compare_details(reference_sections, build_sections, type_directories, list_d
             complete = False
     if any(report_raw_comparison('Line tables (bytes)', reference_lines, build_lines, list_differences)):
         complete = False
-    if any(report_raw_comparison('Line tables (row PCs)', {key: line_row_addresses(table) for key, table in reference_lines.items()},
-                                 {key: line_row_addresses(table) for key, table in build_lines.items()}, list_differences)):
-        complete = False
+    for label, comparison in [('relative source lines', relative_line_rows), ('row PCs', line_row_addresses)]:
+        expected = {key: comparison(table) for key, table in reference_lines.items()}
+        actual = {key: comparison(table) for key, table in build_lines.items()}
+        if any(report_raw_comparison(f'Line tables ({label})', expected, actual, list_differences)):
+            complete = False
     expected = {filename: reference_info.variable_sequence(entries) for filename, entries in reference_files.items()}
     actual = {filename: build_info.variable_sequence(entries) for filename, entries in build_files.items()}
     print(f'File-scope variables: {sum(map(len, expected.values()))} in retail, {sum(map(len, actual.values()))} in build')

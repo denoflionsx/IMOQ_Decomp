@@ -88,7 +88,7 @@ void FIELD::MakeField(int type)
     int i;
     int j;
 
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < 40; i++)
         for (j = 0; j < 40; j++) {
             check[i][j] = 0;
             check[i][j] = 0;
@@ -100,22 +100,19 @@ void FIELD::MakeField(int type)
             check2[i][j] = 0;
             check3[i][j] = 0;
         }
-    }
 
     switch (type) {
     case 0:
-        for (i = 0; i < 80; i++) {
+        for (i = 0; i < 80; i++)
             for (j = 0; j < 80; j++) {
                 map[i][j] = fieldrand(64) & 0xFF;
             }
-        }
         break;
     case 1:
-        for (i = 0; i < 80; i++) {
+        for (i = 0; i < 80; i++)
             for (j = 0; j < 80; j++) {
                 SetHeight(i, j, 0.0f);
             }
-        }
         break;
     }
 }
@@ -198,13 +195,12 @@ int FIELD::CheckArea(int x, int y, int x2, int y2)
     int i;
     int j;
 
-    for (j = y; j < y2; j++) {
+    for (j = y; j < y2; j++)
         for (i = x; i < x2; i++) {
             if (check[i][j] != 0) {
                 return check[i][j];
             }
         }
-    }
 
     return 0;
 }
@@ -245,13 +241,12 @@ int FIELD::CheckMount(int x, int y, int x2, int y2)
     int i;
     int j;
 
-    for (j = y; j < y2; j++) {
+    for (j = y; j < y2; j++)
         for (i = x; i < x2; i++) {
             if (mnt[i][j] != 0) {
                 return mnt[i][j];
             }
         }
-    }
 
     return 0;
 }
@@ -360,16 +355,15 @@ void FIELD::CalcQuadVertexNormal()
 
 void FIELD::CalcVertexColor(float* ambient, ccDistantLight* light)
 {
-    int i;
-    int j;
+    int i, j;
     sceVu0FVECTOR direc;
 
     light->GetDirc(direc);
-    for (i = 0; i < 80; i++) {
+
+    for (i = 0; i < 80; i++)
         for (j = 0; j < 80; j++) {
             Lambert(direc, vn[i][j], color[i][j], ambient, light->GetColor());
         }
-    }
 }
 
 void FIELD::InitQuad()

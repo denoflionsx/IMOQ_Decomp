@@ -6060,7 +6060,7 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
         return 0;
     }
 
-    for (j = nextY[d]; j < nextY[d] + loopsize; j++) {
+    for (j = nextY[d]; j < nextY[d] + loopsize; j++)
         for (i = nextX[d]; i < nextX[d] + loopsize; i++) {
             if (i >= 80 || j >= 80) {
                 return 0;
@@ -6070,7 +6070,6 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
                 return 0;
             }
         }
-    }
 
     if (!flag) {
         return 1;
@@ -6620,11 +6619,10 @@ DUNGEON::~DUNGEON()
         cc3d->lightGrp.DelGrp(directLight);
     }
 
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < 10; i++)
         for (j = 0; j < 15; j++) {
             delete room[i][j];
         }
-    }
 
     for (i = 0; i < 5; i++) {
         delete firefly[i];
@@ -7358,11 +7356,10 @@ void DUNGEON::MakeRealMap()
                 break;
             }
 
-            for (j = 0; j < roomsize; j++) {
+            for (j = 0; j < roomsize; j++)
                 for (k = 0; k < roomsize; k++) {
                     realmap[level][j + roomdata[i].x][k + roomdata[i].y].here = roomdata[i].index;
                 }
-            }
 
             // FAKEMATCH
             k = roomdata[i].dirc;
@@ -8771,14 +8768,12 @@ void DUNGEON::SetRoom(int lvl, int idx)
 
 void DUNGEON::ClearRoom()
 {
-    int i;
-    int j;
+    int i, j;
 
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < 10; i++)
         for (j = 0; j < 15; j++) {
             DeleteRoom(i, j);
         }
-    }
 }
 
 void DUNGEON::SetAnmObject(int lvl, int idx)

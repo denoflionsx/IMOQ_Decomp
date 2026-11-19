@@ -1748,10 +1748,14 @@ the block size from that buffer and clips each read to the remaining length.
 Writing both selections as conditional expressions preserves the full local
 record, including the ring-buffer pointer's position and register.
 
-All 4,612 compilation units and 4,397 line tables appear in retail order. Each
-line table starts at its retail PC. Startup, four CodeWarrior bridge functions
-and `ROOTTOWN::GetHeight` reproduce their complete retail tables. The other
-4,391 reflect the reconstructed source layout.
+All 4,612 compilation units and 4,397 line tables appear in retail order, and
+each line table starts at its retail PC. Eleven tables match byte for byte.
+The relative source-line comparison holds every PC and column fixed and allows
+one constant offset for the nonzero line numbers in each table. It preserves
+the zero end marker. Under that comparison, 523 tables match.
+`FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
+each 186 lines earlier than retail. Its nested loops and those in
+`DUNGEON::ClearRoom` emit every retail row address.
 
 ## The prefix header
 
