@@ -21,10 +21,10 @@ The build uses Splat, Ninja, MWCC, EE GCC, mwccgap, and MWLD, with objdiff and a
 Code progress includes libraries and excludes assembly fallbacks; it does not measure data reconstruction. Initializer code is verified separately and excluded from these totals.
 
 The linked data bytes match retail in all five images. Objdiff compares 417
-units, including 52 with data-only references. It gives exact section credit
-for 1,124,356 of 2,962,900 object-data bytes. A relocatable link that applies
-the compiler's section alignments raises this to 1,361,836 bytes. The per-unit
-matched code totals are identical in both reports.
+units, including 52 data-only units, and reports four linker alignment gaps.
+It gives exact section credit for 1,171,012 of 2,963,024 data bytes. A
+relocatable link that applies the compiler's section alignments raises this
+to 1,408,492 bytes. The per-unit matched code totals are identical in both reports.
 
 The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
 All 4,396 function units have their original paths and PC ranges. Decomp-toolkit

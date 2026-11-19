@@ -210,6 +210,7 @@ segments:
   - [0x1cfcc0, cpp, source/tobj]
   - {start: 0x1d1000, type: data, name: source/LvUpPar, linker_entry: false}
   - {start: auto, type: o, name: src/source/LvUpPar.cpp, section: .data, linker_section_order: .data}
+  - {start: 0x1d1288, type: data, name: padding/LvUpPar, linker_entry: false}
   - [0x1d1290, .data, source/area01]
   - [0x1d1400, .data, source/area02]
   - [0x1d1600, .data, source/area03]

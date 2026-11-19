@@ -316,18 +316,20 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
     target, entries, linked, pieces = image['target'], image['entries'], image['linked'], image['pieces']
     names, refs_path = image['names'], image['refs_path']
     commands = []
-    for unit in dict.fromkeys([*image['code_units'], *linked]):
+    padding = [piece['unit'] for piece in pieces if piece['unit'].startswith('padding/')]
+    for unit in dict.fromkeys([*image['code_units'], *linked, *padding]):
         src = source_path(unit)
         report = dict(name=f'{target}/{unit}', target_path=f'obj/{target}/{unit}.o',
                       metadata=dict(complete=False, progress_categories=[target]))
         if unit in image['code_units']:
             objdiff_units.append((report, [Path(f'asm/{target}/{unit}.s')]))
-        elif src and src.suffix.lower() in ('.c', '.cpp'):
+        elif unit in padding or (src and src.suffix.lower() in ('.c', '.cpp')):
             # Initializer code has its own comparison outside the data totals.
             assembly = [piece['path'] for piece in pieces if piece['unit'] == unit and piece['path']
                         and piece['section'] in DATA_SECTIONS and piece['section'] != '.init']
             if assembly:
-                report['metadata']['progress_categories'].append('data-only')
+                category = 'linker-padding' if unit in padding else 'data-only'
+                report['metadata']['progress_categories'].append(category)
                 objdiff_units.append((report, list(dict.fromkeys(assembly))))
         if src is None:
             if unit in linked:
@@ -825,6 +827,7 @@ def configure(noclean, objdiff, modern):
     if objdiff:
         categories = [{'id': target, 'name': basename} for target, basename in TARGETS.items()]
         categories.append({'id': 'data-only', 'name': 'Data-only units'})
+        categories.append({'id': 'linker-padding', 'name': 'Linker alignment padding'})
         configuration = {'$schema': 'https://raw.githubusercontent.com/encounter/objdiff/main/config.schema.json',
                          'min_version': '3.8.3',
                          'custom_make': 'ninja', 'build_target': False, 'build_base': True,
