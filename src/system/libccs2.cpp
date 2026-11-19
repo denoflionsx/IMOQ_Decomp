@@ -1139,15 +1139,15 @@ void ccStream::Decode_Shadow()
     readBuff->ReadStruct(s, sizeof(s));
     index = GetChunkIndex(s->shd.myID);
     if (s->shd.myID) {
-        switch (reinterpret_cast<upointer>(chunk = static_cast<ccShadowChunk*>(index->chunk))) {
-        case 4:
-        case 0:
+        if (index->chunk && reinterpret_cast<upointer>(index->chunk) != 4) {
+            chunk = static_cast<ccShadowChunk*>(index->chunk);
+        }
+        else {
             chunk = static_cast<ccShadowChunk*>(ccMalloc(sizeof(*chunk)));
             chunk->index = index;
             index->ccstag = 0x1800;
             index->chunk = chunk;
             chunk->pri = 0;
-            break;
         }
     }
     else {

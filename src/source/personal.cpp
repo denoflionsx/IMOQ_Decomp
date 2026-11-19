@@ -5937,8 +5937,10 @@ int ccAISystem::SendMessage(ccAISysMsg* m)
     if (m->priority) {
         if (m->receiver == 0xFFFF) {
             for (i = 0; i < 5; i++) {
-                if (entry[i] && ccAISysMsgReceiveTop(entry[i], m)) {
-                    result = 1;
+                if (entry[i]) {
+                    if (ccAISysMsgReceiveTop(entry[i], m)) {
+                        result = 1;
+                    }
                 }
             }
         }
@@ -5951,8 +5953,10 @@ int ccAISystem::SendMessage(ccAISysMsg* m)
     else {
         if (m->receiver == 0xFFFF) {
             for (i = 0; i < 5; i++) {
-                if (entry[i] && ccAISysMsgReceiveTail(entry[i], m)) {
-                    result = 1;
+                if (entry[i]) {
+                    if (ccAISysMsgReceiveTail(entry[i], m)) {
+                        result = 1;
+                    }
                 }
             }
         }
