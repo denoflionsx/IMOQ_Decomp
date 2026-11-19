@@ -1838,6 +1838,15 @@ For `spcchat`, `LvUpPar` and `fetbl`, the bucket offsets that would reproduce
 each unit's retail order have no common value. The original source command-line
 paths also leave those three type sequences unchanged.
 
+The party-chat table has 19 character rows and up to three wordings per row.
+`ccAI::MessageIndex` uses the last row for character 1's alternate dialogue.
+Naming both dimensions in `spcchat` reproduces all 94 type entries in retail
+order, including the references from its 78 variables. The 1,804 string
+literals keep their compiler names, contents and relocations. The January
+2002 IDE compiler independently produced the same object byte for byte from
+the original numeric bounds at the recorded game path, with the project's
+serialized prefix. Compiling the table alone or in a batch gave the same object.
+
 Fourteen game sources include their own header first. This reproduces 41 more
 entries in relative retail order, including eight in `effect.cpp` and six in
 `desktop.cpp`. For each of the fourteen compiler objects, every section except
@@ -3238,9 +3247,10 @@ related MSL implementations also show the seek, read and unshift operations.
 [PS2 file-buffer read](https://github.com/Dorgengoa/RGDecomp/blob/main/src/main/libc/FilebufReadChar_105fe0.c),
 [MSL unshift](https://github.com/ThemeParkWorldDecomp/tpw-decomp/blob/6b920ac65382a7285522adea2dfde9b5597c6b7d/src/game/MslSupport.cpp).
 
-The iostream member in CodeWarrior for PlayStation 2 Release 3.01's
-`ANSICPP_PS2.LIB` reproduces retail's complete ordered file graph, all 153 type
-entries, all 63 variables and the four functions the game retained. The
+CodeWarrior for PlayStation 2 releases 3.0 and 3.01 contain byte-identical
+copies of `ANSICPP_PS2.LIB`. Its iostream member reproduces retail's complete
+ordered file graph, all 153 types, all 63 variables and the four functions
+the game retained. The
 reconstructed source reproduces the 463 file entries by shape, all 153 type
 signatures, and all four retained functions' code, relocations and attributes.
 It also emits all 63 file-scope variables in retail order, and 63 of the 153
@@ -3332,6 +3342,17 @@ statics and their two guards, which its six small-data relocations name.
 With the recorded source paths, this build reproduces all four linked
 bodies, the row addresses of 124 archive line tables and the complete
 contents of 119 tables. Its wide `read2` loses the matching function record.
+
+The 3.0 disc dates `ANSICPP_PS2.LIB` to November 13, 2001. Its compiler
+release notes record a branch-delay-slot fix on November 21, and the shipped
+compiler plug-in dates to November 26. Rebuilding the seven library sources
+in archive order with that plug-in, the original `MSL C++.PS2.mcp` release
+settings and the recorded source paths reproduces all 146 iostream paths,
+132 function records and 128 complete line tables. Machine code and relocations
+match for 140 of 163 `.text` functions and the `.init` function. Compiling
+the same iostream source alone puts 58 of 153 types in retail order. Compiling
+it after `complex.cpp` and `ios.cpp` raises that to 62. The function and
+line-table results agree in both builds.
 
 Compiling the reconstructed iostream at its recorded installation paths with
 the November 2001 MWCC 3.0 reproduces 140 of the 163 `.text` bodies and their
