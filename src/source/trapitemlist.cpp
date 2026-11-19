@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\trapitemlist.cpp"
+#include "source/trapitemlist.h"
 
 // Packed item codes by area, floor and chest type
 

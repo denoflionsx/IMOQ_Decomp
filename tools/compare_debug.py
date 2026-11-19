@@ -313,8 +313,13 @@ def compare_details(reference_sections, build_sections, type_directories, list_d
         complete = False
     expected_types = {filename: reference_info.type_sequence(entries) for filename, entries in reference_files.items()}
     actual_types = {filename: build_info.type_sequence(entries) for filename, entries in build_files.items()}
-    matched_types = sum(ordered_type_count(sequence, actual_types.get(filename, ())) for filename, sequence in expected_types.items())
-    print(f'Type entries (longest common subsequence per file): {matched_types}/{sum(map(len, expected_types.values()))} in retail order')
+    for label, expected, actual in [
+            ('Type entries', expected_types, actual_types),
+            ('Types directly referenced by file variables',
+             {name: reference_info.variable_type_order(entries) for name, entries in reference_files.items()},
+             {name: build_info.variable_type_order(entries) for name, entries in build_files.items()})]:
+        matched = sum(ordered_type_count(sequence, actual.get(name, ())) for name, sequence in expected.items())
+        print(f'{label} (longest common subsequence per file): {matched}/{sum(map(len, expected.values()))} in retail order')
     for label, expected, actual in [
             ('Types (structural multiset)', {key: Counter(items) for key, items in expected_types.items()},
              {key: Counter(items) for key, items in actual_types.items()}),

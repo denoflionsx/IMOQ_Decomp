@@ -1892,6 +1892,15 @@ signatures and multiplicities. The stable Wibo build reproduces six entries
 in relative order. Three Windows builds with identical arguments and output
 paths produced two different type orders, each different from the archive's.
 
+The fountain ranks (`fetbl`), item parameters (`itemtbl`), `itemlist` and
+`trapitemlist` include the public declarations for the tables they define.
+The compiler emits a separate type record for each fountain rank array, even
+for the nine arrays of 59 shorts. Comparing bounds and element types counts
+nine of the eleven `fetbl` types in relative retail order both ways. Following
+each variable's type reference distinguishes the arrays and puts eight in
+relative retail order, up from six. Across the four files this count rises
+from 83 to 108 of 153. Only the linked `.debug` section changes.
+
 Of the 213 linked game and engine file units, 203 have the retail multiset of
 type signatures, including multiplicities. Named types compare by tag and name,
 arrays by bounds and element type, and anonymous types by structure. The ordered

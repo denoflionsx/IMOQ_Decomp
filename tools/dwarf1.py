@@ -208,6 +208,18 @@ class DwarfInfo:
     def variable_sequence(self, entries):
         return tuple(self.variable_signature(entry) for entry in entries if entry.tag in (TAG_GLOBAL_VARIABLE, TAG_LOCAL_VARIABLE))
 
+    def variable_type_order(self, entries):
+        """Distinguish equal-shaped types by the file variables that refer to them."""
+        users = defaultdict(Counter)
+        for entry in entries:
+            if entry.tag in (TAG_GLOBAL_VARIABLE, TAG_LOCAL_VARIABLE):
+                target = entry.value(ATTRIBUTE_USER_TYPE) or entry.value(ATTRIBUTE_MODIFIED_USER_TYPE)
+                if target is not None:
+                    identity = (entry.tag, entry.name(), entry.value(ATTRIBUTE_MANGLED_NAME))
+                    users[int.from_bytes(target[-4:], 'little')][identity] += 1
+        return [(self.type_signature(entry.offset), frozenset(users[entry.offset].items()))
+                for entry in entries if entry.tag in TYPE_TAGS and entry.offset in users]
+
     def global_references(self, attribute):
         """Resolve the ordered Metrowerks list of file-scope variable records."""
         if attribute is None:

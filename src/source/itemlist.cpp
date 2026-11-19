@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\itemlist.cpp"
+#include "source/itemlist.h"
 
 // Item and equipment codes for area, shop and reward tables
 
