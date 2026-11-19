@@ -101,6 +101,12 @@ static inline int ActDisable(ccCondition* c)
     return c->sleep | c->paralysis | c->confusion | c->charm;
 }
 
+// FAKEMATCH: the original vector-length helper signature is unknown.
+static void GetVectorLength(float& length, float* vector)
+{
+    length = sqrtf(sceVu0InnerProduct(vector, vector));
+}
+
 void ccThGameCtrl(ccTscb* tsm)
 {
     int cmndNum;
@@ -602,7 +608,7 @@ static void ccSortCmnd(ccChar* cmnd)
             s->pos[1] -= s->posPl[1];
             s->pos[2] = 0.0f;
             s->pos[3] = 1.0f;
-            s->dist = sqrtf(sceVu0InnerProduct(s->pos, s->pos));
+            GetVectorLength(s->dist, s->pos);
             s->dirc = atan2f(s->pos[1], s->pos[0]);
             SetCmndDist(cmnd, s->dist, s->dirc);
             if (s->dist <= 3000.0f) {
@@ -1161,7 +1167,7 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
                 sceVu0SubVector(s->pos1, s->pos1, s->pos0);
                 s->pos1[2] = 0.0f;
                 s->pos1[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1));
+                GetVectorLength(s->dist, s->pos1);
                 if (s->dist < lim && (s->distm >= s->dist || s->distm < 0.0f)) {
                     ret = pl;
                     s->distm = s->dist;
@@ -1180,7 +1186,7 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
                     sceVu0SubVector(s->pos1, s->pos1, s->pos0);
                     s->pos1[2] = 0.0f;
                     s->pos1[3] = 1.0f;
-                    s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1));
+                    GetVectorLength(s->dist, s->pos1);
                     if (s->dist < lim && (s->distm >= s->dist || s->distm < 0.0f)) {
                         ret = cmnd;
                         s->distm = s->dist;
@@ -1198,7 +1204,7 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
                 sceVu0SubVector(s->pos1, s->pos1, s->pos0);
                 s->pos1[2] = 0.0f;
                 s->pos1[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1));
+                GetVectorLength(s->dist, s->pos1);
                 if (s->dist < lim && (s->distm >= s->dist || s->distm < 0.0f)) {
                     ret = cmnd;
                     s->distm = s->dist;
@@ -1215,7 +1221,7 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
                 sceVu0SubVector(s->pos1, s->pos1, s->pos0);
                 s->pos1[2] = 0.0f;
                 s->pos1[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1));
+                GetVectorLength(s->dist, s->pos1);
                 if (s->dist < lim && (s->distm >= s->dist || s->distm < 0.0f)) {
                     ret = cmnd;
                     s->distm = s->dist;
@@ -1260,7 +1266,7 @@ static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
                 s->pos1[1] -= s->pos0[1];
                 s->pos1[2] = 0.0f;
                 s->pos1[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1));
+                GetVectorLength(s->dist, s->pos1);
                 if (lim < 0.0f || s->dist < lim) {
                     ccSys->spadAdrs = (upointer)s;
                     return 1;
@@ -1278,7 +1284,7 @@ static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
                 s->pos1[1] -= s->pos0[1];
                 s->pos1[2] = 0.0f;
                 s->pos1[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1));
+                GetVectorLength(s->dist, s->pos1);
                 if (lim < 0.0f || s->dist < lim) {
                     ccSys->spadAdrs = (upointer)s;
                     return 1;
@@ -1296,7 +1302,7 @@ static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
                 s->pos1[1] -= s->pos0[1];
                 s->pos1[2] = 0.0f;
                 s->pos1[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1));
+                GetVectorLength(s->dist, s->pos1);
                 if (lim < 0.0f || s->dist < lim) {
                     ccSys->spadAdrs = (upointer)s;
                     return 1;
@@ -1314,7 +1320,7 @@ static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
                 s->pos1[1] -= s->pos0[1];
                 s->pos1[2] = 0.0f;
                 s->pos1[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1));
+                GetVectorLength(s->dist, s->pos1);
                 if (lim < 0.0f || s->dist < lim) {
                     ccSys->spadAdrs = (upointer)s;
                     return 1;

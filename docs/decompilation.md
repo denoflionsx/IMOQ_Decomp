@@ -1585,8 +1585,14 @@ through a shared factory. Its discarded copy has a 0x30 frame, which
 `ccThParticle` records. Both effects and the thread retain every instruction
 and line address. The factory's signature is provisional. Eight compiler
 literal names change, all at addresses where the names already differed from retail.
-Three stack-restore differences remain alongside the 13
-functions with different rendered records. The three stack descriptors already
+The command sorter and the two proximity searches compute nine vector lengths.
+They share an ordinary helper that writes the length through a reference.
+MWCC inlines every call and emits a separate copy with a 0x20 frame. The game
+control thread inherits that frame description. The helper's original signature
+is unknown. All three functions keep their instruction bytes and line
+addresses. Five existing compiler literal numbers move closer to retail.
+Two stack-restore differences remain alongside the 13
+functions with different rendered records. Both stack descriptors already
 differ in the raw compiler objects. Each thread has one definition across
 the 424 native link inputs, and each machine stack frame matches retail.
 In a two-input control, changing link order made MWLD select the inline or
