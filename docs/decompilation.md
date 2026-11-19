@@ -1573,7 +1573,7 @@ names and boundaries of both helpers are unknown. Defining the scene-effects
 controller constructor outside its class makes MWCC emit its packet-controller
 destructor before `GetSceneStream`. Both `Func_str8000` and `Func_str8800`
 then inherit the same 0x40 restore expression. The scene threads still inline
-the constructor. Four stack-restore differences remain alongside the 16
+the constructor. Four stack-restore differences remain alongside the 15
 functions with different rendered records. The four stack descriptors already
 differ in the raw compiler objects. Each thread has one definition across
 the 424 native link inputs, and each machine stack frame matches retail.
@@ -1857,8 +1857,15 @@ No file or function in the retail DWARF refers to those arrays.
 The comparison also pairs each function's type references and ordered
 global-variable references. It identifies repeated local names by occurrence
 within the function. All 18,068 retail reference sites agree with the same
-file declaration mappings. The build has five additional sites for locals
-in the two book displays and the boss 06 constructor.
+file declaration mappings. The build has four additional sites for locals
+in the two book displays.
+
+The boss 06 constructor's only recorded parameter or local is `this`.
+The instruction at offset `0x50` reloads it. Retail assigns the table-address
+load at `0x54` to the following source statement. An unused call to
+`GetCondition()` preserves both rows and the complete parameter record.
+The source labels the call `FAKEMATCH` because the receiver load is the
+only surviving operation from that statement.
 
 ## Retail evidence
 

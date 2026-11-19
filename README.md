@@ -34,8 +34,8 @@ after a native build to repeat the check.
 
 The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
 All 4,396 function units have their original paths and PC ranges. Decomp-toolkit
-renders 4,380 identically. Comparing the DWARF attributes directly finds four
-additional stack-restore differences. In total, 4,376 function records match
+renders 4,381 identically. Comparing the DWARF attributes directly finds four
+additional stack-restore differences. In total, 4,377 function records match
 after resolving references. All 4,396 global-reference lists match in order.
 
 All 23,104 compiler-generated literal objects have their retail addresses and sizes.
@@ -55,8 +55,8 @@ by 24 unreferenced array entries. Every remaining declaration and reference in
 those files also maps one-to-one to retail. Eight files
 emit the full sequence in retail order, including the references between entries.
 Across all 215 files, the same declaration mappings preserve all 18,068 retail
-references from functions to file-scope types and variables. Five extra references
-come from reconstructed locals in `book.cpp` and `boss06.cpp`.
+references from functions to file-scope types and variables. Four extra references
+come from reconstructed locals in the two book displays.
 All row addresses agree in 2,249 of 4,397 line tables. Six tables match byte
 for byte, covering startup, the four linked CodeWarrior bridge functions and
 `ROOTTOWN::GetHeight`.

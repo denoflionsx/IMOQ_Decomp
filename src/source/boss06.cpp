@@ -174,12 +174,9 @@ void ccThBoss06(ccTscb* tscb)
 ccBoss06::ccBoss06()
 {
     SetBaseParam(ccGetBossParam(5), &param);
-    {
-        // FAKEMATCH
-        ccBoss06* b = this;
-
-        b->actAnmTbl = BOSS06AnmTbl;
-    }
+    // FAKEMATCH: the original expression that loads this before the table assignment is unknown.
+    GetCondition();
+    actAnmTbl = BOSS06AnmTbl;
 
     OffExit();
     OnDraw();
