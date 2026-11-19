@@ -1,8 +1,9 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyP.cpp"
+#include "source/enemy_entry.h"
 #include "source/calc.h"
+#include "system/libccs2.h"
 #include "source/enemy.h"
 #include "source/enemy_cleanup.h"
-#include "system/libccs2.h"
 
 class ccEnemyP : public ccEnemy {
 public:

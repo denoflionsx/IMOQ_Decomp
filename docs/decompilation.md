@@ -1874,6 +1874,15 @@ and event declarations with the other game headers. It gets `syslayer.h` from
 relative retail order in `entctrl.cpp`, up from 63. Across its 517 compiler
 object sections, only `.debug` and `.rel.debug` change.
 
+The 22 functions in `ccEntryRaceTbl` take `ccEntry* ent` and return `ccChar*`.
+The table and all 22 implementations include `enemy_entry.h`,
+the inferred header for those declarations. The implementations get the
+enemy subroutine and skill parameter declarations from `enemy.h`. Across
+the 23 compiler objects this restores 33 types to relative retail order,
+and 53 when file variables identify the types. Of 3,405 sections, only
+`.debug`, `.rel.debug` and `.line` change. Every function keeps its row
+addresses, columns and relative source lines.
+
 Twenty-five source files get 34 dependencies from their own public headers.
 Removing the repeated includes restores 73 more type entries to relative retail
 order, including 13 in `area03` and nine in `world`. In all 25 compiler objects,

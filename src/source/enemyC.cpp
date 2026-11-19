@@ -1,12 +1,12 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyC.cpp"
+#include "source/enemy_entry.h"
 #include "libvu0.h"
 #include "source/calc.h"
-#include "source/enemy.h"
-#include "source/enemy_cleanup.h"
-#include "source/enesub.h"
 #include "source/sndlib.h"
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
+#include "source/enemy.h"
+#include "source/enemy_cleanup.h"
 
 class ccEnemyC : public ccEnemy {
 public:

@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\enemy3.cpp"
+#include "source/enemy_entry.h"
 #include "source/calc.h"
 #include "source/enemy.h"
 #include "source/enemy_cleanup.h"
