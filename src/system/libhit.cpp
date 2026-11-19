@@ -2,6 +2,7 @@
 #include "cchalt.h"
 #include "math.h"
 #include "source/common.h"
+#include "source/hit.h"
 #include "system/libccs2.h"
 #include "system/libhit.h"
 #include "system/system.h"
@@ -94,7 +95,6 @@ static void DroppedTypes(ccDma* d)
 static void prepareHitLine(HIT_LINE* line, float* sp, float* ep, unsigned int mask, ccModelHit* mhit);
 static void prepareHitSphere(HIT_SPHERE* q, float* cp, float radius, unsigned int mask, ccModelHit* mhit);
 static void setNearest();
-unsigned int checkHitResultAttlibute();
 float collisionLM(HIT_LINE* line, ccModelHit* mhit, int maskType);
 float collisionQM(HIT_SPHERE* q, ccModelHit* mhit, int maskType);
 
