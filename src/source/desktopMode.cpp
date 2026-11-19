@@ -549,22 +549,20 @@ void Desktop_control::NewIconDraw()
         IconRot[0] = tmpIrot;
     }
     else {
-        tp1 = TmpCou * 2;
-        Tmpcolor = tc1 - tp1;
+        Tmpcolor = tc1 - TmpCou * 2;
         if (Tmpcolor >= tc0) {
-            Tmpcolor = tp1;
+            Tmpcolor = TmpCou * 2;
         }
     }
 
-    tp0 = 255 - Tmpcolor;
-    color = (tp0 << 8) | 0xFF0000 | tp0;
+    color = ((255 - Tmpcolor) << 8) | 0xFF0000 | (255 - Tmpcolor);
     ccDrawEnv::active->SetFogBlend(90, color);
-    if (HasNewMail(Mailer)) {
+    if ((tp0 = HasNewMail(Mailer)) != 0) {
         NewIcon->SetMatrix_PosRotXYZ(IconPos[0], IconRot);
         NewIcon->Draw();
     }
 
-    if (HasNewWeb(weber)) {
+    if ((tp1 = HasNewWeb(weber)) != 0) {
         NewIcon->SetMatrix_PosRotXYZ(IconPos[1], IconRot);
         NewIcon->Draw();
     }

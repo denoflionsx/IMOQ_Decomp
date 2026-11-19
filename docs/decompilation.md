@@ -1563,7 +1563,7 @@ names and boundaries of both helpers are unknown. Defining the scene-effects
 controller constructor outside its class makes MWCC emit its packet-controller
 destructor before `GetSceneStream`. Both `Func_str8000` and `Func_str8800`
 then inherit the same 0x40 restore expression. The scene threads still inline
-the constructor. Four stack-restore differences remain alongside the 23
+the constructor. Four stack-restore differences remain alongside the 21
 functions with different rendered records. All 7,917 file-scope variables have
 their retail names, linkage, types and storage locations, including stripped
 locations. All 215 files emit them in retail order.
@@ -1593,6 +1593,11 @@ reproduces every row address in all 22 functions. The source lines are
 consistent with either a helper call or a guard and delete on the same line.
 The helper name and its header are inferred.
 
+The effect system's existing `SetTarget` stores the target character and
+copies its position. Eighteen more sites in 17 functions have a single retail
+line entry for both operations. Calling the helper recovers ten complete
+row-address tables.
+
 In `ccMessage::Disp`, `line` holds the bound for drawing the first group of
 text lines. The later pixel coordinate lives in `iy`. The BBS message viewer
 uses `tx` and `ty` for the scrollbar's first texture coordinates and `i`
@@ -1602,6 +1607,10 @@ In `ccParticle::Setup`, the effect pointer `tex` receives the final
 transparency write. The retry and animation-pattern checks have separate tests
 for their enable flags. All 166 retail row addresses are present, with four
 extra rows.
+
+The desktop's new-icon draw routine stores the new-mail and new-web query
+results in `tp0` and `tp1`. Computing the pulse color directly preserves
+both notification records and removes two extra line rows.
 
 `MailList_control::ResWindow` takes its tile dimensions from the supplied
 `RECT` or the reply window's saved rectangle. MWCC splits the selected width
@@ -2081,15 +2090,18 @@ inhibits Global CSE; moving it into an inline helper changes widening multiplica
 and loop induction. The caller's local names, types, order, and debug locations
 match retail.
 
-`DecodeShadowModel` reuses its three counters across six loops. Its
-normal-copy loop counts with `i`, a later live range that MWCC colors like a
-temporary, ahead of the `nd` destination; a counter whose first range is that
-loop colors after `nd` instead. The polygon loop counts with `cnt`, and both
-packet loops count with `j`. The side-edge block is nested inside the polygon
-packet block after `sv0`'s declaration, following the retail record order.
-Retail records `cnt`, `sv0`, and `sv1` in `r2`, apparently for ranges merged
-into temporaries; the matching source records `cnt` as a stack slot and the
-two pointers in their own registers.
+`DecodeShadowModel` computes the polygon count once. It uses `pNum` to size
+the tables and `cnt` as the bound for the polygon loop. Both the polygon and
+normal-copy loops use `i`. The side-edge block is nested inside the polygon
+packet block after `sv0`'s declaration. Advancing the packet cursor `dp`
+through the side header gives `sv0` and `sv1` their typed views. These
+inferred roles reproduce the retail `r2` locations for both pointers and
+`cnt`, and the complete function record agrees with retail.
+
+`ccStream::Decode_Shadow` uses `GetChunkIndex` for the current entry and
+the engine's assembly halt when the default layer table is missing. This
+recovers the retail local names and removes two extra line rows. Its
+`chunk` location still differs.
 
 ## Shiftability
 

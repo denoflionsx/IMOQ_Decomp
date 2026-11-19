@@ -645,7 +645,7 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
     s->vNum = vNum;
     s->wNum = 0;
     s->nNum = 0;
-    pNum = iNum / 3;
+    pNum = cnt = iNum / 3;
     size = iNum * 32;
     data = new __int128[size / 16];
     s->pTbl = new ccShadowPolyWork[pNum];
@@ -686,7 +686,7 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
     s->nf0 = 0;
     s->nf1 = 0;
     s->nf2 = 0;
-    for (cnt = 0; cnt < pNum; cnt++) {
+    for (i = 0; i < cnt; i++) {
         id1 = readBuff->ReadS32();
         id2 = readBuff->ReadS32();
         id3 = readBuff->ReadS32();
@@ -694,10 +694,10 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
         ShortToIVector(s->iv2, &s->vTbl[id2].vec);
         ShortToIVector(s->iv3, &s->vTbl[id3].vec);
         nid = SetShadowNormal2(s);
-        s->pTbl[cnt].id1 = id1;
-        s->pTbl[cnt].id2 = id2;
-        s->pTbl[cnt].id3 = id3;
-        s->pTbl[cnt].nid = nid;
+        s->pTbl[i].id1 = id1;
+        s->pTbl[i].id2 = id2;
+        s->pTbl[i].id3 = id3;
+        s->pTbl[i].nid = nid;
         s->id1 = id1;
         s->id2 = id2;
         s->id3 = id3;
@@ -810,7 +810,7 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
             v1 = (sdpVif1*)(v2 + 1);
         }
 
-        sv0 = (sdsVif0*)v1;
+        sv0 = static_cast<sdsVif0*>(dp = v1);
         {
             int unum;
             sdsVif1* sv1;
@@ -818,7 +818,7 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
             sdsVif2* sv2;
 
             i = 0;
-            sv1 = (sdsVif1*)(sv0 + 1);
+            sv1 = static_cast<sdsVif1*>(dp = static_cast<sdsVif0*>(dp) + 1);
             sv0->vif[0] = 0x11000000;
             sv0->vif[1] = 0x1000404;
             sv0->vif[2] = 0x3000000;
@@ -850,7 +850,7 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
                 sv2->vif[1] = 0x14000000 | ((spointer)mc_DrawShadow3 >> 3);
                 sv2->vif[2] = 0;
                 sv2->vif[3] = 0;
-                sv1 = (sdsVif1*)(sv2 + 1);
+                sv1 = static_cast<sdsVif1*>(dp = sv2 + 1);
             }
         }
     }

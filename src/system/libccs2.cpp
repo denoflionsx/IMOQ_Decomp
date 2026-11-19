@@ -1126,28 +1126,25 @@ void ccStream::Decode_Shadow()
     ccChunkIndex* index;
 
     readBuff->ReadStruct(s, sizeof(s));
-    index = &chunkIndex[s->shd.myID];
+    index = GetChunkIndex(s->shd.myID);
     if (s->shd.myID) {
-        chunk = (ccShadowChunk*)index->chunk;
-        switch (reinterpret_cast<upointer>(chunk)) {
+        switch (reinterpret_cast<upointer>(chunk = static_cast<ccShadowChunk*>(index->chunk))) {
         case 4:
         case 0:
-            chunk = (ccShadowChunk*)ccMalloc(sizeof(ccShadowChunk));
-            ((ccChunkBasis*)chunk)->index = index;
+            chunk = static_cast<ccShadowChunk*>(ccMalloc(sizeof(*chunk)));
+            chunk->index = index;
             index->ccstag = 0x1800;
-            index->chunk = (ccChunkBasis*)chunk;
+            index->chunk = chunk;
             chunk->pri = 0;
             break;
         }
     }
     else {
-        ccLayerChunkTbl* table = layerChunkTbl;
-
-        if (!table) {
-            ccHalt();
+        if (!layerChunkTbl) {
+            CC_HALT();
         }
 
-        chunk = table->defaultShadowChunk;
+        chunk = layerChunkTbl->defaultShadowChunk;
     }
 
     chunk->buffx = s->shd.buffx;
