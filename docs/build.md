@@ -165,7 +165,7 @@ retail pointer relocations. In `enemyL`, `eld1DustInfo` and `elBrParam`
 contain only numeric fields. Marking these two symbols `can_reference:false`
 preserves the paired shorts at four sites that the splitter inferred as pointers.
 
-The `Data-only units` category covers 52 linked source units with 1,591,800
+The `Data-only units` category covers 52 linked source units with 1,591,784
 bytes of Splat data fragments. Their references contain zero executable bytes.
 `datatbl` and `LvUpPar` reproduce their 45,972 and 648 bytes of `.data`.
 In `skillTbl`, all 750 pointers target symbol starts. The same setting preserves
@@ -174,6 +174,11 @@ compiler's 17,024-byte `.data` section. All 1,841 pointers in the enemy table
 also target symbol starts. Two packed values need explicit overrides, and three
 byte-string literals need their element type specified. Both objdiff reports
 credit all 143,832 reference bytes for `enemytbl`, including alignment.
+The boss, NPC and boss skill tables contain 1,061 pointers to symbol starts.
+Their strings include short model IDs such as `PC5` and `X11` and encoded skill
+names whose bytes resemble addresses. The retail relocation table and compiler
+objects agree on all 1,061 pointer sites and give these strings no relocations.
+Both reports credit the three units' complete 34,640 bytes.
 The desktop reply tables `ReMail` and `ReMailp` each hold 294 records. Each
 record contains two integers and three pointers. Splitting the tables as
 32-bit words preserves all 882 pointer relocations per table. Both objdiff
@@ -181,15 +186,17 @@ reports credit the 29,360-byte `.data` section of `mailtbl`.
 The original 365 units still account for 853,816 of
 1,371,036 data bytes, or 1,091,000 after aligning the compiler's sections.
 
-The `Linker alignment padding` category retains five verified gaps as
+The `Linker alignment padding` category retains seven verified gaps as
 reference-only objects. The next 16-byte-aligned inputs after `datatbl`,
 `LvUpPar` and the demo character table leave 12, 8 and 8 bytes, respectively.
 The demo table contains 17 message pointers into GCMN. Each initializer
-has a named `R_MIPS_32` relocation in the retail ELF. The nine sound DMA globals
+has a named `R_MIPS_32` relocation in the retail ELF. In GCMN, the first
+inputs after `bossTbl` and `BossSkillTbl` are `naviMapTown1` and `chibigusoTbl`.
+Their 16-byte alignment leaves eight bytes after each table. The nine sound DMA globals
 contribute 36 bytes before a 36-byte gap to the next 64-byte-aligned input.
 The `errno` input contributes four bytes of COMMON storage and ends at
 `0x400784`, followed by 124 bytes of alignment padding at the end of the program.
-All 188 padding bytes remain in the denominator and receive zero matching credit.
+All 204 padding bytes remain in the denominator and receive zero matching credit.
 
 Run `python tools/verify_data.py` from a completed native build to check
 the initialized data emitted by C and C++ directly. For each link input the
