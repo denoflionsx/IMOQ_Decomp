@@ -1688,6 +1688,14 @@ controller reads a packed flag word, stores all 32 bits and uses the same word
 to select the U and V animation controllers. The float and color decoders still
 differ in the debug locations of their values.
 
+All 26 linked functions in `ringbuff.cpp` emit their 259 retail row addresses
+in order. The constructor and reset routine clear each pair of buffer pointers
+together. The block routines restore interrupts only when the preceding
+`DIntr` call returned nonzero. They read a buffer pointer only when the caller
+supplies an output slot. In `ReadStruct`, the copy advances the source and
+destination by the width of each word, halfword or byte. The names and
+boundaries of the file-local helpers are inferred.
+
 The on-memory stream reader selects its ring buffer with the gzip flag, gets
 the block size from that buffer and clips each read to the remaining length.
 Writing both selections as conditional expressions preserves the full local
