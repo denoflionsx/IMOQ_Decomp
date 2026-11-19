@@ -3190,9 +3190,14 @@ ordinary functions have their original defining header. The four destructor
 thunks inherit the header of the last emitted function, `algorithm` in the
 archive and `stdexcept` in this build. After resolving type and symbol
 references, 125 of the 146 records match in every attribute. All 163 distinct
-function symbols are present, and 127 have identical machine code and relocations. Of the
+function symbols are present, and 131 have identical machine code and relocations. Of the
 archive's line tables, 93 reproduce every row address and 58 also reproduce
 the column numbers and relative source lines.
+
+The narrow and wide `ctype` and `codecvt` lookups use the vector subscript
+operators. The pointer specialization indexes its underlying word storage and
+returns a reference to the facet pointer. All four `__use_facet`
+instantiations reproduce the archive's instructions and relocations.
 
 The file buffers use newlib's buffered `getc` and `putc` paths, including
 the newline check for line-buffered output. The wide stream-buffer copies

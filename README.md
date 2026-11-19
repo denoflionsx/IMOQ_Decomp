@@ -48,7 +48,7 @@ including RTTI and vtables, in retail order. Of its 153 types, 61 retain
 their relative order. All 120 named class, struct, union and enum definitions
 in that file also match. Against the period MSL archive, the compiler emits
 all 146 function debug records. Of those, 125 match in every attribute after
-resolving references. Machine code and relocations match for 127 of 163 distinct
+resolving references. Machine code and relocations match for 131 of 163 distinct
 functions. Every file-scope type reference maps to its retail counterpart when
 type emission order and the
 compiler's numbering of anonymous types are ignored.

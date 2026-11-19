@@ -11,6 +11,8 @@
 #include "msl/msl_utility"
 
 namespace std {
+template <class T, class Allocator> class vector;
+
 template <class T, class Allocator> class __vector_pod {
 public:
     /* 0x0 */ Metrowerks::compressed_pair<Allocator, unsigned int> capacity_;
@@ -80,6 +82,16 @@ public:
     const unsigned int& cap() const
     {
         return capacity_.second();
+    }
+
+    T& operator[](unsigned int n)
+    {
+        return *(data() + n);
+    }
+
+    const T& operator[](unsigned int n) const
+    {
+        return *(data() + n);
     }
 
     unsigned int max_size() const
@@ -218,6 +230,16 @@ public:
         return reinterpret_cast<const T*>(base::end());
     }
 
+    T& operator[](unsigned int n)
+    {
+        return reinterpret_cast<T&>(base::operator[](n));
+    }
+
+    const T& operator[](unsigned int n) const
+    {
+        return reinterpret_cast<const T&>(base::operator[](n));
+    }
+
     void insert(T* position, unsigned int n, const T& x)
     {
         base::insert(reinterpret_cast<store_type*>(position), n, reinterpret_cast<const store_type&>(x));
@@ -317,6 +339,16 @@ public:
         return this->size_;
     }
 
+    T& operator[](unsigned int n)
+    {
+        return base::begin()[n];
+    }
+
+    const T& operator[](unsigned int n) const
+    {
+        return base::begin()[n];
+    }
+
     void insert(T* position, unsigned int n, const T& x);
 }; /* size 0xc */
 
@@ -401,14 +433,14 @@ public:
 
     using base::size;
 
-    reference operator[](size_type index)
+    reference operator[](size_type n)
     {
-        return begin()[index];
+        return base::operator[](n);
     }
 
-    const_reference operator[](size_type index) const
+    const_reference operator[](size_type n) const
     {
-        return begin()[index];
+        return base::operator[](n);
     }
 
     void resize(size_type n)
