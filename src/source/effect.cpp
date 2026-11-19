@@ -507,6 +507,27 @@ static inline void ccQuaternionAxis(float* v, float* q)
     sceVu0CopyVector(v, t);
 }
 
+// FAKEMATCH: the original placement of this effect helper is unknown.
+static int PawSmoke(float* pos, float* speed, float scale, int life, int id, unsigned short f_in, unsigned short f_out)
+{
+    ccParticle* pp;
+    int rn;
+
+    rn = rand() >> 3;
+    pp = ccParticleSetup(id, pos, life - 0.5f * life * (rn % 101) / 100.0f, 0, &ccpgPawSmoke);
+    if (pp) {
+        sceVu0CopyVector(pp->velocity, speed);
+        pp->speed = fabs(sqrtf(sceVu0InnerProduct(pp->velocity, pp->velocity)));
+        pp->scale[0] = pp->scale[1] = pp->size = scale;
+        pp->fadeInD = f_in;
+        pp->fadeOutD = f_out;
+        pp->rotate[3] = (rn >> 3) & 0xFFF0;
+        return 1;
+    }
+
+    return 0;
+}
+
 void ccThEffect(void* data)
 {
     ccTscb* tsm;
@@ -4174,25 +4195,6 @@ int effSmokeN(float* pos, float* speed, float scale, int life, int id, unsigned 
     return 0;
 }
 
-static inline int PawSmoke(float* pos, float* speed, float scale, int life, int id, unsigned short f_in, unsigned short f_out)
-{
-    ccParticle* pp;
-    int rn;
-
-    rn = rand() >> 3;
-    pp = ccParticleSetup(id, pos, life - 0.5f * life * (rn % 101) / 100.0f, 0, &ccpgPawSmoke);
-    if (pp) {
-        sceVu0CopyVector(pp->velocity, speed);
-        pp->speed = fabs(sqrtf(sceVu0InnerProduct(pp->velocity, pp->velocity)));
-        pp->scale[0] = pp->scale[1] = pp->size = scale;
-        pp->fadeInD = f_in;
-        pp->fadeOutD = f_out;
-        pp->rotate[3] = (rn >> 3) & 0xFFF0;
-        return 1;
-    }
-
-    return 0;
-}
 
 static inline float* WorldPosOf(ccCoord* c)
 {

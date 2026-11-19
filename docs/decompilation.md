@@ -1597,9 +1597,14 @@ shared helper gives its discarded copy a 0x40 frame. The five inlined
 camera setups retain their instructions and line addresses, and
 `ccThBoss06` records the retail frame. The original helper signature is
 unknown. Twelve existing literal numbers change at already differing sites.
-The remaining stack-restore difference belongs to `ccThEffect`. It already
-differs in the compiler object. The thread has one definition across the
-424 native link inputs and its machine stack frame matches retail.
+The paw-smoke helper generates one particle, sets its speed, scale and fade,
+and reports whether allocation succeeded. Compiling the existing helper before
+`ccThEffect` gives its discarded copy a 0x90 frame. Its call still inlines,
+and the thread records the retail stack-restore expression. The placement is
+provisional. All retained functions keep their instructions and line addresses.
+Seventy-four literal numbers change at sites where the numbers already differed.
+The linked build now reproduces the stack-restore attributes for all 4,396
+functions, including the functions where retail omits the attribute.
 In a two-input control, changing link order made MWLD select the inline or
 template function's code and its own debug descriptor together.
 
