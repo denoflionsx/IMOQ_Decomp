@@ -89,6 +89,15 @@ float temporary, was not needed and has no DWARF support.
    relocation targets, BSS addresses, and image hashes. Remove all fallbacks
    before marking the unit complete.
 
+MWCC emits individually aligned data fragments. Objdiff's section comparison
+can omit padding between them. For example, `dungeon.cpp` emits 440 `.data`
+fragments containing 252,720 bytes. The target section is 254,512 bytes. A
+relocatable link with the bundled `mips-ps2-decompals-ld -EL -r` consumes the
+compiler object alone and reproduces all 254,512 bytes. Comparing the 365 units
+with that alignment applied to the game and Metrowerks compiler objects gives
+exact data-section credit for five additional sections, totalling 263,248
+bytes. Each unit retains its original matched code count.
+
 Declare a class, variable or function once, in the header of the unit that defines
 it, and include headers at the top of the file. A `.cpp` keeps a declaration of its
 own only when the owner has no header or the type is not visible there. Per-unit
@@ -1548,8 +1557,10 @@ covers applying the menu change. An ordinary helper recovers the thread's
 dropped double helper after the thread preserves that omission and the helper
 register state required by later code. In `main`, an ordinary helper for waking
 the controller thread reproduces the preceding 0x10 frame, all 18 line addresses
-and the order of the five file variables. The identity of the discarded helper
-is unknown. Six stack-restore differences remain alongside the 29 functions
+and the order of the five file variables. Creating the AI system through an
+ordinary factory also recovers its thread's preceding 0x10 frame. The original
+names and boundaries of both helpers are unknown. Five stack-restore differences
+remain alongside the 28 functions
 with different rendered records. All 7,917 file-scope
 variables have their retail names, linkage, types and storage locations, including
 stripped locations. Their order agrees in 213 of 215 files. The exceptions are
@@ -2090,7 +2101,15 @@ retail symbol slots. The check also covered 66 linker boundary symbols, the over
 headers and 17 address fields that have no retail relocation. Every changed byte
 outside the inserted padding was accounted for. Relinking the same objects checked
 26,386 DWARF PC bounds, 7,029 storage addresses, 991 stripped locations at zero,
-137,890 line rows and all 4,519 catalog entries.
+every row in all 4,397 line tables and all 4,519 catalog entries.
+
+A 32 KiB shift at the same point also verifies low address halves and the carry
+into their paired high halves. All 125,833 retail relocation sites passed.
+Of those, 107,596 changed value, including 12,859 low halves and 5,876 high
+halves. Outside the relocation tables, the check resolved both instructions
+in fifteen linker-boundary address pairs and two standalone pointer words.
+All five images, their headers, the debug addresses and the catalogs moved as
+expected.
 
 The order of relocations also records where MWCC encountered initialized data.
 For example, `bossFunc` follows `ccSetFileListBoss`, and `StreamDemoFuncTbl`
@@ -2960,6 +2979,12 @@ and configure their buffers. Restoring the facet replacement and stream
 flush paths recovers the compiler's interleaving of RTTI and vtables. The
 default facet path, the sentry and the two reference-counted ownership forms
 all contribute discarded code to the original library member.
+The narrow and wide file buffers start buffered, retain their locale's
+conversion facet and refresh it on `imbue`. Their `sync` methods compare an
+overflow result with the character traits' end-of-file value before flushing
+the file. Both 328-byte constructors, both 172-byte `sync` methods and both
+208-byte `imbue` methods match the corresponding library functions and
+relocations.
 The vector keeps its allocator and capacity in a compressed pair. On growth,
 insertion records the old position and data pointer, allocates through the
 stored allocator, copies both ranges and releases the old allocation with its

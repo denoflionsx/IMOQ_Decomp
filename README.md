@@ -20,11 +20,16 @@ The build uses Splat, Ninja, MWCC, EE GCC, mwccgap, and MWLD, with objdiff and a
 
 Code progress includes libraries and excludes assembly fallbacks; it does not measure data reconstruction. Initializer code is verified separately and excluded from these totals.
 
+The linked data bytes match retail in all five images. Objdiff gives exact
+section credit for 827,752 of 1,371,036 object-data bytes. A relocatable link
+that applies the compiler's section alignments raises this to 1,091,000 bytes.
+The per-unit matched code totals are identical in both reports.
+
 The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
 All 4,396 function units have their original paths and PC ranges. Decomp-toolkit
-renders 4,367 identically. Comparing the DWARF attributes directly finds six
+renders 4,368 identically. Comparing the DWARF attributes directly finds five
 additional stack-restore differences and one global-reference ordering difference.
-In total, 4,360 function records match after resolving references.
+In total, 4,362 function records match after resolving references.
 
 All 23,104 compiler-generated literal objects have their retail addresses and sizes.
 All 7,917 file-scope variables have their retail names, types, linkage and storage.
@@ -47,8 +52,8 @@ remaining differences in `.debug` and `.line`.
 The five linked relocation tables reproduce all 125,833 retail entries in their
 original order, including each site's address and relocation type.
 All 125,789 sites with defined retail targets reference the same section and
-symbol base address. A 64 KiB layout shift passes every site, including the ten VU
-relocations. Moving SDK data independently also resolves all eight tested addresses
+symbol base address. Native layout shifts of 32 KiB and 64 KiB pass every site,
+including the ten VU relocations. Moving SDK data independently also resolves all eight tested addresses
 from the original consumer objects.
 
 Hand-written assembly is excluded from both columns. That is 6,708 bytes of main's code: the game's native assembly (crt0, the kernel syscall gates in `RFU000_FullReset`, and the TLB and debug exception entries; 3,212 bytes) and newlib's R5900 `mem*` and `str*` routines, linked from their original assembly sources (3,496 bytes). objdiff's own report counts them: it gives main 883,124 of 886,336 bytes, with only the native assembly unmatched.

@@ -25,6 +25,7 @@ public:
 
     virtual void imbue(const locale& loc)
     {
+        loc_ = loc;
     }
 
     virtual basic_streambuf* setbuf(charT* s, long n)

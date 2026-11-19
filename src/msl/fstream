@@ -32,7 +32,7 @@ public:
         if (file_ == 0) {
             return position;
         }
-        if (this->pnext_ > this->pbeg_ && this->overflow(-1) == -1) {
+        if (this->pnext_ > this->pbeg_ && traits::eq_int_type(this->overflow(-1), traits::eof())) {
             return position;
         }
         if ((off != 0 || way != ios_base::cur) && overflow_called_last_ && a_codecvt_->do_encoding() < 0) {
@@ -89,6 +89,9 @@ public:
         position.offset_ = ftell(file_);
         return position;
     }
+
+    virtual int sync();
+    virtual void imbue(const locale& loc);
 
     virtual int underflow()
     {
@@ -276,11 +279,27 @@ template <class charT, class traits>
 basic_filebuf<charT, traits>::basic_filebuf(__sFILE* file)
     : file_(file)
     , state_(0)
-    , a_codecvt_(&use_facet<codecvt<charT, char, int> >(this->getloc()))
     , overflow_called_last_(false)
-    , always_noconv_(a_codecvt_->do_always_noconv())
-    , buffered_(false)
+    , buffered_(true)
 {
+    a_codecvt_ = &use_facet<codecvt<charT, char, int> >(this->getloc());
+    always_noconv_ = a_codecvt_->always_noconv();
+}
+
+template <class charT, class traits> inline int basic_filebuf<charT, traits>::sync()
+{
+    if (file_ == 0 || (this->pnext_ > this->pbeg_ && traits::eq_int_type(this->overflow(-1), traits::eof())) || fflush(file_)) {
+        return -1;
+    }
+    return 0;
+}
+
+template <class charT, class traits>
+void basic_filebuf<charT, traits>::imbue(const locale& loc)
+{
+    basic_streambuf<charT, traits>::imbue(loc);
+    a_codecvt_ = &use_facet<codecvt<charT, char, int> >(this->getloc());
+    always_noconv_ = a_codecvt_->always_noconv();
 }
 
 typedef basic_filebuf<char> filebuf;

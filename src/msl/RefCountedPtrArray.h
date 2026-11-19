@@ -23,6 +23,7 @@ public:
     explicit _RefCountedPtr(T* p = 0);
     _RefCountedPtr(const _RefCountedPtr& other) throw();
     ~_RefCountedPtr() throw();
+    _RefCountedPtr& operator=(const _RefCountedPtr& other) throw();
 };
 
 template <class T, class Traits> _RefCountedPtr<T, Traits>::_RefCountedPtr(T* p)
@@ -55,6 +56,23 @@ template <class T, class Traits> _RefCountedPtr<T, Traits>::~_RefCountedPtr() th
         Traits::destroy(ptr_);
         delete refCount_;
     }
+}
+
+template <class T, class Traits>
+_RefCountedPtr<T, Traits>& _RefCountedPtr<T, Traits>::operator=(const _RefCountedPtr& other) throw()
+{
+    if (ptr_ != other.ptr_) {
+        if (refCount_ != 0 && --*refCount_ == 0) {
+            Traits::destroy(ptr_);
+            delete refCount_;
+        }
+        ptr_ = other.ptr_;
+        refCount_ = other.refCount_;
+        if (refCount_ != 0) {
+            ++*refCount_;
+        }
+    }
+    return *this;
 }
 }
 

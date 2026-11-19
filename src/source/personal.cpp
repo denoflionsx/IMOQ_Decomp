@@ -6127,6 +6127,13 @@ int ccAISystem::DeleteDelayMessage(unsigned int n, unsigned short s, unsigned sh
     return num;
 }
 #pragma dont_inline reset
+
+// FAKEMATCH: the discarded AI initialization helper is unidentified
+static ccAISystem* CreateAISystem()
+{
+    return new ccAISystem;
+}
+
 void ccThAISystem(void* data)
 {
     ccTscb* tsm = (ccTscb*)data;
@@ -6134,7 +6141,7 @@ void ccThAISystem(void* data)
     tsm->name = "AI_SYSTEM";
     tsm->func = ccThAISystemDelete;
     tsm->tmng = 0;
-    ccAISys = new ccAISystem;
+    ccAISys = CreateAISystem();
     for (;;) {
         tsm->Breath(1);
         ccAISys->time++;

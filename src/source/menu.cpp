@@ -9393,7 +9393,7 @@ void ccMenuCtrl::StatusMenuDisp()
     x = 39;
     y = 0;
     FacePanelDisp(x, y, alpha, cnum, CharacterIDOf(cmnd), cmnd->GetHP(), MaxHPOf(cmnd), cmnd->GetSP(), cmnd->GetMaxSP(), 0x80808080, 0);
-    n1 = 40;
+    n0 = 40;
     font->SetType(1);
     font->SetColor(7);
     font->SetAlpha(alpha);
@@ -9543,32 +9543,33 @@ void ccMenuCtrl::StatusMenuDisp()
     if (ml->sx == 0 && ml->sy < 5) {
         x = 40;
         y = ml->sy * 17 + 179;
-        n1 = 10;
+        n0 = 10;
     }
     else if (ml->sx > 0 && ml->sy < 8) {
         x = (ml->sx - 1) * 126 + 221;
         y = ml->sy * 17 + 47;
-        n1 = 7;
+        n0 = 7;
     }
     else if (ml->sx > 0 && ml->sy < 11) {
         x = (ml->sx - 1) * 126 + 221;
         y = (ml->sy - 8) * 17 + 213;
-        n1 = 7;
+        n0 = 7;
     }
     else if (ml->sy >= 11) {
         if (ml->sx >= 2) {
             x = (ml->sx - 2) * 90 + 292;
             y = (ml->sy - 11) * 17 + 287;
-            n1 = 4;
+            n0 = 4;
         }
         else {
             x = ml->sx * 126 + 40;
             y = (ml->sy - 11) * 17 + 287;
-            n1 = 6;
+            n0 = 6;
         }
     }
 
-    menuWindow->DispSelectCursol(x, y, n1, ml->sy + ml->sx * 10, alpha, 3);
+    // FAKEMATCH: the cursor index is captured in the argument
+    menuWindow->DispSelectCursol(x, y, n0, n1 = ml->sy + ml->sx * 10, alpha, 3);
 }
 
 static inline void SetThreadParam(ccTscb* t, int n, int v)

@@ -134,7 +134,12 @@ public:
         return 1;
     }
 
-    virtual bool do_always_noconv() const
+    bool always_noconv() const throw()
+    {
+        return do_always_noconv();
+    }
+
+    virtual bool do_always_noconv() const throw()
     {
         return true;
     }
@@ -184,7 +189,12 @@ public:
         return 1;
     }
 
-    virtual bool do_always_noconv() const
+    bool always_noconv() const throw()
+    {
+        return do_always_noconv();
+    }
+
+    virtual bool do_always_noconv() const throw()
     {
         return true;
     }

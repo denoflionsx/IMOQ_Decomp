@@ -6,7 +6,30 @@
 #include "msl/vector"
 
 namespace std {
-template <class charT> struct char_traits { };
+template <class charT> struct char_traits {
+    typedef int int_type;
+    static bool eq_int_type(const int_type& left, const int_type& right)
+    {
+        return left == right;
+    }
+
+    static int_type eof()
+    {
+        return -1;
+    }
+};
+template <> struct char_traits<wchar_t> {
+    typedef unsigned int int_type;
+    static bool eq_int_type(const int_type& left, const int_type& right)
+    {
+        return left == right;
+    }
+
+    static int_type eof()
+    {
+        return static_cast<int_type>(-1);
+    }
+};
 
 template <class T1, class T2> struct pair {
     /* 0x0 */ T1 first;
@@ -27,10 +50,20 @@ public:
             alloc_.deallocate(data_, alloc_.m_ + 1);
         }
 
+        bool sharable() const
+        {
+            return static_cast<bool>(refcount_ != 0);
+        }
+
+        void invalidateReferences()
+        {
+            refcount_ = refcount_ > 0 ? refcount_ : 1;
+        }
+
         CharArray* removeRef()
         {
-            if (refcount_ == 0) {
-                refcount_ = 1;
+            if (!sharable()) {
+                invalidateReferences();
             }
             return --refcount_ == 0 ? this : 0;
         }
@@ -43,17 +76,19 @@ public:
 
     basic_string(const charT* s, const Allocator& allocator = Allocator());
 
-    ~basic_string()
-    {
-        alloc_.m_ = alloc_.m_->removeRef();
-        if (alloc_.m_ != 0) {
-            alloc_.destroy(alloc_.m_);
-            alloc_.deallocate(alloc_.m_, 1);
-        }
-    }
+    ~basic_string();
 
     /* 0x0 */ _EmptyMemberOpt<typename Allocator::template rebind<CharArray>::other, CharArray*> alloc_;
 }; /* size 0x4 */
+template <class charT, class traits, class Allocator>
+basic_string<charT, traits, Allocator>::~basic_string()
+{
+    alloc_.m_ = alloc_.m_->removeRef();
+    if (alloc_.m_ != 0) {
+        alloc_.destroy(alloc_.m_);
+        alloc_.deallocate(alloc_.m_, 1);
+    }
+}
 }
 
 #endif

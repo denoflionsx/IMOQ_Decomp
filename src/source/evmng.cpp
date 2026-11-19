@@ -6999,25 +6999,25 @@ void ccEvent::CamzMovMain(ccEvCamz* lzp)
     struct S {
         sceVu0FVECTOR pos;
     };
-    S* s;
     float lper;
-    float rate;
+    S* s;
+    ccEvCamz progress; // FAKEMATCH: the original rate snapshot type is unknown
 
     s = (S*)ccSpadAlloc(sizeof(S));
     if (lzp->cnt < lzp->rate) {
         lzp->cnt += 1.0f;
     }
 
-    rate = lzp->rate;
-    lper = lzp->cnt / rate;
+    progress.rate = lzp->rate;
+    lper = lzp->cnt / progress.rate;
     switch (lzp->spdType) {
     default:
     case 0:
     case 1:
         sceVu0SubVector(s->pos, lzp->target, lzp->now);
-        s->pos[0] /= rate;
-        s->pos[1] /= rate;
-        s->pos[2] /= rate;
+        s->pos[0] /= progress.rate;
+        s->pos[1] /= progress.rate;
+        s->pos[2] /= progress.rate;
         sceVu0AddVector(lzp->now, lzp->now, s->pos);
         lzp->now[3] = 1.0f;
         if (lzp->spdType != 1) {
