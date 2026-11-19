@@ -214,7 +214,7 @@ class DwarfInfo:
         for entry in entries:
             if entry.tag in (TAG_GLOBAL_VARIABLE, TAG_LOCAL_VARIABLE):
                 target = entry.value(ATTRIBUTE_USER_TYPE) or entry.value(ATTRIBUTE_MODIFIED_USER_TYPE)
-                if target is not None:
+                if target:
                     identity = (entry.tag, entry.name(), entry.value(ATTRIBUTE_MANGLED_NAME))
                     users[int.from_bytes(target[-4:], 'little')][identity] += 1
         return [(self.type_signature(entry.offset), frozenset(users[entry.offset].items()))
