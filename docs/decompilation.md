@@ -1559,7 +1559,11 @@ register state required by later code. In `main`, an ordinary helper for waking
 the controller thread reproduces the preceding 0x10 frame, all 18 line addresses
 and the order of the five file variables. Creating the AI system through an
 ordinary factory also recovers its thread's preceding 0x10 frame. The original
-names and boundaries of both helpers are unknown. Five stack-restore differences
+names and boundaries of both helpers are unknown. Defining the scene-effects
+controller constructor outside its class makes MWCC emit its packet-controller
+destructor before `GetSceneStream`. Both `Func_str8000` and `Func_str8800`
+then inherit the same 0x40 restore expression. The scene threads still inline
+the constructor. Four stack-restore differences
 remain alongside the 28 functions with different rendered records. All 7,917
 file-scope variables have their retail names, linkage, types and storage
 locations, including stripped locations. Their order agrees in 214 of 215 files.

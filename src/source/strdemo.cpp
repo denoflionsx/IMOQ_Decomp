@@ -503,17 +503,7 @@ public:
     /* 0x18 */ ccBufferShade_sc* sd;
     /* 0x1C */ BossSkillName* bsn;
 
-    ccStrEffectCtrl(ccStream* stream)
-    {
-        ccs = stream;
-        layer = new ccLayer(100, stream->defaultLayer->view);
-        rn = new ccRasterNoizeSDM_sc(ccs, layer);
-        fd = new ccScFade_sc(ccs, layer);
-        bs = new ccBufferSampling_sc(ccs, layer);
-        br = new ccBufferReverce_sc(ccs, layer);
-        sd = new ccBufferShade_sc(ccs, layer);
-        bsn = 0;
-    }
+    ccStrEffectCtrl(ccStream* stream);
 
     ~ccStrEffectCtrl()
     {
@@ -543,6 +533,18 @@ public:
         }
     }
 }; /* size 0x20 */
+
+ccStrEffectCtrl::ccStrEffectCtrl(ccStream* stream)
+{
+    ccs = stream;
+    layer = new ccLayer(100, stream->defaultLayer->view);
+    rn = new ccRasterNoizeSDM_sc(ccs, layer);
+    fd = new ccScFade_sc(ccs, layer);
+    bs = new ccBufferSampling_sc(ccs, layer);
+    br = new ccBufferReverce_sc(ccs, layer);
+    sd = new ccBufferShade_sc(ccs, layer);
+    bsn = 0;
+}
 
 class ccEventObjTbl {
 public:
