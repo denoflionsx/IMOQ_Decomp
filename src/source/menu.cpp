@@ -18898,13 +18898,7 @@ void ccMenuCtrl::BuyMenuDisp()
 void ccMenuCtrl::RecordMenu()
 {
     ccMenuList* ml = &menuList[menu];
-    int key;
-    char* str;
-    char* str0;
-    char* str1;
-    char* str2;
-    char* str3;
-    ccMsgData m;
+    int i;
 
     switch (proccess) {
     case 0:
@@ -18934,8 +18928,8 @@ void ccMenuCtrl::RecordMenu()
         ml->select = ml->index;
         Select(0, 0, 0);
         ml->index = ml->select;
-        key = OkCancelPush();
-        if (key == saveData->assignPADok) {
+        i = OkCancelPush();
+        if (i == saveData->assignPADok) {
             menuWindow->InitCursol(1);
             saveSys->LoadInfoReq(ml->index);
             menuStatus = 3;
@@ -18943,7 +18937,7 @@ void ccMenuCtrl::RecordMenu()
             waitCount = 10;
             proccess++;
         }
-        else if (key == saveData->assignPADcancel) {
+        else if (i == saveData->assignPADcancel) {
             menuWindow->InitCursol(1);
             proccess = 100;
         }
@@ -18972,8 +18966,8 @@ void ccMenuCtrl::RecordMenu()
             ml->select = ml->page;
             Select(0, 0, 0);
             ml->page = ml->select;
-            key = OkCancelPush();
-            if (key == saveData->assignPADok) {
+            i = OkCancelPush();
+            if (i == saveData->assignPADok) {
                 menuWindow->InitCursol(1);
                 saveSys->SaveDataReq(ml->page);
                 menuStatus = 3;
@@ -18981,7 +18975,7 @@ void ccMenuCtrl::RecordMenu()
                 waitCount = 10;
                 proccess++;
             }
-            else if (key == saveData->assignPADcancel) {
+            else if (i == saveData->assignPADcancel) {
                 menuWindow->InitCursol(1);
                 menuStatus = 3;
                 waitCount = 10;
@@ -18995,8 +18989,10 @@ void ccMenuCtrl::RecordMenu()
         }
         break;
     case 7:
-        if (waitCount == 0 && saveSys->result == 1) {
-            proccess = 4;
+        if (waitCount == 0) {
+            if (saveSys->result == 1) {
+                proccess = 4;
+            }
         }
         break;
     case 100:
@@ -19026,50 +19022,58 @@ void ccMenuCtrl::RecordMenu()
     }
 
     if (proccess && (int)proccess < 100) {
-        int result;
-        int code;
-        int ask;
+        int pn;
+        int pns;
+        int i;
+        char* str;
+        char* str0;
+        char* str1;
+        char* str2;
+        char* str3;
+        ccMsgData m;
 
-        result = saveSys->result;
-        code = result & 0xFFF;
-        if (code == 0 && proccess != 1) {
-            saveSys->NextProccess(0);
-            menuStatus = 3;
-            waitCount = 10;
-            proccess = 1;
+
+        pns = saveSys->GetResult();
+        pn = pns & 0xFFF;
+        if (pn == 0) {
+            if (proccess != 1) {
+                saveSys->NextProccess(0);
+                menuStatus = 3;
+                waitCount = 10;
+                proccess = 1;
+            }
         }
 
-        if (code == 2) {
+        if (pn == 2) {
             saveSys->LoadInfoReq(ml->index);
         }
 
-        // ml->sx holds the last result, so each error sounds once
-        if (code == 0x1C) {
-            if (result != ml->sx) {
+        // ml->sx holds the last pn, so each error sounds once
+        if (pn == 0x1C) {
+            if (pns != ml->sx) {
                 ccSeOn(0x4A);
                 waitCount = 10;
             }
         }
-        else if (code == 0x26) {
-            if (result != ml->sx) {
+        else if (pn == 0x26) {
+            if (pns != ml->sx) {
                 ccSeOn(0x4A);
                 waitCount = 10;
             }
         }
-        else if (code == 0x22) {
-            if (result != ml->sx) {
+        else if (pn == 0x22) {
+            if (pns != ml->sx) {
                 ccSeOn(0x4A);
                 waitCount = 10;
             }
         }
-        else if (code == 0 || code == 0x1D || code == 0x18 || code == 0x27 || code == 0x23) {
-            if (result != ml->sx) {
+        else if (pn == 0 || pn == 0x1D || pn == 0x18 || pn == 0x27 || pn == 0x23) {
+            if (pns != ml->sx) {
                 waitCount = 10;
             }
         }
 
-        code = result & 0x3000;
-        if (code) {
+        if (pns & 0x3000) {
             if (menuStatus != 0 && menuStatus != 3) {
                 menuStatus = 3;
                 waitCount = 10;
@@ -19084,8 +19088,7 @@ void ccMenuCtrl::RecordMenu()
             }
         }
 
-        ask = result & 0x8000;
-        if (ask) {
+        if (pns & 0x8000) {
             if (menuStatus == 0 && waitCount == 0) {
                 exceptionDisp = 0;
                 menuStatus = 1;
@@ -19100,13 +19103,13 @@ void ccMenuCtrl::RecordMenu()
 
             if (waitCount == 0) {
                 Select(0, 0, 0);
-                key = OkCancelPush();
-                if (key == saveData->assignPADok) {
+                i = OkCancelPush();
+                if (i == saveData->assignPADok) {
                     saveSys->NextProccess(1 - ml->select);
                     menuStatus = 3;
                     waitCount = 10;
                 }
-                else if (key == saveData->assignPADcancel) {
+                else if (i == saveData->assignPADcancel) {
                     saveSys->NextProccess(0);
                     menuStatus = 3;
                     waitCount = 10;
@@ -19114,11 +19117,11 @@ void ccMenuCtrl::RecordMenu()
             }
         }
 
-        ml->sx = result;
+        ml->sx = pns;
         if (waitCount == 0) {
-            str = saveSys->GetMessage(result);
+            str = saveSys->GetMessage(pns);
             if (str) {
-                if (result & 0x1B000) {
+                if (pns & 0x1B000) {
                     str0 = ccKanjiStrSeparate(str, 0);
                     str1 = ccKanjiStrSeparate(str, 1);
                     str2 = ccKanjiStrSeparate(str, 2);
@@ -19140,10 +19143,10 @@ void ccMenuCtrl::RecordMenu()
                     }
 
                     ccMsg->DispInfo(str0, str1, str2, str3);
-                    if (code) {
+                    if (pns & 0x3000) {
                         SetCursol(ccMsg, 1);
                     }
-                    else if (!ask) {
+                    else if (!(pns & 0x8000)) {
                         SetCursol(ccMsg, 3);
                     }
                 }

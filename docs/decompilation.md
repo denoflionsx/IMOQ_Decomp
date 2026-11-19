@@ -1215,10 +1215,12 @@ to the bottom of its 16-byte slot only when it is assigned from an inline that
 returns the copied word (`return *dp++ = Read()`). A direct chained assignment
 spills it to the top of the slot.
 
-`ccStream::InitScene` follows its DWARF scopes. One function-scope `coord` serves both
-clump loops; its live range across the draw-list allocations keeps it in a saved
-register. `chunk` and `clump` share function scope, and each loop body declares its own
-`index`. The draw-list search jumps past creation with `goto found`. Material
+`ccStream::InitScene` matches all 38 parameter and local records and all 205
+line-table addresses. Both clump loops use `coord` in a saved register. The first
+casts it to `obj` or `eff` and calls the appropriate `SetTransparency`. Each loop
+has its own `index`, and the outer `index` serves both external chunk lookups.
+The draw-layer search and insertion share one retail source line. Its inline
+helper jumps past allocation when the layer already exists. Material
 substitution and table naming are value-parameter inlines. The camera fallback's
 all-zero rotation is a `.bss` literal, so libccs now owns its `.bss`, including
 `ALCNumTbl`.
@@ -1611,6 +1613,12 @@ extra rows.
 The desktop's new-icon draw routine stores the new-mail and new-web query
 results in `tp0` and `tp1`. Computing the pulse color directly preserves
 both notification records and removes two extra line rows.
+
+`ccMenuCtrl::RecordMenu` reads the full save result into `pns`. The low twelve
+bits in `pn` select the result code. Separate checks for the wait counter and
+save result, and for the code and process state, reproduce two missing line
+addresses. All 179 retail addresses are present. Twelve extra addresses remain,
+and MWCC records `pn` in `s1` where retail records `v0`.
 
 `MailList_control::ResWindow` takes its tile dimensions from the supplied
 `RECT` or the reply window's saved rectangle. MWCC splits the selected width

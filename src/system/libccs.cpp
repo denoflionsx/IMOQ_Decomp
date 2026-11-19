@@ -1557,6 +1557,24 @@ static inline void AddModifyMatName(ccAnmModifyMatAll* mma, char (*name)[30])
     mma->modifyMatTbl[mma->matNum++].name = name;
 }
 
+static inline void AddStreamDrawObj(ccStreamDrawLayerList* layerList, ccLayer* objLayer, ccStreamDrawObj* drawObj)
+{
+    ccStreamDrawLayer* dl;
+
+    for (dl = layerList->root; dl; dl = dl->next) {
+        if (dl->layer == objLayer) {
+            goto found;
+        }
+    }
+
+    dl = new ccStreamDrawLayer(objLayer);
+    dl->next = layerList->root;
+    layerList->root = dl;
+found:
+    drawObj->next = dl->root;
+    dl->root = drawObj;
+}
+
 // Builds scene objects, binds animation slots, sorts layer draw lists
 void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
 {
@@ -1570,11 +1588,7 @@ void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
     ccAnmIndex* l_anmIndex;
     ccStreamShadow* shadow;
     int matNum;
-    ccClumpChunk* chunk;
-    ccClump* clump;
-    ccCoord* coord;
     ccMaterialChunk* matChunk;
-    ccEffObj* eff;
 
     l_chunkIndexNum = chunkIndexNum;
     l_chunkIndexTbl = chunkIndex;
@@ -1612,9 +1626,7 @@ void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
     defaultLayer = layer;
     defaultShadow = shadow;
     matNum = 0;
-    for (matChunk = materialChunkRoot; matChunk; matChunk = matChunk->next) {
-        matNum++;
-    }
+    for (matChunk = materialChunkRoot; matChunk; matChunk = matChunk->next, matNum++) { }
 
     if (matNum) {
         modifyMat = NewModifyMatAll(matNum);
@@ -1625,10 +1637,17 @@ void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
         }
     }
 
+    ccClumpChunk* chunk;
+    ccClump* clump;
+    ccObj* obj;
+    ccEffObj* eff;
+    ccModel* model;
+    ccCoord* coord;
+
     cptr = 0;
     k = 0;
     for (i = 0; i < l_chunkIndexNum; i++) {
-        index = &l_chunkIndexTbl[i];
+        ccChunkIndex* index = &l_chunkIndexTbl[i];
         switch (index->ccstag) {
         case 0x900: {
             chunk = (ccClumpChunk*)index->chunk;
@@ -1641,30 +1660,21 @@ void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
 
                 switch (coord->ccstag) {
                 case 0x100: {
-                    ccModel* model;
+                    obj = (ccObj*)coord;
+                    obj->SetTransparency(0.0f);
 
-                    coord->localtp = 0.0f;
-                    if (coord->flag & 1) {
-                        coord->flag |= 4;
-                    }
-                    else {
-                        coord->worldtp = 0.0f;
-                    }
-
-                    ((ccObj*)coord)->index = chunk->objIndexTbl[l];
-                    if (((ccObj*)coord)->index->anmIndex) {
-                        ((ccObj*)coord)->index->anmIndex->subst = coord;
-                        ((ccObj*)coord)->index->anmIndex->ccstag = 0x100;
-                        ((ccObj*)coord)->index->anmIndex->flag = 6;
+                    obj->index = chunk->objIndexTbl[l];
+                    if (obj->index->anmIndex) {
+                        obj->index->anmIndex->subst = obj;
+                        obj->index->anmIndex->ccstag = 0x100;
+                        obj->index->anmIndex->flag = 6;
                     }
 
-                    model = ((ccObj*)coord)->model;
+                    model = obj->model;
                     if (model) {
-                        ccAnmIndex* a = model->index->anmIndex;
-
-                        if (a) {
-                            if (a->subst && (a->flag & 1)) {
-                                delete (ccModel*)a->subst;
+                        if (model->index->anmIndex) {
+                            if (model->index->anmIndex->subst && (model->index->anmIndex->flag & 1)) {
+                                delete (ccModel*)model->index->anmIndex->subst;
                             }
 
                             model->index->anmIndex->subst = model;
@@ -1680,20 +1690,13 @@ void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
                     break;
                 }
                 case 0xE00:
-                    coord->localtp = 0.0f;
-                    if (coord->flag & 1) {
-                        coord->flag |= 4;
-                    }
-                    else {
-                        coord->worldtp = 0.0f;
-                    }
-
-                    ((ccEffObj*)coord)->eff.transparency = 0.0f;
-                    ((ccEffObj*)coord)->index = chunk->objIndexTbl[l];
-                    if (((ccEffObj*)coord)->index->anmIndex) {
-                        ((ccEffObj*)coord)->index->anmIndex->subst = coord;
-                        ((ccEffObj*)coord)->index->anmIndex->ccstag = 0xE00;
-                        ((ccEffObj*)coord)->index->anmIndex->flag = 6;
+                    eff = (ccEffObj*)coord;
+                    eff->SetTransparency(0.0f);
+                    eff->index = chunk->objIndexTbl[l];
+                    if (eff->index->anmIndex) {
+                        eff->index->anmIndex->subst = eff;
+                        eff->index->anmIndex->ccstag = 0xE00;
+                        eff->index->anmIndex->flag = 6;
                     }
                     break;
                 case 0xD00:
@@ -1755,27 +1758,21 @@ void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
                 coord = clump->objTbl[i];
                 ccChunkIndex* layerIndex;
                 ccChunkIndex* shadowIndex;
-                ccLayer* objLayer;
-                ccStreamShadow* objShadow;
                 ccStreamDrawObj* drawObj;
-                ccStreamDrawLayer* dl;
-
-                ccChunkIndex* index;
 
                 switch (coord->ccstag) {
                 case 0x100: {
                     ccChunkIndex* modifierIndex;
 
-                    index = ((ccObj*)coord)->index;
-                    if (index->ccstag == 0xA00) {
-                        ccExtObjChunk* chunk = (ccExtObjChunk*)index->chunk;
+                    if (((ccObj*)coord)->index->ccstag == 0xA00) {
+                        ccExtObjChunk* chunk = (ccExtObjChunk*)((ccObj*)coord)->index->chunk;
 
                         layerIndex = chunk->layerIndex;
                         shadowIndex = chunk->slayerIndex;
                         modifierIndex = chunk->modifierIndex;
                     }
                     else {
-                        ccObjChunk* chunk = (ccObjChunk*)index->chunk;
+                        ccObjChunk* chunk = (ccObjChunk*)((ccObj*)coord)->index->chunk;
 
                         layerIndex = chunk->layerIndex;
                         shadowIndex = chunk->slayerIndex;
@@ -1788,43 +1785,33 @@ void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
                     break;
                 }
                 case 0xE00:
-                    index = ((ccEffObj*)coord)->index;
-                    if (index->ccstag == 0xA00) {
-                        ccExtObjChunk* chunk = (ccExtObjChunk*)index->chunk;
+                    if (((ccEffObj*)coord)->index->ccstag == 0xA00) {
+                        ccExtObjChunk* chunk = (ccExtObjChunk*)((ccEffObj*)coord)->index->chunk;
 
                         layerIndex = chunk->layerIndex;
                         shadowIndex = chunk->slayerIndex;
                     }
                     else {
+                        ccEffChunk* chunk = (ccEffChunk*)((ccEffObj*)coord)->index->chunk;
+
+                        layerIndex = chunk->layerIndex;
                         shadowIndex = 0;
-                        layerIndex = ((ccEffChunk*)index->chunk)->layerIndex;
                     }
                     break;
                 case 0xD00:
                     continue;
                 }
 
-                objLayer = layerIndex ? (ccLayer*)layerIndex->anmIndex->subst : layer;
+                ccLayer* objLayer = layerIndex ? (ccLayer*)layerIndex->anmIndex->subst : layer;
                 if (layerChunkTbl) {
-                    objShadow = shadowIndex ? (ccStreamShadow*)shadowIndex->anmIndex->subst : shadow;
+                    ccStreamShadow* objShadow = shadowIndex ? (ccStreamShadow*)shadowIndex->anmIndex->subst : shadow;
                     drawObj = new ccStreamDrawObj(coord, objShadow);
                 }
                 else {
                     drawObj = new ccStreamDrawObj(coord, shadow);
                 }
 
-                for (dl = layerList->root; dl; dl = dl->next) {
-                    if (dl->layer == objLayer) {
-                        goto found;
-                    }
-                }
-
-                dl = new ccStreamDrawLayer(objLayer);
-                dl->next = layerList->root;
-                layerList->root = dl;
-            found:
-                drawObj->next = dl->root;
-                dl->root = drawObj;
+                AddStreamDrawObj(layerList, objLayer, drawObj);
             }
             break;
         }
@@ -1850,6 +1837,8 @@ void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
 
     l_indexNum = chunkIndexNum;
     for (i = 0; i < l_indexNum; i++) {
+        ccEffObj* eff;
+
         if (l_anmIndex[i].ccstag == 0xE00 && (eff = (ccEffObj*)l_anmIndex[i].subst)) {
             eff->EndAnm();
         }
@@ -1861,7 +1850,8 @@ void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
     }
 
     for (i = 0; i < l_chunkIndexNum; i++) {
-        ccGetExternalCCSIndex(&l_chunkIndexTbl[i])->anmIndex = 0;
+        index = ccGetExternalCCSIndex(&l_chunkIndexTbl[i]);
+        index->anmIndex = 0;
     }
 
     if (readBuff->buffType == 2 || readBuff->buffType == 1) {
