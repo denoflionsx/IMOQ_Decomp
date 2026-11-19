@@ -10418,9 +10418,7 @@ void DUNGEON::MoveDoor(int here)
                             obj = (ccObj*)door[i]->GetSubstAdrsF("OBJ_w_9e20_", false);
                             sceVu0CopyVector(n, obj->matrix[3]);
                             n[2] = n[2] - 6.4f;
-                            sceVu0UnitMatrix(obj->matrix);
-                            sceVu0TransMatrix(obj->matrix, obj->matrix, n);
-                            obj->matCalcSW = 1;
+                            obj->SetTransMatrix(n);
                             door[i]->HitEnable(1);
                             door[i]->SetHitMatrix();
                         }

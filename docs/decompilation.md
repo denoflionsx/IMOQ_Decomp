@@ -1628,6 +1628,19 @@ save result, and for the code and process state, reproduce two missing line
 addresses. All 179 retail addresses are present. Twelve extra addresses remain,
 and MWCC records `pn` in `s1` where retail records `v0`.
 
+`ccMenuCtrl::StatusMenuDisp` initializes the party slot and page counter
+separately. It reuses the typed party-member parameter and the equipment
+lookup result for the four armor slots. The level display uses `n0` and `n1`
+as its coordinates, and the cursor uses its computed selection directly.
+All function records and all 169 retail row addresses match. Three additional
+rows mark cursor conditions.
+
+In scene decoding and draw setup, calls to `SetTransparency`, `SetTransMatrix`
+and `GetWorldPos` account for 24 excess row addresses across eleven functions.
+Each call covers the operations retail associates with a single source line.
+The retained MSL vector bounds check reports the error through the SDK's
+`__msl_error` inline. The diagnostic print and abort share one call-site row.
+
 `MailList_control::ResWindow` takes its tile dimensions from the supplied
 `RECT` or the reply window's saved rectangle. MWCC splits the selected width
 and height into scalars. Its debug record retains `X`, `Y` and an unread

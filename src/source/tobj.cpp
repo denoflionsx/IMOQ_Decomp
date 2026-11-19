@@ -154,14 +154,12 @@ void TOBJ::Draw()
             result.num = 0;
             anm->GetSubstAdrs("OBJ_dummy_rei0", &result);
             coord = (ccCoord*)result.tbl[0].adrs;
-            coord->UpdateLWMatrix();
-            sceVu0CopyVector(dogPos, coord->lwMatrix[3]);
+            coord->GetWorldPos(dogPos);
             dog[0]->SetMatrix_PosRotZYX(dogPos, dogRot);
             result.num = 0;
             anm->GetSubstAdrs("OBJ_dummy_rei1", &result);
             coord = (ccCoord*)result.tbl[0].adrs;
-            coord->UpdateLWMatrix();
-            sceVu0CopyVector(dogPos, coord->lwMatrix[3]);
+            coord->GetWorldPos(dogPos);
             dog[1]->SetMatrix_PosRotZYX(dogPos, dogRot);
         }
     }

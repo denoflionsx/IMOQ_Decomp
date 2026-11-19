@@ -2689,15 +2689,7 @@ void ccEffObj::StartAnm()
 
 void ccEffObj::EndAnm()
 {
-    localtp = 0.0f;
-    if (flag & 1) {
-        flag |= 4;
-    }
-    else {
-        worldtp = 0.0f;
-    }
-
-    eff.transparency = 0.0f;
+    SetTransparency(0.0f);
     pat = 0xFFFF;
 }
 

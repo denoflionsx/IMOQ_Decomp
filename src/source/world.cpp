@@ -3178,8 +3178,7 @@ void WORLD::SetFood()
 
                 foodIndex[k] = 1;
                 coord = (ccCoord*)result.tbl[k].adrs;
-                coord->UpdateLWMatrix();
-                sceVu0CopyVector(pos, coord->lwMatrix[3]);
+                coord->GetWorldPos(pos);
                 sceVu0AddVector(pos, pos, fobj2[i]->wp);
                 pos[3] = 1.0f;
                 ccEntryParamClear(&param);
@@ -3223,8 +3222,7 @@ void WORLD::SetFood()
 
                         foodIndex[k] = 1;
                         coord = (ccCoord*)result.tbl[k].adrs;
-                        coord->UpdateLWMatrix();
-                        sceVu0CopyVector(pos, coord->lwMatrix[3]);
+                        coord->GetWorldPos(pos);
                         sceVu0AddVector(pos, pos, fobj[i][j]->wp);
                         pos[3] = 1.0f;
                         ccEntryParamClear(&param);
@@ -3307,8 +3305,7 @@ void WORLD::SetSpecialObj()
 
         if (result.num && fieldrand(100) > 40) {
             coord = (ccCoord*)result.tbl[fieldrand(result.num)].adrs;
-            coord->UpdateLWMatrix();
-            sceVu0CopyVector(pos, coord->lwMatrix[3]);
+            coord->GetWorldPos(pos);
             sceVu0AddVector(pos, pos, fobj2[i]->wp);
             pos[3] = 1.0f;
             ccEntryParamClear(&param);
@@ -3333,8 +3330,7 @@ void WORLD::SetSpecialObj()
 
                 if (result.num && fieldrand(100) > 40) {
                     coord = (ccCoord*)result.tbl[fieldrand(result.num)].adrs;
-                    coord->UpdateLWMatrix();
-                    sceVu0CopyVector(pos, coord->lwMatrix[3]);
+                    coord->GetWorldPos(pos);
                     sceVu0AddVector(pos, pos, fobj[i][j]->wp);
                     pos[3] = 1.0f;
                     ccEntryParamClear(&param);
@@ -3362,8 +3358,7 @@ void WORLD::SetSpecialObj()
 
                     if (result.num) {
                         coord = (ccCoord*)result.tbl[0].adrs;
-                        coord->UpdateLWMatrix();
-                        sceVu0CopyVector(pos, coord->lwMatrix[3]);
+                        coord->GetWorldPos(pos);
                         sceVu0AddVector(firePos[fireNum], pos, fobj[i][j]->wp);
                         firePos[fireNum][3] = 1.0f;
                         fireNum++;
@@ -3376,8 +3371,7 @@ void WORLD::SetSpecialObj()
 
                     if (result.num) {
                         coord = (ccCoord*)result.tbl[0].adrs;
-                        coord->UpdateLWMatrix();
-                        sceVu0CopyVector(pos, coord->lwMatrix[3]);
+                        coord->GetWorldPos(pos);
                         sceVu0AddVector(firePos[fireNum], pos, fobj[i][j]->wp);
                         firePos[fireNum][3] = 1.0f;
                         fireNum++;

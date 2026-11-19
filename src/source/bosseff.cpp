@@ -3630,9 +3630,7 @@ ccBossEffMeteoSworm::ccBossEffMeteoSworm(float* sp, float* ep, int n, float radi
     light->farDownStart = 0.0f;
     light->farDownEnd = 500.0f;
     light->farDownEnd2 = 250000.0f;
-    sceVu0UnitMatrix(light->matrix);
-    sceVu0TransMatrix(light->matrix, light->matrix, sp);
-    light->matCalcSW = 1;
+    light->SetTransMatrix(sp);
     cc3d->lightGrp.AddGrp(light);
     m_light = light;
     m_bEnabled = 1;

@@ -271,8 +271,7 @@ EVENTAREAB8::EVENTAREAB8()
 
     bodyanm = 0;
     if (game->field != 12) {
-        coord->UpdateLWMatrix();
-        sceVu0CopyVector(pos, coord->lwMatrix[3]);
+        coord->GetWorldPos(pos);
         sceVu0AddVector(pos, pos, discPos);
         worldman->SetStartPos(pos);
     }
@@ -478,8 +477,7 @@ void EVENTAREAB8::Draw()
     }
 
     if (game->field != 12) {
-        coord->UpdateLWMatrix();
-        sceVu0CopyVector(pos, coord->lwMatrix[3]);
+        coord->GetWorldPos(pos);
         sceVu0AddVector(pos, pos, discPos);
         pos[3] = 1.0f;
         anmArray[0]->SetPos(pos);

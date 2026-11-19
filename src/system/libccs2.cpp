@@ -2403,9 +2403,7 @@ void ccStream::DecodeF_Obj()
             }
 
             eff->Animate(1);
-            sceVu0UnitMatrix(eff->matrix);
-            sceVu0TransMatrix(eff->matrix, eff->matrix, s2->pos);
-            eff->matCalcSW = 1;
+            eff->SetTransMatrix(s2->pos);
             eff->SetTransparency(s->transparency);
             eff->eff.rotate = s2->rot[2];
             eff->eff.scaleX = s2->scale[0];
@@ -2682,9 +2680,7 @@ void ccStream::DecodeF_OmniLight()
         s->intensity = readBuff->ReadFloat();
         s->farDownStart = readBuff->ReadFloat();
         s->farDownEnd = readBuff->ReadFloat();
-        sceVu0UnitMatrix(light->matrix);
-        sceVu0TransMatrix(light->matrix, light->matrix, s->trans);
-        light->matCalcSW = 1;
+        light->SetTransMatrix(s->trans);
         ccSetColor(light->color, s->color, 1.0f);
         light->intensity = s->intensity;
         light->farDownStart = s->farDownStart;
@@ -3257,9 +3253,7 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
         ccAnmCtrlFloat_Set(s3->inten, work, time, ctrl3->flag.intensity, 1.0f);
         ccAnmCtrlFloat_Set(s3->fards, work, time, ctrl3->flag.farDownStart, 0.0f);
         ccAnmCtrlFloat_Set(s3->farde, work, time, ctrl3->flag.farDownEnd, 0.0f);
-        sceVu0UnitMatrix(light3->matrix);
-        sceVu0TransMatrix(light3->matrix, light3->matrix, s3->trans);
-        light3->matCalcSW = 1;
+        light3->SetTransMatrix(s3->trans);
         sceVu0CopyVector(light3->color, s3->color);
         light3->intensity = s3->inten;
         light3->farDownStart = s3->fards;

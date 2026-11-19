@@ -9346,9 +9346,10 @@ void ccMenuCtrl::StatusMenuDisp()
     short* sl;
 
     ml = &menuList[menu];
-    for (i = 0, y = 0; i < 3; i++) {
-        cmnd = ccPartyManager.GetMemberChar(i);
-        if (cmnd) {
+    i = 0;
+    y = 0;
+    for (; i < 3; i++) {
+        if ((cmnd = ccPartyManager.GetMemberChar(i))) {
             if (y == ml->page) {
                 cnum = i;
                 break;
@@ -9364,7 +9365,7 @@ void ccMenuCtrl::StatusMenuDisp()
         cnum = 0;
     }
 
-    b = (ccSpcParam*)cmnd->personality;
+    b = SpcParamOf(static_cast<ccSpcChar*>(cmnd));
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
     menuWindow->SetPos(39.0f, 16.0f);
@@ -9383,6 +9384,7 @@ void ccMenuCtrl::StatusMenuDisp()
     y = 0;
     FacePanelDisp(x, y, alpha, cnum, CharacterIDOf(cmnd), cmnd->GetHP(), MaxHPOf(cmnd), cmnd->GetSP(), cmnd->GetMaxSP(), 0x80808080, 0);
     n0 = 40;
+    n1 = 80;
     font->SetType(1);
     font->SetColor(7);
     font->SetAlpha(alpha);
@@ -9390,7 +9392,7 @@ void ccMenuCtrl::StatusMenuDisp()
     menuWindow->SetType(1);
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
-    LevelDisp(40.0f, 80.0f, b->base.id, 0);
+    LevelDisp(n0, n1, b->base.id, 0);
     equip = &b->equipment;
     str[0] = 0;
     ccKanjiStrcat(str, statusMenuStr[4], 16);
@@ -9423,28 +9425,32 @@ void ccMenuCtrl::StatusMenuDisp()
     }
 
     if (equip->head != -1) {
-        ccKanjiStrcat(str, ccGetEquipHeadParam(equip->head)->name, 16);
+        eqp = ccGetEquipHeadParam(equip->head);
+        ccKanjiStrcat(str, eqp->name, 16);
     }
     else {
         ccKanjiStrcat(str, 0, 16);
     }
 
     if (equip->body != -1) {
-        ccKanjiStrcat(str, ccGetEquipBodyParam(equip->body)->name, 16);
+        eqp = ccGetEquipBodyParam(equip->body);
+        ccKanjiStrcat(str, eqp->name, 16);
     }
     else {
         ccKanjiStrcat(str, 0, 16);
     }
 
     if (equip->arm != -1) {
-        ccKanjiStrcat(str, ccGetEquipArmParam(equip->arm)->name, 16);
+        eqp = ccGetEquipArmParam(equip->arm);
+        ccKanjiStrcat(str, eqp->name, 16);
     }
     else {
         ccKanjiStrcat(str, 0, 16);
     }
 
     if (equip->leg != -1) {
-        ccKanjiStrcat(str, ccGetEquipLegParam(equip->leg)->name, 16);
+        eqp = ccGetEquipLegParam(equip->leg);
+        ccKanjiStrcat(str, eqp->name, 16);
     }
     else {
         ccKanjiStrcat(str, 0, 16);
@@ -9557,8 +9563,7 @@ void ccMenuCtrl::StatusMenuDisp()
         }
     }
 
-    // FAKEMATCH: the cursor index is captured in the argument
-    menuWindow->DispSelectCursol(x, y, n0, n1 = ml->sy + ml->sx * 10, alpha, 3);
+    menuWindow->DispSelectCursol(x, y, n0, ml->sy + ml->sx * 10, alpha, 3);
 }
 
 static inline void SetThreadParam(ccTscb* t, int n, int v)
