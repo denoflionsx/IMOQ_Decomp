@@ -554,11 +554,6 @@ static inline void SetTpcTradeSW(ccSaveData* s, int n, int list, int sw)
 }
 
 // A server's known areas and visit record
-static inline int GateOrderList(ccSaveData* s, int server, int n)
-{
-    return s->gateOrderList[server][n];
-}
-
 static inline short* GateRow(short (*l)[64], int server)
 {
     return l[server];
@@ -7907,13 +7902,6 @@ void ccMenuCtrl::TargetMenu()
     }
 }
 
-static inline void DrainRoll(int& erosion)
-{
-    int r = rand() % 100;
-
-    erosion = r + erosion / 2;
-}
-
 static inline int HalfUp(int v)
 {
     return (v + 1) / 2;
@@ -7982,32 +7970,35 @@ void ccMenuCtrl::DataDrainMenu()
                     break;
                 }
             }
-            else if (cmndTarget->base->id == 0) {
-                sn = 18;
-            }
-            else if (cmndTarget->base->id == 1) {
-                sn = 37;
-            }
-            else if (cmndTarget->base->id == 2) {
-                sn = 44;
-            }
-            else if (cmndTarget->base->id == 3) {
-                sn = 67;
-            }
-            else if (cmndTarget->base->id == 4) {
-                sn = 69;
-            }
-            else if (cmndTarget->base->id == 5) {
-                sn = 111;
-            }
-            else if (cmndTarget->base->id == 6) {
-                sn = 111;
-            }
-            else if (cmndTarget->base->id == 7) {
-                sn = 100;
-            }
             else {
-                sn = 111;
+                r = cmndTarget->base->id;
+                if (r == 0) {
+                    sn = 18;
+                }
+                else if (r == 1) {
+                    sn = 37;
+                }
+                else if (r == 2) {
+                    sn = 44;
+                }
+                else if (r == 3) {
+                    sn = 67;
+                }
+                else if (r == 4) {
+                    sn = 69;
+                }
+                else if (r == 5) {
+                    sn = 111;
+                }
+                else if (r == 6) {
+                    sn = 111;
+                }
+                else if (r == 7) {
+                    sn = 100;
+                }
+                else {
+                    sn = 111;
+                }
             }
         }
         else {
@@ -8092,8 +8083,7 @@ void ccMenuCtrl::DataDrainMenu()
                 fn = rand() % 100 + 60;
             }
             else {
-                fn = saveData->erosion;
-                DrainRoll(fn);
+                fn = rand() % 100 + saveData->GetErosion() / 2;
             }
 
             drainItemCnt++;
@@ -8156,8 +8146,7 @@ void ccMenuCtrl::DataDrainMenu()
                             ccEnemyParamData* ed;
 
                             ed = ccGetEnemyParam(cmnd->base->id);
-                            fn = saveData->erosion;
-                            DrainRoll(fn);
+                            fn = rand() % 100 + saveData->GetErosion() / 2;
                             drainItemCnt++;
                             if (fn >= 96) {
                                 drainItem[sn + 1] = ed->item[0];
@@ -8558,7 +8547,8 @@ void ccMenuCtrl::DataDrainMenu()
             }
             break;
         case 23:
-            exp = plw.pw->base->exp - 200;
+            exp = plw.pw->base->exp;
+            exp -= 200;
             if (exp < 0) {
                 if (plw.pw->base->level > 1) {
                     exp += 1000;
@@ -8574,7 +8564,8 @@ void ccMenuCtrl::DataDrainMenu()
             effAfterDrain(plw.pw, 0);
             break;
         case 24:
-            exp = plw.pw->base->exp - 400;
+            exp = plw.pw->base->exp;
+            exp -= 400;
             if (exp < 0) {
                 if (plw.pw->base->level > 1) {
                     exp += 1000;
@@ -8590,7 +8581,8 @@ void ccMenuCtrl::DataDrainMenu()
             effAfterDrain(plw.pw, 0);
             break;
         case 25:
-            exp = plw.pw->base->exp - 600;
+            exp = plw.pw->base->exp;
+            exp -= 600;
             if (exp < 0) {
                 if (plw.pw->base->level > 1) {
                     exp += 1000;
@@ -8606,7 +8598,8 @@ void ccMenuCtrl::DataDrainMenu()
             effAfterDrain(plw.pw, 0);
             break;
         case 26:
-            exp = plw.pw->base->exp - 800;
+            exp = plw.pw->base->exp;
+            exp -= 800;
             if (exp < 0) {
                 if (plw.pw->base->level > 1) {
                     exp += 1000;
@@ -8622,7 +8615,8 @@ void ccMenuCtrl::DataDrainMenu()
             effAfterDrain(plw.pw, 0);
             break;
         case 27:
-            exp = plw.pw->base->exp - 1000;
+            exp = plw.pw->base->exp;
+            exp -= 1000;
             if (exp < 0) {
                 if (plw.pw->base->level > 1) {
                     exp += 1000;
@@ -8666,12 +8660,14 @@ void ccMenuCtrl::DataDrainMenu()
 
             if (trapNum == -1) {
                 for (int i = 0; i < 40; i++) {
-                    if (il[i].category >= 0 && il[i].id >= 0 && il[i].category != 15) {
-                        trapNum = (il[i].category << 16) | (il[i].id & 0xFFFF);
-                        il[i].id = -1;
-                        il[i].category = -1;
-                        il[i].num = 0;
-                        break;
+                    if (il[i].category >= 0 && il[i].id >= 0) {
+                        if (il[i].category != 15) {
+                            trapNum = (il[i].category << 16) | (il[i].id & 0xFFFF);
+                            il[i].id = -1;
+                            il[i].category = -1;
+                            il[i].num = 0;
+                            break;
+                        }
                     }
                 }
             }
@@ -20167,16 +20163,18 @@ void ccMenuCtrl::GateMenu()
     switch (proccess) {
     case 0:
         cmndTargetFix = 1;
-        if (firstTime && ccCheckTarget(cmndTarget)) {
-            cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
+        if (firstTime) {
+            if (ccCheckTarget(cmndTarget)) {
+                cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
 #pragma stale_hascall(0, 0, 0, 0, 1, 1)
-            menuFade->EntryFlash(8, 0x3040C0C0, 0.0f, 0.0f, 512.0f, 448.0f);
+                menuFade->EntryFlash(8, 0x3040C0C0, 0.0f, 0.0f, 512.0f, 448.0f);
+            }
         }
 
         ExtractListNames(this);
         y = 0;
         for (i = 0; i < 64; i++) {
-            if (GateOrderList(saveData, game->server, i) >= 0) {
+            if (saveData->gateOrderList[game->GetServer()][i] >= 0) {
                 y++;
             }
         }
@@ -20198,8 +20196,10 @@ void ccMenuCtrl::GateMenu()
 
         z = 0;
         for (i = 0; i < 5; i++) {
-            if ((saveData->townMoveFlag & (1 << i)) && i != game->town) {
-                z++;
+            if ((saveData->townMoveFlag & (1 << i))) {
+                if (i != game->town) {
+                    z++;
+                }
             }
         }
 
@@ -20224,9 +20224,11 @@ void ccMenuCtrl::GateMenu()
         }
         else if (i == saveData->assignPADok) {
             ccChangeCmndTarget(0);
-            if ((ml->select != 4 || eventMng->CheckOperate(16, 0)) && !still) {
-                ccSleepAllThread();
-                StillOn();
+            if ((ml->select != 4 || eventMng->CheckOperate(16, 0))) {
+                if (!still) {
+                    ccSleepAllThread();
+                    StillOn();
+                }
             }
 
             ChangeMenu();

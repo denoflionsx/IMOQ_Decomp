@@ -538,8 +538,7 @@ void ccStream::GetChunkAdrs(const char* name, ccChunkSearchResult* result)
     ccSetSearchChunkName(tmp, name);
     for (i = 0; i < chunkIndexNum; i++) {
         if (chunkIndex[i].path[0] != '#') {
-            index = ccMatchIndex(tmp, &chunkIndex[i]);
-            if (index) {
+            if ((index = ccMatchIndex(tmp, &chunkIndex[i]))) {
                 result->SetTbl(index->chunk);
             }
         }
@@ -556,8 +555,7 @@ ccChunkBasis* ccStream::GetChunkAdrsF(const char* name, int f)
     ccSetSearchChunkName(tmp, name);
     for (i = 0; i < chunkIndexNum; i++) {
         if (chunkIndex[i].path[0] != '#') {
-            index = ccMatchIndex(tmp, &chunkIndex[i]);
-            if (index) {
+            if ((index = ccMatchIndex(tmp, &chunkIndex[i]))) {
                 return index->chunk;
             }
         }
@@ -586,8 +584,7 @@ void* ccStream::GetSubstAdrsF(const char* name, int f)
     ccSetSearchChunkName(tmp, name);
     for (i = 0; i < l_chunkIndexNum; i++) {
         if (l_chunkIndex[i].path[0] != '#') {
-            index = ccMatchIndex(tmp, &l_chunkIndex[i]);
-            if (index) {
+            if ((index = ccMatchIndex(tmp, &l_chunkIndex[i]))) {
                 if (state & 8) {
                     return l_anmIndex[i].subst;
                 }
