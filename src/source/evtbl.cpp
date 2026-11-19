@@ -482,7 +482,9 @@ static short eventTblM131[77] = {
     81, 10, 81, 15, 81, 16, 1, -1, 148, 113, 2, 147, 113, 1, 0, -1,
 };
 
-ccEvTbl eventTblM1[50] = {
+static const int sEventGroupsPerBank = 50;
+
+ccEvTbl eventTblM1[sEventGroupsPerBank] = {
     { 0, 0 },
     { eventTblM101, "MG0001 OPENING" },
     { eventTblM102, "MG0020 TEACH_T" },
@@ -646,7 +648,7 @@ static short eventTblS112[105] = {
     92, 16, 128, 16, 0, 1, 3, 0, -1,
 };
 
-ccEvTbl eventTblS1[50] = {
+ccEvTbl eventTblS1[sEventGroupsPerBank] = {
     { eventTblS100, "SB0020 GOB1-1" },
     { eventTblS101, "SB0030 GOB1-2" },
     { eventTblS102, "SB0040 GOB1-3" },
@@ -1076,7 +1078,7 @@ static short eventTblM216[84] = {
     81, 10, 81, 15, 81, 16, 124, 66, 111, 16, 111, 17, 111, 18, 1, -1, 148, 113, 2, 147, 113, 1, 0, -1,
 };
 
-ccEvTbl eventTblM2[50] = {
+ccEvTbl eventTblM2[sEventGroupsPerBank] = {
     { 0, 0 },
     { eventTblM201, "M201" },
     { eventTblM202, "M202" },
@@ -1329,7 +1331,7 @@ static short eventTblS218[94] = {
     70, 5, 5, 1, 6, 0, 5, 60, 94, 0, 15, 290, 1, 94, 0, 12, 31, 1, 5, 150, 100, 0, 0, -1, -1, -1, -1, 1, -1, 0, -1,
 };
 
-ccEvTbl eventTblS2[50] = {
+ccEvTbl eventTblS2[sEventGroupsPerBank] = {
     { eventTblS200, "GOB-6" },
     { eventTblS201, "GOB-7" },
     { eventTblS202, "GOB-8" },
@@ -1676,7 +1678,7 @@ static short eventTblM319[80] = {
     17, 124, 91, 111, 24, 111, 25, 111, 26, 111, 58, 1, -1, 148, 113, 2, 147, 113, 1, 0, -1,
 };
 
-ccEvTbl eventTblM3[50] = {
+ccEvTbl eventTblM3[sEventGroupsPerBank] = {
     { 0, 0 },
     { eventTblM301, "M301" },
     { eventTblM302, "M302" },
@@ -1964,7 +1966,7 @@ static short eventTblS321[115] = {
     5, 5, 100, 6, 1, 138, 42, 1, 139, 41, 1, 94, 0, 5, 72, 1, 19, 1, -1, 0, -1,
 };
 
-ccEvTbl eventTblS3[50] = {
+ccEvTbl eventTblS3[sEventGroupsPerBank] = {
     { eventTblS300, "SB0020 GOB3-1" },
     { eventTblS301, "SB0020 GOB3-2" },
     { eventTblS302, "SB0020 GOB3-3" },
@@ -2296,7 +2298,7 @@ static short eventTblM415[861] = {
     111, 68, 138, 40, 0, 100, 0, 0, -1, -1, -1, -1, 92, 14, 1, -1, 0, -1,
 };
 
-ccEvTbl eventTblM4[50] = {
+ccEvTbl eventTblM4[sEventGroupsPerBank] = {
     { 0, 0 },
     { eventTblM401, "M401" },
     { eventTblM402, "M402" },
@@ -2493,7 +2495,7 @@ static short eventTblS410[328] = {
     5, -2, 3, 2, 0, -2, 7, 4, 10, 38, 4, 0, 0, 10, 132, 1, -1, 92, 125, 0, -1,
 };
 
-ccEvTbl eventTblS4[50] = {
+ccEvTbl eventTblS4[sEventGroupsPerBank] = {
     { eventTblS400, "SB0020 GOB4-1" },
     { eventTblS401, "SB0020 GOB4-2" },
     { eventTblS402, "SB0020 GOB4-3" },
@@ -2874,7 +2876,7 @@ static short eventTblML055[48] = {
     314, 34, 14, 1000, 1, 0, 107, 319, 0, 18, 319, 0, 149, 14, 10, 1, -1, 0, -1,
 };
 
-ccEvTbl eventTblM[100] = {
+ccEvTbl eventTblM[2 * sEventGroupsPerBank] = {
     { 0, 0 },
     { eventTblML001, "ML-BLACKROSE-01" },
     { eventTblML002, "ML-BLACKROSE-02" },

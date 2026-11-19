@@ -1853,6 +1853,12 @@ three more of the file's 42 types to relative retail order, bringing it to 28.
 One more type also matches when identified by the variables that refer to it.
 Only the debug section and its relocations change in the compiler object.
 
+The event manager divides a group number by 50 to select a script bank and uses
+the remainder to index it. `evtbl.cpp` uses that capacity for the eight main
+and sub-event banks. Its final table holds two banks, which the manager
+addresses separately. The definitions recover two more types in relative retail
+order and three more when the variables identify the types.
+
 Fourteen game sources include their own header first. This reproduces 41 more
 entries in relative retail order, including eight in `effect.cpp` and six in
 `desktop.cpp`. For each of the fourteen compiler objects, every section except
