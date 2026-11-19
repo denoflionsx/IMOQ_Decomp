@@ -49,8 +49,8 @@ their relative order. All 120 named class, struct, union and enum definitions
 in that file also match. Against the period MSL archive, the compiler emits
 all 146 function debug records with their original source paths. Of those, 135
 match in every attribute after resolving references. Machine code and
-relocations match for 131 of 163 distinct
-functions. Every file-scope type reference maps to its retail counterpart when
+relocations match for 130 of 163 functions in `.text` and for the separate
+initializer in `.init`. Every file-scope type reference maps to its retail counterpart when
 the comparison ignores type emission order and the compiler's numbering of
 anonymous types.
 

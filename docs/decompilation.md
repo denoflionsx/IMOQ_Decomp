@@ -3165,7 +3165,7 @@ allocating the reference count throws. These are partial declarations of
 the methods used here, not a replacement public MSL implementation.
 
 With the labeled assembly below, optimization level 4 and an inline depth of at
-least 4 reproduce all four methods with MWCC 3.0 (3.0.1 gives the same object),
+least 4 reproduce all four methods with MWCC 3.0 (3.0.1 gives the same linked code),
 without assembly fallbacks.
 Insertion's reference-counted
 constructor's `try` covers the pointer test, and inline MSL-style `copy_backward`,
@@ -3253,8 +3253,9 @@ paths. Declaring `ctype` in `localeimp` before `range_map` makes MWCC emit
 the two const-iterator `lower_bound` instantiations after `logic_error::what`.
 The four stream destructor thunks then inherit `algorithm` as their source
 header, as they do in the archive. After resolving type and symbol references,
-135 of the 146 records match in every attribute. All 163 distinct
-function symbols are present, and 131 have identical machine code and relocations. Of the
+135 of the 146 records match in every attribute. All 163 `.text` function
+symbols are present, and 130 have identical machine code and relocations.
+The 24-byte `.init` function and both relocations to the facet guard also match. Of the
 archive's line tables, 94 reproduce every row address and 58 also reproduce
 the column numbers and relative source lines.
 
@@ -3324,7 +3325,30 @@ gives an empty vector its initial capacity still uses inline assembly.
 Compiling the complete period MSL headers with the released 3.0.1 compiler
 matches machine code and relocations for 130 of the 163 archive functions.
 Applying the same initial-capacity branch to that source raises the count to
-131. Those are the same 131 functions that match in the reconstructed source.
+131. The additional match over the reconstructed source is
+`ios_base::Init::Init()`. Its 136 instruction bytes agree in both builds.
+The period headers also reproduce the compiler numbers on its two local
+statics and their two guards, which its six small-data relocations name.
+With the recorded source paths, this build reproduces all four linked
+bodies, the row addresses of 124 archive line tables and the complete
+contents of 119 tables. Its wide `read2` loses the matching function record.
+
+Compiling the reconstructed iostream at its recorded installation paths with
+the November 2001 MWCC 3.0 reproduces 140 of the 163 `.text` bodies and their
+relocations. The ten additional matches are the narrow and wide versions of
+`basic_streambuf::uflow` and `basic_filebuf`'s `uflow`, `pbackfail`, `read1` and
+`unshift`. The two compiler releases schedule branches and their delay slots
+differently in these functions. Both reproduce all four bodies linked into the
+game and all 146 function source paths. MWCC 3.0 reproduces the row addresses
+in 98 archive line tables, compared with 94 for 3.0.1.
+
+With the source as built, 3.0 makes each `seekoff` one instruction shorter
+than the archive, leaving 133 of 146 function records identical. Returning
+an explicitly constructed `pos_type(ftell(file_))` with the period
+`pos_type` and `off_type` declarations recovers the 588- and 604-byte ranges
+and all 135 records that match in the configured build. That experiment
+preserves all 63 file variables in retail order and puts 48 of the 153 types
+in relative order. The configured build puts 63 in relative order.
 
 The static initializer comes from the explicit `ctype<wchar_t>` instantiation, whose
 facet id has an empty inline constructor, so `__sinit_iostream.cpp` only sets the
