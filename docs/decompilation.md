@@ -1760,6 +1760,14 @@ targets, 41 line tables and 207 named type definitions agreed. The order of
 the file's type records changed, along with references to those records in
 40 function units. Three runs under Wine 8 reproduced one order.
 
+The unmodified CodeWarrior `MSLstring.cpp` provides a control with a vendor
+reference object. Rebuilding it with the original compiler and MSL C++ headers
+reproduced all eight allocated sections, all three functions and their
+relocations and line rows. All eight file type entries have the archive's
+signatures and multiplicities. The stable Wibo build reproduces six entries
+in relative order. Three Windows builds with identical arguments and output
+paths produced two different type orders, each different from the archive's.
+
 Of the 213 linked game and engine file units, 202 have the retail multiset of
 type signatures, including multiplicities. Named types compare by tag and name,
 arrays by bounds and element type, and anonymous types by structure. The ordered

@@ -43,7 +43,7 @@ engine files match, including repeated names, member types and layouts. Of those
 files, 202 emit the retail type signatures with the correct multiplicities. The
 other eleven are short by 24 unreferenced array entries in total. Eight files
 emit the full sequence in retail order, including the references between entries.
-All row addresses agree in 2,221 of 4,397 line tables. Six tables match byte
+All row addresses agree in 2,223 of 4,397 line tables. Six tables match byte
 for byte, covering startup, the four linked CodeWarrior bridge functions and
 `ROOTTOWN::GetHeight`.
 Run `python tools/compare_debug.py --detail --list` for the

@@ -4831,6 +4831,13 @@ static inline void OpenChat(ccChar* c, char* m)
     ccChat->OpenChat(c, m);
 }
 
+static inline void ClampMenuIndex(short& index, const short& count)
+{
+    if (index > count - 1) {
+        index = count - 1;
+    }
+}
+
 // Town chat handles greetings. Field chat handles orders and strategy.
 void ccMenuCtrl::ChatMenu()
 {
@@ -4860,13 +4867,9 @@ void ccMenuCtrl::ChatMenu()
                 ml->x = 12;
                 ml->y = 2;
                 ml->my = 2;
-                if (ml->select > ml->my - 1) {
-                    ml->select = ml->my - 1;
-                }
+                ClampMenuIndex(ml->select, ml->my);
 
-                if (ml->page > ml->pageNum - 1) {
-                    ml->page = ml->pageNum - 1;
-                }
+                ClampMenuIndex(ml->page, ml->pageNum);
 
                 ml->dy = 0;
                 exceptionDisp = 1;
@@ -4887,13 +4890,9 @@ void ccMenuCtrl::ChatMenu()
                     ml->my = 8;
                 }
 
-                if (ml->select > ml->my - 1) {
-                    ml->select = ml->my - 1;
-                }
+                ClampMenuIndex(ml->select, ml->my);
 
-                if (ml->page > ml->pageNum - 1) {
-                    ml->page = ml->pageNum - 1;
-                }
+                ClampMenuIndex(ml->page, ml->pageNum);
 
                 exceptionDisp = 2;
                 proccess = 20;
@@ -4902,8 +4901,7 @@ void ccMenuCtrl::ChatMenu()
             if (firstTime) {
                 for (i = 1; i < 3; i++) {
                     chatEquipStatus[i - 1] = -1;
-                    cmnd = (ccSpcChar*)ccPartyManager.memberChar[i];
-                    if (cmnd) {
+                    if ((cmnd = static_cast<ccSpcChar*>(ccPartyManager.GetMemberChar(i)))) {
                         chatEquip[i - 1] = SpcParamOf(cmnd)->equipment;
                     }
                 }
@@ -4941,10 +4939,8 @@ void ccMenuCtrl::ChatMenu()
         i = OkCancelPush();
         if (i == saveData->assignPADcancel) {
             for (i = 1; i < 3; i++) {
-                y = chatEquipStatus[i - 1];
-                if (y >= 0) {
-                    cmnd = (ccSpcChar*)ccPartyManager.memberChar[i];
-                    if (cmnd) {
+                if ((y = chatEquipStatus[i - 1]) >= 0) {
+                    if ((cmnd = static_cast<ccSpcChar*>(ccPartyManager.GetMemberChar(i)))) {
                         if (y == 0) {
                             eq = &SpcParamOf(cmnd)->equipment;
                             if (chatEquip[i - 1].weapon != eq->weapon || chatEquip[i - 1].head != eq->head
@@ -4965,7 +4961,7 @@ void ccMenuCtrl::ChatMenu()
             switch (ml->page) {
             case 0:
                 for (i = 1; i < 3; i++) {
-                    cmnd = (ccSpcChar*)ccPartyManager.memberChar[i];
+                    cmnd = static_cast<ccSpcChar*>(ccPartyManager.GetMemberChar(i));
                     if (cmnd) {
                         cmnd->RequestChatCmd(townChatAct[ml->select], 0, 0);
                     }
@@ -4977,7 +4973,7 @@ void ccMenuCtrl::ChatMenu()
             case 1:
                 y = 0;
                 for (i = 1; i < 3; i++) {
-                    cmnd = (ccSpcChar*)ccPartyManager.memberChar[i];
+                    cmnd = static_cast<ccSpcChar*>(ccPartyManager.GetMemberChar(i));
                     if (cmnd) {
                         if (y == ml->select) {
                             chatMember = ml->select;
@@ -5031,10 +5027,8 @@ void ccMenuCtrl::ChatMenu()
         i = OkCancelPush();
         if (i == saveData->assignPADcancel) {
             for (i = 1; i < 3; i++) {
-                y = chatEquipStatus[i - 1];
-                if (y >= 0) {
-                    cmnd = (ccSpcChar*)ccPartyManager.memberChar[i];
-                    if (cmnd) {
+                if ((y = chatEquipStatus[i - 1]) >= 0) {
+                    if ((cmnd = static_cast<ccSpcChar*>(ccPartyManager.GetMemberChar(i)))) {
                         if (y == 0) {
                             eq = &SpcParamOf(cmnd)->equipment;
                             if (chatEquip[i - 1].weapon != eq->weapon || chatEquip[i - 1].head != eq->head
@@ -5055,7 +5049,7 @@ void ccMenuCtrl::ChatMenu()
             switch (ml->page) {
             case 0:
                 for (i = 1; i < 3; i++) {
-                    cmnd = (ccSpcChar*)ccPartyManager.memberChar[i];
+                    cmnd = static_cast<ccSpcChar*>(ccPartyManager.GetMemberChar(i));
                     if (cmnd) {
                         cmnd->RequestChatCmd(btInChatAct[ml->select], 0, 0);
                     }
@@ -5069,7 +5063,7 @@ void ccMenuCtrl::ChatMenu()
             case 1:
                 if (ml->select < 4) {
                     for (i = 1; i < 3; i++) {
-                        cmnd = (ccSpcChar*)ccPartyManager.memberChar[i];
+                        cmnd = static_cast<ccSpcChar*>(ccPartyManager.GetMemberChar(i));
                         if (cmnd) {
                             cmnd->RequestChatCmd(btInChatAct[ml->select + 8], 0, 0);
                         }
@@ -5086,7 +5080,7 @@ void ccMenuCtrl::ChatMenu()
             case 2:
                 y = 0;
                 for (i = 1; i < 3; i++) {
-                    cmnd = (ccSpcChar*)ccPartyManager.memberChar[i];
+                    cmnd = static_cast<ccSpcChar*>(ccPartyManager.GetMemberChar(i));
                     if (cmnd) {
                         if (y == ml->select) {
                             chatMember = ml->select;

@@ -380,8 +380,7 @@ void SaveData_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
     int Sw;
     int pn;
 
-    Sw = ccSys->GetFrameRate();
-    if (Sw == 2) {
+    if ((Sw = ccSys->GetFrameRate()) == 2) {
         TmpAlpha = ccSys->count & 0x7F;
         tp0 = 0x40;
         tp1 = 0x80;
