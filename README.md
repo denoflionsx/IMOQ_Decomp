@@ -36,7 +36,7 @@ Run `python tools/verify_data.py` after a native build to repeat both checks.
 
 The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
 All 4,396 function units have their original paths and PC ranges. Decomp-toolkit
-renders 4,389 identically. Direct comparison of the DWARF attributes agrees
+renders 4,390 identically. Direct comparison of the DWARF attributes agrees
 after resolving references. All 4,396 stack-restore records match, including
 where the attribute is absent. All 4,396 global-reference lists match in order.
 
@@ -67,7 +67,7 @@ Across all 215 files, the same declaration mappings preserve all 18,068 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 2,254 of 4,397 line tables. Of those, 524 also
+All row addresses agree in 2,255 of 4,397 line tables. Of those, 524 also
 reproduce every column and the spacing between source lines. Eleven tables match byte
 for byte, covering startup, the four linked CodeWarrior bridge functions,
 `ROOTTOWN::GetHeight`, `FIELD::~FIELD`, `FOBJECT::Draw`,

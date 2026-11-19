@@ -2277,6 +2277,13 @@ state. `worldman`'s `new WORLD_MAN` initializer produces `__sinit_world_man.cpp`
 
 ## Shadow normal reconstruction
 
+`ccShadowModel::Draw` allocates its `Spad01` work area through `ccSpadAlloc`.
+The packet and view accessors, the typed transfer-packet allocation and the
+bounding-box near-clip accessor reproduce the compiler's recorded locations for
+the draw parameters and locals. The names of these four inlines are inferred.
+The shadow-packet lookup and transfer-packet allocation each share a source line
+with their null check. All 1,712 instruction bytes and all 207 retail row addresses match.
+
 `SetShadowNormal2` uses the retail `Spad00` scratchpad layout. The helper
 subtracts the first vertex from the other two, forms an integer cross product,
 and normalizes it to find an existing direction whose dot product exceeds

@@ -863,10 +863,30 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
     return 0;
 }
 
+static inline ccShadowPacket* GetShadowPacket(const ccDrawEnv* env)
+{
+    return env->shadowPacket;
+}
+
+static inline ccView* GetShadowView(const ccShadowPacket* packet)
+{
+    return packet->layer.view;
+}
+
+static inline shdTransPacket* AllocShadowTransferPacket(ccLayer* layer)
+{
+    return static_cast<shdTransPacket*>(layer->packetCtrl.GetWork(sizeof(shdTransPacket)));
+}
+
+static inline float GetBoundingBoxNearClip(const ccView* view)
+{
+    return view->bboxClipMin[3];
+}
+
 void ccShadowModel::Draw(ccDrawModelParam* param)
 {
-    int alpha;
     ccShadowPacket* shd;
+    int alpha;
     Spad01* s;
     ccView* view;
     int bf;
@@ -877,8 +897,7 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
     ccLayer* layer;
     shdTransPacket* pk;
 
-    shd = ccDrawEnv::active->shadowPacket;
-    if (!shd) {
+    if (!(shd = GetShadowPacket(ccDrawEnv::active))) {
         return;
     }
 
@@ -899,14 +918,7 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
         alpha = 0x80;
     }
 
-    // ccSpadAlloc written out
-    {
-        int size = sizeof(Spad01);
-
-        size = (size + 15) & ~15;
-        s = (Spad01*)ccSys->spadAdrs;
-        ccSys->spadAdrs += size;
-    }
+    s = static_cast<Spad01*>(ccSpadAlloc(sizeof(Spad01)));
 
     sceVu0UnitMatrix(s->m0);
     s->m0[0][0] = s->m0[1][1] = s->m0[2][2] = 1.0f / vertexScale;
@@ -924,7 +936,7 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
     }
 
     s->sv[3] = 0.0f;
-    view = shd->layer.view;
+    view = GetShadowView(shd);
     sceVu0MulMatrix(s->ls, view->world_screen, *param->local_world);
     sceVu0CopyVector(s->bbox[0], bbox->vertex[0]);
     sceVu0CopyVector(s->bbox[1], bbox->vertex[1]);
@@ -949,7 +961,7 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
         sceVu0MulMatrix(s->ls, s->m0, s->ls);
         sceVu0CopyMatrix(s->lc, s->ls);
         sceVu0UnitMatrix(s->cs);
-        nc = view->bboxClipMin[3];
+        nc = GetBoundingBoxNearClip(view);
         if (nc < 8.0f) {
             nc = 8.0f;
         }
@@ -998,8 +1010,7 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
         }
 
         layer = &shd->layer;
-        pk = (shdTransPacket*)layer->packetCtrl.GetWork(sizeof(shdTransPacket));
-        if (pk) {
+        if ((pk = AllocShadowTransferPacket(layer))) {
             SetDmaTag(&pk->d0.dmaTag, 0x10, 0x13);
             pk->d0.dmaTag.p[0] = 0x13000000;
             pk->d0.dmaTag.p[1] = 0x05000000;
@@ -1019,7 +1030,7 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
             pk->d0.up.clipMin[0] = 0.0f;
             pk->d0.up.clipMin[1] = 0.0f;
             pk->d0.up.clipMin[2] = 0.0f;
-            pk->d0.up.clipMin[3] = view->bboxClipMin[3];
+            pk->d0.up.clipMin[3] = GetBoundingBoxNearClip(view);
             pk->d0.up.clipMax[0] = 4095.75f;
             pk->d0.up.clipMax[1] = 4095.75f;
             pk->d0.up.clipMax[2] = 0.0f;
