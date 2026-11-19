@@ -1225,6 +1225,14 @@ substitution and table naming are value-parameter inlines. The camera fallback's
 all-zero rotation is a `.bss` literal, so libccs now owns its `.bss`, including
 `ALCNumTbl`.
 
+`ccStream::Decode_Mmat02` writes three halfwords per bone weight, adds a zero
+halfword when needed and resumes writing word commands. The inline alignment
+helper returns the new word cursor and reproduces `d16`'s retail location.
+Rounding the packet size after the ten-percent allowance and initializing
+each vertex count before its loop reproduce all eight missing line addresses.
+All 426 retail row addresses are present. Eighteen extra rows remain in the
+vertex bounding-box updates.
+
 `ccTexChunk::SetBltData` initializes its width and height before the flags.
 Its `new[]` emits the empty `ccBltData` constructor after the function; retail
 places it before `AddBltGrp`. Two text selectors reorder that three-function

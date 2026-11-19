@@ -830,8 +830,7 @@ static int ccCheckTargetRange(ccChar* cmnd)
     ccPlayer* pl;
 
     ret = 0;
-    pl = plw.pw;
-    if (pl && cmnd) {
+    if ((pl = plw.pw) && cmnd) {
         plbase = pl->base;
         base = cmnd->base;
         if (checkCameraType() != 1) {

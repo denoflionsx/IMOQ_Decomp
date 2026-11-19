@@ -452,6 +452,16 @@ static inline int ccMmatPacketSize(int n)
     return n == 0 ? 0 : n + 6 + (n + 1 + (n * 3 + 12));
 }
 
+// A word command follows the packed halfword vertex weights.
+static inline unsigned int* ccMmatAlignWords(unsigned short* data)
+{
+    if (reinterpret_cast<upointer>(data) & 2) {
+        *data++ = 0;
+    }
+
+    return reinterpret_cast<unsigned int*>(data);
+}
+
 void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned short, ccVertexMinMum& vmm)
 {
     unsigned int* d32;
@@ -494,7 +504,8 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         s->sc = model->vertexScale / 256.0f;
         size = mmat->vertexNum + 13 + (mmat->offsetNum + 1 + ((mmat->offsetNum * 3 + 1) / 2 + 6 + mmat->offsetNum * 3));
         size += ((mmat->offsetNum * 3 + 1 + mmat->vertexNum * 3) / 248 + 1) * 20;
-        size = (size * 11 / 10 + 3) & ~3;
+        size = size * 11 / 10;
+        size = (size + 3) & ~3;
         s->data = (unsigned int*)ccMalloc(size * 4);
         mmat->csBoneData = s->data;
         mmat->csBoneSize = size / 4;
@@ -550,25 +561,20 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
             d16 = (unsigned short*)d32;
             ocnt = 0;
             for (i = 0; i < s->tonum; i++) {
-                d16[0] = s->ofs[i].pow * 16;
-                d16[1] = s->ofs[i].id * 4 + 20;
+                *d16++ = s->ofs[i].pow * 16;
+                *d16++ = s->ofs[i].id * 4 + 20;
                 if (!s->ofs[i].flag) {
                     ocnt++;
                 }
                 else {
-                    d16[-3 * ocnt + 2] = ocnt + 1;
+                    d16[-3 * ocnt] = ocnt + 1;
                     ocnt = 0;
                 }
 
-                d16[2] = 1;
-                d16 += 3;
+                *d16++ = 1;
             }
 
-            if ((upointer)d16 & 2) {
-                *d16++ = 0;
-            }
-
-            d32 = (unsigned int*)d16;
+            d32 = ccMmatAlignWords(d16);
             *d32++ = 0x68008002 | (s->tonum << 16);
             for (i = 0; i < s->tonum; i++) {
                 if (vmm.minx > s->ofs[i].x) {
@@ -705,7 +711,8 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         s->data++;
         vd32 = s->data;
         k = 0;
-        for (vcnt = s->vertexNum; vcnt > 0;) {
+        vcnt = s->vertexNum;
+        while (vcnt > 0) {
             d32 = vd32;
             i = vcnt > 82 ? 82 : vcnt;
             vd32 += ccMmatPacketSize(i);
@@ -723,7 +730,8 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         }
 
         vd32 = s->data;
-        for (vcnt = s->vertexNum; vcnt > 0;) {
+        vcnt = s->vertexNum;
+        while (vcnt > 0) {
             k = vcnt > 82 ? 82 : vcnt;
             d32 = vd32 + 8;
             vd32 += ccMmatPacketSize(k);
@@ -767,7 +775,8 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
 
         readBuff->ReadPadding(4);
         vd32 = s->data;
-        for (vcnt = s->vertexNum; vcnt > 0;) {
+        vcnt = s->vertexNum;
+        while (vcnt > 0) {
             k = vcnt > 82 ? 82 : vcnt;
             d32 = vd32 + 8 + (k * 3 + 4);
             vd32 += ccMmatPacketSize(k);
@@ -779,7 +788,8 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         }
 
         vd32 = s->data;
-        for (vcnt = s->vertexNum; vcnt > 0;) {
+        vcnt = s->vertexNum;
+        while (vcnt > 0) {
             k = vcnt > 82 ? 82 : vcnt;
             d32 = vd32 + 8 + (k * 3 + 4) + (k + 1);
             vd32 += ccMmatPacketSize(k);
@@ -795,7 +805,8 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
 
         s->calAdrs = (spointer)mc03m_DrawModel0 >> 3;
         vd32 = s->data;
-        for (vcnt = s->vertexNum; vcnt > 0;) {
+        vcnt = s->vertexNum;
+        while (vcnt > 0) {
             k = vcnt > 82 ? 82 : vcnt;
             d32 = vd32 + 8 + (k * 3 + 4) + (k + 1) + (k + 4);
             vd32 += ccMmatPacketSize(k);
