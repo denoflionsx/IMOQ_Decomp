@@ -5907,20 +5907,36 @@ retry:
     return entry[i]->id;
 }
 
+static inline ccAI* FindMessageSender(ccAISystem* system, int sender, int& slot)
+{
+    int index = 0;
+    slot = -1;
+
+    while (index < 5) {
+        if (system->entry[index] && system->entry[index]->id == sender) {
+            slot = index;
+            return system->entryAI[slot];
+        }
+        ++index;
+    }
+
+    return 0;
+}
+
 // Receiver 0xFFFF broadcasts; -1 if not due or sender gone
 int ccAISystem::SendMessage(ccAISysMsg* m)
 {
     int i;
     int result;
-    int sender; // FAKEMATCH: extra local
 
     result = 0;
-    sender = m->sender;
+    i = m->sender;
     if (m->deliveryTime != Time()) {
         return -1;
     }
 
-    if (!EntryAI(sender)) {
+    // FAKEMATCH: the sender-slot output is inferred.
+    if (!FindMessageSender(this, i, i)) {
         m->name = -1;
         m->state = 0;
         return -1;

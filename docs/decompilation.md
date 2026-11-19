@@ -4288,6 +4288,13 @@ mangled name, although DWARF omits it and the body does not read it. Its item
 and skill notifications pass eight arguments in registers; retain the signed
 sender and four unsigned-short message fields from the native linkage.
 
+`ccAISystem::SendMessage` loads the sender ID before checking the delivery
+time. Its five-entry lookup keeps that ID in `a2`, and `i` occupies `s0`
+in the broadcast loops. The lookup writes the matching slot to `i`, an
+inferred output parameter. This reproduces all 956 code bytes, all 34 retail
+line addresses and the complete function debug record. Seven extra line
+addresses remain.
+
 The player's static `Influence` callback performs HP/SP arithmetic through signed
 short locals, including narrowing before clamping. Its zero-HP branch also tests
 `base->exp >= 1000` before choosing the hit reaction or death state. Preserve
