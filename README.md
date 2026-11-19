@@ -44,10 +44,10 @@ All 23,104 compiler-generated literal objects have their retail addresses and si
 All 7,917 file-scope variables have their retail names, types, linkage and storage,
 and all 215 files emit them in retail order. MSL's
 iostream has all 153 retail types and emits all 63 file-scope variables,
-including RTTI and vtables, in retail order. Of its 153 types, 61 retain
+including RTTI and vtables, in retail order. Of its 153 types, 62 retain
 their relative order. All 120 named class, struct, union and enum definitions
 in that file also match. Against the period MSL archive, the compiler emits
-all 146 function debug records. Of those, 125 match in every attribute after
+all 146 function debug records. Of those, 127 match in every attribute after
 resolving references. Machine code and relocations match for 131 of 163 distinct
 functions. Every file-scope type reference maps to its retail counterpart when
 type emission order and the
@@ -66,7 +66,7 @@ Across all 215 files, the same declaration mappings preserve all 18,068 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 2,252 of 4,397 line tables. Of those, 523 also
+All row addresses agree in 2,253 of 4,397 line tables. Of those, 523 also
 reproduce every column and the spacing between source lines. Eleven tables match byte
 for byte, covering startup, the four linked CodeWarrior bridge functions,
 `ROOTTOWN::GetHeight`, `FIELD::~FIELD`, `FOBJECT::Draw`,

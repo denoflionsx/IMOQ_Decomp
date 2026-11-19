@@ -3113,19 +3113,21 @@ leave their destructors to the compiler, as retail's records show; MWCC emits bo
 the instantiation, which gives retail's function order. The `msl` profile turns on
 exceptions and the built-in `wchar_t`.
 
-Two constructs are labelled `FAKEMATCH`. Retail compiles the zero-capacity default
-to `beqzl` with `li` in the slot; MWCC 3.0.1 gives `bnez` with a duplicated `sltu`, so an
-asm block spells the `beqzl`/`addiu` pair. Retail also has a `nop` at the doubling loop's
-join, which an asm `nop` reproduces. Retail's `beql` there is the only branch-likely
-instruction in any MWCC-compiled code across the five images, and neither pinned 3.0
-build emits one for any zero-default spelling, flag or optimization pragma. The unit's
-DWARF path (`C:\CodeWarrior\2.4_FE_Based_4.2.5\PS2 Support\Msl`) shows the library
-was built separately. `newcap = capacity_ != 0 ? capacity_ : 1` gives the layout a
-delay-slot fill would turn into retail's form and is the likely original spelling.
+The period MSL header initializes the capacity with `cap() != 0 ? cap() : 1`.
+Retail implements that expression with a branch-likely and sets the empty
+vector's capacity to one in the delay slot. The pinned compilers duplicate the
+comparison for the following loop. A labelled `FAKEMATCH` keeps the branch and
+its delay slot together on the expression's source row. This is the only
+branch-likely instruction in the five images' MWCC-compiled code.
+
+The period growth loop doubles the capacity below half of `max_size()` and
+saturates it at `max_size()` otherwise. Keeping those as the two arms of an
+`if` makes MWCC emit the alignment `nop` at the loop join. The linked
+insertion function reproduces all 872 code bytes and all 30 line-row addresses.
 
 All 21 CodeWarrior PS2 builds on decomp.me (2.3.3-000906 through 3.0.1b210-060308)
-were tried on the unit. MWCC 3.0 and 3.0.1 leave only that branch and one `nop`; 3.0.3
-and the 2003-2006 betas differ throughout; none emits retail's `beqzl` there. 2.3.3 and
+were tried on the unit. MWCC 3.0 and 3.0.1 come closest. The 3.0.3 release
+and the 2003-2006 betas differ throughout. None emits retail's `beqzl` there. 2.3.3 and
 2.4 emit one branch-likely, but on the capacity loop's compare, and their code generator
 differs systematically: they copy registers with `paddub` and save `ra` with `sq`, where
 retail's destructors use `move` and `sd` exactly as 3.0 and 3.0.1 do. No flag or
@@ -3180,7 +3182,7 @@ The iostream member in CodeWarrior for PlayStation 2 Release 3.01's
 entries, all 63 variables and the four functions the game retained. The
 reconstructed source reproduces the 463 file entries by shape, all 153 type
 signatures, and all four retained functions' code, relocations and attributes.
-It also emits all 63 file-scope variables in retail order, and 61 of the 153
+It also emits all 63 file-scope variables in retail order, and 62 of the 153
 types retain their relative order. The locale implementation and its character
 and conversion facets are defined in `localeimp`, `ctype` and `codecvt`.
 As in the period header, `locale` declares `facet` and `id` and defines both
@@ -3189,10 +3191,14 @@ The compiler emits all 146 function debug records from the archive. All 142
 ordinary functions have their original defining header. The four destructor
 thunks inherit the header of the last emitted function, `algorithm` in the
 archive and `stdexcept` in this build. After resolving type and symbol
-references, 125 of the 146 records match in every attribute. All 163 distinct
+references, 127 of the 146 records match in every attribute. All 163 distinct
 function symbols are present, and 131 have identical machine code and relocations. Of the
-archive's line tables, 93 reproduce every row address and 58 also reproduce
+archive's line tables, 94 reproduce every row address and 58 also reproduce
 the column numbers and relative source lines.
+
+The public two-argument `compressed_pair` constructor takes its scalar
+capacity by value. Its parameter type accounts for the remaining local
+differences in both instantiations of the range-map vector insertion.
 
 The narrow and wide `ctype` and `codecvt` lookups use the vector subscript
 operators. The pointer specialization indexes its underlying word storage and

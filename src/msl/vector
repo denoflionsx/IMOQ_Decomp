@@ -14,10 +14,15 @@ namespace std {
 template <class T, class Allocator> class vector;
 
 template <class T, class Allocator> class __vector_pod {
-public:
-    /* 0x0 */ Metrowerks::compressed_pair<Allocator, unsigned int> capacity_;
-    /* 0x4 */ unsigned int size_;
-    /* 0x8 */ T* data_;
+protected:
+    typedef typename Allocator::pointer iterator;
+    typedef typename Allocator::size_type size_type;
+    typedef T value_type;
+    typedef typename Allocator::pointer pointer;
+
+    /* 0x0 */ Metrowerks::compressed_pair<Allocator, size_type> capacity_;
+    /* 0x4 */ size_type size_;
+    /* 0x8 */ pointer data_;
 
     __vector_pod()
         : capacity_(0)
@@ -110,7 +115,7 @@ public:
     }
 
     void resize(unsigned int sz, const T& c);
-    void insert(T* position, unsigned int n, const T& x);
+    void insert(iterator position, size_type n, const value_type& x);
     T* erase(T* first, T* last);
 }; /* size 0xc */
 
@@ -124,39 +129,38 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::resize(unsi
     }
 }
 
-template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* position, unsigned int n, const T& x)
+template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(iterator position, size_type n, const value_type& x)
 {
-    if (n == 0) {
+    if (n == 0)
         return;
-    }
-    const unsigned int m = max_size();
+    const size_type m = max_size();
     if (n > m || size_ > m - n) {
         throw length_error("vector::insert length error");
     }
-    if (size_ + n <= capacity()) {
-        T* e = end();
-        unsigned int t1 = static_cast<unsigned int>(e - position);
-        const T* xp = &x;
-        if (e - (t1 - n) <= xp && xp < e) {
+
+    if (size_ + n <= capacity())
+    {
+        iterator e = end();
+        size_type t1 = static_cast<size_type>(e - position);
+        const value_type* xp = &x;
+        if (e - (t1 - n) <= xp && xp < e)
             xp += n;
-        }
-        if (t1 > 0) {
+        if (t1 > 0)
             copy_backward(position, e, e + n);
-        }
         fill_n(position, n, *xp);
         size_ += n;
     }
-    else {
-        unsigned int pos = static_cast<unsigned int>(position - begin());
-        T* olddata = data();
-        unsigned int newsize = size_ + n;
-        unsigned int newcap = cap();
-        // FAKEMATCH
+    else
+    {
+        size_type pos = static_cast<size_type>(position - begin());
+        pointer olddata = data();
+        size_type newsize = size_ + n;
+        size_type newcap = cap();
+        // FAKEMATCH for the branch and delay slot that set the minimum capacity.
 #ifdef __MWERKS__
         asm {
             .set noreorder
-            beqzl newcap, nonzero
-            addiu newcap, zero, 1
+            beqzl newcap, nonzero; addiu newcap, zero, 1
         nonzero:
             .set reorder
         }
@@ -165,16 +169,15 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
             newcap = 1;
         }
 #endif
-        while (newsize > newcap) {
-            newcap = newcap < m / 2 ? 2 * newcap : m;
-            // FAKEMATCH
-#ifdef __MWERKS__
-            asm { nop }
-#endif
-        }
+        while (newsize > newcap)
+            if (newcap < m / 2)
+                newcap *= 2;
+            else
+                newcap = m;
         data() = alloc().allocate(newcap);
         fill_n(data() + pos, n, x);
-        if (olddata != 0) {
+        if (olddata != 0)
+        {
             copy(olddata, olddata + pos, data());
             copy(olddata + pos, olddata + size_, data() + pos + n);
             alloc().deallocate(olddata, cap());
