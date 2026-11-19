@@ -2,6 +2,7 @@
 #include "math.h"
 #include "source/calc.h"
 #include "source/enemy.h"
+#include "source/enemy_cleanup.h"
 #include "source/enesub.h"
 #include "system/libccs2.h"
 
@@ -98,9 +99,7 @@ static void ccDestEnemy2(ccEntryObj* obj)
 
     gw = (ccEnemy2*)obj;
     wc = gw->wc;
-    if (wc) {
-        delete wc;
-    }
+    ccDeleteEnemyResource(wc);
 }
 
 ccEnemy2::ccEnemy2(ccEntry* ent)

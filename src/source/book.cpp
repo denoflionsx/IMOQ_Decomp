@@ -1,5 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\book.cpp"
 #include "source/book.h"
+#include "source/desktop_flags.h"
 #include "source/enetable.h"
 #include "source/entctrl.h"
 #include "source/menu.h"
@@ -1011,8 +1012,8 @@ void BOOK::PadControl()
 // Unlocks the next desktop reward and announces it
 int BOOK::BookAddItem(BOOKITEM* item)
 {
-    int flag;
     int num;
+    int flag;
     char tmp[128];
     char str[128];
 
@@ -1025,32 +1026,28 @@ int BOOK::BookAddItem(BOOKITEM* item)
         strcpy(str, (char*)tmp);
         OpenMsg(str, bookItemAddMsg, 0);
         WaitMsg(this);
-        num = bookItemList[saveData->hyItem].item - 1;
-        flag = 1 << (num % 32);
-        saveData->dtWallpaperList[num / 32] |= flag;
+        SetWallFlag(saveData, bookItemList[saveData->hyItem].item - 1);
         break;
     case 1:
         sprintf(tmp, "%s%.2d", bookBgmAdd, bookItemList[saveData->hyItem].item);
         strcpy(str, (char*)tmp);
         OpenMsg(str, bookItemAddMsg, 0);
         WaitMsg(this);
-        num = bookItemList[saveData->hyItem].item - 1;
-        flag = 1 << (num % 32);
-        saveData->dtBgmList[num / 32] |= flag;
+        SetBgmFlag(saveData, bookItemList[saveData->hyItem].item - 1);
         break;
     case 4:
         sprintf(tmp, "%s%.2d", bookMovieAdd, bookItemList[saveData->hyItem].item);
         strcpy(str, (char*)tmp);
         OpenMsg(str, bookItemAddMsg, bookMovieNotice);
         WaitMsg(this);
-        num = bookItemList[saveData->hyItem].item - 1;
-        flag = 1 << (num % 32);
-        saveData->dtStrList[num / 32] |= flag;
+        SetStrFlag(saveData, bookItemList[saveData->hyItem].item - 1);
         break;
     }
 
-    saveData->hyItem++;
-    return 1;
+    num = saveData->hyItem;
+    saveData->hyItem = num + 1;
+    flag = 1;
+    return flag;
 }
 
 void BOOK::GetBook01Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)

@@ -1,6 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyI.cpp"
 #include "source/calc.h"
 #include "source/enemy.h"
+#include "source/enemy_cleanup.h"
 #include "system/libccs2.h"
 
 class ccEnemyI : public ccEnemy {
@@ -58,14 +59,10 @@ static void ccDestEnemyI(ccEntryObj* obj)
 
     gw = (ccEnemyI*)obj;
     wc = gw->wc;
-    if (wc) {
-        delete wc;
-    }
+    ccDeleteEnemyResource(wc);
 
     dc = gw->dc;
-    if (dc) {
-        delete dc;
-    }
+    ccDeleteEnemyResource(dc);
 }
 
 ccEnemyI::ccEnemyI(ccEntry* ent)

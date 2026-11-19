@@ -1563,21 +1563,35 @@ names and boundaries of both helpers are unknown. Defining the scene-effects
 controller constructor outside its class makes MWCC emit its packet-controller
 destructor before `GetSceneStream`. Both `Func_str8000` and `Func_str8800`
 then inherit the same 0x40 restore expression. The scene threads still inline
-the constructor. Four stack-restore differences
-remain alongside the 27 functions with different rendered records. All 7,917
-file-scope variables have their retail names, linkage, types and storage
-locations, including stripped locations. Their order agrees in 214 of 215 files.
-Only `fellow.cpp` differs.
+the constructor. Four stack-restore differences remain alongside the 26
+functions with different rendered records. All 7,917 file-scope variables have
+their retail names, linkage, types and storage locations, including stripped
+locations. All 215 files emit them in retail order.
 Attribute `0x230` lists each function's references to those variables in order.
 Register scheduling can preserve the instructions for two independent stores
 while reversing their source order changes this list. The draw-packet allocator
-and its callers preserve both by updating `checkTag` before `checkRoot`.
+and its callers preserve both by updating `checkTag` before `checkRoot`. In
+`ccFellow::Initialize`, the existing `ZeroVector` clears `diskOffset` with the
+retail quadword store. Its inline assembly also makes MWCC read `game` again
+later in the function. This restores the final file-variable and function
+reference ordering differences. All 4,396 reference lists agree with retail.
 
 The menu and desktop menu both used `SetDeleteFunc` and `SetInstantFunc` to
 store a thread callback and its parameter together. At 52 other call sites,
 retail gives both stores one line entry. Sharing the same setters removes
 all 52 extra line entries and reproduces the complete row-address sequence in
 28 more functions. The setters' original header name is unknown.
+
+`BOOK::BookAddItem` uses the same wallpaper, BGM and movie flag setters as
+the event manager. Keeping the reward index in `num` during the increment
+and returning success through `flag` reproduces both locals and all 27 line
+addresses. Those uses of the two locals are inferred.
+
+Twenty-two enemy teardown functions keep the null check before deleting a
+resource. A shared scalar-delete helper removes 44 extra line rows and
+reproduces every row address in all 22 functions. The source lines are
+consistent with either a helper call or a guard and delete on the same line.
+The helper name and its header are inferred.
 
 `MailList_control::ResWindow` takes its tile dimensions from the supplied
 `RECT` or the reply window's saved rectangle. MWCC splits the selected width

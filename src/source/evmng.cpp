@@ -1,6 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\evmng.cpp"
 #include "cchalt.h"
 #include "source/common.h"
+#include "source/desktop_flags.h"
 #include "source/dog.h"
 #include "source/enesub.h"
 #include "source/gmgate.h"
@@ -598,21 +599,6 @@ static inline void UpdatePartyTime(ccSaveData* data, int id)
 static inline void SetWordFlag(ccSaveData* data, int id)
 {
     data->wordList[id / 32] |= 1 << (id % 32);
-}
-
-static inline void SetWallFlag(ccSaveData* data, int id)
-{
-    data->dtWallpaperList[id / 32] |= 1 << (id % 32);
-}
-
-static inline void SetBgmFlag(ccSaveData* data, int id)
-{
-    data->dtBgmList[id / 32] |= 1 << (id % 32);
-}
-
-static inline void SetStrFlag(ccSaveData* data, int id)
-{
-    data->dtStrList[id / 32] |= 1 << (id % 32);
 }
 
 static inline void SetExternFlag(ccDtMenu* menu, int flag)

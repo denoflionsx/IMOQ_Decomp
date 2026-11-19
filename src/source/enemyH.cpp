@@ -1,6 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyH.cpp"
 #include "source/calc.h"
 #include "source/enemy.h"
+#include "source/enemy_cleanup.h"
 #include "source/enesub.h"
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
@@ -99,20 +100,14 @@ static void ccDestEnemyH(ccEntryObj* obj)
 
     gw = (ccEnemyH*)obj;
     wc = gw->wc;
-    if (wc) {
-        delete wc;
-    }
+    ccDeleteEnemyResource(wc);
 
     dc = gw->dc;
-    if (dc) {
-        delete dc;
-    }
+    ccDeleteEnemyResource(dc);
 
     for (i = 0; i < 2; i++) {
         br = gw->br[i];
-        if (br) {
-            delete br;
-        }
+        ccDeleteEnemyResource(br);
     }
 }
 

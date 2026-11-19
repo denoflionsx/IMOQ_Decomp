@@ -2,6 +2,7 @@
 #include "math.h"
 #include "source/calc.h"
 #include "source/enemy.h"
+#include "source/enemy_cleanup.h"
 #include "source/enesub.h"
 #include "source/event.h"
 #include "source/gamectrl.h"
@@ -145,14 +146,10 @@ static void ccDestEnemyG(ccEntryObj* obj)
     ccEnemyDustCtrl* dc;
 
     wc = gw->wc;
-    if (wc) {
-        delete wc;
-    }
+    ccDeleteEnemyResource(wc);
 
     dc = gw->dc;
-    if (dc) {
-        delete dc;
-    }
+    ccDeleteEnemyResource(dc);
 }
 
 ccEnemyG::ccEnemyG(ccEntry* ent)

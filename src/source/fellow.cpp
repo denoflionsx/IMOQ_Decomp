@@ -107,7 +107,7 @@ void ccFellow::Initialize(char** mtbl)
 
     skillID = 0;
     skillStatus = 0;
-    *(u_long128*)diskOffset = 0;
+    ZeroVector(diskOffset);
     CopyVec(pos, StartPos[SpcListNum].pos);
     CopyVec(dirc, StartPos[SpcListNum].dirc);
     if (worldman->GetTransMode()) {

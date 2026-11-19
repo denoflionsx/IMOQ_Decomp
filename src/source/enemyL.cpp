@@ -3,6 +3,7 @@
 #include "string.h"
 #include "source/calc.h"
 #include "source/enemy.h"
+#include "source/enemy_cleanup.h"
 #include "source/enesub.h"
 #include "source/enetable.h"
 #include "source/player.h"
@@ -314,19 +315,13 @@ static void ccDestEnemyL(ccEntryObj* obj)
 
     gw = (ccEnemyL*)obj;
     wc = gw->wc;
-    if (wc) {
-        delete wc;
-    }
+    ccDeleteEnemyResource(wc);
 
     dc = gw->dc;
-    if (dc) {
-        delete dc;
-    }
+    ccDeleteEnemyResource(dc);
 
     br = gw->br;
-    if (br) {
-        delete br;
-    }
+    ccDeleteEnemyResource(br);
 
     if (gw->stBuf0) {
         delete gw->stBuf0;
@@ -334,9 +329,7 @@ static void ccDestEnemyL(ccEntryObj* obj)
 
     gw->delLight();
     for (i = 0; i < 2; i++) {
-        if (gw->lgt[i]) {
-            delete gw->lgt[i];
-        }
+        ccDeleteEnemyResource(gw->lgt[i]);
     }
 }
 
