@@ -3,7 +3,12 @@
 #ifndef MSL_LIB_ISTREAM
 #define MSL_LIB_ISTREAM
 
-#include "msl/streambuf"
+#include "msl/localeimp"
+#include "msl/iosfwd"
+#include "msl/algorithm"
+#include "msl/string"
+#include "msl/ios"
+#include "msl/ostream"
 
 namespace std {
 template <class charT, class traits> class basic_istream : virtual public basic_ios<charT, traits> {

@@ -3,11 +3,62 @@
 #ifndef MSL_LIB_MEMORY
 #define MSL_LIB_MEMORY
 
+#include "string.h"
+#include "msl/new"
+#include "msl/utility"
+#include "msl/iterator"
+#include "msl/RefCountedPtrArray.h"
+#include "msl/msl_utility"
+
 namespace std {
+template <class T> class allocator {
+public:
+    typedef unsigned int size_type;
+    typedef int difference_type;
+    typedef T* pointer;
+    typedef const T* const_pointer;
+    typedef T& reference;
+    typedef const T& const_reference;
+    typedef T value_type;
+
+    template <class U> struct rebind {
+        typedef allocator<U> other;
+    };
+    T* allocate(unsigned int count, const void* hint = 0);
+    void deallocate(T* pointer, unsigned int count);
+    unsigned int max_size() const;
+    void construct(T* pointer, const T& x)
+    {
+        new (pointer) T(x);
+    }
+
+    void destroy(T* pointer)
+    {
+        pointer->~T();
+    }
+};
+template <class T> inline T* allocator<T>::allocate(unsigned int count, const void*)
+{
+    return static_cast<T*>(::operator new(count * sizeof(T)));
+}
+template <class T> inline void allocator<T>::deallocate(T* pointer, unsigned int)
+{
+    ::operator delete(static_cast<void*>(pointer));
+}
+template <class T> inline unsigned int allocator<T>::max_size() const
+{
+    return ~0U / sizeof(T);
+}
+
 template <class T> inline void __destroy(T* pointer)
 {
     pointer->~T();
 }
+
+template <class Allocator, class T> class _EmptyMemberOpt : public Allocator {
+public:
+    /* 0x0 */ T m_;
+}; /* size 0x4 */
 }
 
 #endif

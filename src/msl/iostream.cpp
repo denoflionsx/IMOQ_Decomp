@@ -1,12 +1,11 @@
 #line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Src\\iostream.cpp"
-#include "msl/iostream"
+#include "msl/ios"
+#include "stdio.h"
+#include "msl/istream"
+#include "msl/ostream"
 #include "msl/fstream"
 #include "msl/memory"
-
-inline void* operator new(unsigned int, void* p)
-{
-    return p;
-}
+#include "msl/new"
 
 namespace std {
 
@@ -28,9 +27,9 @@ wostream wcerr;
 
 __nInit::__nInit()
 {
-    static filebuf fin(_impure_ptr->_stdin);
-    static filebuf fout(_impure_ptr->_stdout);
-    static filebuf ferr(_impure_ptr->_stderr);
+    static filebuf fin(stdin);
+    static filebuf fout(stdout);
+    static filebuf ferr(stderr);
     if (ninit_cnt_s++ == 0) {
         new (&cin) istream(&fin);
         new (&cout) ostream(&fout);
@@ -61,9 +60,9 @@ __nInit::~__nInit()
 
 __wInit::__wInit()
 {
-    static wfilebuf wfin(_impure_ptr->_stdin);
-    static wfilebuf wfout(_impure_ptr->_stdout);
-    static wfilebuf wferr(_impure_ptr->_stderr);
+    static wfilebuf wfin(stdin);
+    static wfilebuf wfout(stdout);
+    static wfilebuf wferr(stderr);
     if (winit_cnt_s++ == 0) {
         new (&wcin) wistream(&wfin);
         new (&wcout) wostream(&wfout);
@@ -97,23 +96,5 @@ ios_base::Init::Init()
     static __nInit n;
     static __wInit w;
 }
-
-void ios_base::__call_callbacks(event ev)
-{
-    unsigned int i;
-
-    for (i = cb_siz_; i > 0; i--) {
-        cb_vec_[i - 1].first(ev, *this, cb_vec_[i - 1].second);
-    }
-}
-
-
-
-// The empty id() leaves __sinit only this member's guard
-template <class charT> locale::id ctype<charT>::id;
-
-
-
-
 
 }

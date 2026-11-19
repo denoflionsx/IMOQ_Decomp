@@ -2,8 +2,9 @@
 #ifndef MSL_LIB_LOCALEIMP
 #define MSL_LIB_LOCALEIMP
 
-#include "msl/stdexcept"
+#include "msl/vector"
 #include "msl/string"
+#include "msl/RefCountedPtrArray.h"
 
 namespace std {
 template <bool b> class __locale_imp;
@@ -82,7 +83,7 @@ public:
 
     locale::facet* const& operator[](unsigned int index) const
     {
-        return const_cast<__locale_imp*>(this)->facets_[index];
+        return facets_[index];
     }
 
     template <class Facet> void replace(const Facet& f)
@@ -143,9 +144,9 @@ template <class Facet> const Facet& __use_facet(const locale& loc, __chooser<tru
 {
     unsigned int id = Facet::id.get();
     locale::facet* fp;
-    if (id >= loc.imp_.ptr_->size() || (fp = (*loc.imp_.ptr_)[id]) == 0) {
-        const_cast<locale&>(loc).imp_.ptr_->replace(*(new Facet()));
-        fp = (*loc.imp_.ptr_)[id];
+    if (id >= loc.imp_->size() || (fp = (*loc.imp_)[id]) == 0) {
+        const_cast<locale&>(loc).imp_->replace(*(new Facet()));
+        fp = (*loc.imp_)[id];
     }
     return static_cast<const Facet&>(*fp);
 }
@@ -155,18 +156,117 @@ template <class Facet> inline const Facet& use_facet(const locale& loc)
     return __use_facet<Facet>(loc, __chooser<__facet_traits<Facet>::is_standard>());
 }
 
+}
+
+namespace Metrowerks {
+
 template <class charT, class T> class range_map {
 public:
-    class entry {
-    public:
+    T operator[](const charT& x) const;
+    void insert(const charT& x1, const charT& x2, const T& y1, const T& y2);
+
+    void insert(const charT& x1, const charT& x2, const T& y1)
+    {
+        insert(x1, x2, y1, y1);
+    }
+
+    void insert(const charT& x1, const T& y1)
+    {
+        insert(x1, x1, y1, y1);
+    }
+
+private:
+    struct entry {
         /* 0x0 */ charT x1_;
         /* 0x2 */ charT x2_;
         /* 0x4 */ T m_;
         T b_;
     };
 
-    /* 0x0 */ vector<entry> table_;
+    friend bool operator<(const entry& item, const charT& x)
+    {
+        return item.x2_ < x;
+    }
+
+    friend bool operator<(const charT& x, const entry& item)
+    {
+        return x < item.x1_;
+    }
+
+    friend bool operator<(const entry& a, const entry& b)
+    {
+        return a.x2_ < b.x1_;
+    }
+
+    friend bool operator==(const entry& item, const charT& x)
+    {
+        return !(x < item.x1_) && !(item.x2_ < x);
+    }
+
+    friend bool operator!=(const entry& item, const charT& x)
+    {
+        return !(item == x);
+    }
+
+    friend bool operator==(const charT& x, const entry& item)
+    {
+        return item == x;
+    }
+
+    friend bool operator!=(const charT& x, const entry& item)
+    {
+        return !(item == x);
+    }
+
+    /* 0x0 */ std::vector<entry> table_;
 }; /* size 0xc */
+
+template <class charT, class T> T range_map<charT, T>::operator[](const charT& x) const
+{
+    typename std::vector<entry>::const_iterator i = std::lower_bound(table_.begin(), table_.end(), x);
+    if (i == table_.end() || *i != x) {
+        return T();
+    }
+
+    return static_cast<T>(i->m_ * x + i->b_);
+}
+
+template <class charT, class T>
+void range_map<charT, T>::insert(const charT& x1, const charT& x2, const T& y1, const T& y2)
+{
+    entry e;
+    e.x1_ = x1;
+    e.x2_ = x2;
+    e.m_ = x1 != x2 ? static_cast<T>((y2 - y1) / (x2 - x1)) : T();
+    e.b_ = static_cast<T>(y1 - e.m_ * x1);
+
+    typename std::vector<entry>::iterator i = std::lower_bound(table_.begin(), table_.end(), e);
+    if (i == table_.end() || e < *i) {
+        table_.insert(i, e);
+    }
+    else {
+        typedef typename std::vector<entry>::size_type size_type;
+        size_type pos = static_cast<size_type>(i - table_.begin());
+        entry oldi = *i;
+        if (oldi.x1_ < e.x1_) {
+            i->x2_ = static_cast<charT>(e.x1_ - 1);
+            ++i;
+            ++pos;
+            table_.insert(i, e);
+        }
+        else {
+            *i = e;
+        }
+
+        if (e.x2_ < oldi.x2_) {
+            ++pos;
+            i = table_.begin() + pos;
+            oldi.x1_ = static_cast<charT>(e.x2_ + 1);
+            table_.insert(i, oldi);
+        }
+    }
+}
+
 }
 
 #endif

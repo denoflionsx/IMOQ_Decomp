@@ -1,0 +1,15 @@
+#line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\utility"
+#ifndef MSL_LIB_UTILITY
+#define MSL_LIB_UTILITY
+
+namespace std {
+template <class T1, class T2> struct pair {
+    typedef T1 first_type;
+    typedef T2 second_type;
+
+    /* 0x0 */ T1 first;
+    /* 0x4 */ T2 second;
+}; /* size 0x8 */
+}
+
+#endif

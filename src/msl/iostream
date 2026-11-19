@@ -7,21 +7,15 @@
 #include "msl/ostream"
 
 namespace std {
-class __nInit {
-public:
-    __nInit();
-    ~__nInit();
+extern istream cin;
+extern ostream cout;
+extern ostream clog;
+extern ostream cerr;
 
-    static int ninit_cnt_s;
-};
-
-class __wInit {
-public:
-    __wInit();
-    ~__wInit();
-
-    static int winit_cnt_s;
-};
+extern wistream wcin;
+extern wostream wcout;
+extern wostream wclog;
+extern wostream wcerr;
 }
 
 #endif

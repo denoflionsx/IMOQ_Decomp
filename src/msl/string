@@ -3,11 +3,67 @@
 #ifndef MSL_LIB_STRING
 #define MSL_LIB_STRING
 
-#include "msl/vector"
+#include "string.h"
+#include "msl/iosfwd"
+#include "msl/memory"
+#include "msl/stdexcept"
+#include "msl/iterator"
+#include "msl/algorithm"
 
 namespace std {
+template <class stateT> class fpos {
+public:
+    fpos(streamoff offset);
+    operator streamoff() const;
+
+private:
+    /* 0x0 */ streamoff offset_;
+    /* 0x8 */ stateT st_;
+}; /* size 0x10 */
+template <class stateT> inline fpos<stateT>::fpos(streamoff offset)
+    : offset_(offset)
+    , st_(stateT())
+{
+}
+
+template <class stateT> inline fpos<stateT>::operator streamoff() const
+{
+    return offset_;
+}
+
 template <class charT> struct char_traits {
+    typedef charT char_type;
     typedef int int_type;
+
+    static void assign(char_type& destination, const char_type& value)
+    {
+        destination = value;
+    }
+
+    static char_type* copy(char_type* destination, const char_type* source, unsigned int count)
+    {
+        char_type* result = destination;
+        for (unsigned int i = 0; i < count; ++i) {
+            assign(*destination++, *source++);
+        }
+        return result;
+    }
+
+    static int_type not_eof(const int_type& c)
+    {
+        return eq_int_type(c, eof()) ? ~eof() : c;
+    }
+
+    static char_type to_char_type(const int_type& c)
+    {
+        return static_cast<char_type>(c);
+    }
+
+    static int_type to_int_type(const char_type& c)
+    {
+        return static_cast<int_type>(c);
+    }
+
     static bool eq_int_type(const int_type& left, const int_type& right)
     {
         return left == right;
@@ -18,8 +74,106 @@ template <class charT> struct char_traits {
         return -1;
     }
 };
+
+template <> struct char_traits<char> {
+    typedef char char_type;
+    typedef int int_type;
+    typedef streamoff off_type;
+    typedef streampos pos_type;
+    typedef int state_type;
+
+    static void assign(char_type& destination, const char_type& value)
+    {
+        destination = value;
+    }
+
+    static char_type* copy(char_type* destination, const char_type* source, unsigned int count)
+    {
+        return static_cast<char_type*>(memcpy(destination, source, count));
+    }
+
+    static bool eq(const char_type& left, const char_type& right)
+    {
+        return left == right;
+    }
+
+    static bool lt(const char_type& left, const char_type& right)
+    {
+        return left < right;
+    }
+
+    static int_type to_int_type(const char_type& c)
+    {
+        return static_cast<unsigned char>(c);
+    }
+
+    static char_type to_char_type(const int_type& c)
+    {
+        return static_cast<char_type>(c);
+    }
+
+    static int_type not_eof(const int_type& c)
+    {
+        return eq_int_type(c, eof()) ? 0 : c;
+    }
+
+    static bool eq_int_type(const int_type& left, const int_type& right)
+    {
+        return left == right;
+    }
+
+    static int_type eof()
+    {
+        return -1;
+    }
+};
+
 template <> struct char_traits<wchar_t> {
-    typedef unsigned int int_type;
+    typedef wchar_t char_type;
+    typedef int int_type;
+    typedef streamoff off_type;
+    typedef wstreampos pos_type;
+    typedef int state_type;
+
+    static void assign(char_type& destination, const char_type& value)
+    {
+        destination = value;
+    }
+
+    static char_type* copy(char_type* destination, const char_type* source, unsigned int count)
+    {
+        char_type* dest = destination;
+        for (unsigned int i = 0; i < count; ++i) {
+            assign(*dest++, *source++);
+        }
+        return destination;
+    }
+
+    static bool eq(const char_type& left, const char_type& right)
+    {
+        return left == right;
+    }
+
+    static bool lt(const char_type& left, const char_type& right)
+    {
+        return left < right;
+    }
+
+    static int_type to_int_type(const char_type& c)
+    {
+        return static_cast<int_type>(c);
+    }
+
+    static char_type to_char_type(const int_type& c)
+    {
+        return static_cast<char_type>(c);
+    }
+
+    static int_type not_eof(const int_type& c)
+    {
+        return eq_int_type(c, eof()) ? 0 : c;
+    }
+
     static bool eq_int_type(const int_type& left, const int_type& right)
     {
         return left == right;
@@ -30,16 +184,6 @@ template <> struct char_traits<wchar_t> {
         return static_cast<int_type>(-1);
     }
 };
-
-template <class T1, class T2> struct pair {
-    /* 0x0 */ T1 first;
-    /* 0x4 */ T2 second;
-}; /* size 0x8 */
-
-template <class Allocator, class T> class _EmptyMemberOpt : public Allocator {
-public:
-    /* 0x0 */ T m_;
-}; /* size 0x4 */
 
 template <class charT, class traits = char_traits<charT>, class Allocator = allocator<charT> > class basic_string {
 public:

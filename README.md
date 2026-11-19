@@ -46,8 +46,11 @@ and all 215 files emit them in retail order. MSL's
 iostream has all 153 retail types and emits all 63 file-scope variables,
 including RTTI and vtables, in retail order. Of its 153 types, 60 retain
 their relative order. All 120 named class, struct, union and enum definitions
-in that file also match. Every file-scope type
-reference maps to its retail counterpart when type emission order and the
+in that file also match. Against the period MSL archive, the compiler emits
+all 146 function debug records. Of those, 125 match in every attribute after
+resolving references. Machine code and relocations match for 127 of 163 distinct
+functions. Every file-scope type reference maps to its retail counterpart when
+type emission order and the
 compiler's numbering of anonymous types are ignored.
 
 All 26,494 named class, struct, union and enum definitions in the 213 game and

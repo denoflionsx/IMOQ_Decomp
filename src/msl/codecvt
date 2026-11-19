@@ -3,6 +3,7 @@
 #define MSL_LIB_CODECVT
 
 #include "msl/localeimp"
+#include "msl/algorithm"
 
 namespace std {
 class codecvt_base {
@@ -19,29 +20,24 @@ public:
     {
     }
 
-    // FAKEMATCH: bodies unknown
-    virtual ~codecvt()
+    result out(int& state, const char* from, const char* from_end, const char*& from_next, char* to, char* to_limit, char*& to_next) const
     {
+        return do_out(state, from, from_end, from_next, to, to_limit, to_next);
     }
 
-    virtual result do_out(int&, const char*, const char*, const char*&, char*, char*, char*&) const
+    result in(int& state, const char* from, const char* from_end, const char*& from_next, char* to, char* to_limit, char*& to_next) const
     {
-        return noconv;
+        return do_in(state, from, from_end, from_next, to, to_limit, to_next);
     }
 
-    virtual result do_in(int&, const char*, const char*, const char*&, char*, char*, char*&) const
+    result unshift(int& state, char* to, char* to_limit, char*& to_next) const
     {
-        return noconv;
+        return do_unshift(state, to, to_limit, to_next);
     }
 
-    virtual result do_unshift(int&, char*, char*, char*&) const
+    int encoding() const throw()
     {
-        return noconv;
-    }
-
-    virtual int do_encoding() const
-    {
-        return 1;
+        return do_encoding();
     }
 
     bool always_noconv() const throw()
@@ -49,54 +45,93 @@ public:
         return do_always_noconv();
     }
 
+    int length(int& state, const char* from, const char* from_end, unsigned int max) const
+    {
+        return do_length(state, from, from_end, max);
+    }
+
+    int max_length() const throw()
+    {
+        return do_max_length();
+    }
+
+    static locale::id id;
+
+protected:
+    virtual ~codecvt()
+    {
+    }
+
+    virtual result do_out(int&, const char* from, const char*, const char*& from_next, char* to, char*, char*& to_next) const
+    {
+        from_next = from;
+        to_next = to;
+        return noconv;
+    }
+
+    virtual result do_in(int&, const char* from, const char*, const char*& from_next, char* to, char*, char*& to_next) const
+    {
+        from_next = from;
+        to_next = to;
+        return noconv;
+    }
+
+    virtual result do_unshift(int&, char* to, char*, char*& to_next) const
+    {
+        to_next = to;
+        return noconv;
+    }
+
+    virtual int do_encoding() const throw()
+    {
+        return 1;
+    }
+
     virtual bool do_always_noconv() const throw()
     {
         return true;
     }
 
-    virtual int do_length(int&, const char*, const char*, unsigned int) const
+    virtual int do_length(int&, const char* from, const char* from_end, unsigned int max) const
     {
-        return 0;
+        return std::min(static_cast<int>(from_end - from), static_cast<int>(max));
     }
 
-    virtual int do_max_length() const
+    virtual int do_max_length() const throw()
     {
         return 1;
     }
-
-    static locale::id id;
 }; /* size 0x8 */
 
-template <class internT, class externT, class stateT> class codecvt : public locale::facet, public codecvt_base {
+template <> struct __facet_traits<codecvt<char, char, int> > {
+    static const bool is_standard = true;
+};
+
+template <class internT> class codecvt<internT, char, int> : public locale::facet, public codecvt_base {
 public:
     explicit codecvt(unsigned int refs = 0)
         : locale::facet(refs)
     {
     }
 
-    // FAKEMATCH: bodies unknown
-    virtual ~codecvt()
+    result out(int& state, const internT* from, const internT* from_end, const internT*& from_next, char* to, char* to_limit, char*& to_next) const
     {
+        return do_out(state, from, from_end, from_next, to, to_limit, to_next);
     }
 
-    virtual result do_out(stateT&, const internT*, const internT*, const internT*&, externT*, externT*, externT*&) const
+    result in(int& state, const char* from, const char* from_end, const char*& from_next, internT* to, internT* to_limit, internT*& to_next) const
     {
-        return noconv;
+        return do_in(state, from, from_end, from_next, to, to_limit, to_next);
     }
 
-    virtual result do_in(stateT&, const externT*, const externT*, const externT*&, internT*, internT*, internT*&) const
+    result unshift(int& state, char* to, char* to_limit, char*& to_next) const
     {
-        return noconv;
+        return do_unshift(state, to, to_limit, to_next);
     }
 
-    virtual result do_unshift(stateT&, externT*, externT*, externT*&) const
+    int encoding() const throw()
     {
-        return noconv;
-    }
-
-    virtual int do_encoding() const
-    {
-        return 1;
+        return do_encoding();
     }
 
     bool always_noconv() const throw()
@@ -104,27 +139,78 @@ public:
         return do_always_noconv();
     }
 
-    virtual bool do_always_noconv() const throw()
+    int length(int& state, const char* from, const char* from_end, unsigned int max) const
     {
-        return true;
+        return do_length(state, from, from_end, max);
     }
 
-    virtual int do_length(stateT&, const externT*, const externT*, unsigned int) const
+    int max_length() const throw()
     {
-        return 0;
-    }
-
-    virtual int do_max_length() const
-    {
-        return 1;
+        return do_max_length();
     }
 
     static locale::id id;
+
+protected:
+    virtual ~codecvt()
+    {
+    }
+
+    virtual result do_out(int&, const internT* from, const internT* from_end, const internT*& from_next, char* to, char* to_limit, char*& to_next) const
+    {
+        for (from_next = from, to_next = to; from_next < from_end && to_next < to_limit - (sizeof(internT) - 1); ++from_next, to_next += sizeof(internT)) {
+            const char* p = reinterpret_cast<const char*>(from_next);
+            for (int i = 0; i < sizeof(internT); ++i, ++p) {
+                to_next[i] = *p;
+            }
+        }
+        if (from_next < from_end) {
+            return partial;
+        }
+        return ok;
+    }
+
+    virtual result do_in(int&, const char* from, const char* from_end, const char*& from_next, internT* to, internT* to_limit, internT*& to_next) const
+    {
+        for (from_next = from, to_next = to; from_next < from_end - (sizeof(internT) - 1) && to_next < to_limit; from_next += sizeof(internT), ++to_next) {
+            char* p = reinterpret_cast<char*>(to_next);
+            for (int i = 0; i < sizeof(internT); ++i, ++p) {
+                *p = from_next[i];
+            }
+        }
+        if (from_next < from_end) {
+            return partial;
+        }
+        return ok;
+    }
+
+    virtual result do_unshift(int&, char* to, char*, char*& to_next) const
+    {
+        to_next = to;
+        return noconv;
+    }
+
+    virtual int do_encoding() const throw()
+    {
+        return sizeof(internT);
+    }
+
+    virtual bool do_always_noconv() const throw()
+    {
+        return false;
+    }
+
+    virtual int do_length(int&, const char* from, const char* from_end, unsigned int max) const
+    {
+        return static_cast<int>(sizeof(internT)) * std::min(static_cast<int>((from_end - from) / sizeof(internT)), static_cast<int>(max));
+    }
+
+    virtual int do_max_length() const throw()
+    {
+        return sizeof(internT);
+    }
 }; /* size 0x8 */
 
-template <> struct __facet_traits<codecvt<char, char, int> > {
-    static const bool is_standard = true;
-};
 template <class internT> struct __facet_traits<codecvt<internT, char, int> > {
     static const bool is_standard = true;
 };

@@ -1,0 +1,83 @@
+#line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\algorithm"
+#ifndef MSL_LIB_ALGORITHM
+#define MSL_LIB_ALGORITHM
+
+#include "stdlib.h"
+#include "string.h"
+#include "msl/iterator"
+#include "msl/utility"
+#include "msl/memory"
+#include "msl/msl_utility"
+
+namespace std {
+template <class T> inline const T& min(const T& a, const T& b)
+{
+    return b < a ? b : a;
+}
+
+// Partial MSL copy dispatch
+template <class InputIterator, class OutputIterator> struct __msl_copy {
+    static OutputIterator copy(InputIterator first, InputIterator last, OutputIterator result)
+    {
+        for (; first < last; ++first, ++result) {
+            *result = *first;
+        }
+
+        return result;
+    }
+};
+
+template <class InputIterator, class OutputIterator> inline OutputIterator copy(InputIterator first, InputIterator last, OutputIterator result)
+{
+    return __msl_copy<InputIterator, OutputIterator>::copy(first, last, result);
+}
+
+template <class BidirectionalIterator1, class BidirectionalIterator2>
+inline BidirectionalIterator2 copy_backward(BidirectionalIterator1 first, BidirectionalIterator1 last, BidirectionalIterator2 result)
+{
+    while (last > first) {
+        *--result = *--last;
+    }
+
+    return result;
+}
+
+template <class OutputIterator, class Size, class T> inline OutputIterator fill_n(OutputIterator first, Size n, const T& value)
+{
+    for (; n > 0; --n, ++first) {
+        *first = value;
+    }
+
+    return first;
+}
+
+template <class T> inline void swap(T& a, T& b)
+{
+    T tmp(a);
+    a = b;
+    b = tmp;
+}
+
+template <class ForwardIterator, class T>
+ForwardIterator lower_bound(ForwardIterator first, ForwardIterator last, const T& value)
+{
+    typedef typename iterator_traits<ForwardIterator>::difference_type D;
+    D len = std::distance(first, last);
+    while (len > 0) {
+        ForwardIterator i = first;
+        D len2 = len / 2;
+        std::advance(i, len2);
+        if (*i < value) {
+            first = ++i;
+            len -= len2 + 1;
+        }
+        else {
+            len = len2;
+        }
+    }
+
+    return first;
+}
+}
+
+#endif

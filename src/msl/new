@@ -1,0 +1,48 @@
+#line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\new"
+#ifndef MSL_LIB_NEW
+#define MSL_LIB_NEW
+
+#include "msl/exception"
+
+namespace std {
+class bad_alloc : public exception {
+public:
+    bad_alloc() throw()
+    {
+    }
+
+    bad_alloc(const bad_alloc&) throw()
+    {
+    }
+
+    bad_alloc& operator=(const bad_alloc&) throw()
+    {
+        return *this;
+    }
+
+    virtual ~bad_alloc() throw()
+    {
+    }
+
+    virtual const char* what() const throw()
+    {
+        return "bad_alloc";
+    }
+};
+
+struct nothrow_t { };
+extern nothrow_t nothrow;
+typedef void (*new_handler)();
+new_handler set_new_handler(new_handler handler) throw();
+}
+
+inline void* operator new(unsigned int, void* p) throw()
+{
+    return p;
+}
+
+inline void operator delete(void*, void*) throw()
+{
+}
+
+#endif

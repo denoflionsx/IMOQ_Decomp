@@ -20,12 +20,12 @@ private:
 inline _MSLstring::_MSLstring(const char* value)
     : data_(new char[strlen(value) + 1])
 {
-    strcpy(data_.ptr_, value);
+    strcpy(const_cast<char*>(static_cast<const char*>(data_)), value);
 }
 
 inline const char* _MSLstring::c_str() const
 {
-    return data_.ptr_;
+    return data_;
 }
 
 }

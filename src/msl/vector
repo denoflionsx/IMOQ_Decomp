@@ -3,130 +3,14 @@
 #ifndef MSL_LIB_VECTOR
 #define MSL_LIB_VECTOR
 
-#include "stdlib.h"
-#include "stdio.h"
-
-namespace Metrowerks {
-template <bool> class compile_assert;
-template <> class compile_assert<true> { };
-
-// The empty T1 is a base, so it takes no space
-template <class T1, class T2> class compressed_pair_imp : private T1 {
-public:
-    /* 0x0 */ T2 second_;
-
-    compressed_pair_imp(T2 y)
-        : second_(y)
-    {
-    }
-
-    T1& first()
-    {
-        return *this;
-    }
-    const T1& first() const
-    {
-        return *this;
-    }
-    const T2& second() const
-    {
-        return second_;
-    }
-    T2& second()
-    {
-        return second_;
-    }
-}; /* size 0x4 */
-
-template <class T1, class T2> class compressed_pair : private compressed_pair_imp<T1, T2> {
-public:
-    compressed_pair(T2 y)
-        : compressed_pair_imp<T1, T2>(y)
-    {
-    }
-
-    T1& first()
-    {
-        return compressed_pair_imp<T1, T2>::first();
-    }
-    const T1& first() const
-    {
-        return compressed_pair_imp<T1, T2>::first();
-    }
-    const T2& second() const
-    {
-        return compressed_pair_imp<T1, T2>::second();
-    }
-    T2& second()
-    {
-        return compressed_pair_imp<T1, T2>::second();
-    }
-}; /* size 0x4 */
-}
+#include "msl/algorithm"
+#include "msl/iterator"
+#include "msl/memory"
+#include "msl/new"
+#include "msl/stdexcept"
+#include "msl/msl_utility"
 
 namespace std {
-template <class T> class allocator {
-public:
-    template <class U> struct rebind {
-        typedef allocator<U> other;
-    };
-    T* allocate(unsigned int count, const void* hint = 0);
-    void deallocate(T* pointer, unsigned int count);
-    unsigned int max_size() const;
-    void destroy(T* pointer)
-    {
-        pointer->~T();
-    }
-};
-template <class T> inline T* allocator<T>::allocate(unsigned int count, const void*)
-{
-    return static_cast<T*>(::operator new(count * sizeof(T)));
-}
-template <class T> inline void allocator<T>::deallocate(T* pointer, unsigned int)
-{
-    ::operator delete(static_cast<void*>(pointer));
-}
-template <class T> inline unsigned int allocator<T>::max_size() const
-{
-    return ~0U / sizeof(T);
-}
-
-// Partial MSL copy dispatch
-template <class InputIterator, class OutputIterator> struct __msl_copy {
-    static OutputIterator copy(InputIterator first, InputIterator last, OutputIterator result)
-    {
-        for (; first < last; ++first, ++result) {
-            *result = *first;
-        }
-
-        return result;
-    }
-};
-
-template <class InputIterator, class OutputIterator> inline OutputIterator copy(InputIterator first, InputIterator last, OutputIterator result)
-{
-    return __msl_copy<InputIterator, OutputIterator>::copy(first, last, result);
-}
-
-template <class BidirectionalIterator1, class BidirectionalIterator2>
-inline BidirectionalIterator2 copy_backward(BidirectionalIterator1 first, BidirectionalIterator1 last, BidirectionalIterator2 result)
-{
-    while (last > first) {
-        *--result = *--last;
-    }
-
-    return result;
-}
-
-template <class OutputIterator, class Size, class T> inline OutputIterator fill_n(OutputIterator first, Size n, const T& value)
-{
-    for (; n > 0; --n, ++first) {
-        *first = value;
-    }
-
-    return first;
-}
-
 template <class T, class Allocator> class __vector_pod {
 public:
     /* 0x0 */ Metrowerks::compressed_pair<Allocator, unsigned int> capacity_;
@@ -160,6 +44,16 @@ public:
     unsigned int size() const
     {
         return size_;
+    }
+
+    const T* begin() const
+    {
+        return data_;
+    }
+
+    const T* end() const
+    {
+        return data_ + size_;
     }
 
     T*& data()
@@ -198,18 +92,25 @@ public:
         return cap();
     }
 
-    void resize(unsigned int n, const T& value)
+    void resize(unsigned int sz)
     {
-        if (n < size_) {
-            size_ = n;
-        }
-        else {
-            insert(end(), n - size_, value);
-        }
+        resize(sz, T());
     }
 
+    void resize(unsigned int sz, const T& c);
     void insert(T* position, unsigned int n, const T& x);
+    T* erase(T* first, T* last);
 }; /* size 0xc */
+
+template <class T, class Allocator> void __vector_pod<T, Allocator>::resize(unsigned int sz, const T& c)
+{
+    if (sz > size()) {
+        insert(end(), sz - size(), c);
+    }
+    else if (sz < size()) {
+        erase(begin() + sz, end());
+    }
+}
 
 template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* position, unsigned int n, const T& x)
 {
@@ -271,6 +172,58 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
     }
 }
 
+template <class T, class Allocator> T* __vector_pod<T, Allocator>::erase(T* first, T* last)
+{
+    if (first == last) {
+        return first;
+    }
+
+    T* e = end();
+    unsigned int n = static_cast<unsigned int>(e - last);
+    if (n > 0) {
+        std::copy(last, e, first);
+    }
+    size_ -= static_cast<unsigned int>(last - first);
+    return first;
+}
+
+template <class T, class Allocator, bool IsPOD> class __vector_imp;
+
+template <class T, class Allocator>
+class __vector_imp<T, Allocator, true> : private __vector_pod<typename Metrowerks::store_as<T>::type, typename Allocator::rebind<typename Metrowerks::store_as<T>::type>::other>,
+                                      private Metrowerks::compile_assert<sizeof(T) == sizeof(typename Metrowerks::store_as<T>::type)> {
+public:
+    typedef typename Metrowerks::store_as<T>::type store_type;
+    typedef __vector_pod<store_type, typename Allocator::rebind<store_type>::other> base;
+    using base::size;
+    using base::resize;
+
+    T* begin()
+    {
+        return reinterpret_cast<T*>(base::begin());
+    }
+
+    const T* begin() const
+    {
+        return reinterpret_cast<const T*>(base::begin());
+    }
+
+    T* end()
+    {
+        return reinterpret_cast<T*>(base::end());
+    }
+
+    const T* end() const
+    {
+        return reinterpret_cast<const T*>(base::end());
+    }
+
+    void insert(T* position, unsigned int n, const T& x)
+    {
+        base::insert(reinterpret_cast<store_type*>(position), n, reinterpret_cast<const store_type&>(x));
+    }
+}; /* size 0xc */
+
 // Other elements keep a buffer of their own type
 template <class T, class Allocator> class __vector_deleter {
 public:
@@ -285,19 +238,63 @@ public:
     {
     }
 
+    explicit __vector_deleter(const Allocator& a)
+        : capacity_(a, 0)
+        , size_(0)
+        , data_(0)
+    {
+    }
+
+    Allocator& alloc()
+    {
+        return capacity_.first();
+    }
+
+    T*& data()
+    {
+        return data_;
+    }
+
+    T* begin()
+    {
+        return data_;
+    }
+
+    T* end()
+    {
+        return data_ + size_;
+    }
+
+    void swap(__vector_deleter& other)
+    {
+        if (this != &other) {
+            Metrowerks::swap(capacity_, other.capacity_);
+            std::swap(data_, other.data_);
+            std::swap(size_, other.size_);
+        }
+    }
+
+    const T* begin() const
+    {
+        return data_;
+    }
+
+    const T* end() const
+    {
+        return data_ + size_;
+    }
+
     void clear();
     ~__vector_deleter();
 }; /* size 0xc */
 
 template <class T, class Allocator> void __vector_deleter<T, Allocator>::clear()
 {
-    T* first = data_;
-    T* last = data_ + size_;
-
-    while (first < last) {
-        (--last)->~T();
+    T* b = data();
+    T* i = b + size_;
+    while (i > b) {
+        alloc().destroy(--i);
     }
-
     size_ = 0;
 }
 
@@ -305,51 +302,130 @@ template <class T, class Allocator> __vector_deleter<T, Allocator>::~__vector_de
 {
     clear();
     if (data_) {
-        ::operator delete(data_);
+        capacity_.first().deallocate(data_, capacity_.second());
     }
 }
 
-template <class T> struct __is_ptr {
-    enum { value = 0 };
-};
-
-template <class T> struct __is_ptr<T*> {
-    enum { value = 1 };
-};
-
-template <class T, class Allocator, int pod> class __vector_imp : private __vector_deleter<T, Allocator> { }; /* size 0xc */
-
-template <class T, class Allocator>
-class __vector_imp<T, Allocator, 1> : private __vector_pod<unsigned int, allocator<unsigned int> >,
-                                      private Metrowerks::compile_assert<sizeof(T) == sizeof(unsigned int)> {
+template <class T, class Allocator> class __vector_imp<T, Allocator, false> : private __vector_deleter<T, Allocator> {
 public:
-    using __vector_pod<unsigned int, allocator<unsigned int> >::begin;
-    using __vector_pod<unsigned int, allocator<unsigned int> >::end;
-    using __vector_pod<unsigned int, allocator<unsigned int> >::size;
-    using __vector_pod<unsigned int, allocator<unsigned int> >::resize;
-    using __vector_pod<unsigned int, allocator<unsigned int> >::insert;
-}; /* size 0xc */
+    typedef __vector_deleter<T, Allocator> base;
+    using base::begin;
+    using base::end;
 
-template <class T, class Allocator = allocator<T> > class vector : private __vector_imp<T, Allocator, __is_ptr<T>::value> {
-public:
     unsigned int size() const
     {
-        return __vector_imp<T, Allocator, __is_ptr<T>::value>::size();
+        return this->size_;
     }
 
-    T& operator[](unsigned int index)
-    {
-        return reinterpret_cast<T*>(this->begin())[index];
+    void insert(T* position, unsigned int n, const T& x);
+}; /* size 0xc */
+
+template <class T, class Allocator>
+void __vector_imp<T, Allocator, false>::insert(T* position, unsigned int n, const T& x)
+{
+    if (n == 0) {
+        return;
     }
 
-    void resize(unsigned int n)
-    {
-        __vector_imp<T, Allocator, __is_ptr<T>::value>::resize(n, 0U);
+    const unsigned int m = this->capacity_.first().max_size();
+    if (n > m || this->size_ > m - n) {
+        throw length_error("vector::insert length error");
     }
 
-    void push_back(const T& x)
+    if (this->size_ + n <= this->capacity_.second()) {
+        T* e = end();
+        unsigned int t1 = static_cast<unsigned int>(e - position);
+        const T* xp = &x;
+        if (n > t1) {
+            T* j = e;
+            for (; n > t1; ++j, --n, ++this->size_) {
+                this->capacity_.first().construct(j, x);
+            }
+            for (T* k = position; k < e; ++k, ++j, ++this->size_) {
+                this->capacity_.first().construct(j, *k);
+            }
+        }
+        else {
+            T* i = e - n;
+            for (T* j = e; i < e; ++i, ++j, ++this->size_) {
+                this->capacity_.first().construct(j, *i);
+            }
+            if (e - (t1 - n) <= xp && xp < e) {
+                xp += n;
+            }
+            std::copy_backward(position, position + (t1 - n), e);
+        }
+        std::fill_n(position, n, *xp);
+    }
+    else {
+        base tmp(this->capacity_.first());
+        unsigned int newsize = this->size_ + n;
+        unsigned int newcap = this->capacity_.second() ? this->capacity_.second() : 1;
+        while (newsize > newcap) {
+            newcap = newcap < m / 2 ? newcap * 2 : m;
+        }
+
+        tmp.data_ = tmp.capacity_.first().allocate(newcap);
+        tmp.capacity_.second() = newcap;
+        T* j = tmp.data_;
+        T* i = begin();
+        T* e = end();
+        for (; i < position; ++i, ++j, ++tmp.size_) {
+            tmp.capacity_.first().construct(j, *i);
+        }
+        for (; n > 0; ++j, --n, ++tmp.size_) {
+            tmp.capacity_.first().construct(j, x);
+        }
+        for (; i < e; ++i, ++j, ++tmp.size_) {
+            tmp.capacity_.first().construct(j, *i);
+        }
+        tmp.swap(*this);
+    }
+}
+
+template <class T, class Allocator = allocator<T> > class vector : private __vector_imp<T, Allocator, Metrowerks::is_POD<T>::value> {
+public:
+    typedef __vector_imp<T, Allocator, Metrowerks::is_POD<T>::value> base;
+    typedef T value_type;
+    typedef Allocator allocator_type;
+    typedef unsigned int size_type;
+    typedef int difference_type;
+    typedef value_type& reference;
+    typedef const value_type& const_reference;
+    typedef value_type* pointer;
+    typedef const value_type* const_pointer;
+    typedef pointer iterator;
+    typedef const_pointer const_iterator;
+    using base::begin;
+    using base::end;
+
+    using base::size;
+
+    reference operator[](size_type index)
     {
-        this->insert(this->end(), 1, (const unsigned int&)x);
+        return begin()[index];
+    }
+
+    const_reference operator[](size_type index) const
+    {
+        return begin()[index];
+    }
+
+    void resize(size_type n)
+    {
+        base::resize(n);
+    }
+
+    iterator insert(iterator position, const_reference x)
+    {
+        unsigned int pos = static_cast<unsigned int>(position - begin());
+        base::insert(position, 1, x);
+        return begin() + pos;
+    }
+
+    void push_back(const_reference x)
+    {
+        base::insert(end(), 1, x);
     }
 }; /* size 0xc */
 }

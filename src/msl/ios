@@ -4,7 +4,13 @@
 #define MSL_LIB_IOS
 
 #include "msl/iosfwd"
-#include "msl/locale"
+#include "msl/exception"
+#include "msl/MSLstring.h"
+#include "msl/utility"
+#include "msl/algorithm"
+#include "msl/string"
+#include "msl/localeimp"
+#include "msl/ctype"
 
 namespace std {
 class ios_base {
@@ -39,10 +45,7 @@ public:
 
     typedef void (*event_callback)(event, ios_base&, int index);
 
-    class Init {
-    public:
-        Init();
-    };
+    class Init;
 
     ios_base();
     virtual ~ios_base();
@@ -53,6 +56,7 @@ public:
     iostate& state();
     iostate rdstate() const;
     iostate exceptions() const;
+    void exceptions(iostate except);
     bool good() const;
     bool fail() const;
     fmtflags flags() const;
@@ -60,9 +64,18 @@ public:
 
     void setstate(iostate state);
 
-    void __call_callbacks(event ev);
+    void do_callbacks(event evnt);
 
-    /* 0x04 */ pair<event_callback, int>* cb_vec_;
+protected:
+    ios_base& operator=(const ios_base& rhs);
+
+private:
+    void copy_ios_base(const ios_base& rhs);
+
+public:
+    typedef pair<event_callback, int> event_data;
+
+    /* 0x04 */ event_data* cb_vec_;
     /* 0x08 */ unsigned int cb_siz_;
     /* 0x0C */ unsigned int cb_cap_;
     /* 0x10 */ long* iarray_;
@@ -104,6 +117,29 @@ inline const char* ios_base::failure::what() const throw()
 {
     return what_.c_str();
 }
+
+class __nInit {
+public:
+    __nInit();
+    ~__nInit();
+
+private:
+    static int ninit_cnt_s;
+};
+
+class __wInit {
+public:
+    __wInit();
+    ~__wInit();
+
+private:
+    static int winit_cnt_s;
+};
+
+class ios_base::Init {
+public:
+    Init();
+};
 
 inline ios_base::fmtflags operator&(ios_base::fmtflags left, ios_base::fmtflags right)
 {
@@ -186,6 +222,25 @@ inline ios_base::fmtflags ios_base::setf(fmtflags value)
     return previous;
 }
 
+inline ios_base& ios_base::operator=(const ios_base& rhs)
+{
+    if (this != &rhs) {
+        copy_ios_base(rhs);
+    }
+    return *this;
+}
+
+inline void ios_base::exceptions(iostate except)
+{
+    exceptions_ = except;
+    if (rdbuf_ == 0) {
+        iostate_ |= badbit;
+    }
+    if (iostate_ & exceptions_) {
+        throw failure("ios_base failure in exceptions");
+    }
+}
+
 inline void ios_base::setstate(iostate state)
 {
     clear(rdstate() | state);
@@ -206,11 +261,13 @@ inline ios_base::ios_base()
 {
 }
 
-template <class stateT> class fpos {
-public:
-    /* 0x0 */ long offset_;
-    /* 0x8 */ stateT st_;
-}; /* size 0x10 */
+inline void ios_base::do_callbacks(event evnt)
+{
+    for (unsigned int i = cb_siz_; i > 0;) {
+        event_data& ev = cb_vec_[--i];
+        ev.first(evnt, *this, ev.second);
+    }
+}
 
 template <class charT, class traits> class basic_ios : public ios_base {
 public:
@@ -234,6 +291,8 @@ public:
         return previous;
     }
 
+    basic_ios& copyfmt(const basic_ios& rhs);
+
     basic_streambuf<charT, traits>* rdbuf() const
     {
         return static_cast<basic_streambuf<charT, traits>*>(rdbuf_);
@@ -244,6 +303,19 @@ public:
 }; /* size 0x48 */
 template <class charT, class traits> inline basic_ios<charT, traits>::basic_ios()
 {
+}
+
+template <class charT, class traits> basic_ios<charT, traits>& basic_ios<charT, traits>::copyfmt(const basic_ios& rhs)
+{
+    if (this != &rhs) {
+        do_callbacks(erase_event);
+        ios_base::operator=(rhs);
+        tiestr_ = rhs.tiestr_;
+        fill_ = rhs.fill_;
+        do_callbacks(copyfmt_event);
+        exceptions(rhs.exceptions());
+    }
+    return *this;
 }
 
 template <class charT, class traits> inline charT basic_ios<charT, traits>::widen(char character) const

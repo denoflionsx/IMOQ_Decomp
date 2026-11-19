@@ -1,0 +1,98 @@
+#line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\msl_utility"
+#ifndef MSL_LIB_MSL_UTILITY
+#define MSL_LIB_MSL_UTILITY
+
+namespace std {
+template <class T> inline void swap(T& a, T& b);
+}
+
+namespace Metrowerks {
+template <bool> class compile_assert;
+template <> class compile_assert<true> { };
+
+template <class T> struct store_as {
+    typedef T type;
+};
+
+template <class T> struct store_as<T*> {
+    typedef unsigned int type;
+};
+
+template <class T> struct is_POD {
+    static const bool value = false;
+};
+
+template <class T> struct is_POD<T*> {
+    static const bool value = true;
+};
+
+// The empty T1 is a base, so it takes no space
+template <class T1, class T2> class compressed_pair_imp : private T1 {
+public:
+    /* 0x0 */ T2 second_;
+
+    compressed_pair_imp(T2 y)
+        : second_(y)
+    {
+    }
+
+    compressed_pair_imp(const T1& x, const T2& y)
+        : T1(x)
+        , second_(y)
+    {
+    }
+
+    T1& first()
+    {
+        return *this;
+    }
+    const T1& first() const
+    {
+        return *this;
+    }
+    const T2& second() const
+    {
+        return second_;
+    }
+    T2& second()
+    {
+        return second_;
+    }
+
+    void swap(compressed_pair_imp& y)
+    {
+        std::swap(second_, y.second_);
+    }
+}; /* size 0x4 */
+
+template <class T1, class T2> class compressed_pair : private compressed_pair_imp<T1, T2> {
+    typedef compressed_pair_imp<T1, T2> base;
+
+public:
+    compressed_pair(T2 y)
+        : base(y)
+    {
+    }
+
+    compressed_pair(const T1& x, const T2& y)
+        : base(x, y)
+    {
+    }
+
+    using base::first;
+    using base::second;
+
+    void swap(compressed_pair& x)
+    {
+        base::swap(x);
+    }
+}; /* size 0x4 */
+
+template <class T1, class T2> inline void swap(compressed_pair<T1, T2>& x, compressed_pair<T1, T2>& y)
+{
+    x.swap(y);
+}
+
+}
+
+#endif

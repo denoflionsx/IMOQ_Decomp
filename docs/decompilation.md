@@ -3170,11 +3170,22 @@ signatures, and all four retained functions' code, relocations and attributes.
 It also emits all 63 file-scope variables in retail order, and 60 of the 153
 types retain their relative order. The locale implementation and its character
 and conversion facets are defined in `localeimp`, `ctype` and `codecvt`.
-Of the 110 common functions with a mangled-name attribute, 108 have the
-original defining header. The archive attributes four additional destructor
-thunks to `algorithm` and the reconstruction attributes them to `vector`.
-Across all 114 common functions, 61 reproduce every native function attribute
-after resolving type and symbol references.
+The compiler emits all 146 function debug records from the archive. All 142
+ordinary functions have their original defining header. The four destructor
+thunks inherit the header of the last emitted function, `algorithm` in the
+archive and `stdexcept` in this build. After resolving type and symbol
+references, 125 of the 146 records match in every attribute. All 163 distinct
+function symbols are present, and 127 have identical machine code and relocations. Of the
+archive's line tables, 93 reproduce every row address and 58 also reproduce
+the column numbers and relative source lines.
+
+The file buffers use newlib's buffered `getc` and `putc` paths, including
+the newline check for line-buffered output. The wide stream-buffer copies
+assign each character through `char_traits`. The vectors destroy constructed
+elements through their allocator, and the locale's range maps search through
+`lower_bound`. These paths account for code and debug records that survive
+in the library archive even though the game discarded the functions.
+
 MSL's `iosfwd` declares the narrow and wide stream types and
 forward-declares `basic_istream` before `basic_ostream`. MWCC visits template
 classes in declaration order when it emits their deferred functions. With that

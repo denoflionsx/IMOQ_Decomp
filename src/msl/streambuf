@@ -3,7 +3,11 @@
 #ifndef MSL_LIB_STREAMBUF
 #define MSL_LIB_STREAMBUF
 
+#include "msl/iosfwd"
+#include "msl/algorithm"
+#include "msl/string"
 #include "msl/ios"
+#include "msl/localeimp"
 
 namespace std {
 template <class charT, class traits> class basic_streambuf {
@@ -18,7 +22,6 @@ public:
     {
     }
 
-    // FAKEMATCH: bodies unknown
     virtual ~basic_streambuf()
     {
     }
@@ -33,20 +36,62 @@ public:
         return this;
     }
 
-    virtual fpos<int> seekoff(long off, ios_base::seekdir way, ios_base::openmode which)
+    virtual fpos<int> seekoff(long, ios_base::seekdir, ios_base::openmode)
     {
-        fpos<int> p;
-
-        p.offset_ = -1;
-        return p;
+        return fpos<int>(-1);
     }
 
-    virtual fpos<int> seekpos(fpos<int> sp, ios_base::openmode which)
+    virtual fpos<int> seekpos(fpos<int>, ios_base::openmode)
     {
-        fpos<int> p;
+        return fpos<int>(-1);
+    }
 
-        p.offset_ = -1;
-        return p;
+    charT* eback() const
+    {
+        return gbeg_;
+    }
+
+    void gbump(int n)
+    {
+        gnext_ += n;
+    }
+
+    void pbump(int n)
+    {
+        pnext_ += n;
+    }
+
+    charT* gptr() const
+    {
+        return gnext_;
+    }
+
+    charT* egptr() const
+    {
+        return gend_;
+    }
+
+    charT* pbase() const
+    {
+        return pbeg_;
+    }
+
+    charT* pptr() const
+    {
+        return pnext_;
+    }
+
+    void setg(charT* gbeg, charT* gnext, charT* gend)
+    {
+        gbeg_ = gbeg;
+        gnext_ = gnext;
+        gend_ = gend;
+    }
+
+    void setp(charT* pbeg, charT* pend)
+    {
+        pbeg_ = pnext_ = pbeg;
+        pend_ = pend;
     }
 
     locale getloc() const
@@ -57,6 +102,16 @@ public:
     int pubsync()
     {
         return sync();
+    }
+
+    int sbumpc()
+    {
+        return gnext_ < gend_ ? traits::to_int_type(*gnext_++) : uflow();
+    }
+
+    int sputc(charT c)
+    {
+        return pnext_ < pend_ ? traits::to_int_type(*pnext_++ = c) : overflow(traits::to_int_type(c));
     }
 
     basic_streambuf* pubsetbuf(charT* buffer, long count)
@@ -74,32 +129,23 @@ public:
         return 0;
     }
 
-    virtual long xsgetn(charT* s, long n)
-    {
-        return 0;
-    }
+    virtual long xsgetn(charT* s, long n);
 
     virtual int underflow()
     {
         return -1;
     }
 
-    virtual int uflow()
+    virtual int uflow();
+
+    virtual int pbackfail(int)
     {
         return -1;
     }
 
-    virtual int pbackfail(int c)
-    {
-        return -1;
-    }
+    virtual long xsputn(const charT* s, long n);
 
-    virtual long xsputn(const charT* s, long n)
-    {
-        return 0;
-    }
-
-    virtual int overflow(int c)
+    virtual int overflow(int)
     {
         return -1;
     }
@@ -112,6 +158,50 @@ public:
     /* 0x18 */ charT* pend_;
     /* 0x1C */ locale loc_;
 }; /* size 0x24 */
+
+template <class charT, class traits>
+long basic_streambuf<charT, traits>::xsgetn(charT* s, long n)
+{
+    long i = std::min(n, static_cast<long>(gend_ - gnext_));
+    if (i > 0) {
+        traits::copy(s, gnext_, static_cast<unsigned int>(i));
+        s += i;
+        gnext_ += i;
+        n -= i;
+    }
+    for (; n > 0; --n, ++i) {
+        typename traits::int_type c = sbumpc();
+        if (traits::eq_int_type(c, traits::eof())) {
+            break;
+        }
+        traits::assign(*s++, traits::to_char_type(c));
+    }
+    return i;
+}
+
+template <class charT, class traits>
+inline int basic_streambuf<charT, traits>::uflow()
+{
+    return traits::eq_int_type(underflow(), traits::eof()) ? traits::eof() : traits::to_int_type(*gnext_++);
+}
+
+template <class charT, class traits>
+long basic_streambuf<charT, traits>::xsputn(const charT* s, long n)
+{
+    long i = std::min(n, static_cast<long>(pend_ - pnext_));
+    if (i > 0) {
+        traits::copy(pnext_, s, static_cast<unsigned int>(i));
+        pnext_ += i;
+        s += i;
+        n -= i;
+    }
+    for (; n > 0; --n, ++i) {
+        if (traits::eq_int_type(sputc(*s++), traits::eof())) {
+            break;
+        }
+    }
+    return i;
+}
 }
 
 #endif

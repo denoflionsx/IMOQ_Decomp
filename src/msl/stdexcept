@@ -3,7 +3,7 @@
 #ifndef MSL_LIB_STDEXCEPT
 #define MSL_LIB_STDEXCEPT
 
-#include "msl_exception.h"
+#include "msl/exception"
 #include "msl/MSLstring.h"
 #include "msl/stringfwd"
 

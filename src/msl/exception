@@ -1,0 +1,58 @@
+#line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\exception"
+// Partial MSL exception
+#ifndef MSL_LIB_EXCEPTION
+#define MSL_LIB_EXCEPTION
+
+namespace std {
+class exception {
+public:
+    exception() throw()
+    {
+    }
+
+    exception(const exception&) throw()
+    {
+    }
+
+    exception& operator=(const exception&) throw()
+    {
+        return *this;
+    }
+
+    virtual ~exception() throw()
+    {
+    }
+
+    virtual const char* what() const throw()
+    {
+        return "exception";
+    }
+};
+
+class bad_exception : public exception {
+public:
+    bad_exception() throw()
+    {
+    }
+
+    bad_exception(const bad_exception&) throw()
+    {
+    }
+
+    bad_exception& operator=(const bad_exception&) throw()
+    {
+        return *this;
+    }
+
+    virtual ~bad_exception() throw()
+    {
+    }
+
+    virtual const char* what() const throw()
+    {
+        return "bad_exception";
+    }
+};
+}
+
+#endif
