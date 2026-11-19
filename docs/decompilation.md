@@ -3170,9 +3170,11 @@ signatures, and all four retained functions' code, relocations and attributes.
 It also emits all 63 file-scope variables in retail order, and 60 of the 153
 types retain their relative order. The locale implementation and its character
 and conversion facets are defined in `localeimp`, `ctype` and `codecvt`.
-Of the 114 functions common to the reconstructed object and the shipped
-library member, 112 have the original defining header and 61 reproduce every
-native function attribute after resolving type and symbol references.
+Of the 110 common functions with a mangled-name attribute, 108 have the
+original defining header. The archive attributes four additional destructor
+thunks to `algorithm` and the reconstruction attributes them to `vector`.
+Across all 114 common functions, 61 reproduce every native function attribute
+after resolving type and symbol references.
 MSL's `iosfwd` declares the narrow and wide stream types and
 forward-declares `basic_istream` before `basic_ostream`. MWCC visits template
 classes in declaration order when it emits their deferred functions. With that
