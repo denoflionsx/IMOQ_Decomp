@@ -4446,43 +4446,19 @@ state across the primary target and neighboring targets, including the shared
 hit-rate override and the half-damage flag. Condition application uses the
 native enemy, boss, and party parameter layouts rather than offset aliases.
 
-`UpheavalSystem` follows retail's records and code. Retail's records
-list locals in reverse declaration order, so the function declares `START`,
-`TC1` to `TC4`, `TS`, `TE`, `s`, `dmg`, `s1`, `sc` first and the block locals
-after. The timing constants are derived from one another (`TC1 = START + 15`,
-each later one `+ 20`, `TE = TS * 3 + 30`): the function has inline assembly,
-so the optimizer does not fold them and they sit in registers, with `TE` on
-the stack. Only the back end folds `TS` into the shift of `TS * 3`, which is
-how retail gets `daddiu 4` followed by an add of `TS`. The stage tests are
-`count == TC1 + TS + TS ...`, the stage index divides by a literal 2 (dividing
-by `TS` emits a real division), the generator index is `s1`, the damage result is
-assigned to `dmg` (recorded with register 2, a dead call result), and the
-damage frame is `TC1 + sc` with `sc` holding 14, which is why retail loads 14
-and adds a register. The draft has retail's length and 63 differing
-instructions, all but one of them register names.
+`ccSkill::UpheavalSystem` derives the four stage times from `START` and
+computes the end time as `TS * 3 + 30`. The native object keeps `TE` on the
+stack. Each stage advances by `TS`, and its pillar index divides elapsed
+frames by two. `UpheavalGeneratorIndex` writes the particle-generator index
+to `s1` through a reference, which preserves the register shared with `gp`.
 
-Retail lists `sc` without a register. In the draft its constant is propagated,
-so `sc = 14;` is a dead node when registers are assigned (cost 1, spilled
-first) and is then left out of the debug records altogether; removing it does
-not change the saved-register order, assigning it later gives it a register,
-and deriving it from the other constants changes the code. Retail's allocator
-sets `TC3` aside as its third spill candidate; the draft sets the generator
-pointer and its index aside instead (their cost over degree is lower: 7/25 and
-8/25 against 9 over about 26), which shifts `TS`, `s` and `s1` by one saved
-register.
-Two things close that. The index is selected inside an inline,
-`UpheavalGeneratorIndex(type, s1)`, that writes it through a reference: its
-four stores then weigh one inline level more, which keeps the index and the
-generator out of the spill candidates (forcing the index's cost two units
-higher in the allocator had shown the same order). The damage call is the
-six-argument `ccSkillDamage2` overload, expanded by `-inline auto` as at its
-sibling call sites; its value parameters give retail's coloring of the four
-saved arguments (`target` first). Assigning the result to `dmg` changes that
-order, so `dmg`, which retail records, stays unassigned. What did not work:
-`s1 = 0;` at the top gives the order but
-emits a store, self-copies and overwritten stores are removed before registers
-are assigned, a one-pass loop changes the code, and inlines around the
-allocation are substituted without changing any weight.
+The damage check runs 14 frames after the first or second stage. Both `sc`
+and `dmg` have register 2 in the retail records. Saving the status from
+`effMagicAttackSign` in `sc` reproduces its record. A file-local `ccSkillDamage2`
+overload forwards its six inputs and writes the return value to `dmg`. The output
+parameter is provisional. A direct assignment changes the four registers
+that carry arguments across `ccGetSkillParam`. All 2,112 bytes, relocations
+and function debug attributes now match retail.
 
 Falling effects index `FallSystemLevelTbl` and `fsDelay` by `level - 1`. The
 extracted instructions name the preceding symbols plus six bytes; the C++

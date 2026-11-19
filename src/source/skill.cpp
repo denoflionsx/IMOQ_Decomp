@@ -2756,6 +2756,12 @@ inline void UpheavalGeneratorIndex(int type, int& n)
     }
 }
 
+// FAKEMATCH: the caller retains the damage result through an output parameter
+static inline void ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, short& acFlag, int skillID, int& damage)
+{
+    damage = ccSkillDamage2(attacker, target, tPos, tType, acFlag, skillID);
+}
+
 void ccSkill::UpheavalSystem()
 {
     int START;
@@ -2765,6 +2771,7 @@ void ccSkill::UpheavalSystem()
     int TC4;
     int TS;
     int TE;
+    int DAMAGE_DELAY;
     int s;
     int dmg;
     int s1;
@@ -2778,10 +2785,10 @@ void ccSkill::UpheavalSystem()
     TS = 2;
     TE = TS * 3 + 30;
     s = 0;
-    sc = 14;
+    DAMAGE_DELAY = 14;
     if (count == 0) {
         if (target && ccCheckTarget(target)) {
-            effMagicAttackSign(target, param->type & 0xFC);
+            sc = effMagicAttackSign(target, param->type & 0xFC); // UNUSED: for DWARF
         }
         else {
             endFlag = 1;
@@ -2891,9 +2898,8 @@ void ccSkill::UpheavalSystem()
         }
     }
 
-    if ((level < 3 && count == TC1 + sc) || (level == 2 && count == TC2 + sc)) {
-        // Retail assigns the result to dmg
-        ccSkillDamage2(creator, target, tPos, tType, acFlag, ID);
+    if ((level < 3 && count == TC1 + DAMAGE_DELAY) || (level == 2 && count == TC2 + DAMAGE_DELAY)) {
+        ccSkillDamage2(creator, target, tPos, tType, acFlag, ID, dmg);
         ccSeOn3DNote(56, tPos, 67);
         if (checkCameraShakeRange(tPos)) {
             cameraShake(0, 2, 10, 0);
