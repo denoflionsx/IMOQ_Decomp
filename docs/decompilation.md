@@ -3167,8 +3167,14 @@ The iostream member in CodeWarrior for PlayStation 2 Release 3.01's
 entries, all 63 variables and the four functions the game retained. The
 reconstructed source reproduces the 463 file entries by shape, all 153 type
 signatures, and all four retained functions' code, relocations and attributes.
-It also emits all 63 file-scope variables in retail order. The period headers
-forward-declare `basic_istream` before `basic_ostream`. MWCC visits template
+It also emits all 63 file-scope variables in retail order, and 60 of the 153
+types retain their relative order. The locale implementation and its character
+and conversion facets are defined in `localeimp`, `ctype` and `codecvt`.
+Of the 114 functions common to the reconstructed object and the shipped
+library member, 112 have the original defining header and 61 reproduce every
+native function attribute after resolving type and symbol references.
+MSL's `iosfwd` declares the narrow and wide stream types and
+forward-declares `basic_istream` before `basic_ostream`. MWCC visits template
 classes in declaration order when it emits their deferred functions. With that
 order, the narrow input stream constructor first references the `ios_base`
 vtable. The `failure` destructor reference and the `failure` and `exception`

@@ -7,11 +7,6 @@
 #include "msl/ostream"
 
 namespace std {
-typedef basic_istream<char> istream;
-typedef basic_ostream<char> ostream;
-typedef basic_istream<wchar_t> wistream;
-typedef basic_ostream<wchar_t> wostream;
-
 class __nInit {
 public:
     __nInit();

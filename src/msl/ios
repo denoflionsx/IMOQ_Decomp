@@ -3,6 +3,7 @@
 #ifndef MSL_LIB_IOS
 #define MSL_LIB_IOS
 
+#include "msl/iosfwd"
 #include "msl/locale"
 
 namespace std {
@@ -82,7 +83,10 @@ public:
 class ios_base::failure : public exception {
 public:
     explicit failure(const char* msg);
-    virtual const char* what() const;
+    explicit failure(const string& msg);
+    virtual const char* what() const throw();
+
+private:
     /* 0x4 */ _MSLstring what_;
 }; /* size 0xC */
 
@@ -91,7 +95,12 @@ inline ios_base::failure::failure(const char* msg)
 {
 }
 
-inline const char* ios_base::failure::what() const
+inline ios_base::failure::failure(const string& msg)
+    : what_(msg)
+{
+}
+
+inline const char* ios_base::failure::what() const throw()
 {
     return what_.c_str();
 }
@@ -203,11 +212,7 @@ public:
     /* 0x8 */ stateT st_;
 }; /* size 0x10 */
 
-template <class charT, class traits> class basic_istream;
-template <class charT, class traits = char_traits<charT> > class basic_ostream;
-template <class charT, class traits> class basic_streambuf;
-
-template <class charT, class traits = char_traits<charT> > class basic_ios : public ios_base {
+template <class charT, class traits> class basic_ios : public ios_base {
 public:
     basic_ios();
     explicit basic_ios(basic_streambuf<charT, traits>* sb)

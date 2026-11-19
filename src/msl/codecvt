@@ -1,0 +1,133 @@
+#line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\codecvt"
+#ifndef MSL_LIB_CODECVT
+#define MSL_LIB_CODECVT
+
+#include "msl/localeimp"
+
+namespace std {
+class codecvt_base {
+public:
+    enum result { ok, partial, error, noconv };
+};
+
+template <class internT, class externT, class stateT> class codecvt;
+
+template <> class codecvt<char, char, int> : public locale::facet, public codecvt_base {
+public:
+    explicit codecvt(unsigned int refs = 0)
+        : locale::facet(refs)
+    {
+    }
+
+    // FAKEMATCH: bodies unknown
+    virtual ~codecvt()
+    {
+    }
+
+    virtual result do_out(int&, const char*, const char*, const char*&, char*, char*, char*&) const
+    {
+        return noconv;
+    }
+
+    virtual result do_in(int&, const char*, const char*, const char*&, char*, char*, char*&) const
+    {
+        return noconv;
+    }
+
+    virtual result do_unshift(int&, char*, char*, char*&) const
+    {
+        return noconv;
+    }
+
+    virtual int do_encoding() const
+    {
+        return 1;
+    }
+
+    bool always_noconv() const throw()
+    {
+        return do_always_noconv();
+    }
+
+    virtual bool do_always_noconv() const throw()
+    {
+        return true;
+    }
+
+    virtual int do_length(int&, const char*, const char*, unsigned int) const
+    {
+        return 0;
+    }
+
+    virtual int do_max_length() const
+    {
+        return 1;
+    }
+
+    static locale::id id;
+}; /* size 0x8 */
+
+template <class internT, class externT, class stateT> class codecvt : public locale::facet, public codecvt_base {
+public:
+    explicit codecvt(unsigned int refs = 0)
+        : locale::facet(refs)
+    {
+    }
+
+    // FAKEMATCH: bodies unknown
+    virtual ~codecvt()
+    {
+    }
+
+    virtual result do_out(stateT&, const internT*, const internT*, const internT*&, externT*, externT*, externT*&) const
+    {
+        return noconv;
+    }
+
+    virtual result do_in(stateT&, const externT*, const externT*, const externT*&, internT*, internT*, internT*&) const
+    {
+        return noconv;
+    }
+
+    virtual result do_unshift(stateT&, externT*, externT*, externT*&) const
+    {
+        return noconv;
+    }
+
+    virtual int do_encoding() const
+    {
+        return 1;
+    }
+
+    bool always_noconv() const throw()
+    {
+        return do_always_noconv();
+    }
+
+    virtual bool do_always_noconv() const throw()
+    {
+        return true;
+    }
+
+    virtual int do_length(stateT&, const externT*, const externT*, unsigned int) const
+    {
+        return 0;
+    }
+
+    virtual int do_max_length() const
+    {
+        return 1;
+    }
+
+    static locale::id id;
+}; /* size 0x8 */
+
+template <> struct __facet_traits<codecvt<char, char, int> > {
+    static const bool is_standard = true;
+};
+template <class internT> struct __facet_traits<codecvt<internT, char, int> > {
+    static const bool is_standard = true;
+};
+}
+
+#endif

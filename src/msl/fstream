@@ -13,7 +13,7 @@ extern "C" int fgetc(__sFILE* file);
 extern "C" int ungetc(int c, __sFILE* file);
 
 namespace std {
-template <class charT, class traits = char_traits<charT> > class basic_filebuf : public basic_streambuf<charT, traits> {
+template <class charT, class traits> class basic_filebuf : public basic_streambuf<charT, traits> {
 public:
     explicit basic_filebuf(__sFILE* file);
 
@@ -302,8 +302,6 @@ void basic_filebuf<charT, traits>::imbue(const locale& loc)
     always_noconv_ = a_codecvt_->always_noconv();
 }
 
-typedef basic_filebuf<char> filebuf;
-typedef basic_filebuf<wchar_t> wfilebuf;
 }
 
 #endif

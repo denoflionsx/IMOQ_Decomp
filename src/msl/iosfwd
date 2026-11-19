@@ -1,0 +1,24 @@
+#line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\iosfwd"
+#ifndef MSL_LIB_IOSFWD
+#define MSL_LIB_IOSFWD
+
+namespace std {
+template <class charT> struct char_traits;
+template <class T> class allocator;
+
+template <class charT, class traits = char_traits<charT> > class basic_ios;
+template <class charT, class traits = char_traits<charT> > class basic_streambuf;
+template <class charT, class traits = char_traits<charT> > class basic_istream;
+template <class charT, class traits = char_traits<charT> > class basic_ostream;
+template <class charT, class traits = char_traits<charT> > class basic_filebuf;
+
+typedef basic_istream<char, char_traits<char> > istream;
+typedef basic_ostream<char, char_traits<char> > ostream;
+typedef basic_filebuf<char, char_traits<char> > filebuf;
+
+typedef basic_istream<wchar_t, char_traits<wchar_t> > wistream;
+typedef basic_ostream<wchar_t, char_traits<wchar_t> > wostream;
+typedef basic_filebuf<wchar_t, char_traits<wchar_t> > wfilebuf;
+}
+
+#endif

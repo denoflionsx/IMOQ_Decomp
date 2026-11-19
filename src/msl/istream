@@ -6,7 +6,7 @@
 #include "msl/streambuf"
 
 namespace std {
-template <class charT, class traits = char_traits<charT> > class basic_istream : virtual public basic_ios<charT, traits> {
+template <class charT, class traits> class basic_istream : virtual public basic_ios<charT, traits> {
     /* 0x08 */ long gcount_;
 
 public:

@@ -1,0 +1,145 @@
+#line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\ctype"
+#ifndef MSL_LIB_CTYPE
+#define MSL_LIB_CTYPE
+
+#include "msl/localeimp"
+
+namespace std {
+class ctype_base {
+public:
+    typedef unsigned char mask;
+};
+
+template <class charT> class ctype;
+
+template <> class ctype<char> : public locale::facet, public ctype_base {
+public:
+    explicit ctype(const mask* tab = 0, bool del = false, unsigned int refs = 0);
+
+    char widen(char c) const
+    {
+        return do_widen(c);
+    }
+
+    virtual ~ctype();
+    virtual char do_toupper(char c) const;
+    virtual const char* do_toupper(char* low, const char* high) const;
+    virtual char do_tolower(char c) const;
+    virtual const char* do_tolower(char* low, const char* high) const;
+
+    virtual char do_widen(char c) const
+    {
+        return c;
+    }
+    virtual const char* do_widen(const char* low, const char* high, char* to) const;
+
+    virtual char do_narrow(char c, char) const
+    {
+        return c;
+    }
+    virtual const char* do_narrow(const char* low, const char* high, char, char* to) const;
+
+    static locale::id id;
+
+    /* 0x08 */ const mask* __table_;
+    /* 0x0C */ const unsigned char* __lower_map_;
+    /* 0x10 */ const unsigned char* __upper_map_;
+    /* 0x14 */ bool __owns_;
+}; /* size 0x18 */
+
+template <class charT> class ctype : public locale::facet, public ctype_base {
+public:
+    explicit ctype(unsigned int refs = 0);
+
+    charT widen(char c) const
+    {
+        return do_widen(c);
+    }
+
+    // FAKEMATCH: bodies unknown
+    virtual ~ctype()
+    {
+    }
+
+    virtual bool do_is(mask, charT) const
+    {
+        return false;
+    }
+
+    virtual const charT* do_is(const charT*, const charT* high, mask*) const
+    {
+        return high;
+    }
+
+    virtual const charT* do_scan_is(mask, const charT*, const charT* high) const
+    {
+        return high;
+    }
+
+    virtual const charT* do_scan_not(mask, const charT*, const charT* high) const
+    {
+        return high;
+    }
+
+    virtual charT do_toupper(charT c) const
+    {
+        return c;
+    }
+
+    virtual const charT* do_toupper(charT*, const charT* high) const
+    {
+        return high;
+    }
+
+    virtual charT do_tolower(charT c) const
+    {
+        return c;
+    }
+
+    virtual const charT* do_tolower(charT*, const charT* high) const
+    {
+        return high;
+    }
+
+    virtual charT do_widen(char c) const
+    {
+        return c;
+    }
+
+    virtual const char* do_widen(const char*, const char* high, charT*) const
+    {
+        return high;
+    }
+
+    virtual char do_narrow(charT c, char) const
+    {
+        return c;
+    }
+
+    virtual const charT* do_narrow(const charT*, const charT* high, char, char*) const
+    {
+        return high;
+    }
+
+    static locale::id id;
+
+    /* 0x08 */ range_map<charT, ctype_base::mask> __table_;
+    /* 0x14 */ range_map<charT, charT> __lower_map_;
+    /* 0x20 */ range_map<charT, charT> __upper_map_;
+}; /* size 0x2c */
+
+template <class charT>
+ctype<charT>::ctype(unsigned int refs)
+    : locale::facet(refs)
+{
+}
+
+template <> struct __facet_traits<ctype<char> > {
+    static const bool is_standard = true;
+};
+template <class charT> struct __facet_traits<ctype<charT> > {
+    static const bool is_standard = true;
+};
+}
+
+#endif

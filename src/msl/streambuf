@@ -6,7 +6,7 @@
 #include "msl/ios"
 
 namespace std {
-template <class charT, class traits = char_traits<charT> > class basic_streambuf {
+template <class charT, class traits> class basic_streambuf {
 public:
     basic_streambuf()
         : gbeg_(0)
