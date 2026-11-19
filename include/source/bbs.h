@@ -8,7 +8,6 @@
 
 class ccBltData;
 class ccLayer;
-class ccMask;
 
 class ccBBSMsgList;
 class ccBBSMsgObj;

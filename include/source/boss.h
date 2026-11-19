@@ -13,7 +13,6 @@ class ccBossAfterImageManager;
 class ccBossCam;
 class ccClump;
 class ccIBossEff;
-class ccLayer;
 class ccScFade;
 
 // The typedef name is ours

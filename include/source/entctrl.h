@@ -6,8 +6,6 @@
 #include "source/common.h"
 #include "source/filelib.h"
 
-class ccChar;
-
 class ccAnm;
 class ccClump;
 class ccStream;

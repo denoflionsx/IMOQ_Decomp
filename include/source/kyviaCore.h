@@ -9,7 +9,6 @@
 class ccAnm;
 class ccBossCam;
 class ccClump;
-class ccParticleGenerator;
 class kyviaGomora;
 
 class kyviaCore : public ccBoss {

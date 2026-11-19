@@ -8,7 +8,6 @@
 #include "system/syshelper.h"
 
 class ccAnm;
-class ccClump;
 class ccAnmIndexTbl;
 class ccAnmChunk;
 class ccAnmClumpList;

@@ -5,8 +5,6 @@
 #include "libvu0.h"
 #include "source/spcchar.h"
 
-class ccSpcChar;
-
 class ccAnm;
 
 class ccPlayer : public ccSpcChar {

@@ -10,7 +10,6 @@
 
 class ccStream;
 class ccStreamLoadPlay;
-class ccTscb;
 
 extern ccStreamLoadPlay* strPtr;
 

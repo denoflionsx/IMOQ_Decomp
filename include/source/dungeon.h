@@ -6,10 +6,7 @@
 #include "system/libcc3d.h"
 
 class ccAnm;
-class ccBltGrpChunk;
-class ccDistantLight;
 class ccMask;
-class ccClump;
 class ccStream;
 
 class EDITDUNGEON;
@@ -17,16 +14,10 @@ class FIREFLY;
 class GIMPOS;
 class LEAF;
 class BLOCKOBJECT_INFO;
-class ccEff;
-class ccCoord;
 class ROOM_INFO;
 class FOOT;
 class SNOW;
-class ccClutChunk;
-class ccClutRoll;
-class ccDirectLight;
 class ccKanji;
-class ccTexChunk;
 
 class MAP_INFO {
 public:

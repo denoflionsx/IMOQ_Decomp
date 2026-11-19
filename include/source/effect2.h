@@ -9,7 +9,6 @@
 
 class ccAnm;
 class ccChar;
-class ccClump;
 class ccParticleGenerator;
 class ccSkill;
 class ccStream;
@@ -1083,8 +1082,6 @@ public:
 #ifdef __MWERKS__
 typedef char check_size_ccConvergenceElement[sizeof(ccConvergenceElement) == 0x5D0 ? 1 : -1];
 #endif
-
-class ccFallElement;
 
 class ccWaterSummonsElement : public ccMoveElement {
 public:

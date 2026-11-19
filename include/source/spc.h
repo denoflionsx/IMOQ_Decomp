@@ -6,8 +6,6 @@
 #include "source/common.h"
 #endif
 
-class ccChar;
-
 ccChar* inviteSpc(int spcID);
 void disbandSpc(int spcID);
 void ccSpcMessageOpenTrapBox();
