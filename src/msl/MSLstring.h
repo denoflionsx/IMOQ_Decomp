@@ -3,12 +3,14 @@
 #define MSL_LIB_MSL_STRING
 
 #include "msl/RefCountedPtrArray.h"
+#include "msl/stringfwd"
 #include "string.h"
 
 namespace std {
 class _MSLstring {
 public:
     _MSLstring(const char* value);
+    _MSLstring(const string& value);
     const char* c_str() const;
 
 private:

@@ -3170,9 +3170,11 @@ implementation and an array-delete specialization for exception strings.
 string and its `c_str()` accessor. The period headers make the string's
 reference-counted data and `logic_error`'s message private. They define
 the implicit C-string constructor and `c_str()` inline outside the class.
-The retained `logic_error::what() const throw()` calls the accessor from
-`stdexcept` and emits the same two instructions. Its first line is 22 in
-the reconstruction and 46 in retail.
+MSL's `stringfwd` declares the narrow and wide string types so `stdexcept`
+can take a `const string&` before the full `basic_string` definition.
+The period library defines `_MSLstring(const string&)` in a separate object.
+The retained `logic_error::what() const throw()` calls `c_str()` and emits
+the same two instructions and complete line table as retail, at line 46.
 The narrow and wide stream constructors initialize their base, tie streams
 and configure their buffers. Restoring the facet replacement and stream
 flush paths recovers the compiler's interleaving of RTTI and vtables. The

@@ -1,0 +1,13 @@
+#line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\stringfwd"
+#ifndef MSL_LIB_STRINGFWD
+#define MSL_LIB_STRINGFWD
+
+namespace std {
+template <class T> class allocator;
+template <class T> struct char_traits;
+template <class Char, class Traits, class Allocator> class basic_string;
+typedef basic_string<char, char_traits<char>, allocator<char> > string;
+typedef basic_string<wchar_t, char_traits<wchar_t>, allocator<wchar_t> > wstring;
+}
+
+#endif

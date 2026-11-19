@@ -5,13 +5,37 @@
 
 #include "msl_exception.h"
 #include "msl/MSLstring.h"
+#include "msl/stringfwd"
+
+#ifdef __MWERKS__
+#pragma options align=native
+
+#ifdef _MSL_FORCE_ENUMS_ALWAYS_INT
+#if _MSL_FORCE_ENUMS_ALWAYS_INT
+#pragma enumsalwaysint on
+#else
+#pragma enumsalwaysint off
+#endif
+#endif
+
+#ifdef _MSL_FORCE_ENABLE_BOOL_SUPPORT
+#if _MSL_FORCE_ENABLE_BOOL_SUPPORT
+#pragma bool on
+#else
+#pragma bool off
+#endif
+#endif
+#endif
 
 namespace std {
 class logic_error : public exception {
-    /* 0x4 */ _MSLstring what_;
-
 public:
     explicit logic_error(const char* s)
+        : what_(s)
+    {
+    }
+
+    explicit logic_error(const string& s)
         : what_(s)
     {
     }
@@ -19,6 +43,35 @@ public:
     virtual const char* what() const throw()
     {
         return what_.c_str();
+    }
+
+private:
+    /* 0x4 */ _MSLstring what_;
+}; /* size 0xC */
+
+class domain_error : public logic_error {
+public:
+    explicit domain_error(const char* s)
+        : logic_error(s)
+    {
+    }
+
+    explicit domain_error(const string& s)
+        : logic_error(s)
+    {
+    }
+}; /* size 0xC */
+
+class invalid_argument : public logic_error {
+public:
+    explicit invalid_argument(const char* s)
+        : logic_error(s)
+    {
+    }
+
+    explicit invalid_argument(const string& s)
+        : logic_error(s)
+    {
     }
 }; /* size 0xC */
 
@@ -28,7 +81,35 @@ public:
         : logic_error(s)
     {
     }
+
+    explicit length_error(const string& s)
+        : logic_error(s)
+    {
+    }
+}; /* size 0xC */
+
+class out_of_range : public logic_error {
+public:
+    explicit out_of_range(const char* s)
+        : logic_error(s)
+    {
+    }
+
+    explicit out_of_range(const string& s)
+        : logic_error(s)
+    {
+    }
 }; /* size 0xC */
 }
+
+#ifdef __MWERKS__
+#ifdef _MSL_FORCE_ENABLE_BOOL_SUPPORT
+#pragma bool reset
+#endif
+#ifdef _MSL_FORCE_ENUMS_ALWAYS_INT
+#pragma enumsalwaysint reset
+#endif
+#pragma options align=reset
+#endif
 
 #endif
