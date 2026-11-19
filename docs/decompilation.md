@@ -1901,6 +1901,13 @@ each variable's type reference distinguishes the arrays and puts eight in
 relative retail order, up from six. Across the four files this count rises
 from 83 to 108 of 153. Only the linked `.debug` section changes.
 
+`camera.cpp` and `snow.cpp` include their own headers first. `area07.cpp`,
+`dungeon.cpp`, `libcc3d.cpp` and `system.cpp` get six dependencies directly
+from their public headers. These changes put seven more variable-referenced
+types and four more structural type entries in relative retail order. Every
+function keeps its line addresses, columns and relative line numbers. One
+additional row also matches retail's absolute source line.
+
 Of the 213 linked game and engine file units, 203 have the retail multiset of
 type signatures, including multiplicities. Named types compare by tag and name,
 arrays by bounds and element type, and anonymous types by structure. The ordered

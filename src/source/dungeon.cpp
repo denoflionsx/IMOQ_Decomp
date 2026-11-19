@@ -15,7 +15,6 @@
 #include "source/world_man.h"
 #include "source/water.h"
 #include "system/libccs2.h"
-#include "system/libcc3d.h"
 #include "system/system.h"
 #include "system/libccs.h"
 #include "system/font.h"

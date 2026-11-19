@@ -2,7 +2,6 @@
 #define LIBCC3D_IMPL
 
 #include "cchalt.h"
-#include "libvu0.h"
 #include "math.h"
 #include "system/syshelper.h"
 #include "system/anmctrl.h"
