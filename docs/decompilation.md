@@ -1564,7 +1564,7 @@ controller constructor outside its class makes MWCC emit its packet-controller
 destructor before `GetSceneStream`. Both `Func_str8000` and `Func_str8800`
 then inherit the same 0x40 restore expression. The scene threads still inline
 the constructor. Four stack-restore differences
-remain alongside the 28 functions with different rendered records. All 7,917
+remain alongside the 27 functions with different rendered records. All 7,917
 file-scope variables have their retail names, linkage, types and storage
 locations, including stripped locations. Their order agrees in 214 of 215 files.
 Only `fellow.cpp` differs.
@@ -1701,12 +1701,13 @@ the file's type records changed, along with references to those records in
 Of the 213 linked game and engine file units, 202 have the retail multiset of
 type signatures, including multiplicities. Named types compare by tag and name,
 arrays by bounds and element type, and anonymous types by structure. The ordered
-graph check also compares the member records and their reference targets. Eight units emit
-the signatures in retail order. Seven reproduce the ordered records and their
-type-reference targets. These are `oakdebug`, `evWav2`, `evWav4`, `skilltbl`,
+graph check also compares the member records and their reference targets. Eight units
+reproduce the ordered records and their type-reference targets.
+These are `oakdebug`, `evWav2`, `evWav3`, `evWav4`, `skilltbl`,
 `charitem`, `BossSkilltbl` and `mailtblp`.
-`evWav3` has the ordered signatures but refers to distinct, equal-shaped array
-entries. `charitem.cpp` and `BossSkilltbl.cpp` get their declarations through
+`evWav3` includes its public table declarations and infers each array's
+size from its single null initializer. This makes each of its three variables
+reference the correct one-element array type. `charitem.cpp` and `BossSkilltbl.cpp` get their declarations through
 their own headers. The reply and message tables in `mailtblp` infer their
 294 and 326 entries from their initializers. In
 `pgbreed.cpp`, `paramCalc` passes its six-element result array to an ordinary
@@ -1966,9 +1967,11 @@ A local tested in a condition (`(data = material)`) keeps its own register, whil
 inside the block (`if (material) { data = material; ...`) merges as in `ccMmat::Duplicate`.
 Literal arguments retail recorded through locals were assigned in the argument list
 (`ccBossEffNeedleCreate(npos, 0.0f, v = 50.0f, vr = 0.3f, ...)`); assigning them first
-loads those literals ahead of the call's own. The four `const float` locals of
-`ccEffect::Main` load from the literal pool as retail does but get no record, where retail
-has one; a plain `float` gets the record and loads with `lui`, so they are still open.
+loads those literals ahead of the call's own. In effects 7 and 171,
+`ccEffect::Main` calculates the zoom factor in `sc` before applying it to the
+scale vector. The two applications recover individual retail line entries at
+offsets 0x550 and 0x5C8. All 304 parameter and local records in the function
+now match in order, type and location.
 
 Locals that inline assembly reads are recorded in `r2` when they are operands of a
 GCC-style `__asm__` statement; an MWCC `asm {}` block that names them gives them registers,

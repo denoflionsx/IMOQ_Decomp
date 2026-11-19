@@ -1093,24 +1093,24 @@ void ccEffect::Main()
         break;
     }
     case 7: {
-        float sc;
         float zoomRate = 0.9f;
         float zoomRate2 = 0.03f;
         int fadeOutTime = 10;
+        float sc;
 
-        sc = 0.0f; // UNUSED: for DWARF
-        sceVu0ScaleVector(scale, oneVector, 1.0f + static_cast<float>(cnt) * (zoomRate - zoomRate2 * static_cast<float>(cnt)));
+        sc = 1.0f + static_cast<float>(cnt) * (zoomRate - zoomRate2 * static_cast<float>(cnt));
+        sceVu0ScaleVector(scale, oneVector, sc);
         FadeOut(fadeOutTime, lifeTime);
         break;
     }
     case 171: {
-        float sc;
         float zoomRate = 2.9f;
         float zoomRate2 = 0.03f;
         int fadeOutTime = 10;
+        float sc;
 
-        sc = 0.0f; // UNUSED: for DWARF
-        sceVu0ScaleVector(scale, oneVector, 1.0f + static_cast<float>(cnt) * (zoomRate - zoomRate2 * static_cast<float>(cnt)));
+        sc = 1.0f + static_cast<float>(cnt) * (zoomRate - zoomRate2 * static_cast<float>(cnt));
+        sceVu0ScaleVector(scale, oneVector, sc);
         FadeOut(fadeOutTime, lifeTime);
         break;
     }
