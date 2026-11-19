@@ -63,9 +63,11 @@ Across all 215 files, the same declaration mappings preserve all 18,068 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 2,249 of 4,397 line tables. Six tables match byte
-for byte, covering startup, the four linked CodeWarrior bridge functions and
-`ROOTTOWN::GetHeight`. The eight Ryu Book displays include all 1,033 retail row
+All row addresses agree in 2,250 of 4,397 line tables. Ten tables match byte
+for byte, covering startup, the four linked CodeWarrior bridge functions,
+`ROOTTOWN::GetHeight`, `FIELD::~FIELD`, `FOBJECT::Draw`,
+`ccAddRequestFileListGameOver` and `ccThGameOverDelete`.
+The eight Ryu Book displays include all 1,033 retail row
 addresses and 84 additional rows.
 Run `python tools/compare_debug.py --detail --list` for the
 remaining differences in `.debug` and `.line`.

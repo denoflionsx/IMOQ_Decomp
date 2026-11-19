@@ -1,5 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\gameover.cpp"
 #include "source/gameover.h"
+
 #include "source/calc.h"
 #include "source/dungeon.h"
 #include "source/filelib.h"
@@ -8,7 +9,9 @@
 #include "source/mother.h"
 #include "source/sndlib.h"
 #include "source/world_man.h"
+
 #include "stdlib.h"
+
 #include "system/fade.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
@@ -23,18 +26,16 @@ static ccFileList GameOverFileList[2] = {
     { -1, 0 },
 };
 
-static void ccThGameOverDelete(void* data);
-
 void ccAddRequestFileListGameOver()
 {
+    // Game control releases the game-over thread after OVER.CCS has loaded.
     ccLoadFLAdd(GameOverFileList);
 }
 
+// The thread owns the noise effect until its deletion callback runs.
 static void ccThGameOverDelete(void* data)
 {
-    ccGameOverNoise* noiz;
-
-    noiz = (ccGameOverNoise*)data;
+    ccGameOverNoise* noiz = static_cast<ccGameOverNoise*>(data);
     delete noiz;
 }
 

@@ -1,10 +1,10 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\field.cpp"
 #include "source/field.h"
+
 #include "cchalt.h"
 #include "libvu0.h"
 #include "source/world_man.h"
 #include "system/libcc3d.h"
-#include "system/sysmem.h"
 
 // FAKEMATCH
 static double DroppedDouble(double a, double b)
@@ -17,27 +17,24 @@ FIELD::FIELD()
     int i;
     int j;
 
-    flagx = 0;
-    flagy = 0;
-    chg = 0;
+    chg = flagy = flagx = 0;
     minx = 0.0f;
     miny = 0.0f;
-    maxx = 48000.0f;
-    maxy = 48000.0f;
-    mx = 0;
-    my = 0;
-    for (i = 0; i < 40; i++) {
+    maxx = (sizeof(check) / sizeof(check[0])) * 1200.0f;
+    maxy = (sizeof(check[0]) / sizeof(check[0][0])) * 1200.0f;
+
+    my = mx = 0;
+
+    for (i = 0; i < 40; i++)
         for (j = 0; j < 40; j++) {
             check[i][j] = 0;
             mnt[i][j] = 0;
         }
-    }
 
-    for (i = 0; i < 80; i++) {
+    for (i = 0; i < 80; i++)
         for (j = 0; j < 80; j++) {
             color[i][j][0] = color[i][j][1] = color[i][j][2] = 128.0f;
         }
-    }
 }
 
 FIELD::~FIELD()

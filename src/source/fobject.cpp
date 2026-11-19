@@ -90,8 +90,7 @@ FOBJECT::~FOBJECT()
 
 void FOBJECT::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, char* name, char* anmname)
 {
-    float xpos;
-    float ypos;
+    float xpos, ypos;
 
     if (anmname) {
         anm = new ccAnm;
@@ -116,11 +115,13 @@ void FOBJECT::Draw(float*)
 {
     float len;
     sceVu0FVECTOR lp;
-
     ccTransPosW2P(lp, wp);
     ccTransPosP2W(pos, lp);
+
     len = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
+
     if (clump) {
+        // The clump propagates the fade to its drawable objects.
         clump->SetTransparency(FadeValue(len));
         clump->SetMatrix_PosRotZYX(pos, rot);
         clump->SetHitMatrix(clump);
