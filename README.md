@@ -22,9 +22,9 @@ Code progress includes libraries and excludes assembly fallbacks; it does not me
 
 The linked data bytes match retail in all five images. Objdiff compares 417
 units, including 52 data-only units, and reports four linker alignment gaps.
-It gives exact section credit for 1,314,844 of 2,963,024 data bytes. A
+It gives exact section credit for 1,344,204 of 2,963,024 data bytes. A
 relocatable link that applies the compiler's section alignments raises this
-to 1,552,324 bytes. The per-unit matched code totals are identical in both reports.
+to 1,581,684 bytes. The per-unit matched code totals are identical in both reports.
 
 The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
 All 4,396 function units have their original paths and PC ranges. Decomp-toolkit

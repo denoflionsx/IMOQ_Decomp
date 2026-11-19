@@ -149,6 +149,10 @@ compiler's 17,024-byte `.data` section. All 1,841 pointers in the enemy table
 also target symbol starts. Two packed values need explicit overrides, and three
 byte-string literals need their element type specified. Both objdiff reports
 credit all 143,832 reference bytes for `enemytbl`, including alignment.
+The desktop reply tables `ReMail` and `ReMailp` each hold 294 records. Each
+record contains two integers and three pointers. Splitting the tables as
+32-bit words preserves all 882 pointer relocations per table. Both objdiff
+reports credit the 29,360-byte `.data` section of `mailtbl`.
 The original 365 units still account for 853,816 of
 1,371,036 data bytes, or 1,091,000 after aligning the compiler's sections.
 
