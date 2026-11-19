@@ -46,8 +46,6 @@ inline void CopyVec(float* d, float* s)
     sceVu0CopyVector(d, s);
 }
 
-int ccAISysMsgSendP(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time, int p, void* data);
-
 ccFellow::~ccFellow()
 {
     int n;

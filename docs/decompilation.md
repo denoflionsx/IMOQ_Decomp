@@ -1845,6 +1845,12 @@ retail order, up from 52. Removing `sobj.h` from `roottown.cpp` restores
 one further entry. The desktop sources still need `wavetbl.h`, and the title
 page needs `bbsmsg.h`, to reproduce member definitions in their debug records.
 
+`useitem.cpp` and `fellow.cpp` get the AI message signatures from `personal.h`.
+Their local declarations named the second argument `sender`, a name the function
+definitions give to the third argument. Using the shared declarations puts nine
+more types in retail order in `useitem.cpp`. `menu.cpp` gets `effHeal` and
+`effAfterDrain` from `effect.h`, which puts two more of its types in retail order.
+
 The original January 23, 2002 MWCC 3.0.1 executable produced three distinct
 type orders in three fresh Windows 11 processes compiling the same `world.cpp`.
 They used the same working directory, flags and serialized prefix. All 2,064
@@ -3167,9 +3173,11 @@ The iostream member in CodeWarrior for PlayStation 2 Release 3.01's
 entries, all 63 variables and the four functions the game retained. The
 reconstructed source reproduces the 463 file entries by shape, all 153 type
 signatures, and all four retained functions' code, relocations and attributes.
-It also emits all 63 file-scope variables in retail order, and 60 of the 153
+It also emits all 63 file-scope variables in retail order, and 61 of the 153
 types retain their relative order. The locale implementation and its character
 and conversion facets are defined in `localeimp`, `ctype` and `codecvt`.
+As in the period header, `locale` declares `facet` and `id` and defines both
+classes immediately after its own definition.
 The compiler emits all 146 function debug records from the archive. All 142
 ordinary functions have their original defining header. The four destructor
 thunks inherit the header of the last emitted function, `algorithm` in the

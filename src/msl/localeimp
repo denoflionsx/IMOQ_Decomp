@@ -11,49 +11,52 @@ template <bool b> class __locale_imp;
 
 class locale {
 public:
-    class facet {
-    public:
-        explicit facet(unsigned int refs = 0)
-            : ref_(refs)
-        {
-        }
-
-        virtual ~facet()
-        {
-        }
-
-        void add_ref() const
-        {
-            ++ref_;
-        }
-
-        facet* rem_ref() const
-        {
-            return --ref_ == 0 ? const_cast<facet*>(this) : 0;
-        }
-
-        /* 0x4 */ mutable unsigned int ref_;
-    }; /* size 0x8 */
-
-    class id {
-    public:
-        id()
-        {
-        }
-
-        // Numbered on first use
-        unsigned int get();
-
-        /* 0x0 */ unsigned int id_;
-
-        static unsigned int id_count_s;
-    }; /* size 0x4 */
+    class facet;
+    class id;
 
     locale();
     static locale& global();
 
     /* 0x0 */ _RefCountedPtr<__locale_imp<true> > imp_;
 }; /* size 0x8 */
+
+class locale::facet {
+public:
+    explicit facet(unsigned int refs = 0)
+        : ref_(refs)
+    {
+    }
+
+    virtual ~facet()
+    {
+    }
+
+    void add_ref() const
+    {
+        ++ref_;
+    }
+
+    facet* rem_ref() const
+    {
+        return --ref_ == 0 ? const_cast<facet*>(this) : 0;
+    }
+
+    /* 0x4 */ mutable unsigned int ref_;
+}; /* size 0x8 */
+
+class locale::id {
+public:
+    id()
+    {
+    }
+
+    // Numbered on first use
+    unsigned int get();
+
+    /* 0x0 */ unsigned int id_;
+
+    static unsigned int id_count_s;
+}; /* size 0x4 */
 
 inline unsigned int locale::id::get()
 {

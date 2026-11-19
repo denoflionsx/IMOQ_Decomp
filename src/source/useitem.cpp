@@ -1,5 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\useitem.cpp"
 #include "string.h"
+#include "source/personal.h"
 #include "source/boss.h"
 #include "source/calc.h"
 #include "source/ccSaveData.h"
@@ -205,7 +206,6 @@ char* epitaphStrM3[2] = {
     "#R\x82\xC8\x82\xA2\x81I\0",
 };
 
-int ccAISysMsgSend(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time);
 void ccPuccigusoStart(int num);
 static void ccEpitaphMsg(char** estr0, int mn);
 

@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\menu.cpp"
+#include "source/effect.h"
 #include "source/evmng.h"
 #include "source/itemlist.h"
 #include "source/shoplist.h"
@@ -128,9 +129,7 @@ static inline void SetConditionNum(ccChar* c, int n)
     c->conditionNum = n;
 }
 
-class ccEffect* effHeal(ccChar* target, int level);
 class ccEffect* effSkillStartEffect(ccChar* tp, int atr, int sw);
-class ccEffect* effAfterDrain(ccChar* target, int size);
 static char** ccCheckMenuFaceName(int n);
 static char** ccCheckMenuFaceNameParty(int num);
 static void ccThStrPartyDelete(void* t);
