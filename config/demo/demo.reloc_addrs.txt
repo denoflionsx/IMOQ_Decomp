@@ -1,0 +1,18 @@
+// Character message tables live in GCMN.
+rom:0xD4FC reloc:MIPS_32 symbol:spcMsg1
+rom:0xD558 reloc:MIPS_32 symbol:spcMsg2
+rom:0xD5B4 reloc:MIPS_32 symbol:spcMsg3
+rom:0xD610 reloc:MIPS_32 symbol:spcMsg4
+rom:0xD66C reloc:MIPS_32 symbol:spcMsg5
+rom:0xD6C8 reloc:MIPS_32 symbol:spcMsg6
+rom:0xD724 reloc:MIPS_32 symbol:spcMsg7
+rom:0xD780 reloc:MIPS_32 symbol:spcMsg8
+rom:0xD7DC reloc:MIPS_32 symbol:spcMsg9
+rom:0xD838 reloc:MIPS_32 symbol:spcMsg10
+rom:0xD894 reloc:MIPS_32 symbol:spcMsg11
+rom:0xD8F0 reloc:MIPS_32 symbol:spcMsg12
+rom:0xD94C reloc:MIPS_32 symbol:spcMsg13
+rom:0xD9A8 reloc:MIPS_32 symbol:spcMsg14
+rom:0xDA04 reloc:MIPS_32 symbol:spcMsg15
+rom:0xDA60 reloc:MIPS_32 symbol:spcMsg16
+rom:0xDABC reloc:MIPS_32 symbol:spcMsg17

@@ -14,6 +14,7 @@ options:
   build_path: build
   ld_script_path: build/DEMO.PRG.ld
   symbol_addrs_path: [config/demo/demo.symbol_addrs.txt, config/main.symbol_addrs.txt, config/undefined_syms.txt]
+  reloc_addrs_path: config/demo/demo.reloc_addrs.txt
   undefined_funcs_auto_path: build/undefined_funcs_auto_demo.txt
   undefined_syms_auto_path: build/undefined_syms_auto_demo.txt
   global_vram_start: 0x100000
@@ -61,6 +62,7 @@ segments:
   - [0xd400, .data, source/demo]
   - {start: 0xd480, type: data, name: source/chartbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/chartbl.cpp, section: .data, linker_section_order: .data}
+  - {start: 0xdaf8, type: data, name: padding/chartbl, linker_entry: false}
   - [0xdb00, .data, source/DataControl]
   - [0xdb40, .data, source/opening]
   - [0xdb90, .data, source/mpeg]

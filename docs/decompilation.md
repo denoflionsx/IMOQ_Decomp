@@ -1573,8 +1573,20 @@ names and boundaries of both helpers are unknown. Defining the scene-effects
 controller constructor outside its class makes MWCC emit its packet-controller
 destructor before `GetSceneStream`. Both `Func_str8000` and `Func_str8800`
 then inherit the same 0x40 restore expression. The scene threads still inline
-the constructor. Four stack-restore differences remain alongside the 21
-functions with different rendered records. All 7,917 file-scope variables have
+the constructor. Four stack-restore differences remain alongside the 16
+functions with different rendered records. The four stack descriptors already
+differ in the raw compiler objects. Each thread has one definition across
+the 424 native link inputs, and each machine stack frame matches retail.
+In a two-input control, changing link order made MWLD select the inline or
+template function's code and its own debug descriptor together.
+
+The original January 2002 compiler reproduces the same local-variable
+differences in all 16 functions when given the current sources, flags and
+serialized prefix. Fifteen also retain the same instructions. The unextended
+compiler changes instruction placement in `GateMenu`, whose float literals
+use the recorded `stale_hascall` settings in the normal build.
+
+All 7,917 file-scope variables have
 their retail names, linkage, types and storage locations, including stripped
 locations. All 215 files emit them in retail order.
 Attribute `0x230` lists each function's references to those variables in order.

@@ -165,7 +165,7 @@ retail pointer relocations. In `enemyL`, `eld1DustInfo` and `elBrParam`
 contain only numeric fields. Marking these two symbols `can_reference:false`
 preserves the paired shorts at four sites that the splitter inferred as pointers.
 
-The `Data-only units` category covers 52 linked source units with 1,591,808
+The `Data-only units` category covers 52 linked source units with 1,591,800
 bytes of Splat data fragments. Their references contain zero executable bytes.
 `datatbl` and `LvUpPar` reproduce their 45,972 and 648 bytes of `.data`.
 In `skillTbl`, all 750 pointers target symbol starts. The same setting preserves
@@ -181,13 +181,25 @@ reports credit the 29,360-byte `.data` section of `mailtbl`.
 The original 365 units still account for 853,816 of
 1,371,036 data bytes, or 1,091,000 after aligning the compiler's sections.
 
-The `Linker alignment padding` category retains four verified gaps as
-reference-only objects. The next 16-byte-aligned inputs after `datatbl` and
-`LvUpPar` leave 12 and 8 bytes, respectively. The nine sound DMA globals
+The `Linker alignment padding` category retains five verified gaps as
+reference-only objects. The next 16-byte-aligned inputs after `datatbl`,
+`LvUpPar` and the demo character table leave 12, 8 and 8 bytes, respectively.
+The demo table contains 17 message pointers into GCMN. Each initializer
+has a named `R_MIPS_32` relocation in the retail ELF. The nine sound DMA globals
 contribute 36 bytes before a 36-byte gap to the next 64-byte-aligned input.
 The `errno` input contributes four bytes of COMMON storage and ends at
 `0x400784`, followed by 124 bytes of alignment padding at the end of the program.
-All 180 padding bytes remain in the denominator and receive zero matching credit.
+All 188 padding bytes remain in the denominator and receive zero matching credit.
+
+Run `python tools/verify_data.py` from a completed native build to check
+the initialized data emitted by C and C++ directly. For each link input the
+verifier finds its raw compiler output through the Ninja build rule, compares
+the fragment and its relocations, then locates it using the native link map.
+It resolves pointers from the input symbols and addends, checks the linked
+relocation targets, and compares the resulting bytes at the same addresses in
+the native and retail images. The 42,245 input pointers include one reference
+to the linker-defined `_end` in the SDK's reset code. MWLD resolves that word
+while writing the image.
 
 Export one unit's comparison from the command line:
 
