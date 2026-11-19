@@ -213,18 +213,6 @@ static inline int DeadOf(ccChar* p)
     return p->condition.dead;
 }
 
-static inline void CopyMsg(ccAISysMsg* d, ccAISysMsg* s)
-{
-    d->name = s->name;
-    d->param = s->param;
-    d->pointer = s->pointer;
-    d->state = s->state;
-    d->sender = s->sender;
-    d->receiver = s->receiver;
-    d->priority = s->priority;
-    d->deliveryTime = s->deliveryTime;
-}
-
 static inline unsigned char GhostOf(ccSpcChar* p)
 {
     return p->ghostFlag;
@@ -5968,7 +5956,7 @@ int ccAISystem::SendMessage(ccAISysMsg* m)
     }
 
     if (result) {
-        CopyMsg(&msgHistory[historyTop], m);
+        msgHistory[historyTop] = *m;
         if (++historyTop >= 16) {
             historyTop = 0;
         }

@@ -206,3 +206,11 @@ rom:0x251190 reloc:MIPS_NONE symbol:none
 // Packed enemy ID/level and attack/defense pairs.
 rom:0x20C87C reloc:MIPS_NONE symbol:none
 rom:0x20F9A0 reloc:MIPS_NONE symbol:none
+
+// Packed equipment level and skill pairs.
+rom:0x23EF48 reloc:MIPS_NONE symbol:none
+rom:0x23F5C0 reloc:MIPS_NONE symbol:none
+rom:0x23F770 reloc:MIPS_NONE symbol:none
+rom:0x23F800 reloc:MIPS_NONE symbol:none
+rom:0x23FA88 reloc:MIPS_NONE symbol:none
+rom:0x244014 reloc:MIPS_NONE symbol:none

@@ -1622,11 +1622,10 @@ The desktop's new-icon draw routine stores the new-mail and new-web query
 results in `tp0` and `tp1`. Computing the pulse color directly preserves
 both notification records and removes two extra line rows.
 
-`ccMenuCtrl::RecordMenu` reads the full save result into `pns`. The low twelve
-bits in `pn` select the result code. Separate checks for the wait counter and
-save result, and for the code and process state, reproduce two missing line
-addresses. All 179 retail addresses are present. Twelve extra addresses remain,
-and MWCC records `pn` in `s1` where retail records `v0`.
+`ccMenuCtrl::RecordMenu` keeps the full save result in `pn` for comparison
+with the previous result. It uses `pns` first for the low twelve result bits,
+then for the prompt flags in bits 12 and 13. This reproduces all twelve local
+records and all 179 retail row addresses. Seven extra row addresses remain.
 
 `ccMenuCtrl::StatusMenuDisp` initializes the party slot and page counter
 separately. It reuses the typed party-member parameter and the equipment
@@ -4474,6 +4473,23 @@ force fields' `force` and landmarks' `pos`, are `sceVu0FVECTOR`; the dump record
 as `float[4]`. `navitbl`'s eight-byte `mainLine26` and the voice tables' small pointers
 live in main's small data, which main's layout places from the compiled objects.
 Every declaration links at its DWARF address, and all five image hashes pass.
+
+The 52 compiler inputs with an empty `.text` include 51 with initialized
+data and one that provides the four-byte COMMON symbol `errno`. The native
+maps place each input section in its actual image. Within that section, the
+compiler fragments' sizes and alignments locate the individual payloads.
+Their scalar bytes and 25,800 relocated pointer words reproduce 1,485,713
+bytes in the five retail images. Inter-fragment alignment accounts for
+another 105,811 bytes. The payload count also excludes discarded fragments,
+COMMON storage and seven executable initializer bodies.
+
+The ten equipment tables contain 1,987 relocated pointer fields. Each points
+to the beginning of its target symbol. Splitting `equipmentHeadTbl` into
+words preserves both pointers in each of its 69 records. Six packed
+level-and-skill pairs have the same numeric values as symbol addresses. Both
+the retail and compiler relocation tables skip those six words. These
+declarations reproduce the 54,256-byte writable
+equipment section in objdiff.
 
 `evtbl` (main) and `BossSkilltbl` (GCMN) also own their string literals, whose pool
 order follows the tables' first uses; MWCC shares the two strings `evtbl` repeats.

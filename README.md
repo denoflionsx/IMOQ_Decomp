@@ -22,9 +22,12 @@ Code progress includes libraries and excludes assembly fallbacks; it does not me
 
 The linked data bytes match retail in all five images. Objdiff compares 417
 units, including 52 data-only units, and reports four linker alignment gaps.
-It gives exact section credit for 1,344,204 of 2,963,024 data bytes. A
+It gives exact section credit for 1,398,460 of 2,963,024 data bytes. A
 relocatable link that applies the compiler's section alignments raises this
-to 1,581,684 bytes. The per-unit matched code totals are identical in both reports.
+to 1,635,940 bytes. The per-unit matched code totals are identical in both reports.
+Following the 52 data-only inputs through the native link maps independently
+verifies 1,485,713 initialized bytes, including 25,800 pointer relocations.
+This count excludes inter-fragment padding and uninitialized storage.
 
 The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
 All 4,396 function units have their original paths and PC ranges. Decomp-toolkit
@@ -36,14 +39,15 @@ All 23,104 compiler-generated literal objects have their retail addresses and si
 All 7,917 file-scope variables have their retail names, types, linkage and storage,
 and all 215 files emit them in retail order. MSL's
 iostream has all 153 retail types and emits all 63 file-scope variables,
-including RTTI and vtables, in retail order.
+including RTTI and vtables, in retail order. All 120 named class, struct,
+union and enum definitions in that file also match.
 
 All 26,494 named class, struct, union and enum definitions in the 213 game and
 engine files match, including repeated names, member types and layouts. Of those
 files, 202 emit the retail type signatures with the correct multiplicities. The
 other eleven are short by 24 unreferenced array entries in total. Eight files
 emit the full sequence in retail order, including the references between entries.
-All row addresses agree in 2,226 of 4,397 line tables. Six tables match byte
+All row addresses agree in 2,228 of 4,397 line tables. Six tables match byte
 for byte, covering startup, the four linked CodeWarrior bridge functions and
 `ROOTTOWN::GetHeight`.
 Run `python tools/compare_debug.py --detail --list` for the

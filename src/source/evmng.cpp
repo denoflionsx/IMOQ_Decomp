@@ -6280,8 +6280,7 @@ int ccEvent::AddTarget(ccEvTarget* e)
         ccEvTarget* t = GetTarget(i);
 
         if (t->type == -1) {
-            t->type = e->type;
-            t->code = e->code;
+            *t = *e;
             ret = 0;
             break;
         }
@@ -6357,8 +6356,7 @@ void ccEvent::AddAreaCode(ccEvAreaCode* e)
         ccEvAreaCode* ac = GetAreaCode(i);
 
         if (ac->code < 0) {
-            ac->code = e->code;
-            ac->except = e->except;
+            *ac = *e;
             break;
         }
     }
