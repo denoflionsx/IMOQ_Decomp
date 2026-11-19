@@ -1805,6 +1805,12 @@ For `spcchat`, `LvUpPar` and `fetbl`, the bucket offsets that would reproduce
 each unit's retail order have no common value. The original source command-line
 paths also leave those three type sequences unchanged.
 
+Fourteen game sources include their own header first. This reproduces 41 more
+entries in relative retail order, including eight in `effect.cpp` and six in
+`desktop.cpp`. For each of the fourteen compiler objects, every section except
+`.debug` and its relocations has identical contents, including the symbol table
+and all line tables. The complete ordered type graphs still differ in these files.
+
 The original January 23, 2002 MWCC 3.0.1 executable produced three distinct
 type orders in three fresh Windows 11 processes compiling the same `world.cpp`.
 They used the same working directory, flags and serialized prefix. All 2,064

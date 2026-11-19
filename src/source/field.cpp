@@ -1,7 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\field.cpp"
+#include "source/field.h"
 #include "cchalt.h"
 #include "libvu0.h"
-#include "source/field.h"
 #include "source/world_man.h"
 #include "system/libcc3d.h"
 #include "system/sysmem.h"

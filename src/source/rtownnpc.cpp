@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\rtownnpc.cpp"
+#include "source/rtownnpc.h"
 #include "libvu0.h"
 #include "math.h"
 #include "system/libcc3d.h"
@@ -16,7 +17,6 @@
 #include "source/mother.h"
 #include "source/player.h"
 #include "source/roottown.h"
-#include "source/rtownnpc.h"
 #include "source/world_man.h"
 #include "string.h"
 #include "source/sndlib.h"

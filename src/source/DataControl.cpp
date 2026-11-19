@@ -1,7 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\DataControl.cpp"
+#include "source/DataControl.h"
 #include "stdio.h"
 #include "string.h"
-#include "source/DataControl.h"
 #include "source/ccSaveData.h"
 #include "source/mother.h"
 #include "source/sdmng.h"

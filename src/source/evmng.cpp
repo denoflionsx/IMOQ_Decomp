@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\evmng.cpp"
+#include "source/evmng.h"
 #include "cchalt.h"
 #include "source/common.h"
 #include "source/desktop_flags.h"
@@ -51,7 +52,6 @@
 #include "source/spc.h"
 #include "source/book.h"
 #include "source/boss.h"
-#include "source/evmng.h"
 #include "source/evmsg.h"
 #include "source/evtbl.h"
 #include "source/menumsg.h"

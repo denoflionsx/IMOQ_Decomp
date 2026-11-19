@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\effect.cpp"
+#include "source/effect.h"
 #include "cchalt.h"
 #include "libvu0.h"
 #include "source/common.h"
@@ -26,7 +27,6 @@
 #include "system/libhit.h"
 #include "source/player.h"
 #include "source/effect2.h"
-#include "source/effect.h"
 #include "source/vector.h"
 #include "source/skill.h"
 

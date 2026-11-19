@@ -1,11 +1,11 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\fractal.cpp"
+#include "source/fractal.h"
 #include "math.h"
 #include "string.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "source/calc.h"
 #include "source/camera.h"
-#include "source/fractal.h"
 #include "source/player.h"
 #include "source/world_man.h"
 

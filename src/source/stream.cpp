@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\stream.cpp"
+#include "source/stream.h"
 #include "cchalt.h"
 #include "string.h"
 #include "source/ccSaveData.h"
@@ -6,7 +7,6 @@
 #include "source/mother.h"
 #include "source/sndlib.h"
 #include "source/strdemo.h"
-#include "source/stream.h"
 #include "source/strtbl.h"
 #include "system/cdvd.h"
 #include "system/libcc3d.h"
