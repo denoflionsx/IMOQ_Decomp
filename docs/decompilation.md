@@ -1690,8 +1690,10 @@ Of the skill file's 426 type entries, 55 retain their relative order, down from 
 In scene decoding and draw setup, calls to `SetTransparency`, `SetTransMatrix`
 and `GetWorldPos` account for 24 excess row addresses across eleven functions.
 Each call covers the operations retail associates with a single source line.
-The retained MSL vector bounds check reports the error through the SDK's
-`__msl_error` inline. The diagnostic print and abort share one call-site row.
+The game's `vector::at` uses the MSL exception setting. With exceptions off,
+the diagnostic print and abort in `__msl_error` share one call-site row. With
+exceptions on, the bounds check throws `out_of_range`. The linked word-vector
+instantiation reproduces the addresses, columns and line spacing of all six rows.
 
 `MailList_control::ResWindow` takes its tile dimensions from the supplied
 `RECT` or the reply window's saved rectangle. MWCC splits the selected width
@@ -1752,7 +1754,7 @@ All 4,612 compilation units and 4,397 line tables appear in retail order, and
 each line table starts at its retail PC. Eleven tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 523 tables match.
+the zero end marker. Under that comparison, 524 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
@@ -3246,9 +3248,14 @@ insertion records the old position and data pointer, allocates through the
 stored allocator, copies both ranges and releases the old allocation with its
 old capacity. This puts `olddata` and `newsize` in their recorded register
 `r2`. All 872 instruction bytes, relocation targets and native function
-attributes now agree with the shipped MSL member. The reconstructed insertion
-still uses its two marked branch idioms. It emits 31 line rows, with 28 of the
-30 retail row addresses present.
+attributes agree with the shipped MSL member. With the capacity growth loop in
+C++, insertion emits all 30 retail line-row addresses. The branch-likely that
+gives an empty vector its initial capacity still uses inline assembly.
+
+Compiling the complete period MSL headers with the released 3.0.1 compiler
+matches machine code and relocations for 130 of the 163 archive functions.
+Applying the same initial-capacity branch to that source raises the count to
+131. Those are the same 131 functions that match in the reconstructed source.
 
 The static initializer comes from the explicit `ctype<wchar_t>` instantiation, whose
 facet id has an empty inline constructor, so `__sinit_iostream.cpp` only sets the

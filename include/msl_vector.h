@@ -4,6 +4,9 @@
 #define MSL_VECTOR_H
 
 #include "msl_config.h"
+#ifndef _MSL_NO_EXCEPTIONS
+#include "msl/stdexcept"
+#endif
 
 namespace Metrowerks {
 template <bool> class compile_assert;
@@ -88,11 +91,13 @@ public:
 
 template <class T, class Allocator> T& __vector_pod<T, Allocator>::at(unsigned int n)
 {
-    if (n >= size_) {
+    if (n >= size_)
+#ifndef _MSL_NO_EXCEPTIONS
+        throw out_of_range("vector::at index out of range");
+#else
         __msl_error("vector::at index out of range");
-    }
-
-    return data_[n];
+#endif
+    return *(data_ + n);
 }
 
 template <class T>
