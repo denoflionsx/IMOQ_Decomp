@@ -37,11 +37,17 @@ Run `python tools/verify_data.py` after a native build to repeat both checks.
 The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
 All 4,396 function units have their original paths and PC ranges. Decomp-toolkit
 renders 4,391 identically. Direct comparison of the DWARF attributes agrees
-after resolving references. Five function records still differ across
-`Audio_control::SimplePlayStream`, `BOOK::Disp03`, `BOOK::Disp04`,
-`ccMenuCtrl::GateMenu` and `ccAI::ActInDungeon`.
-All 4,396 stack-restore records match, including
+after resolving references. All 4,396 stack-restore records match, including
 where the attribute is absent. All 4,396 global-reference lists match in order.
+Five function records differ in one local each.
+
+| Function | Local | Retail DWARF | Build DWARF |
+| --- | --- | --- | --- |
+| `Audio_control::SimplePlayStream` | `tsmStrm` | `$v0` | `$s2` |
+| `BOOK::Disp03` | `message` | Absent | `$s1` |
+| `BOOK::Disp04` | `message` | Absent | `$s1` |
+| `ccMenuCtrl::GateMenu` | `z` | Absent | `$a1` |
+| `ccAI::ActInDungeon` | `bp` | `$s1` | `$v0` |
 
 All 23,104 compiler-generated literal objects have their retail addresses and sizes.
 All 7,917 file-scope variables have their retail names, types, linkage and storage,

@@ -1726,8 +1726,8 @@ and `ccKanji::Disp` reads a pair of colors. Using the records and arrays preserv
 the instructions and each function's retail local list. The vector animation
 decoder likewise reads a count header and a three-float value. The material
 controller reads a packed flag word, stores all 32 bits and uses the same word
-to select the U and V animation controllers. The float and color decoders still
-differ in the debug locations of their values.
+to select the U and V animation controllers. The float and color decoders also
+reproduce the debug locations of their values.
 
 All 26 linked functions in `ringbuff.cpp` emit their 259 retail row addresses
 in order. The constructor and reset routine clear each pair of buffer pointers
@@ -2242,6 +2242,13 @@ A field or dungeon AI executing a queued skill passes `chatCmdSkill` and
 through `UseCommandSkill`. This recovers the full `ActInField` function record
 and removes the extra `result` local from `ActInDungeon`. Both retain their
 instructions and line addresses. The helper name is inferred.
+
+In `ActInDungeon`, MWCC's global common-subexpression pass keeps `this->bodyPtr`
+in a temporary in `$s1`. The `bp` local gets `$v0` in DWARF. Reading the
+initial condition through `bp->GetCondition()`, as `ActInField` does, makes
+`bp` live in `$s0`. It exchanges `$s0` and `$s1` in 81 of the function's 1,382
+instruction words. The other words and all row addresses stay the same.
+
 A merged `flag` holding an extern call's result came through an inline (SetDoor's
 `CheckActiveDoor`); ccSoilSummonsElement's `speed` uses the file's `ElementSpeedX`.
 
@@ -5684,6 +5691,14 @@ for `void (*)(ccTscb*)` in `system/thread.h`. It writes `num` to
 the named local in `$v0` in the debug record. A compiler temporary holds the
 thread pointer until deletion. The instructions and the function record match
 retail.
+
+`Audio_control::SimplePlayStream` uses the same callback. The typed overload
+recovers the `$v0` record for `tsmStrm`, but it exchanges the saved registers
+for the thread and stream number in seven instructions. In a separate build,
+returning the thread from an inline parameter setter gives every local its
+retail register. That build stores the stream number before copying the thread
+pointer to `$s2`. Retail makes the copy first. Those are the only two instruction
+words that differ in the 328-byte function.
 
 `effPhysicalSkillHitShockWave` and the `ROOTTOWN02` constructor are plain source
 whose constant-argument orders their lists state. The constructor's map frame goes
