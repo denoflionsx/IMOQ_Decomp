@@ -129,7 +129,6 @@ static inline void SetConditionNum(ccChar* c, int n)
     c->conditionNum = n;
 }
 
-class ccEffect* effSkillStartEffect(ccChar* tp, int atr, int sw);
 static char** ccCheckMenuFaceName(int n);
 static char** ccCheckMenuFaceNameParty(int num);
 static void ccThStrPartyDelete(void* t);

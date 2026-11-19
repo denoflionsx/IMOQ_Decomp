@@ -1849,7 +1849,9 @@ page needs `bbsmsg.h`, to reproduce member definitions in their debug records.
 Their local declarations named the second argument `sender`, a name the function
 definitions give to the third argument. Using the shared declarations puts nine
 more types in retail order in `useitem.cpp`. `menu.cpp` gets `effHeal` and
-`effAfterDrain` from `effect.h`, which puts two more of its types in retail order.
+`effAfterDrain` from `effect.h`. The same header declares `effSkillStartEffect`
+alongside the two `effSkillStart` overloads, so the menu and the skill effect
+implementation share one declaration.
 
 The original January 23, 2002 MWCC 3.0.1 executable produced three distinct
 type orders in three fresh Windows 11 processes compiling the same `world.cpp`.
