@@ -420,6 +420,11 @@ skip:
     return result;
 }
 
+static inline int UseCommandSkill(ccAI* ai)
+{
+    return ai->UseSkill(ai->chatCmdSkill, ai->targetPtr);
+}
+
 int ccAI::ActInField()
 {
     ccChar* tt;
@@ -681,9 +686,9 @@ lost:
         }
 
         if (ccSkillRangeCheck(chatCmdSkill, DistanceToTarget(targetPtr) + 50.0f)) {
-            int result = UseSkill(chatCmdSkill, targetPtr);
+            n = UseCommandSkill(this);
 
-            if (result == 1) {
+            if (n == 1) {
                 if (firstTime) {
                     firstTime = 0;
                 }
@@ -696,7 +701,7 @@ lost:
                     ChangeMode(3, 0);
                 }
             }
-            else if (result == 0) {
+            else if (n == 0) {
                 navi.finishFlag = 1;
                 if (bp->CheckAction(0)) {
                     targetFlag = 0;
@@ -1059,9 +1064,9 @@ int ccAI::ActInDungeon()
         }
 
         if (ccSkillRangeCheck(chatCmdSkill, DistanceToTarget(targetPtr) + 50.0f)) {
-            int result = UseSkill(chatCmdSkill, targetPtr);
+            n = UseCommandSkill(this);
 
-            if (result == 1) {
+            if (n == 1) {
                 if (firstTime) {
                     firstTime = 0;
                 }
@@ -1074,7 +1079,7 @@ int ccAI::ActInDungeon()
                     ChangeMode(3, 0);
                 }
             }
-            else if (result == 0) {
+            else if (n == 0) {
                 navi.finishFlag = 1;
                 if (bp->CheckAction(0)) {
                     targetFlag = 0;

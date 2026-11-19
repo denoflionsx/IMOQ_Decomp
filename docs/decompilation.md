@@ -2145,6 +2145,11 @@ so the caller's copy merges: `ccAISystem::SearchQueued(unsigned int)`, typed lik
 A record in the register of a value derived from the local names that value: SetIDOL's `id`
 is the edit ID's number part, written back by `ItemCodeFromEditID(roomdata->itemID, id)`;
 RequestStrPlayGH's `outTbl` and `offset` come back from `GetAfterArea` the same way.
+A field or dungeon AI executing a queued skill passes `chatCmdSkill` and
+`targetPtr` to `UseSkill`. Both callers keep its status in their existing `n`
+through `UseCommandSkill`. This recovers the full `ActInField` function record
+and removes the extra `result` local from `ActInDungeon`. Both retain their
+instructions and line addresses. The helper name is inferred.
 A merged `flag` holding an extern call's result came through an inline (SetDoor's
 `CheckActiveDoor`); ccSoilSummonsElement's `speed` uses the file's `ElementSpeedX`.
 
