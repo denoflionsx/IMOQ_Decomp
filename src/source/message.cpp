@@ -190,8 +190,8 @@ void ccMessage::Disp()
                 }
             }
 
-            iy = (strLine < 4) ? strLine : 3;
-            for (i = 0; i <= iy; i++) {
+            line = (strLine < 4) ? strLine : 3;
+            for (i = 0; i <= line; i++) {
                 if (sf[i] && strClm[i]) {
                     kanji[i]->layer = layer;
                     if (kanjiAlpha) {

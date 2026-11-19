@@ -27,8 +27,8 @@ The per-unit matched code totals are identical in both reports.
 
 The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
 All 4,396 function units have their original paths and PC ranges. Decomp-toolkit
-renders 4,370 identically. Comparing the DWARF attributes directly finds four
-additional stack-restore differences. In total, 4,366 function records match
+renders 4,373 identically. Comparing the DWARF attributes directly finds four
+additional stack-restore differences. In total, 4,369 function records match
 after resolving references. All 4,396 global-reference lists match in order.
 
 All 23,104 compiler-generated literal objects have their retail addresses and sizes.

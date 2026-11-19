@@ -1318,11 +1318,6 @@ static inline char ParticleAnm(int t)
     return particleTbl[t].anm;
 }
 
-static inline void SetEffTransparency(float t, ccEff* e)
-{
-    e->transparency = t;
-}
-
 // Recoloured variants share a base texture via CLUT
 void ccParticle::Setup(ccParticleGenerator* genPtr, int pTex, int patNum, int distCheck)
 {
@@ -1593,19 +1588,21 @@ retry:
         break;
     }
 
-    if (!rt && patNum) {
-        texOffset = rand() % patNum;
-        if (!particleTbl[texture].style) {
-            if (particleTbl[texture].anm == 0 || particleTbl[texture].anm == 1) {
+    if (!rt) {
+        if (patNum) {
+            texOffset = rand() % patNum;
+            if (!particleTbl[texture].style) {
+                if (particleTbl[texture].anm == 0 || particleTbl[texture].anm == 1) {
+                    pTex += texOffset;
+                }
+            }
+            else {
                 pTex += texOffset;
             }
-        }
-        else {
-            pTex += texOffset;
-        }
 
-        rt = 1;
-        goto retry;
+            rt = 1;
+            goto retry;
+        }
     }
 
     anmPat = 0;
@@ -1617,8 +1614,7 @@ retry:
     switch (style) {
     case 0:
         pChar = new ccEff((ccEffChunk*)particleCcsAdrs[texture], 1);
-        tex = (ccEff*)pChar;
-        tex->prim = tex->prim & ~0x20U;
+        static_cast<ccEff*>(pChar)->SetPrim(static_cast<ccEff*>(pChar)->GetPrim() & ~0x20U);
         if (orgCLUT) {
             ((ccEff*)pChar)->tex.clutChunk = (ccClutChunk*)particleCcsAdrs[pTex];
         }
@@ -1641,15 +1637,17 @@ retry:
         break;
     }
 
-    if (particleTbl[texture].pat && (particleTbl[texture].anm == 3 || (!particleTbl[texture].style && particleTbl[texture].anm))) {
-        anmPat = rand() % ((ccEff*)pChar)->patNum;
+    if (particleTbl[texture].pat) {
+        if (particleTbl[texture].anm == 3 || (!particleTbl[texture].style && particleTbl[texture].anm)) {
+            anmPat = rand() % ((ccEff*)pChar)->patNum;
+        }
     }
 
     sn = particleSerialNum++;
-    __asm__ volatile("sq $zero, %0" : "=m"(*(u_long128*)dirc));
-    __asm__ volatile("sq $zero, %0" : "=m"(*(u_long128*)rot));
-    __asm__ volatile("sq $zero, %0" : "=m"(*(u_long128*)offset));
-    __asm__ volatile("sq $zero, %0" : "=m"(*(u_long128*)velocity));
+    ZeroVector(dirc);
+    ZeroVector(rot);
+    ZeroVector(offset);
+    ZeroVector(velocity);
     scale[0] = scale[1] = scale[2] = 1.0f;
     scale[3] = 1.0f;
     transparency = 1.0f;
@@ -1676,7 +1674,8 @@ retry:
     ofstR = 0;
     layer = 0;
     if (style == 0) {
-        SetEffTransparency(color / 2048.0f, (ccEff*)pChar);
+        tex = static_cast<ccEff*>(pChar);
+        tex->transparency = color / 2048.0f;
     }
 }
 

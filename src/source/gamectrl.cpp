@@ -234,9 +234,11 @@ void ccThGameCtrl(ccTscb* tsm)
                 }
                 else {
                     for (i = 0; i < 3; i++) {
-                        if (ccPartyManager.memberChar[i] && ccCheckInAreaCmnd(ccPartyManager.memberChar[i], 0xE0, 6, game->GetInBattleDist())) {
-                            ib = 1;
-                            break;
+                        if (ccPartyManager.memberChar[i]) {
+                            if (ccCheckInAreaCmnd(ccPartyManager.memberChar[i], 0xE0, 6, game->GetInBattleDist())) {
+                                ib = 1;
+                                break;
+                            }
                         }
                     }
                 }
@@ -257,22 +259,31 @@ void ccThGameCtrl(ccTscb* tsm)
             continue;
         }
 
-        if ((ccSys->pad[0].push & saveData->assignPADmap) && eventMng->CheckOperate(13, 0)) {
-            worldman->ChangeMapMode();
-            switch (game->area) {
-            case 0:
-                SetSaveMapMode(saveData, 0, worldman->townMapMode);
-                break;
-            case 1:
-                SetSaveMapMode(saveData, 1, worldman->fieldMapMode);
-                break;
-            case 2:
-                SetSaveMapMode(saveData, 2, worldman->dungeonMapMode);
-                break;
+        int an;
+
+        if (ccSys->pad[0].push & saveData->assignPADmap) {
+            if (eventMng->CheckOperate(13, 0)) {
+                worldman->ChangeMapMode();
+                an = game->GetArea();
+                switch (an) {
+                case 0:
+                    SetSaveMapMode(saveData, 0, worldman->townMapMode);
+                    break;
+                case 1:
+                    SetSaveMapMode(saveData, 1, worldman->fieldMapMode);
+                    break;
+                case 2:
+                    SetSaveMapMode(saveData, 2, worldman->dungeonMapMode);
+                    break;
+                }
             }
         }
 
-        if (!ccPlayerMenuCheck() || ccLoadDispCheck()) {
+        if (!ccPlayerMenuCheck()) {
+            continue;
+        }
+
+        if (ccLoadDispCheck()) {
             continue;
         }
 
@@ -283,15 +294,16 @@ void ccThGameCtrl(ccTscb* tsm)
 
         switch (cmndNum) {
         case 0:
-            if (ccMenu->CheckMenuType() == -1 && (ccMenu->openReqNum & 0xFFF) != 0x4A) {
-                // Unused; original use unknown
-                int an;
+            if (ccMenu->CheckMenuType() != -1) {
+                break;
+            }
+
+            if ((ccMenu->openReqNum & 0xFFF) != 0x4A) {
                 int f;
                 ccCondition* con;
                 int i;
                 int fn;
 
-                an = 0; // UNUSED: for DWARF
                 powOld = pow;
                 pow = ccSys->pad[0].powL;
                 if (!cmndTargetFix) {
@@ -319,59 +331,83 @@ void ccThGameCtrl(ccTscb* tsm)
 
                 if (!((ccSpcChar*)plw.pw)->CheckControlMode()) {
                     if (ccMenu->forbid) {
-                        if (ccMenu->forbidChatExcept && (ccSys->pad[0].push & saveData->assignPADchat) && eventMng->CheckOperate(10, 0)) {
+                        if (ccMenu->forbidChatExcept) {
+                            if (ccSys->pad[0].push & saveData->assignPADchat) {
+                                if (eventMng->CheckOperate(10, 0)) {
+                                    cmndNum = 2;
+                                    OpenMenu(ccMenu, 3, 0);
+                                }
+                            }
+                        }
+                        break;
+                    }
+
+                    if (ccSys->pad[0].push & saveData->assignPADchat) {
+                        if (eventMng->CheckOperate(10, 0)) {
                             cmndNum = 2;
                             OpenMenu(ccMenu, 3, 0);
-                        }
-                    }
-                    else if ((ccSys->pad[0].push & saveData->assignPADchat) && eventMng->CheckOperate(10, 0)) {
-                        cmndNum = 2;
-                        OpenMenu(ccMenu, 3, 0);
-                    }
-                    else if ((ccSys->pad[0].push & saveData->assignPADoption) && eventMng->CheckOperate(12, 0)) {
-                        cmndNum = 3;
-                        OpenMenu(ccMenu, 0xC, 0);
-                    }
-                    else if (ActDisable(con = &cmnd->condition)) {
-                        if (ccMenu->plAttack) {
-                            ccMenu->plAttack = 0;
-                            cmndTargetFix = 0;
-                        }
-                    }
-                    else if ((ccSys->pad[0].push & saveData->assignPADpersonal) && eventMng->CheckOperate(11, 0)) {
-                        cmndNum = 1;
-                        switch (game->area) {
-                        case 0:
-                            i = 0;
-                            break;
-                        case 1:
-                            if ((game->field > 0 && game->field <= 12) || game->field == 0x43 || (game->field == 13 && !eventMng->CheckOperate(14, 0))) {
-                                i = 2;
-                            }
-                            else {
-                                i = 1;
-                            }
-                            break;
-                        case 2:
-                            if (worldman->GetDungeonType() == 8 || worldman->GetDungeonType() == 9) {
-                                i = 1;
-                            }
-                            else {
-                                i = 2;
-                            }
                             break;
                         }
+                    }
 
-                        OpenMenu(ccMenu, i, 0);
+                    if (ccSys->pad[0].push & saveData->assignPADoption) {
+                        if (eventMng->CheckOperate(12, 0)) {
+                            cmndNum = 3;
+                            OpenMenu(ccMenu, 0xC, 0);
+                            break;
+                        }
                     }
-                    else if (con->dead) {
+
+                    con = cmnd->GetCondition();
+                    if (ActDisable(con)) {
                         if (ccMenu->plAttack) {
                             ccMenu->plAttack = 0;
                             cmndTargetFix = 0;
                         }
+                        break;
                     }
-                    else {
-                        if ((ccSys->pad[0].push & saveData->assignPADaction) && eventMng->CheckOperate(9, 0)) {
+
+                    if (ccSys->pad[0].push & saveData->assignPADpersonal) {
+                        if (eventMng->CheckOperate(11, 0)) {
+                            cmndNum = 1;
+                            switch (game->area) {
+                            case 0:
+                                i = 0;
+                                break;
+                            case 1:
+                                an = game->GetField();
+                                if ((an > 0 && an <= 12) || an == 0x43 || (an == 13 && !eventMng->CheckOperate(14, 0))) {
+                                    i = 2;
+                                }
+                                else {
+                                    i = 1;
+                                }
+                                break;
+                            case 2:
+                                if (worldman->GetDungeonType() == 8 || worldman->GetDungeonType() == 9) {
+                                    i = 1;
+                                }
+                                else {
+                                    i = 2;
+                                }
+                                break;
+                            }
+
+                            OpenMenu(ccMenu, i, 0);
+                            break;
+                        }
+                    }
+
+                    if (con->dead) {
+                        if (ccMenu->plAttack) {
+                            ccMenu->plAttack = 0;
+                            cmndTargetFix = 0;
+                        }
+                        break;
+                    }
+
+                    if (ccSys->pad[0].push & saveData->assignPADaction) {
+                        if (eventMng->CheckOperate(9, 0)) {
                             if (!cmndTarget) {
                                 cmndNum = 0;
                                 pl->pauseSW = 0;
@@ -500,8 +536,10 @@ void ccThGameCtrl(ccTscb* tsm)
                                 cmndNum = 0;
                             }
                         }
+                    }
 
-                        if (ccMenu->plAttack && ccSkillCheck(cmnd) != 1) {
+                    if (ccMenu->plAttack) {
+                        if (ccSkillCheck(cmnd) != 1) {
                             ccMenu->plAttack = 0;
                             cmndTargetFix = 0;
                         }
@@ -517,8 +555,7 @@ void ccThGameCtrl(ccTscb* tsm)
         case 5: {
             int ct;
 
-            ct = ccMenu->CheckMenuType();
-            switch (ct) {
+            switch (ct = ccMenu->CheckMenuType()) {
             case -1:
                 cmndNum = 0;
                 pl->pauseSW = 0;

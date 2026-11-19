@@ -1563,7 +1563,7 @@ names and boundaries of both helpers are unknown. Defining the scene-effects
 controller constructor outside its class makes MWCC emit its packet-controller
 destructor before `GetSceneStream`. Both `Func_str8000` and `Func_str8800`
 then inherit the same 0x40 restore expression. The scene threads still inline
-the constructor. Four stack-restore differences remain alongside the 26
+the constructor. Four stack-restore differences remain alongside the 23
 functions with different rendered records. All 7,917 file-scope variables have
 their retail names, linkage, types and storage locations, including stripped
 locations. All 215 files emit them in retail order.
@@ -1592,6 +1592,16 @@ resource. A shared scalar-delete helper removes 44 extra line rows and
 reproduces every row address in all 22 functions. The source lines are
 consistent with either a helper call or a guard and delete on the same line.
 The helper name and its header are inferred.
+
+In `ccMessage::Disp`, `line` holds the bound for drawing the first group of
+text lines. The later pixel coordinate lives in `iy`. The BBS message viewer
+uses `tx` and `ty` for the scrollbar's first texture coordinates and `i`
+to walk the sentences from `startLine`. These uses reproduce both functions'
+retail records. All 52 row addresses in `ccThBBSCtrl::ShowMessage` also match.
+In `ccParticle::Setup`, the effect pointer `tex` receives the final
+transparency write. The retry and animation-pattern checks have separate tests
+for their enable flags. All 166 retail row addresses are present, with four
+extra rows.
 
 `MailList_control::ResWindow` takes its tile dimensions from the supplied
 `RECT` or the reply window's saved rectangle. MWCC splits the selected width
@@ -5206,7 +5216,11 @@ accessors on both sides, which loads the base before the far offset.
 `slti at, x, 13; bnez at` is `x <= 12`; `x < 13` branching on true computes the
 flag into `v0`. `beq body; b top` at the loop's end is a one-case `switch` on the
 menu type, held in the `ct` local that retail records after the command block.
-Retail also records `an` first in that block; its use is not recovered.
+`an` holds the area number when saving the map mode and the field number when
+selecting the personal menu. The input checks test the button and event
+permission separately and leave the command case after handling the input.
+This recovers all 335 retail row addresses. Three extra rows remain at the
+parking loop and two `else if` boundaries.
 
 `ccDeleteCmnd` differs from its plain form only in a register swap between the
 list cursor and the unlink's loads (`v1`/`a0`): the cursor is one virtual

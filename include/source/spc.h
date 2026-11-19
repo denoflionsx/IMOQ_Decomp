@@ -2,6 +2,10 @@
 #ifndef SPC_H
 #define SPC_H
 
+#ifndef COMMON_H
+#include "source/common.h"
+#endif
+
 class ccChar;
 
 ccChar* inviteSpc(int spcID);

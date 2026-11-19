@@ -801,13 +801,16 @@ void ccThBBSCtrl::ShowMessage()
 {
     ccBBSThreadObj* pth;
     ccBBSMsgObj* pmsg;
+    int i;
+    int tx;
+    int ty;
+    int rmin;
+    int rmax;
+    int startLine;
     int lastLine;
     int msgLine;
     int my;
     ccKanji* kanjiTmp;
-    int startLine;
-    int rmin;
-    int rmax;
 
     pth = m_ThreadTbl[m_ThreadPage.index];
     pmsg = pth->m_msgTbl[m_MsgPage.index];
@@ -828,7 +831,9 @@ void ccThBBSCtrl::ShowMessage()
     rmax = pmsg->m_msgList->maxLines + 3;
     m_MsgPage.m_sbLow.SetRange(rmin, rmax);
     m_MsgPage.m_sbLow.SetPos(m_MsgPage.msgStart);
-    m_maskBbs->SetTexPos(16, 16, 1);
+    tx = 16;
+    ty = 16;
+    m_maskBbs->SetTexPos(tx, ty, 1);
     m_maskBbs->SetTexelSize(8, 5);
     SetScaleI(m_maskBbs, 5.0f, m_MsgPage.m_sbLow.m_bLength);
     m_maskBbs->SetDrawPos(472.0f, m_MsgPage.m_sbLow.m_bPos + 225);
@@ -849,11 +854,11 @@ void ccThBBSCtrl::ShowMessage()
     startLine = m_MsgPage.msgStart;
     lastLine = m_MsgPage.msgLast;
     msgLine = 0;
-    for (; startLine < lastLine; startLine++) {
-        if (pmsg->m_sentenceTbl[startLine]) {
+    for (i = startLine; i < lastLine; i++) {
+        if (pmsg->m_sentenceTbl[i]) {
             kanjiTmp = m_MsgPage.m_kMsgTbl[msgLine];
             kanjiTmp->SetDrawPos(48.0f, my);
-            kanjiTmp->Disp(pmsg->m_sentenceTbl[startLine], -1, 1.0f, 1.0f);
+            kanjiTmp->Disp(pmsg->m_sentenceTbl[i], -1, 1.0f, 1.0f);
             msgLine++;
         }
 
