@@ -4224,20 +4224,19 @@ it in leaf methods where the pointer never leaves `$a0`, and so do locals whose
 value a compiler temporary carries: the record is what remains when the
 variable's own node was merged into another or never coloured.
 
-In `DrawMiniMap`, retail assigns both `x` and `y` the same default stack
-location. `ToMiniMapCell` divides each player coordinate by the 300-unit cell
-size. `MiniMapCellIndices` converts the two results to integers on one source
-line, as in retail. Both float records match with `global_optimizer off`.
-All 1,576 instruction bytes and all 60 retail row addresses match. The compiler
-emits 11 additional row addresses.
+`WORLD::DrawMiniMap` divides each player coordinate by the 300-unit cell size.
+`MiniMapCellIndices` converts both results to integers on one source line.
+With the unit's normal optimizer settings, indexing `xpos[1]` and `ypos[1]`
+directly keeps both far-edge addresses live through their wrap checks. The
+compiler emits the retail local records, including the shared default stack
+location for `x` and `y`.
 
-The unresolved records are `px` and `py`, the two pointers that hold the far
-edge addresses through the wrap checks. With global optimization on, direct
-array indexing shares both addresses as retail does. It also shares the two
-scaled offsets across draw calls in saved registers. Retail recomputes
-`subx * 2` and `(suby - 80) * 2` at each of the six calls. With global
-optimization off, direct indexing and reference setters fold the edge writes
-into frame-relative stores. The optimization pragma and pointers remain provisional.
+Retail recomputes `subx * 2` and `(suby - 80) * 2` at each of six draw calls.
+`MiniMapDrawCoordinate` returns a volatile-qualified reference to keep MWCC
+from sharing those calculations. That qualifier is marked `FAKEMATCH` because
+the original source spelling is unknown. All 1,576 instruction bytes, the
+function's DWARF attributes and all 60 retail row addresses match. Seven
+additional row addresses remain.
 
 `WORLD::Init`'s two `SetFog` calls take their order from one byte. Each passes
 `0.0f` between table loads, and the optimizer replaces both constants with

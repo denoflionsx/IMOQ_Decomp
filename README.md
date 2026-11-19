@@ -36,8 +36,11 @@ Run `python tools/verify_data.py` after a native build to repeat both checks.
 
 The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
 All 4,396 function units have their original paths and PC ranges. Decomp-toolkit
-renders 4,390 identically. Direct comparison of the DWARF attributes agrees
-after resolving references. All 4,396 stack-restore records match, including
+renders 4,391 identically. Direct comparison of the DWARF attributes agrees
+after resolving references. Five function records still differ across
+`Audio_control::SimplePlayStream`, `BOOK::Disp03`, `BOOK::Disp04`,
+`ccMenuCtrl::GateMenu` and `ccAI::ActInDungeon`.
+All 4,396 stack-restore records match, including
 where the attribute is absent. All 4,396 global-reference lists match in order.
 
 All 23,104 compiler-generated literal objects have their retail addresses and sizes.

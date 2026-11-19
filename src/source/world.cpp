@@ -1366,19 +1366,25 @@ void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float 
     }
 }
 
-static inline float ToMiniMapCell(float worldPosition)
-{
-    return worldPosition / 300.0f;
-}
-
 static inline void MiniMapCellIndices(float x, float y, int& subx, int& suby)
 {
     subx = static_cast<int>(x);
     suby = static_cast<int>(y);
 }
 
-// FAKEMATCH
-#pragma global_optimizer off
+// FAKEMATCH: each draw call scales the coordinates again.
+static inline const volatile int& MiniMapDrawCoordinate(const int& coordinate)
+{
+    return coordinate;
+}
+
+static inline void WrapMiniMapOrigin(int offset, int& edge)
+{
+    if (offset < -159) {
+        edge = 240;
+    }
+}
+
 void WORLD::DrawMiniMap()
 {
     int xpos[2];
@@ -1390,8 +1396,6 @@ void WORLD::DrawMiniMap()
     sceVu0FVECTOR direc;
     sceVu0FVECTOR pos;
     int alpha;
-    int* px; // FAKEMATCH: px and py keep the far edges through the wrap checks
-    int* py;
     static float r = 0.0f;
     static float alpharate = 0.7f;
 
@@ -1409,41 +1413,39 @@ void WORLD::DrawMiniMap()
         }
 
         ccRotate(r, 0.31415927f);
-        alpha = (int)(64.0f * cosf(r)) + 80;
+        alpha = static_cast<int>(64.0f * cosf(r)) + 80;
         if (alpha > 128) {
             alpha = 128;
         }
 
         sceVu0CopyVector(direc, plw.pw->dirc);
         plw.pw->GetPos(pos);
-        x = ToMiniMapCell(pos[0]);
-        y = ToMiniMapCell(pos[1]);
+        x = pos[0] / 300.0f;
+        y = pos[1] / 300.0f;
         MiniMapCellIndices(x, y, subx, suby);
         subx = 80 - subx;
         xpos[0] = -80;
-        px = &xpos[1];
-        *px = 80;
+        xpos[1] = 80;
         ypos[0] = -80;
-        py = &ypos[1];
-        *py = 80;
+        ypos[1] = 80;
         if (xpos[0] - subx * 2 >= 0) {
-            *px = -240;
+            xpos[1] = -240;
         }
-        else if (xpos[0] - subx * 2 < -159) {
-            xpos[0] = 240;
+        else {
+            WrapMiniMapOrigin(xpos[0] - subx * 2, xpos[0]);
         }
 
         if (ypos[0] - (suby - 80) * 2 >= 0) {
-            *py = -240;
+            ypos[1] = -240;
         }
-        else if (ypos[0] - (suby - 80) * 2 < -159) {
-            ypos[0] = 240;
+        else {
+            WrapMiniMapOrigin(ypos[0] - (suby - 80) * 2, ypos[0]);
         }
 
-        DrawHeightOnMiniMap(subx * 2, (suby - 80) * 2, xpos, ypos, alpharate);
+        DrawHeightOnMiniMap(MiniMapDrawCoordinate(subx) * 2, (MiniMapDrawCoordinate(suby) - 80) * 2, xpos, ypos, alpharate);
         if (worldman->fieldMapMode == 0) {
-            DrawKeyObjectOnMiniMap(subx * 2, (suby - 80) * 2, xpos, ypos, alpharate);
-            DrawSubObjectOnMiniMap(subx * 2, (suby - 80) * 2, xpos, ypos, alpharate);
+            DrawKeyObjectOnMiniMap(MiniMapDrawCoordinate(subx) * 2, (MiniMapDrawCoordinate(suby) - 80) * 2, xpos, ypos, alpharate);
+            DrawSubObjectOnMiniMap(MiniMapDrawCoordinate(subx) * 2, (MiniMapDrawCoordinate(suby) - 80) * 2, xpos, ypos, alpharate);
         }
 
         switch (worldman->eventAreaNumber) {
@@ -1469,16 +1471,16 @@ void WORLD::DrawMiniMap()
         case 113:
             break;
         default:
-            DrawDungeonOnMiniMap(subx * 2, (suby - 80) * 2, xpos, ypos);
+            DrawDungeonOnMiniMap(MiniMapDrawCoordinate(subx) * 2, (MiniMapDrawCoordinate(suby) - 80) * 2, xpos, ypos);
             break;
         }
 
         if (ccCheckFountain() == 1) {
-            DrawLakeOnMiniMap(subx * 2, (suby - 80) * 2, xpos, ypos);
+            DrawLakeOnMiniMap(MiniMapDrawCoordinate(subx) * 2, (MiniMapDrawCoordinate(suby) - 80) * 2, xpos, ypos);
         }
 
         if (mapFlag) {
-            DrawCircleOnMiniMap(subx * 2, (suby - 80) * 2, xpos, ypos);
+            DrawCircleOnMiniMap(MiniMapDrawCoordinate(subx) * 2, (MiniMapDrawCoordinate(suby) - 80) * 2, xpos, ypos);
         }
 
         minimap2->SetTexPos(0, 80, 1);
@@ -1503,7 +1505,6 @@ void WORLD::DrawMiniMap()
         worldman->SetActiveLayer(1);
     }
 }
-#pragma global_optimizer reset
 
 WORLD::WORLD()
 {
