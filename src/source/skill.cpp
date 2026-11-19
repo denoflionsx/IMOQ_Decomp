@@ -90,9 +90,11 @@ int ccSkillCheck(ccChar* cp)
     sp = SkillEntryTop;
     while (sp) {
         np = sp->GetNext();
-        if (sp->creator == cp && sp->ID && sp->endFlag == 0 && (cp->base->type & 0x0700000F)) {
-            if (sp->unwired == 1 || (ccGetSkillParam(sp->ID)->type & 1) || ((ccGetSkillParam(sp->ID)->type & 2) && plw.pw->actNum == 17) || plw.pw->actNum == 18) {
-                return sp->ID;
+        if (sp->creator == cp && sp->ID && sp->endFlag == 0) {
+            if (cp->base->type & 0x0700000F) {
+                if (sp->unwired == 1 || (ccGetSkillParam(sp->ID)->type & 1) || ((ccGetSkillParam(sp->ID)->type & 2) && plw.pw->actNum == 17) || plw.pw->actNum == 18) {
+                    return sp->ID;
+                }
             }
         }
 
@@ -923,6 +925,11 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, short& acFlag, int skillID)
     return ccSkillDamage(attacker, target, ccGetSkillParam(skillID), acFlag, skillID);
 }
 
+static inline void CopyCharPosP(float* d, ccChar* c)
+{
+    sceVu0CopyVector(d, c->posP);
+}
+
 inline float DistXY(float* v, ccCharBaseParam* b)
 {
     return sqrtf(sceVu0InnerProduct(v, v)) - b->width;
@@ -935,16 +942,16 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
         sceVu0FVECTOR pos0;
         sceVu0FVECTOR pos1;
     };
-    short damage;
-    float dmgRate;
-    float range;
-    int hitRate;
-    int halfDmgFlag;
-    int result;
-    int rType;
-    int tType;
-    ccChar* cmnd;
     S* s;
+    ccChar* cmnd;
+    int tType;
+    int rType;
+    int hitRate;
+    int result;
+    int halfDmgFlag;
+    float range;
+    float dmgRate;
+    short damage;
 
     s = (S*)ccSpadAlloc(sizeof(S));
     result = 0;
@@ -960,10 +967,10 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
     range = skillParam->targetRange;
     if (!(range <= 0.0f)) {
         if (rType) {
-            sceVu0CopyVector(s->pos0, attacker->posP);
+            CopyCharPosP(s->pos0, attacker);
         }
         else {
-            sceVu0CopyVector(s->pos0, target->posP);
+            CopyCharPosP(s->pos0, target);
         }
 
         if (tType & 6) {
@@ -978,44 +985,46 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
         }
 
         while (cmnd) {
-            if ((tType & cmnd->base->type) && !cmnd->condition.dead) {
-                sceVu0CopyVector(s->pos1, cmnd->posP);
-                sceVu0SubVector(s->pos1, s->pos1, s->pos0);
-                s->pos1[2] = 0.0f;
-                s->pos1[3] = 1.0f;
-                s->dist = DistXY(s->pos1, cmnd->base);
-                if (s->dist <= range) {
-                    if (target == cmnd && acFlag == 1) {
-                        ccParticleAttributeCritical(target);
-                        if (attacker->base->id) {
-                            ((ccSpcChar*)attacker)->ai->ChatMessageAttributeCritical();
+            if (tType & cmnd->base->type) {
+                if (!cmnd->condition.dead) {
+                    CopyCharPosP(s->pos1, cmnd);
+                    sceVu0SubVector(s->pos1, s->pos1, s->pos0);
+                    s->pos1[2] = 0.0f;
+                    s->pos1[3] = 1.0f;
+                    s->dist = DistXY(s->pos1, cmnd->base);
+                    if (s->dist <= range) {
+                        if (target == cmnd && acFlag == 1) {
+                            ccParticleAttributeCritical(target);
+                            if (attacker->base->id) {
+                                ((ccSpcChar*)attacker)->ai->ChatMessageAttributeCritical();
+                            }
+
+                            hitRate = 100;
+                            acFlag = -1;
                         }
 
-                        hitRate = 100;
-                        acFlag = -1;
-                    }
+                        if (acFlag && target == cmnd) {
+                            dmgRate = 2.0f;
+                        }
+                        else if (halfDmgFlag && target != cmnd) {
+                            dmgRate = 0.5f;
+                        }
+                        else {
+                            dmgRate = 1.0f;
+                        }
 
-                    if (acFlag && target == cmnd) {
-                        dmgRate = 2.0f;
-                    }
-                    else if (halfDmgFlag && target != cmnd) {
-                        dmgRate = 0.5f;
-                    }
-                    else {
-                        dmgRate = 1.0f;
-                    }
-
-                    damage = attacker->CalcBattleDamage(cmnd, skillParam, dmgRate, hitRate);
-                    cmnd->EntryAffect(attacker, 1, damage, sid, 0);
-                    if (target == cmnd) {
-                        if ((attacker->base->type & 6) && attacker->base->id && ((ccSpcChar*)attacker)->partyFlag) {
-                            if (((ccSpcChar*)attacker)->ai && (target->base->type & 0xE0)) {
-                                ((ccSpcChar*)attacker)->ai->ChatMessageAttack(target, damage, sid);
+                        damage = attacker->CalcBattleDamage(cmnd, skillParam, dmgRate, hitRate);
+                        cmnd->EntryAffect(attacker, 1, damage, sid, 0);
+                        if (target == cmnd && (attacker->base->type & 6) && attacker->base->id) {
+                            if (((ccSpcChar*)attacker)->partyFlag) {
+                                if (((ccSpcChar*)attacker)->ai && (target->base->type & 0xE0)) {
+                                    ((ccSpcChar*)attacker)->ai->ChatMessageAttack(target, damage, sid);
+                                }
                             }
                         }
-                    }
 
-                    result++;
+                        result++;
+                    }
                 }
             }
 
@@ -1033,12 +1042,13 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
             acFlag = -1;
         }
 
-        dmgRate = acFlag ? 2.0f : 1.0f;
-        damage = attacker->CalcBattleDamage(target, skillParam, dmgRate, hitRate);
+        damage = attacker->CalcBattleDamage(target, skillParam, acFlag ? 2.0f : 1.0f, hitRate);
         target->EntryAffect(attacker, 1, damage, sid, 0);
-        if ((attacker->base->type & 6) && attacker->base->id && ((ccSpcChar*)attacker)->partyFlag) {
-            if (((ccSpcChar*)attacker)->ai && (target->base->type & 0xE0)) {
-                ((ccSpcChar*)attacker)->ai->ChatMessageAttack(target, damage, sid);
+        if ((attacker->base->type & 6) && attacker->base->id) {
+            if (((ccSpcChar*)attacker)->partyFlag) {
+                if (((ccSpcChar*)attacker)->ai && (target->base->type & 0xE0)) {
+                    ((ccSpcChar*)attacker)->ai->ChatMessageAttack(target, damage, sid);
+                }
             }
         }
 
@@ -1081,7 +1091,7 @@ int ccSkillDamage(ccChar* attacker, float* tPos, int tType, ccSkillParam* skillP
     range = skillParam->targetRange;
     if (!(range <= 0.0f)) {
         if (rType) {
-            sceVu0CopyVector(s->pos0, attacker->posP);
+            CopyCharPosP(s->pos0, attacker);
         }
         else {
             ccTransPosW2P(s->pos0, tPos);
@@ -1099,16 +1109,18 @@ int ccSkillDamage(ccChar* attacker, float* tPos, int tType, ccSkillParam* skillP
         }
 
         while (cmnd) {
-            if ((tType & cmnd->base->type) && !cmnd->condition.dead) {
-                sceVu0CopyVector(s->pos1, cmnd->posP);
-                sceVu0SubVector(s->pos1, s->pos1, s->pos0);
-                s->pos1[2] = 0.0f;
-                s->pos1[3] = 1.0f;
-                s->dist = DistXY(s->pos1, cmnd->GetBaseParam());
-                if (s->dist <= range) {
-                    damage = attacker->CalcBattleDamage(cmnd, skillParam, halfDmgFlag ? 0.5f : 1.0f, -1);
-                    cmnd->EntryAffect(attacker, 1, damage, sid, 0);
-                    result++;
+            if (tType & cmnd->base->type) {
+                if (!cmnd->condition.dead) {
+                    CopyCharPosP(s->pos1, cmnd);
+                    sceVu0SubVector(s->pos1, s->pos1, s->pos0);
+                    s->pos1[2] = 0.0f;
+                    s->pos1[3] = 1.0f;
+                    s->dist = DistXY(s->pos1, cmnd->GetBaseParam());
+                    if (s->dist <= range) {
+                        damage = attacker->CalcBattleDamage(cmnd, skillParam, halfDmgFlag ? 0.5f : 1.0f, -1);
+                        cmnd->EntryAffect(attacker, 1, damage, sid, 0);
+                        result++;
+                    }
                 }
             }
 
@@ -1135,15 +1147,15 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
         sceVu0FVECTOR pos0;
         sceVu0FVECTOR pos1;
     };
-    short damage;
-    float dmgRate;
-    float range;
-    int hitRate;
-    int halfDmgFlag;
-    int result;
-    int rType;
-    ccChar* cmnd;
     S* s;
+    ccChar* cmnd;
+    int rType;
+    int hitRate;
+    int result;
+    int halfDmgFlag;
+    float range;
+    float dmgRate;
+    short damage;
 
     s = (S*)ccSpadAlloc(sizeof(S));
     result = 0;
@@ -1158,7 +1170,7 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
     range = skillParam->targetRange;
     if (!(range <= 0.0f)) {
         if (rType) {
-            sceVu0CopyVector(s->pos0, attacker->posP);
+            CopyCharPosP(s->pos0, attacker);
         }
         else {
             ccTransPosW2P(s->pos0, tPos);
@@ -1176,44 +1188,46 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
         }
 
         while (cmnd) {
-            if ((tType & cmnd->base->type) && !cmnd->condition.dead) {
-                sceVu0CopyVector(s->pos1, cmnd->posP);
-                sceVu0SubVector(s->pos1, s->pos1, s->pos0);
-                s->pos1[2] = 0.0f;
-                s->pos1[3] = 1.0f;
-                s->dist = DistXY(s->pos1, cmnd->base);
-                if (s->dist <= range) {
-                    if (target == cmnd && ccCheckTarget(target) && acFlag == 1) {
-                        ccParticleAttributeCritical(target);
-                        if (attacker->base->id) {
-                            ((ccSpcChar*)attacker)->ai->ChatMessageAttributeCritical();
+            if (tType & cmnd->base->type) {
+                if (!cmnd->condition.dead) {
+                    CopyCharPosP(s->pos1, cmnd);
+                    sceVu0SubVector(s->pos1, s->pos1, s->pos0);
+                    s->pos1[2] = 0.0f;
+                    s->pos1[3] = 1.0f;
+                    s->dist = DistXY(s->pos1, cmnd->base);
+                    if (s->dist <= range) {
+                        if (target == cmnd && ccCheckTarget(target) && acFlag == 1) {
+                            ccParticleAttributeCritical(target);
+                            if (attacker->base->id) {
+                                ((ccSpcChar*)attacker)->ai->ChatMessageAttributeCritical();
+                            }
+
+                            hitRate = 100;
+                            acFlag = -1;
                         }
 
-                        hitRate = 100;
-                        acFlag = -1;
-                    }
+                        if (acFlag && target == cmnd) {
+                            dmgRate = 2.0f;
+                        }
+                        else if (halfDmgFlag && target != cmnd) {
+                            dmgRate = 0.5f;
+                        }
+                        else {
+                            dmgRate = 1.0f;
+                        }
 
-                    if (acFlag && target == cmnd) {
-                        dmgRate = 2.0f;
-                    }
-                    else if (halfDmgFlag && target != cmnd) {
-                        dmgRate = 0.5f;
-                    }
-                    else {
-                        dmgRate = 1.0f;
-                    }
-
-                    damage = attacker->CalcBattleDamage(cmnd, skillParam, dmgRate, hitRate);
-                    cmnd->EntryAffect(attacker, 1, damage, sid, 0);
-                    if (target == cmnd) {
-                        if ((attacker->base->type & 6) && attacker->base->id && ((ccSpcChar*)attacker)->partyFlag) {
-                            if (((ccSpcChar*)attacker)->ai && (target->base->type & 0xE0)) {
-                                ((ccSpcChar*)attacker)->ai->ChatMessageAttack(target, damage, sid);
+                        damage = attacker->CalcBattleDamage(cmnd, skillParam, dmgRate, hitRate);
+                        cmnd->EntryAffect(attacker, 1, damage, sid, 0);
+                        if (target == cmnd && (attacker->base->type & 6) && attacker->base->id) {
+                            if (((ccSpcChar*)attacker)->partyFlag) {
+                                if (((ccSpcChar*)attacker)->ai && (target->base->type & 0xE0)) {
+                                    ((ccSpcChar*)attacker)->ai->ChatMessageAttack(target, damage, sid);
+                                }
                             }
                         }
-                    }
 
-                    result++;
+                        result++;
+                    }
                 }
             }
 
@@ -1231,12 +1245,13 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
             acFlag = -1;
         }
 
-        dmgRate = acFlag ? 2.0f : 1.0f;
-        damage = attacker->CalcBattleDamage(target, skillParam, dmgRate, hitRate);
+        damage = attacker->CalcBattleDamage(target, skillParam, acFlag ? 2.0f : 1.0f, hitRate);
         target->EntryAffect(attacker, 1, damage, sid, 0);
-        if ((attacker->base->type & 6) && attacker->base->id && ((ccSpcChar*)attacker)->partyFlag) {
-            if (((ccSpcChar*)attacker)->ai && (target->base->type & 0xE0)) {
-                ((ccSpcChar*)attacker)->ai->ChatMessageAttack(target, damage, sid);
+        if ((attacker->base->type & 6) && attacker->base->id) {
+            if (((ccSpcChar*)attacker)->partyFlag) {
+                if (((ccSpcChar*)attacker)->ai && (target->base->type & 0xE0)) {
+                    ((ccSpcChar*)attacker)->ai->ChatMessageAttack(target, damage, sid);
+                }
             }
         }
 
@@ -1276,10 +1291,10 @@ int ccSkillRecovery(ccChar* creator, ccChar* target, int id, int param)
     range = skillParam->targetRange;
     if (!(range <= 0.0f)) {
         if (rType) {
-            sceVu0CopyVector(s->pos0, creator->posP);
+            CopyCharPosP(s->pos0, creator);
         }
         else {
-            sceVu0CopyVector(s->pos0, target->posP);
+            CopyCharPosP(s->pos0, target);
         }
 
         if (tType & 6) {
@@ -1294,34 +1309,36 @@ int ccSkillRecovery(ccChar* creator, ccChar* target, int id, int param)
         }
 
         while (cmnd) {
-            if ((tType & cmnd->base->type) && !cmnd->condition.dead) {
-                sceVu0CopyVector(s->pos1, cmnd->posP);
-                sceVu0SubVector(s->pos1, s->pos1, s->pos0);
-                s->pos1[2] = 0.0f;
-                s->pos1[3] = 1.0f;
-                s->dist = DistXY(s->pos1, cmnd->base);
-                if (s->dist <= range) {
-                    switch (id) {
-                    case 150:
-                    case 153:
-                        recovery = 150;
-                        break;
-                    case 151:
-                    case 154:
-                        recovery = 400;
-                        break;
-                    case 152:
-                    case 155:
-                        recovery = cmnd->maxHP;
-                        break;
-                    case 295:
-                        recovery = param;
-                        break;
-                    }
+            if (tType & cmnd->base->type) {
+                if (!cmnd->condition.dead) {
+                    CopyCharPosP(s->pos1, cmnd);
+                    sceVu0SubVector(s->pos1, s->pos1, s->pos0);
+                    s->pos1[2] = 0.0f;
+                    s->pos1[3] = 1.0f;
+                    s->dist = DistXY(s->pos1, cmnd->base);
+                    if (s->dist <= range) {
+                        switch (id) {
+                        case 150:
+                        case 153:
+                            recovery = 150;
+                            break;
+                        case 151:
+                        case 154:
+                            recovery = 400;
+                            break;
+                        case 152:
+                        case 155:
+                            recovery = cmnd->maxHP;
+                            break;
+                        case 295:
+                            recovery = param;
+                            break;
+                        }
 
-                    cmnd->EntryAffect(creator, 7, recovery, 0, 0);
-                    effHealSkill(cmnd, id);
-                    result++;
+                        cmnd->EntryAffect(creator, 7, recovery, 0, 0);
+                        effHealSkill(cmnd, id);
+                        result++;
+                    }
                 }
             }
 
@@ -1385,7 +1402,7 @@ int ccSkillRecovery(ccChar* creator, float* tPos, int id, int param)
     range = skillParam->targetRange;
     if (!(range <= 0.0f)) {
         if (rType) {
-            sceVu0CopyVector(s->pos0, creator->posP);
+            CopyCharPosP(s->pos0, creator);
         }
         else {
             ccTransPosW2P(s->pos0, tPos);
@@ -1403,34 +1420,36 @@ int ccSkillRecovery(ccChar* creator, float* tPos, int id, int param)
         }
 
         while (cmnd) {
-            if ((tType & cmnd->base->type) && !cmnd->condition.dead) {
-                sceVu0CopyVector(s->pos1, cmnd->posP);
-                sceVu0SubVector(s->pos1, s->pos1, s->pos0);
-                s->pos1[2] = 0.0f;
-                s->pos1[3] = 1.0f;
-                s->dist = DistXY(s->pos1, cmnd->base);
-                if (s->dist <= range) {
-                    switch (id) {
-                    case 150:
-                    case 153:
-                        recovery = 150;
-                        break;
-                    case 151:
-                    case 154:
-                        recovery = 400;
-                        break;
-                    case 152:
-                    case 155:
-                        recovery = cmnd->maxHP;
-                        break;
-                    case 295:
-                        recovery = param;
-                        break;
-                    }
+            if (tType & cmnd->base->type) {
+                if (!cmnd->condition.dead) {
+                    CopyCharPosP(s->pos1, cmnd);
+                    sceVu0SubVector(s->pos1, s->pos1, s->pos0);
+                    s->pos1[2] = 0.0f;
+                    s->pos1[3] = 1.0f;
+                    s->dist = DistXY(s->pos1, cmnd->base);
+                    if (s->dist <= range) {
+                        switch (id) {
+                        case 150:
+                        case 153:
+                            recovery = 150;
+                            break;
+                        case 151:
+                        case 154:
+                            recovery = 400;
+                            break;
+                        case 152:
+                        case 155:
+                            recovery = cmnd->maxHP;
+                            break;
+                        case 295:
+                            recovery = param;
+                            break;
+                        }
 
-                    cmnd->EntryAffect(creator, 7, recovery, 0, 0);
-                    effHealSkill(cmnd, id);
-                    result++;
+                        cmnd->EntryAffect(creator, 7, recovery, 0, 0);
+                        effHealSkill(cmnd, id);
+                        result++;
+                    }
                 }
             }
 
@@ -1468,10 +1487,10 @@ int ccSkillHold(ccChar* attacker, ccChar* target, ccSkillParam* skillParam)
     range = skillParam->targetRange;
     if (!(range <= 0.0f)) {
         if (rType) {
-            sceVu0CopyVector(s->pos0, attacker->posP);
+            CopyCharPosP(s->pos0, attacker);
         }
         else {
-            sceVu0CopyVector(s->pos0, target->posP);
+            CopyCharPosP(s->pos0, target);
         }
 
         if (tType & 6) {
@@ -1486,15 +1505,17 @@ int ccSkillHold(ccChar* attacker, ccChar* target, ccSkillParam* skillParam)
         }
 
         while (cmnd) {
-            if ((tType & cmnd->base->type) && !cmnd->condition.dead) {
-                sceVu0CopyVector(s->pos1, cmnd->posP);
-                sceVu0SubVector(s->pos1, s->pos1, s->pos0);
-                s->pos1[2] = 0.0f;
-                s->pos1[3] = 1.0f;
-                s->dist = DistXY(s->pos1, cmnd->base);
-                if (s->dist <= range) {
-                    cmnd->EntryAffect(attacker, 5, 0, 0, 0);
-                    result++;
+            if (tType & cmnd->base->type) {
+                if (!cmnd->condition.dead) {
+                    CopyCharPosP(s->pos1, cmnd);
+                    sceVu0SubVector(s->pos1, s->pos1, s->pos0);
+                    s->pos1[2] = 0.0f;
+                    s->pos1[3] = 1.0f;
+                    s->dist = DistXY(s->pos1, cmnd->base);
+                    if (s->dist <= range) {
+                        cmnd->EntryAffect(attacker, 5, 0, 0, 0);
+                        result++;
+                    }
                 }
             }
 
@@ -1534,7 +1555,7 @@ int ccSkillHold(ccChar* caster, float* tPos, int tType, ccSkillParam* skillParam
     range = skillParam->targetRange;
     if (!(range <= 0.0f)) {
         if (rType) {
-            sceVu0CopyVector(s->pos0, caster->posP);
+            CopyCharPosP(s->pos0, caster);
         }
         else {
             ccTransPosW2P(s->pos0, tPos);
@@ -1552,15 +1573,17 @@ int ccSkillHold(ccChar* caster, float* tPos, int tType, ccSkillParam* skillParam
         }
 
         while (cmnd) {
-            if ((tType & cmnd->base->type) && !cmnd->condition.dead) {
-                sceVu0CopyVector(s->pos1, cmnd->posP);
-                sceVu0SubVector(s->pos1, s->pos1, s->pos0);
-                s->pos1[2] = 0.0f;
-                s->pos1[3] = 1.0f;
-                s->dist = DistXY(s->pos1, cmnd->base);
-                if (s->dist <= range) {
-                    cmnd->EntryAffect(caster, 5, 0, 0, 0);
-                    result++;
+            if (tType & cmnd->base->type) {
+                if (!cmnd->condition.dead) {
+                    CopyCharPosP(s->pos1, cmnd);
+                    sceVu0SubVector(s->pos1, s->pos1, s->pos0);
+                    s->pos1[2] = 0.0f;
+                    s->pos1[3] = 1.0f;
+                    s->dist = DistXY(s->pos1, cmnd->base);
+                    if (s->dist <= range) {
+                        cmnd->EntryAffect(caster, 5, 0, 0, 0);
+                        result++;
+                    }
                 }
             }
 
@@ -1570,11 +1593,6 @@ int ccSkillHold(ccChar* caster, float* tPos, int tType, ccSkillParam* skillParam
 
     ccSys->spadAdrs = (upointer)s;
     return result;
-}
-
-static inline void CopyCharPosP(float* d, ccChar* c)
-{
-    sceVu0CopyVector(d, c->posP);
 }
 
 int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item, int successFlag)
@@ -1610,21 +1628,30 @@ int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item
         }
 
         while (cmnd) {
-            if ((tType & cmnd->base->type) && !cmnd->condition.dead) {
-                sceVu0CopyVector(s->pos1, cmnd->posP);
-                sceVu0SubVector(s->pos1, s->pos1, s->pos0);
-                s->pos1[2] = 0.0f;
-                s->pos1[3] = 1.0f;
-                s->dist = DistXY(s->pos1, cmnd->GetBaseParam());
-                if (s->dist <= range) {
-                    if (successFlag || (item == 1 && (skillID == 156 || skillID == 162)) || ccCheckConditionSkillSuccess(cmnd, skillID)) {
-                        _ccSkillModifyCondition(caster, cmnd, skillID);
-                        effSkillStart(cmnd, skillID, eType, 1);
-                        result++;
-                    }
-                    else {
-                        sceVu0CopyVector(s->pos1, cmnd->pos);
-                        ccEntryFlyFontNew(2, -1, s->pos1, cmnd, 1.0f, 1.0f);
+            if (tType & cmnd->base->type) {
+                if (!cmnd->condition.dead) {
+                    CopyCharPosP(s->pos1, cmnd);
+                    sceVu0SubVector(s->pos1, s->pos1, s->pos0);
+                    s->pos1[2] = 0.0f;
+                    s->pos1[3] = 1.0f;
+                    s->dist = DistXY(s->pos1, cmnd->GetBaseParam());
+                    if (s->dist <= range) {
+                        if (successFlag) {
+                            goto applyAreaCondition;
+                        }
+                        if (item == 1 && (skillID == 156 || skillID == 162)) {
+                            goto applyAreaCondition;
+                        }
+                        if (ccCheckConditionSkillSuccess(cmnd, skillID)) {
+applyAreaCondition:
+                            _ccSkillModifyCondition(caster, cmnd, skillID);
+                            effSkillStart(cmnd, skillID, eType, 1);
+                            result++;
+                        }
+                        else {
+                            sceVu0CopyVector(s->pos1, cmnd->pos);
+                            ccEntryFlyFontNew(2, -1, s->pos1, cmnd, 1.0f, 1.0f);
+                        }
                     }
                 }
             }
@@ -1633,7 +1660,14 @@ int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item
         }
     }
     else {
-        if (successFlag || (item == 1 && (skillID == 156 || skillID == 162)) || ccCheckConditionSkillSuccess(target, skillID)) {
+        if (successFlag) {
+            goto applyCondition;
+        }
+        if (item == 1 && (skillID == 156 || skillID == 162)) {
+            goto applyCondition;
+        }
+        if (ccCheckConditionSkillSuccess(target, skillID)) {
+applyCondition:
             _ccSkillModifyCondition(caster, target, skillID);
             effSkillStart(target, skillID, eType, 1);
             result = 1;
@@ -1679,21 +1713,30 @@ int ccSkillModifyCondition(ccChar* caster, float* tPos, int tType, int skillID, 
         }
 
         while (cmnd) {
-            if ((tType & cmnd->base->type) && !cmnd->condition.dead) {
-                sceVu0CopyVector(s->pos1, cmnd->posP);
-                sceVu0SubVector(s->pos1, s->pos1, s->pos0);
-                s->pos1[2] = 0.0f;
-                s->pos1[3] = 1.0f;
-                s->dist = DistXY(s->pos1, cmnd->GetBaseParam());
-                if (s->dist <= range) {
-                    if (successFlag || (item == 1 && (skillID == 156 || skillID == 162)) || ccCheckConditionSkillSuccess(cmnd, skillID)) {
-                        _ccSkillModifyCondition(caster, cmnd, skillID);
-                        effSkillStart(cmnd, skillID, eType, 1);
-                        result++;
-                    }
-                    else {
-                        sceVu0CopyVector(s->pos1, cmnd->pos);
-                        ccEntryFlyFontNew(2, -1, s->pos1, cmnd, 1.0f, 1.0f);
+            if (tType & cmnd->base->type) {
+                if (!cmnd->condition.dead) {
+                    CopyCharPosP(s->pos1, cmnd);
+                    sceVu0SubVector(s->pos1, s->pos1, s->pos0);
+                    s->pos1[2] = 0.0f;
+                    s->pos1[3] = 1.0f;
+                    s->dist = DistXY(s->pos1, cmnd->GetBaseParam());
+                    if (s->dist <= range) {
+                        if (successFlag) {
+                            goto applyAreaCondition;
+                        }
+                        if (item == 1 && (skillID == 156 || skillID == 162)) {
+                            goto applyAreaCondition;
+                        }
+                        if (ccCheckConditionSkillSuccess(cmnd, skillID)) {
+applyAreaCondition:
+                            _ccSkillModifyCondition(caster, cmnd, skillID);
+                            effSkillStart(cmnd, skillID, eType, 1);
+                            result++;
+                        }
+                        else {
+                            sceVu0CopyVector(s->pos1, cmnd->pos);
+                            ccEntryFlyFontNew(2, -1, s->pos1, cmnd, 1.0f, 1.0f);
+                        }
                     }
                 }
             }

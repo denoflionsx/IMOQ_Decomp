@@ -1646,6 +1646,14 @@ as its coordinates, and the cursor uses its computed selection directly.
 All function records and all 169 retail row addresses match. Three additional
 rows mark cursor conditions.
 
+Nine area-skill routines test the target type before checking whether the
+target is alive. In the two condition modifiers, a forced success or a
+guaranteed item skips the success roll. Those branches and the character
+type check in `ccSkillCheck` account for 20 previously missing line
+addresses. The ten functions emit all 456 retail row addresses in order
+and 29 additional rows. In both damage overloads every local has its
+retail location. The position of `hitRate` in the local records still differs.
+
 In scene decoding and draw setup, calls to `SetTransparency`, `SetTransMatrix`
 and `GetWorldPos` account for 24 excess row addresses across eleven functions.
 Each call covers the operations retail associates with a single source line.
