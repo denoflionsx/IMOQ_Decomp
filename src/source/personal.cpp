@@ -472,7 +472,7 @@ int ccAI::ActInField()
                             }
 
                             if (goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag) {
-                                if ((n = bp->walkRunCnt) == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
+                                if (bp->walkRunCnt == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
                                     DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
                                     n = MsgID(this);
                                     ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
@@ -519,7 +519,7 @@ int ccAI::ActInField()
                         }
 
                         if (game->inBattle == 0 && goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag) {
-                            if ((n = bp->walkRunCnt) == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
+                            if (bp->walkRunCnt == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
                                 DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
                                 n = MsgID(this);
                                 ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
@@ -837,8 +837,7 @@ int ccAI::ActInDungeon()
                             if (goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag) {
                                 if ((n = bp->walkRunCnt) == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
                                     DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
-                                    n = MsgID(this);
-                                    ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bp);
+                                    ccAISysMsgSendP(0x10014, -1, MsgID(this), MsgID(this), 0, (rand() >> 3) % 4 * 11, -1, bp);
                                 }
                             }
                         }
