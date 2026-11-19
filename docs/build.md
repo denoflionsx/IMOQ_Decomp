@@ -132,19 +132,24 @@ the combined object's C/C++ when an initial compiler-only comparison differs.
 `matched_data` does not establish data ownership or cover all game data. Image
 checksums exclude BSS; check its bounds and symbol addresses in the map.
 
-The split reference for `world_man` marks 85 scalar `WORDPARAM` entries as
-`MIPS_NONE`. Nine hold field IDs and 76 hold selection priorities. Each value
-matches its C++ initializer and has no relocation in the retail ELF. The table
-retains all 762 pointer relocations. In `enemyL`, `eld1DustInfo` and `elBrParam`
+Every pointer in the `world_man` word tables refers to the start of a symbol.
+The split uses `dont_allow_addend:true` on seven arrays to preserve the numeric
+field IDs and selection priorities. Three packed IDs happen to equal symbol
+addresses and have explicit `MIPS_NONE` entries. The split retains all 762
+retail pointer relocations. In `enemyL`, `eld1DustInfo` and `elBrParam`
 contain only numeric fields. Marking these two symbols `can_reference:false`
 preserves the paired shorts at four sites that the splitter inferred as pointers.
 
 The `Data-only units` category covers 52 linked source units with 1,591,808
 bytes of Splat data fragments. Their references contain zero executable bytes.
 `datatbl` and `LvUpPar` reproduce their 45,972 and 648 bytes of `.data`.
-In `skillTbl`, 295 scalar words pack numeric fields from the 304 `ccSkillParam`
-entries. The split preserves all 750 retail pointers and reproduces the compiler's
-17,024-byte `.data` section. The original 365 units still account for 853,816 of
+In `skillTbl`, all 750 pointers target symbol starts. The same setting preserves
+295 packed numeric words across 304 `ccSkillParam` entries and reproduces the
+compiler's 17,024-byte `.data` section. All 1,841 pointers in the enemy table
+also target symbol starts. Two packed values need explicit overrides, and three
+byte-string literals need their element type specified. Both objdiff reports
+credit all 143,832 reference bytes for `enemytbl`, including alignment.
+The original 365 units still account for 853,816 of
 1,371,036 data bytes, or 1,091,000 after aligning the compiler's sections.
 
 The `Linker alignment padding` category retains four verified gaps as
