@@ -33,7 +33,6 @@ static double DroppedDouble(double a, double b)
 #include "libvu0.h"
 #include "sifrpc.h"
 #include "system/font.h"
-#include "system/libcc3d.h"
 #include "system/shadow.h"
 #include "system/sysblt.h"
 #include "system/syshelper.h"
