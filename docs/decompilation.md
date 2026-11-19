@@ -1580,8 +1580,13 @@ names and boundaries of both helpers are unknown. Defining the scene-effects
 controller constructor outside its class makes MWCC emit its packet-controller
 destructor before `GetSceneStream`. Both `Func_str8000` and `Func_str8800`
 then inherit the same 0x40 restore expression. The scene threads still inline
-the constructor. Four stack-restore differences remain alongside the 15
-functions with different rendered records. The four stack descriptors already
+the constructor. The hit-mark and healing effects initialize their generator
+through a shared factory. Its discarded copy has a 0x30 frame, which
+`ccThParticle` records. Both effects and the thread retain every instruction
+and line address. The factory's signature is provisional. Eight compiler
+literal names change, all at addresses where the names already differed from retail.
+Three stack-restore differences remain alongside the 13
+functions with different rendered records. The three stack descriptors already
 differ in the raw compiler objects. Each thread has one definition across
 the 424 native link inputs, and each machine stack frame matches retail.
 In a two-input control, changing link order made MWLD select the inline or

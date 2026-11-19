@@ -394,6 +394,12 @@ sceVu0FVECTOR Polyhedron82Table[42] = {
     { 0.229747f, 0.7071f, 1.203007f, 1.0f },
 };
 
+// FAKEMATCH: the original generator factory signature is unknown.
+static void CreateParticleGenerator(ccParticleGenerator*& generator, ccParticleGeneratorParam* parameters)
+{
+    generator = new ccParticleGenerator(parameters, 0, 0, 0, 0);
+}
+
 void ccThParticle(void* data)
 {
     ccTscb* tsm = (ccTscb*)data;
@@ -437,16 +443,18 @@ void ccThParticleStrDelete(void*)
 
 void ccParticleHitMark(float* pos)
 {
-    ccParticleGenerator* gp = new ccParticleGenerator(&particleGeneratorTbl[1], 0, 0, 0, 0);
+    ccParticleGenerator* gp;
 
+    CreateParticleGenerator(gp, &particleGeneratorTbl[1]);
     sceVu0CopyVector(gp->pos, pos);
     ccParticleCtrlAddGenerator(gp);
 }
 
 void ccParticleHeal(ccChar* target, int)
 {
-    ccParticleGenerator* gp = new ccParticleGenerator(&particleGeneratorTbl[2], 0, 0, 0, 0);
+    ccParticleGenerator* gp;
 
+    CreateParticleGenerator(gp, &particleGeneratorTbl[2]);
     gp->SyncPos(PosOf(target));
     ccParticleCtrlAddGenerator(gp);
 }
