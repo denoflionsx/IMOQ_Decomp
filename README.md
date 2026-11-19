@@ -42,8 +42,9 @@ All 23,104 compiler-generated literal objects have their retail addresses and si
 All 7,917 file-scope variables have their retail names, types, linkage and storage,
 and all 215 files emit them in retail order. MSL's
 iostream has all 153 retail types and emits all 63 file-scope variables,
-including RTTI and vtables, in retail order. All 120 named class, struct,
-union and enum definitions in that file also match. Every file-scope type
+including RTTI and vtables, in retail order. Of its 153 types, 54 retain
+their relative order. All 120 named class, struct, union and enum definitions
+in that file also match. Every file-scope type
 reference maps to its retail counterpart when type emission order and the
 compiler's numbering of anonymous types are ignored.
 

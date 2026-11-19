@@ -1887,7 +1887,7 @@ No file or function in the retail DWARF refers to those arrays.
 The comparison also pairs each function's type references and ordered
 global-variable references. It identifies repeated local names by occurrence
 within the function. All 18,068 retail reference sites agree with the same
-file declaration mappings. The build has four additional sites for locals
+file declaration mappings. The build has two additional sites for locals
 in the two book displays.
 
 The boss 06 constructor's only recorded parameter or local is `this`.
@@ -3151,9 +3151,12 @@ vtables follow. Reversing the declarations moves `ios_base` past all three.
 The locale uses a scalar-delete reference-counted pointer for its
 implementation and an array-delete specialization for exception strings.
 `RefCountedPtrArray.h` owns both policies. `MSLstring.h` owns the exception
-string and its `c_str()` accessor. The retained `logic_error::what()` calls
-that accessor from `stdexcept` and emits the same two instructions. Its first
-line is 22 in the reconstruction and 46 in retail.
+string and its `c_str()` accessor. The period headers make the string's
+reference-counted data and `logic_error`'s message private. They define
+the implicit C-string constructor and `c_str()` inline outside the class.
+The retained `logic_error::what() const throw()` calls the accessor from
+`stdexcept` and emits the same two instructions. Its first line is 22 in
+the reconstruction and 46 in retail.
 The narrow and wide stream constructors initialize their base, tie streams
 and configure their buffers. Restoring the facet replacement and stream
 flush paths recovers the compiler's interleaving of RTTI and vtables. The

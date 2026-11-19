@@ -8,15 +8,15 @@
 
 namespace std {
 class logic_error : public exception {
-public:
     /* 0x4 */ _MSLstring what_;
 
+public:
     explicit logic_error(const char* s)
         : what_(s)
     {
     }
 
-    virtual const char* what() const
+    virtual const char* what() const throw()
     {
         return what_.c_str();
     }

@@ -8,19 +8,24 @@
 namespace std {
 class _MSLstring {
 public:
+    _MSLstring(const char* value);
+    const char* c_str() const;
+
+private:
     /* 0x0 */ _RefCountedPtr<char, _Array<char> > data_;
-
-    explicit _MSLstring(const char* s)
-        : data_(new char[strlen(s) + 1])
-    {
-        strcpy(data_.ptr_, s);
-    }
-
-    const char* c_str() const
-    {
-        return data_.ptr_;
-    }
 }; /* size 0x8 */
+
+inline _MSLstring::_MSLstring(const char* value)
+    : data_(new char[strlen(value) + 1])
+{
+    strcpy(data_.ptr_, value);
+}
+
+inline const char* _MSLstring::c_str() const
+{
+    return data_.ptr_;
+}
+
 }
 
 #endif
