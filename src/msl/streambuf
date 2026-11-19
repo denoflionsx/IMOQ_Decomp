@@ -48,6 +48,21 @@ public:
         return p;
     }
 
+    locale getloc() const
+    {
+        return loc_;
+    }
+
+    int pubsync()
+    {
+        return sync();
+    }
+
+    basic_streambuf* pubsetbuf(charT* buffer, long count)
+    {
+        return setbuf(buffer, count);
+    }
+
     virtual int sync()
     {
         return 0;

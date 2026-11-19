@@ -8,20 +8,7 @@
 namespace std {
 class ios_base {
 public:
-    class failure : public exception {
-    public:
-        explicit failure(const char* msg)
-            : what_(msg)
-        {
-        }
-
-        virtual const char* what() const
-        {
-            return what_.data_.ptr_;
-        }
-
-        /* 0x4 */ _MSLstring what_;
-    }; /* size 0xC */
+    class failure;
 
     enum fmtflags {
         boolalpha = 1,
@@ -56,12 +43,22 @@ public:
         Init();
     };
 
-    virtual ~ios_base()
-    {
-    }
+    ios_base();
+    virtual ~ios_base();
 
     void init(void* sb);
     void clear(iostate state);
+    locale getloc() const;
+    iostate& state();
+    iostate rdstate() const;
+    iostate exceptions() const;
+    bool good() const;
+    bool fail() const;
+    fmtflags flags() const;
+    fmtflags setf(fmtflags value);
+
+    void setstate(iostate state);
+
     void __call_callbacks(event ev);
 
     /* 0x04 */ pair<event_callback, int>* cb_vec_;
@@ -82,6 +79,124 @@ public:
     static int index_;
 }; /* size 0x40 */
 
+class ios_base::failure : public exception {
+public:
+    explicit failure(const char* msg);
+    virtual const char* what() const;
+    /* 0x4 */ _MSLstring what_;
+}; /* size 0xC */
+
+inline ios_base::failure::failure(const char* msg)
+    : what_(msg)
+{
+}
+
+inline const char* ios_base::failure::what() const
+{
+    return what_.c_str();
+}
+
+inline ios_base::fmtflags operator&(ios_base::fmtflags left, ios_base::fmtflags right)
+{
+    return static_cast<ios_base::fmtflags>(static_cast<int>(left) & static_cast<int>(right));
+}
+
+inline ios_base::fmtflags operator|(ios_base::fmtflags left, ios_base::fmtflags right)
+{
+    return static_cast<ios_base::fmtflags>(static_cast<int>(left) | static_cast<int>(right));
+}
+
+inline ios_base::iostate operator&(ios_base::iostate left, ios_base::iostate right)
+{
+    return static_cast<ios_base::iostate>(static_cast<int>(left) & static_cast<int>(right));
+}
+
+inline ios_base::iostate operator|(ios_base::iostate left, ios_base::iostate right)
+{
+    return static_cast<ios_base::iostate>(static_cast<int>(left) | static_cast<int>(right));
+}
+
+inline ios_base::openmode operator&(ios_base::openmode left, ios_base::openmode right)
+{
+    return static_cast<ios_base::openmode>(static_cast<int>(left) & static_cast<int>(right));
+}
+
+inline ios_base::openmode operator|(ios_base::openmode left, ios_base::openmode right)
+{
+    return static_cast<ios_base::openmode>(static_cast<int>(left) | static_cast<int>(right));
+}
+
+inline ios_base::iostate& operator|=(ios_base::iostate& left, ios_base::iostate right)
+{
+    return left = left | right;
+}
+inline ios_base::fmtflags& operator|=(ios_base::fmtflags& left, ios_base::fmtflags right)
+{
+    return left = left | right;
+}
+
+inline locale ios_base::getloc() const
+{
+    return *loc_;
+}
+
+inline ios_base::iostate& ios_base::state()
+{
+    return iostate_;
+}
+
+inline ios_base::iostate ios_base::rdstate() const
+{
+    return iostate_;
+}
+
+inline ios_base::iostate ios_base::exceptions() const
+{
+    return exceptions_;
+}
+
+inline bool ios_base::good() const
+{
+    return iostate_ == goodbit;
+}
+
+inline bool ios_base::fail() const
+{
+    return (iostate_ & (badbit | failbit)) != 0;
+}
+
+inline ios_base::fmtflags ios_base::flags() const
+{
+    return fmtflags_;
+}
+
+inline ios_base::fmtflags ios_base::setf(fmtflags value)
+{
+    fmtflags previous = fmtflags_;
+    fmtflags_ |= value;
+    return previous;
+}
+
+inline void ios_base::setstate(iostate state)
+{
+    clear(rdstate() | state);
+}
+
+inline void ios_base::clear(iostate state)
+{
+    iostate_ = state;
+    if (rdbuf_ == 0) {
+        iostate_ |= badbit;
+    }
+    if (iostate_ & exceptions_) {
+        throw failure("ios_base failure in clear");
+    }
+}
+
+inline ios_base::ios_base()
+{
+}
+
 template <class stateT> class fpos {
 public:
     /* 0x0 */ long offset_;
@@ -93,12 +208,50 @@ template <class charT, class traits> class basic_streambuf;
 
 template <class charT, class traits = char_traits<charT> > class basic_ios : public ios_base {
 public:
+    basic_ios();
+    explicit basic_ios(basic_streambuf<charT, traits>* sb)
+    {
+        init(sb);
+    }
 
     void init(basic_streambuf<charT, traits>* sb);
+    charT widen(char character) const;
+    basic_ostream<charT, traits>* tie() const
+    {
+        return tiestr_;
+    }
+
+    basic_ostream<charT, traits>* tie(basic_ostream<charT, traits>* stream)
+    {
+        basic_ostream<charT, traits>* previous = tiestr_;
+        tiestr_ = stream;
+        return previous;
+    }
+
+    basic_streambuf<charT, traits>* rdbuf() const
+    {
+        return static_cast<basic_streambuf<charT, traits>*>(rdbuf_);
+    }
 
     /* 0x40 */ basic_ostream<charT, traits>* tiestr_;
     /* 0x44 */ charT fill_;
 }; /* size 0x48 */
+template <class charT, class traits> inline basic_ios<charT, traits>::basic_ios()
+{
+}
+
+template <class charT, class traits> inline charT basic_ios<charT, traits>::widen(char character) const
+{
+    return use_facet<ctype<charT> >(getloc()).widen(character);
+}
+
+template <class charT, class traits>
+inline void basic_ios<charT, traits>::init(basic_streambuf<charT, traits>* sb)
+{
+    ios_base::init(sb);
+    tiestr_ = 0;
+    fill_ = widen(' ');
+}
 }
 
 #endif

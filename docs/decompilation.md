@@ -1546,8 +1546,11 @@ covers applying the menu change. An ordinary helper recovers the thread's
 0x30 restore expression. Its cursor-reset mode parameter is provisional.
 `ccThSaveSys` has no restore-SP attribute in retail. Compiling the existing
 dropped double helper after the thread preserves that omission and the helper
-register state required by later code. The seven remaining differences are
-separate from the 35 functions with different rendered locals. All 7,917 file-scope
+register state required by later code. In `main`, an ordinary helper for waking
+the controller thread reproduces the preceding 0x10 frame, all 18 line addresses
+and the order of the five file variables. The identity of the discarded helper
+is unknown. Six stack-restore differences remain alongside the 29 functions
+with different rendered records. All 7,917 file-scope
 variables have their retail names, linkage, types and storage locations, including
 stripped locations. Their order agrees in 213 of 215 files. The exceptions are
 `fellow.cpp` and MSL's `iostream.cpp`.
@@ -1696,16 +1699,19 @@ selection and assignment in one source statement. The original helper names
 are unknown. The save manager also has an unreferenced `ccSaveDataInfo[12]`.
 Initializing the twelve temporary slots to `-1` through a file-local helper
 reproduces it. The helper boundary is provisional because only one fill survives.
-All eleven remaining membership discrepancies include unreferenced retail array
-types. In `WORLD::MakeHill`, retaining the allocation result until the call to
+The eleven remaining files lack 24 retail array entries. No type or variable in
+the linked retail debug data references those entries. In `WORLD::MakeHill`,
+retaining the allocation result until the call to
 `Generate` recovers the `fractal` local and its `FRACTAL2` definition. Allocation
 and generation have separate retail line entries. The intermediate pointer is
 provisional. The function reproduces all 660 bytes and all 21 line addresses.
 
-Comparing named aggregate and enum definitions independently of emission order
-gives 26,184 matching occurrences in each build across the 213 files. The
-comparison follows recursive type references and retains member order, names,
-access, offsets, bit fields and qualifiers.
+Across the 213 files, the 26,184 distinct combinations of file, tag and normalized
+type name cover 26,494 aggregate and enum definitions. All 26,494 match when
+compared independently of emission order. The comparison follows recursive
+type references, compares repeated definitions as a multiset, and retains member
+order, names, access, offsets, bit fields and qualifiers. The ordered graph check
+also distinguishes references to separate entries of the same shape.
 
 ## Retail evidence
 
@@ -2914,13 +2920,10 @@ defined under `suppress_init_code`, which every MWCC build supports. `__sinit` s
 facet id's guard. The record meets the definitions where they stand, then each function
 from the end of its code back. `basic_filebuf`'s constructor is out of line: inlined, it
 meets `filebuf`'s vtable before `stdin`. `basic_istream` declares `gcount_` before its
-virtuals, which puts the vptr after it and `basic_ios` at 0x18. The first twenty entries
-follow retail's order. The constructors with a virtual base meet their vtables only after
-every other function, so the stream vtables come after the locale group, not before
-`clear`. Retail meets each type record beside its vtable; every 3.0-family build here
-batches them after the functions. A function's local types reach the unit's list only
-when its address is used, as `sentry`'s out-of-line constructor does; an unnamed
-parameter records nothing. `__vector_deleter` clears and frees out of class, as SOCOM 1's
+virtuals, which puts the vptr after it and `basic_ios` at 0x18. The `sentry`
+constructor contributes its class type through its out-of-line definition.
+`__vector_deleter`
+clears and frees out of class, as SOCOM 1's
 MSL records place them; `clear`'s pointer arithmetic completes the `range_map` entries.
 `basic_string` allocates its `CharArray` through a rebound allocator, retail's fifth
 `allocator`. Stream initialization obtains the fill character from the locale facet.
@@ -2936,13 +2939,27 @@ related MSL implementations also show the seek, read and unshift operations.
 [PS2 file-buffer read](https://github.com/Dorgengoa/RGDecomp/blob/main/src/main/libc/FilebufReadChar_105fe0.c),
 [MSL unshift](https://github.com/ThemeParkWorldDecomp/tpw-decomp/blob/6b920ac65382a7285522adea2dfde9b5597c6b7d/src/game/MslSupport.cpp).
 
-The file unit contains the same 63 file-scope symbols as retail. The outstanding
-RTTI difference is their order. With these headers both pinned compilers record
-the type information during end-of-file class processing. The file-buffer
-destructors, `ios_base::clear`, locale construction and stream constructors
-record their vtable references earlier. Retail interleaves the type information
-with those vtables. A small virtual-base template example makes the pinned
-compiler record RTTI earlier, so the order depends on the class definitions and uses.
+The iostream member in CodeWarrior for PlayStation 2 Release 3.01's
+`ANSICPP_PS2.LIB` reproduces retail's complete ordered file graph, all 153 type
+entries, all 63 variables and the four functions the game retained. The
+reconstructed source reproduces the 463 file entries by shape, all 153 type
+signatures, and all four retained functions' code, relocations and attributes.
+The longest common subsequence of variables is 62 of 63. Retail places the
+`ios_base` vtable immediately before the `failure` destructor reference and
+the `failure` and `exception` vtables. The reconstruction places it immediately
+after those three entries. The other variables occur in retail order.
+
+The locale uses a scalar-delete reference-counted pointer for its
+implementation and an array-delete specialization for exception strings.
+`RefCountedPtrArray.h` owns both policies. `MSLstring.h` owns the exception
+string and its `c_str()` accessor. The retained `logic_error::what()` calls
+that accessor from `stdexcept` and emits the same two instructions. Its first
+line is 22 in the reconstruction and 46 in retail.
+The narrow and wide stream constructors initialize their base, tie streams
+and configure their buffers. Restoring the facet replacement and stream
+flush paths recovers the compiler's interleaving of RTTI and vtables. The
+default facet path, the sentry and the two reference-counted ownership forms
+all contribute discarded code to the original library member.
 The vector keeps its allocator and capacity in a compressed pair. On growth,
 insertion records the old position and data pointer, allocates through the
 stored allocator, copies both ranges and releases the old allocation with its

@@ -222,9 +222,7 @@ startTown:
             if (ccCheckGtHack() && gateHackingOutID != -1 && volumeNum < 4) {
                 ghoFlag = 1;
                 SetActNum(24);
-                if (!condition.dead) {
-                    bodyHit.HitEnable();
-                }
+                EnableLivingBodyHit(this);
             }
             else {
                 transferLag = 1;
@@ -233,15 +231,11 @@ startTown:
         }
         else if (game->areaPrev == 2) {
             SetActNum(2);
-            if (!condition.dead) {
-                bodyHit.HitEnable();
-            }
+            EnableLivingBodyHit(this);
         }
         else {
             SetActNum(2);
-            if (!condition.dead) {
-                bodyHit.HitEnable();
-            }
+            EnableLivingBodyHit(this);
         }
         break;
     case 0:
@@ -255,16 +249,12 @@ startTown:
         }
         else {
             SetActNum(2);
-            if (!condition.dead) {
-                bodyHit.HitEnable();
-            }
+            EnableLivingBodyHit(this);
         }
         break;
     default:
         SetActNum(2);
-        if (!condition.dead) {
-            bodyHit.HitEnable();
-        }
+        EnableLivingBodyHit(this);
         break;
     }
 
@@ -591,8 +581,7 @@ int ccPlayer::ControlMove()
         }
 
         if (pow) {
-            // FAKEMATCH: extra local
-            float dd;
+            sceVu0FVECTOR stick;
 
             if (skillStatus) {
                 skillStatus = 0;
@@ -601,20 +590,20 @@ int ccPlayer::ControlMove()
 
             moveFlag = 1;
             rr = ccSys->pad[0].dircL;
-            dd = sinf(rr);
-            if (fabs(dd) < 0.4f) {
-                dd = 0.0f;
+            stick[0] = sinf(rr);
+            if (fabs(stick[0]) < 0.4f) {
+                stick[0] = 0.0f;
             }
-            else if (dd < 0.0f) {
-                dd = 5.0f * (0.4f + dd) * pow;
+            else if (stick[0] < 0.0f) {
+                stick[0] = 5.0f * (0.4f + stick[0]) * pow;
             }
             else {
-                dd = 5.0f * (dd - 0.4f) * pow;
+                stick[0] = 5.0f * (stick[0] - 0.4f) * pow;
             }
 
-            sp = pow * -cosf(rr);
+            sp = pow * (stick[1] = -cosf(rr)); // FAKEMATCH: the forward component is consumed in the assignment
             speedRate = fabs(sp) / 255.0f;
-            deg += (short)dd;
+            deg += (short)stick[0];
             ff = DEG2RAD(deg);
             movePos[0] = condition.speedValue * speed * (sp / 255.0f * sinf(ff));
             movePos[1] = condition.speedValue * -speed * (sp / 255.0f * cosf(ff));

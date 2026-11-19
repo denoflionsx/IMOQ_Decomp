@@ -10,15 +10,21 @@ template <class charT, class traits = char_traits<charT> > class basic_istream :
     /* 0x08 */ long gcount_;
 
 public:
+    basic_istream();
+
     explicit basic_istream(basic_streambuf<charT, traits>* sb);
 
 };
+
+template <class charT, class traits> inline basic_istream<charT, traits>::basic_istream()
+{
+}
 
 template <class charT, class traits>
 basic_istream<charT, traits>::basic_istream(basic_streambuf<charT, traits>* sb)
     : gcount_(0)
 {
-    this->init(sb);
+    basic_ios<charT, traits>::init(sb);
 }
 }
 

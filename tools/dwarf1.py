@@ -1,11 +1,14 @@
 """Read the DWARF 1 records emitted by the Metrowerks PS2 toolchain."""
 import bisect
+from collections import Counter
+import re
 import struct
 from dataclasses import dataclass
 
 
 TAG_ARRAY = 0x01
 TAG_CLASS = 0x02
+TAG_ENUMERATION = 0x04
 TAG_GLOBAL_FUNCTION = 0x06
 TAG_GLOBAL_VARIABLE = 0x07
 TAG_PARAMETER = 0x05
@@ -16,7 +19,7 @@ TAG_STRUCTURE = 0x13
 TAG_LOCAL_FUNCTION = 0x14
 TAG_FUNCTION_TYPE = 0x15
 TAG_UNION = 0x17
-TYPE_TAGS = {TAG_ARRAY, TAG_CLASS, 0x04, 0x0F, 0x10, 0x12, TAG_STRUCTURE,
+TYPE_TAGS = {TAG_ARRAY, TAG_CLASS, TAG_ENUMERATION, 0x0F, 0x10, 0x12, TAG_STRUCTURE,
              TAG_FUNCTION_TYPE, 0x16, TAG_UNION, 0x1F, 0x20, 0x21}
 
 ATTRIBUTE_SIBLING = 0x01
@@ -273,3 +276,88 @@ def ordered_graph(entries):
             attributes.append((number, attribute.form, value))
         result.append((entry.tag, tuple(attributes)))
     return result
+
+
+def named_definition_multisets(reference_info, reference_entries, build_info, build_entries):
+    """Compare named aggregate definitions through their complete cyclic type graphs.
+
+    Partition the two file graphs jointly. References compare by their target
+    definitions, never by linked offsets or declaration order. Qualifiers,
+    bounds, member order/access/layout and duplicate definitions are retained;
+    only sibling offsets and compiler-generated @anon counters are normalized.
+    """
+    aggregate_tags = {TAG_CLASS, TAG_ENUMERATION, TAG_STRUCTURE, TAG_UNION}
+    infos = (reference_info, build_info)
+    roots = ([entry for entry in reference_entries if entry.tag in aggregate_tags and entry.name()],
+             [entry for entry in build_entries if entry.tag in aggregate_tags and entry.name()])
+    indices = {}
+    nodes = []
+
+    def reference(side, offset):
+        key = (side, offset)
+        if key not in indices:
+            entry = infos[side].entries_by_offset[offset]
+            if entry.tag not in TYPE_TAGS:
+                raise ValueError(f'definition reference is not a type: {offset:#x}')
+            indices[key] = len(nodes)
+            nodes.append((side, entry))
+        return indices[key]
+
+    for side, entries in enumerate(roots):
+        for entry in entries:
+            reference(side, entry.offset)
+    payloads, edges = [], []
+    for side, entry in nodes:
+        targets = []
+
+        def attributes(items):
+            result = []
+            for attribute in items:
+                number, value = attribute.number, attribute.value
+                if number == ATTRIBUTE_SIBLING:
+                    continue
+                if number == ATTRIBUTE_NAME:
+                    value = re.sub(rb'@anon[0-9]+', b'@anon', value)
+                elif number in (ATTRIBUTE_USER_TYPE, ATTRIBUTE_MODIFIED_USER_TYPE):
+                    targets.append(reference(side, int.from_bytes(value[-4:], 'little')))
+                    value = ('reference', value[:-4], len(targets) - 1)
+                elif number == ATTRIBUTE_SUBSCRIPT_DATA:
+                    bounds, element = array_element_attribute(value)
+                    value = (bounds, attributes((element,)))
+                result.append((number, attribute.form, value))
+            return tuple(result)
+
+        def definition(current):
+            # Sibling boundaries preserve nested child structure as well as order.
+            children = []
+            descendants = iter(infos[side].descendants(current))
+            child = next(descendants, None)
+            while child is not None:
+                children.append(definition(child))
+                end = max(child.end, child.integer(ATTRIBUTE_SIBLING))
+                child = next((item for item in descendants if item.offset >= end), None)
+            return current.tag, attributes(current.attributes), tuple(children)
+
+        payloads.append(definition(entry))
+        edges.append(tuple(targets))
+
+    def classify(signatures):
+        identities = {}
+        partitions = []
+        for signature in signatures:
+            partitions.append(identities.setdefault(signature, len(identities)))
+        return partitions, len(identities)
+
+    partitions, count = classify(payloads)
+    while True:
+        updated, updated_count = classify((partitions[index], tuple(partitions[target] for target in targets))
+                                         for index, targets in enumerate(edges))
+        partitions = updated
+        # Including the previous partition makes refinement monotone: equal
+        # counts mean no class split, even when recursive references form cycles.
+        if updated_count == count:
+            break
+        count = updated_count
+    return tuple(Counter((entry.tag, re.sub(r'@anon[0-9]+', '@anon', entry.name()),
+                          partitions[indices[side, entry.offset]]) for entry in entries)
+                 for side, entries in enumerate(roots))

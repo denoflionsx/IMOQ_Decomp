@@ -276,7 +276,7 @@ template <class charT, class traits>
 basic_filebuf<charT, traits>::basic_filebuf(__sFILE* file)
     : file_(file)
     , state_(0)
-    , a_codecvt_(&use_facet<codecvt<charT, char, int> >(this->loc_))
+    , a_codecvt_(&use_facet<codecvt<charT, char, int> >(this->getloc()))
     , overflow_called_last_(false)
     , always_noconv_(a_codecvt_->do_always_noconv())
     , buffered_(false)

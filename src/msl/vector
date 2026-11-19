@@ -73,6 +73,10 @@ public:
     T* allocate(unsigned int count, const void* hint = 0);
     void deallocate(T* pointer, unsigned int count);
     unsigned int max_size() const;
+    void destroy(T* pointer)
+    {
+        pointer->~T();
+    }
 };
 template <class T> inline T* allocator<T>::allocate(unsigned int count, const void*)
 {
@@ -174,6 +178,7 @@ public:
     {
         return capacity_.first();
     }
+
     unsigned int& cap()
     {
         return capacity_.second();
@@ -182,13 +187,25 @@ public:
     {
         return capacity_.second();
     }
+
     unsigned int max_size() const
     {
         return alloc().max_size();
     }
+
     unsigned int capacity() const
     {
         return cap();
+    }
+
+    void resize(unsigned int n, const T& value)
+    {
+        if (n < size_) {
+            size_ = n;
+        }
+        else {
+            insert(end(), n - size_, value);
+        }
     }
 
     void insert(T* position, unsigned int n, const T& x);
@@ -308,11 +325,28 @@ class __vector_imp<T, Allocator, 1> : private __vector_pod<unsigned int, allocat
 public:
     using __vector_pod<unsigned int, allocator<unsigned int> >::begin;
     using __vector_pod<unsigned int, allocator<unsigned int> >::end;
+    using __vector_pod<unsigned int, allocator<unsigned int> >::size;
+    using __vector_pod<unsigned int, allocator<unsigned int> >::resize;
     using __vector_pod<unsigned int, allocator<unsigned int> >::insert;
 }; /* size 0xc */
 
 template <class T, class Allocator = allocator<T> > class vector : private __vector_imp<T, Allocator, __is_ptr<T>::value> {
 public:
+    unsigned int size() const
+    {
+        return __vector_imp<T, Allocator, __is_ptr<T>::value>::size();
+    }
+
+    T& operator[](unsigned int index)
+    {
+        return reinterpret_cast<T*>(this->begin())[index];
+    }
+
+    void resize(unsigned int n)
+    {
+        __vector_imp<T, Allocator, __is_ptr<T>::value>::resize(n, 0U);
+    }
+
     void push_back(const T& x)
     {
         this->insert(this->end(), 1, (const unsigned int&)x);

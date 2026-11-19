@@ -8,43 +8,91 @@
 namespace std {
 template <class charT, class traits> class basic_ostream : virtual public basic_ios<charT, traits> {
 public:
+    basic_ostream();
+
+    explicit basic_ostream(basic_streambuf<charT, traits>* sb);
+
     class sentry {
     public:
         explicit sentry(basic_ostream& os);
+        ~sentry()
+        {
+            if (!os_.fail() && (os_.flags() & ios_base::unitbuf) && !uncaught_exception_) {
+                os_.flush();
+            }
+        }
 
         /* 0x0 */ bool ok_;
         /* 0x1 */ bool uncaught_exception_;
         /* 0x4 */ basic_ostream& os_;
     };
 
-    explicit basic_ostream(basic_streambuf<charT, traits>* sb);
-
-
     basic_ostream& flush();
 };
 
 template <class charT, class traits>
-basic_ostream<charT, traits>::basic_ostream(basic_streambuf<charT, traits>* sb)
-{
-    this->init(sb);
-}
-
-template <class charT, class traits>
 basic_ostream<charT, traits>::sentry::sentry(basic_ostream& os)
-    : ok_(true)
+    : ok_(false)
     , uncaught_exception_(false)
     , os_(os)
 {
+    try {
+        if (os_.good()) {
+            if (os_.tie() != 0) {
+                os_.tie()->flush();
+            }
+            if (os_.good()) {
+                ok_ = true;
+            }
+            else {
+                os_.setstate(ios_base::failbit);
+            }
+        }
+        else {
+            os_.setstate(ios_base::failbit);
+        }
+    }
+    catch (...) {
+        if (!(os_.rdstate() & ios_base::failbit)) {
+            os_.state() |= ios_base::badbit;
+        }
+        if (os_.exceptions() & os_.rdstate()) {
+            throw;
+        }
+    }
+}
+
+template <class charT, class traits> inline basic_ostream<charT, traits>::basic_ostream()
+{
+}
+
+template <class charT, class traits>
+basic_ostream<charT, traits>::basic_ostream(basic_streambuf<charT, traits>* sb)
+{
+    basic_ios<charT, traits>::init(sb);
 }
 
 template <class charT, class traits> basic_ostream<charT, traits>& basic_ostream<charT, traits>::flush()
 {
-    sentry s(*this);
-
-    if (s.ok_) {
-        this->clear(this->iostate_);
+    sentry ok(*this);
+    ok.uncaught_exception_ = true;
+    if (this->rdbuf() != 0) {
+        bool failed = false;
+        try {
+            if (this->rdbuf()->pubsync() == -1) {
+                failed = true;
+            }
+        }
+        catch (...) {
+            this->state() |= ios_base::badbit;
+            if (this->exceptions() & ios_base::badbit) {
+                throw;
+            }
+        }
+        if (failed) {
+            this->setstate(ios_base::badbit);
+        }
     }
-
     return *this;
 }
 }

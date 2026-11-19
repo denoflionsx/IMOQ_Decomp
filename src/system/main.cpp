@@ -9,6 +9,12 @@
 #include "system/cdvd.h"
 #include "mwUtils_PS2.h"
 
+// FAKEMATCH: the discarded thread helper is unidentified
+static void WakeController(ccTscb* controller)
+{
+    WakeupThread(controller->tid);
+}
+
 int main()
 {
     ccHeap::InitFirst();
@@ -24,7 +30,7 @@ int main()
     mainTid = GetThreadId();
 
     while (1) {
-        WakeupThread(tscbCtrl->tid);
+        WakeController(tscbCtrl);
         SleepThread();
         ccSys->Ctrl();
         ccAddPlayTime();

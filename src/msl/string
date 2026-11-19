@@ -22,20 +22,34 @@ template <class charT, class traits = char_traits<charT>, class Allocator = allo
 public:
     class CharArray {
     public:
+        ~CharArray()
+        {
+            alloc_.deallocate(data_, alloc_.m_ + 1);
+        }
+
+        CharArray* removeRef()
+        {
+            if (refcount_ == 0) {
+                refcount_ = 1;
+            }
+            return --refcount_ == 0 ? this : 0;
+        }
+
         /* 0x0 */ unsigned int size_;
         /* 0x4 */ _EmptyMemberOpt<Allocator, unsigned int> alloc_;
         /* 0x8 */ unsigned int refcount_;
         /* 0xC */ charT* data_;
     }; /* size 0x10 */
 
-    basic_string(const charT* s)
-    {
-        CharArray* a = new CharArray;
+    basic_string(const charT* s, const Allocator& allocator = Allocator());
 
-        a->size_ = 0;
-        a->refcount_ = 1;
-        a->data_ = (charT*)s;
-        alloc_.m_ = a;
+    ~basic_string()
+    {
+        alloc_.m_ = alloc_.m_->removeRef();
+        if (alloc_.m_ != 0) {
+            alloc_.destroy(alloc_.m_);
+            alloc_.deallocate(alloc_.m_, 1);
+        }
     }
 
     /* 0x0 */ _EmptyMemberOpt<typename Allocator::template rebind<CharArray>::other, CharArray*> alloc_;

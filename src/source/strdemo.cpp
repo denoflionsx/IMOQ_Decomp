@@ -37,7 +37,11 @@ static inline unsigned int FrameEnd(ccStream* ccs)
 
 static inline int StrRand(int num)
 {
-    return num ? rand() % num : 0;
+    if (num) {
+        return rand() % num;
+    }
+
+    return 0;
 }
 
 static inline float StrRandF(float sc)
@@ -1991,7 +1995,7 @@ int ccObjPartCreate0580::Ctrl()
             s->v1[2] = (3.1415927f * (param->zrot + StrRandF(param->zrot2))) / 180.0f;
             sceVu0CopyVector(op->rot, s->v0);
             sceVu0CopyVector(op->rotspd, s->v1);
-            rnum = rand() % 3;
+            rnum = StrRand(3);
             s->v0[0] = s->v0[1] = s->v0[2] = rockScaleTbl[rnum];
             sceVu0CopyVector(op->scale, s->v0);
             op->obj.Init(chunk[rnum], 0, 0);

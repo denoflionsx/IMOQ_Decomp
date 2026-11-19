@@ -483,23 +483,25 @@ void Web_control::SetLength()
     float moveY;
     float Len;
 
-    T = Div(Numremit << 4, htmlnumber << 4);
-    h = scrsize.hi;
-    Len = scrsize.hi * T;
-    if (Len > scrsize.hi) {
-        Len = scrsize.hi;
+    Len = static_cast<float>(htmlnumber << 4);
+    T = static_cast<float>(Numremit << 4) / Len;
+    h = scrsize.hi * T;
+    Temp = h;
+    if (h > scrsize.hi) {
+        Temp = scrsize.hi;
     }
 
     mask->SetTexPos(0, 23, 1);
     mask->SetTexelSize(7, 7);
-    mask->SetDrawSize(scrsize.wid, Len);
+    mask->SetDrawSize(scrsize.wid, Temp);
     x = laysize.wid - scrsize.wid - 1.0f;
-    moveY = (Temp = scrsize.hi - Len) / (float)(htmlnumber - Numremit);
+    moveY = static_cast<float>(htmlnumber - Numremit);
+    Len = (scrsize.hi - Temp) / moveY;
     if (listNO == htmlnumber - 1) {
-        y = scrsize.y + Temp;
+        y = scrsize.y + (scrsize.hi - Temp);
     }
     else {
-        y = scrsize.y + moveY * MinMax;
+        y = scrsize.y + Len * MinMax;
     }
 
     mask->SetPos(x, y);

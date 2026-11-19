@@ -139,9 +139,7 @@ void ccFellow::Initialize(char** mtbl)
                 dispSW = 0;
                 dispWait = 0x41;
                 SetActNum(2);
-                if (!condition.dead) {
-                    bodyHit.HitEnable();
-                }
+                EnableLivingBodyHit(this);
             }
             else {
                 transferLag = rand() % 4 * 5;
@@ -150,15 +148,11 @@ void ccFellow::Initialize(char** mtbl)
         }
         else if (game->areaPrev == 2) {
             SetActNum(2);
-            if (!condition.dead) {
-                bodyHit.HitEnable();
-            }
+            EnableLivingBodyHit(this);
         }
         else {
             SetActNum(2);
-            if (!condition.dead) {
-                bodyHit.HitEnable();
-            }
+            EnableLivingBodyHit(this);
         }
         break;
     case 0:
@@ -171,16 +165,12 @@ void ccFellow::Initialize(char** mtbl)
         }
         else {
             SetActNum(2);
-            if (!condition.dead) {
-                bodyHit.HitEnable();
-            }
+            EnableLivingBodyHit(this);
         }
         break;
     default:
         SetActNum(2);
-        if (!condition.dead) {
-            bodyHit.HitEnable();
-        }
+        EnableLivingBodyHit(this);
         break;
     }
 

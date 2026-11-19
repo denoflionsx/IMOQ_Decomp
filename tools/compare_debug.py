@@ -10,7 +10,7 @@ from pathlib import Path
 from elftools.elf.elffile import ELFFile
 
 from dwarf1 import (ATTRIBUTE_GLOBAL_REFERENCES, ATTRIBUTE_HIGH_PC, ATTRIBUTE_LANGUAGE, ATTRIBUTE_LOW_PC, ATTRIBUTE_RESTORE_SP, ATTRIBUTE_STMT_LIST,
-                    DwarfInfo, TAG_GLOBAL_FUNCTION, TAG_LOCAL_FUNCTION, ordered_graph)
+                    DwarfInfo, TAG_GLOBAL_FUNCTION, TAG_LOCAL_FUNCTION, named_definition_multisets, ordered_graph)
 
 
 def debug_sections(path):
@@ -184,6 +184,41 @@ def line_row_addresses(table):
     return tuple(start + offset for _, _, offset in struct.iter_unpack('<IHI', table[8:]))
 
 
+def compare_named_definitions(reference_info, reference_files, build_info, build_files, list_differences):
+    matched = changed = missing = extra = total = identities = equal_identities = 0
+    for filename in sorted(reference_files.keys() | build_files.keys()):
+        expected, actual = named_definition_multisets(reference_info, reference_files.get(filename, ()),
+                                                     build_info, build_files.get(filename, ()))
+        expected_groups, actual_groups = defaultdict(Counter), defaultdict(Counter)
+        for (tag, name, partition), count in expected.items():
+            expected_groups[tag, name][partition] += count
+        for (tag, name, partition), count in actual.items():
+            actual_groups[tag, name][partition] += count
+        identities += len(expected_groups)
+        equal_identities += sum(values == actual_groups.get(key) for key, values in expected_groups.items())
+        total += expected.total()
+        matched += (expected & actual).total()
+        expected_only, actual_only = expected - actual, actual - expected
+        # Pair changed definitions only within the same normalized declared
+        # identity; unmatched duplicate instances remain explicitly missing/extra.
+        expected_names, actual_names = Counter(), Counter()
+        for (tag, name, _), count in expected_only.items():
+            expected_names[tag, name] += count
+        for (tag, name, _), count in actual_only.items():
+            actual_names[tag, name] += count
+        paired = expected_names & actual_names
+        changed += paired.total()
+        missing += (expected_names - paired).total()
+        extra += (actual_names - paired).total()
+        if list_differences:
+            for status, counts in [('different', paired), ('missing', expected_names - paired), ('extra', actual_names - paired)]:
+                for (tag, name), count in sorted(counts.items()):
+                    print(f'  definition {status}  {filename}: {name} (tag {tag:#x}, {count} instance(s))')
+    print(f'Named aggregate identities: {equal_identities}/{identities} identical multisets')
+    print(f'Named aggregate definitions: {matched}/{total} identical, {changed} different, {missing} missing, {extra} extra')
+    return changed == missing == extra == 0
+
+
 def compare_details(reference_sections, build_sections, type_directories, list_differences, rendered_changes):
     reference_info = DwarfInfo(reference_sections['.debug'])
     build_info = DwarfInfo(build_sections['.debug'])
@@ -209,6 +244,8 @@ def compare_details(reference_sections, build_sections, type_directories, list_d
             complete = False
     reference_files = select_files(reference_files, type_directories)
     build_files = select_files(build_files, type_directories)
+    if not compare_named_definitions(reference_info, reference_files, build_info, build_files, list_differences):
+        complete = False
     expected_types = {filename: reference_info.type_sequence(entries) for filename, entries in reference_files.items()}
     actual_types = {filename: build_info.type_sequence(entries) for filename, entries in build_files.items()}
     matched_types = sum(ordered_type_count(sequence, actual_types.get(filename, ())) for filename, sequence in expected_types.items())

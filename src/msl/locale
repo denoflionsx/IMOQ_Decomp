@@ -7,7 +7,7 @@
 #include "msl/string"
 
 namespace std {
-class __locale_imp;
+template <bool b> class __locale_imp;
 
 class locale {
 public:
@@ -22,7 +22,17 @@ public:
         {
         }
 
-        /* 0x4 */ unsigned int ref_;
+        void add_ref() const
+        {
+            ++ref_;
+        }
+
+        facet* rem_ref() const
+        {
+            return --ref_ == 0 ? const_cast<facet*>(this) : 0;
+        }
+
+        /* 0x4 */ mutable unsigned int ref_;
     }; /* size 0x8 */
 
     class id {
@@ -32,14 +42,7 @@ public:
         }
 
         // Numbered on first use
-        operator unsigned int()
-        {
-            if (id_ == 0) {
-                id_ = ++id_count_s;
-            }
-
-            return id_;
-        }
+        unsigned int get();
 
         /* 0x0 */ unsigned int id_;
 
@@ -47,23 +50,48 @@ public:
     }; /* size 0x4 */
 
     locale();
-    ~locale();
+    static locale& global();
 
-    /* 0x0 */ _RefCountedPtr<__locale_imp> imp_;
+    /* 0x0 */ _RefCountedPtr<__locale_imp<true> > imp_;
 }; /* size 0x8 */
+
+inline unsigned int locale::id::get()
+{
+    if (id_ == 0) {
+        id_ = ++id_count_s;
+    }
+
+    return id_;
+}
 
 template <class Facet> const Facet& use_facet(const locale& loc);
 
-class __locale_imp {
+template <bool b> class __locale_imp {
 public:
     __locale_imp();
+    ~__locale_imp() throw();
 
-    void install(locale::facet* f, locale::id& i)
+    unsigned int size() const
     {
-        if (i) {
-            facets_.push_back(f);
-        }
+        return facets_.size();
     }
+
+    locale::facet*& operator[](unsigned int index)
+    {
+        return facets_[index];
+    }
+
+    locale::facet* const& operator[](unsigned int index) const
+    {
+        return const_cast<__locale_imp*>(this)->facets_[index];
+    }
+
+    template <class Facet> void replace(const Facet& f)
+    {
+        replace(f, Facet::id.get());
+    }
+
+    void replace(const locale::facet& f, unsigned int id);
 
     /* 0x0 */ vector<locale::facet*> facets_;
     /* 0xC */ basic_string<char> name_;
@@ -124,6 +152,56 @@ public:
     static locale::id id;
 }; /* size 0x8 */
 
+template <> class codecvt<char, char, int> : public locale::facet, public codecvt_base {
+public:
+    explicit codecvt(unsigned int refs = 0)
+        : locale::facet(refs)
+    {
+    }
+
+    // FAKEMATCH: bodies unknown
+    virtual ~codecvt()
+    {
+    }
+
+    virtual result do_out(int&, const char*, const char*, const char*&, char*, char*, char*&) const
+    {
+        return noconv;
+    }
+
+    virtual result do_in(int&, const char*, const char*, const char*&, char*, char*, char*&) const
+    {
+        return noconv;
+    }
+
+    virtual result do_unshift(int&, char*, char*, char*&) const
+    {
+        return noconv;
+    }
+
+    virtual int do_encoding() const
+    {
+        return 1;
+    }
+
+    virtual bool do_always_noconv() const
+    {
+        return true;
+    }
+
+    virtual int do_length(int&, const char*, const char*, unsigned int) const
+    {
+        return 0;
+    }
+
+    virtual int do_max_length() const
+    {
+        return 1;
+    }
+
+    static locale::id id;
+}; /* size 0x8 */
+
 class ctype_base {
 public:
     typedef unsigned char mask;
@@ -144,10 +222,7 @@ public:
 
 template <class charT> class ctype : public locale::facet, public ctype_base {
 public:
-    explicit ctype(unsigned int refs = 0)
-        : locale::facet(refs)
-    {
-    }
+    explicit ctype(unsigned int refs = 0);
 
     charT widen(char c) const
     {
@@ -226,6 +301,11 @@ public:
     /* 0x20 */ range_map<charT, charT> __upper_map_;
 }; /* size 0x2c */
 
+template <class charT>
+ctype<charT>::ctype(unsigned int refs)
+    : locale::facet(refs)
+{
+}
 template <> class ctype<char> : public locale::facet, public ctype_base {
 public:
     explicit ctype(const mask* tab = 0, bool del = false, unsigned int refs = 0);
@@ -260,6 +340,70 @@ public:
     /* 0x10 */ const unsigned char* __upper_map_;
     /* 0x14 */ bool __owns_;
 }; /* size 0x18 */
+template <bool value> struct __chooser { };
+template <bool b> __locale_imp<b>::~__locale_imp() throw()
+{
+    unsigned int end = facets_.size();
+    for (unsigned int i = 0; i < end; ++i) {
+        locale::facet* p = facets_[i];
+        if (p != 0) {
+            delete p->rem_ref();
+        }
+    }
+}
+
+template <bool b> void __locale_imp<b>::replace(const locale::facet& f, unsigned int id)
+{
+    f.add_ref();
+    if (id >= facets_.size()) {
+        try {
+            facets_.resize(id + 1);
+        }
+        catch (...) {
+            delete f.rem_ref();
+            throw;
+        }
+    }
+
+    locale::facet*& previous = facets_[id];
+    if (previous != 0) {
+        delete previous->rem_ref();
+    }
+    previous = const_cast<locale::facet*>(&f);
+}
+
+inline locale::locale()
+    : imp_(global().imp_)
+{
+}
+
+template <class Facet> const Facet& __use_facet(const locale& loc, __chooser<true>)
+{
+    unsigned int id = Facet::id.get();
+    locale::facet* fp;
+    if (id >= loc.imp_.ptr_->size() || (fp = (*loc.imp_.ptr_)[id]) == 0) {
+        const_cast<locale&>(loc).imp_.ptr_->replace(*(new Facet()));
+        fp = (*loc.imp_.ptr_)[id];
+    }
+    return static_cast<const Facet&>(*fp);
+}
+
+// This partial header implements only the standard-facet path.
+template <class Facet> struct __facet_traits {
+    static const bool is_standard = false;
+};
+template <class charT> struct __facet_traits<ctype<charT> > {
+    static const bool is_standard = true;
+};
+template <class internT> struct __facet_traits<codecvt<internT, char, int> > {
+    static const bool is_standard = true;
+};
+template <class Facet> const Facet& __use_facet(const locale& loc, __chooser<false>);
+
+template <class Facet> inline const Facet& use_facet(const locale& loc)
+{
+    return __use_facet<Facet>(loc, __chooser<__facet_traits<Facet>::is_standard>());
+}
 }
 
 #endif

@@ -22,17 +22,22 @@ Code progress includes libraries and excludes assembly fallbacks; it does not me
 
 The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
 All 4,396 function units have their original paths and PC ranges. Decomp-toolkit
-renders 4,361 identically. Comparing the DWARF attributes directly finds seven
+renders 4,367 identically. Comparing the DWARF attributes directly finds six
 additional stack-restore differences and one global-reference ordering difference.
-In total, 4,353 function records match after resolving references.
+In total, 4,360 function records match after resolving references.
 
 All 23,104 compiler-generated literal objects have their retail addresses and sizes.
 All 7,917 file-scope variables have their retail names, types, linkage and storage.
-Their order matches in 213 of 215 files. All 26,184 named class, struct, union and
-enum definitions in the 213 game and engine files match, including their member
-types and layouts. Of those files, 202 contain the retail type signatures with
-the correct multiplicities. Eight emit the full
-sequence in retail order, and seven also reproduce the references between entries.
+Their order matches in 213 of 215 files. MSL's iostream has all 153 retail types
+and all 63 file-scope variables. Moving the `ios_base` vtable would put all 63 in
+retail order.
+
+All 26,494 named class, struct, union and enum definitions in the 213 game and
+engine files match, including repeated names, member types and layouts. Of those
+files, 202 emit the retail type signatures with the correct multiplicities. The
+other eleven are short by 24 unreferenced array entries in total. Eight files
+emit the full sequence in retail order, and seven also reproduce the references
+between entries.
 All row addresses agree in 2,153 of 4,397 line tables. Six tables match byte
 for byte, covering startup, the four linked CodeWarrior bridge functions and
 `ROOTTOWN::GetHeight`.
