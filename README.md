@@ -36,7 +36,7 @@ Run `python tools/verify_data.py` after a native build to repeat both checks.
 
 The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
 All 4,396 function units have their original paths and PC ranges. Decomp-toolkit
-renders 4,386 identically. Direct comparison of the DWARF attributes agrees
+renders 4,387 identically. Direct comparison of the DWARF attributes agrees
 after resolving references. All 4,396 stack-restore records match, including
 where the attribute is absent. All 4,396 global-reference lists match in order.
 
@@ -61,7 +61,7 @@ share a type reference, under the same comparison. The other ten are short
 by 23 unreferenced array entries. Every remaining declaration and reference in
 those files also maps one-to-one to retail. Nine files, including the English
 and Japanese mail tables, emit every type in retail order with the same
-references between entries. Across the 213 files, 9,584 of 50,846 type entries
+references between entries. Across the 213 files, 9,585 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
 Across all 215 files, the same declaration mappings preserve all 18,068 retail
 references from functions to file-scope types and variables. Two extra references

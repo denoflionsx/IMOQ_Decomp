@@ -1366,6 +1366,10 @@ enemies in `sn`, and declares `tsmEne` first in case 0 (`FAKEMATCH`) so it color
 `fn`. menu links every function from C.
 `GateMenu` counts its second and third loops in an extra `z` (`FAKEMATCH`; retail records
 none), which leaves `y` and `i` in retail's registers.
+In both town and field, `ChatMenu` reads `chatEquipStatus[i - 1]` when cancelling
+and uses `y` to count party members when selecting one. MWCC uses `$a1` for
+each value and records both selection counters there. All 4,220 code bytes and
+all 192 retail line addresses match. The compiler emits two extra line addresses.
 `StatusMenu` and `StatusMenuDisp` declare `cmnd` last among their function-level locals;
 a long-lived local declared last is colored ahead of `this`, as retail's `$s0` requires.
 `StatusMenuDisp`'s party loop increments with `++y`, and `EquipmentMenuDisp` then counts
