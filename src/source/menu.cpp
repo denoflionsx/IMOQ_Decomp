@@ -18877,6 +18877,13 @@ void ccMenuCtrl::BuyMenuDisp()
     }
 }
 
+static inline void ClearEmptyLine(char*& line)
+{
+    if (!*line) {
+        line = 0;
+    }
+}
+
 // Saving; card work runs in saveSys and reports through result
 void ccMenuCtrl::RecordMenu()
 {
@@ -19015,10 +19022,9 @@ void ccMenuCtrl::RecordMenu()
         char* str3;
         ccMsgData m;
 
-
-        pns = saveSys->GetResult();
-        pn = pns & 0xFFF;
-        if (pn == 0) {
+        pn = saveSys->GetResult();
+        pns = pn & 0xFFF;
+        if (pns == 0) {
             if (proccess != 1) {
                 saveSys->NextProccess(0);
                 menuStatus = 3;
@@ -19027,36 +19033,36 @@ void ccMenuCtrl::RecordMenu()
             }
         }
 
-        if (pn == 2) {
+        if (pns == 2) {
             saveSys->LoadInfoReq(ml->index);
         }
 
-        // ml->sx holds the last pn, so each error sounds once
-        if (pn == 0x1C) {
-            if (pns != ml->sx) {
+        // Keep the full previous result so each error sounds once.
+        if (pns == 0x1C) {
+            if (pn != ml->sx) {
                 ccSeOn(0x4A);
                 waitCount = 10;
             }
         }
-        else if (pn == 0x26) {
-            if (pns != ml->sx) {
+        else if (pns == 0x26) {
+            if (pn != ml->sx) {
                 ccSeOn(0x4A);
                 waitCount = 10;
             }
         }
-        else if (pn == 0x22) {
-            if (pns != ml->sx) {
+        else if (pns == 0x22) {
+            if (pn != ml->sx) {
                 ccSeOn(0x4A);
                 waitCount = 10;
             }
         }
-        else if (pn == 0 || pn == 0x1D || pn == 0x18 || pn == 0x27 || pn == 0x23) {
-            if (pns != ml->sx) {
+        else if (pns == 0 || pns == 0x1D || pns == 0x18 || pns == 0x27 || pns == 0x23) {
+            if (pn != ml->sx) {
                 waitCount = 10;
             }
         }
 
-        if (pns & 0x3000) {
+        if ((pns = pn & 0x3000) != 0) {
             if (menuStatus != 0 && menuStatus != 3) {
                 menuStatus = 3;
                 waitCount = 10;
@@ -19071,7 +19077,7 @@ void ccMenuCtrl::RecordMenu()
             }
         }
 
-        if (pns & 0x8000) {
+        if (pn & 0x8000) {
             if (menuStatus == 0 && waitCount == 0) {
                 exceptionDisp = 0;
                 menuStatus = 1;
@@ -19080,8 +19086,7 @@ void ccMenuCtrl::RecordMenu()
                 ml->y = 2;
                 ml->select = 1;
                 menuWindow->InitCursol(1);
-                str = dialogDefault;
-                menuKanji->Extract(str);
+                SetKanji(menuKanji, dialogDefault);
             }
 
             if (waitCount == 0) {
@@ -19100,36 +19105,28 @@ void ccMenuCtrl::RecordMenu()
             }
         }
 
-        ml->sx = pns;
+        ml->sx = pn;
         if (waitCount == 0) {
-            str = saveSys->GetMessage(pns);
+            str = saveSys->GetMessage(pn);
             if (str) {
-                if (pns & 0x1B000) {
+                if (pn & 0x1B000) {
                     str0 = ccKanjiStrSeparate(str, 0);
                     str1 = ccKanjiStrSeparate(str, 1);
                     str2 = ccKanjiStrSeparate(str, 2);
                     str3 = ccKanjiStrSeparate(str, 3);
-                    if (!*str0) {
-                        str0 = 0;
-                    }
+                    ClearEmptyLine(str0);
 
-                    if (!*str1) {
-                        str1 = 0;
-                    }
+                    ClearEmptyLine(str1);
 
-                    if (!*str2) {
-                        str2 = 0;
-                    }
+                    ClearEmptyLine(str2);
 
-                    if (!*str3) {
-                        str3 = 0;
-                    }
+                    ClearEmptyLine(str3);
 
                     ccMsg->DispInfo(str0, str1, str2, str3);
-                    if (pns & 0x3000) {
+                    if (pn & 0x3000) {
                         SetCursol(ccMsg, 1);
                     }
-                    else if (!(pns & 0x8000)) {
+                    else if (!(pn & 0x8000)) {
                         SetCursol(ccMsg, 3);
                     }
                 }

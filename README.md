@@ -28,8 +28,8 @@ to 1,581,684 bytes. The per-unit matched code totals are identical in both repor
 
 The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
 All 4,396 function units have their original paths and PC ranges. Decomp-toolkit
-renders 4,379 identically. Comparing the DWARF attributes directly finds four
-additional stack-restore differences. In total, 4,375 function records match
+renders 4,380 identically. Comparing the DWARF attributes directly finds four
+additional stack-restore differences. In total, 4,376 function records match
 after resolving references. All 4,396 global-reference lists match in order.
 
 All 23,104 compiler-generated literal objects have their retail addresses and sizes.
@@ -43,7 +43,7 @@ engine files match, including repeated names, member types and layouts. Of those
 files, 202 emit the retail type signatures with the correct multiplicities. The
 other eleven are short by 24 unreferenced array entries in total. Eight files
 emit the full sequence in retail order, including the references between entries.
-All row addresses agree in 2,223 of 4,397 line tables. Six tables match byte
+All row addresses agree in 2,226 of 4,397 line tables. Six tables match byte
 for byte, covering startup, the four linked CodeWarrior bridge functions and
 `ROOTTOWN::GetHeight`.
 Run `python tools/compare_debug.py --detail --list` for the

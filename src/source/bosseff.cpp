@@ -2802,11 +2802,7 @@ void HellSpecialExpress::Init(float* pos, HeDataSet* dataSet)
     time[1] = -0.3f;
     time[2] = -0.6f;
     if (dataSet) {
-        HellDataSet.blur = dataSet->blur;
-        HellDataSet.bossCam = dataSet->bossCam;
-        HellDataSet.cbFunc = dataSet->cbFunc;
-        HellDataSet.target = dataSet->target;
-        HellDataSet.KyviaLV = dataSet->KyviaLV;
+        HellDataSet = *dataSet;
     }
 
     HellDataSet.blur->SetAbgr(0x65808080);
