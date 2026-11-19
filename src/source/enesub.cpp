@@ -1,17 +1,15 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\enesub.cpp"
+#include "source/enesub.h"
 #include "libdma.h"
-#include "libvu0.h"
 #include "math.h"
 #include "stdlib.h"
 #include "source/calc.h"
 #include "source/camera.h"
 #include "source/effect.h"
 #include "source/enemy.h"
-#include "source/enesub.h"
 #include "source/hit.h"
 #include "source/player.h"
 #include "source/skillparam.h"
-#include "source/common.h"
 #include "source/world_man.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
@@ -452,6 +450,11 @@ inline void AddSort(float z, cczQW* pack)
     ccLayer::active->sort.Add(z, (_sceDmaTag*)pack, (_sceDmaTag*)pack);
 }
 
+static void CopyPrimitiveTagWord(cczQW& packet, const ulong (&tag)[2], int index)
+{
+    packet.ul64[index] = tag[index];
+}
+
 void ccPrimPacket::sendPacket(int sw)
 {
     cczQW* pack;
@@ -468,18 +471,19 @@ void ccPrimPacket::sendPacket(int sw)
         pack[1].ul64[1] = cczEffGSprim[1];
         pack[2].ul64[0] = cczEffGSprim[2];
         pack[2].ul64[1] = cczEffGSprim[3];
-        pack[3].ul64[0] = cczEffGSprim[4] = ccSys->zbuf_1;
+        cczEffGSprim[4] = ccSys->zbuf_1;
+        pack[3].ul64[0] = cczEffGSprim[4];
         pack[3].ul64[1] = cczEffGSprim[5];
         pack[4].ul64[0] = cczEffGSprim[6];
         pack[4].ul64[1] = cczEffGSprim[7];
         switch (sw) {
         case 0:
-            pack[5].ul64[0] = cczGsPrimPoly[0];
-            pack[5].ul64[1] = cczGsPrimPoly[1];
+            CopyPrimitiveTagWord(pack[5], cczGsPrimPoly, 0);
+            CopyPrimitiveTagWord(pack[5], cczGsPrimPoly, 1);
             break;
         case 1:
-            pack[5].ul64[0] = cczGsPrimLine[0];
-            pack[5].ul64[1] = cczGsPrimLine[1];
+            CopyPrimitiveTagWord(pack[5], cczGsPrimLine, 0);
+            CopyPrimitiveTagWord(pack[5], cczGsPrimLine, 1);
             break;
         }
 

@@ -1871,7 +1871,7 @@ signatures and multiplicities. The stable Wibo build reproduces six entries
 in relative order. Three Windows builds with identical arguments and output
 paths produced two different type orders, each different from the archive's.
 
-Of the 213 linked game and engine file units, 202 have the retail multiset of
+Of the 213 linked game and engine file units, 203 have the retail multiset of
 type signatures, including multiplicities. Named types compare by tag and name,
 arrays by bounds and element type, and anonymous types by structure. The ordered
 graph check also compares the member records and their reference targets. Nine units
@@ -1897,7 +1897,15 @@ selection and assignment in one source statement. The original helper names
 are unknown. The save manager also has an unreferenced `ccSaveDataInfo[12]`.
 Initializing the twelve temporary slots to `-1` through a file-local helper
 reproduces it. The helper boundary is provisional because only one fill survives.
-The eleven remaining files lack 24 retail array entries. No type or variable in
+In `enesub`, the polygon and line GIF tags each contain two 64-bit words.
+`ccPrimPacket::sendPacket` copies each word on its own source row. A shared
+word-copy function taking the tag by array reference accounts for the missing
+`unsigned long[2]`. Its name is inferred. Updating `cczEffGSprim[4]` before
+writing that word to the packet reproduces the last of the function's 28 row
+addresses. All 390 file-scope type entries and their reference targets match
+when compared independently of emission order.
+
+The ten remaining files lack 23 retail array entries. No type or variable in
 the linked retail debug data references those entries. In `WORLD::MakeHill`,
 retaining the allocation result until the call to
 `Generate` recovers the `fractal` local and its `FRACTAL2` definition. Allocation
@@ -1916,8 +1924,8 @@ It keeps file-variable order and storage, nested member order, and the identity
 of every reference target. It allows types to appear in different positions
 and normalizes the numeric suffix on compiler-generated `@anon` names.
 The verifier checks every declaration and edge under a one-to-one mapping.
-All 202 files with complete type inventories pass, as does MSL iostream.
-The remaining eleven pass after excluding exactly 24 surplus retail arrays.
+All 203 game and engine files with complete type inventories pass, as does MSL iostream.
+The remaining ten pass after excluding exactly 23 surplus retail arrays.
 No file or function in the retail DWARF refers to those arrays.
 `tools/compare_debug.py --detail --list` lists their retail debug offsets.
 The comparison also pairs each function's type references and ordered
