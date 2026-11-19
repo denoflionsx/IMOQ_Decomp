@@ -1,0 +1,464 @@
+#!/usr/bin/env python3
+"""Check a uniform layout shift in an isolated native MWLD link.
+
+  python tools/verify_shift.py --delta 0x8000
+  python tools/verify_shift.py --delta 0x10000 --output build-shift-64k
+  python tools/verify_shift.py --delta 0x8000 --compare /path/to/shifted/build
+
+Start with a native build that matches the retail images. The verifier copies
+the link inputs, assembles a test startup object, and invokes the usual MWLD
+wrapper with the original linker command file.
+
+The delta specifies both the size of the gap after startup and the expected
+movement of each later EE address. The gap must preserve every object and
+linker alignment. The smallest uniform gap in the current layout is 0x80.
+The alignment of a later input can absorb a smaller gap.
+
+Use --output with a new directory to keep the inputs and outputs, or --compare
+to check an existing link made from the same objects with the same layout.
+"""
+import argparse
+import io
+import json
+import math
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from elftools.elf.elffile import ELFFile
+
+from compare_debug import compare_relocations, debug_sections
+from dwarf1 import (ATTRIBUTE_HIGH_PC, ATTRIBUTE_LOCATION, ATTRIBUTE_LOW_PC,
+                    DwarfInfo, read_attribute)
+
+
+class VerificationError(Exception):
+    pass
+
+
+def require(condition, message):
+    if not condition:
+        raise VerificationError(message)
+
+
+class Link:
+    def __init__(self, directory, manifest):
+        self.directory = directory
+        self.manifest = manifest
+        self.path = directory / (manifest['targets']['main']['basename'] + '.elf')
+        self.elf = ELFFile(io.BytesIO(self.path.read_bytes()))
+        self.symbols = defaultdict(set)
+        self.scoped_symbols = defaultdict(set)
+        for symbol in self.elf.get_section_by_name('.symtab').iter_symbols():
+            index = symbol['st_shndx']
+            if index == 'SHN_UNDEF':
+                continue
+            self.symbols[symbol.name].add(symbol['st_value'])
+            if isinstance(index, int):
+                owner = self.elf.get_section(index).name
+                self.scoped_symbols[symbol.name, owner].add(symbol['st_value'])
+        self.images = {info['section']: (directory / (info['basename'] + '.rom')).read_bytes()
+                       for info in manifest['targets'].values()}
+        self.origins = {name: self.elf.get_section_by_name(name)['sh_addr'] for name in self.images}
+
+    def symbol(self, name):
+        values = self.symbols.get(name, set())
+        require(len(values) == 1, f'{self.path}: missing or ambiguous symbol {name}: {values}')
+        return next(iter(values))
+
+
+def relocations(elf):
+    result = {}
+    for section in elf.iter_sections():
+        if section['sh_type'] != 'SHT_REL':
+            continue
+        owner = elf.get_section(section['sh_info']).name
+        table = elf.get_section(section['sh_link'])
+        result[owner] = [(rel['r_offset'], rel['r_info_type'], rel['r_info_sym'],
+                          table.get_symbol(rel['r_info_sym'])) for rel in section.iter_relocations()]
+    return result
+
+
+def low_pairs(rows):
+    """Pair each pending MIPS HI16 with the next LO16 for the same symbol."""
+    lows, pairs = {}, {}
+    for index in range(len(rows) - 1, -1, -1):
+        address, kind, symbol, _ = rows[index]
+        if kind == 6:
+            lows[symbol] = address
+        elif kind == 5 and symbol in lows:
+            pairs[index] = lows[symbol]
+    return pairs
+
+
+def word(data, offset):
+    require(0 <= offset <= len(data) - 4, f'relocation outside image at {offset:#x}')
+    return struct.unpack_from('<I', data, offset)[0]
+
+
+def relocated_word(value, kind, change, gp_change, source, new_source, low=None):
+    if kind == 2:
+        return (value + change) & 0xFFFFFFFF
+    if kind == 4:
+        target = (((source + 4) & 0xF0000000) | ((value & 0x3FFFFFF) << 2)) + change
+        require(target & 3 == 0 and target & 0xF0000000 == (new_source + 4) & 0xF0000000,
+                f'R_MIPS_26 target outside jump region at {source:#x}')
+        return (value & 0xFC000000) | ((target >> 2) & 0x3FFFFFF)
+    if kind == 5:
+        if not change:
+            return value
+        require(low is not None, f'unpaired moving HI16 at {source:#x}')
+        signed_low = (low & 0xFFFF) - (0x10000 if low & 0x8000 else 0)
+        effective = ((value & 0xFFFF) << 16) + signed_low
+        return (value & 0xFFFF0000) | (((effective + change + 0x8000) >> 16) & 0xFFFF)
+    if kind in (6, 7):
+        adjustment = change - (gp_change if kind == 7 else 0)
+        return (value & 0xFFFF0000) | ((value + adjustment) & 0xFFFF)
+    if kind == 123:
+        # The marker symbol does not encode the instruction's VU destination.
+        # This EE-only layout experiment must leave the entire VU word unchanged.
+        return value
+    raise VerificationError(f'unsupported relocation kind {kind} at {source:#x}')
+
+
+def exact_fields(old, new, fields, label):
+    """Check address fields and compare all intervening bytes."""
+    require(len(old) == len(new), f'{label}: size changed ({len(old)} -> {len(new)})')
+    cursor = 0
+    for start, end, expected in sorted(fields):
+        require(start >= cursor, f'{label}: overlapping address fields')
+        require(old[cursor:start] == new[cursor:start], f'{label}: non-address bytes differ before {start:#x}')
+        require(new[start:end] == expected, f'{label}: wrong address at {start:#x}')
+        cursor = end
+    require(old[cursor:] == new[cursor:], f'{label}: trailing non-address bytes differ')
+
+
+class Shift:
+    def __init__(self, old, new, cutoff, delta, boundary_names):
+        self.old, self.new, self.cutoff, self.delta = old, new, cutoff, delta
+        self.boundary_names = boundary_names
+        self.allowed = {name: bytearray(len(data)) for name, data in old.images.items()}
+        self.counts = Counter()
+        self.gp_change = new.symbol('_gp') - old.symbol('_gp')
+
+    def moved(self, address):
+        return address + self.delta if address >= self.cutoff else address
+
+    def symbol_value(self, name, address):
+        return address if name in self.boundary_names and name.endswith('_size') else self.moved(address)
+
+    def offset(self, image, address, shifted=False):
+        moved = self.moved(address) if shifted else address
+        return moved - (self.new if shifted else self.old).origins[image]
+
+    def check_word(self, image, source, kind, change, low_source=None):
+        offset = self.offset(image, source)
+        new_offset = self.offset(image, source, True)
+        value = word(self.old.images[image], offset)
+        actual = word(self.new.images[image], new_offset)
+        low = word(self.old.images[image], self.offset(image, low_source)) if low_source is not None else None
+        expected = relocated_word(value, kind, change, self.gp_change, source, self.moved(source), low)
+        require(actual == expected,
+                f'{image} {source:#x} relocation {kind}: {actual:#010x}, expected {expected:#010x}')
+        self.allowed[image][offset:offset + 4] = b'\1' * 4
+
+    def check_relocations(self, retail):
+        original = relocations(retail)
+        old, new = relocations(self.old.elf), relocations(self.new.elf)
+        require(original.keys() == old.keys() == new.keys(), 'relocation image sets differ')
+        vu_markers = set()
+        for image, rows in old.items():
+            require(len(rows) == len(new[image]) == len(original[image]), f'{image}: relocation count changed')
+            pairs = low_pairs(rows)
+            for index, ((source, kind, _, symbol), other, reference) in enumerate(zip(rows, new[image], original[image])):
+                address, new_kind, _, new_symbol = other
+                require((address, new_kind) == (self.moved(source), kind), f'{image}: relocation order/site changed at {index}')
+                require(symbol.name == new_symbol.name and symbol['st_shndx'] == new_symbol['st_shndx'],
+                        f'{image}: relocation target identity changed at {source:#x}')
+                require(symbol['st_info'] == new_symbol['st_info'] and symbol['st_other'] == new_symbol['st_other'],
+                        f'{image}: relocation target binding/type/visibility changed at {source:#x}')
+                target, target2 = symbol['st_value'], new_symbol['st_value']
+                if kind == 123:
+                    # These local zero-valued registration markers identify the REL record;
+                    # their value is not interpreted as an instruction-field address.
+                    require(symbol.name == reference[3].name, f'VU marker differs from retail: {symbol.name}')
+                    require(target2 == target, f'VU marker identity/value changed: {symbol.name}')
+                    vu_markers.add((image, symbol.name))
+                    self.counts['VU instruction fields unchanged'] += 1
+                else:
+                    require(target2 == self.symbol_value(symbol.name, target),
+                            f'{image}: target binding changed for {symbol.name}')
+                require(symbol['st_shndx'] != 'SHN_UNDEF', f'unresolved native relocation: {symbol.name}')
+                if reference[3]['st_shndx'] == 'SHN_UNDEF':
+                    name = reference[3].name
+                    require(self.old.symbol(name) == self.new.symbol(name) < self.old.origins['main'],
+                            f'retail undefined VU binding moved: {name}')
+                    self.counts['retail undefined bindings'] += 1
+                self.check_word(image, source, kind, 0 if kind == 123 else target2 - target, pairs.get(index))
+                self.counts['relocations'] += 1
+                self.counts[f'relocation type {kind}'] += 1
+        self.counts['VU marker identities'] = len(vu_markers)
+
+    def check_boundaries(self, manifest, repo):
+        # MWLD omits references to LCF-defined symbols from its final relocation tables.
+        # Recover their real sites from native input REL sections, never from instruction scans.
+        for obj in manifest['objects']:
+            image = manifest['targets'][obj['target']]['section']
+            with (repo / obj['path']).open('rb') as file:
+                elf = ELFFile(file)
+                symbols = list(elf.get_section_by_name('.symtab').iter_symbols())
+                for relsec in elf.iter_sections():
+                    if relsec['sh_type'] != 'SHT_REL':
+                        continue
+                    section_index = relsec['sh_info']
+                    section = elf.get_section(section_index)
+                    if not section['sh_flags'] & 2 or section['sh_type'] == 'SHT_NOBITS':
+                        continue
+                    rows = [(rel['r_offset'], rel['r_info_type'], rel['r_info_sym'], symbols[rel['r_info_sym']])
+                            for rel in relsec.iter_relocations()]
+                    selected = [(index, row) for index, row in enumerate(rows) if row[3].name in self.boundary_names]
+                    if not selected:
+                        continue
+                    anchors = set()
+                    for symbol in symbols:
+                        if symbol['st_shndx'] != section_index or symbol['st_info']['type'] in ('STT_SECTION', 'STT_FILE'):
+                            continue
+                        names = (symbol.name, symbol.name + '$overlay$' + obj['target'])
+                        values = set().union(*(self.old.scoped_symbols.get((name, image), set()) for name in names))
+                        if len(values) == 1:
+                            anchors.add(next(iter(values)) - symbol['st_value'])
+                    require(len(anchors) == 1, f'cannot locate input section {obj["name"]}:{section.name}: {anchors}')
+                    base = next(iter(anchors))
+                    pairs = low_pairs(rows)
+                    for index, (offset, kind, _, symbol) in selected:
+                        change = self.new.symbol(symbol.name) - self.old.symbol(symbol.name)
+                        low = base + pairs[index] if index in pairs else None
+                        self.check_word(image, base + offset, kind, change, low)
+                        self.counts['input boundary relocations'] += 1
+        for name in sorted(self.boundary_names):
+            old, new = self.old.symbol(name), self.new.symbol(name)
+            require(new == self.symbol_value(name, old), f'linker boundary {name}: {old:#x} -> {new:#x}')
+            self.counts['linker boundaries'] += 1
+
+    def generated_words(self, layout, manifest):
+        for target, info in manifest['targets'].items():
+            if target == 'main':
+                continue
+            image = info['section']
+            for index, suffix in ((2, '_segment_start'), (3, '_text_size'), (4, '_data_size'),
+                                  (5, '_bss_size'), (6, '_static_init'), (7, '_static_init_end')):
+                name = '_' + target + suffix
+                old, new = self.old.symbol(name), self.new.symbol(name)
+                require(word(self.old.images[image], index * 4) == old and word(self.new.images[image], index * 4) == new,
+                        f'{image}: generated header {name} differs')
+                self.allowed[image][index * 4:index * 4 + 4] = b'\1' * 4
+                self.counts['generated words'] += 1
+        table = re.search(r'_overlay_group_addresses\s*=\s*\.;(.*?)__data_end\s*=\s*\.;', layout, re.S)
+        require(table is not None, 'missing generated overlay address table')
+        for index, expression in enumerate(re.findall(r'WRITEW\s+([^;]+);', table[1])):
+            old = self.old.origins['main'] if expression == 'ADDR(.main)' else self.old.symbol(expression.strip())
+            new = self.new.origins['main'] if expression == 'ADDR(.main)' else self.new.symbol(expression.strip())
+            address = self.old.symbol('_overlay_group_addresses') + index * 4
+            require(word(self.old.images['main'], self.offset('main', address)) == old and
+                    word(self.new.images['main'], self.offset('main', address, True)) == new,
+                    'generated overlay address table differs')
+            self.allowed['main'][self.offset('main', address):self.offset('main', address) + 4] = b'\1' * 4
+            self.counts['generated words'] += 1
+
+    def check_images(self):
+        for image, old in self.old.images.items():
+            new = self.new.images[image]
+            if image == 'main':
+                offset = self.cutoff - self.old.origins[image]
+                require(len(new) == len(old) + self.delta, 'main image has wrong shifted size')
+                require(new[offset:offset + self.delta] == bytes(self.delta), 'insertion gap is not zero-filled')
+                mapped = new[:offset] + new[offset + self.delta:]
+            else:
+                require(len(new) == len(old), f'{image}: size changed')
+                mapped = new
+            bad = [i for i, (a, b) in enumerate(zip(old, mapped)) if a != b and not self.allowed[image][i]]
+            require(not bad, f'{image}: unexplained changed bytes at {[hex(x) for x in bad[:8]]}')
+            require(self.new.origins[image] == (self.old.origins[image] if image == 'main' else self.moved(self.old.origins[image])),
+                    f'{image}: incorrect section origin')
+            self.counts['images'] += 1
+        require(self.new.symbol('_root') == self.old.symbol('_root'), 'crt0 moved')
+        require(self.new.elf.header['e_entry'] == self.old.elf.header['e_entry'], 'entry point moved')
+        require(self.new.elf.get_section_by_name('heap')['sh_addr'] == self.moved(self.old.elf.get_section_by_name('heap')['sh_addr']),
+                'heap origin did not move')
+
+    def check_debug(self):
+        old, new = debug_sections(self.old.path), debug_sections(self.new.path)
+        require(old.keys() == new.keys(), 'debug/line/catalog section sets changed')
+        data = old['.debug']
+        fields = []
+        for entry in DwarfInfo(data).entries:
+            position = entry.offset + 6
+            for attribute in entry.attributes:
+                _, end = read_attribute(data, position, entry.end)
+                value = attribute.value
+                if attribute.number in (ATTRIBUTE_LOW_PC, ATTRIBUTE_HIGH_PC):
+                    address = int.from_bytes(value, 'little')
+                    moved = self.moved(address)
+                    fields.append((end - len(value), end, moved.to_bytes(len(value), 'little')))
+                    self.counts['DWARF PC fields'] += 1
+                elif attribute.number == ATTRIBUTE_LOCATION and len(value) == 5 and value[0] == 3:
+                    address = int.from_bytes(value[1:], 'little')
+                    fields.append((end - 4, end, self.moved(address).to_bytes(4, 'little')))
+                    self.counts['DWARF storage fields'] += 1
+                position = end
+        exact_fields(data, new['.debug'], fields, 'DWARF')
+        data, fields, offset = old['.line'], [], 0
+        while offset < len(data):
+            size, start = struct.unpack_from('<II', data, offset)
+            require(size >= 8 and (size - 8) % 10 == 0 and offset + size <= len(data), 'invalid line table')
+            moved_start = self.moved(start)
+            fields.append((offset + 4, offset + 8, moved_start.to_bytes(4, 'little')))
+            for row in range(offset + 8, offset + size, 10):
+                relative = struct.unpack_from('<I', data, row + 6)[0]
+                moved = self.moved(start + relative) - moved_start
+                fields.append((row + 6, row + 10, moved.to_bytes(4, 'little')))
+                self.counts['line rows'] += 1
+            offset += size
+        exact_fields(data, new['.line'], fields, 'line tables')
+        for name in old:
+            if not name.startswith('.mwcats '):
+                continue
+            data, fields, offset = old[name], [], 0
+            while offset < len(data):
+                words, extra = struct.unpack_from('<BB', data, offset)
+                size = (words + extra) * 4
+                require(words >= 2 and size >= 8 and offset + size <= len(data), f'invalid catalog {name}')
+                position = offset + (words - 1) * 4
+                address = struct.unpack_from('<I', data, position)[0]
+                fields.append((position, position + 4, self.moved(address).to_bytes(4, 'little')))
+                offset += size
+                self.counts['catalog records'] += 1
+            exact_fields(data, new[name], fields, name)
+
+
+def uniform_alignment(repo, manifest, layout):
+    """A uniform translation must preserve every input/layout alignment."""
+    quantum = 16
+    for expression in re.findall(r'ALIGN\(([^)]+)\)', layout):
+        expression = expression.strip()
+        require(re.fullmatch(r'0[xX][0-9a-fA-F]+|[0-9]+', expression) is not None,
+                f'cannot derive a uniform quantum from LCF ALIGN({expression})')
+        alignment = int(expression, 16 if expression.lower().startswith('0x') else 10)
+        require(alignment > 0, 'LCF alignment must be positive')
+        quantum = math.lcm(quantum, alignment)
+    for obj in manifest['objects']:
+        with (repo / obj['path']).open('rb') as file:
+            for section in ELFFile(file).iter_sections():
+                if section['sh_flags'] & 2 and section['sh_size']:
+                    quantum = math.lcm(quantum, max(1, section['sh_addralign']))
+    return quantum
+
+
+def relink(repo, manifest, layout, delta, output, crt0):
+    output.mkdir(parents=True, exist_ok=False)
+    inputs = output / 'inputs'
+    inputs.mkdir()
+    frozen = json.loads(json.dumps(manifest))
+    for obj in frozen['objects']:
+        destination = inputs / obj['name']
+        shutil.copy2(repo / obj['path'], destination)
+        obj['path'] = str(destination.resolve())
+    for target, info in frozen['targets'].items():
+        for index, source in enumerate(info['fixed']):
+            destination = inputs / f'{target}-fixed-{index}.txt'
+            shutil.copy2(repo / source, destination)
+            info['fixed'][index] = str(destination.resolve())
+    startup = output / 'startup'
+    source = startup / 'src/source/crt0.s'
+    source.parent.mkdir(parents=True)
+    text = (repo / 'src/source/crt0.s').read_text()
+    require(text.count('\n.bss\n') == 1 and '_root:' in text, 'unexpected native startup source layout')
+    source.write_text(text.replace('\n.bss\n', f'\n.space {delta:#x}\n\n.bss\n'))
+    shifted_crt0 = inputs / 'shifted-crt0.s.o'
+    command = [sys.executable, str(repo / 'tools/buildtools/mw_as.py'),
+               str(repo / 'tools/toolchain/wibo'),
+               str(repo / 'tools/toolchain/mwcps2-3.0.1-020123/asm_r5900_elf.exe'),
+               'src/source/crt0.s', str(shifted_crt0)]
+    result = subprocess.run(command, cwd=startup, capture_output=True, text=True)
+    (output / 'assemble.log').write_text(result.stdout + result.stderr)
+    require(result.returncode == 0, f'test startup assembly failed:\n{result.stdout}{result.stderr}')
+    original_crt0 = inputs / crt0['name']
+    with original_crt0.open('rb') as a, shifted_crt0.open('rb') as b:
+        before = ELFFile(a).get_section_by_name('.text').data()
+        after = ELFFile(b).get_section_by_name('.text').data()
+        require(after == before + bytes(delta), 'test startup changed instructions instead of appending padding')
+    next(obj for obj in frozen['objects'] if obj['name'] == crt0['name'])['path'] = str(shifted_crt0)
+    (output / 'link.lcf').write_text(layout)
+    (output / 'link.json').write_text(json.dumps(frozen, indent=2) + '\n')
+    command = [sys.executable, '-m', 'tools.buildtools.mwld', '--linker',
+               'tools/toolchain/mwldps2-2.4-001213/mwldps2.exe', '--wibo', 'tools/toolchain/wibo', str(output / 'link.lcf')]
+    result = subprocess.run(command, cwd=repo, capture_output=True, text=True)
+    (output / 'link.log').write_text(result.stdout + result.stderr)
+    require(result.returncode == 0, f'isolated native link failed:\n{result.stdout}{result.stderr}')
+    return output
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument('--build', type=Path, default=Path('build'))
+    parser.add_argument('--retail', type=Path, default=Path('iso'))
+    parser.add_argument('--delta', type=lambda value: int(value, 0), required=True,
+                        help='startup gap and expected uniform movement, in bytes')
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--output', type=Path, help='keep the relink inputs and outputs in a new directory')
+    group.add_argument('--compare', type=Path, help='verify an existing startup-growth relink instead')
+    args = parser.parse_args()
+    require(args.delta > 0, 'delta must be positive')
+    repo = args.repo.resolve()
+    build, retail = (repo / args.build).resolve(), (repo / args.retail).resolve()
+    manifest = json.loads((build / 'link.json').read_text())
+    layout = (build / 'link.lcf').read_text()
+    names = set(re.findall(r'^\s*([\w_$]+)\s*=', layout, re.M))
+    old = Link(build, manifest)
+    for target, info in manifest['targets'].items():
+        reference = retail / (info['basename'] + ('.rom' if target == 'main' else ''))
+        require(old.images[info['section']] == reference.read_bytes(), f'{target}: baseline is not retail-layout matching')
+    reference = retail / manifest['targets']['main']['basename']
+    require(compare_relocations(reference, old.path), 'baseline native relocation metadata is not retail matching')
+    quantum = uniform_alignment(repo, manifest, layout)
+    require(args.delta % quantum == 0,
+            f'uniform movement requires a multiple of {quantum:#x}. '
+            f'MWLD can absorb the requested {args.delta:#x} gap at an alignment boundary.')
+    print(f'Uniform alignment quantum: {quantum:#x}', flush=True)
+    crt0s = [obj for obj in manifest['objects'] if obj['path'].endswith('crt0.s.o') or obj['name'].endswith('.crt0.s.o')]
+    require(len(crt0s) == 1, 'manifest must contain one native crt0 object')
+    crt0 = crt0s[0]
+    with (repo / crt0['path']).open('rb') as file:
+        elf = ELFFile(file)
+        section = elf.get_section_by_name('.text')
+        require(section is not None, 'crt0 has no text section')
+        cutoff = old.origins['main'] + section['sh_size']
+    with tempfile.TemporaryDirectory(prefix='imoq-native-shift-') as temporary:
+        output = args.compare.resolve() if args.compare else relink(repo, manifest, layout, args.delta,
+                         args.output.resolve() if args.output else Path(temporary) / 'build', crt0)
+        new = Link(output, manifest)
+        check = Shift(old, new, cutoff, args.delta, names)
+        with reference.open('rb') as file:
+            check.check_relocations(ELFFile(file))
+        check.check_boundaries(manifest, repo)
+        check.generated_words(layout, manifest)
+        check.check_images()
+        check.check_debug()
+        print(json.dumps(dict(check.counts), indent=2))
+        print(f'PASS: five native images, relocations, boundaries, DWARF, lines and catalogs shifted by {args.delta:#x}')
+        if args.output:
+            print(f'Isolated outputs: {output}')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (VerificationError, OSError, ValueError, KeyError, struct.error) as error:
+        print(f'FAIL: {error}', file=sys.stderr)
+        sys.exit(1)

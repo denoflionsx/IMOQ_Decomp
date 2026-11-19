@@ -111,6 +111,27 @@ small data. This order controls the linked debug records and relocation tables.
 The ELF has empty overlay sections, as in retail; the `.rom` files contain the
 matching load images. GNU-style `.map` files provide ROM offsets for the diff tools.
 
+## Verifying a native layout shift
+
+Run the verifier from a checkout with a completed native build and the retail
+images in `iso`.
+
+```sh
+python tools/verify_shift.py --delta 0x8000
+```
+
+The verifier copies the native object files, appends a zero-filled gap to the
+test startup object and calls MWLD. It checks the five load images, relocation
+targets and encoded words, linker-generated boundaries, DWARF addresses, line
+tables and function catalogs against the baseline.
+
+The requested delta is also the expected movement of each address after
+startup. The current link requires a multiple of `0x80` for uniform movement.
+With a 16-byte gap, for example, the first function after startup moves by 16
+bytes and alignment absorbs the gap before the overlays. Use `--output DIR`
+to keep an isolated link in a new directory or `--compare DIR` to check a
+previously shifted build.
+
 ## Comparing code
 
 ```sh

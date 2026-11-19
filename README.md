@@ -52,7 +52,8 @@ remaining differences in `.debug` and `.line`.
 The five linked relocation tables reproduce all 125,833 retail entries in their
 original order, including each site's address and relocation type.
 All 125,789 sites with defined retail targets reference the same section and
-symbol base address. Native layout shifts of 32 KiB and 64 KiB pass every site,
+symbol base address. Run `python tools/verify_shift.py --delta 0x8000` to
+repeat a native shift. Gaps of 128 bytes, 32 KiB and 64 KiB pass every site,
 including the ten VU relocations. Moving SDK data independently also resolves all eight tested addresses
 from the original consumer objects.
 
