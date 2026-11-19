@@ -10,7 +10,8 @@ from pathlib import Path
 from elftools.elf.elffile import ELFFile
 
 from dwarf1 import (ATTRIBUTE_GLOBAL_REFERENCES, ATTRIBUTE_HIGH_PC, ATTRIBUTE_LANGUAGE, ATTRIBUTE_LOW_PC, ATTRIBUTE_RESTORE_SP, ATTRIBUTE_STMT_LIST,
-                    DwarfInfo, TAG_GLOBAL_FUNCTION, TAG_LOCAL_FUNCTION, named_definition_multisets, ordered_graph)
+                    DwarfInfo, TAG_GLOBAL_FUNCTION, TAG_LOCAL_FUNCTION, excess_unreferenced_arrays, file_type_graph,
+                    named_definition_multisets, ordered_graph, referenced_types, verify_type_mapping)
 
 
 def debug_sections(path):
@@ -219,6 +220,37 @@ def compare_named_definitions(reference_info, reference_files, build_info, build
     return changed == missing == extra == 0
 
 
+def compare_type_mappings(reference_info, reference_files, build_info, build_files, list_differences):
+    used_reference = referenced_types(reference_info)
+    used_build = referenced_types(build_info)
+    complete = verified = 0
+    reference_arrays = build_arrays = 0
+    names = reference_files.keys() | build_files.keys()
+    for name in sorted(reference_files.keys() & build_files.keys()):
+        left, right = reference_files[name], build_files[name]
+        left_types = Counter(reference_info.type_sequence(left))
+        right_types = Counter(build_info.type_sequence(right))
+        omit_left = excess_unreferenced_arrays(reference_info, left, left_types - right_types, used_reference)
+        omit_right = excess_unreferenced_arrays(build_info, right, right_types - left_types, used_build)
+        matched = verify_type_mapping(file_type_graph(reference_info, left, omit_left), file_type_graph(build_info, right, omit_right))
+        if matched:
+            verified += 1
+            reference_arrays += len(omit_left)
+            build_arrays += len(omit_right)
+            if not omit_left and not omit_right:
+                complete += 1
+            if list_differences:
+                for label, offsets in [('retail', omit_left), ('build', omit_right)]:
+                    for offset in sorted(offsets):
+                        print(f'  excess unreferenced {label} array  {name}  {offset:#x}')
+        elif list_differences:
+            print(f'  type-reference mapping unverified  {name}')
+    print(f'File type-reference graphs (emission order ignored): {complete}/{len(names)} verified with every entry')
+    print(f'File type-reference graphs (excess unreferenced arrays excluded): {verified}/{len(names)} verified, '
+          f'{reference_arrays} retail and {build_arrays} build array entries excluded')
+    return complete == len(names)
+
+
 def compare_details(reference_sections, build_sections, type_directories, list_differences, rendered_changes):
     reference_info = DwarfInfo(reference_sections['.debug'])
     build_info = DwarfInfo(build_sections['.debug'])
@@ -245,6 +277,8 @@ def compare_details(reference_sections, build_sections, type_directories, list_d
     reference_files = select_files(reference_files, type_directories)
     build_files = select_files(build_files, type_directories)
     if not compare_named_definitions(reference_info, reference_files, build_info, build_files, list_differences):
+        complete = False
+    if not compare_type_mappings(reference_info, reference_files, build_info, build_files, list_differences):
         complete = False
     expected_types = {filename: reference_info.type_sequence(entries) for filename, entries in reference_files.items()}
     actual_types = {filename: build_info.type_sequence(entries) for filename, entries in build_files.items()}

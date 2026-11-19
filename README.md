@@ -43,12 +43,16 @@ All 7,917 file-scope variables have their retail names, types, linkage and stora
 and all 215 files emit them in retail order. MSL's
 iostream has all 153 retail types and emits all 63 file-scope variables,
 including RTTI and vtables, in retail order. All 120 named class, struct,
-union and enum definitions in that file also match.
+union and enum definitions in that file also match. Every file-scope type
+reference maps to its retail counterpart when type emission order and the
+compiler's numbering of anonymous types are ignored.
 
 All 26,494 named class, struct, union and enum definitions in the 213 game and
 engine files match, including repeated names, member types and layouts. Of those
-files, 202 emit the retail type signatures with the correct multiplicities. The
-other eleven are short by 24 unreferenced array entries in total. Eight files
+files, 202 reproduce every file-scope type and variable, including which entries
+share a type reference, under the same comparison. The other eleven are short
+by 24 unreferenced array entries. Every remaining declaration and reference in
+those files also maps one-to-one to retail. Eight files
 emit the full sequence in retail order, including the references between entries.
 All row addresses agree in 2,239 of 4,397 line tables. Six tables match byte
 for byte, covering startup, the four linked CodeWarrior bridge functions and

@@ -1831,6 +1831,16 @@ type references, compares repeated definitions as a multiset, and retains member
 order, names, access, offsets, bit fields and qualifiers. The ordered graph check
 also distinguishes references to separate entries of the same shape.
 
+The file type-reference comparison pairs declarations across the two files.
+It keeps file-variable order and storage, nested member order, and the identity
+of every reference target. It allows types to appear in different positions
+and normalizes the numeric suffix on compiler-generated `@anon` names.
+The verifier checks every declaration and edge under a one-to-one mapping.
+All 202 files with complete type inventories pass, as does MSL iostream.
+The remaining eleven pass after excluding exactly 24 surplus retail arrays.
+No file or function in the retail DWARF refers to those arrays.
+`tools/compare_debug.py --detail --list` lists their retail debug offsets.
+
 ## Retail evidence
 
 The ELF contains DWARF 1, symbols, relocations, and `D:\usr\RpgUS\prog` paths.

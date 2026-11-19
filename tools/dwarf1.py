@@ -1,6 +1,6 @@
 """Read the DWARF 1 records emitted by the Metrowerks PS2 toolchain."""
 import bisect
-from collections import Counter
+from collections import Counter, defaultdict
 import re
 import struct
 from dataclasses import dataclass
@@ -278,6 +278,45 @@ def ordered_graph(entries):
     return result
 
 
+def definition_record(info, entry):
+    """Return the nested declaration and its ordered references to other types."""
+    targets = []
+
+    def attributes(items):
+        result = []
+        for attribute in items:
+            number, value = attribute.number, attribute.value
+            if number == ATTRIBUTE_SIBLING:
+                continue
+            if number == ATTRIBUTE_NAME:
+                value = re.sub(rb'@anon[0-9]+', b'@anon', value)
+            elif number in (ATTRIBUTE_USER_TYPE, ATTRIBUTE_MODIFIED_USER_TYPE):
+                targets.append(int.from_bytes(value[-4:], 'little'))
+                value = ('reference', value[:-4], len(targets) - 1)
+            elif number == ATTRIBUTE_SUBSCRIPT_DATA:
+                bounds, element = array_element_attribute(value)
+                value = (bounds, attributes((element,)))
+            result.append((number, attribute.form, value))
+        return tuple(result)
+
+    def definition(current):
+        children = []
+        descendants = iter(info.descendants(current))
+        child = next(descendants, None)
+        while child is not None:
+            children.append(definition(child))
+            end = max(child.end, child.integer(ATTRIBUTE_SIBLING))
+            child = next((item for item in descendants if item.offset >= end), None)
+        return current.tag, attributes(current.attributes), tuple(children)
+
+    return definition(entry), targets
+
+
+def classify(signatures):
+    identities = {}
+    return [identities.setdefault(signature, len(identities)) for signature in signatures]
+
+
 def named_definition_multisets(reference_info, reference_entries, build_info, build_entries):
     """Compare named aggregate definitions through their complete cyclic type graphs.
 
@@ -308,56 +347,95 @@ def named_definition_multisets(reference_info, reference_entries, build_info, bu
             reference(side, entry.offset)
     payloads, edges = [], []
     for side, entry in nodes:
-        targets = []
+        payload, targets = definition_record(infos[side], entry)
+        payloads.append(payload)
+        edges.append(tuple(reference(side, offset) for offset in targets))
 
-        def attributes(items):
-            result = []
-            for attribute in items:
-                number, value = attribute.number, attribute.value
-                if number == ATTRIBUTE_SIBLING:
-                    continue
-                if number == ATTRIBUTE_NAME:
-                    value = re.sub(rb'@anon[0-9]+', b'@anon', value)
-                elif number in (ATTRIBUTE_USER_TYPE, ATTRIBUTE_MODIFIED_USER_TYPE):
-                    targets.append(reference(side, int.from_bytes(value[-4:], 'little')))
-                    value = ('reference', value[:-4], len(targets) - 1)
-                elif number == ATTRIBUTE_SUBSCRIPT_DATA:
-                    bounds, element = array_element_attribute(value)
-                    value = (bounds, attributes((element,)))
-                result.append((number, attribute.form, value))
-            return tuple(result)
-
-        def definition(current):
-            # Sibling boundaries preserve nested child structure as well as order.
-            children = []
-            descendants = iter(infos[side].descendants(current))
-            child = next(descendants, None)
-            while child is not None:
-                children.append(definition(child))
-                end = max(child.end, child.integer(ATTRIBUTE_SIBLING))
-                child = next((item for item in descendants if item.offset >= end), None)
-            return current.tag, attributes(current.attributes), tuple(children)
-
-        payloads.append(definition(entry))
-        edges.append(tuple(targets))
-
-    def classify(signatures):
-        identities = {}
-        partitions = []
-        for signature in signatures:
-            partitions.append(identities.setdefault(signature, len(identities)))
-        return partitions, len(identities)
-
-    partitions, count = classify(payloads)
+    partitions = classify(payloads)
     while True:
-        updated, updated_count = classify((partitions[index], tuple(partitions[target] for target in targets))
-                                         for index, targets in enumerate(edges))
-        partitions = updated
-        # Including the previous partition makes refinement monotone: equal
-        # counts mean no class split, even when recursive references form cycles.
-        if updated_count == count:
+        updated = classify((partitions[index], tuple(partitions[target] for target in targets))
+                           for index, targets in enumerate(edges))
+        if updated == partitions:
             break
-        count = updated_count
+        partitions = updated
     return tuple(Counter((entry.tag, re.sub(r'@anon[0-9]+', '@anon', entry.name()),
                           partitions[indices[side, entry.offset]]) for entry in entries)
                  for side, entries in enumerate(roots))
+
+
+def referenced_types(info):
+    """Include references from function units as well as the file declarations."""
+    offsets = set()
+    for entry in info.entries:
+        for attribute in entry.attributes:
+            if attribute.number == ATTRIBUTE_SUBSCRIPT_DATA:
+                _, attribute = array_element_attribute(attribute.value)
+            if attribute.number in (ATTRIBUTE_USER_TYPE, ATTRIBUTE_MODIFIED_USER_TYPE):
+                offsets.add(int.from_bytes(attribute.value[-4:], 'little'))
+    return offsets
+
+
+def excess_unreferenced_arrays(info, entries, excess, referenced):
+    candidates = defaultdict(list)
+    if excess:
+        for entry in entries:
+            if entry.tag == TAG_ARRAY and entry.offset not in referenced:
+                candidates[info.type_signature(entry.offset)].append(entry.offset)
+    omitted = set()
+    for signature, offsets in candidates.items():
+        # An ambiguous surplus must stay in the comparison.
+        if len(offsets) == excess[signature]:
+            omitted.update(offsets)
+    return omitted
+
+
+def file_type_graph(info, entries, excluded):
+    """Keep declaration attributes and variable order while numbering the type references locally."""
+    variable_tags = {TAG_LOCAL_VARIABLE, TAG_GLOBAL_VARIABLE}
+    root_tags = TYPE_TAGS | variable_tags
+    roots = [e for e in entries if e.tag in root_tags and e.offset not in excluded]
+    indices = {entry.offset: index for index, entry in enumerate(roots)}
+    records, edges = [], []
+    variable_index = 0
+    for entry in roots:
+        record, targets = definition_record(info, entry)
+        ordinal = None
+        if entry.tag in variable_tags:
+            ordinal = variable_index
+            variable_index += 1
+        records.append((ordinal, record))
+        edges.append(tuple(indices[offset] for offset in targets))
+    return records, edges
+
+
+def verify_type_mapping(left, right):
+    """Prove a bijection by checking every record and ordered edge under the mapping."""
+    left_records, left_edges = left
+    right_records, right_edges = right
+    count = len(left_records)
+    if count != len(right_records):
+        return False
+    edges = left_edges + [tuple(count + index for index in targets) for targets in right_edges]
+    incoming = [[] for _ in edges]
+    for source, targets in enumerate(edges):
+        for position, target in enumerate(targets):
+            incoming[target].append((position, source))
+    colors = classify(left_records + right_records)
+    while True:
+        if Counter(colors[:count]) != Counter(colors[count:]):
+            return False
+        updated = classify((color, tuple(colors[t] for t in targets),
+                            tuple(sorted((pos, colors[s]) for pos, s in sources)))
+                           for color, targets, sources in zip(colors, edges, incoming))
+        if updated == colors:
+            break
+        colors = updated
+    # Members of a tied class are interchangeable only if all their edges agree.
+    # Failing this particular pairing leaves the mapping unverified.
+    by_color = defaultdict(list)
+    for index, color in enumerate(colors[count:]):
+        by_color[color].append(index)
+    choices = {color: iter(indices) for color, indices in by_color.items()}
+    mapping = [next(choices[color]) for color in colors[:count]]
+    return all(left_records[i] == right_records[j] and tuple(mapping[t] for t in left_edges[i]) == right_edges[j]
+               for i, j in enumerate(mapping))
