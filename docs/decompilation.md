@@ -1868,6 +1868,12 @@ Putting `acces.h` first in `acces.cpp` raises its count from 35 to 47 of 317.
 Thirteen linked string literals receive new compiler numbers. Their addresses,
 sizes and contents match retail, and their names already differed.
 
+The entry controller includes its own header first and groups the enemy-list
+and event declarations with the other game headers. It gets `syslayer.h` from
+`system.h` and uses no declarations from `stdlib.h`. This puts 69 types in
+relative retail order in `entctrl.cpp`, up from 63. Across its 517 compiler
+object sections, only `.debug` and `.rel.debug` change.
+
 Twenty-five source files get 34 dependencies from their own public headers.
 Removing the repeated includes restores 73 more type entries to relative retail
 order, including 13 in `area03` and nine in `world`. In all 25 compiler objects,
