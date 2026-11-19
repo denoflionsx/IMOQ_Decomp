@@ -335,7 +335,8 @@ segments:
   - [0x1f8688, .data, sdk/libkernl/supplement_crt0]
   - [0x1f86a0, .data, sdk/libkernl/setup]
   - [0x1f8e60, .data, sdk/libsdr/sceSdRemoteInit]
-  - {start: 0x1f8e78, type: o, name: src/sdk/libsdr/_sce_sdr_gDMA0CB.c, section: .data, linker_section_order: .data}
+  - {start: 0x1f8e78, type: data, name: sdk/libsdr/_sce_sdr_gDMA0CB, linker_entry: false}
+  - {start: auto, type: o, name: src/sdk/libsdr/_sce_sdr_gDMA0CB.c, section: .data, linker_section_order: .data}
   - [0x1f8ec0, .data, sdk/libcdvd/CB_DelayTh]
   - [0x1fa930, .data, sdk/libcdvd/sceCdStInit]
   - [0x1fa938, .data, sdk/libpad/_send_to_iop]
@@ -1045,5 +1046,6 @@ segments:
   - {start: 0x278880, type: .bss, vram: 0x3e4a60, name: source/effect}
   - {start: 0x278880, type: .bss, vram: 0x3ff400, name: source/calc}
   - {start: 0x278880, type: o, vram: 0x400780, name: src/sdk/libc/errno.c, section: COMMON, linker_section_order: .bss}
-  - {start: 0x278880, type: bss, vram: 0x400780, name: common, linker_entry: false}
+  - {start: 0x278880, type: bss, vram: 0x400780, name: sdk/libc/errno, linker_entry: false}
+  - {start: 0x278880, type: bss, vram: 0x400784, name: common, linker_entry: false}
 - [0x278880]

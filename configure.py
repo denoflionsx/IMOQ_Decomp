@@ -321,7 +321,14 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
         report = dict(name=f'{target}/{unit}', target_path=f'obj/{target}/{unit}.o',
                       metadata=dict(complete=False, progress_categories=[target]))
         if unit in image['code_units']:
-            objdiff_units.append(report)
+            objdiff_units.append((report, [Path(f'asm/{target}/{unit}.s')]))
+        elif src and src.suffix.lower() in ('.c', '.cpp'):
+            # Initializer code has its own comparison outside the data totals.
+            assembly = [piece['path'] for piece in pieces if piece['unit'] == unit and piece['path']
+                        and piece['section'] in DATA_SECTIONS and piece['section'] != '.init']
+            if assembly:
+                report['metadata']['progress_categories'].append('data-only')
+                objdiff_units.append((report, list(dict.fromkeys(assembly))))
         if src is None:
             if unit in linked:
                 raise ValueError(f'{unit}: linked source unit has no source file')
@@ -716,10 +723,10 @@ def build_link(ninja, layouts):
 
 
 def build_objdiff_objects(units):
-    for unit in units:
+    for unit, assembly in units:
         output = Path(unit['target_path'])
         output.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run([CROSS + 'as', *AS_FLAGS.split(), '-o', str(output), f'asm/{unit["name"]}.s'], check=True)
+        subprocess.run([CROSS + 'as', *AS_FLAGS.split(), '-o', str(output), *assembly], check=True)
         restore_names(output, symbol_names(unit['name'].split('/', 1)[0]))
     print(f'Prepared {len(units)} objdiff reference objects.')
 
@@ -814,17 +821,20 @@ def configure(noclean, objdiff, modern):
         if modern:
             build_modern(ninja, [Path(command['file']) for command in commands])
         ninja.default(['build/iso.ok'] + [f'build/{basename}.rom.ok' for basename in TARGETS.values()])
+    reports = [report for report, _ in units]
     if objdiff:
+        categories = [{'id': target, 'name': basename} for target, basename in TARGETS.items()]
+        categories.append({'id': 'data-only', 'name': 'Data-only units'})
         configuration = {'$schema': 'https://raw.githubusercontent.com/encounter/objdiff/main/config.schema.json',
                          'min_version': '3.8.3',
                          'custom_make': 'ninja', 'build_target': False, 'build_base': True,
                          'watch_patterns': ['src/**/*.c', 'src/**/*.cpp', 'src/**/*.CPP', 'src/**/*.S', 'include/**/*', 'tools/buildtools/*'],
-                         'progress_categories': [{'id': target, 'name': basename} for target, basename in TARGETS.items()],
-                         'units': units}
+                         'progress_categories': categories,
+                         'units': reports}
         write_file('objdiff.json', json.dumps(configuration, indent=2) + '\n')
         build_objdiff_objects(units)
     write_file('compile_commands.json', json.dumps(commands, indent=2) + '\n')
-    print(f'Configured {len(TARGETS)} images; {sum(u["metadata"]["complete"] for u in units)} complete source units.')
+    print(f'Configured {len(TARGETS)} images; {sum(u["metadata"]["complete"] for u in reports)} complete source units.')
 
 
 if __name__ == '__main__':
