@@ -127,8 +127,12 @@ tables and function catalogs against the baseline.
 
 The requested delta is also the expected movement of each address after
 startup. The current link requires a multiple of `0x80` for uniform movement.
-With a 16-byte gap, for example, the first function after startup moves by 16
-bytes and alignment absorbs the gap before the overlays. Use `--output DIR`
+In a separate 16-byte relink, the first function after startup moved by 16
+bytes. The 64-byte alignment of the kernel TLB exception input kept it at
+`0x122040` and reduced its preceding padding from 60 to 44 bytes. All later
+input addresses stayed fixed. Comparing the paired native maps verified that
+movement across the five images, the relocation tables and the debug records.
+Use `--output DIR`
 to keep an isolated link in a new directory or `--compare DIR` to check a
 previously shifted build.
 

@@ -54,7 +54,9 @@ original order, including each site's address and relocation type.
 All 125,789 sites with defined retail targets reference the same section and
 symbol base address. Run `python tools/verify_shift.py --delta 0x8000` to
 repeat a native shift. Gaps of 128 bytes, 32 KiB and 64 KiB pass every site,
-including the ten VU relocations. Moving SDK data independently also resolves all eight tested addresses
+including the ten VU relocations. A separate 16-byte relink passes all five
+images and their debug records as alignment absorbs the gap partway through
+main. Moving SDK data independently also resolves all eight tested addresses
 from the original consumer objects.
 
 Hand-written assembly is excluded from both columns. That is 6,708 bytes of main's code: the game's native assembly (crt0, the kernel syscall gates in `RFU000_FullReset`, and the TLB and debug exception entries; 3,212 bytes) and newlib's R5900 `mem*` and `str*` routines, linked from their original assembly sources (3,496 bytes). objdiff's own report counts them: it gives main 883,124 of 886,336 bytes, with only the native assembly unmatched.

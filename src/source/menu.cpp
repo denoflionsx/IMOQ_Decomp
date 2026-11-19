@@ -3936,24 +3936,18 @@ void ccMenuCtrl::SetItemList(int sid, int ca, ccItemList* itlist, int flag)
         itlist[i].num = 0;
         if (ca == -1) {
             if (il[i].category == 10 || il[i].category == 13) {
-                itlist[in].id = il[i].id;
-                itlist[in].category = il[i].category;
-                itlist[in].num = il[i].num;
+                itlist[in] = il[i];
                 in++;
             }
         }
         else if (ca == -2) {
             if (il[i].category >= 0 && il[i].category < 10) {
-                itlist[in].id = il[i].id;
-                itlist[in].category = il[i].category;
-                itlist[in].num = il[i].num;
+                itlist[in] = il[i];
                 in++;
             }
         }
         else if (ca == il[i].category) {
-            itlist[in].id = il[i].id;
-            itlist[in].category = il[i].category;
-            itlist[in].num = il[i].num;
+            itlist[in] = il[i];
             in++;
         }
     }
@@ -4081,24 +4075,18 @@ void ccMenuCtrl::SetPlItemList(int ca, ccItemList* itlist, int flag)
         itlist[i].num = 0;
         if (ca == -1) {
             if (il[i].category == 10 || il[i].category == 13) {
-                itlist[in].id = il[i].id;
-                itlist[in].category = il[i].category;
-                itlist[in].num = il[i].num;
+                itlist[in] = il[i];
                 in++;
             }
         }
         else if (ca == -2) {
             if (il[i].category >= 0 && il[i].category < 10) {
-                itlist[in].id = il[i].id;
-                itlist[in].category = il[i].category;
-                itlist[in].num = il[i].num;
+                itlist[in] = il[i];
                 in++;
             }
         }
         else if (ca == il[i].category) {
-            itlist[in].id = il[i].id;
-            itlist[in].category = il[i].category;
-            itlist[in].num = il[i].num;
+            itlist[in] = il[i];
             in++;
         }
     }
