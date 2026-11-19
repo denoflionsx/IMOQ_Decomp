@@ -52,8 +52,9 @@ engine files match, including repeated names, member types and layouts. Of those
 files, 202 reproduce every file-scope type and variable, including which entries
 share a type reference, under the same comparison. The other eleven are short
 by 24 unreferenced array entries. Every remaining declaration and reference in
-those files also maps one-to-one to retail. Eight files
-emit the full sequence in retail order, including the references between entries.
+those files also maps one-to-one to retail. Nine files emit the full sequence
+in retail order, including both the English and Japanese mail tables and all
+references between entries.
 Across all 215 files, the same declaration mappings preserve all 18,068 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster

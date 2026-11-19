@@ -1819,15 +1819,17 @@ paths produced two different type orders, each different from the archive's.
 Of the 213 linked game and engine file units, 202 have the retail multiset of
 type signatures, including multiplicities. Named types compare by tag and name,
 arrays by bounds and element type, and anonymous types by structure. The ordered
-graph check also compares the member records and their reference targets. Eight units
+graph check also compares the member records and their reference targets. Nine units
 reproduce the ordered records and their type-reference targets.
 These are `oakdebug`, `evWav2`, `evWav3`, `evWav4`, `skilltbl`,
-`charitem`, `BossSkilltbl` and `mailtblp`.
+`charitem`, `BossSkilltbl`, `mailtbl` and `mailtblp`.
 `evWav3` includes its public table declarations and infers each array's
 size from its single null initializer. This makes each of its three variables
 reference the correct one-element array type. `charitem.cpp` and `BossSkilltbl.cpp` get their declarations through
-their own headers. The reply and message tables in `mailtblp` infer their
-294 and 326 entries from their initializers. In
+their own headers. Both mail sources infer their 294 reply and 326 message
+entries from their initializers. Declaring the English reply table directly
+after `ccReMailData` and keeping the Japanese table declarations together
+reproduces the order and reference targets of all four types in each file. In
 `pgbreed.cpp`, `paramCalc` passes its six-element result array to an ordinary
 `JudgeGrowth` method by reference. The compiler inlines the five trait comparisons
 and the method, and the discarded out-of-line method accounts for the third
