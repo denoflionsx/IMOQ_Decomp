@@ -3184,16 +3184,17 @@ The iostream member in CodeWarrior for PlayStation 2 Release 3.01's
 entries, all 63 variables and the four functions the game retained. The
 reconstructed source reproduces the 463 file entries by shape, all 153 type
 signatures, and all four retained functions' code, relocations and attributes.
-It also emits all 63 file-scope variables in retail order, and 62 of the 153
+It also emits all 63 file-scope variables in retail order, and 63 of the 153
 types retain their relative order. The locale implementation and its character
 and conversion facets are defined in `localeimp`, `ctype` and `codecvt`.
 As in the period header, `locale` declares `facet` and `id` and defines both
 classes immediately after its own definition.
-The compiler emits all 146 function debug records from the archive. All 142
-ordinary functions have their original defining header. The four destructor
-thunks inherit the header of the last emitted function, `algorithm` in the
-archive and `stdexcept` in this build. After resolving type and symbol
-references, 127 of the 146 records match in every attribute. All 163 distinct
+The compiler emits all 146 function debug records with their original source
+paths. Declaring `ctype` in `localeimp` before `range_map` makes MWCC emit
+the two const-iterator `lower_bound` instantiations after `logic_error::what`.
+The four stream destructor thunks then inherit `algorithm` as their source
+header, as they do in the archive. After resolving type and symbol references,
+131 of the 146 records match in every attribute. All 163 distinct
 function symbols are present, and 131 have identical machine code and relocations. Of the
 archive's line tables, 94 reproduce every row address and 58 also reproduce
 the column numbers and relative source lines.

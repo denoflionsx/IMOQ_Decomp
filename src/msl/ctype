@@ -22,8 +22,6 @@ public:
     static const mask graph = alnum | punct;
 };
 
-template <class charT> class ctype;
-
 template <> class ctype<char> : public locale::facet, public ctype_base {
 public:
     explicit ctype(const mask* tab = 0, bool del = false, unsigned int refs = 0);
