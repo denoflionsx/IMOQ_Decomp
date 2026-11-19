@@ -7,7 +7,7 @@ ccEvMsgData weaponMsg_01[3] = {
     { 0, 0, "When you buy equipment pay\0attention to the skills, as well\0as the parameters.\0" },
 };
 
-ccEvMsgData* weaponMsg[5] = {
+ccEvMsgData* weaponMsg[sMerchantServerCount] = {
     weaponMsg_01,
     weaponMsg_01,
     weaponMsg_01,
@@ -22,7 +22,7 @@ ccEvMsgData fairyMsg_01[4] = {
     { 0, 0, "You can withdraw the stored items\0at any Elf's Haven.\0\0" },
 };
 
-ccEvMsgData* fairyMsg[5] = {
+ccEvMsgData* fairyMsg[sMerchantServerCount] = {
     fairyMsg_01,
     fairyMsg_01,
     fairyMsg_01,
@@ -36,7 +36,7 @@ ccEvMsgData itemMsg_01[3] = {
     { 0, 0, "If you have SP recovery medicine,\0you'll never have to worry about\0overusing your skills!\0" },
 };
 
-ccEvMsgData* itemMsg[5] = {
+ccEvMsgData* itemMsg[sMerchantServerCount] = {
     itemMsg_01,
     itemMsg_01,
     itemMsg_01,
@@ -50,7 +50,7 @@ ccEvMsgData magicMsg_01[3] = {
     { 0, 0, "It's also good to buy element\0skills you don't have.\0\0" },
 };
 
-ccEvMsgData* magicMsg[5] = {
+ccEvMsgData* magicMsg[sMerchantServerCount] = {
     magicMsg_01,
     magicMsg_01,
     magicMsg_01,
@@ -63,7 +63,7 @@ ccEvMsgData recordMsg_01[2] = {
     { 0, 0, "I can save your data.\0Don't forget to stop by often\0during your adventure.\0" },
 };
 
-ccEvMsgData* recordMsg[5] = {
+ccEvMsgData* recordMsg[sMerchantServerCount] = {
     recordMsg_01,
     recordMsg_01,
     recordMsg_01,
@@ -103,7 +103,7 @@ ccEvMsgData breedMsg_04[5] = {
     { 0, 0, "Basically, you can only call\0a Grunty raised in \x83\xB6 server\0while you are in \x83\xB6 server.\0" },
 };
 
-ccEvMsgData* breedMsg[5] = {
+ccEvMsgData* breedMsg[sMerchantServerCount] = {
     breedMsg_01,
     breedMsg_01,
     breedMsg_02,

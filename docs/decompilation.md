@@ -1883,6 +1883,20 @@ and 53 when file variables identify the types. Of 3,405 sections, only
 `.debug`, `.rel.debug` and `.line` change. Every function keeps its row
 addresses, columns and relative source lines.
 
+The town NPC table uses 50 arrays of message pointers and 16 arrays of message
+records from `msgtbl.cpp`. Both files include `npcmsg.h`. Six merchant tables
+have five pointers each, one per server. The NPC object now records their
+20-byte sizes, and all 29 relocations to them keep their target and offset.
+Across both files, three more types retain their relative order. The count by
+variable identity also rises by three.
+
+Retail records two other declarations differently in their defining and consuming
+files. `menumsg.cpp` defines `chatActionStr` as a one-element array of `char*`.
+`menu.cpp` and `spc.cpp` declare it as `char*` and load its first word.
+`efftblB.cpp` defines `g_leafDeadGen` as one `ccParticleGeneratorParam`.
+`boss03.cpp` declares an array of unknown bound and passes its address to the
+particle generator. The source preserves the type recorded in each file.
+
 Twenty-five source files get 34 dependencies from their own public headers.
 Removing the repeated includes restores 73 more type entries to relative retail
 order, including 13 in `area03` and nine in `world`. In all 25 compiler objects,
