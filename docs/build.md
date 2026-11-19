@@ -132,6 +132,13 @@ the combined object's C/C++ when an initial compiler-only comparison differs.
 `matched_data` does not establish data ownership or cover all game data. Image
 checksums exclude BSS; check its bounds and symbol addresses in the map.
 
+The split reference for `world_man` marks 85 scalar `WORDPARAM` entries as
+`MIPS_NONE`. Nine hold field IDs and 76 hold selection priorities. Each value
+matches its C++ initializer and has no relocation in the retail ELF. The table
+retains all 762 pointer relocations. In `enemyL`, `eld1DustInfo` and `elBrParam`
+contain only numeric fields. Marking these two symbols `can_reference:false`
+preserves the paired shorts at four sites that the splitter inferred as pointers.
+
 Export one unit's comparison from the command line:
 
 ```sh

@@ -21,7 +21,7 @@ The build uses Splat, Ninja, MWCC, EE GCC, mwccgap, and MWLD, with objdiff and a
 Code progress includes libraries and excludes assembly fallbacks; it does not measure data reconstruction. Initializer code is verified separately and excluded from these totals.
 
 The linked data bytes match retail in all five images. Objdiff gives exact
-section credit for 827,752 of 1,371,036 object-data bytes. A relocatable link
+section credit for 853,816 of 1,371,036 object-data bytes. A relocatable link
 that applies the compiler's section alignments raises this to 1,091,000 bytes.
 The per-unit matched code totals are identical in both reports.
 
