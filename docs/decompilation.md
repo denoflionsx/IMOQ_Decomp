@@ -1062,12 +1062,19 @@ the code, and `y + i * 20` rows are not strength-reduced to retail's form.
 `Disp04`'s nested block declares `wordparam` before `id`. Its empty five-digit
 SP test leaves a bare `slti at` in retail, the mark of an arm whose only
 statement the back end deleted.
-Both pages now link. The first list loop reads its element through an unused
-load and a reference (`FAKEMATCH`), which gives the address its own register
-ahead of `x` and `y` and keeps retail's `addu` operand order; the last
-sub-window origin is spelled `BOOK_WIN_X(type) + 28` in `Disp03` and
+Both pages take the message array through `ListMessages`. Each first-column
+slot is held by reference across the draw calls. This reproduces the register
+and operand order. Each reference adds one local to DWARF (`FAKEMATCH`).
+The last sub-window origin is spelled `BOOK_WIN_X(type) + 28` in `Disp03` and
 `ListY(type)` in `Disp04`. `Disp04`'s five-digit arm keeps a dead store
 (`FAKEMATCH`) for the bare compare.
+
+Across all eight Ryu Book pages, 34 help-message displays put the flag check and
+the call to `DispMsg` on one retail line. `DispBookHelp` reproduces those
+boundaries. The help and selection checks have separate line addresses where
+the pages nest those conditions. `Disp04` masks the high half of the item word
+into `category` and shifts it when passing it to `ccGetItemName`. These source
+forms reproduce all 1,033 retail row addresses, with 84 additional rows.
 
 Retail's `FIREFLY2` destructor contains nine copies of its recursive body before
 the remaining destructor call, as depth 8 produces (`smart` gives two), without an
