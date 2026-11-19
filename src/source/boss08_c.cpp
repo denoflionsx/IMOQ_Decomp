@@ -18,6 +18,7 @@
 #include "system/fade.h"
 #include "source/world_man.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 #include "system/font.h"
 #include "system/syshelper.h"
 #include "system/libcc3d.h"
@@ -240,8 +241,7 @@ void ccThBoss08c_Main(ccTscb* tscb)
     ccBoss08_c* bs_c;
 
     bs_c = new ccBoss08_c;
-    tscb->func = ccThBoss08cDelete;
-    tscb->tmng = bs_c;
+    SetDeleteFunc(tscb, ccThBoss08cDelete, bs_c);
     tscb->param[1] = (spointer)bs_c;
     do {
         tscb->Breath(1);

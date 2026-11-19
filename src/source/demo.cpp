@@ -10,6 +10,7 @@
 #include "source/DataControl.h"
 #include "source/sdmng.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 
 static ccFileList DemoFileList[5] = {
     { 2, "TITLE1.CCS" }, { 2, "TITLE2.CCS" }, { 2, "TITLE3.CCS" }, { 2, "TITLE4.CCS" }, { -1, 0 },
@@ -69,8 +70,7 @@ void ccThDemo(void* data)
         ccSqPlay(0);
     }
 
-    tsm->func = ccThDemoDelete;
-    tsm->tmng = open;
+    SetDeleteFunc(tsm, ccThDemoDelete, open);
     do {
         while (!flg) {
             flg = open->LogoMain();

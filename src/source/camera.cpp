@@ -17,6 +17,7 @@
 #include "system/sysview.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 #include "source/spc.h"
 
 class camShockForce {
@@ -92,8 +93,7 @@ void ccThCamera(void* data)
     cameraInit(0);
     tcam.resetFlag = 0;
     bcam = ecam = tcam;
-    tsm->func = ccThCameraDelete;
-    tsm->tmng = 0;
+    SetDeleteFunc(tsm, ccThCameraDelete, 0);
     while (1) {
         tsm->Breath(1);
         cameraMain();

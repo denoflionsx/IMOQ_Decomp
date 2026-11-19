@@ -17,6 +17,7 @@
 #include "source/event.h"
 #include "source/ccnavi.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 #include "source/lattice.h"
 #include "stdlib.h"
 #include "string.h"
@@ -1402,8 +1403,7 @@ void ccThSpc(void* data)
     ccTscb* tsm = (ccTscb*)data;
 
     tsm->name = "SPC";
-    tsm->func = ccThSpcDelete;
-    tsm->tmng = 0;
+    SetDeleteFunc(tsm, ccThSpcDelete, 0);
     spcMotherFlag = 0;
     ccSpcConditionEffectON();
     ccSpcSetOperation();

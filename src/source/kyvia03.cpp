@@ -19,6 +19,7 @@
 #include "system/libccs2.h"
 #include "system/syshelper.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 #include "math.h"
 #include "source/common.h"
 #include "source/bosseff.h"
@@ -156,8 +157,7 @@ void ccThKyvia03(ccTscb* tscb)
 
     tscb->name = "Kyvia03";
     bs = new ccBossKyvia03(3);
-    tscb->func = ccThKyvia03Delete;
-    tscb->tmng = bs;
+    SetDeleteFunc(tscb, ccThKyvia03Delete, bs);
     tscb->param[1] = (spointer)bs;
     do {
         tscb->Breath(1);

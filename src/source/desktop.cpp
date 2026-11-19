@@ -16,6 +16,7 @@
 #include "source/wavetbl.h"
 #include "system/libccs.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 
 unsigned char DESKTOP_FLG;
 
@@ -47,8 +48,7 @@ void ccThDesktop(void* data)
     tsm->name = "DESKTOP";
     ccsc = ccStream::GetCCSAdrs("xddesk01");
     desk = new Desktop_control;
-    tsm->func = ccThDesktopDelete;
-    tsm->tmng = desk;
+    SetDeleteFunc(tsm, ccThDesktopDelete, desk);
     desk->SetStream(ccsc);
     desk->SetWall();
     ccBreathThread(1);

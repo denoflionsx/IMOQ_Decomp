@@ -22,6 +22,7 @@
 #include "system/libccs2.h"
 #include "system/libcc3d.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 #include "system/system.h"
 #include "math.h"
 #include "string.h"
@@ -49,8 +50,7 @@ void ccThSkill(void* data)
 
     tsm = (ccTscb*)data;
     tsm->name = "SKILL";
-    tsm->func = ccThSkillDelete;
-    tsm->tmng = 0;
+    SetDeleteFunc(tsm, ccThSkillDelete, 0);
     SkillEntryTop = 0;
     SkillEntryTail = 0;
     SkillEntryNum = 0;

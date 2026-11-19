@@ -20,6 +20,7 @@
 #include "system/sysview.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 #include "stdio.h"
 #include "string.h"
 #include "system/font.h"
@@ -4091,8 +4092,7 @@ void ccThBook(void* data)
 
     tsm = (ccTscb*)data;
     tsm->name = "BOOK";
-    tsm->func = ccThBookDelete;
-    tsm->tmng = 0;
+    SetDeleteFunc(tsm, ccThBookDelete, 0);
     tsm->Breath(1);
     streamNum = tsm->param[0] + 112;
     fd = ccMenu->GetMenuFade();

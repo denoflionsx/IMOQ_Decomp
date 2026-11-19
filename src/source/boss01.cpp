@@ -24,6 +24,7 @@
 #include "system/syslayer.h"
 #include "system/sysview.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 #include "source/areab0.h"
 #include "source/effect2.h"
 #include "source/bosseff.h"
@@ -168,8 +169,7 @@ void ccThBoss01(ccTscb* tscb)
 
     tscb->name = "BOSS01";
     bs = new ccBoss01;
-    tscb->func = ccThBoss01Delete;
-    tscb->tmng = bs;
+    SetDeleteFunc(tscb, ccThBoss01Delete, bs);
     tscb->param[1] = (spointer)bs;
     do {
         tscb->Breath(1);

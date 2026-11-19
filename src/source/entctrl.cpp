@@ -21,6 +21,7 @@
 #include "system/libccs2.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 #include "source/evmng.h"
 #include "source/rtownnpc.h"
 
@@ -1643,8 +1644,7 @@ void ccThEntryCtrl(void* data)
     tsm->mask |= 0x10;
     entc = new ccEntryCtrl;
     g_entCtrl = entc;
-    tsm->func = ccThEntryCtrlDelete;
-    tsm->tmng = entc;
+    SetDeleteFunc(tsm, ccThEntryCtrlDelete, entc);
     entc->area = game->area;
     switch (entc->area) {
     case 0:
@@ -1794,8 +1794,7 @@ void ccThDrainEnemy(void* data)
     wk->eflag = 0;
     tsm->mask |= 2;
     tsm->name = "DISP ENEMY";
-    tsm->func = ccThDrainEnemyDelete;
-    tsm->tmng = wk;
+    SetDeleteFunc(tsm, ccThDrainEnemyDelete, wk);
     pos[0] = 0.0f;
     pos[1] = -900.0f;
     pos[2] = 130.0f;

@@ -14,6 +14,7 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 #include "source/effect.h"
 #include "source/gamectrl.h"
 #include "source/effect2.h"
@@ -406,15 +407,13 @@ void ccThParticle(void* data)
     if (strFlag) {
         particleSystemStr = pcp;
         tsm->name = "PARTICLE(STR)";
-        tsm->func = ccThParticleStrDelete;
-        tsm->tmng = 0;
+        SetDeleteFunc(tsm, ccThParticleStrDelete, 0);
         particleThreadStrFlag = 1;
     }
     else {
         particleSystem = pcp;
         tsm->name = "PARTICLE";
-        tsm->func = ccThParticleDelete;
-        tsm->tmng = 0;
+        SetDeleteFunc(tsm, ccThParticleDelete, 0);
     }
 
     for (;;) {

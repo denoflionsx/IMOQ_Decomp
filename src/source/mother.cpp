@@ -39,6 +39,7 @@ int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 
 #include "system/syslayer.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 
 // The LCF's table: main's address, then the overlays'
 extern void* _overlay_group_addresses[];
@@ -411,8 +412,7 @@ void ccThMother(void* data)
     tsm = (ccTscb*)data;
     tsm->name = "MOTHER";
     tsm->mask |= 3;
-    tsm->func = ccThMotherDelete;
-    tsm->tmng = 0;
+    SetDeleteFunc(tsm, ccThMotherDelete, 0);
     ccSetFileListCmn();
     ccLoadResourceFL();
     fontSetup();

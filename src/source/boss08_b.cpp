@@ -20,6 +20,7 @@
 #include "system/fade.h"
 #include "system/libccs2.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 #include "source/areab0.h"
 #include "source/common.h"
 #include "source/bosseff.h"
@@ -200,8 +201,7 @@ void ccThBoss08b_Main(ccTscb* tscb)
     ccBoss08_b* bs_b;
 
     bs_b = new ccBoss08_b;
-    tscb->func = ccThBoss08bDelete;
-    tscb->tmng = bs_b;
+    SetDeleteFunc(tscb, ccThBoss08bDelete, bs_b);
     tscb->param[1] = (spointer)bs_b;
     do {
         tscb->Breath(1);

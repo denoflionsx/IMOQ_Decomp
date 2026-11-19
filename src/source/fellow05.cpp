@@ -1,6 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\fellow05.cpp"
 #include "source/fellow.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 
 class ccFellow05 : public ccFellow {
 public:
@@ -25,8 +26,7 @@ void ccThFellow05(void* data)
     tsm = (ccTscb*)data;
     cmd = tsm->param[0];
     tsm->name = "SPC_05";
-    tsm->func = ccThFellow05Delete;
-    tsm->tmng = 0;
+    SetDeleteFunc(tsm, ccThFellow05Delete, 0);
     fw->tptr = tsm;
     for (;;) {
         tsm->Breath(1);

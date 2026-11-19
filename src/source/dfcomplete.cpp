@@ -5,6 +5,7 @@
 #include "source/world_man.h"
 #include "system/sprite.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 
 static void ccThDfCompDelete(void* data)
 {
@@ -25,8 +26,7 @@ void ccThDfComp(ccTscb* tscb)
     flg = 1;
     tscb->name = "DF_COMP";
     dfcomp = new ccDfComp;
-    tscb->func = ccThDfCompDelete;
-    tscb->tmng = dfcomp;
+    SetDeleteFunc(tscb, ccThDfCompDelete, dfcomp);
     while (flg) {
         tscb->Breath(1);
         flg = dfcomp->Main();

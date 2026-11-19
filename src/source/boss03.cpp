@@ -29,6 +29,7 @@
 #include "system/libccs2.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 #include "source/effect2.h"
 #include "source/bosseff.h"
 #include "source/enesub.h"
@@ -341,8 +342,7 @@ void ccThBoss03(ccTscb* tscb)
 
     tscb->name = "BOSS03";
     bs = new ccBoss03;
-    tscb->func = ccThBoss03Delete;
-    tscb->tmng = bs;
+    SetDeleteFunc(tscb, ccThBoss03Delete, bs);
     tscb->param[1] = (spointer)bs;
     do {
         tscb->Breath(1);

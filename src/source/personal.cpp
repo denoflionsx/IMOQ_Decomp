@@ -27,6 +27,7 @@
 #include "system/syshelper.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 #include "math.h"
 #include "stdlib.h"
 #include "string.h"
@@ -6139,8 +6140,7 @@ void ccThAISystem(void* data)
     ccTscb* tsm = (ccTscb*)data;
 
     tsm->name = "AI_SYSTEM";
-    tsm->func = ccThAISystemDelete;
-    tsm->tmng = 0;
+    SetDeleteFunc(tsm, ccThAISystemDelete, 0);
     ccAISys = CreateAISystem();
     for (;;) {
         tsm->Breath(1);

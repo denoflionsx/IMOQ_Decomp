@@ -16,6 +16,7 @@
 #include "system/sysview.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 
 static ccFileList GameOverFileList[2] = {
     { 1, "OVER.CCS" },
@@ -51,8 +52,7 @@ void ccThGameOver(ccTscb* tscb)
     tscb->name = "GAME OVER";
     tscb->mask |= 3;
     GOnoiz = new ccGameOverNoise;
-    tscb->func = ccThGameOverDelete;
-    tscb->tmng = GOnoiz;
+    SetDeleteFunc(tscb, ccThGameOverDelete, GOnoiz);
     for (br = 0; br < 180; br++) {
         tscb->Breath(1);
     }

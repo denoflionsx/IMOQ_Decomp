@@ -14,6 +14,7 @@
 #include "source/mother.h"
 #include "source/ccnavi.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 #include "system/libccs2.h"
 #include "system/libccs.h"
 #include "source/menu.h"
@@ -106,8 +107,7 @@ void ccThPlayer(void* data)
     tsm = (ccTscb*)data;
 
     tsm->name = "PLAYER";
-    tsm->func = ccThPlayerDelete;
-    tsm->tmng = 0;
+    SetDeleteFunc(tsm, ccThPlayerDelete, 0);
     pw = (ccPlayer*)tsm->GetParamValue(0);
     pgRideFlag = 0;
     pgR = 0;

@@ -3,6 +3,7 @@
 #include "source/BreakMirror.h"
 #include "system/libcc3d.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 #include "system/system.h"
 #include "system/libccs.h"
 #include "system/fade.h"
@@ -72,8 +73,7 @@ void ccThBoss02(ccTscb* tscb)
 
     tscb->name = "BOSS02";
     bs = new ccBoss02;
-    tscb->func = ccThBoss02Delete;
-    tscb->tmng = bs;
+    SetDeleteFunc(tscb, ccThBoss02Delete, bs);
     tscb->param[1] = (spointer)bs;
     do {
         tscb->Breath(1);

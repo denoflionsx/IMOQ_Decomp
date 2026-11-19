@@ -1560,15 +1560,20 @@ the controller thread reproduces the preceding 0x10 frame, all 18 line addresses
 and the order of the five file variables. Creating the AI system through an
 ordinary factory also recovers its thread's preceding 0x10 frame. The original
 names and boundaries of both helpers are unknown. Five stack-restore differences
-remain alongside the 28 functions
-with different rendered records. All 7,917 file-scope
-variables have their retail names, linkage, types and storage locations, including
-stripped locations. Their order agrees in 213 of 215 files. The exceptions are
-`fellow.cpp` and MSL's `iostream.cpp`.
+remain alongside the 28 functions with different rendered records. All 7,917
+file-scope variables have their retail names, linkage, types and storage
+locations, including stripped locations. Their order agrees in 214 of 215 files.
+Only `fellow.cpp` differs.
 Attribute `0x230` lists each function's references to those variables in order.
 Register scheduling can preserve the instructions for two independent stores
 while reversing their source order changes this list. The draw-packet allocator
 and its callers preserve both by updating `checkTag` before `checkRoot`.
+
+The menu and desktop menu both used `SetDeleteFunc` and `SetInstantFunc` to
+store a thread callback and its parameter together. At 52 other call sites,
+retail gives both stores one line entry. Sharing the same setters removes
+all 52 extra line entries and reproduces the complete row-address sequence in
+28 more functions. The setters' original header name is unknown.
 
 `MailList_control::ResWindow` takes its tile dimensions from the supplied
 `RECT` or the reply window's saved rectangle. MWCC splits the selected width
@@ -2963,10 +2968,12 @@ The iostream member in CodeWarrior for PlayStation 2 Release 3.01's
 entries, all 63 variables and the four functions the game retained. The
 reconstructed source reproduces the 463 file entries by shape, all 153 type
 signatures, and all four retained functions' code, relocations and attributes.
-The longest common subsequence of variables is 62 of 63. Retail places the
-`ios_base` vtable immediately before the `failure` destructor reference and
-the `failure` and `exception` vtables. The reconstruction places it immediately
-after those three entries. The other variables occur in retail order.
+It also emits all 63 file-scope variables in retail order. The period headers
+forward-declare `basic_istream` before `basic_ostream`. MWCC visits template
+classes in declaration order when it emits their deferred functions. With that
+order, the narrow input stream constructor first references the `ios_base`
+vtable. The `failure` destructor reference and the `failure` and `exception`
+vtables follow. Reversing the declarations moves `ios_base` past all three.
 
 The locale uses a scalar-delete reference-counted pointer for its
 implementation and an array-delete specialization for exception strings.

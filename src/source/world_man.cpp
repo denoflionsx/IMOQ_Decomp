@@ -7,6 +7,7 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 #include "source/eventarea.h"
 #include "source/area01.h"
 #include "source/area02.h"
@@ -3798,8 +3799,7 @@ void ccThFieldDisp(void* data)
 
     tsm = (ccTscb*)data;
     tsm->name = "WORLD";
-    tsm->func = ccThFieldDispDelete;
-    tsm->tmng = 0;
+    SetDeleteFunc(tsm, ccThFieldDispDelete, 0);
     tsm->Breath(1);
     while (1) {
         tsm->Breath(1);

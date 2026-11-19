@@ -20,6 +20,7 @@
 #include "source/skillparam.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 #include "source/entctrl.h"
 #include "source/gamectrl.h"
 #include "system/libhit.h"
@@ -514,8 +515,7 @@ void ccThEffect(void* data)
     tsm = (ccTscb*)data;
     effc = new ccEffectCtrl(0);
     tsm->name = "EFFECT";
-    tsm->func = ccThEffectDelete;
-    tsm->tmng = 0;
+    SetDeleteFunc(tsm, ccThEffectDelete, 0);
     for (;;) {
         tsm->Breath(1);
         effc->Main();
@@ -540,8 +540,7 @@ void ccThEffectStr(void* data)
     effcStr = new ccEffectCtrl(1);
     tsm = (ccTscb*)data;
     tsm->name = "EFFECT(STR)";
-    tsm->func = ccThEffectStrDelete;
-    tsm->tmng = 0;
+    SetDeleteFunc(tsm, ccThEffectStrDelete, 0);
     for (;;) {
         tsm->Breath(1);
         if (!strEffectStopFlag) {

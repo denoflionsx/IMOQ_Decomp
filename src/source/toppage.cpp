@@ -14,6 +14,7 @@
 #include "system/sysview.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 
 static ccFileList toppageFileList[2] = {
     { 4, "XDTTOPEN0.CCS" },
@@ -39,8 +40,7 @@ void ccThToppage(void* data)
     tsm->name = "TOPPAGE";
     ccLayer::active = &sysLayer;
     tc = new ccThToppageCtrl;
-    tsm->func = ccThToppageDelete;
-    tsm->tmng = tc;
+    SetDeleteFunc(tsm, ccThToppageDelete, tc);
     ccSys->SetClearColor(0);
     do {
         tsm->Breath(1);

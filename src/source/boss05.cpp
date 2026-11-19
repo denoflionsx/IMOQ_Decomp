@@ -28,6 +28,7 @@
 #include "system/libccs2.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 #include "source/areab0.h"
 #include "source/bosseff.h"
 #include "source/skillparam.h"
@@ -213,8 +214,7 @@ void ccThBoss05(ccTscb* tscb)
 
     tscb->name = "BOSS05";
     bs = new ccBoss05;
-    tscb->func = ccThBoss05Delete;
-    tscb->tmng = bs;
+    SetDeleteFunc(tscb, ccThBoss05Delete, bs);
     tscb->param[1] = (spointer)bs;
     do {
         tscb->Breath(1);

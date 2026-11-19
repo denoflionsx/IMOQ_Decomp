@@ -26,6 +26,7 @@
 #include "system/libhit.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 #include "source/areab0.h"
 #include "source/effect2.h"
 #include "source/bosseff.h"
@@ -314,8 +315,7 @@ void ccThBoss08(ccTscb* tscb)
 
     tscb->name = "Boss08";
     bs = new ccBoss08;
-    tscb->func = ccThBoss08Delete;
-    tscb->tmng = bs;
+    SetDeleteFunc(tscb, ccThBoss08Delete, bs);
     tscb->param[1] = (spointer)bs;
     do {
         tscb->Breath(1);

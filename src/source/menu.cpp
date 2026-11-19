@@ -47,6 +47,7 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 #include "source/spc.h"
 #include "source/merchan.h"
 #include "source/evmsg.h"
@@ -586,18 +587,6 @@ static inline void SetGold(ccChar* c, int gold)
 static inline void UseItemSelf(int item)
 {
     ccUseItemRequest(plw.pw, plw.pw, item, 0);
-}
-
-static inline void SetDeleteFunc(ccTscb* t, void (*f)(void*), void* p)
-{
-    t->func = f;
-    t->tmng = p;
-}
-
-static inline void SetInstantFunc(ccTscb* t, void (*f)(void*), void* p)
-{
-    t->funcI = f;
-    t->tmngI = p;
 }
 
 static inline void SetTactics(ccSaveData* s, int t)

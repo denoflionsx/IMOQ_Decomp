@@ -798,30 +798,30 @@ static int ccCheckTargetRange(ccChar* cmnd)
         plbase = pl->base;
         base = cmnd->base;
         if (checkCameraType() != 1) {
-            float rd;
-            float dirc;
-            sceVu0FVECTOR dircPl;
             float ds;
+            sceVu0FVECTOR dircPl;
+            float dirc;
+            float rd;
 
-            rd = 300.0f;
+            ds = 300.0f;
             if (game->inBattle) {
                 if (cmnd->base->type & 0x8000) {
                     return 0;
                 }
 
                 if (!(cmnd->base->type & 0x78400EF)) {
-                    rd = 60.0f;
+                    ds = 60.0f;
                 }
                 else {
-                    rd = 150.0f;
+                    ds = 150.0f;
                 }
             }
 
-            ds = cmnd->cmndDist;
-            if (ds <= 60.0f + plbase->width + base->width) {
+            rd = cmnd->GetCmndDist();
+            if (rd <= 60.0f + plbase->width + base->width) {
                 ret = 1;
             }
-            else if (ds <= base->width + (rd + plbase->width)) {
+            else if (rd <= base->width + (ds + plbase->width)) {
                 sceVu0CopyVector(dircPl, pl->dirc);
                 dirc = 1.5707964f + (cmnd->cmndDirc - dircPl[2]);
                 if (dirc > 3.1415927f) {
@@ -844,30 +844,30 @@ static int ccCheckTargetRange(ccChar* cmnd)
             }
         }
         else {
-            float rd;
-            float dirc;
-            sceVu0FVECTOR dircPl;
             float ds;
+            sceVu0FVECTOR dircPl;
+            float dirc;
+            float rd;
 
-            rd = 500.0f;
+            ds = 500.0f;
             if (game->inBattle) {
                 if (cmnd->base->type & 0x8000) {
                     return 0;
                 }
 
                 if (!(cmnd->base->type & 0x78400EF)) {
-                    rd = 60.0f;
+                    ds = 60.0f;
                 }
                 else {
-                    rd = 400.0f;
+                    ds = 400.0f;
                 }
             }
             else if (cmnd->base->type & 0x8001F00) {
-                rd = 300.0f;
+                ds = 300.0f;
             }
 
-            ds = cmnd->cmndDist;
-            if (ds <= base->width + (rd + plbase->width)) {
+            rd = cmnd->GetCmndDist();
+            if (rd <= base->width + (ds + plbase->width)) {
                 sceVu0CopyVector(dircPl, pl->dirc);
                 dirc = 1.5707964f + (cmnd->cmndDirc - dircPl[2]);
                 if (dirc > 3.1415927f) {

@@ -17,6 +17,7 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 
 ccDtMenu* dtMenu;
 
@@ -44,18 +45,6 @@ static inline char* NextName(ccDtMenu* m, short*& d)
 
     d++;
     return l->element->str;
-}
-
-static inline void SetDeleteFunc(ccTscb* t, void (*f)(void*), void* p)
-{
-    t->func = f;
-    t->tmng = p;
-}
-
-static inline void SetInstantFunc(ccTscb* t, void (*f)(void*), void* p)
-{
-    t->funcI = f;
-    t->tmngI = p;
 }
 
 // Layout: disp type, width, item count, then item pages

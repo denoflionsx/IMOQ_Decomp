@@ -24,6 +24,7 @@
 #include "system/libhit.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 #include "source/vector.h"
 
 #define PI 3.1415927f
@@ -161,8 +162,7 @@ static void ccThPucciguso(ccTscb* tsm)
     int cnt;
 
     tsm->name = "PUCCIGUSO";
-    tsm->func = ccThPuccigusoDelete;
-    tsm->tmng = 0;
+    SetDeleteFunc(tsm, ccThPuccigusoDelete, 0);
     num = tsm->GetParamValue(0);
     pcgs = new ccPucciguso(num);
     cnt = 30;

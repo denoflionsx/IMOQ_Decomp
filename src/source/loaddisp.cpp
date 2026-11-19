@@ -11,6 +11,7 @@
 #include "system/sprite.h"
 #include "system/syslayer.h"
 #include "system/thread.h"
+#include "system/thread_cleanup.h"
 
 class ccLoadDisp {
 public:
@@ -373,8 +374,7 @@ void ccLoadDispTh(void* data)
     tsm = (ccTscb*)data;
     tsm->name = "LOAD DISP";
     tsm->mask |= 2;
-    tsm->func = ccLoadDispThDel;
-    tsm->tmng = 0;
+    SetDeleteFunc(tsm, ccLoadDispThDel, 0);
     while (ccSnd->gameStart == 0) {
         ccBreathThread(1);
         ld->allDisp(0);
