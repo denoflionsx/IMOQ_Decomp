@@ -38,15 +38,15 @@ typedef struct {
 
 #define UNCACHED(ptr) ((void*)((upointer)(ptr) | 0x20000000))
 
-static TtyInfo tinfo __attribute__((section(".bss")));
-static unsigned char wbuf[320] __attribute__((section(".bss"), aligned(64)));
-static unsigned char rbuf[320] __attribute__((section(".bss"), aligned(64)));
+static TtyInfo tinfo;
+static unsigned char wbuf[320] __attribute__((aligned(64)));
+static unsigned char rbuf[320] __attribute__((aligned(64)));
 
 int kprintf(const char* format, ...);
 
 static Queue* QueueInit(int size)
 {
-    static Queue q __attribute__((section(".bss")));
+    static Queue q;
 
     q.size = size;
     q.count = 0;

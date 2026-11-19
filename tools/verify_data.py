@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify surviving C/C++ initialized data against the native map and retail images."""
+"""Verify surviving C/C++ data and uninitialized storage against the native map and retail images."""
 import argparse
 import hashlib
 import json
@@ -47,19 +47,42 @@ def binding(elf, symbol):
     return owner, symbol['st_value']
 
 
+def storage_symbol(symbol):
+    return symbol.name, symbol['st_size'], symbol['st_info']['bind'], symbol['st_info']['type']
+
+
+def private_name(name):
+    # MWCC numbers its anonymous and local statics. EE GCC uses a dotted suffix.
+    return re.sub(r'([$.])\d+$', r'\1#', re.sub(r'^@\d+$', '@#', name))
+
+
 class ImageSymbols:
     def __init__(self, elf, path):
         self.names = defaultdict(set)
+        self.storage = defaultdict(list)
         for symbol in elf.get_section_by_name('.symtab').iter_symbols():
             location = binding(elf, symbol)
             if location[0] != 'SHN_UNDEF' and symbol.name:
                 self.names[symbol.name].add(location)
+                if symbol['st_info']['type'] in ('STT_OBJECT', 'STT_NOTYPE'):
+                    self.storage[location].append(storage_symbol(symbol))
         self.pointers = {}
         for owner, rows in relocation_tables(path).items():
             for address, kind, target in rows:
                 if kind == 2:
                     require((owner, address) not in self.pointers, f'{path}: duplicate pointer at {owner} {address:#x}')
                     self.pointers[owner, address] = target
+
+    def claim_storage(self, position, symbol, label, allow_private_numbers=False):
+        candidates = self.storage.get(position, [])
+        match = symbol
+        if symbol not in candidates and allow_private_numbers and symbol[2] == 'STB_LOCAL':
+            matches = [s for s in candidates if s[1:] == symbol[1:] and private_name(s[0]) == private_name(symbol[0])]
+            require(len(matches) == 1, f'{label}: missing or ambiguous private symbol {symbol[0]} at {position}')
+            match = matches[0]
+        require(match in candidates, f'{label}: storage symbol {symbol} differs at {position}')
+        candidates.remove(match)
+        return match != symbol
 
 
 class InputObject:
@@ -68,6 +91,10 @@ class InputObject:
         self.sections = list(elf.iter_sections())
         self.symbols = list(elf.get_section_by_name('.symtab').iter_symbols())
         self.allocated = defaultdict(list)
+        self.owners = defaultdict(list)
+        for symbol in self.symbols:
+            if symbol['st_info']['type'] not in ('STT_FILE', 'STT_SECTION'):
+                self.owners[symbol['st_shndx']].append(symbol)
         self.data = []
         self.relocations = defaultdict(list)
         self.target_keys = {}
@@ -102,10 +129,6 @@ class InputObject:
         return section.name, section.data(), tuple(relocations)
 
     def positions(self, obj, entries, native):
-        owners = defaultdict(list)
-        for symbol in self.symbols:
-            if isinstance(symbol['st_shndx'], int) and symbol['st_info']['type'] not in ('STT_FILE', 'STT_SECTION'):
-                owners[symbol['st_shndx']].append(symbol)
         result = {}
         for name, indices in self.allocated.items():
             rows = entries[obj['name'], name]
@@ -113,7 +136,7 @@ class InputObject:
             candidates = {}
             for index in indices:
                 anchors = {(image, address) for image, address, _, label in rows if label == name} if len(indices) == 1 else set()
-                for symbol in owners[index]:
+                for symbol in self.owners[index]:
                     for spelling in (symbol.name, symbol.name + '$overlay$' + obj['target']):
                         for image, address in native.names.get(spelling, set()) & addresses:
                             anchors.add((image, address - symbol['st_value']))
@@ -144,6 +167,20 @@ class InputObject:
                     result[index] = positions[index]
         return result
 
+    def storage(self, raw=False):
+        for indices in self.allocated.values():
+            for index in indices:
+                section = self.sections[index]
+                if section['sh_type'] != 'SHT_NOBITS':
+                    continue
+                alignment = max(1, section['sh_addralign'])
+                if raw and section.name == '.sbss':
+                    alignment = max(4, alignment)  # native small-data alignment
+                symbols = tuple(sorted((s['st_value'], storage_symbol(s)) for s in self.owners[index] if s.name))
+                yield index, (section.name, section['sh_flags'], section['sh_size'], alignment, symbols)
+        for symbol in self.owners['SHN_COMMON']:
+            yield None, ('COMMON', 0, symbol['st_size'], max(1, symbol['st_value']), ((0, storage_symbol(symbol)),))
+
 
 def verify(repo):
     build = repo / 'build'
@@ -156,14 +193,25 @@ def verify(repo):
     compiler = compiler_outputs(repo / 'build.ninja')
     boundaries = set(re.findall(r'^\s*([\w$]+)\s*=', (build / 'link.lcf').read_text(), re.M))
     images = {}
+    bss = {}
     for target, info in manifest['targets'].items():
         name = info['section']
         origin = native_elf.get_section_by_name(name)['sh_addr']
         require(retail_elf.get_section_by_name(name)['sh_addr'] == origin, f'{name}: baseline origin differs')
         original = retail_elf.get_section_by_name(name).data() if target == 'main' else (repo / 'iso' / info['basename']).read_bytes()
         images[name] = (origin, (build / (info['basename'] + '.rom')).read_bytes(), original)
+        bounds = ('_fbss', '__bss_end') if target == 'main' else (f'_{target}_bss_start', f'_{target}_bss_end')
+        addresses = []
+        for bound in bounds:
+            values = native.names[bound]
+            require(len(values) == 1 and values == retail.names[bound], f'{name}: ambiguous or different {bound}')
+            owner, address = next(iter(values))
+            require(owner == name, f'{name}: {bound} belongs to {owner}')
+            addresses.append(address)
+        bss[name] = addresses
     spans = defaultdict(list)
     totals = Counter()
+    common = set()
     for obj in manifest['objects']:
         path = obj['path']
         if not path.lower().endswith(('.c.o', '.cpp.o')):
@@ -221,6 +269,37 @@ def verify(repo):
             spans[image].append((address, address + len(payload), label))
             totals['initialized fragments'] += 1
             totals['initialized bytes'] += len(payload)
+        raw_storage = Counter(fragment for _, fragment in raw.storage(raw=True))
+        for index, fragment in linked.storage():
+            name, _, size, alignment, symbols = fragment
+            label = f'{path} {name}'
+            require(raw_storage[fragment] > 0, f'{label}: storage layout or symbols differ from compiler output')
+            raw_storage[fragment] -= 1
+            if index is None:
+                symbol = symbols[0][1][0]
+                require(len(native.names[symbol]) == 1, f'{label}: missing or ambiguous COMMON {symbol}')
+                image, address = next(iter(native.names[symbol]))
+                if (image, address, fragment) in common:
+                    continue
+                common.add((image, address, fragment))
+                totals['common objects'] += 1
+                totals['common bytes'] += size
+            else:
+                require(index in positions, f'{label}: missing or ambiguous native map position')
+                image, address = positions[index]
+                totals['uninitialized fragments'] += 1
+                totals['uninitialized bytes'] += size
+            low, high = bss[image]
+            require(low <= address <= high - size and address % alignment == 0, f'{label}: invalid storage at {image} {address:#x}')
+            require(symbols, f'{label}: storage has no symbol to check against retail')
+            for offset, symbol in symbols:
+                require(0 <= offset <= size - symbol[1], f'{label}: symbol {symbol[0]} outside storage')
+                position = image, address + offset
+                native.claim_storage(position, symbol, label)
+                changed = retail.claim_storage(position, symbol, label, allow_private_numbers=True)
+                totals['storage symbols'] += 1
+                totals['storage symbols with different compiler numbers'] += changed
+            spans[image].append((address, address + size, label))
     for image, ranges in spans.items():
         ordered = sorted(ranges)
         for previous, current in zip(ordered, ordered[1:]):

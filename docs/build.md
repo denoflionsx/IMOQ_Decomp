@@ -216,6 +216,14 @@ the native and retail images. The 42,245 input pointers include one reference
 to the linker-defined `_end` in the SDK's reset code. MWLD resolves that word
 while writing the image.
 
+The same command checks the uninitialized sections and COMMON declarations.
+It compares their sizes, alignments and symbol layouts with the compiler
+objects, checks that their mapped ranges fit in retail BSS without overlap,
+and compares every symbol with both linked ELFs. A zero size field in an ELF
+symbol is preserved. The compiler section still supplies the fragment's byte
+count. The report counts private symbols with different compiler numbers
+separately from symbols with identical names.
+
 Export one unit's comparison from the command line:
 
 ```sh

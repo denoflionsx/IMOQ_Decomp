@@ -42,13 +42,13 @@ typedef struct {
 #define CACHE_WRITEBACK(ptr, offset) __asm__ volatile("cache 0x18," #offset "(%0)" : : "r"(ptr) : "memory")
 
 static int _cmd_init_check __attribute__((section(".data"))) = 0;
-static unsigned char _pckt_buffer[128] __attribute__((section(".bss")));
-static unsigned char _send_buffer[64] __attribute__((section(".bss")));
-static SifCmdChangeAddrData _csdata __attribute__((section(".bss")));
-static int sif0_handleid __attribute__((section(".bss")));
-static SifCmdData _data_table __attribute__((section(".bss")));
-static sceSifCmdData _sys_buffer[32] __attribute__((section(".bss"), aligned(64)));
-static unsigned int soft_reg[32] __attribute__((section(".bss")));
+static unsigned char _pckt_buffer[128];
+static unsigned char _send_buffer[64];
+static SifCmdChangeAddrData _csdata;
+static int sif0_handleid;
+static SifCmdData _data_table;
+static sceSifCmdData _sys_buffer[32] __attribute__((aligned(64)));
+static unsigned int soft_reg[32];
 
 static void _set_sreg(SifCmdSRegData* packet, SifCmdData* cmd);
 static void _change_addr(SifCmdChangeAddrData* packet, SifCmdData* cmd);

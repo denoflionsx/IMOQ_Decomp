@@ -2472,10 +2472,10 @@ C unit. All eight compiler-only functions match without fallbacks.
 252-byte, explicitly terminated filename. The binding retry uses an empty
 countdown loop; the compiler inserts its retail pipeline-delay NOPs. Splat's
 inferred `D_FFFFF` address is a counter constant, so symbol metadata suppresses
-that false relocation. The RPC client and request/reply buffers retain their
-64-byte alignment and linked data/BSS ownership. Explicit BSS section
-attributes keep this older GCC profile from emitting the buffers as COMMON
-or zero-filled initialized data.
+that false relocation. The RPC client, request and reply buffers, load request
+and initialized binding flag are file-local. The four uninitialized objects
+retain their 64-byte alignment. EE GCC emits each as a local BSS symbol with
+the zero size field present in retail.
 
 `sdk/libdev/sceDevVu0CheckBusy.c` restores the thirteen VU0 control functions with
 EE GCC 2.9. Local COP2 accessors implement the control-register operations.
@@ -2634,8 +2634,8 @@ result in `v0` and signed syscall number `-0x2F` in `v1`.
 
 EE GCC 2.9 reproduces all five functions. The worker and its queue, semaphore,
 1 KiB local static stack, initial thread ID, and diagnostic literal link from
-C. Explicit BSS sections keep the zero-initialized objects out of this
-compiler profile's initialized data; the queue retains its eight-byte alignment.
+C. EE GCC places the uninitialized statics in BSS and emits their retail
+symbol types and size fields. The queue retains its eight-byte alignment.
 Only the semaphore fields and thread fields written by retail are initialized.
 
 `sdk/libm/__kernel_tanf.c` restores the float tangent kernel and its thirteen

@@ -14,8 +14,8 @@ typedef struct {
 
 
 static int topId __attribute__((section(".data"))) = 0;
-static int topSema __attribute__((section(".bss")));
-static TopArgs topArg __attribute__((section(".bss"), aligned(8)));
+static int topSema;
+static TopArgs topArg __attribute__((aligned(8)));
 
 extern int _iWakeupThread(int tid);
 extern int _iSuspendThread(int tid);
@@ -58,7 +58,7 @@ static void topThread(TopArgs* arg)
 
 int InitThread(void)
 {
-    static unsigned char stack[1024] __attribute__((section(".bss"), aligned(16)));
+    static unsigned char stack[1024] __attribute__((aligned(16)));
     struct ThreadParam thread;
     struct SemaParam sema;
 

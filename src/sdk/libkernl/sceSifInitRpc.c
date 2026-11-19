@@ -98,10 +98,10 @@ typedef void (*SifCmdHandler)(void*, void*);
 
 static int _sceSifInitCheck __attribute__((aligned(8), section(".data"))) = 0;
 // Cache-line aligned for SIF DMA
-static SifRpcPkt _packet_buffer[32] __attribute__((section(".bss"), aligned(64)));
-static unsigned char _free_buffer[2048] __attribute__((section(".bss"), aligned(64)));
-static unsigned char _free_buffer2[2048] __attribute__((section(".bss"), aligned(64)));
-static SifRpcData _data_table __attribute__((section(".bss")));
+static SifRpcPkt _packet_buffer[32] __attribute__((aligned(64)));
+static unsigned char _free_buffer[2048] __attribute__((aligned(64)));
+static unsigned char _free_buffer2[2048] __attribute__((aligned(64)));
+static SifRpcData _data_table;
 
 void sceSifInitCmd(void);
 void sceSifExitCmd(void);

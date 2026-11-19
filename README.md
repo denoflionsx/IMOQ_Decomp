@@ -28,9 +28,11 @@ to 1,805,652 bytes. The per-unit matched code totals are identical in both repor
 
 Across all 402 C and C++ inputs, 28,029 initialized data fragments survive the
 native link. All 2,050,832 bytes match both the compiler outputs and the retail
-images after applying their 42,245 pointer relocations. The count excludes
-inter-fragment padding and uninitialized storage. Run `python tools/verify_data.py`
-after a native build to repeat the check.
+images after applying their 42,245 pointer relocations. Separately, 520
+uninitialized fragments occupy 774,846 bytes, and `errno` occupies another
+four bytes of COMMON storage. All 577 storage symbols match retail in address,
+size field, binding and type. The compiler numbers differ on 146 private names.
+Run `python tools/verify_data.py` after a native build to repeat both checks.
 
 The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
 All 4,396 function units have their original paths and PC ranges. Decomp-toolkit

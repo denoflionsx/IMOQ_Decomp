@@ -2859,7 +2859,7 @@ void _dispRefImageField(MpegDecoder* dec, RefImage* top, RefImage* bot, int fram
 
 static void dmaRefImage(MpegDecoder* dec)
 {
-    static unsigned long long _sprtagdata[64] __attribute__((aligned(64)));
+    static unsigned long long _sprtagdata[64] __attribute__((section(".bss"), aligned(64)));
     unsigned long long* tag = (unsigned long long*)(((upointer)_sprtagdata & 0x0FFFFFFF) | 0x20000000);
     int cnt = dec->mbcont[dec->mbcont_index].count;
     int i;
