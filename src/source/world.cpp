@@ -1366,6 +1366,17 @@ void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float 
     }
 }
 
+static inline float ToMiniMapCell(float worldPosition)
+{
+    return worldPosition / 300.0f;
+}
+
+static inline void MiniMapCellIndices(float x, float y, int& subx, int& suby)
+{
+    subx = static_cast<int>(x);
+    suby = static_cast<int>(y);
+}
+
 // FAKEMATCH
 #pragma global_optimizer off
 void WORLD::DrawMiniMap()
@@ -1379,7 +1390,7 @@ void WORLD::DrawMiniMap()
     sceVu0FVECTOR direc;
     sceVu0FVECTOR pos;
     int alpha;
-    int* px;
+    int* px; // FAKEMATCH: px and py keep the far edges through the wrap checks
     int* py;
     static float r = 0.0f;
     static float alpharate = 0.7f;
@@ -1404,11 +1415,10 @@ void WORLD::DrawMiniMap()
         }
 
         sceVu0CopyVector(direc, plw.pw->dirc);
-        sceVu0CopyVector(pos, plw.pw->pos);
-        x = pos[0] / 300.0f;
-        y = pos[1] / 300.0f;
-        subx = (int)x;
-        suby = (int)y;
+        plw.pw->GetPos(pos);
+        x = ToMiniMapCell(pos[0]);
+        y = ToMiniMapCell(pos[1]);
+        MiniMapCellIndices(x, y, subx, suby);
         subx = 80 - subx;
         xpos[0] = -80;
         px = &xpos[1];
@@ -1478,9 +1488,9 @@ void WORLD::DrawMiniMap()
         minimap2->rot = direc[2];
         minimap2->SetCenter(-8.0f, -4.0f);
         minimap2->SetAlpha(alpha);
-        minimap2->ctrl |= 0x40;
+        minimap2->OnCtrl(0x40);
         minimap2->MakePacketS(0, 1);
-        minimap2->ctrl &= ~0x40;
+        minimap2->OffCtrl(0x40);
         minimap->SetTexPos(96, 96, 1);
         minimap->SetDrawSize(160.0f, 160.0f);
         minimap->SetTexelSize(160, 160);

@@ -4177,21 +4177,20 @@ it in leaf methods where the pointer never leaves `$a0`, and so do locals whose
 value a compiler temporary carries: the record is what remains when the
 variable's own node was merged into another or never coloured.
 
-Read that way, `DrawMiniMap`'s records settle its optimizer state. Retail
-records `x` and `y` as unallocated, which only the optimizing compile
-reproduces; with `global_optimizer off` `y` is a named variable in `$f20`. The
-optimizing compile also shares the `xpos[1]` and `ypos[1]` addresses in
-registers as retail does. What it does not reproduce is retail recomputing
-`subx * 2` and `(suby - 80) * 2` at each of the six calls; all of retail's
-sharing sits in caller-saved registers ahead of the first call. Every form
-tried (inline accessors, a conversion inline taking `subx` and `suby` by
-reference or pointer, shifts, sums) is shared in a saved register, in the unit
-and in a stand-alone model, and no single optimizer pragma (common
-subexpressions, propagation, dead assignments, lifetimes, loop invariants,
-strength reduction, levels 1 to 4, size, dead code, peephole) gives retail's
-mix. With the optimizer off, `*(xpos + 1)`, pair and wrap inlines taking
-`int*`, and a reference setter all fold to frame-relative stores, so the
-element addresses never reach a register.
+In `DrawMiniMap`, retail assigns both `x` and `y` the same default stack
+location. `ToMiniMapCell` divides each player coordinate by the 300-unit cell
+size. `MiniMapCellIndices` converts the two results to integers on one source
+line, as in retail. Both float records match with `global_optimizer off`.
+All 1,576 instruction bytes and all 60 retail row addresses match. The compiler
+emits 11 additional row addresses.
+
+The unresolved records are `px` and `py`, the two pointers that hold the far
+edge addresses through the wrap checks. With global optimization on, direct
+array indexing shares both addresses as retail does. It also shares the two
+scaled offsets across draw calls in saved registers. Retail recomputes
+`subx * 2` and `(suby - 80) * 2` at each of the six calls. With global
+optimization off, direct indexing and reference setters fold the edge writes
+into frame-relative stores. The optimization pragma and pointers remain provisional.
 
 `WORLD::Init`'s two `SetFog` calls take their order from one byte. Each passes
 `0.0f` between table loads, and the optimizer replaces both constants with
