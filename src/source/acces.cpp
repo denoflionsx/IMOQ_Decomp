@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\acces.cpp"
+#include "source/acces.h"
 #include "source/namemsg.h"
 #include "msl_vector.h"
 #include "string.h"
@@ -16,7 +17,6 @@
 #include "system/sysview.h"
 #include "system/system.h"
 #include "system/thread.h"
-#include "source/acces.h"
 
 // FAKEMATCH
 static double DroppedDouble(double a, double b)
