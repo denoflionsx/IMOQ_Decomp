@@ -935,6 +935,12 @@ inline float DistXY(float* v, ccCharBaseParam* b)
     return sqrtf(sceVu0InnerProduct(v, v)) - b->width;
 }
 
+// FAKEMATCH: the single-target result is written through a reference
+static inline void SetSingleSkillHit(int& count)
+{
+    count = 1;
+}
+
 int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, short& acFlag, int sid)
 {
     struct S {
@@ -942,20 +948,15 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
         sceVu0FVECTOR pos0;
         sceVu0FVECTOR pos1;
     };
-    S* s;
+    S* s = static_cast<S*>(ccSpadAlloc(sizeof(S)));
     ccChar* cmnd;
     int tType;
     int rType;
-    int hitRate;
-    int result;
-    int halfDmgFlag;
+    int result = 0, halfDmgFlag, hitRate = -1;
     float range;
     float dmgRate;
     short damage;
 
-    s = (S*)ccSpadAlloc(sizeof(S));
-    result = 0;
-    hitRate = -1;
     if (!ccCheckTarget(attacker) || (attacker->condition.dead != 0 && attacker->condition.dead != 1) || !ccCheckTarget(target) || target->condition.dead) {
         ccSys->spadAdrs = (upointer)s;
         return 0;
@@ -1052,7 +1053,7 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
             }
         }
 
-        result = 1;
+        SetSingleSkillHit(result);
     }
 
     ccSys->spadAdrs = (upointer)s;
@@ -1147,19 +1148,14 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
         sceVu0FVECTOR pos0;
         sceVu0FVECTOR pos1;
     };
-    S* s;
+    S* s = static_cast<S*>(ccSpadAlloc(sizeof(S)));
     ccChar* cmnd;
     int rType;
-    int hitRate;
-    int result;
-    int halfDmgFlag;
+    int result = 0, halfDmgFlag, hitRate = -1;
     float range;
     float dmgRate;
     short damage;
 
-    s = (S*)ccSpadAlloc(sizeof(S));
-    result = 0;
-    hitRate = -1;
     if (!ccCheckTarget(attacker) || (attacker->condition.dead != 0 && attacker->condition.dead != 1)) {
         ccSys->spadAdrs = (upointer)s;
         return 0;
@@ -1255,7 +1251,7 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
             }
         }
 
-        result = 1;
+        SetSingleSkillHit(result);
     }
 
     ccSys->spadAdrs = (upointer)s;

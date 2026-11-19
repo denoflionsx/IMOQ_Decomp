@@ -1658,8 +1658,13 @@ target is alive. In the two condition modifiers, a forced success or a
 guaranteed item skips the success roll. Those branches and the character
 type check in `ccSkillCheck` account for 20 previously missing line
 addresses. The ten functions emit all 456 retail row addresses in order
-and 29 additional rows. In both damage overloads every local has its
-retail location. The position of `hitRate` in the local records still differs.
+and 27 additional rows. Both damage overloads declare `result`, `halfDmgFlag`
+and `hitRate` in that order. Their two initial register loads share a retail
+source line. Writing the single-target count through a reference reproduces
+the register assignment and the complete parameter and local records in both
+functions. The helper boundary is provisional. It changes six compiler-generated
+literal names that already differed from retail. Their addresses and sizes match.
+Of the skill file's 426 type entries, 55 retain their relative order, down from 56.
 
 In scene decoding and draw setup, calls to `SetTransparency`, `SetTransMatrix`
 and `GetWorldPos` account for 24 excess row addresses across eleven functions.
