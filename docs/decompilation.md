@@ -1361,9 +1361,11 @@ nodes coalesced into inline results or common subexpressions. The cursor block c
 source, and `tbt` comes from inferred `EnemyAbility`/`BossAbility` accessors, which moves
 the spill tie onto `tbtElm` as in retail. Its six drain-alpha calls go through a labeled
 `DrainAlpha4` wrapper (`FAKEMATCH`) that loads the alpha before the sprite. `DataDrainMenu`
-rolls both drains in its recorded `fn` through a `DrainRoll(int&)` inline, counts nearby
-enemies in `sn`, and declares `tsmEne` first in case 0 (`FAKEMATCH`) so it colors before
-`fn`. menu links every function from C.
+rolls both drains in `fn` through the `DrainRoll(int&)` inline and counts nearby enemies
+in `sn`. Case 0 declares `tsmEne` immediately after `sn`, passes the stream number through
+`SetParam` and advances the last enemy scan through `GetCmndLink()`. All function
+attributes, all 10,020 instruction bytes and all 625 retail line addresses match. The
+compiler emits 25 extra line addresses. The menu unit links every function from C.
 `GateMenu` counts its second and third loops in an extra `z` (`FAKEMATCH`; retail records
 none), which leaves `y` and `i` in retail's registers.
 In both town and field, `ChatMenu` reads `chatEquipStatus[i - 1]` when cancelling

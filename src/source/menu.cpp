@@ -7894,12 +7894,11 @@ void ccMenuCtrl::DataDrainMenu()
     ml = &menuList[menu];
     switch (proccess) {
     case 0: {
-        // FAKEMATCH: declaration order
-        ccTscb* tsmEne;
         int fn;
         int r;
         int bgcol;
         int sn;
+        ccTscb* tsmEne;
         ccTscb* tsmStrm;
         ccStream* ccs;
         float fl;
@@ -7985,7 +7984,7 @@ void ccMenuCtrl::DataDrainMenu()
         }
 
         tsmStrm = ccStartThread(ccThExecuteStream, 0x41, 0x1000);
-        tsmStrm->param[0] = sn;
+        tsmStrm->SetParam(0, sn);
         ccBreathThread(2);
         if (ccCheckTarget(cmndTarget)) {
             while ((ccs = ccGetStreamAdrs()) == 0) {
@@ -8152,7 +8151,7 @@ void ccMenuCtrl::DataDrainMenu()
                     }
                 }
 
-                cmnd = cmnd->cmndLink;
+                cmnd = cmnd->GetCmndLink();
             }
         }
 
