@@ -3212,10 +3212,19 @@ paths. Declaring `ctype` in `localeimp` before `range_map` makes MWCC emit
 the two const-iterator `lower_bound` instantiations after `logic_error::what`.
 The four stream destructor thunks then inherit `algorithm` as their source
 header, as they do in the archive. After resolving type and symbol references,
-131 of the 146 records match in every attribute. All 163 distinct
+135 of the 146 records match in every attribute. All 163 distinct
 function symbols are present, and 131 have identical machine code and relocations. Of the
 archive's line tables, 94 reproduce every row address and 58 also reproduce
 the column numbers and relative source lines.
+
+`basic_filebuf` exposes `char_type` and uses its traits' `int_type` for character I/O.
+Returning `ftell(file_)` directly from `seekoff` builds the stream position
+in the caller's result slot. In `read2`, a successful conversion continues
+with the converted character, while `noconv` takes the first character from the
+external buffer. The narrow and wide `seekoff` bodies have the archive's
+588- and 604-byte ranges, and both `read2` bodies have its 388-byte range.
+All four function debug records match. Their machine code still differs in
+instruction scheduling.
 
 The public two-argument `compressed_pair` constructor takes its scalar
 capacity by value. Its parameter type accounts for the remaining local

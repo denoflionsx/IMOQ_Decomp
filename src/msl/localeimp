@@ -7,6 +7,8 @@
 #include "msl/RefCountedPtrArray.h"
 
 namespace std {
+template <class charT> class ctype;
+
 template <bool b> class __locale_imp;
 
 class locale {
@@ -68,8 +70,6 @@ inline unsigned int locale::id::get()
 }
 
 template <class Facet> const Facet& use_facet(const locale& loc);
-
-template <class charT> class ctype;
 
 template <bool b> class __locale_imp {
 public:

@@ -13,7 +13,15 @@
 
 namespace std {
 template <class charT, class traits> class basic_filebuf : public basic_streambuf<charT, traits> {
+    typedef basic_streambuf<charT, traits> base;
+
 public:
+    typedef charT char_type;
+    typedef typename traits::int_type int_type;
+    typedef typename traits::pos_type pos_type;
+    typedef typename traits::off_type off_type;
+    typedef traits traits_type;
+
     explicit basic_filebuf(__sFILE* file);
 
     virtual ~basic_filebuf()
@@ -22,25 +30,17 @@ public:
 
 protected:
     virtual long showmanyc();
-    virtual int underflow();
-    virtual int uflow();
-    virtual int pbackfail(int c = traits::eof());
-    virtual int overflow(int c = traits::eof());
-    virtual basic_streambuf<charT, traits>* setbuf(charT* s, long n);
+    virtual int_type underflow();
+    virtual int_type uflow();
+    virtual int_type pbackfail(int_type c = traits::eof());
+    virtual int_type overflow(int_type c = traits::eof());
+    virtual basic_streambuf<charT, traits>* setbuf(char_type* s, long n);
     virtual fpos<int> seekoff(long off, ios_base::seekdir way, ios_base::openmode which);
     virtual fpos<int> seekpos(fpos<int> sp, ios_base::openmode which);
     virtual int sync();
     virtual void imbue(const locale& loc);
 
 private:
-    unsigned int shift_buffer();
-    int read1(bool peek);
-    int read2(int n, bool peek);
-    int read3(bool peek);
-    int write1(charT intern_buf);
-    int write2(int n, charT intern_buf);
-    bool unshift();
-
     /* 0x24 */ __sFILE* file_;
     /* 0x28 */ int state_;
     /* 0x2C */ const codecvt<charT, char, int>* a_codecvt_;
@@ -48,6 +48,14 @@ private:
     bool overflow_called_last_;
     bool always_noconv_;
     bool buffered_;
+
+    bool unshift();
+    unsigned int shift_buffer();
+    int_type read1(bool peek);
+    int_type read2(int n, bool peek);
+    int_type read3(bool peek);
+    int_type write1(char_type intern_buf);
+    int_type write2(int n, char_type intern_buf);
 };
 
 template <class charT, class traits>
@@ -68,7 +76,8 @@ template <class charT, class traits> inline unsigned int basic_filebuf<charT, tr
     return n;
 }
 
-template <class charT, class traits> int basic_filebuf<charT, traits>::read1(bool peek)
+template <class charT, class traits>
+typename basic_filebuf<charT, traits>::int_type basic_filebuf<charT, traits>::read1(bool peek)
 {
     int result = getc(file_);
     if (result == EOF) {
@@ -82,7 +91,8 @@ template <class charT, class traits> int basic_filebuf<charT, traits>::read1(boo
     return result;
 }
 
-template <class charT, class traits> int basic_filebuf<charT, traits>::read2(int n, bool peek)
+template <class charT, class traits>
+typename basic_filebuf<charT, traits>::int_type basic_filebuf<charT, traits>::read2(int n, bool peek)
 {
     char extern_buf[12];
     if (n > sizeof(extern_buf)) {
@@ -107,7 +117,7 @@ template <class charT, class traits> int basic_filebuf<charT, traits>::read2(int
     case codecvt_base::noconv:
         intern_buf = *reinterpret_cast<const charT*>(extern_buf);
         break;
-    case codecvt_base::ok:
+    default:
         break;
     }
 
@@ -121,7 +131,8 @@ template <class charT, class traits> int basic_filebuf<charT, traits>::read2(int
     return traits::to_int_type(intern_buf);
 }
 
-template <class charT, class traits> int basic_filebuf<charT, traits>::read3(bool peek)
+template <class charT, class traits>
+typename basic_filebuf<charT, traits>::int_type basic_filebuf<charT, traits>::read3(bool peek)
 {
     char extern_buf[12];
     const char* extern_end;
@@ -163,7 +174,8 @@ template <class charT, class traits> int basic_filebuf<charT, traits>::read3(boo
     return traits::to_int_type(intern_buf);
 }
 
-template <class charT, class traits> int basic_filebuf<charT, traits>::underflow()
+template <class charT, class traits>
+typename basic_filebuf<charT, traits>::int_type basic_filebuf<charT, traits>::underflow()
 {
     if (file_ == 0) {
         return traits::eof();
@@ -211,7 +223,8 @@ template <class charT, class traits> int basic_filebuf<charT, traits>::underflow
     return ci;
 }
 
-template <class charT, class traits> int basic_filebuf<charT, traits>::uflow()
+template <class charT, class traits>
+typename basic_filebuf<charT, traits>::int_type basic_filebuf<charT, traits>::uflow()
 {
     if (buffered_ && !this->gptr()) {
         if (this->pptr() > this->pbase() && traits::eq_int_type(overflow(-1), traits::eof())) {
@@ -251,7 +264,8 @@ template <class charT, class traits> int basic_filebuf<charT, traits>::uflow()
     return ci;
 }
 
-template <class charT, class traits> int basic_filebuf<charT, traits>::pbackfail(int c)
+template <class charT, class traits>
+typename basic_filebuf<charT, traits>::int_type basic_filebuf<charT, traits>::pbackfail(int_type c)
 {
     if (!file_) {
         return traits::eof();
@@ -277,7 +291,8 @@ template <class charT, class traits> int basic_filebuf<charT, traits>::pbackfail
     return traits::not_eof(c);
 }
 
-template <class charT, class traits> inline int basic_filebuf<charT, traits>::write1(charT intern_buf)
+template <class charT, class traits>
+inline typename basic_filebuf<charT, traits>::int_type basic_filebuf<charT, traits>::write1(charT intern_buf)
 {
     if (putc(intern_buf, file_) == EOF) {
         return traits::eof();
@@ -285,7 +300,8 @@ template <class charT, class traits> inline int basic_filebuf<charT, traits>::wr
     return traits::to_int_type(intern_buf);
 }
 
-template <class charT, class traits> int basic_filebuf<charT, traits>::write2(int n, charT intern_buf)
+template <class charT, class traits>
+typename basic_filebuf<charT, traits>::int_type basic_filebuf<charT, traits>::write2(int n, charT intern_buf)
 {
     char extern_buf[12];
     char* extern_end;
@@ -312,7 +328,8 @@ template <class charT, class traits> int basic_filebuf<charT, traits>::write2(in
     return traits::to_int_type(intern_buf);
 }
 
-template <class charT, class traits> int basic_filebuf<charT, traits>::overflow(int c)
+template <class charT, class traits>
+typename basic_filebuf<charT, traits>::int_type basic_filebuf<charT, traits>::overflow(int_type c)
 {
     if (file_ == 0) {
         return traits::eof();
@@ -377,7 +394,7 @@ fpos<int> basic_filebuf<charT, traits>::seekoff(long off, ios_base::seekdir way,
     if (file_ == 0 || (off != 0 && width <= 0)) {
         return fpos<int>(-1);
     }
-    if (this->pptr() > this->pbase() && traits::eq_int_type(this->overflow(-1), traits::eof())) {
+    if (base::pptr() > base::pbase() && traits::eq_int_type(this->overflow(-1), traits::eof())) {
         return fpos<int>(-1);
     }
     if ((way != ios_base::cur || off != 0) && overflow_called_last_ && width < 0 && !unshift()) {
@@ -392,7 +409,7 @@ fpos<int> basic_filebuf<charT, traits>::seekoff(long off, ios_base::seekdir way,
     case ios_base::cur:
         whence = SEEK_CUR;
         if ((which & ios_base::in) != 0) {
-            off -= this->egptr() - this->gptr();
+            off -= base::egptr() - base::gptr();
         }
         break;
     case ios_base::end:
@@ -407,10 +424,10 @@ fpos<int> basic_filebuf<charT, traits>::seekoff(long off, ios_base::seekdir way,
     if (fseek(file_, width * off, whence) != 0) {
         return fpos<int>(-1);
     }
-    this->setg(0, 0, 0);
-    this->setp(0, 0);
+    base::setg(0, 0, 0);
+    base::setp(0, 0);
     overflow_called_last_ = false;
-    return fpos<int>(ftell(file_));
+    return ftell(file_);
 }
 
 template <class charT, class traits>
