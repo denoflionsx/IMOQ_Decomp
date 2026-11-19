@@ -9,7 +9,6 @@
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
-#include "system/libhit.h"
 #include "system/sysblt.h"
 #include "system/syslayer.h"
 #include "system/sysmem.h"

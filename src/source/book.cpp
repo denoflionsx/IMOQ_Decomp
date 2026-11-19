@@ -5,7 +5,6 @@
 #include "source/entctrl.h"
 #include "source/menu.h"
 #include "source/menumsg.h"
-#include "source/message.h"
 #include "source/mother.h"
 #include "source/sdmng.h"
 #include "source/skillparam.h"

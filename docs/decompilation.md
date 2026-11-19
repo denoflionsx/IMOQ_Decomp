@@ -1841,6 +1841,12 @@ Putting `acces.h` first in `acces.cpp` raises its count from 35 to 47 of 317.
 Thirteen linked string literals receive new compiler numbers. Their addresses,
 sizes and contents match retail, and their names already differed.
 
+Twenty-five source files get 34 dependencies from their own public headers.
+Removing the repeated includes restores 73 more type entries to relative retail
+order, including 13 in `area03` and nine in `world`. In all 25 compiler objects,
+the symbol tables, allocated sections and machine-code relocations are identical
+before and after the cleanup. Every function keeps its line-row addresses and relative source lines.
+
 `boss.cpp` includes its own declaration first and needs neither `cchalt.h` nor
 `stdlib.h`. With those dependencies removed, 69 of its 516 types occur in
 retail order, up from 52. Removing `sobj.h` from `roottown.cpp` restores

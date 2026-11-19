@@ -1,7 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\tobj.cpp"
 #include "source/tobj.h"
 #include "include_asm.h"
-#include "libvu0.h"
 #include "math.h"
 #include "source/calc.h"
 #include "source/player.h"

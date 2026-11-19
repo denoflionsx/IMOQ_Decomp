@@ -5,14 +5,12 @@
 #include "source/ccSaveData.h"
 #include "source/menuwin.h"
 #include "source/mother.h"
-#include "source/sdmng.h"
 #include "source/sndlib.h"
 #include "system/font.h"
 #include "system/libccs2.h"
 #include "system/sprite.h"
 #include "system/syslayer.h"
 #include "system/sysview.h"
-#include "system/system.h"
 
 #include "source/namemsg.h"
 

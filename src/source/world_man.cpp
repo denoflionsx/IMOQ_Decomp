@@ -28,7 +28,6 @@
 #include "source/town03.h"
 #include "source/town04.h"
 #include "source/town05.h"
-#include "source/world.h"
 #include "source/world_man.h"
 #include "source/vector.h"
 

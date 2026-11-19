@@ -3,7 +3,6 @@
 #include "source/dtmenu.h"
 #include "source/menuwin.h"
 #include "system/font.h"
-#include "system/sprite.h"
 #include "system/syslayer.h"
 #include "system/system.h"
 #include "source/sndlib.h"

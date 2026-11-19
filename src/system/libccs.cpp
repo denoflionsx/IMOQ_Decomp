@@ -3,7 +3,6 @@
 #include "cchalt.h"
 #include "libvu0.h"
 #include "string.h"
-#include "system/syshelper.h"
 #include "system/anmctrl.h"
 #include "system/font.h"
 #include "system/libcc3d.h"

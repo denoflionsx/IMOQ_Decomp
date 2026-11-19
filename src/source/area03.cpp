@@ -1,6 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\area03.cpp"
 #include "eetypes.h"
-#include "source/eventarea.h"
 #include "source/ccSaveData.h"
 #include "source/event.h"
 #include "source/message.h"

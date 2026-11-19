@@ -1,7 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\area01.cpp"
 #include "eetypes.h"
-#include "libvu0.h"
-#include "source/eventarea.h"
 #include "source/sobj.h"
 #include "source/world_man.h"
 #include "system/libcc3d.h"

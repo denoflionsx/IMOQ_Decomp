@@ -22,7 +22,6 @@
 #include "source/player.h"
 #include "math.h"
 #include "stdlib.h"
-#include "source/boss.h"
 #include "source/common.h"
 #include "source/bosseff.h"
 #include "source/effect2.h"

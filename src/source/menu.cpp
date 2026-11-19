@@ -16,7 +16,6 @@
 #include "source/calc.h"
 #include "source/camera.h"
 #include "source/ccSaveData.h"
-#include "source/common.h"
 #include "source/dtmenu.h"
 #include "source/enemy.h"
 #include "source/enetable.h"

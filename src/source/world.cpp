@@ -3,7 +3,6 @@
 #include "source/entctrl.h"
 #include "source/field.h"
 #include "source/fieldmesh.h"
-#include "source/fobject.h"
 #include "source/fractal.h"
 #include "source/mother.h"
 #include "source/player.h"

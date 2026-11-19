@@ -2,7 +2,6 @@
 
 #include "cchalt.h"
 #include "math.h"
-#include "system/syshelper.h"
 #include "system/anmctrl.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"

@@ -2,7 +2,6 @@
 #include "source/rtownnpc.h"
 #include "libvu0.h"
 #include "math.h"
-#include "system/libcc3d.h"
 #include "source/calc.h"
 #include "source/ccnavi.h"
 #include "source/common.h"

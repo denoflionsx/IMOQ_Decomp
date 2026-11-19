@@ -1,7 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\area02.cpp"
 #include "eetypes.h"
-#include "libvu0.h"
-#include "source/eventarea.h"
 #include "source/camera.h"
 #include "source/event.h"
 #include "source/mother.h"

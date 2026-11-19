@@ -7,7 +7,6 @@
 #include "source/mother.h"
 #include "source/sndlib.h"
 #include "source/strdemo.h"
-#include "source/strtbl.h"
 #include "system/cdvd.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"

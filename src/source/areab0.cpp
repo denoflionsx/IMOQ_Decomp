@@ -1,6 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\areab0.cpp"
+#include "source/areab0.h"
 #include "eetypes.h"
-#include "source/eventarea.h"
 #include "source/calc.h"
 #include "source/fractal.h"
 #include "source/mother.h"
@@ -13,7 +13,6 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 
-#include "source/areab0.h"
 #include "source/vector.h"
 
 STATIC_MODEL_INFO EA_MODELTABLEB0[9] = {
