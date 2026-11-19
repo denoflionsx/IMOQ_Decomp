@@ -31,7 +31,6 @@
 #include "system/thread_cleanup.h"
 #include "source/areab0.h"
 #include "source/bosseff.h"
-#include "source/skillparam.h"
 
 static const float sAreaSize = 3000.0f;
 
