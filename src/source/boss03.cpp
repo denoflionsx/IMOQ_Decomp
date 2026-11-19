@@ -34,8 +34,6 @@
 #include "source/bosseff.h"
 #include "source/enesub.h"
 
-class ccSubstSearchTbl;
-
 // FAKEMATCH
 static double DroppedDouble(double a, double b)
 {

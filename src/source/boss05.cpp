@@ -36,7 +36,6 @@
 static const float sAreaSize = 3000.0f;
 
 class ccBoss05Brother;
-class ccTscb;
 
 class ccBoss05 : public ccBoss {
 public:

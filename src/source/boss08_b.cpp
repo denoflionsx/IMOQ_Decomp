@@ -25,8 +25,6 @@
 #include "source/common.h"
 #include "source/bosseff.h"
 
-class ccTscb;
-
 class ccBoss08Root : public ccBoss {
 public:
     /* 0x29350 */ int m_quakeTime;

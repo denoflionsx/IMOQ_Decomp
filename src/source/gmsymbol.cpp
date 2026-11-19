@@ -15,8 +15,6 @@
 #include "system/system.h"
 #include "source/vector.h"
 
-class ccEffChunk;
-
 inline void SetFarDown(ccOmniLight* l, float e, float e2)
 {
     l->farDownEnd = e;

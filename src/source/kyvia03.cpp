@@ -24,11 +24,6 @@
 #include "source/common.h"
 #include "source/bosseff.h"
 
-class ccAnm;
-class ccClump;
-class ccCoord;
-class ccParticleGenerator;
-
 class ccBossKyvia03 : public ccBoss {
 public:
     /* 0x29350 */ ccClump* clumpx;

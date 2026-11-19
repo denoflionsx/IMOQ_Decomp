@@ -27,8 +27,6 @@
 #include "source/bosseff.h"
 #include "source/effect2.h"
 
-class ccTscb;
-
 class ccBoss08KillerEye : public ccBoss {
 public:
     /* 0x29350 */ int m_pauseFlag;

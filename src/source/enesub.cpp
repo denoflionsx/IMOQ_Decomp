@@ -22,10 +22,6 @@
 #include "source/skill.h"
 #include "source/vector.h"
 
-class ccDummyPosRotChunk;
-
-class ccEff;
-
 class cczEffDlVert {
 public:
     /* 0x00 */ cczQW rgbaq;

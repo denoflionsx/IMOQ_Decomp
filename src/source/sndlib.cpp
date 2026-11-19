@@ -50,8 +50,6 @@ static VOICE_BANK vBank __attribute__((aligned(64)));
 static VOICE_DATA* vdRequest;
 static int voiceFile;
 
-class ROOTTOWN01;
-
 extern sceCslCtx* msinCtxPtr;
 
 extern unsigned short hdSynPortVol[4];

@@ -10,9 +10,6 @@
 #include "source/sdmng.h"
 #include "source/ccSaveData.h"
 
-class ccSaveData;
-class ccSaveDataInfo;
-
 static const char* mcDirName[4] = {
     "/BASLUS-20267DOTHACK",
     "/BASLUS-00001DOTHACK",

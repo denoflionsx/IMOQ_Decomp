@@ -30,7 +30,6 @@
 #include "source/vector.h"
 #include "source/skill.h"
 
-class ccLayer;
 class THUNDER_T;
 
 class ccEffTimeTbl {

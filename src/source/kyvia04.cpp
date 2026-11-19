@@ -55,13 +55,6 @@ static inline void SetZrotControl(ccBossCam* c, unsigned char f)
     c->ZrotControlFlg = f;
 }
 
-class ccAnm;
-class ccClump;
-class ccCoord;
-class ccParticleGenerator;
-
-class ccBossEffCinemaFade;
-
 class ccBossKyvia04 : public ccBoss {
 public:
     /* 0x29350 */ ccBossEffCinemaFade* CinemaFade;
