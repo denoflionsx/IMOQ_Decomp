@@ -43,14 +43,9 @@ public:
 
 static ccStoreCondition storeCondition[18];
 
-class ccDamUprStr;
 short expCalcTbl[21] = { 1, 2, 3, 4, 6, 8, 13, 28, 40, 50, 60, 70, 80, 100, 130, 170, 220, 280, 350, 430, 520 };
 // Unused; retail's link dropped it
 int drainItemRate[11][3];
-
-class ccEffect;
-
-class ccParticleGenerator;
 
 // FAKEMATCH
 static double DroppedDouble(double a, double b)

@@ -8,7 +8,6 @@
 #include "system/system.h"
 #include "source/sndlib.h"
 
-#include "stdlib.h"
 #include "source/mother.h"
 
 ccSprite* menuWin;

@@ -40,8 +40,6 @@ ccStream* xnote_ccs;
 // Unused; retail's link dropped it
 ccFileList skillTempFileList;
 
-class ccDamUprStr;
-
 void ccThSkill(void* data)
 {
     ccTscb* tsm;

@@ -34,12 +34,7 @@
 #include "source/bosseff.h"
 #include "source/enesub.h"
 
-class ccBufferSampling;
-class ccLayer;
-
 class ccSubstSearchTbl;
-
-class ccDamUprStr;
 
 // FAKEMATCH
 static double DroppedDouble(double a, double b)

@@ -145,8 +145,6 @@ public:
 }; /* size 0x294E0 */
 typedef char check_size_ccBoss05Brother[sizeof(ccBoss05Brother) == 0x294E0 ? 1 : -1];
 
-class ccDamUprStr;
-
 // For party member n
 // Event camera views vp from offset rotated by d
 inline void MagicCamera(float* vp, float* d, float* offset)

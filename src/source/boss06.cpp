@@ -84,8 +84,6 @@ public:
 }; /* size 0x293d0 */
 typedef char check_size_ccBoss06[sizeof(ccBoss06) == 0x293d0 ? 1 : -1];
 
-class ccDamUprStr;
-
 static void SetEventCamera(int id, float* position, float* view);
 
 // Event camera views vp from offset rotated by d

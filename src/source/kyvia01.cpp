@@ -24,12 +24,9 @@
 #include "source/bosseff.h"
 
 class ccAnm;
-class ccBufferSampling;
 class ccClump;
 class ccCoord;
 class ccParticleGenerator;
-
-class ccBossEffCinemaFade;
 
 class ccBossKyvia01 : public ccBoss {
 public:

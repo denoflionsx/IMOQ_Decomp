@@ -22,8 +22,6 @@
 #include "source/menumsg.h"
 #include "source/msgtbl.h"
 
-class ccEvMsgData;
-
 short f_limitTbl[20] = {
     5, 15, 26, 38, 51, 11, 21, 36, 52, 69, 9, 19, 30, 42, 55, 15, 25, 40, 56, 73,
 };

@@ -1839,6 +1839,12 @@ Putting `acces.h` first in `acces.cpp` raises its count from 35 to 47 of 317.
 Thirteen linked string literals receive new compiler numbers. Their addresses,
 sizes and contents match retail, and their names already differed.
 
+`boss.cpp` includes its own declaration first and needs neither `cchalt.h` nor
+`stdlib.h`. With those dependencies removed, 69 of its 516 types occur in
+retail order, up from 52. Removing `sobj.h` from `roottown.cpp` restores
+one further entry. The desktop sources still need `wavetbl.h`, and the title
+page needs `bbsmsg.h`, to reproduce member definitions in their debug records.
+
 The original January 23, 2002 MWCC 3.0.1 executable produced three distinct
 type orders in three fresh Windows 11 processes compiling the same `world.cpp`.
 They used the same working directory, flags and serialized prefix. All 2,064

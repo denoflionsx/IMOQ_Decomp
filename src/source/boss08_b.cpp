@@ -25,9 +25,6 @@
 #include "source/common.h"
 #include "source/bosseff.h"
 
-class ccBossEffCinemaFade;
-class ccDamUprStr;
-class ccBufferSampling;
 class ccTscb;
 
 class ccBoss08Root : public ccBoss {

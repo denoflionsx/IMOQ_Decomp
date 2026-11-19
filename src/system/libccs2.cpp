@@ -53,7 +53,6 @@ public:
     short z;
 }; /* size 0x6 */
 
-class ccStreamDrawLayer;
 inline ulong FogPrim(ulong prim, ulong sw)
 {
     return (prim & ~0x20) | ((sw & 0xFFFF) << 5);

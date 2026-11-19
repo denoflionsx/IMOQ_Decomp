@@ -1,6 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\roottown.cpp"
 #include "source/roottown.h"
-#include "source/sobj.h"
+
 #include "source/world_man.h"
 #include "system/libcc3d.h"
 #include "system/libccs2.h"

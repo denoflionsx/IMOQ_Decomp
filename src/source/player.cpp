@@ -35,9 +35,6 @@ PLWORK plw;
 sceVu0FVECTOR scp;
 sceVu0FVECTOR spp;
 
-class ccDamUprStr;
-class ccEffect;
-
 int ghoFlag;
 ccAnm* ghoCam;
 ccObj* ghoCamPosM;

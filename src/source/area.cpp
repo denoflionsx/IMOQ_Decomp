@@ -1,6 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\area.cpp"
 #include "source/eventarea.h"
-#include "source/sobj.h"
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
 

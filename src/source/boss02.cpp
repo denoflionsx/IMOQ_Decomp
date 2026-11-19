@@ -27,12 +27,6 @@
 #include "source/bosseff.h"
 #include "source/effect2.h"
 
-class ccBufferSampling;
-
-class ccBossEffCinemaFade;
-
-class ccDamUprStr;
-
 ccBoss02* ccBoss02::THIS;
 
 static char* boss02AnmTbl[15] = { "ANM_ex21nut0", "ANM_ex21dmg0", "ANM_ex21dmg0", "ANM_ex21nut0", "ANM_ex21nut0", 0, 0, "ANM_ex21dmg0", 0, 0, 0, 0, "ANM_ex2xnut0", 0,

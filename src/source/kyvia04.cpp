@@ -56,7 +56,6 @@ static inline void SetZrotControl(ccBossCam* c, unsigned char f)
 }
 
 class ccAnm;
-class ccBufferSampling;
 class ccClump;
 class ccCoord;
 class ccParticleGenerator;

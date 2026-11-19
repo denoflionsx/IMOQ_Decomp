@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\sprite.cpp"
-#include "cchalt.h"
 #include "libvu0.h"
 #include "system/fade.h"
 #include "system/libcc3d.h"

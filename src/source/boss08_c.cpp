@@ -27,9 +27,6 @@
 #include "source/bosseff.h"
 #include "source/effect2.h"
 
-class ccDamUprStr;
-class ccBufferSampling;
-class ccLayer;
 class ccTscb;
 
 class ccBoss08KillerEye : public ccBoss {

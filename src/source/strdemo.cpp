@@ -951,8 +951,6 @@ static inline void SetEffLayerView(ccStream* ccs)
     }
 }
 
-class ccEffect;
-
 static inline void EmitSceneHit(ccAnmNote* note, const float* angles, ccLayer* layer)
 {
     sceVu0FVECTOR rot;

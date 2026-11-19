@@ -19,15 +19,8 @@
 
 #pragma optimization_level 4
 
-class _sceDmaTag;
-class ccBoneData;
-class ccModelDmaNormal;
-class HIT_MODEL;
-
 ccStream* ccscRoot;
 ccStream* pcmTransStream;
-
-class ccDrawModelParam;
 
 ccStreamReader::ccStreamReader()
 {

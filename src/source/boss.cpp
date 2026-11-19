@@ -1,11 +1,10 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss.cpp"
-#include "cchalt.h"
+#include "source/boss.h"
+
 #include "libvu0.h"
 #include "math.h"
-#include "stdlib.h"
 #include "string.h"
 #include "source/eventarea.h"
-#include "source/boss.h"
 #include "source/bosscam.h"
 #include "source/calc.h"
 #include "source/camera.h"
@@ -35,10 +34,6 @@
 #include "system/thread.h"
 #include "source/boss02.h"
 #include "source/bosseff.h"
-
-class ccDamUprStr;
-
-class ccBossEffCinemaFade;
 
 #include "source/skillparam.h"
 

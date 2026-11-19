@@ -24,8 +24,6 @@
 #include "source/personal.h"
 #include "source/vector.h"
 
-class ccItemParam;
-
 ccFellow* nowFellowPtr;
 
 // Partial; see spc.cpp
@@ -48,7 +46,6 @@ inline void CopyVec(float* d, float* s)
     sceVu0CopyVector(d, s);
 }
 
-class ccEffect;
 int ccAISysMsgSendP(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time, int p, void* data);
 
 ccFellow::~ccFellow()

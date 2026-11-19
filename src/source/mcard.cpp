@@ -10,7 +10,6 @@
 #include "source/sdmng.h"
 #include "source/ccSaveData.h"
 
-class ccSaveSys;
 class ccSaveData;
 class ccSaveDataInfo;
 
