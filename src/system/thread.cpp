@@ -4,8 +4,6 @@
 #include "system/system.h"
 #include "system/thread.h"
 
-extern void* _gp;
-
 ccTscb* tscbCtrl;
 static ccTscb* tscbEnd;
 int mainTid;

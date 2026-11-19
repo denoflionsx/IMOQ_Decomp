@@ -61,7 +61,7 @@ share a type reference, under the same comparison. The other ten are short
 by 23 unreferenced array entries. Every remaining declaration and reference in
 those files also maps one-to-one to retail. Nine files, including the English
 and Japanese mail tables, emit every type in retail order with the same
-references between entries. Across the 213 files, 9,585 of 50,846 type entries
+references between entries. Across the 213 files, 9,581 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
 Across all 215 files, the same declaration mappings preserve all 18,068 retail
 references from functions to file-scope types and variables. Two extra references

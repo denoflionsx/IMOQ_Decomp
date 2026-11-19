@@ -1854,9 +1854,11 @@ The event manager gets its town, event-area and gimmick declarations through
 the world and object headers it uses. `gamectrl` and `sobj` get `sysview.h`
 from `syslayer.h`. Removing those five duplicate includes restores seven more
 entries across the three files under the same checks.
-Removing unused skill, media and HTML table headers from `boss05`, `desktop`
-and `desktopMode` restores four more entries. Their compiler objects retain
-every line-row address, relocation and symbol.
+`boss05.cpp` needs `skillparam.h` for the complete `ccEffectElement`, `ccSkillParam`
+and `ccSkill` definitions in its debug records. `desktop.cpp` needs `MediaTbl.h`
+for `StrData`, and `desktopMode.cpp` needs `htmltbl.h` for `HtmlData`. The desktop
+controllers refer to those table types through their members. Comparing member
+definitions detects these dependencies even when the list of type names matches retail.
 
 `boss.cpp` includes its own declaration first and needs neither `cchalt.h` nor
 `stdlib.h`. With those dependencies removed, 69 of its 516 types occur in
