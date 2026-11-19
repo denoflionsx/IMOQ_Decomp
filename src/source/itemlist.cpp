@@ -393,7 +393,7 @@ static int ItemBoxList45[130] = {
     720934, 720935, 720930, 720931,
 };
 
-int* ItemBoxList[30] = {
+int* ItemBoxList[] = {
     ItemBoxList00, ItemBoxList01, ItemBoxList02, ItemBoxList03, ItemBoxList04, ItemBoxList05, ItemBoxList10,
     ItemBoxList11, ItemBoxList12, ItemBoxList13, ItemBoxList14, ItemBoxList15, ItemBoxList20, ItemBoxList21,
     ItemBoxList22, ItemBoxList23, ItemBoxList24, ItemBoxList25, ItemBoxList30, ItemBoxList31, ItemBoxList32,
@@ -791,7 +791,7 @@ static int idolItemList45[130] = {
     524347, 589843, 589863, 589883,
 };
 
-int* idolItemList[30] = {
+int* idolItemList[] = {
     idolItemList00, idolItemList01, idolItemList02, idolItemList03, idolItemList04, idolItemList05, idolItemList10,
     idolItemList11, idolItemList12, idolItemList13, idolItemList14, idolItemList15, idolItemList20, idolItemList21,
     idolItemList22, idolItemList23, idolItemList24, idolItemList25, idolItemList30, idolItemList31, idolItemList32,
@@ -864,4 +864,4 @@ static int idolSubItemList4[130] = {
     917510, 917508, 917509, 655380,
 };
 
-int* idolSubItemList[5] = { idolSubItemList0, idolSubItemList1, idolSubItemList2, idolSubItemList3, idolSubItemList4 };
+int* idolSubItemList[] = { idolSubItemList0, idolSubItemList1, idolSubItemList2, idolSubItemList3, idolSubItemList4 };

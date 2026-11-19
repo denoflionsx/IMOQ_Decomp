@@ -603,7 +603,7 @@ static int areaItemList45[130] = {
     0x000A0001, 0x000A0011,
 };
 
-int* areaItemList[30] = {
+int* areaItemList[] = {
     areaItemList00, areaItemList01, areaItemList02, areaItemList03, areaItemList04, areaItemList05,
     areaItemList10, areaItemList11, areaItemList12, areaItemList13, areaItemList14, areaItemList15,
     areaItemList20, areaItemList21, areaItemList22, areaItemList23, areaItemList24, areaItemList25,
@@ -1211,7 +1211,7 @@ static int DangerItemBoxList45[130] = {
     0x0005002B, 0x0000002B,
 };
 
-int* DangerItemBoxList[30] = {
+int* DangerItemBoxList[] = {
     DangerItemBoxList00, DangerItemBoxList01, DangerItemBoxList02, DangerItemBoxList03, DangerItemBoxList04, DangerItemBoxList05,
     DangerItemBoxList10, DangerItemBoxList11, DangerItemBoxList12, DangerItemBoxList13, DangerItemBoxList14, DangerItemBoxList15,
     DangerItemBoxList20, DangerItemBoxList21, DangerItemBoxList22, DangerItemBoxList23, DangerItemBoxList24, DangerItemBoxList25,
@@ -1319,6 +1319,6 @@ static int SukaItemBoxList4[130] = {
     0x000D0000, 0x000D0000,
 };
 
-int* SukaItemBoxList[5] = {
+int* SukaItemBoxList[] = {
     SukaItemBoxList0, SukaItemBoxList1, SukaItemBoxList2, SukaItemBoxList3, SukaItemBoxList4,
 };

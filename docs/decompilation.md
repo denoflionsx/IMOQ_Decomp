@@ -1908,6 +1908,13 @@ types and four more structural type entries in relative retail order. Every
 function keeps its line addresses, columns and relative line numbers. One
 additional row also matches retail's absolute source line.
 
+The item and trap-item directories, trade tables, pet food table, particle
+force fields and world tables omit the outer bounds on 55 initialized array
+definitions. The initializers supply every entry, and public declarations
+retain their existing dimensions. This restores thirteen entries to relative
+order by variable identity and three by type structure. Only the linked
+`.debug` section changes.
+
 Of the 213 linked game and engine file units, 203 have the retail multiset of
 type signatures, including multiplicities. Named types compare by tag and name,
 arrays by bounds and element type, and anonymous types by structure. The ordered

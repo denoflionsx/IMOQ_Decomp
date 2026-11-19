@@ -44,7 +44,7 @@ extern EVENTAREACCS eventAreaCCS[20];
 extern FIELD_INFO FIELDINFO[11], FIELDINFO2[11];
 
 // 0xFF keeps the rolled value; dungeonSize uses 0
-WORDPARAM word_a1[29] = {
+WORDPARAM word_a1[] = {
     { "Bursting", 0, 900, 0xFF, 0, 0xFF, 0xFF, 1, 1, 0xFF, 0xFF, 0xFF },
     { "Hidden", 1, 900, 0xFF, 0, 0xFF, 0xFF, 0, 1, 0xFF, 0xFF, 0xFF },
     { "Expansive", 2, 900, 0xFF, 0, 0xFF, 0xFF, 1, 2, 0xFF, 0xFF, 0xFF },
@@ -76,7 +76,7 @@ WORDPARAM word_a1[29] = {
     { "Chronicling ", 131, 999, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
 };
 
-WORDPARAM word_b1[28] = {
+WORDPARAM word_b1[] = {
     { "Passed Over", 13, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, -10, -10, 0xFF },
     { "Forbidden", 14, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, -8, -8, 0xFF },
     { "Haunted", 15, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, -6, -6, 0xFF },
@@ -107,7 +107,7 @@ WORDPARAM word_b1[28] = {
     { "Passionate", 296, 250, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
 };
 
-WORDPARAM word_c1[28] = {
+WORDPARAM word_c1[] = {
     { "Aqua Field", 26, 800, 10, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
     { "Holy Ground", 27, 800, 5, 0, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
     { "Sea of Sand", 28, 800, 3, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
@@ -138,7 +138,7 @@ WORDPARAM word_c1[28] = {
     { "Treasure Gem", 160, 200, 0xFF, 10, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
 };
 
-WORDPARAM word_a2[25] = {
+WORDPARAM word_a2[] = {
     { "Soaring Sky", 39, 750, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, -10, 0xFF },
     { "Dolorous", 40, 750, 0xFF, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, -4, 0xFF },
     { "Nameless", 41, 750, 0xFF, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, -3, 0xFF },
@@ -166,7 +166,7 @@ WORDPARAM word_a2[25] = {
     { "Bottomless", 175, 300, 0xFF, 10, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
 };
 
-WORDPARAM word_b2[25] = {
+WORDPARAM word_b2[] = {
     { "Bounded", 49, 700, 0xFF, 0, 3, 0xFF, 0xFF, 0xFF, -10, 0xFF, 0xFF },
     { "Evil Eyed", 50, 700, 0xFF, 0, 2, 0xFF, 0xFF, 0xFF, -8, 0xFF, 0xFF },
     { "Seeker's", 51, 700, 0xFF, 0, 1, 0xFF, 0xFF, 0xFF, -6, 0xFF, 0xFF },
@@ -194,7 +194,7 @@ WORDPARAM word_b2[25] = {
     { "Fantasy", 190, 250, 0xFF, 0, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
 };
 
-WORDPARAM word_c2[26] = {
+WORDPARAM word_c2[] = {
     { "Abyss", 297, 650, 0xFF, 0, 0xFF, 0xFF, 0xFF, 1, 0xFF, 0xFF, 0xFF },
     { "Widow", 59, 650, 5, 0, 0xFF, 0xFF, 0xFF, 1, 0xFF, 0xFF, 0xFF },
     { "Prairie", 60, 650, 10, 0, 0xFF, 0xFF, 0xFF, 2, 0xFF, 0xFF, 0xFF },
@@ -223,7 +223,7 @@ WORDPARAM word_c2[26] = {
     { "Wavemaster", 299, 910, 2, 0, 0xFF, 0xFF, 0xFF, 5, 0xFF, 0xFF, 0xFF },
 };
 
-WORDPARAM word_a3[22] = {
+WORDPARAM word_a3[] = {
     { "Chatting", 68, 600, 0xFF, 0, 3, 0xFF, 0xFF, 1, 0xFF, 6, 0xFF },
     { "Tested", 69, 600, 0xFF, 0, 0, 0xFF, 0xFF, 2, 0xFF, 0xFF, 0xFF },
     { "Turbulent", 70, 600, 0xFF, 0, 4, 0xFF, 0xFF, 2, 0xFF, 6, 0xFF },
@@ -248,7 +248,7 @@ WORDPARAM word_a3[22] = {
     { "Cracked", 220, 300, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
 };
 
-WORDPARAM word_b3[24] = {
+WORDPARAM word_b3[] = {
     { "Snaring", 75, 550, 0xFF, 0, 0xFF, 0xFF, 0xFF, 5, 1, 0xFF, 1 },
     { "Quicksilver", 76, 550, 0xFF, 0, 0xFF, 0xFF, 0xFF, 5, 2, 0xFF, 0 },
     { "Distrusting", 77, 550, 0xFF, 0, 0xFF, 0xFF, 0xFF, 5, 3, 0xFF, 1 },
@@ -275,7 +275,7 @@ WORDPARAM word_b3[24] = {
     { "Betrayed", 300, 920, 5, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
 };
 
-WORDPARAM word_c3[23] = {
+WORDPARAM word_c3[] = {
     { "Twins", 82, 500, 7, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
     { "Valkyrie", 83, 500, 4, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
     { "Ice Wall", 84, 500, 6, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
@@ -301,7 +301,7 @@ WORDPARAM word_c3[23] = {
     { "Virgin", 302, 500, 10, 0, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
 };
 
-WORDPARAM word_a4[24] = {
+WORDPARAM word_a4[] = {
     { "Bigoted", 89, 450, 0xFF, 5, 0xFF, 2, 0xFF, 1, 0xFF, 0xFF, 1 },
     { "Screaming", 90, 450, 0xFF, 5, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0 },
     { "Cruel", 91, 450, 0xFF, 6, 0xFF, 1, 0xFF, 2, 0xFF, 0xFF, 1 },
@@ -328,7 +328,7 @@ WORDPARAM word_a4[24] = {
     { "Unmatched", 265, 300, 0xFF, 10, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
 };
 
-WORDPARAM word_b4[26] = {
+WORDPARAM word_b4[] = {
     { "Snowflake's", 98, 400, 6, 0, 4, 0xFF, 1, 0xFF, 5, 0xFF, 0xFF },
     { "Wind Sand's", 99, 400, 2, 0, 3, 0xFF, 2, 0xFF, 6, 0xFF, 0xFF },
     { "Vengeful", 100, 400, 0, 0, 0, 0xFF, 1, 0xFF, 7, 0xFF, 0xFF },
@@ -357,7 +357,7 @@ WORDPARAM word_b4[26] = {
     { "Beginning", 304, 400, 0xFF, 10, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
 };
 
-WORDPARAM word_c4[25] = {
+WORDPARAM word_c4[] = {
     { "Capsule", 107, 350, 0xFF, 9, 7, 0xFF, 0xFF, 1, 0xFF, 5, 0xFF },
     { "Fate Castle", 108, 350, 0xFF, 8, 7, 0xFF, 0xFF, 1, 0xFF, 6, 0xFF },
     { "Scars", 109, 350, 0xFF, 7, 7, 0xFF, 0xFF, 1, 0xFF, 7, 0xFF },
@@ -388,11 +388,11 @@ WORDPARAM word_c4[25] = {
 WORLD_MAN* worldman = new WORLD_MAN;
 
 // Indexed by dungeon size
-DUNGEON_INFO dungeonData[11] = {
+DUNGEON_INFO dungeonData[] = {
     { 2, 5 }, { 2, 5 }, { 2, 7 }, { 3, 7 }, { 3, 9 }, { 4, 7 }, { 4, 9 }, { 4, 11 }, { 5, 7 }, { 5, 9 }, { 5, 11 },
 };
 
-EVENTAREA_INFO eventAreaInfo[126] = {
+EVENTAREA_INFO eventAreaInfo[] = {
     { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
     { 1, 0, 0, 0, 0, 0, 0, 0, 1, 3, 10, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
     { 2, 0, 0, 0, 0, 0, 0, 0, 1, 3, 10, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
@@ -521,7 +521,7 @@ EVENTAREA_INFO eventAreaInfo[126] = {
     { 125, "Hidden", "Beginning", "Holy Ground", 4, 1, 117, 117, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
 };
 
-EVENTAREACCS eventAreaCCS[20] = {
+EVENTAREACCS eventAreaCCS[] = {
     { 0, 0 },
     { 1, "se1_5.ccs" },
     { 2, "se2_3.ccs" },
@@ -544,7 +544,7 @@ EVENTAREACCS eventAreaCCS[20] = {
     { 91, "se3_5_1.ccs" },
 };
 
-FIELD_INFO FIELDINFO[11] = {
+FIELD_INFO FIELDINFO[] = {
     { "FIELD_A.CCS", "BG_A?.CCS", 4 },
     { "FIELD_B.CCS", "BG_B?.CCS", 4 },
     { "FIELD_C.CCS", "BG_C?.CCS", 4 },
@@ -558,7 +558,7 @@ FIELD_INFO FIELDINFO[11] = {
     { "FIELD_P.CCS", "BG_P?.CCS", 8 },
 };
 
-FIELD_INFO FIELDINFO2[11] = {
+FIELD_INFO FIELDINFO2[] = {
     { "FIELD_A1.CCS", "BG_A1_?", 4 },
     { "FIELD_B1.CCS", "BG_B1_?", 4 },
     { "FIELD_C1.CCS", "BG_C1_?", 4 },
@@ -572,7 +572,7 @@ FIELD_INFO FIELDINFO2[11] = {
     { "FIELD_P1.CCS", "BG_P1_?", 8 },
 };
 
-char* DungeonName[20] = {
+char* DungeonName[] = {
     "sd1.ccs",
     "sd1",
     "sd2.ccs",
@@ -595,7 +595,7 @@ char* DungeonName[20] = {
     "sd9",
 };
 
-char* DungeonName2[20] = {
+char* DungeonName2[] = {
     "sd1a.ccs",
     "sd1a",
     "sd2a.ccs",
@@ -618,7 +618,7 @@ char* DungeonName2[20] = {
     "sd4a",
 };
 
-char* TownCCS[5] = {
+char* TownCCS[] = {
     "town01.ccs",
     "town02.ccs",
     "town03.ccs",
@@ -626,7 +626,7 @@ char* TownCCS[5] = {
     "town05.ccs",
 };
 
-char* TownDCCS[5] = {
+char* TownDCCS[] = {
     "town01d.ccs",
     "town02d.ccs",
     "town03d.ccs",
@@ -634,7 +634,7 @@ char* TownDCCS[5] = {
     "town05.ccs",
 };
 
-char* tobjName[5] = {
+char* tobjName[] = {
     "t1.ccs",
     "t2.ccs",
     "se3_5wh1",

@@ -98,7 +98,7 @@ static char pgSizeParam[4][4] = {
     { 7, 15, 25, 40 },
     { 7, 15, 25, 40 },
 };
-FOOD_PARAM foodTbl[16] = {
+FOOD_PARAM foodTbl[] = {
     { 2, 0, 0, 0, 0, 0 },
     { 1, 0, 4, -4, -2, -1 },
     { 1, 4, 3, -3, 0, 1 },
