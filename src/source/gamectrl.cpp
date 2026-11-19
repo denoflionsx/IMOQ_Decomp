@@ -1,19 +1,15 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\gamectrl.cpp"
+#include "source/gamectrl.h"
 #include "math.h"
 #include "string.h"
 #include "source/camera.h"
 #include "source/common.h"
-#include "source/gamectrl.h"
 #include "source/loaddisp.h"
 #include "source/mother.h"
 #include "source/party.h"
 #include "source/player.h"
 #include "source/spcchar.h"
 #include "source/uprollstr.h"
-#include "system/system.h"
-#include "system/font.h"
-#include "system/sprite.h"
-#include "system/syslayer.h"
 #include "source/ccSaveData.h"
 #include "source/event.h"
 #include "source/gameover.h"
@@ -22,9 +18,13 @@
 #include "source/personal.h"
 #include "source/skill.h"
 #include "source/world_man.h"
-#include "system/thread.h"
 #include "source/entctrl.h"
 #include "source/sndlib.h"
+#include "system/system.h"
+#include "system/font.h"
+#include "system/sprite.h"
+#include "system/syslayer.h"
+#include "system/thread.h"
 
 class ccRecoveryReq {
 public:
@@ -830,14 +830,15 @@ static ccChar* ccSelectTarget(int f)
 static int ccCheckTargetRange(ccChar* cmnd)
 {
     int ret;
+    ccPlayer* pl;
     ccCharBaseParam* plbase;
     ccCharBaseParam* base;
-    ccPlayer* pl;
 
     ret = 0;
-    if ((pl = plw.pw) && cmnd) {
-        plbase = pl->base;
-        base = cmnd->base;
+    if (plw.pw && cmnd) {
+        pl = plw.pw;
+        plbase = pl->GetBaseParam();
+        base = cmnd->GetBaseParam();
         if (checkCameraType() != 1) {
             float ds;
             sceVu0FVECTOR dircPl;
@@ -858,8 +859,7 @@ static int ccCheckTargetRange(ccChar* cmnd)
                 }
             }
 
-            rd = cmnd->GetCmndDist();
-            if (rd <= 60.0f + plbase->width + base->width) {
+            if ((rd = cmnd->GetCmndDist()) <= 60.0f + plbase->width + base->width) {
                 ret = 1;
             }
             else if (rd <= base->width + (ds + plbase->width)) {
@@ -907,8 +907,7 @@ static int ccCheckTargetRange(ccChar* cmnd)
                 ds = 300.0f;
             }
 
-            rd = cmnd->GetCmndDist();
-            if (rd <= base->width + (ds + plbase->width)) {
+            if ((rd = cmnd->GetCmndDist()) <= base->width + (ds + plbase->width)) {
                 sceVu0CopyVector(dircPl, pl->dirc);
                 dirc = 1.5707964f + (cmnd->cmndDirc - dircPl[2]);
                 if (dirc > 3.1415927f) {

@@ -4294,6 +4294,15 @@ mangled name, although DWARF omits it and the body does not read it. Its item
 and skill notifications pass eight arguments in registers; retain the signed
 sender and four unsigned-short message fields from the native linkage.
 
+`ccCheckTargetRange` checks `plw.pw` and the target before assigning the player
+local. It obtains both base pointers through `GetBaseParam()`. MWCC keeps the
+player in `$s3` and the two bases in `$s1` and `$s2`, while all three locals
+have retail's unallocated debug location. Both camera paths assign `rd` inside
+the distance comparison. All 1,008 code bytes and all 55 retail row addresses
+match. The compiler emits four extra row addresses. Three private symbols in
+`gamectrl.cpp` receive new compiler numbers. Their addresses and sizes match
+retail, which assigns different numbers to all three.
+
 `ccAISystem::SendMessage` loads the sender ID before checking the delivery
 time. Its five-entry lookup keeps that ID in `a2`, and `i` occupies `s0`
 in the broadcast loops. The lookup writes the matching slot to `i`, an
