@@ -14,7 +14,6 @@
 #include "system/font.h"
 #include "system/sprite.h"
 #include "system/syslayer.h"
-#include "system/sysview.h"
 #include "source/ccSaveData.h"
 #include "source/event.h"
 #include "source/gameover.h"

@@ -1846,6 +1846,10 @@ Removing the repeated includes restores 73 more type entries to relative retail
 order, including 13 in `area03` and nine in `world`. In all 25 compiler objects,
 the symbol tables, allocated sections and machine-code relocations are identical
 before and after the cleanup. Every function keeps its line-row addresses and relative source lines.
+The event manager gets its town, event-area and gimmick declarations through
+the world and object headers it uses. `gamectrl` and `sobj` get `sysview.h`
+from `syslayer.h`. Removing those five duplicate includes restores seven more
+entries across the three files under the same checks.
 
 `boss.cpp` includes its own declaration first and needs neither `cchalt.h` nor
 `stdlib.h`. With those dependencies removed, 69 of its 516 types occur in

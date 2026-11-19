@@ -9,7 +9,6 @@
 #include "system/libhit.h"
 #include "system/syshelper.h"
 #include "system/syslayer.h"
-#include "system/sysview.h"
 #include "system/system.h"
 #include "source/camera.h"
 
