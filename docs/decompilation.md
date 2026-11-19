@@ -1591,10 +1591,15 @@ MWCC inlines every call and emits a separate copy with a 0x20 frame. The game
 control thread inherits that frame description. The helper's original signature
 is unknown. All three functions keep their instruction bytes and line
 addresses. Five existing compiler literal numbers move closer to retail.
-Two stack-restore differences remain alongside the 13
-functions with different rendered records. Both stack descriptors already
-differ in the raw compiler objects. Each thread has one definition across
-the 424 native link inputs, and each machine stack frame matches retail.
+Boss 06 uses the same three calls as several other bosses to select the
+event camera and set its position and view. Passing the camera ID to a
+shared helper gives its discarded copy a 0x40 frame. The five inlined
+camera setups retain their instructions and line addresses, and
+`ccThBoss06` records the retail frame. The original helper signature is
+unknown. Twelve existing literal numbers change at already differing sites.
+The remaining stack-restore difference belongs to `ccThEffect`. It already
+differs in the compiler object. The thread has one definition across the
+424 native link inputs and its machine stack frame matches retail.
 In a two-input control, changing link order made MWLD select the inline or
 template function's code and its own debug descriptor together.
 

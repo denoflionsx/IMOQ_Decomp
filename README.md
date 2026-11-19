@@ -36,8 +36,8 @@ Run `python tools/verify_data.py` after a native build to repeat both checks.
 
 The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
 All 4,396 function units have their original paths and PC ranges. Decomp-toolkit
-renders 4,383 identically. Comparing the DWARF attributes directly finds two
-additional stack-restore differences. In total, 4,381 function records match
+renders 4,383 identically. Comparing the DWARF attributes directly finds one
+additional stack-restore difference. In total, 4,382 function records match
 after resolving references. All 4,396 global-reference lists match in order.
 
 All 23,104 compiler-generated literal objects have their retail addresses and sizes.

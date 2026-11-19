@@ -86,6 +86,8 @@ typedef char check_size_ccBoss06[sizeof(ccBoss06) == 0x293d0 ? 1 : -1];
 
 class ccDamUprStr;
 
+static void SetEventCamera(int id, float* position, float* view);
+
 // Event camera views vp from offset rotated by d
 inline void MagicCamera(float* vp, float* d, float* offset)
 {
@@ -104,9 +106,7 @@ inline void MagicCamera(float* vp, float* d, float* offset)
     ccTransPosW2P(vpP, vp);
     sceVu0AddVector(cpP, op, vpP);
     ccTransPosP2W(cp, cpP);
-    changeCamera(3);
-    cameraSetPos(cp, 3);
-    cameraSetView(vp, 3);
+    SetEventCamera(3, cp, vp);
 }
 
 inline void OpenDrainMenu(ccMenuCtrl* m, int n)
@@ -150,6 +150,14 @@ static void ccBoss06BlurParamFuncCB(float* s, float*, unsigned int* abgr)
     g_sinRot = rot;
     *s = 1.0f + 0.2f * sinf(rot);
     *abgr = 0x70808080;
+}
+
+// FAKEMATCH: the original camera helper signature is unknown.
+static void SetEventCamera(int id, float* position, float* view)
+{
+    changeCamera(id);
+    cameraSetPos(position, id);
+    cameraSetView(view, id);
 }
 
 void ccThBoss06(ccTscb* tscb)
