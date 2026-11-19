@@ -10,7 +10,7 @@ from pathlib import Path
 from elftools.elf.elffile import ELFFile
 
 from dwarf1 import (ATTRIBUTE_GLOBAL_REFERENCES, ATTRIBUTE_HIGH_PC, ATTRIBUTE_LANGUAGE, ATTRIBUTE_LOW_PC, ATTRIBUTE_RESTORE_SP, ATTRIBUTE_STMT_LIST,
-                    DwarfInfo, TAG_GLOBAL_FUNCTION, TAG_LOCAL_FUNCTION, excess_unreferenced_arrays, file_type_graph,
+                    DwarfInfo, TAG_GLOBAL_FUNCTION, TAG_LOCAL_FUNCTION, excess_unreferenced_arrays, file_type_graph, function_reference_sites,
                     named_definition_multisets, ordered_graph, referenced_types, verify_type_mapping)
 
 
@@ -220,10 +220,17 @@ def compare_named_definitions(reference_info, reference_files, build_info, build
     return changed == missing == extra == 0
 
 
-def compare_type_mappings(reference_info, reference_files, build_info, build_files, list_differences):
+def compare_type_mappings(reference_info, reference_files, reference_functions, build_info, build_files, build_functions, list_differences):
     used_reference = referenced_types(reference_info)
     used_build = referenced_types(build_info)
-    complete = verified = 0
+    reference_sites = function_reference_sites(reference_functions, reference_files)
+    build_sites = function_reference_sites(build_functions, build_files)
+    shared = reference_sites.keys() & build_sites.keys()
+    reference_uses, build_uses = defaultdict(list), defaultdict(list)
+    for site in sorted(shared):
+        reference_uses[reference_sites[site]].append(site)
+        build_uses[build_sites[site]].append(site)
+    complete = verified = with_functions = 0
     reference_arrays = build_arrays = 0
     names = reference_files.keys() | build_files.keys()
     for name in sorted(reference_files.keys() & build_files.keys()):
@@ -239,6 +246,11 @@ def compare_type_mappings(reference_info, reference_files, build_info, build_fil
             build_arrays += len(omit_right)
             if not omit_left and not omit_right:
                 complete += 1
+            if verify_type_mapping(file_type_graph(reference_info, left, omit_left, reference_uses),
+                                   file_type_graph(build_info, right, omit_right, build_uses)):
+                with_functions += 1
+            elif list_differences:
+                print(f'  function-to-file reference mapping unverified  {name}')
             if list_differences:
                 for label, offsets in [('retail', omit_left), ('build', omit_right)]:
                     for offset in sorted(offsets):
@@ -248,7 +260,16 @@ def compare_type_mappings(reference_info, reference_files, build_info, build_fil
     print(f'File type-reference graphs (emission order ignored): {complete}/{len(names)} verified with every entry')
     print(f'File type-reference graphs (excess unreferenced arrays excluded): {verified}/{len(names)} verified, '
           f'{reference_arrays} retail and {build_arrays} build array entries excluded')
-    return complete == len(names)
+    print(f'Function references to file declarations: {len(shared)} paired sites, '
+          f'{len(reference_sites) - len(shared)} retail only, {len(build_sites) - len(shared)} build only')
+    print(f'File graphs with paired function references (excess unreferenced arrays excluded): {with_functions}/{len(names)} verified')
+    if list_differences:
+        for label, sites, other in [('retail', reference_sites, build_sites), ('build', build_sites, reference_sites)]:
+            for key, (_, name), occurrence, attribute, position in sorted(sites.keys() - other.keys()):
+                filename, start, end = key
+                print(f'  {label}-only function reference  {filename} {start:#x}..{end:#x}  {name.decode(errors="replace")} '
+                      f'(occurrence {occurrence + 1}, attribute {attribute:#x}, reference {position + 1})')
+    return complete == with_functions == len(names) and len(shared) == len(reference_sites) == len(build_sites)
 
 
 def compare_details(reference_sections, build_sections, type_directories, list_differences, rendered_changes):
@@ -278,7 +299,7 @@ def compare_details(reference_sections, build_sections, type_directories, list_d
     build_files = select_files(build_files, type_directories)
     if not compare_named_definitions(reference_info, reference_files, build_info, build_files, list_differences):
         complete = False
-    if not compare_type_mappings(reference_info, reference_files, build_info, build_files, list_differences):
+    if not compare_type_mappings(reference_info, reference_files, reference_functions, build_info, build_files, build_functions, list_differences):
         complete = False
     expected_types = {filename: reference_info.type_sequence(entries) for filename, entries in reference_files.items()}
     actual_types = {filename: build_info.type_sequence(entries) for filename, entries in build_files.items()}

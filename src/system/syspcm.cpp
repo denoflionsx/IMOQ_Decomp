@@ -2,7 +2,7 @@
 #include "system/syspcm.h"
 #include "system/thread.h"
 #include "source/sndSYS.h"
-#include "eekernel.h"
+#include "ccinterrupt.h"
 #include "system/libccs2.h"
 
 class ccStream;
@@ -14,6 +14,13 @@ unsigned char ccPcmSound::pcmFlag;
 int ccPcmSound::sbuff[16];
 
 static int pcmSetData;
+
+static inline void ResetPcmWriteCount()
+{
+    if (pcmSetData) {
+        pcmSetData = 0;
+    }
+}
 
 // Thread flags in tscb->param[1]
 enum {
@@ -47,9 +54,7 @@ void ccPcmSound::Open()
 
 void ccPcmSound::StartPlay()
 {
-    if (pcmSetData) {
-        pcmSetData = 0;
-    }
+    ResetPcmWriteCount();
 
     if (tscb) {
         tscb->param[1] |= PCM_START;
@@ -61,9 +66,7 @@ void ccPcmSound::NextData()
 {
     int f;
 
-    if (pcmSetData) {
-        pcmSetData = 0;
-    }
+    ResetPcmWriteCount();
 
     if (tscb) {
         f = DIntr();
@@ -71,17 +74,13 @@ void ccPcmSound::NextData()
             pcmBuffCntNext = pcmBuffCnt;
         }
 
-        if (f) {
-            EIntr();
-        }
+        RestoreInterrupts(f);
     }
 }
 
 void ccPcmSound::EndPlay()
 {
-    if (pcmSetData) {
-        pcmSetData = 0;
-    }
+    ResetPcmWriteCount();
 
     if (tscb) {
         tscb->param[1] |= PCM_END;
@@ -129,9 +128,7 @@ void ccPcmSound::SetWriteBlock()
         f = DIntr();
         pcmBuffWNum = (pcmBuffWNum + 1) % 256;
         pcmBuffCnt++;
-        if (f) {
-            EIntr();
-        }
+        RestoreInterrupts(f);
 
         SignalSema(pcmSema);
     }
@@ -156,7 +153,8 @@ void ccPcmSound::PlayThread(ccTscb* tsm)
         WaitSema(pcmSema);
         f = tsm->GetParamValue(1);
         tsm->param[1] = 0;
-        if ((data = (void*)tsm->param[2]) != 0) {
+        data = (void*)tsm->param[2];
+        if (data) {
             tsm->param[2] = 0;
             sewordCmd2a(0x250, (spointer)data);
         }
@@ -198,9 +196,7 @@ void ccPcmSound::PlayThread(ccTscb* tsm)
                 pcmBuffCntNext--;
             }
 
-            if (f) {
-                EIntr();
-            }
+            RestoreInterrupts(f);
         }
     }
 

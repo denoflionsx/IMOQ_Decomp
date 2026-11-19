@@ -473,18 +473,24 @@ static void iFuncBuffSampling1(bsPacket1* pk1)
     *(ulong*)&pk1->bs2.frame1 = (tbp >> 5) | 0x80000;
 }
 
+static inline void InitDmaTag(sceDmaTag* tag, unsigned char id, unsigned short qwc)
+{
+    *reinterpret_cast<u_long128*>(tag) = 0;
+    tag->id = id;
+    tag->qwc = qwc;
+}
+
+static inline void SetDmaCallback(ccDmaFuncTag* tag, void (*callback)(void*), void* data)
+{
+    InitDmaTag(&tag->dmaTag, 0x70, 0);
+    InitDmaTag(&tag->dmaTag2, 0x20, 0);
+    tag->dmaTag.next = reinterpret_cast<sceDmaTag*>(1);
+    tag->dmaTag2.p[0] = reinterpret_cast<upointer>(callback);
+    tag->dmaTag2.p[1] = reinterpret_cast<upointer>(data);
+}
+
 void ccBufferSampling::MakePacket(ccLayer* layer)
 {
-    struct S {
-        sceVu0IVECTOR wpos;
-        sceVu0FVECTOR spos;
-        sceVu0FMATRIX m0;
-        sceVu0FVECTOR v0;
-        sceVu0FVECTOR v1;
-        sceVu0FVECTOR v2;
-        sceVu0FVECTOR v3;
-        sceVu0IVECTOR i0;
-    };
     ccView* view;
 
     view = layer->view;
@@ -492,6 +498,16 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
         bsPacket1* pk1;
         ccBufferSamplingPacket1* bs1;
         ccBufferSamplingPacket2* bs2;
+        struct S {
+            sceVu0IVECTOR wpos;
+            sceVu0FVECTOR spos;
+            sceVu0FMATRIX m0;
+            sceVu0FVECTOR v0;
+            sceVu0FVECTOR v1;
+            sceVu0FVECTOR v2;
+            sceVu0FVECTOR v3;
+            sceVu0IVECTOR i0;
+        };
         S* s;
         int iw;
         int ih;
@@ -501,13 +517,9 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
 
         pk1 = (bsPacket1*)layer->packetCtrl.GetWork(sizeof(bsPacket1));
         if (pk1) {
-            *(u_long128*)&pk1->bs2.nextTag = 0;
-            pk1->bs2.nextTag.id = 0x20;
-            pk1->bs2.nextTag.qwc = 0x13;
+            InitDmaTag(&pk1->bs2.nextTag, 0x20, 0x13);
             AddLayerPacketFront(layer, &pk1->bs2.nextTag, &pk1->bs2.nextTag);
-            *(u_long128*)&pk1->bs1.nextTag = 0;
-            pk1->bs1.nextTag.id = 0x20;
-            pk1->bs1.nextTag.qwc = 0x16;
+            InitDmaTag(&pk1->bs1.nextTag, 0x20, 0x16);
             AddLayerPacketFront(layer, &pk1->bs1.nextTag, &pk1->bs1.nextTag);
             s = (S*)ccSpadAlloc(sizeof(S));
             view->GetWindowPos(s->wpos);
@@ -633,30 +645,30 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
             bs2->zbufaddr = 0x4E;
             *(ulong*)&bs2->frame1 = (slong)(FBuffAdrs(ccSys, page) / 32) | 0x80000;
             bs2->frame1addr = 0x7F;
-            *(u_long128*)&pk1->df.dmaTag = 0;
-            pk1->df.dmaTag.id = 0x70;
-            pk1->df.dmaTag.qwc = 0;
-            *(u_long128*)&pk1->df.dmaTag2 = 0;
-            pk1->df.dmaTag2.id = 0x20;
-            pk1->df.dmaTag2.qwc = 0;
-            pk1->df.dmaTag.next = (sceDmaTag*)1;
-            pk1->df.dmaTag2.p[0] = (upointer)iFuncBuffSampling1;
-            pk1->df.dmaTag2.p[1] = (upointer)pk1;
+            SetDmaCallback(&pk1->df, reinterpret_cast<void (*)(void*)>(iFuncBuffSampling1), pk1);
             AddLayerPacketFront(layer, &pk1->df.dmaTag, &pk1->df.dmaTag2);
         }
     }
     else {
         bsPacket0* pk0;
         ccBufferSamplingPacket0* bs0;
+        struct S {
+            sceVu0IVECTOR wpos;
+            sceVu0FVECTOR spos;
+            sceVu0FMATRIX m0;
+            sceVu0FVECTOR v0;
+            sceVu0FVECTOR v1;
+            sceVu0FVECTOR v2;
+            sceVu0FVECTOR v3;
+            sceVu0IVECTOR i0;
+        };
         S* s;
         float w;
         float h;
 
         pk0 = (bsPacket0*)layer->packetCtrl.GetWork(sizeof(bsPacket0));
         if (pk0) {
-            *(u_long128*)&pk0->bs0.nextTag = 0;
-            pk0->bs0.nextTag.id = 0x20;
-            pk0->bs0.nextTag.qwc = 0x14;
+            InitDmaTag(&pk0->bs0.nextTag, 0x20, 0x14);
             AddLayerPacketFront(layer, &pk0->bs0.nextTag, &pk0->bs0.nextTag);
             bs0 = &pk0->bs0;
             s = (S*)ccSpadAlloc(sizeof(S));
@@ -734,15 +746,7 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
             bs0->box[0].uvaddr = bs0->box[1].uvaddr = bs0->box[2].uvaddr = bs0->box[3].uvaddr = 3;
             bs0->box[0].xyzaddr = bs0->box[1].xyzaddr = 13;
             bs0->box[2].xyzaddr = bs0->box[3].xyzaddr = 5;
-            *(u_long128*)&pk0->df.dmaTag = 0;
-            pk0->df.dmaTag.id = 0x70;
-            pk0->df.dmaTag.qwc = 0;
-            *(u_long128*)&pk0->df.dmaTag2 = 0;
-            pk0->df.dmaTag2.id = 0x20;
-            pk0->df.dmaTag2.qwc = 0;
-            pk0->df.dmaTag.next = (sceDmaTag*)1;
-            pk0->df.dmaTag2.p[0] = (upointer)iFuncBuffSampling0;
-            pk0->df.dmaTag2.p[1] = (upointer)pk0;
+            SetDmaCallback(&pk0->df, reinterpret_cast<void (*)(void*)>(iFuncBuffSampling0), pk0);
             AddLayerPacketFront(layer, &pk0->df.dmaTag, &pk0->df.dmaTag2);
         }
     }
@@ -858,9 +862,7 @@ void ccLayer::AddAll(_sceDmaTag* tag)
         if (now->flipFlag == 0) {
             pk = (ccLayer_Packet*)GetWorkSub(sizeof(ccLayer_Packet), now->packetCtrl.useGrp->grpRoot, ccDrawPacket::checkSize);
             if (pk) {
-                *(u_long128*)&pk->d0.nextTag = 0;
-                pk->d0.nextTag.id = 0x20;
-                pk->d0.nextTag.qwc = 2;
+                InitDmaTag(&pk->d0.nextTag, 0x20, 2);
                 pk->d0.nextTag.p[0] = 0x11000000;
                 pk->d0.nextTag.p[1] = 0x50000002;
 
@@ -980,19 +982,9 @@ void* ccMakePacketDrawBuffTrans(unsigned int tbp0, unsigned int tbw, unsigned in
 
     pk = (BuffTransPacket*)GetWorkSub(sizeof(BuffTransPacket), layer->packetCtrl.useGrp->grpRoot, ccDrawPacket::checkSize);
     if (pk) {
-        *(unsigned __int128*)&pk->d0.nextTag = 0;
-        pk->d0.nextTag.id = 0x20;
-        pk->d0.nextTag.qwc = 0x10;
+        InitDmaTag(&pk->d0.nextTag, 0x20, 0x10);
         AddPacketFront(&layer->packetCtrl, &pk->d0.nextTag, &pk->d0.nextTag);
-        *(unsigned __int128*)&pk->df.dmaTag = 0;
-        pk->df.dmaTag.id = 0x70;
-        pk->df.dmaTag.qwc = 0;
-        *(unsigned __int128*)&pk->df.dmaTag2 = 0;
-        pk->df.dmaTag2.id = 0x20;
-        pk->df.dmaTag2.qwc = 0;
-        pk->df.dmaTag.next = (sceDmaTag*)1;
-        pk->df.dmaTag2.p[0] = (upointer)iFuncDrawBuffTrans;
-        pk->df.dmaTag2.p[1] = (upointer)pk;
+        SetDmaCallback(&pk->df, reinterpret_cast<void (*)(void*)>(iFuncDrawBuffTrans), pk);
         AddPacketFront(&layer->packetCtrl, &pk->df.dmaTag, &pk->df.dmaTag2);
         pk->d0.nextTag.p[0] = 0;
         pk->d0.nextTag.p[1] = 0;
@@ -1068,19 +1060,9 @@ void ccLayer::MakePacketDrawBuffTrans(ccTexChunk* texChunk)
 
     pk = (BuffTransPacket*)GetWorkSub(sizeof(BuffTransPacket), packetCtrl.useGrp->grpRoot, ccDrawPacket::checkSize);
     if (pk) {
-        *(unsigned __int128*)&pk->d0.nextTag = 0;
-        pk->d0.nextTag.id = 0x20;
-        pk->d0.nextTag.qwc = 0x10;
+        InitDmaTag(&pk->d0.nextTag, 0x20, 0x10);
         AddPacketFront(&packetCtrl, &pk->d0.nextTag, &pk->d0.nextTag);
-        *(unsigned __int128*)&pk->df.dmaTag = 0;
-        pk->df.dmaTag.id = 0x70;
-        pk->df.dmaTag.qwc = 0;
-        *(unsigned __int128*)&pk->df.dmaTag2 = 0;
-        pk->df.dmaTag2.id = 0x20;
-        pk->df.dmaTag2.qwc = 0;
-        pk->df.dmaTag.next = (sceDmaTag*)1;
-        pk->df.dmaTag2.p[0] = (upointer)iFuncDrawBuffTrans;
-        pk->df.dmaTag2.p[1] = (upointer)pk;
+        SetDmaCallback(&pk->df, reinterpret_cast<void (*)(void*)>(iFuncDrawBuffTrans), pk);
         AddPacketFront(&packetCtrl, &pk->df.dmaTag, &pk->df.dmaTag2);
         pk->d0.nextTag.p[0] = 0;
         pk->d0.nextTag.p[1] = 0;

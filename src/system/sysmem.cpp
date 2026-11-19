@@ -1,7 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\sysmem.cpp"
 #include "system/sysmem.h"
 #include "cchalt.h"
-#include "eekernel.h"
+#include "ccinterrupt.h"
 #include "stdlib.h"
 
 extern void* _end[];
@@ -72,23 +72,18 @@ ccHeapFree* ccHeapFree::SearchFree(unsigned int l_size)
     if (l_size < 0x1000) {
         lnow = &freeTbl[l_size >> 4];
         lend = &freeTbl[256];
-        while (lnow < lend) {
+        for (; lnow < lend; lnow++) {
             if (lnow != lnow->next) {
                 return (ccHeapFree*)lnow->next;
             }
-
-            lnow++;
         }
     }
 
     lend = &freeTbl[256];
-    lnow = lend->next;
-    while (lnow != lend) {
+    for (lnow = lend->next; lnow != lend; lnow = lnow->next) {
         if (((ccHeapFree*)lnow)->size >= l_size) {
             return (ccHeapFree*)lnow;
         }
-
-        lnow = lnow->next;
     }
 
     return 0;
@@ -147,9 +142,7 @@ static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int 
     size = (align + 0x1F + size) & ~0xF;
     if (!(flag & 2)) {
         if ((free = ccHeapFree::SearchFree(size)) == 0) {
-            if (dif) {
-                EIntr();
-            }
+            RestoreInterrupts(dif);
 
             if (flag & 1) {
                 return 0;
@@ -175,15 +168,15 @@ static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int 
                 break;
             }
         } while (before != top);
-        if ((upointer)free < ccHeap::useEndB && fsize >= 0x20) {
-            free->list.Remove();
+        if ((upointer)free < ccHeap::useEndB) {
+            if (fsize >= 0x20) {
+                free->list.Remove();
+            }
         }
 
         now = (ccHeap*)((char*)next - size);
         if ((upointer)now < ccHeap::useEnd) {
-            if (dif) {
-                EIntr();
-            }
+            RestoreInterrupts(dif);
 
             if (flag & 1) {
                 return 0;
@@ -212,11 +205,11 @@ static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int 
     }
 
     if (!(flag & 2)) {
-        free = (ccHeapFree*)((char*)now + size);
-        fsize = reinterpret_cast<upointer>(next) - reinterpret_cast<upointer>(free);
-        if (ccHeap::useEnd < (upointer)free) {
+        if (ccHeap::useEnd < (upointer)(free = (ccHeapFree*)((char*)now + size))) {
             ccHeap::useEnd = (upointer)free;
         }
+
+        fsize = reinterpret_cast<upointer>(next) - reinterpret_cast<upointer>(free);
 
         if (fsize >= 0x20) {
             free->AddTbl(fsize);
@@ -240,9 +233,7 @@ static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int 
         }
     }
 
-    if (dif) {
-        EIntr();
-    }
+    RestoreInterrupts(dif);
 
     return now + 1;
 }
@@ -280,7 +271,8 @@ static void _ccFree(void* adrs)
         }
 
         free = reinterpret_cast<ccHeapFree*>(reinterpret_cast<upointer>(before) + before->size);
-        if (reinterpret_cast<upointer>(now) - reinterpret_cast<upointer>(free) >= 0x20) {
+        size = reinterpret_cast<upointer>(now) - reinterpret_cast<upointer>(free);
+        if (size >= 0x20) {
             free->list.Remove();
         }
 
@@ -309,9 +301,7 @@ static void _ccFree(void* adrs)
         ccHeap::useEndB = (upointer)next;
     }
 
-    if (dif) {
-        EIntr();
-    }
+    RestoreInterrupts(dif);
 }
 
 int ccMemReduce(void* adrs, unsigned int newsize)
@@ -354,9 +344,7 @@ int ccMemReduce(void* adrs, unsigned int newsize)
     }
 
     now->size = newsize;
-    if (dif) {
-        EIntr();
-    }
+    RestoreInterrupts(dif);
 
     return 1;
 }

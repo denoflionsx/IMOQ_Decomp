@@ -21,6 +21,7 @@ TAG_FUNCTION_TYPE = 0x15
 TAG_UNION = 0x17
 TYPE_TAGS = {TAG_ARRAY, TAG_CLASS, TAG_ENUMERATION, 0x0F, 0x10, 0x12, TAG_STRUCTURE,
              TAG_FUNCTION_TYPE, 0x16, TAG_UNION, 0x1F, 0x20, 0x21}
+FILE_DECLARATION_TAGS = TYPE_TAGS | {TAG_LOCAL_VARIABLE, TAG_GLOBAL_VARIABLE}
 
 ATTRIBUTE_SIBLING = 0x01
 ATTRIBUTE_LOCATION = 0x02
@@ -389,11 +390,33 @@ def excess_unreferenced_arrays(info, entries, excess, referenced):
     return omitted
 
 
-def file_type_graph(info, entries, excluded):
+def function_reference_sites(functions, files):
+    """Identify each function's references to declarations in the selected files."""
+    declarations = {entry.offset for entries in files.values() for entry in entries if entry.tag in FILE_DECLARATION_TAGS}
+    sites = {}
+    for key, (_, entries, _) in functions.items():
+        occurrences = Counter()
+        for entry in entries:
+            identity = entry.tag, entry.value(ATTRIBUTE_NAME)
+            occurrence = occurrences[identity]
+            occurrences[identity] += 1
+            for attribute in entry.attributes:
+                if attribute.number in (ATTRIBUTE_USER_TYPE, ATTRIBUTE_MODIFIED_USER_TYPE):
+                    targets = (int.from_bytes(attribute.value[-4:], 'little'),)
+                elif attribute.number == ATTRIBUTE_GLOBAL_REFERENCES:
+                    targets = (offset for (offset,) in struct.iter_unpack('<I', attribute.value))
+                else:
+                    continue
+                for position, target in enumerate(targets):
+                    if target in declarations:
+                        sites[key, identity, occurrence, attribute.number, position] = target
+    return sites
+
+
+def file_type_graph(info, entries, excluded, function_uses=None):
     """Keep declaration attributes and variable order while numbering the type references locally."""
     variable_tags = {TAG_LOCAL_VARIABLE, TAG_GLOBAL_VARIABLE}
-    root_tags = TYPE_TAGS | variable_tags
-    roots = [e for e in entries if e.tag in root_tags and e.offset not in excluded]
+    roots = [e for e in entries if e.tag in FILE_DECLARATION_TAGS and e.offset not in excluded]
     indices = {entry.offset: index for index, entry in enumerate(roots)}
     records, edges = [], []
     variable_index = 0
@@ -403,6 +426,8 @@ def file_type_graph(info, entries, excluded):
         if entry.tag in variable_tags:
             ordinal = variable_index
             variable_index += 1
+        if function_uses is not None:
+            record = (record, tuple(function_uses.get(entry.offset, ())))
         records.append((ordinal, record))
         edges.append(tuple(indices[offset] for offset in targets))
     return records, edges

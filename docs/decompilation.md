@@ -1693,8 +1693,22 @@ in order. The constructor and reset routine clear each pair of buffer pointers
 together. The block routines restore interrupts only when the preceding
 `DIntr` call returned nonzero. They read a buffer pointer only when the caller
 supplies an output slot. In `ReadStruct`, the copy advances the source and
-destination by the width of each word, halfword or byte. The names and
-boundaries of the file-local helpers are inferred.
+destination by the width of each word, halfword or byte. The helper names
+are inferred.
+
+The heap allocator and PCM driver use the same interrupt restoration as the
+ring buffer. All 238 retail row addresses match in the thirteen functions
+attributed to `sysmem.cpp`. The PCM start, end, and next-data calls reset
+the write count. Their line-address sequences and the write-block setter's
+also match retail.
+
+In `ccBufferSampling::MakePacket`, the two packet branches declare
+separate scratchpad types named `S`. Each has the same eight members.
+Retail's two local pointers reference different type entries, which identifies
+the owner of both definitions. The DMA tag and callback setup in this function
+also appears in the two framebuffer transfer routines. The transfers reproduce
+all 103 and 101 retail row addresses respectively. The sampling routine emits
+all 436 retail row addresses and one additional row at the texture-width check.
 
 The on-memory stream reader selects its ring buffer with the gzip flag, gets
 the block size from that buffer and clips each read to the remaining length.
@@ -1840,6 +1854,11 @@ All 202 files with complete type inventories pass, as does MSL iostream.
 The remaining eleven pass after excluding exactly 24 surplus retail arrays.
 No file or function in the retail DWARF refers to those arrays.
 `tools/compare_debug.py --detail --list` lists their retail debug offsets.
+The comparison also pairs each function's type references and ordered
+global-variable references. It identifies repeated local names by occurrence
+within the function. All 18,068 retail reference sites agree with the same
+file declaration mappings. The build has five additional sites for locals
+in the two book displays and the boss 06 constructor.
 
 ## Retail evidence
 
@@ -5408,14 +5427,12 @@ their names are ours. Labeled `FAKEMATCH` constructs remain provisional.
 its list states the two constants retail found set (the second `0.0f` and
 `0.85714287f`).
 
-`ccEventStream` starts its stream thread through an inferred inline,
-`StartStreamThread`, which also stores the thread's parameter. Retail's debug
-records give `tsmStrm` no saved register although the pointer is used to the
-end of the function: the named local is a short web and a compiler temporary
-carries the value, as happens to `msgLayer` after `new`. Assigned straight
-from `ccStartThread` the local is one long web and takes `$s3`, which moves
-`num`, `mf` and the layer down a register each; with the inline every record
-matches.
+`ccEventStream` passes `ccThExecuteStream` to the `ccStartThread` overload
+for `void (*)(ccTscb*)` in `system/thread.h`. It writes `num` to
+`tsmStrm->param[0]` in the following statement. The inline overload leaves
+the named local in `$v0` in the debug record. A compiler temporary holds the
+thread pointer until deletion. The instructions and the function record match
+retail.
 
 `effPhysicalSkillHitShockWave` and the `ROOTTOWN02` constructor are plain source
 whose constant-argument orders their lists state. The constructor's map frame goes

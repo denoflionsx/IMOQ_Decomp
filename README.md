@@ -54,7 +54,10 @@ share a type reference, under the same comparison. The other eleven are short
 by 24 unreferenced array entries. Every remaining declaration and reference in
 those files also maps one-to-one to retail. Eight files
 emit the full sequence in retail order, including the references between entries.
-All row addresses agree in 2,239 of 4,397 line tables. Six tables match byte
+Across all 215 files, the same declaration mappings preserve all 18,068 retail
+references from functions to file-scope types and variables. Five extra references
+come from reconstructed locals in `book.cpp` and `boss06.cpp`.
+All row addresses agree in 2,249 of 4,397 line tables. Six tables match byte
 for byte, covering startup, the four linked CodeWarrior bridge functions and
 `ROOTTOWN::GetHeight`.
 Run `python tools/compare_debug.py --detail --list` for the

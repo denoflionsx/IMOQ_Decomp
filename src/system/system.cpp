@@ -622,24 +622,3 @@ static void DroppedSpad0()
     s->m0[0][0] = 0.0f;
     ccSys->spadAdrs = (upointer)s;
 }
-
-// FAKEMATCH
-static void DroppedSpad1()
-{
-    class S {
-    public:
-        sceVu0IVECTOR wpos;
-        sceVu0FVECTOR spos;
-        sceVu0FMATRIX m0;
-        sceVu0FVECTOR v0;
-        sceVu0FVECTOR v1;
-        sceVu0FVECTOR v2;
-        sceVu0FVECTOR v3;
-        sceVu0IVECTOR i0;
-    };
-    S* s;
-
-    s = (S*)ccSpadAlloc(sizeof(S));
-    s->wpos[0] = 0;
-    ccSys->spadAdrs = (upointer)s;
-}

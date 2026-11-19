@@ -1,6 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\ringbuff.cpp"
 #include "cchalt.h"
-#include "eekernel.h"
+#include "ccinterrupt.h"
 #include "system/ringbuff.h"
 #include "system/sysmem.h"
 #include "system/thread.h"
@@ -126,13 +126,6 @@ void ccRingBufferTh::ResetBuffer()
 int ccRingBufferTh::CheckCancelWriteBlock()
 {
     return exitWrite;
-}
-
-static inline void RestoreInterrupts(int enabled)
-{
-    if (enabled) {
-        EIntr();
-    }
 }
 
 static inline void SetBlockAddress(char** output, char* const& address)
