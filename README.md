@@ -86,8 +86,8 @@ for byte, covering startup, the four linked CodeWarrior bridge functions,
 `ccAddRequestFileListGameOver`, `ccThGameOverDelete` and `std::logic_error::what`.
 The eight Ryu Book displays include all 1,033 retail row
 addresses and 84 additional rows.
-Run `python tools/compare_debug.py --detail --list` for the
-remaining differences in `.debug` and `.line`.
+Run `python tools/compare_debug.py --detail --list` to see the differing
+function declarations and register locations alongside the `.debug` and `.line` counts.
 
 The five linked relocation tables reproduce all 125,833 retail entries in their
 original order, including each site's address and relocation type.

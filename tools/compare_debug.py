@@ -5,6 +5,7 @@ import struct
 import subprocess
 from bisect import bisect_left
 from collections import Counter, defaultdict
+from difflib import unified_diff
 from pathlib import Path
 
 from elftools.elf.elffile import ELFFile
@@ -380,9 +381,15 @@ def main():
               f'{len(missing)} missing, {len(extra)} extra')
         if args.list:
             for status, keys in [('different', changed), ('missing', missing), ('extra', extra)]:
-                for filename, start, end in sorted(keys):
+                for key in sorted(keys):
+                    filename, start, end = key
                     location = f' {start}..{end}' if start else ''
                     print(f'  {status}  {filename}{location}')
+                    if args.detail and group == 'Functions' and status == 'different':
+                        retail_lines = '\n'.join(expected[key]).splitlines()
+                        build_lines = '\n'.join(actual[key]).splitlines()
+                        for line in unified_diff(retail_lines, build_lines, fromfile='retail', tofile='build', n=1, lineterm=''):
+                            print(f'    {line}')
     if args.detail:
         relocations_complete = compare_relocations(args.reference, args.build)
         details_complete = compare_details(reference, build, args.type_dir, args.list, rendered_changes)
