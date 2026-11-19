@@ -1,6 +1,6 @@
 """Run MWCC with the same guest path lengths in every checkout."""
+import argparse
 import subprocess
-import sys
 import tempfile
 from pathlib import Path, PureWindowsPath
 
@@ -15,9 +15,23 @@ def run(arguments, depfile=None):
         if depfile is not None:
             # MWCC writes the input on the first line and one absolute guest path per header.
             guest = PureWindowsPath('Z:' + temporary)
-            headers = [PureWindowsPath(line.strip().removesuffix(' \\')) for line in depfile.read_text().splitlines()[1:]]
+            headers = [PureWindowsPath(line.strip().removesuffix(' \\')) for line in (Path(temporary) / depfile).read_text().splitlines()[1:]]
             return {Path(header.relative_to(guest).as_posix()) for header in headers}
 
 
+def write_depfile(output, dependencies):
+    paths = [str(path).replace('$', '$$').replace('#', r'\#').replace(' ', r'\ ') for path in [output, *sorted(dependencies)]]
+    Path(str(output) + '.d').write_text(paths[0] + ': ' + ' '.join(paths[1:]) + '\n')
+
+
 if __name__ == '__main__':
-    run(sys.argv[1:])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--precompile', type=Path, nargs=2, metavar=('OUTPUT', 'SOURCE'))
+    parser.add_argument('command', nargs=argparse.REMAINDER)
+    args = parser.parse_args()
+    if args.precompile:
+        output, source = args.precompile
+        headers = run([*args.command, '-MD', '-precompile', str(output), str(source)], Path(source.stem + '.d'))
+        write_depfile(output, headers | {source})
+    else:
+        run(args.command)

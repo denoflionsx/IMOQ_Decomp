@@ -10,7 +10,7 @@ from pathlib import Path
 
 from tools.setup import MWCC_TOOLCHAINS, compiler_matches
 from .elf_patcher import CROSS, bind_local_data_names, fix, make_undefined, objcopy, read_elf, read_symbol_names, rename_sections, restore_alignment, symbols
-from .mwcc_run import run as run_mwcc
+from .mwcc_run import run as run_mwcc, write_depfile
 
 
 def source_lines(path, dependencies):
@@ -192,8 +192,7 @@ def main():
     else:
         compile_file(args.source)
     dependencies.update([Path('include/macro.inc'), Path('include/gte_macros.inc')])
-    paths = [str(path).replace('$', '$$').replace('#', r'\#').replace(' ', r'\ ') for path in [args.output, *sorted(dependencies)]]
-    Path(str(args.output) + '.d').write_text(paths[0] + ': ' + ' '.join(paths[1:]) + '\n')
+    write_depfile(args.output, dependencies)
 
 
 if __name__ == '__main__':

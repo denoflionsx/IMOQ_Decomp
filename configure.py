@@ -761,15 +761,14 @@ def configure(noclean, objdiff, modern):
         compile_command = (f'$python -m tools.buildtools.mwcc --compiler $compiler --wibo {WIBO} '
                            f'$assembly $names --source $in --output $out --raw $raw -- {BASE_FLAGS} $flags $link_command')
         ninja.rule('mwcc', compile_command, description='MWCC $in', depfile='$out.d', deps='gcc')
-        ninja.rule('mwcc_pch', f'$python -m tools.buildtools.mwcc_run {WIBO} $compiler {BASE_FLAGS} $flags -lang c++ -precompile $out $in',
-                   description='MWCC PCH $in')
+        ninja.rule('mwcc_pch', f'$python -m tools.buildtools.mwcc_run --precompile $out $in {WIBO} $compiler {BASE_FLAGS} $flags -lang c++',
+                   description='MWCC PCH $in', depfile='$out.d', deps='gcc')
         profile = MWCC_TOOLCHAINS[MWCC_DEFAULT['version']]
         prefix_compiler = profile.get('recomp', profile['compiler'])
         prefixes = {settings['prefix'] for settings in (MWCC_DEFAULT, *MWCC_UNITS.values()) if settings.get('prefix')}
         for prefix in sorted(prefixes):
             # Retail has catalogs for ordinary functions, including source-header inlines, but none for prefix inlines.
-            ninja.build(prefix_output(prefix), 'mwcc_pch', prefix, implicit=[WIBO, prefix_compiler, 'tools/buildtools/mwcc_run.py',
-                                                                            PREFIX, *sorted(map(str, Path('include').rglob('*.h')))],
+            ninja.build(prefix_output(prefix), 'mwcc_pch', prefix, implicit=[WIBO, prefix_compiler, 'tools/buildtools/mwcc_run.py'],
                         variables={'compiler': prefix_compiler, 'flags': MWCC_DEFAULT['flags'] + ' -pragma "cats off"'})
         gcc_command = ('$python -m tools.buildtools.ee_gcc --compiler $gcc --cpp $gcc_cpp --assembler $gcc_as '
                        '--assembler-cpu $gcc_as_cpu --source $in --output $out --raw $raw -- $flags $link_command')
