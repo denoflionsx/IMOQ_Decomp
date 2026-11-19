@@ -1847,6 +1847,12 @@ literals keep their compiler names, contents and relocations. The January
 the original numeric bounds at the recorded game path, with the project's
 serialized prefix. Compiling the table alone or in a batch gave the same object.
 
+Each sequence volume row in `sndtbl.cpp` holds the three ports that `sndSYS.CPP`
+copies into `ccSnd->sqtbl`. Naming that dimension across its 15 tables restores
+three more of the file's 42 types to relative retail order, bringing it to 28.
+One more type also matches when identified by the variables that refer to it.
+Only the debug section and its relocations change in the compiler object.
+
 Fourteen game sources include their own header first. This reproduces 41 more
 entries in relative retail order, including eight in `effect.cpp` and six in
 `desktop.cpp`. For each of the fourteen compiler objects, every section except
@@ -1927,10 +1933,10 @@ order by variable identity and three by type structure. Only the linked
 Of the 213 linked game and engine file units, 203 have the retail multiset of
 type signatures, including multiplicities. Named types compare by tag and name,
 arrays by bounds and element type, and anonymous types by structure. The ordered
-graph check also compares the member records and their reference targets. Nine units
-reproduce the ordered records and their type-reference targets.
-These are `oakdebug`, `evWav2`, `evWav3`, `evWav4`, `skilltbl`,
-`charitem`, `BossSkilltbl`, `mailtbl` and `mailtblp`.
+graph check also compares the member records and their reference targets. Ten units
+reproduce the ordered records and their type-reference targets. They are
+`oakdebug`, `evWav2`, `evWav3`, `evWav4`, `skilltbl`, `charitem`,
+`BossSkilltbl`, `mailtbl`, `mailtblp` and `spcchat`.
 `evWav3` includes its public table declarations and infers each array's
 size from its single null initializer. This makes each of its three variables
 reference the correct one-element array type. `charitem.cpp` and `BossSkilltbl.cpp` get their declarations through
@@ -3250,8 +3256,8 @@ related MSL implementations also show the seek, read and unshift operations.
 CodeWarrior for PlayStation 2 releases 3.0 and 3.01 contain byte-identical
 copies of `ANSICPP_PS2.LIB`. Its iostream member reproduces retail's complete
 ordered file graph, all 153 types, all 63 variables and the four functions
-the game retained. The
-reconstructed source reproduces the 463 file entries by shape, all 153 type
+the game retained. The reconstructed source reproduces the 463 file entries
+by shape, all 153 type
 signatures, and all four retained functions' code, relocations and attributes.
 It also emits all 63 file-scope variables in retail order, and 63 of the 153
 types retain their relative order. The locale implementation and its character

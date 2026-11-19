@@ -243,7 +243,11 @@ SETBL seData[237] = {
     { 123, 0, 0, 60, 127, 127, 256 },
 };
 
-SQTBL sqVoltypeA[10][3] = {
+enum SequenceTableSize {
+    SequencePortCount = 3,
+};
+
+SQTBL sqVoltypeA[10][SequencePortCount] = {
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
@@ -256,7 +260,7 @@ SQTBL sqVoltypeA[10][3] = {
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
 };
 
-SQTBL sqVoltypeC[10][3] = {
+SQTBL sqVoltypeC[10][SequencePortCount] = {
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 256 } },
@@ -269,7 +273,7 @@ SQTBL sqVoltypeC[10][3] = {
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
 };
 
-SQTBL sqVoltypeG[10][3] = {
+SQTBL sqVoltypeG[10][SequencePortCount] = {
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
@@ -282,7 +286,7 @@ SQTBL sqVoltypeG[10][3] = {
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
 };
 
-SQTBL sqVoltypeI[10][3] = {
+SQTBL sqVoltypeI[10][SequencePortCount] = {
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 256 } },
@@ -295,7 +299,7 @@ SQTBL sqVoltypeI[10][3] = {
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
 };
 
-SQTBL sqVoltypeK[10][3] = {
+SQTBL sqVoltypeK[10][SequencePortCount] = {
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 256 } },
@@ -308,7 +312,7 @@ SQTBL sqVoltypeK[10][3] = {
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
 };
 
-SQTBL sqVoltypeM[10][3] = {
+SQTBL sqVoltypeM[10][SequencePortCount] = {
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 256 } },
@@ -321,7 +325,7 @@ SQTBL sqVoltypeM[10][3] = {
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
 };
 
-SQTBL sqVoltypeO[10][3] = {
+SQTBL sqVoltypeO[10][SequencePortCount] = {
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 256 } },
@@ -334,7 +338,7 @@ SQTBL sqVoltypeO[10][3] = {
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
 };
 
-SQTBL sqVoltypePiroshi[1][3] = {
+SQTBL sqVoltypePiroshi[1][SequencePortCount] = {
     { { 0, 1, 224 }, { 1, 2, 256 }, { 2, 3, 0 } },
 };
 
@@ -343,7 +347,7 @@ SQTBL* sqVolTblField[12] = {
     sqVoltypeI[0], sqVoltypeK[0], sqVoltypeM[0], sqVoltypeO[0], sqVoltypePiroshi[0],
 };
 
-SQTBL sqVolTblTown[10][3] = {
+SQTBL sqVolTblTown[10][SequencePortCount] = {
     { { 0, 1, 160 }, { 1, 2, 0 }, { 2, 3, 0 } },
     { { 0, 1, 160 }, { 1, 2, 256 }, { 2, 3, 256 } },
     { { 0, 1, 256 }, { 1, 2, 256 }, { 2, 3, 0 } },
@@ -356,7 +360,7 @@ SQTBL sqVolTblTown[10][3] = {
     { { 0, 1, 256 }, { 1, 2, 256 }, { 2, 3, 0 } },
 };
 
-SQTBL sqVolTblDungeon[11][3] = {
+SQTBL sqVolTblDungeon[11][SequencePortCount] = {
     { { 0, 1, 256 }, { 1, 2, 256 }, { 2, 3, 0 } },
     { { 0, 1, 256 }, { 1, 2, 256 }, { 2, 3, 0 } },
     { { 0, 1, 256 }, { 1, 2, 256 }, { 2, 3, 0 } },
@@ -370,11 +374,11 @@ SQTBL sqVolTblDungeon[11][3] = {
     { { 0, 1, 0 }, { 1, 2, 256 }, { 2, 3, 256 } },
 };
 
-SQTBL sqVolTblTitle[1][3] = {
+SQTBL sqVolTblTitle[1][SequencePortCount] = {
     { { 0, 1, 256 }, { 1, 2, 0 }, { 2, 3, 0 } },
 };
 
-SQTBL sqVolTblDesktop[6][3] = {
+SQTBL sqVolTblDesktop[6][SequencePortCount] = {
     { { 0, 1, 256 }, { 1, 2, 0 }, { 2, 3, 0 } },
     { { 0, 1, 256 }, { 1, 2, 0 }, { 2, 3, 0 } },
     { { 0, 1, 160 }, { 1, 2, 0 }, { 2, 3, 0 } },
@@ -383,11 +387,11 @@ SQTBL sqVolTblDesktop[6][3] = {
     { { 0, 1, 256 }, { 1, 2, 0 }, { 2, 3, 0 } },
 };
 
-SQTBL sqVolTblToppage[1][3] = {
+SQTBL sqVolTblToppage[1][SequencePortCount] = {
     { { 0, 1, 256 }, { 1, 2, 0 }, { 2, 3, 0 } },
 };
 
-SQTBL sqVolTblEvent[123][3] = {
+SQTBL sqVolTblEvent[123][SequencePortCount] = {
     { { 0, 1, 0 }, { 1, 2, 0 }, { 2, 3, 0 } },
     { { 0, 1, 224 }, { 1, 2, 0 }, { 2, 3, 0 } },
     { { 0, 1, 256 }, { 1, 2, 0 }, { 2, 3, 0 } },
@@ -513,7 +517,7 @@ SQTBL sqVolTblEvent[123][3] = {
     { { 0, 1, 256 }, { 1, 2, 0 }, { 2, 3, 0 } },
 };
 
-SQTBL sqVolTblStream[26][3] = {
+SQTBL sqVolTblStream[26][SequencePortCount] = {
     { { 0, 1, 256 }, { 1, 2, 0 }, { 2, 3, 0 } },
     { { 0, 1, 0 }, { 1, 2, 0 }, { 2, 3, 0 } },
     { { 0, 1, 256 }, { 1, 2, 0 }, { 2, 3, 0 } },
