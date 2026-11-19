@@ -313,6 +313,7 @@ segments:
   - {start: auto, type: o, name: src/source/skilltbl.cpp, section: .data, linker_section_order: .data}
   - {start: 0x222f20, type: data, name: source/itemtbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/itemtbl.cpp, section: .data, linker_section_order: .data}
+  - {start: 0x22520c, type: data, name: padding/itemtbl, linker_entry: false}
   - {start: 0x225210, type: data, name: source/seWavTbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/seWavTbl.cpp, section: .data, linker_section_order: .data}
   - {start: 0x2310f0, type: data, name: source/msgtbl, linker_entry: false}
@@ -325,8 +326,10 @@ segments:
   - {start: auto, type: o, name: src/source/charitem.cpp, section: .data, linker_section_order: .data}
   - {start: 0x247850, type: data, name: source/shoplist, linker_entry: false}
   - {start: auto, type: o, name: src/source/shoplist.cpp, section: .data, linker_section_order: .data}
+  - {start: 0x247e64, type: data, name: padding/shoplist, linker_entry: false}
   - {start: 0x247e70, type: data, name: source/itemlist, linker_entry: false}
   - {start: auto, type: o, name: src/source/itemlist.cpp, section: .data, linker_section_order: .data}
+  - {start: 0x250594, type: data, name: padding/itemlist, linker_entry: false}
   - [0x2505a0, .data, source/gameover]
   - [0x2505b0, .data, source/gamectrl]
   - [0x2505e0, .data, source/menu]
@@ -348,8 +351,10 @@ segments:
   - {start: auto, type: o, name: src/source/voicetbl.cpp, section: .data, linker_section_order: .data}
   - {start: 0x299540, type: data, name: source/fetbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/fetbl.cpp, section: .data, linker_section_order: .data}
+  - {start: 0x299a88, type: data, name: padding/fetbl, linker_entry: false}
   - {start: 0x299a90, type: data, name: source/trapitemlist, linker_entry: false}
   - {start: auto, type: o, name: src/source/trapitemlist.cpp, section: .data, linker_section_order: .data}
+  - {start: 0x2a21b4, type: data, name: padding/trapitemlist, linker_entry: false}
   - [0x2a2200, .rodata, source/dfcomplete]
   - [0x2a221d, pad, pad_2A221D]
   - [0x2a2220, .rodata, source/area01]
