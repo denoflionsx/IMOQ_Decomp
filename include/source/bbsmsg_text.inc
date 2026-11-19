@@ -1,7 +1,7 @@
 #line 2 "include/source/bbsmsg_text.inc"
 // Board posts (line count, lines) and threads (first post, count)
 
-ccBBSMsgList bbsMsgTbl[341] = {
+ccBBSMsgList bbsMsgTbl[] = {
     { 5, "What's a skill?", "Parn", 4, "I just started playing this game.\0When I talked to the shop keeper he said,\0\"You can use skills by equipping armor and\0weapons,\" but what's a skill?\0" },
     { 5, "RE: What's a skill?", "Ninja Knife", 7, "It's an attack that uses up SPs (Skill Points)\0during battle. It can damage enemies, or cure\0allies. They don't call it \"magic,\" because they're\0not just spells, but moves that are used by a\0swordsman as well.\0\0\0" },
     { 4, "Missing Skills", "Parn", 2, "When I changed weapons I lost a skill.\0Is there a connection?\0" },
@@ -345,7 +345,7 @@ ccBBSMsgList bbsMsgTbl[341] = {
     { 0, "Items in Treasures", "CC Corporation", 27, "Based on feedback from the users, we've\0upgraded the items in treasure boxes.\0\0Also, different types of items can be\0obtained from stationary objects such as\0jars, caskets, and other breakable objects.\0\0Items can be obtained from the following:\0\0Breakable Objects:\0HP recovery, cure, and items with element\0attribute increases. The area element is\0related to the element attribute items.\0(There are exceptions).\0\0Treasure Boxes:\0Mostly magic scrolls. Scrolls relating to\0elements are related to the area element\0attribute. (There are exceptions).\0\0Risky Treasure Boxes:\0Armor, weapons and occasionally, SP\0recovery items.\0\0Gott Statue:\0Valuable weapons and armor. A total of\0three items can be obtained.\0" },
 };
 
-ccBBSThreadList bbsThreadTbl[63] = {
+ccBBSThreadList bbsThreadTbl[] = {
     { "System Explanation", &bbsMsgTbl[0], 20 },
     { "Play Knowledge", &bbsMsgTbl[20], 5 },
     { "Coma", &bbsMsgTbl[25], 2 },

@@ -1829,7 +1829,9 @@ reference the correct one-element array type. `charitem.cpp` and `BossSkilltbl.c
 their own headers. Both mail sources infer their 294 reply and 326 message
 entries from their initializers. Declaring the English reply table directly
 after `ccReMailData` and keeping the Japanese table declarations together
-reproduces the order and reference targets of all four types in each file. In
+reproduces the order and reference targets of all four types in each file.
+The English and Japanese board tables each infer 341 posts and 63 threads.
+Three of the Japanese table's four type entries now retain their relative order. In
 `pgbreed.cpp`, `paramCalc` passes its six-element result array to an ordinary
 `JudgeGrowth` method by reference. The compiler inlines the five trait comparisons
 and the method, and the discarded out-of-line method accounts for the third
