@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 from difflib import unified_diff
 from pathlib import Path
 
+from elftools.elf.constants import SH_FLAGS
 from elftools.elf.elffile import ELFFile
 
 from dwarf1 import (ATTRIBUTE_GLOBAL_REFERENCES, ATTRIBUTE_HIGH_PC, ATTRIBUTE_LANGUAGE, ATTRIBUTE_LOW_PC, ATTRIBUTE_RESTORE_SP, ATTRIBUTE_STMT_LIST,
@@ -76,6 +77,35 @@ def compare_relocations(reference_path, build_path):
         if sites != built_sites or matched_targets != target_count:
             complete = False
     return complete
+
+
+def function_symbols(path):
+    with path.open('rb') as file:
+        elf = ELFFile(file)
+        table = elf.get_section_by_name('.symtab')
+        result = Counter()
+        if table is None:
+            return result
+        images = {index: section.name for index, section in enumerate(elf.iter_sections()) if section['sh_flags'] & SH_FLAGS.SHF_ALLOC}
+        for symbol in table.iter_symbols():
+            image = images.get(symbol['st_shndx'])
+            info = symbol['st_info']
+            if image is not None and symbol.name and info['type'] == 'STT_FUNC':
+                result[image, symbol['st_value'], symbol['st_size'], symbol.name, info['bind'], symbol['st_other']['visibility']] += 1
+    return result
+
+
+def compare_function_symbols(reference_path, build_path, list_differences):
+    reference, build = (function_symbols(path) for path in (reference_path, build_path))
+    shared = reference & build
+    extents = Counter(row[:3] for row in reference.elements()) & Counter(row[:3] for row in build.elements())
+    print(f'Function symbols: {extents.total()}/{reference.total()} image, address and size, '
+          f'{shared.total()}/{reference.total()} identical with name, binding and visibility, {build.total()} in build')
+    if list_differences:
+        for label, differences in [('retail', reference - shared), ('build', build - shared)]:
+            for image, address, size, name, binding, visibility in sorted(differences.elements()):
+                print(f'  {label:6}  {image} {address:#x}+{size:#x}  {name}  {binding}  {visibility}')
+    return reference == build
 
 
 UNIT_HEADER = re.compile(r'^/\*\n    Compile unit: ([^\n]+)\n    Producer: ([^\n]+)\n    Language: ([^\n]+)\n'
@@ -366,7 +396,7 @@ def main():
     parser.add_argument('reference', type=Path, nargs='?', default=Path('iso/SLUS_202.67'))
     parser.add_argument('build', type=Path, nargs='?', default=Path('build/SLUS_202.67.elf'))
     parser.add_argument('--list', action='store_true', help='list differing compilation units with their code ranges')
-    parser.add_argument('--detail', action='store_true', help='compare relocations, link order, line tables, type graphs and function attributes')
+    parser.add_argument('--detail', action='store_true', help='compare function symbols, relocations, link order, line tables, type graphs and function attributes')
     parser.add_argument('--type-dir', action='append', default=[], metavar='DIRECTORY',
                         help='select a filename directory component for type checks (repeatable; requires --detail)')
     args = parser.parse_args()
@@ -409,9 +439,10 @@ def main():
                         for line in unified_diff(retail_lines, build_lines, fromfile='retail', tofile='build', n=1, lineterm=''):
                             print(f'    {line}')
     if args.detail:
+        symbols_complete = compare_function_symbols(args.reference, args.build, args.list)
         relocations_complete = compare_relocations(args.reference, args.build)
         details_complete = compare_details(reference, build, args.type_dir, args.list, rendered_changes)
-        complete = complete and relocations_complete and details_complete
+        complete = complete and symbols_complete and relocations_complete and details_complete
     return 0 if complete else 1
 
 

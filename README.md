@@ -55,6 +55,12 @@ Four function records differ in one local each.
 | `BOOK::Disp04` | `message` | Absent | `$s1` |
 | `ccAI::ActInDungeon` | `bp` | `$s1` | `$v0` |
 
+The ELF symbol table places all 5,411 named functions in the original image,
+at the original address and size. Of these, 5,392 also have the retail name,
+binding and visibility. Seventeen differ in binding. The two remaining entries
+are the `ccKanji` constructors in DEMO and DESKTOP, which the build names
+separately so each overlay calls its own copy.
+
 All 23,104 compiler-generated literal objects have their retail addresses and sizes.
 Six also have their original compiler numbers, including all four exception-handler
 switch tables and the RTTI strings `std::exception` and `exception`. With the

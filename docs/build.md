@@ -368,11 +368,11 @@ GNU also discards the unused `std::unexpected` handler and both handler setters.
 All previously exported GNU runtime functions keep their definitions.
 
 Relinking with `--emit-relocs` preserves all allocated bytes at each base.
-At both displacements, the 140,948 retained MIPS relocation records and 14
+At both displacements, the 140,922 retained MIPS relocation records and 14
 address words written by the linker script account for every changed byte.
 Applying the target displacements to the baseline operands reproduces all
 6,606,720 allocated bytes in each shifted ELF. The check also covers all
-17,429 symbols in the diagnostic link.
+17,431 symbols in the diagnostic link.
 
 `include/types.h` names the types whose retail meaning a current compiler does not share and selects each by
 compiler: `slong`/`ulong` for the EE's 64-bit `long`, `spointer`/`upointer` for an integer that holds an

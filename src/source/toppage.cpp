@@ -86,7 +86,7 @@ ccThToppageCtrl::~ccThToppageCtrl()
 }
 
 // After the constructor so it is not inlined there
-inline void ccThToppageCtrl::Init()
+void ccThToppageCtrl::Init()
 {
     ccStream* ccsc;
 
@@ -134,7 +134,7 @@ inline int ccThToppageCtrl::_GetCommand()
 }
 
 // After the constructor so it is not inlined there
-inline void ccThToppageCtrl::_SetCommand(int cmd)
+void ccThToppageCtrl::_SetCommand(int cmd)
 {
     m_cmd = cmd;
     switch (cmd) {
