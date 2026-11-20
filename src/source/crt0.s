@@ -51,16 +51,16 @@ _start:
     bnez $1, .Lclear_bss
     addiu v0, v0, 16
 
-    # SetupThread(gp, -1, stack_size, args, root) returns the initial sp.
+    # SetupThread(gp, stack, stack_size, args, root) returns the initial sp.
     # The fifth argument is in t0 under the EE ABI.
 
     lui a0, %hi(_gp)
-    lui a1, 0
+    lui a1, %hi(_stack)
     lui a2, %hi(_stack_size)
     lui a3, %hi(_args)
     lui t0, %hi(_root)
     addiu a0, a0, %lo(_gp)
-    addiu a1, a1, -1
+    addiu a1, a1, %lo(_stack)
     addiu a2, a2, %lo(_stack_size)
     addiu a3, a3, %lo(_args)
     addiu t0, t0, %lo(_root)
@@ -73,9 +73,9 @@ _start:
     # A size of -1 lets the kernel select the upper bound.
 
     lui a0, %hi(_end)
-    lui a1, 0
+    lui a1, %hi(_heap_size)
     addiu a0, a0, %lo(_end)
-    addiu a1, a1, -1
+    addiu a1, a1, %lo(_heap_size)
     addiu v1, zero, SYSCALL_SETUP_HEAP
     syscall
 

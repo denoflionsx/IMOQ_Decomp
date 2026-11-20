@@ -13,7 +13,7 @@ options:
   src_path: src
   build_path: build
   ld_script_path: build/TOPPAGE.PRG.ld
-  symbol_addrs_path: [config/toppage/toppage.symbol_addrs.txt, config/main.symbol_addrs.txt, config/undefined_syms.txt]
+  symbol_addrs_path: [config/toppage/toppage.symbol_addrs.txt, config/main.symbol_addrs.txt]
   undefined_funcs_auto_path: build/undefined_funcs_auto_toppage.txt
   undefined_syms_auto_path: build/undefined_syms_auto_toppage.txt
   global_vram_start: 0x100000

@@ -37,6 +37,8 @@ from compare_debug import compare_relocations, debug_sections
 from dwarf1 import (ATTRIBUTE_HIGH_PC, ATTRIBUTE_LOCATION, ATTRIBUTE_LOW_PC,
                     DwarfInfo, read_attribute)
 
+STARTUP_PARAMETERS = {'_stack', '_stack_size', '_heap_size'}
+
 
 class VerificationError(Exception):
     pass
@@ -55,8 +57,11 @@ class Link:
         self.elf = ELFFile(io.BytesIO(self.path.read_bytes()))
         self.symbols = defaultdict(set)
         self.scoped_symbols = defaultdict(set)
+        self.settings = defaultdict(set)
         for symbol in self.elf.get_section_by_name('.symtab').iter_symbols():
             index = symbol['st_shndx']
+            if symbol.name in STARTUP_PARAMETERS:
+                self.settings[symbol.name].add(symbol['st_value'])
             if index == 'SHN_UNDEF':
                 continue
             self.symbols[symbol.name].add(symbol['st_value'])
@@ -70,6 +75,11 @@ class Link:
     def symbol(self, name):
         values = self.symbols.get(name, set())
         require(len(values) == 1, f'{self.path}: missing or ambiguous symbol {name}: {values}')
+        return next(iter(values))
+
+    def setting(self, name):
+        values = self.settings[name]
+        require(len(values) == 1, f'{self.path}: missing or ambiguous linker setting {name}: {values}')
         return next(iter(values))
 
 
@@ -102,6 +112,12 @@ def word(data, offset):
     return struct.unpack_from('<I', data, offset)[0]
 
 
+def hi_lo_value(high, low):
+    """Decode a MIPS HI16/LO16 pair with a sign-extended low half."""
+    signed_low = (low & 0xFFFF) - (0x10000 if low & 0x8000 else 0)
+    return (((high & 0xFFFF) << 16) + signed_low) & 0xFFFFFFFF
+
+
 def vu_offsets(repo, manifest):
     offsets = defaultdict(set)
     for obj in manifest['objects']:
@@ -116,6 +132,22 @@ def vu_offsets(repo, manifest):
     return offsets
 
 
+def startup_parameters(repo, manifest):
+    values = {}
+    paths = {path for info in manifest['targets'].values() for path in info['fixed']}
+    for path in sorted(paths):
+        for line in (repo / path).read_text().splitlines():
+            match = re.fullmatch(r'\s*(_stack|_stack_size|_heap_size)\s*=\s*(0x[0-9A-Fa-f]+|-?[0-9]+);(?:\s*//.*)?', line)
+            if match:
+                name, text = match.groups()
+                value = int(text, 0)
+                require(-0x80000000 <= value <= 0xFFFFFFFF, f'{name}: startup parameter is not 32-bit')
+                value &= 0xFFFFFFFF
+                require(name not in values or values[name] == value, f'{name}: conflicting startup parameters')
+                values[name] = value
+    return values
+
+
 def relocated_word(value, kind, change, gp_change, source, new_source, low=None):
     if kind == 2:
         return (value + change) & 0xFFFFFFFF
@@ -128,8 +160,7 @@ def relocated_word(value, kind, change, gp_change, source, new_source, low=None)
         if not change:
             return value
         require(low is not None, f'unpaired moving HI16 at {source:#x}')
-        signed_low = (low & 0xFFFF) - (0x10000 if low & 0x8000 else 0)
-        effective = ((value & 0xFFFF) << 16) + signed_low
+        effective = hi_lo_value(value, low)
         return (value & 0xFFFF0000) | (((effective + change + 0x8000) >> 16) & 0xFFFF)
     if kind in (6, 7):
         adjustment = change - (gp_change if kind == 7 else 0)
@@ -165,7 +196,9 @@ class Shift:
         return address + self.delta if address >= self.cutoff else address
 
     def symbol_value(self, name, address):
-        return address if name in self.boundary_names and name.endswith('_size') else self.moved(address)
+        if name in STARTUP_PARAMETERS or (name in self.boundary_names and name.endswith('_size')):
+            return address
+        return self.moved(address)
 
     def offset(self, image, address, shifted=False):
         moved = self.moved(address) if shifted else address
@@ -217,10 +250,9 @@ class Shift:
                     require(name == symbol.name and len(offsets) == 1 and target == target2 == reference[3]['st_value'],
                             f'{image}: missing or ambiguous VU binding for {name}')
                     if kind == 5 and index in pairs:
-                        high = word(self.old.images[image], self.offset(image, source)) & 0xFFFF
-                        low = word(self.old.images[image], self.offset(image, pairs[index])) & 0xFFFF
-                        operand = (high << 16) + low - (0x10000 if low & 0x8000 else 0)
-                        require((operand & 0xFFFFFFFF) in offsets, f'{image}: wrong encoded VU address for {name} at {source:#x}')
+                        high = word(self.old.images[image], self.offset(image, source))
+                        low = word(self.old.images[image], self.offset(image, pairs[index]))
+                        require(hi_lo_value(high, low) in offsets, f'{image}: wrong encoded VU address for {name} at {source:#x}')
                         self.counts['resolved VU address pairs'] += 1
                     else:
                         require(kind == 6 and source in paired_lows, f'{image}: unpaired or unsupported VU relocation for {name}')
@@ -233,6 +265,9 @@ class Shift:
         self.counts['VU marker identities'] = len(vu_markers)
 
     def check_boundaries(self, manifest, repo):
+        parameters = startup_parameters(repo, manifest)
+        tracked_names = self.boundary_names | STARTUP_PARAMETERS
+        used_parameters = set()
         # MWLD omits references to LCF-defined symbols from its final relocation tables.
         # Recover their real sites from native input REL sections, never from instruction scans.
         for obj in manifest['objects']:
@@ -249,7 +284,7 @@ class Shift:
                         continue
                     rows = [(rel['r_offset'], rel['r_info_type'], rel['r_info_sym'], symbols[rel['r_info_sym']])
                             for rel in relsec.iter_relocations()]
-                    selected = [(index, row) for index, row in enumerate(rows) if row[3].name in self.boundary_names]
+                    selected = [(index, row) for index, row in enumerate(rows) if row[3].name in tracked_names]
                     if not selected:
                         continue
                     anchors = set()
@@ -264,10 +299,30 @@ class Shift:
                     base = next(iter(anchors))
                     pairs = low_pairs(rows)
                     for index, (offset, kind, _, symbol) in selected:
-                        change = self.new.symbol(symbol.name) - self.old.symbol(symbol.name)
+                        if symbol.name in STARTUP_PARAMETERS:
+                            before, after = self.old.setting(symbol.name), self.new.setting(symbol.name)
+                            require(symbol.name in parameters and before == after == parameters[symbol.name],
+                                    f'{symbol.name}: configured startup parameter changed')
+                            if kind == 5 and index in pairs:
+                                low_source = base + pairs[index]
+                                for link, shifted in ((self.old, False), (self.new, True)):
+                                    high_word = word(link.images[image], self.offset(image, base + offset, shifted))
+                                    low_word = word(link.images[image], self.offset(image, low_source, shifted))
+                                    require(hi_lo_value(high_word, low_word) == parameters[symbol.name],
+                                            f'{symbol.name}: wrong encoded startup parameter')
+                                self.counts['startup parameter pairs'] += 1
+                                used_parameters.add(symbol.name)
+                            else:
+                                require(kind == 6 and offset in pairs.values(),
+                                        f'{symbol.name}: unsupported startup parameter relocation')
+                        else:
+                            before, after = self.old.symbol(symbol.name), self.new.symbol(symbol.name)
+                        change = after - before
                         low = base + pairs[index] if index in pairs else None
                         self.check_word(image, base + offset, kind, change, low)
-                        self.counts['input boundary relocations'] += 1
+                        counter = 'startup parameter relocations' if symbol.name in STARTUP_PARAMETERS else 'input boundary relocations'
+                        self.counts[counter] += 1
+        require(used_parameters == set(parameters), 'configured startup parameter has no input HI16/LO16 pair')
         for name in sorted(self.boundary_names):
             old, new = self.old.symbol(name), self.new.symbol(name)
             require(new == self.symbol_value(name, old), f'linker boundary {name}: {old:#x} -> {new:#x}')
@@ -345,7 +400,7 @@ class Shift:
         require(originals.num_symbols() == rebased.num_symbols(), 'rebased symbol table size differs')
         for before, after in zip(originals.iter_symbols(), rebased.iter_symbols()):
             index, value = before['st_shndx'], before['st_value']
-            if before.name in self.boundary_names:
+            if before.name in STARTUP_PARAMETERS or before.name in self.boundary_names:
                 value = self.symbol_value(before.name, value)
             elif isinstance(index, int) and old.get_section(index)['sh_flags'] & 2:
                 value = self.moved(value)

@@ -166,10 +166,13 @@ must equal the new link's `_gp`.
 The verifier uses the linker's path recorded in `build/link.json`. It checks the
 22 VU address pairs directly against symbols in the `.DVP.overlay` input
 sections. The January ELF reproduces retail's undefined EE symbol entries
-for all 26 public VU routines and `_stack_size`. EE code refers to 21 of the
-VU routines. Startup passes the resolved stack
-size to `SetupThread`. MWLD omits the linker constant from the final relocation
-table.
+for all 26 public VU routines and the three EE startup settings. EE code
+refers to 21 of the VU routines. Startup passes `_stack` and `_stack_size`
+to `SetupThread` and `_heap_size` to `SetupHeap`. MWLD resolves these
+settings while linking and omits their sites from the final relocation table.
+The verifier checks the encoded arguments against `config/undefined_syms.txt`
+using the compiler and assembler input relocations. It also checks the stack
+size read by the game.
 
 The requested delta is also the expected movement of each address after
 startup. The current link requires a multiple of `0x80` for uniform movement.
@@ -395,11 +398,11 @@ GNU also discards the unused `std::unexpected` handler and both handler setters.
 All previously exported GNU runtime functions keep their definitions.
 
 Relinking with `--emit-relocs` preserves all allocated bytes at each base.
-At both displacements, the 140,951 retained MIPS relocation records and 14
+At both displacements, the 140,955 retained MIPS relocation records and 14
 address words written by the linker script account for every changed byte.
 Applying the target displacements to the baseline operands reproduces all
-6,607,360 allocated bytes in each shifted ELF. The check also covers all
-17,428 symbols in the diagnostic link.
+6,607,360 allocated bytes in each shifted ELF. The check also covers every
+symbol in the diagnostic link.
 
 `include/types.h` names the types whose retail meaning a current compiler does not share and selects each by
 compiler: `slong`/`ulong` for the EE's 64-bit `long`, `spointer`/`upointer` for an integer that holds an

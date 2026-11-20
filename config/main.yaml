@@ -15,7 +15,7 @@ options:
   extensions_path: tools/splat_ext
   build_path: build
   ld_script_path: build/SLUS_202.67.ld
-  symbol_addrs_path: [config/main.symbol_addrs.txt, config/main.disasm_addrs.txt, config/undefined_syms.txt]
+  symbol_addrs_path: [config/main.symbol_addrs.txt, config/main.disasm_addrs.txt]
   reloc_addrs_path: config/main.reloc_addrs.txt
   undefined_funcs_auto_path: build/undefined_funcs_auto_main.txt
   undefined_syms_auto_path: build/undefined_syms_auto_main.txt

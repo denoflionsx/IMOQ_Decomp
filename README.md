@@ -130,6 +130,8 @@ Each pair resolves to the original target offset in the assembled VU program.
 Every target also has the retail size, type and visibility. At 89,466 sites
 its name and binding both agree. Another 36,343 sites differ only in a
 compiler-assigned number in the target name and 24 only in binding.
+Startup loads its stack address, stack size and heap size from the linker.
+The native and GNU builds pass the configured values to the EE kernel.
 The ELF's general-register usage mask matches retail, including the kernel
 exception handler's use of `$k0`. Its floating-point mask records registers
 0 through 26. Retail also records registers 27 through 31.

@@ -575,8 +575,16 @@ effect's compiled `.init` ends eight bytes short of it.
 addends; `-mno-pdr` disables procedure descriptors. `mwld.py` removes GNU-only metadata
 and empty sections, and stages flat filenames for the LCF. Every reference resolves
 by its retail name; the link takes no aliases.
-The only fixed address is the shared linker constant in `config/undefined_syms.txt`
-(`_stack_size`); Splat's `undefined_*_auto` lists are not link inputs.
+The three EE startup settings in `config/undefined_syms.txt` are absolute.
+`_stack_size` sets the initial stack size to 32 KiB. The `0xFFFFFFFF` defaults
+for `_stack` and `_heap_size` let the kernel select the bounds. Sony's SDK 2.4.2
+startup assembly loads all three settings through HI16/LO16 pairs. Relinking
+with a stack address of `0x01FE8000` and a heap size of `0x00100000` changes
+only the four intended instruction operands in both native and GNU builds.
+The linker also supplies the stack size to the game's accessor. Splat reads
+the retail stack-size value from the main symbol map so changing the startup
+settings leaves the reference disassembly intact.
+Splat's `undefined_*_auto` lists are excluded from the link.
 Unknown references, address conflicts, and linker warnings fail.
 Main resolves overlay code and data through the joint link.
 

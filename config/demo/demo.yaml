@@ -13,7 +13,7 @@ options:
   src_path: src
   build_path: build
   ld_script_path: build/DEMO.PRG.ld
-  symbol_addrs_path: [config/demo/demo.symbol_addrs.txt, config/main.symbol_addrs.txt, config/undefined_syms.txt]
+  symbol_addrs_path: [config/demo/demo.symbol_addrs.txt, config/main.symbol_addrs.txt]
   reloc_addrs_path: config/demo/demo.reloc_addrs.txt
   undefined_funcs_auto_path: build/undefined_funcs_auto_demo.txt
   undefined_syms_auto_path: build/undefined_syms_auto_demo.txt
