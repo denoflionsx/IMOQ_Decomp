@@ -3886,10 +3886,10 @@ of all 463 file entries, all 153 type signatures, and the code and relocations
 of all four retained functions. The vector insertion and `logic_error::what`
 also reproduce their function records. Both implicit destructors appear as
 text symbols and have no separate function record in either object.
-All 63 file-scope variables occur in retail order. Of the 153 types, 52 retain
-their relative order. Of the 52 types identified by their file variables, 15
-retain their relative order. The supported January build produces 57 and 11,
-respectively.
+Both MSL compiler profiles emit all 63 file-scope variables in retail order.
+The November compiler preserves 52 of the 153 type signatures in relative
+order, and 15 of the 52 types identified by their file variables. The January
+compiler preserves 57 signatures and 11 of the variable-referenced types.
 
 `copy` and `copy_backward` use `!=` to compare iterators. The Metrowerks
 pointer overloads accept mutable and const input. Small, nonvolatile POD
@@ -4047,10 +4047,10 @@ relocations. The ten additional matches are the narrow and wide versions of
 `basic_streambuf::uflow` and `basic_filebuf`'s `uflow`, `pbackfail`, `read1` and
 `unshift`. The two compiler releases schedule branches and their delay slots
 differently in these functions. Both reproduce all four bodies linked into the
-game and all 146 function source paths. On the same sources the January compiler
-reproduces 134 complete function records and 102 complete row-address tables,
-compared with 137 and 106 for November. Both reproduce 67 complete tables of
-relative source lines.
+game and all 146 function source paths. The November compiler reproduces
+137 complete function records and all row addresses in 107 tables. The January
+compiler reproduces 134 records and 103 row-address tables. Both reproduce
+every column and relative source line in 68 tables.
 
 The nine remaining archive function records differ only in their end address.
 They belong to the two stream initializers, both `basic_filebuf::overflow`
