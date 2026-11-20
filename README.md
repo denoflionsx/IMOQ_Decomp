@@ -131,6 +131,9 @@ At 89,463 sites the target also has the retail name, size, binding, type and
 visibility. Another 36,343 sites differ only in a compiler-assigned number in
 the target name and 24 only in binding. Three refer to a section symbol at the
 address of the retail object.
+The ELF's general-register usage mask matches retail, including the kernel
+exception handler's use of `$k0`. Its floating-point mask records registers
+0 through 26. Retail also records registers 27 through 31.
 Run `python tools/verify_shift.py --delta 0x8000` to
 repeat a native shift. Gaps of 128 bytes, 32 KiB and 64 KiB pass every site,
 including the ten VU relocations. A separate 16-byte relink passes all five

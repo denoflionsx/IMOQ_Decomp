@@ -319,6 +319,16 @@ class Shift:
         require(self.new.elf.get_section_by_name('heap')['sh_addr'] == self.moved(self.old.elf.get_section_by_name('heap')['sh_addr']),
                 'incorrect heap origin')
 
+    def check_register_info(self):
+        sections = [link.elf.get_section_by_name('.reginfo') for link in (self.old, self.new)]
+        require(all(s is not None and s['sh_type'] == 'SHT_MIPS_REGINFO' and s['sh_size'] == 24 for s in sections),
+                'missing or malformed MIPS register information')
+        before, after = (struct.unpack('<6I', s.data()) for s in sections)
+        require(before[:5] == after[:5], 'MIPS register usage masks changed')
+        require((before[5], after[5]) == (self.old.symbol('_gp'), self.new.symbol('_gp')),
+                'MIPS register information does not name the linked global pointer')
+        self.counts['MIPS register masks'] = 5
+
     def check_rebased_elf(self):
         old, new = self.old.elf, self.new.elf
         expected = dict(old.header, e_entry=self.moved(old['e_entry']))
@@ -529,6 +539,7 @@ def main():
         check.check_boundaries(manifest, repo)
         check.generated_words(layout, manifest)
         check.check_images()
+        check.check_register_info()
         check.check_debug()
         if args.base is not None:
             check.check_rebased_elf()

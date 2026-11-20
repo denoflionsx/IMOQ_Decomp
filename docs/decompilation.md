@@ -597,6 +597,14 @@ filename, the source line and a counter. Retail keeps eight zero-valued
 current input produces nine symbols with one filename hash. No relocation
 references these symbols in either link. The original filenames are unknown.
 
+The native linker merges the MIPS register usage masks from the EE objects.
+The kernel TLB exception handler uses `$k0`. Preserving the assembler's
+`.reginfo` section gives the retail general-register mask, `0xF7FFFFFE`.
+GNU objcopy gives the original assembler's anonymous register-section symbol
+the name `.reginfo`. The staging step removes that unreferenced local label
+while keeping its section and masks. Linking the original EE compiler object
+for `abs` also leaves the label out of the final ELF.
+
 The two former GCMN voice-table bindings to
 private fellow14 and areab0 literals were false pointer detections: the words
 are voice-file offsets, as the `VOICE_DATA` fields and sound consumers show.

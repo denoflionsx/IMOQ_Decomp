@@ -160,7 +160,9 @@ relinks the original objects, including startup. It checks the ELF entry
 point, every program and section header, and every output symbol at the new
 base. Both modes check the five load images, relocation
 targets and encoded words, linker-generated boundaries, DWARF addresses, line
-tables and function catalogs against the baseline.
+tables and function catalogs against the baseline. The five register usage
+masks in the MIPS `.reginfo` section must stay fixed, and its global pointer
+must equal the new link's `_gp`.
 The verifier uses the linker's path recorded in `build/link.json`. It checks the
 22 VU address pairs directly against symbols in the `.DVP.overlay` input
 sections. The January ELF reproduces retail's undefined EE symbol entries

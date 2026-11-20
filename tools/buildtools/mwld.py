@@ -15,7 +15,7 @@ from tools.setup import JANUARY_LINKER_HASH, LINKER_HASH, file_matches
 from .elf_patcher import CROSS, objcopy, read_elf, rename_symbols, symbols
 
 OVERLAY_SUFFIX = '$overlay$'
-GNU_ONLY = ('.reginfo', '.MIPS.abiflags', '.gnu.attributes')
+GNU_ONLY = ('.MIPS.abiflags', '.gnu.attributes')
 PLACED = ('.text', '.data', '.rodata', '.sdata', '.sbss', '.bss', '.init', '.vudata')
 
 
@@ -31,16 +31,29 @@ def read_symbols(path):
     return defined, undefined
 
 
-def unused_sections(path):
-    """Empty default sections that the layout never places."""
+def staging_options(path, assembler_input):
+    """Keep linked sections and MIPS register masks when passing GNU objects to MWLD."""
     elf = read_elf(path.read_bytes())
-    used = {s['st_shndx'] for _, s in symbols(elf) if s['st_info']['type'] != 'STT_SECTION'}
+    entries = [symbol for _, symbol in symbols(elf)]
+    used = {s['st_shndx'] for s in entries if s['st_info']['type'] != 'STT_SECTION'}
     for section in elf.iter_sections():
         if section['sh_type'] in ('SHT_REL', 'SHT_RELA'):
             symtab = elf.get_section(section['sh_link'])
             used.update(symtab.get_symbol(rel['r_info_sym'])['st_shndx'] for rel in section.iter_relocations())
-    return [s.name for i, s in enumerate(elf.iter_sections())
+    drop = [s.name for i, s in enumerate(elf.iter_sections())
             if s.name in PLACED and s['sh_size'] == 0 and i not in used]
+    if assembler_input:
+        drop.extend(GNU_ONLY)
+    options = [argument for name in drop for argument in ('--remove-section', name)]
+    reginfo = elf.get_section_index('.reginfo')
+    if reginfo is not None and reginfo not in used and elf.get_section(reginfo)['sh_type'] == 'SHT_MIPS_REGINFO':
+        # GNU objcopy names the vendor assembler's anonymous section symbol.
+        # MWLD merges the actual register masks without needing this label.
+        named = [s for s in entries if s.name == '.reginfo']
+        if all(s['st_shndx'] == reginfo and s['st_info']['type'] == 'STT_SECTION' and
+               s['st_info']['bind'] == 'STB_LOCAL' for s in named):
+            options.extend(('--strip-symbol', '.reginfo'))
+    return options
 
 
 def read_fixed(path):
@@ -64,12 +77,10 @@ def stage(manifest, directory, scoped_overlays=False):
     for obj in objects:
         source, staged = Path(obj['path']), directory / obj['name']
         shutil.copyfile(source, staged)
-        drop = unused_sections(staged)
-        if obj['path'].startswith('build/asm/') or obj['path'].endswith('.s.o'):
-            drop = [*GNU_ONLY, *drop]
-        if drop:
-            objcopy(staged, [argument for name in drop for argument in ('--remove-section', name)],
-                    multidefs=multidefs[obj['target']])
+        assembler_input = obj['path'].startswith('build/asm/') or obj['path'].endswith('.s.o')
+        options = staging_options(staged, assembler_input)
+        if options:
+            objcopy(staged, options, multidefs=multidefs[obj['target']])
         exports, undefined = read_symbols(staged)
         tables[obj['name']] = exports, undefined
         visible[obj['target']].update(exports)
