@@ -134,7 +134,7 @@ void Desktop_control::SelectMode()
                     flg = 0;
                 }
             }
-            else if (check && StartFlg && (ccSys->pad[0].push & saveData->assignPADok) && !(ccSys->pad[0].push & 0x800)
+            else if (check && StartFlg && (ccSys->pad[0].push & saveData->assignPADok) && !(ccSys->pad[0].push & SCE_PADstart)
                 && eventMng->CheckOperate(dsel, 0) && eventMng->CheckOperate(dsel + 19, 0)) {
                 DrawFlg = 0;
                 NewMail = 0;

@@ -317,7 +317,7 @@ static int readMpeg(VideoDec* vd, ReadBuf* rb, StrFile* file)
 
     while (writerest > 4 && videoDecGetState(vd) != 3) {
         if (ccSys->pad[0].push && vd->mpeg.frameCount > 10) {
-            if (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel | 0x800)) {
+            if (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel | SCE_PADstart)) {
                 videoDecAbort(videoDec);
                 retFlag = -1;
             }

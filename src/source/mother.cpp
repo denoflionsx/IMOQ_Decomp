@@ -492,7 +492,7 @@ restart:
                         font->SetLocate(18.0f, 16.0f);
                         font->MakePacketStr((char*)"START button: Retun to game", 0);
                         font->SetColor(7);
-                        if (ccSys->pad[0].push & 0x800) {
+                        if (ccSys->pad[0].push & SCE_PADstart) {
                             break;
                         }
                     }

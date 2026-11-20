@@ -137,7 +137,7 @@ void ccStreamLoadPlay::WaitEnd()
                     goto cancel;
                 }
 
-                if ((ccsTbl[decodeNum].flag & 0x40) && (ccSys->pad[0].push & 0x800)) {
+                if ((ccsTbl[decodeNum].flag & 0x40) && (ccSys->pad[0].push & SCE_PADstart)) {
                     goto cancel;
                 }
             }

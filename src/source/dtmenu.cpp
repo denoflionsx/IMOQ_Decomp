@@ -479,7 +479,7 @@ void ccThDtMenu(void* data)
         ChangeMenu(dtMenu);
         switch (dtMenu->CheckMenuType()) {
         case -1:
-            if (game->enableReset && game->GetStatus() != 1 && (ccSys->pad[0].push & 0x800) && !dtMenu->forbid && eventMng->CheckOperate(11, 0)
+            if (game->enableReset && game->GetStatus() != 1 && (ccSys->pad[0].push & SCE_PADstart) && !dtMenu->forbid && eventMng->CheckOperate(11, 0)
                 && eventMng->CheckOperate(0x1C, 0)) {
                 dtMenu->OpenMenu(0);
             }
