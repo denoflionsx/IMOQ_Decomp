@@ -908,15 +908,14 @@ void ccBoss::Draw()
 void ccBoss::DrawParts(ccAnm* pa, int cf)
 {
     worldman->SetActiveLayer(1);
+
     if (cf) {
         if (affectColor) {
             ccDrawEnv::active->SetFogBlend(affectColorRate, affectColor);
-        }
-        else if (conditionColor) {
+        } else if (conditionColor) {
             ccDrawEnv::active->SetFogBlend(conditionColorRate, conditionColor);
         }
     }
-
     pa->Draw();
     ccDrawEnv::active->ResetFogBlend();
     worldman->SetActiveLayer(0);

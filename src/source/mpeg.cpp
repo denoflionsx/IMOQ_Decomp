@@ -1104,8 +1104,7 @@ int viBufRestartDMA(ViBuf* f)
             f->dmaStart = f->n - 1;
             f->dmaN++;
         }
-    }
-    else if ((index = getFIFOindex(f, (void*)f->env.d4madr)) != (index_next = getFIFOindex(f, (void*)d4madr_next))) {
+    } else if ((index = getFIFOindex(f, (void*)f->env.d4madr)) != (index_next = getFIFOindex(f, (void*)d4madr_next))) {
         d4tadr_next = VB_TAG_ADDR(index);
         d4qwc_next = (VB_DATA_ADDR(index) - d4madr_next) >> 4;
         id = (VB_WRAP_ADDR(f->env.d4madr) == VB_DATA_ADDR((f->dmaStart + f->dmaN) % f->n)) ? 0 : 3;

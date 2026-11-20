@@ -6674,8 +6674,7 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, float* scale)
         dirc[2] = ccGetDirc(posP, tposP);
         sceVu0CopyVector(eff->m_dirc, dirc);
         ccSeOn3D(0x63, pos);
-    }
-    else if (eff) {
+    } else if (eff) {
         delete eff;
         eff = 0;
     }

@@ -861,22 +861,19 @@ static int ccCheckTargetRange(ccChar* cmnd)
 
             if ((rd = cmnd->GetCmndDist()) <= 60.0f + plbase->width + base->width) {
                 ret = 1;
-            }
-            else if (rd <= base->width + (ds + plbase->width)) {
+            } else if (rd <= base->width + (ds + plbase->width)) {
                 sceVu0CopyVector(dircPl, pl->dirc);
                 dirc = 1.5707964f + (cmnd->cmndDirc - dircPl[2]);
                 if (dirc > 3.1415927f) {
                     dirc -= 6.2831855f;
-                }
-                else if (dirc < -3.1415927f) {
+                } else if (dirc < -3.1415927f) {
                     dirc += 6.2831855f;
                 }
 
                 ds = 1.2f;
                 if (dirc <= ds && dirc >= -ds) {
                     ret = 1;
-                }
-                else if (game->inBattle) {
+                } else if (game->inBattle) {
                     ds = 2.0f;
                     if (dirc <= ds && dirc >= -ds) {
                         ret = 2;
@@ -912,8 +909,7 @@ static int ccCheckTargetRange(ccChar* cmnd)
                 dirc = 1.5707964f + (cmnd->cmndDirc - dircPl[2]);
                 if (dirc > 3.1415927f) {
                     dirc -= 6.2831855f;
-                }
-                else if (dirc < -3.1415927f) {
+                } else if (dirc < -3.1415927f) {
                     dirc += 6.2831855f;
                 }
 

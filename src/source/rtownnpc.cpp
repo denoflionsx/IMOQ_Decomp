@@ -512,8 +512,7 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
             }
             break;
         }
-    }
-    else if (ccsType < 41) {
+    } else if (ccsType < 41) {
         switch (ccsType) {
         case 39:
         case 40:
@@ -541,8 +540,7 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
             objHandR->SetModel(weaponR);
             break;
         }
-    }
-    else if (ccsType == 48) {
+    } else if (ccsType == 48) {
         objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
         objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
         ccsWeapon = ccStream::GetCCSAdrs(RtpcWeapon(lep->id));

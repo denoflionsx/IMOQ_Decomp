@@ -787,13 +787,11 @@ void ccChar::ConditionBattleEffect()
         }
 
         ccSetBeffToCondition(&condition, &eqp->beff);
-    }
-    else if (t & 0x60) {
+    } else if (t & 0x60) {
         ccEnemyParamData* dt = ccGetEnemyParam(base->id);
 
         ccSetBeffToCondition(&condition, &dt->beff);
-    }
-    else if (t & 0x80) {
+    } else if (t & 0x80) {
         ccBossParamData* dt = ccGetBossParam(base->id);
 
         ccSetBeffToCondition(&condition, &dt->beff);
@@ -3122,11 +3120,9 @@ int ccCheckConditionSkillSuccess(ccChar* t, int s)
     charType = t->GetType();
     if (charType & 7) {
         tot = &((ccSpcParam*)t->personality)->real.tolerance;
-    }
-    else if (charType & 0x60) {
+    } else if (charType & 0x60) {
         tot = &((ccEnemyParam*)t->personality)->real.tolerance;
-    }
-    else if (charType & 0x80) {
+    } else if (charType & 0x80) {
         tot = &((ccBossParam*)t->personality)->real.tolerance;
     }
     else {
@@ -3136,8 +3132,7 @@ int ccCheckConditionSkillSuccess(ccChar* t, int s)
     if ((unsigned int)(s - 156) <= 2 || (unsigned int)(s - 163) <= 2 || (unsigned int)(s - 169) <= 4 || s == 174) {
         if (tot->body >= 1000) {
             ret = 0;
-        }
-        else if (tot->body > rand() % 1000 + 100) {
+        } else if (tot->body > rand() % 1000 + 100) {
             ret = 0;
         }
     }
@@ -3145,8 +3140,7 @@ int ccCheckConditionSkillSuccess(ccChar* t, int s)
     if ((unsigned int)(s - 159) <= 3 || (unsigned int)(s - 166) <= 1 || s == 168) {
         if (tot->spirit >= 1000) {
             ret = 0;
-        }
-        else if (tot->spirit > rand() % 1000 + 100) {
+        } else if (tot->spirit > rand() % 1000 + 100) {
             ret = 0;
         }
     }

@@ -132,8 +132,7 @@ void ccMessage::Disp()
         kanjiAlpha += 24;
         if (kanjiAlpha < 0) {
             kanjiAlpha = 0;
-        }
-        else if (kanjiAlpha >= 128) {
+        } else if (kanjiAlpha >= 128) {
             kanjiAlpha = 128;
         }
         break;
@@ -254,8 +253,7 @@ void ccMessage::Disp()
         }
 
         window->DispPageCursol(0);
-    }
-    else if (cursol == 3) {
+    } else if (cursol == 3) {
         if (windowAlpha) {
             if (type == 5) {
                 window->SetPos(256.0f, 108.0f + y);
@@ -266,8 +264,7 @@ void ccMessage::Disp()
 
             window->DispPageCursol(1);
         }
-    }
-    else if (cursol == 4) {
+    } else if (cursol == 4) {
         window->SetColor(7);
         window->SetAlpha(kanjiAlpha);
         window->DispSelectCursol(22.0f + x, (16.0f + y) + (select + 2) * 21, 0x1A, select, kanjiAlpha, 3);

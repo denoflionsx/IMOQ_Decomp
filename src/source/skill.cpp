@@ -1700,8 +1700,7 @@ int ccSkillModifyCondition(ccChar* caster, float* tPos, int tType, int skillID, 
         ccTransPosW2P(s->pos0, tPos);
         if (tType & 6) {
             cmnd = cmndPcRoot;
-        }
-        else if (tType & 0xE0) {
+        } else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
         }
         else {
@@ -1762,12 +1761,10 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         if ((charType & 0x60) != 0) {
             baTemp = &((ccEnemyParam*)target->personality)->temp;
             baTime = &((ccEnemyParam*)target->personality)->time;
-        }
-        else if ((charType & 0x80) != 0) {
+        } else if ((charType & 0x80) != 0) {
             baTemp = &((ccBossParam*)target->personality)->temp;
             baTime = &((ccBossParam*)target->personality)->time;
-        }
-        else if ((charType & 7) != 0) {
+        } else if ((charType & 7) != 0) {
             baTemp = &((ccSpcParam*)target->personality)->temp;
             baTime = &((ccSpcParam*)target->personality)->time;
         }

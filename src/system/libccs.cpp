@@ -2054,18 +2054,16 @@ static ccTscb* DroppedDebugPlayScene(ccStream* ccsc, unsigned int pri)
 
 void ccStream::PrtDebugStatus(int lx, int ly)
 {
+    // Status, frame and stream name share one advancing font cursor.
     font->SetColor(7);
     font->SetLocate(lx, ly);
     if (state & 0x20) {
         font->MakePacketStr("  END(", 0);
-    }
-    else if (ctrl & 1) {
+    } else if (ctrl & 1) {
         font->MakePacketStr("PAUSE(", 0);
-    }
-    else {
+    } else {
         font->MakePacketStr(" PLAY(", 0);
     }
-
     font->MakeNum(0, 4, frameNow);
     font->MakePacketStr(")", 0);
     font->MakePacketStr(ccsName, 0);

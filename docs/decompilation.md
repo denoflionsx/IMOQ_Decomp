@@ -1790,7 +1790,7 @@ All 4,612 compilation units and 4,397 line tables appear in retail order, and
 each line table starts at its retail PC. Twenty-nine tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 559 tables match.
+the zero end marker. Under that comparison, 561 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
@@ -2140,6 +2140,14 @@ line, including `SelectXY`, the three item-list builders and
 dependencies first places 119 of the file's types in relative retail order.
 The compiler keeps its previous names for every linked literal. Of the types identified
 by their file variables, 30 retain their relative order.
+
+In fourteen more functions, retail puts a closing brace and the following
+`else` on the same source row. That layout recovers all fourteen row-address
+sequences. `ccBoss::DrawParts`
+and `ccStream::PrtDebugStatus` also reproduce the relative source lines.
+The spike-rain constructor and draw routine share four states. A spike waits
+for its interval, flies toward its target, fades, and then stops drawing.
+The state names are inferred from these transitions.
 
 The ice missile and bright magic square constructors both build a palette name
 in a 32-byte buffer and look up a `ccClutChunk` in their effect stream. The

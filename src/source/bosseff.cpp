@@ -4902,6 +4902,13 @@ void ccBossEffAuraGenerator::Draw()
     sceVu0CopyVector(m_gp->pos, m_targetChar->pos);
 }
 
+enum {
+    SpikeWaiting,
+    SpikeFlying,
+    SpikeFading,
+    SpikeFinished
+};
+
 ccBossEffSpikeRain::ccBossEffSpikeRain(ccChar* ch, ccChar* master, ccBossEffSpikeRainCB funcCB)
 {
     int i;
@@ -4938,7 +4945,7 @@ ccBossEffSpikeRain::ccBossEffSpikeRain(ccChar* ch, ccChar* master, ccBossEffSpik
     for (i = 0; i < 32; tbl++, i++) {
         tbl->spike.Init(spikeChunk);
         tbl->transparency = 1.0f;
-        tbl->status = 0;
+        tbl->status = SpikeWaiting;
         tbl->interval = i * 60 / 32;
         tbl->rot = 0.0f;
         ClearVector(offset);
@@ -4980,19 +4987,18 @@ void ccBossEffSpikeRain::Draw()
     sceVu0FVECTOR tpos;
     float rotX;
     float rotZ;
-    int bAllEnd;
+    int bAllEnd = 1;
     sceVu0FVECTOR offset;
     float t;
 
-    bAllEnd = 1;
     sceVu0CopyVector(tpos, m_tpos);
     ccTransPosW2P(tposP, tpos);
     if (!ccCheckTarget(m_targetChar) || m_targetChar->condition.dead) {
         tbl = m_spikeTbl;
         i = 32;
         while (i--) {
-            if (tbl->status != 3) {
-                tbl->status = 2;
+            if (tbl->status != SpikeFinished) {
+                tbl->status = SpikeFading;
             }
 
             tbl++;
@@ -5002,7 +5008,7 @@ void ccBossEffSpikeRain::Draw()
     i = 32;
     tbl = m_spikeTbl;
     while (i--) {
-        if (tbl->status == 3) {
+        if (tbl->status == SpikeFinished) {
             tbl++;
             continue;
         }
@@ -5020,16 +5026,16 @@ void ccBossEffSpikeRain::Draw()
         tbl->spike.SetTransparency(tbl->transparency);
         SetFrameMatrix(&tbl->spike, mat);
         tbl->spike.Draw();
-        if (tbl->status == 0) {
+        if (tbl->status == SpikeWaiting) {
             if (tbl->interval-- < 0) {
                 tbl->interval = 0;
-                tbl->status = 1;
+                tbl->status = SpikeFlying;
                 if (i == 31) {
                     ccSeOn3DNote(57, tbl->pos, 57);
                 }
             }
         }
-        else if (tbl->status == 1) {
+        else if (tbl->status == SpikeFlying) {
             ccTransPosW2P(posP, tbl->pos);
             if (ccGetDist3D(posP, tposP) > 50.0f) {
                 ClearVector(offset);
@@ -5043,18 +5049,17 @@ void ccBossEffSpikeRain::Draw()
                 ccTransPosP2W(tbl->pos, posP);
             }
             else {
-                tbl->status = 2;
+                tbl->status = SpikeFading;
                 if (m_funcCB) {
                     m_funcCB(m_targetChar, tbl->pos, i);
                 }
             }
-        }
-        else if (tbl->status == 2) {
+        } else if (tbl->status == SpikeFading) {
             t = tbl->transparency;
             t -= 0.06666667f;
             if (t < 0.0f) {
                 t = 0.0f;
-                tbl->status = 3;
+                tbl->status = SpikeFinished;
             }
 
             tbl->transparency = t;
