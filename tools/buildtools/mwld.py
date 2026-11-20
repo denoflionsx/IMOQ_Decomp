@@ -8,9 +8,10 @@ import shutil
 import subprocess
 from bisect import bisect_left
 from collections import Counter
+from itertools import groupby
 from pathlib import Path
 
-from tools.setup import LINKER_HASH, file_matches
+from tools.setup import JANUARY_LINKER_HASH, LINKER_HASH, file_matches
 from .elf_patcher import CROSS, objcopy, read_elf, rename_symbols, symbols
 
 OVERLAY_SUFFIX = '$overlay$'
@@ -51,7 +52,7 @@ def read_fixed(path):
     return fixed
 
 
-def stage(manifest, directory):
+def stage(manifest, directory, scoped_overlays=False):
     objects = manifest['objects']
     fixed, multidefs = {}, {}
     for target, info in manifest['targets'].items():
@@ -80,13 +81,35 @@ def stage(manifest, directory):
         exports, undefined = tables[obj['name']]
         unresolved.update(undefined - defined)
         # Else MWLD binds duplicate inline names to the first overlay.
-        if obj['target'] != 'main':
+        if not scoped_overlays and obj['target'] != 'main':
             rename_symbols(directory / obj['name'], {name: f'{name}{OVERLAY_SUFFIX}{obj["target"]}' for name in (exports | undefined) & shared})
     fixed = {name: values for name, values in fixed.items() if name in unresolved}
     conflicts = {name: values for name, values in fixed.items() if len(values) > 1}
     if conflicts:
         raise ValueError(f'conflicting fixed addresses: {sorted(conflicts)[:10]}')
     return {name: values.pop() for name, values in fixed.items()}
+
+
+def linker_inputs(manifest, scoped_overlays):
+    order = list(manifest.get('input_order', (obj['name'] for obj in manifest['objects'])))
+    if not scoped_overlays:
+        return order
+    owners = {obj['name']: obj['target'] for obj in manifest['objects']}
+    if len(order) != len(owners) or set(order) != set(owners):
+        raise ValueError('input_order must contain every staged object exactly once')
+    groups = [(target, list(names)) for target, names in groupby(order, key=owners.__getitem__)]
+    targets = [target for target, _ in groups]
+    if not targets or targets[0] != 'main' or len(targets) != len(set(targets)):
+        raise ValueError('scoped overlay inputs require main first and one contiguous group per target')
+    result = []
+    for index, (target, names) in enumerate(groups):
+        if index:
+            if index == 1:
+                # 0xff is the documented overlay-group base meaning after main.
+                result += ['-overlaygroup', 'overlays,0xff']
+            result += ['-overlay', manifest['targets'][target]['basename']]
+        result += names
+    return result
 
 
 def write_maps(xmap, elf_path, manifest, out):
@@ -155,15 +178,23 @@ def main():
     parser.add_argument('--wibo', required=True)
     parser.add_argument('lcf', type=Path)
     args = parser.parse_args()
-    if not file_matches(Path(args.linker), LINKER_HASH):
-        parser.exit(1, 'MWLD 2.4 checksum mismatch; run tools/setup.py\n')
+    if file_matches(Path(args.linker), JANUARY_LINKER_HASH):
+        scoped_overlays = True
+    elif file_matches(Path(args.linker), LINKER_HASH):
+        scoped_overlays = False
+    else:
+        parser.exit(1, 'MWLD checksum mismatch; run tools/setup.py\n')
     manifest = json.loads(args.lcf.with_suffix('.json').read_text())
+    try:
+        inputs = linker_inputs(manifest, scoped_overlays)
+    except ValueError as error:
+        parser.error(str(error))
     out = args.lcf.parent
     directory = out / 'link'
     if directory.exists():
         shutil.rmtree(directory)
     directory.mkdir(parents=True)
-    fixed = stage(manifest, directory)
+    fixed = stage(manifest, directory, scoped_overlays)
     layout = args.lcf.read_text()
     # The layout's own symbols need no fixed address.
     derived = set(re.findall(r'^\t\t(\w+) = ', layout, re.M))
@@ -174,7 +205,7 @@ def main():
     elf, xmap = basename + '.elf', basename + '.xMAP'
     command = [str(Path(args.wibo).resolve()), str(Path(args.linker).resolve()), '-nostdlib', '-main', 'ENTRYPOINT',
                '-nodead', '-g', '-map', '-o', elf, 'link.lcf',
-               *manifest.get('input_order', (obj['name'] for obj in manifest['objects']))]
+               *inputs]
     result = subprocess.run(command, cwd=directory, env=os.environ | {'MWCIncludes': '.'}, capture_output=True, text=True)
     messages = result.stdout + result.stderr
     if messages:

@@ -11,8 +11,9 @@ from pathlib import Path
 from elftools.elf.constants import SH_FLAGS
 from elftools.elf.elffile import ELFFile
 
-from dwarf1 import (ATTRIBUTE_GLOBAL_REFERENCES, ATTRIBUTE_HIGH_PC, ATTRIBUTE_LANGUAGE, ATTRIBUTE_LOW_PC, ATTRIBUTE_RESTORE_SP, ATTRIBUTE_STMT_LIST,
-                    DwarfInfo, TAG_GLOBAL_FUNCTION, TAG_LOCAL_FUNCTION, excess_unreferenced_arrays, file_type_graph, file_type_rotation, function_reference_sites,
+from dwarf1 import (ATTRIBUTE_GLOBAL_REFERENCES, ATTRIBUTE_HIGH_PC, ATTRIBUTE_LANGUAGE, ATTRIBUTE_LOW_PC, ATTRIBUTE_MEMBER, ATTRIBUTE_RESTORE_SP,
+                    ATTRIBUTE_SIBLING, ATTRIBUTE_STMT_LIST, DwarfInfo, TAG_COMPILE_UNIT, TAG_GLOBAL_FUNCTION, TAG_LOCAL_FUNCTION, TAG_MW_OVERLAY,
+                    excess_unreferenced_arrays, file_type_graph, file_type_rotation, function_reference_sites,
                     named_definition_multisets, ordered_graph, referenced_types, type_definition_sequences, verify_type_mapping)
 
 
@@ -68,7 +69,7 @@ def compare_relocations(reference_path, build_path):
         built_sites = [row[:2] for row in rebuilt]
         shared = sum((Counter(sites) & Counter(built_sites)).values())
         ordered = sum(a == b for a, b in zip(sites, built_sites))
-        # Retail leaves some VU symbols undefined. Their binding can only be checked in the rebuilt link.
+        # verify_shift.py checks the retail undefined VU operands against the input program's symbols.
         defined = Counter(row for row in retail if row[2] is not None)
         matched_targets = sum((defined & Counter(rebuilt)).values())
         target_count = sum(defined.values())
@@ -110,6 +111,8 @@ def compare_function_symbols(reference_path, build_path, list_differences):
 
 UNIT_HEADER = re.compile(r'^/\*\n    Compile unit: ([^\n]+)\n    Producer: ([^\n]+)\n    Language: ([^\n]+)\n'
                          r'(?:    Code range: (0x[0-9A-Fa-f]+) -> (0x[0-9A-Fa-f]+)\n)?\*/$', re.M)
+OVERLAY_HEADER = re.compile(r'^/\*\n    Overlay: ([^\n]+)\n    Overlay ID: (\d+)\n'
+                            r'    Code range: (0x[0-9A-Fa-f]+) -> (0x[0-9A-Fa-f]+)\n(?:    [^\n]*\n)*\*/$', re.M)
 
 
 def rendered_units(path):
@@ -117,20 +120,28 @@ def rendered_units(path):
     headers = list(UNIT_HEADER.finditer(dump))
     if not headers:
         raise ValueError(f'{path}: DTK reported no compilation units')
-    units = {'Functions': {}, 'Assembly': {}, 'Files': {}}
+    headers.extend(OVERLAY_HEADER.finditer(dump))
+    headers.sort(key=lambda header: header.start())
+    units = {'Functions': {}, 'Assembly': {}, 'Files': {}, 'Overlays': {}}
     for index, header in enumerate(headers):
-        filename, producer, language, start, end = header.groups()
-        if language == 'MwAsm':
-            group = units['Assembly']
-        elif start:
-            group = units['Functions']
+        limit = headers[index + 1].start() if index + 1 < len(headers) else len(dump)
+        if header.re is OVERLAY_HEADER:
+            filename, _, start, end = header.groups()
+            group = units['Overlays']
+            record = dump[header.start():limit].strip()
         else:
-            group = units['Files']
+            filename, producer, language, start, end = header.groups()
+            if language == 'MwAsm':
+                group = units['Assembly']
+            elif start:
+                group = units['Functions']
+            else:
+                group = units['Files']
+            record = (producer, language, dump[header.end():limit].strip())
         key = (filename, start, end)
         if key in group:
-            raise ValueError(f'{path}: ambiguous compilation unit {key}')
-        limit = headers[index + 1].start() if index + 1 < len(headers) else len(dump)
-        group[key] = (producer, language, dump[header.end():limit].strip())
+            raise ValueError(f'{path}: ambiguous DWARF record {key}')
+        group[key] = record
     return units
 
 
@@ -323,12 +334,43 @@ def compare_type_mappings(reference_info, reference_files, reference_functions, 
     return complete == with_functions == len(names) and len(shared) == len(reference_sites) == len(build_sites)
 
 
+def overlay_records(info):
+    units = [entry for entry in info.entries if entry.tag == TAG_COMPILE_UNIT]
+    identities = {entry.offset: (index, entry.name(), entry.value(ATTRIBUTE_LOW_PC), entry.value(ATTRIBUTE_HIGH_PC))
+                  for index, entry in enumerate(units)}
+    records, members = [], []
+    for entry in info.entries:
+        if entry.tag != TAG_MW_OVERLAY:
+            continue
+        attributes, targets = [], []
+        for attribute in entry.attributes:
+            value = attribute.value
+            if attribute.number == ATTRIBUTE_SIBLING and attribute.form == 2:
+                value = int.from_bytes(value, 'little') - entry.offset
+            elif attribute.number == ATTRIBUTE_MEMBER and attribute.form == 2:
+                offset = int.from_bytes(value, 'little')
+                if offset not in identities:
+                    raise ValueError(f'overlay member at {entry.offset:#x} refers to a non-compilation unit at {offset:#x}')
+                value = identities[offset]
+                targets.append(value)
+            attributes.append((attribute.number, attribute.form, value))
+        records.append((entry.end - entry.offset, attributes))
+        members.append(targets)
+    return records, members
+
+
 def compare_details(reference_sections, build_sections, type_directories, list_differences, rendered_changes):
     reference_info = DwarfInfo(reference_sections['.debug'])
     build_info = DwarfInfo(build_sections['.debug'])
     reference_files, reference_functions, reference_order, reference_lines = raw_units(reference_info, reference_sections.get('.line'))
     build_files, build_functions, build_order, build_lines = raw_units(build_info, build_sections.get('.line'))
-    complete = True
+    expected_records, expected_members = overlay_records(reference_info)
+    actual_records, actual_members = overlay_records(build_info)
+    matched = sum(left == right for left, right in zip(expected_records, actual_records))
+    member_matches = sum(left == right for expected, actual in zip(expected_members, actual_members) for left, right in zip(expected, actual))
+    print(f'Overlay debug records: {matched}/{len(expected_records)} identical, {len(actual_records)} in build, '
+          f'{member_matches}/{sum(map(len, expected_members))} compilation-unit references in retail position')
+    complete = expected_records == actual_records
     for label, expected, actual in [('Compilation units', reference_order, build_order), ('Line tables', list(reference_lines), list(build_lines))]:
         matched = sum(left == right for left, right in zip(expected, actual))
         print(f'{label} (link order): {matched}/{len(expected)} in retail position, {len(actual)} in build')

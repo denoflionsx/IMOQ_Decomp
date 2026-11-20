@@ -22,6 +22,19 @@ supplies the assembler for `modff`. Setup also installs the DTL-S13010 SDK's
 assembler. It adds the SDK's VU assembler, `ee-dvp-as`, as
 parappa2 ships it, to the DTL-S13010 package, whose loader runs it.
 
+For retail overlay debug records, install the January 15, 2002 linker from your
+CodeWarrior for PlayStation 2 3.01 installation. Use the `mwldps2.exe` in its
+Command Line Tools directory. Setup verifies the executable's SHA-256 before
+copying it into the local toolchain.
+
+```sh
+MWLDPS2_JANUARY='/path/to/Command Line Tools/mwldps2.exe' python tools/setup.py
+```
+
+Configuration selects the January linker when installed. The downloaded
+December 2000 linker also builds all five images. Select either explicitly
+with `--linker-profile january` or `--linker-profile december`.
+
 MWCC 3.0.1 runs as [mwccps2-recomp](https://github.com/denoflionsx/mwccps2-recomp)'s
 extension build: the pinned exe with its additions merged in, and otherwise the
 original's code. Setup clones the recomp at `RECOMP_COMMIT` (you need access to
@@ -121,6 +134,11 @@ DWARF 1 records, source line tables, and per-image function catalogs into the EL
 Configuration derives the linker's object order from the input order within each
 section. Overlay objects retain their code-image ownership when main holds their
 small data. This order controls the linked debug records and relocation tables.
+The January linker associates each overlay's inputs with its output filename
+using `-overlaygroup` and `-overlay`. This preserves the two overlay-local
+`ccKanji` constructors and all 3,283 DWARF references to overlay compilation
+units. The December linker uses qualified names for the constructors and
+writes object filenames into the four overlay records.
 
 The ELF has empty overlay sections, as in retail; the `.rom` files contain the
 matching load images. GNU-style `.map` files provide ROM offsets for the diff tools.
@@ -143,6 +161,12 @@ point, every program and section header, and every output symbol at the new
 base. Both modes check the five load images, relocation
 targets and encoded words, linker-generated boundaries, DWARF addresses, line
 tables and function catalogs against the baseline.
+The verifier uses the linker's path recorded in `build/link.json`. It checks the
+22 VU address pairs directly against symbols in the `.DVP.overlay` input
+sections. The January ELF reproduces retail's undefined EE symbol entries
+for those 21 VU labels and `_stack_size`. Startup passes the resolved stack
+size to `SetupThread`. MWLD omits the linker constant from the final relocation
+table.
 
 The requested delta is also the expected movement of each address after
 startup. The current link requires a multiple of `0x80` for uniform movement.

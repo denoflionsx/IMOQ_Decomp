@@ -3,6 +3,7 @@
 import hashlib
 import io
 import os
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -88,6 +89,8 @@ RECOMP_ENVIRONMENT = 'MWRECOMP_EXT=line_path,stale_hascall\nMWRECOMP_HASCALL=off
 LINKER = 'tools/toolchain/mwldps2-2.4-001213/mwldps2.exe'
 LINKER_URL = 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-2.4-001213.tar.gz'
 LINKER_HASH = '9d161412e67bb96d3b0c6f75b89eb9ebc2b7601215cbd2565c6cb814c40e2737'
+JANUARY_LINKER = 'tools/toolchain/mwldps2-3.0.1-020115/mwldps2.exe'
+JANUARY_LINKER_HASH = '4bb045bef33563885cdf6e996d1da57acedc815200b6a31978afd57938a07fca'
 # The SDK's VU assembler, as parappa2 ships it; it runs on the DTL-S13010 package's loader.
 DVP_ASSEMBLER = 'tools/toolchain/ee-gcc2.9-dtls13010/bin/ee-dvp-as'
 DIFF_URL = 'https://raw.githubusercontent.com/simonlindholm/asm-differ/0dd09af8f8008f1f880327cf0aca3b26d2562ea2/'
@@ -189,6 +192,14 @@ def extract_changed(archive, directory, members=None):
 def main():
     if not Path('configure.py').is_file():
         raise SystemExit('Run from the repository root.')
+    january = os.environ.get('MWLDPS2_JANUARY')
+    if january:
+        if not file_matches(Path(january), JANUARY_LINKER_HASH):
+            raise ValueError('MWLDPS2_JANUARY must name the January 15, 2002 mwldps2.exe from CodeWarrior 3.01')
+        destination = Path(JANUARY_LINKER)
+        if not file_matches(destination, JANUARY_LINKER_HASH):
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(january, destination)
     packages = [(profile['compiler'], profile['url'], profile['archive_hash'], profile['compiler_hash'], f'MWCC {version}')
                 for version, profile in MWCC_TOOLCHAINS.items()]
     package = MWCC_TOOLCHAINS['3.0.1']

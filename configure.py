@@ -19,7 +19,7 @@ from splat.scripts import split
 from splat.util import symbols
 from tools.buildtools.elf_patcher import CROSS, read_elf, read_symbol_names, restore_names, symbols as elf_symbols
 from tools.buildtools.mwcc import source_lines
-from tools.setup import DVP_ASSEMBLER, GCC_TOOLCHAINS, LINKER, MW_ASSEMBLER, MWCC_TOOLCHAINS
+from tools.setup import DVP_ASSEMBLER, GCC_TOOLCHAINS, JANUARY_LINKER, LINKER, MW_ASSEMBLER, MWCC_TOOLCHAINS
 
 TARGETS = {
     'main': 'SLUS_202.67', 'gcmn': 'GCMN.PRG', 'demo': 'DEMO.PRG',
@@ -705,7 +705,7 @@ def linker_input_order(layouts, objects):
     return names
 
 
-def build_link(ninja, layouts):
+def build_link(ninja, layouts, linker):
     # The heap follows the largest image, as retail's empty `heap` section does.
     regions = ', '.join(layout['info']['section'] for layout in layouts)
     lcf = ['MEMORY', '{', *(f'\t{layout["memory"]}' for layout in layouts),
@@ -732,13 +732,13 @@ def build_link(ninja, layouts):
                 multidefs[section].add(symbol.name)
     for info in targets.values():
         info['multidefs'] = sorted(multidefs[info['section']])
-    manifest = dict(objects=list(objects.values()), targets=targets, input_order=linker_input_order(layouts, objects))
+    manifest = dict(objects=list(objects.values()), targets=targets, input_order=linker_input_order(layouts, objects), linker=linker)
     write_file('build/link.json', json.dumps(manifest, indent=1) + '\n')
     infos = targets.values()
     main = targets['main']
     outputs = [f'build/{info["basename"]}.{suffix}' for info in infos for suffix in ('rom', 'map')]
     extra = sorted({path for info in infos for path in info['fixed']})
-    tools = [LINKER, WIBO, CROSS + 'objcopy', 'tools/buildtools/mwld.py', 'tools/setup.py', PATCHER, 'build/link.json']
+    tools = [linker, WIBO, CROSS + 'objcopy', 'tools/buildtools/mwld.py', 'tools/setup.py', PATCHER, 'build/link.json']
     ninja.build(f'build/{main["basename"]}.elf', 'mwld', 'build/link.lcf', implicit=list(objects) + extra + tools,
                 implicit_outputs=outputs + [f'build/{main["basename"]}.xMAP'])
     for target, info in targets.items():
@@ -755,7 +755,13 @@ def build_objdiff_objects(units):
     print(f'Prepared {len(units)} objdiff reference objects.')
 
 
-def configure(noclean, objdiff, modern):
+def configure(noclean, objdiff, modern, linker_profile=None):
+    if linker_profile is None:
+        linker_profile = 'january' if Path(JANUARY_LINKER).is_file() else 'december'
+    linker = {'january': JANUARY_LINKER, 'december': LINKER}[linker_profile]
+    if not Path(linker).is_file():
+        raise SystemExit(f'Missing {linker}. See docs/build.md for the {linker_profile} linker profile.')
+    print(f'Using {linker_profile} MWLD: {linker}')
     asm_labels.cache_clear()
     symbol_names.cache_clear()
     source_path.cache_clear()
@@ -795,7 +801,7 @@ def configure(noclean, objdiff, modern):
         gcc_command = ('$python -m tools.buildtools.ee_gcc --compiler $gcc --cpp $gcc_cpp --assembler $gcc_as '
                        '--assembler-cpu $gcc_as_cpu $source_dir --source $in --output $out --raw $raw -- $flags $link_command')
         ninja.rule('ee_gcc', gcc_command, description='EE GCC $in', depfile='$out.d', deps='gcc')
-        ninja.rule('mwld', f'$python -m tools.buildtools.mwld --linker {LINKER} --wibo {WIBO} '
+        ninja.rule('mwld', f'$python -m tools.buildtools.mwld --linker {linker} --wibo {WIBO} '
                    '$in', description='MWLD $out')
         ninja.rule('sha1sum', 'sha1sum -c $in && touch $out', description='CHECK $in')
         ninja.build('build/iso.ok', 'sha1sum', 'config/iso.sha1', implicit=[f'iso/{b}' for b in TARGETS.values()])
@@ -840,7 +846,7 @@ def configure(noclean, objdiff, modern):
         commands = []
         for context in contexts:
             commands += build_units(ninja, context, owned_sections, retail_names, units)
-        build_link(ninja, [target_layout(c['target'], c['basename'], c['entries'], c['linked']) for c in contexts])
+        build_link(ninja, [target_layout(c['target'], c['basename'], c['entries'], c['linked']) for c in contexts], linker)
         if modern:
             build_modern(ninja, [Path(command['file']) for command in commands])
         ninja.default(['build/iso.ok'] + [f'build/{basename}.rom.ok' for basename in TARGETS.values()])
@@ -868,7 +874,9 @@ if __name__ == '__main__':
     parser.add_argument('-modern', '--modern', action='store_true', help='add the `modern` target: non-matching objects from a current GCC')
     parser.add_argument('--msl-profile', choices=('november', 'january'), default='november',
                         help='compile iostream with November MWCC and Wine or January MWCC and Wibo')
+    parser.add_argument('--linker-profile', choices=('january', 'december'),
+                        help='select MWLD (default: January 2002 when installed, otherwise December 2000)')
     args = parser.parse_args()
     if args.msl_profile == 'january':
         MWCC_UNITS['msl/iostream'] = dict(version='3.0.1')
-    configure(args.noclean or args.objdiff, args.objdiff, args.modern)
+    configure(args.noclean or args.objdiff, args.objdiff, args.modern, args.linker_profile)

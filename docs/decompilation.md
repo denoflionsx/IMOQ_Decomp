@@ -535,7 +535,24 @@ copies. Link copies retain native metadata, export statics referenced by assembl
 and remove sections owned by assembly. Referenced file-local definitions cannot be
 discarded. Unused inline copies and unowned vtables are removed; retained calls
 resolve to their owner. GNU objcopy demotes binding 13, so copying and renaming restore it.
-Duplicate overlay definitions receive an image suffix; maps retain original names.
+The December 2000 linker needs an image suffix on duplicate overlay definitions.
+The January 2002 linker accepts the input objects in one overlay group with a
+separate `-overlay` option for each overlay. Both copies of `__ct__7ccKanjiFv`
+then retain their original name and multiple-definition binding. The DEMO copy
+is at `0x403600` and the DESKTOP copy is at `0x404380`.
+
+January MWLD also emits four DWARF overlay records with the retail IDs, names,
+address ranges and compilation-unit references. In order, GCMN has 2,871
+references, DEMO has 132, DESKTOP has 227 and TOPPAGE has 53. Each reference
+selects its original compilation unit. The December linker emits input object
+filenames in those records.
+
+With the January linker, the retail `.debug` section contains 13,319,143 bytes
+and the reconstruction contains 13,318,708. Fourteen unreferenced array entries
+account for 517 missing bytes. Four belong to `system.cpp`, six to `fractal.cpp`
+and one each to `libccs2.cpp`, `menuwin.cpp`, `effect.cpp` and `effect2.cpp`.
+The extra `message` locals in `BOOK::Disp03` and `BOOK::Disp04` add 41 bytes
+each. Every other compilation unit has the retail record count and byte length.
 
 The link copy preserves compiler-local functions unless linked assembly refers to
 them by name. This restores the retail binding of 331 function symbols across the
@@ -2986,7 +3003,7 @@ advances through the counted lines with `strchr`. Restoring those boundaries
 places all 23,104 compiler-generated literal objects at their retail addresses
 with their retail sizes.
 
-MWLD 2.4 is not established as the original linker version. `_gp`, overlay headers,
+The January 2002 MWLD reproduces the retail overlay debug format. `_gp`, overlay headers,
 initializer table starts, the empty exception table and the overlay address table are
 layout-derived. The initializer tables use compiler-owned `.ctor` entries, with each
 table's start and end derived from the first and last selected entries; layout padding

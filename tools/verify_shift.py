@@ -102,6 +102,20 @@ def word(data, offset):
     return struct.unpack_from('<I', data, offset)[0]
 
 
+def vu_offsets(repo, manifest):
+    offsets = defaultdict(set)
+    for obj in manifest['objects']:
+        if not obj['name'].endswith('.dsm.o'):
+            continue
+        with (repo / obj['path']).open('rb') as file:
+            elf = ELFFile(file)
+            sections = {index for index, section in enumerate(elf.iter_sections()) if section.name.startswith('.DVP.overlay.')}
+            for symbol in elf.get_section_by_name('.symtab').iter_symbols():
+                if symbol.name and symbol['st_shndx'] in sections:
+                    offsets[symbol.name].add(symbol['st_value'])
+    return offsets
+
+
 def relocated_word(value, kind, change, gp_change, source, new_source, low=None):
     if kind == 2:
         return (value + change) & 0xFFFFFFFF
@@ -168,7 +182,7 @@ class Shift:
                 f'{image} {source:#x} relocation {kind}: {actual:#010x}, expected {expected:#010x}')
         self.allowed[image][offset:offset + 4] = b'\1' * 4
 
-    def check_relocations(self, retail):
+    def check_relocations(self, retail, vu_addresses):
         original = relocations(retail)
         old, new = relocations(self.old.elf), relocations(self.new.elf)
         require(original.keys() == old.keys() == new.keys(), 'relocation image sets differ')
@@ -176,6 +190,7 @@ class Shift:
         for image, rows in old.items():
             require(len(rows) == len(new[image]) == len(original[image]), f'{image}: relocation count changed')
             pairs = low_pairs(rows)
+            paired_lows = set(pairs.values())
             for index, ((source, kind, _, symbol), other, reference) in enumerate(zip(rows, new[image], original[image])):
                 address, new_kind, _, new_symbol = other
                 require((address, new_kind) == (self.moved(source), kind), f'{image}: relocation order/site changed at {index}')
@@ -194,12 +209,24 @@ class Shift:
                 else:
                     require(target2 == self.symbol_value(symbol.name, target),
                             f'{image}: target binding changed for {symbol.name}')
-                require(symbol['st_shndx'] != 'SHN_UNDEF', f'unresolved native relocation: {symbol.name}')
                 if reference[3]['st_shndx'] == 'SHN_UNDEF':
+                    # MWLD resolves these operands from the VU program. The January
+                    # linker retains the retail undefined EE symbol in the REL table.
                     name = reference[3].name
-                    require(self.old.symbol(name) == self.new.symbol(name) < self.old.origins['main'],
-                            f'retail undefined VU binding moved: {name}')
+                    offsets = vu_addresses.get(name, set())
+                    require(name == symbol.name and len(offsets) == 1 and target == target2 == reference[3]['st_value'],
+                            f'{image}: missing or ambiguous VU binding for {name}')
+                    if kind == 5 and index in pairs:
+                        high = word(self.old.images[image], self.offset(image, source)) & 0xFFFF
+                        low = word(self.old.images[image], self.offset(image, pairs[index])) & 0xFFFF
+                        operand = (high << 16) + low - (0x10000 if low & 0x8000 else 0)
+                        require((operand & 0xFFFFFFFF) in offsets, f'{image}: wrong encoded VU address for {name} at {source:#x}')
+                        self.counts['resolved VU address pairs'] += 1
+                    else:
+                        require(kind == 6 and source in paired_lows, f'{image}: unpaired or unsupported VU relocation for {name}')
                     self.counts['retail undefined bindings'] += 1
+                else:
+                    require(symbol['st_shndx'] != 'SHN_UNDEF', f'unresolved native relocation: {symbol.name}')
                 self.check_word(image, source, kind, 0 if kind == 123 else target2 - target, pairs.get(index))
                 self.counts['relocations'] += 1
                 self.counts[f'relocation type {kind}'] += 1
@@ -427,7 +454,7 @@ def relink(repo, manifest, layout, delta, output, crt0):
     (output / 'link.lcf').write_text(layout)
     (output / 'link.json').write_text(json.dumps(frozen, indent=2) + '\n')
     command = [sys.executable, '-m', 'tools.buildtools.mwld', '--linker',
-               'tools/toolchain/mwldps2-2.4-001213/mwldps2.exe', '--wibo', 'tools/toolchain/wibo', str(output / 'link.lcf')]
+               manifest.get('linker', 'tools/toolchain/mwldps2-2.4-001213/mwldps2.exe'), '--wibo', 'tools/toolchain/wibo', str(output / 'link.lcf')]
     result = subprocess.run(command, cwd=repo, capture_output=True, text=True)
     (output / 'link.log').write_text(result.stdout + result.stderr)
     require(result.returncode == 0, f'isolated native link failed:\n{result.stdout}{result.stderr}')
@@ -498,7 +525,7 @@ def main():
         new = Link(output, manifest)
         check = Shift(old, new, cutoff, delta, names)
         with reference.open('rb') as file:
-            check.check_relocations(ELFFile(file))
+            check.check_relocations(ELFFile(file), vu_offsets(repo, manifest))
         check.check_boundaries(manifest, repo)
         check.generated_words(layout, manifest)
         check.check_images()

@@ -42,6 +42,9 @@ Run `python tools/verify_data.py --list` after a native
 build to see the remaining names and attributes.
 
 The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
+With the January 2002 MWLD, all four overlay debug records match in size,
+attribute order and form. All 3,283 member references identify the original
+compilation units in order.
 All 4,396 function units have their original paths and PC ranges. Decomp-toolkit
 renders 4,392 identically. Direct comparison of the DWARF attributes agrees
 after resolving references. All 4,396 stack-restore records match, including
@@ -56,10 +59,10 @@ Four function records differ in one local each.
 | `ccAI::ActInDungeon` | `bp` | `$s1` | `$v0` |
 
 The ELF symbol table places all 5,411 named functions in the original image,
-at the original address and size. Of these, 5,403 also have the retail name,
-binding and visibility. Six differ in binding. The two remaining entries
-are the `ccKanji` constructors in DEMO and DESKTOP, which the build names
-separately so each overlay calls its own copy.
+at the original address and size. With the January linker, 5,405 also have the
+retail name, binding and visibility. Six differ in binding. The `ccKanji`
+constructors in DEMO and DESKTOP share their retail name, and each overlay
+calls its own copy.
 
 All 23,104 compiler-generated literal objects have their retail addresses and sizes.
 Six also have their original compiler numbers, including all four exception-handler
@@ -121,7 +124,9 @@ function declarations and register locations alongside the `.debug` and `.line` 
 The five linked relocation tables reproduce all 125,833 retail entries in their
 original order, including each site's address and relocation type.
 All 125,789 sites with defined retail targets reference the same section and
-symbol base address. Run `python tools/verify_shift.py --delta 0x8000` to
+symbol base address. The remaining 44 references encode 22 instruction pairs.
+Each pair resolves to the original target offset in the assembled VU program.
+Run `python tools/verify_shift.py --delta 0x8000` to
 repeat a native shift. Gaps of 128 bytes, 32 KiB and 64 KiB pass every site,
 including the ten VU relocations. A separate 16-byte relink passes all five
 images and their debug records as alignment absorbs the gap partway through
