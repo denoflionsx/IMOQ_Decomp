@@ -303,14 +303,11 @@ void ccSaveSys::BootCheckProccess()
         case 2:
             if (chk0 == 3) {
                 result = 0x8029;
-            }
-            else if (chk1 == 3) {
+            } else if (chk1 == 3) {
                 result = 0x8029;
-            }
-            else if (chk0 == 1 || chk0 == 0) {
+            } else if (chk0 == 1 || chk0 == 0) {
                 result = 0x8028;
-            }
-            else if (chk1 == 1 || chk1 == 0) {
+            } else if (chk1 == 1 || chk1 == 0) {
                 result = 0x8028;
             }
 
@@ -2501,13 +2498,11 @@ void ccSaveData::AddFriendship(int sid, int num)
 {
     int lim[5] = { 1000, 250, 500, 750, 1000 };
     ccSpcParam* d;
-
     d = &spcParam[sid];
     d->friendship += num;
     if (d->friendship < 0) {
         d->friendship = 0;
-    }
-    else if (d->friendship > lim[volumeNum]) {
+    } else if (d->friendship > lim[volumeNum]) {
         d->friendship = lim[volumeNum];
     }
 }
@@ -2704,16 +2699,13 @@ int ccSaveData::CheckTradeCount(int charType, int id)
     ret = -1;
     if (charType & 4) {
         ret = pcTradeCount[id - 1];
-    }
-    else if (charType & 0x18) {
+    } else if (charType & 0x18) {
         if (id >= 30 && id < 66) {
             ret = pcTradeCount[id - 13];
-        }
-        else if (id >= 66 && id < 80) {
+        } else if (id >= 66 && id < 80) {
             ret = pcTradeCount[id - 13];
         }
     }
-
     return ret;
 }
 

@@ -1058,8 +1058,7 @@ void WORLD::DrawKeyObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, flo
             minimap->SetDrawPos(circleX - subx - KeyIconTBL[fieldType][fobj2[i]->idx].ofsx, circleY - suby - KeyIconTBL[fieldType][fobj2[i]->idx].ofsy);
             minimap->SetCenter(0.0f, 0.0f);
             minimap->MakePacket(0, 1);
-        }
-        else if (fobj2[i]->type == 2) {
+        } else if (fobj2[i]->type == 2) {
             minimap->SetTexPos(SubIconTBL[fieldType][fobj2[i]->idx].x, SubIconTBL[fieldType][fobj2[i]->idx].y, 1);
             minimap->SetSize(SubIconTBL[fieldType][fobj2[i]->idx].w, SubIconTBL[fieldType][fobj2[i]->idx].h);
             minimap->SetAlpha(64.0f * rate);
@@ -1091,8 +1090,7 @@ void WORLD::DrawSubObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, flo
                     minimap->SetDrawPos(circleX - subx - BaseIconTBL[fieldType][fobj[i][j]->idx].ofsx, circleY - suby - BaseIconTBL[fieldType][fobj[i][j]->idx].ofsy);
                     minimap->SetCenter(0.0f, 0.0f);
                     minimap->MakePacket(0, 1);
-                }
-                else if (fobj[i][j]->type == 4) {
+                } else if (fobj[i][j]->type == 4) {
                     minimap->SetTexPos(TreeIconTBL[fieldType][fobj[i][j]->idx].x, TreeIconTBL[fieldType][fobj[i][j]->idx].y, 1);
                     minimap->SetSize(TreeIconTBL[fieldType][fobj[i][j]->idx].w, TreeIconTBL[fieldType][fobj[i][j]->idx].h);
                     minimap->SetCenter(TreeIconTBL[fieldType][fobj[i][j]->idx].ofsx, TreeIconTBL[fieldType][fobj[i][j]->idx].ofsy);
@@ -3025,15 +3023,13 @@ void WORLD::AddCenter(float x, float y)
     field->flagy = skip;
     if (!(ofs_x <= field->maxx)) {
         ofs_x += field->minx - field->maxx;
-    }
-    else if (ofs_x < field->minx) {
+    } else if (ofs_x < field->minx) {
         ofs_x += field->maxx - field->minx;
     }
 
     if (!(ofs_y <= field->maxy)) {
         ofs_y += field->miny - field->maxy;
-    }
-    else if (ofs_y < field->miny) {
+    } else if (ofs_y < field->miny) {
         ofs_y += field->maxy - field->miny;
     }
 }

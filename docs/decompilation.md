@@ -1783,7 +1783,7 @@ All 4,612 compilation units and 4,397 line tables appear in retail order, and
 each line table starts at its retail PC. Twenty-nine tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 552 tables match.
+the zero end marker. Under that comparison, 554 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
@@ -2120,6 +2120,11 @@ The player and rider versions of `PadLeverPower` truncate the stick magnitude
 before applying the dead zone. Both reproduce every relative source line, as
 do `ccPlayer::W2MPos` and `ccAI::ChangeMode`. These four functions and five
 other player, rider and AI methods reproduce every retail line address.
+
+The two world minimap object renderers, `WORLD::AddCenter` and three save-data
+methods also reproduce every retail line address. In `ccSaveData::AddFriendship`
+and `ccSaveData::CheckTradeCount`, the columns and relative source lines agree
+as well. Together these six functions lose ten extra row addresses.
 
 In `menu.cpp`, the same branch spelling removes 47 extra line addresses
 across 31 functions. Ten also reproduce every column and relative source
