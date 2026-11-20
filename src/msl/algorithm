@@ -123,7 +123,7 @@ template <class T> inline void swap(T& a, T& b)
 
 template <class OutputIterator, class Size, class T> inline OutputIterator fill_n(OutputIterator first, Size n, const T& value)
 {
-    for (; n > 0; --n, ++first) {
+    for (; n > 0; ++first, --n) {
         *first = value;
     }
 

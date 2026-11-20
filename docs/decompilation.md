@@ -3799,7 +3799,12 @@ elements use `memmove`, preserving overlapping ranges when copying left or
 copying backward to the right. Other elements use assignment, preserving
 volatile accesses and the source's const qualification. The allocator uses
 global placement new to construct elements, including types with their own
-allocation functions. The locale implementation and its character
+allocation functions. `fill_n` advances the output iterator before decrementing
+the count, as the period header does. All three calls discard the returned
+iterator. The period header declares a `void` return. Using that declaration
+here reduces the number of iostream types in retail order by complete
+definition from 40 to 39 and by file-variable identity from 16 to 13.
+The locale implementation and its character
 and conversion facets are defined in `localeimp`, `ctype` and `codecvt`.
 As in the period header, `locale` declares `facet` and `id` and defines both
 classes immediately after its own definition.
