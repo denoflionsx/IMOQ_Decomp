@@ -2238,6 +2238,18 @@ signatures and multiplicities. The stable Wibo build reproduces six entries
 in relative order. Three Windows builds with identical arguments and output
 paths produced two different type orders, each different from the archive's.
 
+Read-only traces of the original January compiler locate each type within a
+backing allocation obtained from `GlobalAlloc`. Only address bits 2 through 11
+select the bucket, so shifting an allocation by a whole page preserves its
+buckets. Replaying the writer with the observed offsets and alias references
+shows that moving a single allocation could produce the full retail order in
+`evWav1` and `ringbuff`. The two units require different offsets modulo 4 KiB.
+The eight `MSLstring` types span three allocations and require more than a
+common shift. In `voicetbl`, all 41 types occupy one allocation and have no
+aliases. The 40 arrays occur in the correct circular order, but `VOICE_DATA`
+sits between different arrays in retail. Recovering that order also requires
+a change in the placement of types *within* the allocation.
+
 The original January and November IDE compiler plug-ins also compiled all 213
 game and engine files in project order, using each file's configured options
 and precompiled prefix. On the same source revision, the command-line build
