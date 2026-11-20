@@ -66,8 +66,7 @@ segments:
   - [0xb9e0, cpp, mw/MWRTTI]
   - [0xba40, cpp, mw/newarrop]
   - [0xba60, cpp, mw/NMWException]
-  - [0xbd20, c, mw/globdest]
-  - [0xbd50, c, mw/__initialize_cpp_rts]
+  - [0xbd20, cpp, mw/StaticInitializers]
   - [0xbdb0, cpp, mw/__DecodeNumber]
   - [0xbef0, cpp, mw/ExceptionHandler]
   - [0xd2c0, cpp, mw/ExceptionHandlerTS]
@@ -1013,7 +1012,7 @@ segments:
   - {start: 0x278880, type: o, vram: 0x378e80, name: src/source/crt0.s, section: .bss, linker_section_order: .bss}
   - {start: 0x278880, type: bss, vram: 0x378e80, name: source/crt0, align: 0x80, linker_entry: false}
   - {start: 0x278880, type: .bss, vram: 0x378fd0, name: system/system}
-  - {start: 0x278880, type: .bss, vram: 0x379bc0, name: mw/globdest}
+  - {start: 0x278880, type: .bss, vram: 0x379bc0, name: mw/StaticInitializers}
   - {start: 0x278880, type: .bss, vram: 0x379c00, name: sdk/libmpeg/_motionComp0}
   - {start: 0x278880, type: .bss, vram: 0x379e00, name: sdk/libkernl/topThread}
   - {start: 0x278880, type: .bss, vram: 0x37a610, name: sdk/libkernl/sceDeci2Open}

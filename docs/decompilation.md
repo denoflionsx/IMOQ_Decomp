@@ -2792,7 +2792,7 @@ expected.
 Four independent relinks inserted a gap after the text-start symbol of one
 overlay at a time, with all five load addresses fixed. TOPPAGE, DEMO and GCMN
 each grew by 128 bytes. DESKTOP grew by 256 bytes. Each control first rebuilt
-the unshifted ELF and five images byte for byte from the same 424 input objects.
+the unshifted ELF and five images byte for byte from the same 423 input objects.
 All 125,833 relocation sites, 35,482 symbols, 66 linker boundaries and every
 byte in the five images followed the selected layout. Four distinct functions
 share address `0x400880`, one per overlay. Only the function in the selected
@@ -4380,15 +4380,17 @@ including the initial precision table and eight pi/2 chunks. The next
 confirmed by retail local symbols; `sdk/libm/__kernel_sin` owns them ahead of
 its literal pool.
 
-The Metrowerks runtime has ten units under `src/mw`. In retail link order they are
+The Metrowerks runtime has nine units under `src/mw`. In retail link order they are
 `arrcondes` (array construction and destruction), `delarrop`, `MWRTTI`, `newarrop`,
-`NMWException` (termination, unexpected exceptions and catch-type matching), `globdest` (the global
-destructor chain), `__initialize_cpp_rts`, `__DecodeNumber`, `ExceptionHandler` (table
+`NMWException` (termination, unexpected exceptions and catch-type matching),
+`StaticInitializers` (static initialization and the global destructor chain),
+`__DecodeNumber`, `ExceptionHandler` (table
 search and unwind actions) and `ExceptionHandlerTS` (frame restoration and the two
 assembly entry points). Retail's symbol table groups the library's local symbols by
-object, and Metrowerks' Win32 runtime of the same years splits these functions the same
-way; `arrcondes`, `delarrop`, `NMWException` and `globdest` are its file names, the
-others describe their contents. Each unit is in Metrowerks' source order, which is the
+object. The period PS2 archive places `__register_global_object` and
+`__initialize_cpp_rts` in one member. These functions appear consecutively
+in the game, each at 16-byte alignment, and retain the same code and relocations.
+Each unit is in Metrowerks' source order, which is the
 reverse of retail's address order: the library was compiled with `-inline deferred`,
 which generates a unit's functions last-defined-first once the whole unit is parsed.
 Nothing has to be declared ahead or kept from inlining: `dthandler` precedes its use,
@@ -4407,7 +4409,12 @@ the reconstructed object to that librarian reproduces the complete 20,080-byte
 archive member. The same archive check reproduces `nmwexception.o` (4,512
 bytes), the array new and delete members (888 bytes each), the compressed
 number decoder (1,240 bytes), `arraycondes.o` (5,592 bytes) and the target
-exception handler (5,200 bytes). Together the seven members account for 38,400 bytes.
+exception handler (5,200 bytes). The complete static initializer member adds
+3,232 bytes, bringing the eight-member total to 41,632 bytes. It also contains
+an overlay initializer, the destructor-chain walker and the null pointer-to-member
+object. The native link retains the main initializer, the registration function
+and the chain head. The GNU build exports the overlay initializer, chain walker
+and null pointer-to-member object as well.
 
 The target handler defines a ten-entry image table. Registration stores pointers
 to the first and last 12-byte entries in the next free slot and returns its

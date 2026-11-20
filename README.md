@@ -20,13 +20,13 @@ The build uses Splat, Ninja, MWCC, EE GCC, mwccgap, and MWLD, with objdiff and a
 
 Code progress includes libraries and excludes assembly fallbacks; it does not measure data reconstruction. Initializer code is verified separately and excluded from these totals.
 
-The linked data bytes match retail in all five images. Objdiff compares 417
+The linked data bytes match retail in all five images. Objdiff compares 416
 units, including 52 data-only units, and reports twelve linker alignment gaps.
 It gives exact section credit for 1,568,172 of 2,963,024 data bytes. A
 relocatable link that applies the compiler's section alignments raises this
 to 1,805,652 bytes. The per-unit matched code totals are identical in both reports.
 
-Across all 402 C and C++ inputs, 28,029 initialized data fragments survive the
+Across all 401 C and C++ inputs, 28,029 initialized data fragments survive the
 native link. All 2,050,832 bytes match both the compiler outputs and the retail
 images after applying their 42,245 pointer relocations. Separately, 520
 uninitialized fragments occupy 774,846 bytes, and `errno` occupies another
@@ -50,9 +50,9 @@ Four function records differ in one local each.
 
 All 23,104 compiler-generated literal objects have their retail addresses and sizes.
 The four exception-handler switch tables also have their original compiler numbers.
-Seven reconstructed Metrowerks runtime objects reproduce their period archive
-members byte for byte with the original librarian. They include both exception
-handlers and the array construction and destruction routines. In `MWRTTI.cpp`,
+Eight reconstructed Metrowerks runtime objects reproduce their complete period
+archive members, totaling 41,632 bytes, with the original librarian. They include both exception
+handlers, the array routines and the static initializer and destructor chains. In `MWRTTI.cpp`,
 all 32 allocated sections and their relocation targets match the archive.
 Its eleven compiler-generated symbol numbers are each two below retail.
 All 7,917 file-scope variables have their retail names, types, linkage and storage,

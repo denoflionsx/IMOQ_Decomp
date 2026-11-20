@@ -35,6 +35,9 @@ void __destroy_new_array(void* block, ConstructorDestructor dtor);
 void* __destroy_new_array2(void* block, ConstructorDestructor dtor);
 void __destroy_new_array3(void* block, ConstructorDestructor dtor, void* dealloc_func, short has_size_t_param);
 
+void __initialize_cpp_rts_overlay(void (**si_start)(void), void (**si_end)(void), void* et_start, void* et_end);
+void __destroy_global_chain(void);
+
 #ifdef __cplusplus
 }
 #endif
