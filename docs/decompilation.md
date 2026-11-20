@@ -2405,6 +2405,15 @@ through `UseCommandSkill`. This recovers the full `ActInField` function record
 and removes the extra `result` local from `ActInDungeon`. Both retain their
 instructions and line addresses. The helper name is inferred.
 
+After `Reconnoiter` succeeds, both AI routines check charm or confusion,
+party membership and strategy before switching to follow behavior. Stopping
+movement writes `moveFlag` and `runFlag` separately. The walking message uses
+the same sender and receiver ID across the call to `rand`. Field AI reads
+the body pointer from the AI object when it sends the message. Dungeon AI
+passes the body it captured on entry. The shared helper's name and signature
+are inferred. Together these changes recover all 180 field and 216 dungeon
+line addresses, with all 2,644 instruction words identical to retail.
+
 In `ActInDungeon`, MWCC's global common-subexpression pass keeps `this->bodyPtr`
 in a temporary in `$s1`. The `bp` local gets `$v0` in DWARF. Reading the
 initial condition through `bp->GetCondition()`, as `ActInField` does, makes

@@ -168,6 +168,11 @@ static inline int MsgID(ccAI* a)
     return a->sysMsg.id;
 }
 
+static inline void SendWalkMessage(int id, ccChar* const& body)
+{
+    ccAISysMsgSendP(0x10014, -1, id, id, 0, (rand() >> 3) % 4 * 11, -1, body);
+}
+
 // Queued message of class n for receiver r
 static inline ccAISysMsg* SearchMsg(unsigned int n, unsigned short r)
 {
@@ -440,105 +445,93 @@ int ccAI::ActInField()
     cp = bp->GetCondition();
     sceVu0CopyVector(mp, bp->pos);
     ChatCommandExecute();
-    if (cp->sleep || cp->hold || cp->paralysis) {
-        return 0;
-    }
+    if (cp->sleep || cp->hold || cp->paralysis) return 0;
 
-    if (ChatCommandHealPlz()) {
-        return 0;
-    }
+    if (ChatCommandHealPlz()) return 0;
 
-    if (ChatCommandDeBuffPlz()) {
-        return 0;
-    }
+    if (ChatCommandDeBuffPlz()) return 0;
 
-    if (ChatCommandBuffPlz()) {
-        return 0;
-    }
+    if (ChatCommandBuffPlz()) return 0;
 
     switch (mode) {
     case 1:
-        if (!Reconnoiter() || (!cp->charm && !cp->confusion && bp->partyFlag && (bp->partyFlag != 1 || strategy == 3))) {
-            atkTargetCnt = 0;
-            if (bp->partyFlag == 1) {
-                if (cp->charm || cp->confusion) {
-                    if (followSW == 1) {
-                        SetBodyMoveRun(bp, 0);
-                    }
+        if (Reconnoiter()) {
+            if (cp->charm || cp->confusion) {
+                break;
+            }
+            if (!bp->partyFlag) {
+                break;
+            }
+            if (bp->partyFlag == 1 && strategy != 3) {
+                break;
+            }
+        }
+
+        atkTargetCnt = 0;
+        if (bp->partyFlag == 1) {
+            if (cp->charm || cp->confusion) {
+                if (followSW == 1) {
+                    bp->moveFlag = 0;
+                    bp->runFlag = 0;
                 }
-                else {
-                    switch (strategy) {
-                    case 3:
-                        if (game->inBattle == 0) {
-                            if (!(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) {
-                                followSW = 1;
-                            }
+            }
+            else {
+                switch (strategy) {
+                case 3:
+                    if (game->inBattle == 0) {
+                        if (!(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) followSW = 1;
 
-                            if (followSW) {
-                                FollowPlayer();
-                            }
+                        if (followSW) FollowPlayer();
 
-                            if (goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag) {
-                                if (bp->walkRunCnt == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
-                                    DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
-                                    n = MsgID(this);
-                                    ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
-                                }
-                            }
+                        if (goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag
+                            && bp->walkRunCnt == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
+                            DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
+                            SendWalkMessage(n = MsgID(this), bodyPtr);
                         }
-                        else {
-                            if (goBackFlag != 1 && !CheckBossEntry(0) && game->area == 1 && !(distPl <= 3500.0f)) {
-                                SetFollowBack(this, 1);
-                                DeleteDelay(0x10013, sysMsg.id, sysMsg.id);
-                                ccAISysMsgSendP(0x10013, -1, MsgID(this), MsgID(this), 0, 40, -1, bodyPtr);
-                            }
-
-                            if (followSW && !goBackFlag) {
-                                if (distPl < 280.0f) {
-                                    followSW = 0;
-                                }
-
-                                if (DistanceToTarget(targetPtr) < param->cautionRange) {
-                                    followSW = 0;
-                                }
-
-                                if (bp->stopFlag) {
-                                    followSW = 0;
-                                }
-
-                                if (!followSW) {
-                                    SetBodyMoveRun(bp, 0);
-                                }
-                            }
-
-                            if (followSW || goBackFlag) {
-                                FollowPlayer();
-                            }
-                        }
-                        break;
-                    default:
-                        if (!(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) {
+                    }
+                    else {
+                        if (goBackFlag != 1 && !CheckBossEntry(0) && game->area == 1 && !(distPl <= 3500.0f)) {
                             followSW = 1;
+                            goBackFlag = 1;
+                            DeleteDelay(0x10013, sysMsg.id, sysMsg.id);
+                            ccAISysMsgSendP(0x10013, -1, MsgID(this), MsgID(this), 0, 40, -1, bodyPtr);
                         }
 
-                        if (followSW || goBackFlag) {
-                            FollowPlayer();
-                        }
+                        if (followSW && !goBackFlag) {
+                            if (distPl < 280.0f) followSW = 0;
 
-                        if (game->inBattle == 0 && goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag) {
-                            if (bp->walkRunCnt == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
-                                DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
-                                n = MsgID(this);
-                                ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
+                            if (DistanceToTarget(targetPtr) < param->cautionRange) followSW = 0;
+
+                            if (bp->stopFlag) followSW = 0;
+
+                            if (!followSW) {
+                                bp->moveFlag = 0;
+                                bp->runFlag = 0;
                             }
                         }
-                        break;
+
+                        if (followSW || goBackFlag) FollowPlayer();
                     }
+                    break;
+                default:
+                    if (!(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) followSW = 1;
+
+                    if (followSW || goBackFlag) FollowPlayer();
+
+                    if (game->inBattle == 0) {
+                        if (goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag
+                            && bp->walkRunCnt == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
+                            DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
+                            SendWalkMessage(n = MsgID(this), bodyPtr);
+                        }
+                    }
+                    break;
                 }
             }
-            else if (bp->moveFlag) {
-                SetBodyMoveRun(bp, 0);
-            }
+        }
+        else if (bp->moveFlag) {
+            bp->moveFlag = 0;
+            bp->runFlag = 0;
         }
         break;
     case 2:
@@ -547,56 +540,45 @@ int ccAI::ActInField()
             if (bp->partyFlag == 1) {
                 if (cp->charm || cp->confusion) {
                     if (followSW == 1) {
-                        SetBodyMoveRun(bp, 0);
+                        bp->moveFlag = 0;
+                        bp->runFlag = 0;
                     }
                 }
                 else {
                     {
                         switch (strategy) {
                         case 3:
-                            if (bp->skillID == 1) {
-                                StopNormalAttack();
-                            }
+                            if (bp->skillID == 1) StopNormalAttack();
 
                             if (game->inBattle == 0) {
-                                if (!(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) {
-                                    followSW = 1;
-                                }
+                                if (!(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) followSW = 1;
 
-                                if (followSW) {
-                                    FollowPlayer();
-                                }
+                                if (followSW) FollowPlayer();
                             }
                             else {
                                 if (goBackFlag != 1 && !CheckBossEntry(0) && game->area == 1 && !(distPl <= 3500.0f)) {
-                                    SetFollowBack(this, 1);
+                                    followSW = 1;
+                                    goBackFlag = 1;
                                     DeleteDelay(0x10013, sysMsg.id, sysMsg.id);
                                     ccAISysMsgSendP(0x10013, -1, MsgID(this), MsgID(this), 0, 40, -1, bodyPtr);
                                 }
 
                                 if (followSW && !goBackFlag) {
-                                    if (distPl < 280.0f) {
-                                        followSW = 0;
-                                    }
+                                    if (distPl < 280.0f) followSW = 0;
 
-                                    if (DistanceToTarget(targetPtr) < param->cautionRange) {
-                                        followSW = 0;
-                                    }
+                                    if (DistanceToTarget(targetPtr) < param->cautionRange) followSW = 0;
 
-                                    if (bp->stopFlag) {
-                                        followSW = 0;
-                                    }
+                                    if (bp->stopFlag) followSW = 0;
 
                                     if (!followSW) {
-                                        SetBodyMoveRun(bp, 0);
+                                        bp->moveFlag = 0;
+                                        bp->runFlag = 0;
                                     }
                                 }
                             }
                             break;
                         default:
-                            if (!(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) {
-                                followSW = 1;
-                            }
+                            if (!(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) followSW = 1;
                             break;
                         }
                     }
@@ -606,7 +588,8 @@ int ccAI::ActInField()
                     }
                     else {
                         FollowTargetDirc(targetPtr);
-                        SetMoveRun(this, 0);
+                        static_cast<ccSpcChar*>(bodyPtr)->moveFlag = 0;
+                        static_cast<ccSpcChar*>(bodyPtr)->runFlag = 0;
                     }
                 }
             }
@@ -623,17 +606,21 @@ int ccAI::ActInField()
                     return 0;
                 }
                 else if (strategy == 2) {
-                    if (((ccSpcChar*)getPartyMenberChar(0))->CheckAction(4) && !(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) {
-                        ChangeMode(1, 0);
-                        return 0;
+                    if (((ccSpcChar*)getPartyMenberChar(0))->CheckAction(4)) {
+                        if (!(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) {
+                            ChangeMode(1, 0);
+                            return 0;
+                        }
                     }
                 }
                 else if (strategy == 1) {
                     tt = (getPartyMenberChar(0))->GetTargetChar();
-                    if (ccCheckTarget(tt) && (tt->base->type & 0xE0) && tt->condition.dead < 2 && targetPtr != tt && bp->CheckAction(0)) {
-                        bp->targetChar = 0;
-                        targetPtr = 0;
-                        targetFlag = 0;
+                    if (ccCheckTarget(tt) && (tt->base->type & 0xE0) && tt->condition.dead < 2 && targetPtr != tt) {
+                        if (bp->CheckAction(0)) {
+                            bp->targetChar = 0;
+                            targetPtr = 0;
+                            targetFlag = 0;
+                        }
                     }
                 }
             }
@@ -645,9 +632,7 @@ int ccAI::ActInField()
         }
 
         if (targetFlag) {
-            if (!atkTargetCnt) {
-                Reconnoiter();
-            }
+            if (!atkTargetCnt) Reconnoiter();
 
             if (CheckTarget(targetPtr) && targetPtr->condition.dead < 2) {
                 if ((targetPtr->base->type & 0xC0) || strategy == 1 || strategy == 4 || chatCmd == 11 || chatCmd == 5 || DistanceToTarget(targetPtr) <= param->cautionRange) {
@@ -664,15 +649,13 @@ lost:
                 targetPtr = 0;
                 targetFlag = 0;
                 if (bp->moveFlag) {
-                    SetBodyMoveRun(bp, 0);
+                    bp->moveFlag = 0;
+                    bp->runFlag = 0;
                 }
 
-                if (strategy == 4) {
-                    ChangeStrategyCMD(strategyCMD);
-                }
+                if (strategy == 4) ChangeStrategyCMD(strategyCMD);
             }
-        }
-        else if (bp->skillID < 2) {
+        } else if (bp->skillID < 2) {
             atkTargetCnt = 0;
             if (Reconnoiter()) {
                 break;
@@ -702,8 +685,7 @@ lost:
                 else {
                     ChangeMode(3, 0);
                 }
-            }
-            else if (n == 0) {
+            } else if (n == 0) {
                 navi.finishFlag = 1;
                 if (bp->CheckAction(0)) {
                     targetFlag = 0;
@@ -729,14 +711,10 @@ lost:
 
             if (followSW) {
                 LeavePlayer();
-                if (!((ccSpcChar*)bodyPtr)->moveFlag) {
-                    followSW = 0;
-                }
+                if (!((ccSpcChar*)bodyPtr)->moveFlag) followSW = 0;
             }
             else if (!(dt <= 260.0f)) {
-                if (bp->CheckAction(0)) {
-                    bp->targetChar = 0;
-                }
+                if (bp->CheckAction(0)) bp->targetChar = 0;
 
                 targetPtr = 0;
                 targetFlag = 0;
@@ -748,13 +726,13 @@ lost:
         }
         break;
     case 6:
-        if (GhostOf(bp) != 0 && bp->partyFlag == 1) {
-            if (!(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) {
-                followSW = 1;
-            }
+        if (GhostOf(bp) != 0) {
+            if (bp->partyFlag == 1) {
+                if (!(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) followSW = 1;
 
-            if (followSW) {
-                FollowPlayer();
+                if (followSW) {
+                    FollowPlayer();
+                }
             }
         }
         break;
@@ -777,118 +755,42 @@ int ccAI::ActInDungeon()
     cp = bodyPtr->GetCondition();
     sceVu0CopyVector(mp, bp->pos);
     ChatCommandExecute();
-    if (cp->sleep || cp->hold || cp->paralysis) {
-        return 0;
-    }
+    if (cp->sleep || cp->hold || cp->paralysis) return 0;
 
-    if (ChatCommandHealPlz()) {
-        return 0;
-    }
+    if (ChatCommandHealPlz()) return 0;
 
-    if (ChatCommandDeBuffPlz()) {
-        return 0;
-    }
+    if (ChatCommandDeBuffPlz()) return 0;
 
-    if (ChatCommandBuffPlz()) {
-        return 0;
-    }
+    if (ChatCommandBuffPlz()) return 0;
 
     switch (mode) {
     case 1:
-        if (!Reconnoiter() || (!cp->charm && !cp->confusion && bp->partyFlag && (bp->partyFlag != 1 || strategy == 3))) {
-            atkTargetCnt = 0;
-            if (bp->partyFlag == 1) {
-                if (cp->charm || cp->confusion) {
-                    if (followSW == 1) {
-                        SetBodyMoveRun(bp, 0);
-                    }
+        if (Reconnoiter()) {
+            if (cp->charm || cp->confusion) {
+                break;
+            }
+
+            if (!bp->partyFlag) {
+                break;
+            }
+
+            if (bp->partyFlag == 1 && strategy != 3) {
+                break;
+            }
+        }
+
+        atkTargetCnt = 0;
+        if (bp->partyFlag == 1) {
+            if (cp->charm || cp->confusion) {
+                if (followSW == 1) {
+                    bp->moveFlag = 0;
+                    bp->runFlag = 0;
                 }
-                else {
-                    switch (strategy) {
-                    case 3:
-                        if (game->inBattle == 0) {
-                            if (!followSW && !(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) {
-                                if (CheckEyeLineToTarget(getPartyMenberChar(0))) {
-                                    sceVu0FVECTOR s;
-                                    sceVu0FVECTOR g;
-
-                                    sceVu0CopyVector(s, bp->pos);
-                                    sceVu0CopyVector(g, getPartyMenberChar(0)->pos);
-                                    if (navi.PathFindingInDungeon(s, g)) {
-                                        followSW = 1;
-                                    }
-                                }
-                                else {
-                                    followSW = 1;
-                                }
-                            }
-
-                            if (navi.finishFlag) {
-                                FollowPlayer();
-                            }
-                            else {
-                                FollowBeacon();
-                                if (DistanceToTarget(getPartyMenberChar(0)) <= 150.0f) {
-                                    navi.finishFlag = 1;
-                                }
-                                else if (count % 90 == 0) {
-                                    sceVu0FVECTOR a;
-
-                                    sceVu0CopyVector(a, getPartyMenberChar(0)->pos);
-                                    if (CheckGoalBeaconPos(a)) {
-                                        navi.finishFlag = 1;
-                                    }
-                                }
-                            }
-
-                            if (goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag) {
-                                if ((n = bp->walkRunCnt) == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
-                                    DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
-                                    ccAISysMsgSendP(0x10014, -1, MsgID(this), MsgID(this), 0, (rand() >> 3) % 4 * 11, -1, bp);
-                                }
-                            }
-                        }
-                        else {
-                            if (followSW) {
-                                if (distPl < 280.0f) {
-                                    followSW = 0;
-                                }
-
-                                if (DistanceToTarget(targetPtr) < param->cautionRange) {
-                                    followSW = 0;
-                                }
-
-                                if (bp->stopFlag) {
-                                    followSW = 0;
-                                }
-
-                                if (!followSW) {
-                                    SetBodyMoveRun(bp, 0);
-                                }
-                            }
-
-                            if (followSW) {
-                                if (navi.finishFlag) {
-                                    FollowPlayer();
-                                }
-                                else {
-                                    FollowBeacon();
-                                    if (DistanceToTarget(getPartyMenberChar(0)) <= 150.0f) {
-                                        navi.finishFlag = 1;
-                                    }
-                                    else if (count % 90 == 0) {
-                                        sceVu0FVECTOR a;
-
-                                        sceVu0CopyVector(a, getPartyMenberChar(0)->pos);
-                                        if (CheckGoalBeaconPos(a)) {
-                                            navi.finishFlag = 1;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        break;
-                    default:
+            }
+            else {
+                switch (strategy) {
+                case 3:
+                    if (game->inBattle == 0) {
                         if (!followSW && !(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) {
                             if (CheckEyeLineToTarget(getPartyMenberChar(0))) {
                                 sceVu0FVECTOR s;
@@ -896,16 +798,51 @@ int ccAI::ActInDungeon()
 
                                 sceVu0CopyVector(s, bp->pos);
                                 sceVu0CopyVector(g, getPartyMenberChar(0)->pos);
-                                if (navi.PathFindingInDungeon(s, g)) {
-                                    followSW = 1;
-                                }
+                                if (navi.PathFindingInDungeon(s, g)) followSW = 1;
                             }
                             else {
                                 followSW = 1;
                             }
                         }
 
-                        if (followSW || goBackFlag) {
+                        if (navi.finishFlag) {
+                            FollowPlayer();
+                        }
+                        else {
+                            FollowBeacon();
+                            if (DistanceToTarget(getPartyMenberChar(0)) <= 150.0f) {
+                                navi.finishFlag = 1;
+                            } else if (count % 90 == 0) {
+                                sceVu0FVECTOR a;
+
+                                sceVu0CopyVector(a, getPartyMenberChar(0)->pos);
+                                if (CheckGoalBeaconPos(a)) {
+                                    navi.finishFlag = 1;
+                                }
+                            }
+                        }
+
+                        if (goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag
+                            && (n = bp->walkRunCnt) == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
+                            DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
+                            SendWalkMessage(n = MsgID(this), bp);
+                        }
+                    }
+                    else {
+                        if (followSW) {
+                            if (distPl < 280.0f) followSW = 0;
+
+                            if (DistanceToTarget(targetPtr) < param->cautionRange) followSW = 0;
+
+                            if (bp->stopFlag) followSW = 0;
+
+                            if (!followSW) {
+                                bp->moveFlag = 0;
+                                bp->runFlag = 0;
+                            }
+                        }
+
+                        if (followSW) {
                             if (navi.finishFlag) {
                                 FollowPlayer();
                             }
@@ -913,8 +850,7 @@ int ccAI::ActInDungeon()
                                 FollowBeacon();
                                 if (DistanceToTarget(getPartyMenberChar(0)) <= 150.0f) {
                                     navi.finishFlag = 1;
-                                }
-                                else if (count % 90 == 0) {
+                                } else if (count % 90 == 0) {
                                     sceVu0FVECTOR a;
 
                                     sceVu0CopyVector(a, getPartyMenberChar(0)->pos);
@@ -924,21 +860,56 @@ int ccAI::ActInDungeon()
                                 }
                             }
                         }
+                    }
+                    break;
+                default:
+                    if (!followSW && !(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) {
+                        if (CheckEyeLineToTarget(getPartyMenberChar(0))) {
+                            sceVu0FVECTOR s;
+                            sceVu0FVECTOR g;
 
-                        if (game->inBattle == 0 && goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag) {
-                            if ((n = bp->walkRunCnt) == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
-                                DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
-                                n = MsgID(this);
-                                ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bp);
+                            sceVu0CopyVector(s, bp->pos);
+                            sceVu0CopyVector(g, getPartyMenberChar(0)->pos);
+                            if (navi.PathFindingInDungeon(s, g)) followSW = 1;
+                        }
+                        else {
+                            followSW = 1;
+                        }
+                    }
+
+                    if (followSW || goBackFlag) {
+                        if (navi.finishFlag) {
+                            FollowPlayer();
+                        }
+                        else {
+                            FollowBeacon();
+                            if (DistanceToTarget(getPartyMenberChar(0)) <= 150.0f) {
+                                navi.finishFlag = 1;
+                            } else if (count % 90 == 0) {
+                                sceVu0FVECTOR a;
+
+                                sceVu0CopyVector(a, getPartyMenberChar(0)->pos);
+                                if (CheckGoalBeaconPos(a)) {
+                                    navi.finishFlag = 1;
+                                }
                             }
                         }
-                        break;
                     }
+
+                    if (game->inBattle == 0) {
+                        if (goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag
+                            && (n = bp->walkRunCnt) == checkPartyMenberNum(CharacterIDOf(bp)) * 45 + 80) {
+                            DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
+                            SendWalkMessage(n = MsgID(this), bp);
+                        }
+                    }
+                    break;
                 }
             }
-            else if (bp->moveFlag) {
-                SetBodyMoveRun(bp, 0);
-            }
+        }
+        else if (bp->moveFlag) {
+            bp->moveFlag = 0;
+            bp->runFlag = 0;
         }
         break;
     case 2:
@@ -947,47 +918,35 @@ int ccAI::ActInDungeon()
             if (bp->partyFlag == 1) {
                 if (cp->charm || cp->confusion) {
                     if (followSW == 1) {
-                        SetBodyMoveRun(bp, 0);
+                        bp->moveFlag = 0;
+                        bp->runFlag = 0;
                     }
                 }
                 else {
                     switch (strategy) {
                     case 3:
-                        if (bp->skillID == 1) {
-                            StopNormalAttack();
-                        }
+                        if (bp->skillID == 1) StopNormalAttack();
 
                         if (game->inBattle == 0) {
-                            if (!(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) {
-                                followSW = 1;
-                            }
+                            if (!(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) followSW = 1;
 
-                            if (followSW) {
-                                FollowPlayer();
-                            }
+                            if (followSW) FollowPlayer();
                         }
                         else if (followSW && !goBackFlag) {
-                            if (distPl < 280.0f) {
-                                followSW = 0;
-                            }
+                            if (distPl < 280.0f) followSW = 0;
 
-                            if (DistanceToTarget(targetPtr) < param->cautionRange) {
-                                followSW = 0;
-                            }
+                            if (DistanceToTarget(targetPtr) < param->cautionRange) followSW = 0;
 
-                            if (bp->stopFlag) {
-                                followSW = 0;
-                            }
+                            if (bp->stopFlag) followSW = 0;
 
                             if (!followSW) {
-                                SetBodyMoveRun(bp, 0);
+                                bp->moveFlag = 0;
+                                bp->runFlag = 0;
                             }
                         }
                         break;
                     default:
-                        if (!(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) {
-                            followSW = 1;
-                        }
+                        if (!(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) followSW = 1;
                         break;
                     }
 
@@ -996,7 +955,8 @@ int ccAI::ActInDungeon()
                     }
                     else {
                         FollowTargetDirc(targetPtr);
-                        SetMoveRun(this, 0);
+                        ((ccSpcChar*)bodyPtr)->moveFlag = 0;
+                        ((ccSpcChar*)bodyPtr)->runFlag = 0;
                     }
                 }
             }
@@ -1013,17 +973,21 @@ int ccAI::ActInDungeon()
                     return 0;
                 }
                 else if (strategy == 2) {
-                    if (((ccSpcChar*)getPartyMenberChar(0))->CheckAction(4) && !(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) {
-                        ChangeMode(1, 0);
-                        return 0;
+                    if (((ccSpcChar*)getPartyMenberChar(0))->CheckAction(4)) {
+                        if (!(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) {
+                            ChangeMode(1, 0);
+                            return 0;
+                        }
                     }
                 }
                 else if (strategy == 1) {
                     tt = (getPartyMenberChar(0))->GetTargetChar();
-                    if (ccCheckTarget(tt) && (tt->base->type & 0xE0) && tt->condition.dead < 2 && targetPtr != tt && bp->CheckAction(0)) {
-                        bp->targetChar = 0;
-                        targetPtr = 0;
-                        targetFlag = 0;
+                    if (ccCheckTarget(tt) && (tt->base->type & 0xE0) && tt->condition.dead < 2 && targetPtr != tt) {
+                        if (bp->CheckAction(0)) {
+                            bp->targetChar = 0;
+                            targetPtr = 0;
+                            targetFlag = 0;
+                        }
                     }
                 }
             }
@@ -1037,19 +1001,17 @@ int ccAI::ActInDungeon()
         if (targetFlag) {
             if (ccCheckTarget(targetPtr) && targetPtr->condition.dead < 2) {
                 AttackTarget(targetPtr);
-            }
-            else if (bp->CheckAction(0)) {
+            } else if (bp->CheckAction(0)) {
                 atkTargetCnt = 0;
                 bp->targetChar = 0;
                 targetPtr = 0;
                 targetFlag = 0;
-                if (strategy == 4) {
-                    ChangeStrategyCMD(strategyCMD);
-                }
+                if (strategy == 4) ChangeStrategyCMD(strategyCMD);
             }
-        }
-        else if (bp->skillID < 2 && Reconnoiter()) {
-            break;
+        } else if (bp->skillID < 2) {
+            if (Reconnoiter()) {
+                break;
+            }
         }
 
         attackCycle++;
@@ -1080,8 +1042,7 @@ int ccAI::ActInDungeon()
                 else {
                     ChangeMode(3, 0);
                 }
-            }
-            else if (n == 0) {
+            } else if (n == 0) {
                 navi.finishFlag = 1;
                 if (bp->CheckAction(0)) {
                     targetFlag = 0;
@@ -1101,8 +1062,7 @@ int ccAI::ActInDungeon()
             FollowBeacon();
             if (DistanceToTarget(targetPtr) <= 150.0f) {
                 navi.finishFlag = 1;
-            }
-            else if (count % 90 == 0) {
+            } else if (count % 90 == 0) {
                 sceVu0FVECTOR a;
 
                 sceVu0CopyVector(a, targetPtr->pos);
@@ -1120,21 +1080,15 @@ int ccAI::ActInDungeon()
             }
 
             if (followSW) {
-                if (navi.finishFlag) {
-                    LeavePlayer();
-                }
+                if (navi.finishFlag) LeavePlayer();
                 else {
                     FollowBeacon();
                 }
 
-                if (!((ccSpcChar*)bodyPtr)->moveFlag) {
-                    followSW = 0;
-                }
+                if (!((ccSpcChar*)bodyPtr)->moveFlag) followSW = 0;
             }
             else if (!(dt <= 260.0f)) {
-                if (bp->CheckAction(0)) {
-                    bp->targetChar = 0;
-                }
+                if (bp->CheckAction(0)) bp->targetChar = 0;
 
                 targetPtr = 0;
                 targetFlag = 0;
@@ -1147,9 +1101,7 @@ int ccAI::ActInDungeon()
         break;
     case 6:
         if (bp->partyFlag == 1) {
-            if (!(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) {
-                followSW = 1;
-            }
+            if (!(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) followSW = 1;
 
             if (followSW) {
                 FollowPlayer();
