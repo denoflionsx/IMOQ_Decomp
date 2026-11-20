@@ -1780,13 +1780,21 @@ Writing both selections as conditional expressions preserves the full local
 record, including the ring-buffer pointer's position and register.
 
 All 4,612 compilation units and 4,397 line tables appear in retail order, and
-each line table starts at its retail PC. Eleven tables match byte for byte.
+each line table starts at its retail PC. Twenty-two tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 524 tables match.
+the zero end marker. Under that comparison, 542 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
+
+Retail places the five empty `EVENTAREA` drawing methods on consecutive header
+lines 54 through 58 and `ccFellow::Brains` and `Privately` on lines 27 and 29.
+All seven methods reproduce their complete line tables. In `area.cpp`, the
+constructor and destructor traverse the fixed-size pointer arrays. The loop
+bounds now come from the arrays themselves. The original helper name is unknown.
+`SetCenter` and `AddCenter` each update both coordinates on one source line.
+All four functions reproduce their full tables, including the absolute lines.
 
 ## The prefix header
 
@@ -1934,6 +1942,13 @@ The event manager gets its town, event-area and gimmick declarations through
 the world and object headers it uses. `gamectrl` and `sobj` get `sysview.h`
 from `syslayer.h`. Removing those five duplicate includes restores seven more
 entries across the three files under the same checks.
+
+Eighteen game sources group their own header, gameplay headers, engine headers
+and platform headers in that order. Together with the `EVENTAREA` and `ccFellow`
+changes, 35 more type entries retain their relative retail order across the game
+and engine. When file variables identify the types, the gain is 29. The linked
+literal names and all 4,396 function attribute comparisons retain their results.
+
 `boss05.cpp` needs `skillparam.h` for the complete `ccEffectElement`, `ccSkillParam`
 and `ccSkill` definitions in its debug records. `desktop.cpp` needs `MediaTbl.h`
 for `StrData`, and `desktopMode.cpp` needs `htmltbl.h` for `HtmlData`. The desktop

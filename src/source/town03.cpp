@@ -1,6 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\town03.cpp"
-#include "libvu0.h"
-#include "math.h"
+#include "source/town03.h"
+
 #include "source/calc.h"
 #include "source/camera.h"
 #include "source/ccSaveData.h"
@@ -12,6 +12,8 @@
 #include "source/sndlib.h"
 #include "source/world_man.h"
 #include "source/water.h"
+#include "source/vector.h"
+
 #include "system/font.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
@@ -22,8 +24,8 @@
 #include "system/sysview.h"
 #include "system/system.h"
 
-#include "source/town03.h"
-#include "source/vector.h"
+#include "libvu0.h"
+#include "math.h"
 
 class AIRSHIP {
 public:

@@ -1,7 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss04.cpp"
-#include "libvu0.h"
-#include "math.h"
-#include "stdlib.h"
 #include "source/eventarea.h"
 #include "source/boss.h"
 #include "source/bosscam.h"
@@ -18,6 +15,9 @@
 #include "source/skill.h"
 #include "source/sndlib.h"
 #include "source/world_man.h"
+#include "source/areab0.h"
+#include "source/bosseff.h"
+
 #include "system/fade.h"
 #include "system/font.h"
 #include "system/libcc3d.h"
@@ -28,8 +28,10 @@
 #include "system/system.h"
 #include "system/thread.h"
 #include "system/thread_cleanup.h"
-#include "source/areab0.h"
-#include "source/bosseff.h"
+
+#include "libvu0.h"
+#include "math.h"
+#include "stdlib.h"
 
 static const float sPi = 3.1415927f;
 

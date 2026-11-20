@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\kyvia01.cpp"
-#include "libvu0.h"
 #include "source/areabk0.h"
 #include "source/boss.h"
 #include "source/bosscam.h"
@@ -13,15 +12,18 @@
 #include "source/player.h"
 #include "source/sndlib.h"
 #include "source/world_man.h"
+#include "source/common.h"
+#include "source/bosseff.h"
+
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/syshelper.h"
 #include "system/thread.h"
 #include "system/thread_cleanup.h"
+
+#include "libvu0.h"
 #include "math.h"
-#include "source/common.h"
-#include "source/bosseff.h"
 
 class ccBossKyvia01 : public ccBoss {
 public:

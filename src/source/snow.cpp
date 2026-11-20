@@ -1,17 +1,20 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\snow.cpp"
 #include "source/snow.h"
-#include "libvu0.h"
-#include "math.h"
+
 #include "source/calc.h"
 #include "source/camera.h"
 #include "source/event.h"
 #include "source/player.h"
 #include "source/world_man.h"
+
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/syshelper.h"
 #include "system/syslayer.h"
 #include "system/system.h"
+
+#include "libvu0.h"
+#include "math.h"
 
 static inline void SetTransp(ccEff* e, float t)
 {

@@ -1,12 +1,15 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\hit.cpp"
-#include "libvu0.h"
 #include "source/hit.h"
+
 #include "source/mother.h"
 #include "source/player.h"
 #include "source/world_man.h"
+#include "source/vector.h"
+
 #include "system/libhit.h"
 #include "system/system.h"
-#include "source/vector.h"
+
+#include "libvu0.h"
 
 void initHitCheck()
 {

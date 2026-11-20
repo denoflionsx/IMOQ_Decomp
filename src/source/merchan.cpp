@@ -1,21 +1,24 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\merchan.cpp"
-#include "libvu0.h"
-#include "math.h"
+#include "source/merchan.h"
+
 #include "source/calc.h"
 #include "source/effect.h"
 #include "source/entctrl.h"
 #include "source/gimmick.h"
 #include "source/menu.h"
-#include "source/merchan.h"
 #include "source/mother.h"
 #include "source/player.h"
 #include "source/roottown.h"
 #include "source/sndlib.h"
 #include "source/world_man.h"
+#include "source/vector.h"
+
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
 #include "system/syshelper.h"
-#include "source/vector.h"
+
+#include "libvu0.h"
+#include "math.h"
 
 static char* merchan1AnmTbl[3] = { "ANM_ctr1nut0", "ANM_ctr1act0", "ANM_ctr1act2" };
 static char* merchan2AnmTbl[3] = { "ANM_ctr2nut0", "ANM_ctr2act0", "ANM_ctr2act2" };

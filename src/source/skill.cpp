@@ -1,6 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\skill.cpp"
-#include "cchalt.h"
 #include "source/skill.h"
+
 #include "source/skillparam.h"
 #include "source/common.h"
 #include "source/enemy.h"
@@ -18,19 +18,22 @@
 #include "source/sndlib.h"
 #include "source/effect.h"
 #include "source/vector.h"
+#include "source/entctrl.h"
+#include "source/effect2.h"
+#include "source/menuwin.h"
+#include "source/personal.h"
+
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/libcc3d.h"
 #include "system/thread.h"
 #include "system/thread_cleanup.h"
 #include "system/system.h"
+
+#include "cchalt.h"
 #include "math.h"
 #include "string.h"
 #include "stdlib.h"
-#include "source/entctrl.h"
-#include "source/effect2.h"
-#include "source/menuwin.h"
-#include "source/personal.h"
 
 int SkillEntryNum;
 ccSkill* nowSkillPtr;

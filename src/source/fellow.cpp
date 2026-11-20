@@ -1,7 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\fellow.cpp"
-#include "math.h"
-#include "stdlib.h"
-#include "system/libccs.h"
+#include "source/fellow.h"
+
 #include "source/menu.h"
 #include "source/mother.h"
 #include "source/common.h"
@@ -14,15 +13,19 @@
 #include "source/effect.h"
 #include "source/party.h"
 #include "source/player.h"
-#include "source/fellow.h"
-#include "system/libcc3d.h"
-#include "system/libccs2.h"
 #include "source/spc.h"
 #include "source/evmng.h"
 #include "source/skill.h"
 #include "source/sndlib.h"
 #include "source/personal.h"
 #include "source/vector.h"
+
+#include "system/libccs.h"
+#include "system/libcc3d.h"
+#include "system/libccs2.h"
+
+#include "math.h"
+#include "stdlib.h"
 
 ccFellow* nowFellowPtr;
 

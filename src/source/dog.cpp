@@ -1,7 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\dog.cpp"
-#include "libvu0.h"
-#include "math.h"
-#include "stdlib.h"
 #include "source/calc.h"
 #include "source/effect.h"
 #include "source/entctrl.h"
@@ -12,11 +9,16 @@
 #include "source/roottown.h"
 #include "source/sndlib.h"
 #include "source/world_man.h"
+#include "source/vector.h"
+
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/syshelper.h"
-#include "source/vector.h"
+
+#include "libvu0.h"
+#include "math.h"
+#include "stdlib.h"
 
 class ccDog : public ccGimmick {
 public:

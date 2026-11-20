@@ -1,25 +1,28 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\particle.cpp"
 #include "source/particle.h"
-#include "math.h"
-#include "stdlib.h"
+
 #include "source/common.h"
 #include "source/player.h"
 #include "source/camera.h"
 #include "source/vector.h"
+#include "source/world_man.h"
+#include "source/effect.h"
+#include "source/gamectrl.h"
+#include "source/effect2.h"
+#include "source/filelib.h"
+
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
-#include "source/world_man.h"
 #include "system/syshelper.h"
 #include "system/syslayer.h"
 #include "system/system.h"
 #include "system/thread.h"
 #include "system/thread_cleanup.h"
-#include "source/effect.h"
-#include "source/gamectrl.h"
-#include "source/effect2.h"
 #include "system/libhit.h"
-#include "source/filelib.h"
+
+#include "math.h"
+#include "stdlib.h"
 
 class P_CCS {
 public:

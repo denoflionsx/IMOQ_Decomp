@@ -1,10 +1,10 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\personal.cpp"
+#include "source/personal.h"
+
 #include "source/evmng.h"
 #include "source/skill.h"
 #include "source/useitem.h"
 #include "source/vector.h"
-
-#include "source/personal.h"
 #include "source/boss.h"
 #include "source/calc.h"
 #include "source/ccSaveData.h"
@@ -22,17 +22,19 @@
 #include "source/skillparam.h"
 #include "source/fellow.h"
 #include "source/world_man.h"
+#include "source/spc.h"
+#include "source/spcchat.h"
+
 #include "system/libccs.h"
 #include "system/libhit.h"
 #include "system/syshelper.h"
 #include "system/system.h"
 #include "system/thread.h"
 #include "system/thread_cleanup.h"
+
 #include "math.h"
 #include "stdlib.h"
 #include "string.h"
-#include "source/spc.h"
-#include "source/spcchat.h"
 
 // Unused; retail's link dropped it
 float PARTY_RANGE;

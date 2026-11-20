@@ -1,7 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\boss08_b.cpp"
-#include "libvu0.h"
-#include "math.h"
-#include "stdlib.h"
 #include "source/eventarea.h"
 #include "source/boss.h"
 #include "source/bosscam.h"
@@ -15,15 +12,20 @@
 #include "source/sndlib.h"
 #include "source/camera.h"
 #include "source/gamectrl.h"
+#include "source/areab0.h"
+#include "source/common.h"
+#include "source/bosseff.h"
+
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/fade.h"
 #include "system/libccs2.h"
 #include "system/thread.h"
 #include "system/thread_cleanup.h"
-#include "source/areab0.h"
-#include "source/common.h"
-#include "source/bosseff.h"
+
+#include "libvu0.h"
+#include "math.h"
+#include "stdlib.h"
 
 class ccBoss08Root : public ccBoss {
 public:

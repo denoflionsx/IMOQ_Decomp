@@ -1,6 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\town01.cpp"
-#include "libvu0.h"
-#include "math.h"
+#include "source/town01.h"
+
 #include "source/calc.h"
 #include "source/camera.h"
 #include "source/ccSaveData.h"
@@ -10,6 +10,8 @@
 #include "source/sobj.h"
 #include "source/water.h"
 #include "source/world_man.h"
+#include "source/vector.h"
+
 #include "system/font.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
@@ -20,8 +22,8 @@
 #include "system/sysview.h"
 #include "system/system.h"
 
-#include "source/town01.h"
-#include "source/vector.h"
+#include "libvu0.h"
+#include "math.h"
 
 STATIC_MODEL_INFO RT_MODELTABLE00[32] = {
     { 1, "MDL_floor_01", 1, "DMY_floor_01pos", 100000.0f },

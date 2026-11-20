@@ -1,6 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\town02.cpp"
-#include "libvu0.h"
-#include "math.h"
+#include "source/town02.h"
+
 #include "source/camera.h"
 #include "source/ccSaveData.h"
 #include "source/dungeon.h"
@@ -10,6 +10,8 @@
 #include "source/sobj.h"
 #include "source/water.h"
 #include "source/world_man.h"
+#include "source/vector.h"
+
 #include "system/font.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
@@ -20,8 +22,8 @@
 #include "system/sysview.h"
 #include "system/system.h"
 
-#include "source/town02.h"
-#include "source/vector.h"
+#include "libvu0.h"
+#include "math.h"
 
 // Town map window origin on screen
 static const float mapX = 340.0f;
