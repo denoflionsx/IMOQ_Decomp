@@ -1783,7 +1783,7 @@ All 4,612 compilation units and 4,397 line tables appear in retail order, and
 each line table starts at its retail PC. Twenty-nine tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 546 tables match.
+the zero end marker. Under that comparison, 548 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
@@ -2102,6 +2102,11 @@ drawing functions recovers two `char[5]` entries and one `char[32]`.
 `DispLine`. A shared function for that write recovers the second `char[32]`
 and preserves all 85 row addresses. The original interfaces are unknown.
 One `char[3]` is still missing from `menuwin.cpp`.
+
+`DispSquareW2` and `DispLineV` draw the same divider. Its top, middle and
+bottom tiles are 10, 22 and 18. The window writes these IDs into its frame
+commands, and the vertical line passes them directly to the sprite renderer.
+Both functions reproduce the retail row addresses, columns and relative lines.
 
 Four enemy subroutines and thirteen boss methods reproduce every retail line
 address when the affected `else` clauses share a line with the preceding brace.

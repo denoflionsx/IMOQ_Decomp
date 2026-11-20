@@ -646,28 +646,36 @@ void ccMenuWindow::DispSquareTag(int w, int h, int n, int m, int sn)
     }
 }
 
+enum {
+    DividerTop = 10,
+    DividerMiddle = 22,
+    DividerBottom = 18
+};
+
 void ccMenuWindow::DispSquareW2(int w0, int w1, int h, char* str)
 {
     float x = dx;
     float y = dy;
 
     DispSquare(w0 + w1 + 1, h, str);
-    SetPos(x, y);
-    {
-        char uc[] = { 0, w0 + 1, 10, 0, w1 + 1, -1 };
 
+    SetPos(x, y);
+
+    // The two skip commands leave the existing frame on either side of the divider.
+    {
+        char uc[] = { 0, w0 + 1, DividerTop, 0, w1 + 1, -1 };
         DispLine(1, 0, uc);
     }
 
+    // DispLine stretches the middle tile across all interior rows.
     if (h > 0) {
-        char mc[] = { 0, w0 + 1, 22, 0, w1 + 1, -1 };
-
+        char mc[] = { 0, w0 + 1, DividerMiddle, 0, w1 + 1, -1 };
         DispLine(3, h, mc);
     }
 
     {
-        char bc[] = { 0, w0 + 1, 18, 0, w1 + 1, -1 };
-
+        // DispLine has advanced dy to the bottom edge.
+        char bc[] = { 0, w0 + 1, DividerBottom, 0, w1 + 1, -1 };
         DispLine(2, 0, bc);
     }
 }
@@ -782,20 +790,19 @@ void ccMenuWindow::DispLineV(int v)
     float x = dx;
     float y = dy;
     float len;
-
     SetType(1);
+
     len = v * 20;
+
     SetDrawSize(14.0f, 16.0f);
     SetPos(x, y);
-    MakePacket(10, 1);
+    MakePacket(DividerTop, 1);
     SetDrawSize(14.0f, len);
-    dx = x;
-    y = 16.0f + y;
-    dy = y;
-    MakePacket(22, 1);
+    dx = x; dy = y = 16.0f + y;
+    MakePacket(DividerMiddle, 1);
     SetDrawSize(14.0f, 16.0f);
     SetPos(x, y + len);
-    MakePacket(18, 1);
+    MakePacket(DividerBottom, 1);
 }
 
 void ccMenuWindow::DispButton(int bn)
