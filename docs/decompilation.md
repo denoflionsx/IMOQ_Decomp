@@ -3385,12 +3385,17 @@ first, and retail's record has them in source order. Retail's rodata opens with
 line would emit `failure`'s vtable at parse time, ahead of every function's references.
 Compiled exception tables are discarded: retail's exception table and index are empty.
 
-The narrow and wide initialization destructors flush the three output streams
-and explicitly destroy all four streams when the last initializer goes away.
+When the last initializer goes away, the narrow and wide initialization
+destructors each flush their three output streams. Under CodeWarrior they
+explicitly destroy all four streams because `suppress_init_code` transfers
+that responsibility to the initializers. GCC registers the global destructors
+with `__cxa_atexit`.
 The base stream classes inherit a virtual destructor. Leaving their destructors
 implicit preserves the period compiler's order for creating class metadata.
 Both 224-byte initializer destructors and their relocations match the
 corresponding functions in the CodeWarrior 3.01 library archive.
+The narrow destructor also reproduces every row address, column and relative
+source line in the archive.
 
 The rest of the unit is MSL's iostream, rebuilt from the records: the streams, file
 buffers, classic facets and the `__nInit`/`__wInit` counters, in headers named after
@@ -3437,7 +3442,7 @@ header, as they do in the archive. After resolving type and symbol references,
 136 of the 146 records match in every attribute. All 163 `.text` function
 symbols are present, and 130 have identical machine code and relocations.
 The 24-byte `.init` function and both relocations to the facet guard also match. Of the
-archive's line tables, 94 reproduce every row address and 58 also reproduce
+archive's line tables, 94 reproduce every row address and 59 also reproduce
 the column numbers and relative source lines.
 
 `basic_filebuf` exposes `char_type` and uses its traits' `int_type` for character I/O.

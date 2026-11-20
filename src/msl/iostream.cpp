@@ -13,8 +13,10 @@ int ios_base::index_;
 int __nInit::ninit_cnt_s;
 int __wInit::winit_cnt_s;
 
-// The streams are built in place by __nInit and __wInit
+// CodeWarrior delegates stream construction and destruction to __nInit and __wInit.
+#ifdef __MWERKS__
 #pragma suppress_init_code on
+#endif
 istream cin;
 ostream cout;
 ostream clog;
@@ -23,7 +25,9 @@ wistream wcin;
 wostream wcout;
 wostream wclog;
 wostream wcerr;
+#ifdef __MWERKS__
 #pragma suppress_init_code off
+#endif
 
 __nInit::__nInit()
 {
@@ -47,14 +51,18 @@ __nInit::__nInit()
 
 __nInit::~__nInit()
 {
-    if (--ninit_cnt_s == 0) {
+    // GCC registers destructors for the global streams at exit.
+    if (--ninit_cnt_s == 0)
+    {
         cout.flush();
         cerr.flush();
         clog.flush();
+#ifdef __MWERKS__
         __destroy(&cin);
         __destroy(&cout);
         __destroy(&cerr);
         __destroy(&clog);
+#endif
     }
 }
 
@@ -80,14 +88,17 @@ __wInit::__wInit()
 
 __wInit::~__wInit()
 {
-    if (--winit_cnt_s == 0) {
+    if (--winit_cnt_s == 0)
+    {
         wcout.flush();
         wcerr.flush();
         wclog.flush();
+#ifdef __MWERKS__
         __destroy(&wcin);
         __destroy(&wcout);
         __destroy(&wcerr);
         __destroy(&wclog);
+#endif
     }
 }
 
