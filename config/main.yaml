@@ -108,6 +108,7 @@ segments:
   - [0x177e8, c, sdk/libmpeg/mpeg]
   - [0x18338, c, sdk/libmpeg/init]
   - [0x18e20, c, sdk/libmpeg/defhandler]
+  - {start: auto, type: o, name: src/sdk/libmpeg/var.c, section: .text, linker_section_order: .text}
   - [0x18e40, c, sdk/libipu/libipu]
   - [0x191b0, c, sdk/libipu/ipuinit]
   - [0x19450, pad]
@@ -318,7 +319,8 @@ segments:
   - [0x1f7520, .data, sdk/libvu0/libvu0]
   - [0x1f7550, .data, sdk/libmpeg/mpc]
   - [0x1f75f8, .data, sdk/libmpeg/pack]
-  - [0x1f76c0, .data, sdk/libmpeg/defhandler]
+  - {start: 0x1f76c0, type: data, name: sdk/libmpeg/var, linker_entry: false}
+  - {start: auto, type: o, name: src/sdk/libmpeg/var.c, section: .data, linker_section_order: .data}
   - [0x1f7740, .data, sdk/libipu/ipuinit]
   - {start: 0x1f77c0, type: o, name: src/sdk/libkernl/klib.s, section: .data, linker_section_order: .data}
   - [0x1f77d0, .data, sdk/libkernl/glue]

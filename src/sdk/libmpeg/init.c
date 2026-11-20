@@ -2,6 +2,7 @@
 #include "eeregs.h"
 #include "libmpeg.h"
 #include "stdio.h"
+#include "ipu_dma.h"
 
 // Partial decoder records
 
@@ -68,16 +69,6 @@ typedef struct {
     unsigned char unk_85C[0x880 - 0x85C];
     unsigned char ipuTags[1];
 } MpegDecoder;
-
-typedef struct {
-    unsigned long long tag;
-    unsigned long long unused;
-} IpuDmaTag;
-
-static inline unsigned int _uncachedAddr(int addr)
-{
-    return (addr & 0x0FFFFFFF) | 0x20000000;
-}
 
 void _ipuSetMPEG1(int);
 void _dispRefImage(MpegDecoder*, RefImage*, int);

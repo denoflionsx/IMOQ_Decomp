@@ -2,6 +2,7 @@
 #include "libmpeg.h"
 #include "libipu.h"
 #include "stdio.h"
+#include "ipu_dma.h"
 
 typedef struct {
     unsigned int base, size, cur, dynamic;
@@ -224,8 +225,6 @@ void _rix_110(MCRefDesc*);
 void _ri0_110(MCRefDesc*);
 void _rix_111(MCRefDesc*);
 void _ri0_111(MCRefDesc*);
-static void dmaRefImage(MpegDecoder*);
-static void receiveDataFromIPU(void*, int);
 void _Error(MpegDecoder*, char*);
 void _Error1(MpegDecoder*, char*, unsigned int);
 int _dispatchMpegCallback(sceMpeg*, sceMpegCbData*);
@@ -235,11 +234,40 @@ void _sequenceHeader(MpegDecoder*), _sequenceExtension(MpegDecoder*), _sequenceD
 static void _setDefaultQM(MpegDecoder*, int, unsigned char*);
 void _csc_storeRefImage(MpegDecoder*, RefImage*);
 
-static void (*_rix[8])(MCRefDesc*) = { _rix_000, _rix_001, _rix_010, _rix_011, _rix_100, _rix_101, _rix_110, _rix_111 };
-static void (*_ri0[8])(MCRefDesc*) = { _ri0_000, _ri0_001, _ri0_010, _ri0_011, _ri0_100, _ri0_101, _ri0_110, _ri0_111 };
+static inline void dmaRefImage(MpegDecoder* dec)
+{
+    static IpuDmaTag _sprtagdata[32] __attribute__((section(".bss"), aligned(64)));
+    IpuDmaTag* tag = (IpuDmaTag*)_uncachedAddr((upointer)_sprtagdata);
+    int cnt = dec->mbcont[dec->mbcont_index].count;
+    int i;
+    int id;
+    upointer second;
 
-int _isDirty[10] = { 1, 1, 0, 0, 0, 1, 1, 1, 1, 1 };
-unsigned int _showCount[16] = { 2, 0, 2, 0, 2, 3, 2, 3, 0, 0, 0, 0, 2, 4, 0, 6 };
+    for (i = 0; i < cnt; i++) {
+        tag[0].tag = ((unsigned long long)((upointer)dec->mbcont[dec->mbcont_index].srcAddr[0][i] & 0x0FFFFFFF) << 32) | 0x30000030;
+        second = (upointer)dec->mbcont[dec->mbcont_index].srcAddr[1][i] & 0x0FFFFFFF;
+        id = i == cnt - 1 ? 0 : 3;
+        tag[1].tag = ((unsigned long long)second << 32) | ((unsigned long long)id << 28) | 0x30;
+        tag += 2;
+    }
+
+    DIntr();
+    __asm__ volatile("sync" : : : "memory");
+    *D9_SADR = dec->mbcont[dec->mbcont_index].refBuf;
+    *D9_TADR = (upointer)_sprtagdata;
+    *D9_QWC = 0;
+    *D9_CHCR = 0x105;
+    EIntr();
+}
+
+static inline void receiveDataFromIPU(void* dst, int size)
+{
+    DIntr();
+    *D3_MADR = ((upointer)dst & 0x0FFFFFFF) | 0x80000000;
+    *D3_QWC = size >> 4;
+    *D3_CHCR = 0x100;
+    EIntr();
+}
 
 static int _motionComp0(MpegDecoder* dec, int mba, int inc, int mb_type, int motion_type, int PMV[2][2][2], int mv_field_sel[2][2], int* dmvector)
 {
@@ -392,6 +420,9 @@ void _getAllRefs(MpegDecoder* dec, int x, int y, int mbflags, int motion_type, i
     }
 }
 
+static void (*_rix[8])(MCRefDesc*) = { _rix_000, _rix_001, _rix_010, _rix_011, _rix_100, _rix_101, _rix_110, _rix_111 };
+static void (*_ri0[8])(MCRefDesc*) = { _ri0_000, _ri0_001, _ri0_010, _ri0_011, _ri0_100, _ri0_101, _ri0_110, _ri0_111 };
+
 void _getRef0(MpegDecoder* dec, RefImage* img, int lineOff, int predIdx, int yoff, int h, int x, int y, int mvx, int mvy, int fld, int avg)
 {
     int n;
@@ -539,18 +570,29 @@ static void _doMC(MpegDecoder* dec, int idx)
     }
 }
 
+// MCRefDesc byte offsets shared by the luma and chroma kernels.
+__asm__(
+    ".equ o_c, 0\n"
+    ".equ o_fx_int, 4\n"
+    ".equ o_cu, 8\n"
+    ".equ o_cd, 12\n"
+    ".equ o_sadd, 16\n"
+    ".equ o_left, 20\n"
+    ".equ o_right, 24\n"
+);
+
 // Hand-written MMI kernels; source rows cross a macroblock after rows0
 // Luma skips chroma bytes; chroma does Cb and Cr separately
 void _rix_000(MCRefDesc* desc)
 {
     __asm__ volatile(
         ".set noreorder\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $7,0x8(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
-        "lw $13,0x4(%0)\n\t"
-        "lw $12,0x10(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $7,o_cu(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
+        "lw $13,o_fx_int(%0)\n\t"
+        "lw $12,o_sadd(%0)\n\t"
         "sll $11,$12,1\n\t"
         "addiu $15,$0,-0x1\n\t"
         "mtsab $13,0x0\n"
@@ -569,7 +611,7 @@ void _rix_000(MCRefDesc* desc)
         "addu $14,$14,$11\n\t"
         "addiu $5,$5,0x80\n\t"
         "addiu $6,$6,0x80\n\t"
-        "lw $7,0xC(%0)\n\t"
+        "lw $7,o_cd(%0)\n\t"
         "and $10,$15,$7\n\t"
         "bnez $10,0b\n\t"
         "daddu $15,$0,$0\n\t"
@@ -582,16 +624,16 @@ void _ri0_000(MCRefDesc* desc)
 {
     __asm__ volatile(
         ".set noreorder\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
-        "lw $13,0x4(%0)\n\t"
-        "lw $12,0x10(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
+        "lw $13,o_fx_int(%0)\n\t"
+        "lw $12,o_sadd(%0)\n\t"
         "sll $11,$12,1\n\t"
         "mtsab $13,0x0\n\t"
         "addiu $24,$0,-0x1\n"
         "0:\n"
-        "lw $7,0x8(%0)\n\t"
+        "lw $7,o_cu(%0)\n\t"
         "addiu $15,$0,-0x1\n"
         "1:\n"
         "ld $8,0x0($5)\n\t"
@@ -607,13 +649,13 @@ void _ri0_000(MCRefDesc* desc)
         "addu $6,$6,$12\n\t"
         "addiu $5,$5,0x140\n\t"
         "addiu $6,$6,0x140\n\t"
-        "lw $7,0xC(%0)\n\t"
+        "lw $7,o_cd(%0)\n\t"
         "and $10,$15,$7\n\t"
         "bnez $10,1b\n\t"
         "daddu $15,$0,$0\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
         "addiu $5,$5,0x40\n\t"
         "addiu $6,$6,0x40\n\t"
         "addiu $14,$14,0x80\n\t"
@@ -630,12 +672,12 @@ void _rix_001(MCRefDesc* desc)
         ".set noreorder\n\t"
         "pnor $25,$0,$0\n\t"
         "psrlh $25,$25,15\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $7,0x8(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
-        "lw $13,0x4(%0)\n\t"
-        "lw $24,0x10(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $7,o_cu(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
+        "lw $13,o_fx_int(%0)\n\t"
+        "lw $24,o_sadd(%0)\n\t"
         "lq $8,0x0($5)\n\t"
         "sll $12,$24,1\n\t"
         "lq $9,0x0($6)\n\t"
@@ -669,7 +711,7 @@ void _rix_001(MCRefDesc* desc)
         "1:\n"
         "addiu $5,$5,0x80\n\t"
         "addiu $6,$6,0x80\n\t"
-        "lw $7,0xC(%0)\n\t"
+        "lw $7,o_cd(%0)\n\t"
         "and $10,$11,$7\n\t"
         "bnez $10,0b\n\t"
         "daddu $11,$0,$0\n\t"
@@ -684,16 +726,16 @@ void _ri0_001(MCRefDesc* desc)
         ".set noreorder\n\t"
         "pnor $25,$0,$0\n\t"
         "psrlh $25,$25,15\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
-        "lw $13,0x4(%0)\n\t"
-        "lw $12,0x10(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
+        "lw $13,o_fx_int(%0)\n\t"
+        "lw $12,o_sadd(%0)\n\t"
         "addiu $11,$0,0x1\n\t"
         "sll $24,$12,1\n\t"
         "mtsab $13,0x0\n"
         "0:\n"
-        "lw $7,0x8(%0)\n\t"
+        "lw $7,o_cu(%0)\n\t"
         "ld $8,0x0($5)\n\t"
         "ld $9,0x0($6)\n\t"
         "pcpyld $8,$9,$8\n\t"
@@ -720,14 +762,14 @@ void _ri0_001(MCRefDesc* desc)
         "2:\n"
         "psrah $10,$11,15\n\t"
         "addiu $5,$5,0x140\n\t"
-        "lw $7,0xC(%0)\n\t"
+        "lw $7,o_cd(%0)\n\t"
         "addiu $6,$6,0x140\n\t"
         "and $10,$10,$7\n\t"
         "bnez $10,1b\n\t"
         "andi $11,$11,0x7FFF\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
         "addiu $5,$5,0x40\n\t"
         "addiu $6,$6,0x40\n\t"
         "addiu $14,$14,0x80\n\t"
@@ -745,13 +787,13 @@ void _rix_010(MCRefDesc* desc)
         ".set noreorder\n\t"
         "pnor $25,$0,$0\n\t"
         "psrlh $25,$25,15\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $7,0x8(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
-        "lw $13,0x4(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $7,o_cu(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
+        "lw $13,o_fx_int(%0)\n\t"
         "addiu $24,$0,0x1\n\t"
-        "lw $9,0x10(%0)\n\t"
+        "lw $9,o_sadd(%0)\n\t"
         "sll $8,$9,1\n\t"
         "addiu $11,$0,-0x1\n"
         "0:\n"
@@ -781,7 +823,7 @@ void _rix_010(MCRefDesc* desc)
         "addu $14,$14,$8\n\t"
         "addiu $5,$5,0x80\n\t"
         "addiu $6,$6,0x80\n\t"
-        "lw $7,0xC(%0)\n\t"
+        "lw $7,o_cd(%0)\n\t"
         "and $12,$11,$7\n\t"
         "bnez $12,0b\n\t"
         "daddu $11,$0,$0\n\t"
@@ -796,16 +838,16 @@ void _ri0_010(MCRefDesc* desc)
         ".set noreorder\n\t"
         "pnor $25,$0,$0\n\t"
         "psrlh $25,$25,15\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
-        "lw $13,0x4(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
+        "lw $13,o_fx_int(%0)\n\t"
         "addiu $24,$0,0x1\n\t"
         "addiu $12,$0,-0x1\n\t"
-        "lw $3,0x10(%0)\n\t"
+        "lw $3,o_sadd(%0)\n\t"
         "sll $2,$3,1\n"
         "0:\n"
-        "lw $7,0x8(%0)\n\t"
+        "lw $7,o_cu(%0)\n\t"
         "addiu $11,$0,-0x1\n"
         "1:\n"
         "ld $8,0x0($5)\n\t"
@@ -828,13 +870,13 @@ void _ri0_010(MCRefDesc* desc)
         "addu $14,$14,$2\n\t"
         "addiu $5,$5,0x140\n\t"
         "addiu $6,$6,0x140\n\t"
-        "lw $7,0xC(%0)\n\t"
+        "lw $7,o_cd(%0)\n\t"
         "and $10,$11,$7\n\t"
         "bnez $10,1b\n\t"
         "daddu $11,$0,$0\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
         "addiu $5,$5,0x40\n\t"
         "addiu $6,$6,0x40\n\t"
         "addiu $14,$14,0x80\n\t"
@@ -852,12 +894,12 @@ void _rix_011(MCRefDesc* desc)
         "pnor $25,$0,$0\n\t"
         "psrlh $25,$25,15\n\t"
         "psllh $25,$25,1\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $7,0x8(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
-        "lw $13,0x4(%0)\n\t"
-        "lw $12,0x10(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $7,o_cu(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
+        "lw $13,o_fx_int(%0)\n\t"
+        "lw $12,o_sadd(%0)\n\t"
         "addiu $24,$0,0x1\n\t"
         "lq $8,0x0($5)\n\t"
         "lq $9,0x0($6)\n\t"
@@ -907,7 +949,7 @@ void _rix_011(MCRefDesc* desc)
         "1:\n"
         "addiu $5,$5,0x80\n\t"
         "addiu $6,$6,0x80\n\t"
-        "lw $7,0xC(%0)\n\t"
+        "lw $7,o_cd(%0)\n\t"
         "and $10,$11,$7\n\t"
         "bnez $10,0b\n\t"
         "daddu $11,$0,$0\n\t"
@@ -923,15 +965,15 @@ void _ri0_011(MCRefDesc* desc)
         "pnor $25,$0,$0\n\t"
         "psrlh $25,$25,15\n\t"
         "psllh $25,$25,1\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
-        "lw $13,0x4(%0)\n\t"
-        "lw $12,0x10(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
+        "lw $13,o_fx_int(%0)\n\t"
+        "lw $12,o_sadd(%0)\n\t"
         "addiu $24,$0,0x1\n\t"
         "addiu $11,$0,0x1\n"
         "0:\n"
-        "lw $7,0x8(%0)\n\t"
+        "lw $7,o_cu(%0)\n\t"
         "ld $8,0x0($5)\n\t"
         "ld $9,0x0($6)\n\t"
         "pcpyld $8,$9,$8\n\t"
@@ -970,14 +1012,14 @@ void _ri0_011(MCRefDesc* desc)
         "2:\n"
         "psrah $10,$11,15\n\t"
         "addiu $5,$5,0x140\n\t"
-        "lw $7,0xC(%0)\n\t"
+        "lw $7,o_cd(%0)\n\t"
         "addiu $6,$6,0x140\n\t"
         "and $10,$10,$7\n\t"
         "bnez $10,1b\n\t"
         "andi $11,$11,0x7FFF\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
         "addiu $5,$5,0x40\n\t"
         "addiu $6,$6,0x40\n\t"
         "addiu $14,$14,0x80\n\t"
@@ -993,12 +1035,12 @@ void _rix_100(MCRefDesc* desc)
 {
     __asm__ volatile(
         ".set noreorder\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $7,0x8(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
-        "lw $13,0x4(%0)\n\t"
-        "lw $9,0x10(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $7,o_cu(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
+        "lw $13,o_fx_int(%0)\n\t"
+        "lw $9,o_sadd(%0)\n\t"
         "sll $8,$9,1\n\t"
         "addiu $11,$0,-0x1\n\t"
         "mtsab $13,0x0\n"
@@ -1027,7 +1069,7 @@ void _rix_100(MCRefDesc* desc)
         "addu $6,$6,$9\n\t"
         "addiu $5,$5,0x80\n\t"
         "addiu $6,$6,0x80\n\t"
-        "lw $7,0xC(%0)\n\t"
+        "lw $7,o_cd(%0)\n\t"
         "and $12,$11,$7\n\t"
         "bnez $12,0b\n\t"
         "daddu $11,$0,$0\n\t"
@@ -1040,16 +1082,16 @@ void _ri0_100(MCRefDesc* desc)
 {
     __asm__ volatile(
         ".set noreorder\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
-        "lw $13,0x4(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
+        "lw $13,o_fx_int(%0)\n\t"
         "addiu $12,$0,-0x1\n\t"
-        "lw $3,0x10(%0)\n\t"
+        "lw $3,o_sadd(%0)\n\t"
         "sll $2,$3,1\n\t"
         "mtsab $13,0x0\n"
         "0:\n"
-        "lw $7,0x8(%0)\n\t"
+        "lw $7,o_cu(%0)\n\t"
         "addiu $11,$0,-0x1\n"
         "1:\n"
         "ld $8,0x0($5)\n\t"
@@ -1071,13 +1113,13 @@ void _ri0_100(MCRefDesc* desc)
         "addu $14,$14,$2\n\t"
         "addiu $5,$5,0x140\n\t"
         "addiu $6,$6,0x140\n\t"
-        "lw $7,0xC(%0)\n\t"
+        "lw $7,o_cd(%0)\n\t"
         "and $10,$11,$7\n\t"
         "bnez $10,1b\n\t"
         "daddu $11,$0,$0\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
         "addiu $5,$5,0x40\n\t"
         "addiu $6,$6,0x40\n\t"
         "addiu $14,$14,0x80\n\t"
@@ -1095,12 +1137,12 @@ void _rix_101(MCRefDesc* desc)
         ".set noreorder\n\t"
         "pnor $25,$0,$0\n\t"
         "psrlh $25,$25,15\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $7,0x8(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
-        "lw $13,0x4(%0)\n\t"
-        "lw $12,0x10(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $7,o_cu(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
+        "lw $13,o_fx_int(%0)\n\t"
+        "lw $12,o_sadd(%0)\n\t"
         "lq $8,0x0($5)\n\t"
         "lq $9,0x0($6)\n\t"
         "mtsab $13,0x0\n\t"
@@ -1144,7 +1186,7 @@ void _rix_101(MCRefDesc* desc)
         "1:\n"
         "addiu $5,$5,0x80\n\t"
         "addiu $6,$6,0x80\n\t"
-        "lw $7,0xC(%0)\n\t"
+        "lw $7,o_cd(%0)\n\t"
         "and $10,$11,$7\n\t"
         "bnez $10,0b\n\t"
         "daddu $11,$0,$0\n\t"
@@ -1159,16 +1201,16 @@ void _ri0_101(MCRefDesc* desc)
         ".set noreorder\n\t"
         "pnor $25,$0,$0\n\t"
         "psrlh $25,$25,15\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
-        "lw $13,0x4(%0)\n\t"
-        "lw $12,0x10(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
+        "lw $13,o_fx_int(%0)\n\t"
+        "lw $12,o_sadd(%0)\n\t"
         "addiu $11,$0,0x1\n\t"
         "sll $24,$12,1\n\t"
         "mtsab $13,0x0\n"
         "0:\n"
-        "lw $7,0x8(%0)\n\t"
+        "lw $7,o_cu(%0)\n\t"
         "ld $8,0x0($5)\n\t"
         "ld $9,0x0($6)\n\t"
         "pcpyld $8,$9,$8\n\t"
@@ -1201,14 +1243,14 @@ void _ri0_101(MCRefDesc* desc)
         "2:\n"
         "psrah $10,$11,15\n\t"
         "addiu $5,$5,0x140\n\t"
-        "lw $7,0xC(%0)\n\t"
+        "lw $7,o_cd(%0)\n\t"
         "addiu $6,$6,0x140\n\t"
         "and $10,$10,$7\n\t"
         "bnez $10,1b\n\t"
         "andi $11,$11,0x7FFF\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
         "addiu $5,$5,0x40\n\t"
         "addiu $6,$6,0x40\n\t"
         "addiu $14,$14,0x80\n\t"
@@ -1226,13 +1268,13 @@ void _rix_110(MCRefDesc* desc)
         ".set noreorder\n\t"
         "pnor $25,$0,$0\n\t"
         "psrlh $25,$25,15\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $7,0x8(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
-        "lw $13,0x4(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $7,o_cu(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
+        "lw $13,o_fx_int(%0)\n\t"
         "addiu $24,$0,0x1\n\t"
-        "lw $9,0x10(%0)\n\t"
+        "lw $9,o_sadd(%0)\n\t"
         "sll $8,$9,1\n\t"
         "addiu $11,$0,-0x1\n"
         "0:\n"
@@ -1272,7 +1314,7 @@ void _rix_110(MCRefDesc* desc)
         "addu $14,$14,$8\n\t"
         "addiu $5,$5,0x80\n\t"
         "addiu $6,$6,0x80\n\t"
-        "lw $7,0xC(%0)\n\t"
+        "lw $7,o_cd(%0)\n\t"
         "and $12,$11,$7\n\t"
         "bnez $12,0b\n\t"
         "daddu $11,$0,$0\n\t"
@@ -1287,16 +1329,16 @@ void _ri0_110(MCRefDesc* desc)
         ".set noreorder\n\t"
         "pnor $25,$0,$0\n\t"
         "psrlh $25,$25,15\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
-        "lw $13,0x4(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
+        "lw $13,o_fx_int(%0)\n\t"
         "addiu $24,$0,0x1\n\t"
         "addiu $12,$0,-0x1\n\t"
-        "lw $3,0x10(%0)\n\t"
+        "lw $3,o_sadd(%0)\n\t"
         "sll $2,$3,1\n"
         "0:\n"
-        "lw $7,0x8(%0)\n\t"
+        "lw $7,o_cu(%0)\n\t"
         "addiu $11,$0,-0x1\n"
         "1:\n"
         "ld $8,0x0($5)\n\t"
@@ -1325,13 +1367,13 @@ void _ri0_110(MCRefDesc* desc)
         "addu $14,$14,$2\n\t"
         "addiu $5,$5,0x140\n\t"
         "addiu $6,$6,0x140\n\t"
-        "lw $7,0xC(%0)\n\t"
+        "lw $7,o_cd(%0)\n\t"
         "and $10,$11,$7\n\t"
         "bnez $10,1b\n\t"
         "daddu $11,$0,$0\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
         "addiu $5,$5,0x40\n\t"
         "addiu $6,$6,0x40\n\t"
         "addiu $14,$14,0x80\n\t"
@@ -1349,12 +1391,12 @@ void _rix_111(MCRefDesc* desc)
         "pnor $25,$0,$0\n\t"
         "psrlh $25,$25,15\n\t"
         "psllh $25,$25,1\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $7,0x8(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
-        "lw $13,0x4(%0)\n\t"
-        "lw $24,0x10(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $7,o_cu(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
+        "lw $13,o_fx_int(%0)\n\t"
+        "lw $24,o_sadd(%0)\n\t"
         "addiu $12,$0,0x1\n\t"
         "lq $8,0x0($5)\n\t"
         "lq $9,0x0($6)\n\t"
@@ -1414,7 +1456,7 @@ void _rix_111(MCRefDesc* desc)
         "1:\n"
         "addiu $5,$5,0x80\n\t"
         "addiu $6,$6,0x80\n\t"
-        "lw $7,0xC(%0)\n\t"
+        "lw $7,o_cd(%0)\n\t"
         "and $10,$11,$7\n\t"
         "bnez $10,0b\n\t"
         "daddu $11,$0,$0\n\t"
@@ -1430,15 +1472,15 @@ void _ri0_111(MCRefDesc* desc)
         "pnor $25,$0,$0\n\t"
         "psrlh $25,$25,15\n\t"
         "psllh $25,$25,1\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
-        "lw $13,0x4(%0)\n\t"
-        "lw $12,0x10(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
+        "lw $13,o_fx_int(%0)\n\t"
+        "lw $12,o_sadd(%0)\n\t"
         "addiu $24,$0,0x1\n\t"
         "addiu $11,$0,0x1\n"
         "0:\n"
-        "lw $7,0x8(%0)\n\t"
+        "lw $7,o_cu(%0)\n\t"
         "ld $8,0x0($5)\n\t"
         "ld $9,0x0($6)\n\t"
         "pcpyld $8,$9,$8\n\t"
@@ -1483,14 +1525,14 @@ void _ri0_111(MCRefDesc* desc)
         "2:\n"
         "psrah $10,$11,15\n\t"
         "addiu $5,$5,0x140\n\t"
-        "lw $7,0xC(%0)\n\t"
+        "lw $7,o_cd(%0)\n\t"
         "addiu $6,$6,0x140\n\t"
         "and $10,$10,$7\n\t"
         "bnez $10,1b\n\t"
         "andi $11,$11,0x7FFF\n\t"
-        "lw $5,0x14(%0)\n\t"
-        "lw $6,0x18(%0)\n\t"
-        "lw $14,0x0(%0)\n\t"
+        "lw $5,o_left(%0)\n\t"
+        "lw $6,o_right(%0)\n\t"
+        "lw $14,o_c(%0)\n\t"
         "addiu $5,$5,0x40\n\t"
         "addiu $6,$6,0x40\n\t"
         "addiu $14,$14,0x80\n\t"
@@ -2064,6 +2106,8 @@ void _motionVector(MpegDecoder* dec, int* PMV, int* dmvector, int h_r_size, int 
         dmvector[1] = _dmVector(dec);
     }
 }
+
+int _isDirty[10] = { 1, 1, 0, 0, 0, 1, 1, 1, 1, 1 };
 
 void _sendIpuCommand(MpegDecoder* dec, unsigned int cmd)
 {
@@ -2732,6 +2776,8 @@ void _cpr8(MpegDecoder* dec, RefImage* im)
     }
 }
 
+unsigned int _showCount[16] = { 2, 0, 2, 0, 2, 3, 2, 3, 0, 0, 0, 0, 2, 4, 0, 6 };
+
 static void _markOutput(MpegDecoder* dec)
 {
     if (dec->outState != 2) {
@@ -2855,39 +2901,4 @@ void _dispRefImageField(MpegDecoder* dec, RefImage* top, RefImage* bot, int fram
         top->mbHeight = top->mbHeight >> 1;
         _markOutput(dec);
     }
-}
-
-static void dmaRefImage(MpegDecoder* dec)
-{
-    static unsigned long long _sprtagdata[64] __attribute__((section(".bss"), aligned(64)));
-    unsigned long long* tag = (unsigned long long*)(((upointer)_sprtagdata & 0x0FFFFFFF) | 0x20000000);
-    int cnt = dec->mbcont[dec->mbcont_index].count;
-    int i;
-    int id;
-    upointer second;
-
-    for (i = 0; i < cnt; i++) {
-        tag[0] = ((unsigned long long)((upointer)dec->mbcont[dec->mbcont_index].srcAddr[0][i] & 0x0FFFFFFF) << 32) | 0x30000030;
-        second = (upointer)dec->mbcont[dec->mbcont_index].srcAddr[1][i] & 0x0FFFFFFF;
-        id = i == cnt - 1 ? 0 : 3;
-        tag[2] = ((unsigned long long)second << 32) | ((unsigned long long)id << 28) | 0x30;
-        tag += 4;
-    }
-
-    DIntr();
-    __asm__ volatile("sync" : : : "memory");
-    REG32(0x1000D480) = dec->mbcont[dec->mbcont_index].refBuf;
-    REG32(0x1000D430) = (upointer)_sprtagdata;
-    REG32(0x1000D420) = 0;
-    REG32(0x1000D400) = 0x105;
-    EIntr();
-}
-
-static void receiveDataFromIPU(void* dst, int size)
-{
-    DIntr();
-    REG32(0x1000B010) = ((upointer)dst & 0x0FFFFFFF) | 0x80000000;
-    REG32(0x1000B020) = size >> 4;
-    REG32(0x1000B000) = 0x100;
-    EIntr();
 }

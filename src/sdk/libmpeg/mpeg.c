@@ -102,6 +102,8 @@ typedef struct {
     unsigned char ipuTags[0x840];
 } MpegDecoder;
 
+static char __ps2_libinfo__[16] = "PsIIlibmpeg 2420";
+
 void sceIpuInit(void);
 int _defStopDMA(sceMpeg*, sceMpegCbData*, void*);
 int _defRestartDMA(sceMpeg*, sceMpegCbData*, void*);

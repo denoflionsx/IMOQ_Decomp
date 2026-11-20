@@ -224,16 +224,16 @@ and call delay slots and keeps the floating-compare hazard nop), and the
 software floating-point call slots and FPU transfer delays).
 The period GCC drivers pass the C source directly to `cc1`, with the input
 before `-o`. Both the C frontend and the assembly preprocessor write their header
-dependencies while compiling the input. The 176 C objects record their source filenames in `.mdebug`.
-All 188 EE GCC objects, including the twelve preprocessed assembly files, are
+dependencies while compiling the input. The 177 C objects record their source filenames in `.mdebug`.
+All 189 EE GCC objects, including the twelve preprocessed assembly files, are
 byte-identical on repeat builds in the same checkout. Across different checkout
 paths, 109 objects also record their working directory in `.mdebug`.
-The assembler takes `-mabi=eabi`, as in all three pinned GCC drivers. Thirty-one
+The assembler takes `-mabi=eabi`, as in all three pinned GCC drivers. Thirty-two
 source files in libdev, libipu, libkernl, libmpeg, libpad and libvu0 use the basenames
 recorded in their Sony SDK 2.4.2 archive members. Compiling them in their source
-directories reproduces the archive filenames. Twenty-six objects reproduce their
+directories reproduces the archive filenames. Twenty-nine objects reproduce their
 entire archive members, including the symbol tables, relocations and ECOFF debug
-data. These cover 148,377 bytes. In `initsys.c` and `libosd.c` the syscall
+data. These cover 162,711 bytes. In `initsys.c` and `libosd.c` the syscall
 tables follow their private handlers. In `libpad.c` the controller state names
 and request state names each precede the function that converts that state to
 a string. In `kprintf.c` the output callback follows the serial routine that
@@ -2890,8 +2890,8 @@ small BSS, before the argument block's alignment.
 Three SDK object boundaries also affect relocation targets. The kernel syscall
 assembly owns the 16-byte library marker, the MPEG decoder references the
 default quantization matrices externally, and the sound RPC client references a
-separate callback-data object. The local section-symbol order places the matrices
-beside the default MPEG callbacks. In a trial link, the marker grew by 16 bytes,
+separate callback-data object. The MPEG archive places the matrices in `var.o`,
+immediately after the default callbacks' object. In a trial link, the marker grew by 16 bytes,
 the matrices exchanged places and two sound interrupt variables exchanged
 places. The three unchanged consumer objects resolved all eight moved addresses.
 
@@ -2926,7 +2926,7 @@ expected.
 Four independent relinks inserted a gap after the text-start symbol of one
 overlay at a time, with all five load addresses fixed. TOPPAGE, DEMO and GCMN
 each grew by 128 bytes. DESKTOP grew by 256 bytes. Each control first rebuilt
-the unshifted ELF and five images byte for byte from the same 423 input objects.
+the unshifted ELF and five images byte for byte from the same 424 input objects.
 All 125,833 relocation sites, 35,482 symbols, 66 linker boundaries and every
 byte in the five images followed the selected layout. Four distinct functions
 share address `0x400880`, one per overlay. Only the function in the selected
@@ -4011,8 +4011,9 @@ retains the native repeated field-offset multiplications; a macro folds them
 into one. Initializing the scratchpad base before `_ipuSetMPEG1` also preserves
 the native saved register while the scheduler places its load after the call.
 
-Both 64-byte quantizer tables match retail exactly and retain global
-scope. The first uses a 64-byte boundary, consistent with the
+The two 64-byte quantizer tables are defined in `var.c`. Both its compiler object
+and the separate default DMA callbacks' object reproduce their complete SDK
+2.4.2 archive members, including ECOFF records. The first table uses a 64-byte boundary, consistent with the
 [reference DMA table](https://github.com/nathanialf/ico-pc/blob/main/sce/libmpeg/var.c).
 This alignment supplies the gap after the preceding stream table. Their data
 section ends before the following IPU library-info record, as the retail ELF
@@ -4090,6 +4091,10 @@ corroborates the arena and decoder flow, although retail here stores state
 per decoder, clears the work area before alignment, and requires `0x10C0`
 bytes before the dynamic arena. The decoder layout includes the nine
 reference-image views and the complete IPU tag workspace.
+
+The file-local library marker `PsIIlibmpeg 2420` reproduces the complete
+11,576-byte SDK 2.4.2 `mpeg.o`. The game link discards the marker, so the
+retail load images themselves provide no version string for this member.
 
 Picture dispatch preserves frame/field skipping, second-field retries,
 reference flushing, callback ordering, and termination when either a
@@ -4793,6 +4798,16 @@ the unit's whole `.bss`, which the C object owns. `dmaRefImage` reads the second
 source address into a local ahead of the last-row test: the loop pass hoists
 invariants in the order the body first mentions them, and retail hoists the
 second address base before `cnt - 1`.
+
+The sixteen interpolation kernels share the archive's seven assembler names
+for the byte offsets in `MCRefDesc`. The reference-image and IPU receive helpers
+use the DMA channel registers and the same uncached-address conversion as the
+sequence initializer. EE GCC emits both helpers out of line at the end of the
+object. All 65 procedure descriptors, all instruction and data sections, and
+their relocations match the SDK archive. One private name differs in the ELF
+and ECOFF symbol tables. EE GCC calls the DMA tag array `_sprtagdata.6` and the
+archive calls it `_sprtagdata.24`.
+
 Splat's inferred `D_20000020` is a tag stride or reply-member offset after
 selecting an uncached alias, rather than a linked address; symbol metadata
 ignores that false pointer alongside the adjacent offsets.

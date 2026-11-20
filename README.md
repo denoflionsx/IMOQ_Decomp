@@ -20,8 +20,8 @@ The build uses Splat, Ninja, MWCC, EE GCC, mwccgap, and MWLD, with objdiff and a
 
 Code progress includes libraries and excludes assembly fallbacks; it does not measure data reconstruction. Initializer code is verified separately and excluded from these totals.
 
-The linked data bytes match retail in all five images. Objdiff compares 416
-units, including 52 data-only units, and reports twelve linker alignment gaps.
+The linked data bytes match retail in all five images. Objdiff compares 417
+units, including 53 data-only units, and reports twelve linker alignment gaps.
 It gives exact section credit for 1,568,124 of 2,963,024 data bytes. A
 relocatable link that applies the compiler's section alignments raises this
 to 1,805,604 bytes. The per-unit matched code totals are identical in both reports.
@@ -29,7 +29,7 @@ For example, Splat names two anonymous constants in the `scalbn` reference
 object. All 48 bytes of that section match retail, but objdiff gives it no
 section credit.
 
-Across all 401 C and C++ inputs, 28,029 initialized data fragments survive the
+Across all 402 C and C++ inputs, 28,029 initialized data fragments survive the
 native link. All 2,050,832 bytes match both the compiler outputs and the retail
 images after applying their 42,245 pointer relocations. Separately, 520
 uninitialized fragments occupy 774,834 bytes, and `errno` occupies another
@@ -61,8 +61,8 @@ switch tables and the RTTI strings `std::exception` and `exception`. With the
 original librarian, all nine reconstructed Metrowerks runtime objects reproduce
 their complete period archive members, totaling 49,496 bytes. These include both
 exception handlers, RTTI, the array routines and the static initializer and
-destructor chains. Twenty-six Sony SDK objects also match their complete
-archive members, including ECOFF debug data, for another 148,377 bytes.
+destructor chains. Twenty-nine Sony SDK objects also match their complete
+archive members, including ECOFF debug data, for another 162,711 bytes.
 All 7,917 file-scope variables have their retail names, types, linkage and storage,
 and all 215 files emit them in retail order. MSL's
 iostream has all 153 retail types and emits all 63 file-scope variables,
@@ -122,12 +122,12 @@ images and their debug records as alignment absorbs the gap partway through
 main. Moving SDK data independently also resolves all eight tested addresses
 from the original consumer objects.
 
-Relinking the same 423 inputs with main based at `0xF8000`, `0x108000` and
+Relinking the same 424 inputs with main based at `0xF8000`, `0x108000` and
 `0x200000` also moves startup and the ELF entry point. Run
 `python tools/verify_shift.py --base 0x108000` to repeat this check.
 All 125,833 relocation sites, the
 ELF and four overlay headers, all five function catalogs and all 4,397 line
-tables follow the new addresses. The verifier also checks all 35,586 native
+tables follow the new addresses. The verifier also checks all 35,587 native
 symbol records. The link maps were checked at both higher bases.
 
 Each overlay also passes an independent relink with its load address fixed.
