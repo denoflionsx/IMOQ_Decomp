@@ -211,7 +211,7 @@ EE GCC units take their toolchain and flags from their directory (`GCC_UNITS` in
 `configure.py`), each a pinned Linux preprocessor, frontend, and EE assembler.
 Sony's libraries (the Sony profile) build with the DTL-S13010 SDK's GCC
 2.9-ee-991111-01 and its assembler at `-O2 -G0`. newlib's `libc` and `libm` and
-`libgcc` (the newlib profile) build with GCC 2.96-ee-001003-1 at
+`libgcc` (the newlib profile) build with GCC 2.96-ee-001003 at
 `-O2 -G0 -g -fno-builtin`, newlib's own flags, and the assembler of the earlier
 `ee-gcc2.9-991111` release. Six files differ: `diei`, `tlbfunc`, `abort`,
 `_free_r` and `fabsf` add a flag, and `modff` takes the 2.96 assembler with R4000
@@ -252,10 +252,12 @@ ordering of its sign-mask construction and word load.
 Their `do` scopes affect GCC's instruction ordering. The profile's `-g` also reaches
 the assembler, which then retains the final move before the return instead
 of moving it into the delay slot.
-`scalbn` compiled from fdlibm's own source gives retail's code and its two pooled
-copies of `tiny` and `huge`, but this GCC 2.96 build reads `1.0e-300` and `1.0e+300`
-one ulp low (every short spelling does). Seventeen-digit or hex literals give the right
-bits but a third pooled copy, so the labeled source writes the copies out.
+Sony's DTL-S2324 SDK includes the October 3 frontend, GCC 2.96-ee-001003.
+It rounds fdlibm's decimal `1.0e-300` and `1.0e+300` to the retail bit patterns.
+With those constants, `scalbn` reproduces its 484 instruction bytes, four named
+constants and two anonymous constant-pool entries. The later 001003-1 frontend
+rounds both values one ULP toward zero. Before restoring the decimal source,
+the two frontends reproduced all 109 newlib and libgcc raw objects byte for byte.
 
 The soft-float parts layout in `libgcc_fp.h` follows the [libgcc fp-bit interface](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/config/fp-bit.c#L312).
 Retail `__make_dp`, `__pack_d`, and `fptodp` confirm the classification, sign,
@@ -457,10 +459,10 @@ preserves exponent-zero negative passthrough and the exact single-precision
 huge constant.
 
 `scalbnf` spells the nearest single-precision values of `1e30` and `1e-30`
-as exact hexadecimal float literals. EE GCC 2.96 parses the decimal spellings
-one ULP toward zero, even without an `f` suffix; both pinned assemblers preserve
-that already-rounded compiler value. The literals are function-local constants;
-file-scope statics add unused rodata that retail does not own.
+as exact hexadecimal float literals. The October 3 frontend also accepts the
+decimal spellings. The modern R5900 GCC rounds those spellings one ULP toward
+zero. The hexadecimal form gives both builds the original values. Keeping the
+constants local preserves the retail read-only section size.
 
 The stream callbacks in `__sread` narrow `_read_r` and `_write_r` results to
 32-bit `int`. `__sseek` retains the 64-bit `_lseek_r` result while caching only
@@ -3079,14 +3081,9 @@ profile, including subnormal normalization, signed overflow and
 underflow, and NaN/infinity propagation. Typed m2c uses integer bit patterns for
 the soft-double call ABI; the source restores the double signature and IEEE
 word macros. The unit owns newlib's four private constants `two54`, `twom54`,
-`huge`, and `tiny`, followed by retail's two-entry constant pool. EE GCC keeps a
-double in memory only when it is not strictly inside `1.0e-300`..`1.0e300`, and
-the pinned 2.96 compiler parses those limits and the decimal spellings one bit
-below retail, so the exact `tiny` becomes a `li.d` immediate. The pinned 2.9
-compilers parse both correctly and emit retail's pool but not its instructions.
-The pool is therefore a labeled FAKEMATCH: two private constants declared ahead
-of the function and defined after it, which keeps retail's relocatable loads.
-The early underflow expression evaluates `x` before its constant. Compiler-only code and the owned read-only data match without fallbacks.
+`huge`, and `tiny`, followed by retail's two-entry constant pool. The compiler
+emits both pooled copies and the relocatable loads from the decimal constants
+in [fdlibm's scaling routine](https://netlib.org/fdlibm/s_scalbn.c).
 
 `sdk/libipu/ipuinit.c` restores IPU initialization and its private channel-control
 writer with EE GCC 2.9. Typed m2c recovers the command/poll sequence and FIFO
@@ -3381,8 +3378,10 @@ links from C without assembly fallbacks or separate read-only data.
 The three approximation regions preserve the split pi/2 correction and
 positive-input square-root residual, including truncation of the root's
 low twelve mantissa bits. The nearest-float endpoint sums are explicit
-hexadecimal constants: folding `pi + 2 * pio2_lo` or `pio2_hi + pio2_lo`
-with the pinned compiler otherwise rounds one ULP below retail.
+hexadecimal constants. GCC 2.96-ee-001003 folds the original sums
+`pi + 2 * pio2_lo` and `pio2_hi + pio2_lo` to the retail values. The
+modern R5900 GCC rounds both one ULP lower, so the source gives both
+compilers the rounded endpoints.
 
 The newlib profile matches the complete function,
 which links from C. This unit has no separate read-only data to migrate.

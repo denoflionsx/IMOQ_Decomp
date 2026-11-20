@@ -12,12 +12,8 @@
 
 static const double two54 = 1.80143985094819840000e+16;
 static const double twom54 = 5.55111512312578270212e-17;
-static const double huge = 0x1.7e43c8800759cp+996;
-static const double tiny = 0x1.56e1fc2f8f359p-997;
-
-// FAKEMATCH: GCC reads 1e300 and 1e-300 one ulp low
-static const double D_00349DA0;
-static const double D_00349DA8;
+static const double huge = 1.0e+300;
+static const double tiny = 1.0e-300;
 
 double scalbn(double x, int n)
 {
@@ -34,7 +30,7 @@ double scalbn(double x, int n)
         GET_HIGH_WORD(hx, x);
         k = ((hx & 0x7FF00000) >> 20) - 54;
         if (n < -50000) {
-            return x * D_00349DA0;
+            return tiny * x;
         }
     }
 
@@ -44,7 +40,7 @@ double scalbn(double x, int n)
 
     k += n;
     if (k > 0x7FE) {
-        return copysign(D_00349DA8, x) * D_00349DA8;
+        return huge * copysign(huge, x);
     }
 
     if (k > 0) {
@@ -54,16 +50,13 @@ double scalbn(double x, int n)
 
     if (k <= -54) {
         if (n > 50000) {
-            return copysign(D_00349DA8, x) * D_00349DA8;
+            return huge * copysign(huge, x);
         }
 
-        return copysign(D_00349DA0, x) * D_00349DA0;
+        return tiny * copysign(tiny, x);
     }
 
     k += 54;
     SET_HIGH_WORD(x, (hx & 0x800FFFFF) | (k << 20));
     return x * twom54;
 }
-
-static const double D_00349DA0 = 0x1.56e1fc2f8f359p-997;
-static const double D_00349DA8 = 0x1.7e43c8800759cp+996;

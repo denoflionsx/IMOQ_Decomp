@@ -15,9 +15,11 @@ python tools/setup.py
 ```
 
 Setup verifies installed downloads and preserves unchanged extracted files.
-It installs MWCC 3.0 / 3.0.1 and three EE GCC toolchains: 2.96-ee-001003-1, the
-DTL-S13010 SDK's 2.9-ee-991111-01 with its Linux loader/runtime, and the earlier
-2.9-ee-991111 release for its assembler. It adds the SDK's VU assembler, `ee-dvp-as`, as
+It installs MWCC 3.0 / 3.0.1 and the EE GCC tools. Newlib uses the
+DTL-S2324 SDK's 2.96-ee-001003 C frontend. The 2.96-ee-001003-1 package
+supplies the assembler for `modff`. Setup also installs the DTL-S13010 SDK's
+2.9-ee-991111-01 with its Linux runtime and the earlier 2.9-ee-991111
+assembler. It adds the SDK's VU assembler, `ee-dvp-as`, as
 parappa2 ships it, to the DTL-S13010 package, whose loader runs it.
 
 MWCC 3.0.1 runs as [mwccps2-recomp](https://github.com/denoflionsx/mwccps2-recomp)'s

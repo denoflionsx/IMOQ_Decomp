@@ -10,6 +10,11 @@ from pathlib import Path
 from urllib.request import urlopen
 
 REFERENCE = 'https://raw.githubusercontent.com/parappadev/parappa2/45694de3b6ed8d8bb0514e27bcaf091198698faf/'
+GCC_296_FRONTENDS = (
+    'https://archive.org/download/ps2_sdks/SCE%20Tool-Libs%202.4.2%20-%20DTL-S2324_broken.zip/'
+    'SCE%20Tool-Libs%202.4.2%20-%20DTL-S2324/tool_chain/tool_chain-2.96-ee-001003-1/'
+    'sce/ee/gcc/lib/gcc-lib/ee/2.96-ee-001003/'
+)
 MWCC_TOOLCHAINS = {
     '3.0.1': {
         'compiler': 'tools/toolchain/mwcps2-3.0.1-020123/mwccps2.exe',
@@ -32,12 +37,13 @@ GCC_TOOLCHAINS = {
         'root': 'tools/toolchain/ee-gcc2.96',
         'assembler': 'tools/toolchain/ee-gcc2.96/ee/bin/as',
         'assembler_hash': 'b8cfdb6ecb6931642914020f92a62e653378f57230eed4895f69afa050d47b5e',
-        'compiler': 'tools/toolchain/ee-gcc2.96/lib/gcc-lib/ee/2.96-ee-001003-1/cc1',
-        'cpp': 'tools/toolchain/ee-gcc2.96/lib/gcc-lib/ee/2.96-ee-001003-1/cpp0',
+        'compiler': 'tools/toolchain/ee-gcc2.96/lib/gcc-lib/ee/2.96-ee-001003/cc1',
+        'cpp': 'tools/toolchain/ee-gcc2.96/lib/gcc-lib/ee/2.96-ee-001003/cpp0',
+        'frontend_url': GCC_296_FRONTENDS,
         'url': 'https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.96.tar.xz',
         'archive_hash': '0590d2ca9da8f5903889d66761220d14b47a8d14ba987ca53db84a1650a1fd0a',
-        'compiler_hash': '59ec92b3f9f3513e0633331af304733e3094de30884e662a8cb584a51c1c42b5',
-        'cpp_hash': 'f6f6b598f39649edfe171d6da8c7f91d07f2b87c2aeeffffbc5f566bfb1a39a9',
+        'compiler_hash': '8d3c3452c64c06d592c6f988e8575da153c346c1a4e889a063cb9c96db55c6c8',
+        'cpp_hash': 'ceca222329e6ebf32401898d9ed003bcbb060a6f531ab5678fc119bfa3d2ae68',
     },
     '2.9-dtls13010': {
         'cpp_defines': ['__GNUC__=2', '__GNUC_MINOR__=9'],
@@ -162,6 +168,15 @@ def download(url, expected):
     return data
 
 
+def install_file(path, url, expected, executable):
+    if not file_matches(path, expected):
+        print(f'Downloading {path}...')
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(download(url, expected))
+    if executable:
+        path.chmod(0o755)
+
+
 def extract_changed(archive, directory, members=None):
     for member in archive.getmembers() if members is None else members:
         path = Path(directory, member.name)
@@ -196,6 +211,10 @@ def main():
         if 'recomp' in profile:
             build_recomp(profile)
     for version, profile in GCC_TOOLCHAINS.items():
+        if 'frontend_url' in profile:
+            for tool in ('compiler', 'cpp'):
+                path = Path(profile[tool])
+                install_file(path, profile['frontend_url'] + path.name, profile[tool + '_hash'], executable=True)
         gcc_tools = tuple((profile[tool], profile[tool + '_hash']) for tool in ('compiler', 'cpp', 'assembler'))
         gcc_tools += tuple((Path(profile['root'], path), expected) for path, expected in profile.get('support_hashes', {}).items())
         if not all(file_matches(Path(path), expected) for path, expected in gcc_tools):
@@ -207,12 +226,7 @@ def main():
                 raise ValueError(f'EE GCC {version} executable checksum mismatch')
     for name, url, expected in FILES:
         path = Path(name)
-        if not file_matches(path, expected):
-            print(f'Downloading {name}...')
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(download(url, expected))
-        if path.name in ('wibo', 'objdiff-cli', 'dtk', 'ee-dvp-as', 'ee-dvp-as.bin'):
-            path.chmod(0o755)
+        install_file(path, url, expected, path.name in ('wibo', 'objdiff-cli', 'dtk', 'ee-dvp-as', 'ee-dvp-as.bin'))
     with tarfile.open('tools/bin/mwccgap.tar.gz') as archive:
         members = []
         for member in archive.getmembers():

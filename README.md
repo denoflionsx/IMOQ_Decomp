@@ -22,9 +22,12 @@ Code progress includes libraries and excludes assembly fallbacks; it does not me
 
 The linked data bytes match retail in all five images. Objdiff compares 416
 units, including 52 data-only units, and reports twelve linker alignment gaps.
-It gives exact section credit for 1,568,172 of 2,963,024 data bytes. A
+It gives exact section credit for 1,568,124 of 2,963,024 data bytes. A
 relocatable link that applies the compiler's section alignments raises this
-to 1,805,652 bytes. The per-unit matched code totals are identical in both reports.
+to 1,805,604 bytes. The per-unit matched code totals are identical in both reports.
+For example, Splat names two anonymous constants in the `scalbn` reference
+object. All 48 bytes of that section match retail, but objdiff gives it no
+section credit.
 
 Across all 401 C and C++ inputs, 28,029 initialized data fragments survive the
 native link. All 2,050,832 bytes match both the compiler outputs and the retail
@@ -34,7 +37,7 @@ four bytes of COMMON storage. All 577 storage symbols match retail in address,
 size field, binding and type. The compiler numbers differ on 145 private names.
 Among other named object symbols in the load images, 5,086 match in name,
 address, size, binding, type and visibility. A further 24 differ only in their
-compiler-assigned numbers. Seven entries have other differences, including
+compiler-assigned numbers. Five entries have other differences, including
 four vtable bindings. Run `python tools/verify_data.py --list` after a native
 build to see the remaining names and attributes.
 
