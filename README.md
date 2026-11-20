@@ -35,9 +35,9 @@ images after applying their 42,245 pointer relocations. Separately, 520
 uninitialized fragments occupy 774,834 bytes, and `errno` occupies another
 four bytes of COMMON storage. All 577 storage symbols match retail in address,
 size field, binding and type. The compiler numbers differ on 144 private names.
-Among other named object symbols in the load images, 5,086 match in name,
+Among other named object symbols in the load images, 5,087 match in name,
 address, size, binding, type and visibility. A further 24 differ only in their
-compiler-assigned numbers. The remaining four differ in vtable binding.
+compiler-assigned numbers. The remaining three differ in vtable binding.
 Run `python tools/verify_data.py --list` after a native
 build to see the remaining names and attributes.
 

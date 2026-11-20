@@ -5504,6 +5504,10 @@ one, the adapter discards the global definitions that copy does not name.
 
 MWCC emits a class's vtable where its key function, the first virtual that is not defined
 inline, is defined, and the linked `.vtables` of a unit run in reverse order of emission.
+Declaring `ccLightBallElement::Draw` inline at its first declaration gives the
+vtable its retail global binding. The out-of-class inline definition supplies
+the weak draw method at its original address. This declaration changes only
+the vtable's ELF symbol binding byte in the complete native link.
 Within a derived vtable, MWCC emits the relocations for the class's overrides
 in reverse declaration order. The inherited slots keep their ABI offsets. This
 recovers the declaration order of overrides in 86 area, boss and effect classes.

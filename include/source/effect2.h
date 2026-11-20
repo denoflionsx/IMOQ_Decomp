@@ -333,7 +333,7 @@ public:
         m_gpBall = 0;
     }
 
-    void Draw();
+    inline void Draw();
     void Init(float* pos, short attr);
 
     ~ccLightBallElement();
