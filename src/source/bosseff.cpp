@@ -795,6 +795,12 @@ static inline void SetSyncRot(ccParticleGenerator* gp, float* rot)
     gp->syncRot = rot;
 }
 
+// FAKEMATCH. The original interface for formatted palette names is unknown.
+static ccClutChunk* FindEffectClut(ccStream* stream, const char (&name)[32])
+{
+    return static_cast<ccClutChunk*>(stream->GetChunkAdrsF(name, 0));
+}
+
 ccBossEffIceMissile::ccBossEffIceMissile(sceVu0FVECTOR* vec, int ModelFlg, ccBossEffMissileCB func, ccBossCam* Cam)
 {
     char* CMPSTR;
@@ -831,7 +837,7 @@ ccBossEffIceMissile::ccBossEffIceMissile(sceVu0FVECTOR* vec, int ModelFlg, ccBos
             obj = (ccObj*)GetSubst(EffAnm2, nameTbl[i]);
             strcpy(buff, cltTbl[i]);
             strcat(buff, "c1");
-            clut = static_cast<ccClutChunk*>(Effccsc->GetChunkAdrsF(buff, 0));
+            clut = FindEffectClut(Effccsc, buff);
             obj->Duplicate(0x2000);
             if (obj->model) {
                 obj->model->ChangeClut(clut, static_cast<ccClutChunk*>(0));
@@ -4320,7 +4326,7 @@ ccBossEffBrightMagicSquare::ccBossEffBrightMagicSquare(float* sp, float* dirc, f
     }
 
     ccscPtcl = ccStream::GetCCSAdrs("particle");
-    cltFoton = static_cast<ccClutChunk*>(ccscPtcl->GetChunkAdrsF(cltChar, 0));
+    cltFoton = FindEffectClut(ccscPtcl, cltChar);
     // Unused
     height = dirc[3];
     for (i = 0; i < num; foton++, i++) {

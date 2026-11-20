@@ -2049,7 +2049,13 @@ the drawing functions recovers two `char[5]` entries and one `char[32]`.
 Their original interfaces are unknown. One `char[32]` and one `char[3]` are
 still missing from `menuwin.cpp`.
 
-The seven remaining files lack 17 retail array entries. No type or variable in
+The ice missile and bright magic square constructors both build a palette name
+in a 32-byte buffer and look up a `ccClutChunk` in their effect stream. The
+shared lookup accepts the buffer by reference and recovers the unreferenced
+`char[32]` in `bosseff.cpp`. Its original interface is unknown. The file
+still lacks one `char[12]`.
+
+The seven remaining files lack 16 retail array entries. No type or variable in
 the linked retail debug data references those entries. In `WORLD::MakeHill`,
 retaining the allocation result until the call to
 `Generate` recovers the `fractal` local and its `FRACTAL2` definition. Allocation
@@ -2069,7 +2075,7 @@ of every reference target. It allows types to appear in different positions
 and normalizes the numeric suffix on compiler-generated `@anon` names.
 The verifier checks every declaration and edge under a one-to-one mapping.
 All 206 game and engine files with complete type inventories pass, as does MSL iostream.
-The remaining seven pass after excluding exactly 17 surplus retail arrays.
+The remaining seven pass after excluding exactly 16 surplus retail arrays.
 No file or function in the retail DWARF refers to those arrays.
 `tools/compare_debug.py --detail --list` lists their retail debug offsets.
 When unreferenced copies have identical definitions and target offsets, any
