@@ -34,7 +34,7 @@ native link. All 2,050,832 bytes match both the compiler outputs and the retail
 images after applying their 42,245 pointer relocations. Separately, 520
 uninitialized fragments occupy 774,834 bytes, and `errno` occupies another
 four bytes of COMMON storage. All 577 storage symbols match retail in address,
-size field, binding and type. The compiler numbers differ on 145 private names.
+size field, binding and type. The compiler numbers differ on 144 private names.
 Among other named object symbols in the load images, 5,086 match in name,
 address, size, binding, type and visibility. A further 24 differ only in their
 compiler-assigned numbers. The remaining four differ in vtable binding.
@@ -61,8 +61,8 @@ switch tables and the RTTI strings `std::exception` and `exception`. With the
 original librarian, all nine reconstructed Metrowerks runtime objects reproduce
 their complete period archive members, totaling 49,496 bytes. These include both
 exception handlers, RTTI, the array routines and the static initializer and
-destructor chains. Twenty-three Sony SDK objects also match their complete
-archive members, including ECOFF debug data, for another 122,929 bytes.
+destructor chains. Twenty-six Sony SDK objects also match their complete
+archive members, including ECOFF debug data, for another 148,377 bytes.
 All 7,917 file-scope variables have their retail names, types, linkage and storage,
 and all 215 files emit them in retail order. MSL's
 iostream has all 153 retail types and emits all 63 file-scope variables,

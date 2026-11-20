@@ -1,6 +1,7 @@
 #include "eekernel.h"
 #include "ee_stdarg.h"
 #include "sifdev.h"
+#include "sifcmd.h"
 #include "sifrpc.h"
 #include "string.h"
 #include "types.h"
@@ -68,7 +69,7 @@ typedef struct {
 typedef struct {
     FS_HEADER;
     int fd;
-    void* buf;
+    const void* buf;
     int nbyte;
     int headLen;
     char head[16];
@@ -246,8 +247,6 @@ static int _fs_iob_semid = -1;
 static int _fs_fsq_semid = -1;
 
 int iSignalSema(int);
-void sceSifWriteBackDCache(void*, int);
-void sceSifAddCmdHandler(int, void (*)(void*, void*), void*);
 static void _sceFsIobSemaMK(void);
 static FsIob* new_iob(void);
 static FsIob* get_iob(unsigned int);
@@ -259,11 +258,6 @@ static void _sceFs_Poff_Intr(void*, void*);
 int sceFsInit(void);
 static int _fs_version(void);
 static int _sceCallCode(const char*, int);
-
-static inline int isNowait(unsigned short mode)
-{
-    return mode & 0x8000;
-}
 
 static void _sceFsIobSemaMK(void)
 {
@@ -397,8 +391,6 @@ static void _sceFs_Rcv_Intr(void* packet, void* arg)
     }
 }
 
-static char* _fswildcard = "....";
-
 static void _sceFsSemInit(void)
 {
     struct SemaParam self;
@@ -500,6 +492,8 @@ int sceFsInit(void)
     _fs_init = 1;
     return 0;
 }
+
+static char* _fswildcard = "....";
 
 static int _fs_version(void)
 {
@@ -671,6 +665,11 @@ int sceClose(int fd)
     return 0;
 }
 
+static inline int isNowait(unsigned short mode)
+{
+    return mode & SCE_NOWAIT;
+}
+
 int sceLseek(int fd, int offset, int whence)
 {
     FsSeekReq* g = &_send_data.seek;
@@ -705,7 +704,7 @@ int sceLseek(int fd, int offset, int whence)
     g->sema = h = CreateSema(&buf);
     g->result = &result;
     g->mode = 4;
-    if (inuse & 0x8000) {
+    if (inuse & SCE_NOWAIT) {
         WaitSema(_fs_fsq_semid);
         for (i = 0; i < 0x20; i++) {
             if (_sceFs_q[i] == -1) {
@@ -776,7 +775,7 @@ int sceRead(int fd, void* buf, int nbyte)
     _send_data.rd.sema = h = CreateSema(&sema);
     g->result = &result;
     g->mode = 4;
-    if (inuse & 0x8000) {
+    if (inuse & SCE_NOWAIT) {
         WaitSema(_fs_fsq_semid);
         for (i = 0; i < 0x20; i++) {
             if (_sceFs_q[i] == -1) {
@@ -856,7 +855,7 @@ int sceWrite(int fd, const void* buf, int nbyte)
     _send_data.wr.sema = h = CreateSema(&sema);
     g->result = &result;
     g->mode = 4;
-    if (inuse & 0x8000) {
+    if (inuse & SCE_NOWAIT) {
         WaitSema(_fs_fsq_semid);
         for (i = 0; i < 0x20; i++) {
             if (_sceFs_q[i] == -1) {
@@ -1802,7 +1801,7 @@ slong sceLseek64(int fd, slong offset, int whence)
     g->result = &result;
     g->mode = 8;
     g->sema = h;
-    if (inuse & 0x8000) {
+    if (inuse & SCE_NOWAIT) {
         WaitSema(_fs_fsq_semid);
         for (i = 0; i < 0x20; i++) {
             if (_sceFs_q[i] == -1) {

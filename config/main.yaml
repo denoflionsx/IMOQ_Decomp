@@ -324,12 +324,12 @@ segments:
   - [0x1f77d0, .data, sdk/libkernl/glue]
   - [0x1f77d8, .data, sdk/libkernl/intr]
   - [0x1f7f80, .data, sdk/libkernl/thread]
-  - [0x1f7f88, .data, sdk/libkernl/kprintf]
+  - {start: 0x1f7f88, type: .data, name: sdk/libkernl/kprintf, align: 8}
   - [0x1f7f90, .data, sdk/libkernl/sifcmd]
   - {start: 0x1f7f98, type: .data, name: sdk/libkernl/sifrpc, align: 8}
   - [0x1f7fa0, .data, sdk/libkernl/filestub]
   - {start: 0x1f8038, type: .data, name: sdk/libkernl/iopheap, align: 8}
-  - [0x1f8040, .data, sdk/libkernl/eeloadfile]
+  - {start: 0x1f8040, type: .data, name: sdk/libkernl/eeloadfile, align: 8}
   - [0x1f8048, .data, sdk/libkernl/tlbfunc]
   - [0x1f8688, .data, sdk/libkernl/initsys]
   - [0x1f86a0, .data, sdk/libkernl/libosd]

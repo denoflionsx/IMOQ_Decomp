@@ -28,8 +28,7 @@ static char _senddata[512] __attribute__((aligned(64)));
 static sceSifClientData cd __attribute__((aligned(64)));
 static LfVersion _lfversion;
 
-static int _bind_check __attribute__((aligned(8))) = -1;
-static char* _lfwildcard = "....";
+static int _bind_check = -1;
 
 static int _lf_bind(void);
 static int _lf_version(void);
@@ -78,6 +77,8 @@ static int _lf_bind(void)
 
     return 0;
 }
+
+static char* _lfwildcard = "....";
 
 static int _lf_version(void)
 {

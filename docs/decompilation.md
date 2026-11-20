@@ -231,12 +231,23 @@ paths, 109 objects also record their working directory in `.mdebug`.
 The assembler takes `-mabi=eabi`, as in all three pinned GCC drivers. Thirty-one
 source files in libdev, libipu, libkernl, libmpeg, libpad and libvu0 use the basenames
 recorded in their Sony SDK 2.4.2 archive members. Compiling them in their source
-directories reproduces the archive filenames. Twenty-three objects reproduce their
+directories reproduces the archive filenames. Twenty-six objects reproduce their
 entire archive members, including the symbol tables, relocations and ECOFF debug
-data. These cover 122,929 bytes. In `initsys.c` and `libosd.c` the syscall
+data. These cover 148,377 bytes. In `initsys.c` and `libosd.c` the syscall
 tables follow their private handlers. In `libpad.c` the controller state names
 and request state names each precede the function that converts that state to
-a string.
+a string. In `kprintf.c` the output callback follows the serial routine that
+initializes it. In `eeloadfile.c` the version wildcard precedes its comparison
+routine. Both objects have four-byte data alignment in the SDK archive. The
+game linker places each data contribution on an eight-byte boundary.
+In `tlbfunc.c` the debug handler array, syscall table and three TLB entry arrays
+appear with the routines that use them.
+
+The 29,624-byte `filestub.o` differs from the SDK member in three bytes.
+EE GCC names a local pointer in `sceIoctl` `ip0.58`, where the archive has
+`ip0.55`. Its name occurs once in the ELF string table and twice in ECOFF
+debug data. The receive pointer in `sceFsInit` has its original name
+`rcv_adr.30` when the no-wait predicate precedes its first caller, `sceLseek`.
 EE GCC units have no assembly fallbacks.
 Comparison copies normalize GCC's ELF ABI flags; link copies omit `.mdebug` and
 `.mdebug.eabi64`, which MWLD cannot place. Compiler-only raw objects stay untouched.
