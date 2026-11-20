@@ -29,7 +29,7 @@ public:
     unsigned int max_size() const;
     void construct(T* pointer, const T& x)
     {
-        new (pointer) T(x);
+        ::new (static_cast<void*>(pointer)) T(x);
     }
 
     void destroy(T* pointer)

@@ -35,12 +35,40 @@ template <class InputIterator, class OutputIterator> inline OutputIterator copy(
 template <class BidirectionalIterator1, class BidirectionalIterator2>
 inline BidirectionalIterator2 copy_backward(BidirectionalIterator1 first, BidirectionalIterator1 last, BidirectionalIterator2 result)
 {
-    while (last > first) {
+    while (last != first) {
         *--result = *--last;
     }
 
     return result;
 }
+
+#ifndef __GNUC__
+template <class T, bool IsPOD = Metrowerks::is_POD<T>::value, bool IsSmall = sizeof(T) < sizeof(int)>
+struct __copy_backward {
+    static T* copy_backward(T* first, T* last, T* result)
+    {
+        while (last > first) {
+            *--result = *--last;
+        }
+        return result;
+    }
+};
+
+template <class T> struct __copy_backward<T, true, true> {
+    static T* copy_backward(T* first, T* last, T* result)
+    {
+        size_t n = static_cast<size_t>(last - first);
+        result -= n;
+        memmove(result, first, n * sizeof(T));
+        return result;
+    }
+};
+
+template <class T> inline T* copy_backward(T* first, T* last, T* result)
+{
+    return __copy_backward<T>::copy_backward(first, last, result);
+}
+#endif
 
 template <class OutputIterator, class Size, class T> inline OutputIterator fill_n(OutputIterator first, Size n, const T& value)
 {
