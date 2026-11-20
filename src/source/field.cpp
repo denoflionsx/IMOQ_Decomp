@@ -35,8 +35,8 @@ FIELD::FIELD()
         for (j = 0; j < 80; j++) {
             color[i][j][0] = color[i][j][1] = color[i][j][2] = 128.0f;
         }
-}
 
+}
 FIELD::~FIELD()
 {
 }

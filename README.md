@@ -81,12 +81,12 @@ Across all 215 files, the same declaration mappings preserve all 18,068 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 2,404 of 4,397 line tables. Of those, 568 also
-reproduce every column and the spacing between source lines. Twenty-nine tables
+All row addresses agree in 2,404 of 4,397 line tables. Of those, 569 also
+reproduce every column and the spacing between source lines. Thirty tables
 match byte for byte. They cover the `TOBJ` constructor and destructor, nine
 `EVENTAREA` methods, `ccFellow::Brains`, `ccFellow::Privately`, startup,
 the four linked CodeWarrior bridge functions, both `ccDrawEnv` mipmap setters,
-all four methods in `roottown.cpp`, `FIELD::~FIELD`, `FOBJECT::Draw`,
+all four methods in `roottown.cpp`, the `FIELD` constructor and destructor, `FOBJECT::Draw`,
 `ccAddRequestFileListGameOver`, `ccThGameOverDelete` and `std::logic_error::what`.
 The eight Ryu Book displays include all 1,033 retail row
 addresses and 84 additional rows.
