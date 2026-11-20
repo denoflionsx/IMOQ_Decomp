@@ -95,23 +95,20 @@ void ccStreamLoadPlay::StartThreads()
 
 void ccStreamLoadPlay::WaitEnd()
 {
-    static const signed short spdTbl[4] = { 0x100, 0x200, 0x300, 0x400 };
-    static signed short spdNum;
-
-    static signed char init;
+    static const signed short spdTbl[4] = {
+        0x100,
+        0x200,
+        0x300,
+        0x400
+    };
 
     while (!IsAllEnd()) {
         if (game->status == 7) {
-            if ((ccSys->pad[0].push & 0x20) && frameStart == 1) {
-                goto cancel;
-            }
+            if ((ccSys->pad[0].push & SCE_PADRright) && frameStart == 1) goto cancel;
 
-            if (!init) {
-                spdNum = 0;
-                init = 1;
-            }
+            static signed short spdNum = 0;
 
-            if (ccSys->pad[0].push & 0x10) {
+            if (ccSys->pad[0].push & SCE_PADRup) {
                 if ((unsigned int)++spdNum >= 4) {
                     spdNum = 0;
                 }
@@ -133,11 +130,8 @@ void ccStreamLoadPlay::WaitEnd()
         }
         else {
             if (!(ccsTbl[decodeNum].flag & 0x80) && frameStart == 1) {
-                if ((~ccsTbl[decodeNum].flag & 0x40) && (ccSys->pad[0].push & saveData->assignPADcancel)) {
-                    goto cancel;
-                }
-
-                if ((ccsTbl[decodeNum].flag & 0x40) && (ccSys->pad[0].push & SCE_PADstart)) {
+                if (((~ccsTbl[decodeNum].flag & 0x40) && (ccSys->pad[0].push & saveData->assignPADcancel)) ||
+                    ((ccsTbl[decodeNum].flag & 0x40) && (ccSys->pad[0].push & SCE_PADstart))) {
                     goto cancel;
                 }
             }

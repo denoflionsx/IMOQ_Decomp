@@ -811,8 +811,8 @@ inline void SetUVOf(ccAnm* a, float u, float v, int n)
 
 void ROOTTOWN03::Draw()
 {
-    static float u = 0.0f;
     ccObj* obj;
+    static float u = 0.0f;
     int i;
     sceVu0FVECTOR camPos;
 
@@ -840,16 +840,16 @@ void ROOTTOWN03::Draw()
     modelArray[32]->DrawWithOutFog();
     modelArray[33]->DrawWithOutFog();
     for (i = 0; i < sizeof(RT_MODELTABLE03) / sizeof(STATIC_MODEL_INFO); i++) {
-        if (modelArray[i]->type == 0 && i < 29) {
-            modelArray[i]->DrawWithOutFog();
+        if (modelArray[i]->type == 0) {
+            if (i < 29) {
+                modelArray[i]->DrawWithOutFog();
+            }
         }
     }
 
     DrawMap();
     u += 0.005f;
-    if (u >= 1.0f) {
-        u = 0.0f;
-    }
+    if (u >= 1.0f) u = 0.0f;
 
     worldman->SetActiveLayer(0);
 }

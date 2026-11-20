@@ -23,14 +23,22 @@
 #include "source/vector.h"
 
 STATIC_MODEL_INFO RT_MODELTABLE04[16] = {
-    { 1, "MDL_sr4flo1", 2, "DMY_sr4flo1pos", 100000.0f },     { 1, "MDL_sr4flo2", 2, "DMY_sr4flo2pos", 100000.0f },
-    { 1, "MDL_sr4flo3", 2, "DMY_sr4flo3pos", 100000.0f },     { 2, "MDL_sr4obj1_1", 2, "DMY_sr4obj1_1pos", 100000.0f },
-    { 2, "MDL_sr4obj1_2", 2, "DMY_sr4obj1_2pos", 100000.0f }, { 2, "MDL_sr4obj1_3", 2, "DMY_sr4obj1_3pos", 100000.0f },
-    { 2, "MDL_sr4wep1", 2, "DMY_sr4wep1pos", 100000.0f },     { 2, "MDL_sr4mag1", 2, "DMY_sr4mag1pos", 100000.0f },
-    { 2, "MDL_sr4fai1", 2, "DMY_sr4fai1pos", 100000.0f },     { 2, "MDL_sr4ite1", 2, "DMY_sr4ite1pos", 100000.0f },
-    { 2, "MDL_sr4sav1", 2, "DMY_sr4sav1pos", 100000.0f },     { 3, "MDL_sr4obj2_1", 2, "DMY_sr4obj2_1pos", 100000.0f },
-    { 3, "MDL_sr4obj2_2", 2, "DMY_sr4obj2_2pos", 100000.0f }, { 3, "MDL_sr4obj2_3", 2, "DMY_sr4obj2_3pos", 100000.0f },
-    { 3, "MDL_sr4obj2_2", 2, "DMY_sr4obj2_2pos", 100000.0f }, { 3, "MDL_sr4obj2_2", 2, "DMY_sr4obj2_2pos", 100000.0f },
+    { 1, "MDL_sr4flo1", 2, "DMY_sr4flo1pos", 100000.0f },
+    { 1, "MDL_sr4flo2", 2, "DMY_sr4flo2pos", 100000.0f },
+    { 1, "MDL_sr4flo3", 2, "DMY_sr4flo3pos", 100000.0f },
+    { 2, "MDL_sr4obj1_1", 2, "DMY_sr4obj1_1pos", 100000.0f },
+    { 2, "MDL_sr4obj1_2", 2, "DMY_sr4obj1_2pos", 100000.0f },
+    { 2, "MDL_sr4obj1_3", 2, "DMY_sr4obj1_3pos", 100000.0f },
+    { 2, "MDL_sr4wep1", 2, "DMY_sr4wep1pos", 100000.0f },
+    { 2, "MDL_sr4mag1", 2, "DMY_sr4mag1pos", 100000.0f },
+    { 2, "MDL_sr4fai1", 2, "DMY_sr4fai1pos", 100000.0f },
+    { 2, "MDL_sr4ite1", 2, "DMY_sr4ite1pos", 100000.0f },
+    { 2, "MDL_sr4sav1", 2, "DMY_sr4sav1pos", 100000.0f },
+    { 3, "MDL_sr4obj2_1", 2, "DMY_sr4obj2_1pos", 100000.0f },
+    { 3, "MDL_sr4obj2_2", 2, "DMY_sr4obj2_2pos", 100000.0f },
+    { 3, "MDL_sr4obj2_3", 2, "DMY_sr4obj2_3pos", 100000.0f },
+    { 3, "MDL_sr4obj2_2", 2, "DMY_sr4obj2_2pos", 100000.0f },
+    { 3, "MDL_sr4obj2_2", 2, "DMY_sr4obj2_2pos", 100000.0f },
 };
 
 STATIC_OBJ_INFO RT_OBJTABLE04[1] = {
@@ -38,7 +46,12 @@ STATIC_OBJ_INFO RT_OBJTABLE04[1] = {
 };
 
 LIGHT_INFO town04Light[6] = {
-    { 0, "LGT_sr4lig1" }, { 1, "LGT_sr4omn1" }, { 1, "LGT_sr4omn2" }, { 1, "LGT_sr4omn3" }, { 1, "LGT_sr4omn4" }, { 1, "LGT_sr4omn5" },
+    { 0, "LGT_sr4lig1" },
+    { 1, "LGT_sr4omn1" },
+    { 1, "LGT_sr4omn2" },
+    { 1, "LGT_sr4omn3" },
+    { 1, "LGT_sr4omn4" },
+    { 1, "LGT_sr4omn5" },
 };
 
 // Town map window origin on screen
@@ -544,8 +557,8 @@ void ROOTTOWN04::DrawMap()
 
 void ROOTTOWN04::Draw()
 {
-    static float u = 0.0f;
     int i;
+    static float u = 0.0f;
     sceVu0FVECTOR camPos;
 
     if (!cloudFlag) {

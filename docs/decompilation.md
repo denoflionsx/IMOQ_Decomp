@@ -1798,10 +1798,10 @@ Writing both selections as conditional expressions preserves the full local
 record, including the ring-buffer pointer's position and register.
 
 All 4,612 compilation units and 4,397 line tables appear in retail order, and
-each line table starts at its retail PC. Forty-three tables match byte for byte.
+each line table starts at its retail PC. Forty-four tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 587 tables match.
+the zero end marker. Under that comparison, 588 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
@@ -1846,6 +1846,18 @@ In `roottown.cpp` the destructor's loop over the three background clumps
 occupies one source row. Each center setter also writes both coordinates on
 one row. The destructor, both setters and `GetHeight` now reproduce their
 complete retail line tables.
+
+`ROOTTOWN01::Draw` reproduces its complete 42-row table, beginning on line
+681. MWCC generates the guard for its static water texture offset. The two
+scrolling water animations each update one texture coordinate and preserve
+the other through the material mask. The draw methods in towns 02, 03 and 04
+also reproduce all 45, 37 and 27 row addresses respectively. In town 03,
+the type test and the model-index limit start at separate instructions.
+
+`ccStreamLoadPlay::WaitEnd` has 35 matching row addresses. The four playback
+speeds share a table. The static speed index initializes when status 7 first
+reaches the speed controls. For ordinary playback, one flag selects whether
+Start or the configured cancel button skips the scene.
 
 `ccDrawEnv::SetLightColor` uses three scratchpad vectors to build the light
 color matrix. Declaring their 48-byte work area inside the function recovers

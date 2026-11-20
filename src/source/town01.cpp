@@ -74,9 +74,19 @@ STATIC_OBJ_INFO RT_OBJTABLE00[11] = {
     { 0, 0, "ANM_sr1shi1_a", 2, "DMY_sr1shi02", 7500.0f },
 };
 
-char* watername[4] = { "OBJ_wat00", "OBJ_wat2_00", "OBJ_wat3_00", "OBJ_wat4_00" };
+char* watername[4] = {
+    "OBJ_wat00",
+    "OBJ_wat2_00",
+    "OBJ_wat3_00",
+    "OBJ_wat4_00"
+};
 
-char* wateranmname[4] = { "ANM_sr1wat1_a", "ANM_sr1wat2_a", "ANM_sr1wat3_a", "ANM_sr1wat4_a" };
+char* wateranmname[4] = {
+    "ANM_sr1wat1_a",
+    "ANM_sr1wat2_a",
+    "ANM_sr1wat3_a",
+    "ANM_sr1wat4_a"
+};
 
 LIGHT_INFO town00Light[6] = {
     { 0, "LGT_sr1lig1" },
@@ -669,58 +679,48 @@ inline int NearestWater(ccObj** obj, float* pos, float* cpos)
 
 void ROOTTOWN01::Draw()
 {
-    static float u;
-    static signed char init;
+    static float u = 0.0f;
     int i;
     sceVu0FVECTOR camPos;
-    sceVu0FVECTOR cpos;
-    sceVu0FVECTOR pos;
-
-    if (!init) {
-        u = 0.0f;
-        init = 1;
-    }
-
     clip[0] = 0;
     clip[1] = 0;
     clip[2] = 0;
+
     cameraGetPos(camPos, camID);
-    if (camPos[1] > 1600.0f) {
-        clip[2] = 1;
-    }
 
-    if (camPos[0] > -600.0f && camPos[0] < 600.0f && camPos[1] > 4900.0f && camPos[1] < 6900.0f) {
-        clip[0] = 1;
-    }
+    if (camPos[1] > 1600.0f) clip[2] = 1;
+    if (camPos[0] > -600.0f && camPos[0] < 600.0f && camPos[1] > 4900.0f && camPos[1] < 6900.0f) clip[0] = 1;
+    if (camPos[0] > -1200.0f && camPos[0] < 1200.0f && camPos[1] > -6300.0f && camPos[1] < -4600.0f) clip[1] = 2;
 
-    if (camPos[0] > -1200.0f && camPos[0] < 1200.0f && camPos[1] > -6300.0f && camPos[1] < -4600.0f) {
-        clip[1] = 2;
-    }
-
+    sceVu0FVECTOR cpos;
+    sceVu0FVECTOR pos;
     cpos[0] = cx;
     cpos[1] = cy;
     cpos[2] = 0.0f;
     ObjPos(waterObj[NearestWater(waterObj, pos, cpos)], pos);
-    worldman->SetActiveLayer(1);
-    for (i = 0; i < sizeof(RT_OBJTABLE00) / sizeof(STATIC_OBJ_INFO); i++) {
-        if (anmArray[i]->type == 0) {
-            anmArray[i]->Draw();
-        }
-    }
 
+    worldman->SetActiveLayer(1);
+
+    const int ungroupedType = 0;
+
+    for (i = 0; i < sizeof(RT_OBJTABLE00) / sizeof(STATIC_OBJ_INFO); i++) {
+        if (anmArray[i]->type == ungroupedType) anmArray[i]->Draw();
+    }
     DrawBG();
     worldman->SetActiveLayer(1);
     DrawObj2(camPos);
     worldman->SetActiveLayer(1);
     DrawObj(camPos);
-    SetUVOf(waterAnm[1], u, 0.0f, 2);
-    SetUVOf(waterAnm[2], 0.0f, u, 1);
-    u += 0.005f;
-    if (u > 1.0f) {
-        u -= 1.0f;
-    }
 
+    const int keepU = 1;
+    const int keepV = 2;
+
+    SetUVOf(waterAnm[1], u, 0.0f, keepV);
+    SetUVOf(waterAnm[2], 0.0f, u, keepU);
+    u += 0.005f;
+    if (u > 1.0f) u -= 1.0f;
     worldman->SetActiveLayer(1);
+
     waterUVModifi2(waterObj[0], camPos, 9000.0f);
     waterAnm[2]->AnimateForward();
     waterAnm[2]->Draw();
@@ -728,12 +728,14 @@ void ROOTTOWN01::Draw()
     waterAnm[1]->Draw();
     waterAnm[0]->AnimateForward();
     waterAnm[0]->Draw();
+
     worldman->objLayer->MakePacketDrawBuffTrans(texChunk);
+
     DrawFloor(camPos);
+
     DrawMap();
+
     for (i = 0; i < sizeof(RT_MODELTABLE00) / sizeof(STATIC_MODEL_INFO); i++) {
-        if (modelArray[i]->type == 0) {
-            modelArray[i]->Draw();
-        }
+        if (modelArray[i]->type == ungroupedType) modelArray[i]->Draw();
     }
 }

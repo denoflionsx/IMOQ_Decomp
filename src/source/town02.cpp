@@ -637,8 +637,8 @@ inline void SetUVOf(ccAnm* a, float u, float v, int n)
 
 void ROOTTOWN02::Draw()
 {
-    static float u = 0.0f;
     int i;
+    static float u = 0.0f;
     ccObj* obj;
     sceVu0FVECTOR camPos;
 
@@ -665,9 +665,7 @@ void ROOTTOWN02::Draw()
     waterAnm[0]->Draw();
     worldman->objLayer->MakePacketDrawBuffTrans(texChunk);
     u += 0.005f;
-    if (u >= 1.0f) {
-        u = 0.0f;
-    }
+    if (u >= 1.0f) u = 0.0f;
 
     DrawBG();
     worldman->SetActiveLayer(1);
@@ -676,9 +674,7 @@ void ROOTTOWN02::Draw()
     DrawFloor();
     DrawMap();
     for (i = 0; i < sizeof(RT_MODELTABLE02) / sizeof(STATIC_MODEL_INFO); i++) {
-        if (modelArray[i]->type == 0) {
-            modelArray[i]->Draw();
-        }
+        if (modelArray[i]->type == 0) modelArray[i]->Draw();
     }
 
     worldman->SetActiveLayer(3);
