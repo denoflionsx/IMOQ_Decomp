@@ -1,5 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\walltbl.cpp"
 #include "source/namemsg.h"
+#include "source/desktop_media.h"
 #include "source/walltbl.h"
 
 // Unlockable wallpapers
@@ -114,5 +115,5 @@ WallData WallTbl[53] = {
     { "Original 01", 49, wall0, "xddwall0", "ANM_xddwall0", "ALTIMIT\0Orange Blossom" },
     { "Original 02", 50, wall1, "xddwall1", "ANM_xddwall1", "ALTIMIT\0Red Eye" },
     { "Original 03", 51, wall2, "xddwall2", "ANM_xddwall2", "ALTIMIT\0Blue Moon" },
-    { "NULL", -1, 0, "", 0, 0 },
+    { DESKTOP_MEDIA_END, -1, 0, "", 0, 0 },
 };

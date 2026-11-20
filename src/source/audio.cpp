@@ -2,6 +2,7 @@
 #include "source/namemsg.h"
 #include "msl_vector.h"
 #include "string.h"
+#include "source/desktop_media.h"
 #include "source/MediaTbl.h"
 #include "source/ccSaveData.h"
 #include "source/dtmenu.h"
@@ -17,7 +18,6 @@
 #include "system/sysview.h"
 #include "system/system.h"
 #include "system/thread.h"
-
 #include "source/audio.h"
 
 static void BgmRead(void* data);
@@ -321,7 +321,7 @@ void Audio_control::AddWaveList()
 
     checkListNo = 0;
     for (;;) {
-        if (strncmp(Wave[checkListNo].title, "NULL", 5) == 0) {
+        if (strncmp(Wave[checkListNo].title, DESKTOP_MEDIA_END, sizeof(DESKTOP_MEDIA_END)) == 0) {
             break;
         }
 
@@ -346,7 +346,7 @@ void Audio_control::AddStrList()
     int StreamListNum[3] = { 18, 42, 63 };
 
     for (;;) {
-        if (strncmp(Stream[checkListNo].name, "NULL", 5) == 0) {
+        if (strncmp(Stream[checkListNo].name, DESKTOP_MEDIA_END, sizeof(DESKTOP_MEDIA_END)) == 0) {
             break;
         }
 

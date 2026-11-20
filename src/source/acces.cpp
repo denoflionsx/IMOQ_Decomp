@@ -8,6 +8,7 @@
 #include "source/filelib.h"
 #include "source/mother.h"
 #include "source/sndlib.h"
+#include "source/desktop_media.h"
 #include "source/walltbl.h"
 #include "system/font.h"
 #include "system/libccs.h"
@@ -15,7 +16,6 @@
 #include "system/sprite.h"
 #include "system/syslayer.h"
 #include "system/sysview.h"
-#include "system/system.h"
 #include "system/thread.h"
 
 // FAKEMATCH
@@ -228,7 +228,7 @@ void Acces_control::AddWallList()
     checkListNo = 0;
     ListNo = 0;
     for (;;) {
-        if (strncmp(WallTbl[checkListNo].title, "NULL", 5) == 0) {
+        if (strncmp(WallTbl[checkListNo].title, DESKTOP_MEDIA_END, sizeof(DESKTOP_MEDIA_END)) == 0) {
             break;
         }
 

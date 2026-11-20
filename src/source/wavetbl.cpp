@@ -1,5 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\wavetbl.cpp"
 #include "source/namemsg.h"
+#include "source/desktop_media.h"
 #include "source/wavetbl.h"
 
 int MAX_WAVE_NUM = 50;
@@ -56,5 +57,5 @@ WaveData Wave[52] = {
     { "BGM 49", 1, -1, 4, "Bonus Track\0Cat Tank", 48 },
     { "BGM 50", 1, -1, 5, "Bonus Track\0.hack", 49 },
     { "Original 01", 1, -1, 0, "Desktop\0ALTIMIT Default", 50 },
-    { "NULL", -1, -1, -1, "\0", 0 },
+    { DESKTOP_MEDIA_END, -1, -1, -1, "\0", 0 },
 };

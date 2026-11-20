@@ -2760,6 +2760,12 @@ pointer-free in Splat, and declaring the fountain equipment lists as signed
 shorts, removes 279 inferred pointers from the disassembly. The ten pointers in
 the fountain list directory still resolve to their respective lists.
 
+The movie, music and wallpaper lists all end at a title spelled `"NULL"`.
+Their readers compare all five bytes, including the string terminator.
+Movies 24 through 31 store three NUL-separated caption strings. The media
+player displays the first two. The music list always adds `Original 01`
+after the unlocked tracks.
+
 The retail symbol sizes distinguish the end of a string literal from alignment
 between literals. Item and equipment help contains three NUL-terminated lines,
 including empty ones. Mail and bulletin-board bodies explicitly terminate the
@@ -6208,11 +6214,6 @@ debugger, which is diagnostic only. The retail records for `ccChar::base`,
 missing is a CSE eligibility boundary, which is not yet recovered. Until it is,
 the camera calls a `CamGetEnemy` copy of the lookup whose id test reads the base
 pointer through a `volatile` view (`FAKEMATCH`), which keeps the second load.
-
-The stream wrapper closes its optional message at the completion sentinel and
-jumps to the shared thread cleanup. Its frame setup uses the BBS forwarding
-pattern, and its inferred `MessageNameOf` accessor preserves the native
-message-name load position.
 
 The command executor, `Execute`, links from source. Its registry searches read
 characters through an inferred `RegistryCharOf(&ccSpcManager, i)` accessor,

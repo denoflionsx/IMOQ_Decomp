@@ -1,5 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\MediaTbl.cpp"
 #include "source/namemsg.h"
+#include "source/desktop_media.h"
 #include "source/MediaTbl.h"
 
 StrData Stream[90] = {
@@ -92,5 +93,5 @@ StrData Stream[90] = {
     { "Movie 87", "Corbenik Battle\0Server Disaster", 86 },
     { "Movie 88", "Fallen Comrades\0The Last Battle", 87 },
     { "Movie 89", "The Return\0Rebirth", 88 },
-    { "NULL", "NULL", -1 },
+    { DESKTOP_MEDIA_END, "NULL", -1 },
 };
