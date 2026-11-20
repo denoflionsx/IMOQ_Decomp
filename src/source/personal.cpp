@@ -2180,21 +2180,23 @@ void ccAI::FollowTargetDirc(ccChar* target)
     sceVu0FVECTOR posP;
     sceVu0FVECTOR dirc;
 
-    if (ccCheckTarget(target) != 0 && target->condition.dead != 1) {
-        sceVu0CopyVector(posP, bodyPtr->posP);
-        sceVu0CopyVector(dirc, bodyPtr->dirc);
-        sceVu0CopyVector(tp, target->posP);
-        sceVu0SubVector(ap, tp, posP);
-        ds = RAD2DEG(atan2f(ap[1], ap[0]));
-        ds += 0x4000;
-        dircTg = DEG2RAD(ds);
-        ap[2] = 0.0f;
-        distTg = (int)TargetGap(ap, target->base);
-        if (((ccSpcChar*)bodyPtr)->CheckAction(2) && distTg > param->noTurnRange) {
-            dirc[2] = dircTg;
-        }
+    if (ccCheckTarget(target) != 0) {
+        if (target->condition.dead != 1) {
+            sceVu0CopyVector(posP, bodyPtr->posP);
+            sceVu0CopyVector(dirc, bodyPtr->dirc);
+            sceVu0CopyVector(tp, target->posP);
+            sceVu0SubVector(ap, tp, posP);
+            ds = RAD2DEG(atan2f(ap[1], ap[0]));
+            ds += 0x4000;
+            dircTg = DEG2RAD(ds);
+            ap[2] = 0.0f;
+            distTg = (int)TargetGap(ap, target->base);
+            if (((ccSpcChar*)bodyPtr)->CheckAction(2) && distTg > param->noTurnRange) {
+                dirc[2] = dircTg;
+            }
 
-        sceVu0CopyVector(bodyPtr->dirc, dirc);
+            sceVu0CopyVector(bodyPtr->dirc, dirc);
+        }
     }
 }
 
@@ -3483,9 +3485,11 @@ done:
 
 void ccAI::ChatMessage(char* message, char* temp, char* arg1, char* arg2)
 {
-    if (!manualSW && message) {
-        ChatMessageModify(message, temp, arg1, arg2);
-        chatRequest = 1;
+    if (!manualSW) {
+        if (message) {
+            ChatMessageModify(message, temp, arg1, arg2);
+            chatRequest = 1;
+        }
     }
 }
 
@@ -3583,25 +3587,27 @@ void ccAI::ChatMessageSender()
     }
 
     if (arrivalChatCnt >= 0) {
-        if (arrivalChatCnt == 0 && !game->inBattle) {
-            switch (game->area) {
-            case 2:
-                if (worldman->GetFieldType() != 4 || game->dungeon) {
+        if (arrivalChatCnt == 0) {
+            if (!game->inBattle) {
+                switch (game->area) {
+                case 2:
+                    if (worldman->GetFieldType() != 4 || game->dungeon) {
+                        break;
+                    }
+                case 1:
+                    if (!game->areaPrev) {
+                        if (ccCheckGtHack()) {
+                            ChatMessageEnteredField();
+                        }
+                        else {
+                            ChatMessageEnteredField();
+                        }
+                    }
+                    break;
+                case 0:
+                    ChatMessageEnteredTown();
                     break;
                 }
-            case 1:
-                if (!game->areaPrev) {
-                    if (ccCheckGtHack()) {
-                        ChatMessageEnteredField();
-                    }
-                    else {
-                        ChatMessageEnteredField();
-                    }
-                }
-                break;
-            case 0:
-                ChatMessageEnteredTown();
-                break;
             }
         }
 
@@ -4105,8 +4111,10 @@ int ccAI::CheckSkillList2(int stype, int ttype)
     result = 0;
     sl = SkillListOf(saveData, bodyPtr->base->id);
     for (i = 0; i < 20; i++) {
-        if (sl[i] != -1 && stype == ccSkillCheckType(sl[i]) && (ttype & ccGetSkillParam(sl[i])->targetType)) {
-            result++;
+        if (sl[i] != -1) {
+            if (stype == ccSkillCheckType(sl[i]) && (ttype & ccGetSkillParam(sl[i])->targetType)) {
+                result++;
+            }
         }
     }
 
@@ -4520,7 +4528,10 @@ int ccAI::ConsumeItemList(int itemID)
     c = itemID >> 16;
     il = saveData->GetItemList(bodyPtr->base->id);
     for (n = 0; n < 40; n++) {
-        if (c != il[n].category || i != il[n].id) {
+        if (c != il[n].category) {
+            continue;
+        }
+        if (i != il[n].id) {
             continue;
         }
 
@@ -6556,8 +6567,10 @@ void ccAI::ChatMessageHealStart()
     ccSpcChar* bp;
 
     bp = (ccSpcChar*)bodyPtr;
-    if (bp->partyFlag == 1 && ((rand() >> 3) & 7)) {
-        ChatMessage(chatCmdHealStartMessages[MessageIndex()], 0, 0, 0);
+    if (bp->partyFlag == 1) {
+        if ((rand() >> 3) & 7) {
+            ChatMessage(chatCmdHealStartMessages[MessageIndex()], 0, 0, 0);
+        }
     }
 }
 
@@ -6566,8 +6579,10 @@ void ccAI::ChatMessageCureStart()
     ccSpcChar* bp;
 
     bp = (ccSpcChar*)bodyPtr;
-    if (bp->partyFlag == 1 && ((rand() >> 3) & 7)) {
-        ChatMessage(chatCmdCureStartMessages[MessageIndex()], 0, 0, 0);
+    if (bp->partyFlag == 1) {
+        if ((rand() >> 3) & 7) {
+            ChatMessage(chatCmdCureStartMessages[MessageIndex()], 0, 0, 0);
+        }
     }
 }
 
@@ -6576,8 +6591,10 @@ void ccAI::ChatMessageResurrectStart()
     ccSpcChar* bp;
 
     bp = (ccSpcChar*)bodyPtr;
-    if (bp->partyFlag == 1 && ((rand() >> 3) & 7)) {
-        ChatMessage(chatCmdResurrectStartMessages[MessageIndex()], 0, 0, 0);
+    if (bp->partyFlag == 1) {
+        if ((rand() >> 3) & 7) {
+            ChatMessage(chatCmdResurrectStartMessages[MessageIndex()], 0, 0, 0);
+        }
     }
 }
 
@@ -6616,8 +6633,10 @@ void ccAI::ChatMessageGhost()
     ccSpcChar* bp;
 
     bp = (ccSpcChar*)bodyPtr;
-    if (bp->partyFlag == 1 && ((rand() >> 3) & 7)) {
-        ChatMessage(chatCmdGhostDenyMessages[MessageIndex()], 0, 0, 0);
+    if (bp->partyFlag == 1) {
+        if ((rand() >> 3) & 7) {
+            ChatMessage(chatCmdGhostDenyMessages[MessageIndex()], 0, 0, 0);
+        }
     }
 }
 
@@ -6636,8 +6655,10 @@ void ccAI::ChatMessageThanksHeal(ccChar* tp, int hp)
     ccSpcChar* bp;
 
     bp = (ccSpcChar*)bodyPtr;
-    if (bp->partyFlag == 1 && ((rand() >> 3) & 7)) {
-        ChatMessage(thxHealMessages[MessageIndex()], tp->base->name, 0, 0);
+    if (bp->partyFlag == 1) {
+        if ((rand() >> 3) & 7) {
+            ChatMessage(thxHealMessages[MessageIndex()], tp->base->name, 0, 0);
+        }
     }
 
     if (hp > bp->HP / 2 || (CheckSkillMask() & 4)) {
@@ -7234,8 +7255,10 @@ void ccAI::ChatMessageWaitPlz()
     ccSpcChar* bp;
 
     bp = (ccSpcChar*)bodyPtr;
-    if (bp->partyFlag == 1 && ((rand() >> 3) & 1)) {
-        ChatMessage(waitPlzMessages[MessageIndex()], 0, 0, 0);
+    if (bp->partyFlag == 1) {
+        if ((rand() >> 3) & 1) {
+            ChatMessage(waitPlzMessages[MessageIndex()], 0, 0, 0);
+        }
     }
 }
 
@@ -7276,12 +7299,14 @@ void ccAI::ChatMessagePresentOtherFellow(ccChar* tp)
 
     if (ccCheckTarget(tp) != 0) {
         bp = (ccSpcChar*)bodyPtr;
-        if (bp->partyFlag == 1 && ((rand() >> 3) & 1)) {
-            ChatMessage(presentOtherFellowMessages[MessageIndex()], tp->base->name, 0, 0);
-            if (bp->CheckAction(1)) {
-                sceVu0CopyVector(r, bp->dirc);
-                r[2] = DirectionOfTarget(getPartyMenberChar(0));
-                sceVu0CopyVector(bp->dirc, r);
+        if (bp->partyFlag == 1) {
+            if ((rand() >> 3) & 1) {
+                ChatMessage(presentOtherFellowMessages[MessageIndex()], tp->base->name, 0, 0);
+                if (bp->CheckAction(1)) {
+                    sceVu0CopyVector(r, bp->dirc);
+                    r[2] = DirectionOfTarget(getPartyMenberChar(0));
+                    sceVu0CopyVector(bp->dirc, r);
+                }
             }
         }
     }
@@ -7318,8 +7343,10 @@ void ccAI::ChatMessageQuitPucciguso()
     ccSpcChar* bp;
 
     bp = (ccSpcChar*)bodyPtr;
-    if (bp->partyFlag == 1 && ((rand() >> 3) & 1)) {
-        ChatMessage(quitPuccigusoMessages[MessageIndex()], 0, 0, 0);
+    if (bp->partyFlag == 1) {
+        if ((rand() >> 3) & 1) {
+            ChatMessage(quitPuccigusoMessages[MessageIndex()], 0, 0, 0);
+        }
     }
 }
 
@@ -7339,12 +7366,14 @@ void ccAI::ChatMessageOpenTreasureBox()
     sceVu0FVECTOR r;
 
     bp = (ccSpcChar*)bodyPtr;
-    if (bp->partyFlag == 1 && (rand() >> 3) % 3 == 0) {
-        ChatMessage(openTreasureBoxMessages[MessageIndex()], 0, 0, 0);
-        if (bp->CheckAction(1)) {
-            sceVu0CopyVector(r, bp->dirc);
-            r[2] = DirectionOfTarget(getPartyMenberChar(0));
-            sceVu0CopyVector(bp->dirc, r);
+    if (bp->partyFlag == 1) {
+        if ((rand() >> 3) % 3 == 0) {
+            ChatMessage(openTreasureBoxMessages[MessageIndex()], 0, 0, 0);
+            if (bp->CheckAction(1)) {
+                sceVu0CopyVector(r, bp->dirc);
+                r[2] = DirectionOfTarget(getPartyMenberChar(0));
+                sceVu0CopyVector(bp->dirc, r);
+            }
         }
     }
 }

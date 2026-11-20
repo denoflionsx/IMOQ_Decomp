@@ -2084,19 +2084,21 @@ advance:
                 decf += add;
             }
 
-            if (decf < nowf && frameOffsetTbl) {
-                unsigned int i;
+            if (decf < nowf) {
+                if (frameOffsetTbl) {
+                    unsigned int i;
 
-                for (i = decf;; i--) {
-                    if (frameOffsetTbl[i]) {
-                        readBuff->SetReadPointer(reinterpret_cast<void*>(frameOffsetTbl[i]));
-                        if (frameSpd != 256) {
-                            drawLayerList->SetTransparency(0.0f);
+                    for (i = decf;; i--) {
+                        if (frameOffsetTbl[i]) {
+                            readBuff->SetReadPointer(reinterpret_cast<void*>(frameOffsetTbl[i]));
+                            if (frameSpd != 256) {
+                                drawLayerList->SetTransparency(0.0f);
+                            }
+
+                            frameNow = decf;
+                            DecodeFrameChunk(i, decf, 0);
+                            break;
                         }
-
-                        frameNow = decf;
-                        DecodeFrameChunk(i, decf, 0);
-                        break;
                     }
                 }
             }
@@ -2218,8 +2220,10 @@ void ccStream::DecodeF_Pcm()
     pcm = ccPcmSound::GetActive();
     for (i = 0; i < s.fsetPcm.dataNum; i++) {
         adrs = 0;
-        if ((!pcmTransStream || pcmTransStream == this) && pcm) {
-            adrs = (unsigned int*)pcm->GetWriteBlock();
+        if (!pcmTransStream || pcmTransStream == this) {
+            if (pcm) {
+                adrs = (unsigned int*)pcm->GetWriteBlock();
+            }
         }
 
         if (adrs) {

@@ -662,23 +662,25 @@ void ccBossKyvia01::Think()
 void ccBossKyvia01::SwitchActionPattern()
 {
     SwitchDeadCheck();
-    if (SlaveCore->kAtkFlg == 2 && !SlaveCore->CoreState) {
-        switch (AtkPatMode) {
-        case 1:
-            ChangeAction(3, 0, 4);
-            AtkPatMode++;
-            break;
-        case 2:
-            ChangeAction(4, 0, 4);
-            AtkPatMode++;
-            break;
-        case 3:
-            ChangeAction(5, 0, 4);
-            AtkPatMode = 1;
-            break;
-        }
+    if (SlaveCore->kAtkFlg == 2) {
+        if (!SlaveCore->CoreState) {
+            switch (AtkPatMode) {
+            case 1:
+                ChangeAction(3, 0, 4);
+                AtkPatMode++;
+                break;
+            case 2:
+                ChangeAction(4, 0, 4);
+                AtkPatMode++;
+                break;
+            case 3:
+                ChangeAction(5, 0, 4);
+                AtkPatMode = 1;
+                break;
+            }
 
-        SlaveCore->kAtkFlg = 0;
+            SlaveCore->kAtkFlg = 0;
+        }
     }
 }
 
@@ -703,9 +705,11 @@ void ccBossKyvia01::SwitchDeadCheck()
         SlaveCore->kDmgFlg = 0;
     }
 
-    if (!LiveFlg && !checkPartyAnnihilation() && !compulsionGameOver) {
-        ccClearSpcCondition();
-        ChangeAction(14, 2, 4);
+    if (!LiveFlg) {
+        if (!checkPartyAnnihilation() && !compulsionGameOver) {
+            ccClearSpcCondition();
+            ChangeAction(14, 2, 4);
+        }
     }
 }
 
@@ -860,15 +864,18 @@ int ccBossKyvia01::KyviaMagicDamage(float* pos)
     int flg;
     ccChar* ch;
     int i;
-
     for (i = 0; i < 3; i++) {
         ch = ccPartyManager.GetMemberChar(i);
-        if (ccCheckTarget(ch) && ch->HP > 0) {
-            flg = ccBossSkillDamage(CORE_THIS, ch, 0x22);
+
+        if (ccCheckTarget(ch)) {
+            if (ch->HP > 0) {
+                flg = ccBossSkillDamage(CORE_THIS, ch, 0x22);
+            }
         }
     }
 
     return 1;
+
 }
 
 // Scatters the six beam points around the disc

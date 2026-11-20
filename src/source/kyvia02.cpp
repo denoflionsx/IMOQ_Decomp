@@ -689,42 +689,44 @@ void ccBossKyvia02::Think()
 void ccBossKyvia02::SwitchActionPattern()
 {
     SwitchDeadCheck();
-    if (SlaveCore->kAtkFlg == 2 && !SlaveCore->CoreState) {
-        switch (AtkPatMode) {
-        case 1:
-            ChangeAction(3, 0, 4);
-            AtkPatMode++;
-            break;
-        case 2:
-            if (DiscLV != DiscMaxLV) {
-                ChangeAction(6, 0, 4);
-                ThunderType = 0;
-            }
-            else {
-                ChangeAction(4, 0, 4);
-            }
-
-            AtkPatMode++;
-            break;
-        case 3:
-            if (DiscLV != DiscMaxLV) {
-                ChangeAction(6, 0, 4);
-                ThunderType = 1;
-                AtkPatMode = 1;
-            }
-            else {
-                ChangeAction(5, 0, 4);
+    if (SlaveCore->kAtkFlg == 2) {
+        if (!SlaveCore->CoreState) {
+            switch (AtkPatMode) {
+            case 1:
+                ChangeAction(3, 0, 4);
                 AtkPatMode++;
-            }
-            break;
-        case 4:
-            ChangeAction(6, 0, 4);
-            ThunderType = 2;
-            AtkPatMode = 2;
-            break;
-        }
+                break;
+            case 2:
+                if (DiscLV != DiscMaxLV) {
+                    ChangeAction(6, 0, 4);
+                    ThunderType = 0;
+                }
+                else {
+                    ChangeAction(4, 0, 4);
+                }
 
-        SlaveCore->kAtkFlg = 0;
+                AtkPatMode++;
+                break;
+            case 3:
+                if (DiscLV != DiscMaxLV) {
+                    ChangeAction(6, 0, 4);
+                    ThunderType = 1;
+                    AtkPatMode = 1;
+                }
+                else {
+                    ChangeAction(5, 0, 4);
+                    AtkPatMode++;
+                }
+                break;
+            case 4:
+                ChangeAction(6, 0, 4);
+                ThunderType = 2;
+                AtkPatMode = 2;
+                break;
+            }
+
+            SlaveCore->kAtkFlg = 0;
+        }
     }
 }
 
@@ -749,9 +751,11 @@ void ccBossKyvia02::SwitchDeadCheck()
         SlaveCore->kDmgFlg = 0;
     }
 
-    if (!LiveFlg && !checkPartyAnnihilation() && !compulsionGameOver) {
-        ccClearSpcCondition();
-        ChangeAction(14, 2, 4);
+    if (!LiveFlg) {
+        if (!checkPartyAnnihilation() && !compulsionGameOver) {
+            ccClearSpcCondition();
+            ChangeAction(14, 2, 4);
+        }
     }
 }
 
@@ -954,15 +958,17 @@ int ccBossKyvia02::KyviaMagicDamage(float* pos)
     int flg;
     ccChar* ch;
     int i;
-
     for (i = 0; i < 3; i++) {
         ch = ccPartyManager.GetMemberChar(i);
-        if (ccCheckTarget(ch) && ch->HP > 0) {
-            flg = ccBossSkillDamage(CORE_THIS, ch, 0x26);
+        if (ccCheckTarget(ch)) {
+            if (ch->HP > 0) {
+                flg = ccBossSkillDamage(CORE_THIS, ch, 0x26);
+            }
         }
     }
 
     return 1;
+
 }
 
 // Scatters the six beam points around the disc

@@ -1009,10 +1009,14 @@ void ccBossKyvia04::InitWallGpStart()
 
 void ccBossKyvia04::DeadCheck()
 {
-    if (FightFlg && LiveFlg && SlaveCore->HP == 0 && !checkPartyAnnihilation() && !compulsionGameOver) {
-        ccClearSpcCondition();
-        ChangeAction(14, 2, 4);
-        LiveFlg = 0;
+    if (FightFlg && LiveFlg) {
+        if (SlaveCore->HP == 0) {
+            if (!checkPartyAnnihilation() && !compulsionGameOver) {
+                ccClearSpcCondition();
+                ChangeAction(14, 2, 4);
+                LiveFlg = 0;
+            }
+        }
     }
 }
 
@@ -1072,71 +1076,73 @@ void ccBossKyvia04::KyviaSwitchActionPattern()
 void ccBossKyvia04::SwitchActionPattern()
 {
     SwitchDeadCheck();
-    if (SlaveCore->kAtkFlg == 2 && !SlaveCore->CoreState) {
-        switch (AtkPatMode) {
-        case 1:
-            switch (DiscLV) {
+    if (SlaveCore->kAtkFlg == 2) {
+        if (!SlaveCore->CoreState) {
+            switch (AtkPatMode) {
             case 1:
-                ChangeAction(3, 0, 4);
+                switch (DiscLV) {
+                case 1:
+                    ChangeAction(3, 0, 4);
+                    break;
+                case 2:
+                    ChangeAction(3, 0, 4);
+                    break;
+                case 3:
+                    ChangeAction(20, 0, 4);
+                    break;
+                case 4:
+                    ChangeAction(20, 0, 4);
+                    break;
+                }
+
+                AtkPatMode++;
                 break;
             case 2:
-                ChangeAction(3, 0, 4);
+                switch (DiscLV) {
+                case 1:
+                    ChangeAction(6, 0, 4);
+                    ThunderType = 0;
+                    break;
+                case 2:
+                    ChangeAction(6, 0, 4);
+                    ThunderType = 1;
+                    break;
+                case 3:
+                    ChangeAction(6, 0, 4);
+                    ThunderType = 2;
+                    break;
+                case 4:
+                    break;
+                }
+
+                AtkPatMode++;
                 break;
             case 3:
-                ChangeAction(20, 0, 4);
+                switch (DiscLV) {
+                case 1:
+                    ChangeAction(6, 0, 4);
+                    ThunderType = 0;
+                    break;
+                case 2:
+                    ChangeAction(20, 0, 4);
+                    break;
+                case 3:
+                    ChangeAction(21, 0, 4);
+                    break;
+                case 4:
+                    break;
+                }
+
+                AtkPatMode = 1;
                 break;
             case 4:
                 ChangeAction(20, 0, 4);
+                AtkPatMode = 2;
                 break;
             }
 
-            AtkPatMode++;
-            break;
-        case 2:
-            switch (DiscLV) {
-            case 1:
-                ChangeAction(6, 0, 4);
-                ThunderType = 0;
-                break;
-            case 2:
-                ChangeAction(6, 0, 4);
-                ThunderType = 1;
-                break;
-            case 3:
-                ChangeAction(6, 0, 4);
-                ThunderType = 2;
-                break;
-            case 4:
-                break;
-            }
-
-            AtkPatMode++;
-            break;
-        case 3:
-            switch (DiscLV) {
-            case 1:
-                ChangeAction(6, 0, 4);
-                ThunderType = 0;
-                break;
-            case 2:
-                ChangeAction(20, 0, 4);
-                break;
-            case 3:
-                ChangeAction(21, 0, 4);
-                break;
-            case 4:
-                break;
-            }
-
-            AtkPatMode = 1;
-            break;
-        case 4:
-            ChangeAction(20, 0, 4);
-            AtkPatMode = 2;
-            break;
+            SlaveCore->kAtkFlg = 0;
         }
-
-        SlaveCore->kAtkFlg = 0;
     }
 }
 
@@ -1504,15 +1510,19 @@ int ccBossKyvia04::KyviaMagicDamage(float* pos)
     int flg;
     ccChar* ch;
     int i;
-
     for (i = 0; i < 3; i++) {
         ch = ccPartyManager.GetMemberChar(i);
-        if (ccCheckTarget(ch) && ch->HP > 0) {
-            flg = ccBossSkillDamage(CORE_THIS, ch, 0x26);
+        if (ccCheckTarget(ch)) {
+            if (ch->HP > 0) {
+                // The core supplies the attack even when the disc casts it.
+                flg = ccBossSkillDamage(CORE_THIS, ch, 0x26);
+
+            }
         }
     }
 
     return 1;
+
 }
 
 // Magical ball callback; n: 0/1 hit, 2 end
