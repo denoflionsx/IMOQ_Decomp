@@ -295,7 +295,8 @@ def unreferenced_data(elf, sections, drop, exported, retail):
         gone |= more
 
 
-def discard_unkept(data, keep, keep_ctors=False, strip_sbss=False, retail_data=None, exported=frozenset()):
+def discard_unkept(data, keep, keep_ctors=False, strip_sbss=False, retail_data=None, exported=frozenset(),
+                   removed_sections=frozenset()):
     """Discard unowned definitions, their literals, and catalog entries."""
     elf = read_elf(data)
     sections = list(elf.iter_sections())
@@ -332,7 +333,8 @@ def discard_unkept(data, keep, keep_ctors=False, strip_sbss=False, retail_data=N
         if section['sh_type'] != 'SHT_REL' or section['sh_info'] in drop:
             continue
         source = sections[section['sh_info']]
-        if not source['sh_flags'] & 2 or (source.name == '.ctor' and not keep_ctors):
+        # For example, an omitted exception index can still name a discarded function.
+        if not source['sh_flags'] & 2 or source.name in removed_sections or (source.name == '.ctor' and not keep_ctors):
             continue
         required.update(r['r_info_sym'] for r in section.iter_relocations())
     for index, (offset, symbol) in enumerate(symbols(elf)):
@@ -531,7 +533,8 @@ def main():
     assembly_references = set(args.globalize_names.read_text().splitlines()) - keep_local
     # Discard first, so only used literals need a binding.
     retail_data = set(args.strip_data.read_text().splitlines()) if args.strip_data else None
-    discard_unkept(data, set(args.keep_symbols.read_text().split()), args.keep_ctors, args.strip_sbss, retail_data, assembly_references)
+    discard_unkept(data, set(args.keep_symbols.read_text().split()), args.keep_ctors, args.strip_sbss,
+                   retail_data, assembly_references, frozenset(args.extern_section))
     gone, bound_data = extern_sections(data, args.extern_section, data_literals)
     literals = {}
     if args.literals:
