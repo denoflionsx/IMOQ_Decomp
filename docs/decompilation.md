@@ -3719,8 +3719,8 @@ of all 463 file entries, all 153 type signatures, and the code and relocations
 of all four retained functions. The vector insertion and `logic_error::what`
 also reproduce their function records. Both implicit destructors appear as
 text symbols and have no separate function record in either object.
-All 63 file-scope variables occur in retail order. Of the 153 types, 51 retain
-their relative order. Of the 52 types identified by their file variables, 12
+All 63 file-scope variables occur in retail order. Of the 153 types, 49 retain
+their relative order. Of the 52 types identified by their file variables, 11
 retain their relative order. The locale implementation and its character
 and conversion facets are defined in `localeimp`, `ctype` and `codecvt`.
 As in the period header, `locale` declares `facet` and `id` and defines both
@@ -3733,7 +3733,7 @@ header, as they do in the archive. After resolving type and symbol references,
 137 of the 146 records match in every attribute. All 163 `.text` function
 symbols are present, and 140 have identical machine code and relocations.
 The 24-byte `.init` function and both relocations to the facet guard also match. Of the
-archive's line tables, 100 reproduce every row address and 67 also reproduce
+archive's line tables, 106 reproduce every row address and 67 also reproduce
 the column numbers and relative source lines. These include `basic_streambuf`'s
 `xsgetn` and `uflow` for both narrow and wide characters. Their line layout
 follows the period header, including the loop that calls `sbumpc` after the
@@ -3747,6 +3747,11 @@ external buffer. The narrow and wide `seekoff` bodies have the archive's
 588- and 604-byte ranges, and both `read2` bodies have its 388-byte range.
 All four function debug records match. Their machine code still differs in
 instruction scheduling.
+
+In `underflow` and `uflow`, the file buffer selects a read method according
+to the character conversion in use. In `seekpos`, a failed `unshift` returns
+from inside the output-state check. Both character specializations of all
+three methods reproduce the archive's complete ordered row addresses.
 
 In `write2`, the file buffer handles `noconv` first. Both the narrow and wide
 specializations have the archive's 440-byte range and complete function record.
@@ -3838,8 +3843,8 @@ relocations. The ten additional matches are the narrow and wide versions of
 `unshift`. The two compiler releases schedule branches and their delay slots
 differently in these functions. Both reproduce all four bodies linked into the
 game and all 146 function source paths. On the same sources the January compiler
-reproduces 134 complete function records and 96 complete row-address tables,
-compared with 137 and 100 for November. Both reproduce 67 complete tables of
+reproduces 134 complete function records and 102 complete row-address tables,
+compared with 137 and 106 for November. Both reproduce 67 complete tables of
 relative source lines.
 
 The nine remaining archive function records differ only in their end address.

@@ -58,13 +58,13 @@ destructor chains.
 All 7,917 file-scope variables have their retail names, types, linkage and storage,
 and all 215 files emit them in retail order. MSL's
 iostream has all 153 retail types and emits all 63 file-scope variables,
-including RTTI and vtables, in retail order. Of its 153 types, 51 retain
+including RTTI and vtables, in retail order. Of its 153 types, 49 retain
 their relative order. All 120 named class, struct, union and enum definitions
 in that file also match. Against the period MSL archive, the compiler emits
 all 146 function debug records with their original source paths. Of those, 137
 match in every attribute after resolving references. Machine code and
 relocations match for 140 of 163 functions in `.text` and for the separate
-initializer in `.init`. Of the archive's 146 line tables, 100 match every row
+initializer in `.init`. Of the archive's 146 line tables, 106 match every row
 address and 67 also match every column and relative source line.
 Every file-scope type reference maps to its retail counterpart when
 the comparison ignores type emission order and the compiler's numbering of

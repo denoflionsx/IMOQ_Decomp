@@ -177,45 +177,37 @@ typename basic_filebuf<charT, traits>::int_type basic_filebuf<charT, traits>::re
 template <class charT, class traits>
 typename basic_filebuf<charT, traits>::int_type basic_filebuf<charT, traits>::underflow()
 {
-    if (file_ == 0) {
+    if (file_ == 0)
         return traits::eof();
-    }
     if (buffered_ && !this->gptr()) {
-        if (this->pptr() > this->pbase() && traits::eq_int_type(overflow(-1), traits::eof())) {
+        if (this->pptr() > this->pbase() && traits::eq_int_type(overflow(-1), traits::eof()))
             return traits::eof();
-        }
         this->setp(0, 0);
         this->setg(input_buffer_, input_buffer_, input_buffer_);
     }
     overflow_called_last_ = false;
-    if (this->gptr() < this->egptr()) {
+    if (this->gptr() < this->egptr())
         return traits::to_int_type(*this->gptr());
-    }
 
     int ci;
     int n;
-    if (always_noconv_) {
+    if (always_noconv_)
         ci = read1(this->gptr() == 0);
-    }
     else {
         n = a_codecvt_->encoding();
-        if (n > 0) {
+        if (n > 0)
             ci = read2(n, this->gptr() == 0);
-        }
-        else {
+        else
             ci = read3(this->gptr() == 0);
-        }
     }
-    if (traits::eq_int_type(ci, traits::eof())) {
+    if (traits::eq_int_type(ci, traits::eof()))
         return traits::eof();
-    }
 
     charT intern_buf = traits::to_char_type(ci);
     if (this->gptr()) {
         unsigned int es = static_cast<unsigned int>(this->egptr() - this->eback());
-        if (es == 16) {
+        if (es == 16)
             es = shift_buffer();
-        }
         ++es;
         this->setg(input_buffer_, input_buffer_ + es - 1, input_buffer_ + es);
         *this->gptr() = intern_buf;
@@ -227,40 +219,33 @@ template <class charT, class traits>
 typename basic_filebuf<charT, traits>::int_type basic_filebuf<charT, traits>::uflow()
 {
     if (buffered_ && !this->gptr()) {
-        if (this->pptr() > this->pbase() && traits::eq_int_type(overflow(-1), traits::eof())) {
+        if (this->pptr() > this->pbase() && traits::eq_int_type(overflow(-1), traits::eof()))
             return traits::eof();
-        }
         this->setp(0, 0);
         this->setg(input_buffer_, input_buffer_, input_buffer_);
     }
     if (this->gptr()) {
-        if (traits::eq_int_type(underflow(), traits::eof())) {
+        if (traits::eq_int_type(underflow(), traits::eof()))
             return traits::eof();
-        }
         int result = traits::to_int_type(*this->gptr());
         this->gbump(1);
         return result;
     }
     overflow_called_last_ = false;
-    if (!file_) {
+    if (!file_)
         return traits::eof();
-    }
     int ci;
-    if (always_noconv_) {
+    if (always_noconv_)
         ci = read1(false);
-    }
     else {
         int n = a_codecvt_->encoding();
-        if (n > 0) {
+        if (n > 0)
             ci = read2(n, false);
-        }
-        else {
+        else
             ci = read3(false);
-        }
     }
-    if (traits::eq_int_type(ci, traits::eof())) {
+    if (traits::eq_int_type(ci, traits::eof()))
         return traits::eof();
-    }
     return ci;
 }
 
@@ -433,20 +418,18 @@ fpos<int> basic_filebuf<charT, traits>::seekoff(long off, ios_base::seekdir way,
 template <class charT, class traits>
 fpos<int> basic_filebuf<charT, traits>::seekpos(fpos<int> sp, ios_base::openmode which)
 {
-    if (file_ == 0 || (which & (ios_base::in | ios_base::out)) == 0) {
+    if (file_ == 0 || (which & (ios_base::in | ios_base::out)) == 0)
         return fpos<int>(-1);
-    }
 
     int width = a_codecvt_->encoding();
-    if (this->pptr() > this->pbase() && traits::eq_int_type(this->overflow(-1), traits::eof())) {
+    if (this->pptr() > this->pbase() && traits::eq_int_type(this->overflow(-1), traits::eof()))
         return fpos<int>(-1);
+    if ((which & ios_base::out) != 0 && overflow_called_last_ && width < 0) {
+        if (!unshift())
+            return fpos<int>(-1);
     }
-    if ((which & ios_base::out) != 0 && overflow_called_last_ && width < 0 && !unshift()) {
+    if (fseek(file_, static_cast<long>(sp), SEEK_SET) != 0)
         return fpos<int>(-1);
-    }
-    if (fseek(file_, static_cast<long>(sp), SEEK_SET) != 0) {
-        return fpos<int>(-1);
-    }
 
     this->setg(0, 0, 0);
     this->setp(0, 0);
