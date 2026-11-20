@@ -1,17 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\sysdrawenv.cpp"
-#include "eetypes.h"
-#include "libvu0.h"
 #include "system/libcc3d.h"
 #include "system/system.h"
-
-// Scratchpad work areas
-class S {
-public:
-    /* 0x00 */ sceVu0FVECTOR c1;
-    /* 0x10 */ sceVu0FVECTOR c2;
-    /* 0x20 */ sceVu0FVECTOR c3;
-}; /* size 0x30 */
-typedef char check_size_S[sizeof(S) == 0x30 ? 1 : -1];
 
 class PriorityTblItem {
 public:
@@ -20,6 +9,8 @@ public:
 }; /* size 0x2 */
 typedef char check_size_PriorityTblItem[sizeof(PriorityTblItem) == 0x2 ? 1 : -1];
 
+// Moving one word keeps the light priority paired with its slot
+// in the normal and color matrices.
 union PriorityTbl {
     /* 0x00 */ unsigned int value;
     /* 0x00 */ PriorityTblItem item;
@@ -75,7 +66,6 @@ void ccDrawEnv::SetMipmap(int k, int l)
     tex1.L = l;
     tex1.K = k;
 }
-
 void ccDrawEnv::SetMipmapMode(int mmag, int mmin)
 {
     tex1.MMAG = mmag;
@@ -89,14 +79,20 @@ void ccDrawEnv::SetLightNormal(float* n1, float* n2, float* n3)
 
 void ccDrawEnv::SetLightColor(float* c1, float* c2, float* c3, float* ambient)
 {
-    S* s;
+    struct S {
+        /* 0x00 */ sceVu0FVECTOR c1;
+        /* 0x10 */ sceVu0FVECTOR c2;
+        /* 0x20 */ sceVu0FVECTOR c3;
+    }; /* size 0x30 */
+    typedef char check_size_S[sizeof(S) == 0x30 ? 1 : -1];
+    S* s = (S*)ccSpadAlloc(sizeof(S));
 
-    s = (S*)ccSpadAlloc(sizeof(S));
     sceVu0CopyVector(s->c1, c1);
     sceVu0CopyVector(s->c2, c2);
     sceVu0CopyVector(s->c3, c3);
     sceVu0LightColorMatrix(lightColor, s->c1, s->c2, s->c3, ambient);
-    ccSys->spadAdrs = (upointer)s;
+
+    ccSys->spadAdrs = reinterpret_cast<upointer>(s);
 }
 
 void ccDrawEnv::SetAmbient(float* ambient)

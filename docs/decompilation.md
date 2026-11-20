@@ -1780,10 +1780,10 @@ Writing both selections as conditional expressions preserves the full local
 record, including the ring-buffer pointer's position and register.
 
 All 4,612 compilation units and 4,397 line tables appear in retail order, and
-each line table starts at its retail PC. Twenty-four tables match byte for byte.
+each line table starts at its retail PC. Twenty-nine tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 542 tables match.
+the zero end marker. Under that comparison, 546 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
@@ -1806,6 +1806,11 @@ In `roottown.cpp` the destructor's loop over the three background clumps
 occupies one source row. Each center setter also writes both coordinates on
 one row. The destructor, both setters and `GetHeight` now reproduce their
 complete retail line tables.
+
+`ccDrawEnv::SetLightColor` uses three scratchpad vectors to build the light
+color matrix. Declaring their 48-byte work area inside the function recovers
+all its relative line numbers. Both mipmap setters reproduce the complete
+retail tables, including their alternating source lines for bit-field writes.
 
 ## The prefix header
 
