@@ -1038,14 +1038,10 @@ void Desktop_control::DrawWebnews(int)
     DrawBack();
     Logo->Draw();
     view = Webnews->AnimateForward();
-    if (weber->PreMode == 3) {
-        Webnews->Draw();
-    }
+    if (weber->PreMode == 3) Webnews->Draw();
 
     Webnews->Draw();
-    if (view) {
-        Webnews->SetAnm(ccsc, WebnewsAnm, 0);
-    }
+    if (view) Webnews->SetAnm(ccsc, WebnewsAnm, 0);
 }
 
 void Desktop_control::DrawAccess()
@@ -1056,9 +1052,7 @@ void Desktop_control::DrawAccess()
     Logo->Draw();
     view = Acces->AnimateForward();
     Acces->Draw();
-    if (view) {
-        Acces->SetAnm(ccsc, AccesAnm, 0);
-    }
+    if (view) Acces->SetAnm(ccsc, AccesAnm, 0);
 }
 
 void Desktop_control::DrawAudio()
@@ -1069,9 +1063,7 @@ void Desktop_control::DrawAudio()
     Logo->Draw();
     view = Audio->AnimateForward();
     Audio->Draw();
-    if (view) {
-        Audio->SetAnm(ccsc, AudioAnm, 0);
-    }
+    if (view) Audio->SetAnm(ccsc, AudioAnm, 0);
 }
 
 void Desktop_control::DrawData()
@@ -1082,7 +1074,5 @@ void Desktop_control::DrawData()
     Logo->Draw();
     view = Data->AnimateForward();
     Data->Draw();
-    if (view) {
-        Data->SetAnm(ccsc, DataAnm[0], 0);
-    }
+    if (view) Data->SetAnm(ccsc, DataAnm[0], 0);
 }

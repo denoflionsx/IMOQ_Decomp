@@ -146,7 +146,6 @@ void ccClutRoll::ClearRollRange()
         ccFree(data);
         data = 0;
     }
-
     clutChunk = 0;
     start = 0;
     end = 0;
@@ -229,7 +228,6 @@ void ccTexChunk::DelBltData()
     if (dupBltData && bltData) {
         delete[] bltData;
     }
-
     dupBltData = 0;
     bltData = 0;
     flag &= ~3;
