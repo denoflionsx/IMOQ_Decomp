@@ -2959,9 +2959,7 @@ void ccClump::ChangeTex(ccTexChunk* texChunk, ccMaterialChunk* check)
     for (i = 0; i < objNum; i++) {
         switch (objTbl[i]->ccstag) {
         case 0x100:
-            if (((ccObj*)objTbl[i])->model) {
-                ((ccObj*)objTbl[i])->model->ChangeTex(texChunk, check);
-            }
+            if (((ccObj*)objTbl[i])->model) ((ccObj*)objTbl[i])->model->ChangeTex(texChunk, check);
             break;
         case 0xE00:
             break;
@@ -2976,9 +2974,7 @@ void ccClump::ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check)
     for (i = 0; i < objNum; i++) {
         switch (objTbl[i]->ccstag) {
         case 0x100:
-            if (((ccObj*)objTbl[i])->model) {
-                ((ccObj*)objTbl[i])->model->ChangeClut(clutChunk, check);
-            }
+            if (((ccObj*)objTbl[i])->model) ((ccObj*)objTbl[i])->model->ChangeClut(clutChunk, check);
             break;
         case 0xE00:
             ((ccEffObj*)objTbl[i])->ChangeClut(clutChunk, check);
@@ -3005,9 +3001,7 @@ void ccClump::ChangeClut(ccClutChunk* clutChunk, ccMaterialChunk* check)
     for (i = 0; i < objNum; i++) {
         switch (objTbl[i]->ccstag) {
         case 0x100:
-            if (((ccObj*)objTbl[i])->model) {
-                ((ccObj*)objTbl[i])->model->ChangeClut(clutChunk, check);
-            }
+            if (((ccObj*)objTbl[i])->model) ((ccObj*)objTbl[i])->model->ChangeClut(clutChunk, check);
             break;
         case 0xE00:
             break;
