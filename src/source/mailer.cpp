@@ -268,13 +268,8 @@ void MailList_control::TimeAlphaCurDraw(int x, int y, int Modeflg, ccMask* MaskD
     int Sw;
     ccMask* TempMask;
 
-    if (MaskData) {
-        TempMask = MaskData;
-    }
-    else {
-        TempMask = mask;
-    }
-
+    if (MaskData) TempMask = MaskData;
+    else TempMask = mask;
     if ((Sw = ccSys->GetFrameRate()) == 2) {
         TmpAlpha = ccSys->count & 0x7F;
         tp0 = 0x40;

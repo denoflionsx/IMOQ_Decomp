@@ -470,81 +470,25 @@ void ccBossKyvia03::Action()
 
 void ccBossKyvia03::DeadKyviaVoice()
 {
-    if (actCount == 30) {
-        ccSeOn3DNote(0xC0, pos, 60);
-    }
-
-    if (actCount == 50) {
-        ccSeOn3DNote(0xC0, pos, 48);
-    }
-
-    if (actCount == 70) {
-        ccSeOn3DNote(0xBF, pos, 72);
-    }
-
-    if (actCount == 90) {
-        ccSeOn3DNote(0xBF, pos, 69);
-    }
-
-    if (actCount == 100) {
-        ccSeOn3DNote(0xC0, pos, 69);
-    }
-
-    if (actCount == 120) {
-        ccSeOn3DNote(0xBF, pos, 69);
-    }
-
-    if (actCount == 130) {
-        ccSeOn3DNote(0xC0, pos, 58);
-    }
-
-    if (actCount == 150) {
-        ccSeOn3DNote(0xC0, pos, 48);
-    }
-
-    if (actCount == 170) {
-        ccSeOn3DNote(0xBF, pos, 72);
-    }
-
-    if (actCount == 190) {
-        ccSeOn3DNote(0xBF, pos, 69);
-    }
-
-    if (actCount == 200) {
-        ccSeOn3DNote(0xC0, pos, 65);
-    }
-
-    if (actCount == 220) {
-        ccSeOn3DNote(0xBF, pos, 72);
-    }
-
-    if (actCount == 230) {
-        ccSeOn3DNote(0xC0, pos, 61);
-    }
-
-    if (actCount == 250) {
-        ccSeOn3DNote(0xC0, pos, 48);
-    }
-
-    if (actCount == 270) {
-        ccSeOn3DNote(0xBF, pos, 72);
-    }
-
-    if (actCount == 290) {
-        ccSeOn3DNote(0xBF, pos, 69);
-    }
-
-    if (actCount == 300) {
-        ccSeOn3DNote(0xC0, pos, 72);
-    }
-
-    if (actCount == 320) {
-        ccSeOn3DNote(0xBF, pos, 69);
-    }
-
-    if (actCount == 330) {
-        ccSeOn3DNote(0xC0, pos, 72);
-    }
+    if (actCount == 30) { ccSeOn3DNote(0xC0, pos, 60); }
+    if (actCount == 50) { ccSeOn3DNote(0xC0, pos, 48); }
+    if (actCount == 70) { ccSeOn3DNote(0xBF, pos, 72); }
+    if (actCount == 90) { ccSeOn3DNote(0xBF, pos, 69); }
+    if (actCount == 100) { ccSeOn3DNote(0xC0, pos, 69); }
+    if (actCount == 120) { ccSeOn3DNote(0xBF, pos, 69); }
+    if (actCount == 130) { ccSeOn3DNote(0xC0, pos, 58); }
+    if (actCount == 150) { ccSeOn3DNote(0xC0, pos, 48); }
+    if (actCount == 170) { ccSeOn3DNote(0xBF, pos, 72); }
+    if (actCount == 190) { ccSeOn3DNote(0xBF, pos, 69); }
+    if (actCount == 200) { ccSeOn3DNote(0xC0, pos, 65); }
+    if (actCount == 220) { ccSeOn3DNote(0xBF, pos, 72); }
+    if (actCount == 230) { ccSeOn3DNote(0xC0, pos, 61); }
+    if (actCount == 250) { ccSeOn3DNote(0xC0, pos, 48); }
+    if (actCount == 270) { ccSeOn3DNote(0xBF, pos, 72); }
+    if (actCount == 290) { ccSeOn3DNote(0xBF, pos, 69); }
+    if (actCount == 300) { ccSeOn3DNote(0xC0, pos, 72); }
+    if (actCount == 320) { ccSeOn3DNote(0xBF, pos, 69); }
+    if (actCount == 330) { ccSeOn3DNote(0xC0, pos, 72); }
 }
 
 // Two random orbit shots, then a slow rise
@@ -2053,28 +1997,12 @@ void ccBossKyvia03::ThunderDmg()
 unsigned char ccBossKyvia03::ThunderSound()
 {
     actCount++;
-    if (actCount == 10) {
-        scFadeDef->EntryFlash(10, 0x50FFFFFF);
-        ccSeOn(0x29);
-    }
 
-    if (actCount == 25) {
-        scFadeDef->EntryFlash(2, 0x60FFFFFF);
-    }
-
-    if (actCount == 30) {
-        scFadeDef->EntryFlash(10, 0x30FFFFFF);
-    }
-
-    if (actCount == 50) {
-        scFadeDef->EntryFlash(6, 0x50FFFFFF);
-    }
-
-    if (actCount == 80) {
-        scFadeDef->EntryFlash(5, 0x60FFFFFF);
-        actCount = 0;
-        return 1;
-    }
+    if (actCount == 10) { scFadeDef->EntryFlash(10, 0x50FFFFFF); ccSeOn(0x29); }
+    if (actCount == 25) { scFadeDef->EntryFlash(2, 0x60FFFFFF); }
+    if (actCount == 30) { scFadeDef->EntryFlash(10, 0x30FFFFFF); }
+    if (actCount == 50) { scFadeDef->EntryFlash(6, 0x50FFFFFF); }
+    if (actCount == 80) { scFadeDef->EntryFlash(5, 0x60FFFFFF); actCount = 0; return 1; }
 
     return 0;
 }
