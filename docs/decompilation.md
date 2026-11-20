@@ -1759,6 +1759,12 @@ and the following increment. A `ccFBTex` address and size reproduce both pairs.
 The temporary descriptor and the assignment of the first framebuffer address
 to `adrs` are inferred.
 
+The CD stream reader yields while waiting for drive status, stopping a stream,
+and restarting it. In `ccCdStRead`, each optional yield shares its retail
+source row with the `breath` test. The retry-counter reset in `ccCdvd::StStart`
+likewise shares a row with its limit check. All eight functions in `cdvd.cpp`
+reproduce every retail row address.
+
 MWCC replaces some local records and fixed arrays with their scalar fields.
 `ccStream::DecodeF_Note` reads three words of one frame note before allocation.
 `WORLD_MAN::SimGenerateCode` looks up three words before copying them into a

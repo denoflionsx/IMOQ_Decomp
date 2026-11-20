@@ -86,7 +86,7 @@ Across all 215 files, the same declaration mappings preserve all 18,068 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 2,476 of 4,397 line tables. Of those, 596 also
+All row addresses agree in 2,478 of 4,397 line tables. Of those, 596 also
 reproduce every column and the spacing between source lines. Forty-five tables
 match byte for byte. They cover the `TOBJ` constructor and destructor, nine
 `EVENTAREA` methods, all nine `EVENTAREAB0` methods, `ccFellow::Brains`,
@@ -109,6 +109,12 @@ including the ten VU relocations. A separate 16-byte relink passes all five
 images and their debug records as alignment absorbs the gap partway through
 main. Moving SDK data independently also resolves all eight tested addresses
 from the original consumer objects.
+
+Relinking the same 423 inputs with main based at `0x108000` and `0x200000`
+also moves startup and the ELF entry point. All 125,833 relocation sites, the
+ELF and four overlay headers, all five function catalogs and all 4,397 line
+tables follow the new addresses. The linked image bytes, maps and DWARF were
+checked at both bases.
 
 Each overlay also passes an independent relink with its load address fixed.
 Growing TOPPAGE, DEMO or GCMN by 128 bytes, or DESKTOP by 256 bytes, preserves

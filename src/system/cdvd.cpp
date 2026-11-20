@@ -112,9 +112,7 @@ int ccCdStRead(unsigned int sectSize, void* buf, unsigned int breath, unsigned i
             break;
         }
 
-        if (breath) {
-            ccBreathThread(breath);
-        }
+        if (breath) { ccBreathThread(breath); }
     }
 
     for (;;) {
@@ -136,15 +134,11 @@ int ccCdStRead(unsigned int sectSize, void* buf, unsigned int breath, unsigned i
         }
 
         while (!sceCdStStop()) {
-            if (breath) {
-                ccBreathThread(breath);
-            }
+            if (breath) { ccBreathThread(breath); }
         }
 
         while (!sceCdStStart(readlsn, &cdMode)) {
-            if (breath) {
-                ccBreathThread(breath);
-            }
+            if (breath) { ccBreathThread(breath); }
         }
     }
 }
@@ -169,9 +163,7 @@ void ccCdvd::StStart(unsigned int lsn)
 
         ccBreathThread(1);
         errCnt++;
-        if (errCnt > 300) {
-            errCnt = 0;
-        }
+        if (errCnt > 300) { errCnt = 0; }
     }
 
     readlsn = lsn;
