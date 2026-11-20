@@ -714,8 +714,7 @@ void ccBoss05::OnThinkNeutral()
         }
 
         m_stopTime = 0;
-    }
-    else if (m_stopTime == -1) {
+    } else if (m_stopTime == -1) {
         return;
     }
     else if (m_stopTime == -2) {
@@ -1451,8 +1450,7 @@ void ccBoss05::OnThinkEpitaph()
         }
 
         m_stopTime = 0;
-    }
-    else if (m_stopTime == -1) {
+    } else if (m_stopTime == -1) {
         return;
     }
     else if (m_stopTime == -2) {

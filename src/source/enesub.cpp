@@ -722,8 +722,7 @@ void ccPrimRadiate::create()
     if (part) {
         if (type & 4) {
             createPlate(s->mat0);
-        }
-        else if (type & 8) {
+        } else if (type & 8) {
             createRing(s->mat0);
         }
     }
@@ -1221,8 +1220,7 @@ void ccEnemyDustCtrl::ctrl(ccEntryObj* lobj, int note)
                     if (ene->anmNum != 2 && ene->anmNum != 3) {
                         goto next;
                     }
-                }
-                else if (ene->anmNum != info->anmNum) {
+                } else if (ene->anmNum != info->anmNum) {
                     goto next;
                 }
 
@@ -1958,12 +1956,10 @@ void ccEnemyWeapon::setEdgeRate()
     if (xl >= yl && xl >= zl) {
         wl = xl;
         ax = 0;
-    }
-    else if (yl >= xl && yl >= zl) {
+    } else if (yl >= xl && yl >= zl) {
         wl = yl;
         ax = 1;
-    }
-    else if (zl >= xl && zl >= yl) {
+    } else if (zl >= xl && zl >= yl) {
         wl = zl;
         ax = 2;
     }
@@ -2005,8 +2001,7 @@ void ccEnemyWeapon::initCellColorHSV(ccEnemyCell* lc)
         lv->calcFlag = 0;
         if (type & 1) {
             lv->color = attrRgbTable[attr];
-        }
-        else if (type & 2) {
+        } else if (type & 2) {
             rate = edgeRate[i];
             per0 = rate;
             per1 = 0.7f * rate;

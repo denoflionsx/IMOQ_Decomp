@@ -664,8 +664,7 @@ void ccBoss08_b::OnMagicCamera(float* vp, float* d, float* offset, int id)
         changeCamera(3);
         cameraSetPos(cp, 3);
         cameraSetView(vp, 3);
-    }
-    else if (bossCam && id == 2) {
+    } else if (bossCam && id == 2) {
         bossCam->SetMode(5, 0.0f, 0, 0);
         bossCam->SetFreeCamPosView(cp, vp);
     }
@@ -682,8 +681,7 @@ void ccBoss08_b::OnThinkNeutral()
         }
 
         m_stopTime = 0;
-    }
-    else if (m_stopTime == -1) {
+    } else if (m_stopTime == -1) {
         return;
     }
     else if (m_stopTime == -2) {

@@ -977,8 +977,7 @@ void ccBoss03::ChangeAction(short n, short forbid, int af)
 
             if (actNum == 0) {
                 m_bIsNeutralAnm = 1;
-            }
-            else if (actNum == 12) {
+            } else if (actNum == 12) {
                 if (m_bUseAfterImage) {
                     InitAfterImage(anm, m_aiMngr.GetMaxAfterImgs());
                 }
@@ -1375,8 +1374,7 @@ void ccBoss03::OnThinkEpitaph()
         }
 
         m_stopTime = 0;
-    }
-    else if (m_stopTime == -1) {
+    } else if (m_stopTime == -1) {
         return;
     }
     else if (m_stopTime == -2) {

@@ -2052,6 +2052,14 @@ the drawing functions recovers two `char[5]` entries and one `char[32]`.
 Their original interfaces are unknown. One `char[32]` and one `char[3]` are
 still missing from `menuwin.cpp`.
 
+Four enemy subroutines and thirteen boss methods reproduce every retail line
+address when the affected `else` clauses share a line with the preceding brace.
+These include the neutral and Epitaph handlers in bosses 04, 05 and 06.
+The compiler otherwise emits nineteen additional row addresses. In
+`ccBoss08_c::OnThinkWander`, initializing `count` at its declaration also
+recovers the spacing of all fourteen rows. All seventeen functions keep their
+instructions, relocations and local-variable records.
+
 The ice missile and bright magic square constructors both build a palette name
 in a 32-byte buffer and look up a `ccClutChunk` in their effect stream. The
 shared lookup accepts the buffer by reference and recovers the unreferenced

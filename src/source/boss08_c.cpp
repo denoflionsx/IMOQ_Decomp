@@ -533,8 +533,7 @@ void ccBoss08_c::OnMagicCamera(float* vp, float* d, float* offset, int id)
         changeCamera(3);
         cameraSetPos(cp, 3);
         cameraSetView(vp, 3);
-    }
-    else if (bossCam && id == 2) {
+    } else if (bossCam && id == 2) {
         bossCam->SetMode(5, 0.0f, 0, 0);
         bossCam->SetFreeCamPosView(cp, vp);
     }
@@ -579,8 +578,7 @@ void ccBoss08_c::OnThinkNeutral()
         }
 
         m_stopTime = 0;
-    }
-    else if (m_stopTime == -1) {
+    } else if (m_stopTime == -1) {
         return;
     }
     else if (m_stopTime == -2) {
@@ -589,8 +587,7 @@ void ccBoss08_c::OnThinkNeutral()
         }
 
         m_stopTime = 0;
-    }
-    else if (m_stopTime == -3) {
+    } else if (m_stopTime == -3) {
         // Wait while a living killer eye is acting
         eye = GetKillerEyeTbl();
         for (i = 0; i < 3; i++) {
@@ -1220,21 +1217,18 @@ void ccBoss08_c::OnThinkSlaveAttack()
 
 void ccBoss08_c::OnThinkWander()
 {
-    int count;
+    int count = actCount++;
 
-    count = actCount++;
     if (count >= 150) {
         moveSpd = 0.0f;
         ChangeNextPattern();
-    }
-    else {
+
+    } else {
         if (!IsValidArea(pos)) {
             moveDirc = centerDirc;
-        }
-        else if (count % 80 == 0) {
+        } else if (count % 80 == 0) {
             moveDirc = ccRandF(3.1415927f);
         }
-
         moveSpd = 30.0f;
     }
 
