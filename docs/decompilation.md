@@ -3074,6 +3074,10 @@ with EE GCC 2.9. CP0 status reads and `sync` remain hardware primitives;
 ordinary wrappers preserve the previous EIE state and the syscall result.
 The four private setup/copy gates retain their actual register-bound ABI,
 and the host `SysEntry` table owns a relocatable pointer to its private `kCopy`.
+Declaring that table just after `kCopy` reproduces the SDK's symbol order.
+The game also links the 16-byte `QueryIntrContext` routine at the beginning
+of this object. Compiling the same source without that routine reproduces
+the complete 6,908-byte `intr.o` in the SDK 2.4.2 archive, including ECOFF.
 
 `intr.c` owns the alarm patch images as byte arrays: `srcfile` is
 copied to kernel address `0x80076000`, and `eenull` to `0x82000`. Their kernel
