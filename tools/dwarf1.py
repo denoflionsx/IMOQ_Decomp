@@ -330,18 +330,8 @@ def classify(signatures):
     return [identities.setdefault(signature, len(identities)) for signature in signatures]
 
 
-def named_definition_multisets(reference_info, reference_entries, build_info, build_entries):
-    """Compare named aggregate definitions through their complete cyclic type graphs.
-
-    Partition the two file graphs jointly. References compare by their target
-    definitions, never by linked offsets or declaration order. Qualifiers,
-    bounds, member order/access/layout and duplicate definitions are retained;
-    only sibling offsets and compiler-generated @anon counters are normalized.
-    """
-    aggregate_tags = {TAG_CLASS, TAG_ENUMERATION, TAG_STRUCTURE, TAG_UNION}
-    infos = (reference_info, build_info)
-    roots = ([entry for entry in reference_entries if entry.tag in aggregate_tags and entry.name()],
-             [entry for entry in build_entries if entry.tag in aggregate_tags and entry.name()])
+def _definition_partitions(infos, roots):
+    """Jointly refine complete definitions and their ordered cyclic references."""
     indices = {}
     nodes = []
 
@@ -371,9 +361,37 @@ def named_definition_multisets(reference_info, reference_entries, build_info, bu
         if updated == partitions:
             break
         partitions = updated
-    return tuple(Counter((entry.tag, re.sub(r'@anon[0-9]+', '@anon', entry.name()),
-                          partitions[indices[side, entry.offset]]) for entry in entries)
+    return tuple([partitions[indices[side, entry.offset]] for entry in entries]
                  for side, entries in enumerate(roots))
+
+
+def type_definition_sequences(reference_info, reference_entries, build_info, build_entries):
+    """Return definition classes in file emission order for this paired comparison.
+
+    Keep every occurrence. Different declarations can have identical recursive
+    definitions and belong to separate owners.
+    """
+    roots = ([entry for entry in reference_entries if entry.tag in TYPE_TAGS],
+             [entry for entry in build_entries if entry.tag in TYPE_TAGS])
+    return _definition_partitions((reference_info, build_info), roots)
+
+
+def named_definition_multisets(reference_info, reference_entries, build_info, build_entries):
+    """Compare named aggregate definitions through their complete cyclic type graphs.
+
+    Partition the two file graphs jointly. References compare by their target
+    definitions, never by linked offsets or declaration order. Qualifiers,
+    bounds, member order/access/layout and duplicate definitions are retained;
+    only sibling offsets and compiler-generated @anon counters are normalized.
+    """
+    aggregate_tags = {TAG_CLASS, TAG_ENUMERATION, TAG_STRUCTURE, TAG_UNION}
+    infos = (reference_info, build_info)
+    roots = ([entry for entry in reference_entries if entry.tag in aggregate_tags and entry.name()],
+             [entry for entry in build_entries if entry.tag in aggregate_tags and entry.name()])
+    partitions = _definition_partitions(infos, roots)
+    return tuple(Counter((entry.tag, re.sub(r'@anon[0-9]+', '@anon', entry.name()), partition)
+                         for entry, partition in zip(entries, side_partitions))
+                 for entries, side_partitions in zip(roots, partitions))
 
 
 def referenced_types(info):

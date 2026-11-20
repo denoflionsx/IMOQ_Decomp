@@ -2041,6 +2041,14 @@ of `snddtbl.cpp` to the end aligns all 31 records and all 30 variable references
 For 192 files, testing every possible starting point still leaves differences
 in the records or references. The other six files have missing types.
 
+The detailed comparator measures emission order by signature, by complete
+type definition and by the file variables that use a type. For the definition
+comparison it follows references through array elements, class members and
+recursive types in both files. This distinguishes, for example, two arrays
+whose element classes share a name and have different members. Repeated
+definitions keep their multiplicity. The separate graph comparison also
+checks which declarations share each reference target.
+
 The party-chat table has 19 character rows and up to three wordings per row.
 `ccAI::MessageIndex` uses the last row for character 1's alternate dialogue.
 Naming both dimensions in `spcchat` reproduces all 94 type entries in retail

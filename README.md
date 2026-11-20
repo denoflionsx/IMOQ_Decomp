@@ -67,8 +67,9 @@ All 7,917 file-scope variables have their retail names, types, linkage and stora
 and all 215 files emit them in retail order. MSL's
 iostream has all 153 retail types and emits all 63 file-scope variables,
 including RTTI and vtables, in retail order. Of its 153 types, 51 retain
-their relative order. Of the 52 types identified by the variables that use
-them, 16 retain their relative order. All 120 named class, struct, union and
+their relative order by signature and 40 by complete definition. Of the 52
+types identified by the variables that use them, 16 retain their relative
+order. All 120 named class, struct, union and
 enum definitions in that file also match. Against the period MSL archive, the compiler emits
 all 146 function debug records with their original source paths. Of those, 137
 match in every attribute after resolving references. Machine code and
@@ -88,6 +89,8 @@ those files also maps one-to-one to retail. Thirteen files, including the founta
 level-up, party-chat and both mail tables, emit every type in retail order with the same
 references between entries. Across the 213 files, 9,825 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
+Comparing the full definitions of the types they reference gives 9,788 of
+50,846 in order. Each comparison counts duplicate declarations separately.
 When each type is identified by the file variables that refer to it, 2,225 of
 the 6,121 directly referenced types retain their relative order. This comparison
 distinguishes arrays with identical bounds and elements used by different variables.

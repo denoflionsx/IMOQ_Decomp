@@ -12,7 +12,7 @@ from elftools.elf.elffile import ELFFile
 
 from dwarf1 import (ATTRIBUTE_GLOBAL_REFERENCES, ATTRIBUTE_HIGH_PC, ATTRIBUTE_LANGUAGE, ATTRIBUTE_LOW_PC, ATTRIBUTE_RESTORE_SP, ATTRIBUTE_STMT_LIST,
                     DwarfInfo, TAG_GLOBAL_FUNCTION, TAG_LOCAL_FUNCTION, excess_unreferenced_arrays, file_type_graph, file_type_rotation, function_reference_sites,
-                    named_definition_multisets, ordered_graph, referenced_types, verify_type_mapping)
+                    named_definition_multisets, ordered_graph, referenced_types, type_definition_sequences, verify_type_mapping)
 
 
 def debug_sections(path):
@@ -326,13 +326,19 @@ def compare_details(reference_sections, build_sections, type_directories, list_d
         complete = False
     expected_types = {filename: reference_info.type_sequence(entries) for filename, entries in reference_files.items()}
     actual_types = {filename: build_info.type_sequence(entries) for filename, entries in build_files.items()}
+    expected_definitions, actual_definitions = {}, {}
+    for name in reference_files.keys() | build_files.keys():
+        expected_definitions[name], actual_definitions[name] = type_definition_sequences(
+            reference_info, reference_files.get(name, ()), build_info, build_files.get(name, ()))
     for label, expected, actual in [
             ('Type entries', expected_types, actual_types),
+            ('Type definitions', expected_definitions, actual_definitions),
             ('Types directly referenced by file variables',
              {name: reference_info.variable_type_order(entries) for name, entries in reference_files.items()},
              {name: build_info.variable_type_order(entries) for name, entries in build_files.items()})]:
         matched = sum(ordered_type_count(sequence, actual.get(name, ())) for name, sequence in expected.items())
         print(f'{label} (longest common subsequence per file): {matched}/{sum(map(len, expected.values()))} in retail order')
+    print('Type-definition sequences retain duplicates. Identical definitions can have different owners.')
     for label, expected, actual in [
             ('Types (structural multiset)', {key: Counter(items) for key, items in expected_types.items()},
              {key: Counter(items) for key, items in actual_types.items()}),
