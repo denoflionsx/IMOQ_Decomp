@@ -2312,6 +2312,12 @@ types and four more structural type entries in relative retail order. Every
 function keeps its line addresses, columns and relative line numbers. One
 additional row also matches retail's absolute source line.
 
+The particle table in `ptcltbl.cpp` gets its parameter records and vector
+types from `particle.h`. With that header as the table's sole dependency,
+four of its 13 type definitions occupy their retail positions. Including
+`libvu0.h` separately placed two there. Both forms preserve seven definitions
+in relative order.
+
 The item and trap-item directories, trade tables, pet food table, particle
 force fields and world tables omit the outer bounds on 55 initialized array
 definitions. The initializers supply every entry, and public declarations

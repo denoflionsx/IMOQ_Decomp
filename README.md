@@ -99,7 +99,8 @@ level-up, party-chat and both mail tables, emit every type in retail order with 
 references between entries. Across the 213 files, 9,822 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
 Comparing the full definitions of the types they reference gives 9,784 of
-50,846 in order. Each comparison counts duplicate declarations separately.
+50,846 in order, with 1,488 definitions at their original position in the file.
+Each comparison counts duplicate declarations separately.
 When each type is identified by the file variables that refer to it, 2,225 of
 the 6,121 directly referenced types retain their relative order. This comparison
 distinguishes arrays with identical bounds and elements used by different variables.

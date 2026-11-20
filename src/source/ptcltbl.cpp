@@ -1,7 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\ptcltbl.cpp"
 // Particle parameters, generators, force fields, and effects.
 
-#include "libvu0.h"
 #include "source/particle.h"
 
 ccParticleParam particleTbl[101] = {

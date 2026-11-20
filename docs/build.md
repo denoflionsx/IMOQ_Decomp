@@ -437,13 +437,14 @@ signatures and references to file-scope variables. The report also breaks out
 stack-restore expressions and ordered global references. Across all C/C++ files
 it compares variable names, linkage, types and storage, including the order
 in which each file records those variables. For file-level types it reports
-the longest common subsequence of signatures within each file, their total
-across the selected files, and the units whose entire graph agrees. The
+both the longest common subsequence and the count at the original position
+within each file. It totals both measures across the selected files and
+identifies the units whose entire graph agrees. The
 directory filters apply to these type comparisons. The report also checks
 whether a file emits the complete retail type sequence from a different starting
 point. It keeps the variables in declaration order and verifies the target of
-every file-level reference. Add `--list` to see which units differ and the
-rotation, in type entries, for each file that matches this way.
+every file-level reference. Add `--list` to see the counts for individual
+files and the rotation, in type entries, for each file that matches this way.
 
 For the complete retail dump, use [decomp-toolkit](https://github.com/encounter/decomp-toolkit).
 

@@ -408,8 +408,20 @@ def compare_details(reference_sections, build_sections, type_directories, list_d
             ('Types directly referenced by file variables',
              {name: reference_info.variable_type_order(entries) for name, entries in reference_files.items()},
              {name: build_info.variable_type_order(entries) for name, entries in build_files.items()})]:
-        matched = sum(ordered_type_count(sequence, actual.get(name, ())) for name, sequence in expected.items())
-        print(f'{label} (longest common subsequence per file): {matched}/{sum(map(len, expected.values()))} in retail order')
+        matched = same_index = total = 0
+        for name in sorted(expected):
+            reference = expected[name]
+            rebuilt = actual.get(name, ())
+            ordered = ordered_type_count(reference, rebuilt)
+            aligned = sum(left == right for left, right in zip(reference, rebuilt))
+            matched += ordered
+            same_index += aligned
+            total += len(reference)
+            if list_differences and label == 'Type definitions' and (aligned < len(reference) or len(reference) != len(rebuilt)):
+                print(f'  type definitions  {name}: {aligned}/{len(reference)} at the original index, '
+                      f'{ordered} in relative order, {len(rebuilt)} in build')
+        print(f'{label} (longest common subsequence per file): {matched}/{total} in retail order')
+        print(f'{label} (same index per file): {same_index}/{total} in retail position')
     print('Type-definition sequences retain duplicates. Identical definitions can have different owners.')
     for label, expected, actual in [
             ('Types (structural multiset)', {key: Counter(items) for key, items in expected_types.items()},
