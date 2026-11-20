@@ -56,8 +56,8 @@ Four function records differ in one local each.
 | `ccAI::ActInDungeon` | `bp` | `$s1` | `$v0` |
 
 The ELF symbol table places all 5,411 named functions in the original image,
-at the original address and size. Of these, 5,392 also have the retail name,
-binding and visibility. Seventeen differ in binding. The two remaining entries
+at the original address and size. Of these, 5,403 also have the retail name,
+binding and visibility. Six differ in binding. The two remaining entries
 are the `ccKanji` constructors in DEMO and DESKTOP, which the build names
 separately so each overlay calls its own copy.
 
@@ -93,11 +93,11 @@ share a type reference, under the same comparison. The other six are short
 by 14 unreferenced array entries. Every remaining declaration and reference in
 those files also maps one-to-one to retail. Thirteen files, including the fountain, item,
 level-up, party-chat and both mail tables, emit every type in retail order with the same
-references between entries. Across the 213 files, 9,824 of 50,846 type entries
+references between entries. Across the 213 files, 9,822 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
-Comparing the full definitions of the types they reference gives 9,786 of
+Comparing the full definitions of the types they reference gives 9,784 of
 50,846 in order. Each comparison counts duplicate declarations separately.
-When each type is identified by the file variables that refer to it, 2,226 of
+When each type is identified by the file variables that refer to it, 2,225 of
 the 6,121 directly referenced types retain their relative order. This comparison
 distinguishes arrays with identical bounds and elements used by different variables.
 Across all 215 files, the same declaration mappings preserve all 18,068 retail

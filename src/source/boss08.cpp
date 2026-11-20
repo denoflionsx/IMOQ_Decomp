@@ -82,7 +82,7 @@ public:
     /* 0x293C8 */ int m_explodeFlag;
 
     ccBoss08Seed();
-    void OnExit();
+    inline void OnExit();
     void Affect();
     void Think();
     void Order(int on);
@@ -751,7 +751,7 @@ void ccBoss08::OnThinkNeutral()
     }
 }
 
-void ccBoss08::ChangeNextPattern()
+inline void ccBoss08::ChangeNextPattern()
 {
     m_pauseCntDownFlag = 0;
     ccBoss::ChangeNextPattern();
@@ -1602,7 +1602,7 @@ void ccBoss08Seed::OnThinkFly()
     dirc[2] = DEG2RAD(m_rotSpeed[2] + RAD2DEG(dirc[2]));
 }
 
-void ccBoss08Seed::OnExit()
+inline void ccBoss08Seed::OnExit()
 {
     ccBoss::OnExit();
     OffDraw();

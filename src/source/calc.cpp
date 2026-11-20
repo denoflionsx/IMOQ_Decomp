@@ -562,6 +562,12 @@ float ccGetCameraTransparency(float* pos, float lw, float lh, float farDist, flo
     return 1.0f;
 }
 
+// MWCC emits out-of-line copies for the angle conversions used by other files.
+#ifdef __MWERKS__
+inline short RAD2DEG(float r);
+inline float DEG2RAD(short d);
+#endif
+
 // FAKEMATCH
 signed short RAD2DEG(float r)
 {

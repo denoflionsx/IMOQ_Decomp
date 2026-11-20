@@ -2555,6 +2555,11 @@ type of the first declaration its unit sees: `extern const ulong alphaBlendTbl[]
 spell. A caller's return type can matter too: `particle.cpp` needs `int RAD2DEG(float)`
 where `calc.h`'s `short` adds a sign extension.
 
+Both angle conversions have bodies in `calc.cpp`. MWCC retains out-of-line
+copies of these inline functions for calls from other units. Their native
+symbol bindings, addresses and instructions match retail. The GCC build
+uses ordinary definitions so the same calls can link.
+
 Retail's line table gives the source line of every instruction. When one line covers a
 loop, an auto-inlined callee and an assignment (`ccModelHitCheckQ`), it was one statement
 that called an inline function, whose locals get no records. Two field copies on one line
@@ -5521,6 +5526,9 @@ Declaring `ccLightBallElement::Draw` inline at its first declaration gives the
 vtable its retail global binding. The out-of-class inline definition supplies
 the weak draw method at its original address. This declaration changes only
 the vtable's ELF symbol binding byte in the complete native link.
+The first declaration of `ccBoss08Seed::OnExit` is also inline. With that
+declaration the compiler gives the seed vtable its original global binding
+and emits the out-of-line method with its original multiple-definition binding.
 Within a derived vtable, MWCC emits the relocations for the class's overrides
 in reverse declaration order. The inherited slots keep their ABI offsets. This
 recovers the declaration order of overrides in 86 area, boss and effect classes.

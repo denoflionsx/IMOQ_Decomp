@@ -347,7 +347,7 @@ void ccBoss08_c::Affect()
     }
 }
 
-void ccBoss08_c::OnExit()
+inline void ccBoss08_c::OnExit()
 {
     ccBoss08KillerEye* eye;
     int i;

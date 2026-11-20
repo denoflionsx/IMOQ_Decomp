@@ -760,7 +760,7 @@ void ccBoss03::Affect()
     }
 }
 
-int ccBoss03::CheckEpitaph()
+inline int ccBoss03::CheckEpitaph()
 {
     return m_bEpitaph;
 }
@@ -2791,7 +2791,7 @@ void ccBoss03Leaf::ChangeAction(short act, short forbid, int af)
     anmStatus = 0;
 }
 
-int ccBoss03Leaf::CheckBlink()
+inline int ccBoss03Leaf::CheckBlink()
 {
     if (m_blinkInterval-- <= 0) {
         m_blinkInterval = 0;
@@ -2802,7 +2802,7 @@ int ccBoss03Leaf::CheckBlink()
     return 0;
 }
 
-void ccBoss03Leaf::SetBlinkTime(unsigned int t)
+inline void ccBoss03Leaf::SetBlinkTime(unsigned int t)
 {
     m_blinkInterval = t;
     m_blinkBaseTime = t;
@@ -2917,7 +2917,7 @@ void ccBoss03LaserShock::Init(ccObj* o, ccObj* l, int idx)
     m_actCount = 0;
 }
 
-void ccBoss03LaserShock::SetDirc(float* d)
+inline void ccBoss03LaserShock::SetDirc(float* d)
 {
     sceVu0CopyVector(dirc, d);
 }

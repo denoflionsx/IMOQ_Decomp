@@ -363,7 +363,7 @@ void ccBoss08_b::Main()
 }
 
 // Runs the roots; quake timers shake the camera
-void ccBoss08_b::Slave()
+inline void ccBoss08_b::Slave()
 {
     ccBoss08Root* roots;
     int i;

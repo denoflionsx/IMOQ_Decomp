@@ -1027,7 +1027,7 @@ static inline void SpikeHit(ccBoss07* bs, ccChar* ch, float* pos, int index)
     }
 }
 
-void ccBoss07::_SpikeShotCB(ccChar* ch, float* pos, int index)
+inline void ccBoss07::_SpikeShotCB(ccChar* ch, float* pos, int index)
 {
     SpikeHit(cmn_thisPtr, ch, pos, index);
 }
