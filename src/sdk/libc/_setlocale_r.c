@@ -1,6 +1,5 @@
 #include "locale.h"
-#include "string.h"
-#include "newlib_reent.h"
+#include "newlib_string.h"
 
 int __mb_cur_max = 1;
 

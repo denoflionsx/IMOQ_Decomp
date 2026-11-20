@@ -4,7 +4,7 @@
  */
 
 #include "stdio.h"
-#include "string.h"
+#include "newlib_string.h"
 #include "newlib_stdio.h"
 #include "newlib_fvwrite.h"
 

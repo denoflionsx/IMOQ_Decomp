@@ -1,4 +1,4 @@
-#include "string.h"
+#include "newlib_string.h"
 
 char* strstr(const char* s, const char* needle)
 {

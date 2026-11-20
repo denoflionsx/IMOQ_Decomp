@@ -1,4 +1,4 @@
-#include "string.h"
+#include "newlib_string.h"
 #include "ctype.h"
 
 char* strupr(char* a)

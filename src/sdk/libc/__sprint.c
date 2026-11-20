@@ -41,7 +41,7 @@
 #include "ee_stdarg.h"
 #include "locale.h"
 #include "math.h"
-#include "string.h"
+#include "newlib_string.h"
 
 typedef struct __sFILE FILE;
 typedef ulong u_long;

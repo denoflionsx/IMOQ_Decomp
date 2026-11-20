@@ -3,7 +3,7 @@
 #define MSL_LIB_TYPEINFO
 
 #include "msl/exception"
-#include "string.h"
+#include "newlib_string.h"
 
 namespace std {
 class type_info {

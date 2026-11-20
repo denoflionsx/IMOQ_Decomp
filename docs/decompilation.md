@@ -4457,10 +4457,18 @@ The latter two implement type lookup and base-class adjustment, including the
 With the November 2001 compiler, automatic deferred inlining, exceptions and
 built-in `wchar_t`, the reconstructed member reproduces all three function
 bodies, all 32 allocated sections and their relocation targets by symbol
-identity. All 21 named symbols agree with the archive. Compiler-generated
-numbers still differ. The two retained strings are `@191` and `@199` in the
-build. The unchanged period source and its recorded project prefix reproduce
-both retail numbers with the same compiler.
+identity. All 21 named symbols agree with the archive. Each of the eleven
+compiler-generated names is two positions below its archive counterpart.
+The two retained strings are `@194` and `@202` in the build. The unchanged
+period source and its recorded project prefix reproduce both retail numbers
+with the same compiler.
+
+The period newlib string header includes the reentrancy structure and declares
+`strtok_r` and `_strdup_r` outside strict ANSI mode. Seven newlib source files
+and MSL's `type_info` comparisons share that interface. Including the
+reentrancy types accounts for three positions in all eleven names. The narrow
+and wide `char_traits` specializations also follow the period member order.
+The iostream compiler object is byte-identical after both changes.
 
 The shared runtime declaration for a pointer to member function has a
 12-byte representation. The constructor and destructor callbacks take a

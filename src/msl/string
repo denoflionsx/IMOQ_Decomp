@@ -87,11 +87,6 @@ template <> struct char_traits<char> {
         destination = value;
     }
 
-    static char_type* copy(char_type* destination, const char_type* source, unsigned int count)
-    {
-        return static_cast<char_type*>(memcpy(destination, source, count));
-    }
-
     static bool eq(const char_type& left, const char_type& right)
     {
         return left == right;
@@ -102,9 +97,14 @@ template <> struct char_traits<char> {
         return left < right;
     }
 
-    static int_type to_int_type(const char_type& c)
+    static char_type* copy(char_type* destination, const char_type* source, unsigned int count)
     {
-        return static_cast<unsigned char>(c);
+        return static_cast<char_type*>(memcpy(destination, source, count));
+    }
+
+    static int_type not_eof(const int_type& c)
+    {
+        return eq_int_type(c, eof()) ? 0 : c;
     }
 
     static char_type to_char_type(const int_type& c)
@@ -112,9 +112,9 @@ template <> struct char_traits<char> {
         return static_cast<char_type>(c);
     }
 
-    static int_type not_eof(const int_type& c)
+    static int_type to_int_type(const char_type& c)
     {
-        return eq_int_type(c, eof()) ? 0 : c;
+        return static_cast<unsigned char>(c);
     }
 
     static bool eq_int_type(const int_type& left, const int_type& right)
@@ -140,15 +140,6 @@ template <> struct char_traits<wchar_t> {
         destination = value;
     }
 
-    static char_type* copy(char_type* destination, const char_type* source, unsigned int count)
-    {
-        char_type* dest = destination;
-        for (unsigned int i = 0; i < count; ++i) {
-            assign(*dest++, *source++);
-        }
-        return destination;
-    }
-
     static bool eq(const char_type& left, const char_type& right)
     {
         return left == right;
@@ -159,9 +150,18 @@ template <> struct char_traits<wchar_t> {
         return left < right;
     }
 
-    static int_type to_int_type(const char_type& c)
+    static char_type* copy(char_type* destination, const char_type* source, unsigned int count)
     {
-        return static_cast<int_type>(c);
+        char_type* dest = destination;
+        for (unsigned int i = 0; i < count; ++i) {
+            assign(*dest++, *source++);
+        }
+        return destination;
+    }
+
+    static int_type not_eof(const int_type& c)
+    {
+        return eq_int_type(c, eof()) ? 0 : c;
     }
 
     static char_type to_char_type(const int_type& c)
@@ -169,9 +169,9 @@ template <> struct char_traits<wchar_t> {
         return static_cast<char_type>(c);
     }
 
-    static int_type not_eof(const int_type& c)
+    static int_type to_int_type(const char_type& c)
     {
-        return eq_int_type(c, eof()) ? 0 : c;
+        return static_cast<int_type>(c);
     }
 
     static bool eq_int_type(const int_type& left, const int_type& right)
