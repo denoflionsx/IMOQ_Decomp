@@ -164,17 +164,18 @@ tables and function catalogs against the baseline.
 The verifier uses the linker's path recorded in `build/link.json`. It checks the
 22 VU address pairs directly against symbols in the `.DVP.overlay` input
 sections. The January ELF reproduces retail's undefined EE symbol entries
-for those 21 VU labels and `_stack_size`. Startup passes the resolved stack
+for all 26 public VU routines and `_stack_size`. EE code refers to 21 of the
+VU routines. Startup passes the resolved stack
 size to `SetupThread`. MWLD omits the linker constant from the final relocation
 table.
 
 The requested delta is also the expected movement of each address after
 startup. The current link requires a multiple of `0x80` for uniform movement.
-In a separate 16-byte relink, the first function after startup moved by 16
-bytes. The 64-byte alignment of the kernel TLB exception input kept it at
-`0x122040` and reduced its preceding padding from 60 to 44 bytes. All later
-input addresses stayed fixed. Comparing the paired native maps verified that
-movement across the five images, the relocation tables and the debug records.
+In a separate 16-byte January relink, the first function after startup moved
+by 16 bytes. The kernel input at `0x119480` moved by 64 bytes. The read-only
+data at `0x348480` and the four overlay origins moved by 128 bytes. Comparing
+the input contributions in the two maps accounts for all five images, the
+relocation operands and the debug addresses at those different displacements.
 Use `--output DIR`
 to keep an isolated link in a new directory or `--compare DIR` to check a
 previously shifted build.

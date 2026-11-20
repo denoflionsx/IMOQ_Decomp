@@ -586,7 +586,9 @@ chain), followed by the VU0 programs (`mcVu0_Top`, DMAed at startup). Each
 has an `MPG 0, *` block. `ee-dvp-as` splits the transfers at 256 instructions
 and reproduces the retail bytes and the `.vif.N`, `.vu.N`, `.dma.N` and
 `_$label` symbols. EE code declares the 21 VU entry points it references as
-`extern unsigned int name[]`. The ten `R_MIPS_DVP_U15_S3` relocations supply
+`extern unsigned int name[]`. The VU program also exports `mc_DrawTri`,
+`mc_DrawTriC`, `mc_DrawTriS`, `mc04b_DrawModel0` and `mc04b_DrawModel1`.
+All five appear in the retail ELF symbol table. The ten `R_MIPS_DVP_U15_S3` relocations supply
 clip routine addresses to `IADDIU VI14, VI00, label`.
 
 The assembler also names debugger sections using a hash of the logical input

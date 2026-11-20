@@ -130,8 +130,8 @@ Each pair resolves to the original target offset in the assembled VU program.
 Run `python tools/verify_shift.py --delta 0x8000` to
 repeat a native shift. Gaps of 128 bytes, 32 KiB and 64 KiB pass every site,
 including the ten VU relocations. A separate 16-byte relink passes all five
-images and their debug records as alignment absorbs the gap partway through
-main. Moving SDK data independently also resolves all eight tested addresses
+images and their debug records as alignment moves different inputs by 16, 64
+and 128 bytes. Moving SDK data independently also resolves all eight tested addresses
 from the original consumer objects.
 
 Relinking the same 424 inputs with main based at `0xF8000`, `0x108000` and
