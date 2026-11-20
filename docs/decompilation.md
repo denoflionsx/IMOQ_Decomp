@@ -1835,8 +1835,16 @@ separate scratchpad types named `S`. Each has the same eight members.
 Retail's two local pointers reference different type entries, which identifies
 the owner of both definitions. The DMA tag and callback setup in this function
 also appears in the two framebuffer transfer routines. The transfers reproduce
-all 103 and 101 retail row addresses respectively. The sampling routine emits
-all 436 retail row addresses and one additional row at the texture-width check.
+all 103 and 101 retail row addresses respectively. The sampling routine sets a
+minimum texture width of one block. The check and assignment share a source
+row, giving all 436 retail row addresses.
+
+The raster-noise and reversed-framebuffer packet builders use the same DMA
+tag initializer. They reproduce all 96 and 50 retail row addresses. The raster
+noise height is limited to the 32 entries in its amplitude array. Both height
+setters reproduce the relative source lines. The layer list's insert and
+remove loops advance their previous and current pointers together. Both
+reproduce every row address, column and relative source line.
 
 The on-memory stream reader selects its ring buffer with the gzip flag, gets
 the block size from that buffer and clips each read to the remaining length.

@@ -159,10 +159,7 @@ void ccRasterNoize::Init(ccLayer* l_layer)
     y = 0;
     h = ScaleY(l_layer, 24.0f);
     color = 0x80000000;
-    if (h > 32) {
-        h = 32;
-    }
-
+    if (h > 32) h = 32;
     SetNoize(32);
 }
 
@@ -170,9 +167,7 @@ void ccRasterNoize::SetYH(int l_y, int l_h)
 {
     y = ScaleY(layer, l_y);
     h = ScaleY(layer, l_h);
-    if (h > 32) {
-        h = 32;
-    }
+    if (h > 32) h = 32;
 }
 
 void ccRasterNoize::SetY(int l_y)
@@ -194,6 +189,13 @@ void ccRasterNoize::SetNoize(int max)
     for (i = 0; i < h; i++) {
         ampli[i] = rand() % (max * 2) - max;
     }
+}
+
+static inline void InitDmaTag(sceDmaTag* tag, unsigned char id, unsigned short qwc)
+{
+    *reinterpret_cast<u_long128*>(tag) = 0;
+    tag->id = id;
+    tag->qwc = qwc;
 }
 
 void ccRasterNoize::MakePacket()
@@ -250,9 +252,7 @@ void ccRasterNoize::MakePacket()
         layer->view->GetWindowPos(wpos);
         layer->view->GetScreenClip(spos);
         w = wpos[2] - wpos[0];
-        *(u_long128*)&pk0->dtag0 = 0;
-        pk0->dtag0.id = 0x20;
-        pk0->dtag0.qwc = (size0 - sizeof(sceDmaTag)) >> 4;
+        InitDmaTag(&pk0->dtag0, 0x20, (size0 - sizeof(sceDmaTag)) >> 4);
         pk0->dtag0.p[0] = 0x13000000;
         pk0->dtag0.p[1] = 0x51000000 | ((sizeof(packet_v0) + sizel0) >> 4);
         pk0->v0.gtag0[0] = 0x108B400000008000UL | ((sizeof(packet_g0) + sizel0) >> 4);
@@ -332,9 +332,7 @@ void ccBufferReverce::MakePacket()
     layer = ccLayer::active;
     pk = (packet_p0*)layer->packetCtrl.GetWork(sizeof(packet_p0));
     if (pk) {
-        *(u_long128*)&pk->dtag0 = 0;
-        pk->dtag0.id = 0x20;
-        pk->dtag0.qwc = 7;
+        InitDmaTag(&pk->dtag0, 0x20, 7);
         pk->dtag0.p[0] = 0x13000000;
         pk->dtag0.p[1] = 0x51000007;
         pk->d0.v0.gtag0[0] = 0x10A3400000008006UL;
@@ -473,13 +471,6 @@ static void iFuncBuffSampling1(bsPacket1* pk1)
     *(ulong*)&pk1->bs2.frame1 = (tbp >> 5) | 0x80000;
 }
 
-static inline void InitDmaTag(sceDmaTag* tag, unsigned char id, unsigned short qwc)
-{
-    *reinterpret_cast<u_long128*>(tag) = 0;
-    tag->id = id;
-    tag->qwc = qwc;
-}
-
 static inline void SetDmaCallback(ccDmaFuncTag* tag, void (*callback)(void*), void* data)
 {
     InitDmaTag(&tag->dmaTag, 0x70, 0);
@@ -587,9 +578,7 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
             bs2->box[0].xyzaddr = bs2->box[1].xyzaddr = 13;
             bs2->box[2].xyzaddr = bs2->box[3].xyzaddr = 5;
             thw = (1 << tw) >> 6;
-            if (thw == 0) {
-                thw = 1;
-            }
+            if (thw == 0) thw = 1;
 
             bs1->nextTag.p[0] = 0x11000000;
             bs1->nextTag.p[1] = 0x50000000 | bs1->nextTag.qwc;
@@ -939,16 +928,11 @@ void ccLayer::OnFlipExcept()
 
 void ccLayer::Add()
 {
-    ccLayer* old;
-    ccLayer* now;
+    ccLayer* old = reinterpret_cast<ccLayer*>(&root);
+    ccLayer* now = old->next;
 
-    old = (ccLayer*)&root;
-    for (now = old->next; now; now = now->next) {
-        if (now->priority < priority) {
-            break;
-        }
-
-        old = now;
+    for (; now; old = now, now = now->next) {
+        if (now->priority < priority) break;
     }
 
     next = old->next;
@@ -957,17 +941,14 @@ void ccLayer::Add()
 
 void ccLayer::Del()
 {
-    ccLayer* old;
-    ccLayer* now;
+    ccLayer* old = reinterpret_cast<ccLayer*>(&root);
+    ccLayer* now = old->next;
 
-    old = (ccLayer*)&root;
-    for (now = old->next; now; now = now->next) {
+    for (; now; old = now, now = now->next) {
         if (now == this) {
             old->next = now->next;
             return;
         }
-
-        old = now;
     }
 }
 
