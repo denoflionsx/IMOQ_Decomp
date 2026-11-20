@@ -298,13 +298,11 @@ int ccAnimateObject::AnimateFade()
 
 void ccAnimateObject::SetScaleAnm(float ss, float es, float time)
 {
-    sceVu0FVECTOR vs;
-    sceVu0FVECTOR ve;
+    sceVu0FVECTOR vs, ve;
 
-    vs[0] = vs[1] = vs[2] = ss;
-    vs[3] = 1.0f;
-    ve[0] = ve[1] = ve[2] = es;
-    ve[3] = 1.0f;
+    vs[0] = vs[1] = vs[2] = ss; vs[3] = 1.0f;
+    ve[0] = ve[1] = ve[2] = es; ve[3] = 1.0f;
+
     SetScaleAnm(vs, ve, time);
 }
 
@@ -317,9 +315,8 @@ void ccAnimateObject::SetScaleAnm(float* ss, float* es, float time)
     else {
         sceVu0CopyVector(m_startScale, ss);
         sceVu0CopyVector(m_endScale, es);
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 3; i++)
             m_scaleSpd[i] = (es[i] - ss[i]) / time;
-        }
 
         sceVu0CopyVector(m_scale, ss);
         m_scaleFlag = 1;
@@ -384,16 +381,14 @@ int ccAnimateObject::AnimateSpeed()
         sceVu0CopyVector(v, m_speed);
         for (i = 0; i < 3; i++) {
             if (sv[i] < ev[i]) {
-                if (v[i] >= ev[i]) {
+                if (v[i] >= ev[i])
                     v[i] = ev[i];
-                }
                 else {
                     allEnd = 0;
                 }
             }
-            else if (v[i] <= ev[i]) {
+            else if (v[i] <= ev[i])
                 v[i] = ev[i];
-            }
             else {
                 allEnd = 0;
             }
@@ -424,16 +419,14 @@ int ccAnimateObject::AnimatePos()
         sceVu0AddVector(posP, posP, m_speed);
         for (i = 0; i < 3; i++) {
             if (spP[i] < epP[i]) {
-                if (posP[i] >= epP[i]) {
+                if (posP[i] >= epP[i])
                     posP[i] = epP[i];
-                }
                 else {
                     allEnd = 0;
                 }
             }
-            else if (posP[i] <= epP[i]) {
+            else if (posP[i] <= epP[i])
                 posP[i] = epP[i];
-            }
             else {
                 allEnd = 0;
             }

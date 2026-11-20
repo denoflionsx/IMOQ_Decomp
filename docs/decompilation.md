@@ -1801,7 +1801,7 @@ All 4,612 compilation units and 4,397 line tables appear in retail order, and
 each line table starts at its retail PC. Thirty-two tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 576 tables match.
+the zero end marker. Under that comparison, 577 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
@@ -5647,6 +5647,12 @@ selector took the effect pointer's saved register. The struct and member names
 are ours; the member order does not matter.
 
 ### Effect element integration
+
+Both overloads of `ccAnimateObject::SetScaleAnm` and the `AnimateSpeed` and
+`AnimatePos` endpoint clamps reproduce every retail line address. In the
+scalar overload the three scale components and the homogeneous coordinate
+are set on one source line per vector. All six rows also match in column
+and relative source line.
 
 `source/effect2.cpp`'s element constructors expand the `ccDrawElement`,
 `ccEffectElement` and `ccAnimateObject` constructor chain. Arrays on the stack
