@@ -1366,8 +1366,11 @@ in `sn`. Case 0 declares `tsmEne` immediately after `sn`, passes the stream numb
 `SetParam` and advances the last enemy scan through `GetCmndLink()`. All function
 attributes, all 10,020 instruction bytes and all 625 retail line addresses match. The
 compiler emits 25 extra line addresses. The menu unit links every function from C.
-`GateMenu` counts its second and third loops in an extra `z` (`FAKEMATCH`; retail records
-none), which leaves `y` and `i` in retail's registers.
+`GateMenu` uses `y` for the ordered destinations and counts saved gate records
+and reachable towns separately. MWCC keeps the two inferred array elements in
+registers. The function reproduces all six parameter and local records, with
+`y` in `$a1` and `i` in `$v0`. Its 58 line-table rows match in address, column
+and relative source line. The message locals enter scope after the menu switch.
 In both town and field, `ChatMenu` reads `chatEquipStatus[i - 1]` when cancelling
 and uses `y` to count party members when selecting one. MWCC uses `$a1` for
 each value and records both selection counters there. All 4,220 code bytes and
@@ -1614,10 +1617,10 @@ functions, including the functions where retail omits the attribute.
 In a two-input control, changing link order made MWLD select the inline or
 template function's code and its own debug descriptor together.
 
-The original January 2002 compiler reproduces the same local-variable
-differences in all 16 functions when given the current sources, flags and
-serialized prefix. Fifteen also retain the same instructions. The unextended
-compiler changes instruction placement in `GateMenu`, whose float literals
+In an earlier comparison of 16 functions, the original January 2002 compiler
+reproduced the same local-variable differences with the same sources, flags and
+serialized prefix. Fifteen also retained the same instructions. The unextended
+compiler changed instruction placement in `GateMenu`, whose float literals
 use the recorded `stale_hascall` settings in the normal build.
 
 All 7,917 file-scope variables have

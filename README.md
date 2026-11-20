@@ -36,17 +36,16 @@ Run `python tools/verify_data.py` after a native build to repeat both checks.
 
 The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
 All 4,396 function units have their original paths and PC ranges. Decomp-toolkit
-renders 4,391 identically. Direct comparison of the DWARF attributes agrees
+renders 4,392 identically. Direct comparison of the DWARF attributes agrees
 after resolving references. All 4,396 stack-restore records match, including
 where the attribute is absent. All 4,396 global-reference lists match in order.
-Five function records differ in one local each.
+Four function records differ in one local each.
 
 | Function | Local | Retail DWARF | Build DWARF |
 | --- | --- | --- | --- |
 | `Audio_control::SimplePlayStream` | `tsmStrm` | `$v0` | `$s2` |
 | `BOOK::Disp03` | `message` | Absent | `$s1` |
 | `BOOK::Disp04` | `message` | Absent | `$s1` |
-| `ccMenuCtrl::GateMenu` | `z` | Absent | `$a1` |
 | `ccAI::ActInDungeon` | `bp` | `$s1` | `$v0` |
 
 All 23,104 compiler-generated literal objects have their retail addresses and sizes.
@@ -79,7 +78,7 @@ Across all 215 files, the same declaration mappings preserve all 18,068 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 2,273 of 4,397 line tables. Of those, 527 also
+All row addresses agree in 2,274 of 4,397 line tables. Of those, 528 also
 reproduce every column and the spacing between source lines. Eleven tables match byte
 for byte, covering startup, the four linked CodeWarrior bridge functions,
 `ROOTTOWN::GetHeight`, `FIELD::~FIELD`, `FOBJECT::Draw`,

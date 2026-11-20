@@ -20125,91 +20125,78 @@ void ccMenuCtrl::ItemDrawMenuDisp()
 // Chaos Gate; greys out entries with nothing to show
 void ccMenuCtrl::GateMenu()
 {
-    ccMenuList* ml;
-    int i;
-    int y;
-
-    // FAKEMATCH
-    int z;
-    ccMsgData m;
-    char* str;
-
-    ml = &menuList[menu];
+    ccMenuList* ml = &menuList[menu];
+    int i, y;
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1)
     switch (proccess) {
     case 0:
         cmndTargetFix = 1;
         if (firstTime) {
             if (ccCheckTarget(cmndTarget)) {
                 cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
-#pragma stale_hascall(0, 0, 0, 0, 1, 1)
                 menuFade->EntryFlash(8, 0x3040C0C0, 0.0f, 0.0f, 512.0f, 448.0f);
             }
         }
-
         ExtractListNames(this);
+        int destination_counts[2]; // Saved gate records and reachable towns
         y = 0;
         for (i = 0; i < 64; i++) {
             if (saveData->gateOrderList[game->GetServer()][i] >= 0) {
                 y++;
             }
         }
-
         if (!y) {
             reverseHead |= 4;
         }
-
-        z = 0;
+        destination_counts[0] = 0;
         for (i = 0; i < 20; i++) {
-            if (GateRecord(saveData, game->server, i) >= 0) {
-                z++;
+            if (GateRecord(saveData, game->GetServer(), i) >= 0) {
+                destination_counts[0]++;
             }
         }
-
-        if (!z) {
+        if (!destination_counts[0]) {
             reverseHead |= 8;
         }
-
-        z = 0;
+        destination_counts[1] = 0;
         for (i = 0; i < 5; i++) {
-            if ((saveData->townMoveFlag & (1 << i))) {
+            if (saveData->townMoveFlag & (1 << i)) {
                 if (i != game->town) {
-                    z++;
+                    destination_counts[1]++;
                 }
             }
         }
-
-        if (!z) {
+        if (!destination_counts[1]) {
             reverseHead |= 0x10;
         }
-
         ++proccess;
         break;
     case 1:
         Select(0, 0, 0);
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 1)
         i = OkCancelPush();
         if (i == saveData->assignPADcancel) {
             if (ccCheckTarget(cmndTarget)) {
                 cmndTarget->EntryAffect(plw.pw, 0, 0, 0, 0);
-#pragma stale_hascall(0, 0, 0, 0, 1)
                 menuFade->EntryFlash(8, 0x3040C0C0, 0.0f, 0.0f, 512.0f, 448.0f);
             }
-
             cmndTargetFix = 0;
             CloseMenu();
-        }
-        else if (i == saveData->assignPADok) {
+        } else if (i == saveData->assignPADok) {
             ccChangeCmndTarget(0);
-            if ((ml->select != 4 || eventMng->CheckOperate(16, 0))) {
+
+            if (ml->select != 4 || eventMng->CheckOperate(16, 0)) {
                 if (!still) {
                     ccSleepAllThread();
                     StillOn();
                 }
             }
-
             ChangeMenu();
         }
         break;
     }
+
+    ccMsgData m;
+    char* str;
 
     m.emode = 0x100;
     str = gateMenuHelp[ml->select];
