@@ -7,7 +7,6 @@
 #include "source/menumsg.h"
 #include "source/mother.h"
 #include "source/sdmng.h"
-#include "source/skillparam.h"
 #include "source/skilltbl.h"
 #include "source/sndlib.h"
 #include "source/spcchar.h"
@@ -16,14 +15,12 @@
 #include "system/fade.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
-#include "system/syslayer.h"
 #include "system/sysview.h"
 #include "system/system.h"
 #include "system/thread.h"
 #include "system/thread_cleanup.h"
 #include "stdio.h"
 #include "string.h"
-#include "system/font.h"
 
 // Window width and left edge, in pixels
 #define BOOK_WIN_W(type) ((BookOfs[(type) * 3 + 1] + 2) * 14)
@@ -1734,9 +1731,7 @@ void BOOK::Disp01()
         curY = y;
     }
 
-    if (!countOver) {
-        msg[1]->SetColor(7);
-    }
+    if (!countOver) msg[1]->SetColor(7);
     else {
         msg[1]->SetColor(18);
     }
@@ -1746,9 +1741,7 @@ void BOOK::Disp01()
     sprintf(s0, "%5d", num);
     strcpy(s1, (char*)s0);
     SetKanjiType(msg[2], 1);
-    if (!countOver) {
-        msg[2]->SetColor(7);
-    }
+    if (!countOver) msg[2]->SetColor(7);
     else {
         msg[2]->SetColor(18);
     }
@@ -1796,9 +1789,7 @@ void BOOK::Disp01()
     num = hour * 10000 + min * 100 + sec;
     checkValue[1] = CheckBookLimit(1, num);
     msg[3]->SetDrawPos(x, y + 20);
-    if (!countOver) {
-        msg[3]->SetColor(7);
-    }
+    if (!countOver) msg[3]->SetColor(7);
     else {
         msg[3]->SetColor(18);
     }
@@ -1810,9 +1801,7 @@ void BOOK::Disp01()
     strcpy(s1, (char*)s0);
     msg[4]->SetDrawPos(x + ccKanjiStrWidth(bookAreaMsg, 0) - 18, y + 20);
     SetKanjiType(msg[4], 1);
-    if (!countOver) {
-        msg[4]->SetColor(7);
-    }
+    if (!countOver) msg[4]->SetColor(7);
     else {
         msg[4]->SetColor(18);
     }
@@ -2568,18 +2557,14 @@ void BOOK::Disp02()
     num = saveData->GetCircleCount();
     checkValue[0] = CheckBookLimit(0, num);
     msg[1]->SetDrawPos(x, y);
-    if (countOver) {
-        msg[1]->SetColor(18);
-    }
+    if (countOver) msg[1]->SetColor(18);
     else {
         msg[1]->SetColor(7);
     }
 
     msg[1]->Disp(bookMagicCircleMsg);
     msg[2]->SetDrawPos(x + ccKanjiStrWidth(bookMagicCircleAllOpenMsg2, 0) + 28, y);
-    if (countOver) {
-        msg[1]->SetColor(18);
-    }
+    if (countOver) msg[1]->SetColor(18);
     else {
         msg[1]->SetColor(7);
     }
@@ -2620,9 +2605,7 @@ void BOOK::Disp02()
     num = saveData->circleCompleteFieldCount;
     checkValue[1] = CheckBookLimit(1, num);
     msg[3]->SetDrawPos(x, y + 20);
-    if (countOver) {
-        msg[3]->SetColor(18);
-    }
+    if (countOver) msg[3]->SetColor(18);
     else {
         msg[3]->SetColor(7);
     }
@@ -2632,9 +2615,7 @@ void BOOK::Disp02()
     sprintf(s0, "%5d", num);
     strcpy(s1, (char*)s0);
     SetKanjiType(msg[4], 1);
-    if (countOver) {
-        msg[4]->SetColor(18);
-    }
+    if (countOver) msg[4]->SetColor(18);
     else {
         msg[4]->SetColor(7);
     }
@@ -2668,9 +2649,7 @@ void BOOK::Disp02()
     num = saveData->circleCompleteDungeonCount;
     checkValue[2] = CheckBookLimit(2, num);
     msg[5]->SetDrawPos(x, y + 40);
-    if (countOver) {
-        msg[5]->SetColor(18);
-    }
+    if (countOver) msg[5]->SetColor(18);
     else {
         msg[5]->SetColor(7);
     }
@@ -2680,9 +2659,7 @@ void BOOK::Disp02()
     sprintf(s0, "%5d", num);
     strcpy(s1, (char*)s0);
     SetKanjiType(msg[6], 1);
-    if (countOver) {
-        msg[6]->SetColor(18);
-    }
+    if (countOver) msg[6]->SetColor(18);
     else {
         msg[6]->SetColor(7);
     }
@@ -3332,9 +3309,7 @@ void BOOK::Disp05()
 
         msg[i + 1]->SetDrawPos(x, y);
         msg[i + 1]->SetColor(7);
-        if (charData[i + scrollInfo.pageTop - 1].isFriend == -1) {
-            msg[i + 1]->SetColor(0);
-        }
+        if (charData[i + scrollInfo.pageTop - 1].isFriend == -1) msg[i + 1]->SetColor(0);
 
         msg[i + 1]->Disp(charData[i + scrollInfo.pageTop - 1].name);
         msg[i + scrollInfo.pageIndexNum + 1]->SetDrawPos(x + 154, y);
@@ -3342,9 +3317,7 @@ void BOOK::Disp05()
         strcpy(s1, (char*)s0);
         strcat(s1, bookGP);
         msg[i + scrollInfo.pageIndexNum + 1]->SetColor(7);
-        if (charData[i + scrollInfo.pageTop - 1].isFriend == -1) {
-            msg[i + scrollInfo.pageIndexNum + 1]->SetColor(0);
-        }
+        if (charData[i + scrollInfo.pageTop - 1].isFriend == -1) msg[i + scrollInfo.pageIndexNum + 1]->SetColor(0);
 
         SetKanjiType(msg[i + scrollInfo.pageIndexNum + 1], 1);
         msg[i + scrollInfo.pageIndexNum + 1]->Disp(s1);
@@ -3352,9 +3325,8 @@ void BOOK::Disp05()
         y += 20;
     }
 
-    for (i = 0; i < 17; i++) {
+    for (i = 0; i < 17; i++)
         money += charData[i].present;
-    }
 
     x = BOOK_WIN_X(type) + 28;
     y = BookOfs[type * 3] + 50;
@@ -3464,18 +3436,14 @@ void BOOK::Disp06()
 
     num = saveData->GetItemBoxCount();
     checkValue[0] = CheckBookLimit(0, num);
-    if (countOver) {
-        msg[1]->SetColor(18);
-    }
+    if (countOver) msg[1]->SetColor(18);
     else {
         msg[1]->SetColor(7);
     }
 
     msg[1]->Disp(bookBoxOpen);
     msg[2]->SetDrawPos(x + 250, y);
-    if (sel == 0) {
-        msg[2]->SetColor(6);
-    }
+    if (sel == 0) msg[2]->SetColor(6);
     else {
         msg[2]->SetColor(7);
     }
@@ -3483,9 +3451,7 @@ void BOOK::Disp06()
     sprintf(s0, "%5d", num);
     strcpy(s1, (char*)s0);
     SetKanjiType(msg[2], 1);
-    if (countOver) {
-        msg[2]->SetColor(18);
-    }
+    if (countOver) msg[2]->SetColor(18);
     else {
         msg[2]->SetColor(7);
     }
@@ -3519,9 +3485,7 @@ void BOOK::Disp06()
     num = saveData->itemObjCount;
     checkValue[1] = CheckBookLimit(1, num);
     msg[3]->SetDrawPos(x, y + 20);
-    if (countOver) {
-        msg[3]->SetColor(18);
-    }
+    if (countOver) msg[3]->SetColor(18);
     else {
         msg[3]->SetColor(7);
     }
@@ -3532,9 +3496,7 @@ void BOOK::Disp06()
     SetKanjiType(msg[4], 1);
     msg[4]->SetDrawPos(x + 250, y + 20);
     msg[4]->SetColor(7);
-    if (countOver) {
-        msg[4]->SetColor(18);
-    }
+    if (countOver) msg[4]->SetColor(18);
     else {
         msg[4]->SetColor(7);
     }
@@ -3568,9 +3530,7 @@ void BOOK::Disp06()
     num = saveData->itemIdolCount;
     checkValue[2] = CheckBookLimit(2, num);
     msg[5]->SetDrawPos(x, y + 40);
-    if (countOver) {
-        msg[5]->SetColor(18);
-    }
+    if (countOver) msg[5]->SetColor(18);
     else {
         msg[5]->SetColor(7);
     }
@@ -3580,9 +3540,7 @@ void BOOK::Disp06()
     strcpy(s1, (char*)s0);
     SetKanjiType(msg[6], 1);
     msg[6]->SetDrawPos(x + 250, y + 40);
-    if (countOver) {
-        msg[6]->SetColor(18);
-    }
+    if (countOver) msg[6]->SetColor(18);
     else {
         msg[6]->SetColor(7);
     }
@@ -3640,18 +3598,14 @@ void BOOK::Disp07()
     num = saveData->GetFountainCount(0);
     checkValue[0] = CheckBookLimit(0, num);
     msg[1]->SetDrawPos(x, y + 20);
-    if (countOver) {
-        msg[1]->SetColor(18);
-    }
+    if (countOver) msg[1]->SetColor(18);
     else {
         msg[1]->SetColor(7);
     }
 
     msg[1]->Disp(bookMush);
     msg[2]->SetDrawPos(x + 168, y + 20);
-    if (countOver) {
-        msg[2]->SetColor(18);
-    }
+    if (countOver) msg[2]->SetColor(18);
     else {
         msg[2]->SetColor(7);
     }
@@ -3689,9 +3643,7 @@ void BOOK::Disp07()
     num = saveData->GetFountainCount(1);
     checkValue[1] = CheckBookLimit(1, num);
     msg[3]->SetDrawPos(x, y + 40);
-    if (countOver) {
-        msg[3]->SetColor(18);
-    }
+    if (countOver) msg[3]->SetColor(18);
     else {
         msg[3]->SetColor(7);
     }
@@ -3701,9 +3653,7 @@ void BOOK::Disp07()
     strcpy(s1, (char*)s0);
     msg[4]->SetDrawPos(x + 182, y + 40);
     SetKanjiType(msg[4], 1);
-    if (countOver) {
-        msg[4]->SetColor(18);
-    }
+    if (countOver) msg[4]->SetColor(18);
     else {
         msg[4]->SetColor(7);
     }
@@ -3737,9 +3687,7 @@ void BOOK::Disp07()
     num = saveData->symbolCount;
     checkValue[2] = CheckBookLimit(2, num);
     msg[5]->SetDrawPos(x, y + 80);
-    if (countOver) {
-        msg[5]->SetColor(18);
-    }
+    if (countOver) msg[5]->SetColor(18);
     else {
         msg[5]->SetColor(7);
     }
@@ -3749,9 +3697,7 @@ void BOOK::Disp07()
     strcpy(s1, (char*)s0);
     msg[6]->SetDrawPos(x + 182, y + 80);
     SetKanjiType(msg[6], 1);
-    if (countOver) {
-        msg[6]->SetColor(18);
-    }
+    if (countOver) msg[6]->SetColor(18);
     else {
         msg[6]->SetColor(7);
     }
@@ -3876,9 +3822,7 @@ void BOOK::Disp08()
             num = saveData->inuCount[i];
             msg[i]->SetDrawPos(x, y);
             msg[i]->SetColor(7);
-            if (num) {
-                msg[i]->Disp(inu->base.name);
-            }
+            if (num) msg[i]->Disp(inu->base.name);
             else {
                 msg[i]->SetColor(16);
                 msg[i]->Disp(hiddenName);
@@ -3887,9 +3831,7 @@ void BOOK::Disp08()
             sprintf(s0, "%5d", num);
             strcpy(s1, (char*)s0);
             msg[i + 10]->SetColor(7);
-            if (!num) {
-                msg[i + 10]->SetColor(16);
-            }
+            if (!num) msg[i + 10]->SetColor(16);
 
             msg[i + 10]->SetDrawPos(x + 182, y);
             SetKanjiType(msg[i + 10], 1);
@@ -3924,13 +3866,9 @@ void BOOK::Disp08()
             num = FoodCount(saveData, i + 26 + scrollInfo.pageTop);
             msg[i]->SetDrawPos(x, y);
             msg[i]->SetColor(7);
-            if (!num) {
-                msg[i]->SetColor(16);
-            }
+            if (!num) msg[i]->SetColor(16);
 
-            if (!num) {
-                msg[i]->Disp(hiddenName);
-            }
+            if (!num) msg[i]->Disp(hiddenName);
             else {
                 msg[i]->Disp(gimmickTbl[i + 22 + scrollInfo.pageTop].param.base.name);
             }
@@ -3938,9 +3876,7 @@ void BOOK::Disp08()
             sprintf(s0, "%5d", num);
             strcpy(s1, (char*)s0);
             msg[i + scrollInfo.pageIndexNum]->SetColor(7);
-            if (!num) {
-                msg[i + scrollInfo.pageIndexNum]->SetColor(16);
-            }
+            if (!num) msg[i + scrollInfo.pageIndexNum]->SetColor(16);
 
             strcat(s1, bookPuchiNum);
             msg[i + scrollInfo.pageIndexNum]->SetDrawPos(x + 154, y);
@@ -3953,9 +3889,7 @@ void BOOK::Disp08()
         y = BookOfs[type * 3] + 50;
         checkValue[0] = CheckBookLimit(0, foodTotal);
         msg[33]->SetDrawPos(x, y);
-        if (!countOver) {
-            msg[33]->SetColor(7);
-        }
+        if (!countOver) msg[33]->SetColor(7);
         else {
             msg[33]->SetColor(18);
         }
@@ -3964,9 +3898,7 @@ void BOOK::Disp08()
         sprintf(s0, "%6d", foodTotal);
         strcpy(s1, (char*)s0);
         msg[34]->SetDrawPos(x + 146, y);
-        if (!countOver) {
-            msg[34]->SetColor(7);
-        }
+        if (!countOver) msg[34]->SetColor(7);
         else {
             msg[34]->SetColor(18);
         }

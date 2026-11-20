@@ -74,22 +74,22 @@ those files also maps one-to-one to retail. Thirteen files, including the founta
 level-up, party-chat and both mail tables, emit every type in retail order with the same
 references between entries. Across the 213 files, 9,800 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
-When each type is identified by the file variables that refer to it, 2,208 of
+When each type is identified by the file variables that refer to it, 2,215 of
 the 6,121 directly referenced types retain their relative order. This comparison
 distinguishes arrays with identical bounds and elements used by different variables.
 Across all 215 files, the same declaration mappings preserve all 18,068 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 2,408 of 4,397 line tables. Of those, 575 also
+All row addresses agree in 2,414 of 4,397 line tables. Of those, 575 also
 reproduce every column and the spacing between source lines. Thirty-two tables
 match byte for byte. They cover the `TOBJ` constructor and destructor, nine
 `EVENTAREA` methods, `ccFellow::Brains`, `ccFellow::Privately`, startup,
 the four linked CodeWarrior bridge functions, both `ccDrawEnv` mipmap setters,
 all four methods in `roottown.cpp`, the constructors and destructors of `FIELD` and `CLOUD`, `FOBJECT::Draw`,
 `ccAddRequestFileListGameOver`, `ccThGameOverDelete` and `std::logic_error::what`.
-The eight Ryu Book displays include all 1,033 retail row
-addresses and 63 additional rows.
+All eight Ryu Book displays reproduce every retail row address and column in
+order, covering 1,033 rows.
 Run `python tools/compare_debug.py --detail --list` to see the differing
 function declarations and register locations alongside the `.debug` and `.line` counts.
 

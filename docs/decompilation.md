@@ -1080,8 +1080,12 @@ Across all eight Ryu Book pages, 34 help-message displays put the flag check and
 the call to `DispMsg` on one retail line. `DispBookHelp` reproduces those
 boundaries. The help and selection checks have separate line addresses where
 the pages nest those conditions. `Disp04` masks the high half of the item word
-into `category` and shifts it when passing it to `ccGetItemName`. These source
-forms reproduce all 1,033 retail row addresses, with 63 additional rows.
+into `category` and shifts it when passing it to `ccGetItemName`. A short
+color check and its `SetColor` call share a line at the affected sites. All eight displays
+reproduce the ordered retail addresses and columns for all 1,033 rows.
+Their source line numbers still differ. The implementation gets the font and
+layer definitions from `book.h`. Together with removing an unused skill
+header, this places seven more variable-referenced types in retail order.
 
 Retail's `FIREFLY2` destructor contains nine copies of its recursive body before
 the remaining destructor call, as depth 8 produces (`smart` gives two), without an
