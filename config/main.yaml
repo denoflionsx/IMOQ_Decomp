@@ -63,7 +63,7 @@ segments:
   - {start: 0xb624, type: pad, linker_entry: false}
   - [0xb630, cpp, mw/arrcondes]
   - [0xb9c0, cpp, mw/delarrop]
-  - [0xb9e0, cpp, mw/bad_alloc]
+  - [0xb9e0, cpp, mw/MWRTTI]
   - [0xba40, cpp, mw/newarrop]
   - [0xba60, cpp, mw/NMWException]
   - [0xbd20, c, mw/globdest]
@@ -401,7 +401,7 @@ segments:
   - [0x248420, pad, pad_248420]
   - [0x248480, .rodata, source/mwUtils_PS2]
   - [0x248488, .rodata, system/system]
-  - [0x2485e0, .rodata, mw/bad_alloc]
+  - [0x2485e0, .rodata, mw/MWRTTI]
   - [0x248610, .rodata, mw/ExceptionHandler]
   - [0x248710, .rodata, msl/iostream]
   - [0x248800, .rodata, sdk/libgraph/sceGsSetDefDispEnv]
@@ -532,8 +532,8 @@ segments:
   - {start: 0x275994, type: pad, name: pad_275994, linker_section_order: .init}
   - {start: 0x2759a0, type: data, name: system/system.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/system/system.cpp, section: .vtables, linker_section_order: .vtables}
-  - {start: 0x275a00, type: data, name: mw/bad_alloc.vt, linker_section_order: .vtables, linker_entry: false}
-  - {start: auto, type: o, name: src/mw/bad_alloc.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x275a00, type: data, name: mw/MWRTTI.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/mw/MWRTTI.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275a10, type: data, name: msl/iostream.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/msl/iostream.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275a30, type: data, name: system/libcc3d.vt, linker_section_order: .vtables, linker_entry: false}

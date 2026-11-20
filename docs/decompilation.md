@@ -1801,7 +1801,7 @@ All 4,612 compilation units and 4,397 line tables appear in retail order, and
 each line table starts at its retail PC. Thirty-two tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 575 tables match.
+the zero end marker. Under that comparison, 576 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
@@ -2335,6 +2335,14 @@ The main load image is `0x278880` bytes at `0x100000`; BSS ends at `0x400800`.
 Overlays start there with a 64-byte `MWo3` header: ID (+4), load address (+8),
 text/data/BSS sizes (+12/+16/+20), initializer bounds (+24/+28), and name (+32).
 `src/source/mwUtils_PS2.c` clears BSS and runs the initializer table.
+
+The overlay loader calls `MWNotifyOverlayLoaded` before starting the overlay
+in a debugger build. The release macro expands to an empty statement. This
+layout reproduces all nine retail rows of `mwLoadOverlay`, including their
+relative source lines. The VIF debugger stops on marker `0x1234`, clears the
+mark and releases the stall. The period utility object supplies its four
+debugger routines. The game's file record supplies the C++ linkage name for
+`mwDbgVifHandler(int)`. MWLD discards all four routines from the game.
 
 Sony markers include `libkernl2430`, `libmc 2430`, `libcdvd 2420`, `libpad 2410`,
 `libdma 2400`, `libsdr 2400`, and `libgraph2400`. They support a 2.4.x SDK family,
@@ -4332,8 +4340,8 @@ including the initial precision table and eight pi/2 chunks. The next
 confirmed by retail local symbols; `sdk/libm/__kernel_sin` owns them ahead of
 its literal pool.
 
-The Metrowerks runtime is ten units under `src/mw`, in retail's link order:
-`arrcondes` (array construction and destruction), `delarrop`, `bad_alloc`, `newarrop`,
+The Metrowerks runtime has ten units under `src/mw`. In retail link order they are
+`arrcondes` (array construction and destruction), `delarrop`, `MWRTTI`, `newarrop`,
 `NMWException` (`std::terminate` and the catch-type matcher), `globdest` (the global
 destructor chain), `__initialize_cpp_rts`, `__DecodeNumber`, `ExceptionHandler` (table
 search and unwind actions) and `ExceptionHandlerTS` (frame restoration and the two
@@ -4390,18 +4398,21 @@ byte-for-byte. The units own their data: the terminate handler pointer, the dest
 chain, the four jump tables, and `std::exception`'s type record, name, vtable and
 `what()` string.
 
-`std::exception`'s destructor and `what()` are shared copies (retail binds them, and the
-vtable, as MWCC binds inline definitions), so the class defines them inline, in
-`msl_exception.h`. They sit between `operator delete[]` and `operator new[]`, at the end
-of a unit whose own code the link dropped; the link keeps the first definition of a
-shared symbol whatever becomes of the rest of its object. That unit is `bad_alloc.cpp`,
-a labelled stand-in: one function with a local `std::bad_alloc`. A derived class is what
-retail's names show: the record's name is `@196` and `what()`'s string `@204`, and the
-eight names between them are what MWCC uses for one derived class's inline destructor
-and `what()` (with `exception` alone the distance is four, with a `throw` it is four as
-well, because the destructors are then generated before the records). The adapter
-discards what only discarded definitions use, type records included, so the derived
-class leaves nothing in the link.
+The game keeps `std::exception`'s inline destructor, `what()`, vtable and type
+record between `operator delete[]` and `operator new[]`. Their original owner is
+`MWRTTI.cpp`. The `mwrtti.o` member of the period `MSLGCC_PS2.LIB` emits the
+two retained strings under their retail names `@196` and `@204`. The game
+discards the member's `strequal`, `__get_typeid` and `__dynamic_cast` functions.
+The latter two implement type lookup and base-class adjustment, including the
+`std::bad_typeid` and `std::bad_cast` exception paths.
+
+With the November 2001 compiler, automatic deferred inlining, exceptions and
+built-in `wchar_t`, the reconstructed member reproduces all three function
+bodies, all 32 allocated sections and their relocation targets by symbol
+identity. All 21 named symbols agree with the archive. Compiler-generated
+numbers still differ. The two retained strings are `@190` and `@198` in the
+build. The unchanged period source and its recorded project prefix reproduce
+both retail numbers with the same compiler.
 
 `__ThrowHandler` retains the retail catch decoder's null-checked type-pointer
 copy. Its purpose remains unresolved.
@@ -5248,7 +5259,7 @@ no record for an implicit destructor. These rules place the remaining vtables:
   text and link from C++. The six destructors after shadow's text, the end of the unit,
   have no DWARF record.
 - The library vtables carry type-record pointers: `mw` and `msl` compile with `-RTTI on`.
-  `std::exception`'s is the runtime's (`bad_alloc.cpp`), `length_error`'s and
+  `std::exception`'s is the runtime's (`MWRTTI.cpp`), `length_error`'s and
   `logic_error`'s are iostream's; all three are shared copies of classes without a key
   function.
 
@@ -5286,7 +5297,7 @@ dropped function used it first, and a labelled `static` stand-in holds its place
   `ccBossEffNeedleShot`), which names two of the three users.
 - `strdemo`: `""` (`@2153`) is created ahead of `Func_str8000`, whose code never uses it;
   `StreamDemoFuncTbl` and the scripts' fog lists reuse it.
-- The runtime's `std::exception` record and name: see `bad_alloc.cpp` above.
+- `MWRTTI.cpp` supplies the runtime's `std::exception` type record and name.
 
 `source/sdmng.cpp` links all 78 native functions; `NextProccess` keeps its
 zero-selection branch pair with a labeled `FAKEMATCH` dead store. The

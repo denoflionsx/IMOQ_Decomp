@@ -74,14 +74,38 @@ static void mwStartOverlay(void** ppAddress, int size)
     __initialize_cpp_rts((StaticInitializer*)hdr->_static_init, (StaticInitializer*)hdr->_static_init_end, 0, 0);
 }
 
+#ifdef DEBUG
+#if defined(__MWERKS__)
+#pragma auto_inline off
+asm void mwOverlayNotifyToDebugger(const void* pAddress)
+{
+#pragma unused(pAddress)
+    jr ra
+    nop
+}
+#pragma auto_inline reset
+#else
+// The debugger identifies newly loaded code at this call.
+__attribute__((noinline))
+void mwOverlayNotifyToDebugger(const void* pAddress)
+{
+    __asm__ volatile ("" : : "r"(pAddress) : "memory");
+}
+#endif
+#endif
+
 int mwLoadOverlay(char* pFilePath, void* pAddress)
 {
-    int size;
-    int result;
+    int size = 0;
+    int result = 0;
 
-    result = 0;
+    // An empty file has no overlay to start.
     size = mwBload(pFilePath, pAddress);
-    if (size > 0) {
+    if (size > 0)
+    {
+        // Register symbols before an overlay constructor can run.
+        mwOverlayNotifyToDebugger(pAddress);
+        // The bytes after the loaded image hold its BSS.
         mwStartOverlay(&pAddress, size);
         result = 1;
     }
@@ -89,27 +113,114 @@ int mwLoadOverlay(char* pFilePath, void* pAddress)
     return result;
 }
 
-// Unused; retail's link dropped them
-static int mwHdlrID_VIF0;
-static int mwHdlrID_VIF1;
+// The VIF debug interrupts and the DMA handlers are unused in the retail link.
+static int mwHdlrID_VIF0 = -1;
+static int mwHdlrID_VIF1 = -1;
 static int mwHdlrState_VIF0;
 static int mwHdlrState_VIF1;
 
-// FAKEMATCH
+// The debugger sets its breakpoint on this function.
+#ifdef __MWERKS__
+#pragma auto_inline off
+asm void mwDbgVifBreak(void)
+{
+    .set noreorder
+    breakc 0
+    jr ra
+    nop
+}
+#pragma auto_inline reset
+#else
+__attribute__((noinline)) void mwDbgVifBreak(void)
+{
+    __asm__ volatile("break");
+}
+#endif
+
 int mwDbgVifHandler(int ca)
 {
-    tVIF_MARK mark;
+    switch (ca) {
+    case INTC_VIF0:
+        if (*VIF0_STAT) {
+            tVIF_MARK mark;
+            *(unsigned int*)&mark = *VIF0_MARK;
+            if (mark.MARK == 0x1234) {
+                mwDbgVifBreak();
+                *VIF0_MARK = 0;
+                *VIF0_FBRST = VIF0_FBRST_STC_M;
+            }
+        }
+        break;
+    case INTC_VIF1:
+        if (*VIF1_STAT) {
+            tVIF_MARK mark;
+            *(unsigned int*)&mark = *VIF1_MARK;
+            if (mark.MARK == 0x1234) {
+                mwDbgVifBreak();
+                *VIF1_MARK = 0;
+                *VIF1_FBRST = VIF1_FBRST_STC_M;
+            }
+        }
+        break;
+    }
 
-    *(unsigned int*)&mark = *(volatile unsigned int*)0x10003C30;
-    mwHdlrState_VIF1 = mark.MARK;
+#ifdef __MWERKS__
+    asm {
+        sync.l
+        ei
+    }
+#else
+    ExitHandler();
+#endif
     return 0;
 }
 
-// FAKEMATCH
-static void DroppedDbgVif(void)
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int mwDbgVifBreakEnable(void)
 {
-    mwHdlrID_VIF1 = AddIntcHandler(5, mwDbgVifHandler, 0);
+    if (mwHdlrID_VIF0 == -1) {
+        mwHdlrID_VIF0 = AddIntcHandler(INTC_VIF0, mwDbgVifHandler, 0);
+    }
+    if (mwHdlrID_VIF1 == -1) {
+        mwHdlrID_VIF1 = AddIntcHandler(INTC_VIF1, mwDbgVifHandler, 0);
+    }
+    if (mwHdlrState_VIF0 == 0) {
+        mwHdlrState_VIF0 = EnableIntc(INTC_VIF0);
+    }
+    if (mwHdlrState_VIF1 == 0) {
+        mwHdlrState_VIF1 = EnableIntc(INTC_VIF1);
+    }
+    return 0;
 }
+
+int mwDbgVifBreakDisable(void)
+{
+    if (mwHdlrID_VIF0 != -1) {
+        RemoveIntcHandler(INTC_VIF0, mwHdlrID_VIF0);
+        mwHdlrID_VIF0 = -1;
+    }
+    if (mwHdlrID_VIF1 != -1) {
+        RemoveIntcHandler(INTC_VIF1, mwHdlrID_VIF1);
+        mwHdlrID_VIF1 = -1;
+    }
+    // The disable calls take the unit numbers used by the original utility.
+    if (mwHdlrState_VIF0 == 1) {
+        DisableIntc(0);
+        mwHdlrState_VIF0 = 0;
+    }
+    if (mwHdlrState_VIF1 != -1) {
+        DisableIntc(1);
+        mwHdlrState_VIF1 = 0;
+    }
+    return 0;
+}
+
+#ifdef __cplusplus
+}
+#endif
 
 static int mwHdlrID_DMAC_VIF0;
 static int mwHdlrID_DMAC_VIF1;

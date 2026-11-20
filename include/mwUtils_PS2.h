@@ -25,6 +25,13 @@ void __initialize_cpp_rts(StaticInitializer* si_start, StaticInitializer* si_end
 
 void mwInit(void);
 int mwBload(char* pFilePath, void* pAddress);
+#ifdef DEBUG
+#define mwOverlayNotifyToDebugger MWNotifyOverlayLoaded
+void mwOverlayNotifyToDebugger(const void* pAddress);
+#else
+#define mwOverlayNotifyToDebugger(pAddress)
+#endif
+
 int mwLoadOverlay(char* pFilePath, void* pAddress);
 
 #ifdef __cplusplus

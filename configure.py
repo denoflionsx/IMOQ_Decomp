@@ -37,6 +37,7 @@ MWCC_DEFAULT = dict(version='3.0.1', flags='-O2,p -inline auto,level=8', prefix=
 RETAIL_DATA = 'build/retail_data.txt'
 MWCC_UNITS = {
     'mw/': dict(version='3.0', prefix=None, flags='-O3,p -inline on,deferred -sdatathreshold 0 -RTTI on -pragma "tailcall off" -sym off'),
+    'mw/MWRTTI': dict(flags='-O3,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -wchar_t on -pragma "tailcall off" -sym off'),
     'mw/gcc_wrapper': dict(version='3.0.1', flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
     # Metrowerks built MSL against newlib 1.8's headers.
     'msl/': dict(version='3.0', prefix=None, flags='-O4,p -inline auto,level=8 -RTTI on -Cpp_exceptions on -wchar_t on -DNEWLIB_1_8'),
@@ -445,15 +446,17 @@ def modern_layout(by_target):
     text, data, bss = '.text .text.*', '.rodata .rodata.* .data .data.* .sdata .sdata.* .vutext .vudata', '.sbss .sbss.* .bss .bss.* COMMON'
     init = '.init_array .init_array.* .ctors .ctors.*'
     iostream = 'build/modern/src/msl/iostream.cpp.o'
+    gc_objects = {iostream, 'build/modern/src/mw/MWRTTI.cpp.o', 'build/modern/src/source/mwUtils_PS2.c.o'}
 
     def place(objects, sections):
         entries = []
         for obj in objects:
             entry = f'"{obj}"({sections})'
-            if obj == iostream:
-                # MWCC suppresses stream initialization. GCC emits a startup routine for it.
-                if sections != init:
-                    entries.append(entry)
+            # MWCC suppresses stream initialization. GCC emits a startup routine for it.
+            if obj == iostream and sections == init:
+                continue
+            if obj in gc_objects and sections != init:
+                entries.append(entry)
             else:
                 entries.append(f'KEEP({entry})')
         return entries
@@ -504,8 +507,10 @@ def build_modern(ninja, sources):
         # The prefix header, as text, for the C++ units that MWCC compiles against it.
         prefix = (src.suffix.lower() == '.cpp' and not unit_settings(GCC_UNITS, unit)
                   and unit_settings(MWCC_UNITS, unit, MWCC_DEFAULT)['prefix'])
-        # GCC needs exceptions for MSL and separate sections to discard the unused stream functions.
-        extra_flags = ' -fexceptions -ffunction-sections -fdata-sections' if unit.startswith('msl/') else ''
+        exceptions = unit.startswith('msl/') or unit == 'mw/MWRTTI'
+        extra_flags = ' -fexceptions' if exceptions else ''
+        if exceptions or unit == 'source/mwUtils_PS2':
+            extra_flags += ' -ffunction-sections -fdata-sections'
         ninja.build(obj, 'modern_cc', str(src), implicit=['include/labels.inc', 'include/gte_macros.inc'],
                     variables={'compiler': MODERN_COMPILERS[src.suffix.lower()] + extra_flags + (f' -include {prefix}' if prefix else '')})
         built[unit] = obj
