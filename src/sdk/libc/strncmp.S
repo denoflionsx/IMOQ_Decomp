@@ -246,7 +246,9 @@ $L14:
 	lb	$3,0($4)
 
 	
-$L30:	
+#ifdef __OPTIMIZE_SIZE__
+$L30:
+#endif
 	addu	$6,$6,-1
 $L21:
 	lb	$2,0($5)

@@ -106,7 +106,7 @@ def compare_relocations(reference_path, build_path, *, symbol_details=False):
     return complete
 
 
-def function_symbols(path):
+def image_symbols(path, symbol_type):
     with path.open('rb') as file:
         elf = ELFFile(file)
         table = elf.get_section_by_name('.symtab')
@@ -117,9 +117,19 @@ def function_symbols(path):
         for symbol in table.iter_symbols():
             image = images.get(symbol['st_shndx'])
             info = symbol['st_info']
-            if image is not None and symbol.name and info['type'] == 'STT_FUNC':
+            if image is not None and symbol.name and info['type'] == symbol_type:
                 result[image, symbol['st_value'], symbol['st_size'], symbol.name, info['bind'], symbol['st_other']['visibility']] += 1
     return result
+
+
+def function_symbols(path):
+    return image_symbols(path, 'STT_FUNC')
+
+
+def list_symbol_differences(reference, build):
+    for label, differences in [('retail', reference - build), ('build', build - reference)]:
+        for image, address, size, name, binding, visibility in sorted(differences.elements()):
+            print(f'  {label:6}  {image} {address:#x}+{size:#x}  {name}  {binding}  {visibility}')
 
 
 def compare_function_symbols(reference_path, build_path, list_differences):
@@ -129,9 +139,22 @@ def compare_function_symbols(reference_path, build_path, list_differences):
     print(f'Function symbols: {extents.total()}/{reference.total()} image, address and size, '
           f'{shared.total()}/{reference.total()} identical with name, binding and visibility, {build.total()} in build')
     if list_differences:
-        for label, differences in [('retail', reference - shared), ('build', build - shared)]:
-            for image, address, size, name, binding, visibility in sorted(differences.elements()):
-                print(f'  {label:6}  {image} {address:#x}+{size:#x}  {name}  {binding}  {visibility}')
+        list_symbol_differences(reference, build)
+    return reference == build
+
+
+def compare_untyped_symbols(reference_path, build_path, list_differences):
+    def branch_labels(symbols):
+        return sum(count for (_, _, _, name, binding, _), count in symbols.items()
+                   if binding == 'STB_LOCAL' and re.fullmatch(r'\$L\d+', name))
+
+    reference, build = (image_symbols(path, 'STT_NOTYPE') for path in (reference_path, build_path))
+    shared = reference & build
+    print(f'Untyped symbols (allocated sections): {shared.total()}/{reference.total()} identical, {build.total()} in build')
+    print(f'Local $L branch labels: {branch_labels(shared)}/{branch_labels(reference)} identical, '
+          f'{branch_labels(build)} in build')
+    if list_differences:
+        list_symbol_differences(reference, build)
     return reference == build
 
 
@@ -520,9 +543,10 @@ def main():
                             print(f'    {line}')
     if args.detail:
         symbols_complete = compare_function_symbols(args.reference, args.build, args.list)
+        untyped_complete = compare_untyped_symbols(args.reference, args.build, args.list)
         relocations_complete = compare_relocations(args.reference, args.build, symbol_details=True)
         details_complete = compare_details(reference, build, args.type_dir, args.list, rendered_changes)
-        complete = complete and symbols_complete and relocations_complete and details_complete
+        complete = complete and symbols_complete and untyped_complete and relocations_complete and details_complete
     return 0 if complete else 1
 
 

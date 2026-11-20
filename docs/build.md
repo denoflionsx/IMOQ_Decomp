@@ -93,7 +93,8 @@ Original assembly sources, `src/**/*.S`, use the `gas` segment type from
 `tools/splat_ext/`. The `GAS_VERSION` toolchain preprocesses them in assembler
 mode and assembles them. The twelve newlib sources use `-g`, which preserves
 all 78 referenced local branch labels recorded in retail. It also preserves
-six labels declared in those sources that have no branch to them. Their objects are normalized and linked
+the `strncmp` branch target used only in the size-optimized build when that
+configuration is selected. Their objects are normalized and linked
 like complete GCC units; a segment's `align` sets text alignment the source
 does not record. The native startup unit `src/source/crt0.s` uses the Metrowerks
 R5900 assembler from the pinned 3.0.1 archive. Its original input path, 50 line

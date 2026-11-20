@@ -40,7 +40,6 @@ memchr:
 
 /* build a quadword value consisting of the byte to search for */
 
-$L6:
 	dsll	$3,$5,8
 	dli	$2,0x0101010101010101
 	daddu	$10,$3,$5

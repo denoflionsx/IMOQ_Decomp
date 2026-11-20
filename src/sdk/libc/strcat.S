@@ -123,7 +123,6 @@ $L16:
 	.set	macro
 	.set	reorder
 
-$L4:
 	move	$4,$6
 	
 #else /* __OPTIMIZE_SIZE__ */

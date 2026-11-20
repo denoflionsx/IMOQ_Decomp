@@ -63,6 +63,9 @@ at the original address and size. With the January linker, 5,406 also have the
 retail name, binding and visibility. Five differ in binding. The `ccKanji`
 constructors in DEMO and DESKTOP share their retail name, and each overlay
 calls its own copy.
+The twelve newlib string and memory routines also reproduce all 78 local branch
+labels at their retail addresses. Across the loadable sections, 960 of 969
+named untyped symbols match in image, address, size, name, binding and visibility.
 
 All 23,104 compiler-generated literal objects have their retail addresses and sizes.
 Six also have their original compiler numbers, including all four exception-handler

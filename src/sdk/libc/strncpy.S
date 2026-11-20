@@ -50,7 +50,6 @@ strncpy:
    quadword to dest and continue looping checking quadwords.   Once a null
    terminator is found or n is < 16 go copy a byte at a time. */
 	 
-$L31:	
 	bne	$2,$0,$L9
 	dli	$7,0x0101010101010101
 	lq	$3,0($5)
@@ -71,7 +70,6 @@ $L31:
 	.set	reorder
 	lq	$3,0($5)
 	.p2align 3
-$L39:		
 	addu	$6,$6,-16
 	addu	$5,$5,16
 	sltu	$2,$6,16
@@ -178,7 +176,6 @@ $L9:
 	.set	reorder
 
 	move	$2,$6
-$L20:
 	.set	noreorder
 	.set	nomacro
 	beq	$2,$0,$L18
