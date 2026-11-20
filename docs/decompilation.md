@@ -1904,10 +1904,17 @@ All 4,612 compilation units and 4,397 line tables appear in retail order, and
 each line table starts at its retail PC. Forty-five tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 598 tables match.
+the zero end marker. Under that comparison, 621 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
+
+The four `ccGame` methods that compare the current area, town, field and dungeon
+with their previous values share the same five-row layout. The four animation
+controller size queries return zero immediately after the `switch`. The NPC and
+gimmick initializers reset the registration count immediately after clearing
+the corresponding table. All ten functions reproduce the retail row addresses,
+columns and relative source lines.
 
 `ccNeedleElement::Draw` and `ccThunderBoltElement::SetBreakPoint` each load
 a member pointer on the line after its declaration. This matches the layout

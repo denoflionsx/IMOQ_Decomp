@@ -491,7 +491,6 @@ void ccInitRegisterGimmick()
     for (i = 0; i < 45; i++) {
         ccRegisterGimmickTbl[i] = -1;
     }
-
     ccRegisterGimmickNum = 0;
 }
 
@@ -527,7 +526,6 @@ void ccInitRegisterNpc()
     for (i = 0; i < 16; i++) {
         ccRegisterNpcTbl[i] = -1;
     }
-
     ccRegisterNpcNum = 0;
 }
 

@@ -290,44 +290,36 @@ int ccGame::CheckSceneReplace()
 int ccGame::CompArea()
 {
     int ret = 0;
-
     if (area == areaPrev) {
         ret = 1;
     }
-
     return ret;
 }
 
 int ccGame::CompTown()
 {
     int ret = 0;
-
     if (town == townPrev) {
         ret = 1;
     }
-
     return ret;
 }
 
 int ccGame::CompField()
 {
     int ret = 0;
-
     if (field == fieldPrev) {
         ret = 1;
     }
-
     return ret;
 }
 
 int ccGame::CompDungeon()
 {
     int ret = 0;
-
     if (dungeon == dungeonPrev) {
         ret = 1;
     }
-
     return ret;
 }
 

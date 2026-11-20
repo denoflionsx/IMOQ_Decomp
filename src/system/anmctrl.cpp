@@ -10,7 +10,6 @@ unsigned int ccAnmCtrlColor_GetSize(unsigned int flag)
     case 2:
         return sizeof(ccAnmCtrlColorLinerWork);
     }
-
     return 0;
 }
 
@@ -139,7 +138,6 @@ unsigned int ccAnmCtrlFloat_GetSize(unsigned int flag)
     case 2:
         return sizeof(ccAnmCtrlFloatLinerWork);
     }
-
     return 0;
 }
 
@@ -268,7 +266,6 @@ unsigned int ccAnmCtrlFVec3_GetSize(unsigned int flag)
     case 2:
         return sizeof(ccAnmCtrlFVec3LinerWork);
     }
-
     return 0;
 }
 
@@ -462,7 +459,6 @@ unsigned int ccAnmCtrlRot_GetSize(unsigned int flag)
     case 2:
         return sizeof(ccAnmCtrlRotLinerWork);
     }
-
     return 0;
 }
 
