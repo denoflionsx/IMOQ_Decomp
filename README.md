@@ -61,8 +61,8 @@ switch tables and the RTTI strings `std::exception` and `exception`. With the
 original librarian, all nine reconstructed Metrowerks runtime objects reproduce
 their complete period archive members, totaling 49,496 bytes. These include both
 exception handlers, RTTI, the array routines and the static initializer and
-destructor chains. Twenty Sony SDK objects also match their complete archive
-members, including ECOFF debug data, for another 100,593 bytes.
+destructor chains. Twenty-three Sony SDK objects also match their complete
+archive members, including ECOFF debug data, for another 122,929 bytes.
 All 7,917 file-scope variables have their retail names, types, linkage and storage,
 and all 215 files emit them in retail order. MSL's
 iostream has all 153 retail types and emits all 63 file-scope variables,

@@ -231,9 +231,12 @@ paths, 109 objects also record their working directory in `.mdebug`.
 The assembler takes `-mabi=eabi`, as in all three pinned GCC drivers. Thirty-one
 source files in libdev, libipu, libkernl, libmpeg, libpad and libvu0 use the basenames
 recorded in their Sony SDK 2.4.2 archive members. Compiling them in their source
-directories reproduces the archive filenames. Twenty objects reproduce their
+directories reproduces the archive filenames. Twenty-three objects reproduce their
 entire archive members, including the symbol tables, relocations and ECOFF debug
-data. These cover 100,593 bytes.
+data. These cover 122,929 bytes. In `initsys.c` and `libosd.c` the syscall
+tables follow their private handlers. In `libpad.c` the controller state names
+and request state names each precede the function that converts that state to
+a string.
 EE GCC units have no assembly fallbacks.
 Comparison copies normalize GCC's ELF ABI flags; link copies omit `.mdebug` and
 `.mdebug.eabi64`, which MWLD cannot place. Compiler-only raw objects stay untouched.

@@ -225,7 +225,7 @@ int scePadPortOpen(int port, int slot, u_long128* addr)
         return 0;
     }
 
-    p = addr;
+    p = (PadDmaFrame*)addr;
     for (i = 0; i < 2; i++) {
         p->frame = 0;
         p->state = 5;
@@ -246,16 +246,13 @@ int scePadPortOpen(int port, int slot, u_long128* addr)
 
     PadInfo[port][slot].opened = 1;
     PadInfo[port][slot].iopBuf = *(PadCommand**)&buffer[5];
-    PadInfo[port][slot].dmaArea = addr;
+    PadInfo[port][slot].dmaArea = (PadDmaFrame*)addr;
     cmd = &dma_iop_data[port][slot];
     PadInfo[port][slot].cmdBuf = cmd;
     cmd->frame = 0;
     PadInfo[port][slot].dmaId = 0;
     return buffer[3];
 }
-
-static char* PadStateStr[8] = { "DISCONNECT", "", "FINDCTP1", "", "", "EXECCMD", "STABLE", "ERROR" };
-static char* ReqStateStr[3] = { "COMPLETE", "FAILED", "BUSY" };
 
 int scePadPortClose(int port, int slot)
 {
@@ -331,6 +328,8 @@ int scePadGetState(int port, int slot)
     return p->state;
 }
 
+static char* PadStateStr[8] = { "DISCONNECT", "", "FINDCTP1", "", "", "EXECCMD", "STABLE", "ERROR" };
+
 void scePadStateIntToStr(int state, char* str)
 {
     if ((unsigned int)state < 8) {
@@ -359,6 +358,8 @@ int scePadGetReqState(int port, int slot)
 
     return scePadGetDmaStr(port, slot)->reqState;
 }
+
+static char* ReqStateStr[3] = { "COMPLETE", "FAILED", "BUSY" };
 
 void scePadReqIntToStr(int state, char* str)
 {

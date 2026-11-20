@@ -8,13 +8,11 @@ typedef struct {
     int unused;
 } SysEntryData;
 
-static unsigned int* kFindAddress(unsigned int value);
 static void setup(int syscall, KernelSearch handler);
 
-static SysEntryData SysEntry = { 0x83, kFindAddress, 0 };
-int __sce_sema_id = 0;
-int __sce_eh_sema_id = 0;
-void** _SyscallEntry = 0;
+extern int __sce_sema_id;
+extern int __sce_eh_sema_id;
+extern void** _SyscallEntry;
 
 extern void InitAlarm(void);
 extern void InitExecPS2(void);
@@ -41,6 +39,8 @@ static unsigned int* kFindAddress(unsigned int value)
 
     return address;
 }
+
+static SysEntryData SysEntry = { 0x83, kFindAddress, 0 };
 
 static unsigned int* FindAddress(KernelSearch handler)
 {
@@ -84,3 +84,7 @@ void _InitSys(void)
     InitExecPS2();
     InitTLBFunctions();
 }
+
+int __sce_sema_id = 0;
+int __sce_eh_sema_id = 0;
+void** _SyscallEntry = 0;

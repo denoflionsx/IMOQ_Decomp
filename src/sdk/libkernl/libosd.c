@@ -6,8 +6,6 @@ typedef struct {
     void* handler;
 } SysEntry;
 
-static int kCopy(void* dst, const void* src, unsigned int size);
-
 // Separately linked kernel program, copied to 0x80074000
 static unsigned char osdsrc[] = {
     0xE0, 0xFF, 0xBD, 0x27, 0x26, 0x00, 0x05, 0x24, 0x00, 0x00, 0xB0, 0xFF, 0x2D, 0x80, 0x80, 0x00,
@@ -135,12 +133,6 @@ static unsigned char osdsrc[] = {
     0x02, 0xC4, 0xFF, 0xFF, 0x98, 0x44, 0x07, 0x80,
 };
 
-SysEntry SysExecPS2Entry[3] = {
-    { 0x5A, kCopy },
-    { 0x5B, (void*)0x80074000 },
-    { (int)0xFFFFC402, 0 }
-};
-
 static void setup(int syscall, void* handler);
 static int Copy(void* dst, const void* src, unsigned int size);
 static void* GetEntryAddress(int syscall);
@@ -188,6 +180,12 @@ static void* GetEntryAddress(int syscall)
     __asm__ volatile("addiu $3, $0, 0x5B\n\tsyscall" : "=r"(result) : "r"(number) : "$3", "memory");
     return result;
 }
+
+SysEntry SysExecPS2Entry[3] = {
+    { 0x5A, kCopy },
+    { 0x5B, (void*)0x80074000 },
+    { (int)0xFFFFC402, 0 }
+};
 
 static int PatchIsNeeded(void)
 {
