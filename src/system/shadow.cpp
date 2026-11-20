@@ -1061,6 +1061,12 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
     ccSys->spadAdrs = (upointer)s;
 }
 
+static inline void PrependShadowPacket(ccDrawPacketCtrl* ctrl, sceDmaTag* tag, ulong value)
+{
+    *reinterpret_cast<ulong*>(tag) = value;
+    AddPacketFront(ctrl, tag, tag);
+}
+
 ccShadowPacket* ccShadowPacket::root;
 
 void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, short tpsm, unsigned char tw, unsigned char th)
@@ -1074,8 +1080,7 @@ void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, shor
         return;
     }
 
-    *(ulong*)&pk->nextTag = 0x20000009;
-    AddPacketFront(&layer->packetCtrl, (sceDmaTag*)pk, (sceDmaTag*)pk);
+    PrependShadowPacket(&layer->packetCtrl, reinterpret_cast<sceDmaTag*>(pk), 0x20000009);
     pk->nextTag.p[0] = 0;
     pk->nextTag.p[1] = 0;
     pk->vif0Tag[0] = 0;
@@ -1124,8 +1129,7 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
         return;
     }
 
-    *(ulong*)&pk->nextTag = 0x20000011;
-    AddPacketFront(&layer->packetCtrl, (sceDmaTag*)pk, (sceDmaTag*)pk);
+    PrependShadowPacket(&layer->packetCtrl, reinterpret_cast<sceDmaTag*>(pk), 0x20000011);
     pk->nextTag.p[0] = 0;
     pk->nextTag.p[1] = 0;
     pk->vif0Tag[0] = 0;
@@ -1261,8 +1265,7 @@ void ccShadowPacket::TransShadowTex(int flag)
         return;
     }
 
-    *(ulong*)&pk->nextTag = (unsigned int)(((num * sizeof(BuffTransShdGif00_Sprite) + 0xBF) >> 4) + 0x1FFFFFFF);
-    AddPacketFront(&layer.packetCtrl, (sceDmaTag*)pk, (sceDmaTag*)pk);
+    PrependShadowPacket(&layer.packetCtrl, reinterpret_cast<sceDmaTag*>(pk), (unsigned int)(((num * sizeof(BuffTransShdGif00_Sprite) + 0xBF) >> 4) + 0x1FFFFFFF));
     pk->nextTag.p[0] = 0;
     pk->nextTag.p[1] = 0;
     pk->vif0Tag[0] = 0;
@@ -1337,8 +1340,7 @@ void ccShadowPacket::FillShadowBuff(unsigned char alpha)
         return;
     }
 
-    *(ulong*)&pk->nextTag = 0x20000012;
-    AddPacketFront(&layer.packetCtrl, (sceDmaTag*)pk, (sceDmaTag*)pk);
+    PrependShadowPacket(&layer.packetCtrl, reinterpret_cast<sceDmaTag*>(pk), 0x20000012);
     pk->nextTag.p[0] = 0;
     pk->nextTag.p[1] = 0;
     pk->vif0Tag[0] = 0;

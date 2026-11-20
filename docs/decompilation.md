@@ -2827,6 +2827,13 @@ state. `worldman`'s `new WORLD_MAN` initializer produces `__sinit_world_man.cpp`
 
 ## Shadow normal reconstruction
 
+Four shadow packet builders initialize a DMA NEXT tag and prepend that single
+tag to the drawing list. One inline operation reproduces all 441 retail line
+addresses across `SetShadowGSReg`, `TransFrameBuffer`, `TransShadowTex` and
+`FillShadowBuff`. Each packet starts with its DMA tag. Passing the packet
+address as the tag pointer also reproduces the register used to read the tag's
+quadword count. The helper name is inferred.
+
 `ccShadowModel::Draw` allocates its `Spad01` work area through `ccSpadAlloc`.
 The packet and view accessors, the typed transfer-packet allocation and the
 bounding-box near-clip accessor reproduce the compiler's recorded locations for
