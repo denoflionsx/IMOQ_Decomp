@@ -5704,6 +5704,13 @@ fountain records.
 
 `source/bosseff.cpp` links all 214 native bodies from C.
 
+`ccBossEffMagicalBall::Spline` and `HellSpecialExpress::Spline` each compute
+the square and cube of the interpolation parameter on one line. MWCC shares the
+square between the two multiplications. Both functions reproduce all 11 retail
+debugger stops, columns and relative source lines, and keep the recorded
+locations of `T2` and `T3`. In this build the file also emits `ccBossEffDead`
+before `ccBossEffFinalPhotonFlash`, as in retail.
+
 `ccBossEffCinemaFade::Init` sets its frame through `ccLayer::SetFrame` at the call
 site; the bare `m_layer->view->SetFrame` loads the view before the constants and does
 not match under any bytes. `ccBossEffIceBreak::Draw` and `ccBossEffCinemaFade::Draw`

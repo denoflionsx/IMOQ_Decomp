@@ -2627,16 +2627,19 @@ void ccBossEffMagicalBall::Spline(float* pos, float* p1, float* p2, float* p3, f
     float T3;
     float T2;
 
-    T2 = time * time;
-    T3 = time * time * time;
+    T2 = time * time; T3 = time * time * time;
+
+    // Catmull-Rom basis weights for the four control points.
     b1 = -0.5f * T3 + T2 - 0.5f * time;
     b2 = 1.0f + (1.5f * T3 + -2.5f * T2);
     b3 = 0.5f * time + (-1.5f * T3 + 2.0f * T2);
     b4 = 0.5f * T3 - 0.5f * T2;
+
     pos[0] = p1[0] * b1 + p2[0] * b2 + p3[0] * b3 + p4[0] * b4;
     pos[1] = p1[1] * b1 + p2[1] * b2 + p3[1] * b3 + p4[1] * b4;
     pos[2] = p1[2] * b1 + p2[2] * b2 + p3[2] * b3 + p4[2] * b4;
     pos[3] = 1.0f;
+
 }
 
 HellSpecialExpress::HellSpecialExpress(float* pos, HeDataSet* func)
@@ -3009,16 +3012,19 @@ void HellSpecialExpress::Spline(float* pos, float* p1, float* p2, float* p3, flo
     float T3;
     float T2;
 
-    T2 = time * time;
-    T3 = time * time * time;
+    T2 = time * time; T3 = time * time * time;
+
+    // Catmull-Rom basis weights for the four control points.
     b1 = -0.5f * T3 + T2 - 0.5f * time;
     b2 = 1.0f + (1.5f * T3 + -2.5f * T2);
     b3 = 0.5f * time + (-1.5f * T3 + 2.0f * T2);
     b4 = 0.5f * T3 - 0.5f * T2;
+
     pos[0] = p1[0] * b1 + p2[0] * b2 + p3[0] * b3 + p4[0] * b4;
     pos[1] = p1[1] * b1 + p2[1] * b2 + p3[1] * b3 + p4[1] * b4;
     pos[2] = p1[2] * b1 + p2[2] * b2 + p3[2] * b3 + p4[2] * b4;
     pos[3] = 1.0f;
+
 }
 
 ccBossEffDead::ccBossEffDead(float* pos, float* ran, int time)
