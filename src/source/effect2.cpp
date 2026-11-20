@@ -4749,7 +4749,8 @@ ccNeedleElement::~ccNeedleElement()
 
 void ccNeedleElement::Draw()
 {
-    ccClump* needle = m_needle;
+    ccClump* needle;
+    needle = m_needle;
 
     needle->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
     needle->SetTransparency(m_transparency);
@@ -6418,7 +6419,8 @@ void ccThunderBoltElement::UnitPoint()
 void ccThunderBoltElement::SetBreakPoint()
 {
     int i;
-    THUNDER_T* tbl = m_thunderTbl;
+    THUNDER_T* tbl;
+    tbl = m_thunderTbl;
 
     for (i = 0; i < Num; i++) {
         tbl[i].breakPoint = abs(ccRand() & 7) + 5;

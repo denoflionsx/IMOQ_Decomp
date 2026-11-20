@@ -1827,10 +1827,15 @@ All 4,612 compilation units and 4,397 line tables appear in retail order, and
 each line table starts at its retail PC. Forty-five tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 596 tables match.
+the zero end marker. Under that comparison, 598 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
+
+`ccNeedleElement::Draw` and `ccThunderBoltElement::SetBreakPoint` each load
+a member pointer on the line after its declaration. This matches the layout
+of `ccThunderElement::Draw` and `ccThunderBoltElement::Draw`. It reproduces
+all seven row addresses, columns and relative source lines in each method.
 
 The three snow position helpers end with an explicit return after setting the
 direction vector. The height clamp in `calcPos` occupies one source row. All
