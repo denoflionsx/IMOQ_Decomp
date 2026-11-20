@@ -1947,7 +1947,9 @@ a file offset and five byte counts. The 136 unused entries have an offset of
 bank before including the sequence layout puts
 `SQ_LOAD` between the `typeK` and `sqDataField` arrays in the compiler's type
 list, as in retail. The loader's common-bank fields occupy indices 0 through 2
-for the file offset, header size and sample size.
+for the file offset, header size and sample size. At the recorded game path,
+the unmodified January 2002 command-line compiler reproduces the configured
+table object byte for byte, including its eight-entry rotation.
 
 The event manager divides a group number by 50 to select a script bank and uses
 the remainder to index it. `evtbl.cpp` uses that capacity for the eight main
@@ -2130,12 +2132,17 @@ reproduce the ordered records and their type-reference targets. They are
 size from its single null initializer. This makes each of its three variables
 reference the correct one-element array type. `charitem.cpp` and `BossSkilltbl.cpp` get their declarations through
 their own headers. Both mail sources infer their 294 reply and 326 message
-entries from their initializers. Declaring the English reply table directly
-after `ccReMailData` and keeping the Japanese table declarations together
-reproduces the order and reference targets of all four types in each file.
-The English and Japanese board tables each infer 341 posts and 63 threads.
-Three of the Japanese table's four type entries now retain their relative order. In
-`pgbreed.cpp`, `paramCalc` passes its six-element result array to an ordinary
+entries from their initializers. Declaring `ReMail` directly after `ccReMailData`
+and keeping the parody tables `ReMailp` and `MailTblp` together reproduces the
+order and reference targets of all four types in each file.
+
+The regular and parody boards each contain 341 posts grouped into the same 63
+thread ranges. `CheckThreadData` selects the table using the save's `parodyFlag`.
+The save records a post's state by thread number and index within the thread
+in `bbsList[128][48]`. Three of the parody board's four type entries retain
+their relative order.
+
+In `pgbreed.cpp`, `paramCalc` passes its six-element result array to an ordinary
 `JudgeGrowth` method by reference. The compiler inlines the five trait comparisons
 and the method, and the discarded out-of-line method accounts for the third
 retail `short[6]` record. In `boss07`, two callers select from the same three

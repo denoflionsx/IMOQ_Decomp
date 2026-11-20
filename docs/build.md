@@ -389,7 +389,11 @@ it compares variable names, linkage, types and storage, including the order
 in which each file records those variables. For file-level types it reports
 the longest common subsequence of signatures within each file, their total
 across the selected files, and the units whose entire graph agrees. The
-directory filters apply to these type comparisons. Add `--list` to see which units differ.
+directory filters apply to these type comparisons. The report also checks
+whether a file emits the complete retail type sequence from a different starting
+point. It keeps the variables in declaration order and verifies the target of
+every file-level reference. Add `--list` to see which units differ and the
+rotation, in type entries, for each file that matches this way.
 
 For the complete retail dump, use [decomp-toolkit](https://github.com/encounter/decomp-toolkit).
 

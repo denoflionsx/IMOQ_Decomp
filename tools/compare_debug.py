@@ -11,7 +11,7 @@ from pathlib import Path
 from elftools.elf.elffile import ELFFile
 
 from dwarf1 import (ATTRIBUTE_GLOBAL_REFERENCES, ATTRIBUTE_HIGH_PC, ATTRIBUTE_LANGUAGE, ATTRIBUTE_LOW_PC, ATTRIBUTE_RESTORE_SP, ATTRIBUTE_STMT_LIST,
-                    DwarfInfo, TAG_GLOBAL_FUNCTION, TAG_LOCAL_FUNCTION, excess_unreferenced_arrays, file_type_graph, function_reference_sites,
+                    DwarfInfo, TAG_GLOBAL_FUNCTION, TAG_LOCAL_FUNCTION, excess_unreferenced_arrays, file_type_graph, file_type_rotation, function_reference_sites,
                     named_definition_multisets, ordered_graph, referenced_types, verify_type_mapping)
 
 
@@ -240,6 +240,7 @@ def compare_type_mappings(reference_info, reference_files, reference_functions, 
         reference_uses[reference_sites[site]].append(site)
         build_uses[build_sites[site]].append(site)
     complete = verified = with_functions = 0
+    rotations = {}
     reference_arrays = build_arrays = 0
     names = reference_files.keys() | build_files.keys()
     for name in sorted(reference_files.keys() & build_files.keys()):
@@ -248,13 +249,18 @@ def compare_type_mappings(reference_info, reference_files, reference_functions, 
         right_types = Counter(build_info.type_sequence(right))
         omit_left = excess_unreferenced_arrays(reference_info, left, left_types - right_types, used_reference)
         omit_right = excess_unreferenced_arrays(build_info, right, right_types - left_types, used_build)
-        matched = verify_type_mapping(file_type_graph(reference_info, left, omit_left), file_type_graph(build_info, right, omit_right))
+        left_graph = file_type_graph(reference_info, left, omit_left)
+        right_graph = file_type_graph(build_info, right, omit_right)
+        matched = verify_type_mapping(left_graph, right_graph)
         if matched:
             verified += 1
             reference_arrays += len(omit_left)
             build_arrays += len(omit_right)
             if not omit_left and not omit_right:
                 complete += 1
+                rotation = file_type_rotation(left_graph, right_graph)
+                if rotation is not None:
+                    rotations[name] = rotation
             if verify_type_mapping(file_type_graph(reference_info, left, omit_left, reference_uses),
                                    file_type_graph(build_info, right, omit_right, build_uses)):
                 with_functions += 1
@@ -267,6 +273,12 @@ def compare_type_mappings(reference_info, reference_files, reference_functions, 
         elif list_differences:
             print(f'  type-reference mapping unverified  {name}')
     print(f'File type-reference graphs (emission order ignored): {complete}/{len(names)} verified with every entry')
+    in_order = sum(start == 0 for start in rotations.values())
+    print(f'File type order (all file references): {in_order} in order, {len(rotations) - in_order} more after rotation')
+    if list_differences:
+        for name, start in rotations.items():
+            if start:
+                print(f'  rotate first {start} build type entries to the end  {name}')
     print(f'File type-reference graphs (excess unreferenced arrays excluded): {verified}/{len(names)} verified, '
           f'{reference_arrays} retail and {build_arrays} build array entries excluded')
     print(f'Function references to file declarations: {len(shared)} paired sites, '

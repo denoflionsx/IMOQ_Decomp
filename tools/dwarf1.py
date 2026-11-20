@@ -453,6 +453,36 @@ def file_type_graph(info, entries, excluded, function_uses=None):
     return records, edges
 
 
+def mapped_records_match(left, right, mapping):
+    left_records, left_edges = left
+    right_records, right_edges = right
+    return all(left_records[i] == right_records[j] and tuple(mapping[t] for t in left_edges[i]) == right_edges[j]
+               for i, j in enumerate(mapping))
+
+
+def file_type_rotation(left, right):
+    """Find the first left rotation of the build's types that preserves every file record and reference."""
+    left_records, right_records = left[0], right[0]
+    if len(left_records) != len(right_records):
+        return None
+    left_types = [i for i, (ordinal, _) in enumerate(left_records) if ordinal is None]
+    right_types = [i for i, (ordinal, _) in enumerate(right_records) if ordinal is None]
+    if len(left_types) != len(right_types):
+        return None
+
+    # Variables keep their declaration order, even when two of them use indistinguishable array shapes.
+    right_variables = (i for i, (ordinal, _) in enumerate(right_records) if ordinal is not None)
+    mapping = [next(right_variables) if ordinal is not None else None for ordinal, _ in left_records]
+    for start in range(len(right_types) or 1):
+        if left_types and left_records[left_types[0]] != right_records[right_types[start]]:
+            continue
+        for i, j in zip(left_types, right_types[start:] + right_types[:start]):
+            mapping[i] = j
+        if mapped_records_match(left, right, mapping):
+            return start
+    return None
+
+
 def verify_type_mapping(left, right):
     """Prove a bijection by checking every record and ordered edge under the mapping."""
     left_records, left_edges = left
@@ -482,11 +512,7 @@ def verify_type_mapping(left, right):
     choices = {color: iter(indices) for color, indices in by_color.items()}
     mapping = [next(choices[color]) for color in colors[:count]]
 
-    def verified(mapping):
-        return all(left_records[i] == right_records[j] and tuple(mapping[t] for t in left_edges[i]) == right_edges[j]
-                   for i, j in enumerate(mapping))
-
-    if verified(mapping):
+    if mapped_records_match(left, right, mapping):
         return True
 
     # Tied dependency subgraphs can require a different one-to-one pairing.
@@ -535,4 +561,4 @@ def verify_type_mapping(left, right):
             if not pair(source, mapping[source], forward, reverse):
                 return False
     result = search(forward, reverse)
-    return result is not None and verified([result[index] for index in range(count)])
+    return result is not None and mapped_records_match(left, right, [result[index] for index in range(count)])
