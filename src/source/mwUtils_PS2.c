@@ -137,13 +137,16 @@ __attribute__((noinline)) void mwDbgVifBreak(void)
 }
 #endif
 
+#ifdef __MWERKS__
+#pragma nofpregforblkmv on
+#endif
+// The logical status test inspects MARK for any nonzero VIF status.
 int mwDbgVifHandler(int ca)
 {
     switch (ca) {
     case INTC_VIF0:
-        if (*VIF0_STAT) {
-            tVIF_MARK mark;
-            *(unsigned int*)&mark = *VIF0_MARK;
+        if ((DGET_VIF0_STAT() && (VIF0_STAT_VIS_M | VIF0_STAT_MRK_M)) != 0) {
+            tVIF_MARK mark = *(volatile tVIF_MARK*)VIF0_MARK;
             if (mark.MARK == 0x1234) {
                 mwDbgVifBreak();
                 *VIF0_MARK = 0;
@@ -152,9 +155,8 @@ int mwDbgVifHandler(int ca)
         }
         break;
     case INTC_VIF1:
-        if (*VIF1_STAT) {
-            tVIF_MARK mark;
-            *(unsigned int*)&mark = *VIF1_MARK;
+        if ((DGET_VIF1_STAT() && (VIF1_STAT_VIS_M | VIF1_STAT_MRK_M)) != 0) {
+            tVIF_MARK mark = *(volatile tVIF_MARK*)VIF1_MARK;
             if (mark.MARK == 0x1234) {
                 mwDbgVifBreak();
                 *VIF1_MARK = 0;
@@ -164,16 +166,12 @@ int mwDbgVifHandler(int ca)
         break;
     }
 
-#ifdef __MWERKS__
-    asm {
-        sync.l
-        ei
-    }
-#else
     ExitHandler();
-#endif
     return 0;
 }
+#ifdef __MWERKS__
+#pragma nofpregforblkmv reset
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -222,13 +220,111 @@ int mwDbgVifBreakDisable(void)
 }
 #endif
 
-static int mwHdlrID_DMAC_VIF0;
-static int mwHdlrID_DMAC_VIF1;
-static int mwHdlrID_DMAC_GIF;
-static int mwHdlrID_DMAC_FROM_IPU;
-static int mwHdlrID_DMAC_TO_IPU;
-static int mwHdlrID_DMAC_FROM_SPR;
-static int mwHdlrID_DMAC_TO_SPR;
+static int mwHdlrID_DMAC_VIF0 = -1;
+static int mwHdlrID_DMAC_VIF1 = -1;
+static int mwHdlrID_DMAC_GIF = -1;
+static int mwHdlrID_DMAC_FROM_IPU = -1;
+static int mwHdlrID_DMAC_TO_IPU = -1;
+static int mwHdlrID_DMAC_FROM_SPR = -1;
+static int mwHdlrID_DMAC_TO_SPR = -1;
 static int mwHdlrState_DMAC_VIF0;
 static int mwHdlrState_DMAC_VIF1;
 static int mwHdlrState_DMAC_GIF;
+
+// This debugger breakpoint receives the DMA channel number.
+#ifdef __MWERKS__
+#pragma auto_inline off
+asm void mwDbgDmaBreak(int channel)
+{
+#pragma unused(channel)
+    .set noreorder
+    breakc 0
+    jr ra
+    nop
+}
+#pragma auto_inline reset
+#else
+__attribute__((noinline)) void mwDbgDmaBreak(int channel)
+{
+    (void)channel;
+    __asm__ volatile("break");
+}
+#endif
+
+#ifdef __MWERKS__
+#pragma nofpregforblkmv on
+#endif
+int mwDbgDmaHandler(int channel)
+{
+    volatile unsigned int* control;
+    unsigned int channel_control;
+    unsigned int high_tag;
+    unsigned int tag_id;
+    unsigned int irq;
+
+    switch (channel) {
+    case DMAC_VIF0:
+        control = D0_CHCR;
+        break;
+    case DMAC_VIF1:
+        control = D1_CHCR;
+        break;
+    case DMAC_GIF:
+        control = D2_CHCR;
+        break;
+    case DMAC_FROM_IPU:
+        control = D3_CHCR;
+        break;
+    case DMAC_TO_IPU:
+        control = D4_CHCR;
+        break;
+    case DMAC_FROM_SPR:
+        control = D8_CHCR;
+        break;
+    case DMAC_TO_SPR:
+        control = D9_CHCR;
+        break;
+    default:
+        goto cleanup;
+    }
+
+    channel_control = *control;
+    irq = channel_control & 0x80000000;
+    if (irq) {
+        mwDbgDmaBreak(channel);
+    }
+    high_tag = (channel_control & 0xFFFF0000) >> 16;
+    tag_id = (high_tag & 0x7000) >> 12;
+    if (tag_id != 7 && tag_id != 0) {
+        channel_control |= 1 << D_CHCR_STR_O;
+    }
+    channel_control &= 0xFFFF;
+    *control = channel_control;
+
+cleanup:
+    ExitHandler();
+    return 0;
+}
+
+#ifdef __MWERKS__
+#pragma nofpregforblkmv reset
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+// DMA breakpoint registration is disabled in the release build.
+int mwDbgDmaBreakEnable(void)
+{
+    return 0;
+}
+
+int mwDbgDmaBreakDisable(void)
+{
+    return 0;
+}
+
+#ifdef __cplusplus
+}
+#endif

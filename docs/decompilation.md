@@ -2339,10 +2339,16 @@ text/data/BSS sizes (+12/+16/+20), initializer bounds (+24/+28), and name (+32).
 The overlay loader calls `MWNotifyOverlayLoaded` before starting the overlay
 in a debugger build. The release macro expands to an empty statement. This
 layout reproduces all nine retail rows of `mwLoadOverlay`, including their
-relative source lines. The VIF debugger stops on marker `0x1234`, clears the
-mark and releases the stall. The period utility object supplies its four
-debugger routines. The game's file record supplies the C++ linkage name for
-`mwDbgVifHandler(int)`. MWLD discards all four routines from the game.
+relative source lines. The VIF debugger reads a 32-bit marker when the status
+register is nonzero. It stops on marker `0x1234`, clears it and releases the
+stall. The DMA handler checks the tag's IRQ bit and restarts the transfer for
+tags other than REFE and END. Both handlers use the SDK interrupt exit.
+
+Under the period utility's C compiler settings, all four VIF routines and all
+four DMA routines reproduce the archive's instructions and relocations. Its
+nine handler IDs start at -1 and its five state variables start at zero.
+The game's DWARF retains all fourteen variables and the C++ callback name
+`mwDbgVifHandler(int)`. MWLD discards all eight routines from the game.
 
 Sony markers include `libkernl2430`, `libmc 2430`, `libcdvd 2420`, `libpad 2410`,
 `libdma 2400`, `libsdr 2400`, and `libgraph2400`. They support a 2.4.x SDK family,

@@ -342,7 +342,7 @@ clears for BSS. The GNU ELF stores the full memory image of each overlay,
 including that BSS space.
 
 GNU section garbage collection keeps the three overlay-loader functions that
-the game calls. It discards the unused VIF debugger routines and the
+the game calls. It discards the unused VIF and DMA debugger routines and the
 Metrowerks implementation of `__dynamic_cast`, which uses the CodeWarrior ABI.
 The six startup initializer targets remain rooted by the linker script.
 
