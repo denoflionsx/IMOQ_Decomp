@@ -36,22 +36,23 @@ def main():
     flags = args.flags[1:] if args.flags[:1] == ['--'] else args.flags
     for output in (args.output, args.raw):
         output.parent.mkdir(parents=True, exist_ok=True)
-    cpp_flags = [flag for flag in flags if flag.startswith('-D')]
+    cpp_flags = ['-D' + define for define in profile['cpp_defines']]
+    cpp_flags.extend(flag for flag in flags if flag.startswith('-D'))
+    cpp_flags.extend(('-DM2CTX', '-Iinclude'))
     flags = [flag for flag in flags if not flag.startswith('-D')]
-    assembly_source = args.source.suffix == '.S'
-    cpp = [args.cpp, *(['-lang-asm'] if assembly_source else []), *('-D' + define for define in profile['cpp_defines']),
-           *cpp_flags, '-DM2CTX', '-Iinclude']
-    dependencies = subprocess.check_output([*cpp, '-MM', str(args.source)], text=True)
+    if args.source.suffix == '.S':
+        frontend = [args.cpp, '-lang-asm', *cpp_flags]
+        output_option = []
+    else:
+        # The period GCC driver passes C source directly to cc1, which records its name in .mdebug.
+        frontend = [args.compiler, '-quiet', *cpp_flags, *flags]
+        output_option = ['-o']
+    dependencies = subprocess.check_output([*frontend, '-MM', str(args.source)], text=True)
     with tempfile.TemporaryDirectory(dir=args.raw.parent) as temporary:
         directory = Path(temporary).relative_to(Path.cwd())
-        preprocessed = directory / 'source.i'
         assembly = directory / 'source.s'
         raw = directory / 'source.o'
-        if assembly_source:
-            subprocess.run([*cpp, str(args.source), str(assembly)], check=True)
-        else:
-            subprocess.run([*cpp, str(args.source), str(preprocessed)], check=True)
-            subprocess.run([args.compiler, '-quiet', *flags, str(preprocessed), '-o', str(assembly)], check=True)
+        subprocess.run([*frontend, str(args.source), *output_option, str(assembly)], check=True)
         assembler_flags = ['-g'] if '-g' in flags else []
         subprocess.run([args.assembler, '-EL', '-mcpu=' + args.assembler_cpu, '-mips3', '-G0', *assembler_flags,
                         '-o', str(raw), str(assembly)], check=True)
