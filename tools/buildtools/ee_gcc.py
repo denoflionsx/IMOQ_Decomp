@@ -47,12 +47,13 @@ def main():
         # The period GCC driver passes C source directly to cc1, which records its name in .mdebug.
         frontend = [args.compiler, '-quiet', *cpp_flags, *flags]
         output_option = ['-o']
-    dependencies = subprocess.check_output([*frontend, '-MM', str(args.source)], text=True)
     with tempfile.TemporaryDirectory(dir=args.raw.parent) as temporary:
         directory = Path(temporary).relative_to(Path.cwd())
+        depfile = directory / 'source.d'
         assembly = directory / 'source.s'
         raw = directory / 'source.o'
-        subprocess.run([*frontend, str(args.source), *output_option, str(assembly)], check=True)
+        subprocess.run([*frontend, '-MMD', str(depfile), str(args.source), *output_option, str(assembly)], check=True)
+        dependencies = depfile.read_text()
         assembler_flags = ['-g'] if '-g' in flags else []
         subprocess.run([args.assembler, '-EL', '-mcpu=' + args.assembler_cpu, '-mips3', '-G0', *assembler_flags,
                         '-o', str(raw), str(assembly)], check=True)

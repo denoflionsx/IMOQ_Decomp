@@ -223,8 +223,8 @@ and call delay slots and keeps the floating-compare hazard nop), and the
 991111 one the only one that reproduces every newlib unit but `modff` (it keeps
 software floating-point call slots and FPU transfer delays).
 The period GCC drivers pass the C source directly to `cc1`, with the input
-before `-o`. The build does the same and asks that frontend for its header
-dependencies. The 176 C objects now record their source filenames in `.mdebug`.
+before `-o`. Both the C frontend and the assembly preprocessor write their header
+dependencies while compiling the input. The 176 C objects record their source filenames in `.mdebug`.
 All 188 EE GCC objects, including the twelve preprocessed assembly files, are
 byte-identical on repeat builds in the same checkout. Across different checkout
 paths, 109 objects also record their working directory in `.mdebug`.
