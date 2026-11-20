@@ -111,7 +111,7 @@ segments:
   - [0x18e40, c, sdk/libipu/libipu]
   - [0x191b0, c, sdk/libipu/ipuinit]
   - [0x19450, pad]
-  - [0x19480, hasm, sdk/libkernl/RFU000_FullReset]
+  - [0x19480, hasm, sdk/libkernl/klib]
   - [0x19d20, c, sdk/libkernl/glue]
   - [0x1a0f0, c, sdk/libkernl/cache]
   - [0x1a370, c, sdk/libkernl/intr]
@@ -126,7 +126,7 @@ segments:
   - [0x20af8, c, sdk/libkernl/eeloadfile]
   - [0x21858, c, sdk/libkernl/iopreset]
   - [0x21b08, c, sdk/libkernl/tlbfunc]
-  - [0x22040, hasm, sdk/libkernl/_kTLBException]
+  - [0x22040, hasm, sdk/libkernl/tlbtrap]
   - [0x223a0, c, sdk/libkernl/diei]
   - [0x22400, c, sdk/libkernl/initsys]
   - [0x22540, c, sdk/libkernl/libosd]
@@ -320,7 +320,7 @@ segments:
   - [0x1f75f8, .data, sdk/libmpeg/pack]
   - [0x1f76c0, .data, sdk/libmpeg/defhandler]
   - [0x1f7740, .data, sdk/libipu/ipuinit]
-  - {start: 0x1f77c0, type: o, name: src/sdk/libkernl/RFU000_FullReset.s, section: .data, linker_section_order: .data}
+  - {start: 0x1f77c0, type: o, name: src/sdk/libkernl/klib.s, section: .data, linker_section_order: .data}
   - [0x1f77d0, .data, sdk/libkernl/glue]
   - [0x1f77d8, .data, sdk/libkernl/intr]
   - [0x1f7f80, .data, sdk/libkernl/thread]
@@ -1024,8 +1024,8 @@ segments:
   - {start: 0x278880, type: .bss, vram: 0x37d900, name: sdk/libkernl/iopheap}
   - {start: 0x278880, type: .bss, vram: 0x37dac0, name: sdk/libkernl/eeloadfile}
   - {start: 0x278880, type: .bss, vram: 0x37dd00, name: sdk/libkernl/iopreset}
-  - {start: 0x278880, type: o, vram: 0x37dd80, name: src/sdk/libkernl/_kTLBException.s, section: .bss, linker_section_order: .bss}
-  - {start: 0x278880, type: bss, vram: 0x37dd80, name: sdk/libkernl/_kTLBException, linker_entry: false}
+  - {start: 0x278880, type: o, vram: 0x37dd80, name: src/sdk/libkernl/tlbtrap.s, section: .bss, linker_section_order: .bss}
+  - {start: 0x278880, type: bss, vram: 0x37dd80, name: sdk/libkernl/tlbtrap, linker_entry: false}
   - {start: 0x278880, type: .bss, vram: 0x37efc0, name: sdk/libsdr/sceSdRemoteInit}
   - {start: 0x278880, type: .bss, vram: 0x37f180, name: sdk/libcdvd/CB_DelayTh}
   - {start: 0x278880, type: .bss, vram: 0x37f418, name: sdk/libcdvd/sceCdStInit}

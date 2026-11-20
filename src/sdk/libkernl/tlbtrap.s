@@ -10,8 +10,8 @@
 # Exception entry cannot use the interrupted stack or clobber unsaved GPRs.
 # k0/k1 are reserved; all other nonzero GPRs occupy their register-number slots.
 .macro SAVE_EXCEPTION_CONTEXT
-    lui        $k0, %hi(hstack)
-    addiu      $k0, $k0, %lo(hstack)
+    lui        $k0, %hi(EEREG)
+    addiu      $k0, $k0, %lo(EEREG)
     sq         $at, 0x10($k0)
     sq         $v0, 0x20($k0)
     sq         $v1, 0x30($k0)
@@ -64,8 +64,8 @@ glabel _kTLBException
     mfc0       $a1, $13
     mfc0       $a2, $14
     mfc0       $a3, $8
-    lui        $t0, %hi(hstack)
-    addiu      $t0, $t0, %lo(hstack)
+    lui        $t0, %hi(EEREG)
+    addiu      $t0, $t0, %lo(EEREG)
     lui        $at, %hi(EEEPC)
     sw         $a2, %lo(EEEPC)($at)
     lui        $at, %hi(.Ltlb_dispatch)
@@ -78,6 +78,7 @@ glabel _kTLBException
     mtc0       $at, $12
     sync.p
     eret
+dlabel _xlaunch
 .Ltlb_dispatch:
     lui        $at, %hi(_kTLBRefillHandler)
     lw         $at, %lo(_kTLBRefillHandler)($at)
@@ -115,8 +116,8 @@ glabel _kExitTLBHandler
     ld         $v0, %lo(EERSA)($v0)
     mtsa       $v0
     sync.p
-    lui        $k0, %hi(hstack)
-    addiu      $k0, $k0, %lo(hstack)
+    lui        $k0, %hi(EEREG)
+    addiu      $k0, $k0, %lo(EEREG)
     lq         $at, 0x10($k0)
     lq         $v0, 0x20($k0)
     lq         $v1, 0x30($k0)
@@ -161,8 +162,8 @@ glabel _kDebugException
     mfc0       $a2, $14
     mfc0       $a3, $8
     mfc0       $t0, $23
-    lui        $t1, %hi(hstack)
-    addiu      $t1, $t1, %lo(hstack)
+    lui        $t1, %hi(EEREG)
+    addiu      $t1, $t1, %lo(EEREG)
     lui        $at, %hi(.Ldebug_dispatch)
     addiu      $at, $at, %lo(.Ldebug_dispatch)
     mtc0       $at, $14
@@ -183,7 +184,6 @@ glabel _kDebugException
     addiu     $sp, $sp, %lo(hstack)
     break      1023, 1023
 endlabel _kDebugException
-.balign 16
 
 .section .bss
 .balign 64
@@ -267,4 +267,4 @@ EERL1:
 EERSA:
     .space 0x8
 EEEPC:
-    .space 0x8
+    .space 0x4

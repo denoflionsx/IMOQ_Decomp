@@ -1,14 +1,13 @@
 .include "macro.inc"
 
 .section .data, "wa"
-.balign 8
 dlabel __ps2_klibinfo__
     .ascii "PsIIlibkernl2430"
 
 .set noat
 .set noreorder
 .section .text, "ax"
-.balign 16
+.balign 64
 
 # The signed syscall number goes in v1; argument/result registers pass through.
 .macro EE_SYSCALL name, number

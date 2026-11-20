@@ -32,7 +32,11 @@ images after applying their 42,245 pointer relocations. Separately, 520
 uninitialized fragments occupy 774,834 bytes, and `errno` occupies another
 four bytes of COMMON storage. All 577 storage symbols match retail in address,
 size field, binding and type. The compiler numbers differ on 145 private names.
-Run `python tools/verify_data.py` after a native build to repeat the data and symbol checks.
+Among other named object symbols in the load images, 5,086 match in name,
+address, size, binding, type and visibility. A further 24 differ only in their
+compiler-assigned numbers. Seven entries have other differences, including
+four vtable bindings. Run `python tools/verify_data.py --list` after a native
+build to see the remaining names and attributes.
 
 The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
 All 4,396 function units have their original paths and PC ranges. Decomp-toolkit
@@ -123,6 +127,6 @@ all five images after accounting for the expected address changes. In each
 case all 125,833 relocations and all 4,397 line tables follow their owning
 images, including references between overlays that share an address range.
 
-Hand-written assembly is excluded from both columns. That is 6,708 bytes of main's code: the game's native assembly (crt0, the kernel syscall gates in `RFU000_FullReset`, and the TLB and debug exception entries; 3,212 bytes) and newlib's R5900 `mem*` and `str*` routines, linked from their original assembly sources (3,496 bytes). objdiff's own report counts them: it gives main 883,124 of 886,336 bytes, with only the native assembly unmatched.
+Hand-written assembly is excluded from both columns. That is 6,708 bytes of main's code: the game's native assembly (crt0, the kernel syscall gates in `klib.s`, and the TLB and debug exception entries; 3,212 bytes) and newlib's R5900 `mem*` and `str*` routines, linked from their original assembly sources (3,496 bytes). objdiff's own report counts them: it gives main 883,124 of 886,336 bytes, with only the native assembly unmatched.
 
 The VU microcode is not EE code and is outside these totals: `src/system/ccInitDL.dsm` holds the VU0 and VU1 programs (15,872 bytes with their VIF and DMA framing), which the SDK's `ee-dvp-as` reassembles exactly.

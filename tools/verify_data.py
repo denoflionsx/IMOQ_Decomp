@@ -6,7 +6,7 @@ import json
 import re
 import struct
 import sys
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, namedtuple
 from pathlib import Path
 
 from buildtools.elf_patcher import read_elf
@@ -54,6 +54,57 @@ def storage_symbol(symbol):
 def private_name(name):
     # MWCC numbers its anonymous and local statics. EE GCC uses a dotted suffix.
     return re.sub(r'([$.])\d+$', r'\1#', re.sub(r'^@\d+$', '@#', name))
+
+
+def load_image_objects(native, retail, images, targets, differences):
+    """Compare named object symbols in the load images, including zero-size labels."""
+    Symbol = namedtuple('Symbol', 'name size binding type visibility')
+
+    def inventory(elf, sizes):
+        result = defaultdict(Counter)
+        sections = {index: section.name for index, section in enumerate(elf.iter_sections()) if section.name in images}
+        for symbol in elf.get_section_by_name('.symtab').iter_symbols():
+            image = sections.get(symbol['st_shndx'])
+            name = symbol.name
+            if not image or not name:
+                continue
+            origin = images[image][0]
+            address = symbol['st_value']
+            if not 0 <= address - origin < sizes[image]:
+                continue
+            base, separator, overlay = name.rpartition('$overlay$')
+            if separator and overlay in targets:
+                name = base
+            if re.fullmatch(r'@\d+', name):
+                continue
+            info = symbol['st_info']
+            if info['type'] not in ('STT_FILE', 'STT_SECTION'):
+                attributes = Symbol(name, symbol['st_size'], info['bind'], info['type'], symbol['st_other']['visibility'])
+                result[image, address, private_name(name)][attributes] += 1
+        return result
+
+    expected = inventory(retail, {name: len(original) for name, (_, _, original) in images.items()})
+    actual = inventory(native, {name: len(current) for name, (_, current, _) in images.items()})
+    counts = Counter()
+    for key in sorted(expected.keys() | actual.keys()):
+        left, right = expected[key], actual[key]
+        if not any(symbol.type == 'STT_OBJECT' for symbol in left.keys() | right.keys()):
+            continue
+        shared = left & right
+        counts['identical named load-image object symbols'] += shared.total()
+        left, right = left - shared, right - shared
+        if not left and not right:
+            continue
+        if Counter(row[1:] for row in left.elements()) == Counter(row[1:] for row in right.elements()):
+            counts['load-image symbols with different compiler numbers'] += left.total()
+            continue
+        counts['other named load-image object differences'] += 1
+        if differences is not None:
+            image, address, name = key
+            differences.append(dict(image=image, address=hex(address), name=name,
+                                    retail=[symbol._asdict() for symbol in sorted(left.elements())],
+                                    native=[symbol._asdict() for symbol in sorted(right.elements())]))
+    return counts
 
 
 class ImageSymbols:
@@ -186,7 +237,7 @@ class InputObject:
             yield None, ('COMMON', 0, symbol['st_size'], max(1, symbol['st_value']), ((0, storage_symbol(symbol)),))
 
 
-def verify(repo):
+def verify(repo, differences=None):
     build = repo / 'build'
     manifest = json.loads((build / 'link.json').read_text())
     native_name = manifest['targets']['main']['basename']
@@ -317,14 +368,20 @@ def verify(repo):
         for previous, current in zip(ordered, ordered[1:]):
             require(current[0] >= previous[1], f'{image}: overlapping {previous[2]} and {current[2]}')
     require(totals['initialized bytes'] > 0, 'no initialized compiler data found')
+    totals.update(load_image_objects(native_elf, retail_elf, images, manifest['targets'], differences))
     return totals
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument('--list', action='store_true', help='list named load-image symbols with different attributes or ownership')
+    args = parser.parse_args()
     try:
-        result = verify(parser.parse_args().repo.resolve())
+        differences = [] if args.list else None
+        result = dict(verify(args.repo.resolve(), differences))
+        if differences is not None:
+            result['different named load-image symbols'] = differences
         print(json.dumps(result, indent=2))
     except (VerificationError, OSError, ValueError, KeyError, struct.error) as error:
         sys.exit(f'FAIL: {error}')

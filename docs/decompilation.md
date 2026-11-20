@@ -2914,19 +2914,17 @@ enable state, while the `i` variants only align the endpoints and tail-call
 the cache loop. Compiler-only objects match all six functions without assembly
 fallbacks.
 
-`sdk/libkernl/_kTLBException.s` preserves native TLB/debug exception entry and return.
-It defines its own BSS, as the retail section symbol at `0x37DD80` records: a 4 KiB handler
-stack below `hstack` and the saved-context slots. `SetTLBHandler.c` defines `tlbsrc`,
-the handler pointers, the three TLB entry tables, and `TLBInfo`. The kernel patch images
-`srcfile`, `eenull`, `tlbsrc`, and `osdsrc` are static byte arrays in their C files, as in
-retail's symbol table; each is a program linked at its own kernel address.
-The shared save macro uses `k0` to reach the linked `hstack` context without
-using the interrupted stack; the reserved `k0`/`k1` slots remain unsaved.
-Local continuation labels replace function-plus-offset references when entering
-the handler through `eret`. Context storage and handler tables remain owned by
-their extracted data sections, with symbol relocations retained. Typed m2c
-cannot reconstruct this nonstandard stack and exception-return ABI, so this
-native source receives no C/C++ progress credit.
+`sdk/libkernl/tlbtrap.s` contains the native TLB and debug exception handlers.
+The 4 KiB handler stack ends at `hstack`. The saved registers start at the same
+address under the name `EEREG`. The saved exception PC occupies four bytes.
+The object's 860 text bytes, 4,652 BSS bytes, alignments and all 56 relocation
+sites and targets match the SDK archive. `_xlaunch` is a global, zero-size
+object symbol at text offset `0x100`. The two instructions that set the
+exception return address refer to the local text section at that offset.
+`tlbfunc.c` owns the handler pointers, three TLB entry tables and `TLBInfo`.
+The kernel patch images `srcfile`, `eenull`, `tlbsrc` and `osdsrc` are static
+byte arrays. Each is linked for its own kernel address.
+The native exception handlers are excluded from C/C++ code progress.
 
 `sdk/libm/cos.c` and `sdk/libm/sin.c` restore the double-precision fdlibm wrappers,
 including the nonfinite `x - x` path and the reduced-angle quadrant dispatch.
@@ -2996,7 +2994,7 @@ macros. The typed short return from `sceGszbufaddr` and short half-dimensions
 preserve the retail sign extensions before 64-bit register packing. The
 compiler-only function matches without assembly fallbacks.
 
-`sdk/libkernl/RFU000_FullReset.s` restores the 138 native kernel syscall gates as an
+`sdk/libkernl/klib.s` restores the 138 native kernel syscall gates as an
 ordered `EE_SYSCALL` table. Every gate loads its signed selector into `v1`,
 executes `syscall`, and returns through the original `jr ra`/`nop` sequence
 without changing the argument/result ABI. The patched alarm selectors (`0xFC`,
@@ -3010,7 +3008,7 @@ ordinary wrappers preserve the previous EIE state and the syscall result.
 The four private setup/copy gates retain their actual register-bound ABI,
 and the host `SysEntry` table owns a relocatable pointer to its private `kCopy`.
 
-`QueryIntrContext.c` owns the alarm patch images as byte arrays: `srcfile` is
+`intr.c` owns the alarm patch images as byte arrays: `srcfile` is
 copied to kernel address `0x80076000`, and `eenull` to `0x82000`. Their kernel
 addresses belong to those separate images, so the arrays carry no relocations.
 `InitAlarm` preserves the retail Timer 3 mode-bit `0x100` check, cache flushes,
@@ -3628,7 +3626,7 @@ with the hardware sync/EI primitives.
 
 The Sony profile reproduces all five functions. The
 callback dispatcher returns `int`, as confirmed by its matched definition in
-`sceMpegInit.c`. Declaring it `void` changes the following IPU-control test's
+`mpeg.c`. Declaring it `void` changes the following IPU-control test's
 register allocation even though the caller discards the result. The scoped
 initial quadword count preserves channel-3 setup allocation. Compiled rodata
 owns the private error string; no assembly fallbacks remain.
