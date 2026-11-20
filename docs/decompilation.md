@@ -2074,6 +2074,13 @@ the world and object headers it uses. `gamectrl` and `sobj` get `sysview.h`
 from `syslayer.h`. Removing those five duplicate includes restores seven more
 entries across the three files under the same checks.
 
+The second and third phases of boss 08 use the same coordinate calculation
+at nineteen call sites. `GetOffsetPos` rotates the offset, adds it to the
+target in player coordinates and converts the result back to world coordinates.
+The two phases include one definition in `boss08.h`. The header name is
+inferred. Together the files retain two more types in relative retail order
+and three more when their variables identify them.
+
 Eighteen game sources group their own header, gameplay headers, engine headers
 and platform headers in that order. Together with the `EVENTAREA` and `ccFellow`
 changes, 35 more type entries retain their relative retail order across the game

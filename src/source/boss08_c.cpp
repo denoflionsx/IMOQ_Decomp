@@ -26,6 +26,7 @@
 #include "source/common.h"
 #include "source/bosseff.h"
 #include "source/effect2.h"
+#include "source/boss08.h"
 
 class ccBoss08KillerEye : public ccBoss {
 public:
@@ -159,25 +160,6 @@ typedef char check_size_ccBoss08_c[sizeof(ccBoss08_c) == 0xa4f30 ? 1 : -1];
 #endif
 
 void _RefrectLaserCB(ccChar* ch);
-
-// Returns tpos + (x, 0, z) rotated by d
-static inline void GetOffsetPos(float* out, float* tpos, float d, float x, float z)
-{
-    sceVu0FVECTOR offset;
-    sceVu0FMATRIX mat;
-    sceVu0FVECTOR tposP;
-
-    ZERO_VECTOR(offset);
-    offset[0] = x;
-    offset[2] = z;
-    sceVu0UnitMatrix(mat);
-    sceVu0RotMatrixZ(mat, mat, -1.5707964f);
-    sceVu0RotMatrixZ(mat, mat, d);
-    sceVu0ApplyMatrix(offset, mat, offset);
-    ccTransPosW2P(tposP, tpos);
-    sceVu0AddVector(out, tposP, offset);
-    ccTransPosP2W(out, out);
-}
 
 // Sets cp 2.22 units from tpos along d
 inline void DriftPos(float* cp, float* tpos, float d)
