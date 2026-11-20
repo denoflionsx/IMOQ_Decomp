@@ -1787,13 +1787,18 @@ Writing both selections as conditional expressions preserves the full local
 record, including the ring-buffer pointer's position and register.
 
 All 4,612 compilation units and 4,397 line tables appear in retail order, and
-each line table starts at its retail PC. Thirty tables match byte for byte.
+each line table starts at its retail PC. Thirty-two tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 569 tables match.
+the zero end marker. Under that comparison, 572 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
+
+The three snow position helpers end with an explicit return after setting the
+direction vector. The height clamp in `calcPos` occupies one source row. All
+three helpers reproduce every row address, column and relative line number.
+The `CLOUD` constructor and destructor also reproduce the absolute source lines.
 
 Retail places the five empty `EVENTAREA` drawing methods on consecutive header
 lines 54 through 58 and `ccFellow::Brains` and `Privately` on lines 27 and 29.
@@ -3672,6 +3677,14 @@ an explicitly constructed `pos_type(ftell(file_))` with the period
 and all 135 records that matched with the configured compiler at that point. That experiment
 preserves all 63 file variables in retail order and puts 48 of the 153 types
 in relative order. The configured build puts 63 in relative order.
+
+On the current sources, the ten remaining archive function-record differences
+are all in the end address of the function. At the recorded installation paths,
+the November compiler with explicit `pos_type` returns reproduces 137 of the
+146 records, 140 of 163 text bodies and 98 complete row-address tables.
+It puts 54 of 153 file types in relative order. The normal Wibo build with
+that compiler records host paths and loses the retail source identity of two
+linked function units. The configured build preserves both source identities.
 
 The static initializer comes from the explicit `ctype<wchar_t>` instantiation, whose
 facet id has an empty inline constructor, so `__sinit_iostream.cpp` only sets the

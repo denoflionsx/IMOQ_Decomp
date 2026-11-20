@@ -13,7 +13,6 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 
-#include "libvu0.h"
 #include "math.h"
 
 static inline void SetTransp(ccEff* e, float t)
@@ -28,17 +27,16 @@ static void calcPos(float* pos, float* direc, float range, float speed)
     sceVu0FVECTOR cp;
 
     worldman->GetCenter(cp);
+
     pos[0] = fieldrand(2600);
     pos[1] = fieldrand(2600);
     pos[0] = cp[0] + (pos[0] - 1300.0f);
     pos[1] = cp[1] + (pos[1] - 1300.0f);
     h = worldman->GetHeight(pos[0], pos[1]);
-    if (h < 0.0f) {
-        h = 0.0f;
-    }
-
+    if (h < 0.0f) h = 0.0f;
     pos[2] = 800.0f + h;
     pos[3] = 1.0f;
+
     r = fieldrand((int)range);
     r = (r - range / 2.0f) / 10.0f;
     direc[0] = r;
@@ -49,6 +47,8 @@ static void calcPos(float* pos, float* direc, float range, float speed)
     r = -1.0f * r;
     direc[2] = r * speed;
     direc[3] = 1.0f;
+
+    return;
 }
 
 static void calcPos2(float* pos, float* direc, float range, float speed)
@@ -57,12 +57,15 @@ static void calcPos2(float* pos, float* direc, float range, float speed)
     sceVu0FVECTOR cp;
 
     worldman->GetCenter(cp);
+
     pos[0] = fieldrand(2600);
     pos[1] = fieldrand(2600);
     pos[0] = cp[0] + (pos[0] - 1300.0f);
     pos[1] = cp[1] + (pos[1] - 1300.0f);
     pos[2] = worldman->GetHeight(pos[0], pos[1]);
+
     pos[3] = 1.0f;
+
     r = fieldrand((int)range);
     r = (r - range / 2.0f) / 10.0f;
     direc[0] = r;
@@ -72,19 +75,25 @@ static void calcPos2(float* pos, float* direc, float range, float speed)
     r = fieldrand(3) + 2;
     direc[2] = r * speed;
     direc[3] = 1.0f;
+
+    return;
 }
 
 static void calcPos3(float* base, float* pos, float* direc, float range, float speed)
 {
     float r;
 
+    // The two position samples advance the field RNG.
     pos[0] = fieldrand(300);
     pos[1] = fieldrand(300);
     pos[0] = pos[0] - 150.0f + base[0];
     pos[1] = pos[1] - 150.0f + base[1];
     pos[2] = base[2];
+
     sceVu0CopyVector(pos, base);
+
     pos[3] = 1.0f;
+
     r = fieldrand((int)range);
     r = (r - range / 2.0f) / 10.0f;
     direc[0] = r;
@@ -94,6 +103,8 @@ static void calcPos3(float* base, float* pos, float* direc, float range, float s
     r = fieldrand(3) + 2;
     direc[2] = r * speed;
     direc[3] = 1.0f;
+
+    return;
 }
 
 LENSFLARE::LENSFLARE(ccStream* ccs)
