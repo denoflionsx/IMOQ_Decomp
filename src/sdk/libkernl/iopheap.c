@@ -10,7 +10,7 @@ static sceSifClientData cd __attribute__((aligned(64)));
 static spointer rdata[16] __attribute__((aligned(64)));
 static spointer sdata[16] __attribute__((aligned(64)));
 static LoadRequest _lih_data __attribute__((aligned(64)));
-static int _bind __attribute__((aligned(8))) = -1;
+static int _bind = -1;
 
 int sceSifInitIopHeap(void)
 {

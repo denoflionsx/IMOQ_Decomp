@@ -6,7 +6,7 @@
 #include "deci2.h"
 #include "types.h"
 
-static char userarea[48];
+static char userarea[36];
 
 extern int Deci2Call(int call, void* args);
 

@@ -135,7 +135,7 @@ static unsigned char osdsrc[] = {
     0x02, 0xC4, 0xFF, 0xFF, 0x98, 0x44, 0x07, 0x80,
 };
 
-static SysEntry SysExecPS2Entry[3] = {
+SysEntry SysExecPS2Entry[3] = {
     { 0x5A, kCopy },
     { 0x5B, (void*)0x80074000 },
     { (int)0xFFFFC402, 0 }

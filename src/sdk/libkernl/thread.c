@@ -23,14 +23,6 @@ extern int ChangeThreadPriority(int tid, int priority);
 extern int iSignalSema(int sema);
 extern int kprintf(const char* format, ...);
 
-static __inline__ int iGetThreadId(void)
-{
-    register int result __asm__("$2");
-
-    __asm__ volatile("addiu $3, $0, -0x2F\n\tsyscall" : "=r"(result) : : "$3", "memory");
-    return result;
-}
-
 static void topThread(TopArgs* arg)
 {
     int index;
@@ -89,6 +81,14 @@ int InitThread(void)
     StartThread(topId, &topArg);
     ChangeThreadPriority(GetThreadId(), 1);
     return topId;
+}
+
+static __inline__ int iGetThreadId(void)
+{
+    register int result __asm__("$2");
+
+    __asm__ volatile("addiu $3, $0, -0x2F\n\tsyscall" : "=r"(result) : : "$3", "memory");
+    return result;
 }
 
 int iWakeupThread(int tid)

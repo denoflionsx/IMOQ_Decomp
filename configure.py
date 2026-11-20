@@ -52,13 +52,18 @@ MWCC_UNITS = {
 NEWLIB = dict(compiler='2.96', assembler='2.9-991111', flags='-O2 -G0 -g -fno-builtin')
 GCC_UNITS = {
     'sdk/': dict(compiler='2.9-dtls13010', assembler='2.9-dtls13010', assembler_cpu='5900', flags='-O2 -G0'),
+    'sdk/libdev/': dict(source_directory=True),
+    'sdk/libipu/': dict(source_directory=True),
+    'sdk/libkernl/': dict(source_directory=True),
+    'sdk/libmpeg/': dict(source_directory=True),
+    'sdk/libpad/': dict(source_directory=True),
     'sdk/libc/': NEWLIB,
     'sdk/libgcc/': NEWLIB,
     'sdk/libm/': NEWLIB,
     'sdk/libc/_free_r': dict(flags=NEWLIB['flags'] + ' -fargument-noalias-global'),
     'sdk/libc/abort': dict(flags=NEWLIB['flags'] + ' -fno-optimize-sibling-calls'),
-    'sdk/libkernl/DIntr': dict(flags='-Os -G0'),
-    'sdk/libkernl/SetTLBHandler': dict(flags='-O2 -G0 -fexceptions -fsjlj-exceptions'),
+    'sdk/libkernl/diei': dict(flags='-Os -G0'),
+    'sdk/libkernl/tlbfunc': dict(flags='-O2 -G0 -fexceptions -fsjlj-exceptions'),
     'sdk/libm/fabsf': dict(flags=NEWLIB['flags'] + ' -mcpu=r4000'),
     'sdk/libm/modff': dict(assembler='2.96', assembler_cpu='4000'),
 }
@@ -367,8 +372,9 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
             profile = GCC_TOOLCHAINS[GAS_VERSION if is_gas else gcc['compiler']]
             assembler_profile = GCC_TOOLCHAINS[GAS_VERSION if is_gas else gcc['assembler']]
             variables.update(flags='' if is_gas else gcc['flags'], gcc=profile['compiler'], gcc_cpp=profile['cpp'],
-                             gcc_as=assembler_profile['assembler'], gcc_as_cpu=gcc['assembler_cpu'])
-            dependencies += [profile['compiler'], profile['cpp'], assembler_profile['assembler'], 'tools/buildtools/ee_gcc.py']
+                             gcc_as=assembler_profile['assembler'], gcc_as_cpu=gcc['assembler_cpu'],
+                             source_dir='--source-directory' if gcc.get('source_directory') else '')
+            dependencies += [profile['compiler'], profile['cpp'], assembler_profile['assembler'], 'tools/buildtools/ee_gcc.py', 'tools/buildtools/mwcc_run.py']
         else:
             rule = 'mwcc'
             mwcc = unit_settings(MWCC_UNITS, unit, MWCC_DEFAULT)
@@ -625,6 +631,8 @@ def target_layout(target, basename, entries, linked):
                      '_overlay_group_addresses = .;', 'WRITEW ADDR(.main);',
                      # MWLD needs the declaration before WRITEW; the overlay's section sets the value.
                      f'_{group}_segment_start = 0;', f'WRITEW _{group}_segment_start;', '__data_end = .;', '. = ALIGN(0x10);']
+        if entry.segment.type == '.data' and entry.segment.align:
+            body.append(f'. = ALIGN({entry.segment.align});')
         body.extend(f'{flat_name(obj)} ({section})' for section in selector.split())
         if ctor_entries and entry is ctor_entries[-1]:
             body.append(f'_{target}_static_init_end = .;' if overlay else '__static_init_end = .;')
@@ -784,7 +792,7 @@ def configure(noclean, objdiff, modern):
             ninja.build(prefix_output(prefix), 'mwcc_pch', prefix, implicit=[WIBO, prefix_compiler, 'tools/buildtools/mwcc_run.py'],
                         variables={'compiler': prefix_compiler, 'flags': MWCC_DEFAULT['flags'] + ' -pragma "cats off"'})
         gcc_command = ('$python -m tools.buildtools.ee_gcc --compiler $gcc --cpp $gcc_cpp --assembler $gcc_as '
-                       '--assembler-cpu $gcc_as_cpu --source $in --output $out --raw $raw -- $flags $link_command')
+                       '--assembler-cpu $gcc_as_cpu $source_dir --source $in --output $out --raw $raw -- $flags $link_command')
         ninja.rule('ee_gcc', gcc_command, description='EE GCC $in', depfile='$out.d', deps='gcc')
         ninja.rule('mwld', f'$python -m tools.buildtools.mwld --linker {LINKER} --wibo {WIBO} '
                    '$in', description='MWLD $out')

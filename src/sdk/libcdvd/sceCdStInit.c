@@ -11,7 +11,7 @@ typedef struct {
     /* 0x10 */ sceCdRMode mode;
 } CdStreamRequest; /* size 0x14 */
 
-int stm_status = 0;
+static int stm_status = 0;
 static sceCdRMode dum_mode;
 extern int SCE_CD_debug;
 extern unsigned char _sceCd_ncmdsdata[0x1000];

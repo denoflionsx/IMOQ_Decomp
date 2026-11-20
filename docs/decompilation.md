@@ -213,7 +213,7 @@ Sony's libraries (the Sony profile) build with the DTL-S13010 SDK's GCC
 2.9-ee-991111-01 and its assembler at `-O2 -G0`. newlib's `libc` and `libm` and
 `libgcc` (the newlib profile) build with GCC 2.96-ee-001003-1 at
 `-O2 -G0 -g -fno-builtin`, newlib's own flags, and the assembler of the earlier
-`ee-gcc2.9-991111` release. Six files differ: `DIntr`, `SetTLBHandler`, `abort`,
+`ee-gcc2.9-991111` release. Six files differ: `diei`, `tlbfunc`, `abort`,
 `_free_r` and `fabsf` add a flag, and `modff` takes the 2.96 assembler with R4000
 scheduling. Every unit was compiled with each pinned frontend and assembler:
 the three 2.9 frontends agree on every Sony unit except `sceVu0ApplyMatrix`,
@@ -228,6 +228,12 @@ dependencies while compiling the input. The 176 C objects record their source fi
 All 188 EE GCC objects, including the twelve preprocessed assembly files, are
 byte-identical on repeat builds in the same checkout. Across different checkout
 paths, 109 objects also record their working directory in `.mdebug`.
+The assembler takes `-mabi=eabi`, as in all three pinned GCC drivers. Thirty
+source files in libdev, libipu, libkernl, libmpeg and libpad use the basenames
+recorded in their Sony SDK 2.4.2 archive members. Compiling them in their source
+directories reproduces the archive filenames. Eighteen objects reproduce their
+entire archive members, including the symbol tables, relocations and ECOFF debug
+data. These cover 79,117 bytes.
 EE GCC units have no assembly fallbacks.
 Comparison copies normalize GCC's ELF ABI flags; link copies omit `.mdebug` and
 `.mdebug.eabi64`, which MWLD cannot place. Compiler-only raw objects stay untouched.
@@ -286,7 +292,7 @@ Retail `__unpack_f` flushes exponent-zero inputs to `CLASS_ZERO`, including
 nonzero subnormal fractions. Every nonzero exponent follows the normal-number
 path; the fraction gains seven guard bits and an implicit one at bit 30.
 
-`sdk/libkernl/DIntr.c` reconstructs both interrupt-control entry points with the Sony profile
+`sdk/libkernl/diei.c` reconstructs both interrupt-control entry points with the Sony profile
 at `-Os -G0`. All 96 compiler-emitted bytes match.
 `DIntr` preserves the initial masked status, computes its return flag inside
 the enabled branch, and polls CP0 through a separate block-local value.
@@ -361,7 +367,7 @@ branch alignment; that assembler's R5900 scheduling omits those delays.
 `__kernel_sinf` and `__kernel_cosf` need the same delays, which the newlib
 profile's assembler also emits; with it `modff` differs in one branch target.
 
-`sdk/libkernl/supplement_crt0.c` restores the seven startup-supplement functions with
+`sdk/libkernl/initsys.c` restores the seven startup-supplement functions with
 EE GCC 2.9. Each semaphore has its own chained count initialization. The syscall
 gates bind operands to their kernel ABI registers; `_setup` supplies its call
 number as a register input, allowing that register to hold the table base after
@@ -380,15 +386,14 @@ agrees with the retail `impure_data` symbol.
 The DECI2 wrappers follow the argument-block interface in
 [ps2sdk's DECI2 implementation](https://github.com/ps2dev/ps2sdk/blob/d41ea62946e53d9a0c8788bb9eb8c8faf488b559/ee/kernel/src/deci2.c).
 Their AFL 2.0 attribution is retained, with the license in
-`licenses/AFL-2.0.txt`. Retail reserves 48 bytes for `userarea`; the modern
-ps2sdk implementation reserves 56 bytes and marks that size as uncertain.
-This reconstruction keeps the retail allocation and derives its uncached alias
-from the linked object.
+`licenses/AFL-2.0.txt`. The original SDK archive member reserves 36 bytes for
+`userarea`. The next member, `tty.o`, requires 64-byte alignment for its
+BSS. At the retail addresses that leaves 12 bytes between the two objects.
 
-`sdk/libkernl/setup` owns the early-kernel patch image `osdsrc` as a byte array.
+`sdk/libkernl/libosd` owns the early-kernel patch image `osdsrc` as a byte array.
 It is copied to the fixed kernel execution address `0x80074000`; the kernel
-addresses inside it belong to that separate image. The host syscall table is
-owned by C, with the `kCopy` handler stored as a linked function pointer. The
+addresses inside it belong to that separate image. The SDK exports the 24-byte
+`SysExecPS2Entry` table with a linked pointer to the `kCopy` handler. The
 `PsIIlibsdr` marker after it opens libsdr's data section, so `sceSdRemoteInit.c`
 owns it. The syscall gates retain file scope; the link adapter preserves local
 functions whose names collide with another SDK copy instead of exporting them.
@@ -2896,7 +2901,7 @@ table's start and end derived from the first and last selected entries; layout p
 supplies the trailing zero words.
 Keep unknown references fatal and check every image byte.
 
-The six `sdk/libkernl/_sceSDC` cache functions use EE GCC 2.9. Small inline wrappers
+The six `sdk/libkernl/cache` cache functions use EE GCC 2.9. Small inline wrappers
 express cache operations, `sync`, and CP0 tag reads; the index loops and
 inclusive physical-address checks remain C. Each 64-byte index visits both
 cache ways. The interrupt-safe entry points preserve the original interrupt
@@ -2994,7 +2999,7 @@ without changing the argument/result ABI. The patched alarm selectors (`0xFC`,
 remain unchanged. Typed m2c identifies the syscall as unsupported, so the
 gates stay native source with no C/C++ progress credit.
 
-`sdk/libkernl/QueryIntrContext.c` restores the 14 interrupt-control/alarm functions
+`sdk/libkernl/intr.c` restores the 14 interrupt-control/alarm functions
 with EE GCC 2.9. CP0 status reads and `sync` remain hardware primitives;
 ordinary wrappers preserve the previous EIE state and the syscall result.
 The four private setup/copy gates retain their actual register-bound ABI,
@@ -3016,7 +3021,7 @@ address. The adapted source retains GCC's notice and runtime linking
 exception, with GPL text in `licenses/GPL-2.0.txt`. Compiler-only code matches
 without fallbacks.
 
-`sdk/libdev/sceDevVif0Reset.c` restores all eight VIF0 control functions with the
+`sdk/libdev/devvif0.c` restores all eight VIF0 control functions with the
 Sony profile. The local `Vif0Condition`
 layout is inferred from register reads and stores, rather than a recovered
 DWARF type name. It retains the cycle read before the sync-state check and
@@ -3035,7 +3040,7 @@ originally by G. Haley. GCC reverses the source's forward initialization loop
 into the descending retail stores. Interface declarations remain local to this
 C unit. All eight compiler-only functions match without fallbacks.
 
-`sdk/libkernl/sceSifInitIopHeap.c` restores the six IOP heap RPC functions with EE GCC
+`sdk/libkernl/iopheap.c` restores the six IOP heap RPC functions with EE GCC
 2.9. The requests retain the size/mode/address word order and the load request's
 252-byte, explicitly terminated filename. The binding retry uses an empty
 countdown loop; the compiler inserts its retail pipeline-delay NOPs. Splat's
@@ -3045,7 +3050,7 @@ and initialized binding flag are file-local. The four uninitialized objects
 retain their 64-byte alignment. EE GCC emits each as a local BSS symbol with
 the zero size field present in retail.
 
-`sdk/libdev/sceDevVu0CheckBusy.c` restores the thirteen VU0 control functions with
+`sdk/libdev/devvu0.c` restores the thirteen VU0 control functions with
 EE GCC 2.9. Local COP2 accessors implement the control-register operations.
 The condition getter leaves the vector-register area unchanged; its distinct
 COP2 reads share one C temporary. The setter keeps a separate vector-area
@@ -3056,7 +3061,7 @@ The inferred condition record has a 16-byte-aligned vector area, six control
 words at `0x200`, and 16 halfwords at `0x218`. The pause switch owns its compiled
 jump table in rodata.
 
-`sdk/libipu/setD3_CHCR.c` restores five IPU DMA-control functions with EE GCC 2.9.
+`sdk/libipu/libipu.c` restores five IPU DMA-control functions with EE GCC 2.9.
 The channel-control writers disable CPU interrupts, suspend DMA through the
 separate enable read/write registers, update CHCR, clear the suspend bit, and
 reenable interrupts. Stop/restart preserve the existing `sceIpuDmaEnv` layout;
@@ -3080,11 +3085,12 @@ The pool is therefore a labeled FAKEMATCH: two private constants declared ahead
 of the function and defined after it, which keeps retail's relocatable loads.
 The early underflow expression evaluates `x` before its constant. Compiler-only code and the owned read-only data match without fallbacks.
 
-`sdk/libipu/setD4_CHCR.c` restores IPU initialization and its private channel-control
+`sdk/libipu/ipuinit.c` restores IPU initialization and its private channel-control
 writer with EE GCC 2.9. Typed m2c recovers the command/poll sequence and FIFO
-uploads. The aligned quadword tables retain their bytes and mutable-data
-ownership; volatile table reads preserve the retail reload before every FIFO
-submission, including four reads of the flat non-intra matrix. A word/quadword
+uploads. The two quadword tables `iqval` and `vqval` are local to this file.
+Their alignment and mutable-data placement match the archive. Volatile table
+reads preserve the retail reload before every FIFO submission, including four
+reads of the flat non-intra matrix. A word/quadword
 union initializes those tables without unsupported 128-bit constant arithmetic.
 Its data opens with the `PsIIlibipu` marker. The kernel syscall object exports
 `__ps2_klibinfo__`, which `_lf_bind` and `_sceFsIobSemaMK` read.
@@ -3125,7 +3131,7 @@ retail's exponent-instruction ordering. Retail omits the final `x *= one`, but
 the unused `one` remains in the unit's rodata before the signed-zero table.
 The Sun notice and Ian Lance Taylor conversion attribution are retained.
 
-`sdk/libkernl/sceSifResetIop.c` links the IOP reset, two status queries, and reboot
+`sdk/libkernl/iopreset.c` links the IOP reset, two status queries, and reboot
 command builder from C with EE GCC 2.9. Typed m2c supplies the reset packet,
 DMA descriptor, register handshake, status queries, and reboot command construction. The packet model covers only the known
 `0x68`-byte prefix; the larger BSS allocation and its following region remain
@@ -3146,7 +3152,7 @@ fallbacks remain. Link staging removes unused empty sections from compiler
 objects as well as assembly objects: the now-complete unit otherwise leaves
 an empty `.bss` section that MWLD rejects. Raw objects remain untouched.
 
-`sdk/libkernl/sceResetttyinit.c` restores sixteen terminal, VSync, heap-growth, and
+`sdk/libkernl/glue.c` restores sixteen terminal, VSync, heap-growth, and
 syscall-shim functions. Typed m2c recovers lazy TTY initialization, supported
 descriptors, error results, and the interrupt-preserving heap update. The
 VSync flag and 64-bit timestamp are volatile interrupt mailboxes; this keeps
@@ -3192,7 +3198,7 @@ when the exponent difference exceeds 60. `-fno-builtin` retains
 the `fabsf` call, and the newlib profile's assembler preserves the FPU-transfer
 delays. The complete function links from C.
 
-`sdk/libkernl/topThread.c` restores the kernel's deferred interrupt requests. Typed m2c
+`sdk/libkernl/thread.c` restores the kernel's deferred interrupt requests. Typed m2c
 recovers the 512-entry ring, two-byte operation/argument records, worker
 dispatch, and initialization failure paths. Wake and suspend requests for the
 interrupted thread are queued; requests for another thread use the low-level
@@ -3313,7 +3319,7 @@ and the shared NaN reference resolves to `dpmul`'s read-only record. All three
 functions match with EE GCC 2.96 and link from C. The GNU notice and linking
 exception are retained.
 
-`sdk/libkernl/SetTLBHandler.c` links eighteen of nineteen TLB and debug functions
+`sdk/libkernl/tlbfunc.c` links eighteen of nineteen TLB and debug functions
 from C with the Sony profile and exception flags. Typed m2c supplies vector
 registration, index validation, syscall installation, and the 32 MB mapping
 phases. The
@@ -3351,7 +3357,7 @@ the C object owns the `.rodata` string pool. `sceCdStRead` retains two labeled
 `FAKEMATCH` register bindings: `error` in `s0` and `saved_error` in `s7`. Its
 original lifetime form remains unresolved. `scePrintf` and `sceCdDelayThread`
 follow their owning units' void return and unsigned-short delay declarations.
-`stm_status` and the static dummy mode link from C. The libpad marker at ROM
+`stm_status` and the dummy mode are local to the CD streaming unit. The libpad marker at ROM
 `0x1FA938` opens `_send_to_iop`'s data, keeping the library boundary.
 
 `sdk/libm/__ieee754_asinf.c` reconstructs inverse sine from typed m2c and the
@@ -3395,7 +3401,7 @@ Their 400 bytes match retail; the following object's 16-byte alignment
 supplies the remaining eight bytes of section padding. Code and strings
 link from C without assembly fallbacks.
 
-`sdk/libkernl/QueueInit.c` restores the DECI2 terminal unit from typed m2c. The
+`sdk/libkernl/tty.c` restores the DECI2 terminal unit from typed m2c. The
 256-byte ring, twelve-byte packet header, and 28-byte control record follow
 their retail accesses; the
 [matching SDK reconstruction](https://github.com/denzi-gh/crashwoc-decomp-ps2/blob/main/src/sdk/sce/tty.c)
@@ -3512,7 +3518,7 @@ formula row at a time.
 MWLD 2.4 cannot open an object whose staged name is longer
 than 63 characters, so `configure.py` shortens longer names with a hash prefix.
 
-`sdk/libkernl/_set_sreg.c` reconstructs all sixteen SIF command functions from typed
+`sdk/libkernl/sifcmd.c` reconstructs all sixteen SIF command functions from typed
 m2c and links without function fallbacks. Existing DMA and kernel interfaces provide the surrounding
 context; the
 [SDK reconstruction](https://github.com/denzi-gh/crashwoc-decomp-ps2/blob/main/src/sdk/sce/sifcmd.c)
@@ -3558,8 +3564,8 @@ check word remains private data. All file-local pointers derive from
 linked symbols.
 
 The complete unit owns its `.data` and `.bss`, with no function fallbacks.
-`sceSifInitRpc`'s first data object, `_sceSifInitCheck`, takes the eight-byte
-alignment that supplies the zero word after the check word.
+The original `sifrpc.o` has four-byte data alignment. The retail layout starts
+its data at an eight-byte boundary after the preceding check word.
 
 `sdk/libc/_free_r.c` reconstructs free-list consolidation and heap trimming from
 typed m2c and Doug Lea's public-domain
@@ -3595,7 +3601,7 @@ ELF section symbols put the section start at `tiny` and its end before
 `sdk/libm/__ieee754_fmod`'s `one`; the YAML follows those translation-unit
 boundaries.
 
-`sdk/libmpeg/_doCSC.c` restores all five IPU color-conversion and DMA feeder
+`sdk/libmpeg/csc.c` restores all five IPU color-conversion and DMA feeder
 routines from typed m2c. Partial decoder/reference-image types
 cover the observed buffer, callback-owner, and macroblock-dimension fields.
 The [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libmpeg/csc.c)
@@ -3873,7 +3879,7 @@ template guard. `wchar_type` gives the DWARF's `ctype<w>` mangling. Retail dead-
 the unreferenced id (the DWARF records it and its `id_`, the symbol table does not). The
 adapter discards it likewise: the unit's extracted `.sbss` does not name it.
 
-`sdk/libmpeg/_initSeqAgain.c` reconstructs all nineteen MPEG sequence, reset,
+`sdk/libmpeg/init.c` reconstructs all nineteen MPEG sequence, reset,
 error, and DMA helpers from typed m2c. The partial decoder records cover
 only identified members and explicitly padded unknown ranges. The
 [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libmpeg/init.c)
@@ -3974,7 +3980,7 @@ when the newline is consumed. Write/flush failures preserve the remaining
 residual and set `__SERR`. The newlib profile reproduces the
 entire function exactly; it owns no separate data or read-only section.
 
-`sdk/libmpeg/sceMpegInit.c` reconstructs all thirty-five MPEG public-control,
+`sdk/libmpeg/mpeg.c` reconstructs all thirty-five MPEG public-control,
 callback, arena-allocation, and picture-dispatch routines from typed m2c.
 The [SDK declarations](https://github.com/ethteck/kh1/blob/master/include/sdk/ee/libmpeg.h)
 confirm that callback registration returns the previous callback pointer;
@@ -4070,7 +4076,7 @@ Restoring that type reproduces every instruction with the newlib
 profile. The complete unit links from C, including its private
 256-byte leading-zero lookup table.
 
-`sdk/libkernl/_lf_bind.c` reconstructs all eighteen SIF loadfile routines from typed
+`sdk/libkernl/eeloadfile.c` reconstructs all eighteen SIF loadfile routines from typed
 m2c and the shared RPC interface. The
 [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libkernl/eeloadfile.c)
 corroborates the global request buffer and version-stamp protocol; retail
@@ -4138,7 +4144,7 @@ YAML follows that boundary. There is no separately owned writable
 state: freelists and cached powers remain in `_reent`. Text and the
 constant tables link from C.
 
-`sdk/libkernl/sceSifInitRpc.c` reconstructs all twenty-two SIF RPC routines from
+`sdk/libkernl/sifrpc.c` reconstructs all twenty-two SIF RPC routines from
 typed m2c and links all twenty-two from C, without function fallbacks.
 `sifrpc.h` carries the receive, server, queue, and callback declarations from the
 [SDK interfaces](https://github.com/ethteck/kh1/blob/master/include/sdk/ee/sifrpc.h).
@@ -4205,7 +4211,7 @@ The newlib profile reproduces all `0x690` instruction bytes
 and the private 256-byte lookup table. The negation helper remains inline.
 The entire signed remainder unit links from C.
 
-`sdk/libpad/_send_to_iop.c` reconstructs all thirty libpad routines from typed
+`sdk/libpad/libpad.c` reconstructs all thirty libpad routines from typed
 m2c and the [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libpad/libpad.c).
 The retail command record is 32 bytes, with eight command buffers rather
 than the reference's 64-byte slots. The 128-byte input frame includes the
@@ -4248,7 +4254,7 @@ EE GCC 2.96 reproduces all `0x694` instruction bytes and the private
 256-byte leading-zero table. The entire unit links from C using the
 same shared header configuration as the other division wrappers.
 
-`sdk/libkernl/kputchar.c` reconstructs all eight kernel-printing routines from
+`sdk/libkernl/kprintf.c` reconstructs all eight kernel-printing routines from
 scoped, typed m2c and the
 [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libkernl/kprintf.c).
 The UART polls its transmit status through volatile MMIO; serial output
@@ -4348,7 +4354,7 @@ The newlib profile reproduces both routines exactly:
 128 bin heads and all allocator configuration/statistics data, links
 from C.
 
-`sdk/libmpeg/_type2id.c` reconstructs all eight PSS stream-mapping, demultiplexing,
+`sdk/libmpeg/pack.c` reconstructs all eight PSS stream-mapping, demultiplexing,
 and packet-header routines from typed m2c and the
 [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libmpeg/pack.c).
 It retains the ten stream templates, ring-relative bit positions,
@@ -4570,7 +4576,7 @@ The following `PsIIlibgraph2400` stamp belongs to `sceGsResetGraph`, as
 confirmed by its retail section symbols; it precedes that source's
 `gp` data, with the intervening alignment gap kept in the layout.
 
-`sdk/libkernl/_sceFsIobSemaMK.c` reconstructs the complete 40-routine EE file-I/O
+`sdk/libkernl/filestub.c` reconstructs the complete 40-routine EE file-I/O
 RPC unit from typed m2c, retail assembly, and the
 [ICO filestub reference](https://github.com/nathanialf/ico-pc/blob/main/sce/libkernl/filestub.c).
 Named request views replace the reference's word-indexed command buffer.
@@ -4619,9 +4625,8 @@ The unit owns its `.data`, `.rodata` and `.bss`. `_fs_init` is a plain
 zero-initialized static: GCC 2.9 keeps an explicit `= 0` in `.data`, and an
 explicit section attribute would emit it ahead of `_sceFs_q`. The receive
 packet retains its `0x440` symbol size for interior references.
-`sceSifInitIopHeap`'s first data object, `_bind`, takes the eight-byte alignment
-that supplies the zero word after `_fswildcard`, as the other SDK units' first
-data objects do.
+The `iopheap.o` archive member also has four-byte data alignment. The retail
+layout places its data at an eight-byte boundary after `_fswildcard`.
 
 ## Decimal conversion
 
@@ -4651,7 +4656,7 @@ it is `_REENT_INIT`'s locale name, in `impure.c`'s rodata.
 
 ## Motion compensation and picture decoding
 
-`sdk/libmpeg/_motionComp0.c` reconstructs all 65 entry points from typed m2c, retail
+`sdk/libmpeg/mpc.c` reconstructs all 65 entry points from typed m2c, retail
 assembly, and the [ICO MPEG reference](https://github.com/nathanialf/ico-pc/blob/main/sce/libmpeg/mpc.c).
 The game passes a decoder pointer where the reference uses globals. Typed
 records recover the `0x10C0` decoder, `0x68` reference image, `0x140`

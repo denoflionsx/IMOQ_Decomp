@@ -88,8 +88,8 @@ segments:
   - [0xf030, c, sdk/libgraph/sceGsSyncVCallback]
   - [0xf0d0, c, sdk/libgraph/sceGsSetHalfOffset]
   - [0xf158, c, sdk/libdma/memclr]
-  - [0xfc28, c, sdk/libdev/sceDevVu0CheckBusy]
-  - [0x10038, c, sdk/libdev/sceDevVif0Reset]
+  - [0xfc28, c, sdk/libdev/devvu0]
+  - [0x10038, c, sdk/libdev/devvif0]
   - [0x10368, c, sdk/libpkt/sceGifPkInit]
   - [0x10378, c, sdk/libpkt/sceGifPkReset]
   - [0x10388, c, sdk/libpkt/sceGifPkTerminate]
@@ -101,36 +101,36 @@ segments:
   - [0x10598, c, sdk/libpkt/sceGifPkCloseGifTag]
   - [0x10640, c, sdk/libpkt/sceGifPkAddGsAD]
   - [0x10668, c, sdk/libvu0/sceVu0ApplyMatrix]
-  - [0x113b0, c, sdk/libmpeg/_motionComp0]
-  - [0x16010, c, sdk/libmpeg/_doCSC]
-  - [0x167d0, c, sdk/libmpeg/_sysbitInit]
-  - [0x169e0, c, sdk/libmpeg/_type2id]
-  - [0x177e8, c, sdk/libmpeg/sceMpegInit]
-  - [0x18338, c, sdk/libmpeg/_initSeqAgain]
-  - [0x18e20, c, sdk/libmpeg/_defStopDMA]
-  - [0x18e40, c, sdk/libipu/setD3_CHCR]
-  - [0x191b0, c, sdk/libipu/setD4_CHCR]
+  - [0x113b0, c, sdk/libmpeg/mpc]
+  - [0x16010, c, sdk/libmpeg/csc]
+  - [0x167d0, c, sdk/libmpeg/bit]
+  - [0x169e0, c, sdk/libmpeg/pack]
+  - [0x177e8, c, sdk/libmpeg/mpeg]
+  - [0x18338, c, sdk/libmpeg/init]
+  - [0x18e20, c, sdk/libmpeg/defhandler]
+  - [0x18e40, c, sdk/libipu/libipu]
+  - [0x191b0, c, sdk/libipu/ipuinit]
   - [0x19450, pad]
   - [0x19480, hasm, sdk/libkernl/RFU000_FullReset]
-  - [0x19d20, c, sdk/libkernl/sceResetttyinit]
-  - [0x1a0f0, c, sdk/libkernl/_sceSDC]
-  - [0x1a370, c, sdk/libkernl/QueryIntrContext]
-  - [0x1a6e0, c, sdk/libkernl/topThread]
-  - [0x1aa40, c, sdk/libkernl/sceDeci2Open]
-  - [0x1ac20, c, sdk/libkernl/QueueInit]
-  - [0x1b140, c, sdk/libkernl/kputchar]
-  - [0x1bab8, c, sdk/libkernl/_set_sreg]
-  - [0x1c200, c, sdk/libkernl/sceSifInitRpc]
-  - [0x1d160, c, sdk/libkernl/_sceFsIobSemaMK]
-  - [0x207f8, c, sdk/libkernl/sceSifInitIopHeap]
-  - [0x20af8, c, sdk/libkernl/_lf_bind]
-  - [0x21858, c, sdk/libkernl/sceSifResetIop]
-  - [0x21b08, c, sdk/libkernl/SetTLBHandler]
+  - [0x19d20, c, sdk/libkernl/glue]
+  - [0x1a0f0, c, sdk/libkernl/cache]
+  - [0x1a370, c, sdk/libkernl/intr]
+  - [0x1a6e0, c, sdk/libkernl/thread]
+  - [0x1aa40, c, sdk/libkernl/deci2]
+  - [0x1ac20, c, sdk/libkernl/tty]
+  - [0x1b140, c, sdk/libkernl/kprintf]
+  - [0x1bab8, c, sdk/libkernl/sifcmd]
+  - [0x1c200, c, sdk/libkernl/sifrpc]
+  - [0x1d160, c, sdk/libkernl/filestub]
+  - [0x207f8, c, sdk/libkernl/iopheap]
+  - [0x20af8, c, sdk/libkernl/eeloadfile]
+  - [0x21858, c, sdk/libkernl/iopreset]
+  - [0x21b08, c, sdk/libkernl/tlbfunc]
   - [0x22040, hasm, sdk/libkernl/_kTLBException]
-  - [0x223a0, c, sdk/libkernl/DIntr]
-  - [0x22400, c, sdk/libkernl/supplement_crt0]
-  - [0x22540, c, sdk/libkernl/setup]
-  - [0x226c0, c, sdk/libkernl/TerminateLibrary]
+  - [0x223a0, c, sdk/libkernl/diei]
+  - [0x22400, c, sdk/libkernl/initsys]
+  - [0x22540, c, sdk/libkernl/libosd]
+  - [0x226c0, c, sdk/libkernl/exit]
   - [0x227d0, c, sdk/libsdr/sceSdRemoteInit]
   - [0x22b00, c, sdk/libm/__ieee754_atan2]
   - [0x22e40, c, sdk/libm/__ieee754_fmod]
@@ -208,7 +208,7 @@ segments:
   - [0x2bf80, c, sdk/libcdvd/sceCdGetError]
   - [0x2c018, c, sdk/libcdvd/sceCdStatus]
   - [0x2c0d0, c, sdk/libcdvd/sceCdStInit]
-  - [0x2c5b0, c, sdk/libpad/_send_to_iop]
+  - [0x2c5b0, c, sdk/libpad/libpad]
   - [0x2d948, c, sdk/libmc/sceMcInit]
   - [0x2f1b0, c, sdk/libmsin/sceMSIn_Init]
   - [0x2f448, c, sdk/libc/abort]
@@ -316,30 +316,30 @@ segments:
   - [0x1f7450, .data, sdk/libgraph/sceGsResetPath]
   - [0x1f7470, .data, sdk/libdma/memclr]
   - [0x1f7520, .data, sdk/libvu0/sceVu0ApplyMatrix]
-  - [0x1f7550, .data, sdk/libmpeg/_motionComp0]
-  - [0x1f75f8, .data, sdk/libmpeg/_type2id]
-  - [0x1f76c0, .data, sdk/libmpeg/_defStopDMA]
-  - [0x1f7740, .data, sdk/libipu/setD4_CHCR]
+  - [0x1f7550, .data, sdk/libmpeg/mpc]
+  - [0x1f75f8, .data, sdk/libmpeg/pack]
+  - [0x1f76c0, .data, sdk/libmpeg/defhandler]
+  - [0x1f7740, .data, sdk/libipu/ipuinit]
   - {start: 0x1f77c0, type: o, name: src/sdk/libkernl/RFU000_FullReset.s, section: .data, linker_section_order: .data}
-  - [0x1f77d0, .data, sdk/libkernl/sceResetttyinit]
-  - [0x1f77d8, .data, sdk/libkernl/QueryIntrContext]
-  - [0x1f7f80, .data, sdk/libkernl/topThread]
-  - [0x1f7f88, .data, sdk/libkernl/kputchar]
-  - [0x1f7f90, .data, sdk/libkernl/_set_sreg]
-  - [0x1f7f98, .data, sdk/libkernl/sceSifInitRpc]
-  - [0x1f7fa0, .data, sdk/libkernl/_sceFsIobSemaMK]
-  - [0x1f8038, .data, sdk/libkernl/sceSifInitIopHeap]
-  - [0x1f8040, .data, sdk/libkernl/_lf_bind]
-  - [0x1f8048, .data, sdk/libkernl/SetTLBHandler]
-  - [0x1f8688, .data, sdk/libkernl/supplement_crt0]
-  - [0x1f86a0, .data, sdk/libkernl/setup]
+  - [0x1f77d0, .data, sdk/libkernl/glue]
+  - [0x1f77d8, .data, sdk/libkernl/intr]
+  - [0x1f7f80, .data, sdk/libkernl/thread]
+  - [0x1f7f88, .data, sdk/libkernl/kprintf]
+  - [0x1f7f90, .data, sdk/libkernl/sifcmd]
+  - {start: 0x1f7f98, type: .data, name: sdk/libkernl/sifrpc, align: 8}
+  - [0x1f7fa0, .data, sdk/libkernl/filestub]
+  - {start: 0x1f8038, type: .data, name: sdk/libkernl/iopheap, align: 8}
+  - [0x1f8040, .data, sdk/libkernl/eeloadfile]
+  - [0x1f8048, .data, sdk/libkernl/tlbfunc]
+  - [0x1f8688, .data, sdk/libkernl/initsys]
+  - [0x1f86a0, .data, sdk/libkernl/libosd]
   - [0x1f8e60, .data, sdk/libsdr/sceSdRemoteInit]
   - {start: 0x1f8e78, type: data, name: sdk/libsdr/_sce_sdr_gDMA0CB, linker_entry: false}
   - {start: auto, type: o, name: src/sdk/libsdr/_sce_sdr_gDMA0CB.c, section: .data, linker_section_order: .data}
   - {start: 0x1f8e9c, type: data, name: padding/sdr_callbacks, linker_entry: false}
   - [0x1f8ec0, .data, sdk/libcdvd/CB_DelayTh]
   - [0x1fa930, .data, sdk/libcdvd/sceCdStInit]
-  - [0x1fa938, .data, sdk/libpad/_send_to_iop]
+  - [0x1fa938, .data, sdk/libpad/libpad]
   - [0x1fa980, .data, sdk/libmc/sceMcInit]
   - {start: 0x1fa998, type: data, name: sdk/libc/impure, linker_entry: false}
   - {start: auto, type: o, name: src/sdk/libc/impure.c, section: .data, linker_section_order: .data}
@@ -409,19 +409,19 @@ segments:
   - [0x248a00, .rodata, sdk/libgraph/sceGsSetDefLoadImage]
   - [0x248b20, .rodata, sdk/libgraph/sceGsExecLoadImage]
   - [0x248b58, .rodata, sdk/libdma/memclr]
-  - [0x248b70, .rodata, sdk/libdev/sceDevVu0CheckBusy]
-  - [0x248b88, .rodata, sdk/libmpeg/_motionComp0]
-  - [0x248e50, .rodata, sdk/libmpeg/_doCSC]
-  - [0x248e68, .rodata, sdk/libmpeg/_type2id]
-  - [0x248eb0, .rodata, sdk/libmpeg/sceMpegInit]
-  - [0x248f58, .rodata, sdk/libmpeg/_initSeqAgain]
-  - [0x2490a0, .rodata, sdk/libkernl/topThread]
-  - [0x2490c8, .rodata, sdk/libkernl/QueueInit]
-  - [0x249140, .rodata, sdk/libkernl/kputchar]
-  - [0x2492a0, .rodata, sdk/libkernl/_sceFsIobSemaMK]
-  - [0x249310, .rodata, sdk/libkernl/_lf_bind]
-  - [0x249320, .rodata, sdk/libkernl/sceSifResetIop]
-  - [0x249350, .rodata, sdk/libkernl/SetTLBHandler]
+  - [0x248b70, .rodata, sdk/libdev/devvu0]
+  - [0x248b88, .rodata, sdk/libmpeg/mpc]
+  - [0x248e50, .rodata, sdk/libmpeg/csc]
+  - [0x248e68, .rodata, sdk/libmpeg/pack]
+  - [0x248eb0, .rodata, sdk/libmpeg/mpeg]
+  - [0x248f58, .rodata, sdk/libmpeg/init]
+  - [0x2490a0, .rodata, sdk/libkernl/thread]
+  - [0x2490c8, .rodata, sdk/libkernl/tty]
+  - [0x249140, .rodata, sdk/libkernl/kprintf]
+  - [0x2492a0, .rodata, sdk/libkernl/filestub]
+  - [0x249310, .rodata, sdk/libkernl/eeloadfile]
+  - [0x249320, .rodata, sdk/libkernl/iopreset]
+  - [0x249350, .rodata, sdk/libkernl/tlbfunc]
   - [0x2493d0, .rodata, sdk/libsdr/sceSdRemoteInit]
   - [0x2493f8, .rodata, sdk/libm/__ieee754_atan2]
   - [0x2494a8, .rodata, sdk/libm/__ieee754_fmod]
@@ -446,7 +446,7 @@ segments:
   - [0x24a3d0, .rodata, sdk/libcdvd/sceCdRead]
   - [0x24a3f8, .rodata, sdk/libcdvd/sceCdStatus]
   - [0x24a408, .rodata, sdk/libcdvd/sceCdStInit]
-  - [0x24a528, .rodata, sdk/libpad/_send_to_iop]
+  - [0x24a528, .rodata, sdk/libpad/libpad]
   - [0x24a680, .rodata, sdk/libmc/sceMcInit]
   - {start: 0x24a708, type: rodata, name: sdk/libc/ctype, linker_entry: false}
   - {start: auto, type: o, name: src/sdk/libc/ctype.c, section: .rodata, linker_section_order: .rodata}
@@ -1013,23 +1013,23 @@ segments:
   - {start: 0x278880, type: bss, vram: 0x378e80, name: source/crt0, align: 0x80, linker_entry: false}
   - {start: 0x278880, type: .bss, vram: 0x378fd0, name: system/system}
   - {start: 0x278880, type: .bss, vram: 0x379bc0, name: mw/StaticInitializers}
-  - {start: 0x278880, type: .bss, vram: 0x379c00, name: sdk/libmpeg/_motionComp0}
-  - {start: 0x278880, type: .bss, vram: 0x379e00, name: sdk/libkernl/topThread}
-  - {start: 0x278880, type: .bss, vram: 0x37a610, name: sdk/libkernl/sceDeci2Open}
-  - {start: 0x278880, type: .bss, vram: 0x37a640, name: sdk/libkernl/QueueInit}
-  - {start: 0x278880, type: .bss, vram: 0x37aa00, name: sdk/libkernl/kputchar}
-  - {start: 0x278880, type: .bss, vram: 0x37aa80, name: sdk/libkernl/_set_sreg}
-  - {start: 0x278880, type: .bss, vram: 0x37ad00, name: sdk/libkernl/sceSifInitRpc}
-  - {start: 0x278880, type: .bss, vram: 0x37c540, name: sdk/libkernl/_sceFsIobSemaMK, align: 0x40}
-  - {start: 0x278880, type: .bss, vram: 0x37d900, name: sdk/libkernl/sceSifInitIopHeap}
-  - {start: 0x278880, type: .bss, vram: 0x37dac0, name: sdk/libkernl/_lf_bind}
-  - {start: 0x278880, type: .bss, vram: 0x37dd00, name: sdk/libkernl/sceSifResetIop}
+  - {start: 0x278880, type: .bss, vram: 0x379c00, name: sdk/libmpeg/mpc}
+  - {start: 0x278880, type: .bss, vram: 0x379e00, name: sdk/libkernl/thread}
+  - {start: 0x278880, type: .bss, vram: 0x37a610, name: sdk/libkernl/deci2}
+  - {start: 0x278880, type: .bss, vram: 0x37a640, name: sdk/libkernl/tty}
+  - {start: 0x278880, type: .bss, vram: 0x37aa00, name: sdk/libkernl/kprintf}
+  - {start: 0x278880, type: .bss, vram: 0x37aa80, name: sdk/libkernl/sifcmd}
+  - {start: 0x278880, type: .bss, vram: 0x37ad00, name: sdk/libkernl/sifrpc}
+  - {start: 0x278880, type: .bss, vram: 0x37c540, name: sdk/libkernl/filestub, align: 0x40}
+  - {start: 0x278880, type: .bss, vram: 0x37d900, name: sdk/libkernl/iopheap}
+  - {start: 0x278880, type: .bss, vram: 0x37dac0, name: sdk/libkernl/eeloadfile}
+  - {start: 0x278880, type: .bss, vram: 0x37dd00, name: sdk/libkernl/iopreset}
   - {start: 0x278880, type: o, vram: 0x37dd80, name: src/sdk/libkernl/_kTLBException.s, section: .bss, linker_section_order: .bss}
   - {start: 0x278880, type: bss, vram: 0x37dd80, name: sdk/libkernl/_kTLBException, linker_entry: false}
   - {start: 0x278880, type: .bss, vram: 0x37efc0, name: sdk/libsdr/sceSdRemoteInit}
   - {start: 0x278880, type: .bss, vram: 0x37f180, name: sdk/libcdvd/CB_DelayTh}
   - {start: 0x278880, type: .bss, vram: 0x37f418, name: sdk/libcdvd/sceCdStInit}
-  - {start: 0x278880, type: .bss, vram: 0x37f440, name: sdk/libpad/_send_to_iop}
+  - {start: 0x278880, type: .bss, vram: 0x37f440, name: sdk/libpad/libpad}
   - {start: 0x278880, type: .bss, vram: 0x37f700, name: sdk/libmc/sceMcInit}
   - {start: 0x278880, type: .bss, vram: 0x380d00, name: system/libcc3d}
   - {start: 0x278880, type: .bss, vram: 0x380e50, name: system/libccs}

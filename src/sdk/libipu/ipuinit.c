@@ -9,7 +9,7 @@ typedef union {
 
 static char __ps2_libinfo__[16] = "PsIIlibipu  2400";
 
-volatile IpuQuadword iqval[5] = {
+static volatile IpuQuadword iqval[5] = {
     { { 0x13101008, 0x16161310, 0x16161616, 0x1B1A181A } },
     { { 0x1A1A1B1B, 0x1B1B1A1A, 0x1D1D1D1B, 0x1D222222 } },
     { { 0x1B1B1D1D, 0x20201D1D, 0x26252222, 0x22232325 } },
@@ -17,7 +17,7 @@ volatile IpuQuadword iqval[5] = {
     { { 0x10101010, 0x10101010, 0x10101010, 0x10101010 } },
 };
 
-volatile IpuQuadword vqval[2] = {
+static volatile IpuQuadword vqval[2] = {
     { { 0x04210000, 0x03E00842, 0x14A51084, 0x1CE718C6 } },
     { { 0x2529001F, 0x7C00294A, 0x35AD318C, 0x39CE7FFF } },
 };

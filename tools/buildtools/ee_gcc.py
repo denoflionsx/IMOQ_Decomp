@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Compile C, or preprocess `.S`, with the pinned EE GCC and assembler."""
 import argparse
+import os
+import shlex
 import subprocess
 import tempfile
 from pathlib import Path
 
 from tools.setup import GCC_TOOLCHAINS, file_matches
 from .elf_patcher import fix
+from .mwcc_run import write_depfile
 
 
 def main():
@@ -15,6 +18,7 @@ def main():
     parser.add_argument('--cpp', required=True)
     parser.add_argument('--assembler', required=True)
     parser.add_argument('--assembler-cpu', choices=('4000', '5900'), default='5900')
+    parser.add_argument('--source-directory', action='store_true', help='compile under the basename recorded in the SDK object')
     parser.add_argument('--source', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--raw', required=True, type=Path)
@@ -38,24 +42,27 @@ def main():
         output.parent.mkdir(parents=True, exist_ok=True)
     cpp_flags = ['-D' + define for define in profile['cpp_defines']]
     cpp_flags.extend(flag for flag in flags if flag.startswith('-D'))
-    cpp_flags.extend(('-DM2CTX', '-Iinclude'))
+    working_directory = args.source.parent if args.source_directory else Path('.')
+    source = args.source.name if args.source_directory else args.source
+    cpp_flags.extend(('-DM2CTX', '-I' + os.path.relpath('include', working_directory)))
     flags = [flag for flag in flags if not flag.startswith('-D')]
     if args.source.suffix == '.S':
-        frontend = [args.cpp, '-lang-asm', *cpp_flags]
+        frontend = [Path(args.cpp).resolve(), '-lang-asm', *cpp_flags]
         output_option = []
     else:
         # The period GCC driver passes C source directly to cc1, which records its name in .mdebug.
-        frontend = [args.compiler, '-quiet', *cpp_flags, *flags]
+        frontend = [Path(args.compiler).resolve(), '-quiet', *cpp_flags, *flags]
         output_option = ['-o']
     with tempfile.TemporaryDirectory(dir=args.raw.parent) as temporary:
         directory = Path(temporary).relative_to(Path.cwd())
         depfile = directory / 'source.d'
         assembly = directory / 'source.s'
         raw = directory / 'source.o'
-        subprocess.run([*frontend, '-MMD', str(depfile), str(args.source), *output_option, str(assembly)], check=True)
+        subprocess.run([*frontend, '-MMD', depfile.resolve(), source, *output_option, assembly.resolve()],
+                       cwd=working_directory, check=True)
         dependencies = depfile.read_text()
         assembler_flags = ['-g'] if '-g' in flags else []
-        subprocess.run([args.assembler, '-EL', '-mcpu=' + args.assembler_cpu, '-mips3', '-G0', *assembler_flags,
+        subprocess.run([args.assembler, '-EL', '-mcpu=' + args.assembler_cpu, '-mips3', '-G0', '-mabi=eabi', *assembler_flags,
                         '-o', str(raw), str(assembly)], check=True)
         original = raw.read_bytes()
     # Raw keeps the vendor ABI flags; the output is normalized for GNU tools.
@@ -63,8 +70,13 @@ def main():
     fix(normalized)
     args.raw.write_bytes(original)
     args.output.write_bytes(normalized)
-    target = str(args.output).replace('$', '$$').replace('#', r'\#').replace(' ', r'\ ')
-    Path(str(args.output) + '.d').write_text(target + ':' + dependencies.partition(':')[2])
+    if args.source_directory:
+        # GCC writes prerequisites relative to its working directory. Ninja runs from the project root.
+        inputs = shlex.split(dependencies.partition(':')[2].replace('\\\n', ' '))
+        write_depfile(args.output, {Path(os.path.normpath(working_directory / path)) for path in inputs})
+    else:
+        target = str(args.output).replace('$', '$$').replace('#', r'\#').replace(' ', r'\ ')
+        Path(str(args.output) + '.d').write_text(target + ':' + dependencies.partition(':')[2])
 
 
 if __name__ == '__main__':

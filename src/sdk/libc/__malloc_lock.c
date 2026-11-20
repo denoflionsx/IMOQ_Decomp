@@ -3,7 +3,7 @@
 struct _reent;
 extern int __sce_sema_id;
 
-int __malloc_lock_owner = -1;
+static int __malloc_lock_owner = -1;
 static int call_count = 0;
 
 void __malloc_lock(struct _reent* ptr)
