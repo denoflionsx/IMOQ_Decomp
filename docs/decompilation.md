@@ -1903,14 +1903,13 @@ For `spcchat`, `LvUpPar` and `fetbl`, the bucket offsets that would reproduce
 each unit's retail order have no common value. The original source command-line
 paths also leave those three type sequences unchanged.
 
-With the current sources, 13 of 213 files already have the retail type order.
-Only `evWav1.cpp` has every type and reference in the right circular order
-with a different starting point. Moving its first 59 type entries to the end
-aligns all 77 records and all 76 variable references in a diagnostic comparison.
-For 193 files, rotating the type list through every possible starting point
-cannot reproduce the records and references. The other six files have missing
-types. A uniform change to the starting bucket alone cannot explain these
-199 differences.
+Thirteen of the 213 files emit the complete retail type order. Two more emit
+every type and reference in the right circular order. In a diagnostic
+comparison, moving the first 59 type entries of `evWav1.cpp` to the end aligns
+all 77 records and all 76 variable references. Moving the first eight entries
+of `snddtbl.cpp` to the end aligns all 31 records and all 30 variable references.
+For 192 files, testing every possible starting point still leaves differences
+in the records or references. The other six files have missing types.
 
 The party-chat table has 19 character rows and up to three wordings per row.
 `ccAI::MessageIndex` uses the last row for character 1's alternate dialogue.
@@ -1940,6 +1939,15 @@ copies into `ccSnd->sqtbl`. Naming that dimension across its 15 tables restores
 three more of the file's 42 types to relative retail order, bringing it to 28.
 One more type also matches when identified by the variables that refer to it.
 Only the debug section and its relocations change in the compiler object.
+
+`snddtbl.cpp` starts with the three integers for the common sound-effect bank
+in `SNDDATA.BIN`. The sequence banks that follow use `SQ_LOAD`, which holds
+a file offset and five byte counts. The 136 unused entries have an offset of
+`-1`, which `ccSndSQLoad` checks before loading the bank. Defining the common
+bank before including the sequence layout puts
+`SQ_LOAD` between the `typeK` and `sqDataField` arrays in the compiler's type
+list, as in retail. The loader's common-bank fields occupy indices 0 through 2
+for the file offset, header size and sample size.
 
 The event manager divides a group number by 50 to select a script bank and uses
 the remainder to index it. `evtbl.cpp` uses that capacity for the eight main
@@ -2074,6 +2082,12 @@ reproduced 12 complete file type graphs and 9,781 entries in relative order.
 The January plug-in reproduced five graphs and 9,152 entries, and the November
 plug-in reproduced five graphs and 9,155 entries. The four outstanding
 function records still differed in both sets of compiler objects.
+
+An isolated build omitted the 493 reconstructed `check_size_` assertions in
+159 source files and headers while preserving the source line numbers. All five
+image hashes and the function and line-table match counts held. Complete ordered
+file graphs fell from 13 to six and type entries in relative order fell from
+9,798 to 9,293 on that revision.
 
 The fountain ranks (`fetbl`), item parameters (`itemtbl`), `itemlist` and
 `trapitemlist` include the public declarations for the tables they define.

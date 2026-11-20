@@ -651,16 +651,16 @@ int ccSndCommSeLoad()
 
     sceSifInitIopHeap();
     data = commseTbl;
-    seHDaddrTop = (spointer)sceSifAllocIopHeap(commseTbl[1]);
+    seHDaddrTop = (spointer)sceSifAllocIopHeap(commseTbl[CommonSeHeaderSize]);
     if (seHDaddrTop < 0) {
         return -1;
     }
 
     strcpy(dataLoad.fileName, "\\DATA\\SNDDATA.BIN;1");
     dataLoad.iopAddr = seHDaddrTop;
-    dataLoad.ofs = data[0];
-    dataLoad.hdSize = data[1];
-    dataLoad.bdSize = data[2];
+    dataLoad.ofs = data[CommonSeOffset];
+    dataLoad.hdSize = data[CommonSeHeaderSize];
+    dataLoad.bdSize = data[CommonSeBodySize];
     dataLoad.spuAddr = 0x5010;
     ccSndCmd(0x9210, (spointer)&dataLoad);
     SetLoadFlag(1, ccSnd);
@@ -836,7 +836,7 @@ int ccSndSQLoad(int param)
     dataLoad.hdSize = sqData->hdSize;
     dataLoad.sqSize = sqData->sqSize1 + sqData->sqSize2 + sqData->sqSize3;
     dataLoad.bdSize = sqData->bdSize;
-    dataLoad.spuAddr = commseTbl[2] + 0x5020;
+    dataLoad.spuAddr = commseTbl[CommonSeBodySize] + 0x5020;
     ccSndCmd(0x9310, (spointer)&dataLoad);
     SetLoadFlag(1, ccSnd);
     while (1) {
@@ -1270,7 +1270,7 @@ void ccSndChangeData(WaveData* wave, int oldNum)
     dataLoad.hdSize = sqData->hdSize;
     dataLoad.sqSize = sqData->sqSize1 + sqData->sqSize2 + sqData->sqSize3;
     dataLoad.bdSize = sqData->bdSize;
-    dataLoad.spuAddr = commseTbl[2] + 0x5020;
+    dataLoad.spuAddr = commseTbl[CommonSeBodySize] + 0x5020;
     ccSndCmd(0x9310, (spointer)&dataLoad);
     SetLoadFlag(1, ccSnd);
     while (1) {
