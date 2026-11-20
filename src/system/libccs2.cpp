@@ -3519,8 +3519,9 @@ void ccAnm::GetSubstAdrs(const char* name, ccSubstSearchResult* result)
 {
     ccSearchChunkName tmp;
     int i;
-
     ccSetSearchChunkName(tmp, name);
+
+    // A wildcard can select several entries. SetTbl keeps each substitute address once.
     for (i = 0; i < anmChunk->indexNum; i++) {
         if (ccMatchIndex(tmp, anmChunk->indexTbl[i].index)) {
             result->SetTbl(anmIndex[i].subst, anmIndex[i].ccstag);
@@ -3532,8 +3533,9 @@ void* ccAnm::GetSubstAdrsF(const char* name, bool f)
 {
     ccSearchChunkName tmp;
     int i;
-
     ccSetSearchChunkName(tmp, name);
+
+    // Index order determines which substitute a wildcard returns.
     for (i = 0; i < anmChunk->indexNum; i++) {
         if (ccMatchIndex(tmp, anmChunk->indexTbl[i].index)) {
             return anmIndex[i].subst;
@@ -3541,9 +3543,9 @@ void* ccAnm::GetSubstAdrsF(const char* name, bool f)
     }
 
     if (f == false) {
+        // Required lookups halt when no substitute matches.
         ccHalt();
     }
-
     return 0;
 }
 
@@ -3612,7 +3614,6 @@ void ccAnm::HitDisable()
 void ccAnm::SetHitMatrix()
 {
     int i;
-
     for (i = 0; i < anmChunk->indexNum; i++) {
         switch (anmIndex[i].ccstag) {
         case 0x100:

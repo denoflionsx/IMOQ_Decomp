@@ -1905,11 +1905,14 @@ void BOOK::PadControl02()
 
 void BOOK::CheckItemGet03()
 {
-    if (!isSubWinOpen && wait == 1) {
-        GetBookItem(Book30Item, checkValue[0], type, 1);
-        GetBookItem(Book32Item, checkValue[2], type, 2);
-        GetBookItem(Book31Item, checkValue[1], type, 0);
-        GetBookItem(Book33Item, checkValue[3], type, 3);
+    if (!isSubWinOpen) {
+        if (wait == 1) {
+            GetBookItem(Book30Item, checkValue[0], type, 1);
+            GetBookItem(Book32Item, checkValue[2], type, 2);
+
+            GetBookItem(Book31Item, checkValue[1], type, 0);
+            GetBookItem(Book33Item, checkValue[3], type, 3);
+        }
     }
 }
 
@@ -2006,11 +2009,12 @@ void BOOK::PadControl03()
                                 ScrollTo(&scrollInfo, i);
                             }
                         }
-                    }
-                    else if ((ccSys->pad[0].push & 0x1000) && sel) {
-                        keyWait = 2;
-                        ccSeOn(0x11);
-                        sel--;
+                    } else if (ccSys->pad[0].push & 0x1000) {
+                        if (sel) {
+                            keyWait = 2;
+                            ccSeOn(0x11);
+                            sel--;
+                        }
                     }
                 }
                 else {
@@ -2028,8 +2032,7 @@ void BOOK::PadControl03()
                         if (i != -1) {
                             ScrollTo(&scrollInfo, i);
                         }
-                    }
-                    else if (ccSys->pad[0].repeat & 0x1000) {
+                    } else if (ccSys->pad[0].repeat & 0x1000) {
                         i = PrevChar(charData, scrollInfo.allIndex - 1);
                         ccSeOn(0x11);
                         if (i != -1) {
@@ -2059,9 +2062,11 @@ void BOOK::PadControl03()
 
 void BOOK::CheckItemGet04()
 {
-    if (!isSubWinOpen && wait == 1) {
-        GetBookItem(Book40Item, checkValue[0], type, 0);
-        GetBookItem(Book41Item, checkValue[1], type, 1);
+    if (!isSubWinOpen) {
+        if (wait == 1) {
+            GetBookItem(Book40Item, checkValue[0], type, 0);
+            GetBookItem(Book41Item, checkValue[1], type, 1);
+        }
     }
 }
 
@@ -2127,11 +2132,12 @@ void BOOK::PadControl04()
                                 ScrollTo(&scrollInfo, i);
                             }
                         }
-                    }
-                    else if ((ccSys->pad[0].direct & 0x1000) && sel) {
-                        keyWait = 2;
-                        ccSeOn(0x11);
-                        sel--;
+                    } else if (ccSys->pad[0].direct & 0x1000) {
+                        if (sel) {
+                            keyWait = 2;
+                            ccSeOn(0x11);
+                            sel--;
+                        }
                     }
                 }
                 else {
@@ -2148,8 +2154,7 @@ void BOOK::PadControl04()
                         if (i != -1) {
                             ScrollTo(&scrollInfo, i);
                         }
-                    }
-                    else if (ccSys->pad[0].repeat & 0x1000) {
+                    } else if (ccSys->pad[0].repeat & 0x1000) {
                         i = PrevEnemy(enemyData, scrollInfo.allIndex - 1);
                         ccSeOn(0x11);
                         if (i != -1) {
@@ -2221,11 +2226,12 @@ void BOOK::PadControl05()
                             ScrollTo(&scrollInfo, i);
                         }
                     }
-                }
-                else if ((ccSys->pad[0].direct & 0x1000) && sel) {
-                    keyWait = 2;
-                    ccSeOn(0x11);
-                    sel--;
+                } else if (ccSys->pad[0].direct & 0x1000) {
+                    if (sel) {
+                        keyWait = 2;
+                        ccSeOn(0x11);
+                        sel--;
+                    }
                 }
             }
             else if (ccSys->pad[0].repeat & 0x4000) {
@@ -2235,8 +2241,7 @@ void BOOK::PadControl05()
                 if (i != -1) {
                     ScrollTo(&scrollInfo, i);
                 }
-            }
-            else if (ccSys->pad[0].repeat & 0x1000) {
+            } else if (ccSys->pad[0].repeat & 0x1000) {
                 i = PrevChar(charData, scrollInfo.allIndex - 1);
                 ccSeOn(0x11);
                 if (i != -1) {
@@ -2307,13 +2312,15 @@ void BOOK::CheckItemGet07()
 
 void BOOK::CheckItemGet08()
 {
-    if (wait == 1 && isSubWinOpen) {
-        if (isSubWinOpen == 1) {
-            GetBookItem(Book80Item, checkValue[0], type, 0);
-        }
-        else {
-            GetBookItem(Book81Item, checkValue[0], type, 1);
-            GetBookItem(Book82Item, checkValue[1], type, 2);
+    if (wait == 1) {
+        if (isSubWinOpen) {
+            if (isSubWinOpen == 1) {
+                GetBookItem(Book80Item, checkValue[0], type, 0);
+            }
+            else {
+                GetBookItem(Book81Item, checkValue[0], type, 1);
+                GetBookItem(Book82Item, checkValue[1], type, 2);
+            }
         }
     }
 }
@@ -2377,6 +2384,15 @@ static inline int PrevFood(int n)
     return -1;
 }
 
+static inline void InitScroll(SCROLL_INFO* s, int page_count, int all_count)
+{
+    s->pageIndexNum = page_count;
+    s->allIndexNum = all_count;
+    s->pageIndex = 0;
+    s->allIndex = 0;
+    s->pageTop = 0;
+}
+
 void BOOK::PadControl08()
 {
     int i;
@@ -2389,10 +2405,11 @@ void BOOK::PadControl08()
                     ccSeOn(0x11);
                     sel++;
                 }
-            }
-            else if ((ccSys->pad[0].push & 0x1000) && sel) {
-                ccSeOn(0x11);
-                sel--;
+            } else if (ccSys->pad[0].push & 0x1000) {
+                if (sel) {
+                    ccSeOn(0x11);
+                    sel--;
+                }
             }
 
             if (ccSys->pad[0].push & saveData->assignPADok) {
@@ -2407,11 +2424,7 @@ void BOOK::PadControl08()
                 else {
                     sel = 0;
                     win->InitCursol(0);
-                    scrollInfo.pageIndexNum = 8;
-                    scrollInfo.allIndexNum = 16;
-                    scrollInfo.pageIndex = 0;
-                    scrollInfo.allIndex = 0;
-                    scrollInfo.pageTop = 0;
+                    InitScroll(&scrollInfo, 8, 16);
                     ccSeOn(0x10);
                     BookOfs[type * 3] = 40;
                     BookOfs[type * 3 + 1] = 17;
@@ -2474,11 +2487,12 @@ void BOOK::PadControl08()
                             ScrollTo(&scrollInfo, i);
                         }
                     }
-                }
-                else if ((ccSys->pad[0].direct & 0x1000) && sel) {
-                    keyWait = 2;
-                    ccSeOn(0x11);
-                    sel--;
+                } else if (ccSys->pad[0].direct & 0x1000) {
+                    if (sel) {
+                        keyWait = 2;
+                        ccSeOn(0x11);
+                        sel--;
+                    }
                 }
             }
             else {
@@ -2502,8 +2516,7 @@ void BOOK::PadControl08()
                     if (i != -1) {
                         ScrollTo(&scrollInfo, i);
                     }
-                }
-                else if (ccSys->pad[0].repeat & 0x1000) {
+                } else if (ccSys->pad[0].repeat & 0x1000) {
                     i = PrevFood(scrollInfo.allIndex - 1);
                     ccSeOn(0x11);
                     if (i != -1) {

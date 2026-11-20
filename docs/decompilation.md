@@ -1653,6 +1653,13 @@ the event manager. Keeping the reward index in `num` during the increment
 and returning success through `flag` reproduces both locals and all 27 line
 addresses. Those uses of the two locals are inferred.
 
+The reward checks for Books III, IV and VIII test the subwindow state and
+wait counter on separate branches. All three reproduce every row address.
+The first two also reproduce the relative source lines. In four book input
+handlers the button press and selection have separate rows. Book VIII sets up
+the scroll counts and resets the selection in a single row when opening its
+16-entry list. The name `InitScroll` is inferred.
+
 Twenty-two enemy teardown functions keep the null check before deleting a
 resource. A shared scalar-delete helper removes 44 extra line rows and
 reproduces every row address in all 22 functions. The source lines are
@@ -1783,7 +1790,7 @@ All 4,612 compilation units and 4,397 line tables appear in retail order, and
 each line table starts at its retail PC. Twenty-nine tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 554 tables match.
+the zero end marker. Under that comparison, 559 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
