@@ -3,11 +3,11 @@
 #ifndef MSL_LIB_STREAMBUF
 #define MSL_LIB_STREAMBUF
 
-#include "msl/iosfwd"
-#include "msl/algorithm"
-#include "msl/string"
-#include "msl/ios"
-#include "msl/localeimp"
+#include "iosfwd"
+#include "algorithm"
+#include "string"
+#include "ios"
+#include "localeimp"
 
 namespace std {
 template <class charT, class traits> class basic_streambuf {

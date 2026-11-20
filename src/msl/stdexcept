@@ -3,9 +3,9 @@
 #ifndef MSL_LIB_STDEXCEPT
 #define MSL_LIB_STDEXCEPT
 
-#include "msl/exception"
-#include "msl/MSLstring.h"
-#include "msl/stringfwd"
+#include "exception"
+#include "MSLstring.h"
+#include "stringfwd"
 
 #ifdef __MWERKS__
 #pragma options align=native
@@ -100,6 +100,66 @@ public:
     {
     }
 }; /* size 0xC */
+class runtime_error : public exception {
+public:
+    explicit runtime_error(const char* message)
+        : what_(message)
+    {
+    }
+
+    explicit runtime_error(const string& message)
+        : what_(message)
+    {
+    }
+
+    virtual const char* what() const throw()
+    {
+        return what_.c_str();
+    }
+
+private:
+    _MSLstring what_;
+};
+
+class range_error : public runtime_error {
+public:
+    explicit range_error(const char* message)
+        : runtime_error(message)
+    {
+    }
+
+    explicit range_error(const string& message)
+        : runtime_error(message)
+    {
+    }
+};
+
+class overflow_error : public runtime_error {
+public:
+    explicit overflow_error(const char* message)
+        : runtime_error(message)
+    {
+    }
+
+    explicit overflow_error(const string& message)
+        : runtime_error(message)
+    {
+    }
+};
+
+class underflow_error : public runtime_error {
+public:
+    explicit underflow_error(const char* message)
+        : runtime_error(message)
+    {
+    }
+
+    explicit underflow_error(const string& message)
+        : runtime_error(message)
+    {
+    }
+};
+
 }
 
 #ifdef __MWERKS__

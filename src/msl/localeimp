@@ -2,9 +2,9 @@
 #ifndef MSL_LIB_LOCALEIMP
 #define MSL_LIB_LOCALEIMP
 
-#include "msl/vector"
-#include "msl/string"
-#include "msl/RefCountedPtrArray.h"
+#include "vector"
+#include "string"
+#include "RefCountedPtrArray.h"
 
 namespace std {
 template <class charT> class ctype;

@@ -2,7 +2,7 @@
 #ifndef MSL_LIB_CTYPE
 #define MSL_LIB_CTYPE
 
-#include "msl/localeimp"
+#include "localeimp"
 
 namespace std {
 class ctype_base {

@@ -3,11 +3,11 @@
 #ifndef MSL_LIB_OSTREAM
 #define MSL_LIB_OSTREAM
 
-#include "msl/iosfwd"
-#include "msl/ios"
-#include "msl/streambuf"
-#include "msl/localeimp"
-#include "msl/ctype"
+#include "iosfwd"
+#include "ios"
+#include "streambuf"
+#include "localeimp"
+#include "ctype"
 
 namespace std {
 template <class charT, class traits> class basic_ostream : virtual public basic_ios<charT, traits> {
@@ -21,9 +21,8 @@ public:
         explicit sentry(basic_ostream& os);
         ~sentry()
         {
-            if (!os_.fail() && (os_.flags() & ios_base::unitbuf) && !uncaught_exception_) {
+            if (!os_.fail() && (os_.flags() & ios_base::unitbuf) && !uncaught_exception_)
                 os_.flush();
-            }
         }
 
         /* 0x0 */ bool ok_;
@@ -40,30 +39,31 @@ basic_ostream<charT, traits>::sentry::sentry(basic_ostream& os)
     , uncaught_exception_(false)
     , os_(os)
 {
-    try {
-        if (os_.good()) {
-            if (os_.tie() != 0) {
+#ifndef _MSL_NO_EXCEPTIONS
+    try
+    {
+#endif
+        if (os_.good())
+        {
+            if (os_.tie() != 0)
                 os_.tie()->flush();
-            }
-            if (os_.good()) {
+            if (os_.good())
                 ok_ = true;
-            }
-            else {
+            else
                 os_.setstate(ios_base::failbit);
-            }
         }
-        else {
+        else
             os_.setstate(ios_base::failbit);
-        }
+#ifndef _MSL_NO_EXCEPTIONS
     }
-    catch (...) {
-        if (!(os_.rdstate() & ios_base::failbit)) {
+    catch (...)
+    {
+        if (!(os_.rdstate() & ios_base::failbit))
             os_.state() |= ios_base::badbit;
-        }
-        if (os_.exceptions() & os_.rdstate()) {
+        if (os_.exceptions() & os_.rdstate())
             throw;
-        }
     }
+#endif
 }
 
 template <class charT, class traits> inline basic_ostream<charT, traits>::basic_ostream()
@@ -80,22 +80,26 @@ template <class charT, class traits> basic_ostream<charT, traits>& basic_ostream
 {
     sentry ok(*this);
     ok.uncaught_exception_ = true;
-    if (this->rdbuf() != 0) {
+    if (this->rdbuf() != 0)
+    {
         bool failed = false;
-        try {
-            if (this->rdbuf()->pubsync() == -1) {
+#ifndef _MSL_NO_EXCEPTIONS
+        try
+        {
+#endif
+            if (this->rdbuf()->pubsync() == -1)
                 failed = true;
-            }
+#ifndef _MSL_NO_EXCEPTIONS
         }
-        catch (...) {
+        catch (...)
+        {
             this->state() |= ios_base::badbit;
-            if (this->exceptions() & ios_base::badbit) {
+            if (this->exceptions() & ios_base::badbit)
                 throw;
-            }
         }
-        if (failed) {
+#endif
+        if (failed)
             this->setstate(ios_base::badbit);
-        }
     }
     return *this;
 }

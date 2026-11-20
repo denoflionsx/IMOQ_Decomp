@@ -2,8 +2,8 @@
 #ifndef MSL_LIB_LOCALE
 #define MSL_LIB_LOCALE
 
-#include "msl/localeimp"
-#include "msl/ctype"
-#include "msl/codecvt"
+#include "localeimp"
+#include "ctype"
+#include "codecvt"
 
 #endif

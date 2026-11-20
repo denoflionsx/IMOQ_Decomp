@@ -3,14 +3,14 @@
 #ifndef MSL_LIB_IOS
 #define MSL_LIB_IOS
 
-#include "msl/iosfwd"
-#include "msl/exception"
-#include "msl/MSLstring.h"
-#include "msl/utility"
-#include "msl/algorithm"
-#include "msl/string"
-#include "msl/localeimp"
-#include "msl/ctype"
+#include "iosfwd"
+#include "exception"
+#include "MSLstring.h"
+#include "utility"
+#include "algorithm"
+#include "string"
+#include "localeimp"
+#include "ctype"
 
 namespace std {
 class ios_base {

@@ -1,11 +1,11 @@
 #line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Src\\iostream.cpp"
-#include "msl/ios"
+#include "ios"
 #include "stdio.h"
-#include "msl/istream"
-#include "msl/ostream"
-#include "msl/fstream"
-#include "msl/memory"
-#include "msl/new"
+#include "istream"
+#include "ostream"
+#include "fstream"
+#include "memory"
+#include "new"
 
 namespace std {
 

@@ -49,23 +49,23 @@ Four function records differ in one local each.
 | `ccAI::ActInDungeon` | `bp` | `$s1` | `$v0` |
 
 All 23,104 compiler-generated literal objects have their retail addresses and sizes.
-The four exception-handler switch tables also have their original compiler numbers.
-Eight reconstructed Metrowerks runtime objects reproduce their complete period
-archive members, totaling 41,632 bytes, with the original librarian. They include both exception
-handlers, the array routines and the static initializer and destructor chains. In `MWRTTI.cpp`,
-all 32 allocated sections and their relocation targets match the archive.
-Its eleven compiler-generated symbol numbers are each two below retail.
+Six also have their original compiler numbers, including all four exception-handler
+switch tables and the RTTI strings `std::exception` and `exception`. With the
+original librarian, all nine reconstructed Metrowerks runtime objects reproduce
+their complete period archive members, totaling 49,496 bytes. These include both
+exception handlers, RTTI, the array routines and the static initializer and
+destructor chains.
 All 7,917 file-scope variables have their retail names, types, linkage and storage,
 and all 215 files emit them in retail order. MSL's
 iostream has all 153 retail types and emits all 63 file-scope variables,
-including RTTI and vtables, in retail order. Of its 153 types, 63 retain
+including RTTI and vtables, in retail order. Of its 153 types, 51 retain
 their relative order. All 120 named class, struct, union and enum definitions
 in that file also match. Against the period MSL archive, the compiler emits
-all 146 function debug records with their original source paths. Of those, 136
+all 146 function debug records with their original source paths. Of those, 137
 match in every attribute after resolving references. Machine code and
-relocations match for 130 of 163 functions in `.text` and for the separate
-initializer in `.init`. Of the archive's 146 line tables, 94 match every row
-address and 63 also match every column and relative source line.
+relocations match for 140 of 163 functions in `.text` and for the separate
+initializer in `.init`. Of the archive's 146 line tables, 100 match every row
+address and 67 also match every column and relative source line.
 Every file-scope type reference maps to its retail counterpart when
 the comparison ignores type emission order and the compiler's numbering of
 anonymous types.

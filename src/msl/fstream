@@ -2,11 +2,11 @@
 #ifndef MSL_LIB_FSTREAM
 #define MSL_LIB_FSTREAM
 
-#include "msl/iosfwd"
-#include "msl/streambuf"
-#include "msl/codecvt"
-#include "msl/ostream"
-#include "msl/istream"
+#include "iosfwd"
+#include "streambuf"
+#include "codecvt"
+#include "ostream"
+#include "istream"
 #include "stdio.h"
 #include "newlib_stdio.h"
 #include "string.h"
@@ -427,7 +427,7 @@ fpos<int> basic_filebuf<charT, traits>::seekoff(long off, ios_base::seekdir way,
     base::setg(0, 0, 0);
     base::setp(0, 0);
     overflow_called_last_ = false;
-    return ftell(file_);
+    return pos_type(ftell(file_));
 }
 
 template <class charT, class traits>

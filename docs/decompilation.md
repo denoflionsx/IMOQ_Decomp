@@ -1503,9 +1503,10 @@ from a fixed-length temporary working-directory name with links into the checkou
 Two independent builds in different directories produced byte-identical complete
 ELFs. Compiler messages still identify the source. A new file needs the
 line too; without it the unit's code can change with the checkout path again.
-`mw/gcc_wrapper.c` and `msl/iostream.cpp` also use the 3.0.1 extension. Their
-first lines give the CodeWarrior and MSL installation paths in retail. Other
-Metrowerks runtime sources use stock 3.0 and the SDK uses EE GCC. An earlier
+`mw/gcc_wrapper.c` also uses the 3.0.1 extension to record its CodeWarrior
+installation path. The November 2001 compiler opens `msl/iostream.cpp` and
+its headers at their recorded MSL installation paths in a private Wine prefix.
+Other Metrowerks runtime sources use stock 3.0 and the SDK uses EE GCC. An earlier
 trial of main-file path directives with the unmodified compiler changed code in 24 units.
 
 **`#pragma stale_hascall`** states what a numeric literal's node found in reused
@@ -3701,11 +3702,14 @@ related MSL implementations also show the seek, read and unshift operations.
 CodeWarrior for PlayStation 2 releases 3.0 and 3.01 contain byte-identical
 copies of `ANSICPP_PS2.LIB`. Its iostream member reproduces retail's complete
 ordered file graph, all 153 types, all 63 variables and the four functions
-the game retained. The reconstructed source reproduces the 463 file entries
-by shape, all 153 type
-signatures, and all four retained functions' code, relocations and attributes.
-It also emits all 63 file-scope variables in retail order, and 63 of the 153
-types retain their relative order. The locale implementation and its character
+the game retained. The reconstructed source reproduces the shapes and references
+of all 463 file entries, all 153 type signatures, and the code and relocations
+of all four retained functions. The vector insertion and `logic_error::what`
+also reproduce their function records. Both implicit destructors appear as
+text symbols and have no separate function record in either object.
+All 63 file-scope variables occur in retail order. Of the 153 types, 51 retain
+their relative order. Of the 52 types identified by their file variables, 12
+retain their relative order. The locale implementation and its character
 and conversion facets are defined in `localeimp`, `ctype` and `codecvt`.
 As in the period header, `locale` declares `facet` and `id` and defines both
 classes immediately after its own definition.
@@ -3714,28 +3718,30 @@ paths. Declaring `ctype` in `localeimp` before `range_map` makes MWCC emit
 the two const-iterator `lower_bound` instantiations after `logic_error::what`.
 The four stream destructor thunks then inherit `algorithm` as their source
 header, as they do in the archive. After resolving type and symbol references,
-136 of the 146 records match in every attribute. All 163 `.text` function
-symbols are present, and 130 have identical machine code and relocations.
+137 of the 146 records match in every attribute. All 163 `.text` function
+symbols are present, and 140 have identical machine code and relocations.
 The 24-byte `.init` function and both relocations to the facet guard also match. Of the
-archive's line tables, 94 reproduce every row address and 63 also reproduce
+archive's line tables, 100 reproduce every row address and 67 also reproduce
 the column numbers and relative source lines. These include `basic_streambuf`'s
 `xsgetn` and `uflow` for both narrow and wide characters. Their line layout
 follows the period header, including the loop that calls `sbumpc` after the
 buffered characters have been copied.
 
 `basic_filebuf` exposes `char_type` and uses its traits' `int_type` for character I/O.
-Returning `ftell(file_)` directly from `seekoff` builds the stream position
-in the caller's result slot. In `read2`, a successful conversion continues
+`seekoff` explicitly constructs its result as `pos_type(ftell(file_))`.
+In `read2`, a successful conversion continues
 with the converted character, while `noconv` takes the first character from the
 external buffer. The narrow and wide `seekoff` bodies have the archive's
 588- and 604-byte ranges, and both `read2` bodies have its 388-byte range.
 All four function debug records match. Their machine code still differs in
 instruction scheduling.
 
-In `write2`, handling `noconv` first recovers the narrow specialization's
-440-byte range and its complete function debug record. Both the narrow and wide
-specializations now reproduce 13 of the archive's 17 source-row addresses, up
-from 11. The wide specialization still occupies 448 bytes.
+In `write2`, the file buffer handles `noconv` first. Both the narrow and wide
+specializations have the archive's 440-byte range and complete function record.
+The output-stream sentry and `flush` guard exception handling with
+`_MSL_NO_EXCEPTIONS`, as in the period header. Both narrow and wide
+instantiations of the sentry destructor and `flush` reproduce every archive
+row address, column and relative source line.
 
 The public two-argument `compressed_pair` constructor takes its scalar
 capacity by value. Its parameter type accounts for the remaining local
@@ -3819,32 +3825,25 @@ relocations. The ten additional matches are the narrow and wide versions of
 `basic_streambuf::uflow` and `basic_filebuf`'s `uflow`, `pbackfail`, `read1` and
 `unshift`. The two compiler releases schedule branches and their delay slots
 differently in these functions. Both reproduce all four bodies linked into the
-game and all 146 function source paths. MWCC 3.0 reproduces the row addresses
-in 98 archive line tables, compared with 94 for 3.0.1.
+game and all 146 function source paths. On the same sources the January compiler
+reproduces 134 complete function records and 96 complete row-address tables,
+compared with 137 and 100 for November. Both reproduce 67 complete tables of
+relative source lines.
 
-In the compiler comparison preceding the `write2` change, 3.0 made each
-`seekoff` one instruction shorter than the archive, leaving 133 of 146
-function records identical. Returning
-an explicitly constructed `pos_type(ftell(file_))` with the period
-`pos_type` and `off_type` declarations recovers the 588- and 604-byte ranges
-and all 135 records that matched with the configured compiler at that point. That experiment
-preserves all 63 file variables in retail order and puts 48 of the 153 types
-in relative order. The configured build puts 63 in relative order.
-
-On the current sources, the ten remaining archive function-record differences
-are all in the end address of the function. In each of `__nInit` and `__wInit`,
+The nine remaining archive function records differ only in their end address.
+They belong to the two stream initializers, both `basic_filebuf::overflow`
+specializations, both output-stream sentry constructors, `ctype<wchar_t>::do_narrow`
+and the two `range_map` subscript operators. In each of `__nInit` and `__wInit`,
 the archive leaves a `nop` in the branch delay slot at offsets `0xf4`, `0x130`
 and `0x16c` when constructing the first three streams. The configured compiler
 fills each slot with the next argument setup. Accounting for those three words
 and the resulting four branch displacements reconciles all 159 generated words
-and all 78 relocation sites and targets in each constructor. The other eight
-functions contain 17 branch-likely instructions found only in the archive.
-At the recorded installation paths,
-the November compiler with explicit `pos_type` returns reproduces 137 of the
-146 records, 140 of 163 text bodies and 98 complete row-address tables.
-It puts 54 of 153 file types in relative order. The normal Wibo build with
-that compiler records host paths and loses the retail source identity of two
-linked function units. The configured build preserves both source identities.
+and all 78 relocation sites and targets in each constructor.
+Running stock November MWCC through Wibo records the host paths for the
+two linked function records. In Wine the compiler opens the actual files
+at the paths under its SDK's `MSL_Common/Src` and `MSL_Common/Include`
+directories. A fixed guest environment also reproduces the same complete compiler
+object from checkouts with different path lengths, including concurrent builds.
 The December 2000 compiler emits a branch-likely instruction in a freestanding
 narrowing function and in a small loop. The November 2001 and January 2002
 compilers emit ordinary branches in both controls. The December compiler rejects
@@ -4447,7 +4446,8 @@ archive member. The same archive check reproduces `nmwexception.o` (4,512
 bytes), the array new and delete members (888 bytes each), the compressed
 number decoder (1,240 bytes), `arraycondes.o` (5,592 bytes) and the target
 exception handler (5,200 bytes). The complete static initializer member adds
-3,232 bytes, bringing the eight-member total to 41,632 bytes. It also contains
+3,232 bytes. The 7,864-byte RTTI member brings the total to 49,496 bytes
+across all nine runtime members. The static initializer member also contains
 an overlay initializer, the destructor-chain walker and the null pointer-to-member
 object. The native link retains the main initializer, the registration function
 and the chain head. The GNU build exports the overlay initializer, chain walker
@@ -4489,8 +4489,9 @@ The unmodified released compiler reproduces `__end__catch` and
 `__throw_catch_compare` directly; 3.0.1 differs in their delay slots.
 This supports the runtime profile without establishing the compiler for
 other units. `mw/gcc_wrapper` and `msl/iostream` compile their surviving
-functions identically with 3.0 and 3.0.1. They use 3.0.1 to emit the recorded
-main-file paths. `gcc_wrapper` is the game project's
+functions identically with 3.0 and 3.0.1. The wrapper uses 3.0.1 to emit its
+recorded main-file path. The MSL build uses 3.0 at the original SDK paths.
+`gcc_wrapper` is the game project's
 own file, ahead of `system` in the link, and keeps source order. `__SetupFrameInfo` returns void;
 treating its incidental final register value as a pointer changes
 call-argument scheduling. Catch offsets are 64-bit `long` on EE.
@@ -4521,11 +4522,12 @@ The latter two implement type lookup and base-class adjustment, including the
 With the November 2001 compiler, automatic deferred inlining, exceptions and
 built-in `wchar_t`, the reconstructed member reproduces all three function
 bodies, all 32 allocated sections and their relocation targets by symbol
-identity. All 21 named symbols agree with the archive. Each of the eleven
-compiler-generated names is two positions below its archive counterpart.
-The two retained strings are `@194` and `@202` in the build. The unchanged
-period source and its recorded project prefix reproduce both retail numbers
-with the same compiler.
+identity. The shared `stdexcept` header declares `runtime_error`,
+`range_error`, `overflow_error` and `underflow_error`. With that family in
+declaration order, all 21 named symbols and all eleven compiler-generated names
+agree with the archive. The January 2002 librarian reproduces the complete
+7,864-byte member. In the game, `@196` names `std::exception` at `0x3485e0`
+and `@204` names `exception` at `0x3485f8`.
 
 The period newlib string header includes the reentrancy structure and declares
 `strtok_r` and `_strdup_r` outside strict ANSI mode. Seven newlib source files

@@ -3,12 +3,12 @@
 #ifndef MSL_LIB_VECTOR
 #define MSL_LIB_VECTOR
 
-#include "msl/algorithm"
-#include "msl/iterator"
-#include "msl/memory"
-#include "msl/new"
-#include "msl/stdexcept"
-#include "msl/msl_utility"
+#include "algorithm"
+#include "iterator"
+#include "memory"
+#include "new"
+#include "stdexcept"
+#include "msl_utility"
 
 namespace std {
 template <class T, class Allocator> class vector;

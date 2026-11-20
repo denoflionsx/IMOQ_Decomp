@@ -2,6 +2,8 @@
 
 Use Linux x86-64 or WSL and Python 3.12+. The pinned PS2 binutils binaries
 require glibc 2.38 or newer. asm-differ also needs GNU MIPS objdump 2.42 or newer.
+The default iostream build needs 32-bit Wine and `wineserver` on the path.
+Wine 8 was used for the archive comparison.
 
 ```sh
 git submodule update --init --recursive
@@ -44,7 +46,7 @@ few files that differ (`MWCC_UNITS`, `GCC_UNITS`):
 | `src/source`, `src/system` | MWCC 3.0.1 | `-O2,p -inline auto,level=8 -prefix build/prefix.mch` |
 | `src/mw` except `gcc_wrapper.c` | MWCC 3.0 | `-O3,p -inline on,deferred -sdatathreshold 0 -RTTI on -pragma "tailcall off" -sym off` |
 | `src/mw/gcc_wrapper.c` | MWCC 3.0.1 | `-O3,p -inline auto -sdatathreshold 0 -lang c++` |
-| `src/msl/iostream.cpp` | MWCC 3.0.1 | `-O4,p -inline auto,level=8 -RTTI on -Cpp_exceptions on -wchar_t on` |
+| `src/msl/iostream.cpp` | MWCC 3.0 | `-O4,p -inline auto,level=8 -RTTI on -Cpp_exceptions on -wchar_t on` |
 | `src/sdk/<Sony library>` | GCC 2.9-ee-991111-01 and assembler (DTL-S13010) | `-O2 -G0` |
 | `src/sdk/libc`, `libm`, `libgcc` | GCC 2.96 with the 2.9-ee-991111 assembler | `-O2 -G0 -g -fno-builtin` |
 
@@ -55,10 +57,18 @@ precompiles `include/prefix.pch` to `build/prefix.mch` and passes it with `-pref
 Retail's catalogs contain source-header inlines and omit prefix-header inlines.
 The modern build includes the same files as text.
 
-MWCC runs in a temporary directory under `/tmp` with links to the project's
+Game MWCC runs in a temporary directory under `/tmp` with links to the project's
 sources, headers, tools and output directory. The temporary name has a fixed
 length. This keeps compiler heap allocation and DWARF type order reproducible
 when the checkout path changes.
+
+For iostream, the November 2001 compiler opens the source and headers at the
+CodeWarrior installation paths recorded in the MSL archive. Each invocation
+stages the project's files in its own temporary Wine prefix. Ninja tracks the
+headers that MWCC reports reading. On a system without 32-bit Wine, configure
+with `--msl-profile january` to use the January 2002 compiler through Wibo.
+Both profiles link all five retail images. The November compiler reproduces
+more of the original archive's function bodies and debug records.
 
 Game units that optimize differently say so after their includes:
 `#pragma optimization_level 4` in `libcc3d`, `libccs`, `libccs2`, `system` and

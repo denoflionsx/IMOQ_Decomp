@@ -2,7 +2,7 @@
 #ifndef MSL_LIB_NEW
 #define MSL_LIB_NEW
 
-#include "msl/exception"
+#include "exception"
 
 namespace std {
 class bad_alloc : public exception {

@@ -4,10 +4,10 @@
 
 #include "stdlib.h"
 #include "string.h"
-#include "msl/iterator"
-#include "msl/utility"
-#include "msl/memory"
-#include "msl/msl_utility"
+#include "iterator"
+#include "utility"
+#include "memory"
+#include "msl_utility"
 
 namespace std {
 template <class T> inline const T& min(const T& a, const T& b)

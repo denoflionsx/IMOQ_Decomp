@@ -32,6 +32,7 @@ def source_lines(path, dependencies):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--compiler', required=True)
+    parser.add_argument('--msl-layout', action='store_true')
     parser.add_argument('--wibo', required=True)
     parser.add_argument('--source', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
@@ -54,12 +55,18 @@ def main():
     dependencies = set()
 
     def compile_file(source):
-        with tempfile.TemporaryDirectory(dir=args.raw.parent) as temporary:
-            # Wibo 1.2.0 needs relative paths when the checkout path has spaces.
-            directory = Path(temporary).relative_to(Path.cwd())
-            source = source.resolve().relative_to(Path.cwd())
-            dependencies.update(run_mwcc([args.wibo, args.compiler, *flags, '-MD', '-o', str(directory), str(source)],
-                                         directory / (source.stem + '.d')))
+        source = source.resolve().relative_to(Path.cwd())
+        parent = '/tmp' if args.msl_layout else args.raw.parent
+        with tempfile.TemporaryDirectory(dir=parent) as temporary:
+            directory = Path(temporary)
+            if args.msl_layout:
+                from .mwcc_msl import compile_msl
+                dependencies.update(compile_msl(args.compiler, flags, source, directory))
+            else:
+                # Wibo needs relative paths when the checkout path contains spaces.
+                directory = directory.relative_to(Path.cwd())
+                dependencies.update(run_mwcc([args.wibo, args.compiler, *flags, '-MD', '-o', str(directory), str(source)],
+                                             directory / (source.stem + '.d')))
             data = (directory / (source.stem + '.o')).read_bytes()
         if args.asm_output:
             args.asm_output.with_suffix('.raw.o').write_bytes(data)

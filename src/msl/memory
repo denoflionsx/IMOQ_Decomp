@@ -4,11 +4,11 @@
 #define MSL_LIB_MEMORY
 
 #include "string.h"
-#include "msl/new"
-#include "msl/utility"
-#include "msl/iterator"
-#include "msl/RefCountedPtrArray.h"
-#include "msl/msl_utility"
+#include "new"
+#include "utility"
+#include "iterator"
+#include "RefCountedPtrArray.h"
+#include "msl_utility"
 
 namespace std {
 template <class T> class allocator {

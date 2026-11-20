@@ -2,8 +2,8 @@
 #ifndef MSL_LIB_CODECVT
 #define MSL_LIB_CODECVT
 
-#include "msl/localeimp"
-#include "msl/algorithm"
+#include "localeimp"
+#include "algorithm"
 
 namespace std {
 class codecvt_base {

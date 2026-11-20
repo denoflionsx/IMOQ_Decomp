@@ -2,8 +2,8 @@
 #ifndef MSL_LIB_ITERATOR
 #define MSL_LIB_ITERATOR
 
-#include "msl/iosfwd"
-#include "msl/msl_utility"
+#include "iosfwd"
+#include "msl_utility"
 
 namespace std {
 struct input_iterator_tag { };

@@ -2,7 +2,7 @@
 #ifndef MSL_LIB_TYPEINFO
 #define MSL_LIB_TYPEINFO
 
-#include "msl/exception"
+#include "exception"
 #include "newlib_string.h"
 
 namespace std {

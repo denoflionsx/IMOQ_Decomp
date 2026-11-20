@@ -37,12 +37,12 @@ MWCC_DEFAULT = dict(version='3.0.1', flags='-O2,p -inline auto,level=8', prefix=
 RETAIL_DATA = 'build/retail_data.txt'
 MWCC_UNITS = {
     'mw/': dict(version='3.0', prefix=None, flags='-O3,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -pragma "tailcall off" -sym off'),
-    'mw/MWRTTI': dict(flags='-O3,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -wchar_t on -pragma "tailcall off" -sym off'),
+    'mw/MWRTTI': dict(flags='-Isrc/msl -O3,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -wchar_t on -pragma "tailcall off" -sym off'),
     'mw/ExceptionHandler': dict(flags='-O4,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -wchar_t on -pragma "tailcall off" -sym off'),
     'mw/gcc_wrapper': dict(version='3.0.1', flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
     # Metrowerks built MSL against newlib 1.8's headers.
-    'msl/': dict(version='3.0', prefix=None, flags='-O4,p -inline auto,level=8 -RTTI on -Cpp_exceptions on -wchar_t on -DNEWLIB_1_8'),
-    'msl/iostream': dict(version='3.0.1'),
+    'msl/': dict(version='3.0', prefix=None, flags='-Isrc/msl -O4,p -inline auto,level=8 -RTTI on -Cpp_exceptions on -wchar_t on -DNEWLIB_1_8'),
+    'msl/iostream': dict(sdk_layout=True),
     'source/dtmenu': dict(flags='-O2,p -inline auto,level=8 -sym off'),
     'source/mwUtils_PS2': dict(flags='-O2,p -inline auto,level=8 -lang c++'),
     # libcc3d's own view of the engine headers (LIBCC3D_IMPL).
@@ -379,8 +379,11 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
                 flags += f' -prefix {prefix_output(mwcc["prefix"])}'
                 dependencies.append(prefix_output(mwcc['prefix']))
             variables.update(flags=flags, compiler=compiler,
+                             msl_layout='--msl-layout' if mwcc.get('sdk_layout') else '',
                              names=' '.join('--symbol-names ' + str(path) for path in symbol_name_files(target)))
             dependencies += [compiler]
+            if mwcc.get('sdk_layout'):
+                dependencies += ['tools/buildtools/mwcc_msl.py', str(Path(compiler).with_name('LMGR326B.dll'))]
         owned = owned_sections[unit]
         keep = f'build/{target}/keep/{unit}.txt'
         code = Path(f'asm/{target}/{unit}.s')
@@ -769,7 +772,7 @@ def configure(noclean, objdiff, modern):
         ninja.rule('mw_as', f'$python -m tools.buildtools.mw_as {WIBO} {MW_ASSEMBLER} $in $out', description='MW AS $in')
         ninja.rule('dvp_as', f'{DVP_ASSEMBLER} -o $out $in', description='DVP AS $in')
         compile_command = (f'$python -m tools.buildtools.mwcc --compiler $compiler --wibo {WIBO} '
-                           f'$assembly $names --source $in --output $out --raw $raw -- {BASE_FLAGS} $flags $link_command')
+                           f'$assembly $names $msl_layout --source $in --output $out --raw $raw -- {BASE_FLAGS} $flags $link_command')
         ninja.rule('mwcc', compile_command, description='MWCC $in', depfile='$out.d', deps='gcc')
         ninja.rule('mwcc_pch', f'$python -m tools.buildtools.mwcc_run --precompile $out $in {WIBO} $compiler {BASE_FLAGS} $flags -lang c++',
                    description='MWCC PCH $in', depfile='$out.d', deps='gcc')
@@ -854,5 +857,9 @@ if __name__ == '__main__':
     parser.add_argument('-noc', '--noclean', action='store_true', help='keep existing split and build artifacts')
     parser.add_argument('-objdiff', '--objdiff', action='store_true', help='keep the build and prepare reference objects for objdiff')
     parser.add_argument('-modern', '--modern', action='store_true', help='add the `modern` target: non-matching objects from a current GCC')
+    parser.add_argument('--msl-profile', choices=('november', 'january'), default='november',
+                        help='compile iostream with November MWCC and Wine or January MWCC and Wibo')
     args = parser.parse_args()
+    if args.msl_profile == 'january':
+        MWCC_UNITS['msl/iostream'] = dict(version='3.0.1')
     configure(args.noclean or args.objdiff, args.objdiff, args.modern)

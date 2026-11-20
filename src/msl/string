@@ -4,11 +4,11 @@
 #define MSL_LIB_STRING
 
 #include "string.h"
-#include "msl/iosfwd"
-#include "msl/memory"
-#include "msl/stdexcept"
-#include "msl/iterator"
-#include "msl/algorithm"
+#include "iosfwd"
+#include "memory"
+#include "stdexcept"
+#include "iterator"
+#include "algorithm"
 
 namespace std {
 template <class stateT> class fpos {

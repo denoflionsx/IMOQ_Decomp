@@ -3,8 +3,8 @@
 #ifndef MSL_LIB_IOSTREAM
 #define MSL_LIB_IOSTREAM
 
-#include "msl/istream"
-#include "msl/ostream"
+#include "istream"
+#include "ostream"
 
 namespace std {
 extern istream cin;

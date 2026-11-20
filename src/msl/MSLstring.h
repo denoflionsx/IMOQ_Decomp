@@ -2,8 +2,8 @@
 #ifndef MSL_LIB_MSL_STRING
 #define MSL_LIB_MSL_STRING
 
-#include "msl/RefCountedPtrArray.h"
-#include "msl/stringfwd"
+#include "RefCountedPtrArray.h"
+#include "stringfwd"
 #include "string.h"
 
 namespace std {
