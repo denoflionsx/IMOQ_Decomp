@@ -3,6 +3,8 @@
 
 // Event voice lines (set 1): offset and size in the bank
 
+static const int sEventVoiceDirectorySlots = 51;
+
 VOICE_DATA evm101Tbl[3] = {
     { 0, 248216 },
     { 249856, 521216 },
@@ -757,13 +759,13 @@ VOICE_DATA evs113Tbl[1] = {
     { 33179648, 188094 },
 };
 
-VOICE_DATA* evVoiceDataVol1M[51] = {
+VOICE_DATA* evVoiceDataVol1M[sEventVoiceDirectorySlots] = {
     0, evm101Tbl, evm102Tbl, evm103Tbl, evm104Tbl, 0, 0, 0, 0, 0, evm110Tbl, evm111Tbl, evm112Tbl, evm113Tbl,
     evm114Tbl, evm115Tbl, evm116Tbl, evm117Tbl, evm118Tbl, 0, evm120Tbl, evm121Tbl, evm122Tbl, evm123Tbl, evm124Tbl,
     evm125Tbl, evm126Tbl, evm127Tbl, evm128Tbl, evm129Tbl, evm130Tbl, evm131Tbl,
 };
 
-VOICE_DATA* evVoiceDataVol1S[51] = {
+VOICE_DATA* evVoiceDataVol1S[sEventVoiceDirectorySlots] = {
     evs100Tbl, evs101Tbl, evs102Tbl, evs103Tbl, evs104Tbl, 0, 0, 0, evs108Tbl, evs109Tbl, evs110Tbl, evs111Tbl,
     evs112Tbl, evs113Tbl,
 };
@@ -1522,13 +1524,13 @@ VOICE_DATA evs113TblE[1] = {
     { 32004096, 174594 },
 };
 
-VOICE_DATA* evVoiceDataVol1ME[51] = {
+VOICE_DATA* evVoiceDataVol1ME[sEventVoiceDirectorySlots] = {
     0, evm101TblE, evm102TblE, evm103TblE, evm104TblE, 0, 0, 0, 0, 0, evm110TblE, evm111TblE, evm112TblE,
     evm113TblE, evm114TblE, evm115TblE, evm116TblE, evm117TblE, evm118TblE, 0, evm120TblE, evm121TblE, evm122TblE,
     evm123TblE, evm124TblE, evm125TblE, evm126TblE, evm127TblE, evm128TblE, evm129TblE, evm130TblE, evm131TblE,
 };
 
-VOICE_DATA* evVoiceDataVol1SE[51] = {
+VOICE_DATA* evVoiceDataVol1SE[sEventVoiceDirectorySlots] = {
     evs100TblE, evs101TblE, evs102TblE, evs103TblE, evs104TblE, 0, 0, 0, evs108TblE, evs109TblE, evs110TblE,
     evs111TblE, evs112TblE, evs113TblE,
 };

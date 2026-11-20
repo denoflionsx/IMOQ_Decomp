@@ -1927,6 +1927,25 @@ and sub-event banks. Its final table holds two banks, which the manager
 addresses separately. The definitions recover two more types in relative retail
 order and three more when the variables identify the types.
 
+The four event voice directories in `evWav1.cpp` each allocate 51 pointers.
+Giving them a common bound puts 59 of the file's 77 type records in relative
+retail order, up from 54. The game's event-number divisor remains 50.
+
+The enemy directory contains five servers and seven area categories. Servers
+3 and 4 have the same sequence of 130 enemy codes for each category. The
+seven shared initializer files supply those sequences to both servers. All 35
+arrays have separate writable storage. Thirteen of the 36 types referenced by
+variables now retain their relative order, up from ten. The named directory
+bounds also put five more types in relative order in `entctrl.cpp`.
+
+The item, equipment and magic shops each have one stock list per server.
+`BuyMenu` scans at most 24 entries. The first two magic lists contain a 25th
+entry, also `-1`. The item number holds its category in the upper 16 bits and
+its index in the lower 16. All five item shops sell the same twelve recovery
+items and tools, and four magic shops share the six Bane scrolls. With the
+common stock and the menu's scan limit named, all fifteen stock arrays retain
+their relative type order. Three directory types are still out of place.
+
 Fourteen game sources include their own header first. This reproduces 41 more
 entries in relative retail order, including eight in `effect.cpp` and six in
 `desktop.cpp`. For each of the fourteen compiler objects, every section except

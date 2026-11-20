@@ -18338,7 +18338,7 @@ void ccMenuCtrl::BuyMenu()
         {
             int i;
 
-            for (i = 0; i < 24; i++) {
+            for (i = 0; i < ShopStockSlots; i++) {
                 if (il[i] > 0) {
                     ml->my++;
                 }
