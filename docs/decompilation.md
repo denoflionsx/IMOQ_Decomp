@@ -547,16 +547,22 @@ by its retail name; the link takes no aliases.
 The only fixed address is the shared linker constant in `config/undefined_syms.txt`
 (`_stack_size`); Splat's `undefined_*_auto` lists are not link inputs.
 Unknown references, address conflicts, and linker warnings fail.
+Main resolves overlay code and data through the joint link.
 
-`src/system/ccInitDL.dsm` is the VU microcode: the VU1 programs and their `BASE`/`OFFSET`
-setup (`ccInitDL_dsmS` to `ccInitDL_dsmE`, at the head of every frame's DMA chain), then the
-VU0 programs (`mcVu0_Top`, DMAed at startup). `ee-dvp-as` rebuilds retail's bytes and its
-`.vif.N`, `.vu.N`, `.dma.N` and `_$label` symbols from one `MPG 0, *` block, which the
-assembler splits into 256-instruction chunks. Its labels define the 21 VU entry points EE
-code references (`mc_SetMatrix`, `mc0_CheckBoundingBox`, `mc_DrawEff`, ...), which the
-sources declare `extern unsigned int name[]`, as retail does. Retail's ten
-`R_MIPS_DVP_U15_S3` records are `IADDIU VI14, VI00, label` loads of the clip routines.
-Main resolves overlay code and data through the joint link, without imports.
+`src/system/ccInitDL.dsm` contains the VU1 programs and their `BASE`/`OFFSET`
+setup (`ccInitDL_dsmS` to `ccInitDL_dsmE`, at the head of every frame's DMA
+chain), followed by the VU0 programs (`mcVu0_Top`, DMAed at startup). Each
+has an `MPG 0, *` block. `ee-dvp-as` splits the transfers at 256 instructions
+and reproduces the retail bytes and the `.vif.N`, `.vu.N`, `.dma.N` and
+`_$label` symbols. EE code declares the 21 VU entry points it references as
+`extern unsigned int name[]`. The ten `R_MIPS_DVP_U15_S3` relocations supply
+clip routine addresses to `IADDIU VI14, VI00, label`.
+
+The assembler also names debugger sections using a hash of the logical input
+filename, the source line and a counter. Retail keeps eight zero-valued
+`__start_.DVP.overlay..` symbols with four distinct filename hashes. The
+current input produces nine symbols with one filename hash. No relocation
+references these symbols in either link. The original filenames are unknown.
 
 The two former GCMN voice-table bindings to
 private fellow14 and areab0 literals were false pointer detections: the words
