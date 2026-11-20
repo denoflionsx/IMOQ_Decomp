@@ -1886,6 +1886,12 @@ final cleanup. The material animation loader uses the same ownership rule
 when it discards a duplicate controller. Its complete 20-row table matches
 up to a constant source-line offset.
 
+The name-entry screen initializes its text and windows through
+`ccSprite::SetDrawLayer`. Its initializer emits all 121 retail row addresses.
+`SetBufBlock` copies the selected character block and calls `CutInBlock`
+in normal cursor mode. Its six guards and their calls each occupy a
+single row. All 28 addresses match.
+
 `ccStreamLoadPlay::WaitEnd` has 35 matching row addresses. The four playback
 speeds share a table. The static speed index initializes when status 7 first
 reaches the speed controls. For ordinary playback, one flag selects whether

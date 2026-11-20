@@ -1549,45 +1549,33 @@ void NameEntry_Control::SetBufBlock()
     case 3:
         m_NO = m_CurPos.Y + (m_CurPos.X / 5) * 5 + (m_CurPos.X / 5);
         ARRAY_ASSIGN(m_Blockbuf[0], HiraBlock[m_NO]);
-        if (m_CurAct == 0) {
-            CutInBlock(m_Blockbuf[0], m_CurPos.X % 5);
-        }
+        if (m_CurAct == 0) { CutInBlock(m_Blockbuf[0], m_CurPos.X % 5); }
         break;
     case 5:
         m_NO = m_CurPos.Y + (m_CurPos.X / 5) * 5 + (m_CurPos.X / 5);
         ARRAY_ASSIGN(m_Blockbuf[0], KanaBlock[m_NO]);
-        if (m_CurAct == 0) {
-            CutInBlock(m_Blockbuf[0], m_CurPos.X % 5);
-        }
+        if (m_CurAct == 0) { CutInBlock(m_Blockbuf[0], m_CurPos.X % 5); }
         break;
     case 7:
         m_NO = m_CurPos.X / 5 + m_CurPos.Y * 3;
         ARRAY_ASSIGN(m_Blockbuf[0], EigoBlock[m_NO]);
-        if (m_CurAct == 0) {
-            CutInBlock(m_Blockbuf[0], m_CurPos.X % 5);
-        }
+        if (m_CurAct == 0) { CutInBlock(m_Blockbuf[0], m_CurPos.X % 5); }
         break;
     case 9:
         m_NO = m_CurPos.X / 5 + m_CurPos.Y * 3;
         ARRAY_ASSIGN(m_Blockbuf[0], KigouBlock[m_NO]);
-        if (m_CurAct == 0) {
-            CutInBlock(m_Blockbuf[0], m_CurPos.X % 5);
-        }
+        if (m_CurAct == 0) { CutInBlock(m_Blockbuf[0], m_CurPos.X % 5); }
         break;
     case 11:
         if (m_KanjiFlg == 0) {
             m_NO = m_CurPos.Y + (m_CurPos.X / 5) * 5;
             ARRAY_ASSIGN(m_Blockbuf[0], KanjiBlock[m_NO]);
-            if (m_CurAct == 0) {
-                CutInBlock(m_Blockbuf[0], m_CurPos.X % 5);
-            }
+            if (m_CurAct == 0) { CutInBlock(m_Blockbuf[0], m_CurPos.X % 5); }
         }
         else {
             m_NO = m_CurPos.Y;
             ARRAY_ASSIGN(m_Blockbuf_L[0], KanjiCodeBlock[m_NO]);
-            if (m_CurAct == 0) {
-                CutInBlock(m_Blockbuf_L[0], m_CurPos.X);
-            }
+            if (m_CurAct == 0) { CutInBlock(m_Blockbuf_L[0], m_CurPos.X); }
         }
         break;
     }
@@ -1643,11 +1631,6 @@ NameEntry_Control::~NameEntry_Control()
     Delete();
 }
 
-inline void SetLayer(ccSprite* sprite, ccLayer* layer)
-{
-    sprite->layer = layer;
-}
-
 void NameEntry_Control::Init()
 {
     int n;
@@ -1691,17 +1674,17 @@ void NameEntry_Control::Init()
     m_MainAct = 0;
     ReserveACT = -1;
     m_menu = new ccKanji;
-    SetLayer(m_menu, m_KanjiLayer);
+    m_menu->SetDrawLayer(m_KanjiLayer);
     m_menu->SetColor(7);
     m_kanjiName = new ccKanji;
-    SetLayer(m_kanjiName, m_KanjiLayer);
+    m_kanjiName->SetDrawLayer(m_KanjiLayer);
     m_kanjiName->SetColor(7);
     SetKanjiType(m_kanjiName, 3);
     m_EnterEnd = new ccKanji;
-    SetLayer(m_EnterEnd, m_KanjiLayer);
+    m_EnterEnd->SetDrawLayer(m_KanjiLayer);
     m_EnterEnd->SetColor(7);
     m_KanjiInfo = new ccKanji;
-    SetLayer(m_KanjiInfo, m_KanjiLayer);
+    m_KanjiInfo->SetDrawLayer(m_KanjiLayer);
     m_KanjiInfo->SetColor(18);
     m_KanjiInfo->ctrl &= ~0x10;
     m_Blockbuf = new NameBlock[1];
@@ -1712,7 +1695,7 @@ void NameEntry_Control::Init()
     SearchPoint();
     m_RealName = new ccKanji[2];
     for (n = 0; n < 2; n++) {
-        SetLayer(&m_RealName[n], m_KanjiLayer);
+        m_RealName[n].SetDrawLayer(m_KanjiLayer);
         m_RealName[n].SetColor(7);
         SetKanjiType(&m_RealName[n], 3);
     }
@@ -1720,7 +1703,7 @@ void NameEntry_Control::Init()
     m_KanjiList = new ccKanji[6];
     m_BreakNum = 0;
     for (n = 0; n < 6; n++) {
-        SetLayer(&m_KanjiList[n], m_KanjiLayer);
+        m_KanjiList[n].SetDrawLayer(m_KanjiLayer);
         m_KanjiList[n].SetColor(7);
         SetKanjiType(&m_KanjiList[n], 3);
     }
@@ -1733,21 +1716,21 @@ void NameEntry_Control::Init()
     ccInitMenuWindow(m_KanjiLayer);
     m_Windows = new ccMenuWindow;
     m_Windows->SetPrim(300, 0);
-    SetLayer(m_Windows, m_KanjiLayer);
+    m_Windows->SetDrawLayer(m_KanjiLayer);
     m_Windows->SetType(1);
     m_Windows->InitCursol(0);
     m_WinWaku = new ccMenuWindow;
     m_WinWaku->SetPrim(300, 0);
-    SetLayer(m_WinWaku, m_KanjiLayer);
+    m_WinWaku->SetDrawLayer(m_KanjiLayer);
     m_WinWaku->SetType(1);
     m_Face = new ccFacePanel(m_KanjiLayer);
     m_Info = new ccKanji[4];
     m_NameInfo = new ccKanji[4];
     for (n = 0; n < 4; n++) {
-        SetLayer(&m_Info[n], m_KanjiLayer);
+        m_Info[n].SetDrawLayer(m_KanjiLayer);
         m_Info[n].SetColor(7);
         SetKanjiType(&m_Info[n], 2);
-        SetLayer(&m_NameInfo[n], m_KanjiLayer);
+        m_NameInfo[n].SetDrawLayer(m_KanjiLayer);
         m_NameInfo[n].SetColor(7);
         SetKanjiType(&m_NameInfo[n], 2);
     }
@@ -1755,21 +1738,19 @@ void NameEntry_Control::Init()
     m_List = new ccKanji[18];
     m_DamyList = new ccKanji[18];
     for (n = 0; n < 18; n++) {
-        SetLayer(&m_List[n], m_KanjiLayer);
+        m_List[n].SetDrawLayer(m_KanjiLayer);
         m_List[n].SetColor(7);
         SetKanjiType(&m_List[n], 3);
-        SetLayer(&m_DamyList[n], m_KanjiLayer);
+        m_DamyList[n].SetDrawLayer(m_KanjiLayer);
         m_DamyList[n].SetColor(7);
         SetKanjiType(&m_DamyList[n], 3);
     }
 
     m_NamePrev = new ccKanji[6];
     for (n = 0; n < 6; n++) {
-        SetLayer(&m_NamePrev[n], m_KanjiLayer);
+        m_NamePrev[n].SetDrawLayer(m_KanjiLayer);
         m_NamePrev[n].SetColor(7);
-        if (n > 2) {
-            SetKanjiType(&m_NamePrev[n], 3);
-        }
+        if (n > 2) { SetKanjiType(&m_NamePrev[n], 3); }
     }
 
     m_Tlans_Act = 2;
