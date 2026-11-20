@@ -3428,7 +3428,7 @@ paths. Declaring `ctype` in `localeimp` before `range_map` makes MWCC emit
 the two const-iterator `lower_bound` instantiations after `logic_error::what`.
 The four stream destructor thunks then inherit `algorithm` as their source
 header, as they do in the archive. After resolving type and symbol references,
-135 of the 146 records match in every attribute. All 163 `.text` function
+136 of the 146 records match in every attribute. All 163 `.text` function
 symbols are present, and 130 have identical machine code and relocations.
 The 24-byte `.init` function and both relocations to the facet guard also match. Of the
 archive's line tables, 94 reproduce every row address and 58 also reproduce
@@ -3442,6 +3442,11 @@ external buffer. The narrow and wide `seekoff` bodies have the archive's
 588- and 604-byte ranges, and both `read2` bodies have its 388-byte range.
 All four function debug records match. Their machine code still differs in
 instruction scheduling.
+
+In `write2`, handling `noconv` first recovers the narrow specialization's
+440-byte range and its complete function debug record. Both the narrow and wide
+specializations now reproduce 13 of the archive's 17 source-row addresses, up
+from 11. The wide specialization still occupies 448 bytes.
 
 The public two-argument `compressed_pair` constructor takes its scalar
 capacity by value. Its parameter type accounts for the remaining local
@@ -3528,11 +3533,12 @@ differently in these functions. Both reproduce all four bodies linked into the
 game and all 146 function source paths. MWCC 3.0 reproduces the row addresses
 in 98 archive line tables, compared with 94 for 3.0.1.
 
-With the source as built, 3.0 makes each `seekoff` one instruction shorter
-than the archive, leaving 133 of 146 function records identical. Returning
+In the compiler comparison preceding the `write2` change, 3.0 made each
+`seekoff` one instruction shorter than the archive, leaving 133 of 146
+function records identical. Returning
 an explicitly constructed `pos_type(ftell(file_))` with the period
 `pos_type` and `off_type` declarations recovers the 588- and 604-byte ranges
-and all 135 records that match in the configured build. That experiment
+and all 135 records that matched with the configured compiler at that point. That experiment
 preserves all 63 file variables in retail order and puts 48 of the 153 types
 in relative order. The configured build puts 63 in relative order.
 

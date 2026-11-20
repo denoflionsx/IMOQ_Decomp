@@ -301,20 +301,20 @@ inline typename basic_filebuf<charT, traits>::int_type basic_filebuf<charT, trai
 }
 
 template <class charT, class traits>
-typename basic_filebuf<charT, traits>::int_type basic_filebuf<charT, traits>::write2(int n, charT intern_buf)
+typename basic_filebuf<charT, traits>::int_type basic_filebuf<charT, traits>::write2(int n, char_type intern_buf)
 {
     char extern_buf[12];
     char* extern_end;
-    const charT* intern_end;
+    const char_type* intern_end;
     codecvt_base::result r = a_codecvt_->out(state_, &intern_buf, &intern_buf + 1, intern_end, extern_buf, extern_buf + sizeof(extern_buf), extern_end);
     switch (r) {
+    case codecvt_base::noconv:
+        n = sizeof(char_type);
+        memcpy(extern_buf, &intern_buf, n);
+        break;
     case codecvt_base::error:
     case codecvt_base::partial:
         return traits::eof();
-    case codecvt_base::noconv:
-        n = sizeof(charT);
-        memcpy(extern_buf, &intern_buf, n);
-        break;
     case codecvt_base::ok:
         n = static_cast<int>(extern_end - extern_buf);
         break;
