@@ -424,17 +424,21 @@ void ccDog::effect()
     sceVu0FVECTOR s;
     sceVu0FMATRIX m;
 
-    if (transparency > 0.05f && actNum == 3) {
-        c = 1;
-        speed = 10.0f;
-        sceVu0UnitMatrix(m);
-        sceVu0RotMatrixZ(m, m, dirc[2]);
-        op = (ccObj*)clump->GetObjAdrsF("OBJ_t0 fl leg2", 0, 0);
-        sceVu0CopyVector(p, pos);
-        p[3] = 1.0f;
-        ZERO_VECTOR(s);
-        s[1] = 0.1f * (0.075f * (-1.0f * speed) * (10 - rand() % 5));
-        sceVu0ApplyMatrix(s, m, s);
-        effSmoke(p, s, 3.0f, 10, c, 0x200, 0x20);
-    }
+    if (!(transparency > 0.05f)) return;
+    if (actNum != 3) return;
+
+    c = 1;
+    speed = 10.0f;
+
+    sceVu0UnitMatrix(m);
+    sceVu0RotMatrixZ(m, m, dirc[2]);
+
+    op = (ccObj*)clump->GetObjAdrsF("OBJ_t0 fl leg2", 0, 0);
+
+    sceVu0CopyVector(p, pos);
+    p[3] = 1.0f;
+    ZERO_VECTOR(s);
+    s[1] = 0.1f * (0.075f * (-1.0f * speed) * (10 - rand() % 5));
+    sceVu0ApplyMatrix(s, m, s);
+    effSmoke(p, s, 3.0f, 10, c, 0x200, 0x20);
 }

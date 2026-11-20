@@ -1401,8 +1401,10 @@ react:
 void ccPlayer::CollisionTest()
 {
     posP[2] = pos[2] = ccLandHitCheck(pos, 0x20000001);
-    if (!dneFlag && hitResultNum && (hitResultNearest.face.attlibute & 0x80000)) {
-        worldman->Enter(pos);
+    if (!dneFlag && hitResultNum) {
+        if (hitResultNearest.face.attlibute & 0x80000) {
+            worldman->Enter(pos);
+        }
     }
 }
 

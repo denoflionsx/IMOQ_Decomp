@@ -2339,9 +2339,12 @@ void ccPGuso::effect()
     sceVu0FVECTOR s;
     sceVu0FVECTOR offset;
     sceVu0FMATRIX m;
+    if (!(transparency > 0.05f)) return;
+    if (grow.level < 4) return;
+    if (evonum == 6) {
 
-    if (transparency > 0.05f && grow.level >= 4 && evonum == 6) {
         speed = 10.0f;
+
         sceVu0UnitMatrix(m);
         sceVu0RotMatrixZ(m, m, dirc[2]);
         ZERO_VECTOR(offset);
@@ -2350,6 +2353,7 @@ void ccPGuso::effect()
         offset[2] = 50.0f;
         sceVu0ApplyMatrix(offset, m, offset);
         op = (ccObj*)clump->GetObjAdrsF("OBJ_t0 fl leg2", 0, 0);
+
         sceVu0CopyVector(p, pos);
         p[0] += offset[0];
         p[1] += offset[1];
@@ -2359,6 +2363,7 @@ void ccPGuso::effect()
         s[1] = 0.1f * (0.075f * (-1.0f * speed) * (10 - rand() % 5));
         sceVu0ApplyMatrix(s, m, s);
         effSmoke(p, s, 3.0f, 10, 1, 0x200, 0x20);
+
         ccSeOn3D(0x35, pos);
     }
 }
