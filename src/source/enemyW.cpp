@@ -336,13 +336,9 @@ void ccEnemyW::action()
 
 void ccEnemyW::exclusive()
 {
-    if (wc) {
-        wc->ctrl(this);
-    }
+    if (wc) { wc->ctrl(this); }
 
-    if (dc) {
-        dc->ctrl(this, 0);
-    }
+    if (dc) { dc->ctrl(this, 0); }
 }
 
 void ccEnemyW::note(ccAnmNote* note)

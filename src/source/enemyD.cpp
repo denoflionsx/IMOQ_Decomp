@@ -482,13 +482,9 @@ void ccEnemyD::moveEDD()
 
 void ccEnemyD::exclusive()
 {
-    if (wc) {
-        wc->ctrl(this);
-    }
+    if (wc) { wc->ctrl(this); }
 
-    if (dc) {
-        dc->ctrl(this, 0);
-    }
+    if (dc) { dc->ctrl(this, 0); }
 
     switch (eneType) {
     case 3:
@@ -509,16 +505,12 @@ void ccEnemyD::exclusive()
 
 void ccEnemyD::note(ccAnmNote* note)
 {
-    if (wc) {
-        wc->note(this, note);
-    }
+    if (wc) { wc->note(this, note); }
 
     switch (note->event) {
     case 1:
     case 2:
-        if (dc) {
-            dc->ctrl(this, 1);
-        }
+        if (dc) { dc->ctrl(this, 1); }
         break;
     }
 }

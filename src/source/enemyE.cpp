@@ -324,13 +324,9 @@ void ccEnemyE::action()
 
 void ccEnemyE::exclusive()
 {
-    if (wc) {
-        wc->ctrl(this);
-    }
+    if (wc) { wc->ctrl(this); }
 
-    if (dc) {
-        dc->ctrl(this, 0);
-    }
+    if (dc) { dc->ctrl(this, 0); }
 }
 
 inline ccObj* FindObj(const char* name, ccClump* c)

@@ -1371,16 +1371,12 @@ void ccEnemyG::exclusive()
 
 void ccEnemyG::note(ccAnmNote* note)
 {
-    if (wc) {
-        wc->note(this, note);
-    }
+    if (wc) { wc->note(this, note); }
 
     switch (note->event) {
     case 1:
     case 2:
-        if (dc) {
-            dc->ctrl(this, 1);
-        }
+        if (dc) { dc->ctrl(this, 1); }
         break;
     }
 }

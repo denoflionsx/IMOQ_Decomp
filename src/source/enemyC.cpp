@@ -430,13 +430,9 @@ void ccEnemyC::exclusive()
     sceVu0FMATRIX lmat;
     int i;
 
-    if (wc) {
-        wc->ctrl(this);
-    }
+    if (wc) { wc->ctrl(this); }
 
-    if (dc) {
-        dc->ctrl(this, 0);
-    }
+    if (dc) { dc->ctrl(this, 0); }
 
     switch (eneType) {
     case 3:

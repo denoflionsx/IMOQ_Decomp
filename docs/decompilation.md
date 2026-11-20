@@ -1873,6 +1873,11 @@ In the mail and web cursors, the two arms
 that select the optional mask each occupy one row. All nine functions now
 emit every retail row address and six also reproduce the relative source lines.
 
+The enemies' `exclusive` and `note` methods check their optional weapon and
+dust controllers before dispatching updates and animation events. In 29
+methods across 19 source files, each check and its call share one source row.
+The compiler reproduces all 188 retail row addresses for these methods.
+
 `ccStreamLoadPlay::WaitEnd` has 35 matching row addresses. The four playback
 speeds share a table. The static speed index initializes when status 7 first
 reaches the speed controls. For ordinary playback, one flag selects whether

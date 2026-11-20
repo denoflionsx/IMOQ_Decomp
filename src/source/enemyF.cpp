@@ -318,13 +318,9 @@ void ccEnemyF::action()
 
 void ccEnemyF::exclusive()
 {
-    if (wc) {
-        wc->ctrl(this);
-    }
+    if (wc) { wc->ctrl(this); }
 
-    if (dc) {
-        dc->ctrl(this, 0);
-    }
+    if (dc) { dc->ctrl(this, 0); }
 
     if (eneType == 2) {
         if (actNum == 6 && (atkNum == 2 || atkNum == 3)) {
@@ -343,16 +339,12 @@ void ccEnemyF::exclusive()
 
 void ccEnemyF::note(ccAnmNote* note)
 {
-    if (wc) {
-        wc->note(this, note);
-    }
+    if (wc) { wc->note(this, note); }
 
     switch (note->event) {
     case 1:
     case 2:
-        if (dc) {
-            dc->ctrl(this, 1);
-        }
+        if (dc) { dc->ctrl(this, 1); }
         break;
     }
 }
