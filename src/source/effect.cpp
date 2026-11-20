@@ -5620,9 +5620,7 @@ ccEffect* effSkillExecSummonsCircle(ccChar* tp, float* ofst, int atr, int flag)
         eff->param = flag;
         sceVu0CopyVector(eff->offset, ofst);
         eff->posPtr = (float(*)[4])tp->pos;
-        if (p2) {
-            SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(p2));
-        }
+        if (p2) SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(p2));
     }
 
     return eff;
@@ -5663,9 +5661,7 @@ ccEffect* effSkillExecCircle(ccChar* tp, float* ofst, int atr, int flag)
         eff->param = flag;
         sceVu0CopyVector(eff->offset, ofst);
         eff->posPtr = (float(*)[4])tp->pos;
-        if (p2) {
-            SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(p2));
-        }
+        if (p2) SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(p2));
     }
 
     return eff;
@@ -6170,8 +6166,7 @@ ccEffect* effRadiateSomething(float* p, float* r, float v, int atr, int n)
     int rn;
     int i;
     int tex;
-    int pat = 0;
-    int clt = 0;
+    int pat = 0, clt = 0;
     float x;
     float sc;
 
@@ -6234,9 +6229,7 @@ ccEffect* effRadiateSomething(float* p, float* r, float v, int atr, int n)
             eff->velocity = v;
             eff->rotSpeed[0] = (rn >> 4) & 0xF000;
             eff->rotSpeed[2] = (rn >> 8) & 0xF000;
-            if (clt) {
-                SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(clt));
-            }
+            if (clt) SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(clt));
 
             switch (atr & 0xFC) {
             case 0x4:
@@ -6258,8 +6251,7 @@ ccEffect* effRadiateSomething2(float* p, float* r, float v, int atr, int n)
     int rn;
     int i;
     int tex;
-    int pat = 0;
-    int clt = 0;
+    int pat = 0, clt = 0;
     float x;
     float sc;
 
@@ -6326,9 +6318,7 @@ ccEffect* effRadiateSomething2(float* p, float* r, float v, int atr, int n)
             eff->velocity = v;
             eff->rotSpeed[0] = (rn >> 4) & 0xF000;
             eff->rotSpeed[2] = (rn >> 8) & 0xF000;
-            if (clt) {
-                SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(clt));
-            }
+            if (clt) SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(clt));
 
             switch (atr & 0xFC) {
             case 0x4:

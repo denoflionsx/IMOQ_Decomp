@@ -1764,6 +1764,13 @@ copies its position. Eighteen more sites in 17 functions have a single retail
 line entry for both operations. Calling the helper recovers ten complete
 row-address tables.
 
+The skill-circle and summon-circle routines assign a texture palette only
+when the effect specifies one. The palette test and assignment share a
+retail source row in both functions and in `effRadiateSomething` and
+`effRadiateSomething2`. The latter two initialize the animation pattern and
+palette together. These four functions reproduce all 172 retail debugger
+stops in order.
+
 In `ccMessage::Disp`, `line` holds the bound for drawing the first group of
 text lines. The later pixel coordinate lives in `iy`. The BBS message viewer
 uses `tx` and `ty` for the scrollbar's first texture coordinates and `i`
