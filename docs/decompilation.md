@@ -5710,6 +5710,9 @@ square between the two multiplications. Both functions reproduce all 11 retail
 debugger stops, columns and relative source lines, and keep the recorded
 locations of `T2` and `T3`. In this build the file also emits `ccBossEffDead`
 before `ccBossEffFinalPhotonFlash`, as in retail.
+`kyviaGomora::MoveSpline` uses its stored time when the argument is zero.
+The test and assignment share a source line. Its 13 debugger stops, columns
+and relative source lines match retail.
 
 `ccBossEffCinemaFade::Init` sets its frame through `ccLayer::SetFrame` at the call
 site; the bare `m_layer->view->SetFrame` loads the view before the constants and does

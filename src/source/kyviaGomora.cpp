@@ -1300,20 +1300,20 @@ void kyviaGomora::MoveSpline(float* point1, float* point2, float* point3, float*
     float T2;
     float T3;
 
-    if (0.0f == SetT) {
-        SetT = time;
-    }
-
+    if (0.0f == SetT) SetT = time;
     T2 = SetT * SetT;
     T3 = T2 * SetT;
+
     b1 = -0.5f * T3 + T2 - 0.5f * SetT;
     b2 = 1.0f + (1.5f * T3 + -2.5f * T2);
     b3 = 0.5f * SetT + (-1.5f * T3 + 2.0f * T2);
     b4 = 0.5f * T3 - 0.5f * T2;
+
     pos[0] = point1[0] * b1 + point2[0] * b2 + point3[0] * b3 + point4[0] * b4;
     pos[1] = point1[1] * b1 + point2[1] * b2 + point3[1] * b3 + point4[1] * b4;
     pos[2] = point1[2] * b1 + point2[2] * b2 + point3[2] * b3 + point4[2] * b4;
     pos[3] = 1.0f;
+
 }
 
 // Random point near DiscPos, then one of four offset patterns
