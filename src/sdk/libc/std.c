@@ -6,11 +6,11 @@
 #include "stdio.h"
 #include "string.h"
 #include "newlib_stdio.h"
+#include "newlib_stdlib.h"
 
 #define NDYNAMIC 4
 #define ENOMEM 12
 
-extern void* _malloc_r(struct _reent* ptr, unsigned int size);
 static void std(struct __sFILE* ptr, int flags, int file, struct _reent* data)
 {
     ptr->_p = 0;

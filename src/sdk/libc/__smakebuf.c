@@ -5,9 +5,9 @@
 
 #include "stdio.h"
 #include "newlib_stdio.h"
+#include "newlib_stdlib.h"
 #include "newlib_stat.h"
 
-extern void* _malloc_r(struct _reent* ptr, unsigned int size);
 
 void __smakebuf(register struct __sFILE* fp)
 {

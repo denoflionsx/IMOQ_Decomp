@@ -29,7 +29,6 @@ extern ulong __malloc_max_sbrked_mem, __malloc_max_total_mem;
 extern void __malloc_lock(struct _reent* ptr);
 extern void __malloc_unlock(struct _reent* ptr);
 extern void* _sbrk_r(struct _reent* ptr, int increment);
-void _free_r(struct _reent* ptr, void* mem);
 
 #define PREV_INUSE 1U
 #define MINSIZE 16

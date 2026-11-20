@@ -1,5 +1,5 @@
 // Newlib signal handling by G. Haley
-#include "newlib_reent.h"
+#include "newlib_stdlib.h"
 
 typedef void (*_sig_func_ptr)(int);
 
@@ -9,7 +9,6 @@ typedef void (*_sig_func_ptr)(int);
 #define SIG_IGN ((_sig_func_ptr)1)
 #define SIG_ERR ((_sig_func_ptr)-1)
 
-extern void* _malloc_r(struct _reent* ptr, unsigned int size);
 extern int _getpid_r(struct _reent* ptr);
 extern int _kill_r(struct _reent* ptr, int pid, int sig);
 

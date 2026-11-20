@@ -1,12 +1,9 @@
-#include "stdlib.h"
-#include "newlib_reent.h"
+#include "newlib_stdlib.h"
 
 typedef unsigned int size_t;
 
 extern void __malloc_lock(struct _reent* ptr);
 extern void __malloc_unlock(struct _reent* ptr);
-extern void* _malloc_r(struct _reent* ptr, size_t nbytes);
-extern void _free_r(struct _reent* ptr, void* aptr);
 
 void* malloc(size_t nbytes)
 {
