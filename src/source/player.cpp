@@ -634,12 +634,13 @@ float ccPlayer::PadLeverPower(float p)
     signed short jd;
     signed short cd;
 
+    // The dead zone and response curve use the integer stick magnitude.
     jd = p;
+
     if (jd < 64) {
         cd = 0;
         targetCount = 0;
-    }
-    else if (jd < 128) {
+    } else if (jd < 128) {
         cd = (jd - 64) * 3 / 2 + 32;
         if (targetCount < 4) {
             targetCount++;
@@ -647,8 +648,7 @@ float ccPlayer::PadLeverPower(float p)
                 cd = 0;
             }
         }
-    }
-    else if (jd >= 128) {
+    } else if (jd >= 128) {
         cd = (int)jd;
         if (targetCount < 4) {
             targetCount++;
@@ -1420,12 +1420,13 @@ int ccPlayer::W2MPos(float* mp, float* wp)
     int result = 0;
     sceVu0FVECTOR tp;
 
+    // Wrap the horizontal coordinates in a working copy of the world position.
     sceVu0CopyVector(tp, wp);
+
     if (tp[0] < worldman->minx) {
         tp[0] += worldman->maxx - worldman->minx;
         result = 1;
-    }
-    else if (tp[0] > worldman->maxx) {
+    } else if (tp[0] > worldman->maxx) {
         tp[0] += worldman->minx - worldman->maxx;
         result = 1;
     }
@@ -1433,8 +1434,7 @@ int ccPlayer::W2MPos(float* mp, float* wp)
     if (tp[1] < worldman->miny) {
         tp[1] += worldman->maxy - worldman->miny;
         result = 1;
-    }
-    else if (tp[1] > worldman->maxy) {
+    } else if (tp[1] > worldman->maxy) {
         tp[1] += worldman->miny - worldman->maxy;
         result = 1;
     }
@@ -1442,6 +1442,7 @@ int ccPlayer::W2MPos(float* mp, float* wp)
     tp[2] = wp[2];
     tp[3] = 1.0f;
     sceVu0CopyVector(mp, tp);
+
     return result;
 }
 
@@ -1459,8 +1460,7 @@ int ccPlayer::W2PPos(float* pp, float* wp)
     if (tp[0] < worldman->minx - halfX) {
         tp[0] += worldman->maxx - worldman->minx;
         result = 1;
-    }
-    else if (tp[0] > worldman->maxx - halfX) {
+    } else if (tp[0] > worldman->maxx - halfX) {
         tp[0] += worldman->minx - worldman->maxx;
         result = 1;
     }
@@ -1468,8 +1468,7 @@ int ccPlayer::W2PPos(float* pp, float* wp)
     if (tp[1] < worldman->miny - halfY) {
         tp[1] += worldman->maxy - worldman->miny;
         result = 1;
-    }
-    else if (tp[1] > worldman->maxy - halfY) {
+    } else if (tp[1] > worldman->maxy - halfY) {
         tp[1] += worldman->miny - worldman->maxy;
         result = 1;
     }

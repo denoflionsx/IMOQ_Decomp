@@ -2287,8 +2287,7 @@ float ccAI::MoveP2P(float* p1, float* p2, int runFlag)
             ((ccSpcChar*)bodyPtr)->moveFlag = 1;
             ((ccSpcChar*)bodyPtr)->runFlag = runFlag != 0;
         }
-    }
-    else if (runFlag) {
+    } else if (runFlag) {
         ((ccSpcChar*)bodyPtr)->runFlag = runFlag != 0;
     }
 
@@ -3998,8 +3997,7 @@ int ccAI::levelCheck()
         if (bp->base->level < levelOld) {
             ccAISysMsgSendP(0x10009, -1, bp->CheckSysMsgID(), 0xFFFF, 0, 30, -1, bp);
             result = -1;
-        }
-        else if (levelOld < bp->base->level) {
+        } else if (levelOld < bp->base->level) {
             ccAISysMsgSendP(0x1000A, -1, bp->CheckSysMsgID(), 0xFFFF, 0, 30, -1, bp);
             result = 1;
         }
@@ -4877,26 +4875,26 @@ void ccAI::ChangeMode(int n, int f)
 {
     int i;
 
+    // Re-entering battle would reset the current attack cycle.
     if (mode == n) {
         return;
     }
-
     if (!f) {
+        // The same queue ID supplies both endpoints of the mode-change message.
         i = sysMsg.id;
+
         if (i == -1) {
             return;
         }
-
         SysMsgSend(n | 0xC0000, mode, i, i, 0, 0);
     }
-
     modeOld = mode;
     mode = n;
+
     if (n == 3) {
         battleFlag = 1;
         attackCycle = 0;
-    }
-    else if (n == 1) {
+    } else if (n == 1) {
         battleFlag = -1;
     }
 }
@@ -5450,16 +5448,14 @@ int ccAI::CheckFrontObstacleF(float* goal)
         else {
             aiOpenDirc = ::DEG2RAD(RAD2DEG(rt[2]) - 0x2000);
         }
-    }
-    else if (tt[1] != 2) {
+    } else if (tt[1] != 2) {
         if (tt[2] == 0 && tt[1] != 0) {
             aiOpenDirc = ::DEG2RAD(RAD2DEG(rt[2]) - RAD2DEG(atan2(2.0, 1.0)));
         }
         else {
             aiOpenDirc = ::DEG2RAD(RAD2DEG(rt[2]) + 0x2000);
         }
-    }
-    else if (tt[2] != 2) {
+    } else if (tt[2] != 2) {
         if (tt[3] == 0 && tt[2] != 0) {
 #pragma stale_hascall(0, 0, 1)
             aiOpenDirc = ::DEG2RAD(RAD2DEG(rt[2]) + RAD2DEG(atan2(2.0, 1.0)));
@@ -5468,16 +5464,14 @@ int ccAI::CheckFrontObstacleF(float* goal)
 #pragma stale_hascall(0, 0, 1)
             aiOpenDirc = ::DEG2RAD(RAD2DEG(rt[2]) - RAD2DEG(atan2(2.0, 1.0)));
         }
-    }
-    else if (tt[3] != 2) {
+    } else if (tt[3] != 2) {
         if (tt[4] == 0 && tt[3]) {
             aiOpenDirc = ::DEG2RAD(RAD2DEG(rt[2]) - 0x4800);
         }
         else {
             aiOpenDirc = ::DEG2RAD(RAD2DEG(rt[2]) + RAD2DEG(atan2(2.0, 1.0)));
         }
-    }
-    else if (tt[4] != 2) {
+    } else if (tt[4] != 2) {
         result = 2;
         if (tt[5] == 0 && tt[4] != 0) {
             aiOpenDirc = ::DEG2RAD(RAD2DEG(rt[2]) + 0x4800);
@@ -5485,8 +5479,7 @@ int ccAI::CheckFrontObstacleF(float* goal)
         else {
             aiOpenDirc = ::DEG2RAD(RAD2DEG(rt[2]) - 0x4800);
         }
-    }
-    else if (tt[5] != 2) {
+    } else if (tt[5] != 2) {
         result = 2;
         aiOpenDirc = ::DEG2RAD(RAD2DEG(rt[2]) + 0x4800);
     }

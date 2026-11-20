@@ -561,14 +561,14 @@ float ccPucciguso::PadLeverPower(float p)
     signed short jd;
     signed short cd;
 
+    // The dead zone and response curve use the integer stick magnitude.
     jd = p;
+
     if (jd < 0x40) {
         cd = 0;
-    }
-    else if (jd < 0x80) {
+    } else if (jd < 0x80) {
         cd = (jd - 0x40) * 3 / 2 + 0x20;
-    }
-    else if (jd >= 0x80) {
+    } else if (jd >= 0x80) {
         cd = (int)jd;
     }
 
@@ -608,8 +608,7 @@ void ccPucciguso::AnimCtrl()
     if (stopFlag == 1 && moveFlag == 1) {
         stopFlag = 0;
         actNum = 6;
-    }
-    else if (stopFlag == 0 && moveFlag == 0) {
+    } else if (stopFlag == 0 && moveFlag == 0) {
         stopFlag = 1;
         if (actNum == 6 || actNum == 5) {
             actNum = 2;
@@ -619,8 +618,7 @@ void ccPucciguso::AnimCtrl()
     if (!stopFlag && moveFlag == 1) {
         if (runFlag == 1 && actNum == 6) {
             actNum = 5;
-        }
-        else if (runFlag == 0 && actNum == 5) {
+        } else if (runFlag == 0 && actNum == 5) {
             actNum = 6;
         }
     }
@@ -633,8 +631,7 @@ void ccPucciguso::AnimCtrl()
     if (actNum == 6) {
         anm->frameSpd = 2.0f * (256.0f * speedRate);
         anmPG->frameSpd = 2.0f * (256.0f * speedRate);
-    }
-    else if (actNum == 5) {
+    } else if (actNum == 5) {
         anm->frameSpd = 256.0f * speedRate;
         anmPG->frameSpd = 256.0f * speedRate;
     }
