@@ -446,13 +446,9 @@ void ROOTTOWN02::DrawMap()
 
     ccRotate(r, 0.31415927f);
     alpha = (int)(64.0f * cosf(r)) + 80;
-    if (alpha > 128) {
-        alpha = 128;
-    }
+    if (alpha > 128) alpha = 128;
 
-    if (cy < 0) {
-        cy = 0;
-    }
+    if (cy < 0) cy = 0;
 
     map[0]->transp = worldman->GetMapAlpha();
     map[1]->transp = worldman->GetMapAlpha();
@@ -469,14 +465,10 @@ void ROOTTOWN02::DrawMap()
         if (addy > cy) {
             addy = cy;
             y -= cy;
-        }
-        else if (addy < -cy) {
+        } else if (addy < -cy) {
             addy = -cy;
             y += cy;
-        }
-        else {
-            y = 0.0f;
-        }
+        } else y = 0.0f;
     }
 
     map[0]->SetDrawSize(140.0f, 160.0f);
@@ -520,17 +512,12 @@ void ROOTTOWN02::DrawMap()
             by2 = by1 + 39;
             if (bx1 <= px && bx2 >= px && by1 <= py && by2 >= py) {
                 alpha2 = 64;
-            }
-            else {
-                alpha2 = 128;
-            }
+            } else alpha2 = 128;
 
-            if (alpha2 == 128) {
+            if (alpha2 == 128)
                 map[1]->SetAlpha(RT02ICONPOS[i].alpha);
-            }
-            else {
+            else
                 map[1]->SetAlpha(alpha2);
-            }
 
             map[1]->MakePacket(0, 1);
             map[1]->ctrl &= ~0x20;
@@ -548,19 +535,15 @@ void ROOTTOWN02::DrawMap()
                 RT02ICONPOS[i].tmpy2 = (int)(14.0f + (mapY + RT02ICONPOS[i].y - cy - addy - 59.0f));
             }
 
-            if (alpha2 == 128) {
+            if (alpha2 == 128)
                 map[1]->SetAlpha(RT02ICONPOS[i].alpha);
-            }
-            else {
+            else
                 map[1]->SetAlpha(alpha2);
-            }
 
             map[1]->MakePacket(0, 1);
             if (RT02ICONPOS[i].alpha != 128) {
                 RT02ICONPOS[i].alpha += 4;
-                if (RT02ICONPOS[i].alpha > 128) {
-                    RT02ICONPOS[i].alpha = 128;
-                }
+                if (RT02ICONPOS[i].alpha > 128) RT02ICONPOS[i].alpha = 128;
             }
         }
         else {
@@ -586,9 +569,7 @@ void ROOTTOWN02::DrawMap()
                 map[1]->SetAlpha(RT02ICONPOS[i].alpha);
                 map[1]->MakePacket(0, 1);
                 RT02ICONPOS[i].alpha -= 4;
-                if (RT02ICONPOS[i].alpha < 0) {
-                    RT02ICONPOS[i].alpha = 0;
-                }
+                if (RT02ICONPOS[i].alpha < 0) RT02ICONPOS[i].alpha = 0;
             }
             else {
                 RT02ICONPOS[i].alpha = 0;

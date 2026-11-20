@@ -808,7 +808,9 @@ Each reference is weighted by its
 statement's lexical loop depth, so a `do { ... } while (0);` around a few statements
 raises their nodes' costs without emitting code. `ROOTTOWN03::DrawMap` needs its
 alpha-pointer temp to cost more than the loop counter, so the counter spills second;
-the inferred `FadeInIcon` inline gives that order without a loop.
+`AddIconAlpha` uses the same indexed icon for the increase and decrease. Its
+expansion gives the observed register order and preserves the separate rows
+for the increment and saturation check.
 A selected spill candidate can still receive a register during coloring. Removing
 it can make neighboring nodes simplifiable in a new pass, rotating several saved
 registers without adding stack spills. Trace both candidate selection and ordinary
@@ -1798,10 +1800,10 @@ Writing both selections as conditional expressions preserves the full local
 record, including the ring-buffer pointer's position and register.
 
 All 4,612 compilation units and 4,397 line tables appear in retail order, and
-each line table starts at its retail PC. Forty-four tables match byte for byte.
+each line table starts at its retail PC. Forty-five tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 588 tables match.
+the zero end marker. Under that comparison, 589 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
@@ -1853,6 +1855,12 @@ scrolling water animations each update one texture coordinate and preserve
 the other through the material mask. The draw methods in towns 02, 03 and 04
 also reproduce all 45, 37 and 27 row addresses respectively. In town 03,
 the type test and the model-index limit start at separate instructions.
+
+All five towns reproduce the 711 row addresses in their minimap renderers.
+In town 03 the same icon update adds four while fading in and subtracts four
+while fading out. Its callers test the upper and lower limits. Town 01 also
+reproduces all 16 rows of its floor renderer, including the absolute source
+lines from 438 through 460. The clip flags select which floor sections to draw.
 
 `ccStreamLoadPlay::WaitEnd` has 35 matching row addresses. The four playback
 speeds share a table. The static speed index initializes when status 7 first

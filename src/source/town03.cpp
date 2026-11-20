@@ -591,14 +591,9 @@ void ROOTTOWN03::DrawFloor()
     floorTexGrp->MakePacketLoadData(ccLayer::active);
 }
 
-static inline void FadeInIcon(ICONPOS* p)
+static inline void AddIconAlpha(ICONPOS* icon, int change)
 {
-    if (p->alpha != 128) {
-        p->alpha += 4;
-        if (p->alpha > 128) {
-            p->alpha = 128;
-        }
-    }
+    icon->alpha += change;
 }
 
 void ROOTTOWN03::DrawMap()
@@ -623,13 +618,9 @@ void ROOTTOWN03::DrawMap()
 
     ccRotate(r, 0.31415927f);
     alpha = (int)(64.0f * cosf(r)) + 80;
-    if (alpha > 128) {
-        alpha = 128;
-    }
+    if (alpha > 128) alpha = 128;
 
-    if (cy < 0) {
-        cy = 0;
-    }
+    if (cy < 0) cy = 0;
 
     map[0]->transp = worldman->GetMapAlpha();
     map[1]->transp = worldman->GetMapAlpha();
@@ -648,14 +639,10 @@ void ROOTTOWN03::DrawMap()
         if (addy > cy) {
             addy = cy;
             y -= cy;
-        }
-        else if (addy < -cy) {
+        } else if (addy < -cy) {
             addy = -cy;
             y += cy;
-        }
-        else {
-            y = 0.0f;
-        }
+        } else y = 0.0f;
     }
 
     map[0]->SetDrawSize(140.0f, 160.0f);
@@ -735,7 +722,10 @@ void ROOTTOWN03::DrawMap()
 
             map[1]->SetAlpha(RT03ICONPOS[i].alpha);
             map[1]->MakePacket(0, 1);
-            FadeInIcon(&RT03ICONPOS[i]);
+            if (RT03ICONPOS[i].alpha != 128) {
+                AddIconAlpha(&RT03ICONPOS[i], 4);
+                if (RT03ICONPOS[i].alpha > 128) RT03ICONPOS[i].alpha = 128;
+            }
         }
         else {
             if (RT03ICONPOS[i].alpha != 0 && RT03ICONPOS[i].tmpx != -1) {
@@ -759,10 +749,8 @@ void ROOTTOWN03::DrawMap()
                 map[1]->SetDrawPos(RT03ICONPOS[i].tmpx2, RT03ICONPOS[i].tmpy2);
                 map[1]->SetAlpha(RT03ICONPOS[i].alpha);
                 map[1]->MakePacket(0, 1);
-                RT03ICONPOS[i].alpha -= 4;
-                if (RT03ICONPOS[i].alpha < 0) {
-                    RT03ICONPOS[i].alpha = 0;
-                }
+                AddIconAlpha(&RT03ICONPOS[i], -4);
+                if (RT03ICONPOS[i].alpha < 0) RT03ICONPOS[i].alpha = 0;
             }
             else {
                 RT03ICONPOS[i].alpha = 0;

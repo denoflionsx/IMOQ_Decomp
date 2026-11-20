@@ -436,29 +436,27 @@ void ROOTTOWN01::DrawObj2(float* camPos)
 
 void ROOTTOWN01::DrawFloor(float* camPos)
 {
+    const int floorType = 1;
     int i;
 
     floorTexGrp->LockBlt();
     for (i = 0; i < sizeof(RT_MODELTABLE00) / sizeof(STATIC_MODEL_INFO); i++) {
-        if (modelArray[i]->type == 1) {
+        if (modelArray[i]->type == floorType) {
             if (clip[0]) {
                 if (i != 0 && i != 2 && i != 3 && i != 5) {
                     modelArray[i]->Draw();
                 }
-            }
-            else if (clip[1]) {
-                if (i != 0 && i != 2 && i != 3) {
-                    modelArray[i]->Draw();
-                }
-            }
-            else if (camPos[1] <= 1600.0f || i != 5) {
-                modelArray[i]->Draw();
+            } else if (clip[1]) {
+                if (i != 0 && i != 2 && i != 3) modelArray[i]->Draw();
+            } else {
+                if (camPos[1] <= 1600.0f || i != 5) modelArray[i]->Draw();
             }
         }
     }
 
     floorTexGrp->UnlockBlt();
     floorTexGrp->MakePacketLoadData(ccLayer::active);
+
 }
 
 void ROOTTOWN01::DrawMap()
@@ -475,6 +473,7 @@ void ROOTTOWN01::DrawMap()
 
     addy = 0;
     cy = (maph - 160) / 2;
+
     static float r = 0.0f;
 
     if (worldman->townMapMode == 1) {
@@ -483,37 +482,33 @@ void ROOTTOWN01::DrawMap()
 
     ccRotate(r, 0.31415927f);
     alpha = (int)(64.0f * cosf(r)) + 80;
-    if (alpha > 128) {
-        alpha = 128;
-    }
+    if (alpha > 128) alpha = 128;
 
-    if (cy < 0) {
-        cy = 0;
-    }
+    if (cy < 0) cy = 0;
 
     map[0]->transp = worldman->GetMapAlpha();
     map[1]->transp = worldman->GetMapAlpha();
     map[2]->transp = worldman->GetMapAlpha();
+
     sceVu0CopyVector(direc, plw.pw->dirc);
     sceVu0CopyVector(pos, plw.pw->pos);
+
     x = pos[0] / 100.0f;
     x *= stepw;
+
     y = -1.0f * pos[1];
     y /= 100.0f;
     y *= steph;
+
     if (cy) {
         addy = (int)y;
         if (addy > cy) {
             addy = cy;
             y -= cy;
-        }
-        else if (addy < -cy) {
+        } else if (addy < -cy) {
             addy = -cy;
             y += cy;
-        }
-        else {
-            y = 0.0f;
-        }
+        } else y = 0.0f;
     }
 
     map[0]->SetDrawSize(140.0f, 160.0f);
@@ -523,6 +518,7 @@ void ROOTTOWN01::DrawMap()
     map[0]->SetCenter(0.0f, 0.0f);
     map[0]->SetAlpha(128);
     map[0]->MakePacket(0, 1);
+
     map[2]->SetTexPos(0, 0, 1);
     map[2]->SetTexelSize(16, 16);
     map[2]->SetDrawSize(16.0f, 16.0f);
@@ -531,6 +527,7 @@ void ROOTTOWN01::DrawMap()
     map[2]->SetCenter(-8.0f, -10.0f);
     map[2]->SetAlpha(alpha);
     map[2]->MakePacketS(0, 1);
+
     map[1]->SetCenter(0.0f, 0.0f);
     for (i = 0; i < sizeof(RT01ICONPOS) / sizeof(ICONPOS); i++) {
         if (cy + addy < RT01ICONPOS[i].y) {
@@ -552,6 +549,7 @@ void ROOTTOWN01::DrawMap()
             map[1]->SetAlpha(RT01ICONPOS[i].alpha);
             map[1]->MakePacket(0, 1);
             map[1]->ctrl &= ~0x20;
+
             map[1]->SetTexPos(RT01ICONPOS[i].u, RT01ICONPOS[i].v, 1);
             map[1]->SetDrawSize(25.0f, 24.0f);
             map[1]->SetTexelSize(25, 24);
@@ -568,11 +566,10 @@ void ROOTTOWN01::DrawMap()
 
             map[1]->SetAlpha(RT01ICONPOS[i].alpha);
             map[1]->MakePacket(0, 1);
+
             if (RT01ICONPOS[i].alpha != 128) {
                 RT01ICONPOS[i].alpha += 4;
-                if (RT01ICONPOS[i].alpha > 128) {
-                    RT01ICONPOS[i].alpha = 128;
-                }
+                if (RT01ICONPOS[i].alpha > 128) RT01ICONPOS[i].alpha = 128;
             }
         }
         else {
@@ -592,6 +589,7 @@ void ROOTTOWN01::DrawMap()
 
                 map[1]->MakePacket(0, 1);
                 map[1]->ctrl &= ~0x20;
+
                 map[1]->SetTexPos(RT01ICONPOS[i].u, RT01ICONPOS[i].v, 1);
                 map[1]->SetDrawSize(25.0f, 24.0f);
                 map[1]->SetTexelSize(25, 24);
@@ -599,10 +597,9 @@ void ROOTTOWN01::DrawMap()
                 map[1]->SetCenter(0.0f, 0.0f);
                 map[1]->SetAlpha(RT01ICONPOS[i].alpha);
                 map[1]->MakePacket(0, 1);
+
                 RT01ICONPOS[i].alpha -= 4;
-                if (RT01ICONPOS[i].alpha < 0) {
-                    RT01ICONPOS[i].alpha = 0;
-                }
+                if (RT01ICONPOS[i].alpha < 0) RT01ICONPOS[i].alpha = 0;
             }
             else {
                 RT01ICONPOS[i].alpha = 0;
@@ -617,12 +614,14 @@ void ROOTTOWN01::DrawMap()
     map[0]->SetPos(71.0f, 12.0f);
     map[0]->SetRotate(-1.5707964f);
     map[0]->SetCenter(-12.0f, -70.0f);
+
     if (cy + addy <= 9) {
         coveralpha = ((cy + addy) << 7) / 10;
     }
 
     map[0]->SetAlpha(coveralpha);
     map[0]->MakePacketS(0, 1);
+
     map[0]->SetTexPos(0x8C, 0, 1);
     map[0]->SetDrawSize(24.0f, 140.0f);
     map[0]->SetTexelSize(24, 140);
@@ -636,6 +635,7 @@ void ROOTTOWN01::DrawMap()
 
     map[0]->SetAlpha(coveralpha);
     map[0]->MakePacketS(0, 1);
+
     map[2]->SendPacketS();
     map[0]->SendPacketS();
     map[1]->SendPacketS();
