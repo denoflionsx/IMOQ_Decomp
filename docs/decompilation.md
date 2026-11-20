@@ -2598,11 +2598,13 @@ passes the body it captured on entry. The shared helper's name and signature
 are inferred. Together these changes recover all 180 field and 216 dungeon
 line addresses, with all 2,644 instruction words identical to retail.
 
-In `ActInDungeon`, MWCC's global common-subexpression pass keeps `this->bodyPtr`
-in a temporary in `$s1`. The `bp` local gets `$v0` in DWARF. Reading the
-initial condition through `bp->GetCondition()`, as `ActInField` does, makes
-`bp` live in `$s0`. It exchanges `$s0` and `$s1` in 81 of the function's 1,382
-instruction words. The other words and all row addresses stay the same.
+In `ActInDungeon`, the code keeps the body in `$s1` and its condition in
+`$s0`. MWCC merges the virtual register for the named `bp` with a temporary
+before register coloring. Its debugger entry still refers to the unused
+virtual register and records `$v0`. Retail records `bp` in `$s1`.
+Reading the initial condition through `bp->GetCondition()` exchanges the two
+saved registers in 81 of the 1,382 instructions. MWCC still records `bp`
+in `$v0`. Both builds emit the same 216 line rows.
 
 A merged `flag` holding an extern call's result came through an inline (SetDoor's
 `CheckActiveDoor`); ccSoilSummonsElement's `speed` uses the file's `ElementSpeedX`.
