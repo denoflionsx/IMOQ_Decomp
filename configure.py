@@ -459,25 +459,28 @@ def modern_layout(by_target):
         return entries
 
     main = by_target['main']
+    overlays = [name for name in TARGETS if name != 'main']
     body = place(main, text) + place(main, data)
     # As in the matching layout: initializer table, exception table, overlay address table, then bss.
     body += ['. = ALIGN(0x10);', '__static_init = .;', *place(main, init), '__static_init_end = .;', '. = ALIGN(0x10);',
              '_gp = . + 0x8000;', '__exception_table_start__ = .;', '__exception_table_end__ = .;',
-             '_overlay_group_addresses = .;', 'LONG(ADDR(.main));', 'LONG(0);', '__data_end = .;',
+             '_overlay_group_addresses = .;', 'LONG(ADDR(.main));', f'LONG(ADDR(.{overlays[0]}));', '__data_end = .;',
              '. = ALIGN(0x80);', '_fbss = .;', *place(main, bss), '. = ALIGN(0x80);']
     lines = ['ENTRY(ENTRYPOINT)', *shared, 'SECTIONS', '{', '\t. = 0x100000;', '\t.main :', '\t{',
              *(f'\t\t{line}' for line in body), '\t}', '\tOVERLAY :', '\t{']
-    for number, target in enumerate((name for name in TARGETS if name != 'main'), 1):
+    for number, target in enumerate(overlays, 1):
         objects = by_target.get(target, [])
         region = ' '.join(f'BYTE(0x{value:02X});' for value in f'{target}.prg'.encode('ascii').ljust(32, b'\0'))
         # The header mwLoadOverlay reads: magic, id, address, text/data/bss sizes, initializer bounds, region.
         header = [f'LONG(0x336F574D); LONG({number}); LONG(ADDR(.{target}));',
                   *(f'LONG(_{target}_{name});' for name in ('text_size', 'data_size', 'bss_size', 'init_start', 'init_end')), region]
+        # The loader uses byte counts for the three sizes in the header.
         body = [*header, f'_{target}_text_start = .;', *place(objects, text), '. = ALIGN(0x80);', f'_{target}_data_start = .;',
                 *place(objects, data), '. = ALIGN(0x10);', f'_{target}_init_start = .;', *place(objects, init),
                 f'_{target}_init_end = .;', '. = ALIGN(0x80);', f'_{target}_bss_start = .;', *place(objects, bss), '. = ALIGN(0x80);',
-                f'_{target}_text_size = _{target}_data_start - _{target}_text_start;',
-                f'_{target}_data_size = _{target}_bss_start - _{target}_data_start;', f'_{target}_bss_size = . - _{target}_bss_start;']
+                f'_{target}_text_size = ABSOLUTE(_{target}_data_start - _{target}_text_start);',
+                f'_{target}_data_size = ABSOLUTE(_{target}_bss_start - _{target}_data_start);',
+                f'_{target}_bss_size = ABSOLUTE(. - _{target}_bss_start);']
         lines += [f'\t\t.{target}', '\t\t{', *(f'\t\t\t{line}' for line in body), '\t\t}']
     # Exceptions halt in the modern runtime, so there is nothing to unwind.
     lines += ['\t}', '\t_end = .;', f'\t/DISCARD/ : {{ "{iostream}"({init}) *(.comment) *(.pdr) *(.mdebug*) *(.gnu.attributes) *(.MIPS.abiflags) *(.reginfo) '

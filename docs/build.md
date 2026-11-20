@@ -332,6 +332,15 @@ run and a throw halts. GNU ld retains the overlay entry points and their data.
 For iostream it collects unused functions and suppresses GCC's stream initializer
 to mirror the Metrowerks build. The ELF is untested on hardware.
 
+The startup overlay table holds two addresses, one for main and one shared by
+the four overlays. Each overlay's 64-byte header stores its text, data and BSS
+byte counts and the addresses of its initializer table. With the GNU link base
+moved by 32 KiB and 64 KiB, both group addresses and the initializer pointers
+move by the displacement. The byte counts stay fixed. At all three bases, the
+header plus text and initialized data ends at the first byte that the loader
+clears for BSS. The GNU ELF stores the full memory image of each overlay,
+including that BSS space.
+
 `include/types.h` names the types whose retail meaning a current compiler does not share and selects each by
 compiler: `slong`/`ulong` for the EE's 64-bit `long`, `spointer`/`upointer` for an integer that holds an
 address, `ssize`/`usize` for object sizes, and `u128` (Sony's `u_long128`) for the 128-bit integer. For MWCC
