@@ -1,18 +1,21 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\gmgate.cpp"
-#include "libvu0.h"
-#include "math.h"
+#include "source/gmgate.h"
+
 #include "source/calc.h"
 #include "source/entctrl.h"
-#include "source/gmgate.h"
 #include "source/mother.h"
 #include "source/player.h"
 #include "source/roottown.h"
 #include "source/sndlib.h"
 #include "source/world_man.h"
+
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/syshelper.h"
+
+#include "libvu0.h"
+#include "math.h"
 
 // Unused; retail's link dropped them
 static char chaosgateAnimTbl1[1][30];

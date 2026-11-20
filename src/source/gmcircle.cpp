@@ -1,6 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\gmcircle.cpp"
-#include "libvu0.h"
-#include "math.h"
 #include "source/calc.h"
 #include "source/ccSaveData.h"
 #include "source/common.h"
@@ -13,10 +11,14 @@
 #include "source/sndlib.h"
 #include "source/vector.h"
 #include "source/world_man.h"
+
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/thread.h"
+
+#include "libvu0.h"
+#include "math.h"
 
 typedef u128 u_long128;
 

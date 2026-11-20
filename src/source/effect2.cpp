@@ -1,14 +1,10 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\effect2.cpp"
 #include "source/effect2.h"
+
 #include "source/particle.h"
 #include "source/sndlib.h"
 #include "source/vector.h"
-#include "stdlib.h"
-#include "math.h"
 #include "source/calc.h"
-#include "system/libcc3d.h"
-#include "system/libccs.h"
-#include "system/libccs2.h"
 #include "source/world_man.h"
 #include "source/gamectrl.h"
 #include "source/player.h"
@@ -16,9 +12,16 @@
 #include "source/menu.h"
 #include "source/menuwin.h"
 #include "source/skillparam.h"
+
+#include "system/libcc3d.h"
+#include "system/libccs.h"
+#include "system/libccs2.h"
 #include "system/libhit.h"
 #include "system/fade.h"
 #include "system/system.h"
+
+#include "stdlib.h"
+#include "math.h"
 #include "cchalt.h"
 
 inline int SkillDamage(ccSkill* sk)

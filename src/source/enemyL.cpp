@@ -1,19 +1,21 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyL.cpp"
 #include "source/enemy_entry.h"
-#include "math.h"
-#include "string.h"
 #include "source/calc.h"
 #include "source/enetable.h"
 #include "source/player.h"
 #include "source/common.h"
 #include "source/vector.h"
+#include "source/enemy.h"
+#include "source/enemy_cleanup.h"
+
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/sysmem.h"
 #include "system/system.h"
-#include "source/enemy.h"
-#include "source/enemy_cleanup.h"
+
+#include "math.h"
+#include "string.h"
 
 extern const ulong alphaBlendTbl[];
 

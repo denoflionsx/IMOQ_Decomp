@@ -1,11 +1,12 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\mother.cpp"
-#include "mwUtils_PS2.h"
 #include "source/namemsg.h"
 #include "source/calc.h"
 #include "source/dtmenu.h"
 #include "source/effect.h"
 #include "source/particle.h"
 #include "source/demo.h"
+
+#include "mwUtils_PS2.h"
 
 // Not gp-relative in retail
 int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 1;

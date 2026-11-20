@@ -1,14 +1,17 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\mcard.cpp"
 #include "source/mcard.h"
-#include "libcdvd.h"
-#include "libmc.h"
-#include "string.h"
+
 #include "source/mother.h"
+#include "source/sdmng.h"
+#include "source/ccSaveData.h"
+
 #include "system/cdvd.h"
 #include "system/sysmem.h"
 #include "system/thread.h"
-#include "source/sdmng.h"
-#include "source/ccSaveData.h"
+
+#include "libcdvd.h"
+#include "libmc.h"
+#include "string.h"
 
 static const char* mcDirName[4] = {
     "/BASLUS-20267DOTHACK",

@@ -1,6 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyG.cpp"
 #include "source/enemy_entry.h"
-#include "math.h"
 #include "source/calc.h"
 #include "source/event.h"
 #include "source/gamectrl.h"
@@ -8,11 +7,14 @@
 #include "source/player.h"
 #include "source/sndlib.h"
 #include "source/vector.h"
+#include "source/enemy.h"
+#include "source/enemy_cleanup.h"
+
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
-#include "source/enemy.h"
-#include "source/enemy_cleanup.h"
+
+#include "math.h"
 
 class ccEnemyG : public ccEnemy {
 public:

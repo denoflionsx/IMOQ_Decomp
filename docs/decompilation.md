@@ -1780,7 +1780,7 @@ Writing both selections as conditional expressions preserves the full local
 record, including the ring-buffer pointer's position and register.
 
 All 4,612 compilation units and 4,397 line tables appear in retail order, and
-each line table starts at its retail PC. Twenty-two tables match byte for byte.
+each line table starts at its retail PC. Twenty-four tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
 the zero end marker. Under that comparison, 542 tables match.
@@ -1795,6 +1795,12 @@ constructor and destructor traverse the fixed-size pointer arrays. The loop
 bounds now come from the arrays themselves. The original helper name is unknown.
 `SetCenter` and `AddCenter` each update both coordinates on one source line.
 All four functions reproduce their full tables, including the absolute lines.
+
+The `TOBJ` constructor clears its animation pointer and the destructor deletes
+the three owned animations. Their line tables start on retail lines 19 and 22.
+The shadow-packet setter sits beside `TOBJ::Draw`, its only caller. This source
+gets `syshelper.h` from the rendering headers and drops the obsolete
+`include_asm.h` dependency.
 
 ## The prefix header
 
@@ -1949,6 +1955,11 @@ changes, 35 more type entries retain their relative retail order across the game
 and engine. When file variables identify the types, the gain is 29. The linked
 literal names and all 4,396 function attribute comparisons retain their results.
 
+Fourteen more game sources and the engine's gzip reader use the same header
+grouping. Together they add 34 entries in relative retail order. The town
+object changes add seven more. Across these sixteen files, two more entries
+match when their variables identify them.
+
 `boss05.cpp` needs `skillparam.h` for the complete `ccEffectElement`, `ccSkillParam`
 and `ccSkill` definitions in its debug records. `desktop.cpp` needs `MediaTbl.h`
 for `StrData`, and `desktopMode.cpp` needs `htmltbl.h` for `HtmlData`. The desktop
@@ -2008,7 +2019,7 @@ retain their existing dimensions. This restores thirteen entries to relative
 order by variable identity and three by type structure. Only the linked
 `.debug` section changes.
 
-Of the 213 linked game and engine file units, 206 have the retail multiset of
+Of the 213 linked game and engine file units, 207 have the retail multiset of
 type signatures, including multiplicities. Named types compare by tag and name,
 arrays by bounds and element type, and anonymous types by structure. The ordered
 graph check also compares the member records and their reference targets. Eleven units

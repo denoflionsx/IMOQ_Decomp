@@ -1,8 +1,9 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\efftblB.cpp"
 // Effect set B particle generators and force fields
 
-#include "libvu0.h"
 #include "source/particle.h"
+
+#include "libvu0.h"
 
 ccParticleGeneratorParam g_pollenGenerator[1] = {
     { 0, 0, 0, 0, 0, 0, 0, 30, 500.0f, 60, 104, 0, 16384, 15.0f, 50.0f, 0.3f, 0.0f, 0.0f, -32768, 16384, 2048, 1024, { -1, -1, -1, -1 } },

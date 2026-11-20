@@ -1,4 +1,14 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\mpeg.cpp"
+#include "source/ccSaveData.h"
+#include "source/sndlib.h"
+
+#include "system/cdvd.h"
+#include "system/syslayer.h"
+#include "system/sysmem.h"
+#include "system/sysview.h"
+#include "system/system.h"
+#include "system/thread.h"
+
 #include "eekernel.h"
 #include "eetypes.h"
 #include "libcdvd.h"
@@ -12,14 +22,6 @@
 #include "sifrpc.h"
 #include "string.h"
 #include "eeregs.h"
-#include "source/ccSaveData.h"
-#include "source/sndlib.h"
-#include "system/cdvd.h"
-#include "system/syslayer.h"
-#include "system/sysmem.h"
-#include "system/sysview.h"
-#include "system/system.h"
-#include "system/thread.h"
 
 #define DmaAddr(a) ((upointer)(a) & 0x0FFFFFFF)
 #define UncAddr(a) ((upointer)(a) | 0x20000000)

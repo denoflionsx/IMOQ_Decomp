@@ -1,13 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\world_man.cpp"
-#include "cchalt.h"
-#include "string.h"
-#include "system/libcc3d.h"
-#include "system/libccs.h"
-#include "system/shadow.h"
-#include "system/syslayer.h"
-#include "system/system.h"
-#include "system/thread.h"
-#include "system/thread_cleanup.h"
+#include "source/world_man.h"
+
 #include "source/eventarea.h"
 #include "source/area01.h"
 #include "source/area02.h"
@@ -28,8 +21,18 @@
 #include "source/town03.h"
 #include "source/town04.h"
 #include "source/town05.h"
-#include "source/world_man.h"
 #include "source/vector.h"
+
+#include "system/libcc3d.h"
+#include "system/libccs.h"
+#include "system/shadow.h"
+#include "system/syslayer.h"
+#include "system/system.h"
+#include "system/thread.h"
+#include "system/thread_cleanup.h"
+
+#include "cchalt.h"
+#include "string.h"
 
 struct EVENTAREACCS {
     int code;

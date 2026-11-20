@@ -1,35 +1,25 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\tobj.cpp"
 #include "source/tobj.h"
-#include "include_asm.h"
-#include "math.h"
+#include "system/libcc3d.h"
+#include "system/libccs.h"
+#include "system/libccs2.h"
 #include "source/calc.h"
 #include "source/player.h"
 #include "source/sndlib.h"
 #include "source/world_man.h"
-#include "system/libcc3d.h"
-#include "system/libccs.h"
-#include "system/libccs2.h"
-#include "system/syshelper.h"
 #include "source/vector.h"
+#include "math.h"
 
 // FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
+static double DroppedDouble(double a, double b) {
     return a + b;
 }
 
-inline void SetShadowPacket(ccDrawEnv* e, ccShadowPacket* p)
-{
-    e->shadowPacket = p;
-}
-
-TOBJ::TOBJ()
-{
+TOBJ::TOBJ() {
     anm = 0;
 }
 
-TOBJ::~TOBJ()
-{
+TOBJ::~TOBJ() {
     delete anm;
     delete dog[0];
     delete dog[1];
@@ -85,6 +75,11 @@ void TOBJ::Init(ccStream* ccsp, char* name, int t)
     if (type == 0 || type == 2) {
         tobjSeLoopStart(pos);
     }
+}
+
+inline void SetShadowPacket(ccDrawEnv* e, ccShadowPacket* p)
+{
+    e->shadowPacket = p;
 }
 
 void TOBJ::Draw()

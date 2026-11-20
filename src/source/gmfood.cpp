@@ -1,16 +1,18 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\gmfood.cpp"
-#include "libvu0.h"
-#include "math.h"
 #include "source/calc.h"
 #include "source/effect.h"
 #include "source/entctrl.h"
 #include "source/gimmick.h"
 #include "source/player.h"
 #include "source/sndlib.h"
+#include "source/vector.h"
+
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
-#include "source/vector.h"
+
+#include "libvu0.h"
+#include "math.h"
 
 class ccGimFood : public ccGimmick {
 public:
