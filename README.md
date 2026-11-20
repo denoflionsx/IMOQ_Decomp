@@ -81,7 +81,7 @@ Across all 215 files, the same declaration mappings preserve all 18,068 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 2,407 of 4,397 line tables. Of those, 575 also
+All row addresses agree in 2,408 of 4,397 line tables. Of those, 575 also
 reproduce every column and the spacing between source lines. Thirty-two tables
 match byte for byte. They cover the `TOBJ` constructor and destructor, nine
 `EVENTAREA` methods, `ccFellow::Brains`, `ccFellow::Privately`, startup,
@@ -89,7 +89,7 @@ the four linked CodeWarrior bridge functions, both `ccDrawEnv` mipmap setters,
 all four methods in `roottown.cpp`, the constructors and destructors of `FIELD` and `CLOUD`, `FOBJECT::Draw`,
 `ccAddRequestFileListGameOver`, `ccThGameOverDelete` and `std::logic_error::what`.
 The eight Ryu Book displays include all 1,033 retail row
-addresses and 84 additional rows.
+addresses and 63 additional rows.
 Run `python tools/compare_debug.py --detail --list` to see the differing
 function declarations and register locations alongside the `.debug` and `.line` counts.
 

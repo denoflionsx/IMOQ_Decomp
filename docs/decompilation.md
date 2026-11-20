@@ -6004,11 +6004,12 @@ its list states the two constants retail found set (the second `0.0f` and
 `0.85714287f`).
 
 `ccEventStream` passes `ccThExecuteStream` to the `ccStartThread` overload
-for `void (*)(ccTscb*)` in `system/thread.h`. It writes `num` to
-`tsmStrm->param[0]` in the following statement. The inline overload leaves
-the named local in `$v0` in the debug record. A compiler temporary holds the
-thread pointer until deletion. The instructions and the function record match
-retail.
+for `void (*)(ccTscb*)` in `system/thread.h`. It passes the stream number
+through `tsmStrm->SetParam(0, num)`. When the playback thread writes `-1`
+to that slot, the event loop closes any open message and exits. The caller
+then deletes the thread. The compiler records the named thread pointer in
+`$v0` and keeps a temporary live until deletion. All 1,000 instruction bytes,
+the function record and all 57 line-table addresses match retail.
 
 `Audio_control::SimplePlayStream` uses the same callback. The typed overload
 recovers the `$v0` record for `tsmStrm`, but it exchanges the saved registers

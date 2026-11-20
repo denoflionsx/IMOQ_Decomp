@@ -7342,7 +7342,7 @@ void ccEventStream(int num, int mf)
     bgcol = ccSys->bgColor;
     ccSys->SetClearColor(0);
     tsmStrm = ccStartThread(ccThExecuteStream, 33, 0x1000);
-    tsmStrm->param[0] = num;
+    tsmStrm->SetParam(0, num);
     while (!(ccs = ccGetStreamAdrs())) {
         ccBreathThread(1);
     }
@@ -7376,7 +7376,7 @@ void ccEventStream(int num, int mf)
                 ccMsg->Close();
             }
 
-            goto finished;
+            break;
         }
 
         if (sm) {
@@ -7405,7 +7405,6 @@ void ccEventStream(int num, int mf)
 
         ccBreathThread(1);
     }
-finished:
     ccDeleteThread(tsmStrm);
     if (sm) {
         ccBreathThread(3);
