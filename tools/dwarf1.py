@@ -475,12 +475,64 @@ def verify_type_mapping(left, right):
         if updated == colors:
             break
         colors = updated
-    # Members of a tied class are interchangeable only if all their edges agree.
-    # Failing this particular pairing leaves the mapping unverified.
+    # Most ties are interchangeable under a direct pairing.
     by_color = defaultdict(list)
     for index, color in enumerate(colors[count:]):
         by_color[color].append(index)
     choices = {color: iter(indices) for color, indices in by_color.items()}
     mapping = [next(choices[color]) for color in colors[:count]]
-    return all(left_records[i] == right_records[j] and tuple(mapping[t] for t in left_edges[i]) == right_edges[j]
-               for i, j in enumerate(mapping))
+
+    def verified(mapping):
+        return all(left_records[i] == right_records[j] and tuple(mapping[t] for t in left_edges[i]) == right_edges[j]
+                   for i, j in enumerate(mapping))
+
+    if verified(mapping):
+        return True
+
+    # Tied dependency subgraphs can require a different one-to-one pairing.
+    def pair(source, target, forward, reverse):
+        pending = [(source, target)]
+        while pending:
+            source, target = pending.pop()
+            if source in forward:
+                if forward[source] != target:
+                    return False
+                continue
+            if target in reverse or colors[source] != colors[count + target]:
+                return False
+            forward[source] = target
+            reverse[target] = source
+            pending.extend(zip(left_edges[source], right_edges[target]))
+        return True
+
+    def search(forward, reverse):
+        pending = [(forward, reverse, None, None)]
+        while pending:
+            forward, reverse, source, targets = pending[-1]
+            if len(forward) == count:
+                return forward
+            if targets is None:
+                remaining = Counter(colors[index] for index in range(count) if index not in forward)
+                color = min(remaining, key=remaining.get)
+                source = next(index for index in range(count) if index not in forward and colors[index] == color)
+                targets = iter(by_color[color])
+                pending[-1] = (forward, reverse, source, targets)
+            target = next(targets, None)
+            if target is None:
+                pending.pop()
+                continue
+            if target in reverse:
+                continue
+            next_forward, next_reverse = forward.copy(), reverse.copy()
+            if pair(source, target, next_forward, next_reverse):
+                pending.append((next_forward, next_reverse, None, None))
+        return None
+
+    forward, reverse = {}, {}
+    for source, color in enumerate(colors[:count]):
+        # Isolated rows have no relationships to constrain their direct pairing.
+        if len(by_color[color]) == 1 or (not left_edges[source] and not incoming[source]):
+            if not pair(source, mapping[source], forward, reverse):
+                return False
+    result = search(forward, reverse)
+    return result is not None and verified([result[index] for index in range(count)])
