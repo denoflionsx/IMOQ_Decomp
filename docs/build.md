@@ -260,7 +260,7 @@ python tools/diff/diff.py 0x2d90 0x3240 -t gcmn --no-pager
 
 For JSON output, build first and use `--format json` without `-m` or `-w`.
 For the first differing image byte, run
-`python -m mapfile_parser first_diff -v us-main -e little`.
+`cmp iso/SLUS_202.67.rom build/SLUS_202.67.rom`.
 `compile_commands.json` supplies approximate Clang editor settings, including data-only units.
 
 ## Partial units and build objects

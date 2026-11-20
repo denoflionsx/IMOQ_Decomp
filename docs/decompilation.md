@@ -983,8 +983,9 @@ generated character bytes as unsigned before comparing ASCII format markers.
 The compiler reports **3.0.1**, runtime built **Jan 23 2002 19:54:36**; its checksum
 is pinned in `tools/setup.py`. Both it and retail contain
 `MW MIPS C Compiler (2.4.1.01)`, which identifies the backend, not the product version.
-Flags remain empirical. The game's classes have no type records (`-RTTI off`); the
-Metrowerks libraries' classes do (`-RTTI on` for `mw` and `msl`).
+Game units use `-RTTI off` and still emit class definitions in DWARF. The
+Metrowerks `mw` and `msl` units use `-RTTI on` to emit runtime type information.
+The compiler flags come from comparisons with retail.
 
 `ccEnemy::moveEnemy` reuses `lf` for the line-collision result. The 21 retail
 local names, types, and locations agree.
@@ -2902,7 +2903,7 @@ writing the control and integer registers through a shared temporary. This
 preserves both saved base pointers without binding C locals to hardware registers.
 The inferred condition record has a 16-byte-aligned vector area, six control
 words at `0x200`, and 16 halfwords at `0x218`. The pause switch owns its compiled
-jump table in rodata. No assembly fallbacks remain.
+jump table in rodata.
 
 `sdk/libipu/setD3_CHCR.c` restores five IPU DMA-control functions with EE GCC 2.9.
 The channel-control writers disable CPU interrupts, suspend DMA through the
@@ -3875,8 +3876,8 @@ section symbols put the next object's private `huge` at `0x00349D70`;
 that constant belongs to `sdk/libm/floor.c`, ahead of its literal. Both units
 link from C.
 
-`sdk/libm/__ieee754_rem_pio2.c` is an unlinked double-precision range-reduction
-draft from typed m2c and Sun's
+`sdk/libm/__ieee754_rem_pio2.c` links double-precision range reduction
+reconstructed from typed m2c and Sun's
 [fdlibm implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/e_rem_pio2.c),
 with its notice preserved. It retains the direct small-input result,
 signed one-step reductions, cancellation-driven second/third corrections,
@@ -4617,9 +4618,8 @@ takes that temporary's index, below the row offset's, and its record loses
 the register as in retail. A single read, with or without the pragma or a
 size accessor, leaves `k` either ahead of `door` or split from the counter.
 
-`SetCover` needed only its table: `SmallMeshName` is a C definition of typed
-`NAME_TABLE` rows over the still fallback-backed `SmallCoverMesh_*` arrays,
-declared as byte arrays as the dungeon room catalogs are.
+`SetCover` uses `SmallMeshName`, a C definition of typed `NAME_TABLE` rows.
+The `SmallCoverMesh_*` arrays are source-owned `char*[7]` model-name tables.
 
 `DrawObject` and `DrawMesh` wrap a chip index into the 40-cell field through an
 inferred `WrapChip` inline. Retail's debug records give `k` and `l` no register
@@ -4746,13 +4746,11 @@ starts falling at frame 22, reaches zero at frame 41, and completes at frame
 is capped at one half. Animation playback speed converts through an unsigned
 integer before the halfword store.
 
-### Sound command and voice selection drafts
+### Sound command and voice selection
 
-`sndlib` reconstructs sequence playback, MIDI messages, spatial attenuation,
-loop slots, stream transitions, and voice requests. Its partial build keeps an
-assembly fallback for `ccSndBgmCtrl`; `ccSndEvRequest` links with labeled
-`FAKEMATCH` copies of its two request helpers. The original assembly still
-owns its data and BSS.
+`sndlib` links sequence playback, MIDI messages, spatial attenuation, loop slots,
+stream transitions, voice requests, and their data and BSS from source.
+The compiler emits both `ccSndBgmCtrl` and `ccSndEvRequest` from their C++ bodies.
 
 `ccSndBgmCtrl` sets `sqReadyFlag` once after its outer `switch`; the jump table sends
 cases 6 and 7 straight there, and case 4 returns without it when the scene cannot be
@@ -5269,10 +5267,8 @@ take their `EntryFlash` argument orders from lists. Retail tests the ice break's
 against 2, 1 and 0 in that order, which is a `switch` and rules out an `if` chain.
 
 The 72-entry cinema-name table and its strings are source-owned with relocatable
-pointers. Cinema setup also owns its three field-specific CCS names. The remaining
-initializer tables and most strings use assembly fallbacks, with explicit byte
-types preventing false pointer relocations. The remaining switch tables stay
-paired with their function fallbacks.
+pointers. Cinema setup also owns its three field-specific CCS names. The compiler emits the initializer
+tables, strings and switch tables from source.
 
 `SetThreadCleanup` and `BossEffectTable` are inferred inline APIs; their names are
 ours. The thread-name literal follows the cinema-name strings in retail order. These
@@ -5306,7 +5302,7 @@ argument order: `EntryFlash` needs its first `0.0f` and `512.0f` set,
 none.
 
 `ccEffSamonRing::SetEnyFlg` is an inferred setter; its name is ours. The recovered
-model selector and wave factory share the assembly-owned asset-name pool through
+model selector and wave factory share the source-owned asset-name pool through
 relocatable literal symbols.
 
 The inferred stream constructors take `const char*` asset names, consistent
@@ -5414,33 +5410,32 @@ helper there still matches but changes `str0090`'s later float order.
 ranges; the second counter can advance beyond that table, as in retail.
 
 Main owns the particle scratch vectors, note queues, counters, and thread
-pointers as source BSS and small BSS. Its `.data` and `.sdata` are compiler-owned
-too: `eventMsg` is defined in source, and the writable symbols of the guarded
-scripts keep an `INCLUDE_RODATA` fallback at the source position that
-preserves retail order.
+pointers as source BSS and small BSS. Its `.data`, `.sdata`, strings and vtables
+are compiler-owned too, including `eventMsg` and the guarded scripts' writable
+data. No assembly fallbacks remain.
 A script's function-static sits right before that script, and the `str0580`
 parameter block sits before the first `str0580` function, because retail emits
 the block between `str0001`'s and `str0581`'s statics. Splat's two unreferenced
-pad blocks are omitted. Vtables and the ordered readonly pools remain assembly
-fallbacks. The vtable extraction has a separate layout name so configuration
-retains assembly ownership. Explicit byte types keep fallback strings
-relocatable without interpreting their characters as pointers.
+pad blocks are omitted. During partial integration, vtables and readonly pools
+used assembly fallbacks. A separate layout name retained the vtable extraction,
+and explicit byte types prevented false pointer relocations in fallback strings.
 
 `StreamDemoFuncTbl` and its scene-name strings are source rodata at the retail
-position, after the remaining readonly fallbacks; the linked
-`ccSetStreamDemoThread` needs the table. That function names its thread through
+position alongside the other readonly definitions. The linked
+`ccSetStreamDemoThread` uses the table. That function names its thread through
 an inferred wrapper taking the new thread and its table entry, which stores the
 name through the start call's result as retail does. `ccEventObj::SetObj` spells
 its backward-search test `eventNum > l_tbl->eventNum`, which compares through
 `$at`.
 
-Each readonly fallback sits immediately before the first function that owns it
-or anything after it, so a newly linked function emits its literals and tables
-at the retail position. A table moves from the guarded data block to its
-fallback's position when its function links, as `hitRot0240`, `hitRot0301`,
-`hitRot0120a`, and `charHeightTbl` (for `str0305`) have. A script with a
+During partial integration, each readonly fallback sat immediately before the
+first function that owned it or anything after it, so a newly linked function
+emitted its literals and tables at the retail position. A table moved from the
+guarded data block to its fallback's position when its function linked. This
+included `hitRot0240`, `hitRot0301`, `hitRot0120a`, and `charHeightTbl` (for
+`str0305`). A script with a
 writable function-static (`str0001`, `str0150`, `str0350`, `str0581`,
-`str0610`) drops that static's fallback when it links, and the compiler emits
+`str0610`) dropped that static's fallback when it linked, and the compiler emitted
 it in place. `str0001` reads both fog distances from its static `fogt` table
 and clears the blur wrapper after its main loop like `str0570`.
 
@@ -5654,29 +5649,25 @@ remaining distance.
 
 ### Dungeon integration
 
-`source/dungeon.cpp` reconstructs all 54 native bodies. Its partial integration
-links all 54 as compiler-exact functions; the remaining fallbacks are data.
-Both the compiler-only object and the mwccgap placeholder compilation preserve
-those matches. Menu's `panelFlashTbl`
+`source/dungeon.cpp` links all 54 native bodies and their data from source.
+During partial integration, both the compiler-only object and the mwccgap
+placeholder compilation preserved the function matches. Menu's `panelFlashTbl`
 color words are marked non-referencing; one aliased the address of a
 palette-list initializer the compiler now emits. The 31
 room catalogs (`ROOM_INFO x[23]`) and the 13 fog tables (`float x[36]`) are C
 definitions generated from the retail words; linked code needs their type, and a
 cast from a fallback's byte-array placeholder reorders the call's arguments. The
-room-object name tables, literals, and switch tables still use assembly
-fallbacks, in retail section order, and the catalogs reference the name tables
-through the placeholders' byte-array declarations. String pools have explicit
-byte types, and generated padding is supplied by symbol alignment.
+room-object name tables, literals, and switch tables are source-owned in retail
+section order, with relocatable references from the catalogs. Generated padding
+is supplied by symbol alignment.
 
 The 88-entry `EditDungeon` table uses its recovered record layout and relocatable
 pointers to the room and gimmick arrays. The catalogs share the compiled object's
-data ownership with their string fallbacks. The unit owns its small-data and
-small-BSS ranges in main's layout: the two-entry room-object catalogs use ordered
-fallbacks from main's extraction, and the compiler emits the short initializer
-literals and the map, water, and backdrop statics. Each `.data` initializer
-fallback sits directly ahead of the function that owns it, so a compiled
-function's own initializers and statics land in retail order; the string
-placeholders keep their pool positions.
+data ownership with their string definitions. The unit also owns its small-data
+and small-BSS ranges in main's layout, including the two-entry room-object catalogs,
+short initializer literals and the map, water, and backdrop statics. During partial
+integration, initializer fallbacks sat ahead of their owning functions and string
+placeholders kept their pool positions as those definitions moved to source.
 The unit owns its GCMN `.bss`, which holds the constructor's zero-vector initializer.
 
 The position, palette, matrix-angle, room-light setup, and gimmick registration
@@ -6015,10 +6006,9 @@ and `ent` has none, as retail records. Taking the pointer at the top of the
 loop keeps it live across the tests and costs one instruction.
 
 The manager, chat/message pointers, and gate-hack flag are source-owned small
-BSS in retail order. The source has no readonly fallbacks left; `Execute`'s
-literals and shared switch tables have explicit function ownership so their
-local branch targets remain paired with its assembly fallback. The shared
-`namemsg.h` header, also used by matched desktop siblings, owns the message
+BSS in retail order. `Execute`'s literals and shared switch tables are
+emitted by the compiler with its C++ body.
+The shared `namemsg.h` header, also used by matched desktop siblings, owns the message
 strings, small-data pointers, writable message arrays, and static initializer.
 The marker, event, and two event-message pointer tables are source-owned
 writable data in retail order. The marker table keeps its native
@@ -6027,8 +6017,8 @@ table entry points 50 records into `eventTblM`, using the recovered record
 type rather than a byte offset. The camera, hold, and event threads own their
 name literals, and the jump tables of gimmick registration, the registration
 manager, `SetCurrentOpen`, and `CheckOpen` are emitted by the compiled
-functions. Existing overlay imports and guarded cross-image calls still need
-relocation recovery before claiming shiftability.
+functions. The native shift verifier checks the linked overlay and cross-image
+references at their relocation sites, including the VU entries.
 
 The event-position and event-point insertion loops leave through `break`,
 which preserves their trailing branch target. Both camera controllers test
@@ -6080,8 +6070,8 @@ there, and every other spelling of the test folds the two into one branch.
 
 The hold thread uses the `GetParam` inline from matched audio and stream-demo
 siblings and an inferred `BossEntry` field accessor. Main's player-work
-references retain the retail relocations to GCMN's BSS owner, including in the
-remaining event-manager fallbacks. The target predicate uses the shared
+references retain the retail relocations to GCMN's BSS owner throughout the
+compiled event manager. The target predicate uses the shared
 `gamectrl.h` declaration with its recovered unsigned-byte return type.
 
 `CamzInpMain` clamps the first interval's index to 0 and indexes from it like
