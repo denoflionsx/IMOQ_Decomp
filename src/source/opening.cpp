@@ -1237,7 +1237,8 @@ void ccOpening_Control::SwitchCur(int cur)
 
 void ccOpening_Control::EndDataLoad()
 {
-    m_Transparency = m_Transparency_ico = 1.0f;
+    m_Transparency_ico = 1.0f;
+    m_Transparency = 1.0f;
     m_Mask |= 2;
     m_StartMode = 3;
 }

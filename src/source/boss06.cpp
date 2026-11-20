@@ -1255,7 +1255,8 @@ void ccBoss06::OnThinkDead()
 void ccBoss06::OnThinkDrain()
 {
     cheatHP = 0;
-    maxHP = HP = 6000;
+    HP = 6000;
+    maxHP = 6000;
     SetPatternMode(3);
     ChangeAction(12, 3, 1);
     moveSpd = 0.0f;

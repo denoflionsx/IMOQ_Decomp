@@ -1865,6 +1865,14 @@ The CLUT decoder sets both coordinates to zero before reading the optional
 position from the stream. These nine methods reproduce every retail row
 address and column.
 
+The wallpaper controller resets its key-repeat flag and counter on the same
+source line. Boss 06 resets current and maximum HP on consecutive lines.
+The opening screen restores its icon and screen transparency on consecutive
+lines as well. All three methods reproduce the retail row addresses.
+The direct and spot light initializers set both axial attenuation limits on
+one line before setting the hotspot and falloff. Every relative source line
+matches retail in both light initializers and the opening screen method.
+
 The three snow position helpers end with an explicit return after setting the
 direction vector. The height clamp in `calcPos` occupies one source row. All
 three helpers reproduce every row address, column and relative line number.

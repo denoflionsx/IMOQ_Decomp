@@ -1192,8 +1192,8 @@ void ccDirectLight::Init(ccLightChunk* c)
     sceVu0UnitMatrix(invertMatrix);
     sceVu0CopyVector(color, ccDefBlackColor);
     intensity = 1.0f;
-    farDownEnd = 0.0f;
-    farDownStart = 0.0f;
+    farDownEnd = 0.0f; farDownStart = 0.0f;
+
     hotSpot = 1000.0f;
     fallOff = 2000.0f;
 }
@@ -1273,8 +1273,8 @@ void ccSpotLight::Init(ccLightChunk* c)
     sceVu0UnitMatrix(invertMatrix);
     sceVu0CopyVector(color, ccDefBlackColor);
     intensity = 1.0f;
-    farDownEnd = 0.0f;
-    farDownStart = 0.0f;
+    farDownEnd = 0.0f; farDownStart = 0.0f;
+
     hotSpot = 1000.0f;
     fallOff = 2000.0f;
 }

@@ -366,8 +366,7 @@ int Acces_control::ChangeWall()
     switch (wallProccess) {
     case 0:
         if (NewWall->No != OldWall->No) {
-            pushflg = 0;
-            pushcnt = 0;
+            pushflg = 0; pushcnt = 0;
             tscb = ccStartThread(ccThWallLoad, 2, 0x800);
             tscb->param[0] = 0;
             tscb->SetParam(1, (spointer)NewWall->Wall);
