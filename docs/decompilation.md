@@ -2028,20 +2028,29 @@ signatures and multiplicities. The stable Wibo build reproduces six entries
 in relative order. Three Windows builds with identical arguments and output
 paths produced two different type orders, each different from the archive's.
 
+The original January and November IDE compiler plug-ins also compiled all 213
+game and engine files in project order, using each file's configured options
+and precompiled prefix. On the same source revision, the command-line build
+reproduced 12 complete file type graphs and 9,781 entries in relative order.
+The January plug-in reproduced five graphs and 9,152 entries, and the November
+plug-in reproduced five graphs and 9,155 entries. The four outstanding
+function records still differed in both sets of compiler objects.
+
 The fountain ranks (`fetbl`), item parameters (`itemtbl`), `itemlist` and
 `trapitemlist` include the public declarations for the tables they define.
 The compiler emits a separate type record for each fountain rank array, even
-for the nine arrays of 59 shorts. Comparing bounds and element types counts
-nine of the eleven `fetbl` types in relative retail order both ways. Following
-each variable's type reference distinguishes the arrays and puts eight in
-relative retail order, up from six. Across the four files this count rises
-from 83 to 108 of 153. Only the linked `.debug` section changes.
+for the nine arrays of 59 shorts. Including the public headers brought the
+number of variable-referenced types in relative retail order from 83 to 108
+of 153 across the four files. At that step, the fountain tables accounted
+for eight entries, up from six.
 
 The head, body, arm and leg fountain tables use the same 59 equipment IDs in
 rank order. Four weapon classes use consecutive IDs 0 through 58, and the
-third weapon class continues that sequence through 78. The initializers share
-those lists. Each table keeps its own writable storage, and the complete
-compiler object is byte-identical to the version with separate initializers.
+third weapon class continues that sequence through 78. Shared initializer
+fragments supply both sequences, and each table keeps its own writable storage.
+The lookup directory contains six weapon classes followed by four armor slots.
+The compiler emits all eleven type records in retail order. Each variable
+references its original type entry, including all nine arrays of 59 shorts.
 
 `camera.cpp` and `snow.cpp` include their own headers first. `area07.cpp`,
 `dungeon.cpp`, `libcc3d.cpp` and `system.cpp` get six dependencies directly
@@ -2060,10 +2069,10 @@ order by variable identity and three by type structure. Only the linked
 Of the 213 linked game and engine file units, 207 have the retail multiset of
 type signatures, including multiplicities. Named types compare by tag and name,
 arrays by bounds and element type, and anonymous types by structure. The ordered
-graph check also compares the member records and their reference targets. Twelve units
+graph check also compares the member records and their reference targets. Thirteen units
 reproduce the ordered records and their type-reference targets. They are
 `oakdebug`, `evWav2`, `evWav3`, `evWav4`, `skilltbl`, `charitem`,
-`BossSkilltbl`, `mailtbl`, `mailtblp`, `spcchat`, `LvUpPar` and `itemtbl`.
+`BossSkilltbl`, `mailtbl`, `mailtblp`, `spcchat`, `LvUpPar`, `itemtbl` and `fetbl`.
 `evWav3` includes its public table declarations and infers each array's
 size from its single null initializer. This makes each of its three variables
 reference the correct one-element array type. `charitem.cpp` and `BossSkilltbl.cpp` get their declarations through

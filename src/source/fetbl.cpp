@@ -3,34 +3,32 @@
 
 // Equipment IDs in fountain rank order
 
-#define FOUNTAIN_ARMOR_RANKS \
-    0, 20, 40, 1, 21, 41, 2, 22, 42, 3, 23, 43, \
-    4, 24, 44, 5, 25, 45, 6, 26, 46, 7, 27, 47, \
-    8, 28, 48, 9, 29, 49, 10, 30, 50, 11, 31, 51, \
-    12, 32, 52, 13, 33, 53, 14, 34, 54, 15, 35, 55, \
-    16, 36, 56, 17, 37, 57, 18, 38, 58, 19, 39
+short feTblH[59] = {
+#include "source/fountain_armor_ranks.inc"
+};
 
-short feTblH[59] = { FOUNTAIN_ARMOR_RANKS };
+short feTblA[59] = {
+#include "source/fountain_armor_ranks.inc"
+};
 
-short feTblA[59] = { FOUNTAIN_ARMOR_RANKS };
+short feTblG[59] = {
+#include "source/fountain_armor_ranks.inc"
+};
 
-short feTblG[59] = { FOUNTAIN_ARMOR_RANKS };
+short feTblB[59] = {
+#include "source/fountain_armor_ranks.inc"
+};
 
-short feTblB[59] = { FOUNTAIN_ARMOR_RANKS };
+short feTbl1[59] = {
+#include "source/fountain_sequential_ranks.inc"
+};
 
-#define FOUNTAIN_SEQUENTIAL_RANKS \
-    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, \
-    12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, \
-    24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, \
-    36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, \
-    48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58
-
-short feTbl1[59] = { FOUNTAIN_SEQUENTIAL_RANKS };
-
-short feTbl2[59] = { FOUNTAIN_SEQUENTIAL_RANKS };
+short feTbl2[59] = {
+#include "source/fountain_sequential_ranks.inc"
+};
 
 short feTbl3[79] = {
-    FOUNTAIN_SEQUENTIAL_RANKS,
+#include "source/fountain_sequential_ranks.inc"
     59, 60, 61, 62, 63, 64, 65, 66, 67, 68,
     69, 70, 71, 72, 73, 74, 75, 76, 77, 78,
 };
@@ -43,13 +41,20 @@ short feTbl4[59] = {
     48, 49, 50, 51, 52, 55, 56, 57, 58, 53, 54,
 };
 
-short feTbl5[59] = { FOUNTAIN_SEQUENTIAL_RANKS };
+short feTbl5[59] = {
+#include "source/fountain_sequential_ranks.inc"
+};
 
-short feTbl6[59] = { FOUNTAIN_SEQUENTIAL_RANKS };
+short feTbl6[59] = {
+#include "source/fountain_sequential_ranks.inc"
+};
 
-#undef FOUNTAIN_ARMOR_RANKS
-#undef FOUNTAIN_SEQUENTIAL_RANKS
+enum {
+    FountainWeaponClasses = 6,
+    FountainArmorSlots = 4,
+};
 
-short* feTbl[10] = {
-    feTbl1, feTbl2, feTbl3, feTbl4, feTbl5, feTbl6, feTblH, feTblA, feTblG, feTblB,
+short* feTbl[FountainWeaponClasses + FountainArmorSlots] = {
+    feTbl1, feTbl2, feTbl3, feTbl4, feTbl5, feTbl6,
+    feTblH, feTblA, feTblG, feTblB,
 };
