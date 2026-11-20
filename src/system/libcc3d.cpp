@@ -288,162 +288,79 @@ void ccTexChunk::SetBuffAdrs(ccBuffPos* buffPos)
 ccAnmChunk::~ccAnmChunk()
 {
     int i;
-
     for (i = 0; i < indexNum; i++) {
         if (indexTbl[i].ctrl) {
+            // Fixed channels point into the frame data.
+            // Keyed channels own their interpolation tables.
             switch (indexTbl[i].ctrl->ccstag) {
             case 0x102: {
-                ccAnmObjCtrl* ctrl = (ccAnmObjCtrl*)indexTbl[i].ctrl;
+                ccAnmObjCtrl* ctrl = static_cast<ccAnmObjCtrl*>(indexTbl[i].ctrl);
 
-                if (ctrl->trans && ctrl->flag.trans != 1) {
-                    ccFree(ctrl->trans);
-                }
-
-                if (ctrl->rot && ctrl->flag.rot != 1) {
-                    ccFree(ctrl->rot);
-                }
-
-                if (ctrl->scale && ctrl->flag.scale != 1) {
-                    ccFree(ctrl->scale);
-                }
-
-                if (ctrl->tp && ctrl->flag.tp != 1) {
-                    ccFree(ctrl->tp);
-                }
+                if (ctrl->trans != 0 && ctrl->flag.trans != 1) ccFree(ctrl->trans);
+                if (ctrl->rot != 0 && ctrl->flag.rot != 1) ccFree(ctrl->rot);
+                if (ctrl->scale != 0 && ctrl->flag.scale != 1) ccFree(ctrl->scale);
+                if (ctrl->tp != 0 && ctrl->flag.tp != 1) ccFree(ctrl->tp);
 
                 delete ctrl;
-                break;
             }
+                break;
             case 0x202: {
-                ccAnmMatCtrl* ctrl = (ccAnmMatCtrl*)indexTbl[i].ctrl;
+                ccAnmMatCtrl* ctrl = static_cast<ccAnmMatCtrl*>(indexTbl[i].ctrl);
 
-                if (ctrl->upos && ctrl->flag.upos != 1) {
-                    ccFree(ctrl->upos);
-                }
-
-                if (ctrl->vpos && ctrl->flag.vpos != 1) {
-                    ccFree(ctrl->vpos);
-                }
+                if (ctrl->upos != 0 && ctrl->flag.upos != 1) ccFree(ctrl->upos);
+                if (ctrl->vpos != 0 && ctrl->flag.vpos != 1) ccFree(ctrl->vpos);
 
                 delete ctrl;
-                break;
             }
+                break;
             case 0x603: {
-                ccAnmDistantLightCtrl* ctrl = (ccAnmDistantLightCtrl*)indexTbl[i].ctrl;
+                ccAnmDistantLightCtrl* ctrl = static_cast<ccAnmDistantLightCtrl*>(indexTbl[i].ctrl);
 
-                if (ctrl->rot && ctrl->flag.rot != 1) {
-                    ccFree(ctrl->rot);
-                }
-
-                if (ctrl->color && ctrl->flag.color != 1) {
-                    ccFree(ctrl->color);
-                }
-
-                if (ctrl->intensity && ctrl->flag.intensity != 1) {
-                    ccFree(ctrl->intensity);
-                }
+                if (ctrl->rot != 0 && ctrl->flag.rot != 1) ccFree(ctrl->rot);
+                if (ctrl->color != 0 && ctrl->flag.color != 1) ccFree(ctrl->color);
+                if (ctrl->intensity != 0 && ctrl->flag.intensity != 1) ccFree(ctrl->intensity);
 
                 delete ctrl;
                 break;
             }
             case 0x605: {
-                ccAnmDirectLightCtrl* ctrl = (ccAnmDirectLightCtrl*)indexTbl[i].ctrl;
+                ccAnmDirectLightCtrl* ctrl = static_cast<ccAnmDirectLightCtrl*>(indexTbl[i].ctrl);
 
-                if (ctrl->trans && ctrl->flag.trans != 1) {
-                    ccFree(ctrl->trans);
-                }
-
-                if (ctrl->rot && ctrl->flag.rot != 1) {
-                    ccFree(ctrl->rot);
-                }
-
-                if (ctrl->color && ctrl->flag.color != 1) {
-                    ccFree(ctrl->color);
-                }
-
-                if (ctrl->intensity && ctrl->flag.intensity != 1) {
-                    ccFree(ctrl->intensity);
-                }
-
-                if (ctrl->farDownStart && ctrl->flag.farDownStart != 1) {
-                    ccFree(ctrl->farDownStart);
-                }
-
-                if (ctrl->farDownEnd && ctrl->flag.farDownEnd != 1) {
-                    ccFree(ctrl->farDownEnd);
-                }
-
-                if (ctrl->hotSpot && ctrl->flag.hotSpot != 1) {
-                    ccFree(ctrl->hotSpot);
-                }
-
-                if (ctrl->fallOff && ctrl->flag.fallOff != 1) {
-                    ccFree(ctrl->fallOff);
-                }
+                if (ctrl->trans != 0 && ctrl->flag.trans != 1) ccFree(ctrl->trans);
+                if (ctrl->rot != 0 && ctrl->flag.rot != 1) ccFree(ctrl->rot);
+                if (ctrl->color != 0 && ctrl->flag.color != 1) ccFree(ctrl->color);
+                if (ctrl->intensity != 0 && ctrl->flag.intensity != 1) ccFree(ctrl->intensity);
+                if (ctrl->farDownStart != 0 && ctrl->flag.farDownStart != 1) ccFree(ctrl->farDownStart);
+                if (ctrl->farDownEnd != 0 && ctrl->flag.farDownEnd != 1) ccFree(ctrl->farDownEnd);
+                if (ctrl->hotSpot != 0 && ctrl->flag.hotSpot != 1) ccFree(ctrl->hotSpot);
+                if (ctrl->fallOff != 0 && ctrl->flag.fallOff != 1) ccFree(ctrl->fallOff);
 
                 delete ctrl;
                 break;
             }
             case 0x607: {
-                ccAnmSpotLightCtrl* ctrl = (ccAnmSpotLightCtrl*)indexTbl[i].ctrl;
+                ccAnmSpotLightCtrl* ctrl = static_cast<ccAnmSpotLightCtrl*>(indexTbl[i].ctrl);
 
-                if (ctrl->trans && ctrl->flag.trans != 1) {
-                    ccFree(ctrl->trans);
-                }
-
-                if (ctrl->rot && ctrl->flag.rot != 1) {
-                    ccFree(ctrl->rot);
-                }
-
-                if (ctrl->color && ctrl->flag.color != 1) {
-                    ccFree(ctrl->color);
-                }
-
-                if (ctrl->intensity && ctrl->flag.intensity != 1) {
-                    ccFree(ctrl->intensity);
-                }
-
-                if (ctrl->farDownStart && ctrl->flag.farDownStart != 1) {
-                    ccFree(ctrl->farDownStart);
-                }
-
-                if (ctrl->farDownEnd && ctrl->flag.farDownEnd != 1) {
-                    ccFree(ctrl->farDownEnd);
-                }
-
-                if (ctrl->hotSpot && ctrl->flag.hotSpot != 1) {
-                    ccFree(ctrl->hotSpot);
-                }
-
-                if (ctrl->fallOff && ctrl->flag.fallOff != 1) {
-                    ccFree(ctrl->fallOff);
-                }
+                if (ctrl->trans != 0 && ctrl->flag.trans != 1) ccFree(ctrl->trans);
+                if (ctrl->rot != 0 && ctrl->flag.rot != 1) ccFree(ctrl->rot);
+                if (ctrl->color != 0 && ctrl->flag.color != 1) ccFree(ctrl->color);
+                if (ctrl->intensity != 0 && ctrl->flag.intensity != 1) ccFree(ctrl->intensity);
+                if (ctrl->farDownStart != 0 && ctrl->flag.farDownStart != 1) ccFree(ctrl->farDownStart);
+                if (ctrl->farDownEnd != 0 && ctrl->flag.farDownEnd != 1) ccFree(ctrl->farDownEnd);
+                if (ctrl->hotSpot != 0 && ctrl->flag.hotSpot != 1) ccFree(ctrl->hotSpot);
+                if (ctrl->fallOff != 0 && ctrl->flag.fallOff != 1) ccFree(ctrl->fallOff);
 
                 delete ctrl;
                 break;
             }
             case 0x609: {
-                ccAnmOmniLightCtrl* ctrl = (ccAnmOmniLightCtrl*)indexTbl[i].ctrl;
+                ccAnmOmniLightCtrl* ctrl = static_cast<ccAnmOmniLightCtrl*>(indexTbl[i].ctrl);
 
-                if (ctrl->trans && ctrl->flag.trans != 1) {
-                    ccFree(ctrl->trans);
-                }
-
-                if (ctrl->color && ctrl->flag.color != 1) {
-                    ccFree(ctrl->color);
-                }
-
-                if (ctrl->intensity && ctrl->flag.intensity != 1) {
-                    ccFree(ctrl->intensity);
-                }
-
-                if (ctrl->farDownStart && ctrl->flag.farDownStart != 1) {
-                    ccFree(ctrl->farDownStart);
-                }
-
-                if (ctrl->farDownEnd && ctrl->flag.farDownEnd != 1) {
-                    ccFree(ctrl->farDownEnd);
-                }
+                if (ctrl->trans != 0 && ctrl->flag.trans != 1) ccFree(ctrl->trans);
+                if (ctrl->color != 0 && ctrl->flag.color != 1) ccFree(ctrl->color);
+                if (ctrl->intensity != 0 && ctrl->flag.intensity != 1) ccFree(ctrl->intensity);
+                if (ctrl->farDownStart != 0 && ctrl->flag.farDownStart != 1) ccFree(ctrl->farDownStart);
+                if (ctrl->farDownEnd != 0 && ctrl->flag.farDownEnd != 1) ccFree(ctrl->farDownEnd);
 
                 delete ctrl;
                 break;
@@ -451,7 +368,6 @@ ccAnmChunk::~ccAnmChunk()
             }
         }
     }
-
     ccFree(indexTbl);
     ccFree(parentTbl);
 }

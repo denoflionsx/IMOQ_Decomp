@@ -1807,7 +1807,7 @@ All 4,612 compilation units and 4,397 line tables appear in retail order, and
 each line table starts at its retail PC. Forty-five tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 595 tables match.
+the zero end marker. Under that comparison, 596 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
@@ -1877,6 +1877,14 @@ The enemies' `exclusive` and `note` methods check their optional weapon and
 dust controllers before dispatching updates and animation events. In 29
 methods across 19 source files, each check and its call share one source row.
 The compiler reproduces all 188 retail row addresses for these methods.
+
+The animation chunk destructor frees keyed channels and leaves fixed values
+in the frame data. Each of its 30 channel checks shares a source row with
+the corresponding free. All 50 row addresses match. The first 45 rows also
+have the original spacing. Retail has a further 72 source lines before the
+final cleanup. The material animation loader uses the same ownership rule
+when it discards a duplicate controller. Its complete 20-row table matches
+up to a constant source-line offset.
 
 `ccStreamLoadPlay::WaitEnd` has 35 matching row addresses. The four playback
 speeds share a table. The static speed index initializes when status 7 first

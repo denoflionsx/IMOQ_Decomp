@@ -737,32 +737,26 @@ static void ConvALCNum_ModelVertex(ccStreamReader* readPtr, unsigned char*& data
 
 static void ConvALCNum_FsetMatCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned int frameMax)
 {
-    ccAnmMatCtrl* ctrl;
-    const unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32());
     union {
         unsigned int value;
         ccAnmMatCtrlFlag packed;
     } input;
+    const unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32());
     input.value = readPtr->ReadU32();
 
-    ctrl = new ccAnmMatCtrl;
+    ccAnmMatCtrl* ctrl = new ccAnmMatCtrl;
     ctrl->ccstag = 0x202;
     ctrl->flag = input.packed;
+    // Each texture coordinate uses three bits of the packed control word.
     ctrl->upos = ccAnmCtrlFloat_SetCtrl(readPtr, dataPtr, input.value, frameMax);
+
     ctrl->vpos = ccAnmCtrlFloat_SetCtrl(readPtr, dataPtr, input.value >> 3, frameMax);
+    // Keep the first controller. Fixed channels point into the frame data.
     if (tbl[alc].ctrl == 0) {
         tbl[alc].ctrl = ctrl;
-    }
-    else {
-        // Form 1 points into frame data; keyed forms were allocated
-        if (ctrl->upos != 0 && ctrl->flag.upos != 1) {
-            ccFree(ctrl->upos);
-        }
-
-        if (ctrl->vpos != 0 && ctrl->flag.vpos != 1) {
-            ccFree(ctrl->vpos);
-        }
-
+    } else {
+        if (ctrl->upos != 0 && ctrl->flag.upos != 1) ccFree(ctrl->upos);
+        if (ctrl->vpos != 0 && ctrl->flag.vpos != 1) ccFree(ctrl->vpos);
         delete ctrl;
     }
 }
