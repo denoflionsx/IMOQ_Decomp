@@ -2047,10 +2047,12 @@ signature are provisional. Its discarded definition accounts for the extra
 registers and relative line rows.
 
 The menu frame uses five-byte tile commands for its edges and sides, and two
-32-byte command buffers for the tabs. Passing these arrays by reference to
-the drawing functions recovers two `char[5]` entries and one `char[32]`.
-Their original interfaces are unknown. One `char[32]` and one `char[3]` are
-still missing from `menuwin.cpp`.
+32-byte command buffers for the tabs. Passing the arrays by reference to the
+drawing functions recovers two `char[5]` entries and one `char[32]`.
+`DispSquareTag` terminates both tab rows with the `-1` command that stops
+`DispLine`. A shared function for that write recovers the second `char[32]`
+and preserves all 85 row addresses. The original interfaces are unknown.
+One `char[3]` is still missing from `menuwin.cpp`.
 
 Four enemy subroutines and thirteen boss methods reproduce every retail line
 address when the affected `else` clauses share a line with the preceding brace.
@@ -2063,10 +2065,15 @@ instructions, relocations and local-variable records.
 The ice missile and bright magic square constructors both build a palette name
 in a 32-byte buffer and look up a `ccClutChunk` in their effect stream. The
 shared lookup accepts the buffer by reference and recovers the unreferenced
-`char[32]` in `bosseff.cpp`. Its original interface is unknown. The file
-still lacks one `char[12]`.
+`char[32]` in `bosseff.cpp`. The transform and Tera Laser constructors load
+`CMP_ex8efc2` and `CMP_ex8efc3` from the same `x81` stream. Its retail CCS
+package identifies both as clumps (tag `0x900`). Each name occupies 12 bytes
+including its terminator. Passing the names by array reference to a shared
+clump constructor wrapper recovers the final `char[12]`. Both interfaces are
+provisional. The file now reproduces every file-scope declaration and its
+reference targets independently of emission order.
 
-The seven remaining files lack 16 retail array entries. No type or variable in
+The six remaining files lack 14 retail array entries. No type or variable in
 the linked retail debug data references those entries. In `WORLD::MakeHill`,
 retaining the allocation result until the call to
 `Generate` recovers the `fractal` local and its `FRACTAL2` definition. Allocation
@@ -2085,8 +2092,8 @@ It keeps file-variable order and storage, nested member order, and the identity
 of every reference target. It allows types to appear in different positions
 and normalizes the numeric suffix on compiler-generated `@anon` names.
 The verifier checks every declaration and edge under a one-to-one mapping.
-All 206 game and engine files with complete type inventories pass, as does MSL iostream.
-The remaining seven pass after excluding exactly 16 surplus retail arrays.
+All 207 game and engine files with complete type inventories pass, as does MSL iostream.
+The remaining six pass after excluding exactly 14 surplus retail arrays.
 No file or function in the retail DWARF refers to those arrays.
 `tools/compare_debug.py --detail --list` lists their retail debug offsets.
 When unreferenced copies have identical definitions and target offsets, any

@@ -60,12 +60,16 @@ class ImageSymbols:
     def __init__(self, elf, path):
         self.names = defaultdict(set)
         self.storage = defaultdict(list)
+        self.literals = defaultdict(Counter)
         for symbol in elf.get_section_by_name('.symtab').iter_symbols():
             location = binding(elf, symbol)
             if location[0] != 'SHN_UNDEF' and symbol.name:
                 self.names[symbol.name].add(location)
                 if symbol['st_info']['type'] in ('STT_OBJECT', 'STT_NOTYPE'):
                     self.storage[location].append(storage_symbol(symbol))
+                if symbol['st_info']['type'] == 'STT_OBJECT' and symbol['st_info']['bind'] == 'STB_LOCAL' and re.fullmatch(r'@\d+', symbol.name):
+                    key = (*location, symbol['st_size'], symbol['st_other']['visibility'])
+                    self.literals[key][symbol.name] += 1
         self.pointers = {}
         for owner, rows in relocation_tables(path).items():
             for address, kind, target in rows:
@@ -211,6 +215,14 @@ def verify(repo):
         bss[name] = addresses
     spans = defaultdict(list)
     totals = Counter()
+    for key in retail.literals.keys() | native.literals.keys():
+        expected = retail.literals.get(key, Counter())
+        actual = native.literals.get(key, Counter())
+        image, address, size, visibility = key
+        require(expected.total() == actual.total(),
+                f'{image} {address:#x}: expected {expected.total()} {size}-byte {visibility} literal objects, found {actual.total()}')
+        totals['literal objects'] += expected.total()
+        totals['literal objects with identical compiler numbers'] += (expected & actual).total()
     common = set()
     for obj in manifest['objects']:
         path = obj['path']

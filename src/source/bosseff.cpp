@@ -4607,6 +4607,12 @@ void ccBossEffRockTower::Draw()
     }
 }
 
+// FAKEMATCH. The original interface for the x81 clump names is unknown.
+static ccClump* CreateBossEffectClump(const char (&name)[12], ccStream* stream)
+{
+    return new ccClump(stream, name);
+}
+
 ccBossEffAutoSamonRing::~ccBossEffAutoSamonRing()
 {
     if (m_ring) {
@@ -4640,7 +4646,7 @@ ccBossEffTransform::ccBossEffTransform(float* pos)
     ccsc = ccStream::GetCCSAdrs("x81");
     clt = (ccClutChunk*)ccsc->GetChunkAdrsF("CLT_ex8efc2c1", 0);
     old = (ccClutChunk*)ccsc->GetChunkAdrsF("CLT_ex8efc2", 0);
-    m_cmpLay = new ccClump(ccsc, "CMP_ex8efc2");
+    m_cmpLay = CreateBossEffectClump("CMP_ex8efc2", ccsc);
     m_cmpLay->ChangeClut(clt, old);
     sceVu0CopyVector(m_pos, pos);
     m_count = 0;
@@ -6593,7 +6599,7 @@ ccBossEffTeraLaser::ccBossEffTeraLaser(float* pos, float* dirc, float* scale, fl
     sceVu0FVECTOR bpP;
 
     ccsc = ccStream::GetCCSAdrs("x81");
-    m_cmpLaser = new ccClump(ccsc, "CMP_ex8efc3");
+    m_cmpLaser = CreateBossEffectClump("CMP_ex8efc3", ccsc);
     sceVu0CopyVector(m_pos, pos);
     sceVu0CopyVector(m_targetPos, tpos);
     sceVu0CopyVector(m_dirc, dirc);

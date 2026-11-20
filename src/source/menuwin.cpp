@@ -443,6 +443,12 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
     }
 }
 
+// FAKEMATCH. The original interface for terminating a tab row is unknown.
+static void EndTabRow(char (&tiles)[32], int end)
+{
+    tiles[end] = -1;
+}
+
 // FAKEMATCH. The original interfaces for the five-byte frame rows are unknown.
 static void DrawFrameEdge(ccMenuWindow* window, int edge, char (&tiles)[5])
 {
@@ -609,14 +615,14 @@ void ccMenuWindow::DispSquareTag(int w, int h, int n, int m, int sn)
         }
     }
 
-    uc1[id1] = -1;
+    EndTabRow(uc1, id1);
     uc2[id2] = 6;
     id2++;
     uc2[id2] = w + 1 - id3;
     id2++;
     uc2[id2] = 3;
     id2++;
-    uc2[id2] = -1;
+    EndTabRow(uc2, id2);
 
     dy -= 20.0f;
 

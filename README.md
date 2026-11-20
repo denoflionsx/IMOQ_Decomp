@@ -32,7 +32,7 @@ images after applying their 42,245 pointer relocations. Separately, 520
 uninitialized fragments occupy 774,846 bytes, and `errno` occupies another
 four bytes of COMMON storage. All 577 storage symbols match retail in address,
 size field, binding and type. The compiler numbers differ on 146 private names.
-Run `python tools/verify_data.py` after a native build to repeat both checks.
+Run `python tools/verify_data.py` after a native build to repeat the data and symbol checks.
 
 The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
 All 4,396 function units have their original paths and PC ranges. Decomp-toolkit
@@ -49,6 +49,7 @@ Four function records differ in one local each.
 | `ccAI::ActInDungeon` | `bp` | `$s1` | `$v0` |
 
 All 23,104 compiler-generated literal objects have their retail addresses and sizes.
+One also has its original compiler-assigned number.
 All 7,917 file-scope variables have their retail names, types, linkage and storage,
 and all 215 files emit them in retail order. MSL's
 iostream has all 153 retail types and emits all 63 file-scope variables,
@@ -64,14 +65,14 @@ anonymous types.
 
 All 26,494 named class, struct, union and enum definitions in the 213 game and
 engine files match, including repeated names, member types and layouts. Of those
-files, 206 reproduce every file-scope type and variable, including which entries
-share a type reference, under the same comparison. The other seven are short
-by 16 unreferenced array entries. Every remaining declaration and reference in
+files, 207 reproduce every file-scope type and variable, including which entries
+share a type reference, under the same comparison. The other six are short
+by 14 unreferenced array entries. Every remaining declaration and reference in
 those files also maps one-to-one to retail. Eleven files, including the level-up,
 party-chat and both mail tables, emit every type in retail order with the same
-references between entries. Across the 213 files, 9,647 of 50,846 type entries
+references between entries. Across the 213 files, 9,650 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
-When each type is identified by the file variables that refer to it, 2,144 of
+When each type is identified by the file variables that refer to it, 2,145 of
 the 6,121 directly referenced types retain their relative order. This comparison
 distinguishes arrays with identical bounds and elements used by different variables.
 Across all 215 files, the same declaration mappings preserve all 18,068 retail
