@@ -5969,12 +5969,10 @@ void ccTornadeElement::Main()
         }
     }
 
-    if (m_level == 3) {
+    if (m_level == 3)
         _Level3();
-    }
-    else {
+    else
         _Level4();
-    }
 }
 
 inline void ccTornadeElement::EntryRings(int index, ccSkillParam* param, int level)

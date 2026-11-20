@@ -2350,6 +2350,11 @@ four of its 13 type definitions occupy their retail positions. Including
 `libvu0.h` separately placed two there. Both forms preserve seven definitions
 in relative order.
 
+`ccTornadeElement::Main` dispatches to `_Level3` or `_Level4` after updating
+its target. Each arm is a single call. With both arms unbraced, MWCC emits
+the original debugger stops and five type definitions in `effect2.cpp`
+occupy their retail positions, up from two.
+
 The item and trap-item directories, trade tables, pet food table, particle
 force fields and world tables omit the outer bounds on 55 initialized array
 definitions. The initializers supply every entry, and public declarations
