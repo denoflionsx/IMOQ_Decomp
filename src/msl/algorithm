@@ -15,22 +15,53 @@ template <class T> inline const T& min(const T& a, const T& b)
     return b < a ? b : a;
 }
 
-// Partial MSL copy dispatch
-template <class InputIterator, class OutputIterator> struct __msl_copy {
-    static OutputIterator copy(InputIterator first, InputIterator last, OutputIterator result)
+template <class InputIterator, class OutputIterator> inline OutputIterator copy(InputIterator first, InputIterator last, OutputIterator result)
+{
+    for (; first != last; ++first, ++result) {
+        *result = *first;
+    }
+    return result;
+}
+
+#ifndef __GNUC__
+template <class T, bool IsPOD = Metrowerks::is_POD<T>::value, bool IsSmall = sizeof(T) < sizeof(int) && !Metrowerks::is_volatile<T>::value>
+struct __copy {
+    static T* copy(T* first, T* last, T* result)
     {
         for (; first < last; ++first, ++result) {
             *result = *first;
         }
+        return result;
+    }
 
+    static T* copy(const T* first, const T* last, T* result)
+    {
+        for (; first < last; ++first, ++result) {
+            *result = *first;
+        }
         return result;
     }
 };
 
-template <class InputIterator, class OutputIterator> inline OutputIterator copy(InputIterator first, InputIterator last, OutputIterator result)
+template <class T> struct __copy<T, true, true> {
+    static T* copy(const T* first, const T* last, T* result)
+    {
+        unsigned int n = static_cast<unsigned int>(last - first);
+        memmove(result, first, n * sizeof(T));
+        return result + n;
+    }
+};
+
+template <class T> inline T* copy(T* first, T* last, T* result)
 {
-    return __msl_copy<InputIterator, OutputIterator>::copy(first, last, result);
+    return __copy<T>::copy(first, last, result);
 }
+
+template <class T> inline T* copy(const T* first, const T* last, T* result)
+{
+    return __copy<T>::copy(first, last, result);
+}
+#endif
 
 template <class BidirectionalIterator1, class BidirectionalIterator2>
 inline BidirectionalIterator2 copy_backward(BidirectionalIterator1 first, BidirectionalIterator1 last, BidirectionalIterator2 result)
@@ -43,9 +74,17 @@ inline BidirectionalIterator2 copy_backward(BidirectionalIterator1 first, Bidire
 }
 
 #ifndef __GNUC__
-template <class T, bool IsPOD = Metrowerks::is_POD<T>::value, bool IsSmall = sizeof(T) < sizeof(int)>
+template <class T, bool IsPOD = Metrowerks::is_POD<T>::value, bool IsSmall = sizeof(T) < sizeof(int) && !Metrowerks::is_volatile<T>::value>
 struct __copy_backward {
     static T* copy_backward(T* first, T* last, T* result)
+    {
+        while (last > first) {
+            *--result = *--last;
+        }
+        return result;
+    }
+
+    static T* copy_backward(const T* first, const T* last, T* result)
     {
         while (last > first) {
             *--result = *--last;
@@ -55,9 +94,9 @@ struct __copy_backward {
 };
 
 template <class T> struct __copy_backward<T, true, true> {
-    static T* copy_backward(T* first, T* last, T* result)
+    static T* copy_backward(const T* first, const T* last, T* result)
     {
-        size_t n = static_cast<size_t>(last - first);
+        unsigned int n = static_cast<unsigned int>(last - first);
         result -= n;
         memmove(result, first, n * sizeof(T));
         return result;
@@ -68,7 +107,19 @@ template <class T> inline T* copy_backward(T* first, T* last, T* result)
 {
     return __copy_backward<T>::copy_backward(first, last, result);
 }
+
+template <class T> inline T* copy_backward(const T* first, const T* last, T* result)
+{
+    return __copy_backward<T>::copy_backward(first, last, result);
+}
 #endif
+
+template <class T> inline void swap(T& a, T& b)
+{
+    T tmp(a);
+    a = b;
+    b = tmp;
+}
 
 template <class OutputIterator, class Size, class T> inline OutputIterator fill_n(OutputIterator first, Size n, const T& value)
 {
@@ -77,13 +128,6 @@ template <class OutputIterator, class Size, class T> inline OutputIterator fill_
     }
 
     return first;
-}
-
-template <class T> inline void swap(T& a, T& b)
-{
-    T tmp(a);
-    a = b;
-    b = tmp;
 }
 
 template <class ForwardIterator, class T>

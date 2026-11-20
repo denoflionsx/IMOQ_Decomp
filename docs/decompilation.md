@@ -3749,14 +3749,18 @@ of all 463 file entries, all 153 type signatures, and the code and relocations
 of all four retained functions. The vector insertion and `logic_error::what`
 also reproduce their function records. Both implicit destructors appear as
 text symbols and have no separate function record in either object.
-All 63 file-scope variables occur in retail order. Of the 153 types, 53 retain
+All 63 file-scope variables occur in retail order. Of the 153 types, 51 retain
 their relative order. Of the 52 types identified by their file variables, 16
-retain their relative order. `copy_backward` accepts bidirectional iterators
-with equality comparison. The Metrowerks pointer overload uses `memmove` for
-small POD elements. The allocator constructs each element with global
-placement new, including types with their own allocation functions.
-The January compiler produces 51 and 12 entries in relative order from these
-headers. The locale implementation and its character
+retain their relative order. The supported January build produces 57 and 11,
+respectively.
+
+`copy` and `copy_backward` use `!=` to compare iterators. The Metrowerks
+pointer overloads accept mutable and const input. Small, nonvolatile POD
+elements use `memmove`, preserving overlapping ranges when copying left or
+copying backward to the right. Other elements use assignment, preserving
+volatile accesses and the source's const qualification. The allocator uses
+global placement new to construct elements, including types with their own
+allocation functions. The locale implementation and its character
 and conversion facets are defined in `localeimp`, `ctype` and `codecvt`.
 As in the period header, `locale` declares `facet` and `id` and defines both
 classes immediately after its own definition.

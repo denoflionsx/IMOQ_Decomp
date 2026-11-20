@@ -18,6 +18,14 @@ template <class T> struct store_as<T*> {
     typedef unsigned int type;
 };
 
+template <class T> struct is_volatile {
+    static const bool value = false;
+};
+
+template <class T> struct is_volatile<volatile T> {
+    static const bool value = true;
+};
+
 template <class T> struct is_POD {
     static const bool value = false;
 };
@@ -25,6 +33,80 @@ template <class T> struct is_POD {
 template <class T> struct is_POD<T*> {
     static const bool value = true;
 };
+template <class T> struct is_POD<volatile T> {
+    static const bool value = is_POD<T>::value;
+};
+
+#ifndef _MSL_NO_BOOL
+template <> struct is_POD<bool> {
+    static const bool value = true;
+};
+#endif
+
+template <> struct is_POD<char> {
+    static const bool value = true;
+};
+
+template <> struct is_POD<signed char> {
+    static const bool value = true;
+};
+
+template <> struct is_POD<unsigned char> {
+    static const bool value = true;
+};
+
+#if !defined(_MSL_NO_WCHART_LANG_SUPPORT) && !defined(_MSL_NO_WCHART_CPP_SUPPORT)
+template <> struct is_POD<wchar_t> {
+    static const bool value = true;
+};
+#endif
+
+template <> struct is_POD<short> {
+    static const bool value = true;
+};
+
+template <> struct is_POD<unsigned short> {
+    static const bool value = true;
+};
+
+template <> struct is_POD<int> {
+    static const bool value = true;
+};
+
+template <> struct is_POD<unsigned int> {
+    static const bool value = true;
+};
+
+template <> struct is_POD<long> {
+    static const bool value = true;
+};
+
+template <> struct is_POD<unsigned long> {
+    static const bool value = true;
+};
+
+#if !defined(_MSL_USING_MSL_C) || defined(__MSL_LONGLONG_SUPPORT__)
+template <> struct is_POD<long long> {
+    static const bool value = true;
+};
+
+template <> struct is_POD<unsigned long long> {
+    static const bool value = true;
+};
+#endif
+
+template <> struct is_POD<float> {
+    static const bool value = true;
+};
+
+template <> struct is_POD<double> {
+    static const bool value = true;
+};
+
+template <> struct is_POD<long double> {
+    static const bool value = true;
+};
+
 
 // The empty T1 is a base, so it takes no space
 template <class T1, class T2> class compressed_pair_imp : private T1 {
