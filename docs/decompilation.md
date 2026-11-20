@@ -1960,6 +1960,12 @@ grouping. Together they add 34 entries in relative retail order. The town
 object changes add seven more. Across these sixteen files, two more entries
 match when their variables identify them.
 
+Eleven game sources and the engine entry point order the headers within each
+dependency group by name. The compiler emits 31 more types in relative retail
+order across those twelve files, including six in `town03.cpp`. Seven more
+types match when identified by their file variables. Every function retains
+its row addresses and relative source lines.
+
 `boss05.cpp` needs `skillparam.h` for the complete `ccEffectElement`, `ccSkillParam`
 and `ccSkill` definitions in its debug records. `desktop.cpp` needs `MediaTbl.h`
 for `StrData`, and `desktopMode.cpp` needs `htmltbl.h` for `HtmlData`. The desktop

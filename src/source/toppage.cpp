@@ -1,18 +1,20 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\toppage.cpp"
+#include "source/toppage.h"
+
 #include "source/bbs.h"
+#include "source/bbsmsg.h"
 #include "source/ccSaveData.h"
 #include "source/event.h"
 #include "source/filelib.h"
 #include "source/mother.h"
 #include "source/sndlib.h"
-#include "source/toppage.h"
-#include "source/bbsmsg.h"
+
 #include "system/fade.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/syslayer.h"
-#include "system/sysview.h"
 #include "system/system.h"
+#include "system/sysview.h"
 #include "system/thread.h"
 #include "system/thread_cleanup.h"
 

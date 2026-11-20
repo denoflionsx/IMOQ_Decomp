@@ -8,9 +8,9 @@
 #include "source/player.h"
 #include "source/roottown.h"
 #include "source/sobj.h"
+#include "source/vector.h"
 #include "source/water.h"
 #include "source/world_man.h"
-#include "source/vector.h"
 
 #include "system/font.h"
 #include "system/libcc3d.h"
@@ -19,8 +19,8 @@
 #include "system/sprite.h"
 #include "system/syshelper.h"
 #include "system/syslayer.h"
-#include "system/sysview.h"
 #include "system/system.h"
+#include "system/sysview.h"
 
 #include "libvu0.h"
 #include "math.h"

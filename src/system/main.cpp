@@ -1,12 +1,14 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\main.cpp"
+#include "system/cdvd.h"
 #include "system/sysmem.h"
 #include "system/syspad.h"
 #include "system/system.h"
 #include "system/thread.h"
+
 #include "source/mcard.h"
 #include "source/mother.h"
 #include "source/sndSYS.h"
-#include "system/cdvd.h"
+
 #include "mwUtils_PS2.h"
 
 // FAKEMATCH: the discarded thread helper is unidentified

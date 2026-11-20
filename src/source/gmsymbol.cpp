@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\gmsymbol.cpp"
-#include "libvu0.h"
 #include "source/calc.h"
 #include "source/effect.h"
 #include "source/entctrl.h"
@@ -8,12 +7,15 @@
 #include "source/player.h"
 #include "source/skill.h"
 #include "source/sndlib.h"
+#include "source/vector.h"
 #include "source/world_man.h"
+
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/system.h"
-#include "source/vector.h"
+
+#include "libvu0.h"
 
 inline void SetFarDown(ccOmniLight* l, float e, float e2)
 {
