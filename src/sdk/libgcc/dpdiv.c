@@ -35,13 +35,13 @@ Boston, MA 02111-1307, USA.  */
 
 #include "libgcc_fp.h"
 
-extern fp_number_type __thenan_df;
+extern const fp_number_type __thenan_df;
 extern void __unpack_d(double* src, fp_number_type* dst);
 extern double __pack_d(fp_number_type* src);
 
 static inline fp_number_type* nan(void)
 {
-    return &__thenan_df;
+    return (fp_number_type*)&__thenan_df;
 }
 
 static inline fp_number_type* _fpdiv_parts(fp_number_type* a, fp_number_type* b)

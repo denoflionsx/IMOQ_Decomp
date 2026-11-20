@@ -443,7 +443,7 @@ segments:
   - [0x249f08, .rodata, sdk/libgcc/__moddi3]
   - [0x24a008, .rodata, sdk/libgcc/__udivdi3]
   - [0x24a108, .rodata, sdk/libgcc/__umoddi3]
-  - [0x24a208, .rodata, sdk/libgcc/dpmul]
+  - [0x24a208, .rodata, sdk/libgcc/__thenan_df]
   - [0x24a220, .rodata, sdk/libcdvd/CB_DelayTh]
   - [0x24a3d0, .rodata, sdk/libcdvd/sceCdRead]
   - [0x24a3f8, .rodata, sdk/libcdvd/sceCdStatus]

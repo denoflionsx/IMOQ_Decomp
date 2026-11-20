@@ -224,10 +224,10 @@ and call delay slots and keeps the floating-compare hazard nop), and the
 software floating-point call slots and FPU transfer delays).
 The period GCC drivers pass the C source directly to `cc1`, with the input
 before `-o`. Both the C frontend and the assembly preprocessor write their header
-dependencies while compiling the input. The 177 C objects record their source filenames in `.mdebug`.
-All 189 EE GCC objects, including the twelve preprocessed assembly files, are
+dependencies while compiling the input. The 178 C objects record their source filenames in `.mdebug`.
+All 190 EE GCC objects, including the twelve preprocessed assembly files, are
 byte-identical on repeat builds in the same checkout. Across different checkout
-paths, 109 objects also record their working directory in `.mdebug`.
+paths, 110 objects also record their working directory in `.mdebug`.
 The assembler takes `-mabi=eabi`, as in all three pinned GCC drivers. Thirty-two
 source files in libdev, libipu, libkernl, libmpeg, libpad and libvu0 use the basenames
 recorded in their Sony SDK 2.4.2 archive members. Compiling them in their source
@@ -2972,9 +2972,9 @@ expected.
 Four independent relinks inserted a gap after the text-start symbol of one
 overlay at a time, with all five load addresses fixed. TOPPAGE, DEMO and GCMN
 each grew by 128 bytes. DESKTOP grew by 256 bytes. Each control first rebuilt
-the unshifted ELF and five images byte for byte from the same 424 input objects.
-All 125,833 relocation sites, 35,482 symbols, 66 linker boundaries and every
-byte in the five images followed the selected layout. Four distinct functions
+the unshifted ELF and five images byte for byte from the same 425 input objects.
+All 125,833 relocation sites, every symbol and linker boundary, and every byte
+in the five images followed the selected layout. Four distinct functions
 share address `0x400880`, one per overlay. Only the function in the selected
 overlay moved. Growing GCMN moved the heap start and `_end` from `0x730600`
 to `0x730680`. The other three cases preserved both addresses. Each relink also
@@ -3426,8 +3426,10 @@ table belongs to `__kernel_rem_pio2` and links from that unit's rodata.
 The four products of 32-bit significand halves, cross-product carry, normalization,
 and guard-byte tie handling match with EE GCC 2.96. The low accumulator retains
 the reference implementation's conditional right shift during normalization.
-The shared `__thenan_df` record is read-only and remains relocatable for the
-division and addition helpers. The complete function and record link from C.
+The shared read-only `__thenan_df` record has its own data-only source unit,
+matching GCC 2.96 libgcc's `_thenan_df.o`. Multiplication, division and addition
+refer to that external object; this retains the original three typed relocation
+targets in `dpmul`. The complete function and record link from C.
 The GNU notice and linking exception are retained.
 
 `sdk/libgcc/_fpadd_parts.c` restores software double addition and subtraction and
@@ -3437,7 +3439,7 @@ The signed fraction difference remains 64-bit; narrower m2c temporaries do
 not describe the retail `dsubu` and signed test. Sticky shifts retain discarded
 low bits while aligning exponents. The two-zero case copies the whole parts
 record before combining signs. Normalization after cancellation preserves zero
-and the shared NaN reference resolves to `dpmul`'s read-only record. All three
+and the shared NaN reference resolves to `__thenan_df.c`'s read-only record. All three
 functions match with EE GCC 2.96 and link from C. The GNU notice and linking
 exception are retained.
 

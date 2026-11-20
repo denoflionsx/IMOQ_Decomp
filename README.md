@@ -20,8 +20,8 @@ The build uses Splat, Ninja, MWCC, EE GCC, mwccgap, and MWLD, with objdiff and a
 
 Code progress includes libraries and excludes assembly fallbacks; it does not measure data reconstruction. Initializer code is verified separately and excluded from these totals.
 
-The linked data bytes match retail in all five images. Objdiff compares 417
-units, including 53 data-only units, and reports twelve linker alignment gaps.
+The linked data bytes match retail in all five images. Objdiff compares 418
+units, including 54 data-only units, and reports twelve linker alignment gaps.
 It gives exact section credit for 1,568,124 of 2,963,024 data bytes. A
 relocatable link that applies the compiler's section alignments raises this
 to 1,805,604 bytes. The per-unit matched code totals are identical in both reports.
@@ -29,7 +29,7 @@ For example, Splat names two anonymous constants in the `scalbn` reference
 object. All 48 bytes of that section match retail, but objdiff gives it no
 section credit.
 
-Across all 402 C and C++ inputs, 28,029 initialized data fragments survive the
+Across all 403 C and C++ inputs, 28,029 initialized data fragments survive the
 native link. All 2,050,832 bytes match both the compiler outputs and the retail
 images after applying their 42,245 pointer relocations. Separately, 520
 uninitialized fragments occupy 774,834 bytes, and `errno` occupies another
@@ -127,10 +127,9 @@ original order, including each site's address and relocation type.
 All 125,789 sites with defined retail targets reference the same section and
 symbol base address. The remaining 44 references encode 22 instruction pairs.
 Each pair resolves to the original target offset in the assembled VU program.
-At 89,463 sites the target also has the retail name, size, binding, type and
-visibility. Another 36,343 sites differ only in a compiler-assigned number in
-the target name and 24 only in binding. Three refer to a section symbol at the
-address of the retail object.
+Every target also has the retail size, type and visibility. At 89,466 sites
+its name and binding both agree. Another 36,343 sites differ only in a
+compiler-assigned number in the target name and 24 only in binding.
 The ELF's general-register usage mask matches retail, including the kernel
 exception handler's use of `$k0`. Its floating-point mask records registers
 0 through 26. Retail also records registers 27 through 31.
@@ -141,13 +140,13 @@ images and their debug records as alignment moves different inputs by 16, 64
 and 128 bytes. Moving SDK data independently also resolves all eight tested addresses
 from the original consumer objects.
 
-Relinking the same 424 inputs with main based at `0xF8000`, `0x108000` and
+Relinking the same 425 inputs with main based at `0xF8000`, `0x108000` and
 `0x200000` also moves startup and the ELF entry point. Run
 `python tools/verify_shift.py --base 0x108000` to repeat this check.
 All 125,833 relocation sites, the
 ELF and four overlay headers, all five function catalogs and all 4,397 line
-tables follow the new addresses. The verifier also checks all 35,587 native
-symbol records. The link maps were checked at both higher bases.
+tables follow the new addresses. The verifier also checks every native symbol
+record. The link maps were checked at both higher bases.
 
 Each overlay also passes an independent relink with its load address fixed.
 Growing TOPPAGE, DEMO or GCMN by 128 bytes, or DESKTOP by 256 bytes, preserves

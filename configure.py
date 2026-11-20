@@ -817,7 +817,7 @@ def configure(noclean, objdiff, modern, linker_profile=None):
         for context in contexts:
             for piece in context['pieces']:
                 unit = piece['unit']
-                if piece['compiled'] and piece['path'] is None and unit not in code_linked and source_path(unit):
+                if piece['compiled'] and unit not in code_linked and source_path(unit):
                     data_only.setdefault(unit, []).append((context, piece['section']))
         for unit, placements in data_only.items():
             home = next((context for context, section in placements if section in ('.data', '.rodata', '.init', '.bss')),

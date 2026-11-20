@@ -38,7 +38,7 @@ Boston, MA 02111-1307, USA.  */
 extern void __unpack_d(double* src, fp_number_type* dst);
 extern double __pack_d(fp_number_type* src);
 
-const fp_number_type __thenan_df = { CLASS_SNAN, 0, 0, { 0 } };
+extern const fp_number_type __thenan_df;
 
 static inline fp_number_type* nan(void)
 {
