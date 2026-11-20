@@ -568,13 +568,20 @@ address zero. Unselected `.ctor` entries are discarded. Explicit `.ctor` ownersh
 initializer pointers and their relocations; GCMN selects its three entries in
 retail order. The LCF writes `_overlay_group_addresses` after the empty exception
 table and places `errno`, a common symbol that `sdk/libc/errno.c` defines, after the
-last `.bss`; main ends on the 0x80 segment alignment. The LCF aligns `__static_init` to the table's 16 bytes:
+last `.bss`. The LCF aligns `__static_init` to the table's 16 bytes because
 effect's compiled `.init` ends eight bytes short of it.
+
+The period CodeWarrior PS2 linker command files use `_align_segment` for the
+segment-end alignment and define `end` and `_end` at the same location.
+The game uses a 128-byte alignment and places both names at the start of the
+heap at `0x730600`. Raising the alignment to 4 KiB moves the native overlay
+load address from `0x400800` to `0x401000` and the heap to `0x731000`.
+The GNU link also moves its overlays and both heap symbols to 4 KiB boundaries.
 
 `-mno-branch-relocs` avoids MWLD 2.4's one-instruction error on GNU `R_MIPS_PC16`
 addends; `-mno-pdr` disables procedure descriptors. `mwld.py` removes GNU-only metadata
-and empty sections, and stages flat filenames for the LCF. Every reference resolves
-by its retail name; the link takes no aliases.
+and empty sections, and stages flat filenames for the LCF. The linked inputs
+and linker-defined boundaries supply every live relocation target.
 The three EE startup settings in `config/undefined_syms.txt` are absolute.
 `_stack_size` sets the initial stack size to 32 KiB. The `0xFFFFFFFF` defaults
 for `_stack` and `_heap_size` let the kernel select the bounds. Sony's SDK 2.4.2

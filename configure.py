@@ -25,6 +25,8 @@ TARGETS = {
     'main': 'SLUS_202.67', 'gcmn': 'GCMN.PRG', 'demo': 'DEMO.PRG',
     'desktop': 'DESKTOP.PRG', 'toppage': 'TOPPAGE.PRG',
 }
+# The PS2 linker aligns segment ends independently of section starts.
+SEGMENT_ALIGNMENT = 0x80
 WIBO = 'tools/toolchain/wibo'
 PATCHER = 'tools/buildtools/elf_patcher.py'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -enum min -str readonly -Iinclude -Isrc'
@@ -480,8 +482,8 @@ def modern_layout(by_target):
     body += ['. = ALIGN(0x10);', '__static_init = .;', *place(main, init), '__static_init_end = .;', '. = ALIGN(0x10);',
              '_gp = . + 0x8000;', '__exception_table_start__ = .;', '__exception_table_end__ = .;',
              '_overlay_group_addresses = .;', 'LONG(ADDR(.main));', f'LONG(ADDR(.{overlays[0]}));', '__data_end = .;',
-             '. = ALIGN(0x80);', '_fbss = .;', *place(main, bss), '. = ALIGN(0x80);']
-    lines = ['ENTRY(ENTRYPOINT)', *shared, 'SECTIONS', '{', '\t. = 0x100000;', '\t.main :', '\t{',
+             '. = ALIGN(0x80);', '_fbss = .;', *place(main, bss), '. = ALIGN(_align_segment);']
+    lines = ['ENTRY(ENTRYPOINT)', *shared, f'_align_segment = {SEGMENT_ALIGNMENT:#x};', 'SECTIONS', '{', '\t. = 0x100000;', '\t.main :', '\t{',
              *(f'\t\t{line}' for line in body), '\t}', '\tOVERLAY :', '\t{']
     for number, target in enumerate(overlays, 1):
         objects = by_target.get(target, [])
@@ -492,13 +494,13 @@ def modern_layout(by_target):
         # The loader uses byte counts for the three sizes in the header.
         body = [*header, f'_{target}_text_start = .;', *place(objects, text), '. = ALIGN(0x80);', f'_{target}_data_start = .;',
                 *place(objects, data), '. = ALIGN(0x10);', f'_{target}_init_start = .;', *place(objects, init),
-                f'_{target}_init_end = .;', '. = ALIGN(0x80);', f'_{target}_bss_start = .;', *place(objects, bss), '. = ALIGN(0x80);',
+                f'_{target}_init_end = .;', '. = ALIGN(0x80);', f'_{target}_bss_start = .;', *place(objects, bss), '. = ALIGN(_align_segment);',
                 f'_{target}_text_size = ABSOLUTE(_{target}_data_start - _{target}_text_start);',
                 f'_{target}_data_size = ABSOLUTE(_{target}_bss_start - _{target}_data_start);',
                 f'_{target}_bss_size = ABSOLUTE(. - _{target}_bss_start);']
         lines += [f'\t\t.{target}', '\t\t{', *(f'\t\t\t{line}' for line in body), '\t\t}']
     # Exceptions halt in the modern runtime, so there is nothing to unwind.
-    lines += ['\t}', '\t_end = .;', f'\t/DISCARD/ : {{ "{iostream}"({init}) *(.comment) *(.pdr) *(.mdebug*) *(.gnu.attributes) *(.MIPS.abiflags) *(.reginfo) '
+    lines += ['\t}', '\tend = .;', '\t_end = .;', f'\t/DISCARD/ : {{ "{iostream}"({init}) *(.comment) *(.pdr) *(.mdebug*) *(.gnu.attributes) *(.MIPS.abiflags) *(.reginfo) '
               '*(.note*) *(.eh_frame) *(.gcc_except_table*) }', '}']
     return '\n'.join(lines) + '\n'
 
@@ -639,14 +641,14 @@ def target_layout(target, basename, entries, linked):
             body.append(f'_{target}_static_init_end = .;' if overlay else '__static_init_end = .;')
     if not overlay:
         # The segment alignment, which the overlays' load address follows.
-        body.append('. = ALIGN(0x80);')
+        body.append('. = ALIGN(_align_segment);')
         body.extend(f'{name} (.vubss)' for name in vu_objects)
         body += ['__bss_end = .;', '__bss_size = __bss_end - __bss_start;', '__data_size = __data_end - __data_start;']
     else:
         for name in starts:
             if name not in boundaries:
                 body += ['. = ALIGN(0x80);', f'_{target}_{name} = .;']
-        body += ['. = ALIGN(0x80);', f'_{target}_segment_end = .;', f'_{target}_bss_end = .;',
+        body += ['. = ALIGN(_align_segment);', f'_{target}_segment_end = .;', f'_{target}_bss_end = .;',
                  f'_{target}_data_end = _{target}_bss_start;', f'_{target}_text_end = _{target}_data_start;']
         for name in ('text', 'data', 'bss'):
             body.append(f'_{target}_{name}_size = _{target}_{name}_end - _{target}_{name}_start;')
@@ -709,10 +711,11 @@ def build_link(ninja, layouts, linker):
     # The heap follows the largest image, as retail's empty `heap` section does.
     regions = ', '.join(layout['info']['section'] for layout in layouts)
     lcf = ['MEMORY', '{', *(f'\t{layout["memory"]}' for layout in layouts),
-           f'\theap (RW) : ORIGIN = AFTER({regions}), LENGTH = 0', '}', '', 'SECTIONS', '{']
+           f'\theap (RW) : ORIGIN = AFTER({regions}), LENGTH = 0', '}', '', 'SECTIONS', '{',
+           f'\t_align_segment = {SEGMENT_ALIGNMENT:#x};']
     for layout in layouts:
         lcf += layout['section'] + ['']
-    lcf += ['\t.heap :', '\t{', '\t\t_end = .;', '\t} > heap', '}']
+    lcf += ['\t.heap :', '\t{', '\t\tend = .;', '\t\t_end = .;', '\t} > heap', '}']
     write_file('build/link.lcf', '\n'.join(lcf) + '\n')
     objects, targets = {}, {}
     owners = {obj: layout['target'] for layout in layouts for obj in layout['code']}

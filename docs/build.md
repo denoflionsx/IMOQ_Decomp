@@ -165,8 +165,9 @@ masks in the MIPS `.reginfo` section must stay fixed, and its global pointer
 must equal the new link's `_gp`.
 The verifier uses the linker's path recorded in `build/link.json`. It checks the
 22 VU address pairs directly against symbols in the `.DVP.overlay` input
-sections. The January ELF reproduces retail's undefined EE symbol entries
-for all 26 public VU routines and the three EE startup settings. EE code
+sections. The January ELF reproduces all 30 of retail's named undefined EE
+symbol entries, including all 26 public VU routines, the three EE startup
+settings and the segment alignment. EE code
 refers to 21 of the VU routines. Startup passes `_stack` and `_stack_size`
 to `SetupThread` and `_heap_size` to `SetupHeap`. MWLD resolves these
 settings while linking and omits their sites from the final relocation table.
@@ -176,6 +177,8 @@ size read by the game.
 
 The requested delta is also the expected movement of each address after
 startup. The current link requires a multiple of `0x80` for uniform movement.
+Both linker scripts use `_align_segment` at the end of main and each overlay.
+`end` and `_end` share the start of the heap after the largest image.
 In a separate 16-byte January relink, the first function after startup moved
 by 16 bytes. The kernel input at `0x119480` moved by 64 bytes. The read-only
 data at `0x348480` and the four overlay origins moved by 128 bytes. Comparing

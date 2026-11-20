@@ -38,6 +38,7 @@ from dwarf1 import (ATTRIBUTE_HIGH_PC, ATTRIBUTE_LOCATION, ATTRIBUTE_LOW_PC,
                     DwarfInfo, read_attribute)
 
 STARTUP_PARAMETERS = {'_stack', '_stack_size', '_heap_size'}
+LINKER_SETTINGS = STARTUP_PARAMETERS | {'_align_segment'}
 
 
 class VerificationError(Exception):
@@ -60,7 +61,7 @@ class Link:
         self.settings = defaultdict(set)
         for symbol in self.elf.get_section_by_name('.symtab').iter_symbols():
             index = symbol['st_shndx']
-            if symbol.name in STARTUP_PARAMETERS:
+            if symbol.name in LINKER_SETTINGS:
                 self.settings[symbol.name].add(symbol['st_value'])
             if index == 'SHN_UNDEF':
                 continue
@@ -196,7 +197,7 @@ class Shift:
         return address + self.delta if address >= self.cutoff else address
 
     def symbol_value(self, name, address):
-        if name in STARTUP_PARAMETERS or (name in self.boundary_names and name.endswith('_size')):
+        if name in LINKER_SETTINGS or (name in self.boundary_names and name.endswith('_size')):
             return address
         return self.moved(address)
 
@@ -229,8 +230,8 @@ class Shift:
                 require((address, new_kind) == (self.moved(source), kind), f'{image}: relocation order/site changed at {index}')
                 require(symbol.name == new_symbol.name and symbol['st_shndx'] == new_symbol['st_shndx'],
                         f'{image}: relocation target identity changed at {source:#x}')
-                require(symbol['st_info'] == new_symbol['st_info'] and symbol['st_other'] == new_symbol['st_other'],
-                        f'{image}: relocation target binding/type/visibility changed at {source:#x}')
+                require(all(symbol[key] == new_symbol[key] for key in ('st_info', 'st_other', 'st_size')),
+                        f'{image}: relocation target binding, type, visibility or size changed at {source:#x}')
                 target, target2 = symbol['st_value'], new_symbol['st_value']
                 if kind == 123:
                     # These local zero-valued registration markers identify the REL record;
@@ -324,6 +325,11 @@ class Shift:
                         self.counts[counter] += 1
         require(used_parameters == set(parameters), 'configured startup parameter has no input HI16/LO16 pair')
         for name in sorted(self.boundary_names):
+            if name == '_align_segment':
+                expected = segment_alignment((self.old.directory / 'link.lcf').read_text())
+                require(self.old.setting(name) == self.new.setting(name) == expected, 'configured segment alignment changed')
+                self.counts['segment alignment settings'] += 1
+                continue
             old, new = self.old.symbol(name), self.new.symbol(name)
             require(new == self.symbol_value(name, old), f'linker boundary {name}: {old:#x} -> {new:#x}')
             self.counts['linker boundaries'] += 1
@@ -400,7 +406,7 @@ class Shift:
         require(originals.num_symbols() == rebased.num_symbols(), 'rebased symbol table size differs')
         for before, after in zip(originals.iter_symbols(), rebased.iter_symbols()):
             index, value = before['st_shndx'], before['st_value']
-            if before.name in STARTUP_PARAMETERS or before.name in self.boundary_names:
+            if before.name in LINKER_SETTINGS or before.name in self.boundary_names:
                 value = self.symbol_value(before.name, value)
             elif isinstance(index, int) and old.get_section(index)['sh_flags'] & 2:
                 value = self.moved(value)
@@ -458,14 +464,27 @@ class Shift:
             exact_fields(data, new[name], fields, name)
 
 
+def segment_alignment(layout):
+    definitions = re.findall(r'^\s*_align_segment\s*=\s*([^;]+);', layout, re.M)
+    require(len(definitions) == 1, 'expected one _align_segment setting')
+    text = definitions[0].strip()
+    require(re.fullmatch(r'0[xX][0-9a-fA-F]+|[0-9]+', text) is not None, 'expected a literal _align_segment setting')
+    value = int(text, 16 if text.lower().startswith('0x') else 10)
+    require(0 < value <= 0xFFFFFFFF, 'segment alignment must be a positive 32-bit setting')
+    return value
+
+
 def uniform_alignment(repo, manifest, layout):
     """A uniform translation must preserve every input/layout alignment."""
     quantum = 16
     for expression in re.findall(r'ALIGN\(([^)]+)\)', layout):
         expression = expression.strip()
-        require(re.fullmatch(r'0[xX][0-9a-fA-F]+|[0-9]+', expression) is not None,
-                f'cannot derive a uniform quantum from LCF ALIGN({expression})')
-        alignment = int(expression, 16 if expression.lower().startswith('0x') else 10)
+        if expression == '_align_segment':
+            alignment = segment_alignment(layout)
+        else:
+            require(re.fullmatch(r'0[xX][0-9a-fA-F]+|[0-9]+', expression) is not None,
+                    f'cannot derive a uniform quantum from LCF ALIGN({expression})')
+            alignment = int(expression, 16 if expression.lower().startswith('0x') else 10)
         require(alignment > 0, 'LCF alignment must be positive')
         quantum = math.lcm(quantum, alignment)
     for obj in manifest['objects']:

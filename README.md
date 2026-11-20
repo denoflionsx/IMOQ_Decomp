@@ -132,6 +132,9 @@ its name and binding both agree. Another 36,343 sites differ only in a
 compiler-assigned number in the target name and 24 only in binding.
 Startup loads its stack address, stack size and heap size from the linker.
 The native and GNU builds pass the configured values to the EE kernel.
+Both linkers use `_align_segment` for the segment ends and place `end` and
+`_end` together at the start of the heap. The January ELF reproduces all 30
+named undefined entries in the retail symbol table.
 The ELF's general-register usage mask matches retail, including the kernel
 exception handler's use of `$k0`. Its floating-point mask records registers
 0 through 26. Retail also records registers 27 through 31.
