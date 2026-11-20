@@ -1873,6 +1873,10 @@ The direct and spot light initializers set both axial attenuation limits on
 one line before setting the hotspot and falloff. Every relative source line
 matches retail in both light initializers and the opening screen method.
 
+The `ccEnemyWeapon` constructor and destructor clear the head and tail of
+the active-cell list with the same assignment as `ccEnemyWeapon::init(int)`.
+All 34 constructor row addresses and all 15 destructor row addresses match.
+
 The three snow position helpers end with an explicit return after setting the
 direction vector. The height clamp in `calcPos` occupies one source row. All
 three helpers reproduce every row address, column and relative line number.

@@ -1858,8 +1858,7 @@ ccEnemyWeapon::ccEnemyWeapon(ccEnemyWpInfo* wi, ccEntryObj* op)
     user = 0;
     dmyp = 0;
     objp = 0;
-    tail = 0;
-    head = 0;
+    head = tail = 0;
     wpRadiate = 0;
     next = 0;
     info = wi;
@@ -1901,8 +1900,7 @@ ccEnemyWeapon::~ccEnemyWeapon()
     user = 0;
     dmyp = 0;
     objp = 0;
-    tail = 0;
-    head = 0;
+    head = tail = 0;
     if (cell) {
         delete[] cell;
         cell = 0;
