@@ -796,8 +796,7 @@ void ccThStaffRollCtrl::_BGOnly()
 
 ccThStaffRollLine::ccThStaffRollLine()
 {
-    m_x = 0;
-    m_y = 0;
+    m_y = m_x = 0;
     m_linkRoot = 0;
     m_kanji = new ccKanji;
     SetKt(3);

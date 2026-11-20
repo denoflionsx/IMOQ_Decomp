@@ -2039,8 +2039,7 @@ void ccBoss08KillerEye::Generate()
     OnDraw();
     OffExit();
     OffBodyHit();
-    transparency = 0.0f;
-    setTransparency = 0.0f;
+    setTransparency = transparency = 0.0f;
     ChangeAction(3, 3, 4);
 }
 

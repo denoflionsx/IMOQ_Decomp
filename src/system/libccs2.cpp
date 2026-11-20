@@ -1756,8 +1756,7 @@ void ccStream::Decode_Clut()
     ccClutChunk* chunk;
 
     bltIndex = 0;
-    s->desc.pos.y = 0;
-    s->desc.pos.x = 0;
+    s->desc.pos.x = s->desc.pos.y = 0;
     index = GetChunkIndex(readBuff->ReadU32());
     if (version >= 0x92) {
         bltIndex = &chunkIndex[readBuff->ReadU32()];

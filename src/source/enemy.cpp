@@ -90,8 +90,7 @@ ccEnemy::ccEnemy()
     optFlag0 = optFlag1 = 0;
     targetPtr = 0;
     targetDirc = targetDist = crisisRate = 0.0f;
-    transparency = 0.0f;
-    setTransparency = 0.0f;
+    setTransparency = transparency = 0.0f;
     fadeFlag = 1;
     fadeCnt = 30;
     hitSpd = 1.0f;
@@ -205,8 +204,7 @@ void ccEnemy::initEnemyCCS(ccEntry* ent)
         anm2->SetShadowSw(0);
         ccs2Flag = 1;
         fadeFlag = 0;
-        transparency = 1.0f;
-        setTransparency = 1.0f;
+        setTransparency = transparency = 1.0f;
         dt = ccGetEnemyParam(eneId);
         if (dt->maxPP != -1) {
             virusFlag = 1;

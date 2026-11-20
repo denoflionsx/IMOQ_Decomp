@@ -2049,8 +2049,7 @@ void NameEntry_Control::PlayNameThree()
     if ((m_NameFlg != 0) && (m_Tlans_Act == 3)) {
         m_Windows->InitCursol(0);
         m_CurAct = 0;
-        m_CurPos.X = 0;
-        m_CurPos.Y = 0;
+        InitCurXY(m_CurPos);
         switch (m_NameFlg) {
         case 1:
             m_NameNum = 0;

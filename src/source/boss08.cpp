@@ -1505,8 +1505,7 @@ void ccBoss08Seed::Order(int order)
         OnDraw();
         OnBodyHit();
         HP = maxHP;
-        transparency = 1.0f;
-        setTransparency = 1.0f;
+        setTransparency = transparency = 1.0f;
         m_explodeFlag = 0;
         ChangeAction(3, 3, 4);
         break;

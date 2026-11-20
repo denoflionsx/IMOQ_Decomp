@@ -2024,8 +2024,7 @@ ccBoss08Root::~ccBoss08Root()
 
 void ccBoss08Root::Order(int order)
 {
-    transparency = 1.0f;
-    setTransparency = 1.0f;
+    setTransparency = transparency = 1.0f;
     OffExit();
     ChangeAction(order, 3, 4);
 }

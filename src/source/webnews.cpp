@@ -261,8 +261,7 @@ void Web_control::HtmlDataSet()
     Flg = setPage();
     if (Flg == 1) {
         Webmode = 3;
-        pushflg = 0;
-        pushcnt = 0;
+        pushcnt = pushflg = 0;
         game->enableReset = 1;
     }
 }

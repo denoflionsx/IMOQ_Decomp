@@ -1846,6 +1846,14 @@ a member pointer on the line after its declaration. This matches the layout
 of `ccThunderElement::Draw` and `ccThunderBoltElement::Draw`. It reproduces
 all seven row addresses, columns and relative source lines in each method.
 
+Five enemy and boss methods set the current and target transparency together.
+The web controller resets its key-repeat flag and counter on one row, and
+the name-entry controller calls its existing `InitCurXY` to reset the cursor.
+The staff roll line constructor sets both coordinates of its origin together.
+The CLUT decoder sets both coordinates to zero before reading the optional
+position from the stream. These nine methods reproduce every retail row
+address and column.
+
 The three snow position helpers end with an explicit return after setting the
 direction vector. The height clamp in `calcPos` occupies one source row. All
 three helpers reproduce every row address, column and relative line number.
