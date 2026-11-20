@@ -56,6 +56,12 @@ static ulong* ccsPtr2[128];
 static int existNum;
 static int existCheckFlag;
 
+// FAKEMATCH. Both file-list searches normalize the lookup name into a 64-byte buffer.
+static int CompareFileListName(const char (&name)[64], const FILELIST& entry)
+{
+    return strcmp(name, entry.name);
+}
+
 static int fileConflictCheck(ccFileList* check);
 static void ccFileListLoad(void* data);
 FILEDATA* searchFname(FILELIST* list);
@@ -110,7 +116,7 @@ int ccFileListDeleteOne(ccFileList* fl)
     }
 
     for (i = 0; i < sceneFileListNum; i++) {
-        if (fl->category == dbgList[i].category && strcmp(name, dbgList[i].name) == 0) {
+        if (fl->category == dbgList[i].category && CompareFileListName(name, dbgList[i]) == 0) {
             dbgList[i].deleteCnt--;
             if (dbgList[i].deleteCnt == 0) {
                 delete ccsLoad[i];
@@ -122,7 +128,7 @@ int ccFileListDeleteOne(ccFileList* fl)
                 dbgList[i].category = -1;
                 strcpy(dbgList[i].name, "NULL");
                 for (j2 = 0; j2 < sceneFileListNum; j2++) {
-                    if (fl->category == sceneFileList[j2].category && strcmp(name, sceneFileList[j2].name) == 0) {
+                    if (fl->category == sceneFileList[j2].category && CompareFileListName(name, sceneFileList[j2]) == 0) {
                         sceneFileList[j2].category = -1;
                         strcpy(sceneFileList[j2].name, "NULL");
                         sceneFileList[j2].deleteCnt = 0;
@@ -329,7 +335,7 @@ static int fileConflictCheck(ccFileList* check)
     }
 
     for (i = 0; i < sceneFileListNum; i++) {
-        if (strcmp(name, sceneFileList[i].name) == 0) {
+        if (CompareFileListName(name, sceneFileList[i]) == 0) {
             if (check->category) {
                 sceneFileList[i].deleteCnt++;
             }

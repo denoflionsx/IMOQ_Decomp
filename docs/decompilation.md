@@ -1970,7 +1970,7 @@ retain their existing dimensions. This restores thirteen entries to relative
 order by variable identity and three by type structure. Only the linked
 `.debug` section changes.
 
-Of the 213 linked game and engine file units, 203 have the retail multiset of
+Of the 213 linked game and engine file units, 205 have the retail multiset of
 type signatures, including multiplicities. Named types compare by tag and name,
 arrays by bounds and element type, and anonymous types by structure. The ordered
 graph check also compares the member records and their reference targets. Eleven units
@@ -2004,7 +2004,24 @@ writing that word to the packet reproduces the last of the function's 28 row
 addresses. All 390 file-scope type entries and their reference targets match
 when compared independently of emission order.
 
-The ten remaining files lack 23 retail array entries. No type or variable in
+`filelib.cpp` records three live 64-byte buffers and a fourth `char[64]` with
+no surviving reference. The delete and conflict checks each build an uppercase
+lookup name in a 64-byte buffer. Three comparisons against stored file-list
+entries now use a shared function that takes this buffer by reference. The
+compiler inlines all three calls. The discarded function supplies the fourth
+array record. Its original name and interface are unknown.
+
+`town05.cpp` allocates the same six flare sprites in the same order as
+`EVENTAREA02`. The event-area and shared flare renderers both read `camID`
+and position the sprites with the same six-float distance table. Town 05 has
+a reference to `camID`, an unreferenced `float[6]` and 64 source lines
+between the destructor and `DrawBG`. The provisional renderer in that gap
+reproduces the missing type. It takes the light marker as an argument because
+the original marker and function signature are unknown. The native linker
+discards the renderer and its constants. In both files, all surviving
+functions keep their instructions, debug attributes and relative line rows.
+
+The eight remaining files lack 21 retail array entries. No type or variable in
 the linked retail debug data references those entries. In `WORLD::MakeHill`,
 retaining the allocation result until the call to
 `Generate` recovers the `fractal` local and its `FRACTAL2` definition. Allocation
@@ -2023,8 +2040,8 @@ It keeps file-variable order and storage, nested member order, and the identity
 of every reference target. It allows types to appear in different positions
 and normalizes the numeric suffix on compiler-generated `@anon` names.
 The verifier checks every declaration and edge under a one-to-one mapping.
-All 203 game and engine files with complete type inventories pass, as does MSL iostream.
-The remaining ten pass after excluding exactly 23 surplus retail arrays.
+All 205 game and engine files with complete type inventories pass, as does MSL iostream.
+The remaining eight pass after excluding exactly 21 surplus retail arrays.
 No file or function in the retail DWARF refers to those arrays.
 `tools/compare_debug.py --detail --list` lists their retail debug offsets.
 The comparison also pairs each function's type references and ordered
