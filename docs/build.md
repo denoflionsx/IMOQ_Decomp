@@ -103,6 +103,9 @@ table rows and compilation unit are reproduced by the assembler. Other native
 
 The SDK's `ee-dvp-as` assembles the VU microcode in `src/system/ccInitDL.dsm`.
 MWLD applies its ten VU-address relocations and retains them in `.relmain`.
+The native layout keeps the program sections with `KEEP_SECTION`. MWLD can
+then discard the unreferenced debugger section and its local labels. Rerun
+`configure.py` with `--noclean` and your usual build options to update an older layout.
 The six font bitmaps also occupy `.vutext`, each with an unsized exported label
 and an empty `.vubss`. For the modern GNU link, `tools/buildtools/modern_vu.py`
 resolves the VU immediates and lets GNU objcopy reorder the local symbols.

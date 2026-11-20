@@ -214,8 +214,10 @@ def main():
     (directory / 'link.lcf').write_text(layout)
     basename = manifest['targets']['main']['basename']
     elf, xmap = basename + '.elf', basename + '.xMAP'
+    # Older layouts predate KEEP_SECTION and retain their inputs with -nodead.
+    deadstrip = '-dead' if manifest.get('deadstrip') else '-nodead'
     command = [str(Path(args.wibo).resolve()), str(Path(args.linker).resolve()), '-nostdlib', '-main', 'ENTRYPOINT',
-               '-nodead', '-g', '-map', '-o', elf, 'link.lcf',
+               deadstrip, '-g', '-map', '-o', elf, 'link.lcf',
                *inputs]
     result = subprocess.run(command, cwd=directory, env=os.environ | {'MWCIncludes': '.'}, capture_output=True, text=True)
     messages = result.stdout + result.stderr

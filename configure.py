@@ -579,6 +579,13 @@ def target_layout(target, basename, entries, linked):
     objects, seen, boundaries = [], set(), set()
     vu_objects = []
     section_inputs = {}
+    keep_sections = set()
+
+    def place_input(name, section):
+        body.append(f'{name} ({section})')
+        if section != 'COMMON':
+            keep_sections.add(section)
+
     starts = {'data_start': DATA_SECTIONS, 'bss_start': {'.sbss', '.bss'}}
     ctor_entries = [entry for entry in entries if entry.section_link == '.ctor']
     has_init = any(entry.segment.name == 'static_init' for entry in entries)
@@ -613,7 +620,8 @@ def target_layout(target, basename, entries, linked):
                     body += ['. = ALIGN(0x80);', f'_{target}_{name} = .;']
                     boundaries.add(name)
         elif entry.section_order_type == '.data' and '.data' not in boundaries:
-            body.extend(f'{name} (.vudata)' for name in vu_objects)
+            for name in vu_objects:
+                place_input(name, '.vudata')
             body.append('__data_start = .;')
             boundaries.add('.data')
         elif entry.section_order_type == '.sbss' and '.sbss' not in boundaries:
@@ -636,13 +644,15 @@ def target_layout(target, basename, entries, linked):
                      f'_{group}_segment_start = 0;', f'WRITEW _{group}_segment_start;', '__data_end = .;', '. = ALIGN(0x10);']
         if entry.segment.type == '.data' and entry.segment.align:
             body.append(f'. = ALIGN({entry.segment.align});')
-        body.extend(f'{flat_name(obj)} ({section})' for section in selector.split())
+        for section in selector.split():
+            place_input(flat_name(obj), section)
         if ctor_entries and entry is ctor_entries[-1]:
             body.append(f'_{target}_static_init_end = .;' if overlay else '__static_init_end = .;')
     if not overlay:
         # The segment alignment, which the overlays' load address follows.
         body.append('. = ALIGN(_align_segment);')
-        body.extend(f'{name} (.vubss)' for name in vu_objects)
+        for name in vu_objects:
+            place_input(name, '.vubss')
         body += ['__bss_end = .;', '__bss_size = __bss_end - __bss_start;', '__data_size = __data_end - __data_start;']
     else:
         for name in starts:
@@ -661,7 +671,8 @@ def target_layout(target, basename, entries, linked):
     section = [f'\t.{target} :', '\t{', *(f'\t\t{line}' for line in body), f'\t}} > {region}']
     info = dict(basename=basename, section=region, fixed=['config/undefined_syms.txt'])
     code = {f'build/src/{unit}.{kind}.o' for unit, kind in linked.items()}
-    return dict(target=target, memory=memory, section=section, objects=objects, section_inputs=section_inputs, info=info, code=code)
+    return dict(target=target, memory=memory, section=section, objects=objects, section_inputs=section_inputs,
+                keep_sections=keep_sections, info=info, code=code)
 
 
 def flat_name(path):
@@ -710,8 +721,11 @@ def linker_input_order(layouts, objects):
 def build_link(ninja, layouts, linker):
     # The heap follows the largest image, as retail's empty `heap` section does.
     regions = ', '.join(layout['info']['section'] for layout in layouts)
+    # Keep the program sections placed by Splat during MWLD dead stripping.
+    keep_sections = sorted(set().union(*(layout['keep_sections'] for layout in layouts)))
     lcf = ['MEMORY', '{', *(f'\t{layout["memory"]}' for layout in layouts),
-           f'\theap (RW) : ORIGIN = AFTER({regions}), LENGTH = 0', '}', '', 'SECTIONS', '{',
+           f'\theap (RW) : ORIGIN = AFTER({regions}), LENGTH = 0', '}', '',
+           'KEEP_SECTION', '{', '\t' + ', '.join(keep_sections), '}', '', 'SECTIONS', '{',
            f'\t_align_segment = {SEGMENT_ALIGNMENT:#x};']
     for layout in layouts:
         lcf += layout['section'] + ['']
@@ -735,7 +749,8 @@ def build_link(ninja, layouts, linker):
                 multidefs[section].add(symbol.name)
     for info in targets.values():
         info['multidefs'] = sorted(multidefs[info['section']])
-    manifest = dict(objects=list(objects.values()), targets=targets, input_order=linker_input_order(layouts, objects), linker=linker)
+    manifest = dict(objects=list(objects.values()), targets=targets, input_order=linker_input_order(layouts, objects),
+                    linker=linker, deadstrip=True)
     write_file('build/link.json', json.dumps(manifest, indent=1) + '\n')
     infos = targets.values()
     main = targets['main']

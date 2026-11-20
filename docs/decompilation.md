@@ -558,8 +558,9 @@ The link copy preserves compiler-local functions unless linked assembly refers t
 them by name. This restores the retail binding of 331 function symbols across the
 five images.
 
-The link uses `-nodead`: MWLD 2.4 crashes when dead-stripping with retail functions
-as roots, and 3.0b38/3.0b52 reject the assembly objects' symbol sizes. Link copies
+The generated `KEEP_SECTION` directive lists the input sections placed by the
+five image layouts. Both supported MWLD versions use `-dead` with these sections
+as roots. The SDK's linker templates also keep the VU program sections this way. Link copies
 omit unused functions with their private literals, catalogs, debug and line sections.
 MWLD links the surviving DWARF and line tables with `-g`. The adapter preserves the
 native catalog section's link to its code section across GNU objcopy. File-level
@@ -607,10 +608,13 @@ All five appear in the retail ELF symbol table. The ten `R_MIPS_DVP_U15_S3` relo
 clip routine addresses to `IADDIU VI14, VI00, label`.
 
 The assembler also names debugger sections using a hash of the logical input
-filename, the source line and a counter. Retail keeps eight zero-valued
-`__start_.DVP.overlay..` symbols with four distinct filename hashes. The
-current input produces nine symbols with one filename hash. No relocation
-references these symbols in either link. The original filenames are unknown.
+filename, the source line and a counter. The assembler generates nine debugger
+sections from the reconstructed source. One has no exported label or incoming
+program relocation. MWLD discards it and its nine private labels while keeping
+the full microcode in `.vutext`. Both linked ELFs contain eight zero-valued
+`__start_.DVP.overlay..` symbols. Retail records four distinct filename hashes
+and the reconstruction records one. No relocation references these start symbols.
+The original filenames are unknown.
 
 The native linker merges the MIPS register usage masks from the EE objects.
 The kernel TLB exception handler uses `$k0`. Preserving the assembler's
