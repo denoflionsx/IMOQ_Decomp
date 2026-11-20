@@ -2741,6 +2741,18 @@ in fifteen linker-boundary address pairs and two standalone pointer words.
 All five images, their headers, the debug addresses and the catalogs moved as
 expected.
 
+Four independent relinks inserted a gap after the text-start symbol of one
+overlay at a time, with all five load addresses fixed. TOPPAGE, DEMO and GCMN
+each grew by 128 bytes. DESKTOP grew by 256 bytes. Each control first rebuilt
+the unshifted ELF and five images byte for byte from the same 424 input objects.
+All 125,833 relocation sites, 35,482 symbols, 66 linker boundaries and every
+byte in the five images followed the selected layout. Four distinct functions
+share address `0x400880`, one per overlay. Only the function in the selected
+overlay moved. Growing GCMN moved the heap start and `_end` from `0x730600`
+to `0x730680`. The other three cases preserved both addresses. Each relink also
+verified 26,386 debug PC fields, 8,020 storage locations, every row in the
+4,397 line tables and all 4,519 catalog entries against their owning images.
+
 The order of relocations also records where MWCC encountered initialized data.
 For example, `bossFunc` follows `ccSetFileListBoss`, and `StreamDemoFuncTbl`
 precedes `ccInitStreamDemoThread`. These positions let the compiler emit the
@@ -3735,7 +3747,14 @@ preserves all 63 file variables in retail order and puts 48 of the 153 types
 in relative order. The configured build puts 63 in relative order.
 
 On the current sources, the ten remaining archive function-record differences
-are all in the end address of the function. At the recorded installation paths,
+are all in the end address of the function. In each of `__nInit` and `__wInit`,
+the archive leaves a `nop` in the branch delay slot at offsets `0xf4`, `0x130`
+and `0x16c` when constructing the first three streams. The configured compiler
+fills each slot with the next argument setup. Accounting for those three words
+and the resulting four branch displacements reconciles all 159 generated words
+and all 78 relocation sites and targets in each constructor. The other eight
+functions contain 17 branch-likely instructions found only in the archive.
+At the recorded installation paths,
 the November compiler with explicit `pos_type` returns reproduces 137 of the
 146 records, 140 of 163 text bodies and 98 complete row-address tables.
 It puts 54 of 153 file types in relative order. The normal Wibo build with
