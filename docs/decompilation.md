@@ -2037,6 +2037,12 @@ each variable's type reference distinguishes the arrays and puts eight in
 relative retail order, up from six. Across the four files this count rises
 from 83 to 108 of 153. Only the linked `.debug` section changes.
 
+The head, body, arm and leg fountain tables use the same 59 equipment IDs in
+rank order. Four weapon classes use consecutive IDs 0 through 58, and the
+third weapon class continues that sequence through 78. The initializers share
+those lists. Each table keeps its own writable storage, and the complete
+compiler object is byte-identical to the version with separate initializers.
+
 `camera.cpp` and `snow.cpp` include their own headers first. `area07.cpp`,
 `dungeon.cpp`, `libcc3d.cpp` and `system.cpp` get six dependencies directly
 from their public headers. These changes put seven more variable-referenced
