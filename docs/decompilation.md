@@ -2062,6 +2062,14 @@ The compiler otherwise emits nineteen additional row addresses. In
 recovers the spacing of all fourteen rows. All seventeen functions keep their
 instructions, relocations and local-variable records.
 
+In `menu.cpp`, the same branch spelling removes 47 extra line addresses
+across 31 functions. Ten also reproduce every column and relative source
+line, including `SelectXY`, the three item-list builders and
+`ccGetNowMaxColor`. Including the menu's public declarations and UI
+dependencies first places 119 of the file's types in relative retail order.
+The compiler keeps its previous names for every linked literal. Of the types identified
+by their file variables, 30 retain their relative order.
+
 The ice missile and bright magic square constructors both build a palette name
 in a 32-byte buffer and look up a `ccClutChunk` in their effect stream. The
 shared lookup accepts the buffer by reference and recovers the unreferenced
