@@ -1366,6 +1366,13 @@ in `sn`. Case 0 declares `tsmEne` immediately after `sn`, passes the stream numb
 `SetParam` and advances the last enemy scan through `GetCmndLink()`. All function
 attributes, all 10,020 instruction bytes and all 625 retail line addresses match. The
 compiler emits 25 extra line addresses. The menu unit links every function from C.
+
+Each of the 11 drain evolutions displays five pages from a four-pointer row.
+For the fifth page, the retail code reads the next pointer in memory. The
+first ten rows reach the first entry of the next row. The last reaches
+`statusBeffStr[0]`, which immediately follows the table. The modern build
+selects those entries explicitly. All 55 selections agree with the retail ELF.
+
 `GateMenu` uses `y` for the ordered destinations and counts saved gate records
 and reachable towns separately. MWCC keeps the two inferred array elements in
 registers. The function reproduces all six parameter and local records, with

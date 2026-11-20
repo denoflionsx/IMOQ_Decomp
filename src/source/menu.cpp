@@ -8786,7 +8786,20 @@ void ccMenuCtrl::DataDrainMenu()
                     Disp();
                     ccBreathThread(1);
                 } while (!ccMsg->Check(0));
+#ifndef __MWERKS__
+                // The fifth page comes from the next row. The last row reaches the following table.
+                if (i < 4) {
+                    str = dataDrainEvolutionStr[dn - 1][i];
+                }
+                else if (dn < 11) {
+                    str = dataDrainEvolutionStr[dn][0];
+                }
+                else {
+                    str = statusBeffStr[0];
+                }
+#else
                 str = dataDrainEvolutionStr[dn - 1][i];
+#endif
                 ChangeInfo2(ccKanjiStrSeparate(str, 0), ccKanjiStrSeparate(str, 1));
             }
 
