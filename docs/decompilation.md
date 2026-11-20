@@ -1972,7 +1972,7 @@ retain their existing dimensions. This restores thirteen entries to relative
 order by variable identity and three by type structure. Only the linked
 `.debug` section changes.
 
-Of the 213 linked game and engine file units, 205 have the retail multiset of
+Of the 213 linked game and engine file units, 206 have the retail multiset of
 type signatures, including multiplicities. Named types compare by tag and name,
 arrays by bounds and element type, and anonymous types by structure. The ordered
 graph check also compares the member records and their reference targets. Eleven units
@@ -2023,7 +2023,16 @@ the original marker and function signature are unknown. The native linker
 discards the renderer and its constants. In both files, all surviving
 functions keep their instructions, debug attributes and relative line rows.
 
-The eight remaining files lack 21 retail array entries. No type or variable in
+Both overloads of `DUNGEON::MakeRoom` look up `OBJ_0ppp` for the two room
+start positions. All eighteen dungeon CCS packages define this marker as an
+object chunk (tag `0x100`). The animation system constructs a `ccObj` for
+that tag. A shared lookup takes the 128-byte name buffer and returns this
+object as the coordinate used by the room builder. The lookup name and
+signature are provisional. Its discarded definition accounts for the extra
+`char[128]` in retail. Both room builders retain their instructions, local
+registers and relative line rows.
+
+The seven remaining files lack 20 retail array entries. No type or variable in
 the linked retail debug data references those entries. In `WORLD::MakeHill`,
 retaining the allocation result until the call to
 `Generate` recovers the `fractal` local and its `FRACTAL2` definition. Allocation
@@ -2042,8 +2051,8 @@ It keeps file-variable order and storage, nested member order, and the identity
 of every reference target. It allows types to appear in different positions
 and normalizes the numeric suffix on compiler-generated `@anon` names.
 The verifier checks every declaration and edge under a one-to-one mapping.
-All 205 game and engine files with complete type inventories pass, as does MSL iostream.
-The remaining eight pass after excluding exactly 21 surplus retail arrays.
+All 206 game and engine files with complete type inventories pass, as does MSL iostream.
+The remaining seven pass after excluding exactly 20 surplus retail arrays.
 No file or function in the retail DWARF refers to those arrays.
 `tools/compare_debug.py --detail --list` lists their retail debug offsets.
 The comparison also pairs each function's type references and ordered

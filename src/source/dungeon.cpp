@@ -6646,6 +6646,12 @@ DUNGEON::~DUNGEON()
     }
 }
 
+// FAKEMATCH. Both room builders look up their start marker in a 128-byte name buffer.
+static ccObj* FindRoomMarker(ccAnm* room, const char (&name)[128])
+{
+    return static_cast<ccObj*>(room->GetSubstAdrsF(name, false));
+}
+
 void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
 {
     int k;
@@ -6767,7 +6773,7 @@ void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
             if (direc & 16) {
                 if (type != 8 && type != 9) {
                     strcpy(name, "OBJ_0ppp");
-                    coord = (ccCoord*)room[level][idx]->GetSubstAdrsF(name, false);
+                    coord = FindRoomMarker(room[level][idx], name);
                     coord->UpdateLWMatrix();
                     coord->GetWorldPos(circlePos);
                     sceVu0CopyVector(startpos[0][level], circlePos);
@@ -6813,7 +6819,7 @@ void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
 
             if (direc & 32) {
                 strcpy(name, "OBJ_0ppp");
-                coord = (ccCoord*)room[level][idx]->GetSubstAdrsF(name, false);
+                coord = FindRoomMarker(room[level][idx], name);
                 coord->UpdateLWMatrix();
                 coord->GetWorldPos(circlePos);
                 sceVu0CopyVector(startpos[1][level], circlePos);
@@ -7278,7 +7284,7 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
             if (direc & 16) {
                 if (type != 8 && type != 9) {
                     strcpy(name, "OBJ_0ppp");
-                    ccCoord* coord = (ccCoord*)room[level][idx]->GetSubstAdrsF(name, false);
+                    ccCoord* coord = FindRoomMarker(room[level][idx], name);
                     coord->UpdateLWMatrix();
                     coord->GetWorldPos(circlePos);
                     sceVu0CopyVector(startpos[0][level], circlePos);
@@ -7302,7 +7308,7 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
 
             if (direc & 32) {
                 strcpy(name, "OBJ_0ppp");
-                ccCoord* coord = (ccCoord*)room[level][idx]->GetSubstAdrsF(name, false);
+                ccCoord* coord = FindRoomMarker(room[level][idx], name);
                 coord->UpdateLWMatrix();
                 coord->GetWorldPos(circlePos);
                 sceVu0CopyVector(startpos[1][level], circlePos);
