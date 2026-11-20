@@ -3819,9 +3819,9 @@ of all 463 file entries, all 153 type signatures, and the code and relocations
 of all four retained functions. The vector insertion and `logic_error::what`
 also reproduce their function records. Both implicit destructors appear as
 text symbols and have no separate function record in either object.
-All 63 file-scope variables occur in retail order. Of the 153 types, 51 retain
-their relative order. Of the 52 types identified by their file variables, 16
-retain their relative order. The supported January build produces 55 and 11,
+All 63 file-scope variables occur in retail order. Of the 153 types, 52 retain
+their relative order. Of the 52 types identified by their file variables, 15
+retain their relative order. The supported January build produces 57 and 11,
 respectively.
 
 `copy` and `copy_backward` use `!=` to compare iterators. The Metrowerks
@@ -3848,11 +3848,16 @@ header, as they do in the archive. After resolving type and symbol references,
 137 of the 146 records match in every attribute. All 163 `.text` function
 symbols are present, and 140 have identical machine code and relocations.
 The 24-byte `.init` function and both relocations to the facet guard also match. Of the
-archive's line tables, 106 reproduce every row address and 67 also reproduce
+archive's line tables, 107 reproduce every row address and 68 also reproduce
 the column numbers and relative source lines. These include `basic_streambuf`'s
 `xsgetn` and `uflow` for both narrow and wide characters. Their line layout
 follows the period header, including the loop that calls `sbumpc` after the
 buffered characters have been copied.
+
+The generic `ctype` facet exposes its static `locale::id` publicly. Its
+destructor, virtual character operations and three range maps are protected,
+as in the period header. Spelling the empty destructor on one line reproduces
+both archive rows of the 212-byte `ctype<wchar_t>` destructor.
 
 `basic_filebuf` exposes `char_type` and uses its traits' `int_type` for character I/O.
 `seekoff` explicitly constructs its result as `pos_type(ftell(file_))`.

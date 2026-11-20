@@ -159,9 +159,10 @@ public:
         return do_narrow(low, high, dfault, dest);
     }
 
-    virtual ~ctype()
-    {
-    }
+    static locale::id id;
+
+protected:
+    virtual ~ctype() {}
 
     virtual bool do_is(mask m, charT c) const;
     virtual const charT* do_is(const charT* low, const charT* high, mask* vec) const;
@@ -175,8 +176,6 @@ public:
     virtual const char* do_widen(const char* low, const char* high, charT* dest) const;
     virtual char do_narrow(charT c, char dfault) const;
     virtual const charT* do_narrow(const charT* low, const charT* high, char dfault, char* dest) const;
-
-    static locale::id id;
 
     /* 0x08 */ Metrowerks::range_map<charT, ctype_base::mask> __table_;
     /* 0x14 */ Metrowerks::range_map<charT, charT> __lower_map_;
