@@ -247,23 +247,17 @@ int ccUngzip::GetMethod(int)
 
         flags = get_byte();
         stamp = GzipLong(this);
-        if (stamp != 0) {
-            time_stamp = stamp;
-        }
+        if (stamp != 0) { time_stamp = stamp; }
 
         (void)get_byte();
         (void)get_byte();
         if ((flags & EXTRA_FIELD) != 0) {
             len = GzipShort(this);
-            while (len--) {
-                (void)get_byte();
-            }
+            while (len--) { (void)get_byte(); }
         }
 
         if ((flags & ORIG_NAME) != 0) {
-            do {
-                c = get_byte();
-            } while (c != 0);
+            do { c = get_byte(); } while (c != 0);
         }
 
         if ((flags & COMMENT) != 0) {
