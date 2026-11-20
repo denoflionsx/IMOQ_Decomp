@@ -122,11 +122,13 @@ images and their debug records as alignment absorbs the gap partway through
 main. Moving SDK data independently also resolves all eight tested addresses
 from the original consumer objects.
 
-Relinking the same 423 inputs with main based at `0x108000` and `0x200000`
-also moves startup and the ELF entry point. All 125,833 relocation sites, the
+Relinking the same 423 inputs with main based at `0xF8000`, `0x108000` and
+`0x200000` also moves startup and the ELF entry point. Run
+`python tools/verify_shift.py --base 0x108000` to repeat this check.
+All 125,833 relocation sites, the
 ELF and four overlay headers, all five function catalogs and all 4,397 line
-tables follow the new addresses. The linked image bytes, maps and DWARF were
-checked at both bases.
+tables follow the new addresses. The verifier also checks all 35,586 native
+symbol records. The link maps were checked at both higher bases.
 
 Each overlay also passes an independent relink with its load address fixed.
 Growing TOPPAGE, DEMO or GCMN by 128 bytes, or DESKTOP by 256 bytes, preserves

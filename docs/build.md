@@ -132,10 +132,15 @@ images in `iso`.
 
 ```sh
 python tools/verify_shift.py --delta 0x8000
+python tools/verify_shift.py --base 0x108000
 ```
 
-The verifier copies the native object files, appends a zero-filled gap to the
-test startup object and calls MWLD. It checks the five load images, relocation
+With `--delta`, the verifier copies the native object files, appends a
+zero-filled gap to the test startup object and calls MWLD. With `--base`,
+it changes the main load address in a copy of the linker command file and
+relinks the original objects, including startup. It checks the ELF entry
+point, every program and section header, and every output symbol at the new
+base. Both modes check the five load images, relocation
 targets and encoded words, linker-generated boundaries, DWARF addresses, line
 tables and function catalogs against the baseline.
 

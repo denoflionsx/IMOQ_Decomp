@@ -2,12 +2,13 @@
 """Check a uniform layout shift in an isolated native MWLD link.
 
   python tools/verify_shift.py --delta 0x8000
+  python tools/verify_shift.py --base 0x108000
   python tools/verify_shift.py --delta 0x10000 --output build-shift-64k
   python tools/verify_shift.py --delta 0x8000 --compare /path/to/shifted/build
 
 Start with a native build that matches the retail images. The verifier copies
-the link inputs, assembles a test startup object, and invokes the usual MWLD
-wrapper with the original linker command file.
+the native inputs and relinks them with MWLD. With --base it changes the main
+load address in the linker command file. With --delta it grows the startup object.
 
 The delta specifies both the size of the gap after startup and the expected
 movement of each later EE address. The gap must preserve every object and
@@ -273,7 +274,7 @@ class Shift:
     def check_images(self):
         for image, old in self.old.images.items():
             new = self.new.images[image]
-            if image == 'main':
+            if image == 'main' and self.cutoff > self.old.origins[image]:
                 offset = self.cutoff - self.old.origins[image]
                 require(len(new) == len(old) + self.delta, 'main image has wrong shifted size')
                 require(new[offset:offset + self.delta] == bytes(self.delta), 'insertion gap is not zero-filled')
@@ -283,13 +284,37 @@ class Shift:
                 mapped = new
             bad = [i for i, (a, b) in enumerate(zip(old, mapped)) if a != b and not self.allowed[image][i]]
             require(not bad, f'{image}: unexplained changed bytes at {[hex(x) for x in bad[:8]]}')
-            require(self.new.origins[image] == (self.old.origins[image] if image == 'main' else self.moved(self.old.origins[image])),
+            require(self.new.origins[image] == self.moved(self.old.origins[image]),
                     f'{image}: incorrect section origin')
             self.counts['images'] += 1
-        require(self.new.symbol('_root') == self.old.symbol('_root'), 'crt0 moved')
-        require(self.new.elf.header['e_entry'] == self.old.elf.header['e_entry'], 'entry point moved')
+        require(self.new.symbol('_root') == self.moved(self.old.symbol('_root')), 'incorrect startup address')
+        require(self.new.elf.header['e_entry'] == self.moved(self.old.elf.header['e_entry']), 'incorrect ELF entry point')
         require(self.new.elf.get_section_by_name('heap')['sh_addr'] == self.moved(self.old.elf.get_section_by_name('heap')['sh_addr']),
-                'heap origin did not move')
+                'incorrect heap origin')
+
+    def check_rebased_elf(self):
+        old, new = self.old.elf, self.new.elf
+        expected = dict(old.header, e_entry=self.moved(old['e_entry']))
+        require(expected == new.header, 'rebased ELF header differs')
+        for before, after in zip(old.iter_segments(), new.iter_segments()):
+            expected = dict(before.header, p_vaddr=self.moved(before['p_vaddr']), p_paddr=self.moved(before['p_paddr']))
+            require(expected == after.header, 'rebased program header differs')
+        for before, after in zip(old.iter_sections(), new.iter_sections()):
+            address = self.moved(before['sh_addr']) if before['sh_flags'] & 2 else before['sh_addr']
+            require(before.name == after.name and dict(before.header, sh_addr=address) == after.header,
+                    f'{before.name}: rebased section header differs')
+
+        originals, rebased = old.get_section_by_name('.symtab'), new.get_section_by_name('.symtab')
+        require(originals.num_symbols() == rebased.num_symbols(), 'rebased symbol table size differs')
+        for before, after in zip(originals.iter_symbols(), rebased.iter_symbols()):
+            index, value = before['st_shndx'], before['st_value']
+            if before.name in self.boundary_names:
+                value = self.symbol_value(before.name, value)
+            elif isinstance(index, int) and old.get_section(index)['sh_flags'] & 2:
+                value = self.moved(value)
+            require(before.name == after.name and dict(before.entry, st_value=value) == after.entry,
+                    f'{before.name}: rebased symbol differs')
+        self.counts['output symbols'] = originals.num_symbols()
 
     def check_debug(self):
         old, new = debug_sections(self.old.path), debug_sections(self.new.path)
@@ -359,20 +384,7 @@ def uniform_alignment(repo, manifest, layout):
     return quantum
 
 
-def relink(repo, manifest, layout, delta, output, crt0):
-    output.mkdir(parents=True, exist_ok=False)
-    inputs = output / 'inputs'
-    inputs.mkdir()
-    frozen = json.loads(json.dumps(manifest))
-    for obj in frozen['objects']:
-        destination = inputs / obj['name']
-        shutil.copy2(repo / obj['path'], destination)
-        obj['path'] = str(destination.resolve())
-    for target, info in frozen['targets'].items():
-        for index, source in enumerate(info['fixed']):
-            destination = inputs / f'{target}-fixed-{index}.txt'
-            shutil.copy2(repo / source, destination)
-            info['fixed'][index] = str(destination.resolve())
+def grow_startup(repo, output, inputs, crt0, delta):
     startup = output / 'startup'
     source = startup / 'src/source/crt0.s'
     source.parent.mkdir(parents=True)
@@ -392,7 +404,26 @@ def relink(repo, manifest, layout, delta, output, crt0):
         before = ELFFile(a).get_section_by_name('.text').data()
         after = ELFFile(b).get_section_by_name('.text').data()
         require(after == before + bytes(delta), 'test startup changed instructions instead of appending padding')
-    next(obj for obj in frozen['objects'] if obj['name'] == crt0['name'])['path'] = str(shifted_crt0)
+    return shifted_crt0
+
+
+def relink(repo, manifest, layout, delta, output, crt0):
+    output.mkdir(parents=True, exist_ok=False)
+    inputs = output / 'inputs'
+    inputs.mkdir()
+    frozen = json.loads(json.dumps(manifest))
+    for obj in frozen['objects']:
+        destination = inputs / obj['name']
+        shutil.copy2(repo / obj['path'], destination)
+        obj['path'] = str(destination.resolve())
+    for target, info in frozen['targets'].items():
+        for index, source in enumerate(info['fixed']):
+            destination = inputs / f'{target}-fixed-{index}.txt'
+            shutil.copy2(repo / source, destination)
+            info['fixed'][index] = str(destination.resolve())
+    if crt0 is not None:
+        shifted = grow_startup(repo, output, inputs, crt0, delta)
+        next(obj for obj in frozen['objects'] if obj['name'] == crt0['name'])['path'] = str(shifted)
     (output / 'link.lcf').write_text(layout)
     (output / 'link.json').write_text(json.dumps(frozen, indent=2) + '\n')
     command = [sys.executable, '-m', 'tools.buildtools.mwld', '--linker',
@@ -408,13 +439,15 @@ def main():
     parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--build', type=Path, default=Path('build'))
     parser.add_argument('--retail', type=Path, default=Path('iso'))
-    parser.add_argument('--delta', type=lambda value: int(value, 0), required=True,
-                        help='startup gap and expected uniform movement, in bytes')
+    shift = parser.add_mutually_exclusive_group(required=True)
+    shift.add_argument('--delta', type=lambda value: int(value, 0), help='insert this many bytes after startup')
+    shift.add_argument('--base', type=lambda value: int(value, 0), help='relink all original inputs at this main load address')
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--output', type=Path, help='keep the relink inputs and outputs in a new directory')
-    group.add_argument('--compare', type=Path, help='verify an existing startup-growth relink instead')
+    group.add_argument('--compare', type=Path, help='verify an existing relink at the requested layout')
     args = parser.parse_args()
-    require(args.delta > 0, 'delta must be positive')
+    if args.delta is not None:
+        require(args.delta > 0, 'delta must be positive')
     repo = args.repo.resolve()
     build, retail = (repo / args.build).resolve(), (repo / args.retail).resolve()
     manifest = json.loads((build / 'link.json').read_text())
@@ -427,31 +460,53 @@ def main():
     reference = retail / manifest['targets']['main']['basename']
     require(compare_relocations(reference, old.path), 'baseline native relocation metadata is not retail matching')
     quantum = uniform_alignment(repo, manifest, layout)
-    require(args.delta % quantum == 0,
-            f'uniform movement requires a multiple of {quantum:#x}. '
-            f'MWLD can absorb the requested {args.delta:#x} gap at an alignment boundary.')
+    origin = old.origins['main']
+    cutoff = origin
+    crt0 = None
+    if args.base is None:
+        delta = args.delta
+        crt0s = [obj for obj in manifest['objects'] if obj['path'].endswith('crt0.s.o') or obj['name'].endswith('.crt0.s.o')]
+        require(len(crt0s) == 1, 'manifest must contain one native crt0 object')
+        crt0 = crt0s[0]
+        with (repo / crt0['path']).open('rb') as file:
+            elf = ELFFile(file)
+            section = elf.get_section_by_name('.text')
+            require(section is not None, 'crt0 has no text section')
+            cutoff = old.origins['main'] + section['sh_size']
+    else:
+        require(0 <= args.base < 2**32, 'main base must be a 32-bit address')
+        delta = args.base - origin
+        pattern = r'(?m)^(\s*main\s*\(RWX\)\s*:\s*ORIGIN\s*=\s*)(0[xX][\da-fA-F]+|\d+)(?=\s*,)'
+        matches = list(re.finditer(pattern, layout))
+        require(len(matches) == 1 and int(matches[0].group(2), 0) == origin,
+                'expected one main memory origin matching the baseline ELF')
+        begin, end = matches[0].span(2)
+        layout = layout[:begin] + hex(args.base) + layout[end:]
+        for section in old.elf.iter_sections():
+            if section['sh_flags'] & 2:
+                start = section['sh_addr'] + delta
+                require(0 <= start and start + section['sh_size'] <= 2**32, f'{section.name}: rebased section exceeds 32-bit addresses')
+    if delta % quantum:
+        message = f'uniform movement requires a multiple of {quantum:#x}.'
+        if crt0 is not None:
+            message += f' MWLD can absorb the requested {delta:#x} gap at an alignment boundary.'
+        raise VerificationError(message)
     print(f'Uniform alignment quantum: {quantum:#x}', flush=True)
-    crt0s = [obj for obj in manifest['objects'] if obj['path'].endswith('crt0.s.o') or obj['name'].endswith('.crt0.s.o')]
-    require(len(crt0s) == 1, 'manifest must contain one native crt0 object')
-    crt0 = crt0s[0]
-    with (repo / crt0['path']).open('rb') as file:
-        elf = ELFFile(file)
-        section = elf.get_section_by_name('.text')
-        require(section is not None, 'crt0 has no text section')
-        cutoff = old.origins['main'] + section['sh_size']
     with tempfile.TemporaryDirectory(prefix='imoq-native-shift-') as temporary:
-        output = args.compare.resolve() if args.compare else relink(repo, manifest, layout, args.delta,
+        output = args.compare.resolve() if args.compare else relink(repo, manifest, layout, delta,
                          args.output.resolve() if args.output else Path(temporary) / 'build', crt0)
         new = Link(output, manifest)
-        check = Shift(old, new, cutoff, args.delta, names)
+        check = Shift(old, new, cutoff, delta, names)
         with reference.open('rb') as file:
             check.check_relocations(ELFFile(file))
         check.check_boundaries(manifest, repo)
         check.generated_words(layout, manifest)
         check.check_images()
         check.check_debug()
+        if args.base is not None:
+            check.check_rebased_elf()
         print(json.dumps(dict(check.counts), indent=2))
-        print(f'PASS: five native images, relocations, boundaries, DWARF, lines and catalogs shifted by {args.delta:#x}')
+        print(f'PASS: five native images, relocations, boundaries, DWARF, lines and catalogs shifted by {delta:#x}')
         if args.output:
             print(f'Isolated outputs: {output}')
 
