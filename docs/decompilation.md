@@ -4396,7 +4396,17 @@ The January 2002 Metrowerks librarian writes one in those fields. Feeding
 the reconstructed object to that librarian reproduces the complete 20,080-byte
 archive member. The same archive check reproduces `nmwexception.o` (4,512
 bytes), the array new and delete members (888 bytes each), the compressed
-number decoder (1,240 bytes) and `arraycondes.o` (5,592 bytes).
+number decoder (1,240 bytes), `arraycondes.o` (5,592 bytes) and the target
+exception handler (5,200 bytes). Together the seven members account for 38,400 bytes.
+
+The target handler defines a ten-entry image table. Registration stores pointers
+to the first and last 12-byte entries in the next free slot and returns its
+number. The caller supplies a one-past-the-end pointer. The archive also
+contains the function that clears the slot. The PS2 lookup uses fixed linker
+boundaries. The runtime declares those text boundaries as C functions and
+takes their addresses. The game utility declares them as arrays of exception
+indices, as recorded in the DWARF for `mwInit`. The native link discards the
+registration functions and image table.
 
 The units are reconstructed from typed m2c and retail ABI evidence. The
 array-construction guard and catch-type matcher agree with the

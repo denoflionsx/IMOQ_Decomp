@@ -1,5 +1,13 @@
 #include "ExceptionHandler.h"
 
+struct ImageExceptionTable {
+    ExceptionTableIndex* ets;
+    ExceptionTableIndex* ete;
+};
+
+static const int MAX_IMAGE = 10;
+ImageExceptionTable imgtable[MAX_IMAGE] = { 0 };
+
 char* __PopStackFrame(ThrowContext* context, ExceptionInfo* info)
 {
     ulong regOffset = context->registers.regOffset;
@@ -75,10 +83,31 @@ void __SetupFrameInfo(ThrowContext* context, ExceptionInfo* info)
     }
 }
 
+int _RegisterExceptionTables(void* ets, void* ete)
+{
+    int index;
+
+    for (index = 0; index < MAX_IMAGE; index++) {
+        if (imgtable[index].ets == 0) {
+            imgtable[index].ets = static_cast<ExceptionTableIndex*>(ets);
+            imgtable[index].ete = static_cast<ExceptionTableIndex*>(ete);
+            imgtable[index].ete--;
+            return index;
+        }
+    }
+
+    return -1;
+}
+
+void _UnRegisterExceptionTables(int exix)
+{
+    imgtable[exix].ets = imgtable[exix].ete = 0;
+}
+
 int __FindExceptionTable(ExceptionInfo* info, char* pc)
 {
-    info->begin = __exception_table_start__;
-    info->end = __exception_table_end__;
+    info->begin = reinterpret_cast<ExceptionTableIndex*>(__exception_table_start__);
+    info->end = reinterpret_cast<ExceptionTableIndex*>(__exception_table_end__);
     return 1;
 }
 

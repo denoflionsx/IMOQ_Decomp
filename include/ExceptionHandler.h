@@ -50,8 +50,11 @@ struct ActionIterator {
     ThrowContext context;
 }; /* size 0x2E0 */
 
-extern "C" ExceptionTableIndex __exception_table_start__[];
-extern "C" ExceptionTableIndex __exception_table_end__[];
+extern "C" void __exception_table_start__(void);
+extern "C" void __exception_table_end__(void);
+
+extern "C" int _RegisterExceptionTables(void* ets, void* ete);
+extern "C" void _UnRegisterExceptionTables(int exix);
 
 char* __SkipUnwindInfo(char*);
 int __FindExceptionTable(ExceptionInfo*, char*);
