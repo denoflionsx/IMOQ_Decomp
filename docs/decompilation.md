@@ -1790,7 +1790,7 @@ All 4,612 compilation units and 4,397 line tables appear in retail order, and
 each line table starts at its retail PC. Thirty-two tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 572 tables match.
+the zero end marker. Under that comparison, 575 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
@@ -1799,6 +1799,11 @@ The three snow position helpers end with an explicit return after setting the
 direction vector. The height clamp in `calcPos` occupies one source row. All
 three helpers reproduce every row address, column and relative line number.
 The `CLOUD` constructor and destructor also reproduce the absolute source lines.
+
+`WORLD_MAN::SetActiveLayer`, `Get3DPos` and `Get2DMapInfo` each return after
+their switch. Their complete line tables match up to a constant source-line
+offset. The dungeon minimap stores the current room's corner and side length
+in cells of 300 world units.
 
 Retail places the five empty `EVENTAREA` drawing methods on consecutive header
 lines 54 through 58 and `ccFellow::Brains` and `Privately` on lines 27 and 29.
@@ -1896,6 +1901,15 @@ isolated build. The same five units still reproduced the complete retail graph.
 For `spcchat`, `LvUpPar` and `fetbl`, the bucket offsets that would reproduce
 each unit's retail order have no common value. The original source command-line
 paths also leave those three type sequences unchanged.
+
+With the current sources, 13 of 213 files already have the retail type order.
+Only `evWav1.cpp` has every type and reference in the right circular order
+with a different starting point. Moving its first 59 type entries to the end
+aligns all 77 records and all 76 variable references in a diagnostic comparison.
+For 193 files, rotating the type list through every possible starting point
+cannot reproduce the records and references. The other six files have missing
+types. A uniform change to the starting bucket alone cannot explain these
+199 differences.
 
 The party-chat table has 19 character rows and up to three wordings per row.
 `ccAI::MessageIndex` uses the last row for character 1's alternate dialogue.
@@ -3685,6 +3699,11 @@ the November compiler with explicit `pos_type` returns reproduces 137 of the
 It puts 54 of 153 file types in relative order. The normal Wibo build with
 that compiler records host paths and loses the retail source identity of two
 linked function units. The configured build preserves both source identities.
+The December 2000 compiler emits a branch-likely instruction in a freestanding
+narrowing function and in a small loop. The November 2001 and January 2002
+compilers emit ordinary branches in both controls. The December compiler rejects
+the period vector header's call to `compressed_pair::first()` while instantiating
+iostream.
 
 The static initializer comes from the explicit `ctype<wchar_t>` instantiation, whose
 facet id has an empty inline constructor, so `__sinit_iostream.cpp` only sets the

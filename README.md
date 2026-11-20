@@ -81,7 +81,7 @@ Across all 215 files, the same declaration mappings preserve all 18,068 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 2,405 of 4,397 line tables. Of those, 572 also
+All row addresses agree in 2,405 of 4,397 line tables. Of those, 575 also
 reproduce every column and the spacing between source lines. Thirty-two tables
 match byte for byte. They cover the `TOBJ` constructor and destructor, nine
 `EVENTAREA` methods, `ccFellow::Brains`, `ccFellow::Privately`, startup,

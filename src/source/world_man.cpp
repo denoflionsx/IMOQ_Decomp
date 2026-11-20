@@ -2796,6 +2796,7 @@ void WORLD_MAN::SetActiveLayer(int layer)
         ccLayer::active = charLayer;
         break;
     }
+    return;
 }
 
 int WORLD_MAN::GetTownType()
@@ -2834,6 +2835,7 @@ void WORLD_MAN::AwakeDistantLight()
     mainLight->SetIntensity(1.0f);
 }
 
+// A dungeon map cell spans 300 world units, with its center 150 units from each edge.
 void WORLD_MAN::Get2DPos(float* pos3d, float* pos2d)
 {
     switch (flag) {
@@ -2854,6 +2856,7 @@ void WORLD_MAN::Get3DPos(float* pos3d, float* pos2d)
         pos3d[3] = 1.0f;
         break;
     }
+    return;
 }
 
 unsigned char* WORLD_MAN::Get2DMapPtr()
@@ -2863,11 +2866,13 @@ unsigned char* WORLD_MAN::Get2DMapPtr()
 
 void WORLD_MAN::Get2DMapInfo(int* data)
 {
+    // The minimap uses the corner and side length of the current room in map cells.
     switch (flag) {
     case 2:
         dungeon[game->dungeon]->GetRoom2DPos(data);
         break;
     }
+    return;
 }
 
 WORDPARAM* WORLD_MAN::GetWordParamPtr(int, int part, int id)
