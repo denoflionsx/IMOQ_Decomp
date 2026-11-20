@@ -68,9 +68,9 @@ engine files match, including repeated names, member types and layouts. Of those
 files, 203 reproduce every file-scope type and variable, including which entries
 share a type reference, under the same comparison. The other ten are short
 by 23 unreferenced array entries. Every remaining declaration and reference in
-those files also maps one-to-one to retail. Ten files, including the party-chat
-table and both mail tables, emit every type in retail order with the same
-references between entries. Across the 213 files, 9,644 of 50,846 type entries
+those files also maps one-to-one to retail. Eleven files, including the level-up,
+party-chat and both mail tables, emit every type in retail order with the same
+references between entries. Across the 213 files, 9,645 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
 When each type is identified by the file variables that refer to it, 2,143 of
 the 6,121 directly referenced types retain their relative order. This comparison
