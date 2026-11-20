@@ -117,44 +117,44 @@ LENSFLARE::LENSFLARE(ccStream* ccs)
     eff[3] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sflenz_5", 0), 1);
     eff[4] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sflenz_6", 0), 1);
     eff[5] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sflenz_1", 0), 1);
+
     for (i = 0; i < 6; i++) {
         eff[i]->SetRenderState(CCRS_ZENABLE, 0);
         eff[i]->prim = eff[i]->prim & ~0x20U;
     }
 }
-
 LENSFLARE::~LENSFLARE()
 {
     int i;
 
-    for (i = 0; i < 6; i++) {
-        delete eff[i];
-    }
-}
+    for (i = 0; i < 6; i++) delete eff[i];
 
+}
 void LENSFLARE::Draw(ccStream* flare, char* target, int flag)
 {
     int i;
-    sceVu0FVECTOR cpos;
-    sceVu0FVECTOR crot;
+    sceVu0FVECTOR cpos, crot;
     sceVu0FVECTOR lpos;
     ccDummyPosChunk* dmy;
     sceVu0FMATRIX m;
     sceVu0FVECTOR viewPos;
     sceVu0FVECTOR targetPos;
-    float dist[6] = { 0.2f, 0.3f, 0.5f, 0.55f, 0.75f, 0.8f };
+    float dist[6] = {
+        0.2f,
+        0.3f,
+        0.5f,
+        0.55f,
+        0.75f,
+        0.8f,
+    };
 
-    if (eventMng->puppetShow == 1) {
-        return;
-    }
+    if (eventMng->puppetShow == 1) return;
 
     cameraGetPos(cpos, camID);
     if (ccCheckCameraDeg(cpos, 0x3000) || !flag) {
         dmy = (ccDummyPosChunk*)GetChunk(flare, target);
         if (!flag) {
-            if (!ccCheckCameraDeg(dmy->pos, 0x3000)) {
-                return;
-            }
+            if (!ccCheckCameraDeg(dmy->pos, 0x3000)) return;
         }
 
         for (i = 0; i < 6; i++) {

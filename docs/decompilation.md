@@ -1798,10 +1798,10 @@ Writing both selections as conditional expressions preserves the full local
 record, including the ring-buffer pointer's position and register.
 
 All 4,612 compilation units and 4,397 line tables appear in retail order, and
-each line table starts at its retail PC. Thirty-two tables match byte for byte.
+each line table starts at its retail PC. Thirty-four tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 577 tables match.
+the zero end marker. Under that comparison, 584 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
@@ -1809,7 +1809,14 @@ each 186 lines earlier than retail. Its nested loops and those in
 The three snow position helpers end with an explicit return after setting the
 direction vector. The height clamp in `calcPos` occupies one source row. All
 three helpers reproduce every row address, column and relative line number.
-The `CLOUD` constructor and destructor also reproduce the absolute source lines.
+The `CLOUD` and `LENSFLARE` constructors and destructors also reproduce the
+absolute source lines. The lens flare constructor creates all six sprites
+before setting their render state. The destructor deletes them in a one-line
+loop.
+
+In `EVENTAREAB0`, the object and floor drawing passes both return after
+queuing the texture upload. Those two methods, `SwitchLayer`, `Draw` and
+`NextStage` reproduce every row address, column and relative line number.
 
 `WORLD_MAN::SetActiveLayer`, `Get3DPos` and `Get2DMapInfo` each return after
 their switch. Their complete line tables match up to a constant source-line

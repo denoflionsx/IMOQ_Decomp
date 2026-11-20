@@ -390,7 +390,9 @@ void EVENTAREAB0::DrawObj()
 {
     int i;
 
+    // Locking the object textures defers their individual transfers until this pass ends.
     objTexGrp->LockBlt();
+
     for (i = 0; i < modelNum; i++) {
         if (modelArray[i]->type == 2) {
             modelArray[i]->Draw();
@@ -399,6 +401,7 @@ void EVENTAREAB0::DrawObj()
 
     objTexGrp->UnlockBlt();
     objTexGrp->MakePacketLoadData(ccLayer::active);
+    return;
 }
 
 void EVENTAREAB0::DrawObj2()
@@ -409,6 +412,7 @@ void EVENTAREAB0::DrawFloor()
 {
     int i;
 
+    // Type 1 models draw from the floor texture group on the active layer.
     floorTexGrp->LockBlt();
     for (i = 0; i < modelNum; i++) {
         if (modelArray[i]->type == 1) {
@@ -418,16 +422,13 @@ void EVENTAREAB0::DrawFloor()
 
     floorTexGrp->UnlockBlt();
     floorTexGrp->MakePacketLoadData(ccLayer::active);
+    return;
 }
 
 void EVENTAREAB0::SwitchLayer()
 {
-    if (!layerSw) {
-        layerSw = 1;
-    }
-    else {
-        layerSw = 0;
-    }
+    if (!layerSw) layerSw = 1;
+    else layerSw = 0;
 }
 
 void EVENTAREAB0::Draw()
@@ -438,17 +439,15 @@ void EVENTAREAB0::Draw()
     if (!stageSW) {
         DrawBG();
         worldman->SetActiveLayer(1);
+
         DrawObj();
         worldman->SetActiveLayer(4);
         DrawFloor();
-        if (!layerSw) {
-            worldman->SetActiveLayer(6);
-        }
-        else {
-            worldman->SetActiveLayer(1);
-        }
 
+        if (!layerSw) worldman->SetActiveLayer(6);
+        else worldman->SetActiveLayer(1);
         modelArray[5]->Draw();
+
         worldman->SetActiveLayer(3);
         for (i = 0; i < 54; i++) {
             fly[i]->Draw();
@@ -459,23 +458,16 @@ void EVENTAREAB0::Draw()
             modelArray[6 + i]->GetPos(pos);
             if (!sw[i]) {
                 pos[2] += fieldrand(5);
-                if (pos[2] > 50.0f) {
-                    sw[i] = 1;
-                }
-            }
-            else {
+                if (pos[2] > 50.0f) sw[i] = 1;
+            } else {
                 pos[2] -= fieldrand(5);
-                if (pos[2] < -50.0f) {
-                    sw[i] = 0;
-                }
+                if (pos[2] < -50.0f) sw[i] = 0;
             }
-
             modelArray[6 + i]->SetPos(pos);
         }
     }
     else {
         sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
-
         lastStage->AnimateForward();
         lastStage->SetMatrix_PosRotZYX(pos, rot);
         lastStage->Draw();
@@ -485,22 +477,18 @@ void EVENTAREAB0::Draw()
 void EVENTAREAB0::NextStage()
 {
     int i;
-
     if (game->field == 8 && !stageSW) {
         for (i = 0; i < 50; i++) {
             delete modelArray[i];
             modelArray[i] = 0;
         }
-
         for (i = 0; i < 25; i++) {
             delete anmArray[i];
             anmArray[i] = 0;
         }
-
         for (i = lightNum - 1; i > 0; i--) {
             RemoveLight(lightList[i]);
         }
-
         stageSW = 1;
         lastStage->HitEnable();
         lastStage->SetHitMatrix();
