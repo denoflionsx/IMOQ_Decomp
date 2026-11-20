@@ -34,7 +34,7 @@ def debug_sections(path):
     return sections
 
 
-def relocation_tables(path):
+def relocation_tables(path, *, symbol_details=False):
     tables = {}
     with path.open('rb') as file:
         elf = ELFFile(file)
@@ -52,16 +52,25 @@ def relocation_tables(path):
                 for symbol in sections[table_index].iter_symbols():
                     index = symbol['st_shndx']
                     owner = sections[index].name if isinstance(index, int) else index
-                    targets.append(None if index == 'SHN_UNDEF' else (owner, symbol['st_value']))
+                    target = (owner, symbol['st_value'])
+                    if symbol_details:
+                        target += (symbol.name, symbol['st_size'], symbol['st_info']['bind'],
+                                   symbol['st_info']['type'], tuple(symbol['st_other'].items()))
+                    elif index == 'SHN_UNDEF':
+                        target = None
+                    targets.append(target)
                 symbols[table_index] = targets
             targets = symbols[table_index]
             tables[name] = [(rel['r_offset'], rel['r_info_type'], targets[rel['r_info_sym']]) for rel in section.iter_relocations()]
     return tables
 
 
-def compare_relocations(reference_path, build_path):
-    reference, build = (relocation_tables(path) for path in (reference_path, build_path))
+def compare_relocations(reference_path, build_path, *, symbol_details=False):
+    reference, build = (relocation_tables(path, symbol_details=True) for path in (reference_path, build_path))
     complete = reference.keys() == build.keys()
+    symbols_matched = symbols_total = 0
+    differences = Counter()
+    fields = ('section', 'value', 'name', 'size', 'binding', 'type', 'visibility')
     for name in sorted(reference.keys() | build.keys()):
         retail = reference.get(name, [])
         rebuilt = build.get(name, [])
@@ -70,13 +79,30 @@ def compare_relocations(reference_path, build_path):
         shared = sum((Counter(sites) & Counter(built_sites)).values())
         ordered = sum(a == b for a, b in zip(sites, built_sites))
         # verify_shift.py checks the retail undefined VU operands against the input program's symbols.
-        defined = Counter(row for row in retail if row[2] is not None)
-        matched_targets = sum((defined & Counter(rebuilt)).values())
-        target_count = sum(defined.values())
+        target_count = sum(row[2][0] != 'SHN_UNDEF' for row in retail)
+        matched_targets = sum(a[:2] == b[:2] and a[2][:2] == b[2][:2]
+                              for a, b in zip(retail, rebuilt) if a[2][0] != 'SHN_UNDEF')
         print(f'Relocations ({name}): {shared}/{len(retail)} sites and kinds, {ordered} in retail position, '
               f'{matched_targets}/{target_count} defined target bases, {len(rebuilt)} in build')
         if sites != built_sites or matched_targets != target_count:
             complete = False
+        if symbol_details:
+            exact = 0
+            for expected, actual in zip(retail, rebuilt):
+                if expected == actual:
+                    exact += 1
+                elif expected[:2] == actual[:2]:
+                    changed = tuple(field for field, left, right in zip(fields, expected[2], actual[2]) if left != right)
+                    differences[changed] += 1
+            symbols_matched += exact
+            symbols_total += len(retail)
+            print(f'Relocation target symbols ({name}): {exact}/{len(retail)} identical in retail position')
+            if exact != len(retail):
+                complete = False
+    if symbol_details:
+        print(f'Relocation target symbols (all images): {symbols_matched}/{symbols_total} identical in retail position')
+        for changed, count in differences.most_common():
+            print(f'  {count} corresponding sites differ in target {", ".join(changed)}')
     return complete
 
 
@@ -494,7 +520,7 @@ def main():
                             print(f'    {line}')
     if args.detail:
         symbols_complete = compare_function_symbols(args.reference, args.build, args.list)
-        relocations_complete = compare_relocations(args.reference, args.build)
+        relocations_complete = compare_relocations(args.reference, args.build, symbol_details=True)
         details_complete = compare_details(reference, build, args.type_dir, args.list, rendered_changes)
         complete = complete and symbols_complete and relocations_complete and details_complete
     return 0 if complete else 1

@@ -429,11 +429,12 @@ python tools/compare_debug.py --detail --type-dir source --type-dir system
 ```
 
 The detailed comparison reports the shared relocation sites and kinds in each
-image, counts their positions in the retail table, and compares defined targets
-by section and symbol base address. It also reads the DWARF 1 records directly. It checks compilation
-unit order, the order and bytes of every line table and the program counters
-for its individual rows. For each function it
-compares the attribute forms, values and order, resolving sibling offsets, type
+image and checks each defined target's section and base address at its retail
+position. It also compares the target names, sizes, bindings, types and
+visibility at every site, including the VU references. It reads the DWARF 1
+records directly to check compilation unit order, the order and bytes of
+every line table, and the program counters for its individual rows. For each
+function it compares the attribute forms, values and order, resolving sibling offsets, type
 signatures and references to file-scope variables. The report also breaks out
 stack-restore expressions and ordered global references. Across all C/C++ files
 it compares variable names, linkage, types and storage, including the order

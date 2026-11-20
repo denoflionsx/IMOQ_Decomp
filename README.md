@@ -35,9 +35,9 @@ images after applying their 42,245 pointer relocations. Separately, 520
 uninitialized fragments occupy 774,834 bytes, and `errno` occupies another
 four bytes of COMMON storage. All 577 storage symbols match retail in address,
 size field, binding and type. The compiler numbers differ on 144 private names.
-Among other named object symbols in the load images, 5,087 match in name,
+Among other named object symbols in the load images, 5,088 match in name,
 address, size, binding, type and visibility. A further 24 differ only in their
-compiler-assigned numbers. The remaining three differ in vtable binding.
+compiler-assigned numbers. The remaining two differ in vtable binding.
 Run `python tools/verify_data.py --list` after a native
 build to see the remaining names and attributes.
 
@@ -59,8 +59,8 @@ Four function records differ in one local each.
 | `ccAI::ActInDungeon` | `bp` | `$s1` | `$v0` |
 
 The ELF symbol table places all 5,411 named functions in the original image,
-at the original address and size. With the January linker, 5,405 also have the
-retail name, binding and visibility. Six differ in binding. The `ccKanji`
+at the original address and size. With the January linker, 5,406 also have the
+retail name, binding and visibility. Five differ in binding. The `ccKanji`
 constructors in DEMO and DESKTOP share their retail name, and each overlay
 calls its own copy.
 
@@ -96,10 +96,10 @@ share a type reference, under the same comparison. The other six are short
 by 14 unreferenced array entries. Every remaining declaration and reference in
 those files also maps one-to-one to retail. Thirteen files, including the fountain, item,
 level-up, party-chat and both mail tables, emit every type in retail order with the same
-references between entries. Across the 213 files, 9,822 of 50,846 type entries
+references between entries. Across the 213 files, 9,819 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
-Comparing the full definitions of the types they reference gives 9,784 of
-50,846 in order, with 1,488 definitions at their original position in the file.
+Comparing the full definitions of the types they reference gives 9,782 of
+50,846 in order, with 1,487 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
 When each type is identified by the file variables that refer to it, 2,225 of
 the 6,121 directly referenced types retain their relative order. This comparison
@@ -127,6 +127,10 @@ original order, including each site's address and relocation type.
 All 125,789 sites with defined retail targets reference the same section and
 symbol base address. The remaining 44 references encode 22 instruction pairs.
 Each pair resolves to the original target offset in the assembled VU program.
+At 89,463 sites the target also has the retail name, size, binding, type and
+visibility. Another 36,343 sites differ only in a compiler-assigned number in
+the target name and 24 only in binding. Three refer to a section symbol at the
+address of the retail object.
 Run `python tools/verify_shift.py --delta 0x8000` to
 repeat a native shift. Gaps of 128 bytes, 32 KiB and 64 KiB pass every site,
 including the ten VU relocations. A separate 16-byte relink passes all five

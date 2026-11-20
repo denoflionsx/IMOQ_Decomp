@@ -5573,8 +5573,13 @@ no record for an implicit destructor. These rules place the remaining vtables:
   retail order and accounts for the absence of a destructor debug unit.
   `ccMoveElement::Main`, `ccLightBallElement::Draw` and `ccEnergyGrowElement::Main` are
   `inline` definitions in `effect2.cpp`, the file retail's records name for them.
-  `ccMoveElement` also declares `Main` inline before its destructor. The destructor
-  then remains the key function, placing the move and draw vtables at their retail addresses.
+  `ccMoveElement` declares `Main` inline before its destructor. On Metrowerks,
+  the out-of-class destructor definition is also inline. The destructor and
+  its vtable acquire their retail bindings at the original addresses, as do
+  all 63 relocation targets that name them. GCC keeps its exported out-of-line
+  destructor. The native compiler places two fewer complete type definitions
+  in relative order in this file and one more variable-referenced type at its
+  exact retail index.
 - `entctrl`: `ccEntryObj::main` is inline and follows `deleteEnemy`, so the first function
   that calls it stood there: `ccEntryCtrl::routineEnemy`, which `ccThEntryCtrl` inlines.
 - `gimmick`: `ccGimmick` declares its destructor; `gimmick.cpp` defines it and the link

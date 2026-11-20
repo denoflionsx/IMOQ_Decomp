@@ -604,6 +604,9 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
     }
 }
 
+#ifdef __MWERKS__
+inline
+#endif
 ccMoveElement::~ccMoveElement()
 {
 }
