@@ -1970,6 +1970,10 @@ order and three more when the variables identify the types.
 The four event voice directories in `evWav1.cpp` each allocate 51 pointers.
 Giving them a common bound puts 59 of the file's 77 type records in relative
 retail order, up from 54. The game's event-number divisor remains 50.
+The event and character voice tables keep a slot for each unvoiced line so
+the message index still selects the correct recording. The offset and size
+are both `-1` in 140 event slots and 52 character slots. The playback code
+checks the offset before submitting a voice request.
 
 The enemy directory contains five servers and seven area categories. Servers
 3 and 4 have the same sequence of 130 enemy codes for each category. The

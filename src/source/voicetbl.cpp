@@ -1,5 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\voicetbl.cpp"
 #include "source/seWavTbl.h"
+#include "source/voice_data.inc"
 
 VOICE_DATA chibigusoTbl[40] = {
     { 0x00000000, 0x000644E6 },
@@ -348,9 +349,9 @@ VOICE_DATA woodTbl[29] = {
 
 VOICE_DATA fountainVoiceTbl[29] = {
     { 0x00000000, 0x0007C400 },
-    { -1, -1 },
-    { -1, -1 },
-    { -1, -1 },
+    UNVOICED_LINE,
+    UNVOICED_LINE,
+    UNVOICED_LINE,
     { 0x0007C800, 0x000D79F0 },
     { 0x00154800, 0x0003F002 },
     { 0x00194000, 0x00046802 },
@@ -379,9 +380,9 @@ VOICE_DATA fountainVoiceTbl[29] = {
 };
 
 VOICE_DATA partyInOutVoiceTbl[54] = {
-    { -1, -1 },
-    { -1, -1 },
-    { -1, -1 },
+    UNVOICED_LINE,
+    UNVOICED_LINE,
+    UNVOICED_LINE,
     { 0x00000000, 0x000176C2 },
     { 0x00017800, 0x00037E60 },
     { 0x0004F800, 0x0007082A },
@@ -436,8 +437,8 @@ VOICE_DATA partyInOutVoiceTbl[54] = {
 };
 
 VOICE_DATA spcTalkVoiceTbl[36] = {
-    { -1, -1 },
-    { -1, -1 },
+    UNVOICED_LINE,
+    UNVOICED_LINE,
     { 0x00000000, 0x00038400 },
     { 0x00038800, 0x00053CA4 },
     { 0x0008C800, 0x00037E00 },
@@ -475,11 +476,11 @@ VOICE_DATA spcTalkVoiceTbl[36] = {
 };
 
 VOICE_DATA presentVoiceTbl[90] = {
-    { -1, -1 },
-    { -1, -1 },
-    { -1, -1 },
-    { -1, -1 },
-    { -1, -1 },
+    UNVOICED_LINE,
+    UNVOICED_LINE,
+    UNVOICED_LINE,
+    UNVOICED_LINE,
+    UNVOICED_LINE,
     { 0x00000000, 0x0005F39A },
     { 0x0005F800, 0x0004068C },
     { 0x000A0000, 0x00056562 },
@@ -655,7 +656,7 @@ VOICE_DATA chibigusoTblE[40] = {
     { 0x00DB7000, 0x00016778 },
     { 0x00DCD800, 0x00030146 },
     { 0x00DFE000, 0x00021406 },
-    { -1, -1 },
+    UNVOICED_LINE,
 };
 
 VOICE_DATA gusoponTblE[40] = {
@@ -698,7 +699,7 @@ VOICE_DATA gusoponTblE[40] = {
     { 0x016DD000, 0x00015918 },
     { 0x016F3000, 0x0002DD54 },
     { 0x01721000, 0x000254BA },
-    { -1, -1 },
+    UNVOICED_LINE,
 };
 
 VOICE_DATA kizokuTblE[27] = {
@@ -718,16 +719,16 @@ VOICE_DATA kizokuTblE[27] = {
     { 0x01A67000, 0x00068BE2 },
     { 0x01AD0000, 0x000968AA },
     { 0x01C4E000, 0x0004FB2E },
-    { -1, -1 },
-    { -1, -1 },
-    { -1, -1 },
-    { -1, -1 },
+    UNVOICED_LINE,
+    UNVOICED_LINE,
+    UNVOICED_LINE,
+    UNVOICED_LINE,
     { 0x01D87000, 0x00035EBC },
     { 0x01DBD000, 0x00028400 },
     { 0x01DE5800, 0x0002DD54 },
     { 0x01E13800, 0x0001B400 },
     { 0x01E2F000, 0x00039800 },
-    { -1, -1 },
+    UNVOICED_LINE,
     { 0x01E68800, 0x0005BE00 },
 };
 
@@ -745,16 +746,16 @@ VOICE_DATA ironTblE[24] = {
     { 0x02059800, 0x0008EEE8 },
     { 0x020E8800, 0x0007E776 },
     { 0x0222A800, 0x00042B14 },
-    { -1, -1 },
-    { -1, -1 },
-    { -1, -1 },
-    { -1, -1 },
+    UNVOICED_LINE,
+    UNVOICED_LINE,
+    UNVOICED_LINE,
+    UNVOICED_LINE,
     { 0x0237D000, 0x0003EE86 },
     { 0x023BC000, 0x0004D496 },
     { 0x02409800, 0x00052ADC },
     { 0x0245C800, 0x00015C00 },
     { 0x02472800, 0x0002B200 },
-    { -1, -1 },
+    UNVOICED_LINE,
     { 0x0249E000, 0x0004A900 },
 };
 
@@ -774,16 +775,16 @@ VOICE_DATA poisonTblE[26] = {
     { 0x02743800, 0x0009FF36 },
     { 0x027E3800, 0x000A0C7E },
     { 0x0292D000, 0x0003E43A },
-    { -1, -1 },
-    { -1, -1 },
-    { -1, -1 },
-    { -1, -1 },
+    UNVOICED_LINE,
+    UNVOICED_LINE,
+    UNVOICED_LINE,
+    UNVOICED_LINE,
     { 0x02AA6800, 0x0001FE72 },
     { 0x02AC6800, 0x00026A4C },
     { 0x02AED800, 0x0002717C },
     { 0x02B15000, 0x00014386 },
     { 0x02B29800, 0x00024000 },
-    { -1, -1 },
+    UNVOICED_LINE,
     { 0x02B4D800, 0x0004C600 },
 };
 
@@ -810,7 +811,7 @@ VOICE_DATA boneTblE[24] = {
     { 0x031C7800, 0x0004B0A4 },
     { 0x03213000, 0x0001CA00 },
     { 0x03230000, 0x00041600 },
-    { -1, -1 },
+    UNVOICED_LINE,
     { 0x03271800, 0x00067600 },
 };
 
@@ -837,11 +838,11 @@ VOICE_DATA suneTblE[28] = {
     { 0x039E2800, 0x0004127A },
     { 0x03A24000, 0x0005154A },
     { 0x03A75800, 0x000205A4 },
-    { -1, -1 },
-    { -1, -1 },
-    { -1, -1 },
+    UNVOICED_LINE,
+    UNVOICED_LINE,
+    UNVOICED_LINE,
     { 0x03A96000, 0x00038000 },
-    { -1, -1 },
+    UNVOICED_LINE,
     { 0x03ACE000, 0x0005B000 },
 };
 
@@ -870,7 +871,7 @@ VOICE_DATA aquaTblE[26] = {
     { 0x0408A000, 0x00030FA6 },
     { 0x040BB000, 0x00012DF4 },
     { 0x040CE000, 0x0003744E },
-    { -1, -1 },
+    UNVOICED_LINE,
     { 0x04105800, 0x0005F000 },
 };
 
@@ -897,7 +898,7 @@ VOICE_DATA milkTblE[24] = {
     { 0x04683000, 0x0002956E },
     { 0x046AC800, 0x00022266 },
     { 0x046CF000, 0x00034A00 },
-    { -1, -1 },
+    UNVOICED_LINE,
     { 0x04704000, 0x00057000 },
 };
 
@@ -924,7 +925,7 @@ VOICE_DATA rockerTblE[24] = {
     { 0x04C1C000, 0x00030876 },
     { 0x04C4D000, 0x0002FA16 },
     { 0x04C7D000, 0x0002F400 },
-    { -1, -1 },
+    UNVOICED_LINE,
     { 0x04CAC800, 0x00054B00 },
 };
 
@@ -956,15 +957,15 @@ VOICE_DATA woodTblE[29] = {
     { 0x05373800, 0x0001946A },
     { 0x0538D000, 0x0001DA80 },
     { 0x053AB000, 0x0004C636 },
-    { -1, -1 },
+    UNVOICED_LINE,
     { 0x053F7800, 0x0006DA00 },
 };
 
 VOICE_DATA fountainVoiceTblE[29] = {
     { 0x00000000, 0x00079542 },
-    { -1, -1 },
-    { -1, -1 },
-    { -1, -1 },
+    UNVOICED_LINE,
+    UNVOICED_LINE,
+    UNVOICED_LINE,
     { 0x00079800, 0x000B54F2 },
     { 0x0012F000, 0x0003CC00 },
     { 0x0016C000, 0x0003C000 },
@@ -993,9 +994,9 @@ VOICE_DATA fountainVoiceTblE[29] = {
 };
 
 VOICE_DATA partyInOutVoiceTblE[54] = {
-    { -1, -1 },
-    { -1, -1 },
-    { -1, -1 },
+    UNVOICED_LINE,
+    UNVOICED_LINE,
+    UNVOICED_LINE,
     { 0x00000000, 0x0001C000 },
     { 0x0001C000, 0x00036E86 },
     { 0x00053000, 0x0006A940 },
@@ -1050,8 +1051,8 @@ VOICE_DATA partyInOutVoiceTblE[54] = {
 };
 
 VOICE_DATA spcTalkVoiceTblE[36] = {
-    { -1, -1 },
-    { -1, -1 },
+    UNVOICED_LINE,
+    UNVOICED_LINE,
     { 0x00000000, 0x000342C4 },
     { 0x00034800, 0x00051020 },
     { 0x00086000, 0x00033C78 },
@@ -1089,11 +1090,11 @@ VOICE_DATA spcTalkVoiceTblE[36] = {
 };
 
 VOICE_DATA presentVoiceTblE[90] = {
-    { -1, -1 },
-    { -1, -1 },
-    { -1, -1 },
-    { -1, -1 },
-    { -1, -1 },
+    UNVOICED_LINE,
+    UNVOICED_LINE,
+    UNVOICED_LINE,
+    UNVOICED_LINE,
+    UNVOICED_LINE,
     { 0x00000000, 0x00051F00 },
     { 0x00052000, 0x00046E20 },
     { 0x00099000, 0x0004CDC0 },
