@@ -303,8 +303,7 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
             if (code >= 110) {
                 SetTexPos(176, 68, 5);
                 SetTexelSize(14, 16);
-            }
-            else if (code >= 100) {
+            } else if (code >= 100) {
                 SetTexPos(176, 48, 5);
                 SetTexelSize(14, 20);
             }
@@ -316,8 +315,7 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
             if (code == 'f' || code == 'p') {
                 w = *str++;
                 SetScale(su * w, sv);
-            }
-            else if (code == 6) {
+            } else if (code == 6) {
                 w = *str++;
                 SetScale(su * w, sv);
             }
@@ -327,8 +325,7 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
 
             if (code >= 110) {
                 code -= 110;
-            }
-            else if (code >= 100) {
+            } else if (code >= 100) {
                 code -= 100;
             }
 
@@ -446,6 +443,17 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
     }
 }
 
+// FAKEMATCH. The original interfaces for the five-byte frame rows are unknown.
+static void DrawFrameEdge(ccMenuWindow* window, int edge, char (&tiles)[5])
+{
+    window->DispLine(edge, 0, tiles);
+}
+
+static void DrawFrameSides(ccMenuWindow* window, int rows, char (&tiles)[5])
+{
+    window->DispLine(3, rows, tiles);
+}
+
 void ccMenuWindow::DispSquare(int w, int h, char* str)
 {
     float x = dx;
@@ -455,19 +463,19 @@ void ccMenuWindow::DispSquare(int w, int h, char* str)
     {
         char uc[] = { 2, 6, w, 3, -1 };
 
-        DispLine(1, 0, uc);
+        DrawFrameEdge(this, 1, uc);
     }
 
     if (h > 0) {
         char mc[] = { 8, 1, w, 9, -1 };
 
-        DispLine(3, h, mc);
+        DrawFrameSides(this, h, mc);
     }
 
     {
         char bc[] = { 4, 7, w, 5, -1 };
 
-        DispLine(2, 0, bc);
+        DrawFrameEdge(this, 2, bc);
     }
 
     if (str) {
@@ -486,115 +494,149 @@ void ccMenuWindow::DispSquareName(spointer w, int h)
     if (h > 0) {
         char mc[] = { 8, 1, w, 9, -1 };
 
-        DispLine(3, h + 1, mc);
+        DrawFrameSides(this, h + 1, mc);
     }
 
     {
         char bc[] = { 4, 7, w, 5, -1 };
 
-        DispLine(2, 0, bc);
+        DrawFrameEdge(this, 2, bc);
     }
 
-    SetPos(x, y);
+    dx = x;
+    dy = y;
     DispLine(5, 0, (char*)w);
+}
+
+// FAKEMATCH. The original interface for the 32-byte tab rows is unknown.
+static void DrawTabRow(ccMenuWindow* window, char (&tiles)[32])
+{
+    window->DispLine(6, 0, tiles);
 }
 
 // Tab n of m is selected, sn cells wide
 void ccMenuWindow::DispSquareTag(int w, int h, int n, int m, int sn)
 {
-    // Unused
-    float x = dx;
-    float y = dy;
-    char uc1[32];
-    char uc2[32];
-    int id1;
-    int id2;
-    int id3;
-    int i;
+    float x = dx; // Unused
+    float y = dy; // Unused
 
     SetType(1);
+    char uc1[32];
+    char uc2[32];
+    int id1, id2, id3;
+    int i;
+
     uc1[0] = 0;
     uc1[1] = 1;
-    uc2[0] = 2;
     id1 = 2;
+    uc2[0] = 2;
     id2 = 1;
     id3 = 1;
+
     for (i = 0; i < m; i++) {
         if (i < n) {
             if (i) {
-                uc1[id1++] = 0x65;
-                uc2[id2++] = 6;
-                uc2[id2++] = 1;
+                uc1[id1] = 0x65;
+                id1++;
+                uc2[id2] = 6;
+                id2++;
+                uc2[id2] = 1;
+                id2++;
+                id3++;
+            } else {
+                uc1[id1] = 0x64;
+                id1++;
+                uc2[id2] = 6;
+                id2++;
+                uc2[id2] = 1;
+                id2++;
                 id3++;
             }
-            else {
-                uc1[id1++] = 0x64;
-                uc2[id2++] = 6;
-                uc2[id2++] = 1;
-                id3++;
-            }
-        }
-        else if (i == n) {
+        } else if (i == n) {
             if (i) {
-                uc1[id1++] = 0x65;
-                uc2[id2++] = 0x6F;
+                uc1[id1] = 0x65;
+                id1++;
+                uc2[id2] = 0x6F;
+                id2++;
                 id3++;
-            }
-            else {
-                uc1[id1++] = 0x64;
-                uc2[id2++] = 0x6F;
+            } else {
+                uc1[id1] = 0x64;
+                id1++;
+                uc2[id2] = 0x6F;
+                id2++;
                 id3++;
             }
 
-            uc1[id1++] = 0x66;
-            uc1[id1++] = sn;
-            uc2[id2++] = 0x70;
-            uc2[id2++] = sn;
+            uc1[id1] = 0x66;
+            id1++;
+            uc1[id1] = sn;
+            id1++;
+            uc2[id2] = 0x70;
+            id2++;
+            uc2[id2] = sn;
+            id2++;
             id3 += sn;
+
             if (i != m - 1) {
-                uc1[id1++] = 0x67;
-                uc2[id2++] = 0x71;
+                uc1[id1] = 0x67;
+                id1++;
+                uc2[id2] = 0x71;
+                id2++;
+                id3++;
+            } else {
+                uc1[id1] = 0x68;
+                id1++;
+                uc2[id2] = 0x71;
+                id2++;
                 id3++;
             }
-            else {
-                uc1[id1++] = 0x68;
-                uc2[id2++] = 0x71;
-                id3++;
-            }
-        }
-        else if (i == m - 1) {
-            uc1[id1++] = 0x68;
-            uc2[id2++] = 6;
-            uc2[id2++] = 1;
+        } else if (i == m - 1) {
+            uc1[id1] = 0x68;
+            id1++;
+            uc2[id2] = 6;
+            id2++;
+            uc2[id2] = 1;
+            id2++;
             id3++;
-        }
-        else if (i < m - 1) {
-            uc1[id1++] = 0x67;
-            uc2[id2++] = 6;
-            uc2[id2++] = 1;
+        } else if (i < m - 1) {
+            uc1[id1] = 0x67;
+            id1++;
+            uc2[id2] = 6;
+            id2++;
+            uc2[id2] = 1;
+            id2++;
             id3++;
         }
     }
 
     uc1[id1] = -1;
-    uc2[id2++] = 6;
-    uc2[id2++] = w + 1 - id3;
-    uc2[id2++] = 3;
+    uc2[id2] = 6;
+    id2++;
+    uc2[id2] = w + 1 - id3;
+    id2++;
+    uc2[id2] = 3;
+    id2++;
     uc2[id2] = -1;
+
     dy -= 20.0f;
-    DispLine(6, 0, uc1);
-    DispLine(6, 0, uc2);
+
+    DrawTabRow(this, uc1);
+
+    DrawTabRow(this, uc2);
+
+    // The frame uses 16-pixel tiles below the 20-pixel tab tops.
     SetDrawSize(14.0f, 16.0f);
+
+    // The lower edge is drawn even when there are no interior rows.
     if (h > 0) {
         char mc[] = { 8, 1, w, 9, -1 };
-
-        DispLine(3, h, mc);
+        DrawFrameSides(this, h, mc);
     }
 
     {
+        // Stretch tile 7 between the two lower corners.
         char bc[] = { 4, 7, w, 5, -1 };
-
-        DispLine(2, 0, bc);
+        DrawFrameEdge(this, 2, bc);
     }
 }
 
@@ -630,7 +672,8 @@ void ccMenuWindow::DispSquareSB(int w, int h, int n0, int n1, int, char* str)
     float y = dy;
 
     DispSquare(w + 1, h, str);
-    SetPos(x, y);
+    dx = x;
+    dy = y;
     DispScrollBar(w + 1, h, n0, n1);
 }
 
@@ -991,8 +1034,7 @@ void ccMenuWindow::DispPageCursol(int f)
         }
 
         pageCursolAlpha = 0;
-    }
-    else if (pageCursolAlpha >= 128) {
+    } else if (pageCursolAlpha >= 128) {
         if (ccSys->GetFrameRate() == 2) {
             pageCursolAlphaCnt = -8;
         }
@@ -1138,8 +1180,7 @@ void ccNoiz::SetNoizRn(int rn)
     if (rn > 0) {
         cntRn = rn;
         raster->Setup();
-    }
-    else if (rn == 0) {
+    } else if (rn == 0) {
         cntRn = 0;
     }
 }
@@ -1150,8 +1191,7 @@ void ccNoiz::SetNoizBs(int bs)
         cntBs = bs;
         cntBsRem = 6;
         bsample->SetReflex(1.028f, 0.0f, 0x50808080);
-    }
-    else if (bs == 0) {
+    } else if (bs == 0) {
         cntBs = 0;
     }
 }
@@ -1160,8 +1200,7 @@ void ccNoiz::SetNoizBr(int br)
 {
     if (br >= 0) {
         cntBr = br;
-    }
-    else if (br == 0) {
+    } else if (br == 0) {
         cntBr = 0;
     }
 }
@@ -1198,8 +1237,7 @@ void ccNoiz::Draw()
         }
 
         bsample->MakePacket(noizLayer);
-    }
-    else if (cntBsRem) {
+    } else if (cntBsRem) {
         int col;
 
         col = (cntBsRem * 80) / 6;

@@ -393,12 +393,20 @@ def excess_unreferenced_arrays(info, entries, excess, referenced):
     if excess:
         for entry in entries:
             if entry.tag == TAG_ARRAY and entry.offset not in referenced:
-                candidates[info.type_signature(entry.offset)].append(entry.offset)
+                signature = info.type_signature(entry.offset)
+                if excess[signature]:
+                    candidates[signature].append(entry)
     omitted = set()
-    for signature, offsets in candidates.items():
-        # An ambiguous surplus must stay in the comparison.
-        if len(offsets) == excess[signature]:
-            omitted.update(offsets)
+    for signature, arrays in candidates.items():
+        count = excess[signature]
+        if len(arrays) < count:
+            continue
+        if len(arrays) > count:
+            # With no incoming references, equal definitions and identical target offsets are interchangeable.
+            first = definition_record(info, arrays[0])
+            if any(definition_record(info, array) != first for array in arrays[1:]):
+                continue
+        omitted.update(array.offset for array in arrays[-count:])
     return omitted
 
 

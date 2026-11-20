@@ -39,6 +39,7 @@ This is a matching PS2 decompilation of USA SLUS_202.67. See
 ## Code style
 
 - Use four spaces, Stroustrup braces, no one-line function or control-statement bodies, and no cuddled `else`. Keep pointer `*` with the type.
+- An `else` may share the preceding `}` line where comparison of the compiler object with retail verifies that spelling in the line table.
 - `.clang-format` uses the WebKit preset with Stroustrup brace placement. Use clang-format 18 or newer; it applies a conservative 170-column limit. Apply the wider single-line allowances below manually.
 - Keep an `if` condition on one line up to 185 columns; wrap longer conditions within 170. Keep calls and ordinary statements within 170 columns. A readable statement without a function call may stay on one line up to 190.
 - When a call wraps, put each argument on its own line, indent four spaces, and put the closing parenthesis on its own line. Apply the same layout to a nested call only when it needs to wrap.

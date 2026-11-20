@@ -67,10 +67,10 @@ All 26,494 named class, struct, union and enum definitions in the 213 game and
 engine files match, including repeated names, member types and layouts. Of those
 files, 206 reproduce every file-scope type and variable, including which entries
 share a type reference, under the same comparison. The other seven are short
-by 20 unreferenced array entries. Every remaining declaration and reference in
+by 17 unreferenced array entries. Every remaining declaration and reference in
 those files also maps one-to-one to retail. Eleven files, including the level-up,
 party-chat and both mail tables, emit every type in retail order with the same
-references between entries. Across the 213 files, 9,647 of 50,846 type entries
+references between entries. Across the 213 files, 9,646 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
 When each type is identified by the file variables that refer to it, 2,144 of
 the 6,121 directly referenced types retain their relative order. This comparison
@@ -79,7 +79,7 @@ Across all 215 files, the same declaration mappings preserve all 18,068 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 2,255 of 4,397 line tables. Of those, 524 also
+All row addresses agree in 2,273 of 4,397 line tables. Of those, 527 also
 reproduce every column and the spacing between source lines. Eleven tables match byte
 for byte, covering startup, the four linked CodeWarrior bridge functions,
 `ROOTTOWN::GetHeight`, `FIELD::~FIELD`, `FOBJECT::Draw`,

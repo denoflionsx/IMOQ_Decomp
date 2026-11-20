@@ -1739,6 +1739,17 @@ supplies an output slot. In `ReadStruct`, the copy advances the source and
 destination by the width of each word, halfword or byte. The helper names
 are inferred.
 
+`ccMenuWindow::DispSquareTag` writes the frame commands and advances the two
+buffer indexes on separate source lines. Its 85 line addresses, columns and
+relative source lines match. `DispSquareName` and `DispSquareSB` restore the
+two position coordinates on separate lines. In `ccKanji::Disp`, the sprite
+size and texture setters each account for one row. Negative or oversized
+column counts use the number of columns extracted. `ccKanjiStrcat` advances
+the source and destination pointers separately after copying a name character.
+The six revised font routines reproduce every retail row address. Five boss 07
+routines also reproduce their full row sequences when an `else` shares the
+preceding brace line.
+
 The heap allocator and PCM driver use the same interrupt restoration as the
 ring buffer. All 238 retail row addresses match in the thirteen functions
 attributed to `sysmem.cpp`. The PCM start, end, and next-data calls reset
@@ -2032,7 +2043,13 @@ signature are provisional. Its discarded definition accounts for the extra
 `char[128]` in retail. Both room builders retain their instructions, local
 registers and relative line rows.
 
-The seven remaining files lack 20 retail array entries. No type or variable in
+The menu frame uses five-byte tile commands for its edges and sides, and two
+32-byte command buffers for the tabs. Passing these arrays by reference to
+the drawing functions recovers two `char[5]` entries and one `char[32]`.
+Their original interfaces are unknown. One `char[32]` and one `char[3]` are
+still missing from `menuwin.cpp`.
+
+The seven remaining files lack 17 retail array entries. No type or variable in
 the linked retail debug data references those entries. In `WORLD::MakeHill`,
 retaining the allocation result until the call to
 `Generate` recovers the `fractal` local and its `FRACTAL2` definition. Allocation
@@ -2052,9 +2069,11 @@ of every reference target. It allows types to appear in different positions
 and normalizes the numeric suffix on compiler-generated `@anon` names.
 The verifier checks every declaration and edge under a one-to-one mapping.
 All 206 game and engine files with complete type inventories pass, as does MSL iostream.
-The remaining seven pass after excluding exactly 20 surplus retail arrays.
+The remaining seven pass after excluding exactly 17 surplus retail arrays.
 No file or function in the retail DWARF refers to those arrays.
 `tools/compare_debug.py --detail --list` lists their retail debug offsets.
+When unreferenced copies have identical definitions and target offsets, any
+one can stand for the missing copy. The report lists a representative offset.
 The comparison also pairs each function's type references and ordered
 global-variable references. It identifies repeated local names by occurrence
 within the function. All 18,068 retail reference sites agree with the same
