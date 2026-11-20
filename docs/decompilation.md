@@ -4395,15 +4395,19 @@ compiler gives 55 non-allocated section headers an alignment of zero.
 The January 2002 Metrowerks librarian writes one in those fields. Feeding
 the reconstructed object to that librarian reproduces the complete 20,080-byte
 archive member. The same archive check reproduces `nmwexception.o` (4,512
-bytes), the array new and delete members (888 bytes each), and the compressed
-number decoder (1,240 bytes).
+bytes), the array new and delete members (888 bytes each), the compressed
+number decoder (1,240 bytes) and `arraycondes.o` (5,592 bytes).
 
 The units are reconstructed from typed m2c and retail ABI evidence. The
 array-construction guard and catch-type matcher agree with the
 [Metrowerks runtime reconstruction in TP](https://github.com/zeldaret/tp/blob/main/libs/PowerPC_EABI_Support/Runtime/Src/NMWException.cp).
-That reference is CC0. The four array routines preserve the 16-byte
-allocation header and reverse destruction; the construction guard keeps
-its completed-element count in memory for cleanup.
+That reference is CC0. The six array routines preserve the 16-byte allocation
+header and destroy elements in reverse order. The construction guard keeps
+its completed-element count in memory for cleanup. `__destroy_new_array2`
+returns the allocation header to the caller after destruction.
+`__destroy_new_array3` calls the supplied deallocator, passing the full
+allocation size when the callback takes a size argument. These two entries
+account for the final 396 bytes of code in the archive member.
 The exception-table search and shared action decoders follow the CC0
 [TWEWY runtime reconstruction](https://github.com/Yotona/twewy/blob/3f916f1a2d31f29bd7ec6fd89f3a87b696e79b9b/libs/runtime/src/ExceptionHandler.cpp),
 with PS2 integer widths and signed return-address adjustment.

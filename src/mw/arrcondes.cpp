@@ -102,3 +102,54 @@ void __destroy_new_array(void* block, ConstructorDestructor dtor)
         ::operator delete[]((ArrayHeader*)block - 1);
     }
 }
+
+void* __destroy_new_array2(void* block, ConstructorDestructor dtor)
+{
+    if (block == 0) {
+        return 0;
+    }
+
+    if (dtor) {
+        size_t index, objects, objectsize;
+        char* element;
+        ArrayHeader* header = static_cast<ArrayHeader*>(block) - 1;
+
+        objectsize = header->size;
+        objects = header->count;
+        element = static_cast<char*>(block) + objectsize * objects;
+        for (index = 0; index < objects; index++) {
+            element -= objectsize;
+            DTORCALL_COMPLETE(dtor, element);
+        }
+    }
+
+    return static_cast<ArrayHeader*>(block) - 1;
+}
+
+void __destroy_new_array3(void* block, ConstructorDestructor dtor, void* dealloc_func, short has_size_t_param)
+{
+    size_t index, objects, objectsize;
+    char* element;
+    ArrayHeader* header;
+
+    if (block) {
+        header = static_cast<ArrayHeader*>(block) - 1;
+        objectsize = header->size;
+        objects = header->count;
+        if (dtor) {
+            for (index = 0, element = static_cast<char*>(block) + objects * objectsize; index < objects; index++) {
+                element -= objectsize;
+                DTORCALL_COMPLETE(dtor, element);
+            }
+        }
+
+        if (dealloc_func) {
+            if (has_size_t_param) {
+                reinterpret_cast<void (*)(void*, size_t)>(dealloc_func)(header, objects * objectsize + static_cast<long>(sizeof(ArrayHeader)));
+            }
+            else {
+                reinterpret_cast<void (*)(void*)>(dealloc_func)(header);
+            }
+        }
+    }
+}

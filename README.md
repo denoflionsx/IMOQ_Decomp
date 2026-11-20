@@ -50,6 +50,9 @@ Four function records differ in one local each.
 
 All 23,104 compiler-generated literal objects have their retail addresses and sizes.
 The four exception-handler switch tables also have their original compiler numbers.
+Six reconstructed Metrowerks runtime objects, including the exception handler
+and the array construction and destruction routines, reproduce their period
+archive members byte for byte with the original librarian.
 All 7,917 file-scope variables have their retail names, types, linkage and storage,
 and all 215 files emit them in retail order. MSL's
 iostream has all 153 retail types and emits all 63 file-scope variables,
