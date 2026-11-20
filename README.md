@@ -37,8 +37,8 @@ four bytes of COMMON storage. All 577 storage symbols match retail in address,
 size field, binding and type. The compiler numbers differ on 145 private names.
 Among other named object symbols in the load images, 5,086 match in name,
 address, size, binding, type and visibility. A further 24 differ only in their
-compiler-assigned numbers. Five entries have other differences, including
-four vtable bindings. Run `python tools/verify_data.py --list` after a native
+compiler-assigned numbers. The remaining four differ in vtable binding.
+Run `python tools/verify_data.py --list` after a native
 build to see the remaining names and attributes.
 
 The linker emits all 4,612 compilation units and 4,397 line tables in retail order.
@@ -61,8 +61,8 @@ switch tables and the RTTI strings `std::exception` and `exception`. With the
 original librarian, all nine reconstructed Metrowerks runtime objects reproduce
 their complete period archive members, totaling 49,496 bytes. These include both
 exception handlers, RTTI, the array routines and the static initializer and
-destructor chains. Eighteen Sony SDK objects also match their complete archive
-members, including ECOFF debug data, for another 79,117 bytes.
+destructor chains. Twenty Sony SDK objects also match their complete archive
+members, including ECOFF debug data, for another 100,593 bytes.
 All 7,917 file-scope variables have their retail names, types, linkage and storage,
 and all 215 files emit them in retail order. MSL's
 iostream has all 153 retail types and emits all 63 file-scope variables,

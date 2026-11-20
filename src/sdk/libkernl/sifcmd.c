@@ -314,13 +314,17 @@ static int _sceSifCmdIntrHdlr(int channel)
 
 // CACHE 0x18 writes back one 64-byte line
 // Must stay the unit's last function: noreorder stays on
+// The assembly returns directly through the link register.
+#if __GNUC__ >= 3
+__attribute__((noinline))
+#endif
 void sceSifWriteBackDCache(const void* ptr, int size)
 {
     __asm__ volatile(
         ".set noreorder\n\t"
         "lui $25,0xffff\n\t"
         "ori $25,$25,0xffc0\n\t"
-        "blez %1,9f\n\t"
+        "blez %1,last\n\t"
         "addu $10,%0,%1\n\t"
         "and $8,%0,$25\n\t"
         "addiu $10,$10,-1\n\t"
@@ -329,19 +333,19 @@ void sceSifWriteBackDCache(const void* ptr, int size)
         "srl $11,$10,6\n\t"
         "addiu $11,$11,1\n\t"
         "andi $9,$11,7\n\t"
-        "beqz $9,2f\n\t"
+        "beqz $9,eight\n\t"
         "srl $10,$11,3\n"
-        "1:\n"
+        "loop1:\n"
         "sync\n\t"
         "cache 0x18,0($8)\n\t"
         "sync\n\t"
         "addiu $9,$9,-1\n\t"
         "nop\n\t"
-        "bgtz $9,1b\n\t"
+        "bgtz $9,loop1\n\t"
         "addiu $8,$8,64\n"
-        "2:\n"
-        "beqz $10,9f\n"
-        "3:\n"
+        "eight:\n"
+        "beqz $10,last\n"
+        "loop8:\n"
         "addiu $10,$10,-1\n\t"
         "sync\n\t"
         "cache 0x18,0($8)\n\t"
@@ -360,9 +364,9 @@ void sceSifWriteBackDCache(const void* ptr, int size)
         "sync\n\t"
         "cache 0x18,448($8)\n\t"
         "sync\n\t"
-        "bgtz $10,3b\n\t"
+        "bgtz $10,loop8\n\t"
         "addiu $8,$8,512\n"
-        "9:\n"
+        "last:\n"
         "jr $31\n\t"
         "nop"
         : : "r"(ptr), "r"(size) : "$8", "$9", "$10", "$11", "$25", "memory"

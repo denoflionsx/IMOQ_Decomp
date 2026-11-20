@@ -216,7 +216,7 @@ Sony's libraries (the Sony profile) build with the DTL-S13010 SDK's GCC
 `ee-gcc2.9-991111` release. Six files differ: `diei`, `tlbfunc`, `abort`,
 `_free_r` and `fabsf` add a flag, and `modff` takes the 2.96 assembler with R4000
 scheduling. Every unit was compiled with each pinned frontend and assembler:
-the three 2.9 frontends agree on every Sony unit except `sceVu0ApplyMatrix`,
+the three 2.9 frontends agree on every Sony unit except `libvu0.c`,
 and only 2.96 reproduces newlib and `libgcc`. Among the assemblers, the
 DTL-S13010 one is the only one that reproduces every Sony unit (it fills return
 and call delay slots and keeps the floating-compare hazard nop), and the
@@ -228,12 +228,12 @@ dependencies while compiling the input. The 176 C objects record their source fi
 All 188 EE GCC objects, including the twelve preprocessed assembly files, are
 byte-identical on repeat builds in the same checkout. Across different checkout
 paths, 109 objects also record their working directory in `.mdebug`.
-The assembler takes `-mabi=eabi`, as in all three pinned GCC drivers. Thirty
-source files in libdev, libipu, libkernl, libmpeg and libpad use the basenames
+The assembler takes `-mabi=eabi`, as in all three pinned GCC drivers. Thirty-one
+source files in libdev, libipu, libkernl, libmpeg, libpad and libvu0 use the basenames
 recorded in their Sony SDK 2.4.2 archive members. Compiling them in their source
-directories reproduces the archive filenames. Eighteen objects reproduce their
+directories reproduces the archive filenames. Twenty objects reproduce their
 entire archive members, including the symbol tables, relocations and ECOFF debug
-data. These cover 79,117 bytes.
+data. These cover 100,593 bytes.
 EE GCC units have no assembly fallbacks.
 Comparison copies normalize GCC's ELF ABI flags; link copies omit `.mdebug` and
 `.mdebug.eabi64`, which MWLD cannot place. Compiler-only raw objects stay untouched.
@@ -3469,7 +3469,7 @@ identify the following 56 bytes (`one` and `C1` through `C6`) as the next cosine
 object's static constants, distinct from its later literal pool. They link from
 `sdk/libm/__kernel_cos.c` as file-scope statics, outside this unit's C data.
 
-`sdk/libvu0/sceVu0ApplyMatrix.c` reconstructs all 42 VU0 library
+`sdk/libvu0/libvu0.c` reconstructs all 42 VU0 library
 functions, starting from individually generated typed m2c. Interfaces
 follow `libvu0.h` and the
 [SDK declarations](https://github.com/parappadev/parappa2/blob/main/include/rtl/ee/libvu0.h);
@@ -3497,10 +3497,13 @@ the 991111a assembler leaves the slot empty. Its compiler pads each FPU divide
 with the two `nop`s retail has in the projection and shadow matrices, which the
 991111a compiler omits.
 
-The sine coefficient vector and the two-quadword VIF0 reset packet retain
-private scope and 16-byte alignment. Their 48 bytes match retail. The
-reset uses volatile VIF0 registers, the COP2 reset primitive, and aligned
-FIFO writes. The C object owns both tables in its `.data`.
+The assembler declares the four sine coefficients at the local label `S5432`.
+The VIF0 reset packet occupies the following two quadwords. Both are
+16-byte aligned. The 48 data bytes and all seventeen named branch labels
+match retail. Compiling from the source directory, as the SDK makefile does,
+reproduces the entire 13,532-byte `libvu0.o` archive member. On modern GCC,
+inline assembly uses unique label suffixes where a caller can inline a
+second copy of the loop.
 
 The unit links as a complete C unit. The vector and matrix copies, the
 translation and the transpose hold their quadwords in the fixed registers
@@ -3531,6 +3534,11 @@ optional data writeback follows the mode flag, and the caller's option
 word remains intact. Callback registration keeps EE's wrapped eight-byte
 indexing of system command IDs. Dispatch clears that system bit explicitly
 and checks table limits before invoking a nonnull handler.
+
+The four local targets in `sceSifWriteBackDCache` are `loop1`, `eight`,
+`loop8` and `last`. The full 7,944-byte `sifcmd.o` matches its archive
+member. The routine returns directly through the link register, so modern
+GCC must call it out of line.
 
 The receive header is volatile because DMA publishes it through an
 uncached alias. The interrupt handler clears the receive-size byte before

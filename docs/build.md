@@ -78,7 +78,9 @@ Game units that optimize differently say so after their includes:
 
 Original assembly sources, `src/**/*.S`, use the `gas` segment type from
 `tools/splat_ext/`. The `GAS_VERSION` toolchain preprocesses them in assembler
-mode and assembles them. Their objects are normalized and linked
+mode and assembles them. The twelve newlib sources use `-g`, which preserves
+all 78 referenced local branch labels recorded in retail. It also preserves
+six labels declared in those sources that have no branch to them. Their objects are normalized and linked
 like complete GCC units; a segment's `align` sets text alignment the source
 does not record. The native startup unit `src/source/crt0.s` uses the Metrowerks
 R5900 assembler from the pinned 3.0.1 archive. Its original input path, 50 line
@@ -365,7 +367,7 @@ At both displacements, the 140,948 retained MIPS relocation records and 14
 address words written by the linker script account for every changed byte.
 Applying the target displacements to the baseline operands reproduces all
 6,606,720 allocated bytes in each shifted ELF. The check also covers all
-17,399 symbols in the diagnostic link.
+17,421 symbols in the diagnostic link.
 
 `include/types.h` names the types whose retail meaning a current compiler does not share and selects each by
 compiler: `slong`/`ulong` for the EE's 64-bit `long`, `spointer`/`upointer` for an integer that holds an

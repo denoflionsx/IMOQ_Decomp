@@ -49,7 +49,7 @@ MWCC_UNITS = {
     'system/libcc3d': dict(prefix='include/prefix_libcc3d.pch'),
 }
 # EE GCC: Sony libraries use DTL-S13010; newlib and libgcc use 2.96 with the 991111 assembler.
-NEWLIB = dict(compiler='2.96', assembler='2.9-991111', flags='-O2 -G0 -g -fno-builtin')
+NEWLIB = dict(compiler='2.96', assembler='2.9-991111', flags='-O2 -G0 -g -fno-builtin', assembly_flags='-g')
 GCC_UNITS = {
     'sdk/': dict(compiler='2.9-dtls13010', assembler='2.9-dtls13010', assembler_cpu='5900', flags='-O2 -G0'),
     'sdk/libdev/': dict(source_directory=True),
@@ -57,6 +57,7 @@ GCC_UNITS = {
     'sdk/libkernl/': dict(source_directory=True),
     'sdk/libmpeg/': dict(source_directory=True),
     'sdk/libpad/': dict(source_directory=True),
+    'sdk/libvu0/': dict(source_directory=True),
     'sdk/libc/': NEWLIB,
     'sdk/libgcc/': NEWLIB,
     'sdk/libm/': NEWLIB,
@@ -371,7 +372,7 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
             rule = 'ee_gcc'
             profile = GCC_TOOLCHAINS[GAS_VERSION if is_gas else gcc['compiler']]
             assembler_profile = GCC_TOOLCHAINS[GAS_VERSION if is_gas else gcc['assembler']]
-            variables.update(flags='' if is_gas else gcc['flags'], gcc=profile['compiler'], gcc_cpp=profile['cpp'],
+            variables.update(flags=gcc.get('assembly_flags', '') if is_gas else gcc['flags'], gcc=profile['compiler'], gcc_cpp=profile['cpp'],
                              gcc_as=assembler_profile['assembler'], gcc_as_cpu=gcc['assembler_cpu'],
                              source_dir='--source-directory' if gcc.get('source_directory') else '')
             dependencies += [profile['compiler'], profile['cpp'], assembler_profile['assembler'], 'tools/buildtools/ee_gcc.py', 'tools/buildtools/mwcc_run.py']

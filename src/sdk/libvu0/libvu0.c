@@ -14,9 +14,12 @@
 #if __GNUC__ < 3
 #define VU_ACC "ACC"
 #define VU_Q "Q"
+#define VU_LABEL(name) #name
 #else
 #define VU_ACC "$ACC"
 #define VU_Q "$Q"
+// Current GCC can inline a block more than once.
+#define VU_LABEL(name) #name "%="
 #endif
 
 // Reached only from inline assembly; current GCC would drop them
@@ -25,13 +28,6 @@
 #else
 #define ASM_USED __attribute__((used))
 #endif
-
-static float S5432[4] ASM_USED __attribute__((aligned(16))) = {
-    0.0000026018869903055019676685333251953125f,
-    -0.000198074136278592050075531005859375f,
-    0.00833302550017833709716796875f,
-    -0.166666567325592041015625f,
-};
 
 void sceVu0DivVectorXYZ(float v0[4], float v1[4], float q);
 void sceVu0InterVector(float v0[4], float v1[4], float v2[4], float r);
@@ -74,7 +70,7 @@ void sceVu0MulMatrix(float m0[4][4], float m1[4][4], float m2[4][4])
         "lqc2 $vf6,0x20(%1)\n\t"
         "lqc2 $vf7,0x30(%1)\n\t"
         "li $7,4\n"
-        "0:\n"
+        VU_LABEL(_loopMulMatrix) ":\n"
         "lqc2 $vf8,0x0(%2)\n\t"
         "vmulax.xyzw " VU_ACC ",$vf4,$vf8x\n\t"
         "vmadday.xyzw " VU_ACC ",$vf5,$vf8y\n\t"
@@ -84,7 +80,7 @@ void sceVu0MulMatrix(float m0[4][4], float m1[4][4], float m2[4][4])
         "addi $7,$7,-1\n\t"
         "addi %2,%2,0x10\n\t"
         "addi %0,%0,0x10\n\t"
-        "bne $0,$7,0b"
+        "bne $0,$7," VU_LABEL(_loopMulMatrix)
         : : "r"(m0), "r"(m1), "r"(m2) : "$7"
     );
 }
@@ -335,6 +331,14 @@ void sceVu0UnitMatrix(float m[4][4])
     VU_STORE(7, m, 0);
 }
 
+__asm__(
+    ".data\n"
+    ".align 4\n"
+    "S5432:\n"
+    ".word 0x362e9c14, 0xb94fb21f, 0x3c08873e, 0xbe2aaaa4\n"
+    ".text\n"
+);
+
 // In: VF6.x angle, $7 cosine sign. Out: VF4.xy sine/cosine; clears VF5
 static void ASM_USED _sceVu0ecossin(void)
 {
@@ -361,12 +365,12 @@ static void ASM_USED _sceVu0ecossin(void)
         "vsqrt " VU_Q ",$vf7w\n\t"
         "vwaitq\n\t"
         "vaddq.x $vf7,$vf0," VU_Q "\n\t"
-        "bne $7,$0,0f\n\t"
+        "bne $7,$0," VU_LABEL(_ecossin_01) "\n\t"
         "vaddx.x $vf4,$vf5,$vf7x\n\t"
-        "b 1f\n"
-        "0:\n"
+        "b " VU_LABEL(_ecossin_02) "\n"
+        VU_LABEL(_ecossin_01) ":\n"
         "vsubx.x $vf4,$vf5,$vf7x\n"
-        "1:\n"
+        VU_LABEL(_ecossin_02) ":\n"
         : : : "$8"
     );
 }
@@ -378,14 +382,14 @@ void sceVu0RotMatrixZ(float m0[4][4], float m1[4][4], float angle)
         "mtc1 $0,$f0\n\t"
         "c.lt.s %2,$f0\n\t"
         "li.s $f0,1.57079637050628662109e0\n\t"
-        "bc1f 0f\n\t"
+        "bc1f " VU_LABEL(_RotMatrixZ_01) "\n\t"
         "add.s %2,$f0,%2\n\t"
         "li $7,1\n\t"
-        "j 1f\n"
-        "0:\n"
+        "j " VU_LABEL(_RotMatrixZ_02) "\n"
+        VU_LABEL(_RotMatrixZ_01) ":\n"
         "sub.s %2,$f0,%2\n\t"
         "move $7,$0\n"
-        "1:\n"
+        VU_LABEL(_RotMatrixZ_02) ":\n"
         "mfc1 $8,%2\n\t"
         "qmtc2 $8,$vf6\n\t"
         "move $6,$31\n\t"
@@ -402,7 +406,7 @@ void sceVu0RotMatrixZ(float m0[4][4], float m1[4][4], float angle)
         "vsubx.x $vf7,$vf5,$vf4x\n\t"
         "vaddy.y $vf7,$vf5,$vf4y\n\t"
         "li $7,4\n"
-        "2:\n"
+        VU_LABEL(_loopRotMatrixZ) ":\n"
         "lqc2 $vf4,0x0(%1)\n\t"
         "vmulax.xyzw " VU_ACC ",$vf6,$vf4x\n\t"
         "vmadday.xyzw " VU_ACC ",$vf7,$vf4y\n\t"
@@ -412,7 +416,7 @@ void sceVu0RotMatrixZ(float m0[4][4], float m1[4][4], float angle)
         "addi $7,$7,-1\n\t"
         "addi %1,%1,0x10\n\t"
         "addi %0,%0,0x10\n\t"
-        "bne $0,$7,2b"
+        "bne $0,$7," VU_LABEL(_loopRotMatrixZ)
         : : "r"(m0), "r"(m1), "f"(angle) : "$6", "$7", "$8"
     );
 }
@@ -424,14 +428,14 @@ void sceVu0RotMatrixX(float m0[4][4], float m1[4][4], float angle)
         "mtc1 $0,$f0\n\t"
         "c.lt.s %2,$f0\n\t"
         "li.s $f0,1.57079637050628662109e0\n\t"
-        "bc1f 0f\n\t"
+        "bc1f " VU_LABEL(_RotMatrixX_01) "\n\t"
         "add.s %2,$f0,%2\n\t"
         "li $7,1\n\t"
-        "j 1f\n"
-        "0:\n"
+        "j " VU_LABEL(_RotMatrixX_02) "\n"
+        VU_LABEL(_RotMatrixX_01) ":\n"
         "sub.s %2,$f0,%2\n\t"
         "move $7,$0\n"
-        "1:\n"
+        VU_LABEL(_RotMatrixX_02) ":\n"
         "mfc1 $8,%2\n\t"
         "qmtc2 $8,$vf6\n\t"
         "move $6,$31\n\t"
@@ -449,7 +453,7 @@ void sceVu0RotMatrixX(float m0[4][4], float m1[4][4], float angle)
         "vsubx.y $vf8,$vf5,$vf4x\n\t"
         "vaddy.z $vf8,$vf5,$vf4y\n\t"
         "li $7,4\n"
-        "2:\n"
+        VU_LABEL(_loopRotMatrixX) ":\n"
         "lqc2 $vf4,0x0(%1)\n\t"
         "vmulax.xyzw " VU_ACC ",$vf6,$vf4x\n\t"
         "vmadday.xyzw " VU_ACC ",$vf7,$vf4y\n\t"
@@ -459,7 +463,7 @@ void sceVu0RotMatrixX(float m0[4][4], float m1[4][4], float angle)
         "addi $7,$7,-1\n\t"
         "addi %1,%1,0x10\n\t"
         "addi %0,%0,0x10\n\t"
-        "bne $0,$7,2b"
+        "bne $0,$7," VU_LABEL(_loopRotMatrixX)
         : : "r"(m0), "r"(m1), "f"(angle) : "$6", "$7", "$8"
     );
 }
@@ -471,14 +475,14 @@ void sceVu0RotMatrixY(float m0[4][4], float m1[4][4], float angle)
         "mtc1 $0,$f0\n\t"
         "c.lt.s %2,$f0\n\t"
         "li.s $f0,1.57079637050628662109e0\n\t"
-        "bc1f 0f\n\t"
+        "bc1f " VU_LABEL(_RotMatrixY_01) "\n\t"
         "add.s %2,$f0,%2\n\t"
         "li $7,1\n\t"
-        "j 1f\n"
-        "0:\n"
+        "j " VU_LABEL(_RotMatrixY_02) "\n"
+        VU_LABEL(_RotMatrixY_01) ":\n"
         "sub.s %2,$f0,%2\n\t"
         "move $7,$0\n"
-        "1:\n"
+        VU_LABEL(_RotMatrixY_02) ":\n"
         "mfc1 $8,%2\n\t"
         "qmtc2 $8,$vf6\n\t"
         "move $6,$31\n\t"
@@ -496,7 +500,7 @@ void sceVu0RotMatrixY(float m0[4][4], float m1[4][4], float angle)
         "vaddx.x $vf8,$vf5,$vf4x\n\t"
         "vaddy.z $vf8,$vf5,$vf4y\n\t"
         "li $7,4\n"
-        "2:\n"
+        VU_LABEL(_loopRotMatrixY) ":\n"
         "lqc2 $vf4,0x0(%1)\n\t"
         "vmulax.xyzw " VU_ACC ",$vf6,$vf4x\n\t"
         "vmadday.xyzw " VU_ACC ",$vf7,$vf4y\n\t"
@@ -506,7 +510,7 @@ void sceVu0RotMatrixY(float m0[4][4], float m1[4][4], float angle)
         "addi $7,$7,-1\n\t"
         "addi %1,%1,0x10\n\t"
         "addi %0,%0,0x10\n\t"
-        "bne $0,$7,2b"
+        "bne $0,$7," VU_LABEL(_loopRotMatrixY)
         : : "r"(m0), "r"(m1), "f"(angle) : "$6", "$7", "$8"
     );
 }
@@ -655,7 +659,7 @@ void sceVu0RotTransPersN(int v0[][4], float m0[4][4], float v1[][4], int n, int 
         "lqc2 $vf5,0x10(%1)\n\t"
         "lqc2 $vf6,0x20(%1)\n\t"
         "lqc2 $vf7,0x30(%1)\n"
-        "0:\n"
+        VU_LABEL(_rotTPN_loop) ":\n"
         "lqc2 $vf8,0x0(%2)\n\t"
         "vmulax.xyzw " VU_ACC ",$vf4,$vf8x\n\t"
         "vmadday.xyzw " VU_ACC ",$vf5,$vf8y\n\t"
@@ -665,14 +669,14 @@ void sceVu0RotTransPersN(int v0[][4], float m0[4][4], float v1[][4], int n, int 
         "vwaitq\n\t"
         "vmulq.xyz $vf9,$vf9," VU_Q "\n\t"
         "vftoi4.xyzw $vf10,$vf9\n\t"
-        "beqz %4,1f\n\t"
+        "beqz %4," VU_LABEL(_rotTPN) "\n\t"
         "vftoi0.zw $vf10,$vf9\n"
-        "1:\n"
+        VU_LABEL(_rotTPN) ":\n"
         "sqc2 $vf10,0x0(%0)\n\t"
         "addi %3,%3,-1\n\t"
         "addi %2,%2,0x10\n\t"
         "addi %0,%0,0x10\n\t"
-        "bne $0,%3,0b"
+        "bne $0,%3," VU_LABEL(_rotTPN_loop)
         : : "r"(v0), "r"(m0), "r"(v1), "r"(n), "r"(mode)
     );
 }
@@ -696,6 +700,7 @@ void sceVu0RotTransPers(int v0[4], float m0[4][4], float v1[4], int mode)
         VU_OP("vftoi0.zw $vf10,$vf9");
     }
 
+    __asm__ volatile(VU_LABEL(_rotTP) ":" : :);
     VU_STORE(10, v0, 0);
 }
 
@@ -790,7 +795,7 @@ int sceVu0ClipAll(float minv[4], float maxv[4], float ms[4][4], float vm[][4], i
         "lqc2 $vf10,0x0(%2)\n\t"
         "lqc2 $vf11,0x0(%1)\n\t"
         "lqc2 $vf12,0x0(%2)\n"
-        "0:\n"
+        VU_LABEL(loop_clip_all) ":\n"
         "vmulax.xyzw " VU_ACC ",$vf4,$vf8x\n\t"
         "vmadday.xyzw " VU_ACC ",$vf5,$vf8y\n\t"
         "vmaddaz.xyzw " VU_ACC ",$vf6,$vf8z\n\t"
@@ -810,10 +815,10 @@ int sceVu0ClipAll(float minv[4], float maxv[4], float ms[4][4], float vm[][4], i
         "addi %5,%5,-1\n\t"
         "cfc2 %0,$16\n\t"
         "andi %0,%0,0xc0\n\t"
-        "beqz %0,1f\n\t"
-        "bne $0,%5,0b\n\t"
+        "beqz %0," VU_LABEL(end_clip_all) "\n\t"
+        "bne $0,%5," VU_LABEL(loop_clip_all) "\n\t"
         "addi %0,$0,1\n"
-        "1:\n"
+        VU_LABEL(end_clip_all) ":\n"
         : "=r"(ret) : "r"(minv), "r"(maxv), "r"(ms), "r"(vm), "r"(n)
     );
     return ret;
