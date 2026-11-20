@@ -3813,7 +3813,7 @@ also reproduce their function records. Both implicit destructors appear as
 text symbols and have no separate function record in either object.
 All 63 file-scope variables occur in retail order. Of the 153 types, 51 retain
 their relative order. Of the 52 types identified by their file variables, 16
-retain their relative order. The supported January build produces 57 and 11,
+retain their relative order. The supported January build produces 55 and 11,
 respectively.
 
 `copy` and `copy_backward` use `!=` to compare iterators. The Metrowerks
@@ -3824,9 +3824,10 @@ volatile accesses and the source's const qualification. The allocator uses
 global placement new to construct elements, including types with their own
 allocation functions. `fill_n` advances the output iterator before decrementing
 the count, as the period header does. All three calls discard the returned
-iterator. The period header declares a `void` return. Using that declaration
-here reduces the number of iostream types in retail order by complete
-definition from 40 to 39 and by file-variable identity from 16 to 13.
+iterator. The period header declares a `void` return. On the revision that
+restored the iterator advancement, that declaration reduced the number of
+iostream types in retail order by complete definition from 40 to 39 and by
+file-variable identity from 16 to 13.
 The locale implementation and its character
 and conversion facets are defined in `localeimp`, `ctype` and `codecvt`.
 As in the period header, `locale` declares `facet` and `id` and defines both
@@ -3911,6 +3912,15 @@ overflow result with the character traits' end-of-file value before flushing
 the file. Both 328-byte constructors, both 172-byte `sync` methods and both
 208-byte `imbue` methods match the corresponding library functions and
 relocations.
+
+On a failed write, `basic_filebuf::overflow` moves the unwritten characters
+to the front of its buffer. Both specializations call the PS2 library's
+forward-copying `memcpy` at both failure sites, including when the source
+and destination overlap. Hosted builds use `memmove` for this operation.
+Restoring the four archive relocation targets puts three individually
+identifiable iostream types at their exact retail indices, up from one.
+The number in relative order by complete definition changes from 40 to 38.
+
 The vector keeps its allocator and capacity in a compressed pair. On growth,
 insertion records the old position and data pointer, allocates through the
 stored allocator, copies both ranges and releases the old allocation with its
@@ -3941,6 +3951,15 @@ match for 140 of 163 `.text` functions and the `.init` function. Compiling
 the same iostream source alone puts 58 of 153 types in retail order. Compiling
 it after `complex.cpp` and `ios.cpp` raises that to 62. The function and
 line-table results agree in both builds.
+
+The release project lists the seven library sources in the same order as
+the archive. All seven share the same per-file options. Passing the rebuilt
+iostream object through the January librarian changes section alignment
+headers and preserves every section's contents, including the type order.
+In a separate November compile using the untouched `iostream.cpp` and 101
+untouched MSL C++ headers, 43 complete type definitions and 11 types identified
+by file variables retain their relative retail order. The shipped object
+reproduces all 153 definitions and all 52 variable-referenced types in order.
 
 Compiling the reconstructed iostream at its recorded installation paths with
 the November 2001 MWCC 3.0 reproduces 140 of the 163 `.text` bodies and their

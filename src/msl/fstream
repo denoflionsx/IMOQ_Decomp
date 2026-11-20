@@ -330,7 +330,11 @@ typename basic_filebuf<charT, traits>::int_type basic_filebuf<charT, traits>::ov
         for (charT* p = this->pbase(); p < this->pptr(); ++p) {
             if (traits::eq_int_type(write1(*p), traits::eof())) {
                 if (p > this->pbase()) {
+#if (defined(__MWERKS__) && defined(__MIPS_PSX2__)) || (defined(_MIPS_ARCH_R5900) && !__STDC_HOSTED__)
+                    memcpy(this->pbase(), p, (this->pptr() - p) * sizeof(charT));
+#else
                     memmove(this->pbase(), p, (this->pptr() - p) * sizeof(charT));
+#endif
                     this->pbump(static_cast<int>(this->pbase() - p));
                 }
                 return traits::eof();
@@ -346,7 +350,11 @@ typename basic_filebuf<charT, traits>::int_type basic_filebuf<charT, traits>::ov
         for (charT* p = this->pbase(); p < this->pptr(); ++p) {
             if (traits::eq_int_type(write2(n, *p), traits::eof())) {
                 if (p > this->pbase()) {
+#if (defined(__MWERKS__) && defined(__MIPS_PSX2__)) || (defined(_MIPS_ARCH_R5900) && !__STDC_HOSTED__)
+                    memcpy(this->pbase(), p, (this->pptr() - p) * sizeof(charT));
+#else
                     memmove(this->pbase(), p, (this->pptr() - p) * sizeof(charT));
+#endif
                     this->pbump(static_cast<int>(this->pbase() - p));
                 }
                 return traits::eof();
