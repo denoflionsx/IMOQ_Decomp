@@ -1798,10 +1798,10 @@ Writing both selections as conditional expressions preserves the full local
 record, including the ring-buffer pointer's position and register.
 
 All 4,612 compilation units and 4,397 line tables appear in retail order, and
-each line table starts at its retail PC. Thirty-four tables match byte for byte.
+each line table starts at its retail PC. Forty-three tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 584 tables match.
+the zero end marker. Under that comparison, 587 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
@@ -1814,9 +1814,14 @@ absolute source lines. The lens flare constructor creates all six sprites
 before setting their render state. The destructor deletes them in a one-line
 loop.
 
-In `EVENTAREAB0`, the object and floor drawing passes both return after
-queuing the texture upload. Those two methods, `SwitchLayer`, `Draw` and
-`NextStage` reproduce every row address, column and relative line number.
+All nine `EVENTAREAB0` methods reproduce their complete retail line tables,
+covering 309 rows. In the constructor, one assignment clears two movement
+flags. In `DrawBG`, the two local vectors precede the static texture offset
+in the source. Initializing that offset to zero lets MWCC generate the
+one-byte guard recorded in retail. The two vector literals, the offset and
+its guard now receive their compiler names in retail order. Thirteen literals
+whose numbers already differed from retail receive new numbers. All 497
+relocations in the object's allocated sections retain their targets and offsets.
 
 `WORLD_MAN::SetActiveLayer`, `Get3DPos` and `Get2DMapInfo` each return after
 their switch. Their complete line tables match up to a constant source-line
