@@ -2804,17 +2804,12 @@ void BOOK::Disp03()
     if (!isSubWinOpen) {
         y += 60;
         tradeNum = 0;
-        for (i = 0; i < 67; i++) {
-            tradeNum += charData[i].tradeNum;
-        }
+        for (i = 0; i < 67; i++) tradeNum += charData[i].tradeNum;
 
         for (i = 0; i < scrollInfo.pageIndexNum; i++) {
-            ccKanji*& message = ListMessages(this)[i]; // FAKEMATCH: keeps the slot across draw calls
-            message->SetDrawPos(x, y);
+            ccKanji*& message = ListMessages(this)[i]; message->SetDrawPos(x, y); // FAKEMATCH: keeps the slot across draw calls
             message->SetColor(7);
-            if (charData[i + scrollInfo.pageTop].isFriend == -1) {
-                message->SetColor(16);
-            }
+            if (charData[i + scrollInfo.pageTop].isFriend == -1) message->SetColor(16);
 
             if (sel == 2 && scrollInfo.allIndex == i + scrollInfo.pageTop) {
                 curX = x;
@@ -2826,9 +2821,7 @@ void BOOK::Disp03()
             message->Disp(s1);
             msg[i + scrollInfo.pageIndexNum]->SetDrawPos(x, y);
             msg[i + scrollInfo.pageIndexNum]->SetColor(7);
-            if (charData[i + scrollInfo.pageTop].isFriend == -1) {
-                msg[i + scrollInfo.pageIndexNum]->SetColor(16);
-            }
+            if (charData[i + scrollInfo.pageTop].isFriend == -1) msg[i + scrollInfo.pageIndexNum]->SetColor(16);
 
             sprintf(s0, "%.2d:                       %2d", i + scrollInfo.pageTop + 1, charData[i + scrollInfo.pageTop].tradeNum);
             strcpy(s1, (char*)s0);
@@ -2848,9 +2841,8 @@ void BOOK::Disp03()
         }
 
         msg[scrollInfo.pageIndexNum * 2]->SetDrawPos(x, y);
-        if (countOver) {
+        if (countOver)
             msg[scrollInfo.pageIndexNum * 2]->SetColor(18);
-        }
         else {
             msg[scrollInfo.pageIndexNum * 2]->SetColor(7);
         }
@@ -2858,9 +2850,8 @@ void BOOK::Disp03()
         msg[scrollInfo.pageIndexNum * 2]->Disp(bookCharList);
         num = 0;
         msg[scrollInfo.pageIndexNum * 2 + 1]->SetDrawPos(x + ccKanjiStrWidth(bookTradeTotal, 0) + num, y);
-        if (countOver) {
+        if (countOver)
             msg[scrollInfo.pageIndexNum * 2 + 1]->SetColor(18);
-        }
         else {
             msg[scrollInfo.pageIndexNum * 2 + 1]->SetColor(7);
         }
@@ -2890,9 +2881,7 @@ void BOOK::Disp03()
 
         if (!countOver) {
             if (volumeNum == 4) {
-                if (CharComplete(charData) == 999999999) {
-                    checkValue[2] = 999999999;
-                }
+                if (CharComplete(charData) == 999999999) checkValue[2] = 999999999;
             }
         }
 
@@ -2904,25 +2893,21 @@ void BOOK::Disp03()
         checkValue[1] = CheckBookLimit(1, tradeNum);
         if (!countOver) {
             if (volumeNum == 4) {
-                if (TradeComplete(charData) == 999999999) {
-                    checkValue[3] = 999999999;
-                }
+                if (TradeComplete(charData) == 999999999) checkValue[3] = 999999999;
             }
         }
 
         msg[scrollInfo.pageIndexNum * 2 + 2]->SetDrawPos(x, y + 20);
-        if (countOver) {
+        if (countOver)
             msg[scrollInfo.pageIndexNum * 2 + 2]->SetColor(18);
-        }
         else {
             msg[scrollInfo.pageIndexNum * 2 + 2]->SetColor(7);
         }
 
         msg[scrollInfo.pageIndexNum * 2 + 2]->Disp(bookTradeTotal);
         msg[scrollInfo.pageIndexNum * 2 + 3]->SetDrawPos(x + ccKanjiStrWidth(bookTradeTotal, 0) + 24, y + 20);
-        if (countOver) {
+        if (countOver)
             msg[scrollInfo.pageIndexNum * 2 + 3]->SetColor(18);
-        }
         else {
             msg[scrollInfo.pageIndexNum * 2 + 3]->SetColor(7);
         }
@@ -2992,15 +2977,13 @@ void BOOK::Disp03()
         for (i = 0; i < 8; i++) {
             msg[i + 4]->SetDrawPos(x, y);
             msg[i + 4]->SetColor(7);
-            if (charData[now].item[i].id != -1) {
+            if (charData[now].item[i].id != -1)
                 msg[i + 4]->Disp(ccGetItemName(&charData[now].item[i]));
-            }
 
             msg[i + 12]->SetDrawPos(x + 140, y);
             msg[i + 12]->SetColor(7);
-            if (charData[now].item[i + 8].id != -1) {
+            if (charData[now].item[i + 8].id != -1)
                 msg[i + 12]->Disp(ccGetItemName(&charData[now].item[i + 8]));
-            }
 
             y += 20;
         }
@@ -3078,12 +3061,9 @@ void BOOK::Disp04()
     if (!isSubWinOpen) {
         y += 40;
         for (i = 1; i < scrollInfo.pageIndexNum + 1; i++) {
-            ccKanji*& message = ListMessages(this)[i]; // FAKEMATCH: keeps the slot across draw calls
-            message->SetDrawPos(x, y);
+            ccKanji*& message = ListMessages(this)[i]; message->SetDrawPos(x, y); // FAKEMATCH: keeps the slot across draw calls
             message->SetColor(7);
-            if (!enemyData[i + scrollInfo.pageTop - 1].killCnt) {
-                message->SetColor(16);
-            }
+            if (!enemyData[i + scrollInfo.pageTop - 1].killCnt) { message->SetColor(16); }
 
             if (sel == 1 && scrollInfo.allIndex == i - 1 + scrollInfo.pageTop) {
                 curX = x;
@@ -3094,9 +3074,7 @@ void BOOK::Disp04()
             message->Disp(s0);
             msg[i + scrollInfo.pageIndexNum]->SetDrawPos(x, y);
             msg[i + scrollInfo.pageIndexNum]->SetColor(7);
-            if (!enemyData[i + scrollInfo.pageTop - 1].killCnt) {
-                msg[i + scrollInfo.pageIndexNum]->SetColor(16);
-            }
+            if (!enemyData[i + scrollInfo.pageTop - 1].killCnt) { msg[i + scrollInfo.pageIndexNum]->SetColor(16); }
 
             sprintf(s0, "%.3d:                      %2d", i + scrollInfo.pageTop, enemyData[i + scrollInfo.pageTop - 1].killCnt);
             strcpy(s1, (char*)s0);
@@ -3113,9 +3091,7 @@ void BOOK::Disp04()
         killNum = EnemyComplete(enemyData);
         checkValue[1] = EnemyComplete(enemyData);
         msg[0]->SetDrawPos(x, y);
-        if (!countOver) {
-            msg[0]->SetColor(7);
-        }
+        if (!countOver) { msg[0]->SetColor(7); }
         else {
             msg[0]->SetColor(18);
         }
@@ -3261,9 +3237,7 @@ void BOOK::Disp04()
                 category = enemyTbl[now].param.item[i] & 0xFFFF0000;
                 msg[i + 13]->Disp(ccGetItemName(category >> 16, id));
             }
-            else if (i == 0) {
-                msg[i + 13]->Disp(bookNothing);
-            }
+            else if (i == 0) { msg[i + 13]->Disp(bookNothing); }
 
             y += 20;
         }
@@ -3282,8 +3256,7 @@ void BOOK::Disp04()
             msg[16]->Disp(bookEnemyWeak0);
         }
         else if (enemyTbl[now].param.pDefPP < enemyTbl[now].param.mDefPP) {
-            msg[16]->Disp(bookEnemyWeak1);
-        }
+            msg[16]->Disp(bookEnemyWeak1); }
         else {
             msg[16]->Disp(bookEnemyWeak2);
         }

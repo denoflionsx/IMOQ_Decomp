@@ -1066,6 +1066,12 @@ statement the back end deleted.
 Both pages take the message array through `ListMessages`. Each first-column
 slot is held by reference across the draw calls. This reproduces the register
 and operand order. Each reference adds one local to DWARF (`FAKEMATCH`).
+The slot binding and first `SetDrawPos` call occupy the same source line.
+The character page emits all 160 retail row addresses in order and the monster
+page emits all 198. Moving the first column of each page into an inline helper
+recovers both local-variable records and the same instructions. That version
+loses nine of the character page's retail addresses and seven of the monster
+page's.
 The last sub-window origin is spelled `BOOK_WIN_X(type) + 28` in `Disp03` and
 `ListY(type)` in `Disp04`. `Disp04`'s five-digit arm keeps a dead store
 (`FAKEMATCH`) for the bare compare.
@@ -1075,7 +1081,7 @@ the call to `DispMsg` on one retail line. `DispBookHelp` reproduces those
 boundaries. The help and selection checks have separate line addresses where
 the pages nest those conditions. `Disp04` masks the high half of the item word
 into `category` and shifts it when passing it to `ccGetItemName`. These source
-forms reproduce all 1,033 retail row addresses, with 84 additional rows.
+forms reproduce all 1,033 retail row addresses, with 63 additional rows.
 
 Retail's `FIREFLY2` destructor contains nine copies of its recursive body before
 the remaining destructor call, as depth 8 produces (`smart` gives two), without an
