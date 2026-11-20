@@ -36,8 +36,9 @@ MWCC_DEFAULT = dict(version='3.0.1', flags='-O2,p -inline auto,level=8', prefix=
 # Retail's data symbols: MWCC units drop external data the link stripped.
 RETAIL_DATA = 'build/retail_data.txt'
 MWCC_UNITS = {
-    'mw/': dict(version='3.0', prefix=None, flags='-O3,p -inline on,deferred -sdatathreshold 0 -RTTI on -pragma "tailcall off" -sym off'),
+    'mw/': dict(version='3.0', prefix=None, flags='-O3,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -pragma "tailcall off" -sym off'),
     'mw/MWRTTI': dict(flags='-O3,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -wchar_t on -pragma "tailcall off" -sym off'),
+    'mw/ExceptionHandler': dict(flags='-O4,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -wchar_t on -pragma "tailcall off" -sym off'),
     'mw/gcc_wrapper': dict(version='3.0.1', flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
     # Metrowerks built MSL against newlib 1.8's headers.
     'msl/': dict(version='3.0', prefix=None, flags='-O4,p -inline auto,level=8 -RTTI on -Cpp_exceptions on -wchar_t on -DNEWLIB_1_8'),
@@ -446,7 +447,8 @@ def modern_layout(by_target):
     text, data, bss = '.text .text.*', '.rodata .rodata.* .data .data.* .sdata .sdata.* .vutext .vudata', '.sbss .sbss.* .bss .bss.* COMMON'
     init = '.init_array .init_array.* .ctors .ctors.*'
     iostream = 'build/modern/src/msl/iostream.cpp.o'
-    gc_objects = {iostream, 'build/modern/src/mw/MWRTTI.cpp.o', 'build/modern/src/source/mwUtils_PS2.c.o'}
+    gc_objects = {iostream, 'build/modern/src/mw/MWRTTI.cpp.o', 'build/modern/src/mw/NMWException.cpp.o',
+                  'build/modern/src/source/mwUtils_PS2.c.o'}
 
     def place(objects, sections):
         entries = []
@@ -509,7 +511,7 @@ def build_modern(ninja, sources):
                   and unit_settings(MWCC_UNITS, unit, MWCC_DEFAULT)['prefix'])
         exceptions = unit.startswith('msl/') or unit == 'mw/MWRTTI'
         extra_flags = ' -fexceptions' if exceptions else ''
-        if exceptions or unit == 'source/mwUtils_PS2':
+        if exceptions or unit in ('mw/NMWException', 'source/mwUtils_PS2'):
             extra_flags += ' -ffunction-sections -fdata-sections'
         ninja.build(obj, 'modern_cc', str(src), implicit=['include/labels.inc', 'include/gte_macros.inc'],
                     variables={'compiler': MODERN_COMPILERS[src.suffix.lower()] + extra_flags + (f' -include {prefix}' if prefix else '')})

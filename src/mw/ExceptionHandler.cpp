@@ -1,40 +1,54 @@
+#include "newlib_stdlib.h"
 #include "ExceptionHandler.h"
-
-static inline unsigned int ReadUnalignedWord(const char* p)
-{
-    const unsigned char* bytes = (const unsigned char*)p;
-
-    return bytes[0] | (bytes[1] << 8) | (bytes[2] << 16) | (bytes[3] << 24);
-}
-
-static inline unsigned char CurrentAction(ActionIterator* iterator)
-{
-    return iterator->info.action ? *(unsigned char*)iterator->info.action & 31 : 0;
-}
+#include "msl/exception"
 
 enum {
     SKIP = 0,
-    APPLY = 1,
-    REGPTR = 0x20,
-    REGCOND = 0x40,
-    EXACTION_MASK = 31,
-    EXACTION_ENDBIT = 0x80
+    APPLY = 1
 };
 
 typedef void (*DeleteFunc)(void*);
-typedef unsigned char exaction_type;
-typedef char local_cond_type;
-typedef char vbase_ctor_arg_type;
 
-static inline char* DecodeAddress(char* p, void** result)
+struct ex_catchblock {
+    const char* type;
+    unsigned int target;
+    int catchOffset;
+};
+
+inline void DecodeCatchBlock(char* data, ex_catchblock* block)
 {
-    upointer address = ReadUnalignedWord(p);
-
-    *result = (void*)address;
-    return p + 4;
+    data = __DecodeAddress(data + sizeof(exaction_type), (void**)&block->type);
+    block->type = block->type ? __Relocate(block->type) : 0;
+    data = __DecodeUnsignedNumber(data, &block->target);
+    data = __DecodeSignedNumber(data, &block->catchOffset);
 }
 
-static inline void Branch(ExceptionInfo* info)
+struct ex_activecatchblock {
+    int catchOffset;
+};
+
+inline void DecodeActiveCatchBlock(char* data, ex_activecatchblock* block)
+{
+    data += sizeof(exaction_type);
+    data = __DecodeSignedNumber(data, &block->catchOffset);
+}
+
+struct ex_specification {
+    unsigned int count;
+    unsigned int target;
+    int catchOffset;
+    char* specs;
+};
+
+inline void DecodeSpecification(char* data, ex_specification* block)
+{
+    data = __DecodeUnsignedNumber(data + sizeof(exaction_type), &block->count);
+    data = __DecodeUnsignedNumber(data, &block->target);
+    data = __DecodeSignedNumber(data, &block->catchOffset);
+    block->specs = data;
+}
+
+inline void Branch(ExceptionInfo* info, ThrowContext*)
 {
     int offset;
 
@@ -42,7 +56,7 @@ static inline void Branch(ExceptionInfo* info)
     info->action += offset;
 }
 
-static inline void DestroyLocal(int apply, ExceptionInfo* info, ThrowContext* context)
+inline void DestroyLocal(int apply, ExceptionInfo* info, ThrowContext* context)
 {
     char* ap = info->action;
     int local;
@@ -50,16 +64,16 @@ static inline void DestroyLocal(int apply, ExceptionInfo* info, ThrowContext* co
 
     ap += sizeof(exaction_type);
     ap = __DecodeSignedNumber(ap, &local);
-    dtor = (void*)(((unsigned char*)ap)[0] | (((unsigned char*)ap)[1] << 8) | (((unsigned char*)ap)[2] << 16) | (((unsigned char*)ap)[3] << 24));
+    ap = __DecodeAddress(ap, &dtor);
 
     if (apply) {
         DTORCALL_COMPLETE(dtor, (context->frame + local));
     }
 
-    info->action = ap + 4;
+    info->action = ap;
 }
 
-static inline void DestroyLocalCond(int apply, ExceptionInfo* info, ThrowContext* context)
+inline void DestroyLocalCond(int apply, ExceptionInfo* info, ThrowContext* context)
 {
     char* ap = info->action;
     int regcond;
@@ -71,7 +85,7 @@ static inline void DestroyLocalCond(int apply, ExceptionInfo* info, ThrowContext
     ap += sizeof(exaction_type);
     ap = __DecodeSignedNumber(ap, &cond);
     ap = __DecodeSignedNumber(ap, &local);
-    ap = DecodeAddress(ap, &dtor);
+    ap = __DecodeAddress(ap, &dtor);
 
     if (apply) {
         if (regcond) {
@@ -89,7 +103,7 @@ static inline void DestroyLocalCond(int apply, ExceptionInfo* info, ThrowContext
     info->action = ap;
 }
 
-static inline void DestroyLocalPointer(int apply, ExceptionInfo* info, ThrowContext* context)
+inline void DestroyLocalPointer(int apply, ExceptionInfo* info, ThrowContext* context)
 {
     char* ap = info->action;
     int regptr;
@@ -100,7 +114,7 @@ static inline void DestroyLocalPointer(int apply, ExceptionInfo* info, ThrowCont
     regptr = *(exaction_type*)ap & REGPTR;
     ap += sizeof(exaction_type);
     ap = __DecodeSignedNumber(ap, &ptr);
-    ap = DecodeAddress(ap, &dtor);
+    ap = __DecodeAddress(ap, &dtor);
 
     if (apply) {
         if (regptr) {
@@ -116,7 +130,7 @@ static inline void DestroyLocalPointer(int apply, ExceptionInfo* info, ThrowCont
     info->action = ap;
 }
 
-static inline void DestroyLocalArray(int apply, ExceptionInfo* info, ThrowContext* context)
+inline void DestroyLocalArray(int apply, ExceptionInfo* info, ThrowContext* context)
 {
     char* ap = info->action;
     int array;
@@ -128,7 +142,7 @@ static inline void DestroyLocalArray(int apply, ExceptionInfo* info, ThrowContex
     ap = __DecodeSignedNumber(ap, &array);
     ap = __DecodeUnsignedNumber(ap, &nelements);
     ap = __DecodeUnsignedNumber(ap, &elemsize);
-    ap = DecodeAddress(ap, &dtor);
+    ap = __DecodeAddress(ap, &dtor);
 
     if (apply) {
         arrayptr = (char*)(context->frame + array);
@@ -141,7 +155,7 @@ static inline void DestroyLocalArray(int apply, ExceptionInfo* info, ThrowContex
     info->action = ap;
 }
 
-static inline void DestroyBase(int apply, ExceptionInfo* info, ThrowContext* context)
+inline void DestroyBase(int apply, ExceptionInfo* info, ThrowContext* context)
 {
     char* ap = info->action;
     int regptr;
@@ -153,7 +167,7 @@ static inline void DestroyBase(int apply, ExceptionInfo* info, ThrowContext* con
     ap += sizeof(exaction_type);
     ap = __DecodeSignedNumber(ap, &ptr);
     ap = __DecodeSignedNumber(ap, &offset);
-    ap = DecodeAddress(ap, &dtor);
+    ap = __DecodeAddress(ap, &dtor);
 
     if (apply) {
         if (regptr) {
@@ -169,7 +183,7 @@ static inline void DestroyBase(int apply, ExceptionInfo* info, ThrowContext* con
     info->action = ap;
 }
 
-static inline void DestroyMember(int apply, ExceptionInfo* info, ThrowContext* context)
+inline void DestroyMember(int apply, ExceptionInfo* info, ThrowContext* context)
 {
     char* ap = info->action;
     int regptr;
@@ -181,7 +195,7 @@ static inline void DestroyMember(int apply, ExceptionInfo* info, ThrowContext* c
     ap += sizeof(exaction_type);
     ap = __DecodeSignedNumber(ap, &ptr);
     ap = __DecodeSignedNumber(ap, &offset);
-    ap = DecodeAddress(ap, &dtor);
+    ap = __DecodeAddress(ap, &dtor);
 
     if (apply) {
         if (regptr) {
@@ -197,7 +211,7 @@ static inline void DestroyMember(int apply, ExceptionInfo* info, ThrowContext* c
     info->action = ap;
 }
 
-static inline void DestroyMemberCond(int apply, ExceptionInfo* info, ThrowContext* context)
+inline void DestroyMemberCond(int apply, ExceptionInfo* info, ThrowContext* context)
 {
     char* ap = info->action;
     int regptr, regcond;
@@ -212,7 +226,7 @@ static inline void DestroyMemberCond(int apply, ExceptionInfo* info, ThrowContex
     ap = __DecodeSignedNumber(ap, &cond);
     ap = __DecodeSignedNumber(ap, &ptr);
     ap = __DecodeSignedNumber(ap, &offset);
-    ap = DecodeAddress(ap, &dtor);
+    ap = __DecodeAddress(ap, &dtor);
 
     if (apply) {
         if (regcond) {
@@ -237,7 +251,7 @@ static inline void DestroyMemberCond(int apply, ExceptionInfo* info, ThrowContex
     info->action = ap;
 }
 
-static inline void DestroyMemberArray(int apply, ExceptionInfo* info, ThrowContext* context)
+inline void DestroyMemberArray(int apply, ExceptionInfo* info, ThrowContext* context)
 {
     char* ap = info->action;
     int regptr;
@@ -252,7 +266,7 @@ static inline void DestroyMemberArray(int apply, ExceptionInfo* info, ThrowConte
     ap = __DecodeSignedNumber(ap, &offset);
     ap = __DecodeUnsignedNumber(ap, &nelements);
     ap = __DecodeUnsignedNumber(ap, &elemsize);
-    ap = DecodeAddress(ap, &dtor);
+    ap = __DecodeAddress(ap, &dtor);
 
     if (apply) {
         if (regptr) {
@@ -271,7 +285,7 @@ static inline void DestroyMemberArray(int apply, ExceptionInfo* info, ThrowConte
     info->action = ap;
 }
 
-static inline void DeletePointer(int apply, ExceptionInfo* info, ThrowContext* context)
+inline void DeletePointer(int apply, ExceptionInfo* info, ThrowContext* context)
 {
     char* ap = info->action;
     int ptr;
@@ -282,7 +296,7 @@ static inline void DeletePointer(int apply, ExceptionInfo* info, ThrowContext* c
     regptr = *(exaction_type*)ap & REGPTR;
     ap += sizeof(exaction_type);
     ap = __DecodeSignedNumber(ap, &ptr);
-    ap = DecodeAddress(ap, &deletefunc);
+    ap = __DecodeAddress(ap, &deletefunc);
 
     if (apply) {
         if (regptr) {
@@ -298,7 +312,7 @@ static inline void DeletePointer(int apply, ExceptionInfo* info, ThrowContext* c
     info->action = ap;
 }
 
-static inline void DeletePointerCond(int apply, ExceptionInfo* info, ThrowContext* context)
+inline void DeletePointerCond(int apply, ExceptionInfo* info, ThrowContext* context)
 {
     char* ap = info->action;
     int cond, ptr;
@@ -312,7 +326,7 @@ static inline void DeletePointerCond(int apply, ExceptionInfo* info, ThrowContex
     ap += sizeof(exaction_type);
     ap = __DecodeSignedNumber(ap, &cond);
     ap = __DecodeSignedNumber(ap, &ptr);
-    ap = DecodeAddress(ap, &deletefunc);
+    ap = __DecodeAddress(ap, &deletefunc);
 
     if (apply) {
         if (regcond) {
@@ -337,7 +351,7 @@ static inline void DeletePointerCond(int apply, ExceptionInfo* info, ThrowContex
     info->action = ap;
 }
 
-static inline void ActiveCatchBlock(int apply, ExceptionInfo* info, ThrowContext* context)
+inline void ActiveCatchBlock(int apply, ExceptionInfo* info, ThrowContext* context)
 {
     char* ap = info->action;
     int cinfo_ref;
@@ -361,7 +375,7 @@ static inline void ActiveCatchBlock(int apply, ExceptionInfo* info, ThrowContext
     info->action = ap;
 }
 
-static inline void SkipCatchBlock(ExceptionInfo* info)
+inline void CatchBlock(int apply, ExceptionInfo* info, ThrowContext*)
 {
     char* p = info->action;
     char* type;
@@ -369,13 +383,17 @@ static inline void SkipCatchBlock(ExceptionInfo* info)
     int offset;
 
     p += 1;
-    p = DecodeAddress(p, (void**)&type);
+    p = __DecodeAddress(p, (void**)&type);
     p = __DecodeUnsignedNumber(p, &target);
     p = __DecodeSignedNumber(p, &offset);
+    if (apply) {
+        // __ThrowHandler establishes the catch. This action only advances the cursor.
+    }
+
     info->action = p;
 }
 
-static inline void SkipSpecification(ExceptionInfo* info)
+inline void Specification(int apply, ExceptionInfo* info, ThrowContext*)
 {
     char* p = info->action;
     unsigned int count, target;
@@ -384,22 +402,26 @@ static inline void SkipSpecification(ExceptionInfo* info)
     p = __DecodeUnsignedNumber(p + 1, &count);
     p = __DecodeUnsignedNumber(p, &target);
     p = __DecodeSignedNumber(p, &offset);
-    info->action = p + count * 4;
+    p += count * sizeof(char*);
+    if (apply) {
+        // Handler selection checks the specification. This action only advances the cursor.
+    }
+
+    info->action = p;
 }
 
-static inline ExceptionRecord* BinarySearch(ExceptionRecord* table, unsigned int count, char* pc)
+static ExceptionTableIndex* BinarySearch(ExceptionTableIndex* table, unsigned int count, char* pc)
 {
     int low = 0;
     int middle;
     int high = count - 1;
 
     while (low <= high) {
-        middle = (low + high) >> 1;
-        ExceptionRecord* record = &table[middle];
-        if (pc < record->start) {
+        ExceptionTableIndex* record = &table[middle = (low + high) >> 1];
+        if (pc < record->function_address) {
             high = middle - 1;
         }
-        else if (pc > record->start + (record->length & ~1)) {
+        else if (pc > record->function_address + (record->function_size & ~1)) {
             low = middle + 1;
         }
         else {
@@ -412,7 +434,7 @@ static inline ExceptionRecord* BinarySearch(ExceptionRecord* table, unsigned int
 
 static void FindExceptionRecord(char* pc, ExceptionInfo* info)
 {
-    ExceptionRecord* record;
+    ExceptionTableIndex* record;
     char* data;
     unsigned int position, currentPC, gap, size, offset;
 
@@ -427,15 +449,15 @@ static void FindExceptionRecord(char* pc, ExceptionInfo* info)
         return;
     }
 
-    if (record->length & 1) {
-        info->unwind = (char*)&record->unwind;
+    if (record->function_size & 1) {
+        info->unwind = (char*)&record->exception_table;
     }
     else {
-        info->unwind = record->unwind;
+        info->unwind = __Relocate(record->exception_table);
     }
 
-    info->function = record->start;
-    position = pc - record->start;
+    info->function = record->function_address;
+    position = pc - record->function_address;
     data = __SkipUnwindInfo(info->unwind);
     for (currentPC = 0;;) {
         data = __DecodeUnsignedNumber(data, &gap);
@@ -459,6 +481,11 @@ static void FindExceptionRecord(char* pc, ExceptionInfo* info)
     info->action = info->unwind + offset;
 }
 
+static unsigned char CurrentAction(const ActionIterator* iterator)
+{
+    return iterator->info.action ? *(unsigned char*)iterator->info.action & EXACTION_MASK : EXACTION_ENDOFLIST;
+}
+
 static unsigned char NextAction(ActionIterator* iterator)
 {
     ExceptionInfo* info = &iterator->info;
@@ -479,44 +506,44 @@ static unsigned char NextAction(ActionIterator* iterator)
         }
         else {
             switch (*(unsigned char*)info->action & EXACTION_MASK) {
-            case 2:
+            case EXACTION_DESTROYLOCAL:
                 DestroyLocal(SKIP, info, context);
                 break;
-            case 3:
+            case EXACTION_DESTROYLOCALCOND:
                 DestroyLocalCond(SKIP, info, context);
                 break;
-            case 4:
+            case EXACTION_DESTROYLOCALPOINTER:
                 DestroyLocalPointer(SKIP, info, context);
                 break;
-            case 5:
+            case EXACTION_DESTROYLOCALARRAY:
                 DestroyLocalArray(SKIP, info, context);
                 break;
-            case 6:
+            case EXACTION_DESTROYBASE:
                 DestroyBase(SKIP, info, context);
                 break;
-            case 7:
+            case EXACTION_DESTROYMEMBER:
                 DestroyMember(SKIP, info, context);
                 break;
-            case 8:
+            case EXACTION_DESTROYMEMBERCOND:
                 DestroyMemberCond(SKIP, info, context);
                 break;
-            case 9:
+            case EXACTION_DESTROYMEMBERARRAY:
                 DestroyMemberArray(SKIP, info, context);
                 break;
-            case 10:
+            case EXACTION_DELETEPOINTER:
                 DeletePointer(SKIP, info, context);
                 break;
-            case 11:
+            case EXACTION_DELETEPOINTERCOND:
                 DeletePointerCond(SKIP, info, context);
                 break;
-            case 12:
-                SkipCatchBlock(info);
+            case EXACTION_CATCHBLOCK:
+                CatchBlock(SKIP, info, context);
                 break;
-            case 13:
+            case EXACTION_ACTIVECATCHBLOCK:
                 ActiveCatchBlock(SKIP, info, context);
                 break;
-            case 15:
-                SkipSpecification(info);
+            case EXACTION_SPECIFICATION:
+                Specification(SKIP, info, context);
                 break;
             default:
                 std::terminate();
@@ -524,8 +551,8 @@ static unsigned char NextAction(ActionIterator* iterator)
             }
         }
 
-        while ((action = *(unsigned char*)info->action & EXACTION_MASK) == 1) {
-            Branch(info);
+        while ((action = *(unsigned char*)info->action & EXACTION_MASK) == EXACTION_BRANCH) {
+            Branch(info, context);
         }
 
         return action;
@@ -534,6 +561,9 @@ static unsigned char NextAction(ActionIterator* iterator)
 
 static void UnwindStack(ThrowContext* context, ExceptionInfo* info, char* handler)
 {
+#ifdef __MWERKS__
+#pragma exception_terminate
+#endif
     unsigned char action;
 
     for (;;) {
@@ -551,55 +581,55 @@ static void UnwindStack(ThrowContext* context, ExceptionInfo* info, char* handle
 
         action = *(unsigned char*)info->action;
         switch (action & EXACTION_MASK) {
-        case 1:
-            Branch(info);
+        case EXACTION_BRANCH:
+            Branch(info, context);
             break;
-        case 2:
+        case EXACTION_DESTROYLOCAL:
             DestroyLocal(APPLY, info, context);
             break;
-        case 3:
+        case EXACTION_DESTROYLOCALCOND:
             DestroyLocalCond(APPLY, info, context);
             break;
-        case 4:
+        case EXACTION_DESTROYLOCALPOINTER:
             DestroyLocalPointer(APPLY, info, context);
             break;
-        case 5:
+        case EXACTION_DESTROYLOCALARRAY:
             DestroyLocalArray(APPLY, info, context);
             break;
-        case 6:
+        case EXACTION_DESTROYBASE:
             DestroyBase(APPLY, info, context);
             break;
-        case 7:
+        case EXACTION_DESTROYMEMBER:
             DestroyMember(APPLY, info, context);
             break;
-        case 8:
+        case EXACTION_DESTROYMEMBERCOND:
             DestroyMemberCond(APPLY, info, context);
             break;
-        case 9:
+        case EXACTION_DESTROYMEMBERARRAY:
             DestroyMemberArray(APPLY, info, context);
             break;
-        case 10:
+        case EXACTION_DELETEPOINTER:
             DeletePointer(APPLY, info, context);
             break;
-        case 11:
+        case EXACTION_DELETEPOINTERCOND:
             DeletePointerCond(APPLY, info, context);
             break;
-        case 12:
+        case EXACTION_CATCHBLOCK:
             if (handler == info->action) {
                 return;
             }
 
-            SkipCatchBlock(info);
+            CatchBlock(SKIP, info, context);
             break;
-        case 13:
+        case EXACTION_ACTIVECATCHBLOCK:
             ActiveCatchBlock(APPLY, info, context);
             break;
-        case 15:
+        case EXACTION_SPECIFICATION:
             if (handler == info->action) {
                 return;
             }
 
-            SkipSpecification(info);
+            Specification(SKIP, info, context);
             break;
         default:
             std::terminate();
@@ -615,41 +645,41 @@ static void UnwindStack(ThrowContext* context, ExceptionInfo* info, char* handle
 static CatchInfo* FindMostRecentException(ThrowContext* context, ExceptionInfo* info)
 {
     ActionIterator iterator;
+    ex_activecatchblock active;
+    CatchInfo* caught;
 
     iterator.info = *info;
     iterator.context = *context;
-    unsigned char action = CurrentAction(&iterator);
-    for (;;) {
+    unsigned char action;
+    for (action = CurrentAction(&iterator);; action = NextAction(&iterator)) {
         switch (action) {
+        case EXACTION_TERMINATE:
         default:
             std::terminate();
             break;
-        case 0:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 10:
-        case 11:
-        case 12:
-        case 15:
-            action = NextAction(&iterator);
+        case EXACTION_ENDOFLIST:
+        case EXACTION_DESTROYLOCAL:
+        case EXACTION_DESTROYLOCALCOND:
+        case EXACTION_DESTROYLOCALPOINTER:
+        case EXACTION_DESTROYLOCALARRAY:
+        case EXACTION_DESTROYBASE:
+        case EXACTION_DESTROYMEMBER:
+        case EXACTION_DESTROYMEMBERCOND:
+        case EXACTION_DESTROYMEMBERARRAY:
+        case EXACTION_DELETEPOINTER:
+        case EXACTION_DELETEPOINTERCOND:
+        case EXACTION_CATCHBLOCK:
+        case EXACTION_SPECIFICATION:
             continue;
-        case 13:
+        case EXACTION_ACTIVECATCHBLOCK:
             break;
         }
         break;
     }
 
-    int offset;
-
-    __DecodeSignedNumber(iterator.info.action + 1, &offset);
-    CatchInfo* caught = (CatchInfo*)(iterator.context.frame + offset);
-    context->type = caught->type;
+    DecodeActiveCatchBlock(iterator.info.action, &active);
+    caught = (CatchInfo*)(iterator.context.frame + active.catchOffset);
+    context->type = (char*)caught->type;
     context->object = caught->object;
     context->destructor = 0;
     context->recent = caught;
@@ -657,109 +687,139 @@ static CatchInfo* FindMostRecentException(ThrowContext* context, ExceptionInfo* 
 }
 
 // Thrown type is in the exception specification
-static inline int IsSpecifiedType(const char* type, char* specs, unsigned int* count)
+static int IsInSpecification(char* type, ex_specification* spec)
 {
-    unsigned int i;
+    char* specs = spec->specs;
+    const char* spectype;
+    slong unused;
+    int i;
 
-    for (i = 0; i < *count; specs += 4, i++) {
-        const char* spectype;
-        slong unused;
-
-        DecodeAddress(specs, (void**)&spectype);
-        if (__throw_catch_compare(type, spectype, &unused)) {
+    for (i = 0; i < spec->count; i++) {
+        __DecodeAddress(specs, (void**)&spectype);
+        if (__throw_catch_compare(type, __Relocate(spectype), &unused)) {
             return 1;
         }
+
+        specs += 4;
     }
 
     return 0;
 }
 
+extern "C" void __unexpected(CatchInfo* previous)
+{
+#ifdef __MWERKS__
+    char* savedAction = (char*)previous->action;
+    ex_specification specification;
+
+#pragma exception_magic
+    try {
+        std::unexpected();
+    }
+    catch (...) {
+        DecodeSpecification(savedAction, &specification);
+        if (IsInSpecification((char*)((CatchInfo*)&__exception_magic)->type, &specification)) {
+            throw;
+        }
+
+        if (IsInSpecification("!std::bad_exception!!", &specification)) {
+            throw std::bad_exception();
+        }
+    }
+
+    std::terminate();
+#else
+    // The modern runtime halts on throws and provides no MW catch-frame intrinsic.
+    std::terminate();
+#endif
+}
+
+static void HandleUnexpected(ThrowContext* context, ExceptionInfo* info, ex_specification* spec, char* handler)
+{
+#ifdef __MWERKS__
+#pragma exception_terminate
+#endif
+    UnwindStack(context, info, handler);
+    CatchInfo* caught = (CatchInfo*)(context->frame + spec->catchOffset);
+    caught->object = context->object;
+    caught->type = context->type;
+    caught->destructor = context->destructor;
+    caught->action = handler;
+    __TransferControl(context, info, info->function + spec->target);
+}
+
 static char* FindExceptionHandler(ThrowContext* context, ExceptionInfo* info, slong* offset)
 {
     ActionIterator iterator;
+    ex_catchblock catchblock;
+    ex_specification spec;
 
     iterator.info = *info;
     iterator.context = *context;
-    unsigned char action = CurrentAction(&iterator);
-    for (;;) {
+    unsigned char action;
+    for (action = CurrentAction(&iterator);; action = NextAction(&iterator)) {
         switch (action) {
-        case 12: {
-            struct {
-                const char* type;
-                unsigned int target;
-                int catchOffset;
-            } catchblock;
-            char* data = iterator.info.action;
-            data = DecodeAddress(data + 1, (void**)&catchblock.type);
-            catchblock.type = catchblock.type ? catchblock.type : 0;
-            data = __DecodeUnsignedNumber(data, &catchblock.target);
-            __DecodeSignedNumber(data, &catchblock.catchOffset);
+        case EXACTION_CATCHBLOCK: {
+            DecodeCatchBlock(iterator.info.action, &catchblock);
             if (!__throw_catch_compare(context->type, catchblock.type, offset)) {
-                break;
+                continue;
             }
 
-            goto found;
+            break;
         }
-        case 15: {
-            struct {
-                unsigned int count;
-                unsigned int target;
-                int catchOffset;
-                char* specs;
-            } spec;
-            char* data = __DecodeUnsignedNumber(iterator.info.action + 1, &spec.count);
-            data = __DecodeUnsignedNumber(data, &spec.target);
-            spec.specs = __DecodeSignedNumber(data, &spec.catchOffset);
-            if (!IsSpecifiedType(context->type, spec.specs, &spec.count)) {
-                char* handler = iterator.info.action;
-
-                UnwindStack(context, info, handler);
-                CatchInfo* caught = (CatchInfo*)(context->frame + spec.catchOffset);
-                caught->object = context->object;
-                caught->type = context->type;
-                caught->destructor = context->destructor;
-                caught->action = handler;
-                __TransferControl(context, info, info->function + spec.target);
+        case EXACTION_SPECIFICATION: {
+            DecodeSpecification(iterator.info.action, &spec);
+            if (!IsInSpecification(context->type, &spec)) {
+                HandleUnexpected(context, info, &spec, iterator.info.action);
             }
-            break;
+            continue;
         }
-        case 0:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 10:
-        case 11:
-        case 13:
-            break;
+        case EXACTION_ENDOFLIST:
+        case EXACTION_DESTROYLOCAL:
+        case EXACTION_DESTROYLOCALCOND:
+        case EXACTION_DESTROYLOCALPOINTER:
+        case EXACTION_DESTROYLOCALARRAY:
+        case EXACTION_DESTROYBASE:
+        case EXACTION_DESTROYMEMBER:
+        case EXACTION_DESTROYMEMBERCOND:
+        case EXACTION_DESTROYMEMBERARRAY:
+        case EXACTION_DELETEPOINTER:
+        case EXACTION_DELETEPOINTERCOND:
+        case EXACTION_ACTIVECATCHBLOCK:
+            continue;
+        case EXACTION_TERMINATE:
         default:
             std::terminate();
-            goto found;
+            break;
         }
 
-        action = NextAction(&iterator);
+        break;
     }
-found:
     return iterator.info.action;
+}
+
+static void SetupCatchInfo(ThrowContext* context, slong catchOffset, slong offset)
+{
+    CatchInfo* caught = (CatchInfo*)(context->frame + catchOffset);
+    caught->object = context->object;
+    caught->type = context->type;
+    caught->destructor = context->destructor;
+    if (*context->type == '*') {
+        caught->adjusted = &caught->pointerValue;
+        *(int*)&caught->pointerValue = *(int*)context->object + offset;
+    }
+    else {
+        caught->adjusted = (char*)context->object + offset;
+    }
 }
 
 void __ThrowHandler(ThrowContext* context)
 {
     ExceptionInfo info;
 
-    struct {
-        const char* type;
-        unsigned int target;
-        int catchOffset;
-    } catchblock;
+    ex_catchblock catchblock;
     slong offset;
     char* handler;
-    char* data;
-    CatchInfo* caught;
 
     FindExceptionRecord(context->pc, &info);
     if (!info.unwind) {
@@ -775,26 +835,9 @@ void __ThrowHandler(ThrowContext* context)
     }
 
     handler = FindExceptionHandler(context, &info, &offset);
-    data = handler;
-    data = DecodeAddress(data + 1, (void**)&catchblock.type);
-    catchblock.type = catchblock.type ? catchblock.type : 0;
-    data = __DecodeUnsignedNumber(data, &catchblock.target);
-    __DecodeSignedNumber(data, &catchblock.catchOffset);
+    DecodeCatchBlock(handler, &catchblock);
     UnwindStack(context, &info, handler);
-    caught = (CatchInfo*)(context->frame + (slong)catchblock.catchOffset);
-
-    // Here long is 64-bit; pointers are 32-bit
-    slong adj = offset;
-    caught->object = context->object;
-    caught->type = context->type;
-    caught->destructor = context->destructor;
-    if (*context->type == '*') {
-        caught->adjusted = &caught->pointerValue;
-        *(int*)&caught->pointerValue = *(int*)context->object + adj;
-    }
-    else {
-        caught->adjusted = (char*)context->object + adj;
-    }
+    SetupCatchInfo(context, catchblock.catchOffset, offset);
 
     __TransferControl(context, &info, info.function + catchblock.target);
 }
@@ -804,7 +847,7 @@ void __end__catch(CatchInfo* info)
     void* object = info->object;
 
     if (object) {
-        ObjectCallback destructor = info->destructor;
+        ObjectCallback destructor = (ObjectCallback)info->destructor;
 
         if (destructor) {
             destructor(object, -1);

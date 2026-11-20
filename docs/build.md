@@ -345,13 +345,15 @@ GNU section garbage collection keeps the three overlay-loader functions that
 the game calls. It discards the unused VIF and DMA debugger routines and the
 Metrowerks implementation of `__dynamic_cast`, which uses the CodeWarrior ABI.
 The six startup initializer targets remain rooted by the linker script.
+GNU also discards the unused `std::unexpected` handler and both handler setters.
+All previously exported GNU runtime functions keep their definitions.
 
 Relinking with `--emit-relocs` preserves all allocated bytes at each base.
-At both displacements, the 140,950 retained MIPS relocation records and 14
+At both displacements, the 140,948 retained MIPS relocation records and 14
 address words written by the linker script account for every changed byte.
 Applying the target displacements to the baseline operands reproduces all
-6,605,952 allocated bytes in each shifted ELF. The check also covers all
-17,391 symbols in the diagnostic link.
+6,605,824 allocated bytes in each shifted ELF. The check also covers all
+17,392 symbols in the diagnostic link.
 
 `include/types.h` names the types whose retail meaning a current compiler does not share and selects each by
 compiler: `slong`/`ulong` for the EE's 64-bit `long`, `spointer`/`upointer` for an integer that holds an

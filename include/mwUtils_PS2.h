@@ -2,15 +2,11 @@
 #ifndef MWUTILS_PS2_H
 #define MWUTILS_PS2_H
 
+#include "ExceptionTables.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-typedef struct ExceptionTableIndex {
-    /* 0x0 */ char* function_address;
-    /* 0x4 */ unsigned int function_size;
-    /* 0x8 */ char* exception_table;
-} ExceptionTableIndex; /* size 0xc */
 
 // The typedef name is ours
 typedef void (*StaticInitializer)(void);

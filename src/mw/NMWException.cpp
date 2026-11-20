@@ -1,4 +1,5 @@
 #include "NMWException.h"
+#include "newlib_stdlib.h"
 
 namespace std {
 static void dthandler()
@@ -8,9 +9,35 @@ static void dthandler()
 
 static terminate_handler thandler = dthandler;
 
+static void duhandler()
+{
+    terminate();
+}
+
+static unexpected_handler uhandler = duhandler;
+
+terminate_handler set_terminate(terminate_handler handler) throw()
+{
+    terminate_handler previous = thandler;
+    thandler = handler;
+    return previous;
+}
+
 void terminate()
 {
     thandler();
+}
+
+unexpected_handler set_unexpected(unexpected_handler handler) throw()
+{
+    unexpected_handler previous = uhandler;
+    uhandler = handler;
+    return previous;
+}
+
+void unexpected()
+{
+    uhandler();
 }
 }
 

@@ -4360,7 +4360,7 @@ its literal pool.
 
 The Metrowerks runtime has ten units under `src/mw`. In retail link order they are
 `arrcondes` (array construction and destruction), `delarrop`, `MWRTTI`, `newarrop`,
-`NMWException` (`std::terminate` and the catch-type matcher), `globdest` (the global
+`NMWException` (termination, unexpected exceptions and catch-type matching), `globdest` (the global
 destructor chain), `__initialize_cpp_rts`, `__DecodeNumber`, `ExceptionHandler` (table
 search and unwind actions) and `ExceptionHandlerTS` (frame restoration and the two
 assembly entry points). Retail's symbol table groups the library's local symbols by
@@ -4372,10 +4372,19 @@ which generates a unit's functions last-defined-first once the whole unit is par
 Nothing has to be declared ahead or kept from inlining: `dthandler` precedes its use,
 the handler's static functions precede their callers, and `std::terminate` and the
 number decoders stay out of line because other units define them. Assembly functions
-are not deferred: they come out first, in source order. With the handler in a unit of
-its own, MWCC names `NextAction`'s jump table `@1008` as retail does; the three tables
-before it still differ (`@416`, `@458`, `@722` against `@408`, `@510`, `@748`), so its
-inline helpers are not yet the original's.
+come out first, in source order. In the exception handler, `CurrentAction`
+belongs between `FindExceptionRecord` and `NextAction`. With the action
+decoders and the period standard-library declarations in scope, all four
+switch tables have the retail names `@408`, `@510`, `@748` and `@1008`.
+
+The handler's 17 functions, all 81 symbol entries and all 124 section
+payloads reproduce the period object in order. The November command-line
+compiler gives 55 non-allocated section headers an alignment of zero.
+The January 2002 Metrowerks librarian writes one in those fields. Feeding
+the reconstructed object to that librarian reproduces the complete 20,080-byte
+archive member. The same archive check reproduces `nmwexception.o` (4,512
+bytes), the array new and delete members (888 bytes each), and the compressed
+number decoder (1,240 bytes).
 
 The units are reconstructed from typed m2c and retail ABI evidence. The
 array-construction guard and catch-type matcher agree with the
@@ -4391,10 +4400,11 @@ with PS2 integer widths and signed return-address adjustment.
 `nofralloc`, and the `jal` target is written with its C++ name
 (`__ThrowHandler`).
 
-The selected profile is MWCC 3.0 (November 26, 2001), with
-`-O3,p -inline on,deferred -sdatathreshold 0 -RTTI on -pragma "tailcall off"`:
-level 3 schedules instructions and would also turn the one-call functions into jumps,
-which retail's library does not have; small-data addressing is disabled.
+The runtime uses the November 26, 2001 MWCC 3.0 compiler with level-three
+optimization, automatic deferred inlining, exceptions and RTTI enabled,
+and small-data addressing and tail calls disabled. The action handler uses
+level four. The common settings reproduce eleven archive exception and
+exception-index sections across the array routines and frame helpers.
 The unmodified released compiler reproduces `__end__catch` and
 `__throw_catch_compare` directly; 3.0.1 differs in their delay slots.
 This supports the runtime profile without establishing the compiler for
@@ -4407,14 +4417,18 @@ call-argument scheduling. Catch offsets are 64-bit `long` on EE.
 The context models 32 full-width general registers and 32 floating-point
 register bit patterns in a nested register context. Retail copies that
 aggregate as 21 pairs of quadwords. The saved GPR count is signed.
-`ExceptionInfo` ends with a four-byte `TargetExceptionInfo`; its float field
-has no known purpose beyond the observed `lwc1`/`swc1` aggregate copy.
+`ExceptionInfo` ends with a four-byte `TargetExceptionInfo`. The period
+interface defines one dummy integer in this record. The compiler can copy
+that word with `lwc1` and `swc1`.
 The two assembly register-transfer entry points retain the same field offsets.
 
-Twenty-six routines match from C++, and the two `asm` bodies assemble
-byte-for-byte. The units own their data: the terminate handler pointer, the destructor
-chain, the four jump tables, and `std::exception`'s type record, name, vtable and
-`what()` string.
+The game retains 26 C++ routines and two assembly routines from these units.
+The companion library object also supplies `std::set_terminate`,
+`std::set_unexpected`, `std::unexpected` and its default handler. In the
+Metrowerks runtime, the default unexpected handler calls the installed
+terminate handler. The action decoder and overlay startup now use the same
+12-byte exception index declaration. The loader and the main game controller
+together gain eight entries in relative type order and one by variable identity.
 
 The game keeps `std::exception`'s inline destructor, `what()`, vtable and type
 record between `operator delete[]` and `operator new[]`. Their original owner is
@@ -4428,12 +4442,15 @@ With the November 2001 compiler, automatic deferred inlining, exceptions and
 built-in `wchar_t`, the reconstructed member reproduces all three function
 bodies, all 32 allocated sections and their relocation targets by symbol
 identity. All 21 named symbols agree with the archive. Compiler-generated
-numbers still differ. The two retained strings are `@190` and `@198` in the
+numbers still differ. The two retained strings are `@191` and `@199` in the
 build. The unchanged period source and its recorded project prefix reproduce
 both retail numbers with the same compiler.
 
-`__ThrowHandler` retains the retail catch decoder's null-checked type-pointer
-copy. Its purpose remains unresolved.
+The shared runtime declaration for a pointer to member function has a
+12-byte representation. The constructor and destructor callbacks take a
+signed short flag. The catch decoder checks for a null type before invoking
+the target's address relocation macro. PS2 exception tables use addresses
+resolved by the linker, so that macro returns its operand.
 
 The leading 12 bytes at `0x10b624` are alignment padding, with no retail
 function symbol or return instruction; the layout models them as padding
