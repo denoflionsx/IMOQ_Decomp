@@ -21,6 +21,7 @@
 #include "source/fetbl.h"
 #include "source/menumsg.h"
 #include "source/msgtbl.h"
+#include "source/itemtbl.h"
 
 short f_limitTbl[20] = {
     5, 15, 26, 38, 51, 11, 21, 36, 52, 69, 9, 19, 30, 42, 55, 15, 25, 40, 56, 73,
@@ -3095,37 +3096,37 @@ int ccGetItemEditCode(int code)
         hi = 10;
         ip = ccGetItemParam(10 << 16);
         ep = 0;
-        ipn = 24;
+        ipn = RecoveryItemCount;
         break;
     case 'D':
         hi = 11;
         ip = ccGetItemParam(11 << 16);
         ep = 0;
-        ipn = 72;
+        ipn = SpellItemCount;
         break;
     case 'U':
         hi = 12;
         ip = ccGetItemParam(12 << 16);
         ep = 0;
-        ipn = 34;
+        ipn = UpgradeItemCount;
         break;
     case 'X':
         hi = 13;
         ip = ccGetItemParam(13 << 16);
         ep = 0;
-        ipn = 3;
+        ipn = ToolItemCount;
         break;
     case 'T':
         hi = 14;
         ip = ccGetItemParam(14 << 16);
         ep = 0;
-        ipn = 22;
+        ipn = TreasureItemCount;
         break;
     case 'E':
         hi = 15;
         ip = ccGetItemParam(15 << 16);
         ep = 0;
-        ipn = 291;
+        ipn = EventItemCount;
         break;
     case 'G':
         hi = 8;

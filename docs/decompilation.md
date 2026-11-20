@@ -1906,6 +1906,15 @@ character. Checking the table length against `saveData->spcParam` in
 `LvUpPar.cpp` reproduces all five type entries and their reference targets.
 Only `.debug` and its relocations change in the compiler object.
 
+`ccGetItemEditCode` looks up a four-character item code and returns a packed
+category and index. Its six item-category limits bound the search. The arrays in
+`itemtbl.cpp` take their sizes from their initializers and check them against
+those limits. Declaring `ccItemParam` in the table header and including its
+definition from `common.h` in the source reproduces all seven item-table
+types in retail order. Each of the six variables references its own array
+type. The character, equipment and sound-effect tables also include the
+complete row type where they define their arrays.
+
 Each sequence volume row in `sndtbl.cpp` holds the three ports that `sndSYS.CPP`
 copies into `ccSnd->sqtbl`. Naming that dimension across its 15 tables restores
 three more of the file's 42 types to relative retail order, bringing it to 28.
@@ -2045,10 +2054,10 @@ order by variable identity and three by type structure. Only the linked
 Of the 213 linked game and engine file units, 207 have the retail multiset of
 type signatures, including multiplicities. Named types compare by tag and name,
 arrays by bounds and element type, and anonymous types by structure. The ordered
-graph check also compares the member records and their reference targets. Eleven units
+graph check also compares the member records and their reference targets. Twelve units
 reproduce the ordered records and their type-reference targets. They are
 `oakdebug`, `evWav2`, `evWav3`, `evWav4`, `skilltbl`, `charitem`,
-`BossSkilltbl`, `mailtbl`, `mailtblp`, `spcchat` and `LvUpPar`.
+`BossSkilltbl`, `mailtbl`, `mailtblp`, `spcchat`, `LvUpPar` and `itemtbl`.
 `evWav3` includes its public table declarations and infers each array's
 size from its single null initializer. This makes each of its three variables
 reference the correct one-element array type. `charitem.cpp` and `BossSkilltbl.cpp` get their declarations through

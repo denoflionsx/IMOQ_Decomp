@@ -1,7 +1,7 @@
 #line 2 "include/source/itemtbl_text.inc"
 // Items by category. Help text contains three NUL-terminated lines.
 
-ccItemParam itemTblR[24] = {
+ccItemParam itemTblR[] = {
     { "Health Drink", 'R000', 150, 100, "Restore 150 HP.\0\0\0" },
     { "Healing Potion", 'R001', 151, 500, "Restore 400 HP.\0\0\0" },
     { "Healing Elixir", 'R002', 152, 2000, "Restore HP to the maximum.\0\0\0" },
@@ -28,7 +28,7 @@ ccItemParam itemTblR[24] = {
     { "Recovery Drink", 'R023', 295, 1000, "Restore 800 HP.\0\0\0" },
 };
 
-ccItemParam itemTblD[72] = {
+ccItemParam itemTblD[] = {
     { "Raining Rocks", 'D000', 193, 200, "Lv. 1 M: R: Earth: Drop\0Drop stone on the target.\0\0" },
     { "Raging Earth", 'D001', 201, 200, "Lv. 1 M: R: Earth: Raise\0Raise stone columns below the\0target.\0" },
     { "Stone Storm", 'D002', 194, 500, "Lv. 2 M: R: Earth: Drop\0Drop stones on the target.\0\0" },
@@ -103,7 +103,7 @@ ccItemParam itemTblD[72] = {
     { "Nightcall", 'D071', 286, 10000, "Lv. 2 M: R: Darkness: Summon\0Summon Wryneck.\0\0" },
 };
 
-ccItemParam itemTblU[34] = {
+ccItemParam itemTblU[] = {
     { "Power Book", 'U000', -1, 1000, "#YPhysical Attack#W parameter #Y+1#W.\0\0\0" },
     { "Tolerance Book", 'U001', -1, 1000, "#YPhysical Defense#W parameter #Y+1#W.\0\0\0" },
     { "Insight Book", 'U002', -1, 1000, "#YMagical Attack#W parameter #Y+1#W.\0\0\0" },
@@ -140,13 +140,13 @@ ccItemParam itemTblU[34] = {
     { "Spirit Sutras", 'U033', -1, 1000, "#Y+5#W to #Ymaximum SP#W.\0\0\0" },
 };
 
-ccItemParam itemTblX[3] = {
+ccItemParam itemTblX[] = {
     { "Fortune Wire", 'X000', -1, 10, "Disarm the trap on Risky\0Treasure boxes.\0\0" },
     { "Sprite Ocarina", 'X001', -1, 100, "Warp from the dungeon and return\0to the field.\0\0" },
     { "Fairy's Orb", 'X002', -1, 100, "Unknown areas on the map are\0displayed.\0\0" },
 };
 
-ccItemParam itemTblT[22] = {
+ccItemParam itemTblT[] = {
     { "Grunt Doll", 'T000', -1, 500, "Cannot be used.\0Sell it for money or trade.\0\0" },
     { "Rainbow Card", 'T001', -1, 1000, "Cannot be used.\0Sell it for money or trade.\0\0" },
     { "Yellow Candy", 'T002', -1, 2000, "Cannot be used.\0Sell it for money or trade.\0\0" },
@@ -171,7 +171,7 @@ ccItemParam itemTblT[22] = {
     { "Ice Bar", 'T021', -1, 100, "Cannot be used.\0Written \"You're a winner!\"\0Might come in handy in a trade...\0" },
 };
 
-ccItemParam itemTblE[291] = {
+ccItemParam itemTblE[] = {
     { "Virus Core A", 'E000', -1, 0, "Use it to hack gates.\0\0\0" },
     { "Virus Core B", 'E001', -1, 0, "Use it to hack gates.\0\0\0" },
     { "Virus Core C", 'E002', -1, 0, "Use it to hack gates.\0\0\0" },
@@ -464,3 +464,15 @@ ccItemParam itemTblE[291] = {
     { "M:Heavy Axeman", 'E289', -1, 0, "Memory fragment.\0\0\0" },
     { "M:Long Arm", 'E290', -1, 0, "Memory fragment.\0\0\0" },
 };
+
+typedef char check_count_itemTblR[sizeof(itemTblR) / sizeof(itemTblR[0]) == RecoveryItemCount ? 1 : -1];
+
+typedef char check_count_itemTblD[sizeof(itemTblD) / sizeof(itemTblD[0]) == SpellItemCount ? 1 : -1];
+
+typedef char check_count_itemTblU[sizeof(itemTblU) / sizeof(itemTblU[0]) == UpgradeItemCount ? 1 : -1];
+
+typedef char check_count_itemTblX[sizeof(itemTblX) / sizeof(itemTblX[0]) == ToolItemCount ? 1 : -1];
+
+typedef char check_count_itemTblT[sizeof(itemTblT) / sizeof(itemTblT[0]) == TreasureItemCount ? 1 : -1];
+
+typedef char check_count_itemTblE[sizeof(itemTblE) / sizeof(itemTblE[0]) == EventItemCount ? 1 : -1];

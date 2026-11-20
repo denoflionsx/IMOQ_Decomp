@@ -1,5 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\setbl.cpp"
 #include "source/setbl.h"
+#include "source/sndlib.h"
 
 // Effect codes, notes, velocities per member and enemy category
 
