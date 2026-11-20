@@ -1731,7 +1731,9 @@ reproduce the debug locations of their values.
 
 All 26 linked functions in `ringbuff.cpp` emit their 259 retail row addresses
 in order. The constructor and reset routine clear each pair of buffer pointers
-together. The block routines restore interrupts only when the preceding
+together. A full block has state 1 and the final block has state 2. Both
+readers and writers advance to the first block when they reach the end of
+the block array. The block routines restore interrupts only when the preceding
 `DIntr` call returned nonzero. They read a buffer pointer only when the caller
 supplies an output slot. In `ReadStruct`, the copy advances the source and
 destination by the width of each word, halfword or byte. The helper names
