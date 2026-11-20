@@ -3467,8 +3467,11 @@ header, as they do in the archive. After resolving type and symbol references,
 136 of the 146 records match in every attribute. All 163 `.text` function
 symbols are present, and 130 have identical machine code and relocations.
 The 24-byte `.init` function and both relocations to the facet guard also match. Of the
-archive's line tables, 94 reproduce every row address and 59 also reproduce
-the column numbers and relative source lines.
+archive's line tables, 94 reproduce every row address and 63 also reproduce
+the column numbers and relative source lines. These include `basic_streambuf`'s
+`xsgetn` and `uflow` for both narrow and wide characters. Their line layout
+follows the period header, including the loop that calls `sbumpc` after the
+buffered characters have been copied.
 
 `basic_filebuf` exposes `char_type` and uses its traits' `int_type` for character I/O.
 Returning `ftell(file_)` directly from `seekoff` builds the stream position

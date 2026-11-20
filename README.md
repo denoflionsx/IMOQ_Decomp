@@ -59,7 +59,9 @@ in that file also match. Against the period MSL archive, the compiler emits
 all 146 function debug records with their original source paths. Of those, 136
 match in every attribute after resolving references. Machine code and
 relocations match for 130 of 163 functions in `.text` and for the separate
-initializer in `.init`. Every file-scope type reference maps to its retail counterpart when
+initializer in `.init`. Of the archive's 146 line tables, 94 match every row
+address and 63 also match every column and relative source line.
+Every file-scope type reference maps to its retail counterpart when
 the comparison ignores type emission order and the compiler's numbering of
 anonymous types.
 

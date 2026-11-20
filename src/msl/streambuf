@@ -163,17 +163,18 @@ template <class charT, class traits>
 long basic_streambuf<charT, traits>::xsgetn(charT* s, long n)
 {
     long i = std::min(n, static_cast<long>(gend_ - gnext_));
-    if (i > 0) {
+    if (i > 0)
+    {
         traits::copy(s, gnext_, static_cast<unsigned int>(i));
         s += i;
         gnext_ += i;
         n -= i;
     }
-    for (; n > 0; --n, ++i) {
+    for (; n > 0; --n, ++i)
+    {
         typename traits::int_type c = sbumpc();
-        if (traits::eq_int_type(c, traits::eof())) {
+        if (traits::eq_int_type(c, traits::eof()))
             break;
-        }
         traits::assign(*s++, traits::to_char_type(c));
     }
     return i;
@@ -182,7 +183,8 @@ long basic_streambuf<charT, traits>::xsgetn(charT* s, long n)
 template <class charT, class traits>
 inline int basic_streambuf<charT, traits>::uflow()
 {
-    return traits::eq_int_type(underflow(), traits::eof()) ? traits::eof() : traits::to_int_type(*gnext_++);
+    return traits::eq_int_type(underflow(), traits::eof()) ? traits::eof()
+        : traits::to_int_type(*gnext_++);
 }
 
 template <class charT, class traits>
