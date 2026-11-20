@@ -1361,10 +1361,14 @@ Compiler-only and placeholder bodies match, with `StreamMenu` adjusted as above.
 takes the name length through `NameLength`, and compiles under `opt_lifetimes`: retail
 records `n0` in `r2`, and its two inline result webs are then colored after the shifted
 alpha temporary. Open-coded chains swap
-those two saved registers. `ConditionIconDisp` shares uprollstr's `GetCondition` and
-`IconNo` inlines with `ccConditionIconNum`, including the `sNormalSpeed` constant
-`IconNo` compares against, and holds the type mask in `n0` before the icon loop. That
-keeps `n0` out of
+those two saved registers. `ConditionIconDisp` and `ccConditionIconNum` share
+`GetCondition` and one `IconNo` switch for the 21 status checks.
+`IconNo` reads the condition, battle ability and attribute. It compares speed
+against 1.0 to distinguish slow and fast. Passing the condition pointer by
+reference preserves the instructions in both callers. In `menu.cpp`, four more
+types retain their relative order, and three more match when their variables
+identify them. `ConditionIconDisp` holds the type mask in `n0` before the icon
+loop. That keeps `n0` out of
 `MakePacket`'s `$a1` argument register, so `this` keeps 25 neighbours in the deciding
 simplify scan and is colored first, as in retail. `Disp` still colors `this` last.
 `Disp` follows its records: retail records `n1`, `cmnd`, `tbt` and `n0` in `r2`, the mark of
