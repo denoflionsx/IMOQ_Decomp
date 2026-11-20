@@ -606,10 +606,14 @@ void ccParticleAttributeGuard(ccChar* target, ccChar* attacker)
 {
     ccEffect* eff;
 
-    if (ccCheckTarget(target) && ccCheckTarget(attacker) && effCheckAttributeGuardEntry(target) == -1) {
-        eff = effAttributeGuard(target, attacker);
-        if (eff) {
-            effAddAttributeGuardEntry(target);
+    if (ccCheckTarget(target)) {
+        if (ccCheckTarget(attacker)) {
+            if (effCheckAttributeGuardEntry(target) == -1) {
+                eff = effAttributeGuard(target, attacker);
+                if (eff) {
+                    effAddAttributeGuardEntry(target);
+                }
+            }
         }
     }
 }

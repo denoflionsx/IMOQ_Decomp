@@ -1186,20 +1186,22 @@ void ccPlayer::SetTargetDirc()
 {
     sceVu0FVECTOR tp;
 
-    if (ccCheckTarget(targetChar) && targetChar != this) {
-        if (!targetChar->condition.dead) {
-            sceVu0CopyVector(tp, targetChar->pos);
-            dircTg = Atan2(tp[0] - pos[0], -1.0f * (tp[1] - pos[1]));
-            if (checkCameraType() != 1) {
-                dirc[2] = dircTg;
-            }
+    if (ccCheckTarget(targetChar)) {
+        if (targetChar != this) {
+            if (!targetChar->condition.dead) {
+                sceVu0CopyVector(tp, targetChar->pos);
+                dircTg = Atan2(tp[0] - pos[0], -1.0f * (tp[1] - pos[1]));
+                if (checkCameraType() != 1) {
+                    dirc[2] = dircTg;
+                }
 
-            if (ai->manualSW == 1) {
-                ai->SetDircZ(RAD2DEG(dirc[2]));
+                if (ai->manualSW == 1) {
+                    ai->SetDircZ(RAD2DEG(dirc[2]));
+                }
             }
-        }
-        else {
-            targetChar = 0;
+            else {
+                targetChar = 0;
+            }
         }
     }
 }

@@ -2166,6 +2166,11 @@ form's attack selection and death check, fourteen party AI functions,
 `ccEffect2::Main` and both CCS frame decoders. Together these changes
 reproduce 29 complete row-address sequences.
 
+The target checks in `ccChar::EntryAffect`, `ccRestoreSpcCondition`,
+`ccParticleAttributeGuard` and `ccPlayer::SetTargetDirc` occupy distinct
+source rows. Nesting the checks recovers six retail row addresses and completes
+all four tables. Each function retains its retail instructions and locals.
+
 The ice missile and bright magic square constructors both build a palette name
 in a 32-byte buffer and look up a `ccClutChunk` in their effect stream. The
 shared lookup accepts the buffer by reference and recovers the unreferenced

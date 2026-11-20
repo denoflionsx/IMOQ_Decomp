@@ -95,46 +95,50 @@ ccChar::~ccChar()
 
 void ccChar::EntryAffect(ccChar* ch, short t, short p0, short p1, short p2)
 {
-    if (ccCheckTarget(this) != 0 && (!(base->type & 0xE0) || affectType != 13)) {
-        if (t == 5) {
-            condition.hold = 1;
-            return;
-        }
-
-        if (t != 6 && affectFunc) {
-            affectPerson = ch;
-            affectType = t;
-            affectParam[0] = p0;
-            affectParam[1] = p1;
-            affectParam[2] = p2;
-            affectColor = 0;
-            switch (t) {
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-                affectColorCnt = -10;
-                affectColorRate = 70;
-                affectColor = 0xFF;
-                break;
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-                affectColorCnt = -5;
-                affectColorRate = 65;
-                affectColor = 0xD0FF60;
-                break;
+    if (ccCheckTarget(this) != 0) {
+        if (!(base->type & 0xE0) || affectType != 13) {
+            if (t == 5) {
+                condition.hold = 1;
+                return;
             }
 
-            if (affectColor) {
-                conditionColor = 0;
-                conditionColorRate = 0;
-                conditionColorCnt = 12;
-            }
+            if (t != 6) {
+                if (affectFunc) {
+                    affectPerson = ch;
+                    affectType = t;
+                    affectParam[0] = p0;
+                    affectParam[1] = p1;
+                    affectParam[2] = p2;
+                    affectColor = 0;
+                    switch (t) {
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                        affectColorCnt = -10;
+                        affectColorRate = 70;
+                        affectColor = 0xFF;
+                        break;
+                    case 7:
+                    case 8:
+                    case 9:
+                    case 10:
+                        affectColorCnt = -5;
+                        affectColorRate = 65;
+                        affectColor = 0xD0FF60;
+                        break;
+                    }
 
-            if (!(affectMask & (1 << t))) {
-                affectFunc(this);
+                    if (affectColor) {
+                        conditionColor = 0;
+                        conditionColorRate = 0;
+                        conditionColorCnt = 12;
+                    }
+
+                    if (!(affectMask & (1 << t))) {
+                        affectFunc(this);
+                    }
+                }
             }
         }
     }
@@ -876,18 +880,20 @@ void ccRestoreSpcCondition(ccChar* ch)
     ccStoreCondition* con;
     ccSpcParam* param;
 
-    if ((game->area != 1 || game->GetField() != 13 || saveData->eventStatus[39] != 1) && game->area != 0 && game->areaPrev != -1) {
-        con = storeCondition;
-        i = ch->base->id;
-        param = (ccSpcParam*)ch->GetPersonality();
-        ch->condition = con[i].condition;
-        param->temp = con[i].temp;
-        param->time = con[i].time;
-        ch->HP = con[i].HP;
-        ch->SP = con[i].SP;
-        ch->maxHP = con[i].maxHP;
-        ch->maxSP = con[i].maxSP;
-        ch->conditionNum = con[i].conditionNum;
+    if (game->area != 1 || game->GetField() != 13 || saveData->eventStatus[39] != 1) {
+        if (game->area != 0 && game->areaPrev != -1) {
+            con = storeCondition;
+            i = ch->base->id;
+            param = (ccSpcParam*)ch->GetPersonality();
+            ch->condition = con[i].condition;
+            param->temp = con[i].temp;
+            param->time = con[i].time;
+            ch->HP = con[i].HP;
+            ch->SP = con[i].SP;
+            ch->maxHP = con[i].maxHP;
+            ch->maxSP = con[i].maxSP;
+            ch->conditionNum = con[i].conditionNum;
+        }
     }
 }
 
