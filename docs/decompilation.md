@@ -1802,6 +1802,11 @@ The shadow-packet setter sits beside `TOBJ::Draw`, its only caller. This source
 gets `syshelper.h` from the rendering headers and drops the obsolete
 `include_asm.h` dependency.
 
+In `roottown.cpp` the destructor's loop over the three background clumps
+occupies one source row. Each center setter also writes both coordinates on
+one row. The destructor, both setters and `GetHeight` now reproduce their
+complete retail line tables.
+
 ## The prefix header
 
 Retail compiled the game against a precompiled header that held the engine's headers.
