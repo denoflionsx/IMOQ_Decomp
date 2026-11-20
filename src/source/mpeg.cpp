@@ -316,9 +316,11 @@ static int readMpeg(VideoDec* vd, ReadBuf* rb, StrFile* file)
     int isPaused = 0;
 
     while (writerest > 4 && videoDecGetState(vd) != 3) {
-        if (ccSys->pad[0].push && vd->mpeg.frameCount > 10 && (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel | 0x800))) {
-            videoDecAbort(videoDec);
-            retFlag = -1;
+        if (ccSys->pad[0].push && vd->mpeg.frameCount > 10) {
+            if (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel | 0x800)) {
+                videoDecAbort(videoDec);
+                retFlag = -1;
+            }
         }
 
         putsize = readBufBeginPut(rb, &put_ptr);

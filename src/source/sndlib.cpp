@@ -114,8 +114,11 @@ void ccSetInputVol(int vol)
 
 void ccSetOutputMode(int mode)
 {
-    if (mode != ccSnd->outputMode && (unsigned int)mode < 2) {
+    if (mode == ccSnd->outputMode) return;
+    if ((unsigned int)mode < 2) {
         ccSnd->outputMode = mode;
+
+        // The sound thread sends command 3 and its argument to the IOP.
         ccSnd->sdRemote[2] = 3;
         ccSnd->sdData[2] = mode;
     }
@@ -2248,10 +2251,12 @@ void ccVoicePgFood(int id)
             vdRequest = &voiceFoodTblE[id];
         }
 
-        if (vdRequest && vdRequest->ofs != -1) {
-            voiceFile = 18;
-            ccMesVoicePlay();
-            return;
+        if (vdRequest) {
+            if (vdRequest->ofs != -1) {
+                voiceFile = 18;
+                ccMesVoicePlay();
+                return;
+            }
         }
     }
 }

@@ -1790,7 +1790,7 @@ All 4,612 compilation units and 4,397 line tables appear in retail order, and
 each line table starts at its retail PC. Twenty-nine tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 566 tables match.
+the zero end marker. Under that comparison, 568 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
@@ -2181,6 +2181,13 @@ The rider and player check for a ground hit before testing the entrance bit
 on its nearest face. The dog and grunty test visibility before emitting dust.
 All four functions reproduce their retail row addresses. The running grunty
 also reproduces every column and relative source line.
+
+In the stream reader, bit 0 requests a pause and bit 5 stays set until playback
+resumes. The reader and the waiting thread test the same flag. The pause check
+and the sound output mode setter match every row address, column and relative
+line. The movie skip test, stream-demo note queue and food voice request also
+match every retail row address. The note queue takes its capacity from the
+array it writes.
 
 The ice missile and bright magic square constructors both build a palette name
 in a 32-byte buffer and look up a `ccClutChunk` in their effect stream. The

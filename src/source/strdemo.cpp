@@ -1065,10 +1065,12 @@ static void ccSetStreamDemoNote(ccAnmNote* anmNote)
 {
     switch (anmNote->event) {
     case 0x8010:
-        if (eventExTscb && eventExNum < 8) {
-            eventExNoteTbl[eventExNum] = *anmNote;
-            eventExNoteParamTbl[eventExNum] = anmNote->param;
-            eventExNum++;
+        if (eventExTscb) {
+            if (eventExNum < sizeof(eventExNoteTbl) / sizeof(eventExNoteTbl[0])) {
+                eventExNoteTbl[eventExNum] = *anmNote;
+                eventExNoteParamTbl[eventExNum] = anmNote->param;
+                eventExNum++;
+            }
         }
         break;
     case 0x8011:

@@ -19,6 +19,11 @@
 #include "source/effect.h"
 #include "source/particle.h"
 
+enum {
+    StreamPauseRequested = 0x01,
+    StreamScenePaused = 0x20,
+};
+
 static signed short ccCheckReadBlock();
 static void ccReadThread(ccTscb* tsm);
 static void ccGzipThread(ccTscb* tsm);
@@ -120,7 +125,7 @@ void ccStreamLoadPlay::WaitEnd()
             }
         }
         else if (CheckPause()) {
-            while (ccsTbl[readNum].flag & 0x20) {
+            while (ccsTbl[readNum].flag & StreamScenePaused) {
                 ccBreathThread(1);
             }
 
@@ -156,15 +161,18 @@ void ccStreamLoadPlay::WaitEnd()
 
 void ccStreamLoadPlay::ResetPause()
 {
-    ccsTbl[readNum].flag = (int)ccsTbl[readNum].flag & -0x21;
+    ccsTbl[readNum].flag &= ~StreamScenePaused;
 }
 
 ccStream* ccStreamLoadPlay::CheckPause()
 {
-    if ((ccsTbl[readNum].flag & 0x20) && readNum == sceneNum) {
-        return ccsTbl[sceneNum].adrs;
+    if (ccsTbl[readNum].flag & StreamScenePaused)
+    {
+        if (readNum == sceneNum)
+        {
+            return ccsTbl[sceneNum].adrs;
+        }
     }
-
     return 0;
 }
 
@@ -202,9 +210,9 @@ void ccStreamLoadPlay::ReadThread(ccTscb* tsm)
     readBuff = 0; // UNUSED: for DWARF
     while (readNum < ccsNum) {
         tsm->mask = tsm->mask & ~4U;
-        if (ccsTbl[readNum].flag & 1) {
-            ccsTbl[readNum].flag |= 0x20;
-            while (ccsTbl[readNum].flag & 0x20) {
+        if (ccsTbl[readNum].flag & StreamPauseRequested) {
+            ccsTbl[readNum].flag |= StreamScenePaused;
+            while (ccsTbl[readNum].flag & StreamScenePaused) {
                 tsm->Breath(1);
             }
         }
