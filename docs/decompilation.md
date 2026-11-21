@@ -6068,6 +6068,12 @@ interleaved element assignments.
 `Affect` shares the base boss's inferred HP/affect accessors and PP setter.
 Its fly-font calls omit the unit-scale defaults, as in player and fellow code.
 
+`ActionEnd` keeps its guarded updates with their conditions and pairs the
+completion flag with the action-start reset on one source line. `Checkstate`
+keeps its distance-based pattern adjustment with the guard. Both reproduce
+all 10 retail row addresses while preserving field types, store order and
+the existing `ResetData` call. Relative source-line spacing remains different.
+
 The master constructor uses `PAT_NUM` as the pattern-table bound. Its
 character-copy/parameter accessors and blur setters are inferred. The
 constructors share the source-owned, file-local `boss02CcsName` string.

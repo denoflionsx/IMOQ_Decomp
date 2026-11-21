@@ -955,15 +955,10 @@ void ccBoss02::ActionDecision()
 
 void ccBoss02::ActionEnd()
 {
-    if (targetChar) {
-        NO++;
-    }
+    if (targetChar) { NO++; }
 
-    endFlg = 1;
-    ActionStartFlg = 0.0f;
-    if (SubNO == 0) {
-        MoveFlg = 0;
-    }
+    endFlg = 1; ActionStartFlg = 0.0f;
+    if (SubNO == 0) { MoveFlg = 0; }
 }
 
 void ccBoss02::SwitchActionPattern(int pattern)
@@ -1745,9 +1740,7 @@ int ccBoss02::GetRndSkill_INIS(int atb)
 
 void ccBoss02::Checkstate()
 {
-    if (!(targetDist <= 500.0f)) {
-        NO -= 2;
-    }
+    if (!(targetDist <= 500.0f)) { NO -= 2; }
 
     ResetData();
 }
