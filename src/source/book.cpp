@@ -1089,9 +1089,7 @@ void BOOK::GetBook01Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
 
         OpenMsg(BookItemMsg1.str[1], BookItemMsg1.str[2], 0);
         WaitMsg(this);
-        if (BookAddItem(itemtbl) == 1) {
-            saveData->hyProccess[type][sel] = num;
-        }
+        if (BookAddItem(itemtbl) == 1) { saveData->hyProccess[type][sel] = num; }
     }
 }
 

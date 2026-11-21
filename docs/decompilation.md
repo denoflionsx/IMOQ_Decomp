@@ -1763,6 +1763,12 @@ header, this places seven more variable-referenced types in retail order.
 `GetBook02Item` records completion in `hyProccess` when `BookAddItem` returns
 one. The check and the save update occupy one retail source line. The method
 reproduces all 32 line entries at their original instruction addresses.
+`GetBook01Item` uses the same guarded progress write after a successful item
+grant. All twenty-seven retail row addresses match, preserving reward messages,
+wait loops and the item grant. Relative source-line spacing remains different.
+The compiler retains two fewer type entries and full definitions in relative
+retail order, and one fewer original-position definition. One more variable-owned
+type has its original position; definitions and reference graphs remain equivalent.
 
 `ccFont::MakeNum` leaves a byte for the terminator in its 128-byte buffer.
 `MakeSignedNum` also leaves room for the sign. Each width check and assignment
