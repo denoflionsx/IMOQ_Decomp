@@ -2701,6 +2701,10 @@ source-line spacing still differs; only line-table sections change.
 All 12 retail row addresses match, preserving allocation, deletion callback,
 thread parameters, font update, virtual main/exit calls and one-frame waits.
 Relative source-line spacing still differs; only line-table sections change.
+`ccThBoss07` uses the same two-line final wait loop as boss six. All 12
+retail row addresses match, preserving allocation, deletion callback, thread
+parameters, font update, virtual main/exit calls and one-frame waits. Relative
+source-line spacing still differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
