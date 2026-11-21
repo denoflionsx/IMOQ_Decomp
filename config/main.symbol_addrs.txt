@@ -9351,3 +9351,9 @@ D_80000004 = 0x80000004; // ignore:true
 
 // TLB invalid-entry address stride, not a linked symbol.
 D_E0002000 = 0xE0002000; // ignore:true
+
+// Startup code references ENTRYPOINT, eight bytes after the image base.
+func_00100000 = 0x00100000; // can_be_referenced:false
+
+// STREAMDATA stores type -1 and flag 0 in this word.
+D_FFFF = 0x0000FFFF; // ignore:true

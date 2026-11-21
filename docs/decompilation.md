@@ -205,6 +205,13 @@ The thirteen generators in `effect2.cpp` use the same layout. Their 728 bytes
 match the image, including two packed lifetime and texture pairs and one
 fade-in and fade-out pair. The file retains all 51 of its retail data pointers.
 
+The cutscene stream tables store the `type` and `flag` fields in adjacent
+halfwords. The pairs `0, 16` and `-1, 0` produce the words `0x00100000` and
+`0x0000FFFF`. The former value also occurs in a stream file offset. Retail
+uses neither value as a relocated pointer. Keeping them literal removes 187
+false references from the two stream tables and one from linker data. The
+entry symbol and its callers retain their original addresses.
+
 The LCF writes the 64-byte `MWo3` headers from `OVERLAYID`, `ADDR`, and linked
 boundaries. Text size excludes the header and includes padding; data includes
 rodata, initializer code, and the initializer pointer table. Data, BSS, and image
