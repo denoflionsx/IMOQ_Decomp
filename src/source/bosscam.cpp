@@ -131,9 +131,7 @@ void ccBossCam::SetMode(int mode, float SetRenge, float* SetHi, ccChar* tmpchar)
 {
     ResetFlg = mode;
     Range = SetRenge;
-    if (SetHi) {
-        HiRange = SetHi[2];
-    }
+    if (SetHi) { HiRange = SetHi[2]; }
 
     switch (mode) {
     case 0:

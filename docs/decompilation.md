@@ -1842,6 +1842,11 @@ with its null guard. All 21 retail row addresses match, preserving transform
 order and the scratchpad save/restore shared with `SetMatrix_PosRotXYZ`.
 Relative source-line spacing remains different.
 
+`ccBossCam::SetMode` keeps the optional height assignment with its null guard.
+All 34 retail row addresses match, preserving float-to-integer conversions,
+the mode switch and saved camera vectors. Relative source-line spacing remains
+different; only line-table sections change in the compiler object.
+
 `ccCam` has an empty destructor: libcc3d keeps its weak `__dt__5ccCamFv` copy.
 `ccStream::~ccStream` null-checks the camera both explicitly and inside `delete`, which
 only an inline destructor produces. With the destructor visible to every unit, both
