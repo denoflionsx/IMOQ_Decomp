@@ -193,6 +193,15 @@ in those 6,264 bytes. Marking `typeE`, `typeG`, `sqDataDungeon` and `sqDataTown`
 as numeric data keeps Splat from interpreting ten offsets or sizes as addresses.
 The separate `sqDataField` directory retains all twelve of its retail pointers.
 
+The three `strBgm` arrays in `sndtbl.cpp` store six signed shorts per row.
+Two rows have adjacent `fadeTime` and `vol1` values of `-1, 0`. Describing the
+rows as signed shorts preserves those values and the fifteen pointers in the
+file's two sound directories. In `efftblB.cpp`, fifteen particle-generator
+definitions contain forty-one `pLife` and `pTex` pairs and one `pDircRR` and
+`pRangeRR` pair that Splat read as addresses. Retail has no relocations in the
+13,360 bytes of generator and force-field data. With the numeric fields
+identified, all 52 objects match the GCMN image at their original offsets.
+
 The LCF writes the 64-byte `MWo3` headers from `OVERLAYID`, `ADDR`, and linked
 boundaries. Text size excludes the header and includes padding; data includes
 rodata, initializer code, and the initializer pointer table. Data, BSS, and image
