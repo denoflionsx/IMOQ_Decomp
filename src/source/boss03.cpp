@@ -1070,9 +1070,7 @@ int ccBoss03::_GetLeafIndex(ccSubstSearchTbl* tbl)
 
     name = index->name;
     len = strlen(name);
-    if (len < 2) {
-        return -1;
-    }
+    if (len < 2) { return -1; }
 
     c = name + (len - 2);
     if (c[0] == 'a' && c[1] == 'f') {

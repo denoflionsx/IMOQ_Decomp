@@ -2752,6 +2752,11 @@ change.
 All 40 retail row addresses match, preserving animation allocations, random-call
 order and type-dependent initialization. Relative source-line spacing still
 differs; native sections remain unchanged.
+`ccBoss03::_GetLeafIndex` keeps the short-name return with its length guard.
+All 47 retail row addresses match, preserving tag dispatch, the existing
+provisional tag branch and suffix-to-slot mapping. Relative source-line spacing
+still differs; native sections remain unchanged. The type-entry and
+full-definition subsequences each gain one entry.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table
