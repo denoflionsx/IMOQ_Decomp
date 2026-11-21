@@ -2777,6 +2777,10 @@ complete relative line tables and their original local-variable records.
 All twenty-seven retail row addresses match, preserving the duplicate-search
 loop, registry writes and NPC registration call. Relative source-line spacing
 remains different; only line-table sections change.
+The single-argument `ccEntryCtrl::entryObject` overload uses the same short
+guard for its negative random-count correction. All 24 retail row addresses
+match, preserving the entry-type and group-size switches. Relative source-line
+spacing still differs; only line-table sections change.
 
 The movie read buffer's begin and end routines for both reads and writes
 reproduce every retail row address, column and relative source line. The end

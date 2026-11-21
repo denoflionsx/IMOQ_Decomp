@@ -1105,9 +1105,7 @@ ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep)
         entT = &enemyTbl[ep->id].entry;
         objNum = entT->esize;
         objNum = ccRand() % objNum;
-        if (objNum < 0) {
-            objNum = -objNum;
-        }
+        if (objNum < 0) { objNum = -objNum; }
 
         objNum++;
         switch (entT->esize) {
