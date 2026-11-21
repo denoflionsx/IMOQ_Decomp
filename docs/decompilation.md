@@ -1366,6 +1366,10 @@ flag updates and array cleanup. Relative source-line spacing remains different.
 preview cleanup. All thirty-three retail row addresses match, preserving the
 repeated state check, mail-status update and array cleanup. Relative source-line
 spacing remains different.
+`MailList_control::MailList` keeps its optional photo-update call with the guard.
+All 17 retail row addresses match, preserving list movement, scrollbar and title
+updates, selection feedback and cancellation. Relative source-line spacing still
+differs; only line-table sections change.
 All three `MailList_control::SetLength` overloads keep their height-clamp
 assignment with its guard. Their 48 retail row addresses match, preserving the
 floating-point comparisons, scrollbar calculations and sprite APIs. Relative

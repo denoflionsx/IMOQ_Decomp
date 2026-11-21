@@ -486,9 +486,7 @@ ccMailData* MailList_control::MailList()
     ccMailData* mail;
 
     MoveLine();
-    if (ChangePhotFlg) {
-        SetPhot();
-    }
+    if (ChangePhotFlg) { SetPhot(); }
 
     SetLength(MinMax);
     WriteTitle(MinMax);
