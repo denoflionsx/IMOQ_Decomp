@@ -3472,9 +3472,7 @@ void ccDarkSummonsElement::EntryBall(int num)
         sceVu0CopyVector(ball[index].epP, tposP);
         ball[index].status = 1;
         ball[index].splineTime = 0.0f;
-        if (ball[index].elm.m_gpBall) {
-            ball[index].elm.m_gpBall->pauseFlag = 0;
-        }
+        if (ball[index].elm.m_gpBall) { ball[index].elm.m_gpBall->pauseFlag = 0; }
 
         ball[index].timeMode = 0;
         ball[index].splineTime = 0.0f;
