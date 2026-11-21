@@ -244,6 +244,12 @@ Dotted data entries select compiled sections; `disassemble_all` retains assembly
 references. `pad` entries describe verified zero ranges, and input-section alignment
 supplies BSS gaps. `system/system.cpp` and its included implementations form one TU.
 
+The CD/DVD unit's rodata reference includes the complete final word holding
+the three-byte `";1"` module suffix. Ending the segment immediately after
+the terminator made the extractor omit that partial word and leave the
+literal undefined. The remaining four zero bytes are a separate padding
+segment. All eight CD/DVD functions compare exactly; linked bytes are unchanged.
+
 Code-free units use explicit `o` entries. Their data placement determines the owning
 image; small data may still reside in main. They do not count toward code progress.
 

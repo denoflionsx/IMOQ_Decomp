@@ -464,7 +464,7 @@ segments:
   - [0x24aca0, .rodata, system/ungzip]
   - [0x24b10b, pad, pad_24B10B]
   - [0x24b110, .rodata, system/cdvd]
-  - [0x24b26b, pad, pad_24B26B]
+  - [0x24b26c, pad, pad_24B26C]
   - [0x24b270, .rodata, system/thread]
   - [0x24b278, pad, pad_24B278]
   - [0x24b280, .rodata, system/sprite]

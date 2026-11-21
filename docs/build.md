@@ -280,7 +280,7 @@ read-only input to 128 bytes, leaving a 76-byte gap. The nine sound DMA globals
 contribute 36 bytes before a 36-byte gap to the next 64-byte-aligned input.
 The `errno` input contributes four bytes of COMMON storage and ends at
 `0x400784`, followed by 124 bytes of alignment padding at the end of the program.
-All 316 padding bytes remain in the denominator and receive zero matching credit.
+All 315 padding bytes remain in the denominator and receive zero matching credit.
 
 Run `python tools/verify_data.py` from a completed native build to check
 the initialized data emitted by C and C++ directly. For each link input the
