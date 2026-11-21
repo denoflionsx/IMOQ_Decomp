@@ -201,6 +201,9 @@ definitions contain forty-one `pLife` and `pTex` pairs and one `pDircRR` and
 `pRangeRR` pair that Splat read as addresses. Retail has no relocations in the
 13,360 bytes of generator and force-field data. With the numeric fields
 identified, all 52 objects match the GCMN image at their original offsets.
+The thirteen generators in `effect2.cpp` use the same layout. Their 728 bytes
+match the image, including two packed lifetime and texture pairs and one
+fade-in and fade-out pair. The file retains all 51 of its retail data pointers.
 
 The LCF writes the 64-byte `MWo3` headers from `OVERLAYID`, `ADDR`, and linked
 boundaries. Text size excludes the header and includes padding; data includes
