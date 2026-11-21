@@ -363,9 +363,7 @@ ccBossKyvia04::ccBossKyvia04(int kLv)
 
 ccBossKyvia04::~ccBossKyvia04()
 {
-    if (clump) {
-        delete clump;
-    }
+    if (clump) { delete clump; }
 
     delete anm;
     delete anmw;

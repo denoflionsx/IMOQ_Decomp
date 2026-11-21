@@ -2660,12 +2660,11 @@ native sections remain unchanged.
 guard too. All six retail row addresses match, preserving both animation deletions
 and base destruction. Relative source-line spacing still differs; native sections
 remain unchanged.
-`ccBossKyvia01::~ccBossKyvia01`, `ccBossKyvia02::~ccBossKyvia02` and
-`ccBossKyvia03::~ccBossKyvia03` use the same short clump-deletion guard.
-All seven retail row addresses match in each,
-preserving both animation deletions, the subordinate-core array cleanup and
-base destruction. Relative source-line spacing still differs; native sections
-remain unchanged.
+All four `ccBossKyvia01` through `ccBossKyvia04` destructors use the same short
+clump-deletion guard. All seven retail row addresses match in each, preserving
+both animation deletions, the subordinate-core array cleanup and base destruction.
+The fourth stage retains its different `anmw` member offset. Relative source-line
+spacing still differs; native sections remain unchanged.
 `ccGoblinSummonsElement::~ccGoblinSummonsElement` likewise keeps its optional
 star-table deletion with the null guard. All 11 retail row addresses match,
 preserving particle cleanup, both array-destructor callbacks and base destruction.
