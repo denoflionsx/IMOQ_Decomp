@@ -2911,6 +2911,11 @@ type definitions and reference graphs remain unchanged.
 branch. All 23 retail row addresses match, preserving animation seeking and
 fallback, blend selection, entry copying and transform setup. Relative source-line
 spacing still differs; native sections and type-order metrics remain unchanged.
+`ccBoss03Leaf::OnThinkDrop` uses two-line single-statement branches for
+the parity-selected leaf animation. All 14 retail row addresses match,
+preserving countdown setup, drop positioning, dust and sound, marker state and
+command entry. Relative source-line spacing still differs; only line-table
+sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
