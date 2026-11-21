@@ -661,9 +661,7 @@ void ccPucciguso::CollisionTest()
 void ccPucciguso::MapLoopAdjustPos()
 {
     worldman->AddCenter(movePos[0], movePos[1]);
-    if (ccTransPosW2M(pos, pos)) {
-        CollisionTest();
-    }
+    if (ccTransPosW2M(pos, pos)) { CollisionTest(); }
 }
 
 void ccPucciguso::CameraPosCalc()

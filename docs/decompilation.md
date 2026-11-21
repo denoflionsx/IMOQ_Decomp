@@ -2323,6 +2323,10 @@ row addresses match; relative source-line spacing remains different.
 with its `W2MPos` guard. All five retail row addresses match without changing
 the center update or collision expansion. Relative source-line spacing
 remains different.
+The rider's `ccPucciguso::MapLoopAdjustPos` uses the same guarded-call layout
+with its existing `ccTransPosW2M` API. Its five retail row addresses also
+match, preserving the rider-specific `pgR` and `pgDIN` updates in the
+collision expansion. Relative source-line spacing remains different.
 The BGM and sound-effect volume setters keep both clamp assignments with
 their guards. All 16 retail row addresses match, retaining the comparison
 against the original request and the existing volume accessors. Relative
