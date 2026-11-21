@@ -4053,7 +4053,6 @@ void ccThBook(void* data)
 
     ccSeOn(0x13);
     tsm->param[1] = 0;
-    for (;;) {
+    for (;;)
         tsm->Breath(1);
-    }
 }

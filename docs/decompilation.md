@@ -2978,6 +2978,10 @@ unchanged; relative source-line spacing still differs. Type-entry and definition
 subsequences each decrease by two while their exact-index counts each gain three;
 variable-owned type-order metrics, type definitions and reference graphs remain
 unchanged.
+`ccThBook` uses the same two-line final wait loop as the matched menu and
+stream workers. All 50 retail row addresses match, preserving fades, streaming,
+cover palette selection, book interaction, sound and completion parameters.
+Relative source-line spacing still differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
