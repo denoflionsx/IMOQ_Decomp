@@ -223,6 +223,14 @@ must stay within the signed 16-bit displacement range of the shared GP; vtables
 follow the observed layout, not a GP requirement. The joint link lets an overlay
 unit own file-local data in main without exporting or renaming those statics.
 
+Compiler-only references follow that ownership across image layouts. Adding
+the main-resident fragments resolves missing-literal differences in eleven
+functions across the entry controller, boss 07, effects, dungeon, movie and
+name-entry units. Their comparisons become exact without changing
+the compiler objects or native ELF. Vtables keep their `.vtables` section,
+and the comparison link preserves the unlinked objects' GP-relative addends
+and explicit imports of `_gp`.
+
 Retail aligns every small-data object to at least four bytes: `spcOpnCnt`, a `short`,
 sits two bytes past the six-byte `DamActuTbl` that precedes it. MWCC gives such an
 object its natural alignment, so the ELF adapter raises `.sdata` sections to four when

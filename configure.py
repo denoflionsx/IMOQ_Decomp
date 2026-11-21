@@ -11,6 +11,7 @@ import sys
 from functools import cache
 from io import StringIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import ninja_syntax
 from rabbitizer import TrinaryValue
@@ -840,11 +841,39 @@ def build_link(ninja, layouts, linker):
                     implicit=[f'build/{info["basename"]}.rom'])
 
 
-def build_objdiff_objects(units):
+def build_objdiff_objects(units, contexts):
     for unit, assembly in units:
+        target, name = unit['name'].split('/', 1)
+        supplemental = []
+        if 'base_path' in unit:
+            # Overlay inputs can own small data and vtables in main.
+            supplemental = [piece
+                for context in contexts if context['target'] != target
+                for piece in context['pieces']
+                if piece['unit'] == name and piece['path'] is not None
+                and piece['section'] in DATA_SECTIONS and piece['section'] != '.init']
         output = Path(unit['target_path'])
         output.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run([CROSS + 'as', *AS_FLAGS.split(), '-o', str(output), *assembly], check=True)
+        if supplemental:
+            with TemporaryDirectory(prefix='imoq-objdiff-') as directory:
+                objects = [str(output)]
+                gp_import = '_gp=__objdiff_gp_reference'
+                subprocess.run([CROSS + 'objcopy', '--redefine-sym', gp_import, str(output)], check=True)
+                for index, piece in enumerate(supplemental):
+                    obj = str(Path(directory, f'{index}.o'))
+                    subprocess.run([CROSS + 'as', *AS_FLAGS.split(), '-o', obj, piece['path']], check=True)
+                    options = ['--redefine-sym', gp_import]
+                    if piece['asmsection'] != piece['section']:
+                        options += ['--rename-section', f'{piece["asmsection"]}={piece["section"]}']
+                    subprocess.run([CROSS + 'objcopy', *options, obj], check=True)
+                    objects.append(obj)
+                combined = str(Path(directory, 'combined.o'))
+                # Preserve the zero GP base without resolving imports of _gp itself.
+                subprocess.run([CROSS + 'ld', '-EL', '-r', '--defsym', '_gp=0', '-o', combined, *objects], check=True)
+                subprocess.run([CROSS + 'objcopy', '--strip-symbol', '_gp', combined], check=True)
+                subprocess.run([CROSS + 'objcopy', '--redefine-sym', '__objdiff_gp_reference=_gp', combined], check=True)
+                shutil.copyfile(combined, output)
         restore_names(output, symbol_names(unit['name'].split('/', 1)[0]))
     print(f'Prepared {len(units)} objdiff reference objects.')
 
@@ -958,7 +987,7 @@ def configure(noclean, objdiff, modern, linker_profile=None):
                          'progress_categories': categories,
                          'units': reports}
         write_file('objdiff.json', json.dumps(configuration, indent=2) + '\n')
-        build_objdiff_objects(units)
+        build_objdiff_objects(units, contexts)
     write_file('compile_commands.json', json.dumps(commands, indent=2) + '\n')
     print(f'Configured {len(TARGETS)} images; {sum(u["metadata"]["complete"] for u in reports)} complete source units.')
 

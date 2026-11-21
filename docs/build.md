@@ -241,7 +241,7 @@ retail pointer relocations. In `enemyL`, `eld1DustInfo` and `elBrParam`
 contain only numeric fields. Marking these two symbols `can_reference:false`
 preserves the paired shorts at four sites that the splitter inferred as pointers.
 
-The `Data-only units` category covers 54 linked source units with 1,591,656
+The `Data-only units` category covers 54 linked source units with 1,591,996
 bytes of Splat data fragments. Their references contain zero executable bytes.
 `datatbl` and `LvUpPar` reproduce their 45,972 and 648 bytes of `.data`.
 In `skillTbl`, all 750 pointers target symbol starts. The same setting preserves
@@ -278,8 +278,8 @@ remove 227 spurious relocations from the five references and preserve all
 9,702 retail pointers to the literals. Both reports credit the equipment table's
 complete 64,384-byte read-only section.
 
-The 364 units with code account for 881,500 of 1,370,948 reference data bytes,
-or 1,122,460 after aligning the compiler's sections.
+The 364 units with code account for 884,120 of 1,381,760 reference data bytes,
+or 1,125,096 after aligning the compiler's sections.
 
 The `Linker alignment padding` category retains 28 verified gaps as
 reference-only objects. The next 16-byte-aligned inputs after `datatbl`,
@@ -332,6 +332,13 @@ The project report's `fuzzy_match_percent` and a direct diff's `match_percent`
 measure different things. A report can give a function 100% while a direct
 diff still flags relocation target names. Inspect the direct diff and the
 linked relocation targets when checking an exact object comparison.
+
+An overlay's reference object includes its source-owned small data, BSS and
+vtables from main's layout. These fragments retain their intended sections:
+extracted vtables become `.vtables` rather than extending the overlay's
+`.data`. A GNU relocatable link combines the reference fragments with a zero
+object-level GP base, preserving imports of `_gp` itself. This affects only
+comparison objects; the native link still uses the compiler's objects.
 
 [asm-differ](https://github.com/simonlindholm/asm-differ) uses the same reference
 and comparison objects:
