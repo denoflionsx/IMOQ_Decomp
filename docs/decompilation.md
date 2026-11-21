@@ -164,15 +164,22 @@ a trial build consumed the eight-byte gap and preserved the addresses of the
 following code and the end of the image. The same alignment rule separates the
 17 halfwords of ungzip's `mask_bits` from the next unit's data.
 
-Main's disassembler needs the addresses of GCMN symbols referenced by
+Main's disassembler needs the addresses of overlay symbols referenced by
 main and of the empty exception-table aliases. Its separate symbol list gives
-Splat those addresses. The native and modern links resolve the GCMN symbols
+Splat those addresses. The native and modern links resolve the overlay symbols
 from their owners and derive the exception bounds from their sections.
 
 That list also names GCMN's 72-byte `spcMsgTbl`, which the save manager uses
 to initialize party message pointers. The reference object then uses the
 table's retail name in `SetSpcBaseMsg`'s two address relocations. The native
 link resolves the table from its GCMN definition.
+
+The save manager's references also name DEMO's `charTbl` and GCMN's three
+starting-inventory tables and ten fountain rank arrays. Main's symbol-name
+map restores fifteen GCMN item and equipment function names, including the
+job-weapon lookup and level initializer. Their names, addresses, sizes and
+image ownership agree with the retail ELF and the owning layouts. All 78
+save-manager functions compare exactly against their compiler-only objects.
 
 The LCF writes the 64-byte `MWo3` headers from `OVERLAYID`, `ADDR`, and linked
 boundaries. Text size excludes the header and includes padding; data includes

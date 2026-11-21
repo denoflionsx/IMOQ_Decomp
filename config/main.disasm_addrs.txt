@@ -9,3 +9,23 @@ ccSpcManager = 0x00730340; // size:0xE0 absolute:True
 
 // GCMN-owned party-message table, referenced by the save manager.
 spcMsgTbl = 0x00637E30; // size:0x48 absolute:True
+
+// DEMO-owned character defaults, referenced by the save manager.
+charTbl = 0x0040DC80; // dont_allow_addend:true size:0x678 absolute:True
+
+// GCMN-owned starting inventory tables.
+playerDefaultItemList = 0x00647CC0; // size:0x60 absolute:True
+playerDefaultImportantItemList = 0x00647D20; // size:0x60 absolute:True
+spcDefaultItemList = 0x00647D80; // size:0x2D0 absolute:True
+
+// GCMN-owned fountain equipment ranks.
+feTblH = 0x00699D40; // type:s16 size:0x76 absolute:True
+feTblA = 0x00699DC0; // type:s16 size:0x76 absolute:True
+feTblG = 0x00699E40; // type:s16 size:0x76 absolute:True
+feTblB = 0x00699EC0; // type:s16 size:0x76 absolute:True
+feTbl1 = 0x00699F40; // type:s16 size:0x76 absolute:True
+feTbl2 = 0x00699FC0; // type:s16 size:0x76 absolute:True
+feTbl3 = 0x0069A040; // type:s16 size:0x9E absolute:True
+feTbl4 = 0x0069A0E0; // type:s16 size:0x76 absolute:True
+feTbl5 = 0x0069A160; // type:s16 size:0x76 absolute:True
+feTbl6 = 0x0069A1E0; // type:s16 size:0x76 absolute:True
