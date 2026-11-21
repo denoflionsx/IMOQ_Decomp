@@ -848,9 +848,7 @@ int kyviaGomora::DepartureMove()
         return 1;
     }
 
-    if (timeMode < 4) {
-        time += 30.0f * timeCount;
-    }
+    if (timeMode < 4) { time += 30.0f * timeCount; }
 
     return 0;
 }

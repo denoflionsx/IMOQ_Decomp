@@ -2730,6 +2730,10 @@ wrap guard. All 19 retail row addresses match, preserving static initialization,
 animation advancement, VU coordinate conversion, water-object update and draw
 order across layers 1 and 6. Relative source-line spacing still differs; only
 line-table sections change.
+`kyviaGomora::DepartureMove` keeps the departure-time update with its mode
+guard. All 19 retail row addresses match, preserving the three spline segments,
+exception-state alpha check, mode transitions and completion returns. Relative
+source-line spacing still differs; only line-table sections change.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table
