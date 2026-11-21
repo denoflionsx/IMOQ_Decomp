@@ -908,9 +908,7 @@ int ccNavi::ShortPath(short* bp, int x, int y)
         if (bp[y + (x << 8)] == 0) {
             buf[y + (x << 8)] |= 0x80;
             return 1;
-        }
-
-        if (bp[y + (x << 8)] & 0x80) {
+        } else if (bp[y + (x << 8)] & 0x80) {
             break;
         }
     }

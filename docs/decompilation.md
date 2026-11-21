@@ -354,6 +354,11 @@ missing stop after the call, completing all nineteen row addresses without
 changing instructions or function records. One type definition returns to
 its original index; relative type-order counts are unchanged.
 
+`ShortPath` checks for a visited cell in an `else if` whose `else` shares
+the success block's closing-brace line. This reproduces all twenty-five
+retail row addresses. Instructions, data, function records and type-order
+counts are unchanged; relative source-line spacing still differs.
+
 The navigation heuristic reads neighboring cells in its byte buffer. Its
 negative one-cell and one-column offsets fold to bases one and 256 bytes
 before `buf`. GCMN's relocation overrides retain retail's buffer target
