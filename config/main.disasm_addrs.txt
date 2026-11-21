@@ -1,3 +1,7 @@
+// Boss-effect palette names referenced by main-resident initializer tables.
+lit2516 = 0x006AA8B8; // type:u8 size:0x9 absolute:True can_be_referenced:false
+lit2517 = 0x006AA8C8; // type:u8 size:0xB absolute:True can_be_referenced:false
+
 // Distinct file-list routines in mutually exclusive overlays.
 ccAddRequestFileListDemo__Fv = 0x00400880; // type:func size:0x4C absolute:True
 ccAddRequestFileListToppage__Fv = 0x00400880; // type:func size:0x28 absolute:True

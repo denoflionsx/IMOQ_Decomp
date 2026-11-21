@@ -231,6 +231,12 @@ the compiler objects or native ELF. Vtables keep their `.vtables` section,
 and the comparison link preserves the unlinked objects' GP-relative addends
 and explicit imports of `_gp`.
 
+The boss-effect unit's 24-byte small-data input has a separate extraction
+entry beside its compiled placement. It contains two palette-name pointer
+pairs and the five-byte `"abcd"` literal. Four explicit word relocations
+retain the GCMN palette strings as targets. All 214 boss-effect functions
+then compare exactly; the compiled input remains the native owner.
+
 The boss 02 and slave constructors share the `"x21"` CCS-name literal.
 Retail calls this object `@1132`; the reference symbol-name map restores
 that private name from the extraction label `boss02CcsName`. This lets

@@ -278,8 +278,8 @@ remove 227 spurious relocations from the five references and preserve all
 9,702 retail pointers to the literals. Both reports credit the equipment table's
 complete 64,384-byte read-only section.
 
-The 364 units with code account for 884,120 of 1,381,760 reference data bytes,
-or 1,125,096 after aligning the compiler's sections.
+The 364 units with code account for 884,144 of 1,381,784 reference data bytes,
+or 1,125,120 after aligning the compiler's sections.
 
 The `Linker alignment padding` category retains 28 verified gaps as
 reference-only objects. The next 16-byte-aligned inputs after `datatbl`,
