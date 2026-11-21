@@ -115,8 +115,7 @@ ccChunkIndex* ccMatchIndex(const ccSearchChunkName& match, const ccChunkIndex* i
         }
     }
     else {
-        index = ccGetExternalIndex(index);
-        if (index == 0) {
+        if ((index = ccGetExternalIndex(index)) == 0) {
             return 0;
         }
     }

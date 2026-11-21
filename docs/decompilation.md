@@ -553,6 +553,15 @@ All fourteen retail row addresses match, preserving the inline name comparison,
 four path modes and packed field accesses. Relative source-line spacing remains
 different.
 
+`ccMatchIndex` assigns the resolved external index inside its null check.
+All fifteen retail row addresses match, preserving external-tag rejection,
+resolver expansion and both name-matching APIs. Relative source-line spacing
+remains different.
+The compiler retains two fewer type entries and three fewer full definitions
+in relative retail order, with one fewer definition at its original position.
+Variable-owned type order gains one entry but loses one original position;
+definitions and reference graphs remain equivalent.
+
 Twenty enemy dust arrays hold 68 `ccEnemyDustInfo` records. Each record
 stores its two frame numbers as adjacent shorts. In 33 records the two
 frame numbers form a word that the disassembler reads as an address.
