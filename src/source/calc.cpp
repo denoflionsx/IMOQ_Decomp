@@ -544,10 +544,7 @@ float ccGetCameraTransparency(float* pos, float lw, float lh, float farDist, flo
         }
 
         trans = (s->dd - s->dist0) / (s->dist1 - s->dist0);
-        return trans;
-    }
-
-    if (farDist > 0.0f && s->dd > farDist) {
+    } else if (farDist > 0.0f && s->dd > farDist) {
         near = 0;
         s->dist0 = s->dd - farDist;
         if (s->dist0 > farTrans) {
@@ -555,11 +552,13 @@ float ccGetCameraTransparency(float* pos, float lw, float lh, float farDist, flo
         }
 
         trans = (farTrans - s->dist0) / farTrans;
-        return trans;
+    }
+    else {
+        near = 0;
+        trans = 1.0f;
     }
 
-    near = 0;
-    return 1.0f;
+    return trans;
 }
 
 // MWCC emits out-of-line copies for the angle conversions used by other files.

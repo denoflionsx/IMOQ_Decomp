@@ -6359,6 +6359,13 @@ type positions; definitions and reference graphs remain equivalent.
 row addresses match, preserving signed-byte handling, packed MIDI messages and
 the conditional second send. Relative source-line spacing remains different.
 
+The six-argument `ccGetCameraTransparency` assigns the near, far and fallback
+results to `trans` and shares the final return. The far-distance branch joins
+the preceding `else if` boundary. All thirty retail row addresses match,
+preserving zero-transparency early returns, interpolation and near-state
+updates. Relative source-line spacing remains different; only line-table
+sections change.
+
 `ccAddPlayTime` keeps its saved-play-time saturation assignment with the
 guard. All ten retail row addresses match, preserving the four game-timer
 updates, frame-rate reads and saved counter limit. Relative source-line
