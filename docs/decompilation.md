@@ -1161,6 +1161,13 @@ the lock test. `CheckSpace` keeps three conditional comparisons and its
 success return on their guards' rows. All four address tables then match
 retail, covering 81 rows. Relative source-line spacing still differs.
 
+`MoveCur` tests the play lock, movement lock and transition state in nested
+gates. Each condition has its own source row, reproducing all 19 retail
+row addresses. Instructions, data, declaration records and type-order
+counts are unchanged. The compiler renumbers private objects, but data
+verification retains the existing compiler-number differences. Relative
+source-line spacing still differs.
+
 Boss04's inferred pi constant preserves angle-expression evaluation order.
 An unused definition does not reproduce that effect.
 Its prediction-layer constructor uses inferred screen-size constants and derives

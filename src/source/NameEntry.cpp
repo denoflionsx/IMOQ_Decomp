@@ -122,26 +122,30 @@ void NameEntry_Control::MoveCur()
     m_SW = 0;
     Cur_SW = 0;
     m_XY = 0;
-    if ((m_Play_Lock != 1) && (m_Move_Lock != 1) && (m_Tlans_Act == 0)) {
-        switch (m_CurAct) {
-        case 0:
-            NormalMoveCur();
-            break;
-        case 1:
-        case 2:
-        case 3:
-            MenuMoveCUr();
-            break;
-        case 4:
-            DiaMoveCur();
-            break;
-        case 5:
-            InfoMoveCur();
-            break;
-        }
+    if (m_Play_Lock != 1) {
+        if (m_Move_Lock != 1) {
+            if (m_Tlans_Act == 0) {
+                switch (m_CurAct) {
+                case 0:
+                    NormalMoveCur();
+                    break;
+                case 1:
+                case 2:
+                case 3:
+                    MenuMoveCUr();
+                    break;
+                case 4:
+                    DiaMoveCur();
+                    break;
+                case 5:
+                    InfoMoveCur();
+                    break;
+                }
 
-        if (m_KanjiFlg == 1) {
-            EXMoveCur(m_XY, Cur_SW);
+                if (m_KanjiFlg == 1) {
+                    EXMoveCur(m_XY, Cur_SW);
+                }
+            }
         }
     }
 }
