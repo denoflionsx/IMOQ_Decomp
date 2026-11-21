@@ -2784,6 +2784,10 @@ differs; only line-table sections change.
 row addresses match, preserving the BGM-load thread name, wave-data and old-bank
 arguments, and completion parameter. Relative source-line spacing still differs;
 native sections and type-order metrics remain unchanged.
+`ccPlayer::ResultOfConditions` uses two-line single-statement branches for
+its inactive flag. All five retail row addresses match, preserving sleep,
+paralysis, hold and both death-state checks, plus the bitfield stores. Relative
+source-line spacing still differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

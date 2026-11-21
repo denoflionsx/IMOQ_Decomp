@@ -1724,12 +1724,10 @@ void ccPlayer::GateHackingOut()
 
 void ccPlayer::ResultOfConditions()
 {
-    if (condition.sleep || condition.paralysis || condition.hold || condition.dead == 2 || condition.dead == 3) {
+    if (condition.sleep || condition.paralysis || condition.hold || condition.dead == 2 || condition.dead == 3)
         inactiveSW = 1;
-    }
-    else {
+    else
         inactiveSW = 0;
-    }
 }
 
 void ccPlayer::CheckNote(ccAnmNote* note)
