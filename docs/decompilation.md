@@ -3100,6 +3100,10 @@ assignment with its generator guard on one line. All 52 retail row addresses
 match, preserving level-specific arrays, scaling, timing, ring generation and
 random calls. Relative source-line spacing still differs; only line-table
 sections change.
+`sqStatusGet` joins its first `else if` to the preceding closing brace.
+All 13 retail row addresses match, preserving the repeated-state store,
+sequence-port tests and status transitions. Relative source-line spacing still
+differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

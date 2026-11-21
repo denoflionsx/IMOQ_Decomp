@@ -1047,8 +1047,7 @@ static void sqStatusGet()
     for (i = 0; i < 3; i++) {
         if (sqStatus[i] == 2) {
             sqStatus[i] = 2;
-        }
-        else if (sqStatus[i] != 1) {
+        } else if (sqStatus[i] != 1) {
             if (!(sqPortStatus & (1 << i)) && sqStatus[i] == 3) {
                 sqStatus[i] = 0;
             }
