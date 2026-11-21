@@ -3073,6 +3073,10 @@ conditional expression as matched `setNearest`. All 13 retail row addresses
 match, preserving distance selection, attribute masks and the five recorded
 locals. Relative source-line spacing still differs; native sections and
 type-order metrics remain unchanged.
+`ccModelHitCheckQ` uses the same direct bounded-count expression after
+grouping hit results. All 21 retail row addresses match, preserving nearest-hit
+selection, planar offset correction, scratchpad lifetime and recorded locals.
+Relative source-line spacing still differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
