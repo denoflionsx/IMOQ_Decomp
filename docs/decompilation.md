@@ -3221,6 +3221,12 @@ then advances `note` in the existing `do` loop's condition. This reproduces
 all seven retail row addresses while preserving callback dispatch and the
 recorded local. Relative source-line spacing remains different.
 
+`ccBoss::ReleaseAfterImage` uses the existing `ccBossAfterImageManager::Release`
+API for the count and initialization resets, as its initializer already does.
+The inline expansion preserves both stores and reproduces all six retail row
+addresses and relative source lines. The two following drawing flags remain
+separate assignments.
+
 The character-hit and model-hit registration helpers keep their guarded
 head and tail updates on the condition lines. Both removal helpers do the
 same for tail repairs, and `ccCharHit::SetHitSW` keeps its enable call with

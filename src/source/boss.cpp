@@ -965,8 +965,7 @@ void ccBoss::InitAfterImage(ccAnm* anm, int n)
 void ccBoss::ReleaseAfterImage()
 {
     if (m_bUseAfterImage) {
-        m_aiMngr.maxAfterImgs = 0;
-        m_aiMngr.bInitialized = 0;
+        m_aiMngr.Release();
         m_bUseAfterImage = 0;
         drawAfterImageSW = 0;
     }
