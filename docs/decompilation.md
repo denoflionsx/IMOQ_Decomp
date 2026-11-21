@@ -2660,8 +2660,9 @@ native sections remain unchanged.
 guard too. All six retail row addresses match, preserving both animation deletions
 and base destruction. Relative source-line spacing still differs; native sections
 remain unchanged.
-`ccBossKyvia01::~ccBossKyvia01` and `ccBossKyvia02::~ccBossKyvia02` use the
-same short clump-deletion guard. All seven retail row addresses match in each,
+`ccBossKyvia01::~ccBossKyvia01`, `ccBossKyvia02::~ccBossKyvia02` and
+`ccBossKyvia03::~ccBossKyvia03` use the same short clump-deletion guard.
+All seven retail row addresses match in each,
 preserving both animation deletions, the subordinate-core array cleanup and
 base destruction. Relative source-line spacing still differs; native sections
 remain unchanged.
