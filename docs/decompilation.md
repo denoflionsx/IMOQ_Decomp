@@ -2357,6 +2357,10 @@ relative source lines match, preserving the original floating-point constants.
 while retaining the separately recorded fire-cleanup call. All eight retail
 row addresses match, preserving both null checks and the virtual
 destructor expansion. Relative source-line spacing remains different.
+`ccGimEtc::delLight` keeps its guarded light-group removal on one line,
+and `ccDestGimEtc` does the same for each light's deletion. Their 18 retail
+row addresses match, preserving both loops, the group call and the separately
+recorded radiator deletion. Relative source-line spacing remains different.
 `ccRotate` likewise keeps both angle-wrap assignments with their guards,
 while preserving its sign-dependent branch structure and reference parameter.
 All nine retail row addresses match; relative source-line spacing remains

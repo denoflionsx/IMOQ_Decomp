@@ -143,9 +143,7 @@ static void ccDestGimEtc(ccEntryObj* obj)
     gw = (ccGimEtc*)obj;
     gw->delLight();
     for (i = 0; i < 2; i++) {
-        if (gw->lgt[i]) {
-            delete gw->lgt[i];
-        }
+        if (gw->lgt[i]) { delete gw->lgt[i]; }
     }
 
     if (gw->gimRad) {
@@ -363,9 +361,7 @@ void ccGimEtc::delLight()
 
     if (lgtFlag) {
         for (i = 0; i < 2; i++) {
-            if (lgt[i]) {
-                cc3d->lightGrp.DelGrp(lgt[i]);
-            }
+            if (lgt[i]) { cc3d->lightGrp.DelGrp(lgt[i]); }
         }
 
         lgtFlag = 0;
