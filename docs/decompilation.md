@@ -2435,9 +2435,15 @@ Only the linked `.debug` section changes.
 
 Each sequence volume row in `sndtbl.cpp` holds the three ports that `sndSYS.CPP`
 copies into `ccSnd->sqtbl`. Naming that dimension across its 15 tables restores
-three more of the file's 42 types to relative retail order, bringing it to 28.
-One more type also matches when identified by the variables that refer to it.
-Only the debug section and its relocations change in the compiler object.
+three of the file's type definitions to relative retail order. In the same file,
+entries 105 through 158 of `seData` assign three notes to each of the 18 party characters.
+Slots 10, 11 and 5 in each character's sound table select notes 60, 61 and 62
+respectively. Only the program number and the velocity of note 60 vary between
+characters. Grouping the three notes by program raises the number of complete
+definitions in retail order from 28 to 30 of 42, and the number identified by
+their variables from 16 to 17. Six definitions occupy their original index,
+down from eight. Comparing each type together with the declarations that use it
+gives zero exact indices in both builds. Only the linked `.debug` section changes.
 
 `snddtbl.cpp` starts with the three integers for the common sound-effect bank
 in `SNDDATA.BIN`. The sequence banks that follow use `SQ_LOAD`, which holds

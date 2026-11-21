@@ -109,12 +109,12 @@ share a type reference, under the same comparison. The other six are short
 by 14 unreferenced array entries. Every remaining declaration and reference in
 those files also maps one-to-one to retail. Thirteen files, including the fountain, item,
 level-up, party-chat and both mail tables, emit every type in retail order with the same
-references between entries. Across the 213 files, 9,813 of 50,846 type entries
+references between entries. Across the 213 files, 9,815 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
-Comparing the full definitions of the types they reference gives 9,780 of
-50,846 in order, with 1,514 definitions at their original position in the file.
+Comparing the full definitions of the types they reference gives 9,782 of
+50,846 in order, with 1,512 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
-When each type is identified by the file variables that refer to it, 2,227 of
+When each type is identified by the file variables that refer to it, 2,228 of
 the 6,121 directly referenced types retain their relative order. This comparison
 distinguishes arrays with identical bounds and elements used by different variables.
 Across all 215 files, the same declaration mappings preserve all 18,068 retail
