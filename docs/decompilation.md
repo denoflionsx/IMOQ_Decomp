@@ -2430,6 +2430,11 @@ different.
 All 24 retail row addresses match, preserving both slot scans, bitfield writes
 and shake setup. Relative source-line spacing remains different; only line-table
 sections change in the compiler object.
+`ccAddFileListOne` and `ccAddFileListName` keep the invalid-entry return with
+the category/name guard. Both reproduce every retail row address, preserving
+conflict checks, filename normalization and direct-file capacity handling.
+Relative source-line spacing remains different. Type and definition order
+subsequences each lose one entry, with exact definition positions unchanged.
 `inuCheckNote` keeps the dog-effect call with its parameter guard, while the
 sound call remains on a separate row. All seven retail row addresses match,
 preserving the switch and callback calls. Relative source-line spacing

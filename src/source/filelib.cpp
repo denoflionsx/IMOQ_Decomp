@@ -222,9 +222,7 @@ void ccAddFileListOne(ccFileList* fl)
     char* tmp;
 
     sfl = &sceneFileList[sceneFileListNum];
-    if (fl->category == -1 || fl->name == 0) {
-        return;
-    }
+    if (fl->category == -1 || fl->name == 0) { return; }
 
     if (sceneFileListNum <= 126) {
         if (fileConflictCheck(fl)) {
@@ -274,9 +272,7 @@ void ccAddFileListName(int c, char* n)
     sfl = &sceneFileList[sceneFileListNum];
     fl.category = c;
     fl.name = n;
-    if (fl.category == -1 || fl.name == 0) {
-        return;
-    }
+    if (fl.category == -1 || fl.name == 0) { return; }
 
     if (sceneFileListNum <= 126) {
         if (fileConflictCheck(&fl)) {
