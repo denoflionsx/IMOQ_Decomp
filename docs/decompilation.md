@@ -1106,6 +1106,11 @@ debug-record order and reuses `li`: it first holds the frame index's parity, the
 the paired leaf index. That evaluates the parity test before the shock address,
 as retail does; a fresh conditional evaluates it afterward.
 
+`ccBoss05Brother::Main` combines the parent-lock and positive-PP tests in
+one short-circuit guard, keeping the increment separate. All seven retail
+row addresses match while preserving the base `Main` call and hold reset.
+Relative source-line spacing remains different.
+
 Boss05 copies the complete `ccCharParamElement` in `CalcRealEx`; assigning its
 three members separately changes the copy loops. The brother's `OnThinkTornade`
 reads its angle through the inferred `TornadeAngleOf` reference accessor. This

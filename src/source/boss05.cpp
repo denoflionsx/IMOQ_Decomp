@@ -1868,10 +1868,8 @@ void ccBoss05Brother::Main()
 {
     ccBoss::Main();
     condition.hold = 0;
-    if (m_parent->lockPlayer) {
-        if (((ccBossParam*)personality)->PPcount > 0) {
-            ((ccBossParam*)personality)->PPcount++;
-        }
+    if (m_parent->lockPlayer && ((ccBossParam*)personality)->PPcount > 0) {
+        ((ccBossParam*)personality)->PPcount++;
     }
 }
 
