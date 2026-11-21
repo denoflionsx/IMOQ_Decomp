@@ -165,9 +165,7 @@ unsigned char ccEnemy::main()
     condition.hold = 0;
     moveEnemy();
     animEnemy();
-    if (dispSW) {
-        dispEnemy();
-    }
+    if (dispSW) { dispEnemy(); }
 
     exclusive();
     return 0;

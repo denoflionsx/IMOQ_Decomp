@@ -1400,6 +1400,11 @@ including the receiver. Mailer's `ResWindow` computes its last `SetPos` y value 
 loading `resmask`; `BottomRowY(hi, Sety)` reproduces that, while the same arithmetic
 written in place does not, and no float node's `hascall` byte changes it.
 
+`ccEnemy::main` keeps its conditional display call with the guard. All
+forty-three retail row addresses match, preserving lifecycle checks, kill
+bookkeeping and the order of AI, movement, animation and display updates.
+Relative source-line spacing remains different.
+
 When call arguments repeat, check the inline wrappers before tuning order. In enemy's
 `actEscape`, `actMove(dirc[2], p, t, p, ...)` is `actSlide(t, p, ...)`; only the wrapper
 reproduces retail's argument order. `actFollow` likewise expands to `actMove(t, p, t, p, ...)`.
