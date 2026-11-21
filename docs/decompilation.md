@@ -2353,6 +2353,10 @@ buffer count and existing `ExitHandler` expansion.
 Both `ccPiLimit` overloads keep the two independent angle-wrap assignments
 with their guards on consecutive lines. Their nine retail row addresses and
 relative source lines match, preserving the original floating-point constants.
+`ccDestGimSymbol` keeps its optional-light `delete` with the null guard,
+while retaining the separately recorded fire-cleanup call. All eight retail
+row addresses match, preserving both null checks and the virtual
+destructor expansion. Relative source-line spacing remains different.
 `ccRotate` likewise keeps both angle-wrap assignments with their guards,
 while preserving its sign-dependent branch structure and reference parameter.
 All nine retail row addresses match; relative source-line spacing remains

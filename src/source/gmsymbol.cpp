@@ -239,9 +239,7 @@ static void ccDestGimSymbol(ccEntryObj* obj)
     }
 
     gw->symDelLight();
-    if (gw->lgt) {
-        delete gw->lgt;
-    }
+    if (gw->lgt) { delete gw->lgt; }
 }
 
 ccGimSymbol::ccGimSymbol(ccEntry* ent)
