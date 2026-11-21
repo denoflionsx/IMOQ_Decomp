@@ -2573,6 +2573,10 @@ transparency and drawing. Relative source-line spacing still differs; native
 sections remain unchanged. The type-entry and full-definition subsequences each
 lose one entry, and one fewer definition retains its original index; structural
 type mappings remain unchanged.
+`ccStarElement::Draw` likewise keeps its angle-wrap subtraction with the guard.
+All 12 retail row addresses match, preserving sprite scale, transparency,
+rotation and drawing before the angle advances. Relative source-line spacing
+still differs; only line-table sections change.
 `ccRingElement::Draw` keeps its fade-completion flag write with the negative
 transparency guard. All 14 retail row addresses match, preserving scale growth,
 the two matrix paths, transparency updates and the final draw. Relative source-line

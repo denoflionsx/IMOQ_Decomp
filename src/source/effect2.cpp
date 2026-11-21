@@ -4793,9 +4793,7 @@ void ccStarElement::Draw()
     eff->Draw(m_pos, 0);
     rot = m_dirc[1];
     rot += 0.20943952f;
-    if (rot > 3.1415927f) {
-        rot -= 6.2831855f;
-    }
+    if (rot > 3.1415927f) { rot -= 6.2831855f; }
 
     m_dirc[1] = rot;
 }
