@@ -31,21 +31,7 @@ TARGETS = {
 SEGMENT_ALIGNMENT = 0x80
 WIBO = 'tools/toolchain/wibo'
 PATCHER = 'tools/buildtools/elf_patcher.py'
-# The asset pipeline writes regenerated data tables here; they replace include/'s retail copies.
-ASSET_INCLUDE = 'build/assets/include'
-ASSET_TABLES = [f'{ASSET_INCLUDE}/source/{name}' for name in ('datatbl_files.inc', 'datatbl_offsets.inc', 'seWavTbl.inc',
-                                                                    'strtbl_files.inc', 'strtblp_files.inc', 'strmsg_text.inc', 'evmsg_text.inc', 'msgtbl_text.inc',
-                                                                    'mailtbl_text.inc', 'mailtblp_text.inc',
-                                                                    'bbsmsg_text.inc', 'bbsmsgP_text.inc', 'menumsg_text.inc', 'spcchat_text.inc', 'rtownnpc_text.inc',
-                                                                    'itemtbl_text.inc', 'equiptbl_text.inc', 'skilltbl_text.inc', 'bosstbl_text.inc',
-                                                                    'enemytbl_text.inc', 'npctbl_text.inc', 'gimtbl_text.inc', 'srdata_text.inc', 'loaddisp_text.inc', 'chartbl_text.inc',
-                                                                    'snddtbl_tables.inc', 'book_text.inc', 'world_man_text.inc', 'voicetbl.inc', 'trapitemlist_tables.inc', 'fetbl_tables.inc',
-                                                                    'itemlist_tables.inc', 'enelist_tables.inc', 'shoplist_tables.inc', 'charitem_tables.inc', 'tradelst_tables.inc',
-                                                                    'BossSkilltbl_text.inc', 'LvUpPar_text.inc')]
-ASSET_TABLES += [f'{ASSET_INCLUDE}/system/font_spacing.inc']
-# Font sheets packed from disc/FONT/, assembled in place of splat's retail extraction of main's vu/ segments.
-ASSET_FONTS = ('vu/kf14x16', 'vu/kf20x20', 'vu/kfa20x20', 'vu/kfa14x16', 'vu/ef12x20', 'vu/ef8x16')
-BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -enum min -str readonly' + (f' -I{ASSET_INCLUDE}' if Path('disc').is_dir() else '') + ' -Iinclude -Isrc'
+BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -enum min -str readonly -Iinclude -Isrc'
 # Retail precompiled the engine headers: their inlines have no debug records, unit names start past them.
 PREFIX = 'include/prefix.pch'
 # Settings by source directory: "dir/" covers its units; a unit key overrides.
@@ -356,14 +342,10 @@ def build_target(ninja, target, basename, entries):
             align = ' '.join(f'--align-section={s}:{alignment if s == section else 1}'
                              for s in ('.text', '.data', '.rodata', '.init', '.vtables', '.sdata', '.sbss', '.bss'))
             dependencies = [CROSS + 'as', 'include/macro.inc', 'include/gte_macros.inc']
-            rule = 'ee_as'
             if kind.endswith('bin'):
                 dependencies.append(str(seg.bin_path()))
-                if target == 'main' and unit in ASSET_FONTS and Path('disc').is_dir():
-                    rule = 'ee_as_asset'
-                    dependencies.append(f'build/{seg.bin_path()}')
             obj.parent.mkdir(parents=True, exist_ok=True)
-            ninja.build(str(obj), rule, str(path), implicit=dependencies, variables={'align': align})
+            ninja.build(str(obj), 'ee_as', str(path), implicit=dependencies, variables={'align': align})
         mwsection = '.init' if unit.endswith('.sinit') else '.vtables' if unit.endswith('.vt') else section
         owner = unit.removesuffix('.sinit').removesuffix('.vt')
         pieces.append(dict(unit=owner, path=path, section=mwsection, asmsection=section, compiled=kind.startswith('.')))
@@ -532,15 +514,9 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
         variables['link_command'] = (f'&& $python -m tools.buildtools.elf_patcher {extern} {order}{literals}{ctors}{sbss}{strip}{text_align}--keep-symbols {keep} --globalize-names {refs_path} '
             f'--keep-local-names {keep_local} {link_input} {link}')
         dependencies += [str(path) for path in sorted(sources - {src})]
+        # The compiler's depfile omits included tables.
         dependencies += [str(Path('include', name)) for name in re.findall(r'^#include "([^"]+\.inc)"', src.read_text(), re.M)
                          if Path('include', name).is_file()]
-        if Path('disc').is_dir() and unit in ('source/datatbl', 'source/filelib', 'source/seWavTbl', 'source/strtbl', 'source/strtblp', 'source/strmsg', 'source/evmsg', 'source/msgtbl',
-                                                    'source/mailtbl', 'source/mailtblp',
-                                                    'source/bbsmsg', 'source/bbsmsgP', 'source/menumsg', 'source/spcchat', 'source/rtownnpc',
-                                                    'source/itemtbl', 'source/equiptbl', 'source/skilltbl', 'source/bosstbl',
-                                                    'source/enemytbl', 'source/npctbl', 'source/gimtbl', 'source/srdata', 'source/loaddisp', 'source/snddtbl', 'source/chartbl', 'source/book', 'source/world_man', 'source/voicetbl', 'source/trapitemlist', 'source/fetbl', 'system/font',
-                                                    'source/itemlist', 'source/enelist', 'source/shoplist', 'source/charitem', 'source/tradelst', 'source/BossSkilltbl', 'source/LvUpPar'):
-            dependencies = dependencies + ASSET_TABLES
         ninja.build(obj, rule, str(src), implicit=dependencies, implicit_outputs=[raw] + outputs, variables=variables)
     return commands
 
@@ -944,9 +920,6 @@ def configure(noclean, objdiff, modern, linker_profile=None):
         ninja.rule('ee_as', '${cross}as $asflags $align -o $out $in', description='AS $in')
         ninja.rule('mw_as', f'$python -m tools.buildtools.mw_as {WIBO} {MW_ASSEMBLER} $in $out', description='MW AS $in')
         ninja.rule('dvp_as', f'{DVP_ASSEMBLER} -o $out $in', description='DVP AS $in')
-        # The same, with the segment's .incbin read from the asset pipeline's build/assets/ copy.
-        ninja.rule('ee_as_asset', "sed 's#^\\.incbin \"assets/#.incbin \"build/assets/#' $in | ${cross}as $asflags $align -o $out -",
-                   description='AS $in')
         compile_command = (f'$python -m tools.buildtools.mwcc --compiler $compiler --wibo {WIBO} '
                            f'$assembly $names $msl_layout --source $in --output $out --raw $raw -- {BASE_FLAGS} $flags $link_command')
         ninja.rule('mwcc', compile_command, description='MWCC $in', depfile='$out.d', deps='gcc')
@@ -1012,27 +985,7 @@ def configure(noclean, objdiff, modern, linker_profile=None):
             modern_sources = {unit: source_path(unit) for context in contexts for unit in context['linked']
                               if source_path(unit) and source_path(unit).suffix.lower() in ('.c', '.cpp')}
             build_modern(ninja, modern_sources)
-        defaults = ['build/iso.ok'] + [f'build/{basename}.rom.ok' for basename in TARGETS.values()]
-        if Path('disc').is_dir():
-            # Game data unpacked by tools/assets/assets.py; packing writes a depfile of every editable input.
-            # Packing also regenerates the DATA.BIN tables the executable links (datatbl, filelib).
-            ninja.rule('assets', f'$python tools/assets/assets.py pack --depfile $out.d --tables {ASSET_INCLUDE} && touch $out',
-                       description='PACK disc', depfile='$out.d', deps='gcc', pool='console', restat=True)
-            ninja.build('build/disc.packed', 'assets', implicit_outputs=ASSET_TABLES + [f'build/assets/main/{font}.databin.bin' for font in ASSET_FONTS],
-                        implicit=[*map(str, Path('tools/assets').glob('*.py'))])
-            # Retail checksums apply only while nothing under disc/ was edited.
-            ninja.rule('disc_check', '$python tools/assets/assets.py check && touch $out', description='CHECK disc')
-            ninja.build('build/disc.ok', 'disc_check', 'build/disc.packed', implicit=['config/disc.sha1'])
-            defaults.append('build/disc.ok')
-            if Path('disc/iso').is_dir():
-                # The disc image: retail layout, rebuilt files, and the built executables.
-                ninja.rule('image', '$python tools/assets/assets.py image --image $out', description='IMAGE $out')
-                ninja.build('build/game.iso', 'image', 'build/disc.packed',
-                            implicit=['build/SLUS_202.67.elf', *[f'build/{b}.rom' for b in TARGETS.values() if b.endswith('.PRG')],
-                                      'disc/iso/header.bin', 'disc/iso/tail.bin', 'disc/iso/layout.json', 'iso/SLUS_202.67'])
-                ninja.build('build/game.iso.ok', 'sha1sum', 'config/image.sha1', implicit=['build/game.iso'])
-                defaults.append('build/game.iso.ok')
-        ninja.default(defaults)
+        ninja.default(['build/iso.ok'] + [f'build/{basename}.rom.ok' for basename in TARGETS.values()])
     reports = [report for report, _ in units]
     if objdiff:
         categories = [{'id': target, 'name': basename} for target, basename in TARGETS.items()]
