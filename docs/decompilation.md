@@ -224,6 +224,12 @@ Main's relocation overrides retain that array symbol, as retail's relocations
 do, instead of the preceding object's name. All 27 collision functions then
 compare exactly against their compiler-only objects.
 
+The random generator's second twist loop reads `mt[kk + (M - N)]`.
+With 624 eight-byte elements and a period offset of 397, the folded base
+is 0x718 bytes before `mt`. Its relocation overrides preserve retail's `mt` target
+instead of the unrelated object preceding the array. All 23 functions in
+`calc.cpp` then compare exactly against their compiler-only objects.
+
 Dotted data entries select compiled sections; `disassemble_all` retains assembly
 references. `pad` entries describe verified zero ranges, and input-section alignment
 supplies BSS gaps. `system/system.cpp` and its included implementations form one TU.
