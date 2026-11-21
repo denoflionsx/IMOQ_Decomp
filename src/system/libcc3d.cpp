@@ -476,7 +476,7 @@ void ccBltGrpChunk::DelChunk(ccClutChunk* chunk)
     ccBltGrpClutList* old;
 
     old = 0;
-    for (now = clutRoot; now; now = now->next) {
+    for (now = clutRoot; now; old = now, now = now->next) {
         if (now->clutChunk == chunk) {
             if (!old) {
                 clutRoot = now->next;
@@ -488,8 +488,6 @@ void ccBltGrpChunk::DelChunk(ccClutChunk* chunk)
             delete now;
             break;
         }
-
-        old = now;
     }
 
     if (IsEmpty()) {

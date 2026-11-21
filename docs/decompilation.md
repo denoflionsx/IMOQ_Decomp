@@ -2834,6 +2834,12 @@ by four, and exact type-entry indices decrease by one. The variable-owned
 type subsequence decreases by one while its exact-index count increases by
 four; exact definition indices, type definitions and reference graphs remain
 unchanged.
+The palette overload, `ccBltGrpChunk::DelChunk(ccClutChunk*)`, uses the same
+paired traversal increment. All 14 retail row addresses match with native
+sections unchanged. Relative source-line spacing still differs. Type-entry
+and full-definition subsequences increase by two and seven respectively;
+exact variable-owned type indices decrease by two. Other type-order metrics,
+type definitions and reference graphs remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
