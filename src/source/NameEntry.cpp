@@ -1335,19 +1335,14 @@ void NameEntry_Control::JudgmentProcess()
 
                 TempName[num] = 0;
                 ErrFlg = CheckName(&TempName, m_NameAct);
-                if (ErrFlg == 2) {
-                    ErrFlg = 0;
-                    m_Err = 1;
-                }
+                if (ErrFlg == 2) { ErrFlg = 0; m_Err = 1; }
                 else if (ErrFlg != 1) {
                     m_TempMainAct = m_MainAct;
                     m_TmpWinAct = m_WinAct;
                     m_TmpNowMode = m_NowMode;
                     m_SW = 0;
                     if (m_Play_Lock == 0) {
-                        if (m_NameAct == 2) {
-                            m_Tlans_Act = 1;
-                        }
+                        if (m_NameAct == 2) { m_Tlans_Act = 1; }
                         else {
                             m_Tlans_Act = 3;
                         }
@@ -1363,22 +1358,14 @@ void NameEntry_Control::JudgmentProcess()
         break;
     }
 
-    if (ErrFlg) {
-        m_Err = 3;
-    }
+    if (ErrFlg) { m_Err = 3; }
 
     if (m_Play_Lock == 1 && m_Tlans_Act == 3) {
-        if (m_Q_Act == 0) {
-            m_MainAct = 12;
-        }
+        if (m_Q_Act == 0) { m_MainAct = 12; }
 
-        if (m_Q_Act == 1) {
-            m_MainAct = 14;
-        }
+        if (m_Q_Act == 1) { m_MainAct = 14; }
 
-        if (m_Q_Act == 2) {
-            m_MainAct = 16;
-        }
+        if (m_Q_Act == 2) { m_MainAct = 16; }
 
         m_Play_Lock = 0;
     }

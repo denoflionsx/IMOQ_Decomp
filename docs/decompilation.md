@@ -1171,6 +1171,12 @@ clamp on their guards' source rows. All 56 retail row addresses agree.
 Instructions, data, declaration records and type-order counts are
 unchanged; relative source-line spacing still differs.
 
+`JudgmentProcess` keeps its paired error reset, guarded transition choice
+and four short conditional writes on their guards' source rows. Removing
+nine extra stops reproduces all 71 retail row addresses. Instructions,
+data, declaration records and type-order counts are unchanged; relative
+source-line spacing still differs.
+
 `DrawWindow` initializes each position and size pair on one source row.
 Its two first-choice confirmation-cursor calls also share their guards'
 rows. This removes six extra stops and reproduces all 71 retail row
