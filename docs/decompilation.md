@@ -2885,6 +2885,11 @@ loop as `ccEffectManager`. All nine retail row addresses match, preserving
 blur construction, initialization of all 1,024 effect slots, cinema allocation
 and `Init`. Relative source-line spacing still differs; native sections and
 type-order metrics remain unchanged.
+`ccBossEffThunder2::Shock` uses a two-line single-statement radiate loop,
+preserving its local index scope separately from the particle loop's index.
+All 21 retail row addresses match, retaining four radiate calls, five particle
+spawns and their arguments. Relative source-line spacing still differs; native
+sections and type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

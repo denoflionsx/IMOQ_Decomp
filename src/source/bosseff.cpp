@@ -4065,9 +4065,8 @@ int ccBossEffThunder2::Shock()
     rot[0] = DEG2RAD(-0x4000);
     rot[2] = ccRandF(3.1415927f);
     v = 45.0f;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++)
         effRadiateSomething2(pos, rot, v, 4, 4);
-    }
 
     sceVu0CopyVector(expPos, pos);
     ClearVector(expSpd);
