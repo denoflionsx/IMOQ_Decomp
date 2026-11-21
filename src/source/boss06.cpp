@@ -476,9 +476,7 @@ void ccBoss06::Affect()
         ccHitMarkDisp(this, GetAffectPerson());
         if (cheatHP) {
             hp -= (short)(p0 / 10);
-            if (hp < mhp / 2) {
-                hp = mhp / 2;
-            }
+            if (hp < mhp / 2) { hp = mhp / 2; }
         }
         else {
             hp -= p0;

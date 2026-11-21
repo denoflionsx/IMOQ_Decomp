@@ -2962,6 +2962,10 @@ line. All 49 retail row addresses match, preserving clipping checks, color and
 alpha setup, both packet vertices and scratchpad release. The bound-assignment
 FAKEMATCH remains labelled. Relative source-line spacing still differs; native
 sections and type-order metrics remain unchanged.
+`ccBoss06::Affect` keeps the protected-HP half-maximum clamp with its guard
+on one line. All 33 retail row addresses match, preserving signed damage
+arithmetic, defeat handling, stop-timer restoration and pattern changes.
+Relative source-line spacing still differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
