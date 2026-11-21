@@ -2,6 +2,14 @@
 #ifndef MSL_LIB_REF_COUNTED_PTR_ARRAY
 #define MSL_LIB_REF_COUNTED_PTR_ARRAY
 
+#ifdef __MWERKS__
+#if defined(_MSL_NO_EXCEPTIONS) || !__option(exceptions)
+#include "msl_config.h"
+#endif
+#else
+#include "msl_config.h"
+#endif
+
 namespace std {
 template <class T> struct _Single {
     static void destroy(T* ptr) throw()
@@ -45,47 +53,64 @@ template <class T, class Traits> _RefCountedPtr<T, Traits>::_RefCountedPtr(T* pt
     : ptr_(ptr)
     , refCount_(0)
 {
-    try {
-        if (ptr_) {
+#ifndef _MSL_NO_EXCEPTIONS
+    try
+    {
+        if (ptr_ != 0)
             refCount_ = new int(1);
-        }
     }
-    catch (...) {
+    catch (...)
+    {
         Traits::destroy(ptr_);
         throw;
     }
+#else
+    if (ptr_ != 0)
+    {
+        refCount_ = new int(1);
+        if (refCount_ == 0)
+        {
+            Traits::destroy(ptr_);
+            __msl_error("_RefCountedPtr out of memory");
+        }
+    }
+#endif
 }
 
-template <class T, class Traits> _RefCountedPtr<T, Traits>::_RefCountedPtr(const _RefCountedPtr& other) throw()
+template <class T, class Traits>
+_RefCountedPtr<T, Traits>::_RefCountedPtr(const _RefCountedPtr& other) throw()
     : ptr_(other.ptr_)
     , refCount_(other.refCount_)
 {
-    if (refCount_ != 0) {
-        ++*refCount_;
-    }
+    if (refCount_ != 0)
+        ++(*refCount_);
 }
 
-template <class T, class Traits> _RefCountedPtr<T, Traits>::~_RefCountedPtr() throw()
+template <class T, class Traits>
+_RefCountedPtr<T, Traits>::~_RefCountedPtr() throw()
 {
-    if (refCount_ && --*refCount_ == 0) {
+    if (refCount_ != 0 && --(*refCount_) == 0)
+    {
         Traits::destroy(ptr_);
         delete refCount_;
     }
 }
 
 template <class T, class Traits>
-_RefCountedPtr<T, Traits>& _RefCountedPtr<T, Traits>::operator=(const _RefCountedPtr& rhs) throw()
+_RefCountedPtr<T, Traits>&
+_RefCountedPtr<T, Traits>::operator=(const _RefCountedPtr& rhs) throw()
 {
-    if (ptr_ != rhs.ptr_) {
-        if (refCount_ != 0 && --*refCount_ == 0) {
+    if (ptr_ != rhs.ptr_)
+    {
+        if (refCount_ != 0 && --(*refCount_) == 0)
+        {
             Traits::destroy(ptr_);
             delete refCount_;
         }
         ptr_ = rhs.ptr_;
         refCount_ = rhs.refCount_;
-        if (refCount_ != 0) {
-            ++*refCount_;
-        }
+        if (refCount_ != 0)
+            ++(*refCount_);
     }
     return *this;
 }

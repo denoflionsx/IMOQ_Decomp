@@ -3999,7 +3999,7 @@ header, as they do in the archive. After resolving type and symbol references,
 137 of the 146 records match in every attribute. All 163 `.text` function
 symbols are present, and 140 have identical machine code and relocations.
 The 24-byte `.init` function and both relocations to the facet guard also match. Of the
-archive's line tables, 107 reproduce every row address and 68 also reproduce
+archive's line tables, 107 reproduce every row address and 73 also reproduce
 the column numbers and relative source lines. These include `basic_streambuf`'s
 `xsgetn` and `uflow` for both narrow and wide characters. Their line layout
 follows the period header, including the loop that calls `sbumpc` after the
@@ -4056,6 +4056,15 @@ vtables follow. Reversing the declarations moves `ios_base` past all three.
 
 The locale uses a scalar-delete reference-counted pointer for its
 implementation and an array-delete specialization for exception strings.
+If allocating the reference count fails, the constructor destroys the owned
+object. With exceptions enabled it rethrows. The no-exceptions configuration
+uses the MSL error handler. The constructor, both emitted destructors and the
+locale pointer's copy constructor and assignment operator reproduce all five
+archive tables through the relative source lines. The two non-POD range-map
+vector insertions use the same error handler for a length overflow when
+exceptions are disabled. Each construction loop has one allocator call in its
+body. This removes six extra row addresses from each instantiation. Both still
+differ at six addresses in the branch that uses existing capacity.
 `RefCountedPtrArray.h` owns both policies. `MSLstring.h` owns the exception
 string and its `c_str()` accessor. The period headers make the string's
 reference-counted data and `logic_error`'s message private. They define

@@ -364,41 +364,41 @@ public:
 template <class T, class Allocator>
 void __vector_imp<T, Allocator, false>::insert(T* position, unsigned int n, const T& x)
 {
-    if (n == 0) {
+    if (n == 0)
         return;
-    }
-
     const unsigned int m = this->capacity_.first().max_size();
-    if (n > m || this->size_ > m - n) {
+    if (n > m || this->size_ > m - n)
+#ifndef _MSL_NO_EXCEPTIONS
         throw length_error("vector::insert length error");
-    }
-
-    if (this->size_ + n <= this->capacity_.second()) {
+#else
+        __msl_error("vector::insert length error\n");
+#endif
+    if (this->size_ + n <= this->capacity_.second())
+    {
         T* e = end();
         unsigned int t1 = static_cast<unsigned int>(e - position);
         const T* xp = &x;
-        if (n > t1) {
-            T* j = e;
-            for (; n > t1; ++j, --n, ++this->size_) {
+        if (n > t1)
+        {
+            T* j;
+            for (j = e; n > t1; ++j, --n, ++this->size_)
                 this->capacity_.first().construct(j, x);
-            }
-            for (T* k = position; k < e; ++k, ++j, ++this->size_) {
+            for (T* k = position; k < e; ++k, ++j, ++this->size_)
                 this->capacity_.first().construct(j, *k);
-            }
         }
-        else {
+        else
+        {
             T* i = e - n;
-            for (T* j = e; i < e; ++i, ++j, ++this->size_) {
+            for (T* j = e; i < e; ++i, ++j, ++this->size_)
                 this->capacity_.first().construct(j, *i);
-            }
-            if (e - (t1 - n) <= xp && xp < e) {
+            if (e - (t1 - n) <= xp && xp < e)
                 xp += n;
-            }
             std::copy_backward(position, position + (t1 - n), e);
         }
         std::fill_n(position, n, *xp);
     }
-    else {
+    else
+    {
         base tmp(this->capacity_.first());
         unsigned int newsize = this->size_ + n;
         unsigned int newcap = this->capacity_.second() ? this->capacity_.second() : 1;
@@ -411,15 +411,12 @@ void __vector_imp<T, Allocator, false>::insert(T* position, unsigned int n, cons
         T* j = tmp.data_;
         T* i = begin();
         T* e = end();
-        for (; i < position; ++i, ++j, ++tmp.size_) {
+        for (; i < position; ++i, ++j, ++tmp.size_)
             tmp.capacity_.first().construct(j, *i);
-        }
-        for (; n > 0; ++j, --n, ++tmp.size_) {
+        for (; n > 0; ++j, --n, ++tmp.size_)
             tmp.capacity_.first().construct(j, x);
-        }
-        for (; i < e; ++i, ++j, ++tmp.size_) {
+        for (; i < e; ++i, ++j, ++tmp.size_)
             tmp.capacity_.first().construct(j, *i);
-        }
         tmp.swap(*this);
     }
 }
