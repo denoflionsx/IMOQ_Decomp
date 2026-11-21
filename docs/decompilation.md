@@ -1908,7 +1908,7 @@ All 4,612 compilation units and 4,397 line tables appear in retail order, and
 each line table starts at its retail PC. Forty-five tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 635 tables match.
+the zero end marker. Under that comparison, 638 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
@@ -1941,14 +1941,20 @@ Declaring each list cursor at its traversal and keeping the guarded action
 on one line reproduces every row address, column and relative line in all
 three methods.
 
+`ccSprite::Trans` uses the same upload overloads for an individual texture
+and palette. It uses the sprite's draw layer when set and the active layer
+otherwise. All 12 debugger stops match in address, column and relative line.
+
 `ccUngzip::inflate_fixed` builds its fixed Huffman tables with the five
 single-statement loops found in gzip 1.2.4. Four set the literal and length
 code lengths, and the fifth sets the distance code lengths. The compiler
 emits all 25 retail row addresses in order. All eight Huffman-table and inflate
 routines reproduce every retail row address and column. The table builder
 links each allocation through a dummy entry before the first usable entry.
-`huft_free` follows that link before freeing the allocation. Its nine rows
-also reproduce the relative source lines.
+`huft_free` follows that link before freeing the allocation. The table builder,
+fixed-table decoder and cleanup routine also reproduce every relative source
+line, covering 103, 25 and nine rows respectively. The table builder follows
+Mark Adler's implementation in the [gzip 1.2.4 source](https://ftp.gnu.org/pub/gnu/gzip/gzip-1.2.4.tar.gz).
 
 `ccNeedleElement::Draw` and `ccThunderBoltElement::SetBreakPoint` each load
 a member pointer on the line after its declaration. This matches the layout

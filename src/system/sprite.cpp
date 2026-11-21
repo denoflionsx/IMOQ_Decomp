@@ -768,35 +768,19 @@ void ccSprite::CopyTex(ccSprite* m)
     CopyTexTo(this, m);
 }
 
-static inline void LoadBlt(ccBltData* d, ccLayer* l, int num)
-{
-    if (~d->flag & 2) {
-        d->MakePacketLoadDataSub(l, num, 0);
-    }
-}
-
-static inline void LoadClut(ccBltData* d, ccLayer* l)
-{
-    if (~d->flag & 2) {
-        d->MakePacketLoadDataSub(l, (_sceDmaTag*)0);
-    }
-}
-
 void ccSprite::Trans()
 {
-    ccLayer* l;
-
-    l = LayerOf(this);
-    if (texChunk) {
-        if (texChunk->bltData) {
-            LoadBlt(texChunk->bltData, l, texChunk->mipmap + 1);
-        }
-
-        if (clutChunk && clutChunk->bltData) {
-            LoadClut(clutChunk->bltData, l);
-        }
+    ccLayer* l = GetDrawLayer();
+    if (!l) {
+        l = ccLayer::GetActive();
     }
-    else if (bltGrp) {
+
+    if (texChunk) {
+        if (texChunk->bltData) { texChunk->bltData->MakePacketLoadData(l, texChunk->mipmap + 1, 0); }
+        if (clutChunk) {
+            if (clutChunk->bltData) { clutChunk->bltData->MakePacketLoadData(l, 0); }
+        }
+    } else if (bltGrp) {
         bltGrp->AddLoadImageDL(l);
     }
 }
