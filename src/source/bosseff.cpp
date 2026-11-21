@@ -3383,9 +3383,7 @@ void ccBossEffWaveShock::Draw()
     ret = anm->AnimateForward();
     anm->SetMatrix_PosRotZYXScale(pos, dirc, s);
     anm->Draw();
-    if (ret) {
-        m_bEnabled = 0;
-    }
+    if (ret) { m_bEnabled = 0; }
 }
 
 class ccBossEffMeteo : public ccIBossEff {

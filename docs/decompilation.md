@@ -2585,6 +2585,10 @@ spacing still differs; native sections remain unchanged.
 guard. All eight retail row addresses match, preserving animation advancement,
 the translation-matrix API, drawing and the final callback. Relative source-line
 spacing still differs; native sections remain unchanged.
+`ccBossEffWaveShock::Draw` uses the same short completion guard. All nine retail
+row addresses match, preserving the scale vector, animation advancement, matrix
+setup and drawing. Relative source-line spacing still differs; native sections
+remain unchanged.
 `ccDrawElement::Main` keeps its lifetime-expiry flag write with the inner guard,
 inside the nonnegative-lifetime test. All six retail row addresses match,
 preserving the post-decrement and unconditional virtual draw. Relative source-line
