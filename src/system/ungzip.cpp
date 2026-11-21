@@ -110,9 +110,11 @@ ccUngzip::ccUngzip()
     exit_code = 0;
     time_stamp = 0;
     crc = 0xFFFFFFFF;
-    window = window2 = 0;
+    window2 = 0;
+    window = 0;
     WSIZE = 0;
-    inptr = insize = 0;
+    insize = 0;
+    inptr = 0;
     outcnt = 0;
 }
 
@@ -192,16 +194,12 @@ unsigned int ccUngzip::updcrc(unsigned char* s, unsigned int n)
 
     if (s == 0) {
         c = 0xFFFFFFFF;
-    }
-    else {
+    } else {
         c = crc;
-        if (n) {
-            do {
-                c = crc_32_tab[((int)c ^ (*s++)) & 0xff] ^ (c >> 8);
-            } while (--n);
-        }
+        if (n) do {
+            c = crc_32_tab[((int)c ^ (*s++)) & 0xff] ^ (c >> 8);
+        } while (--n);
     }
-
     crc = c;
     return c ^ 0xFFFFFFFF;
 }

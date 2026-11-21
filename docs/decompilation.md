@@ -1922,7 +1922,7 @@ All 4,612 compilation units and 4,397 line tables appear in retail order, and
 each line table starts at its retail PC. Forty-five tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 639 tables match.
+the zero end marker. Under that comparison, 641 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
@@ -1958,6 +1958,12 @@ three methods.
 `ccSprite::Trans` uses the same upload overloads for an individual texture
 and palette. It uses the sprite's draw layer when set and the active layer
 otherwise. All 12 debugger stops match in address, column and relative line.
+
+`ccUngzip` initializes its two window pointers and its two input counters in
+four separate stores. Its constructor now reproduces all 14 line rows,
+including separate stops at the resets of `window` and `inptr`.
+`updcrc` uses the guarded `do` loop from gzip 1.2.4. All 11 CRC rows match
+in address, column and relative source line.
 
 `ccUngzip::inflate_fixed` builds its fixed Huffman tables with the five
 single-statement loops found in gzip 1.2.4. Four set the literal and length
