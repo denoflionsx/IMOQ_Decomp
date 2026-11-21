@@ -2593,6 +2593,12 @@ remain unchanged.
 ring deletion with the null guard. All four retail row addresses, columns and
 relative source lines match, preserving both null checks and base destruction.
 Native sections remain unchanged.
+`ccSummonsSystemElement::~ccSummonsSystemElement` uses the same short virtual
+deletion guard. All four retail row addresses match, preserving both null checks,
+the virtual call and both base destructors. Relative source-line spacing still
+differs; native sections remain unchanged. Its full-definition subsequence gains
+one entry, while four fewer type entries and three fewer definitions retain their
+original indices; structural type mappings remain unchanged.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table

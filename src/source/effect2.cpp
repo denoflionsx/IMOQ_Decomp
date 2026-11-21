@@ -1574,9 +1574,7 @@ ccSummonsSystemElement::ccSummonsSystemElement(ccSkill* skillPtr, int attr, int 
 
 ccSummonsSystemElement::~ccSummonsSystemElement()
 {
-    if (m_effSummon) {
-        delete m_effSummon;
-    }
+    if (m_effSummon) { delete m_effSummon; }
 }
 
 void ccSummonsSystemElement::Main()
