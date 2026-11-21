@@ -3599,9 +3599,7 @@ ccBossEffMeteoSworm::ccBossEffMeteoSworm(float* sp, float* ep, int n, float radi
 
 ccBossEffMeteoSworm::~ccBossEffMeteoSworm()
 {
-    if (m_meteoNum < 2) {
-        delete m_meteoTbl;
-    }
+    if (m_meteoNum < 2) { delete m_meteoTbl; }
     else {
         delete[] m_meteoTbl;
     }

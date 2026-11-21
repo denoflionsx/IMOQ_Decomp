@@ -2656,6 +2656,11 @@ with its null guard. All 11 retail row addresses match, preserving the cursor
 and layer destructors, five preceding kanji-array deletions and the array
 destructor callback. Relative source-line spacing still differs; native sections
 and the aggregate type-order comparisons remain unchanged.
+`ccBossEffMeteoSworm::~ccBossEffMeteoSworm` keeps the scalar meteor-record
+deletion with its count guard. All ten retail row addresses match, preserving
+the embedded meteor destructor, array-deletion alternative, light removal and
+base destruction. Relative source-line spacing still differs; native sections
+remain unchanged.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table
