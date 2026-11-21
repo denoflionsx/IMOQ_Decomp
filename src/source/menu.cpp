@@ -10121,9 +10121,8 @@ static void ccThEquipMenu(ccTscb* tscb)
     tscb->name = "EQUIP CHANGE";
     ccSpcManager.ChangeEquip(tscb->GetParamValue(1), tscb->GetParamValue(2), tscb->GetParamValue(3));
     tscb->param[0] = 0;
-    for (;;) {
+    for (;;)
         tscb->Breath(1);
-    }
 }
 
 // Equip preview; skl gets (skill, colour) pairs: kept, lost, gained
@@ -10990,9 +10989,8 @@ static void ccThPartyAdd(ccTscb* tscb)
     ccPartyManager.AddMember(id);
     ccSleepNoSleepThread(3, 0);
     tscb->param[0] = 0;
-    for (;;) {
+    for (;;)
         tscb->Breath(1);
-    }
 }
 
 void ccMenuCtrl::PartyOutMenu()
@@ -22460,9 +22458,8 @@ static void ccThGtHackMenu(ccTscb* tscb)
     tscb->name = "GATE HACK";
     ccLoadFLAddOne(&flGtHackMenu);
     tscb->param[0] = 0;
-    for (;;) {
+    for (;;)
         tscb->Breath(1);
-    }
 }
 
 // Button legend only

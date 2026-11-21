@@ -2731,6 +2731,13 @@ callback, thread parameters, virtual main/exit calls and one-frame waits.
 Relative source-line spacing still differs; native sections remain unchanged.
 One more type identified by its file-variable owners retains its original index;
 the type-entry and full-definition subsequences and indices remain unchanged.
+`ccThGtHackMenu`, `ccThEquipMenu` and `ccThPartyAdd` use two-line final
+wait loops. All 23 retail row addresses match across the three functions,
+preserving thread masks and names, the gate-hack file-list request, equipment
+arguments, party addition, sleep request and final thread parameters. Relative
+source-line spacing still differs; native sections remain unchanged. Type-entry
+and full-definition subsequences each gain one entry, while each exact-index
+count decreases by one. Variable-owned type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
