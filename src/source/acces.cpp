@@ -255,17 +255,13 @@ void Acces_control::AddWallList()
 
 void Acces_control::WallList()
 {
-    if (ChangeFlg == 0) {
-        ListMove();
-    }
+    if (ChangeFlg == 0) { ListMove(); }
 
     SetLength();
     WriteList();
     if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
         ccSeOn(4);
-        if (ChangeFlg == 0) {
-            ChangeFlg = 1;
-        }
+        if (ChangeFlg == 0) { ChangeFlg = 1; }
 
         game->enableReset = 0;
     }

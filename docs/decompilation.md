@@ -3167,6 +3167,12 @@ as its matched load-control sibling. All 16 retail row addresses match,
 preserving dispatch, slot selection, list rendering and load results. Relative
 source-line spacing still differs; native sections and type-order metrics
 remain unchanged.
+`Acces_control::WallList` keeps optional list movement and the change-start
+assignment with their guards on one line. All 20 retail row addresses match,
+preserving input tests, reset gating and change-state progression. Relative
+source-line spacing still differs; native sections remain unchanged. Type-entry
+and definition subsequences each lose one; exact-index counts, variable-owned
+type ordering and reference graphs stay fixed.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
