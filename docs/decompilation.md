@@ -6238,6 +6238,13 @@ send the retail filter message.
 and reproduces all seven retail row addresses, including the loop reset.
 Relative source-line spacing remains different; only line-table sections change.
 
+`ccWordsPlay` keeps its scene and code rejection returns with their guards,
+and assigns `bp` inside the character-type condition. Its twelve retail row
+addresses match, preserving the separate type-rejection return and voice-count
+clamp. Relative source-line spacing differs. Type and definition order
+subsequences each lose one entry, as do exact definition and variable-owned
+type positions; definitions and reference graphs remain equivalent.
+
 The two voice-filename pools are referenced by static pointer tables in data,
 so function fallback migration alone does not retain them. Explicit rodata
 fallbacks preserve their positions between the event-request jump table and

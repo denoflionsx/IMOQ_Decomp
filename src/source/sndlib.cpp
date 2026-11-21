@@ -1408,18 +1408,13 @@ int ccWordsPlay(int code, ccChar* cp)
 {
     ccCharBaseParam* bp;
 
-    if (eventMng->puppetShow) {
+    if (eventMng->puppetShow) { return -1; }
+
+    if (!((bp = cp->GetBaseParam())->type & 5)) {
         return -1;
     }
 
-    bp = cp->GetBaseParam();
-    if (!(bp->type & 5)) {
-        return -1;
-    }
-
-    if (code >= 304) {
-        return -1;
-    }
+    if (code >= 304) { return -1; }
 
     ccSnd->selWordsBuf[ccSnd->skillVoiceNum].charType = bp->id;
     ccSnd->selWordsBuf[ccSnd->skillVoiceNum].skillID = code;
