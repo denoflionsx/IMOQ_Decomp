@@ -13240,9 +13240,7 @@ int ccMenuCtrl::AreaItem(int in, int ltype)
 
         ofs += game->floor + 1;
         ofs += rand() % 5;
-        if (ofs > 129) {
-            ofs = 129;
-        }
+        if (ofs > 129) { ofs = 129; }
 
         il += ofs;
         in = *il;

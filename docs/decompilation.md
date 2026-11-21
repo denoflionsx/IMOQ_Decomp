@@ -2739,6 +2739,10 @@ its null guard. All 19 retail row addresses match, preserving the HP threshold,
 separate threshold-failure return, random offset calculations, particle setup
 and progress increment. Relative source-line spacing still differs; only
 line-table sections change.
+`ccMenuCtrl::AreaItem` keeps the item-table offset cap with its upper-bound
+guard. All 30 retail row addresses match, preserving all six table selections,
+area/word offsets, floor and random contributions, and the final lookup.
+Relative source-line spacing still differs; native sections remain unchanged.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table
