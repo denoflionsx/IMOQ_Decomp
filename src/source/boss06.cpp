@@ -141,11 +141,9 @@ static void ccBoss06BlurParamFuncCB(float* s, float*, unsigned int* abgr)
     float rot = g_sinRot;
 
     rot += 0.034906585f;
-    if (rot > 3.1415927f) {
-        rot -= 6.2831855f;
-    }
-
+    if (rot > 3.1415927f) { rot -= 6.2831855f; }
     g_sinRot = rot;
+
     *s = 1.0f + 0.2f * sinf(rot);
     *abgr = 0x70808080;
 }
