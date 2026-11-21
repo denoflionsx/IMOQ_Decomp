@@ -2840,6 +2840,12 @@ sections unchanged. Relative source-line spacing still differs. Type-entry
 and full-definition subsequences increase by two and seven respectively;
 exact variable-owned type indices decrease by two. Other type-order metrics,
 type definitions and reference graphs remain unchanged.
+`ccCoord::_GetTransparency` advances to the parent in its `do`/`while`
+condition. All 31 retail row addresses match, preserving the parent-flag
+early exit, scratchpad allocation and release, and transparency propagation.
+Relative source-line spacing still differs; native sections remain unchanged.
+Exact type-entry indices decrease by one; other type-order metrics, type
+definitions and reference graphs remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

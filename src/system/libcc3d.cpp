@@ -769,9 +769,7 @@ float ccCoord::_GetTransparency()
         if (!(cp->flag & 1)) {
             break;
         }
-
-        cp = cp->parent;
-    } while (cp);
+    } while (cp = cp->parent);
     *cpp = 0;
     cp = cpp2[0];
     flag = cp->flag;
