@@ -264,8 +264,14 @@ The desktop reply tables `ReMail` and `ReMailp` each hold 294 records. Each
 record contains two integers and three pointers. Splitting the tables as
 32-bit words preserves all 882 pointer relocations per table. Both objdiff
 reports credit the 29,360-byte `.data` section of `mailtbl`.
-The 364 units with code account for 858,780 of 1,370,948 reference data bytes,
-or 1,095,964 after aligning the compiler's sections.
+The parody mail and bulletin board contain 282 text literals whose character
+bytes resemble pointers. Their complete source strings, including embedded
+NUL bytes, establish the retail extents. With byte-array references, both
+read-only sections compare exactly, covering 88,984 bytes in `mailtblp` and
+71,088 bytes in `bbsmsgP`. All 3,009 incoming references still address the
+original text and tables.
+The 364 units with code account for 881,500 of 1,370,948 reference data bytes,
+or 1,122,460 after aligning the compiler's sections.
 
 The `Linker alignment padding` category retains twelve verified gaps as
 reference-only objects. The next 16-byte-aligned inputs after `datatbl`,

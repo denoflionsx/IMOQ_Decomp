@@ -360,6 +360,13 @@ and retail bytes agree across the full arrays. Nine words within the names
 resemble addresses. Splitting both arrays as bytes preserves the literal
 characters in the reference objects.
 
+Twenty enemy dust arrays hold 68 `ccEnemyDustInfo` records. Each record
+stores its two frame numbers as adjacent shorts. In 33 records the two
+frame numbers form a word that the disassembler reads as an address.
+The retail relocations and the compiler's initializers identify all 33
+as frame values. The other 1,739 relocations in the eleven reference
+objects keep their sites and targets.
+
 Code-free units use explicit `o` entries. Their data placement determines the owning
 image; small data may still reside in main. They do not count toward code progress.
 
