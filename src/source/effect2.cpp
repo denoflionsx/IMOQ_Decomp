@@ -609,9 +609,8 @@ ccMoveElement::~ccMoveElement()
 
 ccFallElement::~ccFallElement()
 {
-    for (int i = 0; i < m_elmNum; i++) {
+    for (int i = 0; i < m_elmNum; i++)
         delete m_elements[i].elm;
-    }
 
     delete[] m_elements;
 }

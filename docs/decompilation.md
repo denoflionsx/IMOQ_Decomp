@@ -2801,6 +2801,13 @@ The type-entry subsequence stays fixed, but exact entry indices decrease by
 two, full-definition subsequence by two and exact definition indices by three.
 The variable-owned type subsequence decreases by one while its exact-index
 count increases by one; type definitions and reference graphs remain equivalent.
+`ccFallElement::~ccFallElement` uses a two-line single-statement element-delete
+loop, preserving the index's loop scope. All six retail row addresses match,
+retaining virtual element deletes, the array delete and base cleanup. Relative
+source-line spacing still differs; native sections remain unchanged. Type-entry
+and full-definition subsequences decrease by three and one respectively, while
+each exact-index count increases by two. Variable-owned type-order metrics,
+type definitions and reference graphs remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
