@@ -1261,17 +1261,9 @@ void ccBossEffExplode::Draw()
 
 ccBossEffBlazeMissile::~ccBossEffBlazeMissile()
 {
-    if (EffCmp) {
-        delete EffCmp;
-    }
-
-    if (EffEobj) {
-        delete EffEobj;
-    }
-
-    if (EffAnm) {
-        delete EffAnm;
-    }
+    if (EffCmp) { delete EffCmp; }
+    if (EffEobj) { delete EffEobj; }
+    if (EffAnm) { delete EffAnm; }
 }
 
 ccBossEffBlazeMissile::ccBossEffBlazeMissile(sceVu0FVECTOR* vec, int ModelFlg, ccBossEffMissileCB func, ccBossCam* Cam)

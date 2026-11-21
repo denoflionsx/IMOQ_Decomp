@@ -2631,6 +2631,11 @@ Native sections remain unchanged. Type-entry and full-definition subsequences ea
 lose two entries; three fewer type entries and full definitions retain their exact
 indices. Variable-owned type order gains two entries but loses one exact index;
 structural mappings remain unchanged.
+`ccBossEffBlazeMissile::~ccBossEffBlazeMissile` uses the same three consecutive
+deletion guards as the lightning missile. All six retail row addresses, columns
+and relative source lines match, preserving the different member offsets, deletion
+order and base destruction. Native sections remain unchanged. The type-entry and
+full-definition subsequences each gain one entry.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table
