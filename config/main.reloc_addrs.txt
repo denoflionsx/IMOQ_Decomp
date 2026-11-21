@@ -1529,3 +1529,27 @@ rom:0x278388 reloc:MIPS_32 symbol:lit1393_6F80B0
 rom:0x27838C reloc:MIPS_32 symbol:lit1394_6F80C0
 rom:0x278390 reloc:MIPS_32 symbol:lit1428_6F82E0
 rom:0x278394 reloc:MIPS_32 symbol:lit1429_6F82F0
+
+// Event-number origins folded into voice-table address operands.
+rom:0x7E934 reloc:MIPS_HI16 symbol:evVoiceDataVol1S addend:-0xC8
+rom:0x7E938 reloc:MIPS_LO16 symbol:evVoiceDataVol1S addend:-0xC8
+rom:0x7E954 reloc:MIPS_HI16 symbol:evVoiceDataVol1SE addend:-0xC8
+rom:0x7E958 reloc:MIPS_LO16 symbol:evVoiceDataVol1SE addend:-0xC8
+rom:0x7E9D4 reloc:MIPS_HI16 symbol:evVoiceDataVol2M addend:-0x190
+rom:0x7E9D8 reloc:MIPS_LO16 symbol:evVoiceDataVol2M addend:-0x190
+rom:0x7E9FC reloc:MIPS_HI16 symbol:evVoiceDataVol2P addend:-0x190
+rom:0x7EA00 reloc:MIPS_LO16 symbol:evVoiceDataVol2P addend:-0x190
+rom:0x7EA24 reloc:MIPS_HI16 symbol:evVoiceDataVol2S addend:-0x258
+rom:0x7EA28 reloc:MIPS_LO16 symbol:evVoiceDataVol2S addend:-0x258
+rom:0x7EAA4 reloc:MIPS_HI16 symbol:evVoiceDataVol3M addend:-0x320
+rom:0x7EAA8 reloc:MIPS_LO16 symbol:evVoiceDataVol3M addend:-0x320
+rom:0x7EACC reloc:MIPS_HI16 symbol:evVoiceDataVol3P addend:-0x320
+rom:0x7EAD0 reloc:MIPS_LO16 symbol:evVoiceDataVol3P addend:-0x320
+rom:0x7EAF4 reloc:MIPS_HI16 symbol:evVoiceDataVol3S addend:-0x3E8
+rom:0x7EAF8 reloc:MIPS_LO16 symbol:evVoiceDataVol3S addend:-0x3E8
+rom:0x7EB74 reloc:MIPS_HI16 symbol:evVoiceDataVol4M addend:-0x4B0
+rom:0x7EB78 reloc:MIPS_LO16 symbol:evVoiceDataVol4M addend:-0x4B0
+rom:0x7EB9C reloc:MIPS_HI16 symbol:evVoiceDataVol4P addend:-0x4B0
+rom:0x7EBA0 reloc:MIPS_LO16 symbol:evVoiceDataVol4P addend:-0x4B0
+rom:0x7EBC4 reloc:MIPS_HI16 symbol:evVoiceDataVol4S addend:-0x578
+rom:0x7EBC8 reloc:MIPS_LO16 symbol:evVoiceDataVol4S addend:-0x578

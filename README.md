@@ -19,7 +19,8 @@ The build uses Splat, Ninja, MWCC, EE GCC, mwccgap, and MWLD, with objdiff and a
 | **Total** | **2,945,984** | **2,945,984** | **100%** |
 
 Code progress includes libraries and excludes assembly fallbacks; it does not measure data reconstruction. Initializer code is verified separately and excluded from these totals.
-All 5,228 C and C++ functions in the compiler-only objdiff comparisons match exactly.
+All 5,228 C and C++ functions score 100% in objdiff's compiler-only fuzzy report.
+Direct object diffs also compare relocation target names.
 
 The linked data bytes match retail in all five images. Objdiff compares 418
 units, including 54 data-only units, and reports twelve linker alignment gaps.
@@ -120,7 +121,7 @@ Across all 215 files, the same declaration mappings preserve all 18,068 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 2,571 of 4,397 line tables. Of those, 679 also
+All row addresses agree in 2,571 of 4,397 line tables. Of those, 681 also
 reproduce every column and the spacing between source lines. Forty-five tables
 match byte for byte. They cover the `TOBJ` constructor and destructor, nine
 `EVENTAREA` methods, all nine `EVENTAREAB0` methods, `ccFellow::Brains`,

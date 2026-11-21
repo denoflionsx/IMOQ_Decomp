@@ -4986,3 +4986,4 @@ func_570F60	ccGetEquipParam__Fii
 func_5710D0	ccGetEquipParam__Fi
 func_5711F0	ccGetJobWeaponCategory__Fi
 func_571A00	ccSetLevelParam__FP10ccSpcParami
+func_570D50	ccGetSkillParam__Fi

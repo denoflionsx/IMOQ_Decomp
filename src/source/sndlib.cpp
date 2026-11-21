@@ -1659,6 +1659,7 @@ static int bgmWavCmd;
 void ccBgmPlay(int code)
 {
     if (ccSnd->bgmWavFlag != 1) {
+
         ccSnd->wavCode = code;
         ccSnd->bgmWavFlag = 1;
         bgmWavCmd = 0x8020;
@@ -1668,6 +1669,7 @@ void ccBgmPlay(int code)
 void ccBgmStop()
 {
     if (ccSnd->bgmWavFlag != 1) {
+
         ccSnd->bgmWavFlag = 1;
         bgmWavCmd = 0x120;
     }

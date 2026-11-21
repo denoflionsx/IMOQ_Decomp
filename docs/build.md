@@ -308,6 +308,11 @@ tools/objdiff/objdiff-cli diff -p . -u gcmn/source/dungeon -o build/dungeon.diff
 
 CLI exports read existing objects; run Ninja after editing source.
 
+The project report's `fuzzy_match_percent` and a direct diff's `match_percent`
+measure different things. A report can give a function 100% while a direct
+diff still flags relocation target names. Inspect the direct diff and the
+linked relocation targets when checking an exact object comparison.
+
 [asm-differ](https://github.com/simonlindholm/asm-differ) uses the same reference
 and comparison objects:
 

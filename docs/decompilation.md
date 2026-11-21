@@ -5433,15 +5433,22 @@ retail's registers.
 `ccSeSetParamInu` auto-inlines `ccSeSetParamPC` and returns after the footstep
 path. `SeStepNote` is an inferred inline helper; its name is ours. Factoring
 note selection preserves the standalone PC function and permits auto-inlining
-without forcing compiler flags. `inuSeData` remains owned by GCMN; the extracted
-main object calls it `D_63A8A0`.
+without forcing compiler flags. `inuSeData` remains owned by GCMN; main's
+disassembly-only overlay declarations retain its retail name, along with
+the sound-effect, BGM and character-voice tables used by this unit.
 
 Event voice tables use the volume's event-number origin, such as
 `evVoiceDataVol2M[evNum - 100]`. Retail address folding can make the disassembly
 label the adjusted table base as an unrelated nearby object. Recover the
 actual table and index from DWARF ownership and the linked address, rather than
-carrying those misleading names into C++. Negative voice-group requests use
+carrying those misleading names into C++. Main's relocation overrides retain
+the table symbols and negative addends at all 22 affected address sites.
+Negative voice-group requests use
 the named per-character voice arrays in GCMN.
+
+With the overlay reference names and folded addends restored, all 55 sound
+functions compare exactly against their compiler-only objects. `ccBgmPlay`
+and `ccBgmStop` also reproduce their complete relative line tables.
 
 `voicetbl` owns 40 `VOICE_DATA` arrays in retail declaration order, using the
 shared type from `seWavTbl.h`. Their 1,108 records contain signed integer byte
