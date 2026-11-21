@@ -404,9 +404,8 @@ void Acces_control::ccThWallLoad(void* tscbtemp)
     tsm->name = "WALL LOAD";
     ccLoadFLAddOne((ccFileList*)tsm->param[1]);
     tsm->param[0] = 1;
-    for (;;) {
+    for (;;)
         tsm->Breath(1);
-    }
 }
 
 void Acces_control::DrawBack()

@@ -2772,6 +2772,10 @@ loop scope. All four retail row addresses, columns and relative source lines
 match; native sections remain unchanged. One fewer type entry retains its
 original index; type subsequences, full-definition indices and variable-owned
 type-order metrics remain unchanged.
+`Acces_control::ccThWallLoad` uses a two-line single-statement final wait
+loop. All seven retail row addresses match, preserving the thread name,
+file-list request and completion flag. Relative source-line spacing still
+differs; native sections and type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
