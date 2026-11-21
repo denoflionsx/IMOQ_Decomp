@@ -1171,6 +1171,12 @@ clamp on their guards' source rows. All 56 retail row addresses agree.
 Instructions, data, declaration records and type-order counts are
 unchanged; relative source-line spacing still differs.
 
+`DrawWindow` initializes each position and size pair on one source row.
+Its two first-choice confirmation-cursor calls also share their guards'
+rows. This removes six extra stops and reproduces all 71 retail row
+addresses. Instructions, data, declaration records and type-order counts
+are unchanged; relative source-line spacing still differs.
+
 `SetNameOne`, `PlayNameOne`, `SetNameTwo` and `PlayNameTwo` reset their
 cursor through `InitCurXY`, as the matched `PlayNameThree` does. Their
 next-name count assignment captures the result in `num` and `m_NameNum`

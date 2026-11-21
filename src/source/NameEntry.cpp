@@ -730,10 +730,8 @@ void NameEntry_Control::DrawWindow()
 
     m_Windows->SetType(1);
     m_WinWaku->SetType(1);
-    x = 240;
-    y = 10;
-    wid = 70.0f;
-    hi = 16.0f;
+    x = 240; y = 10;
+    wid = 70.0f; hi = 16.0f;
     switch (m_NameAct) {
     case 1:
         x = m_NamePrevPos.X - 6;
@@ -794,9 +792,7 @@ void NameEntry_Control::DrawWindow()
         m_Windows->DispSquare(15, 2, 0);
         m_Windows->SetDrawPos(m_AffPos.X + 45, m_AffPos.Y + 60);
         m_Windows->DispSquare(6, 2, 0);
-        if (m_dialog == 0) {
-            m_Windows->DispSelectCursol(m_AffPos.X + 45, m_AffPos.Y + 92, 6, 0, m_Transparency, 3);
-        }
+        if (m_dialog == 0) { m_Windows->DispSelectCursol(m_AffPos.X + 45, m_AffPos.Y + 92, 6, 0, m_Transparency, 3); }
         else {
             m_Windows->DispSelectCursol(m_AffPos.X + 45, m_AffPos.Y + 72, 6, 1, m_Transparency, 3);
         }
@@ -808,9 +804,7 @@ void NameEntry_Control::DrawWindow()
         m_Windows->DispSquare(17, 5, 0);
         m_Windows->SetDrawPos(m_F_AffPos.X + 55, m_F_AffPos.Y + 60);
         m_Windows->DispSquare(6, 2, 0);
-        if (m_dialog == 0) {
-            m_Windows->DispSelectCursol(m_F_AffPos.X + 55, m_F_AffPos.Y + 92, 6, 0, m_Transparency, 3);
-        }
+        if (m_dialog == 0) { m_Windows->DispSelectCursol(m_F_AffPos.X + 55, m_F_AffPos.Y + 92, 6, 0, m_Transparency, 3); }
         else {
             m_Windows->DispSelectCursol(m_F_AffPos.X + 55, m_F_AffPos.Y + 72, 6, 1, m_Transparency, 3);
         }
