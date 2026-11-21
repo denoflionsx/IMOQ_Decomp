@@ -634,9 +634,8 @@ static void BgmRead(void* data)
     tsm->name = "LOAD_BGM";
     BgmChange((WaveData*)tsm->param[0], tsm->param[2]);
     tsm->param[1] = 1;
-    for (;;) {
+    for (;;)
         tsm->Breath(1);
-    }
 }
 
 void Audio_control::DrawBack()
