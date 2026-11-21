@@ -2599,6 +2599,10 @@ remains different.
 and `ccDestGimEtc` does the same for each light's deletion. Their 18 retail
 row addresses match, preserving both loops, the group call and the separately
 recorded radiator deletion. Relative source-line spacing remains different.
+`ccGimEtc::ctrlGimRadiator` assigns the radiator user inside its null check.
+All 13 retail row addresses match, retaining the `GetUser` and `setGimRadPos`
+inline APIs and the inactive-user deletion path. Relative source-line spacing
+still differs; native code, data and relocations remain unchanged.
 The enemy sibling `ccEnemyL::delLight` uses the same guarded group-removal
 layout and reproduces all eight retail row addresses. Its flag reset and
 list call remain unchanged, as does the unit's existing `setExtendSkill`
