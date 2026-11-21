@@ -1509,22 +1509,18 @@ int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
     strcpy(J_buf, *TmpName);
     strlwr(J_buf);
     name[0] = 0;
-    i = 0;
-    for (n = 0; n < sizeof(name) - 1; n++) {
+    for (n = i = 0; n < sizeof(name) - 1; n++) {
         if (J_buf[n] == 0) {
             break;
         }
 
         if (J_buf[n] != ' ') {
-            name[i] = J_buf[n];
-            i++;
+            name[i++] = J_buf[n];
         }
     }
 
     name[i] = 0;
-    if (name[0] == 0) {
-        return 2;
-    }
+    if (name[0] == 0) { return 2; }
 
     if (NameAct == 2) {
         for (n = 0; n < 21; n++) {
@@ -1598,17 +1594,11 @@ void NameEntry_Control::CutInBlock(char* cblk, int point)
     strcpy(m_cbuf, cbuf);
     res = strcmp(cbuf, "\x81\x40");
     if (m_dat->NullFlg) {
-        if (res == 0) {
-            strcpy(cbuf, "\x81\xA1");
-        }
+        if (res == 0) { strcpy(cbuf, "\x81\xA1"); }
 
-        if (res == 0 && m_dat->ResetFlg && m_SW == 1) {
-            m_SW = 0;
-        }
+        if (res == 0 && m_dat->ResetFlg && m_SW == 1) { m_SW = 0; }
     }
-    else if (res == 0) {
-        m_SW = 0;
-    }
+    else if (res == 0) { m_SW = 0; }
 
     torken = cblk + point * 2 + 2;
     strcpy(bufBlock, torken);

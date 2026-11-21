@@ -1168,6 +1168,13 @@ counts are unchanged. The compiler renumbers private objects, but data
 verification retains the existing compiler-number differences. Relative
 source-line spacing still differs.
 
+`CheckName` initializes both copy indices in its loop header, advances the
+output index in the character copy, and keeps the empty-name return with
+its guard. `CutInBlock` keeps its three conditional writes on their guards'
+source rows. Both reproduce all 23 retail row addresses. Instructions,
+data, declaration records and type-order counts are unchanged; relative
+source-line spacing still differs.
+
 Boss04's inferred pi constant preserves angle-expression evaluation order.
 An unused definition does not reproduce that effect.
 Its prediction-layer constructor uses inferred screen-size constants and derives
