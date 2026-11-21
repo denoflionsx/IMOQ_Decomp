@@ -2677,6 +2677,10 @@ epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
 compiler-state pragma. Relative source-line spacing still differs; only
 line-table sections change.
+`ccBoss05::OnThinkDmg` uses the same branch structure as boss four. All
+seven retail row addresses match, preserving the epitaph-dependent action
+arguments, virtual calls, speed reduction and compiler-state pragma. Relative
+source-line spacing still differs; only line-table sections change.
 `ccBossEffMeteoriteMissile::~ccBossEffMeteoriteMissile` keeps consecutive short
 guards for both clumps and its animation array. All 15 retail row addresses match,
 preserving the animation-array callback, nine remaining array deletions and base
