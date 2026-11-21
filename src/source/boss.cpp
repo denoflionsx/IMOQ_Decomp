@@ -1705,9 +1705,7 @@ int ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skillParam)
     bEraseCmnd = attacker->IsEraseTarget();
     attacker->EntryCmndTarget();
     result = _ccBossSkillDamage(attacker, tPos, skillParam);
-    if (bEraseCmnd) {
-        attacker->EraseCmndTarget();
-    }
+    if (bEraseCmnd) { attacker->EraseCmndTarget(); }
 
     return result;
 }

@@ -3244,6 +3244,12 @@ The inline expansion preserves both stores and reproduces all six retail row
 addresses and relative source lines. The two following drawing flags remain
 separate assignments.
 
+The position-based `ccBossSkillDamage` wrapper keeps the guarded
+`EraseCmndTarget` call on one row. Its eight retail row addresses match,
+preserving both target-state inline expansions and the saved result and erase
+flag. Relative source-line spacing remains different; only line-table sections
+change in the compiler object.
+
 The character-hit and model-hit registration helpers keep their guarded
 head and tail updates on the condition lines. Both removal helpers do the
 same for tail repairs, and `ccCharHit::SetHitSW` keeps its enable call with
