@@ -2738,6 +2738,11 @@ arguments, party addition, sleep request and final thread parameters. Relative
 source-line spacing still differs; native sections remain unchanged. Type-entry
 and full-definition subsequences each gain one entry, while each exact-index
 count decreases by one. Variable-owned type-order metrics remain unchanged.
+`ccThLoadOverlay` and `ccThExecuteStream` use two-line single-statement
+final wait loops. All 19 retail row addresses match across the two functions,
+preserving overlay retries and results, gate-hack versus normal stream requests,
+and thread completion parameters. Relative source-line spacing still differs;
+native sections and type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

@@ -538,9 +538,8 @@ static void ccThLoadOverlay(ccTscb* tsm)
 
     tsm->param[3] = ret;
     tsm->param[2] = 0;
-    while (1) {
+    while (1)
         tsm->Breath(1);
-    }
 }
 
 static void ccSetupDemo()
@@ -873,9 +872,8 @@ void ccThExecuteStream(ccTscb* tscb)
     }
 
     tscb->param[0] = -1;
-    while (1) {
+    while (1)
         tscb->Breath(1);
-    }
 }
 
 static ccFileList cmnFileList[7] = {
