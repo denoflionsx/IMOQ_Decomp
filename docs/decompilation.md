@@ -243,6 +243,12 @@ that private name from the extraction label `boss02CcsName`. This lets
 objdiff pair it with the compiler's literal by contents while preserving
 the native local symbol and both retail address pairs.
 
+The data-drain menu indexes four-pointer rows with `dn - 1`, and the
+breeder menu indexes teaching-message pointers with `select - 1`.
+Their folded bases are sixteen and four bytes before the respective arrays.
+GCMN's overrides retain retail's `dataDrainEvolutionStr` and
+`breedTeachMsgTbl` targets instead of the neighboring help tables.
+
 Retail aligns every small-data object to at least four bytes: `spcOpnCnt`, a `short`,
 sits two bytes past the six-byte `DamActuTbl` that precedes it. MWCC gives such an
 object its natural alignment, so the ELF adapter raises `.sdata` sections to four when
