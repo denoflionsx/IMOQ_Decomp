@@ -2916,6 +2916,10 @@ the parity-selected leaf animation. All 14 retail row addresses match,
 preserving countdown setup, drop positioning, dust and sound, marker state and
 command entry. Relative source-line spacing still differs; only line-table
 sections change.
+`ccBoss06::OnThinkTransfer` uses a two-line single-statement blur-disable
+branch. All 37 retail row addresses match, preserving fade transitions, the
+command-entry fallback, blur callback restoration and facing update. Relative
+source-line spacing still differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

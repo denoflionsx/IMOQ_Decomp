@@ -803,9 +803,8 @@ void ccBoss06::OnThinkTransfer()
         t += 0.06666667f;
         if (t > 1.0f) {
             t = 1.0f;
-            if (bossBlur) {
+            if (bossBlur)
                 bossBlur->Disable();
-            }
             else {
                 EntryCmndTarget();
                 ChangeAction(0, 1, 0);
