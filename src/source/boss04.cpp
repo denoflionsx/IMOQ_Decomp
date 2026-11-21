@@ -570,12 +570,10 @@ void ccBoss04::OnThinkNeutral()
 
 void ccBoss04::OnThinkDmg()
 {
-    if (CheckEpitaph()) {
+    if (CheckEpitaph())
         ChangeAction(12, 1, 4);
-    }
-    else {
+    else
         ChangeAction(0, 1, 4);
-    }
 
 #pragma stale_hascall(0, 1)
     SpdDown(0.0f, 5.0f);

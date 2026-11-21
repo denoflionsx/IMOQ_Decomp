@@ -2672,6 +2672,11 @@ for level dispatch. All eight retail row addresses match, retaining both call
 rows without an extra block-ending row after `_Level3`. Skill validation and
 target-position copying remain intact. Relative source-line spacing still
 differs; only line-table sections change.
+`ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
+epitaph-dependent action change. All seven retail row addresses match,
+preserving virtual dispatch, action arguments, speed reduction and the
+compiler-state pragma. Relative source-line spacing still differs; only
+line-table sections change.
 `ccBossEffMeteoriteMissile::~ccBossEffMeteoriteMissile` keeps consecutive short
 guards for both clumps and its animation array. All 15 retail row addresses match,
 preserving the animation-array callback, nine remaining array deletions and base
