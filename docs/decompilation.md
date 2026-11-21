@@ -2319,6 +2319,10 @@ lookup and removal helper. The removal call retains its inline expansion.
 `ccPlayerMenuCheck` keeps its party-annihilation and skill-busy returns with
 their guards, while the action-state return stays separate. All eight retail
 row addresses match; relative source-line spacing remains different.
+`ccPlayer::MapLoopAdjustPos` keeps the existing `CollisionTest` inline call
+with its `W2MPos` guard. All five retail row addresses match without changing
+the center update or collision expansion. Relative source-line spacing
+remains different.
 The BGM and sound-effect volume setters keep both clamp assignments with
 their guards. All 16 retail row addresses match, retaining the comparison
 against the original request and the existing volume accessors. Relative

@@ -1414,9 +1414,7 @@ float gho[8];
 void ccPlayer::MapLoopAdjustPos()
 {
     worldman->AddCenter(movePos[0], movePos[1]);
-    if (W2MPos(pos, pos)) {
-        CollisionTest();
-    }
+    if (W2MPos(pos, pos)) { CollisionTest(); }
 }
 
 int ccPlayer::W2MPos(float* mp, float* wp)
