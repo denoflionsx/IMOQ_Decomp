@@ -8212,9 +8212,7 @@ ccIBossEff* ccBossEffRootDrainCreate(float* pos)
 
     eff = new ccBossEffDrain(pos);
     if (RegisterBossEff(eff) < 0) {
-        if (eff) {
-            delete eff;
-        }
+        if (eff) { delete eff; }
 
         eff = 0;
     }
