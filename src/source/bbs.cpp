@@ -888,9 +888,8 @@ ccBBSThreadObj::ccBBSThreadObj()
 {
     int i;
 
-    for (i = 0; i < 128; i++) {
+    for (i = 0; i < 128; i++)
         m_msgTbl[i] = 0;
-    }
 }
 
 ccBBSThreadObj::~ccBBSThreadObj()

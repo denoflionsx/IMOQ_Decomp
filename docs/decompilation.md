@@ -2707,6 +2707,10 @@ change.
 unread-message return. All ten retail row addresses match, preserving the
 normal/parody thread-table selection and nested thread/message scan. Relative
 source-line spacing still differs; only line-table sections change.
+`ccBBSThreadObj::ccBBSThreadObj` uses a two-line single-statement loop to
+clear all 128 message pointers. All four retail row addresses, columns and
+relative source lines match; native sections and type-order metrics remain
+unchanged.
 `ccBBSThreadObj::BbsCheck` uses the same two-line return guard in its visible
 message scan. All eight retail row addresses match, preserving the saved-flag
 lookup, logical message indices and return values. Relative source-line spacing
@@ -3102,7 +3106,7 @@ All 4,612 compilation units and 4,397 line tables appear in retail order, and
 each line table starts at its retail PC. Forty-four tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 736 tables match.
+the zero end marker. Under that comparison, 737 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
