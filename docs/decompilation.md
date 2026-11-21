@@ -3144,6 +3144,10 @@ and the empty-area result. Only line-table sections change.
 `CheckArea`. All six retail row addresses, columns and relative source lines
 match, preserving traversal order, signed mount values and the empty-area
 result. Only line-table sections change.
+`Acces_control::DrawBack` keeps both optional sprite-packet calls with
+their null guards on one line. All five retail row addresses match,
+preserving packet order and null handling. Relative source-line spacing
+still differs; native sections and type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

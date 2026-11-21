@@ -410,13 +410,9 @@ void Acces_control::ccThWallLoad(void* tscbtemp)
 
 void Acces_control::DrawBack()
 {
-    if (mask) {
-        mask->SendPacket();
-    }
+    if (mask) { mask->SendPacket(); }
 
-    if (scrmask) {
-        scrmask->SendPacket();
-    }
+    if (scrmask) { scrmask->SendPacket(); }
 }
 
 void Acces_control::PhantomDrawBack()
