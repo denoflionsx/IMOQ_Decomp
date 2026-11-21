@@ -614,9 +614,8 @@ void Web_control::LoadHtml(ccTscb* tscb)
     tsm->name = "PAGE LOAD";
     ccLoadFLAddOne((ccFileList*)tsm->param[1]);
     tsm->param[0] = 1;
-    for (;;) {
+    for (;;)
         tsm->Breath(1);
-    }
 }
 
 void Web_control::DeleteWeb()

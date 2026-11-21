@@ -2776,6 +2776,10 @@ type-order metrics remain unchanged.
 loop. All seven retail row addresses match, preserving the thread name,
 file-list request and completion flag. Relative source-line spacing still
 differs; native sections and type-order metrics remain unchanged.
+`Web_control::LoadHtml` uses the same two-line final wait loop as the wall
+loader. All seven retail row addresses match, preserving the page-load thread
+name, file-list request and completion flag. Relative source-line spacing still
+differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
