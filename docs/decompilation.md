@@ -2681,6 +2681,11 @@ epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
 compiler-state pragma. Relative source-line spacing still differs; only
 line-table sections change.
+`ccBoss04::OnMagicCamera(ccChar*)` uses two-line single-statement branches
+for choosing the target vector. All 17 retail row addresses match, preserving
+the null-target fallback, target validation, vector copies, camera calls and
+prediction-state initialization. Relative source-line spacing still differs;
+only line-table sections change.
 `ccBoss05::OnThinkDmg` uses the same branch structure as boss four. All
 seven retail row addresses match, preserving the epitaph-dependent action
 arguments, virtual calls, speed reduction and compiler-state pragma. Relative

@@ -1238,12 +1238,10 @@ void ccBoss04::OnMagicCamera(ccChar* tp)
     }
 
     changeCamera(3);
-    if (tp == targetChar || !ccCheckTarget(tp)) {
+    if (tp == targetChar || !ccCheckTarget(tp))
         sceVu0CopyVector(tpos, targetPos);
-    }
-    else {
+    else
         sceVu0CopyVector(tpos, tp->pos);
-    }
 
     sceVu0CopyVector(vp, tpos);
     vp[2] += 200.0f;
