@@ -2590,6 +2590,10 @@ and two more full definitions retain their original indices.
 All five retail row addresses match, preserving the unconditional head update,
 vertex indexing and vector-copy API. Relative source-line spacing still differs;
 only line-table sections change.
+`ccAI::ChangeStrategyCMD` uses the constructor's shared assignment form,
+`strategy = strategyCMD = n`. All three retail row addresses match, preserving
+both short-field stores in command-then-active order. Relative source-line spacing
+still differs; native sections remain unchanged.
 `ccEnemyBreath::setBreath` combines visibility, transparency and animation-count
 eligibility into one short-circuit guard. All six retail row addresses match,
 preserving check order and the existing `entryPart` inline expansion. Relative

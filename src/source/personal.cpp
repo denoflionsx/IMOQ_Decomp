@@ -7656,8 +7656,7 @@ int ccAI::Reconnoiter()
 
 void ccAI::ChangeStrategyCMD(int n)
 {
-    strategyCMD = n;
-    strategy = n;
+    strategy = strategyCMD = n;
 }
 
 // The leader keeps the commanded strategy
