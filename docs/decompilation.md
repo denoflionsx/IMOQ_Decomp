@@ -248,6 +248,12 @@ two sites. The folded base is eight bytes before the double array.
 Explicit reference relocations retain retail's powers-of-ten target
 instead of assigning that address to the preceding power-of-five table.
 
+The shared kernel-library header is the 16-byte `"PsIIlibkernl2430"`
+object in `klib.s`. File-service and module-loader checks compare its
+last four bytes at offset 12. Recording the header's complete extraction
+extent preserves those references instead of inventing a separate version
+object. The native assembly and its symbol metadata are unchanged.
+
 The module loader's `_senddata` is a 512-byte RPC buffer. Its path begins
 eight bytes in, after the two request words. Its declaration, 512-byte
 RPC transfers and the next object's address agree on the extent. The
