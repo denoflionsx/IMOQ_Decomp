@@ -1197,9 +1197,7 @@ void ccBoss07::OnThinkChase()
         cnt = actCount++;
         if ((cnt & 3) == 0) {
             EntryAfterImage(0);
-            if (cnt == 0) {
-                ccSeOn3D(0x39, pos);
-            }
+            if (cnt == 0) { ccSeOn3D(0x39, pos); }
         }
 
         targetDead = 0;
