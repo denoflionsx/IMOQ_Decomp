@@ -637,9 +637,7 @@ unsigned int ccNavi::CheckCommonMainLine(int jct1, int jct2)
                 break;
             }
 
-            if (a == b) {
-                result = (result << 8) | a;
-            }
+            if (a == b) { result = (result << 8) | a; }
         }
     }
 
@@ -1003,11 +1001,8 @@ int ccNavi::SetBeacon(ccPath* tbl)
     int i;
     int n;
 
-    i = 0;
-    n = 0;
-    if (beacon.pos) {
-        ccFree(beacon.pos);
-    }
+    i = 0; n = 0;
+    if (beacon.pos) { ccFree(beacon.pos); }
 
     beacon.pos = (ccNaviBeaconPos*)ccMalloc(tbl->num * 4);
     for (;;) {
@@ -1021,8 +1016,7 @@ int ccNavi::SetBeacon(ccPath* tbl)
         i = tbl->pos[i].next;
     }
 
-    beacon.num = n;
-    step = n;
+    beacon.num = n; step = n;
     for (i = 0; i < n; i++) {
         route[i] = i;
     }

@@ -336,6 +336,13 @@ source row, as in the engine's other guarded resource releases. All four
 row addresses match; relative source-line spacing still differs. The unit's
 instructions, data, function records and type-order counts are unchanged.
 
+`SetBeacon` resets its two counters on one row, checks and frees the old
+buffer on one row, and updates the beacon count and step together.
+`CheckCommonMainLine` tests equality and appends the matching line ID on one
+row. Both functions reproduce every retail row address, covering sixteen
+and twelve rows respectively. Their relative source-line spacing still differs.
+Instructions, data, function records and type-order counts are unchanged.
+
 The navigation heuristic reads neighboring cells in its byte buffer. Its
 negative one-cell and one-column offsets fold to bases one and 256 bytes
 before `buf`. GCMN's relocation overrides retain retail's buffer target
