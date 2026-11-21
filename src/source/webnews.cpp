@@ -623,9 +623,7 @@ void Web_control::LoadHtml(ccTscb* tscb)
 
 void Web_control::DeleteWeb()
 {
-    if (Html->flg == 0) {
-        NewWebNum--;
-    }
+    if (Html->flg == 0) { NewWebNum--; }
 
     Html->flg = 1;
     SetNewsState(saveData, Html->No, 3);

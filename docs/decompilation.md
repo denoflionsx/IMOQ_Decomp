@@ -1336,6 +1336,10 @@ Those checks have distinct source-line records (1077 and 1153).
 `MailList_control::ReplyMailDel` keeps its unread-count decrement with the
 mail-flag guard. All 17 retail row addresses match, preserving the lock check,
 flag updates and array cleanup. Relative source-line spacing remains different.
+`Web_control::DeleteWeb` likewise keeps its unread-news decrement with the
+HTML-flag guard. All 16 retail row addresses match, preserving news state,
+view setup and mask cleanup. Relative source-line spacing remains different;
+only line-table sections change in the compiler object.
 `ResWindow_Control` repeats its state-15 check at line 1548. Its inferred
 `SetMailStatus` helper retains the saved-data pointer after `A_Point` is read.
 
