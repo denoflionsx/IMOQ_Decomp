@@ -3512,6 +3512,12 @@ that retail keeps in a register, means our helper returns the value: retail wrot
 by reference (`IconX(px, x)` in the town `DrawMap`s, which also gives `px` the extra cost
 that breaks its spill tie with `py`) or in a separate step (`lip++; llp = (ulong*)lip;` in
 `ccEnemyL::animColor`, where `llp = (ulong*)(lip + 1)` lets the optimizer substitute `lip`).
+
+`ccWakeAllThread` assigns the next link inside the null guard of its infinite
+loop. A `while` traversal changes the branch layout; the combined guard in
+the existing `for` loop preserves instructions and reproduces every row
+address and relative source line.
+
 A sibling class's accessor is often the missing one (`kyviaCore::GetGomoraTbl()` after
 `ccBoss08_c::GetEyeTbl()`), as is a helper the file already has (`StartTableGenerator` in
 `effOpenTrapBox`). A parameter type that needs a conversion gives its argument a temporary,

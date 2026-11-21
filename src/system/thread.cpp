@@ -184,11 +184,9 @@ void ccWakeAllThread()
 
     tscb = tscbCtrl;
     for (;;) {
-        tscb = tscb->GetLink();
-        if (!tscb) {
+        if ((tscb = tscb->GetLink()) == 0) {
             break;
         }
-
         if (tscb->sleep) {
             tscb->sleep--;
         }
