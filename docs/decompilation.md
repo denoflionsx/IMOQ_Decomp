@@ -2716,6 +2716,11 @@ spacing still differs; native sections remain unchanged.
 row addresses match, preserving status and fade transitions and advancing the
 active effect's animation counter even when drawing is disabled. Relative
 source-line spacing still differs; only line-table sections change.
+`ccBoss03Leaf::PreDrawAnm` keeps the disappearing leaf's zero-transparency
+clamp with its negative guard. All 22 retail row addresses match, preserving
+action dispatch, rendering-field assignments, animation advancement and matrix
+updates. Relative source-line spacing still differs; only line-table sections
+change.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table

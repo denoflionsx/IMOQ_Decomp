@@ -2348,9 +2348,7 @@ void ccBoss03Leaf::PreDrawAnm()
         break;
     case 23:
         m_transparency -= m_transSpd;
-        if (m_transparency < 0.0f) {
-            m_transparency = 0.0f;
-        }
+        if (m_transparency < 0.0f) { m_transparency = 0.0f; }
 
         setTransparency = transparency = m_transparency;
         anmStatus = anm->AnimateForward();
