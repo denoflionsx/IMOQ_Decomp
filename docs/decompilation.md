@@ -2720,6 +2720,11 @@ retail row addresses match, preserving level-two construction, deletion callback
 thread parameters, virtual main/exit calls and one-frame waits. Relative
 source-line spacing still differs; native sections and type-order metrics remain
 unchanged.
+`ccThKyvia03` uses the same two-line final wait loop as the other Kyvia entries.
+All 11 retail row addresses match, preserving level-three construction, deletion
+callback, thread parameters, virtual main/exit calls and one-frame waits.
+Relative source-line spacing still differs; native sections and type-order
+metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
