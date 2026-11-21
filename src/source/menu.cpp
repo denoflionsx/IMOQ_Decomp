@@ -11414,9 +11414,8 @@ static void ccThControllerMenu(ccTscb* tscb)
     tscb->name = "CONTROLLER LOAD";
     ccLoadFLAddOne(&flContMenu);
     tscb->param[0] = 0;
-    for (;;) {
+    for (;;)
         tscb->Breath(1);
-    }
 }
 
 void ccMenuCtrl::ControllerMenuDisp()
