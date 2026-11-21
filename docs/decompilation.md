@@ -3162,6 +3162,11 @@ returns with their guards on one line. All 16 retail row addresses match,
 preserving main dispatch, slot selection, list rendering and load calls.
 Relative source-line spacing still differs; native sections and type-order
 metrics remain unchanged.
+`NextDataLoad_Control::Main_Control` uses the same guarded-return layout
+as its matched load-control sibling. All 16 retail row addresses match,
+preserving dispatch, slot selection, list rendering and load results. Relative
+source-line spacing still differs; native sections and type-order metrics
+remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

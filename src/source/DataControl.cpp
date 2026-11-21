@@ -859,9 +859,7 @@ int NextDataLoad_Control::Main_Control()
     switch (m_SlotProc) {
     case 0:
         Slot_Select();
-        if (m_SW == -1) {
-            return -1;
-        }
+        if (m_SW == -1) { return -1; }
         break;
     case 1:
         SlotStateData();
@@ -873,9 +871,7 @@ int NextDataLoad_Control::Main_Control()
     case 3:
         WriteDataList();
         LoadData();
-        if (m_LoadFlg) {
-            return 1;
-        }
+        if (m_LoadFlg) { return 1; }
         break;
     }
 
