@@ -243,6 +243,12 @@ that private name from the extraction label `boss02CcsName`. This lets
 objdiff pair it with the compiler's literal by contents while preserving
 the native local symbol and both retail address pairs.
 
+The SDK SIF command unit's `_data_table` spans 32 bytes. Its IOP buffer,
+system-handler and user-handler pointers are fields at offsets 8, 12 and
+20. Giving the extraction symbol its full extent retains these field
+references instead of inventing separate objects inside the structure.
+The native GCC symbol retains its recorded zero size.
+
 The data-drain menu indexes four-pointer rows with `dn - 1`, and the
 breeder menu indexes teaching-message pointers with `select - 1`.
 Their folded bases are sixteen and four bytes before the respective arrays.
