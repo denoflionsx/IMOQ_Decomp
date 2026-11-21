@@ -2435,6 +2435,9 @@ the category/name guard. Both reproduce every retail row address, preserving
 conflict checks, filename normalization and direct-file capacity handling.
 Relative source-line spacing remains different. Type and definition order
 subsequences each lose one entry, with exact definition positions unchanged.
+`DUNGEON::ChangeClut` keeps its type-8/type-9 rejection return with the guard.
+All 26 retail row addresses match, preserving the palette arrays, stream lookups
+and CLUT replacement call. Relative source-line spacing remains different.
 `inuCheckNote` keeps the dog-effect call with its parameter guard, while the
 sound call remains on a separate row. All seven retail row addresses match,
 preserving the switch and callback calls. Relative source-line spacing

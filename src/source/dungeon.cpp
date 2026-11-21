@@ -8390,9 +8390,7 @@ static inline ccClutChunk* ClutChunkOf(ccStream* s, char* name)
 
 void DUNGEON::ChangeClut(ccEff* eff, char* add)
 {
-    if (type == 8 || type == 9) {
-        return;
-    }
+    if (type == 8 || type == 9) { return; }
 
     int i;
     int num;
