@@ -2665,6 +2665,11 @@ remain unchanged.
 its guard, as in the wave effects. All 14 retail row addresses match, preserving
 the optional scale updates, fade subtraction and final draw. Relative source-line
 spacing still differs; native sections remain unchanged.
+`ccBossEffExplode::Draw` keeps the zero-transparency clamp with its negative
+guard. All 19 retail row addresses match, preserving animation advancement,
+scale growth, draw order and the existing read of the uninitialized direction
+vector. Relative source-line spacing still differs; only line-table sections
+change.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table

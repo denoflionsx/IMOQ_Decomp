@@ -1241,9 +1241,7 @@ void ccBossEffExplode::Draw()
     scale[1] += 1.5f;
     scale[2] += 1.5f;
     transparency -= 0.05f;
-    if (transparency < 0.0f) {
-        transparency = 0.0f;
-    }
+    if (transparency < 0.0f) { transparency = 0.0f; }
 
     // Retail bug: dirc is read before it is set
     cmpDome->SetMatrix_PosRotZYXScale(pos, dirc, scale);
