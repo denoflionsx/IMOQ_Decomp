@@ -1212,8 +1212,7 @@ int ccBoss04::OnGroundQuake()
         break;
     case 1:
         ZERO_VECTOR(v);
-        v[1] = 35.0f;
-        v[0] = 35.0f;
+        v[0] = v[1] = 35.0f;
         bossCam->QuakeCam(v);
         if (!m_effMagic->m_bEnabled) {
             OnDraw();

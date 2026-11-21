@@ -2691,6 +2691,11 @@ for the magic-square effect. All 29 retail row addresses match, preserving
 the post-increment test, thunder effect, virtual draw calls, flash pragma and
 camera setup. Relative source-line spacing still differs; only line-table
 sections change.
+`ccBoss04::OnGroundQuake` sets both shake-vector components through
+`v[0] = v[1] = 35.0f`, retaining the component-one then component-zero store
+order. All 28 retail row addresses match, preserving vector initialization,
+camera setup and shake, effect completion and damage dispatch. Relative
+source-line spacing still differs; only line-table sections change.
 `ccBoss05::OnThinkDmg` uses the same branch structure as boss four. All
 seven retail row addresses match, preserving the epitaph-dependent action
 arguments, virtual calls, speed reduction and compiler-state pragma. Relative
