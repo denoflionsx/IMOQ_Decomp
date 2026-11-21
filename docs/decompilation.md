@@ -2403,6 +2403,10 @@ buffer count and existing `ExitHandler` expansion.
 Both `ccPiLimit` overloads keep the two independent angle-wrap assignments
 with their guards on consecutive lines. Their nine retail row addresses and
 relative source lines match, preserving the original floating-point constants.
+`ccEnemyBreath::setBreath` combines visibility, transparency and animation-count
+eligibility into one short-circuit guard. All six retail row addresses match,
+preserving check order and the existing `entryPart` inline expansion. Relative
+source-line spacing remains different.
 The boss06 blur callback likewise keeps its angle-wrap subtraction with the
 guard, followed by the saved rotation and a gap before the sine calculation.
 All nine retail row addresses and relative source lines match.

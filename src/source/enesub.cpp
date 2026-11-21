@@ -1720,10 +1720,8 @@ void ccEnemyBreath::setBreath(ccEnemyBrParam* pa, ccEntryObj* en)
     ccEnemy* len;
 
     len = (ccEnemy*)en;
-    if (len->dispSW && len->transparency >= 0.05f) {
-        if (len->actCnt >= pa->start && len->actCnt <= pa->end && !(len->actCnt & pa->inter)) {
-            entryPart(pa);
-        }
+    if (len->dispSW && len->transparency >= 0.05f && len->actCnt >= pa->start && len->actCnt <= pa->end && !(len->actCnt & pa->inter)) {
+        entryPart(pa);
     }
 }
 
