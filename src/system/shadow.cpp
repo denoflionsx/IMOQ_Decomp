@@ -1547,7 +1547,7 @@ ccShadowPacket::~ccShadowPacket()
     ccShadowPacket* shd;
 
     old = 0;
-    for (shd = root; shd; shd = shd->next) {
+    for (shd = root; shd; old = shd, shd = shd->next) {
         if (shd == this) {
             if (old) {
                 old->next = shd->next;
@@ -1557,8 +1557,6 @@ ccShadowPacket::~ccShadowPacket()
             }
             break;
         }
-
-        old = shd;
     }
 }
 

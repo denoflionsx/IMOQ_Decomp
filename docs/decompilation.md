@@ -3081,6 +3081,11 @@ Relative source-line spacing still differs; only line-table sections change.
 sibling. All 21 retail row addresses match, preserving full-vector offset
 correction, grouping, nearest-hit selection and scratchpad lifetime. Relative
 source-line spacing still differs; only line-table sections change.
+`ccShadowPacket::~ccShadowPacket` advances both list iterators in the
+`for` increment, like the matched texture and palette deletion routines.
+All 11 retail row addresses match, preserving head and interior unlinking,
+layer teardown and both recorded locals. Relative source-line spacing still
+differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
