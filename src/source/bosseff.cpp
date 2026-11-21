@@ -408,14 +408,10 @@ void ccBossEffManager::DeleteAllEffects()
 
 unsigned char ccBossEffManager::IsEnabledEffect(ccIBossEff* eff)
 {
-    if (!eff) {
-        return 0;
-    }
-
+    if (!eff) { return 0; }
     if (IsValidAdrs(eff) && eff->m_bEnabled) {
         return 1;
     }
-
     return 0;
 }
 
@@ -425,14 +421,11 @@ unsigned char ccBossEffManager::IsValidAdrs(ccIBossEff* eff)
     int i;
 
     tbl = BossEffectTable(this);
-    if (!eff) {
-        return 0;
-    }
+
+    if (!eff) { return 0; }
 
     for (i = 0; i < 1024; i++) {
-        if (tbl[i] == eff) {
-            return 1;
-        }
+        if (tbl[i] == eff) { return 1; }
     }
 
     return 0;

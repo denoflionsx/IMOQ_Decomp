@@ -6479,6 +6479,14 @@ fountain records.
 
 `source/bosseff.cpp` links all 214 native bodies from C.
 
+The manager's `IsEnabledEffect` null return and both `IsValidAdrs` early
+returns share their guard lines. The enabled-result return remains separate.
+Both helpers reproduce all 15 retail row addresses and relative source lines,
+while retaining the inferred `BossEffectTable` accessor.
+The type graphs remain equivalent. This layout loses six entries from the
+type-entry order subsequence and four from the definition subsequence, while
+placing one more definition at its original index.
+
 `ccBossEffMagicalBall::Spline` and `HellSpecialExpress::Spline` each compute
 the square and cube of the interpolation parameter on one line. MWCC shares the
 square between the two multiplications. Both functions reproduce all 11 retail
