@@ -320,14 +320,10 @@ void ccEnemy2::moveE2()
 
 void ccEnemy2::exclusive()
 {
-    if (wc) {
-        wc->ctrl(this);
-    }
+    if (wc) wc->ctrl(this);
 }
 
 void ccEnemy2::note(ccAnmNote* note)
 {
-    if (wc) {
-        wc->note(this, note);
-    }
+    if (wc) wc->note(this, note);
 }

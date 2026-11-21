@@ -309,14 +309,10 @@ void ccEnemy4::moveE4()
 
 void ccEnemy4::exclusive()
 {
-    if (wc) {
-        wc->ctrl(this);
-    }
+    if (wc) wc->ctrl(this);
 }
 
 void ccEnemy4::note(ccAnmNote* note)
 {
-    if (wc) {
-        wc->note(this, note);
-    }
+    if (wc) wc->note(this, note);
 }

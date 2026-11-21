@@ -348,9 +348,7 @@ void ccEnemyE::note(ccAnmNote* note)
     sceVu0FVECTOR lpos;
     int i;
 
-    if (wc) {
-        wc->note(this, note);
-    }
+    if (wc) wc->note(this, note);
 
     if (eneType == 3 && anmNum == 7 && (note->event == 1 || note->event == 2)) {
         if (frameNum < 46) {

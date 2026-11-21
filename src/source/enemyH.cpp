@@ -357,7 +357,5 @@ void ccEnemyH::exclEHK()
 
 void ccEnemyH::note(ccAnmNote* note)
 {
-    if (wc) {
-        wc->note(this, note);
-    }
+    if (wc) wc->note(this, note);
 }

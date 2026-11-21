@@ -2815,9 +2815,7 @@ void ccClump::HitEnable()
     for (i = 0; i < objNum; i++) {
         switch (objTbl[i]->ccstag) {
         case 0x100:
-            if (((ccObj*)objTbl[i])->model && ((ccObj*)objTbl[i])->model->hit) {
-                ((ccObj*)objTbl[i])->model->hit->HitEnable(0);
-            }
+            if (((ccObj*)objTbl[i])->model && ((ccObj*)objTbl[i])->model->hit) ((ccObj*)objTbl[i])->model->hit->HitEnable(0);
             break;
         }
     }
@@ -2845,9 +2843,7 @@ void ccClump::HitDisable()
     for (i = 0; i < objNum; i++) {
         switch (objTbl[i]->ccstag) {
         case 0x100:
-            if (((ccObj*)objTbl[i])->model && ((ccObj*)objTbl[i])->model->hit) {
-                ((ccObj*)objTbl[i])->model->hit->HitDisable();
-            }
+            if (((ccObj*)objTbl[i])->model && ((ccObj*)objTbl[i])->model->hit) ((ccObj*)objTbl[i])->model->hit->HitDisable();
             break;
         }
     }

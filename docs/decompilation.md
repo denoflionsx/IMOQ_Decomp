@@ -2579,6 +2579,13 @@ In `ccSprite::SetPrim`, primitive types 0 and 4 share one GIF tag across a
 batch. The other six types allocate a tag per primitive. The division between
 those cases reproduces the relative source lines at all 52 retail stops.
 
+Sixteen fellow deletion routines put the party check and `DelSpc` call on one
+source line. Fourteen enemy routines do the same for a weapon controller's
+`ctrl` or `note` call. In the parameterless `ccClump::HitEnable` and
+`HitDisable`, the model and hit-object checks share a line with the operation.
+All 32 routines emit every retail row address in order. Their compiler objects
+retain every byte of the original build's type and function records.
+
 `filelib.cpp` records three live 64-byte buffers and a fourth `char[64]` with
 no surviving reference. The delete and conflict checks each build an uppercase
 lookup name in a 64-byte buffer. Three comparisons against stored file-list

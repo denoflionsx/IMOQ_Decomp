@@ -61,9 +61,7 @@ void ccThFellow17Delete(void*)
     pf = fw->partyFlag;
     delete fw;
     fw = 0;
-    if ((del = pf) != 1) {
-        ccSpcManager.DelSpc(num);
-    }
+    if ((del = pf) != 1) ccSpcManager.DelSpc(num);
 }
 
 ccFellow17::ccFellow17(int listNum)

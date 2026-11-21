@@ -391,7 +391,5 @@ void ccEnemyV::exclusive()
 
 void ccEnemyV::note(ccAnmNote* note)
 {
-    if (wc) {
-        wc->note(this, note);
-    }
+    if (wc) wc->note(this, note);
 }
