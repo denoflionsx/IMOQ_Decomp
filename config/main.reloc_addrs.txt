@@ -1,3 +1,9 @@
+// Decimal conversion: ilim - 1 in the double-precision powers-of-ten table.
+rom:0x2FEDC reloc:MIPS_HI16 symbol:__mprec_tens addend:-0x8
+rom:0x2FEE4 reloc:MIPS_LO16 symbol:__mprec_tens addend:-0x8
+rom:0x2FFD0 reloc:MIPS_HI16 symbol:__mprec_tens addend:-0x8
+rom:0x2FFD8 reloc:MIPS_LO16 symbol:__mprec_tens addend:-0x8
+
 // Palette-name arrays copied into boss-effect constructor locals.
 rom:0x2781C0 reloc:MIPS_32 symbol:lit2516
 rom:0x2781C4 reloc:MIPS_32 symbol:lit2517
