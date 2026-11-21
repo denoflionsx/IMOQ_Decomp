@@ -85,9 +85,8 @@ ccBossAfterImageManager::ccBossAfterImageManager()
     bInitialized = 0;
     blendType = 0;
     m_setPreDrawCB = 0;
-    for (i = 0; i < 256; i++) {
+    for (i = 0; i < 256; i++)
         afterImgs[i].SetManager(this);
-    }
 }
 
 ccBossAfterImageManager::~ccBossAfterImageManager()

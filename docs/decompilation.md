@@ -2856,6 +2856,11 @@ deletion order, guarded group removal and virtual light deletion. Relative
 source-line spacing still differs; native sections remain unchanged. Exact
 type-entry and definition indices each gain one; other type-order metrics,
 type definitions and reference graphs remain unchanged.
+`ccBossAfterImageManager::ccBossAfterImageManager` uses a two-line
+single-statement manager-assignment loop. All eight retail row addresses match,
+preserving array construction, field initialization and all 256 manager stores.
+Relative source-line spacing still differs; native sections and type-order
+metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
