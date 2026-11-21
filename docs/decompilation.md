@@ -1171,6 +1171,14 @@ clamp on their guards' source rows. All 56 retail row addresses agree.
 Instructions, data, declaration records and type-order counts are
 unchanged; relative source-line spacing still differs.
 
+`NormalMoveCur` separates menu-button eligibility from the button call
+and each vertical boundary test from its Kanji-mode gate. Short cursor
+placements and wrap resets share their guards' rows. This recovers three
+missing stops and removes twelve extras, reproducing all 64 retail row
+addresses. Instructions, data, declaration records and type-order counts
+are unchanged. Private numbers shift without changing the data verifier's
+counts; relative source-line spacing still differs.
+
 `MenuMoveCUr` keeps six conditional cursor placements, two menu-wrap
 resets and two mode-wrap resets on their guards' source rows. Removing
 those ten extra stops reproduces all 55 retail row addresses. Instructions,

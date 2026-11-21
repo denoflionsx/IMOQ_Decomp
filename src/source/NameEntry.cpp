@@ -190,57 +190,47 @@ void NameEntry_Control::NormalMoveCur()
         ccSeOn(7);
     }
 
-    if (PushFlg == 0 && m_KanjiFlg == 0 && CurRepeat(0x800)) {
-        m_CurPos.Y = m_Max.Y;
-        m_CurAct = 3;
-        ccSeOn(6);
-    }
-
-    if (m_CurPos.Y > m_Max.Y && m_KanjiFlg == 0) {
-        if ((m_Max.X + 1) / 3 > m_CurPos.X) {
-            m_CurAct = 1;
-        }
-        else if (m_CurPos.X < ((m_Max.X + 1) / 3) * 2) {
-            m_CurAct = 2;
-        }
-        else {
+    if (PushFlg == 0 && m_KanjiFlg == 0) {
+        if (CurRepeat(0x800)) {
+            m_CurPos.Y = m_Max.Y;
             m_CurAct = 3;
+            ccSeOn(6);
         }
-
-        m_TmpCurAct = m_CurAct;
-        m_TmpX = m_CurPos.X;
     }
 
-    if (m_CurPos.Y < m_Min.Y && m_KanjiFlg == 0) {
-        if ((m_Max.X + 1) / 3 > m_CurPos.X) {
-            m_CurAct = 1;
+    if (m_CurPos.Y > m_Max.Y) {
+        if (m_KanjiFlg == 0) {
+            if ((m_Max.X + 1) / 3 > m_CurPos.X) { m_CurAct = 1; }
+            else if (m_CurPos.X < ((m_Max.X + 1) / 3) * 2) { m_CurAct = 2; }
+            else {
+                m_CurAct = 3;
+            }
+
+            m_TmpCurAct = m_CurAct;
+            m_TmpX = m_CurPos.X;
         }
-        else if (m_CurPos.X < ((m_Max.X + 1) / 3) * 2) {
-            m_CurAct = 2;
+    }
+
+    if (m_CurPos.Y < m_Min.Y) {
+        if (m_KanjiFlg == 0) {
+            if ((m_Max.X + 1) / 3 > m_CurPos.X) { m_CurAct = 1; }
+            else if (m_CurPos.X < ((m_Max.X + 1) / 3) * 2) { m_CurAct = 2; }
+            else {
+                m_CurAct = 3;
+            }
+
+            m_TmpCurAct = m_CurAct;
+            m_TmpX = m_CurPos.X;
         }
-        else {
-            m_CurAct = 3;
-        }
-
-        m_TmpCurAct = m_CurAct;
-        m_TmpX = m_CurPos.X;
     }
 
-    if (m_CurPos.X > m_Max.X) {
-        m_CurPos.X = m_Min.X;
-    }
+    if (m_CurPos.X > m_Max.X) { m_CurPos.X = m_Min.X; }
 
-    if (m_CurPos.X < m_Min.X) {
-        m_CurPos.X = m_Max.X;
-    }
+    if (m_CurPos.X < m_Min.X) { m_CurPos.X = m_Max.X; }
 
-    if (m_NowMode < 0) {
-        m_NowMode = 4;
-    }
+    if (m_NowMode < 0) { m_NowMode = 4; }
 
-    if (4 < m_NowMode) {
-        m_NowMode = 0;
-    }
+    if (4 < m_NowMode) { m_NowMode = 0; }
 }
 
 void NameEntry_Control::MenuMoveCUr()
