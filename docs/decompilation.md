@@ -1108,6 +1108,10 @@ The boss06 wrapper uses the same combined PP guard, preserving its
 All seven retail row addresses match, with the base call, hold reset and
 increment unchanged. Relative source-line spacing remains different.
 
+Boss01's wrapper uses the same combined guard after `DrawCross`, preserving
+the call order and separate PP increment. All eight retail row addresses
+match. Relative source-line spacing remains different.
+
 Boss03's wave functions emit their own animation-name string and
 `ExecPatternIndex` its skill-ID initializer, so the object carries neither
 rodata fallback. `ExecPatternIndex` keeps retail's empty pattern-9 case.
