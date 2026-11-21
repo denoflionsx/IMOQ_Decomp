@@ -1419,11 +1419,11 @@ wrapper. Unused definitions alone do not reproduce retail's argument order.
 It preserves the double-precision HP calculation and the caller's retail local
 records.
 
-`ccBossKyvia01::Think` and `ccBossKyvia03::Think` keep their counter resets
-with the timing guards. All ten retail row addresses match in each, preserving
-the counter increments, disc-movement checks and action switches, including
-the first stage's jump table. Relative source-line spacing still differs;
-only line-table sections change.
+`ccBossKyvia01::Think`, `ccBossKyvia02::Think` and `ccBossKyvia03::Think` keep
+their counter resets with the timing guards. All ten retail row addresses match
+in each, preserving the counter increments, disc-movement checks and action
+switches, including the first two stages' jump tables. Relative source-line
+spacing still differs; native code, data and relocations remain unchanged.
 
 `ccChgate::gateAnm` keeps its delayed sound call with the counter guard.
 All twenty-three retail row addresses match, preserving animation states,
