@@ -810,9 +810,7 @@ void WORLD_MAN::Quit()
         }
         break;
     case 2:
-        if (world) {
-            delete world;
-        }
+        if (world) { delete world; }
 
         world = 0;
         DeleteEvent();

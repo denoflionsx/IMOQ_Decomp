@@ -3001,6 +3001,10 @@ type-order metrics, type definitions and reference graphs remain unchanged.
 guard on one line. All 80 retail row addresses match, preserving attribute smoke,
 camera shake, sound, effect allocation and palette changes. Relative source-line
 spacing still differs; only line-table sections change.
+`WORLD_MAN::Quit` keeps the case-two world deletion with its null guard
+on one line. All 108 retail row addresses match, preserving layer teardown,
+town-specific deletion, event cleanup and dungeon retention. Relative source-line
+spacing still differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
