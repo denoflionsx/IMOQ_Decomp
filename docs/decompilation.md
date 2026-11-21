@@ -3104,6 +3104,11 @@ sections change.
 All 13 retail row addresses match, preserving the repeated-state store,
 sequence-port tests and status transitions. Relative source-line spacing still
 differs; only line-table sections change.
+`ROOTTOWN04::ROOTTOWN04` uses two-line single-statement branches for its
+crisis-dependent stream selection. All 99 retail row addresses match,
+preserving both lookups, fog and lighting, models, map layers and cloud effects.
+Relative source-line spacing still differs; native sections and type-order
+metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
