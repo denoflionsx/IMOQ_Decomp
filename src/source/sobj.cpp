@@ -107,13 +107,8 @@ STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info, int)
 
 STATICOBJECT::~STATICOBJECT()
 {
-    if (anm) {
-        delete anm;
-    }
-
-    if (clump) {
-        delete clump;
-    }
+    if (anm) { delete anm; }
+    if (clump) { delete clump; }
 }
 
 void STATICOBJECT::Draw()

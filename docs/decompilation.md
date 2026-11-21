@@ -2601,6 +2601,10 @@ sections change.
 model deletions with the null guards. All four retail row addresses, columns and
 relative source lines match in each, preserving the model-destructor calls.
 Native sections remain unchanged.
+`STATICOBJECT::~STATICOBJECT` keeps its optional animation and clump deletions
+with their null guards on consecutive lines. All five retail row addresses,
+columns and relative source lines match, preserving animation-before-clump
+cleanup. Native sections remain unchanged.
 `ccLattice::~ccLattice` keeps its optional packet deletion with the null guard.
 All four retail row addresses match, preserving the packet pointer type and scalar
 deletion. Relative source-line spacing still differs; native sections remain unchanged.
