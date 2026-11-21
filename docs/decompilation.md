@@ -2589,6 +2589,10 @@ spacing still differs; native sections remain unchanged.
 row addresses match, preserving the scale vector, animation advancement, matrix
 setup and drawing. Relative source-line spacing still differs; native sections
 remain unchanged.
+`ccBossEffAutoSamonRing::~ccBossEffAutoSamonRing` keeps its optional virtual
+ring deletion with the null guard. All four retail row addresses, columns and
+relative source lines match, preserving both null checks and base destruction.
+Native sections remain unchanged.
 `ccDrawElement::Main` keeps its lifetime-expiry flag write with the inner guard,
 inside the nonnegative-lifetime test. All six retail row addresses match,
 preserving the post-decrement and unconditional virtual draw. Relative source-line

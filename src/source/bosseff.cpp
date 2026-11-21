@@ -4609,9 +4609,7 @@ static ccClump* CreateBossEffectClump(const char (&name)[12], ccStream* stream)
 
 ccBossEffAutoSamonRing::~ccBossEffAutoSamonRing()
 {
-    if (m_ring) {
-        delete m_ring;
-    }
+    if (m_ring) { delete m_ring; }
 }
 
 void ccBossEffAutoSamonRing::Draw()
