@@ -1339,8 +1339,7 @@ void ccOmniLight::Init(ccLightChunk* c)
     type = 4;
     sceVu0CopyVector(color, ccDefBlackColor);
     intensity = 1.0f;
-    farDownEnd = 0.0f;
-    farDownStart = 0.0f;
+    farDownEnd = 0.0f; farDownStart = 0.0f;
 }
 
 int ccOmniLight::CheckRange(ccLightSetInfo* setInfo, float* checkPos)

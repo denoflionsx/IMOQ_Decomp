@@ -2648,6 +2648,11 @@ lines as well. All three methods reproduce the retail row addresses.
 The direct and spot light initializers set both axial attenuation limits on
 one line before setting the hotspot and falloff. Every relative source line
 matches retail in both light initializers and the opening screen method.
+The omni light initializer uses the same paired attenuation reset, preserving
+the end-before-start store order. All 12 retail row addresses match; relative
+source-line spacing remains different. The type-entry subsequence grows by one
+and the definition subsequence by two, while three definitions lose their exact
+emission positions. Type definitions and reference graphs remain equivalent.
 
 The `ccEnemyWeapon` constructor and destructor clear the head and tail of
 the active-cell list with the same assignment as `ccEnemyWeapon::init(int)`.
