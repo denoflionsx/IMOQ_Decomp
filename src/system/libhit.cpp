@@ -483,8 +483,7 @@ static void setNearest()
     float d;
 
     d = hitResult[0].dist;
-    hitNum = hitResultNum;
-    hitNum = hitNum < 32 ? hitNum : 32;
+    hitNum = hitResultNum < 32 ? hitResultNum : 32;
     for (i = 0, j = 0; i < hitNum; i++) {
         if (hitResult[i].dist <= d) {
             j = i;

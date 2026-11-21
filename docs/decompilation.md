@@ -1661,6 +1661,14 @@ with its `InitCursol(0)` call, which the out-of-line constructor still calls;
 `setNearest`; strdemo's scene effect-controller constructor expands its noise,
 sampling, shade, and skill-name updates.
 
+`setNearest` initializes its bounded hit count directly from the global count
+in the conditional expression. All ten retail row addresses match, preserving
+the nearest-hit loop, equal-distance tie handling and result copy. Relative
+source-line spacing remains different.
+The compiler retains one more full type definition in relative retail order,
+but one fewer type entry and one fewer original-position definition. Type
+definitions and reference graphs remain equivalent.
+
 At `-O2,p`, labels inside structured loops receive eight-byte alignment
 (`0x49ADC0`). A backward `goto` does not establish the same loop context;
 rewriting it as `do`/`while` can add alignment NOPs, as in `HeuristicType1` and
