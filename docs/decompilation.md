@@ -3445,6 +3445,11 @@ methods also reproduce every retail line address. In `ccSaveData::AddFriendship`
 and `ccSaveData::CheckTradeCount`, the columns and relative source lines agree
 as well. Together these six functions lose ten extra row addresses.
 
+`ccSaveData::AddTradeCount` joins both `else if` boundaries and keeps its
+count-clamp assignment with the guard. All twelve retail row addresses match,
+preserving the two ID ranges, signed-byte increment and saturation at 99.
+Relative source-line spacing remains different; only line-table sections change.
+
 In `menu.cpp`, the same branch spelling removes 47 extra line addresses
 across 31 functions. Ten also reproduce every column and relative source
 line, including `SelectXY`, the three item-list builders and

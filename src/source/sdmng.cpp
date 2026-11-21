@@ -2721,20 +2721,16 @@ void ccSaveData::AddTradeCount(int charType, int id)
     idn = 0;
     if (charType & 4) {
         idn = id - 1;
-    }
-    else if (charType & 0x18) {
+    } else if (charType & 0x18) {
         if (id >= 30 && id < 66) {
             idn = id - 13;
-        }
-        else if (id >= 66 && id < 80) {
+        } else if (id >= 66 && id < 80) {
             idn = id - 13;
         }
     }
 
     pcTradeCount[idn]++;
-    if (pcTradeCount[idn] > 99) {
-        pcTradeCount[idn] = 99;
-    }
+    if (pcTradeCount[idn] > 99) { pcTradeCount[idn] = 99; }
 }
 
 void ccSaveData::AddLvErosion(int n, float f)
