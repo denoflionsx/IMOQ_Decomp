@@ -2334,6 +2334,10 @@ condition. `ccAISysMsgReceiveTail` keeps its tail-wrap assignment with the
 guard. Together they reproduce all 31 retail row addresses while retaining
 the recorded locals, vector and skill-list APIs, and message copy. Relative
 source-line spacing remains different.
+`checkCameraShakeRange` keeps its distance-hit return with the comparison,
+while computing `dist` separately through the vector and square-root APIs.
+All eight retail row addresses match; relative source-line spacing remains
+different.
 In `ccParticle::Setup`, the effect pointer `tex` receives the final
 transparency write. The retry and animation-pattern checks have separate tests
 for their enable flags. All 166 retail row addresses are present, with four

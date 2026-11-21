@@ -885,9 +885,7 @@ unsigned char checkCameraShakeRange(float* pos)
     if (ccCheckCameraDeg(pos, 0x3000)) {
         sceVu0SubVector(tv, pos, activeCamPtr->pos);
         dist = sqrtf(sceVu0InnerProduct(tv, tv));
-        if (dist < 2000.0f) {
-            return 1;
-        }
+        if (dist < 2000.0f) { return 1; }
     }
 
     return 0;
