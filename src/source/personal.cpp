@@ -8811,9 +8811,7 @@ int ccAI::CheckGoalBeaconPos(float* p)
     navi.CheckBeaconPos2D(t, navi.beacon.num - 1);
     gx = t[0];
     gy = t[1];
-    if (px != gx || py != gy) {
-        return 1;
-    }
+    if (px != gx || py != gy) { return 1; }
 
     return 0;
 }

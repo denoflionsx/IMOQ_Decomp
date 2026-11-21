@@ -2384,6 +2384,10 @@ condition. `ccAISysMsgReceiveTail` keeps its tail-wrap assignment with the
 guard. Together they reproduce all 31 retail row addresses while retaining
 the recorded locals, vector and skill-list APIs, and message copy. Relative
 source-line spacing remains different.
+`ccAI::CheckGoalBeaconPos` keeps the successful coordinate-mismatch return
+with its guard. All eleven retail row addresses match, preserving the four
+signed-short coordinates and the world and beacon calls. Relative source-line
+spacing remains different; only line-table sections change.
 `checkCameraShakeRange` keeps its distance-hit return with the comparison,
 while computing `dist` separately through the vector and square-root APIs.
 All eight retail row addresses match; relative source-line spacing remains
