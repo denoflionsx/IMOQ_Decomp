@@ -2675,6 +2675,10 @@ guard. All seven retail row addresses match, preserving the inlined constructor
 and registration loop, both null checks before virtual destruction, and the null
 return on failure. Relative source-line spacing still differs; only line-table
 sections change.
+`effDungeonEntrance` keeps the texture-index override with its `-1` sentinel
+guard. All 11 retail row addresses match, preserving the generator allocation
+check, position copy, sync pointer and particle start. Relative source-line
+spacing still differs; native sections remain unchanged.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table

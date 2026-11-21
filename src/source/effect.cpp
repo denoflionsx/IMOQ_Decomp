@@ -4768,9 +4768,7 @@ int effDungeonEntrance(float* p, int* sw, int col)
         sceVu0CopyVector(gp->pos, p);
         gp->syncSW = sw;
         tx = effDungeonEntranceColor[col];
-        if (tx != -1) {
-            gp->pTexMod = tx;
-        }
+        if (tx != -1) { gp->pTexMod = tx; }
 
         startParticleGenerator(gp);
     }
