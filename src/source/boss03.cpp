@@ -2193,9 +2193,8 @@ void ccBoss03::OnThinkFall()
         pos[2] = 0.0f;
         if (CountDroppedLeaves(this) == 12) {
             leaf = (ccBoss03Leaf*)slaveCtrl[0];
-            for (i = 0; i < 12; i++) {
+            for (i = 0; i < 12; i++)
                 leaf[i].m_bDrop = 0;
-            }
 
             ChangeAction(26, 3, 4);
         }
