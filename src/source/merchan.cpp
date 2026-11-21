@@ -439,9 +439,7 @@ int ccMerchan::sysopeAct()
             }
 
             if (actCnt++ > 140) {
-                if (actNum == 5) {
-                    return 1;
-                }
+                if (actNum == 5) return 1;
 
                 actProcess++;
             }

@@ -2982,6 +2982,10 @@ unchanged.
 stream workers. All 50 retail row addresses match, preserving fades, streaming,
 cover palette selection, book interaction, sound and completion parameters.
 Relative source-line spacing still differs; only line-table sections change.
+`ccMerchan::sysopeAct` keeps the state-five success return with its guard
+on one line. All 70 retail row addresses match, preserving animation and fade
+state transitions, countdowns, transfer effects and menu signaling. Relative
+source-line spacing still differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
