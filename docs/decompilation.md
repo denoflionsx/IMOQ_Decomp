@@ -1370,6 +1370,13 @@ spacing remains different.
 All 17 retail row addresses match, preserving list movement, scrollbar and title
 updates, selection feedback and cancellation. Relative source-line spacing still
 differs; only line-table sections change.
+`ccSoilUpheavalMngrElement::Main` and `ccWaterSummonsElement::Main` use the
+same two-line single-statement dispatch as the tree manager. All eight retail
+row addresses match in each, preserving their different skill-pointer and
+target-position offsets and level-specific calls. Relative source-line spacing
+still differs; native sections remain unchanged. The type-entry subsequence gains
+two entries; exact entry indices decrease from 1,527 to 1,525 and exact definition
+indices from 1,522 to 1,519. The full-definition subsequence is unchanged.
 All three `MailList_control::SetLength` overloads keep their height-clamp
 assignment with its guard. Their 48 retail row addresses match, preserving the
 floating-point comparisons, scrollbar calculations and sprite APIs. Relative
