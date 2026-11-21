@@ -124,9 +124,7 @@ ccStream* ccStream::GetCCSAdrs(const char* name)
     ccStream* ccs;
 
     for (ccs = ccscRoot; ccs; ccs = ccs->next) {
-        if (!strcmp(ccs->ccsName, name)) {
-            return ccs;
-        }
+        if (strcmp(ccs->ccsName, name) == 0) return ccs;
     }
 
     ccHalt();
@@ -137,26 +135,18 @@ ccStream* ccStream::GetCCSAdrs(const char* name)
 ccStream* ccStream::GetCCSAdrsNE(const char* name)
 {
     ccStream* ccs;
-
     for (ccs = ccscRoot; ccs; ccs = ccs->next) {
-        if (!strcmp(ccs->ccsName, name)) {
-            return ccs;
-        }
+        if (strcmp(ccs->ccsName, name) == 0) return ccs;
     }
-
     return 0;
 }
 
 ccStream* ccStream::GetCCSAdrs(ccStream* check)
 {
     ccStream* ccs;
-
     for (ccs = ccscRoot; ccs; ccs = ccs->next) {
-        if (check == ccs) {
-            return ccs;
-        }
+        if (check == ccs) return ccs;
     }
-
     return 0;
 }
 

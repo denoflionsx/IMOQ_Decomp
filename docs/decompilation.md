@@ -2493,6 +2493,16 @@ aliases. The 40 arrays occur in the correct circular order, but `VOICE_DATA`
 sits between different arrays in retail. Recovering that order also requires
 a change in the placement of types *within* the allocation.
 
+In 16 data-only files, hardware breakpoints on the configured compiler's
+allocator and type writer reproduced each normal compiler object byte for byte.
+Each file's types occupied one allocation. In 15 files, three distinct types
+from that allocation occurred in a different circular order in retail. In
+`shoplist.cpp`, for example, the types of `magicShopItemList_04`,
+`equipShopItemList_05` and `itemShopItemList` occur in that order in the build.
+Retail exchanges the last two. Moving the allocation as a whole preserves
+their circular order. Only `snddtbl.cpp` among the 16 could reproduce retail
+by moving the allocation alone.
+
 The original January and November IDE compiler plug-ins also compiled all 213
 game and engine files in project order, using each file's configured options
 and precompiled prefix. On the same source revision, the command-line build
@@ -2597,6 +2607,15 @@ source line. Fourteen enemy routines do the same for a weapon controller's
 `HitDisable`, the model and hit-object checks share a line with the operation.
 All 32 routines emit every retail row address in order. Their compiler objects
 retain every byte of the original build's type and function records.
+
+Both `ccStream::GetCCSAdrs` overloads and `GetCCSAdrsNE` return the matching
+stream on the comparison's source line. All three reproduce the retail row
+addresses, columns and relative lines. The name searches use `strcmp(...) == 0`,
+as in the engine's thread search. All 467 references in the file still reach
+their retail declarations. After rebasing references within the file, 224 more
+bytes occupy their retail positions. Two type definitions gain their retail
+index and one loses it. One type identified by its file variable also moves
+away from its retail index. The relative-order counts stay the same.
 
 `filelib.cpp` records three live 64-byte buffers and a fourth `char[64]` with
 no surviving reference. The delete and conflict checks each build an uppercase
