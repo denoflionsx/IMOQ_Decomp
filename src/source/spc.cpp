@@ -969,14 +969,10 @@ int ccSPC::EntrySpc(int spcID)
     int n;
     ccSPCRegistry* rp;
 
-    if (registryNum == 5) {
-        return -1;
-    }
+    if (registryNum == 5) { return -1; }
 
     n = CheckSpc(spcID);
-    if (n != -1) {
-        return n;
-    }
+    if (n != -1) { return n; }
 
     n = FreeSlot(this);
     registryNum++;

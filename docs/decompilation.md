@@ -410,6 +410,11 @@ and the character-hit APIs. Relative source-line spacing remains different.
 The compiler also retains one more type entry and full definition in relative
 retail order; exact type positions and declaration graphs are unchanged.
 
+`ccSPC::EntrySpc` keeps its full-registry rejection and existing-entry return
+with their guards. All nine retail row addresses match, preserving the inline
+registry lookup, free-slot search, entry count and character-ID truncation.
+Relative source-line spacing remains different; only line-table sections change.
+
 `expulsionSpc` keeps its conditional party-removal call on the guard's
 source row, reproducing all five retail row addresses. Code, data,
 declaration records and type-order counts are unchanged; relative
