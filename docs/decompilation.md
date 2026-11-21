@@ -2292,6 +2292,12 @@ retail records. All 52 row addresses in `ccThBBSCtrl::ShowMessage` also match.
 All seven retail row addresses are present, with one extra row at the branch
 past the full-length case. Joining the `else` to the closing brace leaves
 that extra row unchanged.
+The fountain lookup and both `ccCheckActiveObject` overloads keep each early
+return with its guard. All 34 retail row addresses match across these three
+functions; the fountain lookup also reproduces the relative source lines.
+Type definitions and reference graphs remain equivalent, although this layout
+reduces the type-order subsequences by two entries and the exact definition
+positions by one.
 In `ccParticle::Setup`, the effect pointer `tex` receives the final
 transparency write. The retry and animation-pattern checks have separate tests
 for their enable flags. All 166 retail row addresses are present, with four

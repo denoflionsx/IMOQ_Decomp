@@ -81,18 +81,14 @@ unsigned char ccCheckActiveObject()
 
     lobj = g_entCtrl->enHead;
     for (i = 0; i < g_entCtrl->enNum; i++) {
-        if (lobj->objFlag) {
-            return 0;
-        }
+        if (lobj->objFlag) { return 0; }
 
         lobj = lobj->next;
     }
 
     lobj = g_entCtrl->mcHead;
     for (i = 0; i < g_entCtrl->mcNum; i++) {
-        if (lobj->objFlag) {
-            return 0;
-        }
+        if (lobj->objFlag) { return 0; }
 
         lobj = lobj->next;
     }
@@ -107,18 +103,14 @@ unsigned char ccCheckActiveObject(int floor, int block)
 
     lobj = g_entCtrl->enHead;
     for (i = 0; i < g_entCtrl->enNum; i++) {
-        if (lobj->entParam.floor == floor && lobj->entParam.block == block) {
-            return 0;
-        }
+        if (lobj->entParam.floor == floor && lobj->entParam.block == block) { return 0; }
 
         lobj = lobj->next;
     }
 
     lobj = g_entCtrl->mcHead;
     for (i = 0; i < g_entCtrl->mcNum; i++) {
-        if (lobj->entParam.floor == floor && lobj->entParam.block == block) {
-            return 0;
-        }
+        if (lobj->entParam.floor == floor && lobj->entParam.block == block) { return 0; }
 
         lobj = lobj->next;
     }
@@ -133,13 +125,9 @@ unsigned char ccCheckFountain()
 
     lobj = g_entCtrl->gimHead;
     for (i = 0; i < g_entCtrl->gimNum; i++) {
-        if (lobj->entParam.id == 20) {
-            return 1;
-        }
-
+        if (lobj->entParam.id == 20) { return 1; }
         lobj = lobj->next;
     }
-
     return 0;
 }
 
