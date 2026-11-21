@@ -176,9 +176,8 @@ void ccThBoss01(ccTscb* tscb)
         bs->Main();
     } while (!bs->CheckExit());
     tscb->param[0] = 1;
-    for (;;) {
+    for (;;)
         tscb->Breath(1);
-    }
 }
 
 ccBoss01::ccBoss01()

@@ -2676,6 +2676,11 @@ for level dispatch. All eight retail row addresses match, retaining both call
 rows without an extra block-ending row after `_Level3`. Skill validation and
 target-position copying remain intact. Relative source-line spacing still
 differs; only line-table sections change.
+`ccThBoss01` uses a two-line single-statement loop for its final thread wait,
+as in boss four. All 11 retail row addresses match, preserving allocation,
+deletion callback, thread parameters, virtual main/exit calls and one-frame
+waits. Relative source-line spacing still differs; only line-table sections
+change.
 `ccThBoss04` uses a two-line single-statement loop for its final thread wait.
 All 12 retail row addresses match, preserving allocation, deletion callback,
 thread parameters, the main/exit loop and one-frame waits. Relative source-line
