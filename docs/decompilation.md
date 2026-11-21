@@ -3314,6 +3314,10 @@ each 186 lines earlier than retail. Its nested loops and those in
 the separate negative-height clamp. `Hide` keeps the bounds guard with its
 existing `CC_HALT` call. Both reproduce all 15 retail row addresses; their
 function-ending source-line gaps remain different.
+`FIELD::SetObjectPosition2` uses the same compact bounds guard and `CC_HALT`
+layout. All 11 retail row addresses, columns and relative source-line gaps
+match, preserving the four repeated cell stores and nested loops. Only line
+tables change; native sections and type-order metrics remain unchanged.
 
 `CLOUD::Draw` keeps the distance-guarded draw call on the condition line.
 All seven retail row addresses match, preserving the double-precision

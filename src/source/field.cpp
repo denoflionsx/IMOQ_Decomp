@@ -170,9 +170,7 @@ void FIELD::SetObjectPosition2(unsigned int x, unsigned int y, int w, int h, ccC
     int i;
     int j;
 
-    if (!(x < 40 && y < 40)) {
-        CC_HALT()
-    }
+    if (!(x < 40 && y < 40)) { CC_HALT() }
 
     for (j = 0; j < h; j++) {
         for (i = 0; i < w; i++) {
