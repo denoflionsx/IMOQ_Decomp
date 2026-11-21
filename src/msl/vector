@@ -3,6 +3,10 @@
 #ifndef MSL_LIB_VECTOR
 #define MSL_LIB_VECTOR
 
+#ifdef _MSL_NO_EXCEPTIONS
+#include "msl_config.h"
+#endif
+
 #include "algorithm"
 #include "iterator"
 #include "memory"
@@ -134,10 +138,12 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(iter
     if (n == 0)
         return;
     const size_type m = max_size();
-    if (n > m || size_ > m - n) {
+    if (n > m || size_ > m - n)
+#ifndef _MSL_NO_EXCEPTIONS
         throw length_error("vector::insert length error");
-    }
-
+#else
+        __msl_error("vector::insert length error\n");
+#endif
     if (size_ + n <= capacity())
     {
         iterator e = end();

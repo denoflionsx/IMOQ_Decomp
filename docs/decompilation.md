@@ -4069,6 +4069,13 @@ attributes agree with the shipped MSL member. With the capacity growth loop in
 C++, insertion emits all 30 retail line-row addresses. The branch-likely that
 gives an empty vector its initial capacity still uses inline assembly.
 
+The release vector header checks the insertion length before choosing whether
+to grow. It throws `length_error` with exceptions enabled and calls
+`std::__msl_error` when `_MSL_NO_EXCEPTIONS` is defined. Restoring this guard
+recovers the relative source lines of 12 more rows in the linked insert
+function. Fifteen of its 29 nonzero rows now match in address, column and
+relative source line. The terminal row also matches.
+
 Compiling the complete period MSL headers with the released 3.0.1 compiler
 matches machine code and relocations for 130 of the 163 archive functions.
 Applying the same initial-capacity branch to that source raises the count to

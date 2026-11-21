@@ -80,9 +80,9 @@ archive members, including ECOFF debug data, for another 162,711 bytes.
 All 7,917 file-scope variables have their retail names, types, linkage and storage,
 and all 215 files emit them in retail order. MSL's
 iostream has all 153 retail types and emits all 63 file-scope variables,
-including RTTI and vtables, in retail order. Of its 153 types, 52 retain
-their relative order by signature and 41 by complete definition. Of the 52
-types identified by the variables that use them, 15 retain their relative
+including RTTI and vtables, in retail order. Of its 153 types, 50 retain
+their relative order by signature and 39 by complete definition. Of the 52
+types identified by the variables that use them, 16 retain their relative
 order. All 120 named class, struct, union and
 enum definitions in that file also match. Against the period MSL archive, the compiler emits
 all 146 function debug records with their original source paths. Of those, 137
