@@ -384,6 +384,8 @@ type-order counts and the complete declaration graph are unchanged.
 The skill cost check, three request-result setters, damage wrapper and
 `_ccSkillCheckType` keep their short returns and writes on the guards'
 source rows. Their six address tables match retail, covering 36 rows.
+The skill thread's conditional delete also shares its guard's row,
+reproducing all seventeen retail row addresses.
 Code, data, function records and type-order counts are unchanged; relative
 source-line spacing still differs.
 

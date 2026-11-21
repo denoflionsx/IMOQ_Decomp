@@ -61,9 +61,7 @@ void ccThSkill(void* data)
         sp = SkillEntryTop;
         while (sp) {
             np = sp->GetNext();
-            if (sp->Main()) {
-                delete sp;
-            }
+            if (sp->Main()) { delete sp; }
 
             sp = np;
         }
