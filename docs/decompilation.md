@@ -2613,6 +2613,11 @@ spacing still differs; only line-table sections change.
 star-table deletion with the null guard. All 11 retail row addresses match,
 preserving particle cleanup, both array-destructor callbacks and base destruction.
 Relative source-line spacing still differs; native sections remain unchanged.
+`ccTreeSummonsElement::~ccTreeSummonsElement` uses the same short guard for
+its needle-table deletion. All eight retail row addresses match, preserving
+the array-destructor callback, clump and animation deletion, particle cleanup
+and base destruction. Relative source-line spacing still differs; native
+sections remain unchanged.
 `ccGimEtc::delLight` keeps its guarded light-group removal on one line,
 and `ccDestGimEtc` does the same for each light's deletion. Their 18 retail
 row addresses match, preserving both loops, the group call and the separately

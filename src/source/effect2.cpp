@@ -3856,9 +3856,7 @@ ccTreeSummonsElement::ccTreeSummonsElement(ccSkill* skillPtr, int level)
 
 ccTreeSummonsElement::~ccTreeSummonsElement()
 {
-    if (m_needleTbl) {
-        delete[] m_needleTbl;
-    }
+    if (m_needleTbl) { delete[] m_needleTbl; }
 
     delete m_cmpTree;
     delete m_anmRoots;
