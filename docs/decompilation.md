@@ -2694,6 +2694,11 @@ Relative source-line spacing still differs; native sections remain unchanged.
 its random animation-table choice. All 14 retail row addresses match,
 preserving base parameters, allocation and virtual state initialization order.
 Relative source-line spacing still differs; only line-table sections change.
+`ccBoss05::OnThinkWander` uses an unbraced two-line branch for stopping
+movement while retaining the steering block. All 17 retail row addresses match,
+preserving area validation, stop/hold checks, direction updates and action-counter
+transition. Relative source-line spacing still differs; only line-table sections
+change.
 `ccBossEffMeteoriteMissile::~ccBossEffMeteoriteMissile` keeps consecutive short
 guards for both clumps and its animation array. All 15 retail row addresses match,
 preserving the animation-array callback, nine remaining array deletions and base

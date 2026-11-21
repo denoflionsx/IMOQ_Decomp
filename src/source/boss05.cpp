@@ -1031,9 +1031,8 @@ void ccBoss05::OnThinkWander()
             break;
         }
 
-        if (stop || condition.hold) {
+        if (stop || condition.hold)
             moveSpd = 0.0f;
-        }
         else {
             ccSetDirc(&moveDirc, actDirc[2], 0x100);
             dirc[2] = moveDirc;
