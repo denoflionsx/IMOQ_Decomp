@@ -186,9 +186,7 @@ ccCharHit::ccCharHit()
 
 ccCharHit::~ccCharHit()
 {
-    if (hitSW) {
-        HitDisable();
-    }
+    if (hitSW) { HitDisable(); }
 }
 
 void ccCharHit::HitEnable()

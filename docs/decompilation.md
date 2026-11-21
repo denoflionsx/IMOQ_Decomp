@@ -3114,6 +3114,10 @@ town four, retaining both crisis branches and their identical stream names.
 All 82 retail row addresses match, preserving fog, lighting, models, map layers
 and effects. Relative source-line spacing still differs; native sections and
 type-order metrics remain unchanged.
+`ccCharHit::~ccCharHit` keeps hit disabling with its active-hit guard on
+one line. All four retail row addresses match, preserving conditional list
+removal and destructor deletion handling. Relative source-line spacing still
+differs; native sections and type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
