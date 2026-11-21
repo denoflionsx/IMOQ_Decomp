@@ -402,6 +402,9 @@ ccBltGrpChunk::~ccBltGrpChunk()
 }
 
 // Creates the group on first use
+#ifdef __MWERKS__
+inline
+#endif
 ccBltGrpChunk* ccBltGrpChunk::SearchChunk(ccChunkIndex* index)
 {
     ccBltGrpChunk* chunk;

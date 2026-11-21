@@ -59,8 +59,8 @@ Four function records differ in one local each.
 | `ccAI::ActInDungeon` | `bp` | `$s1` | `$v0` |
 
 The ELF symbol table places all 5,411 named functions in the original image,
-at the original address and size. With the January linker, 5,406 also have the
-retail name, binding and visibility. Five differ in binding. The `ccKanji`
+at the original address and size. With the January linker, 5,407 also have the
+retail name, binding and visibility. Four differ in binding. The `ccKanji`
 constructors in DEMO and DESKTOP share their retail name, and each overlay
 calls its own copy.
 The twelve newlib string and memory routines also reproduce all 78 local branch
@@ -101,12 +101,12 @@ share a type reference, under the same comparison. The other six are short
 by 14 unreferenced array entries. Every remaining declaration and reference in
 those files also maps one-to-one to retail. Thirteen files, including the fountain, item,
 level-up, party-chat and both mail tables, emit every type in retail order with the same
-references between entries. Across the 213 files, 9,819 of 50,846 type entries
+references between entries. Across the 213 files, 9,816 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
 Comparing the full definitions of the types they reference gives 9,782 of
 50,846 in order, with 1,489 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
-When each type is identified by the file variables that refer to it, 2,226 of
+When each type is identified by the file variables that refer to it, 2,224 of
 the 6,121 directly referenced types retain their relative order. This comparison
 distinguishes arrays with identical bounds and elements used by different variables.
 Across all 215 files, the same declaration mappings preserve all 18,068 retail
@@ -132,9 +132,9 @@ original order, including each site's address and relocation type.
 All 125,789 sites with defined retail targets reference the same section and
 symbol base address. The remaining 44 references encode 22 instruction pairs.
 Each pair resolves to the original target offset in the assembled VU program.
-Every target also has the retail size, type and visibility. At 89,466 sites
+Every target also has the retail size, type and visibility. At 89,468 sites
 its name and binding both agree. Another 36,343 sites differ only in a
-compiler-assigned number in the target name and 24 only in binding.
+compiler-assigned number in the target name and 22 only in binding.
 Startup loads its stack address, stack size and heap size from the linker.
 The native and GNU builds pass the configured values to the EE kernel.
 Both linkers use `_align_segment` for the segment ends and place `end` and

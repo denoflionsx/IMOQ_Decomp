@@ -5665,6 +5665,12 @@ therefore marks a function the link dropped. `ccList2`'s destructor follows
 it and the link drops its copy. Pending copies come out after the next function with C++
 linkage, last needed first; an `extern "C"` function does not release them.
 
+The texture and palette `AddBltGrp` methods both call `ccBltGrpChunk::SearchChunk`
+before its definition in `libcc3d.cpp`. Declaring the definition inline for
+Metrowerks keeps both calls and the 172-byte body and reproduces the retail
+binding on the function and its two call relocations. The GNU build keeps its
+out-of-line definition.
+
 With `-inline deferred` (the Metrowerks libraries) a unit's functions are generated after
 the whole unit is parsed, last-defined-first; assembly functions are not deferred and come
 first. A copy then follows the function that needs it whatever its linkage. The type
