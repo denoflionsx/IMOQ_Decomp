@@ -2691,6 +2691,10 @@ line-table sections change.
 sentinel guard. All 14 retail row addresses match, preserving the decrementing
 claim count, slot scan, earlier successful claims and final index return.
 Relative source-line spacing still differs; only line-table sections change.
+`ccBoss08_b::EntryRoot` keeps the no-exited-root return with its sentinel
+guard. All 14 retail row addresses match, preserving the five-root scan,
+virtual `CheckExit` and `Order(3)` calls, and selected-index return. Relative
+source-line spacing still differs; only line-table sections change.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table

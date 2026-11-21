@@ -1986,9 +1986,7 @@ int ccBoss08_b::EntryRoot()
         }
     }
 
-    if (index == -1) {
-        return -1;
-    }
+    if (index == -1) { return -1; }
 
     roots[index].Order(3);
     return index;
