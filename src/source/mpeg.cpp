@@ -770,18 +770,16 @@ int readBufBeginPut(ReadBuf* b, unsigned char** ptr)
     if (size) {
         *ptr = b->data + b->put;
     }
-
     return size;
 }
 
 int readBufEndPut(ReadBuf* b, int size)
 {
-    int size_ok;
+    int size_ok = (size < b->size - b->count) ? size : b->size - b->count;
 
-    size_ok = b->size - b->count;
-    size_ok = (size < size_ok) ? size : size_ok;
     b->put = (b->put + size_ok) % b->size;
     b->count += size_ok;
+
     return size_ok;
 }
 
@@ -790,17 +788,15 @@ int readBufBeginGet(ReadBuf* b, unsigned char** ptr)
     if (b->count) {
         *ptr = b->data + (b->put - b->count + b->size) % b->size;
     }
-
     return b->count;
 }
 
 int readBufEndGet(ReadBuf* b, int size)
 {
-    int size_ok;
+    int size_ok = (size < b->count) ? size : b->count;
 
-    size_ok = b->count;
-    size_ok = (size < size_ok) ? size : size_ok;
     b->count -= size_ok;
+
     return size_ok;
 }
 
@@ -986,17 +982,19 @@ void viBufBeginPut(ViBuf* f, unsigned char** ptr0, int* len0, unsigned char** pt
     int fn;
 
     WaitSema(f->sema);
+
     fs = VB_FS(f);
     fn = VB_FN(f);
+
     es = (fs + f->readBytes) % f->buffSize;
     en = fn - f->readBytes;
+
     if (f->buffSize - es >= en) {
         *ptr0 = (unsigned char*)f->data + es;
         *len0 = en;
         *ptr1 = 0;
         *len1 = 0;
-    }
-    else {
+    } else {
         *ptr0 = (unsigned char*)f->data + es;
         *len0 = f->buffSize - es;
         *ptr1 = (unsigned char*)f->data;
@@ -1339,6 +1337,7 @@ int videoDecDelete(VideoDec* vd)
 {
     viBufDelete(&vd->vibuf);
     sceMpegDelete(&vd->mpeg);
+
     return 1;
 }
 
