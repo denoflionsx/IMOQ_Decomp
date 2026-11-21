@@ -2655,6 +2655,11 @@ shadow-mask deletion. All eight retail row addresses match, retaining the mask
 destructor's row without an extra block-ending row. Sampling-buffer, background
 mask and layer cleanup and destruction of all 19 line objects remain intact.
 Relative source-line spacing still differs; native sections remain unchanged.
+`ccEffectElementManager::~ccEffectElementManager` keeps each optional
+virtual deletion with its null guard and advances the table pointer on the next
+line. All eight retail row addresses, columns and relative source lines match,
+preserving both null checks and cleanup of all 1,024 entries. Native sections
+remain unchanged.
 `ccBossEffMeteoriteMissile::~ccBossEffMeteoriteMissile` keeps consecutive short
 guards for both clumps and its animation array. All 15 retail row addresses match,
 preserving the animation-array callback, nine remaining array deletions and base
@@ -3037,7 +3042,7 @@ All 4,612 compilation units and 4,397 line tables appear in retail order, and
 each line table starts at its retail PC. Forty-four tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 735 tables match.
+the zero end marker. Under that comparison, 736 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.

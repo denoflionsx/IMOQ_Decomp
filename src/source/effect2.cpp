@@ -188,10 +188,7 @@ ccEffectElementManager::~ccEffectElementManager()
     ccEffectElement** eff = m_effTbl;
 
     for (int i = 0; i < 1024; i++) {
-        if (*eff) {
-            delete *eff;
-        }
-
+        if (*eff) { delete *eff; }
         eff++;
     }
 }
