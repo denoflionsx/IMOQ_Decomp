@@ -2320,9 +2320,7 @@ void ccStream::DecodeF_Shadow()
 
     readBuff->ReadStruct(&s->f, sizeof(s->f));
     shadow = static_cast<ccStreamShadow*>(SubstOf(this, s->f.myID));
-    if (!shadow) {
-        shadow = defaultShadow;
-    }
+    if (!shadow) { shadow = defaultShadow; }
 
     if (shadow) {
         s->rot[0] = (3.1415927f * s->f.rx) / 180.0f;

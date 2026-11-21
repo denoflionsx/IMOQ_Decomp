@@ -3050,6 +3050,12 @@ on one line, like the matched `GetNearDoorPosition` beside it. All 50 retail
 row addresses match, preserving special-room entry, fallback object searches,
 coordinate transforms and search-result cleanup. Relative source-line spacing
 still differs; only line-table sections change.
+`ccStream::DecodeF_Shadow` keeps the default-shadow fallback with its null
+guard on one line. All 30 retail row addresses match, preserving substitution
+lookup, degree-to-radian conversion, direction transformation and alpha storage.
+Relative source-line spacing still differs; native sections remain unchanged.
+Type-entry and definition exact-index counts each decrease by one; their
+subsequence counts, variable-owned type ordering and reference graphs stay fixed.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
