@@ -1709,9 +1709,7 @@ void ccPGuso::runAway()
     deg3 = DEG2RAD(spdeg);
     pos[2] += 20.0f * sinf(deg3);
     spdeg += 0x40;
-    if (spdeg > 0x8000) {
-        spdeg = 0x8000;
-    }
+    if (spdeg > 0x8000) { spdeg = 0x8000; }
 
     hitAttribute = checkHitResultAttlibute();
 }

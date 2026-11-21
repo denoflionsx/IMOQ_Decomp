@@ -2679,6 +2679,10 @@ sections change.
 guard. All 11 retail row addresses match, preserving the generator allocation
 check, position copy, sync pointer and particle start. Relative source-line
 spacing still differs; native sections remain unchanged.
+`ccPGuso::runAway` keeps its phase-angle clamp with the upper-bound guard.
+All 16 retail row addresses match, preserving the unsigned `0x40` increment,
+`0x8000` cap, direction conversion, movement and collision-attribute query.
+Relative source-line spacing still differs; only line-table sections change.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table
