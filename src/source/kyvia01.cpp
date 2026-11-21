@@ -577,9 +577,7 @@ void ccBossKyvia01::Main()
 void ccBossKyvia01::Think()
 {
     AFcou++;
-    if (AFcou > AFtiming) {
-        AFcou = 0;
-    }
+    if (AFcou > AFtiming) { AFcou = 0; }
 
     CheckDiscMove();
     switch (actNum) {
