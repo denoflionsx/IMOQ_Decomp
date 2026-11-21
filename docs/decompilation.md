@@ -2997,6 +2997,10 @@ and currency rendering, and confirmation layout. Native sections remain unchange
 relative source-line spacing still differs. Type-entry and definition subsequences
 each gain one while exact-index counts each decrease by two; variable-owned
 type-order metrics, type definitions and reference graphs remain unchanged.
+`effPhysicalSkillHitShockWave` keeps the optional radiation call with its
+guard on one line. All 80 retail row addresses match, preserving attribute smoke,
+camera shake, sound, effect allocation and palette changes. Relative source-line
+spacing still differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

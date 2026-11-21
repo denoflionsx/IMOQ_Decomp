@@ -5380,9 +5380,7 @@ ccEffect* effPhysicalSkillHitShockWave(float* p, int atr)
         break;
     }
 
-    if (af) {
-        effRadiateSomething(p, sp, 30.0f, atr, 8);
-    }
+    if (af) { effRadiateSomething(p, sp, 30.0f, atr, 8); }
 
     if (checkCameraShakeRange(p)) {
         cameraShake(0, 2, 10, 0);
