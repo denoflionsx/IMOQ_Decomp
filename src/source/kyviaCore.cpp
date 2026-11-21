@@ -302,9 +302,7 @@ kyviaCore::kyviaCore()
 
 kyviaCore::~kyviaCore()
 {
-    if (clump) {
-        delete clump;
-    }
+    if (clump) { delete clump; }
 
     delete anm;
     delete anmw;

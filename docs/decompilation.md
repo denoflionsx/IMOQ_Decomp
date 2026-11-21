@@ -2665,6 +2665,10 @@ clump-deletion guard. All seven retail row addresses match in each, preserving
 both animation deletions, the subordinate-core array cleanup and base destruction.
 The fourth stage retains its different `anmw` member offset. Relative source-line
 spacing still differs; native sections remain unchanged.
+`kyviaCore::~kyviaCore` uses the same short clump-deletion guard and reproduces
+all seven retail row addresses, retaining its Gomora array-destructor callback,
+both animation deletions and base destruction. Relative source-line spacing still
+differs; only line-table sections change.
 `ccGoblinSummonsElement::~ccGoblinSummonsElement` likewise keeps its optional
 star-table deletion with the null guard. All 11 retail row addresses match,
 preserving particle cleanup, both array-destructor callbacks and base destruction.
