@@ -1429,9 +1429,8 @@ static void Func_str9000(ccTscb* tscb)
     view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
     delete ectrl;
     ccDeleteThread(tscb);
-    for (;;) {
+    for (;;)
         tscb->Breath(1);
-    }
 }
 
 static void Func_str7100(ccTscb* tscb)

@@ -2760,6 +2760,12 @@ retail row addresses match, preserving effect-controller allocation and setup,
 event processing, frame updates, cleanup and thread-deletion order. Relative
 source-line spacing still differs; native sections and type-order metrics remain
 unchanged.
+`Func_str9000` uses the same two-line final wait loop as `Func_str9001`.
+All 54 retail row addresses match, preserving frame setup and reset, fog,
+effect-controller and skill-name setup, event dispatch, frame updates, cleanup
+and thread-deletion order. Relative source-line spacing still differs; only
+line-table sections change. Its typed m2c analysis uses retail's nine-entry
+`lit3383` jump table for the event-code remainder switch.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
