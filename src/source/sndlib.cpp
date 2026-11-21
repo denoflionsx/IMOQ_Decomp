@@ -493,9 +493,7 @@ static int calcPan(float* pos)
     int panpot;
     int param;
 
-    if ((spointer)activeCamPtr <= 0) {
-        return 0x3F0000;
-    }
+    if ((spointer)activeCamPtr <= 0) { return 0x3F0000; }
 
     sceVu0CopyVector(cpos, activeCamPtr->pos);
     sceVu0CopyVector(viewPos, activeCamPtr->view);

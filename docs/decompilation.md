@@ -6291,6 +6291,11 @@ type positions; definitions and reference graphs remain equivalent.
 row addresses match, preserving signed-byte handling, packed MIDI messages and
 the conditional second send. Relative source-line spacing remains different.
 
+`calcPan` keeps its missing-camera return with the signed pointer guard.
+All eighteen retail row addresses match, preserving camera vectors, angle
+conversions and packed panning output. Relative source-line spacing remains
+different.
+
 `ccSqPlay` likewise keeps its active-sequence rejection with its guard,
 matching all eleven retail row addresses without changing its nested playback
 path or inline expansion. Relative source-line spacing remains different.
