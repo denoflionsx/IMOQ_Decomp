@@ -1522,9 +1522,7 @@ void ccEntryCtrl::deleteAllGimmick()
 {
     ccEntryObj* lgim;
     ccEntryObj* lgimNext;
-    int i;
-    int j;
-
+    int i, j;
     lgim = gimHead;
     j = gimNum;
     for (i = 0; i < j; i++) {
@@ -1620,9 +1618,7 @@ void ccEntryCtrl::deleteAllNpc()
 {
     ccEntryObj* lnpc;
     ccEntryObj* lnpcNext;
-    int i;
-    int j;
-
+    int i, j;
     lnpc = npcHead;
     j = npcNum;
     for (i = 0; i < j; i++) {

@@ -6510,11 +6510,8 @@ void ccEvent::DelOperate(int num, int except, int sf)
 
 void ccEvent::SetEventPos(int floor, int block, int posnum, float dirc, float* pos)
 {
-    int i;
-    ccEvPos* ep;
-
-    for (i = 0; i < 16; i++) {
-        ep = GetEvPos(i);
+    for (int i = 0; i < 16; i++) {
+        ccEvPos* ep = GetEvPos(i);
         if (ep->posnum < 0) {
             ep->floor = floor;
             ep->block = block;
@@ -7885,12 +7882,9 @@ void ccEntryEventMng()
 
 static void ccEntryRandomNpc()
 {
-    int i;
-    int id;
-
     if (game->area == 0) {
-        for (i = 0; i < 16; i++) {
-            id = eventMng->registNpc[i];
+        for (int i = 0; i < 16; i++) {
+            int id = eventMng->registNpc[i];
             if (id != -1) {
                 ccSetRtownPC(id, i);
             }

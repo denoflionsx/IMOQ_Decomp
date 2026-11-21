@@ -3822,9 +3822,7 @@ void ccAnm::SetFogSw(int sw)
 
 void ccAnm::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 {
-    int i;
-
-    for (i = 0; i < anmChunk->indexNum; i++) {
+    for (int i = 0; i < anmChunk->indexNum; i++) {
         switch (anmIndex[i].ccstag) {
         case 0x100:
             ((ccObj*)anmIndex[i].subst)->SetRenderState(state, value);

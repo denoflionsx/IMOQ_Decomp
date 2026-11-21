@@ -1985,6 +1985,12 @@ gimmick initializers reset the registration count immediately after clearing
 the corresponding table. All ten functions reproduce the retail row addresses,
 columns and relative source lines.
 
+`ccEvent::SetEventPos`, `ccEntryRandomNpc`, `ccStoreSpcCondition` and
+`ccAnm::SetRenderState` declare their indices in the loops that use them.
+In `ccEntryCtrl::deleteAllGimmick` and `deleteAllNpc`, the list head and
+count are loaded on consecutive lines. All six functions reproduce their
+complete relative line tables and their original local-variable records.
+
 The movie read buffer's begin and end routines for both reads and writes
 reproduce every retail row address, column and relative source line. The end
 routines clamp the requested size when initializing `size_ok`, then update

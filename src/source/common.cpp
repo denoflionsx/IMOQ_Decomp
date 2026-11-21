@@ -840,14 +840,10 @@ void ccChar::ClearCondition(ccEnemyParam* ep)
 
 void ccStoreSpcCondition()
 {
-    int i;
-    int id;
-    ccChar* ch;
-
-    for (i = 0; i < 18; i++) {
-        id = ccSpcManager.CheckSpc(i);
+    for (int i = 0; i < 18; i++) {
+        int id = ccSpcManager.CheckSpc(i);
         if (id >= 0) {
-            ch = ccSpcManager.registry[id].charPtr;
+            ccChar* ch = ccSpcManager.registry[id].charPtr;
             if (ch) {
                 ccStoreSpcConditionOne(ch);
             }
