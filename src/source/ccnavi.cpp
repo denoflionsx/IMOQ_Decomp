@@ -215,9 +215,7 @@ int ccNavi::RouteSearchByMap(float* start, float* goal)
         route[0] = 0xFE;
         route[1] = smp;
         route[2] = 0xFF;
-        if (tp[0] == -1.0f) {
-            result = 0;
-        }
+        if (tp[0] == -1.0f) { result = 0; }
     }
     else {
         for (i = 0; i < 8; i++) {
@@ -238,17 +236,11 @@ int ccNavi::RouteSearchByMap(float* start, float* goal)
         glp = NearLine(gmp);
         temp = route;
         temp = SetRouteP2M(temp, 0xFE, smp);
-        if (smp != slp) {
-            temp = SetRouteM2M(temp, smp, slp);
-        }
+        if (smp != slp) { temp = SetRouteM2M(temp, smp, slp); }
 
-        if (slp != glp) {
-            temp = SetRouteL2L(temp, slp, glp);
-        }
+        if (slp != glp) { temp = SetRouteL2L(temp, slp, glp); }
 
-        if (gmp != glp) {
-            temp = SetRouteM2M(temp, glp, gmp);
-        }
+        if (gmp != glp) { temp = SetRouteM2M(temp, glp, gmp); }
 
         SetRouteM2P(temp, gmp, 0xFF);
         temp = route;

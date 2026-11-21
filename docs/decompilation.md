@@ -414,6 +414,12 @@ the success block's closing-brace line. This reproduces all twenty-five
 retail row addresses. Instructions, data, function records and type-order
 counts are unchanged; relative source-line spacing still differs.
 
+`RouteSearchByMap` keeps its failed-hit result assignment and three
+conditional route-builder calls on their guards' source rows. This removes
+four extra stops and reproduces all 52 retail row addresses. Instructions,
+data, function records and type-order counts are unchanged; relative
+source-line spacing still differs.
+
 `SetRouteMainLine` reads the header count into `k` before indexing the
 junction list and advancing past the header. The goal test and its flag
 assignment share a source row. This reproduces all 23 retail row addresses
