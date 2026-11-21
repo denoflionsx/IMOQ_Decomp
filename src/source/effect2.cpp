@@ -5608,9 +5608,7 @@ ccEnergyGrowElement::ccEnergyGrowElement(float* gp, float* vp, float* rp, float*
         cltStr = c[(unsigned int)(type - 0x86)];
     }
 
-    if (cltStr) {
-        clt = (ccClutChunk*)ccscPtcl->GetChunkAdrsF(cltStr, 0);
-    }
+    if (cltStr) { clt = (ccClutChunk*)ccscPtcl->GetChunkAdrsF(cltStr, 0); }
 
     m_energy.Init(eff, 1);
     m_energy.tex.clutChunk = clt;

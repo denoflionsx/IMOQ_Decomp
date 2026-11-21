@@ -2947,6 +2947,11 @@ retaining the X-then-Z store order. All 34 retail row addresses match, preservin
 random draws, rotation initialization, software-double velocity calculations and
 the final flag. Relative source-line spacing still differs; native sections and
 type-order metrics remain unchanged.
+`ccEnergyGrowElement::ccEnergyGrowElement` keeps its optional CLUT lookup
+with the guard on one line. All 34 retail row addresses match, preserving energy
+allocation, parameter copies, palette selection and effect setup, including the
+existing unset CLUT value outside the palette range. Relative source-line spacing
+still differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
