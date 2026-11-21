@@ -2703,6 +2703,11 @@ type. Relative source-line spacing still differs; only line-table sections chang
 town two. All 13 retail row addresses match, preserving the seven-model loop,
 render order and active-layer switches. Relative source-line spacing still
 differs; only line-table sections change.
+`kyviaCore::CharHoldON` keeps the target-affect call with its rectangular
+range guard. All 12 retail row addresses match, preserving the three-member
+party traversal, target validation, double-precision absolute-value helpers and
+affect arguments. Relative source-line spacing still differs; only line-table
+sections change.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table

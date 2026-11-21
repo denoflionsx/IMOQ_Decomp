@@ -1003,9 +1003,7 @@ void kyviaCore::CharHoldON(float* Vec, int RangeX, int RangeY)
             sceVu0CopyVector(pos, ch->pos);
             X = fabs(pos[0] - Vec[0]);
             Y = fabs(pos[1] - Vec[1]);
-            if (X < RangeX && Y < RangeY) {
-                ch->EntryAffect(this, 5, -1, 0, 0);
-            }
+            if (X < RangeX && Y < RangeY) { ch->EntryAffect(this, 5, -1, 0, 0); }
         }
     }
 }
