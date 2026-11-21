@@ -2312,6 +2312,9 @@ with the corresponding guards. `FadeInOut` joins both `else` boundaries,
 and `FadeOut` joins its final `else`. Together with the short return in
 `effCheckAttributeGuardEntry`, all 29 retail row addresses match; the latter
 lookup, `FadeOut` and `FadeInOut` also reproduce relative source lines.
+`ccThEffectStr` keeps the `MainStr` call with its stop-flag guard. Its eight
+retail row addresses match while preserving thread setup, the cleanup API
+and the infinite-loop structure. Relative source-line spacing remains different.
 The party member-ID lookup, failed-invitation return in `AddMember`, and
 guarded removal in `resignParty` use the same short-guard layout. Their 23
 row addresses match retail, with complete relative line tables for the

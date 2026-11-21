@@ -563,9 +563,7 @@ void ccThEffectStr(void* data)
     SetDeleteFunc(tsm, ccThEffectStrDelete, 0);
     for (;;) {
         tsm->Breath(1);
-        if (!strEffectStopFlag) {
-            effcStr->MainStr();
-        }
+        if (!strEffectStopFlag) { effcStr->MainStr(); }
     }
 }
 
