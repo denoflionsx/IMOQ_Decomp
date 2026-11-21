@@ -247,6 +247,12 @@ compare exactly against their compiler-only objects.
 The chat-message display's reference names GCMN's
 `ccCalcTagPosChar` using its retail symbol and shared `gamectrl.h` declaration.
 
+English glyph-width lookups subtract the first printable character, `0x20`,
+before indexing short tables. Twelve address pairs in the font renderer and
+string-width routine fold this into a negative 64-byte base. Reference
+overrides retain retail's `englishFontOfsL` and `englishFontOfsS` targets
+instead of naming the preceding color table or the other font table.
+
 Dotted data entries select compiled sections; `disassemble_all` retains assembly
 references. `pad` entries describe verified zero ranges, and input-section alignment
 supplies BSS gaps. `system/system.cpp` and its included implementations form one TU.
