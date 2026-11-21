@@ -2307,6 +2307,9 @@ The party member-ID lookup, failed-invitation return in `AddMember`, and
 guarded removal in `resignParty` use the same short-guard layout. Their 23
 row addresses match retail, with complete relative line tables for the
 lookup and removal helper. The removal call retains its inline expansion.
+`ccPlayerMenuCheck` keeps its party-annihilation and skill-busy returns with
+their guards, while the action-state return stays separate. All eight retail
+row addresses match; relative source-line spacing remains different.
 In `ccParticle::Setup`, the effect pointer `tex` receives the final
 transparency write. The retry and animation-pattern checks have separate tests
 for their enable flags. All 166 retail row addresses are present, with four

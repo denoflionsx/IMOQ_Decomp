@@ -1937,13 +1937,9 @@ int ccCheckGtHackAnm()
 
 int ccPlayerMenuCheck()
 {
-    if (checkPartyAnnihilation()) {
-        return 0;
-    }
+    if (checkPartyAnnihilation()) { return 0; }
 
-    if (ccSkillCheck(plw.pw) > 1) {
-        return 0;
-    }
+    if (ccSkillCheck(plw.pw) > 1) { return 0; }
 
     if (plw.pw->actNum == 12 || plw.pw->actNum == 13) {
         return 0;
