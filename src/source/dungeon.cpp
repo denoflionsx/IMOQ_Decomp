@@ -7831,9 +7831,7 @@ void DUNGEON::EntryBreakObjectMain(char* name, int gimID)
         sceVu0CopyVector(param.pos, entryPos);
         param.type = 1;
         param.id = breakID[fieldrand(4)];
-        if (gimID) {
-            param.id = gimID;
-        }
+        if (gimID) { param.id = gimID; }
 
         param.area = 2;
         param.floor = level;

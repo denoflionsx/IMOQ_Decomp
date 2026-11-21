@@ -3005,6 +3005,10 @@ spacing still differs; only line-table sections change.
 on one line. All 108 retail row addresses match, preserving layer teardown,
 town-specific deletion, event cleanup and dungeon retention. Relative source-line
 spacing still differs; only line-table sections change.
+`DUNGEON::EntryBreakObjectMain` keeps the optional gimmick-ID override
+with its guard on one line. All 44 retail row addresses match, preserving
+random default IDs, coordinate updates and object-entry parameters. Relative
+source-line spacing still differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
