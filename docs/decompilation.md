@@ -1745,6 +1745,12 @@ pattern selection; retail records no caller-local table pointer. The recovered
 locals retain retail names and types. Optimized record order and the slave-type
 debug location differ.
 
+In the boss08 eye helpers, `Order` uses a short guarded `ChangeAction` call
+followed by the color-blend branch, and `EntryKiller` keeps `Generate` with
+its exit-state guard. All 13 retail row addresses match; `Order` also
+reproduces relative source lines. The virtual calls and recorded unused
+`alivedNum` local remain unchanged.
+
 A file-scope `static const float` is not interchangeable with its literal. In
 `cameraMain`, `0.25f * (970.0f - d)` evaluates the multiplier first, while
 `0.25f * (camResetDist - d)` evaluates the subtraction first, as retail does; both

@@ -1525,9 +1525,7 @@ void ccBoss08_c::EntryKiller(int n)
     alivedNum = 0; // UNUSED: for DWARF
     eye = m_killerEyeTbl;
     for (i = 0; i < 3; i++) {
-        if (eye->CheckExit()) {
-            eye->Generate();
-        }
+        if (eye->CheckExit()) { eye->Generate(); }
 
         eye++;
     }
@@ -1884,13 +1882,9 @@ void ccBoss08Eye::OnThinkLaser()
 
 void ccBoss08Eye::Order(int cmd)
 {
-    switch (cmd) {
-    default:
-        ChangeAction(cmd, 3, 0);
-        break;
-    case 23:
+    if (cmd != 23) { ChangeAction(cmd, 3, 0); }
+    else {
         m_colorBlend = 100.0f;
-        break;
     }
 }
 
