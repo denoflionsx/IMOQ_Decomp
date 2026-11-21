@@ -1166,6 +1166,11 @@ writes on their guards' source rows. All 61 retail row addresses agree.
 Instructions, data, declaration records and type-order counts are
 unchanged; relative source-line spacing still differs.
 
+`SelName` keeps three conditional character erases and its name-length
+clamp on their guards' source rows. All 56 retail row addresses agree.
+Instructions, data, declaration records and type-order counts are
+unchanged; relative source-line spacing still differs.
+
 `MenuMoveCUr` keeps six conditional cursor placements, two menu-wrap
 resets and two mode-wrap resets on their guards' source rows. Removing
 those ten extra stops reproduces all 55 retail row addresses. Instructions,

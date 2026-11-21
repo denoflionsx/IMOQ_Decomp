@@ -567,26 +567,18 @@ void NameEntry_Control::SelName()
         cbuf = "_";
         switch (m_NameAct) {
         case 0:
-            if (m_NameNum > 0) {
-                m_MyName[m_NameNum - 1] = *cbuf;
-            }
+            if (m_NameNum > 0) { m_MyName[m_NameNum - 1] = *cbuf; }
             break;
         case 1:
-            if (m_NameNum > 0) {
-                m_SurName[m_NameNum - 1] = *cbuf;
-            }
+            if (m_NameNum > 0) { m_SurName[m_NameNum - 1] = *cbuf; }
             break;
         case 2:
-            if (m_NameNum > 0) {
-                m_GameName[m_NameNum - 1] = *cbuf;
-            }
+            if (m_NameNum > 0) { m_GameName[m_NameNum - 1] = *cbuf; }
             break;
         }
 
         m_NameNum--;
-        if (m_NameNum < 0) {
-            m_NameNum = 0;
-        }
+        if (m_NameNum < 0) { m_NameNum = 0; }
     }
 
     if (m_SW == 1 && m_CurAct == 1) {
