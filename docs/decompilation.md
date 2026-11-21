@@ -248,6 +248,12 @@ two sites. The folded base is eight bytes before the double array.
 Explicit reference relocations retain retail's powers-of-ten target
 instead of assigning that address to the preceding power-of-five table.
 
+The memory-card client's `buffFileInfo` and `sifParamFname` span 64 and
+1,044 bytes. Their filename fields begin at offsets 32 and 20. The source
+copies, RPC sizes and adjacent object boundaries support those extents.
+Recording them in extraction metadata preserves the containing objects
+in the open, delete and rename references; native symbols keep zero sizes.
+
 The SDK SIF command unit's `_data_table` spans 32 bytes. Its IOP buffer,
 system-handler and user-handler pointers are fields at offsets 8, 12 and
 20. Giving the extraction symbol its full extent retains these field
