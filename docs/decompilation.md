@@ -1333,6 +1333,9 @@ them preserves `WriteMail`'s argument-copy order.
 Retail `PreviewMail` and `ReplyMail` repeat the state-7 test after dispatch.
 Those checks have distinct source-line records (1077 and 1153).
 `PreviewRes` likewise repeats its state-19 check at source line 1691.
+`MailList_control::ReplyMailDel` keeps its unread-count decrement with the
+mail-flag guard. All 17 retail row addresses match, preserving the lock check,
+flag updates and array cleanup. Relative source-line spacing remains different.
 `ResWindow_Control` repeats its state-15 check at line 1548. Its inferred
 `SetMailStatus` helper retains the saved-data pointer after `A_Point` is read.
 

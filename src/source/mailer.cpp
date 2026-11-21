@@ -809,9 +809,7 @@ void MailList_control::ReplyMailDel(ccMailData* mail)
     RePos = 0;
     MailMode = 1;
     if (lock != 1) {
-        if (mail->mailFlg == 0) {
-            NewMailNum--;
-        }
+        if (mail->mailFlg == 0) { NewMailNum--; }
 
         mail->reFlg = 0;
         mail->mailFlg = 1;
