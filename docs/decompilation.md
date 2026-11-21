@@ -6002,6 +6002,12 @@ and `DangerItemBoxList` lookups each select six field attributes per server;
 `SukaItemBoxList` selects one list per server. Their 65 pointers remain symbolic
 relocations to the private arrays. Native payload, all 68 linked symbol bounds
 and bindings, and the complete aligned data range agree with retail.
+The companion `itemlist` has the same arrangement. In each file, comparing
+array definitions puts 62 of the 68 types at their retail indices. Identifying
+the arrays by their owning variables gives 50 in relative order and none at
+its original index. The 65 individual item rows appear in the same circular
+order with a displacement of 17 rows. A directory type also crosses a row
+type, so rotating the complete list cannot reproduce retail.
 Three effect-generator words formerly read as references into
 `DangerItemBoxList23`: they are the adjacent short `pLife`/`pTex` fields in
 `BurstSmokeGenerator`, `MagicSquareGenerator` and `g_energyOutGenerator`.
