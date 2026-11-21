@@ -6377,6 +6377,11 @@ preserving zero-transparency early returns, interpolation and near-state
 updates. Relative source-line spacing remains different; only line-table
 sections change.
 
+`waterUVModifi2` keeps its failed-bounds return with the guard. Every retail
+row address matches, preserving the UV loop, screen projection and scratchpad
+allocation and restoration. Relative source-line spacing remains different;
+only line-table sections change.
+
 `ccAddPlayTime` keeps its saved-play-time saturation assignment with the
 guard. All ten retail row addresses match, preserving the four game-timer
 updates, frame-rate reads and saved counter limit. Relative source-line

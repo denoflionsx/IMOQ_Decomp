@@ -91,9 +91,7 @@ int waterUVModifi2(ccObj* obj, float* camPos, float clp)
     };
     S* s;
 
-    if (!obj->CheckBoundingBox()) {
-        return 0;
-    }
+    if (!obj->CheckBoundingBox()) { return 0; }
 
     s = (S*)ccSpadAlloc(sizeof(S));
     sceVu0CopyVector(s->pos, obj->matrix[3]);
