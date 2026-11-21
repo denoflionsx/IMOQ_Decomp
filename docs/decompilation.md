@@ -315,6 +315,11 @@ with `level - 1`. Their `rotate` and `force[2]` reads fold to bases 28 and
 eight bytes before their arrays. Explicit relocations retain the two retail
 array names instead of the neighboring force-field objects.
 
+The skill fall system indexes the short arrays `FallSystemLevelTbl` and
+`fsDelay` by `level - 1`. Four GP-relative references fold the decrement
+into a two-byte negative base. GCMN's overrides retain the retail target
+names rather than naming the preceding table's last element.
+
 The navigation heuristic reads neighboring cells in its byte buffer. Its
 negative one-cell and one-column offsets fold to bases one and 256 bytes
 before `buf`. GCMN's relocation overrides retain retail's buffer target

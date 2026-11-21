@@ -1,3 +1,9 @@
+// Fall-system thresholds and delays: level - 1 in short arrays.
+rom:0x1773A8 reloc:MIPS_GPREL16 symbol:FallSystemLevelTbl addend:-0x2
+rom:0x1773D4 reloc:MIPS_GPREL16 symbol:FallSystemLevelTbl addend:-0x2
+rom:0x177434 reloc:MIPS_GPREL16 symbol:fsDelay addend:-0x2
+rom:0x1777DC reloc:MIPS_GPREL16 symbol:FallSystemLevelTbl addend:-0x2
+
 // Navigation neighbors: buf[index - 1] and buf[index - 0x100].
 rom:0x11457C reloc:MIPS_HI16 symbol:buf addend:-0x1
 rom:0x114580 reloc:MIPS_LO16 symbol:buf addend:-0x1
