@@ -585,9 +585,7 @@ void CLOUD::Draw()
     if (ccCheckCameraDeg(pos, 0x3000) == 1) {
         ccTransPosW2P(lp, pos);
         l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
-        if (l < 7000.0f) {
-            eff->Draw(pos, patNum);
-        }
+        if (l < 7000.0f) { eff->Draw(pos, patNum); }
     }
 }
 

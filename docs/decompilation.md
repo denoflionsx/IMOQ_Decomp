@@ -2516,6 +2516,11 @@ the separate negative-height clamp. `Hide` keeps the bounds guard with its
 existing `CC_HALT` call. Both reproduce all 15 retail row addresses; their
 function-ending source-line gaps remain different.
 
+`CLOUD::Draw` keeps the distance-guarded draw call on the condition line.
+All seven retail row addresses match, preserving the double-precision
+square-root path, coordinate conversion and draw API. Relative source-line
+spacing remains different.
+
 The four `ccGame` methods that compare the current area, town, field and dungeon
 with their previous values share the same five-row layout. The four animation
 controller size queries return zero immediately after the `switch`. The NPC and
