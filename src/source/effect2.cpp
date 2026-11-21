@@ -1602,12 +1602,10 @@ void ccSummonsSystemElement::Main()
     }
 
     if (m_count >= 30) {
-        if (!m_effSummon->m_delFlag) {
+        if (!m_effSummon->m_delFlag)
             m_effSummon->Main();
-        }
-        else if (!m_effCircle) {
+        else if (!m_effCircle)
             m_delFlag = 1;
-        }
     }
 }
 

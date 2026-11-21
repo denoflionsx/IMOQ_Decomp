@@ -2890,6 +2890,10 @@ preserving its local index scope separately from the particle loop's index.
 All 21 retail row addresses match, retaining four radiate calls, five particle
 spawns and their arguments. Relative source-line spacing still differs; native
 sections and type-order metrics remain unchanged.
+`ccSummonsSystemElement::Main` uses two-line single-statement final branches
+for summon dispatch and deletion. All 22 retail row addresses match, preserving
+the fade state machine, frame threshold, virtual summon call and circle check.
+Relative source-line spacing still differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
