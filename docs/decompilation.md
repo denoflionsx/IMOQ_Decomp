@@ -1103,6 +1103,11 @@ short-circuit condition, keeping the increment separate. Its seven retail
 row addresses match while preserving the virtual check, base call and hold
 reset. Relative source-line spacing remains different.
 
+The boss06 wrapper uses the same combined PP guard, preserving its
+`lockPlayer || m_bEraseTarget` grouping before the virtual epitaph test.
+All seven retail row addresses match, with the base call, hold reset and
+increment unchanged. Relative source-line spacing remains different.
+
 Boss03's wave functions emit their own animation-name string and
 `ExecPatternIndex` its skill-ID initializer, so the object carries neither
 rodata fallback. `ExecPatternIndex` keeps retail's empty pattern-9 case.
