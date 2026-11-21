@@ -2930,6 +2930,14 @@ All 27 retail row addresses match, preserving the twelve-leaf count check,
 drop-flag clearing, camera change, player unlock and next-action selection.
 Relative source-line spacing still differs; native sections and type-order
 metrics remain unchanged.
+`LENSFLARE::Draw` combines the flag and camera-angle early-return guards,
+preserving short-circuit evaluation. All 43 retail row addresses match; native
+bytes, relocations and symbol attributes remain unchanged. The compiler renumbers
+14 private objects; full data verification retains the same counts and matches.
+Relative source-line spacing still differs. The two-line reduction shifts the
+later `CLOUD` constructor/destructor absolute line numbers, reducing byte-exact
+tables by two; their row addresses and relative spacing remain exact. Type-order
+metrics, type definitions and reference graphs remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

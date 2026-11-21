@@ -153,9 +153,7 @@ void LENSFLARE::Draw(ccStream* flare, char* target, int flag)
     cameraGetPos(cpos, camID);
     if (ccCheckCameraDeg(cpos, 0x3000) || !flag) {
         dmy = (ccDummyPosChunk*)GetChunk(flare, target);
-        if (!flag) {
-            if (!ccCheckCameraDeg(dmy->pos, 0x3000)) return;
-        }
+        if (!flag && !ccCheckCameraDeg(dmy->pos, 0x3000)) return;
 
         for (i = 0; i < 6; i++) {
             sceVu0CopyVector(lpos, dmy->pos);
