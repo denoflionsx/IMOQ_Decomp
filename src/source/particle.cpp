@@ -561,8 +561,7 @@ void ccParticleAttributeCritical(ccChar* target)
     int col1;
     int col2;
 
-    col1 = target->CheckCharAttribute(1);
-    switch (col1) {
+    switch (col1 = target->CheckCharAttribute(1)) {
     case 2:
         col2 = 0xD1;
         break;

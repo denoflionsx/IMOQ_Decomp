@@ -2901,6 +2901,12 @@ renumbers 128 private objects in the raw string table; full data verification
 retains the same counts and matches. Relative source-line spacing still differs.
 Exact type-entry and definition indices each decrease by four; other type-order
 metrics, type definitions and reference graphs remain unchanged.
+`ccParticleAttributeCritical` assigns the character attribute in the switch
+expression, retaining its local and all color cases. All 29 retail row addresses
+match, preserving particle setup and conditional camera shake. Native sections
+remain unchanged; relative source-line spacing still differs. Type-entry and
+full-definition subsequences each decrease by two; other type-order metrics,
+type definitions and reference graphs remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
