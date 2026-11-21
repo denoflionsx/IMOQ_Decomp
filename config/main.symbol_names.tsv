@@ -4993,3 +4993,7 @@ func_51A500	ccCalcTagPosChar__FP6ccCharRA4_iPfi
 func_59D080	checkPartyAnnihilation__Fv
 func_59B900	ccTransPosW2M__FPfPf
 func_59B8D0	ccSetGroundHeight__Fff
+D_20C8	mc03b_DrawModel0
+D_2198	mc03b_DrawModel1
+D_26F0	mc03m_DrawModel0
+D_27D0	mc03m_DrawModel1

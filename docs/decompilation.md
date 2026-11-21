@@ -261,6 +261,12 @@ Camera references retain the retail names of GCMN's party-annihilation check,
 map-coordinate conversion and ground-height lookup in obstacle avoidance.
 All eight call sites use the names of their reconstructed definitions.
 
+The material decoder's four VU draw-model references retain their retail
+`mc03b` and `mc03m` label names. The symbol-name map replaces anonymous
+reference labels at offsets `0x20c8`, `0x2198`, `0x26f0` and `0x27d0`.
+The assembled VU input defines all four at those offsets; the native link
+continues to resolve them from that input.
+
 English glyph-width lookups subtract the first printable character, `0x20`,
 before indexing short tables. Twelve address pairs in the font renderer and
 string-width routine fold this into a negative 64-byte base. Reference
