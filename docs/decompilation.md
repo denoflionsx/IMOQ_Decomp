@@ -165,9 +165,15 @@ following code and the end of the image. The same alignment rule separates the
 17 halfwords of ungzip's `mask_bits` from the next unit's data.
 
 Main's disassembler needs the addresses of overlay symbols referenced by
-main and of the empty exception-table aliases. Its separate symbol list gives
+main and of the runtime boundary aliases. Its separate symbol list gives
 Splat those addresses. The native and modern links resolve the overlay symbols
 from their owners and derive the exception bounds from their sections.
+
+`mwInit`'s reference object names the initializer start as `__static_init`
+and distinguishes the empty exception table's start and end. Relocation
+overrides preserve those boundary names where they share addresses with
+the first constructor pointer or each other. All three startup utility
+functions then compare exactly against their compiler-only objects.
 
 That list also names GCMN's 72-byte `spcMsgTbl`, which the save manager uses
 to initialize party message pointers. The reference object then uses the
