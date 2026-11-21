@@ -784,9 +784,7 @@ void Data_Control::Delete()
     delete[] m_KanjiDia;
     delete[] m_KanjiSlot;
     delete[] m_KanjiData;
-    if (m_MEMORYCARD) {
-        delete[] m_MEMORYCARD;
-    }
+    if (m_MEMORYCARD) { delete[] m_MEMORYCARD; }
 }
 
 inline unsigned int KeyIn(unsigned int m, unsigned int key)

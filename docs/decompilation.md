@@ -2651,6 +2651,11 @@ entry and full definition retain their original indices.
 animation and clump deletions. All eight retail row addresses, columns and relative
 source lines match, preserving mirror, main clump and animation cleanup before
 the optional effects and base destruction. Only line-table sections change.
+`Data_Control::Delete` keeps the optional memory-card kanji-array deletion
+with its null guard. All 11 retail row addresses match, preserving the cursor
+and layer destructors, five preceding kanji-array deletions and the array
+destructor callback. Relative source-line spacing still differs; native sections
+and the aggregate type-order comparisons remain unchanged.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table
