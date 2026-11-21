@@ -2658,7 +2658,27 @@ provisional. The file now reproduces every file-scope declaration and its
 reference targets independently of emission order.
 
 The six remaining files lack 14 retail array entries. No type or variable in
-the linked retail debug data references those entries. In `WORLD::MakeHill`,
+the linked retail debug data references those entries:
+
+| File | Unreferenced retail arrays |
+| --- | --- |
+| `effect.cpp` | `int[5]` |
+| `effect2.cpp` | `short[4]` |
+| `fractal.cpp` | Four `int[3]`, two `float[3]` |
+| `menuwin.cpp` | `char[3]` |
+| `libccs2.cpp` | `short[64]` |
+| `system.cpp` | `char[256]`, `char*[3]`, `sceDmaTag*[4]`, `sceDmaTag*[6]` |
+
+Local arrays in discarded functions can leave exactly this kind of record.
+In an isolated `fractal.cpp` compilation, two `int[3]` locals and one
+`float[3]` local each emitted a separate file-level array type. The normal
+link-copy adapter removed their function, its symbol and its private debug
+unit, retaining all three array types. Unused array typedefs, `sizeof`-only
+declarations and unused array-parameter prototypes emitted no extra entries
+in separate probes. This establishes a possible origin for the missing types;
+their original declarations remain unknown.
+
+In `WORLD::MakeHill`,
 retaining the allocation result until the call to
 `Generate` recovers the `fractal` local and its `FRACTAL2` definition. Allocation
 and generation have separate retail line entries. The intermediate pointer is
