@@ -218,6 +218,12 @@ The GCMN relocation overrides reproduce retail ELF records for
 `elgSkillTbl[elgType - 1]`. Its negative addend falls inside the preceding jump
 table; retaining the array symbol lets the two tables relocate independently.
 
+Collision grouping reads `hitResult[hitNum - 1].temp`. The 96-byte record
+and the field at byte 44 produce a folded base 52 bytes before `hitResult`.
+Main's relocation overrides retain that array symbol, as retail's relocations
+do, instead of the preceding object's name. All 27 collision functions then
+compare exactly against their compiler-only objects.
+
 Dotted data entries select compiled sections; `disassemble_all` retains assembly
 references. `pad` entries describe verified zero ranges, and input-section alignment
 supplies BSS gaps. `system/system.cpp` and its included implementations form one TU.
