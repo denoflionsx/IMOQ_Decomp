@@ -3118,6 +3118,10 @@ type-order metrics remain unchanged.
 one line. All four retail row addresses match, preserving conditional list
 removal and destructor deletion handling. Relative source-line spacing still
 differs; native sections and type-order metrics remain unchanged.
+`ccModelHit::~ccModelHit` uses the same guarded-disable layout as its
+matched character-hit sibling. All four retail row addresses match, preserving
+model-hit deregistration and destructor deletion handling. Relative source-line
+spacing still differs; native sections and type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

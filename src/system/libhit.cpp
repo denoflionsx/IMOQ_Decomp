@@ -307,9 +307,7 @@ ccModelHit::ccModelHit()
 
 ccModelHit::~ccModelHit()
 {
-    if (hitSW) {
-        HitDisable();
-    }
+    if (hitSW) { HitDisable(); }
 }
 
 void ccModelHit::HitEnable(int t)
