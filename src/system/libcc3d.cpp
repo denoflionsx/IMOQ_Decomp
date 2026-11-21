@@ -1850,13 +1850,9 @@ void ccModel::SetUV(int u, int v, ccMaterialChunk* check, int mask)
 
     for (i = 0; i < useMatNum; i++) {
         if (!check || check == useMatTbl[i]->chunk) {
-            if (!(mask & 1)) {
-                useMatTbl[i]->u = u - (short)useMatTbl[i]->chunk->cropU;
-            }
+            if (!(mask & 1)) { useMatTbl[i]->u = u - (short)useMatTbl[i]->chunk->cropU; }
 
-            if (!(mask & 2)) {
-                useMatTbl[i]->v = v - (short)useMatTbl[i]->chunk->cropV;
-            }
+            if (!(mask & 2)) { useMatTbl[i]->v = v - (short)useMatTbl[i]->chunk->cropV; }
         }
     }
 }

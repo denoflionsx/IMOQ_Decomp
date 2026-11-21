@@ -1837,6 +1837,12 @@ different.
 on one row. The existing inline `ccModel::SetRenderState` expansion then reproduces
 the retail row addresses and relative source-line spacing.
 
+`ccModel::SetUV` keeps each masked coordinate assignment with its guard.
+All nine retail row addresses match, preserving material filtering, signed crop
+offsets and loop structure. Relative source-line spacing remains different.
+Definition order gains two entries and one exact position; variable-owned type
+order gains one entry while losing one exact position.
+
 `ccCam::SetMatrix_PosRotXYZDebug` keeps the optional matrix multiplication
 with its null guard. All 21 retail row addresses match, preserving transform
 order and the scratchpad save/restore shared with `SetMatrix_PosRotXYZ`.
