@@ -3427,9 +3427,7 @@ void ccEffect::FadeIn(int fadeInTime, int tt)
 {
     int timeCnt = tt;
 
-    if (timeCnt < 0) {
-        timeCnt = cnt;
-    }
+    if (timeCnt < 0) { timeCnt = cnt; }
 
     if (timeCnt <= fadeInTime) {
         transparency = (float)timeCnt / fadeInTime;
@@ -3443,11 +3441,8 @@ void ccEffect::FadeOut(int fadeOutTime, int tt)
 {
     if (cnt >= tt - fadeOutTime) {
         transparency = (float)(tt - cnt) / fadeOutTime;
-        if (transparency < 0.0f) {
-            transparency = 0.0f;
-        }
-    }
-    else {
+        if (transparency < 0.0f) { transparency = 0.0f; }
+    } else {
         transparency = 1.0f;
     }
 }
@@ -3456,14 +3451,10 @@ void ccEffect::FadeInOut(int fadeInTime, int fadeOutTime, int life)
 {
     if (cnt <= fadeInTime) {
         transparency = (float)cnt / fadeInTime;
-    }
-    else if (cnt >= life - fadeOutTime) {
+    } else if (cnt >= life - fadeOutTime) {
         transparency = (float)(life - cnt) / fadeOutTime;
-        if (transparency < 0.0f) {
-            transparency = 0.0f;
-        }
-    }
-    else {
+        if (transparency < 0.0f) { transparency = 0.0f; }
+    } else {
         transparency = 1.0f;
     }
 }
@@ -7426,9 +7417,7 @@ int effCheckAttributeGuardEntry(ccChar* tp)
     int i;
 
     for (i = 0; i < 20; i++) {
-        if (effAttributeGuardEntry[i] == tp) {
-            return i;
-        }
+        if (effAttributeGuardEntry[i] == tp) { return i; }
     }
 
     return -1;

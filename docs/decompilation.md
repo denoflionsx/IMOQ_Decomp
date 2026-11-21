@@ -2298,6 +2298,11 @@ functions; the fountain lookup also reproduces the relative source lines.
 Type definitions and reference graphs remain equivalent, although this layout
 reduces the type-order subsequences by two entries and the exact definition
 positions by one.
+The three `ccEffect` fade helpers keep their time and transparency clamps
+with the corresponding guards. `FadeInOut` joins both `else` boundaries,
+and `FadeOut` joins its final `else`. Together with the short return in
+`effCheckAttributeGuardEntry`, all 29 retail row addresses match; the latter
+lookup, `FadeOut` and `FadeInOut` also reproduce relative source lines.
 In `ccParticle::Setup`, the effect pointer `tex` receives the final
 transparency write. The retry and animation-pattern checks have separate tests
 for their enable flags. All 166 retail row addresses are present, with four
