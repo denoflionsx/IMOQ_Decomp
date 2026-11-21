@@ -7378,6 +7378,11 @@ the level loads after both, and one cell address serves the three byte loads.
 Its shared event-area case group is written `27, 46, 66, 47, 73, 108`, the reverse
 of retail's compare order, since the compare chain is emitted back to front.
 
+`GetNearDoorPosition` keeps its empty-search return with the guard. All
+twenty-five retail row addresses match, preserving fallback door-name lookup,
+scoped search-result cleanup and the nearest-door calculation. Relative
+source-line spacing remains different; only line-table sections change.
+
 `SetDoor` reads `coord` at the top of both block-object passes, which raises its
 spill cost above the inlined palette helper's animation temporary; retail keeps
 `coord` in `s6` and that temporary on the stack. The door matrix is written with

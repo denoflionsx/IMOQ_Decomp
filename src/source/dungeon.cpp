@@ -9733,9 +9733,7 @@ int DUNGEON::GetNearDoorPosition(float* nxt, float* now, int floor, int block)
         room[floor][block]->GetSubstAdrs("OBJ_0pae0_*", &result);
     }
 
-    if (!result.num) {
-        return 0;
-    }
+    if (!result.num) { return 0; }
 
     for (i = 0; i < result.num; i++) {
         coord = (ccCoord*)result.tbl[i].adrs;
