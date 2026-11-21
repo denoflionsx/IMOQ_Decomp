@@ -6305,6 +6305,11 @@ type positions; definitions and reference graphs remain equivalent.
 row addresses match, preserving signed-byte handling, packed MIDI messages and
 the conditional second send. Relative source-line spacing remains different.
 
+`ccAddPlayTime` keeps its saved-play-time saturation assignment with the
+guard. All ten retail row addresses match, preserving the four game-timer
+updates, frame-rate reads and saved counter limit. Relative source-line
+spacing remains different; only line-table sections change.
+
 `calcPan` keeps its missing-camera return with the signed pointer guard.
 All eighteen retail row addresses match, preserving camera vectors, angle
 conversions and packed panning output. Relative source-line spacing remains

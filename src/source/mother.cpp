@@ -375,9 +375,7 @@ void ccAddPlayTime()
         AddCnt(ccSys->GetFrameRate(), game, 2);
         AddTotal(ccSys->GetFrameRate(), game);
         saveData->playTime += ccSys->GetFrameRate();
-        if (saveData->playTime > 215999940) {
-            saveData->playTime = 215999940;
-        }
+        if (saveData->playTime > 215999940) { saveData->playTime = 215999940; }
     }
 }
 
