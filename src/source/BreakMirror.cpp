@@ -133,8 +133,7 @@ void BreakMirror::SetData()
     }
 
     for (i = 0; i < 60; i++) {
-        X[i] = 0.0f;
-        Z[i] = 0.0f;
+        Z[i] = X[i] = 0.0f;
     }
 
     f = 1;

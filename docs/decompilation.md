@@ -2942,6 +2942,11 @@ metrics, type definitions and reference graphs remain unchanged.
 condition. All 45 retail row addresses match, preserving line-mode selection,
 name and message copying, width checks and cursor reset. Relative source-line
 spacing still differs; native sections and type-order metrics remain unchanged.
+`BreakMirror::SetData` clears each `X`/`Z` pair with a chained assignment,
+retaining the X-then-Z store order. All 34 retail row addresses match, preserving
+random draws, rotation initialization, software-double velocity calculations and
+the final flag. Relative source-line spacing still differs; native sections and
+type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
