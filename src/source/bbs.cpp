@@ -1040,8 +1040,7 @@ int ccBBSMsgObj::GetLineLengthNoColor(int line)
     sentence = m_sentenceTbl[line + 3];
     cnt = 0;
     len = strlen(sentence);
-    i = 0;
-    while (i < len) {
+    for (i = 0; i < len;) {
         if (sentence[i] == 0) {
             break;
         }

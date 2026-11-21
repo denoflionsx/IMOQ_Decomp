@@ -2715,6 +2715,11 @@ still differs; native sections and type-order metrics remain unchanged.
 line start with `start = ++tmp`. All 12 retail row addresses match, preserving
 the NUL-delimited scan, line counter and returned pointer. Relative source-line
 spacing still differs; native sections and type-order metrics remain unchanged.
+`ccBBSMsgObj::GetLineLengthNoColor` initializes its scan index in the `for`
+header, retaining the separate NUL check and all increments inside the body.
+All 21 retail row addresses match, preserving the five recognized color codes,
+ordinary character counting and scan bounds. Relative source-line spacing still
+differs; native sections and type-order metrics remain unchanged.
 `ccBossEffMeteoriteMissile::~ccBossEffMeteoriteMissile` keeps consecutive short
 guards for both clumps and its animation array. All 15 retail row addresses match,
 preserving the animation-array callback, nine remaining array deletions and base
