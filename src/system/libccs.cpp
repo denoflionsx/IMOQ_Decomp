@@ -1181,8 +1181,7 @@ void ccStream::CompleteChunkAdrs()
 
     for (i = 0; i < chunkIndexNum; i++) {
         index = &chunkIndex[i];
-        chunk = index->chunk;
-        if ((spointer)chunk == 4) {
+        if ((spointer)(chunk = index->chunk) == 4) {
             continue;
         }
 
