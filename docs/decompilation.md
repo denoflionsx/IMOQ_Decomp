@@ -1171,6 +1171,14 @@ clamp on their guards' source rows. All 56 retail row addresses agree.
 Instructions, data, declaration records and type-order counts are
 unchanged; relative source-line spacing still differs.
 
+`SetNameOne`, `PlayNameOne`, `SetNameTwo` and `PlayNameTwo` reset their
+cursor through `InitCurXY`, as the matched `PlayNameThree` does. Their
+next-name count assignment captures the result in `num` and `m_NameNum`
+in one expression. All four row-address tables then match, covering 98
+rows. Instructions, data, declaration records and type-order counts are
+unchanged. Private numbers shift without changing data-verification
+totals; relative source-line spacing still differs.
+
 `EXMoveCur` stores `CheckSpace`'s result in `FLG` before testing it. Retail
 records that local in `$v0`, matching the call's result. Reusing it for the
 later position difference adds a register move; comparing the difference
