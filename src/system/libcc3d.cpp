@@ -1104,12 +1104,10 @@ void ccLightGrp::AddGrp(ccLight* light)
     }
 
     old = 0;
-    for (now = begin; now; now = now->next) {
+    for (now = begin; now; old = now, now = now->next) {
         if (light->priority > now->priority) {
             break;
         }
-
-        old = now;
     }
 
     AddNext(old, light);

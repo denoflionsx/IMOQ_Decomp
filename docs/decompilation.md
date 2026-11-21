@@ -2793,6 +2793,14 @@ All ten retail row addresses match, including the reordered rows around the
 scene call. Stream, callback and flag arguments, the stream-derived thread name
 and thread-deletion order remain intact. Relative source-line spacing still
 differs; only line-table sections change.
+`ccLightGrp::AddGrp` advances its previous and current pointers together in
+the `for` increment. All eight retail row addresses match, preserving the
+membership guard, insertion after equal-priority lights and `AddNext` arguments.
+Relative source-line spacing still differs; native sections remain unchanged.
+The type-entry subsequence stays fixed, but exact entry indices decrease by
+two, full-definition subsequence by two and exact definition indices by three.
+The variable-owned type subsequence decreases by one while its exact-index
+count increases by one; type definitions and reference graphs remain equivalent.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
