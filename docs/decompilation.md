@@ -2869,6 +2869,13 @@ Relative source-line spacing still differs; only line-table sections change.
 zero return on one line. All 17 retail row addresses match, preserving push
 and release handling, configurable button masks and repeat timer updates.
 Relative source-line spacing still differs; only line-table sections change.
+`ccStream::Decode_Bbox` initializes both vertex homogeneous components with
+a chained assignment, retaining the vertex-1 then vertex-0 store order. All
+40 retail row addresses match; native sections remain unchanged. Relative
+source-line spacing still differs. Type-entry subsequence and exact indices
+decrease by one and two; full-definition subsequence and exact indices decrease
+by two and one. Variable-owned type-order metrics, type definitions and reference
+graphs remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

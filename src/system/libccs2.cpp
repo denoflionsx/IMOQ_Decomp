@@ -435,8 +435,7 @@ void ccStream::Decode_Bbox()
         chunk->bbox.vertex[1][1] = s->maxY;
         chunk->bbox.vertex[0][2] = s->minZ;
         chunk->bbox.vertex[1][2] = s->maxZ;
-        chunk->bbox.vertex[1][3] = 1.0f;
-        chunk->bbox.vertex[0][3] = 1.0f;
+        chunk->bbox.vertex[0][3] = chunk->bbox.vertex[1][3] = 1.0f;
         chunk->bbox.center[0] = (s->minX + s->maxX) / 2.0f;
         chunk->bbox.center[1] = (s->minY + s->maxY) / 2.0f;
         chunk->bbox.center[2] = (s->minZ + s->maxZ) / 2.0f;
