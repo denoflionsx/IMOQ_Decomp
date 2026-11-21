@@ -3109,6 +3109,11 @@ crisis-dependent stream selection. All 99 retail row addresses match,
 preserving both lookups, fog and lighting, models, map layers and cloud effects.
 Relative source-line spacing still differs; native sections and type-order
 metrics remain unchanged.
+`ROOTTOWN05::ROOTTOWN05` uses the same stream-selection branch layout as
+town four, retaining both crisis branches and their identical stream names.
+All 82 retail row addresses match, preserving fog, lighting, models, map layers
+and effects. Relative source-line spacing still differs; native sections and
+type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

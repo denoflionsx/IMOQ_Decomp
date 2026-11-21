@@ -73,12 +73,10 @@ ROOTTOWN05::ROOTTOWN05()
     maph = 256;
     stepw = 2.0f;
     steph = 2.0f;
-    if (saveData->crisis) {
+    if (saveData->crisis)
         ccs = ccStream::GetCCSAdrs("town05");
-    }
-    else {
+    else
         ccs = ccStream::GetCCSAdrs("town05");
-    }
 
     r = 0x80;
     g = 0xC0;
