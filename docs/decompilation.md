@@ -2515,6 +2515,14 @@ Retail exchanges the last two. Moving the allocation as a whole preserves
 their circular order. Only `snddtbl.cpp` among the 16 could reproduce retail
 by moving the allocation alone.
 
+Nineteen US files contain the same six arrays from `namemsg.h`. Each variable
+refers to its own array type, including the pairs with identical bounds and
+element types. In all 19 builds, the types for `ModeBlock`, `NameInfoBlock` and
+`MenuBlock` occur in that circular order. In every retail file, `MenuBlock`
+comes between `ModeBlock` and `NameInfoBlock`. The US executable retains the
+declarations of `ModeBlock` and `MenuBlock` without addresses. The four live
+menu pointers in `NameEntry_Control::KanjiDraw` belong to its local `MenuBlockE`.
+
 The original January and November IDE compiler plug-ins also compiled all 213
 game and engine files in project order, using each file's configured options
 and precompiled prefix. On the same source revision, the command-line build
@@ -2628,6 +2636,15 @@ their retail declarations. After rebasing references within the file, 224 more
 bytes occupy their retail positions. Two type definitions gain their retail
 index and one loses it. One type identified by its file variable also moves
 away from its retail index. The relative-order counts stay the same.
+
+`ccObj::SetModel` first checks for an existing model, then checks who owns
+it before deleting it. Separate conditions restore the retail debugger stop at
+offset `0x20`. Three `ccClump` hit methods and four `ccAnm` methods put each
+guarded model call on one source line. All eight address tables match. The
+animation methods and `SetModel` also reproduce every relative line and column.
+`ccDma` in `libcc3d.cpp` and `ccStream` in `libccs2.cpp` each move away from
+their retail type index. Both files retain their counts of complete definitions
+in relative order.
 
 `filelib.cpp` records three live 64-byte buffers and a fourth `char[64]` with
 no surviving reference. The delete and conflict checks each build an uppercase

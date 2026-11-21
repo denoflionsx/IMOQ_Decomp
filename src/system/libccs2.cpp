@@ -3576,17 +3576,14 @@ void ccAnm::HitEnable()
 
 void ccAnm::HitEnable(int type)
 {
-    int i;
-
-    for (i = 0; i < anmChunk->indexNum; i++) {
+    for (int i = 0; i < anmChunk->indexNum; i++) {
         switch (anmIndex[i].ccstag) {
         case 0x800:
             ((ccModel*)anmIndex[i].subst)->HitEnable(type);
             break;
         case 0x100:
-            if (((ccObj*)anmIndex[i].subst)->model) {
-                ((ccObj*)anmIndex[i].subst)->model->HitEnable(type);
-            }
+
+            if (((ccObj*)anmIndex[i].subst)->model) ((ccObj*)anmIndex[i].subst)->model->HitEnable(type);
             break;
         }
     }
@@ -3850,13 +3847,10 @@ inline void ccModel::SetBlendType(int type)
 void ccAnm::SetBlendType(unsigned char type)
 {
     int i;
-
     for (i = 0; i < anmChunk->indexNum; i++) {
         switch (anmIndex[i].ccstag) {
         case 0x100:
-            if (((ccObj*)anmIndex[i].subst)->model) {
-                ((ccObj*)anmIndex[i].subst)->model->SetBlendType(type);
-            }
+            if (((ccObj*)anmIndex[i].subst)->model) ((ccObj*)anmIndex[i].subst)->model->SetBlendType(type);
             break;
         case 0xE00:
             ((ccEffObj*)anmIndex[i].subst)->eff.SetBlendType(type);
@@ -3872,9 +3866,7 @@ void ccAnm::ChangeClut(ccClutChunk* clut1, ccClutChunk* clut2)
     for (i = 0; i < anmChunk->indexNum; i++) {
         switch (anmIndex[i].ccstag) {
         case 0x100:
-            if (((ccObj*)anmIndex[i].subst)->model) {
-                ((ccObj*)anmIndex[i].subst)->model->ChangeClut(clut1, clut2);
-            }
+            if (((ccObj*)anmIndex[i].subst)->model) ((ccObj*)anmIndex[i].subst)->model->ChangeClut(clut1, clut2);
             break;
         case 0xE00:
             ((ccEffObj*)anmIndex[i].subst)->ChangeClut(clut1, clut2);
@@ -3890,9 +3882,7 @@ void ccAnm::SetUV(int u, int v, ccMaterialChunk* check, int mask)
     for (i = 0; i < anmChunk->indexNum; i++) {
         switch (anmIndex[i].ccstag) {
         case 0x100:
-            if (((ccObj*)anmIndex[i].subst)->model) {
-                ((ccObj*)anmIndex[i].subst)->model->SetUV(u, v, check, mask);
-            }
+            if (((ccObj*)anmIndex[i].subst)->model) ((ccObj*)anmIndex[i].subst)->model->SetUV(u, v, check, mask);
             break;
         }
     }

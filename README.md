@@ -26,7 +26,7 @@ The linked data bytes match retail in all five images. Objdiff compares 418
 units, including 54 data-only units, and reports twelve linker alignment gaps.
 It gives exact section credit for 1,568,124 of 2,963,024 data bytes. A
 relocatable link that applies the compiler's section alignments raises this
-to 1,805,604 bytes. The per-unit matched code totals are identical in both reports.
+to 1,812,164 bytes. The per-unit matched code totals are identical in both reports.
 For example, Splat names two anonymous constants in the `scalbn` reference
 object. All 48 bytes of that section match retail, but objdiff gives it no
 section credit.
@@ -112,7 +112,7 @@ level-up, party-chat and both mail tables, emit every type in retail order with 
 references between entries. Across the 213 files, 9,813 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
 Comparing the full definitions of the types they reference gives 9,780 of
-50,846 in order, with 1,516 definitions at their original position in the file.
+50,846 in order, with 1,514 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
 When each type is identified by the file variables that refer to it, 2,227 of
 the 6,121 directly referenced types retain their relative order. This comparison
@@ -121,7 +121,7 @@ Across all 215 files, the same declaration mappings preserve all 18,068 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 2,571 of 4,397 line tables. Of those, 681 also
+All row addresses agree in 2,579 of 4,397 line tables. Of those, 686 also
 reproduce every column and the spacing between source lines. Forty-five tables
 match byte for byte. They cover the `TOBJ` constructor and destructor, nine
 `EVENTAREA` methods, all nine `EVENTAREAB0` methods, `ccFellow::Brains`,

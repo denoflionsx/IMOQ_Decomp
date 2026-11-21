@@ -2214,10 +2214,11 @@ ccObj::~ccObj()
 
 void ccObj::SetModel(ccModel* model)
 {
-    if (this->model && dupModel) {
-        delete this->model;
+    if (this->model) {
+        if (dupModel) {
+            delete this->model;
+        }
     }
-
     dispSW = model ? 3 : 0;
     dupModel = 0;
     this->model = model;
@@ -2828,9 +2829,7 @@ void ccClump::HitEnable(int type)
     for (i = 0; i < objNum; i++) {
         switch (objTbl[i]->ccstag) {
         case 0x100:
-            if (((ccObj*)objTbl[i])->model) {
-                ((ccObj*)objTbl[i])->model->HitEnable(type);
-            }
+            if (((ccObj*)objTbl[i])->model) ((ccObj*)objTbl[i])->model->HitEnable(type);
             break;
         }
     }
@@ -2856,9 +2855,7 @@ void ccClump::SetHitMatrix(ccCoord* coord)
     for (i = 0; i < objNum; i++) {
         switch (objTbl[i]->ccstag) {
         case 0x100:
-            if (((ccObj*)objTbl[i])->model) {
-                ((ccObj*)objTbl[i])->model->SetHitMatrix(coord);
-            }
+            if (((ccObj*)objTbl[i])->model) ((ccObj*)objTbl[i])->model->SetHitMatrix(coord);
             break;
         }
     }
@@ -2871,9 +2868,7 @@ void ccClump::SetHitMatrix(sceVu0FMATRIX lwMatrix)
     for (i = 0; i < objNum; i++) {
         switch (objTbl[i]->ccstag) {
         case 0x100:
-            if (((ccObj*)objTbl[i])->model) {
-                ((ccObj*)objTbl[i])->model->SetHitMatrix(lwMatrix);
-            }
+            if (((ccObj*)objTbl[i])->model) ((ccObj*)objTbl[i])->model->SetHitMatrix(lwMatrix);
             break;
         }
     }
