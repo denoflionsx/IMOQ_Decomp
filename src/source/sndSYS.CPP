@@ -1436,8 +1436,7 @@ void ccSound::strSeInit(int code)
 {
     int i;
 
-    strsndtbl.strse = strSndTbl[code].strse;
-    strsndtbl.strbgm = strSndTbl[code].strbgm;
+    strsndtbl = strSndTbl[code];
     for (i = 0; i < 4; i++) {
         loopNum[i][0] = -1;
         loopNum[i][1] = -1;

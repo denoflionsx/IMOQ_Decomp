@@ -6143,6 +6143,11 @@ Spatial pan results pack the MIDI pan value into the high halfword and the
 camera-relative angle into the low halfword; rear-facing sounds additionally
 send the retail filter message.
 
+`ccSound::strSeInit` copies `strSndTbl[code]` into `strsndtbl` as a whole
+`ccSndStrTbl`. The compiler preserves the two pointer load/store sequences
+and reproduces all seven retail row addresses, including the loop reset.
+Relative source-line spacing remains different; only line-table sections change.
+
 The two voice-filename pools are referenced by static pointer tables in data,
 so function fallback migration alone does not retain them. Explicit rodata
 fallbacks preserve their positions between the event-request jump table and
