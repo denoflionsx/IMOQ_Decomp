@@ -72,9 +72,7 @@ void TOBJ::Init(ccStream* ccsp, char* name, int t)
         life = 1;
     }
 
-    if (type == 0 || type == 2) {
-        tobjSeLoopStart(pos);
-    }
+    if (type == 0 || type == 2) { tobjSeLoopStart(pos); }
 }
 
 inline void SetShadowPacket(ccDrawEnv* e, ccShadowPacket* p)

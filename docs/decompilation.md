@@ -2748,6 +2748,10 @@ row addresses match, preserving the existing `x*x + y + y` expression,
 double-precision square root and comparison, movement, rotations and reversal
 behavior. Relative source-line spacing still differs; only line-table sections
 change.
+`TOBJ::Init` keeps looping-sound startup with the type-zero-or-two guard.
+All 40 retail row addresses match, preserving animation allocations, random-call
+order and type-dependent initialization. Relative source-line spacing still
+differs; native sections remain unchanged.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table
