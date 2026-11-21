@@ -2470,6 +2470,10 @@ drain, sender lookup and recorded locals. Relative source-line spacing remains
 different. The compiler's file-scope type ordering loses one entry and full
 definition from the relative-order comparison, and one original-position
 definition; definitions and reference graphs remain equivalent.
+`ccAI::CheckFrontObstacle` keeps its collision-hit return with the comparison.
+All nineteen retail row addresses match, preserving ray construction, character
+radius and speed, vector APIs and the collision query. Relative source-line
+spacing remains different.
 `ccAI::CheckGoalBeaconPos` keeps the successful coordinate-mismatch return
 with its guard. All eleven retail row addresses match, preserving the four
 signed-short coordinates and the world and beacon calls. Relative source-line

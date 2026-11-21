@@ -5210,9 +5210,7 @@ int ccAI::CheckFrontObstacle(float d)
     sceVu0AddVector(ep, ep, sp);
     ep[3] = 1.0f;
     dd = ccHitCheckLM(sp, ep, 1);
-    if (-1.0f != dd) {
-        return 1;
-    }
+    if (-1.0f != dd) { return 1; }
 
     return 0;
 }
