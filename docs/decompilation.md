@@ -3177,6 +3177,11 @@ type ordering and reference graphs stay fixed.
 guards, combining the object-model and model-hit null checks. All 12 retail
 row addresses match, preserving index traversal and zero-type hit enabling.
 Relative source-line spacing still differs; only line-table sections change.
+`ccAnm::HitDisable` uses the same compact direct-call guards and combined
+object-model/model-hit null check as matched `HitEnable()`. All 12 retail row
+addresses match, preserving traversal and hit removal. Relative source-line
+spacing still differs; native sections remain unchanged. The type-entry
+subsequence gains one; other type-order metrics and reference graphs stay fixed.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

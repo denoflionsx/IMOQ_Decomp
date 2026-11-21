@@ -3583,16 +3583,10 @@ void ccAnm::HitDisable()
     for (i = 0; i < anmChunk->indexNum; i++) {
         switch (anmIndex[i].ccstag) {
         case 0x800:
-            if (((ccModel*)anmIndex[i].subst)->hit) {
-                ((ccModel*)anmIndex[i].subst)->hit->HitDisable();
-            }
+            if (((ccModel*)anmIndex[i].subst)->hit) { ((ccModel*)anmIndex[i].subst)->hit->HitDisable(); }
             break;
         case 0x100:
-            if (((ccObj*)anmIndex[i].subst)->model) {
-                if (((ccObj*)anmIndex[i].subst)->model->hit) {
-                    ((ccObj*)anmIndex[i].subst)->model->hit->HitDisable();
-                }
-            }
+            if (((ccObj*)anmIndex[i].subst)->model && ((ccObj*)anmIndex[i].subst)->model->hit) { ((ccObj*)anmIndex[i].subst)->model->hit->HitDisable(); }
             break;
         }
     }
