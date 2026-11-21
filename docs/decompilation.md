@@ -2660,6 +2660,10 @@ native sections remain unchanged.
 guard too. All six retail row addresses match, preserving both animation deletions
 and base destruction. Relative source-line spacing still differs; native sections
 remain unchanged.
+`ccBossKyvia01::~ccBossKyvia01` uses the same short clump-deletion guard.
+All seven retail row addresses match, preserving both animation deletions,
+the subordinate-core array cleanup and base destruction. Relative source-line
+spacing still differs; native sections remain unchanged.
 `ccGoblinSummonsElement::~ccGoblinSummonsElement` likewise keeps its optional
 star-table deletion with the null guard. All 11 retail row addresses match,
 preserving particle cleanup, both array-destructor callbacks and base destruction.
