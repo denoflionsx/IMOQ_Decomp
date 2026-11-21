@@ -381,6 +381,13 @@ relative source lines. The unit retains its instructions, data and function
 records. One type definition moves away from its original index; all relative
 type-order counts and the complete declaration graph are unchanged.
 
+SPC's chat-command dispatch, SP-regeneration-speed check and registry lookup
+keep their guarded calls or returns on one source row. Their three address
+tables match retail, covering fourteen rows. The regeneration check and
+registry lookup also match every column and relative source line. Code,
+data, function records and declaration graphs are unchanged. Both relative
+type-order scores decrease by one; exact type positions are unchanged.
+
 `ccNavi::LinkNum` counts each valid neighboring cell on the same source row
 as its validity test. The four guarded increments reproduce all fifteen
 retail row addresses. Relative source-line spacing still differs. Instructions,

@@ -586,9 +586,7 @@ void ccSpcChar::SetBootStatus(int cmd)
 
 void ccSpcChar::RequestChatCmd(int cmd, ccChar* tp, int sid)
 {
-    if (ai) {
-        ai->RequestChatCmd(cmd, tp, sid);
-    }
+    if (ai) { ai->RequestChatCmd(cmd, tp, sid); }
 }
 
 void ccSpcChar::TransferIn()
@@ -815,9 +813,7 @@ int ccSpcChar::HitCheck(float* movePos)
 
 int ccSpcChar::CheckSpRegeneSpeed()
 {
-    if (moveFlag || skillID) {
-        return 0;
-    }
+    if (moveFlag || skillID) { return 0; }
 
     return 1;
 }
@@ -953,9 +949,7 @@ int ccSPC::CheckSpc(int spcID)
     int i;
 
     for (i = 0; i < 5; i++) {
-        if ((unsigned short)spcID == registry[i].id) {
-            return i;
-        }
+        if ((unsigned short)spcID == registry[i].id) { return i; }
     }
 
     return -1;
