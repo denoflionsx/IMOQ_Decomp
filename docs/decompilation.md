@@ -3028,6 +3028,10 @@ on one line, like the matched effect rotation helpers. All 19 retail row
 addresses match, preserving three offsets at 120-degree intervals, their
 radius and the cleared fourth offset. Relative source-line spacing still
 differs; native sections and type-order metrics remain unchanged.
+`ccBoss02::SkillAttack` keeps the particle-generator distance-flag write
+with its null guard on one line. All 59 retail row addresses match, preserving
+skill timing, camera setup, pattern selection and particle and sound calls.
+Relative source-line spacing still differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

@@ -1667,9 +1667,7 @@ void ccBoss02::SkillAttack()
         sceVu0AddVector(ZoomVec, ZoomVec, targetPos);
         gp = new ccParticleGenerator(&InisFieldGenerator[4], &InisFieldForceField[3], &InisFieldForceField[1], 0, 0);
         sceVu0CopyVector(gp->pos, ZoomVec);
-        if (gp) {
-            gp->distSW = 0;
-        }
+        if (gp) { gp->distSW = 0; }
 
         startParticleGenerator(gp);
         ccSeOn3D(225, targetPos);
