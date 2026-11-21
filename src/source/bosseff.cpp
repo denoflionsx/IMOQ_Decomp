@@ -6411,9 +6411,7 @@ void ccBossEffWave::Draw()
     anmEnd = m_anmWave->AnimateForward();
     m_anmWave->SetTransMatrix(m_pos);
     m_anmWave->Draw();
-    if (anmEnd) {
-        m_bEnabled = 0;
-    }
+    if (anmEnd) { m_bEnabled = 0; }
 
     m_func(m_anmWave, m_pos);
 }

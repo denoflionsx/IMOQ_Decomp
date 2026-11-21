@@ -2581,6 +2581,10 @@ still differs; only line-table sections change.
 transparency guard. All 14 retail row addresses match, preserving scale growth,
 the two matrix paths, transparency updates and the final draw. Relative source-line
 spacing still differs; native sections remain unchanged.
+`ccBossEffWave::Draw` keeps its disable write with the animation-completion
+guard. All eight retail row addresses match, preserving animation advancement,
+the translation-matrix API, drawing and the final callback. Relative source-line
+spacing still differs; native sections remain unchanged.
 `ccDrawElement::Main` keeps its lifetime-expiry flag write with the inner guard,
 inside the nonnegative-lifetime test. All six retail row addresses match,
 preserving the post-decrement and unconditional virtual draw. Relative source-line
