@@ -343,6 +343,11 @@ row. Both functions reproduce every retail row address, covering sixteen
 and twelve rows respectively. Their relative source-line spacing still differs.
 Instructions, data, function records and type-order counts are unchanged.
 
+The identical `SetRouteP2M` and `SetRouteM2P` wrappers separate their two
+route-byte stores from the pointer return by one empty line. Both reproduce
+all five row addresses, columns and relative source lines. Their instructions,
+function records and the unit's type-order counts remain unchanged.
+
 The navigation heuristic reads neighboring cells in its byte buffer. Its
 negative one-cell and one-column offsets fold to bases one and 256 bytes
 before `buf`. GCMN's relocation overrides retain retail's buffer target

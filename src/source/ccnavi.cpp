@@ -282,6 +282,7 @@ unsigned char* ccNavi::SetRouteP2M(unsigned char* rt, int start, int goal)
 {
     rt[0] = start;
     rt[1] = goal;
+
     return rt + 2;
 }
 
@@ -343,6 +344,7 @@ unsigned char* ccNavi::SetRouteM2P(unsigned char* rt, int start, int goal)
 {
     rt[0] = start;
     rt[1] = goal;
+
     return rt + 2;
 }
 
