@@ -819,43 +819,32 @@ repeat:
         for (y = mapY; y < mapY + mapS; y++) {
             a = bp[y + (x << 8)];
             if (a == -2) {
-                result = LinkNum(bp, x, y);
-                if (result > 1) {
-                    return 0;
-                }
+                if ((result = LinkNum(bp, x, y)) > 1) { return 0; }
             }
 
             if (a == b) {
                 if (y - 1 >= 0) {
                     n = bp[(y - 1) + (x << 8)];
                     m = buf[(y - 1) + (x << 8)];
-                    if (n == -1 && m) {
-                        bp[(y - 1) + (x << 8)] = b + 1;
-                    }
+                    if (n == -1 && m) { bp[(y - 1) + (x << 8)] = b + 1; }
                 }
 
                 if (x + 1 < 256) {
                     n = bp[y + ((x + 1) << 8)];
                     m = buf[y + (x << 8) + 0x100];
-                    if (n == -1 && m) {
-                        bp[y + ((x + 1) << 8)] = b + 1;
-                    }
+                    if (n == -1 && m) { bp[y + ((x + 1) << 8)] = b + 1; }
                 }
 
                 if (y + 1 < 256) {
                     n = bp[(y + 1) + (x << 8)];
                     m = buf[(y + 1) + (x << 8)];
-                    if (n == -1 && m) {
-                        bp[(y + 1) + (x << 8)] = b + 1;
-                    }
+                    if (n == -1 && m) { bp[(y + 1) + (x << 8)] = b + 1; }
                 }
 
                 if (x - 1 >= 0) {
                     n = bp[y + ((x - 1) << 8)];
                     m = buf[y + (x << 8) - 0x100];
-                    if (n == -1 && m) {
-                        bp[y + ((x - 1) << 8)] = b + 1;
-                    }
+                    if (n == -1 && m) { bp[y + ((x - 1) << 8)] = b + 1; }
                 }
             }
         }

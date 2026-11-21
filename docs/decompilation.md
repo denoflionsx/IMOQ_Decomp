@@ -414,6 +414,12 @@ the success block's closing-brace line. This reproduces all twenty-five
 retail row addresses. Instructions, data, function records and type-order
 counts are unchanged; relative source-line spacing still differs.
 
+`HeuristicType1` assigns the link count inside its return guard, retaining
+the recorded `result` local. Each of its four neighbor writes also shares
+its guard's source row. This removes six extra stops and reproduces all 33
+retail row addresses. Instructions, data, function records and type-order
+counts are unchanged; relative source-line spacing still differs.
+
 `RouteSearchByMap` keeps its failed-hit result assignment and three
 conditional route-builder calls on their guards' source rows. This removes
 four extra stops and reproduces all 52 retail row addresses. Instructions,
