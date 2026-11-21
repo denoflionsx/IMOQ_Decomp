@@ -2192,17 +2192,9 @@ ccBossEffMagicalBall::ccBossEffMagicalBall(float ren, float* pos, ccBossBlur* bl
 
 ccBossEffMagicalBall::~ccBossEffMagicalBall()
 {
-    if (EffAnm) {
-        delete EffAnm;
-    }
-
-    if (PlaEff) {
-        delete PlaEff;
-    }
-
-    if (EffCmp) {
-        delete EffCmp;
-    }
+    if (EffAnm) { delete EffAnm; }
+    if (PlaEff) { delete PlaEff; }
+    if (EffCmp) { delete EffCmp; }
 
     delete[] SBpoint1;
     delete[] SBpoint2;

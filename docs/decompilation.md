@@ -2642,6 +2642,11 @@ preserving the animation-array callback, nine remaining array deletions and base
 destruction. Relative source-line spacing still differs; native sections remain
 unchanged. Type-entry and full-definition subsequences and exact indices each
 gain one entry.
+`ccBossEffMagicalBall::~ccBossEffMagicalBall` keeps consecutive short guards
+for animation, scalar plasma-effect and clump deletion. All 20 retail row addresses
+match, preserving all 14 subsequent array deletions and base destruction. Relative
+source-line spacing still differs; native sections remain unchanged. One more type
+entry and full definition retain their original indices.
 `ccBoss02Slave::~ccBoss02Slave` keeps consecutive short guards for its effect
 animation and clump deletions. All eight retail row addresses, columns and relative
 source lines match, preserving mirror, main clump and animation cleanup before
