@@ -5896,9 +5896,7 @@ ccTornadeElement::ccTornadeElement(ccSkill* skillPtr, int level)
         m_offsets[i][0] = radius * cosf(r);
         m_offsets[i][1] = radius * sinf(r);
         r += 2.0943952f;
-        if (r > 3.1415927f) {
-            r -= 6.2831855f;
-        }
+        if (r > 3.1415927f) { r -= 6.2831855f; }
     }
 
     ClearVector(m_offsets[3]);

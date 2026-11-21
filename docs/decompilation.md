@@ -3023,6 +3023,11 @@ matched boss-three and boss-four wave handlers. All 18 retail row addresses
 match, preserving frame timing, target validation, damage and affect calls,
 pattern changes and direction adjustment. Relative source-line spacing still
 differs; only line-table sections change.
+`ccTornadeElement::ccTornadeElement` keeps its angle wrap with its guard
+on one line, like the matched effect rotation helpers. All 19 retail row
+addresses match, preserving three offsets at 120-degree intervals, their
+radius and the cleared fourth offset. Relative source-line spacing still
+differs; native sections and type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
