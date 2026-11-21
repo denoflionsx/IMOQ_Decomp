@@ -268,17 +268,11 @@ static inline void FadeScreen(int& fn, int t, int c0, int c1)
 
 int ccGame::CheckSceneReplace()
 {
-    if (CompArea() == 0) {
-        return 1;
-    }
+    if (CompArea() == 0) { return 1; }
 
-    if (CompTown() == 0) {
-        return 1;
-    }
+    if (CompTown() == 0) { return 1; }
 
-    if (CompField() == 0) {
-        return 1;
-    }
+    if (CompField() == 0) { return 1; }
 
     if (CompDungeon() == 0) {
         return 1;
