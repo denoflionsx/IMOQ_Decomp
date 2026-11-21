@@ -2398,6 +2398,9 @@ state before the next check. Relative source-line spacing remains different.
 their guards. `SwitchActionPattern` does the same for its attack-flag copy and
 action call, retaining the outer state guard. Their eleven retail row addresses
 match; relative source-line spacing remains different.
+`kyviaGomora::NextGList` keeps its list-index increment with the nonempty-entry
+guard and retains the separate reset branch. All four retail row addresses
+match; relative source-line spacing remains different.
 `ccThEffectStr` keeps the `MainStr` call with its stop-flag guard. Its eight
 retail row addresses match while preserving thread setup, the cleanup API
 and the infinite-loop structure. Relative source-line spacing remains different.

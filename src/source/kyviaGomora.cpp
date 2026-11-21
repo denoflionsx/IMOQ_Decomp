@@ -859,9 +859,7 @@ int kyviaGomora::DepartureMove()
 
 void kyviaGomora::NextGList()
 {
-    if (MasterList[NowListNum + 1]) {
-        NowListNum++;
-    }
+    if (MasterList[NowListNum + 1]) { NowListNum++; }
     else {
         NowListNum = 0;
     }
