@@ -3729,9 +3729,7 @@ ccChar* ccAI::SearchTarget(int targetType, int forceFlag)
                 rp = 0;
             }
 
-            if (!rp) {
-                rp = SearchTargetNear(targetType, forceFlag);
-            }
+            if (!rp) { rp = SearchTargetNear(targetType, forceFlag); }
             break;
         case 2:
             rp = SearchTargetNear(targetType, forceFlag);

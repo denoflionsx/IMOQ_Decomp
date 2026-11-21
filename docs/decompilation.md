@@ -2708,6 +2708,10 @@ range guard. All 12 retail row addresses match, preserving the three-member
 party traversal, target validation, double-precision absolute-value helpers and
 affect arguments. Relative source-line spacing still differs; only line-table
 sections change.
+`ccAI::SearchTarget` keeps the nearest-target fallback with its null guard.
+All 21 retail row addresses match, preserving strategy dispatch, party-target
+validation, same-type rejection and both search arguments. Relative source-line
+spacing still differs; native sections remain unchanged.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table
