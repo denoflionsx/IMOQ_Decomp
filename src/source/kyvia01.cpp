@@ -777,9 +777,7 @@ int ccBossKyvia01::CheckDmgSmokeEff()
 
     dmyProccess = HpProccess + 1;
     if (MaxHP - SwitchHp * dmyProccess >= SlaveCore->GetHP()) {
-        if (DmgGp[HpProccess]) {
-            return -1;
-        }
+        if (DmgGp[HpProccess]) { return -1; }
     }
     else {
         return -1;

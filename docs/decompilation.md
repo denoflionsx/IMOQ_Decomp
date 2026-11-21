@@ -2734,6 +2734,11 @@ line-table sections change.
 guard. All 19 retail row addresses match, preserving the three spline segments,
 exception-state alpha check, mode transitions and completion returns. Relative
 source-line spacing still differs; only line-table sections change.
+`ccBossKyvia01::CheckDmgSmokeEff` keeps the existing-generator return with
+its null guard. All 19 retail row addresses match, preserving the HP threshold,
+separate threshold-failure return, random offset calculations, particle setup
+and progress increment. Relative source-line spacing still differs; only
+line-table sections change.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table
