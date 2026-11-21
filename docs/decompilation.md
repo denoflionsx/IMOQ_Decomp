@@ -381,6 +381,12 @@ relative source lines. The unit retains its instructions, data and function
 records. One type definition moves away from its original index; all relative
 type-order counts and the complete declaration graph are unchanged.
 
+The skill cost check, three request-result setters, damage wrapper and
+`_ccSkillCheckType` keep their short returns and writes on the guards'
+source rows. Their six address tables match retail, covering 36 rows.
+Code, data, function records and type-order counts are unchanged; relative
+source-line spacing still differs.
+
 SPC's chat-command dispatch, SP-regeneration-speed check and registry lookup
 keep their guarded calls or returns on one source row. Their three address
 tables match retail, covering fourteen rows. The regeneration check and

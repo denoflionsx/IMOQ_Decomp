@@ -154,9 +154,7 @@ int ccSkillAttributeCheck(ccSkillParam* param)
 
 int ccSkillCostConsume(ccChar* cp, ccSkillParam* param)
 {
-    if (cp->SP < param->cost) {
-        return 0;
-    }
+    if (cp->SP < param->cost) { return 0; }
 
     cp->SP -= param->cost;
     return 1;
@@ -219,9 +217,7 @@ void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm)
     }
 
     sp = _ccSkillRequest(cp, tp, id, anm ? 2 : 1);
-    if (sp) {
-        sp->successFlag = 1;
-    }
+    if (sp) { sp->successFlag = 1; }
 }
 
 void ccItemSkillRequest(ccChar* cp, ccChar* tp, int id, int anm)
@@ -242,9 +238,7 @@ void ccItemSkillRequestParam(ccChar* cp, ccChar* tp, int id, int param, int anm)
     }
 
     sp = _ccSkillRequest(cp, tp, id, anm ? 2 : 1);
-    if (sp) {
-        sp->cParam = param;
-    }
+    if (sp) { sp->cParam = param; }
 }
 
 void ccSkillRequestParam(ccChar* cp, ccChar* tp, int id, int param)
@@ -252,9 +246,7 @@ void ccSkillRequestParam(ccChar* cp, ccChar* tp, int id, int param)
     ccSkill* sp;
 
     sp = _ccSkillRequest(cp, tp, id, 0);
-    if (sp) {
-        sp->cParam = param;
-    }
+    if (sp) { sp->cParam = param; }
 }
 
 static inline void SetSP(ccChar* c, short sp)
@@ -860,13 +852,9 @@ int _ccSkillCheckType(int type)
     }
 
     if (type & 2) {
-        if (type & 0x40000) {
-            return 3;
-        }
+        if (type & 0x40000) { return 3; }
 
-        if (type & 0x10000) {
-            return 2;
-        }
+        if (type & 0x10000) { return 2; }
 
         return type & 0x20000 ? -2 : 1;
     }
@@ -907,9 +895,7 @@ int ccGetArmsEffectAttribute(int a)
 
 int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkill* sp)
 {
-    if (!ccSkillEntryCheck(sp)) {
-        return 0;
-    }
+    if (!ccSkillEntryCheck(sp)) { return 0; }
 
     return ccSkillDamage(attacker, target, sp->param, sp->acFlag, sp->GetID());
 }
