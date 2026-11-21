@@ -24,9 +24,9 @@ Direct object diffs also compare relocation target names.
 
 The linked data bytes match retail in all five images. Objdiff compares 418
 units, including 54 data-only units, and reports twelve linker alignment gaps.
-It gives exact section credit for 1,593,728 of 2,963,028 data bytes. A
+It gives exact section credit for 1,598,888 of 2,963,088 data bytes. A
 relocatable link that applies the compiler's section alignments raises this
-to 1,837,768 bytes. The per-unit matched code totals are identical in both reports.
+to 1,842,928 bytes. The per-unit matched code totals are identical in both reports.
 For example, Splat names two anonymous constants in the `scalbn` reference
 object. All 48 bytes of that section match retail, but objdiff gives it no
 section credit.

@@ -341,6 +341,19 @@ the terminator made the extractor omit that partial word and leave the
 literal undefined. The remaining four zero bytes are a separate padding
 segment. All eight CD/DVD functions compare exactly; linked bytes are unchanged.
 
+Fifteen other read-only sections end with a string in a partial word, including
+`ungzip`'s final distance-tree diagnostic and the `StreamGzip` thread name.
+The retail symbol sizes identify 24 string bytes in those final words. Including
+the complete words in the references also accounts for 36 bytes of zero
+alignment. Seven sections end at the next input and eight retain a separate
+padding range. All fifteen sections compare exactly.
+
+In GCMN, `foodAnimTbl` holds sixteen 30-byte chunk names and
+`puccigusoAnimTbl` holds seven 21-byte animation names. The source initializers
+and retail bytes agree across the full arrays. Nine words within the names
+resemble addresses. Splitting both arrays as bytes preserves the literal
+characters in the reference objects.
+
 Code-free units use explicit `o` entries. Their data placement determines the owning
 image; small data may still reside in main. They do not count toward code progress.
 

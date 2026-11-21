@@ -60,9 +60,8 @@ segments:
   - {start: 0x5f50, type: data, name: source/bbsmsgP, linker_entry: false}
   - {start: auto, type: o, name: src/source/bbsmsgP.cpp, section: .data, linker_section_order: .data}
   - [0x7d00, .rodata, source/toppage]
-  - [0x7dd5, pad, pad_7DD5]
   - [0x7dd8, .rodata, source/bbs]
-  - [0x7e79, pad, pad_7E79]
+  - [0x7e7c, pad, pad_7E7C]
   - {start: 0x7e80, type: rodata, name: source/bbsmsg, linker_entry: false}
   - {start: auto, type: o, name: src/source/bbsmsg.cpp, section: .rodata, linker_section_order: .rodata}
   - {start: 0x18d50, type: rodata, name: source/bbsmsgP, linker_entry: false}

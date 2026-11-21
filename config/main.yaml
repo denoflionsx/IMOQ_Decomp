@@ -462,7 +462,7 @@ segments:
   - [0x24ac50, .rodata, system/libccs]
   - [0x24ac70, .rodata, system/libccs2]
   - [0x24aca0, .rodata, system/ungzip]
-  - [0x24b10b, pad, pad_24B10B]
+  - [0x24b10c, pad, pad_24B10C]
   - [0x24b110, .rodata, system/cdvd]
   - [0x24b26c, pad, pad_24B26C]
   - [0x24b270, .rodata, system/thread]
@@ -480,7 +480,7 @@ segments:
   - [0x24dde0, .rodata, source/sndSYS]
   - [0x24e150, .rodata, source/strdemo]
   - [0x24f4d8, .rodata, source/stream]
-  - [0x24f513, pad, pad_24F513]
+  - [0x24f514, pad, pad_24F514]
   - {start: 0x24f518, type: rodata, name: source/strtbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/strtbl.cpp, section: .rodata, linker_section_order: .rodata}
   - {start: 0x2504c8, type: rodata, name: source/strtblp, linker_entry: false}
@@ -488,7 +488,7 @@ segments:
   - {start: 0x250cd8, type: rodata, name: source/strmsg, linker_entry: false}
   - {start: auto, type: o, name: src/source/strmsg.cpp, section: .rodata, linker_section_order: .rodata}
   - [0x253e98, .rodata, source/loaddisp]
-  - [0x253fb2, pad, pad_253FB2]
+  - [0x253fb4, pad, pad_253FB4]
   - [0x253fb8, .rodata, source/world_man]
   - [0x255848, .rodata, source/message]
   - [0x2558a0, .rodata, source/evmng]

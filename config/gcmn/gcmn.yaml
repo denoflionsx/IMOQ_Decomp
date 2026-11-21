@@ -356,17 +356,14 @@ segments:
   - {start: auto, type: o, name: src/source/trapitemlist.cpp, section: .data, linker_section_order: .data}
   - {start: 0x2a21b4, type: data, name: padding/trapitemlist, linker_entry: false}
   - [0x2a2200, .rodata, source/dfcomplete]
-  - [0x2a221d, pad, pad_2A221D]
   - [0x2a2220, .rodata, source/area01]
-  - [0x2a24ad, pad, pad_2A24AD]
   - [0x2a24b0, .rodata, source/area02]
   - [0x2a2768, .rodata, source/area03]
   - [0x2a27c8, .rodata, source/area04]
-  - [0x2a2953, pad, pad_2A2953]
+  - [0x2a2954, pad, pad_2A2954]
   - [0x2a2958, .rodata, source/area05]
   - [0x2a2ab8, .rodata, source/area07]
   - [0x2a2cc8, .rodata, source/area06]
-  - [0x2a2f2d, pad, pad_2A2F2D]
   - [0x2a2f30, .rodata, source/areab0]
   - [0x2a3638, .rodata, source/areabk0]
   - [0x2a3838, .rodata, source/book]
@@ -421,15 +418,14 @@ segments:
   - [0x2a9248, .rodata, source/gmbox]
   - [0x2a94bc, pad, pad_2A94BC]
   - [0x2a94c0, .rodata, source/gmcircle]
-  - [0x2a94fd, pad, pad_2A94FD]
   - [0x2a9500, .rodata, source/gmetc]
   - [0x2a9570, .rodata, source/gmfood]
-  - [0x2a975a, pad, pad_2A975A]
+  - [0x2a975c, pad, pad_2A975C]
   - [0x2a9760, .rodata, source/gmgate]
   - [0x2a97f0, .rodata, source/gmidol]
-  - [0x2a9a72, pad, pad_2A9A72]
+  - [0x2a9a74, pad, pad_2A9A74]
   - [0x2a9a80, .rodata, source/gmsymbol]
-  - [0x2a9ae9, pad, pad_2A9AE9]
+  - [0x2a9aec, pad, pad_2A9AEC]
   - [0x2a9af0, .rodata, source/boss]
   - [0x2a9c20, .rodata, source/bosscam]
   - [0x2a9c4c, pad, pad_2A9C4C]
@@ -460,7 +456,6 @@ segments:
   - [0x2ae1a0, .rodata, source/pgrider]
   - [0x2ae358, .rodata, source/ccnavi]
   - [0x2ae360, .rodata, source/BreakMirror]
-  - [0x2ae44d, pad, pad_2AE44D]
   - {start: 0x2ae450, type: rodata, name: source/enemytbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/enemytbl.cpp, section: .rodata, linker_section_order: .rodata}
   - {start: 0x2b02d8, type: rodata, name: source/bosstbl, linker_entry: false}
@@ -478,7 +473,6 @@ segments:
   - {start: 0x2cfae0, type: rodata, name: source/equiptbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/equiptbl.cpp, section: .rodata, linker_section_order: .rodata}
   - [0x2df660, .rodata, source/gameover]
-  - [0x2df695, pad, pad_2DF695]
   - [0x2df698, .rodata, source/gamectrl]
   - [0x2df744, pad, pad_2DF744]
   - [0x2df748, .rodata, source/menu]
