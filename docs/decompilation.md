@@ -2618,6 +2618,11 @@ All five retail row addresses match, preserving command removal and scalar delet
 of the recorded `void*`. Relative source-line spacing still differs; native sections
 remain unchanged. Type-entry and full-definition subsequences and exact indices
 each gain one entry.
+`ccParticleGenerator::~ccParticleGenerator` keeps each optional force-field
+deletion with its null guard inside the four-entry loop. All six retail row
+addresses match, preserving scalar deletion and iteration order. Relative
+source-line spacing still differs; native sections remain unchanged. One more
+type entry and full definition retain their original indices.
 `ccDrawElement::Main` keeps its lifetime-expiry flag write with the inner guard,
 inside the nonnegative-lifetime test. All six retail row addresses match,
 preserving the post-decrement and unconditional virtual draw. Relative source-line

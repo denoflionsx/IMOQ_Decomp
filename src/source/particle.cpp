@@ -974,9 +974,7 @@ ccParticleGenerator::~ccParticleGenerator()
     int i;
 
     for (i = 0; i < 4; i++) {
-        if (ff[i]) {
-            delete ff[i];
-        }
+        if (ff[i]) { delete ff[i]; }
     }
 }
 
