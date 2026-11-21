@@ -173,8 +173,7 @@ void ccUprollStr::Ctrl()
             }
 
             now->alpha = alpha;
-            now--;
-            if (now < line) {
+            if (--now < line) {
                 now = &line[15];
             }
         }

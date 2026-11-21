@@ -3086,6 +3086,10 @@ source-line spacing still differs; only line-table sections change.
 All 11 retail row addresses match, preserving head and interior unlinking,
 layer teardown and both recorded locals. Relative source-line spacing still
 differs; only line-table sections change.
+`ccUprollStr::Ctrl` decrements its line pointer inside the wrap condition.
+All 39 retail row addresses match, preserving circular traversal, scroll
+increments, alpha timing and distance fading. Relative source-line spacing
+still differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
