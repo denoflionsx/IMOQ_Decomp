@@ -270,6 +270,14 @@ NUL bytes, establish the retail extents. With byte-array references, both
 read-only sections compare exactly, covering 88,984 bytes in `mailtblp` and
 71,088 bytes in `bbsmsgP`. All 3,009 incoming references still address the
 original text and tables.
+
+The English event, message, mail, bulletin-board and equipment tables contain
+another 222 such literals. Of these, 217 have embedded NUL bytes. Their source
+strings match every byte at the original addresses. The byte-array declarations
+remove 227 spurious relocations from the five references and preserve all
+9,702 retail pointers to the literals. Both reports credit the equipment table's
+complete 64,384-byte read-only section.
+
 The 364 units with code account for 881,500 of 1,370,948 reference data bytes,
 or 1,122,460 after aligning the compiler's sections.
 
