@@ -2938,6 +2938,10 @@ Relative source-line spacing still differs. The two-line reduction shifts the
 later `CLOUD` constructor/destructor absolute line numbers, reducing byte-exact
 tables by two; their row addresses and relative spacing remain exact. Type-order
 metrics, type definitions and reference graphs remain unchanged.
+`ccMessage::SetMsg(ccEvMsgData*, char*)` stores the name in its null-guard
+condition. All 45 retail row addresses match, preserving line-mode selection,
+name and message copying, width checks and cursor reset. Relative source-line
+spacing still differs; native sections and type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

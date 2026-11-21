@@ -422,8 +422,7 @@ void ccMessage::SetMsg(ccEvMsgData* m, char* n)
     data = m;
     msg.emode = m->emode;
     msg.chain = 0;
-    name = n;
-    if (n) {
+    if (name = n) {
         sf[0] = ccKanjiStrlen(name);
         strClm[0] = -1;
         if (sf[0] < 73) {
