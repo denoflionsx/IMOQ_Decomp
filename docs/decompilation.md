@@ -2681,6 +2681,11 @@ line-table sections change.
 seven retail row addresses match, preserving the epitaph-dependent action
 arguments, virtual calls, speed reduction and compiler-state pragma. Relative
 source-line spacing still differs; only line-table sections change.
+`ccBoss::ChangeNextPattern` uses two-line single-statement branches for
+its epitaph-dependent action change. All 13 retail row addresses match,
+preserving pattern-terminator handling, movement reset and virtual pattern-index
+advancement. Relative source-line spacing still differs; only line-table
+sections change.
 `ccBossEffMeteoriteMissile::~ccBossEffMeteoriteMissile` keeps consecutive short
 guards for both clumps and its animation array. All 15 retail row addresses match,
 preserving the animation-array callback, nine remaining array deletions and base

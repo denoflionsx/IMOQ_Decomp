@@ -727,12 +727,10 @@ void ccBoss::ChangeNextPattern()
 
     moveSpd = 0.0f;
     ClearVector(moveVector);
-    if (!CheckEpitaph()) {
+    if (!CheckEpitaph())
         ChangeAction(0, 1, 4);
-    }
-    else {
+    else
         ChangeAction(12, 3, 4);
-    }
 
     patIndex = ExecPatternIndex(tbl, patIndex);
 }
