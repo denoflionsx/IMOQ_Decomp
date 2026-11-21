@@ -624,6 +624,20 @@ the name `.reginfo`. The staging step removes that unreferenced local label
 while keeping its section and masks. Linking the original EE compiler object
 for `abs` also leaves the label out of the final ELF.
 
+Both period linkers also read the register masks of unselected members of
+the hard-float EE GCC 2.96 `libgcc.a`. Its exception code accounts for
+floating-point registers 27 through 31. With this archive, the entire
+24-byte `.reginfo` record matches retail. All 30 functions reconstructed in
+`src/sdk/libgcc` match this archive in instructions and relocation targets.
+The data-only member also reproduces its 24 bytes.
+
+The linker stages the library after the main objects. Its four ordinary
+code and data sections get distinct names. MWLD's `KEEP_SECTION` roots
+retain the game sections, and `REF_INCLUDE` places a referenced archive
+routine in the corresponding main region. The unused GNU startup routine
+stays in the archive. A separate link of a C caller pulled in its 160-byte
+`__ffsdi2` routine and its call followed a 64 KiB rebase.
+
 The two former GCMN voice-table bindings to
 private fellow14 and areab0 literals were false pointer detections: the words
 are voice-file offsets, as the `VOICE_DATA` fields and sound consumers show.

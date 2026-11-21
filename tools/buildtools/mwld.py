@@ -13,6 +13,7 @@ from pathlib import Path
 
 from tools.setup import JANUARY_LINKER_HASH, LINKER_HASH, file_matches
 from .elf_patcher import CROSS, objcopy, read_elf, rename_symbols, symbols
+from .gcc_support import prepare_library, duplicate_winners, expected_duplicates
 
 OVERLAY_SUFFIX = '$overlay$'
 GNU_ONLY = ('.MIPS.abiflags', '.gnu.attributes')
@@ -101,13 +102,16 @@ def stage(manifest, directory, scoped_overlays=False):
     return {name: values.pop() for name, values in fixed.items()}
 
 
-def linker_inputs(manifest, scoped_overlays):
+def linker_inputs(manifest, scoped_overlays, support=None):
     order = list(manifest.get('input_order', (obj['name'] for obj in manifest['objects'])))
-    if not scoped_overlays:
-        return order
     owners = {obj['name']: obj['target'] for obj in manifest['objects']}
-    if len(order) != len(owners) or set(order) != set(owners):
+    if (scoped_overlays or support) and (len(order) != len(owners) or set(order) != set(owners)):
         raise ValueError('input_order must contain every staged object exactly once')
+    if not scoped_overlays:
+        if support:
+            first_overlay = next((i for i, name in enumerate(order) if owners[name] != 'main'), len(order))
+            order.insert(first_overlay, support)
+        return order
     groups = [(target, list(names)) for target, names in groupby(order, key=owners.__getitem__)]
     targets = [target for target, _ in groups]
     if not targets or targets[0] != 'main' or len(targets) != len(set(targets)):
@@ -120,13 +124,15 @@ def linker_inputs(manifest, scoped_overlays):
                 result += ['-overlaygroup', 'overlays,0xff']
             result += ['-overlay', manifest['targets'][target]['basename']]
         result += names
+        if target == 'main' and support:
+            result.append(support)
     return result
 
 
 def write_maps(xmap, elf_path, manifest, out):
     """Write GNU-style maps from the xMAP and ELF symbols."""
     owner = {obj['name']: obj for obj in manifest['objects']}
-    pattern = re.compile(r'^  ([0-9A-F]{8}) ([0-9A-F]{8}) (\.[\w.]+)\s+.+?\t\((\S+)\)$')
+    pattern = re.compile(r'^  ([0-9A-F]{8}) ([0-9A-F]{8}) (\.[\w.]+)\s+.+?\t\(([^)]*)\)$')
     runs = {target: [] for target in manifest['targets']}
     current = None
     for line in xmap.read_text(errors='replace').splitlines():
@@ -135,7 +141,13 @@ def write_maps(xmap, elf_path, manifest, out):
             current = header.group(1) if header.group(1) in runs else None
             continue
         m = pattern.match(line)
-        if not m or m.group(4) not in owner or current is None:
+        if not m or current is None:
+            continue
+        staged = m.group(4)
+        if staged not in owner and manifest.get('gcc_support') and staged.startswith('libgcc.a '):
+            member = staged.split(' ', 1)[1].strip().removesuffix('/')
+            owner[staged] = dict(path=f'{manifest["gcc_support"]}({member})', target='main')
+        if staged not in owner:
             continue
         address, size, section, staged = int(m.group(1), 16), int(m.group(2), 16), m.group(3), m.group(4)
         obj = owner[staged]
@@ -197,7 +209,7 @@ def main():
         parser.exit(1, 'MWLD checksum mismatch; run tools/setup.py\n')
     manifest = json.loads(args.lcf.with_suffix('.json').read_text())
     try:
-        inputs = linker_inputs(manifest, scoped_overlays)
+        inputs = linker_inputs(manifest, scoped_overlays, 'libgcc.a' if manifest.get('gcc_support') else None)
     except ValueError as error:
         parser.error(str(error))
     out = args.lcf.parent
@@ -206,6 +218,10 @@ def main():
         shutil.rmtree(directory)
     directory.mkdir(parents=True)
     fixed = stage(manifest, directory, scoped_overlays)
+    winners, definitions = {}, {}
+    if manifest.get('gcc_support'):
+        _, definitions = prepare_library(manifest['gcc_support'], directory, read_symbols)
+        winners = duplicate_winners(manifest, directory, read_symbols)
     layout = args.lcf.read_text()
     # The layout's own symbols need no fixed address.
     derived = set(re.findall(r'^\t\t(\w+) = ', layout, re.M))
@@ -223,7 +239,8 @@ def main():
     messages = result.stdout + result.stderr
     if messages:
         print(messages, end='')
-    if result.returncode != 0 or 'Warning' in messages or 'Error' in messages:
+    diagnostics_ok = expected_duplicates(messages, winners, definitions) if winners else not ('Warning' in messages or 'Error' in messages)
+    if result.returncode != 0 or not diagnostics_ok:
         parser.exit(1, 'MWLD link failed\n')
     shutil.move(directory / elf, out / elf)
     shutil.move(directory / (elf + '.xMAP'), out / xmap)

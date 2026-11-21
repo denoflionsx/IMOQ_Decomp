@@ -16,7 +16,10 @@ python tools/setup.py
 
 Setup verifies installed downloads and preserves unchanged extracted files.
 It installs MWCC 3.0 / 3.0.1 and the EE GCC tools. Newlib uses the
-DTL-S2324 SDK's 2.96-ee-001003 C frontend. The 2.96-ee-001003-1 package
+DTL-S2324 SDK's 2.96-ee-001003 C frontend. Setup also installs its hard-float
+`libgcc.a` for the native link. If an earlier checkout already has the
+compilers, rerun `python tools/setup.py` to install the support library.
+The 2.96-ee-001003-1 package
 supplies the assembler for `modff`. Setup also installs the DTL-S13010 SDK's
 2.9-ee-991111-01 with its Linux runtime and the earlier 2.9-ee-991111
 assembler. It adds the SDK's VU assembler, `ee-dvp-as`, as
@@ -157,7 +160,7 @@ python tools/verify_shift.py --delta 0x8000
 python tools/verify_shift.py --base 0x108000
 ```
 
-With `--delta`, the verifier copies the native object files, appends a
+With `--delta`, the verifier copies the native objects and support archive, appends a
 zero-filled gap to the test startup object and calls MWLD. With `--base`,
 it changes the main load address in a copy of the linker command file and
 relinks the original objects, including startup. It checks the ELF entry

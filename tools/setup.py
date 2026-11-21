@@ -32,6 +32,8 @@ MWCC_TOOLCHAINS = {
         'compiler_hash': '0e16a5d6205101f840f85c02664f21cd63b39a0dec2dff417b3a61b4477f0e00',
     },
 }
+GCC_SUPPORT_LIBRARY = 'tools/toolchain/ee-gcc2.96-support/libgcc.a'
+GCC_SUPPORT_LIBRARY_HASH = 'ed2c63351ed9516907875ef8ef16c15503cd6ae5b844a6f3641a003ef06ca7a2'
 GCC_TOOLCHAINS = {
     '2.96': {
         'cpp_defines': ['__GNUC__=2', '__GNUC_MINOR__=96', '__GNUC_PATCHLEVEL__=0'],
@@ -221,6 +223,7 @@ def main():
     for profile in MWCC_TOOLCHAINS.values():
         if 'recomp' in profile:
             build_recomp(profile)
+    install_file(Path(GCC_SUPPORT_LIBRARY), GCC_296_FRONTENDS + 'libgcc.a', GCC_SUPPORT_LIBRARY_HASH, executable=False)
     for version, profile in GCC_TOOLCHAINS.items():
         if 'frontend_url' in profile:
             for tool in ('compiler', 'cpp'):

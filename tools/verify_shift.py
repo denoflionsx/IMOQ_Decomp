@@ -527,6 +527,10 @@ def relink(repo, manifest, layout, delta, output, crt0):
         destination = inputs / obj['name']
         shutil.copy2(repo / obj['path'], destination)
         obj['path'] = str(destination.resolve())
+    if frozen.get('gcc_support'):
+        destination = inputs / 'libgcc.a'
+        shutil.copy2(repo / frozen['gcc_support'], destination)
+        frozen['gcc_support'] = str(destination.resolve())
     for target, info in frozen['targets'].items():
         for index, source in enumerate(info['fixed']):
             destination = inputs / f'{target}-fixed-{index}.txt'

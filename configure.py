@@ -19,7 +19,8 @@ from splat.scripts import split
 from splat.util import symbols
 from tools.buildtools.elf_patcher import CROSS, read_elf, read_symbol_names, restore_names, symbols as elf_symbols
 from tools.buildtools.mwcc import source_lines
-from tools.setup import DVP_ASSEMBLER, GCC_TOOLCHAINS, JANUARY_LINKER, LINKER, MW_ASSEMBLER, MWCC_TOOLCHAINS
+from tools.buildtools.gcc_support import SECTIONS as GCC_SECTIONS, PREFIX as GCC_PREFIX
+from tools.setup import GCC_SUPPORT_LIBRARY, DVP_ASSEMBLER, GCC_TOOLCHAINS, JANUARY_LINKER, LINKER, MW_ASSEMBLER, MWCC_TOOLCHAINS
 
 TARGETS = {
     'main': 'SLUS_202.67', 'gcmn': 'GCMN.PRG', 'demo': 'DEMO.PRG',
@@ -649,6 +650,12 @@ def target_layout(target, basename, entries, linked):
         if ctor_entries and entry is ctor_entries[-1]:
             body.append(f'_{target}_static_init_end = .;' if overlay else '__static_init_end = .;')
     if not overlay:
+        # A real fallback member belongs to the same main section as project inputs.
+        for section in GCC_SECTIONS:
+            last = next((i for i in reversed(range(len(body))) if body[i].endswith(f' ({section})')), None)
+            if last is None:
+                raise ValueError(f'Main layout has no {section} input for the GNU support library')
+            body.insert(last + 1, f'* ({GCC_PREFIX}{section})')
         # The segment alignment, which the overlays' load address follows.
         body.append('. = ALIGN(_align_segment);')
         for name in vu_objects:
@@ -725,7 +732,9 @@ def build_link(ninja, layouts, linker):
     keep_sections = sorted(set().union(*(layout['keep_sections'] for layout in layouts)))
     lcf = ['MEMORY', '{', *(f'\t{layout["memory"]}' for layout in layouts),
            f'\theap (RW) : ORIGIN = AFTER({regions}), LENGTH = 0', '}', '',
-           'KEEP_SECTION', '{', '\t' + ', '.join(keep_sections), '}', '', 'SECTIONS', '{',
+           'KEEP_SECTION', '{', '\t' + ', '.join(keep_sections), '}', '',
+           'REF_INCLUDE', '{', '\t' + ', '.join(GCC_PREFIX + section for section in GCC_SECTIONS), '}', '',
+           'SECTIONS', '{',
            f'\t_align_segment = {SEGMENT_ALIGNMENT:#x};']
     for layout in layouts:
         lcf += layout['section'] + ['']
@@ -750,13 +759,14 @@ def build_link(ninja, layouts, linker):
     for info in targets.values():
         info['multidefs'] = sorted(multidefs[info['section']])
     manifest = dict(objects=list(objects.values()), targets=targets, input_order=linker_input_order(layouts, objects),
-                    linker=linker, deadstrip=True)
+                    linker=linker, deadstrip=True, gcc_support=GCC_SUPPORT_LIBRARY)
     write_file('build/link.json', json.dumps(manifest, indent=1) + '\n')
     infos = targets.values()
     main = targets['main']
     outputs = [f'build/{info["basename"]}.{suffix}' for info in infos for suffix in ('rom', 'map')]
     extra = sorted({path for info in infos for path in info['fixed']})
     tools = [linker, WIBO, CROSS + 'objcopy', 'tools/buildtools/mwld.py', 'tools/setup.py', PATCHER, 'build/link.json']
+    tools += [GCC_SUPPORT_LIBRARY, CROSS + 'ar', 'tools/buildtools/gcc_support.py']
     ninja.build(f'build/{main["basename"]}.elf', 'mwld', 'build/link.lcf', implicit=list(objects) + extra + tools,
                 implicit_outputs=outputs + [f'build/{main["basename"]}.xMAP'])
     for target, info in targets.items():

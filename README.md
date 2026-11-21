@@ -140,9 +140,10 @@ The native and GNU builds pass the configured values to the EE kernel.
 Both linkers use `_align_segment` for the segment ends and place `end` and
 `_end` together at the start of the heap. The January ELF reproduces all 30
 named undefined entries in the retail symbol table.
-The ELF's general-register usage mask matches retail, including the kernel
-exception handler's use of `$k0`. Its floating-point mask records registers
-0 through 26. Retail also records registers 27 through 31.
+The ELF's complete 24-byte MIPS register-information record matches retail.
+It includes the kernel exception handler's use of `$k0`, all 32 floating-point
+registers and the linked value of `_gp`. MWLD obtains the high floating-point
+registers from the EE GCC 2.96 support library.
 Run `python tools/verify_shift.py --delta 0x8000` to
 repeat a native shift. Gaps of 128 bytes, 32 KiB and 64 KiB pass every site,
 including the ten VU relocations. A separate 16-byte relink passes all five
@@ -150,7 +151,7 @@ images and their debug records as alignment moves different inputs by 16, 64
 and 128 bytes. Moving SDK data independently also resolves all eight tested addresses
 from the original consumer objects.
 
-Relinking the same 425 inputs with main based at `0xF8000`, `0x108000` and
+Relinking the same 425 objects and support library with main based at `0xF8000`, `0x108000` and
 `0x200000` also moves startup and the ELF entry point. Run
 `python tools/verify_shift.py --base 0x108000` to repeat this check.
 All 125,833 relocation sites, the
