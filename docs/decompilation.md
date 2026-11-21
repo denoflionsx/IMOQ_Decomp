@@ -2599,6 +2599,13 @@ the virtual call and both base destructors. Relative source-line spacing still
 differs; native sections remain unchanged. Its full-definition subsequence gains
 one entry, while four fewer type entries and three fewer definitions retain their
 original indices; structural type mappings remain unchanged.
+`ccWaterSummonsElement::~ccWaterSummonsElement` keeps its array and virtual
+ice-effect deletions with consecutive short guards. All five retail row addresses,
+columns and relative source lines match, preserving the array callback and both
+base destructors. Native sections remain unchanged. The type-entry subsequence
+gains one entry, the full-definition subsequence loses two, and one fewer type entry
+and two fewer definitions retain their original indices; structural mappings remain
+unchanged.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table

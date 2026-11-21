@@ -2744,13 +2744,8 @@ ccWaterSummonsElement::ccWaterSummonsElement(ccSkill* skillPtr, int level)
 
 ccWaterSummonsElement::~ccWaterSummonsElement()
 {
-    if (m_elements) {
-        delete[] m_elements;
-    }
-
-    if (m_iceFall) {
-        delete m_iceFall;
-    }
+    if (m_elements) { delete[] m_elements; }
+    if (m_iceFall) { delete m_iceFall; }
 }
 
 void ccWaterSummonsElement::Main()
