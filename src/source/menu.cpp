@@ -18124,9 +18124,7 @@ void ccMenuCtrl::SellMenuDisp()
         font->SetAlpha(alpha);
         font->SetPos(n0 + 8, n1);
         pr = waitCount * (ccGetItemPrice(il->category, il->id) / 2);
-        if (pr > 9999999) {
-            pr = 9999999;
-        }
+        if (pr > 9999999) { pr = 9999999; }
 
         font->MakeNum(0, 7, pr);
         font->MakePacketStr((char*)"GP", 0);

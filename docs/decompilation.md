@@ -2991,6 +2991,12 @@ source-line spacing still differs; only line-table sections change.
 states, movement, fade and countdown handling, hit and command registration,
 and the final ground check. Relative source-line spacing still differs; native
 sections and type-order metrics remain unchanged.
+`ccMenuCtrl::SellMenuDisp` keeps the sale-proceeds cap with its guard on
+one line. All 45 retail row addresses match, preserving item pricing, quantity
+and currency rendering, and confirmation layout. Native sections remain unchanged;
+relative source-line spacing still differs. Type-entry and definition subsequences
+each gain one while exact-index counts each decrease by two; variable-owned
+type-order metrics, type definitions and reference graphs remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
