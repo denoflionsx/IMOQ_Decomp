@@ -3121,6 +3121,11 @@ source line. Fourteen enemy routines do the same for a weapon controller's
 All 32 routines emit every retail row address in order. Their compiler objects
 retain every byte of the original build's type and function records.
 
+`ccAnm::NoteProcess` assigns `noteRoot` to `note` in the initial null guard,
+then advances `note` in the existing `do` loop's condition. This reproduces
+all seven retail row addresses while preserving callback dispatch and the
+recorded local. Relative source-line spacing remains different.
+
 The character-hit and model-hit registration helpers keep their guarded
 head and tail updates on the condition lines. Both removal helpers do the
 same for tail repairs, and `ccCharHit::SetHitSW` keeps its enable call with

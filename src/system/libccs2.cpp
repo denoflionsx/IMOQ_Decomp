@@ -3628,12 +3628,10 @@ void ccAnm::NoteProcess()
     ccAnmNote* note;
 
     if (funcNoteProcess) {
-        note = noteRoot;
-        if (note) {
+        if ((note = noteRoot) != 0) {
             do {
                 funcNoteProcess(note);
-                note = note->next;
-            } while (note);
+            } while ((note = note->next) != 0);
         }
     }
 }
