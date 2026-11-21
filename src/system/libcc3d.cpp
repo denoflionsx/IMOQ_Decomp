@@ -820,9 +820,7 @@ void ccCam::SetMatrix_PosRotXYZDebug(float* pos, float* rot, sceVu0FVECTOR* debu
     s = (S*)ccSpadAlloc(sizeof(S));
     sceVu0UnitMatrix(s->m0);
     sceVu0RotMatrixX(s->m0, s->m0, 3.1415927f);
-    if (debugMat) {
-        sceVu0MulMatrix(s->m0, s->m0, debugMat);
-    }
+    if (debugMat) { sceVu0MulMatrix(s->m0, s->m0, debugMat); }
 
     sceVu0RotMatrixX(s->m0, s->m0, rot[0]);
     sceVu0RotMatrixY(s->m0, s->m0, rot[1]);

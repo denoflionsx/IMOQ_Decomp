@@ -1830,6 +1830,11 @@ different.
 on one row. The existing inline `ccModel::SetRenderState` expansion then reproduces
 the retail row addresses and relative source-line spacing.
 
+`ccCam::SetMatrix_PosRotXYZDebug` keeps the optional matrix multiplication
+with its null guard. All 21 retail row addresses match, preserving transform
+order and the scratchpad save/restore shared with `SetMatrix_PosRotXYZ`.
+Relative source-line spacing remains different.
+
 `ccCam` has an empty destructor: libcc3d keeps its weak `__dt__5ccCamFv` copy.
 `ccStream::~ccStream` null-checks the camera both explicitly and inside `delete`, which
 only an inline destructor produces. With the destructor visible to every unit, both
