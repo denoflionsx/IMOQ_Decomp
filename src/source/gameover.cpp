@@ -259,9 +259,7 @@ void ccGameOverNoise::StretchTV_Y()
     int Ay2;
 
     Ay2 = Ay >> 1;
-    if (!Ay2) {
-        Ay2 = 1;
-    }
+    if (!Ay2) { Ay2 = 1; }
 
     Ay = Ay - Ay2;
     if (Ay == 1) {
@@ -290,9 +288,7 @@ void ccGameOverNoise::StretchTV_X()
     int Ax2;
 
     Ax2 = Ax >> 2;
-    if (!Ax2) {
-        Ax2 = 1;
-    }
+    if (!Ax2) { Ax2 = 1; }
 
     Ax = Ax - Ax2;
     if (Ax == 1) {

@@ -2356,6 +2356,10 @@ with the corresponding guards. `FadeInOut` joins both `else` boundaries,
 and `FadeOut` joins its final `else`. Together with the short return in
 `effCheckAttributeGuardEntry`, all 29 retail row addresses match; the latter
 lookup, `FadeOut` and `FadeInOut` also reproduce relative source lines.
+`ccGameOverNoise::StretchTV_X` and `StretchTV_Y` keep the minimum-step
+assignment with its zero guard. Their 30 retail row addresses match, preserving
+the separate state transitions, flash calls and view-frame calculations.
+Relative source-line spacing remains different; only line-table sections change.
 `ccThEffectStr` keeps the `MainStr` call with its stop-flag guard. Its eight
 retail row addresses match while preserving thread setup, the cleanup API
 and the infinite-loop structure. Relative source-line spacing remains different.
