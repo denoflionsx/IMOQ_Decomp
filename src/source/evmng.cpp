@@ -8209,9 +8209,7 @@ static void ccRegisterRandomNpc(int entNum)
             for (int i = 0; i < m; i++) {
                 int id = ccRand() % 50;
 
-                if (id < 0) {
-                    id = -id;
-                }
+                if (id < 0) { id = -id; }
 
                 for (;;) {
                     if (!list[id]) {

@@ -2713,6 +2713,11 @@ In `ccEntryCtrl::deleteAllGimmick` and `deleteAllNpc`, the list head and
 count are loaded on consecutive lines. All six functions reproduce their
 complete relative line tables and their original local-variable records.
 
+`ccRegisterRandomNpc` keeps its negative-index correction with the guard.
+All twenty-seven retail row addresses match, preserving the duplicate-search
+loop, registry writes and NPC registration call. Relative source-line spacing
+remains different; only line-table sections change.
+
 The movie read buffer's begin and end routines for both reads and writes
 reproduce every retail row address, column and relative source line. The end
 routines clamp the requested size when initializing `size_ok`, then update
