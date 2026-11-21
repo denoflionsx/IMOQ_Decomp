@@ -2725,6 +2725,11 @@ change.
 fade-and-scale completion guard. All 20 retail row addresses match, preserving
 pattern wrapping, both animation results and the two-phase fade/scale setup.
 Relative source-line spacing still differs; only line-table sections change.
+`DUNGEON::DrawWater` keeps the scrolling texture-coordinate reset with its
+wrap guard. All 19 retail row addresses match, preserving static initialization,
+animation advancement, VU coordinate conversion, water-object update and draw
+order across layers 1 and 6. Relative source-line spacing still differs; only
+line-table sections change.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table

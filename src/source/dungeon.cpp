@@ -10588,9 +10588,7 @@ void DUNGEON::DrawWater()
         SetUVOf(water[1], u, 0.0f, 2);
         SetUVOf(water[2], 0.0f, u, 1);
         u = 0.005f + u;
-        if (u >= 1.0f) {
-            u = 0.0f;
-        }
+        if (u >= 1.0f) { u = 0.0f; }
 
         waterUVModifi((ccObj*)water[0]->GetSubstAdrsF("OBJ_f_8s40_", false));
         worldman->SetActiveLayer(1);
