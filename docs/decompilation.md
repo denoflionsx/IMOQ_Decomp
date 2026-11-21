@@ -2389,7 +2389,9 @@ The heap allocator and PCM driver use the same interrupt restoration as the
 ring buffer. All 238 retail row addresses match in the thirteen functions
 attributed to `sysmem.cpp`. The PCM start, end, and next-data calls reset
 the write count. Their line-address sequences and the write-block setter's
-also match retail.
+also match retail. `GetWriteBlock` keeps its inactive-thread guard and return
+on one line, reproducing all nine retail row addresses without changing
+instructions or debug declarations.
 
 In `ccBufferSampling::MakePacket`, the two packet branches declare
 separate scratchpad types named `S`. Each has the same eight members.

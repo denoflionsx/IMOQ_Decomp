@@ -106,9 +106,7 @@ void ccPcmSound::Close()
 // Returns 0 when the ring is full (counted in pcmErr0)
 char* ccPcmSound::GetWriteBlock()
 {
-    if (tscb == 0) {
-        return 0;
-    }
+    if (tscb == 0) { return 0; }
 
     if (pcmBuff == 0 || pcmBuffCnt == 256) {
         pcmErr0++;
