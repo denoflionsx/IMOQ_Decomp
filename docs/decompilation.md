@@ -3009,6 +3009,10 @@ The AI's `SysMsgEntry` and `SysMsgWithdrawal` wrappers, `ccThAISystemDelete`,
 the opening brace and the first statement. Each complete line table
 reproduces the retail row addresses, columns and relative source lines.
 
+`ccAISysMsgSend` and `ccAISysMsgSendP` separate the name and payload fields
+from the sender, receiver, priority and delivery time. Both helpers reproduce
+their complete relative line tables, including the gap after the opening brace.
+
 `ccAI::DirectionOfTarget`, `SetTargetPosDirc` and `CheckEyeLineToTarget`
 also reproduce their complete relative line tables. The direction helper's
 nested `else` shares the preceding closing brace; the vector setup and

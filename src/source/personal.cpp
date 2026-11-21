@@ -6178,12 +6178,14 @@ int ccAISysMsgReceiveTail(ccAIEntry* receiver, ccAISysMsg* message)
 
 int ccAISysMsgSend(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime)
 {
+
     ccAISysMsg* msg;
 
     msg = ccAISys->NewMessage();
     if (msg) {
         msg->name = name;
         msg->param = 0;
+
         msg->sender = sender;
         msg->receiver = receiver;
         msg->priority = priority;
@@ -6196,6 +6198,7 @@ int ccAISysMsgSend(int name, short, unsigned short sender, unsigned short receiv
 
 int ccAISysMsgSendP(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, int param, void* ptr)
 {
+
     ccAISysMsg* msg;
 
     msg = ccAISys->NewMessage();
@@ -6203,6 +6206,7 @@ int ccAISysMsgSendP(int name, short, unsigned short sender, unsigned short recei
         msg->name = name;
         msg->param = param;
         msg->pointer = ptr;
+
         msg->sender = sender;
         msg->receiver = receiver;
         msg->priority = priority;
