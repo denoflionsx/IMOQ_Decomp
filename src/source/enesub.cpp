@@ -1263,24 +1263,14 @@ void ccEnemyDustCtrl::ctrl(ccEntryObj* lobj, int note)
 
 void ccPiLimit(float* rot)
 {
-    if (*rot > 3.1415927f) {
-        *rot -= 6.2831855f;
-    }
-
-    if (*rot < -3.1415927f) {
-        *rot += 6.2831855f;
-    }
+    if (*rot > 3.1415927f) { *rot -= 6.2831855f; }
+    if (*rot < -3.1415927f) { *rot += 6.2831855f; }
 }
 
 float ccPiLimit(float rot)
 {
-    if (rot > 3.1415927f) {
-        rot -= 6.2831855f;
-    }
-
-    if (rot < -3.1415927f) {
-        rot += 6.2831855f;
-    }
+    if (rot > 3.1415927f) { rot -= 6.2831855f; }
+    if (rot < -3.1415927f) { rot += 6.2831855f; }
 
     return rot;
 }

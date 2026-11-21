@@ -2342,6 +2342,9 @@ The demo's `handler_endimage` keeps its positive-count decrement with the
 guard, then clears `isFrameEnd` and exits the interrupt handler. All seven
 retail row addresses and relative source lines match, preserving the volatile
 buffer count and existing `ExitHandler` expansion.
+Both `ccPiLimit` overloads keep the two independent angle-wrap assignments
+with their guards on consecutive lines. Their nine retail row addresses and
+relative source lines match, preserving the original floating-point constants.
 In `ccParticle::Setup`, the effect pointer `tex` receives the final
 transparency write. The retry and animation-pattern checks have separate tests
 for their enable flags. All 166 retail row addresses are present, with four
