@@ -103,6 +103,7 @@ void initHitCheck1()
     ccCharHitEntryNum = 0;
     ccCharHitTop = 0;
     ccCharHitTail = 0;
+
     ccModelHitEntryNum = 0;
     ccModelHitTop = 0;
     ccModelHitTail = 0;
