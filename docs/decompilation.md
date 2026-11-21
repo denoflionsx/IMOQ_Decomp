@@ -2349,6 +2349,10 @@ source-line spacing remains different.
 while computing `dist` separately through the vector and square-root APIs.
 All eight retail row addresses match; relative source-line spacing remains
 different.
+`inuCheckNote` keeps the dog-effect call with its parameter guard, while the
+sound call remains on a separate row. All seven retail row addresses match,
+preserving the switch and callback calls. Relative source-line spacing
+remains different.
 The demo's `handler_endimage` keeps its positive-count decrement with the
 guard, then clears `isFrameEnd` and exits the interrupt handler. All seven
 retail row addresses and relative source lines match, preserving the volatile

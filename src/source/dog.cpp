@@ -409,9 +409,7 @@ static void inuCheckNote(ccAnmNote* note)
             ccSeSetParamInu(note->param, inuPtr);
         }
 
-        if (note->param == 1) {
-            inuPtr->effect();
-        }
+        if (note->param == 1) { inuPtr->effect(); }
         break;
     }
 }
