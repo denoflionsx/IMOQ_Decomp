@@ -2880,6 +2880,11 @@ graphs remain unchanged.
 the special line indices. All 27 retail row addresses match, preserving the
 `-1` to 9 and `-2` to 18 mappings, line initialization, linking and building.
 Relative source-line spacing still differs; only line-table sections change.
+`ccBossEffManager::ccBossEffManager` uses the same two-line table-clearing
+loop as `ccEffectManager`. All nine retail row addresses match, preserving
+blur construction, initialization of all 1,024 effect slots, cinema allocation
+and `Init`. Relative source-line spacing still differs; native sections and
+type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

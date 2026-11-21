@@ -302,9 +302,8 @@ ccBossEffManager::ccBossEffManager()
     int i;
 
     m_bInitialized = 0;
-    for (i = 0; i < 1024; i++) {
+    for (i = 0; i < 1024; i++)
         m_effTbl[i] = 0;
-    }
 
     m_cinema = 0;
     m_cinema = new ccBossEffCinemaFade(0);
