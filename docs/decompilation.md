@@ -2605,6 +2605,11 @@ Native sections remain unchanged.
 with their null guards on consecutive lines. All five retail row addresses,
 columns and relative source lines match, preserving animation-before-clump
 cleanup. Native sections remain unchanged.
+`FOBJECT::~FOBJECT` uses consecutive short guards too, retaining its opposite
+clump-before-animation order. All five retail row addresses, columns and relative
+source lines match; native sections remain unchanged. The source-line shift makes
+`FOBJECT::Draw` lose its byte-for-byte line-table match while preserving its row
+addresses, columns and relative source lines.
 `ccLattice::~ccLattice` keeps its optional packet deletion with the null guard.
 All four retail row addresses match, preserving the packet pointer type and scalar
 deletion. Relative source-line spacing still differs; native sections remain unchanged.

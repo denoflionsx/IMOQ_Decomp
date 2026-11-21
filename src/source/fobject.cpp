@@ -79,13 +79,8 @@ FOBJECT::FOBJECT()
 
 FOBJECT::~FOBJECT()
 {
-    if (clump) {
-        delete clump;
-    }
-
-    if (anm) {
-        delete anm;
-    }
+    if (clump) { delete clump; }
+    if (anm) { delete anm; }
 }
 
 void FOBJECT::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, char* name, char* anmname)
