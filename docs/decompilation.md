@@ -210,14 +210,15 @@ not establish an overlay-to-overlay dependency.
 EE GCC units take their toolchain and flags from their directory (`GCC_UNITS` in
 `configure.py`), each a pinned Linux preprocessor, frontend, and EE assembler.
 Sony's libraries (the Sony profile) build with the DTL-S13010 SDK's GCC
-2.9-ee-991111-01 and its assembler at `-O2 -G0`. newlib's `libc` and `libm` and
-`libgcc` (the newlib profile) build with GCC 2.96-ee-001003 at
+2.9-ee-991111-01 and its assembler at `-O2 -G0`. newlib's `libc` and `libm`
+(the newlib profile) build with GCC 2.96-ee-001003 at
 `-O2 -G0 -g -fno-builtin`, newlib's own flags, and the assembler of the earlier
 `ee-gcc2.9-991111` release. Six files differ: `diei`, `tlbfunc`, `abort`,
 `_free_r` and `fabsf` add a flag, and `modff` takes the 2.96 assembler with R4000
-scheduling. Every unit was compiled with each pinned frontend and assembler:
-the three 2.9 frontends agree on every Sony unit except `libvu0.c`,
-and only 2.96 reproduces newlib and `libgcc`. Among the assemblers, the
+scheduling. The earlier per-file compiler/assembler matrix found that the
+three 2.9 frontends agreed on every Sony unit except `libvu0.c`, and only
+2.96 reproduced newlib and the reconstructed libgcc bodies. The shared libgcc
+source profiles below use their own recipe. Among the assemblers, the
 DTL-S13010 one is the only one that reproduces every Sony unit (it fills return
 and call delay slots and keeps the floating-compare hazard nop), and the
 991111 one the only one that reproduces every newlib unit but `modff` (it keeps
@@ -226,9 +227,10 @@ The period GCC drivers pass the C source directly to `cc1`, with the input
 before `-o`. Both the C frontend and the assembly preprocessor write their header
 dependencies while compiling the input. The 178 C objects record their source filenames in `.mdebug`.
 All 190 EE GCC objects, including the twelve preprocessed assembly files, are
-byte-identical on repeat builds in the same checkout. With the libgcc SDK working
-directory available, 91 objects record a checkout-dependent directory in
-`.mdebug`. These are 43 libm, 38 libc and ten integer libgcc modules.
+byte-identical on repeat builds in the same checkout. With the recorded SDK
+working directory available, 109 also match byte for byte across two checkouts,
+including all 29 libgcc modules. Only the `.mdebug` section payload differs
+in the other 81 objects, which come from libm (43) and libc (38).
 The assembler takes `-mabi=eabi`, as in all three pinned GCC drivers. Thirty-two
 source files in libdev, libipu, libkernl, libmpeg, libpad and libvu0 use the basenames
 recorded in their Sony SDK 2.4.2 archive members. Compiling them in their source
@@ -284,6 +286,39 @@ match their SDK archive members byte for byte, including the ECOFF records.
 The relocatable link inputs also match when compiled from the local source
 directory. [SCE Tool-Libs 2.4.2 source archive](https://archive.org/download/ps2_sdks/SCE%20Tool-Libs%202.4.2%20-%20DTL-S2324_broken.zip)
 
+Ten integer modules share `libgcc2.c`, `libgcc2.h` and `longlong.h` from
+the October 3, 2000 GCC tree, before `__clz_tab` became a separate module.
+The November 6 compiler headers supply the machine modes recorded in the SDK
+objects. Native builds use Sony's target headers and `-O2 -G0 -g1`. The
+assembler takes `-EL -mcpu=5900 -mips3 -G0 -mabi=eabi -g`.
+[GCC runtime source](https://github.com/gcc-mirror/gcc/tree/7e51098e709b1248a2334b7a19b6d27e6ce88cfc/gcc)
+and [compiler headers](https://github.com/gcc-mirror/gcc/tree/f34c06e547edb048d9c5be8a2c019027da03da5f/gcc).
+
+Nine integer modules reproduce their complete archive members, totaling
+84,866 bytes. The DTL-S13010 assembler reproduces all 68 bytes of `__fixsfdi`
+and its 7,440-byte ECOFF section. It emits two `.rel.text` entries. The SDK
+object also has an empty `.rela.text` section, accounting for the difference
+between the 8,364-byte build and the 8,416-byte archive member. All 29 prepared
+libgcc link inputs and the complete native ELF are byte-identical to the previous build.
+
+The current GNU build uses the generic arithmetic in `longlong.h` and R5900
+ABI declarations. It adds 128 bytes to the modern main image. The exported
+ABI and external dependencies agree with the earlier build, as do the result
+bits in 111,085 host comparisons. All 29 Clang compilation database entries
+pass their syntax checks. Clang warns about the signedness of the remainder
+pointer in the historical `__moddi3` source.
+
+The four 64-bit division and remainder routines inline `__udivmoddi4`.
+Each object owns its 256-byte leading-zero table. `longlong.h` splits the
+operands into 32-bit words, uses an unsigned 32-bit halfword base and supplies
+the native MIPS multiply. The source retains the quotient correction and the
+divide-by-zero trap. Passing a null remainder pointer in the quotient routines
+lets the compiler remove the remainder calculation. Both signed routines
+negate the operands a word at a time, carrying the borrow from the low word.
+`__divdi3` negates the quotient when the operand signs differ. `__moddi3`
+gives the remainder the dividend's sign. The compiled sizes of `__udivdi3`,
+`__moddi3` and `__divdi3` are `0x57C`, `0x690` and `0x694` bytes.
+
 `fp-bit.h` declares the soft-float parts layout.
 Retail `__make_dp`, `__pack_d`, and `fptodp` confirm the classification, sign,
 exponent, and 64-bit fraction at offsets `0`, `4`, `8`, and `0x10`.
@@ -293,11 +328,10 @@ The single-precision variant uses a 32-bit fraction at `0xC`, confirmed by
 The historical EE assembler expands `move` to `daddu`; current binutils use `or`.
 Both perform a move, but `abs` needs the former for an instruction-exact match.
 
-`__fixsfdi`, `__fixunsdfdi`, and `__fixunssfdi` depend on the newlib profile's
-older assembler, which preserves the software floating-point helper calls' delay
-slots. In `__fixsfdi` it also retains the floating-point compare hazard nop,
-and with it the retail branch-target alignment; the 2.96 assembler omits that
-nop for the EE CPU.
+The 2.96 assembler reproduces both complete unsigned floating-point conversion
+objects, `__fixunsdfdi` and `__fixunssfdi`. In `__fixsfdi` the DTL-S13010
+assembler inserts a hazard `nop` between the floating-point comparison and
+its branch. This also gives the branch target its original alignment.
 
 `sceGsResetPath` depends on the Sony profile's assembler, which places the final
 GIF reset store in the return delay slot; the 991111 releases leave a nop. Its local `init_vif_regs.3` owns two
@@ -305,10 +339,9 @@ aligned quadwords of VIF commands. The VU reset assembly's disposable zero-value
 input operand is inferred from retail's scratch-register initialization; its
 overwritten value is never used by the surrounding C code.
 
-`__muldi3` matches the word-union algorithm and `umul_ppmm` primitive in
-[GCC's libgcc2](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/libgcc2.c#L290)
-and `longlong.h`. Their notices are retained in the source, with the GPL text in
-`licenses/GPL-2.0.txt`; that adapted source is subject to its own notices.
+`__muldi3` uses the word-union algorithm in the shared period `libgcc2.c`
+and the `umul_ppmm` primitive in `longlong.h`. Their original notices are
+retained, with the GPL text in `licenses/GPL-2.0.txt`.
 
 `srand` and `rand` confirm newlib's 64-bit `_new._reent._rand_next` at `0xA8`.
 The record in `newlib_reent.h` follows the
@@ -379,9 +412,9 @@ with a negative shift count. Skipping that fold for an analysis invocation avoid
 the crash, but the generated signed test still needs its 64-bit width restored
 from the retail instruction. The installed m2c source remains unchanged.
 
-`__floatdidf` depends on the newlib profile's `-g`, which also reaches the
-assembler. Without debug information the 2.96 assembler fills additional delay slots.
-The low-word mask remains explicit before the unsigned conversion, as in retail.
+`__floatdidf` uses frontend `-g1` and assembler `-g`. The 2.96 assembler
+fills additional delay slots with its debug mode disabled. The low-word mask
+precedes the unsigned conversion in the retail instruction stream.
 
 `_sysbitInit` depends on the Sony profile's assembler, which places
 `_sysbitNext`'s final signed narrowing in the return delay slot; the 991111
@@ -645,7 +678,7 @@ for `abs` also leaves the label out of the final ELF.
 Both period linkers also read the register masks of unselected members of
 the hard-float EE GCC 2.96 `libgcc.a`. Its exception code accounts for
 floating-point registers 27 through 31. With this archive, the entire
-24-byte `.reginfo` record matches retail. All 30 functions reconstructed in
+24-byte `.reginfo` record matches retail. All 30 source-built functions in
 `src/sdk/libgcc` match this archive in instructions and relocation targets.
 The data-only member also reproduces its 24 bytes.
 
@@ -3242,8 +3275,7 @@ The native exception handlers are excluded from C/C++ code progress.
 
 `sdk/libm/cos.c` and `sdk/libm/sin.c` restore the double-precision fdlibm wrappers,
 including the nonfinite `x - x` path and the reduced-angle quadrant dispatch.
-Like the 64-bit conversion helpers, their EE GCC 2.96 output needs the profile's
-older assembler to preserve the retail helper-call delay slots. Both sources use
+Their EE GCC 2.96 output needs the newlib profile's older assembler to preserve the retail helper-call delay slots. Both sources use
 the original scoped high-word macro and ordinary double arithmetic; neither has
 assembly fallbacks.
 
@@ -3260,8 +3292,8 @@ functions match without assembly fallbacks.
 Its paired-infinity and paired-zero checks precede the individual-operand
 checks, as in [GCC's fp-bit comparator](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/config/fp-bit.c#L1059).
 That control flow preserves separate conditional moves for infinity and zero
-results. EE GCC 2.96 matches the complete function. The adapted source retains
-GCC's original notice and runtime linking exception; GPL text is in
+results. EE GCC 2.96 matches the complete function. The original source retains
+GCC's notice and runtime linking exception; GPL text is in
 `licenses/GPL-2.0.txt`.
 
 `sdk/libc/__smakebuf.c` restores newlib's stream-buffer allocation and terminal
@@ -3336,11 +3368,8 @@ without fallbacks.
 `dpdiv` uses libgcc's inline `_fpdiv_parts` and NaN accessor.
 The typed m2c flow agrees with fp-bit's classification,
 sign/exponent handling, bitwise quotient construction, and remainder-aware
-guard-byte rounding. The NaN accessor refers to linked `__thenan_df`, owned by
-the multiplication unit's rodata; it introduces no duplicate constant or fixed
-address. The adapted source retains GCC's notice and runtime linking
-exception, with GPL text in `licenses/GPL-2.0.txt`. Compiler-only code matches
-without fallbacks.
+guard-byte rounding. The NaN accessor refers to `__thenan_df`,
+which is linked from its own data module.
 
 `sdk/libdev/devvif0.c` restores all eight VIF0 control functions with the
 Sony profile. The local `Vif0Condition`
@@ -4444,22 +4473,6 @@ hexadecimal encodings. Retail ELF section symbols assign the following
 four-byte `one`, padding, and `Zero` array to the float remainder unit, whose
 rodata now starts there.
 
-`sdk/libgcc/__umoddi3.c` restores unsigned 64-bit remainder from typed m2c and
-[GCC 2.95.3's libgcc2](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/libgcc2.c),
-using the MIPS multiply primitive and generic C division, subtraction,
-and leading-zero macros from
-[longlong.h](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/longlong.h).
-The GNU notices and library exception remain. The normalized helper keeps
-its original inline boundary, quotient/remainder interface, correction
-steps, and intentional divide-by-zero trap. Only the actual multiply
-primitive uses assembly; normalization and division control flow are C.
-
-The halfword base is explicitly `USItype`: upstream's `1L` becomes a
-64-bit value under EE GCC, whereas retail uses 32-bit arithmetic here.
-Restoring that type reproduces every instruction with the newlib
-profile. The complete unit links from C, including its private
-256-byte leading-zero lookup table.
-
 `sdk/libkernl/eeloadfile.c` reconstructs all eighteen SIF loadfile routines from typed
 m2c and the shared RPC interface. The
 [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libkernl/eeloadfile.c)
@@ -4490,17 +4503,6 @@ The following IOP reset packet needs 64-byte alignment, corroborated by
 its DMA/cache-line role and the SDK reconstruction; its extraction
 metadata carries that boundary rather than relying on the preceding BSS
 span to supply the gap. All text and data link from C.
-
-`sdk/libgcc/__udivdi3.c` restores the unsigned quotient wrapper from typed m2c
-and the same libgcc normalized division helper as `__umoddi3`. The helper,
-its fixed-width types, arithmetic macros, and notices live in
-`libgcc_div.h`. Each translation unit owns a private leading-zero table and
-an inlined copy of the helper; no writable runtime state or exported
-division helper is shared. Passing a null remainder pointer lets the
-optimizer discard remainder-only work.
-
-The newlib profile reproduces the complete `0x57C` function
-and 256-byte lookup table. Both text and table link from C.
 
 `sdk/libc/_Balloc.c` restores all seventeen multiple-precision conversion
 helpers from typed m2c and David M. Gay's
@@ -4583,18 +4585,6 @@ This unit's private `_data_table` and the preceding SIF command unit's object
 of the same name remain distinct. Native references retain their local,
 section-relative binding.
 
-`sdk/libgcc/__moddi3.c` restores the signed remainder wrapper from typed m2c
-and libgcc2. It normalizes both operands, requests the unsigned remainder,
-and restores only the dividend's sign. `libgcc_div.h` includes the
-original word-by-word `__negdi2` inline helper under the signed-wrapper
-selection macros, preserving its low-word borrow instead of substituting
-a native 64-bit negation; the unsigned quotient and remainder units do not
-select it. The flag retains GCC's machine-word type.
-
-The newlib profile reproduces all `0x690` instruction bytes
-and the private 256-byte lookup table. The negation helper remains inline.
-The entire signed remainder unit links from C.
-
 `sdk/libpad/libpad.c` reconstructs all thirty libpad routines from typed
 m2c and the [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libpad/libpad.c).
 The retail command record is 32 bytes, with eight command buffers rather
@@ -4626,17 +4616,6 @@ literal when it expands the statement, before jump optimization deletes the
 branch. The state-name tables are defined after port-open, because their
 initializer strings follow its diagnostics in retail `.rodata`. The unit links
 from C with its data, string pool, and BSS.
-
-`sdk/libgcc/__divdi3.c` restores libgcc2's signed quotient wrapper from typed
-m2c and the existing shared division context. Both negative operands
-complement the machine-word sign flag; the quotient is negated exactly
-when their signs differ. The original word-by-word negation and null
-remainder destination remain, allowing the compiler to discard unused
-remainder work without replacing the division algorithm.
-
-EE GCC 2.96 reproduces all `0x694` instruction bytes and the private
-256-byte leading-zero table. The entire unit links from C using the
-same shared header configuration as the other division wrappers.
 
 `sdk/libkernl/kprintf.c` reconstructs all eight kernel-printing routines from
 scoped, typed m2c and the

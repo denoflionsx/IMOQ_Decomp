@@ -14,24 +14,43 @@ MOUNT_ROOT = Path('/usr/local')
 def compile_module(source, compiler, assembler, flags, directory, kind):
     source, directory = source.resolve(), directory.resolve()
     compiler, assembler = Path(compiler).resolve(), Path(assembler).resolve()
-    filename = kind + '-bit.c'
-    # The source-generation rules in GCC's original mips/t-r5900.
-    prefix = '#ifdef __MIPSEL__\n#define FLOAT_BIT_ORDER_MISMATCH\n#endif\n#define US_SOFTWARE_GOFAST\n#define NO_DENORMALS\n'
-    if kind == 'fp':
-        prefix = '#define FLOAT\n' + prefix + '#define LARGEST_EXPONENT_IS_NORMAL\n'
-    (directory / filename).write_bytes(prefix.encode() + source.read_bytes())
-    shutil.copyfile(source.with_name('fp-bit.h'), directory / 'fp-bit.h')
+    integer = kind == 'integer'
+    if integer:
+        staged_cwd = directory / 'build/gcc'
+        staged_cwd.mkdir(parents=True)
+        shutil.copytree(source.parent, directory / 'src/gcc')
+        for name in ('tconfig.h', 'tm.h'):
+            shutil.copyfile(source.with_name(name), staged_cwd / name)
+        filename = '../../src/gcc/libgcc2.c'
+        prefix = ''
+    else:
+        staged_cwd = directory
+        filename = kind + '-bit.c'
+        # The source-generation rules in GCC's original mips/t-r5900.
+        prefix = '#ifdef __MIPSEL__\n#define FLOAT_BIT_ORDER_MISMATCH\n#endif\n#define US_SOFTWARE_GOFAST\n#define NO_DENORMALS\n'
+        if kind == 'fp':
+            prefix = '#define FLOAT\n' + prefix + '#define LARGEST_EXPONENT_IS_NORMAL\n'
+        (directory / filename).write_bytes(prefix.encode() + source.read_bytes())
+        shutil.copyfile(source.with_name('fp-bit.h'), directory / 'fp-bit.h')
 
-    def commands(name):
+    def commands(name, staged=False):
+        generated = {'-D' + line.split()[1] for line in prefix.splitlines() if line.startswith('#define ')}
+        selected = [flag for flag in flags if not staged or flag.partition('=')[0] not in generated]
+        if integer:
+            includes = ['-I.', '-I../../src/gcc', '-I../../src/gcc/config'] if staged else ['-I.', '-Iconfig']
+            selected += includes
+            assembler_flags = ['-EL', '-mcpu=5900', '-mips3', '-G0', '-mabi=eabi', '-g']
+        else:
+            assembler_flags = ['-G0', '-EL', '-O2', '-g', '-mabi=eabi']
         return [
-            [str(compiler), '-quiet', '-D__MIPSEL__', *flags,
-             '-MMD', str(directory / 'source.d'), name, '-o', str(directory / 'source.s')],
-            [str(assembler), '-G0', '-EL', '-O2', '-g', '-mabi=eabi',
+            [str(compiler), '-quiet', '-D__MIPSEL__', *selected,
+             '-MD' if integer else '-MMD', str(directory / 'source.d'), name, '-o', str(directory / 'source.s')],
+            [str(assembler), *assembler_flags,
              '-o', str(directory / 'source.o'), str(directory / 'source.s')],
         ]
 
     namespace, mount = shutil.which('unshare'), shutil.which('mount')
-    required = [source, source.with_name('fp-bit.h'), compiler, assembler, directory,
+    required = [source, compiler, assembler, directory,
                 Path(sys.executable).resolve(), Path(__file__).resolve(),
                 Path(sys.prefix).resolve(), Path(sys.base_prefix).resolve()]
     if namespace and mount:
@@ -42,7 +61,9 @@ def compile_module(source, compiler, assembler, flags, directory, kind):
         namespace = None
     used_namespace = False
     if namespace and mount and all(Path('/proc/self/ns/' + kind).exists() for kind in ('mnt', 'user')):
-        config = dict(commands=commands(filename), mount=str(Path(mount).resolve()),
+        config = dict(commands=commands(filename, staged=True), mount=str(Path(mount).resolve()),
+                      target=str(SDK_CWD.parent.parent if integer else SDK_CWD),
+                      cwd=str(SDK_CWD),
                       namespaces={kind: os.readlink('/proc/self/ns/' + kind) for kind in ('mnt', 'user')},
                       required=[(str(path), path.stat().st_dev, path.stat().st_ino) for path in required if path.exists()])
         (directory / 'commands.json').write_text(json.dumps(config))
@@ -61,10 +82,24 @@ def compile_module(source, compiler, assembler, flags, directory, kind):
         # Compile the real source beside its header. Only outputs use unique temporary paths.
         # This keeps ordinary raw objects deterministic without a shared writable work directory.
         run_commands(source.parent, commands(source.name))
-    dependencies = shlex.split((directory / 'source.d').read_text().partition(':')[2].replace('\\\n', ' '))
-    if set(dependencies) != {filename if used_namespace else source.name, 'fp-bit.h'}:
-        raise ValueError(f'Unexpected period libgcc dependencies: {dependencies}')
-    return (directory / 'source.o').read_bytes()
+    inputs = shlex.split((directory / 'source.d').read_text().partition(':')[2].replace('\\\n', ' '))
+    if integer:
+        dependencies = set()
+        for name in inputs:
+            path = ((staged_cwd if used_namespace else source.parent) / name).resolve()
+            if used_namespace:
+                if path.is_relative_to(directory / 'src/gcc'):
+                    path = source.parent / path.relative_to(directory / 'src/gcc')
+                elif path.parent == staged_cwd and path.name in ('tconfig.h', 'tm.h'):
+                    path = source.with_name(path.name)
+                else:
+                    raise ValueError(f'Unexpected period libgcc dependency: {name}')
+            dependencies.add(path)
+    else:
+        if set(inputs) != {filename if used_namespace else source.name, 'fp-bit.h'}:
+            raise ValueError(f'Unexpected period libgcc dependencies: {inputs}')
+        dependencies = {source, source.with_name('fp-bit.h')}
+    return (directory / 'source.o').read_bytes(), dependencies
 
 
 def run_commands(directory, commands):
@@ -80,8 +115,9 @@ def namespace_main(directory):
         raise RuntimeError('Original libgcc layout requires private user and mount namespaces')
     # All mounts exist only in this unprivileged child's private mount namespace.
     subprocess.run([config['mount'], '-t', 'tmpfs', '-o', 'mode=755', 'tmpfs', str(MOUNT_ROOT)], check=True)
-    SDK_CWD.mkdir(parents=True)
-    subprocess.run([config['mount'], '--bind', str(directory), str(SDK_CWD)], check=True)
+    target = Path(config['target'])
+    target.mkdir(parents=True)
+    subprocess.run([config['mount'], '--bind', str(directory), str(target)], check=True)
     for name, device, inode in config['required']:
         entry = Path(name)
         info = entry.stat()
@@ -93,7 +129,7 @@ def namespace_main(directory):
         if not os.access(command[0], os.X_OK):
             raise RuntimeError(f'Original libgcc executable is unavailable: {command[0]}')
     (directory / 'layout-ready').touch()
-    run_commands(SDK_CWD, config['commands'])
+    run_commands(config['cwd'], config['commands'])
 
 
 if __name__ == '__main__':

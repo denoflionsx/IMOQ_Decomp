@@ -66,16 +66,24 @@ few files that differ (`MWCC_UNITS`, `GCC_UNITS`):
 | `src/mw/gcc_wrapper.c` | MWCC 3.0.1 | `-O3,p -inline auto -sdatathreshold 0 -lang c++` |
 | `src/msl/iostream.cpp` | MWCC 3.0 | `-O4,p -inline auto,level=8 -RTTI on -Cpp_exceptions on -wchar_t on` |
 | `src/sdk/<Sony library>` | GCC 2.9-ee-991111-01 and assembler (DTL-S13010) | `-O2 -G0` |
-| `src/sdk/libc`, `libm`, `libgcc` | GCC 2.96 with the 2.9-ee-991111 assembler | `-O2 -G0 -g -fno-builtin` |
+| `src/sdk/libc`, `libm` | GCC 2.96 with the 2.9-ee-991111 assembler | `-O2 -G0 -g -fno-builtin` |
 | `src/sdk/libgcc/period/fp-bit.c` | EE GCC 2.96 and its assembler | `-O2 -G0 -g1` and the SDK's fine-grained module definitions |
+| `src/sdk/libgcc/period/integer/libgcc2.c` | EE GCC 2.96 with the DTL-S13010 assembler for `__fixsfdi` and the 2.96 assembler for the other nine modules | `-O2 -G0 -g1` and the SDK's module and target definitions |
 
-The native build compiles 19 floating-point library modules from `fp-bit.c`.
-On Linux with unprivileged user and mount namespaces, the compiler runs in a
-private mount at the working directory recorded in the SDK. This reproduces
-the complete archive objects, including their ECOFF filenames. If that layout
-is unavailable, compilation runs in the checked-in source directory. The raw
-objects then record the local directory and remain repeatable in that checkout.
-Both layouts produce identical native link inputs.
+The native build compiles 19 floating-point modules from `fp-bit.c` and ten
+integer modules from `period/integer/libgcc2.c`. On Linux with unprivileged
+user and mount namespaces, the compiler runs in a private mount at the SDK's
+recorded working directory. This reproduces 28 complete archive objects.
+`__fixsfdi` reproduces its text and ECOFF with a 52-byte difference in the ELF
+packaging. If that layout is unavailable, compilation
+runs in the checked-in source directory. Raw objects record the local directory
+and remain repeatable in that checkout. Both layouts produce identical native
+link inputs.
+
+The GNU build and the Clang compilation database select the same module from
+each shared source. For integer modules they use the R5900 ABI declarations and
+the portable arithmetic in `longlong.h` selected by `NO_ASM`. There is one
+Clang syntax-check entry per module.
 
 The game's units compile against a precompiled header, as retail's did: the build
 precompiles `include/prefix.pch` to `build/prefix.mch` and passes it with `-prefix`

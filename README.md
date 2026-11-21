@@ -78,8 +78,11 @@ their complete period archive members, totaling 49,496 bytes. These include both
 exception handlers, RTTI, the array routines and the static initializer and
 destructor chains. Twenty-nine Sony SDK objects also match their complete
 archive members, including ECOFF debug data, for another 162,711 bytes.
-The original EE GCC floating-point source reproduces 19 more archive members
-in full, totaling 67,530 bytes, when built at the SDK's recorded working directory.
+Built at the SDK's recorded working directory, the EE GCC runtime source reproduces
+19 floating-point and nine integer archive members in full, totaling 152,396 bytes.
+The tenth integer member, `__fixsfdi`, matches all 68 instruction bytes and all
+7,440 ECOFF bytes. Its assembler omits an empty relocation section, making the
+object 52 bytes smaller than the SDK member.
 All 7,917 file-scope variables have their retail names, types, linkage and storage,
 and all 215 files emit them in retail order. MSL's
 iostream has all 153 retail types and emits all 63 file-scope variables,

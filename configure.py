@@ -101,6 +101,17 @@ for unit, module in LIBGCC_FP_UNITS.items():
     GCC_UNITS['sdk/libgcc/' + unit] = dict(source='src/sdk/libgcc/period/fp-bit.c', compiler='2.96', assembler='2.96',
                                          flags='-O2 -G0 -g1 ' + defines, libgcc_layout='fp' if single else 'dp')
 
+# The integer helpers share GCC's real fine-grained libgcc2 source.
+LIBGCC_INTEGER_UNITS = ('__divdi3', '__fixsfdi', '__fixunsdfdi', '__fixunssfdi', '__floatdidf',
+                       '__floatdisf', '__moddi3', '__muldi3', '__udivdi3', '__umoddi3')
+for unit in LIBGCC_INTEGER_UNITS:
+    defines = '-D__GNUC__=2 -D__GNUC_MINOR__=96 -D__GNUC_PATCHLEVEL__=0 -D__mips__ '
+    defines += "'-D__SIZE_TYPE__=unsigned int' -D__PTRDIFF_TYPE__=int "
+    defines += '-DIN_GCC -DIN_LIBGCC2 -D__GCC_FLOAT_NOT_NEEDED -Dinhibit_libc -DL_' + unit[2:]
+    GCC_UNITS['sdk/libgcc/' + unit] = dict(source='src/sdk/libgcc/period/integer/libgcc2.c', compiler='2.96',
+                                         assembler='2.9-dtls13010' if unit == '__fixsfdi' else '2.96',
+                                         flags='-O2 -G0 -g1 ' + defines, libgcc_layout='integer')
+
 # Toolchain for `.S` units.
 GAS_VERSION = '2.9-dtls13010'
 # Retail's exception table is empty; compiled ones are not linked.
@@ -116,6 +127,15 @@ MODERN_COMPILERS = {
 }
 MODERN_ASSEMBLER = 'mips-linux-gnu-as -EL -march=r5900 -mabi=eabi -mgp64 -G0 -Iinclude'
 MODERN_LINKER = 'mips-linux-gnu-ld -EL --no-warn-mismatch -nostdlib'
+
+
+def current_gcc_flags(unit, source, settings):
+    """Current compiler arguments for the same fine-grained runtime module."""
+    if settings.get('libgcc_layout') == 'integer':
+        return ['-DIN_LIBGCC2', '-D__GCC_FLOAT_NOT_NEEDED', '-Dinhibit_libc', '-DNO_ASM',
+                '-DL_' + unit.rsplit('/', 1)[1][2:], '-I' + str(source.parent),
+                '-include', str(source.with_name('ee-libgcc-target.h'))]
+    return [flag for flag in shlex.split(settings.get('flags', '')) if flag.startswith('-D')]
 
 
 def unit_settings(table, unit, defaults=()):
@@ -392,7 +412,7 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
             commands.append({'directory': str(Path.cwd()), 'file': str(src),
                              'arguments': ['clang' if is_c else 'clang++', '-m32', '-std=gnu89' if is_c else '-std=c++98',
                                            '-Iinclude', '-Isrc',
-                                           *(flag for flag in shlex.split(gcc.get('flags', '')) if flag.startswith('-D')),
+                                           *current_gcc_flags(unit, src, gcc),
                                            '-fsyntax-only', str(src)]})
         sources = set()
         has_assembly = re.search(r'^\s*INCLUDE_(?:ASM|RODATA)\(', ''.join(source_lines(src, sources)), re.M) is not None
@@ -412,7 +432,9 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
             assembler_profile = GCC_TOOLCHAINS[GAS_VERSION if is_gas else gcc['assembler']]
             variables['libgcc_layout'] = '--libgcc-layout ' + gcc['libgcc_layout'] if gcc.get('libgcc_layout') else ''
             if gcc.get('libgcc_layout'):
-                dependencies += ['tools/buildtools/ee_libgcc.py', str(src.with_name('fp-bit.h'))]
+                dependencies += ['tools/buildtools/ee_libgcc.py']
+                if gcc['libgcc_layout'] != 'integer':
+                    dependencies += [str(src.with_name('fp-bit.h'))]
             source_dir = '--source-directory' if gcc.get('source_directory') else ''
             if is_gas and gcc.get('assembly_layout') == 'newlib':
                 source_dir = '--newlib-layout'
@@ -567,7 +589,7 @@ def build_modern(ninja, sources):
         extra_flags = ' -fexceptions' if exceptions else ''
         gcc = unit_settings(GCC_UNITS, unit)
         if gcc.get('libgcc_layout'):
-            extra_flags += ' ' + ' '.join(flag for flag in shlex.split(gcc['flags']) if flag.startswith('-D'))
+            extra_flags += ' ' + shlex.join(current_gcc_flags(unit, src, gcc))
         if exceptions or unit in ('mw/NMWException', 'source/mwUtils_PS2'):
             extra_flags += ' -ffunction-sections -fdata-sections'
         ninja.build(obj, 'modern_cc', str(src), implicit=['include/labels.inc', 'include/gte_macros.inc'],
@@ -932,7 +954,7 @@ def configure(noclean, objdiff, modern, linker_profile=None):
         configuration = {'$schema': 'https://raw.githubusercontent.com/encounter/objdiff/main/config.schema.json',
                          'min_version': '3.8.3',
                          'custom_make': 'ninja', 'build_target': False, 'build_base': True,
-                         'watch_patterns': ['src/**/*.c', 'src/**/*.cpp', 'src/**/*.CPP', 'src/**/*.S', 'src/**/*.h', 'include/**/*', 'tools/buildtools/*'],
+                         'watch_patterns': ['src/**/*.c', 'src/**/*.cpp', 'src/**/*.CPP', 'src/**/*.S', 'src/**/*.h', 'src/**/*.def', 'include/**/*', 'tools/buildtools/*'],
                          'progress_categories': categories,
                          'units': reports}
         write_file('objdiff.json', json.dumps(configuration, indent=2) + '\n')

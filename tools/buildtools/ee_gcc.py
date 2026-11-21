@@ -19,7 +19,7 @@ def main():
     parser.add_argument('--assembler', required=True)
     parser.add_argument('--assembler-cpu', choices=('4000', '5900'), default='5900')
     layout = parser.add_mutually_exclusive_group()
-    layout.add_argument('--libgcc-layout', choices=('fp', 'dp'))
+    layout.add_argument('--libgcc-layout', choices=('fp', 'dp', 'integer'))
     layout.add_argument('--newlib-layout', action='store_true', help='assemble under the source path recorded in newlib')
     layout.add_argument('--source-directory', action='store_true', help='compile under the basename recorded in the SDK object')
     parser.add_argument('--source', required=True, type=Path)
@@ -57,8 +57,7 @@ def main():
         raw = directory / 'source.o'
         if args.libgcc_layout:
             from .ee_libgcc import compile_module
-            original = compile_module(args.source, args.compiler, args.assembler, libgcc_flags, directory, args.libgcc_layout)
-            dependencies = 'source.o: ' + str(args.source) + ' ' + str(args.source.with_name('fp-bit.h')) + '\n'
+            original, rebased_inputs = compile_module(args.source, args.compiler, args.assembler, libgcc_flags, directory, args.libgcc_layout)
         else:
             working_directory = args.source.parent if args.source_directory else Path('.')
             source = args.source.name if args.source_directory else args.source
