@@ -1056,8 +1056,7 @@ float ccModelHitCheckQZ(float* offset, float* pos, float radius, unsigned int ma
 
     if (-1.0f != d) {
         ccHitResultGrouping();
-        hitNum = hitResultNum;
-        hitNum = hitNum < 32 ? hitNum : 32;
+        hitNum = hitResultNum < 32 ? hitResultNum : 32;
         for (i = 0, j = 0; i < hitNum; i++) {
             if (hitResult[i].temp != -1) {
                 sceVu0ScaleVector(sp->t, hitResult[i].nv, radius - hitResult[i].dist);

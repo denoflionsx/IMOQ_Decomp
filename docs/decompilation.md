@@ -3077,6 +3077,10 @@ type-order metrics remain unchanged.
 grouping hit results. All 21 retail row addresses match, preserving nearest-hit
 selection, planar offset correction, scratchpad lifetime and recorded locals.
 Relative source-line spacing still differs; only line-table sections change.
+`ccModelHitCheckQZ` uses the same count expression as its matched planar
+sibling. All 21 retail row addresses match, preserving full-vector offset
+correction, grouping, nearest-hit selection and scratchpad lifetime. Relative
+source-line spacing still differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
