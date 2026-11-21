@@ -62,6 +62,7 @@ segments:
   - [0x13b10, cpp, source/NameEntry]
   - {start: 0x1ae00, type: data, name: source/MediaTbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/MediaTbl.cpp, section: .data, linker_section_order: .data}
+  - {start: 0x1b278, type: data, name: padding/MediaTbl, linker_entry: false}
   - [0x1b280, .data, source/desktop]
   - [0x1b2d0, .data, source/desktopMode]
   - [0x1b310, .data, source/acces]
@@ -71,20 +72,24 @@ segments:
   - [0x1b450, .data, source/savedata]
   - {start: 0x1b490, type: data, name: source/htmltbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/htmltbl.cpp, section: .data, linker_section_order: .data}
+  - {start: 0x1c0c8, type: data, name: padding/htmltbl, linker_entry: false}
   - {start: 0x1c0d0, type: data, name: source/mailtbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/mailtbl.cpp, section: .data, linker_section_order: .data}
   - {start: 0x23380, type: data, name: source/mailtblp, linker_entry: false}
   - {start: auto, type: o, name: src/source/mailtblp.cpp, section: .data, linker_section_order: .data}
   - {start: 0x2a630, type: data, name: source/walltbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/walltbl.cpp, section: .data, linker_section_order: .data}
+  - {start: 0x2aea8, type: data, name: padding/walltbl, linker_entry: false}
   - {start: 0x2aeb0, type: data, name: source/wavetbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/wavetbl.cpp, section: .data, linker_section_order: .data}
   - [0x2b3d0, .data, source/stfroll]
   - {start: 0x2b400, type: data, name: source/srdata, linker_entry: false}
   - {start: auto, type: o, name: src/source/srdata.cpp, section: .data, linker_section_order: .data}
+  - {start: 0x2be5c, type: data, name: padding/srdata, linker_entry: false}
   - [0x2be60, .data, source/NameEntry]
   - {start: 0x2bf20, type: data, name: source/NameCodeTbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/NameCodeTbl.cpp, section: .data, linker_section_order: .data}
+  - {start: 0x2c0dc, type: data, name: padding/NameCodeTbl, linker_entry: false}
   - {start: 0x2c100, type: rodata, name: source/MediaTbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/MediaTbl.cpp, section: .rodata, linker_section_order: .rodata}
   - [0x2d470, .rodata, source/desktop]

@@ -241,7 +241,7 @@ retail pointer relocations. In `enemyL`, `eld1DustInfo` and `elBrParam`
 contain only numeric fields. Marking these two symbols `can_reference:false`
 preserves the paired shorts at four sites that the splitter inferred as pointers.
 
-The `Data-only units` category covers 54 linked source units with 1,591,824
+The `Data-only units` category covers 54 linked source units with 1,591,656
 bytes of Splat data fragments. Their references contain zero executable bytes.
 `datatbl` and `LvUpPar` reproduce their 45,972 and 648 bytes of `.data`.
 In `skillTbl`, all 750 pointers target symbol starts. The same setting preserves
@@ -281,7 +281,7 @@ complete 64,384-byte read-only section.
 The 364 units with code account for 881,500 of 1,370,948 reference data bytes,
 or 1,122,460 after aligning the compiler's sections.
 
-The `Linker alignment padding` category retains twelve verified gaps as
+The `Linker alignment padding` category retains 28 verified gaps as
 reference-only objects. The next 16-byte-aligned inputs after `datatbl`,
 `LvUpPar` and the demo character table leave 12, 8 and 8 bytes, respectively.
 The demo table contains 17 message pointers into GCMN. Each initializer
@@ -294,8 +294,13 @@ read-only input to 128 bytes, leaving a 76-byte gap. The nine sound DMA globals
 contribute 36 bytes before a 36-byte gap to the next 64-byte-aligned input.
 The `errno` input contributes four bytes of COMMON storage and ends at
 `0x400784`, followed by 124 bytes of alignment padding at the end of the program.
-The two reports include all 316 padding bytes in the denominator and give them
-zero matching credit.
+Sixteen data-only inputs end before the next alignment boundary. These gaps
+account for another 168 bytes. For example, `navitbl` ends eight bytes before
+the NPC table, and `evWav1` ends four bytes before the first menu-message
+table. The final bulletin-board table and the desktop name-code table end
+12 and 36 bytes before the linker's 128-byte read-only boundary. The two
+reports include all 484 padding bytes in the denominator and give them zero
+matching credit.
 
 Run `python tools/verify_data.py` from a completed native build to check
 the initialized data emitted by C and C++ directly. For each link input the
