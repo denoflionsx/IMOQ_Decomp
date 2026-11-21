@@ -1149,9 +1149,8 @@ int ccBoss04::OnThunderStorm()
     sceVu0CopyVector(tpos, targetPos);
     switch (actSubProccess) {
     case 0:
-        if (actSubCount++ == 0) {
+        if (actSubCount++ == 0)
             ccBossEffMagicSquareCreate(pos, 1);
-        }
         else if (actSubCount == 30) {
             tpos[2] = 1000.0f;
             id = ccBossEffThunderStormCreate(targetPos, 200.0f, 16);
