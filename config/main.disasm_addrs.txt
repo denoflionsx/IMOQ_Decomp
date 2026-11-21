@@ -1,6 +1,11 @@
+// Distinct file-list routines in mutually exclusive overlays.
+ccAddRequestFileListDemo__Fv = 0x00400880; // type:func size:0x4C absolute:True
+ccAddRequestFileListToppage__Fv = 0x00400880; // type:func size:0x28 absolute:True
+
 // Both VU programs start at offset zero. Only explicit instruction relocations identify these entries.
 mc_SetMatrix = 0x00000000; // absolute:True can_be_referenced:false
 mc0_CheckBoundingBoxShadow = 0x00000000; // absolute:True can_be_referenced:false
+
 
 // VU1's end coincides with the VU0 transfer block's start.
 ccInitDL_dsmE = 0x001DE790; // type:label

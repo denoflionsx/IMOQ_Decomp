@@ -1,3 +1,7 @@
+// File-list callbacks share an address in DEMO and TOPPAGE.
+rom:0x699FC reloc:MIPS_26 symbol:ccAddRequestFileListDemo__Fv
+rom:0x69ADC reloc:MIPS_26 symbol:ccAddRequestFileListToppage__Fv
+
 // Offset-zero entry points in the VU1 and VU0 programs.
 rom:0x3E650 reloc:MIPS_HI16 symbol:mc_SetMatrix
 rom:0x3E658 reloc:MIPS_LO16 symbol:mc_SetMatrix

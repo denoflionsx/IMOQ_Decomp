@@ -265,6 +265,12 @@ Retail's relocations identify those DESKTOP definitions; the overlapping
 TOPPAGE addresses hold unrelated literals. Main's symbol-name map retains
 the established callee names without introducing native definitions.
 
+The startup controller names eighteen overlay callbacks, helpers and data
+targets from their retail definitions. DEMO and TOPPAGE each export a
+different file-list routine at `0x400880`; per-site call relocations retain
+both names. The native joint link continues to resolve each call from its
+owning overlay.
+
 Camera references retain the retail names of GCMN's party-annihilation check,
 `ccTransPosW2M` and `ccSetGroundHeight`. The latter two helpers supply the
 map-coordinate conversion and ground-height lookup in obstacle avoidance.
