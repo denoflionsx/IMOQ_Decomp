@@ -3045,6 +3045,11 @@ sections and type-order metrics remain unchanged.
 one line. All 23 retail row addresses match, preserving sequence-state checks,
 port volume changes, fades and stream-table advancement. Relative source-line
 spacing still differs; only line-table sections change.
+`DUNGEON::RoomSelect` keeps its empty-search-result return with the guard
+on one line, like the matched `GetNearDoorPosition` beside it. All 50 retail
+row addresses match, preserving special-room entry, fallback object searches,
+coordinate transforms and search-result cleanup. Relative source-line spacing
+still differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

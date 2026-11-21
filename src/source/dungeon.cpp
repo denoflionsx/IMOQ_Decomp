@@ -9690,9 +9690,7 @@ void DUNGEON::RoomSelect(float* nxt, int floor, int block)
         room[floor][block]->GetSubstAdrs("OBJ_0pae0_*", &result);
     }
 
-    if (!result.num) {
-        return;
-    }
+    if (!result.num) { return; }
 
     coord = (ccCoord*)result.tbl[0].adrs;
     rot[0] = 0.0f;
