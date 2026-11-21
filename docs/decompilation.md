@@ -414,6 +414,12 @@ the success block's closing-brace line. This reproduces all twenty-five
 retail row addresses. Instructions, data, function records and type-order
 counts are unchanged; relative source-line spacing still differs.
 
+`MakeBeaconTbl` reads the cell byte into `i` before its mask guard, which
+shares a source row with the invalid-cell write. Both direction calls
+also assign `i` before their switches. This reproduces all 67 retail row
+addresses. Instructions, data, function records and type-order counts are
+unchanged; relative source-line spacing still differs.
+
 The integer `PathFindingInDungeon` overload assigns the map pointer and
 heuristic result before testing them. Its initial failure guard shares its
 return row, and its success path assigns `result` before returning it.

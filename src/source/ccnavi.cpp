@@ -906,9 +906,8 @@ int ccNavi::MakeBeaconTbl(ccPath* tbl, short* bp, int gx, int gy)
 
     for (x = mapX; x < mapX + mapS; x++) {
         for (y = mapY; y < mapY + mapS; y++) {
-            if (!(buf[y + (x << 8)] & 0x80)) {
-                bp[y + (x << 8)] = -1;
-            }
+            i = buf[y + (x << 8)];
+            if (!(i & 0x80)) { bp[y + (x << 8)] = -1; }
         }
     }
 
@@ -924,7 +923,8 @@ int ccNavi::MakeBeaconTbl(ccPath* tbl, short* bp, int gx, int gy)
         }
 
         n++;
-        switch (MinimumLinkDirc(bp, x, y)) {
+        i = MinimumLinkDirc(bp, x, y);
+        switch (i) {
         case 0:
             y--;
             break;
@@ -953,7 +953,8 @@ int ccNavi::MakeBeaconTbl(ccPath* tbl, short* bp, int gx, int gy)
         tbl->pos[n - 1].prev = n - 2;
         tbl->pos[n - 1].next = n;
         n--;
-        switch (MinimumLinkDirc(bp, x, y)) {
+        i = MinimumLinkDirc(bp, x, y);
+        switch (i) {
         case 0:
             y--;
             break;
