@@ -40,13 +40,9 @@ void NSPLINE::PreCalc()
     localVal[keyNum + 1] = path[keyNum - 1].val;
     for (i = 0; i < keyNum; i++) {
         path[i].frameno = step * i;
-        if (i == 0) {
-            path[i].frameno = 0;
-        }
+        if (i == 0) path[i].frameno = 0;
 
-        if (i == keyNum - 1) {
-            path[i].frameno = size;
-        }
+        if (i == keyNum - 1) path[i].frameno = size;
     }
 
     for (i = 0; i < keyNum; i++) {
@@ -469,13 +465,9 @@ void FRACTAL2::InitNaturalSpline(tagNSPLINEDATA* data)
     localVal[keyNum + 1] = data[keyNum - 1].val;
     for (i = 0; i < keyNum; i++) {
         data[i].frameno = step * i;
-        if (i == 0) {
-            data[i].frameno = 0;
-        }
+        if (i == 0) data[i].frameno = 0;
 
-        if (i == keyNum - 1) {
-            data[i].frameno = size;
-        }
+        if (i == keyNum - 1) data[i].frameno = size;
     }
 
     for (i = 0; i < keyNum; i++) {

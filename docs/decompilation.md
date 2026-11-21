@@ -2901,6 +2901,12 @@ declarations and unused array-parameter prototypes emitted no extra entries
 in separate probes. This establishes a possible origin for the missing types;
 their original declarations remain unknown.
 
+`NSPLINE::PreCalc` and `FRACTAL2::InitNaturalSpline` set the first spline key
+to frame zero and the last key to the requested size. In each function retail
+assigns the endpoint test and its assignment to one source row. Writing the
+guards that way reproduces all 35 and 34 line-table entries respectively,
+including the end of each function.
+
 In `WORLD::MakeHill`,
 retaining the allocation result until the call to
 `Generate` recovers the `fractal` local and its `FRACTAL2` definition. Allocation
