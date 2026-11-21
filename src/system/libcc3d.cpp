@@ -1750,9 +1750,7 @@ ccModel::~ccModel()
         delete hit;
     }
 
-    if (mmat) {
-        delete[] mmat;
-    }
+    if (mmat) { delete[] mmat; }
 }
 
 void ccModel::Copy(const ccModel& orig)
