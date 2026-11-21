@@ -1002,22 +1002,16 @@ found:
 }
 
 ccStrPart::~ccStrPart()
-{
-}
+{}
 
 ccPartCreate::~ccPartCreate()
-{
-}
+{}
 
 int ccStrPart::Ctrl()
-{
-    return 1;
-}
+{ return 1; }
 
 int ccPartCreate::Ctrl()
-{
-    return 1;
-}
+{ return 1; }
 
 static const BossSkillNameTbl bossSkillNameTbl[6] = {
     { "xeffect", "TEX_detadrain", 0 }, { "x01", "TEX_kbi_skl", 2 }, { "x02", "TEX_kbi_skl", 2 },

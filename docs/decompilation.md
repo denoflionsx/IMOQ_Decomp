@@ -1908,7 +1908,7 @@ All 4,612 compilation units and 4,397 line tables appear in retail order, and
 each line table starts at its retail PC. Forty-five tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 627 tables match.
+the zero end marker. Under that comparison, 631 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
@@ -1928,6 +1928,11 @@ The video decoder's delete routine and the input buffer's `viBufBeginPut`
 also match under this comparison. In `viBufBeginPut`, the rows separate the
 semaphore wait, the free-region calculation, the writable-region calculation
 and the split into one or two writable spans.
+
+The stream-demo particle classes `ccStrPart` and `ccPartCreate` have empty
+destructors and default `Ctrl` methods that return one. Each body occupies
+one retail debugger row. The four out-of-class definitions reproduce those
+rows and the original addresses of both classes' methods and vtables.
 
 `ccNeedleElement::Draw` and `ccThunderBoltElement::SetBreakPoint` each load
 a member pointer on the line after its declaration. This matches the layout
