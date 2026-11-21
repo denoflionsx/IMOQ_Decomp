@@ -1,10 +1,12 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\setbl.cpp"
-#include "source/setbl.h"
 #include "source/sndlib.h"
+#include "source/setbl.h"
 
 // Effect codes, notes, velocities per member and enemy category
 
-static SE_NT spc0SeData[] = {
+enum { SpcSoundSlotCount = 13 };
+
+static SE_NT spc0SeData[SpcSoundSlotCount] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -20,7 +22,7 @@ static SE_NT spc0SeData[] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc1SeData[] = {
+static SE_NT spc1SeData[SpcSoundSlotCount] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -36,7 +38,7 @@ static SE_NT spc1SeData[] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc2SeData[] = {
+static SE_NT spc2SeData[SpcSoundSlotCount] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -52,7 +54,7 @@ static SE_NT spc2SeData[] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc3SeData[] = {
+static SE_NT spc3SeData[SpcSoundSlotCount] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -68,7 +70,7 @@ static SE_NT spc3SeData[] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc4SeData[] = {
+static SE_NT spc4SeData[SpcSoundSlotCount] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -84,7 +86,7 @@ static SE_NT spc4SeData[] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc5SeData[] = {
+static SE_NT spc5SeData[SpcSoundSlotCount] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -100,7 +102,7 @@ static SE_NT spc5SeData[] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc6SeData[] = {
+static SE_NT spc6SeData[SpcSoundSlotCount] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -116,7 +118,7 @@ static SE_NT spc6SeData[] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc7SeData[] = {
+static SE_NT spc7SeData[SpcSoundSlotCount] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -132,7 +134,7 @@ static SE_NT spc7SeData[] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc8SeData[] = {
+static SE_NT spc8SeData[SpcSoundSlotCount] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -148,7 +150,7 @@ static SE_NT spc8SeData[] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc9SeData[] = {
+static SE_NT spc9SeData[SpcSoundSlotCount] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -164,7 +166,7 @@ static SE_NT spc9SeData[] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc10SeData[] = {
+static SE_NT spc10SeData[SpcSoundSlotCount] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -180,7 +182,7 @@ static SE_NT spc10SeData[] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc11SeData[] = {
+static SE_NT spc11SeData[SpcSoundSlotCount] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -196,7 +198,7 @@ static SE_NT spc11SeData[] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc12SeData[] = {
+static SE_NT spc12SeData[SpcSoundSlotCount] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -212,7 +214,7 @@ static SE_NT spc12SeData[] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc13SeData[] = {
+static SE_NT spc13SeData[SpcSoundSlotCount] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -228,7 +230,7 @@ static SE_NT spc13SeData[] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc14SeData[] = {
+static SE_NT spc14SeData[SpcSoundSlotCount] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -244,7 +246,7 @@ static SE_NT spc14SeData[] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc15SeData[] = {
+static SE_NT spc15SeData[SpcSoundSlotCount] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -260,7 +262,7 @@ static SE_NT spc15SeData[] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc16SeData[] = {
+static SE_NT spc16SeData[SpcSoundSlotCount] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -276,7 +278,7 @@ static SE_NT spc16SeData[] = {
     { -1, -1, -1, 0 },
 };
 
-static SE_NT spc17SeData[] = {
+static SE_NT spc17SeData[SpcSoundSlotCount] = {
     { 21, 0, 0, 0 },
     { -1, -1, 0, 0 },
     { 30, 0, 0, 0 },
@@ -292,7 +294,7 @@ static SE_NT spc17SeData[] = {
     { -1, -1, -1, 0 },
 };
 
-SE_NT* spcSeTbl[] = {
+SE_NT* spcSeTbl[19] = {
     spc0SeData, spc1SeData, spc2SeData, spc3SeData, spc4SeData, spc5SeData, spc6SeData, spc7SeData, spc8SeData,
     spc9SeData, spc10SeData, spc11SeData, spc12SeData, spc13SeData, spc14SeData, spc15SeData, spc16SeData,
     spc17SeData, 0,
@@ -687,12 +689,12 @@ static SE_NT cateEtc2[] = {
     { 173, 55, 0, 0 },
 };
 
-SE_NT* enemySeTbl[] = {
+SE_NT* enemySeTbl[19] = {
     cateWarrior, cateMagic, cateGob, cateLizard, cateUndead, cateGolem, cateDemon, catePlant, cateGhost, cateCrust,
     cateDog, cateFish, cateInsect, cateKnife, cateEarth, cateBird, cateSpace, cateEtc1, cateEtc2,
 };
 
-SE_NT inuSeData[] = {
+SE_NT inuSeData[6] = {
     { 53, 0, 0, 0 },
     { 53, 0, 0, 0 },
     { -1, 0, 0, 0 },

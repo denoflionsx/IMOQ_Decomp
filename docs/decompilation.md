@@ -2190,6 +2190,16 @@ types in retail order. Each of the six variables references its own array
 type. The character, equipment and sound-effect tables also include the
 complete row type where they define their arrays.
 
+Each of the 18 party characters has 13 sound-effect slots in `setbl.cpp`.
+The player and fellow controllers use the animation note parameter to index
+the character's table. The character directory has a final null pointer,
+the enemy directory has 19 categories, and Inu has six sound slots of its own.
+With those lengths, 38 of the 42 type definitions retain their retail order.
+Including the `SE_NT` definition before the table declarations places 30
+of those definitions at their retail indices. Among the 41 types identified
+by their file variables, 32 occupy their retail positions, up from zero.
+Only the linked `.debug` section changes.
+
 Each sequence volume row in `sndtbl.cpp` holds the three ports that `sndSYS.CPP`
 copies into `ccSnd->sqtbl`. Naming that dimension across its 15 tables restores
 three more of the file's 42 types to relative retail order, bringing it to 28.
