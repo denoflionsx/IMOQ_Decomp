@@ -71,6 +71,36 @@ GCC_UNITS = {
     'sdk/libm/fabsf': dict(flags=NEWLIB['flags'] + ' -mcpu=r4000'),
     'sdk/libm/modff': dict(assembler='2.96', assembler_cpu='4000'),
 }
+# Original libgcc fine-grained modules compiled from the shared period source.
+LIBGCC_FP_UNITS = {
+    '__make_fp': 'make_sf',
+    '__make_dp': 'make_df',
+    '__pack_f': 'pack_sf',
+    '__pack_d': 'pack_df',
+    '__unpack_f': 'unpack_sf',
+    '__unpack_d': 'unpack_df',
+    '__fpcmp_parts_d': 'fpcmp_parts_df',
+    '_fpadd_parts': 'addsub_df',
+    'dpcmp': 'compare_df',
+    'dpdiv': 'div_df',
+    'dpmul': 'mul_df',
+    'dptofp': 'df_to_sf',
+    'dptoli': 'df_to_si',
+    'dptoul': 'df_to_usi',
+    'fptodp': 'sf_to_df',
+    'fptosi': 'sf_to_si',
+    'fptoui': 'sf_to_usi',
+    'litodp': 'si_to_df',
+    '__thenan_df': 'thenan_df',
+}
+for unit, module in LIBGCC_FP_UNITS.items():
+    single = (module.endswith('_sf') and not module.startswith('df_')) or module.startswith('sf_')
+    defines = '-DFINE_GRAINED_LIBRARIES -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST -DNO_DENORMALS -DL_' + module
+    if single:
+        defines += ' -DFLOAT -DLARGEST_EXPONENT_IS_NORMAL'
+    GCC_UNITS['sdk/libgcc/' + unit] = dict(source='src/sdk/libgcc/period/fp-bit.c', compiler='2.96', assembler='2.96',
+                                         flags='-O2 -G0 -g1 ' + defines, libgcc_layout='fp' if single else 'dp')
+
 # Toolchain for `.S` units.
 GAS_VERSION = '2.9-dtls13010'
 # Retail's exception table is empty; compiled ones are not linked.
@@ -124,6 +154,9 @@ def asm_labels(path):
 
 @cache
 def source_path(unit):
+    shared = unit_settings(GCC_UNITS, unit).get('source')
+    if shared:
+        return Path(shared)
     # MWCC names __sinit_* after the file, case included (sndSYS.CPP).
     parent = Path('src', unit).parent
     return next((p for p in parent.glob(Path(unit).name + '.*')
@@ -358,10 +391,12 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
         if not is_gas:
             commands.append({'directory': str(Path.cwd()), 'file': str(src),
                              'arguments': ['clang' if is_c else 'clang++', '-m32', '-std=gnu89' if is_c else '-std=c++98',
-                                           '-Iinclude', '-Isrc', '-fsyntax-only', str(src)]})
+                                           '-Iinclude', '-Isrc',
+                                           *(flag for flag in shlex.split(gcc.get('flags', '')) if flag.startswith('-D')),
+                                           '-fsyntax-only', str(src)]})
         sources = set()
         has_assembly = re.search(r'^\s*INCLUDE_(?:ASM|RODATA)\(', ''.join(source_lines(src, sources)), re.M) is not None
-        obj = f'build/{target}/{src}.o'
+        obj = f'build/{target}/src/{unit}{src.suffix}.o'
         raw = str(Path(obj).with_suffix('.raw.o'))
         report['metadata'].update(complete=not has_assembly, source_path=str(src))
         report['base_path'] = obj
@@ -375,6 +410,9 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
             rule = 'ee_gcc'
             profile = GCC_TOOLCHAINS[GAS_VERSION if is_gas else gcc['compiler']]
             assembler_profile = GCC_TOOLCHAINS[GAS_VERSION if is_gas else gcc['assembler']]
+            variables['libgcc_layout'] = '--libgcc-layout ' + gcc['libgcc_layout'] if gcc.get('libgcc_layout') else ''
+            if gcc.get('libgcc_layout'):
+                dependencies += ['tools/buildtools/ee_libgcc.py', str(src.with_name('fp-bit.h'))]
             variables.update(flags=gcc.get('assembly_flags', '') if is_gas else gcc['flags'], gcc=profile['compiler'], gcc_cpp=profile['cpp'],
                              gcc_as=assembler_profile['assembler'], gcc_as_cpu=gcc['assembler_cpu'],
                              source_dir='--source-directory' if gcc.get('source_directory') else '')
@@ -508,7 +546,7 @@ def modern_layout(by_target):
 
 def build_modern(ninja, sources):
     """The modern build: every linked unit with a current GCC and binutils, linked into build/modern/IMOQ.elf."""
-    units = {str(src.relative_to('src').with_suffix('')): src for src in sources}
+    units = sources
     ninja.variable('modern_flags', MODERN_FLAGS)
     ninja.rule('modern_cc', '$compiler $modern_flags -MD -MF $out.d -c $in -o $out', description='MODERN $in', depfile='$out.d', deps='gcc')
     ninja.rule('modern_as', f'{MODERN_ASSEMBLER} -o $out $in', description='MODERN AS $in')
@@ -518,12 +556,15 @@ def build_modern(ninja, sources):
     ninja.rule('modern_ld', f'{MODERN_LINKER} --gc-sections -T $script -Map $map -o $out $in', description='MODERN LD $out')
     built = {}
     for unit, src in units.items():
-        obj = f'build/modern/{src}.o'
+        obj = f'build/modern/src/{unit}{src.suffix}.o'
         # The prefix header, as text, for the C++ units that MWCC compiles against it.
         prefix = (src.suffix.lower() == '.cpp' and not unit_settings(GCC_UNITS, unit)
                   and unit_settings(MWCC_UNITS, unit, MWCC_DEFAULT)['prefix'])
         exceptions = unit.startswith('msl/') or unit == 'mw/MWRTTI'
         extra_flags = ' -fexceptions' if exceptions else ''
+        gcc = unit_settings(GCC_UNITS, unit)
+        if gcc.get('libgcc_layout'):
+            extra_flags += ' ' + ' '.join(flag for flag in shlex.split(gcc['flags']) if flag.startswith('-D'))
         if exceptions or unit in ('mw/NMWException', 'source/mwUtils_PS2'):
             extra_flags += ' -ffunction-sections -fdata-sections'
         ninja.build(obj, 'modern_cc', str(src), implicit=['include/labels.inc', 'include/gte_macros.inc'],
@@ -827,7 +868,7 @@ def configure(noclean, objdiff, modern, linker_profile=None):
             ninja.build(prefix_output(prefix), 'mwcc_pch', prefix, implicit=[WIBO, prefix_compiler, 'tools/buildtools/mwcc_run.py'],
                         variables={'compiler': prefix_compiler, 'flags': MWCC_DEFAULT['flags'] + ' -pragma "cats off"'})
         gcc_command = ('$python -m tools.buildtools.ee_gcc --compiler $gcc --cpp $gcc_cpp --assembler $gcc_as '
-                       '--assembler-cpu $gcc_as_cpu $source_dir --source $in --output $out --raw $raw -- $flags $link_command')
+                       '--assembler-cpu $gcc_as_cpu $source_dir $libgcc_layout --source $in --output $out --raw $raw -- $flags $link_command')
         ninja.rule('ee_gcc', gcc_command, description='EE GCC $in', depfile='$out.d', deps='gcc')
         ninja.rule('mwld', f'$python -m tools.buildtools.mwld --linker {linker} --wibo {WIBO} '
                    '$in', description='MWLD $out')
@@ -876,7 +917,9 @@ def configure(noclean, objdiff, modern, linker_profile=None):
             commands += build_units(ninja, context, owned_sections, retail_names, units)
         build_link(ninja, [target_layout(c['target'], c['basename'], c['entries'], c['linked']) for c in contexts], linker)
         if modern:
-            build_modern(ninja, [Path(command['file']) for command in commands])
+            modern_sources = {unit: source_path(unit) for context in contexts for unit in context['linked']
+                              if source_path(unit) and source_path(unit).suffix.lower() in ('.c', '.cpp')}
+            build_modern(ninja, modern_sources)
         ninja.default(['build/iso.ok'] + [f'build/{basename}.rom.ok' for basename in TARGETS.values()])
     reports = [report for report, _ in units]
     if objdiff:
@@ -886,7 +929,7 @@ def configure(noclean, objdiff, modern, linker_profile=None):
         configuration = {'$schema': 'https://raw.githubusercontent.com/encounter/objdiff/main/config.schema.json',
                          'min_version': '3.8.3',
                          'custom_make': 'ninja', 'build_target': False, 'build_base': True,
-                         'watch_patterns': ['src/**/*.c', 'src/**/*.cpp', 'src/**/*.CPP', 'src/**/*.S', 'include/**/*', 'tools/buildtools/*'],
+                         'watch_patterns': ['src/**/*.c', 'src/**/*.cpp', 'src/**/*.CPP', 'src/**/*.S', 'src/**/*.h', 'include/**/*', 'tools/buildtools/*'],
                          'progress_categories': categories,
                          'units': reports}
         write_file('objdiff.json', json.dumps(configuration, indent=2) + '\n')

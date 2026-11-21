@@ -67,6 +67,15 @@ few files that differ (`MWCC_UNITS`, `GCC_UNITS`):
 | `src/msl/iostream.cpp` | MWCC 3.0 | `-O4,p -inline auto,level=8 -RTTI on -Cpp_exceptions on -wchar_t on` |
 | `src/sdk/<Sony library>` | GCC 2.9-ee-991111-01 and assembler (DTL-S13010) | `-O2 -G0` |
 | `src/sdk/libc`, `libm`, `libgcc` | GCC 2.96 with the 2.9-ee-991111 assembler | `-O2 -G0 -g -fno-builtin` |
+| `src/sdk/libgcc/period/fp-bit.c` | EE GCC 2.96 and its assembler | `-O2 -G0 -g1` and the SDK's fine-grained module definitions |
+
+The native build compiles 19 floating-point library modules from `fp-bit.c`.
+On Linux with unprivileged user and mount namespaces, the compiler runs in a
+private mount at the working directory recorded in the SDK. This reproduces
+the complete archive objects, including their ECOFF filenames. If that layout
+is unavailable, compilation runs in the checked-in source directory. The raw
+objects then record the local directory and remain repeatable in that checkout.
+Both layouts produce identical native link inputs.
 
 The game's units compile against a precompiled header, as retail's did: the build
 precompiles `include/prefix.pch` to `build/prefix.mch` and passes it with `-prefix`

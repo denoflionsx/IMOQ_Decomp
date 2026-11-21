@@ -226,8 +226,9 @@ The period GCC drivers pass the C source directly to `cc1`, with the input
 before `-o`. Both the C frontend and the assembly preprocessor write their header
 dependencies while compiling the input. The 178 C objects record their source filenames in `.mdebug`.
 All 190 EE GCC objects, including the twelve preprocessed assembly files, are
-byte-identical on repeat builds in the same checkout. Across different checkout
-paths, 110 objects also record their working directory in `.mdebug`.
+byte-identical on repeat builds in the same checkout. With the libgcc SDK working
+directory available, 91 objects record a checkout-dependent directory in
+`.mdebug`. These are 43 libm, 38 libc and ten integer libgcc modules.
 The assembler takes `-mabi=eabi`, as in all three pinned GCC drivers. Thirty-two
 source files in libdev, libipu, libkernl, libmpeg, libpad and libvu0 use the basenames
 recorded in their Sony SDK 2.4.2 archive members. Compiling them in their source
@@ -273,7 +274,17 @@ constants and two anonymous constant-pool entries. The later 001003-1 frontend
 rounds both values one ULP toward zero. Before restoring the decimal source,
 the two frontends reproduced all 109 newlib and libgcc raw objects byte for byte.
 
-The soft-float parts layout in `libgcc_fp.h` follows the [libgcc fp-bit interface](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/config/fp-bit.c#L312).
+The EE GCC 2.96 source package contains `gcc/config/fp-bit.c`, `fp-bit.h` and
+the MIPS build rules in `mips/t-r5900`. The two source files under
+`src/sdk/libgcc/period` retain their original contents and linking exception.
+The package's GPL text is in `licenses/GPL-2.0.txt`. Selecting the original
+fine-grained modules produces 20 linked functions and the shared NaN record.
+At `/usr/local/sce/ee/gcc/build/gcc`, all 19 compiler and assembler outputs
+match their SDK archive members byte for byte, including the ECOFF records.
+The relocatable link inputs also match when compiled from the local source
+directory. [SCE Tool-Libs 2.4.2 source archive](https://archive.org/download/ps2_sdks/SCE%20Tool-Libs%202.4.2%20-%20DTL-S2324_broken.zip)
+
+`fp-bit.h` declares the soft-float parts layout.
 Retail `__make_dp`, `__pack_d`, and `fptodp` confirm the classification, sign,
 exponent, and 64-bit fraction at offsets `0`, `4`, `8`, and `0x10`.
 The single-precision variant uses a 32-bit fraction at `0xC`, confirmed by
@@ -350,7 +361,7 @@ calls `vfprintf`. The stream record in `newlib_reent.h` follows the same newlib
 
 `fptosi` uses libgcc's inline `iszero` predicate. Replacing it with a direct enum
 comparison changes the branch-register setup. The predicate is defined in
-`libgcc_fp.h` and emits no separate function.
+`fp-bit.c` and emits no separate function.
 
 `fprintf` uses EE's single-float EABI `va_list`, a pointer into the saved GPR
 arguments. `ee_stdarg.h` restores the compiler builtins used by
@@ -3180,7 +3191,7 @@ This software was developed by the University of California, Berkeley; its
 redistribution terms remain in `licenses/BSD-UC-1990.txt`. All six compiler-only
 functions match without assembly fallbacks.
 
-`sdk/libgcc/__fpcmp_parts_d.c` uses the existing libgcc classification predicates.
+`__fpcmp_parts_d` uses the libgcc classification predicates.
 Its paired-infinity and paired-zero checks precede the individual-operand
 checks, as in [GCC's fp-bit comparator](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/config/fp-bit.c#L1059).
 That control flow preserves separate conditional moves for infinity and zero
@@ -3257,8 +3268,8 @@ addresses belong to those separate images, so the arrays carry no relocations.
 and dynamic syscall-handler installation. All 14 compiler-only functions match
 without fallbacks.
 
-`sdk/libgcc/dpdiv.c` restores libgcc's inline `_fpdiv_parts` API and NaN accessor
-with EE GCC 2.96. The typed m2c flow agrees with fp-bit's classification,
+`dpdiv` uses libgcc's inline `_fpdiv_parts` and NaN accessor.
+The typed m2c flow agrees with fp-bit's classification,
 sign/exponent handling, bitwise quotient construction, and remainder-aware
 guard-byte rounding. The NaN accessor refers to linked `__thenan_df`, owned by
 the multiplication unit's rodata; it introduces no duplicate constant or fixed
@@ -3539,20 +3550,17 @@ profile's assembler retains the software floating-point call delay slots.
 The complete kernel, its file-scope `one` and `C1`..`C6`, and its literal pool link from C. The following `init_jk`
 table belongs to `__kernel_rem_pio2` and links from that unit's rodata.
 
-`sdk/libgcc/dpmul.c` restores software double multiplication from typed m2c and
-[GCC's fp-bit implementation](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/config/fp-bit.c).
+`dpmul` implements software double multiplication in `fp-bit.c`.
 The four products of 32-bit significand halves, cross-product carry, normalization,
 and guard-byte tie handling match with EE GCC 2.96. The low accumulator retains
 the reference implementation's conditional right shift during normalization.
-The shared read-only `__thenan_df` record has its own data-only source unit,
+The shared read-only `__thenan_df` record has its own data-only module,
 matching GCC 2.96 libgcc's `_thenan_df.o`. Multiplication, division and addition
 refer to that external object; this retains the original three typed relocation
 targets in `dpmul`. The complete function and record link from C.
 The GNU notice and linking exception are retained.
 
-`sdk/libgcc/_fpadd_parts.c` restores software double addition and subtraction and
-their shared parts helper from typed m2c and
-[GCC's fp-bit implementation](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/config/fp-bit.c).
+`dpadd` and `dpsub` in `fp-bit.c` both call `_fpadd_parts`.
 The signed fraction difference remains 64-bit; narrower m2c temporaries do
 not describe the retail `dsubu` and signed test. Sticky shifts retain discarded
 low bits while aligning exponents. The two-zero case copies the whole parts
