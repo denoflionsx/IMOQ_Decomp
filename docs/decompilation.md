@@ -3450,6 +3450,12 @@ count-clamp assignment with the guard. All twelve retail row addresses match,
 preserving the two ID ranges, signed-byte increment and saturation at 99.
 Relative source-line spacing remains different; only line-table sections change.
 
+`ccSaveData::SetTimeIdolRank` assigns the current rank inside its comparison
+and keeps invalid-rank rejection and the missing-rank fallback with their
+guards. All fourteen retail row addresses match, preserving the inline getter,
+rank-shifting loop and string copies. Relative source-line spacing remains
+different; only line-table sections change.
+
 In `menu.cpp`, the same branch spelling removes 47 extra line addresses
 across 31 functions. Ten also reproduce every column and relative source
 line, including `SelectXY`, the three item-list builders and

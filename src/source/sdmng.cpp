@@ -2755,15 +2755,10 @@ void ccSaveData::SetTimeIdolRank(int r, char* n, char* t)
     int ro;
     int i;
 
-    if (r < 0 || r > 4) {
-        return;
-    }
+    if (r < 0 || r > 4) { return; }
 
-    ro = GetTimeIdolRank();
-    if (r != ro) {
-        if (ro < 0) {
-            ro = 4;
-        }
+    if (r != (ro = GetTimeIdolRank())) {
+        if (ro < 0) { ro = 4; }
 
         timeIdolRank = r;
         for (i = ro; i > r; i--) {
