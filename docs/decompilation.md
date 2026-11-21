@@ -2617,6 +2617,13 @@ block. All eight retail row addresses match, preserving pause clearing, particle
 kill and base destruction. Relative source-line spacing still differs; native
 sections remain unchanged. The type-entry subsequence and exact-index count each
 gain one entry, while one fewer full definition retains its original index.
+`ccIceUpheavalMngrElement::~ccIceUpheavalMngrElement` keeps each optional
+element deletion with its guard inside the 128-entry loop. All seven retail row
+addresses match, preserving the large-ice deletion, both null checks per element,
+virtual calls and base destruction. Relative source-line spacing still differs;
+native sections remain unchanged. The type-entry subsequence loses one entry,
+while two more type entries and three more full definitions retain their original
+indices.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table

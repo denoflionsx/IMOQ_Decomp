@@ -1778,9 +1778,7 @@ ccIceUpheavalMngrElement::~ccIceUpheavalMngrElement()
 {
     delete m_bigIce;
     for (int i = 0; i < 128; i++) {
-        if (m_elements[i].elm) {
-            delete m_elements[i].elm;
-        }
+        if (m_elements[i].elm) { delete m_elements[i].elm; }
     }
 }
 
