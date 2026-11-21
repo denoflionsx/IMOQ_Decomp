@@ -248,6 +248,12 @@ two sites. The folded base is eight bytes before the double array.
 Explicit reference relocations retain retail's powers-of-ten target
 instead of assigning that address to the preceding power-of-five table.
 
+The module loader's `_senddata` is a 512-byte RPC buffer. Its path begins
+eight bytes in, after the two request words. Its declaration, 512-byte
+RPC transfers and the next object's address agree on the extent. The
+extraction symbol retains these path references as `_senddata + 8`;
+the native symbol keeps its recorded zero size.
+
 The memory-card client's `buffFileInfo` and `sifParamFname` span 64 and
 1,044 bytes. Their filename fields begin at offsets 32 and 20. The source
 copies, RPC sizes and adjacent object boundaries support those extents.
