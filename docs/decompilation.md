@@ -3014,6 +3014,10 @@ one line, like the matched `RequestChatCmd` beside it. All 13 retail row
 addresses match, preserving party checks, revival state, hit enabling and
 action transitions. Relative source-line spacing still differs; only
 line-table sections change.
+`ccSpcChar::TransferOut` keeps command deletion with its manual-mode
+guard on one line. All 19 retail row addresses match, preserving condition
+adjustment, transfer actions, hit disabling and the separate no-AI branch.
+Relative source-line spacing still differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

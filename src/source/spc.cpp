@@ -612,9 +612,7 @@ void ccSpcChar::TransferOut()
     }
 
     if (ai) {
-        if (!ai->manualSW) {
-            ccDeleteCmnd(this);
-        }
+        if (!ai->manualSW) { ccDeleteCmnd(this); }
     }
     else {
         ccDeleteCmnd(this);
