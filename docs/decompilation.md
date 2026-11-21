@@ -3126,6 +3126,12 @@ spacing still differs; native sections and type-order metrics remain unchanged.
 one line. All four retail row addresses, columns and relative source lines
 match, preserving both native null checks and conditional deallocation.
 Native sections and type-order metrics remain unchanged.
+`ccLayerChunkTbl::~ccLayerChunkTbl` keeps both default-chunk deletions
+with their null guards on one line. All five retail row addresses match,
+preserving layer and shadow ownership and conditional deallocation. Relative
+source-line spacing still differs; native sections remain unchanged. Type-entry
+and definition subsequences each gain one; exact-index counts, variable-owned
+type ordering and reference graphs stay fixed.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

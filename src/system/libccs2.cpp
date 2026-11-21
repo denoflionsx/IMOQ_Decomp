@@ -1168,13 +1168,9 @@ void ccStream::Decode_Shadow()
 
 ccLayerChunkTbl::~ccLayerChunkTbl()
 {
-    if (defaultLayerChunk) {
-        delete defaultLayerChunk;
-    }
+    if (defaultLayerChunk) { delete defaultLayerChunk; }
 
-    if (defaultShadowChunk) {
-        delete defaultShadowChunk;
-    }
+    if (defaultShadowChunk) { delete defaultShadowChunk; }
 }
 
 void ccStream::Decode_Morpher()
