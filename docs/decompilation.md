@@ -2223,6 +2223,14 @@ whose element classes share a name and have different members. Repeated
 definitions keep their multiplicity. The separate graph comparison also
 checks which declarations share each reference target.
 
+The 19 `DATA.BIN` file directories in `datatbl.cpp` use the declarations
+in `datatbl.h`. With that header, the 44-byte `FILEDATA` class occupies its
+original byte offset within the compilation unit. All 19 array types point to
+that offset. The unit has 166 more matching bytes after rebasing its debug
+references. Eight of its 21 type definitions retain their relative order, down
+from nine. When the variables identify the types, seven of 19 retain their
+relative order, up from six.
+
 The party-chat table has 19 character rows and up to three wordings per row.
 `ccAI::MessageIndex` uses the last row for character 1's alternate dialogue.
 Naming both dimensions in `spcchat` reproduces all 94 type entries in retail
