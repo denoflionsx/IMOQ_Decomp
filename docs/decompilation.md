@@ -2336,6 +2336,9 @@ functions; the fountain lookup also reproduces the relative source lines.
 Type definitions and reference graphs remain equivalent, although this layout
 reduces the type-order subsequences by two entries and the exact definition
 positions by one.
+`ccCheckDrainEnemy` likewise keeps the successful return with its guard,
+immediately followed by the fallback return. Its five row addresses and relative
+source lines match with the existing inline `ccGetEnemyRace` expansion.
 The three `ccEffect` fade helpers keep their time and transparency clamps
 with the corresponding guards. `FadeInOut` joins both `else` boundaries,
 and `FadeOut` joins its final `else`. Together with the short return in

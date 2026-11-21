@@ -214,10 +214,7 @@ unsigned char ccCheckDrainEnemy(int id)
     int raceId;
 
     ccGetEnemyRace(id, &race, &raceId);
-    if (raceId == 0) {
-        return 1;
-    }
-
+    if (raceId == 0) { return 1; }
     return 0;
 }
 
