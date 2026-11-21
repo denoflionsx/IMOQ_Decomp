@@ -2621,6 +2621,17 @@ Retail exchanges the last two. Moving the allocation as a whole preserves
 their circular order. Only `snddtbl.cpp` among the 16 could reproduce retail
 by moving the allocation alone.
 
+The four draw-packet classes in `sysdl.h` occur together in 163 files. Starting
+at `ccDrawPacket` and following the type list around the end of each file,
+the order of `ccDrawPacketTag` and `ccDrawPacketCtrl` is reversed between
+retail and the build in all 163. The same holds for `ccDrawPacketTag` and
+`ccDrawPacketGrp`. In `camera.cpp` and `system.cpp`, the compiler allocated the
+four class records at identical offsets within a single block. Replaying all
+341 emitted types in `camera.cpp` shows that moving that block to any of its
+1,024 possible hash positions preserves the discrepancy. In `system.cpp`,
+aliases in two additional blocks affect emission. Moving the first block alone
+can reproduce the four-class order there.
+
 Nineteen US files contain the same six arrays from `namemsg.h`. Each variable
 refers to its own array type, including the pairs with identical bounds and
 element types. In all 19 builds, the types for `ModeBlock`, `NameInfoBlock` and
@@ -4292,9 +4303,25 @@ of all four retained functions. The vector insertion and `logic_error::what`
 also reproduce their function records. Both implicit destructors appear as
 text symbols and have no separate function record in either object.
 Both MSL compiler profiles emit all 63 file-scope variables in retail order.
-The November compiler preserves 52 of the 153 type signatures in relative
-order, and 15 of the 52 types identified by their file variables. The January
-compiler preserves 57 signatures and 11 of the variable-referenced types.
+The configured November compiler preserves 54 of 153 type signatures in
+relative order, 41 by complete definition, and 14 of the 52 types identified
+by their file variables. Compiling the same source with the January compiler
+gives 50, 39 and 12 respectively. Both builds match all five retail images.
+
+The final five types in retail's iostream file all have matching definitions
+and owners. The indices below count from zero.
+
+| Retail index | Build index | Type | Use in the original debug data |
+| ---: | ---: | --- | --- |
+| 148 | 138 | `Metrowerks::compressed_pair<std::allocator<unsigned int>, unsigned int>` | `std::__vector_pod` stores its capacity in `capacity_`. |
+| 149 | 98 | `std::ctype_base` | Base of both `std::ctype<char>` and `std::ctype<wchar_t>`. |
+| 150 | 101 | `std::vector<std::locale::facet*>` | `std::__locale_imp` stores its facets in `facets_`. |
+| 151 | 63 | `int(void*)` | Function type of the `__sFILE::_close` callback. |
+| 152 | 94 | `unsigned char*[30]` | The `_reent::_new._unused._nextf` array. |
+
+The SDK declares `_nextf` immediately before `_nmalloc`. Their member order
+and offsets agree in both files. Retail emits their array types at indices 152
+and 1 respectively, while the build emits them at 94 and 97.
 
 `copy` and `copy_backward` use `!=` to compare iterators. The Metrowerks
 pointer overloads accept mutable and const input. Small, nonvolatile POD
