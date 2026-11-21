@@ -186,9 +186,7 @@ STATICMODEL::STATICMODEL(ccStream* ccs, STATIC_MODEL_INFO* info)
 
 STATICMODEL::~STATICMODEL()
 {
-    if (model) {
-        delete model;
-    }
+    if (model) { delete model; }
 }
 
 void STATICMODEL::Draw()

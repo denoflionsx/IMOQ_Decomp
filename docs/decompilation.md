@@ -2597,9 +2597,10 @@ Native sections remain unchanged.
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table
 sections change.
-`FIELD_MESH::~FIELD_MESH` keeps its optional model deletion with the null guard.
-All four retail row addresses, columns and relative source lines match, preserving
-the model-destructor call. Native sections remain unchanged.
+`FIELD_MESH::~FIELD_MESH` and `STATICMODEL::~STATICMODEL` keep their optional
+model deletions with the null guards. All four retail row addresses, columns and
+relative source lines match in each, preserving the model-destructor calls.
+Native sections remain unchanged.
 `ccLattice::~ccLattice` keeps its optional packet deletion with the null guard.
 All four retail row addresses match, preserving the packet pointer type and scalar
 deletion. Relative source-line spacing still differs; native sections remain unchanged.
