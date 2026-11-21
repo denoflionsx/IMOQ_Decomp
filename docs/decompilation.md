@@ -2373,6 +2373,10 @@ lookup with the negative-size guard. All 35 retail row addresses match,
 preserving character-type branches, vector setup and the scale-based creation
 API. Relative source-line spacing remains different; only line-table sections
 change in the compiler object.
+`effProtect` keeps its optional sound call with the switch guard. All 23 retail
+row addresses match, preserving size selection, controller allocation, target
+binding and position setup. Relative source-line spacing remains different;
+only line-table sections change in the compiler object.
 `ccGameOverNoise::StretchTV_X` and `StretchTV_Y` keep the minimum-step
 assignment with its zero guard. Their 30 retail row addresses match, preserving
 the separate state transitions, flash calls and view-frame calculations.

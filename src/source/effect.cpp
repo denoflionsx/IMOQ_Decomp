@@ -4411,9 +4411,7 @@ ccEffect* effProtect(ccChar* target, int sw, int size)
         sceVu0CopyVector(eff->pos, target->pos);
         SetTarget(eff, target);
         eff->posPtr = (float(*)[4])target->pos;
-        if (sw) {
-            ccSeOn3D(0x50, eff->pos);
-        }
+        if (sw) { ccSeOn3D(0x50, eff->pos); }
     }
 
     return eff;
