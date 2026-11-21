@@ -74,13 +74,9 @@ void ccSetBgmVol(int vol)
 {
     int volume = vol;
 
-    if (vol < 0) {
-        volume = 0;
-    }
+    if (vol < 0) { volume = 0; }
 
-    if (vol > 256) {
-        volume = 256;
-    }
+    if (vol > 256) { volume = 256; }
 
     if (vol != BgmVolOf(ccSnd)) {
         ccSnd->bgmVol = volume;
@@ -92,13 +88,9 @@ void ccSetSeVol(int vol)
 {
     int volume = vol;
 
-    if (vol < 0) {
-        volume = 0;
-    }
+    if (vol < 0) { volume = 0; }
 
-    if (vol > 256) {
-        volume = 256;
-    }
+    if (vol > 256) { volume = 256; }
 
     if (vol != SeVolOf(ccSnd)) {
         ccSnd->seVol = volume;
