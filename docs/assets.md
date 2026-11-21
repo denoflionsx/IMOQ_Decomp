@@ -21,9 +21,10 @@ byte.
 
 The executables build only through `configure.py` and `ninja`. Edits that change them
 (text and parameter tables, file tables when files resize, fonts) go through their
-sources: `pack --tables include` rewrites the tables under `include/`, and
-`pack --fonts assets/main/vu` overwrites the extracted font sheets (configuring
-extracts them again). Then compile and build the image:
+sources: `pack --tables include` writes the changed values into the files that define
+each table (under `include/` and `src/`), and `pack --fonts assets/main/vu` overwrites
+the extracted font sheets (configuring extracts them again). Then compile and build the
+image:
 
 ```sh
 python tools/assets/assets.py pack --tables include --fonts assets/main/vu
@@ -381,8 +382,8 @@ glTF is Y-up in metres: a game vertex (x, y, z) is (x, z, -y), and 1 unit is 1 c
 `TEXT/<unit>.json` (`text.py`) decodes a unit's strings from Shift-JIS to UTF-8.
 Control codes stay as text (`#0` is the player's name, `#R` and `#W` set colours). A
 byte Shift-JIS cannot decode is written `«81AD»`; guillemets are not in Shift-JIS.
-Tables ending in `p` are Japanese. Packing writes `<unit>_text.inc` for
-`src/source/<unit>.cpp`.
+Tables ending in `p` are Japanese. Packing writes changed values into the unit's
+tables, wherever its source defines them.
 
 Retail strings may carry extra NULs that keep their size (MWCC aligns strings of 16
 bytes or more to 16, shorter ones to 8). Unpacking recovers them: messages get extra
@@ -413,6 +414,12 @@ Parameter rows keep every field under its DWARF name. Codes such as `"R000"` are
 four-character constants. Pointers name their symbol: an entry function by its
 unmangled name, a message table, or an animation table. `"clut"` is a `char[30]`. A
 string pooled with another must change with it, or the pool splits.
+
+Packing keeps each table's spelling in source (`splice.py`): the generators produce the
+whole declaration, and only literals whose value changed are replaced, in the file that
+spells them, including an included `.inc` piece. Braces, comments, padding NULs, number
+style, and macros stay as written. An initializer whose shape changed, or an edit to a
+value a macro supplies, replaces that initializer whole. Unedited data writes nothing.
 
 `book` and `world_man` keep their declarations in source order (`table_units.py`);
 message chains name another message in the same unit. `srdata`'s first page and the
@@ -500,8 +507,8 @@ Voice banks are headerless 16-bit PCM at 48 kHz; `BGM.BIN` is stereo, interleave
 English): `{offset, size}` pairs at sector-aligned offsets. `voicetbl` holds the tables
 `sndlib` plays through `evVoiceFile`; `{-1, -1}` is no line. `fidhellVoiceTbl` points
 at `BOSSTALK.BIN`, which is not on the disc. Banks with tables unpack to one WAV per
-line; packing moves later lines when one grows and regenerates `seWavTbl.inc` and
-`voicetbl.inc`.
+line; packing moves later lines when one grows and updates `seWavTbl.inc` and
+`voicetbl`'s tables.
 
 ## Open questions
 

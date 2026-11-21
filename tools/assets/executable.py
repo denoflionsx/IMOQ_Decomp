@@ -1,4 +1,5 @@
 """Reading the retail executable and overlays by symbol, and writing generated includes."""
+import splice
 import struct
 
 from elftools.elf.elffile import ELFFile
@@ -98,4 +99,5 @@ def write_if_changed(path, data):
 
 
 def write_include(path, lines):
-    write_if_changed(path, ('\n'.join(lines).rstrip() + '\n').encode())
+    """Merge regenerated tables into the files that define them (see splice.py)."""
+    splice.write(path, '\n'.join(lines).rstrip() + '\n')

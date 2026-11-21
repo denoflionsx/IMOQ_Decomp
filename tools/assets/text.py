@@ -792,11 +792,8 @@ def include_strings(unit, name, tables):
 def initialiser(fields, row, where, number=str):
     parts = []
     for name, field in fields:
-        if isinstance(field, str) and field[0] == 'x':
-            continue
-        if field == 'z':
-            parts.append('0')
-            continue
+        if isinstance(field, str) and field[0] in 'xz':
+            continue  # padding, and zero words over DWARF gaps, which the structs leave implicit
         value = row[name]
         if isinstance(field, list):
             parts.append(initialiser(field, value, where, number))
