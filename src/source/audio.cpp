@@ -662,11 +662,8 @@ void Audio_control::SetLength(int MinMax, int Number)
 
     h = (float)(Number << 4);
     T = (float)(Numremit << 4) / h;
-    h = scrsize.hi;
-    Len = h * T;
-    if (Len > h) {
-        Len = h;
-    }
+    h = scrsize.hi; Len = h * T;
+    if (Len > h) { Len = h; }
 
     scrmask->SetTexPos(0, 23, 1);
     scrmask->SetTexelSize(7, 7);

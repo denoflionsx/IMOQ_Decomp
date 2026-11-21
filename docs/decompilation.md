@@ -1343,6 +1343,10 @@ source-line spacing remains different; only line-table sections change.
 `Web_control::SetLength` uses the same short height-clamp layout and reproduces
 all 16 retail row addresses. Its comparison, news-list position calculation
 and sprite APIs remain unchanged; relative source-line spacing still differs.
+`Audio_control::SetLength` groups the height load with its dependent length
+calculation and keeps the height clamp with its guard. All sixteen retail
+row addresses match, preserving the local variables, multiply operands and
+sprite APIs. Relative source-line spacing remains different.
 `Web_control::DeleteWeb` likewise keeps its unread-news decrement with the
 HTML-flag guard. All 16 retail row addresses match, preserving news state,
 view setup and mask cleanup. Relative source-line spacing remains different;
