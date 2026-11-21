@@ -1123,9 +1123,7 @@ void ccEnemyEffDustRing(float* lpos, float scale, float radius, int div, int lif
         s->spd[2] += scale / 4.0f;
         effSmoke(s->pos, s->spd, scale, life, ptcl, 0x200, 0x20);
         lrad += 6.2831855f / div;
-        if (lrad > 3.1415927f) {
-            lrad -= 6.2831855f;
-        }
+        if (lrad > 3.1415927f) { lrad -= 6.2831855f; }
     }
 
     ccSys->spadAdrs = (upointer)s;
