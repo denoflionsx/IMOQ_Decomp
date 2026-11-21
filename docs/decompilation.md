@@ -2338,6 +2338,10 @@ source-line spacing remains different.
 while computing `dist` separately through the vector and square-root APIs.
 All eight retail row addresses match; relative source-line spacing remains
 different.
+The demo's `handler_endimage` keeps its positive-count decrement with the
+guard, then clears `isFrameEnd` and exits the interrupt handler. All seven
+retail row addresses and relative source lines match, preserving the volatile
+buffer count and existing `ExitHandler` expansion.
 In `ccParticle::Setup`, the effect pointer `tex` receives the final
 transparency write. The retry and animation-pattern checks have separate tests
 for their enable flags. All 166 retail row addresses are present, with four

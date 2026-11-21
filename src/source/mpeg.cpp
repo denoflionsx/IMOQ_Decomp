@@ -645,13 +645,9 @@ end:
 int handler_endimage(int)
 {
     if (isFrameEnd) {
-        if (voBuf->count > 0) {
-            voBuf->count--;
-        }
-
+        if (voBuf->count > 0) { voBuf->count--; }
         isFrameEnd = 0;
     }
-
     ExitHandler();
     return 0;
 }
