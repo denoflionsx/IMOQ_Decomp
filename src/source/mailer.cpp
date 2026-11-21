@@ -1333,9 +1333,7 @@ void MailList_control::SetLength(int breakRemit)
     T = static_cast<float>(Numremit << 4) / Len;
     h = scrsize.hi * T;
     Temp = h;
-    if (!(h <= scrsize.hi)) {
-        Temp = scrsize.hi;
-    }
+    if (!(h <= scrsize.hi)) { Temp = scrsize.hi; }
 
     mask->SetTexPos(0, 23, 1);
     mask->SetTexelSize(7, 7);
@@ -1368,9 +1366,7 @@ void MailList_control::SetLength(int pos, int breakRemit, ccMailData* mail)
     T = static_cast<float>(Numremit << 4) / Len;
     h = scrsize.hi * T;
     Temp = h;
-    if (!(h <= scrsize.hi)) {
-        Temp = scrsize.hi;
-    }
+    if (!(h <= scrsize.hi)) { Temp = scrsize.hi; }
 
     mask->SetTexPos(0, 23, 1);
     mask->SetTexelSize(7, 7);
@@ -1403,9 +1399,7 @@ void MailList_control::SetLength(int pos, int breakRemit, ccReMailData* mail)
     T = static_cast<float>(Numremit << 4) / Len;
     h = scrsize.hi * T;
     Temp = h;
-    if (!(h <= scrsize.hi)) {
-        Temp = scrsize.hi;
-    }
+    if (!(h <= scrsize.hi)) { Temp = scrsize.hi; }
 
     mask->SetTexPos(0, 23, 1);
     mask->SetTexelSize(7, 7);

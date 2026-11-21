@@ -1336,6 +1336,10 @@ Those checks have distinct source-line records (1077 and 1153).
 `MailList_control::ReplyMailDel` keeps its unread-count decrement with the
 mail-flag guard. All 17 retail row addresses match, preserving the lock check,
 flag updates and array cleanup. Relative source-line spacing remains different.
+All three `MailList_control::SetLength` overloads keep their height-clamp
+assignment with its guard. Their 48 retail row addresses match, preserving the
+floating-point comparisons, scrollbar calculations and sprite APIs. Relative
+source-line spacing remains different; only line-table sections change.
 `Web_control::DeleteWeb` likewise keeps its unread-news decrement with the
 HTML-flag guard. All 16 retail row addresses match, preserving news state,
 view setup and mask cleanup. Relative source-line spacing remains different;
