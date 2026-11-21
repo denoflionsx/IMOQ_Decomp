@@ -414,6 +414,13 @@ the success block's closing-brace line. This reproduces all twenty-five
 retail row addresses. Instructions, data, function records and type-order
 counts are unchanged; relative source-line spacing still differs.
 
+The integer `PathFindingInDungeon` overload assigns the map pointer and
+heuristic result before testing them. Its initial failure guard shares its
+return row, and its success path assigns `result` before returning it.
+These layouts reproduce all 45 retail row addresses. Instructions, data,
+function records and type-order counts are unchanged; relative source-line
+spacing still differs.
+
 `HeuristicType1` assigns the link count inside its return guard, retaining
 the recorded `result` local. Each of its four neighbor writes also shares
 its guard's source row. This removes six extra stops and reproduces all 33

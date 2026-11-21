@@ -739,9 +739,7 @@ int ccNavi::PathFindingInDungeon(int sx, int sy, int gx, int gy)
     unsigned char* t;
     ccPath linkTbl;
 
-    if (!bufFlag) {
-        return -1;
-    }
+    if (!bufFlag) { return -1; }
 
     if (game->GetArea() == 2) {
         if (sx == gx && sy == gy) {
@@ -756,7 +754,8 @@ int ccNavi::PathFindingInDungeon(int sx, int sy, int gx, int gy)
             return -1;
         }
 
-        if ((t = worldman->Get2DMapPtr())) {
+        t = worldman->Get2DMapPtr();
+        if (t) {
             for (x = mapX; x < mapX + mapS; x++) {
                 for (y = mapY; y < mapY + mapS; y++) {
                     buf2[y + (x << 8)] = -1;
@@ -766,7 +765,8 @@ int ccNavi::PathFindingInDungeon(int sx, int sy, int gx, int gy)
 
             buf2[sy + (sx << 8)] = 0;
             buf2[gy + (gx << 8)] = -2;
-            if ((n = HeuristicType1(buf2))) {
+            n = HeuristicType1(buf2);
+            if (n) {
                 tx = n & 0xFFFF;
                 ty = n >> 16;
                 gx = tx;
@@ -796,7 +796,8 @@ int ccNavi::PathFindingInDungeon(int sx, int sy, int gx, int gy)
             goalY = gy;
             finishFlag = 0;
             ccFree(linkTbl.pos);
-            return 1;
+            result = 1;
+            return result;
         }
     }
 
