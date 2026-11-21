@@ -2443,6 +2443,12 @@ matching the short-wrap structure of tail insertion. All eleven retail row
 addresses match, preserving queue counts, overwrite handling and the complete
 message copy. Relative source-line spacing remains different; only line-table
 sections change.
+`ccAI::ReadSysMsg2` keeps its forward tail and head wrap assignments with
+their guards. All thirteen retail row addresses match, preserving the queue
+drain, sender lookup and recorded locals. Relative source-line spacing remains
+different. The compiler's file-scope type ordering loses one entry and full
+definition from the relative-order comparison, and one original-position
+definition; definitions and reference graphs remain equivalent.
 `ccAI::CheckGoalBeaconPos` keeps the successful coordinate-mismatch return
 with its guard. All eleven retail row addresses match, preserving the four
 signed-short coordinates and the world and beacon calls. Relative source-line

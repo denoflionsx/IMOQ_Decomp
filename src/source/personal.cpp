@@ -5794,14 +5794,10 @@ int ccAI::ReadSysMsg2()
         sp = ccAISysMsgCheckEntryChar(m->sender);
         sysMsg.msgNum--;
         if (sysMsg.msgTop == sysMsg.msgTail) {
-            if (++sysMsg.msgTail >= sysMsg.msgMax) {
-                sysMsg.msgTail = 0;
-            }
+            if (++sysMsg.msgTail >= sysMsg.msgMax) { sysMsg.msgTail = 0; }
         }
 
-        if (++sysMsg.msgTop >= sysMsg.msgMax) {
-            sysMsg.msgTop = 0;
-        }
+        if (++sysMsg.msgTop >= sysMsg.msgMax) { sysMsg.msgTop = 0; }
     }
 
     return result;
