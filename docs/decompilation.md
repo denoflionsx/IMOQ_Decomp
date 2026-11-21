@@ -3032,6 +3032,10 @@ differs; native sections and type-order metrics remain unchanged.
 with its null guard on one line. All 59 retail row addresses match, preserving
 skill timing, camera setup, pattern selection and particle and sound calls.
 Relative source-line spacing still differs; only line-table sections change.
+`ccBossKyvia04::HellE_Atk` keeps the state-five core transition with its
+fight-mode guard on one line. All 46 retail row addresses match, preserving
+the two effect-data scopes, target selection, player locking and fade handling.
+Relative source-line spacing still differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

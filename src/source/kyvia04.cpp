@@ -2761,9 +2761,7 @@ void ccBossKyvia04::HellE_Atk()
         break;
     case 5:
         if (actCount++ == 60) {
-            if (!FightFlg) {
-                SlaveCore->SetCoreState(7);
-            }
+            if (!FightFlg) { SlaveCore->SetCoreState(7); }
 
             actProccess++;
         }
