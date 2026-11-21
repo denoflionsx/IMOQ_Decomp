@@ -2573,6 +2573,10 @@ transparency and drawing. Relative source-line spacing still differs; native
 sections remain unchanged. The type-entry and full-definition subsequences each
 lose one entry, and one fewer definition retains its original index; structural
 type mappings remain unchanged.
+`ccRingElement::Draw` keeps its fade-completion flag write with the negative
+transparency guard. All 14 retail row addresses match, preserving scale growth,
+the two matrix paths, transparency updates and the final draw. Relative source-line
+spacing still differs; native sections remain unchanged.
 `ccEnemyBreath::setBreath` combines visibility, transparency and animation-count
 eligibility into one short-circuit guard. All six retail row addresses match,
 preserving check order and the existing `entryPart` inline expansion. Relative

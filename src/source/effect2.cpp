@@ -5254,9 +5254,7 @@ void ccRingElement::Draw()
         EffCmp->SetMatrix_PosRotXYZScale(Pos, Rot, Scale);
         EffCmp->SetTransparency(t);
         t -= Tpoint;
-        if (t < 0.0f) {
-            m_delFlag = 1;
-        }
+        if (t < 0.0f) { m_delFlag = 1; }
 
         Transparency = t;
     }
