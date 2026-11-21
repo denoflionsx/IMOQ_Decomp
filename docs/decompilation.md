@@ -1149,6 +1149,12 @@ the return still has its retail address, but its line is now one after the
 test. Retail records a gap of three. The file's type and function records
 are byte-identical before and after the change.
 
+`SetKana`, `SetHira`, `SetEigo` and `SetKigou` reset the keyboard lock on
+their guards' source rows. Each then reproduces all eight retail row
+addresses. `SetKana` also separates mode selection from cursor bounds,
+matching every column and relative source line. Only `.line` changes in
+the raw object; instructions, data and declaration records are identical.
+
 Boss04's inferred pi constant preserves angle-expression evaluation order.
 An unused definition does not reproduce that effect.
 Its prediction-layer constructor uses inferred screen-size constants and derives

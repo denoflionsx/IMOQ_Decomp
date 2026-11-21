@@ -2151,11 +2151,10 @@ inline void NameEntry_Control::SetReserveACT()
 
 void NameEntry_Control::SetKana()
 {
-    if (m_ALL_Lock != 0) {
-        m_ALL_Lock = 0;
-    }
+    if (m_ALL_Lock != 0) { m_ALL_Lock = 0; }
 
     m_MainAct = 5;
+
     m_Max.X = 0xE;
     m_Max.Y = 5;
     m_Min.X = 0;
@@ -2170,9 +2169,7 @@ void NameEntry_Control::PlayKana()
 void NameEntry_Control::SetHira()
 {
     m_MainAct = 3;
-    if (m_ALL_Lock != 0) {
-        m_ALL_Lock = 0;
-    }
+    if (m_ALL_Lock != 0) { m_ALL_Lock = 0; }
 
     m_Max.X = 0xE;
     m_Max.Y = 5;
@@ -2187,9 +2184,7 @@ void NameEntry_Control::PlayHira()
 
 void NameEntry_Control::SetEigo()
 {
-    if (m_ALL_Lock != 0) {
-        m_ALL_Lock = 0;
-    }
+    if (m_ALL_Lock != 0) { m_ALL_Lock = 0; }
 
     m_MainAct = 7;
     m_Max.X = 0xE;
@@ -2297,9 +2292,7 @@ void NameEntry_Control::SubSetKanji(int mode)
 
 void NameEntry_Control::SetKigou()
 {
-    if (m_ALL_Lock != 0) {
-        m_ALL_Lock = 0;
-    }
+    if (m_ALL_Lock != 0) { m_ALL_Lock = 0; }
 
     m_MainAct = 9;
     m_Max.X = 0xC;
