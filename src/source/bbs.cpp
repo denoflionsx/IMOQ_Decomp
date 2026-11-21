@@ -950,9 +950,8 @@ int ccBBSThreadObj::BbsCheck()
 
     tbl = m_msgTbl;
     for (i = 0; i < m_maxVisibles; i++) {
-        if (BbsFlag(m_logicalindex, tbl[i]->GetLogicalIndex()) == 1) {
+        if (BbsFlag(m_logicalindex, tbl[i]->GetLogicalIndex()) == 1)
             return 1;
-        }
     }
 
     return 3;

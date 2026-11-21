@@ -2707,6 +2707,10 @@ change.
 unread-message return. All ten retail row addresses match, preserving the
 normal/parody thread-table selection and nested thread/message scan. Relative
 source-line spacing still differs; only line-table sections change.
+`ccBBSThreadObj::BbsCheck` uses the same two-line return guard in its visible
+message scan. All eight retail row addresses match, preserving the saved-flag
+lookup, logical message indices and return values. Relative source-line spacing
+still differs; native sections and type-order metrics remain unchanged.
 `ccBBSMsgObj::GetLineText` advances the delimiter pointer and records the next
 line start with `start = ++tmp`. All 12 retail row addresses match, preserving
 the NUL-delimited scan, line counter and returned pointer. Relative source-line
