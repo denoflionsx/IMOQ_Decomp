@@ -1870,11 +1870,10 @@ void ccSpcMessagePresentOtherFellow(ccChar* target)
         return;
     }
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < 3; i++)
         if (i != 0 && i != n) {
             tp = (ccSpcChar*)getPartyMenberChar(i);
             m = MsgIDOf(tp);
             ccAISysMsgSendP(0x10011, -1, m, m, 0, 30, -1, target);
         }
-    }
 }

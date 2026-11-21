@@ -2861,6 +2861,10 @@ single-statement manager-assignment loop. All eight retail row addresses match,
 preserving array construction, field initialization and all 256 manager stores.
 Relative source-line spacing still differs; native sections and type-order
 metrics remain unchanged.
+`ccSpcMessagePresentOtherFellow` uses an unbraced loop around its single
+fellow-filtering `if`. All 12 retail row addresses match, preserving party
+validation, member exclusions, message-ID lookup and all eight send arguments.
+Relative source-line spacing still differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
