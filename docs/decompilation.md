@@ -1318,6 +1318,17 @@ Their source line numbers still differ. The implementation gets the font and
 layer definitions from `book.h`. Together with removing an unused skill
 header, this places seven more variable-referenced types in retail order.
 
+`GetBook02Item` records completion in `hyProccess` when `BookAddItem` returns
+one. The check and the save update occupy one retail source line. The method
+reproduces all 32 line entries at their original instruction addresses.
+
+`ccFont::MakeNum` leaves a byte for the terminator in its 128-byte buffer.
+`MakeSignedNum` also leaves room for the sign. Each width check and assignment
+shares a source line. Both functions reproduce every retail line address,
+column and relative line number. The enemy dust and weapon controller
+destructors also reproduce their relative line tables when traversal starts
+on the line immediately after the local declarations.
+
 Retail's `FIREFLY2` destructor contains nine copies of its recursive body before
 the remaining destructor call, as depth 8 produces (`smart` gives two), without an
 explicit `inline` on its definition.

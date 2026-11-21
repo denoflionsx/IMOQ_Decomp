@@ -1185,7 +1185,6 @@ ccEnemyDustCtrl::~ccEnemyDustCtrl()
     ccEnemyDust* lds;
     ccEnemyDust* ldsn;
     int i;
-
     for (i = 0, lds = dsTop; i < dsNum; i++) {
         if (lds) {
             ldsn = lds->next;
@@ -2520,7 +2519,6 @@ ccEnemyWeaponCtrl::~ccEnemyWeaponCtrl()
     ccEnemyWeapon* lwp;
     ccEnemyWeapon* lwpn;
     int i;
-
     for (i = 0, lwp = wpTop; i < wpNum; i++) {
         if (lwp) {
             lwpn = lwp->next;

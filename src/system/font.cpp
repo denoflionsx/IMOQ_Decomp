@@ -122,14 +122,10 @@ void ccFont::SetType(int t)
 
 void ccFont::MakeNum(int t, int clm, ulong num)
 {
-    if (clm > 127) {
-        clm = 127;
-    }
-
+    if (clm > 127) { clm = 127; }
     if (t) {
         bits2str(t, clm, num, fontTempStr);
-    }
-    else {
+    } else {
         dec2str(clm, num, fontTempStr, 0);
     }
 
@@ -138,10 +134,7 @@ void ccFont::MakeNum(int t, int clm, ulong num)
 
 void ccFont::MakeSignedNum(int clm, slong num)
 {
-    if (clm > 126) {
-        clm = 126;
-    }
-
+    if (clm > 126) { clm = 126; }
     sdec2str(clm, num, fontTempStr, 0);
     MakePacketStr(fontTempStr, 0);
 }
