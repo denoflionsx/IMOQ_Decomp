@@ -2957,6 +2957,11 @@ CLUT guard as `ccEnergyGrowElement`. All 37 retail row addresses match,
 preserving lifetime and parameter setup, palette selection, registration and
 enabled state, including the labelled unset-CLUT bug. Relative source-line
 spacing still differs; native sections and type-order metrics remain unchanged.
+`ccLattice::MakePacket` keeps the explicit kick flag and its guard on one
+line. All 49 retail row addresses match, preserving clipping checks, color and
+alpha setup, both packet vertices and scratchpad release. The bound-assignment
+FAKEMATCH remains labelled. Relative source-line spacing still differs; native
+sections and type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

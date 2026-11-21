@@ -142,9 +142,7 @@ void ccLattice::MakePacket(int x, int a, int b, int k)
     s->c.i32[3] = n;
     ptr = num * 4 + 6;
     s->pack = &packetTop[packetSize * flip];
-    if (k) {
-        kick = 0x8000;
-    }
+    if (k) { kick = 0x8000; }
 
     s->pack[ptr].ul128 = s->c.ul128;
     s->pack[(int)(ptr + 1)].ul128 = 0;
