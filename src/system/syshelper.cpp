@@ -279,13 +279,9 @@ void ccRotate(float& rot, float rad)
 {
     rot += rad;
     if (rad > 0.0f) {
-        if (rot > 3.14159265f) {
-            rot -= 6.2831853f;
-        }
+        if (rot > 3.14159265f) { rot -= 6.2831853f; }
     }
-    else if (rot < -3.14159265f) {
-        rot += 6.2831853f;
-    }
+    else if (rot < -3.14159265f) { rot += 6.2831853f; }
 }
 
 // Retail quirk: tests *sp == '?', not *p0

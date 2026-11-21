@@ -2345,6 +2345,10 @@ buffer count and existing `ExitHandler` expansion.
 Both `ccPiLimit` overloads keep the two independent angle-wrap assignments
 with their guards on consecutive lines. Their nine retail row addresses and
 relative source lines match, preserving the original floating-point constants.
+`ccRotate` likewise keeps both angle-wrap assignments with their guards,
+while preserving its sign-dependent branch structure and reference parameter.
+All nine retail row addresses match; relative source-line spacing remains
+different.
 In `ccParticle::Setup`, the effect pointer `tex` receives the final
 transparency write. The retry and animation-pattern checks have separate tests
 for their enable flags. All 166 retail row addresses are present, with four
