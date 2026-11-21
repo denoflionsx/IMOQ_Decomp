@@ -2450,6 +2450,10 @@ reproduce their relative source lines with the joined `else` layout.
 Two-line single-statement branches reproduce all seven retail row addresses,
 preserving the full-length case and proportional integer calculation. Relative
 source-line spacing still differs; only line-table sections change.
+`ccScrollBar::SetPos` uses the same branch layout for its zero-position case
+and proportional calculation. All six retail row addresses match, preserving
+the range and page-length arithmetic. Relative source-line spacing still
+differs; only line-table sections change.
 The fountain lookup and both `ccCheckActiveObject` overloads keep each early
 return with its guard. All 34 retail row addresses match across these three
 functions; the fountain lookup also reproduces the relative source lines.
