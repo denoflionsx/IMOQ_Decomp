@@ -1193,7 +1193,8 @@ void SetPathFindingMap()
 
     if (game->GetArea() == 2) {
         worldman->Get2DMapInfo(mm);
-        if ((t = worldman->Get2DMapPtr())) {
+        t = worldman->Get2DMapPtr();
+        if (t) {
             for (x = mm[0]; x < mm[0] + mm[2]; x++) {
                 for (y = mm[1]; y < mm[1] + mm[2]; y++) {
                     buf[y + (x << 8)] = 0;
@@ -1202,9 +1203,10 @@ void SetPathFindingMap()
 
             for (x = mm[0]; x < mm[0] + mm[2]; x++) {
                 for (y = mm[1]; y < mm[1] + mm[2]; y++) {
-                    a = t[y + (x << 8)];
-                    if (a != 0 && a != 4) {
-                        buf[y + (x << 8)] = NaviBitSum(NaviBit3(t, x, y), NaviBit2(t, x, y), NaviBit1(t, x, y), NaviBit0(t, x, y));
+                    if ((a = t[y + (x << 8)]) != 0) {
+                        if (a != 4) {
+                            buf[y + (x << 8)] = NaviBitSum(NaviBit3(t, x, y), NaviBit2(t, x, y), NaviBit1(t, x, y), NaviBit0(t, x, y));
+                        }
                     }
                 }
             }

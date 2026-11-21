@@ -414,6 +414,16 @@ the success block's closing-brace line. This reproduces all twenty-five
 retail row addresses. Instructions, data, function records and type-order
 counts are unchanged; relative source-line spacing still differs.
 
+`SetPathFindingMap` assigns its map pointer before testing it and reads
+the cell byte in the outer nonzero guard, followed by a separate value-four
+test. These layouts recover two missing retail rows and remove one extra
+stop. Twenty of its forty rows now agree, with no extra row addresses.
+The raw object changes only in `.line`. The other twenty rows lie inside
+the neighbor-bit calculation, which currently uses inline helpers.
+Replacing those calls with nested conditional expressions changes branch
+directions and adds jumps, including when the inner tests select zero
+first; those forms do not preserve retail instructions.
+
 The float-coordinate `PathFindingInDungeon` wrapper separates its two
 coordinate conversions from the delegated return with a blank line. Its
 six rows then match every address, column and relative source line.
