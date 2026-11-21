@@ -2685,6 +2685,10 @@ change.
 retail row addresses match, preserving allocation, deletion callback, thread
 parameters, virtual main/exit calls and one-frame waits. Relative source-line
 spacing still differs; only line-table sections change.
+`ccThBoss03` uses the same two-line final wait loop as bosses one and two.
+All 11 retail row addresses match, preserving allocation, deletion callback,
+thread parameters, virtual main/exit calls and one-frame waits. Relative
+source-line spacing still differs; only line-table sections change.
 `ccThBoss04` uses a two-line single-statement loop for its final thread wait.
 All 12 retail row addresses match, preserving allocation, deletion callback,
 thread parameters, the main/exit loop and one-frame waits. Relative source-line
