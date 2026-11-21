@@ -2071,8 +2071,13 @@ The compiler reproduces all 188 retail row addresses for these methods.
 
 In the gzip header reader, the timestamp guard and the two loops that skip
 the extra field and original filename each occupy one source row. These
-forms also appear in gzip 1.2.4. All 24 rows emitted for `GetMethod` have
-retail addresses. The four missing rows fall in the timestamp and length reads.
+forms also appear in gzip 1.2.4. `GetMethod` reads the four timestamp bytes
+and the two extra-field length bytes in little-endian order. An inline helper
+combines each subsequent byte with the field accumulated so far. Its name
+is inferred. Each read has its own debugger stop, and `stamp` and `len` keep
+their retail register locations. All 28 row addresses and columns match,
+including the four missing from the earlier whole-field reads. All 15 functions
+in `ungzip.cpp` now reproduce their retail row addresses and function records.
 
 The animation chunk destructor frees keyed channels and leaves fixed values
 in the frame data. Each of its 30 channel checks shares a source row with

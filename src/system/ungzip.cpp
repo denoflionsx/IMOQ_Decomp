@@ -49,6 +49,11 @@ inline unsigned char ccUngzip::get_byte()
     return inbuf[inptr++];
 }
 
+static inline unsigned int AppendGzipFieldByte(unsigned int value, unsigned char byte, unsigned int shift)
+{
+    return value | (static_cast<unsigned int>(byte) << shift);
+}
+
 #define NEEDBITS(n)                                                                                                                                                      \
     {                                                                                                                                                                    \
         while (k < (n)) {                                                                                                                                                \
@@ -204,39 +209,19 @@ unsigned int ccUngzip::updcrc(unsigned char* s, unsigned int n)
     return c ^ 0xFFFFFFFF;
 }
 
-static inline unsigned int GzipLong(ccUngzip* z)
-{
-    unsigned int n;
-
-    n = z->get_byte();
-    n |= ((unsigned int)z->get_byte()) << 8;
-    n |= ((unsigned int)z->get_byte()) << 16;
-    n |= ((unsigned int)z->get_byte()) << 24;
-    return n;
-}
-
-static inline unsigned int GzipShort(ccUngzip* z)
-{
-    unsigned int n;
-
-    n = z->get_byte();
-    n |= ((unsigned int)z->get_byte()) << 8;
-    return n;
-}
-
 int ccUngzip::GetMethod(int)
 {
-    unsigned int stamp;
-    unsigned int len;
+    unsigned int stamp, len;
     char c;
     char magic[2];
-
     method = -1;
-    magic[0] = (char)get_byte();
-    magic[1] = (char)get_byte();
-
-    // Retail quirk: magic[1] is compared with OLD_GZIP_MAGIC[0]
-    if ((magic[0] == ((char*)GZIP_MAGIC)[0] && magic[1] == ((char*)GZIP_MAGIC)[1]) || (magic[0] == ((char*)OLD_GZIP_MAGIC)[0] && magic[1] == ((char*)OLD_GZIP_MAGIC)[0])) {
+    magic[0] = static_cast<char>(get_byte());
+    magic[1] = static_cast<char>(get_byte());
+    // The old-format check compares both bytes with the first byte of its signature.
+    if ((magic[0] == static_cast<const char*>(GZIP_MAGIC)[0]
+            && magic[1] == static_cast<const char*>(GZIP_MAGIC)[1])
+        || (magic[0] == static_cast<const char*>(OLD_GZIP_MAGIC)[0]
+            && magic[1] == static_cast<const char*>(OLD_GZIP_MAGIC)[0])) {
         method = get_byte();
         if (method != DEFLATED) {
             exit_code = 1;
@@ -244,13 +229,17 @@ int ccUngzip::GetMethod(int)
         }
 
         flags = get_byte();
-        stamp = GzipLong(this);
+        stamp = get_byte();
+        stamp = AppendGzipFieldByte(stamp, get_byte(), 8);
+        stamp = AppendGzipFieldByte(stamp, get_byte(), 16);
+        stamp = AppendGzipFieldByte(stamp, get_byte(), 24);
         if (stamp != 0) { time_stamp = stamp; }
 
-        (void)get_byte();
-        (void)get_byte();
+        (void)get_byte(); // Extra flags
+        (void)get_byte(); // Originating operating system
         if ((flags & EXTRA_FIELD) != 0) {
-            len = GzipShort(this);
+            len = get_byte();
+            len = AppendGzipFieldByte(len, get_byte(), 8);
             while (len--) { (void)get_byte(); }
         }
 
