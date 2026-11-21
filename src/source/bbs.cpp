@@ -1135,8 +1135,7 @@ void ccScrollBar::SetRange(int lmin, int lmax)
 {
     m_lmin = lmin;
     m_lmax = lmax;
-    lmin = lmax - lmin;
-    if (lmin <= 0 || lmin < m_nPage) {
+    if ((lmin = lmax - lmin) <= 0 || lmin < m_nPage) {
         m_bLength = m_sLength;
     }
     else {

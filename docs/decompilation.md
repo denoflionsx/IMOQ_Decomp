@@ -2288,6 +2288,10 @@ text lines. The later pixel coordinate lives in `iy`. The BBS message viewer
 uses `tx` and `ty` for the scrollbar's first texture coordinates and `i`
 to walk the sentences from `startLine`. These uses reproduce both functions'
 retail records. All 52 row addresses in `ccThBBSCtrl::ShowMessage` also match.
+`ccScrollBar::SetRange` assigns the range difference inside its condition.
+All seven retail row addresses are present, with one extra row at the branch
+past the full-length case. Joining the `else` to the closing brace leaves
+that extra row unchanged.
 In `ccParticle::Setup`, the effect pointer `tex` receives the final
 transparency write. The retry and animation-pattern checks have separate tests
 for their enable flags. All 166 retail row addresses are present, with four
