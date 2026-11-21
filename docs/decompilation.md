@@ -2825,6 +2825,15 @@ preserving loop scope, virtual element deletes, array deletes and base cleanup.
 Relative source-line spacing still differs; native sections remain unchanged.
 Type-entry and full-definition subsequences and exact-index counts each gain
 one entry; variable-owned type-order metrics remain unchanged.
+`ccBltGrpChunk::DelChunk(ccTexChunk*)` advances its previous and current
+nodes together in the `for` increment, as in `ccLightGrp::AddGrp`. All 14 retail
+row addresses match, preserving unlinking, node deletion, early exit and empty
+group cleanup. Relative source-line spacing still differs; native sections
+remain unchanged. Type-entry and full-definition subsequences each decrease
+by four, and exact type-entry indices decrease by one. The variable-owned
+type subsequence decreases by one while its exact-index count increases by
+four; exact definition indices, type definitions and reference graphs remain
+unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

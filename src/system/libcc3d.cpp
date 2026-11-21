@@ -451,7 +451,7 @@ void ccBltGrpChunk::DelChunk(ccTexChunk* chunk)
     ccBltGrpTexList* old;
 
     old = 0;
-    for (now = texRoot; now; now = now->next) {
+    for (now = texRoot; now; old = now, now = now->next) {
         if (now->texChunk == chunk) {
             if (!old) {
                 texRoot = now->next;
@@ -463,8 +463,6 @@ void ccBltGrpChunk::DelChunk(ccTexChunk* chunk)
             delete now;
             break;
         }
-
-        old = now;
     }
 
     if (IsEmpty()) {
