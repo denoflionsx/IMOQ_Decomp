@@ -2571,6 +2571,10 @@ different; only line-table sections change in the compiler object.
 `ccBoss07::OnThinkChase` uses the same short sound-call guard and also reproduces
 all 25 retail row addresses. Its after-image block, target-state tracking and
 area-validity test remain unchanged; relative source-line spacing still differs.
+`ccBoss07::OnThinkSacrifice` keeps its optional camera-reset call with its guard.
+All 40 retail row addresses match, preserving all four attack states and cleanup
+order. Relative source-line spacing still differs; only line-table sections change
+in the compiler object.
 `ccBoss03::OnThinkDash` uses the same short sound-call layout and reproduces
 all 25 retail row addresses. Its state fallthrough, after-image entry and
 movement calculations remain unchanged; relative source-line spacing differs.

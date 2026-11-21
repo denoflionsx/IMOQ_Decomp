@@ -654,9 +654,7 @@ void ccBoss07::OnThinkSacrifice()
     case 3:
         if (actCount++ == 60) {
             ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
-            if (bossCam) {
-                bossCam->SetMode(6, 0.0f, 0, 0);
-            }
+            if (bossCam) { bossCam->SetMode(6, 0.0f, 0, 0); }
 
             UnlockPlayer();
             EntryCmndTarget();
