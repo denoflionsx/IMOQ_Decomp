@@ -1812,12 +1812,10 @@ void ccBoss03::OnThinkWave()
 
     switch (actProccess) {
     case 0:
-        if (actCount++ == 0) {
+        if (actCount++ == 0)
             ccSeOn3D(0xDF, pos);
-        }
-        else if (actCount == 30) {
+        else if (actCount == 30)
             ccSeOn3D(0xE0, pos);
-        }
 
         if (actCount == 35) {
             m_anmw->SetAnm(ccscEff, "ANM_xx11wave", 0);

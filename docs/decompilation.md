@@ -2920,6 +2920,11 @@ sections change.
 branch. All 37 retail row addresses match, preserving fade transitions, the
 command-entry fallback, blur callback restoration and facing update. Relative
 source-line spacing still differs; only line-table sections change.
+`ccBoss03::OnThinkWave` uses two-line single-statement branches for its
+initial and frame-30 sound calls, as in the matched boss-four wave routines.
+All 26 retail row addresses match, preserving animation setup, frame-25 damage,
+draw-layer changes and the speed-down pragma. Relative source-line spacing
+still differs; native sections and type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
