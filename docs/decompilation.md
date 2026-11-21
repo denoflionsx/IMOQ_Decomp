@@ -2696,6 +2696,11 @@ frame-25 and frame-42 sound cues. All 31 retail row addresses match, preserving
 animation setup and timing, wave damage, camera shake, rendering and pattern
 transition. Relative source-line spacing still differs; native sections and
 type-order metrics remain unchanged.
+`ccBoss04::OnThinkEpitaphWave` uses the same sound-cue branch layout, keeping
+its frame-25/frame-35 cues and frame-40/frame-55 effect and damage timing.
+All 31 retail row addresses match, preserving animation, camera shake, rendering
+and pattern transition. Relative source-line spacing still differs; only
+line-table sections change.
 `ccBoss04::OnGroundQuake` sets both shake-vector components through
 `v[0] = v[1] = 35.0f`, retaining the component-one then component-zero store
 order. All 28 retail row addresses match, preserving vector initialization,

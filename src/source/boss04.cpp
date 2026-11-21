@@ -1630,12 +1630,10 @@ void ccBoss04::OnThinkEpitaphWave()
         actProccess++;
         break;
     case 1:
-        if (anm->frameNow == 25) {
+        if (anm->frameNow == 25)
             ccSeOn3D(0xDF, pos);
-        }
-        else if (anm->frameNow == 35) {
+        else if (anm->frameNow == 35)
             ccSeOn3D(0xE0, pos);
-        }
 
         if (anm->frameNow < 40) {
             break;
