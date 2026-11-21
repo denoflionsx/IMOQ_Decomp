@@ -2408,6 +2408,9 @@ and relative source lines match, preserving static initialization and both sine
 calls. Type and definition subsequences each grow by two entries; the
 variable-owned type subsequence loses two, while one more definition and one
 more variable-owned type occupy their exact emission positions.
+The identical `boss08BBlurParamCB` uses the same layout and also reproduces
+all nine retail row addresses and relative source lines. Its compiler object
+changes only in line-table sections.
 `ccDestGimSymbol` keeps its optional-light `delete` with the null guard,
 while retaining the separately recorded fire-cleanup call. All eight retail
 row addresses match, preserving both null checks and the virtual
