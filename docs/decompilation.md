@@ -326,6 +326,11 @@ relative source lines. The unit retains its instructions, data and function
 records. One type definition moves away from its original index; all relative
 type-order counts and the complete declaration graph are unchanged.
 
+`ccNavi::LinkNum` counts each valid neighboring cell on the same source row
+as its validity test. The four guarded increments reproduce all fifteen
+retail row addresses. Relative source-line spacing still differs. Instructions,
+data, function records and type-order comparisons retain their previous results.
+
 The navigation heuristic reads neighboring cells in its byte buffer. Its
 negative one-cell and one-column offsets fold to bases one and 256 bytes
 before `buf`. GCMN's relocation overrides retain retail's buffer target

@@ -1107,30 +1107,22 @@ int ccNavi::LinkNum(short* bp, int x, int y)
     n = 0;
     if (y - 1 >= mapY) {
         t = bp[(y - 1) + (x << 8)];
-        if (t > 0 && (t & 0xF)) {
-            n++;
-        }
+        if (t > 0 && (t & 0xF)) { n++; }
     }
 
     if (x + 1 < mapX + mapS) {
         t = bp[y + ((x + 1) << 8)];
-        if (t > 0 && (t & 0xF)) {
-            n++;
-        }
+        if (t > 0 && (t & 0xF)) { n++; }
     }
 
     if (y + 1 < mapY + mapS) {
         t = bp[(y + 1) + (x << 8)];
-        if (t > 0 && (t & 0xF)) {
-            n++;
-        }
+        if (t > 0 && (t & 0xF)) { n++; }
     }
 
     if (x - 1 >= mapX) {
         t = bp[y + ((x - 1) << 8)];
-        if (t > 0 && (t & 0xF)) {
-            n++;
-        }
+        if (t > 0 && (t & 0xF)) { n++; }
     }
 
     return n;
