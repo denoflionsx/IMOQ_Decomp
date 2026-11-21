@@ -2766,6 +2766,12 @@ effect-controller and skill-name setup, event dispatch, frame updates, cleanup
 and thread-deletion order. Relative source-line spacing still differs; only
 line-table sections change. Its typed m2c analysis uses retail's nine-entry
 `lit3383` jump table for the event-code remainder switch.
+`ccEffectElementManager::ccEffectElementManager` uses a two-line
+single-statement loop to clear its 1,024 effect pointers, preserving the index's
+loop scope. All four retail row addresses, columns and relative source lines
+match; native sections remain unchanged. One fewer type entry retains its
+original index; type subsequences, full-definition indices and variable-owned
+type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
@@ -3231,7 +3237,7 @@ All 4,612 compilation units and 4,397 line tables appear in retail order, and
 each line table starts at its retail PC. Forty-four tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 737 tables match.
+the zero end marker. Under that comparison, 738 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.

@@ -178,9 +178,8 @@ static ccParticleForceFieldParam effElementFFTbl[22] = {
 
 ccEffectElementManager::ccEffectElementManager()
 {
-    for (int i = 0; i < 1024; i++) {
+    for (int i = 0; i < 1024; i++)
         m_effTbl[i] = 0;
-    }
 }
 
 ccEffectElementManager::~ccEffectElementManager()
