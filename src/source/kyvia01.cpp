@@ -135,9 +135,8 @@ void ccThKyvia01(ccTscb* tscb)
         bs->Main();
     } while (!bs->CheckExit());
     tscb->param[0] = 1;
-    for (;;) {
+    for (;;)
         tscb->Breath(1);
-    }
 }
 
 ccBossKyvia01::ccBossKyvia01(int kLv)
