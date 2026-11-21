@@ -3182,6 +3182,12 @@ object-model/model-hit null check as matched `HitEnable()`. All 12 retail row
 addresses match, preserving traversal and hit removal. Relative source-line
 spacing still differs; native sections remain unchanged. The type-entry
 subsequence gains one; other type-order metrics and reference graphs stay fixed.
+`SaveData_control::DrawBack` keeps the optional background draws in modes
+zero, two and one with their null guards on one line. All 23 retail row
+addresses match, preserving dispatch and cursor/background call order. Relative
+source-line spacing still differs; native sections remain unchanged. Type-entry
+and definition exact-index counts each lose two; their subsequence counts,
+variable-owned type ordering and reference graphs stay fixed.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

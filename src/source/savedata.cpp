@@ -273,19 +273,13 @@ void SaveData_control::DrawBack()
 {
     switch (SaveMode) {
     case 0:
-        if (Back) {
-            Back->Draw();
-        }
+        if (Back) { Back->Draw(); }
         break;
     case 2:
-        if (Back) {
-            Back->Draw();
-        }
+        if (Back) { Back->Draw(); }
         break;
     case 1:
-        if (Back) {
-            Back->Draw();
-        }
+        if (Back) { Back->Draw(); }
         break;
     case 4:
         DrawCur();
