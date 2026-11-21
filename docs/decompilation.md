@@ -6255,6 +6255,11 @@ type positions; definitions and reference graphs remain equivalent.
 row addresses match, preserving signed-byte handling, packed MIDI messages and
 the conditional second send. Relative source-line spacing remains different.
 
+`ccSqPlayVol` keeps its active-sequence rejection and both volume-clamp
+assignments with their guards. All thirteen retail row addresses match,
+preserving the unsigned parameter, local ports and playback commands.
+Relative source-line spacing remains different.
+
 The two voice-filename pools are referenced by static pointer tables in data,
 so function fallback migration alone does not retain them. Explicit rodata
 fallbacks preserve their positions between the event-request jump table and

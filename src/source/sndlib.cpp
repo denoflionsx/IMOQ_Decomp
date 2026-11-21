@@ -215,19 +215,13 @@ void ccSqPlayVol(int sqId, unsigned short vol)
         return;
     }
 
-    if (sqStatus[sqId] == 1 || sqStatus[sqId] == 3) {
-        return;
-    }
+    if (sqStatus[sqId] == 1 || sqStatus[sqId] == 3) { return; }
 
     hdport = ccSnd->sqtbl[sqId].hdPort;
     midiport = ccSnd->sqtbl[sqId].midiPort;
-    if (vol < 0) {
-        vol = 0;
-    }
+    if (vol < 0) { vol = 0; }
 
-    if (vol > ccSnd->sqtbl[sqId].vol) {
-        vol = ccSnd->sqtbl[sqId].vol;
-    }
+    if (vol > ccSnd->sqtbl[sqId].vol) { vol = ccSnd->sqtbl[sqId].vol; }
 
     hdSynPortVol[hdport] = vol;
     ccPortVolSet(hdport, hdSynPortVol[hdport]);
