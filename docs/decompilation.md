@@ -2661,6 +2661,10 @@ deletion with its count guard. All ten retail row addresses match, preserving
 the embedded meteor destructor, array-deletion alternative, light removal and
 base destruction. Relative source-line spacing still differs; native sections
 remain unchanged.
+`ccEffSamonRing::Draw` keeps the negative-transparency completion flag with
+its guard, as in the wave effects. All 14 retail row addresses match, preserving
+the optional scale updates, fade subtraction and final draw. Relative source-line
+spacing still differs; native sections remain unchanged.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table
@@ -2919,10 +2923,10 @@ Writing both selections as conditional expressions preserves the full local
 record, including the ring-buffer pointer's position and register.
 
 All 4,612 compilation units and 4,397 line tables appear in retail order, and
-each line table starts at its retail PC. Forty-five tables match byte for byte.
+each line table starts at its retail PC. Forty-four tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 641 tables match.
+the zero end marker. Under that comparison, 735 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.

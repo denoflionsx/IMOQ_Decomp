@@ -738,9 +738,7 @@ void ccEffSamonRing::Draw()
         Transparency -= Tpoint;
     }
 
-    if (Transparency < 0.0f) {
-        m_bEnabled = 0;
-    }
+    if (Transparency < 0.0f) { m_bEnabled = 0; }
 
     EffCmp->Draw();
 }
