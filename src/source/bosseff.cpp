@@ -2809,9 +2809,7 @@ void HellSpecialExpress::Init(float* pos, HeDataSet* dataSet)
 
 HellSpecialExpress::~HellSpecialExpress()
 {
-    if (BungAnm) {
-        delete BungAnm;
-    }
+    if (BungAnm) { delete BungAnm; }
 }
 
 int HellSpecialExpress::HellStartScene()

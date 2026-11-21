@@ -2593,6 +2593,10 @@ remain unchanged.
 ring deletion with the null guard. All four retail row addresses, columns and
 relative source lines match, preserving both null checks and base destruction.
 Native sections remain unchanged.
+`HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
+animation deletion. All four retail row addresses, columns and relative source
+lines match, preserving the destructor call and base destruction. Only line-table
+sections change.
 `ccDrawElement::Main` keeps its lifetime-expiry flag write with the inner guard,
 inside the nonnegative-lifetime test. All six retail row addresses match,
 preserving the post-decrement and unconditional virtual draw. Relative source-line
