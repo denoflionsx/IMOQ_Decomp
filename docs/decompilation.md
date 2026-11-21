@@ -3018,6 +3018,11 @@ line-table sections change.
 guard on one line. All 19 retail row addresses match, preserving condition
 adjustment, transfer actions, hit disabling and the separate no-AI branch.
 Relative source-line spacing still differs; only line-table sections change.
+`ccBoss01::OnCrossAtk` uses the same two-line sound-cue branches as the
+matched boss-three and boss-four wave handlers. All 18 retail row addresses
+match, preserving frame timing, target validation, damage and affect calls,
+pattern changes and direction adjustment. Relative source-line spacing still
+differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

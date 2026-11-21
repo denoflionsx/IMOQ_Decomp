@@ -1001,12 +1001,10 @@ void ccBoss01::OnThinkDash()
 
 void ccBoss01::OnCrossAtk()
 {
-    if (anm->frameNow == 15) {
+    if (anm->frameNow == 15)
         ccSeOn3D(0xA9, pos);
-    }
-    else if (anm->frameNow == 35) {
+    else if (anm->frameNow == 35)
         ccSeOn3D(0xA9, pos);
-    }
 
     if (ccCheckTarget(targetChar) && targetChar->condition.dead == 0) {
         targetChar->EntryAffect(this, 5, 0x7FFF, 0, 0);
