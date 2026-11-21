@@ -578,39 +578,51 @@ int ccUngzip::inflate_codes(huft* tl, huft* td, int bl, int bd)
 
 int ccUngzip::inflate_stored()
 {
+    // The stored block starts on the next byte boundary.
+    //   LEN   Unsigned 16-bit byte count, little-endian
+    //   NLEN  One's complement of LEN, little-endian
     unsigned int n;
     unsigned int w;
     unsigned int b;
     unsigned int k;
 
+
+    // The block header may have brought payload bytes into the bit buffer.
     b = bb;
     k = bk;
     w = wp;
 
+
+    // Discard only the bits before the next byte boundary.
     n = k & 7;
     DUMPBITS(n);
 
+
+    // Check LEN against NLEN before writing any bytes to the window.
     NEEDBITS(16)
-    n = ((unsigned int)b & 0xffff);
+    n = b & 0xffff;
     DUMPBITS(16)
     NEEDBITS(16)
-    if (n != (unsigned int)((~b) & 0xffff)) {
+    if (n != (~b & 0xffff))
         return 1;
-    }
-
     DUMPBITS(16)
 
-    while (n--) {
+
+    // Copy the stored data through the same output window as decoded blocks.
+    while (n--)
+    {
         NEEDBITS(8)
-        slide[w++] = (unsigned char)b;
-        if (w == WSIZE) {
+        slide[w++] = static_cast<unsigned char>(b);
+        if (w == WSIZE)
+        {
             flush_output(w);
             w = 0;
         }
-
         DUMPBITS(8)
     }
 
+
+    // Hand the remaining bits and partial window back to the next block.
     wp = w;
     bb = b;
     bk = k;
@@ -676,61 +688,74 @@ int ccUngzip::inflate_dynamic()
     huft* td;
     int bl;
     int bd;
+
+    // The header gives the sizes of the code-length, literal/length and distance alphabets.
     unsigned int nb;
     unsigned int nl;
     unsigned int nd;
+    // A repeat may span the boundary between the literal/length and distance alphabets.
     unsigned int ll[286 + 30];
+
     unsigned int b;
     unsigned int k;
 
+    // The preceding block header may share a byte with HLIT.
     b = bb;
     k = bk;
 
+
+    // The three fields store counts minus 257, 1 and 4 respectively.
     NEEDBITS(5)
-    nl = 257 + ((unsigned int)b & 0x1f);
+    nl = 257 + (b & 0x1f);
     DUMPBITS(5)
     NEEDBITS(5)
-    nd = 1 + ((unsigned int)b & 0x1f);
+    nd = 1 + (b & 0x1f);
     DUMPBITS(5)
     NEEDBITS(4)
-    nb = 4 + ((unsigned int)b & 0xf);
+    nb = 4 + (b & 0xf);
     DUMPBITS(4)
+
+    // Two encodings in each five-bit count field are reserved.
     if (nl > 286 || nd > 30) {
         return 1;
     }
 
+
+    // The code-length alphabet is transmitted in border order. Omitted symbols have length zero.
     for (j = 0; j < nb; j++) {
         NEEDBITS(3)
-        ll[border[j]] = (unsigned int)b & 7;
+        ll[border[j]] = b & 7;
         DUMPBITS(3)
     }
-
     for (; j < 19; j++)
         ll[border[j]] = 0;
 
+
+    // The lengths of the code-length codes are three-bit fields, so one lookup level is enough.
     bl = 7;
     if ((i = huft_build(ll, 19, 19, 0, 0, &tl, &bl)) != 0) {
         if (i == 1)
             huft_free(tl);
-
         return i;
     }
 
+
+    // Code 16 repeats the preceding length. Codes 17 and 18 repeat a length of zero.
     n = nl + nd;
     m = mask_bits[bl];
     i = l = 0;
-    while ((unsigned int)i < n) {
-        NEEDBITS((unsigned int)bl)
-        j = (td = tl + ((unsigned int)b & m))->b;
+    while (static_cast<unsigned int>(i) < n) {
+        NEEDBITS(static_cast<unsigned int>(bl))
+        j = (td = tl + (b & m))->b;
         DUMPBITS(j)
         j = td->v.n;
         if (j < 16)
             ll[i++] = l = j;
         else if (j == 16) {
             NEEDBITS(2)
-            j = 3 + ((unsigned int)b & 3);
+            j = 3 + (b & 3);
             DUMPBITS(2)
-            if ((unsigned int)i + j > n) {
+            if (static_cast<unsigned int>(i) + j > n) {
                 return 1;
             }
 
@@ -739,9 +764,9 @@ int ccUngzip::inflate_dynamic()
         }
         else if (j == 17) {
             NEEDBITS(3)
-            j = 3 + ((unsigned int)b & 7);
+            j = 3 + (b & 7);
             DUMPBITS(3)
-            if ((unsigned int)i + j > n) {
+            if (static_cast<unsigned int>(i) + j > n) {
                 return 1;
             }
 
@@ -752,9 +777,9 @@ int ccUngzip::inflate_dynamic()
         }
         else {
             NEEDBITS(7)
-            j = 11 + ((unsigned int)b & 0x7f);
+            j = 11 + (b & 0x7f);
             DUMPBITS(7)
-            if ((unsigned int)i + j > n) {
+            if (static_cast<unsigned int>(i) + j > n) {
                 return 1;
             }
 
@@ -767,9 +792,13 @@ int ccUngzip::inflate_dynamic()
 
     huft_free(tl);
 
+
+    // The payload decoder resumes at the first compressed symbol.
     bb = b;
     bk = k;
 
+
+    // A return of 1 leaves an incomplete table for the caller to free.
     bl = lbits;
     if ((i = huft_build(ll, nl, 257, cplens, cplext, &tl, &bl)) != 0) {
         if (i == 1) {
@@ -851,7 +880,7 @@ int ccUngzip::inflate()
 {
     int e;
     int r;
-    unsigned int h; // Maximum Huffman entries allocated for one block.
+    unsigned int h;
 
 
     // Reset the output window and input bit accumulator.
@@ -883,6 +912,12 @@ int ccUngzip::inflate()
 
     // Flush the final output remaining in the window.
     flush_window();
+
+
+    // h is the peak number of Huffman table entries for any one block.
+#ifdef DEBUG
+    fprintf(stderr, "<%u> ", h);
+#endif
     return 0;
 }
 

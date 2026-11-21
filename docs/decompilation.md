@@ -2104,6 +2104,12 @@ their retail register locations. All 28 row addresses and columns match,
 including the four missing from the earlier whole-field reads. All 15 functions
 in `ungzip.cpp` now reproduce their retail row addresses and function records.
 
+The outer inflate loop keeps the peak number of Huffman table entries used by
+one block. Gzip 1.2.4 prints this count in `DEBUG` builds. Restoring that
+diagnostic reproduces all 20 relative line rows in `ccUngzip::inflate`.
+The stored-block header reproduces the first 11 source rows in `inflate_stored`.
+Reading the three alphabet counts reproduces the first 12 in `inflate_dynamic`.
+
 The animation chunk destructor frees keyed channels and leaves fixed values
 in the frame data. Each of its 30 channel checks shares a source row with
 the corresponding free. All 50 row addresses match. The first 45 rows also
