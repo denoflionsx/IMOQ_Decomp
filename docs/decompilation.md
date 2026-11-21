@@ -1789,6 +1789,11 @@ the end of the unit, scheduled. `ccCam`'s unscheduled destructor stands after
 `SetMatrix_PosTarget`, where no linked function needs it; it is still written out under a
 labeled pragma.
 
+`ccLightGrp::DelGrp` clears `before` and `next` through the chained assignment
+`light->next = light->before = 0`. This preserves their retail store order
+and reproduces all 14 row addresses; relative source-line spacing remains
+different.
+
 `ccCam` has an empty destructor: libcc3d keeps its weak `__dt__5ccCamFv` copy.
 `ccStream::~ccStream` null-checks the camera both explicitly and inside `delete`, which
 only an inline destructor produces. With the destructor visible to every unit, both

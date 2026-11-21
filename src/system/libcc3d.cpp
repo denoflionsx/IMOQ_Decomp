@@ -1138,8 +1138,7 @@ void ccLightGrp::DelGrp(ccLight* light)
     }
 
     light->grpRoot = 0;
-    light->before = 0;
-    light->next = 0;
+    light->next = light->before = 0;
 }
 
 void ccDistantLight::Init(ccLightChunk* c)
