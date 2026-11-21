@@ -2402,6 +2402,12 @@ relative source lines match, preserving the original floating-point constants.
 The boss06 blur callback likewise keeps its angle-wrap subtraction with the
 guard, followed by the saved rotation and a gap before the sine calculation.
 All nine retail row addresses and relative source lines match.
+`ccBoss03BlurParamCB` uses the same short angle-wrap guard, with no gap between
+the static angle declaration and its increment. All nine retail row addresses
+and relative source lines match, preserving static initialization and both sine
+calls. Type and definition subsequences each grow by two entries; the
+variable-owned type subsequence loses two, while one more definition and one
+more variable-owned type occupy their exact emission positions.
 `ccDestGimSymbol` keeps its optional-light `delete` with the null guard,
 while retaining the separately recorded fire-cleanup call. All eight retail
 row addresses match, preserving both null checks and the virtual

@@ -201,11 +201,8 @@ static inline int RegisterBossEff(ccIBossEff* eff)
 void ccBoss03BlurParamCB(float* s, float* r, unsigned int* abgr)
 {
     static float blurRad = 0.0f;
-
     blurRad += 0.10471976f;
-    if (blurRad > 3.1415927f) {
-        blurRad -= 6.2831855f;
-    }
+    if (blurRad > 3.1415927f) { blurRad -= 6.2831855f; }
 
     *s = 1.0f + 0.01f * sinf(blurRad);
     *r = 3.1415927f * (sinf(blurRad) / 1800.0f);
