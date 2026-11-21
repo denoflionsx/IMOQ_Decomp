@@ -388,6 +388,11 @@ registry lookup also match every column and relative source line. Code,
 data, function records and declaration graphs are unchanged. Both relative
 type-order scores decrease by one; exact type positions are unchanged.
 
+`expulsionSpc` keeps its conditional party-removal call on the guard's
+source row, reproducing all five retail row addresses. Code, data,
+declaration records and type-order counts are unchanged; relative
+source-line spacing still differs.
+
 `ccNavi::LinkNum` counts each valid neighboring cell on the same source row
 as its validity test. The four guarded increments reproduce all fifteen
 retail row addresses. Relative source-line spacing still differs. Instructions,

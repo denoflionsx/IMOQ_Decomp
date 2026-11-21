@@ -1604,9 +1604,7 @@ void expulsionSpc(int listNum)
 {
     int partyCheck = ccPartyManager.CheckMemberID(ccSpcManager.GetSpcID(listNum));
 
-    if (partyCheck != -1) {
-        ccPartyManager.DelMember(partyCheck);
-    }
+    if (partyCheck != -1) { ccPartyManager.DelMember(partyCheck); }
 }
 
 void ccAddRequestFileListSpc()
