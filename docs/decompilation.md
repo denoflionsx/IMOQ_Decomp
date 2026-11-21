@@ -6656,6 +6656,16 @@ retail register. That build stores the stream number before copying the thread
 pointer to `$s2`. Retail makes the copy first. Those are the only two instruction
 words that differ in the 328-byte function.
 
+The US preview, Japanese Infection and Japanese Mutation executables also
+record `tsmStrm` in `$v0`. Each records a 324-byte function and the same 19
+relative source-line rows as US retail. The first 15 row offsets agree; the
+last four offsets, including the end marker, are four bytes later in US retail.
+The offset difference starts after the playback-wait loop, before thread
+deletion. These debug executables have empty overlay code sections, so they
+do not identify the extra instruction. Japanese Mutation also records
+`ActInDungeon`'s `bp` in `$s1`, as US retail does; its function occupies
+5,464 bytes and 215 line rows rather than 5,528 bytes and 216 rows.
+
 `effPhysicalSkillHitShockWave` and the `ROOTTOWN02` constructor are plain source
 whose constant-argument orders their lists state. The constructor's map frame goes
 through `SetMapFrame(ccLayer*)`, as in the other towns, and its fog call is written
