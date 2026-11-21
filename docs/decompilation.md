@@ -2603,6 +2603,11 @@ the model-destructor call. Native sections remain unchanged.
 `ccLattice::~ccLattice` keeps its optional packet deletion with the null guard.
 All four retail row addresses match, preserving the packet pointer type and scalar
 deletion. Relative source-line spacing still differs; native sections remain unchanged.
+`ccChar::~ccChar` keeps its optional condition-effect deletion with the null guard.
+All five retail row addresses match, preserving command removal and scalar deletion
+of the recorded `void*`. Relative source-line spacing still differs; native sections
+remain unchanged. Type-entry and full-definition subsequences and exact indices
+each gain one entry.
 `ccDrawElement::Main` keeps its lifetime-expiry flag write with the inner guard,
 inside the nonnegative-lifetime test. All six retail row addresses match,
 preserving the post-decrement and unconditional virtual draw. Relative source-line

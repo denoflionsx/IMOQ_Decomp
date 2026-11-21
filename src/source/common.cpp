@@ -88,9 +88,7 @@ ccChar::ccChar()
 ccChar::~ccChar()
 {
     ccDeleteCmnd(this);
-    if (conditionEffect) {
-        delete conditionEffect;
-    }
+    if (conditionEffect) { delete conditionEffect; }
 }
 
 void ccChar::EntryAffect(ccChar* ch, short t, short p0, short p1, short p2)
