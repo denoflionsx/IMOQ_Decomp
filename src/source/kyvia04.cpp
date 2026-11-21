@@ -1403,9 +1403,7 @@ void ccBossKyvia04::SwitchGateOFF(int gateNum)
         WallGp[1]->ParticleKill();
         WallGp2[1]->ParticleKill();
         WallGp[3]->ParticleKill();
-        if (WallGp2[3]) {
-            WallGp2[3]->ParticleKill();
-        }
+        if (WallGp2[3]) { WallGp2[3]->ParticleKill(); }
         break;
     }
 }

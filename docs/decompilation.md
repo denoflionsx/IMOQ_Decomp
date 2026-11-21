@@ -1396,6 +1396,11 @@ wrapper. Unused definitions alone do not reproduce retail's argument order.
 It preserves the double-precision HP calculation and the caller's retail local
 records.
 
+`ccBossKyvia04::SwitchGateOFF` keeps its optional final wall-particle cleanup
+with the null guard. All twenty-one retail row addresses match, preserving
+gate selection, pause flags and the event-area and particle APIs. Relative
+source-line spacing remains different; only line-table sections change.
+
 A dead copy can keep a branch MWCC would otherwise fold. In `ccEnemy::selectAttack`,
 `i = lsi; goto found;` (with `found` using `i`) gives retail's `bc1f` plus `b`; a bare
 `goto found` becomes `bc1t`. A redundant `(char*)` cast on `strcpy`'s destination array
