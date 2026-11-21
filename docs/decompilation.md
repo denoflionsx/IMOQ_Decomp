@@ -1348,6 +1348,10 @@ Those checks have distinct source-line records (1077 and 1153).
 `MailList_control::ReplyMailDel` keeps its unread-count decrement with the
 mail-flag guard. All 17 retail row addresses match, preserving the lock check,
 flag updates and array cleanup. Relative source-line spacing remains different.
+`MailList_control::PreviewMail` uses the same short unread-count guard during
+preview cleanup. All thirty-three retail row addresses match, preserving the
+repeated state check, mail-status update and array cleanup. Relative source-line
+spacing remains different.
 All three `MailList_control::SetLength` overloads keep their height-clamp
 assignment with its guard. Their 48 retail row addresses match, preserving the
 floating-point comparisons, scrollbar calculations and sprite APIs. Relative

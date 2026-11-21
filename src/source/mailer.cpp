@@ -739,9 +739,7 @@ void MailList_control::PreviewMail(ccMailData* mail)
                     saveData->mailList[mail->NO] = 4;
                 }
 
-                if (mail->mailFlg == 0) {
-                    NewMailNum--;
-                }
+                if (mail->mailFlg == 0) { NewMailNum--; }
 
                 mail->mailFlg = 1;
                 delete[] sentence;
