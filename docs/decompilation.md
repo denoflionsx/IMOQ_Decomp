@@ -3068,6 +3068,11 @@ escape condition. All 17 retail row addresses match, preserving five random
 draws at most, the fallback party member, message selection and all five recorded
 locals. Relative source-line spacing still differs; only line-table sections
 change.
+`checkHitResultAttlibute` initializes its bounded hit count with the same
+conditional expression as matched `setNearest`. All 13 retail row addresses
+match, preserving distance selection, attribute masks and the five recorded
+locals. Relative source-line spacing still differs; native sections and
+type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

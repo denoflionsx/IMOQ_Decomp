@@ -504,8 +504,7 @@ unsigned int checkHitResultAttlibute()
 
     attlibute = 0;
     dist = 10000.0f;
-    hitNum = hitResultNum;
-    hitNum = hitNum < 32 ? hitNum : 32;
+    hitNum = hitResultNum < 32 ? hitResultNum : 32;
     for (i = 0; i < hitNum; i++) {
         if ((hitResult[i].face.attlibute & 0x40000) != 0x40000 && (hitResult[i].face.attlibute & 0xF0F0F0) != 0xE000E0 && hitResult[i].dist < dist) {
             col = hitResult[i].face.attlibute;
