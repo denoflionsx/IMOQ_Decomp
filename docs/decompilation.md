@@ -6343,6 +6343,11 @@ interleaved element assignments.
 `Affect` shares the base boss's inferred HP/affect accessors and PP setter.
 Its fly-font calls omit the unit-scale defaults, as in player and fellow code.
 
+`CheckRange` keeps its out-of-bounds flag assignment with the guard. All ten
+retail row addresses match, preserving double-precision absolute values and
+range additions, float comparisons and the byte result. Relative source-line
+spacing remains different; only line-table sections change.
+
 `ActionEnd` keeps its guarded updates with their conditions and pairs the
 completion flag with the action-start reset on one source line. `Checkstate`
 keeps its distance-based pattern adjustment with the guard. Both reproduce

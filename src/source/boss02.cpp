@@ -1757,9 +1757,7 @@ unsigned char ccBoss02::CheckRange(float* pos)
     PY = fabs((double)pos[1]);
     MaxX = (double)MAXRangeX + fabs((double)vecCenter[0]);
     MaxY = (double)MAXRangeY + fabs((double)vecCenter[1]);
-    if (!(PX <= MaxX) || !(PY <= MaxY)) {
-        PosFlg = 1;
-    }
+    if (!(PX <= MaxX) || !(PY <= MaxY)) { PosFlg = 1; }
 
     return PosFlg;
 }
