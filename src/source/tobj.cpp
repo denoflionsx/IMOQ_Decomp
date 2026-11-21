@@ -357,9 +357,7 @@ void BIRD::Move()
     ccTransPosP2W(pos, lp);
     sceVu0AddVector(pos, pos, add);
     clip = 0;
-    if (sqrt(lp[0] * lp[0] + lp[1] + lp[1]) > 9600.0) {
-        clip = 1;
-    }
+    if (sqrt(lp[0] * lp[0] + lp[1] + lp[1]) > 9600.0) { clip = 1; }
 
     rot2[2] = rot;
     clump->SetMatrix_PosRotZYX(pos, rot2);

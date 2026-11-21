@@ -2743,6 +2743,11 @@ line-table sections change.
 guard. All 30 retail row addresses match, preserving all six table selections,
 area/word offsets, floor and random contributions, and the final lookup.
 Relative source-line spacing still differs; native sections remain unchanged.
+`BIRD::Move` keeps its clipping flag with the distance guard. All 31 retail
+row addresses match, preserving the existing `x*x + y + y` expression,
+double-precision square root and comparison, movement, rotations and reversal
+behavior. Relative source-line spacing still differs; only line-table sections
+change.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table
