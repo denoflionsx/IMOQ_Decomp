@@ -5765,9 +5765,7 @@ ccBossEffEnergyGrow::ccBossEffEnergyGrow(float* pos, float* gp, float* vp, float
         cltStr = c[type];
     }
 
-    if (cltStr) {
-        clt = (ccClutChunk*)ccscPtcl->GetChunkAdrsF(cltStr, 0);
-    }
+    if (cltStr) { clt = (ccClutChunk*)ccscPtcl->GetChunkAdrsF(cltStr, 0); }
 
     m_energy.Init(eff, 1);
 

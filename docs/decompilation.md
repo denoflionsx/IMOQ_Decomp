@@ -2952,6 +2952,11 @@ with the guard on one line. All 34 retail row addresses match, preserving energy
 allocation, parameter copies, palette selection and effect setup, including the
 existing unset CLUT value outside the palette range. Relative source-line spacing
 still differs; only line-table sections change.
+`ccBossEffEnergyGrow::ccBossEffEnergyGrow` uses the same compact optional
+CLUT guard as `ccEnergyGrowElement`. All 37 retail row addresses match,
+preserving lifetime and parameter setup, palette selection, registration and
+enabled state, including the labelled unset-CLUT bug. Relative source-line
+spacing still differs; native sections and type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
