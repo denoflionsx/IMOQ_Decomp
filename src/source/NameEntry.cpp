@@ -23,9 +23,7 @@ static double DroppedDouble(double a, double b)
 
 int NameEntry_Control::Main()
 {
-    if (saveData->newGameFlag) {
-        return 1;
-    }
+    if (saveData->newGameFlag) { return 1; }
 
     ChangeACT();
     switch (m_MainAct) {
@@ -106,13 +104,9 @@ int NameEntry_Control::Main()
     DrawCur();
     KanjiDraw();
     DrawWindow();
-    if (m_ChangeFLg) {
-        m_ChangeFLg = 0;
-    }
+    if (m_ChangeFLg) { m_ChangeFLg = 0; }
 
-    if (m_ExKanjiLock) {
-        m_ExKanjiLock = 0;
-    }
+    if (m_ExKanjiLock) { m_ExKanjiLock = 0; }
 
     return 0;
 }
