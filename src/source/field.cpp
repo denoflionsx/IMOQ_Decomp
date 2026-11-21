@@ -69,14 +69,8 @@ float FIELD::GetHeight(int x, int y)
 
 void FIELD::SetHeight(int x, int y, float z)
 {
-    if (x >= 80) {
-        x -= 80;
-    }
-
-    if (y >= 80) {
-        y -= 80;
-    }
-
+    if (x >= 80) { x -= 80; }
+    if (y >= 80) { y -= 80; }
     map[x][y] = z;
     if (z < 0.0f) {
         map[x][y] = 0.0f;
@@ -270,10 +264,7 @@ void FIELD::Hide(int x, int y, int w, int h)
 
     for (j = y; j < h + y; j++) {
         for (i = x; i < w + x; i++) {
-            if (!(i < 40 && j < 40)) {
-                CC_HALT()
-            }
-
+            if (!(i < 40 && j < 40)) { CC_HALT() }
             check3[i][j] = 1;
         }
     }

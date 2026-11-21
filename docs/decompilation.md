@@ -2442,6 +2442,11 @@ the zero end marker. Under that comparison, 641 tables match.
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
 
+`FIELD::SetHeight` keeps each coordinate wrap with its guard while retaining
+the separate negative-height clamp. `Hide` keeps the bounds guard with its
+existing `CC_HALT` call. Both reproduce all 15 retail row addresses; their
+function-ending source-line gaps remain different.
+
 The four `ccGame` methods that compare the current area, town, field and dungeon
 with their previous values share the same five-row layout. The four animation
 controller size queries return zero immediately after the `switch`. The NPC and
