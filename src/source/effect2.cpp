@@ -4197,9 +4197,7 @@ ccGoblinSummonsElement::ccGoblinSummonsElement(ccSkill* skillPtr, int level)
 
 ccGoblinSummonsElement::~ccGoblinSummonsElement()
 {
-    if (m_starTbl) {
-        delete[] m_starTbl;
-    }
+    if (m_starTbl) { delete[] m_starTbl; }
 
     if (m_elements) {
         for (int i = 0; i < 8; i++) {
