@@ -1098,9 +1098,7 @@ int ccRtownPC::eventMode()
             }
 
             if (actCnt++ > 140) {
-                if (evActNum == 5) {
-                    return 1;
-                }
+                if (evActNum == 5) return 1;
 
                 evActProcess++;
             }

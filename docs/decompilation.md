@@ -2986,6 +2986,11 @@ Relative source-line spacing still differs; only line-table sections change.
 on one line. All 70 retail row addresses match, preserving animation and fade
 state transitions, countdowns, transfer effects and menu signaling. Relative
 source-line spacing still differs; only line-table sections change.
+`ccRtownPC::eventMode` uses the same compact state-five success guard as
+`ccMerchan::sysopeAct`. All 98 retail row addresses match, preserving event
+states, movement, fade and countdown handling, hit and command registration,
+and the final ground check. Relative source-line spacing still differs; native
+sections and type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
