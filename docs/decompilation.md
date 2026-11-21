@@ -2743,6 +2743,13 @@ final wait loops. All 19 retail row addresses match across the two functions,
 preserving overlay retries and results, gate-hack versus normal stream requests,
 and thread completion parameters. Relative source-line spacing still differs;
 native sections and type-order metrics remain unchanged.
+`ccLoadStreamOnMemReadTh` and `ccLoadStreamOnMemGzipTh` use two-line
+single-statement final wait loops. All 43 retail row addresses match across
+the two functions, preserving ring-buffer selection and block accounting, CD
+reads and stop, decode dispatch and completion flags. Relative source-line
+spacing still differs; native sections remain unchanged. One more type entry
+and full definition retain their original indices; subsequences and
+variable-owned type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

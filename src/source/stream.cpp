@@ -634,9 +634,8 @@ static void ccLoadStreamOnMemReadTh(ccTscb* tsm)
     rp->EndWriteBlock();
     sceCdStStop();
     onm->rend = 1;
-    while (1) {
+    while (1)
         tsm->Breath(1);
-    }
 }
 
 static void ccLoadStreamOnMemGzipTh(ccTscb* tsm)
@@ -648,9 +647,8 @@ static void ccLoadStreamOnMemGzipTh(ccTscb* tsm)
     tsm->name = "StreamGzip";
     onm->ungzip->Decode(0);
     onm->gend = 1;
-    while (1) {
+    while (1)
         tsm->Breath(1);
-    }
 }
 
 static void ccLoadStreamOnMemDelete(ccStreamLoadOnmTbl* onm)
