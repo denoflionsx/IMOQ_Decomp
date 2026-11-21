@@ -337,9 +337,7 @@ void ccFellow::Move()
     }
 
     if (moveFlag) {
-        if (skillStatus & 2) {
-            ccSkillRequest(this, 0, 0);
-        }
+        if (skillStatus & 2) { ccSkillRequest(this, 0, 0); }
 
         pow = 1.0f;
     }

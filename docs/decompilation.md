@@ -2354,6 +2354,11 @@ retail quadword store. Its inline assembly also makes MWCC read `game` again
 later in the function. This restores the final file-variable and function
 reference ordering differences. All 4,396 reference lists agree with retail.
 
+`ccFellow::Move` keeps its conditional skill request with the guard. All
+sixteen retail row addresses match, preserving the death check, movement and
+run flags, and floating-point speed calculations. Relative source-line spacing
+remains different.
+
 The menu and desktop menu both used `SetDeleteFunc` and `SetInstantFunc` to
 store a thread callback and its parameter together. At 52 other call sites,
 retail gives both stores one line entry. Sharing the same setters removes
