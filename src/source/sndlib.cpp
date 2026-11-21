@@ -282,13 +282,9 @@ void ccSeOnNote(int code, char note)
 {
     SETBL* se;
 
-    if (note < 0) {
-        note = 0;
-    }
+    if (note < 0) { note = 0; }
 
-    if (note > 127) {
-        note = 127;
-    }
+    if (note > 127) { note = 127; }
 
     se = &seData[code];
     sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0xC0) & 0xFF) | ((se->progNo & 0x7F) << 8)) == 0
