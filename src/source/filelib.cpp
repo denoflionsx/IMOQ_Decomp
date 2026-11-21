@@ -426,9 +426,8 @@ void FileReadTh(ccTscb* tsm)
     tsm->mask |= 6;
     tsm->name = "File Read";
     while (1) {
-        while (tsm->param[1] == 0) {
+        while (tsm->param[1] == 0)
             tsm->Breath(1);
-        }
 
         rest = tsm->param[1];
 

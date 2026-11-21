@@ -2750,6 +2750,11 @@ reads and stop, decode dispatch and completion flags. Relative source-line
 spacing still differs; native sections remain unchanged. One more type entry
 and full definition retain their original indices; subsequences and
 variable-owned type-order metrics remain unchanged.
+`FileReadTh` uses a two-line single-statement loop while waiting for a read
+request. All 23 retail row addresses match, preserving thread flags, parameter
+reads, block-size validation, clipped CD reads and request completion. Relative
+source-line spacing still differs; native sections and type-order metrics remain
+unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
