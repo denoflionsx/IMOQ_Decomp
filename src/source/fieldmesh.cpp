@@ -33,9 +33,7 @@ FIELD_MESH::FIELD_MESH()
 
 FIELD_MESH::~FIELD_MESH()
 {
-    if (model) {
-        delete model;
-    }
+    if (model) { delete model; }
 }
 
 void FIELD_MESH::SetParent(FIELD* p)

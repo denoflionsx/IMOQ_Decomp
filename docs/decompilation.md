@@ -2597,6 +2597,9 @@ Native sections remain unchanged.
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table
 sections change.
+`FIELD_MESH::~FIELD_MESH` keeps its optional model deletion with the null guard.
+All four retail row addresses, columns and relative source lines match, preserving
+the model-destructor call. Native sections remain unchanged.
 `ccDrawElement::Main` keeps its lifetime-expiry flag write with the inner guard,
 inside the nonnegative-lifetime test. All six retail row addresses match,
 preserving the post-decrement and unconditional virtual draw. Relative source-line
