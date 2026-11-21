@@ -27,9 +27,7 @@ int ccParty::AddMember(int spcID)
     for (i = 0; i < 3; i++) {
         if (memberID[i] == -1) {
             memberChar[i] = inviteSpc(spcID);
-            if (memberChar[i] == 0) {
-                return -1;
-            }
+            if (memberChar[i] == 0) { return -1; }
 
             memberID[i] = (unsigned short)spcID;
             num++;
@@ -55,9 +53,7 @@ int ccParty::CheckMemberID(int spcID)
     int i;
 
     for (i = 0; i < 3; i++) {
-        if (memberID[i] == (unsigned short)spcID) {
-            return i;
-        }
+        if (memberID[i] == (unsigned short)spcID) { return i; }
     }
 
     return -1;
@@ -117,7 +113,5 @@ void resignParty(int spcID)
     int listNum;
 
     listNum = ccPartyManager.CheckMemberID(spcID);
-    if (listNum != -1) {
-        ccPartyManager.DelMember(listNum);
-    }
+    if (listNum != -1) { ccPartyManager.DelMember(listNum); }
 }

@@ -2303,6 +2303,10 @@ with the corresponding guards. `FadeInOut` joins both `else` boundaries,
 and `FadeOut` joins its final `else`. Together with the short return in
 `effCheckAttributeGuardEntry`, all 29 retail row addresses match; the latter
 lookup, `FadeOut` and `FadeInOut` also reproduce relative source lines.
+The party member-ID lookup, failed-invitation return in `AddMember`, and
+guarded removal in `resignParty` use the same short-guard layout. Their 23
+row addresses match retail, with complete relative line tables for the
+lookup and removal helper. The removal call retains its inline expansion.
 In `ccParticle::Setup`, the effect pointer `tex` receives the final
 transparency write. The retry and animation-pattern checks have separate tests
 for their enable flags. All 166 retail row addresses are present, with four
