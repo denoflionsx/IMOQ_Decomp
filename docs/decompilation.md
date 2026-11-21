@@ -267,6 +267,11 @@ reference labels at offsets `0x20c8`, `0x2198`, `0x26f0` and `0x27d0`.
 The assembled VU input defines all four at those offsets; the native link
 continues to resolve them from that input.
 
+Heap initialization's reference uses the linker's `_end` boundary. DMA
+refresh uses the VU1 end label `ccInitDL_dsmE`, which coincides with
+`mcVu0_Top`. Reference metadata preserves both distinctions; the native
+link derives the heap boundary and resolves the VU label from its owner.
+
 English glyph-width lookups subtract the first printable character, `0x20`,
 before indexing short tables. Twelve address pairs in the font renderer and
 string-width routine fold this into a negative 64-byte base. Reference

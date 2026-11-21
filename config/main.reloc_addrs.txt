@@ -1,3 +1,9 @@
+// DMA setup measures the VU1 block, whose end coincides with mcVu0_Top.
+rom:0x9EB0 reloc:MIPS_HI16 symbol:mcVu0_Top
+rom:0x9EB8 reloc:MIPS_LO16 symbol:mcVu0_Top
+rom:0xAA08 reloc:MIPS_HI16 symbol:ccInitDL_dsmE
+rom:0xAA10 reloc:MIPS_LO16 symbol:ccInitDL_dsmE
+
 // English glyph widths: (character - 0x20) * sizeof(short).
 rom:0x5E7B0 reloc:MIPS_HI16 symbol:englishFontOfsL addend:-0x40
 rom:0x5E7B4 reloc:MIPS_LO16 symbol:englishFontOfsL addend:-0x40
