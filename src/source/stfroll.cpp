@@ -388,9 +388,8 @@ ccThStaffRollCtrl::~ccThStaffRollCtrl()
     delete m_bs;
     delete m_maskBG;
     delete m_layer;
-    if (m_maskBackShadow) {
+    if (m_maskBackShadow)
         delete m_maskBackShadow;
-    }
 }
 
 void ccThStaffRollCtrl::Main()

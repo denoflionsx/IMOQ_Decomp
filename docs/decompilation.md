@@ -2650,6 +2650,11 @@ its own row without an extra block-ending row. Both edge calculations, random
 calls, matrix order and alpha writes remain intact. Relative source-line spacing
 still differs; native sections remain unchanged. One more type entry retains
 its original file index.
+`ccThStaffRollCtrl::~ccThStaffRollCtrl` uses an unbraced two-line guard for
+shadow-mask deletion. All eight retail row addresses match, retaining the mask
+destructor's row without an extra block-ending row. Sampling-buffer, background
+mask and layer cleanup and destruction of all 19 line objects remain intact.
+Relative source-line spacing still differs; native sections remain unchanged.
 `ccBossEffMeteoriteMissile::~ccBossEffMeteoriteMissile` keeps consecutive short
 guards for both clumps and its animation array. All 15 retail row addresses match,
 preserving the animation-array callback, nine remaining array deletions and base
