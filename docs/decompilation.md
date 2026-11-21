@@ -2808,6 +2808,11 @@ source-line spacing still differs; native sections remain unchanged. Type-entry
 and full-definition subsequences decrease by three and one respectively, while
 each exact-index count increases by two. Variable-owned type-order metrics,
 type definitions and reference graphs remain unchanged.
+`ccThToppageCtrl::_SetCommand` uses two-line single-statement branches for
+the unread-message animation choice. All 11 retail row addresses match,
+preserving command storage, the login/BBS/quit switch and unknown-command
+behavior. Relative source-line spacing still differs; only line-table sections
+change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

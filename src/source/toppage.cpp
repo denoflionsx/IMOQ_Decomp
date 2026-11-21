@@ -142,12 +142,10 @@ void ccThToppageCtrl::_SetCommand(int cmd)
         m_anmCommand = m_anmLogin;
         break;
     case 1:
-        if (m_bBBSNew) {
+        if (m_bBBSNew)
             m_anmCommand = m_anmBBSNew;
-        }
-        else {
+        else
             m_anmCommand = m_anmBBS;
-        }
         break;
     case 2:
         m_anmCommand = m_anmQuit;
