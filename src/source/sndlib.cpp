@@ -1145,9 +1145,7 @@ void bgmChurch()
         pos2[2] = 0.0f;
         xpos = ccGetDist(pos1, pos2);
         per = 3500.0f - xpos;
-        if (per < 0.0f) {
-            per = 0.0f;
-        }
+        if (per < 0.0f) { per = 0.0f; }
 
         dist = per / 35.0f;
         vol = 2.56f * dist;

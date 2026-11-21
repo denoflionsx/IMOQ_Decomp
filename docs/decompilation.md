@@ -6376,6 +6376,11 @@ All eighteen retail row addresses match, preserving camera vectors, angle
 conversions and packed panning output. Relative source-line spacing remains
 different.
 
+`bgmChurch` keeps its distance-fade clamp assignment with the guard. All
+thirty-six retail row addresses match, preserving sequence transitions,
+distance scaling and sound helper expansions. Relative source-line spacing
+remains different; only line-table sections change.
+
 `ccSqPlay` likewise keeps its active-sequence rejection with its guard,
 matching all eleven retail row addresses without changing its nested playback
 path or inline expansion. Relative source-line spacing remains different.
