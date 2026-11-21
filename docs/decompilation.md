@@ -3140,6 +3140,10 @@ spacing still differs; only line-table sections change.
 return with the guard on one line. All six retail row addresses, columns and
 relative source lines match, preserving grid traversal, signed cell values
 and the empty-area result. Only line-table sections change.
+`FIELD::CheckMount` uses the same loop and return layout as matched
+`CheckArea`. All six retail row addresses, columns and relative source lines
+match, preserving traversal order, signed mount values and the empty-area
+result. Only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
