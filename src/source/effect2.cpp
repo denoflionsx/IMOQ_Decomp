@@ -2140,13 +2140,8 @@ ccTreeUpheavalMngrElement::~ccTreeUpheavalMngrElement()
         m_gpLeaf->ParticleKill();
     }
 
-    if (m_bigTree) {
-        delete m_bigTree;
-    }
-
-    if (m_anmRoots) {
-        delete m_anmRoots;
-    }
+    if (m_bigTree) { delete m_bigTree; }
+    if (m_anmRoots) { delete m_anmRoots; }
 }
 
 void ccTreeUpheavalMngrElement::Main()

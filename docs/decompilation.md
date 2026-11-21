@@ -2611,6 +2611,12 @@ for its two array deletions after the dark-ball deletion. All six retail row
 addresses, columns and relative source lines match, preserving both array callbacks
 and base destruction. Native sections remain unchanged. Two more full definitions
 retain their relative order and original indices.
+`ccTreeUpheavalMngrElement::~ccTreeUpheavalMngrElement` keeps consecutive
+short guards for clump and root-animation deletion after the particle shutdown
+block. All eight retail row addresses match, preserving pause clearing, particle
+kill and base destruction. Relative source-line spacing still differs; native
+sections remain unchanged. The type-entry subsequence and exact-index count each
+gain one entry, while one fewer full definition retains its original index.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table
