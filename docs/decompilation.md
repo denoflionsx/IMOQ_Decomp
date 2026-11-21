@@ -187,6 +187,12 @@ job-weapon lookup and level initializer. Their names, addresses, sizes and
 image ownership agree with the retail ELF and the owning layouts. All 78
 save-manager functions compare exactly against their compiler-only objects.
 
+The sixteen `SQ_LOAD` arrays in `snddtbl.cpp` contain 261 sound-bank records.
+Each record holds a file offset and five integer sizes. Retail has no relocations
+in those 6,264 bytes. Marking `typeE`, `typeG`, `sqDataDungeon` and `sqDataTown`
+as numeric data keeps Splat from interpreting ten offsets or sizes as addresses.
+The separate `sqDataField` directory retains all twelve of its retail pointers.
+
 The LCF writes the 64-byte `MWo3` headers from `OVERLAYID`, `ADDR`, and linked
 boundaries. Text size excludes the header and includes padding; data includes
 rodata, initializer code, and the initializer pointer table. Data, BSS, and image
