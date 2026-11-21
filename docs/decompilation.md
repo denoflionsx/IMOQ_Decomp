@@ -2636,6 +2636,12 @@ deletion guards as the lightning missile. All six retail row addresses, columns
 and relative source lines match, preserving the different member offsets, deletion
 order and base destruction. Native sections remain unchanged. The type-entry and
 full-definition subsequences each gain one entry.
+`ccBossEffMeteoriteMissile::~ccBossEffMeteoriteMissile` keeps consecutive short
+guards for both clumps and its animation array. All 15 retail row addresses match,
+preserving the animation-array callback, nine remaining array deletions and base
+destruction. Relative source-line spacing still differs; native sections remain
+unchanged. Type-entry and full-definition subsequences and exact indices each
+gain one entry.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table

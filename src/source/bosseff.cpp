@@ -1468,17 +1468,9 @@ void ccBossEffBlazeMissile::Spline()
 
 ccBossEffMeteoriteMissile::~ccBossEffMeteoriteMissile()
 {
-    if (EffCmp) {
-        delete EffCmp;
-    }
-
-    if (EffEobj) {
-        delete EffEobj;
-    }
-
-    if (EffAnm) {
-        delete[] EffAnm;
-    }
+    if (EffCmp) { delete EffCmp; }
+    if (EffEobj) { delete EffEobj; }
+    if (EffAnm) { delete[] EffAnm; }
 
     delete[] End;
     delete[] Start;
