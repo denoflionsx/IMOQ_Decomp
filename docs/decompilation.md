@@ -2293,6 +2293,10 @@ text lines. The later pixel coordinate lives in `iy`. The BBS message viewer
 uses `tx` and `ty` for the scrollbar's first texture coordinates and `i`
 to walk the sentences from `startLine`. These uses reproduce both functions'
 retail records. All 52 row addresses in `ccThBBSCtrl::ShowMessage` also match.
+Both `DispMsg` overloads and `DispInfo` set their final coordinates through
+the existing `SetDispPos` inline API. This accounts for both stores sharing
+one retail row. All 31 row addresses match; the two `DispMsg` overloads also
+reproduce their relative source lines with the joined `else` layout.
 `ccScrollBar::SetRange` assigns the range difference inside its condition.
 All seven retail row addresses are present, with one extra row at the branch
 past the full-length case. Joining the `else` to the closing brace leaves

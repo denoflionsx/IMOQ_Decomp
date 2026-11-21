@@ -647,28 +647,22 @@ void ccMessage::DispMsg(ccMsgData* m, char* n)
 {
     if (mode != 9) {
         Open(m, n, -1, -1);
-    }
-    else {
+    } else {
         SetMsg(m, n);
     }
-
     mode = 8;
-    dx = 39.0f;
-    dy = 328.0f;
+    SetDispPos(39.0f, 328.0f);
 }
 
 void ccMessage::DispMsg(ccEvMsgData* m, char* n)
 {
     if (mode != 9) {
         Open(m, n, -1, -1);
-    }
-    else {
+    } else {
         SetMsg(m, n);
     }
-
     mode = 8;
-    dx = 39.0f;
-    dy = 328.0f;
+    SetDispPos(39.0f, 328.0f);
 }
 
 void ccMessage::SetInfo(char** mc)
@@ -764,8 +758,7 @@ void ccMessage::DispInfo(char* m0, char* m1, char* m2, char* m3)
     }
 
     mode = 8;
-    dx = 39.0f;
-    dy = 240.0f;
+    SetDispPos(39.0f, 240.0f);
 }
 
 ccChatMsg* ccChat;
