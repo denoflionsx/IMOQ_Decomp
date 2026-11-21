@@ -253,17 +253,11 @@ void NameEntry_Control::MenuMoveCUr()
             m_CurPos.X = m_TmpX;
         }
         else {
-            if (m_CurAct == 1) {
-                m_CurPos.X = n;
-            }
+            if (m_CurAct == 1) { m_CurPos.X = n; }
 
-            if (m_CurAct == 2) {
-                m_CurPos.X = m_Max.X / 3 + n;
-            }
+            if (m_CurAct == 2) { m_CurPos.X = m_Max.X / 3 + n; }
 
-            if (m_CurAct == 3) {
-                m_CurPos.X = n + (m_Max.X / 3) * 2;
-            }
+            if (m_CurAct == 3) { m_CurPos.X = n + (m_Max.X / 3) * 2; }
         }
 
         m_CurAct = 0;
@@ -277,17 +271,11 @@ void NameEntry_Control::MenuMoveCUr()
             m_CurPos.X = m_TmpX;
         }
         else {
-            if (m_CurAct == 1) {
-                m_CurPos.X = n;
-            }
+            if (m_CurAct == 1) { m_CurPos.X = n; }
 
-            if (m_CurAct == 2) {
-                m_CurPos.X = m_Max.X / 3 + n;
-            }
+            if (m_CurAct == 2) { m_CurPos.X = m_Max.X / 3 + n; }
 
-            if (m_CurAct == 3) {
-                m_CurPos.X = n + (m_Max.X / 3) * 2;
-            }
+            if (m_CurAct == 3) { m_CurPos.X = n + (m_Max.X / 3) * 2; }
         }
 
         m_CurAct = 0;
@@ -298,18 +286,14 @@ void NameEntry_Control::MenuMoveCUr()
     else if (CurRepeat(0x8000)) {
         m_CurAct--;
         m_Err = 0;
-        if (m_CurAct <= 0) {
-            m_CurAct = 3;
-        }
+        if (m_CurAct <= 0) { m_CurAct = 3; }
 
         ccSeOn(6);
     }
     else if (CurRepeat(0x2000)) {
         m_CurAct++;
         m_Err = 0;
-        if (3 < m_CurAct) {
-            m_CurAct = 1;
-        }
+        if (3 < m_CurAct) { m_CurAct = 1; }
 
         ccSeOn(6);
     }
@@ -327,13 +311,9 @@ void NameEntry_Control::MenuMoveCUr()
         ccSeOn(7);
     }
 
-    if (m_NowMode < 0) {
-        m_NowMode = 4;
-    }
+    if (m_NowMode < 0) { m_NowMode = 4; }
 
-    if (4 < m_NowMode) {
-        m_NowMode = 0;
-    }
+    if (4 < m_NowMode) { m_NowMode = 0; }
 }
 
 void NameEntry_Control::EXMoveCur(int key, int Cur_SW)

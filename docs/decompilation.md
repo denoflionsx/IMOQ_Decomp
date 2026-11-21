@@ -1166,6 +1166,12 @@ writes on their guards' source rows. All 61 retail row addresses agree.
 Instructions, data, declaration records and type-order counts are
 unchanged; relative source-line spacing still differs.
 
+`MenuMoveCUr` keeps six conditional cursor placements, two menu-wrap
+resets and two mode-wrap resets on their guards' source rows. Removing
+those ten extra stops reproduces all 55 retail row addresses. Instructions,
+data, declaration records and type-order counts are unchanged; relative
+source-line spacing still differs.
+
 `MoveCur` tests the play lock, movement lock and transition state in nested
 gates. Each condition has its own source row, reproducing all 19 retail
 row addresses. Instructions, data, declaration records and type-order
