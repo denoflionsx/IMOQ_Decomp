@@ -8915,9 +8915,7 @@ ROOMLIGHT::~ROOMLIGHT()
     use = 0;
     delete eff;
     delete eff2;
-    if (light) {
-        cc3d->lightGrp.DelGrp(light);
-    }
+    if (light) { cc3d->lightGrp.DelGrp(light); }
 
     delete light;
 }

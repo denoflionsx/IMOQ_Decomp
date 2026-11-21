@@ -2850,6 +2850,12 @@ definitions and reference graphs remain unchanged.
 one line. All 20 retail row addresses match, preserving note cleanup, rewind
 state reset, controller traversal and callback save/restore. Relative source-line
 spacing still differs; only line-table sections change.
+`ROOMLIGHT::~ROOMLIGHT` keeps the light-presence guard and group-removal
+call on one line. All eight retail row addresses match, preserving effect
+deletion order, guarded group removal and virtual light deletion. Relative
+source-line spacing still differs; native sections remain unchanged. Exact
+type-entry and definition indices each gain one; other type-order metrics,
+type definitions and reference graphs remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
