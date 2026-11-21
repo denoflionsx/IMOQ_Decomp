@@ -181,9 +181,7 @@ ccNavi::ccNavi()
 
 ccNavi::~ccNavi()
 {
-    if (beacon.pos) {
-        ccFree(beacon.pos);
-    }
+    if (beacon.pos) { ccFree(beacon.pos); }
 }
 
 static inline int NearLine(int m)

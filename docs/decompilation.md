@@ -331,6 +331,11 @@ as its validity test. The four guarded increments reproduce all fifteen
 retail row addresses. Relative source-line spacing still differs. Instructions,
 data, function records and type-order comparisons retain their previous results.
 
+The navigation destructor's beacon-buffer check and free share one retail
+source row, as in the engine's other guarded resource releases. All four
+row addresses match; relative source-line spacing still differs. The unit's
+instructions, data, function records and type-order counts are unchanged.
+
 The navigation heuristic reads neighboring cells in its byte buffer. Its
 negative one-cell and one-column offsets fold to bases one and 256 bytes
 before `buf`. GCMN's relocation overrides retain retail's buffer target
