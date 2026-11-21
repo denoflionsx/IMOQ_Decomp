@@ -3139,9 +3139,7 @@ ccDarkSummonsElement::ccDarkSummonsElement(ccSkill* skillPtr, int level)
         ball = m_ballTbl;
         for (int i = 0; i < 4; i++) {
             ball[i].elm.Init(m_pos, 8);
-            if (ball[i].elm.m_gpBall) {
-                ball[i].elm.m_gpBall->pauseFlag = 1;
-            }
+            if (ball[i].elm.m_gpBall) { ball[i].elm.m_gpBall->pauseFlag = 1; }
 
             ball[i].status = 0;
             ball[i].splineTime = 0.0f;
