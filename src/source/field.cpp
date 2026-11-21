@@ -188,11 +188,8 @@ int FIELD::CheckArea(int x, int y, int x2, int y2)
     int j;
 
     for (j = y; j < y2; j++)
-        for (i = x; i < x2; i++) {
-            if (check[i][j] != 0) {
-                return check[i][j];
-            }
-        }
+        for (i = x; i < x2; i++)
+            if (check[i][j] != 0) { return check[i][j]; }
 
     return 0;
 }

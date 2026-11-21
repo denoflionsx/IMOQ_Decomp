@@ -3136,6 +3136,10 @@ type ordering and reference graphs stay fixed.
 with their guards on one line. All seven retail row addresses match,
 preserving check order and the final dungeon result. Relative source-line
 spacing still differs; only line-table sections change.
+`FIELD::CheckArea` uses an unbraced inner loop and keeps its nonzero-cell
+return with the guard on one line. All six retail row addresses, columns and
+relative source lines match, preserving grid traversal, signed cell values
+and the empty-area result. Only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
