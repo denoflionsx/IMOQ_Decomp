@@ -1098,6 +1098,11 @@ positive-angle branch writes its wrap to `d` instead of `md`, as in the Boss05,
 Boss06 and Boss08 siblings: retail keeps that branch with an empty body, and `d` is
 the only other float local.
 
+`ccBoss07::Main` combines its lock, epitaph and positive-PP tests in one
+short-circuit condition, keeping the increment separate. Its seven retail
+row addresses match while preserving the virtual check, base call and hold
+reset. Relative source-line spacing remains different.
+
 Boss03's wave functions emit their own animation-name string and
 `ExecPatternIndex` its skill-ID initializer, so the object carries neither
 rodata fallback. `ExecPatternIndex` keeps retail's empty pattern-9 case.

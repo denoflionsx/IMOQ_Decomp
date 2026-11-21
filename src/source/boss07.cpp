@@ -389,10 +389,8 @@ void ccBoss07::Main()
 {
     ccBoss::Main();
     condition.hold = 0;
-    if (lockPlayer && !CheckEpitaph()) {
-        if (((ccBossParam*)personality)->PPcount > 0) {
-            ((ccBossParam*)personality)->PPcount++;
-        }
+    if (lockPlayer && !CheckEpitaph() && ((ccBossParam*)personality)->PPcount > 0) {
+        ((ccBossParam*)personality)->PPcount++;
     }
 }
 
