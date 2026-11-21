@@ -2014,9 +2014,7 @@ int ccIceUpheavalMngrElement::_Entry(int elmMax, int cnt)
             }
         }
 
-        if (index == -1) {
-            return -1;
-        }
+        if (index == -1) { return -1; }
 
         elements[index].status = 1;
     }

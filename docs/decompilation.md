@@ -2687,6 +2687,10 @@ Relative source-line spacing still differs; only line-table sections change.
 All ten retail row addresses match, preserving the inlined area lookup and
 world/dungeon map dispatch. Relative source-line spacing still differs; only
 line-table sections change.
+`ccIceUpheavalMngrElement::_Entry` keeps the no-free-slot return with its
+sentinel guard. All 14 retail row addresses match, preserving the decrementing
+claim count, slot scan, earlier successful claims and final index return.
+Relative source-line spacing still differs; only line-table sections change.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table
