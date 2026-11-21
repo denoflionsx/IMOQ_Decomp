@@ -480,9 +480,7 @@ void Web_control::SetLength()
     T = static_cast<float>(Numremit << 4) / Len;
     h = scrsize.hi * T;
     Temp = h;
-    if (h > scrsize.hi) {
-        Temp = scrsize.hi;
-    }
+    if (h > scrsize.hi) { Temp = scrsize.hi; }
 
     mask->SetTexPos(0, 23, 1);
     mask->SetTexelSize(7, 7);

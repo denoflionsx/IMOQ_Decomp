@@ -1340,6 +1340,9 @@ All three `MailList_control::SetLength` overloads keep their height-clamp
 assignment with its guard. Their 48 retail row addresses match, preserving the
 floating-point comparisons, scrollbar calculations and sprite APIs. Relative
 source-line spacing remains different; only line-table sections change.
+`Web_control::SetLength` uses the same short height-clamp layout and reproduces
+all 16 retail row addresses. Its comparison, news-list position calculation
+and sprite APIs remain unchanged; relative source-line spacing still differs.
 `Web_control::DeleteWeb` likewise keeps its unread-news decrement with the
 HTML-flag guard. All 16 retail row addresses match, preserving news state,
 view setup and mask cleanup. Relative source-line spacing remains different;
