@@ -548,6 +548,11 @@ reproduces all five source stops and their relative lines. In
 `ccSetSearchChunkName`, the wildcard guard and its assignment occupy two
 lines. All source stops in that function also match.
 
+`ccCmpChunkPathName` keeps the full-word path mismatch return with its guard.
+All fourteen retail row addresses match, preserving the inline name comparison,
+four path modes and packed field accesses. Relative source-line spacing remains
+different.
+
 Twenty enemy dust arrays hold 68 `ccEnemyDustInfo` records. Each record
 stores its two frame numbers as adjacent shorts. In 33 records the two
 frame numbers form a word that the disassembler reads as an address.

@@ -30,9 +30,7 @@ int ccCmpChunkPathName(const char* cpath, const char* cname, ccChunkIndex* index
         s1 = index->path;
         switch (flag) {
         case 0:
-            if (*(u32*)cpath != *(u32*)s1) {
-                return 0;
-            }
+            if (*(u32*)cpath != *(u32*)s1) { return 0; }
             break;
         case 1:
             if (((u8*)cpath)[1] != ((u8*)s1)[1] || ((u16*)cpath)[1] != ((u16*)s1)[1]) {
