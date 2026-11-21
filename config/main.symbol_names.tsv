@@ -4989,3 +4989,4 @@ func_571A00	ccSetLevelParam__FP10ccSpcParami
 func_570D50	ccGetSkillParam__Fi
 func_59D100	checkPartyMenberNum__Fi
 func_5701D0	CheckCharAttribute__6ccCharFi
+func_51A500	ccCalcTagPosChar__FP6ccCharRA4_iPfi

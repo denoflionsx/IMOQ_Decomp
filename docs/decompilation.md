@@ -244,6 +244,9 @@ Main's symbol-name map retains that retail callee name, matching its
 reconstructed definition in `common.cpp`. All 42 particle functions then
 compare exactly against their compiler-only objects.
 
+The chat-message display's reference names GCMN's
+`ccCalcTagPosChar` using its retail symbol and shared `gamectrl.h` declaration.
+
 Dotted data entries select compiled sections; `disassemble_all` retains assembly
 references. `pad` entries describe verified zero ranges, and input-section alignment
 supplies BSS gaps. `system/system.cpp` and its included implementations form one TU.
