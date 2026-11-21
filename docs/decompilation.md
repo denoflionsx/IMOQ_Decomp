@@ -2402,6 +2402,10 @@ All nine retail row addresses and relative source lines match.
 while retaining the separately recorded fire-cleanup call. All eight retail
 row addresses match, preserving both null checks and the virtual
 destructor expansion. Relative source-line spacing remains different.
+`ccDestRtpc` likewise keeps each optional weapon-model deletion with its null
+guard. All ten retail row addresses match, preserving the animation and clump
+cleanup, pointer clears and model-destructor calls. Relative source-line spacing
+remains different.
 `ccGimEtc::delLight` keeps its guarded light-group removal on one line,
 and `ccDestGimEtc` does the same for each light's deletion. Their 18 retail
 row addresses match, preserving both loops, the group call and the separately

@@ -641,13 +641,9 @@ static void ccDestRtpc(ccEntryObj* obj)
     delete rtpc->clump;
     rtpc->anm = 0;
     rtpc->clump = 0;
-    if (rtpc->weaponR) {
-        delete rtpc->weaponR;
-    }
+    if (rtpc->weaponR) { delete rtpc->weaponR; }
 
-    if (rtpc->weaponL) {
-        delete rtpc->weaponL;
-    }
+    if (rtpc->weaponL) { delete rtpc->weaponL; }
 }
 
 void ccRtownPC::move()
