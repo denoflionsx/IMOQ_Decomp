@@ -6138,14 +6138,10 @@ int ccAISysMsgReceiveTop(ccAIEntry* receiver, ccAISysMsg* message)
         result = 1;
     }
     else {
-        if (--receiver->msgTail < 0) {
-            receiver->msgTail = 9;
-        }
+        if (--receiver->msgTail < 0) { receiver->msgTail = 9; }
     }
 
-    if (--receiver->msgTop < 0) {
-        receiver->msgTop = 9;
-    }
+    if (--receiver->msgTop < 0) { receiver->msgTop = 9; }
 
     mp = &receiver->msgBuff[receiver->msgTop];
     *mp = *message;

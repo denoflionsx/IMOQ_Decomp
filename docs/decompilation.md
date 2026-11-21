@@ -2438,6 +2438,11 @@ condition. `ccAISysMsgReceiveTail` keeps its tail-wrap assignment with the
 guard. Together they reproduce all 31 retail row addresses while retaining
 the recorded locals, vector and skill-list APIs, and message copy. Relative
 source-line spacing remains different.
+`ccAISysMsgReceiveTop` keeps both backward-wrap assignments with their guards,
+matching the short-wrap structure of tail insertion. All eleven retail row
+addresses match, preserving queue counts, overwrite handling and the complete
+message copy. Relative source-line spacing remains different; only line-table
+sections change.
 `ccAI::CheckGoalBeaconPos` keeps the successful coordinate-mismatch return
 with its guard. All eleven retail row addresses match, preserving the four
 signed-short coordinates and the world and beacon calls. Relative source-line
