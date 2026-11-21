@@ -2699,6 +2699,10 @@ source-line spacing still differs; only line-table sections change.
 guard. All 18 retail row addresses match, preserving the dead/self checks,
 planar distance calculation, scratchpad allocation and reset, and local `S0`
 type. Relative source-line spacing still differs; only line-table sections change.
+`ROOTTOWN05::Draw` keeps each type-zero model draw with its guard, as in
+town two. All 13 retail row addresses match, preserving the seven-model loop,
+render order and active-layer switches. Relative source-line spacing still
+differs; only line-table sections change.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table
