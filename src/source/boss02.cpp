@@ -2530,13 +2530,8 @@ ccBoss02Slave::~ccBoss02Slave()
     delete Mirror;
     delete clump;
     delete anm;
-    if (EffAnm) {
-        delete EffAnm;
-    }
-
-    if (EffCmp) {
-        delete EffCmp;
-    }
+    if (EffAnm) { delete EffAnm; }
+    if (EffCmp) { delete EffCmp; }
 }
 
 void ccBoss02Slave::SetStartPosition()

@@ -2642,6 +2642,10 @@ preserving the animation-array callback, nine remaining array deletions and base
 destruction. Relative source-line spacing still differs; native sections remain
 unchanged. Type-entry and full-definition subsequences and exact indices each
 gain one entry.
+`ccBoss02Slave::~ccBoss02Slave` keeps consecutive short guards for its effect
+animation and clump deletions. All eight retail row addresses, columns and relative
+source lines match, preserving mirror, main clump and animation cleanup before
+the optional effects and base destruction. Only line-table sections change.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table
