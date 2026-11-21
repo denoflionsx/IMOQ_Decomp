@@ -5455,11 +5455,13 @@ int ccAI::CheckFrontObstacleF(float* goal)
 
 void ccAI::SysMsgEntry()
 {
+
     ccAISysMsgEntry(this, &sysMsg);
 }
 
 void ccAI::SysMsgWithdrawal()
 {
+
     ccAISysMsgWithdrawal(sysMsg.id);
 }
 
@@ -6121,6 +6123,7 @@ void ccThAISystem(void* data)
 
 void ccThAISystemDelete(void*)
 {
+
     delete ccAISys;
 }
 
@@ -6211,6 +6214,7 @@ int ccAISysMsgSendP(int name, short, unsigned short sender, unsigned short recei
 
 int ccAISysMsgEntry(ccAI* a, ccAIEntry* p)
 {
+
     return ccAISys->AddEntry(a, p);
 }
 
@@ -6226,6 +6230,7 @@ ccChar* ccAISysMsgCheckEntryChar(int n)
 
 int ccAISysMsgDeleteDelay(unsigned int n, unsigned short s, unsigned short r)
 {
+
     return ccAISys->DeleteDelayMessage(n, s, r);
 }
 

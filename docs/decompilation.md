@@ -3004,6 +3004,11 @@ passes the body it captured on entry. The shared helper's name and signature
 are inferred. Together these changes recover all 180 field and 216 dungeon
 line addresses, with all 2,644 instruction words identical to retail.
 
+The AI's `SysMsgEntry` and `SysMsgWithdrawal` wrappers, `ccThAISystemDelete`,
+`ccAISysMsgEntry` and `ccAISysMsgDeleteDelay` each put an empty line between
+the opening brace and the first statement. Each complete line table
+reproduces the retail row addresses, columns and relative source lines.
+
 In `ActInDungeon`, the code keeps the body in `$s1` and its condition in
 `$s0`. MWCC merges the virtual register for the named `bp` with a temporary
 before register coloring. Its debugger entry still refers to the unused
