@@ -2426,6 +2426,10 @@ spacing remains different; only line-table sections change.
 while computing `dist` separately through the vector and square-root APIs.
 All eight retail row addresses match; relative source-line spacing remains
 different.
+`cameraShake` keeps its early priority-rejection return with the comparison.
+All 24 retail row addresses match, preserving both slot scans, bitfield writes
+and shake setup. Relative source-line spacing remains different; only line-table
+sections change in the compiler object.
 `inuCheckNote` keeps the dog-effect call with its parameter guard, while the
 sound call remains on a separate row. All seven retail row addresses match,
 preserving the switch and callback calls. Relative source-line spacing

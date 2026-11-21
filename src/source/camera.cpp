@@ -840,9 +840,7 @@ void cameraShake(int power, int cycle, int time, int dirc)
 
     for (i = 0; i < 8; i++) {
         if (sfList[i].power != -1) {
-            if (power < sfList[i].power && sfList[i].time > time) {
-                return;
-            }
+            if (power < sfList[i].power && sfList[i].time > time) { return; }
 
             if (sfList[i].power <= power && sfList[i].time <= time) {
                 goto set;
