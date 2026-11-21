@@ -247,6 +247,11 @@ compare exactly against their compiler-only objects.
 The chat-message display's reference names GCMN's
 `ccCalcTagPosChar` using its retail symbol and shared `gamectrl.h` declaration.
 
+Camera references retain the retail names of GCMN's party-annihilation check,
+`ccTransPosW2M` and `ccSetGroundHeight`. The latter two helpers supply the
+map-coordinate conversion and ground-height lookup in obstacle avoidance.
+All eight call sites use the names of their reconstructed definitions.
+
 English glyph-width lookups subtract the first printable character, `0x20`,
 before indexing short tables. Twelve address pairs in the font renderer and
 string-width routine fold this into a negative 64-byte base. Reference

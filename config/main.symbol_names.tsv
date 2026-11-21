@@ -4990,3 +4990,6 @@ func_570D50	ccGetSkillParam__Fi
 func_59D100	checkPartyMenberNum__Fi
 func_5701D0	CheckCharAttribute__6ccCharFi
 func_51A500	ccCalcTagPosChar__FP6ccCharRA4_iPfi
+func_59D080	checkPartyAnnihilation__Fv
+func_59B900	ccTransPosW2M__FPfPf
+func_59B8D0	ccSetGroundHeight__Fff
