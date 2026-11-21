@@ -403,6 +403,13 @@ registry lookup also match every column and relative source line. Code,
 data, function records and declaration graphs are unchanged. Both relative
 type-order scores decrease by one; exact type positions are unchanged.
 
+`ccSpcChar::SetBootStatus` keeps its optional AI manual-mode call and
+living-character hit-enable call with their inner guards. All twenty retail
+row addresses match, retaining independent command-bit checks, transfer state
+and the character-hit APIs. Relative source-line spacing remains different.
+The compiler also retains one more type entry and full definition in relative
+retail order; exact type positions and declaration graphs are unchanged.
+
 `expulsionSpc` keeps its conditional party-removal call on the guard's
 source row, reproducing all five retail row addresses. Code, data,
 declaration records and type-order counts are unchanged; relative

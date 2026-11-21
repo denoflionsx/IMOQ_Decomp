@@ -555,16 +555,12 @@ int ccSpcChar::CheckBootStatus()
 void ccSpcChar::SetBootStatus(int cmd)
 {
     if (cmd & 4) {
-        if (ai) {
-            ai->ManualMode();
-        }
+        if (ai) { ai->ManualMode(); }
     }
 
     if (cmd & 1) {
         actNum = 2;
-        if (!condition.dead) {
-            bodyHit.HitEnable();
-        }
+        if (!condition.dead) { bodyHit.HitEnable(); }
     }
 
     if (cmd & 2) {
