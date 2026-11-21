@@ -836,9 +836,7 @@ void ccKanji::SetClm(int c, int u, int v, int wi)
     int su;
     int sv;
 
-    if (c < 0) {
-        c = clm;
-    }
+    if (c < 0) { c = clm; }
 
     if (kt == 0 || kt == 1) {
         su = 8;
@@ -850,9 +848,7 @@ void ccKanji::SetClm(int c, int u, int v, int wi)
     }
 
     SetSize(c * su, sv);
-    wu = u * su * 16;
-    wv = v * sv * 16;
-    this->wi = wi;
+    SetTexPos(u * su, v * sv, wi);
 }
 
 ccKanji* ccInitKanji(int m, int t)
@@ -1128,17 +1124,13 @@ char* ccKanjiStrSeparate(char* m, int n)
             if (*m == 0) {
                 m++;
                 break;
-            }
-
-            if (*m >= 0x20 && *m < 0x80) {
+            } else if (*m >= 0x20 && *m < 0x80) {
                 m++;
-            }
-            else {
+            } else {
                 m += 2;
             }
         }
     }
-
     return m;
 }
 
@@ -1177,13 +1169,9 @@ int sjis2dec(char* sj)
 {
     int num;
 
-    if (sj[0] < '0' || sj[0] > '9') {
-        return -1;
-    }
+    if (sj[0] < '0' || sj[0] > '9') { return -1; }
 
-    if (sj[1] < '0' || sj[1] > '9') {
-        return -1;
-    }
+    if (sj[1] < '0' || sj[1] > '9') { return -1; }
 
     num = (sj[0] - '0') * 10;
     num += sj[1] - '0';

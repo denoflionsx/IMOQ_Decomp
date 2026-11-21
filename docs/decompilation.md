@@ -3133,6 +3133,13 @@ the branch. These five functions reproduce all 58 retail row addresses
 without changing list traversal, unlink structure or inline calls. Relative
 source-line spacing remains different.
 
+`ccKanji::SetClm` uses the existing `SetTexPos` API for its three final
+texture writes and keeps the negative-column assignment with its guard.
+`sjis2dec` keeps both digit-rejection returns with their guards, while
+`ccKanjiStrSeparate` uses joined `else if` and `else` boundaries in its
+character-width selection. All 30 retail row addresses match across these
+helpers, including the separator's relative source lines.
+
 Both `ccStream::GetCCSAdrs` overloads and `GetCCSAdrsNE` return the matching
 stream on the comparison's source line. All three reproduce the retail row
 addresses, columns and relative lines. The name searches use `strcmp(...) == 0`,
