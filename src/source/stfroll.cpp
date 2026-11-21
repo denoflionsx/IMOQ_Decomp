@@ -492,12 +492,10 @@ void ccThStaffRollCtrl::BuildPage(int page)
     lineTbl = m_lineTbl;
     while (dataNum--) {
         lineIndex = dataTbl->y;
-        if (lineIndex == -1) {
+        if (lineIndex == -1)
             lineIndex = 9;
-        }
-        else if (lineIndex == -2) {
+        else if (lineIndex == -2)
             lineIndex = 18;
-        }
 
         m_lineTbl[lineIndex].SetLink(dataTbl);
         dataTbl++;
