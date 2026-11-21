@@ -2660,6 +2660,11 @@ virtual deletion with its null guard and advances the table pointer on the next
 line. All eight retail row addresses, columns and relative source lines match,
 preserving both null checks and cleanup of all 1,024 entries. Native sections
 remain unchanged.
+`ccTreeUpheavalMngrElement::Main` uses two-line single-statement branches
+for level dispatch. All eight retail row addresses match, retaining both call
+rows without an extra block-ending row after `_Level3`. Skill validation and
+target-position copying remain intact. Relative source-line spacing still
+differs; only line-table sections change.
 `ccBossEffMeteoriteMissile::~ccBossEffMeteoriteMissile` keeps consecutive short
 guards for both clumps and its animation array. All 15 retail row addresses match,
 preserving the animation-array callback, nine remaining array deletions and base

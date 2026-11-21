@@ -2143,12 +2143,10 @@ void ccTreeUpheavalMngrElement::Main()
         sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
     }
 
-    if (m_level == 3) {
+    if (m_level == 3)
         _Level3();
-    }
-    else {
+    else
         _Level4();
-    }
 }
 
 void ccTreeUpheavalMngrElement::_Level3()
