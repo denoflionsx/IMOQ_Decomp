@@ -637,9 +637,7 @@ void ccSpcChar::ManualModeAI(int ev)
         }
     }
 
-    if (ai) {
-        ai->ManualMode();
-    }
+    if (ai) { ai->ManualMode(); }
 }
 
 void ccSpcChar::ConditionAdjustment()
