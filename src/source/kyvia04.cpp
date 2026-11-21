@@ -1371,9 +1371,7 @@ void ccBossKyvia04::SwitchGateON(int gateNum)
         WallGp[2]->pauseFlag = 1;
         SetPause(WallGp2[2], 1);
         SetPause(WallGp[3], 0);
-        if (WallGp2[3]) {
-            WallGp2[3]->pauseFlag = 0;
-        }
+        if (WallGp2[3]) { WallGp2[3]->pauseFlag = 0; }
 
         CoreAppGp[3]->pauseFlag = 0;
         SetPause(CoreAppGp2[3], 0);

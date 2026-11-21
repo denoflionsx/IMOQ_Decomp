@@ -1419,6 +1419,11 @@ All twenty-three retail row addresses match, preserving animation states,
 frame-end handling and the existing stream and animation APIs. Relative
 source-line spacing remains different; only line-table sections change.
 
+`ccBossKyvia04::SwitchGateON` keeps its optional wall-particle pause write
+with the null guard. All twenty-seven retail row addresses match, preserving
+gate selection, particle groups and the existing pause setters. Relative
+source-line spacing remains different; only line-table sections change.
+
 `ccBossKyvia04::SwitchGateOFF` keeps its optional final wall-particle cleanup
 with the null guard. All twenty-one retail row addresses match, preserving
 gate selection, pause flags and the event-area and particle APIs. Relative
