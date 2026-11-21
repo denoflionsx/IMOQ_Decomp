@@ -4846,9 +4846,7 @@ void ccDarkElement::Draw()
     cmp->Draw();
     for (int i = 1; i < 3; i++) {
         m_dirc[i] += 0.20943952f;
-        if (m_dirc[i] > 3.1415927f) {
-            m_dirc[i] -= 6.2831855f;
-        }
+        if (m_dirc[i] > 3.1415927f) { m_dirc[i] -= 6.2831855f; }
     }
 }
 

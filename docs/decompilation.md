@@ -2567,6 +2567,12 @@ The position-based `ccEnemyEffDustRing` keeps its angle-wrap subtraction with
 the guard. All twenty-seven retail row addresses match, preserving scratchpad
 allocation and restoration, vector operations and particle parameters. Relative
 source-line spacing remains different.
+`ccDarkElement::Draw` uses the same short angle-wrap guard inside its two-axis
+rotation loop. All 11 retail row addresses match, preserving matrix setup,
+transparency and drawing. Relative source-line spacing still differs; native
+sections remain unchanged. The type-entry and full-definition subsequences each
+lose one entry, and one fewer definition retains its original index; structural
+type mappings remain unchanged.
 `ccEnemyBreath::setBreath` combines visibility, transparency and animation-count
 eligibility into one short-circuit guard. All six retail row addresses match,
 preserving check order and the existing `entryPart` inline expansion. Relative
