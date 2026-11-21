@@ -196,13 +196,9 @@ void ccCharHit::HitEnable()
     if (!hitSW) {
         hitSW = 1;
         next = 0;
-        if (!ccCharHitTop) {
-            ccCharHitTop = this;
-        }
+        if (!ccCharHitTop) { ccCharHitTop = this; }
 
-        if (ccCharHitTail) {
-            ccCharHitTail->next = this;
-        }
+        if (ccCharHitTail) { ccCharHitTail->next = this; }
 
         ccCharHitTail = this;
         ccCharHitEntryNum++;
@@ -218,9 +214,7 @@ void ccCharHit::HitDisable()
         pp = ccCharHitTop;
         if (pp == this) {
             ccCharHitTop = next;
-            if (!next) {
-                ccCharHitTail = 0;
-            }
+            if (!next) { ccCharHitTail = 0; }
         }
         else {
             while (pp->next != this) {
@@ -228,9 +222,7 @@ void ccCharHit::HitDisable()
             }
 
             pp->next = next;
-            if (ccCharHitTail == this) {
-                ccCharHitTail = pp;
-            }
+            if (ccCharHitTail == this) { ccCharHitTail = pp; }
         }
 
         ccCharHitEntryNum--;
@@ -240,9 +232,7 @@ void ccCharHit::HitDisable()
 void ccCharHit::SetHitSW(int sw)
 {
     if (hitSW != sw) {
-        if (sw) {
-            HitEnable();
-        }
+        if (sw) { HitEnable(); }
         else {
             HitDisable();
         }
@@ -331,13 +321,9 @@ void ccModelHit::HitEnable(int t)
         MultiplexEntryCheck();
         hitSW = 1;
         next = 0;
-        if (!ccModelHitTop) {
-            ccModelHitTop = this;
-        }
+        if (!ccModelHitTop) { ccModelHitTop = this; }
 
-        if (ccModelHitTail) {
-            ccModelHitTail->next = this;
-        }
+        if (ccModelHitTail) { ccModelHitTail->next = this; }
 
         ccModelHitTail = this;
         ccModelHitEntryNum++;
@@ -354,9 +340,7 @@ void ccModelHit::HitDisable()
         pp = ccModelHitTop;
         if (pp == this) {
             ccModelHitTop = next;
-            if (!next) {
-                ccModelHitTail = 0;
-            }
+            if (!next) { ccModelHitTail = 0; }
         }
         else {
             while (pp->next != this) {
@@ -364,9 +348,7 @@ void ccModelHit::HitDisable()
             }
 
             pp->next = next;
-            if (ccModelHitTail == this) {
-                ccModelHitTail = pp;
-            }
+            if (ccModelHitTail == this) { ccModelHitTail = pp; }
         }
 
         next = 0;

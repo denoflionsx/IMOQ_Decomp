@@ -3106,6 +3106,13 @@ source line. Fourteen enemy routines do the same for a weapon controller's
 All 32 routines emit every retail row address in order. Their compiler objects
 retain every byte of the original build's type and function records.
 
+The character-hit and model-hit registration helpers keep their guarded
+head and tail updates on the condition lines. Both removal helpers do the
+same for tail repairs, and `ccCharHit::SetHitSW` keeps its enable call with
+the branch. These five functions reproduce all 58 retail row addresses
+without changing list traversal, unlink structure or inline calls. Relative
+source-line spacing remains different.
+
 Both `ccStream::GetCCSAdrs` overloads and `GetCCSAdrsNE` return the matching
 stream on the comparison's source line. All three reproduce the retail row
 addresses, columns and relative lines. The name searches use `strcmp(...) == 0`,
