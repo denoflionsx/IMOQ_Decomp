@@ -6925,6 +6925,10 @@ integration, initializer fallbacks sat ahead of their owning functions and strin
 placeholders kept their pool positions as those definitions moved to source.
 The unit owns its GCMN `.bss`, which holds the constructor's zero-vector initializer.
 
+`GetEditDungeonPtr` keeps its successful table return with the event-number
+guard. Its eight row addresses and relative source lines match retail,
+preserving the outer event-ID gate and array-derived loop bound.
+
 The position, palette, matrix-angle, room-light setup, and gimmick registration
 helpers are inferred inline APIs; their names are ours. The default distant-light
 constructor's inline definition is kept separate from the shared class declaration.

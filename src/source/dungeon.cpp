@@ -5706,9 +5706,7 @@ EDITDUNGEON* GetEditDungeonPtr(int val)
 
     if (val) {
         for (i = 0; i < sizeof(EditDungeon) / sizeof(EditDungeon[0]); i++) {
-            if (val == EditDungeon[i].evNumber) {
-                return &EditDungeon[i];
-            }
+            if (val == EditDungeon[i].evNumber) { return &EditDungeon[i]; }
         }
     }
 
