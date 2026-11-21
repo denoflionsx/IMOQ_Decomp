@@ -383,9 +383,7 @@ kyviaGomora::kyviaGomora()
 
 kyviaGomora::~kyviaGomora()
 {
-    if (clump) {
-        delete clump;
-    }
+    if (clump) { delete clump; }
 
     delete anm;
     delete anmw;

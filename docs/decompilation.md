@@ -2640,6 +2640,10 @@ spacing still differs; only line-table sections change.
 guard inside the 60-entry loop. All six retail row addresses match, preserving
 the loop and destructor calls. Relative source-line spacing still differs;
 native sections remain unchanged.
+`kyviaGomora::~kyviaGomora` keeps its optional clump deletion with the null
+guard too. All six retail row addresses match, preserving both animation deletions
+and base destruction. Relative source-line spacing still differs; native sections
+remain unchanged.
 `ccGoblinSummonsElement::~ccGoblinSummonsElement` likewise keeps its optional
 star-table deletion with the null guard. All 11 retail row addresses match,
 preserving particle cleanup, both array-destructor callbacks and base destruction.
