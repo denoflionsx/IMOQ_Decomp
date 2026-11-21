@@ -231,6 +231,12 @@ the compiler objects or native ELF. Vtables keep their `.vtables` section,
 and the comparison link preserves the unlinked objects' GP-relative addends
 and explicit imports of `_gp`.
 
+The boss 02 and slave constructors share the `"x21"` CCS-name literal.
+Retail calls this object `@1132`; the reference symbol-name map restores
+that private name from the extraction label `boss02CcsName`. This lets
+objdiff pair it with the compiler's literal by contents while preserving
+the native local symbol and both retail address pairs.
+
 Retail aligns every small-data object to at least four bytes: `spcOpnCnt`, a `short`,
 sits two bytes past the six-byte `DamActuTbl` that precedes it. MWCC gives such an
 object its natural alignment, so the ELF adapter raises `.sdata` sections to four when
