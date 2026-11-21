@@ -221,9 +221,8 @@ void ccThBoss05(ccTscb* tscb)
         bs->Main();
     } while (!bs->CheckExit());
     tscb->param[0] = 1;
-    for (;;) {
+    for (;;)
         tscb->Breath(1);
-    }
 }
 
 ccBoss05::ccBoss05()
