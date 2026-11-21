@@ -137,9 +137,7 @@ void ccChgate::gateAnm()
             gateSw++;
         }
 
-        if (seCnt++ == 30) {
-            ccSeOn3D(0x47, pos);
-        }
+        if (seCnt++ == 30) { ccSeOn3D(0x47, pos); }
         break;
     case 3:
         anm1->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF("ANM_xmgtcir3", 0), 0);
