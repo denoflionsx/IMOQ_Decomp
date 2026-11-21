@@ -332,7 +332,8 @@ unsigned char* ccNavi::SetRouteL2L(unsigned char* rt, int startJCT, int goalJCT)
             }
 
             if (l1 == l2) {
-                return SetRouteMainLine(rt, l1, startJCT, goalJCT);
+                rt = SetRouteMainLine(rt, l1, startJCT, goalJCT);
+                return rt;
             }
         }
     }

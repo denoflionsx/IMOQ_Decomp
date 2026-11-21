@@ -348,6 +348,12 @@ route-byte stores from the pointer return by one empty line. Both reproduce
 all five row addresses, columns and relative source lines. Their instructions,
 function records and the unit's type-order counts remain unchanged.
 
+`SetRouteL2L` stores the successful main-line builder's result in its existing
+`rt` parameter before returning it. The separate return supplies retail's
+missing stop after the call, completing all nineteen row addresses without
+changing instructions or function records. One type definition returns to
+its original index; relative type-order counts are unchanged.
+
 The navigation heuristic reads neighboring cells in its byte buffer. Its
 negative one-cell and one-column offsets fold to bases one and 256 bytes
 before `buf`. GCMN's relocation overrides retain retail's buffer target
