@@ -2444,6 +2444,10 @@ source-line spacing remains different.
 The boss06 blur callback likewise keeps its angle-wrap subtraction with the
 guard, followed by the saved rotation and a gap before the sine calculation.
 All nine retail row addresses and relative source lines match.
+`ccBoss06::OnThinkChase` keeps its conditional sound call with the counter
+guard. All 25 retail row addresses match, preserving the enclosing after-image
+block, target checks and both chase states. Relative source-line spacing remains
+different; only line-table sections change in the compiler object.
 `ccBoss03BlurParamCB` uses the same short angle-wrap guard, with no gap between
 the static angle declaration and its increment. All nine retail row addresses
 and relative source lines match, preserving static initialization and both sine

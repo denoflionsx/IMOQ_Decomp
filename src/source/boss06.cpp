@@ -615,9 +615,7 @@ void ccBoss06::OnThinkChase()
         SetBlendTypeAfterImage(1);
         EntryAfterImage(0);
         SetBlendTypeAfterImage(0);
-        if (cnt == 1) {
-            ccSeOn3D(0xE0, pos);
-        }
+        if (cnt == 1) { ccSeOn3D(0xE0, pos); }
     }
 
     switch (actProccess) {
