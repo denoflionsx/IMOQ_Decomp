@@ -2451,6 +2451,9 @@ different; only line-table sections change in the compiler object.
 `ccBoss07::OnThinkChase` uses the same short sound-call guard and also reproduces
 all 25 retail row addresses. Its after-image block, target-state tracking and
 area-validity test remain unchanged; relative source-line spacing still differs.
+`ccBoss03::OnThinkDash` uses the same short sound-call layout and reproduces
+all 25 retail row addresses. Its state fallthrough, after-image entry and
+movement calculations remain unchanged; relative source-line spacing differs.
 `ccBoss03BlurParamCB` uses the same short angle-wrap guard, with no gap between
 the static angle declaration and its increment. All nine retail row addresses
 and relative source lines match, preserving static initialization and both sine

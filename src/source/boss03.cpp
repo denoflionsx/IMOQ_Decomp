@@ -1724,9 +1724,7 @@ void ccBoss03::OnThinkDash()
     case 1:
         if ((actCount & 3) == 3) {
             EntryAfterImage(&m_eai);
-            if (actCount == 6) {
-                ccSeOn3D(0x39, pos);
-            }
+            if (actCount == 6) { ccSeOn3D(0x39, pos); }
         }
 
         if (actCount > 120) {
