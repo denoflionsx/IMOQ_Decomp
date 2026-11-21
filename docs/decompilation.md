@@ -2703,6 +2703,10 @@ change.
 unread-message return. All ten retail row addresses match, preserving the
 normal/parody thread-table selection and nested thread/message scan. Relative
 source-line spacing still differs; only line-table sections change.
+`ccBBSMsgObj::GetLineText` advances the delimiter pointer and records the next
+line start with `start = ++tmp`. All 12 retail row addresses match, preserving
+the NUL-delimited scan, line counter and returned pointer. Relative source-line
+spacing still differs; native sections and type-order metrics remain unchanged.
 `ccBossEffMeteoriteMissile::~ccBossEffMeteoriteMissile` keeps consecutive short
 guards for both clumps and its animation array. All 15 retail row addresses match,
 preserving the animation-array callback, nine remaining array deletions and base

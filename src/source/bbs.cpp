@@ -1083,8 +1083,7 @@ char* ccBBSMsgObj::GetLineText(int line)
     while (i != line) {
         if (*tmp == 0) {
             i++;
-            tmp++;
-            start = tmp;
+            start = ++tmp;
         }
         else {
             tmp++;
