@@ -23632,9 +23632,7 @@ static char* menuFaceCcsList[38] = {
 // Character 0 uses row 18 until the player colour is chosen
 static char** ccCheckMenuFaceName(int num)
 {
-    if (num == 0 && !saveData->plcol) {
-        num = 18;
-    }
+    if (num == 0 && !saveData->plcol) { num = 18; }
 
     return &menuFaceCcsList[num * 2];
 }
@@ -23648,9 +23646,7 @@ static char** ccCheckMenuFaceNameParty(int num)
         return 0;
     }
 
-    if (id == 0 && !saveData->plcol) {
-        id = 18;
-    }
+    if (id == 0 && !saveData->plcol) { id = 18; }
 
     return &menuFaceCcsList[id * 2];
 }
@@ -23660,18 +23656,13 @@ int ccGetParamColor(int n0, int n1)
 {
     int col;
 
-    if (n0 > 990) {
-        n0 = 990;
-    }
+    if (n0 > 990) { n0 = 990; }
 
-    if (n1 > 990) {
-        n1 = 990;
-    }
+    if (n1 > 990) { n1 = 990; }
 
     if (n0 > n1) {
         col = 20;
-    }
-    else if (n0 < n1) {
+    } else if (n0 < n1) {
         col = 23;
     }
     else {

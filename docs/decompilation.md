@@ -381,6 +381,13 @@ relative source lines. The unit retains its instructions, data and function
 records. One type definition moves away from its original index; all relative
 type-order counts and the complete declaration graph are unchanged.
 
+The two menu face-name helpers keep their colour-fallback assignments on
+the guards' source rows. `ccGetParamColor` does the same for its clamps and
+joins the first closing brace with the following `else if`. All three
+address tables match retail, covering 21 rows. Code, data and function
+records are unchanged. One more type definition has its retail index;
+relative type order is unchanged, and relative source-line spacing differs.
+
 The skill cost check, three request-result setters, damage wrapper and
 `_ccSkillCheckType` keep their short returns and writes on the guards'
 source rows. Their six address tables match retail, covering 36 rows.
