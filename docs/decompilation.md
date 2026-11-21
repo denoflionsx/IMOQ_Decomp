@@ -2640,6 +2640,10 @@ full-definition subsequences each gain one entry.
 null guard. All 42 retail row addresses match, preserving slot selection,
 random-call order, both spline-time resets, spline setup and one-time sound.
 Relative source-line spacing still differs; only line-table sections change.
+`ccEnemy::selectAttack` keeps the no-eligible-skill return with its count
+guard. All 59 retail row addresses match, preserving condition overrides,
+interrupt priority, weighted selection and attack assignments. Relative
+source-line spacing still differs; only line-table sections change.
 `ccBossEffMeteoriteMissile::~ccBossEffMeteoriteMissile` keeps consecutive short
 guards for both clumps and its animation array. All 15 retail row addresses match,
 preserving the animation-array callback, nine remaining array deletions and base

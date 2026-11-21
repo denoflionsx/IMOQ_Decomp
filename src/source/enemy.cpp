@@ -1578,9 +1578,7 @@ unsigned char ccEnemy::selectAttack()
         return 1;
     }
 
-    if (!lsnum) {
-        return 0;
-    }
+    if (!lsnum) { return 0; }
 
     for (i = 0; i < skillNum; i++) {
         lst = &skillList[i];
