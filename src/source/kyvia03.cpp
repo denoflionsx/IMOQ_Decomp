@@ -619,9 +619,7 @@ static int DroppedSysCount()
 void ccBossKyvia03::Think()
 {
     AFcou++;
-    if (AFcou > AFtiming) {
-        AFcou = 0;
-    }
+    if (AFcou > AFtiming) { AFcou = 0; }
 
     CheckDiscMove();
     switch (actNum) {

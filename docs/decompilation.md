@@ -1419,6 +1419,11 @@ wrapper. Unused definitions alone do not reproduce retail's argument order.
 It preserves the double-precision HP calculation and the caller's retail local
 records.
 
+`ccBossKyvia03::Think` keeps its counter reset with the timing guard.
+All ten retail row addresses match, preserving the counter increment,
+disc-movement check and action switch. Relative source-line spacing still
+differs; only line-table sections change.
+
 `ccChgate::gateAnm` keeps its delayed sound call with the counter guard.
 All twenty-three retail row addresses match, preserving animation states,
 frame-end handling and the existing stream and animation APIs. Relative
