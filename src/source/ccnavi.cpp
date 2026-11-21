@@ -358,17 +358,16 @@ unsigned char* ccNavi::SetRouteMainLine(unsigned char* rt, int num, int start, i
     int k;
 
     line = naviMainLineTbl[num];
-    j = line[line[2] * 2 + 3];
-    k = line[2] * 2 + 4;
+    k = line[2];
+    j = line[k * 2 + 3];
+    k = k * 2 + 4;
     f = 0;
     for (i = 0; i < j; i++, k++) {
         if (start == line[k]) {
             goto found;
         }
 
-        if (goal == line[k]) {
-            f = 1;
-        }
+        if (goal == line[k]) { f = 1; }
     }
 
     CC_HALT()

@@ -414,6 +414,12 @@ the success block's closing-brace line. This reproduces all twenty-five
 retail row addresses. Instructions, data, function records and type-order
 counts are unchanged; relative source-line spacing still differs.
 
+`SetRouteMainLine` reads the header count into `k` before indexing the
+junction list and advancing past the header. The goal test and its flag
+assignment share a source row. This reproduces all 23 retail row addresses
+without changing instructions, data, function records or type-order counts.
+Relative source-line spacing still differs.
+
 `CheckDistMainLine` returns on the equal-endpoint guard's source row. It
 reads the header count into `j` before doubling it and advancing past the
 four-byte header. This supplies the missing stop on the shift and removes
