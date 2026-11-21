@@ -3122,6 +3122,10 @@ differs; native sections and type-order metrics remain unchanged.
 matched character-hit sibling. All four retail row addresses match, preserving
 model-hit deregistration and destructor deletion handling. Relative source-line
 spacing still differs; native sections and type-order metrics remain unchanged.
+`ccMask::~ccMask` keeps secondary-sprite deletion with its null guard on
+one line. All four retail row addresses, columns and relative source lines
+match, preserving both native null checks and conditional deallocation.
+Native sections and type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

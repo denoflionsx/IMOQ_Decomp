@@ -851,9 +851,7 @@ ccMask::ccMask(int m, int ms)
 
 ccMask::~ccMask()
 {
-    if (msp) {
-        delete msp;
-    }
+    if (msp) { delete msp; }
 }
 
 static inline ccDma* PacketTopS(ccSprite* s, ccLayer* l)
