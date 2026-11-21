@@ -222,9 +222,7 @@ void ccLattice::SendPacket()
 void ccLattice::SetPos(float* pos, int number)
 {
     sceVu0CopyVector(vertex[head].pos[number], pos);
-    if (nFlag) {
-        sceVu0CopyVector(vertex[tail].pos[number], pos);
-    }
+    if (nFlag) { sceVu0CopyVector(vertex[tail].pos[number], pos); }
 }
 
 void ccLattice::NextVertex()

@@ -2586,6 +2586,10 @@ inside the nonnegative-lifetime test. All six retail row addresses match,
 preserving the post-decrement and unconditional virtual draw. Relative source-line
 spacing still differs; native sections remain unchanged. Three more type entries
 and two more full definitions retain their original indices.
+`ccLattice::SetPos` keeps its optional tail-position copy with the `nFlag` guard.
+All five retail row addresses match, preserving the unconditional head update,
+vertex indexing and vector-copy API. Relative source-line spacing still differs;
+only line-table sections change.
 `ccEnemyBreath::setBreath` combines visibility, transparency and animation-count
 eligibility into one short-circuit guard. All six retail row addresses match,
 preserving check order and the existing `entryPart` inline expansion. Relative
