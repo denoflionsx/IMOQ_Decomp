@@ -1819,6 +1819,10 @@ labeled pragma.
 and reproduces all 14 row addresses; relative source-line spacing remains
 different.
 
+`ccObj::SetRenderState` keeps the nullable-model guard and its forwarding call
+on one row. The existing inline `ccModel::SetRenderState` expansion then reproduces
+the retail row addresses and relative source-line spacing.
+
 `ccCam` has an empty destructor: libcc3d keeps its weak `__dt__5ccCamFv` copy.
 `ccStream::~ccStream` null-checks the camera both explicitly and inside `delete`, which
 only an inline destructor produces. With the destructor visible to every unit, both

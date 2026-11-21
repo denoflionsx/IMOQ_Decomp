@@ -2225,9 +2225,7 @@ void ccObj::SetModel(ccModel* model)
 
 void ccObj::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 {
-    if (model) {
-        model->SetRenderState(state, value);
-    }
+    if (model) { model->SetRenderState(state, value); }
 }
 
 void ccPart::Init(ccPartChunk* chunk)
