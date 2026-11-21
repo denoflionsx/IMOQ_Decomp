@@ -33,9 +33,7 @@ ccLattice::ccLattice(int n, int c)
 
 ccLattice::~ccLattice()
 {
-    if (packetTop) {
-        delete packetTop;
-    }
+    if (packetTop) { delete packetTop; }
 }
 
 void ccLattice::Init(int n, int c)
