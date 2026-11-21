@@ -786,9 +786,7 @@ void ccEffectCtrl::MainStr()
     alp = ccLayer::GetActive();
     for (i = 0; i < 50; i++) {
         if (eff[i].status) {
-            if (eff[i].layer) {
-                ccLayer::active = eff[i].layer;
-            }
+            if (eff[i].layer) { ccLayer::active = eff[i].layer; }
 
             eff[i].MainStr();
         }

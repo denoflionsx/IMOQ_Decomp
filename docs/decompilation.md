@@ -6874,6 +6874,11 @@ index, whereas a by-value float is preloaded into `$f20` for index 17.
 
 ### Effect controller integration
 
+`ccEffectCtrl::MainStr` keeps the optional layer assignment with its guard.
+All ten retail row addresses match, preserving effect iteration and the saved
+active-layer restoration. Relative source-line spacing remains different;
+only line-table sections change in the compiler object.
+
 `source/effect.cpp` links from C++. Allocation callers inline
 `ccEffectCtrl::NewEffect` directly: an auto-inlined `ccNewEffect` does not expand
 the nested member, and retail hoists the controller pointer as the inline's `this`.
