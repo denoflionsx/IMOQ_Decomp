@@ -3675,9 +3675,7 @@ int WORLD_MAN::ShowMap()
     case 1:
         if (eventAreaNumber) {
             info = FindEventAreaInfo(eventAreaNumber);
-            if (info->model == 1) {
-                return 1;
-            }
+            if (info->model == 1) { return 1; }
         }
 
         world->ShowMap();

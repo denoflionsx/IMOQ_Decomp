@@ -2683,6 +2683,10 @@ spacing still differs; native sections remain unchanged.
 All 16 retail row addresses match, preserving the unsigned `0x40` increment,
 `0x8000` cap, direction conversion, movement and collision-attribute query.
 Relative source-line spacing still differs; only line-table sections change.
+`WORLD_MAN::ShowMap` keeps the event-area model early return with its guard.
+All ten retail row addresses match, preserving the inlined area lookup and
+world/dungeon map dispatch. Relative source-line spacing still differs; only
+line-table sections change.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table
