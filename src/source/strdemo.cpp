@@ -1347,9 +1347,8 @@ static void Func_str9001(ccTscb* tscb)
     tscb->Breath(1);
     delete ectrl;
     ccDeleteThread(tscb);
-    for (;;) {
+    for (;;)
         tscb->Breath(1);
-    }
 }
 
 static void Func_str9000(ccTscb* tscb)

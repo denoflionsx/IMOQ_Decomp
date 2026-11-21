@@ -2755,6 +2755,11 @@ request. All 23 retail row addresses match, preserving thread flags, parameter
 reads, block-size validation, clipped CD reads and request completion. Relative
 source-line spacing still differs; native sections and type-order metrics remain
 unchanged.
+`Func_str9001` uses a two-line single-statement final wait loop. All 14
+retail row addresses match, preserving effect-controller allocation and setup,
+event processing, frame updates, cleanup and thread-deletion order. Relative
+source-line spacing still differs; native sections and type-order metrics remain
+unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
