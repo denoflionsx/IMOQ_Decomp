@@ -6563,9 +6563,7 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, int size)
     if (charType & 0x60) {
         float s = 0.0f;
 
-        if (size < 0) {
-            size = ccCheckObjectSize(ch);
-        }
+        if (size < 0) { size = ccCheckObjectSize(ch); }
 
         switch (size) {
         case 4:

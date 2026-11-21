@@ -2363,6 +2363,11 @@ with the corresponding guards. `FadeInOut` joins both `else` boundaries,
 and `FadeOut` joins its final `else`. Together with the short return in
 `effCheckAttributeGuardEntry`, all 29 retail row addresses match; the latter
 lookup, `FadeOut` and `FadeInOut` also reproduce relative source lines.
+The size-based `effResistantShield` overload keeps its fallback object-size
+lookup with the negative-size guard. All 35 retail row addresses match,
+preserving character-type branches, vector setup and the scale-based creation
+API. Relative source-line spacing remains different; only line-table sections
+change in the compiler object.
 `ccGameOverNoise::StretchTV_X` and `StretchTV_Y` keep the minimum-step
 assignment with its zero guard. Their 30 retail row addresses match, preserving
 the separate state transitions, flash calls and view-frame calculations.
