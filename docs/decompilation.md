@@ -3056,6 +3056,13 @@ lookup, degree-to-radian conversion, direction transformation and alpha storage.
 Relative source-line spacing still differs; native sections remain unchanged.
 Type-entry and definition exact-index counts each decrease by one; their
 subsequence counts, variable-owned type ordering and reference graphs stay fixed.
+`sceVu0InversMatrix2` keeps pivot-row selection with its magnitude guard
+on one line. All 63 retail row addresses match, preserving matrix indexing,
+floating-point comparisons, row swaps, normalization and elimination. Relative
+source-line spacing still differs; native sections remain unchanged. Type-entry
+and definition subsequences decrease by two and three, while their exact-index
+counts each gain two. Variable-owned type subsequences lose one and exact-index
+matches gain one; type definitions and reference graphs remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

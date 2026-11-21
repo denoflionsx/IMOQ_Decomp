@@ -3918,9 +3918,7 @@ void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2)
     for (c = 0; c < 4; c++) {
         rowMax = c;
         for (r = c + 1; r < 4; r++) {
-            if (ccAbs(m1[c][r]) > ccAbs(m1[c][rowMax])) {
-                rowMax = r;
-            }
+            if (ccAbs(m1[c][r]) > ccAbs(m1[c][rowMax])) { rowMax = r; }
         }
 
         if (m1[rowMax][c] == 0.0f) {
