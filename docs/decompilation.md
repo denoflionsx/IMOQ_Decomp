@@ -2447,9 +2447,9 @@ the existing `SetDispPos` inline API. This accounts for both stores sharing
 one retail row. All 31 row addresses match; the two `DispMsg` overloads also
 reproduce their relative source lines with the joined `else` layout.
 `ccScrollBar::SetRange` assigns the range difference inside its condition.
-All seven retail row addresses are present, with one extra row at the branch
-past the full-length case. Joining the `else` to the closing brace leaves
-that extra row unchanged.
+Two-line single-statement branches reproduce all seven retail row addresses,
+preserving the full-length case and proportional integer calculation. Relative
+source-line spacing still differs; only line-table sections change.
 The fountain lookup and both `ccCheckActiveObject` overloads keep each early
 return with its guard. All 34 retail row addresses match across these three
 functions; the fountain lookup also reproduces the relative source lines.
