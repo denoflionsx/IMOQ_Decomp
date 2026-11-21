@@ -743,8 +743,7 @@ static int copy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, uns
         memcpy(pd0, ps0, s0);
         memcpy(pd0 + s0, ps1, d0 - s0);
         memcpy(pd1, ps1 + d0 - s0, s1 - (d0 - s0));
-    }
-    else {
+    } else {
         memcpy(pd0, ps0, s0);
         memcpy(pd0 + s0, ps1, s1);
     }
@@ -1517,8 +1516,7 @@ static int cpy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, unsi
         memcpy(pd0, ps0, s0);
         memcpy(pd0 + s0, ps1, d0 - s0);
         memcpy(pd1, ps1 + d0 - s0, s1 - (d0 - s0));
-    }
-    else {
+    } else {
         memcpy(pd0, ps0, s0);
         memcpy(pd0 + s0, ps1, s1);
     }

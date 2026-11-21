@@ -1960,6 +1960,8 @@ The video decoder's delete routine and the input buffer's `viBufBeginPut`
 also match under this comparison. In `viBufBeginPut`, the rows separate the
 semaphore wait, the free-region calculation, the writable-region calculation
 and the split into one or two writable spans.
+The two ring-buffer copy helpers, `copy2area` and `cpy2area`, each match
+all seventeen retail debugger stops and their relative source lines.
 
 The stream-demo particle classes `ccStrPart` and `ccPartCreate` have empty
 destructors and default `Ctrl` methods that return one. Each body occupies
@@ -2533,6 +2535,10 @@ word-copy function taking the tag by array reference accounts for the missing
 writing that word to the packet reproduces the last of the function's 28 row
 addresses. All 390 file-scope type entries and their reference targets match
 when compared independently of emission order.
+
+In `ccSprite::SetPrim`, primitive types 0 and 4 share one GIF tag across a
+batch. The other six types allocate a tag per primitive. The division between
+those cases reproduces the relative source lines at all 52 retail stops.
 
 `filelib.cpp` records three live 64-byte buffers and a fourth `char[64]` with
 no surviving reference. The delete and conflict checks each build an uppercase

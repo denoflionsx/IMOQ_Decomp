@@ -116,7 +116,7 @@ Across all 215 files, the same declaration mappings preserve all 18,068 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 2,536 of 4,397 line tables. Of those, 650 also
+All row addresses agree in 2,536 of 4,397 line tables. Of those, 653 also
 reproduce every column and the spacing between source lines. Forty-five tables
 match byte for byte. They cover the `TOBJ` constructor and destructor, nine
 `EVENTAREA` methods, all nine `EVENTAREAB0` methods, `ccFellow::Brains`,
@@ -135,9 +135,9 @@ original order, including each site's address and relocation type.
 All 125,789 sites with defined retail targets reference the same section and
 symbol base address. The remaining 44 references encode 22 instruction pairs.
 Each pair resolves to the original target offset in the assembled VU program.
-Every target also has the retail size, type and visibility. At 89,468 sites
-its name and binding both agree. Another 36,343 sites differ only in a
-compiler-assigned number in the target name and 22 only in binding.
+Every target also has the retail size, binding, type and visibility. At
+89,490 sites the target name agrees exactly. The remaining 36,343 names
+differ only in a compiler-assigned number.
 Startup loads its stack address, stack size and heap size from the linker.
 The native and GNU builds pass the configured values to the EE kernel.
 Both linkers use `_align_segment` for the segment ends and place `end` and

@@ -144,6 +144,7 @@ void ccSprite::SetPrim(int m, int t)
             nreg = 8;
             packetSize = m * (nreg + 1) + 1;
             break;
+        // These primitives share one GIF tag across the batch.
         case 0:
             ctrl = 1;
             tag[0] = ccSpriteGIFtagTF[0];
@@ -164,9 +165,8 @@ void ccSprite::SetPrim(int m, int t)
 
 static inline ccLayer* LayerOf(ccSprite* s)
 {
-    ccLayer* l;
+    ccLayer* l = s->layer;
 
-    l = s->layer;
     if (!l) {
         l = ccLayer::GetActive();
     }
