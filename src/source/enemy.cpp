@@ -1483,9 +1483,7 @@ unsigned char ccEnemy::checkSkillRange(ccChar* ch, float range)
             s0->pos1[2] = 0.0f;
             s0->pos1[3] = 1.0f;
             s0->dist = sqrtf(sceVu0InnerProduct(s0->pos1, s0->pos1));
-            if (s0->dist < range) {
-                ret = 1;
-            }
+            if (s0->dist < range) { ret = 1; }
         }
     }
 

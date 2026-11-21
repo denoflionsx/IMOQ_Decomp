@@ -2695,6 +2695,10 @@ Relative source-line spacing still differs; only line-table sections change.
 guard. All 14 retail row addresses match, preserving the five-root scan,
 virtual `CheckExit` and `Order(3)` calls, and selected-index return. Relative
 source-line spacing still differs; only line-table sections change.
+`ccEnemy::checkSkillRange` keeps its in-range result flag with the distance
+guard. All 18 retail row addresses match, preserving the dead/self checks,
+planar distance calculation, scratchpad allocation and reset, and local `S0`
+type. Relative source-line spacing still differs; only line-table sections change.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table
