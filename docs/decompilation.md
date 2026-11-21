@@ -5692,6 +5692,11 @@ constant arguments.
 
 ### Saved games, inventory, and town trades
 
+The save-system constructor and `LoadInfoPrevReq` separate `InitInfo` from
+the request-state stores. `InitInfo` groups the current and previous records,
+and `SetSpcBaseMsg` leaves a gap before the loop's first store. All four
+functions reproduce their complete relative line tables.
+
 `fetbl` owns the fountain equipment ordering data: ten recorded signed-short
 arrays containing 610 IDs, followed by the ten-entry category lookup. Each
 array is a permutation of its ID range; `feTbl3` retains its longer

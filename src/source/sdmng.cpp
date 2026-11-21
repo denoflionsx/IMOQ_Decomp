@@ -124,6 +124,7 @@ static double DroppedDouble(double a, double b)
 ccSaveSys::ccSaveSys()
 {
     InitInfo();
+
     port = 0;
     fileNum = 0;
     result = 4;
@@ -143,6 +144,7 @@ void ccSaveSys::InitInfo()
         info[i].parodyFlag = 0;
         info[i].sum = 0;
         info[i].playtime = 0;
+
         infoPrev[i].status = 0;
         infoPrev[i].level = 0;
         infoPrev[i].clearFlag = 0;
@@ -220,6 +222,7 @@ void ccSaveSys::LoadInfoReq(int pn)
 void ccSaveSys::LoadInfoPrevReq(int pn)
 {
     InitInfo();
+
     proccess = 4;
     result = 4;
     operate = 2;
@@ -1654,6 +1657,7 @@ void ccSaveData::SetSpcBaseMsg()
     ccCharBaseParam* base;
 
     for (i = 1; i < 18; i++) {
+
         base = &spcParam[i].base;
         base->msg = spcMsgTbl[i];
     }
