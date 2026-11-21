@@ -3036,6 +3036,11 @@ Relative source-line spacing still differs; only line-table sections change.
 fight-mode guard on one line. All 46 retail row addresses match, preserving
 the two effect-data scopes, target selection, player locking and fade handling.
 Relative source-line spacing still differs; only line-table sections change.
+`ccEnemyG::ccEnemyG` keeps the optional gold-mode initialization call with
+its guard on one line. All 78 retail row addresses match, preserving enemy-ID
+classification, material changes, weapon and dust controllers, skill weights
+and deletion callback. Relative source-line spacing still differs; native
+sections and type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

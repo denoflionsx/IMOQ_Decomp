@@ -244,9 +244,7 @@ ccEnemyG::ccEnemyG(ccEntry* ent)
         break;
     }
 
-    if (goldFlag) {
-        checkGold();
-    }
+    if (goldFlag) { checkGold(); }
 
     wc = 0;
     switch (eneType) {
