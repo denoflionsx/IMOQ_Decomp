@@ -1003,13 +1003,9 @@ void kyviaGomora::Think()
 
 void kyviaGomora::TargetSetting()
 {
-    if (StopMoveCount == 150) {
-        targetChar = RndTarget();
-    }
+    if (StopMoveCount == 150) { targetChar = RndTarget(); }
 
-    if (!timeFlg) {
-        timeFlg = 1;
-    }
+    if (!timeFlg) { timeFlg = 1; }
 }
 
 void kyviaGomora::ActionEnd()
@@ -1280,13 +1276,9 @@ void kyviaGomora::FadeGomora()
 void kyviaGomora::SwitchActionPattern()
 {
     if (!state) {
-        if (TmpAtkFlg) {
-            AtkFlg = TmpAtkFlg;
-        }
+        if (TmpAtkFlg) { AtkFlg = TmpAtkFlg; }
 
-        if (AtkFlg) {
-            ChangeAction(3, 0, 4);
-        }
+        if (AtkFlg) { ChangeAction(3, 0, 4); }
     }
 }
 
