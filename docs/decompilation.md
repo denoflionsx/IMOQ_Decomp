@@ -2907,6 +2907,10 @@ match, preserving particle setup and conditional camera shake. Native sections
 remain unchanged; relative source-line spacing still differs. Type-entry and
 full-definition subsequences each decrease by two; other type-order metrics,
 type definitions and reference graphs remain unchanged.
+`ccBossAfterImageEx::Init` uses a two-line single-statement first-frame
+branch. All 23 retail row addresses match, preserving animation seeking and
+fallback, blend selection, entry copying and transform setup. Relative source-line
+spacing still differs; native sections and type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

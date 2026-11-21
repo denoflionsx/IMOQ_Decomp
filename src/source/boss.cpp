@@ -162,9 +162,8 @@ void ccBossAfterImageEx::Init(ccAnm* l_anm, float* p, float* d, ENTRYAFTERIMAGE_
     Release();
     m_bDrawing = 1;
     anm->SetAnm(l_anm->anmChunk, 0);
-    if (l_anm->frameNow == 0) {
+    if (l_anm->frameNow == 0)
         anm->AnimateForward();
-    }
     else {
         anmEnd = anm->_AnimateFrame(l_anm->frameNow << 8);
         if (anmEnd) {
