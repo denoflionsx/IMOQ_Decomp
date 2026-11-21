@@ -3173,6 +3173,10 @@ preserving input tests, reset gating and change-state progression. Relative
 source-line spacing still differs; native sections remain unchanged. Type-entry
 and definition subsequences each lose one; exact-index counts, variable-owned
 type ordering and reference graphs stay fixed.
+`ccAnm::HitEnable()` keeps the direct hit-enable calls with compact
+guards, combining the object-model and model-hit null checks. All 12 retail
+row addresses match, preserving index traversal and zero-type hit enabling.
+Relative source-line spacing still differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
