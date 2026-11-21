@@ -2690,6 +2690,10 @@ sections change.
 slave animation selection. All 19 retail row addresses match, preserving
 animation names, transform setup, HP restoration and state initialization.
 Relative source-line spacing still differs; native sections remain unchanged.
+`ccBoss08Root::ccBoss08Root` uses two-line single-statement branches for
+its random animation-table choice. All 14 retail row addresses match,
+preserving base parameters, allocation and virtual state initialization order.
+Relative source-line spacing still differs; only line-table sections change.
 `ccBossEffMeteoriteMissile::~ccBossEffMeteoriteMissile` keeps consecutive short
 guards for both clumps and its animation array. All 15 retail row addresses match,
 preserving the animation-array callback, nine remaining array deletions and base

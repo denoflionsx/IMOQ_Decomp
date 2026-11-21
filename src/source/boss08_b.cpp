@@ -1995,12 +1995,10 @@ int ccBoss08_b::EntryRoot()
 ccBoss08Root::ccBoss08Root()
 {
     SetBaseParam(ccGetBossParam(8), &param);
-    if (ccRand() & 1) {
+    if (ccRand() & 1)
         actAnmTbl = boss08RootAnmTblA;
-    }
-    else {
+    else
         actAnmTbl = boss08RootAnmTblB;
-    }
 
     ccsc = ccStream::GetCCSAdrs("x81");
     anm = new ccAnm;
