@@ -13602,8 +13602,7 @@ void ccMenuCtrl::ItemStatusMenuDisp()
     y = 0;
     cmnd = 0;
     for (fn = 0; fn < 3; fn++) {
-        cmnd = ccPartyManager.GetMemberChar(fn);
-        if (cmnd) {
+        if (cmnd = ccPartyManager.GetMemberChar(fn)) {
             if (y == temp[0]) {
                 break;
             }

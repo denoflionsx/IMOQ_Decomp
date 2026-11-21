@@ -2894,6 +2894,13 @@ sections and type-order metrics remain unchanged.
 for summon dispatch and deletion. All 22 retail row addresses match, preserving
 the fade state machine, frame threshold, virtual summon call and circle check.
 Relative source-line spacing still differs; only line-table sections change.
+`ccMenuCtrl::ItemStatusMenuDisp` combines member lookup with its null guard,
+as another menu member traversal does. All 20 retail row addresses match;
+native bytes, relocations and symbol attributes remain unchanged. The compiler
+renumbers 128 private objects in the raw string table; full data verification
+retains the same counts and matches. Relative source-line spacing still differs.
+Exact type-entry and definition indices each decrease by four; other type-order
+metrics, type definitions and reference graphs remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
