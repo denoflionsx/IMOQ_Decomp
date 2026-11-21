@@ -727,9 +727,7 @@ void ccFallElement::Main()
 void ccDrawElement::Main()
 {
     if (m_life >= 0) {
-        if (m_life-- == 0) {
-            m_delFlag = 1;
-        }
+        if (m_life-- == 0) { m_delFlag = 1; }
     }
 
     Draw();

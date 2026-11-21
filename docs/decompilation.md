@@ -2581,6 +2581,11 @@ still differs; only line-table sections change.
 transparency guard. All 14 retail row addresses match, preserving scale growth,
 the two matrix paths, transparency updates and the final draw. Relative source-line
 spacing still differs; native sections remain unchanged.
+`ccDrawElement::Main` keeps its lifetime-expiry flag write with the inner guard,
+inside the nonnegative-lifetime test. All six retail row addresses match,
+preserving the post-decrement and unconditional virtual draw. Relative source-line
+spacing still differs; native sections remain unchanged. Three more type entries
+and two more full definitions retain their original indices.
 `ccEnemyBreath::setBreath` combines visibility, transparency and animation-count
 eligibility into one short-circuit guard. All six retail row addresses match,
 preserving check order and the existing `entryPart` inline expansion. Relative
