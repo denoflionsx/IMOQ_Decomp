@@ -912,9 +912,8 @@ void ccPrimRadiate::createRing(sceVu0FVECTOR* mat0)
         ZERO_VECTOR(vec);
         vec[1] = 0.0f;
         vec[2] = coffs + zoffs;
-        if (!(type & 1)) {
+        if (!(type & 1))
             sceVu0ApplyMatrix(vec, bmat, vec);
-        }
 
         sceVu0ApplyMatrix(vec, mat1, vec);
         sceVu0CopyVector(lc->vert[3].pos, vec);

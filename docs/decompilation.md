@@ -2644,6 +2644,12 @@ Relative source-line spacing still differs; only line-table sections change.
 guard. All 59 retail row addresses match, preserving condition overrides,
 interrupt priority, weighted selection and attack assignments. Relative
 source-line spacing still differs; only line-table sections change.
+`ccPrimRadiate::createRing` uses an unbraced two-line guard for the second
+optional bank transform. All 53 retail row addresses match: the call retains
+its own row without an extra block-ending row. Both edge calculations, random
+calls, matrix order and alpha writes remain intact. Relative source-line spacing
+still differs; native sections remain unchanged. One more type entry retains
+its original file index.
 `ccBossEffMeteoriteMissile::~ccBossEffMeteoriteMissile` keeps consecutive short
 guards for both clumps and its animation array. All 15 retail row addresses match,
 preserving the animation-array callback, nine remaining array deletions and base
