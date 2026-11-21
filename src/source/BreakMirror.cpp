@@ -22,17 +22,11 @@ static double DroppedDouble(double a, double b)
 
 void BreakMirror::MainMirror()
 {
-    if (f == 0) {
-        SetData();
-    }
+    if (f == 0) { SetData(); }
 
-    if (f == 1) {
-        Mbreak();
-    }
+    if (f == 1) { Mbreak(); }
 
-    if (f == 2) {
-        EndData();
-    }
+    if (f == 2) { EndData(); }
 }
 
 void BreakMirror::SetStream(ccStream* Setccs, int ID)

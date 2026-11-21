@@ -2385,6 +2385,9 @@ Relative source-line spacing remains different; only line-table sections change.
 All 28 retail row addresses match, preserving model-name selection and the
 60-clump allocation loop. Relative source-line spacing remains different;
 only line-table sections change in the compiler object.
+`BreakMirror::MainMirror` keeps each state call with its guard. All six retail
+row addresses match, preserving independent checks so a call may advance the
+state before the next check. Relative source-line spacing remains different.
 `ccThEffectStr` keeps the `MainStr` call with its stop-flag guard. Its eight
 retail row addresses match while preserving thread setup, the cleanup API
 and the infinite-loop structure. Relative source-line spacing remains different.
