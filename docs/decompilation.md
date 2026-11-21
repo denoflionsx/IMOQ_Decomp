@@ -230,6 +230,11 @@ is 0x718 bytes before `mt`. Its relocation overrides preserve retail's `mt` targ
 instead of the unrelated object preceding the array. All 23 functions in
 `calc.cpp` then compare exactly against their compiler-only objects.
 
+The sequence-bank loader calls GCMN's `checkPartyMenberNum` twice to find
+party character 8. Main's symbol-name map preserves that function's retail
+name at both call sites. All 32 functions in `sndSYS.CPP` then compare
+exactly against their compiler-only objects.
+
 Dotted data entries select compiled sections; `disassemble_all` retains assembly
 references. `pad` entries describe verified zero ranges, and input-section alignment
 supplies BSS gaps. `system/system.cpp` and its included implementations form one TU.
