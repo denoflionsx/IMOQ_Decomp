@@ -1,3 +1,9 @@
+// Offset-zero entry points in the VU1 and VU0 programs.
+rom:0x3E650 reloc:MIPS_HI16 symbol:mc_SetMatrix
+rom:0x3E658 reloc:MIPS_LO16 symbol:mc_SetMatrix
+rom:0x41434 reloc:MIPS_HI16 symbol:mc0_CheckBoundingBoxShadow
+rom:0x4143C reloc:MIPS_LO16 symbol:mc0_CheckBoundingBoxShadow
+
 // DMA setup measures the VU1 block, whose end coincides with mcVu0_Top.
 rom:0x9EB0 reloc:MIPS_HI16 symbol:mcVu0_Top
 rom:0x9EB8 reloc:MIPS_LO16 symbol:mcVu0_Top

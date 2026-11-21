@@ -1,3 +1,7 @@
+// Separate VU program entry points, both at program offset zero.
+mc_SetMatrix = 0x00000000; // absolute:True
+mc0_CheckBoundingBoxShadow = 0x00000000; // absolute:True
+
 // VU1's end coincides with the VU0 transfer block's start.
 ccInitDL_dsmE = 0x001DE790; // type:label
 
