@@ -14,8 +14,8 @@ static int cdsync;
 void ccCdInit()
 {
     sceSifInitRpc(0);
-    sceCdInit(0);
-    sceCdMmode(2);
+    sceCdInit(SCECdINIT);
+    sceCdMmode(SCECdDVD);
     while (!sceSifRebootIop("cdrom0:\\IOPRP243.IMG;1")) {
     }
 
@@ -23,13 +23,13 @@ void ccCdInit()
     }
 
     sceSifInitRpc(0);
-    sceCdInit(0);
-    sceCdMmode(2);
+    sceCdInit(SCECdINIT);
+    sceCdMmode(SCECdDVD);
     sceFsReset();
     ccCd = new ccCdvd;
     ccCd->cdMode.trycount = 0;
-    ccCd->SetSpindle(1);
-    ccCd->cdMode.datapattern = 0;
+    ccCd->SetSpindle(SCECdSpinNom);
+    ccCd->cdMode.datapattern = SCECdSecS2048;
     while (!sceCdSearchFile(&ccCd->fpSound, "\\DATA\\SNDDATA.BIN;1")) {
     }
 
@@ -108,7 +108,7 @@ int ccCdStRead(unsigned int sectSize, void* buf, unsigned int breath, unsigned i
 
     for (;;) {
         status = sceCdStatus();
-        if (status != 1) {
+        if (status != SCECdStatShellOpen) {
             break;
         }
 
@@ -116,17 +116,17 @@ int ccCdStRead(unsigned int sectSize, void* buf, unsigned int breath, unsigned i
     }
 
     for (;;) {
-        ret = sceCdStRead(sectSize, (unsigned int*)buf, 1, &err);
+        ret = sceCdStRead(sectSize, (unsigned int*)buf, STMBLK, &err);
         if (ret == sectSize) {
             switch (err) {
             case -1:
-            case 0x14:
-            case 0x13:
-            case 0x30:
+            case SCECdErCUD:
+            case SCECdErNORDY:
+            case SCECdErREAD:
                 break;
-            case 1:
-            case 0x32:
-            case 0:
+            case SCECdErABRT:
+            case SCECdErEOM:
+            case SCECdErNO:
             default:
                 readlsn += sectSize;
                 return 1;
