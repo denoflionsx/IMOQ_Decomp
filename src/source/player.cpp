@@ -296,9 +296,7 @@ ccPlayer::~ccPlayer()
 
     delete anm;
     delete clump;
-    if (ghoCam) {
-        delete ghoCam;
-    }
+    if (ghoCam) { delete ghoCam; }
 
     n = ccSpcManager.CheckSpc(base->id);
     if (n != -1) {

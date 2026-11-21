@@ -2605,6 +2605,10 @@ destructor expansion. Relative source-line spacing remains different.
 guard. All ten retail row addresses match, preserving the animation and clump
 cleanup, pointer clears and model-destructor calls. Relative source-line spacing
 remains different.
+`ccPlayer::~ccPlayer` keeps its optional camera deletion with the null guard.
+All 13 retail row addresses match, preserving animation and clump deletion,
+SPC and party registry cleanup, and base destruction. Relative source-line
+spacing still differs; only line-table sections change.
 `ccGimEtc::delLight` keeps its guarded light-group removal on one line,
 and `ccDestGimEtc` does the same for each light's deletion. Their 18 retail
 row addresses match, preserving both loops, the group call and the separately
