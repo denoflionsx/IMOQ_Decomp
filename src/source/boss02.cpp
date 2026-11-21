@@ -76,9 +76,8 @@ void ccThBoss02(ccTscb* tscb)
         bs->Main();
     } while (!bs->CheckExit());
     tscb->param[0] = 1;
-    for (;;) {
+    for (;;)
         tscb->Breath(1);
-    }
 }
 
 ccBoss02::ccBoss02()
