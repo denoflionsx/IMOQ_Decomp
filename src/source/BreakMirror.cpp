@@ -67,9 +67,7 @@ void BreakMirror::SetStream(ccStream* Setccs, int ID)
     }
 
     for (i = 0; i < 60; i++) {
-        if (n > 4) {
-            n = 0;
-        }
+        if (n > 4) { n = 0; }
 
         Mirclump[i] = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF(CluName[n], 0));
         n++;

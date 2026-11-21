@@ -2377,6 +2377,10 @@ change in the compiler object.
 assignment with its zero guard. Their 30 retail row addresses match, preserving
 the separate state transitions, flash calls and view-frame calculations.
 Relative source-line spacing remains different; only line-table sections change.
+`BreakMirror::SetStream` keeps the five-model index wrap with its guard.
+All 28 retail row addresses match, preserving model-name selection and the
+60-clump allocation loop. Relative source-line spacing remains different;
+only line-table sections change in the compiler object.
 `ccThEffectStr` keeps the `MainStr` call with its stop-flag guard. Its eight
 retail row addresses match while preserving thread setup, the cleanup API
 and the infinite-loop structure. Relative source-line spacing remains different.
