@@ -2865,6 +2865,10 @@ metrics remain unchanged.
 fellow-filtering `if`. All 12 retail row addresses match, preserving party
 validation, member exclusions, message-ID lookup and all eight send arguments.
 Relative source-line spacing still differs; only line-table sections change.
+`Data_Control::CurRepeat` keeps the confirm/cancel repeat exclusion and
+zero return on one line. All 17 retail row addresses match, preserving push
+and release handling, configurable button masks and repeat timer updates.
+Relative source-line spacing still differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

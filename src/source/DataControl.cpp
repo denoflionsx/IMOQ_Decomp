@@ -804,9 +804,7 @@ unsigned char Data_Control::CurRepeat(unsigned int key)
         return 0;
     }
     else if (ccSys->pad[0].repeat & key) {
-        if (KeyIn(saveData->assignPADcancel | saveData->assignPADok, key)) {
-            return 0;
-        }
+        if (KeyIn(saveData->assignPADcancel | saveData->assignPADok, key)) return 0;
 
         m_Pushcnt++;
         if (m_Pushcnt == m_RepeatCount) {
