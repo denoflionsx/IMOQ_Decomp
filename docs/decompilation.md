@@ -320,6 +320,12 @@ The skill fall system indexes the short arrays `FallSystemLevelTbl` and
 into a two-byte negative base. GCMN's overrides retain the retail target
 names rather than naming the preceding table's last element.
 
+The landmark search returns the matching index on the same source row as
+its name test. This reproduces all six retail row addresses, columns and
+relative source lines. The unit retains its instructions, data and function
+records. One type definition moves away from its original index; all relative
+type-order counts and the complete declaration graph are unchanged.
+
 The navigation heuristic reads neighboring cells in its byte buffer. Its
 negative one-cell and one-column offsets fold to bases one and 256 bytes
 before `buf`. GCMN's relocation overrides retain retail's buffer target

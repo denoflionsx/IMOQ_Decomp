@@ -69,9 +69,7 @@ int ccNaviSearchLandmark(int name)
     int i;
 
     for (i = 1; i < landMarkNum; i++) {
-        if (name == naviMapPtr[i].name) {
-            return i;
-        }
+        if (name == naviMapPtr[i].name) { return i; }
     }
 
     return -1;
