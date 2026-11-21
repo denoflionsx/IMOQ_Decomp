@@ -314,7 +314,8 @@ void NameEntry_Control::EXMoveCur(int key, int Cur_SW)
 
     ReFlg = 0;
 retry:
-    if (CheckSpace()) {
+    FLG = CheckSpace();
+    if (FLG) {
         switch (key) {
         case -1:
             m_CurPos.Y--;
@@ -327,23 +328,18 @@ retry:
         case 2:
             m_CurPos.X--;
             ReFlg = 1;
-            if (m_CurPos.X < m_Min.X) {
-                m_CurPos.X = m_Max.X;
-            }
+            if (m_CurPos.X < m_Min.X) { m_CurPos.X = m_Max.X; }
             break;
         case 3:
             m_CurPos.X++;
             ReFlg = 1;
-            if (m_CurPos.X > m_Max.X) {
-                m_CurPos.X = m_Min.X;
-            }
+            if (m_CurPos.X > m_Max.X) { m_CurPos.X = m_Min.X; }
             break;
         }
     }
 
     if (m_CurPos.Y > m_Max.Y) {
-        m_CurPos.Y = m_Min.Y;
-        m_BreakNum = 0;
+        m_CurPos.Y = m_Min.Y; m_BreakNum = 0;
     }
 
     if (m_CurPos.Y < m_Min.Y) {
@@ -358,14 +354,11 @@ retry:
     }
 
     Listremit = m_MaxLine - m_BreakNum;
-    FLG = m_CurPos.Y - m_BreakNum;
-    if (5 < FLG && Cur_SW == 1 && Listremit > 0) {
-        m_BreakNum++;
+    if (5 < m_CurPos.Y - m_BreakNum) {
+        if (Cur_SW == 1 && Listremit > 0) { m_BreakNum++; }
     }
 
-    if (m_BreakNum > m_CurPos.Y) {
-        m_BreakNum--;
-    }
+    if (m_BreakNum > m_CurPos.Y) { m_BreakNum--; }
 
     if (ReFlg) {
         ReFlg = 0;

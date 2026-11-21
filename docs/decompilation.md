@@ -1171,6 +1171,15 @@ clamp on their guards' source rows. All 56 retail row addresses agree.
 Instructions, data, declaration records and type-order counts are
 unchanged; relative source-line spacing still differs.
 
+`EXMoveCur` stores `CheckSpace`'s result in `FLG` before testing it. Retail
+records that local in `$v0`, matching the call's result. Reusing it for the
+later position difference adds a register move; comparing the difference
+directly preserves the code. The paired vertical-wrap updates share a row,
+and short wrap/clamp guards retain their actions on the same rows. All 36
+retail row addresses agree. Instructions, data and function records are
+unchanged. One more type definition has its retail index; relative type
+order is unchanged, and relative source-line spacing still differs.
+
 `NormalMoveCur` separates menu-button eligibility from the button call
 and each vertical boundary test from its Kanji-mode gate. Short cursor
 placements and wrap resets share their guards' rows. This recovers three
