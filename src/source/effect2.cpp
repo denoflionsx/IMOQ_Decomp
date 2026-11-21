@@ -3196,13 +3196,8 @@ ccDarkSummonsElement::ccDarkSummonsElement(ccSkill* skillPtr, int level)
 ccDarkSummonsElement::~ccDarkSummonsElement()
 {
     delete m_darkBall;
-    if (m_ballTbl) {
-        delete[] m_ballTbl;
-    }
-
-    if (m_elements) {
-        delete[] m_elements;
-    }
+    if (m_ballTbl) { delete[] m_ballTbl; }
+    if (m_elements) { delete[] m_elements; }
 }
 
 // Returns d, negated if v < 0

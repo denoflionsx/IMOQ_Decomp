@@ -2606,6 +2606,11 @@ base destructors. Native sections remain unchanged. The type-entry subsequence
 gains one entry, the full-definition subsequence loses two, and one fewer type entry
 and two fewer definitions retain their original indices; structural mappings remain
 unchanged.
+`ccDarkSummonsElement::~ccDarkSummonsElement` uses consecutive short guards
+for its two array deletions after the dark-ball deletion. All six retail row
+addresses, columns and relative source lines match, preserving both array callbacks
+and base destruction. Native sections remain unchanged. Two more full definitions
+retain their relative order and original indices.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table
