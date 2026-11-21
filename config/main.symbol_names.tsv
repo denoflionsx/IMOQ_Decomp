@@ -5013,3 +5013,7 @@ D_2078	mc03_SetParam
 D_2F78	mc_DrawShadow2
 D_3208	mc_DrawShadow3
 D_2E90	mc_DrawShadow1
+D_4125C0	ccThStaffRoll__FPv
+func_419520	__ct__17NameEntry_ControlFv
+func_414310	Main__17NameEntry_ControlFv
+func_419550	__dt__17NameEntry_ControlFv

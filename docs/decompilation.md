@@ -259,6 +259,12 @@ compare exactly against their compiler-only objects.
 The chat-message display's reference names GCMN's
 `ccCalcTagPosChar` using its retail symbol and shared `gamectrl.h` declaration.
 
+The event executor's references name DESKTOP's staff-roll callback and
+the name-entry controller's constructor, main method and destructor.
+Retail's relocations identify those DESKTOP definitions; the overlapping
+TOPPAGE addresses hold unrelated literals. Main's symbol-name map retains
+the established callee names without introducing native definitions.
+
 Camera references retain the retail names of GCMN's party-annihilation check,
 `ccTransPosW2M` and `ccSetGroundHeight`. The latter two helpers supply the
 map-coordinate conversion and ground-height lookup in obstacle avoidance.
