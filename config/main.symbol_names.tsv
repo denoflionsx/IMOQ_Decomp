@@ -4988,3 +4988,4 @@ func_5711F0	ccGetJobWeaponCategory__Fi
 func_571A00	ccSetLevelParam__FP10ccSpcParami
 func_570D50	ccGetSkillParam__Fi
 func_59D100	checkPartyMenberNum__Fi
+func_5701D0	CheckCharAttribute__6ccCharFi

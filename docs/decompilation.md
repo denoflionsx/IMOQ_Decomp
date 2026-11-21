@@ -235,6 +235,11 @@ party character 8. Main's symbol-name map preserves that function's retail
 name at both call sites. All 32 functions in `sndSYS.CPP` then compare
 exactly against their compiler-only objects.
 
+The critical-hit particle routine calls GCMN's `ccChar::CheckCharAttribute`.
+Main's symbol-name map retains that retail callee name, matching its
+reconstructed definition in `common.cpp`. All 42 particle functions then
+compare exactly against their compiler-only objects.
+
 Dotted data entries select compiled sections; `disassemble_all` retains assembly
 references. `pad` entries describe verified zero ranges, and input-section alignment
 supplies BSS gaps. `system/system.cpp` and its included implementations form one TU.
