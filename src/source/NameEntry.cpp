@@ -2164,9 +2164,7 @@ void NameEntry_Control::SetKana()
 
 void NameEntry_Control::PlayKana()
 {
-    if (m_NowMode != 1) {
-        SetReserveACT();
-    }
+    if (m_NowMode != 1) { SetReserveACT(); }
 }
 
 void NameEntry_Control::SetHira()
@@ -2184,9 +2182,7 @@ void NameEntry_Control::SetHira()
 
 void NameEntry_Control::PlayHira()
 {
-    if (m_NowMode != 0) {
-        SetReserveACT();
-    }
+    if (m_NowMode != 0) { SetReserveACT(); }
 }
 
 void NameEntry_Control::SetEigo()
@@ -2204,9 +2200,7 @@ void NameEntry_Control::SetEigo()
 
 void NameEntry_Control::PlayEigo()
 {
-    if (m_NowMode != 2) {
-        SetReserveACT();
-    }
+    if (m_NowMode != 2) { SetReserveACT(); }
 }
 
 void NameEntry_Control::SetKanji()
@@ -2316,7 +2310,5 @@ void NameEntry_Control::SetKigou()
 
 void NameEntry_Control::PlayKigou()
 {
-    if (m_NowMode != 3) {
-        SetReserveACT();
-    }
+    if (m_NowMode != 3) { SetReserveACT(); }
 }

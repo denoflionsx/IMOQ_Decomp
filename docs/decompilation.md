@@ -1040,6 +1040,14 @@ argument and result temporaries. The inferred `SetPosition` helpers in NameEntry
 and Mailer evaluate integer coordinates before converting them to sprite floats.
 `KanjiDraw`'s `pointX` and `pointY` locals also hold the column and row quotients.
 
+`PlayKana`, `PlayHira`, `PlayEigo` and `PlayKigou` reserve a keyboard change
+when the requested mode differs from the current one. Putting the test and
+call on one line reproduces every retail row address in all four methods.
+`PlayHira` and `PlayKigou` also match the relative source lines. In `PlayKana`
+the return still has its retail address, but its line is now one after the
+test. Retail records a gap of three. The file's type and function records
+are byte-identical before and after the change.
+
 Boss04's inferred pi constant preserves angle-expression evaluation order.
 An unused definition does not reproduce that effect.
 Its prediction-layer constructor uses inferred screen-size constants and derives
