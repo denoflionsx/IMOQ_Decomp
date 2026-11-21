@@ -2328,6 +2328,12 @@ source-line spacing remains different.
 protection-byte branch stays separate. Both helpers reproduce all 17 retail
 row addresses while retaining the event lookup and switch structure; relative
 source-line spacing remains different.
+`ccAI::SetRemoteCmd` joins its `else if` boundary and party-flag guard;
+`CheckDebuffSkillListNum` assigns the skill-type result to `j` inside the
+condition. `ccAISysMsgReceiveTail` keeps its tail-wrap assignment with the
+guard. Together they reproduce all 31 retail row addresses while retaining
+the recorded locals, vector and skill-list APIs, and message copy. Relative
+source-line spacing remains different.
 In `ccParticle::Setup`, the effect pointer `tex` receives the final
 transparency write. The retry and animation-pattern checks have separate tests
 for their enable flags. All 166 retail row addresses are present, with four

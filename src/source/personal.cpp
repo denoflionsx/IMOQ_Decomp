@@ -2339,11 +2339,8 @@ void ccAI::SetRemoteCmd(int cmd)
     if (cmd == 0) {
         sceVu0CopyVector(dirc, bodyPtr->dirc);
         gDeg = RAD2DEG(dirc[2]);
-    }
-    else if (cmd == 5) {
-        if (((ccSpcChar*)bodyPtr)->partyFlag == 0) {
-            ((ccSpcChar*)bodyPtr)->partyFlag = -2;
-        }
+    } else if (cmd == 5) {
+        if (((ccSpcChar*)bodyPtr)->partyFlag == 0) { ((ccSpcChar*)bodyPtr)->partyFlag = -2; }
     }
 }
 
@@ -4157,8 +4154,7 @@ int ccAI::CheckDebuffSkillListNum()
     sl = SkillListOf(saveData, bodyPtr->base->id);
     for (i = 0; i < 20; i++) {
         if (sl[i] != -1) {
-            j = ccSkillCheckType(sl[i]);
-            if (j == -2) {
+            if ((j = ccSkillCheckType(sl[i])) == -2) {
                 result++;
             }
         }
@@ -6165,9 +6161,7 @@ int ccAISysMsgReceiveTail(ccAIEntry* receiver, ccAISysMsg* message)
     if (receiver->msgNum < receiver->msgMax) {
         receiver->msgNum++;
         if (receiver->msgNum > 1) {
-            if (++receiver->msgTail >= 10) {
-                receiver->msgTail = 0;
-            }
+            if (++receiver->msgTail >= 10) { receiver->msgTail = 0; }
         }
 
         mp = &receiver->msgBuff[receiver->msgTail];
