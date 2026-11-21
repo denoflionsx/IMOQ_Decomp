@@ -588,12 +588,11 @@ float ccNavi::CheckDistMainLine(int ml, int sjct, int gjct)
     sceVu0FVECTOR tp;
 
     dn = 0.0f;
-    if (sjct == gjct) {
-        return dn;
-    }
+    if (sjct == gjct) { return dn; }
 
     m = naviMainLineTbl[ml];
-    j = m[2] * 2 + 4;
+    j = m[2];
+    j = j * 2 + 4;
     i = m[j - 1];
     for (a = 0; a < i; a++) {
         b = m[j + a];

@@ -359,6 +359,14 @@ the success block's closing-brace line. This reproduces all twenty-five
 retail row addresses. Instructions, data, function records and type-order
 counts are unchanged; relative source-line spacing still differs.
 
+`CheckDistMainLine` returns on the equal-endpoint guard's source row. It
+reads the header count into `j` before doubling it and advancing past the
+four-byte header. This supplies the missing stop on the shift and removes
+an extra return stop. All 26 retail row addresses are present, with one
+additional stop at the second endpoint test. Instructions and function records
+are unchanged. One type definition loses its original index; relative type
+order and declaration graphs are unchanged.
+
 The navigation heuristic reads neighboring cells in its byte buffer. Its
 negative one-cell and one-column offsets fold to bases one and 256 bytes
 before `buf`. GCMN's relocation overrides retain retail's buffer target
