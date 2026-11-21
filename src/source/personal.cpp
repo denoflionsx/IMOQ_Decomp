@@ -7454,8 +7454,7 @@ void ccAI::ChatMessageWalkingTalk()
             // Pick another member; give up after five draws
             do {
                 tt = (rand() >> 3) % pn;
-                i++;
-                if (i > 4) {
+                if (++i > 4) {
                     goto giveup;
                 }
             } while (tt == mn);

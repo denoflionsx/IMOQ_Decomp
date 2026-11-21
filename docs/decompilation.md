@@ -3063,6 +3063,11 @@ source-line spacing still differs; native sections remain unchanged. Type-entry
 and definition subsequences decrease by two and three, while their exact-index
 counts each gain two. Variable-owned type subsequences lose one and exact-index
 matches gain one; type definitions and reference graphs remain unchanged.
+`ccAI::ChatMessageWalkingTalk` increments its attempt counter inside the
+escape condition. All 17 retail row addresses match, preserving five random
+draws at most, the fallback party member, message selection and all five recorded
+locals. Relative source-line spacing still differs; only line-table sections
+change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
