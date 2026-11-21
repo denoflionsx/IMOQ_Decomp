@@ -2502,12 +2502,10 @@ void ccBoss03Leaf::Init()
     sceVu0UnitMatrix(m_matDrop);
     vec[2] = dirc[2];
     sceVu0RotMatrix(m_matDrop, m_matDrop, vec);
-    if (slaveID & 1) {
+    if (slaveID & 1)
         anm->SetAnm(ccsc, "ANM_ex31atc1", 0);
-    }
-    else {
+    else
         anm->SetAnm(ccsc, "ANM_ex31atc0", 0);
-    }
 
     sceVu0CopyMatrix(m_matLeaf, m_objLeaf->lwMatrix);
     m_bAnmEnd = 0;

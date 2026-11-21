@@ -2686,6 +2686,10 @@ its epitaph-dependent action change. All 13 retail row addresses match,
 preserving pattern-terminator handling, movement reset and virtual pattern-index
 advancement. Relative source-line spacing still differs; only line-table
 sections change.
+`ccBoss03Leaf::Init` uses two-line single-statement branches for odd/even
+slave animation selection. All 19 retail row addresses match, preserving
+animation names, transform setup, HP restoration and state initialization.
+Relative source-line spacing still differs; native sections remain unchanged.
 `ccBossEffMeteoriteMissile::~ccBossEffMeteoriteMissile` keeps consecutive short
 guards for both clumps and its animation array. All 15 retail row addresses match,
 preserving the animation-array callback, nine remaining array deletions and base
