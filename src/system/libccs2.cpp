@@ -3695,9 +3695,7 @@ int ccAnm::_AnimateFrame(unsigned int frame)
     void (*funcSave)(ccAnmNote*);
     ccAnmCtrlWork* now;
 
-    if (!anmIndex) {
-        return 0;
-    }
+    if (!anmIndex) return 0;
 
     f = (frameNow << 8) + frameCnt;
     if (frame == f) {

@@ -2846,6 +2846,10 @@ early exit, scratchpad allocation and release, and transparency propagation.
 Relative source-line spacing still differs; native sections remain unchanged.
 Exact type-entry indices decrease by one; other type-order metrics, type
 definitions and reference graphs remain unchanged.
+`ccAnm::_AnimateFrame` keeps the missing-animation guard and zero return on
+one line. All 20 retail row addresses match, preserving note cleanup, rewind
+state reset, controller traversal and callback save/restore. Relative source-line
+spacing still differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
