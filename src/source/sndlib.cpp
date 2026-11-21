@@ -1242,9 +1242,7 @@ static void ccSndStreamBGM(int)
             ccPortVolSet(bgm->bgm1 + 1, bgm->vol1);
         }
 
-        if (bgm->bgm2 != -1) {
-            ccSqStop(bgm->bgm2);
-        }
+        if (bgm->bgm2 != -1) { ccSqStop(bgm->bgm2); }
         break;
     case 2:
         SqFadeIn(bgm->bgm1, bgm->vol1, bgm->fadeTime);

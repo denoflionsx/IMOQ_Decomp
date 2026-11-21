@@ -3041,6 +3041,10 @@ its guard on one line. All 78 retail row addresses match, preserving enemy-ID
 classification, material changes, weapon and dust controllers, skill weights
 and deletion callback. Relative source-line spacing still differs; native
 sections and type-order metrics remain unchanged.
+`ccSndStreamBGM` keeps the optional second-sequence stop with its guard on
+one line. All 23 retail row addresses match, preserving sequence-state checks,
+port volume changes, fades and stream-table advancement. Relative source-line
+spacing still differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
