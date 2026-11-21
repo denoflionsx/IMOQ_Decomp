@@ -113,7 +113,7 @@ Across all 215 files, the same declaration mappings preserve all 18,068 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 2,533 of 4,397 line tables. Of those, 638 also
+All row addresses agree in 2,533 of 4,397 line tables. Of those, 639 also
 reproduce every column and the spacing between source lines. Forty-five tables
 match byte for byte. They cover the `TOBJ` constructor and destructor, nine
 `EVENTAREA` methods, all nine `EVENTAREAB0` methods, `ccFellow::Brains`,
@@ -163,6 +163,10 @@ Growing TOPPAGE, DEMO or GCMN by 128 bytes, or DESKTOP by 256 bytes, preserves
 all five images after accounting for the expected address changes. In each
 case all 125,833 relocations and all 4,397 line tables follow their owning
 images, including references between overlays that share an address range.
+Growing all four overlays in one link also passes. TOPPAGE grows by 128
+bytes, DESKTOP by 256, DEMO by 384 and GCMN by 512. The heap moves from
+`0x730600` to `0x730800`. All six ELF program headers, 35,383 symbols,
+125,833 relocations and 136,899 source-line entries follow the new layout.
 
 Hand-written assembly is excluded from both columns. That is 6,708 bytes of main's code: the game's native assembly (crt0, the kernel syscall gates in `klib.s`, and the TLB and debug exception entries; 3,212 bytes) and newlib's R5900 `mem*` and `str*` routines, linked from their original assembly sources (3,496 bytes). objdiff's own report counts them: it gives main 883,124 of 886,336 bytes, with only the native assembly unmatched.
 

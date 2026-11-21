@@ -1908,7 +1908,7 @@ All 4,612 compilation units and 4,397 line tables appear in retail order, and
 each line table starts at its retail PC. Forty-five tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 638 tables match.
+the zero end marker. Under that comparison, 639 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
@@ -1953,8 +1953,10 @@ routines reproduce every retail row address and column. The table builder
 links each allocation through a dummy entry before the first usable entry.
 `huft_free` follows that link before freeing the allocation. The table builder,
 fixed-table decoder and cleanup routine also reproduce every relative source
-line, covering 103, 25 and nine rows respectively. The table builder follows
-Mark Adler's implementation in the [gzip 1.2.4 source](https://ftp.gnu.org/pub/gnu/gzip/gzip-1.2.4.tar.gz).
+line, covering 103, 25 and nine rows respectively. The block dispatcher reads
+the final flag and block type, then saves the remaining bits for the payload
+reader. Its three decoder calls and reserved-type return follow Mark Adler's
+layout. All 17 relative source lines agree. [gzip 1.2.4 source](https://ftp.gnu.org/pub/gnu/gzip/gzip-1.2.4.tar.gz)
 
 `ccNeedleElement::Draw` and `ccThunderBoltElement::SetBreakPoint` each load
 a member pointer on the line after its declaration. This matches the layout

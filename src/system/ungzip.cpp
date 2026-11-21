@@ -815,36 +815,48 @@ int ccUngzip::inflate_dynamic()
 
 int ccUngzip::inflate_block(int* e)
 {
+    // The DEFLATE header starts at the current bit position.
+    //   First bit      BFINAL
+    //   Next two bits  BTYPE, least-significant bit first
     unsigned int t;
     unsigned int b;
     unsigned int k;
 
+
+    // bb can still hold lookahead from the previous block.
     b = bb;
     k = bk;
 
+
+    // The outer loop decodes the final block's payload before stopping.
     NEEDBITS(1)
     *e = (int)b & 1;
     DUMPBITS(1)
 
+
+    // Codes 0, 1 and 2 select stored, fixed and dynamic blocks respectively.
     NEEDBITS(2)
     t = (unsigned int)b & 3;
     DUMPBITS(2)
 
+
+    // Refilling the bit buffer may already have read part of the payload.
     bb = b;
     bk = k;
 
-    if (t == 2) {
+
+    // A stored block discards bits up to the next byte boundary.
+    // A Huffman block begins immediately after BTYPE and can share
+    // the last header byte with the first Huffman code.
+    if (t == 2)
         return inflate_dynamic();
-    }
-
-    if (t == 0) {
+    if (t == 0)
         return inflate_stored();
-    }
-
-    if (t == 1) {
+    if (t == 1)
         return inflate_fixed();
-    }
 
+
+    // BTYPE 3 is reserved.
     return 2;
 }
 
