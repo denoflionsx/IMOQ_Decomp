@@ -210,9 +210,7 @@ void ccSymFire::main(int sw)
     }
 
     if (status) {
-        if (sw) {
-            eff->Draw(effAnmPat);
-        }
+        if (sw) { eff->Draw(effAnmPat); }
 
         effAnmPat++;
         if (effAnmPat == eff->patNum) {

@@ -2712,6 +2712,10 @@ sections change.
 All 21 retail row addresses match, preserving strategy dispatch, party-target
 validation, same-type rejection and both search arguments. Relative source-line
 spacing still differs; native sections remain unchanged.
+`ccSymFire::main` keeps the effect draw with its switch guard. All 26 retail
+row addresses match, preserving status and fade transitions and advancing the
+active effect's animation counter even when drawing is disabled. Relative
+source-line spacing still differs; only line-table sections change.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table
