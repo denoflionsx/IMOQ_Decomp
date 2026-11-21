@@ -1862,9 +1862,8 @@ static void ccStream_PlaySceneThread(ccTscb* tscb)
     tscb->name = ccsc->ccsName;
     ccsc->PlaySceneMain(tscb, func, flag);
     ccDeleteThread(tscb);
-    for (;;) {
+    for (;;)
         tscb->Breath(1);
-    }
 }
 
 ccTscb* ccStream::PlayScene(unsigned int pri, void* func, unsigned int flag)

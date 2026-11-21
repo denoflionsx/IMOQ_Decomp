@@ -2788,6 +2788,11 @@ native sections and type-order metrics remain unchanged.
 its inactive flag. All five retail row addresses match, preserving sleep,
 paralysis, hold and both death-state checks, plus the bitfield stores. Relative
 source-line spacing still differs; only line-table sections change.
+`ccStream_PlaySceneThread` uses a two-line single-statement final wait loop.
+All ten retail row addresses match, including the reordered rows around the
+scene call. Stream, callback and flag arguments, the stream-derived thread name
+and thread-deletion order remain intact. Relative source-line spacing still
+differs; only line-table sections change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
