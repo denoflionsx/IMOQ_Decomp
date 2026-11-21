@@ -1155,6 +1155,12 @@ addresses. `SetKana` also separates mode selection from cursor bounds,
 matching every column and relative source line. Only `.line` changes in
 the raw object; instructions, data and declaration records are identical.
 
+`SetKanji` uses the same lock-reset row. `SubSetKanji` resets its negative
+cursor bound on its guard's row; `NameSelSet` keeps its initial return with
+the lock test. `CheckSpace` keeps three conditional comparisons and its
+success return on their guards' rows. All four address tables then match
+retail, covering 81 rows. Relative source-line spacing still differs.
+
 Boss04's inferred pi constant preserves angle-expression evaluation order.
 An unused definition does not reproduce that effect.
 Its prediction-layer constructor uses inferred screen-size constants and derives

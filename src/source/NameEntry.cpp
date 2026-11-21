@@ -444,21 +444,13 @@ int NameEntry_Control::CheckSpace()
     cbuf[1] = L_buf[m_CurPos.X * 2 + 1];
     cbuf[2] = 0;
     res = strcmp(cbuf, "");
-    if (res != 0) {
-        res = strcmp(cbuf, "@A");
-    }
+    if (res != 0) { res = strcmp(cbuf, "@A"); }
 
-    if (res != 0) {
-        res = strcmp(cbuf, "ct");
-    }
+    if (res != 0) { res = strcmp(cbuf, "ct"); }
 
-    if (res != 0) {
-        res = strcmp(cbuf, "Sp");
-    }
+    if (res != 0) { res = strcmp(cbuf, "Sp"); }
 
-    if (res == 0) {
-        return 1;
-    }
+    if (res == 0) { return 1; }
 
     return 0;
 }
@@ -478,9 +470,7 @@ void NameEntry_Control::NameSelSet()
 {
     char* cbuf;
 
-    if (m_Play_Lock || m_CurAct == 4) {
-        return;
-    }
+    if (m_Play_Lock || m_CurAct == 4) { return; }
 
     if (m_TimeCount++ == 30) {
         m_TimeCount = 0;
@@ -2200,9 +2190,7 @@ void NameEntry_Control::PlayEigo()
 
 void NameEntry_Control::SetKanji()
 {
-    if (m_ALL_Lock != 0) {
-        m_ALL_Lock = 0;
-    }
+    if (m_ALL_Lock != 0) { m_ALL_Lock = 0; }
 
     m_MainAct = 0xB;
     m_Max.X = 9;
@@ -2264,9 +2252,7 @@ void NameEntry_Control::SubSetKanji(int mode)
         m_DispMax.Y = 5;
         m_DispMax.X = 17;
         m_BreakNum = m_CurPos.Y;
-        if (m_BreakNum < 0) {
-            m_BreakNum = 0;
-        }
+        if (m_BreakNum < 0) { m_BreakNum = 0; }
 
         m_CurPos.Y++;
         while (m_MaxLine < m_BreakNum + 6) {
