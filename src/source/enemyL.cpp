@@ -1152,9 +1152,7 @@ void ccEnemyL::delLight()
 
     if (lgtFlag) {
         for (i = 0; i < 2; i++) {
-            if (lgt[i]) {
-                cc3d->lightGrp.DelGrp(lgt[i]);
-            }
+            if (lgt[i]) { cc3d->lightGrp.DelGrp(lgt[i]); }
         }
 
         lgtFlag = 0;

@@ -2361,6 +2361,10 @@ destructor expansion. Relative source-line spacing remains different.
 and `ccDestGimEtc` does the same for each light's deletion. Their 18 retail
 row addresses match, preserving both loops, the group call and the separately
 recorded radiator deletion. Relative source-line spacing remains different.
+The enemy sibling `ccEnemyL::delLight` uses the same guarded group-removal
+layout and reproduces all eight retail row addresses. Its flag reset and
+list call remain unchanged, as does the unit's existing `setExtendSkill`
+reference-name difference. Relative source-line spacing remains different.
 `ccRotate` likewise keeps both angle-wrap assignments with their guards,
 while preserving its sign-dependent branch structure and reference parameter.
 All nine retail row addresses match; relative source-line spacing remains
