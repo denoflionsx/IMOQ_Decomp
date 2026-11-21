@@ -725,6 +725,7 @@ int ccNavi::PathFindingInDungeon(float* s, float* g)
 
     worldman->Get2DPos(s, s2);
     worldman->Get2DPos(g, g2);
+
     return PathFindingInDungeon((int)s2[0], (int)s2[1], (int)g2[0], (int)g2[1]);
 }
 

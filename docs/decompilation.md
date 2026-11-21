@@ -414,6 +414,11 @@ the success block's closing-brace line. This reproduces all twenty-five
 retail row addresses. Instructions, data, function records and type-order
 counts are unchanged; relative source-line spacing still differs.
 
+The float-coordinate `PathFindingInDungeon` wrapper separates its two
+coordinate conversions from the delegated return with a blank line. Its
+six rows then match every address, column and relative source line.
+Only `.line` changes in the native ELF; all other sections are identical.
+
 `MakeBeaconTbl` reads the cell byte into `i` before its mask guard, which
 shares a source row with the invalid-cell write. Both direction calls
 also assign `i` before their switches. This reproduces all 67 retail row
