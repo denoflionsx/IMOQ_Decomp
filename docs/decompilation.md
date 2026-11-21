@@ -382,6 +382,13 @@ and retail bytes agree across the full arrays. Nine words within the names
 resemble addresses. Splitting both arrays as bytes preserves the literal
 characters in the reference objects.
 
+`ccCmpChunkName` compares the first 24 name bytes as three full words, then
+masks the last word to compare the remaining six bytes. In a chunk index or
+search key, the next two bytes belong to other fields. The separate tail test
+reproduces all five source stops and their relative lines. In
+`ccSetSearchChunkName`, the wildcard guard and its assignment occupy two
+lines. All source stops in that function also match.
+
 Twenty enemy dust arrays hold 68 `ccEnemyDustInfo` records. Each record
 stores its two frame numbers as adjacent shorts. In 33 records the two
 frame numbers form a word that the disassembler reads as an address.

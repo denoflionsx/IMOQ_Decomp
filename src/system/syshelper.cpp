@@ -12,10 +12,12 @@ float SinCosTbl[1025];
 int ccCmpChunkName(const char* name1, const char* name2)
 {
     if (*(const u64*)(name1 + 0) == *(const u64*)(name2 + 0) && *(const u64*)(name1 + 8) == *(const u64*)(name2 + 8)
-        && *(const u64*)(name1 + 16) == *(const u64*)(name2 + 16) && ((*(const u64*)(name1 + 24) ^ *(const u64*)(name2 + 24)) & 0x0000FFFFFFFFFFFFull) == 0) {
-        return 1;
+        && *(const u64*)(name1 + 16) == *(const u64*)(name2 + 16)) {
+        // The final six name bytes share a word with the following metadata.
+        if (((*(const u64*)(name1 + 24) ^ *(const u64*)(name2 + 24)) & 0x0000FFFFFFFFFFFFull) == 0) {
+            return 1;
+        }
     }
-
     return 0;
 }
 
@@ -64,9 +66,8 @@ void ccSetSearchChunkName(ccSearchChunkName& tmp, const char* name)
 
     f = 0;
     for (i = 0; i < sizeof(tmp.name); i++) {
-        if (name[i] == '?' || name[i] == '*') {
+        if (name[i] == '?' || name[i] == '*')
             f = 1;
-        }
 
         if (name[i] == 0) {
             break;
