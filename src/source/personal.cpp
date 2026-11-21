@@ -2349,12 +2349,14 @@ void ccAI::SetRemoteCmd(int cmd)
 
 void ccAI::SetGoalPos(float* v, int t)
 {
+
     sceVu0FVECTOR pos;
 
     switch (t) {
     case 0:
         gPoint = -1;
         break;
+
     case 1:
         sceVu0CopyVector(pos, bodyPtr->pos);
         navi.RouteSearchByMap(pos, v);
@@ -8502,6 +8504,7 @@ int ccAI::SysMsgFromMeToMe(int n, ccChar* tp, int t, int p, ccChar* pp)
 
     nm = n | ((ccSpcChar*)tp)->CheckSysMsgID();
     me = ((ccSpcChar*)bodyPtr)->CheckSysMsgID();
+
     return ccAISysMsgSendP(nm, -1, me, me, 0, t, p, pp);
 }
 
