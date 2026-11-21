@@ -315,6 +315,11 @@ with `level - 1`. Their `rotate` and `force[2]` reads fold to bases 28 and
 eight bytes before their arrays. Explicit relocations retain the two retail
 array names instead of the neighboring force-field objects.
 
+The navigation heuristic reads neighboring cells in its byte buffer. Its
+negative one-cell and one-column offsets fold to bases one and 256 bytes
+before `buf`. GCMN's relocation overrides retain retail's buffer target
+instead of the preceding registration table or an anonymous address label.
+
 English glyph-width lookups subtract the first printable character, `0x20`,
 before indexing short tables. Twelve address pairs in the font renderer and
 string-width routine fold this into a negative 64-byte base. Reference
