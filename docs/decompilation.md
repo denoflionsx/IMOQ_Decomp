@@ -2721,6 +2721,10 @@ clamp with its negative guard. All 22 retail row addresses match, preserving
 action dispatch, rendering-field assignments, animation advancement and matrix
 updates. Relative source-line spacing still differs; only line-table sections
 change.
+`ccBubbleElement::Draw` keeps the final deletion flag with its combined
+fade-and-scale completion guard. All 20 retail row addresses match, preserving
+pattern wrapping, both animation results and the two-phase fade/scale setup.
+Relative source-line spacing still differs; only line-table sections change.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table

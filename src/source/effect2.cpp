@@ -5848,9 +5848,7 @@ void ccBubbleElement::Draw()
         }
         break;
     case 1:
-        if (fadeEnd && scaleEnd) {
-            m_delFlag = 1;
-        }
+        if (fadeEnd && scaleEnd) { m_delFlag = 1; }
         break;
     }
 }
