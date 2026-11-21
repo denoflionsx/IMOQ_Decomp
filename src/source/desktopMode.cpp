@@ -534,9 +534,7 @@ void Desktop_control::NewIconDraw()
             TmpCou = 126;
         }
 
-        if (fl == 2) {
-            fl = 0;
-        }
+        if (fl == 2) { fl = 0; }
     }
     else {
         TmpCou--;

@@ -2586,6 +2586,10 @@ extra rows.
 The desktop's new-icon draw routine stores the new-mail and new-web query
 results in `tp0` and `tp1`. Computing the pulse color directly preserves
 both notification records and removes two extra line rows.
+Keeping the animation-flag reset with its guard reproduces all thirty-nine
+retail row addresses, preserving rotation, pulse color and both notification
+predicates. Relative source-line spacing remains different; only line-table
+sections change.
 
 `ccMenuCtrl::RecordMenu` keeps the full save result in `pn` for comparison
 with the previous result. It uses `pns` first for the low twelve result bits,
