@@ -2020,6 +2020,13 @@ its guard now receive their compiler names in retail order. Thirteen literals
 whose numbers already differed from retail receive new numbers. All 497
 relocations in the object's allocated sections retain their targets and offsets.
 
+The floor renderers in `EVENTAREA01`, `EVENTAREA02`, `EVENTAREA03`,
+`EVENTAREAB0` and `EVENTAREAB8` have identical 156-byte bodies. Each selects
+the type 1 models, then submits their floor texture group to the active layer.
+All five reproduce the ten retail row addresses, columns and relative source
+lines. The fireball renderer restarts its animation when it finishes. Its guard
+and restart share a source line, which recovers all nine relative rows.
+
 `WORLD_MAN::SetActiveLayer`, `Get3DPos` and `Get2DMapInfo` each return after
 their switch. Their complete line tables match up to a constant source-line
 offset. The dungeon minimap stores the current room's corner and side length
@@ -4150,7 +4157,7 @@ differently in these functions. Both reproduce all four bodies linked into the
 game and all 146 function source paths. The November compiler reproduces
 137 complete function records and all row addresses in 107 tables. The January
 compiler reproduces 134 records and 103 row-address tables. Both reproduce
-every column and relative source line in 68 tables.
+every column and relative source line in 73 tables.
 
 The nine remaining archive function records differ only in their end address.
 They belong to the two stream initializers, both `basic_filebuf::overflow`

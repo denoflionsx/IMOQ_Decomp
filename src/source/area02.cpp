@@ -377,6 +377,7 @@ void EVENTAREA02::DrawFloor()
 {
     int i;
 
+    // Type 1 models draw from the floor texture group on the active layer.
     floorTexGrp->LockBlt();
     for (i = 0; i < modelNum; i++) {
         if (modelArray[i]->type == 1) {
@@ -386,6 +387,7 @@ void EVENTAREA02::DrawFloor()
 
     floorTexGrp->UnlockBlt();
     floorTexGrp->MakePacketLoadData(ccLayer::active);
+    return;
 }
 
 void EVENTAREA02::Draw()

@@ -5293,9 +5293,8 @@ void ccFireBallElement::Draw()
     anm->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
     anm->localtp = m_transparency;
     anm->Draw();
-    if (anmEnd) {
-        anm->SetAnm(anm->anmChunk, 0);
-    }
+    if (anmEnd) anm->SetAnm(anm->anmChunk, 0);
+    return;
 }
 
 ccPlasmaBallElement::ccPlasmaBallElement()
