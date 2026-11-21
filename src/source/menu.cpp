@@ -2908,7 +2908,7 @@ void ccMenuCtrl::SkillDisp(float x, float y, short* sklist)
     settingKanji[3]->SetClm(16, 0, 0, 1);
     settingKanji[4]->SetClm(16, 0, 0, 1);
     str[0] = 0;
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < 20; i++)
         if (sklist[i * 2] >= 0) {
             ccKanjiStrcat(str, ccGetSkillParam(sklist[i * 2])->name, 16);
             settingKanji[ski]->SetColor(sklist[i * 2 + 1]);
@@ -2927,7 +2927,6 @@ void ccMenuCtrl::SkillDisp(float x, float y, short* sklist)
                 break;
             }
         }
-    }
 
     if (kn) {
         settingKanji[ski]->Extract(str);

@@ -2971,6 +2971,13 @@ boss-six damage handler. All 25 retail row addresses match, preserving the
 player-lock gate, signed damage arithmetic, defeat and hit reactions, and HP
 storage. Relative source-line spacing still differs; only line-table sections
 change.
+`ccMenuCtrl::SkillDisp` uses an unbraced loop around its single valid-skill
+`if`. All 35 retail row addresses match, preserving colors, alpha, eight-row
+columns, the column limit and final text extraction. Native sections remain
+unchanged; relative source-line spacing still differs. Type-entry and definition
+subsequences each decrease by two while their exact-index counts each gain three;
+variable-owned type-order metrics, type definitions and reference graphs remain
+unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the
