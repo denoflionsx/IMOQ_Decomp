@@ -193,9 +193,7 @@ void ccSqPlay(int sqId)
     int midiport;
 
     if (sqId < ccSnd->sqNum) {
-        if (sqStatus[sqId] == 1 || sqStatus[sqId] == 3) {
-            return;
-        }
+        if (sqStatus[sqId] == 1 || sqStatus[sqId] == 3) { return; }
 
         hdport = ccSnd->sqtbl[sqId].hdPort;
         midiport = ccSnd->sqtbl[sqId].midiPort;
