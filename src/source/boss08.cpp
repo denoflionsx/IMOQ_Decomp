@@ -330,9 +330,8 @@ void ccThBoss08(ccTscb* tscb)
     worldman->SetLastStage();
     ccThBoss08c_Main(tscb);
     tscb->param[0] = 1;
-    for (;;) {
+    for (;;)
         tscb->Breath(1);
-    }
 }
 
 inline ccBoss08Seed* ccBoss08::GetSeedTbl()
