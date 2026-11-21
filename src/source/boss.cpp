@@ -1368,10 +1368,7 @@ int ccBoss::BeginStageEffect(int rgba, int t0, int t1, int t2)
 
 int ccBoss::CheckStageEffect(int id)
 {
-    if (id < 0 || id >= 4) {
-        return 0;
-    }
-
+    if (id < 0 || id >= 4) { return 0; }
     return scStageFade->CheckFade(id);
 }
 

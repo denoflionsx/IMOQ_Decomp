@@ -3355,6 +3355,11 @@ loop, an auto-inlined callee and an assignment (`ccModelHitCheckQ`), it was one 
 that called an inline function, whose locals get no records. Two field copies on one line
 were one structure assignment (`m_tempCur = m_CurPos` in `SubSetKanji`).
 
+`ccBoss::CheckStageEffect` places its range guard and early return on one
+line, followed immediately by the fade query. This reproduces every row
+address and relative source line without changing instructions or debug
+declarations.
+
 An inlined body takes the call's line, so a retail row that starts inside one of our calls
 marks statements retail wrote in place (the vector divisions in `CamCtrl`, the disc camera
 in the kyvia `CheckDiscMove`s, the list unlinking in `ccDeleteCmnd`, whose own `cmndt` then
