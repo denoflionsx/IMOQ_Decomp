@@ -2818,6 +2818,13 @@ other menu workers. All seven retail row addresses match, preserving the thread
 mask and name, controller file-list request and completion parameter. Relative
 source-line spacing still differs; only line-table sections change. Its reference
 symbol has the `_53D500` suffix to distinguish the main-image namesake.
+`ccThunderFallElement::~ccThunderFallElement` and
+`ccConvergenceElement::~ccConvergenceElement` use the same two-line element-delete
+loops as `ccFallElement`. All 12 retail row addresses match across the two,
+preserving loop scope, virtual element deletes, array deletes and base cleanup.
+Relative source-line spacing still differs; native sections remain unchanged.
+Type-entry and full-definition subsequences and exact-index counts each gain
+one entry; variable-owned type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

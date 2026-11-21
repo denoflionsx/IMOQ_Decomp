@@ -837,9 +837,8 @@ ccThunderFallElement::ccThunderFallElement(ccSkill* skillPtr, int level)
 
 ccThunderFallElement::~ccThunderFallElement()
 {
-    for (int i = 0; i < m_elmNum; i++) {
+    for (int i = 0; i < m_elmNum; i++)
         delete m_elements[i].elm;
-    }
 
     delete[] m_elements;
 }
@@ -1053,9 +1052,8 @@ ccConvergenceElement::ccConvergenceElement(ccSkill* skillPtr, int attr, int leve
 
 ccConvergenceElement::~ccConvergenceElement()
 {
-    for (int i = 0; i < m_elmNum; i++) {
+    for (int i = 0; i < m_elmNum; i++)
         delete m_elements[i].elm;
-    }
 
     delete[] m_elements;
 }
