@@ -1965,6 +1965,16 @@ The stream-demo particle classes `ccStrPart` and `ccPartCreate` have empty
 destructors and default `Ctrl` methods that return one. Each body occupies
 one retail debugger row. The four out-of-class definitions reproduce those
 rows and the original addresses of both classes' methods and vtables.
+Their inline declarations recover Metrowerks' multiple-definition binding
+on all six symbols. `__declspec(weak)` instead emits ordinary ELF weak binding.
+The labeled `DroppedPartCalls` stand-in requests the four inline bodies before
+their definitions, preserving their native emission order and the file's
+variable order without layout overrides. Its qualified calls emit no linked
+code. Retail's missing caller and its signature are unknown. All 39 bodies,
+function attributes and relative line rows remain unchanged. The file's type
+entries still have the same definitions and reference graph; their emission
+order changes, with three fewer entries and four fewer variable-identified
+types in relative retail order.
 
 `ccBltGrpChunk` walks the texture list before the palette list when locking,
 unlocking or queuing an upload. The upload calls the two existing

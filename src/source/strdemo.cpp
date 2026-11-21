@@ -648,8 +648,8 @@ public:
 
 class ccStrPart : public ccPartList {
 public:
-    virtual ~ccStrPart();
-    virtual int Ctrl();
+    inline virtual ~ccStrPart();
+    inline virtual int Ctrl();
 }; /* size 0xC */
 typedef char check_size_ccStrPart[sizeof(ccStrPart) == 0xC ? 1 : -1];
 
@@ -666,8 +666,8 @@ public:
     /* 0x24 */ int NumCnt;
     /* 0x28 */ int maxNum;
 
-    virtual ~ccPartCreate();
-    virtual int Ctrl();
+    inline virtual ~ccPartCreate();
+    inline virtual int Ctrl();
 
     // Advances the fixed-point birth counters; returns how many to create
     int Birth()
@@ -999,6 +999,15 @@ found:
     coord = FindCoord(l_tbl);
     tbl = l_tbl;
     return coord;
+}
+
+// FAKEMATCH: request the inline bodies before their definitions.
+static void DroppedPartCalls(ccStrPart* part, ccPartCreate* create)
+{
+    part->ccStrPart::Ctrl();
+    create->ccPartCreate::Ctrl();
+    part->ccStrPart::~ccStrPart();
+    create->ccPartCreate::~ccPartCreate();
 }
 
 ccStrPart::~ccStrPart()

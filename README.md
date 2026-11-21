@@ -35,9 +35,9 @@ images after applying their 42,245 pointer relocations. Separately, 520
 uninitialized fragments occupy 774,834 bytes, and `errno` occupies another
 four bytes of COMMON storage. All 577 storage symbols match retail in address,
 size field, binding and type. The compiler numbers differ on 144 private names.
-Among other named object symbols in the load images, 5,088 match in name,
+Among other named object symbols in the load images, 5,090 match in name,
 address, size, binding, type and visibility. A further 24 differ only in their
-compiler-assigned numbers. The remaining two differ in vtable binding.
+compiler-assigned numbers. No other named object attributes differ.
 Run `python tools/verify_data.py --list` after a native
 build to see the remaining names and attributes.
 
@@ -59,8 +59,8 @@ Four function records differ in one local each.
 | `ccAI::ActInDungeon` | `bp` | `$s1` | `$v0` |
 
 The ELF symbol table places all 5,411 named functions in the original image,
-at the original address and size. With the January linker, 5,407 also have the
-retail name, binding and visibility. Four differ in binding. The `ccKanji`
+at the original address and size. All have the retail binding and visibility.
+With the January linker, all 5,411 also retain their retail names. The `ccKanji`
 constructors in DEMO and DESKTOP share their retail name, and each overlay
 calls its own copy.
 The twelve newlib string and memory routines also reproduce all 78 local branch
@@ -104,12 +104,12 @@ share a type reference, under the same comparison. The other six are short
 by 14 unreferenced array entries. Every remaining declaration and reference in
 those files also maps one-to-one to retail. Thirteen files, including the fountain, item,
 level-up, party-chat and both mail tables, emit every type in retail order with the same
-references between entries. Across the 213 files, 9,816 of 50,846 type entries
+references between entries. Across the 213 files, 9,813 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
-Comparing the full definitions of the types they reference gives 9,783 of
+Comparing the full definitions of the types they reference gives 9,780 of
 50,846 in order, with 1,515 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
-When each type is identified by the file variables that refer to it, 2,231 of
+When each type is identified by the file variables that refer to it, 2,227 of
 the 6,121 directly referenced types retain their relative order. This comparison
 distinguishes arrays with identical bounds and elements used by different variables.
 Across all 215 files, the same declaration mappings preserve all 18,068 retail
