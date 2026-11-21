@@ -61,7 +61,7 @@ GCC_UNITS = {
     'sdk/libmpeg/': dict(source_directory=True),
     'sdk/libpad/': dict(source_directory=True),
     'sdk/libvu0/': dict(source_directory=True),
-    'sdk/libc/': NEWLIB,
+    'sdk/libc/': dict(NEWLIB, assembly_layout='newlib'),
     'sdk/libgcc/': NEWLIB,
     'sdk/libm/': NEWLIB,
     'sdk/libc/_free_r': dict(flags=NEWLIB['flags'] + ' -fargument-noalias-global'),
@@ -413,9 +413,12 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
             variables['libgcc_layout'] = '--libgcc-layout ' + gcc['libgcc_layout'] if gcc.get('libgcc_layout') else ''
             if gcc.get('libgcc_layout'):
                 dependencies += ['tools/buildtools/ee_libgcc.py', str(src.with_name('fp-bit.h'))]
+            source_dir = '--source-directory' if gcc.get('source_directory') else ''
+            if is_gas and gcc.get('assembly_layout') == 'newlib':
+                source_dir = '--newlib-layout'
             variables.update(flags=gcc.get('assembly_flags', '') if is_gas else gcc['flags'], gcc=profile['compiler'], gcc_cpp=profile['cpp'],
                              gcc_as=assembler_profile['assembler'], gcc_as_cpu=gcc['assembler_cpu'],
-                             source_dir='--source-directory' if gcc.get('source_directory') else '')
+                             source_dir=source_dir)
             dependencies += [profile['compiler'], profile['cpp'], assembler_profile['assembler'], 'tools/buildtools/ee_gcc.py', 'tools/buildtools/mwcc_run.py']
         else:
             rule = 'mwcc'

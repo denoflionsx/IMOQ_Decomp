@@ -64,7 +64,8 @@ retail name, binding and visibility. Four differ in binding. The `ccKanji`
 constructors in DEMO and DESKTOP share their retail name, and each overlay
 calls its own copy.
 The twelve newlib string and memory routines also reproduce all 78 local branch
-labels at their retail addresses. The retail ELF and the January build each
+labels at their retail addresses. Four of those objects also match the complete
+SDK 2.4.2 archive members, totaling 7,558 bytes. The retail ELF and the January build each
 contain 969 named untyped symbols in allocated sections. Of these, 960 match
 in image, address, size, name, binding and visibility. Eight VU source
 locations and one SDK local account for the remaining names.

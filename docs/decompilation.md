@@ -449,6 +449,13 @@ assembler rejects these loops as problematic short loops. Every pinned assembler
 records the `.align 2` text as 4-byte aligned, but retail places each object on an
 8-byte boundary, so the layout sets `align: 0x8`.
 
+The SDK 2.4.2 members record a relative path six directories up from the build
+directory to `src/newlib/libc/machine/r5900`. The native build gives the
+preprocessor that path to the checked-in assembly. Four complete objects match
+the archive, including the compressed ECOFF line tables. They are `memcmp`
+(1,623 bytes), `strchr` (2,047), `strcmp` (2,075) and `strlen` (1,813).
+The other eight retain the code and local labels found in the game.
+
 In `sceGszbufaddr`, EE GCC 2.9 combines the named `sceGsInterMode` and
 `sceGsFFMode` comparisons into one 64-bit masked load. The source retains the
 separate field comparisons and signed division for page rounding.
