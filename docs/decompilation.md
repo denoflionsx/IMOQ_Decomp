@@ -2759,6 +2759,21 @@ only surviving operation from that statement.
 The ELF contains DWARF 1, symbols, relocations, and `D:\usr\RpgUS\prog` paths.
 Use decomp-toolkit for DWARF inspection; PaRappa's CCC v2.1 does not support this format.
 
+MWLD writes a six-byte `TAG_padding` entry in both US debug executables and a
+seven-byte entry in the Japanese Infection, Mutation and Outbreak executables
+and the Korean Infection executable. The reader keeps the entry and skips its
+payload using the recorded length. The tag and payload are described in
+[DWARF 1.1, section 4.3](https://dwarfstd.org/doc/dwarf_1_1_0.pdf).
+
+The earlier US build and all four regional builds omit the `message` local in
+both Book III and Book IV. The US preview, Japanese Infection and Japanese
+Mutation also preserve the separate debugger stops for choosing and drawing
+the list entries. Japanese Infection and Mutation have the same ordered 153
+iostream types as each other. Against US retail, their type and variable
+references still agree, but only 36 of the 153 types retain their relative
+order when identified by the declarations that use them. The executables are
+listed in the [PlayStation 2 debug archive](https://www.debugging.games/PlayStation%202/).
+
 The ELF records one Metrowerks link: sections `main`, `gcmn.prg`, `demo.prg`,
 `desktop.prg`, and `toppage.prg`, each with relocations and a `.mwcats` catalog, and
 an empty `heap` section. Overlay sections are empty in the ELF; MWLD wrote their

@@ -6,6 +6,7 @@ import struct
 from dataclasses import dataclass
 
 
+TAG_PADDING = 0x00
 TAG_ARRAY = 0x01
 TAG_CLASS = 0x02
 TAG_ENUMERATION = 0x04
@@ -135,7 +136,8 @@ class DwarfInfo:
             if end > len(data):
                 raise ValueError(f'truncated DWARF entry at {offset:#x}')
             tag = struct.unpack_from('<H', data, offset + 4)[0]
-            position = offset + 6
+            # TAG_padding has no attributes. MWLD also emits six- and seven-byte forms.
+            position = end if tag == TAG_PADDING else offset + 6
             attributes = []
             while position < end:
                 attribute, position = read_attribute(data, position, end)
