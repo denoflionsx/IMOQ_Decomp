@@ -2966,6 +2966,11 @@ sections and type-order metrics remain unchanged.
 on one line. All 33 retail row addresses match, preserving signed damage
 arithmetic, defeat handling, stop-timer restoration and pattern changes.
 Relative source-line spacing still differs; only line-table sections change.
+`ccBoss03Leaf::Affect` uses the same compact half-maximum HP clamp as the
+boss-six damage handler. All 25 retail row addresses match, preserving the
+player-lock gate, signed damage arithmetic, defeat and hit reactions, and HP
+storage. Relative source-line spacing still differs; only line-table sections
+change.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

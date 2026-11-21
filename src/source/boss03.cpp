@@ -2372,9 +2372,7 @@ void ccBoss03Leaf::Affect()
             if (p0 >= 0) {
                 if (cheatHP) {
                     hp -= p0 / 10;
-                    if (hp < mhp / 2) {
-                        hp = mhp / 2;
-                    }
+                    if (hp < mhp / 2) { hp = mhp / 2; }
                 }
                 else {
                     hp -= p0;
