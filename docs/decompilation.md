@@ -308,6 +308,13 @@ their disassembler names to explicit relocations also keeps 19,673 zero words
 in main's data sections literal. The native link resolves both entries from
 the assembled VU input.
 
+Effect references retain nine reconstructed GCMN callee names for the element
+manager, thunderbolt rendering, land collision, object sizing and skill-type
+checks. Both tornado-position overloads index 32-byte force-field records
+with `level - 1`. Their `rotate` and `force[2]` reads fold to bases 28 and
+eight bytes before their arrays. Explicit relocations retain the two retail
+array names instead of the neighboring force-field objects.
+
 English glyph-width lookups subtract the first printable character, `0x20`,
 before indexing short tables. Twelve address pairs in the font renderer and
 string-width routine fold this into a negative 64-byte base. Reference
