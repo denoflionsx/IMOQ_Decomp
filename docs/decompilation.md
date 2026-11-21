@@ -3148,6 +3148,10 @@ result. Only line-table sections change.
 their null guards on one line. All five retail row addresses match,
 preserving packet order and null handling. Relative source-line spacing
 still differs; native sections and type-order metrics remain unchanged.
+`Audio_control::DrawBack` uses the same guarded packet-call layout as
+its matched access-menu sibling. All five retail row addresses match,
+preserving packet order and null handling. Relative source-line spacing
+still differs; native sections and type-order metrics remain unchanged.
 `ccBoss04::OnThinkDmg` uses two-line single-statement branches for its
 epitaph-dependent action change. All seven retail row addresses match,
 preserving virtual dispatch, action arguments, speed reduction and the

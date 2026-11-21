@@ -640,13 +640,9 @@ static void BgmRead(void* data)
 
 void Audio_control::DrawBack()
 {
-    if (mask) {
-        mask->SendPacket();
-    }
+    if (mask) { mask->SendPacket(); }
 
-    if (scrmask) {
-        scrmask->SendPacket();
-    }
+    if (scrmask) { scrmask->SendPacket(); }
 }
 
 void Audio_control::SetLength(int MinMax, int Number)
