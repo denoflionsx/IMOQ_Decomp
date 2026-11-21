@@ -485,9 +485,8 @@ void ccThBBSCtrl::InitThreadPage()
     }
     else {
         m_iDrawState = 0;
-        for (i = 0; i < m_thNum; i++) {
+        for (i = 0; i < m_thNum; i++)
             m_ThreadTbl[i]->m_read = m_ThreadTbl[i]->BbsCheck();
-        }
     }
 }
 
