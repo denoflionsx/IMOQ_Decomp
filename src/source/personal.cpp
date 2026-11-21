@@ -2271,6 +2271,7 @@ float ccAI::DistanceToTarget(ccChar* tt)
 
 float ccAI::DirectionOfTarget(ccChar* tt)
 {
+
     sceVu0FVECTOR ap;
     sceVu0FVECTOR tp;
 
@@ -2278,20 +2279,20 @@ float ccAI::DirectionOfTarget(ccChar* tt)
     if (!tt) {
         if (targetPtr) {
             tt = targetPtr;
-        }
-        else {
+        } else {
             sceVu0CopyVector(ap, bodyPtr->dirc);
             return ap[2];
         }
     }
-
     sceVu0CopyVector(tp, tt->posP);
     sceVu0SubVector(ap, tp, ap);
+
     return atan2f(ap[0], -ap[1]);
 }
 
 void ccAI::SetTargetPosDirc(float* tp)
 {
+
     sceVu0FVECTOR ap;
     sceVu0FVECTOR bp;
 
@@ -8827,6 +8828,7 @@ float ccAI::CheckEyeLineToTarget(ccChar* tp)
     a[2] += 0.75f * bodyPtr->base->height;
     b[2] = a[2];
     d = ccHitCheckLM(a, b, 8);
+
     return d;
 }
 

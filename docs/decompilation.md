@@ -3009,6 +3009,11 @@ The AI's `SysMsgEntry` and `SysMsgWithdrawal` wrappers, `ccThAISystemDelete`,
 the opening brace and the first statement. Each complete line table
 reproduces the retail row addresses, columns and relative source lines.
 
+`ccAI::DirectionOfTarget`, `SetTargetPosDirc` and `CheckEyeLineToTarget`
+also reproduce their complete relative line tables. The direction helper's
+nested `else` shares the preceding closing brace; the vector setup and
+return retain the spacing recorded in retail.
+
 In `ActInDungeon`, the code keeps the body in `$s1` and its condition in
 `$s0`. MWCC merges the virtual register for the named `bp` with a temporary
 before register coloring. Its debugger entry still refers to the unused
