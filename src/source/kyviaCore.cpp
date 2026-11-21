@@ -1561,14 +1561,10 @@ void kyviaCore::SetSpPoint()
 
 void kyviaCore::Slave()
 {
-    int i;
-    kyviaGomora* slv;
-    int sn;
-
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         if (slaveNum[i]) {
-            slv = (kyviaGomora*)slaveCtrl[i];
-            for (sn = 0; sn < slaveNum[i]; sn++) {
+            kyviaGomora* slv = static_cast<kyviaGomora*>(slaveCtrl[i]);
+            for (int sn = 0; sn < slaveNum[i]; sn++) {
                 slv->Main();
                 slv++;
             }

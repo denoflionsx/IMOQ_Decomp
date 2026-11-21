@@ -2581,6 +2581,14 @@ The compiler otherwise emits nineteen additional row addresses. In
 recovers the spacing of all fourteen rows. All seventeen functions keep their
 instructions, relocations and local-variable records.
 
+Boss 02 and the first Kyvia boss traverse subordinate controllers the same
+way as `kyviaCore`. The controller pointer and both loop indices are
+declared where their values are first assigned. All ten executable source
+rows in each function reproduce the retail addresses and relative lines.
+The other three Kyvia bosses declare the outer index separately. Nine of
+their ten executable rows reproduce the relative lines. The remaining
+difference is the source line of the closing brace.
+
 The player and rider versions of `PadLeverPower` truncate the stick magnitude
 before applying the dead zone. Both reproduce every relative source line, as
 do `ccPlayer::W2MPos` and `ccAI::ChangeMode`. These four functions and five

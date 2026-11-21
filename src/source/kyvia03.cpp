@@ -2010,13 +2010,11 @@ unsigned char ccBossKyvia03::ThunderSound()
 void ccBossKyvia03::Slave()
 {
     int i;
-    kyviaCore* slv;
-    int sn;
 
     for (i = 0; i < 1; i++) {
         if (slaveNum[i]) {
-            slv = (kyviaCore*)slaveCtrl[i];
-            for (sn = 0; sn < slaveNum[i]; sn++) {
+            kyviaCore* slv = static_cast<kyviaCore*>(slaveCtrl[i]);
+            for (int sn = 0; sn < slaveNum[i]; sn++) {
                 slv->Main();
                 slv++;
             }

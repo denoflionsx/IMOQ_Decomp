@@ -2422,14 +2422,10 @@ void ccBoss02::BlazeAttack()
 
 void ccBoss02::Slave()
 {
-    int i;
-    ccBoss02Slave* slv;
-    int sn;
-
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         if (slaveNum[i]) {
-            slv = (ccBoss02Slave*)slaveCtrl[i];
-            for (sn = 0; sn < slaveNum[i]; sn++) {
+            ccBoss02Slave* slv = static_cast<ccBoss02Slave*>(slaveCtrl[i]);
+            for (int sn = 0; sn < slaveNum[i]; sn++) {
                 slv->Main();
                 slv++;
             }
