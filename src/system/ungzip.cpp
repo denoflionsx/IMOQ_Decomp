@@ -632,31 +632,24 @@ int ccUngzip::inflate_fixed()
     int bd;
     unsigned int l[288];
 
-    for (i = 0; i < 144; i++) {
+    // Fixed literal/length codes include reserved symbols 286 and 287,
+    // since their lengths still affect the canonical code assignment.
+    for (i = 0; i < 144; i++)
         l[i] = 8;
-    }
-
-    for (; i < 256; i++) {
+    for (; i < 256; i++)
         l[i] = 9;
-    }
-
-    for (; i < 280; i++) {
+    for (; i < 280; i++)
         l[i] = 7;
-    }
-
-    for (; i < 288; i++) {
+    for (; i < 288; i++)
         l[i] = 8;
-    }
-
     bl = 7;
     if ((i = huft_build(l, 288, 257, cplens, cplext, &tl, &bl)) != 0) {
         return i;
     }
 
-    for (i = 0; i < 30; i++) {
+    // Distance symbols 30 and 31 are reserved, leaving 30 five-bit codes.
+    for (i = 0; i < 30; i++)
         l[i] = 5;
-    }
-
     bd = 5;
     if ((i = huft_build(l, 30, 0, cpdist, cpdext, &td, &bd)) > 1) {
         huft_free(tl);

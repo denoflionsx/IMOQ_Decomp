@@ -502,61 +502,40 @@ void ccBltGrpChunk::DelChunk(ccClutChunk* chunk)
 void ccBltGrpChunk::LockBlt()
 {
     ccBltGrpTexList* tnow;
-    ccBltGrpClutList* cnow;
 
     for (tnow = texRoot; tnow; tnow = tnow->next) {
-        if (tnow->texChunk->bltData) {
-            tnow->texChunk->bltData->flag |= 2;
-        }
+        if (tnow->texChunk->bltData) { tnow->texChunk->bltData->flag |= 2; }
     }
 
+    ccBltGrpClutList* cnow;
     for (cnow = clutRoot; cnow; cnow = cnow->next) {
-        if (cnow->clutChunk->bltData) {
-            cnow->clutChunk->bltData->flag |= 2;
-        }
+        if (cnow->clutChunk->bltData) { cnow->clutChunk->bltData->flag |= 2; }
     }
 }
 
 void ccBltGrpChunk::UnlockBlt()
 {
     ccBltGrpTexList* tnow;
-    ccBltGrpClutList* cnow;
 
     for (tnow = texRoot; tnow; tnow = tnow->next) {
-        if (tnow->texChunk->bltData) {
-            tnow->texChunk->bltData->flag &= ~2;
-        }
+        if (tnow->texChunk->bltData) { tnow->texChunk->bltData->flag &= ~2; }
     }
 
+    ccBltGrpClutList* cnow;
     for (cnow = clutRoot; cnow; cnow = cnow->next) {
-        if (cnow->clutChunk->bltData) {
-            cnow->clutChunk->bltData->flag &= ~2;
-        }
-    }
-}
-
-static inline void QueueTextureUpload(ccBltData* data, ccLayer* layer, int levels)
-{
-    if (~data->flag & 2) {
-        data->MakePacketLoadDataSub(layer, levels, 0);
+        if (cnow->clutChunk->bltData) { cnow->clutChunk->bltData->flag &= ~2; }
     }
 }
 
 void ccBltGrpChunk::MakePacketLoadData(ccLayer* layer)
 {
     ccBltGrpTexList* tnow;
-    ccBltGrpClutList* cnow;
-
     for (tnow = texRoot; tnow; tnow = tnow->next) {
-        if (tnow->texChunk->bltData) {
-            QueueTextureUpload(tnow->texChunk->bltData, layer, tnow->texChunk->mipmap + 1);
-        }
+        if (tnow->texChunk->bltData) { tnow->texChunk->bltData->MakePacketLoadData(layer, tnow->texChunk->mipmap + 1, 0); }
     }
-
+    ccBltGrpClutList* cnow;
     for (cnow = clutRoot; cnow; cnow = cnow->next) {
-        if (cnow->clutChunk->bltData && (~cnow->clutChunk->bltData->flag & 2)) {
-            cnow->clutChunk->bltData->MakePacketLoadDataSub(layer, 0);
-        }
+        if (cnow->clutChunk->bltData) { cnow->clutChunk->bltData->MakePacketLoadData(layer, 0); }
     }
 }
 

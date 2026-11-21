@@ -1908,7 +1908,7 @@ All 4,612 compilation units and 4,397 line tables appear in retail order, and
 each line table starts at its retail PC. Forty-five tables match byte for byte.
 The relative source-line comparison holds every PC and column fixed and allows
 one constant offset for the nonzero line numbers in each table. It preserves
-the zero end marker. Under that comparison, 631 tables match.
+the zero end marker. Under that comparison, 634 tables match.
 `FIELD::CalcVertexColor` has seven source rows at lines 357 through 367,
 each 186 lines earlier than retail. Its nested loops and those in
 `DUNGEON::ClearRoom` emit every retail row address.
@@ -1933,6 +1933,18 @@ The stream-demo particle classes `ccStrPart` and `ccPartCreate` have empty
 destructors and default `Ctrl` methods that return one. Each body occupies
 one retail debugger row. The four out-of-class definitions reproduce those
 rows and the original addresses of both classes' methods and vtables.
+
+`ccBltGrpChunk` walks the texture list before the palette list when locking,
+unlocking or queuing an upload. The upload calls the two existing
+`ccBltData::MakePacketLoadData` overloads. Both check the lock flag.
+Declaring each list cursor at its traversal and keeping the guarded action
+on one line reproduces every row address, column and relative line in all
+three methods.
+
+`ccUngzip::inflate_fixed` builds its fixed Huffman tables with the five
+single-statement loops found in gzip 1.2.4. Four set the literal and length
+code lengths, and the fifth sets the distance code lengths. The compiler
+emits all 25 retail row addresses in order.
 
 `ccNeedleElement::Draw` and `ccThunderBoltElement::SetBreakPoint` each load
 a member pointer on the line after its declaration. This matches the layout
