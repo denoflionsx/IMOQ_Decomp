@@ -2323,6 +2323,11 @@ The BGM and sound-effect volume setters keep both clamp assignments with
 their guards. All 16 retail row addresses match, retaining the comparison
 against the original request and the existing volume accessors. Relative
 source-line spacing remains different.
+`WORLD_MAN::ChangeMapMode` keeps each mode wrap with its guard, and
+`IsProtectArea` does the same for its first two rejection returns. The final
+protection-byte branch stays separate. Both helpers reproduce all 17 retail
+row addresses while retaining the event lookup and switch structure; relative
+source-line spacing remains different.
 In `ccParticle::Setup`, the effect pointer `tex` receives the final
 transparency write. The retry and animation-pattern checks have separate tests
 for their enable flags. All 166 retail row addresses are present, with four

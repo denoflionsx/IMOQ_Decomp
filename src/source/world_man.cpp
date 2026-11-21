@@ -936,13 +936,9 @@ int WORLD_MAN::IsProtectArea()
     EVENTAREA_INFO* info;
 
     info = FindEventAreaInfo(eventAreaNumber);
-    if (eventAreaNumber == 0) {
-        return 0;
-    }
+    if (eventAreaNumber == 0) { return 0; }
 
-    if (!info) {
-        return 0;
-    }
+    if (!info) { return 0; }
 
     if (info->protect[1] == 0) {
         return 0;
@@ -3698,21 +3694,15 @@ void WORLD_MAN::ChangeMapMode()
     switch (flag) {
     case 0:
         townMapMode++;
-        if (townMapMode == 2) {
-            townMapMode = 0;
-        }
+        if (townMapMode == 2) { townMapMode = 0; }
         break;
     case 1:
         fieldMapMode++;
-        if (fieldMapMode == 3) {
-            fieldMapMode = 0;
-        }
+        if (fieldMapMode == 3) { fieldMapMode = 0; }
         break;
     case 2:
         dungeonMapMode++;
-        if (dungeonMapMode == 2) {
-            dungeonMapMode = 0;
-        }
+        if (dungeonMapMode == 2) { dungeonMapMode = 0; }
         break;
     }
 }
