@@ -922,16 +922,13 @@ void ccBBSThreadObj::CreateViewTbl()
     ccBBSMsgObj* p;
 
     m_maxVisibles = 0;
-    for (i = 0; i < 128; i++) {
+    for (i = 0; i < 128; i++)
         m_msgTbl[i] = 0;
-    }
 
     for (i = 0; i < m_thList->msgNum; i++) {
         state = BbsFlag(m_logicalindex, i);
         if (state) {
-            if (state == 7) {
-                state = 1;
-            }
+            if (state == 7) { state = 1; }
 
             p = new ccBBSMsgObj;
             p->Init(this, i, &m_thList->msgList[i], state);

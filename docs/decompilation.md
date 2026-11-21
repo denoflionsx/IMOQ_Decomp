@@ -2711,6 +2711,11 @@ source-line spacing still differs; only line-table sections change.
 clear all 128 message pointers. All four retail row addresses, columns and
 relative source lines match; native sections and type-order metrics remain
 unchanged.
+`ccBBSThreadObj::CreateViewTbl` uses the same clear-loop layout and keeps
+the state-seven normalization with its short guard. All 16 retail row addresses
+match, preserving saved-flag filtering, allocation and initialization order,
+logical message indices and visible-count updates. Relative source-line spacing
+still differs; native sections and type-order metrics remain unchanged.
 `ccThBBSCtrl::InitThreadPage` uses a two-line single-statement loop for its
 thread read-status assignments. All ten retail row addresses match, preserving
 the writing-page branch, state reset and `BbsCheck` call order. Relative
