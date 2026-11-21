@@ -2624,6 +2624,13 @@ virtual calls and base destruction. Relative source-line spacing still differs;
 native sections remain unchanged. The type-entry subsequence loses one entry,
 while two more type entries and three more full definitions retain their original
 indices.
+`ccBossEffLightningMissile::~ccBossEffLightningMissile` uses consecutive short
+guards for both clumps and its animation. All six retail row addresses, columns
+and relative source lines match, preserving deletion order and base destruction.
+Native sections remain unchanged. Type-entry and full-definition subsequences each
+lose two entries; three fewer type entries and full definitions retain their exact
+indices. Variable-owned type order gains two entries but loses one exact index;
+structural mappings remain unchanged.
 `HellSpecialExpress::~HellSpecialExpress` uses the same short guard for its
 animation deletion. All four retail row addresses, columns and relative source
 lines match, preserving the destructor call and base destruction. Only line-table

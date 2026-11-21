@@ -1020,17 +1020,9 @@ void ccBossEffIceMissile::Spline()
 
 ccBossEffLightningMissile::~ccBossEffLightningMissile()
 {
-    if (EffCmp) {
-        delete EffCmp;
-    }
-
-    if (EffEobj) {
-        delete EffEobj;
-    }
-
-    if (EffAnm) {
-        delete EffAnm;
-    }
+    if (EffCmp) { delete EffCmp; }
+    if (EffEobj) { delete EffEobj; }
+    if (EffAnm) { delete EffAnm; }
 }
 
 ccBossEffLightningMissile::ccBossEffLightningMissile(sceVu0FVECTOR* vec, int ModelFlg, ccBossEffMissileCB func, ccBossCam* Cam)
