@@ -284,9 +284,10 @@ link derives the heap boundary and resolves the VU label from its owner.
 The rendering references also name fifteen VU draw, setup and bounding-box
 labels at their assembled program offsets. `mc_SetMatrix` and
 `mc0_CheckBoundingBoxShadow` each begin at offset zero in separate VU
-programs. Per-site relocation overrides preserve those two retail targets.
-Their disassembler entries supply comparison names only; native bindings
-continue to come from the assembled VU input.
+programs. Retail references them in two pairs of instructions. Restricting
+their disassembler names to explicit relocations also keeps 19,673 zero words
+in main's data sections literal. The native link resolves both entries from
+the assembled VU input.
 
 English glyph-width lookups subtract the first printable character, `0x20`,
 before indexing short tables. Twelve address pairs in the font renderer and
