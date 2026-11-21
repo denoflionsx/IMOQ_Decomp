@@ -2840,6 +2840,11 @@ The movie read buffer's begin and end routines for both reads and writes
 reproduce every retail row address, column and relative source line. The end
 routines clamp the requested size when initializing `size_ok`, then update
 the buffer count and return the accepted byte count.
+`audioDecEndPut` likewise initializes `hdr_add` with the unsigned minimum of
+the remaining header space and incoming size. All 11 retail row addresses match,
+preserving header completion, ring-buffer arithmetic and byte counters. Relative
+source-line spacing still differs; native sections remain unchanged. The type-entry
+and full-definition subsequences each gain one entry.
 The video decoder's delete routine and the input buffer's `viBufBeginPut`
 also match under this comparison. In `viBufBeginPut`, the rows separate the
 semaphore wait, the free-region calculation, the writable-region calculation

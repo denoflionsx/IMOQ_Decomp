@@ -1620,9 +1620,7 @@ void audioDecBeginPut(AudioDec* ad, unsigned char** ptr0, int* len0, unsigned ch
 void audioDecEndPut(AudioDec* ad, int size)
 {
     if (ad->state == 0) {
-        int hdr_add = AU_HDR_SIZE - ad->hdrCount;
-
-        hdr_add = ((unsigned int)hdr_add < (unsigned int)size) ? hdr_add : size;
+        int hdr_add = ((unsigned int)(AU_HDR_SIZE - ad->hdrCount) < (unsigned int)size) ? AU_HDR_SIZE - ad->hdrCount : size;
         ad->hdrCount += hdr_add;
         if ((unsigned int)ad->hdrCount >= AU_HDR_SIZE) {
             ad->state = 1;
