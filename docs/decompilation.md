@@ -2699,6 +2699,10 @@ movement while retaining the steering block. All 17 retail row addresses match,
 preserving area validation, stop/hold checks, direction updates and action-counter
 transition. Relative source-line spacing still differs; only line-table sections
 change.
+`ccThBBSCtrl::CheckNewMessage` uses an unbraced two-line guard for the
+unread-message return. All ten retail row addresses match, preserving the
+normal/parody thread-table selection and nested thread/message scan. Relative
+source-line spacing still differs; only line-table sections change.
 `ccBossEffMeteoriteMissile::~ccBossEffMeteoriteMissile` keeps consecutive short
 guards for both clumps and its animation array. All 15 retail row addresses match,
 preserving the animation-array callback, nine remaining array deletions and base

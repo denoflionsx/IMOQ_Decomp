@@ -231,9 +231,8 @@ int ccThBBSCtrl::CheckNewMessage()
     thList = CheckThreadData();
     for (i = 0; i < 63; i++) {
         for (k = 0; k < thList[i].msgNum; k++) {
-            if (saveData->bbsList[i][k] == 1) {
+            if (saveData->bbsList[i][k] == 1)
                 return 1;
-            }
         }
     }
 
