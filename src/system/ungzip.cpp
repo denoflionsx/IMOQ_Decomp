@@ -321,8 +321,7 @@ int ccUngzip::huft_build(unsigned int* b, unsigned int n, unsigned int s, unsign
     unsigned int z;
 
     memzero((char*)c, sizeof(c));
-    p = b;
-    i = n;
+    p = b; i = n;
     do {
         c[*p]++;
         p++;
@@ -358,11 +357,9 @@ int ccUngzip::huft_build(unsigned int* b, unsigned int n, unsigned int s, unsign
 
     *m = l;
 
-    for (y = 1 << j; j < i; j++, y <<= 1) {
-        if ((y -= c[j]) < 0) {
+    for (y = 1 << j; j < i; j++, y <<= 1)
+        if ((y -= c[j]) < 0)
             return 2;
-        }
-    }
 
     if ((y -= c[i]) < 0) {
         return 2;
@@ -371,14 +368,12 @@ int ccUngzip::huft_build(unsigned int* b, unsigned int n, unsigned int s, unsign
     c[i] += y;
 
     x[1] = j = 0;
-    p = c + 1;
-    xp = x + 2;
+    p = c + 1; xp = x + 2;
     while (--i) {
         *xp++ = (j += *p++);
     }
 
-    p = b;
-    i = 0;
+    p = b; i = 0;
     do {
         if ((j = *p++) != 0) {
             v[x[j]++] = i;
@@ -439,9 +434,8 @@ int ccUngzip::huft_build(unsigned int* b, unsigned int n, unsigned int s, unsign
             }
 
             r.b = (unsigned char)(k - w);
-            if (p >= v + n) {
+            if (p >= v + n)
                 r.e = 99;
-            }
             else if (*p < s) {
                 r.e = (unsigned char)(*p < 256 ? 16 : 15);
                 r.v.n = (unsigned short)(*p);
@@ -453,13 +447,11 @@ int ccUngzip::huft_build(unsigned int* b, unsigned int n, unsigned int s, unsign
             }
 
             f = 1 << (k - w);
-            for (j = i >> w; j < z; j += f) {
+            for (j = i >> w; j < z; j += f)
                 q[j] = r;
-            }
 
-            for (j = 1 << (k - 1); i & j; j >>= 1) {
+            for (j = 1 << (k - 1); i & j; j >>= 1)
                 i ^= j;
-            }
 
             i ^= j;
 
@@ -478,13 +470,14 @@ int ccUngzip::huft_free(huft* t)
     huft* p;
     huft* q;
 
+    // Each allocation begins with a dummy entry holding the next table link.
     p = t;
-    while (p != 0) {
+    while (p != 0)
+    {
         q = (--p)->v.t;
         ccFree(p);
         p = q;
     }
-
     return 0;
 }
 
@@ -508,7 +501,7 @@ int ccUngzip::inflate_codes(huft* tl, huft* td, int bl, int bd)
     md = mask_bits[bd];
     for (;;) {
         NEEDBITS((unsigned int)bl)
-        if ((e = (t = tl + ((unsigned int)b & ml))->e) > 16) {
+        if ((e = (t = tl + ((unsigned int)b & ml))->e) > 16)
             do {
                 if (e == 99) {
                     return 1;
@@ -518,7 +511,6 @@ int ccUngzip::inflate_codes(huft* tl, huft* td, int bl, int bd)
                 e -= 16;
                 NEEDBITS(e)
             } while ((e = (t = t->v.t + ((unsigned int)b & mask_bits[e]))->e) > 16);
-        }
 
         DUMPBITS(t->b)
         if (e == 16) {
@@ -538,7 +530,7 @@ int ccUngzip::inflate_codes(huft* tl, huft* td, int bl, int bd)
             DUMPBITS(e);
 
             NEEDBITS((unsigned int)bd)
-            if ((e = (t = td + ((unsigned int)b & md))->e) > 16) {
+            if ((e = (t = td + ((unsigned int)b & md))->e) > 16)
                 do {
                     if (e == 99) {
                         return 1;
@@ -548,7 +540,6 @@ int ccUngzip::inflate_codes(huft* tl, huft* td, int bl, int bd)
                     e -= 16;
                     NEEDBITS(e)
                 } while ((e = (t = t->v.t + ((unsigned int)b & mask_bits[e]))->e) > 16);
-            }
 
             DUMPBITS(t->b)
             NEEDBITS(e)
@@ -705,15 +696,13 @@ int ccUngzip::inflate_dynamic()
         DUMPBITS(3)
     }
 
-    for (; j < 19; j++) {
+    for (; j < 19; j++)
         ll[border[j]] = 0;
-    }
 
     bl = 7;
     if ((i = huft_build(ll, 19, 19, 0, 0, &tl, &bl)) != 0) {
-        if (i == 1) {
+        if (i == 1)
             huft_free(tl);
-        }
 
         return i;
     }
@@ -726,9 +715,8 @@ int ccUngzip::inflate_dynamic()
         j = (td = tl + ((unsigned int)b & m))->b;
         DUMPBITS(j)
         j = td->v.n;
-        if (j < 16) {
+        if (j < 16)
             ll[i++] = l = j;
-        }
         else if (j == 16) {
             NEEDBITS(2)
             j = 3 + ((unsigned int)b & 3);
@@ -737,9 +725,8 @@ int ccUngzip::inflate_dynamic()
                 return 1;
             }
 
-            while (j--) {
+            while (j--)
                 ll[i++] = l;
-            }
         }
         else if (j == 17) {
             NEEDBITS(3)
@@ -749,9 +736,8 @@ int ccUngzip::inflate_dynamic()
                 return 1;
             }
 
-            while (j--) {
+            while (j--)
                 ll[i++] = 0;
-            }
 
             l = 0;
         }
@@ -763,9 +749,8 @@ int ccUngzip::inflate_dynamic()
                 return 1;
             }
 
-            while (j--) {
+            while (j--)
                 ll[i++] = 0;
-            }
 
             l = 0;
         }
@@ -853,18 +838,14 @@ int ccUngzip::inflate()
 
     h = 0;
     do {
-        if (wb->CheckCancelWriteBlock()) {
-            return -1;
-        }
+        if (wb->CheckCancelWriteBlock()) return -1;
 
         hufts = 0;
-        if ((r = inflate_block(&e)) != 0) {
+        if ((r = inflate_block(&e)) != 0)
             return r;
-        }
 
-        if (hufts > h) {
+        if (hufts > h)
             h = hufts;
-        }
     } while (!e);
 
     while (bk >= 8) {
