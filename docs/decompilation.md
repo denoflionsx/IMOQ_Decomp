@@ -2632,6 +2632,10 @@ remains different.
 All 13 retail row addresses match, preserving animation and clump deletion,
 SPC and party registry cleanup, and base destruction. Relative source-line
 spacing still differs; only line-table sections change.
+`BreakMirror::~BreakMirror` keeps each optional clump deletion with its null
+guard inside the 60-entry loop. All six retail row addresses match, preserving
+the loop and destructor calls. Relative source-line spacing still differs;
+native sections remain unchanged.
 `ccGoblinSummonsElement::~ccGoblinSummonsElement` likewise keeps its optional
 star-table deletion with the null guard. All 11 retail row addresses match,
 preserving particle cleanup, both array-destructor callbacks and base destruction.

@@ -89,9 +89,7 @@ BreakMirror::~BreakMirror()
     int i;
 
     for (i = 0; i < 60; i++) {
-        if (Mirclump[i]) {
-            delete Mirclump[i];
-        }
+        if (Mirclump[i]) { delete Mirclump[i]; }
     }
 }
 
