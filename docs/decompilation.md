@@ -271,6 +271,12 @@ different file-list routine at `0x400880`; per-site call relocations retain
 both names. The native joint link continues to resolve each call from its
 owning overlay.
 
+The world manager's references name 68 reconstructed GCMN functions across
+105 call sites. These include town and event-area construction and teardown,
+world and dungeon generation, room selection, map drawing and coordinate
+updates. Each call's target name agrees with its retail relocation record;
+the native link continues to resolve the definitions from their owning units.
+
 Camera references retain the retail names of GCMN's party-annihilation check,
 `ccTransPosW2M` and `ccSetGroundHeight`. The latter two helpers supply the
 map-coordinate conversion and ground-height lookup in obstacle avoidance.
