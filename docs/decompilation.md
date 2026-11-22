@@ -4572,6 +4572,19 @@ reduces type-entry and full-definition LCS by one, to 9,784 and 9,758; their
 exact-position counts each decrease by one, to 1,524 and 1,519. Every other
 top-level debug comparison metric remains unchanged from that upstream state.
 
+`ccAI::ChatMessageAttackTarget` reproduces all 37 retail row addresses
+with short initial rejection and fallback-target guards, the fallback assignment
+inside its null test, a separate character-ID guard after the skill-count test,
+and a cuddled level-gap `else if`. These recover +0x1a8 and remove the extra
++0x64/+0x214/+0x21c/+0x314 rows. The matched attack-message routine provides
+the short-guard and branch-layout comparison. Party gating, target-type checks,
+attribute-follow choice, crowd and condition-message priorities, fallback target,
+level-gap comparisons, random-call order, and message/result selection remain
+unchanged. All 170 compiler-only functions, native sections, relocations, and
+raw symbol entries remain exact. Only debug sections and seven compiler-private
+numbers change, and the data audit passes. Row-PC agreement rises to 3,447 of
+4,397 tables; every other top-level debug comparison metric remains unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

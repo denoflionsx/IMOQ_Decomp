@@ -6378,9 +6378,7 @@ int ccAI::ChatMessageAttackTarget(ccChar* tp)
     result = 0;
     bp = (ccSpcChar*)bodyPtr;
     if (bp->partyFlag == 1) {
-        if (tp && !(tp->base->type & 0xE0)) {
-            return 0;
-        }
+        if (tp && !(tp->base->type & 0xE0)) { return 0; }
 
         if (tp && !(tp->base->type & 0xC0)) {
             n = bp->base->id;
@@ -6399,27 +6397,25 @@ int ccAI::ChatMessageAttackTarget(ccChar* tp)
                 }
             }
             else {
-                if (CountSkillType(tp, 0x20000) && (n == 2 || (unsigned int)(n - 5) <= 1 || n == 9 || (unsigned int)(n - 13) <= 1 || n == 17)) {
-                    ChatMessageConditionModifyEnemy();
-                    result = 6;
-                    return result;
+                if (CountSkillType(tp, 0x20000)) {
+                    if (n == 2 || (unsigned int)(n - 5) <= 1 || n == 9 || (unsigned int)(n - 13) <= 1 || n == 17) {
+                        ChatMessageConditionModifyEnemy();
+                        result = 6;
+                        return result;
+                    }
                 }
             }
         }
 
         if (!tp) {
-            tp = targetPtr;
-            if (!tp) {
-                return 0;
-            }
+            if (!(tp = targetPtr)) { return 0; }
         }
 
         if ((rand() >> 3) % 3) {
             if (LevelGap(tp->base->level, bp->base->level) > 2) {
                 ChatMessage(timidMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
                 result = 1;
-            }
-            else if (LevelGap(tp->base->level, bp->base->level) < -2) {
+            } else if (LevelGap(tp->base->level, bp->base->level) < -2) {
                 ChatMessage(bullMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
                 result = 2;
             }
