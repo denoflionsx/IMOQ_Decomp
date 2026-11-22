@@ -3553,6 +3553,11 @@ addresses with the two short rejection guards verified in kyvia02. Account
 for its four-byte shift in the HP threshold fields when preparing analysis
 context. Only debug sections change; all other comparison metrics are unchanged.
 
+`ccBossKyvia04::CheckDmgSmokeEff` also reproduces all 23 retail row addresses
+with the short rejection guards verified in kyvia02 and kyvia03. Preserve
+its distinct vertical offsets and force-field selection. Only debug sections
+change; instructions, data, attributes, and other debug metrics are unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
