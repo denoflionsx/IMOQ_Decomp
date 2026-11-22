@@ -3571,8 +3571,8 @@ void WORLD_MAN::SetEventData()
     int i;
 
     now = GetEditDungeonPtr(eventAreaNumber);
-    if (now && game->GetArea() == 2) {
-        if (now) {
+    if (now) {
+        if (game->GetArea() == 2 && now) {
             roomdata = now->roomname;
             for (i = 0; i < now->roomnum; i++) {
                 if (roomdata[i].eventFlag) {

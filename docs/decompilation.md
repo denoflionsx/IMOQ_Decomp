@@ -3872,6 +3872,14 @@ instructions, data, relocations, and raw symbol entries remain exact;
 variable-owned type LCS decrease to 9,791, 9,764, and 2,226. Other debug
 comparison metrics remain unchanged.
 
+`WORLD_MAN::SetEventData` reproduces all 41 retail row addresses with
+an outer dungeon-pointer guard and an inner area test combined with the
+retained second pointer test. Retail contains both pointer branches; combining
+the first with the area test instead moves the row from the area load to the
+second pointer branch. Only the raw line-table section changes. All 74
+compiler-only functions remain exact, and other debug comparison metrics
+remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
