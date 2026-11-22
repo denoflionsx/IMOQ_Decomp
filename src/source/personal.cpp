@@ -8717,37 +8717,21 @@ int ccAI::HealPlzNormalMode()
 
 int ccAI::HealPlzBattleMode()
 {
-    if (ResurrectSPC()) {
-        return 1;
-    }
+    if (ResurrectSPC()) return 1;
 
-    if (CureOnlyCharmConfusionOtherSPC()) {
-        return 1;
-    }
+    if (CureOnlyCharmConfusionOtherSPC()) return 1;
 
-    if (HealSPC(0, chatCmdFlag == 2 ? 100.0f : 33.333f)) {
-        return 1;
-    }
+    if (HealSPC(0, chatCmdFlag == 2 ? 100.0f : 33.333f)) return 1;
 
-    if (CureOnlyParalysisSleepOtherSPC()) {
-        return 1;
-    }
+    if (CureOnlyParalysisSleepOtherSPC()) return 1;
 
-    if (CurePoisonSPC()) {
-        return 1;
-    }
+    if (CurePoisonSPC()) return 1;
 
-    if (CureSPC(getPartyMenberChar(0), 0)) {
-        return 1;
-    }
+    if (CureSPC(getPartyMenberChar(0), 0)) return 1;
 
-    if (CureSPC(bodyPtr, 0)) {
-        return 1;
-    }
+    if (CureSPC(bodyPtr, 0)) return 1;
 
-    if (CureOtherSPC(0)) {
-        return 1;
-    }
+    if (CureOtherSPC(0)) return 1;
 
     if (HealSPC(0, 75.0f)) {
         return 1;
