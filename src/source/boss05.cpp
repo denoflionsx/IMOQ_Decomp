@@ -896,8 +896,7 @@ void ccBoss05::OnThinkKerse()
         ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
         m_stageEff = BeginStageEffect(0x64000000, 15, 15, 30000);
         m_transparency = 1.0f;
-        transparency = 1.0f;
-        setTransparency = 1.0f;
+        SetTransparencyOf(this, 1.0f);
         m_brotherP->EraseCmndTarget();
         m_brotherM->EraseCmndTarget();
         CalcEffectCameraPos(targetPos, 1500.0f, camPos);
@@ -955,8 +954,7 @@ void ccBoss05::OnThinkKerse()
                 m_transparency = 0.0f;
             }
 
-            transparency = t;
-            setTransparency = t;
+            SetTransparencyOf(this, t);
             m_transparency = t;
         }
 

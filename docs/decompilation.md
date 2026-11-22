@@ -2217,6 +2217,15 @@ target selection, command handling, jump timing, `BeginJump`/`_calcJumpPos` and
 wave effects. Relative source-line spacing still differs; only line-table
 sections change and all other comparison metrics remain unchanged.
 
+`ccBoss05::OnThinkKerse` uses `SetTransparencyOf` for both paired
+boss-local stores, as its brother fades already do. All ninety-five retail
+row addresses match, preserving locals, fade state, effects and animation
+timing. Relative source-line spacing still differs. Native sections and data
+verification remain unchanged; eight compiler-private names are renumbered
+with identical symbol attributes. Both type-order subsequences increase by
+one and both retail-position type counts increase by three; declaration
+mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
