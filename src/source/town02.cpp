@@ -299,17 +299,11 @@ void ROOTTOWN02::DrawBG()
     v[0] += 0.01f;
     v[1] += 0.02f;
     v2 += 0.001f;
-    if (v[0] > 1.0f) {
-        v[0] = 0.0f;
-    }
+    if (v[0] > 1.0f) v[0] = 0.0f;
 
-    if (v[1] > 1.0f) {
-        v[1] = 0.0f;
-    }
+    if (v[1] > 1.0f) v[1] = 0.0f;
 
-    if (v2 > 1.0f) {
-        v2 = 0.0f;
-    }
+    if (v2 > 1.0f) v2 = 0.0f;
 
     mat = (ccMaterial*)ccs->GetSubstAdrsF("MAT_sr2clo_1", 0);
     mat->v = Ftoi12(v[0]) - mat->chunk->cropV;
