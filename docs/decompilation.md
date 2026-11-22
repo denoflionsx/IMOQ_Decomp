@@ -1634,6 +1634,12 @@ preserving the `TempDead` local, attribute toggle, parameter reload and HP
 restoration. Relative source-line spacing still differs; only line-table
 sections change.
 
+`ccEvent::MenuClr` chains its skill-state resets and keeps the leader
+manual-mode reset with its guard. All thirty-five retail row addresses match,
+preserving the reset store order, scoped character locals, condition APIs,
+party-mode restoration and effect restart. Relative source-line spacing still
+differs; only line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

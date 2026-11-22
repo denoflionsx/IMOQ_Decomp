@@ -6074,8 +6074,7 @@ void ccEvent::MenuClr()
             ccRestoreSpcCondition(ch);
             ch->ConditionAdjustment();
             ch->transDist = 1;
-            ch->skillID = 0;
-            ch->skillStatus = 0;
+            ch->skillStatus = ch->skillID = 0;
         }
     }
 
@@ -6091,9 +6090,7 @@ void ccEvent::MenuClr()
                     ch->ai->manualSW = 0;
                 }
 
-                if (i == 0) {
-                    ch->ai->manualSW = 0;
-                }
+                if (i == 0) { ch->ai->manualSW = 0; }
             }
             else {
                 ch->ai->manualSW = 0;
