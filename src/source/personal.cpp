@@ -6688,9 +6688,7 @@ void ccAI::ChatMessageNeutral()
     int n;
     int pn;
 
-    if (game->inBattle || manualSW) {
-        return;
-    }
+    if (game->inBattle || manualSW) return;
 
     bp = (ccSpcChar*)bodyPtr;
     if (!game->inBattle && bp->partyFlag == 1) {
@@ -6698,8 +6696,7 @@ void ccAI::ChatMessageNeutral()
             if (!SearchMsg(0x10000, sysMsg.id)) {
                 ccAISysMsgSendP(0x10016, -1, sysMsg.id, MsgID(this), 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
             }
-        }
-        else if (bp->HP > bp->HP / 2 || (CheckSkillMask() & 4)) {
+        } else if (bp->HP > bp->HP / 2 || (CheckSkillMask() & 4)) {
             DeleteDelay(0x10016, sysMsg.id, sysMsg.id);
         }
 
@@ -6719,8 +6716,7 @@ void ccAI::ChatMessageNeutral()
                     i = 0;
                     do {
                         n = (rand() >> 3) % pn;
-                        i++;
-                        if (i > 4) {
+                        if (++i > 4) {
                             goto giveup11;
                         }
                     } while (m == n);
@@ -6758,8 +6754,7 @@ found11:
                     i = 0;
                     do {
                         n = (rand() >> 3) % pn;
-                        i++;
-                        if (i > 4) {
+                        if (++i > 4) {
                             goto giveup12;
                         }
                     } while (m == n);
@@ -6804,12 +6799,8 @@ found12:
             }
 
             m = (rand() >> 3) % 100;
-            if (m < 60) {
-                n = 0;
-            }
-            else if (m < 90) {
-                n = 1;
-            }
+            if (m < 60) n = 0;
+            else if (m < 90) n = 1;
             else {
                 n = 2;
             }

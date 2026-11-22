@@ -4837,6 +4837,23 @@ tables agree. Combined type-entry/full-definition exact-position counts are
 owned exact positions increase by two, to 478. Other top-level metrics remain
 unchanged.
 
+`ccAI::ChatMessageNeutral` reproduces all 67 retail row addresses with
+a short initial rejection, a cuddled low-HP cancellation `else if`, preincrement
+inside each retry-limit guard, and short 60/90 message-choice arms following
+matched `ChatMessageReencounter`. These remove
++0x40/+0x234/+0x348/+0x4f4/+0x764/+0x768/+0x77c/+0x780. Battle/manual/party
+gating, healing-message scheduling, character-specific choices, random-call
+order, retry limit, fallback member, level/equipment comparisons, turn vectors,
+message selection, and returns remain unchanged. All 170 compiler-only
+functions, native sections, relocations, raw symbol entries, private names,
+and this function's complete retail local records remain exact; only debug
+sections change. The combined build and data audit pass. The neutral-chat
+change reduces type-entry/full-definition LCS by two and exact positions by
+one. After integrating the concurrent animation-controller recovery, 3,507 of
+4,397 row-PC tables agree, with LCS counts 9,784/9,757 and exact positions
+1,523/1,518. Other top-level metrics remain unchanged from the preceding
+verified contribution.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
