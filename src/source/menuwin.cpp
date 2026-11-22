@@ -775,8 +775,7 @@ void ccMenuWindow::DispLineH(int h)
     SetPos(x, y);
     MakePacket(19, 1);
     SetDrawSize(len, 16.0f);
-    x = 14.0f + x;
-    SetPos(x, y);
+    dx = x = 14.0f + x; dy = y;
     MakePacket(21, 1);
     SetDrawSize(14.0f, 16.0f);
     SetPos(x + len, y);

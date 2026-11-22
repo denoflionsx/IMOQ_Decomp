@@ -5158,6 +5158,16 @@ changes native register allocation; moving `bgcol = 0` into the helper's
 argument also changes native code and function debug attributes. Retain the
 separate local assignment and existing helper call.
 
+`ccMenuWindow::DispLineH` reproduces all sixteen retail row addresses when
+its middle-divider position uses `dx = x = 14.0f + x; dy = y;` on one line,
+following the direct position-store style in `DispLineV`. Advancing `x` before
+`SetPos` adds a row at `+0x94`; splitting the direct stores adds one at
+`+0x98`. Assigning `x` inside the `SetPos` argument recovers the rows but
+changes register allocation and a local debug record. The direct paired stores
+preserve all native sections, relocations, and debug attributes. Private compiler
+numbers change; the data audit and all other aggregate comparison metrics remain
+unchanged. Relative source-line spacing still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
