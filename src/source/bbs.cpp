@@ -215,7 +215,7 @@ void ccThBBSCtrl::_CreateReadTable()
 
 ccBBSThreadList* ccThBBSCtrl::CheckThreadData()
 {
-    if (saveData->parodyFlag) {
+    if (SaveOf()->parodyFlag) {
         return bbsThreadTblP;
     }
 

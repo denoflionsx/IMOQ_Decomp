@@ -5101,6 +5101,14 @@ sequence. With the caller retained this way, both functions' rows and debug
 attributes match, all 14 unit functions remain native matches, and only debug
 sections change in the raw object.
 
+`ccThBBSCtrl::CheckThreadData` reproduces all four retail row addresses when
+its condition reads `SaveOf()->parodyFlag`, using the existing save-data
+accessor. Direct global access, including a conditional return selecting the
+tables, omits the flag-read row at `+0x4`. The accessor preserves regular/parody
+table selection, all native sections, relocations, and function debug records.
+Private compiler numbers change; aggregate type metrics and declaration mappings
+remain unchanged. Relative source-line spacing remains different.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
