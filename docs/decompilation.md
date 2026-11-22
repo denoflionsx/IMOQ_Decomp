@@ -1532,6 +1532,11 @@ and relative source-line spacing also match; native sections remain unchanged.
 One more type entry keeps its original index; other type-order metrics are
 unchanged.
 
+`EVENTAREA02::DrawObj2` keeps its index-two no-fog draw call with the
+guard. All eleven retail row addresses match, preserving model-type filtering,
+the ordinary draw branch and texture lock/unlock/load order. Relative
+source-line spacing still differs; only line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -360,9 +360,7 @@ void EVENTAREA02::DrawObj2()
     objTexGrp2->LockBlt();
     for (i = 0; i < modelNum; i++) {
         if (modelArray[i]->type == 3) {
-            if (i == 2) {
-                modelArray[i]->DrawWithOutFog();
-            }
+            if (i == 2) { modelArray[i]->DrawWithOutFog(); }
             else {
                 modelArray[i]->Draw();
             }
