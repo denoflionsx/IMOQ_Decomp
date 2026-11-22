@@ -2315,6 +2315,15 @@ correction to `d`, rather than `md`, remains as in retail. All thirty-two
 retail row addresses match; relative source-line spacing still differs. Only
 line-table sections change and all other comparison metrics remain unchanged.
 
+`ccBoss05::OnThinkEscape` follows its matched Boss07 sibling: `d`
+holds the absolute target/center difference before the angle-selection test,
+with unbraced selection branches and short correction guards. The original
+upper correction still writes `d`, not `md`. All thirty-three retail row
+addresses match; relative source-line spacing still differs. Native sections
+and symbol entries remain unchanged; eight private constant names are renumbered
+and data verification passes. Both type-order subsequences decrease by one,
+with retail-position counts and declaration mappings unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -807,21 +807,15 @@ void ccBoss05::OnThinkEscape()
 
     cnt = actCount++;
     if (!(cnt & 0x1F)) {
-        d = targetDirc - centerDirc;
-        if ((float)fabs(d) < 1.5707964f) {
+        d = fabs(targetDirc - centerDirc);
+        if (d < 1.5707964f)
             md = targetDirc - 1.5707964f;
-        }
-        else {
+        else
             md = 1.5707964f + targetDirc;
-        }
 
         // The original corrects d, not md, above pi
-        if (md > 3.1415927f) {
-            d -= 6.2831855f;
-        }
-        else if (md < -3.1415927f) {
-            md += 6.2831855f;
-        }
+        if (md > 3.1415927f) d -= 6.2831855f;
+        else if (md < -3.1415927f) md += 6.2831855f;
 
         actDirc[2] = md;
     }
