@@ -1935,6 +1935,12 @@ and voice queue reset. Native sections remain unchanged. Both exact-position
 type counts and the variable-owned type-order subsequence gain one entry.
 Relative source-line spacing still differs.
 
+`ccThSpc` keeps all six guarded battle-condition assignments with their
+tests. All thirty-one retail row addresses match, preserving previous-state
+checks, equal-valued fallback paths, thread setup, frame calls and one-frame
+breath. Relative source-line spacing still differs; only line-table sections
+change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

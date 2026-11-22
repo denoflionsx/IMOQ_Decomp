@@ -1386,34 +1386,22 @@ void ccThSpc(void* data)
         ccSpcShoutOperationName();
         switch (game->inBattle) {
         case 0:
-            if (spcCheckInBattleOld == 2) {
-                spcBattleCondition = 5;
-            }
-            else if (spcCheckInBattleOld == 0) {
-                spcBattleCondition = 0;
-            }
+            if (spcCheckInBattleOld == 2) spcBattleCondition = 5;
+            else if (spcCheckInBattleOld == 0) spcBattleCondition = 0;
             else {
                 spcBattleCondition = 0;
             }
             break;
         case 1:
-            if (spcCheckInBattleOld == 0) {
-                spcBattleCondition = 1;
-            }
-            else if (spcCheckInBattleOld == 1) {
-                spcBattleCondition = 2;
-            }
+            if (spcCheckInBattleOld == 0) spcBattleCondition = 1;
+            else if (spcCheckInBattleOld == 1) spcBattleCondition = 2;
             else {
                 spcBattleCondition = 2;
             }
             break;
         case 2:
-            if (spcCheckInBattleOld == 1) {
-                spcBattleCondition = 3;
-            }
-            else if (spcCheckInBattleOld == 2) {
-                spcBattleCondition = 4;
-            }
+            if (spcCheckInBattleOld == 1) spcBattleCondition = 3;
+            else if (spcCheckInBattleOld == 2) spcBattleCondition = 4;
             else {
                 spcBattleCondition = 4;
             }
