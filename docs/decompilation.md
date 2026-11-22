@@ -5020,6 +5020,14 @@ ordinary range and nearest-distance checks. Charm-side assignments are short.
 All native sections, relocations, and function debug records remain exact;
 private compiler numbers and file-scope type order change.
 
+`ccAI::CureOtherSPC` reproduces all 46 retail row addresses with separate
+party-pointer/party-state and self/battle/delegate/random-choice checks, short
+self and no-condition guards, short message-class assignments, and short
+`firstTime` clears. Keep its condition-pointer local and assignment in their
+retail order even though later checks read the character directly. Native
+sections, relocations, and function debug records remain exact; private compiler
+numbers and file-scope type order change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
