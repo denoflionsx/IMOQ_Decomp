@@ -1714,6 +1714,13 @@ row addresses match, preserving `p1`, `p2` and `p3`, both damage overloads,
 case dispatch and hold-state updates. Relative source-line spacing still
 differs; native sections remain unchanged.
 
+The parameter-pointer `ccSkillHold` overload keeps its caster-position
+copy with the range-type guard and joins the command-list `else if` to the
+preceding brace. All thirty-two retail row addresses match, preserving the
+scratchpad structure and restoration, local records, range checks and affect
+order. Relative source-line spacing still differs; native sections remain
+unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
