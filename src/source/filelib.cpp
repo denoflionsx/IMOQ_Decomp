@@ -463,9 +463,7 @@ void UngzipTh(ccTscb* tsm)
     tsm->name = "File Ungzip";
     tsm->mask |= 6;
     while (1) {
-        while (tsm->param[1] == 0) {
-            tsm->Breath(1);
-        }
+        while (tsm->param[1] == 0) tsm->Breath(1);
 
         ungzip = (ccUngzip*)tsm->param[2];
         if (ungzip) {

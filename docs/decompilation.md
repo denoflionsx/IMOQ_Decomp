@@ -4330,6 +4330,14 @@ airship cleanup, and base destruction remain unchanged. All ten compiler-only
 functions remain exact, and only debug sections change. Other debug comparison
 metrics remain unchanged.
 
+`UngzipTh` reproduces all eleven retail row addresses with a short
+parameter-polling wait loop and its `Breath(1)` call on the same row. The expanded
+loop adds rows at +0x30 for the call and +0x40 for the closing boundary. The
+decode guard keeps its separate rows. Thread name and mask setup, repeated
+parameter reads, decoder selection, and completion reset remain unchanged.
+All sixteen compiler-only functions remain exact, and only debug sections change.
+Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
