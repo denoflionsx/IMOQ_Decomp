@@ -3985,6 +3985,12 @@ entries remain exact; 18 compiler-private numbers change. Type-entry and
 full-definition LCS increase to 9,792 and 9,764. Other debug comparison
 metrics remain unchanged.
 
+`Audio_control::SetData` reproduces all 28 retail row addresses with
+short guards around the waveform and movie Kanji-array allocations. The
+braced guards add rows at each array-length load. All 22 compiler-only
+functions remain exact, and only debug sections change. Other debug
+comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

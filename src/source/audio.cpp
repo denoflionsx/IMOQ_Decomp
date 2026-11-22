@@ -231,13 +231,9 @@ void Audio_control::SetData()
 {
     int m;
 
-    if (WaveNumber) {
-        kanji = new ccKanji[Numremit];
-    }
+    if (WaveNumber) kanji = new ccKanji[Numremit];
 
-    if (StrNumber) {
-        Strkanji = new ccKanji[Numremit];
-    }
+    if (StrNumber) Strkanji = new ccKanji[Numremit];
 
     Infokanji = new ccKanji[7];
     mask = new ccMask(2, 0);
