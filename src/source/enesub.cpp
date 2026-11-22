@@ -496,13 +496,9 @@ void ccPrimPart::setAlphaPart(float rate)
         af = ai;
         af *= rate;
         ai = af;
-        if (ai > 255) {
-            ai = 255;
-        }
+        if (ai > 255) ai = 255;
 
-        if (ai < 0) {
-            ai = 0;
-        }
+        if (ai < 0) ai = 0;
 
         lv->color &= 0xFFFFFF;
         lv->color |= ai << 24;

@@ -2001,6 +2001,14 @@ sections remain unchanged. The variable-owned type-order subsequence and
 exact-position count each lose one entry; definitions and references remain
 unchanged. Relative source-line spacing still differs.
 
+`ccPrimPart::setAlphaPart` keeps both alpha clamp assignments with their
+guards. All thirteen retail row addresses match, preserving alternating source
+alpha, float scaling/conversion, the four-vertex loop, locals and RGB-preserving
+color writes. Native sections remain unchanged. The type-entry subsequence
+and exact-position count gain one, as does the variable-owned exact-position
+count; the variable-owned subsequence loses one. Definitions and references
+remain unchanged. Relative source-line spacing still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
