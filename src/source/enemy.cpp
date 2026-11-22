@@ -1184,8 +1184,10 @@ void ccEnemy::startSkill()
 
 void ccEnemy::affectSkill()
 {
-    if (checkSkillTarget(skillTarget) != 0 && ccSkillRangeCheck(skillParam, targetDist)) {
-        ccSkillDamage(this, (ccChar*)skillTarget, skillParam, 0);
+    if (checkSkillTarget(skillTarget) != 0) {
+        if (ccSkillRangeCheck(skillParam, targetDist)) {
+            ccSkillDamage(this, (ccChar*)skillTarget, skillParam, 0);
+        }
     }
 }
 

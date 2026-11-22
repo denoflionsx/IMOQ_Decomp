@@ -3273,6 +3273,15 @@ suffixes of local `fogflag$1918`/`init$1919` advance by one; their source
 names and static data remain unchanged, and data verification passes. All
 other top-level debug metrics remain unchanged.
 
+`ccEnemy::affectSkill` nests its range check under target validation,
+retaining the existing `checkSkillTarget` inline rather than expanding its
+ID/death-state rules. Retail records the range call at +0x74, separately
+from validation at +0x14. All six retail row addresses match, preserving
+the validation order and damage arguments. Relative source-line spacing
+still differs. Native sections and symbol entries remain unchanged; two
+private constants are renumbered, and data verification passes. All other
+top-level debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
