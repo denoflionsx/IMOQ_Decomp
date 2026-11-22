@@ -3647,6 +3647,12 @@ Only debug sections change. Type-entry and full-definition LCS increase to
 9,794 and 9,764, and their exact-position counts increase to 1,518 and 1,512;
 instructions, data, function attributes, and other debug metrics remain unchanged.
 
+`ccBossEffNeedle::Draw` retains all 44 retail row addresses with the
+needle pointer advanced after its draw call and only the index increment
+in the `for` clause. Two extra rows remain at the length division and fog
+setup. All 214 compiler-only functions remain exact, and only debug sections
+change. Aggregate debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

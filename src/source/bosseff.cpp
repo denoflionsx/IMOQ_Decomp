@@ -3428,7 +3428,7 @@ void ccBossEffNeedle::Draw()
 
     ndl = needle;
     ccDrawEnv::active->SetFogBlend(75.0f, 0);
-    for (i = 0; i < nmax; ndl++, i++) {
+    for (i = 0; i < nmax; i++) {
         sceVu0UnitMatrix(mat);
         mat[0][0] = 0.5f;
         mat[1][1] = 0.5f;
@@ -3441,6 +3441,7 @@ void ccBossEffNeedle::Draw()
         SetFrameMatrix(ndl->needle, mat);
         ndl->needle->SetTransparency(alpha);
         ndl->needle->Draw(1.0f);
+        ndl++;
     }
 
     ccDrawEnv::active->ResetFogBlend();
