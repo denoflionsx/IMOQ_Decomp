@@ -49,13 +49,9 @@ STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info)
 
     clip = info->clip;
     type = info->type;
-    if (anm) {
-        anm->SetMatrix_PosRotZYX(pos, rot);
-    }
+    if (anm) { anm->SetMatrix_PosRotZYX(pos, rot); }
 
-    if (clump) {
-        clump->SetMatrix_PosRotZYX(pos, rot);
-    }
+    if (clump) { clump->SetMatrix_PosRotZYX(pos, rot); }
 }
 
 STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info, int)
