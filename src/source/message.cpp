@@ -704,8 +704,7 @@ void ccMessage::OpenInfo(char* m0, char* m1, char* m2, char* m3, int grp, int ms
     waitCnt = 10;
     waitCloseCnt = 0;
     SetInfo(mc);
-    dx = 39.0f;
-    dy = 240.0f;
+    SetDispPos(39.0f, 240.0f);
 }
 
 void ccMessage::ChangeInfo(char* m0, char* m1, char* m2, char* m3, int grp, int msgnum)
@@ -733,8 +732,7 @@ void ccMessage::ChangeInfo(char* m0, char* m1, char* m2, char* m3, int grp, int 
     waitCnt = 10;
     waitCloseCnt = 0;
     SetInfo(mc);
-    dx = 39.0f;
-    dy = 240.0f;
+    SetDispPos(39.0f, 240.0f);
 }
 
 void ccMessage::DispInfo(char* m0, char* m1, char* m2, char* m3)

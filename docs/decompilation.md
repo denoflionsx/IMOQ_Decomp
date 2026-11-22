@@ -2294,6 +2294,12 @@ relative source-line spacing still differs. Only debug sections change. Both
 type-order subsequences decrease by one and both retail-position counts increase
 by two; declaration mappings remain unchanged.
 
+`ccMessage::OpenInfo` and `ChangeInfo` restore `SetDispPos` with the
+same position as `DispInfo`. Their four-entry message arrays, voice requests
+and window-state handling are unchanged. Each reproduces all twenty-one retail
+row addresses; relative source-line spacing still differs. Only debug sections
+change and all other comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
