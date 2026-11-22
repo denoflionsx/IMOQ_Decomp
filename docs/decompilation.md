@@ -4006,6 +4006,14 @@ and branch. All 20 compiler-only functions remain exact, and only debug
 sections change. Type-entry and full-definition exact-position counts
 increase to 1,516 and 1,511. Other debug comparison metrics remain unchanged.
 
+`SaveData_control::InfoWindow` reproduces all 22 retail row addresses
+with a short nonempty-line display guard and an `else` break. A short
+empty-line break alone retains the extra display-call row. The two string
+lookups and loop termination remain unchanged. All 20 compiler-only functions,
+instructions, data, relocations, and raw symbol entries remain exact;
+only line tables and one compiler-private number change. Other debug
+comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

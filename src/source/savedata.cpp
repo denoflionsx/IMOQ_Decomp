@@ -821,11 +821,10 @@ void SaveData_control::InfoWindow(char* str, int pn)
     if (str) {
         for (; n < Max; n++) {
             infokanji[n].SetPos(InfoMojipos.x, InfoMojipos.y + n * hi);
-            if (strcmp(ccKanjiStrSeparate(str, n), "") == 0) {
+            if (strcmp(ccKanjiStrSeparate(str, n), "") != 0) infokanji[n].Disp(ccKanjiStrSeparate(str, n), -1, 1.0f, 1.0f);
+            else {
                 break;
             }
-
-            infokanji[n].Disp(ccKanjiStrSeparate(str, n), -1, 1.0f, 1.0f);
         }
     }
 
