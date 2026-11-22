@@ -4835,8 +4835,7 @@ void ccThunderElement::Draw()
     int anmIndex;
     float transparency;
 
-    co = m_connection;
-    nco = co + 1;
+    nco = (co = m_connection) + 1;
     bow = m_bow;
     anmIndex = m_anmIndex;
     transparency = m_transparency;
@@ -4885,8 +4884,11 @@ void ccThunderElement::Draw()
         nco++;
     }
 
-    if (anmIndex != 19 && ++anmIndex == 19) {
-        m_bShock = 1;
+    if (anmIndex != 19) {
+        anmIndex++;
+        if (anmIndex == 19) {
+            m_bShock = 1;
+        }
     }
 
     if (m_bShock == 1) {
