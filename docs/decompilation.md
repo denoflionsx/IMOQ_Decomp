@@ -2402,6 +2402,13 @@ line-table sections change and all top-level comparison metrics remain unchanged
 Restoring `SetPos` at that update still requires investigation: advancing `y`
 before the call or assigning it in the argument changes register allocation.
 
+`ccBoss01::OnThinkWander` uses an unbraced single-action target
+fallback and keeps both angle corrections with their guards. All twenty-one
+retail row addresses match, preserving target selection, movement speed,
+pattern transitions and the original comparisons, including the lower test
+against positive pi. Relative source-line spacing still differs. Only debug
+sections change and all other comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

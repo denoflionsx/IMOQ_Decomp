@@ -926,21 +926,16 @@ void ccBoss01::OnThinkWander()
         moveDirc = sPi + targetDirc;
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead != 0) {
             targetChar = SelectTarget(0, 999999.0f);
-            if (!ccCheckTarget(targetChar) || targetChar->condition.dead != 0) {
+            if (!ccCheckTarget(targetChar) || targetChar->condition.dead != 0)
                 moveDirc = centerDirc;
-            }
             else {
                 CalcTargetInfo();
                 moveDirc = centerDirc + 3.1415927f;
             }
         }
 
-        if (moveDirc < 3.1415927f) {
-            moveDirc += 6.2831855f;
-        }
-        else if (!(moveDirc <= 3.1415927f)) {
-            moveDirc = moveDirc - 6.2831855f;
-        }
+        if (moveDirc < 3.1415927f) moveDirc += 6.2831855f;
+        else if (!(moveDirc <= 3.1415927f)) moveDirc = moveDirc - 6.2831855f;
 
         actProccess++;
         break;
