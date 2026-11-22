@@ -3163,6 +3163,16 @@ lines. The other two retain different source-line spacing. Only raw debug
 sections change. Type-entry and full-definition relative-order LCS each gain
 one entry; all other top-level debug metrics remain unchanged.
 
+`ccCheckTarget` traverses the player, enemy and object command lists with
+separate pointer setup, `while` tests and body-end link advancement. Retail
+records both each setup/test boundary and each advance/loop-end boundary;
+combining them into `for` headers omitted six rows. Its null rejection uses
+a short guard, removing an extra return row at +0x08. All 23 retail rows
+now match addresses, columns and relative source-line spacing, preserving
+list order and early returns. Native sections and symbol entries remain
+unchanged; three private constants are renumbered, and data verification
+passes. All other top-level debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

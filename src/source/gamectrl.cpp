@@ -1069,26 +1069,30 @@ unsigned char ccCheckTarget(ccChar* cmnd)
 {
     ccChar* cmndt;
 
-    if (!cmnd) {
-        return 0;
-    }
+    if (!cmnd) return 0;
 
-    for (cmndt = cmndPcRoot; cmndt; cmndt = cmndt->cmndLink) {
+    cmndt = cmndPcRoot;
+    while (cmndt) {
         if (cmndt == cmnd) {
             return 1;
         }
+        cmndt = cmndt->cmndLink;
     }
 
-    for (cmndt = cmndEneRoot; cmndt; cmndt = cmndt->cmndLink) {
+    cmndt = cmndEneRoot;
+    while (cmndt) {
         if (cmndt == cmnd) {
             return 1;
         }
+        cmndt = cmndt->cmndLink;
     }
 
-    for (cmndt = cmndObjRoot; cmndt; cmndt = cmndt->cmndLink) {
+    cmndt = cmndObjRoot;
+    while (cmndt) {
         if (cmndt == cmnd) {
             return 1;
         }
+        cmndt = cmndt->cmndLink;
     }
 
     return 0;
