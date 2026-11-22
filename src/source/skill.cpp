@@ -2447,54 +2447,54 @@ void ccSkill::FallSystem()
         tempCnt = FallSystemLevelTbl[level - 1];
     }
 
-    if (count >= TC1) {
-        if (step < FallSystemLevelTbl[level - 1]) {
-            if (level >= 3) {
-                if (!m_effElm) {
-                    m_effElm = ccFallElementGenerate(this, param->type & 0xFC, level);
-                    m_effElm->m_skillPtr = this;
-                }
+    if (count >= TC1 && step < FallSystemLevelTbl[level - 1]) {
+        if (level >= 3) {
+            if (!m_effElm) {
+                m_effElm = ccFallElementGenerate(this, param->type & 0xFC, level);
+                m_effElm->m_skillPtr = this;
             }
-            else if ((count - TC1) % fsDelay[level - 1] == 0) {
-                if (target && ccCheckTarget(target)) {
-                    sceVu0CopyVector(p, tPos);
-                    zz = p[2];
-                    n = rand() >> 3;
-                    r = target->base->width;
-                    if (r < 200.0f) {
-                        r *= 1.6f;
-                    }
+        }
+        else if ((count - TC1) % fsDelay[level - 1] == 0) {
+            if (target && ccCheckTarget(target)) {
+                sceVu0CopyVector(p, tPos);
+                zz = p[2];
+                n = rand() >> 3;
+                r = target->base->width;
+                if (r < 200.0f) r *= 1.6f;
 
-                    r = r - 0.8f * r * (n % 101) / 100.0f;
-                    f = DEG2RAD((n & 0x3F00) - 0x1000);
-                    p[2] = r * sinf(f);
-                    rr = r * cosf(f);
-                    f = DEG2RAD((n << 8) & 0xFF00);
-                    p[0] = rr * sinf(f);
-                    p[1] = -rr * cosf(f);
-                    p[3] = 1.0f;
-                    p[2] += 500.0f + (zz + target->base->height);
-                    if (!(p[2] < 900.0f) && ((worldman->GetFieldType() == 4 && game->dungeon == 0) || game->area == 2)) {
+                r = r - 0.8f * r * (n % 101) / 100.0f;
+                f = DEG2RAD((n & 0x3F00) - 0x1000);
+                p[2] = r * sinf(f);
+                rr = r * cosf(f);
+                f = DEG2RAD((n << 8) & 0xFF00);
+                p[0] = rr * sinf(f);
+                p[1] = -rr * cosf(f);
+                p[3] = 1.0f;
+                p[2] += 500.0f + (zz + target->base->height);
+                if (!(p[2] < 900.0f)) {
+                    if ((worldman->GetFieldType() == 4 && game->dungeon == 0) || game->area == 2) {
                         p[2] = 890.0f;
                     }
+                }
 
-                    effPtr[effNum] = effMeteoFireBall2(p, target, param->type & 0xFC);
-                    effNum++;
-                    step++;
-                    ccSeOn3D(57, tPos);
-                }
-                else {
-                    endFlag = 1;
-                }
+                effPtr[effNum] = effMeteoFireBall2(p, target, param->type & 0xFC);
+                effNum++;
+                step++;
+                ccSeOn3D(57, tPos);
+            }
+            else {
+                endFlag = 1;
             }
         }
     }
 
     if (level >= 3) {
-        if (m_effElm && m_effElm->m_delFlag) {
-            m_effElm = 0;
-            holdFlag = 0;
-            endFlag = 1;
+        if (m_effElm) {
+            if (m_effElm->m_delFlag) {
+                m_effElm = 0;
+                holdFlag = 0;
+                endFlag = 1;
+            }
         }
     }
     else if (count > TC1) {

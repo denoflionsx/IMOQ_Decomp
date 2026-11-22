@@ -4232,6 +4232,16 @@ values remain unchanged. All 54 compiler-only functions, instructions, data,
 relocations, and raw symbol entries remain exact; only debug sections and nine
 compiler-private numbers change. Other debug comparison metrics remain unchanged.
 
+`ccSkill::FallSystem` reproduces all 70 retail row addresses with a
+combined count/step guard and a short radius clamp, plus separate height/world
+and effect-presence/deletion guards. The combined and short guards remove two
+extra rows; the separate guards recover the world lookup and deletion-flag
+load rows. The unordered floating-point height comparison, random trajectory,
+spawn timing, damage, and completion flags remain unchanged. All 54
+compiler-only functions, instructions, data, relocations, and raw symbol entries
+remain exact; only line tables and five compiler-private numbers change.
+Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
