@@ -1639,12 +1639,18 @@ retail row addresses match, preserving cover placement, randomized mesh
 selection, height queries and field registration. Relative source-line spacing
 still differs; only line-table sections change.
 
-`ccMatchStr2` keeps its mismatch failure return with the guard. All twelve
-retail row addresses remain, with one extra row at the inner loop boundary,
-down from two. The separate pointer increments retain the required row at
-`+72`; native sections remain unchanged. The full-definition subsequence
-gains one entry, and exact-index type entries, definitions and variable-owned
-types increase by one, two and one respectively.
+`ccMatchStr2` keeps its mismatch failure return with the guard. It sets the
+pattern pointer before the inner loop and compares in a `for` loop that
+initializes the text pointer and advances both pointers in its increment: retail
+has rows at the pattern pointer (+0x20) and the loop's entry test (+0x24), and one
+row for both increments and the bottom test (+0x48 through +0x54). All twelve
+retail row addresses match.
+
+`ccChunkSearchResult::Reset` writes the table reset in place rather than through
+`Reset_Search_Table`: retail has rows at the old-table test (+0x14), the size test
+(+0x28) and default (+0x34), the allocation (+0x38) and the three stores (+0x48,
++0x4c, +0x50). The old-table guard and its `delete[]` share one line (no row at
++0x20). All nine retail row addresses match.
 
 `Data_Control::TimeAlphaCurDraw` keeps both result-flag alpha assignments
 with their guards. All twenty-seven retail row addresses match, preserving

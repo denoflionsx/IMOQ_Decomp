@@ -156,7 +156,14 @@ template <class Entry> static inline void Reset_Search_Table(Entry*& table, u16&
 
 void ccChunkSearchResult::Reset(unsigned short tSize)
 {
-    Reset_Search_Table(tbl, num, tblSize, tSize);
+    if (tbl) { delete[] tbl; }
+    if (tSize == 0) {
+        tSize = 64;
+    }
+
+    tbl = new ccChunkSearchTbl[tSize];
+    tblSize = tSize;
+    num = 0;
 }
 
 void ccChunkSearchResult::SetTbl(ccChunkBasis* data)
@@ -290,14 +297,10 @@ static char* ccMatchStr2(const char* sp, const char* p0, const char* p1, int f)
     for (; *sp; sp++) {
         if (*sp == *p0 || *sp == '?') {
             c1 = (char*)p0 + 1;
-            c0 = (char*)sp + 1;
-            while (c1 != p1) {
+            for (c0 = (char*)sp + 1; c1 != p1; c1++, c0++) {
                 if (*c0 != *c1 && *c1 != '?') {
                     goto mismatch;
                 }
-
-                c1++;
-                c0++;
             }
 
             return c0;
