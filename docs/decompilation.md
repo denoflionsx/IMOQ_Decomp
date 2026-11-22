@@ -3529,6 +3529,12 @@ a separate statement adds a lookup row. Instructions, data, and all function
 attributes are preserved; eight private literal numbers advance by two and
 all other debug comparison metrics remain unchanged.
 
+`ccEvent::CheckCurrentOpen` reproduces all 53 retail row addresses with short
+count-mismatch rejection guards and the flag-number assignment in its validity
+test. Only debug sections change. Type-entry LCS increases to 9,794 and full-
+definition LCS to 9,765; exact-position counts increase to 1,520 and 1,514.
+Instructions, data, function attributes, and other debug metrics are unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -1140,9 +1140,7 @@ int ccEvent::CheckCurrentOpen(int grp)
             break;
         }
 
-        if (onum0 != onum1) {
-            return 0;
-        }
+        if (onum0 != onum1) return 0;
     }
 
     if (currentOpen.status.status >= 0) {
@@ -1151,9 +1149,7 @@ int ccEvent::CheckCurrentOpen(int grp)
             onum1++;
         }
 
-        if (onum0 != onum1) {
-            return 0;
-        }
+        if (onum0 != onum1) return 0;
     }
 
     if (currentOpen.scene.area >= 0) {
@@ -1165,21 +1161,16 @@ int ccEvent::CheckCurrentOpen(int grp)
             onum1++;
         }
 
-        if (onum0 != onum1) {
-            return 0;
-        }
+        if (onum0 != onum1) return 0;
     }
 
-    num = currentOpen.flag.num;
-    if (num >= 0) {
+    if ((num = currentOpen.flag.num) >= 0) {
         onum0++;
         if (CheckEventFlag(saveData, grp, num)) {
             onum1++;
         }
 
-        if (onum0 != onum1) {
-            return 0;
-        }
+        if (onum0 != onum1) return 0;
     }
 
     if (currentOpen.openStatus.index >= 0) {
@@ -1204,18 +1195,14 @@ int ccEvent::CheckCurrentOpen(int grp)
                 break;
             }
 
-            if (onum0 != onum1) {
-                return 0;
-            }
+            if (onum0 != onum1) return 0;
         }
         else {
             if (num >= currentOpen.openStatus.num && num <= currentOpen.openStatus.comp) {
                 onum1++;
             }
 
-            if (onum0 != onum1) {
-                return 0;
-            }
+            if (onum0 != onum1) return 0;
         }
     }
 
