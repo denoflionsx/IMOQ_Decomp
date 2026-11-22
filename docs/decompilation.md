@@ -1696,6 +1696,12 @@ guards. All nine retail row addresses match, preserving `m` and `n`, healing
 priority, both message-search APIs and order, and the zero fallback. Relative
 source-line spacing still differs; only line-table sections change.
 
+`ROOTTOWN05::DrawBG` keeps all three scroll-coordinate wraps with
+their guards. All twenty-two retail row addresses match, preserving static
+initialization, `v`, `v2`, `pos` and `rot`, position stores, transform APIs and
+layer changes. Relative source-line spacing still differs; native sections
+remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
