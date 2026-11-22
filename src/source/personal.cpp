@@ -5869,40 +5869,29 @@ int ccAISystem::SendMessage(ccAISysMsg* m)
         if (m->receiver == 0xFFFF) {
             for (i = 0; i < 5; i++) {
                 if (entry[i]) {
-                    if (ccAISysMsgReceiveTop(entry[i], m)) {
-                        result = 1;
-                    }
+                    if (ccAISysMsgReceiveTop(entry[i], m)) result = 1;
                 }
             }
         }
         else if (EntryAI(m->receiver)) {
-            if (ccAISysMsgReceiveTop(entry[EntryIndex(m->receiver)], m)) {
-                result = 1;
-            }
+            if (ccAISysMsgReceiveTop(entry[EntryIndex(m->receiver)], m)) result = 1;
         }
     }
     else {
         if (m->receiver == 0xFFFF) {
-            for (i = 0; i < 5; i++) {
+            for (i = 0; i < 5; i++)
                 if (entry[i]) {
-                    if (ccAISysMsgReceiveTail(entry[i], m)) {
-                        result = 1;
-                    }
+                    if (ccAISysMsgReceiveTail(entry[i], m)) result = 1;
                 }
-            }
         }
         else if (EntryAI(m->receiver)) {
-            if (ccAISysMsgReceiveTail(entry[EntryIndex(m->receiver)], m)) {
-                result = 1;
-            }
+            if (ccAISysMsgReceiveTail(entry[EntryIndex(m->receiver)], m)) result = 1;
         }
     }
 
     if (result) {
         msgHistory[historyTop] = *m;
-        if (++historyTop >= 16) {
-            historyTop = 0;
-        }
+        if (++historyTop >= 16) historyTop = 0;
     }
 
     m->name = -1;

@@ -4818,6 +4818,25 @@ Row-PC agreement rises to 3,499 of 4,397 tables. Type-entry and full-definition
 exact-position counts each increase by three, to 1,524 and 1,519; every other
 top-level debug metric remains unchanged.
 
+`ccAISystem::SendMessage` retains all 34 retail row addresses with one
+extra sender-load row at +0x24. Short receive-success guards and the history
+wrap reset, plus an unbraced normal-priority broadcast traversal, remove
++0xfc/+0x1d8/+0x228/+0x230/+0x308/+0x388. The priority broadcast keeps its
+braced loop because retail retains that boundary. A short due-time return
+loses retail +0x38 without removing +0x24. Moving the sender assignment into
+the lookup argument changes native code to 99.14226%; retain its original
+position and the existing labelled provisional sender-slot lookup. Delivery
+time gating, sender validation, priority/broadcast routing, receive order,
+history copy/wrap, message clearing, and result handling remain unchanged.
+All 170 compiler-only functions, native sections, relocations, raw symbol
+entries, private names, and this function's complete retail local records
+remain exact; only debug sections change. The integrated build and data audit
+pass. After the concurrent packet-allocator recovery, 3,503 of 4,397 row-PC
+tables agree. Combined type-entry/full-definition exact-position counts are
+1,525/1,520, each up one from the preceding verified contribution; variable-
+owned exact positions increase by two, to 478. Other top-level metrics remain
+unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
