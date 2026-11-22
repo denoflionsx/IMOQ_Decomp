@@ -91,10 +91,7 @@ void FOBJECT::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, 
         anm = new ccAnm;
         anm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(anmname, 0), 0);
         anm->AnimateForward();
-    }
-    else {
-        clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
-    }
+    } else clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
 
     f->SetObjectPosition2(x, y, w, h, clump, 0, 0.0f);
     xpos = 1200.0f * x + 1200.0f * w / 2.0f;
@@ -149,14 +146,10 @@ FOBJECT2::~FOBJECT2()
     if (model) {
         delete model;
     }
-
-    if (clump && !flag) {
-        delete clump;
+    if (clump) {
+        if (!flag) delete clump;
     }
-
-    if (anm) {
-        delete anm;
-    }
+    if (anm) delete anm;
 }
 
 void FOBJECT2::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, char* name, char* anmname)

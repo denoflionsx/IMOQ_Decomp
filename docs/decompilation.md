@@ -7486,6 +7486,15 @@ clump-before-animation order. All five retail row addresses, columns and relativ
 source lines match; native sections remain unchanged. The source-line shift makes
 `FOBJECT::Draw` lose its byte-for-byte line-table match while preserving its row
 addresses, columns and relative source lines.
+`FOBJECT::SetPosition2` cuddles its `else` and writes the clump creation on that
+line: retail's row at +0xc4 covers the branch over the `else` and the whole
+clump allocation (+0xcc to +0x118), with no row of its own at the creation. All
+16 retail row addresses match.
+`FOBJECT2::~FOBJECT2` tests the clump and the sharing flag in nested `if`s, with
+the flag test and its delete on one line, and deletes the animation with its
+guard on one line. Retail has a row at the flag test (+0x44) but none at the
+clump delete (+0x50), and its row at the animation test (+0x5c) covers the delete
+and the guard's end (+0x68, +0x74). All eight retail row addresses match.
 `ccLattice::~ccLattice` keeps its optional packet deletion with the null guard.
 All four retail row addresses match, preserving the packet pointer type and scalar
 deletion. Relative source-line spacing still differs; native sections remain unchanged.
