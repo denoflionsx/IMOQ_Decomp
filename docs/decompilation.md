@@ -4676,6 +4676,27 @@ differs; only line-table sections change.
 All 39 retail row addresses match, preserving circular traversal, scroll
 increments, alpha timing and distance fading. Relative source-line spacing
 still differs; only line-table sections change.
+`ccUprollStr::AddStr` copies the string with a `for` loop whose increments sit
+in its header: retail's row at +0xbc covers both increments and the loop test,
+with no row of its own for the test at +0xc4. The font's two size fields load
+on one line (one row at +0x110). All 29 retail row addresses match, preserving
+the circular line advance, the 15-character limit, the scaled centring and the
+previous line's spacing. Relative source-line spacing still differs; only
+line-table sections change.
+`ccUprollStr::Draw` decrements its line pointer inside the wrap condition, as
+`Ctrl` does, and stores the font's `sy` in `sy` before `SetPos`: retail starts
+a row at that load at +0x130 and another at the line offset at +0x138. All 22
+retail row addresses match, preserving the per-line type, scale, colour,
+position, alpha and packet calls. Relative source-line spacing still differs;
+only line-table sections change.
+`ccDamUprStr::CtrlAll` places party members' meters with `uproll.SetPos` (one
+row at +0x104 for both coordinates), projects other targets with
+`ccCalcTagPos`, which `gamectrl.cpp` defines before including this file (one
+row at +0x1f4 over the whole projection), and cuddles both clamps' `} else if`
+(no rows at +0x2e8 and +0x320). All 46 retail row addresses match, preserving
+list traversal, target checks, the camera-dependent meter placement, the
+clamps and per-entry `Ctrl`. Relative source-line spacing still differs; only
+line-table sections change.
 `ccStream::CompleteChunkAdrs` loads its chunk pointer inside the external
 chunk sentinel guard. All 17 retail row addresses match, preserving index
 traversal, material and bone-link resolution and all recorded locals. Relative
