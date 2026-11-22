@@ -4743,6 +4743,21 @@ reaches 3,487 of 4,397 tables. Variable-owned type LCS decreases by one, to
 2,223; all other top-level debug metrics remain unchanged from the preceding
 verified contribution.
 
+`ccAI::Brains` reproduces all 44 retail row addresses with short mode,
+body-pointer, target-direction, party-command, and detour-counter guards. The
+existing `GetBodyPtr` assignment stays inside its null test. The dead-state
+4/5 branch tests `GhostOf` separately and sends non-ghosts to the existing
+`skip` path, recovering +0x1b8. The short guards remove
++0x24/+0x34/+0x3c/+0x88/+0x14c/+0x158/+0x2d4. Movement measurements,
+talking override, message registration/reading, party command/default skill
+mask, alive/ghost mode transitions, manual/area dispatch, message sending,
+counters, and the existing result behavior remain unchanged. All 170
+compiler-only functions, native sections, relocations, raw symbol entries,
+and this function's complete retail local records remain exact. Only debug
+sections and twenty-six compiler-private numbers change, and the data audit
+passes. Row-PC agreement rises to 3,488 of 4,397 tables; every other top-level
+debug comparison metric remains unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

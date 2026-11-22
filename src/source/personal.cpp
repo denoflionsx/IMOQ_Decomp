@@ -344,20 +344,13 @@ int ccAI::Brains()
     ccSpcChar* bp;
     sceVu0FVECTOR dirc;
 
-    if (!mode) {
-        return -1;
-    }
+    if (!mode) return -1;
 
-    bp = (ccSpcChar*)GetBodyPtr();
-    if (!bp) {
-        return -1;
-    }
+    if (!(bp = (ccSpcChar*)GetBodyPtr())) return -1;
 
     if ((bp->base->type & 0xFFFF) != 1) {
         distPl = DistanceToTarget(getPartyMenberChar(0));
-        if (targetPtr) {
-            dircTg = DirectionOfTarget(targetPtr);
-        }
+        if (targetPtr) dircTg = DirectionOfTarget(targetPtr);
     }
 
     if (talkFlag) {
@@ -375,9 +368,7 @@ int ccAI::Brains()
     }
 
     levelCheck();
-    if (bp->partyFlag == 1) {
-        ChatCommand();
-    }
+    if (bp->partyFlag == 1) ChatCommand();
     else {
         skillMask = 3;
     }
@@ -387,7 +378,9 @@ int ccAI::Brains()
             ChangeMode(1, 0);
         }
     }
-    else if ((bp->condition.dead == 4 || bp->condition.dead == 5) && GhostOf(bp) != 0) {
+    else if (bp->condition.dead == 4 || bp->condition.dead == 5) {
+        if (GhostOf(bp) == 0) goto skip;
+
         if (mode != 6) {
             ChangeMode(6, 0);
         }
@@ -420,9 +413,7 @@ int ccAI::Brains()
 skip:
     ChatMessageSender();
     count++;
-    if (detourCnt > 0) {
-        detourCnt--;
-    }
+    if (detourCnt > 0) detourCnt--;
 
     return result;
 }
