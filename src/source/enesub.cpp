@@ -2340,7 +2340,8 @@ void ccEnemyWeapon::dispCell()
         }
 
         worldman->SetActiveLayer(6);
-        for (c_edge = 0, i = 0; i < edgeNum - 1; c_edge++, i++) {
+        c_edge = 0;
+        for (i = 0; i < edgeNum - 1; i++) {
             c_cell = head;
             for (j = 0; j < cellActive; j++) {
                 kick = j ? 1 : 0;
@@ -2348,6 +2349,7 @@ void ccEnemyWeapon::dispCell()
                 makePacketCell(lv, kick);
                 c_cell = c_cell->next;
             }
+            c_edge++;
         }
 
         if (type & 8) {

@@ -3922,6 +3922,13 @@ functions, instructions, data, relocations, and raw symbol entries remain
 exact; only line tables and one compiler-private number change. Other debug
 comparison metrics remain unchanged.
 
+`ccEnemyWeapon::dispCell` reproduces all 38 retail row addresses with
+`c_edge` initialized before the edge loop and incremented at the end of its
+body, leaving `i` in the `for` clause. Sharing both initializations and
+increments in the clause omits the two index-operation rows. All 63 compiler-only
+functions remain exact, and only debug sections change. Other debug comparison
+metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
