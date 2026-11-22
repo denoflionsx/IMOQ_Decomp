@@ -2244,6 +2244,13 @@ adult-type selection, base parameters, resource creation, animation/note APIs
 and save updates. Relative source-line spacing still differs; only line-table
 sections change and all other comparison metrics remain unchanged.
 
+`ccMenuCtrl::ChatMenu2` keeps both page-clamp assignments with their
+guards. All eighty retail row addresses match, preserving scoped locals,
+party/skill APIs, input handling, skill validation and the message state machine.
+Relative source-line spacing still differs. Native sections remain unchanged;
+both type-order subsequences decrease by three while both retail-position type
+counts increase by one. Declaration mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

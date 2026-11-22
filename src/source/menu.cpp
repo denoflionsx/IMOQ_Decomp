@@ -5551,13 +5551,9 @@ void ccMenuCtrl::ChatMenu2()
         ml->pageNum = 5;
         menuStatus = 1;
         bgStatus = 1;
-        if (ml->page >= ml->pageNum) {
-            ml->page = ml->pageNum - 1;
-        }
+        if (ml->page >= ml->pageNum) ml->page = ml->pageNum - 1;
 
-        if (ml->page < 0) {
-            ml->page = 0;
-        }
+        if (ml->page < 0) ml->page = 0;
 
         SetSkillList(cmnd->base->id, ml->page, sl, 1);
         proccess++;
