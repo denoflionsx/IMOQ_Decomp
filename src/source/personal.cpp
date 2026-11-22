@@ -4556,53 +4556,46 @@ int ccAI::SearchItemListByHeal(int n)
 
     result = -1;
     il = saveData->GetItemList(bodyPtr->base->id);
-    for (i = 0; i < 40; i++) {
-        if (CheckUsableItem(il[i].category << 16) && il[i].id != -1 && il[i].num) {
-            m = (il[i].category << 16) | il[i].id;
-            if (ccGetSkillParam(ccGetItemParam(m)->skillID)->type & 0x40000) {
-                switch (ccGetItemParam(m)->skillID) {
-                case 150:
-                case 153:
-                    if (n <= 150) {
-                        return m;
-                    }
+    for (i = 0; i < 40; i++)
+        if (CheckUsableItem(il[i].category << 16)) {
+            if (il[i].id != -1 && il[i].num) {
+                m = (il[i].category << 16) | il[i].id;
+                if (ccGetSkillParam(ccGetItemParam(m)->skillID)->type & 0x40000) {
+                    switch (ccGetItemParam(m)->skillID) {
+                    case 150:
+                    case 153:
+                        if (n <= 150) return m;
 
-                    result = m;
-                    break;
-                case 151:
-                case 154:
-                    if (n > 150 && n <= 400) {
-                        return m;
-                    }
+                        result = m;
+                        break;
+                    case 151:
+                    case 154:
+                        if (n > 150 && n <= 400) return m;
 
-                    result = m;
-                    break;
-                case 152:
-                case 155:
-                    if (n > 800) {
-                        return m;
-                    }
+                        result = m;
+                        break;
+                    case 152:
+                    case 155:
+                        if (n > 800) return m;
 
-                    result = m;
-                    break;
-                case 295:
-                    if (n > 400 && n <= 800) {
-                        return m;
-                    }
+                        result = m;
+                        break;
+                    case 295:
+                        if (n > 400 && n <= 800) return m;
 
-                    result = m;
-                    break;
+                        result = m;
+                        break;
+                    }
                 }
-            }
-            else if (il[i].category == 10 && (il[i].id == 21 || il[i].id == 22)) {
-                if (n > 800) {
-                    return m;
-                }
+                else if (il[i].category == 10) {
+                    if (il[i].id == 21 || il[i].id == 22) {
+                        if (n > 800) return m;
 
-                result = m;
+                        result = m;
+                    }
+                }
             }
         }
-    }
 
     return result;
 }

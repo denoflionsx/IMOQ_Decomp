@@ -4789,6 +4789,20 @@ and full-definition LCS each increase by one, to 9,787 and 9,760; exact-position
 counts each decrease by five, to 1,521 and 1,516. Other top-level debug metrics
 remain unchanged.
 
+`ccAI::SearchItemListByHeal` reproduces all 33 retail row addresses with
+a separate item-presence guard, short healing-tier returns, a separate special-
+item ID guard after the category test, and an unbraced traversal body following
+matched `CheckItemList`. The nested guards recover +0xc0/+0x250; the returns
+and traversal remove +0x18c/+0x1c0/+0x1cc/+0x1ec/+0x220/+0x22c/+0x27c/+0x290.
+Inventory selection, forty-entry order, usable-category/presence tests, encoded
+item ID, healing-type mask, tier thresholds, special-item fallback, and last-
+item result remain unchanged. All 170 compiler-only functions, native sections,
+relocations, raw symbol entries, and this function's complete retail local
+records remain exact. Only debug sections and fifteen compiler-private numbers
+change, and the data audit passes. Row-PC agreement rises to 3,498 of 4,397
+tables. Type-entry and full-definition LCS each increase by one, to 9,788 and
+9,761; every other top-level debug metric remains unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
