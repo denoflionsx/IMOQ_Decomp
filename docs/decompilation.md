@@ -3793,6 +3793,12 @@ returning that local. Only debug sections change. All 63 compiler-only
 functions, instructions, data, function attributes, and other debug
 comparison metrics remain unchanged.
 
+`ccAnimateObject::AnimateScale` retains all 26 retail row addresses
+with a short completion guard. One extra row remains at the end-scale pointer
+setup. All 195 compiler-only functions remain exact, and only debug sections
+change. Instructions, data, function attributes, and aggregate debug
+comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
