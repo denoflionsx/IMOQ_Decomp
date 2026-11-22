@@ -2338,6 +2338,13 @@ match; relative source-line spacing still differs. Only debug sections change.
 Both retail-position type counts decrease by one, with type-order subsequences
 and declaration mappings unchanged.
 
+`ccEnemy::actEscape` keeps both random-direction sign flips with their
+guards and joins the middle crisis-rate branch to the preceding brace. All
+thirty retail row addresses match, preserving random choice, crisis-speed
+calculations, damping and the `actSlide` inline. Relative source-line spacing
+still differs. Only line-table sections change and all other comparison
+metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

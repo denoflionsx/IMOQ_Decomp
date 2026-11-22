@@ -1934,15 +1934,10 @@ void ccEnemy::actEscape(int escType, float escReduce)
     crisisDirc = ccPiLimit(3.1415927f + targetDirc);
     if (crisisRate < 0.4f) {
         lp = 1.2566371f * (1.0f - crisisRate) + ccRandF(0.31415927f);
-        if ((eneRand >> 1) & 1) {
-            lp *= -1.0f;
-        }
-    }
-    else if (crisisRate < 0.8f) {
+        if ((eneRand >> 1) & 1) lp *= -1.0f;
+    } else if (crisisRate < 0.8f) {
         lp = 1.2566371f * crisisRate;
-        if (!((eneRand >> 1) & 1)) {
-            lp *= -1.0f;
-        }
+        if (!((eneRand >> 1) & 1)) lp *= -1.0f;
     }
     else {
         lp = 0.0f;
