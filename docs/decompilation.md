@@ -1562,6 +1562,11 @@ guard. All twenty retail row addresses match, preserving far-distance fading,
 transforms, draw parameters and scratchpad restoration. Relative source-line
 spacing still differs; native sections remain unchanged.
 
+`FCOVER::Draw` likewise keeps its near-distance opacity assignment with the
+guard. All sixteen retail row addresses match, preserving the outer distance
+cutoff, far-distance fade, draw parameters and scratchpad restoration. Relative
+source-line spacing still differs; only the line-table section changes.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
