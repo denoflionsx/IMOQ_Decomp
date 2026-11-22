@@ -2316,7 +2316,8 @@ void ccAI::Greeting(ccChar* target, int n)
     sceVu0CopyVector(tp, targetPtr->posP);
     sceVu0SubVector(ap, tp, ap);
     gDeg = RAD2DEG(atan2f(ap[0], -ap[1]));
-    SetMoveRun(this, 0);
+    ((ccSpcChar*)bodyPtr)->moveFlag = 0;
+    ((ccSpcChar*)bodyPtr)->runFlag = 0;
 }
 
 void ccAI::ManualMode()

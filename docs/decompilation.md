@@ -3739,6 +3739,14 @@ Only debug sections change, and all 56 compiler-only functions remain exact.
 Type-entry and full-definition exact-position counts increase to 1,520 and
 1,514; instructions, data, function attributes, and other debug metrics remain unchanged.
 
+`ccAI::Greeting` reproduces all 11 retail row addresses with separate
+body movement and run-flag assignments in place of the local `SetMoveRun`
+wrapper, as in the neighboring follow routine. All 170 compiler-only functions,
+instructions, data, relocations, and raw symbol entries remain exact; 23
+compiler-private numbers decrease by one. Type-entry and full-definition LCS
+increase to 9,796 and 9,767, while exact-position counts decrease to 1,517 and
+1,511. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
