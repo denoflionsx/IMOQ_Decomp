@@ -873,7 +873,8 @@ int ccBoss03::ExecPatternIndex(int* tbl, int _index)
     index = _index;
     action = tbl[index++];
     if (action == -1) {
-        _index = index = 1;
+        index = 1;
+        _index = index;
         action = tbl[0];
     }
 
@@ -884,9 +885,8 @@ int ccBoss03::ExecPatternIndex(int* tbl, int _index)
         ChangeAction(12, 3, 4);
         break;
     case 1:
-        if (CheckEpitaph()) {
+        if (CheckEpitaph())
             ChangeAction(13, 3, 4);
-        }
         else {
             ChangeAction(4, 3, 4);
         }

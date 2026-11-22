@@ -3880,6 +3880,13 @@ second pointer branch. Only the raw line-table section changes. All 74
 compiler-only functions remain exact, and other debug comparison metrics
 remain unchanged.
 
+`ccBoss03::ExecPatternIndex` reproduces all 37 retail row addresses with
+`index = 1;` followed by `_index = index;`, and an unbraced first arm in
+the epitaph action branch. The chained reset omits the parameter-copy row;
+sharing the `else` line with the first arm's closing brace still retains the
+extra branch row. All 75 compiler-only functions remain exact, and only debug
+sections change. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
