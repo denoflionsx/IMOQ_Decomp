@@ -367,13 +367,14 @@ inline void ccBoss08_b::Slave()
     sceVu0FVECTOR v;
 
     roots = m_rootTbl;
-    for (i = 0; i < 5; roots++, i++) {
+    for (i = 0; i < 5; i++) {
         roots->Main();
         if (roots->m_quakeTime > 0) {
             roots->m_quakeTime--;
             v[0] = v[1] = 30.0f;
             bossCam->QuakeCam(v);
         }
+        roots++;
     }
 }
 

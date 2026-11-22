@@ -3849,6 +3849,12 @@ exact; seven compiler-private numbers increase. The resulting source-line
 shift also makes `ccThPuccigusoDelete`'s existing line table byte-exact.
 Other debug comparison metrics remain unchanged.
 
+`ccBoss08_b::Slave` reproduces all 13 retail row addresses with the root
+pointer advanced at the end of the body and only the index advanced in the
+`for` clause, matching `_EntryElement`'s traversal structure in the same file.
+Only the raw line-table section changes. All 40 compiler-only functions remain
+exact, and other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
