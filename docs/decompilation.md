@@ -3591,6 +3591,11 @@ index increment in the `for` clause. Only debug sections change. Type-entry
 and full-definition LCS each increase by one, to 9,795 and 9,765; other debug
 comparison metrics remain unchanged.
 
+`ccBossEffThunderStorm::Draw` reproduces all 34 retail row addresses with
+the table pointer advanced at the end of the loop body and the verified
+cuddled status branch. Only the raw line table changes; instructions, data,
+function attributes, and other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

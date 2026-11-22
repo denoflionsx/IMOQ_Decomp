@@ -4111,7 +4111,7 @@ void ccBossEffThunderStorm::Draw()
     tbl = m_tbl;
     n = m_num;
     bAll = 1;
-    for (i = 0; i < n; tbl++, i++) {
+    for (i = 0; i < n; i++) {
         if (tbl->status == 0) {
             if (tbl->interval-- == 0) {
                 tbl->status = 1;
@@ -4122,8 +4122,7 @@ void ccBossEffThunderStorm::Draw()
             }
 
             bAll = 0;
-        }
-        else if (tbl->status == 1) {
+        } else if (tbl->status == 1) {
             bAll = 0;
             if (tbl->thunder->m_bEnabled) {
                 tbl->thunder->Draw();
@@ -4139,6 +4138,7 @@ void ccBossEffThunderStorm::Draw()
                 }
             }
         }
+        tbl++;
     }
 
     if (m_tbl->status == -1) {
