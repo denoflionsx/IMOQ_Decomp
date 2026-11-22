@@ -1969,6 +1969,13 @@ addresses match, preserving `sw`, its distinct flags, flash sequence and
 start-mode assignment. Relative source-line spacing still differs; native
 sections remain unchanged.
 
+`ccThDemo` initializes `flg` and `ExitFlg` in one declaration (one row at +0x18,
+the `str` row at +0x20) and keeps the logo-exit `SetDispFlag(1)` with its guard
+(+0x150 to the loop's next row at +0x164). The menu loop assigns `open->Main()`
+through `cnt` into `flg` in one chained statement (one row from +0x198 to
++0x1a8), and the final idle loop is one line, `for (;;) tsm->Breath(1);`, with no
+row at its back branch (+0x2b4). All 55 retail row addresses match.
+
 `ccThDfCompDelete` writes its null guard, `Delete` call and deletion on one line:
 retail has one row at the test (+0x10) that covers both calls (+0x18, +0x20). All five
 retail row addresses match.

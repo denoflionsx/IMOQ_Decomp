@@ -43,8 +43,7 @@ void ccThDemo(void* data)
 {
     int cnt;
     ccTscb* tsm;
-    int flg = 0;
-    int ExitFlg = 0;
+    int flg = 0, ExitFlg = 0;
     char str[20] = "";
     ccOpening_Control* open;
 
@@ -75,17 +74,14 @@ void ccThDemo(void* data)
         while (!flg) {
             flg = open->LogoMain();
             tsm->Breath(1);
-            if (flg) {
-                dtMenu->SetDispFlag(1);
-            }
+            if (flg) dtMenu->SetDispFlag(1);
         }
 
         open->PlayOpeningStream();
         flg = 0;
         while (!flg) {
             tsm->Breath(1);
-            cnt = open->Main();
-            flg = cnt;
+            flg = cnt = open->Main();
         }
 
         switch (flg) {
@@ -113,7 +109,5 @@ void ccThDemo(void* data)
     ccSqFade(0, 0, 8, 3);
     tsm->Breath(2);
     game->ChangeRequest(3, 7);
-    for (;;) {
-        tsm->Breath(1);
-    }
+    for (;;) tsm->Breath(1);
 }
