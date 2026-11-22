@@ -3515,6 +3515,20 @@ landmark lookup. The unsigned remainder emits the same mask instruction while
 preserving its own row; `randomize &= 3` folds that row into the lookup. Only
 the raw line table changes, preserving instructions, data, and debug records.
 
+`ccAddRtpcWeapon` tests the lower weapon bound and the excluded range in
+nested `if`s, which gives the range test its own retail row at offset 0x14.
+The ordinary-weapon branch's closing brace shares its line with the
+`else if` excluded-range return: retail starts one row at the branch, 0x50,
+and none at the test, 0x58. All fourteen retail row addresses match.
+
+`ccRtownPC::normalMode` stores each landmark distance to `dist` and `ds` with
+one chained assignment, as retail has no rows at the `dist` stores, offsets
+0x7c and 0x2b0. In the chat-group countdown, the reset branch's closing brace
+shares its line with the `else if` test for count 120: retail starts a row at
+the branch, 0x61c, and none at the test, 0x624. The chat-number wrap keeps its
+reset on the guard's line, with no rows at 0x64c or 0x650. All 148 retail row
+addresses match.
+
 `ccMenuCtrl::OpenMenu` reproduces all 20 retail row addresses with separate
 `menuNext = t` and `menu = t` assignments, as in `OpenMenuNWD`. Only debug
 sections change. Type-entry and full-definition LCS decrease by one to 9,794

@@ -112,16 +112,16 @@ level-up, party-chat and both mail tables, emit every type in retail order with 
 references between entries. Across the 213 files, 9,782 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
 Comparing the full definitions of the types they reference gives 9,754 of
-50,846 in order, with 1,524 definitions at their original position in the file.
+50,846 in order, with 1,525 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
-When each type is identified by the file variables that refer to it, 2,224 of
+When each type is identified by the file variables that refer to it, 2,223 of
 the 6,121 directly referenced types retain their relative order. This comparison
 distinguishes arrays with identical bounds and elements used by different variables.
 Across all 215 files, the same declaration mappings preserve all 18,062 retail
 references from functions to file-scope types and variables. Two extra references
 come from a reconstructed message-slot local in each of the character and monster
 book displays.
-All row addresses agree in 3,554 of 4,397 line tables. Of those, 770 also
+All row addresses agree in 3,556 of 4,397 line tables. Of those, 770 also
 reproduce every column and the spacing between source lines. Forty tables
 match byte for byte. They cover the `TOBJ` constructor and destructor, nine
 `EVENTAREA` methods, all nine `EVENTAREAB0` methods, `ccFellow::Brains`,

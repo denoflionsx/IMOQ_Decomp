@@ -790,9 +790,9 @@ int ccRtownPC::normalMode()
     switch (actNum) {
     case 0:
         if (eventMng->entryNpcNum < 10) {
-            float ds = VecLength(posP);
+            float ds;
 
-            dist = ds;
+            dist = ds = VecLength(posP);
             if (ds < farDist) {
                 actNum = 1;
                 ccNaviGetLandmarkPos(pos, markPos[0]);
@@ -840,9 +840,7 @@ int ccRtownPC::normalMode()
             actProcess++;
             break;
         case 1: {
-            ds = VecLength(posP);
-
-            dist = ds;
+            dist = ds = VecLength(posP);
             if (ds > farDist) {
                 actNum = 0;
                 actProcess = 0;
@@ -918,12 +916,9 @@ int ccRtownPC::normalMode()
                         if (rtpcChatCnt[chatGp.gpID] > 240) {
                             rtpcChatCnt[chatGp.gpID] = 0;
                             actCnt = 0;
-                        }
-                        else if (rtpcChatCnt[chatGp.gpID] == 120) {
+                        } else if (rtpcChatCnt[chatGp.gpID] == 120) {
                             rtpcChatNum++;
-                            if (rtpcChatNum > 12) {
-                                rtpcChatNum = 0;
-                            }
+                            if (rtpcChatNum > 12) { rtpcChatNum = 0; }
                             else {
                                 rtpcChatCnt[chatGp.gpID] = 0;
                             }
@@ -1309,29 +1304,27 @@ static void rTownNPCInfluence(ccChar* p)
 
 void ccAddRtpcWeapon(int id)
 {
-    if (id >= 30 && (id <= 137 || id >= 159)) {
-        char* ccs;
+    if (id >= 30) {
+        if (id <= 137 || id >= 159) {
+            char* ccs;
 
-        if (id < 128) {
-            id -= 30;
-            ccs = rtpcWeaponName[id];
-        }
-        else {
-            if (id <= 137) {
+            if (id < 128) {
+                id -= 30;
+                ccs = rtpcWeaponName[id];
+            } else if (id <= 137) {
                 return;
             }
-
-            if (id >= 159 && id < 168) {
+            else if (id >= 159 && id < 168) {
                 id -= 159;
                 ccs = tvpcWeaponName[id];
             }
             else {
                 return;
             }
-        }
 
-        if (*ccs) {
-            ccAddFileListName(7, ccs);
+            if (*ccs) {
+                ccAddFileListName(7, ccs);
+            }
         }
     }
 }
