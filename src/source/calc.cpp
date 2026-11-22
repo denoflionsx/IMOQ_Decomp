@@ -102,13 +102,9 @@ float ccRandF(float sc, float abs)
 
     ret = sc * (ccRand() / 2147483648.0);
     if (ret < 0.0f) {
-        if (ret < -abs) {
-            ret = -abs;
-        }
+        if (ret < -abs) { ret = -abs; }
     }
-    else if (ret > abs) {
-        ret = abs;
-    }
+    else if (ret > abs) { ret = abs; }
 
     return ret;
 }

@@ -1525,6 +1525,13 @@ retail row addresses remain, with one extra row at the test, down from two.
 The decrement stays separate to preserve native code; only line-table sections
 change. Base update, camera calculation and leaf-hold release are preserved.
 
+The two-argument `ccRandF` keeps its negative and positive clamps with
+their guards. All eight retail row addresses match, preserving the nested
+sign test, random generation and software-double helper sequence. Columns
+and relative source-line spacing also match; native sections remain unchanged.
+One more type entry keeps its original index; other type-order metrics are
+unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
