@@ -1223,7 +1223,8 @@ void ccRtownPC::changeRoute(int changetype)
 
     navi.finishFlag = 1;
     do {
-        randomize = ccRand() & 3;
+        randomize = ccRand();
+        randomize %= 4;
         targetNum = markPos[randomize];
     } while (targetNum == targetNumOld);
     targetNumStart = targetNumOld;

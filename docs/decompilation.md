@@ -3456,6 +3456,12 @@ other debug comparison metrics are unchanged.
 the single direction load and both stores; only the raw line table changes.
 All other debug comparison metrics remain unchanged.
 
+`ccRtownPC::changeRoute` reproduces all 15 retail row addresses with the random
+call assigned to unsigned `randomize`, followed by `randomize %= 4` and the
+landmark lookup. The unsigned remainder emits the same mask instruction while
+preserving its own row; `randomize &= 3` folds that row into the lookup. Only
+the raw line table changes, preserving instructions, data, and debug records.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
