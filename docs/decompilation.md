@@ -6353,6 +6353,21 @@ copies of these inline functions for calls from other units. Their native
 symbol bindings, addresses and instructions match retail. The GCC build
 uses ordinary definitions so the same calls can link.
 
+`ccGetDircChg` assigns the difference to `rd` and `d` inside its zero test, with the
+early return on the same line: retail's row at +0xc runs through the test (+0x28) and
+the return (+0x30). The final clamp and negation are one-line guards (rows at +0x14c and
++0x15c, none at +0x158 or +0x164). All 33 retail row addresses match.
+
+`ccSetDist` reads `*ndp` into `nd` first and repeats the read in its difference test,
+`if (d = td - *ndp)`, as `message.cpp` and `menu.cpp` assign in a test. The shared load
+keeps `nd`'s row at +0x0 and the subtraction starts the test's row at +0x4, with none at
+the compare (+0x8). All seven retail row addresses match.
+
+`ccCheckCameraDeg` writes its range test with `ret = 1` on one line and `else ret = 0;`
+on the next: retail's row at +0x114 runs through the assignment (+0x130) and the branch
+(+0x134), and the `else` assignment starts its own row at +0x13c. All 18 retail row
+addresses match.
+
 Retail's line table gives the source line of every instruction. When one line covers a
 loop, an auto-inlined callee and an assignment (`ccModelHitCheckQ`), it was one statement
 that called an inline function, whose locals get no records. Two field copies on one line

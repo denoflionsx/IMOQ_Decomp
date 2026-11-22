@@ -207,11 +207,7 @@ signed short ccGetDircChg(short nd, short td, int param)
     slong ld;
     slong rd;
 
-    rd = td - nd;
-    d = rd;
-    if (d == 0) {
-        return 0;
-    }
+    if ((d = rd = td - nd) == 0) return 0;
 
     d &= 0xFFFF;
     d <<= 4;
@@ -257,13 +253,9 @@ signed short ccGetDircChg(short nd, short td, int param)
         break;
     }
 
-    if (d > 0x6000) {
-        d = 0x6000;
-    }
+    if (d > 0x6000) d = 0x6000;
 
-    if (fd) {
-        d = -d;
-    }
+    if (fd) d = -d;
 
     return d;
 }
@@ -388,9 +380,8 @@ void ccSetDist(float* ndp, float td, float param)
     float nd;
     float d;
 
-    d = td - *ndp;
-    if (d) {
-        nd = *ndp;
+    nd = *ndp;
+    if (d = td - *ndp) {
         d *= param;
         nd += d;
         *ndp = nd;
@@ -446,12 +437,8 @@ int ccCheckCameraDeg(float* pos, short pdeg)
     s->degCam = atan2f(s->viewPos[1] - s->camPos[1], s->viewPos[0] - s->camPos[0]);
     s->degCam2 = RAD2DEG(s->degCam);
     s->cdeg = pdeg + (s->deg2 - s->degCam2);
-    if (s->cdeg > 0 && s->cdeg < pdeg * 2) {
-        ret = 1;
-    }
-    else {
-        ret = 0;
-    }
+    if (s->cdeg > 0 && s->cdeg < pdeg * 2) ret = 1;
+    else ret = 0;
 
     ccSys->spadAdrs = (upointer)s;
     return ret;
