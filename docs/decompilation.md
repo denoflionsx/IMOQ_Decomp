@@ -2679,6 +2679,16 @@ preserving clump/animation destruction order, base destruction and conditional
 deallocation. Native sections remain unchanged. Both type-order subsequences
 decrease by one, with retail-position counts and declaration mappings unchanged.
 
+`ccBossEffCinemaFade::~ccBossEffCinemaFade` restores its existing
+`Clear` API, already used by the constructor, and keeps layer/fade-array deletes
+with their guards. All six retail row addresses remain in order, with one extra
+fade-array guard row instead of six extras. Resource cleanup, reset-store order,
+base destruction and deallocation are preserved. Native sections and symbol
+entries remain unchanged; private constant names are renumbered and data
+verification passes. Both type-order subsequences increase by two, both
+retail-position counts decrease by five, and the variable-owned type subsequence
+decreases by two; declaration mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
