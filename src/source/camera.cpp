@@ -324,9 +324,7 @@ void cameraSet()
         sceVu0ScaleVector(vo, vo, 0.5f);
         sceVu0SubVector(vd, activeCamPtr->view, activeCamPtr->pos);
         dd = sqrtf(sceVu0InnerProduct(vd, vd));
-        if (dd < 280.0f) {
-            dd = dd / 280.0f;
-        }
+        if (dd < 280.0f) dd = dd / 280.0f;
         else {
             dd = 1.0f;
         }

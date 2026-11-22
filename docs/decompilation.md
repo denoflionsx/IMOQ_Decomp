@@ -2127,6 +2127,12 @@ offsets, GS display bit fields and the full-height/FSAA paths shared with
 `SetScreenModeMain`. Relative source-line spacing still differs; native sections
 and all other comparison metrics remain unchanged.
 
+`cameraSet` keeps its sub-280-unit distance attenuation assignment with
+its guard. All twenty-nine retail row addresses match, preserving local
+vectors/matrix, shake composition, coordinate conversion and `SetSysView`.
+Relative source-line spacing still differs; only line-table sections change
+and all other comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
