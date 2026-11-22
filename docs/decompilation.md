@@ -3183,6 +3183,17 @@ match, preserving list masks, lookup order and early returns. Relative
 source-line spacing still differs. Only raw debug sections change; all other
 top-level debug metrics remain unchanged.
 
+`ccEntryFlyFontNew` assigns `sx` and `sy` separately in each numeric-size
+branch. Retail records the horizontal constant load and the vertical copy
+on distinct rows; chained assignments omitted the latter at +0x7c, +0xa4
+and +0xbc. All 17 retail row addresses match, preserving the miss return,
+number conversion, size thresholds and string arguments. Relative
+source-line spacing still differs. Native sections and symbol entries
+remain unchanged; two private constants are renumbered, and data
+verification passes. Type-entry LCS gains one entry, and type-entry and
+full-definition exact-position counts each gain one; all other top-level
+debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

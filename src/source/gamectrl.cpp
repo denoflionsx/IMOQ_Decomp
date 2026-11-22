@@ -1631,13 +1631,16 @@ ccDamUprStr* ccEntryFlyFontNew(int col, int num, float*, ccChar* ch, float sx, f
 
     Int2StrFF(str, num, 5);
     if (num >= 1000) {
-        sy = sx = 1.6f;
+        sx = 1.6f;
+        sy = 1.6f;
     }
     else if (num >= 100) {
-        sy = sx = 1.3f;
+        sx = 1.3f;
+        sy = 1.3f;
     }
     else {
-        sy = sx = 1.0f;
+        sx = 1.0f;
+        sy = 1.0f;
     }
 
     return ccDamUprStr::AddStr(str, col, 3, ch, sx, sy);
