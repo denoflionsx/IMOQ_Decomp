@@ -4186,6 +4186,13 @@ unchanged, as do the class-specific parameter accesses and switch cases.
 All 54 compiler-only functions remain exact, and only debug sections change.
 Other debug comparison metrics remain unchanged.
 
+`ccSkill::HealingSystem` reproduces all 21 retail row addresses with
+short guarded character-target recovery calls and a short SP clamp. The
+expanded arms add five rows. Both repeated target checks, parameterized
+and normal recovery paths, SP use, and completion flags remain unchanged.
+All 54 compiler-only functions remain exact, and only debug sections change.
+Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

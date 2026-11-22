@@ -2073,17 +2073,13 @@ void ccSkill::HealingSystem()
         if (target && ccCheckTarget(target)) {
             ccSeOn3D(75, tPos);
             if (ID == 295) {
-                if (target && ccCheckTarget(target)) {
-                    ccSkillRecovery(creator, target, ID, cParam);
-                }
+                if (target && ccCheckTarget(target)) { ccSkillRecovery(creator, target, ID, cParam); }
                 else {
                     ccSkillRecovery(creator, tPos, ID, cParam);
                 }
             }
             else {
-                if (target && ccCheckTarget(target)) {
-                    ccSkillRecovery(creator, target, ID, 0);
-                }
+                if (target && ccCheckTarget(target)) { ccSkillRecovery(creator, target, ID, 0); }
                 else {
                     ccSkillRecovery(creator, tPos, ID, 0);
                 }
@@ -2093,9 +2089,7 @@ void ccSkill::HealingSystem()
         if (creator && (type == 0 || type == 2)) {
             if (type == 0) {
                 n = creator->GetSP() - ccGetSkillParam(ID)->cost;
-                if (n < 0) {
-                    n = 0;
-                }
+                if (n < 0) n = 0;
 
                 SetSP(creator, n);
             }
