@@ -4620,9 +4620,8 @@ void ccBossEffTransform::Draw()
                 EntryLay(2);
             }
 
-            if (count == 60) {
+            if (count == 60)
                 scFadeDef->EntryFlash3(120, 30, 30, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
-            }
             else if (count >= 150) {
                 m_count = 0;
                 m_proccess++;
@@ -4635,10 +4634,8 @@ void ccBossEffTransform::Draw()
             m_gp = 0;
         }
 
-        if (!m_gp) {
-            if (m_count++ >= 120) {
-                m_bEnabled = 0;
-            }
+        if (!m_gp && m_count++ >= 120) {
+            m_bEnabled = 0;
         }
         break;
     }
@@ -4648,7 +4645,7 @@ void ccBossEffTransform::Draw()
     sceVu0FVECTOR s = { 0.5f, 2.0f, 0.5f, 1.0f };
     int i;
 
-    for (i = 0; i < 8; lay++, i++) {
+    for (i = 0; i < 8; i++) {
         if (lay->status > 0) {
             eff->SetMatrix_PosRotZYXScale(m_pos, lay->dirc, s);
             eff->SetTransparency(lay->alpha);
@@ -4659,8 +4656,7 @@ void ccBossEffTransform::Draw()
                     lay->alpha = 1.0f;
                     lay->status = 2;
                 }
-            }
-            else if (lay->status == 2) {
+            } else if (lay->status == 2) {
                 lay->alpha -= 0.033333335f;
                 if (lay->alpha <= 0.0f) {
                     lay->alpha = 0.0f;
@@ -4668,6 +4664,7 @@ void ccBossEffTransform::Draw()
                 }
             }
         }
+        lay++;
     }
 }
 

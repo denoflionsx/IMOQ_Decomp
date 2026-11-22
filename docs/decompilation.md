@@ -3661,6 +3661,14 @@ compiler-private numbers decrease by one. Type-entry and full-definition LCS
 increase to 9,795 and 9,765, while their exact-position counts decrease to
 1,517 and 1,511. Other debug comparison metrics remain unchanged.
 
+`ccBossEffTransform::Draw` reproduces all 45 retail row addresses with
+a single-statement flash branch, a combined no-generator/count completion
+guard, the verified cuddled layer-status branch, and the layer pointer advanced
+in the loop body. Instructions, data, relocations, and raw symbol entries stay
+exact; 25 compiler-private numbers change. Type-entry LCS decreases to 9,794,
+while type-entry and full-definition exact-position counts increase to 1,519
+and 1,513. Full-definition LCS and other debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
