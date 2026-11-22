@@ -275,24 +275,16 @@ unsigned int ccFractionalHsv(unsigned int c0, float per0, float per1)
     af = s;
     af *= 1.4f - per0;
     s = af;
-    if (s < 0) {
-        s = 0;
-    }
+    if (s < 0) s = 0;
 
-    if (s > 255) {
-        s = 255;
-    }
+    if (s > 255) s = 255;
 
     af = a;
     af *= per1;
     a = af;
-    if (a < 0) {
-        a = 0;
-    }
+    if (a < 0) a = 0;
 
-    if (a > 255) {
-        a = 255;
-    }
+    if (a > 255) a = 255;
 
     hsv = (h << 16) | (s << 8) | v;
     col = hsv2rgb(hsv);

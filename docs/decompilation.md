@@ -2009,6 +2009,13 @@ and exact-position count gain one, as does the variable-owned exact-position
 count; the variable-owned subsequence loses one. Definitions and references
 remain unchanged. Relative source-line spacing still differs.
 
+`ccFractionalHsv` keeps its four saturation/alpha clamp assignments with
+their guards. All nineteen retail row addresses remain in order, reducing
+five extra rows to one at the packed-result boundary. The recorded locals,
+conversion API and arithmetic remain intact; native sections are unchanged.
+The type-entry subsequence gains one entry and its exact-position count
+loses one; definitions and references remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
