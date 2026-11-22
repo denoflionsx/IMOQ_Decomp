@@ -4883,6 +4883,22 @@ private numbers change, and the data audit passes. Row-PC agreement rises to
 to 9,781 and 9,754; exact-position counts each increase by two, to 1,527 and
 1,522. Other top-level metrics remain unchanged.
 
+`ccAI::ResurrectSPC` retains all 33 retail row addresses with one extra
+row at +0x4f8 for the return after delegated message sending. Separate dead-
+state/solution and helper-presence/result-choice guards recover +0x240/+0x3c0.
+Short self/eligibility returns, first-time clears and message-class selection,
+plus an unbraced party traversal, remove
++0x34/+0x1d0/+0x35c/+0x374/+0x408/+0x410/+0x5fc/+0x614/+0x628. The existing
+independent delegation return remains pending source evidence for its boundary.
+Skill/item eligibility, party order and self exclusion, revival-state tests,
+solution suppression, skill precedence, delegation/random choice, message
+classes and IDs, item fallback, first-time handling, and result behavior remain
+unchanged. All 170 compiler-only functions, native sections, relocations, raw
+symbol entries, and this function's complete retail local records remain exact.
+Only debug sections and one compiler-private number change, and the data audit
+passes. Every top-level debug comparison metric remains unchanged because the
+table still has one extra row.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

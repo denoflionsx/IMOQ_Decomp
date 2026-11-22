@@ -8388,59 +8388,52 @@ int ccAI::ResurrectSPC()
     ccSpcChar* tp;
     ccCondition* cd;
 
-    if (selfFlag) {
-        return 0;
-    }
+    if (selfFlag) return 0;
 
     iid = SearchItemListBySkill(180);
     sid = CheckSkillList(180) && ccSkillCostCheck(bodyPtr, 180) ? 1 : 0;
-    if (iid == -1 && !sid) {
-        return 0;
-    }
+    if (iid == -1 && !sid) return 0;
 
-    for (i = 0; i < getPartyMenberNum(); i++) {
+    for (i = 0; i < getPartyMenberNum(); i++)
         if (getPartyMenberID(i) != CharacterIDOf(bodyPtr)) {
             tp = (ccSpcChar*)getPartyMenberChar(i);
             if (tp) {
                 cd = &tp->condition;
-                if (cd->dead != 0 && cd->dead != 5 && !CheckSolution(0x50000, tp)) {
-                    if (sid == 1) {
-                        SysMsgFromMeToMe(0x50000, tp, 30, 0, 0);
-                        if (firstTime) {
-                            firstTime = 0;
+                if (cd->dead != 0 && cd->dead != 5) {
+                    if (!CheckSolution(0x50000, tp)) {
+                        if (sid == 1) {
+                            SysMsgFromMeToMe(0x50000, tp, 30, 0, 0);
+                            if (firstTime) firstTime = 0;
+
+                            return 1;
                         }
 
-                        return 1;
-                    }
+                        if (iid != -1) {
+                            if (game->inBattle != 1) {
+                                op = (ccSpcChar*)CheckSkillOtherSPC(180);
+                                if (op) {
+                                    if (checkSkillOtherSPCFlag == -1 || ((rand() >> 3) & 1)) {
+                                        nm = tp->CheckSysMsgID();
+                                        if (checkSkillOtherSPCFlag != -1) nm |= 0xB0000;
+                                        else {
+                                            nm |= 0x50000;
+                                        }
 
-                    if (iid != -1) {
-                        if (game->inBattle != 1) {
-                            op = (ccSpcChar*)CheckSkillOtherSPC(180);
-                            if (op && (checkSkillOtherSPCFlag == -1 || ((rand() >> 3) & 1))) {
-                                nm = tp->CheckSysMsgID();
-                                if (checkSkillOtherSPCFlag != -1) {
-                                    nm |= 0xB0000;
+                                        ccAISysMsgSendP(nm, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, checkSkillOtherSPCFlag, 0);
+                                        return 0;
+                                    }
                                 }
-                                else {
-                                    nm |= 0x50000;
-                                }
-
-                                ccAISysMsgSendP(nm, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, checkSkillOtherSPCFlag, 0);
-                                return 0;
                             }
-                        }
 
-                        SysMsgFromMeToMe(0xB0000, tp, 30, iid, 0);
-                        if (firstTime) {
-                            firstTime = 0;
-                        }
+                            SysMsgFromMeToMe(0xB0000, tp, 30, iid, 0);
+                            if (firstTime) firstTime = 0;
 
-                        return 1;
+                            return 1;
+                        }
                     }
                 }
             }
         }
-    }
 
     return 0;
 }
