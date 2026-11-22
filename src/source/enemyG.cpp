@@ -835,30 +835,22 @@ void ccEnemyG::thinkGold()
 
         if (mycon->sleep > 0) {
             mycon->sleep -= dtime;
-            if (mycon->sleep < 0) {
-                mycon->sleep = 0;
-            }
+            if (mycon->sleep < 0) mycon->sleep = 0;
         }
 
         if (mycon->confusion > 0) {
             mycon->confusion -= dtime;
-            if (mycon->confusion < 0) {
-                mycon->confusion = 0;
-            }
+            if (mycon->confusion < 0) mycon->confusion = 0;
         }
 
         if (mycon->charm > 0) {
             mycon->charm -= dtime;
-            if (mycon->charm < 0) {
-                mycon->charm = 0;
-            }
+            if (mycon->charm < 0) mycon->charm = 0;
         }
 
         if (mycon->paralysis > 0) {
             mycon->paralysis -= dtime;
-            if (mycon->paralysis < 0) {
-                mycon->paralysis = 0;
-            }
+            if (mycon->paralysis < 0) mycon->paralysis = 0;
         }
     }
 
@@ -895,16 +887,12 @@ void ccEnemyG::thinkGold()
         else if (goldVolume > 2) {
             if (mycon->hold) {
                 if (!goldPreHold) {
-                    if (!goldEscCnt) {
-                        goldEscCnt = 1;
-                    }
+                    if (!goldEscCnt) goldEscCnt = 1;
 
                     sceVu0CopyVector(goldEscPos, pos);
                 }
                 else {
-                    if (goldEscCnt) {
-                        goldEscCnt++;
-                    }
+                    if (goldEscCnt) goldEscCnt++;
 
                     ccTransPosFW2LW(goldEscPos, goldEscPos);
                     if (ccGetDist(pos, goldEscPos) > 500.0f) {
@@ -915,14 +903,14 @@ void ccEnemyG::thinkGold()
                 }
             }
             else {
-                if (goldEscCnt) {
-                    goldEscCnt--;
-                }
+                if (goldEscCnt) goldEscCnt--;
             }
         }
         else {
-            if (!mycon->hold && goldPreHold == 1 && !goldDisHold) {
-                goldDisHold = 1;
+            if (!mycon->hold && goldPreHold == 1) {
+                if (!goldDisHold) {
+                    goldDisHold = 1;
+                }
             }
         }
     }
@@ -940,8 +928,7 @@ void ccEnemyG::thinkGold()
             if (targetFlag) {
                 if (targetDist > tParam->atkRangeC) {
                     setActGold(3);
-                }
-                else if (targetDist < tParam->atkRangeA) {
+                } else if (targetDist < tParam->atkRangeA) {
                     setActGold(1);
                 }
                 else {
@@ -957,8 +944,10 @@ void ccEnemyG::thinkGold()
                 setActGold(3);
             }
             else {
-                if (!(actCnt & 0x3F) && (ccRand() & 1)) {
-                    setActGold(2);
+                if (!(actCnt & 0x3F)) {
+                    if (ccRand() & 1) {
+                        setActGold(2);
+                    }
                 }
             }
         }
@@ -976,8 +965,10 @@ void ccEnemyG::thinkGold()
         break;
     case 2:
         actCnt++;
-        if (!(actCnt & 0xFF) && (ccRand() & 3)) {
-            setActGold(5);
+        if (!(actCnt & 0xFF)) {
+            if (ccRand() & 3) {
+                setActGold(5);
+            }
         }
 
         if (selectTarget()) {

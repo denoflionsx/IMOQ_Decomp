@@ -3390,6 +3390,13 @@ the unheld escape branch. The constant escape case passes `-0.8f` directly.
 This preserves the four retail `lep` records and their storage, all instructions,
 and every other project-wide debug comparison metric.
 
+`ccEnemyG::thinkGold` reproduces all 141 retail row addresses with short
+status clamps and escape-counter updates, separate periodic random checks, a
+separate `goldDisHold` guard, and a verified cuddled target-distance branch.
+All 15 linked `enemyG.cpp` line tables now reproduce their retail row addresses.
+Instructions, function attributes, and all other debug comparison metrics agree
+with the preceding build; only compiler-private literal numbers change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
