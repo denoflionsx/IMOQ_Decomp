@@ -4488,6 +4488,16 @@ increase by two, to 9,793 and 9,765; their exact-position counts increase by
 one, to 1,520 and 1,515. Variable-owned type LCS and exact-position counts each
 decrease by one, to 2,225 and 477. Other debug comparison metrics remain unchanged.
 
+`ccAI::CheckHealSkillOtherSPC` reproduces all 21 retail row addresses
+with separate dead-state/condition and skill-mask/schedule guards, plus short
+initial failure and item-fallback returns. The nested checks recover +0x9c/+0xec;
+the short returns remove +0x3c/+0x144. Party-size gating, self exclusion,
+condition-check order, scheduled-healing exclusion, HP threshold, item fallback,
+shared result flag, and candidate traversal remain unchanged. All 170
+compiler-only functions, instructions, data, relocations, and raw symbol entries
+remain exact; only line tables and one compiler-private number change.
+Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

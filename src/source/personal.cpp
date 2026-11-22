@@ -8275,9 +8275,7 @@ ccChar* ccAI::CheckHealSkillOtherSPC(int hp)
     int myID;
 
     checkHealSkillOtherSPCFlag = -1;
-    if (getPartyMenberNum() < 3) {
-        return 0;
-    }
+    if (getPartyMenberNum() < 3) return 0;
 
     myID = checkPartyMenberNum(bodyPtr->base->id);
     for (i = 1; i < 3; i++) {
@@ -8285,15 +8283,17 @@ ccChar* ccAI::CheckHealSkillOtherSPC(int hp)
             tp = (ccSpcChar*)getPartyMenberChar(i);
             if (tp) {
                 cd = tp->GetCondition();
-                if (!tp->condition.dead && !cd->sleep && !cd->hold && !cd->paralysis && !cd->charm && !cd->confusion) {
-                    if ((tp->ai->skillMask & 4) && !tp->ai->CheckHealingSchedule()) {
-                        if (hp < tp->ai->CheckHealHpSkill()) {
-                            return tp;
-                        }
+                if (!tp->condition.dead) {
+                    if (!cd->sleep && !cd->hold && !cd->paralysis && !cd->charm && !cd->confusion) {
+                        if (tp->ai->skillMask & 4) {
+                            if (!tp->ai->CheckHealingSchedule()) {
+                                if (hp < tp->ai->CheckHealHpSkill()) {
+                                    return tp;
+                                }
 
-                        checkHealSkillOtherSPCFlag = tp->ai->SearchItemListByHeal(hp);
-                        if (checkHealSkillOtherSPCFlag != -1) {
-                            return tp;
+                                checkHealSkillOtherSPCFlag = tp->ai->SearchItemListByHeal(hp);
+                                if (checkHealSkillOtherSPCFlag != -1) return tp;
+                            }
                         }
                     }
                 }
