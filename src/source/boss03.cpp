@@ -723,9 +723,7 @@ void ccBoss03::Affect()
                 ccHitMarkDisp(this, GetAffectPerson());
                 if (cheatHP) {
                     hp -= p0 / 10;
-                    if (hp < mhp / 2) {
-                        hp = mhp / 2;
-                    }
+                    if (hp < mhp / 2) { hp = mhp / 2; }
                 }
                 else {
                     hp -= p0;
@@ -743,11 +741,9 @@ void ccBoss03::Affect()
                 HP = hp;
             }
 
-            if (!CheckEpitaph() && !m_bHighDrive) {
-                if (GetPP() >= GetMaxPP() >> 1) {
-                    m_breserveLaser = 1;
-                    m_bHighDrive = 1;
-                }
+            if (!CheckEpitaph() && !m_bHighDrive && GetPP() >= GetMaxPP() >> 1) {
+                m_breserveLaser = 1;
+                m_bHighDrive = 1;
             }
             break;
         default:

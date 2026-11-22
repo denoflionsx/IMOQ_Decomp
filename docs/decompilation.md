@@ -3976,6 +3976,15 @@ row. All nine compiler-only functions, instructions, data, relocations, and
 raw symbol entries remain exact; only line tables and one compiler-private
 number change. Other debug comparison metrics remain unchanged.
 
+`ccBoss03::Affect` reproduces all 38 retail row addresses with a short
+half-HP clamp, as in the matched seed and killer-eye affect routines, and
+the high-drive eligibility and PP threshold on one combined guard. The
+original test order and the two flag stores remain unchanged. All 75
+compiler-only functions, instructions, data, relocations, and raw symbol
+entries remain exact; 18 compiler-private numbers change. Type-entry and
+full-definition LCS increase to 9,792 and 9,764. Other debug comparison
+metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
