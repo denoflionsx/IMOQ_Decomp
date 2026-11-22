@@ -1373,16 +1373,7 @@ void ccSaveData::ConvGame()
         if (!(partyMemberFlag & (1 << i))) {
             s = &charTbl[i];
             d = &spcParam[i];
-            d->base.name = s->base.name;
-            d->base.ccsname = s->base.ccsname;
-            d->base.type = s->base.type;
-            d->base.id = s->base.id;
-            d->base.level = s->base.level;
-            d->base.exp = s->base.exp;
-            d->base.gold = s->base.gold;
-            d->base.height = s->base.height;
-            d->base.width = s->base.width;
-            d->base.msg = s->base.msg;
+            d->base = s->base;
             d->maxHP = s->maxHP;
             d->maxSP = s->maxSP;
             d->elm = s->elm;
@@ -1391,15 +1382,17 @@ void ccSaveData::ConvGame()
             d->job = s->job;
             d->friendship = s->friendship;
             il = itemList[i];
-            for (j = 0; j < 40; il++, j++) {
+            for (j = 0; j < 40; j++) {
                 il->id = -1;
                 il->category = -1;
                 il->num = 0;
+                il++;
             }
 
             sl = skillList[i];
-            for (j = 0; j < 20; sl++, j++) {
+            for (j = 0; j < 20; j++) {
                 *sl = -1;
+                sl++;
             }
         }
     }

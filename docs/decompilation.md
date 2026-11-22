@@ -2963,6 +2963,18 @@ order are preserved; native sections remain unchanged. Both type-order
 subsequences increase by one; other type metrics and declaration mappings
 remain unchanged.
 
+`ccSaveData::ConvGame` copies the common `ccCharBaseParam` through
+`d->base = s->base`, following its adjacent element/equipment aggregate
+copies. Retail gives all ten base members one row. Its inventory and skill
+clears advance `il` and `sl` at the ends of their loop bodies, leaving `j++`
+in the headers as matched scan siblings do. All 32 retail row addresses
+match, preserving member-copy order, party-member gating, cleared entries,
+load/trade initialization and the final flag. Relative source-line spacing
+still differs. Native sections and symbol entries remain unchanged; fifteen
+private constants are renumbered, and data verification passes. The
+variable-owned retail-position type count increases by one; other type
+metrics and declaration mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
