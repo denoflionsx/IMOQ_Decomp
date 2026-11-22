@@ -3451,6 +3451,11 @@ Only debug sections change. Type-entry and full-definition exact-position
 counts each increase by one, to 1,516 and 1,510; their LCS counts and all
 other debug comparison metrics are unchanged.
 
+`ccBoss07::OnThinkReturn` reproduces all 16 retail row addresses with separate
+`moveDirc = centerDirc` and `dirc[2] = moveDirc` assignments. The compiler retains
+the single direction load and both stores; only the raw line table changes.
+All other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

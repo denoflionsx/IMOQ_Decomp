@@ -1271,7 +1271,8 @@ void ccBoss07::OnThinkEscape()
 void ccBoss07::OnThinkReturn()
 {
     moveSpd = 5.0f;
-    dirc[2] = moveDirc = centerDirc;
+    moveDirc = centerDirc;
+    dirc[2] = moveDirc;
     if (stop || condition.hold) {
         moveSpd = 0.0f;
         return;
