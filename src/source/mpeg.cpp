@@ -626,13 +626,9 @@ int vblankHandler()
                 goto end;
             }
 
-            if (defMainTh) {
-                iSuspendThread(defMainTh);
-            }
+            if (defMainTh) { iSuspendThread(defMainTh); }
 
-            if (videoDecTh) {
-                iSuspendThread(videoDecTh);
-            }
+            if (videoDecTh) { iSuspendThread(videoDecTh); }
 
             return 1;
         }

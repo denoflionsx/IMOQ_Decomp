@@ -1640,6 +1640,11 @@ preserving the reset store order, scoped character locals, condition APIs,
 party-mode restoration and effect restart. Relative source-line spacing still
 differs; only line-table sections change.
 
+`vblankHandler` keeps each thread-suspension call with its nonzero-ID
+guard. All thirty-one retail row addresses match, preserving DMA and buffer
+state, interrupt exits, both local records and thread-call order. Relative
+source-line spacing still differs; native sections remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
