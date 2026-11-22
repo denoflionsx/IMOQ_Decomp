@@ -235,9 +235,7 @@ HtmlData* Web_control::WebList()
     MoveCur();
     SetLength();
     WriteList();
-    if (ccSys->pad[0].push & saveData->assignPADcancel) {
-        Webmode = 4;
-    }
+    if (ccSys->pad[0].push & saveData->assignPADcancel) { Webmode = 4; }
     else if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
         ccSeOn(4);
         tempHtml = htmllist.at(listNO);

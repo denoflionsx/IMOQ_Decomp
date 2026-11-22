@@ -1397,6 +1397,10 @@ optional list-length update with their guards. All twenty-two retail row
 addresses match, preserving the state transitions, list APIs and cleanup
 sequence. Relative source-line spacing remains different; native sections
 are unchanged.
+`Web_control::WebList` likewise keeps its cancellation assignment with the
+guard. All fourteen retail row addresses match, preserving cancel priority,
+the menu-gated selection, HTML-list access and reset suppression. Relative
+source-line spacing remains different; native sections are unchanged.
 `ResWindow_Control` repeats its state-15 check at line 1548. Its inferred
 `SetMailStatus` helper retains the saved-data pointer after `A_Point` is read.
 
