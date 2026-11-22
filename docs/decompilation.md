@@ -1520,6 +1520,11 @@ with their guards. All twenty-seven retail row addresses match, preserving
 the independent flag tests, frame-rate pulse and cursor drawing APIs. Relative
 source-line spacing still differs; native sections remain unchanged.
 
+`ccBoss03::Main` keeps its attack-wait zero clamp with the guard. All nine
+retail row addresses remain, with one extra row at the test, down from two.
+The decrement stays separate to preserve native code; only line-table sections
+change. Base update, camera calculation and leaf-hold release are preserved.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

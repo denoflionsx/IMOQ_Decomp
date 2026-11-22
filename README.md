@@ -136,6 +136,7 @@ order, covering 1,033 rows.
 The `EVENTAREA01` and `EVENTAREA06` destructors each retain their four retail
 rows, with one extra row.
 `ccMatchStr2` retains all twelve retail rows, with one extra loop-boundary row.
+`ccBoss03::Main` retains all nine retail rows, with one extra clamp-test row.
 Run `python tools/compare_debug.py --detail --list` to see the differing
 function declarations and register locations alongside the `.debug` and `.line` counts.
 

@@ -679,9 +679,7 @@ void ccBoss03::Main()
     case 21:
     case 29:
         m_atkWait--;
-        if (m_atkWait < 0) {
-            m_atkWait = 0;
-        }
+        if (m_atkWait < 0) { m_atkWait = 0; }
         break;
     }
 
