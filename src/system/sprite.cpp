@@ -765,7 +765,8 @@ static inline void CopyTexTo(ccSprite* d, ccSprite* m)
 
 void ccSprite::CopyTex(ccSprite* m)
 {
-    CopyTexTo(this, m);
+    tex0 = m->tex0;
+    tex1 = m->tex1;
 }
 
 void ccSprite::Trans()
@@ -911,7 +912,7 @@ static inline void SetCtrl(ccSprite* s, int on, int bit)
 
 void ccMask::MakePacketS(int code, int t)
 {
-    msp->CopyTex(this);
+    CopyTexTo(msp, this);
     msp->SetDrawLayer(layer);
     msp->SetTexPos(wu >> 4, wv >> 4, wi);
     msp->SetTexelSize(su, (int)sy);

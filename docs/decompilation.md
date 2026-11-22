@@ -5092,6 +5092,15 @@ conditionally stores `clutChunk`. Delegating to the otherwise equivalent
 preserves all native sections, relocations, and function debug records;
 private compiler numbers and file-scope type order change.
 
+`ccSprite::CopyTex` reproduces all four retail rows and their relative source
+layout with direct `tex0` and `tex1` member assignments. The retail function has
+no copy temporaries. Calling the existing `CopyTexTo` helper omits the second
+load row at `+0x8`. Keep `ccMask::MakePacketS` on that helper directly: inlining
+the revised `CopyTex` into it changes the register choices for the texture-copy
+sequence. With the caller retained this way, both functions' rows and debug
+attributes match, all 14 unit functions remain native matches, and only debug
+sections change in the raw object.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
