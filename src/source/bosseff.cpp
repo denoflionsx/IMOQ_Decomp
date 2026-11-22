@@ -3812,9 +3812,7 @@ ccBossEffIceBreak::ccBossEffIceBreak(float* tPos, float scale)
 ccBossEffIceBreak::~ccBossEffIceBreak()
 {
     delete m_cmpIce;
-    if (m_gp) {
-        m_gp->ParticleKill();
-    }
+    if (m_gp) { m_gp->ParticleKill(); }
 }
 
 void ccBossEffIceBreak::Draw()

@@ -1809,6 +1809,13 @@ column and relative line number. The enemy dust and weapon controller
 destructors also reproduce their relative line tables when traversal starts
 on the line immediately after the local declarations.
 
+`ccBossEffIceBreak::~ccBossEffIceBreak` keeps its optional particle kill
+with the null guard. All five retail row addresses match, preserving clump
+destruction, generator cleanup and base destruction. Columns and relative
+source-line spacing also match; native sections remain unchanged. Exact-index
+type-entry and full-definition counts each increase by one; their subsequences
+and variable-owned type-order metrics are unchanged.
+
 Retail's `FIREFLY2` destructor contains nine copies of its recursive body before
 the remaining destructor call, as depth 8 produces (`smart` gives two), without an
 explicit `inline` on its definition.
