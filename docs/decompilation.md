@@ -5085,6 +5085,13 @@ poison/paralysis/curse preferences. Native sections, jump-table relocations,
 and function debug records remain exact; only debug sections change in the
 raw object, while file-scope type emission order shifts.
 
+`ccEffObj::ChangeClut` reproduces all four retail rows and their relative
+source layout when it directly compares `chunk` with `eff.tex.clutChunk` and
+conditionally stores `clutChunk`. Delegating to the otherwise equivalent
+`ccEff::ChangeClut` omits the store row at `+0xC`. The explicit member access
+preserves all native sections, relocations, and function debug records;
+private compiler numbers and file-scope type order change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

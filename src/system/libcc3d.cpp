@@ -2514,7 +2514,9 @@ void ccEffObj::Init(ccEffChunk* chunk)
 
 void ccEffObj::ChangeClut(ccClutChunk* clutChunk, ccClutChunk* chunk)
 {
-    eff.ChangeClut(clutChunk, chunk);
+    if (chunk == eff.tex.clutChunk) {
+        eff.tex.clutChunk = clutChunk;
+    }
 }
 
 void ccEffObj::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
