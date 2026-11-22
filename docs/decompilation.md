@@ -1609,6 +1609,11 @@ guard. All twelve retail row addresses match, preserving the alternate
 restraint value, action calls and bitfield-store order. Relative source-line
 spacing still differs; native sections remain unchanged.
 
+`setDog` keeps its even-ID marker increment with the guard. All
+twenty-nine retail row addresses match, preserving the alternate marker,
+entry parameters, unused growth pointer, marker lookup API and vector copies.
+Relative source-line spacing still differs; only line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

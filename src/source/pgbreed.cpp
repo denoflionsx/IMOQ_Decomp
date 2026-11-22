@@ -1837,9 +1837,7 @@ static void setDog(int id)
         markPos = markPosTbl[(townNum - 1) * 2 + 1];
         if (id > 0x91) {
             inuID = id - 0x92;
-            if (inuID % 2 == 0) {
-                markPos += 1;
-            }
+            if (inuID % 2 == 0) { markPos += 1; }
             else {
                 markPos += 2;
             }
