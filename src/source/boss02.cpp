@@ -2785,13 +2785,9 @@ void ccBoss02Slave::SetTan()
     sceVu0FMATRIX mtx;
 
     tan = atan2f(posP[2], Dist);
-    if (!(tan <= 3.1415927f)) {
-        tan -= 6.2831855f;
-    }
+    if (!(tan <= 3.1415927f)) tan -= 6.2831855f;
 
-    if (tan < -3.1415927f) {
-        tan += 6.2831855f;
-    }
+    if (tan < -3.1415927f) tan += 6.2831855f;
 
     sceVu0UnitMatrix(mtx);
     ClearVector(Spd);
@@ -2799,9 +2795,7 @@ void ccBoss02Slave::SetTan()
     sceVu0RotMatrixY(mtx, mtx, tan);
     sceVu0RotMatrixZ(mtx, mtx, Dirc);
     sceVu0RotMatrixZ(mtx, mtx, -1.5707964f);
-    if (!(Dist <= 100.0f)) {
-        Spd[0] = 150.0f;
-    }
+    if (!(Dist <= 100.0f)) Spd[0] = 150.0f;
     else {
         Spd[0] = 100.0f;
     }

@@ -2042,6 +2042,12 @@ row addresses match, preserving locals, matrix/vector APIs, lock handling,
 quake paths and camera calls. Relative source-line spacing still differs;
 native sections remain unchanged.
 
+`ccBoss02Slave::SetTan` keeps its two angle wraps and faster-speed
+assignment with their guards. All fifteen retail row addresses match,
+preserving negated comparisons, local declarations, vector clearing, matrix
+order and movement-vector output. Relative source-line spacing still differs;
+only line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
