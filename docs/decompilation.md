@@ -1604,6 +1604,11 @@ The type-entry and full-definition ordered subsequences each lose one entry;
 their exact-index counts each gain one. Declaration mappings and paired
 function references remain unchanged.
 
+`ccPlayer::AttackCancel` keeps its action-25 restraint reset with the
+guard. All twelve retail row addresses match, preserving the alternate
+restraint value, action calls and bitfield-store order. Relative source-line
+spacing still differs; native sections remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

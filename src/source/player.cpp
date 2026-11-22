@@ -1894,9 +1894,7 @@ void ccPlayer::DamageActuate(int dmg)
 void ccPlayer::AttackCancel()
 {
     if (actNum == 15 || actNum == 16 || actNum == 25) {
-        if (actNum == 25) {
-            restraintSW = 0;
-        }
+        if (actNum == 25) { restraintSW = 0; }
         else {
             restraintSW = 1;
         }
