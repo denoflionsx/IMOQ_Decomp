@@ -1621,6 +1621,13 @@ remains for the duplicate hit-pointer test, down from two. The existing
 does not, so both tests and the direct hit API remain. Only line-table
 sections change.
 
+`ccOpening_Control::Main` keeps its animation and transparency calls
+with their mask guards. All thirty-seven retail row addresses match, preserving
+state dispatch, the start-mode return, drawing, movement counting and mask
+reset. Relative source-line spacing still differs; native sections remain
+unchanged. The type-entry and full-definition ordered subsequences each
+lose one entry; exact-index counts and declaration mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

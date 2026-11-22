@@ -102,13 +102,9 @@ int ccOpening_Control::Main()
         return m_StartMode;
     }
 
-    if (!(m_Mask & 1)) {
-        AllAnimate();
-    }
+    if (!(m_Mask & 1)) { AllAnimate(); }
 
-    if (!(m_Mask & 2)) {
-        AllTransparency();
-    }
+    if (!(m_Mask & 2)) { AllTransparency(); }
 
     AllDraw();
     MOVEcount();
