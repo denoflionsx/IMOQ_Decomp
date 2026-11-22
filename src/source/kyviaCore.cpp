@@ -970,9 +970,7 @@ void kyviaCore::ChangeAttribute()
 
     if (!KyviaExFlg) {
         TempDead = 0;
-        if (condition.dead == 1) {
-            TempDead = 1;
-        }
+        if (condition.dead == 1) { TempDead = 1; }
 
         if (!Myattribute) {
             Myattribute = 1;
@@ -983,9 +981,7 @@ void kyviaCore::ChangeAttribute()
 
         SetCoreBaseParam(KyviaLV, Myattribute);
         HP = DmgCount;
-        if (TempDead) {
-            condition.dead = 1;
-        }
+        if (TempDead) { condition.dead = 1; }
     }
 }
 

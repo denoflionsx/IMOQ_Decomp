@@ -1628,6 +1628,12 @@ reset. Relative source-line spacing still differs; native sections remain
 unchanged. The type-entry and full-definition ordered subsequences each
 lose one entry; exact-index counts and declaration mappings remain unchanged.
 
+`kyviaCore::ChangeAttribute` keeps its death-state save and restore
+assignments with their guards. All thirteen retail row addresses match,
+preserving the `TempDead` local, attribute toggle, parameter reload and HP
+restoration. Relative source-line spacing still differs; only line-table
+sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
