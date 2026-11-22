@@ -1680,13 +1680,9 @@ void ccBoss03::OnThinkWander()
 
     if (actCount++ == 0) {
         moveDirc = centerDirc + ccRandF();
-        if (moveDirc < -3.1415927f) {
-            moveDirc += 6.2831855f;
-        }
+        if (moveDirc < -3.1415927f) { moveDirc += 6.2831855f; }
 
-        if (moveDirc > 3.1415927f) {
-            moveDirc -= 6.2831855f;
-        }
+        if (moveDirc > 3.1415927f) { moveDirc -= 6.2831855f; }
 
         actProccess = (ccRand() & 0x1F) + 90;
     }
