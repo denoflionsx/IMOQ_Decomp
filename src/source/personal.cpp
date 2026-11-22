@@ -6460,19 +6460,17 @@ void ccAI::ChatMessageAccept()
     int n;
 
     bp = (ccSpcChar*)bodyPtr;
-    if (bp->partyFlag == 1 && ((rand() >> 3) & 7)) {
-        m = (rand() >> 3) % 100;
-        if (m < 60) {
-            n = 0;
-        }
-        else if (m < 90) {
-            n = 1;
-        }
-        else {
-            n = 2;
-        }
+    if (bp->partyFlag == 1) {
+        if ((rand() >> 3) & 7) {
+            m = (rand() >> 3) % 100;
+            if (m < 60) n = 0;
+            else if (m < 90) n = 1;
+            else {
+                n = 2;
+            }
 
-        ChatMessage(chatCmdAcceptMessages[MessageIndex()][n], 0, 0, 0);
+            ChatMessage(chatCmdAcceptMessages[MessageIndex()][n], 0, 0, 0);
+        }
     }
 }
 
@@ -6691,19 +6689,17 @@ void ccAI::ChatMessageEnteredField()
     int n;
 
     bp = (ccSpcChar*)bodyPtr;
-    if (bp->partyFlag == 1 && ((rand() >> 3) & 7)) {
-        m = (rand() >> 3) % 100;
-        if (m < 60) {
-            n = 0;
-        }
-        else if (m < 90) {
-            n = 1;
-        }
-        else {
-            n = 2;
-        }
+    if (bp->partyFlag == 1) {
+        if ((rand() >> 3) & 7) {
+            m = (rand() >> 3) % 100;
+            if (m < 60) n = 0;
+            else if (m < 90) n = 1;
+            else {
+                n = 2;
+            }
 
-        ChatMessage(enteredFieldMessages[MessageIndex()][n], 0, 0, 0);
+            ChatMessage(enteredFieldMessages[MessageIndex()][n], 0, 0, 0);
+        }
     }
 }
 
@@ -6714,19 +6710,17 @@ void ccAI::ChatMessageVictory()
     int n;
 
     bp = (ccSpcChar*)bodyPtr;
-    if (bp->partyFlag == 1 && !((rand() >> 3) & 3)) {
-        m = (rand() >> 3) % 100;
-        if (m < 60) {
-            n = 0;
-        }
-        else if (m < 90) {
-            n = 1;
-        }
-        else {
-            n = 2;
-        }
+    if (bp->partyFlag == 1) {
+        if (!((rand() >> 3) & 3)) {
+            m = (rand() >> 3) % 100;
+            if (m < 60) n = 0;
+            else if (m < 90) n = 1;
+            else {
+                n = 2;
+            }
 
-        ChatMessage(victoryMessages[MessageIndex()][n], 0, 0, 0);
+            ChatMessage(victoryMessages[MessageIndex()][n], 0, 0, 0);
+        }
     }
 }
 

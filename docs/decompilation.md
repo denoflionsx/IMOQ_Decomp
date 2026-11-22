@@ -4449,6 +4449,19 @@ functions, instructions, data, relocations, and raw symbol entries remain exact;
 only line tables and eight compiler-private numbers change. Other debug comparison
 metrics remain unchanged.
 
+`ccAI::ChatMessageAccept`, `ChatMessageEnteredField`, and
+`ChatMessageVictory` each reproduce all eleven retail row addresses with
+separate party/random guards and short first two weighted-choice arms. The
+choices follow the matched `ChatMessageReencounter` sibling. Each separate
+random gate recovers +0x2c; the short choices remove four extra assignment and
+closing rows. Random-call order, the distinct seven-of-eight acceptance/field
+and one-of-four victory gates, 60/90 thresholds, message-index accessor, and
+chat APIs remain unchanged. All 170 compiler-only functions, instructions,
+data, relocations, and raw symbol entries remain exact; only debug sections
+and seven compiler-private numbers change. Type-entry and full-definition
+exact-position counts each decrease by two, to 1,520 and 1,515; other debug
+comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
