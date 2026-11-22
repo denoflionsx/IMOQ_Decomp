@@ -4284,6 +4284,16 @@ relocations, and raw symbol entries remain exact; only line tables and one
 compiler-private number change. All aggregate debug comparison metrics remain
 unchanged because this table still lacks the seven inline-call rows.
 
+`ccSkill::Main` reproduces all 89 retail row addresses with a short
+initial end-flag return, a separate type-eligibility guard before the creator
+check, cuddled dispatcher `else if` arms, and a combined default creator-cleanup
+guard. The separate guard recovers the creator-check row; the short and
+combined guards and branch layout remove four extras. The signed end-flag
+cast, check order, repeated target validation, animation processing, skill
+selection, hold application, and completion behavior remain unchanged.
+All 54 compiler-only functions remain exact, and only debug sections change.
+Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

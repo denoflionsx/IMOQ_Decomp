@@ -454,9 +454,7 @@ int ccSkill::Main()
 {
     int flag;
 
-    if (endFlag) {
-        return (char)endFlag;
-    }
+    if (endFlag) return (char)endFlag;
 
     if (creator && (!ccCheckTarget(creator) || (creator->condition.dead != 0 && creator->condition.dead != 1))) {
         if (ID == 1) {
@@ -472,9 +470,11 @@ int ccSkill::Main()
         sceVu0CopyVector(cDirc, creator->dirc);
     }
 
-    if ((type == 0 || type == 2) && (!ccCheckTarget(creator) || creator->condition.dead) && (ccGetSkillParam(ID)->type & 1)) {
-        endFlag = -1;
-        return endFlag;
+    if (type == 0 || type == 2) {
+        if ((!ccCheckTarget(creator) || creator->condition.dead) && (ccGetSkillParam(ID)->type & 1)) {
+            endFlag = -1;
+            return endFlag;
+        }
     }
 
     if (target) {
@@ -524,8 +524,7 @@ int ccSkill::Main()
 
     if (conFlag) {
         ConditionModifySystem();
-    }
-    else if (ccSkillCheckType(ID) == 0) {
+    } else if (ccSkillCheckType(ID) == 0) {
         if (ID == 1) {
             if (creator && ccCheckTarget(creator) && endFlag == 1) {
                 creator->skillID = 0;
@@ -547,8 +546,7 @@ int ccSkill::Main()
                 holdFlag = 0;
             }
         }
-    }
-    else if (skillType & 2) {
+    } else if (skillType & 2) {
         switch (ID) {
         case 0x96:
         case 0x97:
@@ -677,11 +675,9 @@ int ccSkill::Main()
             SummonsSystem();
             break;
         default:
-            if (creator && ccCheckTarget(creator) && (type == 0 || type == 2)) {
-                if (creator->base->type & 5) {
-                    creator->skillID = 0;
-                    creator->skillStatus = 0;
-                }
+            if (creator && ccCheckTarget(creator) && (type == 0 || type == 2) && (creator->base->type & 5)) {
+                creator->skillID = 0;
+                creator->skillStatus = 0;
             }
 
             endFlag = 1;
