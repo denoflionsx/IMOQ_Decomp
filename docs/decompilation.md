@@ -2079,6 +2079,13 @@ source-line spacing still differs. Native sections and all function scores remai
 unchanged, including the documented `setExtendSkill` reference-name difference.
 Both type-order subsequences and both retail-position type counts increase by one.
 
+`ccEnemyG::moveEGG` keeps both zero-valued escape choices with their
+guards. All forty-nine retail row addresses match, preserving the `le`, `ls`
+and `dd` locals, bit fields, escape parameters, movement calls and steering
+calculation. Its matched `moveEG` sibling uses the same movement APIs and action
+switch structure. Relative source-line spacing still differs; native sections
+and all other comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

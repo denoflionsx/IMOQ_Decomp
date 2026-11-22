@@ -536,9 +536,7 @@ void ccEnemyG::moveEGG()
 
         switch (eneType) {
         case 5:
-            if (!optFlag0) {
-                le = 0;
-            }
+            if (!optFlag0) le = 0;
             else {
                 le = 2;
             }
@@ -546,9 +544,7 @@ void ccEnemyG::moveEGG()
             ls = 0.8f;
             break;
         case 6:
-            if (!optFlag0) {
-                le = 0;
-            }
+            if (!optFlag0) le = 0;
             else {
                 le = 1;
             }
