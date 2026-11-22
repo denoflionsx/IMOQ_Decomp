@@ -4037,6 +4037,14 @@ The loop counters, texture coordinates, and packet order remain unchanged.
 All 20 compiler-only functions remain exact, and the raw object differs
 only in its line table. Other debug comparison metrics remain unchanged.
 
+`ccBoss02::Pattern06` reproduces all 12 retail row addresses with a
+cuddled `else if` chain for its mutually exclusive reset and acceleration
+cases. Separate guards after early returns add rows at the later tests.
+The distance thresholds, counter updates, and speed calls remain unchanged.
+All 54 compiler-only functions, instructions, data, relocations, and raw
+symbol entries remain exact; only line tables and five compiler-private
+numbers change. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

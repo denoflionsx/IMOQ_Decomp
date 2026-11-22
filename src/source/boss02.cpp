@@ -1320,17 +1320,11 @@ void ccBoss02::Pattern06()
     moveDirc = targetDirc;
     if (targetDist <= 500.0f) {
         ResetData();
-        return;
-    }
-
-    if (Enyint < 20) {
+    } else if (Enyint < 20) {
 #pragma stale_hascall(0, 1)
         SpdUp(150.0f, 50.0f);
         Enyint++;
-        return;
-    }
-
-    if (targetDist < 900.0f) {
+    } else if (targetDist < 900.0f) {
         SpdUp(100.0f, 50.0f);
         Enyint = 30;
     }
