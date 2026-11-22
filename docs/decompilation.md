@@ -4053,6 +4053,14 @@ compiler-only functions, instructions, data, relocations, and raw symbol
 entries remain exact; only line tables and 27 compiler-private numbers
 change. Other debug comparison metrics remain unchanged.
 
+`ccBoss08::OnMagicCamera` reproduces all 19 retail row addresses with
+the cuddled `else if` selection used by both matched boss08 sibling helpers.
+The early-return form adds a row at the boss-camera guard. All 41
+compiler-only functions remain exact, and only debug sections change.
+Type-entry and full-definition LCS decrease to 9,789 and 9,761;
+variable-owned type LCS and exact-position counts decrease to 2,225 and 475.
+Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

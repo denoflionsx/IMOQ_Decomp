@@ -713,10 +713,7 @@ void ccBoss08::OnMagicCamera(float* vp, float* d, float* offset, int id)
         changeCamera(3);
         cameraSetPos(cp, 3);
         cameraSetView(vp, 3);
-        return;
-    }
-
-    if (bossCam && id == 2) {
+    } else if (bossCam && id == 2) {
         bossCam->SetMode(5, 0.0f, 0, 0);
         bossCam->SetFreeCamPosView(cp, vp);
     }
