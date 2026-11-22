@@ -3136,6 +3136,16 @@ match, preserving the busy guard, RPC arguments, polling and return value.
 Relative source-line spacing still differs. Only raw `.line` sections change;
 all other top-level debug metrics remain unchanged.
 
+`ccSoundRpc` nests its skill-voice area test inside the game-start gate,
+following the nested gates in matched `ccSound::bgmChange`, and leaves its
+single-call standby loop unbraced. The area test regains retail's +0x168 row;
+the loop loses its extra closing row at +0x48. All 43 retail row addresses
+remain, with one extra at the standby `Breath` call (+0x38), instead of two
+extras and one missing row. Keep the loop body on its own line under the
+repository style rule. Native sections and symbol entries remain unchanged;
+three private constants are renumbered, and data verification passes. All
+other top-level debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

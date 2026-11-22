@@ -947,9 +947,8 @@ void ccSoundRpc(void* data)
     tsm->mask |= 3;
     sqStFlag = 0;
     voiceStFlag = 0;
-    while (!ccSnd->standby) {
+    while (!ccSnd->standby)
         tsm->Breath(1);
-    }
 
     cmdOld = -1;
     sifFlag = 0;
@@ -984,8 +983,10 @@ void ccSoundRpc(void* data)
             ccSndGateHackCtrl();
         }
 
-        if (ccSnd->gameStart && (game->area == 1 || game->area == 2)) {
-            skillVoicePlay();
+        if (ccSnd->gameStart) {
+            if (game->area == 1 || game->area == 2) {
+                skillVoicePlay();
+            }
         }
 
         if (ccSnd->bgmWavFlag) {
