@@ -4427,6 +4427,16 @@ change. Type-entry and full-definition LCS each decrease by one, to 9,791 and
 9,763; their exact-position counts each decrease by one, to 1,520 and 1,515.
 Other debug comparison metrics remain unchanged.
 
+`ccAISystem::SearchHistoryMessage` reproduces all seventeen retail row
+addresses with short successful-return guards, a short initial index clamp,
+and dependent `--i`/wraparound and `++c`/limit guards. These remove six extra
+return, clamp, and counter-check rows, following the matched damage-estimate
+scan. Full-history and time-window selection, unsigned delivery-time comparison,
+first-match behavior, backward traversal, wraparound, and sixteen-entry limit
+remain unchanged. All 170 compiler-only functions remain exact, and only debug
+sections change. Type-entry and full-definition exact-position counts each
+increase by two, to 1,522 and 1,517; other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

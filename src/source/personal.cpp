@@ -5950,33 +5950,21 @@ ccAISysMsg* ccAISystem::SearchHistoryMessage(unsigned int n, int t)
 
     if (t == -1) {
         for (i = 0; i < 16; i++) {
-            if (msgHistory[i].name == n) {
-                return &msgHistory[i];
-            }
+            if (msgHistory[i].name == n) return &msgHistory[i];
         }
     }
     else {
         e = time - t;
         i = historyTop - 1;
-        if (i < 0) {
-            i = 15;
-        }
+        if (i < 0) i = 15;
 
         c = 0;
         while (msgHistory[i].deliveryTime >= e) {
-            if (msgHistory[i].name == n) {
-                return &msgHistory[i];
-            }
+            if (msgHistory[i].name == n) return &msgHistory[i];
 
-            i--;
-            if (i < 0) {
-                i = 15;
-            }
+            if (--i < 0) i = 15;
 
-            c++;
-            if (c > 15) {
-                break;
-            }
+            if (++c > 15) break;
         }
     }
 
