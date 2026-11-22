@@ -2071,7 +2071,7 @@ void ccChangeEquipment(ccEquipment* eq, short* sl, int type, int e, ccSpcParam* 
             }
         }
 
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < 3; i++)
             if (list[i] != -1) {
                 for (j = 0; j < 20; j++) {
                     if (sl[j] == list[i]) {
@@ -2080,7 +2080,6 @@ void ccChangeEquipment(ccEquipment* eq, short* sl, int type, int e, ccSpcParam* 
                     }
                 }
             }
-        }
 
         switch (type) {
         case 6:

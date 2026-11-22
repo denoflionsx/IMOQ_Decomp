@@ -3018,6 +3018,14 @@ and parody-level setup. Relative source-line spacing still differs. Native
 sections remain unchanged; all other top-level debug comparison metrics
 remain unchanged.
 
+`ccChangeEquipment` leaves the outer skill-removal loop unbraced around
+its single `if`, following the matched free-slot search. Retail's row at
++0x19c covers the conditional fall-through and outer index increment, with
+no separate row at +0x1a0. All 58 retail row addresses match, preserving
+removal order, equipment dispatch, replacement skills and set bonuses.
+Relative source-line spacing still differs. Only the raw object's `.line`
+section changes; all other top-level debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
