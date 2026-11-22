@@ -753,11 +753,13 @@ void ccEnemyL::exclELW()
 {
     ccEnemyBrParam* bp;
 
-    if (dispSW && br) {
-        br->ctrlBreath();
-        if (targetFlag && actNum == 6 && atkNum == 4) {
-            bp = &elBrParam[2];
-            br->setBreath(bp, this);
+    if (dispSW) {
+        if (br) {
+            br->ctrlBreath();
+            if (targetFlag && actNum == 6 && atkNum == 4) {
+                bp = &elBrParam[2];
+                br->setBreath(bp, this);
+            }
         }
     }
 }

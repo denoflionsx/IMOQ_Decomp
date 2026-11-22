@@ -3397,6 +3397,13 @@ All 15 linked `enemyG.cpp` line tables now reproduce their retail row addresses.
 Instructions, function attributes, and all other debug comparison metrics agree
 with the preceding build; only compiler-private literal numbers change.
 
+`ccEnemyL::exclELW` reproduces all nine retail row addresses when the breath
+pointer guard is nested inside the display guard, as in its `exclELD` sibling.
+Raw instructions, data, and relocation bytes remain unchanged; five private
+literal names advance by one. The direct objdiff table-alias discrepancy in
+`setExtendSkill` also occurs in the baseline object and is unrelated to this
+source structure. Data verification confirms its linked target.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
