@@ -4632,6 +4632,20 @@ all top-level debug comparison metrics unchanged. After integrating the
 concurrent layer, message, save-data, enemy and boss recoveries, 3,458 of
 4,397 row-PC tables agree.
 
+`ccAI::CheckSkillOtherSPC` reproduces all 34 retail row addresses with
+separate dead-state, condition, skill-mask, and scheduling guards, plus short
+party-size, skill-success, and item-fallback returns. The matched
+`CheckHealSkillOtherSPC` sibling provides the eligibility structure. Nested
+guards recover +0xb8/+0xf4/+0x1a4; short returns remove the extra
++0x48/+0x240/+0x24c/+0x358 rows. Party iteration, self exclusion, the special
+dead-state value 5, condition-check order, skill-type/mask mapping, healing
+schedule exclusion, skill-cost test, item fallback, and shared result flag
+remain unchanged. All 170 compiler-only functions, native sections,
+relocations, and raw symbol entries remain exact. Only debug sections and
+two compiler-private numbers change, and the data audit passes. Row-PC
+agreement rises to 3,459 of 4,397 tables; every other top-level debug
+comparison metric remains unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

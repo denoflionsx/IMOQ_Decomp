@@ -8188,9 +8188,7 @@ ccChar* ccAI::CheckSkillOtherSPC(int sid)
     int myID;
 
     checkSkillOtherSPCFlag = -1;
-    if (getPartyMenberNum() < 3) {
-        return 0;
-    }
+    if (getPartyMenberNum() < 3) return 0;
 
     myID = checkPartyMenberNum(bodyPtr->base->id);
     for (i = 1; i < 3; i++) {
@@ -8198,35 +8196,37 @@ ccChar* ccAI::CheckSkillOtherSPC(int sid)
             tp = (ccSpcChar*)getPartyMenberChar(i);
             if (tp) {
                 cd = tp->GetCondition();
-                if ((tp->condition.dead == 0 || tp->condition.dead == 5) && !cd->hold && !cd->sleep && !cd->paralysis && !cd->charm && !cd->confusion && tp->ai->skillMask) {
-                    switch (ccSkillCheckType(sid)) {
-                    case 0:
-                        mk = 1;
-                        break;
-                    case 1:
-                        mk = 2;
-                        break;
-                    case 2:
-                        mk = 16;
-                        break;
-                    case 3:
-                        mk = 4;
-                        break;
-                    case -2:
-                        mk = 8;
-                        break;
-                    default:
-                        continue;
-                    }
+                if (tp->condition.dead == 0 || tp->condition.dead == 5) {
+                    if (!cd->hold && !cd->sleep && !cd->paralysis && !cd->charm && !cd->confusion) {
+                        if (tp->ai->skillMask) {
+                            switch (ccSkillCheckType(sid)) {
+                            case 0:
+                                mk = 1;
+                                break;
+                            case 1:
+                                mk = 2;
+                                break;
+                            case 2:
+                                mk = 16;
+                                break;
+                            case 3:
+                                mk = 4;
+                                break;
+                            case -2:
+                                mk = 8;
+                                break;
+                            default:
+                                continue;
+                            }
 
-                    if ((mk & tp->ai->skillMask) && !tp->ai->CheckHealingSchedule()) {
-                        if (tp->ai->CheckSkillList(sid) && ccSkillCostCheck(tp, sid)) {
-                            return tp;
-                        }
+                            if (mk & tp->ai->skillMask) {
+                                if (!tp->ai->CheckHealingSchedule()) {
+                                    if (tp->ai->CheckSkillList(sid) && ccSkillCostCheck(tp, sid)) { return tp; }
 
-                        checkSkillOtherSPCFlag = tp->ai->SearchItemListBySkill(sid);
-                        if (checkSkillOtherSPCFlag != -1) {
-                            return tp;
+                                    checkSkillOtherSPCFlag = tp->ai->SearchItemListBySkill(sid);
+                                    if (checkSkillOtherSPCFlag != -1) return tp;
+                                }
+                            }
                         }
                     }
                 }
