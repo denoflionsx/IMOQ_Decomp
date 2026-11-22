@@ -441,13 +441,9 @@ float ccGetDircPL(float* pos)
     s->fv[1] *= -1.0f;
     s->fv[2] = 0.0f;
     dirc = 1.5707964f + atan2f(s->fv[1], s->fv[0]);
-    if (dirc > 3.1415927f) {
-        dirc -= 6.2831855f;
-    }
+    if (dirc > 3.1415927f) { dirc -= 6.2831855f; }
 
-    if (dirc < -3.1415927f) {
-        dirc += 6.2831855f;
-    }
+    if (dirc < -3.1415927f) { dirc += 6.2831855f; }
 
     ccSys->spadAdrs = (upointer)s;
     return dirc;

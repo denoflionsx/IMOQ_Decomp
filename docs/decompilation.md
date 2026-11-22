@@ -2661,6 +2661,13 @@ software-double conversion sequence and the final angle write. Relative
 source-line spacing still differs; native sections remain unchanged. One more
 type entry retains its original index; other type-order metrics are unchanged.
 
+`ccGetDircPL` likewise keeps both angle-wrap assignments with their guards.
+All twelve retail row addresses match, preserving projection, vector
+negation, scratchpad allocation and restoration, and the direction result.
+Relative source-line spacing still differs; native sections remain unchanged.
+One fewer type entry retains its exact index; other type-order metrics are
+unchanged.
+
 Both `ccPiLimit` overloads keep the two independent angle-wrap assignments
 with their guards on consecutive lines. Their nine retail row addresses and
 relative source lines match, preserving the original floating-point constants.
