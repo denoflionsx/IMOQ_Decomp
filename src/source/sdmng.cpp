@@ -2228,18 +2228,18 @@ void ccSaveData::AddItem(int pid, int ca, int iid, int n)
     else {
         il0 = itemList[pid];
         il1 = 0;
-        for (int i = 0; i < 40; il0++, i++) {
+        for (int i = 0; i < 40; i++) {
             ils[i] = *il0;
             if (il0->id == iid && il0->category == ca) {
                 il1 = &ils[i];
-            }
-            else if (!il1 && il0->id < 0) {
+            } else if (!il1 && il0->id < 0) {
                 il1 = &ils[i];
             }
 
             il0->category = -1;
             il0->id = -1;
             il0->num = 0;
+            il0++;
         }
 
         if (il1) {
@@ -2247,7 +2247,8 @@ void ccSaveData::AddItem(int pid, int ca, int iid, int n)
 
             il1->id = iid;
             il1->category = ca;
-            in = il1->num + n;
+            in = il1->num;
+            in += n;
             if (in > 99) {
                 in = 99;
             }
@@ -2264,27 +2265,30 @@ void ccSaveData::AddItem(int pid, int ca, int iid, int n)
                 iid = addItemCategoryTbl[c][1];
                 ix = -1;
                 for (int j = 0; j < 40; j++) {
-                    if (ca == ils[j].category && ils[j].id < iid) {
-                        iid = ils[j].id;
-                        n = ils[j].num;
-                        ix = j;
+                    if (ca == ils[j].category) {
+                        if (ils[j].id < iid) {
+                            iid = ils[j].id;
+                            n = ils[j].num;
+                            ix = j;
+                        }
                     }
                 }
 
-                if (ix < 0) {
+                if (ix >= 0) {
+                    ils[ix].category = -1;
+                    ils[ix].id = -1;
+                    ils[ix].num = 0;
+                    for (int j = 0; j < 40; j++) {
+                        if (il0[j].id < 0) {
+                            il0[j].category = ca;
+                            il0[j].id = iid;
+                            il0[j].num = n;
+                            break;
+                        }
+                    }
+                }
+                else {
                     break;
-                }
-
-                ils[ix].category = -1;
-                ils[ix].id = -1;
-                ils[ix].num = 0;
-                for (int j = 0; j < 40; j++) {
-                    if (il0[j].id < 0) {
-                        il0[j].category = ca;
-                        il0[j].id = iid;
-                        il0[j].num = n;
-                        break;
-                    }
                 }
             }
         }

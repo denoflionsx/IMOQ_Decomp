@@ -2998,6 +2998,17 @@ line spacing still differs. Native sections and symbol entries remain
 unchanged; nine private constants are renumbered, and data verification
 passes. All other top-level debug comparison metrics remain unchanged.
 
+`ccSaveData::AddItem` follows matched `AddPlItem`: the copy loop advances
+`il0` in its body, the fallback-slot `else if` shares the preceding brace's
+line, category and ID tests are nested, and successful insertion is inside
+`if (ix >= 0)` with `break` in the alternative. Its recorded `in` loads the
+slot quantity before a separate `in += n`, giving retail's rows at +0x104
+and +0x108. All 58 retail row addresses match, preserving important-item
+handling, quantity caps, slot choice and sorted reinsertion. Relative source-
+line spacing still differs. Native sections and symbol entries remain
+unchanged; nine private constants are renumbered, and data verification
+passes. All other top-level debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
