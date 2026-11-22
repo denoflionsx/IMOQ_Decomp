@@ -263,16 +263,11 @@ void ccLattice::Disp()
         for (;;) {
             y2 = y1 + 1;
             x1 = head + 1;
-            if (x1 >= 16) {
-                x1 = 0;
-            }
+            if (x1 >= 16) x1 = 0;
 
             while (x1 != tail) {
                 MakePacket(x1, y1, y2, 0);
-                x1++;
-                if (x1 >= 16) {
-                    x1 = 0;
-                }
+                if (++x1 >= 16) x1 = 0;
             }
 
             MakePacket(x1, y1, y2, 0);
@@ -292,9 +287,7 @@ void ccLattice::Disp()
             if (--vertex[i].cnt <= 0) {
                 vertex[i].cnt = 0;
                 j++;
-                if (--tail < 0) {
-                    tail = 15;
-                }
+                if (--tail < 0) tail = 15;
             }
         }
         else {

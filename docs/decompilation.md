@@ -2768,6 +2768,14 @@ Native sections remain unchanged. Both type-order subsequences increase by
 one, while both retail-position type counts decrease by two; other type
 metrics and declaration mappings remain unchanged.
 
+`ccLattice::Disp` keeps both horizontal-index wraps and the signed-short
+tail wrap with their guards, following the matched `NextVertex` and message
+history updates. Its traversal increment belongs inside the second wrap
+test. All 36 retail row addresses remain in order, with four extra packet-
+initialization rows instead of eight extras. Allocation, packet traversal,
+layer handling and counter updates remain unchanged. Only the raw object's
+`.line` section changes; all top-level debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
