@@ -3558,6 +3558,11 @@ with the short rejection guards verified in kyvia02 and kyvia03. Preserve
 its distinct vertical offsets and force-field selection. Only debug sections
 change; instructions, data, attributes, and other debug metrics are unchanged.
 
+`ccBoss08_c::CalcLaserTurningPoints` reproduces all 18 retail row addresses
+with the output-pointer store and increment in separate statements. The
+compiler retains the same store and increment instructions. Only debug
+sections change; all other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

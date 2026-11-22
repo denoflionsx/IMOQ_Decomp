@@ -1727,7 +1727,8 @@ void ccBoss08_c::CalcLaserTurningPoints(ccChar** chTbl, int* ptNum)
         }
 
         indexTbl[index] = 1;
-        *chTbl++ = &eye[index];
+        *chTbl = &eye[index];
+        chTbl++;
     }
 }
 
