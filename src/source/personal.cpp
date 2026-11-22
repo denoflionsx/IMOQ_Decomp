@@ -1770,7 +1770,8 @@ void ccAI::FollowPlayer()
     lp = (ccSpcChar*)getPartyMenberChar(0);
     bp = (ccSpcChar*)bodyPtr;
     if (ccCheckTarget(lp) == 0) {
-        SetBodyMoveRun(bp, 0);
+        bp->moveFlag = 0;
+        bp->runFlag = 0;
         followSW = 0;
         goBackFlag = 0;
         return;
@@ -1817,7 +1818,8 @@ void ccAI::FollowPlayer()
             }
 
             if (bp->moveFlag) {
-                SetBodyMoveRun(bp, 0);
+                bp->moveFlag = 0;
+                bp->runFlag = 0;
             }
 
             return;
@@ -1833,18 +1835,12 @@ void ccAI::FollowPlayer()
             if (detourCnt <= 0) {
                 dirc[2] = aiOpenDirc;
                 sceVu0CopyVector(bp->dirc, dirc);
-                if (n == 2) {
-                    detourCnt = 60;
-                }
-                else if (detourCnt <= 0) {
-                    detourCnt = 30;
-                }
-            }
-            else if (n == 2) {
+                if (n == 2) detourCnt = 60;
+                else if (detourCnt <= 0) detourCnt = 30;
+            } else if (n == 2) {
                 detourCnt = 60;
             }
-        }
-        else if (n == 0 && detourCnt > 5) {
+        } else if (n == 0 && detourCnt > 5) {
             detourCnt = 5;
         }
         break;
@@ -1860,16 +1856,18 @@ void ccAI::FollowPlayer()
             else {
                 sceVu0CopyVector(pp, lp->dirc);
                 dirc[2] = pp[2];
-                SetBodyMoveRun(bp, 0);
+                bp->moveFlag = 0;
+                bp->runFlag = 0;
             }
         }
         else {
             bp->moveFlag = 1;
             if (dist < 50.0f && bp->runFlag == 1) {
                 bp->runFlag = 0;
-            }
-            else if (dist > 250.0f && !bp->runFlag && (!lp->moveFlag || lp->runFlag == 1)) {
-                bp->runFlag = 1;
+            } else if (dist > 250.0f && !bp->runFlag) {
+                if (!lp->moveFlag || lp->runFlag == 1) {
+                    bp->runFlag = 1;
+                }
             }
         }
     }
@@ -1890,9 +1888,7 @@ void ccAI::FollowPlayer()
         bp->moveFlag = 0;
     }
 
-    if (detourCnt <= 0) {
-        sceVu0CopyVector(bp->dirc, dirc);
-    }
+    if (detourCnt <= 0) sceVu0CopyVector(bp->dirc, dirc);
 }
 
 // Backs away to about 260 units

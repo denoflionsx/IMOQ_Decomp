@@ -4982,6 +4982,15 @@ following condition-minus `else if` on a separate line. The ghost-message and
 strategy-mask guards are short. All native sections, relocations, and function
 debug attributes remain exact; private compiler numbers and type order change.
 
+`ccAI::FollowPlayer` reproduces all 83 retail row addresses when its three
+movement clears use direct move/run stores, as in `LeavePlayer`. The inner
+detour assignments and final direction-copy guard are short; the outer detour
+arms and run-stop assignment stay braced. Cuddling the detour and run-start
+`else if` arms removes their extra transition rows. The run-start branch checks
+its distance and own run state before a separate leader move/run-state check.
+All native sections, relocations, and function debug records remain exact;
+private compiler numbers and type order change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
