@@ -3487,8 +3487,9 @@ data, function attributes, and other debug comparison metrics remain unchanged.
 `ccEvent::CamzMovMain` reproduces all 32 retail row addresses with short
 counter and rate-clamp guards and the rate snapshot assignment within the
 progress-ratio expression. The snapshot remains labelled `FAKEMATCH`: its
-original type is unresolved. Only debug sections change; instructions, data,
-function attributes, and other debug comparison metrics remain unchanged.
+original type is unresolved. Only debug sections change. Type-entry and
+full-definition LCS each decrease by one to 9,793 and 9,763; instructions,
+data, function attributes, and the remaining debug metrics are unchanged.
 
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
