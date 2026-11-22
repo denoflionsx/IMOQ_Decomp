@@ -120,8 +120,12 @@ void ccSleepThread(ccTscb* tscb)
         tscb->sleep++;
     }
 
-    if (tscb->tid == GetThreadId() && !(tscb->mask & 2)) {
-        tscb->Sleep();
+    if (tscb->tid == GetThreadId()) {
+        if (!(tscb->mask & 2)) {
+            tscb->mask |= 0x20;
+            SleepThread();
+            tscb->mask &= ~0x20;
+        }
     }
 }
 
@@ -143,7 +147,9 @@ void ccSleepAllThread()
 
     tscb = ccCheckThreadMoving(GetThreadId());
     if (!(tscb->mask & 2)) {
-        tscb->Sleep();
+        tscb->mask |= 0x20;
+        SleepThread();
+        tscb->mask &= ~0x20;
     }
 }
 
@@ -167,7 +173,9 @@ void ccSleepNoSleepThread(int mask, int compel)
 
     tscb = ccCheckThreadMoving(GetThreadId());
     if (!(tscb->mask & 2)) {
-        tscb->Sleep();
+        tscb->mask |= 0x20;
+        SleepThread();
+        tscb->mask &= ~0x20;
     }
 }
 
@@ -215,7 +223,8 @@ ccTscb* ccCheckThreadMoving(int tid)
     ccTscb* tscb;
 
     ret = 0;
-    if ((tscb = tscbCtrl) != 0) {
+    tscb = tscbCtrl;
+    if (tscb != 0) {
         while ((tscb = tscb->GetLink()) != 0) {
             if (tid == tscb->tid) {
                 ret = tscb;
@@ -233,7 +242,8 @@ ccTscb* ccCheckThreadMovingName(char* n)
     ccTscb* tscb;
 
     ret = 0;
-    if ((tscb = tscbCtrl) != 0) {
+    tscb = tscbCtrl;
+    if (tscb != 0) {
         while ((tscb = tscb->GetLink()) != 0) {
             if (strcmp(tscb->name, n) == 0) {
                 ret = tscb;

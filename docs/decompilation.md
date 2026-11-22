@@ -5879,6 +5879,23 @@ loop. A `while` traversal changes the branch layout; the combined guard in
 the existing `for` loop preserves instructions and reproduces every row
 address and relative source line.
 
+`ccSleepThread` tests the caller's thread ID and the no-sleep mask bit in
+nested `if`s and writes the sleep sequence in place: set the waiting bit,
+call `SleepThread`, clear the bit. Retail's rows start at both mask writes
+and at the kernel call inside what our `ccTscb::Sleep()` expansion covered,
+and an inlined body takes the call's line. All ten retail row addresses match.
+
+`ccSleepAllThread` and `ccSleepNoSleepThread` write the same sequence in
+place after looking up the current thread, reproducing all fourteen and
+fifteen retail row addresses.
+
+`ccCheckThreadMoving` and `ccCheckThreadMovingName` assign the list head to
+`tscb` before testing it, giving the load and the null branch separate rows.
+All eleven and thirteen retail row addresses match. In all five functions
+instructions, data and function records are unchanged, and relative
+source-line spacing still differs. The unit's type-entry and type-definition
+ordered subsequences each gain one; exact type positions are unchanged.
+
 A sibling class's accessor is often the missing one (`kyviaCore::GetGomoraTbl()` after
 `ccBoss08_c::GetEyeTbl()`), as is a helper the file already has (`StartTableGenerator` in
 `effOpenTrapBox`). A parameter type that needs a conversion gives its argument a temporary,
