@@ -1774,6 +1774,12 @@ center-position writes, the default field path, town and dungeon dispatch
 and arguments. Relative source-line spacing still differs; native sections
 remain unchanged.
 
+`WORLD_MAN::AddCenter` uses the same guarded field/event layout as
+`SetCenter`. All thirteen retail row addresses match, preserving additive
+center updates, the default field path, town and dungeon dispatch and
+arguments. Relative source-line spacing still differs; native sections remain
+unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
