@@ -3640,6 +3640,13 @@ statements and a short angle-wrap guard. Only debug sections change;
 instructions, data, function attributes, and all other debug comparison
 metrics remain unchanged.
 
+`ccBossEffSpikeRain` construction reproduces all 48 retail row addresses
+with a short angle-normalization guard and the spike pointer advanced after
+the velocity transform, leaving only the index increment in the `for` clause.
+Only debug sections change. Type-entry and full-definition LCS increase to
+9,794 and 9,764, and their exact-position counts increase to 1,518 and 1,512;
+instructions, data, function attributes, and other debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

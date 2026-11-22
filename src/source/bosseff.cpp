@@ -4868,7 +4868,7 @@ ccBossEffSpikeRain::ccBossEffSpikeRain(ccChar* ch, ccChar* master, ccBossEffSpik
     m_master = master;
     m_fallSEOne = 1;
     m_funcCB = funcCB;
-    for (i = 0; i < 32; tbl++, i++) {
+    for (i = 0; i < 32; i++) {
         tbl->spike.Init(spikeChunk);
         tbl->transparency = 1.0f;
         tbl->status = SpikeWaiting;
@@ -4878,9 +4878,7 @@ ccBossEffSpikeRain::ccBossEffSpikeRain(ccChar* ch, ccChar* master, ccBossEffSpik
         offset[0] = 200.0f;
         sceVu0UnitMatrix(mat);
         rad = ccRandF(3.1415927f);
-        if (rad < 0.0f) {
-            rad += 3.1415927f;
-        }
+        if (rad < 0.0f) rad += 3.1415927f;
 
         sceVu0RotMatrixY(mat, mat, rad);
         sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
@@ -4898,6 +4896,7 @@ ccBossEffSpikeRain::ccBossEffSpikeRain(ccChar* ch, ccChar* master, ccBossEffSpik
         sceVu0RotMatrixZ(mat, mat, rotZ);
         sceVu0RotMatrixZ(mat, mat, -1.5707964f);
         sceVu0ApplyMatrix(tbl->velocity, mat, offset);
+        tbl++;
     }
 
     m_bEnabled = 1;
