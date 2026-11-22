@@ -1567,6 +1567,12 @@ guard. All sixteen retail row addresses match, preserving the outer distance
 cutoff, far-distance fade, draw parameters and scratchpad restoration. Relative
 source-line spacing still differs; only the line-table section changes.
 
+`effSummonsElement` keeps its two special effect-ID assignments with their
+guards in the default switch branch. All twenty-nine retail row addresses
+match, preserving the ordinary IDs, allocation, lifetime, vector copies and
+rotation conversion. Relative source-line spacing still differs; only
+line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -5111,13 +5111,9 @@ ccEffect* effSummonsElement(float* p, float ofs, float dd, int atr, int sp)
         break;
     default:
         p2 = 0x3F;
-        if (sp == 1) {
-            p2 = 0xA4;
-        }
+        if (sp == 1) { p2 = 0xA4; }
 
-        if (sp == 2) {
-            p2 = 0xA5;
-        }
+        if (sp == 2) { p2 = 0xA5; }
         break;
     }
 
