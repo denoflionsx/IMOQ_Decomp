@@ -1431,17 +1431,14 @@ int ccSkillHold(ccChar* attacker, ccChar* target, ccSkillParam* skillParam)
     tType = TypeOf(target);
     range = skillParam->targetRange;
     if (!(range <= 0.0f)) {
-        if (rType) {
-            CopyCharPosP(s->pos0, attacker);
-        }
+        if (rType) { CopyCharPosP(s->pos0, attacker); }
         else {
             CopyCharPosP(s->pos0, target);
         }
 
         if (tType & 6) {
             cmnd = cmndPcRoot;
-        }
-        else if (tType & 0xE0) {
+        } else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
         }
         else {

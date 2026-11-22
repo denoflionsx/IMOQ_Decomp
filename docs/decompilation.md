@@ -4131,6 +4131,13 @@ expanded first arm and separated list branch add three rows. All 54
 compiler-only functions remain exact, and only debug sections change.
 Other debug comparison metrics remain unchanged.
 
+The character-target `ccSkillHold` overload reproduces all 36 retail
+row addresses with the position-copy guard and command-list `else if`
+layout verified in the float-position hold and damage overloads. Its direct
+target effect for nonpositive ranges remains unchanged. All 54 compiler-only
+functions remain exact, and only debug sections change. Other debug
+comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
