@@ -14879,9 +14879,7 @@ void ccMenuCtrl::NorainuMenu()
         }
 
         talkNum = ccRand() & 3;
-        if (talkNum > 2) {
-            talkNum = 0;
-        }
+        if (talkNum > 2) talkNum = 0;
 
         talkNum++;
         talkNum = talkNum * 2 - 1;
@@ -14904,8 +14902,7 @@ void ccMenuCtrl::NorainuMenu()
             CloseMenu();
             ccMsg->Close();
             ccEvVoiceStop();
-        }
-        else if (i == saveData->assignPADok) {
+        } else if (i == saveData->assignPADok) {
             if (ml->select) {
                 if (!still) {
                     ccSleepAllThread();
