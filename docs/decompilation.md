@@ -5028,6 +5028,15 @@ retail order even though later checks read the character directly. Native
 sections, relocations, and function debug records remain exact; private compiler
 numbers and file-scope type order change.
 
+`ccAI::CureOnlyCharmConfusionOtherSPC` and
+`CureOnlyParalysisSleepOtherSPC` each reproduce all 46 retail row addresses.
+Their condition-ID choices, message-class assignments, self guard, and
+`firstTime` clears are short. Party-pointer and party-state checks are separate,
+as are the delegate pointer and random-choice gates. Preserve each handler's
+condition preference and existing delegation eligibility. Both layouts preserve
+native sections, relocations, and function debug records; private compiler
+numbers and file-scope type order change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
