@@ -4311,6 +4311,16 @@ counts each decrease by six, to 1,514 and 1,509. Variable-owned type LCS increas
 by two, to 2,226, and its exact-position count increases by four, to 478. Other
 debug comparison metrics remain unchanged.
 
+`ccSkill::ccSkill` reproduces all 37 retail row addresses with a short
+eight-entry effect-pointer clear loop and short list-head/tail guards. The
+expanded loop adds separate store and closing rows, and the expanded list
+guards each add a store row. The short loop layout follows the verified
+single-line loops in `ccThDemo` and `ccThToppage`; retail row comparison verifies
+it here as well. Initialization order, vector operations, list insertion, entry
+count, and effect-element setup remain unchanged. All 54 compiler-only functions
+remain exact, and only debug sections change. Other debug comparison metrics
+remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

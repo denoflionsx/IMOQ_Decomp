@@ -413,17 +413,11 @@ ccSkill::ccSkill(int snum)
     ZERO_VECTOR(tPos);
     creator = 0;
     target = 0;
-    for (i = 0; i < 8; i++) {
-        effPtr[i] = 0;
-    }
+    for (i = 0; i < 8; i++) effPtr[i] = 0;
 
-    if (!SkillEntryTop) {
-        SkillEntryTop = this;
-    }
+    if (!SkillEntryTop) SkillEntryTop = this;
 
-    if (SkillEntryTail) {
-        SkillEntryTail->next = this;
-    }
+    if (SkillEntryTail) SkillEntryTail->next = this;
 
     SkillEntryTail = this;
     SkillEntryNum++;
