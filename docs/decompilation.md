@@ -2667,6 +2667,15 @@ preserving the speaker reset, the first free slot's text, timer, width and
 speaker, and the unconditional -1 result. Relative source-line spacing still
 differs; only line-table sections change.
 
+`ccMessage::Check` writes its two wait-counter clamps, the close-counter
+clamp and the group message increment as one-line guards; the selection-wrap
+guards keep their braces, since retail has rows at both `select = 1` (+0x3a4)
+and `select = 0` (+0x3e8). The input branch closes with a cuddled
+`} else if (strLine >= 4)`: retail's row at +0x2ec covers the brace and the
+line test, and its next row, at +0x304, is the switch. All seventy-two retail
+row addresses match. Relative source-line spacing still differs; only
+line-table sections change.
+
 `ccPucciguso::Main` uses `SetTransparencyOf` in both visibility branches
 and keeps its positive collision-distance adjustment with its guard. All
 seventy-three retail row addresses match, preserving vectors, collision APIs,

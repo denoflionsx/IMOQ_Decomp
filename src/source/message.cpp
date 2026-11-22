@@ -523,20 +523,14 @@ int ccMessage::Check(int chk)
     ret = 0;
     if (waitCnt) {
         waitCnt--;
-        if (waitCnt > 10) {
-            waitCnt = 10;
-        }
+        if (waitCnt > 10) waitCnt = 10;
 
-        if (waitCnt <= 0) {
-            waitCnt = 0;
-        }
+        if (waitCnt <= 0) waitCnt = 0;
     }
 
     if (waitCloseCnt) {
         waitCloseCnt--;
-        if (waitCloseCnt > 2) {
-            waitCloseCnt = 2;
-        }
+        if (waitCloseCnt > 2) waitCloseCnt = 2;
 
         if (waitCloseCnt <= 0) {
             waitCloseCnt = -1;
@@ -549,9 +543,7 @@ int ccMessage::Check(int chk)
                 break;
             case 1:
                 ccSeOn(0x12);
-                if (grpNum != -1) {
-                    msgNum++;
-                }
+                if (grpNum != -1) msgNum++;
 
                 if (chk == 0) {
                     Change((ccMsgData*)data + 1, name, grpNum, msgNum);
@@ -601,8 +593,7 @@ int ccMessage::Check(int chk)
                 ccEvVoiceStop();
                 waitCloseCnt = 2;
             }
-        }
-        else if (strLine >= 4) {
+        } else if (strLine >= 4) {
             switch ((unsigned char)msg.emode) {
             case 0:
                 cursol = 2;
