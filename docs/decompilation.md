@@ -2259,6 +2259,13 @@ still differs. Native sections remain unchanged; both type-order subsequences
 increase by two while both retail-position type counts decrease by one.
 Declaration mappings remain unchanged.
 
+`ccMenuCtrl::TimeIdolMenu` keeps its displayed-hour and previous-rank
+clamps with their guards. All seventy-six retail row addresses match, preserving
+locals, formatted time strings, ranking/save APIs, prizes and dialog state.
+Relative source-line spacing still differs. Native sections remain unchanged;
+both retail-position type counts decrease by two, with both type-order
+subsequences and declaration mappings unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

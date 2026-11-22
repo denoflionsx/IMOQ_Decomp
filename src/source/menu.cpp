@@ -14095,9 +14095,7 @@ void ccMenuCtrl::TimeIdolMenu()
     case 2:
         t = game->GetGameCnt(2);
         th = t / 216000;
-        if (th > 99) {
-            th = 99;
-        }
+        if (th > 99) th = 99;
 
         tm = t % 216000 / 3600;
         ts = t % 3600 / 60;
@@ -14110,9 +14108,7 @@ void ccMenuCtrl::TimeIdolMenu()
         dec2sjis(ts, strTemp, 2, 2);
         strcat(strT, strTemp);
         ro = saveData->GetTimeIdolRank();
-        if (ro < 0) {
-            ro = 5;
-        }
+        if (ro < 0) ro = 5;
 
         r = saveData->CheckTimeIdolRankIn(t);
         if (r >= 0) {
