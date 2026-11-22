@@ -5198,7 +5198,7 @@ ccBossEffStarDustFlash::ccBossEffStarDustFlash(float* p, float* tp)
     eff->scaleX = eff->scaleY = 10.0f;
     eff->color = 0x80E0FFFF;
     eff->SetBlendType(1);
-    for (i = 0; i < n; tbl++, i++) {
+    for (i = 0; i < n; i++) {
         ClearVector(offset);
         offset[0] = 400.0f + ccRandF(100.0f);
         sceVu0UnitMatrix(mat);
@@ -5213,6 +5213,7 @@ ccBossEffStarDustFlash::ccBossEffStarDustFlash(float* p, float* tp)
         tbl->transparency = 1.0f;
         tbl->scale = 40.0f;
         tbl->velocity = 0.0f;
+        tbl++;
     }
 
     eff = &m_energy;
