@@ -2932,6 +2932,16 @@ sections remain unchanged. Both type-order subsequences decrease by two and
 both retail-position type counts decrease by one; other type metrics and
 declaration mappings remain unchanged.
 
+`ccSaveData::CheckEventEntry` and `ClearEventEntry` test the nonzero field,
+field bound and mask-word bound in three nested guards, following the matched
+packet-eligibility checks. Retail starts a row at each test. All ten and seven
+retail row addresses match respectively, preserving `GetField`, signed
+division/remainder, mask normalization and the clear operation. Relative
+source-line spacing still differs. Native sections and symbol entries remain
+unchanged; eight private constants are renumbered, and data verification
+passes. Both type-order subsequences increase by one; other type metrics and
+declaration mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
