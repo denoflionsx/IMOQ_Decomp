@@ -4559,11 +4559,12 @@ int ccAI::SearchItemListBySkill(int n)
 
     il = saveData->GetItemList(bodyPtr->base->id);
     for (i = 0; i < 40; i++) {
-        m = il[i].category;
-        if (CheckUsableItem(m << 16) && il[i].id != -1 && il[i].num) {
-            result = (m << 16) | il[i].id;
-            if (n == ccGetItemParam(result)->skillID) {
-                return result;
+        if (CheckUsableItem(m = il[i].category << 16)) {
+            if (il[i].id != -1 && il[i].num) {
+                result = m | il[i].id;
+                if (n == ccGetItemParam(result)->skillID) {
+                    return result;
+                }
             }
         }
     }

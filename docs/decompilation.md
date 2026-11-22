@@ -4350,6 +4350,20 @@ and eighteen compiler-private numbers change. Type-entry and full-definition
 LCS each increase by two, to 9,795 and 9,767; their exact-position counts each
 increase by two, to 1,516 and 1,511. Other debug comparison metrics remain unchanged.
 
+`ccAI::SearchItemListBySkill` reproduces all twelve retail row addresses
+with the shifted category assigned to `m` inside `CheckUsableItem`, followed by
+a separate item-presence guard. The result combines `m` directly with the item ID,
+following the category-assignment pattern in `CheckItemList2`. This removes the
+extra shift row at +0x58 and recovers the item-presence row at +0xa8. Assigning
+the unshifted category inside the argument changes the inlined check's code;
+the shifted-category spelling retains all native instructions, including the
+existing handwritten instruction. Inventory selection, forty-entry traversal,
+usable categories, presence checks, skill comparison, first-match return, and
+failure value remain unchanged. All 170 compiler-only functions, instructions,
+data, relocations, and raw symbol entries remain exact; only debug sections and
+sixteen compiler-private numbers change. Type-entry and full-definition LCS each
+decrease by one, to 9,794 and 9,766; other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
