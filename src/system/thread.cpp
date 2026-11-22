@@ -277,6 +277,16 @@ void ccInitThread()
     tscbEnd->SetLink(tscbCtrl);
 }
 
+// Advances a deleting thread to its next stage and returns the stage.
+static inline int AdvanceDelete(ccTscb* tscb)
+{
+    if (tscb->del) {
+        tscb->del++;
+    }
+
+    return tscb->del;
+}
+
 void ccThControl(void*)
 {
     ccTscb* tscb;
@@ -288,52 +298,41 @@ void ccThControl(void*)
         tscb = prev;
         for (;;) {
             prev = tscb;
-            tscb = tscb->GetLink();
-            if (!tscb) {
+            if ((tscb = tscb->GetLink()) == 0) {
                 break;
             }
 
             if (tscb->sr) {
                 tscb->sr = 0;
                 StartThread(tscb->tid, tscb);
-                continue;
-            }
+            } else {
+                if (AdvanceDelete(tscb) != 0) {
+                    if (tscb->del == 2) {
+                        if (tscb->funcI) { tscb->funcI(tscb->tmngI); }
+                    } else if (tscb->del >= 3) {
+                        prev->link = tscb->link;
+                        if (tscb == tscbEnd->link) {
+                            tscbEnd->link = prev;
+                        }
 
-            if (tscb->del) {
-                tscb->del++;
-            }
+                        if (tscb->func) { tscb->func(tscb->tmng); }
 
-            if (tscb->del != 0) {
-                if (tscb->del == 2) {
-                    if (tscb->funcI) {
-                        tscb->funcI(tscb->tmngI);
-                    }
-                }
-                else if (tscb->del >= 3) {
-                    prev->link = tscb->link;
-                    if (tscb == tscbEnd->link) {
-                        tscbEnd->link = prev;
+                        delete tscb;
+                        tscb = prev;
                     }
 
-                    if (tscb->func) {
-                        tscb->func(tscb->tmng);
-                    }
-
-                    delete tscb;
-                    tscb = prev;
+                    continue;
                 }
 
-                continue;
-            }
+                if (tscb->mask & 8) {
+                    tscb->mask &= ~8;
+                    ResumeThread(tscb->tid);
+                    continue;
+                }
 
-            if (tscb->mask & 8) {
-                tscb->mask &= ~8;
-                ResumeThread(tscb->tid);
-                continue;
-            }
-
-            if (tscb->sleep == 0 && (tscb->mask & 0x20)) {
-                WakeupThread(tscb->tid);
+                if (tscb->sleep == 0 && (tscb->mask & 0x20)) {
+                    WakeupThread(tscb->tid);
+                }
             }
         }
     }

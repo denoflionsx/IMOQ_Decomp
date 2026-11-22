@@ -6167,6 +6167,18 @@ records are unchanged, and relative source-line spacing still differs. The
 unit's type-entry and type-definition ordered subsequences each lose one,
 while one more type entry and one more definition keep their retail index.
 
+`ccThControl` advances a deleting thread through the file-local inline
+`AdvanceDelete`, which increments a nonzero delete stage and returns the
+reloaded stage. Retail records a single row from the stage test through the
+reloaded zero test, which marks one inlined call; the helper's name is
+inferred. The start-request branch closes with `} else {`: retail has no row
+at that label, which our `continue` gave the closing brace. The stage-three
+`else if` shares the stage-two block's `}` line, the two callback calls share
+their guards' rows, and the link fetch sits in its null guard as in
+`ccWakeAllThread`. All thirty retail row addresses match, completing the
+unit's line tables. Instructions, data and function records are unchanged;
+relative source-line spacing still differs.
+
 A sibling class's accessor is often the missing one (`kyviaCore::GetGomoraTbl()` after
 `ccBoss08_c::GetEyeTbl()`), as is a helper the file already has (`StartTableGenerator` in
 `effOpenTrapBox`). A parameter type that needs a conversion gives its argument a temporary,
