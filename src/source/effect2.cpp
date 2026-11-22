@@ -524,9 +524,7 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
             sceVu0CopyVector(elements[i].elm->m_ep, tpos);
             sceVu0CopyVector(elements[i].elm->m_pos, sp);
             rad += 6.2831855f / m_elmNum;
-            if (rad >= 3.1415927f) {
-                rad -= 6.2831855f;
-            }
+            if (rad >= 3.1415927f) { rad -= 6.2831855f; }
 
             elements[i].height = tpos[2] + SPIRAL_HEIGHT;
             elements[i].radius = SPIRAL_RADIUS;

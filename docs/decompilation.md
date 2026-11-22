@@ -3065,6 +3065,11 @@ on one line, like the matched effect rotation helpers. All 19 retail row
 addresses match, preserving three offsets at 120-degree intervals, their
 radius and the cleared fourth offset. Relative source-line spacing still
 differs; native sections and type-order metrics remain unchanged.
+`ccFallElement::ccFallElement` uses the same short angle-wrap layout
+inside its level-two spiral loop. All 111 retail row addresses match,
+preserving the attribute-specific allocations, scoped locals, element
+intervals and higher-level trajectories. Relative source-line spacing still
+differs; native sections remain unchanged.
 `ccBoss02::SkillAttack` keeps the particle-generator distance-flag write
 with its null guard on one line. All 59 retail row addresses match, preserving
 skill timing, camera setup, pattern selection and particle and sound calls.
