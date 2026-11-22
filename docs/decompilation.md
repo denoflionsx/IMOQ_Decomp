@@ -2279,6 +2279,14 @@ spacing still differs. Native sections and symbol entries remain unchanged;
 two private constant names are renumbered. Both retail-position type counts
 decrease by two, with type-order subsequences and declaration mappings unchanged.
 
+`ccMessage::Change(ccMsgData*, char*, int, int)` likewise restores
+`SetDispPos` for the coordinate pair, preserving window-state checks, fade
+values and voice requests. All eighteen retail row addresses match; relative
+source-line spacing still differs. Native sections and symbol entries remain
+unchanged, with two private constant names renumbered. Both type-order
+subsequences and both retail-position type counts increase by one; declaration
+mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
