@@ -2226,6 +2226,12 @@ with identical symbol attributes. Both type-order subsequences increase by
 one and both retail-position type counts increase by three; declaration
 mappings remain unchanged.
 
+`kyviaGomora::FadeGomora` keeps its two terminal alpha clamps with their
+guards. All twenty-nine retail row addresses match, preserving the distinct
+comparisons, state transitions, fade flags and command entry. Relative
+source-line spacing still differs; only line-table sections change and all
+other comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -1228,9 +1228,7 @@ void kyviaGomora::FadeGomora()
         switch (state) {
         case 1:
             Alpha += 0.05f;
-            if (Alpha >= 1.0f) {
-                Alpha = 1.0f;
-            }
+            if (Alpha >= 1.0f) Alpha = 1.0f;
             break;
         case 5:
             Alpha += 0.05f;
@@ -1261,9 +1259,7 @@ void kyviaGomora::FadeGomora()
     }
     else if (actNum == 14) {
         Alpha -= 0.05f;
-        if (Alpha < 0.0f) {
-            Alpha = 0.0f;
-        }
+        if (Alpha < 0.0f) Alpha = 0.0f;
     }
 }
 
