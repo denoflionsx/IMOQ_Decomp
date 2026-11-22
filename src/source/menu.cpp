@@ -13515,8 +13515,7 @@ void ccMenuCtrl::ItemStatusMenu()
     y = 0;
     cmnd = 0;
     for (i = 0; i < 3; i++) {
-        cmnd = ccPartyManager.GetMemberChar(i);
-        if (cmnd) {
+        if ((cmnd = ccPartyManager.GetMemberChar(i))) {
             if (y == temp[0]) {
                 break;
             }
@@ -13535,13 +13534,9 @@ void ccMenuCtrl::ItemStatusMenu()
         exceptionDisp = 1;
         bgStatus = 1;
         ml->pageNum = 5;
-        if (ml->page >= ml->pageNum) {
-            ml->page = ml->pageNum - 1;
-        }
+        if (ml->page >= ml->pageNum) ml->page = ml->pageNum - 1;
 
-        if (ml->page < 0) {
-            ml->page = 0;
-        }
+        if (ml->page < 0) ml->page = 0;
 
         SetItemList(cmnd->base->id, ml->page, itlist, 1);
         proccess++;

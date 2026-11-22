@@ -4109,6 +4109,14 @@ relocations, and raw symbol entries remain exact; only debug sections and
 to 9,793 and 9,765; exact-position counts decrease to 1,515 and 1,510.
 Other debug comparison metrics remain unchanged.
 
+`ccMenuCtrl::ItemStatusMenu` reproduces all 42 retail row addresses
+with the member-assignment guard used by matched `ItemStatusMenuDisp`,
+and short independent page clamps. The separate lookup test and braced
+clamps add three rows. All 172 compiler-only functions, instructions,
+data, relocations, and raw symbol entries remain exact; only line tables
+and 128 compiler-private numbers change. Other debug comparison metrics
+remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
