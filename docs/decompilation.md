@@ -4965,6 +4965,14 @@ and unbraced fallback loop as `ChatCommandDeBuffPlz`. These forms recover all
 path, four braced success-path flag clears, native sections, relocations, and
 function debug records. Only the final command-close flag clear is short.
 
+`ccAI::CurePoisonSPC` reproduces all 43 retail row addresses with separate
+party-member, party-state, dead-state, poison, existing-solution, and HP-ranking
+checks. Its own-poison and missing-target/item guards and both `firstTime`
+clears are short. The delegation path separates the self, battle, delegate,
+and random-choice gates; only the first message-class assignment shares its
+condition's line. These layouts preserve native sections, relocations, and
+function debug records while changing private compiler numbers.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -3191,69 +3191,68 @@ int ccAI::CurePoisonSPC()
     tp = 0;
     if (selfFlag) {
         tp = (ccSpcChar*)bodyPtr;
-        if (!tp->condition.poison) {
-            return 0;
-        }
+        if (!tp->condition.poison) return 0;
 
-        if (CheckSolution(0x30000, tp)) {
-            return 0;
-        }
+        if (CheckSolution(0x30000, tp)) return 0;
     }
     else {
         for (i = 0; i < 3; i++) {
             cp = (ccSpcChar*)getPartyMenberChar(i);
-            if (cp && cp->partyFlag > 0) {
-                cd = cp->GetCondition();
-                if ((cp->condition.dead == 0 || cp->condition.dead == 5) && cd->poison && !CheckSolution(0x30000, cp) && mhp > cp->HP) {
-                    mhp = cp->HP;
-                    tp = cp;
+            if (cp) {
+                if (cp->partyFlag > 0) {
+                    cd = cp->GetCondition();
+                    if (cp->condition.dead == 0 || cp->condition.dead == 5) {
+                        if (cd->poison) {
+                            if (!CheckSolution(0x30000, cp)) {
+                                if (mhp > cp->HP) {
+                                    mhp = cp->HP;
+                                    tp = cp;
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
     }
 
-    if (!tp) {
-        return 0;
-    }
+    if (!tp) return 0;
 
     sid = ccSkillRecoveryCheck(156);
     if (CheckSkillList(sid) && ccSkillCostCheck(bodyPtr, sid)) {
         SysMsgFromMeToMe(0x30000, tp, 30, 0, 0);
-        if (firstTime) {
-            firstTime = 0;
-        }
+        if (firstTime) firstTime = 0;
 
         return 1;
     }
 
     iid = SearchItemListBySkill(sid);
-    if (iid == -1) {
-        return 0;
-    }
+    if (iid == -1) return 0;
 
-    if (!selfFlag && game->inBattle != 1) {
-        op = (ccSpcChar*)CheckSkillOtherSPC(sid);
-        if (op && (checkSkillOtherSPCFlag == -1 || ((rand() >> 3) & 1))) {
-            nm2 = tp->CheckSysMsgID();
-            if (checkSkillOtherSPCFlag != -1) {
-                nm2 |= 0x90000;
-            }
-            else {
-                nm2 |= 0x30000;
-            }
+    if (!selfFlag) {
+        if (game->inBattle != 1) {
+            op = (ccSpcChar*)CheckSkillOtherSPC(sid);
+            if (op) {
+                if (checkSkillOtherSPCFlag == -1 || ((rand() >> 3) & 1)) {
+                    nm2 = tp->CheckSysMsgID();
+                    if (checkSkillOtherSPCFlag != -1) nm2 |= 0x90000;
+                    else {
+                        nm2 |= 0x30000;
+                    }
 
-            ccAISysMsgSendP(nm2, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, checkSkillOtherSPCFlag, 0);
-            return 0;
+                    ccAISysMsgSendP(nm2, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, checkSkillOtherSPCFlag, 0);
+                    return 0;
+                }
+            }
         }
     }
 
     SysMsgFromMeToMe(0x90000, tp, 30, iid, 0);
-    if (firstTime) {
-        firstTime = 0;
-    }
+    if (firstTime) firstTime = 0;
 
     return 1;
 }
+
 
 // Table: -1 ability group, -2 attribute group; returns 1 if scheduled
 int ccAI::ChatCommandDeBuffPlz()
