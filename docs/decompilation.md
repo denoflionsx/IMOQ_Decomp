@@ -3079,6 +3079,17 @@ other flag resets. Relative source-line spacing still differs. Only the
 raw object's `.line` section changes; all other top-level debug metrics
 remain unchanged.
 
+`ccSound::ccFade` and `ccSceneFade` keep their stop calls and volume
+clamps with their guards, following matched clamp helpers. The second-sequence
+gate in `ccFade` and third-sequence gate in `ccSceneFade` test `sqNum` before
+a nested fade-enabled test, matching retail's separate rows. All 32 and 44
+retail row addresses match respectively, preserving the nonnegative versus
+strictly positive rate tests, end volumes, per-sequence timing, alternating
+volume updates in `ccFade`, and countdowns. Relative source-line spacing
+still differs. Native sections and symbol entries remain unchanged; six
+private constants are renumbered, and data verification passes. All other
+top-level debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
