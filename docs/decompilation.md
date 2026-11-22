@@ -4321,6 +4321,15 @@ count, and effect-element setup remain unchanged. All 54 compiler-only functions
 remain exact, and only debug sections change. Other debug comparison metrics
 remain unchanged.
 
+`ROOTTOWN03::~ROOTTOWN03` reproduces all ten retail row addresses with
+a short three-entry water-animation deletion loop. The expanded loop adds
+rows at +0x7c for deletion and +0x94 for the closing boundary. The town01 and
+town02 destructors confirm the same three-animation ownership and deletion
+order; their source layouts remain separate. Background clumps, texture chunk,
+airship cleanup, and base destruction remain unchanged. All ten compiler-only
+functions remain exact, and only debug sections change. Other debug comparison
+metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

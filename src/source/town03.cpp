@@ -488,9 +488,7 @@ ROOTTOWN03::~ROOTTOWN03()
     delete bg2[1];
     delete bg2[2];
     delete bg2[3];
-    for (i = 0; i < 3; i++) {
-        delete waterAnm[i];
-    }
+    for (i = 0; i < 3; i++) delete waterAnm[i];
 
     delete texChunk;
     delete town03Ship;
