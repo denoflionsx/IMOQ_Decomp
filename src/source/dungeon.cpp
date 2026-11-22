@@ -5713,19 +5713,11 @@ static int ChooseRoomSize()
     s = fieldrand(100);
     exit = 1;
     if (volumeNum == 1 && (game->server == 0 || game->server == 1)) {
-        if (s < 20) {
-            exit = 0;
-        }
-        else if (s < 50) {
-            exit = 2;
-        }
+        if (s < 20) exit = 0;
+        else if (s < 50) exit = 2;
     }
-    else if (s < 20) {
-        exit = 0;
-    }
-    else if (s < 40) {
-        exit = 2;
-    }
+    else if (s < 20) exit = 0;
+    else if (s < 40) exit = 2;
 
     return exit;
 }
