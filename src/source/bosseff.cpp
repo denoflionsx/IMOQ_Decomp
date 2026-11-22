@@ -322,9 +322,8 @@ void ccBossEffManager::Init()
 
     Release();
     m_bInitialized = 1;
-    for (i = 0; i < 1024; i++) {
+    for (i = 0; i < 1024; i++)
         m_effTbl[i] = 0;
-    }
 }
 
 inline ccIBossEff** BossEffectTable(ccBossEffManager* manager)

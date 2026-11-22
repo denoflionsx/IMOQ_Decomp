@@ -2918,6 +2918,10 @@ loop as `ccEffectManager`. All nine retail row addresses match, preserving
 blur construction, initialization of all 1,024 effect slots, cinema allocation
 and `Init`. Relative source-line spacing still differs; native sections and
 type-order metrics remain unchanged.
+`ccBossEffManager::Init` uses the same two-line clearing loop as its
+constructor. All seven retail row addresses match, preserving release,
+the initialized flag and all 1,024 table entries. Relative source-line spacing
+still differs; only line-table sections change.
 `ccBossEffThunder2::Shock` uses a two-line single-statement radiate loop,
 preserving its local index scope separately from the particle loop's index.
 All 21 retail row addresses match, retaining four radiate calls, five particle
