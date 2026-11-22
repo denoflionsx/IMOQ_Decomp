@@ -1768,6 +1768,12 @@ guards. All seven retail row addresses match, preserving simulated generation,
 field-type and event selection, both area calls and scene-change arguments.
 Relative source-line spacing still differs; native sections remain unchanged.
 
+`WORLD_MAN::SetCenter` keeps the guarded field and event center calls
+with their conditions. All thirteen retail row addresses match, preserving
+center-position writes, the default field path, town and dungeon dispatch
+and arguments. Relative source-line spacing still differs; native sections
+remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -2325,12 +2325,8 @@ void WORLD_MAN::SetCenter(float x, float y)
         roottown->SetCenter(x, y);
         break;
     case 1:
-        if (game->field == 0) {
-            world->SetCenter(x, y);
-        }
-        else if (eventAreaFlag == 1) {
-            eventmap->SetCenter(x, y);
-        }
+        if (game->field == 0) { world->SetCenter(x, y); }
+        else if (eventAreaFlag == 1) { eventmap->SetCenter(x, y); }
         else {
             world->SetCenter(x, y);
         }
