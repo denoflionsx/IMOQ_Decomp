@@ -4686,39 +4686,37 @@ int ccAI::UseSkill(int sid, ccChar* target)
     ccSpcChar* bp;
 
     result = 0;
-    if (sid < 0 || sid >= 304) {
-        return 0;
-    }
+    if (sid < 0 || sid >= 304) return 0;
 
     bp = (ccSpcChar*)bodyPtr;
-    if (!bp->CheckAction(3)) {
-        return -1;
-    }
+    if (!bp->CheckAction(3)) return -1;
 
     if (target && ccCheckTarget(target)) {
         if (!DeadOf(target)) {
-            if (!(bp->base->type & 1) && (bp->base->type & 4)) {
-                result = ((ccFellow*)bodyPtr)->UseSkill(sid, target);
-                if (result == -1) {
-                    FollowTarget(target);
-                }
-                else if (result == 1 && chatCmd == 5) {
-                    chatCmd = -1;
-                    chatCmdFlag = 0;
+            if (!(bp->base->type & 1)) {
+                if (bp->base->type & 4) {
+                    result = ((ccFellow*)bodyPtr)->UseSkill(sid, target);
+                    if (result == -1) FollowTarget(target);
+                    else if (result == 1) {
+                        if (chatCmd == 5) {
+                            chatCmd = -1;
+                            chatCmdFlag = 0;
+                        }
+                    }
                 }
             }
-        }
-
-        // Skill 180 revives, so it may target the dead
-        else if (sid == 180 && target->condition.dead != 0 && target->condition.dead != 5) {
-            if (!(bp->base->type & 1) && (bp->base->type & 4)) {
-                result = ((ccFellow*)bodyPtr)->UseSkill(sid, target);
-                if (result == -1) {
-                    FollowTarget(target);
-                }
-                else if (result == 1 && chatCmd == 5) {
-                    chatCmd = -1;
-                    chatCmdFlag = 0;
+        } else if (sid == 180 && target->condition.dead != 0 && target->condition.dead != 5) {
+            // Skill 180 revives, so it may target the dead
+            if (!(bp->base->type & 1)) {
+                if (bp->base->type & 4) {
+                    result = ((ccFellow*)bodyPtr)->UseSkill(sid, target);
+                    if (result == -1) FollowTarget(target);
+                    else if (result == 1) {
+                        if (chatCmd == 5) {
+                            chatCmd = -1;
+                            chatCmdFlag = 0;
+                        }
+                    }
                 }
             }
         }
@@ -4731,16 +4729,12 @@ cancel:
         if (chatCmd != -1) {
             chatCmd = -1;
             chatCmdFlag = 0;
-            if (strategyCMD == 5) {
-                ChangeStrategyCMD(strategyCMD);
-            }
+            if (strategyCMD == 5) ChangeStrategyCMD(strategyCMD);
         }
 
         targetFlag = 0;
         targetPtr = 0;
-        if (bp->CheckAction(0)) {
-            bp->targetChar = 0;
-        }
+        if (bp->CheckAction(0)) bp->targetChar = 0;
     }
 
     return result;

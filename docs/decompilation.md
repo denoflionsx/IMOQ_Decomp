@@ -4803,6 +4803,21 @@ change, and the data audit passes. Row-PC agreement rises to 3,498 of 4,397
 tables. Type-entry and full-definition LCS each increase by one, to 9,788 and
 9,761; every other top-level debug metric remains unchanged.
 
+`ccAI::UseSkill` reproduces all 35 retail row addresses with separate
+player/fellow type guards and result/command guards in both alive and revival
+paths. These recover +0xb8/+0x114/+0x180/+0x1dc. Short skill-range, action,
+follow-up, strategy-cancellation, and target-clear guards, plus the cuddled
+revival `else if`, remove
++0x40/+0x70/+0xf0/+0x100/+0x14c/+0x1b8/+0x1c8/+0x254/+0x2a0. Target validation,
+revival exception, virtual skill calls, follow-up behavior, command reset,
+strategy update, cancellation, and result handling remain unchanged. All 170
+compiler-only functions, native sections, relocations, raw symbol entries,
+and this function's complete retail local records remain exact. Only debug
+sections and eleven compiler-private numbers change, and the data audit passes.
+Row-PC agreement rises to 3,499 of 4,397 tables. Type-entry and full-definition
+exact-position counts each increase by three, to 1,524 and 1,519; every other
+top-level debug metric remains unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
