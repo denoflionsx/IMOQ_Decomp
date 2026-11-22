@@ -4948,6 +4948,16 @@ numbers change, and the data audit passes. Row-PC agreement rises to 3,512 of
 1,526/1,521; variable-owned type LCS and positions decrease by one, to 2,222/477.
 Other top-level metrics remain unchanged.
 
+`ccAI::ChatCommandDeBuffPlz` reproduces all 56 retail row addresses when the
+first-time and retry-period checks are nested, the initial failure guards are
+short, and the skill count is assigned in its availability test. The field
+attribute is assigned to `si` in the priority-table index. Its fallback loop
+has an unbraced outer body with separate attribute and scheduling checks, while
+the `sid == -2` arm uses a cuddled `else if`. Keep the four success-path
+`firstTime` clears braced: shortening them removes retail rows. Only the final
+command-close clear is short. These forms preserve all native sections,
+relocations, and function debug attributes; private compiler numbers change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

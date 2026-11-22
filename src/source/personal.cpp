@@ -3266,31 +3266,20 @@ int ccAI::ChatCommandDeBuffPlz()
     short* myTbl;
     ccCondition* cd;
 
-    if (!(skillMask & 8)) {
-        return 0;
-    }
+    if (!(skillMask & 8)) return 0;
 
-    if (!firstTime && count % 55 != 0) {
-        return 0;
+    if (!firstTime) {
+        if (count % 55 != 0) return 0;
     }
 
     cd = bodyPtr->GetCondition();
-    if (bodyPtr->condition.confusion || cd->sleep || cd->charm || cd->hold || cd->paralysis || cd->dead) {
-        return 0;
-    }
+    if (bodyPtr->condition.confusion || cd->sleep || cd->charm || cd->hold || cd->paralysis || cd->dead) return 0;
 
-    if (bodyPtr->skillID > 1) {
-        return 0;
-    }
+    if (bodyPtr->skillID > 1) return 0;
 
-    if (CheckSchedule()) {
-        return 0;
-    }
+    if (CheckSchedule()) return 0;
 
-    debuffSkillMax = CheckDebuffSkillListNum();
-    if (!debuffSkillMax && !SearchItemListByDebuff()) {
-        return 0;
-    }
+    if (!(debuffSkillMax = CheckDebuffSkillListNum()) && !SearchItemListByDebuff()) return 0;
 
     myTbl = spcDebuffPriorityType[debuffTableIndex[bodyPtr->base->id]];
     for (i = 0; i < 9; i++) {
@@ -3306,10 +3295,8 @@ int ccAI::ChatCommandDeBuffPlz()
                         return 1;
                     }
                 }
-            }
-            else if (sid == -2) {
-                si = worldman->GetFieldAttrb();
-                if (DebuffForUnusedEnemy(debuffSkillAttributeTable[si])) {
+            } else if (sid == -2) {
+                if (DebuffForUnusedEnemy(debuffSkillAttributeTable[si = worldman->GetFieldAttrb()])) {
                     if (firstTime) {
                         firstTime = 0;
                     }
@@ -3317,15 +3304,16 @@ int ccAI::ChatCommandDeBuffPlz()
                     return 1;
                 }
 
-                for (j = 0; j < 6; j++) {
-                    if (j != worldman->GetFieldAttrb() && DebuffForUnusedEnemy(debuffSkillAttributeTable[j])) {
-                        if (firstTime) {
-                            firstTime = 0;
-                        }
+                for (j = 0; j < 6; j++)
+                    if (j != worldman->GetFieldAttrb()) {
+                        if (DebuffForUnusedEnemy(debuffSkillAttributeTable[j])) {
+                            if (firstTime) {
+                                firstTime = 0;
+                            }
 
-                        return 1;
+                            return 1;
+                        }
                     }
-                }
             }
         }
         else if (DebuffForUnusedEnemy(sid)) {
@@ -3349,9 +3337,7 @@ int ccAI::ChatCommandDeBuffPlz()
         if (chatCmd == 17) {
             chatCmd = -1;
             chatCmdFlag = 0;
-            if (firstTime) {
-                firstTime = 0;
-            }
+            if (firstTime) firstTime = 0;
         }
     }
 
