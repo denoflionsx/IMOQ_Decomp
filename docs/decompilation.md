@@ -6786,6 +6786,12 @@ addresses, columns and relative source lines match; native sections remain uncha
 inline repeats the null test, as `ccModel::HitEnable` does without storing the hit type:
 retail's row at +0x9c covers the reload, both tests (+0xa4, +0xac) and the call, with no
 row at the inner test. All 20 retail row addresses match.
+`STATICMODEL::Draw` and `STATICMODEL::DrawWithOutFog` fill their draw parameters
+through a file-local inline, `SetStaticDrawParam` (the name is ours), which takes the
+primitive flags (0x2C in `Draw`, 0xC in `DrawWithOutFog`). Retail gives the eight
+parameter stores one row, at +0x98 in `Draw` and +0xb0 in `DrawWithOutFog`, with no rows
+at the later stores (+0x9c to +0xd0 and +0xb4 to +0xe8). All 12 retail row addresses
+match in each.
 `FIELD_MESH::~FIELD_MESH` and `STATICMODEL::~STATICMODEL` keep their optional
 model deletions with the null guards. All four retail row addresses, columns and
 relative source lines match in each, preserving the model-destructor calls.

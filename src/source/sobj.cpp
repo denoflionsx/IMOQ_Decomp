@@ -180,6 +180,19 @@ STATICMODEL::~STATICMODEL()
     if (model) { delete model; }
 }
 
+// Fills a model's draw parameters for the active layer and draw environment
+static inline void SetStaticDrawParam(ccDrawModelParam* p, float (*lw)[4], int prim)
+{
+    p->modifier = 0;
+    p->local_world = (float(*)[4][4])lw;
+    p->layer = ccLayer::active;
+    p->view = p->layer->view;
+    p->env = ccDrawEnv::active;
+    p->transparency = 1.0f;
+    p->tex1 = *(ulong*)&p->env->tex1;
+    p->prim = prim;
+}
+
 void STATICMODEL::Draw()
 {
     struct S {
@@ -197,14 +210,7 @@ void STATICMODEL::Draw()
     s = (S*)ccSpadAlloc(sizeof(S));
     sceVu0UnitMatrix(s->local_world);
     sceVu0TransMatrix(s->local_world, s->local_world, pos);
-    s->param.modifier = 0;
-    s->param.local_world = (float(*)[4][4])s->local_world;
-    s->param.layer = ccLayer::active;
-    s->param.view = s->param.layer->view;
-    s->param.env = ccDrawEnv::active;
-    s->param.transparency = 1.0f;
-    s->param.tex1 = *(ulong*)&s->param.env->tex1;
-    s->param.prim = 0x2C;
+    SetStaticDrawParam(&s->param, s->local_world, 0x2C);
     model->Draw(&s->param);
     ccSys->spadAdrs = (upointer)s;
 }
@@ -225,14 +231,7 @@ void STATICMODEL::DrawWithOutFog()
         s = (S*)ccSpadAlloc(sizeof(S));
         sceVu0UnitMatrix(s->local_world);
         sceVu0TransMatrix(s->local_world, s->local_world, pos);
-        s->param.modifier = 0;
-        s->param.local_world = (float(*)[4][4])s->local_world;
-        s->param.layer = ccLayer::active;
-        s->param.view = s->param.layer->view;
-        s->param.env = ccDrawEnv::active;
-        s->param.transparency = 1.0f;
-        s->param.tex1 = *(ulong*)&s->param.env->tex1;
-        s->param.prim = 0xC;
+        SetStaticDrawParam(&s->param, s->local_world, 0xC);
         model->Draw(&s->param);
         ccSys->spadAdrs = (upointer)s;
     }
