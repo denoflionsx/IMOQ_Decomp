@@ -109,28 +109,22 @@ float ccLandHitCheck2(float* pos, float offsetZ, unsigned int mask)
     sceVu0CopyVector(sp->e, sp->s);
     z = sp->e[2] += offsetZ;
     d = ccHitCheckLM2(sp->s, sp->e, mask);
-    if (game->area == 1 && !worldman->CheckEventArea()) {
-        d2 = ccSetGroundHeight(sp->mp[0], sp->mp[1]);
-        if (d == -1.0f) {
-            if (!(d2 < z)) {
-                result = d2;
+    if (game->area == 1) {
+        if (!worldman->CheckEventArea()) {
+            d2 = ccSetGroundHeight(sp->mp[0], sp->mp[1]);
+            if (d == -1.0f) {
+                if (!(d2 < z)) result = d2;
+            }
+            else if (!(d2 < z) && !(d2 <= sp->e[2])) result = d2;
+            else if (!(sp->e[2] < z) && !(sp->e[2] <= d2)) result = sp->e[2];
+
+            if (result != -1.0f) {
+                goto end;
             }
         }
-        else if (!(d2 < z) && !(d2 <= sp->e[2])) {
-            result = d2;
-        }
-        else if (!(sp->e[2] < z) && !(sp->e[2] <= d2)) {
-            result = sp->e[2];
-        }
-
-        if (result != -1.0f) {
-            goto end;
-        }
     }
 
-    if (d != -1.0f && !(sp->e[2] < z)) {
-        result = sp->e[2];
-    }
+    if (d != -1.0f && !(sp->e[2] < z)) result = sp->e[2];
 end:
     ccSys->spadAdrs = (upointer)sp;
     return result;

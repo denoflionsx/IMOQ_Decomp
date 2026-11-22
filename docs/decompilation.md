@@ -1301,6 +1301,13 @@ A `__asm__ volatile` statement anywhere in a function stops constant folding
 through inlined helpers. `ccSpadAlloc(sizeof(S))` then emits `li`/`addiu 15`/`and`
 instead of a folded size, as in `ccLandHitCheck` and enesub's `ccSetMat2Rot`.
 
+`ccLandHitCheck2` tests the field area and the event-area check in nested `if`s
+(retail rows at +0x98 and +0xac). Its three ground-height results and the final
+line-hit result are written on their test lines: retail has no rows at the
+assignments (+0xfc, +0x12c, +0x15c, +0x1ac) or at the `else if` branch (+0x130). The
+closing brace of the `d == -1.0f` block keeps its own row at +0x100. All 22 retail
+row addresses match.
+
 The POD vector's reference-returning `begin()` is inferred from pointer-vector
 iteration. The pointer wrapper calls that accessor, and the base's `end()` uses
 its accessors, preserving the shared data-pointer address in audio's movie list.
