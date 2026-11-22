@@ -1060,13 +1060,9 @@ void ccEnemyL::animTexture()
         lft = sinf(lft);
         lf = 8.0f * lfs * lft * (1.2f * sinf(DEG2RAD(surfaceDeg)));
         lf *= ls;
-        if (lf >= 255.0f) {
-            lf -= 255.0f;
-        }
+        if (lf >= 255.0f) lf -= 255.0f;
 
-        if (lf < 0.0f) {
-            lf += 255.0f;
-        }
+        if (lf < 0.0f) lf += 255.0f;
 
         stData[i].s = lf;
     }
@@ -1080,9 +1076,7 @@ void ccEnemyL::animTexture()
         for (i = 0; i < lvnum; i++) {
             ls = stData[i].s;
             lf = 1.3f * ls;
-            if (lf > 255.0f) {
-                lf -= 128.0f;
-            }
+            if (lf > 255.0f) lf -= 128.0f;
 
             stData[i].s = lf;
         }

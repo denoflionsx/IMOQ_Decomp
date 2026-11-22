@@ -2072,6 +2072,13 @@ source-line spacing still differs. Native sections remain unchanged; compiler
 type ordering raises the retail-position entry and full-definition counts by one
 each, with both ordered subsequences unchanged.
 
+`ccEnemyL::animTexture` keeps all three guarded texture-coordinate wraps
+on one line. All thirty-eight retail row addresses match, preserving locals,
+material access, degree conversion, arithmetic and both vertex loops. Relative
+source-line spacing still differs. Native sections and all function scores remain
+unchanged, including the documented `setExtendSkill` reference-name difference.
+Both type-order subsequences and both retail-position type counts increase by one.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
