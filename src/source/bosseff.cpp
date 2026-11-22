@@ -3687,13 +3687,9 @@ void ccBossEffMeteo2::Init(float* sp, float* ep, float v, ccBossEffMeteoCB cbFun
     targetDirc = ccGetDirc(posP, tposP);
     targetDist = ccGetDist(posP, tposP);
     tan = atan2f(posP[2] - tposP[2], targetDist);
-    if (tan < -3.1415927f) {
-        tan += 6.2831855f;
-    }
+    if (tan < -3.1415927f) tan += 6.2831855f;
 
-    if (tan > 3.1415927f) {
-        tan -= 6.2831855f;
-    }
+    if (tan > 3.1415927f) tan -= 6.2831855f;
 
     m_dirc[0] = 0.0f;
     m_dirc[1] = tan;
