@@ -2591,52 +2591,28 @@ void ccMulBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int m)
 void ccMulAttribute(ccAttribute* d, ccAttribute* s, int m)
 {
     d->soil += s->soil * m;
-    if (d->soil > 999) {
-        d->soil = 999;
-    }
-    else if (d->soil < 0) {
-        d->soil = 0;
-    }
+    if (d->soil > 999) d->soil = 999;
+    else if (d->soil < 0) d->soil = 0;
 
     d->water += s->water * m;
-    if (d->water > 999) {
-        d->water = 999;
-    }
-    else if (d->water < 0) {
-        d->water = 0;
-    }
+    if (d->water > 999) d->water = 999;
+    else if (d->water < 0) d->water = 0;
 
     d->fire += s->fire * m;
-    if (d->fire > 999) {
-        d->fire = 999;
-    }
-    else if (d->fire < 0) {
-        d->fire = 0;
-    }
+    if (d->fire > 999) d->fire = 999;
+    else if (d->fire < 0) d->fire = 0;
 
     d->wind += s->wind * m;
-    if (d->wind > 999) {
-        d->wind = 999;
-    }
-    else if (d->wind < 0) {
-        d->wind = 0;
-    }
+    if (d->wind > 999) d->wind = 999;
+    else if (d->wind < 0) d->wind = 0;
 
     d->thunder += s->thunder * m;
-    if (d->thunder > 999) {
-        d->thunder = 999;
-    }
-    else if (d->thunder < 0) {
-        d->thunder = 0;
-    }
+    if (d->thunder > 999) d->thunder = 999;
+    else if (d->thunder < 0) d->thunder = 0;
 
     d->dark += s->dark * m;
-    if (d->dark > 999) {
-        d->dark = 999;
-    }
-    else if (d->dark < 0) {
-        d->dark = 0;
-    }
+    if (d->dark > 999) d->dark = 999;
+    else if (d->dark < 0) d->dark = 0;
 }
 
 void ccSetBeffToCondition(ccCondition* d, ccBattleEffect* s)

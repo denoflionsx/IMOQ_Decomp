@@ -1953,6 +1953,12 @@ retail addresses, columns and relative source-line spacing, preserving
 signed-short sum stores, field order, upper-before-lower tests and supplied
 bounds. Native sections remain unchanged.
 
+`ccMulAttribute` keeps all twelve bounds assignments with their guards,
+like `ccAddAttribute`. All twenty rows match retail addresses, columns and
+relative source-line spacing, preserving multiply/add order, signed-short
+result stores, element order and the 0–999 bounds. Native sections remain
+unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
