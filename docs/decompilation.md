@@ -1819,6 +1819,12 @@ without an intervening blank line. All eleven rows match retail addresses,
 columns and relative source-line spacing, retaining the negative-coordinate
 adjustment by 79. Only line-table sections change.
 
+`DUNGEON::GetBanRoom` keeps all four neighbor assignments with their
+guards. All seventeen retail row addresses match, retaining `i`, the room
+search, ban check, independent neighbor overwrites and missing-room fallback.
+Relative source-line spacing still differs; native sections remain unchanged.
+Both type-order subsequences gain one entry.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

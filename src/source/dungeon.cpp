@@ -5581,21 +5581,13 @@ void DUNGEON::GetBanRoom(BLOCKOBJECT_INFO* info)
         info->lvl = edit->roomname[i].floor;
         info->roomNum = edit->roomname[i].index;
         if (saveData->CheckAreaBan(game->GetField(), game->GetDungeon(), info->lvl, info->roomNum)) {
-            if (edit->roomname[i].next0 != 20) {
-                info->prevRoom = edit->roomname[i].next0;
-            }
+            if (edit->roomname[i].next0 != 20) info->prevRoom = edit->roomname[i].next0;
 
-            if (edit->roomname[i].next1 != 20) {
-                info->prevRoom = edit->roomname[i].next1;
-            }
+            if (edit->roomname[i].next1 != 20) info->prevRoom = edit->roomname[i].next1;
 
-            if (edit->roomname[i].next2 != 20) {
-                info->prevRoom = edit->roomname[i].next2;
-            }
+            if (edit->roomname[i].next2 != 20) info->prevRoom = edit->roomname[i].next2;
 
-            if (edit->roomname[i].next3 != 20) {
-                info->prevRoom = edit->roomname[i].next3;
-            }
+            if (edit->roomname[i].next3 != 20) info->prevRoom = edit->roomname[i].next3;
 
             return;
         }
