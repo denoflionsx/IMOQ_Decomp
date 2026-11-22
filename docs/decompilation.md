@@ -2272,6 +2272,13 @@ conversions, comparisons, transfer state and reset flags consumed by `CamMain`.
 Relative source-line spacing still differs; only line-table sections change
 and all other comparison metrics remain unchanged.
 
+`ccMessage::Open(ccMsgData*, char*, int, int)` uses the existing
+`SetDispPos` inline for its two coordinate stores, as the matched display
+routines do. All eighteen retail row addresses match; relative source-line
+spacing still differs. Native sections and symbol entries remain unchanged;
+two private constant names are renumbered. Both retail-position type counts
+decrease by two, with type-order subsequences and declaration mappings unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

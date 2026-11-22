@@ -368,8 +368,7 @@ void ccMessage::Open(ccMsgData* m, char* n, int grp, int msgnum)
         waitCnt = 10;
         waitCloseCnt = 0;
         SetMsg(m, n);
-        dx = 39.0f;
-        dy = 328.0f;
+        SetDispPos(39.0f, 328.0f);
     }
 }
 
