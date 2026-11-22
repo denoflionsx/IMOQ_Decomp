@@ -731,7 +731,7 @@ int ccParticleForceField::Calc(void* p)
     case 7:
     case 8:
         f1 = p2->cnt;
-        if (!(f1 <= param->force[2])) { f1 = param->force[2]; }
+        if (!(f1 <= param->force[2])) f1 = param->force[2];
 
         f1 = f1 * (param->force[1] - param->force[0]) / param->force[2];
         f1 += param->force[0];
@@ -774,7 +774,7 @@ int ccParticleForceField::Calc(void* p)
             j = param->force[2];
             k = i / (j / 2);
             i = i % (j / 2);
-            if (k & 1) { i = j / 2 - i; }
+            if (k & 1) i = j / 2 - i;
 
             f1 = param->force[0] + i * (param->force[1] - param->force[0]) / param->force[2];
         }
@@ -909,7 +909,7 @@ ccParticleGenerator::ccParticleGenerator(ccParticleGeneratorParam* p, ccParticle
             }
 
             if (f == 0) {
-                if (param->ffNum[i] != -1) { f = &particleForceFieldTbl[param->ffNum[i]]; }
+                if (param->ffNum[i] != -1) f = &particleForceFieldTbl[param->ffNum[i]];
             }
 
             if (f) {
@@ -926,7 +926,7 @@ ccParticleGenerator::ccParticleGenerator(ccParticleGeneratorParam* p, ccParticle
         pLife = param->pLife;
     }
     else {
-        for (i = 0; i < 4; i++) { ff[i] = 0; }
+        for (i = 0; i < 4; i++) ff[i] = 0;
 
         gSyncFlag = 0;
         pSyncFlag = 0;
@@ -969,10 +969,10 @@ void* ccParticleGenerator::Generate()
     ccParticle* pp;
 
     pp = ccParticleCtrlGenerateParticle();
-    if (!pp) { return 0; }
+    if (!pp) return 0;
 
     n = rand() >> 3;
-    if ((i = pTexMod) == -1) { i = param->pTex; }
+    if ((i = pTexMod) == -1) i = param->pTex;
 
     pp->Setup(this, i, param->pPatRnd, distSW);
     ccParticleCtrlParticleCountUp();
@@ -1241,9 +1241,9 @@ void ccParticleGenerator::Main()
     }
 
     if (killFlag > 1 || (syncSW && !*syncSW) || (gLife != -1 && gAge >= gLife)) {
-        if (killFlag < 2) { ParticleKill(); }
+        if (killFlag < 2) ParticleKill();
 
-        if (pCnt <= 0) { endFlag = 1; }
+        if (pCnt <= 0) endFlag = 1;
     }
     else {
         a = gRateCnt;
@@ -1253,7 +1253,7 @@ void ccParticleGenerator::Main()
         case 0:
             if (a != b) {
                 b -= a;
-                for (a = 0; a < b; a++) { Generate(); }
+                for (a = 0; a < b; a++) Generate();
             }
             break;
         case 1:
@@ -1261,14 +1261,14 @@ void ccParticleGenerator::Main()
             break;
         case 2:
             if (pNum == 0) {
-                for (a = 0; a < param->pGenRate; a++) { Generate(); }
+                for (a = 0; a < param->pGenRate; a++) Generate();
             }
             break;
         }
     }
 
     if (param->gLife != -1) {
-        if (gAge >= 0) { gAge++; }
+        if (gAge >= 0) gAge++;
     }
 }
 
@@ -1573,7 +1573,7 @@ retry:
                 if (particleTbl[texture].anm == 0 || particleTbl[texture].anm == 1) {
                     pTex += texOffset;
                 }
-            } else { pTex += texOffset; }
+            } else pTex += texOffset;
 
             rt = 1;
             goto retry;
@@ -1590,19 +1590,19 @@ retry:
     case 0:
         pChar = new ccEff((ccEffChunk*)particleCcsAdrs[texture], 1);
         static_cast<ccEff*>(pChar)->SetPrim(static_cast<ccEff*>(pChar)->GetPrim() & ~0x20U);
-        if (orgCLUT) { ((ccEff*)pChar)->tex.clutChunk = (ccClutChunk*)particleCcsAdrs[pTex]; }
+        if (orgCLUT) ((ccEff*)pChar)->tex.clutChunk = (ccClutChunk*)particleCcsAdrs[pTex];
         break;
     case 1:
         pChar = new ccClump((ccClumpChunk*)particleCcsAdrs[texture]);
         ((ccClump*)pChar)->Duplicate(0x3800);
         ((ccClump*)pChar)->SetFogSw(0);
-        if (orgCLUT) { ((ccClump*)pChar)->ChangeClut((ccClutChunk*)particleCcsAdrs[pTex], (ccClutChunk*)particleCcsAdrs[orgCLUT]); }
+        if (orgCLUT) ((ccClump*)pChar)->ChangeClut((ccClutChunk*)particleCcsAdrs[pTex], (ccClutChunk*)particleCcsAdrs[orgCLUT]);
         break;
     case 2:
         pChar = new ccAnm;
         ((ccAnm*)pChar)->SetAnm((ccAnmChunk*)particleCcsAdrs[texture], 0);
         ((ccAnm*)pChar)->SetFogSw(0);
-        if (orgCLUT) { ((ccAnm*)pChar)->ChangeClut((ccClutChunk*)particleCcsAdrs[pTex], (ccClutChunk*)particleCcsAdrs[orgCLUT]); }
+        if (orgCLUT) ((ccAnm*)pChar)->ChangeClut((ccClutChunk*)particleCcsAdrs[pTex], (ccClutChunk*)particleCcsAdrs[orgCLUT]);
         break;
     }
 
@@ -1732,7 +1732,7 @@ void ccParticle::Main()
         tex->scaleX = scale[0];
         tex->scaleY = scale[1];
         sceVu0AddVector(s->tt, pos, offset);
-        if (syncFlag && gene) { sceVu0AddVector(s->tt, s->tt, gene->pos); }
+        if (syncFlag && gene) sceVu0AddVector(s->tt, s->tt, gene->pos);
 
         ccTransPosFW2LW(tex->pos, s->tt);
         if (ccCheckCameraDeg(tex->pos, 0x3000)) dispSW = 1;
@@ -1743,16 +1743,16 @@ void ccParticle::Main()
             s->dist = sqrtf(sceVu0InnerProduct(s->camPos, s->camPos));
             if (s->dist < NO_DISP_FC) {
                 s->tRate = (DISP_FC - s->dist) / RANGE_T;
-                if (s->tRate < 0.0f) { s->tRate = 0.0f; }
+                if (s->tRate < 0.0f) s->tRate = 0.0f;
 
-                if (s->tRate > 1.0f) { s->tRate = 1.0f; }
+                if (s->tRate > 1.0f) s->tRate = 1.0f;
 
                 if (dispSW && s->tRate != 0.0f) {
                     dispSW = 1;
                     tex->transparency = transparency * (color / 2048.0f) * s->tRate;
                     tex->Draw(anmPat);
-                } else { dispSW = 0; }
-            } else { dispSW = 0; }
+                } else dispSW = 0;
+            } else dispSW = 0;
         }
         else if (dispSW) {
             tex->transparency = transparency * (color / 2048.0f);
@@ -1762,7 +1762,7 @@ void ccParticle::Main()
 
     if (clump) {
         sceVu0AddVector(s->tt, pos, offset);
-        if (syncFlag && gene) { sceVu0AddVector(s->tt, s->tt, gene->pos); }
+        if (syncFlag && gene) sceVu0AddVector(s->tt, s->tt, gene->pos);
 
         ccTransPosFW2LW(s->tt, s->tt);
         clump->SetMatrix_PosRotZYXScale(s->tt, rot, scale);
@@ -1774,16 +1774,16 @@ void ccParticle::Main()
             s->dist = sqrtf(sceVu0InnerProduct(s->camPos, s->camPos));
             if (s->dist < NO_DISP_FC) {
                 s->tRate = (DISP_FC - s->dist) / RANGE_T;
-                if (s->tRate < 0.0f) { s->tRate = 0.0f; }
+                if (s->tRate < 0.0f) s->tRate = 0.0f;
 
-                if (s->tRate > 1.0f) { s->tRate = 1.0f; }
+                if (s->tRate > 1.0f) s->tRate = 1.0f;
 
                 if (dispSW && s->tRate != 0.0f) {
                     dispSW = 1;
                     clump->SetTransparency(transparency * (color / 2048.0f) * s->tRate);
                     clump->Draw();
-                } else { dispSW = 0; }
-            } else { dispSW = 0; }
+                } else dispSW = 0;
+            } else dispSW = 0;
         }
         else if (dispSW) {
             clump->SetTransparency(transparency * (color / 2048.0f));
@@ -1793,11 +1793,11 @@ void ccParticle::Main()
 
     if (anm) {
         sceVu0AddVector(s->tt, pos, offset);
-        if (syncFlag && gene) { sceVu0AddVector(s->tt, s->tt, gene->pos); }
+        if (syncFlag && gene) sceVu0AddVector(s->tt, s->tt, gene->pos);
 
         ccTransPosFW2LW(s->tt, s->tt);
         anm->SetMatrix_PosRotZYXScale(s->tt, rot, scale);
-        if (!endFlag) { endFlag = anm->AnimateForward() ? 1 : 0; }
+        if (!endFlag) endFlag = anm->AnimateForward() ? 1 : 0;
 
         if (ccCheckCameraDeg(s->tt, 0x3000)) dispSW = 1;
         else dispSW = 0;
@@ -1807,16 +1807,16 @@ void ccParticle::Main()
             s->dist = sqrtf(sceVu0InnerProduct(s->camPos, s->camPos));
             if (s->dist < NO_DISP_FC) {
                 s->tRate = (DISP_FC - s->dist) / RANGE_T;
-                if (s->tRate < 0.0f) { s->tRate = 0.0f; }
+                if (s->tRate < 0.0f) s->tRate = 0.0f;
 
-                if (s->tRate > 1.0f) { s->tRate = 1.0f; }
+                if (s->tRate > 1.0f) s->tRate = 1.0f;
 
                 if (dispSW && s->tRate != 0.0f) {
                     dispSW = 1;
                     anm->localtp = transparency * (color / 2048.0f) * s->tRate;
                     anm->Draw();
-                } else { dispSW = 0; }
-            } else { dispSW = 0; }
+                } else dispSW = 0;
+            } else dispSW = 0;
         }
         else if (dispSW) {
             anm->localtp = transparency * (color / 2048.0f);
@@ -1954,7 +1954,7 @@ void ccParticle::MainStr()
         tex->scaleX = scale[0];
         tex->scaleY = scale[1];
         sceVu0AddVector(s->tt, pos, offset);
-        if (syncFlag && gene) { sceVu0AddVector(s->tt, s->tt, gene->pos); }
+        if (syncFlag && gene) sceVu0AddVector(s->tt, s->tt, gene->pos);
 
         sceVu0CopyVector(tex->pos, s->tt);
         if (dispSW) {
@@ -1965,7 +1965,7 @@ void ccParticle::MainStr()
 
     if (clump) {
         sceVu0AddVector(s->tt, pos, offset);
-        if (syncFlag && gene) { sceVu0AddVector(s->tt, s->tt, gene->pos); }
+        if (syncFlag && gene) sceVu0AddVector(s->tt, s->tt, gene->pos);
 
         clump->SetMatrix_PosRotZYXScale(s->tt, rot, scale);
         if (dispSW) {
@@ -1976,10 +1976,10 @@ void ccParticle::MainStr()
 
     if (anm) {
         sceVu0AddVector(s->tt, pos, offset);
-        if (syncFlag && gene) { sceVu0AddVector(s->tt, s->tt, gene->pos); }
+        if (syncFlag && gene) sceVu0AddVector(s->tt, s->tt, gene->pos);
 
         anm->SetMatrix_PosRotZYXScale(s->tt, rot, scale);
-        if (!endFlag) { endFlag = anm->AnimateForward() ? 1 : 0; }
+        if (!endFlag) endFlag = anm->AnimateForward() ? 1 : 0;
 
         if (dispSW) {
             anm->localtp = transparency * (color / 2048.0f);
@@ -2187,7 +2187,7 @@ void ccParticleCtrl::Main()
 
             // Finished this frame
             if (p2->texID == -1) {
-                if (p2->gene) { p2->gene->pCnt--; }
+                if (p2->gene) p2->gene->pCnt--;
 
                 pNum--;
             }
@@ -2227,7 +2227,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
     tx4 = tx3 = 0; // UNUSED: for DWARF
     tx2 = tx1 = -1;
     now = num;
-    for (i = 0; i < 5; i++) { gene[i] = 0; }
+    for (i = 0; i < 5; i++) gene[i] = 0;
 
     eff = 0;
     head = cp->base->height;
@@ -2249,7 +2249,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
         pos[2] += head;
         sceVu0CopyVector(gp->offset, pos);
         gp->SyncPos(PosOf(cp));
-        if (!ccCheckParticleGenerator(gp)) { gp->killFlag = 1; }
+        if (!ccCheckParticleGenerator(gp)) gp->killFlag = 1;
 
         ccParticleCtrlAddGenerator(gp);
         gene[0] = gp;
@@ -2259,7 +2259,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
         pos[2] += 0.5f * head;
         sceVu0CopyVector(gp->offset, pos);
         gp->SyncPos(PosOf(cp));
-        if (!ccCheckParticleGenerator(gp)) { gp->killFlag = 1; }
+        if (!ccCheckParticleGenerator(gp)) gp->killFlag = 1;
 
         ccParticleCtrlAddGenerator(gp);
         gene[1] = gp;
@@ -2273,7 +2273,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
         pos[2] += 0.5f * head;
         sceVu0CopyVector(gp->offset, pos);
         gp->SyncPos(PosOf(cp));
-        if (!ccCheckParticleGenerator(gp)) { gp->killFlag = 1; }
+        if (!ccCheckParticleGenerator(gp)) gp->killFlag = 1;
 
         ccParticleCtrlAddGenerator(gp);
         gene[0] = gp;
@@ -2283,7 +2283,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
         pos[2] += 0.5f * head;
         sceVu0CopyVector(gp->offset, pos);
         gp->SyncPos(PosOf(cp));
-        if (!ccCheckParticleGenerator(gp)) { gp->killFlag = 1; }
+        if (!ccCheckParticleGenerator(gp)) gp->killFlag = 1;
 
         ccParticleCtrlAddGenerator(gp);
         gene[1] = gp;
@@ -2314,7 +2314,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
         pos[2] += head;
         sceVu0CopyVector(gp->offset, pos);
         gp->SyncPos(PosOf(cp));
-        if (!ccCheckParticleGenerator(gp)) { gp->killFlag = 1; }
+        if (!ccCheckParticleGenerator(gp)) gp->killFlag = 1;
 
         ccParticleCtrlAddGenerator(gp);
         gene[0] = gp;
@@ -2325,7 +2325,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
             pos[2] += head;
             sceVu0CopyVector(gp->offset, pos);
             gp->SyncPos(PosOf(cp));
-            if (!ccCheckParticleGenerator(gp)) { gp->killFlag = 1; }
+            if (!ccCheckParticleGenerator(gp)) gp->killFlag = 1;
 
             ccParticleCtrlAddGenerator(gp);
             gene[i + 1] = gp;
@@ -2337,7 +2337,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
         pos[2] += 0.5f * head;
         sceVu0CopyVector(gp->offset, pos);
         gp->SyncPos(PosOf(cp));
-        if (!ccCheckParticleGenerator(gp)) { gp->killFlag = 1; }
+        if (!ccCheckParticleGenerator(gp)) gp->killFlag = 1;
 
         ccParticleCtrlAddGenerator(gp);
         gene[4] = gp;
@@ -2420,7 +2420,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
         pos[2] += 0.5f * head;
         sceVu0CopyVector(gp->offset, pos);
         gp->SyncPos(PosOf(cp));
-        if (!ccCheckParticleGenerator(gp)) { gp->killFlag = 1; }
+        if (!ccCheckParticleGenerator(gp)) gp->killFlag = 1;
 
         ccParticleCtrlAddGenerator(gp);
         gene[0] = gp;
@@ -2430,7 +2430,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
         pos[2] += 0.5f * head;
         sceVu0CopyVector(gp->offset, pos);
         gp->SyncPos(PosOf(cp));
-        if (!ccCheckParticleGenerator(gp)) { gp->killFlag = 1; }
+        if (!ccCheckParticleGenerator(gp)) gp->killFlag = 1;
 
         ccParticleCtrlAddGenerator(gp);
         gene[1] = gp;
@@ -2447,7 +2447,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
         pos[2] += head;
         sceVu0CopyVector(gp->offset, pos);
         gp->SyncPos(PosOf(cp));
-        if (!ccCheckParticleGenerator(gp)) { gp->killFlag = 1; }
+        if (!ccCheckParticleGenerator(gp)) gp->killFlag = 1;
 
         ccParticleCtrlAddGenerator(gp);
         gene[4] = gp;
@@ -2459,7 +2459,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
             pos[2] += head;
             sceVu0CopyVector(gp->offset, pos);
             gp->SyncPos(PosOf(cp));
-            if (!ccCheckParticleGenerator(gp)) { gp->killFlag = 1; }
+            if (!ccCheckParticleGenerator(gp)) gp->killFlag = 1;
 
             ccParticleCtrlAddGenerator(gp);
             gene[i] = gp;
@@ -2470,7 +2470,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
         pos[2] += 50.0f + head;
         sceVu0CopyVector(gp->offset, pos);
         gp->SyncPos(PosOf(cp));
-        if (!ccCheckParticleGenerator(gp)) { gp->killFlag = 1; }
+        if (!ccCheckParticleGenerator(gp)) gp->killFlag = 1;
 
         ccParticleCtrlAddGenerator(gp);
         gene[2] = gp;
@@ -2483,7 +2483,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
                 if (gp->gSyncFlag) {
                     ZeroVector(pos);
                     pos[2] = ep->offset[i];
-                    if (ep->sync[i] == 2) { pos[2] += head; }
+                    if (ep->sync[i] == 2) pos[2] += head;
 
                     sceVu0CopyVector(gp->offset, pos);
                     gp->SyncPos(PosOf(cp));
@@ -2494,7 +2494,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
                     sceVu0CopyVector(gp->pos, pos);
                 }
 
-                if (!ccCheckParticleGenerator(gp)) { gp->killFlag = 1; }
+                if (!ccCheckParticleGenerator(gp)) gp->killFlag = 1;
 
                 ccParticleCtrlAddGenerator(gp);
                 gene[i] = gp;
@@ -2520,7 +2520,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
     case 33:
     case 34:
         eff = effAbilityUp(cp, num);
-        if (eff) { effSN = ((ccEffect*)eff)->sn; }
+        if (eff) effSN = ((ccEffect*)eff)->sn;
         break;
     case 0:
     case 1:
@@ -2542,7 +2542,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
     case 17:
     case 18:
         eff = effAbilityDown(cp, num);
-        if (eff) { effSN = ((ccEffect*)eff)->sn; }
+        if (eff) effSN = ((ccEffect*)eff)->sn;
         break;
     }
 }
