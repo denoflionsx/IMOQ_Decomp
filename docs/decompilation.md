@@ -1803,6 +1803,11 @@ preserving the four-frame color cadence, post-incremented alpha comparison
 and packed color write. Relative source-line spacing still differs; native
 sections remain unchanged.
 
+`FIELD::GetColor` keeps its four coordinate-wrap updates with their guards.
+All eight retail row addresses match, preserving independent positive and
+negative corrections by 80 and the vector-copy API. Relative source-line
+spacing still differs; only line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

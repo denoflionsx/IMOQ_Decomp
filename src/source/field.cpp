@@ -272,21 +272,13 @@ void FIELD::CalcWorldMeshPosition(float* pos, int x, int y)
 
 void FIELD::GetColor(float* n, int x, int y)
 {
-    if (x >= 80) {
-        x -= 80;
-    }
+    if (x >= 80) x -= 80;
 
-    if (x < 0) {
-        x += 80;
-    }
+    if (x < 0) x += 80;
 
-    if (y >= 80) {
-        y -= 80;
-    }
+    if (y >= 80) y -= 80;
 
-    if (y < 0) {
-        y += 80;
-    }
+    if (y < 0) y += 80;
 
     sceVu0CopyVector(n, color[x][y]);
 }
