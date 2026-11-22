@@ -668,13 +668,9 @@ void MoveTexture(MOVETEX* tex, ccStream* ccs)
 
     tex->u += tex->u_step;
     tex->v += tex->v_step;
-    if (tex->u > 1.0f) {
-        tex->u = 0.0f;
-    }
+    if (tex->u > 1.0f) { tex->u = 0.0f; }
 
-    if (tex->v > 1.0f) {
-        tex->v = 0.0f;
-    }
+    if (tex->v > 1.0f) { tex->v = 0.0f; }
 
     mat = (ccMaterial*)ccs->GetSubstAdrsF(tex->matname, 0);
     mat->u = Ftoi12(tex->u) - mat->chunk->cropU;

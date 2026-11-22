@@ -1681,6 +1681,11 @@ the complete field-type switch, weather thresholds and conditional return
 values. Relative source-line spacing still differs; only line-table sections
 change.
 
+`MoveTexture` keeps each texture-coordinate wrap with its guard. All
+ten retail row addresses match, preserving U/V increments, material lookup,
+`Ftoi12` conversions, crop offsets and the `mat` local. Relative source-line
+spacing still differs; native sections remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
