@@ -1807,6 +1807,12 @@ Retail's `FIREFLY2` destructor contains nine copies of its recursive body before
 the remaining destructor call, as depth 8 produces (`smart` gives two), without an
 explicit `inline` on its definition.
 
+`FIREFLY2::Draw` keeps the lifetime-fade assignment and optional spark draw
+with their guards. All eighteen retail row addresses match, preserving the
+nested lifetime test, distance calculation, effect API and three-spark
+traversal. Relative source-line spacing still differs; native sections are
+unchanged.
+
 Initialized function-local `static int` and `static float` variables generate a
 one-byte `init$...` guard, even for constants. Reconstruct the initializer rather
 than declaring the compiler's flag in C++.

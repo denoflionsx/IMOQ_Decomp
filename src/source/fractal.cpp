@@ -901,9 +901,7 @@ void FIREFLY2::Draw()
     float l;
 
     if (isSpark == 0) {
-        if (life < 100) {
-            t = 0.1f * life;
-        }
+        if (life < 100) { t = 0.1f * life; }
     }
 
     eff[0]->transparency = t;
@@ -919,9 +917,7 @@ void FIREFLY2::Draw()
     eff[0]->Draw(wp, anum);
     if (sparkNum) {
         for (i = 0; i < 3; i++) {
-            if (spark[i]) {
-                spark[i]->Draw();
-            }
+            if (spark[i]) { spark[i]->Draw(); }
         }
     }
 }
