@@ -546,9 +546,7 @@ void ccThEffect(void* data)
 void ccThEffectDelete(void*)
 {
     delete effc;
-    if (ccEffectElementManager::m_instance) {
-        delete ccEffectElementManager::m_instance;
-    }
+    if (ccEffectElementManager::m_instance) delete ccEffectElementManager::m_instance;
 
     ccEffectElementManager::m_instance = 0;
 }

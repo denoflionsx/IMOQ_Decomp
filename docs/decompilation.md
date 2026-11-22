@@ -2817,6 +2817,16 @@ vector-copy paths. Relative source-line spacing still differs. Native
 sections remain unchanged; type metrics and declaration mappings remain
 unchanged.
 
+`ccThEffectDelete` keeps the effect-element manager delete with its null
+guard, following the matched resource-delete guards. All five retail row
+addresses remain in order, with one extra singleton-reset row instead of
+two extras. Controller deletion, conditional manager destruction and the
+unconditional singleton reset are preserved. No existing cleanup API was
+found to explain retail's shared deletion/reset row. Native sections remain
+unchanged. Compared with the integrated main report, both type-order
+subsequences decrease by two and the full-definition retail-position count
+increases by one; declaration mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
