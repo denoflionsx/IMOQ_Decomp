@@ -3863,6 +3863,15 @@ pointer traversal as `_EntryElement` and `Slave`. Only the raw line-table
 section changes. All 40 compiler-only functions remain exact, and other debug
 comparison metrics remain unchanged.
 
+`ccAI::CheckItemList2` reproduces all 43 retail row addresses with separate
+usability and nonempty-ID guards, then `m |= il[i].id` before the item-parameter
+lookup. The existing `m` holds the category bits and assembled item ID without
+changing its retail debug declaration. All 170 compiler-only functions,
+instructions, data, relocations, and raw symbol entries remain exact;
+18 compiler-private numbers change. Type-entry, full-definition, and
+variable-owned type LCS decrease to 9,791, 9,764, and 2,226. Other debug
+comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

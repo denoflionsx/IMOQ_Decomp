@@ -4452,62 +4452,65 @@ int ccAI::CheckItemList2(int itype)
     il = saveData->GetItemList(bodyPtr->base->id);
     result = 0;
     for (i = 0; i < 40; i++) {
-        if (CheckUsableItem(m = il[i].category << 16) && il[i].id != -1) {
-            ip = ccGetItemParam(m | il[i].id);
-            sid = ip->skillID;
-            if (sid != -1) {
-                sp = ccGetSkillParam(sid);
-            }
-            else {
-                sp = 0;
-            }
+        if (CheckUsableItem(m = il[i].category << 16)) {
+            if (il[i].id != -1) {
+                m |= il[i].id;
+                ip = ccGetItemParam(m);
+                sid = ip->skillID;
+                if (sid != -1) {
+                    sp = ccGetSkillParam(sid);
+                }
+                else {
+                    sp = 0;
+                }
 
-            switch (itype) {
-            case 0:
-                if (sid == 180) {
-                    result++;
+                switch (itype) {
+                case 0:
+                    if (sid == 180) {
+                        result++;
+                    }
+                    break;
+                case 1:
+                    if (il[i].category == 0 && (il[i].id == 21 || il[i].id == 22)) {
+                        result++;
+                    }
+                    break;
+                case 2:
+                    if (sp && (sp->type & 0x40000)) {
+                        result++;
+                    }
+                    break;
+                case 3:
+                    if (il[i].category == 0 && (il[i].id == 21 || il[i].id == 22 || il[i].id == 18 || il[i].id == 19 || il[i].id == 20)) {
+                        result++;
+                    }
+                    break;
+                case 4:
+                    if (sid == 178) {
+                        result++;
+                    }
+                    break;
+                case 5:
+                    if (sid == 179) {
+                        result++;
+                    }
+                    break;
+                case 6:
+                    if (sp && (sp->type & 0x10000)) {
+                        result++;
+                    }
+                    break;
+                case 7:
+                    if (sp && (sp->type & 0x20000)) {
+                        result++;
+                    }
+                    break;
+                case 8:
+                    if (sp && sp->atk > 0 && (sp->targetType & 0xE0)) {
+                        result++;
+                    }
+                    break;
                 }
-                break;
-            case 1:
-                if (il[i].category == 0 && (il[i].id == 21 || il[i].id == 22)) {
-                    result++;
-                }
-                break;
-            case 2:
-                if (sp && (sp->type & 0x40000)) {
-                    result++;
-                }
-                break;
-            case 3:
-                if (il[i].category == 0 && (il[i].id == 21 || il[i].id == 22 || il[i].id == 18 || il[i].id == 19 || il[i].id == 20)) {
-                    result++;
-                }
-                break;
-            case 4:
-                if (sid == 178) {
-                    result++;
-                }
-                break;
-            case 5:
-                if (sid == 179) {
-                    result++;
-                }
-                break;
-            case 6:
-                if (sp && (sp->type & 0x10000)) {
-                    result++;
-                }
-                break;
-            case 7:
-                if (sp && (sp->type & 0x20000)) {
-                    result++;
-                }
-                break;
-            case 8:
-                if (sp && sp->atk > 0 && (sp->targetType & 0xE0)) {
-                    result++;
-                }
-                break;
             }
         }
     }
