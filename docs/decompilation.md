@@ -3542,6 +3542,12 @@ and an unbraced first arm retains the extra row. Keep the existing angle
 layout. Raw changes are limited to line tables and three private literal
 numbers advancing by one; all project-wide debug metrics remain unchanged.
 
+`ccBossKyvia02::CheckDmgSmokeEff` reproduces all 23 retail row addresses
+with short rejection guards for the disc-level mismatch and existing damage
+generator. Its kyvia03 and kyvia04 siblings have the same guard structure.
+Only debug sections change; instructions, data, function attributes, and other
+debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
