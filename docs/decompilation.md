@@ -1591,6 +1591,11 @@ selection, dialog resets, sound and save-system call order, and both local
 records. Relative source-line spacing still differs; native sections and
 measured type ordering remain unchanged.
 
+`LEAF::LEAF` keeps its positive roll-speed assignment with the random
+choice guard. All thirteen retail row addresses match, preserving both random
+integer calls, random pitch, model creation and position initialization.
+Relative source-line spacing still differs; native sections remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

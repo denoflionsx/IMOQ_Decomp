@@ -617,9 +617,7 @@ LEAF::LEAF(ccStream* ccs, float* p)
     speed = 0.6f;
     cnt = fieldrand(20) + 10;
     roll = 0.0f;
-    if (fieldrand(100) > 50) {
-        rollspeed = 0.05f;
-    }
+    if (fieldrand(100) > 50) { rollspeed = 0.05f; }
     else {
         rollspeed = -0.05f;
     }
