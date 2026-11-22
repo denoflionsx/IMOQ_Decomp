@@ -1537,6 +1537,11 @@ guard. All eleven retail row addresses match, preserving model-type filtering,
 the ordinary draw branch and texture lock/unlock/load order. Relative
 source-line spacing still differs; only line-table sections change.
 
+`EVENTAREA02::Draw` likewise keeps its ordinary-model draw and optional
+lens-flare call with their guards. All twenty-two retail row addresses match,
+preserving layer switches, reverse animation, local vectors and draw order.
+Relative source-line spacing still differs; only line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

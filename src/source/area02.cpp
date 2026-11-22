@@ -409,13 +409,9 @@ void EVENTAREA02::Draw()
     DrawFloor();
     worldman->SetActiveLayer(1);
     for (i = 0; i < modelNum; i++) {
-        if (modelArray[i]->type == 0) {
-            modelArray[i]->Draw();
-        }
+        if (modelArray[i]->type == 0) { modelArray[i]->Draw(); }
     }
 
     worldman->SetActiveLayer(3);
-    if (blk == 1 && !eventMng->puppetShow) {
-        DrawLensFlare();
-    }
+    if (blk == 1 && !eventMng->puppetShow) { DrawLensFlare(); }
 }
