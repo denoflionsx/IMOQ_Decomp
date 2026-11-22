@@ -1820,13 +1820,9 @@ void ccBoss02::SetCameraEyes()
     cameraGetRot(CamRot, camID);
     Yrot = CamRot[2];
     Yrot += 3.1415927f;
-    if (!(Yrot <= 3.1415927f)) {
-        Yrot -= 6.2831855f;
-    }
+    if (!(Yrot <= 3.1415927f)) { Yrot -= 6.2831855f; }
 
-    if (Yrot < -3.1415927f) {
-        Yrot += 6.2831855f;
-    }
+    if (Yrot < -3.1415927f) { Yrot += 6.2831855f; }
 
     ccSetDirc(&dirc[2], Yrot, 256);
 }
