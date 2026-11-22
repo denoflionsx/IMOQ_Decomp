@@ -188,9 +188,9 @@ unsigned char ccGimIdol::main()
                 effsw = 0;
             }
 
-            if (actCnt > 100 && !(actCnt & 1)) {
-#pragma stale_hascall(0, 1)
-                IdolDust(this, 4.0f, 100.0f);
+            if (actCnt > 100) {
+#pragma stale_hascall(0, 0, 1)
+                if (!(actCnt & 1)) IdolDust(this, 4.0f, 100.0f);
             }
 
             if (anmFlag) {

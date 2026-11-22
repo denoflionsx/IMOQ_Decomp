@@ -3929,6 +3929,14 @@ increments in the clause omits the two index-operation rows. All 63 compiler-onl
 functions remain exact, and only debug sections change. Other debug comparison
 metrics remain unchanged.
 
+`ccGimIdol::main` reproduces all 49 retail row addresses with the timed
+dust guard enclosing a short even-frame guard and `IdolDust` call. The
+separate guard recovers the bit-test row, and its short layout removes the
+extra inlined setup row. The literal pragma includes the newly covered
+bit-mask `1` before retaining the dust arguments' recorded `hascall` values.
+Only the raw line-table section changes. All four compiler-only functions
+remain exact, and other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
