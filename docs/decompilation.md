@@ -5140,6 +5140,18 @@ missing row at `+0x30`. Moving the zero initialization from `grp`'s declaration
 to that default arm changes native code and its local debug record; retain the
 initialized declaration.
 
+`ccThStaffRollLine::Init` reproduces all eleven retail row addresses when
+the transparency assignment precedes `SetKanjiTransp(m_kanji, 1.0f)` as a
+separate statement. Assigning inside the call omits the row at `+0x18`.
+Only debug sections change; native code, data, relocations, function attributes,
+and aggregate type metrics remain unchanged. Relative source-line spacing
+still differs.
+
+In `ccThStaffRollLine::StopChar`, moving the explicit retry-count decrement
+and break into the loop condition changes native code. An empty-condition
+`for` loop preserves native code and debug attributes but retains the extra
+row at `+0x84`. Keep the existing `while (1)` loop and explicit exit test.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

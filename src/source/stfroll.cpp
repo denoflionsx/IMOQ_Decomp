@@ -845,7 +845,8 @@ void ccThStaffRollLine::Draw(const char* str)
 
 void ccThStaffRollLine::Init()
 {
-    SetKanjiTransp(m_kanji, m_transparency = 1.0f);
+    m_transparency = 1.0f;
+    SetKanjiTransp(m_kanji, 1.0f);
     ClearLink();
     memset(m_viewBuffer, 0, 45);
     memset(m_strBuild, 0, 45);
