@@ -3908,6 +3908,13 @@ assignment preserves the stores but omits the current-HP store's row.
 All 26 compiler-only functions remain exact, and only debug sections change.
 Other debug comparison metrics remain unchanged.
 
+`ccBoss03LaserShock::Draw` reproduces all 37 retail row addresses with
+the postincremented count test enclosing a separate modulo-three guard.
+The combined condition omits the row at the index load. The effect-speed
+local remains inside the modulo guard, and the counter reset remains after
+the smoke call. Only the raw line-table section changes. All 75 compiler-only
+functions remain exact, and other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

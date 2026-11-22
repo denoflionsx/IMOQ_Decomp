@@ -2930,19 +2930,21 @@ float ccBoss03LaserShock::Draw()
         eff->SetTransMatrix(ep);
         eff->UpdateLWMatrix();
         eff->eff.Draw(eff->lwMatrix[3], 0);
-        if (m_actCount++ == 5 && m_index % 3 == 0) {
-            float v = 45.0f;
+        if (m_actCount++ == 5) {
+            if (m_index % 3 == 0) {
+                float v = 45.0f;
 
-            ZERO_VECTOR(rot);
-            ZERO_VECTOR(spd);
-            spd[2] = 10.0f;
-            ccParticleExplode(ep, spd, 5.0f, 1);
-            spd[2] = 15.0f;
-            ccParticleExplode(ep, spd, 5.0f, 1);
-            rot[0] = DEG2RAD(-0x4000);
-            rot[2] = ccRandF(3.1415927f);
-            effSmokeRock(ep, rot, v, 2, 2, -1);
-            m_actCount = 0;
+                ZERO_VECTOR(rot);
+                ZERO_VECTOR(spd);
+                spd[2] = 10.0f;
+                ccParticleExplode(ep, spd, 5.0f, 1);
+                spd[2] = 15.0f;
+                ccParticleExplode(ep, spd, 5.0f, 1);
+                rot[0] = DEG2RAD(-0x4000);
+                rot[2] = ccRandF(3.1415927f);
+                effSmokeRock(ep, rot, v, 2, 2, -1);
+                m_actCount = 0;
+            }
         }
     }
 
