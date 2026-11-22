@@ -212,9 +212,8 @@ void ccThGameCtrl(ccTscb* tsm)
                 ccAddRequestFileListGameOver();
                 tscbG->param[0] = 2;
                 ccDeleteThread(tsm);
-                for (;;) {
+                for (;;)
                     tsm->Breath(1);
-                }
             }
         }
 
@@ -233,8 +232,7 @@ void ccThGameCtrl(ccTscb* tsm)
                 ib = 0;
                 if (game->inBattleDist < 0.0f && game->field > 0 && game->field <= 12) {
                     ib = 1;
-                }
-                else if (game->inBattleDist == -2.0f) {
+                } else if (game->inBattleDist == -2.0f) {
                     ib = 1;
                 }
                 else {
@@ -326,8 +324,7 @@ void ccThGameCtrl(ccTscb* tsm)
 
                         ccChangeCmndTarget(ccSelectTarget(f));
                     }
-                }
-                else if (cmndTarget) {
+                } else if (cmndTarget) {
                     cmndTargetPriNum = 0;
                     if (!ccCheckTarget(cmndTarget)) {
                         ccChangeCmndTarget(0);

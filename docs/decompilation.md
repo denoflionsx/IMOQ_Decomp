@@ -3215,6 +3215,15 @@ Relative source-line spacing still differs. Only raw debug sections change.
 Type-entry and full-definition relative-order LCS each lose one entry; all
 other top-level debug metrics remain unchanged.
 
+`ccThGameCtrl` leaves the game-over thread-deletion wait loop unbraced,
+with its `Breath` call on the next line, and shares the preceding brace line
+for the -2.0 battle-distance and fixed-target `else if` tests. This removes
+the three extra rows at +0x3e8, +0x498 and +0x7a8. All 335 retail row
+addresses match, preserving game-over coordination, battle detection,
+target selection, input dispatch and menu state. Relative source-line
+spacing still differs. Only raw debug sections change; all other top-level
+debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
