@@ -4022,6 +4022,14 @@ advances only for populated entries. All 35 compiler-only functions,
 instructions, data, relocations, and raw symbol entries remain exact;
 only debug sections change. Other debug comparison metrics remain unchanged.
 
+`Audio_control::StartStream` reproduces all 14 retail row addresses with
+short guards around the preview-counter increment and access-mode assignment,
+as with the matched short allocation guards in `SetData`. Braced bodies add
+rows at the increment and mode constant. The threshold, increment order, and
+independent tests remain unchanged. All 22 compiler-only functions,
+instructions, data, relocations, and raw symbol entries remain exact;
+only debug sections change. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

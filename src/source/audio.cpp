@@ -496,13 +496,9 @@ void Audio_control::StartStream()
         ccSeOn(7);
     }
 
-    if (PreviewCount >= 0) {
-        PreviewCount++;
-    }
+    if (PreviewCount >= 0) PreviewCount++;
 
-    if (PreviewCount == 30) {
-        Accesmode = 5;
-    }
+    if (PreviewCount == 30) Accesmode = 5;
 }
 
 void Audio_control::SimplePlayStream(int num)
