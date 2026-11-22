@@ -2533,6 +2533,13 @@ and the begin-then-end store order, but retains that extra row. The separate
 stores remain; ordinary assignment chaining does not account for this
 constructor boundary.
 
+`ccBossEffIceMissile::~ccBossEffIceMissile` keeps its four resource
+deletes with their null guards on consecutive lines, as the matched `ccSpcChar`
+destructor does. All seven retail row addresses and relative source lines match,
+preserving clump/animation destruction order, base destruction and conditional
+deallocation. Native sections remain unchanged. Both type-order subsequences
+decrease by one, with retail-position counts and declaration mappings unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

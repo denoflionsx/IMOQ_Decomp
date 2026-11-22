@@ -759,21 +759,10 @@ void ccEffSamonRing::SetPosRot(float* pos, float* rot)
 
 ccBossEffIceMissile::~ccBossEffIceMissile()
 {
-    if (EffCmp) {
-        delete EffCmp;
-    }
-
-    if (EffEobj) {
-        delete EffEobj;
-    }
-
-    if (EffAnm) {
-        delete EffAnm;
-    }
-
-    if (EffAnm2) {
-        delete EffAnm2;
-    }
+    if (EffCmp) delete EffCmp;
+    if (EffEobj) delete EffEobj;
+    if (EffAnm) delete EffAnm;
+    if (EffAnm2) delete EffAnm2;
 }
 
 static inline void SetSyncRot(ccParticleGenerator* gp, float* rot)
