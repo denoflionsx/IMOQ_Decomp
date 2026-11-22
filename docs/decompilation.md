@@ -2309,6 +2309,12 @@ four private constant names are renumbered and data verification passes. Both
 retail-position type counts decrease by one, with type-order subsequences
 and declaration mappings unchanged.
 
+`ccBoss07::OnThinkEscape` uses unbraced angle-selection branches and
+keeps each angle-correction action with its guard. The ineffective upper
+correction to `d`, rather than `md`, remains as in retail. All thirty-two
+retail row addresses match; relative source-line spacing still differs. Only
+line-table sections change and all other comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

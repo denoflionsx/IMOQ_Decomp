@@ -1221,20 +1221,14 @@ void ccBoss07::OnThinkEscape()
     moveSpd = 30.0f;
     if ((cnt & 31) == 0) {
         d = fabs(targetDirc - centerDirc);
-        if (d < 1.5707964f) {
+        if (d < 1.5707964f)
             md = targetDirc - 1.5707964f;
-        }
-        else {
+        else
             md = 1.5707964f + targetDirc;
-        }
 
         // The original corrects d, not md, above pi
-        if (md > 3.1415927f) {
-            d -= 6.2831855f;
-        }
-        else if (md < -3.1415927f) {
-            md += 6.2831855f;
-        }
+        if (md > 3.1415927f) d -= 6.2831855f;
+        else if (md < -3.1415927f) md += 6.2831855f;
 
         actDirc[2] = md;
     }
