@@ -1543,9 +1543,7 @@ void skillVoicePlay()
                 case 0:
                 case 7:
                 case 11:
-                    if (!skillType) {
-                        skillNum = choice.skillID - 6;
-                    }
+                    if (!skillType) skillNum = choice.skillID - 6;
                     else {
                         skillNum = choice.skillID - 123;
                     }
@@ -1555,36 +1553,28 @@ void skillVoicePlay()
                 case 3:
                 case 6:
                 case 12:
-                    if (!skillType) {
-                        skillNum = choice.skillID - 33;
-                    }
+                    if (!skillType) skillNum = choice.skillID - 33;
                     else {
                         skillNum = choice.skillID - 123;
                     }
                     break;
                 case 5:
                 case 13:
-                    if (!skillType) {
-                        skillNum = choice.skillID - 123;
-                    }
+                    if (!skillType) skillNum = choice.skillID - 123;
                     else {
                         skillNum = choice.skillID - 123;
                     }
                     break;
                 case 8:
                 case 14:
-                    if (!skillType) {
-                        skillNum = choice.skillID - 96;
-                    }
+                    if (!skillType) skillNum = choice.skillID - 96;
                     else {
                         skillNum = choice.skillID - 123;
                     }
                     break;
                 case 4:
                 case 15:
-                    if (!skillType) {
-                        skillNum = choice.skillID - 60;
-                    }
+                    if (!skillType) skillNum = choice.skillID - 60;
                     else {
                         skillNum = choice.skillID - 114;
                     }
@@ -1593,9 +1583,7 @@ void skillVoicePlay()
                 case 10:
                 case 16:
                 case 17:
-                    if (!skillType) {
-                        skillNum = 0;
-                    }
+                    if (!skillType) skillNum = 0;
                     else {
                         skillNum = choice.skillID - 150;
                     }

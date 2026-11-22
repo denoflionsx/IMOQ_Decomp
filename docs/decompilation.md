@@ -1928,6 +1928,13 @@ writes and wrap limits. Native sections remain unchanged. Both type-order
 subsequences lose three entries, while definitions and references remain
 unchanged. Relative source-line spacing still differs.
 
+`skillVoicePlay` keeps the six non-skill-type index assignments with
+their guards. All fifty-three retail row addresses match, preserving character
+groups, offsets, both equal-offset paths, local declarations, bank selection
+and voice queue reset. Native sections remain unchanged. Both exact-position
+type counts and the variable-owned type-order subsequence gain one entry.
+Relative source-line spacing still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
