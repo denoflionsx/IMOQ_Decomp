@@ -1682,6 +1682,38 @@ data and function records are unchanged; one more type entry and full definition
 in `particle.cpp` retain their original indices, and type-order subsequences
 are unchanged.
 
+`ccParticle::Setup` keeps the three CLUT-replacement calls with their
+`orgCLUT` guards and joins the random-pattern offset's `else` and its action
+to the closing brace of the style test. All 166 retail row addresses match,
+preserving the texture table, the retry path and the three model setups.
+
+`ccParticleGenerator::Generate` keeps its failed-allocation return with the
+guard and assigns the texture override inside its `-1` test, as `ccNavi`'s
+link-count test does. All 176 retail row addresses match.
+
+`ccParticleForceField::Calc` joins seven `} else if` boundaries in the
+calculation-type, scale-type and transparency chains and keeps the zero-vector
+selection, scale clamp and triangle-wave reflection on their guards' rows. The
+spiral case computes `ss` and `f1` on one row, while the rotation case stores the
+summed angle in `ss` before converting it. The relative-target case and the
+deceleration stop test their two conditions in nested guards. The approach test
+stores the velocity length in `rr`, the otherwise unused stack local, before
+comparing. A use of `f2` instead adds a register move. All 141 retail row
+addresses match, and the record for `rr` keeps its stack slot.
+
+`ccParticle::Main` follows `MainStr` and also keeps the camera-visibility
+selections as unbraced two-line branches, the transparency-rate clamps on their
+guards' rows, and both `dispSW` fallbacks on the closing-brace rows of their
+tests. All 142 retail row addresses match, preserving the camera distance fade
+of all three model types.
+
+`ccConditionEffect::ccConditionEffect` keeps its generator reset loop, the
+thirteen generator kill-flag writes, the sync-height addition and both effect
+serial-number copies with their guards. All 229 retail row addresses match,
+preserving every condition case, its texture overrides and the generator
+order. Relative source-line spacing still differs in these five functions;
+instructions, data, function records and type-order counts are unchanged.
+
 `SaveData_control::SlotStateData` keeps its slot-zero mode assignment
 with the guard. All forty-five retail row addresses match, preserving mode
 selection, dialog resets, sound and save-system call order, and both local
