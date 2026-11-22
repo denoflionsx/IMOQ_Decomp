@@ -447,9 +447,7 @@ ccSkill::~ccSkill()
     sp = SkillEntryTop;
     if (sp == this) {
         SkillEntryTop = next;
-        if (!next) {
-            SkillEntryTail = 0;
-        }
+        if (!next) { SkillEntryTail = 0; }
     }
     else {
         while (sp->next != this) {
@@ -457,9 +455,7 @@ ccSkill::~ccSkill()
         }
 
         sp->next = next;
-        if (SkillEntryTail == this) {
-            SkillEntryTail = sp;
-        }
+        if (SkillEntryTail == this) { SkillEntryTail = sp; }
     }
 
     SkillEntryNum--;

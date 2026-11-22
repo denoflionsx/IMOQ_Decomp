@@ -1670,6 +1670,11 @@ addresses match, preserving `LIGHT_ENV_GLOBAL`, allocation paths, dummy
 positions and local records. Relative source-line spacing still differs;
 native sections remain unchanged.
 
+`ccSkill::~ccSkill` keeps each list-tail update with its guard. All
+fifteen retail row addresses match, preserving `sp`, track cleanup, traversal,
+link updates and the entry-count decrement. Relative source-line spacing
+still differs; native sections remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
