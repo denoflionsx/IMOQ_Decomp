@@ -1436,9 +1436,7 @@ void ccEntryCtrl::deleteGimmick(ccEntryObj* gim)
     lgimPre = gim->pre;
     lgimNext = gim->next;
     if (lgimPre == 0) {
-        if (lgimNext != 0) {
-            lgimNext->pre = 0;
-        }
+        if (lgimNext != 0) lgimNext->pre = 0;
 
         gimHead = lgimNext;
     }
@@ -1447,9 +1445,7 @@ void ccEntryCtrl::deleteGimmick(ccEntryObj* gim)
     }
 
     if (lgimNext == 0) {
-        if (lgimPre != 0) {
-            lgimPre->next = 0;
-        }
+        if (lgimPre != 0) lgimPre->next = 0;
 
         gimFoot = lgimPre;
     }
