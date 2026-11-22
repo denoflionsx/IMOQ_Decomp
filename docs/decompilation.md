@@ -4294,6 +4294,23 @@ selection, hold application, and completion behavior remain unchanged.
 All 54 compiler-only functions remain exact, and only debug sections change.
 Other debug comparison metrics remain unchanged.
 
+`_ccSkillRequest` reproduces all 74 retail row addresses with separate
+physical- and magic-defense rejection guards using the existing exit label,
+nested attribute/random checks, a combined target-type eligibility guard,
+and a cuddled boss-type branch. Short word-play and affect-flag guards remove
+extra action rows. The existing `sf` local holds the target-effect flag before
+`effSkillStart`; its later creator-status value is selected as `type == 2 ? 9 : 1`
+only in the branch that uses it. Moving a default initializer to the declaration
+changes native code, while merely wrapping the effect call does not recover its
+missing row. Request order, target checks, SP consumption, effects, resistance
+comparisons, and random sampling remain unchanged. All 54 compiler-only
+functions, instructions, data, relocations, and raw symbol entries remain exact;
+only debug sections and ten compiler-private numbers change. Type-entry and
+full-definition LCS each decrease by one, to 9,793 and 9,765; their exact-position
+counts each decrease by six, to 1,514 and 1,509. Variable-owned type LCS increases
+by two, to 2,226, and its exact-position count increases by four, to 478. Other
+debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

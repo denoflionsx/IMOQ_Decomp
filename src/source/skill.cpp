@@ -289,7 +289,8 @@ ccSkill* _ccSkillRequest(ccChar* cp, ccChar* tp, int id, int type)
             sceVu0CopyVector(sp->tPos, tp->pos);
             sp->tType = tp->base->type;
             if (cp != tp && id != 1 && !(ccGetSkillParam(id)->type & 0x30000) && id != 178 && id != 179 && id != 180 && (type == 0 || type == 2)) {
-                effSkillStart(tp, id, type == 2 ? 1 : 0, 1);
+                sf = type == 2 ? 1 : 0;
+                effSkillStart(tp, id, sf, 1);
             }
         }
 
@@ -298,21 +299,16 @@ ccSkill* _ccSkillRequest(ccChar* cp, ccChar* tp, int id, int type)
             sp->conFlag = 1;
         }
 
-        sf = 1;
         if (type == 1) {
             effSkillStart(cp, id, 1, 0);
         }
         else {
-            if (type == 2) {
-                sf = 9;
-            }
+            sf = type == 2 ? 9 : 1;
 
             cp->skillID = id;
             cp->skillStatus = sf;
             cp->targetChar = tp;
-            if (id >= 6) {
-                ccWordsPlay(id, cp);
-            }
+            if (id >= 6) ccWordsPlay(id, cp);
         }
 
         sp->unwired = 0;
@@ -332,27 +328,36 @@ ccSkill* _ccSkillRequest(ccChar* cp, ccChar* tp, int id, int type)
             SetNoteProcess(sp->nTrack, ccSkillCheckNote);
         }
 
-        if (id != 1 && !(sp->skillType & 0x70000) && (type == 0 || type == 2) && (cp->base->type & 5) && ccCheckTarget(tp)) {
-            if (tp->base->type & 0xE0) {
-                if (tp->base->type & 0x60) {
-                    tbt = &EnemyParamOf(tp)->real.battleAbility;
-                    tbtElm = &ccGetEnemyParam(tp->base->id)->elm.battleAbility;
-                    adef = ccGetEnemyParam(tp->base->id)->Exdefense;
-                }
-                else if (tp->base->type & 0x80) {
-                    tbt = &BossParamOf(tp)->real.battleAbility;
-                    tbtElm = &ccGetBossParam(tp->base->id)->elm.battleAbility;
-                    adef = ccGetBossParam(tp->base->id)->Exdefense;
-                }
-                else {
-                    goto end;
-                }
+        if (id != 1 && !(sp->skillType & 0x70000) && (type == 0 || type == 2) && (cp->base->type & 5) && ccCheckTarget(tp) && (tp->base->type & 0xE0)) {
+            if (tp->base->type & 0x60) {
+                tbt = &EnemyParamOf(tp)->real.battleAbility;
+                tbtElm = &ccGetEnemyParam(tp->base->id)->elm.battleAbility;
+                adef = ccGetEnemyParam(tp->base->id)->Exdefense;
+            } else if (tp->base->type & 0x80) {
+                tbt = &BossParamOf(tp)->real.battleAbility;
+                tbtElm = &ccGetBossParam(tp->base->id)->elm.battleAbility;
+                adef = ccGetBossParam(tp->base->id)->Exdefense;
+            }
+            else {
+                goto end;
+            }
 
-                if ((!(adef & 1) || !(sp->skillType & 1) || tbt->pDef < tbtElm->pDef) && (!(adef & 2) || !(sp->skillType & 2) || tbt->mDef < tbtElm->mDef)) {
-                    atr = ccSkillAttributeCheck(ccGetSkillParam(id));
-                    if (atr != -1 && atr == tp->CheckCharAttribute(1) && (rand() >> 3) % 100 < 50) {
-                        sp->acFlag = 1;
-                    }
+            if (adef & 1) {
+                if (sp->skillType & 1) {
+                    if (tbt->pDef >= tbtElm->pDef) goto end;
+                }
+            }
+
+            if (adef & 2) {
+                if (sp->skillType & 2) {
+                    if (tbt->mDef >= tbtElm->mDef) goto end;
+                }
+            }
+
+            atr = ccSkillAttributeCheck(ccGetSkillParam(id));
+            if (atr != -1) {
+                if (atr == tp->CheckCharAttribute(1)) {
+                    if ((rand() >> 3) % 100 < 50) sp->acFlag = 1;
                 }
             }
         }
