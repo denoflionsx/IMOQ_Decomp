@@ -864,16 +864,10 @@ void SaveData_control::ResWindow()
     info->SetSize(8, 8);
     Y = 0;
     for (; X < Windowsize.wid; X += 8) {
-        if (X > 7) {
-            info->SetTexPos(8, 31, 1);
-        }
-        else {
-            info->SetTexPos(0, 31, 1);
-        }
+        if (X > 7) info->SetTexPos(8, 31, 1);
+        else info->SetTexPos(0, 31, 1);
 
-        if (X >= Windowsize.wid - 8.0f) {
-            info->SetTexPos(16, 31, 1);
-        }
+        if (X >= Windowsize.wid - 8.0f) info->SetTexPos(16, 31, 1);
 
         info->SetPos(Windowsize.x + X, Y + Windowsize.y);
         info->MakePacket(0, 1);
@@ -881,16 +875,10 @@ void SaveData_control::ResWindow()
 
     for (Y = 8; Y < Windowsize.hi - 8.0f; Y += 8) {
         for (X = 0; X < Windowsize.wid; X += 8) {
-            if (X == 0) {
-                info->SetTexPos(0, 39, 1);
-            }
-            else {
-                info->SetTexPos(8, 39, 1);
-            }
+            if (X == 0) info->SetTexPos(0, 39, 1);
+            else info->SetTexPos(8, 39, 1);
 
-            if (X >= Windowsize.wid - 8.0f) {
-                info->SetTexPos(16, 39, 1);
-            }
+            if (X >= Windowsize.wid - 8.0f) info->SetTexPos(16, 39, 1);
 
             info->SetPos(X + Windowsize.x, Y + Windowsize.y);
             info->MakePacket(0, 1);
@@ -898,16 +886,10 @@ void SaveData_control::ResWindow()
     }
 
     for (X = 0; X < Windowsize.wid; X += 8) {
-        if (X > 7) {
-            info->SetTexPos(8, 47, 1);
-        }
-        else {
-            info->SetTexPos(0, 47, 1);
-        }
+        if (X > 7) info->SetTexPos(8, 47, 1);
+        else info->SetTexPos(0, 47, 1);
 
-        if (X >= Windowsize.wid - 8.0f) {
-            info->SetTexPos(16, 47, 1);
-        }
+        if (X >= Windowsize.wid - 8.0f) info->SetTexPos(16, 47, 1);
 
         info->SetPos(X + Windowsize.x, Y + Windowsize.y);
         info->MakePacket(0, 1);
