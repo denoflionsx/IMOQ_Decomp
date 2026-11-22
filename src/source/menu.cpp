@@ -14753,7 +14753,7 @@ void ccMenuCtrl::FountainMenuDisp2()
     menuKanji->SetColor(7);
     font->SetType(1);
     font->SetColor(7);
-    for (i = 0; i < 40; il++, i++) {
+    for (i = 0; i < 40; i++) {
         if (il->category == 6 || il->category == 7 || il->category == 8 || il->category == 9 || il->category == 0 || il->category == 1 || il->category == 2
             || il->category == 3 || il->category == 4 || il->category == 5) {
             if (ml->dy <= my) {
@@ -14776,6 +14776,7 @@ void ccMenuCtrl::FountainMenuDisp2()
 
             my++;
         }
+        il++;
     }
 
     menuKanji->Extract(str);

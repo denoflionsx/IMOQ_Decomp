@@ -3826,6 +3826,12 @@ Short-circuit lookup order is unchanged. All 74 compiler-only functions,
 instructions, data, relocations, and raw symbol entries remain exact; one
 compiler-private number changes. Other debug comparison metrics remain unchanged.
 
+`ccMenuCtrl::FountainMenuDisp2` reproduces all 36 retail row addresses
+with the item pointer advanced at the end of the loop body and only the
+index increment in the `for` clause. The early display-limit break still
+skips that advance. All 172 compiler-only functions remain exact, and only
+debug sections change. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
