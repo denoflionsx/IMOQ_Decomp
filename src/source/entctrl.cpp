@@ -493,7 +493,8 @@ void ccRegisterGimmick(int lid)
         }
     }
 
-    ccRegisterGimmickTbl[ccRegisterGimmickNum++] = lid;
+    ccRegisterGimmickTbl[ccRegisterGimmickNum] = lid;
+    ccRegisterGimmickNum++;
 }
 
 int ccRegisterNpcTbl[16];
@@ -528,7 +529,8 @@ void ccRegisterNpc(int lid)
         }
     }
 
-    ccRegisterNpcTbl[ccRegisterNpcNum++] = lid;
+    ccRegisterNpcTbl[ccRegisterNpcNum] = lid;
+    ccRegisterNpcNum++;
 }
 
 class ccEntryClutName {

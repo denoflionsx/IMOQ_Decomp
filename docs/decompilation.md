@@ -5117,6 +5117,14 @@ stream-common registration retain their order. Only line-table sections change;
 all native code, data, relocations, debug attributes, and aggregate type metrics
 remain unchanged. Relative source-line spacing still differs.
 
+`ccRegisterGimmick` and `ccRegisterNpc` each reproduce all nine retail row
+addresses when the table store and registration-count increment are separate
+statements. A post-increment in the array index omits the count-update row at
+`+0x74`. The explicit sequence retains the existing duplicate scan, existence
+flag, store order, native sections, relocations, and local debug records. Only
+debug sections change; aggregate type metrics and declaration mappings remain
+unchanged. Relative source-line spacing still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
