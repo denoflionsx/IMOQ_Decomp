@@ -5138,10 +5138,9 @@ void ccBossEffLightBallShock::Draw()
     m_dome->SetTransparency(m_transparency);
     m_dome->Draw();
     m_scale += 3.3333333f;
-    t = m_transparency - 0.033333335f;
-    if (t < 0.0f) {
-        m_bEnabled = 0;
-    }
+    t = m_transparency;
+    t -= 0.033333335f;
+    if (t < 0.0f) m_bEnabled = 0;
 
     m_transparency = t;
     if (m_actCount-- <= 0) {
