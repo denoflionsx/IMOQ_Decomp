@@ -1306,13 +1306,9 @@ void ccEnemyG::actEscapeGold(float zoom)
 
 void ccEnemyG::exclusive()
 {
-    if (wc) {
-        wc->ctrl(this);
-    }
+    if (wc) wc->ctrl(this);
 
-    if (dc) {
-        dc->ctrl(this, 0);
-    }
+    if (dc) dc->ctrl(this, 0);
 
     if (goldFlag && anmNum == 7) {
         sceVu0FVECTOR lpos;
@@ -1324,12 +1320,10 @@ void ccEnemyG::exclusive()
         if (spdper < 0.5f) {
             lbr = 5;
             lsc = 2.0f;
-        }
-        else if (spdper < 0.8f) {
+        } else if (spdper < 0.8f) {
             lbr = 3;
             lsc = 3.0f;
-        }
-        else if (spdper <= 1.0f) {
+        } else if (spdper <= 1.0f) {
             if (!(actCnt & 0xF) && !(ccRand() & 7)) {
                 ccSeOn3D(0xA1, pos);
             }

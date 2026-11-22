@@ -2048,6 +2048,12 @@ preserving negated comparisons, local declarations, vector clearing, matrix
 order and movement-vector output. Relative source-line spacing still differs;
 only line-table sections change.
 
+`ccEnemyG::exclusive` keeps both optional-controller calls with their
+guards and joins its two speed-threshold `else if` boundaries. All thirty-four
+retail row addresses match, preserving locals, gold-mode gating, sound checks,
+dust cadence and APIs. Relative source-line spacing still differs; only
+line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
