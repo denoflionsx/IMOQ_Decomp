@@ -10508,12 +10508,10 @@ void DUNGEON::DrawEff()
         }
     }
 
-    if (type == 8 || type == 9) {
-        if (worldman->GetTime() == 2 || ishack == 3) {
-            for (i = 0; i < 5; i++) {
-                firefly[i]->Move();
-                firefly[i]->Draw();
-            }
+    if ((type == 8 || type == 9) && (worldman->GetTime() == 2 || ishack == 3)) {
+        for (i = 0; i < 5; i++) {
+            firefly[i]->Move();
+            firefly[i]->Draw();
         }
     }
 
