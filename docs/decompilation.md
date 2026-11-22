@@ -2395,6 +2395,13 @@ spacing still differs. Only debug sections change. Both type-order subsequences
 increase by one and both retail-position counts decrease by one; declaration
 mappings remain unchanged.
 
+`ccMenuWindow::DispScrollBar` keeps its negative-length clamp with its
+guard. All forty retail row addresses remain in order, with two extra rows
+at the separate position-update statements instead of three extras. Only
+line-table sections change and all top-level comparison metrics remain unchanged.
+Restoring `SetPos` at that update still requires investigation: advancing `y`
+before the call or assigning it in the argument changes register allocation.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

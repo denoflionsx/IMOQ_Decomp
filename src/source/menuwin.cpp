@@ -700,9 +700,7 @@ void ccMenuWindow::DispScrollBar(int w, int h, int n, int m)
     SetTexelSize(8, 16);
     SetTexPos(210, 0, 3);
     len = (h - 1) * 20;
-    if (len < 0.0f) {
-        len = 0.0f;
-    }
+    if (len < 0.0f) len = 0.0f;
 
     SetDrawSize(8.0f, 12.0f);
     SetPos(x, 8.0f + y);
