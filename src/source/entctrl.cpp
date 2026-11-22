@@ -690,13 +690,9 @@ void ccEntryObj::routine()
     s->fv[3] = 1.0f;
     plDist = sqrtf(sceVu0InnerProduct(s->fv, s->fv));
     s->dirc = 1.5707964f + atan2f(s->fv[1], s->fv[0]);
-    if (s->dirc > 3.1415927f) {
-        s->dirc -= 6.2831855f;
-    }
+    if (s->dirc > 3.1415927f) s->dirc -= 6.2831855f;
 
-    if (s->dirc < -3.1415927f) {
-        s->dirc += 6.2831855f;
-    }
+    if (s->dirc < -3.1415927f) s->dirc += 6.2831855f;
 
     plDirc = s->dirc;
     ccSys->spadAdrs = (upointer)s;
@@ -734,8 +730,7 @@ void ccEntryObj::routine()
             fadeFlag = 0;
         }
 
-        transparency = ltr;
-        setTransparency = ltr;
+        SetTransparencyOf(this, ltr);
         break;
     case 2:
         ltr = GetSetTransparency();
@@ -745,8 +740,7 @@ void ccEntryObj::routine()
             fadeFlag = 0;
         }
 
-        transparency = ltr;
-        setTransparency = ltr;
+        SetTransparencyOf(this, ltr);
         break;
     }
 }

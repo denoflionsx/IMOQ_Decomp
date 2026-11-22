@@ -2094,6 +2094,16 @@ registration APIs. Relative source-line spacing still differs. Native sections
 remain unchanged; the retail-position entry and full-definition counts each
 increase by one, with both type-order subsequences unchanged.
 
+`ccEntryObj::routine` keeps both player-angle wraps with their guards and
+uses the existing `SetTransparencyOf` API for each paired fade-output store.
+All fifty retail row addresses match, preserving the local scratchpad structure,
+rotation, distance gates, command handling and fade arithmetic. The same
+transparency API is used by matched character code. Relative source-line spacing
+still differs. Native sections and data verification remain unchanged; four
+compiler-private names are renumbered with identical symbol attributes. The
+retail-position entry and full-definition counts each decrease by one; both
+type-order subsequences and declaration mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
