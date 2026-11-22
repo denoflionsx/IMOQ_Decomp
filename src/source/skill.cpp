@@ -123,29 +123,17 @@ int ccSkillAttributeCheck(ccSkillParam* param)
     int result;
 
     result = -1;
-    if (param->type & 4) {
-        result = 2;
-    }
+    if (param->type & 4) result = 2;
 
-    if (param->type & 8) {
-        result = 3;
-    }
+    if (param->type & 8) result = 3;
 
-    if (param->type & 0x10) {
-        result = 4;
-    }
+    if (param->type & 0x10) result = 4;
 
-    if (param->type & 0x20) {
-        result = 5;
-    }
+    if (param->type & 0x20) result = 5;
 
-    if (param->type & 0x40) {
-        result = 6;
-    }
+    if (param->type & 0x40) result = 6;
 
-    if (param->type & 0x80) {
-        result = 7;
-    }
+    if (param->type & 0x80) result = 7;
 
     return result;
 }

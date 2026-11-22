@@ -1842,6 +1842,13 @@ sections remain unchanged. The two type-order subsequences each lose three
 entries, while both exact-position type counts gain one; type definitions
 and references remain unchanged. Relative source-line spacing still differs.
 
+`ccSkillAttributeCheck(ccSkillParam*)` keeps all six independent result
+assignments with their guards. All nine retail row addresses match, retaining
+`result`, later-bit overwrite priority and the minus-one fallback. Native
+sections remain unchanged. Both type-order subsequences gain one entry,
+while both exact-position type counts lose two; definitions and references
+remain unchanged. Relative source-line spacing still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
