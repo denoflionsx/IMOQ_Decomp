@@ -4218,6 +4218,31 @@ for the sounds at frames 1 and 60. All thirteen retail row addresses match,
 preserving animation advancement, sound priority and the completion/cancel
 transition. Relative source-line spacing still differs; only line-table
 sections change.
+`ccThToppage` ends with a one-line `for (;;) tsm->Breath(1);` wait loop:
+retail's last row at +0xbc covers the loop's `nop`, the call and the back
+branch. All twelve retail row addresses match, preserving the task name,
+layer selection, controller creation, delete hook, clear colour and the
+breath-then-main loop. Relative source-line spacing still differs; only
+line-table sections change.
+`ccThToppageCtrl::_ChangeMode` writes the unread-message test as a brace-less
+`if`/`else` (no row at the branch at +0xa8) and loads the command into `cmnd`
+before testing it: retail starts a row at the load at +0xc8 and another at the
+compare at +0xcc. All nineteen retail row addresses match, preserving the
+mode and counter resets, the volume-indexed neutral animation, the BBS check,
+the fade-out skipped for the BBS command and the exit flash. Relative
+source-line spacing still differs; only line-table sections change.
+`ccThToppageCtrl::Main` keeps the camera load and `SetActiveView` on one line:
+retail's row at +0x10 covers both, with no row at the inline's argument load at
++0x14. All twelve retail row addresses match, preserving the active view and
+the mode switch. Relative source-line spacing still differs; only line-table
+sections change.
+`ccThToppageCtrl::_Normal` keeps each selection wrap and each confirmation
+sound on its guard's line (single rows at +0x94, +0xa8, +0x184 and +0x1a0) and
+tests the pad before the two event checks, which share a row at +0x14c. All
+twenty-eight retail row addresses match, preserving the repeat-key selection,
+wraparound, command update, event gating, sounds, mode change and reset
+suppression for login and quit. Relative source-line spacing still differs;
+only line-table sections change.
 GCMN's `ccThControllerMenu` uses the same two-line final wait loop as the
 other menu workers. All seven retail row addresses match, preserving the thread
 mask and name, controller file-list request and completion parameter. Relative

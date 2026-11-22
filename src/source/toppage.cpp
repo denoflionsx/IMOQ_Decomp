@@ -48,9 +48,7 @@ void ccThToppage(void* data)
         tsm->Breath(1);
         tc->Main();
     } while (!tc->m_exit);
-    for (;;) {
-        tsm->Breath(1);
-    }
+    for (;;) tsm->Breath(1);
 }
 
 ccThToppageCtrl::ccThToppageCtrl()
@@ -112,15 +110,14 @@ void ccThToppageCtrl::_ChangeMode(int mode)
     m_anmNeutral->SetAnm(ccStream::GetCCSAdrs("xdttopen0"), nameTbl[volumeNum - 1], 0);
     int cmnd = 0;
     if (mode == 1) {
-        if (m_bc->CheckNewMessage()) {
+        if (m_bc->CheckNewMessage())
             m_bBBSNew = 1;
-        }
-        else {
+        else
             m_bBBSNew = 0;
-        }
     }
     else if (mode == 2) {
-        if (m_cmd != 1) {
+        cmnd = m_cmd;
+        if (cmnd != 1) {
             ccSoundFadeOut();
         }
 
@@ -157,8 +154,7 @@ void ccThToppageCtrl::Main()
 {
     ccAnm* anm;
 
-    anm = m_anmCamera;
-    SetActiveView(*anm->cam);
+    anm = m_anmCamera; SetActiveView(*anm->cam);
     switch (m_mode) {
     case 0:
         _Enter();
@@ -212,25 +208,19 @@ void ccThToppageCtrl::_Normal()
         tsel++;
     }
 
-    if (tsel < 0) {
-        tsel = 2;
-    }
-    else if (tsel > 2) {
-        tsel = 0;
-    }
+    if (tsel < 0) tsel = 2;
+    else if (tsel > 2) tsel = 0;
 
     _SetCommand(tsel);
-    if ((ccSys->pad[0].push & saveData->assignPADok) && eventMng->CheckOperate(tsel + 6, 0) && eventMng->CheckOperate(tsel + 25, 0)) {
-        if (tsel == 0) {
-            ccSeOn(13);
-        }
-        else {
-            ccSeOn(4);
-        }
+    if (ccSys->pad[0].push & saveData->assignPADok) {
+        if (eventMng->CheckOperate(tsel + 6, 0) && eventMng->CheckOperate(tsel + 25, 0)) {
+            if (tsel == 0) ccSeOn(13);
+            else ccSeOn(4);
 
-        _ChangeMode(2);
-        if (tsel == 0 || tsel == 2) {
-            game->enableReset = 0;
+            _ChangeMode(2);
+            if (tsel == 0 || tsel == 2) {
+                game->enableReset = 0;
+            }
         }
     }
 
