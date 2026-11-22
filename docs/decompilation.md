@@ -3036,6 +3036,16 @@ indices, fallback behavior and code packing. Relative source-line spacing
 still differs. Only the raw object's `.line` section changes; all other
 top-level debug metrics remain unchanged.
 
+`ccSaveData::SetTradeItemTown` advances `tl` then `il` at both copy-loop
+body ends, following matched `InitTradeItem`, and advances `ilt` at the end
+of the duplicate scan. The loop headers retain only their index increments.
+Its random equipment-index clamp joins `} else if` on one line, as matched
+clamp branches do. All 112 retail row addresses match, preserving record
+order, enabled-entry tests, random calls, category/table selection, index
+bounds, duplicate detection and the final slot writes. Relative source-line
+spacing still differs. Native sections remain unchanged; all other
+top-level debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

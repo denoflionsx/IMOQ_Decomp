@@ -1793,10 +1793,13 @@ void ccSaveData::SetTradeItemTown()
 
         il = spcTradeList[i - 1];
         tl = spcDefTradeList[i - 1];
-        for (j = 0; j < 16; tl++, il++, j++) {
+        for (j = 0; j < 16; j++) {
             if (tl->sw) {
                 *il = tl->lst;
             }
+
+            tl++;
+            il++;
         }
     }
 
@@ -1807,10 +1810,13 @@ void ccSaveData::SetTradeItemTown()
 
         il = npcTradeList[i];
         tl = npcDefTradeList[i];
-        for (j = 0; j < 15; tl++, il++, j++) {
+        for (j = 0; j < 15; j++) {
             if (tl->sw) {
                 *il = tl->lst;
             }
+
+            tl++;
+            il++;
         }
 
         if (rand() & 1) {
@@ -1895,8 +1901,7 @@ void ccSaveData::SetTradeItemTown()
                         j += rand() % 4 - 1;
                         if (j > im) {
                             j = im;
-                        }
-                        else if (j < 0) {
+                        } else if (j < 0) {
                             j = 0;
                         }
 
@@ -1912,11 +1917,13 @@ void ccSaveData::SetTradeItemTown()
 
                     im = 0;
                     ilt = npcTradeList[i];
-                    for (j = 0; j < 15; ilt++, j++) {
+                    for (j = 0; j < 15; j++) {
                         if (ilt->category == ca && ilt->id == id) {
                             im++;
                             break;
                         }
+
+                        ilt++;
                     }
 
                     if (!im) {
