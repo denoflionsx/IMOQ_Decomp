@@ -1103,32 +1103,44 @@ ccChar* ccCheckTargetTypeId(int type, int id)
     ccChar* cmnd;
 
     if (type & 7) {
-        for (cmnd = cmndPcRoot; cmnd; cmnd = cmnd->cmndLink) {
-            ccCharBaseParam* base = cmnd->GetBaseParam();
+        cmnd = cmndPcRoot;
+        while (cmnd) {
+            ccCharBaseParam* base;
 
-            if ((type & base->type) && base->id == id) {
-                return cmnd;
+            if (type & (base = cmnd->GetBaseParam())->type) {
+                if (base->id == id) {
+                    return cmnd;
+                }
             }
+            cmnd = cmnd->cmndLink;
         }
     }
 
     if (type & 0xE0) {
-        for (cmnd = cmndEneRoot; cmnd; cmnd = cmnd->cmndLink) {
-            ccCharBaseParam* base = cmnd->GetBaseParam();
+        cmnd = cmndEneRoot;
+        while (cmnd) {
+            ccCharBaseParam* base;
 
-            if ((type & base->type) && base->id == id) {
-                return cmnd;
+            if (type & (base = cmnd->GetBaseParam())->type) {
+                if (base->id == id) {
+                    return cmnd;
+                }
             }
+            cmnd = cmnd->cmndLink;
         }
     }
 
     if (type & ~0xE7) {
-        for (cmnd = cmndObjRoot; cmnd; cmnd = cmnd->cmndLink) {
-            ccCharBaseParam* base = cmnd->GetBaseParam();
+        cmnd = cmndObjRoot;
+        while (cmnd) {
+            ccCharBaseParam* base;
 
-            if ((type & base->type) && base->id == id) {
-                return cmnd;
+            if (type & (base = cmnd->GetBaseParam())->type) {
+                if (base->id == id) {
+                    return cmnd;
+                }
             }
+            cmnd = cmnd->cmndLink;
         }
     }
 

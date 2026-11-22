@@ -3173,6 +3173,16 @@ list order and early returns. Native sections and symbol entries remain
 unchanged; three private constants are renumbered, and data verification
 passes. All other top-level debug metrics remain unchanged.
 
+`ccCheckTargetTypeId` follows matched `ccCheckTarget` with separate root
+assignments, `while` tests and body-end link advancement. Within each list
+loop, the type test assigns `base` through `GetBaseParam`, then a nested ID
+test controls the return. Retail DWARF retains three `base` locals, and the
+rows put each base load with its type test (+0x18, +0x68 and +0xbc), followed
+by distinct ID tests (+0x2c, +0x7c and +0xd0). All 28 retail row addresses
+match, preserving list masks, lookup order and early returns. Relative
+source-line spacing still differs. Only raw debug sections change; all other
+top-level debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
