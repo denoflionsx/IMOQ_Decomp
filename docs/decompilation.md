@@ -2986,6 +2986,18 @@ type-order subsequences increase by one and both retail-position counts
 increase by two; the variable-owned retail-position count decreases by one.
 Other type metrics and declaration mappings remain unchanged.
 
+`ccSaveData::AddPlItem` advances `il0` at the copy-loop body's end and
+leaves `i++` in the header, following matched inventory scans. Its fallback
+slot `else if` shares the preceding brace's line, the sort candidate tests
+category before a nested ID bound, and successful insertion is inside
+`if (ix >= 0)` with `break` in the alternative. That closing block supplies
+retail's row at +0x1cc before the outer index increment. All 50 retail row
+addresses match, preserving copied records, slot choice, the signed-byte
+quantity cap, category/ID ordering and insertion behavior. Relative source-
+line spacing still differs. Native sections and symbol entries remain
+unchanged; nine private constants are renumbered, and data verification
+passes. All other top-level debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
