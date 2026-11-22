@@ -2031,22 +2031,22 @@ void ccSkill::ConditionModifySystem()
 {
     int n;
 
-    if (ccCheckTarget(target) && (!target->condition.dead || ID == 180) && count == 0 && (type == 1 || (ccCheckTarget(creator) && !creator->condition.dead))) {
-        if (ccCheckTarget(target)) {
-            ccSkillModifyCondition(creator, target, ID, type, successFlag);
-        }
-        else {
-            ccSkillModifyCondition(creator, tPos, tType, ID, type, successFlag);
-        }
+    if (ccCheckTarget(target)) {
+        if (!target->condition.dead || ID == 180) {
+            if (count == 0) {
+                if (type == 1 || (ccCheckTarget(creator) && !creator->condition.dead)) {
+                    if (ccCheckTarget(target)) { ccSkillModifyCondition(creator, target, ID, type, successFlag); }
+                    else {
+                        ccSkillModifyCondition(creator, tPos, tType, ID, type, successFlag);
+                    }
 
-        if (ccCheckTarget(creator) && type == 0) {
-            if ((creator->base->type & 5) && (skillType & 0x50000)) {
-                n = creator->GetSP() - ccGetSkillParam(ID)->cost;
-                if (n < 0) {
-                    n = 0;
+                    if (ccCheckTarget(creator) && type == 0 && (creator->base->type & 5) && (skillType & 0x50000)) {
+                        n = creator->GetSP() - ccGetSkillParam(ID)->cost;
+                        if (n < 0) n = 0;
+
+                        SetSP(creator, n);
+                    }
                 }
-
-                SetSP(creator, n);
             }
         }
     }

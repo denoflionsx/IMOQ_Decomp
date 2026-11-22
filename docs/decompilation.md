@@ -4203,6 +4203,16 @@ data, relocations, and raw symbol entries remain exact; only debug sections
 and six compiler-private numbers change. Other debug comparison metrics
 remain unchanged.
 
+`ccSkill::ConditionModifySystem` reproduces all 20 retail row addresses with
+separate target-validity, dead-state, count, and creator-eligibility guards.
+These recover three missing rows. A short character-target affect-call guard,
+a combined SP-eligibility guard, and a short SP clamp remove four extra rows,
+following the matched healing and recovery systems. Both target checks, check
+order, condition modification, SP use, and completion flags remain unchanged.
+All 54 compiler-only functions, instructions, data, relocations, and raw symbol
+entries remain exact; only debug sections and six compiler-private numbers
+change. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
