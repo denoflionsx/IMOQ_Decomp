@@ -2604,59 +2604,57 @@ void ccAI::ChatCommand()
 {
     ccCondition* cp;
 
-    if (!((ccSpcChar*)bodyPtr)->SpcListNum && strategy != 0) {
-        strategy = 0;
+    if (!((ccSpcChar*)bodyPtr)->SpcListNum) {
+        if (strategy != 0) strategy = 0;
     }
 
     if (chatCmdFlag == 2) {
         if (((ccSpcChar*)bodyPtr)->CheckAction(0)) {
             chatCmdFlag = 1;
         }
-    }
-    else if (chatCmdFlag == -2 && (!goBackFlag || distPl <= 1750.0f)) {
-        goBackFlag = 0;
-        if (chatCmd == chatCmdNew) {
-            // Repeating a command only needs an able body
-            cp = &bodyPtr->condition;
-            if (bodyPtr->condition.dead) {
-                if (!((rand() >> 3) & 3)) {
-                    ChatMessageGhost();
+    } else if (chatCmdFlag == -2) {
+        if (!goBackFlag || distPl <= 1750.0f) {
+            goBackFlag = 0;
+            if (chatCmd == chatCmdNew) {
+                // Repeating a command only needs an able body
+                if ((cp = bodyPtr->GetCondition())->dead) {
+                    if (!((rand() >> 3) & 3)) ChatMessageGhost();
                 }
-            }
-            else if (cp->paralysis || cp->sleep || cp->confusion || cp->charm) {
-                ChatMessageConditionMinus();
-            }
-            else {
-                firstTime = 1;
-                goto accept;
+                else if (cp->paralysis || cp->sleep || cp->confusion || cp->charm) {
+                    ChatMessageConditionMinus();
+                }
+                else {
+                    firstTime = 1;
+                    goto accept;
+                }
+
+                chatCmd = -1;
+                chatCmdFlag = -1;
             }
 
-            chatCmd = -1;
-            chatCmdFlag = -1;
-        }
-
-        if (ChatCommandFulfilCheck()) {
+            if (ChatCommandFulfilCheck()) {
 accept:
-            chatCmd = chatCmdNew;
-            chatCmdTime = 0;
-            chatCmdFlag = 2;
-            ChatMessageChatCmdAccept(chatCmd);
-            navi.finishFlag = 1;
-            switch (chatCmd) {
-            case 3:
-            case 9:
-                if (game->area != 0) {
-                    goBackFlag = 1;
+                chatCmd = chatCmdNew;
+                chatCmdTime = 0;
+                chatCmdFlag = 2;
+                ChatMessageChatCmdAccept(chatCmd);
+                navi.finishFlag = 1;
+                switch (chatCmd) {
+                case 3:
+                case 9:
+                    if (game->area != 0) {
+                        goBackFlag = 1;
+                    }
+                    break;
+                case 12:
+                case 19:
+                    break;
+                case 11:
+                    if (((ccSpcParam*)bodyPtr->personality)->job == 5) {
+                        skillMask = 2;
+                    }
+                    break;
                 }
-                break;
-            case 12:
-            case 19:
-                break;
-            case 11:
-                if (((ccSpcParam*)bodyPtr->personality)->job == 5) {
-                    skillMask = 2;
-                }
-                break;
             }
         }
     }
@@ -2702,9 +2700,7 @@ accept:
                 break;
             }
 
-            if (strategy != 3) {
-                skillMask = 0;
-            }
+            if (strategy != 3) skillMask = 0;
 clear:
             chatCmd = -1;
             chatCmdFlag = 0;
@@ -2734,15 +2730,18 @@ clear:
             chatCmd = -1;
             chatCmdFlag = 0;
         }
-    }
-    else if (spcBattleCondition == 1 && strategy == 3) {
-        skillMask = 4;
-        selfFlag = 1;
+    } else if (spcBattleCondition == 1) {
+        if (strategy == 3) {
+            skillMask = 4;
+            selfFlag = 1;
+        }
     }
 
-    if (spcBattleCondition == 5 && battleFlag) {
-        ChatMessageVictory();
-        battleFlag = 0;
+    if (spcBattleCondition == 5) {
+        if (battleFlag) {
+            ChatMessageVictory();
+            battleFlag = 0;
+        }
     }
 }
 

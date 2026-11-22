@@ -4973,6 +4973,15 @@ and random-choice gates; only the first message-class assignment shares its
 condition's line. These layouts preserve native sections, relocations, and
 function debug records while changing private compiler numbers.
 
+`ccAI::ChatCommand` reproduces all 73 retail row addresses with a nested
+strategy-reset guard, separate command-state and return-distance gates, and
+separate battle-state and strategy/victory guards. The command-state and
+battle-state `else if` arms are cuddled. Assigning `cp` through `GetCondition()`
+in the dead-state condition removes the extra condition-load row; keep the
+following condition-minus `else if` on a separate line. The ghost-message and
+strategy-mask guards are short. All native sections, relocations, and function
+debug attributes remain exact; private compiler numbers and type order change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
