@@ -133,6 +133,7 @@ all four methods in `roottown.cpp`, the constructors and destructors of
 All eight Ryu Book displays reproduce every retail row address and column in
 order, covering 1,033 rows.
 All seven Ryu Book selection handlers reproduce their 208 retail row addresses.
+`ccSkill::SummonsSystem` retains all 94 retail rows, with two extra sound-switch break rows.
 `ccSoundRpc` retains all 43 retail row addresses, with one extra at its standby call.
 `ccObjPartCreate0580::Ctrl` retains all 44 retail rows, with one extra at the lifetime comparison.
 `ccSelectTarget` retains 102 of 103 retail row addresses, with none extra.

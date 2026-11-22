@@ -2824,19 +2824,12 @@ void ccSkill::UpheavalSystem()
 
 void ccSkill::SummonsSystem()
 {
-    int START;
-    int DAMAGE;
-    int END;
-    int sp;
-    int FREE;
+    int START = 30;
+    int DAMAGE = 52, END = 62;
+    int sp = 0, FREE = 150;
     sceVu0FVECTOR vp;
     int s;
 
-    DAMAGE = 52;
-    END = 62;
-    sp = 0;
-    FREE = 150;
-    START = 30;
     if (ID == 289) {
         DAMAGE = FREE;
         END = 190;
@@ -2880,20 +2873,15 @@ void ccSkill::SummonsSystem()
             level = ID - 284;
             break;
         default:
-            if (ID >= 291) {
-                level = ID - 290;
-            }
+            if (ID >= 291) { level = ID - 290; }
             else {
                 level = 1;
             }
             break;
         }
-    }
-    else if (count == START) {
+    } else if (count == START) {
         ccSeOn3D(62, tPos);
-        if (ID == 289) {
-            sp = 1;
-        }
+        if (ID == 289) sp = 1;
 
         if (ID == 290) {
             sp = 2;
@@ -2948,23 +2936,23 @@ void ccSkill::SummonsSystem()
         }
 
         if (level >= 3) {
-            if (m_effElm && m_effElm->m_delFlag) {
-                holdFlag = 0;
-                if (ccCheckTarget(creator) && (type == 0 || type == 2)) {
-                    creator->skillID = 0;
-                    creator->skillStatus = 0;
-                }
+            if (m_effElm) {
+                if (m_effElm->m_delFlag) {
+                    holdFlag = 0;
+                    if (ccCheckTarget(creator) && (type == 0 || type == 2)) {
+                        creator->skillID = 0;
+                        creator->skillStatus = 0;
+                    }
 
-                endFlag = 1;
+                    endFlag = 1;
+                }
             }
         }
         else {
             if (count == DAMAGE) {
                 ccSkillDamage2(creator, target, tPos, tType, acFlag, ID);
                 if (checkCameraShakeRange(cPos)) {
-                    if (level == 1) {
-                        cameraShake(0, 2, 20, 0);
-                    }
+                    if (level == 1) { cameraShake(0, 2, 20, 0); }
                     else {
                         cameraShake(2, 2, 30, 2);
                     }

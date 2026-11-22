@@ -4242,6 +4242,21 @@ compiler-only functions, instructions, data, relocations, and raw symbol entries
 remain exact; only line tables and five compiler-private numbers change.
 Other debug comparison metrics remain unchanged.
 
+`ccSkill::SummonsSystem` retains all 94 retail row addresses in order,
+with two extra sound-switch `break` rows at +0x438/+0x454. Paired initialized
+`DAMAGE`/`END` and `sp`/`FREE` declarations reproduce retail's shared initializer
+rows while retaining local order. A short default-level guard, cuddled start
+branch, short summon-variant selector and first camera arm remove six further
+extra rows;
+separate effect-presence and deletion guards recover the missing deletion-flag
+load row. A conditional-expression level fallback changes native stores and
+branches, so the two assignment arms remain. Summon timing, target checks,
+effect generation, damage, and completion flags remain unchanged. All 54
+compiler-only functions, instructions, data, relocations, and raw symbol entries
+remain exact; only line tables and one compiler-private number change. All
+aggregate debug comparison metrics remain unchanged because this table still
+contains the two extra rows.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
