@@ -2530,13 +2530,9 @@ void ccBoss02Slave::SetStartPosition()
     ObjRot = 0.0f; // UNUSED: for DWARF
     cameraGetRot(CamRot, camID);
     Yrot = 3.1415927f + CamRot[2];
-    if (!(Yrot <= 3.1415927f)) {
-        Yrot -= 6.2831855f;
-    }
+    if (!(Yrot <= 3.1415927f)) Yrot -= 6.2831855f;
 
-    if (Yrot < -3.1415927f) {
-        Yrot += 6.2831855f;
-    }
+    if (Yrot < -3.1415927f) Yrot += 6.2831855f;
 
     dirc[2] = Yrot;
     sceVu0UnitMatrix(Mat);

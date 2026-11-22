@@ -2173,6 +2173,12 @@ draw routine uses the stored pitch and yaw in the same rotation sequence.
 Relative source-line spacing still differs; only line-table sections change
 and all other comparison metrics remain unchanged.
 
+`ccBoss02Slave::SetStartPosition` keeps both camera-relative angle wraps
+with their guards, as in its matched tangent/rotation siblings. All fifty-seven
+retail row addresses match, preserving locals, matrix APIs, slave offsets, spin
+rates, scales and start counts. Relative source-line spacing still differs;
+native sections and all other comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
