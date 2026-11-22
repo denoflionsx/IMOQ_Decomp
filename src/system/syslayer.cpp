@@ -821,13 +821,8 @@ void ccLayer::Init(short pri, ccView* view)
 ccLayer::~ccLayer()
 {
     Del();
-    if (active == this) {
-        active = &sysLayer;
-    }
-
-    if (viewFlag) {
-        delete view;
-    }
+    if (active == this) active = &sysLayer;
+    if (viewFlag) delete view;
 }
 
 void ccLayer::Refresh()
@@ -844,10 +839,7 @@ void ccLayer::AddAll(_sceDmaTag* tag)
     ccLayer_Packet* pk;
 
     for (now = root; now; now = now->next) {
-        if (now->sort.root) {
-            now->sort.root->StoreDLNode(&now->packetCtrl);
-        }
-
+        if (now->sort.root) now->sort.root->StoreDLNode(&now->packetCtrl);
         if (now->flipFlag == 0) {
             pk = (ccLayer_Packet*)GetWorkSub(sizeof(ccLayer_Packet), now->packetCtrl.useGrp->grpRoot, ccDrawPacket::checkSize);
             if (pk) {
@@ -856,8 +848,7 @@ void ccLayer::AddAll(_sceDmaTag* tag)
                 pk->d0.nextTag.p[1] = 0x50000002;
 
                 // GIF tag: one packed A+D register, EOP
-                ((ulong*)&pk->d0.gifTag)[1] = 14;
-                *(ulong*)&pk->d0.gifTag = 0x1000000000008001UL;
+                ((ulong*)&pk->d0.gifTag)[1] = 14; *(ulong*)&pk->d0.gifTag = 0x1000000000008001UL;
                 pk->d0.g0.scissorAdrs = 0x40;
                 pk->d0.g0.scissor = now->view->scissor;
                 AddPacketFront(&now->packetCtrl, &pk->d0.nextTag, &pk->d0.nextTag);
@@ -866,9 +857,7 @@ void ccLayer::AddAll(_sceDmaTag* tag)
             FlipPacketGroups(&now->packetCtrl);
         }
 
-        if (now->packetCtrl.drawGrp->dtag0) {
-            AddPacketAfter(tag, now->packetCtrl.drawGrp->dtag0, now->packetCtrl.drawGrp->dtag1);
-        }
+        if (now->packetCtrl.drawGrp->dtag0) AddPacketAfter(tag, now->packetCtrl.drawGrp->dtag0, now->packetCtrl.drawGrp->dtag1);
     }
 }
 

@@ -4793,6 +4793,17 @@ a[1] = a[0] = 0.0f`: retail has one row at +0x2c for the stores and the next at
 the branch (+0x38), whose delay slot holds the last store. All 11 retail row
 addresses match.
 
+`ccLayer::~ccLayer` writes both guards on one line, `if (active == this) active =
+&sysLayer;` and `if (viewFlag) delete view;`: retail has one row for each (+0x24 and
++0x38), with no row at the store (+0x30) or inside the `ccView` deletion (+0x44,
++0xa0). All six retail row addresses match.
+`ccLayer::AddAll` writes the sort-tree guard and the draw-group guard on one line
+each: retail has no row at the `StoreDLNode` call (+0x28) or the `AddPacketAfter`
+call and its join (+0x228, +0x294). It stores both GIF tag doublewords on one line,
+`((ulong*)&pk->d0.gifTag)[1] = 14; *(ulong*)&pk->d0.gifTag = ...;`: retail gives
+the interleaved halves one source line at +0x104, +0x124 and +0x13c, with no row
+between them at +0x128 or +0x12c. All 23 retail row addresses match.
+
 snow's `CloudRad` truncates its 16-bit angle through a stack short (`sh`/`lh`)
 after one `fptosi`, as libccs `ccAnmCtrlRot_SetCtrl` does. A plain, array, union,
 struct, or reference-parameter short is promoted to a register and truncated with
