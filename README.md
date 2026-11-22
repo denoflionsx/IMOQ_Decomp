@@ -109,12 +109,12 @@ share a type reference, under the same comparison. The other six are short
 by 14 unreferenced array entries. Every remaining declaration and reference in
 those files also maps one-to-one to retail. Thirteen files, including the fountain, item,
 level-up, party-chat and both mail tables, emit every type in retail order with the same
-references between entries. Across the 213 files, 9,782 of 50,846 type entries
+references between entries. Across the 213 files, 9,785 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
-Comparing the full definitions of the types they reference gives 9,755 of
-50,846 in order, with 1,520 definitions at their original position in the file.
+Comparing the full definitions of the types they reference gives 9,758 of
+50,846 in order, with 1,527 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
-When each type is identified by the file variables that refer to it, 2,222 of
+When each type is identified by the file variables that refer to it, 2,223 of
 the 6,121 directly referenced types retain their relative order. This comparison
 distinguishes arrays with identical bounds and elements used by different variables.
 Across all 215 files, the same declaration mappings preserve all 18,062 retail
@@ -134,6 +134,7 @@ all four methods in `roottown.cpp`, the constructors and destructors of
 All eight Ryu Book displays reproduce every retail row address and column in
 order, covering 1,033 rows.
 All seven Ryu Book selection handlers reproduce their 208 retail row addresses.
+`ccAI::SearchTargetNear` retains all 64 retail row addresses, with three extra position-update and list-root-check rows.
 `ccAI::CountTargetInArea` retains all 58 retail row addresses, with two extra position-update and root-null-check rows.
 `ccAI::SearchDebuffUnusedEnemy` retains 30 of 31 retail row addresses, with two extra position-update and traversal-guard rows.
 `ccAI::SearchBuffUnusedFellow` retains 31 of 32 retail row addresses, with the same two extra rows.

@@ -5010,6 +5010,16 @@ and action-failure return are short guards. Native sections, relocations, and
 function debug records remain exact; only debug sections change in the raw
 object, while file-scope type emission order shifts.
 
+`ccAI::SearchTargetNear` retains all 64 retail row addresses with three extra
+rows: the initial position update at `+0x84` and list-root null checks at
+`+0xF4` and `+0x2A8`. Like `CountTargetInArea`, it uses explicit `while`
+traversals with line-of-sight failures jumping to the pointer advance. Separate
+dead/party-state and range/nearest-distance gates recover the candidate-check
+rows. The boss exception branches to the shared enemy-selection block before
+ordinary range and nearest-distance checks. Charm-side assignments are short.
+All native sections, relocations, and function debug records remain exact;
+private compiler numbers and file-scope type order change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
