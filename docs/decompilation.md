@@ -2266,6 +2266,12 @@ Relative source-line spacing still differs. Native sections remain unchanged;
 both retail-position type counts decrease by two, with both type-order
 subsequences and declaration mappings unchanged.
 
+`ccBossCam::SetTransfer` keeps both guarded range assignments on one
+line. All forty-five retail row addresses match, preserving locals, float/integer
+conversions, comparisons, transfer state and reset flags consumed by `CamMain`.
+Relative source-line spacing still differs; only line-table sections change
+and all other comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
