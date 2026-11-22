@@ -680,7 +680,8 @@ static ccChar* ccSelectTarget(int f)
                                 cset = 0;
                             }
 
-                            if (game->field > 0 && game->field < 13) {
+                            cn = game->field;
+                            if (cn > 0 && cn < 13) {
                                 cset = 0;
                             }
 

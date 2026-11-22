@@ -3255,11 +3255,12 @@ debug metrics remain unchanged.
 a `while` loop and advances each candidate count after storing its entry.
 The type test assigns `fn`; a nested nonzero-type gate and shared brace
 lines for the type and range `else if` tests recover their boundaries.
-The cycling wraparound reset uses a short guard. It retains 102 of 103
-retail rows with none extra, versus eight missing and five extra before.
-The field-range test still lacks +0x11c. Assigning `GetField()` to the
-existing outer `i` supplies that row but changes its DWARF location from
-retail's `$v1` to `$v0`; direct field assignment changes native allocation.
+The cycling wraparound reset uses a short guard. The field-range test
+assigns `game->field` to `cn`, which is otherwise first set for the candidate
+count after the loop, and tests `cn`: retail starts a row at the field load
+(+0x118) and another at the range test (+0x11c), and `cn` keeps retail's `r3`
+record. Assigning the field to the outer `i` instead moves `i` from `$v1` to
+`$v0`. All 103 retail row addresses match.
 Keep the combined field test until its original form is established.
 Candidate filters, the provisional `cset` assignment, cycling and the
 selection order remain unchanged. Only raw `.line` sections change; all
