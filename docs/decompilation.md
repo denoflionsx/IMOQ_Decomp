@@ -4338,6 +4338,18 @@ parameter reads, decoder selection, and completion reset remain unchanged.
 All sixteen compiler-only functions remain exact, and only debug sections change.
 Other debug comparison metrics remain unchanged.
 
+`ccAI::CheckItemList` reproduces all eleven retail row addresses with
+separate category and item-ID guards, an unbraced lookup loop, and an unbraced
+successful-return arm. The separate ID check recovers the missing row at +0x4c;
+the unbraced layout removes the extra loop-closing row at +0x68 while preserving
+the return row at +0x58. Item-ID decoding, character inventory selection,
+forty-entry traversal, category/ID check order, signed quantity return, and
+zero fallback remain unchanged. All 170 compiler-only functions, instructions,
+data, relocations, and raw symbol entries remain exact; only debug sections
+and eighteen compiler-private numbers change. Type-entry and full-definition
+LCS each increase by two, to 9,795 and 9,767; their exact-position counts each
+increase by two, to 1,516 and 1,511. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

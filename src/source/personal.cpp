@@ -4429,11 +4429,11 @@ int ccAI::CheckItemList(int itemID)
     i = itemID & 0xFFFF;
     c = itemID >> 16;
     il = saveData->GetItemList(bodyPtr->base->id);
-    for (n = 0; n < 40; n++) {
-        if (c == il[n].category && i == il[n].id) {
-            return il[n].num;
+    for (n = 0; n < 40; n++)
+        if (c == il[n].category) {
+            if (i == il[n].id)
+                return il[n].num;
         }
-    }
 
     return 0;
 }
