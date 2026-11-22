@@ -1523,8 +1523,7 @@ void ccAddRequestFileListSpc()
     if ((game->area == 1 || (worldman->GetFieldType() == 4 && game->dungeon == 0)) && game->areaPrev == 0) {
         info = worldman->GetEventAreaInfo();
         if (ccCheckGtHack()) {
-            evn = game->field;
-            switch (evn) {
+            evn = game->field; switch (evn) {
             case 0x13:
                 gateHackingOutID = 0;
                 break;

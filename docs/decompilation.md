@@ -515,6 +515,15 @@ definition loses its retail index, and one more type referenced by a
 file-scope variable takes its retail index. Relative type order and
 declaration graphs are unchanged.
 
+`ccAddRequestFileListSpc` reads the field number into `evn` on the same line
+as the gate-hacking `switch (evn)`. Retail has one row at offset 0xfc that
+covers the field load and the whole compare chain; on separate lines the
+`switch` starts another row at the chain's first comparison, 0x104. Writing
+`switch (evn = game->field)` moves `evn`'s record from `r2` to `r4`, and
+`switch (game->field)` drops `evn` from the debug record, which retail
+keeps. All sixty retail row addresses match; instructions, data and the
+function record are unchanged.
+
 `ccNavi::LinkNum` counts each valid neighboring cell on the same source row
 as its validity test. The four guarded increments reproduce all fifteen
 retail row addresses. Relative source-line spacing still differs. Instructions,
