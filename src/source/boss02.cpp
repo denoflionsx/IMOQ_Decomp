@@ -1291,20 +1291,14 @@ void ccBoss02::Pattern05(int dist)
         PFlg = 0;
         cameraGetRot(tp, camID);
         dd = tp[2];
-        if (ActionFlg == 0) {
-            moveDirc = dd;
-        }
+        if (ActionFlg == 0) moveDirc = dd;
         else {
             moveDirc = 3.1415927f + dd;
         }
 
-        if (!(moveDirc <= 3.1415927f)) {
-            moveDirc -= 6.2831855f;
-        }
+        if (!(moveDirc <= 3.1415927f)) moveDirc -= 6.2831855f;
 
-        if (moveDirc < -3.1415927f) {
-            moveDirc += 6.2831855f;
-        }
+        if (moveDirc < -3.1415927f) moveDirc += 6.2831855f;
     }
 
     SpdUp(200.0f, 30.0f);
