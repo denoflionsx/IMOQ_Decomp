@@ -2104,6 +2104,14 @@ compiler-private names are renumbered with identical symbol attributes. The
 retail-position entry and full-definition counts each decrease by one; both
 type-order subsequences and declaration mappings remain unchanged.
 
+`WORLD::DrawBG` keeps its two UV scroll wraps and two background-rotation
+resets with their guards. All forty-three retail row addresses match, preserving
+static animation state, material/UV APIs, matrix calls and layer order. The
+matched world drawing code uses the same material and UV APIs. Relative
+source-line spacing still differs. Native sections remain unchanged; the
+retail-position entry and full-definition counts each increase by one, with
+both type-order subsequences unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

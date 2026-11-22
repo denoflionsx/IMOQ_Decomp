@@ -2396,20 +2396,14 @@ void WORLD::DrawBG()
         mat = (ccMaterial*)bgccs->GetSubstAdrsF(BgMatName[fieldType].p[bgNum], 0);
         mat->v = Ftoi12(v) - mat->chunk->cropV;
         v += 0.003f;
-        if (v > 1.0f) {
-            v -= 1.0f;
-        }
+        if (v > 1.0f) v -= 1.0f;
     }
     else {
         rot2[2] += 0.001f;
-        if (rot2[2] > 3.14f) {
-            rot2[2] = -3.14f;
-        }
+        if (rot2[2] > 3.14f) rot2[2] = -3.14f;
 
         rot3[2] -= 0.001f;
-        if (rot3[2] < -3.14f) {
-            rot3[2] = 3.14f;
-        }
+        if (rot3[2] < -3.14f) rot3[2] = 3.14f;
 
         mat = (ccMaterial*)bgccs->GetSubstAdrsF(BgMatName2[fieldType].p[bgNum], 0);
         mat->v = Ftoi12(v) - mat->chunk->cropV;
@@ -2417,9 +2411,7 @@ void WORLD::DrawBG()
         BG[4]->SetMatrix_PosRotZYX(BGPos, rot);
         BG[4]->Draw();
         v -= 0.003f;
-        if (v < 0.0f) {
-            v += 1.0f;
-        }
+        if (v < 0.0f) v += 1.0f;
     }
 
     ccLayer::active = worldman->bgLayer[0];
