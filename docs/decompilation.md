@@ -3146,6 +3146,14 @@ repository style rule. Native sections and symbol entries remain unchanged;
 three private constants are renumbered, and data verification passes. All
 other top-level debug metrics remain unchanged.
 
+`ccInitRecoveryReq` and `ccInitFlyFont` assign their array pointers before
+the `for` headers. Retail records pointer setup at +0x00 and the separate
+index initialization at +0x08; combining both in the header omitted the
+latter row. Both six-row tables now match every row address, column and
+relative source-line spacing, preserving the 16-entry loops and their
+interleaved index/pointer increments. Only raw `.line` sections change; all
+other top-level debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

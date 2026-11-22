@@ -1389,7 +1389,8 @@ void ccInitRecoveryReq()
     ccRecoveryReq* rr;
     int i;
 
-    for (rr = recoveryReq, i = 0; i < 16; i++, rr++) {
+    rr = recoveryReq;
+    for (i = 0; i < 16; i++, rr++) {
         rr->cmnd = 0;
     }
 }
@@ -1437,7 +1438,8 @@ void ccInitFlyFont()
     ccFlyFont* ff;
     int i;
 
-    for (ff = flyFontCtrl, i = 0; i < 16; i++, ff++) {
+    ff = flyFontCtrl;
+    for (i = 0; i < 16; i++, ff++) {
         ff->cnt = 0;
     }
 }
