@@ -4153,6 +4153,13 @@ recovery amounts, heal effects, and scratchpad handling remain unchanged.
 All 54 compiler-only functions remain exact, and only debug sections change.
 Other debug comparison metrics remain unchanged.
 
+The character-target `ccSkillModifyCondition` overload reproduces all
+48 retail row addresses with the command-list `else if` layout verified in
+its skill siblings, and a short area-condition bypass guard and `goto`.
+The bypass order, common application block, failure feedback, and direct-target
+path remain unchanged. All 54 compiler-only functions remain exact, and
+only debug sections change. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

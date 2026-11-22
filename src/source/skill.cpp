@@ -1551,8 +1551,7 @@ int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item
         CopyCharPosP(s->pos0, target);
         if (tType & 6) {
             cmnd = cmndPcRoot;
-        }
-        else if (tType & 0xE0) {
+        } else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
         }
         else {
@@ -1572,9 +1571,7 @@ int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item
                         if (successFlag) {
                             goto applyAreaCondition;
                         }
-                        if (item == 1 && (skillID == 156 || skillID == 162)) {
-                            goto applyAreaCondition;
-                        }
+                        if (item == 1 && (skillID == 156 || skillID == 162)) goto applyAreaCondition;
                         if (ccCheckConditionSkillSuccess(cmnd, skillID)) {
 applyAreaCondition:
                             _ccSkillModifyCondition(caster, cmnd, skillID);
