@@ -4257,6 +4257,18 @@ remain exact; only line tables and one compiler-private number change. All
 aggregate debug comparison metrics remain unchanged because this table still
 contains the two extra rows.
 
+`ccSkill::TornadoSystem` reproduces all 59 retail row addresses with
+initialized timing declarations, grouping `TC1` through `TC9` in three
+consecutive triples. Each initializer retains the preceding timing value and
+`LAG` dependency, and all local names, types, and declaration order remain
+unchanged. This removes six extra initializer rows. Cuddled start/damage
+`else if` arms remove two more extras, and separate blur-time and camera-range
+guards recover the missing camera-call row. Target checks, effects, damage,
+and completion flags remain unchanged. All 54 compiler-only functions,
+instructions, data, relocations, and raw symbol entries remain exact; only
+debug sections and five compiler-private numbers change. Other debug
+comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

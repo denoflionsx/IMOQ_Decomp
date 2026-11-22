@@ -2284,32 +2284,14 @@ void ccSkill::RecoverySystem()
 // START is absent from retail's locals
 void ccSkill::TornadoSystem()
 {
-    int START;
-    int BLUR;
-    int LAG;
-    int TC1;
-    int TC2;
-    int TC3;
-    int TC4;
-    int TC5;
-    int TC6;
-    int TC7;
-    int TC8;
-    int TC9;
+    int START = 30;
+    int BLUR = START + 10;
+    int LAG = 5;
+    int TC1 = START + LAG, TC2 = TC1 + LAG, TC3 = TC2 + LAG;
+    int TC4 = TC3 + LAG, TC5 = TC4 + LAG, TC6 = TC5 + LAG;
+    int TC7 = TC6 + LAG, TC8 = TC7 + LAG, TC9 = TC8 + LAG;
     sceVu0FVECTOR offset;
 
-    START = 30;
-    BLUR = START + 10;
-    LAG = 5;
-    TC1 = START + LAG;
-    TC2 = TC1 + LAG;
-    TC3 = TC2 + LAG;
-    TC4 = TC3 + LAG;
-    TC5 = TC4 + LAG;
-    TC6 = TC5 + LAG;
-    TC7 = TC6 + LAG;
-    TC8 = TC7 + LAG;
-    TC9 = TC8 + LAG;
     if (count == 0) {
         switch (param->type & 0xFC) {
         case 4:
@@ -2359,8 +2341,7 @@ void ccSkill::TornadoSystem()
         if (count == 20) {
             ZERO_VECTOR(offset);
             effSkillTornadeSmoke(tPos, offset, param->type & 0xFC, level);
-        }
-        else if (count == START) {
+        } else if (count == START) {
             int sndcode[4] = { 59, 59, 60, 61 };
 
             ccSeOn3D(sndcode[level - 1], tPos);
@@ -2369,8 +2350,7 @@ void ccSkill::TornadoSystem()
                 creator->skillID = 0;
                 creator->skillStatus = 0;
             }
-        }
-        else if (count == TC1 || count == TC2 || count == TC3 || count == TC4 || count == TC5 || count == TC6 || count == TC7 || count == TC8 || count == TC9) {
+        } else if (count == TC1 || count == TC2 || count == TC3 || count == TC4 || count == TC5 || count == TC6 || count == TC7 || count == TC8 || count == TC9) {
             if (ccCheckTarget(target) && !target->condition.dead) {
                 ccSkillDamage(creator, target, acFlag, ID);
             }
@@ -2379,9 +2359,11 @@ void ccSkill::TornadoSystem()
             }
         }
 
-        if (count == BLUR && checkCameraShakeRange(tPos)) {
-            ccMenu->menuNoiz->SetNoizBs(20);
-            cameraShake(0, 2, 20, 2);
+        if (count == BLUR) {
+            if (checkCameraShakeRange(tPos)) {
+                ccMenu->menuNoiz->SetNoizBs(20);
+                cameraShake(0, 2, 20, 2);
+            }
         }
 
         if (count > TC9) {
