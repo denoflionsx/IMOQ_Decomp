@@ -8002,16 +8002,12 @@ static void ccRegisterDifficultyEnemy()
             }
             }
 
-            if (lrk < 0) {
-                lrk = 0;
-            }
+            if (lrk < 0) lrk = 0;
 
             if (game->area == 2) {
                 int fl = game->floor + 1;
 
-                if (fl < 0) {
-                    fl = 0;
-                }
+                if (fl < 0) fl = 0;
 
                 lrk += fl;
             }
@@ -8024,9 +8020,7 @@ static void ccRegisterDifficultyEnemy()
             if (game->area == 2) {
                 int fl = game->floor + 1;
 
-                if (fl < 0) {
-                    fl = 0;
-                }
+                if (fl < 0) fl = 0;
 
                 lrk += fl;
             }

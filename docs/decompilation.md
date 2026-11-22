@@ -3509,6 +3509,13 @@ branch. The existing `lid` remains for enemy registration. Raw changes are
 limited to line tables and four private literal numbers advancing by one;
 instructions, data, function attributes, and other debug metrics are unchanged.
 
+`ccRegisterDifficultyEnemy` retains 30 of 31 retail row addresses with no
+extras after making the negative rank and both floor clamps short guards.
+The rank-selection exit at offset `0x70` remains missing. An explicit switch
+default adds no row, while the empty-arm `if` inferred by m2c changes native
+instructions; retain the existing switch. Only debug sections change, and all
+project-wide debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
