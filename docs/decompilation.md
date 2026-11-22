@@ -425,7 +425,8 @@ weapon-effect and AI deletes on its null guard's source row, on consecutive
 lines as in retail. All eight retail row addresses match.
 
 `ccThSpcDelete` clears the five registry boot parameters in a one-line
-loop, as the lens flare destructor deletes its sprites. All three retail
+loop, as the lens flare destructor deletes its sprites. Retail has rows
+only at the loop start and the return, offsets 0 and 0x44; all three retail
 row addresses match.
 
 `ccSPC::ChangeWeapon` keeps the unchanged-weapon return and the saved-weapon
@@ -434,24 +435,58 @@ addresses match, preserving the reserve-weapon branches, the weapon file
 unload and reload and the `weaponChangeSW` updates.
 
 `ccSPC::SetParty` reads each party member ID into `n` before testing it and
-continues past empty slots, leaving the registry search unnested. The load
-and its `-1` test then occupy separate rows, and the loop increment shares
-the closing brace's row with the skipped-slot target. All twelve retail row
-addresses match. The search still reads `ccPartyManager.memberID[i]`;
-comparing `n` there keeps `n` live in `t0`, while retail records it in `r2`.
-This form reproduces that record without the former dead store.
+continues past empty slots, leaving the registry search unnested. Retail
+starts separate rows at the load and the `-1` test, offsets 0xc and 0x20,
+and one row at 0xa4 covers the skipped-slot target and the loop increment.
+All twelve retail row addresses match. The search compares
+`ccPartyManager.memberID[i]` rather than `n`: retail records `n` in `r2`,
+and a second use of `n` keeps it live in `t0`.
 
 `ccSpcCheckLevelUp` tests party membership, pending experience and
-active-party absence in three nested guards rather than one `&&` chain,
-giving each test its own row. All twenty-five retail row addresses match;
-the membership and experience tests still share the `saveData` pointer and
-member bit.
+active-party absence in three nested guards rather than one `&&` chain.
+Retail starts a row at each test, offsets 0x34, 0x50 and 0x60; all
+twenty-five retail row addresses match. The membership and experience tests
+share the `saveData` pointer and member bit.
 
 These five functions keep their instructions, data and function records;
 relative source-line spacing still differs. `spc.cpp` has one fewer type
-definition in relative retail order and two more at their retail index.
-The destructor's unbraced guards account for the relative-order change,
-which blank-line separation does not avoid. Declaration graphs are unchanged.
+definition in relative retail order and two more at their retail index; the
+destructor's unbraced guards account for the relative-order change.
+Declaration graphs are unchanged.
+
+`ccGetStartPositions` skips unregistered slots with a one-line `continue`
+guard. Its no-party branch clears the start position and continues, and the
+party-member copy follows it without an `else`. Retail ends that branch with
+its own row at the branch, offset 0x100, and one row at 0x144 covers the
+skipped-slot target and the loop increment. All thirty retail row addresses
+match.
+
+`ccSPC::Reboot` clears each registry entry's character, body and weapon
+pointers as three statements, with retail rows at offsets 0x54, 0x5c and
+0x60. `LoadRegistry` then loads the body, equipment and weapon on one row
+at 0x64. The `AttachAI` inline stores the new AI, links it to the character,
+copies the level, sets the initial mode and applies the manual-mode boot bit;
+retail gives that whole sequence one row, from 0x140 to the loop increment
+at 0x1b0. All sixteen retail row addresses match.
+
+`inviteSpc` attaches its AI through the same inline, on one retail row from
+0x4bc to the `Invite` call at 0x52c. It assigns the new registry entry
+inside the equipment-load guard and returns on the failure guard's row;
+retail has one row from 0x84 to 0x2d8 and none at the return, 0x2e4. Both
+`else if` tests share the preceding closing brace's line: retail's rows at
+0x5d0 and 0x61c, on the branches out of the earlier blocks, continue
+through the tests at 0x5d8 and 0x624, which verifies the cuddled spelling.
+All thirty-two retail row addresses match.
+
+`ccSPC::Wakeup` resets its weapon-effect lattices through `ResetArmsEffect`,
+an inline that mirrors `ccSpcChar::ClearArmsEffect`. Retail gives the
+weapon-point test and job switch a single row, from 0x114 to the command
+entry at 0x1c0. All twenty-five retail row addresses match.
+
+These four functions keep their instructions, data and function records;
+relative source-line spacing still differs. Two `spc.cpp` type definitions
+lose their retail index; relative type order and declaration graphs are
+unchanged.
 
 `ccNavi::LinkNum` counts each valid neighboring cell on the same source row
 as its validity test. The four guarded increments reproduce all fifteen

@@ -1193,21 +1193,21 @@ void ccGetStartPositions(int f1, int f2, int f3)
     sp[0].dirc[2] = sp[0].rot_z;
     for (i = 1; i < 5; i++) {
         spcID = ccSpcManager.registry[i].id;
-        if (spcID != -1) {
-            n = ccPartyManager.CheckMemberID(spcID);
-            if (n == -1) {
-                ZERO_VECTOR(sp[i].pos);
-                *(u_long128*)sp[i].dirc = 0;
-            }
-            else {
-                sp[i].pos[0] = sp[n].xp;
-                sp[i].pos[1] = sp[n].yp;
-                sp[i].pos[2] = sp[n].zp;
-                sp[i].pos[3] = 1.0f;
-                *(u_long128*)sp[i].dirc = 0;
-                sp[i].dirc[2] = sp[n].rot_z;
-            }
+        if (spcID == -1) continue;
+
+        n = ccPartyManager.CheckMemberID(spcID);
+        if (n == -1) {
+            ZERO_VECTOR(sp[i].pos);
+            *(u_long128*)sp[i].dirc = 0;
+            continue;
         }
+
+        sp[i].pos[0] = sp[n].xp;
+        sp[i].pos[1] = sp[n].yp;
+        sp[i].pos[2] = sp[n].zp;
+        sp[i].pos[3] = 1.0f;
+        *(u_long128*)sp[i].dirc = 0;
+        sp[i].dirc[2] = sp[n].rot_z;
     }
 }
 
@@ -1216,8 +1216,6 @@ inline void LoadRegistry(ccSPC* manager, int listNum)
     ccSPCRegistry* rp;
 
     rp = &manager->registry[listNum];
-    rp->body = 0;
-    rp->weapon = 0;
     rp->body = ccStream::GetCCSAdrs(ccGetCharParam(rp->id)->base.ccsname);
     rp->equip = ccGetCharParam(rp->id)->equipment;
     rp->weapon = ccStream::GetCCSAdrs(ccGetJobWeaponParam(ccGetCharParam(rp->id)->job, rp->equip.weapon)->ccsname);
@@ -1226,6 +1224,17 @@ inline void LoadRegistry(ccSPC* manager, int listNum)
 inline int RegistryIDOf(ccSPC* manager, int listNum)
 {
     return manager->registry[listNum].id;
+}
+
+inline void AttachAI(ccSpcChar* sp, ccAI* ap)
+{
+    sp->ai = ap;
+    sp->ai->bodyPtr = sp;
+    sp->ai->SetLevelOld(sp->base->level);
+    sp->ai->ChangeMode(1, 1);
+    if (ccSpcManager.registry[sp->SpcListNum].bootParam & 4) {
+        sp->ai->ManualMode();
+    }
 }
 
 void ccSPC::Reboot()
@@ -1239,17 +1248,13 @@ void ccSPC::Reboot()
         spcID = RegistryIDOf(this, i);
         if (spcID != -1) {
             registry[i].charPtr = 0;
+            registry[i].body = 0;
+            registry[i].weapon = 0;
             LoadRegistry(this, i);
             sp = ccSpcStart[spcID & 0xFFFF](i, 0);
             registry[i].charPtr = sp;
             ap = new ccAI(spcID & 0xFFFF);
-            sp->ai = ap;
-            sp->ai->bodyPtr = sp;
-            sp->ai->SetLevelOld(sp->base->level);
-            sp->ai->ChangeMode(1, 1);
-            if (ccSpcManager.registry[sp->SpcListNum].bootParam & 4) {
-                sp->ai->ManualMode();
-            }
+            AttachAI(sp, ap);
         }
     }
 
@@ -1280,6 +1285,27 @@ inline void ResetLattice(ccLattice* l)
     l->iFlag = 0;
 }
 
+inline void ResetArmsEffect(ccSpcChar* sp)
+{
+    if (sp->weaponPos[0] != 0 || sp->weaponPos[1] != 0 || sp->weaponPos[2] != 0 || sp->weaponPos[3] != 0) {
+        switch (((ccSpcParam*)sp->personality)->job) {
+        case 0:
+            ResetLattice(sp->weaponEffR);
+            ResetLattice(sp->weaponEffL);
+            break;
+        case 1:
+        case 2:
+        case 4:
+        case 5:
+            ResetLattice(sp->weaponEffR);
+            break;
+        case 3:
+            ResetLattice(sp->weaponEffL);
+            break;
+        }
+    }
+}
+
 void ccSPC::Wakeup()
 {
     int i;
@@ -1303,24 +1329,7 @@ void ccSPC::Wakeup()
                 sp->stopFlag = 1;
                 sp->runFlag = 0;
                 sp->ConditionAdjustment();
-                if (sp->weaponPos[0] != 0 || sp->weaponPos[1] != 0 || sp->weaponPos[2] != 0 || sp->weaponPos[3] != 0) {
-                    switch (((ccSpcParam*)sp->personality)->job) {
-                    case 0:
-                        ResetLattice(sp->weaponEffR);
-                        ResetLattice(sp->weaponEffL);
-                        break;
-                    case 1:
-                    case 2:
-                    case 4:
-                    case 5:
-                        ResetLattice(sp->weaponEffR);
-                        break;
-                    case 3:
-                        ResetLattice(sp->weaponEffL);
-                        break;
-                    }
-                }
-
+                ResetArmsEffect(sp);
                 ccEntryCmnd(sp);
                 ccWakeThread(sp->tptr);
             }
@@ -1477,14 +1486,9 @@ ccChar* inviteSpc(int spcID)
 
     listNum = ccSpcManager.CheckSpc(spcID);
     if (listNum == -1) {
-        listNum = ccSpcManager.EntrySpc(spcID);
-        if (listNum != -1) {
-            LoadSpcEquipment(spcID, listNum);
-        }
+        if ((listNum = ccSpcManager.EntrySpc(spcID)) != -1) LoadSpcEquipment(spcID, listNum);
 
-        if (listNum == -1) {
-            return 0;
-        }
+        if (listNum == -1) return 0;
 
         ccGetChgatePosDirc(StartPos[listNum].pos, StartPos[listNum].dirc);
         angle = DEG2RAD(RAD2DEG(StartPos[listNum].dirc[2]) + inviteOffsetTbl[listNum]);
@@ -1497,14 +1501,7 @@ ccChar* inviteSpc(int spcID)
         ccSpcManager.registry[listNum].charPtr = sw;
         if ((spcID & 0xFFFF) != 0) {
             ap = new ccAI(spcID & 0xFFFF);
-            sw->ai = ap;
-            sw->ai->bodyPtr = sw;
-            sw->ai->SetLevelOld(sw->base->level);
-            sw->ai->ChangeMode(1, 1);
-            if (ccSpcManager.registry[sw->SpcListNum].bootParam & 4) {
-                sw->ai->ManualMode();
-            }
-
+            AttachAI(sw, ap);
             ap->Invite();
         }
     }
@@ -1514,12 +1511,10 @@ ccChar* inviteSpc(int spcID)
         if (sw != 0) {
             if (sw->partyFlag == -2) {
                 sw->recallFlag = 1;
-            }
-            else if (sw->partyFlag == -1) {
+            } else if (sw->partyFlag == -1) {
                 sw->recallFlag = 0;
                 sw->partyFlag = 1;
-            }
-            else if (sw->partyFlag == 0) {
+            } else if (sw->partyFlag == 0) {
                 sw->partyFlag = 1;
             }
         }
