@@ -4067,7 +4067,7 @@ ccBossEffThunderStorm::ccBossEffThunderStorm(float* sp, float radius, int num)
     m_num = num;
     m_actCount = 0;
     m_tbl = tbl;
-    for (i = 0; i < num; tbl++, i++) {
+    for (i = 0; i < num; i++) {
         sceVu0CopyVector(pos, sp);
         ClearVector(offset);
         offset[0] = m_radius;
@@ -4078,6 +4078,7 @@ ccBossEffThunderStorm::ccBossEffThunderStorm(float* sp, float radius, int num)
         tbl->thunder = new ccBossEffThunder2(pos, 3.0f, 0);
         tbl->interval = (i / 3) * 5 + 15;
         tbl->status = 0;
+        tbl++;
     }
 
     m_bEnabled = 1;

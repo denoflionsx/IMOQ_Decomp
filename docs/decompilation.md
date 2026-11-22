@@ -3569,6 +3569,11 @@ index increment in the `for` clause. Only debug sections change. Type-entry
 and full-definition LCS increase to 9,795 and 9,766; exact-position counts
 decrease to 1,518 and 1,512. Other debug metrics remain unchanged.
 
+`ccBossEffThunderStorm` construction likewise reproduces all 23 retail row
+addresses with its table pointer advance in the loop body and only the index
+increment in the `for` clause. Only the raw line table changes; all other
+debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
