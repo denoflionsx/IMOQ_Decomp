@@ -1835,6 +1835,13 @@ their guards. All eight rows match retail addresses, columns and relative
 source-line spacing, preserving signed-short sum stores, upper-before-lower
 checks and caller-supplied bounds. Native sections remain unchanged.
 
+`ccSkillCheckTypeAttribute` keeps its five early returns and final result
+assignment with their guards. All nine retail row addresses match, retaining
+the recorded `result` local, first-set-bit priority and zero fallback. Native
+sections remain unchanged. The two type-order subsequences each lose three
+entries, while both exact-position type counts gain one; type definitions
+and references remain unchanged. Relative source-line spacing still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

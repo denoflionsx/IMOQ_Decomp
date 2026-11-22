@@ -789,29 +789,17 @@ int ccSkillCheckTypeAttribute(int type)
     int result;
 
     result = 0;
-    if (type & 4) {
-        return 2;
-    }
+    if (type & 4) return 2;
 
-    if (type & 8) {
-        return 3;
-    }
+    if (type & 8) return 3;
 
-    if (type & 0x10) {
-        return 4;
-    }
+    if (type & 0x10) return 4;
 
-    if (type & 0x20) {
-        return 5;
-    }
+    if (type & 0x20) return 5;
 
-    if (type & 0x40) {
-        return 6;
-    }
+    if (type & 0x40) return 6;
 
-    if (type & 0x80) {
-        result = 7;
-    }
+    if (type & 0x80) result = 7;
 
     return result;
 }
