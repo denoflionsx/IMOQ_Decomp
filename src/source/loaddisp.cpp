@@ -260,18 +260,14 @@ void ccLoadDisp::allDisp(int sw)
     switch (sw) {
     case 0:
         alpha += 8;
-        if (alpha > 128) {
-            alpha = 128;
-        }
+        if (alpha > 128) { alpha = 128; }
         break;
     case 1:
         alpha = 128;
         break;
     case 2:
         ld->alpha -= 8;
-        if (ld->alpha < 0) {
-            ld->alpha = 0;
-        }
+        if (ld->alpha < 0) { ld->alpha = 0; }
         break;
     }
 

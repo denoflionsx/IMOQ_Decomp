@@ -1573,6 +1573,12 @@ match, preserving the ordinary IDs, allocation, lifetime, vector copies and
 rotation conversion. Relative source-line spacing still differs; only
 line-table sections change.
 
+`ccLoadDisp::allDisp` keeps its upper and lower alpha clamps with their
+guards. All thirty-four retail row addresses match, preserving the eight-step
+fades, the distinct `alpha` and `ld->alpha` accesses, stream checks and mask
+packet setup. Relative source-line spacing still differs; only line-table
+sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
