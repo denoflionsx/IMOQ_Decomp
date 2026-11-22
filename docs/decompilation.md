@@ -4061,6 +4061,13 @@ Type-entry and full-definition LCS decrease to 9,789 and 9,761;
 variable-owned type LCS and exact-position counts decrease to 2,225 and 475.
 Other debug comparison metrics remain unchanged.
 
+`WORLD::SetKeyObject` reproduces all 32 retail row addresses with
+cuddled terrain-selection `else if` arms and a short final free-area break
+guard. The separated layout adds rows at the later tests and branch.
+The terrain-query order, 300-attempt limit, and object setup remain unchanged.
+All 40 compiler-only functions remain exact, and only line-table sections
+change. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
