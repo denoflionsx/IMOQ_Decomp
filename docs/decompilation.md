@@ -3516,6 +3516,12 @@ default adds no row, while the empty-arm `if` inferred by m2c changes native
 instructions; retain the existing switch. Only debug sections change, and all
 project-wide debug comparison metrics remain unchanged.
 
+`ccThEvent` reproduces all 72 retail row addresses with a separate forced-game-
+over check, the filtered event-group loop containing one unbraced `if` body,
+and a short menu-pointer guard nested in the hack-state check. Only line tables
+and five private literal numbers advancing by two change; instructions, data,
+function attributes, and other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

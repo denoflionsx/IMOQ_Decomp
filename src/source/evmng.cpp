@@ -7408,8 +7408,10 @@ void ccThEvent(ccTscb* tscb)
         ClearOperateState(eventMng);
         ClearAreaCodeSet(eventMng);
         tscb->Breath(1);
-        if (game->status == 5 && eventMng->enablePhase >= 4 && compulsionGameOver) {
-            continue;
+        if (game->status == 5 && eventMng->enablePhase >= 4) {
+            if (compulsionGameOver) {
+                continue;
+            }
         }
 
         if (game->GetStatus() == 5 && !game->gameCntStop && eventMng->enablePhase >= 4) {
@@ -7469,11 +7471,10 @@ void ccThEvent(ccTscb* tscb)
             }
 
             if (m) {
-                for (grp = 400; grp < 500; grp++) {
+                for (grp = 400; grp < 500; grp++)
                     if (grp < 407 || grp >= 411 || m != 2) {
                         eventSub(grp);
                     }
-                }
             }
         }
 
@@ -7491,8 +7492,8 @@ void ccThEvent(ccTscb* tscb)
             }
             break;
         case 4:
-            if (worldman->hackFlag == 3 && ccMenu) {
-                ccMenu->interNoiz = 1;
+            if (worldman->hackFlag == 3) {
+                if (ccMenu) ccMenu->interNoiz = 1;
             }
 
             SetEnablePhase(eventMng, 5);
