@@ -8462,17 +8462,11 @@ int ccAI::CheckSchedule()
 
     m = sysMsg.id;
     n = CheckHealingSchedule();
-    if (n) {
-        return n;
-    }
+    if (n) { return n; }
 
-    if (ccAISys->SearchMessage(0x60000, m)) {
-        return 0x60000;
-    }
+    if (ccAISys->SearchMessage(0x60000, m)) { return 0x60000; }
 
-    if (ccAISys->SearchMessage(0x70000, m)) {
-        return 0x70000;
-    }
+    if (ccAISys->SearchMessage(0x70000, m)) { return 0x70000; }
 
     return 0;
 }

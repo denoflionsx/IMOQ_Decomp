@@ -1691,6 +1691,11 @@ guards. All nine retail row addresses match, preserving both world calls,
 the `else if`, town and dungeon dispatch, arguments and zero fallback.
 Relative source-line spacing still differs; only line-table sections change.
 
+`ccAI::CheckSchedule` keeps all three result returns with their
+guards. All nine retail row addresses match, preserving `m` and `n`, healing
+priority, both message-search APIs and order, and the zero fallback. Relative
+source-line spacing still differs; only line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
