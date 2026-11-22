@@ -3647,9 +3647,7 @@ void ccAI::AttackTarget(ccChar* target)
     if (!bp->condition.confusion && !bp->condition.charm) {
         if (targetPtr && (targetPtr->base->type & 0x0700000F)) {
             targetFlag = 0;
-            if (bp->skillID == 1) {
-                StopNormalAttack();
-            }
+            if (bp->skillID == 1) StopNormalAttack();
 
             return;
         }
@@ -3657,9 +3655,7 @@ void ccAI::AttackTarget(ccChar* target)
     else if (bp->condition.charm) {
         if (targetPtr && (targetPtr->base->type & 0xE0)) {
             targetFlag = 0;
-            if (bp->skillID == 1) {
-                StopNormalAttack();
-            }
+            if (bp->skillID == 1) StopNormalAttack();
 
             return;
         }
@@ -3677,9 +3673,7 @@ void ccAI::AttackTarget(ccChar* target)
             followSW = 1;
             targetFlag = 0;
             targetPtr = 0;
-            if (bp->CheckAction(0)) {
-                bp->targetChar = 0;
-            }
+            if (bp->CheckAction(0)) bp->targetChar = 0;
 
             return;
         }
@@ -3692,8 +3686,7 @@ void ccAI::AttackTarget(ccChar* target)
         FollowBeacon();
         if (DistanceToTarget(target) <= 150.0f) {
             navi.finishFlag = 1;
-        }
-        else if (count % 90 == 0) {
+        } else if (count % 90 == 0) {
             sceVu0CopyVector(a, target->pos);
             if (CheckGoalBeaconPos(a)) {
                 navi.finishFlag = 1;
@@ -3703,8 +3696,7 @@ void ccAI::AttackTarget(ccChar* target)
 
     if (bp->base->type & 1) {
         ((ccPlayer*)bodyPtr)->Attack(target, strategy);
-    }
-    else if (bp->base->type & 4) {
+    } else if (bp->base->type & 4) {
         ((ccFellow*)bodyPtr)->Attack(target, strategy);
     }
 }

@@ -4498,6 +4498,16 @@ compiler-only functions, instructions, data, relocations, and raw symbol entries
 remain exact; only line tables and one compiler-private number change.
 Other debug comparison metrics remain unchanged.
 
+`ccAI::AttackTarget` reproduces all 39 retail row addresses with short
+normal-attack-stop and target-clear guards, plus cuddled beacon-retry and
+fellow-attack `else if` arms. These remove five extra action and branch rows.
+Confusion/charm target rules, party return commands, delayed-message order,
+virtual action checks, navigation, distance tests, and player/fellow attack
+dispatch remain unchanged. All 170 compiler-only functions remain exact, and
+only debug sections change. Type-entry and full-definition exact-position
+counts each decrease by one, to 1,519 and 1,514; other debug comparison metrics
+remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
