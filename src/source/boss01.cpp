@@ -269,7 +269,8 @@ void ccBoss01::Affect()
         }
         break;
     case 21:
-        HP = maxHP = 4500;
+        maxHP = 4500;
+        HP = 4500;
         break;
     }
 }

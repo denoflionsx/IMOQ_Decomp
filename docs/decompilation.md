@@ -3902,6 +3902,12 @@ exact; three compiler-private numbers change. Type-entry and full-definition
 exact-position counts increase to 1,518 and 1,514. Other debug comparison
 metrics remain unchanged.
 
+`ccBoss01::Affect` reproduces all 14 retail row addresses with separate
+`maxHP = 4500;` and `HP = 4500;` statements in the drain case. The chained
+assignment preserves the stores but omits the current-HP store's row.
+All 26 compiler-only functions remain exact, and only debug sections change.
+Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
