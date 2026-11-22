@@ -350,14 +350,12 @@ ccBoss::ccBoss()
     patIndex = 0;
     patNum = 13;
     menuForbid = 0;
-    sceVu0CopyVector(dashPos, pos);
-    sceVu0CopyVector(dashPrevPos, pos);
+    sceVu0CopyVector(dashPos, pos); sceVu0CopyVector(dashPrevPos, pos);
     m_bEraseTarget = 0;
     m_bBodyHitOnErase = 0;
     ClearVector(actPos);
     ClearVector(actDirc);
-    bReserveForbidMenu = 0;
-    bReserveForbidChatExcept = 0;
+    bReserveForbidMenu = 0; bReserveForbidChatExcept = 0;
 }
 
 ccBoss::~ccBoss()
@@ -406,9 +404,8 @@ void ccBoss::Main()
         if (lockPlayer) {
             for (i = 0; i < 3; i++) {
                 ch = ccPartyManager.GetMemberChar(i);
-                if (ccCheckTarget(ch)) {
+                if (ccCheckTarget(ch))
                     ch->EntryAffect(this, 5, 0x7FFF, 0, 0);
-                }
             }
 
             if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
@@ -417,15 +414,13 @@ void ccBoss::Main()
                     ccMenu->forbidChatExcept = 1;
                 }
 
-                bReserveForbidMenu = 0;
-                bReserveForbidChatExcept = 0;
+                bReserveForbidMenu = 0; bReserveForbidChatExcept = 0;
             }
         }
         else if ((bReserveForbidMenu == -1 ? 1 : 0) && ccMenu->CheckMenuType() == -1) {
             ccMenu->forbid = 0;
             ccMenu->forbidChatExcept = 0;
-            bReserveForbidMenu = 0;
-            bReserveForbidChatExcept = 0;
+            bReserveForbidMenu = 0; bReserveForbidChatExcept = 0;
         }
 
         Move();
@@ -433,9 +428,7 @@ void ccBoss::Main()
             bossCam->CamMain();
         }
 
-        if (stageSW) {
-            DrawStageEffect();
-        }
+        if (stageSW) DrawStageEffect();
 
         if (drawSW) {
             PreDrawAnm();
@@ -479,74 +472,79 @@ void ccBoss::Affect()
     signed short mhp;
     signed short p0;
 
-    if (affectType == 21 || (actForbid != 2 && !lockPlayer)) {
-        hp = HP;
-        mhp = GetMaxHP();
-        p0 = GetAffectParam(0);
-        switch (affectType) {
-        case 1:
-        case 3:
-            if (!checkPartyAnnihilation() && !compulsionGameOver) {
-                ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
-                if (p0 >= 0) {
-                    ccHitMarkDisp(this, GetAffectPerson());
-                    if (cheatHP) {
-                        hp -= p0 / 10;
-                        if (hp < mhp / 2) {
-                            hp = mhp / 2;
-                        }
-                    }
-                    else {
-                        hp -= p0;
-                    }
-
-                    if (hp <= 0) {
-                        hp = 0;
-                        ccClearSpcCondition();
-                        ClearCondition();
-                        ChangeAction(14, 2, 4);
-                    }
-                    else if (affectType == 1) {
-                        ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 4);
-                    }
-
-                    HP = hp;
-                }
-            }
-            break;
-        case 7:
-        case 9:
-            ccEntryFlyFontNew(20, p0, pos, this, 1.0f, 1.0f);
-            hp += p0;
-            if (hp > mhp) {
-                hp = mhp;
-            }
-
-            HP = hp;
-            break;
-        case 13:
-            ChangeAction(11, 2, 4);
-            affectType = 0;
-            break;
-        case 21:
-            maxHP = HP = mhp / 10;
-            ((ccBossParam*)personality)->SetPP(-1);
-            ((ccBossParam*)personality)->PPcount = 0;
-            break;
-        case 5:
-            stop = 1;
-            break;
-        case 6:
-            stop = 0;
-            break;
-        case 2:
-        case 4:
-        case 8:
-        case 10:
-        case 20:
-        case 0:
-            break;
+    if (affectType != 21) {
+        if (actForbid == 2) {
+            return;
         }
+
+        if (lockPlayer) {
+            return;
+        }
+    }
+
+    hp = HP;
+    mhp = GetMaxHP();
+    p0 = GetAffectParam(0);
+    switch (affectType) {
+    case 1:
+    case 3:
+        if (!checkPartyAnnihilation() && !compulsionGameOver) {
+            ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
+            if (p0 >= 0) {
+                ccHitMarkDisp(this, GetAffectPerson());
+                if (cheatHP) {
+                    hp -= p0 / 10;
+                    if (hp < mhp / 2) hp = mhp / 2;
+                }
+                else {
+                    hp -= p0;
+                }
+
+                if (hp <= 0) {
+                    hp = 0;
+                    ccClearSpcCondition();
+                    ClearCondition();
+                    ChangeAction(14, 2, 4);
+                }
+                else if (affectType == 1) {
+                    ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 4);
+                }
+
+                HP = hp;
+            }
+        }
+        break;
+    case 7:
+    case 9:
+        ccEntryFlyFontNew(20, p0, pos, this, 1.0f, 1.0f);
+        hp += p0;
+        if (hp > mhp) hp = mhp;
+
+        HP = hp;
+        break;
+    case 13:
+        ChangeAction(11, 2, 4);
+        affectType = 0;
+        break;
+    case 21:
+        HP = mhp / 10;
+        maxHP = mhp / 10;
+        ((ccBossParam*)personality)->SetPP(-1);
+        ((ccBossParam*)personality)->PPcount = 0;
+        break;
+    case 5:
+        stop = 1;
+        break;
+    case 6:
+        stop = 0;
+        break;
+    case 2:
+    case 4:
+    case 8:
+    case 10:
+    case 20:
+    case 0:
+        break;
     }
 }
 
@@ -1319,7 +1317,7 @@ void ccBoss::InitBossCamera(float height, float depth)
     }
 
     bossCam = new ccBossCam(v, &pos);
-    bossCamSW = 1; if (bossCam) { changeCamera(2); }
+    bossCamSW = 1; if (bossCam) changeCamera(2);
 
     ccIBossEff::cmn_bossCam = bossCam;
 }
@@ -1558,14 +1556,11 @@ static int _ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* sk
         return 0;
     }
 
-    rType = skillParam->type;
-    halfDmgFlag = rType & 0x8000;
+    rType = skillParam->type; halfDmgFlag = rType & 0x8000;
     range = skillParam->targetRange;
-    if (range >= 0.0f) {
-        if (!ccCheckTarget(target) || target->condition.dead) {
-            ccSys->spadAdrs = (upointer)s;
-            return 0;
-        }
+    if (range >= 0.0f && (!ccCheckTarget(target) || target->condition.dead)) {
+        ccSys->spadAdrs = (upointer)s;
+        return 0;
     }
 
     if (range > 0.0f) {
@@ -1574,25 +1569,26 @@ static int _ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* sk
         sceVu0CopyVector(s->pos0, target->posP);
         for (i = 0; i < 3; i++) {
             cmnd = ccPartyManager.GetMemberChar(i);
-            if (ccCheckTarget(cmnd) && !cmnd->condition.dead) {
-                sceVu0CopyVector(s->pos1, cmnd->posP);
-                sceVu0SubVector(s->pos1, s->pos1, s->pos0);
-                s->pos1[2] = 0.0f;
-                s->pos1[3] = 1.0f;
-                s->dist = DistXY(s->pos1, cmnd->base);
-                if (s->dist <= range) {
-                    damage = attacker->CalcBattleDamage(cmnd, skillParam, 1.0f, -1);
-                    if (halfDmgFlag && target != cmnd) {
-                        damage *= 0.5f;
-                    }
+            if (!ccCheckTarget(cmnd))
+                continue;
 
-                    cmnd->EntryAffect(attacker, 1, damage, 0, 0);
-                    result++;
-                }
+            if (cmnd->condition.dead)
+                continue;
+
+            sceVu0CopyVector(s->pos1, cmnd->posP);
+            sceVu0SubVector(s->pos1, s->pos1, s->pos0);
+            s->pos1[2] = 0.0f;
+            s->pos1[3] = 1.0f;
+            s->dist = DistXY(s->pos1, cmnd->base);
+            if (s->dist <= range) {
+                damage = attacker->CalcBattleDamage(cmnd, skillParam, 1.0f, -1);
+                if (halfDmgFlag && target != cmnd) damage *= 0.5f;
+
+                cmnd->EntryAffect(attacker, 1, damage, 0, 0);
+                result++;
             }
         }
-    }
-    else if (range < 0.0f) {
+    } else if (range < 0.0f) {
         int i;
 
         for (i = 0; i < 3; i++) {
@@ -1605,8 +1601,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* sk
         }
     }
     else {
-        damage = attacker->CalcBattleDamage(target, skillParam, 1.0f, -1);
-        target->EntryAffect(attacker, 1, damage, 0, 0);
+        target->EntryAffect(attacker, 1, attacker->CalcBattleDamage(target, skillParam, 1.0f, -1), 0, 0);
         result = 1;
     }
 
@@ -1639,37 +1634,35 @@ static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skill
     halfDmgFlag = skillParam->type & 0x8000;
     rType = skillParam->type & 0x2000;
     range = skillParam->targetRange;
-    if (rType) {
-        sceVu0CopyVector(s->pos0, attacker->posP);
-    }
-    else {
+    if (rType) sceVu0CopyVector(s->pos0, attacker->posP);
+    else
         ccTransPosW2P(s->pos0, tPos);
-    }
 
     if (range > 0.0f) {
         int i;
 
         for (i = 0; i < 3; i++) {
             cmnd = ccPartyManager.GetMemberChar(i);
-            if (ccCheckTarget(cmnd) && !cmnd->condition.dead) {
-                sceVu0CopyVector(s->pos1, cmnd->posP);
-                sceVu0SubVector(s->pos1, s->pos1, s->pos0);
-                s->pos1[2] = 0.0f;
-                s->pos1[3] = 1.0f;
-                s->dist = DistXY(s->pos1, cmnd->base);
-                if (s->dist <= range) {
-                    damage = attacker->CalcBattleDamage(cmnd, skillParam, 1.0f, -1);
-                    if (halfDmgFlag) {
-                        damage *= 0.5f;
-                    }
+            if (!ccCheckTarget(cmnd))
+                continue;
 
-                    cmnd->EntryAffect(attacker, 1, damage, 0, 0);
-                    result++;
-                }
+            if (cmnd->condition.dead)
+                continue;
+
+            sceVu0CopyVector(s->pos1, cmnd->posP);
+            sceVu0SubVector(s->pos1, s->pos1, s->pos0);
+            s->pos1[2] = 0.0f;
+            s->pos1[3] = 1.0f;
+            s->dist = DistXY(s->pos1, cmnd->base);
+            if (s->dist <= range) {
+                damage = attacker->CalcBattleDamage(cmnd, skillParam, 1.0f, -1);
+                if (halfDmgFlag) damage *= 0.5f;
+
+                cmnd->EntryAffect(attacker, 1, damage, 0, 0);
+                result++;
             }
         }
-    }
-    else if (range < 0.0f) {
+    } else if (range < 0.0f) {
         int i;
 
         for (i = 0; i < 3; i++) {

@@ -5632,16 +5632,52 @@ template before storing the arguments, and all five retail row addresses match.
 Relative source-line spacing still differs.
 
 `ccBoss::InitBossCamera` enables the new boss camera and makes its guarded
-camera switch on one line. All eleven retail row addresses match, preserving the
-camera replacement and the effect-camera pointer. Relative source-line spacing
-still differs.
+camera switch on one line: retail has one row from the enable store through the
+`changeCamera` call. All eleven retail row addresses match, preserving the camera
+replacement and the effect-camera pointer. Relative source-line spacing still
+differs.
 
 `ccBoss::LockPlayer` sets both reserved menu-lock fields on one line, as
-`ccNavi::SetBeacon` does for its paired counters. All five retail row addresses
-match; relative source-line spacing still differs. Across these five functions
-native sections and data verification are unchanged. In `boss.cpp`, two more type
-entries and definitions keep their retail index and one more variable-owned type
-is in relative order; other type-order metrics are unchanged.
+`ccNavi::SetBeacon` does for its paired counters; retail has one row for both
+stores. All five retail row addresses match; relative source-line spacing still
+differs. Across these five functions native sections and data verification are
+unchanged. In `boss.cpp`, two more type entries and definitions keep their retail
+index and one more variable-owned type is in relative order; other type-order
+metrics are unchanged.
+
+`ccBoss::Main` makes the party-lock affect call an unbraced two-line `if` inside
+its loop, so the increment shares the call's row as in retail. Both branches
+clear the two reserved menu-lock fields on one line, matching retail's single row
+for each pair and `LockPlayer`'s layout, and the stage-effect call shares its
+guard's line. All 45 retail row addresses match; relative source-line spacing
+still differs.
+
+`ccBoss::ccBoss` copies the boss position into `dashPos` and `dashPrevPos` on one
+line and clears both reserved menu-lock fields on one line; retail has one row for
+each pair. All 52 retail row addresses match; relative source-line spacing still
+differs.
+
+`ccBoss::Affect` rejects locked actions with the nested early returns that
+`ccBoss01::Affect` already uses, which give the affect-type, action-lock and
+player-lock tests their own retail rows. Both HP clamps share their guards' lines.
+Case 21 stores `mhp / 10` to `HP` and then to `maxHP` as two statements: retail
+has a row at the second store, and copying `HP` instead reloads it. All 45 retail
+row addresses match; relative source-line spacing still differs.
+
+The character-target `_ccBossSkillDamage` reads the skill type and derives
+`halfDmgFlag` on one line (retail has one row for both, and records `rType`),
+folds the non-negative-range target check into one condition, and skips
+unusable party members in the area loop with two `continue` guards, which retail
+gives separate rows. The half-damage scaling shares its guard's line, and the
+single-target branch passes the damage call directly to `EntryAffect`, whose
+`short` parameter performs the same truncation. The area branch's `else if`
+shares the closing brace's line; retail has no row at that test. All 44 retail
+row addresses match. The position-based overload uses the same `continue` guards,
+half-damage line and `} else if`, and keeps the attacker-origin copy on its
+guard's line, reproducing all 42 retail row addresses. Relative source-line
+spacing still differs in both. Across these five functions only line-table
+sections change; native sections, data verification and type-order metrics are
+unchanged.
 
 The position-based `ccBossSkillDamage` wrapper keeps the guarded
 `EraseCmndTarget` call on one row. Its eight retail row addresses match,
