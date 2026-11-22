@@ -3608,6 +3608,12 @@ as in `ccBoss07::OnThinkReturn`. Only debug sections change. Type-entry
 and full-definition exact-position counts decrease to 1,518 and 1,512;
 instructions, data, function attributes, and other debug metrics remain unchanged.
 
+`ccBossEffMeteoSworm` construction retains all 46 retail row addresses
+with the meteor pointer advanced after its padding initialization and only
+the index increment in the `for` clause. One extra row remains at the squared
+light-range assignment. All 214 compiler-only functions remain exact, and
+only debug sections change. Aggregate debug comparison metrics are unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

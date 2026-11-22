@@ -3531,7 +3531,7 @@ ccBossEffMeteoSworm::ccBossEffMeteoSworm(float* sp, float* ep, int n, float radi
     m_meteoNum = n;
     m_meteoTbl = meteo;
     m_syncPos = syncPos;
-    for (i = 0; i < n - 1; meteo++, i++) {
+    for (i = 0; i < n - 1; i++) {
         ccTransPosW2P(posP, sp);
         ccTransPosW2P(tposP, ep);
         sceVu0UnitMatrix(mat);
@@ -3549,6 +3549,7 @@ ccBossEffMeteoSworm::ccBossEffMeteoSworm(float* sp, float* ep, int n, float radi
         meteo->enabled = 0;
         meteo->bSEOn = 0;
         meteo->pad = 0;
+        meteo++;
     }
 
     meteo->meteo.Init(sp, ep, v, 0, 3.0f);
