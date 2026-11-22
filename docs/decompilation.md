@@ -1969,6 +1969,16 @@ addresses match, preserving `sw`, its distinct flags, flash sequence and
 start-mode assignment. Relative source-line spacing still differs; native
 sections remain unchanged.
 
+`ccThDfCompDelete` writes its null guard, `Delete` call and deletion on one line:
+retail has one row at the test (+0x10) that covers both calls (+0x18, +0x20). All five
+retail row addresses match.
+
+`ccDfComp::Main` reads `m_n2` and derives the fade-out start on one line (retail's row at
++0x14 covers the subtraction at +0x18), assigns `cou0` inside the first test, as
+`mailer.cpp` and `webnews.cpp` do (one row at +0x1c through the compare at +0x20), and
+cuddles the `} else if` and `} else` of the fade branches (no rows at +0x78 or at the
+closing braces). All 45 retail row addresses match; native sections remain unchanged.
+
 `ccBossKyvia04::Think` keeps the animation-counter reset and Kyvia
 fight-pattern call with their guards. All fifteen retail row addresses match,
 preserving wall setup, disc and death checks, state dispatch, the alternate

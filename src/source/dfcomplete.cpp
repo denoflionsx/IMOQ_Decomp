@@ -12,10 +12,7 @@ static void ccThDfCompDelete(void* data)
     ccDfComp* deldata;
 
     deldata = (ccDfComp*)data;
-    if (deldata) {
-        deldata->Delete();
-        delete deldata;
-    }
+    if (deldata) { deldata->Delete(); delete deldata; }
 }
 
 void ccThDfComp(ccTscb* tscb)
@@ -44,17 +41,13 @@ int ccDfComp::Main()
     float xo;
     int i;
 
-    cou1 = m_n2;
-    EndCou = cou1 - 15;
-    cou0 = m_n0;
-    if (cou0 > 5) {
+    cou1 = m_n2; EndCou = cou1 - 15;
+    if ((cou0 = m_n0) > 5) {
         if (m_n0 > EndCou) {
             m_n1 = (m_n2 - m_n0) * 96 / 15;
-        }
-        else if (m_n0 > 15) {
+        } else if (m_n0 > 15) {
             m_n1 = 96;
-        }
-        else {
+        } else {
             m_n1 = (m_n0 - 5) * 96 / 10;
         }
 
