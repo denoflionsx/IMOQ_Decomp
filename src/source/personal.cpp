@@ -7987,9 +7987,7 @@ int ccSkillDamageValue(ccChar* cp, ccChar* tp, int sid)
     dmgRate = 1.0f;
     SkillDamageValueAttributeCritical = 0;
     SkillDamageValueAttributeGuard = 0;
-    if (ccCheckTarget(tp) == 0 || tp->condition.dead) {
-        return 0;
-    }
+    if (ccCheckTarget(tp) == 0 || tp->condition.dead) return 0;
 
     if ((cp->base->type & 5) && (tp->base->type & 0xE0)) {
         atr = ccSkillAttributeCheck(sid);
@@ -7997,8 +7995,7 @@ int ccSkillDamageValue(ccChar* cp, ccChar* tp, int sid)
             if (atr == tp->CheckCharAttribute(1)) {
                 dmgRate = 2.0f;
                 SkillDamageValueAttributeCritical = 1;
-            }
-            else if (atr == tp->CheckCharAttribute(0)) {
+            } else if (atr == tp->CheckCharAttribute(0)) {
                 SkillDamageValueAttributeGuard = 1;
             }
         }
@@ -8012,27 +8009,23 @@ int ccSkillDamageValue(ccChar* cp, ccChar* tp, int sid)
         case 0:
             if (tt & 0x400) {
                 dmg *= 4;
-            }
-            else if (tt & 0x800) {
+            } else if (tt & 0x800) {
                 dmg *= 6;
-            }
-            else if (tt & 0x1000) {
+            } else if (tt & 0x1000) {
                 dmg *= 16;
             }
             break;
         case 1:
             if (tt & 0x400) {
                 dmg *= 2;
-            }
-            else if (tt & 0x1000) {
+            } else if (tt & 0x1000) {
                 dmg *= 4;
             }
             break;
         case 2:
             if (tt & 0x800) {
                 dmg *= 3;
-            }
-            else if (tt & 0x1000) {
+            } else if (tt & 0x1000) {
                 dmg *= 3;
             }
             break;
@@ -8044,17 +8037,14 @@ int ccSkillDamageValue(ccChar* cp, ccChar* tp, int sid)
         case 4:
             if (tt & 0x400) {
                 dmg *= 3;
-            }
-            else if (tt & 0x800) {
+            } else if (tt & 0x800) {
                 dmg *= 4;
-            }
-            else if (tt & 0x1000) {
+            } else if (tt & 0x1000) {
                 dmg *= 2;
             }
             break;
         }
-    }
-    else if (tt & 2) {
+    } else if (tt & 2) {
         switch (sid) {
         case 194:
         case 195:

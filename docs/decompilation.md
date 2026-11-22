@@ -4854,6 +4854,19 @@ one. After integrating the concurrent animation-controller recovery, 3,507 of
 1,523/1,518. Other top-level metrics remain unchanged from the preceding
 verified contribution.
 
+`ccSkillDamageValue` reproduces all 66 retail row addresses with a short
+invalid/dead-target return and cuddled attribute, job-multiplier, and magic-type
+`else if` arms. These remove
++0x5c/+0xdc/+0x198/+0x1b8/+0x1e8/+0x21c/+0x26c/+0x284/+0x29c. Attribute
+critical/guard flags, damage-rate selection, base-damage calculation, job masks,
+multiplier priority, skill-ID cases, and arithmetic remain unchanged. All 170
+compiler-only functions, native sections, relocations, raw symbol entries,
+private names, and this function's complete retail local records remain exact;
+only debug sections change. Row-PC agreement rises to 3,508 of 4,397 tables.
+Type-entry and full-definition LCS each increase by one, to 9,785 and 9,758;
+exact-position counts each increase by two, to 1,525 and 1,520. Every other
+top-level debug metric remains unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
