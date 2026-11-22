@@ -1797,6 +1797,12 @@ action and skill checks, target selection, distance calculation and distinct
 zero/-1 results. Relative source-line spacing still differs; only line-table
 sections change.
 
+`ccMcPart::fade` keeps the three guarded RGB decrements and the alpha
+clamp with their conditions. All fourteen retail row addresses match,
+preserving the four-frame color cadence, post-incremented alpha comparison
+and packed color write. Relative source-line spacing still differs; native
+sections remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

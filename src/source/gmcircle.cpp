@@ -129,22 +129,14 @@ void ccMcPart::fade()
     b = (lcol >> 16) & 0xFF;
     a = (lcol >> 24) & 0xFF;
     if ((cnt & 3) == 0) {
-        if (r) {
-            r--;
-        }
+        if (r) r--;
 
-        if (g) {
-            g--;
-        }
+        if (g) g--;
 
-        if (b) {
-            b--;
-        }
+        if (b) b--;
     }
 
-    if (a++ > 0xFF) {
-        a = 0xFF;
-    }
+    if (a++ > 0xFF) a = 0xFF;
 
     lcol = (a << 24) | (b << 16) | (g << 8) | r;
     eff->color = lcol;
