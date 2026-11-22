@@ -4556,6 +4556,22 @@ Row-PC agreement rises to 3,444 of 4,397 tables. Type-entry and full-definition
 exact-position counts each decrease by one, to 1,519 and 1,514; every other
 top-level debug comparison metric remains unchanged.
 
+`ccAI::ChatMessageAttack` reproduces all 33 retail row addresses with
+separate skill/type and attribute-validity guards, short attack-counter and
+minimum-damage clamps, and a cuddled fatal/small-damage `else if`. The nested
+guards recover +0x78/+0xa8; the clamps and branch layout remove
++0x50/+0x148/+0x230. The other random-choice `else if` arms retain their
+separate lines. Negative-damage rejection, counter cycling, party gating,
+attribute-guard suppression, HP-derived thresholds, random-call order, message
+selection, and return behavior remain unchanged. All 170 compiler-only
+functions, native sections, relocations, and raw symbol entries remain exact.
+Only debug sections and six compiler-private numbers change, and the data
+audit passes. After integrating the concurrent list-node destructor recovery,
+row-PC agreement rises to 3,446 of 4,397 tables. The attack-message change
+reduces type-entry and full-definition LCS by one, to 9,784 and 9,758; their
+exact-position counts each decrease by one, to 1,524 and 1,519. Every other
+top-level debug comparison metric remains unchanged from that upstream state.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

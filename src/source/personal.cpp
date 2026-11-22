@@ -7048,17 +7048,19 @@ void ccAI::ChatMessageAttack(ccChar* tp, int dmg, int sid)
         return;
     }
 
-    if (++atkMsgCnt > 2) {
-        atkMsgCnt = 0;
-    }
+    if (++atkMsgCnt > 2) atkMsgCnt = 0;
 
     if (bp->partyFlag == 1) {
-        if (sid > 1 && (tp->base->type & 0xE0)) {
-            atr = ccSkillAttributeCheck(sid);
-            if (atr != -1 && atkMsgCnt >= 0 && dmg == 0 && atr == tp->CheckCharAttribute(0)) {
-                ChatMessageAttributeGuard(atr);
-                atkMsgCnt = -3;
-                return;
+        if (sid > 1) {
+            if (tp->base->type & 0xE0) {
+                atr = ccSkillAttributeCheck(sid);
+                if (atr != -1) {
+                    if (atkMsgCnt >= 0 && dmg == 0 && atr == tp->CheckCharAttribute(0)) {
+                        ChatMessageAttributeGuard(atr);
+                        atkMsgCnt = -3;
+                        return;
+                    }
+                }
             }
         }
 
@@ -7066,16 +7068,13 @@ void ccAI::ChatMessageAttack(ccChar* tp, int dmg, int sid)
             max = tp->maxHP;
             fatal = max / 3;
             small = max / 100;
-            if (small <= 0) {
-                small = 1;
-            }
+            if (small <= 0) small = 1;
 
             if (dmg > fatal) {
                 if ((rand() >> 3) & 1) {
                     ChatMessage(attackFatalHitMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
                 }
-            }
-            else if (dmg < small && max > 30) {
+            } else if (dmg < small && max > 30) {
                 if (tp->base->type & 0xC0) {
                     if (!((rand() >> 3) & 3)) {
                         ChatMessage(attackSmallHitMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
