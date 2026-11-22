@@ -95,27 +95,19 @@ void ccFont::SetType(int t)
     switch (t) {
     case 1:
         SetSize(12, 16);
-        wu = 0;
-        wv = 0;
-        wi = 16;
+        SetTexPos(0, 0, 16);
         break;
     case 0:
         SetSize(8, 12);
-        wu = 0x800;
-        wv = 0xA80;
-        wi = 16;
+        SetTexPos(128, 168, 16);
         break;
     case 2:
         SetSize(10, 12);
-        wu = 0x800;
-        wv = 0x600;
-        wi = 12;
+        SetTexPos(128, 96, 12);
         break;
     case 3:
         SetSize(14, 16);
-        wu = 0xC00;
-        wv = 0;
-        wi = 4;
+        SetTexPos(192, 0, 4);
         break;
     }
 }
@@ -216,19 +208,18 @@ void ccKanji::Init(int l, int m)
     int scw;
     int sch;
 
-    sch = scw = 0; // UNUSED: for DWARF
+    sch = 0; // UNUSED: for DWARF
     SetPrim(m, 0);
     kt = 0;
     CopyTex(fontTex);
-    if (l > 3) {
-        l = 3;
-    }
+    if (l > 3) { l = 3; }
 
     tex0.TW = 7;
     tex0.TH = l + 4;
     tex0.TBW = tex0.TBW >> 1;
     stw = 1 << tex0.TW;
     sth = 1 << tex0.TH;
+    scw = 8; // UNUSED: for DWARF
     bltGrp = new ccBltGrp;
     biT = new ccBltData(0, tex0.PSM, stw, sth);
     bltGrp->AddBltInfo(biT);

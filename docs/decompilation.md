@@ -6016,6 +6016,19 @@ texture writes and keeps the negative-column assignment with its guard.
 character-width selection. All 30 retail row addresses match across these
 helpers, including the separator's relative source lines.
 
+`ccFont::SetType` also sets each type's texture origin and column count with
+`SetTexPos`: retail has one row per case for the three writes (+0x54, +0x88,
++0xc8, +0x104), between the `SetSize` and `break` rows. All 14 retail row
+addresses match.
+
+`ccKanji::Init` keeps the level clamp with its guard (`if (l > 3) { l = 3; }`,
+no row at +0x50). Retail starts a row at +0xf4 for the `li a0, 8` and another at
+the `operator new` call (+0xf8), so the size constant comes from an earlier
+statement: the dead `scw = 8;` feeds it, as common-subexpression elimination
+keeps a constant on the line of the variable it first fed. The store changes no
+code and keeps `scw`'s record; `sch` keeps its dead zero store. All 22 retail row
+addresses match.
+
 Both `ccStream::GetCCSAdrs` overloads and `GetCCSAdrsNE` return the matching
 stream on the comparison's source line. All three reproduce the retail row
 addresses, columns and relative lines. The name searches use `strcmp(...) == 0`,
