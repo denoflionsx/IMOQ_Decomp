@@ -5152,6 +5152,12 @@ and break into the loop condition changes native code. An empty-condition
 `for` loop preserves native code and debug attributes but retains the extra
 row at `+0x84`. Keep the existing `while (1)` loop and explicit exit test.
 
+`WORLD_MAN::RoomSelect` still omits the background-color store row at
+`+0x24`. Expanding `SetClearColor` into its background and framebuffer stores
+changes native register allocation; moving `bgcol = 0` into the helper's
+argument also changes native code and function debug attributes. Retain the
+separate local assignment and existing helper call.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
