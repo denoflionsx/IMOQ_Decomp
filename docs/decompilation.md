@@ -3968,6 +3968,14 @@ All 195 compiler-only functions, instructions, data, relocations, and raw
 symbol entries remain exact; 93 compiler-private numbers change. Full-definition
 LCS decreases to 9,763. Other debug comparison metrics remain unchanged.
 
+`ccGimBox::boxMain` reproduces all 59 retail row addresses with the
+non-battle guard enclosing the postincremented idle-counter test, and a
+short trap-type guard with its `invokeTrap` call. The separate idle test
+recovers the counter-load row; the short trap guard removes the extra call
+row. All nine compiler-only functions, instructions, data, relocations, and
+raw symbol entries remain exact; only line tables and one compiler-private
+number change. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

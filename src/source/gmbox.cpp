@@ -320,9 +320,11 @@ unsigned char ccGimBox::boxMain()
         case 1:
         case 2:
         case 3:
-            if (game->inBattle == 0 && actCnt++ > 900) {
-                actNum = 1;
-                actCnt = 0;
+            if (game->inBattle == 0) {
+                if (actCnt++ > 900) {
+                    actNum = 1;
+                    actCnt = 0;
+                }
             }
             break;
         case -1:
@@ -344,9 +346,7 @@ unsigned char ccGimBox::boxMain()
     case 2:
         switch (actCnt++) {
         case 0:
-            if (gimId == 1) {
-                invokeTrap();
-            }
+            if (gimId == 1) invokeTrap();
 
             deleteCmnd(1);
             if (entParam.param[1] != -1) {
