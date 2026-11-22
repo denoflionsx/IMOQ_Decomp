@@ -3462,6 +3462,12 @@ landmark lookup. The unsigned remainder emits the same mask instruction while
 preserving its own row; `randomize &= 3` folds that row into the lookup. Only
 the raw line table changes, preserving instructions, data, and debug records.
 
+`ccMenuCtrl::OpenMenu` reproduces all 20 retail row addresses with separate
+`menuNext = t` and `menu = t` assignments, as in `OpenMenuNWD`. Only debug
+sections change. Type-entry and full-definition LCS decrease by one to 9,794
+and 9,764; their exact-position counts increase by two to 1,518 and 1,512.
+Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

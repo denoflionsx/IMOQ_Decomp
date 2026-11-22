@@ -3110,7 +3110,8 @@ void ccMenuCtrl::StillOn()
 void ccMenuCtrl::OpenMenu(int t)
 {
     openReqNum = -1;
-    menu = menuNext = t;
+    menuNext = t;
+    menu = t;
     menuList[menu].prev = -1;
     menuStatus = 1;
     panelStatus = 3;
