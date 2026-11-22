@@ -3251,6 +3251,17 @@ Native sections and symbol entries remain unchanged; three private
 constants are renumbered, and data verification passes. All other top-level
 debug metrics remain unchanged.
 
+`ccCheckInAreaCmnd` follows matched nearest-person traversal with separate
+root setup, `while` tests, body-end advancement and nested death-state
+eligibility after the type/self filters. The first party lookup belongs
+in its nonnull guard; the secondary party traversal keeps separate type
+and root guards before starting at `cmndPcRoot->cmndLink`. All 73 retail
+row addresses match, preserving the skipped party head, negative-limit
+behavior, early returns and scratchpad restoration. Relative source-line
+spacing still differs. Native sections and symbol entries remain unchanged;
+three private constants are renumbered, and data verification passes. All
+other top-level debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

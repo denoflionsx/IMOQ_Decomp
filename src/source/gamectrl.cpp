@@ -1270,75 +1270,87 @@ static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
     s = (S*)ccSpadAlloc(sizeof(S));
     sceVu0CopyVector(s->pos0, ch->posP);
     if (type & 1) {
-        cmnd = ccPartyManager.memberChar[0];
-        if (cmnd) {
+        if ((cmnd = ccPartyManager.GetMemberChar(0)) != 0) {
             b = cmnd->base;
-            if (ccCheckTargetTypeId(b->type, b->id) && (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2))) {
-                sceVu0CopyVector(s->pos1, cmnd->posP);
-                s->pos1[0] -= s->pos0[0];
-                s->pos1[1] -= s->pos0[1];
-                s->pos1[2] = 0.0f;
-                s->pos1[3] = 1.0f;
-                GetVectorLength(s->dist, s->pos1);
-                if (lim < 0.0f || s->dist < lim) {
-                    ccSys->spadAdrs = (upointer)s;
-                    return 1;
+            if (ccCheckTargetTypeId(b->type, b->id)) {
+                if (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2)) {
+                    sceVu0CopyVector(s->pos1, cmnd->posP);
+                    s->pos1[0] -= s->pos0[0];
+                    s->pos1[1] -= s->pos0[1];
+                    s->pos1[2] = 0.0f;
+                    s->pos1[3] = 1.0f;
+                    GetVectorLength(s->dist, s->pos1);
+                    if (lim < 0.0f || s->dist < lim) {
+                        ccSys->spadAdrs = (upointer)s;
+                        return 1;
+                    }
                 }
             }
         }
     }
 
-    if ((type & 6) && cmndPcRoot) {
-        for (cmnd = cmndPcRoot->cmndLink; cmnd; cmnd = cmnd->cmndLink) {
-            b = cmnd->base;
-            if ((type & b->type) && cmnd != ch && (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2))) {
-                sceVu0CopyVector(s->pos1, cmnd->posP);
-                s->pos1[0] -= s->pos0[0];
-                s->pos1[1] -= s->pos0[1];
-                s->pos1[2] = 0.0f;
-                s->pos1[3] = 1.0f;
-                GetVectorLength(s->dist, s->pos1);
-                if (lim < 0.0f || s->dist < lim) {
-                    ccSys->spadAdrs = (upointer)s;
-                    return 1;
+    if (type & 6) {
+        if (cmndPcRoot) {
+            cmnd = cmndPcRoot->cmndLink;
+            while (cmnd) {
+                if ((type & (b = cmnd->base)->type) && cmnd != ch) {
+                    if (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2)) {
+                        sceVu0CopyVector(s->pos1, cmnd->posP);
+                        s->pos1[0] -= s->pos0[0];
+                        s->pos1[1] -= s->pos0[1];
+                        s->pos1[2] = 0.0f;
+                        s->pos1[3] = 1.0f;
+                        GetVectorLength(s->dist, s->pos1);
+                        if (lim < 0.0f || s->dist < lim) {
+                            ccSys->spadAdrs = (upointer)s;
+                            return 1;
+                        }
+                    }
                 }
+                cmnd = cmnd->cmndLink;
             }
         }
     }
 
     if (type & 0xE0) {
-        for (cmnd = cmndEneRoot; cmnd; cmnd = cmnd->cmndLink) {
-            b = cmnd->base;
-            if ((type & b->type) && cmnd != ch && (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2))) {
-                sceVu0CopyVector(s->pos1, cmnd->posP);
-                s->pos1[0] -= s->pos0[0];
-                s->pos1[1] -= s->pos0[1];
-                s->pos1[2] = 0.0f;
-                s->pos1[3] = 1.0f;
-                GetVectorLength(s->dist, s->pos1);
-                if (lim < 0.0f || s->dist < lim) {
-                    ccSys->spadAdrs = (upointer)s;
-                    return 1;
+        cmnd = cmndEneRoot;
+        while (cmnd) {
+            if ((type & (b = cmnd->base)->type) && cmnd != ch) {
+                if (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2)) {
+                    sceVu0CopyVector(s->pos1, cmnd->posP);
+                    s->pos1[0] -= s->pos0[0];
+                    s->pos1[1] -= s->pos0[1];
+                    s->pos1[2] = 0.0f;
+                    s->pos1[3] = 1.0f;
+                    GetVectorLength(s->dist, s->pos1);
+                    if (lim < 0.0f || s->dist < lim) {
+                        ccSys->spadAdrs = (upointer)s;
+                        return 1;
+                    }
                 }
             }
+            cmnd = cmnd->cmndLink;
         }
     }
 
     if (type & ~0xE7) {
-        for (cmnd = cmndObjRoot; cmnd; cmnd = cmnd->cmndLink) {
-            b = cmnd->base;
-            if ((type & b->type) && cmnd != ch && (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2))) {
-                sceVu0CopyVector(s->pos1, cmnd->posP);
-                s->pos1[0] -= s->pos0[0];
-                s->pos1[1] -= s->pos0[1];
-                s->pos1[2] = 0.0f;
-                s->pos1[3] = 1.0f;
-                GetVectorLength(s->dist, s->pos1);
-                if (lim < 0.0f || s->dist < lim) {
-                    ccSys->spadAdrs = (upointer)s;
-                    return 1;
+        cmnd = cmndObjRoot;
+        while (cmnd) {
+            if ((type & (b = cmnd->base)->type) && cmnd != ch) {
+                if (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2)) {
+                    sceVu0CopyVector(s->pos1, cmnd->posP);
+                    s->pos1[0] -= s->pos0[0];
+                    s->pos1[1] -= s->pos0[1];
+                    s->pos1[2] = 0.0f;
+                    s->pos1[3] = 1.0f;
+                    GetVectorLength(s->dist, s->pos1);
+                    if (lim < 0.0f || s->dist < lim) {
+                        ccSys->spadAdrs = (upointer)s;
+                        return 1;
+                    }
                 }
             }
+            cmnd = cmnd->cmndLink;
         }
     }
 
