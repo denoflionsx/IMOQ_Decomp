@@ -2009,11 +2009,7 @@ int ccObjPartCreate0580::Ctrl()
     }
 
     time++;
-    if (time < timeEnd) {
-        return 0;
-    }
-
-    return 1;
+    return time < timeEnd ? 0 : 1;
 }
 
 int ccEffPart0580::Ctrl()

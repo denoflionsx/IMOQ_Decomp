@@ -4089,6 +4089,17 @@ queries, retry limit, tree object type, and grid storage remain unchanged.
 All 40 compiler-only functions remain exact, and only line-table sections
 change. Other debug comparison metrics remain unchanged.
 
+`ccObjPartCreate0580::Ctrl` retains all 44 retail row addresses with
+`return time < timeEnd ? 0 : 1` after the separate lifetime increment.
+The conditional return removes two extra return-path rows, leaving one
+extra at the comparison. Folding the increment into the expression changes
+native instructions. All 39 compiler-only functions, instructions, data,
+relocations, and raw symbol entries remain exact; only debug sections and
+92 compiler-private numbers change. Type-entry and definition LCS increase
+to 9,790 and 9,762, with exact-position counts of 1,517 and 1,512.
+Variable-owned type LCS and exact-position counts increase to 2,226 and 476.
+Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
