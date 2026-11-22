@@ -2951,6 +2951,18 @@ Relative source-line spacing still differs. Native sections remain unchanged.
 Both type-order subsequences decrease by one; other type metrics and
 declaration mappings remain unchanged.
 
+`ccSaveData::AddLvErosion` reuses `n` for the table result, scales `f` in a
+separate statement and then narrows it for the signed-short erosion update.
+Retail starts rows at the table lookup (+0x68), float scaling (+0x78) and
+conversion (+0x80). Both index clamps and the erosion cap share their guards
+with their stores, following matched clamp helpers. All ten retail row
+addresses, columns and relative source lines match. Keep the existing explicit
+`int` index cast: without it MWCC folds the five-element offset into the load
+and removes an instruction. Table values, clamp boundaries and conversion
+order are preserved; native sections remain unchanged. Both type-order
+subsequences increase by one; other type metrics and declaration mappings
+remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

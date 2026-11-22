@@ -2762,17 +2762,13 @@ void ccSaveData::AddLvErosion(int n, float f)
 {
     int erosionTbl[16] = { 7, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 20 };
 
-    if (n < -5) {
-        n = -5;
-    }
-    else if (n > 10) {
-        n = 10;
-    }
+    if (n < -5) n = -5;
+    else if (n > 10) n = 10;
 
-    erosion += static_cast<short>(static_cast<int>(f * erosionTbl[static_cast<int>(n + 5)]));
-    if (erosion > 100) {
-        erosion = 100;
-    }
+    n = erosionTbl[static_cast<int>(n + 5)];
+    f *= n;
+    erosion += static_cast<short>(static_cast<int>(f));
+    if (erosion > 100) erosion = 100;
 }
 
 void ccSaveData::SetTimeIdolRank(int r, char* n, char* t)
