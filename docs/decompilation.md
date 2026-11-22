@@ -1392,6 +1392,11 @@ sprite APIs. Relative source-line spacing remains different.
 HTML-flag guard. All 16 retail row addresses match, preserving news state,
 view setup and mask cleanup. Relative source-line spacing remains different;
 only line-table sections change in the compiler object.
+`Web_control::MainWebNews` keeps its empty-list cancellation assignment and
+optional list-length update with their guards. All twenty-two retail row
+addresses match, preserving the state transitions, list APIs and cleanup
+sequence. Relative source-line spacing remains different; native sections
+are unchanged.
 `ResWindow_Control` repeats its state-15 check at line 1548. Its inferred
 `SetMailStatus` helper retains the saved-data pointer after `A_Point` is read.
 

@@ -43,9 +43,7 @@ int Web_control::MainWebNews()
     switch (Webmode) {
     case 0:
         if (htmllist.size() == 0) {
-            if (ccSys->pad[0].push & saveData->assignPADcancel) {
-                Webmode = 4;
-            }
+            if (ccSys->pad[0].push & saveData->assignPADcancel) { Webmode = 4; }
 
             return 0;
         }
@@ -64,9 +62,7 @@ int Web_control::MainWebNews()
         break;
     case 4:
         if (KillFlg == 0) {
-            if (htmllist.size()) {
-                SetLength();
-            }
+            if (htmllist.size()) { SetLength(); }
 
             KillFlg++;
             break;
