@@ -27,64 +27,44 @@ void Data_Control::Main()
         if (!(m_Mask & 0x10)) {
             if (CurRepeat(0x1000)) {
                 m_CurNo--;
-                if (!(m_Mask & 8)) {
-                    ccSeOn(6);
-                }
+                if (!(m_Mask & 8)) ccSeOn(6);
             }
             else if (CurRepeat(0x4000)) {
                 m_CurNo++;
-                if (!(m_Mask & 8)) {
-                    ccSeOn(6);
-                }
+                if (!(m_Mask & 8)) ccSeOn(6);
             }
         }
     }
     else {
         if (CurRepeat(0x1000)) {
             m_dialog++;
-            if (!(m_Mask & 8)) {
-                ccSeOn(6);
-            }
+            if (!(m_Mask & 8)) ccSeOn(6);
         }
         else if (CurRepeat(0x4000)) {
             m_dialog--;
-            if (!(m_Mask & 8)) {
-                ccSeOn(6);
-            }
+            if (!(m_Mask & 8)) ccSeOn(6);
         }
     }
 
     if (!(m_Mask & 1)) {
         if (CurRepeat(saveData->assignPADok)) {
             m_SW = 1;
-            if (!(m_Mask & 4)) {
-                ccSeOn(4);
-            }
+            if (!(m_Mask & 4)) ccSeOn(4);
         }
         else if (CurRepeat(saveData->assignPADcancel)) {
             m_SW = -1;
-            if (!(m_Mask & 4)) {
-                ccSeOn(7);
-            }
+            if (!(m_Mask & 4)) ccSeOn(7);
         }
     }
 
     m_Mask = 0;
-    if (m_CurNo > m_Max) {
-        m_CurNo = m_Min;
-    }
+    if (m_CurNo > m_Max) m_CurNo = m_Min;
 
-    if (m_CurNo < m_Min) {
-        m_CurNo = m_Max;
-    }
+    if (m_CurNo < m_Min) m_CurNo = m_Max;
 
-    if (m_dialog > 1) {
-        m_dialog = 0;
-    }
+    if (m_dialog > 1) m_dialog = 0;
 
-    if (m_dialog < 0) {
-        m_dialog = 1;
-    }
+    if (m_dialog < 0) m_dialog = 1;
 }
 
 int Data_Control::Slot_Select()

@@ -1921,6 +1921,13 @@ conditions. All twenty-four retail row addresses match, preserving scalar
 and array delete forms, menu-window destruction, release order and resets.
 Relative source-line spacing still differs; native sections remain unchanged.
 
+`Data_Control::Main` keeps its six masked sound calls and four cursor/dialog
+corrections with their guards. All thirty-four retail row addresses match,
+preserving direction and confirm/cancel priority, mask handling, short-field
+writes and wrap limits. Native sections remain unchanged. Both type-order
+subsequences lose three entries, while definitions and references remain
+unchanged. Relative source-line spacing still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
