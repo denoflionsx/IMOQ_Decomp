@@ -195,21 +195,14 @@ int FIELD::CheckAreaHeight(int x, int y, int w, int h)
     int i;
     int j;
     int k;
-    float min;
-    float max;
+    float min = 65535.0f, max = -65535.0f;
 
-    min = 65535.0f;
-    max = -65535.0f;
     for (j = y * 2; j < (y + h) * 2; j++) {
         for (i = x * 2; i < (x + w) * 2; i++) {
             for (k = 0; k < 4; k++) {
-                if (quad[i][j].pos[k][2] > max) {
-                    max = quad[i][j].pos[k][2];
-                }
+                if (quad[i][j].pos[k][2] > max) max = quad[i][j].pos[k][2];
 
-                if (quad[i][j].pos[k][2] < min) {
-                    min = quad[i][j].pos[k][2];
-                }
+                if (quad[i][j].pos[k][2] < min) min = quad[i][j].pos[k][2];
             }
         }
     }

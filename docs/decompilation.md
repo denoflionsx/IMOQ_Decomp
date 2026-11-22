@@ -2422,6 +2422,12 @@ with one extra terrain-assignment row instead of four extras. Angle quantization
 distance calculations, respawn calls and terrain sampling are preserved. Only
 line-table sections change and all top-level comparison metrics remain unchanged.
 
+`FIELD::CheckAreaHeight` declares its two initial bounds together, in
+the original order, and keeps each bound update with its comparison. All twelve
+retail row addresses match, preserving the nested loops, vertex sampling and
+64-unit height threshold. Relative source-line spacing still differs. Only
+line-table sections change and all other comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
