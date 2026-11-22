@@ -21782,9 +21782,11 @@ void ccMenuCtrl::GtTownMenuDisp()
 
     ty = 0;
     for (i = 0; i < 5; i++) {
-        if ((saveData->townMoveFlag & (1 << i)) && i != game->town) {
-            townList[ty] = i;
-            ty++;
+        if (saveData->townMoveFlag & (1 << i)) {
+            if (i != game->town) {
+                townList[ty] = i;
+                ty++;
+            }
         }
     }
 

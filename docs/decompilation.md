@@ -3832,6 +3832,15 @@ index increment in the `for` clause. The early display-limit break still
 skips that advance. All 172 compiler-only functions remain exact, and only
 debug sections change. Other debug comparison metrics remain unchanged.
 
+`ccMenuCtrl::GtTownMenuDisp` reproduces all 23 retail row addresses
+with the unlocked-town guard enclosing a separate current-town exclusion.
+The sibling town-selection routine uses the same two tests and list-building
+order. All 172 compiler-only functions, instructions, data, relocations, and
+raw symbol entries remain exact; 105 compiler-private numbers increase by one.
+Type-entry and full-definition exact-position counts increase to 1,517 and
+1,513, while variable-owned type LCS decreases to 2,227. Other debug comparison
+metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
