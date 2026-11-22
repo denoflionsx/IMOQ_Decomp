@@ -442,9 +442,7 @@ int ccSndCmd(int command, spointer data)
     int sifCheck;
 
     rsize = 0;
-    if (ccSnd->loadFlag) {
-        return -1;
-    }
+    if (ccSnd->loadFlag) return -1;
 
     if (ccSnd->rpcCmd == 1) {
         return -1;
@@ -459,13 +457,9 @@ int ccSndCmd(int command, spointer data)
         mode = 0;
     }
 
-    if (command & 0x8000) {
-        rsize = 0x40;
-    }
+    if (command & 0x8000) rsize = 0x40;
 
-    if (command == 0x80C0) {
-        rsize = 0x60;
-    }
+    if (command == 0x80C0) rsize = 0x60;
 
     if (command & 0x1000) {
         sceSifCallRpc(&gCd, command, mode, (void*)data, 0x40, sbuff, rsize, 0, 0);

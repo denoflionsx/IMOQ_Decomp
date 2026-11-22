@@ -3109,6 +3109,15 @@ All 47 retail row addresses match, preserving all defaults, loops and flag
 initialization. Relative source-line spacing still differs. Native sections
 remain unchanged; all other top-level debug metrics remain unchanged.
 
+`ccSndCmd` keeps its load-in-progress rejection and both receive-size
+assignments with their guards, following matched short return/clamp guards.
+Retail has single rows at +0x18, +0xb8 and +0xc8, with none at their actions
+(+0x28, +0xc4 and +0xd4). All 29 retail row addresses match, preserving
+the separate busy-RPC rejection, command mode list, receive sizes, buffer
+selection, SIF arguments, wrapped wait counter and return value. Relative
+source-line spacing still differs. Only the raw object's `.line` section
+changes; all other top-level debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
