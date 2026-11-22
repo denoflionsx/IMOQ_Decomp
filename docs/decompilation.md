@@ -1596,6 +1596,14 @@ choice guard. All thirteen retail row addresses match, preserving both random
 integer calls, random pitch, model creation and position initialization.
 Relative source-line spacing still differs; native sections remain unchanged.
 
+`ccRtownPC::main` keeps each early return with its mode-result guard.
+All thirty retail row addresses match, preserving normal/event dispatch,
+collision response, animation APIs and chained transparency assignment.
+Relative source-line spacing still differs; native sections remain unchanged.
+The type-entry and full-definition ordered subsequences each lose one entry;
+their exact-index counts each gain one. Declaration mappings and paired
+function references remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

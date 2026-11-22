@@ -747,13 +747,9 @@ unsigned char ccRtownPC::main()
 {
     ccTransPosW2P(posP, pos);
     if (!thinkMode) {
-        if (normalMode()) {
-            return 0;
-        }
+        if (normalMode()) { return 0; }
     }
-    else if (eventMode()) {
-        return 0;
-    }
+    else if (eventMode()) { return 0; }
 
     if (plDist < 300.0f) {
         bodyHit.mask2 = 0x40000001;
