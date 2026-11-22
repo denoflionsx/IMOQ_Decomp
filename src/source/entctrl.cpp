@@ -1342,9 +1342,7 @@ void ccEntryCtrl::deleteMagicCircle(ccEntryObj* mc)
     lmcPre = mc->pre;
     lmcNext = mc->next;
     if (lmcPre == 0) {
-        if (lmcNext != 0) {
-            lmcNext->pre = 0;
-        }
+        if (lmcNext != 0) lmcNext->pre = 0;
 
         mcHead = lmcNext;
     }
@@ -1353,9 +1351,7 @@ void ccEntryCtrl::deleteMagicCircle(ccEntryObj* mc)
     }
 
     if (lmcNext == 0) {
-        if (lmcPre != 0) {
-            lmcPre->next = 0;
-        }
+        if (lmcPre != 0) lmcPre->next = 0;
 
         mcFoot = lmcPre;
     }
