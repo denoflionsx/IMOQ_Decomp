@@ -4068,6 +4068,13 @@ The terrain-query order, 300-attempt limit, and object setup remain unchanged.
 All 40 compiler-only functions remain exact, and only line-table sections
 change. Other debug comparison metrics remain unchanged.
 
+`WORLD::SetSubObject` reproduces all 33 retail row addresses with the
+terrain-selection branch layout verified in `SetKeyObject`: cuddled
+`else if` arms and a short final free-area break guard. The sub-object
+flag tests and its hide-before-flatten order remain unchanged. All 40
+compiler-only functions remain exact, and only line-table sections change.
+Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

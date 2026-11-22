@@ -3682,16 +3682,12 @@ void WORLD::SetSubObject(FOBJECT_TABLE* tbl, int loop)
                 if (!field->CheckMount(x, y, x + ptr->w, y + ptr->h) && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
                     break;
                 }
-            }
-            else if (ptr->flat & 8) {
+            } else if (ptr->flat & 8) {
                 if (!field->CheckMount(x, y, x + ptr->w, y + ptr->h) && !field->CheckAreaHeight(x, y, ptr->w, ptr->h)
                     && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
                     break;
                 }
-            }
-            else if (!field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
-                break;
-            }
+            } else if (!field->CheckArea(x, y, x + ptr->w, y + ptr->h)) break;
 
             cnt++;
             if (cnt == 300) {
