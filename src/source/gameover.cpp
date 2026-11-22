@@ -54,9 +54,7 @@ void ccThGameOver(ccTscb* tscb)
     tscb->mask |= 3;
     GOnoiz = new ccGameOverNoise;
     SetDeleteFunc(tscb, ccThGameOverDelete, GOnoiz);
-    for (br = 0; br < 180; br++) {
-        tscb->Breath(1);
-    }
+    for (br = 0; br < 180; br++) tscb->Breath(1);
 
     MainSW = 1;
     AnmSW = 0;
@@ -111,16 +109,6 @@ unsigned char ccGameOverNoise::Main()
     return MainSW;
 }
 
-inline void ClearDungeonFog(DUNGEON** dungeon, int i)
-{
-    DUNGEON* d;
-
-    d = dungeon[i];
-    if (d) {
-        d->fog = 0;
-    }
-}
-
 void ccGameOverNoise::NOISE()
 {
     int ran;
@@ -136,10 +124,7 @@ void ccGameOverNoise::NOISE()
             }
         }
 
-        if (NoiseCount++ == 50) {
-            NoiseAct = 2;
-            NoiseCount = 0;
-        }
+        if (NoiseCount++ == 50) { NoiseAct = 2; NoiseCount = 0; }
         break;
     case 2:
         if (!noiztime) {
@@ -149,15 +134,14 @@ void ccGameOverNoise::NOISE()
             }
         }
 
-        if (NoiseCount++ == 40) {
-            NoiseAct = 3;
-            NoiseCount = 0;
-        }
+        if (NoiseCount++ == 40) { NoiseAct = 3; NoiseCount = 0; }
         break;
     case 3:
         ccSys->SetClearColor(0);
         if (game->area == 2) {
-            ClearDungeonFog(worldman->dungeon, game->dungeon);
+            if (worldman->dungeon[game->GetDungeon()]) {
+                worldman->dungeon[game->GetDungeon()]->fog = 0;
+            }
         }
 
         Noise();
@@ -176,8 +160,8 @@ void ccGameOverNoise::NOISE()
     }
 
     if (noiztime > 0) {
-        if (noiztime % 10 == 1 && !S_Sw) {
-            ccSeOn(0x5E);
+        if (noiztime % 10 == 1) {
+            if (!S_Sw) { ccSeOn(0x5E); }
         }
 
         if (RnSW <= 0) {
@@ -188,9 +172,7 @@ void ccGameOverNoise::NOISE()
             BsSW = abs(ccRand() % 50);
         }
 
-        if (RnSW >= 0) {
-            noiz->SetNoizRn(1);
-        }
+        if (RnSW >= 0) { noiz->SetNoizRn(1); }
 
         noiz->Draw();
         noiztime--;
@@ -353,6 +335,5 @@ ccGameOverNoise::ccGameOverNoise()
 ccGameOverNoise::~ccGameOverNoise()
 {
     view->SetFrame(Srect.x, Srect.y, Srect.w, Srect.h, Srect.cx, Srect.cy, Srect.ax, Srect.ay);
-    delete SF1;
-    delete noiz;
+    delete SF1; delete noiz;
 }

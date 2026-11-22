@@ -3909,6 +3909,24 @@ only line-table sections change in the compiler object.
 assignment with its zero guard. Their 30 retail row addresses match, preserving
 the separate state transitions, flash calls and view-frame calculations.
 Relative source-line spacing remains different; only line-table sections change.
+`ccThGameOver` writes its 180-frame opening wait as a one-line `for` loop:
+retail's row at +0x70 covers the test, the `Breath` call and the increment.
+All thirty-six retail row addresses match, preserving the task name and mask,
+the noise object and delete hook, both main loops and the menu return.
+Relative source-line spacing remains different; only line-table sections change.
+`ccGameOverNoise::NOISE` keeps each stage change (`NoiseAct` and the counter
+reset) on its count guard's line (single rows at +0xa0 and +0x118), writes the
+dungeon fog reset in place with `game->GetDungeon()` (rows at the pointer test
+at +0x188 and the store at +0x1a8), tests the frame and `S_Sw` in nested `if`s
+(rows at +0x228 and +0x248, the sound on the second) and keeps the
+`SetNoizRn` call with its guard at +0x2c8. All forty-one retail row addresses
+match, preserving the four noise stages, the dungeon-area check, the frame
+sound and the random rain and bar counters. Relative source-line spacing
+remains different; only line-table sections change.
+`ccGameOverNoise::~ccGameOverNoise` deletes the fade and the noise on one line:
+retail's row at +0x4c covers both destructor calls, and its next row, at
++0x8c, is the closing brace. All five retail row addresses match. Relative
+source-line spacing remains different; only line-table sections change.
 `BreakMirror::SetStream` keeps the five-model index wrap with its guard.
 All 28 retail row addresses match, preserving model-name selection and the
 60-clump allocation loop. Relative source-line spacing remains different;
