@@ -1971,6 +1971,13 @@ lines between them. All twelve rows match retail addresses, columns and
 relative source-line spacing, preserving the signed-short comparisons,
 conditional copies and field order. Only line-table sections change.
 
+`CheckBossEffect` keeps all fourteen event-flag returns with their guards.
+All twenty retail row addresses match, preserving field-to-flag mapping,
+64-bit mask tests, shared field cases, unconditional exclusions and default
+result. Native sections remain unchanged. Both exact-position type counts lose
+three entries, while definitions and references remain unchanged. Relative
+source-line spacing still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

@@ -5606,77 +5606,49 @@ static int CheckBossEffect()
 {
     switch (game->field) {
     case 17:
-        if (saveData->eventFlag[14] & 0x4000000000000000L) {
-            return 0;
-        }
+        if (saveData->eventFlag[14] & 0x4000000000000000L) return 0;
         break;
     case 19:
-        if (saveData->eventFlag[18] & 0x4000000000000000L) {
-            return 0;
-        }
+        if (saveData->eventFlag[18] & 0x4000000000000000L) return 0;
         break;
     case 18:
-        if (saveData->eventFlag[17] & 0x4000000000000000L) {
-            return 0;
-        }
+        if (saveData->eventFlag[17] & 0x4000000000000000L) return 0;
         break;
     case 21:
-        if (saveData->eventFlag[21] & 0x4000000000000000L) {
-            return 0;
-        }
+        if (saveData->eventFlag[21] & 0x4000000000000000L) return 0;
         break;
     case 22:
-        if (saveData->eventFlag[24] & 0x4000000000000000L) {
-            return 0;
-        }
+        if (saveData->eventFlag[24] & 0x4000000000000000L) return 0;
         break;
     case 44:
-        if (saveData->eventFlag[104] & 0x4000000000000000L) {
-            return 0;
-        }
+        if (saveData->eventFlag[104] & 0x4000000000000000L) return 0;
         break;
     case 45:
-        if (saveData->eventFlag[105] & 0x4000000000000000L) {
-            return 0;
-        }
+        if (saveData->eventFlag[105] & 0x4000000000000000L) return 0;
         break;
     case 50:
-        if (saveData->eventFlag[113] & 0x4000000000000000L) {
-            return 0;
-        }
+        if (saveData->eventFlag[113] & 0x4000000000000000L) return 0;
         break;
     case 72:
-        if (saveData->eventFlag[206] & 0x4000000000000000L) {
-            return 0;
-        }
+        if (saveData->eventFlag[206] & 0x4000000000000000L) return 0;
         break;
     case 74:
-        if (saveData->eventFlag[209] & 0x4000000000000000L) {
-            return 0;
-        }
+        if (saveData->eventFlag[209] & 0x4000000000000000L) return 0;
         break;
     case 75:
-        if (saveData->eventFlag[213] & 0x4000000000000000L) {
-            return 0;
-        }
+        if (saveData->eventFlag[213] & 0x4000000000000000L) return 0;
         break;
     case 76:
-        if (saveData->eventFlag[214] & 0x4000000000000000L) {
-            return 0;
-        }
+        if (saveData->eventFlag[214] & 0x4000000000000000L) return 0;
         break;
     case 100:
-        if (saveData->eventFlag[302] & 0x4000000000000000L) {
-            return 0;
-        }
+        if (saveData->eventFlag[302] & 0x4000000000000000L) return 0;
         break;
     case 103:
     case 104:
     case 105:
     case 106:
-        if (saveData->eventFlag[311] & 0x4000000000000000L) {
-            return 0;
-        }
+        if (saveData->eventFlag[311] & 0x4000000000000000L) return 0;
         break;
     case 23:
     case 25:
