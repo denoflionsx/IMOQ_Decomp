@@ -1467,46 +1467,56 @@ ccChar* ccEnemy::selectSkillTarget(int sid, ccSkillParam* spp)
 
     ret = 0;
     perMin = -1.0f;
-    if (sid == -1) {
-        return 0;
-    }
+    if (sid == -1) return 0;
 
     ccTolerance* tot;
 
     if (spp->type & 0x40000) {
-        for (cmnd = cmndEneRoot; cmnd; cmnd = cmnd->GetCmndLink()) {
+        cmnd = cmndEneRoot;
+        while (cmnd) {
             if (checkSkillRange(cmnd, spp->triggerRange)) {
                 per = ((ccEnemy*)cmnd)->lifeRate;
-                if (per < 0.5f && (perMin > per || perMin == -1.0f)) {
-                    ret = cmnd;
-                    perMin = per;
+                if (per < 0.5f) {
+                    if (perMin > per || perMin == -1.0f) {
+                        ret = cmnd;
+                        perMin = per;
+                    }
                 }
             }
+            cmnd = cmnd->GetCmndLink();
         }
-    }
-    else if (spp->type & 0x10000) {
-        for (cmnd = cmndEneRoot; cmnd; cmnd = cmnd->GetCmndLink()) {
-            if (checkSkillRange(cmnd, spp->triggerRange) && !ccCheckTargetConditionBySkill(cmnd, sid)) {
-                return cmnd;
+    } else if (spp->type & 0x10000) {
+        cmnd = cmndEneRoot;
+        while (cmnd) {
+            if (checkSkillRange(cmnd, spp->triggerRange)) {
+                if (!ccCheckTargetConditionBySkill(cmnd, sid)) {
+                    return cmnd;
+                }
             }
+            cmnd = cmnd->GetCmndLink();
         }
-    }
-    else if (spp->type & 0x20000) {
-        for (cmnd = cmndPcRoot; cmnd; cmnd = cmnd->GetCmndLink()) {
-            if (checkSkillRange(cmnd, spp->triggerRange) && !ccCheckTargetConditionBySkill(cmnd, sid) && ccCheckConditionSkillSuccess(cmnd, sid)) {
-                if (((ccEntryObj*)cmnd)->ccs2Flag) {
-                    per = 2000.0f;
-                }
-                else {
-                    tot = &((ccSpcParam*)cmnd->personality)->real.tolerance;
-                    per = tot->body + tot->spirit;
-                }
+    } else if (spp->type & 0x20000) {
+        cmnd = cmndPcRoot;
+        while (cmnd) {
+            if (checkSkillRange(cmnd, spp->triggerRange)) {
+                if (!ccCheckTargetConditionBySkill(cmnd, sid)) {
+                    if (ccCheckConditionSkillSuccess(cmnd, sid)) {
+                        if (((ccEntryObj*)cmnd)->ccs2Flag) {
+                            per = 2000.0f;
+                        }
+                        else {
+                            tot = &((ccSpcParam*)cmnd->personality)->real.tolerance;
+                            per = tot->body + tot->spirit;
+                        }
 
-                if (perMin > per || perMin == -1.0f) {
-                    ret = cmnd;
-                    perMin = per;
+                        if (perMin > per || perMin == -1.0f) {
+                            ret = cmnd;
+                            perMin = per;
+                        }
+                    }
                 }
             }
+            cmnd = cmnd->GetCmndLink();
         }
     }
 

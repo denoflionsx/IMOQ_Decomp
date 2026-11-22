@@ -3346,6 +3346,16 @@ spacing still differs. Native sections and symbol entries remain unchanged;
 three private constants are renumbered, and data verification passes. All
 other top-level debug metrics remain unchanged.
 
+`ccEnemy::selectSkillTarget` uses three `while` traversals with separate
+root setup and body-end `GetCmndLink` calls. The healing threshold, current
+condition and condition-success tests are nested at their retail boundaries,
+and both skill-type `else if` tests share the preceding brace line. The
+invalid-skill return uses a short guard. All 44 retail row addresses match,
+preserving skill-type priority, range checks, minimum-percentage selection,
+tolerance scoring and early return. Relative source-line spacing still
+differs. Only raw debug sections change; all other top-level debug metrics
+remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
