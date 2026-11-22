@@ -2352,11 +2352,13 @@ int ccSaveData::GetPlItemSlot()
 
     ret = -1;
     il = plItemList;
-    for (i = 0; i < 99; il++, i++) {
+    for (i = 0; i < 99; i++) {
         if (il->id < 0 && il->category < 0) {
             ret = i;
             break;
         }
+
+        il++;
     }
 
     return ret;
@@ -2489,11 +2491,13 @@ int ccSaveData::GetPlItemNum(int ca, int iid)
 
     ret = 0;
     il = plItemList;
-    for (i = 0; i < 99; il++, i++) {
+    for (i = 0; i < 99; i++) {
         if (il->id == iid && il->category == ca) {
             ret = il->num;
             break;
         }
+
+        il++;
     }
 
     return ret;

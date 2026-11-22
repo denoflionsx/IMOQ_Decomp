@@ -2837,6 +2837,16 @@ unchanged. Compared with the integrated main report, both type-order
 subsequences decrease by two and the full-definition retail-position count
 increases by one; declaration mappings remain unchanged.
 
+`ccSaveData::GetPlItemSlot` and `GetPlItemNum` advance `il` at the end of
+the scan body and leave `i++` as the loop increment, following the matched
+bright-magic-square pointer/index loop. Retail starts separate rows at the
+pointer advance (+0x38) and index advance (+0x3c). All ten retail row addresses
+match in each function, preserving entry order, signed item fields, first-match
+exit and default return. Relative source-line spacing still differs. Native
+sections remain unchanged. Both type-order subsequences increase by one and
+both retail-position type counts decrease by one; other type metrics and
+declaration mappings remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
