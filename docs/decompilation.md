@@ -2387,6 +2387,23 @@ calculation. Its matched `moveEG` sibling uses the same movement APIs and action
 switch structure. Relative source-line spacing still differs; native sections
 and all other comparison metrics remain unchanged.
 
+`ccEnemyD::moveEDD` sets the escape speed and calls `actEscape` on one line
+in each escape-direction case. Retail starts one row at each speed load,
+offsets 0x1bc and 0x1e0, and none at the calls' argument setup, 0x1c8 and
+0x1ec. All thirty-six retail row addresses match.
+
+`ccDog::move` writes its two body-hit `else if` tests on the preceding closing
+braces' lines, as `ccRtownPC::move` does: retail has no rows at those tests,
+offsets 0x124 and 0x154. Each of the three drift checks keeps its `posCnt`
+reset on the guard's line, with no rows at 0x3cc, 0x414 or 0x45c. All
+sixty-two retail row addresses match.
+
+`ccEnemy1::action` draws its escape option with `lrnd = ccRand();` and
+`optFlag0 = lrnd & 1;` on one line, as retail's single row from 0x1f4 to the
+switch shows. The animation-number test is nested inside the enemy-type
+test, which gives the second test its own retail row at 0x508. All
+seventy-eight retail row addresses match.
+
 `ccEntryCtrl::entryObject(ccEntryParam*, int)` keeps both circular-entry
 angle wraps with their guards. All fifty-eight retail row addresses match,
 preserving local declarations, matrix/vector APIs, land checks, registration

@@ -260,11 +260,9 @@ void ccDog::move()
             if (bodyHitFlag) {
                 if (bodyHitCnt < 40) {
                     deg -= 0.5f;
-                }
-                else if (bodyHitCnt < 100 && bodyHitCnt >= 60) {
+                } else if (bodyHitCnt < 100 && bodyHitCnt >= 60) {
                     deg += 0.5f;
-                }
-                else if (bodyHitCnt >= 120) {
+                } else if (bodyHitCnt >= 120) {
                     bodyHitCnt = 0;
                 }
             }
@@ -325,19 +323,13 @@ void ccDog::move()
     hitAttribute = checkHitResultAttlibute();
     if (posCnt == 120) {
         ds = pos[0] - oldPos[0];
-        if (ds > 50.0f || ds < -50.0f) {
-            posCnt = 0;
-        }
+        if (ds > 50.0f || ds < -50.0f) { posCnt = 0; }
 
         ds = pos[1] - oldPos[1];
-        if (ds > 50.0f || ds < -50.0f) {
-            posCnt = 0;
-        }
+        if (ds > 50.0f || ds < -50.0f) { posCnt = 0; }
 
         ds = pos[2] - oldPos[2];
-        if (ds > 50.0f || ds < -50.0f) {
-            posCnt = 0;
-        }
+        if (ds > 50.0f || ds < -50.0f) { posCnt = 0; }
     }
 
     if (posCnt == 0) {

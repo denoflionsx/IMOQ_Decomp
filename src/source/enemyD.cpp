@@ -443,12 +443,10 @@ void ccEnemyD::moveEDD()
 
         switch (optFlag0) {
         case 0:
-            ls = 0.8f;
-            actEscape(2, ls);
+            ls = 0.8f; actEscape(2, ls);
             break;
         case 1:
-            ls = 0.8f;
-            actEscape(1, ls);
+            ls = 0.8f; actEscape(1, ls);
             break;
         }
         break;

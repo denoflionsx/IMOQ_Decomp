@@ -324,8 +324,7 @@ void ccEnemy1::action()
         }
 
         if (actCnt == 0) {
-            lrnd = ccRand();
-            optFlag0 = lrnd & 1;
+            lrnd = ccRand(); optFlag0 = lrnd & 1;
         }
 
         switch (eneType) {
@@ -407,8 +406,10 @@ void ccEnemy1::action()
     }
     else {
         moveFlag = 0;
-        if ((eneType == 2 || eneType == 3) && (anmNum == 2 || anmNum == 3)) {
-            moveFlag = 2;
+        if (eneType == 2 || eneType == 3) {
+            if (anmNum == 2 || anmNum == 3) {
+                moveFlag = 2;
+            }
         }
     }
 
