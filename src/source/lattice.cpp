@@ -241,6 +241,15 @@ void ccLattice::NextVertex()
     }
 }
 
+// Allocates the double-buffered packet area for the whole lattice
+static inline void AllocPacket(ccLattice* l)
+{
+    l->sortZ = 0.0f;
+    l->flip = 0;
+    l->packetSize = l->maxX * (l->maxY - 1) * 4 + 6;
+    l->packetTop = (ccQW*)ccMalloc(l->packetSize * 32);
+}
+
 void ccLattice::Disp()
 {
     int i;
@@ -251,12 +260,7 @@ void ccLattice::Disp()
     ccLayer* alp;
 
     if (head != tail) {
-        if (!packetTop) {
-            sortZ = 0.0f;
-            flip = 0;
-            packetSize = maxX * (maxY - 1) * 4 + 6;
-            packetTop = (ccQW*)ccMalloc(packetSize * 32);
-        }
+        if (!packetTop) AllocPacket(this);
 
         alp = ccLayer::GetActive();
         worldman->SetActiveLayer(3);

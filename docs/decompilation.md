@@ -2874,10 +2874,11 @@ metrics and declaration mappings remain unchanged.
 `ccLattice::Disp` keeps both horizontal-index wraps and the signed-short
 tail wrap with their guards, following the matched `NextVertex` and message
 history updates. Its traversal increment belongs inside the second wrap
-test. All 36 retail row addresses remain in order, with four extra packet-
-initialization rows instead of eight extras. Allocation, packet traversal,
-layer handling and counter updates remain unchanged. Only the raw object's
-`.line` section changes; all top-level debug metrics remain unchanged.
+test. The first-use packet allocation goes through a file-local inline,
+`AllocPacket` (the name is ours), under its `packetTop` guard on one line:
+retail's row at +0x30 covers the test and the four stores (+0x3c, +0x40,
++0x44, +0x60), which have no rows of their own. All 36 retail row addresses
+match.
 
 `ccLattice::SendPacket` tests `iFlag` before a nested `num >= 2` gate,
 as typed m2c and retail's separate row at the second test show. All 32
