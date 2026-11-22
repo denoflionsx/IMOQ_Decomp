@@ -832,18 +832,14 @@ void ccBossKyvia04::Think()
     }
 
     AFcou++;
-    if (AFcou > AFtiming) {
-        AFcou = 0;
-    }
+    if (AFcou > AFtiming) { AFcou = 0; }
 
     CheckDiscMove();
     DeadCheck();
     switch (actNum) {
     case 0:
         if (!checkPartyAnnihilation() && !compulsionGameOver) {
-            if (FightFlg) {
-                KyviaSwitchActionPattern();
-            }
+            if (FightFlg) { KyviaSwitchActionPattern(); }
             else {
                 SwitchActionPattern();
             }

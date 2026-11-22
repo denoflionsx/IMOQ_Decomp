@@ -1750,6 +1750,14 @@ addresses match, preserving `sw`, its distinct flags, flash sequence and
 start-mode assignment. Relative source-line spacing still differs; native
 sections remain unchanged.
 
+`ccBossKyvia04::Think` keeps the animation-counter reset and Kyvia
+fight-pattern call with their guards. All fifteen retail row addresses match,
+preserving wall setup, disc and death checks, state dispatch, the alternate
+pattern and virtual action change. Relative source-line spacing still differs;
+native sections remain unchanged. One type identified by its file-variable
+owner leaves its original index; type subsequences, declaration mappings and
+function records remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
