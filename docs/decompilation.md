@@ -4899,6 +4899,24 @@ Only debug sections and one compiler-private number change, and the data audit
 passes. Every top-level debug comparison metric remains unchanged because the
 table still has one extra row.
 
+`ccAI::FollowTarget` retains all 63 retail row addresses with one extra
+row at +0x3b4 for the territory-distance call. Separate move/run stores at four
+stop sites recover +0x214/+0x390/+0x408/+0x54c, following matched `LeavePlayer`
+and `FollowBeacon`. A separate skill-ID guard and short nested detour/direction
+copy recover +0x314 and remove +0x320. Short inner detour assignments and
+cuddled outer detour `else if` tests remove +0x298/+0x2a0/+0x2b4/+0x2c4/+0x2e0.
+Making the territory stop a cuddled `else if` after the earlier stop/return
+changes no row addresses, so the independent early-return checks remain.
+Target validation, coordinate transforms, heading and distance calculations,
+pathfinding, obstacle detours, counter thresholds, direction writes, and
+mode-specific stop/start/run decisions remain unchanged. All 170 compiler-only
+functions, native sections, relocations, raw symbol entries, and this function's
+complete retail local records remain exact. Only debug sections and twenty-three
+compiler-private numbers change, and the data audit passes. Type-entry and
+full-definition LCS each increase by four, to 9,784 and 9,757; exact-position
+counts each decrease by one, to 1,527 and 1,522. Other top-level metrics remain
+unchanged because the table still has one extra row.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

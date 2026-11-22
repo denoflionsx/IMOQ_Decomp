@@ -2013,7 +2013,8 @@ void ccAI::FollowTarget(ccChar* target)
                 }
 
                 if (((ccSpcChar*)bodyPtr)->moveFlag) {
-                    SetMoveRun(this, 0);
+                    ((ccSpcChar*)bodyPtr)->moveFlag = 0;
+                    ((ccSpcChar*)bodyPtr)->runFlag = 0;
                 }
 
                 return;
@@ -2029,37 +2030,33 @@ void ccAI::FollowTarget(ccChar* target)
                 if (detourCnt <= 0) {
                     dirc[2] = aiOpenDirc;
                     sceVu0CopyVector(bodyPtr->dirc, dirc);
-                    if (n == 2) {
-                        detourCnt = 60;
-                    }
-                    else if (detourCnt <= 0) {
-                        detourCnt = 30;
-                    }
-                }
-                else if (n == 2) {
+                    if (n == 2) detourCnt = 60;
+                    else if (detourCnt <= 0) detourCnt = 30;
+                } else if (n == 2) {
                     detourCnt = 60;
                 }
-            }
-            else if (n == 0 && detourCnt > 5) {
+            } else if (n == 0 && detourCnt > 5) {
                 detourCnt = 5;
             }
             break;
         }
         }
 
-        if (bodyPtr->skillID <= 1 && detourCnt <= 0) {
-            sceVu0CopyVector(bodyPtr->dirc, dirc);
+        if (bodyPtr->skillID <= 1) {
+            if (detourCnt <= 0) sceVu0CopyVector(bodyPtr->dirc, dirc);
         }
 
         if (mode == 2) {
             if (((ccSpcChar*)bodyPtr)->moveFlag) {
                 if (distTg < param->stopRange) {
-                    SetMoveRun(this, 0);
+                    ((ccSpcChar*)bodyPtr)->moveFlag = 0;
+                    ((ccSpcChar*)bodyPtr)->runFlag = 0;
                     return;
                 }
 
                 if (DistanceToTarget(getPartyMenberChar(0)) >= param->territory) {
-                    SetMoveRun(this, 0);
+                    ((ccSpcChar*)bodyPtr)->moveFlag = 0;
+                    ((ccSpcChar*)bodyPtr)->runFlag = 0;
                     return;
                 }
 
@@ -2075,7 +2072,8 @@ void ccAI::FollowTarget(ccChar* target)
         else {
             if (((ccSpcChar*)bodyPtr)->moveFlag) {
                 if (distTg < param->stopRange) {
-                    SetMoveRun(this, 0);
+                    ((ccSpcChar*)bodyPtr)->moveFlag = 0;
+                    ((ccSpcChar*)bodyPtr)->runFlag = 0;
                     return;
                 }
 
