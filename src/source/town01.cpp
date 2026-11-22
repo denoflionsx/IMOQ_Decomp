@@ -284,13 +284,9 @@ void ROOTTOWN01::DrawBG()
 
     v[0] += 0.01f;
     v[1] += 0.002f;
-    if (v[0] > 1.0f) {
-        v[0] = 0.0f;
-    }
+    if (v[0] > 1.0f) v[0] = 0.0f;
 
-    if (v[1] > 1.0f) {
-        v[1] = 0.0f;
-    }
+    if (v[1] > 1.0f) v[1] = 0.0f;
 
     bgTexGrp->LockBlt();
     pos[0] = 0.0f;

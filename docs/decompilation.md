@@ -2133,6 +2133,12 @@ vectors/matrix, shake composition, coordinate conversion and `SetSysView`.
 Relative source-line spacing still differs; only line-table sections change
 and all other comparison metrics remain unchanged.
 
+`ROOTTOWN01::DrawBG` keeps both UV-scroll resets with their guards.
+All thirty-two retail row addresses match, preserving static animation state,
+texture locking, material APIs, crisis gating and background-layer order. The
+other towns use the same UV-animation structure. Relative source-line spacing
+still differs; native sections and all other comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
