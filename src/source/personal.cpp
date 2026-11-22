@@ -6992,30 +6992,27 @@ void ccAI::ChatMessageDamage(int dmg)
     int max;
 
     bp = (ccSpcChar*)bodyPtr;
-    if (++dmgMsgCnt > 2) {
-        dmgMsgCnt = 0;
-    }
+    if (++dmgMsgCnt > 2) dmgMsgCnt = 0;
 
-    if (bp->partyFlag == 1 && dmgMsgCnt == 0) {
-        max = bp->maxHP;
-        fatal = max / 3;
-        small = max / 100;
-        if (small <= 0) {
-            small = 1;
-        }
+    if (bp->partyFlag == 1) {
+        if (dmgMsgCnt == 0) {
+            max = bp->maxHP;
+            fatal = max / 3;
+            small = max / 100;
+            if (small <= 0) small = 1;
 
-        if (dmg > fatal) {
-            if ((rand() >> 3) & 1) {
-                ChatMessage(fatalDamagedMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+            if (dmg > fatal) {
+                if ((rand() >> 3) & 1) {
+                    ChatMessage(fatalDamagedMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+                }
+            } else if (dmg < small && max > 30) {
+                if ((rand() >> 3) & 1) {
+                    ChatMessage(smallDamagedMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+                }
             }
-        }
-        else if (dmg < small && max > 30) {
-            if ((rand() >> 3) & 1) {
-                ChatMessage(smallDamagedMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+            else if (dmg > 9 && ((rand() >> 3) & 1)) {
+                ChatMessage(damagedMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
             }
-        }
-        else if (dmg > 9 && ((rand() >> 3) & 1)) {
-            ChatMessage(damagedMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
         }
     }
 
@@ -7024,8 +7021,7 @@ void ccAI::ChatMessageDamage(int dmg)
         if (!SearchMsg(0x10000, sysMsg.id)) {
             ccAISysMsgSendP(0x10016, -1, sysMsg.id, MsgID(this), 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
         }
-    }
-    else if (bp->HP - dmg > bp->HP / 2 || (CheckSkillMask() & 4)) {
+    } else if (bp->HP - dmg > bp->HP / 2 || (CheckSkillMask() & 4)) {
         DeleteDelay(0x10016, sysMsg.id, sysMsg.id);
     }
 }

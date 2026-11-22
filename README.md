@@ -135,6 +135,7 @@ order, covering 1,033 rows.
 All seven Ryu Book selection handlers reproduce their 208 retail row addresses.
 `ccAI::SearchDebuffUnusedEnemy` retains 30 of 31 retail row addresses, with two extra position-update and traversal-guard rows.
 `ccAI::SearchBuffUnusedFellow` retains 31 of 32 retail row addresses, with the same two extra rows.
+`ccAI::ChatMessageDamage` retains all 25 retail row addresses, with one extra low-HP threshold-transition row.
 `ccAI::SearchItemListByDebuff` retains 11 of 12 retail row addresses, with one extra category-shift row.
 `ccAI::SearchItemListByBuff` retains 13 of 14 retail row addresses, with one extra category-shift row.
 `ccAI::SearchItemListByMagicAttack` retains 11 of 12 retail row addresses, with two extra category-shift and branch rows.

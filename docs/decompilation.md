@@ -4615,6 +4615,23 @@ raw symbol entries remain exact. Only debug sections and seven compiler-private
 numbers change, and the data audit passes. Row-PC agreement rises to 3,447 of
 4,397 tables; every other top-level debug comparison metric remains unchanged.
 
+`ccAI::ChatMessageDamage` retains all 25 retail row addresses with one
+extra row at +0x36c between the final max-HP assignment and low-HP threshold
+test. Separate party/counter guards recover +0x60. Short counter and minimum-
+damage clamps and cuddled fatal/small-damage and cancellation `else if` arms
+remove +0x44/+0xb4/+0x19c/+0x53c, following the matched attack-message routine.
+The ordinary-damage `else if` must retain its separate line: cuddling it loses
+retail +0x28c without removing +0x36c. Moving the final `max` assignment into
+its dependent threshold expression changes native code to 99.42077%; retain
+the standalone assignment. Counter cycling, party eligibility, damage tiers,
+random-call order, message choices, low-HP scheduling, and cancellation remain
+unchanged. All 170 compiler-only functions, native sections, relocations, and
+raw symbol entries remain exact. Only debug sections and six compiler-private
+numbers change, and the data audit passes. This partial improvement leaves
+all top-level debug comparison metrics unchanged. After integrating the
+concurrent layer, message, save-data, enemy and boss recoveries, 3,458 of
+4,397 row-PC tables agree.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
