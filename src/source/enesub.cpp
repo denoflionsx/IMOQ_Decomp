@@ -2206,8 +2206,10 @@ void ccEnemyWeapon::setCell()
         sceVu0CopyVector(lv->pos, lpos);
     }
 
-    if (((type & 0x20) || (type & 0x40)) && cellActive > 3) {
-        interpolateCell();
+    if ((type & 0x20) || (type & 0x40)) {
+        if (cellActive > 3) {
+            interpolateCell();
+        }
     }
 
     if (type & 0x10) {

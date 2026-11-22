@@ -3762,6 +3762,12 @@ increment in the `for` clause. Only raw line tables change. All 40 compiler-
 only functions, instructions, data, function attributes, and other debug
 comparison metrics remain unchanged.
 
+`ccEnemyWeapon::setCell` reproduces all 37 retail row addresses with
+the weapon-type test enclosing a separate active-cell threshold guard.
+All 63 compiler-only functions, instructions, data, relocations, and raw
+symbol entries remain exact; two compiler-private numbers change. Type-entry
+LCS decreases to 9,793. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
