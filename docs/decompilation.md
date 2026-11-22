@@ -4364,6 +4364,18 @@ data, relocations, and raw symbol entries remain exact; only debug sections and
 sixteen compiler-private numbers change. Type-entry and full-definition LCS each
 decrease by one, to 9,794 and 9,766; other debug comparison metrics remain unchanged.
 
+`ccAI::CheckBuffSkillListNum` reproduces all twelve retail row addresses
+with the skill-list read assigned to `j` in the nonempty-entry guard, followed
+by a separate 178–180 exclusion guard. The combined read/guard removes the
+extra row at +0x54; the separate exclusion recovers the missing row at +0x60.
+The existing unsigned range test, skill-type check, count increment, twenty-entry
+traversal, inventory selection, and local declarations remain unchanged.
+All 170 compiler-only functions, instructions, data, relocations, and raw symbol
+entries remain exact; only debug sections and twenty-one compiler-private
+numbers change. Type-entry and full-definition LCS each decrease by two, to
+9,792 and 9,764; their exact-position counts each increase by five, to 1,521 and
+1,516. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

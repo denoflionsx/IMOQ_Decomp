@@ -4132,10 +4132,11 @@ int ccAI::CheckBuffSkillListNum()
     result = 0;
     sl = SkillListOf(saveData, bodyPtr->base->id);
     for (i = 0; i < 20; i++) {
-        j = sl[i];
-        if (j != -1 && (unsigned int)(j - 178) > 2) {
-            if (ccSkillCheckType(j) == 2) {
-                result++;
+        if ((j = sl[i]) != -1) {
+            if ((unsigned int)(j - 178) > 2) {
+                if (ccSkillCheckType(j) == 2) {
+                    result++;
+                }
             }
         }
     }
