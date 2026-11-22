@@ -2209,13 +2209,9 @@ void ccBossEffMagicalBall::InitData(float ran, float* Setpos, ccBossBlur* pblur,
     PlaEff = 0;
     m_cbFunc = 0;
     blur = 0;
-    if (func) {
-        m_cbFunc = func;
-    }
+    if (func) m_cbFunc = func;
 
-    if (pblur) {
-        blur = pblur;
-    }
+    if (pblur) blur = pblur;
 
     Effccsc = ccStream::GetCCSAdrs("xeffect");
     EffAnm = new ccAnm;

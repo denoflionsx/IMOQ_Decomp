@@ -3694,6 +3694,12 @@ clamp instead drops its required row, so that guard retains its block.
 Only debug sections change. Full-definition LCS increases to 9,765;
 instructions, data, function attributes, and other debug metrics remain unchanged.
 
+`ccBossEffMagicalBall::InitData` reproduces all 53 retail row addresses
+with short guards for its optional callback and blur assignments. Only debug
+sections change. Type-entry and full-definition LCS decrease to 9,793 and
+9,763, with exact-position counts of 1,517 and 1,511; instructions, data,
+function attributes, and other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
