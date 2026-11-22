@@ -3393,8 +3393,9 @@ ccBossEffNeedle::~ccBossEffNeedle()
 
     ndl = needle;
     nmax = needleNum;
-    for (i = 0; i < nmax; ndl++, i++) {
+    for (i = 0; i < nmax; i++) {
         delete ndl->needle;
+        ndl++;
     }
 
     delete[] needle;
