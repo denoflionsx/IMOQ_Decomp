@@ -2065,6 +2065,13 @@ choice. All twenty-one retail row addresses match, preserving locals, negated
 comparison, speed call, range check and reset paths. Relative source-line
 spacing still differs; only line-table sections change.
 
+`ccBoss08_c::SetupSlave` keeps both eye-angle clamps with their guards.
+All twenty-five retail row addresses match, preserving allocation, locals,
+virtual initialization calls, vector clearing and the matrix pipeline. Relative
+source-line spacing still differs. Native sections remain unchanged; compiler
+type ordering raises the retail-position entry and full-definition counts by one
+each, with both ordered subsequences unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

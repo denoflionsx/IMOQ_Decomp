@@ -1500,12 +1500,8 @@ void ccBoss08_c::SetupSlave()
         len = ccRandF(1000.0f);
         offset[0] = fabs(len) + 2000.0;
         dircY = ccRandF(3.1415927f);
-        if (dircY < 0.5235988f) {
-            dircY = 0.5235988f;
-        }
-        else if (dircY > 2.617994f) {
-            dircY = 2.617994f;
-        }
+        if (dircY < 0.5235988f) dircY = 0.5235988f;
+        else if (dircY > 2.617994f) dircY = 2.617994f;
 
         sceVu0RotMatrixY(mat, mat, -dircY);
         sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
