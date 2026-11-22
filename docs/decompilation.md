@@ -1986,6 +1986,13 @@ The type-entry subsequence gains three entries and the full-definition
 subsequence gains one. Relative source-line spacing still differs; native
 sections remain unchanged.
 
+`WORLD_MAN::SetDungeonTypeFromField` keeps its eight event/crisis type
+assignments with their guards. All sixty-two retail row addresses match,
+preserving the `info` lookup, special events, field mappings, secondary type
+update and fallback branches. Native sections remain unchanged. Both type-order
+subsequences lose one entry, while definitions and references remain
+unchanged. Relative source-line spacing still differs.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

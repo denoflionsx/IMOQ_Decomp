@@ -1006,25 +1006,19 @@ void WORLD_MAN::SetDungeonTypeFromField()
         default:
             switch (fieldtype) {
             case 0:
-                if (info->flag == 3 || saveData->crisis) {
-                    dungeonType[0] = 6;
-                }
+                if (info->flag == 3 || saveData->crisis) dungeonType[0] = 6;
                 else {
                     dungeonType[0] = 2;
                 }
                 break;
             case 1:
-                if (info->flag == 3 || saveData->crisis) {
-                    dungeonType[0] = 5;
-                }
+                if (info->flag == 3 || saveData->crisis) dungeonType[0] = 5;
                 else {
                     dungeonType[0] = 1;
                 }
                 break;
             case 9:
-                if (info->flag == 3 || saveData->crisis) {
-                    dungeonType[0] = 6;
-                }
+                if (info->flag == 3 || saveData->crisis) dungeonType[0] = 6;
                 else {
                     dungeonType[0] = 2;
                 }
@@ -1032,42 +1026,32 @@ void WORLD_MAN::SetDungeonTypeFromField()
             case 2:
             case 3:
             case 8:
-                if (info->flag == 3 || saveData->crisis) {
-                    dungeonType[0] = 7;
-                }
+                if (info->flag == 3 || saveData->crisis) dungeonType[0] = 7;
                 else {
                     dungeonType[0] = 3;
                 }
                 break;
             case 4:
-                if (info->flag == 3 || saveData->crisis) {
-                    dungeonType[0] = 9;
-                }
+                if (info->flag == 3 || saveData->crisis) dungeonType[0] = 9;
                 else {
                     dungeonType[0] = 8;
                 }
 
-                if (info->flag == 3 || saveData->crisis) {
-                    dungeonType[1] = 6;
-                }
+                if (info->flag == 3 || saveData->crisis) dungeonType[1] = 6;
                 else {
                     dungeonType[1] = 2;
                 }
                 break;
             case 5:
             case 6:
-                if (info->flag == 3 || saveData->crisis) {
-                    dungeonType[0] = 5;
-                }
+                if (info->flag == 3 || saveData->crisis) dungeonType[0] = 5;
                 else {
                     dungeonType[0] = 1;
                 }
                 break;
             case 7:
             case 10:
-                if (info->flag == 3 || saveData->crisis) {
-                    dungeonType[0] = 4;
-                }
+                if (info->flag == 3 || saveData->crisis) dungeonType[0] = 4;
                 else {
                     dungeonType[0] = 0;
                 }
