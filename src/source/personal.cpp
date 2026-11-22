@@ -5831,9 +5831,7 @@ int ccAISystem::AddEntry(ccAI* a, ccAIEntry* p)
     int i;
     int j;
 
-    if (entryNum >= 5) {
-        return -1;
-    }
+    if (entryNum >= 5) return -1;
 
     for (i = 0; i < 5; i++) {
         if (!entry[i]) {
@@ -5842,10 +5840,12 @@ int ccAISystem::AddEntry(ccAI* a, ccAIEntry* p)
     }
 retry:
     for (j = 0; j < 5; j++) {
-        if (entry[j] && entry[j]->id == nextID) {
-            nextID++;
-            nextID &= 0x7FFF;
-            goto retry;
+        if (entry[j]) {
+            if (entry[j]->id == nextID) {
+                nextID++;
+                nextID &= 0x7FFF;
+                goto retry;
+            }
         }
     }
 

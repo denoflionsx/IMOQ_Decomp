@@ -4397,6 +4397,15 @@ sixteen-message search, the eight request classes and their priority order,
 and the zero fallback remain unchanged. All 170 compiler-only functions remain
 exact, and only line tables change. Other debug comparison metrics remain unchanged.
 
+`ccAISystem::AddEntry` reproduces all 25 retail row addresses with a
+short capacity return and separate entry-presence and ID-equality guards.
+The short return removes the extra row at +0x10; the nested ID check recovers
++0x70. Empty-slot selection, retry-label behavior, 15-bit ID wrapping, message
+buffer initialization, entry ordering, counters, and return values remain
+unchanged. All 170 compiler-only functions, instructions, data, relocations,
+and raw symbol entries remain exact; only debug sections and eight
+compiler-private numbers change. Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
