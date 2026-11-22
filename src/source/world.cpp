@@ -1586,9 +1586,11 @@ void WORLD::Quit()
     delete bird;
     delete worldman->mapLayer;
     delete lgtAnm;
-    if ((worldman->GetTime() == 2 || isHacked == 3) && worldman->GetFieldType() != 9) {
-        for (i = 0; i < 5; i++) {
-            delete firefly[i];
+    if (worldman->GetTime() == 2 || isHacked == 3) {
+        if (worldman->GetFieldType() != 9) {
+            for (i = 0; i < 5; i++) {
+                delete firefly[i];
+            }
         }
     }
 

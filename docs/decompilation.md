@@ -3806,6 +3806,14 @@ remain exact, and only debug sections change. Type-entry LCS decreases to
 9,793, while type-entry and full-definition exact-position counts increase
 to 1,514 and 1,510. Other debug comparison metrics remain unchanged.
 
+`WORLD::Quit` reproduces all 73 retail row addresses with the time/hack
+condition enclosing a separate field-type guard for firefly cleanup.
+All 40 compiler-only functions, instructions, data, relocations, and raw
+symbol entries remain exact; 155 compiler-private suffix numbers increase
+by one. Type-entry and full-definition LCS decrease to 9,792 and 9,765,
+while exact-position counts increase to 1,516 and 1,512. Other debug
+comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
