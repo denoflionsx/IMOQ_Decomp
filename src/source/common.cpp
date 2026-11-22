@@ -937,33 +937,21 @@ int ccChar::CheckLevelUp()
         ccAddTolerance(&elm->tolerance, &tbl->tolerance, 999, 0);
         p->maxHP += tbl->maxHP;
         p->maxSP += tbl->maxSP;
-        if (p->maxHP <= 0) {
-            p->maxHP = 1;
-        }
+        if (p->maxHP <= 0) p->maxHP = 1;
 
-        if (p->maxHP > 9999) {
-            p->maxHP = 9999;
-        }
+        if (p->maxHP > 9999) p->maxHP = 9999;
 
-        if (p->maxSP <= 0) {
-            p->maxSP = 1;
-        }
+        if (p->maxSP <= 0) p->maxSP = 1;
 
-        if (p->maxSP > 999) {
-            p->maxSP = 999;
-        }
+        if (p->maxSP > 999) p->maxSP = 999;
 
         maxHP = p->maxHP;
         maxSP = p->maxSP;
         HP += tbl->maxHP;
         SP += tbl->maxSP;
-        if (HP > 9999) {
-            HP = 9999;
-        }
+        if (HP > 9999) HP = 9999;
 
-        if (SP > 999) {
-            SP = 999;
-        }
+        if (SP > 999) SP = 999;
 
         c++;
         if (base->level >= 99) {

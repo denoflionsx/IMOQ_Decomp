@@ -1883,6 +1883,12 @@ All twelve retail row addresses match, retaining `exit`, unsigned `s`, the
 single random sample, volume/server special case and distinct thresholds.
 Relative source-line spacing still differs; native sections remain unchanged.
 
+`ccChar::CheckLevelUp` keeps its four maximum-stat clamps and two current-stat
+caps with their guards, like `LevelDown`. All thirty-two retail row addresses
+match, preserving experience consumption, stat additions, maximum-stat copies,
+level count and the level-99 cap. Relative source-line spacing still differs;
+native sections remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
