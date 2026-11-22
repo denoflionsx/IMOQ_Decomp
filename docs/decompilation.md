@@ -2994,6 +2994,18 @@ In `ccFacePanel::Draw`, assigning each label to the retail `name` local before
 Lighting clears its four vectors in one native asm block. Separate C stores let
 the scheduler move call-argument setup between the stores.
 
+`ccView::GetScreenClip(int*)` fills its vector by calling the float overload,
+which `-inline auto` expands under the call's row: retail's row at +0x08 covers
+the four clip loads and stores (again at +0x28), and the `sceVu0FTOI4Vector`
+call starts rows at +0x24 and +0x2c. All seven retail row addresses match.
+
+`ccView::ApplyLayerScreenMatrix` writes its VU0 macro sequence as an asm block in
+the function body. Retail starts a row at every instruction from +0x00 to +0x28,
+beginning with the `addiu` that forms the `layer_screen` address (`this + 0x190`),
+and records no local, so the block computes the address itself rather than
+naming a C variable; asm expanded from an inline helper gets no per-instruction
+rows. All 13 retail row addresses match.
+
 snow's `CloudRad` truncates its 16-bit angle through a stack short (`sh`/`lh`)
 after one `fptosi`, as libccs `ccAnmCtrlRot_SetCtrl` does. A plain, array, union,
 struct, or reference-parameter short is promoted to a register and truncated with

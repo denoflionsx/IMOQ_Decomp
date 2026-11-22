@@ -27,22 +27,21 @@ void ccView::GetScreenClip(int* pos)
 {
     sceVu0FVECTOR vec;
 
-    vec[0] = bboxClipMin[0];
-    vec[1] = bboxClipMin[1];
-    vec[2] = bboxClipMax[0];
-    vec[3] = bboxClipMax[1];
+    GetScreenClip(vec);
     sceVu0FTOI4Vector(pos, vec);
 }
 
-inline void ccApplyMatrixFTOI0(int* ivec, float (*m)[4], float* fvec)
+// ivec = (int)(layer_screen * fvec) with VU0 macro instructions; layer_screen is at this + 0x190.
+void ccView::ApplyLayerScreenMatrix(int* ivec, float* fvec)
 {
 #ifdef __MWERKS__
     asm {
+        addiu v1, this, 0x190
         lqc2 vf8, 0(fvec)
-        lqc2 vf4, 0x0(m)
-        lqc2 vf5, 0x10(m)
-        lqc2 vf6, 0x20(m)
-        lqc2 vf7, 0x30(m)
+        lqc2 vf4, 0x0(v1)
+        lqc2 vf5, 0x10(v1)
+        lqc2 vf6, 0x20(v1)
+        lqc2 vf7, 0x30(v1)
         vmulax.xyzw ACC, vf4, vf8x
         vmadday.xyzw ACC, vf5, vf8y
         vmaddaz.xyzw ACC, vf6, vf8z
@@ -54,14 +53,9 @@ inline void ccApplyMatrixFTOI0(int* ivec, float (*m)[4], float* fvec)
     int i;
 
     for (i = 0; i < 4; i++) {
-        ivec[i] = (int)(m[0][i] * fvec[0] + m[1][i] * fvec[1] + m[2][i] * fvec[2] + m[3][i] * fvec[3]);
+        ivec[i] = (int)(layer_screen[0][i] * fvec[0] + layer_screen[1][i] * fvec[1] + layer_screen[2][i] * fvec[2] + layer_screen[3][i] * fvec[3]);
     }
 #endif
-}
-
-void ccView::ApplyLayerScreenMatrix(int* ivec, float* fvec)
-{
-    ccApplyMatrixFTOI0(ivec, layer_screen, fvec);
 }
 
 inline ulong ccScissor(ulong x0, ulong x1, ulong y0, ulong y1)
