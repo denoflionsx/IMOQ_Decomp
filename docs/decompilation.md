@@ -5066,6 +5066,16 @@ the party loop changes native code and loses `+0x54`. All native sections,
 relocations, and function debug records remain exact in the retained layout;
 private compiler numbers and file-scope type order change.
 
+`ccAI::ChatCommandExecute` reproduces all 85 retail row addresses with short
+failure/action guards and direct movement clears. Keep the item-success
+`firstTime` clear braced and separate its skill-id and `UseItem` checks. The
+ocarina path uses four rejection guards leading to the shared command-cancel
+block, then retains its combined menu/skill/action gate. Its manual-mode call
+uses a short guard. Splitting that combined menu gate adds rows at `+0x708`
+and `+0x714`; shortening the success flag clear loses `+0x600`. Native sections,
+relocations, and function debug records remain exact; private compiler numbers
+and file-scope type order change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
@@ -12608,8 +12618,8 @@ increment; `CharName(tp)` then shares the base-parameter load with the level
 read.
 
 `ChatCommandExecute` declares `tp`, `bp`, `cp` in DWARF order at function
-level, with `tp` and `cp` assigned from `TargetOf` and `ConditionOf` so the
-named locals go dead as in retail. The saved registers followed from one
+level, with `tp` and `cp` assigned through the target and condition accessors
+so the named locals go dead as in retail. The saved registers followed from one
 accessor: `TypeOf(tp)` makes the type load an inline temporary, which is
 simplified ahead of the target pointer; the pointer then drops below the
 register limit in the first pass and `this` is colored before it. The accessor
