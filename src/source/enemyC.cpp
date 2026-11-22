@@ -376,13 +376,9 @@ void ccEnemyC::moveECS()
                 }
             }
 
-            if (driftAngle > 3.1415927f) {
-                driftAngle -= 6.2831855f;
-            }
+            if (driftAngle > 3.1415927f) driftAngle -= 6.2831855f;
 
-            if (driftAngle < -3.1415927f) {
-                driftAngle += 6.2831855f;
-            }
+            if (driftAngle < -3.1415927f) driftAngle += 6.2831855f;
         }
 
         ldirc = driftAngle;

@@ -2158,6 +2158,14 @@ preserving independent rates and static state, local declarations, `GetLightPoin
 material updates and layer order. Relative source-line spacing still differs;
 only line-table sections change and all other comparison metrics remain unchanged.
 
+`ccEnemyC::moveECS` keeps both drift-angle wraps with their guards.
+All fifty-three retail row addresses match, preserving its local, bit fields,
+drift choice, movement parameters and sound cadence. Its matched `moveEC`
+sibling uses the same action-switch structure and movement APIs. Relative
+source-line spacing still differs. Native sections remain unchanged; the
+retail-position entry and full-definition counts each increase by one, with
+both type-order subsequences unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
