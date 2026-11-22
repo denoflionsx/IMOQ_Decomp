@@ -2655,6 +2655,12 @@ guards. All eleven retail row addresses match, preserving the scratchpad
 record, position differences, angle calculation and scratchpad restoration.
 Relative source-line spacing still differs; native sections remain unchanged.
 
+`ccSetRadDisperse` uses the same short angle-wrap guards as `ccGetDirc`.
+All eight retail row addresses match, preserving random generation, the
+software-double conversion sequence and the final angle write. Relative
+source-line spacing still differs; native sections remain unchanged. One more
+type entry retains its original index; other type-order metrics are unchanged.
+
 Both `ccPiLimit` overloads keep the two independent angle-wrap assignments
 with their guards on consecutive lines. Their nine retail row addresses and
 relative source lines match, preserving the original floating-point constants.

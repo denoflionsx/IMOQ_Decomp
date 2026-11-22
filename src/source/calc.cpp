@@ -406,13 +406,9 @@ void ccSetRadDisperse(float* nrp, float dsp)
 
     nr = *nrp;
     nr += ccRandF(dsp);
-    if (nr > 3.1415927f) {
-        nr -= 6.2831855f;
-    }
+    if (nr > 3.1415927f) { nr -= 6.2831855f; }
 
-    if (nr < -3.1415927f) {
-        nr += 6.2831855f;
-    }
+    if (nr < -3.1415927f) { nr += 6.2831855f; }
 
     *nrp = nr;
 }
