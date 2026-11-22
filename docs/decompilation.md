@@ -4758,6 +4758,23 @@ sections and twenty-six compiler-private numbers change, and the data audit
 passes. Row-PC agreement rises to 3,488 of 4,397 tables; every other top-level
 debug comparison metric remains unchanged.
 
+`ccAI::LeavePlayer` reproduces all 49 retail row addresses with separate
+move/run stores at all three stop sites, as in matched `FollowBeacon`, and a
+separate action guard after the start-distance test. The existing `dd` first
+holds the `atan2f` result before conversion through `angle`, preserving both
+retail local records. These recover +0x64/+0x110/+0x254/+0x320/+0x35c. A short
+final direction-copy guard removes +0x3a8. Target validation, duplicate position
+copy, heading arithmetic, movement-distance thresholds, dungeon pathfinding,
+stop/start decisions, and direction writes remain unchanged. All 170 compiler-
+only functions, native sections, relocations, raw symbol entries, and this
+function's complete retail local records remain exact. Only debug sections
+and twenty-three compiler-private numbers change, and the data audit passes.
+After integrating the concurrent movie and boss-one recoveries, row-PC
+agreement reaches 3,496 of 4,397 tables. Combined type-entry/full-definition
+LCS are 9,786/9,759, with 1,526/1,521 at their original positions; relative to
+the preceding verified contribution, order counts are unchanged and position
+counts decrease by two. Other top-level metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

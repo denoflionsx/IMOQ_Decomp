@@ -1915,7 +1915,8 @@ void ccAI::LeavePlayer()
     lp = (ccSpcChar*)getPartyMenberChar(0);
     bp = (ccSpcChar*)bodyPtr;
     if (ccCheckTarget(lp) == 0) {
-        SetBodyMoveRun(bp, 0);
+        bp->moveFlag = 0;
+        bp->runFlag = 0;
         followSW = 0;
         goBackFlag = 0;
         return;
@@ -1926,7 +1927,8 @@ void ccAI::LeavePlayer()
     sceVu0CopyVector(posP, bp->posP);
     sceVu0CopyVector(tp, lp->posP);
     sceVu0SubVector(pp, posP, tp);
-    angle = RAD2DEG(atan2f(pp[1], pp[0]));
+    dd = atan2f(pp[1], pp[0]);
+    angle = RAD2DEG(dd);
     dd = DEG2RAD(angle + 0x4000);
     dist = distPl;
     if (bp->moveFlag) {
@@ -1951,7 +1953,8 @@ void ccAI::LeavePlayer()
             }
 
             if (bp->moveFlag) {
-                SetBodyMoveRun(bp, 0);
+                bp->moveFlag = 0;
+                bp->runFlag = 0;
             }
 
             return;
@@ -1962,16 +1965,17 @@ void ccAI::LeavePlayer()
                 goBackFlag = 0;
                 dirc[2] = DEG2RAD(RAD2DEG(dirc[2]) + 0x7FFF + 1);
                 sceVu0CopyVector(bp->dirc, dirc);
-                SetBodyMoveRun(bp, 0);
+                bp->moveFlag = 0;
+                bp->runFlag = 0;
             }
         }
-        else if (dist < 150.0f && bp->CheckAction(1)) {
-            bp->moveFlag = 1;
+        else if (dist < 150.0f) {
+            if (bp->CheckAction(1)) {
+                bp->moveFlag = 1;
+            }
         }
 
-        if (bp->moveFlag) {
-            sceVu0CopyVector(bp->dirc, dirc);
-        }
+        if (bp->moveFlag) sceVu0CopyVector(bp->dirc, dirc);
         break;
     }
 }
