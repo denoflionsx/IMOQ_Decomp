@@ -7277,6 +7277,21 @@ and the split into one or two writable spans.
 The two ring-buffer copy helpers, `copy2area` and `cpy2area`, each match
 all seventeen retail debugger stops and their relative source lines.
 
+`voBufCreate` clears the output buffer's `count` and then `write` in two
+statements: retail has a row at each store (+0x7c and +0x80) before the loop's
+row at +0x84. All 11 retail row addresses match.
+
+`audioDecSendToIOP` takes the first span size `s0` as the minimum of the space
+to the buffer end and `countAdj` in one conditional expression, the form the
+read-buffer routines use for `size_ok`: retail has one row from the span
+computation at +0x138 through the clamp at +0x14c, with the next at `s1`
+(+0x150). All 25 retail row addresses match.
+
+`strFileOpen` stores the host-file rewind result in `ret` before testing it:
+retail starts a row at the `sceLseek` call (+0x1a8) and another at the
+sign test (+0x1bc). `ret` keeps its retail `r2` record. All 34 retail row
+addresses match.
+
 The stream-demo particle classes `ccStrPart` and `ccPartCreate` have empty
 destructors and default `Ctrl` methods that return one. Each body occupies
 one retail debugger row. The four out-of-class definitions reproduce those

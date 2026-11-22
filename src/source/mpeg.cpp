@@ -479,7 +479,8 @@ void voBufCreate(VoBuf* f, int size)
     f->data = (VoData*)UncAddr(DmaAddr(ccMemalign(0x80, size * sizeof(VoData))));
     f->tag = (VoTag*)ccMemalign(0x80, size * sizeof(VoTag));
     f->size = size;
-    f->write = f->count = 0;
+    f->count = 0;
+    f->write = 0;
     for (i = 0; i < size; i++) {
         f->tag[i].status = 0;
     }
@@ -834,7 +835,8 @@ int strFileOpen(StrFile* file, char* filename)
             return 0;
         }
 
-        if (sceLseek(file->fd, 0, SCE_SEEK_SET) < 0) {
+        ret = sceLseek(file->fd, 0, SCE_SEEK_SET);
+        if (ret < 0) {
             sceClose(file->fd);
             return 0;
         }
@@ -1666,11 +1668,7 @@ int audioDecSendToIOP(AudioDec* ad)
     ps0 = ad->data + (ad->size + (ad->put - ad->count)) % ad->size;
     ps1 = ad->data;
     countAdj = (ad->count / 1024) * 1024;
-    s0 = ad->data + ad->size - ps0;
-    if (countAdj < s0) {
-        s0 = countAdj;
-    }
-
+    s0 = (countAdj < ad->data + ad->size - ps0) ? countAdj : ad->data + ad->size - ps0;
     s1 = countAdj - s0;
     if (d0 + d1 >= 1024 && s0 + s1 >= 1024) {
         count_sent = sendToIOP2area(pd0, d0, pd1, d1, ps0, s0, ps1, s1);
