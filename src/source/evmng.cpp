@@ -6969,12 +6969,9 @@ void ccEvent::CamzMovMain(ccEvCamz* lzp)
     ccEvCamz progress; // FAKEMATCH: the original rate snapshot type is unknown
 
     s = (S*)ccSpadAlloc(sizeof(S));
-    if (lzp->cnt < lzp->rate) {
-        lzp->cnt += 1.0f;
-    }
+    if (lzp->cnt < lzp->rate) lzp->cnt += 1.0f;
 
-    progress.rate = lzp->rate;
-    lper = lzp->cnt / progress.rate;
+    lper = lzp->cnt / (progress.rate = lzp->rate);
     switch (lzp->spdType) {
     default:
     case 0:
@@ -6987,9 +6984,7 @@ void ccEvent::CamzMovMain(ccEvCamz* lzp)
         lzp->now[3] = 1.0f;
         if (lzp->spdType != 1) {
             lzp->rate -= 1.0f;
-            if (lzp->rate < 0.0f) {
-                lzp->rate = 0.0f;
-            }
+            if (lzp->rate < 0.0f) lzp->rate = 0.0f;
         }
         break;
     case 2:
