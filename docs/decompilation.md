@@ -1508,6 +1508,13 @@ retail row addresses match, preserving cover placement, randomized mesh
 selection, height queries and field registration. Relative source-line spacing
 still differs; only line-table sections change.
 
+`ccMatchStr2` keeps its mismatch failure return with the guard. All twelve
+retail row addresses remain, with one extra row at the inner loop boundary,
+down from two. The separate pointer increments retain the required row at
+`+72`; native sections remain unchanged. The full-definition subsequence
+gains one entry, and exact-index type entries, definitions and variable-owned
+types increase by one, two and one respectively.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

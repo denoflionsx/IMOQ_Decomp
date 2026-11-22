@@ -303,9 +303,7 @@ static char* ccMatchStr2(const char* sp, const char* p0, const char* p1, int f)
             return c0;
         }
     mismatch:
-        if (!f) {
-            return 0;
-        }
+        if (!f) { return 0; }
     }
 
     return 0;

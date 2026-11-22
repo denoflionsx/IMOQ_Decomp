@@ -111,8 +111,8 @@ those files also maps one-to-one to retail. Thirteen files, including the founta
 level-up, party-chat and both mail tables, emit every type in retail order with the same
 references between entries. Across the 213 files, 9,795 of 50,846 type entries
 retain their relative order, measured by the longest common subsequence per file.
-Comparing the full definitions of the types they reference gives 9,768 of
-50,846 in order, with 1,516 definitions at their original position in the file.
+Comparing the full definitions of the types they reference gives 9,769 of
+50,846 in order, with 1,518 definitions at their original position in the file.
 Each comparison counts duplicate declarations separately.
 When each type is identified by the file variables that refer to it, 2,225 of
 the 6,121 directly referenced types retain their relative order. This comparison
@@ -135,6 +135,7 @@ order, covering 1,033 rows.
 `ccBoss08Seed::OnThinkFly` retains all 37 retail rows, with two extra rows.
 The `EVENTAREA01` and `EVENTAREA06` destructors each retain their four retail
 rows, with one extra row.
+`ccMatchStr2` retains all twelve retail rows, with one extra loop-boundary row.
 Run `python tools/compare_debug.py --detail --list` to see the differing
 function declarations and register locations alongside the `.debug` and `.line` counts.
 
