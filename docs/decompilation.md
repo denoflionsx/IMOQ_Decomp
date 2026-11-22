@@ -1721,6 +1721,11 @@ scratchpad structure and restoration, local records, range checks and affect
 order. Relative source-line spacing still differs; native sections remain
 unchanged.
 
+`EVENTAREA04::Draw` keeps ordinary model and animation draw calls with
+their guards. All twenty-three retail row addresses match, preserving cloud
+initialization and updates, lens flare, layer order and the `i` local.
+Relative source-line spacing still differs; only line-table sections change.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
