@@ -3191,19 +3191,22 @@ int ccGetItemEditCode(int code)
     }
 
     if (ip) {
-        for (int i = 0; i < ipn; ip++, i++) {
+        for (int i = 0; i < ipn; i++) {
             if (ip->code == code) {
                 low = i;
                 break;
             }
+
+            ip++;
         }
-    }
-    else if (ep) {
-        for (int i = 0; i < ipn; ep++, i++) {
+    } else if (ep) {
+        for (int i = 0; i < ipn; i++) {
             if (ep->code == code) {
                 low = i;
                 break;
             }
+
+            ep++;
         }
     }
     else {

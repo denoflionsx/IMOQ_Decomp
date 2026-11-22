@@ -3026,6 +3026,16 @@ removal order, equipment dispatch, replacement skills and set bonuses.
 Relative source-line spacing still differs. Only the raw object's `.line`
 section changes; all other top-level debug metrics remain unchanged.
 
+`ccGetItemEditCode` advances its item and equipment pointers at the ends
+of their scan bodies, leaving `i++` in each header as matched inventory
+lookups do. Retail gives those pointer/index advances separate rows at
++0x310/+0x314 and +0x358/+0x35c. Its equipment fallback `else if` shares the
+preceding brace's line, removing the extra row at +0x32c. All 97 retail row
+addresses match, preserving category dispatch, table limits, first-match
+indices, fallback behavior and code packing. Relative source-line spacing
+still differs. Only the raw object's `.line` section changes; all other
+top-level debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
