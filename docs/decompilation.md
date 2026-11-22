@@ -3894,6 +3894,14 @@ extra clamp-assignment row. Only the raw line-table section changes. All 41
 compiler-only functions remain exact, and other debug comparison metrics
 remain unchanged.
 
+`ccBoss08KillerEye::Affect` reproduces all 33 retail row addresses with
+the seed sibling's nested eligibility returns and short half-HP clamp.
+Its HP and affect-parameter loads remain before the guards. All 58 compiler-only
+functions, instructions, data, relocations, and raw symbol entries remain
+exact; three compiler-private numbers change. Type-entry and full-definition
+exact-position counts increase to 1,518 and 1,514. Other debug comparison
+metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
