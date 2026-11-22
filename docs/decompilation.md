@@ -3282,6 +3282,18 @@ still differs. Native sections and symbol entries remain unchanged; two
 private constants are renumbered, and data verification passes. All other
 top-level debug metrics remain unchanged.
 
+`ccEnemy::routineEnemy` converts HP and maximum HP through the existing
+`GetHP()`/`GetMaxHP()` inlines into `lhp` and `lmh`, then divides them.
+Separate direct field assignments hoist both integer loads ahead of the
+conversions; the inlines preserve retail's load/convert/load/convert order
+and its separate +0x1c, +0x2c and +0x3c rows. The attack-delay decrements
+use short guards, with the puppet-show gate nested separately at +0x78/
++0x88. All 13 retail row addresses match, preserving both decrements,
+movement speed and damage countdown. Relative source-line spacing still
+differs. Native sections and symbol entries remain unchanged; three private
+constants are renumbered, and data verification passes. All other top-level
+debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.

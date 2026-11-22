@@ -400,14 +400,14 @@ void ccEnemy::routineEnemy()
     float lmh;
 
     CalcReal(0);
-    lifeRate = (lhp = HP) / (lmh = maxHP);
+    lhp = GetHP();
+    lmh = GetMaxHP();
+    lifeRate = lhp / lmh;
     maxSpd = mycon->speedValue * (tParam->maxSpd * hitSpd);
-    if (atkDellay > 0) {
-        atkDellay--;
-    }
+    if (atkDellay > 0) atkDellay--;
 
-    if (eventMng->puppetShow && atkDellay > 0) {
-        atkDellay--;
+    if (eventMng->puppetShow) {
+        if (atkDellay > 0) atkDellay--;
     }
 
     if (actNum != 7 && damageCnt > 0) {
