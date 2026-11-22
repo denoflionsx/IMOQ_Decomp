@@ -3006,6 +3006,16 @@ and records no local, so the block computes the address itself rather than
 naming a C variable; asm expanded from an inline helper gets no per-instruction
 rows. All 13 retail row addresses match.
 
+`EigenVector` subtracts the identity from its copy with a one-line loop, which
+the compiler unrolls under one row (retail +0x34, +0x44, +0x50 and +0x60, between
+the `maxf` and outer-loop rows). It stores the 2x2 minor in `f` and takes
+`f = fabs(f)` as its own statement: retail starts that row at the `fptodp` call
+(+0xec), after the minor's row at +0x70. All 37 retail row addresses match.
+`m2a` clears the degenerate axis with one chained assignment, `a[3] = a[2] =
+a[1] = a[0] = 0.0f`: retail has one row at +0x2c for the stores and the next at
+the branch (+0x38), whose delay slot holds the last store. All 11 retail row
+addresses match.
+
 snow's `CloudRad` truncates its 16-bit angle through a stack short (`sh`/`lh`)
 after one `fptosi`, as libccs `ccAnmCtrlRot_SetCtrl` does. A plain, array, union,
 struct, or reference-parameter short is promoted to a register and truncated with
