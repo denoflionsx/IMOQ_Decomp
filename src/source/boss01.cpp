@@ -650,6 +650,23 @@ inline void FadeOutOf(ccAnimateObject* a, float s)
     a->SetFade(s, 0.5f, 15.0f);
 }
 
+// Command-target registration with the menu cursor shown while the boss is targetable
+static inline void HideCommandTarget(ccBoss* bs)
+{
+    bs->EraseCmndTarget();
+    if (ccMenu) {
+        ccMenu->cursolOff = 1;
+    }
+}
+
+static inline void ShowCommandTarget(ccBoss* bs)
+{
+    bs->EntryCmndTarget();
+    if (ccMenu) {
+        ccMenu->cursolOff = 0;
+    }
+}
+
 void ccBoss01::OnThinkChase()
 {
     int cnt = actCount++;
@@ -657,10 +674,7 @@ void ccBoss01::OnThinkChase()
     switch (actProccess) {
     case 0:
         SpdUp(150.0f, 150.0f);
-        EraseCmndTarget();
-        if (ccMenu) {
-            ccMenu->cursolOff = 1;
-        }
+        HideCommandTarget(this);
 
         FadeOutOf(&m_animate, transparency);
         ccSeOn3D(0xE5, pos);
@@ -704,10 +718,7 @@ void ccBoss01::OnThinkChase()
     case 2:
     end:
         setTransparency = 1.0f;
-        EntryCmndTarget();
-        if (ccMenu) {
-            ccMenu->cursolOff = 0;
-        }
+        ShowCommandTarget(this);
         break;
     }
 }
@@ -717,10 +728,7 @@ void ccBoss01::OnThinkEscape()
     int cnt = actCount++;
 
     if (cnt > 90) {
-        EntryCmndTarget();
-        if (ccMenu) {
-            ccMenu->cursolOff = 0;
-        }
+        ShowCommandTarget(this);
 
         ChangeNextPattern();
         return;
@@ -736,31 +744,20 @@ void ccBoss01::OnThinkEscape()
         m_actDirc[2] = centerDirc;
     }
 
-    if (actProccess) {
-        moveDirc = 0.5235988f + m_actDirc[2];
-    }
-    else {
-        moveDirc = m_actDirc[2] - 0.5235988f;
-    }
+    if (actProccess) moveDirc = 0.5235988f + m_actDirc[2];
+    else moveDirc = m_actDirc[2] - 0.5235988f;
 
     if ((cnt & 0x1F) == 0) {
         actProccess ^= 1;
     }
 
-    if (!(moveDirc <= 3.1415927f)) {
-        moveDirc = moveDirc - 6.2831855f;
-    }
-    else if (moveDirc < 3.1415927f) {
-        moveDirc += 6.2831855f;
-    }
+    if (!(moveDirc <= 3.1415927f)) moveDirc = moveDirc - 6.2831855f;
+    else if (moveDirc < 3.1415927f) moveDirc += 6.2831855f;
 
     moveSpd = 35.0f;
     if (!IsValidArea(posP)) {
         ChangeNextPattern();
-        EntryCmndTarget();
-        if (ccMenu) {
-            ccMenu->cursolOff = 0;
-        }
+        ShowCommandTarget(this);
     }
 }
 
@@ -889,10 +886,7 @@ void ccBoss01::OnThinkReturn()
 {
     switch (actProccess) {
     case 0:
-        EraseCmndTarget();
-        if (ccMenu) {
-            ccMenu->cursolOff = 1;
-        }
+        HideCommandTarget(this);
 
         SpdUp(100.0f, 100.0f);
         moveDirc = centerDirc;
@@ -902,10 +896,7 @@ void ccBoss01::OnThinkReturn()
         if (centerDist < 400.0f) {
             moveSpd = 0.0f;
             ZERO_VECTOR(moveVector);
-            EntryCmndTarget();
-            if (ccMenu) {
-                ccMenu->cursolOff = 0;
-            }
+            ShowCommandTarget(this);
 
             ChangeNextPattern();
         }
@@ -955,10 +946,7 @@ void ccBoss01::OnThinkDash()
     switch (actProccess) {
     case 0:
         m_animate.SetFade(GetTransparency(), 0.5f, 15.0f);
-        EraseCmndTarget();
-        if (ccMenu) {
-            ccMenu->cursolOff = 1;
-        }
+        HideCommandTarget(this);
 
         actProccess++;
         ccSeOn3D(0xE5, pos);
@@ -988,10 +976,7 @@ void ccBoss01::OnThinkDash()
         actCount++;
         break;
     case 2:
-        EntryCmndTarget();
-        if (ccMenu) {
-            ccMenu->cursolOff = 0;
-        }
+        ShowCommandTarget(this);
 
         ChangeNextPattern();
         setTransparency = 1.0f;

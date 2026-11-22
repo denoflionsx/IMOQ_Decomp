@@ -7068,6 +7068,14 @@ match.
 `ccBoss01::OnDataDrainAtk` tests the menu type and the post-drain delay in nested `if`s
 (rows at +0x1a8 and +0x1c0) and keeps both cinema-mode calls on their guard lines (no
 rows at +0x124 or +0x224). All 30 retail row addresses match.
+`ccBoss01::OnThinkChase`, `OnThinkEscape`, `OnThinkReturn` and `OnThinkDash` remove and
+restore their command targets through the file-local static `HideCommandTarget` and
+`ShowCommandTarget` inlines (the names are ours), which also toggle the menu cursor.
+Retail gives each command-target call and its cursor guard one row (for example +0x30
+through +0x4c in `OnThinkReturn`). `OnThinkEscape` also writes its alternating heading
+as an `if` with its action followed by an `else` with its action, and keeps both heading
+wraps on their guard lines (no rows at +0xb4, +0x140 or +0x170). All 35, 24, 14 and 29
+retail row addresses match.
 `ccTornadeElement::ccTornadeElement` keeps its angle wrap with its guard
 on one line, like the matched effect rotation helpers. All 19 retail row
 addresses match, preserving three offsets at 120-degree intervals, their
