@@ -5076,6 +5076,15 @@ and `+0x714`; shortening the success flag clear loses `+0x600`. Native sections,
 relocations, and function debug records remain exact; private compiler numbers
 and file-scope type order change.
 
+`ccAI::CheckConditionMinus` reproduces all 97 retail row addresses with
+short null/dead-state guards and short result-assignment guards throughout
+its condition groups and switch. The personality-type and negative-selector
+`else if` arms are cuddled. Preserve the independent condition-test order:
+later matches overwrite earlier results, including the groups' differing
+poison/paralysis/curse preferences. Native sections, jump-table relocations,
+and function debug records remain exact; only debug sections change in the
+raw object, while file-scope type emission order shifts.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
