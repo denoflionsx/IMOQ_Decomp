@@ -6861,6 +6861,23 @@ All nine retail row addresses and relative source lines match.
 guard. All 25 retail row addresses match, preserving the enclosing after-image
 block, target checks and both chase states. Relative source-line spacing remains
 different; only line-table sections change in the compiler object.
+`ccBoss06::OnThinkSkill` and `ccBoss06::OnThinkCharm` clear the magic-camera direction
+and set its yaw on one line, `ClearVector(d); d[2] = targetDirc;`: retail's row at the
+clear covers the yaw load and store (none at +0x160 in `OnThinkSkill`, +0x1d4 in
+`OnThinkCharm`). All 44 and 55 retail row addresses match.
+`ccBoss06::OnThinkWave` resets both drain fields on one line, as
+`OnThinkEpitaphWave` does, and writes the scale vector's `w` with its other lanes; retail
+has no rows at the second drain store (+0x128) or the `w` store (+0x19c). All 32 retail
+row addresses match.
+`ccBoss06::OnThinkEscape` stores `fabs(targetDirc - centerDirc)` in `d` before testing
+it, because retail's row for the test starts after the conversion calls (+0x80). It
+writes the side choice as a two-line single-statement `if`/`else` (rows at +0x80, +0x90
+and none at the +0x88 jump) and keeps both wrap corrections on their guard lines (none
+at +0xb8 or +0xe0). All 32 retail row addresses match.
+`ccBoss06::OnThinkBackDash` keeps both heading wraps and the alternating heading choice
+on their guard lines, with each `else` action on the next line. Retail has no rows at
+those actions or the jumps over each `else` (for example +0xc8, +0xe0 and +0xf8). All 35
+retail row addresses match.
 `ccBoss07::OnThinkChase` uses the same short sound-call guard and also reproduces
 all 25 retail row addresses. Its after-image block, target-state tracking and
 area-validity test remain unchanged; relative source-line spacing still differs.

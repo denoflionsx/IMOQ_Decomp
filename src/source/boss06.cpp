@@ -663,8 +663,7 @@ void ccBoss06::OnThinkSkill()
         height = 200.0f;
         sceVu0CopyVector(vp, targetPos);
         vp[2] = height;
-        ClearVector(d);
-        d[2] = targetDirc;
+        ClearVector(d); d[2] = targetDirc;
         ClearVector(offset);
         offset[0] = 1000.0f;
         MagicCamera(vp, d, offset);
@@ -716,21 +715,15 @@ void ccBoss06::OnThinkEscape()
     cnt = actCount++;
     moveSpd = 30.0f;
     if (!(cnt & 0x1F)) {
-        d = targetDirc - centerDirc;
-        if ((float)fabs(d) < 1.5707964f) {
+        d = fabs(targetDirc - centerDirc);
+        if (d < 1.5707964f)
             md = targetDirc - 1.5707964f;
-        }
-        else {
+        else
             md = 1.5707964f + targetDirc;
-        }
 
         // The original corrects d, not md, above pi
-        if (md > 3.1415927f) {
-            d -= 6.2831855f;
-        }
-        else if (md < -3.1415927f) {
-            md += 6.2831855f;
-        }
+        if (md > 3.1415927f) d -= 6.2831855f;
+        else if (md < -3.1415927f) md += 6.2831855f;
 
         actDirc[2] = md;
     }
@@ -837,12 +830,8 @@ void ccBoss06::OnThinkBackDash()
 
             cameraGetRot(cr, camID);
             moveDirc = 3.1415927f + cr[2];
-            if (moveDirc < -3.1415927f) {
-                moveDirc += 6.2831855f;
-            }
-            else if (moveDirc > 3.1415927f) {
-                moveDirc -= 6.2831855f;
-            }
+            if (moveDirc < -3.1415927f) moveDirc += 6.2831855f;
+            else if (moveDirc > 3.1415927f) moveDirc -= 6.2831855f;
         }
     }
     else {
@@ -859,20 +848,12 @@ void ccBoss06::OnThinkBackDash()
             sceVu0FVECTOR v;
 
             cameraGetRot(cr, camID);
-            if (actProccess) {
-                moveDirc = 1.0471976f + cr[2];
-            }
-            else {
-                moveDirc = cr[2] - 1.0471976f;
-            }
+            if (actProccess) moveDirc = 1.0471976f + cr[2];
+            else moveDirc = cr[2] - 1.0471976f;
 
             actProccess ^= 1;
-            if (moveDirc < -3.1415927f) {
-                moveDirc += 6.2831855f;
-            }
-            else if (moveDirc > 3.1415927f) {
-                moveDirc -= 6.2831855f;
-            }
+            if (moveDirc < -3.1415927f) moveDirc += 6.2831855f;
+            else if (moveDirc > 3.1415927f) moveDirc -= 6.2831855f;
 
             ClearVector(v);
             v[0] = 3.0f * cosf(moveDirc);
@@ -1083,15 +1064,13 @@ void ccBoss06::OnThinkWave()
         else if (actCount++ == 15) {
             condition.drainSP = 100;
             ccBossSkillDamage(this, pos, 22);
-            condition.drainHP = 0;
-            condition.drainSP = 0;
+            condition.drainHP = 0; condition.drainSP = 0;
         }
 
         aws = anmw->AnimateForward();
         sceVu0CopyVector(p, pos);
         p[2] += 50.0f;
-        s[0] = s[1] = s[2] = 2.0f;
-        s[3] = 1.0f;
+        s[0] = s[1] = s[2] = 2.0f; s[3] = 1.0f;
         anmw->SetMatrix_PosRotZYXScale(p, dirc, s);
         DrawParts(anmw, 0);
         if (aws && anmStatus) {
@@ -1154,8 +1133,7 @@ void ccBoss06::OnThinkCharm()
         m_stageEff = BeginStageEffect(col, 15, 15, 30000);
         dirc[2] = targetDirc;
         sceVu0CopyVector(vp, pos);
-        ClearVector(d);
-        d[2] = targetDirc;
+        ClearVector(d); d[2] = targetDirc;
         ClearVector(offset);
         offset[0] = 1000.0f;
         offset[2] = 150.0f;
