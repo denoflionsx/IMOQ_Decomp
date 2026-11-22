@@ -2828,6 +2828,11 @@ the unread-message animation choice. All 11 retail row addresses match,
 preserving command storage, the login/BBS/quit switch and unknown-command
 behavior. Relative source-line spacing still differs; only line-table sections
 change.
+`ccThToppageCtrl::_Enter` uses the same two-line single-statement layout
+for the sounds at frames 1 and 60. All thirteen retail row addresses match,
+preserving animation advancement, sound priority and the completion/cancel
+transition. Relative source-line spacing still differs; only line-table
+sections change.
 GCMN's `ccThControllerMenu` uses the same two-line final wait loop as the
 other menu workers. All seven retail row addresses match, preserving the thread
 mask and name, controller file-list request and completion parameter. Relative

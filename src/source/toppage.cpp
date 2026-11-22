@@ -183,12 +183,10 @@ void ccThToppageCtrl::_Enter()
     anmEnd = m_anmEnter->AnimateForward();
     m_anmEnter->Draw();
     cnt = m_anmEnter->frameNow;
-    if (cnt == 1) {
+    if (cnt == 1)
         ccSeOn(9);
-    }
-    else if (cnt == 60) {
+    else if (cnt == 60)
         ccSeOn(10);
-    }
     else if (anmEnd || (ccSys->pad[0].push & saveData->assignPADcancel)) {
         scFadeDef->EntryFlash(30, 0x80E0FFFF);
         _ChangeMode(1);
