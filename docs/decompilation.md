@@ -3718,6 +3718,13 @@ and only the index increment in the `for` clause. Only debug sections change.
 Type-entry and full-definition exact-position counts decrease to 1,516 and
 1,510; instructions, data, function attributes, and other debug metrics remain unchanged.
 
+`ccBossEffTransform::EntryLay` reproduces all 12 retail row addresses
+with the layer pointer advanced at the end of the loop body and only the
+index increment in the `for` clause. Only debug sections change. Type-entry
+LCS decreases to 9,794, while type-entry and full-definition exact-position
+counts increase to 1,517 and 1,511. Full-definition LCS, instructions, data,
+function attributes, and other debug metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
