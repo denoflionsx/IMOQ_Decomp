@@ -3375,13 +3375,14 @@ ccBossEffNeedle::ccBossEffNeedle(float* p, float l, float v, float a, int n, sho
     breturn = 0;
     ndl = new NEEDLE_T[n];
     needle = ndl;
-    for (i = 0; i < n; ndl++, i++) {
+    for (i = 0; i < n; i++) {
         ndl->needle = new ccObj(ccsc, "OBJ_ex71body2");
         dirc[0] = ccRandF(3.1415927f);
         dirc[1] = ccRandF(3.1415927f);
         dirc[2] = ccRandF(3.1415927f);
         dirc[3] = 1.0f;
         sceVu0CopyVector(ndl->dirc, dirc);
+        ndl++;
     }
 
     actProccess = 0;

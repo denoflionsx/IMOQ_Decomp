@@ -3574,6 +3574,11 @@ addresses with its table pointer advance in the loop body and only the index
 increment in the `for` clause. Only the raw line table changes; all other
 debug comparison metrics remain unchanged.
 
+`ccBossEffNeedle` construction reproduces all 26 retail row addresses with
+the needle pointer advanced after the direction copy and only the index
+increment in the `for` clause. Only debug sections change; instructions, data,
+function attributes, and other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
