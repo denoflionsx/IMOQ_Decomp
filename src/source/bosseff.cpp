@@ -3714,20 +3714,14 @@ void ccBossEffMeteo2::Draw()
     anmEnd = anm->AnimateForward();
     SetFrameMatrix(anm, mat);
     anm->Draw();
-    if (anmEnd) {
-        anm->SetAnm(m_ccsc, "ANM_x300", 0);
-    }
+    if (anmEnd) anm->SetAnm(m_ccsc, "ANM_x300", 0);
 
     SetFrameMatrix(m_cmpLight, mat);
     m_cmpLight->Draw();
     m_rotLight += 0.10471976f;
-    if (m_rotLight < -3.1415927f) {
-        m_rotLight += 6.2831855f;
-    }
+    if (m_rotLight < -3.1415927f) m_rotLight += 6.2831855f;
 
-    if (m_rotLight > 3.1415927f) {
-        m_rotLight -= 6.2831855f;
-    }
+    if (m_rotLight > 3.1415927f) m_rotLight -= 6.2831855f;
 }
 
 void ccBossEffMeteo2::Move()
