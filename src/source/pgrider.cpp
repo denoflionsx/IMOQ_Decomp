@@ -171,10 +171,15 @@ static void ccThPucciguso(ccTscb* tsm)
         tsm->Breath(1);
     }
 
-    do {
+    while (1) {
         pcgs->Main();
         tsm->Breath(1);
-    } while (!(ccSys->pad[0].push & saveData->assignPADcancel) || !pgRideFlag);
+        if (ccSys->pad[0].push & saveData->assignPADcancel) {
+            if (pgRideFlag) {
+                break;
+            }
+        }
+    }
     ccPuccigusoExit();
     ccDeleteThread(tsm);
 }

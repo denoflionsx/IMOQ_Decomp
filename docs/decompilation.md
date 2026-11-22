@@ -3841,6 +3841,14 @@ Type-entry and full-definition exact-position counts increase to 1,517 and
 1,513, while variable-owned type LCS decreases to 2,227. Other debug comparison
 metrics remain unchanged.
 
+`ccThPucciguso` reproduces all 18 retail row addresses with an explicit
+loop and nested cancel-button and ride-flag exit checks. The combined
+`do`/`while` condition omits the row at the ride-flag load. All 17 compiler-only
+functions, instructions, data, relocations, and raw symbol entries remain
+exact; seven compiler-private numbers increase. The resulting source-line
+shift also makes `ccThPuccigusoDelete`'s existing line table byte-exact.
+Other debug comparison metrics remain unchanged.
+
 A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
